@@ -617,19 +617,34 @@ def join(name: str, parts: list[str]) -> Path:
     missing = [str(f) for f in files if not f.exists()]
     if missing:
         raise FileNotFoundError(f"chapters not rendered: {missing}")
-    lst = mp4 / f"{name}.concat.txt"
-    lst.write_text("".join(f"file '{f.name}'\n" for f in files))
+    metas = [json.loads((OUT / f"{p}.json").read_text()) for p in parts]
+    fps = max(m["fps"] for m in metas)
     dst = mp4 / f"{name}.mp4"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
-                    "-movflags", "+faststart", str(dst)], check=True)
-    lst.unlink()
-    subs, off, fps = [], 0, None
-    for p in parts:
-        meta = json.loads((OUT / f"{p}.json").read_text())
-        fps = meta["fps"]
+    if len({m["fps"] for m in metas}) == 1:             # one rate: copied, no re-encode
+        lst = mp4 / f"{name}.concat.txt"
+        lst.write_text("".join(f"file '{f.name}'\n" for f in files))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c",
+                        "copy", "-movflags", "+faststart", str(dst)], check=True)
+        lst.unlink()
+    else:                                               # a chapter drawn at a lower rate: every frame repeated
+        ins, filt = [], []
+        for i, (f, m) in enumerate(zip(files, metas)):
+            k = fps // m["fps"]
+            if fps % m["fps"]:
+                raise ValueError(f"{f.name}: {m['fps']} fps does not divide {fps}")
+            ins += ["-i", str(f)]
+            filt.append(f"[{i}:v]fps={fps}[v{i}]")
+        filt.append("".join(f"[v{i}]" for i in range(len(files))) + f"concat=n={len(files)}:v=1:a=0[v]")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[v]",
+                        "-c:v", "libx264", "-preset", "faster", "-crf", "21", "-pix_fmt", "yuv420p", "-movflags",
+                        "+faststart", str(dst)], check=True)
+    subs, off = [], 0
+    for p, meta in zip(parts, metas):
+        k = fps // meta["fps"]                          # frame numbers on the joined clock
         for s in meta["substeps"]:
-            subs.append(dict(s, chapter=p, start_frame=s["start_frame"] + off, end_frame=s["end_frame"] + off))
-        off += meta["n_frames"]
+            subs.append(dict(s, chapter=p, start_frame=s["start_frame"] * k + off,
+                             end_frame=(s["end_frame"] + 1) * k - 1 + off))
+        off += meta["n_frames"] * k
     (OUT / f"{name}.json").write_text(json.dumps(dict(name=name, fps=fps, n_frames=off, chapters=parts,
                                                       substeps=subs), indent=1, ensure_ascii=False) + "\n")
     return dst
