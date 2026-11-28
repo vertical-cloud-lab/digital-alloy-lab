@@ -453,13 +453,10 @@ the screen was right; screen-then-test then had the best mean
 not resolved). The
 knowledge-gradient version (pKGFN) also needed \stat{k1-su-pkgfn-tiered}-fold
 less spend (\stat{k1-su-pkgfn-tiered-ci95}) with a wrong screen, and with a right
-one finished lower still (\stat{k0-pkgfn-v100-mean}\%). With a wrong screen, choosing the
-step bought an early lead over running every candidate through the whole chain
-rather than a better final alloy: after \$25k it was \stat{k1-c-0-v25-abs}
-percentage points of the optimum ahead under the knowledge gradient (95\% CI
-\stat{k1-c-0-v25-ci}) and \stat{k1-c-1-v25-abs} under expected improvement per
-dollar (\stat{k1-c-1-v25-ci}, not resolved); at \$100k neither difference was
-resolved. That benchmark is noise-free and its costs are assumed, so we fitted a
+one finished lower still (\stat{k0-pkgfn-v100-mean}\%). Against running every
+candidate through the whole chain, choosing the step bought at most an early
+lead, under the knowledge gradient with a wrong screen, and not a better final
+alloy (SI Section~S14). That benchmark is noise-free and its costs are assumed, so we fitted a
 digital twin of the lab to the records of the first campaign: each step's
 outputs, duration, cost, failure rate and noise (\cref{fig:twin}a).\src{T1}
 Before campaign 2 started, the twin predicted its spend to the target within
@@ -763,21 +760,17 @@ SI S12--S13}
 
 \paragraph{Synthetic benchmark of the optimizer.} Before the campaign, the
 optimizer was tested on a synthetic version of the workflow with a known
-optimum: CALPHAD (three outputs), atomization, printing and tensile testing as
-hand-written closed-form nodes on four composition and three process variables,
-with assumed costs of \$10, \$1,500, \$2,500 and \$200 per result, powder lots
-that can be printed repeatedly, and a parameter $\kappa$ that sets how much of
-the nucleant-driven crack suppression\cite{martin2017} a freezing-range
-screen\cite{kou2015} misses (SI Sections~S12 and S14). Eight policies were
-compared, four of them on one network model (one Gaussian process per node,
-Monte Carlo propagation through the network\cite{astudillo2021,balandat2020}):
-partial-evaluation and full-chain knowledge gradient per
-dollar,\cite{buathong2024} network expected improvement per dollar with and
-without powder reuse,\cite{astudillo2021} standard Bayesian optimization,
-screen-then-test with and without powder reuse, and random sampling. For a given
-seed every policy started from the same data, and each then had \$100k of new
-budget. Runs were seeded and logged, and reruns of 252 stored runs reproduced
-them action for action.\bofncite
+optimum: CALPHAD, atomization, printing and tensile testing as closed-form
+nodes on four composition and three process variables, with assumed costs of
+\$10, \$1,500, \$2,500 and \$200 per result, powder lots that can be printed
+repeatedly, and a parameter $\kappa$ that sets how much of the nucleant-driven
+crack suppression\cite{martin2017} a freezing-range screen\cite{kou2015}
+misses. The partial-evaluation knowledge gradient and network expected
+improvement with powder reuse, each per dollar and each with a full-chain
+counterpart on the same network model,\cite{astudillo2021,buathong2024} were
+compared with standard Bayesian optimization, screen-then-test with and without
+powder reuse, and random sampling, each with \$100k of new budget from the same
+seeded start (SI Sections~S12 and S14).
 
 \paragraph{Digital twin and benchmarks.}
 A simulator of the lab produced each step's outputs, duration, cost, noise and
@@ -803,15 +796,12 @@ spend to the target with matched-seed bootstrap 95\% intervals, counting seeds
 that never reach the target as censored; software and versions.} Synthetic
 benchmark of the optimizer: \stat{k1-n} seeds per policy at $\kappa=1$,
 \stat{k05-n} at $\kappa=0.5$ and \stat{k0-n} at $\kappa=0$, the same seeds for
-every policy. Scores are
-the true objective of the best printed and tested alloy as a percentage of the
-optimum, reported as means over seeds; differences between policies are means
-over matched seeds with 95\% percentile bootstrap confidence intervals (10,000
-draws, seeds resampled jointly for both policies). A policy's spend ratio over a
-baseline is the spend at which the baseline's mean curve reaches its own \$100k
-mean divided by the spend at which the policy's mean curve reaches it. No correction was made for
-multiple comparisons. Analysis in Python (NumPy, SciPy;
-\code{paper_stats.py}). As in the first
+every policy; scores are the true objective of the best printed and tested
+alloy as a percentage of the optimum, as means over seeds; differences between
+policies are means over matched seeds with 95\% percentile bootstrap confidence
+intervals that resample seeds jointly for both policies, and spend ratios are
+defined in SI Section~S14. No correction was made for multiple comparisons.
+Analysis in Python (NumPy, SciPy; \code{paper_stats.py}). As in the first
 campaign, a candidate expanded the baselines' front if it was stronger than in-house
 AlSi10Mg (as built and stress-relieved) at no lower elongation, carried less $B$ than
 Scalmalloy, was stronger than every in-house baseline (Al5X1, Al-HS1, Scalmalloy)

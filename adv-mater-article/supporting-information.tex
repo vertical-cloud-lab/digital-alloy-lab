@@ -4,7 +4,7 @@
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
-% The manuscript, figure-plan.md and the BOFN short version cite SI sections by
+% The manuscript and figure-plan.md cite SI sections by
 % number (S12 model, S13 pre-registration, S14 twin and benchmark, S17 baselines),
 % so the order below follows figure-plan.md and the build stops if it drifts.
 \newcommand{\checksec}[1]{\ifnum\value{section}=#1\relax\else
@@ -21,8 +21,9 @@ cost-aware discovery of supply-secure printable aluminum alloys}
 \maketitle
 \note{Skeleton, numbered as in figure-plan.md (S1--S18). Each section names the
 record it will be built from; see results-needed.md. S12 and the synthetic part
-of S14 hold the short version of the BOFN methods work (issue \#121), with every
-number a \code{\stat} macro from \code{benchmarks/bofn-paper/paper-stats/numbers.tex}.}
+of S14 report the BOFN methods work (issue \#121), which is folded into this
+article with no companion paper (decision M2, 2026-11-28). Every number in them
+is a \code{\stat} macro from \code{benchmarks/bofn-paper/paper-stats/numbers.tex}.}
 
 \section{Atomization runs, and where the melt met the plate}
 \label{sec:Sruns}
@@ -94,12 +95,9 @@ output, and why it stopped.}
 \tbd{The live campaign's model: node definitions, kernels and priors, cost model
 (Table~1 of the main text), acquisition settings, batching, handling of failed
 and abandoned runs (\#274), seeding (\#275). Its acquisition function is decision
-M7, fixed in the pre-registration (\cref{sec:Sprereg}).} \ifbofnfull The rest of this
+M7, fixed in the pre-registration (\cref{sec:Sprereg}).} The rest of this
 section describes the optimizer and its baselines as they were tested on the
-synthetic workflow of \cref{sec:Stwin}.\else The optimizer and its baselines, as
-tested on the synthetic workflow of \cref{sec:Stwin}, are described in the
-companion article.\bofncite\fi
-\ifbofnfull
+synthetic workflow of \cref{sec:Stwin}.
 
 \paragraph{The model.} Every node is an exact Gaussian process on its own inputs
 (the design variables it uses plus its parents' outputs), with an RBF kernel
@@ -110,14 +108,22 @@ Monte Carlo samples, pushed through the nodes in order.\cite{astudillo2021}
 \paragraph{The policies} (\cref{tabS:policies}). The partial-evaluation
 knowledge gradient (pKGFN) scores, for each step, the candidates whose inputs
 already exist (compositions to simulate, simulated alloys to atomize, lots to
-print, builds to test) by the expected increase in the best network posterior
-mean from that one result, per dollar,\cite{buathong2024} and buys the best.
-When every knowledge gradient is zero it falls back to network expected
-improvement per dollar. Its full-chain counterpart (KGFN) values running the
-whole chain at the same candidate designs. Network expected improvement per
-dollar, with or without reprinting existing lots, completes a $2\times2$ of
-acquisition function $\times$ evaluation mode (the rows also differ in their
-candidate pools). Standard BO and screen-then-test use one GP from the seven
+print, builds to test) by the expected increase, from that one result, in the
+largest network posterior mean over a shared set of designs, per
+dollar,\cite{buathong2024} and buys the best. Its candidates come from pools
+ranked by network expected improvement, and it atomizes only alloys it has
+simulated. When every knowledge gradient is numerically zero it falls back to
+network expected improvement per dollar. Its full-chain counterpart (KGFN) uses
+the same model, candidates and set of designs, but each query runs the whole
+chain at one of about 52 candidate designs: a fantasy draws one value per node
+and passes it down the chain, and each node's GP takes its own rank-one update.
+Network expected improvement per dollar, with or without reprinting existing
+lots, completes a $2\times2$ of acquisition function $\times$ evaluation mode.
+The $2\times2$ is not a controlled factorial: its rows also differ in their
+candidate pools and in what partial evaluation may buy (any single step for
+pKGFN; a reprint and test of an existing lot for BOFN with powder reuse), so a
+contrast between its rows compares these implementations, not the two
+acquisition functions alone. Standard BO and screen-then-test use one GP from the seven
 design variables to the objective. Screen-then-test simulates 256 compositions,
 keeps the four with the largest strength minus 0.3 times the burden among those
 with $f\le0.25$, and optimizes the atomizer and laser settings of those four.
@@ -142,7 +148,6 @@ Random & the whole chain at a random design \\
 \bottomrule
 \end{tabularx}
 \end{table}
-\fi
 
 \section{Pre-registration}
 \label{sec:Sprereg}\checksec{13}
@@ -191,10 +196,8 @@ the workflow: the step costs, how much a cheap step reveals about the expensive
 ones, and how wrong the screen is. A physical campaign can be run once, so the
 optimizer and its baselines were first compared on a synthetic version of the
 workflow whose optimum is known and in which the screen's error can be set.
-\ifbofnfull\else The workflow, the protocol and the full results are in the
-companion article;\bofncite{} \cref{tab:contrasts} summarizes the comparisons
-this article relies on.\fi
-\ifbofnfull
+Unlike the twin above, it has no clock, noise or failures, and its costs are
+assumed: it isolates what choosing the step is worth in dollars.
 
 \paragraph{The synthetic workflow.} A design has four composition variables
 (Zn+Mg, Cu, Zr and Sc levels) and three process variables (atomizer setting,
@@ -230,7 +233,12 @@ means over matched seeds, with 95\% percentile bootstrap intervals (10,000
 draws) that resample seeds jointly for both policies.\cite{efron1993} The
 speed-up over a baseline is the spend at which the baseline's mean curve reaches
 its own \$100k mean, divided by the spend at which the policy's mean curve
-reaches it.
+reaches it. Matching pays where the shared start varies most: at $\kappa=1$,
+where the best seed alloy ranges from below zero to 84\% of the optimum, the
+median matched-seed interval of a difference is \stat{k1-widthratio-v25} times
+as wide at \$25k, and \stat{k1-widthratio-v100} times as wide at \$100k, as the
+interval from resampling each policy's seeds independently (all 28 pairs of
+policies).
 
 \paragraph{Results.} \Cref{figS:curves} and \cref{tab:contrasts} summarize the
 runs. When the screen missed the nucleant effect ($\kappa=1$), screen-then-test
@@ -271,20 +279,44 @@ of screen-then-test (\stat{k05-eifn_reuse-v100-mean}\% against
 points), full-chain BOFN finished ahead of it on \stat{k05-eifn-tiered-v100-wins}
 of \stat{k05-n} seeds but not resolved (\stat{k05-eifn-tiered-v100} points,
 \stat{k05-eifn-tiered-v100-ci}), and pKGFN trailed
-(\stat{k05-pkgfn-v100-mean}\%).
+(\stat{k05-pkgfn-v100-mean}\%). A variant of pKGFN that may atomize alloys it
+has not simulated, valuing a new powder by atomizing and printing it as one
+move, reached \stat{k0-pkgfn_free-v100-mean}\% at $\kappa=0$
+(\stat{k0-pkgfn_free-pkgfn-v100} points over pKGFN,
+\stat{k0-pkgfn_free-pkgfn-v100-ci}) and \stat{k05-pkgfn_free-v100-mean}\% at
+$\kappa=0.5$. It also changes pKGFN's Monte Carlo settings, so which change
+helps is not known, and at $\kappa=1$ it has only older runs that predate a cost
+fix, so it is not compared there.
 
 \paragraph{Validation.} Reruns of the stored runs with the pinned environment
 matched them action for action (the same step at the same spend at every
 decision, and the same scores to within $10^{-9}$): 140 of 140 at $\kappa=1$,
 56 of 56 at $\kappa=0.5$ and 56 of 56 at $\kappa=0$, on three CPU models. The full-chain knowledge gradient agrees with a brute-force
 recomputation to within $10^{-13}$, and none of the 62,350 Gaussian-process fits
-failed. The
+failed. Every run records its settings, every purchase with its inputs, the
+code's git commit and the versions of Python (3.12), PyTorch (2.14.1), BoTorch
+(0.18.1), GPyTorch (1.15.2), NumPy (2.5.3) and SciPy (1.18.1), which the code
+pins; bit-level agreement has been checked on Linux x86-64 only. The
 code, every run record and the statistics are openly available
 (\code{benchmarks/bofn-paper} in the article's repository).
 
+\paragraph{Limits.} The node functions mirror the qualitative metallurgy but are
+not fitted to data, and $\kappa$ is the one place the benchmark is built to make
+the screen wrong, so the results describe this network at these assumed costs.
+Observations are noise-free, decisions are sequential, and each build carries
+one parameter set. The knowledge-gradient results are those of this
+implementation at these settings (discrete candidate pools, a one-step
+look-ahead, simulated alloys only), not of the knowledge gradient in general.
+With 16--20 seeds, percentile bootstrap intervals can under-cover, the spend
+ratio is read off a \$250 grid of spend, so its intervals are coarse, and no
+correction is made for the number of comparisons. Fewer seeds can mislead: on the first 9 seeds at
+$\kappa=0$, BOFN with powder reuse averaged 88\% of the optimum at \$100k and
+looked level with screen-then-test (87\%); on all 16 it averaged
+\stat{k0-eifn_reuse-v100-mean}\%.
+
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{../bofn-methods-article/figures/fig-curves-am.pdf}
+\includegraphics[width=\linewidth]{figures/figS-bofn-curves.pdf}
 \caption{\textbf{Best alloy demonstrated against new spend on the synthetic
 workflow.} Means over matched seeds; bands are 95\% bootstrap intervals of the
 mean for pKGFN, BOFN with powder reuse and screen-then-test. Solid lines choose
@@ -295,13 +327,12 @@ gradient per dollar; orange: expected improvement (per dollar).}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.72\linewidth]{../bofn-methods-article/figures/fig-speedup-am.pdf}
+\includegraphics[width=0.72\linewidth]{figures/figS-bofn-speedup.pdf}
 \caption{\textbf{Spend ratio to reach screen-then-test's \$100k result}, with
 95\% matched-seed bootstrap intervals. Arrows: the policy's mean never reached it
 within \$100k.}
 \label{figS:speedup}
 \end{figure}
-\fi
 
 \input{../benchmarks/bofn-paper/paper-stats/table-contrasts}
 

@@ -5,8 +5,8 @@
 #   make refs     rebuild references.bib from tools/refs.tsv and re-check it against Crossref
 #   make figs     regenerate the figures that have scripts
 #   make atomizer RUNS='<glob of run.yaml>'   Fig. 2/3b and the repeatability check from run records
-#   make bofn-sync  refresh the optimizer benchmark's numbers, curves and SI figures from BOFN_REF
-#   make bofn-check check that those files still match BOFN_REF
+#   make bofn     rerun the optimizer benchmark's statistics and redraw its two SI figures and Fig. 6b's draft
+#                 (needs the benchmark's pinned environment, BOFN_PY; see ../benchmarks/bofn-paper/requirements.txt)
 #   make all      refs + figs + draft + clean-pdf
 #   make clean    remove LaTeX intermediates
 #
@@ -15,19 +15,15 @@
 LATEXMK = latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error
 CLEANDEF = \def\cleanbuild{}
 
-# The optimizer's synthetic benchmark belongs to the BOFN methods paper (issue #121). Its paper_stats.py
-# writes ../benchmarks/bofn-paper/paper-stats/ (numbers.tex: every number as a \stat{key} macro; curves.csv;
-# table-contrasts.tex) and its paper_figures.py the two SI figures below. This article reads those files
-# unchanged, at the same paths, so its numbers cannot disagree with the MethodsX draft. Never edit them
-# here: rerun paper_stats.py on the BOFN branch, then `make bofn-sync`. After that branch merges, use
-# BOFN_REF=origin/main.
-BOFN_REF ?= origin/claude/issue-121-20261127-1913
-BOFN_PATHS = benchmarks/bofn-paper/paper-stats \
-	bofn-methods-article/figures/fig-curves-am.pdf bofn-methods-article/figures/fig-curves-am.png \
-	bofn-methods-article/figures/fig-speedup-am.pdf bofn-methods-article/figures/fig-speedup-am.png
-BOFN_DEPS = $(wildcard ../benchmarks/bofn-paper/paper-stats/*) $(wildcard ../bofn-methods-article/figures/*-am.pdf)
+# The optimizer's synthetic benchmark (the BOFN methods work, issue #121) is reported only in this article
+# (decision M2, 2026-11-28: folded in, no companion paper). ../benchmarks/bofn-paper/paper_stats.py writes
+# paper-stats/ there (numbers.tex: every number as a \stat{key} macro; curves.csv; table-contrasts.tex), and
+# paper_figures.py writes figures/figS-bofn-curves and figures/figS-bofn-speedup here. Never edit those by
+# hand: `make bofn` reruns both.
+BOFN_PY ?= python  # the Python of the benchmark's pinned environment (its requirements.txt)
+BOFN_DEPS = $(wildcard ../benchmarks/bofn-paper/paper-stats/*)
 
-.PHONY: all draft clean-pdf refs figs atomizer bofn-sync bofn-check clean
+.PHONY: all draft clean-pdf refs figs atomizer bofn clean
 
 draft: manuscript.pdf supporting-information.pdf
 
@@ -51,13 +47,9 @@ figs:
 atomizer:
 	python tools/atomizer_analysis.py --runs '$(RUNS)' --out figures/
 
-bofn-sync:
-	git fetch origin $(patsubst origin/%,%,$(BOFN_REF))
-	cd .. && git checkout $(BOFN_REF) -- $(BOFN_PATHS)
+bofn:
+	cd ../benchmarks/bofn-paper && $(BOFN_PY) paper_stats.py && $(BOFN_PY) paper_figures.py
 	python tools/make_figures.py
-
-bofn-check:
-	cd .. && git diff --quiet $(BOFN_REF) -- $(BOFN_PATHS) && echo "optimizer benchmark files match $(BOFN_REF)"
 
 all: refs figs draft clean-pdf
 

@@ -1,7 +1,14 @@
-"""Figures for the BOFN methods write-ups (issue #121), drawn from the paper set.
+"""Figures for the BOFN methods work (issue #121), drawn from the paper set.
 
-    python paper_stats.py      # first: writes paper-stats/*.csv
-    python paper_figures.py    # then: writes ../../bofn-methods-article/figures/*.{pdf,png}
+    python paper_stats.py                # first: writes paper-stats/*.csv
+    python paper_figures.py              # then: the Advanced Materials article's two SI figures,
+                                         #   ../../adv-mater-article/figures/figS-bofn-{curves,speedup}.{pdf,png}
+    python paper_figures.py --methodsx   # also the retired MethodsX companion's figures,
+                                         #   ../../bofn-methods-article/figures/*.{pdf,png}
+
+The work is folded into the Advanced Materials article (issue #120; decision on #121, 2026-11-28), which
+reports it in its Experimental Section and SI Sections S12 and S14. The MethodsX companion is retired: its
+figures are drawn only with --methodsx, so that folder stays as it was left.
 
 Print-oriented: identity never rests on color alone. In the curve figures, hue is
 the acquisition family (blue: KG per $, orange: EI per $, aqua: standard BO, grays:
@@ -26,7 +33,8 @@ from analyze import GRID, curve, optimum
 from paper_stats import KAPPAS, LABEL, OUT as STATS, POLICIES, load_paper
 
 HERE = Path(__file__).parent
-FIG = HERE.parent.parent / "bofn-methods-article" / "figures"
+FIG = HERE.parent.parent / "bofn-methods-article" / "figures"  # the retired MethodsX companion
+AM_FIG = HERE.parent.parent / "adv-mater-article" / "figures"  # the Advanced Materials article (SI S14)
 TEXT, TEXT2, GRIDC = "#191919", "#666666", "#e6e6e6"
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
 STYLE = {
@@ -52,12 +60,13 @@ plt.rcParams.update({
 })
 
 
-def save(fig, name):
-    FIG.mkdir(parents=True, exist_ok=True)
+def save(fig, name, out=None):
+    out = out or FIG
+    out.mkdir(parents=True, exist_ok=True)
     for ext in ("pdf", "png"):
-        fig.savefig(FIG / f"{name}.{ext}", bbox_inches="tight", facecolor="white")
+        fig.savefig(out / f"{name}.{ext}", bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print(f"wrote {FIG / name}.pdf/png")
+    print(f"wrote {out / name}.pdf/png")
 
 
 def read_csv(name):
@@ -73,7 +82,7 @@ def matched_curves(kappa):
     return {p: np.stack([curve(runs[p][s]["rows"], "best_validated") / ys for s in seeds]) for p in POLICIES}, seeds
 
 
-def fig_curves(kinds, name, bands=("pkgfn", "eifn_reuse", "tiered"), labels=LABEL, xlab="New spend ($k)", ylab="Best alloy demonstrated\n(% of optimum)"):
+def fig_curves(kinds, name, bands=("pkgfn", "eifn_reuse", "tiered"), labels=LABEL, xlab="New spend ($k)", ylab="Best alloy demonstrated\n(% of optimum)", out=None):
     """Best alloy demonstrated vs new spend, one panel per kappa (mean over matched seeds).
     Bands: 95% bootstrap interval of the mean (seeds resampled), for the policies in `bands`."""
     fig, axes = plt.subplots(1, 3, figsize=(7.0, 2.55), sharey=True)
@@ -101,7 +110,7 @@ def fig_curves(kinds, name, bands=("pkgfn", "eifn_reuse", "tiered"), labels=LABE
     axes[0].set_ylabel(ylab)
     handles = [plt.Line2D([], [], color=STYLE[p]["color"], ls=STYLE[p]["ls"], lw=1.4, marker=STYLE[p]["marker"], ms=4.5, mec="white", mew=0.8, label=labels[p]) for p in kinds]
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.07), ncol=min(4, len(kinds)), frameon=False, handlelength=2.8, columnspacing=1.4, numpoints=1)
-    save(fig, name)
+    save(fig, name, out)
 
 
 def fig_contrasts(name="fig-contrasts"):
@@ -138,7 +147,7 @@ def fig_contrasts(name="fig-contrasts"):
     save(fig, name)
 
 
-def fig_speedup(name="fig-speedup", over="tiered", labels=LABEL, base=None):
+def fig_speedup(name="fig-speedup", over="tiered", labels=LABEL, base=None, out=None):
     """Spend the baseline needs to reach its own $100k mean, over the policy's spend; 95% matched CI."""
     rows = [r for r in read_csv("speedup") if r["over"] == over]
     kinds = [p for p in POLICIES if p != over]
@@ -173,7 +182,7 @@ def fig_speedup(name="fig-speedup", over="tiered", labels=LABEL, base=None):
     handles = [plt.Line2D([], [], color=KSTYLE[k]["color"], marker=KSTYLE[k]["marker"], ms=4.2, mec="white", mew=0.7, lw=1.2, label=f"κ = {k:g}") for k in KAPPAS]
     handles.append(plt.Line2D([], [], color=TEXT2, marker="<", ms=4.2, lw=0, label="mean never reached it"))
     ax.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.35, 1.0), ncol=4, frameon=False, fontsize=7, numpoints=1, handlelength=1.6, columnspacing=1.0)
-    save(fig, name)
+    save(fig, name, out)
 
 
 def fig_allocation(name="fig-allocation"):
@@ -261,15 +270,19 @@ def graphical_abstract(name="graphical-abstract"):
 
 
 if __name__ == "__main__":
+    import sys
+
     main6 = ("pkgfn", "kgfn", "eifn_reuse", "eifn", "ei", "tiered")
-    fig_curves(main6, "fig-curves")
-    fig_curves(POLICIES, "fig-curves-all", bands=())
-    fig_contrasts()
-    fig_speedup()
-    fig_speedup(name="fig-speedup-over-bo", over="ei")
-    fig_allocation()
-    graphical_abstract()
-    # Advanced Materials versions: the article's wording (screen-then-test) and axis labels as "Quantity [unit]"
+    # The Advanced Materials article's SI figures (S14): the article's wording (screen-then-test) and axis
+    # labels as "Quantity [unit]".
     am = dict(LABEL, tiered="Screen-then-test", tiered_naive="Screen-then-test, no powder reuse")
-    fig_curves(main6, "fig-curves-am", labels=am, xlab="New spend [k$]", ylab="Best alloy demonstrated\n[% of optimum]")
-    fig_speedup(name="fig-speedup-am", labels=am, base="screen-then-test")
+    fig_curves(main6, "figS-bofn-curves", labels=am, xlab="New spend [k$]", ylab="Best alloy demonstrated\n[% of optimum]", out=AM_FIG)
+    fig_speedup(name="figS-bofn-speedup", labels=am, base="screen-then-test", out=AM_FIG)
+    if "--methodsx" in sys.argv[1:]:  # the retired MethodsX companion (issue #121)
+        fig_curves(main6, "fig-curves")
+        fig_curves(POLICIES, "fig-curves-all", bands=())
+        fig_contrasts()
+        fig_speedup()
+        fig_speedup(name="fig-speedup-over-bo", over="ei")
+        fig_allocation()
+        graphical_abstract()
