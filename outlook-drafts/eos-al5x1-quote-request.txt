@@ -1,6 +1,6 @@
 To: store@eos.info
 Cc:
-Subject: Quote request: EOS Aluminium Al5X1 (part no. 9030-0017), 10 kg, Brigham Young University
+Subject: Quote and lead time request: EOS Aluminium Al5X1 (part no. 9030-0017), 10 kg, Brigham Young University
 
 Hello,
 
@@ -17,6 +17,8 @@ Please include in the quotation:
 5. Shipping and handling: the UN number and hazard class, the packaging (container and inert-gas fill), and any storage requirements. Please also send the safety data sheet and tell us what the lot certificate reports (for example, chemistry including oxygen, and particle size distribution).
 
 Two points to check before we order: we will print the powder on a non-EOS research machine, and we will analyze its chemistry and publish the properties we measure. Please let me know if either affects the sale. If U.S. orders go through EOS of North America, please forward this request or tell me whom to contact.
+
+We hope to place the order by December 11, so an early reply would be much appreciated.
 
 Thank you,
 
