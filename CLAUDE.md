@@ -20,37 +20,7 @@ A proposal that needs private files (the real budget, letters, disclosures) keep
 private repo, cloned into the proposal's `private/` folder, which `.gitignore` excludes.
 
 ## Edison Scientific
-
-When waiting on an Edison task in GitHub Actions, NEVER run the polling script in the background (run_in_background, nohup, &, or the Monitor tool) — the runner is destroyed the moment you post your final comment, killing background processes; Monitor counts as background and dies the same way. Also be aware that the agent harness BLOCKS the shell `sleep` builtin in foreground Bash calls (the error message suggests Monitor — do NOT follow that suggestion, it recreates the background-death failure; this killed several past sessions). The pattern that works: put the wait INSIDE a single blocking Python call — Python-side `time.sleep` is not blocked — and run it as ONE foreground Bash call with an explicit long timeout (max 3600000 ms). Run exactly this (adjust only the task-id path):
-
-```bash
-# ONE foreground Bash tool call with timeout: 3600000
-python - <<'EOF'
-import json, os, time
-from edison_client import EdisonClient
-
-client = EdisonClient(api_key=os.environ["EDISON_PLATFORM_API_KEY"])
-task_id = json.load(open("outputs/<...>/_task_id.json"))["task_id"]
-while True:
-    task = client.get_task(task_id=task_id, verbose=True)
-    status = str(task.status)
-    print("status:", status, flush=True)
-    if status in {"success", "fail", "failed", "cancelled", "error"}:
-        break
-    time.sleep(240)
-EOF
-```
-
-Equivalently, run a repo script whose own `while ... time.sleep(...)` loop does the waiting (e.g. `python scripts/explore_case_studies.py stage8-wait`) as a single long-timeout Bash call. Do not post your final comment until results are fetched and committed, or ~45 minutes of wall-clock have elapsed — in which case commit the task-id file and state that a follow-up @claude comment is needed to fetch. If you need to upload files, use analysis query type. See the docs: https://edisonscientific.gitbook.io/edison-cookbook/edison-client. Here is the endpoint you should use: https://api.platform.edisonscientific.com. The API key is `EDISON_PLATFORM_API_KEY`. Don't expose this secret, e.g., by echoing or grepping it. Pass the API key in explicitly:
-
-```
-from edison_client import EdisonClient, JobNames
-client = EdisonClient(api_key=EDISON_PLATFORM_API_KEY)
-```
-
-Whenever you retrieve results (either during the current agent session or during the next session), make sure to fetch and commit all artifacts associated with a trajectory.
-
-If using Edison Analysis, refer to https://docs.edisonscientific.com/edison-client/file-management#upload for instructions on how to upload files. If able to use Context7, to better inform use of EdisonClient, see https://context7.com/future-house/edison-client-docs/llms.txt?tokens=10000
+Load the `edison-scientific` skill for any Edison task (endpoint, client usage, and the exact wait loop). In GitHub Actions, NEVER wait on an Edison task in the background (run_in_background, nohup, &, or the Monitor tool): the runner is destroyed the moment you post your final comment, and Monitor dies the same way. The harness blocks the shell `sleep` builtin in foreground calls and suggests Monitor; do NOT follow that suggestion. Wait inside ONE foreground Bash call whose Python loop does the sleeping, with an explicit long timeout. Do not post your final comment until results are fetched and committed, or ~45 minutes of wall-clock have elapsed — in which case commit the task-id file and state that a follow-up @claude comment is needed to fetch. Never echo or grep `EDISON_PLATFORM_API_KEY`.
 
 ## LaTeX Proposal Build
 
@@ -230,38 +200,16 @@ GH_TOKEN=$GH_READ_PAT_STAGING gh api "repos/sgbaird/agent-staging/contents/<path
   401/403/404, say so and stop; don't rebuild the content some other way.
 
 ## Contributing to CubOS (`vertical-cloud-lab/CubOS` → `Ursa-Laboratories/CubOS`)
-
-[`vertical-cloud-lab/CubOS`](https://github.com/vertical-cloud-lab/CubOS) is the lab's public
-fork of [`Ursa-Laboratories/CubOS`](https://github.com/Ursa-Laboratories/CubOS), the software
-the CubXL runs. Ursa invited a PR for the stir module
-([byu-vcl issue 133](https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-6695975301)).
-`CUBOS_FORK_PAT` (job env in `.github/workflows/claude.yml`) is a fine-grained PAT with
-Contents: read/write on the fork and nothing else.
-
-**The token can push to the fork but cannot open the PR on Ursa.** GitHub doesn't let a
-fine-grained PAT contribute to a public repo whose org the token's user isn't a member of. So the
-last step is a link that a person clicks, and the PR opens under their name.
-
-1. **Sync the fork, then branch from upstream `main`.** Work in `/tmp`, never in this checkout:
-   ```
-   GH_TOKEN=$CUBOS_FORK_PAT gh api -X POST repos/vertical-cloud-lab/CubOS/merge-upstream -f branch=main
-   git clone https://github.com/vertical-cloud-lab/CubOS.git /tmp/CubOS && cd /tmp/CubOS
-   git checkout -b claude/dal-<issue>-<slug>
-   ```
-2. **Follow CubOS's own rules.** Read its `CONTRIBUTING.md`, `AGENTS.md` and `CLAUDE.md`, and
-   run its tests before pushing. The CubXL runs CubOS `496819c` plus the patches in byu-vcl's
-   [`cubos/patches/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/main/cubos/patches).
-   Port a change onto current upstream `main`; don't send a patch against `496819c`.
-3. **Push the branch to the fork:**
-   `git push https://x-access-token:$CUBOS_FORK_PAT@github.com/vertical-cloud-lab/CubOS.git claude/dal-<issue>-<slug>`.
-   Never push to the fork's `main` or force-push a branch someone has opened a PR from. The
-   token has no Workflows permission, so leave `.github/workflows/` alone.
-4. **Hand over the PR link** in your comment, with the title and body ready to paste:
-   `https://github.com/Ursa-Laboratories/CubOS/compare/main...vertical-cloud-lab:CubOS:<branch>?expand=1`.
-   Say who should click it: by default the person who pinged you.
+`CUBOS_FORK_PAT` can push branches to the lab's public fork
+[`vertical-cloud-lab/CubOS`](https://github.com/vertical-cloud-lab/CubOS) of
+[`Ursa-Laboratories/CubOS`](https://github.com/Ursa-Laboratories/CubOS), the software the CubXL
+runs, but it cannot open the PR on Ursa: a person clicks a compare link, and the PR opens under
+their name. **Load the `cubos-fork` skill** for the sync, branch, test, push and hand-over steps.
 
 - **Only push to the fork when the person pinging you asks for a CubOS change or PR**, never as
   a side effect of other work.
+- Never push to the fork's `main` or force-push a branch someone has opened a PR from. The
+  token has no Workflows permission, so leave `.github/workflows/` alone.
 - **Ursa is outside the lab, and its repo is public.** The rules in "This repository is public"
   apply to the code, commit messages and PR text. Also leave out links that won't resolve for
   Ursa (ME orders, private repos), and keep lab-specific configs (deck files, the CubXL's
@@ -270,167 +218,47 @@ last step is a link that a person clicks, and the PR opens under their name.
   say so and stop. It expires 2027-11-10.
 
 ## YouTube uploads
+`YOUTUBE_UPLOAD_TOKEN_PICKLE_B64` (repo secret) can upload to and list the **BYU Vertical Cloud
+Lab** channel, but cannot delete or edit. Full control (delete, edit, playlists, captions) exists
+only in `@claude-youtube` runs, which sgbaird starts and approves. **Load the `youtube-uploads`
+skill** for the helper commands, the source link, and minting tokens.
 
-`YOUTUBE_UPLOAD_TOKEN_PICKLE_B64` (repo secret, job env in `claude.yml`) is a base64
-`token.pickle` for the **BYU Vertical Cloud Lab** channel, the same one byu-vcl uses. Its scopes
-are `youtube.upload` + `youtube.readonly` only: it can upload and list, but cannot delete or edit.
-Use it through `youtube/yt_service.py` (`pip install -r youtube/requirements.txt`):
-
-```bash
-python youtube/yt_service.py                                  # which channel, which scopes
-python youtube/yt_service.py upload clip.mp4 --title "M2 walls, build 1"
-```
-
-Uploads default to public; pass `--privacy unlisted` or `--privacy private` when asked. Since
-2026-11-02 YouTube no longer locks uploads from unaudited API projects to private
-([revision history](https://developers.google.com/youtube/v3/revision_history)), so the privacy set at upload
-sticks; changing it afterwards needs the full-control token below or YouTube Studio. Never
-decode, print or commit either token.
-
-In a GitHub Actions run the helper appends `Requested in <link>` to the description: the
-exact comment, review or issue that started the run, read from `$GITHUB_EVENT_PATH`.
-`--no-source-link` (or `source_link=False`) skips it.
-
-**Full control (delete, edit, playlists, captions)** is `YOUTUBE_TOKEN_PICKLE_B64`, an
-environment secret of `youtube-admin`, read only by `.github/workflows/claude-youtube.yml`
-(`python youtube/yt_service.py --full`). Same three gates as byu-vcl: the job starts only for
-`@claude-youtube` posted by sgbaird; the environment requires sgbaird to approve each run
-(Actions → the waiting run → *Review deployments*); and it deploys only from `main`. `claude.yml`
-skips any text containing `@claude-youtube`, since that tag also contains `@claude`.
-
-Both tokens are minted from byu-vcl (it holds the OAuth client and
-`youtube/generate_youtube_token.py`, which hardcodes byu-vcl as its target). To write one here
-instead, from a byu-vcl checkout with `youtube/client_secret.json` in place, sign in as the lab
-account and pick **BYU Vertical Cloud Lab**:
-
-```bash
-python -c "import sys; sys.path.insert(0, 'youtube'); import generate_youtube_token as g; g.REPO = 'vertical-cloud-lab/digital-alloy-lab'; sys.argv = ['g', '--profile', 'full', '--to-github']; g.main()"
-```
+- Uploads default to **public**, and the privacy set at upload sticks: pass `--privacy unlisted`
+  or `--privacy private` when asked.
+- Never decode, print or commit either token.
 
 ## The atomizer camera Pis (`rpi-5-3ray`, `rpi-5-6ktj`, `rpi-zero2w-ex3f`) over Tailscale
+Three lab Pis (the atomizer control panel, the atomizer HMI, and the full-room livestream) are
+reachable over Tailscale SSH. `claude.yml` already joins every run to the tailnet, so run
+`tailscale status` to confirm, and do not run `tailscale up` or mint keys yourself. **Load the
+`atomizer-pis` skill** for the variable names, connection commands, what the policy allows, and
+adding a Pi.
 
-Three Raspberry Pis are on the lab tailnet, and their variables are named for what each one
-watches:
-
-| Role | Hostname / login / sudo password | Tag |
-|---|---|---|
-| Atomizer control panel | `PANEL_CAM_HOSTNAME` / `PANEL_CAM_USERNAME` / `PANEL_CAM_PASSWORD` | `tag:rpi-5-3ray` |
-| Atomizer HMI | `HMI_CAM_HOSTNAME` / `HMI_CAM_USERNAME` / `HMI_CAM_PASSWORD` | `tag:rpi-5-6ktj` |
-| Full-room livestream (formerly the OT-2 stream cam) | `ROOM_CAM_HOSTNAME` / `ROOM_CAM_USERNAME` / `ROOM_CAM_PASSWORD` | `tag:rpi-zero2w-ex3f` |
-
-Hostnames and usernames are repo variables, passwords are secrets. If a Pi is repurposed, rename
-its variables; its hostname and tag stay. The panel and HMI Pis are for grabbing a still on
-demand (`rpicam-still` over SSH) to read the panel or HMI; **do not attach those images to
-issues or PRs unless asked**, since this repo is public. The room camera also carries
-`tag:ot2-stream-cam`, which tensegrity-optimization CI still uses to reach it. **This repo is public: never print a hostname, username, password, or a Pi's IP or MAC
-addresses in comments, commits, or logs.** Treat them as shared lab hardware.
-Inspect read-only first (`systemctl status`, `journalctl`, `crontab -l`) before changing
-anything, and restart services only when necessary. Changes made on the Pi (packages, systemd
-units, udev rules, cron, config) do not live in this repo, so record them here so they can be
-reproduced.
-
-**How CI gets on the tailnet.** `claude.yml`'s `Connect to Tailscale` step joins every session
-as an ephemeral node carrying `tag:rpi-5-3ray`, `tag:rpi-5-6ktj` and `tag:rpi-zero2w-ex3f`, so
-you are already on the tailnet; run
-`tailscale status` to confirm, and do not run `tailscale up` or mint keys yourself. The step
-uses a Tailscale **federated identity** (GitHub OIDC), so no Tailscale secret is stored:
-Tailscale checks the job's OIDC subject against
-`repo:vertical-cloud-lab@228975003/digital-alloy-lab@1421253647:*` (GitHub's immutable subject
-format, with org and repo IDs) and issues a key carrying exactly `tag:rpi-5-3ray`,
-`tag:rpi-5-6ktj` and `tag:rpi-zero2w-ex3f`. **The identity issues keys only for its exact tag
-set**, so every workflow's `tags:` must list all three; adding a Pi means a tailscale-policy PR for its tag, tagging the device,
-then, back to back, adding the tag to the trust credential and to `tags:` in both workflows.
-`TS_OAUTH_CLIENT_ID` and `TS_AUDIENCE` are stored as secrets, though Tailscale says neither is
-secret. The step has `continue-on-error`, so if `tailscale status` fails, check that step's log
-before anything else. The manual **Tailscale check** workflow (`tailscale-check.yml`) is the
-read-only proof of the whole path: it joins, prints the runner's tags, checks each Pi's
-`tcp:22`, and logs in over SSH to each Pi whose `*_USERNAME` is set.
-
-**What the policy allows.** The policy lives in
-[`vertical-cloud-lab/tailscale-policy`](https://github.com/vertical-cloud-lab/tailscale-policy)
-(`policy.hujson`, edited by PR). CI may reach each Pi on `tcp:22` only, and Tailscale SSH
-accepts it as a non-root user; use `sudo` on the Pi for root. The Pis cannot reach each other. A service on a Pi (a web UI, a stream) is unreachable from a runner until a port is added
-to its tag's grant, so bind new services to `127.0.0.1` and reach them over SSH. Keep
-`tag:tailscale-ssh` off these Pis: its `check` rule would give every tailnet member root.
-
-**Connecting.** Tailscale SSH is authorized by the policy, not by keys:
-
-```bash
-ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$PANEL_CAM_USERNAME@$PANEL_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
-ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$HMI_CAM_USERNAME@$HMI_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
-ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new "$ROOM_CAM_USERNAME@$ROOM_CAM_HOSTNAME" 'hostname >/dev/null && uptime -p && id -un'
-```
-
-If SSH is refused (`tailnet policy does not permit you to SSH to this node`), the fix is a
-policy or tag change only the tailnet admin can make; report it and stop. sudo is
-password-gated: feed the password over stdin, and always pass `-k`, as in
-`ssh … "sudo -S -k -p '' <cmd>" <<< "$PANEL_CAM_PASSWORD"`. Without `-k`, a credential cached by any
-recent `sudo` (Raspberry Pi OS caches it globally for 15 minutes) lets sudo skip reading stdin,
-and the password is then read by whatever runs next, for example as a shell command whose
-"command not found" error echoes it back.
+- **This repo is public: never print a hostname, username, password, or a Pi's IP or MAC
+  addresses in comments, commits, or logs.** Do not attach panel or HMI images to issues or PRs
+  unless asked.
+- Treat them as shared lab hardware. Inspect read-only first (`systemctl status`, `journalctl`,
+  `crontab -l`) before changing anything, restart services only when necessary, and record
+  changes made on a Pi in this repo so they can be reproduced.
+- sudo is password-gated: feed the password over stdin and always pass `-k`
+  (`sudo -S -k -p '' <cmd>`). Without `-k`, a cached credential lets sudo skip reading stdin,
+  and the password is read by whatever runs next, which can echo it back.
+- If SSH is refused, the fix is a policy or tag change only the tailnet admin can make; report
+  it and stop. Keep `tag:tailscale-ssh` off these Pis.
 
 ## Onshape: signing in through the browser (`ONSHAPE_USERNAME` / `ONSHAPE_PASSWORD`)
-
-`ONSHAPE_USERNAME` and `ONSHAPE_PASSWORD` (job env in `.github/workflows/claude.yml`) are the
-login of the lab's shared Onshape account. It has member privileges in the lab's Onshape
-company, signs in with e-mail and password, and has no two-factor step (checked 2026-11-09).
-Use it to open, export (STL, STEP, Parasolid) or search lab documents that aren't public, such
-as a link someone posts in an issue. The same values are in every core VCL repo; set or rotate
-them in all of them together.
-
-This repo has no Onshape API key, so the browser is the only way to reach a private document.
-Public documents can still be read through the API without a key.
-
-**The route that works** is the one byu-vcl used on 2026-09-26
-([PR 234](https://github.com/vertical-cloud-lab/byu-vcl/pull/234#issuecomment-5842335279)):
-headed Chrome on a virtual display on the runner, with its traffic sent out through a lab Pi
-over an SSH SOCKS tunnel, so that Onshape sees the BYU network instead of a datacenter. Its
-rig script is on that PR's branch; fetch it pinned, into `/tmp`, never into this checkout:
-
-```bash
-B=https://raw.githubusercontent.com/vertical-cloud-lab/byu-vcl/49677cfff31a67765d9182c01765bfa994a7545d/ot2-overhead-camera/lid-mount/onshape
-mkdir -p /tmp/onshape-rig/record /tmp/onshape-rig/pi
-curl -fsSL "$B/record/rig.sh" -o /tmp/onshape-rig/record/rig.sh && chmod +x /tmp/onshape-rig/record/rig.sh
-curl -fsSL "$B/pi/xshot.py" -o /tmp/onshape-rig/pi/xshot.py
-/tmp/onshape-rig/record/rig.sh start
-/tmp/onshape-rig/record/rig.sh check    # the tunnel's exit network (ASN and org only), and a screenshot of the display
-```
-
-`rig.sh start` brings up Xvfb on `:99`, the tunnel on `127.0.0.1:1080` and Chrome with DevTools
-on `127.0.0.1:9222`. Attach with Playwright's `chromium.connect_over_cdp("http://127.0.0.1:9222")`.
-
-The tunnel goes through the CubXL Pi (`CUBXL_PI_USERNAME` / `CUBXL_PI_HOSTNAME`), as on
-2026-09-26. The Pi only relays traffic: nothing is installed or written on it. If it is off
-the tailnet, any other Pi this run can reach will do (set `PI_USER` and `PI_HOST`).
-
-Signing in ([`sign_in()` in `onshape_ui.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/49677cf/ot2-overhead-camera/lid-mount/onshape/onshape_ui.py#L255-L276), selectors checked live):
-
-1. Go to `https://cad.onshape.com/signin`. Click `input[name='username']`, type the e-mail and
-   click `button.continue-button`.
-2. Click `input[name='password']`, type the password and click `button.os-signin-button`.
-3. Wait up to 60 s for the URL to contain `/documents`.
+`ONSHAPE_USERNAME` and `ONSHAPE_PASSWORD` are the login of the lab's shared Onshape member
+account (the same values are in every core VCL repo; set or rotate them in all of them
+together). This repo has no Onshape API key, so a private document means signing in through a
+browser tunnelled out through a lab Pi. **Load the `onshape-browser` skill before opening
+Onshape**: it has the rig script, sign-in selectors, export steps and clean-up.
 
 - **Read the values from the environment inside the script.** Never print them, pass them as
-  command-line arguments, or take a screenshot while the form is filled in. Only take
-  screenshots after you reach `/documents`.
-- **Stop at the first failure: don't retry in a loop.** That covers a reCAPTCHA, a code
-  prompt (`input[name='totpCode']`) and an error message. Take one screenshot, then report
-  what you saw. Repeated failed sign-ins can lock the account, and every repo uses it.
-- **To export,** use Onshape's own Export dialog (right-click the part or tab, then *Export*).
-  The browser saves the file, so set a download directory under `/tmp`. Driving that dialog
-  in headless Chrome worked on
-  [digital-alloy-lab PR 174](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/174#issuecomment-6532349145).
-- **Sketching and modelling are WebGL on a canvas.** DOM selectors don't reach the geometry,
-  so use pointer moves and drags at screen coordinates, with a screenshot between moves.
-  byu-vcl's `onshape_ui.py` has the techniques that worked.
-- **Keep sessions short.** Do only what the request needs. Onshape's terms forbid automated
-  access (§4(a)(ix)), so use the REST API whenever it can do the job.
-- **Only open Onshape in the tunnelled browser.** The tunnel relays everything the browser
-  loads, so any other site would reach the Pi's network too.
-- **Clean up every time:** sign out from Onshape's user menu (*Sign out*). The redirect
-  lags by a few seconds: wait about 5 s before checking that `/documents` sends you to
-  `/signin`, or check that `/api/v6/users/sessioninfo` returns 204. Then run `rig.sh stop`,
-  which deletes the browser profile, **in a Bash call of its own**. Its `pkill -f` patterns
-  also match any shell whose command line contains the same text, so a `pgrep` naming the
-  profile path in the same call gets that shell killed (digital-alloy-lab PR 180, 2026-11-10).
-  Never save cookies or storage state outside `/tmp`, and never commit them.
+  command-line arguments, or take a screenshot while the form is filled in.
+- **Stop at the first failure: don't retry in a loop** (a reCAPTCHA, a code prompt, an error
+  message). Repeated failed sign-ins can lock the account, and every repo uses it.
+- **Keep sessions short** and use the REST API whenever it can do the job: Onshape's terms
+  forbid automated access (§4(a)(ix)).
+- **Only open Onshape in the tunnelled browser**, since the tunnel relays everything it loads.
+- **Clean up every time:** sign out, then run `rig.sh stop` in a Bash call of its own. Never
+  save cookies or storage state outside `/tmp`, and never commit them.
