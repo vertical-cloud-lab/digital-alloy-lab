@@ -3,7 +3,7 @@
 **Working title:** *Closing the Loop from Custom Powder to Printed Part: Cost-Aware Discovery of Supply-Secure
 Printable Aluminum Alloys* ("supply-secure" depends on D9)
 
-**Status on 2026-11-27:**
+**Status on 2026-11-27** (the BOFN fold-in updated on 2026-11-28):
 - **What exists:** a planning draft. The manuscript has a drafted introduction, a claim for each Results subsection, an
   Experimental Section skeleton filled from the run records, an SI skeleton numbered as in the figure plan, 76 references (69 checked against Crossref or arXiv, 7 vendor data sheets checked by hand),
   and four draft panels drawn from data that already exist (Fig. 1a, Fig. 5c's frame, Fig. 6b's layout, Figure S1).
@@ -117,7 +117,7 @@ need TeX Live with biblatex-chem, biber and latexmk, plus Python with requests a
 | D10 | Freeze the design space: Si in or out (EDS limit raised at the kickoff), and order Zr feedstock (5 of the 9 proposed seeds need it; not on the order) | The seeds and the screen depend on it |
 | D11 | Where data and code are deposited (e.g. Zenodo, with DOIs reserved only at submission) | The Data Availability Statement |
 | **M7** | **The live campaign's acquisition function** (from issue #121): pKGFN (the partial-evaluation knowledge gradient per cost) or BOFN with powder reuse (network EI per cost, new design or reprint) | Both are written out with their evidence in [`campaign2-preregistration.md`](campaign2-preregistration.md); this folder doesn't pick. pKGFN gave the only resolved early lead over full-chain evaluation and stops candidates at every step, but tied for the lowest $100k mean when the screen was right. BOFN with powder reuse is robust across κ, but its gain over full-chain BOFN isn't resolved at any κ, and it never stops a candidate before printing, which narrows the novelty sentence and Fig. 5a. Decide before the pre-registration is frozen (June 2027) |
-| M2 | **Decided (Sterling, Nov 28):** the BOFN methods work (issue #121) is folded in here; no MethodsX or other companion | The companion switch is gone from `preamble.tex`; the method is in the Experimental Section, the rest in SI S12 and S14. Nothing to disclose for #121 in the cover letter |
+| M2 | **Decided ([Sterling on #121](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7245414125), Nov 28):** the BOFN methods work is folded in here; no MethodsX or other companion | The companion switch is gone from `preamble.tex`; the method is in the Experimental Section, the rest in SI S12 and S14. Nothing to disclose for #121 in the cover letter |
 | M8 | **Decided (Sterling, Nov 27):** with a right screen, screen-then-test wins; 95 % intervals throughout | §2.6, abstract, limits, conclusion, outline §2 and §6, the pre-registration (H2 and its expectation) |
 | D12 | CLAUDE.md bars naming staff of partner companies "or at national labs". This folder withholds the author lists of cited papers by AMAZEMET and Thermo-Calc staff, but lists national-lab authors of published papers as ordinary citations. OK? | The bibliography is in a public repo |
 

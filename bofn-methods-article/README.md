@@ -1,7 +1,7 @@
 # BOFN methods write-ups (issue #121): retired
 
 > **Retired on 2026-11-28. Don't work on anything in this folder.** Sterling decided on
-> [#121](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7245421290) to fold the BOFN
+> [#121](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7245414125) to fold the BOFN
 > methods work into the *Advanced Materials* article (issue #120), with no MethodsX or other companion paper
 > (the article's decision M2). That article is now the only write-up, and its text is canonical:
 >
