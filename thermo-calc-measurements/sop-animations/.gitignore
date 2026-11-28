@@ -1,5 +1,6 @@
 vl/
 out/clean/
+out/hd/
 .cache/
 .frames/
 __pycache__/
@@ -8,3 +9,9 @@ __pycache__/
 refs/**/*.jpg
 refs/**/*.png
 refs/**/*.webp
+# full-size renders stay on the runner (the 1080p long-form goes to YouTube); out/720p/ has each SOP, narrated
+out/mp4/
+out/gallery/
+out/*_c[0-9]*.gif
+out/*_c[0-9]*.json
+out/*_still.png

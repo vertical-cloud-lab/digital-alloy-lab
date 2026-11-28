@@ -88,7 +88,7 @@ def tts(lines: list[dict]) -> list[Path]:
 def load_narration() -> list[dict]:
     """Every narration line, SOP by SOP in the long-form's order (narration/sop0N.json, then narration.json)."""
     lines = []
-    for p in SOPS:
+    for p in ["longform", *SOPS]:                      # narration/longform.json: the intro and outro cards
         f = NARRATION_DIR / f"{p}.json"
         if f.exists():
             lines += json.loads(f.read_text())
@@ -207,7 +207,7 @@ def build():
         if not f.exists():
             raise SystemExit(f"missing {f}")
     info = {p: probe(f) for p, f in zip(parts, files)}
-    metas = {p: json.loads((OUT / f"{p}.json").read_text()) for p in SOPS}
+    metas = {p: json.loads((OUT / f"{p}.json").read_text()) for p in parts if (OUT / f"{p}.json").exists()}
     # ---------------------------------------------------------------------------- narration, and the holds it needs
     lines = load_narration()
     plans = {}
@@ -215,8 +215,10 @@ def build():
         import soundfile as sf
         wavs = tts(lines)
         durs = [sf.info(str(w)).duration for w in wavs]
-        for p in SOPS:
+        for p in parts:
             idx = [i for i, ln in enumerate(lines) if ln["sop"] == p]
+            if not idx:
+                continue
             plans[p] = plan_sop(metas[p], [lines[i] for i in idx], [durs[i] for i in idx])
             for q, i in zip(plans[p]["placed"], idx):
                 q["wav"] = wavs[i]
@@ -246,7 +248,7 @@ def build():
     if plans:
         import soundfile as sf
         track = np.zeros(int((total + 2.0) * SR), np.float32)
-        for p in SOPS:
+        for p in [q for q in parts if q in plans]:
             for q in plans[p]["placed"]:
                 y, sr = sf.read(str(q["wav"]), dtype="float32")
                 rms = float(np.sqrt(np.mean(y ** 2))) or 1e-6
