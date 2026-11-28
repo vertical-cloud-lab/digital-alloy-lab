@@ -22,8 +22,11 @@ cost-aware discovery of supply-secure printable aluminum alloys}
 \note{Skeleton, numbered as in figure-plan.md (S1--S18). Each section names the
 record it will be built from; see results-needed.md. S12 and the synthetic part
 of S14 report the BOFN methods work (issue \#121), which is folded into this
-article with no companion paper (decision M2, 2026-11-28). Every number in them
-is a \code{\stat} macro from \code{benchmarks/bofn-paper/paper-stats/numbers.tex}.}
+article with no companion paper (decision M2, 2026-11-28). Their statistics are
+\code{\stat} macros from \code{benchmarks/bofn-paper/paper-stats/numbers.tex}; a
+few fixed values are typed in from \code{SUMMARY.md}, \code{PORT.md} and the run
+files (the seed-alloy range, 65\%, the Monte Carlo reruns, the 9-seed example
+and the any-alloy variant's older runs) and do not update with that file.}
 
 \section{Atomization runs, and where the melt met the plate}
 \label{sec:Sruns}
@@ -231,7 +234,7 @@ policy: \stat{k1-n} at $\kappa=1$, \stat{k05-n} at $\kappa=0.5$ and
 \stat{k0-n} at $\kappa=0$, the same seeds for every policy. Differences are
 means over matched seeds, with 95\% percentile bootstrap intervals (10,000
 draws) that resample seeds jointly for both policies.\cite{efron1993} The
-speed-up over a baseline is the spend at which the baseline's mean curve reaches
+spend ratio (speed-up) over a baseline is the spend at which the baseline's mean curve reaches
 its own \$100k mean, divided by the spend at which the policy's mean curve
 reaches it. Matching pays where the shared start varies most: at $\kappa=1$,
 where the best seed alloy ranges from below zero to 84\% of the optimum, the
@@ -281,12 +284,15 @@ of \stat{k05-n} seeds but not resolved (\stat{k05-eifn-tiered-v100} points,
 \stat{k05-eifn-tiered-v100-ci}), and pKGFN trailed
 (\stat{k05-pkgfn-v100-mean}\%). A variant of pKGFN that may atomize alloys it
 has not simulated, valuing a new powder by atomizing and printing it as one
-move, reached \stat{k0-pkgfn_free-v100-mean}\% at $\kappa=0$
+move, reached \stat{k0-pkgfn_free-v100-mean}\% at \$100k at $\kappa=0$
 (\stat{k0-pkgfn_free-pkgfn-v100} points over pKGFN,
 \stat{k0-pkgfn_free-pkgfn-v100-ci}) and \stat{k05-pkgfn_free-v100-mean}\% at
-$\kappa=0.5$. It also changes pKGFN's Monte Carlo settings, so which change
-helps is not known, and at $\kappa=1$ it has only older runs that predate a cost
-fix, so it is not compared there.
+$\kappa=0.5$. It also uses lighter settings (32 Monte Carlo samples and 10
+candidates per step, against 64 and 16), so which change helps is not known. At
+$\kappa=1$ it has only older runs that predate a cost fix, so it is not
+compared there; those runs had it below pKGFN, at 51\% against
+\stat{k1-pkgfn-v25-mean}\% at \$25k and 82\% against
+\stat{k1-pkgfn-v100-mean}\% at \$100k.
 
 \paragraph{Validation.} Reruns of the stored runs with the pinned environment
 matched them action for action (the same step at the same spend at every
@@ -295,8 +301,9 @@ decision, and the same scores to within $10^{-9}$): 140 of 140 at $\kappa=1$,
 recomputation to within $10^{-13}$, and none of the 62,350 Gaussian-process fits
 failed. Every run records its settings, every purchase with its inputs, the
 code's git commit and the versions of Python (3.12), PyTorch (2.14.1), BoTorch
-(0.18.1), GPyTorch (1.15.2), NumPy (2.5.3) and SciPy (1.18.1), which the code
-pins; bit-level agreement has been checked on Linux x86-64 only. The
+(0.18.1), GPyTorch (1.15.2), NumPy (2.5.3) and SciPy (1.18.1); the code's
+requirements file pins the packages. Reproduction has been checked on Linux
+x86-64 only. The
 code, every run record and the statistics are openly available
 (\code{benchmarks/bofn-paper} in the article's repository).
 
@@ -306,7 +313,8 @@ the screen wrong, so the results describe this network at these assumed costs.
 Observations are noise-free, decisions are sequential, and each build carries
 one parameter set. The knowledge-gradient results are those of this
 implementation at these settings (discrete candidate pools, a one-step
-look-ahead, simulated alloys only), not of the knowledge gradient in general.
+look-ahead and, for pKGFN, simulated alloys only), not of the knowledge gradient
+in general.
 With 16--20 seeds, percentile bootstrap intervals can under-cover, the spend
 ratio is read off a \$250 grid of spend, so its intervals are coarse, and no
 correction is made for the number of comparisons. Fewer seeds can mislead: on the first 9 seeds at
@@ -319,9 +327,10 @@ looked level with screen-then-test (87\%); on all 16 it averaged
 \includegraphics[width=\linewidth]{figures/figS-bofn-curves.pdf}
 \caption{\textbf{Best alloy demonstrated against new spend on the synthetic
 workflow.} Means over matched seeds; bands are 95\% bootstrap intervals of the
-mean for pKGFN, BOFN with powder reuse and screen-then-test. Solid lines choose
-the step (partial evaluation); dashed lines run the whole chain. Blue: knowledge
-gradient per dollar; orange: expected improvement (per dollar).}
+mean for pKGFN, BOFN with powder reuse and screen-then-test. Blue: knowledge
+gradient per dollar; orange: network expected improvement (per dollar); aqua:
+standard BO; gray: screen-then-test. For the network policies, solid lines choose
+the step (partial evaluation) and dashed lines run the whole chain.}
 \label{figS:curves}
 \end{figure}
 
