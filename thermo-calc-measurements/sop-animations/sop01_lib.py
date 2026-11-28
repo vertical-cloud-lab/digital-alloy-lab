@@ -42,6 +42,36 @@ STA_OP_X = -60.0                  # ... left of the sensor, between it and the t
 JAR_D, JAR_H, JAR_LID = 58.0, 76.0, 16.0      # the lab's 125 mL powder jar (vl/r8_store.py JARS)
 
 
+FRONT_Y = -380.0                  # the worktop's front edge
+
+
+def arc(a, b, u, lift=150.0):
+    """The point u of the way from a to b. A path that crosses the worktop's front edge bows up over it (a quadratic
+    Bezier whose control point is `lift` mm over the worktop at the edge), so a hand never cuts through the edge."""
+    a = np.asarray(a, float)
+    b = np.asarray(b, float)
+    e = FRONT_Y - 40.0
+    if (a[1] - e) * (b[1] - e) >= 0.0 and min(a[2], b[2]) > BH + 40.0:
+        return a + (b - a) * u
+    c = (a + b) / 2.0
+    c[2] = max(c[2], BH + lift, max(a[2], b[2]) - 50.0)     # up to a high point: stay high over what is under it
+    if (a[1] - e) * (b[1] - e) < 0.0:
+        c[1] = e
+    return (1 - u) ** 2 * a + 2 * u * (1 - u) * c + u ** 2 * b
+
+
+def over_edge(op, side, target, lift=150.0):
+    """path(u) for Op.reach: the hand from where it is now to `target` (a point or u -> point), over the edge."""
+    st = {}
+
+    def path(u):
+        if "a" not in st:
+            st["a"] = np.asarray(op.p.hand_point(side), float)
+        b = target(u) if callable(target) else target
+        return arc(st["a"], b, u, lift)
+    return path
+
+
 def attach(sc, child: str, parent: str | None):
     """Re-parent a group, keeping where it is in the world."""
     w = sc.world(child)
@@ -97,7 +127,7 @@ class Lab:
         c = M.CRUCIBLE
         # the crucible tray: a dark block with eight pockets (crucibles A, B, the reference R, C for a chip; lids)
         tray = LM.Model("cru_tray", "crucible tray")
-        blk = LM.box(-56, -18, 0, 56, 18, 8)
+        blk = LM.box(-80, -18, 0, 56, 18, 8)          # a plain grip end at the left, clear of the pockets
         self.pocket = []
         for i in range(8):                       # four pockets for crucibles; the four lids lie on the top beside them
             x, y = -30.0 + 11.0 * i + (4.0 if i >= 4 else 0.0), 0.0
@@ -115,6 +145,9 @@ class Lab:
         prop(sc, "spatula", M.spatula_model(), T((TOOLS[0] + 20, TOOLS[1] + 45, BH)) @ R((0, 0, 1), 160))
         prop(sc, "bottle", M.wash_bottle_model(), T((BOTTLE[0], BOTTLE[1], BH)) @ R((0, 0, 1), 20))
         prop(sc, "stds", M.standards_model(), T((STDS[0], STDS[1], BH)))
+        for n in sc.members("stds"):                  # the box mid grey, so it reads on the black worktop
+            if "dsc_dark" in n:
+                sc.color[n] = (0.50, 0.53, 0.57)
         wipe = LM.Model("wipe", "lint-free wipe")
         wipe.add("wipe", LM.box(-55, -40, 0, 55, 40, 0.3), "dsc_paper")
         prop(sc, "wipe", wipe, T((CHIPS[0] + 12, CHIPS[1], BH)))
@@ -212,28 +245,41 @@ class Op:
             self.hands.update(kw["hands"])
         self.p.set(**kw)
 
-    def walk(self, x1, y1=None, hd1=None, look=None, lane=WALK_Y):
+    def walk(self, x1, y1=None, hd1=None, look=None, lane=WALK_Y, turn=1.0):
         """update(u): walk in steps to (x1, y1), turning to hd1. Over a longer walk the path bows out to y = lane, clear
         of the bench's kick plate (a stride reaches 350 mm ahead of the hips); the gait's phase follows the distance
-        actually walked, frame by frame, so the feet don't slide."""
+        actually walked, frame by frame, so the feet don't slide. On a walk longer than 300 mm the body turns to face
+        the way it goes (by `turn`: 1 fully, 0.5 half way, for a walk with something carried in front) over the first
+        fifth and back to face hd1 over the last, so the strides point where the feet go."""
         y1 = self.y if y1 is None else y1
         st = {}
+
+        def pos(u):
+            x = st["x0"] + (x1 - st["x0"]) * u
+            y = st["y0"] + (y1 - st["y0"]) * u
+            if st["L"] > 300.0 and lane is not None:
+                y = y + (min(lane, y) - y) * min(1.0, 2.2 * math.sin(math.pi * u))
+            return x, y
 
         def up(u):
             if not st:
                 st.update(x0=self.x, y0=self.y, hd0=self.hd, ph=self.phase, last=(self.x, self.y), d=0.0)
                 st["L"] = math.hypot(x1 - st["x0"], y1 - st["y0"])
             L = st["L"]
-            x = st["x0"] + (x1 - st["x0"]) * u
-            y = st["y0"] + (y1 - st["y0"]) * u
-            if L > 300.0 and lane is not None:
-                y = y + (min(lane, y) - y) * min(1.0, 2.2 * math.sin(math.pi * u))
+            x, y = pos(u)
             st["d"] += math.hypot(x - st["last"][0], y - st["last"][1])
             st["last"] = (x, y)
             ph = st["ph"] + 2 * math.pi * st["d"] / Person.STRIDE
             Lw = max(L, 1.0)
             amp = min(1.0, st["d"] / 250.0, max(0.0, (Lw - L * u) / 250.0)) if L > 1 else 0.0
             hd = st["hd0"] + ((hd1 if hd1 is not None else st["hd0"]) - st["hd0"]) * u
+            if L > 300.0 and turn > 0:
+                xa, ya = pos(max(0.0, u - 0.02))
+                xb, yb = pos(min(1.0, u + 0.02))
+                go = math.degrees(math.atan2(-(xb - xa), (yb - ya)))     # 0 = facing +y, as Person's hd
+                d = (go - hd + 180.0) % 360.0 - 180.0
+                w = S.ease(min(1.0, u / 0.2, (1.0 - u) / 0.2)) * turn
+                hd = hd + d * w
             self.x, self.y, self.hd, self.phase = x, y, hd, ph
             self.p.set(x=x, y=y, hd=hd, phase=ph, amp=max(0.0, amp), look=look)
         return up

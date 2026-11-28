@@ -441,7 +441,9 @@ def onh_analyzer() -> Instrument:
     cab = box(x0, yf, 15.0, W / 2, -yf, H - p["lid_h"])
     bay = box(bay_x0, yf - 1, bz0 - 8, W / 2 - 30, yf + 230, hz0 + 30)
     hollow = box(x0 + t, yf + t, 15 + t, W / 2 - t, -yf - t, H - p["lid_h"] - t)
-    head_cut = box(g["hx0"] - 1, yf - 1, hz0 - 1, g["hx1"] + 1, g["yh"] + 221, hz1 + 1)
+    # the cut for the loading head runs 110 mm above it, so its sample port (30 mm behind the cabinet's face) is open
+    # from the front, as on the ONH836, where samples go into the head's top
+    head_cut = box(g["hx0"] - 1, yf - 1, hz0 - 1, g["hx1"] + 1, g["yh"] + 221, hz1 + 110)
     well_cut = cyl(126.0, bz0, x=fx, y=fy, z=0.0)
     shell.add("cabinet", cab.cut(bay).cut(hollow).cut(head_cut).cut(well_cut), "leco_white")
     shell.add("lid", rbox(W + 10, D + 10, p["lid_h"], 12, x=0, y=0, z=H - p["lid_h"]).edges(">Z").fillet(8),
@@ -661,10 +663,12 @@ def ship_box() -> Instrument:
     body = _piece(inst, "body")
     body.add("box", box(-W / 2, -D / 2, 0, W / 2, D / 2, H - 4).cut(box(-W / 2 + 4, -D / 2 + 4, 4, W / 2 - 4, D / 2 - 4, H)),
              "kraft")
-    foam = box(-W / 2 + 4, -D / 2 + 4, 4, W / 2 - 4, D / 2 - 4, 90)
+    # the foam insert fills the box to its rim, so a vial goes in from above and its cap ends flush with the foam
+    top = H - 4
+    foam = box(-W / 2 + 4, -D / 2 + 4, 4, W / 2 - 4, D / 2 - 4, top)
     for i in range(4):
-        foam = foam.cut(cyl(30, 70, x=-90 + 60 * i, y=-40, z=25))
-    foam = foam.cut(box(-120, 15, 25, 120, 85, 95))
+        foam = foam.cut(cyl(30, 70, x=-90 + 60 * i, y=20, z=top - 65))
+    foam = foam.cut(box(-120, -95, top - 40, 120, -25, top + 1))
     body.add("foam insert", foam, "foam")
     lid = _piece(inst, "lid")
     lid.add("lid", box(-W / 2, -D / 2, H - 3.5, W / 2, D / 2, H), "kraft")

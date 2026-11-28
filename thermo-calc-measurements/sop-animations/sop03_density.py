@@ -27,6 +27,7 @@ import models_density as MD
 import sop03_panels as P
 
 BH = S.BENCH_H
+BENCH_FRONT = -S.BENCH_D / 2         # the bench's front edge (y), as S.room() draws it
 TITLE = "SOP 03 · Archimedes density, porosity and cracks"
 PANEL = (0.685, 0.085, 0.30)          # top right, 30 % of the width
 CHAPTERS: dict = {}
@@ -124,8 +125,8 @@ class Tool:
     """A hand tool (tweezers, brush) moved by its tip along a path, the operator's hand following its grip; it can
     carry a cube between its tips."""
 
-    def __init__(self, sc, name, model, op=None, grip_x=88.0, carry_off=(3.0, 0.0, -2.5)):
-        self.sc, self.g, self.op, self.grip_x = sc, name, op, grip_x
+    def __init__(self, sc, name, model, op=None, grip_x=88.0, carry_off=(3.0, 0.0, -2.5), grip_z=9.0, close=0.75):
+        self.sc, self.g, self.op, self.grip_x, self.grip_z, self.close = sc, name, op, grip_x, grip_z, close
         prop(sc, name, model, np.eye(4))
         self.tip, self.yaw, self.pitch = np.zeros(3), 0.0, 0.0
         self.carry, self.carry_off = None, np.asarray(carry_off, float)
@@ -140,8 +141,8 @@ class Tool:
             self.sc.gmat[self.carry] = T(self.tip + off)
             self.sc.parent.pop(self.carry, None)
         if hand and self.op is not None:
-            g = (M @ np.r_[self.grip_x, 0.0, 9.0, 1.0])[:3]
-            self.op.p.set(hands={"r": tuple(g)}, grip={"r": 0.75})
+            g = (M @ np.r_[self.grip_x, 0.0, self.grip_z, 1.0])[:3]
+            self.op.p.set(hands={"r": tuple(g)}, grip={"r": self.close})
 
     def path(self, pts, yaw0=None, yaw1=None, pitch0=None, pitch1=None, hand=True):
         st = {}
@@ -185,12 +186,22 @@ class Op:
             ph = st["ph0"] + 2 * math.pi * d / self.Person.STRIDE
             amp = min(1.0, d / 250.0, (L - d) / 250.0) if L > 1 else 0.0
             hd = st["hd0"] + ((hd1 if hd1 is not None else st["hd0"]) - st["hd0"]) * u
+            if L > 1:       # a side-step is a short shuffle, not a full stride forward
+                fwd = abs(-math.sin(math.radians(hd)) * (x1 - st["x0"]) / L + math.cos(math.radians(hd)) * (y1 - st["y0"]) / L)
+                amp *= 0.35 + 0.65 * fwd
             self.x, self.y, self.hd, self.phase = st["x0"] + (x1 - st["x0"]) * u, st["y0"] + (y1 - st["y0"]) * u, hd, ph
             self.p.set(x=self.x, y=self.y, hd=hd, phase=ph, amp=max(0.0, amp), look=look)
         return up
 
     def reach(self, side, pts, lean=None, look=None, grip=None, palm=None):
         st = {}
+        if pts is not None and len(pts) >= 2 and self.p.st["hands"][side] is None:
+            # from the hanging hand (below the bench top, in front of its edge) up over the edge first: a straight
+            # line to a point on the bench would cut through the bench's front edge
+            p0, p1 = np.asarray(pts[0], float), np.asarray(pts[1], float)
+            if p0[2] < BH + 40.0 and p1[2] > BH - 60.0 and p1[1] > BENCH_FRONT - 20.0:
+                pts = [p0, np.array([p0[0] + 0.3 * (p1[0] - p0[0]), min(p0[1], BENCH_FRONT - 110.0), BH + 90.0]),
+                       *pts[1:]]
 
         def up(u):
             if not st:
@@ -260,9 +271,10 @@ SIC_AT = (-390.0, -285.0)
 TRAY_AT = (-400.0, -150.0)
 BEAKER_AT = (-200.0, -280.0)
 BATH = (90.0, -50.0)
-OVEN = (780.0, 10.0)
+OVEN = (920.0, 10.0)                  # clear of the bath's lid where it is set down (x 290-545)
 DISH_AT = (380.0, -290.0)
 REF_AT = (-355.0, -195.0)
+BK_SIDE = np.array([0.0, -52.0, 56.0])   # the palm on the 50 mL beaker's side (its frame): outside the glass, high up
 
 
 @chapter("sop03_c1")
@@ -316,6 +328,7 @@ def c1():
     rng = np.random.default_rng(3)
     for i in range(20):
         a_, r_ = rng.uniform(0, 2 * math.pi), rng.uniform(0, 13)
+        r_ *= 10.0 / 13.0                    # kept near the axis: clear of the fingers round the glass
         nm = f"bc_{i}"
         prop(sc, nm, MD.cube(), T((r_ * math.cos(a_), r_ * math.sin(a_), 1.5 + 5.2 * (i // 9))) @ R((0, 0, 1), rng.uniform(0, 90)),
              parent=bk)
@@ -336,9 +349,9 @@ def c1():
     dc_names = [n for b in dcubes for n in names_of(sc, b)]
     for n in dc_names:
         sc.alpha[n] = 0.0
-    tw = Tool(sc, "tweezers", MD.tweezers())
-    tw.put((-300.0, -330.0, BH + 1.1), 30.0, 0.0, hand=False)
-    op = Op(sc, "op", x=-150.0, y=-650.0)
+    tw = Tool(sc, "tweezers", MD.tweezers(), grip_z=16.0, close=0.5)
+    tw.put((-300.0, -360.0, BH + 1.1), 0.0, 0.0, hand=False)
+    op = Op(sc, "op", x=150.0, y=-650.0)            # out of the plate's close-ups until it walks over
     tw.op = op
     au = audit_for(sc, allow=[("tc_*", "tray/*"), ("bc_*", "beaker50/*"), ("bc_*", "bc_*"), ("dc_*", "dish/*"),
                               ("dc_*", "dc_*"), ("strip/*", "precision_saw:arm*"), ("cutcube/*", "strip/*"),
@@ -349,7 +362,14 @@ def c1():
                               ("op/*glove*", "drying_oven:door*"), ("op/*glove*", "dish/*"),
                               ("dish/*", "drying_oven:grid*"), ("op/*glove*", "drying_oven:body*"),
                               ("op/*glove*", "ultrasonic_bath:body*"), ("refcube/*", "*"),
-                              ("ultrasonic_bath:basket*", "ultrasonic_bath:water*")])
+                              ("ultrasonic_bath:basket*", "ultrasonic_bath:water*"),
+                              # the blade runs through the coolant in the tank (as SOP 02); the hand sets the dish on
+                              # the grid
+                              ("precision_saw:wheel*", "precision_saw:tank*"), ("op/*glove*", "drying_oven:grid*"),
+                              ("op/*glove*", "ultrasonic_bath:water*"), ("precision_saw:wheel*", "strip/*"),
+                              ("precision_saw:weight*", "precision_saw:arm*"), ("bc_*", "ultrasonic_bath:water*"),
+                              ("op/*glove*", "ultrasonic_bath:basket*"), ("ultrasonic_bath:ripple*", "*"),
+                              ("tweezers/*", "tray/*")])
 
     # ------------------------------------------------------------------------------------------- the plate
     sc.card(TITLE, ["Samples: cubes cut from the plate, cleaned, dried", "A wrought 6063 reference cube with every batch"],
@@ -406,12 +426,16 @@ def c1():
     a1w = np.array(wells["A1"])
     sic_c = np.array([SIC_AT[0], SIC_AT[1], BH + 5.4])
     grab = a1w + (0, 0, 2.5)
-    tw_park = (-300.0, -330.0, BH + 1.1)
+    tw_park = (-300.0, -360.0, BH + 1.1)
+    twg = (tool_pose(np.array(tw_park), 0.0, 0.0) @ np.r_[tw.grip_x, 0.0, tw.grip_z, 1.0])[:3]
+    sc.step("Cleaning", "Tweezers take cube A1", 1.5, hold=0.0,
+            update=op.reach("r", [op.p.hand_point("r"), twg + (0, -60, 60), twg], lean=12.0, look=tuple(twg), grip=0.5),
+            cam_to=S.look((-390.0, -230.0, BH + 20.0), 420.0, 40.0, 34.0))
     sc.step("Cleaning", "Tweezers take cube A1", 3.0, hold=0.2,
             update=S.together(op.reach("r", [op.p.hand_point("r"), (-330, -400, BH + 120)], lean=14.0,
                                        look=tuple(a1w)),
                               tw.path([tw_park, tw_park + np.array([0, 0, 40.0]), grab + (0, 0, 30.0), grab],
-                                      yaw0=30.0, yaw1=60.0, pitch0=0.0, pitch1=35.0)),
+                                      yaw0=0.0, yaw1=60.0, pitch0=0.0, pitch1=35.0)),
             cam_to=S.look((-390.0, -230.0, BH + 20.0), 420.0, 40.0, 34.0))
     tw.carry = a1
     scrub = [sic_c + (0, 0, 2.5) + np.array([8 * math.cos(t), 6 * math.sin(2 * t), 0.0]) for t in
@@ -436,7 +460,7 @@ def c1():
     for n in names_of(sc, a1):
         sc.alpha[n] = 0.0
     tw.carry = None
-    tw.put(tw_park, 30.0, 0.0, hand=False)
+    tw.put(tw_park, 0.0, 0.0, hand=False)
     op.p.set(hands={"r": None})
     bp = MD.bath_points()
     knob = W(bath, bp["lid_knob"])
@@ -454,7 +478,7 @@ def c1():
     lid_rest = W(bath, (168.0 + 150.0, 0.0, -186.0), "body")
 
     def lid_hand(u):
-        return np.array(sc.world(bath.group("lid")) @ np.r_[0.0, MD._cpx(MD.BATH)["tcy"], MD.BATH["deck"] + 24.0, 1.0])[:3]
+        return np.array(sc.world(bath.group("lid")) @ np.r_[0.0, MD._cpx(MD.BATH)["tcy"], MD.BATH["deck"] + 36.0, 1.0])[:3]
     sc.step("Cleaning · ultrasonic", "Lid off the Branson CPX2800H | 2.8 L, 40 kHz", 3.0, hold=0.2,
             update=S.together(bath.move({"lid": (0.0, 1.0)}),
                               lambda u: op.p.set(hands={"r": tuple(lid_hand(u))}, look=tuple(lid_hand(u)))))
@@ -462,19 +486,35 @@ def c1():
     # the beaker into the basket
     op.p.set(hands={"r": None})
     bas_in = np.array(W(bath, (0.0, MD._cpx(MD.BATH)["tcy"], MD.BATH["deck"] - MD.BATH["tank_d"] + 11.2)))
-    grip_b = bkw + (0, -24.0, 40.0)
+    grip_b = bkw + BK_SIDE
     sc.step("Cleaning · ultrasonic", "The beaker into the basket | water outside to the ethanol's level", 2.5, hold=0.0,
-            update=S.together(op.walk(BEAKER_AT[0] + 60.0, -610.0, 0.0, look=tuple(bkw)),
-                              op.reach("r", [op.p.hand_point("r"), grip_b + (0, -20, 30), grip_b], lean=12.0)))
-    op.p.hold("r", bk)
-    carry_up = np.array(op.p.hand_point("r"))
+            update=S.together(op.walk(BEAKER_AT[0] - 110.0, -580.0, 0.0, look=tuple(bkw)),
+                              op.reach("r", [op.p.hand_point("r"), grip_b + (0, -20, 30), grip_b], lean=14.0)))
+    side = np.r_[BK_SIDE, 1.0]
+    def carry_beaker(poses, walk_to=None, lean=None):
+        mv = S.path_mover(sc, bk, poses)
+        wk = op.walk(*walk_to, 0.0) if walk_to else None
+        st = {}
+
+        def up(u):
+            if not st:
+                st["l0"] = op.lean
+            mv(u)
+            if wk is not None:
+                wk(u)
+            kw = {}
+            if lean is not None:
+                op.lean = st["l0"] + (lean - st["l0"]) * u
+                kw["lean"] = op.lean
+            op.p.set(hands={"r": tuple((sc.gmat[bk] @ side)[:3])}, look=tuple(sc.gmat[bk][:3, 3]), grip={"r": 0.6},
+                     **kw)
+        return up
+    # carried upright on its own path, the hand on its side (held by the hand frame it arrived tilted)
     sc.step("Cleaning · ultrasonic", "The beaker into the basket | water outside to the ethanol's level", 4.0, hold=0.3,
-            update=S.together(op.walk(BATH[0] - 110.0, -610.0, 0.0, look=tuple(bas_in)),
-                              op.reach("r", [carry_up, carry_up + (0, 0, 160.0),
-                                             bas_in + (0, -24.0, 40.0) + (0, 0, 120.0), bas_in + (0, -24.0, 40.0)],
-                                       lean=16.0)),
+            update=carry_beaker([T(bkw), T(bkw + (0, 0, 160.0)), T(bas_in + (0, 0, 120.0)), T(bas_in)],
+                                walk_to=(BATH[0] - 70.0, -590.0), lean=22.0),
             cam_to=S.look(tuple(bas_in + (0, 0, 60.0)), 950.0, 55.0, 42.0))
-    op.p.let_go("r", parent=bath.group("basket"))
+    attach(sc, bk, bath.group("basket"))
     sc.step("Cleaning · ultrasonic", "Lid on, start: 5 min | the tank water cavitates at 40 kHz", 3.0, hold=0.2,
             update=S.together(bath.move({"lid": (1.0, 0.0)}),
                               lambda u: op.p.set(hands={"r": tuple(lid_hand(u))}, look=tuple(lid_hand(u)))))
@@ -498,28 +538,17 @@ def c1():
     lifted = b0.copy()
     lifted[2, 3] += 150.0
     tipped = over_dish @ R((0, 1, 0), 105.0, pivot=(21.0, 0.0, 60.0))
-    side = np.array([0.0, -24.0, 40.0, 1.0])
 
-    def carry_beaker(poses, walk_to=None):
-        mv = S.path_mover(sc, bk, poses)
-        wk = op.walk(*walk_to, 0.0) if walk_to else None
-
-        def up(u):
-            mv(u)
-            if wk is not None:
-                wk(u)
-            op.p.set(hands={"r": tuple((sc.gmat[bk] @ side)[:3])}, look=tuple(sc.gmat[bk][:3, 3]))
-        return up
     sc.step("Cleaning · dry", "Lid off, the beaker out", 3.0, hold=0.0,
-            update=carry_beaker([b0, lifted]))
+            update=carry_beaker([b0, lifted], lean=20.0))
     rest_l = sc.world(bath.group("lid"))
     sc.step("Cleaning · dry", "Cubes tipped into a 57 mm dish | the ethanol poured off", 4.0, hold=0.0,
             update=carry_beaker([lifted, T((DISH_AT[0] - 34.0, DISH_AT[1] - 60.0, BH + 160.0)), over_dish],
-                                walk_to=(DISH_AT[0] - 160.0, -620.0)),
+                                walk_to=(DISH_AT[0] - 160.0, -620.0), lean=10.0),
             cam_to=S.look(dish_w, 700.0, 45.0, 45.0))
     sc.step("Cleaning · dry", "Cubes tipped into a 57 mm dish | the ethanol poured off", 2.5, hold=0.2,
-            update=S.together(carry_beaker([over_dish, tipped]), fade(sc, bc_names, 1.0, 0.0),
-                              fade(sc, dc_names, 0.0, 1.0)),
+            update=S.together(carry_beaker([over_dish, tipped]),
+                              S.staged((0.0, 0.35, fade(sc, bc_names, 1.0, 0.0)), (0.4, 1.0, fade(sc, dc_names, 0.0, 1.0)))),
             labels=[("57 mm aluminium dish", dish_w, (0.30, 0.30))])
     sc.step("Cleaning · dry", "Cubes tipped into a 57 mm dish | the ethanol poured off", 2.5, hold=0.4,
             update=carry_beaker([tipped, over_dish, T((DISH_AT[0] - 90.0, DISH_AT[1] + 30.0, BH))]))
@@ -527,7 +556,7 @@ def c1():
     op_pts = MD.oven_points()
     handle = W(oven, op_pts["handle"])
     sc.step("Cleaning · dry", "Memmert UN30 drying oven | 32 L, door hinged on the right", 3.0, hold=0.2,
-            update=S.together(op.walk(OVEN[0] - 380.0, -640.0, 0.0, look=handle),
+            update=S.together(op.walk(OVEN[0] - 460.0, -640.0, 0.0, look=handle),
                               op.reach("r", [op.p.hand_point("r"), np.array(handle) + (0, -40, 0), handle], lean=4.0)),
             cam_to=S.look((OVEN[0] - 100.0, -150.0, BH + 300.0), 2150.0, -14.0, 42.0),
             labels=[("Memmert UN30", W(oven, (292.0, -217.0, 600.0)), (0.80, 0.25))])
@@ -536,31 +565,52 @@ def c1():
     def handle_at(u):
         return np.array(sc.world(oven.group("door")) @ np.r_[op_pts["handle"][0], op_pts["handle"][1],
                                                             op_pts["handle"][2], 1.0])[:3]
-    sc.step("Cleaning · dry", "Memmert UN30 drying oven | 32 L, door hinged on the right", 3.0, hold=0.2,
-            update=S.together(oven.move({"door": (0.0, 0.62)}),
-                              lambda u: op.p.set(hands={"r": tuple(handle_at(u))})))
+    edge_l = np.r_[-MD.OVEN["W"] / 2 - 14.0, -MD.OVEN["D"] / 2 + 18.0, 300.0, 1.0]
+
+    def edge_at():
+        """The door's free edge (the handle side), where a hand takes it once the handle has swung away."""
+        return np.array(sc.world(oven.group("door")) @ edge_l)[:3]
+
+    def open_door(u):
+        # the handle to 40 degrees (past that it faces away and the arm would wrap round the door), the hand onto
+        # the door's edge, the edge on to 62 degrees
+        if u < 0.5:
+            oven.set(door=0.40 * S.ease(u / 0.5))
+            op.p.set(hands={"r": tuple(handle_at(u))}, grip={"r": 0.75})
+        elif u < 0.65:
+            oven.set(door=0.40)
+            k = S.ease((u - 0.5) / 0.15)
+            op.p.set(hands={"r": tuple(handle_at(u) + (edge_at() - handle_at(u)) * k)}, grip={"r": 0.4})
+        else:
+            oven.set(door=0.40 + 0.22 * S.ease((u - 0.65) / 0.35))
+            op.p.set(hands={"r": tuple(edge_at())}, grip={"r": 0.4})
+    sc.step("Cleaning · dry", "Memmert UN30 drying oven | 32 L, door hinged on the right", 3.5, hold=0.2,
+            update=open_door)
     # carry the dish to the grid
     grid_w = np.array(W(oven, op_pts["grid"]))
     op.p.set(hands={"r": None})
-    dish_grip = np.array(dish_w) + (0, -30.0, 6.0)
+    dish_off = np.array([-34.0, -26.0, 40.0])                # the palm at the rim's front-left (the dish's frame)
+    dish_grip = np.array([DISH_AT[0], DISH_AT[1], BH]) + dish_off
     sc.step("Cleaning · dry", "The dish onto the grid", 2.5, hold=0.0,
-            update=S.together(op.walk(DISH_AT[0] - 10.0, -620.0, 0.0, look=dish_w),
-                              op.reach("r", [op.p.hand_point("r"), dish_grip + (0, 0, 40), dish_grip], lean=14.0)),
+            update=S.together(op.walk(DISH_AT[0] - 60.0, -620.0, 0.0, look=dish_w),
+                              op.reach("r", [op.p.hand_point("r"), dish_grip + (0, 0, 40), dish_grip], lean=18.0,
+                                       grip=0.3)),
             cam_to=S.look((OVEN[0] - 150.0, -170.0, BH + 260.0), 1800.0, -10.0, 45.0))
     op.p.hold("r", "dish")
     h0 = np.array(op.p.hand_point("r"))
-    dst = grid_w + (0, -30.0, 6.0) + (0, -60.0, 0)
+    dst = grid_w + (0, -60.0, 0.0) + dish_off                 # the dish's underside on the grid's top
     sc.step("Cleaning · dry", "The dish onto the grid", 4.0, hold=0.2,
-            update=S.together(op.walk(OVEN[0] - 200.0, -640.0, 0.0, look=tuple(grid_w)),
-                              op.reach("r", [h0, h0 + (0, 0, 150.0), dst + (0, -120, 30.0), dst], lean=18.0)))
+            update=S.together(S.staged((0.25, 1.0, op.walk(OVEN[0] - 320.0, -640.0, 0.0, look=tuple(grid_w)))),
+                              op.reach("r", [h0, h0 + (0, 0, 150.0), dst + (0, -120, 30.0), dst], lean=20.0)))
     op.p.let_go("r", parent=oven.group("grid"))
     sc.step("Cleaning · dry", "Door shut; 60 C for 30 min", 3.0, hold=0.2,
-            update=S.together(op.reach("r", [op.p.hand_point("r"), dst + (0, -200, 20)], lean=6.0),
-                              lambda u: None),
+            update=S.together(op.reach("r", [op.p.hand_point("r"), dst + (0, -200, 20), edge_at()], lean=4.0,
+                                       grip=0.4),
+                              op.walk(OVEN[0] - 460.0, -640.0, 0.0)),
             cam_to=S.look((OVEN[0] - 60.0, -150.0, BH + 330.0), 2000.0, -10.0, 42.0))
     sc.step("Cleaning · dry", "Door shut; 60 C for 30 min", 3.0, hold=0.2,
             update=S.together(oven.move({"door": (0.62, 0.0)}),
-                              lambda u: op.p.set(hands={"r": tuple(handle_at(u))})))
+                              lambda u: op.p.set(hands={"r": tuple(edge_at())})))
     knob = W(oven, op_pts["knob"])
     sc.step("Cleaning · dry", "Door shut; 60 C for 30 min | set on the turn-push knob", 4.0, hold=0.8,
             update=S.together(op.reach("r", [op.p.hand_point("r"), np.array(knob) + (0, -40, 0), knob], lean=2.0,
@@ -573,7 +623,7 @@ def c1():
     # ------------------------------------------------------------------------------------------- reference
     ref_w = (REF_AT[0], REF_AT[1], BH + 2.5)
     op.p.set(hands={"r": None})
-    sc.step("Samples · reference", "A wrought 6063 cube, same size | measured with every batch", 4.0, hold=1.5,
+    sc.step("Samples · reference", "A wrought 6063 cube, same size | measured with every batch", 4.0, hold=3.5,
             update=S.together(op.walk(-300.0, -640.0, 0.0), gauge(sc, [])),
             cam_to=S.look(ref_w, 300.0, -25.0, 40.0),
             labels=[("6063 reference cube, 5 mm", ref_w, (0.30, 0.30))])
@@ -589,7 +639,10 @@ THERMO = (-300.0, -160.0)
 DRY_DISH = (-250.0, -250.0)
 BRUSH_AT = (230.0, -300.0)
 PYC = (560.0, 40.0)
-OP_BAL = (-300.0, -590.0)
+OP_BAL = (-320.0, -590.0)
+HD_BAL = -15.0                       # the operator turned towards the balance: the reaches to its doors clear its frame
+DOOR_OPEN = 0.5                      # the left door half open (75 mm): room for the tweezers and the brush, and the
+                                     # door's front edge stays within the operator's reach
 
 
 def balance_station(sc, water=True):
@@ -613,7 +666,7 @@ def balance_station(sc, water=True):
     br.put((BRUSH_AT[0], BRUSH_AT[1], BH + 2.7), 160.0, 0.0, hand=False)
     tw = Tool(sc, "tweezers", MD.tweezers())
     tw.put((BRUSH_AT[0] - 20.0, BRUSH_AT[1] - 40.0, BH + 1.1), 150.0, 0.0, hand=False)
-    op = Op(sc, "op", x=OP_BAL[0], y=OP_BAL[1], hd=0.0)
+    op = Op(sc, "op", x=OP_BAL[0], y=OP_BAL[1], hd=HD_BAL)
     return bal, pyc, tw, br, op, cubes
 
 
@@ -624,13 +677,49 @@ def bp_world(bal, key):
 def door_grip(bal, side="door_left"):
     p = MD.XPR
     g = MD._xpr(p)
-    return np.array(W(bal, (-g["hw"] - 8.0, g["yf"] + 22.0, p["base_h"] + 22.0), side))
+    # the palm on the door's front edge at mid-height, outside the grip: the low grip itself can't be reached from in
+    # front of the bench without the hand clipping the front corner post (probed)
+    return np.array(W(bal, (-p["W_all"] / 2 - 20.0, g["yf"] + 16.0, p["base_h"] + 120.0), side))
+
+
+def open_side_door(bal, op):
+    """update(u): the hand slides the left door back a quarter of its travel and lets go; the door runs on to
+    DOOR_OPEN, the hand eases back."""
+    st = {}
+
+    def up(u):
+        v = DOOR_OPEN * u
+        bal.set(door_left=v)
+        if v <= 0.25:
+            op.p.set(hands={"r": tuple(door_grip(bal))})
+        else:
+            g0 = st.setdefault("g0", door_grip(bal))
+            k = (v - 0.25) / (DOOR_OPEN - 0.25)
+            op.p.set(hands={"r": tuple(g0 + np.array([-30.0, -110.0, 10.0]) * k)})
+    return up
+
+
+def close_side_door(bal, op):
+    """update(u): the hand back onto the door's edge, then the door slid shut."""
+    st = {}
+
+    def up(u):
+        if not st:
+            st["h0"] = np.array(op.p.hand_point("r"))
+            st["v0"] = bal.v["door_left"]
+        if u < 0.3:
+            k = S.ease(u / 0.3)
+            op.p.set(hands={"r": tuple(st["h0"] + (door_grip(bal) - st["h0"]) * k)})
+        else:
+            bal.set(door_left=st["v0"] * (1.0 - S.ease((u - 0.3) / 0.7)))
+            op.p.set(hands={"r": tuple(door_grip(bal))})
+    return up
 
 
 def top_grip(bal):
     p = MD.XPR
     g = MD._xpr(p)
-    return np.array(W(bal, (0.0, g["yf"] + 15.0, p["Hcap"] + 2.0), "top_door"))
+    return np.array(W(bal, (0.0, g["yf"] + 20.0, p["Hcap"] + 14.0), "top_door"))     # palm down on the grip
 
 
 def follow(op, fn):
@@ -713,7 +802,10 @@ def c2():
     d0 = sc.gmat["dropper"].copy()
     d_over = T(btl + (0.0, 0.0, 150.0)) @ R((0, 1, 0), 180.0) @ T((0.0, 0.0, -88.0))
     d_mid = T(drp + (0.0, 0.0, 120.0))
-    dgrip = (0.0, -16.0, 40.0)
+    dgrip = (0.0, -20.0, 55.0)
+    dg_w = (d0 @ np.r_[dgrip, 1.0])[:3]
+    sc.step("Archimedes · water", "Distilled water | one drop of wetting agent per 250 mL", 1.5, hold=0.0,
+            update=op.reach("r", [op.p.hand_point("r"), dg_w + (0, -40, 50), dg_w], lean=10.0, look=tuple(dg_w)))
     sc.step("Archimedes · water", "Distilled water | one drop of wetting agent per 250 mL", 3.5, hold=0.0,
             update=S.together(fade(sc, names_cap, 1.0, 0.0),
                               carry(sc, op, "dropper", [d0, d_mid, d_over], dgrip, look=tuple(btl + (0, 0, 120)))))
@@ -728,14 +820,17 @@ def c2():
     sc.alpha["drop/drop"] = 0.0
     sc.step("Archimedes · water", "Distilled water | one drop of wetting agent per 250 mL", 2.5, hold=0.0,
             update=carry(sc, op, "dropper", [d_over, d_mid, d0], dgrip))
-    op.p.set(hands={"r": None})
     # temperature: the digital thermometer's probe in the water, 0.1 C
     th0 = sc.gmat["thermo_dig"].copy()
+    tgrip = (-35.0, 0.0, 40.0)                          # the palm over the thermometer's body (22 mm: the glove hit the bench)
+    tg_w = (th0 @ np.r_[tgrip, 1.0])[:3]
+    hp = op.p.hand_point("r")
+    sc.step("Archimedes · temperature", "Its temperature, to 0.1 C | a digital probe in the water", 1.5, hold=0.0,
+            update=op.reach("r", [hp, hp + (0, -30, 60), tg_w + (0, -20, 50), tg_w], lean=10.0, look=tuple(tg_w)))
     probe_in = btl + (0.0, 0.0, 95.0)
     th_in = T(probe_in) @ R((0, 1, 0), 90.0) @ T((-110.0, 0.0, -8.0))
     th_up = th0.copy()
     th_up[2, 3] += 140.0
-    tgrip = (-35.0, 0.0, 22.0)
     sc.step("Archimedes · temperature", "Its temperature, to 0.1 C | a digital probe in the water", 4.0, hold=0.4,
             update=S.together(carry(sc, op, "thermo_dig", [th0, th_up, th_in], tgrip),
                               gauge(sc, [("water", lambda u: "21.4 C" if u > 0.8 else "--.- C")])),
@@ -746,8 +841,9 @@ def c2():
     # fill the beaker through the open top door
     tg = top_grip(bal)
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 3.0,
-            hold=0.0, update=S.together(op.walk(-300.0, -600.0, 0.0, look=tuple(tg)),
-                                        op.reach("r", [op.p.hand_point("r"), tg + (0, -40, 30), tg], lean=10.0)),
+            hold=0.0, update=S.together(op.walk(-300.0, -600.0, HD_BAL, look=tuple(tg)),
+                                        op.reach("r", [op.p.hand_point("r"), op.p.hand_point("r") + (0, -120, 120),
+                                                       tg + (0, -140, 90), tg], lean=4.0, palm="down")),
             cam_to=S.look(tuple(np.array(kit_c) + (0, 0, 120.0)), 1000.0, 45.0, 34.0))
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 2.0,
             hold=0.0, update=S.together(bal.move({"top_door": (0.0, 1.0)}), follow(op, lambda u: top_grip(bal))))
@@ -757,6 +853,12 @@ def c2():
     b_over = T(rim)
     b_tilt = T(rim) @ R((0, 1, 0), 112.0, pivot=(17.0, 0.0, 140.0))
     bgrip = (0.0, -36.0, 70.0)
+    bg_w = (b0 @ np.r_[bgrip, 1.0])[:3]
+    hp = op.p.hand_point("r")
+    sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 2.0,
+            hold=0.0, update=S.together(lambda u: op.p.st["palm"].update(r=None),
+                                        op.reach("r", [hp, hp + (0, -200, 70), bg_w + (0, -60, 80), bg_w], lean=8.0,
+                                                 look=tuple(bg_w))))
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 3.5,
             hold=0.0, update=carry(sc, op, "water_btl", [b0, b_up, b_over], bgrip, look=tuple(kit_c)))
     spout = np.array(b_tilt @ np.r_[17.0, 0.0, 146.0, 1.0])[:3]
@@ -783,17 +885,25 @@ def c2():
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 3.0,
             hold=0.0, update=carry(sc, op, "water_btl", [b_over, b_up, b0], bgrip))
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 2.5,
-            hold=0.2, update=S.together(op.reach("r", [op.p.hand_point("r"), top_grip(bal) + (0, 0, 20)], lean=10.0)))
+            hold=0.2, update=S.together(op.reach("r", [op.p.hand_point("r"), op.p.hand_point("r") + (0, -60, 150),
+                                                       np.array(W(bal, (-60.0, g["yf"] - 140.0, p["Hcap"] + 90.0))),
+                                                       top_grip(bal) + (0, 0, 20), top_grip(bal)],
+                                                 lean=4.0, palm="down")))
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 2.0,
             hold=0.2, update=S.together(bal.move({"top_door": (1.0, 0.0)}), follow(op, lambda u: top_grip(bal))))
+    op.p.set(palm={"r": None})
     # bubbles on the basket: the left door, then a close-up of the fine brush
     bal.set(bubbles=1.0)
     gl = door_grip(bal)
+    hp = op.p.hand_point("r")
     sc.step("Archimedes · bubbles", "Air bubbles on the basket | the left door open", 3.0, hold=0.2,
-            update=op.reach("r", [op.p.hand_point("r"), gl + (0, -40, 0), gl], lean=6.0),
+            update=S.together(op.walk(OP_BAL[0], OP_BAL[1], HD_BAL),
+                              op.reach("r", [hp, hp + (0, -140, 10),
+                                             np.array(W(bal, (-p["W_all"] / 2 - 80.0, g["yf"] - 130.0, p["base_h"] + 100.0))),
+                                             gl + (-30, -50, 0), gl], lean=6.0)),
             cam_to=S.look(W(bal, (-40.0, g["py"] - 30.0, 120.0)), 900.0, 50.0, 28.0))
     sc.step("Archimedes · bubbles", "Air bubbles on the basket | the left door open", 2.5, hold=0.3,
-            update=S.together(bal.move({"door_left": (0.0, 1.0)}), follow(op, lambda u: door_grip(bal))))
+            update=open_side_door(bal, op))
     # the close-up: the brush alone (the operator's hand is out of the frame)
     op.p.show(0.0)
     br.op = None
@@ -812,13 +922,13 @@ def c2():
             update=br.path([bpt + 6.0 * axis, bpt + 160.0 * axis], yaw1=180.0, pitch1=60.0, hand=False))
     br.put((BRUSH_AT[0], BRUSH_AT[1], BH + 2.7), 160.0, 0.0, hand=False)
     op.p.show(1.0)
-    op.p.set(hands={"r": tuple(door_grip(bal))})
     cam_hold(sc, S.look(W(bal, (-40.0, g["py"] - 30.0, 120.0)), 900.0, 50.0, 28.0))
     sc.step("Archimedes · tare", "Door shut; tare with the basket in the water", 2.5, hold=0.0,
-            update=S.together(bal.move({"door_left": (1.0, 0.0)}), follow(op, lambda u: door_grip(bal))))
+            update=close_side_door(bal, op))
     term = bp_world(bal, "terminal")
     sc.step("Archimedes · tare", "Door shut; tare with the basket in the water | reads 0.00000 g", 3.5, hold=1.5,
-            update=S.together(op.reach("r", [op.p.hand_point("r"), term + (0, -30, 40), term + (0, 0, 10)], lean=10.0,
+            update=S.together(op.reach("r", [op.p.hand_point("r"), op.p.hand_point("r") + (-60, -150, 40),
+                                             term + (0, -30, 40), term + (0, 0, 10)], lean=4.0,
                                        look=tuple(term)),
                               gauge(sc, [("balance", lambda u: "0.00000 g" if u > 0.75 else "0.81642 g")])),
             cam_to=S.look(tuple(term + (0, 80, 60)), 800.0, 45.0, 38.0))
@@ -845,7 +955,7 @@ def c3():
     sc.step("Archimedes · weighing", "Open the left door | cube A1 from the dish", 3.0, hold=0.0,
             update=op.reach("r", [op.p.hand_point("r"), gl + (0, -40, 0), gl], lean=6.0), cam_to=door_view)
     sc.step("Archimedes · weighing", "Open the left door | cube A1 from the dish", 2.5, hold=0.3,
-            update=S.together(bal.move({"door_left": (0.0, 1.0)}), follow(op, lambda u: door_grip(bal))))
+            update=open_side_door(bal, op))
     # close-ups of the tweezers alone
     op.p.show(0.0)
     tw.op = None
@@ -873,7 +983,7 @@ def c3():
     op.p.show(1.0)
     cam_hold(sc, door_view)
     sc.step("Archimedes · in air", "Door shut, read: 0.33412 g | three times, lifting it off between", 2.5, hold=0.0,
-            update=S.together(bal.move({"door_left": (1.0, 0.0)}), follow(op, lambda u: door_grip(bal))))
+            update=close_side_door(bal, op))
     sc.panel("read", cached(P.readings), rect=PANEL, alpha=0.0, u=0.0)
     sc.step("Archimedes · in air", "Door shut, read: 0.33412 g | three times, lifting it off between", 4.0, hold=1.2,
             update=S.together(sc.fade_panel("read", 0.0, 1.0), sc.drive_panel("read", 0.0, 0.5),
@@ -882,13 +992,15 @@ def c3():
     sc.gauges = [("in air", "0.33412  0.33413  0.33411 g")]
     # into the water
     sc.step("Archimedes · in water", "Then into the basket, under the water", 2.5, hold=0.3,
-            update=S.together(bal.move({"door_left": (0.0, 1.0)}), follow(op, lambda u: door_grip(bal))),
+            update=open_side_door(bal, op),
             cam_to=door_view)
     op.p.show(0.0)
     bas = np.array(W(bal, (0.0, g["py"] - 12.0, p["basket_z"] + 1.0)))
     bas_c = bas + (0, 0, 2.5)
     axis = np.array([-0.5, 0.0, 0.866])
-    start = bas_c + 125.0 * axis
+    # the tweezers go in steeper (66 degrees) than the brush: at 60 they grazed the beaker's rim
+    tax = np.array([-math.sin(math.radians(24.0)), 0.0, math.cos(math.radians(24.0))])
+    start = bas_c + 125.0 * tax
     cam_hold(sc, S.look(W(bal, (-20.0, g["py"] - 10.0, 80.0)), 330.0, 40.0, 18.0))
     tw.put(door_in + (-90.0, 0, 40.0), 180.0, 30.0, hand=False)
     sc.step("Archimedes · in water", "Then into the basket, under the water", 2.5, hold=0.0,
@@ -897,8 +1009,10 @@ def c3():
     attach(sc, cube, None)
     tw.carry = cube
     sc.step("Archimedes · in water", "Into the basket | at least 1 cm of water over it", 4.5, hold=0.4,
-            update=tw.path([air_c, air_c + (0, 0, 60.0), start, bas_c + 30.0 * axis, bas_c], yaw1=180.0,
-                           pitch1=60.0, hand=False),
+            update=S.staged((0.0, 0.5, tw.path([air_c, air_c + (0, 0, 60.0), start], yaw1=180.0, pitch1=66.0,
+                                               hand=False)),
+                            (0.5, 1.0, tw.path([start, bas_c + 30.0 * tax, bas_c], yaw1=180.0, pitch1=66.0,
+                                               hand=False))),
             labels=[("holder basket, immersed", tuple(bas + (25.0, 0, 0)), (0.78, 0.70))])
     tw.carry = None
     attach(sc, cube, bal.group("holder"))
@@ -908,7 +1022,7 @@ def c3():
         sc.add(nm, pv.Sphere(radius=0.55, center=(dx, dy, dz)), (0.92, 0.95, 0.98), cube, opacity=0.7)
         cbub.append(nm)
     sc.step("Archimedes · in water", "Into the basket | at least 1 cm of water over it", 2.0, hold=0.0,
-            update=tw.path([bas_c, bas_c + 160.0 * axis], yaw1=180.0, pitch1=60.0, hand=False))
+            update=tw.path([bas_c, bas_c + 160.0 * tax], yaw1=180.0, pitch1=66.0, hand=False))
     tw.put(tpark, 150.0, 0.0, hand=False)
     bpt = bas_c + (0, 0, 3.5)
     cam_hold(sc, S.look(tuple(bas_c + (0, 0, 8.0)), 210.0, 40.0, 14.0))
@@ -925,13 +1039,17 @@ def c3():
     op.p.show(1.0)
     cam_hold(sc, door_view)
     sc.step("Archimedes · in water", "Door shut, read: 0.20915 g | three times", 2.5, hold=0.0,
-            update=S.together(bal.move({"door_left": (1.0, 0.0)}), follow(op, lambda u: door_grip(bal))))
-    op.p.set(hands={"r": None})
+            update=close_side_door(bal, op))
+    # the hand back down to its side (a None in the path would be NaN: the whole body went NaN here before)
     sc.step("Archimedes · in water", "Door shut, read: 0.20915 g | three times", 4.0, hold=1.2,
-            update=S.together(sc.drive_panel("read", 0.5, 1.0), op.reach("r", [door_grip(bal), None], lean=0.0),
+            update=S.together(sc.drive_panel("read", 0.5, 1.0),
+                              op.reach("r", [door_grip(bal), door_grip(bal) + (0, -200.0, 0.0),
+                                             op.p.rest_hand("r") + (0, 0, BH + 80.0 - op.p.rest_hand("r")[2]),
+                                             op.p.rest_hand("r")], lean=0.0),
                               gauge(sc, [("in air", "0.33412  0.33413  0.33411 g"),
                                          ("in water", lambda u: "0.20915  0.20917  0.20914 g" if u > 0.3 else "...")])),
             cam_to=S.look(W(bal, (0.0, g["py"], 80.0)), 650.0, 45.0, 22.0))
+    op.p.set(hands={"r": None})
     # ------------------------------------------------------------------------------------------- result
     sc.step("Archimedes · result", "density_porosity.py archimedes | 2.6660 g/cm3: 99.92 % of 2.668", 5.0, hold=2.0,
             update=S.together(sc.fade_panel("read", 1.0, 0.0), show_panel(sc, "res", static(P.result_panel))),
@@ -966,14 +1084,22 @@ def c4():
     sc = S.SOPScene("sop03_c4", TITLE)
     S.room(sc, -1500, 1500)
     press = S.place(sc, "mount_press", -800.0, 20.0)
+    drop_pieces(press, ("specimen", "stopper"))           # parked off the press, in mid-air (SOP 02 animates them)
     pol = S.place(sc, "polisher", -150.0, 20.0)
     vhx = S.place(sc, "vhx", 700.0, 0.0)
     drop_pieces(vhx, ("carrier", "sample", "bar", "lift", "readout"), match=("turntable/r8c_steel",))
     pol.set(paper=0.0, cloth=1.0, glow=0.0, powder=0.0, alumina=0.0)
     # the cube and its XZ section plane, large on the bench in front
     cx, cy = 300.0, -260.0
-    prop(sc, "secA", MD.cube(), T((cx - 0.02, cy, BH)))
-    names_a = names_of(sc, "secA")
+    # the cube as two halves on the XZ plane (y = 0): the front half slides off to show the back half's cut face
+    h = MD.CUBE / 2
+    cube_rgb, cut_rgb = S.MATS["d3_cube"][:3], S.MATS["d3_cube_cut"][:3]
+    sc.add("secB/half", pv.Box(bounds=(-h, h, 0.04, h, 0.0, 2 * h)), cube_rgb, "secB", specular=0.15)
+    sc.add("secB/face", pv.Box(bounds=(-h + 0.02, h - 0.02, 0.0, 0.04, 0.02, 2 * h - 0.02)), cut_rgb, "secB",
+           specular=0.45)
+    sc.add("secF/half", pv.Box(bounds=(-h, h, -h, 0.0, 0.0, 2 * h)), cube_rgb, "secF", specular=0.15)
+    sc.gmat["secB"] = T((cx, cy, BH))
+    sc.gmat["secF"] = T((cx, cy, BH))
     plane = pv.Plane(center=(0, 0, 0), direction=(0, 1, 0), i_size=9.0, j_size=9.0)
     sc.add("cutplane/plane", plane, (0.15, 0.49, 0.88), "cutplane", opacity=0.35)
     sc.gmat["cutplane"] = T((cx, cy, BH + 2.5))
@@ -986,20 +1112,31 @@ def c4():
     prop(sc, "mount", MD.section_mount(), T((0.0, -40.0, 232.0)), parent=vhx.group("turntable"))
     au = audit_for(sc, allow=[("mount/*", "vhx:turntable*"), ("mount/*", "vhx:table*"), ("vhx:table*", "vhx:turntable*"),
                               ("polisher:holder*", "polisher:cloth*"), ("polisher:holder*", "polisher:paper*"),
-                              ("secA/*", "*"), ("cutplane/*", "*"), ("zarrow/*", "*")])
+                              # byu-vcl's PX500: the head's column telescopes into its housing and the platen's hub
+                              # turns in the bowl (as SOP 02's allow list); the VHX's stage sits in its base
+                              ("polisher:head*", "polisher:body/inst_grey*"),
+                              ("polisher:platen*", "polisher:body/inst_grey*"), ("vhx:table*", "vhx:body*"),
+                              ("secB/*", "bench/*"), ("secF/*", "bench/*"), ("secF/*", "secB/*"),
+                              ("cutplane/*", "*"), ("zarrow/*", "*")])
     sc.card("Sections: porosity, pore type and cracks", ["One cube per condition, cut along the build direction"],
             seconds=3.0, label="Sections")
     cam_hold(sc, S.look((0.0, 0.0, BH + 250.0), 4200.0, -12.0, 14.0))
     cube_w = (cx, cy, BH + 2.5)
     sc.step("Sections 1", "One cube per condition | sectioned parallel to the build direction (XZ)", 4.0, hold=0.5,
-            cam_to=S.look(cube_w, 120.0, -30.0, 25.0),
+            cam_to=S.look((cx - 2.0, cy, BH + 4.0), 75.0, -30.0, 25.0),
             labels=[("build direction Z", (cx - 9.0, cy - 6.0, BH + 10.0), (0.25, 0.25))])
     sc.step("Sections 1", "One cube per condition | sectioned parallel to the build direction (XZ)", 3.0, hold=1.0,
             update=fade(sc, ["cutplane/plane"], 0.0, 1.0),
             labels=[("XZ plane", (cx + 4.5, cy, BH + 4.0), (0.75, 0.35)),
                     ("build direction Z", (cx - 9.0, cy - 6.0, BH + 10.0), (0.25, 0.25))])
+    sc.step("Sections 1", "Cut on that plane | its face is mounted, polished, imaged", 3.5, hold=1.2,
+            update=S.together(fade(sc, ["cutplane/plane"], 1.0, 0.0),
+                              S.mover(sc, "secF", T((cx, cy, BH)), T((cx + 7.0, cy - 7.0, BH)))),
+            cam_to=S.look((cx + 2.0, cy - 2.0, BH + 3.0), 70.0, -20.0, 22.0),
+            labels=[("cut face (XZ)", (cx - 1.0, cy - 0.05, BH + 3.0), (0.25, 0.40)),
+                    ("build direction Z", (cx - 9.0, cy - 6.0, BH + 10.0), (0.25, 0.20))])
     sc.step("Sections 1", "Hot-mounted, then polished as in SOP 02 | left unetched", 4.0, hold=0.5,
-            update=S.together(fade(sc, ["cutplane/plane"], 1.0, 0.0), press.move({"closure": (0.0, 1.0)})),
+            update=press.move({"closure": (0.0, 1.0)}),
             cam_to=S.look((-800.0, -50.0, BH + 350.0), 1300.0, -25.0, 18.0),
             labels=[("LECO MX400 press", (-800.0, -230.0, BH + 500.0), (0.25, 0.25))])
     sc.step("Sections 1", "Hot-mounted, then polished as in SOP 02 | left unetched", 3.0, hold=0.2,

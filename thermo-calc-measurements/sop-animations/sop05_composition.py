@@ -489,6 +489,23 @@ def jar_model(fill=0.62):
     return m
 
 
+def jar_body_model(fill=0.62):
+    """The jar without its cap (the cap is its own group, riding on the jar until it is taken off)."""
+    from common import Model, box, cyl, tube
+    m = Model("jar", "powder jar")
+    m.add("jar", tube(64, 60, 112).union(cyl(64, 3)), "glass")
+    m.add("powder", cyl(59, 108 * fill, z=3), "al_powder")
+    m.add("label", tube(65, 64, 50, z=30).intersect(box(-40, -40, 0, 40, 0, 120)), "label_w")
+    return m
+
+
+def jar_cap_model():
+    from common import Model, cyl
+    m = Model("jarcap", "jar cap")
+    m.add("cap", cyl(66, 20), "pp_black")
+    return m
+
+
 def jar_open_model(fill=0.62):
     from common import Model, cyl, tube
     m = Model("jar_open", "powder jar, open")
@@ -531,7 +548,8 @@ def our_lab(sc, person=True, x_op=-1250.0):
     from lab_models import labware as LW  # noqa: F401
     import labware as LW2
     zb = BH
-    h["jar"] = put(sc, "jar", jar_model(), Tz(XJ, -230, zb))
+    h["jar"] = put(sc, "jar", jar_body_model(), Tz(XJ, -230, zb))
+    h["jarcap"] = put(sc, "jarcap", jar_cap_model(), T((0, 0, 112)), parent="jar")
     h["plate"] = put(sc, "plate", plate_model(), Tz(XJ - 170, -80, zb))
     h["riffle"] = S.place(sc, "riffle_splitter", XR, -190)
     h["bal"] = put(sc, "balance", MC.prop_toploader(), Tz(XB, -60, zb))
@@ -562,7 +580,7 @@ def our_lab(sc, person=True, x_op=-1250.0):
     h["master"] = put(sc, "master", MC.prop_master(), Tz(XF + 60, -150, zb))
     h["crm"] = put(sc, "crm", MC.prop_crm_bottle(), Tz(XC, -60, zb))
     h["coc"] = put(sc, "coc", MC.prop_coc_form(), Tz(XK - 170, -250, zb) @ R((0, 0, 1), 90))
-    h["box"] = S.place(sc, "ship_box", XK + 150, 0)
+    h["box"] = S.place(sc, "ship_box", XK + 150, -120)
     if person:
         h["op"] = Op(sc, x_op, YOP)
     return h
@@ -648,7 +666,7 @@ def c1():
             "ICP-OES and O/N/H of every powder, plus one print per alloy", 4.0, None, hold=1.5,
             cam_to=overview_cam(-300, dist=3200, az=-10, el=22))
     sc.save()
-    au.save()
+    save_audit(au)
 
 
 # ============================================================================================ c2: what to send
@@ -680,7 +698,9 @@ def c2():
                                 ("cap/*", "vial/*"), ("boat/*", "balance/*"), ("boatpowder/*", "boat/*"),
                                 ("riffle_splitter:split*", "riffle_splitter:pan*"), ("riffle_splitter:feed*", "*"),
                                 ("riffle_splitter:stream*", "*"), ("vialfill/*", "vial/*"), ("bag_sealed/*", "bag/*"),
-                                ("hose/*", "*"), ("op/glove*", "vial*")])
+                                ("hose/*", "*"), ("op/glove*", "vial*"), ("op/glove*", "jarcap/*"),
+                                ("jarcap/*", "jar/*"), ("riffle_splitter:split*", "riffle_splitter:body*"),
+                                ("spatula/*", "toolcup/*"), ("op/glove*", "boatpowder/*")])
     TAB = (0.665, 0.085, 0.32)
     sc.cam = overview_cam(-300, dist=3600, az=-8, el=24)
     sc.cam = overview_cam(-300, dist=3600, az=20, el=28)
@@ -690,17 +710,27 @@ def c2():
     sc.panel("tab", panel_table(0), rect=TAB, alpha=1.0)
     jar0 = np.array(sc.gmat["jar"])
     hop = rf.world((0, 0, MCRF["hopper_rim"][2]))
-    cam_r = S.look((XR - 150, -230, BH + 110), dist=1150, az=55, el=28)
+    cam_r = S.look((XR - 110, -210, BH + 120), dist=950, az=110, el=45)     # across the bench from the operator
     sc.step("Send 1", "Powder from every run: split the 20-63 µm cut | a riffle splitter halves it without bias",
-            4.0, S.together(op.walk(XJ + 130, YOP), op.reach("r", None), body_fade(sc, op, 1.0, 0.25)), hold=1.0,
+            4.0, S.together(op.walk(XJ + 130, YOP), op.reach("r", None)), hold=1.0,
             cam_to=cam_r)
     grip = (0.0, -34.0, 82.0)                      # the jar's front, where the right hand holds it
     lift = Tz(XJ + 100, -250, BH + 120)
     over = Tz(hop[0] - 80, hop[1] - 5, hop[2] + 60)
-    tilt = T((hop[0] - 15, hop[1] - 5, hop[2] + 40 - 112)) @ R((0, 1, 0), 105, pivot=(0, 0, 112))
-    sc.step("Send 1", "Pour the powder into the hopper", 2.0,
-            op.reach("r", wpt(sc, "jar", grip), lean=12, look=hop), hold=0.1)
-    sc.step("Send 1", "Pour the powder into the hopper", 3.0,
+    tilt = T((hop[0] - 15, hop[1] - 5, hop[2] + 55 - 112)) @ R((0, 1, 0), 105, pivot=(0, 0, 112))
+    jcapg = (0.0, 0.0, 64.0)                        # the left hand on the jar's cap, palm down
+    POUR = "Open the jar and pour the powder into the hopper"
+    sc.step("Send 1", POUR, 2.0,
+            S.together(op.reach("r", wpt(sc, "jar", grip), lean=12, look=hop),
+                       op.reach("l", wpt(sc, "jarcap", jcapg))), hold=0.1)
+    Wc = np.array(sc.world("jarcap"))
+    sc.parent.pop("jarcap", None)
+    sc.gmat["jarcap"] = Wc
+    cap_down = Tz(XJ - 95, -205, BH)                # set down on the bench, beside the jar
+    sc.step("Send 1", POUR, 2.5,
+            S.staged((0.0, 0.75, path(sc, "jarcap", [T((0, 0, 30)) @ Wc, T((0, 0, 40)) @ cap_down, cap_down])),
+                     (0.0, 0.75, op.follow("l", "jarcap", jcapg)), (0.75, 1.0, op.reach("l", None))), hold=0.1)
+    sc.step("Send 1", POUR, 3.0,
             S.together(path(sc, "jar", [lift, over]), op.walk(XR - 170, YOP), op.follow("r", "jar", grip)), hold=0.1)
     sc.step("Send 1", "It runs through 16 chutes, half to each pan | split one half again until it is 2-5 g", 4.0,
             S.together(path(sc, "jar", [tilt]), op.follow("r", "jar", grip),
@@ -710,36 +740,39 @@ def c2():
             S.together(path(sc, "jar", [over, lift, jar0]), op.walk(XJ + 130, YOP), op.follow("r", "jar", grip),
                        rf.move({"stream": (1, 0), "feed": (1, 0)})), hold=0.1)
     # weigh 2-5 g with the spatula into the boat on the balance
-    spat = put(sc, "spatula", MC.prop_spatula(), Tz(XB - 170, -300, BH + 1.2) @ R((0, 0, 1), 90))
-    cam_b = S.look((XB - 150, -160, BH + 90), dist=950, az=60, el=32)
+    put(sc, "toolcup", _cup_model(), Tz(XB - 170, -290, BH))
+    # the clean spatula stands scoop-down in the beaker, so the hand takes it well above the bench
+    spat = put(sc, "spatula", MC.prop_spatula(), Tz(XB - 170, -290, BH + 76) @ R((1, 0, 0), -6) @ R((0, 1, 0), 90))
+    cam_b = S.look((XB - 130, -170, BH + 80), dist=900, az=110, el=45)
     sc.step("Send 1", "Weigh 2-5 g on the balance | a stainless spatula into a weigh boat", 3.5,
             S.together(op.reach("r", None), op.walk(XB - 230, YOP), rf.move({"pan_r": (0, 1)})), hold=0.3,
             cam_to=cam_b)
     pan_r = rf.world(MCRF["pan_r_floor"], "pan_r")
     boat_c = wpt(sc, "boat", (0, 0, 0))
-    sp_grip = (-60.0, 0.0, 22.0)
+    sp_grip = (-70.0, 0.0, 34.0)
     rz90 = R((0, 0, 1), 90)
     pitch = R((0, 1, 0), 25)
     s_in = T((pan_r[0], pan_r[1] - 62 * math.cos(math.radians(25)), pan_r[2] + 30)) @ rz90 @ pitch
     s_up = T((pan_r[0] + 10, pan_r[1] - 80, pan_r[2] + 130)) @ rz90
-    s_boat = T((boat_c[0], boat_c[1] - 62, boat_c[2] + 70)) @ rz90
-    s_dump = T((boat_c[0], boat_c[1] - 62, boat_c[2] + 70)) @ rz90 @ R((1, 0, 0), 100)
+    s_boat = T((boat_c[0], boat_c[1] - 62, boat_c[2] + 100)) @ rz90
+    s_dump = T((boat_c[0], boat_c[1] - 62, boat_c[2] + 100)) @ rz90 @ R((1, 0, 0), 100)
     sc.step("Send 1", "Weigh 2-5 g on the balance | a stainless spatula into a weigh boat", 2.0,
             op.reach("r", wpt(sc, "spatula", sp_grip), lean=12), hold=0.1)
     sp0 = np.array(sc.gmat["spatula"])
     put(sc, "boatpowder", _boat_powder(), np.eye(4), parent="boat")
     show(sc, "boatpowder", 0.0)
-    sc.step("Send 1", "Weigh 2-5 g on the balance | a stainless spatula into a weigh boat", 4.5,
-            S.together(path(sc, "spatula", [s_up, s_in, s_up, s_boat, s_dump]), op.follow("r", "spatula", sp_grip),
+    s_out = T((0, 0, 110)) @ sp0                 # straight up out of the beaker first
+    sc.step("Send 1", "Weigh 2-5 g on the balance | a stainless spatula into a weigh boat", 5.0,
+            S.together(path(sc, "spatula", [s_out, s_up, s_in, s_up, s_boat, s_dump]), op.follow("r", "spatula", sp_grip),
                        S.staged((0.85, 1.0, fade(sc, "boatpowder", 0, 1)),
                                 (0.85, 1.0, gauge(sc, [("balance", "3.214 g")])))), hold=1.5)
     sc.step("Send 1", "2-5 g into a new screw-cap vial | ICP-OES: all intended elements, plus Fe and Si", 2.5,
-            S.together(path(sc, "spatula", [s_up, sp0]), op.follow("r", "spatula", sp_grip)), hold=0.1)
+            S.together(path(sc, "spatula", [s_up, s_out, sp0]), op.follow("r", "spatula", sp_grip)), hold=0.1)
     v_c = wpt(sc, "vial", (0, 0, 0))
     b0 = np.array(sc.gmat["boat"])
-    bgrip = (20.0, 0.0, 6.0)
+    bgrip = (20.0, 0.0, 16.0)
     b_tilt = T((v_c[0] + 10, v_c[1], v_c[2] + 75)) @ R((0, 1, 0), -80, pivot=(-20, 0, 0))
-    cam_v = S.look((v_c[0] - 60, v_c[1] - 20, BH + 70), dist=760, az=58, el=30)
+    cam_v = S.look((v_c[0] - 110, v_c[1] + 30, BH + 60), dist=1000, az=120, el=45)
     sc.step("Send 1", "2-5 g into a new screw-cap vial | ICP-OES: all intended elements, plus Fe and Si", 2.0,
             S.together(op.reach("r", wpt(sc, "boat", bgrip), lean=8), gauge(sc, [])), hold=0.1)
     sc.step("Send 1", "2-5 g into a new screw-cap vial | ICP-OES: all intended elements, plus Fe and Si", 4.0,
@@ -750,7 +783,7 @@ def c2():
     sc.step("Send 1", "Cap it", 3.0,
             S.together(path(sc, "boat", [T((v_c[0] + 40, v_c[1] - 40, v_c[2] + 110)), b0]),
                        op.walk(XV - 100, YOP), op.follow("r", "boat", bgrip)), hold=0.1)
-    capg = (0.0, 0.0, 13.0)
+    capg = (0.0, 0.0, 24.0)
     cap0 = wpt(sc, "cap", (0, 0, 0))
     sc.step("Send 1", "Cap it", 2.0, op.reach("r", wpt(sc, "cap", capg), lean=8), hold=0.1)
     sc.step("Send 1", "Cap it", 3.0,
@@ -760,7 +793,7 @@ def c2():
     sc.panel("tab", panel_table(1), rect=TAB, alpha=1.0)
     show(sc, "bag", 1.0)
     bag_c = wpt(sc, "bag", (0, 0, 0))
-    cam_s = S.look((XS + 20, -160, BH + 80), dist=1000, az=-58, el=32)
+    cam_s = S.look((XS - 20, -150, BH + 70), dist=950, az=-70, el=45)
     sc.step("Send 2", "Powder for O/N/H: 1-2 g of the same split | sealed under Ar within 48 h of atomizing", 4.0,
             S.together(op.walk(XS - 40, YOP), op.reach("r", None), gauge(sc, [("balance", "1.512 g")])), hold=1.5,
             cam_to=cam_s, labels=[("4-mil poly bag, 1.5 g of powder", (bag_c[0], bag_c[1] - 30, BH + 4), (0.12, 0.72))])
@@ -770,15 +803,14 @@ def c2():
     tip = (bag_c[0], bag_c[1] + 50, BH + 4)
     n_in = T((tip[0], tip[1] + 30, tip[2] + 52)) @ R((1, 0, 0), -30)
     sc.step("Send 2", "Flush the bag with argon | low flow, a few seconds, from the lab's argon line", 2.0,
-            S.together(gauge(sc, []), op.reach("r", wpt(sc, "nozzle", ngrip), lean=10)), hold=0.1,
-            labels=[("argon regulator on the line", (XS - 30, 330, BH + 470), (0.80, 0.22))])
+            S.together(gauge(sc, []), op.reach("r", wpt(sc, "nozzle", ngrip), lean=10)), hold=0.1)
     sc.step("Send 2", "Flush the bag with argon | low flow, a few seconds, from the lab's argon line", 4.0,
             S.together(path(sc, "nozzle", [noz_up, n_in]), op.follow("r", "nozzle", ngrip)), hold=1.5)
     sg = MC.seal_geom()
     sx_, sy_ = XS + 120, 20
     jaw = (sx_ + 0.5 * (sg["jaw_x0"] + sg["jaw_x1"]), sy_ + sg["jaw_y"], BH + sg["jaw_z"])
     bag_seal = Tz(jaw[0], jaw[1] - 39.5, jaw[2] - 1.5)
-    bg = (0.0, -46.0, 20.0)
+    bg = (0.0, -46.0, 30.0)
     sc.step("Send 2", "Heat-seal it at once | an impulse sealer: a seal across the mouth", 3.0,
             S.together(path(sc, "nozzle", [noz_up, noz0]), op.follow("r", "nozzle", ngrip)), hold=0.1)
     sc.step("Send 2", "Heat-seal it at once | an impulse sealer: a seal across the mouth", 2.0,
@@ -786,7 +818,7 @@ def c2():
     sc.gmat["bag_sealed"] = np.array(sc.gmat["bag"])
     sc.step("Send 2", "Heat-seal it at once | an impulse sealer: a seal across the mouth", 3.0,
             S.together(mov(sc, "bag", bag_seal), mov(sc, "bag_sealed", bag_seal), op.follow("l", "bag", bg)), hold=0.1,
-            cam_to=S.look((jaw[0] - 40, jaw[1] - 60, jaw[2]), dist=800, az=-60, el=30))
+            cam_to=S.look((jaw[0] - 40, jaw[1] - 80, jaw[2]), dist=800, az=-70, el=45))
     arm_grip = tuple(h["sealer"].world(sg["grip"], "arm"))
     sc.step("Send 2", "Heat-seal it at once | an impulse sealer: a seal across the mouth", 3.0,
             S.together(op.reach("r", arm_grip), op.follow("l", "bag", bg),
@@ -805,14 +837,14 @@ def c2():
     dr = h["drill"]
     dg = MC.drill_geom()
     handle = tuple(dr.world(dg["handle"]))
-    cam_d = S.look((XD, YDR - 40, BH + 250), dist=1300, az=-55, el=22)
+    cam_d = S.look((XD, YDR - 40, BH + 230), dist=1100, az=-100, el=35)
     sc.step("Send 3", "One printed cube per alloy per build | cut dry: no coolant, no oil", 4.0,
             S.together(op.walk(XD + 120, YOP), op.reach("r", None)), hold=1.0, cam_to=cam_d,
             labels=[("printed cube in the vise", (XD, YDR - 40, BH + 235), (0.16, 0.40))])
     sc.step("Send 3", "Drill about 1 g of chips | a clean bit, slowly", 4.5,
             S.together(op.reach("r", handle, lean=6), S.staged((0.35, 1.0, dr.move({"quill": (0, 1), "chips": (0, 1)})))),
             hold=1.0)
-    sc.step("Send 3", "Chips into a new vial for ICP-OES | Mg, Zn and other volatiles: the evaporation check", 3.5,
+    sc.step("Send 3", "Chips into a clean boat, then a new vial | ICP-OES for Mg, Zn and other volatiles", 3.5,
             S.together(dr.move({"quill": (1, 0)}), fade(sc, "chips2", 0, 1), op.reach("r", None)), hold=1.5,
             labels=[("about 1 g of chips", (XD - 190, -230, BH + 8), (0.25, 0.70))])
     # ---- row 4: feedstock ------------------------------------------------------------------------------------
@@ -829,21 +861,29 @@ def c2():
             S.together(dr.move({"quill": (1, 0)}), op.reach("r", None)), hold=0.5)
     # ---- row 5: a CRM ----------------------------------------------------------------------------------------
     sc.panel("tab", panel_table(4), rect=TAB, alpha=1.0)
-    crm_grip = (0.0, -30.0, 60.0)
+    crm_grip = (0.0, -30.0, 85.0)
     sc.step("Send 5", "A certified reference material of a similar alloy | e.g. Al casting alloy 356 millings",
-            4.0, S.together(op.walk(XC - 40, YOP), op.reach("r", None)), hold=1.0,
-            cam_to=S.look((XC - 150, -120, BH + 120), dist=1100, az=-55, el=25),
+            4.0, S.together(op.walk(XC - 200, YOP), op.reach("r", None)), hold=1.0,
+            cam_to=S.look((XC - 60, -150, BH + 80), dist=1000, az=60, el=40),
             labels=[("certified reference\nmaterial (chips)", (XC, -60, BH + 100), (0.75, 0.40))])
     sc.step("Send 5", "It goes with the samples, under its own ID | the lab's accuracy check", 2.0,
             op.reach("r", wpt(sc, "crm", crm_grip), lean=8), hold=0.1)
     sc.step("Send 5", "It goes with the samples, under its own ID | the lab's accuracy check", 3.0,
-            S.together(path(sc, "crm", [Tz(XC - 40, -160, BH + 60), Tz(XC - 60, -260, BH)]),
+            S.together(path(sc, "crm", [Tz(XC - 50, -150, BH + 60), Tz(XC - 70, -210, BH)]),
                        op.follow("r", "crm", crm_grip)), hold=0.2)
     sc.step("Send", "Five kinds of sample, each in a new container", 3.5,
-            S.together(op.reach("r", None), panel_off(sc, "tab"), body_fade(sc, op, 0.25, 1.0)), hold=2.0,
+            S.together(op.reach("r", None), panel_off(sc, "tab")), hold=2.0,
             cam_to=overview_cam(-300, dist=3400, az=-30, el=30))
     sc.save()
-    au.save()
+    save_audit(au)
+
+
+def _cup_model():
+    """A short 50 mm glass beaker that holds the clean spatula (scoop down)."""
+    from common import Model, cyl, tube
+    m = Model("toolcup", "beaker for clean tools")
+    m.add("cup", tube(50, 47, 45).union(cyl(50, 2)), "glass")
+    return m
 
 
 def _boat_powder():
@@ -943,23 +983,24 @@ def c3():
     show(sc, "bag_sealed", 1.0)
     show(sc, "chips2", 1.0)
     sc.gmat["crm"] = Tz(470, -80, BH)
-    env = put(sc, "envelope", envelope_model(), Tz(400, -270, BH))
+    env = put(sc, "envelope", envelope_model(), Tz(520, -245, BH) @ R((0, 0, 1), 8))
     show(sc, "envelope", 0.0)
     au = audit.Audit(sc, allow=[("op/glove*", "vial*"), ("op/glove*", "coc/*"), ("op/glove*", "pen/*"),
                                 ("vial*/*", "ship_box:*"), ("bag_sealed/*", "ship_box:*"), ("cap/*", "vial/*"),
-                                ("pen/*", "coc/*"), ("op/glove*", "ship_box:*"), ("op/glove*", "cap/*"),
+                                ("pen/*", "coc/*"), ("op/glove*", "ship_box:body/foam*"), ("op/glove*", "cap/*"),
+                                ("cap/*", "ship_box:body/foam*"),
                                 ("bench_drill:quill*", "bench_drill:body*"), ("vialfill/*", "vial/*"),
                                 ("hose/*", "*")])
     sc.cam = overview_cam(-300, dist=3400, az=-8, el=24)
     cam_t = S.look((600, -150, BH + 50), dist=950, az=-35, el=35)
     spat = put(sc, "spatula", MC.prop_spatula(), Tz(560, -80, BH + 1.2) @ R((0, 0, 1), 90))
     sc.step("Handling", "Clean, dry plastic or stainless tools | new screw-cap vials, or heat-sealed bags flushed with Ar",
-            4.5, S.together(op.walk(920, YOP), body_fade(sc, op, 1.0, 0.15)), hold=1.5, cam_to=cam_t,
-            labels=[("stainless spatula", (560, -100, BH + 2), (0.12, 0.30)),
+            4.5, op.walk(920, YOP), hold=1.5, cam_to=cam_t,
+            labels=[("stainless spatula", (560, -130, BH + 2), (0.28, 0.70)),
                     ("new HDPE screw-cap vial", (vc[0], vc[1], BH + 60), (0.70, 0.25)),
-                    ("heat-sealed bag (Ar)", (650, -80, BH + 3), (0.80, 0.62))])
+                    ("heat-sealed bag (Ar)", (650, -80, BH + 3), (0.52, 0.72))])
     sc.step("Handling", "No paper envelopes | only sealed vials or bags", 4.0, fade(sc, "envelope", 0, 1), hold=1.5,
-            labels=[("paper envelope: no", (400, -270, BH + 4), (0.12, 0.62))])
+            labels=[("paper envelope: no", (520, -245, BH + 4), (0.12, 0.62))])
     sc.step("Labels", "Label every container | run ID, sieve cut, date atomized, date sealed, analytes", 4.5,
             S.together(fade(sc, "envelope", 1, 0), panel_on(sc, "label", label_panel, (0.60, 0.10, 0.36))), hold=2.5,
             cam_to=S.look((vc[0], vc[1], BH + 40), dist=420, az=-5, el=14))
@@ -967,8 +1008,8 @@ def c3():
     coc_c = (sc.world("coc") @ np.array([0, 0, 0, 1.0]))[:3]
     sc.step("Custody", "Log each sample in the run record (#159) | with its chain of custody", 4.0,
             S.together(panel_off(sc, "label"), op.walk(XK - 300, YOP), op.reach("r", None)), hold=0.5,
-            cam_to=S.look((XK - 170, -250, BH + 60), dist=900, az=55, el=40))
-    pgrip = (0.0, 0.0, 40.0)
+            cam_to=S.look((XK - 170, -230, BH + 40), dist=750, az=130, el=50))   # across the bench from the operator
+    pgrip = (0.0, 0.0, 68.0)
     sc.step("Custody", "Log each sample in the run record (#159) | with its chain of custody", 4.0,
             S.together(panel_on(sc, "coc", coc_panel, (0.56, 0.10, 0.42)),
                        S.staged((0.0, 0.3, op.reach("r", (sc.world("pen") @ np.array([*pgrip, 1.0]))[:3], lean=15)),
@@ -991,24 +1032,27 @@ def c3():
             S.together(panel_off(sc, "dup"), panel_on(sc, "ask", ask, (0.56, 0.10, 0.42))), hold=3.0)
     # pack: the vial, the sealed bag and the CRM into the shipper's foam
     bx = h["box"]
-    sc.step("Pack", "Pack each container in the foam | the chain-of-custody form goes in the box", 3.5,
-            S.together(panel_off(sc, "ask"), op.walk(XK - 60, YOP), bx.move({"lid": (1, 1)})), hold=0.3,
-            cam_to=S.look((XK + 40, -100, BH + 80), dist=1150, az=-50, el=40))
-    slot_v = bx.world((-90, -40, 25))
-    vg = (0.0, -16.0, 52.0)
-    sc.step("Pack", "Pack each container in the foam | the chain-of-custody form goes in the box", 2.0,
+    PACK = "Pack each container in the foam | the chain-of-custody form travels with the box"
+    sc.step("Pack", PACK, 3.5,
+            S.together(panel_off(sc, "ask"), op.walk(XK + 40, YOP), bx.move({"lid": (1, 1)})), hold=0.3,
+            cam_to=S.look((XK + 60, -100, BH + 80), dist=1000, az=70, el=40))
+    slot_v = bx.world((-30, 20, 146 - 65))        # a hole in the foam; the cap ends flush with the foam's top
+    vg = (0.0, 0.0, 80.0)                         # the fingers on the cap, from above
+    sc.step("Pack", PACK, 2.0,
             op.reach("r", (sc.world("vial") @ np.array([*vg, 1.0]))[:3], lean=12), hold=0.1)
     sc.parent["vialfill"] = "vial"
     sc.gmat["vialfill"] = np.eye(4)
     sc.parent["cap"] = "vial"
     sc.gmat["cap"] = T((0, 0, 50))
-    sc.step("Pack", "Pack each container in the foam | the chain-of-custody form goes in the box", 3.0,
-            S.together(path(sc, "vial", [Tz(slot_v[0], slot_v[1], BH + 120), Tz(slot_v[0], slot_v[1], slot_v[2])]),
+    v0w = wpt(sc, "vial", (0, 0, 0))
+    sc.step("Pack", PACK, 3.5,
+            S.together(path(sc, "vial", [Tz(v0w[0], v0w[1], BH + 230), Tz(slot_v[0], slot_v[1], BH + 230),
+                                         Tz(slot_v[0], slot_v[1], slot_v[2])]),
                        op.follow("r", "vial", vg)), hold=0.3)
     sc.step("Pack", "Close the shipper | it leaves with the form; the run record logs it", 3.5,
-            S.together(op.reach("r", None), bx.move({"lid": (1, 0)})), hold=2.0)
+            S.together(op.reach("r", None, lift=170), bx.move({"lid": (1, 0)})), hold=2.0)
     sc.save()
-    au.save()
+    save_audit(au)
 
 
 def _pen_model():
@@ -1054,12 +1098,12 @@ def c4():
     acid = put(sc, "acid", MC.prop_bottle("pp_white", 70, 150), Tz(vx + 250, -150, ws))
     cam_h = S.look((vx + 100, -260, ws + 110), dist=1150, az=-40, el=34)
     sc.step("Digest", "Weigh ~0.15 g into a TFM vessel | powder or chips; typical (Edison: 150 mg, then HNO3 + HCl)",
-            4.0, S.together(op.walk(-1200, -900), body_fade(sc, op, 1.0, 0.15)), hold=1.5, cam_to=cam_h,
+            4.0, op.walk(-1200, -900), hold=1.5, cam_to=cam_h,
             labels=[("TFM vessel in its sleeve", (vx, vy - 20, ws + 112), (0.25, 0.35))])
     agrip = (0.0, -36.0, 90.0)
     sc.step("Digest", "Acids, in the hood: HCl and HNO3, with HF for Si | or a fusion: Si stays in solution", 2.5,
             op.reach("r", (sc.world("acid") @ np.array([*agrip, 1.0]))[:3], lean=5), hold=0.1)
-    pour = Tz(vx + 75, vy, ws + 150 - 150 + 30) @ R((0, 1, 0), -105, pivot=(0, 0, 150))
+    pour = Tz(vx + 21, vy, ws + 30) @ R((0, 1, 0), -105, pivot=(0, 0, 150))   # the neck's mouth over the vessel
     sc.step("Digest", "Acids, in the hood: HCl and HNO3, with HF for Si | or a fusion: Si stays in solution", 4.0,
             S.together(path(sc, "acid", [Tz(vx + 150, vy - 40, ws + 120), pour]), op.follow("r", "acid", agrip)),
             hold=1.0, cam_to=S.look((vx + 60, -260, ws + 160), dist=1000, az=-40, el=26))
@@ -1067,10 +1111,10 @@ def c4():
             S.together(path(sc, "acid", [Tz(vx + 150, vy - 40, ws + 120), Tz(vx + 250, -150, ws)]),
                        op.follow("r", "acid", agrip)), hold=0.3)
     # the vessel into the microwave
-    sc.step("Digest", "Cap the vessel; into the microwave | sealed vessels, many at a time", 1.5,
-            op.reach("r", None, lean=0), hold=0.1)
-    sc.step("Digest", "Cap the vessel; into the microwave | sealed vessels, many at a time", 4.0,
-            S.together(op.walk(-230 + 330, -900), S.staged((0.6, 1.0, mw.move({"door": (0, 1)})))), hold=0.5,
+    LOAD = "Capped, the vessels go into the microwave's rotor | sealed vessels, many at a time"
+    sc.step("Digest", LOAD, 1.5, op.reach("r", None, lean=0), hold=0.1)
+    sc.step("Digest", LOAD, 4.0,
+            S.together(op.walk(-760, -1000), S.staged((0.6, 1.0, mw.move({"door": (0, 1)})))), hold=0.5,
             cam_to=S.look((-230, -100, BH + 250), dist=1500, az=35, el=24))
     car = (mg["cx"] - 230 + 130, mg["cy"] + 40, BH + mg["cz"] + 10)
     sc.step("Digest", "Ramp to ~200 °C and hold | typical program; then cool", 4.5,
@@ -1080,6 +1124,7 @@ def c4():
     show(sc, "tube50", 0.0)
     sc.step("Digest", "Vent in the hood, dilute to 50 mL | boric acid ties up the fluoride if HF was used", 4.0,
             S.together(panel_off(sc, "mw"), fade(sc, "tube50", 0, 1)), hold=1.5,
+            cam_to=S.look((-60, -170, BH + 170), dist=1400, az=30, el=24),
             labels=[("50 mL PP tube", (170, -250, BH + 120), (0.75, 0.40))])
     # the ICP-OES: the tube into the SPS 4 rack, then the probe takes it up
     tgt = g["tgt"]
@@ -1092,13 +1137,13 @@ def c4():
     sc.step("ICP-OES", "The tubes go in the autosampler's racks | blank, standards, samples, the CRM, duplicates", 2.0,
             S.together(op.reach("r", wpt(sc, "tube50", tg), lean=5), icp.move({"sps_lid": (0, 1)})), hold=0.1)
     xa = op.p.st["x"]
-    xb = 780 + tgt[0] - 150
-    carry = [Tz(t0[0], t0[1] - 60, BH + 200), Tz(t0[0] + (xb - xa) * 0.5, -440, BH + 230),
-             Tz(780 + tgt[0], -440, BH + 330), Tz(780 + tgt[0], tgt[1] - 40, BH + 330)]
+    xb = 780 + tgt[0] - 60                         # in front of the SPS 4: the arm goes in through its open front
+    carry = [Tz(t0[0], t0[1] - 60, BH + 200), Tz(t0[0] + (xb - xa) * 0.5, -490, BH + 230),
+             Tz(780 + tgt[0], -490, BH + 330), Tz(780 + tgt[0], tgt[1] - 40, BH + 330)]
     sc.step("ICP-OES", "The tubes go in the autosampler's racks | blank, standards, samples, the CRM, duplicates", 5.0,
             S.together(S.staged((0.0, 0.85, path(sc, "tube50", carry)), (0.85, 1.0, path(sc, "tube50", [T((0, 0, 260)) @ tube_pos, tube_pos]))),
-                       S.staged((0.1, 0.8, op.walk(xb, -720))), op.follow("r", "tube50", tg)), hold=0.3,
-            cam_to=S.look((780 + g["sps_x"] - 150, -150, BH + 200), dist=1500, az=50, el=30))
+                       S.staged((0.1, 0.8, op.walk(xb, -760))), op.follow("r", "tube50", tg)), hold=0.3,
+            cam_to=S.look((780 + g["sps_x"] - 150, -150, BH + 200), dist=1500, az=65, el=30))
     pr_path = icp.inst.joints["sps_probe"].path
     yseg = abs(pr_path[1][1])
     k_y = yseg / (yseg + abs(pr_path[2][2]))
@@ -1110,7 +1155,7 @@ def c4():
                        icp.move({"pump_rotor": (0, 1)})), hold=0.5, cam_to=cam_icp,
             labels=[("peristaltic pump", (780 + g["px"], g["yf"], g["pzp"] + BH), (0.20, 0.75))])
     tx, ty = 780 + g["tx"], g["ty"]
-    cam_t = S.look((tx, ty - 40, BH + g["zs"] + 110), dist=760, az=32, el=10)
+    cam_t = S.look((tx, ty - 40, BH + 420), dist=920, az=32, el=10)
     sc.step("ICP-OES", "Nebulizer and spray chamber make a fine mist | only the finest droplets reach the torch", 4.5,
             S.together(icp.move({"pump_rotor": (1, 2), "door": (0, 1)})), hold=1.0, cam_to=cam_t,
             labels=[("concentric nebulizer", (tx + 60, ty - 14, BH + g["sz"] + 52), (0.80, 0.82)),
@@ -1136,10 +1181,10 @@ def c4():
     sc.step("ICP-OES", "The report: wt% with uncertainty and detection limits | and the CRM's recovery", 4.5,
             S.together(panel_off(sc, "spec"), panel_on(sc, "res", res, (0.66, 0.10, 0.32)),
                        icp.move({"~shell": (1, 0), "door": (1, 0), "plasma": (1, 1), "beam": (1, 0)}),
-                       body_fade(sc, op, 0.25, 1.0)), hold=2.5,
+                       ), hold=2.5,
             cam_to=S.look((780 + 200, -100, BH + 300), dist=2600, az=30, el=18))
     sc.save()
-    au.save()
+    save_audit(au)
 
 
 # ============================================================================================ c5: O/N/H
@@ -1151,7 +1196,9 @@ def c5():
                                 ("tongs/*", "onh_analyzer:*"), ("newcru/*", "onh_analyzer:*"),
                                 ("capsule/*", "onh_analyzer:*"), ("onh_analyzer:crucible*", "onh_analyzer:body*"),
                                 ("onh_analyzer:glow*", "onh_analyzer:*"), ("onh_analyzer:sample*", "onh_analyzer:*"),
-                                ("onh_analyzer:gas*", "*"), ("op/glove*", "onh_analyzer:*")])
+                                ("onh_analyzer:gas*", "*"), ("op/glove*", "onh_analyzer:*"),
+                                ("onh_analyzer:shell*", "onh_analyzer:body*"),
+                                ("onh_analyzer:shell*", "onh_analyzer:housing*")])
     onh = S.place(sc, "onh_analyzer", XO, 0)
     g = MC.onh_geom()
     import labware as LW2
@@ -1160,7 +1207,7 @@ def c5():
     tray = put(sc, "tray", _tray_model(), Tz(-330, -150, BH))
     tongs = put(sc, "tongs", tongs_model(), Tz(-330 + 160, -200, BH) @ R((0, 0, 1), 90))
     cap = put(sc, "capsule", MC.prop_capsule_basket(), Tz(-650, 30 - 214 + 163, BH + 54))
-    op = Op(sc, -400, -760)
+    op = Op(sc, -1000, -800)                       # by the balance, clear of the analyzer in the overview
     fx, fy = XO + g["fx"], g["fy"]
     sc.cam = S.look((-100, 0, BH + 350), dist=3600, az=-10, el=18)
     sc.card("At the contract lab: O, N and H", ["Inert gas fusion: the sample melts in a graphite crucible;",
@@ -1172,16 +1219,16 @@ def c5():
             labels=[("LECO ONH836", (XO - g["W"] / 2, g["yf"], BH + g["H"] * 0.9), (0.40, 0.15)),
                     ("loading head", (fx, fy, BH + g["hz1"] + 20), (0.85, 0.20))])
     sc.step("O/N/H", "Weigh ~0.1 g of sealed powder into a tin capsule | 80-150 mg; nickel basket or flux as the lab's method says", 4.5,
-            S.together(op.walk(-650, -760), body_fade(sc, op, 1.0, 0.15),
+            S.together(op.walk(-650, -760),
                        S.staged((0.6, 1.0, gauge(sc, [("balance", "0.0985 g")])))), hold=1.5,
             cam_to=S.look((-650, -120, BH + 80), dist=700, az=50, el=30),
             labels=[("tin capsule in a\nnickel basket", (-650, 30 - 214 + 163, BH + 60), (0.70, 0.30))])
     # the crucible: open the electrode, set a new crucible with the tongs, close
-    cam_f = S.look((fx - 20, fy - 40, BH + g["bz0"] + 120), dist=900, az=-50, el=18)
+    cam_f = S.look((fx - 40, fy - 80, BH + 420), dist=1300, az=-50, el=45)     # above the operator's head
     sc.gauges = []
     sc.step("Crucible", "Open the furnace: the lower electrode drops", 3.5,
             S.together(op.walk(-330 + 60, -760), onh.move({"lower_electrode": (1, 1), "crucible": (0, 0)})), hold=0.5,
-            cam_to=S.look((-200, -150, BH + 150), dist=1300, az=-40, el=24))
+            cam_to=S.look((75, -240, BH + 170), dist=1300, az=20, el=35))     # the tray and the furnace
     ncru = put(sc, "newcru", MC.prop_graphite_crucible(), Tz(-330 + 70, -150 + 30, BH + 3))
     CR = T((100.0, 0.0, -12.0))                      # the crucible's foot in the tongs' frame: held at mid-height
 
@@ -1200,9 +1247,9 @@ def c5():
     sc.gmat["newcru"] = np.linalg.inv(sc.world("tongs")) @ sc.world("newcru")
     sc.step("Crucible", "A new graphite crucible on the lower electrode | with clean tongs", 4.5,
             S.together(path(sc, "tongs", [tongs_for((c0[0], c0[1], c0[2] + 120)),
-                                          tongs_for((ped[0], ped[1] - 170, ped[2] + 140)),
+                                          tongs_for((ped[0], ped[1] - 110, ped[2] + 90)),
                                           tongs_for((ped[0], ped[1], ped[2] + 0.5))]),
-                       S.staged((0.0, 0.6, op.walk(fx + 60, -780))), op.follow("r", "tongs", tg)), hold=0.3,
+                       S.staged((0.0, 0.6, op.walk(fx + 170, -880))), op.follow("r", "tongs", tg)), hold=0.3,
             cam_to=cam_f)
     # hand the crucible over to the electrode: the drawn one (riding on the lower electrode) takes over, the tongs
     # come away empty, then the electrode closes
@@ -1211,7 +1258,7 @@ def c5():
     sc.gmat["newcru"] = W
     sc.step("Crucible", "Close: the crucible is clamped between the electrodes", 4.0,
             S.together(S.staged((0.0, 0.25, fade(sc, "newcru", 1, 0)), (0.0, 0.25, onh.move({"crucible": (0, 1)})),
-                                (0.25, 0.6, path(sc, "tongs", [tongs_for((ped[0], ped[1] - 170, ped[2] + 100))])),
+                                (0.25, 0.6, path(sc, "tongs", [tongs_for((ped[0], ped[1] - 110, ped[2] + 100))])),
                                 (0.55, 1.0, onh.move({"lower_electrode": (1, 0)}))),
                        op.follow("r", "tongs", tg)), hold=0.5)
     sc.step("Outgas", "Outgas the empty crucible first | ONH836: 5.5 kW for 20 s, swept by helium (Edison: Liu 2025)", 4.0,
@@ -1229,9 +1276,10 @@ def c5():
     def tw_for(pos, rz=0.0):
         return T(pos) @ R((0, 0, 1), rz) @ np.linalg.inv(TW)
     sc.step("Drop", "The capsule goes in the loading head | sealed against air before it drops", 3.5,
-            S.together(op.walk(-920, -720)), hold=0.1, cam_to=S.look((-700, -150, BH + 150), dist=1100, az=-50, el=28))
+            S.together(op.walk(-920, -720)), hold=0.1, cam_to=S.look((-300, -200, BH + 250), dist=2200, az=-15, el=25))
     sc.step("Drop", "The capsule goes in the loading head | sealed against air before it drops", 2.0,
-            op.reach("r", wpt(sc, "tweezers", twg), lean=6), hold=0.1)
+            op.reach("r", wpt(sc, "tweezers", twg), lean=6), hold=0.1,
+            cam_to=S.look((-680, -120, BH + 120), dist=1100, az=45, el=50))
     sc.step("Drop", "The capsule goes in the loading head | sealed against air before it drops", 3.0,
             S.together(path(sc, "tweezers", [tw_for((capw[0] - 160, capw[1], capw[2] + 40)), tw_for((capw[0] - 60, capw[1], capw[2] + 2)),
                                              tw_for(capw)]), op.follow("r", "tweezers", twg)), hold=0.1)
@@ -1243,7 +1291,7 @@ def c5():
             S.together(path(sc, "tweezers", [tw_for((capw[0] - 160, capw[1], capw[2] + 4)), tw_for((capw[0] - 160, -330, BH + 300)),
                                              tw_for((over[0] - 60, over[1] - 120, over[2] + 40), 60), tw_for(over, 90)]),
                        S.staged((0.2, 0.9, op.walk(fx + 120, -800))), op.follow("r", "tweezers", twg)), hold=0.3,
-            cam_to=S.look((fx - 20, fy - 40, BH + g["hz0"]), dist=1100, az=-50, el=22))
+            cam_to=S.look((fx - 20, fy - 60, BH + 620), dist=1300, az=-45, el=40))
     W = sc.world("capsule")
     sc.parent.pop("capsule", None)
     sc.gmat["capsule"] = W
@@ -1256,6 +1304,7 @@ def c5():
     onh.set(**{"~housing": 0.0})
     sc.step("Drop", "Dropped into the outgassed crucible | through the upper electrode", 3.5,
             S.together(onh.move({"~housing": (0, 1), "sample": (0, 1)})), hold=0.8,
+            cam_to=S.look((fx, fy, BH + 430), dist=900, az=-55, el=35),
             labels=[("upper electrode", (fx, fy, BH + g["tip"] + 10), (0.80, 0.30)),
                     ("graphite crucible", (fx, fy - 11, BH + g["ped_top"] + 12), (0.20, 0.60))])
     sc.step("Fusion", "Fusion at about 5 kW | O leaves as CO with the crucible's carbon; N as N2, H as H2", 4.5,
@@ -1275,11 +1324,18 @@ def c5():
         "*H   0.0011 ± 0.0003 wt%",
         "-blank-corrected; checked against a reference"], badge="synthetic example", w=720)
     sc.step("Result", "O, N and H in wt% | each run blank-corrected; the electrode brushed clean", 4.5,
-            S.together(panel_off(sc, "onh"), panel_on(sc, "rep", rep, (0.66, 0.10, 0.32)), body_fade(sc, op, 0.25, 1.0),
+            S.together(panel_off(sc, "onh"), panel_on(sc, "rep", rep, (0.66, 0.10, 0.32)),
                        onh.move({"glow": (1, 0), "gas": (1, 0), "~shell": (1, 0), "lower_electrode": (0, 1)})),
             hold=2.5, cam_to=S.look((-100, 0, BH + 350), dist=2800, az=-35, el=20))
     sc.save()
+    save_audit(au)
+
+
+def save_audit(au):
     au.save()
+    import json as _json
+    Path(f"/tmp/w5/hits_{au.sc.name}.json").write_text(_json.dumps(
+        [dict(f=f, label=l, a=a, b=b, d=d) for f, l, a, b, d in au.hits], indent=0))
 
 
 def fade_sample(sc, rig):
@@ -1341,7 +1397,7 @@ def c6():
     sc.step("Open", "Faster routine checks: spark-OES or XRF | validated against ICP-OES on 3-4 alloys first", 4.5,
             None, hold=2.5)
     sc.save()
-    au.save()
+    save_audit(au)
 
 
 CHAPTERS = {"sop05_c1": c1, "sop05_c2": c2, "sop05_c3": c3, "sop05_c4": c4, "sop05_c5": c5, "sop05_c6": c6}

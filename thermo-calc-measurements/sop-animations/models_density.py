@@ -498,6 +498,8 @@ def ultrasonic_bath() -> Instrument:
     lo, lh = p["lip_out"], p["lip_h"]
     tz0 = dk - p["tank_d"]
     shell = rbox(L - 2 * lo, W - 2 * lo, dk - lh, 18, y=0.0, z=0.0)
+    # hollow where the tank sits: the solid housing's top ran across the tank's mouth and hid the water and basket
+    shell = shell.cut(box(-p["tank_l"] / 2 - 4, g["ty0"] - 4, tz0 - 2, p["tank_l"] / 2 + 4, g["ty1"] + 4, dk))
     body.add("housing", shell, "d3_white")
     lip = rbox(L, W, lh, 22, y=0.0, z=dk - lh).edges(">Z").fillet(4)
     lip = lip.cut(box(-p["tank_l"] / 2 - 4, g["ty0"] - 4, dk - lh - 1, p["tank_l"] / 2 + 4, g["ty1"] + 4, dk + 1))
@@ -538,7 +540,7 @@ def ultrasonic_bath() -> Instrument:
         body.add(f"key {i}", cq.Workplane(pl).rect(15, 12).extrude(1.6), "d3_white")
     for sx in (-1, 1):
         for sy in (-1, 1):
-            body.add(f"foot {sx}{sy}", cyl(22, 6, x=sx * (L / 2 - 30), y=sy * (W / 2 - 30), z=-5.5), "d3_dark")
+            body.add(f"foot {sx}{sy}", cyl(22, 6, x=sx * (L / 2 - 30), y=sy * (W / 2 - 30), z=-1.0), "d3_dark")
     # the tank cover: stainless, a lip all round and a knob
     lid = _piece(inst, "lid")
     lid.add("cover", box(-p["tank_l"] / 2 - 10, g["ty0"] - 10, dk + 1.5, p["tank_l"] / 2 + 10, g["ty1"] + 10, dk + 3.5)
@@ -685,11 +687,11 @@ def drying_oven() -> Instrument:
              "d3_light")
     for sx in (-1, 1):
         for sy in (-1, 1):
-            body.add(f"foot {sx}{sy}", box(sx * (W / 2 - 50) - 45, sy * (D / 2 - 60) - 45, 0, sx * (W / 2 - 50) + 45,
-                                           sy * (D / 2 - 60) + 45, p["feet"]), "d3_dark")
+            body.add(f"foot {sx}{sy}", box(sx * (W / 2 - 50) - 45, sy * (D / 2 - 90) - 45, 0, sx * (W / 2 - 50) + 45,
+                                           sy * (D / 2 - 90) + 45, p["feet"]), "d3_dark")
     body.add("vent", _ycyl(57, 20, x=-W / 2 + 140, y=yb, z=400.0), "d3_dark")
     for z in (p["door_z0"] + 20, p["door_z1"] - 20):
-        body.add(f"hinge {z:.0f}", box(W / 2 - 50, yf - 4, z - 14, W / 2 + 4, yf + 4, z + 14), "d3_steel")
+        body.add(f"hinge {z:.0f}", box(W / 2 + 0.5, yf + 3, z - 14, W / 2 + 4.5, yc + 18, z + 14), "d3_steel")
     door = _piece(inst, "door")
     door.add("door", box(-W / 2, yf, p["door_z0"], W / 2, yc - 2, p["door_z1"]).edges("|Y").fillet(3), "d3_brushed")
     door.add("door inner", box(-p["ch_w"] / 2 + 4, yc - 2, p["ch_z0"] + 4, p["ch_w"] / 2 - 4, yc + 6,

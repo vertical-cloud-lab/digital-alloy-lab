@@ -190,8 +190,11 @@ def riffle_splitter() -> Instrument:
         pan.add(f"{side} sheet", sheet, "dsc_stainless")
         split = _piece(inst, f"split_{side[-1]}")
         hx = (xi + xo) / 2
-        heap = (cq.Workplane("XY").rect(xo - xi - 2 * t - 2, pd - 2 * t - 4).workplane(offset=6.0)
-                .rect(xo - xi - 14, pd - 30).loft(ruled=True).translate((sx * hx, 0, t)))
+        # the heap lies where the chutes drop it, inside the bank's length: clear of the notches that the uprights
+        # and their feet pass through (round 16: a full-width heap ran 4-5 mm into the uprights' corners)
+        hy0, hy1 = min(pd - 2 * t - 4, L - 8.0), min(pd - 30, L - 16.0)
+        heap = (cq.Workplane("XY").rect(xo - xi - 2 * t - 2, hy0).workplane(offset=6.0)
+                .rect(xo - xi - 14, hy1).loft(ruled=True).translate((sx * hx, 0, t)))
         split.add(f"powder in {side}", heap, "dsc_al_powder")
     # the feed heap in the hopper and the falling curtain through the chutes
     feed = _piece(inst, "feed")

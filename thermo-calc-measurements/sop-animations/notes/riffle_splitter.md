@@ -41,6 +41,10 @@ their orientation could not be read with confidence.
 `split_l`, `split_r` (fades: powder in the hopper, the curtain through the chutes, the halves in the pans, riding on
 their pans). `RIFFLE_POINTS`: the hopper's rim centre and each pan's floor centre.
 
+The halves' heaps lie within the bank's length (where the chutes drop the powder), clear of the notches the uprights
+and their feet pass through: the full-width heaps of the first version ran 4-5 mm into the uprights' corners, which
+the per-frame collision audit caught. Piece names, joints and points are unchanged.
+
 ## What is uncertain
 
 - The pans' size and how they sit (the photos are of the Gilson; Humboldt only says "notched L-shape").

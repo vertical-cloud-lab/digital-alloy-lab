@@ -276,6 +276,7 @@ class Tongs:
     goes where a step says, the tongs pointing `yaw` degrees right of straight ahead and 20 deg down (the jaws are
     bent so they are level then)."""
     GRIP = 45.0
+    GRIP_LOW = 16.0        # hanging, the hand slides to the handles' ends: their tips stay in the glove, off the sleeve
     PITCH = MP.TONGS["bend"]
 
     def __init__(self, sc, op, at, yaw=25.0):
@@ -283,6 +284,7 @@ class Tongs:
         self.sc, self.op, self.yaw = sc, op, yaw
         self.rig = S.Rig(sc, inst, ents, "tongs:", at=at)
         self.mid = np.array([*MP.tongs_jaw_mid(), 1.0])
+        self.lowered = False                 # hanging at the side (lower()): the next move() turns them up first
 
     @property
     def group(self):
@@ -322,6 +324,10 @@ class Tongs:
             if body is not None:
                 body(u)
             if not st:
+                # from the low pose the tongs turn up into the working pose over the first part of the move (no jump)
+                st["A"] = self.sc.world(self.group).copy()
+                st["turn"] = self.lowered
+                self.lowered = False
                 st["path"] = [self.tip()] + [np.asarray(p, float) for p in path]
                 if follow is not None:
                     hd, dist, lean = follow
@@ -346,39 +352,66 @@ class Tongs:
                 op.s.update(x=float(xy[0]), y=float(xy[1]), hd=st["hd0"] + (hd - st["hd0"]) * u,
                             lean=st["lean0"] + (lean - st["lean0"]) * u)
                 op.s["amp"] = min(1.0, st["walk"] / 350.0) * math.sin(math.pi * u) ** 0.7
-            self.set_tip(tip, yaw)
+            if st["turn"] and u < 0.5:
+                w = u / 0.5
+                w = w * w * (3 - 2 * w)
+                M = S.blend(st["A"], self.pose_for(tip, yaw), w)
+                self.sc.gmat[self.group] = M
+                g = self.GRIP_LOW + (self.GRIP - self.GRIP_LOW) * w
+                op.hand["r"] = (M @ np.array([g, 0.0, 0.0, 1.0]))[:3]
+                op.grip["r"] = 0.85
+            else:
+                self.set_tip(tip, yaw)
             op.apply()
             self.stick()
             if u >= 1.0:
                 self.grab()
         return up
 
+    def low_pose(self):
+        """Hanging at the right side, jaws down and a little forward, the hand out from the hip: clear of the sleeve
+        (round 1 held them upright along the forearm, through the coat) and of the coat's skirt."""
+        F = self.op.body_frame()
+        d = F[:3, :3] @ unit(np.array([0.40, 0.15, -0.90]))
+        hand = (F @ np.array([360.0, 100.0, 990.0, 1.0]))[:3]
+        M = frame_along(np.zeros(3), d, up=F[:3, :3] @ np.array([1.0, 0.0, 0.0]))
+        M[:3, 3] = hand - M[:3, :3] @ np.array([self.GRIP_LOW, 0.0, 0.0])
+        return M
+
     def lower(self, hd=None):
-        """update(u): the tongs to the right side, pointing 60 deg down and forward, the hand by the hip, so the
-        left hand can work a door or a timer; they ride the body from then on."""
+        """update(u): the tongs to the right side, hanging, the hand by the hip, so the left hand can work a door or a
+        timer; they ride the body from then on. From a working pose they first come straight back along their own
+        length (out of a mouth, off a bath), then swing down."""
         st = {}
         op = self.op
-
-        def low_pose():
-            F = op.body_frame()
-            d = F[:3, :3] @ unit(np.array([0.30, -0.10, 0.95]))         # held upright at the side, like a pole
-            hand = (F @ np.array([300.0, 0.0, 1030.0, 1.0]))[:3]
-            M = frame_along(np.zeros(3), d)
-            M[:3, 3] = hand - M[:3, :3] @ np.array([self.GRIP, 0.0, 0.0])
-            return M
 
         def up(u):
             if not st:
                 if "r" in op.p.held:
                     op.p.let_go("r")
                 st["a"] = self.sc.world(self.group).copy()
-            M = S.blend(st["a"], low_pose(), u)
+                st["low"] = self.lowered
+                if not self.lowered:              # up off the bath or the mouth, back a little and to the left (away
+                    hd = math.radians(op.s["hd"])  # from the door's free edge), not into the chest
+                    back = st["a"].copy()
+                    back[:3, 3] += np.array([math.sin(hd) * 80.0 - 120.0, -math.cos(hd) * 80.0 - 40.0, 100.0])
+                    st["b"] = back
+            if st["low"]:
+                M, g = S.blend(st["a"], self.low_pose(), u), self.GRIP_LOW
+            elif u < 0.4:
+                w = u / 0.4
+                M, g = S.blend(st["a"], st["b"], w * w * (3 - 2 * w)), self.GRIP
+            else:
+                w = (u - 0.4) / 0.6
+                w = w * w * (3 - 2 * w)
+                M, g = S.blend(st["b"], self.low_pose(), w), self.GRIP + (self.GRIP_LOW - self.GRIP) * w
             self.sc.gmat[self.group] = M
-            op.hand["r"] = (M @ np.array([self.GRIP, 0.0, 0.0, 1.0]))[:3]
+            op.hand["r"] = (M @ np.array([g, 0.0, 0.0, 1.0]))[:3]
             op.grip["r"] = 0.85
             op.apply()
             if u >= 1.0:
                 self.grab()
+                self.lowered = True
         return up
 
     def grab(self):
@@ -505,13 +538,13 @@ def c2():
     cz_ = __import__("instruments").FURNACE
     zfl = BENCH_H + cz_["mouth_z0"] + (cz_["mouth_h"] - cz_["ch_h"]) / 2
     pts = np.array([(TCR[0], TCR[1], BENCH_H + 154), (TCR[0] - 40, TCR[1] + 10, BENCH_H + 60),
-                    (TCR[0] - 110, TCR[1] - 20, BENCH_H + 1.2), (FX + 175, FY - 405, BENCH_H + 1.2),
+                    (TCR[0] - 110, TCR[1] - 20, BENCH_H + 3.6), (FX + 175, FY - 405, BENCH_H + 3.6),
                     (FX + 158, FY - 400, BENCH_H + 160), (FX + 158, FY - 380, zfl + 60),
                     (FX + 156, FY - 330, zfl + 30), (FX + 120, FY - 250, zfl + 4), (FX + 100, FY - 210, zfl + 1.2)])
     sp = S.pv.Spline(pts, 160)
     sc.add("tc/wire", sp.tube(radius=0.9, n_sides=8), (0.75, 0.62, 0.20), "tc", specular=0.2)
     sc.add("tc/bead", S.pv.Sphere(radius=1.6, center=tuple(pts[-1] + np.array([0, 0, 0.5]))), (0.55, 0.55, 0.57), "tc")
-    op = Op(sc, -900.0, -1000.0, 0.0)
+    op = Op(sc, -1400.0, -1150.0, 0.0)
     for n in op.p.names():                                   # heat-resistant gloves (tan aramid) over the nitrile
         if n.endswith("/glove"):
             sc.color[n] = (0.80, 0.66, 0.40)
@@ -530,6 +563,9 @@ def c2():
     def handle_w(u=None):
         return fur.world(handle_l, "door")
 
+    def handle_out():                                        # beyond the door's free edge, well out from its face
+        return fur.world((-F["W"] / 2 - 70.0, yf - 240.0, fz + 40.0), "door")
+
     def tray_tab(base):                                      # the tray's tab (the jaws' middle) for a tray at base
         return np.asarray(base, float) + np.array([-15.0, -RK["D"] / 2 - 15, MP.TRAY_TAB_Z + RK["t"] / 2])
 
@@ -542,10 +578,11 @@ def c2():
                                 ("rack:boat*", "bath:body/p4_water*"), ("rack:boat*", "bath:basket*"),
                                 ("rack:boat*", "rack:boat*"), ("bath:basket*", "bath:body/p4_water*"),
                                 ("op/glove", "bath:basket*"), ("tongs:body/p4_steel_dk*", "tongs:arm_a*"),
-                                ("tongs:*", "bath:body/p4_water*"), ("tc/*", "furnace:*")])
+                                ("tongs:*", "bath:body/p4_water*"), ("tc/*", "furnace:*"),
+                                ("furnace:fan*", "furnace:body*"), ("tc/*", "tcr*")])
 
     # ---------------------------------------------------------------- views
-    V_ALL = S.look((-300, -250, BENCH_H + 250), 3600, az=-10, el=16)
+    V_ALL = S.look((-430, -250, BENCH_H + 250), 3750, az=-10, el=16)
     V_BENCH = S.look((-420, -330, BENCH_H + 150), 1900, az=32, el=26)
     V_CTRL = S.look((FX + 20, FY + yf - 120, BENCH_H + 200), 1500, az=56, el=18)
     V_DOOR = S.look((FX - 130, FY + yf - 280, BENCH_H + 280), 2200, az=48, el=22)
@@ -595,10 +632,10 @@ def c2():
     sc.panel("matrix", mpanel, rect=(0.735, 0.085, 0.26), u=0.0, alpha=0.0)
     show_m, hide_m = sc.fade_panel("matrix", 0, 1), sc.fade_panel("matrix", 1, 0)
     sc.step("Samples", "16 conditions per alloy: as-built, then 3 temperatures x 5 times", 3.0,
-            S.together(show_m, call_at(0.1, mark(("as-built", 0)))), hold=2.0,
+            S.together(show_m, call_at(0.1, mark(("as-built", 0)))), hold=2.4,
             cam_to=V_BENCH)
     sc.step("Samples", "The rack: five boats, one per time | each boat: candidate, AlSi10Mg, 6063, Scalmalloy-type",
-            3.0, hide_m, hold=2.0, cam_to=V_RACK,
+            3.0, hide_m, hold=3.2, cam_to=V_RACK,
             labels=[("boat 1: 0.25 h", rack.world((MP.BOAT_X[0], -40, 16)), (0.16, 0.26)),
                     ("boat 5: 64 h", rack.world((MP.BOAT_X[4], -40, 16)), (0.58, 0.20)),
                     ("coupons 10 x 10 x 3 mm", rack.world((MP.BOAT_X[2], 13, 6)), (0.64, 0.70)),
@@ -614,7 +651,7 @@ def c2():
             S.together(op.go(r=ctrl + np.array([0, -62, 26])),
                        lambda u: (gauge(sc, "furnace", f"{22 + (300 - 22) * u:.0f} °C"),
                                   gauge(sc, "check TC", f"{22 + (300 - 22) * u:.0f} °C")),
-                       call_at(0.4, set_batch(300)), show_m), hold=0.8)
+                       call_at(0.4, set_batch(300)), show_m), hold=3.0)
     # ---------------------------------------------------------------- open the door (left hand), step back
     h0 = handle_w()
     p0 = Op.place_for(h0, "l", -30.0, 430)
@@ -660,7 +697,7 @@ def c2():
     sc.step("Batch 1", "Pick up the tongs", 3.0,
             op.go(x=pt[0], y=min(pt[1], -760.0), hd=0.0, lean=24, r=g_lie + np.array([0, -10, 80]), look=g_lie,
                   grip_r=0.3), hold=0.1, cam_to=V_TONGS)
-    sc.step("Batch 1", "Pick up the tongs", 0.8, op.go(r=g_lie + np.array([0, -4, 80]), grip_r=0.85), hold=0.1)
+    sc.step("Batch 1", "Pick up the tongs", 0.8, op.go(r=g_lie + np.array([0, -4, 48]), grip_r=0.85), hold=0.1)
     up_pose = lie.copy()
     up_pose[:3, 3] += (0, 0, 200)
     up_pose = up_pose @ R((1, 0, 0), -90)                   # jaws now one above the other
@@ -668,19 +705,19 @@ def c2():
     held0 = tongs.pose_for(tab0 + np.array([-60, -80, 120]))
     off = np.array([Tongs.GRIP, 0, 0, 1])
 
-    def carry_tongs(A, B, body=None):
+    def carry_tongs(A, B, body=None, h0=(0.0, 0.0, 0.0)):
         def up(u):
             if body is not None:
                 body(u)
             M = S.blend(A, B, u)
             sc.gmat[tongs.group] = M
-            op.hand["r"] = (M @ off)[:3]
+            op.hand["r"] = (M @ off)[:3] + np.asarray(h0, float) * (1.0 - min(1.0, u / 0.6))
             op.grip["r"] = 0.85
             op.apply()
             if u >= 1.0:
                 tongs.grab()
         return up
-    sc.step("Batch 1", "Pick up the tongs", 1.6, carry_tongs(lie, up_pose, op.go(lean=8)), hold=0.1)
+    sc.step("Batch 1", "Pick up the tongs", 1.6, carry_tongs(lie, up_pose, op.go(lean=8), h0=(0, -4, 48)), hold=0.1)
     pr = Op.place_for(tongs.hand_for(tab0), "r", -YAW, 300)
     sc.step("Batch 1", "Grip the tray's tab", 2.6,
             carry_tongs(up_pose, held0, op.go(x=pr[0], y=min(pr[1], -760.0), hd=-YAW, lean=10, look=tab0)),
@@ -711,7 +748,7 @@ def c2():
         pd = Op.place_for(handle_w(), "l", hd_open, 430)
         a = sc.step("Batch 1", "Close the door; start the timer", 1.6,
                     S.together(op.go(x=pd[0], y=min(pd[1], -760.0), hd=hd_open, l=handle_w(), grip_l=0.8,
-                                     look=handle_w()), tongs.lower()), hold=0.0, cam_to=V_DOOR)
+                                     look=handle_w(), via_l=[handle_out()]), tongs.lower()), hold=0.0, cam_to=V_DOOR)
         sc.step("Batch 1", "Close the door; start the timer", 2.2, door_swing(DOOR_OPEN, 0.0, hd_open, -30.0),
                 hold=0.0)
         sc.step("Batch 1", "Close the door; start the timer", 0.8, op.go(l=None, grip_l=0.3), hold=0.0)
@@ -721,10 +758,10 @@ def c2():
     ptm = Op.place_for(key + np.array([0, -60, 40]), "l", 0.0, 220)
     sc.step("Batch 1", "Close the door; start the timer", 3.0,
             op.go(x=ptm[0], y=min(ptm[1], -760.0), hd=0.0, lean=20, l=key + np.array([0, -60, 78]),
-                  look=key, grip_l=0.2), hold=0.0, cam_to=V_TIMER)
+                  look=key, grip_l=0.2, via_l=[key + np.array([0, -330, 230])]), hold=0.0, cam_to=V_TIMER)
     sc.step("Batch 1", "Start the clock when the check thermocouple is back at 300 °C", 1.6,
             S.together(lambda u: gauge(sc, "check TC", f"{262 + 38 * u:.0f} °C"),
-                       op.go(l=key + np.array([0, -46, 72]))), hold=0.4)
+                       op.go(l=key + np.array([0, -46, 72]))), hold=3.6)
     sc.step("Batch 1", "Start the clock when the check thermocouple is back at 300 °C | then 0.25, 1, 4, 16, 64 h",
             0.8, call_at(0.5, lambda: gauge(sc, "timer", "0:00 h")), hold=0.8)
     sc.step("Batch 1", "Close the door; start the timer | 300 °C: 0.25, 1, 4, 16, 64 h", 0.8, op.go(l=None),
@@ -750,8 +787,9 @@ def c2():
         bf = bt + np.array([0.0, -300.0, 25.0])             # straight out of the mouth first
         pb = Op.place_for(tongs.hand_for(bt), "r", -YAW, 330)
         pbf = Op.place_for(tongs.hand_for(bf), "r", -YAW, 300)
-        sc.step("300 °C", f"{tag}: boat {i + 1} out with the tongs", 2.4 * k,
-                S.together(op.go(look=bt), tongs.move([bf], follow=(-YAW, 300, 8))), hold=0.0, cam_to=V_MOUTH)
+        ready = np.array([FX - 150.0, FY + yf - 380.0, floor_z + 120.0])
+        sc.step("300 °C", f"{tag}: boat {i + 1} out with the tongs", 2.6 * k,
+                S.together(op.go(look=bt), tongs.move([ready, bf], follow=(-YAW, 300, 8))), hold=0.0, cam_to=V_MOUTH)
         sc.step("300 °C", f"{tag}: boat {i + 1} out with the tongs", 1.6 * k,
                 S.together(tongs.jaws(0.0, 1.0), tongs.move([bt + np.array([0, 0, 12]), bt], follow=(-YAW, 330, 14))),
                 hold=0.0, cam_to=V_IN)
@@ -760,9 +798,10 @@ def c2():
         reparent(sc, g, tongs.group)
         over = np.array([BX + 10, BY - 72, water_top + 140])
         pw = Op.place_for(tongs.hand_for(over), "r", -YAW, 300)
-        sc.step("300 °C", f"{tag}: straight into the water, within seconds", 2.6 * k,
-                S.together(op.go(look=over), tongs.move([bt + np.array([0, 0, 20]), bf + np.array([0, 0, 10]), over],
-                                                         follow=(-YAW, 300, 6))), hold=0.0, cam_to=V_BATH)
+        side = np.array([BX + 120.0, FY + yf - 185.0, water_top + 150.0])
+        sc.step("300 °C", f"{tag}: straight into the water, within seconds", 2.8 * k,
+                S.together(op.go(look=over), tongs.move([bt + np.array([0, 0, 20]), bf + np.array([0, -20, 10]), side,
+                                                         over], follow=(-YAW, 300, 6))), hold=0.0, cam_to=V_BATH)
         sc.step("300 °C", f"{tag}: straight into the water, within seconds", 0.4, tongs.jaws(0.0, 1.0), hold=0.0)
         reparent(sc, g, None)
         W0 = sc.gmat[g].copy()
@@ -783,7 +822,8 @@ def c2():
             M = W0.copy()
             M[2, 3] = W0[2, 3] + z
             sc.gmat[g] = M
-        sc.step("300 °C", f"{tag}: quenched | the coupons are now frozen at {tag}", 1.4, drop, hold=0.3)
+        sc.step("300 °C", f"{tag}: quenched | the coupons are now frozen at {tag}", 1.4, drop,
+                hold=0.3 if quick else 2.2)
         reparent(sc, g, "bath:basket")
         sc.step("300 °C", f"{tag}: quenched | the coupons are now frozen at {tag}", 0.6,
                 S.together(tongs.jaws(1.0, 0.0), call_at(0.5, mark((300, t_h))), show_m), hold=0.8)
@@ -791,7 +831,8 @@ def c2():
         pd = Op.place_for(handle_w(), "l", hd_open, 430)
         sc.step("300 °C", f"{tag}: close the door", 2.0 * k,
                 S.together(op.go(x=pd[0], y=min(pd[1], -760.0), hd=hd_open, l=handle_w(), grip_l=0.8,
-                                 look=handle_w()), tongs.lower(), hide_m), hold=0.0, cam_to=V_DOOR)
+                                 look=handle_w(), via_l=[handle_out()]), tongs.lower(), hide_m), hold=0.0,
+                cam_to=V_DOOR)
         sc.step("300 °C", f"{tag}: close the door", 2.0 * k, door_swing(DOOR_OPEN, 0.0, hd_open, -30.0), hold=0.0)
         sc.step("300 °C", f"{tag}: close the door", 0.7 * k, op.go(l=None, grip_l=0.3), hold=0.2)
 
@@ -810,35 +851,58 @@ def c2():
         sc.gmat[g] = M
         reparent(sc, g, "bath:basket")
     gauge(sc, "timer", "64:00 h")
+    # from behind the bench, on the left: the bath, the tile and the operator coming to them, nothing in between
+    V_BASK = S.look((BX + 30, BY - 170, BENCH_H + 110), 1450, az=-118, el=30)
     sc.step("300 °C", "4, 16 and 64 h: the same, one boat each | (cut)", 3.0,
             S.together(call_at(0.2, mark((300, 4.0))), call_at(0.5, mark((300, 16.0))),
-                       call_at(0.8, mark((300, 64.0))), show_m), hold=1.5, cam_to=V_BATH)
-    # ---------------------------------------------------------------- the basket out
+                       call_at(0.8, mark((300, 64.0))), show_m), hold=3.2, cam_to=V_BASK)
+    # ---------------------------------------------------------------- the basket out, onto the tile to drain
     bail = bath.world((0, 0, MP.BATH["H"] + 45))
     pbk = Op.place_for(bail + np.array([0, -60, 30]), "l", 0.0, 260)
+
+    def bail_hand():
+        return bath.world((0, 0, MP.BATH["H"] + 45), "basket") + np.array([0, -14, 22])
     sc.step("300 °C", "Lift the basket out: dry, label, measure", 2.6,
-            S.together(op.go(x=pbk[0], y=min(pbk[1], -760.0), hd=0.0, lean=12, l=bail + np.array([0, -14, 22]),
-                             grip_l=0.85, look=bail, via_l=[bail + np.array([0, -200, 60])]), hide_m), hold=0.0)
+            S.together(op.go(x=pbk[0], y=min(pbk[1], -700.0), hd=0.0, lean=20, l=bail + np.array([0, -14, 22]),
+                             grip_l=0.85, look=bail, via_l=[bail + np.array([0, -260, 140])]), hide_m), hold=0.0)
+    LIFT = 222.0                       # the basket's floor (5.5 mm over its origin) clear of the 210 mm rim
 
     def lift(u):
-        bath.set(basket=170.0 * u)
-        op.hand["l"] = bath.world((0, 0, MP.BATH["H"] + 45), "basket") + np.array([0, -14, 22])
+        bath.set(basket=LIFT * u)
+        op.hand["l"] = bail_hand()
         op.apply()
-    sc.step("300 °C", "Lift the basket out: dry, label, measure | to hardness (c3) and conductivity (c4)", 2.4,
-            lift, hold=1.2)
+    sc.step("300 °C", "Lift the basket out: dry, label, measure", 2.2, lift, hold=0.2)
+    DY = TILE[1] - BY                  # onto the tile in front of the bath, where the rack stood
+
+    def to_tile(u):
+        if u < 0.6:
+            dy, v = DY * u / 0.6, LIFT
+        else:
+            dy, v = DY, LIFT + (2.5 - LIFT) * (u - 0.6) / 0.4
+        sc.gmat["bath:basket"] = T((0.0, dy, v))
+        op.hand["l"] = bail_hand()
+        op.apply()
+    sc.step("300 °C", "Lift the basket out: dry, label, measure | onto the tile to drain", 2.4,
+            S.together(op.go(y=-780.0, lean=10), to_tile), hold=0.6)
+    sc.step("300 °C", "Then hardness (c3) and conductivity (c4) | on every coupon of the batch", 2.6,
+            op.go(x=-1250.0, y=-1150.0, hd=0.0, lean=0, l=None, grip_l=0.3, look=None,
+                  via_l=[bail_hand() + np.array([0, -160, 60])]), hold=3.0)
     # ---------------------------------------------------------------- the other batches
     sc.step("350 °C", "Batch 2: 350 °C, the same way | five fresh boats", 3.0,
-            S.together(call_at(0.1, set_batch(350)), lambda u: gauge(sc, "furnace", "350 °C"), show_m,
+            S.together(call_at(0.1, set_batch(350)), lambda u: (gauge(sc, "furnace", "350 °C"),
+                                                                gauge(sc, "check TC", "350 °C")), show_m,
                        *[call_at(0.3 + 0.13 * j, mark((350, t))) for j, t in enumerate(TIMES)]),
-            hold=1.0, cam_to=V_ALL)
+            hold=3.0, cam_to=V_ALL)
     sc.step("400 °C", "Batch 3: 400 °C, the same way", 3.0,
-            S.together(call_at(0.1, set_batch(400)), lambda u: gauge(sc, "furnace", "400 °C"),
+            S.together(call_at(0.1, set_batch(400)), lambda u: (gauge(sc, "furnace", "400 °C"),
+                                                                gauge(sc, "check TC", "400 °C")),
                        *[call_at(0.3 + 0.13 * j, mark((400, t))) for j, t in enumerate(TIMES)]), hold=1.0)
     sc.step("250 °C", "Sc/Zr/Er alloys: add a 250 °C batch | 21 conditions for those", 3.0,
-            S.together(call_at(0.1, set_batch(250)), lambda u: gauge(sc, "furnace", "250 °C"),
+            S.together(call_at(0.1, set_batch(250)), lambda u: (gauge(sc, "furnace", "250 °C"),
+                                                                gauge(sc, "check TC", "250 °C")),
                        *[call_at(0.3 + 0.13 * j, mark((250, t))) for j, t in enumerate(TIMES)]), hold=1.0)
     sc.step("Open question", "Furnace capacity: one temperature per batch | 64 h per batch: about 3 days each", 3.0,
-            call_at(0.1, set_batch(None)), hold=2.0)
+            call_at(0.1, set_batch(None)), hold=3.6)
     return sc, au, locals()
 
 
@@ -987,9 +1051,11 @@ def c3():
         sc.add(f"mount/{part}", mesh, rgb, mount, specular=spec)
     M_BENCH = T((-330.0, -250.0, BENCH_H))
     sc.gmat[mount] = M_BENCH
-    op = Op(sc, -700.0, -980.0, 0.0)
+    op = Op(sc, -380.0, -780.0, 0.0)
+    # the elevating screw slides in its collar and the stage's carriages on each other: the model's own fits
     au = audit.Audit(sc, allow=[("op/glove", "mount/*"), ("mount/*", "hv:stage_x*"), ("op/glove", "hv:handwheel*"),
-                                ("op/glove", "hv:body/p4_black*"), ("hv:indenter*", "mount/*")])
+                                ("op/glove", "hv:body/p4_black*"), ("hv:indenter*", "mount/*"),
+                                ("hv:stage_z*", "hv:body*")])
     tz = lambda v: BENCH_H + P["table"] - v                   # noqa: E731 the table's top at stage_z v
     LOAD, FOCUS = 60.0, MP.hv_focus_z(SP.FACE_Z)
 
@@ -1013,17 +1079,19 @@ def c3():
     wheel = hv.world((-MP.HV["W"] / 2 - 52, ay + 40, 90 + 46))
     pw = Op.place_for(wheel + np.array([-40, -40, 30]), "l", 20.0, 240)
     sc.step("Load", "Lower the stage on the handwheel", 2.6,
-            op.go(x=pw[0], y=min(pw[1], -760.0), hd=20.0, lean=18, l=wheel + np.array([-30, 0, 20]), look=wheel,
+            op.go(x=pw[0], y=min(pw[1], -760.0), hd=20.0, lean=18, l=wheel + np.array([-26, -6, 6]), look=wheel,
+                  palm_l=(1.0, 0.0, 0.0), via_l=[wheel + np.array([-120, -160, 120])],
                   grip_l=0.7), hold=0.1, cam_to=V_WHEEL)
     sc.step("Load", "Lower the stage on the handwheel | 60 mm: room for the mount and fingers", 2.4,
             S.together(hv.move({"stage_z": (0.0, LOAD), "handwheel": (0.0, 720.0)}),
                        op.go(l=lambda u: hv.world((-MP.HV["W"] / 2 - 52, ay + 40, 90 + 46), "handwheel")
-                             + np.array([-30, 0, 20]))), hold=0.2)
+                             + np.array([-26, -6, 6]))), hold=0.2)
     # the mount onto the table (right hand)
-    grab = (M_BENCH @ np.array([0, -30, 44, 1]))[:3]
+    grab = (M_BENCH @ np.array([0, -30, 56, 1]))[:3]
     pg = Op.place_for(grab, "r", 0.0, 250)
     sc.step("Load", "Set the mount on the table, face up", 2.4,
             op.go(x=pg[0], y=min(pg[1], -760.0), hd=0.0, lean=22, l=None, r=grab + np.array([0, -10, 20]), look=grab,
+                  via_r=[grab + np.array([0, -260, 170])],
                   grip_r=0.4, grip_l=0.3), hold=0.0, cam_to=V_SIDE)
     sc.step("Load", "Set the mount on the table, face up", 0.6, op.go(r=grab, grip_r=0.9), hold=0.0)
     op.p.hold("r", mount)
@@ -1036,20 +1104,23 @@ def c3():
         st = carry.__dict__.setdefault("st", {})
         if not st:
             st["a"] = sc.world(mount)[:3, 3].copy()
-            st["off"] = np.array([0, -30, 44])
+            st["off"] = np.array([0, -30, 56])
         p = along([st["a"]] + path, u)
         op.p.let_go("r") if "r" in op.p.held else None
         sc.gmat[mount] = T(p)
-        op.hand["r"] = p + st["off"]
+        w = min(1.0, max(0.0, (u - 0.35) / 0.4))
+        op.hand["r"] = p + st["off"] + np.array([0, -40, -8]) * w
         op.apply()
     sc.step("Load", "Set the mount on the table, face up", 2.6,
             S.together(op.go(x=pt[0], y=min(pt[1], -760.0), lean=16), carry), hold=0.0, cam_to=V_STAGE)
     reparent(sc, mount, "hv:stage_x")
     sc.step("Load", "Set the mount on the table, face up", 1.0,
-            op.go(r=on_table[:3, 3] + np.array([0, -110, 60]), grip_r=0.3), hold=0.0)
+            op.go(r=on_table[:3, 3] + np.array([0, -220, 95]), grip_r=0.3,
+                  via_r=[on_table[:3, 3] + np.array([0, -135, 52])]), hold=0.0)
     sc.step("Focus", "Raise the stage; focus with the 10x objective", 2.6,
-            S.together(op.go(r=None, x=-650.0, y=-900.0, hd=-30.0, lean=4, look=hv.world((ax, ay, 300))),
-                       hv.move({"stage_z": (LOAD, FOCUS), "turret": (0.0, 90.0)})), hold=0.6, cam_to=V_STAGE)
+            S.staged((0.0, 0.45, op.go(r=None, x=-560.0, y=-900.0, hd=-20.0, lean=4, look=hv.world((ax, ay, 300)))),
+                     (0.35, 1.0, hv.move({"stage_z": (LOAD, FOCUS), "turret": (0.0, 90.0)}))), hold=0.6,
+            cam_to=V_STAGE)
     # the test
     sc.panel("settings", lambda u: settings_image(), rect=(0.70, 0.09, 0.28), alpha=0.0)
     sc.step("Load", "Test force HV0.5 (4.903 N), dwell 10 s", 2.4, sc.fade_panel("settings", 0, 1), hold=1.8)
@@ -1107,7 +1178,8 @@ def c3():
     sc.step("Strength", "Tabor σy ≈ H/3 is only a screen | H = 9.807 x HV in MPa; calibrate on #255 bars", 3.2,
             S.together(sc.fade_panel("line", 1, 0), sc.fade_panel("tabor", 0, 1)), hold=3.2)
     sc.step("Time", "About 10 min per sample by hand | unattended with the auto-stage (AVPAK)", 3.0,
-            sc.fade_panel("tabor", 1, 0), hold=2.0, cam_to=V_ALL)
+            S.together(sc.fade_panel("tabor", 1, 0), op.go(x=-400.0, y=-820.0, hd=15.0, lean=0,
+                                                           look=hv.world((ax, ay, 300)))), hold=2.0, cam_to=V_ALL)
     sc.step("Aging", "Then every aged coupon, the same way | 16 conditions per alloy, plus the references", 3.0,
             None, hold=2.0)
     return sc, au, locals()
@@ -1181,7 +1253,7 @@ def meter_screen_image(reading, s=2.0, T_C=20.4, tag=SYN):
 def readings_image(u, s=2.0):
     vals = [34.62, 34.55, 34.58, 34.49, 34.60, 34.53]
     W, H = 330, 270
-    img, d, top = card_image(W, H, "Coupon 300 °C / 1 h: 3 readings a face", s)
+    img, d, top = card_image(W, H, "300 °C / 1 h: 3 readings a face", s)
     n = int(round(6 * min(1.0, u * 1.1)))
     f = _font(13.5 * s, mono=True)
     for i in range(n):
@@ -1277,7 +1349,7 @@ def c4():
     op = Op(sc, -700.0, -1050.0, 0.0)
     probe = "eddy:probe"
     reparent(sc, probe, None)
-    P_REST = T((MX - 215.0, MY - 70.0, BENCH_H + 9.5)) @ R((0, 1, 0), 90)     # lying on the bench, tip to +x
+    P_REST = T((MX - 215.0, MY - 56.0, BENCH_H + 10.3)) @ R((0, 1, 0), 90)     # lying on the bench, tip to +x
     sc.gmat[probe] = P_REST
     sock = meter.world(MP.eddy_lemo())
     cable = Cable(sc, "cable/probe", sock, (0, 1, 0), probe)
@@ -1286,8 +1358,8 @@ def c4():
 
     V_ALL = S.look((-120, -160, BENCH_H + 200), 2300, az=34, el=22)
     V_SIDE = S.look((-120, -260, BENCH_H + 80), 1100, az=62, el=30)
-    V_CLOSE = S.look((-100, -300, BENCH_H + 20), 360, az=58, el=26)
-    V_STD = S.look((-300, -290, BENCH_H + 20), 420, az=56, el=30)
+    V_CLOSE = S.look((-95, -310, BENCH_H + 40), 700, az=160, el=38)
+    V_STD = S.look((-290, -300, BENCH_H + 40), 680, az=165, el=38)
     V_THERMO = S.look((-640, 120, BENCH_H + 60), 700, az=-15, el=12)
     sc.cam = V_ALL
     sc.card("Eddy-current conductivity (%IACS)", ["the meter's standards bracket 25-60 %IACS",
@@ -1322,7 +1394,7 @@ def c4():
     gauge(sc, "room", "20.4 °C")
     gauge(sc, "comp.", "20 °C on")
     sc.step("Temperature", "Measure at 20 ± 1 °C | coupons and standards rest on the bench first", 3.0, None,
-            hold=1.6, cam_to=V_THERMO,
+            hold=2.4, cam_to=V_THERMO,
             labels=[("room thermometer: 20.4 °C", (-640, 110, BENCH_H + 90), (0.70, 0.26))])
     sc.step("Temperature", "Record whether the meter's compensation is on | it normalises to 20 °C from the "
             "probe's own sensor", 3.0, None, hold=1.4, cam_to=V_ALL)
@@ -1332,7 +1404,9 @@ def c4():
         return T((p[0], p[1], p[2] + lift))
 
     def hand_for_probe(M):
-        return (M @ np.array([-18.0, -24.0, 72.0, 1.0]))[:3]
+        """The palm over the probe's top, the fingers round its ribbed grip (checked in stills: round 1's offset left
+        the hand open beside the probe)."""
+        return (M @ np.array([-4.0, -12.0, 80.0, 1.0]))[:3]
 
     def probe_to(path_pts, lift_end=0.0, grip_side=True):
         st = {}
@@ -1341,26 +1415,28 @@ def c4():
             if not st:
                 st["a"] = sc.world(probe)[:3, 3].copy()
                 st["R0"] = sc.world(probe).copy()
+                h0 = op.hand["r"] if op.hand["r"] is not None else hand_for_probe(st["R0"])
+                st["d0"] = np.asarray(h0, float) - hand_for_probe(st["R0"])     # from where the hand is: no jump
             p = along([st["a"]] + [np.asarray(q, float) for q in path_pts], u)
             M = S.blend(st["R0"], T(p), min(1.0, u * 2.5))
             M[:3, 3] = p
             sc.gmat[probe] = M
-            op.hand["r"] = hand_for_probe(M)
-            op.grip["r"] = 0.75
+            op.hand["r"] = hand_for_probe(M) + st["d0"] * (1.0 - min(1.0, u * 2.5))
+            op.grip["r"] = 0.9
             op.apply()
         return up
     # pick it up
     pr0 = (P_REST @ np.array([0, 0, 0, 1]))[:3]
-    grip0 = (P_REST @ np.array([0, 0, 55, 1]))[:3] + np.array([0, -20, 30])
+    grip0 = (P_REST @ np.array([0, 0, 55, 1]))[:3] + np.array([0, -14, 46])
     pp = Op.place_for(grip0, "r", 0.0, 230)
     sc.step("Calibration", "Probe in hand, held square to the surface", 2.6,
-            op.go(x=pp[0], y=min(pp[1], -680.0), lean=18, r=grip0, look=grip0, grip_r=0.5), hold=0.0,
+            op.go(x=pp[0], y=min(pp[1], -730.0), lean=18, r=grip0, look=grip0, grip_r=0.5), hold=0.0,
             cam_to=V_SIDE)
     std_lo = (STD @ np.array([-23.0, 0, 10.0, 1]))[:3]
     std_hi = (STD @ np.array([23.0, 0, 10.0, 1]))[:3]
     ps = Op.place_for(hand_for_probe(T(std_lo)), "r", 0.0, 230)
     sc.step("Calibration", "Probe in hand, held square to the surface", 2.6,
-            S.together(op.go(x=ps[0], y=min(ps[1], -680.0), lean=20),
+            S.together(op.go(x=ps[0], y=min(ps[1], -730.0), lean=20),
                        probe_to([pr0 + np.array([0, 0, 60]), std_lo + np.array([0, 0, 40])])), hold=0.0,
             cam_to=V_STD)
     sc.panel("screen", lambda u: meter_screen_image(25.9 if u < 0.5 else 58.6), rect=(0.74, 0.09, 0.22), alpha=0.0)
@@ -1378,7 +1454,7 @@ def c4():
     sc.panel("reads", readings_image, rect=(0.70, 0.09, 0.28), alpha=0.0)
     pc = Op.place_for(hand_for_probe(T(cpos)), "r", 0.0, 230)
     sc.step("Measure", "Three readings on each face", 2.4,
-            S.together(sc.fade_panel("depth", 1, 0), op.go(x=pc[0], y=min(pc[1], -680.0)),
+            S.together(sc.fade_panel("depth", 1, 0), op.go(x=pc[0], y=min(pc[1], -730.0)),
                        probe_to([cpos + np.array([0, 0, 40])])), hold=0.0, cam_to=V_CLOSE)
     body = [n for n in op.p.names() if not n.endswith("/glove")]
 
@@ -1389,18 +1465,19 @@ def c4():
         seq.append(probe_to([cpos]))
         seq.append(probe_to([cpos + np.array([0, 0, 25])]))
     sc.step("Measure", "Three readings on each face | face A", 0.8,
-            S.together(sc.fade_panel("reads", 0, 1), fade(sc, body, 1.0, 0.25), seq[0]), hold=0.5)
+            S.together(sc.fade_panel("reads", 0, 1), seq[0]), hold=0.5)
     sc.panels["reads"]["u"] = 1 / 6 - 1e-3
     for k in range(1, 3):
         sc.step("Measure", "Three readings on each face | face A", 0.6, seq[2 * k - 1], hold=0.0)
         sc.step("Measure", "Three readings on each face | face A", 0.6,
                 S.together(seq[2 * k], sc.drive_panel("reads", k / 6, (k + 1) / 6 - 1e-3)), hold=0.4)
     # turn the coupon over (left hand), the probe lifted
-    sc.step("Measure", "Turn the coupon over", 1.0, probe_to([cpos + np.array([0, 0, 60])]), hold=0.0)
+    sc.step("Measure", "Turn the coupon over", 1.0, probe_to([cpos + np.array([0, 0, 70]),
+                                                          cpos + np.array([45, 25, 90])]), hold=0.0)
     cp = "cp1"
-    grabp = cpos + np.array([-14, -6, 14])
+    grabp = cpos + np.array([-14, -6, 50])          # the palm this high puts the fingertips at the coupon
     pl = Op.place_for(grabp, "l", 0.0, 220)
-    sc.step("Measure", "Turn the coupon over", 1.6, op.go(x=pl[0], y=min(pl[1], -680.0), l=grabp, grip_l=0.8),
+    sc.step("Measure", "Turn the coupon over", 1.6, op.go(x=-120.0, y=-730.0, lean=26, l=grabp, grip_l=0.8),
             hold=0.0)
     C0 = sc.world(cp).copy()
     C1 = T(C0[:3, 3] + np.array([0, 0, MP.COUPON[2]])) @ R((1, 0, 0), 180)
@@ -1413,18 +1490,18 @@ def c4():
         op.hand["l"] = grabp + up_
         op.apply()
     sc.step("Measure", "Turn the coupon over", 1.6, flip, hold=0.0)
-    sc.step("Measure", "Three readings on each face | face B", 1.0, op.go(l=None, grip_l=0.3), hold=0.0)
+    sc.step("Measure", "Three readings on each face | face B", 1.0,
+            op.go(x=pc[0], y=min(pc[1], -730.0), lean=20, l=None, grip_l=0.3), hold=0.0)
     for k in range(3):
         sc.step("Measure", "Three readings on each face | face B", 0.6,
                 probe_to([cpos + np.array([0, 0, 25])]) if k else probe_to([cpos + np.array([0, 0, 25])]), hold=0.0)
         sc.step("Measure", "Three readings on each face | face B", 0.6,
                 S.together(probe_to([cpos]), sc.drive_panel("reads", (3 + k) / 6, (4 + k) / 6 - (1e-3 if k < 2 else 0))),
                 hold=0.4)
-    sc.step("Acceptance", "Repeats within 0.3 %IACS: accept", 2.0, probe_to([cpos + np.array([0, 0, 50])]), hold=2.0)
+    sc.step("Acceptance", "Repeats within 0.3 %IACS: accept", 2.0, probe_to([cpos + np.array([0, 0, 50])]), hold=3.4)
     sc.panel("tcorr", tcorr_image, rect=(0.55, 0.09, 0.43), alpha=0.0)
     sc.step("Temperature", "Off 20 ± 1 °C? Record T and correct", 3.0,
-            S.together(sc.fade_panel("reads", 1, 0), sc.fade_panel("tcorr", 0, 1), fade(sc, body, 0.25, 1.0)),
-            hold=3.4, cam_to=V_SIDE)
+            S.together(sc.fade_panel("reads", 1, 0), sc.fade_panel("tcorr", 0, 1)), hold=3.4)
     sc.step("Time", "About 2 min per sample | the same for all 16 conditions and the references", 3.0,
             sc.fade_panel("tcorr", 1, 0), hold=2.0, cam_to=V_ALL)
     sc.step("Open question", "An eddy-current meter on campus (NDE, aerospace)? | if not, a used handheld unit is the "
@@ -1569,13 +1646,14 @@ def c5():
                                 ("ship*", "dish*"), ("dish*", "lfa:body*"), ("tweezers*", "dish*"),
                                 ("tweezers*", "lfa:changer*"), ("disc*", "sheet"),
                                 ("lfa:internals*", "lfa:body*"), ("lfa:internals*", "lfa:changer*"),
-                                ("lfa:internals*", "ship*"), ("beam/*", "lfa:*"), ("beam/*", "ship*")])
+                                ("lfa:internals*", "ship*"), ("beam/*", "lfa:*"), ("beam/*", "ship*"),
+                                ("op/glove", "tweezers*")])
     well = lfa.world((wx, wy, H))
     V_ALL = S.look((LX - 150, LY - 100, BENCH_H + 300), 2400, az=24, el=20)
     V_LFA = S.look((LX, LY - 80, BENCH_H + 280), 1500, az=32, el=24)
     V_WELL = S.look(tuple((well + dish_c) / 2 + np.array([0, 0, -40])), 430, az=22, el=50)
     V_CUT = S.look((LX + L["tower_x"], LY + 30, BENCH_H + 250), 1150, az=58, el=12)
-    V_DISCS = S.look((-1220, -210, BENCH_H + 10), 520, az=-10, el=48)
+    V_DISCS = S.look((-1170, -190, BENCH_H + 60), 760, az=-10, el=38)       # the discs and the whole can
     sc.cam = V_DISCS
     sc.card("Thermal conductivity by laser flash (ASTM E1461)",
             ["sent out: NETZSCH contract testing, 3-4 alloys spanning the range",
@@ -1618,17 +1696,42 @@ def c5():
     # the discs into holder 1 with tweezers (a close-up of the tweezers alone)
     holder = [(-33.0 - 11.0, -24.0 - 11.0), (-33.0 + 11.0, -24.0 - 11.0), (-33.0 - 11.0, -24.0 + 11.0),
               (-33.0 + 11.0, -24.0 + 11.0)]
-    sc.step("Load", "Four discs into holder 1, with tweezers", 2.0, None, hold=0.2, cam_to=V_WELL)
+    # the technician's right hand holds the tweezers at their middle the whole time (round 1 moved them alone)
+    TW_GRIP = np.array([85.0, 0.0, 0.0, 1.0])
+
+    def tw_hand():
+        """The palm over the tweezers' upper half, high enough that the fingertips (65 mm under the palm) pinch them
+        and stay out of the analyser's top (round 1: the hand went 30 mm into it)."""
+        M = sc.world(tw)
+        return (M @ TW_GRIP)[:3] + np.array([0.0, -10.0, 52.0 + 13.0 * max(0.0, M[2, 0])])
+
+    def tw_pose(p):
+        return T(np.asarray(p, float) + np.array([6.35, 0, 1.25])) @ R((0, 0, 1), 15) @ R((0, 1, 0), -50)
+    sc.step("Load", "Four discs into holder 1, with tweezers", 2.0,
+            op.go(r=tw_hand(), grip_r=0.7, look=dish_c, via_r=[tw_hand() + np.array([0, -140, 150])]), hold=0.2,
+            cam_to=V_WELL)
     for i, g in enumerate(shipped):
         dst = lfa.world((wx + holder[i][0], wy + holder[i][1], zc + 3.0), "changer")
         src = sc.world(g)[:3, 3].copy()
 
-        def carry(u, g=g, dst=dst, src=src):
-            path = [src, src + np.array([0, 0, 40]), dst + np.array([0, 0, 75]), dst]
-            p = along(path, u)
-            sc.gmat[g] = T(p)
-            sc.gmat[tw] = T(p + np.array([6.35, 0, 1.25])) @ R((0, 0, 1), 15) @ R((0, 1, 0), -50)
-        sc.step("Load", "Four discs into holder 1, with tweezers", 2.2 if i < 2 else 1.4, carry, hold=0.2)
+        def carry(u, g=g, dst=dst, src=src, st={}):
+            if "a" not in st:
+                st["a"] = sc.world(tw).copy()
+            if u < 0.3:                                   # the tweezers to the next disc, from where they are
+                w = u / 0.3
+                lift = np.array([0, 0, 40.0 * math.sin(math.pi * w)])
+                M = S.blend(st["a"], tw_pose(src), w)
+                M[:3, 3] += lift
+                sc.gmat[tw] = M
+            else:                                         # the disc in the tweezers, up, over and down into its seat
+                path = [src, src + np.array([0, 0, 40]), dst + np.array([0, 0, 75]), dst]
+                p = along(path, (u - 0.3) / 0.7)
+                sc.gmat[g] = T(p)
+                sc.gmat[tw] = tw_pose(p)
+            op.hand["r"] = tw_hand()
+            op.grip["r"] = 0.7
+            op.apply()
+        sc.step("Load", "Four discs into holder 1, with tweezers", 2.6 if i < 2 else 1.8, carry, hold=0.2)
         reparent(sc, g, "lfa:changer")
     park = T(dish_c + np.array([60.0, -30.0, 0.6]))
     st_tw = {}
@@ -1646,7 +1749,11 @@ def c5():
             sc.gmat[tw] = S.blend(st_tw["up"], st_tw["over"], (u - 0.35) / 0.4)
         else:
             sc.gmat[tw] = S.blend(st_tw["over"], park, (u - 0.75) / 0.25)
-    sc.step("Load", "Four discs into holder 1, with tweezers", 1.0, tw_home, hold=0.2)
+        op.hand["r"] = tw_hand()
+        op.apply()
+    sc.step("Load", "Four discs into holder 1, with tweezers", 1.2, tw_home, hold=0.1)
+    sc.step("Load", "Four discs into holder 1, with tweezers", 0.6,
+            op.go(r=tw_hand() + np.array([0, -40, 70]), grip_r=0.3), hold=0.1)
     sc.step("Load", "Close the lid; the changer runs back under the detector", 1.4,
             op.go(x=pk[0], r=over, grip_r=0.4), hold=0.0, cam_to=V_LFA)
     sc.step("Load", "Close the lid; the changer runs back under the detector", 0.8,
@@ -1980,6 +2087,7 @@ def run(name):
     sc, au, _ = CHAPTERS[name]()
     print(f"{name}: about {tot[0] + sc.intro:.0f} s of video", flush=True)
     import json as _j
+    Path("/tmp/sop04").mkdir(exist_ok=True)
     Path(f"/tmp/sop04/{name}_steps.json").write_text(_j.dumps(sc.substeps))
     sc.save()
     au.save()

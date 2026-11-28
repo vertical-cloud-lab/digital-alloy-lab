@@ -546,6 +546,30 @@ def walk(p, x0, y0, x1, y1, hd=None, carry=None, turn=True):
     return up
 
 
+def cam_path(sc, cams):
+    """update(u): the camera along waypoints [pos, focal, up] (a cut-free move round an instrument, not through it);
+    give the step no cam_to."""
+    cams = [[np.asarray(v, float) for v in c] for c in cams]
+    seg = [float(np.linalg.norm(b[0] - a[0]) + 0.5 * np.linalg.norm(b[1] - a[1])) for a, b in zip(cams, cams[1:])]
+    tot = sum(seg) or 1.0
+
+    def up(u):
+        t = min(max(u, 0.0), 1.0) * tot
+        for i, L in enumerate(seg):
+            if t <= L or i == len(seg) - 1:
+                f = 0.0 if L <= 0 else min(1.0, t / L)
+                a, b = cams[i], cams[i + 1]
+                sc.cam = [tuple(x + (y - x) * f) for x, y in zip(a, b)]
+                return
+            t -= L
+    return up
+
+
+def swap_panels(sc, old, new):
+    """update(u): the old panel out, then the new one in (never both half drawn over each other)."""
+    return S.staged((0.0, 0.35, sc.fade_panel(old, 1.0, 0.0)), (0.45, 1.0, sc.fade_panel(new, 0.0, 1.0)))
+
+
 def ease_(u):
     u = min(max(u, 0.0), 1.0)
     return u * u * (3 - 2 * u)
@@ -579,6 +603,24 @@ def label_pt(rig, xyz, piece="body"):
     return tuple(float(v) for v in rig.world(xyz, piece))
 
 
+def by_hand(p, side, rig, joint, a, b, piece, local_pt, off=(0.0, 0.0, 0.0), grip=0.8, lean=None):
+    """update(u): rig joint from a to b, the hand's palm held on local_pt of the moving piece (+ off, world) all the
+    way, so the part moves only when a hand moves it."""
+    off = np.asarray(off, float)
+    l0 = {}
+
+    def up(u):
+        rig.v[joint] = a + (b - a) * u
+        rig.apply()
+        tgt = np.array(label_pt(rig, local_pt, piece)) + off
+        kw = dict(hands={side: tuple(tgt)}, grip={side: grip})
+        if lean is not None:
+            l0.setdefault("l", p.st["lean"])
+            kw["lean"] = l0["l"] + (lean - l0["l"]) * u
+        p.set(**kw)
+    return up
+
+
 def run(chapter: str):
     fn = CHAPTERS[chapter]
     fn()
@@ -601,6 +643,7 @@ def audit_for(sc, allow=()):
 
 # ================================================================================= chapter 1: the samples
 TRACK_L, PITCH, GAP = 12.0, 2.0, 10.0
+MIC_PT = (232.0, 87.0, 190.0)        # the VC50's micrometer thimble (top), saw frame (models_track: W/2 + 34..66 mm)
 ROW_Y = {"bare": 46.0, "A": 23.0, "B": 0.0, "C": -23.0, "D": -46.0}
 
 
@@ -651,6 +694,19 @@ def c1():
     ch = S.place(sc, "lpbf_chamber", CX, CY, z=CZ, shadow=False)
     floor_z = CZ
     import pyvista as pv
+    # the plate must read against the floor round it: the floor a shade darker (scene only; the model is unchanged),
+    # and the plate's six counterbored M6 bolts flush with its face, as on a real build plate
+    for n in ch.names.get("body", []):
+        if "/chamber_floor" in n:
+            sc.color[n] = (0.50, 0.51, 0.53)
+    for k in range(6):
+        a_ = math.radians(30.0 + 60.0 * k)
+        bx_, by_ = CX + 76.0 * math.cos(a_), CY + 76.0 * math.sin(a_)
+        add_mesh(sc, f"bolt/head{k}", pv.Cylinder(center=(bx_, by_, floor_z + 0.004), direction=(0, 0, 1), radius=5.0,
+                                                 height=0.008, resolution=24).triangulate(), "steel", "plate_bolts")
+        add_mesh(sc, f"bolt/socket{k}", pv.Cylinder(center=(bx_, by_, floor_z + 0.010), direction=(0, 0, 1),
+                                                   radius=2.6, height=0.006, resolution=6).triangulate(), "rubber",
+                 "plate_bolts")
     # the powder layer as 34 strips across y (they appear behind the recoater)
     layer = 0.040
     strips = []
@@ -664,8 +720,9 @@ def c1():
     def add_track(t, row, frac=1.0, shown=False):
         z0 = floor_z + (layer if row != "bare" else 0.0)
         m = track_mesh(t, z0, pos_x=CX + row_x(t["pos"]), y_mid=CY + ROW_Y[row], frac=frac)
-        n = add_mesh(sc, f"track/{t['track_id']}", m, "track_al", f"tracks_{row}", shown=shown)
-        tr_names[t["track_id"]] = n
+        # keyed by row: the bare-plate row's ids (B01-B18) are also block B's
+        n = add_mesh(sc, f"track/{row}_{t['track_id']}", m, "track_al", f"tracks_{row}", shown=shown)
+        tr_names[(row, t["track_id"])] = n
         return n
 
     for t in d["bare"]:
@@ -687,6 +744,12 @@ def c1():
     for row, yv in ROW_Y.items():
         m = box_mesh(CX - 23.5, CX + 23.5, CY + yv - 0.06, CY + yv + 0.06, floor_z + 0.09, floor_z + 0.10)
         marks.append(add_mesh(sc, f"mark/plane_{row}", m, "hf_label", "marks", shown=False))
+    ay = CY + ROW_Y["bare"] + 10.0
+    shaft = box_mesh(CX - 10.0, CX + 7.0, ay - 0.35, ay + 0.35, CZ + 0.002, CZ + 0.03)
+    head = pv.PolyData(np.array([(CX + 7.0, ay - 1.4, CZ + 0.002), (CX + 10.5, ay, CZ + 0.002),
+                                 (CX + 7.0, ay + 1.4, CZ + 0.002)]), faces=np.r_[3, 0, 1, 2])
+    head = head.extrude((0, 0, 0.028), capping=True).triangulate()
+    flow = [add_mesh(sc, "flow/arrow", S.merge([shaft, head]), "nitrile", "flow_arrow", shown=False)]
     # the beam spot follows a group: the cone (from the model) is re-parented to it
     beam_grp = "beam_spot"
     sc.gmat[beam_grp] = T((CX + 21.0, CY + ROW_Y["bare"] - 6.0, floor_z))
@@ -696,7 +759,7 @@ def c1():
                     "track_hot", beam_grp, shown=False)
     au = audit_for(sc, allow=[("track/*", "lpbf_chamber:plate*"), ("powder/*", "lpbf_chamber:*"),
                               ("denuded/*", "*"), ("mark/*", "*"), ("beam/*", "*"), ("lpbf_chamber:beam*", "*"),
-                              ("track/*", "powder/*"), ("lpbf_chamber:recoater*", "powder/*"),
+                              ("track/*", "powder/*"), ("lpbf_chamber:recoater*", "powder/*"), ("bolt/*", "*"), ("flow/*", "*"),
                               ("lpbf_chamber:gas*", "*")])
 
     def beam_on(a):
@@ -716,21 +779,21 @@ def c1():
             i = int(s)
             f = s - i
             for j, t in enumerate(order):
-                nm = tr_names[t["track_id"]]
+                nm = tr_names[(row, t["track_id"])]
                 if j < i:
                     if sc.alpha[nm] < 1.0 or sc.__dict__.get("_partial_" + nm):
                         sc.set_mesh(nm, track_mesh(t, floor_z + (layer if row != "bare" else 0.0),
                                                    pos_x=CX + row_x(t["pos"]), y_mid=CY + ROW_Y[row]))
                         sc.__dict__["_partial_" + nm] = False
                     sc.alpha[nm] = 1.0
-                    if t["track_id"] in den:
+                    if row != "bare" and t["track_id"] in den:
                         sc.alpha[den[t["track_id"]]] = 1.0
                 elif j == i:
                     sc.set_mesh(nm, track_mesh(t, floor_z + (layer if row != "bare" else 0.0),
                                                pos_x=CX + row_x(t["pos"]), y_mid=CY + ROW_Y[row], frac=f))
                     sc.__dict__["_partial_" + nm] = True
                     sc.alpha[nm] = 1.0
-                    if t["track_id"] in den:
+                    if row != "bare" and t["track_id"] in den:
                         sc.alpha[den[t["track_id"]]] = min(1.0, f * 1.5)
                     zs = layer if row != "bare" else 0.0
                     sc.gmat[beam_grp] = T((CX + row_x(t["pos"]), CY + ROW_Y[row] - TRACK_L / 2 + f * TRACK_L,
@@ -739,16 +802,16 @@ def c1():
                     sc.alpha[nm] = 0.0
             if u >= 1.0:
                 for t in order:
-                    nm = tr_names[t["track_id"]]
+                    nm = tr_names[(row, t["track_id"])]
                     sc.set_mesh(nm, track_mesh(t, floor_z + (layer if row != "bare" else 0.0),
                                                pos_x=CX + row_x(t["pos"]), y_mid=CY + ROW_Y[row]))
                     sc.alpha[nm] = 1.0
-                    if t["track_id"] in den:
+                    if row != "bare" and t["track_id"] in den:
                         sc.alpha[den[t["track_id"]]] = 1.0
         return up
 
     def show_row(row, a0, a1):
-        names = [tr_names[t["track_id"]] for t in (d["bare"] if row == "bare" else
+        names = [tr_names[(row, t["track_id"])] for t in (d["bare"] if row == "bare" else
                                                   [x for x in d["tracks"] if x["block"] == row])]
         if row != "bare":
             names += [den[t["track_id"]] for t in d["tracks"] if t["block"] == row]
@@ -773,16 +836,18 @@ def c1():
     # 2. cut to the build area: backed off, then in
     cam_hold(sc, S.look((CX, CY + 20.0, CZ), 1250.0, -20.0, 38.0))
     sc.step("Samples", "Inside the chamber: the 170 mm build platform | the plate, a recoater, gas from inlet to "
-            "outlet", 4.0, hold=1.2, cam_to=S.look((CX, CY + 10.0, CZ), 900.0, -22.0, 40.0),
+            "outlet", 4.0, hold=1.2, cam_to=S.look((CX, CY - 60.0, CZ), 1050.0, -18.0, 46.0),
             update=ch.move({"gas": (0.0, 1.0)}),
             labels=[("gas inlet", label_pt(ch, (-275.0, 0.0, 50.0)), (0.10, 0.30)),
                     ("gas outlet", label_pt(ch, (275.0, 0.0, 70.0)), (0.90, 0.30)),
-                    ("recoater blade", label_pt(ch, (-60.0, -300.0, 40.0)), (0.18, 0.80)),
+                    ("recoater blade", label_pt(ch, (-60.0, -290.0, 20.0)), (0.18, 0.80)),
                     ("powder supply", label_pt(ch, (60.0, -215.0, 0.0)), (0.70, 0.86))])
     sc.step("Samples · substrate", "Substrate: a 6061 plate for Al | 6063 too; a Cu alloy for Cu; or a printed pad "
             "of the alloy", 3.5, hold=1.5, cam_to=S.look((CX, CY, CZ), 420.0, -18.0, 52.0),
             update=ch.move({"gas": (1.0, 0.0)}),
-            labels=[("6061 plate, 170 mm x 15 mm", label_pt(ch, (-60.0, -50.0, 0.0)), (0.16, 0.25))])
+            labels=[("6061 plate, 170 mm x 15 mm", label_pt(ch, (-45.0, -40.0, 0.0)), (0.16, 0.25)),
+                    ("bolted to the build piston", (CX + 76.0 * math.cos(math.radians(330.0)),
+                                                   CY + 76.0 * math.sin(math.radians(330.0)), CZ), (0.84, 0.78))])
     # 3. bare-plate tracks, one at a time, from the outlet side toward the inlet, each in +y
     row_c = (CX, CY + ROW_Y["bare"], CZ)
     sc.step("Samples · bare-plate tracks", "Bare-plate tracks first: absorptivity of dense metal | no powder yet",
@@ -790,8 +855,9 @@ def c1():
             labels=[("beam: ~70 um spot at focus (r0 ~35 um)", (CX + 21.0, CY + ROW_Y["bare"] - 6.0, CZ + 8.0),
                      (0.78, 0.22))])
     sc.step("Samples · bare-plate tracks", "18 tracks, 12 mm long at 2 mm pitch | exposed outlet side first, "
-            "all scanned in +y", 9.0, hold=1.0, update=scan_row("bare", d["bare"]),
-            labels=[("gas flow, inlet -> outlet (+x)", (CX + 30.0, CY + ROW_Y["bare"] + 8.0, CZ), (0.82, 0.18)),
+            "all scanned in +y", 9.0, hold=1.0, update=S.together(scan_row("bare", d["bare"]),
+                                                                   S.staged((0.0, 0.15, fade(sc, flow, 0.0, 1.0)))),
+            labels=[("gas flow, inlet -> outlet (+x)", (CX, ay, CZ + 0.03), (0.82, 0.18)),
                     ("first track: outlet side", (CX + 21.0, CY + ROW_Y["bare"] + 6.0, CZ), (0.86, 0.40))])
     sc.step("Samples · bare-plate tracks", "Each track scanned across the gas flow, never with it | spatter "
             "blows onto finished tracks", 3.5, hold=1.2, update=beam_on(0.0),
@@ -800,7 +866,7 @@ def c1():
                     ("2 mm pitch", (CX + 20.0, CY + ROW_Y["bare"] - 6.0, CZ), (0.80, 0.80)),
                     ("10 mm gap between groups of nine", (CX + 0.0, CY + ROW_Y["bare"] - 6.0, CZ), (0.30, 0.82))])
     sc.step("Samples · target plane", "Mid-lengths on one line: the target plane | every section comes from "
-            "that line", 3.0, hold=1.2, update=fade(sc, [marks[0]], 0.0, 1.0),
+            "that line", 3.0, hold=1.2, update=S.together(fade(sc, [marks[0]], 0.0, 1.0), fade(sc, flow, 1.0, 0.0)),
             labels=[("target plane (mid-length)", (CX - 22.0, CY + ROW_Y["bare"], CZ), (0.16, 0.30))])
     # 4. one powder layer
     rec0 = ch.v["recoater"]
@@ -1000,6 +1066,10 @@ def c3():
     press = S.place(sc, "mount_press", 620.0, 40.0)
     sp = MT.saw_points()
     drop_pieces(press, ("specimen",))
+    # byu-vcl's MX400 parks the stopper in the air beside the mould; ours waits on the deck, front right, out of the
+    # closure's swing, and is carried in by hand. The closure starts half open (swung clear of the mould)
+    press.inst.joints["stopper"].path = ((107.0, -68.0, 20.0), (107.0, -68.0, 80.0), (0.0, 0.0, 60.0), (0.0, 0.0, 0.0))
+    press.set(stopper=0.0, closure=0.5)
     saw.set(specimen=0.0, slice=0.0)
     # the plate on a mat at the left; row A's strip: 3 mm on one side of the target plane, 7 mm on the other
     mat_c = (-620.0, -140.0)
@@ -1063,9 +1133,9 @@ def c3():
     saw_view = S.look(vise + np.array([0.0, 0.0, 20.0]), 620.0, 58.0, 30.0)
     cam_hold(sc, S.look((-120.0, -10.0, BENCH_H + 200.0), 2300.0, 35.0, 18.0))
     sc.step("Preparation 2 · saw", "The fine cut: a low-speed diamond saw | LECO VC50, 127 mm blade, 0-500 rpm",
-            3.5, hold=1.0, cam_to=S.look((-60.0, -40.0, BENCH_H + 170.0), 1250.0, 40.0, 22.0),
+            3.5, hold=1.0, cam_to=S.look((-60.0, -40.0, BENCH_H + 170.0), 1250.0, 56.0, 24.0),
             labels=[("LECO VC50, 432 x 457 x 330 mm", label_pt(saw, (-120.0, -220.0, 168.0)), (0.20, 0.22)),
-                    ("micrometer", label_pt(saw, (250.0, 125.0, 220.0)), (0.86, 0.30)),
+                    ("micrometer", label_pt(saw, MIC_PT), (0.86, 0.30)),
                     ("coolant tank: cutting oil", label_pt(saw, (125.0, -235.0, 60.0)), (0.80, 0.82))])
     gx0, gx1, gy0, gy1, gz0, gz1 = sp["guard"]
     cf_local = ((gx0 + gx1) / 2, gy0 - 10.0, gz1 + 30.0)          # the cover's front, where a hand lifts it
@@ -1098,9 +1168,11 @@ def c3():
                               S.staged((0.25, 1.0, walk(op, -40.0, -650.0, xm, -650.0)))),
             cam_to=S.look(((xm - 40.0) / 2, -300.0, BENCH_H + 200.0), 2400.0, 28.0, 20.0))
     op.set(hd=0.0, amp=0.0)
-    pick = pick + np.array([0.0, 0.0, 58.0])
+    pick = pick + np.array([0.0, 0.0, 6.0])              # the palm 40 mm over the piece: the fingertips on its end
+    pick_way = pick + np.array([0.0, -150.0, 170.0])
     sc.step("Preparation 2 · saw", "Pick it up by its ends", 2.0, hold=0.2,
-            update=reach(op, "r", None, pick, grip=(0.3, 0.6), look=tuple(pick), lean=22.0),
+            update=S.staged((0.0, 0.5, reach(op, "r", None, pick_way, grip=(0.3, 0.4), look=tuple(pick), lean=22.0)),
+                            (0.5, 1.0, reach(op, "r", pick_way, pick, grip=(0.4, 0.6)))),
             cam_to=S.look(pick + np.array([-60.0, 0.0, 120.0]), 1400.0, 58.0, 28.0))
     op.hold("r", g1)
     carry = (230.0, 330.0, 1060.0)
@@ -1148,16 +1220,21 @@ def c3():
             update=S.together(S.staged((0.0, 0.6, seat)),
                               reach(op, "r", vise_hand, knob, grip=(0.8, 0.9), look=tuple(vise))),
             labels=[("piece in the vise", tuple(vise), (0.20, 0.30))])
-    mic = np.array(label_pt(saw, (sp["pivot"][0] + 170.0, sp["pivot"][1] + 6.0, sp["pivot"][2] - 40.0)))
+    # the micrometer's thimble is at the back right: the operator leans in to turn it (the palm on its front)
+    mic = np.array(label_pt(saw, (MIC_PT[0], MIC_PT[1] - 17.0, MIC_PT[2] + 10.0)))
+    mic_up = (knob + mic) / 2 + np.array([0.0, 0.0, 60.0])
     sc.step("Preparation 2 · saw", "Micrometer: cut 0.5 mm from the target plane | on the 3 mm side",
-            3.0, hold=0.6, update=S.together(reach(op, "r", knob, mic, grip=(0.9, 0.8), look=tuple(mic)),
+            3.0, hold=0.6, update=S.together(S.staged((0.0, 0.45, reach(op, "r", knob, mic_up, grip=(0.9, 0.6),
+                                                                        look=tuple(mic), lean=24.0)),
+                                                      (0.45, 1.0, reach(op, "r", mic_up, mic, grip=(0.6, 0.8),
+                                                                        lean=30.0))),
                                              S.staged((0.5, 1.0, saw.move({"arm": (-1.0, 0.0)})))),
-            labels=[("micrometer, 0.01 mm divisions", tuple(mic), (0.84, 0.30))])
+            labels=[("micrometer, 0.01 mm divisions", label_pt(saw, MIC_PT), (0.84, 0.30))])
     start_btn = np.array(label_pt(saw, (-178.0 + 0.13 * 247.0 + 39.0, -224.0, 17.0 + 0.72 * 151.0 + 8.0)))
     clear_front = start_btn + np.array([0.0, -120.0, 60.0])
     sc.step("Preparation 2 · saw", "Cover down, START | the sliding weight sets the load", 3.5, hold=0.4,
             update=S.together(S.staged((0.0, 0.2, saw.move({"weight": (0.0, 0.4)}))),
-                              S.staged((0.0, 0.25, reach(op, "r", mic, cov_up, grip=(0.8, 0.7))),
+                              S.staged((0.0, 0.25, reach(op, "r", mic, cov_up, grip=(0.8, 0.7), lean=14.0)),
                                        (0.25, 0.55, cover_by_hand(1.0, 0.0)),
                                        (0.55, 0.75, reach(op, "r", cov_front, clear_front, grip=(0.7, 0.4))),
                                        (0.75, 1.0, reach(op, "r", clear_front, start_btn, grip=(0.4, 0.2),
@@ -1197,24 +1274,24 @@ def c3():
                         shown=False)
     sc.gmat["pair"] = pair_at
     sc.step("Preparation 2 · saw", "The second piece the same way | both on the bench, section faces down", 2.5,
-            hold=0.8, update=S.together(saw.move({"arm": (1.0, -0.6), "cover": (0.0, 1.0), "specimen": (1.0, 0.0)}),
+            hold=0.8, update=S.together(saw.move({"specimen": (1.0, 0.0)}),
                                         fade(sc, pieces[1], 1.0, 0.0), S.staged((0.5, 1.0, fade(sc, pair, 0.0, 1.0)))),
             cam_to=S.look((60.0, -250.0, BENCH_H + 80.0), 900.0, 50.0, 30.0),
             labels=[("both pieces: 18 tracks, one mount", (150.0, -300.0, BENCH_H + 12.0), (0.78, 0.30))])
     # -------------------------------------------------------------------------- the hot mount
     pr = press
     grab = np.array([150.0, -300.0, BENCH_H + 12.0 + 58.0])
+    grab_way = grab + np.array([0.0, -150.0, 170.0])       # in over the bench, not through its edge
     sc.step("Preparation 2 · mount", "Pick up the pair", 2.0, hold=0.2,
-            update=S.together(saw.move({"cover": (1.0, 0.0)}),
-                              reach(op, "r", None, grab, grip=(0.3, 0.6), look=tuple(grab), lean=16.0)))
+            update=S.staged((0.0, 0.5, reach(op, "r", None, grab_way, grip=(0.3, 0.4), look=tuple(grab), lean=16.0)),
+                            (0.5, 1.0, reach(op, "r", grab_way, grab, grip=(0.4, 0.6)))))
     op.hold("r", "pair")
     xp = 620.0 - 25.0 - 150.0
     carry2 = (230.0, 330.0, 1080.0)
     sc.step("Preparation 2 · mount", "Hot-mount both pieces in one mould | LECO MX400, 1.5 in (38 mm)", 4.0,
             hold=0.4, update=S.together(S.staged((0.0, 0.2, reach(op, "r", grab, grab + np.array([0.0, 0.0, 120.0]),
                                                                   grip=(0.6, 0.6), lean=6.0)),
-                                                 (0.2, 1.0, walk(op, -40.0, -650.0, xp, -650.0, carry=carry2))),
-                                        pr.move({"closure": (0.0, 1.0)})),
+                                                 (0.2, 1.0, walk(op, -40.0, -650.0, xp, -650.0, carry=carry2)))),
             cam_to=S.look(label_pt(pr, (0.0, -40.0, 420.0)), 1900.0, 62.0, 22.0))
     op.set(hd=0.0, amp=0.0)
     pr.set(ram=1.0)
@@ -1247,26 +1324,78 @@ def c3():
                                            (0.4, 0.7, pr.move({"doser": (1.0, 0.0), "pour": (0.0, 1.0),
                                                                "charge": (0.0, 1.0)})),
                                            (0.7, 1.0, pr.move({"doser": (0.0, 1.0), "pour": (1.0, 0.0)}))))
+    import r8_prep
+    gm, MXp = r8_prep.mx_geometry(), r8_prep.MX
+    st_top = (gm["mx"], gm["my"], gm["stopper_z"] + MXp["stopper_h"])          # the stopper's green end (modelled)
+    knob_top = (gm["mx"], gm["my"], MXp["bar_z"] + MXp["bar_h"] + MXp["knob_h"])  # the closure's knob (modelled)
+    st_off, kn_off = (0.0, -12.0, 42.0), (0.0, -12.0, 40.0)
+
+    def at_stopper():
+        return np.array(label_pt(pr, st_top, "stopper")) + np.array(st_off)
+
+    def at_knob():
+        return np.array(label_pt(pr, knob_top, "closure")) + np.array(kn_off)
+    st0 = at_stopper()
+    pr.set(closure=0.0)
+    kn_closed = at_knob()
+    pr.set(closure=0.5)
+    kn_half = at_knob()
+    pr.set(stopper=1.0)
+    st1 = at_stopper()
+    pr.set(stopper=0.0)
     sc.step("Preparation 2 · mount", "Stopper, closure; heat under pressure | 150-180 C, cool under pressure",
-            5.0, hold=0.8, update=S.staged((0.0, 0.15, pr.move({"stopper": (0.0, 1.0)})),
-                                           (0.15, 0.3, pr.move({"closure": (1.0, 0.0)})),
-                                           (0.3, 0.8, pr.move({"glow": (0.0, 1.0), "ram": (0.0, 0.47),
-                                                               "charge": (1.0, 0.0), "mount": (0.0, 1.0)})),
-                                           (0.8, 1.0, pr.move({"glow": (1.0, 0.0)}))),
+            6.5, hold=0.8, update=S.staged(
+                (0.0, 0.12, reach(op, "r", None, st0 + np.array([0.0, -40.0, 60.0]), grip=(0.3, 0.4), lean=18.0)),
+                (0.12, 0.17, reach(op, "r", st0 + np.array([0.0, -40.0, 60.0]), st0, grip=(0.4, 0.8))),
+                (0.17, 0.42, by_hand(op, "r", pr, "stopper", 0.0, 1.0, "stopper", st_top, st_off, lean=20.0)),
+                (0.42, 0.52, reach(op, "r", st1, kn_half, grip=(0.8, 0.8))),
+                (0.52, 0.66, by_hand(op, "r", pr, "closure", 0.5, 0.0, "closure", knob_top, kn_off)),
+                (0.66, 0.76, reach(op, "r", kn_closed, None, grip=(0.8, 0.3), lean=0.0)),
+                (0.66, 0.93, pr.move({"glow": (0.0, 1.0), "ram": (0.0, 0.47), "charge": (1.0, 0.0),
+                                      "mount": (0.0, 1.0)})),
+                (0.93, 1.0, pr.move({"glow": (1.0, 0.0)}))),
             labels=[("~6 min heat, 3 min cool (25 mm mould)", label_pt(pr, (100.0, -230.0, 300.0)), (0.80, 0.30))])
     sc.step("Preparation 2 · mount", "Out comes the mount: 18 tracks in its face | label it: plate, row, side",
-            3.5, hold=1.5, update=S.together(S.staged((0.0, 0.35, pr.move({"closure": (0.0, 1.0)})),
-                                                      (0.35, 0.6, pr.move({"stopper": (1.0, 0.0)})),
-                                                      (0.6, 1.0, pr.move({"ram": (0.47, 1.0)}))),
-                                             S.staged((0.0, 0.3, reach(op, "r", None, None, lean=0.0))),
-                                             fade(sc, pair, 1.0, 0.0)))
+            4.5, hold=1.5, update=S.together(S.staged(
+                (0.0, 0.12, reach(op, "r", None, kn_closed, grip=(0.3, 0.8), lean=16.0)),
+                (0.12, 0.3, by_hand(op, "r", pr, "closure", 0.0, 0.5, "closure", knob_top, kn_off)),
+                (0.3, 0.4, reach(op, "r", kn_half, st1, grip=(0.8, 0.8), lean=20.0)),
+                (0.4, 0.62, by_hand(op, "r", pr, "stopper", 1.0, 0.0, "stopper", st_top, st_off)),
+                (0.62, 0.74, reach(op, "r", st0, None, grip=(0.8, 0.3), lean=0.0)),
+                (0.6, 1.0, pr.move({"ram": (0.47, 1.0)}))),
+                fade(sc, pair, 1.0, 0.0)))
     sc.save()
     au.save()
 
 
 # ================================================================================= chapter 4: grind and polish
+# each abrasive's colour (SiC papers are dark, finer grits a little lighter; the diamond cloths white, the napped one
+# warmer; the final colloidal-silica cloth a black porous pad), so every change of paper or cloth shows
+C4_STAGES = [
+    ("SiC 320, water", "platen 300 rpm, head 150 rpm, 25 N per mount, to the plane", "paper", 3.0, (0.15, 0.16, 0.22),
+     "A fresh SiC 320 paper on the platen | the magnetic disc holds it flat"),
+    ("SiC 800, water", "150 rpm, 25 N, 0.5-1 min", "paper", 2.6, (0.24, 0.25, 0.30),
+     "320 paper off, SiC 800 on | a new paper for each grit"),
+    ("SiC 1200, water", "150 rpm, 25 N, 0.5-1 min", "paper", 2.6, (0.33, 0.34, 0.38),
+     "800 paper off, SiC 1200 on | the last of the papers"),
+    ("3 um diamond, napless cloth", "150 rpm, 25 N, 3-4 min", "cloth", 3.0, (0.95, 0.95, 0.93),
+     "Paper off; a napless cloth for 3 um diamond | the polishing starts"),
+    ("1 um diamond, napped cloth", "150 rpm, 20 N, 3-4 min", "cloth", 3.0, (0.90, 0.86, 0.78),
+     "A napped cloth for 1 um diamond | one cloth per abrasive, never shared"),
+    ("Al: 0.05 um colloidal silica", "contra-rotation, 15 N, 1-2 min", "cloth", 3.4, (0.20, 0.20, 0.23),
+     "Al only: a porous pad for colloidal silica | the final polish"),
+]
+C4_RINSE = ["Head up; rinse the mounts and holder | no 320 grit carried onto the 800",
+            "Rinse again before the next paper | each grit stays on its own paper",
+            "Rinse before the cloths | a stray SiC grain scratches the polish",
+            "Rinse off the diamond suspension | 3 um left on would scratch at 1 um",
+            "Rinse once more | then the last step for Al",
+            "Rinse, then ethanol, then dry | the mounts come out of the holder"]
+
+
 @chapter("sop02_c4")
 def c4():
+    import models_track as MT
     sc = S.SOPScene("sop02_c4", TITLE)
     S.room(sc, x0=-1100.0, x1=1100.0)
     pol = S.place(sc, "polisher", 0.0, 0.0)
@@ -1274,44 +1403,127 @@ def c4():
     for n in pol.names.get("holder", []):
         if "mount_red" in n:
             sc.color[n] = S.MATS["mount"][:3]
-    # the head's column telescopes into its housing, and the platen's hub turns in the bowl (byu-vcl's model)
+    ab_names = {"paper": pol.names.get("paper", []), "cloth": pol.names.get("cloth", [])}
+    # the wash bottle waits on the bench at the polisher's front left (clear of its drum and bottle rack)
+    props = MT.etch_props()
+    home = np.array([-300.0, -330.0, BENCH_H])
+    rz = R((0, 0, 1), 61.0)                              # its spout toward the holder
+    P_home = T(tuple(home)) @ rz
+    P_up = T(tuple(home + np.array([0.0, 0.0, 140.0]))) @ rz
+    # held upright in front of the bowl, the spout's 11 deg droop aims it under the head's skirt at the mounts
+    P_rinse = T((-195.4, -387.1, BENCH_H + 141.0)) @ R((0, 0, 1), 64.0)
+    S.add_entries(sc, S.props("wash_water", props["wash_water"]), "wb", "wb", at=P_home)
+    grip_l = np.array([-29.5, -40.5, 85.0, 1.0])          # the left palm on the bottle's side, toward the operator
+    tip = (P_rinse @ np.array([58.0, 0.0, 199.0, 1.0]))[:3]
+    hit = np.array([-82.0, -160.0, BENCH_H + 303.0])      # the front mount's side, under the raised holder
+    import pyvista as pv
+    L = float(np.linalg.norm(hit - tip))
+    jet = pv.Cylinder(center=tuple((tip + hit) / 2), direction=tuple((hit - tip) / L), radius=1.6, height=L,
+                      resolution=12).triangulate()
+    add_mesh(sc, "rinse/jet", jet, "water", "rinse_jet", opacity=0.6, shown=False)
+    op = person(sc, "op", x=-90.0, y=-660.0, hd=0.0)
     au = audit_for(sc, allow=[("polisher:holder*", "polisher:paper*"), ("polisher:holder*", "polisher:cloth*"),
                               ("polisher:holder*", "polisher:alumina*"), ("polisher:glow*", "*"),
                               ("polisher:powder*", "*"), ("polisher:head*", "polisher:body/inst_grey*"),
-                              ("polisher:platen*", "polisher:body/inst_grey*")])
+                              ("polisher:platen*", "polisher:body/inst_grey*"), ("op/*glove*", "wb/*"),
+                              ("wb/*", "bench*"), ("rinse/*", "*"), ("op/*glove*", "polisher:paper*"),
+                              ("op/*glove*", "polisher:cloth*"), ("op/*glove*", "polisher:platen*"),
+                              ("op/*glove*", "polisher:alumina*")])
+
+    def bottle(a, b):
+        """update(u): the wash bottle from pose a to b, the left hand on it."""
+        def up(u):
+            M = S.blend(a, b, u)
+            sc.gmat["wb"] = M
+            op.set(hands={"l": tuple((M @ grip_l)[:3])}, grip={"l": 0.85})
+        return up
+
+    def jet(a0, a1):
+        def up(u):
+            sc.alpha["rinse/jet"] = a0 + (a1 - a0) * min(1.0, u * 4.0)
+        return up
+
+    def recolour(names, col):
+        def up(u):
+            for n in names:
+                sc.color[n] = col
+        return up
+    # the platen's right front edge: the head's skirt overhangs the front edge itself (checked clear with FCL)
+    edge = np.array([62.0, -212.0, BENCH_H + 366.0])
+    edge_up = np.array([110.0, -285.0, BENCH_H + 398.0])   # in over the lip, clear of the head's skirt
+    pre = np.array([140.0, -470.0, BENCH_H + 390.0])       # up in front of the polisher first (not through it)
+    peel = edge + np.array([30.0, -35.0, 10.0])
+    slide = edge + np.array([-8.0, 22.0, 0.0])
     hold_pt = label_pt(pol, (-82.0, -94.5, 300.0))
     sc.card("Preparation 3 · Grind and polish", ["SiC 320, 800, 1200; 3 and 1 um diamond; 0.05 um colloidal silica "
                                                   "for Al."], seconds=2.5, label="Preparation 3")
+    # every camera keeps off the operator (who stands front left): the right-hand views and the left-hand rinse view
+    # are joined over the top, never through the operator
+    wide = S.look((-80.0, -200.0, BENCH_H + 400.0), 2100.0, 38.0, 18.0)
     cam_hold(sc, S.look((0.0, 0.0, BENCH_H + 300.0), 3400.0, -28.0, 14.0))
     sc.step("Preparation 3", "Grind and polish on the LECO PX500 | six mounts in the holder", 3.5, hold=1.0,
-            cam_to=S.look((-50.0, -60.0, BENCH_H + 330.0), 1700.0, -32.0, 18.0),
+            cam_to=wide,
             labels=[("12 in platen", label_pt(pol, (-53.0 + 140.0, -129.5, 279.0)), (0.80, 0.70)),
                     ("6-position holder", hold_pt, (0.18, 0.40))])
-    steps = [("SiC 320, water", "platen 300 rpm, head 150 rpm, 25 N per mount, to the plane", "paper", 3.0),
-             ("SiC 800, water", "150 rpm, 25 N, 0.5-1 min", "paper", 2.6),
-             ("SiC 1200, water", "150 rpm, 25 N, 0.5-1 min", "paper", 2.6),
-             ("3 um diamond, napless cloth", "150 rpm, 25 N, 3-4 min", "cloth", 3.0),
-             ("1 um diamond, napped cloth", "150 rpm, 20 N, 3-4 min", "cloth", 3.0),
-             ("Al: 0.05 um colloidal silica", "contra-rotation, 15 N, 1-2 min", "cloth", 3.4)]
+    cam_change = S.look((20.0, -180.0, BENCH_H + 330.0), 750.0, 55.0, 35.0)
+    cam_rinse = S.look((-150.0, -280.0, BENCH_H + 280.0), 900.0, -75.0, 15.0)
+    cam_top = S.look((-60.0, -150.0, BENCH_H + 300.0), 1000.0, 0.0, 80.0)   # over the polisher, not the operator
+    cam_grind = [S.look((-75.0, -125.0, BENCH_H + 295.0), 650.0, 48.0, 14.0),
+                 S.look((-75.0, -125.0, BENCH_H + 295.0), 620.0, 62.0, 10.0)]
     k = 0.0
-    for i, (what, how, ab, secs) in enumerate(steps):
-        lay = pol.move({ab: (0.0, 1.0), ("paper" if ab == "cloth" else "cloth"): (None, 0.0)})
-        sc.step("Preparation 3", f"{what} | {how}", 1.6, hold=0.2, update=lay,
-                cam_to=S.look((-60.0, -120.0, BENCH_H + 300.0), 1000.0, -48.0, 16.0)
-                if i == 0 else None)
+    cur = None                                           # which abrasive is on the platen
+    for i, (what, how, ab, secs, col, change_cap) in enumerate(C4_STAGES):
+        old = cur
+        parts = [(0.0, 0.16, reach(op, "r", None, pre, grip=(0.3, 0.4), look=tuple(edge), lean=6.0)),
+                 (0.16, 0.28, reach(op, "r", pre, edge_up, grip=(0.4, 0.5))),
+                 (0.28, 0.4, reach(op, "r", edge_up, edge, grip=(0.5, 0.8)))]
+        if old is not None:
+            parts += [(0.4, 0.54, S.together(pol.move({old: (1.0, 0.0)}),
+                                             reach(op, "r", edge, peel, grip=(0.8, 0.8)))),
+                      (0.54, 0.62, reach(op, "r", peel, edge, grip=(0.8, 0.8)))]
+        parts += [(0.62, 0.63, recolour(ab_names[ab], col)),
+                  (0.62, 0.78, pol.move({ab: (0.0, 1.0)})),
+                  (0.62, 0.78, reach(op, "r", edge, slide, grip=(0.8, 0.6))),
+                  (0.78, 1.0, reach(op, "r", slide, edge_up, grip=(0.6, 0.5)))]
+        if i > 0:
+            # the left hand lets go of the wash bottle, set down at the end of the last rinse
+            parts = [(0.0, 0.3, reach(op, "l", (P_home @ grip_l)[:3], None, grip=(0.85, 0.3)))] + parts
+        if i == 0:
+            sc.step("Preparation 3", change_cap, 2.2, hold=0.3, update=S.staged(*parts), cam_to=cam_change)
+        else:
+            sc.step("Preparation 3", change_cap, 2.6, hold=0.3,
+                    update=S.together(S.staged(*parts),
+                                      S.staged((0.0, 0.4, cam_path(sc, [cam_rinse, cam_top, cam_change])))))
+        cur = ab
         wet = "glow" if ab == "paper" else "powder"
         film = {"alumina": (0.0, 1.0)} if ab == "cloth" else {}
         sc.step("Preparation 3", f"{what} | {how}", secs, hold=0.3,
-                update=pol.move({"head": (0.0, 1.0), "platen": (k, k + 1.0), "holder": (k, k + 1.0),
-                                 wet: (0.0, 1.0), **film}),
-                cam_to=S.look((-70.0, -120.0, BENCH_H + 300.0), 760.0, -52.0, 12.0) if i == 0 else None)
+                update=S.together(pol.move({"head": (0.0, 1.0), "platen": (k, k + 1.0), "holder": (k, k + 1.0),
+                                            wet: (0.0, 1.0), **film}),
+                                  S.staged((0.0, 0.25, reach(op, "r", edge_up, pre, grip=(0.5, 0.4))),
+                                           (0.25, 0.55, reach(op, "r", pre, None, grip=(0.4, 0.3), lean=0.0)))),
+                cam_to=cam_grind[0] if ab == "paper" else cam_grind[1])
         k += 1.0
-        sc.step("Preparation 3", f"Head up, rinse the mounts | {'next grit' if i < 5 else 'done: rinse, ethanol, dry'}",
-                1.4, hold=0.2, update=pol.move({"head": (1.0, 0.0), wet: (1.0, 0.0),
-                                                **({"alumina": (1.0, 0.0)} if ab == "cloth" else {})}))
+        rin = [(0.0, 0.25, pol.move({"head": (1.0, 0.0), wet: (1.0, 0.0),
+                                     **({"alumina": (1.0, 0.0)} if ab == "cloth" else {})})),
+               (0.05, 0.3, reach(op, "l", None, (P_up @ grip_l)[:3] + np.array([0.0, -60.0, 40.0]), grip=(0.3, 0.6),
+                                 look=tuple(home + np.array([0.0, 0.0, 120.0])), lean=10.0)),
+               (0.3, 0.38, reach(op, "l", (P_up @ grip_l)[:3] + np.array([0.0, -60.0, 40.0]), (P_home @ grip_l)[:3],
+                                 grip=(0.6, 0.85))),
+               (0.38, 0.48, bottle(P_home, P_up)),
+               (0.48, 0.6, bottle(P_up, P_rinse)),  # upright: lifted, then carried in front of the bowl
+               (0.6, 0.8, jet(0.0, 1.0)),
+               (0.8, 0.84, jet(1.0, 0.0)),
+               (0.82, 0.9, bottle(P_rinse, P_up)),
+               (0.9, 1.0, bottle(P_up, P_home))]
+        sc.step("Preparation 3", C4_RINSE[i], 3.0, hold=0.2,
+                update=S.together(S.staged(*rin), S.staged((0.0, 0.45, cam_path(
+                    sc, [cam_grind[0] if ab == "paper" else cam_grind[1], cam_top, cam_rinse])))))
     sc.step("Preparation 3", "Mirror finish; etch straight away | Al oxidises and the etch dulls if it waits",
-            3.0, hold=1.2, update=pol.move({"cloth": (1.0, 0.0)}),
-            cam_to=S.look((-50.0, -60.0, BENCH_H + 330.0), 1200.0, -30.0, 22.0))
+            3.0, hold=1.2, update=S.together(reach(op, "l", (P_home @ grip_l)[:3], None, grip=(0.85, 0.3), lean=0.0),
+                                             S.staged((0.0, 0.7, cam_path(sc, [cam_rinse, cam_top,
+                                                                               S.look((-80.0, -200.0, BENCH_H + 400.0),
+                                                                                      1500.0, 38.0, 22.0)])))))
     sc.save()
     au.save()
 
@@ -1403,11 +1615,15 @@ def c5():
             labels=[("Keller's reagent (HF)", (place["keller"][0], place["keller"][1], z0 + 150.0), (0.20, 0.22)),
                     ("PTFE dish: no glass with HF", (dish[0], dish[1], z0 + 25.0), (0.22, 0.72)),
                     ("water rinse (PP dish)", (rinse[0], rinse[1], z0 + 25.0), (0.78, 0.72))])
-    sc.step("Preparation 4 · HF", "HF-rated gloves over nitrile, face shield | calcium gluconate gel at hand",
-            3.5, hold=1.5, cam_to=S.look((200.0, -620.0, 1250.0), 1700.0, 62.0, 14.0),
-            labels=[("face shield", (-120.0, -680.0, 1640.0), (0.30, 0.18)),
-                    ("neoprene gloves over nitrile", tuple(op.hand_point("r")), (0.22, 0.62)),
-                    ("2.5 % calcium gluconate gel", (gel_at[0], gel_at[1], gel_at[2] + 28.0), (0.84, 0.70))])
+    # the operator from the front left (the free left glove, the shield), then the gel on the side bench
+    sc.step("Preparation 4 · HF", "HF-rated gloves over nitrile, face shield | over the safety glasses",
+            3.5, hold=1.2, cam_to=S.look((-180.0, -720.0, 1200.0), 2500.0, -55.0, 6.0),
+            labels=[("face shield", (-120.0, -690.0, 1640.0), (0.24, 0.14)),
+                    ("neoprene gloves over nitrile", tuple(op.hand_point("l")), (0.18, 0.66))])
+    sc.step("Preparation 4 · HF", "Calcium gluconate gel at hand | first aid for an HF splash on skin",
+            3.0, hold=1.2, update=cam_path(sc, [list(sc.cam), S.look((300.0, -450.0, 1000.0), 2600.0, 0.0, 50.0),
+                                                S.look((700.0, -330.0, 1000.0), 1200.0, 15.0, 25.0)]),
+            labels=[("2.5 % calcium gluconate gel", (gel_at[0], gel_at[1], gel_at[2] + 28.0), (0.30, 0.30))])
     above = dish + np.array([0.0, 0.0, 85.0])
     inside = dish + np.array([0.0, 0.0, 21.0])
     close = S.look(dish + np.array([20.0, 0.0, 50.0]), 480.0, 48.0, 12.0)
@@ -1423,9 +1639,10 @@ def c5():
                             (0.8, 1.0, move_tip(in_r, above_r, rinse))),
             cam_to=S.look(rinse + np.array([0.0, 0.0, 50.0]), 520.0, 48.0, 12.0))
     sc.step("Preparation 4 · rinse", "Ethanol, then the hot-air dryer | on the side bench", 3.0,
-            hold=1.0, cam_to=S.look((450.0, -250.0, z0 + 80.0), 1700.0, 40.0, 18.0),
-            labels=[("ethanol", (place["wash_ethanol"][0], place["wash_ethanol"][1], z0 + 160.0), (0.56, 0.20)),
-                    ("hot-air dryer", (1000.0, -80.0, BENCH_H + 160.0), (0.86, 0.35))])
+            hold=1.0, cam_to=S.look((350.0, -300.0, 1200.0), 3400.0, 10.0, 12.0),
+            labels=[("ethanol wash bottle", (place["wash_ethanol"][0], place["wash_ethanol"][1], z0 + 110.0),
+                     (0.50, 0.24)),
+                    ("hot-air dryer", (1000.0, -80.0, BENCH_H + 150.0), (0.86, 0.35))])
     sc.step("Preparation 4 · Cu", "Cu alloys: ammonium persulfate or ferric chloride | instead of Keller's", 3.5,
             hold=1.5, cam_to=S.look((place["aps"][0], place["aps"][1], z0 + 60.0), 750.0, -20.0, 28.0),
             labels=[("ammonium persulfate: 10 g in 90 mL water", (place["aps"][0], place["aps"][1], z0 + 120.0),
@@ -1463,15 +1680,19 @@ def c6():
             5.0, hold=2.0, update=sc.fade_panel("sec", 0.0, 1.0), cam_to=S.look(stage_w, 330.0, -55.0, 30.0))
     sc.step("Preparation 5 · measure", "Set the scale once; trace each pool | three spots in the steady part",
             3.5, hold=1.5)
-    sc.step("Preparation 5 · SEM", "Or SEM-BSE at a fixed magnification | Hitachi TM4000PlusII", 4.0, hold=0.5,
-            update=S.together(sc.fade_panel("sec", 1.0, 0.0), sem.move({"drawer": (0.0, 1.0)})),
-            cam_to=S.look((520.0, -150.0, BENCH_H + 200.0), 1100.0, 30.0, 22.0))
+    wide6 = S.look((0.0, 0.0, BENCH_H + 250.0), 2200.0, -20.0, 16.0)
+    sem_cam = S.look((520.0, -150.0, BENCH_H + 200.0), 1100.0, 30.0, 22.0)
+    sc.step("Preparation 5 · SEM", "Or SEM-BSE at a fixed magnification | Hitachi TM4000PlusII", 4.5, hold=0.5,
+            update=S.together(S.staged((0.0, 0.3, sc.fade_panel("sec", 1.0, 0.0))),
+                              S.staged((0.55, 1.0, sem.move({"drawer": (0.0, 1.0)}))),
+                              cam_path(sc, [list(sc.cam), wide6, sem_cam])))
     sc.step("Preparation 5 · SEM", "The conductive mount doesn't charge | door in, evacuate, image", 3.5, hold=1.0,
             update=sem.move({"drawer": (1.0, 0.0)}))
     sc.panel("plane2", _cached(panel_planes, d), rect=(0.68, 0.09, 0.30), alpha=0.0)
     sc.step("Preparation 5 · second plane", "On one plate: grind 1.5 mm further, image again | the along-track "
-            "scatter", 4.5, hold=2.0, update=sc.fade_panel("plane2", 0.0, 1.0),
-            cam_to=S.look(stage_w, 700.0, -30.0, 24.0))
+            "scatter", 4.5, hold=2.0, update=S.together(S.staged((0.5, 1.0, sc.fade_panel("plane2", 0.0, 1.0))),
+                                                         cam_path(sc, [sem_cam, wide6,
+                                                                       S.look(stage_w, 700.0, -30.0, 24.0)])))
     sc.panel("time", _cached(panel_table, "Time per run (the M2 plan's estimates)",
                              [("Tracks per mount", "about 18 (one row)"),
                               ("Preparation, per batch of mounts", "3-4 h"),
@@ -1480,7 +1701,7 @@ def c6():
                              "estimate", "DAL PR #243, run sheet", 5.2, 2.6, 0.50),
              rect=(0.68, 0.09, 0.30), alpha=0.0)
     sc.step("Preparation 5 · time", "About 18 tracks per mount, 3-4 h per batch | ~2 h to measure 72 tracks",
-            4.0, hold=2.0, update=S.together(sc.fade_panel("plane2", 1.0, 0.0), sc.fade_panel("time", 0.0, 1.0)),
+            4.0, hold=2.0, update=swap_panels(sc, "plane2", "time"),
             cam_to=S.look((0.0, 0.0, BENCH_H + 250.0), 2200.0, -20.0, 16.0))
     sc.save()
     au.save()
@@ -1552,8 +1773,7 @@ def c7():
     prev = "inputs"
     for i, (key, fn, label, cap) in enumerate(seq):
         sc.panel(key, _cached(fn, d), rect=rect, alpha=0.0)
-        sc.step(label, cap, 4.5, hold=2.5, update=S.together(sc.fade_panel(prev, 1.0, 0.0),
-                                                              sc.fade_panel(key, 0.0, 1.0)),
+        sc.step(label, cap, 4.5, hold=2.5, update=swap_panels(sc, prev, key),
                 cam_to=S.look((-250.0, 0.0, BENCH_H + 280.0), 1500.0 - 40.0 * i, -30.0 + 5.0 * i, 14.0 + 1.0 * i))
         prev = key
     sc.step("Acceptance", "Bare-plate tracks get the same checks | per alloy and substrate condition", 3.0, hold=1.5,
@@ -1598,7 +1818,7 @@ SOP_MAP = [
     ("Preparation 3: for Al, 0.05 um colloidal silica", ["Al: 0.05 um colloidal silica"]),
     ("Preparation 4: Al: Keller's reagent, 10-20 s", ["Keller's reagent contains HF", "10-20 s, then straight out"]),
     ("Preparation 4: HF: fume hood, HF-rated gloves, calcium gluconate gel at hand",
-     ["Etch right after polishing, in the fume hood", "HF-rated gloves over nitrile"]),
+     ["Etch right after polishing, in the fume hood", "HF-rated gloves over nitrile", "Calcium gluconate gel at hand"]),
     ("Preparation 4: Cu alloys: ammonium persulfate or ferric chloride", ["Cu alloys: ammonium persulfate"]),
     ("Preparation 4: etch right after polishing", ["Mirror finish; etch straight away", "Etch right after polishing"]),
     ("Preparation 5: image each track at a fixed magnification (optical 200x or SEM-BSE)",
@@ -1704,7 +1924,9 @@ Every panel says "synthetic example" (the design panel: "design, illustrative wi
 
 - The bandsaw that cuts the strip out of the plate (#243 §3) is not modelled; the strip appears cut, and the caption
   says so.
-- Paper and cloth changes on the polisher are fades, as in byu-vcl's PX500 clip; the operator is not drawn there.
+- Paper and cloth changes on the polisher: the operator's hand is at the platen's edge while the old disc fades off
+  and the new one on (byu-vcl's PX500 paper is a rigid disc and its head rises only 12 mm, so a paper can't be peeled
+  or slid out under it). Between steps the mounts are rinsed in the holder from a wash bottle.
 - The second piece of each row is cut the same way as the first; the video shows the first and says so.
 - The machine's own steps (job file, inerting, the laser's parameters in the software) belong to the printing SOP, not
   this one.

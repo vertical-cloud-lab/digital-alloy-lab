@@ -40,3 +40,6 @@ no contact).
   needs the tracks scanned across or into it and exposed from the outlet side.
 - The bare-plate row is drawn on the same plate, exposed before the layer goes down (#243's optional add-on); the
   powder then covers it until the plate is depowdered.
+- In SOP 02's chapter 1 the chamber floor is drawn a shade darker than the model's colour and the plate carries six
+  flush, counterbored bolts at r = 76 mm, so the plate reads against the floor. Both are scene-level additions in
+  `sop02_tracks.py`; the model is unchanged. The bolt pattern is typical of build plates, not the MIDI's drawing.
