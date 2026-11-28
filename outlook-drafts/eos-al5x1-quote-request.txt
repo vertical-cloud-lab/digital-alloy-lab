@@ -1,0 +1,25 @@
+To: store@eos.info
+Cc:
+Subject: Quote request: EOS Aluminium Al5X1 (part no. 9030-0017), 10 kg, Brigham Young University
+
+Hello,
+
+My lab at Brigham Young University is comparing aluminum alloys for laser powder bed fusion, and we would like to buy EOS Aluminium Al5X1. Could you please send a formal quotation, made out to Brigham Young University, that we can use to issue a purchase order?
+
+Item: EOS Aluminium Al5X1 metal powder, part no. 9030-0017 (Al-Mg-Zr-Mn, 20-63 µm, as described in the 10/2023 material data sheet)
+Quantity: 10 kg. If Al5X1 comes in a different container size, please quote the closest one.
+
+Please include in the quotation:
+1. The price, with freight and any dangerous-goods charges as separate lines, and your payment terms.
+2. The lead time after you receive the purchase order, and whether the powder ships from U.S. stock or from Germany.
+3. Shipping to Brigham Young University, Provo, UT 84602. The full delivery address will be on the purchase order.
+4. How long the quotation is valid.
+5. Shipping and handling: the UN number and hazard class, the packaging (container and inert-gas fill), and any storage requirements. Please also send the safety data sheet and tell us what the lot certificate reports (for example, chemistry including oxygen, and particle size distribution).
+
+Two points to check before we order: we will print the powder on a non-EOS research machine, and we will analyze its chemistry and publish the properties we measure. Please let me know if either affects the sale. If U.S. orders go through EOS of North America, please forward this request or tell me whom to contact.
+
+Thank you,
+
+Sterling Baird
+Assistant Professor, Mechanical Engineering
+Brigham Young University
