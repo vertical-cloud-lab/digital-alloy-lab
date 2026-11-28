@@ -81,8 +81,8 @@ overtaken.
 
 ## 4. Two papers from one campaign: what goes where
 
-Several drafts now draw on the same lab work (this one; the campaign paper, #277; the BOFN methods paper, #121;
-two powder-doser papers),
+Several drafts now draw on the same lab work (this one, which also reports the BOFN methods work of #121; the
+campaign paper, #277; two powder-doser papers),
 and a journal will check whether this article's results were already published. The #277 session (campaign paper, due Feb 28, 2027) proposed the split below on
 2026-11-27 (`al-campaign-paper/outline.md` on `claude/issue-277-20261127-1859`); this outline adopts it
 unchanged, and adds five more: the baselines' first measurement, campaign 2, the burden metric, dosing and the
@@ -99,7 +99,7 @@ synthetic benchmarks.
 | Campaign 2 (2027), optimizer-driven, desktop LPBF in the loop | — | **Owns**: the headline alloy for version A |
 | Mineral-burden metric | Defines it (B = Σ wᵢ·NIRᵢ, USGS MCS 2026) | Uses the same definition and cites it |
 | Dosing accuracy and the doser itself | — | Cites the **powder-doser papers** (drafts for *Digital Discovery* and *Additive Manufacturing* in vertical-cloud-lab/powder-doser); this article reports only what dosing does to charge composition |
-| Synthetic benchmarks of the optimizer (`bofn-paper`: the 2 × 2 of pKGFN, KGFN, BOFN with and without powder reuse, plus screening, standard BO and random on the hand-built network) | — | **Reports the short version** (Sterling, 2026-11-27: BOFN becomes a MethodsX companion, or is folded in here; the short version is needed either way). It is in the Experimental Section ("Synthetic benchmark of the optimizer" and Statistical Analysis), a short paragraph in §2.6, and SI S12 and the synthetic part of S14. Every benchmark statistic is a `\stat` macro from `benchmarks/bofn-paper/paper-stats/numbers.tex`, the file the MethodsX draft reads (issue #121, `claude/issue-121-20261127-1913`). If the companion is published first, one switch in `preamble.tex` (`\bofncompanion`) cites it and shrinks the SI part; nothing else moves. Fig. 6 itself still comes from the twin fitted to lab records |
+| Synthetic benchmarks of the optimizer (`bofn-paper`: the 2 × 2 of pKGFN, KGFN, BOFN with and without powder reuse, plus screening, standard BO and random on the hand-built network) | — | **Owns: its only write-up** (Sterling, 2026-11-28: folded in here, no MethodsX or other companion; decision M2). The method is in the Experimental Section ("Synthetic benchmark of the optimizer" and Statistical Analysis), the result in a short paragraph of §2.6, and the seeds, the matched-seed bootstrap, KGFN, the 2 × 2, the reruns and the limits in SI S12 and the synthetic part of S14. Every benchmark statistic is a `\stat` macro from `benchmarks/bofn-paper/paper-stats/numbers.tex`. Fig. 6 itself still comes from the twin fitted to lab records |
 
 Consequence: **this article needs its own materials result**, from a second campaign in 2027. Without it,
 the article is a methods-and-platform paper (version B), which is a harder sell in *Advanced Materials*

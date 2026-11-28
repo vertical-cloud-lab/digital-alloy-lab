@@ -3,10 +3,12 @@
 This folder holds the BOFN methods work (issue #121). It is the MS&T26
 benchmark carried over unchanged, with code added on top. (An earlier version
 of this line named a journal and a preprint date; neither was planned, per
-issue #121, Oct 12. The write-ups are in
-[`../../bofn-methods-article/`](../../bofn-methods-article/): a MethodsX-style
-method article and a short methods/SI version for the Advanced Materials
-article of issue #120.) [`README.md`](README.md) still describes
+issue #121, Oct 12. On Nov 28 Sterling decided to fold the work into the
+Advanced Materials article of issue #120, with no separate paper: that article
+is its only write-up, with the method in its Experimental Section and the rest
+in SI S12 and S14, in [`../../adv-mater-article/`](../../adv-mater-article/).
+The MethodsX-style draft in
+[`../../bofn-methods-article/`](../../bofn-methods-article/) is retired.) [`README.md`](README.md) still describes
 the MS&T26 results, and none of its claims were changed.
 
 ## What was copied
@@ -240,8 +242,11 @@ screening and over standard BO (with 90 % intervals for continuity with MS&T26),
 purchases per stage, GP-fit counts and a comparison with independent resampling.
 Outputs are in [`paper-stats/`](paper-stats/): CSVs,
 [`SUMMARY.md`](paper-stats/SUMMARY.md), the LaTeX tables, and `numbers.tex`, which
-both write-ups read. [`paper_figures.py`](paper_figures.py) draws the figures into
-`../../bofn-methods-article/figures/`.
+the article reads (both write-ups did until the companion was retired on Nov 28).
+[`paper_figures.py`](paper_figures.py) draws the article's two SI figures into
+`../../adv-mater-article/figures/` (`figS-bofn-curves`, `figS-bofn-speedup`), and
+the retired companion's figures into `../../bofn-methods-article/figures/` only
+with `--methodsx`.
 
 **What the 16-seed runs show** (best alloy demonstrated at $100k, % of the optimum, mean
 [95 % CI]; full tables in [`paper-stats/SUMMARY.md`](paper-stats/SUMMARY.md)):

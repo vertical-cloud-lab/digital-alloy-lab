@@ -7,10 +7,12 @@ Printable Aluminum Alloys* ("supply-secure" depends on D9)
 - **What exists:** a planning draft. The manuscript has a drafted introduction, a claim for each Results subsection, an
   Experimental Section skeleton filled from the run records, an SI skeleton numbered as in the figure plan, 76 references (69 checked against Crossref or arXiv, 7 vendor data sheets checked by hand),
   and four draft panels drawn from data that already exist (Fig. 1a, Fig. 5c's frame, Fig. 6b's layout, Figure S1).
-- **The optimizer's synthetic benchmark is in** (the short version of the BOFN methods work, issue #121): a paragraph
-  and the statistics in the Experimental Section, a short paragraph in §2.6, and SI S12 and the synthetic part of S14,
-  with two figures and the 2 × 2 table. Every benchmark statistic is a `\stat` macro read from
-  `../benchmarks/bofn-paper/paper-stats/numbers.tex`, the file the MethodsX draft reads too.
+- **The optimizer's synthetic benchmark is in, and this article is its only write-up** (the BOFN methods work, issue
+  #121; Sterling decided on Nov 28 to fold it in here, with no MethodsX or other companion: decision M2). The method
+  and its statistics are in the Experimental Section, a short paragraph in §2.6 gives the result, and SI S12 and the
+  synthetic part of S14 hold the seeds, the matched-seed bootstrap, KGFN, the 2 × 2, the reruns, two figures and
+  the 2 × 2 table. Every benchmark statistic is a `\stat` macro read from
+  `../benchmarks/bofn-paper/paper-stats/numbers.tex`.
 - **What doesn't:** none of the article's own results exist yet.
 - **Target:** an *Advanced Materials* collection due early 2028, as a Research Article (typically 3,000–8,000 words in all,
   3–8 display items). The collection itself is still unidentified: no public call matches, so it is presumably by
@@ -37,14 +39,14 @@ updated with what has happened since.
 | [`references.bib`](references.bib), [`reference-check.md`](reference-check.md) | Bibliography built from Crossref/arXiv records, and the check of every entry |
 | `figures/` | `fig1a-draft-network-photos` (the loop with lab photographs, from #284), `fig1-loop.tikz` (schematic alternative), `fig5c-draft-benchmarks` (yield strength against mineral burden), `fig6-draft-synthetic` (layout from the synthetic benchmark), `figS-atomizer-runs` (every run so far) |
 | `data/` | Inputs of the draft figures, pinned to their source commits |
-| `../benchmarks/bofn-paper/paper-stats/`, `../bofn-methods-article/figures/fig-*-am.*` | The optimizer benchmark's numbers (`numbers.tex`), curves, 2 × 2 table and two SI figures, copied byte for byte from issue #121's branch at `18f5265` (`make bofn-check`) |
+| `../benchmarks/bofn-paper/`, `figures/figS-bofn-*` | The optimizer benchmark (issue #121): its code, every run, and in `paper-stats/` the numbers (`numbers.tex`), curves and 2 × 2 table that `paper_stats.py` writes; `paper_figures.py` draws the two SI figures `figS-bofn-curves` and `figS-bofn-speedup` (`make bofn` reruns both) |
 | `tools/` | `build_bib.py`, `check_refs.py`, `make_figures.py`, `refs.tsv`; `atomizer_analysis.py` (Fig. 2, Fig. 3b and the repeatability check from the per-run YAML records: `make atomizer RUNS='<glob>'`, or `--selftest`); `mineral_burden_check.py` (burden ranges for D9) |
 
 **Build:** `make draft` builds the manuscript and SI. `make clean-pdf` builds the same text with the markers hidden.
-`make refs` rebuilds and re-checks the bibliography, and `make figs` redraws the draft panels. `make bofn-sync`
-refreshes the optimizer benchmark's numbers, curves and two SI figures from issue #121's branch, and `make bofn-check`
-confirms they still match it. Never edit those files here. You need TeX Live with biblatex-chem, biber and latexmk,
-plus Python with requests and matplotlib.
+`make refs` rebuilds and re-checks the bibliography, and `make figs` redraws the draft panels. `make bofn`
+reruns the optimizer benchmark's statistics and redraws its two SI figures (set `BOFN_PY` to the Python of the
+benchmark's pinned environment, `../benchmarks/bofn-paper/requirements.txt`). Never edit those files by hand. You
+need TeX Live with biblatex-chem, biber and latexmk, plus Python with requests and matplotlib.
 
 ## Where it stands
 
@@ -57,9 +59,8 @@ plus Python with requests and matplotlib.
      (audit, PR #293).
 2. **There are several papers.**
    - The campaign paper (#277, due Feb 28, 2027) takes campaign 1's alloys.
-   - The BOFN methods work (#121) is finished. Its short version is now part of this article. It may also go to
-     MethodsX as a companion (M2); then one switch in `preamble.tex` (`\bofncompanion`) cites it and shrinks the SI
-     part, and nothing else moves.
+   - The BOFN methods work (#121) is finished and folded into this article (M2, decided Nov 28): no MethodsX or
+     other companion paper. The retired MethodsX draft stays in `../bofn-methods-article/` for the record only.
    - The powder-doser papers (in vertical-cloud-lab/powder-doser) take dosing accuracy.
    - This article takes atomization as a method, the cost-aware optimizer and step costs, the desktop LPBF, the twin,
      and a second campaign in 2027.
@@ -116,7 +117,7 @@ plus Python with requests and matplotlib.
 | D10 | Freeze the design space: Si in or out (EDS limit raised at the kickoff), and order Zr feedstock (5 of the 9 proposed seeds need it; not on the order) | The seeds and the screen depend on it |
 | D11 | Where data and code are deposited (e.g. Zenodo, with DOIs reserved only at submission) | The Data Availability Statement |
 | **M7** | **The live campaign's acquisition function** (from issue #121): pKGFN (the partial-evaluation knowledge gradient per cost) or BOFN with powder reuse (network EI per cost, new design or reprint) | Both are written out with their evidence in [`campaign2-preregistration.md`](campaign2-preregistration.md); this folder doesn't pick. pKGFN gave the only resolved early lead over full-chain evaluation and stops candidates at every step, but tied for the lowest $100k mean when the screen was right. BOFN with powder reuse is robust across κ, but its gain over full-chain BOFN isn't resolved at any κ, and it never stops a candidate before printing, which narrows the novelty sentence and Fig. 5a. Decide before the pre-registration is frozen (June 2027) |
-| M2 | MethodsX companion for the BOFN work, or folded in here only (issue #121) | Both work now: the short version is in, and `\bofncompanion` in `preamble.tex` cites a companion in one place and shrinks the SI part. Disclose the companion in the cover letter if it goes ahead |
+| M2 | **Decided (Sterling, Nov 28):** the BOFN methods work (issue #121) is folded in here; no MethodsX or other companion | The companion switch is gone from `preamble.tex`; the method is in the Experimental Section, the rest in SI S12 and S14. Nothing to disclose for #121 in the cover letter |
 | M8 | **Decided (Sterling, Nov 27):** with a right screen, screen-then-test wins; 95 % intervals throughout | §2.6, abstract, limits, conclusion, outline §2 and §6, the pre-registration (H2 and its expectation) |
 | D12 | CLAUDE.md bars naming staff of partner companies "or at national labs". This folder withholds the author lists of cited papers by AMAZEMET and Thermo-Calc staff, but lists national-lab authors of published papers as ordinary citations. OK? | The bibliography is in a public repo |
 
@@ -140,7 +141,7 @@ plus Python with requests and matplotlib.
 | Outside composition and tensile on finalists | **Sterling** (vendor), **Carl** (specimens) | Dec 2027 | |
 | Cups and bar for the charges | **Paul** | ongoing | |
 | Corrosion panel, if D6 keeps it | **Ben, Jarrett** | Oct 2027 | |
-| Submission package: the ML checklist (required for ML studies), cover-letter disclosure of the related manuscripts (#277, #121, the doser papers), every composition disclosed (incl. commercial powders), TOC image (55 × 50 mm, not AI-made), suggested reviewers, COI, OA decision (APC USD 6,250) | **Sterling** (Claude runs can draft) | Jan 2028 | Requirements in [`journal-format.md`](journal-format.md) |
+| Submission package: the ML checklist (required for ML studies), cover-letter disclosure of the related manuscripts (#277, the doser papers), every composition disclosed (incl. commercial powders), TOC image (55 × 50 mm, not AI-made), suggested reviewers, COI, OA decision (APC USD 6,250) | **Sterling** (Claude runs can draft) | Jan 2028 | Requirements in [`journal-format.md`](journal-format.md) |
 | Drafting, figure scripts, reference and precedent checks | Claude runs, on request | as data lands | Re-run the precedent scan in Oct 2027 and Jan 2028 |
 
 ## Realistic submission date

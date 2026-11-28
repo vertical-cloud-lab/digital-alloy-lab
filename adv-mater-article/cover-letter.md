@@ -35,9 +35,8 @@ each step, the optimizer-driven second campaign and the twin, and cites the comp
 which here serve only as prior data. [Attach or link the companion manuscript for the editor.]
 
 **Disclosures the journal requires.** *Advanced Materials* asks authors to disclose manuscripts "submitted, soon to
-be submitted, or in press at other journals that have a bearing": the campaign paper (#277), the BOFN methods
-work (#121; a MethodsX companion if decision M2 goes that way, otherwise reported only in this manuscript's SI) and
-the powder-doser papers. It also requires the composition of every material central to the work
+be submitted, or in press at other journals that have a bearing": the campaign paper (#277) and the powder-doser
+papers. (The BOFN methods work, #121, is reported only in this manuscript's SI, so it needs no disclosure.) It also requires the composition of every material central to the work
 (including commercial powders), and the machine-learning checklist for ML studies.
 
 **Data and code.** All run records, measurements, decision logs and code are deposited at [repository, DOI], as

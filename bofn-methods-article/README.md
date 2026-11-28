@@ -1,6 +1,33 @@
-# BOFN methods write-ups (issue #121)
+# BOFN methods write-ups (issue #121): retired
 
-Two versions of the same methods work, written so that either can be used:
+> **Retired on 2026-11-28. Don't work on anything in this folder.** Sterling decided on
+> [#121](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7245421290) to fold the BOFN
+> methods work into the *Advanced Materials* article (issue #120), with no MethodsX or other companion paper
+> (the article's decision M2). That article is now the only write-up, and its text is canonical:
+>
+> | What | Where it is now |
+> |---|---|
+> | The method: the synthetic workflow, costs, κ, the policies compared, budget | [`../adv-mater-article/manuscript.tex`](../adv-mater-article/manuscript.tex), Experimental Section, "Synthetic benchmark of the optimizer" |
+> | Seeds per κ, matched-seed bootstrap, software | the same file, "Statistical analysis" (n, method, software), with the details in SI S14 "Protocol" |
+> | The result the article's story needs (spend ratios at κ = 1, screen-then-test ahead at κ = 0, both M7 options' numbers) | the same file, §2.6 "When it pays off" |
+> | The network model, the eight policies, how pKGFN and KGFN work, why the 2 × 2 isn't a controlled factorial | [`../adv-mater-article/supporting-information.tex`](../adv-mater-article/supporting-information.tex), S12 and Table S1 |
+> | The workflow, protocol, results (with the any-alloy pKGFN variant), the reruns, limits, two figures and the 2 × 2 table | the same file, S14 "The synthetic benchmark of the optimizer" |
+> | The two SI figures (`fig-curves-am`, `fig-speedup-am`) | moved to `../adv-mater-article/figures/figS-bofn-curves` and `figS-bofn-speedup`; `paper_figures.py` writes them there |
+> | Code, runs, statistics (`numbers.tex`, `SUMMARY.md`) | unchanged in [`../benchmarks/bofn-paper/`](../benchmarks/bofn-paper/) |
+>
+> Which optimizer the live campaign runs (the article's decision M7) is still open; both options and their evidence
+> are in [`../adv-mater-article/campaign2-preregistration.md`](../adv-mater-article/campaign2-preregistration.md).
+>
+> Everything below, the MethodsX draft (`methodsx/`) and the short version (`adv-mater/`) are kept as they were on
+> Nov 27 (`18f5265`), for the record. They aren't maintained, and the recommendation below (a MethodsX companion)
+> was not taken. Their build is retired too (the `Makefile` only prints this notice). Don't copy text from them: the
+> article's fact-check found four sentences that the article has since corrected (only 252 of the 416 runs were
+> rerun; the κ = 0 gap in §2.6 is "not resolved"; at κ = 0.5 full-chain BOFN finished "ahead, not resolved", not
+> "level"; the Monte Carlo reruns show dependence on the "realization", not the "settings").
+
+## The two retired versions
+
+Two versions of the same methods work, written so that either could be used:
 
 | Version | File | What it is | Size |
 |---|---|---|---|
