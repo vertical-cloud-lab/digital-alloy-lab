@@ -6,8 +6,8 @@
     python longform.py check       # every narration line transcribed back by faster-whisper -> out/narration_check.json
     python longform.py small       # out/mp4/sop0N_720p.mp4: each SOP at 1280x720, small enough to commit
 
-Narration is ``narration.json``: a list of ``{"sop": "sop01", "at": "<sub-step label, or the start of its
-caption>", "dt": 0.4, "text": "..."}``. Each line starts dt seconds after the start of the sub-step it names. It is
+Narration is ``narration/sop0N.json``, one file per SOP (and ``narration.json``, if present, for anything else): a
+list of ``{"sop": "sop01", "at": "<sub-step label, or the start of its caption>", "dt": 0.4, "text": "..."}``. Each line starts dt seconds after the start of the sub-step it names. It is
 spoken by Kokoro-82M (kokoro-onnx, Apache-2.0 weights, voice af_heart: an open local voice, not a clone of anyone)
 from its phonemes, with SAY respellings for the words espeak gets wrong, each line levelled, and the whole track
 normalised to -16 LUFS (EBU R128), as byu-vcl's long-forms are. A line that would overlap the one before it is pushed
@@ -30,6 +30,7 @@ OUT = HERE / "out"
 MP4 = OUT / "mp4"
 SOPS = ["sop01", "sop02", "sop03", "sop04", "sop05"]
 NARRATION = HERE / "narration.json"
+NARRATION_DIR = HERE / "narration"
 TTS_DIR = Path("/tmp/sop_tts")
 VOICE = os.environ.get("NARRATION_VOICE", "af_heart")
 SPEED = float(os.environ.get("NARRATION_SPEED", "0.96"))
@@ -78,6 +79,18 @@ def tts(lines: list[dict]) -> list[Path]:
             sf.write(str(p), y, sr)
         out.append(p)
     return out
+
+
+def load_narration() -> list[dict]:
+    """Every narration line, SOP by SOP in the long-form's order (narration/sop0N.json, then narration.json)."""
+    lines = []
+    for p in SOPS:
+        f = NARRATION_DIR / f"{p}.json"
+        if f.exists():
+            lines += json.loads(f.read_text())
+    if NARRATION.exists():
+        lines += json.loads(NARRATION.read_text())
+    return lines
 
 
 def probe(path: Path) -> dict:
@@ -158,7 +171,7 @@ def build():
         t += i["dur"]
     total = t
     # ---------------------------------------------------------------------------- narration
-    lines = json.loads(NARRATION.read_text()) if NARRATION.exists() else []
+    lines = load_narration()
     placed = []
     if lines:
         import soundfile as sf
@@ -248,7 +261,7 @@ def check(model_size: str = "base.en"):
     import soundfile as sf
     from faster_whisper import WhisperModel
     from scipy.signal import resample_poly
-    lines = json.loads(NARRATION.read_text())
+    lines = load_narration()
     wavs = tts(lines)
     m = WhisperModel(model_size, device="cpu", compute_type="int8")
     rows = []

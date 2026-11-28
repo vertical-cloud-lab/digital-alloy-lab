@@ -184,7 +184,7 @@ def _builder(key: str):
     for f in sorted(HERE.glob("models_*.py")):
         mod = importlib.import_module(f.stem)
         if key in getattr(mod, "REGISTRY", {}):
-            return mod.REGISTRY[key], [f, Path(__file__)]
+            return mod.REGISTRY[key], [f]
     if key in VL_MODELS:
         modname, fn = VL_MODELS[key]
         mod = importlib.import_module(modname)
@@ -200,6 +200,11 @@ def get(key: str, rebuild: bool = False, tol: float = 0.5):
     h = hashlib.sha256(f"{key}|{tol}".encode())
     for f in sources:
         h.update(Path(f).read_bytes())
+    # only what turns a model into meshes, not the whole of stage.py, so an edit elsewhere in it keeps the cache
+    import inspect
+    for fn in (to_mesh, merge, piece_entries):
+        h.update(inspect.getsource(fn).encode())
+    h.update(repr(sorted(MATERIALS.items())).encode())
     CACHE.mkdir(exist_ok=True)
     path = CACHE / f"{key}_{h.hexdigest()[:12]}.pkl"
     if path.exists() and not rebuild:
@@ -515,6 +520,20 @@ class SOPScene(Scene):
     def overlay(self, img: Image.Image, scale: float, anchors) -> Image.Image:
         return super().overlay(self._draw_panels(img), scale, anchors)
 
+    def step(self, label, caption, seconds, update=None, hold=1.2, *a, **k):
+        self.__dict__["_video_s"] = self.__dict__.get("_video_s", 0.0) + seconds + max(0.0, hold)
+        return super().step(label, caption, seconds, update, hold, *a, **k)
+
+    def save(self):
+        """As Scene.save; a PREVIEW=1 run also writes /tmp/preview_<name>.json (the moving frames, the whole video's
+        length with holds and cards, and the sub-steps), so a chapter's length is known before it is rendered."""
+        if scene.PREVIEW:
+            Path(f"/tmp/preview_{self.name}.json").write_text(json.dumps(dict(
+                name=self.name, fps=FPS, n_frames=self.n, seconds=round(self.n / FPS, 1),
+                video_s=round(self.__dict__.get("_video_s", 0.0) + self.intro, 1), substeps=self.substeps),
+                indent=1, ensure_ascii=False) + "\n")
+        return super().save()
+
     def fade_panel(self, key, a0, a1):
         def up(u):
             if key in self.panels:
@@ -550,6 +569,7 @@ class SOPScene(Scene):
             for i, t in enumerate(_wrap(d, note, fn, W - 160 * s)[:3]):
                 d.text((80 * s, H - 90 * s + i * 22 * s), t, font=fn, fill=(110, 114, 122))
         frames = max(1, int(round(seconds * FPS)))
+        self.__dict__["_video_s"] = self.__dict__.get("_video_s", 0.0) + seconds
         self._write(img, frames)
         self.substeps.append(dict(label=label, caption=heading, start_frame=start, end_frame=self.n - 1,
                                   card=True))
