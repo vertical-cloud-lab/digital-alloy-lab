@@ -1,17 +1,20 @@
 """The five SOP videos as one long-form video with chapters and narration (#262, PR #263).
 
-    python longform.py cards       # out/mp4/lf_intro.mp4 and lf_outro.mp4: title cards at the SOP videos' size and rate
+    python longform.py cards       # out/mp4/lf_intro.mp4 and lf_outro.mp4: title cards at the long-form's size and rate
     python longform.py build       # out/mp4/sop_longform.mp4: intro, SOP 01-05, outro; narration mixed in at -16 LUFS;
                                    # out/longform.json (every part's offset, every line's time), out/longform_chapters.txt
     python longform.py check       # every narration line transcribed back by faster-whisper -> out/narration_check.json
-    python longform.py small       # out/mp4/sop0N_720p.mp4: each SOP at 1280x720, small enough to commit
+    python longform.py cuts        # out/720p/sop0N.mp4 (+ .srt, _chapters.txt): each SOP cut from the narrated long-form
+                                   # at 1280x720, small enough to commit
+    python longform.py small       # out/mp4/sop0N_720p.mp4: each SOP at 1280x720, silent (from the joined SOP video)
 
 Narration is ``narration/sop0N.json``, one file per SOP (and ``narration.json``, if present, for anything else): a
 list of ``{"sop": "sop01", "at": "<sub-step label, or the start of its caption>", "dt": 0.4, "text": "..."}``. Each line starts dt seconds after the start of the sub-step it names. It is
 spoken by Kokoro-82M (kokoro-onnx, Apache-2.0 weights, voice af_heart: an open local voice, not a clone of anyone)
 from its phonemes, with SAY respellings for the words espeak gets wrong, each line levelled, and the whole track
-normalised to -16 LUFS (EBU R128), as byu-vcl's long-forms are. A line that would overlap the one before it is pushed
-later and the push is reported.
+normalised to -16 LUFS (EBU R128), as byu-vcl's long-forms are. The picture waits for the voice: where a line would
+still be speaking when its sub-step ends, the video holds that sub-step's last frame until the line is done
+(``plan_sop``), so no line drifts onto a later step; the holds are listed in out/longform.json.
 """
 from __future__ import annotations
 
@@ -39,6 +42,7 @@ KOKORO = (os.environ.get("KOKORO_MODEL", "/tmp/kokoro/kokoro-v1.0.onnx"),
           os.environ.get("KOKORO_VOICES", "/tmp/kokoro/voices-v1.0.bin"))
 LINE_RMS_DB = -18.0
 GAP = 0.35                      # s of silence kept between lines
+TAIL = 0.4                      # s of quiet kept before the sub-step a line belongs to ends
 
 # how the voice should say what the captions write
 SAY = {
@@ -105,9 +109,9 @@ def probe(path: Path) -> dict:
 
 # =================================================================================================== cards
 def cards():
-    meta = probe(MP4 / "sop01.mp4")
-    os.environ["VIZ3D_SIZE"] = f"{meta['w']}x{meta['h']}"
-    os.environ["VIZ3D_FPS"] = str(int(round(meta["fps"])))
+    W, H, F = (int(v) for v in os.environ.get("LONGFORM_FORMAT", "1920x1080x30").split("x"))
+    os.environ["VIZ3D_SIZE"] = f"{W}x{H}"           # at the long-form's own size and rate (read when scene is imported)
+    os.environ["VIZ3D_FPS"] = str(F)
     import stage as S
     sc = S.SOPScene("lf_intro", "", gif=False)
     sc.card("Measuring what Thermo-Calc calculates: five draft SOPs, step by step",
@@ -142,60 +146,116 @@ def _locate(meta: dict, at: str) -> dict:
     raise KeyError(f"no sub-step {at!r} in {meta['name']}")
 
 
+def _locate_idx(meta: dict, at: str) -> int:
+    for i, s in enumerate(meta["substeps"]):
+        if s.get("label") == at:
+            return i
+    for i, s in enumerate(meta["substeps"]):
+        if s.get("caption", "").startswith(at):
+            return i
+    raise KeyError(f"no sub-step {at!r} in {meta['name']}")
+
+
+def plan_sop(meta: dict, lines: list[dict], durs: list[float]) -> dict:
+    """Fit one SOP's narration to its video. Each line starts dt s into its sub-step; if it would still be speaking
+    when the sub-step ends (plus TAIL), the video holds that sub-step's last frame for as long as needed, so the voice
+    never drifts onto a later step. Returns the holds {sub-step index: extra frames} and each line's place."""
+    fps = meta["fps"]
+    subs = meta["substeps"]
+    items = sorted(((_locate_idx(meta, ln["at"]), float(ln.get("dt", 0.4)), n, ln, d)
+                    for n, (ln, d) in enumerate(zip(lines, durs))), key=lambda t: (t[0], t[1], t[2]))
+    ext: dict[int, int] = {}
+
+    def before(k: int) -> int:
+        return sum(v for j, v in ext.items() if j < k)
+
+    placed, last_end = [], -1e9
+    for k, dt, _, ln, dur in items:
+        s_k = (subs[k]["start_frame"] + before(k)) / fps
+        start = max(s_k + dt, last_end + GAP)
+        end = start + dur
+        e_k = (subs[k]["end_frame"] + 1 + before(k) + ext.get(k, 0)) / fps
+        if end + TAIL > e_k:
+            ext[k] = ext.get(k, 0) + int(np.ceil((end + TAIL - e_k) * fps))
+        placed.append(dict(ln=ln, k=k, start=start, end=end, pushed=round(start - (s_k + dt), 2)))
+        last_end = end
+    return dict(ext=ext, placed=placed, frames=meta["n_frames"] + sum(ext.values()), before=before)
+
+
+def _hold_filter(meta: dict, ext: dict) -> str:
+    """ffmpeg filters that repeat each held sub-step's last frame (loop repeats the frame before `start`)."""
+    out, shift, n = [], 0, meta["n_frames"]
+    tail = 0
+    for k in sorted(ext):
+        e = meta["substeps"][k]["end_frame"]
+        if e + 1 >= n:
+            tail += ext[k]
+            continue
+        out.append(f"loop=loop={ext[k]}:size=1:start={e + 1 + shift}")
+        shift += ext[k]
+    if tail:
+        out.append(f"tpad=stop_mode=clone:stop={tail}")
+    if out:
+        out.append(f"setpts=N/({meta['fps']}*TB)")
+    return ",".join(out)
+
+
 def build():
     parts = ["lf_intro", *SOPS, "lf_outro"]
     files = [MP4 / f"{p}.mp4" for p in parts]
     for f in files:
         if not f.exists():
             raise SystemExit(f"missing {f}")
-    info = [probe(f) for f in files]
-    same = len({(i["w"], i["h"], round(i["fps"], 3)) for i in info}) == 1
-    video = MP4 / "sop_longform_video.mp4"
-    lst = MP4 / "longform.concat.txt"
-    lst.write_text("".join(f"file '{f.name}'\n" for f in files))
-    # delivered at 1920 x 1080 and 30 fps whatever each part was drawn at (chapters drawn at 15 fps are doubled)
-    W, H, FPS_OUT = (int(v) for v in os.environ.get("LONGFORM_FORMAT", "1920x1080x30").split("x"))
-    ins, filt = [], []
-    for i, f in enumerate(files):
-        ins += ["-i", str(f)]
-        filt.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=decrease:flags=lanczos,"
-                    f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:white,fps={FPS_OUT},setsar=1[v{i}]")
-    filt.append("".join(f"[v{i}]" for i in range(len(files))) + f"concat=n={len(files)}:v=1:a=0[v]")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[v]",
-                    "-c:v", "libx264", "-preset", os.environ.get("LONGFORM_PRESET", "veryfast"), "-crf", "20",
-                    "-pix_fmt", "yuv420p", str(video)], check=True)
-    lst.unlink()
-    offsets, t = {}, 0.0
-    for p, i in zip(parts, info):
-        offsets[p] = t
-        t += i["dur"]
-    total = t
-    # ---------------------------------------------------------------------------- narration
+    info = {p: probe(f) for p, f in zip(parts, files)}
+    metas = {p: json.loads((OUT / f"{p}.json").read_text()) for p in SOPS}
+    # ---------------------------------------------------------------------------- narration, and the holds it needs
     lines = load_narration()
-    placed = []
+    plans = {}
     if lines:
         import soundfile as sf
-        metas = {p: json.loads((OUT / f"{p}.json").read_text()) for p in SOPS}
         wavs = tts(lines)
+        durs = [sf.info(str(w)).duration for w in wavs]
+        for p in SOPS:
+            idx = [i for i, ln in enumerate(lines) if ln["sop"] == p]
+            plans[p] = plan_sop(metas[p], [lines[i] for i in idx], [durs[i] for i in idx])
+            for q, i in zip(plans[p]["placed"], idx):
+                q["wav"] = wavs[i]
+    dur = {p: info[p]["dur"] for p in parts}
+    for p, pl in plans.items():
+        dur[p] = pl["frames"] / metas[p]["fps"]
+    offsets, t = {}, 0.0
+    for p in parts:
+        offsets[p] = t
+        t += dur[p]
+    total = t
+    # ---------------------------------------------------------------------------- video
+    W, H, FPS_OUT = (int(v) for v in os.environ.get("LONGFORM_FORMAT", "1920x1080x30").split("x"))
+    video = MP4 / "sop_longform_video.mp4"
+    ins, filt = [], []
+    for i, (p, f) in enumerate(zip(parts, files)):
+        ins += ["-i", str(f)]
+        hold = _hold_filter(metas[p], plans[p]["ext"]) if p in plans else ""
+        filt.append(f"[{i}:v]{hold + ',' if hold else ''}scale={W}:{H}:force_original_aspect_ratio=decrease:"
+                    f"flags=lanczos,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:white,fps={FPS_OUT},setsar=1[v{i}]")
+    filt.append("".join(f"[v{i}]" for i in range(len(files))) + f"concat=n={len(files)}:v=1:a=0[v]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[v]",
+                    "-c:v", "libx264", "-preset", os.environ.get("LONGFORM_PRESET", "veryfast"), "-crf",
+                    os.environ.get("LONGFORM_CRF", "20"), "-pix_fmt", "yuv420p", str(video)], check=True)
+    # ---------------------------------------------------------------------------- the narration track
+    placed = []
+    if plans:
+        import soundfile as sf
         track = np.zeros(int((total + 2.0) * SR), np.float32)
-        last_end = 0.0
-        for ln, w in zip(lines, wavs):
-            meta = metas[ln["sop"]]
-            s = _locate(meta, ln["at"])
-            want = offsets[ln["sop"]] + s["start_frame"] / meta["fps"] + float(ln.get("dt", 0.4))
-            y, sr = sf.read(str(w), dtype="float32")
-            rms = float(np.sqrt(np.mean(y ** 2))) or 1e-6
-            y = y * (10 ** (LINE_RMS_DB / 20) / rms)
-            y = np.clip(y, -0.89, 0.89)
-            start = max(want, last_end + GAP)
-            i0 = int(start * SR)
-            track[i0:i0 + len(y)] += y[: max(0, len(track) - i0)]
-            end = start + len(y) / SR
-            sub_end = offsets[ln["sop"]] + (s["end_frame"] + 1) / meta["fps"]
-            placed.append(dict(sop=ln["sop"], at=ln["at"], text=ln["text"], want_s=round(want, 2),
-                               start_s=round(start, 2), end_s=round(end, 2), pushed_s=round(start - want, 2),
-                               runs_past_substep_s=round(max(0.0, end - sub_end), 2)))
-            last_end = end
+        for p in SOPS:
+            for q in plans[p]["placed"]:
+                y, sr = sf.read(str(q["wav"]), dtype="float32")
+                rms = float(np.sqrt(np.mean(y ** 2))) or 1e-6
+                y = np.clip(y * (10 ** (LINE_RMS_DB / 20) / rms), -0.89, 0.89)
+                start = offsets[p] + q["start"]
+                i0 = int(start * SR)
+                track[i0:i0 + len(y)] += y[: max(0, len(track) - i0)]
+                placed.append(dict(sop=p, at=q["ln"]["at"], text=q["ln"]["text"], start_s=round(start, 2),
+                                   end_s=round(offsets[p] + q["end"], 2), pushed_s=q["pushed"]))
         wav = MP4 / "sop_longform_narration.wav"
         sf.write(str(wav), track, SR)
         dst = MP4 / "sop_longform.mp4"
@@ -205,9 +265,7 @@ def build():
                        check=True)
         video.unlink()
         wav.unlink()
-        srt = []
-        for k, p in enumerate(placed, 1):
-            srt.append(f"{k}\n{_ts(p['start_s'])} --> {_ts(p['end_s'])}\n{p['text']}\n")
+        srt = [f"{k}\n{_ts(q['start_s'])} --> {_ts(q['end_s'])}\n{q['text']}\n" for k, q in enumerate(placed, 1)]
         (OUT / "sop_longform.srt").write_text("\n".join(srt))
     else:
         video.rename(MP4 / "sop_longform.mp4")
@@ -216,14 +274,15 @@ def build():
     titles = {"sop01": "SOP 01 · DSC", "sop02": "SOP 02 · Single tracks", "sop03": "SOP 03 · Density",
               "sop04": "SOP 04 · Hardness, conductivity, aging", "sop05": "SOP 05 · Composition, O/N/H"}
     for p in SOPS:
-        meta = json.loads((OUT / f"{p}.json").read_text())
+        meta = metas[p]
+        before = plans[p]["before"] if p in plans else (lambda k: 0)
         seen = set()
-        for s in meta["substeps"]:
+        for k, s in enumerate(meta["substeps"]):
             ch = s.get("chapter", p)
             if ch in seen:
                 continue
             seen.add(ch)
-            t0 = offsets[p] + s["start_frame"] / meta["fps"]
+            t0 = offsets[p] + (s["start_frame"] + before(k)) / meta["fps"]
             name = s["caption"] if s.get("card") else (s.get("label") or s.get("caption", ""))
             name = re.sub(r"\s+", " ", name.split("|")[0]).strip()
             label = titles[p] if len(seen) == 1 else f"{titles[p].split(' · ')[0]} · {name}"
@@ -232,15 +291,16 @@ def build():
     chapters.append((offsets["lf_outro"], "What is checked, and what is not"))
     txt = "\n".join(f"{_mmss(t)} {name}" for t, name in chapters)
     (OUT / "longform_chapters.txt").write_text(txt + "\n")
+    holds = {p: round(sum(pl["ext"].values()) / metas[p]["fps"], 1) for p, pl in plans.items()}
     (OUT / "longform.json").write_text(json.dumps(dict(parts=parts, offsets_s=offsets, total_s=round(total, 2),
-                                                       same_encoding=same, narration=placed,
-                                                       chapters=[[round(t, 2), n] for t, n in chapters]), indent=1)
-                                       + "\n")
-    pushed = [p for p in placed if p["pushed_s"] > 0.5 or p["runs_past_substep_s"] > 1.0]
-    print(f"sop_longform.mp4: {total / 60:.1f} min, {len(placed)} lines, {len(chapters)} chapters, "
-          f"{len(pushed)} lines pushed or running long")
-    for p in pushed:
-        print("  ", p)
+                                                       held_for_narration_s=holds, narration=placed,
+                                                       chapters=[[round(t, 2), n] for t, n in chapters]), indent=1,
+                                                  ensure_ascii=False) + "\n")
+    pushed = [q for q in placed if q["pushed_s"] > 0.5]
+    print(f"sop_longform.mp4: {total / 60:.1f} min, {len(placed)} lines, {len(chapters)} chapters; held for the "
+          f"narration (s): {holds}; {len(pushed)} lines started more than 0.5 s late")
+    for q in pushed:
+        print("  ", q)
 
 
 def _ts(t: float) -> str:
@@ -303,6 +363,32 @@ def _norm(s: str) -> str:
     return " ".join(out)
 
 
+def cuts():
+    """out/720p/sop0N.mp4: each SOP cut from the narrated long-form at 1280 x 720 (small enough to commit), with its
+    own subtitles (out/720p/sop0N.srt) and chapter list (out/720p/sop0N_chapters.txt) on its own clock."""
+    lf = json.loads((OUT / "longform.json").read_text())
+    parts, off, total = lf["parts"], lf["offsets_s"], lf["total_s"]
+    src = MP4 / "sop_longform.mp4"
+    dst_dir = OUT / "720p"
+    dst_dir.mkdir(exist_ok=True)
+    for i, p in enumerate(parts):
+        if p not in SOPS:
+            continue
+        t0 = off[p]
+        t1 = off[parts[i + 1]] if i + 1 < len(parts) else total
+        dst = dst_dir / f"{p}.mp4"
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t0:.3f}", "-to", f"{t1:.3f}", "-i", str(src),
+                        "-vf", "scale=1280:-2:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf",
+                        os.environ.get("CUT_CRF", "27"), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "112k",
+                        "-movflags", "+faststart", str(dst)], check=True)
+        lines = [q for q in lf.get("narration", []) if q["sop"] == p]
+        srt = [f"{k}\n{_ts(q['start_s'] - t0)} --> {_ts(q['end_s'] - t0)}\n{q['text']}\n" for k, q in enumerate(lines, 1)]
+        (dst_dir / f"{p}.srt").write_text("\n".join(srt))
+        chs = [(t - t0, n) for t, n in lf["chapters"] if t0 - 0.01 <= t < t1 - 0.01]
+        (dst_dir / f"{p}_chapters.txt").write_text("".join(f"{_mmss(t)} {n}\n" for t, n in chs))
+        print(dst.name, f"{(t1 - t0) / 60:.1f} min, {dst.stat().st_size / 1e6:.1f} MB")
+
+
 # =================================================================================================== small copies
 def small():
     for p in SOPS:
@@ -317,4 +403,4 @@ def small():
 
 
 if __name__ == "__main__":
-    {"cards": cards, "build": build, "check": check, "small": small}[sys.argv[1]]()
+    {"cards": cards, "build": build, "check": check, "small": small, "cuts": cuts}[sys.argv[1]]()
