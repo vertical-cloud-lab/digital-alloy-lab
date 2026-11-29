@@ -1,6 +1,7 @@
 """The five SOP videos as one long-form video with chapters and narration (#262, PR #263).
 
     python longform.py cards       # out/mp4/lf_intro.mp4 and lf_outro.mp4: title cards at the long-form's size and rate
+    python longform.py parts sop02 # encode a finished part of the long-form ahead of the build (reused by build)
     python longform.py build       # out/mp4/sop_longform.mp4: intro, SOP 01-05, outro; narration mixed in at -16 LUFS;
                                    # out/longform.json (every part's offset, every line's time), out/longform_chapters.txt
     python longform.py check       # every narration line transcribed back by faster-whisper -> out/narration_check.json
@@ -200,6 +201,42 @@ def _hold_filter(meta: dict, ext: dict) -> str:
     return ",".join(out)
 
 
+def part_video(p: str, meta: dict | None, ext: dict) -> Path:
+    """out/mp4/lf_part_<p>.mp4: one part of the long-form, with its narration holds, at the long-form's size and rate.
+    Skipped when the source, the holds and the settings are what made the existing file (lf_part_<p>.key)."""
+    W, H, FPS_OUT = (int(v) for v in os.environ.get("LONGFORM_FORMAT", "1920x1080x30").split("x"))
+    preset, crf = os.environ.get("LONGFORM_PRESET", "veryfast"), os.environ.get("LONGFORM_CRF", "20")
+    src = MP4 / f"{p}.mp4"
+    hold = _hold_filter(meta, ext) if meta and ext else ""
+    vf = (f"{hold + ',' if hold else ''}scale={W}:{H}:force_original_aspect_ratio=decrease:flags=lanczos,"
+          f"pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:white,fps={FPS_OUT},setsar=1")
+    st = src.stat()
+    key = hashlib.sha256(f"{st.st_size}|{st.st_mtime_ns}|{vf}|{preset}|{crf}".encode()).hexdigest()[:16]
+    dst, tag = MP4 / f"lf_part_{p}.mp4", MP4 / f"lf_part_{p}.key"
+    if dst.exists() and tag.exists() and tag.read_text() == key:
+        return dst
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(src), "-vf", vf, "-an", "-c:v", "libx264",
+                    "-preset", preset, "-crf", crf, "-pix_fmt", "yuv420p", "-profile:v", "high", "-level", "4.2",
+                    str(dst)], check=True)
+    tag.write_text(key)
+    return dst
+
+
+def parts_cmd(names: list[str]):
+    """python longform.py parts sop02 sop03 ...: encode those parts now (their narration must be final)."""
+    lines = load_narration()
+    for p in names:
+        meta = json.loads((OUT / f"{p}.json").read_text()) if (OUT / f"{p}.json").exists() else None
+        ext = {}
+        idx = [i for i, ln in enumerate(lines) if ln["sop"] == p]
+        if idx and meta:
+            import soundfile as sf
+            wavs = tts([lines[i] for i in idx])
+            ext = plan_sop(meta, [lines[i] for i in idx], [sf.info(str(w)).duration for w in wavs])["ext"]
+        f = part_video(p, meta, ext)
+        print(f.name, f"{f.stat().st_size / 1e6:.0f} MB, holds {round(sum(ext.values()) / meta['fps'], 1) if meta else 0} s")
+
+
 def build():
     parts = ["lf_intro", *SOPS, "lf_outro"]
     files = [MP4 / f"{p}.mp4" for p in parts]
@@ -231,18 +268,15 @@ def build():
         t += dur[p]
     total = t
     # ---------------------------------------------------------------------------- video
-    W, H, FPS_OUT = (int(v) for v in os.environ.get("LONGFORM_FORMAT", "1920x1080x30").split("x"))
+    # each part encoded on its own (holds, scale, rate), reused while its source and holds are unchanged, so the
+    # parts finished early can be encoded while later ones still render (`longform.py parts`); then joined by copy
     video = MP4 / "sop_longform_video.mp4"
-    ins, filt = [], []
-    for i, (p, f) in enumerate(zip(parts, files)):
-        ins += ["-i", str(f)]
-        hold = _hold_filter(metas[p], plans[p]["ext"]) if p in plans else ""
-        filt.append(f"[{i}:v]{hold + ',' if hold else ''}scale={W}:{H}:force_original_aspect_ratio=decrease:"
-                    f"flags=lanczos,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2:white,fps={FPS_OUT},setsar=1[v{i}]")
-    filt.append("".join(f"[v{i}]" for i in range(len(files))) + f"concat=n={len(files)}:v=1:a=0[v]")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[v]",
-                    "-c:v", "libx264", "-preset", os.environ.get("LONGFORM_PRESET", "veryfast"), "-crf",
-                    os.environ.get("LONGFORM_CRF", "20"), "-pix_fmt", "yuv420p", str(video)], check=True)
+    segs = [part_video(p, metas.get(p), plans[p]["ext"] if p in plans else {}) for p in parts]
+    lst = MP4 / "longform.concat.txt"
+    lst.write_text("".join(f"file '{f.name}'\n" for f in segs))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                    str(video)], check=True)
+    lst.unlink()
     # ---------------------------------------------------------------------------- the narration track
     placed = []
     if plans:
@@ -380,7 +414,7 @@ def cuts():
         t1 = off[parts[i + 1]] if i + 1 < len(parts) else total
         dst = dst_dir / f"{p}.mp4"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{t0:.3f}", "-to", f"{t1:.3f}", "-i", str(src),
-                        "-vf", "scale=1280:-2:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf",
+                        "-vf", "scale=1280:-2:flags=lanczos", "-c:v", "libx264", "-preset", os.environ.get("CUT_PRESET", "medium"), "-crf",
                         os.environ.get("CUT_CRF", "27"), "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "112k",
                         "-movflags", "+faststart", str(dst)], check=True)
         lines = [q for q in lf.get("narration", []) if q["sop"] == p]
@@ -405,4 +439,7 @@ def small():
 
 
 if __name__ == "__main__":
-    {"cards": cards, "build": build, "check": check, "small": small, "cuts": cuts}[sys.argv[1]]()
+    if sys.argv[1] == "parts":
+        parts_cmd(sys.argv[2:])
+    else:
+        {"cards": cards, "build": build, "check": check, "small": small, "cuts": cuts}[sys.argv[1]]()
