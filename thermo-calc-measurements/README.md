@@ -24,6 +24,7 @@ Then it ranks the ten measurements worth the most to #255.
 | [`README.md`](README.md) | this page: short answers, ranking, matrix, notes for each quantity, contacts, verification |
 | [`matrix.csv`](matrix.csv), [`ranking.csv`](ranking.csv) | the matrix and ranking as data, written by [`tables.py`](tables.py), which also refreshes the tables below |
 | [`sops/`](sops/) | one-page SOP drafts for the top measurements |
+| [`sop-animations/`](sop-animations/) | every step of the five SOPs animated on CAD models of the instruments, narrated: [one 37-minute video with chapters](https://youtu.be/VVxPhtCt3GI) (unlisted), each SOP at 720p, step sheets, the models' validation and the collision audit |
 | [`analysis/`](analysis/) | analysis scripts, with tests on synthetic data ([`test_analysis.py`](analysis/test_analysis.py)) |
 | [`templates/`](templates/) | CSV headers for logging each measurement against its run ID (one example row each, to delete); `phase_boundaries.csv` is what `espei_export.py` reads |
 | [`edison/`](edison/) | three Edison `LITERATURE_HIGH` searches: query, answer, references, artifacts, full trajectory |

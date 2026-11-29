@@ -1,0 +1,5 @@
+0:00 SOP 03 · Density
+1:59 SOP 03 · Archimedes (ASTM B962-type)
+3:31 SOP 03 · Weighing: three times in air, three in water
+5:09 SOP 03 · Sections: porosity, pore type and cracks
+6:28 SOP 03 · Notes

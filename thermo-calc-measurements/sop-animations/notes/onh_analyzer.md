@@ -72,3 +72,7 @@ Fitted dimensions, mm from the front's left edge and from the bench:
 - **Capsule material.** The brief and Edison's source (Liu 2025) use a tin capsule, with nickel flux or a basket only
   where the matrix method requires it. LECO's own note for powders (203-821-427) uses a nickel capsule with nickel
   flux. The model shows a tin capsule in a nickel basket, and the caption says the lab's method decides.
+- **The cut above the loading head (round 2).** The furnace axis is 30 mm behind the cabinet's face, so the sample
+  port sat inside the cabinet and the tweezers had to pass through it. The cabinet's cut for the loading head now
+  runs 110 mm above the head, so the port is open from the front, as samples go into the head's top on the ONH836.
+  Piece names, joints and named points are unchanged.

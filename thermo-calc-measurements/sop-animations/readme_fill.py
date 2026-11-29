@@ -67,7 +67,7 @@ def main() -> None:
         if (OUT / f"{p}_preview.gif").exists():
             links.append(f"[fast preview](out/{p}_preview.gif)")
         rows.append(f"| [{TITLES[p]}](../sops/{DOCS[p]}) | {' · '.join(links)} | {n} | {mmss(dur)} |")
-    text = put(text, "VIDEOS", "\n".join(rows))
+    text = put(text, "VIDEOS", "\n".join(["| SOP | Video | Steps | Length |", "|---|---|---|---|", *rows]))
     if lf:
         watch = (f"**Watch all five as one narrated video with chapters** ({mmss(lf['total_s'])}, 1920 × 1080, 30 fps)"
                  + (f": [on YouTube]({url}) (unlisted)." if url else ": `python longform.py build` writes it to "

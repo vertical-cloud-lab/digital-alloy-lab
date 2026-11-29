@@ -1,8 +1,8 @@
 {
  "scene": "sop05_c4",
- "checked_every": 2,
+ "checked_every": 3,
  "depth_threshold_mm": 1.5,
- "frames_in_collision": 23,
+ "frames_in_collision": 12,
  "allow": [
   [
    "op/glove*",
@@ -63,46 +63,19 @@
  ],
  "pairs": {
   "op/glove | icp_oes:sps/ag_cover3": {
-   "frames": 12,
-   "first": 653,
-   "last": 675,
-   "max_depth_mm": 5.3,
+   "frames": 11,
+   "first": 775,
+   "last": 809,
+   "max_depth_mm": 5.53,
    "steps": [
     "ICP-OES"
    ]
   },
-  "microwave_digester:door/cem_dark0 | op/coat": {
-   "frames": 10,
-   "first": 399,
-   "last": 417,
-   "max_depth_mm": 24.15,
-   "steps": [
-    "Digest"
-   ]
-  },
-  "op/coat | tube50/polypropylene0": {
+  "icp_oes:sps_arm/inst_light0 | icp_oes:sps/ag_blue2": {
    "frames": 1,
-   "first": 627,
-   "last": 627,
-   "max_depth_mm": 8.08,
-   "steps": [
-    "ICP-OES"
-   ]
-  },
-  "op/coat | tube50/acid1": {
-   "frames": 1,
-   "first": 627,
-   "last": 627,
-   "max_depth_mm": 3.47,
-   "steps": [
-    "ICP-OES"
-   ]
-  },
-  "op/glove | icp_oes:sps/pp_white4": {
-   "frames": 1,
-   "first": 675,
-   "last": 675,
-   "max_depth_mm": 2.18,
+   "first": 830,
+   "last": 830,
+   "max_depth_mm": 5.1,
    "steps": [
     "ICP-OES"
    ]

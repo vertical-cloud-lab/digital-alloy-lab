@@ -138,6 +138,12 @@ def cards():
 
 
 # =================================================================================================== build
+# chapter names taken from a terse first sub-step label, spelled out
+RENAME = {("sop01", "Set-up"): "Equipment and set-up", ("sop01", "Calibrate"): "Calibration",
+          ("sop01", "Program 1"): "The program", ("sop01", "After the run"): "After the run and the analysis",
+          ("sop01", "Acceptance"): "Acceptance, export, open questions"}
+
+
 def _locate(meta: dict, at: str) -> dict:
     for s in meta["substeps"]:
         if s.get("label") == at:
@@ -329,6 +335,7 @@ def build():
             t0 = offsets[p] + (s["start_frame"] + before(k)) / meta["fps"]
             name = s["caption"] if s.get("card") else (s.get("label") or s.get("caption", ""))
             name = re.sub(r"\s+", " ", name.split("|")[0]).strip()
+            name = RENAME.get((p, name), name)
             label = titles[p] if len(seen) == 1 else f"{titles[p].split(' · ')[0]} · {name}"
             if not chapters or t0 - chapters[-1][0] >= 10.5:
                 chapters.append((t0, label[:90]))

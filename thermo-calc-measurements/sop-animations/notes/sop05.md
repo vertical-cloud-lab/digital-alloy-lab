@@ -13,7 +13,31 @@ badge: **synthetic example**, **computed** or **illustrative**. None of it is a 
 
 Times are in the joined video (m:ss) and come from `out/sop05.json`.
 
-TIMES_TABLE
+| SOP line | Shown at (m:ss) |
+|---|---|
+| Why it comes first: every Thermo-Calc and pycalphad number needs the measured composition | 0:09 |
+| EDS isn't accurate enough at 0.2-0.5 wt% (#255 transcript, 10:36-11:29) | 0:15 |
+| It also checks the AM Module's evaporation mode (Mg, Zn, Li) | 0:22 |
+| ... and the powder's oxide, which drives lack of fusion and balling | 0:28 |
+| Draft; a send-out procedure (#256 plans "O/ICP batch 1") | 0:00 |
+| Powder, every run, 20-63 µm: 2-5 g, riffle-split, ICP-OES (all elements + Fe, Si) | 0:46, 1:07, 1:20 |
+| Powder sealed under Ar within 48 h: 1-2 g, O, N, H by inert gas fusion | 1:38, 1:44, 1:51 |
+| Printed cube, one per alloy per build: ~1 g of dry-cut chips, ICP-OES (Mg, Zn) | 2:12, 2:17 |
+| Feedstock (bar and master alloys): 2 g, ICP-OES, mass balance | 2:28 |
+| A certified reference material: the lab's accuracy check | 2:40 |
+| Tools and containers: plastic or stainless tools; new vials or Ar-flushed sealed bags | 2:56 |
+| No paper envelopes | 3:02 |
+| Labels: run ID, sieve cut, date atomized, date sealed, analytes | 3:08 |
+| Log each sample in the run record (#159) with its chain of custody | 3:15 |
+| A blind duplicate of every tenth sample | 3:25 |
+| Ask the lab: method (ASTM E3061), detection limits, digestion (HF or fusion for Si), uncertainty | 3:32 |
+| (At the lab, typical) digestion with HF or a fusion; ICP-OES | 3:55, 4:09, 4:39 |
+| (At the lab, typical) O, N, H by inert gas fusion | 5:29, 6:26 |
+| Recalculate equilibrium and Scheil at the measured composition; store both | 6:49, 6:57 |
+| Evaporation loss ΔX/X against the AM Module at the same P, v, hatch | 7:04 |
+| Oxygen against the surface-area estimate (D50, ~4 nm oxide, XPS); a large excess means melt oxides | 7:13, 7:21 |
+| Open: an on-campus ICP-OES with HF/fusion digestion? Else a commercial lab | 7:27 |
+| Open: spark-OES or XRF for routine checks, validated against ICP-OES on 3-4 alloys | 7:35 |
 
 ## Sources for what the video shows at the contract lab
 
@@ -51,9 +75,30 @@ The synthetic run A1 at 520 ppm is about 1.5 × the skin estimate. The SOP reads
 melt. The Scheil panel uses the repo's own `analysis/dsc_solidification.scheil_fs`, with the liquidus moved by 1.2 K
 for the "measured" curve. It is illustrative, not a Thermo-Calc or pycalphad result.
 
-## Collision audit (`audit.py`, every 2nd frame, deeper than 1.5 mm)
+## Collision audit (`audit.py`, every 3rd rendered frame, deeper than 1.5 mm)
 
-AUDIT_TABLE
+| Chapter | Length | Frame rate | Frames checked (every 3rd) | Frames in collision |
+|---|---|---|---|---|
+| sop05_c1 | 39.5 s | 30 fps | 395 | 0 |
+| sop05_c2 | 136.5 s | 30 fps | 1365 | 1 |
+| sop05_c3 | 59.5 s | 30 fps | 595 | 0 |
+| sop05_c4 | 90.8 s | 15 fps | 454 | 12 |
+| sop05_c5 | 79.8 s | 30 fps | 798 | 0 |
+| sop05_c6 | 56.0 s | 30 fps | 560 | 0 |
+
+What the rendered frames still contain (found after the 02:15 cut-off for re-renders, so not re-rendered):
+- **c2, 1 frame:** the printed cube fading out while the feedstock bar fades in at the same spot in the vise. It is
+  a deliberate cut, like the sealed and unsealed bag; the pair is now in c2's allow list.
+- **c4, 11 frames (up to 5.5 mm):** the glove's fingers touch the inside of the SPS 4's clear side cover while the
+  tube goes into rack 0.
+- **c4, 1 frame (5.1 mm):** the SPS 4's arm passes its own badge on the beam as it starts to move (a model defect in
+  `models_chem.icp_oes`: the badge sits in the arm's travel).
+- **c5:** after the drop, the tweezers are left in the air near the loading head for the rest of the chapter. The
+  script now lays them on the loading head beside the port (an extra second in that sub-step); the video predates
+  that fix.
+- **c1** was rendered before the shipper moved 120 mm forward (so the vial can be reached), so the box sits further
+  back in c1 than in c2, c3 and c6.
+- c4 was rendered at 15 fps to finish in time; `stage.join` repeats its frames in the 30 fps joined video.
 
 Allowed contacts are listed in each chapter's `audit.Audit(..., allow=...)`. They are:
 - a glove on what it holds or presses: the jar, spatula, boat, cap, vial, nozzle, bag, the sealer's arm, the drill's
