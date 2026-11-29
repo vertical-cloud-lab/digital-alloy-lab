@@ -269,12 +269,12 @@ SAW = (-1000.0, -30.0)
 PLATE_AT = (-640.0, -230.0)
 SIC_AT = (-390.0, -285.0)
 TRAY_AT = (-400.0, -150.0)
-BEAKER_AT = (-200.0, -280.0)
+BEAKER_AT = (-150.0, -280.0)
 BATH = (90.0, -50.0)
 OVEN = (920.0, 10.0)                  # clear of the bath's lid where it is set down (x 290-545)
-DISH_AT = (380.0, -290.0)
+DISH_AT = (380.0, -265.0)
 REF_AT = (-355.0, -195.0)
-BK_SIDE = np.array([0.0, -52.0, 56.0])   # the palm on the 50 mL beaker's side (its frame): outside the glass, high up
+BK_SIDE = np.array([0.0, -52.0, 72.0])   # the palm on the 50 mL beaker's side (its frame): outside the glass
 
 
 @chapter("sop03_c1")
@@ -328,7 +328,8 @@ def c1():
     rng = np.random.default_rng(3)
     for i in range(20):
         a_, r_ = rng.uniform(0, 2 * math.pi), rng.uniform(0, 13)
-        r_ *= 10.0 / 13.0                    # kept near the axis: clear of the fingers round the glass
+        # in the back half (+y), away from the hand on the front of the glass
+        a_, r_ = 0.3 * math.pi + 0.4 * math.pi * (a_ / (2 * math.pi)), 4.0 + 9.0 * (r_ / 13.0)
         nm = f"bc_{i}"
         prop(sc, nm, MD.cube(), T((r_ * math.cos(a_), r_ * math.sin(a_), 1.5 + 5.2 * (i // 9))) @ R((0, 0, 1), rng.uniform(0, 90)),
              parent=bk)
@@ -349,8 +350,8 @@ def c1():
     dc_names = [n for b in dcubes for n in names_of(sc, b)]
     for n in dc_names:
         sc.alpha[n] = 0.0
-    tw = Tool(sc, "tweezers", MD.tweezers(), grip_z=16.0, close=0.5)
-    tw.put((-300.0, -360.0, BH + 1.1), 0.0, 0.0, hand=False)
+    tw = Tool(sc, "tweezers", MD.tweezers(), grip_z=66.0, close=0.4)
+    tw.put((-260.0, -330.0, BH + 1.1), 90.0, 0.0, hand=False)   # pointing away: their grip 140 mm behind the edge
     op = Op(sc, "op", x=150.0, y=-650.0)            # out of the plate's close-ups until it walks over
     tw.op = op
     au = audit_for(sc, allow=[("tc_*", "tray/*"), ("bc_*", "beaker50/*"), ("bc_*", "bc_*"), ("dc_*", "dish/*"),
@@ -369,7 +370,7 @@ def c1():
                               ("op/*glove*", "ultrasonic_bath:water*"), ("precision_saw:wheel*", "strip/*"),
                               ("precision_saw:weight*", "precision_saw:arm*"), ("bc_*", "ultrasonic_bath:water*"),
                               ("op/*glove*", "ultrasonic_bath:basket*"), ("ultrasonic_bath:ripple*", "*"),
-                              ("tweezers/*", "tray/*")])
+                              ("tweezers/*", "tray/*"), ("op/*glove*", "bench/top"), ("op/*glove*", "sic/*")])
 
     # ------------------------------------------------------------------------------------------- the plate
     sc.card(TITLE, ["Samples: cubes cut from the plate, cleaned, dried", "A wrought 6063 reference cube with every batch"],
@@ -419,23 +420,23 @@ def c1():
             cam_to=S.look(tray_w, 330.0, -20.0, 55.0),
             labels=[("A1", wells["A1"], (0.30, 0.78)), ("D5", wells["D5"], (0.72, 0.22))])
     # ------------------------------------------------------------------------------------------- supports off
-    op_w = (-470.0, -610.0)
+    op_w = (-420.0, -640.0)
     sc.step("Cleaning", "Then clean them | supports off, ethanol, dry", 2.5, hold=0.3,
             update=op.walk(op_w[0], op_w[1], 0.0, look=SIC_AT + (BH,)),
             cam_to=S.look((-420.0, -300.0, BH + 200.0), 1500.0, 50.0, 26.0))
     a1w = np.array(wells["A1"])
     sic_c = np.array([SIC_AT[0], SIC_AT[1], BH + 5.4])
     grab = a1w + (0, 0, 2.5)
-    tw_park = (-300.0, -360.0, BH + 1.1)
-    twg = (tool_pose(np.array(tw_park), 0.0, 0.0) @ np.r_[tw.grip_x, 0.0, tw.grip_z, 1.0])[:3]
+    tw_park = (-260.0, -330.0, BH + 1.1)
+    twg = (tool_pose(np.array(tw_park), 90.0, 0.0) @ np.r_[tw.grip_x, 0.0, tw.grip_z, 1.0])[:3]
     sc.step("Cleaning", "Tweezers take cube A1", 1.5, hold=0.0,
-            update=op.reach("r", [op.p.hand_point("r"), twg + (0, -60, 60), twg], lean=12.0, look=tuple(twg), grip=0.5),
+            update=op.reach("r", [op.p.hand_point("r"), twg + (0, -60, 60), twg], lean=18.0, look=tuple(twg), grip=0.4),
             cam_to=S.look((-390.0, -230.0, BH + 20.0), 420.0, 40.0, 34.0))
     sc.step("Cleaning", "Tweezers take cube A1", 3.0, hold=0.2,
             update=S.together(op.reach("r", [op.p.hand_point("r"), (-330, -400, BH + 120)], lean=14.0,
                                        look=tuple(a1w)),
                               tw.path([tw_park, tw_park + np.array([0, 0, 40.0]), grab + (0, 0, 30.0), grab],
-                                      yaw0=0.0, yaw1=60.0, pitch0=0.0, pitch1=35.0)),
+                                      yaw0=90.0, yaw1=60.0, pitch0=0.0, pitch1=35.0)),
             cam_to=S.look((-390.0, -230.0, BH + 20.0), 420.0, 40.0, 34.0))
     tw.carry = a1
     scrub = [sic_c + (0, 0, 2.5) + np.array([8 * math.cos(t), 6 * math.sin(2 * t), 0.0]) for t in
@@ -460,7 +461,7 @@ def c1():
     for n in names_of(sc, a1):
         sc.alpha[n] = 0.0
     tw.carry = None
-    tw.put(tw_park, 0.0, 0.0, hand=False)
+    tw.put(tw_park, 90.0, 0.0, hand=False)
     op.p.set(hands={"r": None})
     bp = MD.bath_points()
     knob = W(bath, bp["lid_knob"])
@@ -489,7 +490,8 @@ def c1():
     grip_b = bkw + BK_SIDE
     sc.step("Cleaning · ultrasonic", "The beaker into the basket | water outside to the ethanol's level", 2.5, hold=0.0,
             update=S.together(op.walk(BEAKER_AT[0] - 110.0, -580.0, 0.0, look=tuple(bkw)),
-                              op.reach("r", [op.p.hand_point("r"), grip_b + (0, -20, 30), grip_b], lean=14.0)))
+                              op.reach("r", [op.p.hand_point("r"), grip_b + (0, -20, 30), grip_b], lean=14.0,
+                                       grip=0.35)))
     side = np.r_[BK_SIDE, 1.0]
     def carry_beaker(poses, walk_to=None, lean=None):
         mv = S.path_mover(sc, bk, poses)
@@ -506,12 +508,12 @@ def c1():
             if lean is not None:
                 op.lean = st["l0"] + (lean - st["l0"]) * u
                 kw["lean"] = op.lean
-            op.p.set(hands={"r": tuple((sc.gmat[bk] @ side)[:3])}, look=tuple(sc.gmat[bk][:3, 3]), grip={"r": 0.6},
+            op.p.set(hands={"r": tuple((sc.gmat[bk] @ side)[:3])}, look=tuple(sc.gmat[bk][:3, 3]), grip={"r": 0.35},
                      **kw)
         return up
     # carried upright on its own path, the hand on its side (held by the hand frame it arrived tilted)
     sc.step("Cleaning · ultrasonic", "The beaker into the basket | water outside to the ethanol's level", 4.0, hold=0.3,
-            update=carry_beaker([T(bkw), T(bkw + (0, 0, 160.0)), T(bas_in + (0, 0, 120.0)), T(bas_in)],
+            update=carry_beaker([T(bkw), T(bkw + (0, 0, 220.0)), T(bas_in + (0, 0, 140.0)), T(bas_in)],
                                 walk_to=(BATH[0] - 70.0, -590.0), lean=22.0),
             cam_to=S.look(tuple(bas_in + (0, 0, 60.0)), 950.0, 55.0, 42.0))
     attach(sc, bk, bath.group("basket"))
@@ -552,7 +554,7 @@ def c1():
             labels=[("57 mm aluminium dish", dish_w, (0.30, 0.30))])
     sc.step("Cleaning · dry", "Cubes tipped into a 57 mm dish | the ethanol poured off", 2.5, hold=0.4,
             update=carry_beaker([tipped, over_dish, T((DISH_AT[0] - 90.0, DISH_AT[1] + 30.0, BH))]))
-    op.p.set(hands={"r": None})
+    op.p.set(hands={"r": None}, palm={"r": None})
     op_pts = MD.oven_points()
     handle = W(oven, op_pts["handle"])
     sc.step("Cleaning · dry", "Memmert UN30 drying oven | 32 L, door hinged on the right", 3.0, hold=0.2,
@@ -589,11 +591,11 @@ def c1():
     # carry the dish to the grid
     grid_w = np.array(W(oven, op_pts["grid"]))
     op.p.set(hands={"r": None})
-    dish_off = np.array([-34.0, -26.0, 40.0])                # the palm at the rim's front-left (the dish's frame)
+    dish_off = np.array([-34.0, -26.0, 72.0])                # the palm at the rim's front-left (the dish's frame)
     dish_grip = np.array([DISH_AT[0], DISH_AT[1], BH]) + dish_off
     sc.step("Cleaning · dry", "The dish onto the grid", 2.5, hold=0.0,
             update=S.together(op.walk(DISH_AT[0] - 60.0, -620.0, 0.0, look=dish_w),
-                              op.reach("r", [op.p.hand_point("r"), dish_grip + (0, 0, 40), dish_grip], lean=18.0,
+                              op.reach("r", [op.p.hand_point("r"), dish_grip + (0, 0, 40), dish_grip], lean=12.0,
                                        grip=0.3)),
             cam_to=S.look((OVEN[0] - 150.0, -170.0, BH + 260.0), 1800.0, -10.0, 45.0))
     op.p.hold("r", "dish")
@@ -601,7 +603,8 @@ def c1():
     dst = grid_w + (0, -60.0, 0.0) + dish_off                 # the dish's underside on the grid's top
     sc.step("Cleaning · dry", "The dish onto the grid", 4.0, hold=0.2,
             update=S.together(S.staged((0.25, 1.0, op.walk(OVEN[0] - 320.0, -640.0, 0.0, look=tuple(grid_w)))),
-                              op.reach("r", [h0, h0 + (0, 0, 150.0), dst + (0, -120, 30.0), dst], lean=20.0)))
+                              op.reach("r", [h0, h0 + (0, 0, 150.0), dst + (0, -200, 40.0), dst + (0, -120, 30.0), dst],
+                                       lean=20.0)))
     op.p.let_go("r", parent=oven.group("grid"))
     sc.step("Cleaning · dry", "Door shut; 60 C for 30 min", 3.0, hold=0.2,
             update=S.together(op.reach("r", [op.p.hand_point("r"), dst + (0, -200, 20), edge_at()], lean=4.0,
@@ -635,12 +638,13 @@ def c1():
 BAL = (0.0, -30.0)
 WATER_BTL = (-430.0, -250.0)
 DROPPER = (-340.0, -300.0)
-THERMO = (-300.0, -160.0)
+THERMO = (-300.0, -230.0)              # forward, within the operator's reach (at -160 the hand fell 6-10 cm short)
 DRY_DISH = (-250.0, -250.0)
 BRUSH_AT = (230.0, -300.0)
 PYC = (560.0, 40.0)
 OP_BAL = (-320.0, -590.0)
 HD_BAL = -15.0                       # the operator turned towards the balance: the reaches to its doors clear its frame
+HD_TOP = -20.0                       # and for the top door (probed clean)
 DOOR_OPEN = 0.5                      # the left door half open (75 mm): room for the tweezers and the brush, and the
                                      # door's front edge stays within the operator's reach
 
@@ -719,7 +723,7 @@ def close_side_door(bal, op):
 def top_grip(bal):
     p = MD.XPR
     g = MD._xpr(p)
-    return np.array(W(bal, (0.0, g["yf"] + 20.0, p["Hcap"] + 14.0), "top_door"))     # palm down on the grip
+    return np.array(W(bal, (0.0, g["yf"] + 20.0, p["Hcap"] + 20.0), "top_door"))     # palm down on the grip
 
 
 def follow(op, fn):
@@ -765,7 +769,8 @@ def c2():
     import pyvista as pv
     sc = S.SOPScene("sop03_c2", TITLE)
     bal, pyc, tw, br, op, cubes = balance_station(sc, water=False)
-    au = audit_for(sc, allow=balance_allow())
+    # + fingertips on the bench top as the hand picks the dropper bottle and the thermometer off it
+    au = audit_for(sc, allow=balance_allow() + [("op/*glove*", "bench/top")])
     p, g = MD.XPR, MD._xpr(MD.XPR)
     sc.card("Archimedes (ASTM B962-type)", ["The balance and its density kit, the water, its temperature, the tare"],
             seconds=3.0, label="Archimedes")
@@ -802,10 +807,10 @@ def c2():
     d0 = sc.gmat["dropper"].copy()
     d_over = T(btl + (0.0, 0.0, 150.0)) @ R((0, 1, 0), 180.0) @ T((0.0, 0.0, -88.0))
     d_mid = T(drp + (0.0, 0.0, 120.0))
-    dgrip = (0.0, -20.0, 55.0)
+    dgrip = (0.0, -20.0, 80.0)
     dg_w = (d0 @ np.r_[dgrip, 1.0])[:3]
     sc.step("Archimedes · water", "Distilled water | one drop of wetting agent per 250 mL", 1.5, hold=0.0,
-            update=op.reach("r", [op.p.hand_point("r"), dg_w + (0, -40, 50), dg_w], lean=10.0, look=tuple(dg_w)))
+            update=op.reach("r", [op.p.hand_point("r"), dg_w + (0, -40, 50), dg_w], lean=4.0, look=tuple(dg_w)))
     sc.step("Archimedes · water", "Distilled water | one drop of wetting agent per 250 mL", 3.5, hold=0.0,
             update=S.together(fade(sc, names_cap, 1.0, 0.0),
                               carry(sc, op, "dropper", [d0, d_mid, d_over], dgrip, look=tuple(btl + (0, 0, 120)))))
@@ -822,11 +827,11 @@ def c2():
             update=carry(sc, op, "dropper", [d_over, d_mid, d0], dgrip))
     # temperature: the digital thermometer's probe in the water, 0.1 C
     th0 = sc.gmat["thermo_dig"].copy()
-    tgrip = (-35.0, 0.0, 40.0)                          # the palm over the thermometer's body (22 mm: the glove hit the bench)
+    tgrip = (-35.0, 0.0, 80.0)                          # the palm over the thermometer, its fingertips on it (lower, they went into the bench)
     tg_w = (th0 @ np.r_[tgrip, 1.0])[:3]
     hp = op.p.hand_point("r")
     sc.step("Archimedes · temperature", "Its temperature, to 0.1 C | a digital probe in the water", 1.5, hold=0.0,
-            update=op.reach("r", [hp, hp + (0, -30, 60), tg_w + (0, -20, 50), tg_w], lean=10.0, look=tuple(tg_w)))
+            update=op.reach("r", [hp, hp + (0, -30, 60), tg_w + (0, -20, 50), tg_w], lean=6.0, look=tuple(tg_w)))
     probe_in = btl + (0.0, 0.0, 95.0)
     th_in = T(probe_in) @ R((0, 1, 0), 90.0) @ T((-110.0, 0.0, -8.0))
     th_up = th0.copy()
@@ -841,9 +846,10 @@ def c2():
     # fill the beaker through the open top door
     tg = top_grip(bal)
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 3.0,
-            hold=0.0, update=S.together(op.walk(-300.0, -600.0, HD_BAL, look=tuple(tg)),
+            hold=0.0, update=S.together(op.walk(-300.0, -600.0, HD_TOP, look=tuple(tg)),
                                         op.reach("r", [op.p.hand_point("r"), op.p.hand_point("r") + (0, -120, 120),
-                                                       tg + (0, -140, 90), tg], lean=4.0, palm="down")),
+                                                       tg + (0, -140, 90), tg + (0, 10, 60), tg], lean=4.0,
+                                                 palm="down")),
             cam_to=S.look(tuple(np.array(kit_c) + (0, 0, 120.0)), 1000.0, 45.0, 34.0))
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 2.0,
             hold=0.0, update=S.together(bal.move({"top_door": (0.0, 1.0)}), follow(op, lambda u: top_grip(bal))))
@@ -856,7 +862,7 @@ def c2():
     bg_w = (b0 @ np.r_[bgrip, 1.0])[:3]
     hp = op.p.hand_point("r")
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 2.0,
-            hold=0.0, update=S.together(lambda u: op.p.st["palm"].update(r=None),
+            hold=0.0, update=S.together(lambda u: op.p.st["palm"].update(r="down" if u < 0.35 else None),
                                         op.reach("r", [hp, hp + (0, -200, 70), bg_w + (0, -60, 80), bg_w], lean=8.0,
                                                  look=tuple(bg_w))))
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 3.5,
@@ -887,7 +893,8 @@ def c2():
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 2.5,
             hold=0.2, update=S.together(op.reach("r", [op.p.hand_point("r"), op.p.hand_point("r") + (0, -60, 150),
                                                        np.array(W(bal, (-60.0, g["yf"] - 140.0, p["Hcap"] + 90.0))),
-                                                       top_grip(bal) + (0, 0, 20), top_grip(bal)],
+                                                       top_grip(bal) + (0, -40, 60), top_grip(bal) + (0, 0, 20),
+                                                       top_grip(bal)],
                                                  lean=4.0, palm="down")))
     sc.step("Archimedes · water", "Fill the beaker through the top door | >= 1 cm of water over the sample", 2.0,
             hold=0.2, update=S.together(bal.move({"top_door": (1.0, 0.0)}), follow(op, lambda u: top_grip(bal))))
@@ -898,7 +905,7 @@ def c2():
     hp = op.p.hand_point("r")
     sc.step("Archimedes · bubbles", "Air bubbles on the basket | the left door open", 3.0, hold=0.2,
             update=S.together(op.walk(OP_BAL[0], OP_BAL[1], HD_BAL),
-                              op.reach("r", [hp, hp + (0, -140, 10),
+                              op.reach("r", [hp, hp + (0, -40, 60), hp + (0, -180, 60),
                                              np.array(W(bal, (-p["W_all"] / 2 - 80.0, g["yf"] - 130.0, p["base_h"] + 100.0))),
                                              gl + (-30, -50, 0), gl], lean=6.0)),
             cam_to=S.look(W(bal, (-40.0, g["py"] - 30.0, 120.0)), 900.0, 50.0, 28.0))
@@ -927,8 +934,9 @@ def c2():
             update=close_side_door(bal, op))
     term = bp_world(bal, "terminal")
     sc.step("Archimedes · tare", "Door shut; tare with the basket in the water | reads 0.00000 g", 3.5, hold=1.5,
-            update=S.together(op.reach("r", [op.p.hand_point("r"), op.p.hand_point("r") + (-60, -150, 40),
-                                             term + (0, -30, 40), term + (0, 0, 10)], lean=4.0,
+            update=S.together(op.reach("r", [door_grip(bal), door_grip(bal) + (-70, -60, 30),
+                                             door_grip(bal) + (-60, -150, 40),
+                                             term + (0, -30, 40), term + (0, 0, 22)], lean=6.0,
                                        look=tuple(term)),
                               gauge(sc, [("balance", lambda u: "0.00000 g" if u > 0.75 else "0.81642 g")])),
             cam_to=S.look(tuple(term + (0, 80, 60)), 800.0, 45.0, 38.0))

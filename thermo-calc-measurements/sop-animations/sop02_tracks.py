@@ -1796,7 +1796,7 @@ SOP_MAP = [
      ["SOP 02 · Single tracks and the heat-source fit"]),
     ("Plate layout, cutting and mounting follow the M2 plan of PR #243", ["SOP 02 · Single tracks and the heat-source fit",
                                                                          "A 10 mm strip"]),
-    ("Samples: which machine (desktop #260, Utah MIDI P1, BYU M2 #243)", ["Utah's Aconity MIDI"]),
+    ("Samples: which machine (desktop #260, Utah MIDI P1, BYU M2 #243)", ["First Al tracks: Utah's Aconity MIDI"]),
     ("Samples: tracks 12 mm long at 2 mm spacing", ["18 tracks, 12 mm long"]),
     ("Samples: all scanned in one direction across or into the gas flow", ["Each track scanned across the gas flow",
                                                                            "18 tracks, 12 mm long"]),

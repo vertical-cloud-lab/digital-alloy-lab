@@ -666,7 +666,7 @@ def c1():
             "ICP-OES and O/N/H of every powder, plus one print per alloy", 4.0, None, hold=1.5,
             cam_to=overview_cam(-300, dist=3200, az=-10, el=22))
     sc.save()
-    save_audit(au)
+    au.save()
 
 
 # ============================================================================================ c2: what to send
@@ -700,7 +700,8 @@ def c2():
                                 ("riffle_splitter:stream*", "*"), ("vialfill/*", "vial/*"), ("bag_sealed/*", "bag/*"),
                                 ("hose/*", "*"), ("op/glove*", "vial*"), ("op/glove*", "jarcap/*"),
                                 ("jarcap/*", "jar/*"), ("riffle_splitter:split*", "riffle_splitter:body*"),
-                                ("spatula/*", "toolcup/*"), ("op/glove*", "boatpowder/*")])
+                                ("spatula/*", "toolcup/*"), ("op/glove*", "boatpowder/*"),
+                                ("feedstock_v/*", "bench_drill:*"), ("feedstock_v/*", "cube/*")])
     TAB = (0.665, 0.085, 0.32)
     sc.cam = overview_cam(-300, dist=3600, az=-8, el=24)
     sc.cam = overview_cam(-300, dist=3600, az=20, el=28)
@@ -745,7 +746,8 @@ def c2():
     spat = put(sc, "spatula", MC.prop_spatula(), Tz(XB - 170, -290, BH + 76) @ R((1, 0, 0), -6) @ R((0, 1, 0), 90))
     cam_b = S.look((XB - 130, -170, BH + 80), dist=900, az=110, el=45)
     sc.step("Send 1", "Weigh 2-5 g on the balance | a stainless spatula into a weigh boat", 3.5,
-            S.together(op.reach("r", None), op.walk(XB - 230, YOP), rf.move({"pan_r": (0, 1)})), hold=0.3,
+            S.together(S.staged((0.0, 0.35, op.reach("r", None)), (0.35, 1.0, op.walk(XB - 230, YOP))),
+                       rf.move({"pan_r": (0, 1)})), hold=0.3,
             cam_to=cam_b)
     pan_r = rf.world(MCRF["pan_r_floor"], "pan_r")
     boat_c = wpt(sc, "boat", (0, 0, 0))
@@ -795,7 +797,8 @@ def c2():
     bag_c = wpt(sc, "bag", (0, 0, 0))
     cam_s = S.look((XS - 20, -150, BH + 70), dist=950, az=-70, el=45)
     sc.step("Send 2", "Powder for O/N/H: 1-2 g of the same split | sealed under Ar within 48 h of atomizing", 4.0,
-            S.together(op.walk(XS - 40, YOP), op.reach("r", None), gauge(sc, [("balance", "1.512 g")])), hold=1.5,
+            S.together(S.staged((0.0, 0.35, op.reach("r", None)), (0.35, 1.0, op.walk(XS - 40, YOP))),
+                       gauge(sc, [("balance", "1.512 g")])), hold=1.5,
             cam_to=cam_s, labels=[("4-mil poly bag, 1.5 g of powder", (bag_c[0], bag_c[1] - 30, BH + 4), (0.12, 0.72))])
     noz0 = np.array(sc.gmat["nozzle"])
     noz_up = T((0, 0, 90)) @ noz0
@@ -850,9 +853,12 @@ def c2():
     # ---- row 4: feedstock ------------------------------------------------------------------------------------
     sc.panel("tab", panel_table(3), rect=TAB, alpha=1.0)
     fz = Tz(XD, YDR + dg["vise_y"], BH + dg["vise_top"])
+    put(sc, "feedstock_v", MC.prop_feedstock(), fz)        # the same bar, set in the vise (shown as a cut)
+    show(sc, "feedstock_v", 0.0)
     sc.step("Send 4", "Feedstock: the bar and the master alloys, 2 g | ICP-OES: mass balance through the atomizer", 4.0,
-            S.together(S.staged((0.0, 0.35, fade(sc, "cube", 1, 0)), (0.0, 0.35, dr.move({"chips": (1, 0)})),
-                                (0.4, 1.0, path(sc, "feedstock", [T((0, 0, 120)) @ fz, fz])))), hold=1.0,
+            S.together(S.staged((0.0, 0.5, fade(sc, "cube", 1, 0)), (0.0, 0.5, dr.move({"chips": (1, 0)})),
+                                (0.0, 0.5, fade(sc, "feedstock", 1, 0)), (0.3, 0.8, fade(sc, "feedstock_v", 0, 1)))),
+            hold=1.0,
             labels=[("bar (the cups' and plugs' stock)", (XD, YDR - 40, BH + 245), (0.16, 0.40)),
                     ("master alloy pieces", (XF + 60, -150, BH + 9), (0.75, 0.70))])
     sc.step("Send 4", "The same: chips cut dry, into a new vial", 3.5,
@@ -875,7 +881,7 @@ def c2():
             S.together(op.reach("r", None), panel_off(sc, "tab")), hold=2.0,
             cam_to=overview_cam(-300, dist=3400, az=-30, el=30))
     sc.save()
-    save_audit(au)
+    au.save()
 
 
 def _cup_model():
@@ -1052,7 +1058,7 @@ def c3():
     sc.step("Pack", "Close the shipper | it leaves with the form; the run record logs it", 3.5,
             S.together(op.reach("r", None, lift=170), bx.move({"lid": (1, 0)})), hold=2.0)
     sc.save()
-    save_audit(au)
+    au.save()
 
 
 def _pen_model():
@@ -1129,7 +1135,7 @@ def c4():
     # the ICP-OES: the tube into the SPS 4 rack, then the probe takes it up
     tgt = g["tgt"]
     tube_pos = Tz(780 + tgt[0], tgt[1], BH + 66.0)
-    tg = (0.0, -15.0, 85.0)
+    tg = (0.0, -15.0, 100.0)
     t0 = wpt(sc, "tube50", (0, 0, 0))
     sc.step("ICP-OES", "The tubes go in the autosampler's racks | blank, standards, samples, the CRM, duplicates", 2.5,
             S.together(op.walk(t0[0] - 130, -700), op.reach("r", None)), hold=0.1,
@@ -1149,7 +1155,8 @@ def c4():
     k_y = yseg / (yseg + abs(pr_path[2][2]))
     cam_icp = S.look((780 + 250, -150, BH + 300), dist=1900, az=28, el=20)
     sc.step("ICP-OES", "The probe takes up the sample | a peristaltic pump feeds the nebulizer", 4.5,
-            S.together(op.reach("r", None), op.walk(-60, -950), icp.move({"sps_lid": (1, 0)}),
+            S.together(S.staged((0.0, 0.35, op.reach("r", None, lift=120)), (0.35, 1.0, op.walk(-60, -950)),
+                                (0.4, 1.0, icp.move({"sps_lid": (1, 0)}))),
                        S.staged((0.0, 0.5, icp.move({"sps_arm": (0, 1), "sps_probe": (0, k_y)})),
                                 (0.5, 1.0, icp.move({"sps_probe": (k_y, 1.0)}))),
                        icp.move({"pump_rotor": (0, 1)})), hold=0.5, cam_to=cam_icp,
@@ -1184,7 +1191,7 @@ def c4():
                        ), hold=2.5,
             cam_to=S.look((780 + 200, -100, BH + 300), dist=2600, az=30, el=18))
     sc.save()
-    save_audit(au)
+    au.save()
 
 
 # ============================================================================================ c5: O/N/H
@@ -1297,9 +1304,10 @@ def c5():
     sc.gmat["capsule"] = W
     sc.step("Drop", "The capsule goes in the loading head | sealed against air before it drops", 1.5,
             S.together(path(sc, "capsule", [Tz(XO + port[0], port[1], BH + g["smp_z0"])])), hold=0.3)
-    sc.step("Drop", "The capsule goes in the loading head | sealed against air before it drops", 2.0,
-            S.together(path(sc, "tweezers", [tw_for((over[0] - 100, over[1] - 200, over[2] + 20), 90)]),
-                       S.staged((0.0, 0.7, op.follow("r", "tweezers", twg)), (0.7, 1.0, op.reach("r", None)))), hold=0.1)
+    tw_rest = T((fx - 80, fy + 13, BH + g["hz1"] + 0.2)) @ R((0, 0, 1), 90)   # laid on the loading head, by the port
+    sc.step("Drop", "The capsule goes in the loading head | sealed against air before it drops", 3.0,
+            S.together(path(sc, "tweezers", [tw_for((over[0] - 100, over[1] - 200, over[2] + 20), 90), tw_rest]),
+                       S.staged((0.0, 0.8, op.follow("r", "tweezers", twg)), (0.8, 1.0, op.reach("r", None)))), hold=0.1)
     show(sc, "capsule", 0.0)
     onh.set(**{"~housing": 0.0})
     sc.step("Drop", "Dropped into the outgassed crucible | through the upper electrode", 3.5,
@@ -1328,14 +1336,7 @@ def c5():
                        onh.move({"glow": (1, 0), "gas": (1, 0), "~shell": (1, 0), "lower_electrode": (0, 1)})),
             hold=2.5, cam_to=S.look((-100, 0, BH + 350), dist=2800, az=-35, el=20))
     sc.save()
-    save_audit(au)
-
-
-def save_audit(au):
     au.save()
-    import json as _json
-    Path(f"/tmp/w5/hits_{au.sc.name}.json").write_text(_json.dumps(
-        [dict(f=f, label=l, a=a, b=b, d=d) for f, l, a, b, d in au.hits], indent=0))
 
 
 def fade_sample(sc, rig):
@@ -1397,7 +1398,7 @@ def c6():
     sc.step("Open", "Faster routine checks: spark-OES or XRF | validated against ICP-OES on 3-4 alloys first", 4.5,
             None, hold=2.5)
     sc.save()
-    save_audit(au)
+    au.save()
 
 
 CHAPTERS = {"sop05_c1": c1, "sop05_c2": c2, "sop05_c3": c3, "sop05_c4": c4, "sop05_c5": c5, "sop05_c6": c6}

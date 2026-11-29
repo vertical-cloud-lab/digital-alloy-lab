@@ -15,7 +15,7 @@
   "sop": "sop02",
   "at": "Then one powder layer, 30-50 um",
   "dt": 0.4,
-  "text": "With powder on the plate, the laser couples in more energy, as in real printing."
+  "text": "With powder on the plate, the laser couples in more energy, as in printing."
  },
  {
   "sop": "sop02",
@@ -69,7 +69,7 @@
   "sop": "sop02",
   "at": "Ram down; conductive (carbon-filled) phenolic in",
   "dt": 0.4,
-  "text": "Conductive compound keeps the mount usable in the SEM."
+  "text": "Conductive compound suits the SEM as well."
  },
  {
   "sop": "sop02",
@@ -87,7 +87,13 @@
   "sop": "sop02",
   "at": "SiC 320, water",
   "dt": 0.4,
-  "text": "The coarse paper reaches the plane."
+  "text": "Coarse paper reaches the plane."
+ },
+ {
+  "sop": "sop02",
+  "at": "Head up; rinse the mounts and holder",
+  "dt": 0.4,
+  "text": "Rinsing stops grit carry-over."
  },
  {
   "sop": "sop02",
@@ -99,7 +105,7 @@
   "sop": "sop02",
   "at": "Mirror finish; etch straight away",
   "dt": 0.4,
-  "text": "Scratches left now would show in the etch."
+  "text": "Scratches left now would show after etching."
  },
  {
   "sop": "sop02",
@@ -111,13 +117,13 @@
   "sop": "sop02",
   "at": "Keller's reagent contains HF",
   "dt": 0.4,
-  "text": "Hydrofluoric acid burns go deep and can be delayed."
+  "text": "Hydrofluoric acid burns can be deep and delayed."
  },
  {
   "sop": "sop02",
   "at": "Calcium gluconate gel at hand",
   "dt": 0.4,
-  "text": "The gel binds fluoride if HF reaches skin."
+  "text": "The gel binds fluoride that reaches skin."
  },
  {
   "sop": "sop02",

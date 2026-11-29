@@ -329,6 +329,9 @@ class Tongs:
                 st["turn"] = self.lowered
                 self.lowered = False
                 st["path"] = [self.tip()] + [np.asarray(p, float) for p in path]
+                if st["turn"]:                    # up in front of the right side first, not across the coat
+                    F = op.body_frame()
+                    st["path"].insert(1, st["path"][0] + F[:3, :3] @ np.array([-60.0, 330.0, 420.0]))
                 if follow is not None:
                     hd, dist, lean = follow
                     h0 = self.hand_for(st["path"][0], yaw)
@@ -372,8 +375,8 @@ class Tongs:
         """Hanging at the right side, jaws down and a little forward, the hand out from the hip: clear of the sleeve
         (round 1 held them upright along the forearm, through the coat) and of the coat's skirt."""
         F = self.op.body_frame()
-        d = F[:3, :3] @ unit(np.array([0.40, 0.15, -0.90]))
-        hand = (F @ np.array([360.0, 100.0, 990.0, 1.0]))[:3]
+        d = F[:3, :3] @ unit(np.array([0.32, -0.22, -0.92]))
+        hand = (F @ np.array([360.0, 90.0, 990.0, 1.0]))[:3]
         M = frame_along(np.zeros(3), d, up=F[:3, :3] @ np.array([1.0, 0.0, 0.0]))
         M[:3, 3] = hand - M[:3, :3] @ np.array([self.GRIP_LOW, 0.0, 0.0])
         return M
@@ -391,13 +394,13 @@ class Tongs:
                     op.p.let_go("r")
                 st["a"] = self.sc.world(self.group).copy()
                 st["low"] = self.lowered
-                if not self.lowered:              # up off the bath or the mouth, back a little and to the left (away
-                    hd = math.radians(op.s["hd"])  # from the door's free edge), not into the chest
+                if not self.lowered:              # up off the bath or the mouth, back a little (not into the chest)
+                    hd = math.radians(op.s["hd"])
                     back = st["a"].copy()
-                    back[:3, 3] += np.array([math.sin(hd) * 80.0 - 120.0, -math.cos(hd) * 80.0 - 40.0, 100.0])
+                    back[:3, 3] += np.array([math.sin(hd) * 40.0, -math.cos(hd) * 40.0, 100.0])
                     st["b"] = back
-            if st["low"]:
-                M, g = S.blend(st["a"], self.low_pose(), u), self.GRIP_LOW
+            if st["low"]:                         # already hanging: ride the body exactly (round 2 dragged them)
+                M, g = self.low_pose(), self.GRIP_LOW
             elif u < 0.4:
                 w = u / 0.4
                 M, g = S.blend(st["a"], st["b"], w * w * (3 - 2 * w)), self.GRIP
@@ -579,7 +582,11 @@ def c2():
                                 ("rack:boat*", "rack:boat*"), ("bath:basket*", "bath:body/p4_water*"),
                                 ("op/glove", "bath:basket*"), ("tongs:body/p4_steel_dk*", "tongs:arm_a*"),
                                 ("tongs:*", "bath:body/p4_water*"), ("tc/*", "furnace:*"),
-                                ("furnace:fan*", "furnace:body*"), ("tc/*", "tcr*")])
+                                ("furnace:fan*", "furnace:body*"), ("tc/*", "tcr*"),
+                                ("tc/wire*", "bench/top*"),                # the wire lies on the bench
+                                # byu-vcl's door plug sweeps the mouth's hinge-side jamb in the first degrees of opening,
+                                # inside the mouth, behind the door (the model's own fit; flagged once in the c2 render)
+                                ("furnace:door/refractory*", "furnace:body*")])
 
     # ---------------------------------------------------------------- views
     V_ALL = S.look((-430, -250, BENCH_H + 250), 3750, az=-10, el=16)
@@ -746,9 +753,10 @@ def c2():
     def close_door():
         hd_open = -45.0
         pd = Op.place_for(handle_w(), "l", hd_open, 430)
-        a = sc.step("Batch 1", "Close the door; start the timer", 1.6,
-                    S.together(op.go(x=pd[0], y=min(pd[1], -760.0), hd=hd_open, l=handle_w(), grip_l=0.8,
-                                     look=handle_w(), via_l=[handle_out()]), tongs.lower()), hold=0.0, cam_to=V_DOOR)
+        a = sc.step("Batch 1", "Close the door; start the timer", 1.1, tongs.lower(), hold=0.0)
+        sc.step("Batch 1", "Close the door; start the timer", 1.6,
+                op.go(x=pd[0], y=min(pd[1], -760.0), hd=hd_open, l=handle_w(), grip_l=0.8, look=handle_w(),
+                      via_l=[handle_out()]), hold=0.0, cam_to=V_DOOR)
         sc.step("Batch 1", "Close the door; start the timer", 2.2, door_swing(DOOR_OPEN, 0.0, hd_open, -30.0),
                 hold=0.0)
         sc.step("Batch 1", "Close the door; start the timer", 0.8, op.go(l=None, grip_l=0.3), hold=0.0)
@@ -829,10 +837,10 @@ def c2():
                 S.together(tongs.jaws(1.0, 0.0), call_at(0.5, mark((300, t_h))), show_m), hold=0.8)
         hd_open = -45.0
         pd = Op.place_for(handle_w(), "l", hd_open, 430)
+        sc.step("300 °C", f"{tag}: close the door", 1.1, S.together(tongs.lower(), hide_m), hold=0.0)
         sc.step("300 °C", f"{tag}: close the door", 2.0 * k,
-                S.together(op.go(x=pd[0], y=min(pd[1], -760.0), hd=hd_open, l=handle_w(), grip_l=0.8,
-                                 look=handle_w(), via_l=[handle_out()]), tongs.lower(), hide_m), hold=0.0,
-                cam_to=V_DOOR)
+                op.go(x=pd[0], y=min(pd[1], -760.0), hd=hd_open, l=handle_w(), grip_l=0.8, look=handle_w(),
+                      via_l=[handle_out()]), hold=0.0, cam_to=V_DOOR)
         sc.step("300 °C", f"{tag}: close the door", 2.0 * k, door_swing(DOOR_OPEN, 0.0, hd_open, -30.0), hold=0.0)
         sc.step("300 °C", f"{tag}: close the door", 0.7 * k, op.go(l=None, grip_l=0.3), hold=0.2)
 
@@ -1427,16 +1435,16 @@ def c4():
         return up
     # pick it up
     pr0 = (P_REST @ np.array([0, 0, 0, 1]))[:3]
-    grip0 = (P_REST @ np.array([0, 0, 55, 1]))[:3] + np.array([0, -14, 46])
+    grip0 = (P_REST @ np.array([0, 0, 55, 1]))[:3] + np.array([0, -14, 54])
     pp = Op.place_for(grip0, "r", 0.0, 230)
     sc.step("Calibration", "Probe in hand, held square to the surface", 2.6,
-            op.go(x=pp[0], y=min(pp[1], -730.0), lean=18, r=grip0, look=grip0, grip_r=0.5), hold=0.0,
+            op.go(x=pp[0], y=min(pp[1], -700.0), lean=24, r=grip0, look=grip0, grip_r=0.5), hold=0.0,
             cam_to=V_SIDE)
     std_lo = (STD @ np.array([-23.0, 0, 10.0, 1]))[:3]
     std_hi = (STD @ np.array([23.0, 0, 10.0, 1]))[:3]
     ps = Op.place_for(hand_for_probe(T(std_lo)), "r", 0.0, 230)
     sc.step("Calibration", "Probe in hand, held square to the surface", 2.6,
-            S.together(op.go(x=ps[0], y=min(ps[1], -730.0), lean=20),
+            S.together(op.go(x=ps[0], y=min(ps[1], -760.0), lean=20),
                        probe_to([pr0 + np.array([0, 0, 60]), std_lo + np.array([0, 0, 40])])), hold=0.0,
             cam_to=V_STD)
     sc.panel("screen", lambda u: meter_screen_image(25.9 if u < 0.5 else 58.6), rect=(0.74, 0.09, 0.22), alpha=0.0)
@@ -1454,7 +1462,7 @@ def c4():
     sc.panel("reads", readings_image, rect=(0.70, 0.09, 0.28), alpha=0.0)
     pc = Op.place_for(hand_for_probe(T(cpos)), "r", 0.0, 230)
     sc.step("Measure", "Three readings on each face", 2.4,
-            S.together(sc.fade_panel("depth", 1, 0), op.go(x=pc[0], y=min(pc[1], -730.0)),
+            S.together(sc.fade_panel("depth", 1, 0), op.go(x=pc[0], y=min(pc[1], -760.0)),
                        probe_to([cpos + np.array([0, 0, 40])])), hold=0.0, cam_to=V_CLOSE)
     body = [n for n in op.p.names() if not n.endswith("/glove")]
 
@@ -1477,7 +1485,7 @@ def c4():
     cp = "cp1"
     grabp = cpos + np.array([-14, -6, 50])          # the palm this high puts the fingertips at the coupon
     pl = Op.place_for(grabp, "l", 0.0, 220)
-    sc.step("Measure", "Turn the coupon over", 1.6, op.go(x=-120.0, y=-730.0, lean=26, l=grabp, grip_l=0.8),
+    sc.step("Measure", "Turn the coupon over", 1.6, op.go(x=-120.0, y=-760.0, lean=27, l=grabp, grip_l=0.8),
             hold=0.0)
     C0 = sc.world(cp).copy()
     C1 = T(C0[:3, 3] + np.array([0, 0, MP.COUPON[2]])) @ R((1, 0, 0), 180)
@@ -1490,8 +1498,10 @@ def c4():
         op.hand["l"] = grabp + up_
         op.apply()
     sc.step("Measure", "Turn the coupon over", 1.6, flip, hold=0.0)
-    sc.step("Measure", "Three readings on each face | face B", 1.0,
-            op.go(x=pc[0], y=min(pc[1], -730.0), lean=20, l=None, grip_l=0.3), hold=0.0)
+    sc.step("Measure", "Three readings on each face | face B", 0.6,
+            op.go(l=grabp + np.array([-40, -240, 160]), grip_l=0.3), hold=0.0)
+    sc.step("Measure", "Three readings on each face | face B", 0.8,
+            op.go(x=pc[0], y=min(pc[1], -760.0), lean=22, l=None), hold=0.0)
     for k in range(3):
         sc.step("Measure", "Three readings on each face | face B", 0.6,
                 probe_to([cpos + np.array([0, 0, 25])]) if k else probe_to([cpos + np.array([0, 0, 25])]), hold=0.0)
@@ -2072,7 +2082,27 @@ CHAPTERS = {"sop04_c1": c1, "sop04_c2": c2, "sop04_c3": c3, "sop04_c4": c4, "sop
             "sop04_c6": c6}
 
 
+# Chapters whose see-through parts never stack more than two deep (the bath's water, the contact shadows, the probe's
+# footprint rings) render with one depth-peeling pass (two layers) instead of byu-vcl's default three: about a third
+# of a second less per 1080p frame. c5's cutaway (a see-through analyser over its internals) keeps the default.
+PEELS = {"sop04_c2": "1", "sop04_c4": "1"}
+
+
+# Chapters rendered without their own GIF (out/<chapter>.gif): its five gifsicle passes took about 7 minutes on c2,
+# time the shared render slots didn't have on 2026-11-29. The joined SOP's preview GIF is made from the MP4 anyway.
+NO_GIF = {"sop04_c4", "sop04_c5"}
+
+
 def run(name):
+    if name in PEELS:
+        os.environ.setdefault("VIZ3D_PEELS", PEELS[name])
+    if name in NO_GIF:
+        init0 = S.SOPScene.__init__
+
+        def init(self, *a, **k):
+            init0(self, *a, **k)
+            self.gif = False
+        S.SOPScene.__init__ = init
     tot = [0.0]
     orig_step, orig_card = S.SOPScene.step, S.SOPScene.card
 

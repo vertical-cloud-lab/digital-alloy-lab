@@ -81,3 +81,32 @@ Simplified:
 - **Four-point probe.** Mentioned, not drawn.
 - **Later batches.** The 4, 16 and 64 h quenches and the 350, 400 and 250 °C batches are shown as cuts (the
   matrix fills). Only 0.25 h and 1 h are animated in full.
+
+## Round 2 (review before the final renders)
+
+What the per-frame audit and the contact sheets showed, and what changed:
+
+- **c2, the tongs.** Between picks they were held upright along the forearm, through the coat's sleeve (350 of 1550
+  checked frames). Now they hang at the right side, jaws down and out from the hip, the hand at the handles' ends.
+  They are lowered with the operator standing still (up off the bath or out of the mouth first), they ride the body
+  exactly while the operator walks, and they turn back up in front of the right side before going to the mouth.
+- **c2, the boat to the bath.** It went straight from the mouth to the bath, through the furnace's front corner. It
+  now comes straight out, left in front of the furnace, then back over the water.
+- **c2, the hands.** The left hand comes round the open door's free edge to its handle, and over the bench's edge to
+  the timer, not through them. The right hand picks the tongs up from above their handles.
+- **c2, the end.** The camera no longer sits behind the operator's head. The basket is lifted clear of the rim, set
+  on the tile to drain, and the operator steps aside for the batch summaries. The check thermocouple's gauge follows
+  each batch's temperature. The overview starts with the operator at the bench's end, so the timer and tongs labels
+  point at things you can see.
+- **c3.** The left hand holds the handwheel's crank knob palm to the wheel (round 1's fingers went into the bench).
+  The mount is carried low over the table, from in front, under the 50x objective. The hand lets go back and up,
+  clear before the stage rises.
+- **c4.** The close views come from behind the bench, so the operator faces the camera and no see-through body
+  stands between it and the hands. The hand holds the probe's top, its fingers round the grip, checked in stills.
+  Before, it was open beside the probe. The probe lies beside the mat, not on its edge. The left hand turns the
+  coupon with its fingertips at the coupon, and the probe is lifted aside meanwhile. The operator stands back from
+  the bench's kick plate.
+- **c5.** The technician's right hand holds the tweezers while the discs go in. Before, they moved by themselves.
+  The disc view is wider, so the spray can isn't cut off.
+- **Narration.** `narration/sop04.json`. A few holds were lengthened at natural pauses in c2 and c4, so the lines
+  fit their sub-steps.

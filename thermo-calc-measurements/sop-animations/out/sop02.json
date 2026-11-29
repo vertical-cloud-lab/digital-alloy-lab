@@ -1,0 +1,675 @@
+{
+ "name": "sop02",
+ "fps": 30,
+ "n_frames": 12573,
+ "chapters": [
+  "sop02_c1",
+  "sop02_c2",
+  "sop02_c3",
+  "sop02_c4",
+  "sop02_c5",
+  "sop02_c6",
+  "sop02_c7"
+ ],
+ "substeps": [
+  {
+   "label": "SOP 02",
+   "caption": "SOP 02 · Single tracks and the heat-source fit",
+   "start_frame": 0,
+   "end_frame": 119,
+   "card": true,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "First Al tracks: Utah's Aconity MIDI, or the desktop LPBF | P1 at Utah, Dec 2-3; the desktop machine is #260; the layout follows BYU's M2 plan (#243)",
+   "start_frame": 120,
+   "end_frame": 299,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Inside the chamber: the 170 mm build platform | the plate, a recoater, gas from inlet to outlet",
+   "start_frame": 300,
+   "end_frame": 455,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples · substrate",
+   "caption": "Substrate: a 6061 plate for Al | 6063 too; a Cu alloy for Cu; or a printed pad of the alloy",
+   "start_frame": 456,
+   "end_frame": 605,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples · bare-plate tracks",
+   "caption": "Bare-plate tracks first: absorptivity of dense metal | no powder yet",
+   "start_frame": 606,
+   "end_frame": 713,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples · bare-plate tracks",
+   "caption": "18 tracks, 12 mm long at 2 mm pitch | exposed outlet side first, all scanned in +y",
+   "start_frame": 714,
+   "end_frame": 1013,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples · bare-plate tracks",
+   "caption": "Each track scanned across the gas flow, never with it | spatter blows onto finished tracks",
+   "start_frame": 1014,
+   "end_frame": 1154,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples · target plane",
+   "caption": "Mid-lengths on one line: the target plane | every section comes from that line",
+   "start_frame": 1155,
+   "end_frame": 1280,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples · powder layer",
+   "caption": "Then one powder layer, 30-50 um | the recoater spreads a few grams",
+   "start_frame": 1281,
+   "end_frame": 1490,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples · powder",
+   "caption": "About 1.2 g covers the 170 mm plate | the ~100-300 g atomized per alloy is plenty",
+   "start_frame": 1491,
+   "end_frame": 1631,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples · Sobol blocks",
+   "caption": "Scrambled-Sobol power-speed blocks, not a grid | 16 settings + 2 controls per row",
+   "start_frame": 1632,
+   "end_frame": 1796,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples · Sobol blocks",
+   "caption": "Block A: random positions, controls included | one layer, outlet side first",
+   "start_frame": 1797,
+   "end_frame": 2060,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples · Sobol blocks",
+   "caption": "Blocks B, C and D: 72 tracks on the plate | denuded powder beside each track",
+   "start_frame": 2061,
+   "end_frame": 2255,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Samples · two kinds",
+   "caption": "Per alloy: bare-plate tracks, and one-layer tracks | the second reproduces LPBF",
+   "start_frame": 2256,
+   "end_frame": 2435,
+   "chapter": "sop02_c1"
+  },
+  {
+   "label": "Preparation 1",
+   "caption": "Preparation 1 · Image first",
+   "start_frame": 2436,
+   "end_frame": 2510,
+   "card": true,
+   "chapter": "sop02_c2"
+  },
+  {
+   "label": "Preparation 1",
+   "caption": "Image first: top views of every track | Keyence VHX-7000 digital microscope",
+   "start_frame": 2511,
+   "end_frame": 2666,
+   "chapter": "sop02_c2"
+  },
+  {
+   "label": "Preparation 1",
+   "caption": "Lifted out flat, powder layer left on | before any cutting",
+   "start_frame": 2667,
+   "end_frame": 2801,
+   "chapter": "sop02_c2"
+  },
+  {
+   "label": "Preparation 1",
+   "caption": "Each track at 50-100x | continuity, balling, denudation width",
+   "start_frame": 2802,
+   "end_frame": 3011,
+   "chapter": "sop02_c2"
+  },
+  {
+   "label": "Preparation 1",
+   "caption": "Denuded band beside each track | sets the pitch: 2 mm now, 1.5-2.5 mm later",
+   "start_frame": 3012,
+   "end_frame": 3176,
+   "chapter": "sop02_c2"
+  },
+  {
+   "label": "Preparation 1",
+   "caption": "Then the loose powder off | the bare-plate row shows again",
+   "start_frame": 3177,
+   "end_frame": 3311,
+   "chapter": "sop02_c2"
+  },
+  {
+   "label": "Preparation 1",
+   "caption": "Bare-plate tracks: continuity and width | every one logged by row and position",
+   "start_frame": 3312,
+   "end_frame": 3461,
+   "chapter": "sop02_c2"
+  },
+  {
+   "label": "Preparation 1",
+   "caption": "All 90 tracks imaged | before the plate is cut",
+   "start_frame": 3462,
+   "end_frame": 3581,
+   "chapter": "sop02_c2"
+  },
+  {
+   "label": "Preparation 2",
+   "caption": "Preparation 2 · Section and hot-mount",
+   "start_frame": 3582,
+   "end_frame": 3656,
+   "card": true,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2",
+   "caption": "Section every track at mid-length | the rows are cut out of the plate first",
+   "start_frame": 3657,
+   "end_frame": 3806,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · strip",
+   "caption": "A 10 mm strip holds row A's mid-lengths | 3 mm one side of the plane, 7 mm the other",
+   "start_frame": 3807,
+   "end_frame": 3962,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · strip",
+   "caption": "Cut out on a bandsaw (not drawn) | no bandsaw cut within 3 mm of the plane",
+   "start_frame": 3963,
+   "end_frame": 4097,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · strip",
+   "caption": "Two pieces of nine tracks, about 22 mm each | cut ~10 mm below the tracks",
+   "start_frame": 4098,
+   "end_frame": 4223,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "The fine cut: a low-speed diamond saw | LECO VC50, 127 mm blade, 0-500 rpm",
+   "start_frame": 4224,
+   "end_frame": 4358,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "Cover up | the arm and its vise over the blade",
+   "start_frame": 4359,
+   "end_frame": 4460,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "Fetch the first piece from the mat",
+   "start_frame": 4461,
+   "end_frame": 4565,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "Pick it up by its ends",
+   "start_frame": 4566,
+   "end_frame": 4631,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "Back to the saw",
+   "start_frame": 4632,
+   "end_frame": 4736,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "Into the vise, the 3 mm side toward the blade | tracks up",
+   "start_frame": 4737,
+   "end_frame": 4847,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "Tighten the vise's knurled screw",
+   "start_frame": 4848,
+   "end_frame": 4931,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "Micrometer: cut 0.5 mm from the target plane | on the 3 mm side",
+   "start_frame": 4932,
+   "end_frame": 5039,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "Cover down, START | the sliding weight sets the load",
+   "start_frame": 5040,
+   "end_frame": 5156,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "~300 rpm, blade dipping in cutting oil | the arm feeds the piece through",
+   "start_frame": 5157,
+   "end_frame": 5375,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "The 2 mm sliver falls into the tank; auto shut-off | grinding takes the last 0.5 mm",
+   "start_frame": 5376,
+   "end_frame": 5495,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · saw",
+   "caption": "The second piece the same way | both on the bench, section faces down",
+   "start_frame": 5496,
+   "end_frame": 5594,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · mount",
+   "caption": "Pick up the pair",
+   "start_frame": 5595,
+   "end_frame": 5660,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · mount",
+   "caption": "Hot-mount both pieces in one mould | LECO MX400, 1.5 in (38 mm)",
+   "start_frame": 5661,
+   "end_frame": 5792,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · mount",
+   "caption": "Ram up; both pieces on it, section face down",
+   "start_frame": 5793,
+   "end_frame": 5909,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · mount",
+   "caption": "Ram down; conductive (carbon-filled) phenolic in | so the SEM won't charge",
+   "start_frame": 5910,
+   "end_frame": 6047,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · mount",
+   "caption": "Stopper, closure; heat under pressure | 150-180 C, cool under pressure",
+   "start_frame": 6048,
+   "end_frame": 6266,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 2 · mount",
+   "caption": "Out comes the mount: 18 tracks in its face | label it: plate, row, side",
+   "start_frame": 6267,
+   "end_frame": 6446,
+   "chapter": "sop02_c3"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Preparation 3 · Grind and polish",
+   "start_frame": 6447,
+   "end_frame": 6521,
+   "card": true,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Grind and polish on the LECO PX500 | six mounts in the holder",
+   "start_frame": 6522,
+   "end_frame": 6656,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "A fresh SiC 320 paper on the platen | the magnetic disc holds it flat",
+   "start_frame": 6657,
+   "end_frame": 6731,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "SiC 320, water | platen 300 rpm, head 150 rpm, 25 N per mount, to the plane",
+   "start_frame": 6732,
+   "end_frame": 6830,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Head up; rinse the mounts and holder | no 320 grit carried onto the 800",
+   "start_frame": 6831,
+   "end_frame": 6926,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "320 paper off, SiC 800 on | a new paper for each grit",
+   "start_frame": 6927,
+   "end_frame": 7013,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "SiC 800, water | 150 rpm, 25 N, 0.5-1 min",
+   "start_frame": 7014,
+   "end_frame": 7100,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Rinse again before the next paper | each grit stays on its own paper",
+   "start_frame": 7101,
+   "end_frame": 7196,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "800 paper off, SiC 1200 on | the last of the papers",
+   "start_frame": 7197,
+   "end_frame": 7283,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "SiC 1200, water | 150 rpm, 25 N, 0.5-1 min",
+   "start_frame": 7284,
+   "end_frame": 7370,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Rinse before the cloths | a stray SiC grain scratches the polish",
+   "start_frame": 7371,
+   "end_frame": 7466,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Paper off; a napless cloth for 3 um diamond | the polishing starts",
+   "start_frame": 7467,
+   "end_frame": 7553,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "3 um diamond, napless cloth | 150 rpm, 25 N, 3-4 min",
+   "start_frame": 7554,
+   "end_frame": 7652,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Rinse off the diamond suspension | 3 um left on would scratch at 1 um",
+   "start_frame": 7653,
+   "end_frame": 7748,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "A napped cloth for 1 um diamond | one cloth per abrasive, never shared",
+   "start_frame": 7749,
+   "end_frame": 7835,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "1 um diamond, napped cloth | 150 rpm, 20 N, 3-4 min",
+   "start_frame": 7836,
+   "end_frame": 7934,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Rinse once more | then the last step for Al",
+   "start_frame": 7935,
+   "end_frame": 8030,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Al only: a porous pad for colloidal silica | the final polish",
+   "start_frame": 8031,
+   "end_frame": 8117,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Al: 0.05 um colloidal silica | contra-rotation, 15 N, 1-2 min",
+   "start_frame": 8118,
+   "end_frame": 8228,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Rinse, then ethanol, then dry | the mounts come out of the holder",
+   "start_frame": 8229,
+   "end_frame": 8324,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 3",
+   "caption": "Mirror finish; etch straight away | Al oxidises and the etch dulls if it waits",
+   "start_frame": 8325,
+   "end_frame": 8450,
+   "chapter": "sop02_c4"
+  },
+  {
+   "label": "Preparation 4",
+   "caption": "Preparation 4 · Etch",
+   "start_frame": 8451,
+   "end_frame": 8525,
+   "card": true,
+   "chapter": "sop02_c5"
+  },
+  {
+   "label": "Preparation 4",
+   "caption": "Etch right after polishing, in the fume hood | Labconco XStream, sash at its 18 in stop",
+   "start_frame": 8526,
+   "end_frame": 8675,
+   "chapter": "sop02_c5"
+  },
+  {
+   "label": "Preparation 4 · HF",
+   "caption": "Keller's reagent contains HF | 2 mL HF, 3 HCl, 5 HNO3, 190 water",
+   "start_frame": 8676,
+   "end_frame": 8816,
+   "chapter": "sop02_c5"
+  },
+  {
+   "label": "Preparation 4 · HF",
+   "caption": "HF-rated gloves over nitrile, face shield | over the safety glasses",
+   "start_frame": 8817,
+   "end_frame": 8957,
+   "chapter": "sop02_c5"
+  },
+  {
+   "label": "Preparation 4 · HF",
+   "caption": "Calcium gluconate gel at hand | first aid for an HF splash on skin",
+   "start_frame": 8958,
+   "end_frame": 9083,
+   "chapter": "sop02_c5"
+  },
+  {
+   "label": "Preparation 4 · Al",
+   "caption": "Polished face down into Keller's | plastic tongs",
+   "start_frame": 9084,
+   "end_frame": 9179,
+   "chapter": "sop02_c5"
+  },
+  {
+   "label": "Preparation 4 · Al",
+   "caption": "10-20 s, then straight out | 15 s here",
+   "start_frame": 9180,
+   "end_frame": 9308,
+   "chapter": "sop02_c5"
+  },
+  {
+   "label": "Preparation 4 · rinse",
+   "caption": "Rinse in water at once | then a stream from the wash bottle",
+   "start_frame": 9309,
+   "end_frame": 9437,
+   "chapter": "sop02_c5"
+  },
+  {
+   "label": "Preparation 4 · rinse",
+   "caption": "Ethanol, then the hot-air dryer | on the side bench",
+   "start_frame": 9438,
+   "end_frame": 9557,
+   "chapter": "sop02_c5"
+  },
+  {
+   "label": "Preparation 4 · Cu",
+   "caption": "Cu alloys: ammonium persulfate or ferric chloride | instead of Keller's",
+   "start_frame": 9558,
+   "end_frame": 9707,
+   "chapter": "sop02_c5"
+  },
+  {
+   "label": "Preparation 5",
+   "caption": "Preparation 5 · Image and measure",
+   "start_frame": 9708,
+   "end_frame": 9782,
+   "card": true,
+   "chapter": "sop02_c6"
+  },
+  {
+   "label": "Preparation 5",
+   "caption": "Image each track at one fixed magnification | optical, 200x",
+   "start_frame": 9783,
+   "end_frame": 9932,
+   "chapter": "sop02_c6"
+  },
+  {
+   "label": "Preparation 5 · measure",
+   "caption": "Fiji: W at the original surface | D below it, H above it, fused area",
+   "start_frame": 9933,
+   "end_frame": 10142,
+   "chapter": "sop02_c6"
+  },
+  {
+   "label": "Preparation 5 · measure",
+   "caption": "Set the scale once; trace each pool | three spots in the steady part",
+   "start_frame": 10143,
+   "end_frame": 10292,
+   "chapter": "sop02_c6"
+  },
+  {
+   "label": "Preparation 5 · SEM",
+   "caption": "Or SEM-BSE at a fixed magnification | Hitachi TM4000PlusII",
+   "start_frame": 10293,
+   "end_frame": 10442,
+   "chapter": "sop02_c6"
+  },
+  {
+   "label": "Preparation 5 · SEM",
+   "caption": "The conductive mount doesn't charge | door in, evacuate, image",
+   "start_frame": 10443,
+   "end_frame": 10577,
+   "chapter": "sop02_c6"
+  },
+  {
+   "label": "Preparation 5 · second plane",
+   "caption": "On one plate: grind 1.5 mm further, image again | the along-track scatter",
+   "start_frame": 10578,
+   "end_frame": 10772,
+   "chapter": "sop02_c6"
+  },
+  {
+   "label": "Preparation 5 · time",
+   "caption": "About 18 tracks per mount, 3-4 h per batch | ~2 h to measure 72 tracks",
+   "start_frame": 10773,
+   "end_frame": 10952,
+   "chapter": "sop02_c6"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Analysis and acceptance",
+   "start_frame": 10953,
+   "end_frame": 11027,
+   "card": true,
+   "chapter": "sop02_c7"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Inputs: T_liquidus, k, rho, cp and the beam radius | each from our own measurements",
+   "start_frame": 11028,
+   "end_frame": 11207,
+   "chapter": "sop02_c7"
+  },
+  {
+   "label": "Analysis · fit",
+   "caption": "Fit on conduction tracks only (D/W < 0.5) | eta = 0.32: the model has no keyhole",
+   "start_frame": 11208,
+   "end_frame": 11417,
+   "chapter": "sop02_c7"
+  },
+  {
+   "label": "Analysis · per track",
+   "caption": "Width-only absorptivity for each track | rises with P/v",
+   "start_frame": 11418,
+   "end_frame": 11627,
+   "chapter": "sop02_c7"
+  },
+  {
+   "label": "Analysis · keyhole",
+   "caption": "Ke for each track; one threshold for keyhole onset | Ke* = 12.5 (#249)",
+   "start_frame": 11628,
+   "end_frame": 11837,
+   "chapter": "sop02_c7"
+  },
+  {
+   "label": "Analysis · AM Module",
+   "caption": "The AM Module's bias and RMSE | against the measured tracks",
+   "start_frame": 11838,
+   "end_frame": 12047,
+   "chapter": "sop02_c7"
+  },
+  {
+   "label": "Acceptance",
+   "caption": "Acceptance: 3+ conduction and 3+ keyhole tracks | controls within 5 %; eta within 0.03 leaving one out",
+   "start_frame": 12048,
+   "end_frame": 12257,
+   "chapter": "sop02_c7"
+  },
+  {
+   "label": "Acceptance",
+   "caption": "Bare-plate tracks get the same checks | per alloy and substrate condition",
+   "start_frame": 12258,
+   "end_frame": 12392,
+   "chapter": "sop02_c7"
+  },
+  {
+   "label": "Open questions",
+   "caption": "Open questions",
+   "start_frame": 12393,
+   "end_frame": 12572,
+   "card": true,
+   "chapter": "sop02_c7"
+  }
+ ]
+}

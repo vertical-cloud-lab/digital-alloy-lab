@@ -1,0 +1,33 @@
+{
+ "scene": "sop04_c3",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 0,
+ "allow": [
+  [
+   "op/glove",
+   "mount/*"
+  ],
+  [
+   "mount/*",
+   "hv:stage_x*"
+  ],
+  [
+   "op/glove",
+   "hv:handwheel*"
+  ],
+  [
+   "op/glove",
+   "hv:body/p4_black*"
+  ],
+  [
+   "hv:indenter*",
+   "mount/*"
+  ],
+  [
+   "hv:stage_z*",
+   "hv:body*"
+  ]
+ ],
+ "pairs": {}
+}

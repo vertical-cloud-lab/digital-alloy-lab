@@ -4,6 +4,7 @@
     python longform.py parts sop02 # encode a finished part of the long-form ahead of the build (reused by build)
     python longform.py build       # out/mp4/sop_longform.mp4: intro, SOP 01-05, outro; narration mixed in at -16 LUFS;
                                    # out/longform.json (every part's offset, every line's time), out/longform_chapters.txt
+    python longform.py describe    # out/youtube_title.txt, out/youtube_description.txt (with the chapter list)
     python longform.py check       # every narration line transcribed back by faster-whisper -> out/narration_check.json
     python longform.py cuts        # out/720p/sop0N.mp4 (+ .srt, _chapters.txt): each SOP cut from the narrated long-form
                                    # at 1280x720, small enough to commit
@@ -14,7 +15,7 @@ list of ``{"sop": "sop01", "at": "<sub-step label, or the start of its caption>"
 spoken by Kokoro-82M (kokoro-onnx, Apache-2.0 weights, voice af_heart: an open local voice, not a clone of anyone)
 from its phonemes, with SAY respellings for the words espeak gets wrong, each line levelled, and the whole track
 normalised to -16 LUFS (EBU R128), as byu-vcl's long-forms are. The picture waits for the voice: where a line would
-still be speaking when its sub-step ends, the video holds that sub-step's last frame until the line is done
+still be speaking when the next narrated sub-step starts, the video holds the frame before it until the line is done
 (``plan_sop``), so no line drifts onto a later step; the holds are listed in out/longform.json.
 """
 from __future__ import annotations
@@ -43,7 +44,7 @@ KOKORO = (os.environ.get("KOKORO_MODEL", "/tmp/kokoro/kokoro-v1.0.onnx"),
           os.environ.get("KOKORO_VOICES", "/tmp/kokoro/voices-v1.0.bin"))
 LINE_RMS_DB = -18.0
 GAP = 0.35                      # s of silence kept between lines
-TAIL = 0.4                      # s of quiet kept before the sub-step a line belongs to ends
+TAIL = 0.4                      # s of quiet kept before the next narrated sub-step starts
 
 # how the voice should say what the captions write
 SAY = {
@@ -158,13 +159,16 @@ def _locate_idx(meta: dict, at: str) -> int:
 
 
 def plan_sop(meta: dict, lines: list[dict], durs: list[float]) -> dict:
-    """Fit one SOP's narration to its video. Each line starts dt s into its sub-step; if it would still be speaking
-    when the sub-step ends (plus TAIL), the video holds that sub-step's last frame for as long as needed, so the voice
-    never drifts onto a later step. Returns the holds {sub-step index: extra frames} and each line's place."""
+    """Fit one SOP's narration to its video. Each line starts dt s into its sub-step and may run on over the sub-steps
+    that have no line of their own; if it would still be speaking when the next narrated sub-step starts (less TAIL),
+    the video holds the last frame before that sub-step for as long as needed, so the voice never drifts onto a later
+    step. Returns the holds {sub-step index: extra frames, at its end} and each line's place."""
     fps = meta["fps"]
     subs = meta["substeps"]
     items = sorted(((_locate_idx(meta, ln["at"]), float(ln.get("dt", 0.4)), n, ln, d)
                     for n, (ln, d) in enumerate(zip(lines, durs))), key=lambda t: (t[0], t[1], t[2]))
+    ks = sorted({t[0] for t in items})
+    nxt = {k: (ks[i + 1] if i + 1 < len(ks) else None) for i, k in enumerate(ks)}
     ext: dict[int, int] = {}
 
     def before(k: int) -> int:
@@ -175,9 +179,13 @@ def plan_sop(meta: dict, lines: list[dict], durs: list[float]) -> dict:
         s_k = (subs[k]["start_frame"] + before(k)) / fps
         start = max(s_k + dt, last_end + GAP)
         end = start + dur
-        e_k = (subs[k]["end_frame"] + 1 + before(k) + ext.get(k, 0)) / fps
-        if end + TAIL > e_k:
-            ext[k] = ext.get(k, 0) + int(np.ceil((end + TAIL - e_k) * fps))
+        k2 = nxt[k]
+        if k2 is None:                                   # the last narrated sub-step: the video's end is the limit
+            j, bound = len(subs) - 1, (meta["n_frames"] + sum(ext.values())) / fps
+        else:
+            j, bound = k2 - 1, (subs[k2]["start_frame"] + before(k2)) / fps
+        if end + TAIL > bound:
+            ext[j] = ext.get(j, 0) + int(np.ceil((end + TAIL - bound) * fps))
         placed.append(dict(ln=ln, k=k, start=start, end=end, pushed=round(start - (s_k + dt), 2)))
         last_end = end
     return dict(ext=ext, placed=placed, frames=meta["n_frames"] + sum(ext.values()), before=before)
@@ -425,6 +433,32 @@ def cuts():
         print(dst.name, f"{(t1 - t0) / 60:.1f} min, {dst.stat().st_size / 1e6:.1f} MB")
 
 
+def describe():
+    """out/youtube_title.txt and out/youtube_description.txt for the long-form, with its chapter list."""
+    lf = json.loads((OUT / "longform.json").read_text())
+    title = "Measuring what Thermo-Calc calculates: five draft lab SOPs, animated step by step"
+    chapters = "".join(f"{_mmss(t)} {n}\n" for t, n in lf["chapters"])
+    text = (
+        "Five draft standard operating procedures for measuring what Thermo-Calc and pycalphad calculate on aluminium "
+        "and copper alloys, animated step by step:\n"
+        "01 DSC melting and freezing of atomized powder\n"
+        "02 Single tracks and the heat-source fit (LPBF)\n"
+        "03 Archimedes density, pores and cracks\n"
+        "04 Vickers hardness, eddy-current conductivity and aging\n"
+        "05 Composition (ICP-OES) and O/N/H, sent to a contract lab\n\n"
+        "The instruments are CAD models sized from each maker's published dimensions, and most of the new ones were "
+        "fitted to frames of the real machine. Every frame was checked for collisions. Every number in a data panel "
+        "is a synthetic example run through the repository's own analysis code, not a measurement. None of these "
+        "procedures has been run on our instruments yet.\n\n"
+        "Narration: Kokoro-82M, a synthetic voice.\n\n"
+        "SOPs, code, models and the validation table: "
+        "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/263\n\n"
+        "Chapters\n" + chapters)
+    (OUT / "youtube_title.txt").write_text(title + "\n")
+    (OUT / "youtube_description.txt").write_text(text)
+    print(title, f"\n{len(text)} characters, {len(lf['chapters'])} chapters")
+
+
 # =================================================================================================== small copies
 def small():
     for p in SOPS:
@@ -442,4 +476,5 @@ if __name__ == "__main__":
     if sys.argv[1] == "parts":
         parts_cmd(sys.argv[2:])
     else:
-        {"cards": cards, "build": build, "check": check, "small": small, "cuts": cuts}[sys.argv[1]]()
+        {"cards": cards, "build": build, "check": check, "small": small, "cuts": cuts,
+         "describe": describe}[sys.argv[1]]()

@@ -9,7 +9,7 @@
   "sop": "sop05",
   "at": "EDS isn't accurate enough",
   "dt": 0.4,
-  "text": "EDS cannot resolve a few tenths of a weight percent; ICP-OES can."
+  "text": "A few tenths of a percent is below what EDS can resolve."
  },
  {
   "sop": "sop05",
@@ -249,7 +249,7 @@
   "sop": "sop05",
   "at": "A large excess",
   "dt": 0.4,
-  "text": "Oxygen well above that estimate points to oxide carried over from the melt."
+  "text": "Oxygen well above that estimate points to oxide from the melt."
  },
  {
   "sop": "sop05",
@@ -261,6 +261,6 @@
   "sop": "sop05",
   "at": "Faster routine checks",
   "dt": 0.4,
-  "text": "Faster methods earn trust only after they match ICP-OES on several alloys."
+  "text": "Faster methods must first match ICP-OES on several alloys."
  }
 ]

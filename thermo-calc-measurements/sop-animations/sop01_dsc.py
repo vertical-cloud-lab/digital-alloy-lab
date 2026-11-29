@@ -46,7 +46,10 @@ ALLOW = [("person*glove*", "tweezers*"), ("person*glove*", "spatula*"), ("person
          ("chip*", "wipe*"),
          # the split halves lie in their pans, and the feed heap and the falling stream in the splitter's own parts
          ("riffle_splitter:split*", "riffle_splitter:pan*"), ("riffle_splitter:feed*", "riffle_splitter:body*"),
-         ("riffle_splitter:stream*", "riffle_splitter:*")]
+         ("riffle_splitter:stream*", "riffle_splitter:*"),
+         # fingertips resting on the worktop as they pick flat tweezers up or set them down (2-5 mm by FCL's estimate
+         # on the skinned glove)
+         ("person*glove*", "bench/top")]
 
 
 def cam(target, dist, az, el):
@@ -233,7 +236,7 @@ def c1():
             note="Data panels are synthetic examples made with ../analysis/dsc_solidification.py and espei_export.py.")
     sc.cam = cam((-150, 0, BH + 220), 4300, -8, 17)
     sc.step("Overview", "The DSC bench, left to right | splitter, microbalance, STA, PC; argon and pump", 4.5, None,
-            hold=3.0,
+            hold=3.6,
             labels=[("micro riffle splitter", rif.world((0, 0, 150)), (0.07, 0.30)),
                     ("microbalance, 1 ug", bal.world(M.BAL_POINTS["top"]), (0.22, 0.22)),
                     ("STA (TG-DSC) to 1600 C", sta.world(M.STA_POINTS["furnace_top"]), (0.50, 0.14)),
@@ -270,7 +273,7 @@ def c1():
             hold=0.3)
     sc.step("Samples", "Half runs to each pan through alternate chutes", 3.5,
             rif.move({"feed": (1.0, 0.0), "stream": (0.0, 1.0), "split_l": (0.0, 1.0), "split_r": (0.0, 1.0)}),
-            hold=3.6, cam_to=cam((L.RIF[0], L.RIF[1], BH + 70), 640, -55, 24),
+            hold=4.1, cam_to=cam((L.RIF[0], L.RIF[1], BH + 70), 640, -55, 24),
             labels=[("receiving pans", rif.world((-38, -42, 30)), (0.20, 0.70))])
     sc.step("Samples", "Repeat on one half, down to about 1 g", 3.5,
             S.together(rif.move({"stream": (1.0, 0.0)}),
@@ -278,15 +281,16 @@ def c1():
                              palm_up=0.0)),
             hold=0.5, cam_to=near)
     # the right pan out, swapped for its carried copy, and to the balance
-    pan_grip = np.array([M.RIFFLE["pan_x1"] + 10.0, -12.0, 80.0])   # the left hand on the pan's high back
+    # the right hand low on the pan's outer front corner, outside the splitter's footprint (its hopper overhangs the
+    # pan's high back, so a hand on top of the back would be under the hopper)
+    pan_grip = np.array([M.RIFFLE["pan_x1"] + 26.0, -M.RIFFLE["pan_d"] / 2 + 10.0, 64.0])
     pan0 = rif.world((0, 0, 0))
     out = np.asarray(rif.inst.joints["pan_r"].vec, float)
     p_out = T(np.add(pan0, out))
     sc.step("Samples", "Take one half to the balance", 2.8,
-            S.staged((0.0, 0.4, S.together(release(op, side="r", lean=12.0),
-                                           op.reach("l", L.over_edge(op, "l", (T(pan0) @ np.r_[pan_grip, 1.0])[:3])))),
+            S.staged((0.0, 0.4, op.reach("r", L.over_edge(op, "r", (T(pan0) @ np.r_[pan_grip, 1.0])[:3]), lean=14.0)),
                      (0.4, 1.0, S.together(rif.move({"pan_r": (0.0, 1.0)}),
-                                           op.reach("l", lambda u: (T(out * u) @ T(pan0) @ np.r_[pan_grip, 1.0])[:3])))),
+                                           op.reach("r", lambda u: (T(out * u) @ T(pan0) @ np.r_[pan_grip, 1.0])[:3])))),
             hold=0.2)
     rif.set(pan_r=1.0)
     sc.show(rif.names["pan_r"] + rif.names["split_r"], 0.0)
@@ -298,12 +302,13 @@ def c1():
     over = T((0, 0, 60)) @ dest
     walk = op.walk(L.PAN_SPOT[0] + 90.0, L.OP_Y, 0.0, turn=0.4)
     sc.step("Samples", "Take one half to the balance", 4.0,
-            S.together(walk, carry(sc, op, "pan_carry", [p_out, up1, mid, over, dest], side="l", grip=pan_grip,
+            S.together(walk, carry(sc, op, "pan_carry", [p_out, up1, mid, over, dest], grip=pan_grip,
                                    lean=8.0, palm_up=0.0)),
-            hold=0.2, cam_to=cam((L.BAL[0] - 120, L.BAL[1] - 150, BH + 60), 1400, 74, 30))
+            hold=0.2, cam_to=cam((L.BAL[0] - 120, L.BAL[1] - 150, BH + 60), 900, 95, 35))   # its path stays behind
+                                                                                        # the operator's head
     bal_close = cam(np.add(bal.world(M.BAL_POINTS["pan"]), (-15, -30, 22)), 420, 88, 24)
     sc.step("Weigh", "Tare an empty alumina crucible on the microbalance", 2.0,
-            S.together(release(op, side="l", lean=0.0), bal.move({"door": (0.0, 1.0)})), hold=0.3,
+            S.together(release(op, lean=0.0), bal.move({"door": (0.0, 1.0)})), hold=0.3,
             labels=[("Sartorius Cubis II micro balance, 1 ug", bal.world((60, 40, 110)), (0.70, 0.18)),
                     ("round glass draft shield, motorized", bal.world(M.BAL_POINTS["door_grip"]), (0.75, 0.82))])
     # tweezers: crucible A from the tray onto the pan (a close-up of the hand and the tool)
@@ -358,7 +363,7 @@ def c1():
             S.together(carry(sc, op, sp, [tipped, over_c, sp_out, up_(sp_out, 60), up_(sp0, 60), sp0],
                              grip=SP_GRIP, lean=8.0),
                        S.staged((0.4, 0.9, bal.move({"door": (1.0, 0.0)})))),
-            hold=3.6, labels=[("15.200 mg (10-25 mg)", bal.world(M.BAL_POINTS["display"]), (0.82, 0.30))])
+            hold=4.2, labels=[("15.200 mg (10-25 mg)", bal.world(M.BAL_POINTS["display"]), (0.82, 0.30))])
     # its lid, and the second replicate
     lidA = "cruA_lid"
     plid = lab.pocket[4]
@@ -393,7 +398,7 @@ def c1():
     cube_c = np.array([L.CHIPS[0], L.CHIPS[1], BH + 0.3])
     chip_cam = cam((chip_c[0] - 10, chip_c[1] - 10, BH + 8), 380, 160, 40)
     sc.step("Chip", "Printed or cast: a chip of similar mass | from a cube or the crucible remnant", 3.0,
-            op.walk(L.CHIPS[0] + 130.0, OPY1, 0.0), hold=4.5, cam_to=chip_cam,
+            op.walk(L.CHIPS[0] + 130.0, OPY1, 0.0), hold=5.1, cam_to=chip_cam,
             labels=[("10 mm printed cube", tuple(cube_c + (0, 0, 10)), (0.74, 0.24)),
                     ("chip, about 15 mg, ground flat on one side", tuple(chip_c + (0, 0, 1.1)), (0.24, 0.30))])
 
@@ -486,7 +491,7 @@ def c2():
             labels=[("Al2O3 crucible, 85 uL", tuple(lab.pocket[1] + (0, 0, 4)), (0.30, 0.22)),
                     ("its lid", tuple(lab.pocket[5] + (0, 0, 0.4)), (0.62, 0.20))])
     sc.step("Crucibles", "Never platinum with aluminium | molten Al attacks Pt: it ruins the pan, maybe the sensor", 1.0,
-            lambda u: sc.show(pt_names, u), hold=4.6,
+            lambda u: sc.show(pt_names, u), hold=5.0,
             labels=[("NOT for Al: Pt/Rh crucible", (L.TRAY[0] + 60.0, L.TRAY[1] - 10.0, BH + 4.0), (0.78, 0.40))])
     sc.show(pt_names, 0.0)
     # carry the tray to the STA
@@ -530,7 +535,7 @@ def c2():
             S.together(turn_l, S.staged((0.0, 0.3, release(op)),
                                         (0.3, 1.0, tool_to(sc, op, tw, tw_cur, pickR, via_dz=60, lean=10.0,
                                                            look=tuple(pR))))),
-            hold=1.6, cam_to=tray_cam)
+            hold=2.0, cam_to=tray_cam)
     L.attach(sc, "cruR", tw)
     sc.step("Load", "Empty reference crucible, with lid, on the back position", 3.8,
             S.together(turn_r, carry(sc, op, tw, [pickR, up_(pickR, 340), up_(placeR, 60), up_(placeR, 3), placeR],
@@ -608,7 +613,7 @@ def c3():
     sc.step("Calibrate", "Calibrate temperature and enthalpy with pure metals | that bracket the range", 0.6, None,
             hold=1.6, labels=labels)
     sc.step("Calibrate", "In, Zn, Al for the Al alloys; Ag, Au for Cu | same crucibles, gas and rate as the samples",
-            0.5, None, hold=6.2, labels=labels)
+            0.5, None, hold=6.7, labels=labels)
     sc.panel("tau", P.panel_tau(), rect=PR, alpha=0.0)
     sens = sta.world(M.STA_POINTS["sensor"])
     sta_cam = cam(np.add(sens, (330, -100, -150)), 1700, 38, 20)
@@ -683,7 +688,7 @@ def c4():
         return up
     sc.cam = sta_cam
     sc.step("Program 1", "The program for Al alloys | for Cu alloys every temperature is about 450 K higher", 1.0,
-            sc.fade_panel("prog", 0.0, 1.0), hold=6.1)
+            sc.fade_panel("prog", 0.0, 1.0), hold=6.6)
     sc.step("Program 1", "Hold at 30 C, then 20 K/min to 450 C", 4.0, run(0.0, 26.0), hold=0.4)
     # inside the furnace, see-through only now: the powder sinters, melts into a bead, freezes, melts again. The
     # furnace, the crucible's wall and its lid go see-through; the furnace's glow is left out so the melt can be seen
@@ -700,7 +705,7 @@ def c4():
         melt = min(1.0, max(0.0, (Tc - 600.0) / 40.0))
         lab.fill("cruA", bed=1.0 - sinter, cake=sinter * (1.0 - melt), melt=melt)
     sc.step("Program 2", "Heat 1 at 10 K/min to 720 C, hold 2 min | the powder sinters, then melts into a bead", 1.5,
-            lambda u: see(u), hold=5.2, cam_to=inside,
+            lambda u: see(u), hold=5.6, cam_to=inside,
             labels=[("sample crucible: powder", tuple(np.add(s_pos, (0, -2, 3.0))), (0.22, 0.70))])
     sc.step("Program 2", "Heat 1 at 10 K/min to 720 C, hold 2 min | the powder sinters, then melts into a bead", 7.0,
             run(26.0, 55.0, heat1), hold=0.5)
@@ -709,13 +714,13 @@ def c4():
         sol = min(1.0, max(0.0, (631.0 - Tc) / 50.0))                 # freezing starts under the liquidus
         lab.fill("cruA", bed=0.0, cake=0.0, melt=1.0 - sol, bead=sol)
     sc.step("Program 3", "Cool at 10 K/min to 450 C | for undercooling and nucleation, not the liquidus", 5.0,
-            run(55.0, 82.0, cool), hold=2.1)
+            run(55.0, 82.0, cool), hold=2.6)
 
     def heat2(u, Tc):
         melt = min(1.0, max(0.0, (Tc - 577.0) / 60.0))
         lab.fill("cruA", melt=melt, bead=1.0 - melt)
     sc.step("Program 4", "Heat 2 at 10 K/min to 720 C | the solidified bead: closer to Scheil", 5.0,
-            run(82.0, 109.0, heat2), hold=2.1)
+            run(82.0, 109.0, heat2), hold=2.5)
 
     def to_rt(u, Tc):
         sol = min(1.0, max(0.0, (631.0 - Tc) / 50.0))
@@ -725,7 +730,7 @@ def c4():
     sc.panel("beta", P.panel_beta(), rect=PR, alpha=0.0)
     sc.step("Program 5", "Repeat on fresh powder at 5 and 20 K/min | extrapolate onset and end to beta -> 0", 1.0,
             S.together(sc.fade_panel("prog", 1.0, 0.0), sc.fade_panel("beta", 0.0, 1.0), lambda u: gauge(sc, [])),
-            hold=5.0)
+            hold=5.4)
     sc.panel("base", P.panel_baseline(), rect=PR, alpha=0.0)
     sc.step("Program 6", "An empty-crucible baseline each day, subtracted | same program, same crucibles", 1.0,
             S.together(sc.fade_panel("beta", 1.0, 0.0), sc.fade_panel("base", 0.0, 1.0)), hold=5.0)
@@ -803,14 +808,14 @@ def c5():
     sc.panel("mass", P.panel_mass(), rect=(0.69, 0.075, 0.30), alpha=0.0)
     sc.cam = cam(np.add(pan_pt, (40, -50, 25)), 560, 50, 28)        # a cut: at the balance, the crucible on the pan
     sc.step("Mass", "Weigh it again: mass loss under 0.5 % | more means oxidation or evaporation (Mg, Zn)", 1.0,
-            sc.fade_panel("mass", 0.0, 1.0), hold=5.7,
+            sc.fade_panel("mass", 0.0, 1.0), hold=6.2,
             labels=[("15.170 mg after the run", bal.world(M.BAL_POINTS["display"]), (0.82, 0.62))])
     # the bead (lid off, a close look)
     L.attach(sc, "cruA_lid", None)
     sc.gmat["cruA_lid"] = T(np.add(pan_pt, (8.0, -4.0, 0.0)))
     L.attach(sc, "cruA_lid", bal.group("body"))
-    sc.step("Bead", "The solidified bead: keep it for XRD and SEM", 1.0, sc.fade_panel("mass", 1.0, 0.0), hold=4.9,
-            cam_to=cam(np.add(pan_pt, (0, 0, 2)), 70, 30, 55),
+    sc.step("Bead", "The solidified bead: keep it for XRD and SEM", 1.0, sc.fade_panel("mass", 1.0, 0.0), hold=5.4,
+            cam_to=cam(np.add(pan_pt, (0, 0, 2)), 95, 30, 68),
             labels=[("bead, about 3.5 mm", tuple(np.add(pan_pt, (0, 0, 2.6))), (0.70, 0.30))])
     # the analysis, at the PC
     screen_on(sc)
@@ -848,7 +853,7 @@ def c6():
     lab.fill("cruA", bead=1.0)
     lab.fill("cruB", bed=1.0)
     lab.chip_in_c()
-    op.set(x=L.BAL[0] - 170.0, y=L.OP_Y, hd=0.0)
+    op.set(x=L.RIF[0] + 60.0, y=L.OP_Y, hd=0.0)              # by the splitter, clear of the cameras' paths
     sens = sta.world(M.STA_POINTS["sensor"])
     sc.cam = cam(np.add(sens, (300, -100, -250)), 2300, 20, 16)
     sc.panel("acc", P.panel_accept(), rect=(0.66, 0.075, 0.33), alpha=0.0)
@@ -869,7 +874,7 @@ def c6():
             labels=[("powder", tuple(np.add(pB, (0, 0, 3))), (0.30, 0.30)),
                     ("chip", tuple(np.add(pC, (0, 0, 2))), (0.70, 0.30))])
     sc.step("Open questions", "Name the primary phase before a ZPF entry | XRD or SEM of the DSC bead", 2.0, None,
-            hold=0.2, cam_to=cam(np.add(pan_pt, (0, 0, 2)), 75, 30, 55))
+            hold=0.2, cam_to=cam(np.add(pan_pt, (0, 0, 2)), 95, 30, 68))
     sc.step("Open questions", "Name the primary phase before a ZPF entry | XRD or SEM of the DSC bead", 0.5, None,
             hold=3.5, labels=[("DSC bead", tuple(np.add(pan_pt, (0, 0, 2.6))), (0.70, 0.30))])
     sc.save()
