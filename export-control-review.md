@@ -9,8 +9,8 @@ issues, PRs and comments) and the regulation text on eCFR, up to date as of 2026
 
 ## Short answer
 
-- **ITAR barely touches the lab's work.** Nothing found in DAL or byu-vcl is on the US Munitions List
-  (USML). The nearest candidate, fine spherical aluminium powder, is no longer
+- **ITAR barely touches the lab's work.** Nothing found in the 22 public VCL repos is on the US
+  Munitions List (USML). The nearest candidate, fine spherical aluminium powder, is no longer
   on the USML. It sits on the EAR's Commerce Control List (CCL) as ECCN 1C111.a.1. ITAR would come in
   through someone else's material, such as:
   - a Navy, shipyard or rocket-company drawing or data set;
@@ -44,9 +44,8 @@ issues, PRs and comments) and the regulation text on eCFR, up to date as of 2026
   misses already ([Things to fix](#things-to-fix)).
 
 **Do now:**
-1. Meet BYU's export-control office before the Xact Metal purchase or any DoD award. If AFOSR invited
-   the YIP full proposal ([#119](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/119)),
-   it is due Dec 4.
+1. Meet BYU's export-control office before the Xact Metal purchase and before any DoD award. The ONR
+   YIP, submitted Oct 30, is pending. AFOSR declined the YIP white paper on Oct 14.
 2. Get ECCNs from vendors in writing.
 3. Ship nothing abroad except through the office.
 4. Add a "no controlled material" rule to each repo's `CLAUDE.md`. This PR adds one here.
@@ -92,12 +91,16 @@ as of 2026-11-25.
 | **1B102** (MT) | Powder "production equipment" usable for 1C111.a.1 powder. Its note names "equipment usable for the 'production' of spherical aluminum powders by powdering a melt in an inert medium" | Yes | "Use" technology (1E101) counts only when it covers all six elements: operation, installation, maintenance, repair, overhaul and refurbishing ([772.1](https://www.ecfr.gov/current/title-15/section-772.1); BIS policy) |
 | **1C002.c** (NS2) | Al-Mg-X, Al-Zn-X or Al-Fe-X powder that is (1) made by gas, vacuum, rotary or plasma atomization, or a few listed quench routes, and (2) "capable of forming" an alloy of ≥ 415 MPa UTS at 25 °C or ≥ 240 MPa at 200 °C (1C002.b.4). Ultrasonic atomization is not on the process list | No | Technology for it (1E001) is NS1, so a licence is needed even for Poland or Sweden unless License Exception TSR fits |
 | **2B910**, **2D910**, **2E910** (NS, worldwide) | Metal AM equipment with *all* of: laser, e-beam or arc; inert gas or vacuum; co-axial or paraxial in-process monitoring (camera, pyrometer, radiometer or spectrometer); and "a closed loop control system designed to modify the consolidation source parameters, build path, or equipment settings during the build cycle in response to feedback from 'in-process monitoring' equipment". Then its software and technology | Yes, worldwide. License Exception IEC covers a short list of countries that doesn't include Poland or Sweden | Software and technology are excluded from the deemed-export licence requirement, except for people whose most recent citizenship or permanent residency is in Country Group D:1 or D:5, which includes China and Russia ([742.4(a)(5)(ii)](https://www.ecfr.gov/current/title-15/section-742.4)) |
+| **2B226** (NP) | "Controlled atmosphere (vacuum or inert gas) induction furnaces" capable of operation above 850 °C, with induction coils 600 mm or less in diameter, "designed for power inputs of 5 kW or more", and power supplies "specially designed" for them | No | Technology (2E001, 2E002, 2E201) is NP too |
 | **1C011.a**; **USML V(c)(4)** | Mg or Zr of ≥ 99 % purity below 60 µm (EAR). In fuel or pyrotechnic mixtures, USML Category V | — | — |
 
 Further notes on these entries:
 - **Fine Mg powder.** The lab already avoids fine Mg powder for safety
   ([#146](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/146#issuecomment-6353381062)),
   which also keeps it clear of 1C011 and Category V.
+- **Nuclear.** If a proposal ever goes nuclear, add 10 CFR 810 to the BYU conversation. It does not
+  apply to "publicly available information, publicly available technology, or the results of fundamental
+  research" ([810.2](https://www.ecfr.gov/current/title-10/section-810.2)).
 - **Not on the lists.** I found no CCL or USML entry for copper alloys such as NAB and CuNi. The USML's
   materials category (XIII) covers ablatives, carbon/carbon and armour, with nothing for structural
   alloys or powders. Additive manufacturing appears nowhere in the USML.
@@ -111,7 +114,7 @@ Further notes on these entries:
 | byu-vcl [#367](https://github.com/vertical-cloud-lab/byu-vcl/issues/367#issuecomment-7047016487), [PR 371](https://github.com/vertical-cloud-lab/byu-vcl/pull/371); DAL [#152](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/152#issuecomment-6353386494), [#143](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/143#issuecomment-6353376784) | Charges are machined 5N Al cups; pure-Al runs and re-atomized pure Al are discussed; 17 % of a charge comes out under 63 µm | 1C111.a.1 for any powder that is ≥ 97 % Al, which includes pure Al and dilute alloys (Al-Zr, lean Al-Mn-Cr-Zr) | Making, using and publishing results about it is fine. Shipping it abroad, hand-carrying it to a conference, or giving it to a visitor to take home needs a licence first. AlSi10Mg, 4047 and Al-6Mg alloys are below 97 % Al and fall outside this entry |
 | [#285](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/285), [#275](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/275#issuecomment-7184529836), [#146](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/146#issuecomment-6353382076) | AlSi10Mg datasheets give 450–470 MPa UTS; the lab's Al-Mg-X candidates print at 448–484 MPa; powders come from Valimet and other vendors | 1C002.c (NS2) for gas-atomized powders | Ask each powder vendor for the ECCN. If it is 1C002.c, samples to Poland or Sweden need no licence but samples to D:1 countries such as China do. In-house ultrasonic powders probably fall outside 1C002.c, because the process isn't listed |
 | AMAZEMET rePOWDER | The ultrasonic atomizer | Possibly 1B102 (MT) | It stays in Provo, so day-to-day use isn't an export. Ask AMAZEMET for its EU and US classification. Shipping the unit or its modules out for repair would be an export to check first |
-| [#117](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/117), [#119](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/119), [#114](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/114), [#118](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/118) | ONR YIP (naval corrosion and copper DED), AFOSR YIP, DARPA DSO and ARO proposals | Award terms, not a list entry | DoD counts basic research (budget activity 1, formerly 6.1) as fundamental research wherever it's done, and applied research (6.2) when it's done on campus. The exception is "rare and exceptional circumstances" where 6.2 work "presents a high likelihood of disclosing performance characteristics of military systems or manufacturing technologies that are unique and critical to defense" and the award records restrictions ([USD(AT&L) memo, May 2010](https://www.ou.edu/content/dam/exportcontrol/documents/DoD%20Memo%20Re%20Fundamental%20Research%2005.2010.pdf), a university copy). The YIPs are basic research, so check DARPA's budget activity. In every case the award is what to check: a publication-approval clause, a foreign-national restriction or a CUI requirement would take the work out. Have BYU read the terms before accepting |
+| [#117](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/117), [#119](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/119), [#114](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/114), [#118](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/118) | ONR YIP (naval corrosion and copper DED, submitted Oct 30), AFOSR YIP (white paper declined Oct 14), DARPA DSO and ARO drafts | Award terms, not a list entry | DoD counts basic research (budget activity 1, formerly 6.1) as fundamental research wherever it's done, and applied research (6.2) when it's done on campus. The exception is "rare and exceptional circumstances" where 6.2 work "presents a high likelihood of disclosing performance characteristics of military systems or manufacturing technologies that are unique and critical to defense" and the award records restrictions ([USD(AT&L) memo, May 2010](https://www.ou.edu/content/dam/exportcontrol/documents/DoD%20Memo%20Re%20Fundamental%20Research%2005.2010.pdf), a university copy). The YIPs are basic research, so check DARPA's budget activity. In every case the award is what to check: a publication-approval clause, a foreign-national restriction or a CUI requirement would take the work out. Have BYU read the terms before accepting |
 | [#123](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/123#issuecomment-6238600373), [#280](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/280#issuecomment-7184279461), [#117](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/117#issuecomment-6228185233) | NAVSEA's draft CuNi AM specifications, NSWC Carderock's NAB reports, NAVSEA technical publications | DoD distribution statements, sometimes with the Arms Export Control Act warning | Public notices and Distribution A papers are fine. Anything marked B to F, or behind a login, stays out of the repos and the AI tools |
 | [#280](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/280#issuecomment-7184279461) | An agent reached navy.mil, NAVSEA, NAVAIR and SERDP through the CubXL Pi's tunnel; DTIC refused | Same | Public DoD pages are fine. A login page, a refusal or a distribution statement means stop, not try another route |
 | [#57](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/57) | Worldwide validation-printing contacts, including Relativity, Ursa Major, Rocket Lab and L3Harris | Their parts and build data are often ITAR (Category IV) or EAR 9x515 / 600-series | Send powder and publishable results. Don't take in their part files or build data, and classify powder before it ships to a printer abroad (1C111 rules out anything ≥ 97 % Al without a licence) |
@@ -180,8 +183,43 @@ access to DOE computing facilities.
 
 ## The other VCL repos
 
-The alloy-side repos (caliber, powder-doser, custom-induction-furnace, structural-alloy-sdl-workshop,
-robot-arms and the CubOS fork) are still being swept; they will be added here.
+**The alloy-side repos** are caliber, powder-doser, custom-induction-furnace,
+structural-alloy-sdl-workshop, robot-arms and the CubOS fork. None of them discusses export control, and
+none of their `CLAUDE.md` files has DAL's public-repo rules. What matters:
+- **The custom induction furnace matches 2B226 on paper.** `custom-induction-furnace/paper/paper.tex`
+  publishes a "6 kW solid-state induction generator", a 2.5 in coil, high vacuum, and work up to 2500 °C.
+  - That meets all three 2B226.a parameters, which makes it a nuclear-nonproliferation (NP) control.
+  - The published design isn't subject to the EAR. The furnace itself would need a licence to ship to
+    many countries, though not to Poland or Sweden.
+  - The rePOWDER's induction module could meet 2B226 too, if its generator is 5 kW or more. Add both to
+    the classification list.
+- **The planned alloy families include the 1C002 systems.**
+  [caliber #12](https://github.com/vertical-cloud-lab/caliber/issues/12#issuecomment-5496886807) lists
+  Al–Zn–Mg–Cu (7xxx-like) and Al–Li–Cu, plus Al–Zr–Er–Sc on a 99.99 % base.
+  - Gas-atomized 7xxx powder is the clearest 1C002.c case the lab could buy.
+  - Lean alloys on a 4N base can stay at 97 % Al or more, which makes them 1C111.a.1 when fine.
+- **Rocket-propellant wording.** An unfunded NASA Space Grant proposal in powder-doser
+  (`proposals/byu-nasa-space-grant-2026/proposal.tex`) offers the doser for "solid and hybrid rocket
+  propellant formulation".
+  - It is wording only today.
+  - Energetics is the one application that would bring in USML Category V and the MT propellant-equipment
+    entries. Check with BYU before taking that direction.
+- **Powder moving around.**
+  - The NAB plan sends 0.5 kg to Utah and 2 kg to Mines. These are domestic moves, so not exports.
+  - Labman, in the UK, offered to test the lab's powders. The UK is one of the three destinations exempt
+    from MT licences, but the powder still needs classifying first.
+- **More material made public by mistake.** None of these is export-controlled, but DAL's rules would keep
+  all of them out:
+  - Tactiq and ChatGPT share links;
+  - a public Box folder link;
+  - a personal e-mail address in a data-log filename;
+  - Chinese vendor invoices with staff names, prices and bank details in `custom-induction-furnace/docs/quotes/`;
+  - restated AMAZEMET manual pages on a robot-arms branch;
+  - a committed session transcript on a powder-doser branch that lists the lab's private repos.
+- **Status recorded on a robot-arms branch.** A survey there (`docs/update-2026-11/surveys/dal.md`)
+  records that AFOSR declined the YIP white paper, and that the ONR YIP was submitted and is pending.
+  It is the only place in these six repos that names DoD sponsors.
+- **The CubOS fork** has nothing lab-specific.
 
 The other 15 repos have no ITAR or EAR material, no CUI or contract markings, and no defense or NASA
 award. They are tensegrity-optimization, digital-wetlab, electrolysis-ast, streamingLambda, vclv,
@@ -279,14 +317,18 @@ The proposed rule, now in DAL's `CLAUDE.md` under "This repository is public":
 
 ## Recommended steps
 
-1. **Meet BYU's export-control office**, ideally before December 4. That is the Research Administration
+1. **Meet BYU's export-control office**, before the Xact Metal purchase and before any ONR award. That is the Research Administration
    Office (Sponsored Projects). Its [policies page](https://web.archive.org/web/20260611002213/https://spo.byu.edu/policies)
    lists the "Export Control and Fundamental Research Policy", its procedures, the TCP template and an
    ITAR-EAR information sheet. The policy itself is behind BYU sign-in. Bring this file and ask for:
    - a fundamental-research determination for the lab's current projects (Genesis, ONR, AFOSR,
      internal);
-   - classifications for the rePOWDER (1B102?), the lab's ≥ 97 % Al powders (1C111.a.1), the desktop
-     LPBF if it gets closed-loop control (2B910), and the Xact Metal access package;
+   - classifications for:
+     - the rePOWDER (1B102?) and its induction module (2B226?);
+     - the custom induction furnace (2B226);
+     - the lab's ≥ 97 % Al powders (1C111.a.1);
+     - the desktop LPBF if it gets closed-loop control (2B910);
+     - the Xact Metal access package;
    - whether anything needs a technology control plan. The likely candidate is Xact's access package,
      if any lab member's most recent citizenship or permanent residency is in a D:1 or D:5 country;
    - whether BYU is registered with DDTC. It only matters if an ITAR licence is ever needed;
@@ -320,6 +362,6 @@ The proposed rule, now in DAL's `CLAUDE.md` under "This repository is public":
   run.
 - **Other channels:** Slack, Box, e-mail, and the physical lab.
 - **Award documents.** The ONR, AFOSR and DARPA award terms don't exist yet.
-- **Branches and attachments.** 359 of byu-vcl's 368 branches weren't opened, and neither were PDFs,
-  images and videos.
+- **Branches and attachments.** 359 of byu-vcl's 368 branches weren't opened. Images and videos weren't
+  inspected anywhere, and byu-vcl's PDFs weren't read.
 - **Classification.** Every classification here is a reading of the CCL text, not a determination.
