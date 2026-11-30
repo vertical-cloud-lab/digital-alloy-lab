@@ -1,29 +1,39 @@
-"""Four slide-ready periodic tables: three familiar printable Al alloys, then the
-FLAIME search space that covers them.
+"""Five slide-ready periodic tables: four familiar printable Al alloys, then the
+FLAIME search space that covers them, with one deliberate exception.
 
     1. AlSi10Mg      periodic_table_slide_1_alsi10mg.png
     2. Scalmalloy    periodic_table_slide_2_scalmalloy.png
     3. Al-HS1        periodic_table_slide_3_al_hs1.png
-    4. Search space  periodic_table_slide_4_search_space.png
+    4. 7A77.60L      periodic_table_slide_4_7a77.png
+    5. Search space  periodic_table_slide_5_search_space.png
 
 Each slide is a standard 18-column periodic table with the lanthanide and actinide
 rows. Elements that are not used are plain light-gray tiles. A used element is
 filled by its wt% and prints its symbol and that number. Al is the balance: it is
 drawn in neutral gray, off the blue scale, and its wt% is printed on the tile.
 
-All four slides share one colormap and one normalization, imported from
-render_periodic_table_bounds.py (the strip), and the same color bar, so slide 4
-reads as the envelope of slides 1-3. Slide 4 outlines (in orange) every element
-that appears in any of the three alloys.
+All five slides share one colormap and one normalization, imported from
+render_periodic_table_bounds.py (the strip), and the same color bar, so slide 5
+reads as the envelope of slides 1-4. Slide 5 outlines (in orange) every element
+that appears in any of the four alloys.
+
+The one exception is on purpose: 7A77.60L's Zr midpoint (1.65 wt%) is above the
+1 wt% Zr maximum, which shows a known printable alloy sitting just outside the
+box. Slide 4 shows that Zr tile on the shared scale like any other. Slide 5 gives
+Zr a dashed outline instead of a solid one, and a callout next to it, drawn over
+unused (gray) tiles only. An alloy declares such elements in `exceeds`; any other
+element outside the bounds, or a declared one that is not outside, is an error.
 
 Compositions
 ------------
 * The alloy's nominal composition, or the midpoint of its registered range where
-  no nominal is listed (AlSi10Mg and Scalmalloy, as in the companion figure).
+  no nominal is listed (AlSi10Mg and Scalmalloy, as in the companion figure, and
+  7A77.60L, whose HRL data sheet and Aluminum Association registration give
+  ranges only).
 * Intentional additions only: an element counts when the registration sets a
   minimum for it, or the source lists it as an addition. Impurity limits (Fe <=
-  0.55 in EN AC-43000, or the Fe and Si that Arena et al. call impurities) are
-  neither shown nor judged.
+  0.55 in EN AC-43000, the Fe and Si that Arena et al. call impurities, or Cr <
+  0.1 in 7A77.60L) are neither shown nor judged.
 * Al is the balance, 100 - sum(additions shown).
 
 Format: 1920 x 1080 px at 144 dpi, so 2 px = 1 pt; Times New Roman; no title (the
@@ -39,8 +49,10 @@ Checks (the script exits non-zero if any fails):
     ink bounding box measured);
   * every filled tile's pixel color matches the color bar's pixel color at its
     value, and the strip's CMAP(NORM(value));
-  * slide 4 prints every maximum in alloy_element_bounds.csv, and each alloy on
-    slides 1-3 is inside those per-element bounds;
+  * slide 5 prints every maximum in alloy_element_bounds.csv, and each alloy on
+    slides 1-4 is inside those per-element bounds, except the elements it
+    declares in `exceeds` (which must be outside them);
+  * the slide 5 callout covers only unused tiles, and its text stays inside it;
   * AlSi10Mg and Scalmalloy match alloy_designations_vs_bounds.csv.
 """
 
@@ -87,9 +99,11 @@ PT_SYMBOL = 28  # element symbols (>= 28 pt)
 PT_NUMBER = 21  # wt% on tiles (>= 20 pt)
 PT_BAR_TITLE = 22  # color-bar title (>= 20 pt)
 PT_BAR_LABEL = 21  # color-bar tick labels and the Al key (>= 20 pt)
-PT_LEGEND = 21  # slide 4 outline legend
+PT_LEGEND = 21  # slide 5 outline legend
+PT_NOTE = 21  # slide 5 callout next to an element above its maximum
 PT_SOURCE = 14  # source line, small, bottom-left corner
-MIN_PT = {"symbol": 28, "number": 20, "bar": 20, "legend": 20, "source": 12}
+MIN_PT = {"symbol": 28, "number": 20, "bar": 20, "legend": 20, "note": 20,
+          "source": 12}
 
 # Tile grid: 18 columns x 7 periods, then the f-block rows (La-Lu, Ac-Lr) under
 # groups 3-17 after a small gap.
@@ -103,8 +117,13 @@ F_GAP = 16
 UNUSED_FILL = "#e8e8e8"  # plain light gray
 AL_FILL = "#5a5a5a"  # neutral gray: Al is the balance, off the blue scale
 AL_EDGE = "#3d3d3d"
-OUTLINE = "#f47230"  # slide 4: element appears in one of the three alloys
+OUTLINE = "#f47230"  # slide 5: element appears in one of the four alloys
 OUTLINE_LW_PX = 5
+# Slide 5: an element above its maximum in one alloy. Same orange (it is still in
+# the alloys), dashed instead of solid. Dash and gap in px.
+EXCEED_DASH_PX = (13, 7)
+NOTE_GAP_PX = 14  # gap between the outlined tile and its callout box
+NOTE_PAD_X = 14  # minimum text inset inside the callout box
 BAR_EDGE = "#c2c2c2"
 SHOW_UNUSED_SYMBOLS = False  # True prints faint symbols on the gray tiles
 
@@ -152,6 +171,7 @@ BAR_TICKS = [0, 2, 4, 6, 8, 10, 12]
 AL_KEY_X0, AL_KEY_X1 = 985, 1055  # Al key swatch, right of the bar's 12 end
 AL_KEY_LABEL_X = 1067  # 'balance', right of the swatch, on the bar's line
 LEGEND_BASELINE = 314
+# 7A77.60L's Zr is shown only on slides 4 and 5; nothing else on the grid moves.
 
 # ----------------------------------------------------------------------------
 # Alloys (wt%). `ranges`: registered (min, max) of each intentional addition.
@@ -196,12 +216,29 @@ ALLOYS = [
             "impurities, are not shown. Al is the balance: 100 − the additions shown.",
         ],
     ),
+    dict(
+        key="7a77", name="7A77.60L",
+        nominal={"Zn": 5.3, "Mg": 2.35, "Cu": 1.6, "Zr": 1.65},
+        ranges={"Zn": (4.5, 6.1), "Mg": (1.8, 2.9), "Cu": (1.1, 2.1),
+                "Zr": (0.5, 2.8)},
+        # Zr 1.65 > the 1 wt% Zr maximum: kept on purpose (see the docstring).
+        exceeds={"Zr"},
+        source=[
+            "Composition: 7A77.60L (HRL Laboratories), HRL 7A77 data sheet and "
+            "Aluminum Association registration: Zn 4.5–6.1, Mg 1.8–2.9, "
+            "Cu 1.1–2.1, Zr 0.5–2.8 wt%.",
+            "No nominal is listed, so the tiles show the midpoints. Cr (< 0.1 wt%) "
+            "is an impurity-level limit and is not shown. "
+            "Al is the balance: 100 − the additions shown.",
+        ],
+    ),
 ]
 SEARCH_SOURCE = [
     "Search space: FLAIME per-element bounds (issue 71, alloy_element_bounds.csv). "
     "Each element is searched from 0 wt% up to the value on its tile.",
-    f"Al is the balance, at least {fmt_wt(AL_MIN)} wt%. Every element of "
-    "AlSi10Mg, Scalmalloy and Al-HS1 is inside these bounds.",
+    f"Al is the balance, at least {fmt_wt(AL_MIN)} wt%. AlSi10Mg, Scalmalloy and "
+    "Al-HS1 are inside these bounds, and so is 7A77.60L except for Zr "
+    "(1.65 wt%, dashed outline).",
 ]
 
 
@@ -251,7 +288,12 @@ def draw_tile(ax, key, fill, edge, texts, tiles, symbol=None, number=None,
         texts.append(dict(artist=t, role="number", tile=key))
 
 
-def draw_outline(ax, key):
+def dashes(lw_px):
+    """Dash pattern for a patch: matplotlib scales dashes by the linewidth."""
+    return (0, tuple(d / lw_px for d in EXCEED_DASH_PX))
+
+
+def draw_outline(ax, key, dashed=False):
     x, y = POS[key]
     # Drawn in the gap around the tile (the tile's text keeps its full margin);
     # it stops 1 px short of the neighbouring tile.
@@ -259,7 +301,50 @@ def draw_outline(ax, key):
     ax.add_patch(Rectangle((x - off, y - off), TILE_W + 2 * off, TILE_H + 2 * off,
                            facecolor="none", edgecolor=OUTLINE,
                            linewidth=px_to_pt(OUTLINE_LW_PX), zorder=3,
-                           joinstyle="miter"))
+                           joinstyle="miter", capstyle="butt",
+                           linestyle=dashes(OUTLINE_LW_PX) if dashed else "solid"))
+
+
+def draw_exceed_note(ax, texts, notes, key, lines):
+    """Callout to the right of tile `key`, over the unused tiles beside it.
+
+    A short solid connector joins the tile's dashed outline to a white box with
+    the same dashed edge. Returns nothing; records the box in `notes` and the
+    texts (role 'note', each bound to stay inside the box) in `texts`.
+    """
+    x, y = POS[key]
+    off = OUTLINE_LW_PX
+    bx0 = x + TILE_W + off + NOTE_GAP_PX
+    by0, by1 = y + 3, y + TILE_H - 3
+    baselines = [y + 45, y + 86]
+    arts = []
+    for line, base in zip(lines, baselines):
+        t = ax.text(bx0, base, line, ha="center", va="baseline",
+                    fontsize=PT_NOTE, color=INK_PRIMARY, zorder=6)
+        arts.append(t)
+    # Width: the widest line plus padding, then out to the right edge of the
+    # tile column it ends in, so the box lines up with the grid. Text centered.
+    fig = ax.figure
+    fig.canvas.draw()
+    inv = ax.transData.inverted()
+    width = max(np.ptp(inv.transform(a.get_window_extent().get_points())[:, 0])
+                for a in arts)
+    need = bx0 + width + 2 * NOTE_PAD_X
+    col = int(np.ceil((need - LEFT - TILE_W) / PITCH_X))
+    bx1 = LEFT + col * PITCH_X + TILE_W
+    for a in arts:
+        a.set_x((bx0 + bx1) / 2)
+    box = (bx0, by0, bx1, by1)
+    ax.add_patch(Rectangle((bx0, by0), bx1 - bx0, by1 - by0, facecolor="white",
+                           edgecolor=OUTLINE, linewidth=px_to_pt(3), zorder=5,
+                           joinstyle="miter", capstyle="butt",
+                           linestyle=dashes(3)))
+    ym = y + TILE_H / 2
+    ax.plot([x + TILE_W + off / 2, bx0], [ym, ym], color=OUTLINE,
+            linewidth=px_to_pt(3), solid_capstyle="butt", zorder=5)
+    for a in arts:
+        texts.append(dict(artist=a, role="note", inside=box))
+    notes.append(dict(key=key, rect=box))
 
 
 def draw_color_bar(ax, texts, title):
@@ -303,10 +388,15 @@ def draw_source(ax, texts, lines):
         texts.append(dict(artist=t, role="source"))
 
 
-def render_slide(values, al_label, bar_title, source_lines, outline=()):
-    """values: {element: wt%} for the filled tiles (not Al)."""
+def render_slide(values, al_label, bar_title, source_lines, outline=(),
+                 legend=None, exceed=None):
+    """values: {element: wt%} for the filled tiles (not Al).
+
+    exceed: {element: [note lines]} -- outlined dashed, with a callout.
+    """
+    exceed = exceed or {}
     fig, ax = new_canvas()
-    texts, tiles = [], {}
+    texts, tiles, notes = [], {}, []
     for key in POS:
         if key == "Al":
             draw_tile(ax, key, AL_FILL, AL_EDGE, texts, tiles, symbol="Al",
@@ -324,7 +414,9 @@ def render_slide(values, al_label, bar_title, source_lines, outline=()):
                 ax.text(x + TILE_W / 2, y + 45, key, ha="center", va="baseline",
                         fontsize=PT_SYMBOL, fontweight="bold", color="#c4c4c4")
     for key in outline:
-        draw_outline(ax, key)
+        draw_outline(ax, key, dashed=key in exceed)
+    for key, lines in exceed.items():
+        draw_exceed_note(ax, texts, notes, key, lines)
     draw_color_bar(ax, texts, bar_title)
     if outline:
         lx0, lx1 = BAR_X0, BAR_X0 + 52
@@ -332,13 +424,13 @@ def render_slide(values, al_label, bar_title, source_lines, outline=()):
         ax.add_patch(Rectangle((lx0, ly0), lx1 - lx0, ly1 - ly0, facecolor=UNUSED_FILL,
                                edgecolor=OUTLINE, linewidth=px_to_pt(OUTLINE_LW_PX),
                                zorder=3))
-        t = ax.text(lx1 + 14, LEGEND_BASELINE, "In AlSi10Mg, Scalmalloy or Al-HS1",
+        t = ax.text(lx1 + 14, LEGEND_BASELINE, legend,
                     ha="left", va="baseline", fontsize=PT_LEGEND, color=INK_PRIMARY)
         texts.append(dict(artist=t, role="legend"))
     draw_source(ax, texts, source_lines)
     ax.set_xlim(0, W_PX)
     ax.set_ylim(H_PX, 0)
-    return fig, ax, texts, tiles
+    return fig, ax, texts, tiles, notes
 
 
 # ----------------------------------------------------------------------------
@@ -369,7 +461,7 @@ def overlaps(a, b, pad=0):
                 a[3] + pad <= b[1] or b[3] + pad <= a[1])
 
 
-def check_slide(name, fig, texts, tiles, expected_numbers, problems):
+def check_slide(name, fig, texts, tiles, expected_numbers, problems, notes=()):
     # Fonts and sizes.
     for t in texts:
         art = t["artist"]
@@ -416,11 +508,24 @@ def check_slide(name, fig, texts, tiles, expected_numbers, problems):
             for r in bar_rects:
                 if overlaps(box, r, pad=4):
                     problems.append(f"{label} touches the color bar")
+    # A callout may sit only on unused tiles, clear of every used tile and its
+    # outline (outlines reach OUTLINE_LW_PX outside the tile), and on the canvas.
+    for n in notes:
+        r = n["rect"]
+        if r[0] < 4 or r[1] < 4 or r[2] > W_PX - 4 or r[3] > H_PX - 4:
+            problems.append(f"{name}: callout for {n['key']} runs off the canvas: {r}")
+        for k, tile in tiles.items():
+            if tile["fill"] != UNUSED_FILL and overlaps(r, tile["rect"],
+                                                        pad=OUTLINE_LW_PX + 1):
+                problems.append(f"{name}: callout for {n['key']} covers used tile {k}")
+        for t in texts:
+            if t.get("inside") != r and t["ink"] is not None and \
+                    overlaps(t["ink"], r, pad=4):
+                problems.append(f"{name}: callout for {n['key']} covers "
+                                f"'{t['artist'].get_text()[:30]}'")
     for a, b in combinations(texts, 2):
         if a["ink"] is None or b["ink"] is None:
             continue
-        if a.get("inside") or b.get("inside"):
-            continue  # the Al key text sits on its swatch by design
         if overlaps(a["ink"], b["ink"], pad=4):
             problems.append(f"{name}: '{a['artist'].get_text()[:30]}' and "
                             f"'{b['artist'].get_text()[:30]}' collide: {a['ink']} {b['ink']}")
@@ -467,9 +572,17 @@ def check_inputs(problems):
                 lo, hi = a["ranges"][el]
                 if not lo <= v <= hi:
                     problems.append(f"{a['name']} {el}: {v} outside {lo}-{hi}")
-            if not LOWER_BOUNDS[el] <= v <= UPPER_BOUNDS[el]:
+            inside = LOWER_BOUNDS[el] <= v <= UPPER_BOUNDS[el]
+            declared = el in a.get("exceeds", ())
+            if not inside and not declared:
                 problems.append(f"{a['name']} {el} = {v} is outside the search bounds "
-                                f"0-{fmt_wt(UPPER_BOUNDS[el])}; slide 4 would not cover it")
+                                f"0-{fmt_wt(UPPER_BOUNDS[el])}; slide 5 would not cover it")
+            if inside and declared:
+                problems.append(f"{a['name']} {el} = {v} is declared in `exceeds` but "
+                                f"is inside 0-{fmt_wt(UPPER_BOUNDS[el])}")
+        for el in a.get("exceeds", ()):
+            if el not in a["nominal"]:
+                problems.append(f"{a['name']}: `exceeds` names {el}, not an addition")
         al = 100.0 - sum(a["nominal"].values())
         if al < AL_MIN:
             problems.append(f"{a['name']}: Al {al:.2f} < {AL_MIN}")
@@ -486,29 +599,39 @@ def main():
     problems = []
     check_inputs(problems)
     union = sorted({el for a in ALLOYS for el in a["nominal"]} | {"Al"})
+    names = [a["name"] for a in ALLOYS]
+    legend = "In " + ", ".join(names[:-1]) + " or " + names[-1]
+    exceed = {}
+    for a in ALLOYS:
+        for el in sorted(a.get("exceeds", ())):
+            assert el not in exceed, f"{el} exceeds in more than one alloy"
+            exceed[el] = [f"{a['name']}: {fmt_alloy_wt(a['nominal'][el])} wt%",
+                          "above this maximum"]
     slides = []
     for i, a in enumerate(ALLOYS, start=1):
         al = 100.0 - sum(a["nominal"].values())
         slides.append(dict(
             out=HERE / f"periodic_table_slide_{i}_{a['key']}.png", name=a["name"],
             values=a["nominal"], al_label=fmt_al(al), bar_title="Nominal wt%",
-            source=a["source"], outline=(),
+            source=a["source"], outline=(), legend=None, exceed=None,
             expected={**{el: fmt_alloy_wt(v) for el, v in a["nominal"].items()},
                       "Al": fmt_al(al)},
         ))
     search = {el: v for el, v in UPPER_BOUNDS.items() if el != "Al"}
     al_label = f"≥{fmt_wt(AL_MIN)}"
     slides.append(dict(
-        out=HERE / "periodic_table_slide_4_search_space.png", name="Search space",
+        out=HERE / f"periodic_table_slide_{len(ALLOYS) + 1}_search_space.png",
+        name="Search space",
         values=search, al_label=al_label, bar_title="Maximum wt% searched",
-        source=SEARCH_SOURCE, outline=union,
+        source=SEARCH_SOURCE, outline=union, legend=legend, exceed=exceed,
         expected={**{el: fmt_wt(v) for el, v in search.items()}, "Al": al_label},
     ))
     for s in slides:
         print(f"{s['name']}: {s['out'].name}")
-        fig, ax, texts, tiles = render_slide(s["values"], s["al_label"], s["bar_title"],
-                                             s["source"], s["outline"])
-        check_slide(s["name"], fig, texts, tiles, s["expected"], problems)
+        fig, ax, texts, tiles, notes = render_slide(
+            s["values"], s["al_label"], s["bar_title"], s["source"], s["outline"],
+            s["legend"], s["exceed"])
+        check_slide(s["name"], fig, texts, tiles, s["expected"], problems, notes)
         fig.savefig(s["out"], dpi=DPI, facecolor="white")
         plt.close(fig)
         with Image.open(s["out"]) as im:  # opaque RGB for slide software
@@ -516,7 +639,8 @@ def main():
         rgb.save(s["out"], optimize=True)
         if rgb.size != (W_PX, H_PX):
             problems.append(f"{s['out'].name} is {rgb.size}, not {(W_PX, H_PX)}")
-    print("Outlined on slide 4:", ", ".join(union))
+    print(f"Outlined on slide {len(ALLOYS) + 1}:", ", ".join(union),
+          "| dashed (above its maximum):", ", ".join(exceed) or "none")
     if problems:
         print("\nPROBLEMS:")
         for p in problems:
