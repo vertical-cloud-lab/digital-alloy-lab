@@ -17,11 +17,12 @@ with the M50 module and reservoir M) into [`cad/img/sequence/`](cad/img/sequence
   2026-11-22), and 59df6d6, re-rendered with the real fasteners, at [youtu.be/ZGwjNoBWEmw](https://youtu.be/ZGwjNoBWEmw)
   (2026-11-19);
 - [`build-sheet.png`](cad/img/sequence/build-sheet.png): three key frames from each chapter.
-- **Version 4 (2026-11-30, 4K, for a talk) is on YouTube only:** see the next section. The committed `build.mp4` and the
+- **Version 4 (2026-11-30, 4K, for a talk) is on YouTube only, at [youtu.be/X_4BOucR8GU](https://youtu.be/X_4BOucR8GU):** see
+  the next section. The committed `build.mp4` and the
   GIFs are still version 3.1 (880 × 540).
 
-**Version 4, 2026-11-30: 4K, steady machining, faster early cuts, a natural person (on YouTube, public, subscribers not
-notified).** Re-rendered for a talk from version 3's build story on the current model, in answer to "higher resolution,
+**Version 4, 2026-11-30: 4K, steady machining, faster early cuts, a natural person:
+[youtu.be/X_4BOucR8GU](https://youtu.be/X_4BOucR8GU)** (public, subscribers not notified; version 3 left as it is). Re-rendered for a talk from version 3's build story on the current model, in answer to "higher resolution,
 a less weird looking human, no rotation jitter in the machining steps, and speed up some of the early machining steps"
 ([request](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7279628182),
 [reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7279641493)). The file is
