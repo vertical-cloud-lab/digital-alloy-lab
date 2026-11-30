@@ -56,6 +56,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.patches import Rectangle  # noqa: E402
+from PIL import Image  # noqa: E402
 
 from render_periodic_table_bounds import (  # noqa: E402
     AL_MIN,
@@ -191,8 +192,8 @@ ALLOYS = [
         source=[
             "Composition: Al-HS1 (Höganäs forAM®), Arena et al., "
             "Appl. Sci. 14, 4647 (2024), Table 1, doi:10.3390/app14114647.",
-            "Intentional additions only: the table's Fe 0.17 and Si 0.24 wt% are "
-            "impurities and are not shown. Al is the balance: 100 − the additions shown.",
+            "Intentional additions only: Fe 0.17 and Si 0.24 wt%, listed there as "
+            "impurities, are not shown. Al is the balance: 100 − the additions shown.",
         ],
     ),
 ]
@@ -510,11 +511,11 @@ def main():
         check_slide(s["name"], fig, texts, tiles, s["expected"], problems)
         fig.savefig(s["out"], dpi=DPI, facecolor="white")
         plt.close(fig)
-        from PIL import Image
-
-        with Image.open(s["out"]) as im:
-            if im.size != (W_PX, H_PX):
-                problems.append(f"{s['out'].name} is {im.size}, not {(W_PX, H_PX)}")
+        with Image.open(s["out"]) as im:  # opaque RGB for slide software
+            rgb = im.convert("RGB")
+        rgb.save(s["out"], optimize=True)
+        if rgb.size != (W_PX, H_PX):
+            problems.append(f"{s['out'].name} is {rgb.size}, not {(W_PX, H_PX)}")
     print("Outlined on slide 4:", ", ".join(union))
     if problems:
         print("\nPROBLEMS:")
