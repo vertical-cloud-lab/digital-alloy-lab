@@ -227,6 +227,7 @@ The FOA "strongly encourages" this organization:
 - [ ] **Letters of Support** (advisory/endorsement): Ames National Lab, Fehrmann Alloys, Taylor Sparks (U Utah), Ashley Spear, Adam Clare, Chris Stiles, Jae Hattrick-Simpers, Keith Brown
 - [ ] **Foreign connections disclosure**: AMAZEMET (Poland — verify registered address: Warsaw vs. Białystok), Thermo-Calc (Stockholm, Sweden)
 - [ ] **Export control assessment**: Verify no EAR/ITAR restrictions on data/technology sharing with AMAZEMET (Poland) and Thermo-Calc (Sweden); consult BYU export control office
+  - Scoped in [`export-control-review.md`](../export-control-review.md) (#305). Our own fundamental-research results can be shared freely. Powder samples need classifying first, and anything ≥ 97 % Al (ECCN 1C111.a.1, MT) needs a licence even for Poland. The BYU consult is still to do.
 
 ---
 
