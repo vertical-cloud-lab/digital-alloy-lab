@@ -114,20 +114,22 @@ ALLOYS = [
         nominal={"Mg": 4.7, "Sc": 0.76, "Mn": 0.45, "Zr": 0.30},
     ),
     dict(
-        name="Al-10Ce", sub="Zhou et al. 2020, LPBF", group="alce",
-        source=("Zhou et al., J. Mater. Sci. 55, 14611 (2020), "
+        name="Al-10Ce", sub="UCF, J. Mater. Sci. 2020, LPBF", group="alce",
+        source=("Laser powder bed fusion of Al-10 wt% Ce alloys, J. Mater. Sci. 55, 14611 (2020), "
                 "doi:10.1007/s10853-020-05037-z"),
         nominal={"Ce": 10.0},
     ),
     dict(
-        name="Al-11Ce-7Mg", sub="Sisco et al. 2021, LPBF", group="alce",
-        source=("Sisco et al., Sci. Rep. 11, 6953 (2021), "
+        name="Al-11Ce-7Mg", sub="ORNL, Sci. Rep. 2021, LPBF", group="alce",
+        source=("Microstructure and properties of additively manufactured Al-Ce-Mg alloys, "
+                "Sci. Rep. 11, 6953 (2021), "
                 "doi:10.1038/s41598-021-86370-4"),
         nominal={"Ce": 11.0, "Mg": 7.0},
     ),
     dict(
-        name="Al-10Ce-8Mn", sub="Plotkowski et al. 2020, LPBF", group="alce",
-        source=("Plotkowski et al., Acta Mater. 196, 595 (2020), "
+        name="Al-10Ce-8Mn", sub="ORNL, Acta Mater. 2020, LPBF", group="alce",
+        source=("Microstructure and properties of a high temperature Al-Ce-Mn alloy produced by "
+                "additive manufacturing, Acta Mater. 196, 595 (2020), "
                 "doi:10.1016/j.actamat.2020.07.014"),
         nominal={"Ce": 10.0, "Mn": 8.0},
     ),
@@ -292,11 +294,11 @@ def render():
     total_h = HEAD_H + body_h
 
     fig_w = 17.0
-    fig_h = fig_w * (total_h + 2.6) / (total_w + 0.4)
+    fig_h = fig_w * (total_h + 3.0) / (total_w + 0.4)
     fig = plt.figure(figsize=(fig_w, fig_h))
     ax = fig.add_axes([0.01, 0.01, 0.98, 0.98])
     ax.set_xlim(-0.2, total_w + 0.2)
-    ax.set_ylim(total_h + 1.45, -1.15)   # y grows downward; room for title + footer
+    ax.set_ylim(total_h + 1.85, -1.15)   # y grows downward; room for title + footer
     ax.set_aspect("equal")
     ax.axis("off")
 
@@ -389,8 +391,9 @@ def render():
         "(AlSi10Mg, Scalmalloy). Impurity-only limits (e.g. Fe \u2264 0.7 in 6061) are not "
         "shown or judged.",
         "Sources: Aluminum Association registrations (F357.0 nominal: SAE AMS 4289); EN 1706 "
-        "EN AC-43000; Nikon SLM Solutions Scalmalloy data sheet; Zhou et al. 2020; "
-        "Sisco et al. 2021; Plotkowski et al. 2020.",
+        "EN AC-43000; Nikon SLM Solutions Scalmalloy data sheet;",
+        "J. Mater. Sci. 2020 (Al-10Ce); Sci. Rep. 2021 (Al-11Ce-7Mg); Acta Mater. 2020 "
+        "(Al-10Ce-8Mn). Full citations with DOIs: alloy_designations_vs_bounds.csv.",
     ]
     for i, line in enumerate(foot):
         ax.text(0.05, fy + i * 0.4, line, fontsize=10, color=INK_SECONDARY, va="center")

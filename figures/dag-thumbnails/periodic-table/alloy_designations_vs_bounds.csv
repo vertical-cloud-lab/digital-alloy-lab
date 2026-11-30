@@ -34,11 +34,11 @@ Scalmalloy,Sc,0.76,0.68,0.84,0-0.8,True,0-0.8,True,"APWORKS alloy, no AA registr
 Scalmalloy,Mn,0.45,0.2,0.7,0-5,True,0-5,True,"APWORKS alloy, no AA registration; powder spec from the Nikon SLM Solutions Scalmalloy data sheet; nominal = range midpoint"
 Scalmalloy,Zr,0.3,0.2,0.4,0-1,True,0-2,True,"APWORKS alloy, no AA registration; powder spec from the Nikon SLM Solutions Scalmalloy data sheet; nominal = range midpoint"
 Scalmalloy,Al,93.79,,,>= 85,True,>= 80,True,balance: 100 - sum of nominal additions
-Al-10Ce,Ce,10.0,,,0-6,False,0-12,True,"Zhou et al., J. Mater. Sci. 55, 14611 (2020), doi:10.1007/s10853-020-05037-z"
+Al-10Ce,Ce,10.0,,,0-6,False,0-12,True,"Laser powder bed fusion of Al-10 wt% Ce alloys, J. Mater. Sci. 55, 14611 (2020), doi:10.1007/s10853-020-05037-z"
 Al-10Ce,Al,90.0,,,>= 85,True,>= 80,True,balance: 100 - sum of nominal additions
-Al-11Ce-7Mg,Ce,11.0,,,0-6,False,0-12,True,"Sisco et al., Sci. Rep. 11, 6953 (2021), doi:10.1038/s41598-021-86370-4"
-Al-11Ce-7Mg,Mg,7.0,,,0-5,False,0-6,False,"Sisco et al., Sci. Rep. 11, 6953 (2021), doi:10.1038/s41598-021-86370-4"
+Al-11Ce-7Mg,Ce,11.0,,,0-6,False,0-12,True,"Microstructure and properties of additively manufactured Al-Ce-Mg alloys, Sci. Rep. 11, 6953 (2021), doi:10.1038/s41598-021-86370-4"
+Al-11Ce-7Mg,Mg,7.0,,,0-5,False,0-6,False,"Microstructure and properties of additively manufactured Al-Ce-Mg alloys, Sci. Rep. 11, 6953 (2021), doi:10.1038/s41598-021-86370-4"
 Al-11Ce-7Mg,Al,82.0,,,>= 85,False,>= 80,True,balance: 100 - sum of nominal additions
-Al-10Ce-8Mn,Ce,10.0,,,0-6,False,0-12,True,"Plotkowski et al., Acta Mater. 196, 595 (2020), doi:10.1016/j.actamat.2020.07.014"
-Al-10Ce-8Mn,Mn,8.0,,,0-5,False,0-5,False,"Plotkowski et al., Acta Mater. 196, 595 (2020), doi:10.1016/j.actamat.2020.07.014"
+Al-10Ce-8Mn,Ce,10.0,,,0-6,False,0-12,True,"Microstructure and properties of a high temperature Al-Ce-Mn alloy produced by additive manufacturing, Acta Mater. 196, 595 (2020), doi:10.1016/j.actamat.2020.07.014"
+Al-10Ce-8Mn,Mn,8.0,,,0-5,False,0-5,False,"Microstructure and properties of a high temperature Al-Ce-Mn alloy produced by additive manufacturing, Acta Mater. 196, 595 (2020), doi:10.1016/j.actamat.2020.07.014"
 Al-10Ce-8Mn,Al,82.0,,,>= 85,False,>= 80,True,balance: 100 - sum of nominal additions
