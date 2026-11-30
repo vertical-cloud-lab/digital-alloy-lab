@@ -7,7 +7,7 @@ Every deck part now has them. **Nothing has been printed yet.**
 
 **2026-11-30: the keys are now byu-vcl's clip-in key**
 ([vertical-cloud-lab/byu-vcl#354](https://github.com/vertical-cloud-lab/byu-vcl/issues/354)), as Ben
-asked on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7294170690).
+asked on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7294155975).
 The pockets in the parts haven't changed. The first keys were the stir module's: a pill that sat in its
 slot and was held there only by gravity.
 

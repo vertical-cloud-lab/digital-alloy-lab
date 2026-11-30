@@ -29,7 +29,7 @@ It was 28 pieces, 11.4 h and 326 g.
   as `make_h2d_plate.py` on the 9 November file. Rerun the script to confirm.
 
 **Re-sliced 2026-11-30 with the clip-in deck keys** from byu-vcl#354, for Ben on
-[#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7294170690)
+[#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7294155975)
 ([`../deck-keys.md`](../deck-keys.md#the-key)):
 - **The ten keys are new.** Each has the 10.4 mm pill Ben found fitted the deck's slots best, and
   latch arms that clip under the deck. Eight have the nub 0.05 mm a side over the parts' pockets:
