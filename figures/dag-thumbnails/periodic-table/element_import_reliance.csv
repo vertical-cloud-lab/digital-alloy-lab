@@ -1,0 +1,29 @@
+element,nir_2025_reported,basis,nir_used_pct,ge_80,how_used,note,origin,source
+Si,>50 (metal and ferrosilicon; metal alone >50),,50,False,"lower bound, used as stated",,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silicon.pdf
+Ce,67 (all rare-earth compounds and metals),,67,False,,,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf
+Zn,73,,73,False,,,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-zinc.pdf
+Mg,>75,,75,False,"lower bound, used as stated",,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-magnesium-metal.pdf
+Fe,net exporter (iron ore),,0,False,"net exporter, used as 0",,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-iron-ore.pdf
+Cu,57,,57,False,,,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-copper.pdf
+Sn,77,refined tin,77,False,,,added from the MCS 2026 chapter,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-tin.pdf
+Mn,100,,100,True,,,issue-277 element-criticality.csv,https://pubs.usgs.gov/myb/vol1/2023/myb1-2023-manganese.pdf
+Li,>50,,50,False,"lower bound, used as stated",,added from the MCS 2026 chapter,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lithium.pdf
+Ti,100 (sponge),,100,True,,,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-titanium.pdf
+Ni,41,,41,False,,,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-nickel.pdf
+Zr,<25 (ores and concentrates); net exporter of Zr metal,,25,False,"upper bound, used as stated",,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-zirconium-hafnium.pdf
+La,67,all rare-earth compounds and metals,67,False,,,added from the MCS 2026 chapter,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-rare-earths.pdf
+Pb,33,refined metal,33,False,,,added from the MCS 2026 chapter,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-lead.pdf
+Bi,92,,92,True,,,added from the MCS 2026 chapter,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-bismuth.pdf
+Co,79,,79,False,,,added from the MCS 2026 chapter,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cobalt.pdf
+B,net exporter,,0,False,"net exporter, used as 0",,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-boron.pdf
+Ag,77,,77,False,,,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-silver.pdf
+V,41,,41,False,,,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-vanadium.pdf
+Cr,79,,79,False,,,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-chromium.pdf
+Sc,100,,100,True,,,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-scandium.pdf
+O,,,,False,,no MCS 2026 chapter for oxygen,added (no MCS figure),
+Be,E,,0,False,"net exporter, used as 0",,added from the MCS 2026 chapter,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-beryllium.pdf
+Cd,<25,,25,False,"upper bound, used as stated",,added from the MCS 2026 chapter,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-cadmium.pdf
+Ca,,,,False,,no MCS 2026 chapter for calcium metal (the lime chapter covers CaO and Ca(OH)2),added (no MCS figure),
+Sr,100,celestite (strontium minerals),100,True,,,added from the MCS 2026 chapter,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-strontium.pdf
+In,100,,100,True,,,added from the MCS 2026 chapter,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-indium.pdf
+Al,60 (metal); bauxite >75,,60,False,,,issue-277 element-criticality.csv,https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf

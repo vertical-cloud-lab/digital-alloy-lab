@@ -1,6 +1,9 @@
-"""Five slide-ready periodic tables: four familiar printable Al alloys, then the
+"""Slide-ready periodic tables: every element registered aluminum alloys add (slide
+0, plain and with import reliance), four familiar printable Al alloys, then the
 FLAIME search space that covers them, with one deliberate exception.
 
+    0. Registered    periodic_table_slide_0_registered_elements.png
+                     periodic_table_slide_0_registered_elements_nir.png
     1. AlSi10Mg      periodic_table_slide_1_alsi10mg.png
     2. Scalmalloy    periodic_table_slide_2_scalmalloy.png
     3. Al-HS1        periodic_table_slide_3_al_hs1.png
@@ -36,6 +39,19 @@ Compositions
   0.1 in 7A77.60L) are neither shown nor judged.
 * Al is the balance, 100 - sum(additions shown).
 
+Slide 0 (registered elements)
+-----------------------------
+Each tile is the highest wt% that any active Aluminum Association registration
+(Teal, Pink and Purple Sheets) allows for an element it gives a range or a
+minimum, from aa_registered_element_maxima.csv (written by
+extract_aa_registered_maxima.py, which documents the rule). Elements limited
+only by a maximum (impurity limits) are not drawn. Values above the 12 wt% scale
+get the darkest color and print their real value; the bar's last label is "12+".
+The _nir version outlines in red (#C00000) every element whose 2025 U.S. net
+import reliance is at least 80% in USGS MCS 2026 (element_import_reliance.csv).
+A bound such as ">75" is used at its stated value; elements with no MCS figure
+are not outlined and are named in the footer.
+
 Format: 1920 x 1080 px at 144 dpi, so 2 px = 1 pt; Times New Roman; no title (the
 deck supplies it). Element symbols are at least 28 pt, wt% numbers and color-bar
 labels at least 20 pt. The top strip between H and He is left empty in case the
@@ -53,7 +69,11 @@ Checks (the script exits non-zero if any fails):
     slides 1-4 is inside those per-element bounds, except the elements it
     declares in `exceeds` (which must be outside them);
   * the slide 5 callout covers only unused tiles, and its text stays inside it;
-  * AlSi10Mg and Scalmalloy match alloy_designations_vs_bounds.csv.
+  * AlSi10Mg and Scalmalloy match alloy_designations_vs_bounds.csv;
+  * slide 0 prints every intentional element of aa_registered_element_maxima.csv
+    and no impurity-only one, and red-outlines exactly the elements that
+    element_import_reliance.csv marks >= 80%, with an import-reliance row (or
+    an explicit "no MCS figure" row) for every plotted element.
 """
 
 import sys
@@ -86,6 +106,10 @@ from render_periodic_table_bounds import (  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 COMPANION_CSV = HERE / "alloy_designations_vs_bounds.csv"
+REGISTERED_CSV = HERE / "aa_registered_element_maxima.csv"
+NIR_CSV = HERE / "element_import_reliance.csv"
+NIR_RED = "#C00000"  # MS&T deck red
+NIR_THRESHOLD = 80.0  # % U.S. net import reliance
 
 # ----------------------------------------------------------------------------
 # Canvas: 1920 x 1080 px at 144 dpi -> 1 pt = 2 px (a 13.33 x 7.5 in slide).
@@ -293,13 +317,13 @@ def dashes(lw_px):
     return (0, tuple(d / lw_px for d in EXCEED_DASH_PX))
 
 
-def draw_outline(ax, key, dashed=False):
+def draw_outline(ax, key, dashed=False, color=OUTLINE):
     x, y = POS[key]
     # Drawn in the gap around the tile (the tile's text keeps its full margin);
     # it stops 1 px short of the neighbouring tile.
     off = OUTLINE_LW_PX / 2
     ax.add_patch(Rectangle((x - off, y - off), TILE_W + 2 * off, TILE_H + 2 * off,
-                           facecolor="none", edgecolor=OUTLINE,
+                           facecolor="none", edgecolor=color,
                            linewidth=px_to_pt(OUTLINE_LW_PX), zorder=3,
                            joinstyle="miter", capstyle="butt",
                            linestyle=dashes(OUTLINE_LW_PX) if dashed else "solid"))
@@ -347,7 +371,9 @@ def draw_exceed_note(ax, texts, notes, key, lines):
     notes.append(dict(key=key, rect=box))
 
 
-def draw_color_bar(ax, texts, title):
+def draw_color_bar(ax, texts, title, over=False):
+    """over=True: values above VMAX are drawn at the top color; the last label
+    reads e.g. '12+'."""
     grad = np.linspace(0.0, VMAX, 1341)[None, :]
     ax.imshow(grad, extent=(BAR_X0, BAR_X1, BAR_Y1, BAR_Y0), cmap=CMAP, norm=NORM,
               aspect="auto", interpolation="nearest", zorder=2)
@@ -361,7 +387,8 @@ def draw_color_bar(ax, texts, title):
         x = bar_x(v)
         ax.plot([x, x], [BAR_Y1, BAR_Y1 + TICK_LEN], color=INK_SECONDARY,
                 linewidth=px_to_pt(2), solid_capstyle="butt", zorder=3)
-        t = ax.text(x, TICK_LABEL_BASELINE, fmt_wt(v), ha="center", va="baseline",
+        label = fmt_wt(v) + ("+" if over and v == VMAX else "")
+        t = ax.text(x, TICK_LABEL_BASELINE, label, ha="center", va="baseline",
                     fontsize=PT_BAR_LABEL, color=INK_PRIMARY)
         texts.append(dict(artist=t, role="bar"))
     # Al key: a swatch of the Al tile's gray just past the 12 end, off the scale.
@@ -389,7 +416,7 @@ def draw_source(ax, texts, lines):
 
 
 def render_slide(values, al_label, bar_title, source_lines, outline=(),
-                 legend=None, exceed=None):
+                 legend=None, exceed=None, outline_color=OUTLINE, bar_over=False):
     """values: {element: wt%} for the filled tiles (not Al).
 
     exceed: {element: [note lines]} -- outlined dashed, with a callout.
@@ -414,15 +441,15 @@ def render_slide(values, al_label, bar_title, source_lines, outline=(),
                 ax.text(x + TILE_W / 2, y + 45, key, ha="center", va="baseline",
                         fontsize=PT_SYMBOL, fontweight="bold", color="#c4c4c4")
     for key in outline:
-        draw_outline(ax, key, dashed=key in exceed)
+        draw_outline(ax, key, dashed=key in exceed, color=outline_color)
     for key, lines in exceed.items():
         draw_exceed_note(ax, texts, notes, key, lines)
-    draw_color_bar(ax, texts, bar_title)
+    draw_color_bar(ax, texts, bar_title, over=bar_over)
     if outline:
         lx0, lx1 = BAR_X0, BAR_X0 + 52
         ly0, ly1 = LEGEND_BASELINE - 28, LEGEND_BASELINE + 2
         ax.add_patch(Rectangle((lx0, ly0), lx1 - lx0, ly1 - ly0, facecolor=UNUSED_FILL,
-                               edgecolor=OUTLINE, linewidth=px_to_pt(OUTLINE_LW_PX),
+                               edgecolor=outline_color, linewidth=px_to_pt(OUTLINE_LW_PX),
                                zorder=3))
         t = ax.text(lx1 + 14, LEGEND_BASELINE, legend,
                     ha="left", va="baseline", fontsize=PT_LEGEND, color=INK_PRIMARY)
@@ -545,7 +572,7 @@ def check_slide(name, fig, texts, tiles, expected_numbers, problems, notes=()):
         bx = min(max(bar_x(v), BAR_X0 + 3), BAR_X1 - 3)
         bar_px = np.median(img[bar_y - 1:bar_y + 2, int(round(bx)) - 1:int(round(bx)) + 2]
                            .reshape(-1, 3), axis=0)
-        want = np.round(np.array(CMAP(NORM(v))[:3]) * 255)
+        want = np.round(np.array(CMAP(NORM(min(v, VMAX)))[:3]) * 255)
         d_bar = float(np.abs(tile_px - bar_px).max())
         d_map = float(np.abs(tile_px - want).max())
         ok = d_bar <= 12 and d_map <= 3
@@ -595,6 +622,77 @@ def check_inputs(problems):
                                 f"CSV {theirs}")
 
 
+REGISTERED_SOURCE = [
+    "Data: active Aluminum Association registrations: Teal Sheets (wrought, 2018 + "
+    "addenda), Pink Sheets (castings and ingot, 2025), Purple Sheets (powders, 2022).",
+    "Each tile: the highest wt% any registered alloy allows for an element it gives a "
+    "range or minimum. Max-only impurity limits are not shown. 12+: above the scale.",
+]
+
+
+def registered_slides(problems):
+    """Slide 0, plain and with >= 80% import reliance outlined, plus its checks."""
+    reg = pd.read_csv(REGISTERED_CSV)
+    values = {r.element: float(r.max_wt_pct) for r in reg.itertuples()
+              if r.kind == "intentional"}
+    impurity = sorted(r.element for r in reg.itertuples() if r.kind == "impurity_only")
+    for el in list(values) + impurity:
+        if el not in POS:
+            problems.append(f"slide 0: {el} has no tile")
+    if "Al" in values or "Al" in impurity:
+        problems.append("slide 0: Al is listed as an addition")
+    nir = pd.read_csv(NIR_CSV, dtype=str, keep_default_na=False)
+    nir_rows = {r.element: r for r in nir.itertuples()}
+    red, no_figure, bounds = [], [], []
+    for el in sorted(values) + ["Al"]:
+        r = nir_rows.get(el)
+        if r is None:
+            problems.append(f"slide 0: {el} has no row in {NIR_CSV.name}")
+            continue
+        if r.nir_used_pct == "":
+            no_figure.append(el)
+            if r.ge_80 == "True":
+                problems.append(f"slide 0: {el} has no MCS figure but ge_80 is True")
+            continue
+        v = float(r.nir_used_pct)
+        if (v >= NIR_THRESHOLD) != (r.ge_80 == "True"):
+            problems.append(f"slide 0: {el} ge_80={r.ge_80} disagrees with {v}%")
+        if r.nir_2025_reported[:1] in "<>":
+            bounds.append(f"{el} {r.nir_2025_reported.split()[0]}")
+        if v >= NIR_THRESHOLD and el != "Al":
+            red.append(el)
+    bounds.sort(key=lambda b: -float(b.split()[-1].strip("<>")))
+    extra = sorted(set(nir_rows) - set(values) - {"Al"})
+    if extra:
+        problems.append(f"slide 0: {NIR_CSV.name} has rows for unplotted {extra}")
+    count = len(values) + 1
+    print(f"Slide 0: {len(values)} intentional additions + Al = {count} tiles; "
+          f"{len(impurity)} more as max-only limits ({', '.join(impurity)}), not drawn.")
+    print(f"  >= {NIR_THRESHOLD:g}% import reliance: {', '.join(red)}; "
+          f"bounds used as stated: {', '.join(bounds)}; no MCS figure: "
+          f"{', '.join(no_figure)}")
+    nir_source = [
+        "Data: Aluminum Association registrations of active alloys (Teal Sheets 2018 "
+        "and addenda, Pink 2025, Purple 2022): highest wt% given as a range or minimum.",
+        f"Red: 2025 U.S. net import reliance ≥ {NIR_THRESHOLD:g}% (USGS MCS 2026). "
+        "Bounds count as stated: " + ", ".join(bounds) + " are not red. "
+        "No MCS figure: " + ", ".join(no_figure) + ".",
+    ]
+    expected = {**{el: fmt_alloy_wt(v) for el, v in values.items()}, "Al": "bal."}
+    common = dict(values=values, al_label="bal.", bar_title="Highest wt% registered",
+                  expected=expected, exceed=None, bar_over=True)
+    return [
+        dict(out=HERE / "periodic_table_slide_0_registered_elements.png",
+             name="Registered elements", source=REGISTERED_SOURCE, outline=(),
+             legend=None, outline_color=OUTLINE, **common),
+        dict(out=HERE / "periodic_table_slide_0_registered_elements_nir.png",
+             name="Registered elements, import reliance", source=nir_source,
+             outline=red, outline_color=NIR_RED,
+             legend=f"≥ {NIR_THRESHOLD:g}% U.S. net import reliance (USGS MCS 2026)",
+             **common),
+    ]
+
+
 def main():
     problems = []
     check_inputs(problems)
@@ -607,7 +705,7 @@ def main():
             assert el not in exceed, f"{el} exceeds in more than one alloy"
             exceed[el] = [f"{a['name']}: {fmt_alloy_wt(a['nominal'][el])} wt%",
                           "above this maximum"]
-    slides = []
+    slides = registered_slides(problems)
     for i, a in enumerate(ALLOYS, start=1):
         al = 100.0 - sum(a["nominal"].values())
         slides.append(dict(
@@ -630,7 +728,8 @@ def main():
         print(f"{s['name']}: {s['out'].name}")
         fig, ax, texts, tiles, notes = render_slide(
             s["values"], s["al_label"], s["bar_title"], s["source"], s["outline"],
-            s["legend"], s["exceed"])
+            s["legend"], s["exceed"], s.get("outline_color", OUTLINE),
+            s.get("bar_over", False))
         check_slide(s["name"], fig, texts, tiles, s["expected"], problems, notes)
         fig.savefig(s["out"], dpi=DPI, facecolor="white")
         plt.close(fig)
