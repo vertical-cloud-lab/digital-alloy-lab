@@ -98,8 +98,9 @@ Further notes on these entries:
 - **Fine Mg powder.** The lab already avoids fine Mg powder for safety
   ([#146](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/146#issuecomment-6353381062)),
   which also keeps it clear of 1C011 and Category V.
-- **Not on the lists.** Copper alloys (NAB, CuNi) have no entry. The USML's materials category (XIII)
-  has nothing for structural alloys or powders. Additive manufacturing appears nowhere in the USML.
+- **Not on the lists.** I found no CCL or USML entry for copper alloys such as NAB and CuNi. The USML's
+  materials category (XIII) covers ablatives, carbon/carbon and armour, with nothing for structural
+  alloys or powders. Additive manufacturing appears nowhere in the USML.
 
 ## DAL
 
@@ -109,8 +110,8 @@ Further notes on these entries:
 | [#260](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260), [#266](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266) | The desktop LPBF the lab is designing: fibre laser, argon after a vacuum pump-down, a co-axial photodiode, and a co-axial camera proposed | 2B910 if closed-loop control is added | The lab's own published design is not subject to the EAR. A built machine with closed-loop control would likely be 2B910: fine to build and run in Provo, but it needs a licence to ship anywhere. Keep vendor SDKs and licensed controller code out of the public repo |
 | byu-vcl [#367](https://github.com/vertical-cloud-lab/byu-vcl/issues/367#issuecomment-7047016487), [PR 371](https://github.com/vertical-cloud-lab/byu-vcl/pull/371); DAL [#152](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/152#issuecomment-6353386494), [#143](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/143#issuecomment-6353376784) | Charges are machined 5N Al cups; pure-Al runs and re-atomized pure Al are discussed; 17 % of a charge comes out under 63 µm | 1C111.a.1 for any powder that is ≥ 97 % Al, which includes pure Al and dilute alloys (Al-Zr, lean Al-Mn-Cr-Zr) | Making, using and publishing results about it is fine. Shipping it abroad, hand-carrying it to a conference, or giving it to a visitor to take home needs a licence first. AlSi10Mg, 4047 and Al-6Mg alloys are below 97 % Al and fall outside this entry |
 | [#285](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/285), [#275](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/275#issuecomment-7184529836), [#146](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/146#issuecomment-6353382076) | AlSi10Mg datasheets give 450–470 MPa UTS; the lab's Al-Mg-X candidates print at 448–484 MPa; powders come from Valimet and other vendors | 1C002.c (NS2) for gas-atomized powders | Ask each powder vendor for the ECCN. If it is 1C002.c, samples to Poland or Sweden need no licence but samples to D:1 countries such as China do. In-house ultrasonic powders probably fall outside 1C002.c, because the process isn't listed |
-| AMAZEMET rePOWDER | The atomizer in CB 154 | Possibly 1B102 (MT) | It stays in Provo, so day-to-day use isn't an export. Ask AMAZEMET for its EU and US classification. Shipping the unit or its modules out for repair would be an export to check first |
-| [#117](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/117), [#119](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/119), [#114](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/114), [#118](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/118) | ONR YIP (naval corrosion and copper DED), AFOSR YIP, DARPA DSO and ARO proposals | Award terms, not a list entry | DoD basic research on campus is normally fundamental research. The thing to check is the award: a publication-approval clause, a foreign-national restriction or a CUI requirement would take it out. Have BYU read the terms before accepting |
+| AMAZEMET rePOWDER | The ultrasonic atomizer | Possibly 1B102 (MT) | It stays in Provo, so day-to-day use isn't an export. Ask AMAZEMET for its EU and US classification. Shipping the unit or its modules out for repair would be an export to check first |
+| [#117](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/117), [#119](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/119), [#114](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/114), [#118](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/118) | ONR YIP (naval corrosion and copper DED), AFOSR YIP, DARPA DSO and ARO proposals | Award terms, not a list entry | DoD counts basic research (budget activity 1, formerly 6.1) as fundamental research wherever it's done, and applied research (6.2) when it's done on campus. The exception is "rare and exceptional circumstances" where 6.2 work "presents a high likelihood of disclosing performance characteristics of military systems or manufacturing technologies that are unique and critical to defense" and the award records restrictions ([USD(AT&L) memo, May 2010](https://www.ou.edu/content/dam/exportcontrol/documents/DoD%20Memo%20Re%20Fundamental%20Research%2005.2010.pdf), a university copy). The YIPs are basic research, so check DARPA's budget activity. In every case the award is what to check: a publication-approval clause, a foreign-national restriction or a CUI requirement would take the work out. Have BYU read the terms before accepting |
 | [#123](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/123#issuecomment-6238600373), [#280](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/280#issuecomment-7184279461), [#117](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/117#issuecomment-6228185233) | NAVSEA's draft CuNi AM specifications, NSWC Carderock's NAB reports, NAVSEA technical publications | DoD distribution statements, sometimes with the Arms Export Control Act warning | Public notices and Distribution A papers are fine. Anything marked B to F, or behind a login, stays out of the repos and the AI tools |
 | [#280](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/280#issuecomment-7184279461) | An agent reached navy.mil, NAVSEA, NAVAIR and SERDP through the CubXL Pi's tunnel; DTIC refused | Same | Public DoD pages are fine. A login page, a refusal or a distribution statement means stop, not try another route |
 | [#57](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/57) | Worldwide validation-printing contacts, including Relativity, Ursa Major, Rocket Lab and L3Harris | Their parts and build data are often ITAR (Category IV) or EAR 9x515 / 600-series | Send powder and publishable results. Don't take in their part files or build data, and classify powder before it ships to a printer abroad (1C111 rules out anything ≥ 97 % Al without a licence) |
@@ -179,8 +180,42 @@ access to DOE computing facilities.
 
 ## The other VCL repos
 
-The sweep of the other public repos (caliber, powder-doser, custom-induction-furnace, robot-arms,
-tensegrity-optimization, digital-wetlab and the rest) is still running and will be added here.
+The alloy-side repos (caliber, powder-doser, custom-induction-furnace, structural-alloy-sdl-workshop,
+robot-arms and the CubOS fork) are still being swept; they will be added here.
+
+The other 15 repos have no ITAR or EAR material, no CUI or contract markings, and no defense or NASA
+award. They are tensegrity-optimization, digital-wetlab, electrolysis-ast, streamingLambda, vclv,
+discussion-4, `.github`, and the forks CADSmith, PCBSchemaGen, LaMAGIC, ot2, opentrons, BambuStudio,
+partial_kgfn and MaterialsInformatics. What is worth knowing:
+- **The alloy proposals reach into digital-wetlab.** On
+  [PR 83](https://github.com/vertical-cloud-lab/digital-wetlab/pull/83)'s branch,
+  `grants/ot2-new-directions/README.md` plans to list the OT-2 in the ONR and AFOSR YIP equipment pages.
+  It plans NAB corrosion tests for the ONR YIP, and targets a DoD MURI topic, an ONR naval-corrosion BAA
+  and DLA strategic-materials BAAs.
+  - The same DoD award-terms check applies to whatever of that is funded.
+  - Foreign partners are under discussion: a University of Jena group, with NSF and DFG paying each side
+    ([digital-wetlab #4](https://github.com/vertical-cloud-lab/digital-wetlab/issues/4)), and an
+    AFOSR–Taiwan route noted as a weak fit.
+  - Fundamental research can be shared with partners abroad. Samples and third-party technology follow
+    the rules above.
+- **tensegrity-optimization is BYU-funded and makes ~50 mm plastic specimens.** Its proposal lists
+  "protective equipment (helmets, body armor)" as an application.
+  - That wording doesn't change anything.
+  - The line is ballistic protection: body armour and helmets at NIJ RF3 or above are USML Category X(a)
+    ([121.1](https://www.ecfr.gov/current/title-22/section-121.1)), and lower levels are EAR 1A005 or
+    1A613. If a sponsor ever asks for ballistic helmet or armour designs, check with BYU first.
+- **Bambu printing.** `claude-print.yml` in tensegrity-optimization and digital-wetlab drives Bambu's
+  cloud the same way. What gets printed there is test specimens, vial holders and camera mounts.
+- **More public livestreams.** The powder-doser camera streams publicly through streamingLambda
+  ([issue 8](https://github.com/vertical-cloud-lab/streamingLambda/issues/8#issuecomment-5135263452)).
+- **Found on the way, not export control:**
+  - a Tactiq "private transcript" link in
+    [tensegrity PR 76](https://github.com/vertical-cloud-lab/tensegrity-optimization/pull/76#issuecomment-5499997650);
+  - "public, non-expiring" Box folder links in tensegrity PRs 84 and 86 and
+    [digital-wetlab PR 84](https://github.com/vertical-cloud-lab/digital-wetlab/pull/84#issuecomment-7200675376);
+  - CVs committed in tensegrity-optimization.
+
+  DAL's public-repo rules would keep all of these out.
 
 ## Where controlled material can't go
 
@@ -206,7 +241,8 @@ More on these tools:
 - **A separate issue from export control.** BYU lists approved AI services and asks for a security
   review of any tool that handles non-public data
   ([BYU AI resources](https://web.archive.org/web/20260812143858/https://ai.byu.edu/resources)). Claude
-  isn't on the list. That is worth raising with BYU's Office of Information Technology on its own.
+  wasn't on that list in August 2026. That is worth raising with BYU's Office of Information
+  Technology on its own.
 
 If the lab ever takes on controlled work, BYU already has the route.
 - **The project:** it goes under a technology control plan from the Research Administration Office (RAO
