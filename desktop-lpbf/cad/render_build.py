@@ -1538,18 +1538,21 @@ def chapter_tray(st):
     # the tray is presented in the VLM's opening with its floor 857 mm above the room floor (byu-vcl PR 318): the person
     # stands on the room floor at the tray's right end, so the tray is at hip height
     floor_z = M.Z_TRAY - 857.0
-    px = ox + 640.0         # version 3: 420, where the 864 mm dimension line crossed his hand
-    RS.add_refs(st, "tray-person", RS.person((px, -150.0, floor_z), facing=(-1.0, -0.15, 0.0), pose="relaxed",
+    # version 4: 100 mm further out and 170 mm toward the front than version 3's (420, -150), where the 864 mm dimension
+    # line crossed his hand; the closing turn is aimed 40 mm further right, 180 mm lower and from 100 mm further back, so he
+    # stays in frame, feet included
+    px, py = ox + 520.0, -320.0
+    RS.add_refs(st, "tray-person", RS.person((px, py, floor_z), facing=(-1.0, -0.15, 0.0), pose="relaxed",
                                              colours=RS.SOFT_FACE)
-                + [(pv.Plane(center=(px, -150.0, floor_z), direction=(0, 0, 1), i_size=900, j_size=900), "#e3e7eb")],
-                [((px - 150.0, -500.0, floor_z + 30.0), "room floor, 857 mm below the tray")])
+                + [(pv.Plane(center=(px, py, floor_z), direction=(0, 0, 1), i_size=900, j_size=900), "#e3e7eb")],
+                [((px - 150.0, py - 350.0, floor_z + 30.0), "room floor, 857 mm below the tray")])
     RS.add_dims(st, "tray-dims", [((-ox, -oy, M.Z_TRAY), (ox, -oy, M.Z_TRAY), (0, -260.0, 0), None),
                                   ((ox, -oy, M.Z_TRAY), (ox, oy, M.Z_TRAY), (260.0, 0, 0), None),
                                   ((-ox, -oy, M.Z_TRAY), (-ox, -oy, bb.zmax), (-200.0, -200.0, 0), None)], font_size=13)
     with st.fine() as kf:            # version 3: a full turn in 36 frames (10 deg a frame); now 8 s, smooth
         n = nf(72) * kf
         for f in range(n):
-            st.cam((300.0, 0.0, -150.0), 4700, 28 + 360 * f / n, 18)
+            st.cam((340.0, 0.0, -330.0), 4800, 28 + 360 * f / n, 18)
             st.shot()
     RS.remove_refs(st, "tray-person")
     RS.remove_dims(st, "tray-dims")

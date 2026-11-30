@@ -17,6 +17,65 @@ with the M50 module and reservoir M) into [`cad/img/sequence/`](cad/img/sequence
   2026-11-22), and 59df6d6, re-rendered with the real fasteners, at [youtu.be/ZGwjNoBWEmw](https://youtu.be/ZGwjNoBWEmw)
   (2026-11-19);
 - [`build-sheet.png`](cad/img/sequence/build-sheet.png): three key frames from each chapter.
+- **Version 4 (2026-11-30, 4K, for a talk) is on YouTube only:** see the next section. The committed `build.mp4` and the
+  GIFs are still version 3.1 (880 × 540).
+
+**Version 4, 2026-11-30: 4K, steady machining, faster early cuts, a natural person (on YouTube, public, subscribers not
+notified).** Re-rendered for a talk from version 3's build story on the current model, in answer to "higher resolution,
+a less weird looking human, no rotation jitter in the machining steps, and speed up some of the early machining steps"
+([request](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7279628182),
+[reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7279641493)). The file is
+3840 × 2160 at 18 frames/s: 2 min 54 s, 3,132 frames, 122.7 MB (H.264, CRF 14). It isn't committed, since GitHub refuses
+files over 100 MB. Contact sheet, one frame every 5 s: [`build-v4-sheet.jpg`](cad/img/sequence/build-v4-sheet.jpg).
+
+- **What the jitter was.** All 1,840 frames of version 3 were pulled from the committed file at a979f31.
+  - In the machining chapter, every operation started its own 10–14° camera swing and snapped back for the next one.
+  - On the 4th axis, the camera cut between a far "index" view and a closer "cut" view, and was re-aimed at the part's
+    bounding box after every cut.
+  - Lathe parts spun 47° a frame, which at 9 frames/s reads as a wobble, and the cutter jumped to a new pseudo-random
+    spot every frame.
+  - The process and tray chapters had the same snap-back where two steps share a view, and the module's and the tray's
+    closing turns ran at 10–11° a frame.
+- **What changed in the renderer** (`render_build.py`, `render_machining.py`, `render_scale.py`, `render_low.py`; 7a92220
+  and the commit that adds this section):
+  - **Size:** `--res=3840x2160`; edge lines and 3-D labels scale with the frame height. `--stream=DIR` pipes frames
+    straight into ffmpeg, one file per chapter, so a 4K chapter never sits in memory, and logs every caption with its
+    first frame; the YouTube chapters are read off that log. `--concat-only` joins the chapters without re-encoding.
+  - **Captions:** drawn by PIL (Liberation Sans) on soft white panels and wrapped to the frame. Version 3's VTK text ran
+    off the right edge.
+  - **Machining camera:** one camera per setup, set from the part as it first sits in its fixture, with a short beat on
+    each new setup. The part moves only when the 4th axis indexes. Lathe parts don't spin, and the cutter follows a
+    serpentine.
+  - **Machining pace** (`render_machining.OP_FRAMES`): table and floor-plate operations take 4 frames (version 3: 12),
+    4th-axis cuts 5 (10) and the waterjet core 8 (12). The slug lifting out, the first 4th-axis cut and every index move
+    keep their pace. The module body's lathe and waterjet steps and the heater block, plate and piston head run about 2×
+    faster.
+  - **Smooth moves:** in stream mode ordinary shots are written twice, which keeps version 3's 9 frames/s pacing. The
+    camera moves in the kit chapter, the 4th axis's index turns, the slug, the module's half turn and the tray's full
+    turn are rendered at the full 18 frames/s. The two closing turns are slower (3.5 s and 8 s). Consecutive steps from
+    one view continue one orbit (`orbit_cam`).
+  - **The person:** MakeHuman's figure (since v3.1), posed with `pose="relaxed"`: arms closer in, palms turned in toward
+    the thighs (a new `twist` about the forearm), fingers loosely curled, and toned-down eyes (`SOFT_FACE`). At 4K the rest
+    pose's forward-facing palms and splayed fingers read as clawed hands, and the flat eye whites stared. In the tray
+    chapter he stands 100 mm further out and 170 mm further forward, clear of the 864 mm dimension line, and the closing
+    turn is aimed lower so he stays in frame, feet included.
+- **Model changes since version 3 that show:** the process fiber leaves the laser's rear panel, the 12U rack frame is
+  580 mm tall, the seventh inlet-plenum screw sits 8 mm along the flange, and the blade holder is 6 mm to the right.
+- **How it was rendered:** four processes side by side on the runner's 4 cores (process; machining; kit and module;
+  tray), 62 min wall-clock. Machining took 62 min, process 35, kit and module 24 + 14, and tray 19; the tray was then
+  rendered twice more (17 and 11 min) to reframe its closing turn. Each renderer peaked at 3.1 GB and each 4K encoder at
+  1.3 GB, so four at once came within 1 GB of the runner's 16 GB. The chamber's cuts again reproduce the frame and the
+  floor plate to 0.000 % in volume.
+- **Checked:**
+  - the contact sheet;
+  - one frame a second of the machining chapter: the camera holds within every setup, and the part turns only at the
+    four index moves;
+  - one frame every 1.5–2 s of the other chapters, the 4K captions at full size, and the closing frame.
+- **Lengths:** kit 20.2 s, machining 45.6 s (version 3: 82 s), module 29.0 s, process 58.6 s, tray 20.7 s.
+- **YouTube chapters:** two of version 3's eleven came out under YouTube's 10 s minimum (the frame's flat setups, 8 s; the
+  floor plate, 9 s), so version 4 has nine. The flat setups share a chapter with the 4th axis, and the floor plate with
+  the module body. The caption log they were read from is
+  [`build-v4-captions.json`](cad/img/sequence/build-v4-captions.json).
 
 **Re-rendered 2026-11-25 (round 6) on the merged model (a979f31),** before the upload of version 3:
 
