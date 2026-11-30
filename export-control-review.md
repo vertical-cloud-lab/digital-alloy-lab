@@ -227,10 +227,24 @@ EAR99 items need a licence only for:
 ### Property check: do common AM alloys meet the 1C002.b thresholds?
 
 1C002.c reaches a Ti, Ni or Nb powder only if parts made from it are "capable of" the 1C002.b
-properties. Three Edison literature searches were asked for the data. Their results go here, and the
-full answers are in [`edison-trajectories/export-control-alloys/`](edison-trajectories/export-control-alloys/).
+properties. Three Edison literature searches looked for the data. The full answers and
+trajectories are in [`edison-trajectories/export-control-alloys/`](edison-trajectories/export-control-alloys/).
 
-*Pending: the Edison searches were still running at the first push of this section.*
+No paper tests at exactly the 1C002.b conditions, so the table gives the closest data Edison found and
+my reading of it.
+
+| Alloy | 1C002.b test | Closest data | Reading |
+| --- | --- | --- | --- |
+| Ti-6Al-4V (AM) | 10,000 h at 450 °C under 200 MPa, or 10,000 cycles at 450 °C up to 400 MPa (R = 0) | EB-PBF Ti-6Al-4V ruptured after 519 h at 550 °C under 200 MPa, and after 92.7 h at 500 °C under 400 MPa (Bruno et al. 2025). LPBF tests at 450–650 °C lasted 120 s to 655 h (Viespoli et al. 2020). No test at 450 °C under 200 MPa, and no fatigue test at 450 °C | A Larson–Miller extrapolation of the 550 °C point (my calculation, C = 20) gives far more than 10,000 h at 450 °C, so "capable of" is plausible. Treat gas- or plasma-atomized Ti-6Al-4V as possibly 1C002.c until the vendor says otherwise |
+| γ-TiAl | None: it is a titanium aluminide (1C002.a.2) | — | Controlled as a material in any form. Its atomized powder is 1C002.c |
+| C-103 (Nb-10Hf-1Ti) | 10,000 h at 800 °C under 400 MPa, or 10,000 cycles at 700 °C up to 700 MPa | LPBF C-103 has a UTS of about 400 MPa at 800 °C and rolled C-103 about 240 MPa, read off a plot (Fayyazi et al. 2025) | 400 MPa is at or above its short-term strength, so it cannot last 10,000 h. C-103 powder is outside 1C002.c |
+| IN718 (AM) | 10,000 h at 650 °C under 676 MPa, or 10,000 cycles at 550 °C up to 1,095 MPa, *and* the cleanliness test | LPBF + HIP IN718 ruptured in 109–161 h at 650 °C under 690 MPa (McLouth 2020). HIPed atomized powder lasted 20–78 h (Habel 2001). In strain-controlled fatigue at 538 °C, one LPBF specimen ran 11,671 cycles at a peak of about 1,094 MPa, and three others failed at 4,660–7,765 cycles (Sausto et al. 2020) | Creep life falls far short, and fatigue life sits right at the line. That leaves the powder-cleanliness test to decide. A historical disk-powder specification allowed fewer than 20 ceramic particles per kg. No comparable count for AM powder was found |
+| IN625, Haynes 282, CM247LC, René 88DT, ME3, RR1000 | Same as IN718 | No data at these conditions | The PM disk alloys are what the entry was written for. Ask the vendor |
+
+The nonproliferation literature Edison found agrees with this reading. That includes Bajema's *Peril and
+Promise* (National Defense University, 2017), Cannon (2022) and an EU JRC dual-use crosswalk (2026).
+It treats maraging-steel powder as a gap that only catch-all, end-use controls cover. Maraging steel
+matters to them because it is a centrifuge material.
 
 Sources for this section:
 - the CCL entries named above (1C002, 1C011, 1C111, 1C116–1C118, 1C202, 1C216, 1C226–1C241, 1C999,
@@ -515,4 +529,6 @@ The proposed rule, now in DAL's `CLAUDE.md` under "This repository is public":
 - **Award documents.** The ONR, AFOSR and DARPA award terms don't exist yet.
 - **Branches and attachments.** 359 of byu-vcl's 368 branches weren't opened. Images and videos weren't
   inspected anywhere, and byu-vcl's PDFs weren't read.
+- **Alloy grades.** Vendor ECCNs for other alloys were read from one catalogue (Micron Metals). The
+  lab's own suppliers for copper and steel (McMaster-Carr and others) weren't checked.
 - **Classification.** Every classification here is a reading of the CCL text, not a determination.
