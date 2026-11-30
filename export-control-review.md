@@ -21,7 +21,8 @@ issues, PRs and comments) and the regulation text on eCFR, up to date as of 2026
 - **The EAR applies in a few specific places.** All of them are physical items or vendor know-how,
   not the lab's own results:
   - **Fine aluminium powder.** Spherical powder from the rePOWDER that is at least 97 % aluminium is
-    1C111.a.1, a missile-technology control, when 10 % or more of it is under 63 µm. That covers pure
+    1C111.a.1, a missile-technology control, when its mean size is under 200 µm and 10 % or more of it
+    is under 63 µm. That covers pure
     Al from the 5N charges and dilute alloys such as Al-Zr; byu-vcl PR 371 puts the share under 63 µm at
     17 %. Shipping it to almost any country needs a BIS licence, Poland and Sweden included.
   - **The atomizer.** The rePOWDER may itself be 1B102, which names "equipment usable for the
@@ -31,6 +32,9 @@ issues, PRs and comments) and the regulation text on eCFR, up to date as of 2026
   - **Metal AM machines.** A machine with co-axial or paraxial in-process monitoring *and* closed-loop
     control is 2B910, a control new in September 2024. That is very likely why Xact Metal raised
     "internationals" in [#133](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/133#issuecomment-6353368469).
+  - **Induction furnaces.** The custom induction furnace meets the parameters of 2B226, a
+    nuclear-nonproliferation control, and the rePOWDER's induction module might too. This matters only
+    if one ever ships.
 - **The lab's own research is outside both regimes while it stays fundamental research.** That means
   results meant for publication, no sponsor approval of what gets published, and no limit on who can
   work on it ([15 CFR 734.8](https://www.ecfr.gov/current/title-15/section-734.8);
