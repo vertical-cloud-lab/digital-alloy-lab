@@ -50,6 +50,7 @@ def loc_matrix(loc):
 
 
 MAT = dict(smooth_shading=True, specular=0.12, specular_power=10, ambient=0.25, diffuse=0.8)
+EDGE_W = 1.0     # feature-edge line width in pixels; render_build.py raises it with the frame size (--res)
 
 
 class Scene:
@@ -68,7 +69,7 @@ class Scene:
             if edges and p.opacity > 0.3:
                 fe = m.extract_feature_edges(feature_angle=40, boundary_edges=False, non_manifold_edges=False, manifold_edges=False)
                 if fe.n_points:
-                    e = self.pl.add_mesh(fe, color=(0.12, 0.13, 0.15), line_width=1.0, opacity=0.45)
+                    e = self.pl.add_mesh(fe, color=(0.12, 0.13, 0.15), line_width=EDGE_W, opacity=0.45)
             s = None
             if p.section:
                 c = m.clip(normal="-y", origin=(0, 0, 0), invert=True)

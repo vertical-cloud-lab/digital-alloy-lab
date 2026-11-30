@@ -65,7 +65,13 @@ PERSON_COLOURS = {"skin": "#c49a7e", "shirt": "#5f7186", "jeans": "#39465a", "sh
 POSES = {   # arm_out / arm_fwd: the upper arm's angle out from vertical to the side / forward (deg); elbow: forearm bend
     "stand": dict(arm_out=7.0, arm_fwd=4.0, elbow=12.0),          # arms hanging, hands beside the thighs
     "reach": dict(arm_out=3.0, arm_fwd=24.0, elbow=62.0),         # both hands forward at about waist height
+    # build video version 4 (2026-11-30): arms closer in, palms turned in toward the thighs and the fingers loosely curled.
+    # "stand" leaves the rest pose's palms facing forward with the fingers splayed, which read as clawed hands at 4K
+    "relaxed": dict(arm_out=4.0, arm_fwd=4.0, elbow=12.0, twist=55.0, curl=(22.0, 34.0)),
 }
+# eyes and brows toned down for close shots: the flat near-white eye whites stared out of the face at 4K
+SOFT_FACE = {"eye_white": "#a88a76", "iris": "#2a1d16", "brow": "#2e221a"}
+UI = 1.0    # label size multiplier (font sizes are pixels at 540 lines); render_build.py sets it from the frame size
 _HUMAN = {}
 
 
@@ -107,13 +113,14 @@ def _pair(v):
     return (float(v), float(v)) if np.isscalar(v) else (float(v[0]), float(v[1]))
 
 
-def person_pose(arm_out=7.0, arm_fwd=4.0, elbow=12.0, stance=260.0, curl=(14.0, 24.0), bend=0.0, head_down=0.0):
+def person_pose(arm_out=7.0, arm_fwd=4.0, elbow=12.0, stance=260.0, curl=(14.0, 24.0), bend=0.0, head_down=0.0, twist=0.0):
     """{bone: rotation about its joint, in the rest frame} for a figure standing with its ankles `stance` mm apart; the
     trunk bent `bend` deg forward (half at the waist, half at the chest) and the head bowed `head_down` deg more; each
     upper arm `arm_out` deg out to the side and `arm_fwd` deg forward of hanging straight down (measured from the room's
     vertical, so bending over leaves the arms hanging), the elbows bent `elbow` deg forward; the four fingers curled
-    curl[0] deg at the knuckles and curl[1] deg at the middle joints. arm_out, arm_fwd and elbow take one value for both
-    arms or a (left, right) pair. The rest pose (MakeHuman's A-pose) has the arms ~45 deg out, the forearms forward,
+    curl[0] deg at the knuckles and curl[1] deg at the middle joints; each hand turned `twist` deg about the forearm
+    (positive turns the palm in toward the thigh). arm_out, arm_fwd, elbow and twist take one value for both arms or a
+    (left, right) pair. The rest pose (MakeHuman's A-pose) has the arms ~45 deg out, the forearms forward,
     the fingers straight and the ankles ~400 mm apart."""
     H = _human()
     J = lambda b: H["head"][H["bi"][b]].astype(float)                      # noqa: E731
@@ -121,7 +128,7 @@ def person_pose(arm_out=7.0, arm_fwd=4.0, elbow=12.0, stance=260.0, curl=(14.0, 
     pose = {"spine_low": _rot_axis(ex, bend / 2), "spine_up": _rot_axis(ex, bend / 2),
             "neck": _rot_axis(ex, 0.4 * head_down), "head": _rot_axis(ex, 0.6 * head_down)}
     trunk = pose["spine_low"] @ pose["spine_up"]                           # the arms' parent frame
-    outs, fwds, elbows = _pair(arm_out), _pair(arm_fwd), _pair(elbow)
+    outs, fwds, elbows, twists = _pair(arm_out), _pair(arm_fwd), _pair(elbow), _pair(twist)
     for k, (S, sg) in enumerate((("L", 1.0), ("R", -1.0))):
         sh, el, wr = J(f"upperarm.{S}"), J(f"lowerarm.{S}"), J(f"hand.{S}")
         down = _unit([sg * math.tan(math.radians(outs[k])), -math.tan(math.radians(fwds[k])), -1.0])
@@ -131,6 +138,9 @@ def person_pose(arm_out=7.0, arm_fwd=4.0, elbow=12.0, stance=260.0, curl=(14.0, 
         if np.linalg.norm(side) < 1e-6:                                    # arm straight ahead: bend the forearm down
             side = np.array([1.0, 0.0, 0.0])
         pose[f"lowerarm.{S}"] = _rot_between(_unit(wr - el), (trunk @ Ru).T @ (_rot_axis(side, elbows[k]) @ down))
+        # the hand turned about the forearm's own axis at the wrist (the fingers are its children)
+        if twists[k]:
+            pose[f"hand.{S}"] = _rot_axis(wr - el, sg * twists[k])
         # fingers: curled toward the palm about the knuckle line (index finger's knuckle to the little finger's)
         ax = H["mk"][f"knuckle5.{S}"] - H["mk"][f"knuckle2.{S}"]
         pose[f"fingers.{S}"] = _rot_axis(ax, sg * curl[0])
@@ -235,8 +245,9 @@ def add_dims(st, key, dims, font_size=12, color=INK):
         labs.append(lab)
     mesh = meshes[0].merge(meshes[1:]) if len(meshes) > 1 else meshes[0]
     st.add(key, mesh.tube(radius=0.0035 * max(np.ptp(mesh.points, axis=0).max(), 100.0), n_sides=8), color, ambient=0.8)
-    st.pl.add_point_labels(np.array(pts), labs, font_size=font_size, text_color=color, shape="rounded_rect",
-                           shape_color="white", shape_opacity=0.75, show_points=False, always_visible=True, name=key + "-lab")
+    st.pl.add_point_labels(np.array(pts), labs, font_size=round(font_size * UI), text_color=color, shape="rounded_rect",
+                           shape_color="white", shape_opacity=0.75, show_points=False, always_visible=True, name=key + "-lab",
+                           margin=round(3 * UI))
 
 
 def remove_dims(st, key):
@@ -266,7 +277,7 @@ def add_refs(st, key, pieces, labels=()):
     """Draw [(mesh, colour)] as one group under `key`, plus point labels."""
     st.add_multi(key, pieces)
     if labels:
-        st.pl.add_point_labels(np.array([p for p, _ in labels]), [t for _, t in labels], font_size=10, text_color=INK, shape=None,
+        st.pl.add_point_labels(np.array([p for p, _ in labels]), [t for _, t in labels], font_size=round(10 * UI), text_color=INK, shape=None,
                                show_points=False, always_visible=True, name=key + "-lab")
 
 

@@ -21,9 +21,24 @@ other screws mark where a joint is bolted, not a drawn hole pattern.
 Run (headless):  xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/cad/render_build.py [chapter ...] [--quick]
   chapter: kit machining module process tray (default: all).  --quick: a few frames per step, for checking views.
 Writes desktop-lpbf/cad/img/sequence/<n>-<chapter>.gif and build.mp4.
+
+Version 4 (2026-11-30, for a talk): 4K frames streamed straight to H.264, one file per chapter, then joined:
+  xvfb-run -a -s "-screen 0 3840x2160x24" python desktop-lpbf/cad/render_build.py machining --res=3840x2160 --stream=/tmp/v4
+  (one process per chapter or group of chapters can run side by side), then
+  python desktop-lpbf/cad/render_build.py --stream=/tmp/v4 --concat-only     ->  /tmp/v4/build.mp4 and /tmp/v4/build.json
+  --res=WxH: frame size (default 880x540; labels, edge lines and captions scale with the height).
+  --stream=DIR: frames go through ffmpeg into DIR/<n>-<chapter>.mp4 at 18 frames/s (ordinary shots twice, so they keep
+  version 3's 9 frames/s pacing; camera orbits and 4th-axis indexing are rendered at the full 18), with a caption log
+  <n>-<chapter>.json for the YouTube chapters. No GIFs or contact sheet in this mode.
+What changed from version 3: captions are drawn by PIL over the frame (sharp, wrapped, on a soft panel) instead of VTK
+text that ran off the right edge; the machining chapter holds one camera per setup (version 3 swung the camera 10-14 deg
+per operation and snapped back, and jumped between the 4th axis's index and cut views), the cutter follows a smooth
+serpentine instead of a new pseudo-random spot each frame, lathe work no longer spins 47 deg a frame, and the routine
+early operations run 2-4x faster; the people are posed with relaxed hands (render_scale.POSES["relaxed"]) and a softer face.
 """
 from __future__ import annotations
 
+import json
 import math
 import pathlib
 import re
@@ -51,6 +66,27 @@ pv.OFF_SCREEN = True
 OUT = HERE / "img" / "sequence"
 GW, GH = 880, 540
 QUICK = "--quick" in sys.argv
+
+
+def _opt(name, default=None):
+    """--name=value from the command line."""
+    for a in sys.argv[1:]:
+        if a.startswith(name + "="):
+            return a.split("=", 1)[1]
+    return default
+
+
+if _opt("--res"):
+    GW, GH = (int(v) for v in _opt("--res").lower().split("x"))
+UI = GH / 540.0                    # every size below was tuned at 880 x 540
+STREAM = _opt("--stream")          # a directory: chapters go straight to <n>-<chapter>.mp4 through ffmpeg
+OUT_FPS = 18                       # stream mode: ordinary shots are written twice (version 3's 9 frames/s), fine moves once
+R.EDGE_W = max(1.0, 0.75 * UI)     # feature edges: version 3 drew 1 px lines at 540 lines
+RS.UI = UI
+FONTS = {False: ["/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+                 "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"],
+         True: ["/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+                "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]}
 INCH = 25.4
 STOCK_COL = "#cfd4d9"      # mill-finish stock
 SS_STOCK = "#b4bcc4"
@@ -175,6 +211,142 @@ def coil(R_ring, r_tube, turns=1, pitch=0.0):
     return pv.Spline(pts, n).tube(radius=r_tube, n_sides=12)
 
 
+# ------------------------------------------------------------------ captions (PIL, over the rendered frame)
+_FONT = {}
+_OVL = {}
+
+
+def _font(bold, px):
+    if (bold, px) not in _FONT:
+        from PIL import ImageFont
+        f = None
+        for path in FONTS[bold]:
+            try:
+                f = ImageFont.truetype(path, px)
+                break
+            except OSError:
+                continue
+        _FONT[(bold, px)] = f or ImageFont.load_default(size=px)
+    return _FONT[(bold, px)]
+
+
+def _wrap(draw, text, font, width):
+    text = text.replace("  ", "\u2002")          # keep the wide gap after a chapter number ("2  Machining")
+    lines, cur = [], ""
+    for w in text.split(" "):
+        t = (cur + " " + w).strip()
+        if not cur or draw.textlength(t, font=font) <= width:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def caption_panels(title, sub, W, H):
+    """[(x0, y0, rgba patch)]: the title top left and the sub caption bottom left, each wrapped to the frame's width on a
+    soft white panel. Sizes are pixels at 1080 lines, scaled to H. Cached per caption."""
+    key = (title, sub, W, H)
+    if key in _OVL:
+        return _OVL[key]
+    from PIL import ImageDraw
+    s = H / 1080.0
+    pad, gap, rad = round(16 * s), round(9 * s), round(9 * s)
+    scratch = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    out = []
+    for text, bold, px, col, where in ((title, True, 33, (29, 39, 51, 255), "top"),
+                                       (sub, False, 28, (36, 46, 56, 255), "bottom")):
+        if not text or not text.strip():
+            continue
+        f = _font(bold, max(8, round(px * s)))
+        lines = _wrap(scratch, text, f, W - 2 * pad - 2 * gap)
+        asc, desc = f.getmetrics()
+        lh = round((asc + desc) * 1.1)
+        tw = int(math.ceil(max(scratch.textlength(ln, font=f) for ln in lines)))
+        pw, ph = tw + 2 * gap, lh * len(lines) + 2 * gap - round((asc + desc) * 0.1)
+        patch = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+        d = ImageDraw.Draw(patch)
+        d.rounded_rectangle((0, 0, pw - 1, ph - 1), radius=rad, fill=(255, 255, 255, 200))
+        for k, ln in enumerate(lines):
+            d.text((gap, gap + k * lh), ln, font=f, fill=col)
+        y0 = pad if where == "top" else H - pad - ph
+        out.append((pad, y0, np.asarray(patch, dtype=np.float32)))
+    if len(_OVL) > 48:
+        _OVL.pop(next(iter(_OVL)))
+    _OVL[key] = out
+    return out
+
+
+def with_captions(img, title, sub):
+    """The frame with its captions blended in (only the panels' pixels are touched)."""
+    out = np.array(img, dtype=np.uint8, copy=True)
+    H, W = out.shape[:2]
+    for x0, y0, patch in caption_panels(title, sub, W, H):
+        h, w = patch.shape[:2]
+        h, w = min(h, H - y0), min(w, W - x0)
+        a = patch[:h, :w, 3:4] / 255.0
+        reg = out[y0:y0 + h, x0:x0 + w].astype(np.float32)
+        out[y0:y0 + h, x0:x0 + w] = np.clip(reg * (1 - a) + patch[:h, :w, :3] * a + 0.5, 0, 255).astype(np.uint8)
+    return out
+
+
+class FrameSink:
+    """Frames straight into ffmpeg (H.264 at OUT_FPS), so a 4K chapter never sits in memory, with a log of the captions
+    (title, sub, first frame, frames) for the YouTube chapters."""
+
+    def __init__(self, path):
+        self.path = pathlib.Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.n = 0
+        self.log = []
+        self.last = None
+        self.proc = subprocess.Popen(
+            ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{GW}x{GH}", "-r", str(OUT_FPS),
+             "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "14", "-tune", "animation", "-pix_fmt", "yuv420p",
+             "-g", str(2 * OUT_FPS), "-movflags", "+faststart", str(self.path)], stdin=subprocess.PIPE)
+
+    def write(self, img, reps, title, sub):
+        if img.shape[:2] != (GH, GW):
+            img = np.asarray(Image.fromarray(img).resize((GW, GH), Image.LANCZOS))
+        b = np.ascontiguousarray(img, dtype=np.uint8).tobytes()
+        for _ in range(reps):
+            self.proc.stdin.write(b)
+        if self.log and self.log[-1][0] == title and self.log[-1][1] == sub:
+            self.log[-1][3] += reps
+        else:
+            self.log.append([title, sub, self.n, reps])
+        self.n += reps
+        self.last = img
+
+    def close(self):
+        self.proc.stdin.close()
+        if self.proc.wait():
+            raise RuntimeError(f"ffmpeg failed on {self.path}")
+        self.path.with_suffix(".json").write_text(json.dumps({"fps": OUT_FPS, "frames": self.n, "size": [GW, GH],
+                                                              "captions": self.log}, indent=1))
+        print(f"wrote {self.path.name}: {self.n} frames ({self.n / OUT_FPS:.1f} s), {self.path.stat().st_size / 1e6:.1f} MB")
+
+
+class _Fine:
+    """with st.fine() as k: render k times the frames, each written once (stream mode: k = 2 at 18 frames/s)."""
+
+    def __init__(self, st):
+        self.st = st
+
+    def __enter__(self):
+        self.prev = self.st.rep
+        if self.st.sink is not None:
+            self.st.rep = 1
+            return 2
+        return 1
+
+    def __exit__(self, *exc):
+        self.st.rep = self.prev
+        return False
+
+
 # ------------------------------------------------------------------ the stage
 class Stage:
     """The model's parts (all added once, shown and moved per frame) plus extra meshes; a frame list."""
@@ -189,6 +361,9 @@ class Stage:
         self.mat = {}
         self.opac = {}
         self.hidden = set()          # parts never drawn in this animation (replaced by drawn screws)
+        self.title, self.sub = "", ""
+        self.sink = None             # FrameSink in stream mode
+        self.rep = 1                 # frames written per shot (2 in stream mode, 1 inside st.fine())
 
     def find(self, *keys, exclude=()):
         return [i for i, p in enumerate(self.parts) if any(k in p.name for k in keys) and not any(x in p.name for x in exclude)]
@@ -219,7 +394,7 @@ class Stage:
         if edges:
             fe = mesh.extract_feature_edges(feature_angle=40, boundary_edges=False, non_manifold_edges=False, manifold_edges=False)
             if fe.n_points:
-                acts.append(self.pl.add_mesh(fe, color=(0.12, 0.13, 0.15), line_width=1.0, opacity=0.45))
+                acts.append(self.pl.add_mesh(fe, color=(0.12, 0.13, 0.15), line_width=R.EDGE_W, opacity=0.45))
         self.extra[key] = acts
 
     def add_multi(self, key, pieces):
@@ -247,15 +422,21 @@ class Stage:
             a.SetVisibility(v)
 
     def caption(self, text, sub=""):
-        self.pl.add_text(text, position="upper_left", font_size=11, color="#1d2733", name="title", font="arial")
-        self.pl.add_text(sub or " ", position="lower_left", font_size=10, color="#46535f", name="sub", font="arial")
+        """Drawn over each frame by with_captions() (version 3 drew VTK text, which ran off the frame's right edge)."""
+        self.title, self.sub = text, sub or ""
+
+    def fine(self):
+        return _Fine(self)
 
     def cam(self, focal, dist, az, el):
         self.sc.cam(R.orbit(focal, dist, az, el), focal)
 
     def shot(self, n=1):
         self.apply()
-        img = self.sc.shot()
+        img = with_captions(self.sc.shot(), self.title, self.sub)
+        if self.sink is not None:
+            self.sink.write(img, n * self.rep, self.title, self.sub)
+            return
         for _ in range(n):
             self.frames.append(img)
 
@@ -464,18 +645,22 @@ def halfspace_keep(R_shape, axis, s):
         return None, cut
 
 
-def zigzag(f, b, axis):
-    """A raster position over the removed volume's footprint for frame f."""
-    u = (f * 0.29) % 1.0
-    v = (f * 0.113) % 1.0
-    tri = lambda x: 1 - abs(2 * x - 1)  # noqa: E731
+def zigzag(f, b, axis, n=12):
+    """The cutter's position over the removed volume's footprint at frame f of n: a serpentine, back and forth along the
+    first cross axis with one step-over per pass (version 3 jumped to a new pseudo-random spot every frame)."""
     k = "xyz".index(axis[-1])
     others = [i for i in range(3) if i != k]
+    passes = 1 if n < 6 else 2 if n < 10 else 3
+    u = min(passes - 1e-6, (f + 0.5) / max(1, n) * passes)
+    p = int(u)
+    w = u - p
+    along = w if p % 2 == 0 else 1.0 - w
+    across = (p + 0.5) / passes
     pos = np.zeros(3)
-    for i, w in zip(others, (tri(u), tri(v))):
+    for i, v in zip(others, (along, across)):
         lo, hi = b[2 * i], b[2 * i + 1]
         m = min(6.0, (hi - lo) / 4)
-        pos[i] = lo + m + w * (hi - lo - 2 * m)
+        pos[i] = lo + m + v * (hi - lo - 2 * m)
     return pos, k
 
 
@@ -512,7 +697,7 @@ def machine_op(st, key, before, after, axis, tool, frames, color, caption, sub, 
             rest, cut = halfspace_keep(removed, axis, s)
         st.add(key + "-rest", tess(rest) if rest is not None else None, STOCK_COL if color != SS_STOCK else SS_STOCK)
         if tool_pieces:
-            pos, k = zigzag(f, rb, axis)
+            pos, k = zigzag(f, rb, axis, frames)
             done = s >= 1.0
             pos[k] = cut if not done else (rb[2 * k + 1] + 30 if axis[0] == "-" else rb[2 * k] - 30)
             if tool == "lathe":
@@ -527,16 +712,11 @@ def machine_op(st, key, before, after, axis, tool, frames, color, caption, sub, 
                 m[:3, :3] = align(n)
                 m[:3, 3] = pos + n * tool_offset
             st.move(key + "-tool", m)
-        if spin is not None:
-            mr = Rax((0, 0, 1), 47.0 * f, (spin[0], spin[1], 0))
-            st.move(key, mr)
-            st.move(key + "-rest", mr)
+        # spin (a lathe) is no longer drawn: 47 deg a frame at 9 frames/s read as a wobble, and a turned part looks the same
         cam(f / max(1, frames - 1))
         st.shot()
     st.remove(key + "-rest")
     st.remove(key + "-tool")
-    if spin is not None:
-        st.move(key, np.eye(4))
     return am
 
 
@@ -682,7 +862,8 @@ def scale_refs_kit(st, zones, tw, th):
     zx, zy = z["centre"][0] - z["w"] / 2, z["centre"][1] - z["h"] / 2
     pieces, labels = RS.steel_rule((zx, zy - 150.0, 0.0), (1, 0, 0))
     RS.add_refs(st, "kit-scale", pieces + RS.soda_can((zx - 110.0, zy + 40.0, 0.0)), labels)
-    RS.add_refs(st, "kit-person", RS.person((-tw / 2 - 420.0, -th / 2 + 200.0, 0.0), facing=(0.3, -1.0, 0.0)))
+    RS.add_refs(st, "kit-person", RS.person((-tw / 2 - 420.0, -th / 2 + 200.0, 0.0), facing=(0.3, -1.0, 0.0), pose="relaxed",
+                                            colours=RS.SOFT_FACE))
     for it in z["items"]:
         if it["what"] == "stock" and st.parts[it["i"]].name.startswith("Process chamber body"):
             b = np.asarray(it["b"], float) + np.repeat(np.asarray(it["off"], float), 2)
@@ -722,31 +903,33 @@ def chapter_kit(st):
                 shown_extra.append(f"kit-{it['i']}")
                 st.show_extra(f"kit-{it['i']}", True)
         lab = labels[zi]
-        st.pl.add_point_labels([lab[0]], [lab[1]], font_size=13, text_color="#1d2733", shape=None, show_points=False,
+        st.pl.add_point_labels([lab[0]], [lab[1]], font_size=round(13 * UI), text_color="#1d2733", shape=None, show_points=False,
                                always_visible=True, name=f"kitlab{zi}")
         st.caption("1  What arrives: stock, sheet and bought parts for one machine (M50 module)", z["title"])
         st.cam(focal, dist, 4 + zi * 0.5, 62)
         st.shot(1 if QUICK else 4)
-    for f in range(nf(28)):
-        t = f / max(1, nf(28) - 1)
-        st.caption("1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
-                   "Grey blocks and bars are stock for the custom parts; everything else arrives finished")
-        st.cam(focal, dist * (1 - 0.25 * ease(t)), 8 + 20 * ease(t), 62 - 18 * ease(t))
-        st.shot()
-    # a closer look at each kind, one after another
-    prev = np.array(focal, float)
-    prev_d = dist * 0.75
-    for zi, z in enumerate(zones):
-        c = np.array(z["centre"], float)
-        dz = float(np.clip(1.25 * max(z["w"] / 0.873, z["h"] / 0.536), 900.0, 3200.0))
-        nz = nf(14)
-        for f in range(nz):
-            t = ease(min(1.0, (f + 1) / (0.45 * nz)))
-            zc = z if t > 0.6 or zi == 0 else zones[zi - 1]      # caption switches once the camera gets there
-            st.caption("1  What arrives: " + zc["title"].split(":")[0].lower(), zc["title"].split(": ", 1)[-1])
-            st.cam(prev + (c - prev) * t, prev_d + (dz - prev_d) * t, 18 + 6 * f / nz, 50)
+    with st.fine() as kf:            # camera moves: twice the frames at 18 frames/s in stream mode
+        n28 = nf(28) * kf
+        for f in range(n28):
+            t = f / max(1, n28 - 1)
+            st.caption("1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
+                       "Grey blocks and bars are stock for the custom parts; everything else arrives finished")
+            st.cam(focal, dist * (1 - 0.25 * ease(t)), 8 + 20 * ease(t), 62 - 18 * ease(t))
             st.shot()
-        prev, prev_d = c, dz
+        # a closer look at each kind, one after another
+        prev = np.array(focal, float)
+        prev_d = dist * 0.75
+        for zi, z in enumerate(zones):
+            c = np.array(z["centre"], float)
+            dz = float(np.clip(1.25 * max(z["w"] / 0.873, z["h"] / 0.536), 900.0, 3200.0))
+            nz = nf(14) * kf
+            for f in range(nz):
+                t = ease(min(1.0, (f + 1) / (0.45 * nz)))
+                zc = z if t > 0.6 or zi == 0 else zones[zi - 1]      # caption switches once the camera gets there
+                st.caption("1  What arrives: " + zc["title"].split(":")[0].lower(), zc["title"].split(": ", 1)[-1])
+                st.cam(prev + (c - prev) * t, prev_d + (dz - prev_d) * t, 18 + 6 * f / nz, 50)
+                st.shot()
+            prev, prev_d = c, dz
     for zi in range(len(zones)):
         st.pl.remove_actor(f"kitlab{zi}")
     RS.remove_refs(st, "kit-scale")
@@ -790,30 +973,31 @@ def chapter_machining(st):
     st.add("m-fl", tess(fl_stock).translate(sep["flange"], inplace=False), SS_STOCK, edges=True)
     st.add("m-tube", tess(tube_stock).translate(sep["tube"], inplace=False), SS_STOCK, edges=True)
     st.add("m-col", tess(col_stock).translate(sep["collar"], inplace=False), SS_STOCK, edges=True)
-    for f in range(nf(8)):
-        st.cam(focal + np.array([0, 0, 40]), 820, -30, 22)
+    for f in range(nf(6)):
+        st.cam(focal + np.array([0, 0, 40]), 820, -26, 22)
         st.shot()
     st.remove("m-spig")
 
     def camf(t):
-        st.cam(focal + np.array([0, 0, 40]), 820, -30 + 8 * t, 22)
+        """one camera for the whole module body (version 3 swung 8 deg per operation and snapped back)"""
+        st.cam(focal + np.array([0, 0, 40]), 820, -26, 22)
 
     def shifted(shape, v):
         return shape.translate(cq.Vector(*v))
 
-    machine_op(st, "m-spig", shifted(spig_stock, sep["spig"]), shifted(spig, sep["spig"]), "-z", "lathe", nf(12), SS_STOCK,
+    machine_op(st, "m-spig", shifted(spig_stock, sep["spig"]), shifted(spig, sep["spig"]), "-z", "lathe", nf(6), SS_STOCK,
                cap0, "Lathe: turn the spigot from the bar: Ø95.8 OD with its O-ring groove, Ø50.8 bore (rough), faces", camf, spin=(0, 0))
     st.add("m-spig", tess(shifted(spig, sep["spig"])), "#a2abb3", edges=True)
     st.remove("m-fl")
-    machine_op(st, "m-fl", shifted(fl_stock, sep["flange"]), shifted(flange, sep["flange"]), "+x", "jet", nf(10), SS_STOCK,
+    machine_op(st, "m-fl", shifted(fl_stock, sep["flange"]), shifted(flange, sep["flange"]), "+x", "jet", nf(5), SS_STOCK,
                cap0, "Waterjet the Ø100 flange with its two screw tabs and dowel lugs; ream the dowel holes", camf)
     st.add("m-fl", tess(shifted(flange, sep["flange"])), "#a2abb3", edges=True)
     st.remove("m-tube")
-    machine_op(st, "m-tube", shifted(tube_stock, sep["tube"]), shifted(tube, sep["tube"]), "-z", "lathe", nf(12), SS_STOCK,
+    machine_op(st, "m-tube", shifted(tube_stock, sep["tube"]), shifted(tube, sep["tube"]), "-z", "lathe", nf(6), SS_STOCK,
                cap0, "Lathe: bore the tube from 1.75 to ~50.5 mm and turn the OD to 56.8 mm (3 mm wall)", camf, spin=(0, 0))
     st.add("m-tube", tess(shifted(tube, sep["tube"])), "#a2abb3", edges=True)
     st.remove("m-col")
-    machine_op(st, "m-col", shifted(col_stock, sep["collar"]), shifted(collar, sep["collar"]), "+x", "jet", nf(10), SS_STOCK,
+    machine_op(st, "m-col", shifted(col_stock, sep["collar"]), shifted(collar, sep["collar"]), "+x", "jet", nf(5), SS_STOCK,
                cap0, "Waterjet the bottom collar ring; drill and tap its six M4 holes for the gland plate", camf)
     st.add("m-col", tess(shifted(collar, sep["collar"])), "#a2abb3", edges=True)
     # stack
@@ -858,7 +1042,7 @@ def chapter_machining(st):
     for a in st.extra.get("m-tube", []) + st.extra.get("m-spig", []) + st.extra.get("m-fl", []) + st.extra.get("m-col", []):
         a.prop.opacity = 0.45
     zb = bbox(body)
-    nh = nf(16)
+    nh = nf(12)
     for f in range(nh):
         z = zb[5] - 15 - (zb[5] - zb[4] - 30) * (0.5 - 0.5 * math.cos(f / nh * 4 * math.pi))
         st.move("hone", Rax((0, 0, 1), 37 * f) @ T((0, 0, z)))
@@ -884,13 +1068,14 @@ def chapter_machining(st):
     focal = (0.0, 0.0, 0.0)
 
     def camh(t):
-        st.cam(focal, 400, -20 + 10 * t, 30)
+        """one camera for the three parts (version 3 swung 10 deg per operation and snapped back)"""
+        st.cam(focal, 400, -16, 30)
 
     for j, (nm, x, sh, stock, env) in enumerate(shapes):
         st.add(f"h{j}", tess(stock), STOCK_COL, edges=True)
     for j, (nm, x, sh, stock, env) in enumerate(shapes):
         st.remove(f"h{j}")
-        machine_op(st, f"h{j}", stock, env, "-z", "lathe", nf(8), STOCK_COL, cap1,
+        machine_op(st, f"h{j}", stock, env, "-z", "lathe", nf(4), STOCK_COL, cap1,
                    f"Lathe: face and turn {nm.split(' M50')[0].lower()} to size", camh, spin=(x, 0))
     for j, (nm, x, sh, stock, env) in enumerate(shapes):
         st.remove(f"h{j}")
@@ -898,9 +1083,9 @@ def chapter_machining(st):
         sub = {"Heater block M50": "Mill: drill 3 cartridge bores Ø6.1 and 3 thermocouple holes from below; bayonet socket from the top",
                "Build plate M50": "Mill: bayonet spigot and lugs underneath, rim groove for the gripper and the PTFE wiper",
                "Piston head M50": "Mill: bore-seal groove, rod socket, lead pockets under the heaters"}[nm]
-        machine_op(st, f"h{j}", env, sh, axis, "drill" if axis == "+z" else "mill", nf(10), STOCK_COL, cap1, sub, camh)
+        machine_op(st, f"h{j}", env, sh, axis, "drill" if axis == "+z" else "mill", nf(5), STOCK_COL, cap1, sub, camh)
         st.add(f"h{j}", tess(sh), "#b9c0c7", edges=True)
-    for f in range(nf(6)):
+    for f in range(nf(5)):
         camh(1.0)
         st.shot()
     for j in range(3):
@@ -935,28 +1120,46 @@ def chapter_machining(st):
         mb = tess(s)
         if mb is not None:
             st.add(f"b{i}", mb.translate(o, inplace=False), SS_STOCK if p.mat.startswith("ss") else STOCK_COL, edges=True)
-    nb = nf(14)
-    for f in range(nb):
-        t = ease((f + 1) / nb)
-        for i, p, o, s in blanks:
-            if f == nb // 2:
-                st.remove(f"b{i}")
-                st.shown.add(i)
-                st.mat[i] = T(o)
-            elif f < nb // 2:
-                for a in st.extra.get(f"b{i}", []):
-                    a.prop.opacity = 1.0 - 0.6 * (f / (nb / 2))
-        st.caption(cap2, "Base plates (MIC-6), legs, lid, door, optics bridge and posts, Z parts, recoater parts, window "
-                         "stack, dosing parts, reservoir, liners, plenums, guard panels")
-        st.cam((0, 0, 0), 3900 - 500 * t, -10 + 20 * t, 50)
-        st.shot()
-    for f in range(nf(8)):
-        st.cam((0, 0, 0), 3400, 10 + f, 50)
-        st.shot()
+    with st.fine() as kf:
+        nb = nf(14) * kf
+        for f in range(nb):
+            t = ease((f + 1) / nb)
+            for i, p, o, s in blanks:
+                if f == nb // 2:
+                    st.remove(f"b{i}")
+                    st.shown.add(i)
+                    st.mat[i] = T(o)
+                elif f < nb // 2:
+                    for a in st.extra.get(f"b{i}", []):
+                        a.prop.opacity = 1.0 - 0.6 * (f / (nb / 2))
+            st.caption(cap2, "Base plates (MIC-6), legs, lid, door, optics bridge and posts, Z parts, recoater parts, window "
+                             "stack, dosing parts, reservoir, liners, plenums, guard panels")
+            st.cam((0, 0, 0), 3900 - 500 * t, -10 + 20 * t, 50)
+            st.shot()
+        for f in range(nf(8) * kf):
+            st.cam((0, 0, 0), 3400, 10 + f / kf, 50)
+            st.shot()
     for i, p, o, s in blanks:
         st.remove(f"b{i}")
     st.shown.clear()
     st.mat.clear()
+
+
+def orbit_cam(st, default_focal):
+    """cam(t, d, az, el, f, daz): a view orbiting daz deg over a step (t 0 -> 1). Consecutive steps from the same view
+    carry on one slow orbit; version 3 restarted each one, so the view snapped back daz deg between them."""
+    state = {"key": None, "base": 0.0, "t": 0.0}
+
+    def cam(t, d, az, el, f=None, daz=10):
+        fo = np.asarray(f if f is not None else default_focal, float)
+        key = (d, az, el, tuple(np.round(fo, 3)), daz)
+        if key != state["key"]:
+            state.update(key=key, base=0.0)
+        elif t < state["t"] - 1e-9:
+            state["base"] += state["t"]
+        state["t"] = t
+        st.cam(fo, d, az + daz * (state["base"] + t), el)
+    return cam
 
 
 # ------------------------------------------------------------------ chapter 3: the build module
@@ -1085,10 +1288,11 @@ def chapter_module(st):
     mb = union_bbox([st.parts[i].shape for i in body + bfl + handle + plate + rod + rodend])
     RS.add_refs(st, "mod-scale", RS.soda_can((mb[1] + 95.0, (mb[2] + mb[3]) / 2 + 40.0, mb[4])))
     RS.add_dims(st, "mod-dims", RS.box_dims(mb, which="xz", pad=45.0))
-    n = nf(16)
-    for f in range(n):
-        st.cam((0.0, 0.0, -45.0), 700, -20 + 180 * f / n, 14)
-        st.shot()
+    with st.fine() as kf:            # version 3: 180 deg in 16 frames (11 deg a frame); now 3.5 s, smooth
+        n = nf(32) * kf
+        for f in range(n):
+            st.cam((0.0, 0.0, -45.0), 700, -20 + 180 * ease((f + 1) / n), 14)
+            st.shot()
     RS.remove_refs(st, "mod-scale")
     RS.remove_dims(st, "mod-dims")
     st.clear_extra("s-")
@@ -1106,9 +1310,10 @@ def chapter_process(st):
     F = st.find
     cap = "4  Assembly: the process module"
     focal = np.array([0.0, 0.0, 20.0])
+    _cam = orbit_cam(st, focal)
 
     def cam(t, d=1500, az=-28, el=24, f=None, daz=10):
-        st.cam(np.asarray(f if f is not None else focal, float), d, az + daz * t, el)
+        _cam(t, d, az, el, f, daz)
 
     def ex(i):
         return np.asarray(st.parts[i].explode, float)
@@ -1297,8 +1502,10 @@ def chapter_tray(st):
     def ex(i):
         return np.asarray(st.parts[i].explode, float)
 
+    _cam = orbit_cam(st, (0, 0, 40))
+
     def cam(t, d=3600, az=20, el=26, f=(0, 0, 40), daz=10):
-        st.cam(np.asarray(f, float), d, az + daz * t, el)
+        _cam(t, d, az, el, f, daz)
 
     tray = F("VLM tray")
     fly(st, tray, nf(10), (0, 0, -260), lambda t: cam(t, 3800, az=20, el=30), cap, "The finished process module stands on the VLM tray (2450 x 864 mm)")
@@ -1331,17 +1538,19 @@ def chapter_tray(st):
     # the tray is presented in the VLM's opening with its floor 857 mm above the room floor (byu-vcl PR 318): the person
     # stands on the room floor at the tray's right end, so the tray is at hip height
     floor_z = M.Z_TRAY - 857.0
-    px = ox + 420.0
-    RS.add_refs(st, "tray-person", RS.person((px, -150.0, floor_z), facing=(-1.0, -0.15, 0.0))
+    px = ox + 640.0         # version 3: 420, where the 864 mm dimension line crossed his hand
+    RS.add_refs(st, "tray-person", RS.person((px, -150.0, floor_z), facing=(-1.0, -0.15, 0.0), pose="relaxed",
+                                             colours=RS.SOFT_FACE)
                 + [(pv.Plane(center=(px, -150.0, floor_z), direction=(0, 0, 1), i_size=900, j_size=900), "#e3e7eb")],
                 [((px - 150.0, -500.0, floor_z + 30.0), "room floor, 857 mm below the tray")])
     RS.add_dims(st, "tray-dims", [((-ox, -oy, M.Z_TRAY), (ox, -oy, M.Z_TRAY), (0, -260.0, 0), None),
                                   ((ox, -oy, M.Z_TRAY), (ox, oy, M.Z_TRAY), (260.0, 0, 0), None),
                                   ((-ox, -oy, M.Z_TRAY), (-ox, -oy, bb.zmax), (-200.0, -200.0, 0), None)], font_size=13)
-    n = nf(36)
-    for f in range(n):
-        st.cam((300.0, 0.0, -150.0), 4700, 28 + 360 * f / n, 18)
-        st.shot()
+    with st.fine() as kf:            # version 3: a full turn in 36 frames (10 deg a frame); now 8 s, smooth
+        n = nf(72) * kf
+        for f in range(n):
+            st.cam((300.0, 0.0, -150.0), 4700, 28 + 360 * f / n, 18)
+            st.shot()
     RS.remove_refs(st, "tray-person")
     RS.remove_dims(st, "tray-dims")
     st.clear_extra("s-")
@@ -1383,7 +1592,31 @@ CHAPTERS = [("kit", chapter_kit), ("machining", chapter_machining), ("module", c
             ("tray", chapter_tray)]
 
 
+def concat_stream(d):
+    """Join the chapter files in d (stream mode) into d/build.mp4 without re-encoding, and their caption logs into
+    d/build.json with each run's start in seconds."""
+    d = pathlib.Path(d)
+    files = [d / f"{k + 1}-{name}.mp4" for k, (name, _) in enumerate(CHAPTERS)]
+    missing = [f.name for f in files if not f.is_file()]
+    if missing:
+        raise SystemExit(f"missing chapter files: {missing}")
+    (d / "concat.txt").write_text("".join(f"file '{f.resolve()}'\n" for f in files))
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(d / "concat.txt"), "-c", "copy",
+                    "-movflags", "+faststart", str(d / "build.mp4")], check=True)
+    runs, n0 = [], 0
+    for f in files:
+        j = json.loads(f.with_suffix(".json").read_text())
+        for title, sub, first, n in j["captions"]:
+            runs.append({"t": round((n0 + first) / j["fps"], 2), "s": round(n / j["fps"], 2), "title": title, "sub": sub})
+        n0 += j["frames"]
+    (d / "build.json").write_text(json.dumps({"fps": OUT_FPS, "frames": n0, "seconds": round(n0 / OUT_FPS, 2), "runs": runs}, indent=1))
+    print(f"wrote build.mp4: {n0} frames, {n0 / OUT_FPS:.1f} s, {(d / 'build.mp4').stat().st_size / 1e6:.1f} MB")
+
+
 def main(argv):
+    if STREAM and "--concat-only" in argv:
+        concat_stream(STREAM)
+        return
     want = [a for a in argv if not a.startswith("--")] or [c for c, _ in CHAPTERS]
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
@@ -1399,6 +1632,15 @@ def main(argv):
             continue
         t1 = time.time()
         st.frames = []
+        if STREAM:
+            st.sink, st.rep = FrameSink(pathlib.Path(STREAM) / f"{k + 1}-{name}.mp4"), 2
+            st.title, st.sub = "", ""
+            fn(st)
+            st.sink.write(st.sink.last, 10 * st.rep, st.title, st.sub)      # hold the last frame ~1.1 s, as version 3 did
+            st.sink.close()
+            st.sink, st.rep = None, 1
+            print(f"{name}: {time.time() - t1:.0f} s")
+            continue
         fn(st)
         nparts = max(1, math.ceil(len(st.frames) / 200))
         per = math.ceil(len(st.frames) / nparts)
@@ -1415,6 +1657,9 @@ def main(argv):
                 Image.fromarray(fr).save(cdir / f"{j:05d}.png")
         if QUICK:
             Image.fromarray(st.frames[len(st.frames) // 2]).save(OUT / f"{k + 1}-{name}-mid-quick.png")
+    if STREAM:
+        print(f"total {time.time() - t0:.0f} s")
+        return
     if sheets and not QUICK and len(want) == len(CHAPTERS):
         contact_sheet(sheets, OUT / "build-sheet.png")
     dirs = [CACHE / f"{k + 1}-{name}" for k, (name, _) in enumerate(CHAPTERS)]

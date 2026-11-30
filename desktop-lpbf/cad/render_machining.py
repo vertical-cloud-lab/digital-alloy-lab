@@ -17,6 +17,12 @@ A270 right as in the Haas program (freecad_cam.ROT_A); floor P-S1 on parallels w
 plate with an expanding clamp in the port (no centre stud). Each part rests on its fixture as in the CAM's setup frame.
 The blanks are the CAM's footprint (12.5 x 9 in.: no tabs to clamp), at the model's thickness.
 
+Version 4 (2026-11-30): one steady camera per setup. Version 3 started a 10-14 deg camera swing for every operation and
+snapped back for the next, aimed each one at the part's current bounding box, and on the 4th axis cut between a far
+"index" view and a closer "cut" view, so the frame seemed to wobble ("rotation jitter"). Now each setup has one camera,
+set from the part as it first sits in the fixture, and the frame moves only when the 4th axis really indexes (rendered at
+the full 18 frames/s in stream mode). The routine early operations run faster (OP_FRAMES).
+
 The cuts are the model's own: lpbf_low.CHAMBER_OPS keeps each part's saw-cut blank and the solid every machining
 operation removes, in order (op ids FR-xx and FP-xx), and joints.CUTS the drilled and tapped holes. The last state is
 checked against the model's part by volume. The setups (orientation, fixture, index angles) follow
@@ -78,6 +84,10 @@ DEFAULT_PLAN = {
                    "20 mm, the rest of the profile with the U-notches, every under-floor hole"),
     ],
 }
+# frames per operation (version 3: 12 on the table and on the waterjet, 10 on the rotary for every operation, 8 per index)
+OP_FRAMES = {"jet": 8, "table": 4, "rotary_first": 10, "rotary": 5, "index": 8, "slug": 8}
+_CAMS = {}      # setup title -> the setup's camera aim point
+
 # the profile's split between the two flat setups: the frame meets at mid-height (set from lpbf_low at run time); the floor
 # plate's top setup cuts the outline to z -12 (freecad_cam.py: the edge clamps sit under z -15)
 MID_Z = {"frame": None, "floor": -12.0}
@@ -246,7 +256,7 @@ def chapter_chamber(st, RB):
     """Frame then floor plate, setup by setup. RB: the render_build module (its helpers and the model)."""
     M = RB.M
     plan = load_plan()
-    nf, tess = RB.nf, RB.tess
+    nf, tess, ease = RB.nf, RB.tess, RB.ease
     cap = "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)"
     table_top = 0.0
     st.add_multi("vmc-table", V.table(table_top))
@@ -267,15 +277,18 @@ def chapter_chamber(st, RB):
         bx, by, bz = (sb[1] - sb[0]) / 25.4, (sb[3] - sb[2]) / 25.4, (sb[5] - sb[4]) / 25.4
         st.caption(cap, f"{'Frame' if part == 'frame' else 'Floor plate'} blank: {bx:.1f} x {by:.1f} x {bz:.2f} in. 6061-T651, saw-cut "
                    f"({state.Volume() * 2.7e-6:.1f} kg; no clamping tabs: edge clamps hold its ends); a 12 oz can for scale")
-        for f in range(nf(10)):
-            st.cam(tuple(((b0[0::2] + b0[1::2]) / 2)), 1100 if part == "frame" else 950, -32 + 1.2 * f, 30)
-            st.shot()
+        with st.fine() as kf:
+            n = nf(10 if part == "frame" else 6) * kf
+            for f in range(n):
+                st.cam(tuple(((b0[0::2] + b0[1::2]) / 2)), 1100 if part == "frame" else 950, -32 + 1.2 * f / kf, 30)
+                st.shot()
         RS.remove_dims(st, "ch-dims")
         for su in plan[part]:
             R = su.get("rots", [])
             if su["on"] == "rotary":
                 state, used_j = _rotary_setup(st, RB, part, su, state, used_j, cap)
                 continue
+            first = True
             for key in su["ops"]:
                 tools, cuts = op_tools(RB, part, key)
                 if cuts is not None:              # J:* style: every joint cut not used yet
@@ -286,7 +299,8 @@ def chapter_chamber(st, RB):
                 if not tools:
                     continue
                 after = state.cut(*tools)
-                _animate_op(st, RB, su, R, state, after, key, part, cap)
+                _animate_op(st, RB, su, R, state, after, key, part, cap, first=first)
+                first = False
                 state = after
         # check: the last state is the model's part
         try:
@@ -303,9 +317,11 @@ def chapter_chamber(st, RB):
         RS.add_dims(st, "ch-dims", RS.box_dims(b1, pad=60.0))
         st.caption(cap, f"{'Frame' if part == 'frame' else 'Floor plate'} done: {final.Volume() * 2.7e-6:.2f} kg"
                    + (" (the core slug is reusable stock)" if part == "frame" else ""))
-        for f in range(nf(10)):
-            st.cam(tuple(((b1[0::2] + b1[1::2]) / 2)), 950, -30 + 4 * f, 28)
-            st.shot()
+        with st.fine() as kf:          # version 3 swung 40 deg in 10 frames; now 30 deg, eased
+            n = nf(12 if part == "frame" else 9) * kf
+            for f in range(n):
+                st.cam(tuple(((b1[0::2] + b1[1::2]) / 2)), 950, -30 + 30 * ease((f + 1) / n), 28)
+                st.shot()
         RS.remove_dims(st, "ch-dims")
         st.remove("ch-part")
         RS.remove_refs(st, "ch-can")
@@ -313,7 +329,7 @@ def chapter_chamber(st, RB):
     return results
 
 
-def _animate_op(st, RB, su, R, before, after, key, part, cap):
+def _animate_op(st, RB, su, R, before, after, key, part, cap, first=False):
     """One operation in a table, flip or jet setup: the part rotated by R and sitting on its fixture; the tool from above.
     On the table the part sits as in freecad_cam's setup frame (centred on the model origin in x and y), on the top of
     its supports, with FIXTURES[su['fc']] drawn round it and the table under them."""
@@ -333,24 +349,35 @@ def _animate_op(st, RB, su, R, before, after, key, part, cap):
         st.add_multi("fx-hold", fixture_meshes(su["fc"], lift))
     bm = xform(before, R, t)
     am = xform(after, R, t)
-    b = bb(bm)
-    c = (b[0::2] + b[1::2]) / 2
+    if first or su["title"] not in _CAMS:          # the setup's one camera, from the part as it first sits there
+        b = bb(bm)
+        _CAMS[su["title"]] = (b[0::2] + b[1::2]) / 2
+    c = _CAMS[su["title"]]
     tool = "jet" if su["on"] == "jet" else ("drill" if key.startswith("J:") else "mill")
 
     def cam(u):
-        st.cam(tuple(c + np.array([0, 0, 30.0])), 900, -34 + 14 * u, 34)
-    RB.machine_op(st, "ch-part", bm, am, "-z", tool, nf(12), STOCK_COL, cap, su["title"] + " | " + op_label(RB, part, key), cam)
+        st.cam(tuple(c + np.array([0, 0, 30.0])), 900, -27, 34)
+    if first:                                      # a beat on the new setup before the first cut
+        st.add("ch-part", RB.tess(bm), STOCK_COL, edges=True)
+        st.caption(cap, su["title"])
+        cam(0.0)
+        st.shot(3)
+    n = OP_FRAMES["jet"] if su["on"] == "jet" else OP_FRAMES["table"]
+    RB.machine_op(st, "ch-part", bm, am, "-z", tool, nf(n), STOCK_COL, cap, su["title"] + " | " + op_label(RB, part, key), cam)
     if key == "FR-02":       # the slug lifts out in one piece
         slug = bm.cut(am)
         sbb = bb(slug)
         st.add("fx-slug", RB.tess(slug), STOCK_COL, edges=True)
-        for f in range(nf(8)):
-            u = RB.ease((f + 1) / nf(8))
-            st.move("fx-slug", RB.T((0, -330.0 * u, 160.0 * math.sin(math.pi * u) + 0.0)))
-            st.caption(cap, f"The core lifts out as one {sbb[1] - sbb[0]:.0f} x {sbb[3] - sbb[2]:.0f} x {sbb[5] - sbb[4]:.0f} mm slug "
-                       f"(~{slug.Volume() * 2.7e-6:.0f} kg of 6061): reusable stock, not chips")
-            cam(1.0)
-            st.shot()
+        with st.fine() as kf:
+            ns = nf(OP_FRAMES["slug"]) * kf
+            for f in range(ns):
+                u = RB.ease((f + 1) / ns)
+                st.move("fx-slug", RB.T((0, -330.0 * u, 160.0 * math.sin(math.pi * u) + 0.0)))
+                st.caption(cap, f"The core lifts out as one {sbb[1] - sbb[0]:.0f} x {sbb[3] - sbb[2]:.0f} x {sbb[5] - sbb[4]:.0f} mm slug "
+                           f"(~{slug.Volume() * 2.7e-6:.0f} kg of 6061): reusable stock, not chips")
+                cam(1.0)
+                st.shot()
+        st.shot(2)
     st.show_extra("vmc-table", True)
 
 
@@ -376,19 +403,32 @@ def _rotary_setup(st, RB, part, su, state, used_j, cap):
     plate = next(p for nm, kind, p in pieces if nm == "dummy-floor plate")
     title = su["title"] + (f" (A {-table_z:.1f} mm above the table on a {riser:.1f} mm riser; the plate "
                            f"{plate[3] - plate[2]:.0f} x {plate[5] - plate[4]:.0f})")
+    def cam(u=0.0):
+        """the setup's one camera for index moves and cuts alike (version 3 cut between a far index view and a closer
+        cut view aimed at the part's current bounding box)"""
+        st.cam(tuple(centre + np.array([160.0, 0, 20.0])), 1250, 36, 28)
+
     angle = 0.0
+    first_op = True
     for ang, keys in su["index"]:
-        # index the A axis from the current angle to ang
-        n = nf(8)
-        for f in range(n):
-            a = angle + (ang - angle) * ease((f + 1) / n)
-            Mrot = V.rot_about_x(a, centre)
-            st.add("ch-part", tess(xform(state, R0, lift)), STOCK_COL, edges=True)
+        # index the A axis from the current angle to ang (the one real rotation of the part in this setup)
+        st.add("ch-part", tess(xform(state, R0, lift)), STOCK_COL, edges=True)
+        st.caption(cap, f"{title} | A axis to {ang:.0f} deg")
+        with st.fine() as kf:
+            n = nf(OP_FRAMES["index"]) * kf if ang != angle else 0
+            for f in range(n):
+                a = angle + (ang - angle) * ease((f + 1) / n)
+                Mrot = V.rot_about_x(a, centre)
+                st.move("ch-part", Mrot)
+                st.move("fx-turn", Mrot)
+                cam()
+                st.shot()
+        if ang == angle:                         # A0: no turn, a beat on the setup instead
+            Mrot = V.rot_about_x(ang, centre)
             st.move("ch-part", Mrot)
             st.move("fx-turn", Mrot)
-            st.caption(cap, f"{title} | A axis to {ang:.0f} deg")
-            st.cam(tuple(centre + np.array([160.0, 0, 20.0])), 1300, 38, 24)
-            st.shot()
+            cam()
+            st.shot(3)
         angle = ang
         for key in keys:
             tools, cuts = op_tools(RB, part, key)
@@ -408,13 +448,10 @@ def _rotary_setup(st, RB, part, su, state, used_j, cap):
             bm, am = about_a(xform(state, R0, lift), ang, centre), about_a(xform(after, R0, lift), ang, centre)
             st.move("ch-part", np.eye(4))
             st.move("fx-turn", V.rot_about_x(ang, centre))
-            bk = bb(bm)
-            ck = (bk[0::2] + bk[1::2]) / 2
-
-            def cam(u, ck=ck):
-                st.cam(tuple(ck + np.array([0, 0, 30.0])), 1100, 34 + 10 * u, 30)
-            RB.machine_op(st, "ch-part", bm, am, "-z", "drill" if key.startswith("J:") else "mill", nf(10), STOCK_COL, cap,
+            RB.machine_op(st, "ch-part", bm, am, "-z", "drill" if key.startswith("J:") else "mill",
+                          nf(OP_FRAMES["rotary_first" if first_op else "rotary"]), STOCK_COL, cap,
                           title + " | " + op_label(RB, part, key), cam)
+            first_op = False
             state = after
     st.remove("fx-rotary")
     st.remove("fx-turn")
