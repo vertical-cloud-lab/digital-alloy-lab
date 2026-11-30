@@ -14,7 +14,14 @@ comment, is public, and comment edit histories are public too. Never commit or p
 - partner business specifics: quotes and rates, licence prices, IP or licence terms, subaward and
   cost-share amounts for a named partner;
 - credentials, tokens, TOTP codes, or private share links (Box, Tactiq, ChatGPT, Slack);
-- third-party publisher PDFs (link the DOI instead).
+- third-party publisher PDFs (link the DOI instead);
+- export-controlled or access-limited material: anything marked ITAR, "export controlled", CUI, OUO
+  or ECI, or with a DoD distribution statement other than A; vendor manuals, software, firmware or
+  data received under an NDA or licence; anything a sponsor, Navy or national-lab contact shared
+  that isn't already public. Don't upload it to Edison or another outside service, and don't fetch it
+  from DTIC or another login-gated DoD site, through a lab Pi or otherwise. If a request needs it,
+  stop, say why, and point to BYU's export-control office (see
+  [`export-control-review.md`](export-control-review.md)).
 
 A proposal that needs private files (the real budget, letters, disclosures) keeps them in its own
 private repo, cloned into the proposal's `private/` folder, which `.gitignore` excludes.
