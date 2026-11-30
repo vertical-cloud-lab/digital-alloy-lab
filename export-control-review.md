@@ -35,6 +35,17 @@ issues, PRs and comments) and the regulation text on eCFR, up to date as of 2026
   - **Induction furnaces.** The custom induction furnace meets the parameters of 2B226, a
     nuclear-nonproliferation control, and the rePOWDER's induction module might too. This matters only
     if one ever ships.
+- **Other alloy families** ([By alloy family](#by-alloy-family), added after a follow-up question):
+  - Copper alloys (NAB, CuNi) and ordinary stainless steels (316L, 17-4PH) are EAR99 as materials.
+    The lab's copper and stainless work needs no licence for Poland or Sweden.
+  - Fine W and Mo powder (≥ 97 %, ≤ 50 µm) follows the same missile-technology rule as pure-Al powder
+    (1C117).
+  - Zr, Hf, Be and high-purity Mg are nuclear controls in most forms. Fine Be powder is on the USML.
+  - Gas-atomized Ti-Al-X powder (TiAl, possibly Ti-6Al-4V), turbine-grade superalloy powder and
+    Nb-alloy powder can be 1C002.c.
+  - Some printed shapes are controlled whatever the powder:
+    - Ti alloys of ≥ 900 MPa or Al alloys of ≥ 460 MPa as bars or tubes over 75 mm OD (1C202);
+    - maraging-steel parts over 75 mm (1C216).
 - **The lab's own research is outside both regimes while it stays fundamental research.** That means
   results meant for publication, no sponsor approval of what gets published, and no limit on who can
   work on it ([15 CFR 734.8](https://www.ecfr.gov/current/title-15/section-734.8);
@@ -105,9 +116,144 @@ Further notes on these entries:
 - **Nuclear.** If a proposal ever goes nuclear, add 10 CFR 810 to the BYU conversation. It does not
   apply to "publicly available information, publicly available technology, or the results of fundamental
   research" ([810.2](https://www.ecfr.gov/current/title-10/section-810.2)).
-- **Not on the lists.** I found no CCL or USML entry for copper alloys such as NAB and CuNi. The USML's
+- **Not on the lists.** I found no CCL or USML entry for copper alloys such as NAB and CuNi (see
+  [By alloy family](#by-alloy-family) for the other alloy families). The USML's
   materials category (XIII) covers ablatives, carbon/carbon and armour, with nothing for structural
   alloys or powders. Additive manufacturing appears nowhere in the USML.
+
+## By alloy family
+
+Added 2026-11-30, in reply to "What about copper alloys, stainless steel, titanium, nickel superalloys,
+refractory alloys, etc." on [#305](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/305).
+The sections above looked at the materials the lab handles now, which is mostly aluminium. The entry text
+and country columns below are from eCFR (current to 2026-11-25). The vendor classifications come from
+public catalogue pages, read on 2026-11-30.
+
+**Publishing doesn't depend on the alloy.** Fundamental research and published information are outside
+the EAR and the ITAR for every alloy. The alloy decides three other things:
+- whether powder, ingots or parts need a licence to leave the US;
+- whether know-how from a vendor or sponsor is controlled;
+- whether a printed shape is controlled in its own right.
+
+**No structural alloy or AM powder is on the USML.** ITAR reaches metals in two ways:
+- **Energetic powders** in Category V(c):
+  - beryllium powder of 99 % or more, under 60 µm;
+  - hydrogen-reduced iron powder of 3 µm or less;
+  - Zr, Mg or B powder under 60 µm in fuel or pyrotechnic mixtures;
+  - nanosized Al, Be, B, Zr, Mg or Ti in energetic mixtures;
+  - titanium subhydride.
+- **Parts and data "specially designed" for defense articles:**
+  - rocket engines (Category IV);
+  - military gas-turbine engines (XIX);
+  - warships (VI);
+  - projectile tips or cores of tungsten, steel or beryllium copper (III(d)(6)).
+
+  These depend on what the part is for, not on the alloy.
+
+### Summary
+
+"Licence" columns use the Country Chart
+([Supp. No. 1 to Part 738](https://www.ecfr.gov/current/title-15/subtitle-B/chapter-VII/subchapter-C/part-738/appendix-Supplement%20No.%201%20to%20Part%20738)).
+How each control column treats a few countries:
+
+| Column | Poland, Sweden, Germany, Japan | China, Israel, Singapore, Taiwan | India |
+| --- | --- | --- | --- |
+| MT1 | Licence | Licence | Licence |
+| NP1 | No licence | Licence | Licence |
+| NS2 | No licence | Licence | No licence |
+| CB2 | No licence | Licence | No licence |
+
+MT1 needs no licence for Canada, Australia or the UK.
+
+EAR99 items need a licence only for:
+- embargoed and sanctioned destinations under [Part 746](https://www.ecfr.gov/current/title-15/part-746),
+  such as Cuba, Iran, North Korea, Russia and Belarus;
+- listed parties and prohibited end uses.
+
+| Family | What the lab does with it now | Material or powder controls | Printed or cast shapes that are controlled |
+| --- | --- | --- | --- |
+| **Copper alloys** (NAB C63000, CuNi, bronzes, CuCrZr, GRCop, CuBe) | NAB atomized on the rePOWDER ([#219](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219), [PR 230](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/230), [PR 252](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/252)). CuNi tracks melted at Mines ([#213](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/213)). Copper DED in the ONR YIP | **None.** No CCL entry controls a copper alloy as a material, so these are EAR99. CuBe, at about 2 % Be, is far below 1C230's 50 %. Micron Metals lists its spherical Cu powder (15–53 µm) as EAR99 | Copper-infiltrated tungsten (≥ 80 % W), as stock big enough to machine a 120 × 50 mm cylinder, is 1C117.c (MT). Piping, fittings and valves of CuNi (or stainless) are 2A992, which adds a licence only for Pakistan and the anti-terrorism destinations. Liquid-rocket engine parts, the usual use of GRCop and CuCrZr, are USML IV, or 9A106.b (MT) for nozzles usable in missiles, depending on the vehicle |
+| **Stainless and other steels** (316L, 304, 17-4PH, duplex, tool steels, maraging) | Single tracks in stainless on BYU's Concept Laser M2 ([PR 243](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/243)). The America Makes steel competition ([#268](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/268)) | **None for ordinary stainless.** Micron Metals lists 316L and 304H spherical powder as EAR99. PNNL's alloy handbook says 17-4PH and 316L meet no control. 304 and 316 *plate* is 1C999.b, which restricts only North Korea and Iraq. Maraging-steel powder isn't one of the forms 1C116 and 1C216 name | **Maraging steel (18Ni-300 / 1.2709).** 1C216 (NP) covers maraging steel "capable of" ≥ 1,950 MPa in any form with a linear dimension over 75 mm. Grade 300 is named for 300 ksi (about 2,070 MPa) and aged LPBF 18Ni-300 is commonly reported near 2,000 MPa, so a printed part longer than 75 mm in any direction can fall under it. Grade 250 (about 1,720 MPa) falls short. 1C116 (MT) covers maraging steel of ≥ 1.5 GPa (aged) as sheet, plate or tubing ≤ 5 mm thick, or as tubes of ≥ 270 mm bore with walls ≤ 50 mm. **Ti-stabilized duplex stainless** (> 0.10 % Ti) as ≥ 100 mm ingots or bars is 1C118 (MT). Standard 2205 has no Ti |
+| **Titanium** (CP-Ti, Ti-6Al-4V, Ti-6242, γ-TiAl) | None found in the repos | **1C002.c.1.c (NS2)** covers Ti-Al-X powder made by gas, plasma, rotary or vacuum atomization (or another listed process) that is "capable of forming" either a titanium aluminide (1C002.a.2) or an alloy that lasts 10,000 h at 450 °C under 200 MPa, or 10,000 cycles at 450 °C up to 400 MPa (1C002.b.3). γ-TiAl (Ti-48Al-2Cr-2Nb, about 33 wt % Al) is clearly in. For Ti-6Al-4V it turns on whether parts made from the powder could meet 1C002.b.3 ([property check](#property-check-do-common-am-alloys-meet-the-1c002b-thresholds)), and vendors disagree. DOE's [High Risk Property index](https://hrp.doe.gov/Document/DocView/40) files Ti-alloy powder under 1C002.c.1.c. Micron Metals lists spherical 15–45 µm Ti-6Al-4V as EAR99 | **1C202.b (NP)** covers Ti alloys "capable of" ≥ 900 MPa as tubes or cylindrical solid forms over 75 mm OD. That includes Ti-6Al-4V, which is typically 950–1,100 MPa and higher as printed. A printed or HIPed Ti-6Al-4V bar or tube wider than 75 mm needs a licence for China, India or Israel, but not for Poland |
+| **Nickel superalloys** (IN718, IN625, Haynes 282, CM247LC, René 65/88DT, NiAl) | Literature only ([PR 22](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/22)) | **1C002.c.1.a (NS2)** covers only Ni-Al-X powder "qualified for turbine engine parts": fewer than 3 non-metallic particles over 100 µm per 10⁹ alloy particles. It must also be capable of forming an alloy that lasts 10,000 h at 650 °C under 676 MPa, or 10,000 cycles at 550 °C up to 1,095 MPa (1C002.b.1). That describes turbine-disk PM powder rather than catalogue AM powder ([property check](#property-check-do-common-am-alloys-meet-the-1c002b-thresholds)). Micron Metals gives no ECCN for its IN625 powder. Nickel aluminides with 15–38 wt % Al and another element are 1C002.a.1 (NS2) in any form: that takes in β-NiAl alloys (NiAl is about 31 wt % Al), but not Ni₃Al (about 13 wt %). Nickel powder that is ≥ 99 % Ni with a mean size under 10 µm (carbonyl nickel, for example, a common choice for blending CuNi from elemental powders) is **1C240 (NP)** | Hot-section parts for military engines are USML XIX. Civil-engine casting and cooling-hole technology is 9E003. Both cover what OEMs and vendors hold, not the lab's results |
+| **Refractory metals** (W, Mo, Ta, Nb, Re, RHEAs) | Literature only | **1C117.a and .b (MT)** cover W or Mo powder of ≥ 97 % (TZM included) and ≤ 50 µm. AM-grade spherical W and Mo (15–45 µm) is inside it, which means a licence for every country except Canada, Australia and the UK, the same as pure-Al powder. Micron Metals lists its W powders and its 15–53 µm spherical Mo as 1C117. **1C002.c.1.b (NS2)** covers Nb-Al-X, Nb-Si-X or Nb-Ti-X powder capable of 10,000 h at 800 °C under 400 MPa, or 10,000 cycles at 700 °C up to 700 MPa. C-103 (Nb-10Hf-1Ti) is in the Nb-X-Ti system ([property check](#property-check-do-common-am-alloys-meet-the-1c002b-thresholds)). Ta has no entry; Micron Metals gives no ECCN for it. RHEAs such as NbMoTaW or HfNbTaTiZr have no element near 97 % W or Mo, or 60 % Hf, so those entries don't apply. An Nb-based one with Ti, Al or Si would be read against 1C002.c.1.b | 1C117.c (MT) covers solid W ≥ 97 % in a size that can be machined to a 120 × 50 mm cylinder. 1C226 (NP) covers hollow cylinders over 90 % W, 100–300 mm ID and over 20 kg. 1C241 (NP) covers the same shapes in Re, or Re-W of ≥ 90 %. Tungsten heavy alloys (W in an Fe, Ni or Cu matrix) are 1C004 (NS2) when they exceed all of 17.5 g/cm³, an 880 MPa elastic limit, 1,270 MPa UTS and 8 % elongation |
+| **Reactive metals** (Zr, Hf, Be, Mg) | Avoided. The lab already keeps away from fine Mg powder ([#146](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/146#issuecomment-6353381062)) | Controlled almost regardless of form. **Hf** over 60 % in any form, compounds and scrap included, is 1C231 (NP). Micron Metals lists hafnium silicide and HfO₂ powders as 1C231. **Zr** that is nuclear grade (< 1 part Hf per 500) is 1C234 (NP); Zircaloy is the usual example. **Be** over 50 % is 1C230 (NP). **High-purity Mg** is 1C228 (NP). Fine powders of Zr, Be or Mg are 1C111.a.2 (MT): ≥ 97 % pure with 90 % under 60 µm. At ≥ 99 % and under 60 µm, the 1C011 note says Zr and Mg powder is "subject to the ITAR", and Be powder is USML V(c)(4) | Zr, Ta, Nb, Ti and Ni-rich alloys in chemical-plant equipment fall under 2B350 (CB). That covers valves over 10 mm nominal size, vessels over 0.1 m³, pumps, columns and heat exchangers |
+
+### What changes for the lab
+
+1. **Copper and ordinary stainless steel change nothing.** NAB, CuNi, 316L and 17-4PH powder, coupons and
+   results can go to Poland or Sweden without a licence. They still go through BYU's office so the
+   office can screen the recipient. What would bring copper or steel under control is the part: a
+   NAVSEA drawing for a ship component, a rocket-chamber design, or a projectile.
+2. **Refractory and reactive powders follow the pure-Al rule.** Fine W, Mo, Zr, Be or Mg powder is a
+   missile-technology control: making and using it is fine, but shipping it almost anywhere needs a
+   licence. Hf, nuclear-grade Zr and Be are nuclear controls in any form, so they need a licence for
+   China, India and Israel even as scrap. Classify a charge of any of these before it goes into the
+   rePOWDER. The rePOWDER's 1B102 question (above) is about what it is usable for, so it doesn't go away
+   with a change of alloy: 1B102 names Zr, Be and Mg powder alongside Al. It does not name W or Mo.
+3. **Ti-Al-X, Nb-alloy and turbine-grade Ni powders hinge on one phrase,** "capable of forming" the
+   1C002.b properties. Get the ECCN in writing for each grade, since vendors disagree (Micron
+   Metals: Ti-6Al-4V EAR99; Ames Lab: every gas-atomized powder 1C002.c). In-house ultrasonic powder is
+   still outside 1C002.c, because ultrasonic atomization isn't one of the listed processes.
+4. **Some printed shapes are controlled even when the powder isn't:**
+   - Ti alloys of ≥ 900 MPa or Al alloys of ≥ 460 MPa as round bars, cylinders or tubes over 75 mm
+     OD (1C202). The lab's Al-Mg-X candidates print at 448–484 MPa, so a large enough bar of one
+     would count;
+   - maraging-steel parts longer than 75 mm (1C216);
+   - W and W-Cu stock large enough for 1C117.c, and high-strength tungsten heavy alloys (1C004);
+   - Ni, Ti, Ta, Zr or Nb valves and vessels for chemical plants (2B350).
+
+   Coupons and single tracks are far below these sizes.
+5. **Post-processing equipment brings its own entries:**
+   - A HIP rated ≥ 69 MPa with a chamber over 152 mm inside diameter is 2B204 (NP). One over 406 mm
+     and either > 207 MPa or > 1,500 °C is 2B004 (NS2). HIP is routine for AM Ti and Ni parts.
+   - Plasma atomizers and electron-beam melting furnaces of ≥ 50 kW that reach over 1,200 °C are
+     2B227.b (NP).
+
+   Classify any of these before buying one or shipping one out.
+6. **Vendor know-how is controlled under the same alloy rules.** Technology for "development" or
+   "production" falls under 1E001:
+   - for 1C002 items it is NS1, which needs a licence to release to a foreign national of any
+     country except Canada, Australia and the UK, unless a licence exception such as TSR fits;
+   - for 1C117 items it is MT1;
+   - for 1C202, 1C216 and 1C226–1C241 items it is NP1.
+
+   A powder maker's process sheet or an OEM's alloy data sheet under NDA is therefore a deemed-export
+   question, while the lab's own published results are not.
+7. **Supply.** China has required export licences for tungsten items since February 2025
+   ([SMM report](https://news.metal.com/newscontent/103286801-Tungsten-Export-Control-License-Acquisition-Process-Outlined-with-Limited-Success-Since-February)).
+   As with Sc, check the status before relying on Chinese-origin W.
+
+### Property check: do common AM alloys meet the 1C002.b thresholds?
+
+1C002.c reaches a Ti, Ni or Nb powder only if parts made from it are "capable of" the 1C002.b
+properties. Three Edison literature searches were asked for the data. Their results go here, and the
+full answers are in [`edison-trajectories/export-control-alloys/`](edison-trajectories/export-control-alloys/).
+
+*Pending: the Edison searches were still running at the first push of this section.*
+
+Sources for this section:
+- the CCL entries named above (1C002, 1C011, 1C111, 1C116–1C118, 1C202, 1C216, 1C226–1C241, 1C999,
+  1C004, 1E001, 2A992, 2B004, 2B204, 2B227, 2B350, 9A106);
+- [USML Category V](https://www.ecfr.gov/current/title-22/section-121.1);
+- DOE/NNSA's [High Risk Property index to the CCL](https://hrp.doe.gov/Document/DocView/40);
+- PNNL's *Handbook of Alloys Significant to Export Control Determinations* (PNNL-SA-60719, Rev. 4.1,
+  March 2012, a field guide keyed to the 2009 EU list; the copy found was
+  [hosted by a Serbian agency](https://www.carina.rs/upload/media/2020/10/19/15655/%D0%9A%D0%BE%D1%80%D0%B5%D0%BB%D0%B0%D1%86%D0%B8%D0%BE%D0%BD%D0%B5_%D1%82%D0%B0%D0%B1%D0%B5%D0%BB%D0%B5_%D0%B7%D0%B0_%D0%BC%D0%B5%D1%82%D0%B0%D0%BB%D0%B5_%D0%BA%D0%BE%D1%98%D0%B5_%D0%BF%D0%BE%D0%B4%D0%BB%D0%B5%D0%B6%D1%83_%D0%BA%D0%BE%D0%BD%D1%82%D1%80%D0%BE%D0%BB%D0%B8.pdf));
+- the Micron Metals (Atlantic Equipment Engineers) catalogue pages for
+  [W](https://micronmetals.com/product/tungsten-metal-powder-5),
+  [spherical Mo](https://micronmetals.com/product/molybdenum-powder-spherical/),
+  [spherical Ti-6Al-4V](https://micronmetals.com/product/ti-6al-4v-spherical-powder/),
+  [spherical Cu](https://micronmetals.com/product/copper-powder-spherical/),
+  [316L](https://micronmetals.com/product/stainless-steel-spherical-type-316l-2/),
+  [IN625](https://micronmetals.com/product/inconel-alloy-625-spherical/),
+  [Ta](https://micronmetals.com/product/tantalum-powder/) and
+  [hafnium silicide](https://micronmetals.com/product/hafnium-silicide-powder/). The site refuses the Actions
+  runner, so these pages were read through a lab Pi. The catalogue isn't consistent with itself: it
+  gives its HfN powder as EAR99, although that compound is over 60 % Hf. Treat vendor ECCNs as a
+  starting point, not an answer.
+- the Edison literature searches in
+  [`edison-trajectories/export-control-alloys/`](edison-trajectories/export-control-alloys/).
 
 ## DAL
 
@@ -340,7 +486,8 @@ The proposed rule, now in DAL's `CLAUDE.md` under "This repository is public":
 2. **Ask vendors for ECCNs in writing:**
    - Xact Metal: the machine, the software, and the programmatic-access package;
    - AMAZEMET: the rePOWDER and its modules;
-   - Valimet and the other powder suppliers: each grade;
+   - Valimet and the other powder suppliers: each grade, including any copper, steel, Ti, Ni or
+     refractory grade before the first order ([By alloy family](#by-alloy-family));
    - Aconity, for any SDK or data access the lab gets through Utah.
 
    Some sellers already publish this. Micron Metals (Atlantic Equipment Engineers), which quoted the lab

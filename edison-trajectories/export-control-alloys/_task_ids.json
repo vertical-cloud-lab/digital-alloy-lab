@@ -1,0 +1,20 @@
+{
+  "ti-nb-creep-lcf": {
+    "task_id": "ed48d7f4-7a6f-44b8-85e2-03021d00758c",
+    "job": "LITERATURE",
+    "query": "Titanium and niobium alloys made from powder (laser or electron-beam powder bed fusion, or HIP of gas-atomized powder) compared with wrought: (1) For Ti-6Al-4V, Ti-6Al-2Sn-4Zr-2Mo and gamma-TiAl (e.g. Ti-48Al-2Cr-2Nb), what creep or stress-rupture lives are reported at about 450 C under about 200 MPa, and is a 10,000-hour rupture life at 450 C / 200 MPa reached or extrapolated (for example by Larson-Miller)? (2) What low-cycle fatigue lives are reported at about 450 C with a maximum stress near 400 MPa and zero-to-tension loading (R about 0)? (3) For niobium alloy C-103 (Nb-10Hf-1Ti), including AM C-103, what stress-rupture life is reported at 800 C under 400 MPa, and what tensile strength at 800 C? Give numbers, test conditions and citations, and say plainly when no data exist.",
+    "submitted_utc": "2026-11-30T19:43:16+00:00"
+  },
+  "ni-superalloy-creep-lcf-cleanliness": {
+    "task_id": "6ce23781-2abf-487d-8e3d-193451999db6",
+    "job": "LITERATURE",
+    "query": "Nickel superalloys made by laser powder bed fusion, electron beam melting, or powder metallurgy (HIP, or extrusion and isothermal forging of gas-atomized powder): IN718, IN625, Haynes 282, CM247LC, Rene 65, Rene 88DT, ME3, RR1000, IN100. (1) What stress-rupture lives are reported at 650 C under about 676-690 MPa, and does any reach 10,000 hours? (2) What low-cycle fatigue lives are reported at about 550 C with a maximum stress near 1095 MPa (R about 0, or equivalent strain ranges)? (3) What powder cleanliness levels are reported for gas-atomized superalloy powder, as ceramic or non-metallic inclusions larger than about 100 micrometres per kilogram or per billion particles, for turbine-disk powder versus typical AM powder? Give numbers, test conditions and citations, and say plainly when no data exist.",
+    "submitted_utc": "2026-11-30T19:43:17+00:00"
+  },
+  "export-control-am-literature": {
+    "task_id": "f7b93413-75e1-4014-a105-24b239a3f17d",
+    "job": "LITERATURE",
+    "query": "What does the published literature (journal articles, SIPRI, CNS, Stimson, NSG/MTCR/Wassenaar analyses) say about export controls on metal additive manufacturing: which metal powders (titanium alloys, nickel superalloys, aluminium and aluminium alloys, maraging steel, tungsten, molybdenum, zirconium, copper alloys, stainless steel) and which equipment (powder bed fusion machines, gas or plasma atomizers, vacuum induction furnaces, isostatic presses) are controlled, under which control-list entries (e.g. Wassenaar 1.C.2, MTCR 4.C/6.C, NSG 2.C), and what gaps or proposals have been discussed for AM-specific controls? Include the 2024 US EAR 2B910 rule if discussed. Cite sources.",
+    "submitted_utc": "2026-11-30T19:43:18+00:00"
+  }
+}
