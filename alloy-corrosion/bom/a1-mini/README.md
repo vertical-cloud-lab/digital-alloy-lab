@@ -4,7 +4,8 @@
 > ([`../deck-keys.md`](../deck-keys.md)), and the tray is 2 mm taller. These plates were sliced before
 > that, so print the tray (plate 2) and the cup block, tube rack, tip waste and tip rack (plate 3) from
 > the [H2D plate](../h2d/README.md), or re-slice here:
-> - `make_plates.py` already knows the keys (`deck_key`, P19);
+> - `make_plates.py` already knows the keys (`clip_key` and `clip_key_000`, P19; the clip-in keys since
+>   2026-11-30, which need three walls: the H2D script sets that per key, this one doesn't yet);
 > - the cup block's base is now 43 mm deep, so plate 3's layout needs a new spot for it.
 >
 > The lids, caps, carriers, shims, strips and bench cell haven't changed.

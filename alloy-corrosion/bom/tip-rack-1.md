@@ -71,7 +71,10 @@ Before Ben's edit, his document held a part imported from a file of that name. T
 - the bore facets;
 - the pockets. They are this branch's standard deck-key pocket, about 0.06 mm larger all round and
   0.05 mm deeper than Cubware's, so the 0.05 mm deck keys
-  ([`deck-keys.md`](deck-keys.md)) press into it as they do into every other part.
+  ([`deck-keys.md`](deck-keys.md)) press into it as they do into every other part. Ben's printed
+  rack 1 still has Cubware's smaller pockets, so it takes byu-vcl's "T" keys from
+  [byu-vcl#354](https://github.com/vertical-cloud-lab/byu-vcl/issues/354#issuecomment-7117502966),
+  not these.
 
 `tip_rack_1.py` also checks Ben's STEP: one valid solid, all 30 bores open and walled at Ø5.0, at
 mid-taper, at Ø4.6 and at Ø3.1, and both pockets empty.

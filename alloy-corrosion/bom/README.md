@@ -94,7 +94,8 @@ need (2026-11-06).
 **Deck keys (2026-11-09):** every part that sits on the deck (P06, P08–P11) has press-fit key pockets
 underneath, and P19 is the key that drops into a PandaDeck slot. [`deck-keys.md`](deck-keys.md) has
 where each one goes and what moved to make room. The tray is now 2 mm taller, with the coupon face at
-deck z 22.
+deck z 22. **Since 2026-11-30 P19 is byu-vcl's clip-in key** (byu-vcl#354), which fits the slot
+better and clips under the deck; the pockets didn't change.
 
 PETG for anything that touches liquid, at 100 % infill or with four walls around every wetted bore;
 0.12–0.16 mm layers. Print orientation, magnet pauses and post-processing for the cell parts are in
@@ -121,7 +122,7 @@ same rules. The cup block pauses at z 44.6 for its six magnets, same pole up as 
 | P16 | Bench cell clamp plate: coupon pocket; WE spring pin; 4 x M3 x 8 in 5 mm counterbores | [STEP](cad/bench_cell_clamp.step) · [STL](cad/bench_cell_clamp.stl) | 1 | Cu | PETG.  |
 | P17 | Bench cell loose cover: holes for a 10 mm graphite counter and a 6 mm reference; a spare; a vent | [STEP](cad/bench_cell_cover.step) · [STL](cad/bench_cell_cover.stl) | 1 | Cu | PETG or PLA.  |
 | P18 | Electrode cap with the AS568-016 radial seal (fallback only) | [STEP](../copper/cad/electrode_cap_oring.step) · [STL](../copper/cad/electrode_cap_oring.stl) | 0 | both | PETG 100% infill. print only if the clearance cap loses too much water on the bench (copper/cad/README.md finding 1) |
-| P19 | Deck key: a 9.8 x 24.8 x 10 mm pill for a PandaDeck slot, with a nub that presses 0.05 mm into a part's pocket | [STEP](cad/deck_key.step) · [STL](cad/deck_key.stl); fit test [0.10](cad/deck_key_fit_0.10.stl), [0.15](cad/deck_key_fit_0.15.stl) | 9 | both | PETG or PLA, solid. pill down, nub up; 2 each for P06, P08, P10, P11 and 1 for P09; the stir module's key ([deck-keys.md](deck-keys.md)) |
+| P19 | Deck key, clip-in (byu-vcl#354): a 10.4 x 24.8 mm pill for a PandaDeck slot, latch arms that clip under the deck, and a nub that presses 0.05 mm into a part's pocket | [STEP](cad/deck_clip_key.step) · [STL](cad/deck_clip_key.stl); line to line, in case a pocket prints tight: [STEP](cad/deck_clip_key_0.00.step) · [STL](cad/deck_clip_key_0.00.stl) | 9 | both | PETG or PLA, 3 walls, 20 % infill. latch end down, nub up; 2 each for P06, P08, P10, P11 and 1 for P09; push up from below to unclip ([deck-keys.md](deck-keys.md)) |
 
 
 ## 2. What to buy

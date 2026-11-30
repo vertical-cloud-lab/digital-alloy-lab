@@ -44,7 +44,7 @@ came to $157 on 2026-11-13, not the $23.96 its pages list.
 | B36 | 0.5 mL Safe-Lock tubes | **Fisher's 500, Eppendorf Quality, colorless (05-402-18), $147.84** (Ben, 2026-11-16). The PCR clean ($193) and Forensic DNA Grade ($188) bags certify DNA, not metals (log, below). Chem Stores' 100 ($43.86) last about 11 nights at 9 a night, and the R1–R3 calibration alone takes about 12. If a tube isn't Eppendorf's, try it in the tube fit strip |
 | B38 | Substitute ocean water | Not quoted by Chem Stores yet; $135 for 4 L from Government Scientific Source |
 | B30 | 1 µm diamond suspension ($35), PACE | Copper's 1 µm step, on the lab's Mark V cloths. **Still needed** (log, 2026-11-17): the lab's 1 µm alumina leaves Al, and its 0.1 µm diamond is too fine to follow the SiC papers. The lab's 0.1 µm diamond is copper's last step now, so the colloidal silica (B32, $29) and the 0.1 µm film (B29, $265) are no longer needed |
-| B34 | Filament | Check stock: the H2D plate takes 362 g of PLA |
+| B34 | Filament | Check stock: the H2D plate takes 361 g of PLA |
 
 **On hand, so not ordered** (Ben, [2026-11-16](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-6930927185)
 and 2026-11-17: [the cloths](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-6962338430)
@@ -62,10 +62,11 @@ and [the liquids](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/2
 
 | What | File | Status |
 | --- | --- | --- |
-| Every part the lab doesn't have, 38 pieces, 12.3 h, 362 g PLA, left nozzle, pauses at 4.2 h (14 magnets) and 10.4 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | not printed |
+| Every part the lab doesn't have, 38 pieces with the clip-in deck keys, 12.6 h, 361 g PLA, left nozzle, pauses at 4.25 h (14 magnets) and 10.7 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | not printed |
 | Tip rack 2, if the deck's second rack isn't a copy of rack 1 | [`bom/cad/tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step) | not needed yet |
 
-The H2D plate was re-sliced for the left nozzle on 2026-11-17 (log, below). A single-filament
+The H2D plate was re-sliced for the left nozzle on 2026-11-17, and with the clip-in deck keys on
+2026-11-30 (log, below). A single-filament
 print goes on the left nozzle by default, and every nozzle a print uses must be 0.2 or 0.4 mm.
 A `@claude-print` run reads the installed nozzles first. The file is sliced for a 0.4 mm
 standard nozzle.
@@ -79,13 +80,14 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | Check | Expect | Measured |
 | --- | --- | --- |
 | A magnet (B08) in a Ø4.1 × 2.1 mm pocket | 4.00 × 2.00 ± 0.10 mm, slides in | |
-| Deck key (P19) fit in a part's pocket, in PLA on the H2D | 0.05 mm press (one dimple); try 0.10 and 0.15 mm if loose | |
 
 ### After the print ([`build-guide.md` §1](build-guide.md#1-print))
 
 | Check | Expect | Measured |
 | --- | --- | --- |
 | Electrode cap over the lid's 16 mm boss | slides by hand with slight play (0.12 mm clearance) | |
+| Deck key (P19, one dimple at the barb end) in a part's pocket | presses in by thumb, sits flat and stays in when the part is lifted: 0.05 mm a side, 0.047–0.050 in the sliced G-code. If it won't go in, a line-to-line key (no dimple there) with a drop of CA | |
+| A deck key alone in a deck slot | drops in without rocking (10.4 mm pill, about 0.1 mm of clearance), clips under the deck, comes out when pushed up from below | |
 | Carrier into the cap | presses in and stays | |
 | Tube fit strip | the 8.2 mm hole holds a real 0.5 mL tube by its rim | |
 | O-ring in the lid's counterbore | loose (OD 6.46 mm in Ø7.30): set it on the coupon first | |
@@ -120,7 +122,8 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | --- | --- | --- |
 | Slot grid from two jogged slot centres | X = 12.45 + 25n, Y = 43.13 + 45m ([`bom/tip-rack-1.md`](bom/tip-rack-1.md)) | |
 | Decap height on the electrode cap's disc | within ±0.15 mm of the top of the disc (z 44 planned) | |
-| Upward pull on the tray and cup block when the cap lifts | 1.0–1.7 N; tape them down | |
+| Upward pull on the tray and cup block when the cap lifts | 1.0–1.7 N; tape them down until the keys alone are shown to hold them | |
+| Each key's top against its part, the day after fitting | still tight. The latch pulls each key down about 5 N on a 10 mm deck. If one has crept, a drop of gel CA in the pocket | |
 | Dummy cell (10 kΩ, 1 µF) at the end of the bus, steppers energised | noise low enough to trust nanoamps | |
 | EZstat-Pro checks C1–C6 | [byu-vcl PR #291 runbook §7](https://github.com/vertical-cloud-lab/byu-vcl/blob/9280485/potentiostat/ezstat-pro/README.md#7-corrosion-checks-for-the-alloy-work) | |
 | Two tube blanks on the first night: B36 tubes straight from the bag, not acid-leached, each with 300 µL of DI water and step 12's 20 µL of 1 M acid, open in the rack all night | Cu, Ni, Fe and Mn below the ICP-MS limit (Eppendorf's values give under 0.05 ng of Cu a tube). If so, skip the pre-leach in [`copper/protocol.md` §6](copper/protocol.md#6-icp-ms-the-sample-and-its-blanks) | |
@@ -149,6 +152,34 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-11-30: the clip-in deck keys on the H2D plate
+
+From [Ben's request](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7294155975)
+([the reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7294170690)): rebuild the
+H2D plate with the new deck keys from
+[byu-vcl#354](https://github.com/vertical-cloud-lab/byu-vcl/issues/354), and make sure they fit each
+part with the 0.05 mm press (his comment says 0.5 mm; #354 and the stir modules use 0.05 mm a side).
+- **The key** is byu-vcl's clip-in key, ported into `bom/cad/deck_keys.py`. It has the 10.4 mm pill
+  Ben found fitted the deck's slots best, latch arms that clip under the deck, and the nub 0.05 mm a
+  side over the parts' pockets. It is the same solid as byu-vcl's
+  `deck_clip_key_v2_1_tri_w10.4_c0.1.step` (0.000 mm³ apart).
+- **The pockets didn't change.** Measured from each part's STL, all 9 are A 6.85 / B 7.57 mm and
+  2.1 mm deep. Put into each in the model, a key overlaps the part only in the 2.0 mm³ press band
+  round its nub.
+- **The plate:** the 10 old keys are replaced by 8 clip-in keys with the 0.05 mm nub (7 to fit and a
+  spare) and 2 line to line, in case a pocket prints tight, as the lab's original vial holder's did
+  in #354. They print latch end down, with three walls and 20 % infill, as Ben's tested keys did.
+  38 pieces, 12.6 h, 361 g (was 12.3 h, 362 g), both pauses at the same layers, left nozzle.
+- **The fit in the sliced G-code:** the 0.05 mm nubs come out A 6.944 / B 7.665 mm, the 7 pockets
+  A 6.848–6.850 / B 7.564–7.569 mm, so the press is 0.047–0.050 mm a side in every pocket. The pills
+  are 10.40 mm wide. The magnet and key pocket checks pass as before.
+- **Still the tape under the tray and the cup block,** until bench test 1 shows the keys hold them.
+  The keys now clip under the deck, but only each nub's 2 mm press holds a part to its keys.
+- **Files:** `bom/cad/deck_keys.py`, `deck_keys.json`, `deck_clip_key.step/.stl`,
+  `deck_clip_key_0.00.step/.stl` (the old `deck_key*.step/.stl` are gone), `plot_deck_keys.py` and
+  `deck-keys.png`; `bom/h2d/make_h2d_plate.py`, both `.3mf` files, `plate.json` and `plate.png`;
+  `bom/a1-mini/make_plates.py`; and the READMEs, `bom.csv` and the build guide.
 
 ### 2026-11-19: a stock reference instead of the custom one?
 

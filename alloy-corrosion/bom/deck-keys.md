@@ -5,40 +5,55 @@ key slots under every printed part that goes on the CubXL deck, with matching de
 press fit that worked for the stir modules ([#236](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/236)).
 Every deck part now has them. **Nothing has been printed yet.**
 
+**2026-11-30: the keys are now byu-vcl's clip-in key**
+([vertical-cloud-lab/byu-vcl#354](https://github.com/vertical-cloud-lab/byu-vcl/issues/354)), as Ben
+asked on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7294170690).
+The pockets in the parts haven't changed. The first keys were the stir module's: a pill that sat in its
+slot and was held there only by gravity.
+
 ![Where each part's keys drop in, and a section through one key](cad/deck-keys.png)
 
 ## The key
 
-It is the stir module's key, redrawn in CadQuery from byu-vcl's dimensions
-([`hardware/vial-stirrer-cubxl`, "The key nub and pocket"](https://github.com/vertical-cloud-lab/byu-vcl/blob/4d5446c/hardware/vial-stirrer-cubxl/README.md#the-key-nub-and-pocket)).
-Its sections match byu-vcl's `stl/deck_key.stl` to within the mesh tolerance.
+It is the key Ben tried on the CubXL with the new vial rack in byu-vcl#354, ported to CadQuery from
+[byu-vcl's `build.py`](https://github.com/vertical-cloud-lab/byu-vcl/blob/00b9825/modules/electromagnetic-capper/v2/cad/build.py)
+at the width he picked. With the 0.05 mm nub it is the same solid as byu-vcl's
+`deck_clip_key_v2_1_tri_w10.4_c0.1.step`: the two differ by 0.000 mm³ either way.
 
-- **A pill, 9.8 × 24.8 × 10 mm,** long axis along deck Y. It drops into one of the PandaDeck's
-  10 × 25 mm slots with 0.1 mm of play a side.
-- **On top, a 2.0 mm rounded-triangle nub** that presses into a 2.1 mm pocket under the part. The
-  pocket's corners are R1.1. The nub's are R1.15, so it is **0.05 mm bigger all round**. It has a
-  0.3 mm lead-in round its top.
-- **Dimples** in the pill's top, one per 0.05 mm of press, tell the keys apart.
+- **A locating pill, 10.4 × 24.8 mm,** from the deck top down 6 mm, long axis along deck Y. Ben
+  measured the deck's slots at about 10.5 mm wide, and this width, the "3-dot" key of his sweep,
+  [fitted them best](https://github.com/vertical-cloud-lab/byu-vcl/issues/354#issuecomment-7050646561).
+  The first keys were 9.8 mm wide and let the parts wobble.
+- **Two latch arms below it, with barbs that clip under the deck.** Their 30° ramps hold any plate
+  from 9.0 to 10.45 mm thick with no vertical play; the PandaDeck STEP says 10 mm. **To take a key
+  out, push it up from below.** The key reaches 15 mm below the deck top, so 5 mm below a 10 mm plate.
+- **On top, a 2.0 mm rounded-triangle nub** that presses into the part's 2.1 mm pocket. The pocket's
+  corners are R1.1. The nub's are R1.15, so it is **0.05 mm bigger all round**, the stir modules'
+  fit. It has a 0.3 mm lead-in round its top.
+- **Dimples:** three at the arm-root end mark the 10.4 mm width, as on Ben's sweep keys. One at the
+  other end marks the 0.05 mm press.
 
-**0.05 mm, not 0.5 mm.** Ben's comment says 0.5 mm, but the fit test on 2026-10-22 printed keys at
-0.05, 0.10 and 0.15 mm a side, and Ben picked
+**0.05 mm, not 0.5 mm.** Ben's comments on #180 and #264 say 0.5 mm, but the fit test on 2026-10-22
+printed keys at 0.05, 0.10 and 0.15 mm a side, and Ben picked
 [0.05](https://github.com/vertical-cloud-lab/byu-vcl/blob/4d5446c/hardware/vial-stirrer-cubxl/print/2026-10-22-a1mini-keys/README.md).
-0.5 mm a side would not press in.
+#354 used the same fit. 0.5 mm a side would not press in.
 
-**That fit was found in PETG on the A1 mini;** these parts are PLA on the H2D. So the H2D plate also
-carries one 0.10 and one 0.15 mm key. Try the 0.05 key in a pocket first. If it is loose, try the
-other two, and reprint the keys at the size that fits (`KEY_PRESS` in
-[`cad/deck_keys.py`](cad/deck_keys.py), then rerun it). A set of keys prints in about 20 minutes.
+**The H2D plate also has two line-to-line keys, in case a pocket prints tight.** On 2026-11-23 the
+0.05 mm nub [didn't go into the lab's original 9-vial holder](https://github.com/vertical-cloud-lab/byu-vcl/issues/354#issuecomment-7117502966),
+whose pockets are drawn the same as these. That holder's pockets probably printed small, or still
+hold glue from Cubware's keys. Use a line-to-line key only where a 0.05 mm key won't go in by hand,
+with a drop of CA in the pocket. These replace the 0.10 and 0.15 mm keys the plate carried before,
+which would only have been tighter.
 
-| Key | File | Nub A / B (mm) | Dimples |
+| Key | File | Nub A / B (mm) | Dimples (width end, press end) |
 | --- | --- | --- | --- |
-| 0.05 mm, to use | [STEP](cad/deck_key.step) · [STL](cad/deck_key.stl) | 6.95 / 7.67 | 1 |
-| 0.10 mm, fit test | [STEP](cad/deck_key_fit_0.10.step) · [STL](cad/deck_key_fit_0.10.stl) | 7.05 / 7.77 | 2 |
-| 0.15 mm, fit test | [STEP](cad/deck_key_fit_0.15.step) · [STL](cad/deck_key_fit_0.15.stl) | 7.15 / 7.87 | 3 |
+| 0.05 mm press, to use | [STEP](cad/deck_clip_key.step) · [STL](cad/deck_clip_key.stl) | 6.95 / 7.67 | 3, 1 |
+| Line to line, spare | [STEP](cad/deck_clip_key_0.00.step) · [STL](cad/deck_clip_key_0.00.stl) | 6.85 / 7.57 | 3, none |
 | The pocket | in each part | 6.85 / 7.57 | |
 
-A is the span from a corner to the opposite flat, and B is the span across two corners. Print
-the keys pill-down, nub up, as the STLs are. The H2D plate prints them solid.
+A is the span from a corner to the opposite flat, and B is the span across two corners. Print the
+keys as the STLs are, latch end down and nub up, at 20 % infill with three walls, as Ben's tested
+keys were printed. The H2D plate sets that for each key.
 
 ## Where they go
 
@@ -57,11 +72,32 @@ the 5 parts**; the H2D plate has 7 of them, since the lab has a tip rack.
 [`cad/deck_keys.py`](cad/deck_keys.py) checks every pocket in the exported parts:
 - it is on a slot centre and empty;
 - at least 1.5 mm of the part surrounds it and 0.8 mm covers it;
-- the part sits flat on the deck all round it.
+- the part sits flat on the deck all round it;
+- **measured from the part's STL, it is A 6.85 / B 7.57 mm and 2.1 mm deep** (2026-11-30). The
+  0.05 mm key presses 0.05 mm a side into every one;
+- **with a key put into it in the model, the key overlaps the part only in the press band round the
+  nub:** 2.0 mm³, from the deck top to 1.75 mm up. Above that is the nub's lead-in, and 0.1 mm of
+  room over its top. A line-to-line key doesn't overlap the part at all.
 
-All 9 pass ([`cad/deck_keys.json`](cad/deck_keys.json)). The sliced H2D plate confirms the 7 printed
-pockets: each is open at mid-depth (the nearest toolpath is 2.85 mm from its centre, the modelled
-wall) and roofed above.
+All 9 pass ([`cad/deck_keys.json`](cad/deck_keys.json)).
+
+**The sliced H2D plate gives the same fit** (2026-11-30, `key_fit` in
+[`h2d/plate.json`](h2d/plate.json)). Each nub and pocket was measured layer by layer from its
+outer-wall toolpath, plus half the line width:
+
+| On the plate | A (mm) | B (mm) |
+| --- | --- | --- |
+| Nubs of the 8 keys with the 0.05 mm press | 6.944 | 7.665 |
+| Nubs of the 2 line-to-line keys | 6.844 | 7.566 |
+| The 7 pockets | 6.848–6.850 | 7.564–7.569 |
+| **Press a side, 0.05 mm keys** | **0.047–0.048** | **0.048–0.050** |
+
+- The pills come out 10.40 mm wide.
+- Each pocket is open at mid-depth (the nearest toolpath is 2.85 mm from its centre, the modelled
+  wall) and roofed above.
+- The tray, cup block and tip waste print with their pockets on the bed. There, the first layer
+  of each pocket is 0.15 mm bigger a side, from the profile's elephant-foot compensation. That
+  leaves a lead-in at the mouth, where the first layer's squish would otherwise narrow it.
 
 ### The tray is 2 mm taller
 
@@ -84,19 +120,22 @@ All 24 staged well fills pass.
 
 ## Fitting them
 
-1. **Press a key into each pocket** with the nub's triangle matching the pocket's. The tray's
-   pockets are turned 180° from the others, so its keys go in the other way round. That changes
-   nothing in the slot, since the pill is symmetric.
-2. **Lower the part so its keys drop into their slots.**
-3. **Hold the tray and the cup block down as well (see below).** The tube rack, the tip waste and
-   the tip rack need nothing more.
+1. **Press a key into each pocket,** nub triangle to pocket triangle, until the key's top is flat
+   against the part. The tray's pockets are turned 180° from the others, so its keys go in the
+   other way round. That changes nothing in the slot: the pill is symmetric, and the latch works
+   either way round.
+2. **Lower the part so its keys go into their slots, and push down until the barbs clip under the
+   deck.** byu-vcl estimates about 4 N per arm in a 10.5 mm slot, so about 15 N for a part with two
+   keys.
+3. **To lift a part off, push its keys up from under the deck while lifting it.** Don't just pull the
+   part up: the nub may let go before the latch does, and leave the key in the deck.
 4. **Teach every position** once the parts are in: the stations, cups, tubes, tip racks and tip
    waste. The slot grid's place in Ben's coordinates is an estimate (below), so a part can land up to
    about 2 mm from its planned spot. After that, it goes back to the same place every time.
 
-### Keys don't hold a part down
+### Holding the tray and the cup block down
 
-The pill sits loose in its slot. Only the part's weight keeps it on the deck. That is enough for every
+The first keys only located a part, and its weight held it on the deck. That is enough for every
 part except the two that the electrode cap's magnets pull on:
 
 | | Weight, loaded (N) | Tips up when the cap pulls above (N) | The cap pulls (N) |
@@ -108,17 +147,24 @@ The pull is the two hold-down magnets (1.62–2.31 N, estimated in
 [`../copper/cad/cad_check.json`](../copper/cad/cad_check.json)) less the cap's two 30 gf spring pins.
 The weights are estimates: the PLA parts from their CAD volumes, and the loads from the BOM.
 
-**So keep the double-sided tape the build guide already called for, under the tray and the cup
-block:**
-- **Thin tape only, 0.15 mm or less** (for example 3M 468MP). Thicker foam tape would lift the
-  pockets off the nubs and raise the coupon face.
-- **Keep it clear of the pockets.**
-- The keys then set where the part goes, and the tape holds it there.
+**The clip-in keys hook under the deck, so they now hold these parts down too,** as long as each nub
+stays in its pocket. byu-vcl's notes on that
+([#354](https://github.com/vertical-cloud-lab/byu-vcl/issues/354#issuecomment-7023681057)):
+- **On a 10 mm deck the barbs' ramps bear on the plate's bottom edge.** That pulls each key down by
+  about 5 N (2–9 N), all the time, and only the nub's 2 mm press holds the key in the part against
+  it. On a 9 mm deck there is no such pull.
+- **The day after fitting, check that each key's top is still tight against its part.** If one has
+  crept, press it back with a small drop of gel CA in the pocket.
 
-Bench test 1 in the build guide measures the real pull. The alternatives are:
-- about 170 g of ballast in the tray, or 190 g in the cup block;
-- a key that hooks under the plate, like PANDA-BEAR's `Pill_Slider` and `PillRetainingPin`. This
-  hasn't been drawn.
+**Keep the thin double-sided tape under the tray and the cup block until bench test 1 shows the keys
+hold on their own,** with the cap lifting off a lid and off a cup:
+- **Thin tape only, 0.15 mm or less** (for example 3M 468MP). Thicker foam tape would lift the
+  pockets off the nubs and raise the coupon face. 0.15 mm keeps the barbs within the plate
+  thicknesses they hold.
+- **Keep it clear of the pockets.**
+
+Other options, if the keys and tape aren't enough: about 170 g of ballast in the tray, or 190 g in
+the cup block.
 
 ## Where the slot grid is
 
@@ -166,7 +212,7 @@ jog the pipette over two slot centres and set `GRID_X0` and `GRID_Y0` in
 
 | File | What |
 | --- | --- |
-| [`cad/deck_keys.py`](cad/deck_keys.py) | The key, the pockets, the slot grid, the pocket checks and the hold-down estimate. Writes the key STEP/STLs and [`cad/deck_keys.json`](cad/deck_keys.json) |
+| [`cad/deck_keys.py`](cad/deck_keys.py) | The clip-in key, the pockets, the slot grid, the pocket checks, a key put into each pocket, and the hold-down estimate. Writes the key STEP/STLs and [`cad/deck_keys.json`](cad/deck_keys.json) |
 | [`cad/plot_deck_keys.py`](cad/plot_deck_keys.py) | Draws [`cad/deck-keys.png`](cad/deck-keys.png) |
 | [`cad/cad_build_parts.py`](cad/cad_build_parts.py), [`../copper/cad/cad_cu_cell.py`](../copper/cad/cad_cu_cell.py) | Cut the pockets, from `deck_keys.POCKETS` |
 | [`h2d/`](h2d/README.md) | The H2D plate, with the keys, re-sliced |
@@ -175,6 +221,8 @@ jog the pipette over two slot centres and set `GRID_X0` and `GRID_Y0` in
 cd alloy-corrosion/copper/cad && python cad_cu_cell.py   # the tray (and the rest of the cell)
 cd ../../bom/cad && python cad_build_parts.py            # cup block, tube rack, tip waste, tip rack
 python deck_keys.py                                      # the keys, and the checks on every pocket
+# optional: compare the 0.05 mm key with byu-vcl's (modules/electromagnetic-capper/v2/step/width_sweep/ at 00b9825)
+python deck_keys.py --byu-vcl-step deck_clip_key_v2_1_tri_w10.4_c0.1.step
 python plot_deck_keys.py                                 # deck-keys.png
 cd ../h2d && python make_h2d_plate.py --bambu /tmp/bambu/squashfs-root
 ```

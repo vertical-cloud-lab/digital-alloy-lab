@@ -87,14 +87,13 @@ PARTS = {
                    "counterbored face down"),
     "cell_cover": ("P17", "Bench cell cover", "bom/cad/bench_cell_cover.stl", FLIP, None,
                    "turned over: flat top on the bed, lip up"),
-    # Deck keys (2026-11-09, ../cad/deck_keys.py): the stir module's key, solid so the nub prints like the
-    # four-wall keys of byu-vcl's 2026-10-22 fit test. Dimples on the pill's top: one per 0.05 mm of press.
-    "deck_key": ("P19", "Deck key, 0.05 mm press", "bom/cad/deck_key.stl", None, "100%",
-                 "pill on the bed, nub up; one dimple"),
-    "deck_key_010": ("P19", "Deck key, 0.10 mm press (fit test)", "bom/cad/deck_key_fit_0.10.stl", None, "100%",
-                     "pill on the bed, nub up; two dimples"),
-    "deck_key_015": ("P19", "Deck key, 0.15 mm press (fit test)", "bom/cad/deck_key_fit_0.15.stl", None, "100%",
-                     "pill on the bed, nub up; three dimples"),
+    # Deck keys (2026-11-30, ../cad/deck_keys.py): byu-vcl's clip-in key from #354 at the 3-dot width (10.4 mm
+    # pill), with the nub 0.05 mm a side over these parts' pockets; and a line-to-line spare. Printed latch end
+    # down, at 20 % infill with three walls (set by ../h2d/make_h2d_plate.py), as Ben's tested keys were.
+    "clip_key": ("P19", "Deck key, clip-in, 0.05 mm press", "bom/cad/deck_clip_key.stl", None, "20%",
+                 "latch end on the bed, nub up; three dimples at one end, one at the other"),
+    "clip_key_000": ("P19", "Deck key, clip-in, line to line (spare)", "bom/cad/deck_clip_key_0.00.stl", None, "20%",
+                     "latch end on the bed, nub up; three dimples only"),
 }
 
 # The holder is 297.4 mm long, more than the bed's 254.6 mm diagonal. Cut it through the web

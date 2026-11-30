@@ -24,7 +24,9 @@ It changes §4's table, and adds a staging move to every protocol.
 
 **Deck keys** (2026-11-09): every printed deck part now has press-fit key pockets underneath, and
 keys that drop into the PandaDeck's slots, as on the stir modules. Making room for them made the tray
-2 mm taller (coupon face at z 22) and moved the tube rack's rows 8 mm back. See
+2 mm taller (coupon face at z 22) and moved the tube rack's rows 8 mm back. **Since 2026-11-30 the
+keys are byu-vcl's clip-in key** (byu-vcl#354): a 10.4 mm pill that fits the slot, latch arms that
+clip under the deck, and the same 0.05 mm press into the part. See
 [`bom/deck-keys.md`](bom/deck-keys.md), and §4 below.
 
 **Which deck.** On 22 October Sterling put copper corrosion first for the CubXL
@@ -44,7 +46,7 @@ in the stocks, the cups in use, station S4 and the tip waste.
 | Brass eyelets | 6 mm pins cut from 1/16 in brass rod (B12) | No 1.6 mm eyelet or rivet long enough for a 6 mm lid turned up |
 | Area from the O-ring's ID, 0.0661 cm² | Each spot's wetted area, measured from its attack ring | The squeezed ring wets 0.101–0.126 cm² |
 | Tray 19.5 mm tall, coupon face at deck z 20; then "give it 2 mm feet" | Tray 21.5 mm tall, coupon face at z 22, flat underside (2026-11-09) | The P75 pins are 16 mm long, so their tails ended 1 mm below the old tray. Feet would have lifted its key pockets off the keys |
-| Tape the parts down; pins or pill mounts later | Deck keys in every deck part, plus thin tape under the tray and the cup block | The keys put a part back in the same place. They don't hold it down, and the electrode cap's magnets pull on those two ([`bom/deck-keys.md`](bom/deck-keys.md)) |
+| Tape the parts down; pins or pill mounts later | Clip-in deck keys in every deck part (2026-11-30), plus thin tape under the tray and the cup block until bench test 1 shows the keys hold them | The keys put a part back in the same place, and now clip under the deck. The electrode cap's magnets pull on those two parts, and only each key's 2 mm nub holds the part to the key ([`bom/deck-keys.md`](bom/deck-keys.md#holding-the-tray-and-the-cup-block-down)) |
 | Tube rack at y 20–54, tubes at y 28 and 46 | y 28–62, tubes at y 36 and 54 | The slot row at y 45 ran under the back row's tube tips |
 | A 16.6 mm reference with a contact on top, soldered to the wire-wrap at the cap's axis | A 15.5 mm barrel with a bare silver-wire lead, joined to the −x pin's wire-wrap at the mouth of that pin's hole (2026-11-10) | The vendor makes one this short only with a silver-wire connector, without the strain relief and pin, which add 20 mm. The shorter barrel leaves about 1.8 mm of straight wire before the bend into the groove, not 0.7 mm |
 
@@ -57,7 +59,8 @@ with PLA (2026-11-06).
 **On the H2D in PLA, all at once:** [`bom/h2d/`](bom/h2d/README.md) has every part the lab doesn't
 already have (no vial caps, tip rack, vial holder or stirrer prints) on one sliced plate: 28 pieces,
 11.4 h, with both magnet pauses set. Check the fits after it prints (2026-11-06). Since 2026-11-09 the
-plate has the keyed parts and ten deck keys: 38 pieces, 12.3 h, 362 g.
+plate has the keyed parts and ten deck keys, and since 2026-11-30 they are the clip-in keys: 38 pieces,
+12.6 h, 361 g.
 
 For every part ([`copper/cad/README.md`](copper/cad/README.md#printing-and-assembly)): PETG for
 anything that touches liquid, 0.12–0.16 mm layers, 100 % infill for the lids and the cap (four
@@ -90,7 +93,7 @@ parts come to about 0.48 kg.
 | P14 | 9-position 20 mL holder (PANDA-BEAR's file) | 1 | only if the deck has no full holder yet | — |
 | P04, P05 | Well lids v2, AS568-008 and -010 | 1 each | as P03 | as P03 |
 | P15–P17 | Bench cell body, clamp and cover | 1 each | body floor down; leak-test it with DI water overnight | — |
-| P19 | Deck keys, 0.05 mm press (plus one 0.10 and one 0.15 to test the fit) | 7 (9 with P11) | pill down, nub up, solid | — |
+| P19 | Deck keys, clip-in, 0.05 mm press (plus two line to line, in case a pocket prints tight) | 7 (9 with P11) | latch end down, nub up, 3 walls, 20 % infill | — |
 
 P04 and P05 are the copper calibration's larger wells, run on the CubXL. P15–P17 are the 1 cm²
 bench cell they are compared with
@@ -229,10 +232,12 @@ corrected ones are in [`bom/tip-rack-1.md`](bom/tip-rack-1.md#where-the-rest-of-
 The copper vials at y 233 and 266 stay empty because they sit under the bare pipette while the
 capper sets the cap on S4.
 
-1. **Key the parts in.** Press the deck keys (P19) into each part's pockets and drop the part's keys
-   into their slots ([`bom/deck-keys.md`](bom/deck-keys.md)). **Also tape the tray and the cup block
-   down** with thin double-sided tape (0.15 mm or less, clear of the pockets). The keys only locate a
-   part, and lifting the electrode cap pulls up 1.0–1.7 N on those two, more than tips them.
+1. **Key the parts in.** Press the deck keys (P19) into each part's pockets, then push the part's
+   keys into their slots until they clip under the deck ([`bom/deck-keys.md`](bom/deck-keys.md#fitting-them)).
+   To lift a part off, push its keys up from below. **Also tape the tray and the cup block down**
+   with thin double-sided tape (0.15 mm or less, clear of the pockets), until bench test 1 shows
+   the keys hold them alone. Lifting the electrode cap pulls up 1.0–1.7 N on those two, more than
+   their weight holds.
 2. **Teach every position, and pin the slot mapping:** jog the pipette over two PandaDeck slot
    centres, and set `GRID_X0` and `GRID_Y0` in [`bom/cad/deck_keys.py`](bom/cad/deck_keys.py) if
    they differ from X = 12.5 + 25n, Y = 45m. Then rerun

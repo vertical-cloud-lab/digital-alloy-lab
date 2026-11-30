@@ -169,10 +169,10 @@ the draw height on a filled vial so the tip is well under the surface and well a
 path the head or its cables sweep, to the hub at the Uno. A's goes forward from y 23. B, C and D's
 go left from x 51.5.
 
-**Key the corrosion parts in** (since 2026-11-09 they have the stirrers' deck keys:
-[`../bom/deck-keys.md`](../bom/deck-keys.md)), and tape the tray and the cup block down as well with thin
-tape, as [`../build-guide.md` §4](../build-guide.md#4-on-the-deck) says. Keys only locate a part, and the
-electrode cap's magnets pull up on those two.
+**Key the corrosion parts in** (since 2026-11-09 they have deck keys, and since 2026-11-30 the clip-in
+keys of byu-vcl#354: [`../bom/deck-keys.md`](../bom/deck-keys.md)), and tape the tray and the cup block down
+as well with thin tape, as [`../build-guide.md` §4](../build-guide.md#4-on-the-deck) says, until bench test 1
+shows the keys hold them. The electrode cap's magnets pull up on those two.
 
 ## 7. Teach and check
 

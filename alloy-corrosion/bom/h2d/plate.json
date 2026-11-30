@@ -64,18 +64,18 @@
   }
  ],
  "pieces": 38,
- "min_gap_mm": 5.2,
+ "min_gap_mm": 5.1,
  "closest_pair": [
-  "P19_deck_key_010_1",
-  "P19_deck_key_015_1"
+  "P19_clip_key_2",
+  "P19_clip_key_3"
  ],
  "layout_extent_mm": [
   49.0,
   20.0,
-  313.9,
+  317.6,
   295.8
  ],
- "footprint_area_cm2": 361.7,
+ "footprint_area_cm2": 364.0,
  "pauses": [
   {
    "pocket_top_z": 5.6,
@@ -101,11 +101,11 @@
  "key_pockets_on_plate": 7,
  "slice": {
   "slicer_version": "02.09.01.70",
-  "time_s": 44285,
-  "time_h": 12.3,
-  "filament_g": 362.49,
+  "time_s": 45239,
+  "time_h": 12.57,
+  "filament_g": 361.02,
   "pause_count": 2,
-  "filament_m": 119.61,
+  "filament_m": 119.12,
   "bed_type": "Textured PEI Plate",
   "bed_temp_C": 55,
   "nozzle_temp_C": 220,
@@ -114,21 +114,21 @@
   "pauses": [
    {
     "before_layer_z": 5.8,
-    "progress_pct": 34,
-    "elapsed_h": 4.22,
-    "remaining_h": 8.08
+    "progress_pct": 33,
+    "elapsed_h": 4.25,
+    "remaining_h": 8.32
    },
    {
     "before_layer_z": 44.8,
     "progress_pct": 84,
-    "elapsed_h": 10.42,
+    "elapsed_h": 10.68,
     "remaining_h": 1.88
    }
   ],
   "extrusion_xy_extent_mm": [
    49.2,
    20.2,
-   313.7,
+   317.3,
    295.6
   ],
   "magnet_pockets": [
@@ -406,15 +406,232 @@
     "nearest_extrusion_mm_at_z_2.4": 0.06
    }
   ],
+  "key_fit": {
+   "method": "outer-wall toolpaths, arcs as 0.2 mm chords, offset by half their line width; A corner to opposite flat, B across two corners; medians over the layers listed",
+   "keys": {
+    "clip_key": {
+     "keys": 8,
+     "nub_A_mm": 6.944,
+     "nub_B_mm": 7.665,
+     "nub_A_range_mm": [
+      6.94,
+      6.949
+     ],
+     "nub_B_range_mm": [
+      7.66,
+      7.666
+     ],
+     "nub_layers_z": [
+      15.2,
+      15.4,
+      15.6,
+      15.8,
+      16.0,
+      16.2,
+      16.4,
+      16.6
+     ],
+     "pill_w_mm": 10.4,
+     "pill_layer_z": 12.0
+    },
+    "clip_key_000": {
+     "keys": 2,
+     "nub_A_mm": 6.844,
+     "nub_B_mm": 7.566,
+     "nub_A_range_mm": [
+      6.843,
+      6.844
+     ],
+     "nub_B_range_mm": [
+      7.563,
+      7.566
+     ],
+     "nub_layers_z": [
+      15.2,
+      15.4,
+      15.6,
+      15.8,
+      16.0,
+      16.2,
+      16.4,
+      16.6
+     ],
+     "pill_w_mm": 10.4,
+     "pill_layer_z": 12.0
+    }
+   },
+   "pockets": [
+    {
+     "part": "P08_cup_block_1",
+     "pocket_xy": [
+      72.5,
+      74.5
+     ],
+     "layers": 9,
+     "A_mm": 6.848,
+     "B_mm": 7.569,
+     "first_layer_A_B_mm": [
+      7.148,
+      7.869
+     ],
+     "press_each_side_mm": {
+      "clip_key": {
+       "A": 0.048,
+       "B": 0.048
+      },
+      "clip_key_000": {
+       "A": -0.002,
+       "B": -0.002
+      }
+     }
+    },
+    {
+     "part": "P08_cup_block_1",
+     "pocket_xy": [
+      122.5,
+      74.5
+     ],
+     "layers": 9,
+     "A_mm": 6.848,
+     "B_mm": 7.568,
+     "first_layer_A_B_mm": [
+      7.148,
+      7.869
+     ],
+     "press_each_side_mm": {
+      "clip_key": {
+       "A": 0.048,
+       "B": 0.049
+      },
+      "clip_key_000": {
+       "A": -0.002,
+       "B": -0.001
+      }
+     }
+    },
+    {
+     "part": "P10_tube_rack_1",
+     "pocket_xy": [
+      168.5,
+      82.0
+     ],
+     "layers": 10,
+     "A_mm": 6.848,
+     "B_mm": 7.565,
+     "press_each_side_mm": {
+      "clip_key": {
+       "A": 0.048,
+       "B": 0.05
+      },
+      "clip_key_000": {
+       "A": -0.002,
+       "B": 0.0
+      }
+     }
+    },
+    {
+     "part": "P10_tube_rack_1",
+     "pocket_xy": [
+      218.5,
+      82.0
+     ],
+     "layers": 10,
+     "A_mm": 6.848,
+     "B_mm": 7.565,
+     "press_each_side_mm": {
+      "clip_key": {
+       "A": 0.048,
+       "B": 0.05
+      },
+      "clip_key_000": {
+       "A": -0.002,
+       "B": 0.0
+      }
+     }
+    },
+    {
+     "part": "P09_tip_waste_1",
+     "pocket_xy": [
+      281.48,
+      72.0
+     ],
+     "layers": 9,
+     "A_mm": 6.848,
+     "B_mm": 7.565,
+     "first_layer_A_B_mm": [
+      7.148,
+      7.864
+     ],
+     "press_each_side_mm": {
+      "clip_key": {
+       "A": 0.048,
+       "B": 0.05
+      },
+      "clip_key_000": {
+       "A": -0.002,
+       "B": 0.0
+      }
+     }
+    },
+    {
+     "part": "P06_tray_1",
+     "pocket_xy": [
+      66.5,
+      124.0
+     ],
+     "layers": 9,
+     "A_mm": 6.85,
+     "B_mm": 7.564,
+     "first_layer_A_B_mm": [
+      7.15,
+      7.864
+     ],
+     "press_each_side_mm": {
+      "clip_key": {
+       "A": 0.047,
+       "B": 0.05
+      },
+      "clip_key_000": {
+       "A": -0.003,
+       "B": 0.001
+      }
+     }
+    },
+    {
+     "part": "P06_tray_1",
+     "pocket_xy": [
+      141.5,
+      124.0
+     ],
+     "layers": 9,
+     "A_mm": 6.85,
+     "B_mm": 7.564,
+     "first_layer_A_B_mm": [
+      7.15,
+      7.864
+     ],
+     "press_each_side_mm": {
+      "clip_key": {
+       "A": 0.047,
+       "B": 0.05
+      },
+      "clip_key_000": {
+       "A": -0.003,
+       "B": 0.001
+      }
+     }
+    }
+   ]
+  },
   "other_nozzle_check": {
    "nozzle": "right",
-   "time_h": 12.3,
-   "filament_g": 362.49,
+   "time_h": 12.58,
+   "filament_g": 361.02,
    "pause_count": 2,
    "extrusion_xy_extent_mm": [
     49.2,
     20.2,
-    313.7,
+    317.3,
     295.6
    ],
    "pockets_ok": true
@@ -543,27 +760,19 @@
   },
   {
    "bom": "P19",
-   "part": "Deck key, 0.05 mm press",
+   "part": "Deck key, clip-in, 0.05 mm press",
    "qty": 8,
-   "infill": "100%",
-   "on_the_bed": "pill on the bed, nub up; one dimple",
-   "volume_cm3": 18.34
+   "infill": "20%",
+   "on_the_bed": "latch end on the bed, nub up; three dimples at one end, one at the other",
+   "volume_cm3": 23.5
   },
   {
    "bom": "P19",
-   "part": "Deck key, 0.10 mm press (fit test)",
-   "qty": 1,
-   "infill": "100%",
-   "on_the_bed": "pill on the bed, nub up; two dimples",
-   "volume_cm3": 2.29
-  },
-  {
-   "bom": "P19",
-   "part": "Deck key, 0.15 mm press (fit test)",
-   "qty": 1,
-   "infill": "100%",
-   "on_the_bed": "pill on the bed, nub up; three dimples",
-   "volume_cm3": 2.3
+   "part": "Deck key, clip-in, line to line (spare)",
+   "qty": 2,
+   "infill": "20%",
+   "on_the_bed": "latch end on the bed, nub up; three dimples only",
+   "volume_cm3": 5.87
   }
  ],
  "placements": [
@@ -932,134 +1141,134 @@
    "height_mm": 3.0
   },
   {
-   "name": "P19_deck_key_1",
+   "name": "P19_clip_key_1",
    "centre_xy": [
-    264,
+    262,
     185
    ],
    "rot_z": 0,
    "footprint_mm": [
-    9.8,
+    11.5,
     24.8
    ],
-   "height_mm": 12.0
+   "height_mm": 17.0
   },
   {
-   "name": "P19_deck_key_2",
+   "name": "P19_clip_key_2",
    "centre_xy": [
-    279,
+    278.6,
     185
    ],
    "rot_z": 0,
    "footprint_mm": [
-    9.8,
+    11.5,
     24.8
    ],
-   "height_mm": 12.0
+   "height_mm": 17.0
   },
   {
-   "name": "P19_deck_key_3",
+   "name": "P19_clip_key_3",
    "centre_xy": [
-    294,
+    295.2,
     185
    ],
    "rot_z": 0,
    "footprint_mm": [
-    9.8,
+    11.5,
     24.8
    ],
-   "height_mm": 12.0
+   "height_mm": 17.0
   },
   {
-   "name": "P19_deck_key_4",
+   "name": "P19_clip_key_4",
    "centre_xy": [
-    309,
+    311.8,
     185
    ],
    "rot_z": 0,
    "footprint_mm": [
-    9.8,
+    11.5,
     24.8
    ],
-   "height_mm": 12.0
+   "height_mm": 17.0
   },
   {
-   "name": "P19_deck_key_5",
+   "name": "P19_clip_key_5",
    "centre_xy": [
-    264,
+    262,
     215
    ],
    "rot_z": 0,
    "footprint_mm": [
-    9.8,
+    11.5,
     24.8
    ],
-   "height_mm": 12.0
+   "height_mm": 17.0
   },
   {
-   "name": "P19_deck_key_6",
+   "name": "P19_clip_key_6",
    "centre_xy": [
-    279,
+    278.6,
     215
    ],
    "rot_z": 0,
    "footprint_mm": [
-    9.8,
+    11.5,
     24.8
    ],
-   "height_mm": 12.0
+   "height_mm": 17.0
   },
   {
-   "name": "P19_deck_key_7",
+   "name": "P19_clip_key_7",
    "centre_xy": [
-    294,
+    295.2,
     215
    ],
    "rot_z": 0,
    "footprint_mm": [
-    9.8,
+    11.5,
     24.8
    ],
-   "height_mm": 12.0
+   "height_mm": 17.0
   },
   {
-   "name": "P19_deck_key_8",
+   "name": "P19_clip_key_8",
    "centre_xy": [
-    309,
+    311.8,
     215
    ],
    "rot_z": 0,
    "footprint_mm": [
-    9.8,
+    11.5,
     24.8
    ],
-   "height_mm": 12.0
+   "height_mm": 17.0
   },
   {
-   "name": "P19_deck_key_010_1",
+   "name": "P19_clip_key_000_1",
    "centre_xy": [
-    264,
+    262,
     245
    ],
    "rot_z": 0,
    "footprint_mm": [
-    9.8,
+    11.5,
     24.8
    ],
-   "height_mm": 12.0
+   "height_mm": 17.0
   },
   {
-   "name": "P19_deck_key_015_1",
+   "name": "P19_clip_key_000_2",
    "centre_xy": [
-    279,
+    278.6,
     245
    ],
    "rot_z": 0,
    "footprint_mm": [
-    9.8,
+    11.5,
     24.8
    ],
-   "height_mm": 12.0
+   "height_mm": 17.0
   }
  ]
 }

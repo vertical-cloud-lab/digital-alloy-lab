@@ -12,7 +12,8 @@ the rest out on one H2D plate and checks the layout:
 It draws plate.png and writes plate.json. Given an unpacked Bambu Studio, it also writes the plate as
 a Bambu Studio project (.3mf) and as sliced G-code (.gcode.3mf), with 100 % infill on the parts the
 BOM asks it for, scarf seams on the lids and caps, and two pauses for the magnets. It then reads the
-G-code back to check the pauses, the pockets and where the extrusions land.
+G-code back to check the pauses, the pockets and where the extrusions land, and measures each deck key's
+nub and each key pocket from their outer-wall toolpaths to check the press between them (2026-11-30).
 
 The parts, their print orientations and infill, and the mesh and G-code helpers come from
 ../a1-mini/make_plates.py, so the two plate sets print the same parts the same way.
@@ -97,12 +98,13 @@ ITEMS = [
     ("shim_1", 71.2, 259.2, 0), ("shim_1", 97.6, 259.2, 0), ("shim_1", 124, 259.2, 0), ("shim_1", 150.4, 259.2, 0),
     ("shim_3", 71.2, 285.6, 0), ("shim_3", 97.6, 285.6, 0), ("shim_3", 124, 285.6, 0), ("shim_3", 150.4, 285.6, 0),
     ("strip_tube", 213, 272.4, 0),
-    # right of the bench cell and the strip, x 259-314, y 172-258: the deck keys (2026-11-09). Seven to fit
-    # (tray 2, cup block 2, tube rack 2, tip waste 1) and a spare, all 0.05 mm, plus one 0.10 and one 0.15
-    # for the fit test.
-    ("deck_key", 264, 185, 0), ("deck_key", 279, 185, 0), ("deck_key", 294, 185, 0), ("deck_key", 309, 185, 0),
-    ("deck_key", 264, 215, 0), ("deck_key", 279, 215, 0), ("deck_key", 294, 215, 0), ("deck_key", 309, 215, 0),
-    ("deck_key_010", 264, 245, 0), ("deck_key_015", 279, 245, 0),
+    # right of the bench cell and the strip, x 256-318, y 172-258: the deck keys, byu-vcl's clip-in key from #354
+    # (2026-11-30; it was the stir module's gravity key). Seven to fit (tray 2, cup block 2, tube rack 2, tip
+    # waste 1) and a spare, all with the 0.05 mm nub, plus two line-to-line keys in case a pocket prints tight.
+    # 11.5 mm across the barbs, so 16.6 mm apart.
+    ("clip_key", 262, 185, 0), ("clip_key", 278.6, 185, 0), ("clip_key", 295.2, 185, 0), ("clip_key", 311.8, 185, 0),
+    ("clip_key", 262, 215, 0), ("clip_key", 278.6, 215, 0), ("clip_key", 295.2, 215, 0), ("clip_key", 311.8, 215, 0),
+    ("clip_key_000", 262, 245, 0), ("clip_key_000", 278.6, 245, 0),
 ]
 
 # Pauses: (height of the pocket tops, parts whose pockets close there, what to insert).
@@ -119,6 +121,14 @@ KEYED = {"tray": "coupon_tray", "cup_block": "cup_block_3", "tube_rack": "tube_r
          "tip_rack": "tip_rack_2x15"}
 POCKET_DEPTH = 2.1
 ITEMS_PLACED: list = []  # the placed items, set by main() for the G-code checks
+
+# The deck keys (../cad/deck_keys.py): each one's nub press a side over the parts' pockets, and the per-object
+# settings Ben's tested keys were printed with on #354 (three walls, 20 % grid infill; the profile has two).
+KEY_PRESS = {"clip_key": 0.05, "clip_key_000": 0.0}
+KEY_WALLS = 3
+KEY_NUB_Z = (15.0, 16.7)  # print z of the nub below its 0.3 mm lead-in (latch end on the bed)
+KEY_PILL_Z = 12.0         # a layer through the locating pill, whose width sets the fit in the deck's slot
+TRI_R, POCKET_R = 3.1, 1.1  # the pocket: a sharp equilateral triangle of this circumradius grown by R1.1
 
 
 def placed():
@@ -250,7 +260,7 @@ def draw(items, res, path):
     handles = [Rectangle((0, 0), 1, 1, facecolor="#d9824b", edgecolor="#333"),
                Rectangle((0, 0), 1, 1, facecolor="#7fa7c9", edgecolor="#333"),
                Rectangle((0, 0), 1, 1, facecolor="white", edgecolor="#7a1010", lw=1.8)]
-    ax.legend(handles, ["100 % infill", "profile infill (15 %)", "magnets go in at a pause"],
+    ax.legend(handles, ["100 % infill", "profile infill (15 %;\nthe deck keys 20 %)", "magnets go in at a pause"],
               loc="upper left", bbox_to_anchor=(1.01, 1.0), fontsize=8, frameon=False)
     ax.text(1.02, 0.80, "H2D bed 350 x 320 mm, seen from above.\n"
             "Hatched: reached by one nozzle only.\nDashed: 5 mm inside where both reach.\n"
@@ -342,6 +352,8 @@ def bambu_plate(items, res, bambu: Path, presets, model_id: str, work: Path):
             extra.append(f'<metadata key="sparse_infill_density" value="{infill}"/>')
         if it["key"] in LID_KEYS + ("cap",):
             extra.append('<metadata key="seam_slope_type" value="all"/>')  # scarf seam: no bump on the boss or bore
+        if it["key"] in KEY_PRESS:
+            extra.append(f'<metadata key="wall_loops" value="{KEY_WALLS}"/>')
         if extra:
             pat = f'(<object id="\\d+">\\s*<metadata key="name" value="{re.escape(it["name"])}\\.stl"/>)'
             ms, n = re.subn(pat, lambda mm: mm.group(1) + "\n    " + "\n    ".join(extra), ms)
@@ -423,6 +435,7 @@ def summarise(info: str, gcode: str, proj: dict, pockets):
     assert lo <= ext[0] and ext[2] <= hi and 0 <= ext[1] and ext[3] <= BED_Y, ext
     out["magnet_pockets"] = a1.pocket_check(gcode, pockets)
     out["key_pockets"] = key_pocket_check(gcode, ITEMS_PLACED)
+    out["key_fit"] = key_fit_check(gcode, ITEMS_PLACED)
     return out
 
 
@@ -447,6 +460,21 @@ def key_pockets_on_plate(items):
             z_open = pt[2] - lo[2]  # the pocket's mouth, in print z
             zs = (z_open, z_open + POCKET_DEPTH) if orient is None else (z_open - POCKET_DEPTH, z_open)
             out.append((it["name"], x, y, zs))
+    return out
+
+
+def pocket_corners_on_plate(items):
+    """The direction (degrees, bed frame) of each deck-key pocket's reference corner, in key_pockets_on_plate's order.
+    Turned over (FLIP, about x), a corner at angle a points at -a."""
+    table = json.loads((HERE.parent / "cad" / "deck_keys.json").read_text())["parts"]
+    out = []
+    for it in items:
+        if it["key"] not in KEYED:
+            continue
+        orient = PARTS[it["key"]][3]
+        for pk in table[KEYED[it["key"]]]["pockets"]:
+            a = pk["corner_deg"] if orient is None else -pk["corner_deg"]
+            out.append((a + it["rot"]) % 360)
     return out
 
 
@@ -475,6 +503,120 @@ def key_pocket_check(gcode: str, items):
         assert open_mm > 2.3 and roof_mm < 0.5, f"{name}: key pocket at ({px:.1f}, {py:.1f}) open {open_mm:.2f}, roof {roof_mm:.2f}"
         out.append({"part": name, "pocket_xy": [round(px, 2), round(py, 2)], "pocket_print_z": [round(z0, 2), round(z1, 2)],
                     f"nearest_extrusion_mm_at_z_{mid}": round(open_mm, 2), f"nearest_extrusion_mm_at_z_{roof}": round(roof_mm, 2)})
+    return out
+
+
+def outer_walls(gcode: str):
+    """{layer z: [(line width, x0, y0, x1, y1)]} for every '; FEATURE: Outer wall' extrusion, arcs as 0.2 mm chords."""
+    # a1.extrusions' parser, also tracking each move's '; LINE_WIDTH:'
+    walls = {}
+    z = feat = x = y = width = None
+    for line in gcode.splitlines():
+        if line.startswith("; Z_HEIGHT:"):
+            z = round(float(line.split(":")[1]), 2)
+            continue
+        if line.startswith("; FEATURE:"):
+            feat = line.split(":", 1)[1].strip()
+            continue
+        if line.startswith("; LINE_WIDTH:"):
+            width = float(line.split(":")[1])
+            continue
+        if not line.startswith(("G0 ", "G1 ", "G2 ", "G3 ")):
+            continue
+        w = {t[0]: float(t[1:]) for t in line.split(";")[0].split()[1:] if t[0] in "XYEIJ" and len(t) > 1}
+        nx, ny = w.get("X", x), w.get("Y", y)
+        if None not in (x, y, nx, ny, z) and feat == "Outer wall" and w.get("E", 0.0) > 0:
+            if line.startswith(("G2", "G3")):
+                cx, cy = x + w.get("I", 0.0), y + w.get("J", 0.0)
+                r = math.hypot(x - cx, y - cy)
+                a0, a1_ = math.atan2(y - cy, x - cx), math.atan2(ny - cy, nx - cx)
+                if line.startswith("G2"):
+                    while a1_ >= a0:
+                        a1_ -= 2 * math.pi
+                else:
+                    while a1_ <= a0:
+                        a1_ += 2 * math.pi
+                n = max(2, int(abs(a1_ - a0) * r / 0.2) + 2)
+                pts = [(cx + r * math.cos(a), cy + r * math.sin(a)) for a in np.linspace(a0, a1_, n)]
+                for (px, py), (qx, qy) in zip(pts, pts[1:]):
+                    walls.setdefault(z, []).append((width, px, py, qx, qy))
+            else:
+                walls.setdefault(z, []).append((width, x, y, nx, ny))
+        x, y = nx, ny
+    return walls
+
+
+def tri_outline(cx, cy, r_round, corner_deg):
+    from shapely.geometry import Polygon
+    pts = [(cx + TRI_R * math.cos(math.radians(corner_deg + 120 * k)), cy + TRI_R * math.sin(math.radians(corner_deg + 120 * k)))
+           for k in range(3)]
+    return Polygon(pts).buffer(r_round, resolution=48)
+
+
+def loop_size(segs, cx, cy, corner_deg, path_r, grow):
+    """The as-printed size of a nub (grow +1) or a pocket (grow -1) on one layer: the outer-wall toolpath that
+    follows the outline (within 0.3 mm of the rounded triangle of corner radius path_r), offset by half its line
+    width to the plastic's edge. A runs along the corner's axis (corner to opposite flat), B across it."""
+    from shapely.geometry import Point, Polygon
+    ideal = tri_outline(cx, cy, path_r, corner_deg).exterior
+    pick = [sg for sg in segs if ideal.distance(Point((sg[1] + sg[3]) / 2, (sg[2] + sg[4]) / 2)) < 0.3]
+    if len(pick) < 12:
+        return None
+    pts = [(sg[1], sg[2]) for sg in pick] + [(sg[3], sg[4]) for sg in pick]
+    pts.sort(key=lambda q: math.atan2(q[1] - cy, q[0] - cx))
+    w = float(np.median([sg[0] for sg in pick]))
+    poly = Polygon(pts).buffer(grow * w / 2, join_style=1, resolution=48)
+    bx0, by0, bx1, by1 = poly.bounds
+    along_y = abs(math.sin(math.radians(corner_deg))) > 0.5
+    a, b = (by1 - by0, bx1 - bx0) if along_y else (bx1 - bx0, by1 - by0)
+    return round(a, 3), round(b, 3), w
+
+
+def key_fit_check(gcode: str, items):
+    """The fit as sliced. Each key's nub and pill, and each deck-key pocket, measured from their outer-wall
+    toolpaths plus half the line width, layer by layer; then each key's press a side in each pocket."""
+    walls = outer_walls(gcode)
+    zs = sorted(walls)
+    out = {"method": "outer-wall toolpaths, arcs as 0.2 mm chords, offset by half their line width; A corner to "
+                     "opposite flat, B across two corners; medians over the layers listed", "keys": {}, "pockets": []}
+    nubs = {}
+    for it in items:
+        if it["key"] not in KEY_PRESS:
+            continue
+        press = KEY_PRESS[it["key"]]
+        corner = (-90.0 + it["rot"]) % 360
+        sizes = [loop_size(walls[z], it["x"], it["y"], corner, POCKET_R + press - 0.21, +1)
+                 for z in zs if KEY_NUB_Z[0] < z <= KEY_NUB_Z[1]]
+        sizes = [v for v in sizes if v]
+        assert len(sizes) >= 6, f"{it['name']}: nub not found in the G-code"
+        pill = [sg for sg in walls[KEY_PILL_Z] if abs(sg[1] - it["x"]) < 7 and abs(sg[2] - it["y"]) < 13.5]
+        px = [v for sg in pill for v in (sg[1], sg[3])]
+        pw = float(np.median([sg[0] for sg in pill]))
+        nubs.setdefault(it["key"], []).append({"name": it["name"], "A": [v[0] for v in sizes], "B": [v[1] for v in sizes],
+                                               "pill_w": max(px) - min(px) + pw})
+    for k, recs in nubs.items():
+        a = [v for r in recs for v in r["A"]]
+        b = [v for r in recs for v in r["B"]]
+        out["keys"][k] = {"keys": len(recs), "nub_A_mm": round(float(np.median(a)), 3), "nub_B_mm": round(float(np.median(b)), 3),
+                          "nub_A_range_mm": [min(a), max(a)], "nub_B_range_mm": [min(b), max(b)],
+                          "nub_layers_z": [z for z in zs if KEY_NUB_Z[0] < z <= KEY_NUB_Z[1]],
+                          "pill_w_mm": round(float(np.median([r["pill_w"] for r in recs])), 3), "pill_layer_z": KEY_PILL_Z}
+    for (name, px, py, (z0, z1)), corner in zip(key_pockets_on_plate(items), pocket_corners_on_plate(items)):
+        layer_zs = [z for z in zs if z0 + 0.2 + 1e-6 < z <= z1 + 1e-6 and z > 0.2 + 1e-6]
+        sizes = [loop_size(walls[z], px, py, corner, POCKET_R + 0.21, -1) for z in layer_zs]
+        sizes = [v for v in sizes if v]
+        assert len(sizes) >= 6, f"{name}: pocket at ({px:.1f}, {py:.1f}) not found in the G-code"
+        rec = {"part": name, "pocket_xy": [round(px, 2), round(py, 2)], "layers": len(sizes),
+               "A_mm": round(float(np.median([v[0] for v in sizes])), 3), "B_mm": round(float(np.median([v[1] for v in sizes])), 3)}
+        if z0 < 0.5:  # opens onto the bed: the first layer, with the profile's elephant-foot compensation
+            first = loop_size(walls[min(zs)], px, py, corner, POCKET_R + 0.25, -1)
+            if first:
+                rec["first_layer_A_B_mm"] = [first[0], first[1]]
+        rec["press_each_side_mm"] = {k: {"A": round((v["nub_A_mm"] - rec["A_mm"]) / 2, 3), "B": round((v["nub_B_mm"] - rec["B_mm"]) / 2, 3)}
+                                     for k, v in out["keys"].items()}
+        for k, v in rec["press_each_side_mm"].items():
+            assert abs(v["A"] - KEY_PRESS[k]) < 0.03 and abs(v["B"] - KEY_PRESS[k]) < 0.03, (name, k, v)
+        out["pockets"].append(rec)
     return out
 
 

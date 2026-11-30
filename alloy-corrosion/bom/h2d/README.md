@@ -28,6 +28,25 @@ It was 28 pieces, 11.4 h and 326 g.
   Python was blocked in that session, so an awk script made these checks. It gives the same numbers
   as `make_h2d_plate.py` on the 9 November file. Rerun the script to confirm.
 
+**Re-sliced 2026-11-30 with the clip-in deck keys** from byu-vcl#354, for Ben on
+[#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7294170690)
+([`../deck-keys.md`](../deck-keys.md#the-key)):
+- **The ten keys are new.** Each has the 10.4 mm pill Ben found fitted the deck's slots best, and
+  latch arms that clip under the deck. Eight have the nub 0.05 mm a side over the parts' pockets:
+  seven to fit and a spare. Two are line to line, in case a pocket prints tight. They replace the
+  0.10 and 0.15 mm fit-test keys.
+- **They print as Ben's tested keys did:** latch end down, three walls, 20 % infill. They are
+  17 mm tall and 11.5 mm across the barbs, so they sit 16.6 mm apart where the old keys were.
+- **No other part changed,** and the pockets are the same.
+- **The plate is now 12.6 h and 361 g** (was 12.3 h and 362 g). Both pauses are at the same layers.
+- **The fit, from the sliced G-code:** every 0.05 mm nub is A 6.944 / B 7.665 mm and every pocket
+  A 6.848–6.850 / B 7.564–7.569 mm, so each key presses 0.047–0.050 mm a side into each pocket. The
+  line-to-line nubs are within 0.003 mm of the pockets. The pills are 10.40 mm wide.
+- The other checks pass as before: every extrusion is inside x 49.2–317.3 mm, within the left
+  nozzle's reach (x 0–325); the 20 magnet pockets are 2.26 mm from the nearest plastic before their
+  pause and 0.17–0.19 mm after it; the 7 key pockets are open at mid-depth and roofed above. Sliced
+  for the right nozzle instead, it is the same plate in 12.6 h.
+
 ![The plate, seen from above](plate.png)
 
 | | |
@@ -35,14 +54,14 @@ It was 28 pieces, 11.4 h and 326 g.
 | **Print this** | [`h2d-corrosion-all.gcode.3mf`](h2d-corrosion-all.gcode.3mf), already sliced |
 | **To change something** | the Bambu Studio project [`h2d-corrosion-all.3mf`](h2d-corrosion-all.3mf) |
 | Pieces | 38 |
-| Time | **12.3 h** |
-| PLA | **362 g** (120 m) |
-| Pause 1 | before the z 5.8 layer, **4.2 h in**: 14 magnets, two in each of the 7 lids |
-| Pause 2 | before the z 44.8 layer, **10.4 h in**, with 1.9 h left: 6 magnets in the cup block |
+| Time | **12.6 h** |
+| PLA | **361 g** (119 m) |
+| Pause 1 | before the z 5.8 layer, **4.25 h in**: 14 magnets, two in each of the 7 lids |
+| Pause 2 | before the z 44.8 layer, **10.7 h in**, with 1.9 h left: 6 magnets in the cup block |
 | Nozzle | sliced for the **left** nozzle, 0.4 mm standard; the right one also works (checked) |
 
-**Start it in the morning.** The second pause comes 10.4 h in. Started at 7:00, the print reaches pause
-1 at about 11:15 and pause 2 at about 17:25, and ends at about 19:20. The printer waits at each pause
+**Start it in the morning.** The second pause comes 10.7 h in. Started at 7:00, the print reaches pause
+1 at about 11:15 and pause 2 at about 17:40, and ends at about 19:35. The printer waits at each pause
 until someone presses *Resume*.
 
 ## What's on the plate
@@ -63,8 +82,8 @@ until someone presses *Resume*.
 | P15 | Bench cell body | 1 | 100 % |
 | P16 | Bench cell clamp plate | 1 | 15 % |
 | P17 | Bench cell cover | 1 | 15 % |
-| P19 | Deck key, 0.05 mm press: 7 to fit and a spare | 8 | 100 % |
-| P19 | Deck keys, 0.10 and 0.15 mm press, to test the fit | 1 + 1 | 100 % |
+| P19 | Deck key, clip-in, 0.05 mm press: 7 to fit and a spare | 8 | 20 %, 3 walls |
+| P19 | Deck key, clip-in, line to line: in case a pocket prints tight | 2 | 20 %, 3 walls |
 
 These are the BOM's quantities ([`../README.md` §1](../README.md#1-what-to-print)), and the same
 parts, orientations and infill as the A1 mini plates.
@@ -84,11 +103,11 @@ parts, orientations and infill as the A1 mini plates.
 
 - The H2D's bed is 350 × 320 mm. Each nozzle reaches 325 mm of the width: the left nozzle x 0–325,
   the right one x 25–350.
-- The parts' footprints add up to 362 cm², under 40 % of the 300 × 320 mm that both nozzles reach.
+- The parts' footprints add up to 364 cm², under 40 % of the 300 × 320 mm that both nozzles reach.
 - Every part sits at least 5 mm inside the area both nozzles reach, so the plate prints from either
   nozzle. Every part is also clear of the H2D's nozzle-wrap detection zone at the back
   (x 145–256, y 310–320).
-- The parts are at least 6 mm apart.
+- The parts are at least 5 mm apart.
 - The tallest part, the bench cell body (P15), is 90 mm, well under the H2D's 325 mm.
 
 The lids are in the front row, so they're easy to reach at the first pause. The cup block is right
@@ -101,9 +120,9 @@ behind them, in front of the taller bench cell body, for the second pause.
 2. Check that the left nozzle is a 0.4 mm standard one, which is what the file was sliced for. When it
    asks which spool to use, pick a PLA on the **left nozzle's** side.
 3. **If your PLA is on the right side,** open the project [`h2d-corrosion-all.3mf`](h2d-corrosion-all.3mf)
-   instead, set the filament to the right nozzle, and slice again. The 9 November file was sliced
-   that way: 12.3 h, the same 362 g, both pauses in place, and every extrusion inside the right
-   nozzle's reach.
+   instead, set the filament to the right nozzle, and slice again. The script's check does that:
+   12.6 h, the same 361 g, both pauses in place, and every extrusion inside the right nozzle's
+   reach.
 
 It was sliced in Bambu Studio 02.09.01.70 with:
 - printer: H2D, 0.4 mm standard nozzles on both sides;
@@ -148,12 +167,15 @@ fits afterwards, and reprint only a part that fails.
 5. **The lid's counterbore ceiling,** where the O-ring seals, is a short bridge. If it came out rough,
    face it flat ([`../../build-guide.md` §2](../../build-guide.md#the-well-lids-p03p05)).
 
-6. **The deck keys.** Press a 0.05 mm key (one dimple) into one of the tray's pockets. It should go in
-   with thumb pressure and stay in when the tray is lifted.
-   - If it is loose, try the 0.10 (two dimples) and the 0.15 (three dimples).
-   - Then reprint all the keys at the size that fits: set `KEY_PRESS` in
-     [`../cad/deck_keys.py`](../cad/deck_keys.py) and rerun it. A set of keys takes about 20 minutes.
-   - The 0.05 mm size was picked in PETG on the A1 mini, not in PLA on the H2D.
+6. **The deck keys.** Each has three dimples at one end. The 0.05 mm keys also have one at the other
+   end; the two line-to-line keys don't.
+   - Press a 0.05 mm key into one of the tray's pockets, nub triangle to pocket triangle. It should
+     go in with thumb pressure, sit flat, and stay in when the tray is lifted.
+   - **If it won't go in by hand,** use a line-to-line key there, with a drop of CA in the pocket.
+     If several pockets are tight, set `KEY_PRESS` in [`../cad/deck_keys.py`](../cad/deck_keys.py),
+     rerun it, and reprint the keys. Eight take about an hour.
+   - **Then try one key alone in a deck slot.** It should drop in without rocking and clip under
+     the deck. Push it up from below to take it out.
 
 To check the fits before committing 12 hours, delete everything in the project except one P03 lid,
 one cap, one carrier and the tube strip, and print just those first.
@@ -178,7 +200,8 @@ explains each.
 - **The tube rack prints upside down,** with the hole plate on the bed, like the fit strip. Its key
   pockets are then open at the top of the print. The other parts' pockets are on the bed, under a
   bridged roof; the sliced G-code shows each one open at mid-depth and roofed above.
-- **The deck keys print solid,** pill down and nub up, like the four-wall keys of byu-vcl's fit test.
+- **The deck keys print latch end down, nub up, with three walls and 20 % infill,** as Ben's tested
+  keys from byu-vcl#354 were. `make_h2d_plate.py` sets the walls for each key.
 - **Scarf seams on the lids and caps,** because the cap slides on the boss. Feel the boss after
   printing, and sand off any bump.
 
