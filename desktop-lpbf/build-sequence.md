@@ -17,17 +17,17 @@ with the M50 module and reservoir M) into [`cad/img/sequence/`](cad/img/sequence
   2026-11-22), and 59df6d6, re-rendered with the real fasteners, at [youtu.be/ZGwjNoBWEmw](https://youtu.be/ZGwjNoBWEmw)
   (2026-11-19);
 - [`build-sheet.png`](cad/img/sequence/build-sheet.png): three key frames from each chapter.
-- **Version 4 (2026-11-30, 4K, for a talk) is on YouTube only, at [youtu.be/X_4BOucR8GU](https://youtu.be/X_4BOucR8GU):** see
-  the next section. The committed `build.mp4` and the
-  GIFs are still version 3.1 (880 × 540).
+- **Version 4 (2026-11-30, 4K, for a talk) is at [youtu.be/X_4BOucR8GU](https://youtu.be/X_4BOucR8GU),** with a 1080p copy
+  in [`build-v4-1080p.mp4`](cad/img/sequence/build-v4-1080p.mp4) (19.3 MB) as an offline backup: see the next section. The
+  committed `build.mp4` and the GIFs are still version 3.1 (880 × 540).
 
 **Version 4, 2026-11-30: 4K, steady machining, faster early cuts, a natural person:
 [youtu.be/X_4BOucR8GU](https://youtu.be/X_4BOucR8GU)** (public, subscribers not notified; version 3 left as it is). Re-rendered for a talk from version 3's build story on the current model, in answer to "higher resolution,
 a less weird looking human, no rotation jitter in the machining steps, and speed up some of the early machining steps"
 ([request](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7279628182),
 [reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7279641493)). The file is
-3840 × 2160 at 18 frames/s: 2 min 54 s, 3,132 frames, 122.7 MB (H.264, CRF 14). It isn't committed, since GitHub refuses
-files over 100 MB. Contact sheet, one frame every 5 s: [`build-v4-sheet.jpg`](cad/img/sequence/build-v4-sheet.jpg).
+3840 × 2160 at 18 frames/s: 2 min 54 s, 3,132 frames, 122.7 MB (H.264, CRF 14). The 4K file isn't committed, since GitHub refuses
+files over 100 MB; a 1080p copy is ([`build-v4-1080p.mp4`](cad/img/sequence/build-v4-1080p.mp4), 19.3 MB, CRF 20). Contact sheet, one frame every 5 s: [`build-v4-sheet.jpg`](cad/img/sequence/build-v4-sheet.jpg).
 
 - **What the jitter was.** All 1,840 frames of version 3 were pulled from the committed file at a979f31.
   - In the machining chapter, every operation started its own 10–14° camera swing and snapped back for the next one.
