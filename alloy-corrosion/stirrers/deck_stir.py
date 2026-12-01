@@ -37,7 +37,8 @@ Five checks, in plan, in the CubOS deck frame of Ben's 2026-10-02 calibration (o
    9-vial holder's caps and the old on-deck module. This is what made the 2026-11-06 deck need a staging
    move before every draw (Ben, byu-vcl#269, 2026-11-05).
 
-    python deck_stir.py      # writes deck-stir-check.json (four modules, six as a variant) and deck-stir.png
+    python deck_stir.py      # writes deck-stir-check.json (four modules, six as a variant, and the most
+                             # that fit, from every grid place) and deck-stir.png
 """
 
 from __future__ import annotations
@@ -294,7 +295,7 @@ def run(mods):
     low, low_problems = low_head_check(mods, obs)
     rigid_problems = [r for r in summary["events"] if r["problems"]]
     return {
-        "modules": {n: {"vial_xy": list(c), "holds": CONTENTS[n], "cable_leaves": CABLE.get(n, "-X")} for n, c in mods.items()},
+        "modules": {n: {"vial_xy": list(c), "holds": CONTENTS.get(n, ""), "cable_leaves": CABLE.get(n, "-X")} for n, c in mods.items()},
         "rigid_head_check": {k: v for k, v in summary.items() if k != "events"},
         "rigid_head_problems": rigid_problems,
         "slot_check": slots,
@@ -304,6 +305,38 @@ def run(mods):
         "low_head_problems": low_problems,
         "problems": len(rigid_problems) + len(slots["problems"]) + len(feet_problems) + len(low_problems),
     }
+
+
+def most_that_fit():
+    """Every place a module could go (x 75-350, where both tools reach its vial; y 22.5-247.5), checked alone
+    and in pairs with the same five checks, then the largest sets that pass together."""
+    names = [f"M{i}" for i in range(24)]
+
+    def ok(spots):
+        return run(dict(zip(names, spots)))["problems"] == 0
+
+    cands = [(25.0 * n, 22.5 + 45.0 * m) for n in range(3, 15) for m in range(6)]
+    alone = [c for c in cands if ok([c])]
+    adj = {c: set() for c in alone}
+    for i, a in enumerate(alone):
+        for b in alone[i + 1:]:
+            if ok([a, b]):
+                adj[a].add(b)
+                adj[b].add(a)
+    sets = []
+
+    def grow(chosen, maybe, seen):  # Bron-Kerbosch: every maximal set of mutually compatible places
+        if not maybe and not seen:
+            sets.append(sorted(chosen))
+        for v in list(maybe):
+            grow(chosen + [v], maybe & adj[v], seen & adj[v])
+            maybe, seen = maybe - {v}, seen | {v}
+
+    grow([], set(alone), set())
+    most = max(len(s) for s in sets)
+    best = [s for s in sets if len(s) == most]
+    return {"candidates": len(cands), "pass_alone": [list(c) for c in alone], "most": most,
+            "largest_sets": [{"vials": [list(c) for c in s], "all_checks_pass": ok(s)} for s in best]}
 
 
 # --- figure ---------------------------------------------------------------------------------------------
@@ -412,6 +445,7 @@ def draw(path_png):
 def main():
     four = run(FOUR)
     six = run(SIX)
+    six["most_that_fit"] = most_that_fit()
     result = {
         "made_by": "deck_stir.py",
         "module": {
@@ -440,6 +474,8 @@ def main():
             "low_head_problems": r["low_head_problems"],
             "tightest": r["rigid_head_check"]["tightest_pass_mm"],
         }
+    brief["most_that_fit"] = {k: six["most_that_fit"][k] for k in ("candidates", "most")}
+    brief["most_that_fit"]["largest_sets"] = len(six["most_that_fit"]["largest_sets"])
     print(json.dumps({"travel": result["travel_check"], **brief}, indent=1))
 
 

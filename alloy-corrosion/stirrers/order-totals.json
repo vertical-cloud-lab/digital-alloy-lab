@@ -1,7 +1,7 @@
 {
  "price_seen": "2026-10-19 (stirrer item 13: 2026-10-29; B36, B39 and B41: 2026-11-16, from Ben; B19: quoted 2026-11-19); before shipping and tax",
- "rows": 33,
- "priced_rows": 30,
+ "rows": 32,
+ "priced_rows": 29,
  "unpriced_or_quote": [
   "B10 Drill rod 3 mm O1 tool steel; 3 ft",
   "B45 C95800 nickel-aluminium bronze; continuous-cast ba",
@@ -10,9 +10,9 @@
  "corrosion_usd": 1723.45,
  "of_which_B19_reference_quoted_usd": 235.0,
  "B19_shipping_usd_not_counted": 15.0,
- "stirrers_usd": 47.26,
- "stirrers_without_ST4_usd": 40.27,
- "total_usd": 1770.71,
+ "stirrers_usd": 37.27,
+ "stirrers_without_ST4_usd": 30.28,
+ "total_usd": 1760.72,
  "by_vendor_usd": {
   "OnlineMetals": 326.5,
   "Innovative Instruments": 235.0,
@@ -24,8 +24,8 @@
   "AquaPhoenix Scientific": 92.43,
   "Sigma-Aldrich": 78.1,
   "The O-Ring Store": 52.0,
-  "Amazon": 47.26,
   "Digi-Key": 43.95,
+  "Amazon": 37.27,
   "PACE Technologies": 35.0,
   "totalElement": 24.99,
   "Adafruit": 22.35,
@@ -36,7 +36,7 @@
  },
  "optional_stirrer_usd": 6.72,
  "covered_by_stirrer_order": {
-  "B13": "same insert as the stirrer BOM's item 11 (100 from ME order 13518): the cell takes 12, three more stirrers 12",
+  "B13": "same insert as the stirrer BOM's item 11 (100 from ME order 13518): the cell takes 12, three more under-deck stirrers 18",
   "B18": "JST-XH 4-pin pairs come with the stirrer BOM's item 9 (10 pairs, ME order 13518): the tray takes 2, three more stirrers 3"
  },
  "on_hand": {
@@ -47,7 +47,7 @@
   "B48": "7 mm or 1/4 in end mill for facing the lid's counterbore ceiling: BYU's Prototyping lab"
  },
  "check_stock": {
-  "B34": "filament: about 0.42 kg of PLA for the corrosion plates (bom/a1-mini) and 0.1 kg of PETG for the stirrer parts"
+  "B34": "filament: PETG since 2026-12-01, 381 g for the H2D plate (430 g on the A1 mini plates), plus one more under-deck stirrer set"
  },
  "left_out": {
   "B23": "potentiostat: the EZstat-Pro is set up",

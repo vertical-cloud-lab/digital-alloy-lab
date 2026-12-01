@@ -1,9 +1,11 @@
 # What to order: the copper corrosion setup with four stir modules
 
 Ben asked on [#180](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/180) (2026-11-06)
-for a BOM to start ordering now: the corrosion setup on the CubXL, with four of
-[byu-vcl#269](https://github.com/vertical-cloud-lab/byu-vcl/pull/269)'s compact stir modules in a
-column on the deck ([`README.md`](README.md)). As he asked, it leaves out the potentiostat (Dr.
+for a BOM to start ordering now: the corrosion setup on the CubXL, with four stir modules in a
+column on the deck ([`README.md`](README.md)). They were
+[byu-vcl#269](https://github.com/vertical-cloud-lab/byu-vcl/pull/269)'s compact modules, and since
+2026-12-01 they are [byu-vcl PR #348](https://github.com/vertical-cloud-lab/byu-vcl/pull/348)'s
+under-deck ones. As he asked, it leaves out the potentiostat (Dr.
 Porter's EZstat-Pro is set up) and the 20 µL tips (enough for a few tests).
 
 - **It covers the copper plan,** which Sterling put first on 22 October. The aluminium plan needs
@@ -24,8 +26,8 @@ Porter's EZstat-Pro is set up) and the 20 µL tips (enough for a few tests).
 | | Cost |
 | --- | --- |
 | Corrosion setup: cell, deck, electrodes, chemicals, reference alloys, the 1 µm diamond, tubes | **$1,723.45** |
-| Four stir modules, beyond what ME order 13518 brought | **$47.26** ($40.27 if the 100 nF kit, ST4, is already ordered) |
-| **The whole list** | **$1,770.71**, plus three rows with no price yet (below) |
+| Four stir modules, beyond what ME order 13518 brought | **$37.27** ($30.28 if the 100 nF kit, ST4, is already ordered) |
+| **The whole list** | **$1,760.72**, plus three rows with no price yet (below) |
 
 Of that, $235 is the leak-free reference (B19), as the vendor quoted it on 19 November, with no charge
 for the custom length; shipping adds $15. The tubes
@@ -65,15 +67,14 @@ The polishing pads (B31, B33) are off too: the lab's Mark V MCR12 cloths do thei
 | B02 | FKM O-ring AS568-008 (4.47 ID), 100 | 1 | [FDABV75008](https://www.theoringstore.com/store/index.php?main_page=product_info&cPath=367_2040_2039&products_id=38310) | 10.00 |
 | B03 | FKM O-ring AS568-010 (6.07 ID), 100 | 1 | [FDABV75010](https://www.theoringstore.com/store/index.php?main_page=product_info&cPath=367_2040_2039&products_id=38312) | 13.00 |
 | B04 | FKM O-ring AS568-013 (10.82 ID), 100, for the bench cell | 1 | [FDABV75013](https://www.theoringstore.com/store/index.php?main_page=product_info&cPath=367_2040_2039&products_id=38315) | 20.00 |
-| **Amazon** (the stir modules) | | | | **47.26** |
-| ST1 | Fan, Orion OD4010-12HSS, 40 × 40 × 10.5 mm, 12 V, 2-wire | 3 | [B00JJ402HY](https://www.amazon.com/dp/B00JJ402HY) | 22.29 |
-| ST2 | Cable, 22 AWG, 4 conductors, stranded, 10 ft | 1 | [B0BVQ7ZNCQ](https://www.amazon.com/dp/B0BVQ7ZNCQ) | 7.99 |
-| ST3 | Socket head screw kit, M3, 304 stainless, 6–30 mm, 540 pieces | 1 | [B0D4L6QRZB](https://www.amazon.com/dp/B0D4L6QRZB) | 9.99 |
-| ST4 | Capacitor kit, 1206 chip, 16 values (the Hall sensor's 100 nF) | 1 | [B06XDHC93D](https://www.amazon.com/dp/B06XDHC93D) | 6.99 (**only if not ordered yet**) |
 | **Digi-Key** | | | | **43.95** |
 | B06 | Low-force spring pin for the electrode cap (Same Sky CPG-37-TH-TR) | 10 | [CPG-37-TH-TR](https://www.digikey.com/en/products/detail/same-sky-formerly-cui-devices/CPG-37-TH-TR/25666017) | 8.21 |
 | B11 | Copper foil tape 3M 1181, 1/4 in × 18 yd, conductive adhesive | 1 | [3M1181A-ND](https://www.digikey.com/en/products/detail/3m/1181-X-1-4/30708) | 33.93 |
 | B26 | Dummy cell: 10 kΩ 0.1 % resistor and 1 µF film capacitor | 1 + 1 | [MFP-25BRD52-10K](https://www.digikey.com/en/products/detail/yageo/MFP-25BRD52-10K/2058797), [ECQ-E1105KF](https://www.digikey.com/en/products/detail/panasonic-industry/ECQ-E1105KF/56380) | 1.81 |
+| **Amazon** (the stir modules) | | | | **37.27** |
+| ST1 | Fan, Orion OD4010-12HSS, 40 × 40 × 10.5 mm, 12 V, 2-wire | 3 | [B00JJ402HY](https://www.amazon.com/dp/B00JJ402HY) | 22.29 |
+| ST2 | Cable, 22 AWG, 4 conductors, stranded, 10 ft | 1 | [B0BVQ7ZNCQ](https://www.amazon.com/dp/B0BVQ7ZNCQ) | 7.99 |
+| ST4 | Capacitor kit, 1206 chip, 16 values (the Hall sensor's 100 nF) | 1 | [B06XDHC93D](https://www.amazon.com/dp/B06XDHC93D) | 6.99 (**only if not ordered yet**) |
 | **PACE Technologies** | | | | **35.00** |
 | B30 | DIAMAT 1 µm diamond suspension, water based, 250 mL (copper's 1 µm step) | 1 | [WMA-1001](https://shop.metallographic.com/products/wma-1001) | 35.00 |
 | **totalElement** | | | | **24.99** |
@@ -142,17 +143,20 @@ Notes on the order:
   longer than 1.5 m.
 - **ST4:** the stirrer BOM's item 13 came after ME order 13518 went in. Skip this row if it has
   been ordered since.
+- **No second screw kit (was ST3, $9.99) since 2026-12-01.** The under-deck modules take
+  2 × M3 × 16 and 2 × M3 × 12 each, no M3 × 20, and ME order 13518's kit has 15 of each length.
+  Count them first: four modules take 8 of each, and A has used 2 of each.
 - **Optional, for the stirrers:** the 12 × 3 mm PTFE bar
   ([Pioreactor SKU 2003](https://pioreactor.com/products/3-mm-ptfe-stir-bar), $1.68 each, four
   for $6.72). By byu-vcl#269's magnetics model it is pulled 44 % as hard as today's 15 × 6 mm bar,
-  and it all but removes the Hall misreads. Try it if a stirrer stalls with the spacer in.
+  and it all but removes the Hall misreads. Try it if a stirrer won't start from rest.
 - **Aluminium:** add sodium chloride, ACS, 500 g ([Fisher S271-500](https://www.fishersci.com/shop/products/sodium-chloride-crystalline-certified-acs-fisher-chemical-6/S271500),
   B37, $83.65) when the aluminium shakedown runs.
 
 ## 2. Already on hand: count before ordering
 
-**From ME order 13518 (the stirrer order)**, for four stirrers. One stirrer (A) is built, and a
-second set of compact prints (from 2026-10-30) is unassembled.
+**From ME order 13518 (the stirrer order)**, for four stirrers. One under-deck stirrer (A) is
+built, and two v2 sets, printed on 2026-11-30, are unassembled.
 
 | Stirrer BOM item | Four stirrers take | 13518 brought | Also covers |
 | --- | --- | --- | --- |
@@ -164,8 +168,8 @@ second set of compact prints (from 2026-10-30) is unassembled.
 | 7 Resistors: 100 Ω, 10 kΩ × 2 per stirrer | 12 | a 25-value kit | |
 | 9 JST-XH 4-pin pairs with leads | 4 | 10 | **B18**: the tray's disconnect takes 2 more, so 6 of 10 |
 | 10 Perfboard strips, 6 × 28 holes | 4 pieces (3 to a strip), plus one strip for the hub at the Uno | 20 | |
-| 11 Heat-set inserts, M3 × 5.7 (ruthex) | 16 | 100 | **B13**: the same insert. The tray and bench cell take 12, so 28 of 100 |
-| 12 M3 stainless kit | 16 × M3 × 20, 16 washers | 1 kit (15 × M3 × 20) | ST3 is the second kit |
+| 11 Heat-set inserts, M3 × 5.7 (ruthex) | 24: four in each base, two in each frame's bosses | 100 | **B13**: the same insert. The tray and bench cell take 12, so 36 of 100 |
+| 12 M3 stainless kit | 8 × M3 × 16 (fan), 8 × M3 × 12 (clamp), 16 washers 0.5 mm (on the fans' corners) | 1 kit (15 of each length) | enough for four, or six. No second kit |
 | 1 Fan | 4 | 2 | A has one. The other goes in B; ST1 brings C and D's |
 | 8 Cable, 10 ft | about 6 m | 1 pack | ST2 is the second |
 
@@ -183,27 +187,29 @@ second set of compact prints (from 2026-10-30) is unassembled.
 - male–male jumper wires (capper BOM item 10) for the hub's leads into the Uno headers;
 - DI water and a desiccator.
 
-**Check the filament (B34).** The corrosion parts on A1 mini plates 1–4 come to 417 g of PLA
-([`../bom/a1-mini/`](../bom/a1-mini/README.md)). The stir module's parts must be PETG, about 70 g
-for the set below. Order a spool of either if less is left
-([Bambu PETG HF](https://us.store.bambulab.com/products/petg-hf), $18.99).
+**Check the filament (B34).** The corrosion parts come to 381 g of PETG on the H2D, or 430 g on
+A1 mini plates 1–4 ([`../bom/h2d/`](../bom/h2d/README.md), [`../bom/a1-mini/`](../bom/a1-mini/README.md)).
+The stir module's parts are PETG too: one more set, for D. Order a spool if less than about 0.5 kg
+is left ([Bambu PETG HF](https://us.store.bambulab.com/products/petg-hf), $18.99).
 
 ## 3. Print
 
 | What | Qty | File | Material |
 | --- | --- | --- | --- |
-| Corrosion parts: well lids, electrode caps and carriers, tray, shims, cup block, tube rack, tip rack 2, tip waste, vial caps, bench cell | plates 1–4 | [`../bom/a1-mini/`](../bom/a1-mini/README.md) (sliced, magnet pauses set) | PLA, as Ben asked on 2026-11-06 |
-| Or, on the H2D: the same less the tip rack and vial caps, which the lab has | one plate | [`../bom/h2d/`](../bom/h2d/README.md) (sliced, magnet pauses set; 326 g) | PLA |
-| Compact stirrer base (the 2026-11-04 one: cable notch in −X, no board stop) | **3**: B, C, D | byu-vcl [`stl/compact/base_compact.stl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/bd46207/hardware/vial-stirrer-cubxl/stl/compact/base_compact.stl) | PETG |
-| Compact vial holder | **2**: B, C. D reuses the 2026-10-30 holder | [`stl/compact/vial_holder_compact.stl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/bd46207/hardware/vial-stirrer-cubxl/stl/compact/vial_holder_compact.stl) | PETG |
-| Magnet carrier | **2**: B, C | [`stl/magnet_carrier.stl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/bd46207/hardware/vial-stirrer-cubxl/stl/magnet_carrier.stl) | PETG, 100 % infill |
-| Deck key, 0.05 mm press fit | **4**: B, C | [`stl/deck_key.stl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/bd46207/hardware/vial-stirrer-cubxl/stl/deck_key.stl) | PETG |
-| Spacer, Ø15 × 4.6 mm, under each vial | **4**, less any from byu-vcl#269's spacer print | [`stl/spacer/spacer_d15_h4.6_onshape.stl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/bd46207/hardware/vial-stirrer-cubxl/stl/spacer/spacer_d15_h4.6_onshape.stl) | PETG |
+| Corrosion parts: well lids, electrode caps and carriers, tray, shims, cup block, tube rack, tip rack 2, tip waste, vial caps, bench cell | plates 1–4 | [`../bom/a1-mini/`](../bom/a1-mini/README.md) (sliced, magnet pauses set; 16.1 h, 430 g) | PETG since 2026-12-01 |
+| Or, on the H2D: the same less the tip rack and vial caps, which the lab has, plus the 14 deck keys | one plate | [`../bom/h2d/`](../bom/h2d/README.md) (sliced, magnet pauses set; 14.9 h, 381 g) | PETG since 2026-12-01 |
+| **Under-deck stirrers** (byu-vcl#348), per module: | | | |
+| Frame, v2 (2026-11-24: the Hall sensor's hole, the Ø22 bore) | **1**: D. B and C's were printed on 2026-11-30 | byu-vcl [`stl/under-deck/frame_v2.stl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/467ced4/hardware/vial-stirrer-cubxl/stl/under-deck/frame_v2.stl) | PETG. Fan face down, bosses up, no supports |
+| Collar | **0**: D takes the spare from 2026-11-20 (it fits v2). B and C's were printed on 2026-11-30 | [`stl/under-deck/collar.stl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/467ced4/hardware/vial-stirrer-cubxl/stl/under-deck/collar.stl) | PETG. Keys down, tree supports under the bars and ring only |
+| Compact base (the 2026-11-04 one: cable notch in −X) | **1**: D | [`stl/compact/base_compact.stl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/467ced4/hardware/vial-stirrer-cubxl/stl/compact/base_compact.stl) | PETG |
+| Magnet carrier | **1**: D | [`stl/magnet_carrier.stl`](https://github.com/vertical-cloud-lab/byu-vcl/blob/467ced4/hardware/vial-stirrer-cubxl/stl/magnet_carrier.stl) | PETG, 100 % infill |
+| For six modules (E, F) | one more of each, twice | the same | |
 
-Print the stirrer parts with byu-vcl `BUILD.md`'s settings: at least 4 walls, 30 % infill, the
-carrier at 100 %, and 0.15 mm elephant-foot compensation. **Not PLA:** the Pioreactor's users report
-PLA warping when the stirrer runs warm. The parts come to about 70 cm³. For scale, the 10-28
-compact set (five parts, 28 cm³) took 27 g and 72 min on the A1 mini.
+The under-deck module needs no vial holder, no deck keys and no spacer: the collar keys itself into
+the slots, and the deck is the spacer. Print the stirrer parts with byu-vcl `BUILD.md`'s settings:
+at least 4 walls, 30 % infill, the carrier at 100 %, and 0.15 mm elephant-foot compensation.
+**PETG, not PLA,** as byu-vcl's `BUILD.md` asks: the Pioreactor's users report PLA warping when the
+stirrer runs warm. The 2026-11-20 and 11-30 sets were printed in PLA, because no PETG was loaded.
 
 ## 4. Left out on purpose
 
