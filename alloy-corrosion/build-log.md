@@ -45,7 +45,7 @@ came to $157 on 2026-11-13, not the $23.96 its pages list.
 | B36 | 0.5 mL Safe-Lock tubes | **Fisher's 500, Eppendorf Quality, colorless (05-402-18), $147.84** (Ben, 2026-11-16). The PCR clean ($193) and Forensic DNA Grade ($188) bags certify DNA, not metals (log, below). Chem Stores' 100 ($43.86) last about 11 nights at 9 a night, and the R1–R3 calibration alone takes about 12. If a tube isn't Eppendorf's, try it in the tube fit strip |
 | B38 | Substitute ocean water | Not quoted by Chem Stores yet; $135 for 4 L from Government Scientific Source |
 | B30 | 1 µm diamond suspension ($35), PACE | Copper's 1 µm step, on the lab's Mark V cloths. **Still needed** (log, 2026-11-17): the lab's 1 µm alumina leaves Al, and its 0.1 µm diamond is too fine to follow the SiC papers. The lab's 0.1 µm diamond is copper's last step now, so the colloidal silica (B32, $29) and the 0.1 µm film (B29, $265) are no longer needed |
-| B34 | Filament | Check stock: the H2D plate takes **381 g of PETG** (2026-12-01; it was 361 g of PLA). Plain white, black or natural, not blue or green |
+| B34 | Filament | **In use:** the H2D's white Bambu PETG Basic, AMS slot A3 (2026-12-01). The plate takes **372 g** |
 
 **On hand, so not ordered** (Ben, [2026-11-16](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-6930927185)
 and 2026-11-17: [the cloths](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-6962338430)
@@ -63,7 +63,7 @@ and [the liquids](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/2
 
 | What | File | Status |
 | --- | --- | --- |
-| Every part the lab doesn't have, 42 pieces with 14 clip-in deck keys, **in PETG**, 14.9 h, 381 g, left nozzle, 70 °C textured PEI, pauses at 4.8 h (14 magnets) and 12.45 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | not printed |
+| Every part the lab doesn't have, 42 pieces with 14 clip-in deck keys, **in Bambu PETG Basic**, 15.2 h, 372 g, left nozzle, 70 °C textured PEI, pauses at 4.9 h (14 magnets) and 12.7 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | **sent 2026-12-01 04:32 UTC, printing** ([`bom/h2d/print-2026-12-01/`](bom/h2d/print-2026-12-01/README.md)) |
 | Tip rack 2, if the deck's second rack isn't a copy of rack 1 | [`bom/cad/tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step) | not needed yet |
 
 The H2D plate was re-sliced for the left nozzle on 2026-11-17, with the clip-in deck keys on
@@ -159,6 +159,28 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-01: the H2D plate sent, in white PETG Basic
+
+Ben asked on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7300400141)
+for the plate to be printed on the H2D in white PETG, and to be told when to come in for the magnets.
+A `@claude-print` run sent it at **04:32:41 UTC** (21:32 in Provo). The record is in
+[`bom/h2d/print-2026-12-01/`](bom/h2d/print-2026-12-01/README.md).
+
+- **Before Send:** the H2D was idle, with only maintenance notices (lubricate the rails and the
+  threaded rods). Nozzles, read from the printer: left 0.4 mm standard, right 0.6 mm TPU high flow;
+  the file prints on the left. The plate was clear in two frames, 15 min apart. Its four rectangular
+  outlines are marks in the PEI, there since at least 8 Oct.
+- **The spool is Bambu PETG Basic, not PETG HF** (its RFID tag, AMS slot A3). The plate was re-sliced
+  for it with `make_h2d_plate.py`: 250 °C and 18 mm³/s instead of HF's 245 °C and 25 mm³/s. Same
+  layout and pause layers; **15.2 h, 372 g**. The G-code checks pass as before.
+- **Studio wanted to slice the file again,** after asking which nozzle to use. So the run sent a
+  G-code-only copy ([`bom/h2d/gcode_only_3mf.py`](bom/h2d/gcode_only_3mf.py)), which Studio uploads
+  unchanged.
+- **Layer 1 started at 04:45:22 UTC** and went down clean and flat.
+- **The pauses**, from the G-code's timing: pause 1 (14 magnets in the lids) about 4 h 49 min after
+  layer 1 starts, so about 09:35–10:05 UTC (02:35–03:05 in Provo); pause 2 (6 magnets in the cup
+  block) 7 h 48 min after pause 1 is resumed; the end 2 h 29 min after pause 2 is resumed.
 
 ### 2026-12-01: the stirrer deck remade for the under-deck module; six modules?
 
