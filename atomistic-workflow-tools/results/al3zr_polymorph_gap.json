@@ -1,0 +1,83 @@
+{
+ "CHGNet": {
+  "L1_2_minus_D0_23_meV_per_atom": -10.5,
+  "D0_22_minus_D0_23_meV_per_atom": 10.5,
+  "spacegroups_after_relaxation": {
+   "D0_23": "I4/mmm (139)",
+   "L1_2": "Pm-3m (221)",
+   "D0_22": "I4/mmm (139)"
+  }
+ },
+ "MACE-MPA-0": {
+  "L1_2_minus_D0_23_meV_per_atom": 5.3,
+  "D0_22_minus_D0_23_meV_per_atom": 10.3,
+  "spacegroups_after_relaxation": {
+   "D0_23": "I4/mmm (139)",
+   "L1_2": "Pm-3m (221)",
+   "D0_22": "I4/mmm (139)"
+  }
+ },
+ "MatterSim-5M": {
+  "L1_2_minus_D0_23_meV_per_atom": -1.9,
+  "D0_22_minus_D0_23_meV_per_atom": 16.9,
+  "spacegroups_after_relaxation": {
+   "D0_23": "I4/mmm (139)",
+   "L1_2": "Pm-3m (221)",
+   "D0_22": "I4/mmm (139)"
+  }
+ },
+ "SevenNet-0": {
+  "L1_2_minus_D0_23_meV_per_atom": -42.8,
+  "D0_22_minus_D0_23_meV_per_atom": 37.4,
+  "spacegroups_after_relaxation": {
+   "D0_23": "I4/mmm (139)",
+   "L1_2": "Pm-3m (221)",
+   "D0_22": "I4/mmm (139)"
+  }
+ },
+ "MACE-MP-0": {
+  "L1_2_minus_D0_23_meV_per_atom": -28.5,
+  "D0_22_minus_D0_23_meV_per_atom": 31.8,
+  "spacegroups_after_relaxation": {
+   "D0_23": "I4/mmm (139)",
+   "L1_2": "Pm-3m (221)",
+   "D0_22": "I4/mmm (139)"
+  }
+ },
+ "MACE-OMAT-0": {
+  "L1_2_minus_D0_23_meV_per_atom": -27.3,
+  "D0_22_minus_D0_23_meV_per_atom": 30.6,
+  "spacegroups_after_relaxation": {
+   "D0_23": "I4/mmm (139)",
+   "L1_2": "Pm-3m (221)",
+   "D0_22": "I4/mmm (139)"
+  }
+ },
+ "MatterSim-1M": {
+  "L1_2_minus_D0_23_meV_per_atom": -9.4,
+  "D0_22_minus_D0_23_meV_per_atom": 10.8,
+  "spacegroups_after_relaxation": {
+   "D0_23": "I4/mmm (139)",
+   "L1_2": "Pm-3m (221)",
+   "D0_22": "I4/mmm (139)"
+  }
+ },
+ "ORB-v3-mpa": {
+  "L1_2_minus_D0_23_meV_per_atom": 14.0,
+  "D0_22_minus_D0_23_meV_per_atom": 24.8,
+  "spacegroups_after_relaxation": {
+   "D0_23": "I4/mmm (139)",
+   "L1_2": "Pm-3m (221)",
+   "D0_22": "I4/mmm (139)"
+  }
+ },
+ "SevenNet-MF-ompa": {
+  "L1_2_minus_D0_23_meV_per_atom": 11.9,
+  "D0_22_minus_D0_23_meV_per_atom": 20.9,
+  "spacegroups_after_relaxation": {
+   "D0_23": "I4/mmm (139)",
+   "L1_2": "Pm-3m (221)",
+   "D0_22": "I4/mmm (139)"
+  }
+ }
+}

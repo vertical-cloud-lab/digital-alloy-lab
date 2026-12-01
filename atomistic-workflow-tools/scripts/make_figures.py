@@ -79,19 +79,20 @@ def figure_formation(results, out):
     ]
     for name, v in refs:
         gap_labels.append(name); gap_values.append(v); gap_colors.append(GREY)
-    for m in models:
-        ids = {r["mp_id"]: r for r in pe[m]}
-        gap_labels.append(m); gap_values.append(1000 * (ids["mp-569775"]["ef_model"] - ids["mp-395"]["ef_model"])); gap_colors.append(BLUE)
+    gaps = json.load(open(results / "al3zr_polymorph_gap.json"))
+    for m, g in sorted(gaps.items(), key=lambda kv: -kv[1]["L1_2_minus_D0_23_meV_per_atom"]):
+        gap_labels.append(m); gap_values.append(g["L1_2_minus_D0_23_meV_per_atom"]); gap_colors.append(BLUE)
 
-    rows = max(len(labels), len(gap_labels))
-    fig, axes = plt.subplots(1, 2, figsize=(11.5, 0.40 * rows + 1.7), gridspec_kw={"wspace": 0.85})
-    hbar(axes[0], labels, values, colors, "mean absolute error, meV/atom", rows, fmt="{:.0f}")
+    n1, n2 = len(labels), len(gap_labels)
+    fig, axes = plt.subplots(2, 1, figsize=(8.2, 0.40 * (n1 + n2) + 2.6),
+                             gridspec_kw={"height_ratios": [n1, n2], "hspace": 0.55})
+    hbar(axes[0], labels, values, colors, "mean absolute error, meV/atom", n1, fmt="{:.0f}")
     axes[0].set_title("Formation energy error against DFT (PBE),\n120 compounds in Al-Zr-Mn-Cr-Sc-Cu")
-    hbar(axes[1], gap_labels, gap_values, gap_colors, "energy of L1₂ above D0₂₃, meV/atom", rows, fmt="{:+.0f}")
-    axes[1].set_title("Al₃Zr: metastable L1₂ against stable D0₂₃\n(negative means the wrong phase is stable)")
+    hbar(axes[1], gap_labels, gap_values, gap_colors, "energy of L1\u2082 above D0\u2082\u2083, meV/atom", n2, fmt="{:+.0f}")
+    axes[1].set_title("Al\u2083Zr: metastable L1\u2082 against stable D0\u2082\u2083\n(negative means the wrong phase is stable)")
     handles = [plt.Rectangle((0, 0), 1, 1, color=BLUE), plt.Rectangle((0, 0), 1, 1, color=GREY)]
     fig.legend(handles, ["universal potential, run here through atomate2", "reference (measurement, DFT or assessed CALPHAD)"],
-               loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.13), handlelength=1.2, handleheight=0.9)
+               loc="lower center", ncol=1, bbox_to_anchor=(0.5, 0.0), handlelength=1.2, handleheight=0.9)
     fig.savefig(out / "formation_energy_and_al3zr_ordering.png", dpi=170, bbox_inches="tight")
     plt.close(fig)
 
