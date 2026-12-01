@@ -11,9 +11,11 @@ Geometry:
 - Each key is deck_keys.py's clip-in key, put into its pocket as deck_keys.placed_key() puts it.
 - The deck plate is 10 mm thick, as the PandaDeck STEP says, with its pill slots on deck_keys.py's slot grid
   (the best estimate, X = 12.5 + 25 n, Y = 45 m), over the area the plan figure draws.
-- Ben's own items are for context: his tip rack 1 is his Onshape export, at its taught place; the stir
-  modules and the 9-vial holder are boxes of their footprints and heights from ../../stirrers/deck_stir.py
-  and ../../copper/deck_cu.py.
+- Ben's own items are for context: his tip rack 1 is his Onshape export, at its taught place; the 9-vial
+  holder is a box of its footprint and height from ../../copper/deck_cu.py. The stir modules are byu-vcl#348's
+  under-deck ones, at ../../stirrers/deck_stir.py's places (since 2026-12-01): each is its collar (two bars and
+  the ring, 37 x 44 mm, 17 mm tall) and its vial standing on the deck, and the frame and drive, 49 x 44 mm,
+  under the deck.
 
     xvfb-run -a python render_deck_keys.py      # about 30 s; run deck_keys.py first
 
@@ -44,8 +46,10 @@ LABEL = {"coupon_tray": "coupon tray P06: 4 keys", "cup_block_3": "cup block P08
          "tip_rack_2x15": "tip rack 2 P11: 2 keys"}
 STATIONS_X, STATION_Y, FACE_Z, LID_TOP = (185.0, 210.0, 235.0, 260.0), 240.0, 22.0, 6.0
 RACK1_AT = (276.582, 75.0)                      # Ben's rack 1, front-left-bottom corner (tip_rack_1.json)
-STIR = [(76.0, y) for y in (45.0, 90.0, 135.0, 180.0)]
-STIR_BASE, STIR_BODY_TOP, STIR_RIM = (49.0, 44.0), 42.0, 67.6
+STIR = [(75.0, y) for y in (22.5, 67.5, 112.5, 157.5)]   # ../../stirrers/deck_stir.py, under-deck modules A-D
+COLLAR_BAR, COLLAR_BAR_DX, CUP_R, COLLAR_TOP = (12.0, 44.0, 3.0), 12.5, 16.7, 17.1
+VIAL_R, VIAL_H = 13.75, 57.0                    # a 20 mL VOA vial, standing on the deck
+FRAME, DRIVE_BELOW = (49.0, 44.0), 23.8         # under the deck's underside
 HOLDER_RECT, HOLDER_TOP = (301.3, 18.3, 334.7, 315.7), 35.0
 DECK = (-25.0, -22.0, 425.0, 294.0)             # the plate drawn: x0, y0, x1, y1
 
@@ -90,10 +94,17 @@ def build(work):
     rack1 = pv.read(str(HERE / "tip_rack_1_20ul.stl")).translate((*RACK1_AT, 0.0), inplace=False)
     meshes["ben"].append(rack1)
     for x, y in STIR:
-        w, h = STIR_BASE
-        meshes["ben"].append(pv.Box((x - w / 2, x + w / 2, y - h / 2, y + h / 2, 0, STIR_BODY_TOP)))
-        meshes["ben"].append(pv.Cylinder(center=(x, y, (STIR_BODY_TOP + STIR_RIM) / 2), direction=(0, 0, 1), radius=14.0,
-                                         height=STIR_RIM - STIR_BODY_TOP, resolution=48))
+        bw, bl, bt = COLLAR_BAR
+        for sx in (-1, 1):
+            cx = x + sx * COLLAR_BAR_DX
+            meshes["ben"].append(pv.Box((cx - bw / 2, cx + bw / 2, y - bl / 2, y + bl / 2, 0, bt)))
+        meshes["ben"].append(pv.Cylinder(center=(x, y, COLLAR_TOP / 2), direction=(0, 0, 1), radius=CUP_R,
+                                         height=COLLAR_TOP, resolution=48))
+        meshes["ben"].append(pv.Cylinder(center=(x, y, VIAL_H / 2), direction=(0, 0, 1), radius=VIAL_R,
+                                         height=VIAL_H, resolution=48))
+        fw, fl = FRAME
+        meshes["ben"].append(pv.Box((x - fw / 2, x + fw / 2, y - fl / 2, y + fl / 2,
+                                     -dk.DECK_T - DRIVE_BELOW, -dk.DECK_T)))
     x0, y0, x1, y1 = HOLDER_RECT
     meshes["ben"].append(pv.Box((x0, x1, y0, y1, 0, HOLDER_TOP)))
     return meshes
@@ -129,6 +140,8 @@ def shot(meshes, path, view, xray=False):
             dx = -105.0 if name == "tip_waste_cup" else 0.0   # keep the label inside the frame
             pts.append(((b[0] + b[1]) / 2 + dx, (b[2] + b[3]) / 2, b[5] + 4))
             labels.append(LABEL[name])
+        pts.append((STIR[1][0], STIR[1][1], VIAL_H + 4))
+        labels.append("stir modules A-D (drive under the deck)")
         pl.add_point_labels(np.array(pts), labels, font_size=26, point_size=1, shape_opacity=0.8, always_visible=True,
                             text_color="#0b0b0b", shape_color="white", show_points=False)
     pl.camera.view_angle = 40.0 if view == "close" else 30.0
@@ -162,11 +175,12 @@ def main():
         ax.imshow(img)
         ax.set_axis_off()
         ax.set_title(title, loc="left", fontsize=12, fontweight="bold", color="#0b0b0b")
-    fig.suptitle("CubXL deck, 2026-12-01: tray and cup block with 4 keys each, tip waste centred on its key", x=0.01, ha="left",
+    fig.suptitle("CubXL deck, 2026-12-01: tray and cup block with 4 keys each, tip waste centred on its key, "
+                 "and the under-deck stir modules", x=0.01, ha="left",
                  fontsize=15, fontweight="bold", color="#0b0b0b")
     fig.text(0.01, 0.005, "Rendered from the parts' STLs in the deck frame. Slots at X = 12.5 + 25n, Y = 45m (a best estimate); "
-             "deck 10 mm thick, as the PandaDeck STEP says. Stir modules and the 9-vial holder are boxes of their footprints. "
-             "Nothing printed yet.", fontsize=9, color="#52514e")
+             "deck 10 mm thick, as the PandaDeck STEP says.\nStir modules (byu-vcl#348's, with the drive under the deck) and "
+             "the 9-vial holder are simple solids of their sizes. Nothing printed yet.", fontsize=9, color="#52514e")
     fig.savefig(HERE / "deck-keys-3d.png", facecolor=fig.get_facecolor())
     plt.close(fig)
     print(json.dumps({"keys": n, "out": "deck-keys-3d.png"}))
