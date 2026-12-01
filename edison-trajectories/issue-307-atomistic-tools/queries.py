@@ -131,3 +131,46 @@ QUERIES = {
         "resulting phase diagram against experiment?",
     ),
 }
+
+# An ANALYSIS task with files attached; submitted by submit_review.py.
+REVIEW_FILES = [
+    "atomistic-workflow-tools/README.md",
+    "atomistic-workflow-tools/results/formation_energy_summary.json",
+    "atomistic-workflow-tools/results/phase_properties.json",
+    "atomistic-workflow-tools/results/solutes_summary.json",
+    "atomistic-workflow-tools/results/calphad_with_computed_compounds.json",
+    "atomistic-workflow-tools/results/calphad_reference.json",
+    "edison-trajectories/thermocalc_3b_calphad_strategy_full.md",
+]
+
+QUERIES["review_of_results"] = (
+    "ANALYSIS",
+    "You are reviewing a technical note written for the principal investigator of a "
+    "university lab that designs aluminium alloys for laser powder bed fusion (Al-Zr and "
+    "Al-Mn-Cr-Zr, with Al-Sc as the reference). The note (README.md) reports calculations "
+    "run with atomate2 and universal machine-learned interatomic potentials on a CPU-only "
+    "CI runner, a test of feeding computed energies into an open CALPHAD database through "
+    "ESPEI and pycalphad, and an assessment of four tools (atomate2, DataBridge, MatClaw, "
+    "AtomisticSkills). The JSON files are the result files the note's tables were generated "
+    "from. The last file is the lab's earlier CALPHAD strategy.\n\n"
+    "Act as a sceptical expert referee in computational thermodynamics and CALPHAD. Please:\n"
+    "1. Check the note's numerical claims against the attached JSON files and list any that "
+    "the data do not support, are mis-stated, or are stated with more confidence than the "
+    "data allow. Quote the claim and the numbers.\n"
+    "2. Check the physics and the reasoning: the formation-energy referencing, the "
+    "quasi-harmonic formation entropies, the dilute-limit solvus expression "
+    "x = exp(-(dE + dF_vib)/kT), the relation that a change dG in the Gibbs energy of Al3Zr "
+    "multiplies the solubility by exp(4 dG / RT), the construction 'DFT energy difference at "
+    "0 K plus potential phonons', and the partitioning energies. Point out errors, missing "
+    "terms (configurational, anharmonic, electronic, magnetic, coherency strain) and whether "
+    "each omission could change a conclusion.\n"
+    "3. Compare the key reference values the note relies on with the literature you know: "
+    "the L1_2 - D0_23 energy difference of Al3Zr, the Zr and Sc solvus in Al, the formation "
+    "enthalpy and vibrational formation entropy of Al3Sc and Al3Zr, the elastic constants, "
+    "and the Cr2Zr formation enthalpy. Say where the note is wrong or out of date.\n"
+    "4. Judge the recommendations: are they the right priorities for this lab, is anything "
+    "important missing, and is any recommendation not supported by the evidence in the note?\n"
+    "5. List the three most important changes you would require before this note is used "
+    "to decide where the lab spends effort.\n"
+    "Be specific and concise. Do not summarize the note back.",
+)

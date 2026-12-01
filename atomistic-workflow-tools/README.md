@@ -11,9 +11,9 @@ This note answers [issue 307](https://github.com/vertical-cloud-lab/digital-allo
    - formation energies are within 9 meV/atom of DFT on average over 120 compounds;
    - the entropy of formation of Al₃Zr comes out at −9.3 J/mol/K, against −8.8 in the assessed CALPHAD database;
    - the solvus of Zr and Sc in aluminium, from energies and phonons, lands within a factor of 2 to 4 of the assessed one.
-3. **They get the central Al-Zr question wrong.** DFT puts the metastable L1₂ form of Al₃Zr 23 meV/atom above the stable D0₂₃ form. The three potentials give +5, −2 and −43 meV/atom, so two of them predict the wrong equilibrium phase. That difference needs DFT. It is a small calculation (4 and 8 atoms).
+3. **They get the central Al-Zr question wrong.** DFT puts the metastable L1₂ form of Al₃Zr 23 meV/atom above the stable D0₂₃ form. The four potentials give +5, −2, −11 and −43 meV/atom, so three of them predict the wrong equilibrium phase. That difference needs DFT. It is a small calculation (4 and 8 atoms).
 4. **The result that changes a prediction:** the open CALPHAD database puts L1₂ only 8 meV/atom above D0₂₃. Using the DFT value instead triples the metastable Zr solubility at 700 K (0.012 against 0.004 at.%), which is the quantity that sets the driving force for L1₂ precipitation.
-5. **Computed data refines an assessed database; it does not replace one.** Swapping 0 K compound energies into the open database lowers the predicted Zr solubility 300 to 900 times. Adding the phonon entropy brings it back within a factor of 2 to 3.
+5. **Computed data refines an assessed database; it does not replace one.** Swapping 0 K compound energies into the open database lowers the predicted Zr solubility by a factor of 300 or more. Adding the phonon entropy brings it back within a factor of 2 to 3.
 6. **For Mn and Cr, first-principles data will not settle the thermodynamics.** Two standard DFT functionals disagree by 64 meV/atom on the Mn- and Cr-containing compounds, and on the sign for Cr₂Zr, where experiment is more negative than both.
 7. **The agent tools are a mixed bag for us.** AtomisticSkills is usable now, as a library of procedures for an agent like this one. MatClaw needs an API key and a cluster and contains nothing about alloys. DataBridge and forumai-sim are not public.
 
@@ -65,11 +65,12 @@ Each of the 162 structures was relaxed (cell and positions) with atomate2's `For
 | MACE-MPA-0 | 120 | 9 | 9 | 10 | 89 | 44 of 46 | 6 |
 | MatterSim-5M | 120 | 23 | 22 | 24 | 327 | 36 of 46 | 14 |
 | SevenNet-0 | 120 | 30 | 19 | 44 | 161 | 37 of 46 | 22 |
+| CHGNet | 120 | 55 | 49 | 62 | 179 | 28 of 46 | 28 |
 | r2SCAN against PBE (DFT against DFT) | 69 | 39 | 29 | 64 | 201 | | |
 
 The last row is the disagreement between two DFT functionals on the entries Materials Project has computed with both. **For these alloys, MACE-MPA-0 reproduces PBE about four times more closely than a second DFT functional does.** The choice of functional, not the potential, is the larger uncertainty.
 
-![Two bar charts. Left: mean absolute formation-energy error against PBE is 9 meV/atom for MACE-MPA-0, 23 for MatterSim-5M and 30 for SevenNet-0, against 39 between the r2SCAN and PBE functionals. Right: the energy of L1₂ Al₃Zr above D0₂₃ is +23 meV/atom in two DFT studies and +41 in a third, +8 in the open CALPHAD database, and +5, −2 and −43 for the three potentials.](figures/formation_energy_and_al3zr_ordering.png)
+![Two bar charts. Left: mean absolute formation-energy error against PBE is 9 meV/atom for MACE-MPA-0, 23 for MatterSim-5M, 30 for SevenNet-0 and 55 for CHGNet, against 39 between the r2SCAN and PBE functionals. Right: the energy of L1₂ Al₃Zr above D0₂₃ is +23 meV/atom in two DFT studies and +41 in a third, +8 in the open CALPHAD database, and +5, −2, −11 and −43 for the four potentials.](figures/formation_energy_and_al3zr_ordering.png)
 
 **The Al₃Zr polymorphs are where the potentials fail.** L1₂ is the coherent, metastable precipitate that strengthens Al-Zr alloys; D0₂₃ is the equilibrium phase. Energies above D0₂₃, in meV/atom:
 
@@ -80,32 +81,33 @@ The last row is the disagreement between two DFT functionals on the entries Mate
 | DFT, LDA (Clouet 2002) and PBE (Huang 2019), from the Edison review | +23 and +41 | |
 | MACE-MPA-0 | +5.3 | +10.3 |
 | MatterSim-5M | −1.9 | +16.9 |
+| CHGNet | −10.5 | +10.5 |
 | SevenNet-0 | −42.8 | +37.4 |
 
 A mean error of 9 meV/atom is the same size as the gap being asked about, so the ranking of close polymorphs cannot be read off a potential.
 
 **Key compounds**, formation energy in meV/atom. The CALPHAD column is the formation enthalpy at 298 K in the MatCalc open database (section 5). Experimental values are the ones the Edison review reported without a normalization caveat.
 
-| Compound | CALPHAD | Experiment | DFT PBE | DFT r2SCAN | MACE-MPA-0 | MatterSim-5M | SevenNet-0 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Al₃Zr, D0₂₃ | −449 | | −487 | −531 | −476 | −499 | −492 |
-| Al₃Zr, L1₂ | −440 | | −464 | −510 | −471 | −501 | −535 |
-| Al₂Zr | −478 | | −538 | −615 | −535 | −552 | −550 |
-| Al₃Sc, L1₂ | −435 | −451 | −455 | −479 | −449 | −467 | −460 |
-| Al₁₂Mn | −100 | | −99 | −77 | −96 | −65 | −102 |
-| Al₆Mn | −184 | | −174 | −137 | −176 | −149 | −195 |
-| Al₁₁Mn₄ | −245 | | −277 | −266 | −256 | −262 | −293 |
-| Al₄₅Cr₇ (Al₇Cr) | −131 | | −117 | −93 | −105 | −103 | −150 |
-| Mn₂Zr, C15 | −191 | | −187 | n/a | −184 | −195 | −210 |
-| Cr₂Zr, C15 | not in the database | −153 ± 20 | −32 | +169 | −40 | −58 | −115 |
+| Compound | CALPHAD | Experiment | DFT PBE | DFT r2SCAN | MACE-MPA-0 | MatterSim-5M | SevenNet-0 | CHGNet |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Al₃Zr, D0₂₃ | −449 | | −487 | −531 | −476 | −499 | −492 | −539 |
+| Al₃Zr, L1₂ | −440 | | −464 | −510 | −471 | −501 | −535 | −550 |
+| Al₂Zr | −478 | | −538 | −615 | −535 | −552 | −550 | −585 |
+| Al₃Sc, L1₂ | −435 | −451 | −455 | −479 | −449 | −467 | −460 | −468 |
+| Al₁₂Mn | −100 | | −99 | −77 | −96 | −65 | −102 | −128 |
+| Al₆Mn | −184 | | −174 | −137 | −176 | −149 | −195 | −240 |
+| Al₁₁Mn₄ | −245 | | −277 | −266 | −256 | −262 | −293 | −304 |
+| Al₄₅Cr₇ (Al₇Cr) | −131 | | −117 | −93 | −105 | −103 | −150 | −175 |
+| Mn₂Zr, C15 | −191 | | −187 | n/a | −184 | −195 | −210 | −203 |
+| Cr₂Zr, C15 | not in the database | −153 ± 20 | −32 | +169 | −40 | −58 | −115 | −90 |
 
 Three things to read from it:
 
-- **Cr₂Zr is not described by either functional.** PBE is 120 meV/atom less negative than the one calorimetric value, and r2SCAN has the wrong sign. The potentials inherit PBE's answer. The magnetic reference state of Cr is the usual explanation. Any first-principles work on Cr-Zr or Cu-Cr-Zr starts from this problem.
+- **Cr₂Zr is not described by either functional.** PBE is 120 meV/atom less negative than the one calorimetric value, and r2SCAN has the wrong sign. The two most accurate potentials reproduce PBE's answer; the other two land nearer experiment, but they are also the two that are furthest from PBE elsewhere. The magnetic reference state of Cr is the usual explanation. Any first-principles work on Cr-Zr or Cu-Cr-Zr starts from this problem.
 - **Al-rich Al-Mn and Al-Cr compounds agree between PBE and the assessed database within about 30 meV/atom.** r2SCAN is further from the assessed values for three of the four.
 - **No ternary compound is known in the Al-rich corner.** Materials Project holds three Al-Mn-Zr and four Al-Cr-Zr entries, none with more than 50 at.% Al. One (Zr₃Mn₈Al) is on the PBE hull. The Al-Cr-Zr ones are at least 65 meV/atom above it in PBE and at least 53 in MACE-MPA-0. So there is no Al-rich ternary phase to test, and whether one exists is an open question a structure search could address.
 
-Not finished in the session: ORB-v3 (17 of 162 structures) and the older MACE-MP-0 (107 of 162); I stopped both to give the runs below the processor. CHGNet finished late and is in the result files but not in the table above if its row is missing.
+Not finished in the session: ORB-v3 (17 of 162 structures) and the older MACE-MP-0 (107 of 162). I stopped both to free the processor for the runs below, and their partial results are not in the repository.
 
 ### 2. Finite-temperature properties
 
@@ -119,6 +121,7 @@ atomate2's `ForceFieldQhaMaker` relaxes a phase, strains it to eight volumes, co
 | hcp Sc | 24.48 | 20 | 48 | 23.8 | 33.8 |
 | Al₃Zr, D0₂₃ | 17.44 | 41 | 104 | 23.0 | 25.5 |
 | Al₃Zr, L1₂ | 17.46 | 49 | 100 | 23.3 | 27.0 |
+| Al₃Zr, D0₂₂ | 17.41 | 39 | 102 | 22.9 | 25.6 |
 | Al₃Sc, L1₂ | 17.56 | 43 | 85 | 23.1 | 25.7 |
 
 Aluminium is within 10% of experiment on every column. The entropies of the elements are too high (Al by 10%; Zr by about 17% against the handbook value of 39.0), the known tendency of these potentials to make lattices slightly too soft.
@@ -129,6 +132,7 @@ Aluminium is within 10% of experiment on every column. The entropies of the elem
 |---|---:|---:|---:|
 | Al₃Zr, D0₂₃ | −45.5 | −9.3 | −43.3 and −8.8 |
 | Al₃Zr, L1₂ | −45.0 | −7.9 | −42.5 and −8.5 |
+| Al₃Zr, D0₂₂ | −44.6 | −9.3 | not in the database |
 | Al₃Sc, L1₂ | −43.0 | −6.2 | −42.0 (enthalpy) |
 
 The large negative entropy of formation in the assessed database is physical: the compounds are much stiffer than the elements. The computed value is probably somewhat too negative, because the potential's elemental entropies are too high. For Al₃Sc, −6.2 J/mol/K is 3.0 k_B per Sc atom; the DFT value the Edison review found is 2.66 k_B (Mao 2011).
@@ -153,6 +157,7 @@ With the potential alone, L1₂ becomes the stable phase above about 330 K, whic
 | Al₃Zr, L1₂ | 168 | 74 | 73 | 176, 66, 73 (DFT, PBE) |
 | Al₃Sc, L1₂ | 158 | 60 | 75 | 189, 43, 66 (experiment); 185, 42, 73 (DFT, PBE) |
 | Al₃Zr, D0₂₃ | 204 | 82 | 84 | none found. Also C₁₃ = 63, C₃₃ = 206, C₆₆ = 116 |
+| Al₃Zr, D0₂₂ | 218 | 102 | 83 | none sought. Also C₁₃ = 38, C₃₃ = 193, C₆₆ = 151 |
 
 Al and L1₂ Al₃Zr are within 12% of the references. Al₃Sc is not: C₁₁ is 15% low and C₁₂ 40% high. MatterSim-5M gives C₁₁ = 100 and C₁₂ = 86 GPa for L1₂ Al₃Zr, an almost unstable lattice, and its softest zone-boundary phonon in that phase is 0.3 to 0.4 THz where MACE-MPA-0 has 3.8 THz. Elastic and vibrational properties differ far more between potentials than energies do.
 
@@ -214,7 +219,7 @@ Sc goes onto the Zr sublattice, as in the known Al₃(Sc,Zr) precipitates. Mn an
 | Assessed D0₂₃, with L1₂ placed by MACE-MPA-0 (0 K) | −43.3 | +8.8 | 0.032 | 0.041 | 1.4 | 1820 |
 
 - **The plumbing works.** Computed numbers go through ESPEI into a database that pycalphad reads, in a few seconds.
-- **0 K energies alone are unusable.** Without the entropy term the compound is too stable at temperature: solubility drops 300 to 900 times and Al₃Zr no longer melts below 2300 K.
+- **0 K energies alone are unusable.** Without the entropy term the compound is too stable at temperature: solubility at 900 K drops by a factor of 500 with the DFT energies and 300 to 7,000 with the four potentials', and Al₃Zr no longer melts below 2300 K.
 - **With the phonon entropy the computed description is in the right range.** Solubility is within a factor of 2.2 of the assessed value at 900 K and 3.2 at 700 K. Melting is 320 K too low, which reflects mixing a computed compound with a liquid that was fitted to a different one.
 - **The use I would defend is the fifth row.** Keep every assessed parameter and use first-principles data for a difference the database describes poorly. With the DFT gap, the metastable L1₂ solvus sits 4.6 times above the stable one at 700 K instead of 1.5 times. The first-principles study the Edison review cites (Clouet 2002) found 3.3 at 934 K, where this construction gives 3.1.
 
