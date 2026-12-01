@@ -158,7 +158,7 @@ not rerun for the v2 lid's neck.
 
 ### 2026-12-01: four keys under the tray and the cup block, the tip waste centred, the plate in PETG
 
-From [Ben's request](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264): centre the tip
+From [Ben's request](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7298976198) ([the reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7298985721)): centre the tip
 waste cup's key, make P08 and P06 wider in y so they have 4 keys and print the extra keys, check it
 still prints on the H2D, show it on the deck, and print it all in PETG.
 - **The tip waste cup (P09) is centred on its key.** A key can only sit at a slot centre, so the cup

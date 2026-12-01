@@ -7,7 +7,7 @@ pieces, laid out, checked and sliced by [`make_h2d_plate.py`](make_h2d_plate.py)
 printed yet.** Times and grams are Bambu Studio's estimates.
 
 **Re-sliced 2026-12-01 in PETG, with four keys under the tray and the cup block,** for Ben on
-[#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264)
+[#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7298976198)
 ([`../deck-keys.md`](../deck-keys.md#where-they-go)):
 - **The tray (P06) is 15 mm deeper and the cup block's base (P08) 16 mm deeper,** both now reaching
   back to deck y 275, over the y 270 slot row. Each has a second pair of key pockets there, so 4 keys.

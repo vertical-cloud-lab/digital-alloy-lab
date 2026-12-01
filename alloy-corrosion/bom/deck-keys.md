@@ -6,7 +6,7 @@ press fit that worked for the stir modules ([#236](https://github.com/vertical-c
 Every deck part now has them. **Nothing has been printed yet.**
 
 **2026-12-01: four keys under the tray and the cup block, and the tip waste cup centred on its key**, as
-Ben asked on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264). The tray (P06) and
+Ben asked on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7298976198). The tray (P06) and
 the cup block's base (P08) reach back 15–16 mm, to deck y 275, over the y 270 slot row, and each has a
 second pair of pockets there. The tip waste cup (P09) moved on the deck to (387.5, 135), straight over its
 key's slot; its key was 15.2 mm off the cup's centre. **13 keys in all now, 11 of them on the H2D
