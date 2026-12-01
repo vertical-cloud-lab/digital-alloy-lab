@@ -334,6 +334,7 @@ Both Edison reviews asked for DFT on the Al₃Zr gap. Those cells are small enou
 
 - **It reproduces the published gap.** L1₂ comes out 27 meV/atom above D0₂₃ on both grids, against 23 from Materials Project, Clouet et al. and calorimetry, and 41 in one other DFT study. The 4 meV/atom difference from Materials Project is plausibly the unrelaxed geometry, which I did not test. No potential got above 14.
 - **It reproduces Materials Project's formation energy** of D0₂₃ Al₃Zr (−487 meV/atom from VASP) to within 1 meV/atom, with a different code and different pseudopotential-type data.
+- **A control on Al₃Sc agrees too.** The same setup gives L1₂ Al₃Sc a formation energy of −456 meV/atom (Materials Project −455, experiment −451) and puts its D0₂₂ form 89 meV/atom above L1₂ (Materials Project 93; MACE-MPA-0 78) ([`dft_gpaw_al3sc.json`](results/dft_gpaw_al3sc.json)).
 - **So the 0 K energies need neither a licence nor a cluster.** The five calculations took 13 minutes on this runner's two cores with the coarser grid and 27 with the denser one. Almost all of it was the 8-atom D0₂₃ cell, which needs the most k-points.
 - **What this does not do.** The structures were not relaxed in GPAW, the k-point convergence rests on two grids, and the phonons, which are the unresolved part, were not attempted: they need supercells of a hundred atoms or more, and that is where a cluster comes in.
 
@@ -363,7 +364,7 @@ It also pressed on points I have added to the limits: errors in the elemental en
 
 **The second review, of the revision** ([review](../edison-trajectories/issue-307-atomistic-tools/review_of_revision.md), [point-by-point report](../edison-trajectories/issue-307-atomistic-tools/artifacts/review_of_revision__second-referee-report-md.md)) called it "substantially better" and said it would now support "a small, staged validation programme", not a broad campaign of calculations. Against the result files it confirmed the nine-potential table, both solvus scenarios, the second potential's elastic instabilities and the partitioning energies. It listed seven statements that were still overstated, which I have corrected: the two solvus scenarios are not error bounds, a difference between two functionals is not an error bar, one Al₃Sc elastic reference was incomplete, and several rounded factors were too generous. At its request the note now also states the reference structures, the dissolution reaction and the zero-point convention, and the recommendation says when the DFT work would change a decision.
 
-What it still asks for, and this note does not provide: a complete audit trail (the reviewer saw summary files, not every script and raw output), a converged DFT-level validation of the free-energy differences that matter, and a comparison with a small set of measurements. The current text has not been reviewed a third time.
+What it still asks for, and this note does not provide: a complete audit trail (the reviewer saw summary files, not every script and raw output), a converged DFT-level validation of the free-energy differences that matter, and a comparison with a small set of measurements. Section 9, added after both reviews, supplies the DFT energy difference at 0 K; the phonons remain open. The current text, including section 9, has not been reviewed a third time.
 
 **First-principles data into CALPHAD** ([answer](../edison-trajectories/issue-307-atomistic-tools/dft_mlip_to_calphad.md), [priority table](../edison-trajectories/issue-307-atomistic-tools/artifacts/dft_mlip_to_calphad__prioritized-atomistic-calculation-portfolio.md)):
 
@@ -454,6 +455,8 @@ $C calphad_with_computed_compounds.py mc_al_clean.tdb --per-entry $R/formation_e
 # DFT check with GPAW (the driver needs jobflow; GPAW runs from its own environment)
 $A dft_al3zr_gap.py --ref $R/mp_reference.json --gpaw-env /tmp/explore/envs/gpaw \
      --ecut 500 500 --kdens 6 8 --workdir dft -o $R/dft_gpaw_al3zr.json
+$A dft_al3zr_gap.py --ref $R/mp_reference.json --gpaw-env /tmp/explore/envs/gpaw --ecut 500 --kdens 8 --workdir dft \
+     --extra Al3Sc_L12:mp-2121 Al3Sc_D022:mp-999204 Sc_hcp:mp-67 -o $R/dft_gpaw_al3sc.json
 
 $A analyze_solutes.py --solutes-dir $R/solutes --per-entry $R/formation_energy_per_entry.json \
      --calphad $R/calphad_reference.json --solvus-dir $R/solvus -o $R/solutes_summary.json

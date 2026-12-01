@@ -66,6 +66,7 @@ def main():
     p.add_argument("--kdens", type=float, nargs="+", default=[8.0])
     p.add_argument("--workdir", required=True)
     p.add_argument("--nproc", type=int, default=2)
+    p.add_argument("--extra", nargs="*", default=[], help="more label:mp-id structures; energies per atom are stored under 'extra'")
     p.add_argument("-o", "--output", required=True)
     args = p.parse_args()
 
@@ -73,6 +74,13 @@ def main():
     jobs = []
     for ecut, kdens in zip(args.ecut, args.kdens):
         for label, mp_id in PHASES.items():
+            e = ref[mp_id]
+            s = Structure(Lattice(e["lattice"]), e["species"], e["cart_coords"], coords_are_cartesian=True)
+            s = SpacegroupAnalyzer(s, symprec=0.01).get_primitive_standard_structure()
+            jobs.append(gpaw_static(label, s.as_dict(), ecut, kdens, args.gpaw_env, args.workdir, args.nproc))
+    extra = dict(item.split(":") for item in args.extra)
+    for ecut, kdens in zip(args.ecut, args.kdens):
+        for label, mp_id in extra.items():
             e = ref[mp_id]
             s = Structure(Lattice(e["lattice"]), e["species"], e["cart_coords"], coords_are_cartesian=True)
             s = SpacegroupAnalyzer(s, symprec=0.01).get_primitive_standard_structure()
@@ -95,6 +103,9 @@ def main():
             "irreducible_kpts": {k: v["n_irreducible_kpts"] for k, v in e.items()},
             "seconds": {k: v["seconds"] for k, v in e.items()},
         }
+        if extra:
+            summary["runs"][key]["energy_per_atom_eV"] = {k: round(v, 5) for k, v in ea.items()}
+            summary["runs"][key]["seconds"] = {k: v["seconds"] for k, v in e.items()}
         r = summary["runs"][key]
         print(f"{key}: L1_2 - D0_23 = {r['L1_2_minus_D0_23_meV_per_atom']:+.1f}, D0_22 - D0_23 = {r['D0_22_minus_D0_23_meV_per_atom']:+.1f} meV/atom; "
               f"formation energy of D0_23 = {r['formation_energy_D0_23_meV_per_atom']:.0f} meV/atom; seconds {r['seconds']}")

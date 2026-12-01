@@ -1,0 +1,51 @@
+{
+ "settings": "GPAW, plane waves, PBE, Marzari-Vanderbilt smearing 0.1 eV, Materials Project geometries",
+ "runs": {
+  "ecut 500 eV, k-point density 8 per inverse Angstrom": {
+   "L1_2_minus_D0_23_meV_per_atom": 27.19,
+   "D0_22_minus_D0_23_meV_per_atom": 25.83,
+   "formation_energy_D0_23_meV_per_atom": -486.6,
+   "formation_energy_L1_2_meV_per_atom": -459.4,
+   "bz_kpts": {
+    "Al3Zr_D023": 3042,
+    "Al3Zr_L12": 2197,
+    "Al3Zr_D022": 3724,
+    "Al_fcc": 10648,
+    "Zr_hcp": 3240,
+    "Al3Sc_L12": 2197,
+    "Al3Sc_D022": 3528,
+    "Sc_hcp": 3240
+   },
+   "irreducible_kpts": {
+    "Al3Zr_D023": 826,
+    "Al3Zr_L12": 84,
+    "Al3Zr_D022": 1002,
+    "Al_fcc": 328,
+    "Zr_hcp": 330,
+    "Al3Sc_L12": 84,
+    "Al3Sc_D022": 915,
+    "Sc_hcp": 330
+   },
+   "seconds": {
+    "Al3Zr_D023": 1310.0,
+    "Al3Zr_L12": 15.2,
+    "Al3Zr_D022": 226.6,
+    "Al_fcc": 7.3,
+    "Zr_hcp": 44.9,
+    "Al3Sc_L12": 16.0,
+    "Al3Sc_D022": 195.8,
+    "Sc_hcp": 45.3
+   },
+   "energy_per_atom_eV": {
+    "Al3Zr_D023": -5.14021,
+    "Al3Zr_L12": -5.11302,
+    "Al3Zr_D022": -5.11438,
+    "Al_fcc": -3.73904,
+    "Zr_hcp": -7.39744,
+    "Al3Sc_L12": -4.42539,
+    "Al3Sc_D022": -4.33605,
+    "Sc_hcp": -4.65981
+   }
+  }
+ }
+}
