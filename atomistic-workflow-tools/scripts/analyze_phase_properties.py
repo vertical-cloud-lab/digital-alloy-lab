@@ -26,12 +26,18 @@ ELEMENTS_OF = {
 }
 
 
+def atoms_per_formula_unit(q):
+    """atomate2's QHA document reports volumes, Gibbs energies and heat capacities
+    per formula unit, not per cell (D0_23 Al3Zr: 8 sites, 2 formula units)."""
+    return q["nsites"] / q["formula_units"]
+
+
 def per_atom_gibbs(d):
     """Quasi-harmonic G(T) in eV per atom, with its temperature grid."""
     q = d["qha"]
     g = np.array(q["gibbs_temperature"], dtype=float)
     t = np.array(q["temperatures_K"], dtype=float)[: len(g)]
-    return t, g / q["nsites"]
+    return t, g / atoms_per_formula_unit(q)
 
 
 def at(t, y, temp):
@@ -58,10 +64,10 @@ def main():
                 out["failures"].setdefault(model, {})[label] = q.get("error", "no QHA result")
                 continue
             t = np.array(q["temperatures_K"], dtype=float)
-            n = q["nsites"]
+            n = atoms_per_formula_unit(q)
             v = np.array(q["volume_temperature"], dtype=float)
             thermo[label] = {
-                "atoms_in_phonon_supercell": int(round(abs(np.linalg.det(np.array(q["supercell_matrix"]))) * n)),
+                "atoms_in_phonon_supercell": int(round(abs(np.linalg.det(np.array(q["supercell_matrix"]))) * q["nsites"])),
                 "volume_A3_per_atom_0K": round(at(t, v, 0) / n, 4),
                 "volume_A3_per_atom_300K": round(at(t, v, 300) / n, 4),
                 "volumetric_thermal_expansion_1e-6_per_K_300K": round(1e6 * at(t, q["thermal_expansion"], 300), 2),
@@ -99,12 +105,14 @@ def main():
                 "dS_form_J_per_mol_atom_K": (np.interp(temps, tf, ds) * EV_TO_J_PER_MOL).round(3).tolist(),
             }
         out["formation"][model] = form
-        if "Al3Zr_L12" in form and "Al3Zr_D023" in form:
-            n = min(len(form["Al3Zr_L12"]["T_K"]), len(form["Al3Zr_D023"]["T_K"]))
-            out["Al3Zr_L12_minus_D023_meV_per_atom"][model] = {
-                "T_K": form["Al3Zr_L12"]["T_K"][:n],
-                "dG": [round(a - b, 2) for a, b in zip(form["Al3Zr_L12"]["dG_form_meV_per_atom"][:n], form["Al3Zr_D023"]["dG_form_meV_per_atom"][:n])],
-            }
+        ok = lambda lbl: lbl in phases and "gibbs_temperature" in phases[lbl].get("qha", {})
+        if ok("Al3Zr_L12") and ok("Al3Zr_D023"):
+            # both phases are Al3Zr, so the difference needs no elemental reference
+            t1, g1 = per_atom_gibbs(phases["Al3Zr_L12"])
+            t2, g2 = per_atom_gibbs(phases["Al3Zr_D023"])
+            temps = np.arange(0, min(t1[-1], t2[-1]) + 1, 50.0)
+            dg = 1000 * (np.interp(temps, t1, g1) - np.interp(temps, t2, g2))
+            out["Al3Zr_L12_minus_D023_meV_per_atom"][model] = {"T_K": temps.tolist(), "dG": dg.round(2).tolist()}
 
         el = {}
         for label, d in phases.items():

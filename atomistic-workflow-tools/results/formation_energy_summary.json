@@ -1,0 +1,388 @@
+{
+ "MACE-MPA-0": {
+  "n_relaxed": 162,
+  "n_not_converged": 1,
+  "n_symmetry_changed": 4,
+  "elemental_reference_eV_per_atom": {
+   "Al": -3.74,
+   "Cr": -9.6475,
+   "Cu": -4.1009,
+   "Mn": -9.1624,
+   "Sc": -6.3365,
+   "Zr": -8.5396
+  },
+  "formation_energy_vs_pbe": {
+   "all_compounds": {
+    "n": 120,
+    "mae_meV": 9.4,
+    "rmse_meV": 14.6,
+    "bias_meV": -4.0,
+    "max_abs_meV": 89.1
+   },
+   "without_Mn_Cr": {
+    "n": 69,
+    "mae_meV": 8.8,
+    "rmse_meV": 14.6,
+    "bias_meV": -5.2,
+    "max_abs_meV": 89.1
+   },
+   "with_Mn_or_Cr": {
+    "n": 51,
+    "mae_meV": 10.3,
+    "rmse_meV": 14.6,
+    "bias_meV": -2.4,
+    "max_abs_meV": 42.6
+   },
+   "Al-Zr": {
+    "n": 15,
+    "mae_meV": 5.3,
+    "rmse_meV": 8.3,
+    "bias_meV": 1.0,
+    "max_abs_meV": 25.7
+   },
+   "Al-Sc": {
+    "n": 9,
+    "mae_meV": 13.1,
+    "rmse_meV": 30.0,
+    "bias_meV": -10.2,
+    "max_abs_meV": 89.1
+   },
+   "Al-Mn": {
+    "n": 9,
+    "mae_meV": 8.5,
+    "rmse_meV": 10.3,
+    "bias_meV": 2.1,
+    "max_abs_meV": 21.2
+   },
+   "Al-Cr": {
+    "n": 6,
+    "mae_meV": 8.6,
+    "rmse_meV": 9.7,
+    "bias_meV": 5.3,
+    "max_abs_meV": 16.5
+   }
+  },
+  "hull_distance_vs_pbe": {
+   "all": {
+    "n": 162,
+    "mae_meV": 10.9,
+    "rmse_meV": 19.8,
+    "bias_meV": -3.0,
+    "max_abs_meV": 92.7
+   },
+   "without_Mn_Cr": {
+    "n": 98,
+    "mae_meV": 9.7,
+    "rmse_meV": 19.1,
+    "bias_meV": -2.0,
+    "max_abs_meV": 92.7
+   },
+   "with_Mn_or_Cr": {
+    "n": 64,
+    "mae_meV": 12.7,
+    "rmse_meV": 20.9,
+    "bias_meV": -4.5,
+    "max_abs_meV": 66.3
+   }
+  },
+  "stable_phases": {
+   "pbe": 46,
+   "model": 50,
+   "both": 44,
+   "precision": 0.88,
+   "recall": 0.96,
+   "pbe_stable_missed_by_model": [
+    "Al3Cr (mp-867780, +3 meV)",
+    "Al4Cu9 (mp-593, +7 meV)"
+   ],
+   "model_stable_not_pbe": [
+    "Al11Cr4 (mp-1214894, PBE +3 meV)",
+    "Mn3Al10 (mp-16511, PBE +9 meV)",
+    "ZrAl (mp-11233, PBE +15 meV)",
+    "ZrAlCu2 (mp-3736, PBE +3 meV)",
+    "ZrCu5 (mp-30603, PBE +10 meV)",
+    "ZrMnAl (mp-1215277, PBE +7 meV)"
+   ]
+  },
+  "mean_abs_volume_change_pct": 2.87,
+  "mean_volume_change_pct": 0.17
+ },
+ "MatterSim-5M": {
+  "n_relaxed": 162,
+  "n_not_converged": 1,
+  "n_symmetry_changed": 5,
+  "elemental_reference_eV_per_atom": {
+   "Al": -3.7332,
+   "Cr": -9.622,
+   "Cu": -4.0977,
+   "Mn": -9.1483,
+   "Sc": -6.2879,
+   "Zr": -8.5189
+  },
+  "formation_energy_vs_pbe": {
+   "all_compounds": {
+    "n": 120,
+    "mae_meV": 22.8,
+    "rmse_meV": 40.7,
+    "bias_meV": -15.5,
+    "max_abs_meV": 326.8
+   },
+   "without_Mn_Cr": {
+    "n": 69,
+    "mae_meV": 21.8,
+    "rmse_meV": 45.5,
+    "bias_meV": -16.2,
+    "max_abs_meV": 326.8
+   },
+   "with_Mn_or_Cr": {
+    "n": 51,
+    "mae_meV": 24.2,
+    "rmse_meV": 33.1,
+    "bias_meV": -14.6,
+    "max_abs_meV": 104.1
+   },
+   "Al-Zr": {
+    "n": 15,
+    "mae_meV": 16.8,
+    "rmse_meV": 20.3,
+    "bias_meV": -16.8,
+    "max_abs_meV": 36.8
+   },
+   "Al-Sc": {
+    "n": 9,
+    "mae_meV": 32.2,
+    "rmse_meV": 42.1,
+    "bias_meV": -32.2,
+    "max_abs_meV": 105.7
+   },
+   "Al-Mn": {
+    "n": 9,
+    "mae_meV": 15.2,
+    "rmse_meV": 17.3,
+    "bias_meV": 4.9,
+    "max_abs_meV": 34.1
+   },
+   "Al-Cr": {
+    "n": 6,
+    "mae_meV": 13.6,
+    "rmse_meV": 20.0,
+    "bias_meV": -6.7,
+    "max_abs_meV": 45.5
+   }
+  },
+  "hull_distance_vs_pbe": {
+   "all": {
+    "n": 162,
+    "mae_meV": 19.0,
+    "rmse_meV": 37.2,
+    "bias_meV": -12.9,
+    "max_abs_meV": 318.3
+   },
+   "without_Mn_Cr": {
+    "n": 98,
+    "mae_meV": 18.4,
+    "rmse_meV": 40.9,
+    "bias_meV": -14.1,
+    "max_abs_meV": 318.3
+   },
+   "with_Mn_or_Cr": {
+    "n": 64,
+    "mae_meV": 19.9,
+    "rmse_meV": 30.8,
+    "bias_meV": -11.0,
+    "max_abs_meV": 102.4
+   }
+  },
+  "stable_phases": {
+   "pbe": 46,
+   "model": 50,
+   "both": 36,
+   "precision": 0.72,
+   "recall": 0.78,
+   "pbe_stable_missed_by_model": [
+    "Al4Cu9 (mp-593, +7 meV)",
+    "AlCu3 (mp-12802, +2 meV)",
+    "MnAl12 (mp-1104165, +17 meV)",
+    "MnAl24Cr (mp-1221714, +14 meV)",
+    "MnAl6 (mp-173, +3 meV)",
+    "Zr (mp-131, +20 meV)",
+    "Zr3Al (mp-1471, +3 meV)",
+    "ZrAl3 (mp-395, +2 meV)",
+    "ZrAl5Cu7 (mp-1215338, +8 meV)",
+    "ZrMn2 (mp-2116, +3 meV)"
+   ],
+   "model_stable_not_pbe": [
+    "AlCu3 (mp-1183216, PBE +7 meV)",
+    "Mn3Al10 (mp-16511, PBE +9 meV)",
+    "MnAl2Cu (mp-1221660, PBE +5 meV)",
+    "Sc (mp-1055932, PBE +52 meV)",
+    "Sc (mp-36, PBE +47 meV)",
+    "Zr (mp-1077723, PBE +16 meV)",
+    "Zr(MnAl)6 (mp-1215711, PBE +26 meV)",
+    "Zr3Al (mp-1188018, PBE +17 meV)",
+    "ZrAl3 (mp-569775, PBE +23 meV)",
+    "ZrAlCu2 (mp-3736, PBE +3 meV)",
+    "ZrCu5 (mp-30603, PBE +10 meV)",
+    "ZrMn2 (mp-1014, PBE +2 meV)",
+    "ZrMnAl (mp-1215277, PBE +7 meV)",
+    "ZrMnCr (mp-1215296, PBE +5 meV)"
+   ]
+  },
+  "mean_abs_volume_change_pct": 2.59,
+  "mean_volume_change_pct": -0.07
+ },
+ "SevenNet-0": {
+  "n_relaxed": 162,
+  "n_not_converged": 0,
+  "n_symmetry_changed": 5,
+  "elemental_reference_eV_per_atom": {
+   "Al": -3.7195,
+   "Cr": -9.505,
+   "Cu": -4.0962,
+   "Mn": -9.1161,
+   "Sc": -6.2879,
+   "Zr": -8.571
+  },
+  "formation_energy_vs_pbe": {
+   "all_compounds": {
+    "n": 120,
+    "mae_meV": 29.8,
+    "rmse_meV": 42.3,
+    "bias_meV": -26.2,
+    "max_abs_meV": 161.4
+   },
+   "without_Mn_Cr": {
+    "n": 69,
+    "mae_meV": 19.4,
+    "rmse_meV": 29.9,
+    "bias_meV": -13.7,
+    "max_abs_meV": 161.4
+   },
+   "with_Mn_or_Cr": {
+    "n": 51,
+    "mae_meV": 43.8,
+    "rmse_meV": 54.7,
+    "bias_meV": -43.2,
+    "max_abs_meV": 123.4
+   },
+   "Al-Zr": {
+    "n": 15,
+    "mae_meV": 13.7,
+    "rmse_meV": 22.3,
+    "bias_meV": -5.0,
+    "max_abs_meV": 70.9
+   },
+   "Al-Sc": {
+    "n": 9,
+    "mae_meV": 44.0,
+    "rmse_meV": 61.9,
+    "bias_meV": -44.0,
+    "max_abs_meV": 161.4
+   },
+   "Al-Mn": {
+    "n": 9,
+    "mae_meV": 33.7,
+    "rmse_meV": 41.3,
+    "bias_meV": -33.7,
+    "max_abs_meV": 90.0
+   },
+   "Al-Cr": {
+    "n": 6,
+    "mae_meV": 68.8,
+    "rmse_meV": 77.9,
+    "bias_meV": -68.8,
+    "max_abs_meV": 123.4
+   }
+  },
+  "hull_distance_vs_pbe": {
+   "all": {
+    "n": 162,
+    "mae_meV": 26.9,
+    "rmse_meV": 62.0,
+    "bias_meV": -21.0,
+    "max_abs_meV": 558.7
+   },
+   "without_Mn_Cr": {
+    "n": 98,
+    "mae_meV": 18.3,
+    "rmse_meV": 28.8,
+    "bias_meV": -12.5,
+    "max_abs_meV": 110.6
+   },
+   "with_Mn_or_Cr": {
+    "n": 64,
+    "mae_meV": 40.1,
+    "rmse_meV": 91.9,
+    "bias_meV": -34.1,
+    "max_abs_meV": 558.7
+   }
+  },
+  "stable_phases": {
+   "pbe": 46,
+   "model": 59,
+   "both": 37,
+   "precision": 0.63,
+   "recall": 0.8,
+   "pbe_stable_missed_by_model": [
+    "Al3Cr (mp-867780, +13 meV)",
+    "AlCu3 (mp-12802, +1 meV)",
+    "Cr (mp-90, +58 meV)",
+    "Cu (mp-30, +1 meV)",
+    "Mn (mp-35, +9 meV)",
+    "MnAl12 (mp-1104165, +3 meV)",
+    "ScAl (mp-331, +5 meV)",
+    "Zr7Cu10 (mp-1188077, +5 meV)",
+    "ZrAl3 (mp-395, +43 meV)"
+   ],
+   "model_stable_not_pbe": [
+    "Al (mp-1183144, PBE +11 meV)",
+    "Al11Cr4 (mp-1214894, PBE +3 meV)",
+    "AlCu3 (mp-1183216, PBE +7 meV)",
+    "Cr (mp-17, PBE +81 meV)",
+    "Cu (mp-989695, PBE +6 meV)",
+    "Cu (mp-989782, PBE +7 meV)",
+    "Mn (mp-8634, PBE +83 meV)",
+    "Mn3Al10 (mp-16511, PBE +9 meV)",
+    "MnAl (mp-12067, PBE +48 meV)",
+    "Sc (mp-1055932, PBE +52 meV)",
+    "Sc (mp-36, PBE +47 meV)",
+    "ScAl (mp-999206, PBE +111 meV)",
+    "ScAlCu (mp-1219356, PBE +11 meV)",
+    "ScMnCr (mp-1219323, PBE +48 meV)",
+    "Zr (mp-8635, PBE +39 meV)",
+    "Zr2AlCu2 (mp-2647066, PBE +11 meV)",
+    "Zr5Al3 (mp-16724, PBE +39 meV)",
+    "ZrAl (mp-11233, PBE +15 meV)",
+    "ZrAl3 (mp-569775, PBE +23 meV)",
+    "ZrAlCu2 (mp-3736, PBE +3 meV)",
+    "ZrCu (mp-1080022, PBE +23 meV)",
+    "ZrCu5 (mp-30603, PBE +10 meV)"
+   ]
+  },
+  "mean_abs_volume_change_pct": 2.53,
+  "mean_volume_change_pct": -0.26
+ },
+ "_r2SCAN_vs_PBE_formation_energy": {
+  "all_compounds": {
+   "n": 69,
+   "mae_meV": 38.9,
+   "rmse_meV": 57.1,
+   "bias_meV": -5.5,
+   "max_abs_meV": 201.4
+  },
+  "without_Mn_Cr": {
+   "n": 49,
+   "mae_meV": 28.8,
+   "rmse_meV": 33.8,
+   "bias_meV": -21.5,
+   "max_abs_meV": 77.5
+  },
+  "with_Mn_or_Cr": {
+   "n": 20,
+   "mae_meV": 63.9,
+   "rmse_meV": 91.9,
+   "bias_meV": 33.6,
+   "max_abs_meV": 201.4
+  }
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "dH_imp_eV": {
+  "MACE-MPA-0": {
+   "Zr": -1.322,
+   "Sc": -1.087,
+   "Mn": -0.461,
+   "Cr": -0.152,
+   "Cu": -0.078,
+   "Ti": -1.236,
+   "Mg": 0.1,
+   "Si": 0.418,
+   "Fe": -0.368
+  },
+  "MatterSim-5M": {
+   "Zr": -1.066,
+   "Sc": -0.826,
+   "Mn": -0.338,
+   "Cr": -0.169,
+   "Cu": -0.121,
+   "Ti": -0.93,
+   "V": -0.395,
+   "Fe": -0.448,
+   "Ni": -0.771,
+   "Mg": 0.086,
+   "Si": 0.366,
+   "Zn": 0.067,
+   "Hf": -0.748,
+   "Er": -0.401,
+   "Co": -0.774
+  }
+ },
+ "dissolution": {
+  "MACE-MPA-0": {
+   "Zr | Al3Zr (D0_23)": {
+    "dE_sol_eV": 0.584,
+    "dE_sol_eV_with_PBE_compound_energy": 0.627,
+    "calphad_dH_eV": 0.6817,
+    "calphad_dS_over_k": 0.728
+   },
+   "Sc | Al3Sc (L1_2)": {
+    "dE_sol_eV": 0.709,
+    "dE_sol_eV_with_PBE_compound_energy": 0.733,
+    "calphad_dH_eV": 0.6404,
+    "calphad_dS_over_k": 1.705
+   },
+   "Mn | Al6Mn": {
+    "dE_sol_eV": 0.771,
+    "dE_sol_eV_with_PBE_compound_energy": 0.755,
+    "calphad_dH_eV": 0.7135,
+    "calphad_dS_over_k": 3.965
+   },
+   "Cr | Al45Cr7": {
+    "dE_sol_eV": 0.629,
+    "dE_sol_eV_with_PBE_compound_energy": 0.714,
+    "calphad_dH_eV": 0.5427,
+    "calphad_dS_over_k": 1.435
+   },
+   "Zr | Al3Zr (L1_2)": {
+    "dE_sol_eV": 0.563,
+    "dE_sol_eV_with_PBE_compound_energy": 0.535,
+    "calphad_dH_eV": 0.6484,
+    "calphad_dS_over_k": 0.582
+   }
+  },
+  "MatterSim-5M": {
+   "Zr | Al3Zr (D0_23)": {
+    "dE_sol_eV": 0.931,
+    "dE_sol_eV_with_PBE_compound_energy": 0.883,
+    "calphad_dH_eV": 0.6817,
+    "calphad_dS_over_k": 0.728
+   },
+   "Sc | Al3Sc (L1_2)": {
+    "dE_sol_eV": 1.04,
+    "dE_sol_eV_with_PBE_compound_energy": 0.994,
+    "calphad_dH_eV": 0.6404,
+    "calphad_dS_over_k": 1.705
+   },
+   "Mn | Al6Mn": {
+    "dE_sol_eV": 0.707,
+    "dE_sol_eV_with_PBE_compound_energy": 0.878,
+    "calphad_dH_eV": 0.7135,
+    "calphad_dS_over_k": 3.965
+   },
+   "Cr | Al45Cr7": {
+    "dE_sol_eV": 0.597,
+    "dE_sol_eV_with_PBE_compound_energy": 0.697,
+    "calphad_dH_eV": 0.5427,
+    "calphad_dS_over_k": 1.435
+   },
+   "Zr | Al3Zr (L1_2)": {
+    "dE_sol_eV": 0.938,
+    "dE_sol_eV_with_PBE_compound_energy": 0.791,
+    "calphad_dH_eV": 0.6484,
+    "calphad_dS_over_k": 0.582
+   }
+  }
+ },
+ "calphad_solvus_fit": {
+  "ZR|AL3ZR": {
+   "dH_eV": 0.6817,
+   "dS_over_k": 0.728,
+   "T_range_K": [
+    500.0,
+    920.0
+   ],
+   "form": "ln x = dS/k - dH/(k T)",
+   "x_at_700K": 2.55942406633986e-05,
+   "x_at_900K": 0.00031536557105573396
+  },
+  "ZR|L12AL3ZR": {
+   "dH_eV": 0.6484,
+   "dS_over_k": 0.582,
+   "T_range_K": [
+    500.0,
+    920.0
+   ],
+   "form": "ln x = dS/k - dH/(k T)",
+   "x_at_700K": 3.841357350421439e-05,
+   "x_at_900K": 0.0004186769802908236
+  },
+  "SC|AL3SC": {
+   "dH_eV": 0.6404,
+   "dS_over_k": 1.705,
+   "T_range_K": [
+    500.0,
+    920.0
+   ],
+   "form": "ln x = dS/k - dH/(k T)",
+   "x_at_700K": 0.0001348325909778447,
+   "x_at_900K": 0.001426887771379812
+  },
+  "MN|AL6MN": {
+   "dH_eV": 0.7135,
+   "dS_over_k": 3.965,
+   "T_range_K": [
+    500.0,
+    920.0
+   ],
+   "form": "ln x = dS/k - dH/(k T)",
+   "x_at_700K": 0.00038459493197393497,
+   "x_at_900K": 0.005327866680697236
+  },
+  "MN|AL12MN": {
+   "dH_eV": 0.7285,
+   "dS_over_k": 4.182,
+   "T_range_K": [
+    500.0,
+    920.0
+   ],
+   "form": "ln x = dS/k - dH/(k T)",
+   "x_at_700K": 0.0003726063135663875,
+   "x_at_900K": 0.005455052641034198
+  },
+  "CR|AL13CR2": {
+   "dH_eV": 0.5427,
+   "dS_over_k": 1.435,
+   "T_range_K": [
+    500.0,
+    920.0
+   ],
+   "form": "ln x = dS/k - dH/(k T)",
+   "x_at_700K": 0.0005199294677677227,
+   "x_at_900K": 0.0038390718774993326
+  }
+ },
+ "first_principles_solvus": {
+  "MACE-MPA-0": {
+   "Zr|Al3Zr_D023": {
+    "dE_eV": 0.583,
+    "dS_vib_kB_at_700K": 0.58,
+    "dS_vib_kB_at_900K": 0.6,
+    "x_static_700K": 6.307223220438724e-05,
+    "x_static_900K": 0.0005410127373391185,
+    "x_with_vibrations_700K": 0.00010944652023234107,
+    "x_with_vibrations_900K": 0.0009474903437717926
+   },
+   "Zr|Al3Zr_L12": {
+    "dE_eV": 0.562,
+    "dS_vib_kB_at_700K": -0.02,
+    "dS_vib_kB_at_900K": -0.01,
+    "x_static_700K": 8.953654022371565e-05,
+    "x_static_900K": 0.0007104864435062048,
+    "x_with_vibrations_700K": 8.414314727972676e-05,
+    "x_with_vibrations_900K": 0.0006748765306372613
+   },
+   "Sc|Al3Sc_L12": {
+    "dE_eV": 0.708,
+    "dS_vib_kB_at_700K": 1.36,
+    "dS_vib_kB_at_900K": 1.37,
+    "x_static_700K": 8.012264953869798e-06,
+    "x_static_900K": 0.00010870615231614957,
+    "x_with_vibrations_700K": 3.0364855791378873e-05,
+    "x_with_vibrations_900K": 0.000414881086317746
+   }
+  },
+  "MatterSim-5M": {
+   "Zr|Al3Zr_D023": {
+    "dE_eV": 0.93,
+    "dS_vib_kB_at_700K": 5.47,
+    "dS_vib_kB_at_900K": 5.51,
+    "x_static_700K": 2.008527897400836e-07,
+    "x_static_900K": 6.181974806554538e-06,
+    "x_with_vibrations_700K": 5.2185731442342725e-05,
+    "x_with_vibrations_900K": 0.0015819759770407075
+   },
+   "Zr|Al3Zr_L12": {
+    "dE_eV": 0.938,
+    "dS_vib_kB_at_700K": 3.59,
+    "dS_vib_kB_at_900K": 3.62,
+    "x_static_700K": 1.7744946431296047e-07,
+    "x_static_900K": 5.614102227861961e-06,
+    "x_with_vibrations_700K": 6.777639494929503e-06,
+    "x_with_vibrations_900K": 0.00021267016852561434
+   },
+   "Sc|Al3Sc_L12": {
+    "dE_eV": 1.041,
+    "dS_vib_kB_at_700K": 3.63,
+    "dS_vib_kB_at_900K": 3.66,
+    "x_static_700K": 3.2220656171024856e-08,
+    "x_static_900K": 1.4893384682862125e-06,
+    "x_with_vibrations_700K": 1.2593358974849541e-06,
+    "x_with_vibrations_900K": 5.795828189584497e-05
+   }
+  }
+ },
+ "volume_change_A3": {
+  "MACE-MPA-0": {
+   "Zr": 2.37,
+   "Sc": 3.34,
+   "Mn": -7.41,
+   "Cr": -7.83,
+   "Cu": -4.2,
+   "Ti": -2.12,
+   "Mg": 3.33,
+   "Si": -1.43,
+   "Fe": -10.96
+  },
+  "MatterSim-5M": {
+   "Zr": 6.34,
+   "Sc": 6.82,
+   "Mn": -6.62,
+   "Cr": -4.68,
+   "Cu": -1.57,
+   "Ti": 0.09,
+   "V": -2.14,
+   "Fe": -8.3,
+   "Ni": -5.49,
+   "Mg": 4.54,
+   "Si": -0.06,
+   "Zn": 0.0,
+   "Hf": 5.97,
+   "Er": 16.94,
+   "Co": -7.82
+  }
+ },
+ "solvus_phase_checks": {
+  "MACE-MPA-0": {
+   "Al": {
+    "imaginary": false,
+    "seconds": 33.1,
+    "error": null
+   },
+   "Al107Zr": {
+    "imaginary": false,
+    "seconds": 1157.5,
+    "error": null
+   },
+   "Al3Zr_D023": {
+    "imaginary": false,
+    "seconds": 305.2,
+    "error": null
+   },
+   "Al3Zr_L12": {
+    "imaginary": false,
+    "seconds": 70.5,
+    "error": null
+   },
+   "Al107Sc": {
+    "imaginary": false,
+    "seconds": 1086.8,
+    "error": null
+   },
+   "Al3Sc_L12": {
+    "imaginary": false,
+    "seconds": 82.5,
+    "error": null
+   }
+  },
+  "MatterSim-5M": {
+   "Al": {
+    "imaginary": false,
+    "seconds": 30.8,
+    "error": null
+   },
+   "Al107Zr": {
+    "imaginary": false,
+    "seconds": 819.1,
+    "error": null
+   },
+   "Al3Zr_D023": {
+    "imaginary": false,
+    "seconds": 162.9,
+    "error": null
+   },
+   "Al3Zr_L12": {
+    "imaginary": false,
+    "seconds": 63.6,
+    "error": null
+   },
+   "Al107Sc": {
+    "imaginary": false,
+    "seconds": 742.6,
+    "error": null
+   },
+   "Al3Sc_L12": {
+    "imaginary": false,
+    "seconds": 36.7,
+    "error": null
+   }
+  }
+ }
+}

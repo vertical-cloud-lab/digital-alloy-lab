@@ -94,6 +94,11 @@ def swap(db, params):
 
 
 def solvus(db, precipitate, temps):
+    """Zr dissolved in FCC_A1 in equilibrium with the precipitate, by direct minimization.
+
+    Reliable down to a mole fraction of about 1e-7; below that the solver's
+    composition tolerance takes over (the points stop following exp(-dH/kT)).
+    """
     rows = []
     for t in temps:
         eq = equilibrium(db, ["AL", "ZR", "VA"], ["FCC_A1", precipitate], {v.X("ZR"): 0.02, v.T: float(t), v.P: 101325, v.N: 1})
@@ -102,16 +107,33 @@ def solvus(db, precipitate, temps):
         got = {p: float(x) for p, x in zip(phases, xs) if p}
         if "FCC_A1" in got and precipitate in got and got["FCC_A1"] > 0:
             rows.append((float(t), got["FCC_A1"]))
-    if len(rows) < 3:
-        return {"points": rows, "fit": None}
-    inv_t = np.array([1 / t for t, _ in rows])
-    lnx = np.log([x for _, x in rows])
+    return rows
+
+
+def shifted_solvus(assessed_points, old, new):
+    """Solvus after changing only the compound's Gibbs energy, in the dilute limit.
+
+    With the solution phase unchanged and Henry's law holding, a change dG (per
+    mole of atoms) in the Gibbs energy of Al3Zr multiplies the solubility by
+    exp(4 dG / RT): four atoms of compound per Zr atom dissolved.
+    """
+    out = []
+    for t, x in assessed_points:
+        dg = (new["a_J_per_mol_atom"] - old["a_J_per_mol_atom"]) + (new["b_J_per_mol_atom_K"] - old["b_J_per_mol_atom_K"]) * t
+        out.append((t, x * float(np.exp(4 * dg / (8.314462 * t)))))
+    return out
+
+
+def summarize(points):
+    d = {round(t): x for t, x in points}
+    inv_t = np.array([1 / t for t, _ in points])
+    lnx = np.log([x for _, x in points])
     slope, intercept = np.polyfit(inv_t, lnx, 1)
     return {
-        "points": rows,
+        "points": points,
         "fit": {"dH_eV": round(float(-slope * KB), 4), "dS_over_k": round(float(intercept), 3)},
-        "x_at_700K": float(np.exp(intercept + slope / 700)),
-        "x_at_900K": float(np.exp(intercept + slope / 900)),
+        "x_at_700K": d[700],
+        "x_at_900K": d[900],
     }
 
 
@@ -196,17 +218,22 @@ def main():
     melt_grid = np.arange(1500, 2301, 10.0)
     results = {}
 
+    assessed = assessed_parameters(db)
+    base = {"AL3ZR": solvus(db, "AL3ZR", temps), "L12AL3ZR": solvus(db, "L12AL3ZR", temps)}
+
     def evaluate(name, database, params):
         r = {"parameters_J_per_mol_atom": params}
-        r["solvus_D023"] = solvus(database, "AL3ZR", temps)
-        r["solvus_L12"] = solvus(database, "L12AL3ZR", temps)
+        for key, phase in (("solvus_D023", "AL3ZR"), ("solvus_L12", "L12AL3ZR")):
+            r[key] = summarize(shifted_solvus(base[phase], assessed[phase], params[phase]))
+            direct = dict((round(t), x) for t, x in solvus(database, phase, [700.0, 900.0]))
+            r[key]["direct_minimization"] = {"x_at_700K": direct.get(700), "x_at_900K": direct.get(900)}
         r["first_liquid_at_Al3Zr_K"] = first_liquid(database, 0.25, melt_grid, alzr_phases)
         r["stable_compounds_800K"] = stable_compounds(database, 800.0, alzr_phases)
         results[name] = r
         s1, s2 = r["solvus_D023"], r["solvus_L12"]
-        print(f"{name:55s} Al3Zr a={params['AL3ZR']['a_J_per_mol_atom'] / 1000:7.2f} kJ/mol b={params['AL3ZR']['b_J_per_mol_atom_K']:+.2f} | "
-              f"x(900K) D023 {s1.get('x_at_900K', float('nan')):.2e} L12 {s2.get('x_at_900K', float('nan')):.2e} | "
-              f"dH {s1['fit']['dH_eV'] if s1['fit'] else None} | liquid at {r['first_liquid_at_Al3Zr_K']} K | {r['stable_compounds_800K']}", flush=True)
+        print(f"{name:62s} Al3Zr a={params['AL3ZR']['a_J_per_mol_atom'] / 1000:7.2f} b={params['AL3ZR']['b_J_per_mol_atom_K']:+.2f} | "
+              f"x(900K) D023 {s1['x_at_900K']:.2e} (direct {s1['direct_minimization']['x_at_900K']:.2e}) L12 {s2['x_at_900K']:.2e} (direct {s2['direct_minimization']['x_at_900K']:.2e}) | "
+              f"x(700K) D023 {s1['x_at_700K']:.2e} L12 {s2['x_at_700K']:.2e} | liquid at {r['first_liquid_at_Al3Zr_K']} K", flush=True)
 
     evaluate("MatCalc mc_al as assessed", db, assessed_parameters(db))
     for name, table in sources.items():
@@ -215,7 +242,6 @@ def main():
 
     # Offset variant: keep every assessed parameter, and describe the metastable L1_2
     # phase as the assessed D0_23 phase plus a computed L1_2 - D0_23 difference.
-    assessed = assessed_parameters(db)
     offsets = {"DFT-PBE (Materials Project)": (by_id["mp-569775"]["ef_pbe"] - by_id["mp-395"]["ef_pbe"]) * J_PER_EV}
     for model, records in per_entry.items():
         ids = {r["mp_id"]: r for r in records}
