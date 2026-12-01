@@ -83,9 +83,9 @@ There are 19 printed parts, counting the deck keys (P19, 2026-11-09): about 0.5 
 
 ## 1. What to print
 
-**To print everything on the A1 mini in PLA,** use [`a1-mini/`](a1-mini/README.md): every part
-below laid out on four A1 mini plates (plus an optional fifth for P14, cut in two), sliced, with
-the magnet pauses set (2026-11-06).
+**To print everything on the A1 mini in PETG,** use [`a1-mini/`](a1-mini/README.md): every part
+below but the deck keys laid out on four A1 mini plates (plus an optional fifth for P14, cut in two),
+sliced, with the magnet pauses set (2026-11-06; re-sliced in PETG, with the current deck parts, 2026-12-01).
 
 **To print it all at once on the H2D in PETG,** use [`h2d/`](h2d/README.md): one sliced plate with
 every part below except P11, P13, P14 and the tip fit strip, which the lab already has or doesn't

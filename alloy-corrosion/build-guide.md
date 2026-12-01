@@ -53,9 +53,9 @@ in the stocks, the cups in use, station S4 and the tip waste.
 
 ## 1. Print
 
-**On the A1 mini in PLA:** [`bom/a1-mini/`](bom/a1-mini/README.md) has every part below on four
-sliced plates, plus an optional fifth, with the magnet pauses set. Its README says what changes
-with PLA (2026-11-06).
+**On the A1 mini in PETG:** [`bom/a1-mini/`](bom/a1-mini/README.md) has every part below but the deck
+keys on four sliced plates, plus an optional fifth, with the magnet pauses set (2026-11-06; in PETG,
+with the current deck parts, since 2026-12-01).
 
 **On the H2D in PETG, all at once:** [`bom/h2d/`](bom/h2d/README.md) has every part the lab doesn't
 already have (no vial caps, tip rack, vial holder or stirrer prints) on one sliced plate, with both

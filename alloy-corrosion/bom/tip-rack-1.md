@@ -113,7 +113,7 @@ reprinting or re-slicing. Only the coordinates in the CubOS deck file change. On
 | Wells S1–S4 | 185 / 210 / 235 / 260, y 240 | 184.95 / 209.95 / 234.95 / 259.95, y **238.13** |
 | Cups: rinse 2, rinse 1, park | (30, 245), (60, 245), (90, 245) | (29.95, **243.13**), (59.95, 243.13), (89.95, 243.13) |
 | ICP-MS tubes | x 176 + 12k, y 36 / 54 | x 175.95 + 12k, y **34.13 / 52.13** |
-| Tip waste | (385, 150) | (384.95, **148.13**) |
+| Tip waste | (387.5, 135), centred on its deck key since 2026-12-01 (was (385, 150)) | (387.45, **133.13**) |
 | Stirred vials A–D | x 76, y 45 / 90 / 135 / 180 | x **74.95**, y 43.13 / 88.13 / 133.13 / 178.13 |
 | Tip rack 2, a second print of this rack keyed one column left | A1 (266.33, 89) | A1 **(266.332, 89)**, A2 (257.832, 89), exactly |
 | Tip rack 1, the 9-position holder | taught | unchanged |
