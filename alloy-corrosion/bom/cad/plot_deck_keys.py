@@ -33,8 +33,10 @@ KEY, BEN = "#eb6834", "#2a78d6"   # categorical slots 2 and 1 of the dataviz def
 LABELS = {"coupon_tray": "coupon tray (P06)", "cup_block_3": "cup block (P08)", "tube_rack_2x8": "tube rack (P10)",
           "tip_waste_cup": "tip waste (P09)", "tip_rack_2x15": "tip rack 2 (P11)\nnot on the H2D plate"}
 
-# Ben's own keyed items, for context only (positions from ../../stirrers/deck_stir.py and Ben's deck files)
-STIRRERS = [(76.0, y) for y in (45.0, 90.0, 135.0, 180.0)]
+# Ben's own keyed items, for context only (positions from ../../stirrers/deck_stir.py and Ben's deck files).
+# The stir modules are byu-vcl#348's under-deck ones since 2026-12-01: a 37 x 44 mm collar on the deck, and the
+# frame and drive, 49 x 44 mm, under it.
+STIRRERS = [(75.0, y) for y in (22.5, 67.5, 112.5, 157.5)]
 RACK1 = (277.1, 85.0, 297.1, 212.0)
 HOLDER = (301.3, 18.3, 334.7, 315.7)  # the plan's x 318
 
@@ -66,8 +68,9 @@ def plan(ax, d):
     ax.add_patch(Rectangle((0, 0), 361, 278, fill=False, ec=MUTED, lw=0.8, ls=(0, (4, 3)), zorder=1))
     # Ben's items, outlines only
     for sx, sy in STIRRERS:
-        ax.add_patch(Rectangle((sx - 24.5, sy - 22), 49, 44, fill=False, ec=BEN, lw=1.0, zorder=2))
-    ax.text(76, 205, "stir modules A-D", ha="center", fontsize=7, color=INK2)
+        ax.add_patch(Rectangle((sx - 24.5, sy - 22), 49, 44, fill=False, ec=BEN, lw=0.8, ls=(0, (3, 2)), zorder=2))
+        ax.add_patch(Rectangle((sx - 18.5, sy - 22), 37, 44, fill=False, ec=BEN, lw=1.0, zorder=2))
+    ax.text(75, 186, "stir modules A-D\n(drive under the deck)", ha="center", fontsize=7, color=INK2)
     ax.add_patch(Rectangle(RACK1[:2], RACK1[2] - RACK1[0], RACK1[3] - RACK1[1], fill=False, ec=BEN, lw=1.0, zorder=2))
     ax.text(287, 150, "tip rack 1", rotation=90, ha="center", va="center", fontsize=7, color=INK2)
     ax.add_patch(Rectangle(HOLDER[:2], HOLDER[2] - HOLDER[0], HOLDER[3] - HOLDER[1], fill=False, ec=BEN, lw=1.0, ls=(0, (3, 2)), zorder=2))
