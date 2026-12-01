@@ -189,7 +189,7 @@ drag ×0.8 and ×1.2. The site is Spaceport America (1401 m), ISA, no wind.
 - **Burnout.** 4.9 km and 619 m/s; max Mach 1.97; max-q 124 kPa.
 - **Loads.** 4.3 g powered. The 12 g peak is the parachute opening.
 - **Launch.** 27 m/s off a 12 m rail; a 6 m rail gives only ~16 m/s at this thrust-to-weight of 4.8.
-- **Stability.** 3.2 cal at liftoff, 3.6 at burnout, never below 3.0. That is over-stable, so the fins could
+- **Stability.** 3.2 cal at liftoff, 3.6 at burnout, minimum 3.0 (transonic). That is over-stable, so the fins could
   shrink.
 - **Recovery.** 8.5 m/s under the main.
 
