@@ -1,0 +1,1 @@
+{"energy_eV": -14.794970013845624, "natoms": 2, "energy_per_atom_eV": -7.397485006922812, "formula": "Zr2", "ecut_eV": 500.0, "kpt_density": 6.0, "n_bz_kpts": 1568, "n_irreducible_kpts": 168, "seconds": 23.7, "mpi_processes": 2}

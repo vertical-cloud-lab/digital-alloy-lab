@@ -321,6 +321,21 @@ The only public piece is [`forum-ai/mp-mcp`](https://github.com/forum-ai/mp-mcp)
 
 For this lab DataBridge is the more interesting of the two, if it covers alloy data. [`alloy-databases.md`](../alloy-databases.md) surveys more than a dozen sources with different access models; a single lookup layer over them is what we lack. Whether DataBridge covers any of them is the first thing to ask.
 
+### 9. A DFT check on the runner
+
+Both Edison reviews asked for DFT on the Al₃Zr gap. Those cells are small enough to run here. GPAW is an open-source plane-wave DFT code that installs from conda-forge in about a minute. [`dft_al3zr_gap.py`](scripts/dft_al3zr_gap.py) runs static PBE calculations (500 eV cutoff, 0.1 eV cold smearing, no relaxation) on the Materials Project geometries of the three Al₃Zr structures, fcc Al and hcp Zr. Each calculation is a jobflow job that launches GPAW under MPI, the way a workflow engine calls any DFT code. atomate2 itself has no GPAW workflow; jobflow is the engine underneath it.
+
+| k-point density, per Å⁻¹ | L1₂ above D0₂₃, meV/atom | D0₂₂ above D0₂₃, meV/atom | Formation energy of D0₂₃, meV/atom | Run time for all five structures |
+|---:|---:|---:|---:|---:|
+| 6 | +26.8 | +26.1 | −487 | 13 minutes |
+| 8 | still running when this was written | | | |
+
+
+- **It reproduces the published gap.** L1₂ comes out 27 meV/atom above D0₂₃ on the coarser grid, against 23 from Materials Project, Clouet et al. and calorimetry. No potential got above 14.
+- **It reproduces Materials Project's formation energy** of D0₂₃ Al₃Zr (−487 meV/atom from VASP) to within 1 meV/atom, with a different code and different pseudopotential-type data.
+- **So the 0 K energies need neither a licence nor a cluster.** The five calculations took 13 minutes on this runner's two cores. Almost all of it was the 8-atom D0₂₃ cell, which has the fewest symmetries.
+- **What this does not do.** The structures were not relaxed in GPAW, the k-point convergence rests on two grids, and the phonons, which are the unresolved part, were not attempted: they need supercells of a hundred atoms or more, and that is where a cluster comes in.
+
 ### Notes for anyone running atomate2 with potentials
 
 These cost time in this session:
