@@ -214,7 +214,7 @@ The rest of the post-processing and assembly is in
 
 ## PETG, and the other print choices
 
-These are the same as on the A1 mini plates, apart from the filament;
+These are the same as on the A1 mini plates, which are PETG too since 2026-12-01;
 [`../a1-mini/README.md`](../a1-mini/README.md#what-differs-from-the-bom) explains each.
 - **PETG, as the BOM asks, since 2026-12-01.** Ben said the lab will print it all in PETG. PETG
   takes up less water than PLA and softens near 80 °C instead of 60 °C, so the lids, cups and cap
