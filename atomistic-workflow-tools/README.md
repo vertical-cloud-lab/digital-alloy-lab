@@ -16,7 +16,7 @@ Three terms used throughout:
    - the entropy of formation of Al₃Zr comes out at −9.3 J/mol/K, against −8.8 in the assessed CALPHAD database;
    - the solvus of Zr and Sc in aluminium, from energies and phonons, lands within a factor of 1.6 to 4.4 of the assessed one between 700 and 900 K.
 
-   None of these is validated against experiment here. A second potential run the same way fails badly (item 5 of [Recommendation](#recommendation)).
+   None of these is validated against experiment here. A second potential run the same way fails badly (section 2).
 3. **They get the central Al-Zr question wrong.** DFT and a calorimetric measurement both put the metastable L1₂ form of Al₃Zr 23 meV/atom above the stable D0₂₃ form. The four potentials give +5, −2, −11 and −43 meV/atom, so three of them predict the wrong equilibrium phase. That difference needs DFT. The cells have 4 and 8 atoms.
 4. **Where the open CALPHAD database looks wrong.** It puts L1₂ only 8 meV/atom above D0₂₃. With 23 instead, the metastable Zr solubility at 700 K is three times higher (0.012 against 0.004 at.%), if the gap does not change with temperature. Published DFT phonons say it does not; MACE-MPA-0's phonons say it shrinks, which would cut the factor to 1.4. That disagreement is unresolved, and it is the first thing a DFT phonon calculation would settle.
 5. **Computed data refines an assessed database; it does not replace one.** Swapping 0 K compound energies into the open database lowers the predicted Zr solubility by a factor of 300 or more. Adding the phonon entropy brings the stable solvus back within a factor of 2 to 3.
@@ -179,7 +179,7 @@ Al and L1₂ Al₃Zr are within 13% of the references, and D0₂₃ Al₃Zr with
 
 **The second potential fails this test outright.** MatterSim-5M, run through the same flows, has a better formation-energy error than two of the other potentials, yet:
 
-- it makes hcp Zr mechanically unstable (C₆₆ = −3 GPa and C₄₄ = 4 GPa, where experiment has both above 30), with an entropy at 300 K of 57 J/mol/K against 39.0 measured;
+- it makes hcp Zr and hcp Sc mechanically unstable (C₆₆ = −3 and −1 GPa; for Zr, experiment has it above 40), with entropies at 300 K of 57 J/mol/K for both, against 39.0 and 34.6 measured;
 - it gives L1₂ Al₃Zr C₁₁ = 100 and C₁₂ = 86 GPa, an almost unstable lattice, with a softest zone-boundary phonon of 0.3 to 0.4 THz where MACE-MPA-0 has 3.8 THz;
 - it puts L1₂ below D0₂₃ at every temperature, by 6 meV/atom at 0 K and 36 at 900 K.
 
