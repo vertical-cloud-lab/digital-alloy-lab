@@ -1,0 +1,2268 @@
+{
+ "database": "MatCalc mc_al_v2.035 (open), cleaned for pycalphad",
+ "formation_enthalpy_298K": {
+  "AL-ZR": {
+   "AL2ZR": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.667,
+     0.333
+    ],
+    "x_at_min_G": {
+     "AL": 0.667,
+     "ZR": 0.333
+    },
+    "HM_J_per_mol_atoms": -46126.0,
+    "HM_eV_per_atom": -0.4781,
+    "GM_J_per_mol_atoms": -53214.0
+   },
+   "AL2ZR3": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.4,
+     0.6
+    ],
+    "x_at_min_G": {
+     "AL": 0.4,
+     "ZR": 0.6
+    },
+    "HM_J_per_mol_atoms": -39000.0,
+    "HM_eV_per_atom": -0.4042,
+    "GM_J_per_mol_atoms": -47654.9
+   },
+   "AL3SC": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "MG",
+      "SC",
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     3.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.75,
+     "ZR": 0.25
+    },
+    "HM_J_per_mol_atoms": -37500.0,
+    "HM_eV_per_atom": -0.3887,
+    "GM_J_per_mol_atoms": -45071.6
+   },
+   "AL3ZR": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CU",
+      "FE",
+      "SC",
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.75,
+     0.25
+    ],
+    "x_at_min_G": {
+     "AL": 0.75,
+     "ZR": 0.25
+    },
+    "HM_J_per_mol_atoms": -43299.0,
+    "HM_eV_per_atom": -0.4488,
+    "GM_J_per_mol_atoms": -49924.0
+   },
+   "AL3ZR2": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.6,
+     0.4
+    ],
+    "x_at_min_G": {
+     "AL": 0.6,
+     "ZR": 0.4
+    },
+    "HM_J_per_mol_atoms": -45400.0,
+    "HM_eV_per_atom": -0.4705,
+    "GM_J_per_mol_atoms": -52899.2
+   },
+   "AL3ZR4": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.42857,
+     0.57143
+    ],
+    "x_at_min_G": {
+     "AL": 0.4286,
+     "ZR": 0.5714
+    },
+    "HM_J_per_mol_atoms": -42475.0,
+    "HM_eV_per_atom": -0.4402,
+    "GM_J_per_mol_atoms": -50491.6
+   },
+   "AL3ZR5": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.375,
+     0.625
+    ],
+    "x_at_min_G": {
+     "AL": 0.375,
+     "ZR": 0.625
+    },
+    "HM_J_per_mol_atoms": -36248.0,
+    "HM_eV_per_atom": -0.3757,
+    "GM_J_per_mol_atoms": -45222.5
+   },
+   "AL4SI5ZR3": {
+    "error": "ConditionError: None of the passed phases (['AL4SI5ZR3']) are active. List of possible phases: ['AL11CR2', 'AL13CR2', 'AL2ZR', 'AL2ZR3', 'AL3NI2', 'AL3SC', 'AL3TI_H', 'AL3TI_L', 'AL3ZR', 'AL3ZR2', 'AL"
+   },
+   "AL4ZR5": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.444,
+     0.556
+    ],
+    "x_at_min_G": {
+     "AL": 0.444,
+     "ZR": 0.556
+    },
+    "HM_J_per_mol_atoms": -40800.0,
+    "HM_eV_per_atom": -0.4229,
+    "GM_J_per_mol_atoms": -49297.2
+   },
+   "ALSIZR_T1": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.75,
+     0.25
+    ],
+    "x_at_min_G": {
+     "AL": 0.75,
+     "ZR": 0.25
+    },
+    "HM_J_per_mol_atoms": -43506.0,
+    "HM_eV_per_atom": -0.4509,
+    "GM_J_per_mol_atoms": -49773.2
+   },
+   "ALSIZR_T2": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.5,
+     0.5
+    ],
+    "x_at_min_G": {
+     "AL": 0.5,
+     "ZR": 0.5
+    },
+    "HM_J_per_mol_atoms": -43900.0,
+    "HM_eV_per_atom": -0.455,
+    "GM_J_per_mol_atoms": -51699.7
+   },
+   "ALZR": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.5,
+     0.5
+    ],
+    "x_at_min_G": {
+     "AL": 0.5,
+     "ZR": 0.5
+    },
+    "HM_J_per_mol_atoms": -44200.0,
+    "HM_eV_per_atom": -0.4581,
+    "GM_J_per_mol_atoms": -51999.7
+   },
+   "ALZR2": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.333,
+     0.667
+    ],
+    "x_at_min_G": {
+     "AL": 0.333,
+     "ZR": 0.667
+    },
+    "HM_J_per_mol_atoms": -33058.0,
+    "HM_eV_per_atom": -0.3426,
+    "GM_J_per_mol_atoms": -42252.2
+   },
+   "ALZR3": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.25,
+     0.75
+    ],
+    "x_at_min_G": {
+     "AL": 0.25,
+     "ZR": 0.75
+    },
+    "HM_J_per_mol_atoms": -27090.0,
+    "HM_eV_per_atom": -0.2808,
+    "GM_J_per_mol_atoms": -36455.1
+   },
+   "A_SIZR": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.5,
+     0.5
+    ],
+    "x_at_min_G": {
+     "AL": 0.5,
+     "ZR": 0.5
+    },
+    "HM_J_per_mol_atoms": -40000.0,
+    "HM_eV_per_atom": -0.4146,
+    "GM_J_per_mol_atoms": -47078.2
+   },
+   "L12AL3ZR": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.75,
+     0.25
+    ],
+    "x_at_min_G": {
+     "AL": 0.75,
+     "ZR": 0.25
+    },
+    "HM_J_per_mol_atoms": -42500.0,
+    "HM_eV_per_atom": -0.4405,
+    "GM_J_per_mol_atoms": -49214.4
+   },
+   "SI2ZR": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "AL",
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.667,
+     0.333
+    ],
+    "x_at_min_G": {
+     "AL": 0.667,
+     "ZR": 0.333
+    },
+    "HM_J_per_mol_atoms": -40000.0,
+    "HM_eV_per_atom": -0.4146,
+    "GM_J_per_mol_atoms": -46533.9
+   },
+   "SI3ZR5": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.375,
+     0.625
+    ],
+    "x_at_min_G": {
+     "AL": 0.375,
+     "ZR": 0.625
+    },
+    "HM_J_per_mol_atoms": -31000.0,
+    "HM_eV_per_atom": -0.3213,
+    "GM_J_per_mol_atoms": -40868.9
+   },
+   "SI4ZR5_A": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.444,
+     0.556
+    ],
+    "x_at_min_G": {
+     "AL": 0.444,
+     "ZR": 0.556
+    },
+    "HM_J_per_mol_atoms": -30000.0,
+    "HM_eV_per_atom": -0.3109,
+    "GM_J_per_mol_atoms": -37259.9
+   },
+   "SIZR2": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.333,
+     0.667
+    ],
+    "x_at_min_G": {
+     "AL": 0.333,
+     "ZR": 0.667
+    },
+    "HM_J_per_mol_atoms": -30350.0,
+    "HM_eV_per_atom": -0.3146,
+    "GM_J_per_mol_atoms": -40057.0
+   }
+  },
+  "AL-SC": {
+   "AL2SC": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "SC"
+     ]
+    ],
+    "site_ratios": [
+     2.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.6667,
+     "SC": 0.3333
+    },
+    "HM_J_per_mol_atoms": -48000.0,
+    "HM_eV_per_atom": -0.4975,
+    "GM_J_per_mol_atoms": -56233.3
+   },
+   "AL3SC": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "MG",
+      "SC",
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     3.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.75,
+     "SC": 0.25
+    },
+    "HM_J_per_mol_atoms": -42000.0,
+    "HM_eV_per_atom": -0.4353,
+    "GM_J_per_mol_atoms": -49811.0
+   },
+   "AL3ZR": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CU",
+      "FE",
+      "SC",
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     0.75,
+     0.25
+    ],
+    "x_at_min_G": {
+     "AL": 0.75,
+     "SC": 0.25
+    },
+    "HM_J_per_mol_atoms": -28000.0,
+    "HM_eV_per_atom": -0.2902,
+    "GM_J_per_mol_atoms": -36910.5
+   },
+   "ALSC": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "SC"
+     ]
+    ],
+    "site_ratios": [
+     1.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.5,
+     "SC": 0.5
+    },
+    "HM_J_per_mol_atoms": -46000.0,
+    "HM_eV_per_atom": -0.4768,
+    "GM_J_per_mol_atoms": -55308.8
+   },
+   "SC2AL": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "SC"
+     ]
+    ],
+    "site_ratios": [
+     1.0,
+     2.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.3333,
+     "SC": 0.6667
+    },
+    "HM_J_per_mol_atoms": -41500.0,
+    "HM_eV_per_atom": -0.4301,
+    "GM_J_per_mol_atoms": -51198.5
+   }
+  },
+  "AL-MN": {
+   "AL11CR2": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "AL",
+      "CR",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     11.0,
+     2.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.8462,
+     "MN": 0.1538
+    },
+    "HM_J_per_mol_atoms": -15384.6,
+    "HM_eV_per_atom": -0.1594,
+    "GM_J_per_mol_atoms": -22282.0
+   },
+   "AL11MN4": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "FE",
+      "MN",
+      "ZN"
+     ]
+    ],
+    "site_ratios": [
+     11.0,
+     4.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.7333,
+     "MN": 0.2667
+    },
+    "HM_J_per_mol_atoms": -23645.9,
+    "HM_eV_per_atom": -0.2451,
+    "GM_J_per_mol_atoms": -30347.4
+   },
+   "AL12MN": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CR",
+      "FE",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     12.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.9231,
+     "MN": 0.0769
+    },
+    "HM_J_per_mol_atoms": -9671.5,
+    "HM_eV_per_atom": -0.1002,
+    "GM_J_per_mol_atoms": -16938.1
+   },
+   "AL13CR2": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "AL",
+      "CR",
+      "CU",
+      "FE",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     6.85,
+     1.05
+    ],
+    "x_at_min_G": {
+     "AL": 0.8671,
+     "MN": 0.1329
+    },
+    "HM_J_per_mol_atoms": -8227.8,
+    "HM_eV_per_atom": -0.0853,
+    "GM_J_per_mol_atoms": -15915.1
+   },
+   "AL13FE4": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CR",
+      "FE",
+      "MN",
+      "NI"
+     ],
+     [
+      "AL",
+      "CU",
+      "SI",
+      "VA"
+     ]
+    ],
+    "site_ratios": [
+     0.6275,
+     0.235,
+     0.1375
+    ],
+    "x_at_min_G": {
+     "AL": 0.7604,
+     "MN": 0.2396
+    },
+    "HM_J_per_mol_atoms": -19964.0,
+    "HM_eV_per_atom": -0.2069,
+    "GM_J_per_mol_atoms": -25782.8
+   },
+   "AL18CR2MG3": {
+    "error": "ConditionError: None of the passed phases (['AL18CR2MG3']) are active. List of possible phases: ['AL11CR2', 'AL11MN4', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL2FE', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR',"
+   },
+   "AL2FE": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "FE",
+      "MN",
+      "NI"
+     ]
+    ],
+    "site_ratios": [
+     0.6667,
+     0.3333
+    ],
+    "x_at_min_G": {
+     "AL": 0.6667,
+     "MN": 0.3333
+    },
+    "HM_J_per_mol_atoms": -4688.2,
+    "HM_eV_per_atom": -0.0486,
+    "GM_J_per_mol_atoms": -13515.6
+   },
+   "AL4CR": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "AL",
+      "CR",
+      "CU",
+      "FE",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     4.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.8,
+     "MN": 0.2
+    },
+    "HM_J_per_mol_atoms": -19799.9,
+    "HM_eV_per_atom": -0.2052,
+    "GM_J_per_mol_atoms": -26682.5
+   },
+   "AL4MN": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "FE",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     4.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.8,
+     "MN": 0.2
+    },
+    "HM_J_per_mol_atoms": -20000.9,
+    "HM_eV_per_atom": -0.2073,
+    "GM_J_per_mol_atoms": -26883.5
+   },
+   "AL5FE2": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "FE",
+      "MN",
+      "NI"
+     ]
+    ],
+    "site_ratios": [
+     0.7143,
+     0.2857
+    ],
+    "x_at_min_G": {
+     "AL": 0.7143,
+     "MN": 0.2857
+    },
+    "HM_J_per_mol_atoms": 0.1,
+    "HM_eV_per_atom": 0.0,
+    "GM_J_per_mol_atoms": -8771.6
+   },
+   "AL5FE4": {
+    "sublattices": [
+     [
+      "AL",
+      "FE",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.0255,
+     "MN": 0.9745
+    },
+    "HM_J_per_mol_atoms": 4082.2,
+    "HM_eV_per_atom": 0.0423,
+    "GM_J_per_mol_atoms": -6796.9
+   },
+   "AL6MN": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CR",
+      "FE",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     0.857143,
+     0.142857
+    ],
+    "x_at_min_G": {
+     "AL": 0.8571,
+     "MN": 0.1429
+    },
+    "HM_J_per_mol_atoms": -17794.9,
+    "HM_eV_per_atom": -0.1844,
+    "GM_J_per_mol_atoms": -24114.0
+   },
+   "AL8FEMNSI2": {
+    "error": "ConditionError: None of the passed phases (['AL8FEMNSI2']) are active. List of possible phases: ['AL11CR2', 'AL11MN4', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL2FE', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR',"
+   },
+   "AL8MN5_D810": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "MN"
+     ],
+     [
+      "AL",
+      "CU",
+      "FE",
+      "MN",
+      "ZN"
+     ]
+    ],
+    "site_ratios": [
+     12.0,
+     4.0,
+     10.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.54,
+     "MN": 0.46
+    },
+    "HM_J_per_mol_atoms": -24106.7,
+    "HM_eV_per_atom": -0.2498,
+    "GM_J_per_mol_atoms": -31846.9
+   },
+   "ALCRFEMNSI_A": {
+    "error": "ConditionError: None of the passed phases (['ALCRFEMNSI_A']) are active. List of possible phases: ['AL11CR2', 'AL11MN4', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL2FE', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR"
+   },
+   "ALCUMN_T1": {
+    "error": "ConditionError: None of the passed phases (['ALCUMN_T1']) are active. List of possible phases: ['AL11CR2', 'AL11MN4', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL2FE', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', "
+   },
+   "ALFEMNSI_B": {
+    "error": "ConditionError: None of the passed phases (['ALFEMNSI_B']) are active. List of possible phases: ['AL11CR2', 'AL11MN4', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL2FE', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR',"
+   },
+   "ALFESI_T6": {
+    "error": "ConditionError: None of the passed phases (['ALFESI_T6']) are active. List of possible phases: ['AL11CR2', 'AL11MN4', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL2FE', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', "
+   },
+   "ALMGMN_T": {
+    "error": "ConditionError: None of the passed phases (['ALMGMN_T']) are active. List of possible phases: ['AL11CR2', 'AL11MN4', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL2FE', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', '"
+   },
+   "ALMNSI_B": {
+    "error": "ConditionError: None of the passed phases (['ALMNSI_B']) are active. List of possible phases: ['AL11CR2', 'AL11MN4', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL2FE', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', '"
+   },
+   "ALMNSI_D": {
+    "error": "ConditionError: None of the passed phases (['ALMNSI_D']) are active. List of possible phases: ['AL11CR2', 'AL11MN4', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL2FE', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', '"
+   }
+  },
+  "AL-CR": {
+   "AL11CR2": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "AL",
+      "CR",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     11.0,
+     2.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.8462,
+     "CR": 0.1538
+    },
+    "HM_J_per_mol_atoms": -10383.1,
+    "HM_eV_per_atom": -0.1076,
+    "GM_J_per_mol_atoms": -18741.4
+   },
+   "AL12MG2CR": {
+    "error": "ConditionError: None of the passed phases (['AL12MG2CR']) are active. List of possible phases: ['AL11CR2', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL3M_D022', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', 'AL5FE4"
+   },
+   "AL12MN": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CR",
+      "FE",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     12.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.9231,
+     "CR": 0.0769
+    },
+    "HM_J_per_mol_atoms": -5883.9,
+    "HM_eV_per_atom": -0.061,
+    "GM_J_per_mol_atoms": -14213.0
+   },
+   "AL13CR2": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "AL",
+      "CR",
+      "CU",
+      "FE",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     6.85,
+     1.05
+    ],
+    "x_at_min_G": {
+     "AL": 0.8671,
+     "CR": 0.1329
+    },
+    "HM_J_per_mol_atoms": -12656.9,
+    "HM_eV_per_atom": -0.1312,
+    "GM_J_per_mol_atoms": -20058.0
+   },
+   "AL13CR4SI4": {
+    "error": "ConditionError: None of the passed phases (['AL13CR4SI4']) are active. List of possible phases: ['AL11CR2', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL3M_D022', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', 'AL5FE"
+   },
+   "AL13FE4": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CR",
+      "FE",
+      "MN",
+      "NI"
+     ],
+     [
+      "AL",
+      "CU",
+      "SI",
+      "VA"
+     ]
+    ],
+    "site_ratios": [
+     0.6275,
+     0.235,
+     0.1375
+    ],
+    "x_at_min_G": {
+     "AL": 0.7276,
+     "CR": 0.2724
+    },
+    "HM_J_per_mol_atoms": -17383.0,
+    "HM_eV_per_atom": -0.1802,
+    "GM_J_per_mol_atoms": -23714.5
+   },
+   "AL18CR2MG3": {
+    "error": "ConditionError: None of the passed phases (['AL18CR2MG3']) are active. List of possible phases: ['AL11CR2', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL3M_D022', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', 'AL5FE"
+   },
+   "AL3M_D022": {
+    "sublattices": [
+     [
+      "AL",
+      "TI"
+     ],
+     [
+      "CR",
+      "TI"
+     ]
+    ],
+    "site_ratios": [
+     3.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.75,
+     "CR": 0.25
+    },
+    "HM_J_per_mol_atoms": -13247.6,
+    "HM_eV_per_atom": -0.1373,
+    "GM_J_per_mol_atoms": -21332.6
+   },
+   "AL4CR": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "AL",
+      "CR",
+      "CU",
+      "FE",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     4.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.8,
+     "CR": 0.2
+    },
+    "HM_J_per_mol_atoms": -14998.1,
+    "HM_eV_per_atom": -0.1554,
+    "GM_J_per_mol_atoms": -22736.2
+   },
+   "AL58CR31SI11": {
+    "error": "ConditionError: None of the passed phases (['AL58CR31SI11']) are active. List of possible phases: ['AL11CR2', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL3M_D022', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', 'AL5"
+   },
+   "AL6MN": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CR",
+      "FE",
+      "MN"
+     ]
+    ],
+    "site_ratios": [
+     0.857143,
+     0.142857
+    ],
+    "x_at_min_G": {
+     "AL": 0.8571,
+     "CR": 0.1429
+    },
+    "HM_J_per_mol_atoms": 50001.4,
+    "HM_eV_per_atom": 0.5182,
+    "GM_J_per_mol_atoms": 41765.2
+   },
+   "AL8CR5_H": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CR"
+     ]
+    ],
+    "site_ratios": [
+     8.0,
+     5.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.6154,
+     "CR": 0.3846
+    },
+    "HM_J_per_mol_atoms": -11360.3,
+    "HM_eV_per_atom": -0.1177,
+    "GM_J_per_mol_atoms": -20597.2
+   },
+   "AL8CR5_L": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CR"
+     ]
+    ],
+    "site_ratios": [
+     8.0,
+     5.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.6154,
+     "CR": 0.3846
+    },
+    "HM_J_per_mol_atoms": -17651.3,
+    "HM_eV_per_atom": -0.1829,
+    "GM_J_per_mol_atoms": -25546.5
+   },
+   "AL9CR3SI": {
+    "error": "ConditionError: None of the passed phases (['AL9CR3SI']) are active. List of possible phases: ['AL11CR2', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL3M_D022', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', 'AL5FE4'"
+   },
+   "AL9CR4_H": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CR"
+     ]
+    ],
+    "site_ratios": [
+     9.0,
+     4.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.6923,
+     "CR": 0.3077
+    },
+    "HM_J_per_mol_atoms": -10338.0,
+    "HM_eV_per_atom": -0.1071,
+    "GM_J_per_mol_atoms": -19629.7
+   },
+   "AL9CR4_L": {
+    "sublattices": [
+     [
+      "AL"
+     ],
+     [
+      "CR"
+     ]
+    ],
+    "site_ratios": [
+     9.0,
+     4.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.6923,
+     "CR": 0.3077
+    },
+    "HM_J_per_mol_atoms": -17747.0,
+    "HM_eV_per_atom": -0.1839,
+    "GM_J_per_mol_atoms": -25381.6
+   },
+   "ALCR": {
+    "sublattices": [
+     [
+      "AL",
+      "CR"
+     ],
+     [
+      "AL",
+      "CR"
+     ]
+    ],
+    "site_ratios": [
+     1.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.501,
+     "CR": 0.499
+    },
+    "HM_J_per_mol_atoms": -8835.4,
+    "HM_eV_per_atom": -0.0916,
+    "GM_J_per_mol_atoms": -16116.6
+   },
+   "ALCR2": {
+    "sublattices": [
+     [
+      "AL",
+      "CR"
+     ],
+     [
+      "AL",
+      "CR"
+     ]
+    ],
+    "site_ratios": [
+     1.0,
+     2.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.3337,
+     "CR": 0.6663
+    },
+    "HM_J_per_mol_atoms": -15081.8,
+    "HM_eV_per_atom": -0.1563,
+    "GM_J_per_mol_atoms": -22585.1
+   },
+   "ALCRCU_TAU": {
+    "error": "ConditionError: None of the passed phases (['ALCRCU_TAU']) are active. List of possible phases: ['AL11CR2', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL3M_D022', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', 'AL5FE"
+   },
+   "ALCRFEMNSI_A": {
+    "error": "ConditionError: None of the passed phases (['ALCRFEMNSI_A']) are active. List of possible phases: ['AL11CR2', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL3M_D022', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', 'AL5"
+   },
+   "ALCRSI": {
+    "error": "ConditionError: None of the passed phases (['ALCRSI']) are active. List of possible phases: ['AL11CR2', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL3M_D022', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', 'AL5FE4', "
+   },
+   "ALCRSI_T3": {
+    "sublattices": [
+     [
+      "AL",
+      "SI"
+     ],
+     [
+      "CR"
+     ]
+    ],
+    "site_ratios": [
+     11.0,
+     4.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.7333,
+     "CR": 0.2667
+    },
+    "HM_J_per_mol_atoms": -15977.8,
+    "HM_eV_per_atom": -0.1656,
+    "GM_J_per_mol_atoms": -23580.9
+   },
+   "ALFESI_T6": {
+    "error": "ConditionError: None of the passed phases (['ALFESI_T6']) are active. List of possible phases: ['AL11CR2', 'AL12MN', 'AL13CR2', 'AL13FE4', 'AL3M_D022', 'AL3NI2', 'AL3TI_H', 'AL3TI_L', 'AL4CR', 'AL5FE4"
+   },
+   "ALM_D019": {
+    "sublattices": [
+     [
+      "AL",
+      "CR",
+      "TI"
+     ],
+     [
+      "AL",
+      "CR",
+      "TI"
+     ]
+    ],
+    "site_ratios": [
+     3.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.5913,
+     "CR": 0.4087
+    },
+    "HM_J_per_mol_atoms": 5058.7,
+    "HM_eV_per_atom": 0.0524,
+    "GM_J_per_mol_atoms": -4796.6
+   },
+   "ALTI": {
+    "sublattices": [
+     [
+      "AL",
+      "CR",
+      "TI"
+     ],
+     [
+      "AL",
+      "CR",
+      "TI"
+     ]
+    ],
+    "site_ratios": [
+     1.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.501,
+     "CR": 0.499
+    },
+    "HM_J_per_mol_atoms": -8835.4,
+    "HM_eV_per_atom": -0.0916,
+    "GM_J_per_mol_atoms": -16116.6
+   },
+   "CR3SI": {
+    "sublattices": [
+     [
+      "CR",
+      "SI"
+     ],
+     [
+      "AL",
+      "CR",
+      "SI"
+     ]
+    ],
+    "site_ratios": [
+     3.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.25,
+     "CR": 0.75
+    },
+    "HM_J_per_mol_atoms": -9656.6,
+    "HM_eV_per_atom": -0.1001,
+    "GM_J_per_mol_atoms": -17036.5
+   },
+   "SI_DIAMOND_A4": {
+    "sublattices": [
+     [
+      "AL",
+      "CR",
+      "MG",
+      "SI",
+      "TI",
+      "ZN"
+     ]
+    ],
+    "site_ratios": [
+     1.0
+    ],
+    "x_at_min_G": {
+     "AL": 0.0375,
+     "CR": 0.9625
+    },
+    "HM_J_per_mol_atoms": 5196.9,
+    "HM_eV_per_atom": 0.0539,
+    "GM_J_per_mol_atoms": -2112.1
+   }
+  },
+  "MN-ZR": {
+   "MN2ZR": {
+    "sublattices": [
+     [
+      "MN",
+      "ZR"
+     ],
+     [
+      "MN",
+      "ZR"
+     ]
+    ],
+    "site_ratios": [
+     2.0,
+     1.0
+    ],
+    "x_at_min_G": {
+     "MN": 0.6667,
+     "ZR": 0.3333
+    },
+    "HM_J_per_mol_atoms": -18407.8,
+    "HM_eV_per_atom": -0.1908,
+    "GM_J_per_mol_atoms": -28589.5
+   }
+  },
+  "CR-ZR": {}
+ },
+ "Al3Zr_L12_minus_D023": {
+  "T_K": [
+   300,
+   350,
+   400,
+   450,
+   500,
+   550,
+   600,
+   650,
+   700,
+   750,
+   800,
+   850,
+   900,
+   950,
+   1000
+  ],
+  "dG_J_per_mol_atoms": [
+   709.0,
+   694.0,
+   679.0,
+   664.0,
+   649.0,
+   634.0,
+   619.0,
+   604.0,
+   589.0,
+   574.0,
+   559.0,
+   544.0,
+   529.0,
+   514.0,
+   499.0
+  ],
+  "dG_meV_per_atom": [
+   7.35,
+   7.19,
+   7.04,
+   6.88,
+   6.73,
+   6.57,
+   6.42,
+   6.26,
+   6.1,
+   5.95,
+   5.79,
+   5.64,
+   5.48,
+   5.33,
+   5.17
+  ],
+  "x_L12": {
+   "AL": 0.75,
+   "ZR": 0.25
+  },
+  "x_D023": {
+   "AL": 0.75,
+   "ZR": 0.25
+  }
+ },
+ "solvus": {
+  "ZR|AL3ZR": {
+   "points": [
+    {
+     "T": 500.0,
+     "x_fcc": 2.7840582603670905e-07,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.0799989754616357
+    },
+    {
+     "T": 520.0,
+     "x_fcc": 5.1222208924082e-07,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07999811502073861
+    },
+    {
+     "T": 540.0,
+     "x_fcc": 8.999716048668715e-07,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07999668809067
+    },
+    {
+     "T": 560.0,
+     "x_fcc": 1.5190058972933964e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07999441002858432
+    },
+    {
+     "T": 580.0,
+     "x_fcc": 2.4727143090887057e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07999090032594154
+    },
+    {
+     "T": 600.0,
+     "x_fcc": 3.896520991870929e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07998566058145132
+    },
+    {
+     "T": 620.0,
+     "x_fcc": 5.9625646960832465e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07997805723807365
+    },
+    {
+     "T": 640.0,
+     "x_fcc": 8.884557930240469e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07996730366486425
+    },
+    {
+     "T": 660.0,
+     "x_fcc": 1.2922124424628608e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07995244412399291
+    },
+    {
+     "T": 680.0,
+     "x_fcc": 1.838452789866351e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07993233996111052
+    },
+    {
+     "T": 700.0,
+     "x_fcc": 2.5633666289813202e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07990565843482839
+    },
+    {
+     "T": 720.0,
+     "x_fcc": 3.5086225645123364e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07987086456636375
+    },
+    {
+     "T": 740.0,
+     "x_fcc": 4.721493678386496e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07982621621156522
+    },
+    {
+     "T": 760.0,
+     "x_fcc": 6.254890594458373e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07976976242187787
+    },
+    {
+     "T": 780.0,
+     "x_fcc": 8.16730256868061e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07969934504394915
+    },
+    {
+     "T": 800.0,
+     "x_fcc": 0.00010522650132579884,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07961260341744787
+    },
+    {
+     "T": 820.0,
+     "x_fcc": 0.0001339005531478887,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07950698190281529
+    },
+    {
+     "T": 840.0,
+     "x_fcc": 0.00016843537490939366,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07937973992535272
+    },
+    {
+     "T": 860.0,
+     "x_fcc": 0.00020961644456090936,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07922796415841522
+    },
+    {
+     "T": 880.0,
+     "x_fcc": 0.000258270293889045,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.0790485824269
+    },
+    {
+     "T": 900.0,
+     "x_fcc": 0.000315259850109952,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07883837890159164
+    },
+    {
+     "T": 920.0,
+     "x_fcc": 0.0003814794647792677,
+     "x_ppt": 0.24999999999999997,
+     "frac_ppt": 0.07859401014465058
+    }
+   ],
+   "fit": {
+    "dH_eV": 0.6817,
+    "dS_over_k": 0.728,
+    "T_range_K": [
+     500.0,
+     920.0
+    ],
+    "form": "ln x = dS/k - dH/(k T)"
+   }
+  },
+  "ZR|L12AL3ZR": {
+   "points": [
+    {
+     "T": 500.0,
+     "x_fcc": 5.203412013662874e-07,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07999808512372968
+    },
+    {
+     "T": 520.0,
+     "x_fcc": 9.285369964919293e-07,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.0799965829830558
+    },
+    {
+     "T": 540.0,
+     "x_fcc": 1.5875376801336401e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07999415783253917
+    },
+    {
+     "T": 560.0,
+     "x_fcc": 2.611995021935911e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07999038775409907
+    },
+    {
+     "T": 580.0,
+     "x_fcc": 4.152432709456537e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.0799847187933034
+    },
+    {
+     "T": 600.0,
+     "x_fcc": 6.400371744740173e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07997644602680702
+    },
+    {
+     "T": 620.0,
+     "x_fcc": 9.593518950551407e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07996469449588145
+    },
+    {
+     "T": 640.0,
+     "x_fcc": 1.402026287605354e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07994840253917838
+    },
+    {
+     "T": 660.0,
+     "x_fcc": 2.0023374627002625e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07992630807949191
+    },
+    {
+     "T": 680.0,
+     "x_fcc": 2.8002782090109126e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07989693821739023
+    },
+    {
+     "T": 700.0,
+     "x_fcc": 3.8417314816719136e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07985860255294955
+    },
+    {
+     "T": 720.0,
+     "x_fcc": 5.178537767665041e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07980939032719758
+    },
+    {
+     "T": 740.0,
+     "x_fcc": 6.86845462288619e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07974717140834649
+    },
+    {
+     "T": 760.0,
+     "x_fcc": 8.975011801435561e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07966960095242531
+    },
+    {
+     "T": 780.0,
+     "x_fcc": 0.00011567268669006073,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.0795741274656938
+    },
+    {
+     "T": 800.0,
+     "x_fcc": 0.00014719483268869468,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.0794580038998383
+    },
+    {
+     "T": 820.0,
+     "x_fcc": 0.0001851070443987675,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07931830132765638
+    },
+    {
+     "T": 840.0,
+     "x_fcc": 0.00023024299788253,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07915192471418696
+    },
+    {
+     "T": 860.0,
+     "x_fcc": 0.00028347433130146963,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07895563025270146
+    },
+    {
+     "T": 880.0,
+     "x_fcc": 0.00034570505307079973,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07872604375227311
+    },
+    {
+     "T": 900.0,
+     "x_fcc": 0.00041786572098732264,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07845967955827188
+    },
+    {
+     "T": 920.0,
+     "x_fcc": 0.0005009075238842218,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07815295952626795
+    }
+   ],
+   "fit": {
+    "dH_eV": 0.6484,
+    "dS_over_k": 0.582,
+    "T_range_K": [
+     500.0,
+     920.0
+    ],
+    "form": "ln x = dS/k - dH/(k T)"
+   }
+  },
+  "SC|AL3SC": {
+   "points": [
+    {
+     "T": 500.0,
+     "x_fcc": 1.9076867713513373e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.0799929796553391
+    },
+    {
+     "T": 520.0,
+     "x_fcc": 3.389135960186285e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07998752781133656
+    },
+    {
+     "T": 540.0,
+     "x_fcc": 5.769861514197158e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07997876642633288
+    },
+    {
+     "T": 560.0,
+     "x_fcc": 9.456082437344662e-06,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.0799652002974334
+    },
+    {
+     "T": 580.0,
+     "x_fcc": 1.4977073041202929e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.0799448810746693
+    },
+    {
+     "T": 600.0,
+     "x_fcc": 2.300295582487483e-05,
+     "x_ppt": 0.24999999999999997,
+     "frac_ppt": 0.07991534133358029
+    },
+    {
+     "T": 620.0,
+     "x_fcc": 3.43605507072678e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07987353579186786
+    },
+    {
+     "T": 640.0,
+     "x_fcc": 5.0046367707979464e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07981579249047101
+    },
+    {
+     "T": 660.0,
+     "x_fcc": 7.123593835581462e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07973777702948541
+    },
+    {
+     "T": 680.0,
+     "x_fcc": 9.928879996160796e-05,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07963447204448308
+    },
+    {
+     "T": 700.0,
+     "x_fcc": 0.00013574860364654645,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07950017373531898
+    },
+    {
+     "T": 720.0,
+     "x_fcc": 0.0001823379928403801,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07932850643126473
+    },
+    {
+     "T": 740.0,
+     "x_fcc": 0.0002409480928157954,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.0791124556096165
+    },
+    {
+     "T": 760.0,
+     "x_fcc": 0.00031362265923052954,
+     "x_ppt": 0.24999999999999997,
+     "frac_ppt": 0.07884441894855877
+    },
+    {
+     "T": 780.0,
+     "x_fcc": 0.000402537149421538,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07851627427132629
+    },
+    {
+     "T": 800.0,
+     "x_fcc": 0.0005099731972485832,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07811946253921895
+    },
+    {
+     "T": 820.0,
+     "x_fcc": 0.0006382891812015624,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07764508334200199
+    },
+    {
+     "T": 840.0,
+     "x_fcc": 0.000789887764702092,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.0770839997741869
+    },
+    {
+     "T": 860.0,
+     "x_fcc": 0.0009671814441574683,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07642694913146762
+    },
+    {
+     "T": 880.0,
+     "x_fcc": 0.0011725572514508086,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07566465555651414
+    },
+    {
+     "T": 900.0,
+     "x_fcc": 0.0014083418123307383,
+     "x_ppt": 0.24999999999999997,
+     "frac_ppt": 0.07478794068645112
+    },
+    {
+     "T": 920.0,
+     "x_fcc": 0.0016767679526425163,
+     "x_ppt": 0.25,
+     "frac_ppt": 0.07378782845359702
+    }
+   ],
+   "fit": {
+    "dH_eV": 0.6404,
+    "dS_over_k": 1.705,
+    "T_range_K": [
+     500.0,
+     920.0
+    ],
+    "form": "ln x = dS/k - dH/(k T)"
+   }
+  },
+  "MN|AL6MN": {
+   "points": [
+    {
+     "T": 500.0,
+     "x_fcc": 3.3831244992653346e-06,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13997977309127696
+    },
+    {
+     "T": 520.0,
+     "x_fcc": 6.401233054329025e-06,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13996160281809056
+    },
+    {
+     "T": 540.0,
+     "x_fcc": 1.1552184196517772e-05,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13993059016888124
+    },
+    {
+     "T": 560.0,
+     "x_fcc": 1.9985535343693907e-05,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13987981014263048
+    },
+    {
+     "T": 580.0,
+     "x_fcc": 3.328986958548116e-05,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13979968810628576
+    },
+    {
+     "T": 600.0,
+     "x_fcc": 5.3591269514962095e-05,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13967739921481945
+    },
+    {
+     "T": 620.0,
+     "x_fcc": 8.36548673834323e-05,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13949624220205123
+    },
+    {
+     "T": 640.0,
+     "x_fcc": 0.00012698578524488987,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13923500480322004
+    },
+    {
+     "T": 660.0,
+     "x_fcc": 0.0001879258720608616,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13886733511827903
+    },
+    {
+     "T": 680.0,
+     "x_fcc": 0.0002717430737338526,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13836112759167088
+    },
+    {
+     "T": 700.0,
+     "x_fcc": 0.00038471102118540546,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13767792403287205
+    },
+    {
+     "T": 720.0,
+     "x_fcc": 0.00053417745807338,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13677231939517007
+    },
+    {
+     "T": 740.0,
+     "x_fcc": 0.0007286214096145333,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13559134904314527
+    },
+    {
+     "T": 760.0,
+     "x_fcc": 0.0009777004670379486,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13407381905308668
+    },
+    {
+     "T": 780.0,
+     "x_fcc": 0.0012922911788338166,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.13214952354260354
+    },
+    {
+     "T": 800.0,
+     "x_fcc": 0.001684527259806919,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.1297382725040399
+    },
+    {
+     "T": 820.0,
+     "x_fcc": 0.002167842168312563,
+     "x_ppt": 0.14285700000000004,
+     "frac_ppt": 0.1267486287591896
+    },
+    {
+     "T": 840.0,
+     "x_fcc": 0.0027570242676947364,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.12307622215117835
+    },
+    {
+     "T": 860.0,
+     "x_fcc": 0.003468295608803699,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.11860146391822202
+    },
+    {
+     "T": 880.0,
+     "x_fcc": 0.004319426584940913,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.11318643043006378
+    },
+    {
+     "T": 900.0,
+     "x_fcc": 0.005329902973339559,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.10667059325566726
+    },
+    {
+     "T": 920.0,
+     "x_fcc": 0.006521165296858953,
+     "x_ppt": 0.142857,
+     "frac_ppt": 0.09886494430909848
+    }
+   ],
+   "fit": {
+    "dH_eV": 0.7135,
+    "dS_over_k": 3.965,
+    "T_range_K": [
+     500.0,
+     920.0
+    ],
+    "form": "ln x = dS/k - dH/(k T)"
+   }
+  },
+  "MN|AL12MN": {
+   "points": [
+    {
+     "T": 500.0,
+     "x_fcc": 2.996430359426695e-06,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.2599711732170375
+    },
+    {
+     "T": 520.0,
+     "x_fcc": 5.731140313596995e-06,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.2599448623221591
+    },
+    {
+     "T": 540.0,
+     "x_fcc": 1.0446991337174365e-05,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.2598994862924775
+    },
+    {
+     "T": 560.0,
+     "x_fcc": 1.82427902650991e-05,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.25982446272788684
+    },
+    {
+     "T": 580.0,
+     "x_fcc": 3.0652829592953134e-05,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.2597050022266247
+    },
+    {
+     "T": 600.0,
+     "x_fcc": 4.975117031517409e-05,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.25952108399535523
+    },
+    {
+     "T": 620.0,
+     "x_fcc": 7.826187197643722e-05,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.2592463540289052
+    },
+    {
+     "T": 640.0,
+     "x_fcc": 0.00011967212189724484,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.25884696036020766
+    },
+    {
+     "T": 660.0,
+     "x_fcc": 0.0001783455351825785,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.2582803289078313
+    },
+    {
+     "T": 680.0,
+     "x_fcc": 0.0002596336920164323,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.25749386508104105
+    },
+    {
+     "T": 700.0,
+     "x_fcc": 0.00036998526283439095,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.25642353968258474
+    },
+    {
+     "T": 720.0,
+     "x_fcc": 0.0005170538486819516,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.2549922815949037
+    },
+    {
+     "T": 740.0,
+     "x_fcc": 0.0007098079426868891,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.2531080521197995
+    },
+    {
+     "T": 760.0,
+     "x_fcc": 0.0009586492395274585,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.25066141273105974
+    },
+    {
+     "T": 780.0,
+     "x_fcc": 0.0012755489926590032,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.24752231195873833
+    },
+    {
+     "T": 800.0,
+     "x_fcc": 0.0016742164814974355,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.24353569490637358
+    },
+    {
+     "T": 820.0,
+     "x_fcc": 0.002170319394223672,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.2385153564320495
+    },
+    {
+     "T": 840.0,
+     "x_fcc": 0.0027817835782392828,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.23223517752978984
+    },
+    {
+     "T": 860.0,
+     "x_fcc": 0.003529211873585692,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.22441641567463427
+    },
+    {
+     "T": 880.0,
+     "x_fcc": 0.0044364783506958445,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.21470896269736867
+    },
+    {
+     "T": 900.0,
+     "x_fcc": 0.005531584303394889,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.20266302279913403
+    },
+    {
+     "T": 920.0,
+     "x_fcc": 0.006847910478586034,
+     "x_ppt": 0.07692307692307693,
+     "frac_ppt": 0.18768545532762507
+    }
+   ],
+   "fit": {
+    "dH_eV": 0.7285,
+    "dS_over_k": 4.182,
+    "T_range_K": [
+     500.0,
+     920.0
+    ],
+    "form": "ln x = dS/k - dH/(k T)"
+   }
+  },
+  "CR|AL13CR2": {
+   "points": [
+    {
+     "T": 500.0,
+     "x_fcc": 1.4114261716465342e-05,
+     "x_ppt": 0.12317761351841292,
+     "frac_ppt": 0.16227117497401036
+    },
+    {
+     "T": 520.0,
+     "x_fcc": 2.2970961152731073e-05,
+     "x_ppt": 0.12281690528291006,
+     "frac_ppt": 0.1626874254756672
+    },
+    {
+     "T": 540.0,
+     "x_fcc": 3.605311477838785e-05,
+     "x_ppt": 0.12246251326229604,
+     "frac_ppt": 0.16306888936555464
+    },
+    {
+     "T": 560.0,
+     "x_fcc": 5.478146941423837e-05,
+     "x_ppt": 0.12211426156617083,
+     "frac_ppt": 0.16340573067141345
+    },
+    {
+     "T": 580.0,
+     "x_fcc": 8.085435609690729e-05,
+     "x_ppt": 0.12177202305418344,
+     "frac_ppt": 0.1636860411236999
+    },
+    {
+     "T": 600.0,
+     "x_fcc": 0.00011625445784238907,
+     "x_ppt": 0.12143572152684012,
+     "frac_ppt": 0.16389575409915258
+    },
+    {
+     "T": 620.0,
+     "x_fcc": 0.00016324780601522423,
+     "x_ppt": 0.121105333690374,
+     "frac_ppt": 0.16401860484659256
+    },
+    {
+     "T": 640.0,
+     "x_fcc": 0.00022437522250328654,
+     "x_ppt": 0.120780890802861,
+     "frac_ppt": 0.16403613427512476
+    },
+    {
+     "T": 660.0,
+     "x_fcc": 0.0003024368299632304,
+     "x_ppt": 0.12046247993117938,
+     "frac_ppt": 0.16392773056389345
+    },
+    {
+     "T": 680.0,
+     "x_fcc": 0.0004004705850389166,
+     "x_ppt": 0.1201502447746401,
+     "frac_ppt": 0.16367070040516735
+    },
+    {
+     "T": 700.0,
+     "x_fcc": 0.0005217260412982488,
+     "x_ppt": 0.11984438603822689,
+     "frac_ppt": 0.16324035987133276
+    },
+    {
+     "T": 720.0,
+     "x_fcc": 0.000669634717574387,
+     "x_ppt": 0.11954516136442922,
+     "frac_ppt": 0.16261013370615007
+    },
+    {
+     "T": 740.0,
+     "x_fcc": 0.0008477785360644061,
+     "x_ppt": 0.1192528848557272,
+     "frac_ppt": 0.16175165125281377
+    },
+    {
+     "T": 760.0,
+     "x_fcc": 0.0010598578093843718,
+     "x_ppt": 0.11896792623935229,
+     "frac_ppt": 0.1606348271395669
+    },
+    {
+     "T": 780.0,
+     "x_fcc": 0.001309660205855306,
+     "x_ppt": 0.11869070974123076,
+     "frac_ppt": 0.1592279151373066
+    },
+    {
+     "T": 800.0,
+     "x_fcc": 0.0016010320193119568,
+     "x_ppt": 0.11842171274709878,
+     "frac_ppt": 0.15749752412072174
+    },
+    {
+     "T": 820.0,
+     "x_fcc": 0.001937852961078273,
+     "x_ppt": 0.118161464323104,
+     "frac_ppt": 0.15540858546491582
+    },
+    {
+     "T": 840.0,
+     "x_fcc": 0.0023240152807095836,
+     "x_ppt": 0.11791054376764425,
+     "frac_ppt": 0.1529242633296838
+    },
+    {
+     "T": 860.0,
+     "x_fcc": 0.0027634085653935017,
+     "x_ppt": 0.11766957905992036,
+     "frac_ppt": 0.15000579482084925
+    },
+    {
+     "T": 880.0,
+     "x_fcc": 0.003259910187730608,
+     "x_ppt": 0.11743924559988307,
+     "frac_ppt": 0.14661225476589104
+    },
+    {
+     "T": 900.0,
+     "x_fcc": 0.0038173824032836316,
+     "x_ppt": 0.11722026515085815,
+     "frac_ppt": 0.14270023128737092
+    },
+    {
+     "T": 920.0,
+     "x_fcc": 0.0044396762528341556,
+     "x_ppt": 0.1170134049716824,
+     "frac_ppt": 0.138223401892324
+    }
+   ],
+   "fit": {
+    "dH_eV": 0.5427,
+    "dS_over_k": 1.435,
+    "T_range_K": [
+     500.0,
+     920.0
+    ],
+    "form": "ln x = dS/k - dH/(k T)"
+   }
+  }
+ }
+}

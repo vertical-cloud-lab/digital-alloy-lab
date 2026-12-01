@@ -1,0 +1,32 @@
+[
+ {
+  "model": "SevenNet-MF-ompa",
+  "natoms": 32,
+  "seconds_per_eval": 1.643,
+  "ms_per_atom": 51.34,
+  "energy_per_atom_eV": -3.7262,
+  "load_seconds": 6.8,
+  "peak_rss_GB": 1.68,
+  "torch_threads": 2
+ },
+ {
+  "model": "SevenNet-MF-ompa",
+  "natoms": 108,
+  "seconds_per_eval": 7.285,
+  "ms_per_atom": 67.46,
+  "energy_per_atom_eV": -3.7269,
+  "load_seconds": 6.8,
+  "peak_rss_GB": 3.78,
+  "torch_threads": 2
+ },
+ {
+  "model": "SevenNet-MF-ompa",
+  "natoms": 256,
+  "seconds_per_eval": 21.167,
+  "ms_per_atom": 82.68,
+  "energy_per_atom_eV": -3.7279,
+  "load_seconds": 6.8,
+  "peak_rss_GB": 7.5,
+  "torch_threads": 2
+ }
+]

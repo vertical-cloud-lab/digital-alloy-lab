@@ -87,6 +87,39 @@ QUERIES = {
         "in the next 12 months, and where is it not? Be specific about tasks, required "
         "infrastructure (HPC, DFT licences, GPUs, API keys) and the validation each needs.",
     ),
+    "reference_values_al_zr_mn_cr_sc": (
+        "LITERATURE_HIGH",
+        "We are benchmarking universal machine-learned interatomic potentials against "
+        "reference data for aluminium alloy thermodynamics and need a table of literature "
+        "reference values, each with its source, method (experiment: calorimetry, EMF, "
+        "ultrasonic; or DFT: functional, code) and uncertainty where reported. Please "
+        "compile:\n"
+        "1. Formation enthalpies (kJ per mole of atoms, and eV/atom) of Al3Zr (D0_23, and "
+        "metastable L1_2 and D0_22), Al2Zr, Al3Zr2, AlZr, Al3Sc (L1_2), Al2Sc, AlSc, Al6Mn, "
+        "Al12Mn, Al11Mn4, Al4Mn, Al8Mn5, Al7Cr / Al45Cr7 / Al13Cr2, Al11Cr2, Al4Cr, Al8Cr5, "
+        "AlCr2, Mn2Zr (C14) and Cr2Zr (C14, C15, C36): experimental values and DFT values, "
+        "noting where PBE and r2SCAN or experiment disagree (for example for Cr2Zr and "
+        "Mn-containing compounds, and the role of the magnetic reference state of Cr and "
+        "alpha-Mn).\n"
+        "2. The energy difference between L1_2 and D0_23 Al3Zr at 0 K from DFT, and how "
+        "vibrational free energy changes it with temperature (does the D0_23 phase remain "
+        "stable up to melting; published phonon or quasiharmonic results).\n"
+        "3. Dilute heats of solution (impurity or solution enthalpies) of Zr, Sc, Mn, Cr, "
+        "Ti, V, Fe, Ni, Cu, Mg, Si and Zn in fcc Al from DFT (for example Wolverton and "
+        "Ozolins 2006) and from experiment or CALPHAD assessments, with the reference state "
+        "used.\n"
+        "4. Equilibrium and metastable solvus data for Zr (against D0_23 and L1_2 Al3Zr), Sc "
+        "(against L1_2 Al3Sc), Mn (against Al6Mn) and Cr (against Al7Cr) in fcc Al: maximum "
+        "solid solubility, the temperature dependence (apparent solution enthalpy and excess "
+        "entropy from ln x against 1/T), and first-principles predictions of the same "
+        "(including the vibrational entropy contribution).\n"
+        "5. Single-crystal elastic constants C11, C12, C44 (GPa) and lattice parameters of "
+        "fcc Al, L1_2 Al3Sc and L1_2 Al3Zr, and C_ij of D0_23 Al3Zr, from experiment and "
+        "DFT.\n"
+        "6. Coherent interfacial energies of Al / L1_2 Al3Sc and Al / L1_2 Al3Zr ((100), "
+        "(110), (111)) and impurity diffusion parameters (D0, Q) of Zr, Sc, Mn and Cr in Al.\n"
+        "Give numbers, not ranges without sources, and flag values that are disputed.",
+    ),
     "precedent_mlip_calphad": (
         "PRECEDENT",
         "Has anyone used a universal (foundation) machine-learned interatomic potential, such "

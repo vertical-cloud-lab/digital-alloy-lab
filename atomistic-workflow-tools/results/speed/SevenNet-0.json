@@ -1,0 +1,32 @@
+[
+ {
+  "model": "SevenNet-0",
+  "natoms": 32,
+  "seconds_per_eval": 0.194,
+  "ms_per_atom": 6.06,
+  "energy_per_atom_eV": -3.7061,
+  "load_seconds": 9.0,
+  "peak_rss_GB": 0.76,
+  "torch_threads": 2
+ },
+ {
+  "model": "SevenNet-0",
+  "natoms": 108,
+  "seconds_per_eval": 0.748,
+  "ms_per_atom": 6.93,
+  "energy_per_atom_eV": -3.7067,
+  "load_seconds": 9.0,
+  "peak_rss_GB": 1.16,
+  "torch_threads": 2
+ },
+ {
+  "model": "SevenNet-0",
+  "natoms": 256,
+  "seconds_per_eval": 2.115,
+  "ms_per_atom": 8.26,
+  "energy_per_atom_eV": -3.7075,
+  "load_seconds": 9.0,
+  "peak_rss_GB": 1.86,
+  "torch_threads": 2
+ }
+]

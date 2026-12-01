@@ -1,0 +1,7 @@
+[
+ {
+  "model": "MatterSim-5M",
+  "natoms": 32,
+  "seconds_per_eval": 0.178,
+  "ms_per_atom": 5.58,
+  "energy_per_atom_eV": 
