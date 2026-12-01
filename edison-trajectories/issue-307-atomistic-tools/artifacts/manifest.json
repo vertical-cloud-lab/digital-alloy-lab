@@ -188,5 +188,44 @@
    "stored": true,
    "file": "review_of_results__references.bib"
   }
+ ],
+ "review_of_revision": [
+  {
+   "name": "21e30736-8e8a-4f0e-a82f-d78f53b1fb07.bib",
+   "data_storage_id": "7d7c7a26-0f0c-4bbf-9033-0c33debe6294",
+   "description": "",
+   "stored": true,
+   "file": "review_of_revision__21e30736-8e8a-4f0e-a82f-d78f53b1fb07.bib"
+  },
+  {
+   "name": "21e30736-8e8a-4f0e-a82f-d78f53b1fb07.ipynb",
+   "data_storage_id": "764aa08f-d0d6-4c18-af56-a9bbf4b0cae3",
+   "description": "",
+   "stored": true,
+   "file": "review_of_revision__notebook-code-only.ipynb",
+   "note": "cell outputs removed"
+  },
+  {
+   "name": "21e30736-8e8a-4f0e-a82f-d78f53b1fb07_memory_heron_c0_20261201T220109692018.jsonl",
+   "data_storage_id": "76f73951-889e-48c2-a710-dd41b740c0a5",
+   "description": "",
+   "stored": false,
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
+   "bytes": 251974
+  },
+  {
+   "name": "second_referee_report.md",
+   "data_storage_id": "52a77535-0a30-4131-8d13-d15defedf1b8",
+   "description": "",
+   "stored": true,
+   "file": "review_of_revision__second-referee-report-md.md"
+  },
+  {
+   "name": "numerical_audit.json",
+   "data_storage_id": "7ea6f3f2-a3ef-437d-8233-e2287a6a11d5",
+   "description": "",
+   "stored": true,
+   "file": "review_of_revision__numerical-audit-json.md"
+  }
  ]
 }

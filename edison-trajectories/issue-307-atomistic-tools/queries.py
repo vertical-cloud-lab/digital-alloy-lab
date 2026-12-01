@@ -174,3 +174,38 @@ QUERIES["review_of_results"] = (
     "to decide where the lab spends effort.\n"
     "Be specific and concise. Do not summarize the note back.",
 )
+
+# A second ANALYSIS task: re-review of the note after it was revised in response
+# to review_of_results. Submitted with `python submit_review.py review_of_revision`.
+REVISION_FILES = [
+    "atomistic-workflow-tools/README.md",
+    "edison-trajectories/issue-307-atomistic-tools/review_of_results.md",
+    "atomistic-workflow-tools/results/formation_energy_summary.json",
+    "atomistic-workflow-tools/results/al3zr_polymorph_gap.json",
+    "atomistic-workflow-tools/results/phase_properties.json",
+    "atomistic-workflow-tools/results/solutes_summary.json",
+    "atomistic-workflow-tools/results/calphad_with_computed_compounds.json",
+    "atomistic-workflow-tools/results/partitioning/partitioning_MACE-MPA-0.json",
+]
+
+QUERIES["review_of_revision"] = (
+    "ANALYSIS",
+    "You previously refereed a technical note for a university lab that designs aluminium "
+    "alloys for laser powder bed fusion. Your report is attached as review_of_results.md. "
+    "The note (README.md) has been revised in response; the JSON files are the result files "
+    "its tables were generated from.\n\n"
+    "Act as the same sceptical referee in computational thermodynamics and CALPHAD. Please:\n"
+    "1. For each of the corrections and the three required changes in your first report, say "
+    "whether the revision addresses it fully, partly or not at all, quoting the revised text.\n"
+    "2. Check the revised numerical claims against the attached JSON files, especially the "
+    "new ones: the nine-potential Al3Zr polymorph table, the matched-subset error (MACE-MPA-0 "
+    "against PBE on the 69 compounds that have r2SCAN values), the two metastable-solvus "
+    "scenarios (a constant 23 meV/atom gap against that gap plus the potential's phonon "
+    "difference), the second potential's elastic instabilities, and the partitioning "
+    "energies. List any that the data do not support.\n"
+    "3. Identify any statement in the revision that is still wrong, overstated, or newly "
+    "wrong, including in the summary and the recommendation.\n"
+    "4. Say whether the recommendation is now a defensible basis for deciding where the lab "
+    "spends effort, and what, if anything, must still change.\n"
+    "Be specific and concise. Do not summarize the note back.",
+)

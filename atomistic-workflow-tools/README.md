@@ -1,6 +1,6 @@
 # atomate2, DataBridge, MatClaw and AtomisticSkills for the alloy workflows
 
-This note answers [issue 307](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/307): what these four tools are, which of them run today, and whether they help with the thermodynamics and phase stability of the proposal's alloy families (Al-Zr and Al-Mn-Cr-Zr, with Al-Sc as the reference). Everything was installed and run in one six-hour GitHub Actions session on 1 December 2026, with four Edison Scientific literature reviews alongside and an Edison review of the first draft.
+This note answers [issue 307](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/307): what these four tools are, which of them run today, and whether they help with the thermodynamics and phase stability of the proposal's alloy families (Al-Zr and Al-Mn-Cr-Zr, with Al-Sc as the reference). Everything was installed and run in one six-hour GitHub Actions session on 1 December 2026, with four Edison Scientific literature reviews alongside and two Edison reviews of this note.
 
 Three terms used throughout:
 
@@ -18,12 +18,12 @@ Three terms used throughout:
 
    None of these is validated against experiment here. A second potential run the same way fails badly (section 2).
 3. **They get the central Al-Zr question wrong.** DFT and a calorimetric measurement both put the metastable L1₂ form of Al₃Zr 23 meV/atom above the stable D0₂₃ form. Nine potentials give values from −43 to +14 meV/atom. Six of them predict the wrong equilibrium phase, and the best recovers 60% of the gap. That difference needs DFT. The cells have 4 and 8 atoms.
-4. **Where the open CALPHAD database looks wrong.** It puts L1₂ only 8 meV/atom above D0₂₃. With 23 instead, the metastable Zr solubility at 700 K is three times higher (0.012 against 0.004 at.%), if the gap does not change with temperature. Published DFT phonons say it does not; MACE-MPA-0's phonons say it shrinks, which would cut the factor to 1.4. That disagreement is unresolved, and it is the first thing a DFT phonon calculation would settle.
-5. **Computed data refines an assessed database; it does not replace one.** Swapping 0 K compound energies into the open database lowers the predicted Zr solubility by a factor of 300 or more. Adding the phonon entropy brings the stable solvus back within a factor of 2 to 3.
-6. **For Mn and Cr compounds, the choice of DFT functional matters more than anything else here.** PBE and r2SCAN disagree by 64 meV/atom on the 20 such compounds that have both. For Cr₂Zr, PBE (−32 meV/atom) agrees with 2024 calorimetry (−34 ± 39) and the published r2SCAN value (+169) does not.
+4. **Where the open CALPHAD database looks wrong.** It puts L1₂ only 8 meV/atom above D0₂₃. With 23 instead, the metastable Zr solubility at 700 K is three times higher (0.012 against 0.004 at.%), if the gap does not change with temperature. Published DFT phonons say it barely does; MACE-MPA-0's phonons say it shrinks, which would cut the factor to 1.4. These are two scenarios, not error bounds. The disagreement is unresolved, and a DFT phonon calculation would settle it.
+5. **Computed data refines an assessed database; it does not replace one.** Swapping 0 K compound energies into the open database lowers the predicted Zr solubility by a factor of 300 or more. Adding the phonon entropy brings the stable solvus back within a factor of 2.2 to 3.2.
+6. **For Mn and Cr compounds, two DFT functionals disagree far more than the best potential differs from the one it was trained on.** PBE and r2SCAN differ by 64 meV/atom on the 20 such compounds that have both; MACE-MPA-0 is within 8 of PBE on the same 20. That is a disagreement between methods, not an error bar against experiment. For Cr₂Zr, PBE (−32 meV/atom) agrees with 2024 calorimetry (−34 ± 39) and the published r2SCAN value (+169) does not.
 7. **The agent tools are a mixed bag for us.** AtomisticSkills is usable now, as a library of procedures for an agent like this one. MatClaw needs an API key and a cluster and contains nothing about alloys. DataBridge and forumai-sim are not public.
 
-An independent Edison review of the first draft changed items 3, 4 and 6; see [What Edison's literature reviews add](#what-edisons-literature-reviews-add).
+An independent Edison review of the first draft changed items 3, 4 and 6, and a second review of the revision tightened the wording; see [What Edison's literature reviews add](#what-edisons-literature-reviews-add).
 
 What I recommend, and what it needs from the lab, is under [Recommendation](#recommendation).
 
@@ -66,7 +66,9 @@ That sets what fits: relaxations, elastic constants, equations of state and phon
 
 ### 1. Formation energies and phase stability against DFT
 
-Each of the 162 structures was relaxed (cell and positions) with atomate2's `ForceFieldRelaxMaker` ([`a2_relax_benchmark.py`](scripts/a2_relax_benchmark.py)). Formation energies use each potential's own energies for the elemental ground states, and are compared with Materials Project PBE values ([`analyze_formation_energies.py`](scripts/analyze_formation_energies.py)). Errors are in meV/atom.
+Each of the 162 structures was relaxed (cell and positions) with atomate2's `ForceFieldRelaxMaker` ([`a2_relax_benchmark.py`](scripts/a2_relax_benchmark.py)). Formation energies use each potential's own energies for the elemental reference structures, and are compared with Materials Project PBE values ([`analyze_formation_energies.py`](scripts/analyze_formation_energies.py)). Errors are in meV/atom.
+
+The reference structures are the ones on Materials Project's PBE hull: fcc Al (mp-134), hcp Zr (mp-131), hcp Sc (mp-67), bcc Cr (mp-90), α-Mn in its 29-atom cell (mp-35) and fcc Cu (mp-30). The DFT values are Materials Project's `gga_gga+u` formation energies; its +U and composition corrections apply to compounds with certain anions, so none enters for these intermetallics. Those calculations are spin-polarized. The potentials take no magnetic input (CHGNet predicts moments), so whatever magnetic state the training data had for Cr, Mn and their compounds is built in.
 
 | Potential | Compounds | Mean abs. error | Without Mn or Cr | With Mn or Cr | Largest error | PBE-stable phases also stable in the potential | Other phases it calls stable |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -76,7 +78,7 @@ Each of the 162 structures was relaxed (cell and positions) with atomate2's `For
 | CHGNet | 120 | 55 | 49 | 62 | 179 | 28 of 46 | 28 |
 | r2SCAN against PBE (DFT against DFT) | 69 | 39 | 29 | 64 | 201 | | |
 
-The last row is the disagreement between two DFT functionals on the 69 compounds Materials Project has computed with both. On those same 69, MACE-MPA-0 is within 7 meV/atom of PBE, and 37 from r2SCAN. **So MACE-MPA-0 reproduces PBE about five times more closely than a second DFT functional does.** That measures how well a potential reproduces the functional it was trained on. It is not accuracy against experiment, and many of these structures were in its training data.
+The last row is the disagreement between two DFT functionals on the 69 compounds Materials Project has computed with both. On those same 69, MACE-MPA-0 is within 7 meV/atom of PBE, and 37 from r2SCAN (the `matched_r2scan_subset` entries of [`formation_energy_summary.json`](results/formation_energy_summary.json)). **So MACE-MPA-0 reproduces PBE about five times more closely than a second DFT functional does.** That measures how well a potential reproduces the functional it was trained on. It is not accuracy against experiment, and many of these structures were in its training data.
 
 ![Two bar charts. Top: mean absolute formation-energy error against PBE is 9 meV/atom for MACE-MPA-0, 23 for MatterSim-5M, 30 for SevenNet-0 and 55 for CHGNet, against 39 between the r2SCAN and PBE functionals. Bottom: the energy of L1₂ Al₃Zr above D0₂₃ is +23 meV/atom from calorimetry and from two DFT studies and +41 in a third, +8 in the open CALPHAD database, and between −43 and +14 for nine potentials, six of them negative.](figures/formation_energy_and_al3zr_ordering.png)
 
@@ -170,7 +172,7 @@ With the potential alone, L1₂ becomes the stable phase above about 330 K, whic
 - **The 0 K energy difference is wrong**: 5 meV/atom against 23 from DFT and calorimetry.
 - **The temperature dependence is unvalidated, and it disagrees with DFT.** MACE-MPA-0's phonons lower L1₂ by 14 meV/atom between 0 and 900 K. Clouet et al. (2002) computed phonons for both structures with DFT and found the same vibrational free energy for the two, which means a gap that stays near 23 meV/atom.
 
-The third row and the orange curve show what MACE-MPA-0's phonons would imply if the 0 K energy were corrected. I would not use them until a DFT phonon calculation, or a potential fine-tuned on these two structures, confirms which is right. Such a hybrid (DFT for the energy difference, a potential for its temperature dependence) is attractive because the phonon part costs hundreds of CPU-hours in DFT and minutes here, but this case shows the phonon part needs its own check.
+The third row and the orange curve show what MACE-MPA-0's phonons would imply if the 0 K energy were corrected: the DFT static difference, plus the potential's quasi-harmonic difference minus its own static difference, so zero-point energy enters once. I would not use them until a DFT phonon calculation, or a potential fine-tuned on these two structures, confirms which is right. Such a hybrid (DFT for the energy difference, a potential for its temperature dependence) is attractive because the phonon part costs hundreds of CPU-hours in DFT and minutes here, but this case shows the phonon part needs its own check.
 
 **Elastic constants** in GPa, MACE-MPA-0 against the references the Edison review collected:
 
@@ -178,16 +180,16 @@ The third row and the orange curve show what MACE-MPA-0's phonons would imply if
 |---|---:|---:|---:|---|
 | fcc Al | 115 | 65 | 29 | 107, 61, 28 (experiment, 300 K) |
 | Al₃Zr, L1₂ | 168 | 74 | 73 | 176, 66, 73 (DFT, PBE) |
-| Al₃Sc, L1₂ | 158 | 60 | 75 | 189, 43, 66 (experiment); 185, 42, 73 (DFT, PBE) |
+| Al₃Sc, L1₂ | 158 | 60 | 75 | 183, 46, 68 and 189, 43, 66 (two experimental sets in Gupta 2021); 185, 42, 73 (DFT, PBE) |
 | Al₃Zr, D0₂₃ | 204 | 82 | 84 | 209, 71, 87 (experiment, in Clouet 2002). Also C₁₃ = 63, C₃₃ = 206, C₆₆ = 116, against 49, 208 and 102 |
 | Al₃Zr, D0₂₂ | 218 | 102 | 83 | none sought. Also C₁₃ = 38, C₃₃ = 193, C₆₆ = 151 |
 
-Al and L1₂ Al₃Zr are within 13% of the references, and D0₂₃ Al₃Zr within 16% except C₁₃ (28% high). Al₃Sc is worse: C₁₁ is 15% low and C₁₂ 40% high.
+Al and L1₂ Al₃Zr are within 13% of the references, and D0₂₃ Al₃Zr within 16% except C₁₃ (28% high). Al₃Sc is worse: C₁₁ is 13 to 16% low and C₁₂ 30 to 40% high, depending on which of the two experimental sets is used.
 
 **The second potential fails this test outright.** MatterSim-5M, run through the same flows, has a better formation-energy error than two of the other potentials, yet:
 
 - it makes hcp Zr and hcp Sc mechanically unstable (C₆₆ = −3 and −1 GPa; for Zr, experiment has it above 40), with entropies at 300 K of 57 J/mol/K for both, against 39.0 and 34.6 measured;
-- it gives L1₂ Al₃Zr C₁₁ = 100 and C₁₂ = 86 GPa, an almost unstable lattice, with a softest zone-boundary phonon of 0.3 to 0.4 THz where MACE-MPA-0 has 3.8 THz;
+- it gives L1₂ Al₃Zr C₁₁ = 100 and C₁₂ = 86 GPa, a lattice that is still stable but very soft in shear, with a softest zone-boundary phonon of 0.3 to 0.4 THz where MACE-MPA-0 has 3.8 THz (from a direct phonopy check during the session, not stored in the result files);
 - it puts L1₂ below D0₂₃ at every temperature, by 6 meV/atom at 0 K and 36 at 900 K.
 
 Elastic and vibrational properties differ far more between potentials than energies do, and a leaderboard rank on energies says little about them.
@@ -206,7 +208,7 @@ Elastic and vibrational properties differ far more between potentials than energ
 
 For Sc the DFT value in the Edison review is −1.09 eV relative to fcc Sc (about −1.05 relative to hcp). MACE-MPA-0 gives −1.09; MatterSim-5M is 0.2 eV off.
 
-**The solvus from first principles.** How much solute dissolves is set by the reaction that moves one solute atom from its precipitate into solution. [`a2_solvus_first_principles.py`](scripts/a2_solvus_first_principles.py) runs atomate2's `PhononMaker` on the three phases involved (the 108-atom solute cell, pure Al and the compound) and evaluates x = exp(−(ΔE + ΔF_vib)/kT).
+**The solvus from first principles.** How much solute dissolves is set by the reaction that moves one solute atom from its precipitate into solution: Al₃X + (N − 4) Al → Al(N−1)X, with N = 108 here. ΔE and ΔF_vib are per dissolved solute atom, zero-point energy is inside ΔF_vib, and the ideal entropy of mixing is what turns them into a mole fraction. [`a2_solvus_first_principles.py`](scripts/a2_solvus_first_principles.py) runs atomate2's `PhononMaker` on the three phases involved (the 108-atom solute cell, pure Al and the compound) and evaluates x = exp(−(ΔE + ΔF_vib)/kT).
 
 | Potential | Reaction | ΔE, eV | ΔS_vib at 900 K, k_B | x at 900 K, energies only, at.% | With phonons, at.% | Assessed CALPHAD, at.% |
 |---|---|---:|---:|---:|---:|---:|
@@ -259,7 +261,7 @@ Sc goes onto the Zr sublattice, as in the known Al₃(Sc,Zr) precipitates. Mn an
 - **0 K energies alone are unusable.** Without the entropy term the compound is too stable at temperature: the solubility against D0₂₃ at 900 K drops by a factor of 500 with the DFT energies and 300 to 7,000 with the four potentials', and Al₃Zr no longer melts below 2300 K.
 - **With the phonon entropy the stable solvus is in the right range, and the metastable one is not.** Against D0₂₃ the solubility is within a factor of 2.2 of the assessed value at 900 K and 3.2 at 700 K. Against L1₂ it is 5 to 7 times low, and L1₂ comes out below D0₂₃, because the potential's ordering error goes in with its energies. Melting is 320 K too low, which reflects mixing a computed compound with a liquid that was fitted to a different one.
 - **The use I would defend is the fifth row.** Keep every assessed parameter and use first-principles data for a difference the database describes poorly. With the measured and DFT gap of 23 meV/atom, the metastable solvus sits 4.6 times above the stable one at 700 K instead of 1.5 times, and the metastable solubility there is 0.012 at.% instead of 0.004. Clouet et al. (2002) found a ratio of 3.3 at 934 K from first principles, where this construction gives 3.1.
-- **The sixth row is the open question.** If MACE-MPA-0's phonon difference were right, the ratio at 700 K would be 2.1 and the metastable solubility 0.0055 at.%, only 1.4 times the database's. So the correction to the database is somewhere between 1.4 and 3 times, and published DFT phonons favour 3.
+- **The sixth row is the open question.** If MACE-MPA-0's phonon difference were right, the ratio at 700 K would be 2.1 and the metastable solubility 0.0055 at.%, only 1.4 times the database's. So the two scenarios put the correction to the database at 1.4 and 3 times. They are not bounds. Published DFT phonons favour the larger, though they show nearly equal vibrational free energies rather than proving the gap constant.
 
 One numerical warning: with default settings, pycalphad's equilibrium solver agreed with the dilute-limit relation down to a mole fraction of 3 × 10⁻⁷ and was 25 times off at 3 × 10⁻⁸ in these cases. The table therefore uses the dilute-limit relation (with the solution phase unchanged, a change ΔG per mole of atoms in the Gibbs energy of Al₃Zr multiplies the solubility by exp(4ΔG/RT)), cross-checked against direct minimization where the two agree.
 
@@ -284,7 +286,7 @@ I used AtomisticSkills the way it is meant to be used: as an agent reading its `
 
 - **CALPHAD skills work, within narrow limits.** `mat-calphad-phase-diagram` drew the Al-Zr diagram from two open databases (COST507, shipped with pycalphad, and the cleaned MatCalc file) in about 80 s each, and `mat-calphad-property-diagram` drew phase fractions for Al-0.2Zr in 22 s. Both are binary only, with no Scheil mode and no way to exclude a phase. The MatCalc file has a duplicate fcc phase (`FCCAL`), so the phase-fraction plot shows the matrix switching phase at 415 K, which is an artefact.
 - **The cluster expansion chain runs end to end.** Following `ml-cluster-expansion`: its sampler enumerated 400 ordered fcc Al-Zr structures of up to 16 atoms; I kept the 101 with at most 37.5 at.% Zr and added L1₂, D0₂₂ and D0₂₃ by hand; its MACE tool relaxed all 104 at fixed cell (an hour on the shared CPU); its trainer fitted 21 cluster interactions with a cross-validation error of 10 meV/atom.
-- **What that expansion can and cannot tell us.** On the fixed cubic lattice, L1₂ is the ground state at Al₃Zr, with D0₂₃ 25 and D0₂₂ 104 meV/atom above it: the coherent constraint is what favours L1₂ in the matrix. But the dilute end is poorly described. For the most dilute training structure (one Zr in 16 sites) the energy to dissolve a Zr atom from L1₂ is 0.46 eV in the fixed-cell data and 0.41 eV in the fitted expansion, against 0.56 eV from the relaxed 108-atom cell of section 3. The expansion also misses D0₂₃ by 30 meV/atom. A solvus from it would be about ten times too high at 700 K. The skill's instruction to fix the cell suits ionic conductors, its home ground, better than a metal with a 12% atomic-size mismatch.
+- **What that expansion can and cannot tell us.** On the fixed cubic lattice, L1₂ is the ground state at Al₃Zr, with D0₂₃ 25 and D0₂₂ 104 meV/atom above it. That is in line with the usual explanation that coherency with the matrix favours L1₂, but a calculation this constrained does not establish it. But the dilute end is poorly described. For the most dilute training structure (one Zr in 16 sites) the energy to dissolve a Zr atom from L1₂ is 0.46 eV in the fixed-cell data and 0.41 eV in the fitted expansion, against 0.56 eV from the relaxed 108-atom cell of section 3. The expansion also misses D0₂₃ by 30 meV/atom. A solvus from it would be about ten times too high at 700 K. The skill's instruction to fix the cell suits ionic conductors, its home ground, better than a metal with a 12% atomic-size mismatch.
 - **The Monte Carlo step did not give a phase boundary.** `mat-grand-canonical-mc` on 216 sites, 3 temperatures and 41 chemical potentials took 35 minutes on the shared CPU. Over the chemical-potential window I chose, the composition stayed between 18 and 24 at.% Zr at every temperature, so the sweep never left the ordered phase. I did not have time to widen it.
 - **Its elasticity skill agrees with atomate2 once the strains match.** With the same potential, `mat-elasticity` gives C₁₁ = 169 and C₁₂ = 75 GPa for L1₂ Al₃Zr, against atomate2's 168 and 74. With its default shear strains of 3% and 6% it gives C₄₄ = 87 GPa; with 0.5% and 1% it gives 73, which matches atomate2 (73) and DFT (72.5). Use small strains for metals.
 - **Without a Materials Project key** the database, hull and phase-diagram skills (`mat-db-mp`, `mat-phase-diagram`, the query step of `mat-stability`) do not run.
@@ -330,7 +332,7 @@ These cost time in this session:
 
 ## What Edison's literature reviews add
 
-Five Edison Scientific tasks ran in this session: four literature reviews alongside the calculations, and a referee-style review of the first draft of this note. The answers, their references and the summary tables are in [`edison-trajectories/issue-307-atomistic-tools/`](../edison-trajectories/issue-307-atomistic-tools/). The points below are Edison's, with its citations in those files. I checked its sources only where this note says so.
+Six Edison Scientific tasks ran in this session: four literature reviews alongside the calculations, a referee-style review of the first draft of this note, and a second review of the revision. The answers, their references and the summary tables are in [`edison-trajectories/issue-307-atomistic-tools/`](../edison-trajectories/issue-307-atomistic-tools/). The points below are Edison's, with its citations in those files. I checked its sources only where this note says so.
 
 **The review of the first draft** ([review](../edison-trajectories/issue-307-atomistic-tools/review_of_results.md), [its numerical audit](../edison-trajectories/issue-307-atomistic-tools/artifacts/review_of_results__numerical-audit-json.md)) reproduced the tables from the result files and then found four things wrong with what I had built on them. I confirmed each in the source papers and changed the note:
 
@@ -339,7 +341,11 @@ Five Edison Scientific tasks ran in this session: four literature reviews alongs
 - **Clouet 2002.** I had said its 50-fold solubility underestimate was "DFT without phonons". It included a Debye-model estimate of the vibrations.
 - **Missing references.** Calorimetry for Al₃Zr and for the L1₂ to D0₂₃ transformation, and measured elastic constants for D0₂₃, exist and are now in the tables.
 
-It also pressed on points I have added to the limits: errors in the elemental entropies are as large as the formation entropy's apparent agreement, the dilute cell is not converged, and coherency and kinetics are out of scope. Its verdict on the first draft was that it should not be used to allocate effort without major revision. This version is that revision; it has not been reviewed again.
+It also pressed on points I have added to the limits: errors in the elemental entropies are as large as the formation entropy's apparent agreement, the dilute cell is not converged, and coherency and kinetics are out of scope. Its verdict on the first draft was that it should not be used to allocate effort without major revision.
+
+**The second review, of the revision** ([review](../edison-trajectories/issue-307-atomistic-tools/review_of_revision.md), [point-by-point report](../edison-trajectories/issue-307-atomistic-tools/artifacts/review_of_revision__second-referee-report-md.md)) called it "substantially better" and said it would now support "a small, staged validation programme", not a broad campaign of calculations. Against the result files it confirmed the nine-potential table, both solvus scenarios, the second potential's elastic instabilities and the partitioning energies. It listed seven statements that were still overstated, which I have corrected: the two solvus scenarios are not error bounds, a difference between two functionals is not an error bar, one Al₃Sc elastic reference was incomplete, and several rounded factors were too generous. At its request the note now also states the reference structures, the dissolution reaction and the zero-point convention, and the recommendation says when the DFT work would change a decision.
+
+What it still asks for, and this note does not provide: a complete audit trail (the reviewer saw summary files, not every script and raw output), a converged DFT-level validation of the free-energy differences that matter, and a comparison with a small set of measurements. The current text has not been reviewed a third time.
 
 **First-principles data into CALPHAD** ([answer](../edison-trajectories/issue-307-atomistic-tools/dft_mlip_to_calphad.md), [priority table](../edison-trajectories/issue-307-atomistic-tools/artifacts/dft_mlip_to_calphad__prioritized-atomistic-calculation-portfolio.md)):
 
@@ -366,11 +372,13 @@ The pickled PaperQA document stores of the four tasks (50 to 145 MB each) are no
 
 1. **Ask Thermo-Calc what TCAl10 contains for the four gaps found here.** How far it puts L1₂ Al₃Zr above D0₂₃, and whether it has assessed Al-Mn-Zr, Al-Cr-Zr and Cr-Zr descriptions. This costs an e-mail to a partner, and it decides whether steps 3 and 4 are needed at all. The open database has none of the three and an L1₂ gap a third of the measured one.
 2. **Now, at no cost.** Keep the scripts here as the starting point. Add `MP_API_KEY` (free) to the repo secrets so the Materials Project tools work. Use the cleaned MatCalc database with pycalphad for first-pass screening, knowing it extrapolates every Zr-containing ternary.
-3. **First DFT target: the Al₃Zr polymorphs, energies and phonons.** L1₂, D0₂₂ and D0₂₃ with one consistent setup reproduce the 23 meV/atom gap; these are 4- to 8-atom cells. The phonons of L1₂ and D0₂₃ then settle whether the gap changes with temperature, which decides between a factor of 1.4 and a factor of 3 in the metastable solvus. Phonons are the expensive part: supercells of a hundred atoms or more. A potential fine-tuned on those DFT results is the route to the same answer for Sc, Ti or Hf on the Zr site. VASP is the usual choice and needs a licence; atomate2 also drives the open codes ABINIT and CP2K.
-4. **Second target: end-member energies for the missing ternaries.** Substitution energies of Mn and Cr in Al₃Zr and of Zr in Al₆Mn, Al₁₂Mn and Al₄₅Cr₇ are what a CALPHAD model of Al-Mn-Zr and Al-Cr-Zr needs for its sublattices. The potential calculation in section 3 is the template; these are 100-atom cells, hours each in DFT. They constrain end-members, not ternary interactions or the liquid.
-5. **Do not report a potential's result without a check.** MACE-MPA-0 matched the assessed solvus within a factor of four; MatterSim-5M, run identically, made hcp Zr unstable and missed by 0.3 eV and up to 5 k_B. Validate against DFT or a measurement for each new phase, run at least two potentials, and treat agreement with the training functional as the easy part. ORB-v3 came closest on the Al₃Zr gap and SevenNet-MF-ompa second; neither got the full benchmark here, and both deserve it.
+3. **First DFT target: the Al₃Zr polymorphs, energies and phonons.** L1₂, D0₂₂ and D0₂₃ with one consistent setup reproduce the 23 meV/atom gap; these are 4- to 8-atom cells. The phonons of L1₂ and D0₂₃ then settle whether the gap changes with temperature, which decides between a factor of 1.4 and a factor of 3 in the metastable solvus. Phonons are the expensive part: supercells of a hundred atoms or more. Other elements on the Zr site (Sc, Ti, Hf) would each need their own DFT data; a potential fine-tuned on Al₃Zr alone does not cover them. VASP is the usual choice and needs a licence; atomate2 also drives the open codes ABINIT and CP2K.
+4. **Second target: end-member energies for the missing ternaries.** Substitution energies of Mn and Cr in Al₃Zr and of Zr in Al₆Mn, Al₁₂Mn and Al₄₅Cr₇ are what a CALPHAD model of Al-Mn-Zr and Al-Cr-Zr needs for its sublattices. The potential calculation in section 3 is the template; these are 100-atom cells, so much larger DFT calculations than step 3's energies. They constrain end-members, not ternary interactions or the liquid.
+5. **Do not report a potential's result without a check.** MACE-MPA-0 came within a factor of 1.6 to 4.4 of the assessed solvus; MatterSim-5M, run identically, made hcp Zr unstable and differed by 0.3 eV and up to 5 k_B. Validate against DFT or a measurement for each new phase, run at least two potentials, and treat agreement with the training functional as the easy part. ORB-v3 came closest on the Al₃Zr gap and SevenNet-MF-ompa second; neither got the full benchmark here, and both deserve it.
 6. **Leave to Thermo-Calc and to experiment** what equilibrium atomistics does not reach: liquids, Scheil solidification, and above all the kinetics that govern laser powder bed fusion (solute trapping, precipitation kinetics, diffusion, interface energies). A solvus alone does not say how much Zr stays in solution after the melt pool freezes.
 7. **Agents:** load AtomisticSkills into Claude Code sessions for its procedures, and treat atomate2 as what executes. Skip MatClaw for now. Ask the FORUM-AI group about DataBridge access.
+
+**Whether steps 3 and 4 are worth doing depends on what the lab will model.** Take an alloy with 0.18 at.% Zr in solution (the 0.6 wt.% of section 5) at 700 K. The driving force for L1₂ precipitation, kT ln(x/x_solvus) per Zr atom, is about 0.23 eV with the open database's L1₂, 0.17 eV with the 23 meV/atom gap, and 0.21 eV with the potential's phonons added. L1₂ precipitates in all three, so equilibrium screening is unaffected. A nucleation barrier scales as the inverse square of the driving force, so a precipitation-kinetics model (TC-PRISMA, kawin) would change substantially. If the lab plans such models for Al-Zr, the DFT phonons are worth their cost; if screening stays at equilibrium phase fractions, they are not. Either way, one measured ageing response (hardness or resistivity against time at two temperatures, for one Al-Zr alloy) would test the choice better than further calculation.
 
 What that needs from the lab:
 
@@ -378,8 +386,8 @@ What that needs from the lab:
 |---|---|
 | A question to Thermo-Calc about TCAl10's coverage | Step 1 |
 | `MP_API_KEY` as a repo secret, passed in `claude.yml` | Materials Project tools in AtomisticSkills, `mp-mcp`, atomate2 examples |
-| A DFT code on a cluster (a VASP licence with pseudopotentials, or ABINIT or CP2K), with jobflow-remote and a MongoDB | Steps 3 and 4 |
-| A GPU runner or workstation | Melting points, liquids, large cells, fine-tuning a potential |
+| A DFT code on a cluster (a VASP licence with pseudopotentials, or ABINIT or CP2K). jobflow-remote with a MongoDB is one way to run atomate2 there | Steps 3 and 4 |
+| A GPU runner or workstation (a convenience, not a requirement) | Melting points, liquids, large cells, fine-tuning a potential |
 | `HF_TOKEN` with access to `facebook/UMA` | Testing the UMA and eSEN potentials, which are gated and which I could not run |
 | A DataBridge key | Testing DataBridge |
 
@@ -388,7 +396,7 @@ What that needs from the lab:
 - **No DFT was run.** Every DFT number is from Materials Project or from the literature.
 - **Nothing here is validated against a measurement made for the purpose.** Agreement is with an open assessed database, with the potentials' training data, or with literature values. The assessed values are from MatCalc's open database, not TCAl.
 - **The finite-temperature results I rely on are from one potential** (MACE-MPA-0), harmonic or quasi-harmonic. Its phonon difference between L1₂ and D0₂₃ disagrees with published DFT. The second potential run the same way (MatterSim-5M) is not a usable cross-check, for the reasons in section 2.
-- **Left out of every free energy:** anharmonicity beyond the quasi-harmonic volume dependence, electronic excitations, magnetism, non-ideal mixing in the matrix, disorder in the precipitate, and the coherency strain and interface energy of real nanometre precipitates. The first two grow toward melting; magnetism could change conclusions about Mn and Cr.
+- **Left out of every free energy computed here with a potential:** anharmonicity beyond the quasi-harmonic volume dependence, electronic excitations, magnetism, non-ideal mixing in the matrix, disorder in the precipitate, and the coherency strain and interface energy of real nanometre precipitates. (The assessed CALPHAD functions do carry solution interactions and magnetic terms.) The first two grow toward melting; magnetism could change conclusions about Mn and Cr.
 - **The dilute limit is converged for the energies only.** A 256-atom cell changes the Zr and Sc impurity enthalpies by 2 meV or less; the vibrational part was computed in the 108-atom cell alone.
 - **Convergence was checked only where it failed visibly** (the phonon supercell size). Strain amplitudes, displacement size and relaxation tolerances are atomate2's defaults.
 - **This is equilibrium thermodynamics.** It says nothing about solute trapping, precipitation kinetics or anything else rate-controlled in laser powder bed fusion.

@@ -162,6 +162,12 @@ def main():
                     if r["mp_id"] in stable_model - stable_pbe
                 ),
             },
+            # the same compounds the r2SCAN-against-PBE comparison uses, so the two are comparable
+            "matched_r2scan_subset": {
+                "vs_pbe": stats(compounds, "ef_model", "ef_pbe", lambda r: r["ef_r2scan"] is not None),
+                "vs_r2scan": stats(compounds, "ef_model", "ef_r2scan"),
+                "vs_pbe_with_Mn_or_Cr": stats(compounds, "ef_model", "ef_pbe", lambda r: r["ef_r2scan"] is not None and r["has_mn_cr"]),
+            },
             "mean_abs_volume_change_pct": round(float(np.mean([abs(r["volume_change_pct"]) for r in records])), 2),
             "mean_volume_change_pct": round(float(np.mean([r["volume_change_pct"] for r in records])), 2),
         }
