@@ -1,0 +1,56 @@
+{
+ "ecut_eV": 500.0,
+ "kpt_density": 6.0,
+ "phases": {
+  "Al3Zr_L12": {
+   "points": [
+    {
+     "scale": 0.99,
+     "volume_A3_per_atom": 16.498777501532892,
+     "energy_per_atom_eV": -5.102910095088639
+    },
+    {
+     "scale": 1.0,
+     "volume_A3_per_atom": 17.003807590786856,
+     "energy_per_atom_eV": -5.113975745548841
+    },
+    {
+     "scale": 1.01,
+     "volume_A3_per_atom": 17.519039964595287,
+     "energy_per_atom_eV": -5.114520103308014
+    }
+   ],
+   "energy_at_mp_geometry_eV": -5.113975745548841,
+   "energy_at_fitted_minimum_eV": -5.115618111911434,
+   "fitted_volume_A3_per_atom": 17.28726818837701,
+   "mp_volume_A3_per_atom": 17.003807590786856,
+   "lowering_meV_per_atom": 1.64
+  },
+  "Al3Zr_D023": {
+   "points": [
+    {
+     "scale": 0.99,
+     "volume_A3_per_atom": 16.691996279050848,
+     "energy_per_atom_eV": -5.129976956738721
+    },
+    {
+     "scale": 1.0,
+     "volume_A3_per_atom": 17.202940824478688,
+     "energy_per_atom_eV": -5.140765433054765
+    },
+    {
+     "scale": 1.01,
+     "volume_A3_per_atom": 17.72420713440121,
+     "energy_per_atom_eV": -5.140988185590877
+    }
+   ],
+   "energy_at_mp_geometry_eV": -5.140765433054765,
+   "energy_at_fitted_minimum_eV": -5.142240524501067,
+   "fitted_volume_A3_per_atom": 17.474234899269295,
+   "mp_volume_A3_per_atom": 17.202940824478688,
+   "lowering_meV_per_atom": 1.48
+  }
+ },
+ "gap_at_mp_geometries_meV_per_atom": 26.79,
+ "gap_at_fitted_volumes_meV_per_atom": 26.62
+}

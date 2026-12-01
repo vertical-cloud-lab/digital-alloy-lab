@@ -1,6 +1,6 @@
 # atomate2, DataBridge, MatClaw and AtomisticSkills for the alloy workflows
 
-This note answers [issue 307](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/307): what these four tools are, which of them run today, and whether they help with the thermodynamics and phase stability of the proposal's alloy families (Al-Zr and Al-Mn-Cr-Zr, with Al-Sc as the reference). Everything was installed and run in one six-hour GitHub Actions session on 1 December 2026, with four Edison Scientific literature reviews alongside and two Edison reviews of this note.
+This note answers [issue 307](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/307): what these four tools are, which of them run today, and whether they help with the thermodynamics and phase stability of the proposal's alloy families (Al-Zr and Al-Mn-Cr-Zr, with Al-Sc as the reference). Everything was installed and run in one six-hour GitHub Actions session on 1 December 2026, with four Edison Scientific literature reviews alongside and three Edison reviews of this note.
 
 Three terms used throughout:
 
@@ -10,20 +10,20 @@ Three terms used throughout:
 
 ## Summary
 
-1. **atomate2 is the one to adopt.** It ran every calculation here from one Python API with no database server: relaxations, elastic constants, phonons and quasi-harmonic free energies. The same workflows drive VASP on a cluster, which is the part the lab cannot do yet.
+1. **atomate2 is the one to adopt.** It ran every potential-based calculation here from one Python API with no database server: relaxations, elastic constants, phonons and quasi-harmonic free energies. The same workflows drive VASP on a cluster, which is the part the lab cannot do yet.
 2. **Potentials run through atomate2 give useful first answers, on a free CI runner.** With MACE-MPA-0:
    - formation energies are within 9 meV/atom, on average, of the DFT data the potential was trained to reproduce, over 120 compounds;
    - the entropy of formation of Al₃Zr comes out at −9.3 J/mol/K, against −8.8 in the assessed CALPHAD database;
    - the solvus of Zr and Sc in aluminium, from energies and phonons, lands within a factor of 1.6 to 4.4 of the assessed one between 700 and 900 K.
 
    None of these is validated against experiment here. A second potential run the same way fails badly (section 2).
-3. **They get the central Al-Zr question wrong.** DFT and a calorimetric measurement both put the metastable L1₂ form of Al₃Zr 23 meV/atom above the stable D0₂₃ form. Nine potentials give values from −43 to +14 meV/atom. Six of them predict the wrong equilibrium phase, and the best recovers 60% of the gap. That difference needs DFT, and DFT is within reach: an open-source code gave 27 meV/atom on this runner in 13 minutes (section 9).
+3. **They get the central Al-Zr question wrong.** DFT and a calorimetric measurement both put the metastable L1₂ form of Al₃Zr 23 meV/atom above the stable D0₂₃ form. Nine potentials give values from −43 to +14 meV/atom. Six of them predict the wrong equilibrium phase, and the best recovers 60% of the gap. That difference needs DFT, and DFT is within reach: a first check with an open-source code gave the right ordering and 27 meV/atom on this runner in 13 minutes (section 9).
 4. **Where the open CALPHAD database looks wrong.** It puts L1₂ only 8 meV/atom above D0₂₃. With 23 instead, the metastable Zr solubility at 700 K is three times higher (0.012 against 0.004 at.%), if the gap does not change with temperature. Published DFT phonons say it barely does; MACE-MPA-0's phonons say it shrinks, which would cut the factor to 1.4. These are two scenarios, not error bounds. The disagreement is unresolved, and a DFT phonon calculation would settle it.
-5. **Computed data refines an assessed database; it does not replace one.** Swapping 0 K compound energies into the open database lowers the predicted Zr solubility by a factor of 200 or more. Adding the phonon entropy brings the stable solvus back within a factor of 2.2 to 3.2.
+5. **Computed data refines an assessed database; it does not replace one.** Swapping 0 K compound energies into the open database lowers the predicted Zr solubility at 900 K by a factor of 200 or more, for the stable and the metastable solvus alike. Adding the phonon entropy brings the stable solvus back within a factor of 2.2 to 3.2.
 6. **For Mn and Cr compounds, two DFT functionals disagree far more than the best potential differs from the one it was trained on.** PBE and r2SCAN differ by 64 meV/atom on the 20 such compounds that have both; MACE-MPA-0 is within 8 of PBE on the same 20. That is a disagreement between methods, not an error bar against experiment. For Cr₂Zr, PBE (−32 meV/atom) agrees with 2024 calorimetry (−34 ± 39) and the published r2SCAN value (+169) does not.
 7. **The agent tools are a mixed bag for us.** AtomisticSkills is usable now, as a library of procedures for an agent like this one. MatClaw needs an API key and a cluster and contains nothing about alloys. DataBridge and forumai-sim are not public.
 
-An independent Edison review of the first draft changed items 3, 4 and 6, and a second review of the revision tightened the wording; see [What Edison's literature reviews add](#what-edisons-literature-reviews-add).
+An independent Edison review of the first draft changed items 3, 4 and 6, and two further reviews tightened the wording; see [What Edison's literature reviews add](#what-edisons-literature-reviews-add).
 
 What I recommend, and what it needs from the lab, is under [Recommendation](#recommendation).
 
@@ -324,7 +324,7 @@ For this lab DataBridge is the more interesting of the two, if it covers alloy d
 
 ### 9. A DFT check on the runner
 
-Both Edison reviews asked for DFT on the Al₃Zr gap. Those cells are small enough to run here. GPAW is an open-source plane-wave DFT code that installs from conda-forge in about a minute. [`dft_al3zr_gap.py`](scripts/dft_al3zr_gap.py) runs static PBE calculations (500 eV cutoff, 0.1 eV cold smearing, no relaxation) on the Materials Project geometries of the three Al₃Zr structures, fcc Al and hcp Zr. Each calculation is a jobflow job that launches GPAW under MPI, the way a workflow engine calls any DFT code. atomate2 itself has no GPAW workflow; jobflow is the engine underneath it.
+The first two Edison reviews asked for DFT on the Al₃Zr gap. Those cells are small enough to run here. GPAW is an open-source plane-wave DFT code that installs from conda-forge in about a minute. [`dft_al3zr_gap.py`](scripts/dft_al3zr_gap.py) runs static PBE calculations (500 eV cutoff, 0.1 eV cold smearing, no relaxation) on the Materials Project geometries of the three Al₃Zr structures, fcc Al and hcp Zr. The PAW datasets are GPAW's defaults (`gpaw-data` 1.0.1): 3 valence electrons for Al and 12 for Zr, which includes the 4s and 4p semicore states. Each calculation is a jobflow job that launches GPAW under MPI, the way a workflow engine calls any DFT code. atomate2 itself has no GPAW workflow; jobflow is the engine underneath it.
 
 | k-point density, per Å⁻¹ | L1₂ above D0₂₃, meV/atom | D0₂₂ above D0₂₃, meV/atom | Formation energy of D0₂₃, meV/atom | Run time for all five structures |
 |---:|---:|---:|---:|---:|
@@ -332,11 +332,11 @@ Both Edison reviews asked for DFT on the Al₃Zr gap. Those cells are small enou
 | 8 | +27.2 | +25.8 | −487 | 27 minutes |
 
 
-- **It reproduces the published gap.** L1₂ comes out 27 meV/atom above D0₂₃ on both grids, against 23 from Materials Project, Clouet et al. and calorimetry, and 41 in one other DFT study. The 4 meV/atom difference from Materials Project is plausibly the unrelaxed geometry, which I did not test. No potential got above 14.
-- **It reproduces Materials Project's formation energy** of D0₂₃ Al₃Zr (−487 meV/atom from VASP) to within 1 meV/atom, with a different code and different pseudopotential-type data.
+- **It recovers the ordering, with a gap on the published scale.** L1₂ comes out 27 meV/atom above D0₂₃ on both grids (the two differ by 0.4), against 23 from Materials Project, Clouet et al. and calorimetry, and 41 in one other DFT study. No potential got above 14. The 4 meV/atom difference from Materials Project is not a volume effect: scanning three volumes per structure in GPAW ([`dft_volume_check.py`](scripts/dft_volume_check.py)) lowers both by about 1.5 meV/atom and moves the gap by 0.2.
+- **It agrees with Materials Project's formation energy** of D0₂₃ Al₃Zr (−487 meV/atom from VASP) to within 1 meV/atom, with a different code and different PAW datasets. Agreement that close in a formation energy can owe something to cancelling errors in the elemental references; it does not by itself certify the polymorph gap.
 - **A control on Al₃Sc agrees too.** The same setup gives L1₂ Al₃Sc a formation energy of −456 meV/atom (Materials Project −455, experiment −451) and puts its D0₂₂ form 89 meV/atom above L1₂ (Materials Project 93; MACE-MPA-0 78) ([`dft_gpaw_al3sc.json`](results/dft_gpaw_al3sc.json)).
-- **So the 0 K energies need neither a licence nor a cluster.** The five calculations took 13 minutes on this runner's two cores with the coarser grid and 27 with the denser one. Almost all of it was the 8-atom D0₂₃ cell, which needs the most k-points.
-- **What this does not do.** The structures were not relaxed in GPAW, the k-point convergence rests on two grids, and the phonons, which are the unresolved part, were not attempted: they need supercells of a hundred atoms or more, and that is where a cluster comes in.
+- **So static DFT on these cells needs neither a licence nor a cluster.** The five calculations took 13 minutes on this runner's two cores with the coarser grid and 27 with the denser one. The 8-atom D0₂₃ cell took four-fifths of that.
+- **What this does not do.** It is a cross-check, not a precision benchmark. The plane-wave cutoff and the smearing width were not varied, the k-point convergence rests on two grids, only the volume was relaxed in GPAW (not the cell shape or the internal coordinates of D0₂₃), and the datasets were not compared with the ones Materials Project used. Any of these could move the gap by a few meV/atom. The phonons, which are the unresolved part, were not attempted. The usual finite-displacement route needs supercells of about a hundred atoms, which is impractical on two cores and routine on a cluster.
 
 ### Notes for anyone running atomate2 with potentials
 
@@ -351,7 +351,7 @@ These cost time in this session:
 
 ## What Edison's literature reviews add
 
-Six Edison Scientific tasks ran in this session: four literature reviews alongside the calculations, a referee-style review of the first draft of this note, and a second review of the revision. The answers, their references and the summary tables are in [`edison-trajectories/issue-307-atomistic-tools/`](../edison-trajectories/issue-307-atomistic-tools/). The points below are Edison's, with its citations in those files. I checked its sources only where this note says so.
+Seven Edison Scientific tasks ran in this session: four literature reviews alongside the calculations, a referee-style review of the first draft of this note, a second review of the revision, and a third, narrow one of the DFT section. The answers, their references and the summary tables are in [`edison-trajectories/issue-307-atomistic-tools/`](../edison-trajectories/issue-307-atomistic-tools/). The points below are Edison's, with its citations in those files. I checked its sources only where this note says so.
 
 **The review of the first draft** ([review](../edison-trajectories/issue-307-atomistic-tools/review_of_results.md), [its numerical audit](../edison-trajectories/issue-307-atomistic-tools/artifacts/review_of_results__numerical-audit-json.md)) reproduced the tables from the result files and then found four things wrong with what I had built on them. I confirmed each in the source papers and changed the note:
 
@@ -364,7 +364,9 @@ It also pressed on points I have added to the limits: errors in the elemental en
 
 **The second review, of the revision** ([review](../edison-trajectories/issue-307-atomistic-tools/review_of_revision.md), [point-by-point report](../edison-trajectories/issue-307-atomistic-tools/artifacts/review_of_revision__second-referee-report-md.md)) called it "substantially better" and said it would now support "a small, staged validation programme", not a broad campaign of calculations. Against the result files it confirmed the nine-potential table, both solvus scenarios, the second potential's elastic instabilities and the partitioning energies. It listed seven statements that were still overstated, which I have corrected: the two solvus scenarios are not error bounds, a difference between two functionals is not an error bar, one Al₃Sc elastic reference was incomplete, and several rounded factors were too generous. At its request the note now also states the reference structures, the dissolution reaction and the zero-point convention, and the recommendation says when the DFT work would change a decision.
 
-What it still asks for, and this note does not provide: a complete audit trail (the reviewer saw summary files, not every script and raw output), a converged DFT-level validation of the free-energy differences that matter, and a comparison with a small set of measurements. Section 9, added after both reviews, supplies the DFT energy difference at 0 K; the phonons remain open. The current text, including section 9, has not been reviewed a third time.
+What it still asks for, and this note does not provide: a complete audit trail (the reviewer saw summary files, not every script and raw output), a converged DFT-level validation of the free-energy differences that matter, and a comparison with a small set of measurements. Section 9, added after both reviews, supplies a first DFT check of the energy difference at 0 K; the phonons remain open.
+
+**The third review, of section 9 only** ([review](../edison-trajectories/issue-307-atomistic-tools/review_of_dft_addition.md)) confirmed its numbers against the result files and accepted that static DFT on these cells needs no licence or cluster. It would not accept that the 0 K energies were "done", as I had written: the cutoff, the smearing and the PAW datasets were untested or undocumented, and the calculation shows the right ordering and scale, not a converged value. It also found a sentence that misattributed the run time, a path bug in the new driver, and four statements elsewhere that section 9 had made stale. All are corrected, and the datasets are now named. It withdrew its earlier objection to the Al₃Sc elastic references and confirmed the matched-subset statistics. The text as it stands now has not been reviewed again.
 
 **First-principles data into CALPHAD** ([answer](../edison-trajectories/issue-307-atomistic-tools/dft_mlip_to_calphad.md), [priority table](../edison-trajectories/issue-307-atomistic-tools/artifacts/dft_mlip_to_calphad__prioritized-atomistic-calculation-portfolio.md)):
 
@@ -391,8 +393,8 @@ The pickled PaperQA document stores of the four tasks (50 to 145 MB each) are no
 
 1. **Ask Thermo-Calc what TCAl10 contains for the four gaps found here.** How far it puts L1₂ Al₃Zr above D0₂₃, and whether it has assessed Al-Mn-Zr, Al-Cr-Zr and Cr-Zr descriptions. This costs an e-mail to a partner, and it decides whether steps 3 and 4 are needed at all. The open database has none of the three and an L1₂ gap a third of the measured one.
 2. **Now, at no cost.** Keep the scripts here as the starting point. Add `MP_API_KEY` (free) to the repo secrets so the Materials Project tools work. Use the cleaned MatCalc database with pycalphad for first-pass screening, knowing it extrapolates every Zr-containing ternary.
-3. **First DFT target: the phonons of L1₂ and D0₂₃ Al₃Zr.** The 0 K energies are done: section 9 reproduces the gap with an open-source code on this runner. The phonons settle whether the gap changes with temperature, which decides between the two solvus scenarios (1.4 and 3 times the database's metastable solubility). They need supercells of a hundred atoms or more, which is a cluster job. The code can be open (GPAW ran here; atomate2 drives ABINIT and CP2K) or VASP with a licence. Other elements on the Zr site (Sc, Ti, Hf) would each need their own DFT data; a potential fine-tuned on Al₃Zr alone does not cover them.
-4. **Second target: end-member energies for the missing ternaries.** Substitution energies of Mn and Cr in Al₃Zr and of Zr in Al₆Mn, Al₁₂Mn and Al₄₅Cr₇ are what a CALPHAD model of Al-Mn-Zr and Al-Cr-Zr needs for its sublattices. The potential calculation in section 3 is the template; these are 100-atom cells, so much larger DFT calculations than step 3's energies. They constrain end-members, not ternary interactions or the liquid.
+3. **First DFT target: finish the 0 K check, then the phonons of L1₂ and D0₂₃ Al₃Zr.** Section 9 gives a first DFT cross-check of the gap with an open-source code on this runner. Completing it (cutoff and smearing tests, relaxing the cell shape and internal coordinates in the same code) is more of the same and needs no cluster. The phonons then test whether the gap changes with temperature, which separates the two solvus scenarios (1.4 and 3 times the database's metastable solubility). The usual route needs supercells of about a hundred atoms, so a cluster is the practical way to do it. The code can be open (GPAW ran here; atomate2 drives ABINIT and CP2K) or VASP with a licence. Other elements on the Zr site (Sc, Ti, Hf) would each need their own DFT data; a potential fine-tuned on Al₃Zr alone does not cover them.
+4. **Second target: end-member energies for the missing ternaries.** Substitution energies of Mn and Cr in Al₃Zr and of Zr in Al₆Mn, Al₁₂Mn and Al₄₅Cr₇ are what a CALPHAD model of Al-Mn-Zr and Al-Cr-Zr needs for its sublattices. The potential calculation in section 3 is the template; these are 100-atom cells, so much larger DFT calculations than the cells of section 9. They constrain end-members, not ternary interactions or the liquid.
 5. **Do not report a potential's result without a check.** MACE-MPA-0 came within a factor of 1.6 to 4.4 of the assessed solvus; MatterSim-5M, run identically, made hcp Zr unstable and differed by 0.3 eV and up to 5 k_B. Validate against DFT or a measurement for each new phase, run at least two potentials, and treat agreement with the training functional as the easy part. ORB-v3 came closest on the Al₃Zr gap and SevenNet-MF-ompa second; neither got the full benchmark here, and both deserve it.
 6. **Leave to Thermo-Calc and to experiment** what equilibrium atomistics does not reach: liquids, Scheil solidification, and above all the kinetics that govern laser powder bed fusion (solute trapping, precipitation kinetics, diffusion, interface energies). A solvus alone does not say how much Zr stays in solution after the melt pool freezes.
 7. **Agents:** load AtomisticSkills into Claude Code sessions for its procedures, and treat atomate2 as what executes. Skip MatClaw for now. Ask the FORUM-AI group about DataBridge access.
@@ -405,7 +407,7 @@ What that needs from the lab:
 |---|---|
 | A question to Thermo-Calc about TCAl10's coverage | Step 1 |
 | `MP_API_KEY` as a repo secret, passed in `claude.yml` | Materials Project tools in AtomisticSkills, `mp-mcp`, atomate2 examples |
-| A cluster allocation for DFT phonons and 100-atom cells. The code can be open-source (GPAW, ABINIT, CP2K) or VASP with a licence; jobflow-remote with a MongoDB is one way to run atomate2 there | Steps 3 and 4 |
+| Cluster time for DFT phonons and 100-atom cells: a practical need, not a scientific one. The code can be open-source (GPAW, ABINIT, CP2K) or VASP with a licence; jobflow-remote with a MongoDB is one way to run atomate2 there | Steps 3 and 4 |
 | A GPU runner or workstation (a convenience, not a requirement) | Melting points, liquids, large cells, fine-tuning a potential |
 | `HF_TOKEN` with access to `facebook/UMA` | Testing the UMA and eSEN potentials, which are gated and which I could not run |
 | A DataBridge key | Testing DataBridge |
@@ -417,7 +419,7 @@ What that needs from the lab:
 - **The finite-temperature results I rely on are from one potential** (MACE-MPA-0), harmonic or quasi-harmonic. Its phonon difference between L1₂ and D0₂₃ disagrees with published DFT. The second potential run the same way (MatterSim-5M) is not a usable cross-check, for the reasons in section 2.
 - **Left out of every free energy computed here with a potential:** anharmonicity beyond the quasi-harmonic volume dependence, electronic excitations, magnetism, non-ideal mixing in the matrix, disorder in the precipitate, and the coherency strain and interface energy of real nanometre precipitates. (The assessed CALPHAD functions do carry solution interactions and magnetic terms.) The first two grow toward melting; magnetism could change conclusions about Mn and Cr.
 - **The dilute limit is converged for the energies only.** A 256-atom cell changes the Zr and Sc impurity enthalpies by 2 meV or less; the vibrational part was computed in the 108-atom cell alone.
-- **Convergence was checked only where it failed visibly** (the phonon supercell size). Strain amplitudes, displacement size and relaxation tolerances are atomate2's defaults.
+- **Convergence tests are few.** Done: the phonon supercell size (108 against 256 atoms, after it failed visibly), the solute cell size for energies (108 against 256 atoms), and, for the DFT check, the k-point grid (two densities) and the volume (three points per structure). Not done: the DFT cutoff and smearing, the phonon supercell beyond 256 to 400 atoms, and strain amplitudes, displacement size and relaxation tolerances, which are atomate2's defaults.
 - **Cu-Cr-Zr got only the formation-energy benchmark**, and Al-Mn-Cr-Zr no finite-temperature work beyond the equilibrium and Scheil check with the open database.
 - **This is equilibrium thermodynamics.** It says nothing about solute trapping, precipitation kinetics or anything else rate-controlled in laser powder bed fusion.
 - **The MatClaw assessment rests on its tests and source**, not on a live run. DataBridge and forumai-sim were not tested at all.
@@ -457,6 +459,8 @@ $A dft_al3zr_gap.py --ref $R/mp_reference.json --gpaw-env /tmp/explore/envs/gpaw
      --ecut 500 500 --kdens 6 8 --workdir dft -o $R/dft_gpaw_al3zr.json
 $A dft_al3zr_gap.py --ref $R/mp_reference.json --gpaw-env /tmp/explore/envs/gpaw --ecut 500 --kdens 8 --workdir dft \
      --extra Al3Sc_L12:mp-2121 Al3Sc_D022:mp-999204 Sc_hcp:mp-67 -o $R/dft_gpaw_al3sc.json
+$A dft_volume_check.py --ref $R/mp_reference.json --gpaw-env /tmp/explore/envs/gpaw --workdir dft --kdens 6 \
+     -o $R/dft_gpaw_volume_check.json
 
 $A analyze_solutes.py --solutes-dir $R/solutes --per-entry $R/formation_energy_per_entry.json \
      --calphad $R/calphad_reference.json --solvus-dir $R/solvus -o $R/solutes_summary.json
@@ -474,6 +478,6 @@ Wrap any potential run in `./capped.sh 6G ...` to put it under a memory cap. The
 | [`results/props/`](results/props/), [`phase_properties.json`](results/phase_properties.json) | Quasi-harmonic and elastic results |
 | [`results/solutes/`](results/solutes/), [`solutes_256_atoms/`](results/solutes_256_atoms/), [`solvus/`](results/solvus/), [`partitioning/`](results/partitioning/), [`solutes_summary.json`](results/solutes_summary.json) | Dilute solutes, the first-principles solvus, partitioning |
 | [`results/calphad_reference.json`](results/calphad_reference.json), [`calphad_al_mn_cr_zr.json`](results/calphad_al_mn_cr_zr.json), [`calphad_with_computed_compounds.json`](results/calphad_with_computed_compounds.json) | CALPHAD values from the MatCalc open database |
-| [`results/dft_gpaw/`](results/dft_gpaw/), [`dft_gpaw_al3zr.json`](results/dft_gpaw_al3zr.json) | The GPAW DFT check of the Al₃Zr polymorphs |
+| [`results/dft_gpaw/`](results/dft_gpaw/), [`dft_gpaw_al3zr.json`](results/dft_gpaw_al3zr.json), [`dft_gpaw_al3sc.json`](results/dft_gpaw_al3sc.json), [`dft_gpaw_volume_check.json`](results/dft_gpaw_volume_check.json) | The GPAW DFT check of the Al₃Zr polymorphs, the Al₃Sc control and the volume scan |
 | [`results/atomisticskills/`](results/atomisticskills/) | Outputs of the AtomisticSkills runs |
 | [`results/speed/`](results/speed/) | Potential timings on the runner |

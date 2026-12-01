@@ -23,7 +23,7 @@ atoms.calc = GPAW(
     convergence={"energy": 1e-6},
     txt=out.replace(".json", ".txt"),
 )
-energy = atoms.get_potential_energy()  # extrapolated to zero smearing
+energy = atoms.get_potential_energy()
 if world.rank == 0:
     # k-point counts are read back from GPAW's own text output
     log = open(out.replace(".json", ".txt")).read()

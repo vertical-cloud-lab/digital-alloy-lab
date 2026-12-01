@@ -1,6 +1,6 @@
 """Submit an ANALYSIS review task with its files attached, and record its ID.
 
-Usage: EDISON_PLATFORM_API_KEY=... python submit_review.py [review_of_results | review_of_revision]
+Usage: EDISON_PLATFORM_API_KEY=... python submit_review.py [review_of_results | review_of_revision | review_of_dft_addition]
 """
 import json
 import os
@@ -9,13 +9,13 @@ import sys
 
 from edison_client import EdisonClient, JobNames, TaskRequest
 
-from queries import QUERIES, REVIEW_FILES, REVISION_FILES
+from queries import DFT_ADDITION_FILES, QUERIES, REVIEW_FILES, REVISION_FILES
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 TASKS = HERE / "edison-tasks.json"
 KEY = sys.argv[1] if len(sys.argv) > 1 else "review_of_results"
-FILES = {"review_of_results": REVIEW_FILES, "review_of_revision": REVISION_FILES}[KEY]
+FILES = {"review_of_results": REVIEW_FILES, "review_of_revision": REVISION_FILES, "review_of_dft_addition": DFT_ADDITION_FILES}[KEY]
 
 
 def main() -> None:

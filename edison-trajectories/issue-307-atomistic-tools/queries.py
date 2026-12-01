@@ -209,3 +209,45 @@ QUERIES["review_of_revision"] = (
     "spends effort, and what, if anything, must still change.\n"
     "Be specific and concise. Do not summarize the note back.",
 )
+
+# A third ANALYSIS task: a narrow check of what was added after the second review.
+# Submitted with `python submit_review.py review_of_dft_addition`.
+DFT_ADDITION_FILES = [
+    "atomistic-workflow-tools/README.md",
+    "edison-trajectories/issue-307-atomistic-tools/review_of_revision.md",
+    "atomistic-workflow-tools/results/dft_gpaw_al3zr.json",
+    "atomistic-workflow-tools/results/dft_gpaw_al3sc.json",
+    "atomistic-workflow-tools/results/al3zr_polymorph_gap.json",
+    "atomistic-workflow-tools/results/formation_energy_summary.json",
+    "atomistic-workflow-tools/scripts/gpaw_static.py",
+    "atomistic-workflow-tools/scripts/dft_al3zr_gap.py",
+]
+
+QUERIES["review_of_dft_addition"] = (
+    "ANALYSIS",
+    "You refereed two earlier versions of the attached technical note (README.md); your "
+    "second report is attached as review_of_revision.md. Since then the note gained a "
+    "section 9, 'A DFT check on the runner': static PBE calculations with the open-source "
+    "code GPAW (plane waves, 500 eV, Marzari-Vanderbilt smearing 0.1 eV, two k-point "
+    "densities, Materials Project geometries, no relaxation) of D0_23, L1_2 and D0_22 "
+    "Al3Zr, fcc Al and hcp Zr, with a control on Al3Sc. The two scripts and the result "
+    "files are attached. Summary item 3, recommendation step 3, the needs table and the "
+    "limits were changed to match, and your second report's wording corrections were "
+    "applied.\n\n"
+    "Please check only what is new or changed, as a sceptical referee:\n"
+    "1. Do the numbers in section 9 match the JSON files (gaps, formation energies, run "
+    "times)?\n"
+    "2. Is the DFT setup adequate for the claim made: a 27 meV/atom L1_2 - D0_23 difference "
+    "stated as consistent with the literature 23 meV/atom, and a formation energy within "
+    "1 meV/atom of Materials Project? Consider the cutoff, smearing, k-point convergence "
+    "between two grids for cells of different shape, the unrelaxed geometries, PAW datasets "
+    "and the Zr semicore states. Say which of these could move the gap by more than a few "
+    "meV/atom and whether the note's caveats cover them.\n"
+    "3. Is the conclusion drawn from it sound: that the 0 K energies need neither a licence "
+    "nor a cluster, and that the first DFT target should therefore be the phonons of L1_2 "
+    "and D0_23?\n"
+    "4. Is any statement in the summary, the recommendation or the limits now inconsistent "
+    "with section 9 or with the rest of the note? Were the seven statements you flagged as "
+    "wrong or overstated in your second report corrected? Quote any that remain.\n"
+    "Be specific and brief.",
+)

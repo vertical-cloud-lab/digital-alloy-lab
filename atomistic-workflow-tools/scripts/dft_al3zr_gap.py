@@ -39,7 +39,7 @@ def gpaw_static(label: str, structure: dict, ecut: float, kdens: float, gpaw_env
     """Run one GPAW static calculation as an external program and return its result."""
     from ase.io import write
 
-    wd = pathlib.Path(workdir)
+    wd = pathlib.Path(workdir).resolve()  # GPAW runs with cwd=wd, so every path must be absolute
     wd.mkdir(parents=True, exist_ok=True)
     tag = f"{label}_ecut{ecut:.0f}_k{kdens:g}"
     atoms = AseAtomsAdaptor.get_atoms(Structure.from_dict(structure))

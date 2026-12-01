@@ -227,5 +227,37 @@
    "stored": true,
    "file": "review_of_revision__numerical-audit-json.md"
   }
+ ],
+ "review_of_dft_addition": [
+  {
+   "name": "88bff186-9de2-4d79-a7ef-5b79cf6d6075.bib",
+   "data_storage_id": "a9137270-6079-4adf-a8c8-8e7c2ef426e2",
+   "description": "",
+   "stored": true,
+   "file": "review_of_dft_addition__88bff186-9de2-4d79-a7ef-5b79cf6d6075.bib"
+  },
+  {
+   "name": "88bff186-9de2-4d79-a7ef-5b79cf6d6075.ipynb",
+   "data_storage_id": "db826b37-8c3e-4be2-a351-0d2e38bed598",
+   "description": "",
+   "stored": true,
+   "file": "review_of_dft_addition__notebook-code-only.ipynb",
+   "note": "cell outputs removed"
+  },
+  {
+   "name": "numerical_audit.json",
+   "data_storage_id": "6659ede5-2258-4d33-9510-5a0d9f08c6ed",
+   "description": "",
+   "stored": true,
+   "file": "review_of_dft_addition__numerical-audit-json.md"
+  },
+  {
+   "name": "88bff186-9de2-4d79-a7ef-5b79cf6d6075_memory_heron_c0_20261201T231916465208.jsonl",
+   "data_storage_id": "353e271d-8e91-47b1-a91e-c73bcbf9b57c",
+   "description": "",
+   "stored": false,
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
+   "bytes": 180425
+  }
  ]
 }
