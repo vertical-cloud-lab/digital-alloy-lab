@@ -31,7 +31,7 @@ TABLE = {
                 "milled-slot liner + electroformed or brazed jacket, separate manifold and fittings",
                 "48 internal coolant channels that narrow through the throat, the inlet manifold and the fuel elbow "
                 "print as one part. With these channels GRCop-42 runs the hot wall at 511 K, IN718 at 770 K (both "
-                "under 1000 K; copper sees ~10x less thermal strain), the lab's AlSi10Mg goes past its ~500 K limit "
+                "under 1000 K; copper sees ~9x less thermal strain), the lab's AlSi10Mg goes past its ~500 K limit "
                 "(analysis/regen.py)"),
     "injector": ("LPBF", "Inconel 718; alt. 316L", 3, 3, 2, 3, 2,
                  "machined body, faceplate, manifold rings, brazed or welded",
@@ -170,7 +170,8 @@ def main():
         seen.add(r["verdict"])
         ax.text(r["score"] + 1, i, f"{r['score']:.0f}", va="center", fontsize=8.5, color=P.INK)
     ax.set_yticks(range(len(cand)))
-    ax.set_yticklabels([r["name"].split(" (")[0].split(",")[0] for r in cand], fontsize=9)
+    ax.set_yticklabels([r["name"].split(" (")[0].split(",")[0].split(":")[0] for r in cand], fontsize=9)
+    ax.set_axisbelow(True)
     for x0 in (30, 60):
         ax.axvline(x0, color=P.AXIS, lw=1, ls="--")
     ax.set_xlim(0, 100)

@@ -15,7 +15,7 @@
    "process": "LPBF (or LPBF liner + DED jacket)",
    "alloy": "GRCop-42; alt. CuCrZr, IN718",
    "baseline": "milled-slot liner + electroformed or brazed jacket, separate manifold and fittings",
-   "why": "48 internal coolant channels that narrow through the throat, the inlet manifold and the fuel elbow print as one part. With these channels GRCop-42 runs the hot wall at 511 K, IN718 at 770 K (both under 1000 K; copper sees ~10x less thermal strain), the lab's AlSi10Mg goes past its ~500 K limit (analysis/regen.py)",
+   "why": "48 internal coolant channels that narrow through the throat, the inlet manifold and the fuel elbow print as one part. With these channels GRCop-42 runs the hot wall at 511 K, IN718 at 770 K (both under 1000 K; copper sees ~9x less thermal strain), the lab's AlSi10Mg goes past its ~500 K limit (analysis/regen.py)",
    "mass_kg": 3.8573028041342314,
    "obb_mm": [
     135.9,
