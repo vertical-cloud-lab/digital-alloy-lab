@@ -51,7 +51,8 @@ def hbar(ax, labels, values, colors, unit, rows, fmt="{:.0f}"):
     ax.set_ylim(-0.6, rows - 0.4)
     for yi, v in zip(y, values):
         ha, off = ("left", 0.015 * span) if v >= 0 else ("right", -0.015 * span)
-        ax.text(v + off, yi, fmt.format(v), va="center", ha=ha, color=INK, fontsize=9)
+        shown = np.sign(v) * np.floor(abs(v) + 0.5)  # round half away from zero, as the tables do
+        ax.text(v + off, yi, fmt.format(shown), va="center", ha=ha, color=INK, fontsize=9)
     ax.set_xlabel(unit)
     ax.spines["left"].set_visible(False)
 
@@ -70,8 +71,9 @@ def figure_formation(results, out):
     any_model = next(iter(pe.values()))
     ref = {r["mp_id"]: r for r in any_model}
     refs = [
+        ("Calorimetry (Desch, in Clouet 2002)", 23.0),
         ("DFT, PBE (Materials Project)", 1000 * (ref["mp-569775"]["ef_pbe"] - ref["mp-395"]["ef_pbe"])),
-        ("DFT, LDA (Clouet 2002)", 23.0),
+        ("DFT, LDA (Clouet 2002)", 23.3),
         ("DFT, PBE (Huang 2019)", 41.0),
         ("CALPHAD, MatCalc open database", 8.3),
     ]
@@ -88,7 +90,7 @@ def figure_formation(results, out):
     hbar(axes[1], gap_labels, gap_values, gap_colors, "energy of L1₂ above D0₂₃, meV/atom", rows, fmt="{:+.0f}")
     axes[1].set_title("Al₃Zr: metastable L1₂ against stable D0₂₃\n(negative means the wrong phase is stable)")
     handles = [plt.Rectangle((0, 0), 1, 1, color=BLUE), plt.Rectangle((0, 0), 1, 1, color=GREY)]
-    fig.legend(handles, ["universal potential, run here through atomate2", "reference (DFT or assessed CALPHAD)"],
+    fig.legend(handles, ["universal potential, run here through atomate2", "reference (measurement, DFT or assessed CALPHAD)"],
                loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.13), handlelength=1.2, handleheight=0.9)
     fig.savefig(out / "formation_energy_and_al3zr_ordering.png", dpi=170, bbox_inches="tight")
     plt.close(fig)
@@ -156,11 +158,14 @@ def figure_free_energy(results, out):
     static_dft = 1000 * (ids["mp-569775"]["ef_pbe"] - ids["mp-395"]["ef_pbe"])
     hybrid = [g - static_model + static_dft for g in r["dG"]]
     for y, color, name in ((r["dG"], BLUE, f"{model} alone, quasi-harmonic"),
-                           (hybrid, ORANGE, f"DFT (PBE) energy at 0 K plus {model} phonons")):
+                           (hybrid, ORANGE, f"DFT (PBE) energy at 0 K with {model} phonons (unvalidated)")):
         ax.plot(r["T_K"], y, color=color, linewidth=2, label=name)
         ax.plot([r["T_K"][-1]], [y[-1]], "o", color=color, markersize=7, markeredgecolor="white", markeredgewidth=1.5)
     ax.axhline(0, color=AXIS, linewidth=1)
     ax.text(990, 0.6, "below this line L1\u2082 would be the stable phase", ha="right", va="bottom", color=INK2, fontsize=8.5)
+    ax.axhline(23.0, color=GREY, linewidth=1)
+    ax.text(990, 23.5, "DFT and calorimetry: 23. DFT phonons: no change with temperature", ha="right", va="bottom", color=INK2, fontsize=8.5)
+    ax.set_ylim(top=27)
     ax.set_xlabel("temperature, K")
     ax.set_ylabel("G(L1\u2082) \u2212 G(D0\u2082\u2083), meV/atom")
     ax.set_title("Al\u2083Zr: how far the metastable L1\u2082 phase\nsits above the stable D0\u2082\u2083 phase")

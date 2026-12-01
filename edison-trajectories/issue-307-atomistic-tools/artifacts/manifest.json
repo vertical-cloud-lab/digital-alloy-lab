@@ -5,7 +5,7 @@
    "data_storage_id": "afd928a8-52e0-4b89-89ea-9d24f12e64ba",
    "description": null,
    "stored": false,
-   "why": "PaperQA pickled document store (publisher full text); fetch with client.fetch_data_from_storage",
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
    "bytes": 144496315
   },
   {
@@ -29,7 +29,7 @@
    "data_storage_id": "56b7f10d-e369-4470-9fa9-93b0f19e71a2",
    "description": null,
    "stored": false,
-   "why": "PaperQA pickled document store (publisher full text); fetch with client.fetch_data_from_storage",
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
    "bytes": 53289950
   },
   {
@@ -60,7 +60,7 @@
    "data_storage_id": "22ce6503-0129-40ad-9e01-c130fc46260c",
    "description": null,
    "stored": false,
-   "why": "PaperQA pickled document store (publisher full text); fetch with client.fetch_data_from_storage",
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
    "bytes": 92391951
   },
   {
@@ -77,7 +77,7 @@
    "data_storage_id": "3e435d08-6331-407c-affa-23529f7a8f35",
    "description": null,
    "stored": false,
-   "why": "PaperQA pickled document store (publisher full text); fetch with client.fetch_data_from_storage",
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
    "bytes": 105995847
   },
   {
@@ -100,6 +100,93 @@
    "description": "Literature formation enthalpies for selected Al–Zr, Al–Sc, Al–Mn, Al–Cr and Zr-based Laves phases, with method, normalization and uncertainty where available. Asterisks and daggers flag values whose formula-unit versus mole-of-atoms normalization must be checked before benchmarking.",
    "stored": true,
    "file": "reference_values_al_zr_mn_cr_sc__intermetallic-formation-enthalpies.md"
+  }
+ ],
+ "review_of_results": [
+  {
+   "name": "092375a0-28e5-488d-95bb-306ba0739dae.bib",
+   "data_storage_id": "9b83226c-cb47-422b-ad1e-1ebe99b5a861",
+   "description": "",
+   "stored": true,
+   "file": "review_of_results__092375a0-28e5-488d-95bb-306ba0739dae.bib"
+  },
+  {
+   "name": "092375a0-28e5-488d-95bb-306ba0739dae_memory_heron_c0_20261201T213650772914.jsonl",
+   "data_storage_id": "845dfa41-888c-4c9f-8a15-3a51668dd3d5",
+   "description": "",
+   "stored": false,
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
+   "bytes": 482589
+  },
+  {
+   "name": "092375a0-28e5-488d-95bb-306ba0739dae.ipynb",
+   "data_storage_id": "2194b88d-5c8d-4b60-b622-39fb1477084f",
+   "description": "",
+   "stored": true,
+   "file": "review_of_results__notebook-code-only.ipynb",
+   "note": "cell outputs removed"
+  },
+  {
+   "name": "maciag2018.pdf",
+   "data_storage_id": "3ba73da4-c719-4db6-a75f-b6be96b94bc0",
+   "description": "",
+   "stored": false,
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
+   "bytes": 1498486
+  },
+  {
+   "name": "numerical_audit.json",
+   "data_storage_id": "b6debce3-5a1c-49c6-820e-142d816eeedf",
+   "description": "",
+   "stored": true,
+   "file": "review_of_results__numerical-audit-json.md"
+  },
+  {
+   "name": "gupta2021.pdf",
+   "data_storage_id": "1156867c-637b-48c6-9713-7ad98837d87e",
+   "description": "",
+   "stored": false,
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
+   "bytes": 2550369
+  },
+  {
+   "name": "clouet2002_web.txt",
+   "data_storage_id": "54255b47-c31e-40f1-a6e0-cf0dc6613300",
+   "description": "",
+   "stored": false,
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
+   "bytes": 467148
+  },
+  {
+   "name": "cui2024.pdf",
+   "data_storage_id": "0812f87a-70e1-493a-aa32-da31cb4b1da8",
+   "description": "",
+   "stored": false,
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
+   "bytes": 1665768
+  },
+  {
+   "name": "clouet2002.pdf",
+   "data_storage_id": "c593dea8-03fa-48b8-82b9-f4aa3f7f41a1",
+   "description": "",
+   "stored": false,
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
+   "bytes": 350359
+  },
+  {
+   "name": "gupta2021_web.txt",
+   "data_storage_id": "a2d640a7-7e50-44f6-99a0-ea900f3ae27f",
+   "description": "",
+   "stored": false,
+   "why": "holds publisher text (document store, downloaded paper, or a log quoting them); fetch with client.fetch_data_from_storage",
+   "bytes": 136644
+  },
+  {
+   "name": "references.bib",
+   "data_storage_id": "9c702df9-6d92-460f-950c-cb265952e39d",
+   "description": "",
+   "stored": true,
+   "file": "review_of_results__references.bib"
   }
  ]
 }
