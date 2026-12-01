@@ -1,0 +1,361 @@
+{
+ "composition_wt_pct": {
+  "MN": 5.0,
+  "CR": 0.8,
+  "ZR": 0.6
+ },
+ "composition_mole_fraction": {
+  "MN": 0.025407934338663996,
+  "CR": 0.004295287627348328,
+  "ZR": 0.0018361761335142365,
+  "AL": 0.9684606019004735
+ },
+ "n_candidate_phases": 67,
+ "candidate_phases": [
+  "AL11CR2",
+  "AL11MN4",
+  "AL12MN",
+  "AL13CR2",
+  "AL13FE4",
+  "AL2FE",
+  "AL2ZR",
+  "AL2ZR3",
+  "AL3M_D022",
+  "AL3NI2",
+  "AL3SC",
+  "AL3TI_H",
+  "AL3TI_L",
+  "AL3ZR",
+  "AL3ZR2",
+  "AL3ZR4",
+  "AL3ZR5",
+  "AL4CR",
+  "AL4MN",
+  "AL4ZR5",
+  "AL5FE2",
+  "AL5FE4",
+  "AL6MN",
+  "AL8CR5_H",
+  "AL8CR5_L",
+  "AL8MN5_D810",
+  "AL9CR4_H",
+  "AL9CR4_L",
+  "ALCR",
+  "ALCR2",
+  "ALCRSI_T3",
+  "ALCUZN_T",
+  "ALM_D019",
+  "ALSIZR_T1",
+  "ALSIZR_T2",
+  "ALTI",
+  "ALZR",
+  "ALZR2",
+  "ALZR3",
+  "A_SIZR",
+  "BCC_A2",
+  "CBCC_A12",
+  "CL_ALMGSI",
+  "CR3MN5",
+  "CR3SI",
+  "CRSI2",
+  "CUB_A13",
+  "FCCAL",
+  "FCC_A1",
+  "GP_MAT",
+  "HCP_A3",
+  "HCP_ZN",
+  "H_SIGMA",
+  "L12AL3ZR",
+  "LAVES_C15",
+  "LAVES_C36",
+  "LC14_ZN2MG",
+  "LIQUID",
+  "MN2ZR",
+  "SI2ZR",
+  "SI3ZR5",
+  "SI4ZR5_A",
+  "SIGMA",
+  "SIZR2",
+  "SI_DIAMOND_A4",
+  "THETA_AL2CU",
+  "ZR_O"
+ ],
+ "equilibrium": {
+  "seconds_total": 9.9,
+  "seconds_per_point": 0.3,
+  "points": [
+   {
+    "T_K": 500.0,
+    "phases": {
+     "AL12MN": 0.01194,
+     "AL6MN": 0.20149,
+     "AL3ZR": 0.00734,
+     "FCC_A1": 0.77922
+    }
+   },
+   {
+    "T_K": 525.0,
+    "phases": {
+     "AL12MN": 0.02224,
+     "AL6MN": 0.19595,
+     "AL3ZR": 0.00734,
+     "FCC_A1": 0.77447
+    }
+   },
+   {
+    "T_K": 550.0,
+    "phases": {
+     "AL12MN": 0.03275,
+     "AL6MN": 0.19028,
+     "AL3ZR": 0.00734,
+     "FCC_A1": 0.76963
+    }
+   },
+   {
+    "T_K": 575.0,
+    "phases": {
+     "AL12MN": 0.0435,
+     "AL6MN": 0.18448,
+     "AL3ZR": 0.00734,
+     "FCC_A1": 0.76468
+    }
+   },
+   {
+    "T_K": 600.0,
+    "phases": {
+     "AL12MN": 0.05449,
+     "AL6MN": 0.17854,
+     "AL3ZR": 0.00733,
+     "FCC_A1": 0.75964
+    }
+   },
+   {
+    "T_K": 625.0,
+    "phases": {
+     "AL12MN": 0.06573,
+     "AL6MN": 0.17243,
+     "AL3ZR": 0.00732,
+     "FCC_A1": 0.75451
+    }
+   },
+   {
+    "T_K": 650.0,
+    "phases": {
+     "AL12MN": 0.07726,
+     "AL6MN": 0.16613,
+     "AL3ZR": 0.00731,
+     "FCC_A1": 0.7493
+    }
+   },
+   {
+    "T_K": 675.0,
+    "phases": {
+     "AL12MN": 0.08907,
+     "AL6MN": 0.15959,
+     "AL3ZR": 0.00729,
+     "FCC_A1": 0.74405
+    }
+   },
+   {
+    "T_K": 700.0,
+    "phases": {
+     "AL12MN": 0.10117,
+     "AL6MN": 0.15277,
+     "AL3ZR": 0.00727,
+     "FCC_A1": 0.73879
+    }
+   },
+   {
+    "T_K": 725.0,
+    "phases": {
+     "AL12MN": 0.11354,
+     "AL6MN": 0.14562,
+     "AL3ZR": 0.00723,
+     "FCC_A1": 0.7336
+    }
+   },
+   {
+    "T_K": 750.0,
+    "phases": {
+     "AL12MN": 0.12609,
+     "AL6MN": 0.1381,
+     "AL3ZR": 0.00719,
+     "FCC_A1": 0.72862
+    }
+   },
+   {
+    "T_K": 775.0,
+    "phases": {
+     "AL12MN": 0.13861,
+     "AL6MN": 0.13021,
+     "AL3ZR": 0.00713,
+     "FCC_A1": 0.72406
+    }
+   },
+   {
+    "T_K": 800.0,
+    "phases": {
+     "AL12MN": 0.15067,
+     "AL6MN": 0.12203,
+     "AL3ZR": 0.00705,
+     "FCC_A1": 0.72025
+    }
+   },
+   {
+    "T_K": 825.0,
+    "phases": {
+     "AL12MN": 0.16147,
+     "AL6MN": 0.11381,
+     "AL3ZR": 0.00695,
+     "FCC_A1": 0.71777
+    }
+   },
+   {
+    "T_K": 850.0,
+    "phases": {
+     "AL11CR2": 0.04479,
+     "AL6MN": 0.14816,
+     "AL3ZR": 0.00676,
+     "FCC_A1": 0.80029
+    }
+   },
+   {
+    "T_K": 875.0,
+    "phases": {
+     "AL11CR2": 0.05234,
+     "AL6MN": 0.13474,
+     "AL3ZR": 0.00658,
+     "FCC_A1": 0.80633
+    }
+   },
+   {
+    "T_K": 900.0,
+    "phases": {
+     "AL11CR2": 0.06029,
+     "AL6MN": 0.11916,
+     "AL3ZR": 0.00637,
+     "FCC_A1": 0.81418
+    }
+   },
+   {
+    "T_K": 925.0,
+    "phases": {}
+   },
+   {
+    "T_K": 950.0,
+    "phases": {
+     "AL4CR": 0.09189,
+     "LIQUID": 0.90811
+    }
+   },
+   {
+    "T_K": 975.0,
+    "phases": {
+     "AL4CR": 0.08083,
+     "LIQUID": 0.91917
+    }
+   },
+   {
+    "T_K": 1000.0,
+    "phases": {
+     "AL4CR": 0.06892,
+     "LIQUID": 0.93108
+    }
+   },
+   {
+    "T_K": 1025.0,
+    "phases": {
+     "LIQUID": 0.94477,
+     "AL4CR": 0.05523
+    }
+   },
+   {
+    "T_K": 1050.0,
+    "phases": {
+     "LIQUID": 0.96186,
+     "AL4CR": 0.03814
+    }
+   },
+   {
+    "T_K": 1075.0,
+    "phases": {
+     "LIQUID": 0.98465,
+     "AL4CR": 0.01535
+    }
+   },
+   {
+    "T_K": 1100.0,
+    "phases": {
+     "LIQUID": 1.0
+    }
+   },
+   {
+    "T_K": 1125.0,
+    "phases": {
+     "LIQUID": 1.0
+    }
+   },
+   {
+    "T_K": 1150.0,
+    "phases": {
+     "LIQUID": 1.0
+    }
+   },
+   {
+    "T_K": 1175.0,
+    "phases": {
+     "LIQUID": 1.0
+    }
+   },
+   {
+    "T_K": 1200.0,
+    "phases": {
+     "LIQUID": 1.0
+    }
+   },
+   {
+    "T_K": 1225.0,
+    "phases": {
+     "LIQUID": 1.0
+    }
+   },
+   {
+    "T_K": 1250.0,
+    "phases": {
+     "LIQUID": 1.0
+    }
+   },
+   {
+    "T_K": 1275.0,
+    "phases": {
+     "LIQUID": 1.0
+    }
+   },
+   {
+    "T_K": 1300.0,
+    "phases": {
+     "LIQUID": 1.0
+    }
+   }
+  ],
+  "liquidus_K_on_25K_grid": 1100.0,
+  "solidus_K_on_25K_grid": 925.0
+ },
+ "scheil": {
+  "seconds": 23.9,
+  "n_steps": 95,
+  "T_start_solidification_K": 1088.0,
+  "T_at_fs_0.5_K": 926.0,
+  "T_at_fs_0.9_K": 925.6123866010644,
+  "T_at_fs_0.99_K": 925.6123866010644,
+  "T_end_K": 925.6123866010644,
+  "final_fraction_solid": 1.0,
+  "phase_amounts": {
+   "FCC_A1": 0.85266,
+   "AL6MN": 0.07244,
+   "AL4CR": 0.06859,
+   "AL3ZR": 0.00631
+  },
+  "converged": false
+ }
+}

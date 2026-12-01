@@ -54,7 +54,7 @@ def find_output(responses, cls_name):
     return None
 
 
-def run_qha(structure, ff_name, calc_kwargs, workdir, t_max, min_length, frames, strain):
+def run_qha(structure, ff_name, calc_kwargs, workdir, t_max, min_length, frames, strain, tol_imag):
     maker = ForceFieldQhaMaker.from_force_field_name(
         ff_name,
         calculator_kwargs=calc_kwargs,
@@ -63,6 +63,14 @@ def run_qha(structure, ff_name, calc_kwargs, workdir, t_max, min_length, frames,
         linear_strain=(-strain, strain),
         t_max=t_max,
     )
+    # atomate2 rejects a volume when any band frequency is below -1e-3 THz. The
+    # acoustic modes at Gamma carry numerical noise of about -0.001 THz with a
+    # float64 potential and -0.005 to -0.014 THz with a float32 one, so the
+    # default rejects every volume. 0.05 THz still catches real instabilities.
+    maker.phonon_maker.generate_frequencies_eigenvectors_kwargs = {
+        **maker.phonon_maker.generate_frequencies_eigenvectors_kwargs,
+        "tol_imaginary_modes": tol_imag,
+    }
     flow = maker.make(structure)
     workdir.mkdir(parents=True, exist_ok=True)
     responses = run_locally(flow, create_folders=True, root_dir=str(workdir), ensure_success=True, log=False)
@@ -120,6 +128,7 @@ def main():
     p.add_argument("--min-length", type=float, default=12.0)
     p.add_argument("--frames", type=int, default=7)
     p.add_argument("--strain", type=float, default=0.04)
+    p.add_argument("--tol-imag", type=float, default=0.05, help="THz; see run_qha")
     p.add_argument("--skip-elastic", action="store_true")
     p.add_argument("--skip-qha", action="store_true")
     args = p.parse_args()
@@ -141,7 +150,7 @@ def main():
         result["spacegroup"] = SpacegroupAnalyzer(s, symprec=0.01).get_space_group_symbol()
         result["formula"] = s.composition.reduced_formula
         for name, skip, fn in (
-            ("qha", args.skip_qha, lambda: run_qha(s, ff_name, calc_kwargs, scratch / label / "qha", args.t_max, args.min_length, args.frames, args.strain)),
+            ("qha", args.skip_qha, lambda: run_qha(s, ff_name, calc_kwargs, scratch / label / "qha", args.t_max, args.min_length, args.frames, args.strain, args.tol_imag)),
             ("elastic", args.skip_elastic, lambda: run_elastic(s, ff_name, calc_kwargs, scratch / label / "elastic")),
         ):
             if skip or (name in result and "error" not in result[name]):
