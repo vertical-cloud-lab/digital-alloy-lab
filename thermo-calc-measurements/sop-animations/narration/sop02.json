@@ -1,0 +1,212 @@
+[
+ {
+  "sop": "sop02",
+  "at": "First Al tracks: Utah's Aconity MIDI",
+  "dt": 0.4,
+  "text": "Single tracks calibrate the heat source in Thermo-Calc's additive manufacturing module."
+ },
+ {
+  "sop": "sop02",
+  "at": "18 tracks, 12 mm long at 2 mm pitch",
+  "dt": 0.4,
+  "text": "Each track is a single pass of the laser; its cross-section later gives the melt-pool width and depth."
+ },
+ {
+  "sop": "sop02",
+  "at": "Then one powder layer, 30-50 um",
+  "dt": 0.4,
+  "text": "With powder on the plate, the laser couples in more energy, as in printing."
+ },
+ {
+  "sop": "sop02",
+  "at": "Block A: random positions",
+  "dt": 0.4,
+  "text": "Two control settings repeat in every row, so any drift across the plate shows up."
+ },
+ {
+  "sop": "sop02",
+  "at": "Per alloy: bare-plate tracks",
+  "dt": 0.4,
+  "text": "Both kinds are made for every alloy and every substrate."
+ },
+ {
+  "sop": "sop02",
+  "at": "Image first: top views of every track",
+  "dt": 0.4,
+  "text": "Top views come first, because cutting destroys the track's surface."
+ },
+ {
+  "sop": "sop02",
+  "at": "Each track at 50-100x",
+  "dt": 0.4,
+  "text": "Balling or a broken bead marks a track that the steady-state model cannot fit."
+ },
+ {
+  "sop": "sop02",
+  "at": "Bare-plate tracks: continuity and width",
+  "dt": 0.4,
+  "text": "Top-view widths are a check on the sections later."
+ },
+ {
+  "sop": "sop02",
+  "at": "Section every track at mid-length",
+  "dt": 0.4,
+  "text": "Mid-length is where each track has reached a steady state."
+ },
+ {
+  "sop": "sop02",
+  "at": "The fine cut: a low-speed diamond saw",
+  "dt": 0.4,
+  "text": "A slow diamond blade leaves little damage."
+ },
+ {
+  "sop": "sop02",
+  "at": "~300 rpm, blade dipping in cutting oil",
+  "dt": 0.4,
+  "text": "The cut stops just short of the plane; grinding takes off the sawn surface."
+ },
+ {
+  "sop": "sop02",
+  "at": "Ram down; conductive (carbon-filled) phenolic in",
+  "dt": 0.4,
+  "text": "Conductive compound suits the SEM as well."
+ },
+ {
+  "sop": "sop02",
+  "at": "Stopper, closure; heat under pressure",
+  "dt": 0.4,
+  "text": "Heat and pressure cure the compound around the pieces without gaps at their edges."
+ },
+ {
+  "sop": "sop02",
+  "at": "Grind and polish on the LECO PX500",
+  "dt": 0.4,
+  "text": "Six mounts are ground and polished together."
+ },
+ {
+  "sop": "sop02",
+  "at": "SiC 320, water",
+  "dt": 0.4,
+  "text": "Coarse paper reaches the plane."
+ },
+ {
+  "sop": "sop02",
+  "at": "Head up; rinse the mounts and holder",
+  "dt": 0.4,
+  "text": "Rinsing stops grit carry-over."
+ },
+ {
+  "sop": "sop02",
+  "at": "Al: 0.05 um colloidal silica",
+  "dt": 0.4,
+  "text": "Silica gives aluminium its final polish."
+ },
+ {
+  "sop": "sop02",
+  "at": "Mirror finish; etch straight away",
+  "dt": 0.4,
+  "text": "Scratches left now would show after etching."
+ },
+ {
+  "sop": "sop02",
+  "at": "Etch right after polishing, in the fume hood",
+  "dt": 0.4,
+  "text": "The etch shows each melt pool's boundary."
+ },
+ {
+  "sop": "sop02",
+  "at": "Keller's reagent contains HF",
+  "dt": 0.4,
+  "text": "Hydrofluoric acid burns can be deep and delayed."
+ },
+ {
+  "sop": "sop02",
+  "at": "Calcium gluconate gel at hand",
+  "dt": 0.4,
+  "text": "The gel binds fluoride that reaches skin."
+ },
+ {
+  "sop": "sop02",
+  "at": "10-20 s, then straight out",
+  "dt": 0.4,
+  "text": "Over-etching blurs the pool boundaries."
+ },
+ {
+  "sop": "sop02",
+  "at": "Cu alloys: ammonium persulfate or ferric chloride",
+  "dt": 0.4,
+  "text": "Copper alloys need a different etchant, without HF."
+ },
+ {
+  "sop": "sop02",
+  "at": "Image each track at one fixed magnification",
+  "dt": 0.4,
+  "text": "One magnification gives every image the same scale."
+ },
+ {
+  "sop": "sop02",
+  "at": "Fiji: W at the original surface",
+  "dt": 0.4,
+  "text": "Width and depth are measured from the original surface, where the laser struck."
+ },
+ {
+  "sop": "sop02",
+  "at": "Or SEM-BSE at a fixed magnification",
+  "dt": 0.4,
+  "text": "The SEM resolves the smallest pools better."
+ },
+ {
+  "sop": "sop02",
+  "at": "On one plate: grind 1.5 mm further",
+  "dt": 0.4,
+  "text": "A second plane shows how much a track varies along its length."
+ },
+ {
+  "sop": "sop02",
+  "at": "About 18 tracks per mount",
+  "dt": 0.4,
+  "text": "These are the M2 plan's estimates; our own times will replace them."
+ },
+ {
+  "sop": "sop02",
+  "at": "Inputs: T_liquidus, k, rho, cp and the beam radius",
+  "dt": 0.4,
+  "text": "The fit uses properties measured in our other procedures."
+ },
+ {
+  "sop": "sop02",
+  "at": "Fit on conduction tracks only",
+  "dt": 0.4,
+  "text": "Keyhole tracks would bias the fitted absorptivity upward, so they are left out."
+ },
+ {
+  "sop": "sop02",
+  "at": "Width-only absorptivity for each track",
+  "dt": 0.4,
+  "text": "Absorptivity rising with energy input is the sign of a deepening vapour depression."
+ },
+ {
+  "sop": "sop02",
+  "at": "Ke for each track; one threshold",
+  "dt": 0.4,
+  "text": "The keyhole number combines power, speed, beam size and material into one scale."
+ },
+ {
+  "sop": "sop02",
+  "at": "The AM Module's bias and RMSE",
+  "dt": 0.4,
+  "text": "The bias shows how far the module's default heat source is off."
+ },
+ {
+  "sop": "sop02",
+  "at": "Acceptance: 3+ conduction and 3+ keyhole tracks",
+  "dt": 0.4,
+  "text": "Dropping one track at a time shows whether any one track drives the fit."
+ },
+ {
+  "sop": "sop02",
+  "at": "Open questions",
+  "dt": 0.4,
+  "text": "Still open: which machine prints first, and the module's grid export."
+ }
+]

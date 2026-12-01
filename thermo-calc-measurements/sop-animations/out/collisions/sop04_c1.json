@@ -1,0 +1,8 @@
+{
+ "scene": "sop04_c1",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 0,
+ "allow": [],
+ "pairs": {}
+}

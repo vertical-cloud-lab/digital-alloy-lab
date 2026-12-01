@@ -1,0 +1,84 @@
+{
+ "scene": "sop05_c4",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 12,
+ "allow": [
+  [
+   "op/glove*",
+   "*vessel*"
+  ],
+  [
+   "op/glove*",
+   "acid*"
+  ],
+  [
+   "op/glove*",
+   "tube50*"
+  ],
+  [
+   "op/glove*",
+   "icp_oes:tubes*"
+  ],
+  [
+   "icp_oes:door*",
+   "icp_oes:shell*"
+  ],
+  [
+   "op/glove*",
+   "microwave_digester:door*"
+  ],
+  [
+   "op/glove*",
+   "icp_oes:door*"
+  ],
+  [
+   "*vessel*/*",
+   "microwave_digester:*"
+  ],
+  [
+   "tube50*/*",
+   "icp_oes:*"
+  ],
+  [
+   "icp_oes:sps_probe*",
+   "icp_oes:tubes*"
+  ],
+  [
+   "acid*/*",
+   "*vessel*"
+  ],
+  [
+   "icp_oes:torch*",
+   "icp_oes:body*"
+  ],
+  [
+   "icp_oes:plasma*",
+   "icp_oes:torch*"
+  ],
+  [
+   "icp_oes:beam*",
+   "*"
+  ]
+ ],
+ "pairs": {
+  "op/glove | icp_oes:sps/ag_cover3": {
+   "frames": 11,
+   "first": 775,
+   "last": 809,
+   "max_depth_mm": 5.53,
+   "steps": [
+    "ICP-OES"
+   ]
+  },
+  "icp_oes:sps_arm/inst_light0 | icp_oes:sps/ag_blue2": {
+   "frames": 1,
+   "first": 830,
+   "last": 830,
+   "max_depth_mm": 5.1,
+   "steps": [
+    "ICP-OES"
+   ]
+  }
+ }
+}

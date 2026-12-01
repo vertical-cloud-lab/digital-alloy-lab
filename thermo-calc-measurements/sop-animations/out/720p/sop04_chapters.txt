@@ -1,0 +1,6 @@
+0:00 SOP 04 · Hardness, conductivity, aging
+0:43 SOP 04 · Aging
+3:12 SOP 04 · Vickers hardness (ASTM E384)
+4:38 SOP 04 · Eddy-current conductivity (%IACS)
+6:06 SOP 04 · Thermal conductivity by laser flash (ASTM E1461)
+7:34 SOP 04 · Analysis

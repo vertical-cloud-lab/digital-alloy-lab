@@ -1,0 +1,6 @@
+[
+ {"sop": "lf_intro", "at": "intro", "dt": 0.8,
+  "text": "Five draft procedures for measuring what Thermo-Calc calculates on our aluminium and copper alloys, step by step, on models of the real instruments. Every number on screen is a synthetic example."},
+ {"sop": "lf_outro", "at": "outro", "dt": 0.6,
+  "text": "Each new instrument model was sized from its maker's published dimensions and fitted to frames of the real machine, and every frame was checked for collisions. None of these procedures has been run on our instruments yet."}
+]
