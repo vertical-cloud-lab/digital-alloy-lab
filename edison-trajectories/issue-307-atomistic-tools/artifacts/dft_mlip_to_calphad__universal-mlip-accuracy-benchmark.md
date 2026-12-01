@@ -1,0 +1,16 @@
+# Universal MLIP Accuracy Benchmark
+
+Aggregate Matbench Discovery figures provide useful screening context but do not measure the small relative energies most important to alloy thermodynamics. The limitations column highlights why direct DFT validation remains necessary for metallic alloys and intermetallics.
+
+Edison artifact of task `22baf571-90ab-48fc-b667-a63b401a13ab` (dft_mlip_to_calphad).
+
+| MLIP model | Matbench Discovery MAE (meV/atom) | Matbench Discovery F1 | Known limitations for metals | Key references |
+|---|---:|---:|---|---|
+| MACE-MP-0 | 57 | Not reported | Systematic potential-energy-surface (PES) softening in the benchmarked pre-OMAT model; underestimates high-energy states, defects, barriers, and phonon frequencies. Maximum phonon frequency is underestimated by more than 5% in 52% of tested materials. Alloy mixing enthalpies can have the wrong sign despite acceptable aggregate energy errors. | (pqac-00000011, pqac-00000022, pqac-00000028, pqac-00000030) |
+| CHGNet | 63 | Not reported | PES softening and underpredicted defect energies, migration barriers, and phonon frequencies; magnetic-moment conditioning is potentially useful for Mn- and Cr-bearing alloys but does not guarantee correct magnetic ordering or alloy energetics. Mixing enthalpies can be qualitatively wrong. | (pqac-00000009, pqac-00000026, pqac-00000030, pqac-00000032) |
+| MatterSim | 26 | Not reported | Strong bulk-crystal ranking does not establish accuracy for dilute-solute energetics, interfaces, faults, magnetic alloys, or liquids. FCC elemental bulk-modulus MAE is about 19.1 GPa in MLIP Arena, illustrating that low energy MAE does not ensure accurate derivatives. | (pqac-00000009, pqac-00000010) |
+| SevenNet | 48 legacy; **21** for SevenNet-Omni-i12 | **0.906** for SevenNet-Omni-i12 | Improved newer-generation stability ranking, but embedding and domain-bridging coverage limit extrapolation. Must still be validated for L1₂/D0₂₂/D0₂₃ ordering, magnetic Mn/Cr configurations, defects, and liquid states. | (pqac-00000009, pqac-00000011, pqac-00000012) |
+| ORB | 31 legacy; **24** for Orb-v3 | **0.905** for Orb-v3 | Good formation-energy and Cu–Au phase-topology results, but small relative-energy errors can still move equilibria by 100–150 K. Some direct-force variants are non-conservative, limiting rigorous phonons and thermodynamic integration. | (pqac-00000009, pqac-00000012, pqac-00000014) |
+| M3GNet | 75 | Not reported | Largest legacy Matbench MAE among these models; systematic PES softening, underestimated migration barriers and phonons, and potentially wrong-sign alloy mixing enthalpies. Particularly unsafe zero-shot for small energy differences between competing intermetallic structures. | (pqac-00000009, pqac-00000026, pqac-00000027, pqac-00000030) |
+| eSEN / UMA | Not reported in gathered quantitative table | Not reported | Later foundation models reportedly perform strongly across broad structural, phonon, and stability benchmarks, but the gathered evidence does not provide alloy-specific MAEs. Metallic intermetallic ordering, magnetism, interfaces, faults, and liquids therefore require direct DFT validation rather than leaderboard-based acceptance. | (pqac-00000008) |
+

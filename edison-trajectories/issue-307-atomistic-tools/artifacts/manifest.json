@@ -1,0 +1,105 @@
+{
+ "dft_mlip_to_calphad": [
+  {
+   "name": "pqa:docs:22baf571-90ab-48fc-b667-a63b401a13ab",
+   "data_storage_id": "afd928a8-52e0-4b89-89ea-9d24f12e64ba",
+   "description": null,
+   "stored": false,
+   "why": "PaperQA pickled document store (publisher full text); fetch with client.fetch_data_from_storage",
+   "bytes": 144496315
+  },
+  {
+   "name": "Prioritized Atomistic Calculation Portfolio",
+   "data_storage_id": "20a3acad-0819-4503-a014-4ad9b53ee316",
+   "description": "A value-versus-cost sequence for introducing DFT and MLIP calculations into a small LPBF aluminium-alloy program. Accuracy and CPU-hour figures are planning targets that require system-specific convergence and experimental validation.",
+   "stored": true,
+   "file": "dft_mlip_to_calphad__prioritized-atomistic-calculation-portfolio.md"
+  },
+  {
+   "name": "Universal MLIP Accuracy Benchmark",
+   "data_storage_id": "94b49cc8-dd25-4dca-924d-0c826e24d164",
+   "description": "Aggregate Matbench Discovery figures provide useful screening context but do not measure the small relative energies most important to alloy thermodynamics. The limitations column highlights why direct DFT validation remains necessary for metallic alloys and intermetallics.",
+   "stored": true,
+   "file": "dft_mlip_to_calphad__universal-mlip-accuracy-benchmark.md"
+  }
+ ],
+ "agentic_atomistic_tools": [
+  {
+   "name": "pqa:docs:4496ff5e-db8b-4fb3-aa79-5d3620a984d9",
+   "data_storage_id": "56b7f10d-e369-4470-9fa9-93b0f19e71a2",
+   "description": null,
+   "stored": false,
+   "why": "PaperQA pickled document store (publisher full text); fetch with client.fetch_data_from_storage",
+   "bytes": 53289950
+  },
+  {
+   "name": "Alloy-Lab Agent Adoption Matrix",
+   "data_storage_id": "a2d79216-7ba7-4f27-952d-2b21750ed096",
+   "description": "A 12-month readiness assessment for agentic tools in an Al–Zr and Al–Mn–Cr–Zr LPBF program, specifying infrastructure, validation gates, and dominant risks. It distinguishes useful supervised automation from tasks where missing thermodynamic and metastable-phase physics remain decisive.",
+   "stored": true,
+   "file": "agentic_atomistic_tools__alloy-lab-agent-adoption-matrix.md"
+  },
+  {
+   "name": "Agent Failures and Guardrails",
+   "data_storage_id": "b08a06ec-e6d0-4204-8834-0ad4e2a9c662",
+   "description": "Documented failure modes show that scientific-validity errors often survive successful execution and plausible reporting. The paired guardrails provide a concrete reliability architecture for auditable computational-materials agents.",
+   "stored": true,
+   "file": "agentic_atomistic_tools__agent-failures-and-guardrails.md"
+  },
+  {
+   "name": "Agent Reliability Benchmark Summary",
+   "data_storage_id": "fe4386d5-2d62-4d9d-85c2-64288f090345",
+   "description": "Reported benchmark results for major computational-materials agents, including thermodynamic and phase-stability tasks, expert comparisons, execution costs, and key limitations. Missing cost or error data are identified rather than inferred.",
+   "stored": true,
+   "file": "agentic_atomistic_tools__agent-reliability-benchmark-summary.md"
+  }
+ ],
+ "precedent_mlip_calphad": [
+  {
+   "name": "pqa:docs:d88f095e-9d95-4e93-9094-7624fc7f8105",
+   "data_storage_id": "22ce6503-0129-40ad-9e01-c130fc46260c",
+   "description": null,
+   "stored": false,
+   "why": "PaperQA pickled document store (publisher full text); fetch with client.fetch_data_from_storage",
+   "bytes": 92391951
+  },
+  {
+   "name": "Foundation-MLIP CALPHAD Evidence",
+   "data_storage_id": "5370c2e4-439a-45ae-9dc2-840000852e7b",
+   "description": "End-to-end metallic examples in which foundation interatomic potentials supplied at least part of a CALPHAD thermodynamic description and the resulting phase equilibria were compared with experimental or assessed evidence. The caveats distinguish predictive validation from comparisons using experimental data in fitting.",
+   "stored": true,
+   "file": "precedent_mlip_calphad__foundation-mlip-calphad-evidence.md"
+  }
+ ],
+ "reference_values_al_zr_mn_cr_sc": [
+  {
+   "name": "pqa:docs:986a35fe-5f21-4c3d-8bd5-1bdeaa481584",
+   "data_storage_id": "3e435d08-6331-407c-affa-23529f7a8f35",
+   "description": null,
+   "stored": false,
+   "why": "PaperQA pickled document store (publisher full text); fetch with client.fetch_data_from_storage",
+   "bytes": 105995847
+  },
+  {
+   "name": "Interfaces and Impurity Diffusion",
+   "data_storage_id": "b21b5d57-c1b8-4f12-9de1-f8be6e43e79f",
+   "description": "Orientation-resolved coherent Al/Al₃Sc and Al/Al₃Zr interfacial energies are paired with calculated and measured Arrhenius diffusion parameters. The table highlights strong method dependence in interface energies and magnetic-state sensitivity for Cr and Mn diffusion.",
+   "stored": true,
+   "file": "reference_values_al_zr_mn_cr_sc__interfaces-and-impurity-diffusion.md"
+  },
+  {
+   "name": "Elastic Constants and Lattice Parameters",
+   "data_storage_id": "897e490b-0e54-4a5d-9432-dfa24ed8cc24",
+   "description": "Single-crystal elastic constants and lattice parameters for fcc Al and Al₃Sc/Al₃Zr phases, separating experiment from DFT. The table also corrects the symmetry count for tetragonal D0₂₃-Al₃Zr and flags missing bulk experimental data.",
+   "stored": true,
+   "file": "reference_values_al_zr_mn_cr_sc__elastic-constants-and-lattice-parameters.md"
+  },
+  {
+   "name": "Intermetallic Formation Enthalpies",
+   "data_storage_id": "24a697ca-a821-4866-9fde-af9529b69828",
+   "description": "Literature formation enthalpies for selected Al–Zr, Al–Sc, Al–Mn, Al–Cr and Zr-based Laves phases, with method, normalization and uncertainty where available. Asterisks and daggers flag values whose formula-unit versus mole-of-atoms normalization must be checked before benchmarking.",
+   "stored": true,
+   "file": "reference_values_al_zr_mn_cr_sc__intermetallic-formation-enthalpies.md"
+  }
+ ]
+}
