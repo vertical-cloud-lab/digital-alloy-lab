@@ -331,10 +331,10 @@ def build():
     mfv = fuse(box(cx, cy, zfm, 50, 50, zf1 - zf0), cyl(12.0, zf1 - 0.01, s["Z_FAB"] - 30, cx, cy),
                cyl(12.0, zf0 - 12, zf0 + 0.01, cx, cy), cyl_axis(15.0, (cx, cy + 25, zfm), (cx, cy + 55, zfm)))
     mfv = cut(mfv, cyl(8.5, zf0 - 12.1, s["Z_FAB"] - 29.9, cx, cy))
-    add("mfv", "Main fuel valve body + actuator", "feed system", "316L", "possible", mfv, 4, (0, 0, 1), 200)
     fstub = pipe([polar(60.0, th, s["Z_FAB"] + 24), polar(60.0, th, s["Z_FAB"] - 30)], T["fuel_line_od"],
                  T["fuel_line_wall"], 20)
     add("fuel_outlet_stub", "Fuel outlet nipple", "feed system", "316L", "no", fstub, 4, (0, 0, 1), 120)
+    add("mfv", "Main fuel valve body + actuator", "feed system", "316L", "possible", mfv, 4, (0, 0, 1), 200)
     vb_z0, vb_z1 = zif + 250.0, zif + 260.0
     vb = fuse(tube(vb_z0, vb_z1, R_in, R_in - 6),
               box((25 + R_in - 6) / 2 + 0.5, 0, (vb_z0 + vb_z1) / 2, R_in - 6 - 25 + 1, 30, vb_z1 - vb_z0),
@@ -371,7 +371,7 @@ def build():
     add("igniter", "Torch igniter body", "engine", "Inconel 718 (LPBF+HIP)", "strong", igniter, 6, (0, 0, 1), 350)
     add("engine_bolts", "Chamber/injector/thrust-ring through-bolts, 12x M6", "fasteners", "Steel fasteners", "no",
         eng_bolts, 6, (0, 0, 1), 350, qty=12)
-    add("thrust_structure", "Thrust structure (six-strut truss + coupler ring)", "structure", "Ti-6Al-4V (LPBF+HIP)",
+    add("thrust_structure", "Thrust structure (six-strut truss + coupler ring)", "structure", "AlSi10Mg (LPBF)",
         "strong", ts, 6, (0, 0, 1), 350)
 
     # ---- step 7: fin can, fins, brackets

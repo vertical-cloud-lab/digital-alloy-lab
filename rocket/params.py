@@ -41,14 +41,15 @@ ENGINE = dict(
 )
 
 # regen cooling channel layout (the feature that makes the chamber an AM part)
-REGEN = dict(
+REGEN = dict(                  # layout picked by analysis/regen.py's search (lowest dp that keeps the walls cool)
     n_channels=48,
     hot_wall=1.0,              # mm, liner (hot wall) thickness
-    rib_frac=0.42,             # fraction of the pitch that is rib (constant: channels are revolved wedges)
-    h_chamber=2.4,             # mm, channel height in the barrel
-    h_throat=1.4,              # mm, channel height at the throat (faster coolant where the flux peaks)
-    h_exit=2.0,                # mm, channel height at the nozzle exit
+    rib_frac=0.65,             # fraction of the pitch that is rib (constant: channels are revolved wedges)
+    h_chamber=1.4,             # mm, channel height in the barrel
+    h_throat=0.9,              # mm, channel height at the throat (faster coolant where the flux peaks)
+    h_exit=1.2,                # mm, channel height at the nozzle exit
     closeout=2.5,              # mm, outer jacket
+    barrier_of_wall=0.5,       # near-wall O/F set by a fuel-rich outer injector row (barrier cooling)
 )
 
 # ------------------------------------------------------------------------------------------- airframe
