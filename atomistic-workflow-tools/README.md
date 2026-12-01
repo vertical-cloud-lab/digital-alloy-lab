@@ -127,6 +127,8 @@ Four things to read from it:
 - **Al-rich Al-Mn and Al-Cr compounds agree between PBE and the assessed database within about 30 meV/atom.** r2SCAN is further from the assessed values for three of the four.
 - **Materials Project has no ternary compound in the Al-rich corner.** It holds three Al-Mn-Zr and four Al-Cr-Zr entries, none with more than 50 at.% Al. One (Zr₃Mn₈Al) is on the PBE hull. The Al-Cr-Zr ones are at least 65 meV/atom above it in PBE and at least 53 in MACE-MPA-0. A database's silence is not evidence that no such phase exists; a structure search or a look at the experimental literature would be needed to say more.
 
+**Cu-Cr-Zr, the proposal's second family, got only this benchmark.** Materials Project has 12 Cu-Zr compounds within the size limit, and MACE-MPA-0 is within 10 meV/atom of PBE on them (15 at worst). It has one Cu-Cr entry and one Cu-Cr-Zr entry, both far above the hull, as expected for a system where Cu and Cr do not form compounds, and the Cr₂Zr Laves phases discussed above. Cu₅Zr, one of the phases usually credited with strengthening these alloys, is 10 meV/atom above the PBE hull and on the MACE-MPA-0 one. No finite-temperature, solute or CALPHAD work was done for this system; the MatCalc file is an aluminium database.
+
 Not finished in the session: ORB-v3 (17 of 162 structures) and the older MACE-MP-0 (107 of 162). I stopped both to free the processor for the runs below, and their partial results are not in the repository.
 
 ### 2. Finite-temperature properties
@@ -399,6 +401,7 @@ What that needs from the lab:
 - **Left out of every free energy computed here with a potential:** anharmonicity beyond the quasi-harmonic volume dependence, electronic excitations, magnetism, non-ideal mixing in the matrix, disorder in the precipitate, and the coherency strain and interface energy of real nanometre precipitates. (The assessed CALPHAD functions do carry solution interactions and magnetic terms.) The first two grow toward melting; magnetism could change conclusions about Mn and Cr.
 - **The dilute limit is converged for the energies only.** A 256-atom cell changes the Zr and Sc impurity enthalpies by 2 meV or less; the vibrational part was computed in the 108-atom cell alone.
 - **Convergence was checked only where it failed visibly** (the phonon supercell size). Strain amplitudes, displacement size and relaxation tolerances are atomate2's defaults.
+- **Cu-Cr-Zr got only the formation-energy benchmark**, and Al-Mn-Cr-Zr no finite-temperature work beyond the equilibrium and Scheil check with the open database.
 - **This is equilibrium thermodynamics.** It says nothing about solute trapping, precipitation kinetics or anything else rate-controlled in laser powder bed fusion.
 - **The MatClaw assessment rests on its tests and source**, not on a live run. DataBridge and forumai-sim were not tested at all.
 
