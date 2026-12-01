@@ -57,6 +57,16 @@ def hbar(ax, labels, values, colors, unit, rows, fmt="{:.0f}"):
     ax.spines["left"].set_visible(False)
 
 
+def gpaw_reference(results):
+    """The DFT gap computed in this session with GPAW, densest k-point grid available."""
+    path = results / "dft_gpaw_al3zr.json"
+    if not path.exists():
+        return []
+    runs = json.load(open(path))["runs"]
+    last = list(runs.values())[-1]
+    return [("DFT, PBE (GPAW, this session)", last["L1_2_minus_D0_23_meV_per_atom"])]
+
+
 def figure_formation(results, out):
     s = json.load(open(results / "formation_energy_summary.json"))
     models = [m for m in s if not m.startswith("_")]
@@ -72,6 +82,7 @@ def figure_formation(results, out):
     ref = {r["mp_id"]: r for r in any_model}
     refs = [
         ("Calorimetry (Desch, in Clouet 2002)", 23.0),
+        *gpaw_reference(results),
         ("DFT, PBE (Materials Project)", 1000 * (ref["mp-569775"]["ef_pbe"] - ref["mp-395"]["ef_pbe"])),
         ("DFT, LDA (Clouet 2002)", 23.3),
         ("DFT, PBE (Huang 2019)", 41.0),

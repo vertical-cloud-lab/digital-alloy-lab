@@ -38,4 +38,10 @@ fi
 (cd "$S/matclaw-cz2014" && UV_TORCH_BACKEND=cpu uv sync --project code >"$L/matclaw_sync.log" 2>&1 \
   && uv pip install -q --python code/.venv/bin/python pytest pytest-asyncio pytest-timeout)
 echo "matclaw exit=$? $(date -u +%H:%M:%S)" >> "$L/install_status.txt"
+# GPAW (open-source DFT) from conda-forge, for dft_al3zr_gap.py. About 1 GB, one minute.
+if [ ! -x "$E/gpaw/bin/gpaw" ]; then
+  mkdir -p "$ROOT/mamba" && (cd "$ROOT/mamba" && curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xj bin/micromamba)
+  MAMBA_ROOT_PREFIX="$ROOT/mamba/root" "$ROOT/mamba/bin/micromamba" create -y -q -p "$E/gpaw" -c conda-forge python=3.12 gpaw gpaw-data ase >"$L/gpaw_install.log" 2>&1
+fi
+echo "gpaw exit=$? $(date -u +%H:%M:%S)" >> "$L/install_status.txt"
 echo "all done $(date -u +%H:%M:%S)" >> "$L/install_status.txt"

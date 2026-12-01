@@ -1,0 +1,1 @@
+{"energy_eV": -20.452074184389918, "natoms": 4, "energy_per_atom_eV": -5.1130185460974795, "formula": "Al3Zr", "ecut_eV": 500.0, "kpt_density": 8.0, "n_bz_kpts": 2197, "n_irreducible_kpts": 84, "seconds": 15.2, "mpi_processes": 2}
