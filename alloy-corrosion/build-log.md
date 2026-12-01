@@ -14,7 +14,7 @@ what happened, why, the fix, and which file changed. Put photos in `build-photos
 file, and keep people's faces and any screen showing a login out of them, since this repo is
 public. Or comment on the PR with `@claude`, the result and a photo, and ask for it to be logged.
 
-## Where things stand on 2026-11-19
+## Where things stand on 2026-12-01
 
 **Nothing has been printed, assembled or tested yet.** Parts are on order.
 
@@ -44,7 +44,7 @@ came to $157 on 2026-11-13, not the $23.96 its pages list.
 | B36 | 0.5 mL Safe-Lock tubes | **Fisher's 500, Eppendorf Quality, colorless (05-402-18), $147.84** (Ben, 2026-11-16). The PCR clean ($193) and Forensic DNA Grade ($188) bags certify DNA, not metals (log, below). Chem Stores' 100 ($43.86) last about 11 nights at 9 a night, and the R1–R3 calibration alone takes about 12. If a tube isn't Eppendorf's, try it in the tube fit strip |
 | B38 | Substitute ocean water | Not quoted by Chem Stores yet; $135 for 4 L from Government Scientific Source |
 | B30 | 1 µm diamond suspension ($35), PACE | Copper's 1 µm step, on the lab's Mark V cloths. **Still needed** (log, 2026-11-17): the lab's 1 µm alumina leaves Al, and its 0.1 µm diamond is too fine to follow the SiC papers. The lab's 0.1 µm diamond is copper's last step now, so the colloidal silica (B32, $29) and the 0.1 µm film (B29, $265) are no longer needed |
-| B34 | Filament | Check stock: the H2D plate takes 361 g of PLA |
+| B34 | Filament | Check stock: the H2D plate takes **381 g of PETG** (2026-12-01; it was 361 g of PLA). Plain white, black or natural, not blue or green |
 
 **On hand, so not ordered** (Ben, [2026-11-16](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-6930927185)
 and 2026-11-17: [the cloths](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-6962338430)
@@ -62,11 +62,12 @@ and [the liquids](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/2
 
 | What | File | Status |
 | --- | --- | --- |
-| Every part the lab doesn't have, 38 pieces with the clip-in deck keys, 12.6 h, 361 g PLA, left nozzle, pauses at 4.25 h (14 magnets) and 10.7 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | not printed |
+| Every part the lab doesn't have, 42 pieces with 14 clip-in deck keys, **in PETG**, 14.9 h, 381 g, left nozzle, 70 °C textured PEI, pauses at 4.8 h (14 magnets) and 12.45 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | not printed |
 | Tip rack 2, if the deck's second rack isn't a copy of rack 1 | [`bom/cad/tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step) | not needed yet |
 
-The H2D plate was re-sliced for the left nozzle on 2026-11-17, and with the clip-in deck keys on
-2026-11-30 (log, below). A single-filament
+The H2D plate was re-sliced for the left nozzle on 2026-11-17, with the clip-in deck keys on
+2026-11-30, and in PETG, with four keys under the tray and the cup block, on 2026-12-01 (log,
+below). A single-filament
 print goes on the left nozzle by default, and every nozzle a print uses must be 0.2 or 0.4 mm.
 A `@claude-print` run reads the installed nozzles first. The file is sliced for a 0.4 mm
 standard nozzle.
@@ -75,7 +76,7 @@ standard nozzle.
 
 Fill in the **Measured** column and log the entry. Each one replaces an estimate in the design.
 
-### Before the 12 h print
+### Before the 15 h print
 
 | Check | Expect | Measured |
 | --- | --- | --- |
@@ -86,8 +87,10 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | Check | Expect | Measured |
 | --- | --- | --- |
 | Electrode cap over the lid's 16 mm boss | slides by hand with slight play (0.12 mm clearance) | |
-| Deck key (P19, one dimple at the barb end) in a part's pocket | presses in by thumb, sits flat and stays in when the part is lifted: 0.05 mm a side, 0.047–0.050 in the sliced G-code. If it won't go in, a line-to-line key (no dimple there) with a drop of CA | |
-| A deck key alone in a deck slot | drops in without rocking (10.4 mm pill, about 0.1 mm of clearance), clips under the deck, comes out when pushed up from below | |
+| Deck key (P19, one dimple at the barb end) in a part's pocket | presses in by thumb, sits flat and stays in when the part is lifted: 0.05 mm a side, 0.047–0.050 in the sliced G-code. If it won't go in, a line-to-line key (no dimple there) with a drop of CA. **The keys are PETG now; Ben's tested ones were PLA,** so check the grip on more than one pocket | |
+| A deck key alone in a deck slot | drops in without rocking (10.4 mm pill, about 0.1 mm of clearance), clips under the deck, comes out when pushed up from below. In PETG the latch clips with less force than the PLA keys did | |
+| The tray and the cup block with all four keys clipped in | the back pair (deck y 270) drops into its slots at the same time as the front pair: the slot pitch is 45 mm, and the pockets are 45.00 mm apart in the model | |
+| A lid's magnets after the print, on a steel disc, against a loose magnet from the bag | about the same pull. The PETG bed is 70 °C and the lids' magnets sit 3.6–5.6 mm above it for 10 h; N52 is the most heat-sensitive grade | |
 | Carrier into the cap | presses in and stays | |
 | Tube fit strip | the 8.2 mm hole holds a real 0.5 mL tube by its rim | |
 | O-ring in the lid's counterbore | loose (OD 6.46 mm in Ø7.30): set it on the coupon first | |
@@ -152,6 +155,40 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-01: four keys under the tray and the cup block, the tip waste centred, the plate in PETG
+
+From [Ben's request](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264): centre the tip
+waste cup's key, make P08 and P06 wider in y so they have 4 keys and print the extra keys, check it
+still prints on the H2D, show it on the deck, and print it all in PETG.
+- **The tip waste cup (P09) is centred on its key.** A key can only sit at a slot centre, so the cup
+  moved to it: (387.5, 135) on the copper deck (was (385, 150), 15.2 mm off the key) and (337.5, 45) on
+  the aluminium deck (was (335, 60)). The pocket is under the cup's 3.0 mm floor, with 0.9 mm over it.
+- **The tray (P06) and the cup block (P08) reach back to deck y 275,** over the y 270 slot row, with a
+  second pair of pockets there: the tray is 15 mm deeper (y 220–275, the full 21.5 mm height; the bus
+  channel still leaves at the back), and the cup block's 3.2 mm base 16 mm deeper (y 216–275). Their
+  back pockets turn a flat toward the back edge. The next slot row forward, y 180, would have needed
+  about 46 mm more.
+- **All 13 pockets pass `deck_keys.py`:** A 6.85 / B 7.57 mm, 2.1 mm deep, walled and roofed, and a
+  key put into each overlaps the part only in its 2.0 mm³ press band.
+- **The deck checks still pass** with the deeper tray and the moved tip waste: no problems in 118
+  tool-down events on the copper deck, 99 on the aluminium deck and 124 on the stirrer deck, and all
+  24 staged fills.
+- **The H2D plate, re-laid out, in PETG** (the *Bambu PETG HF* profile, 245 °C, 70 °C textured PEI):
+  42 pieces, at least 5.1 mm apart, with 14 keys: 12 with the 0.05 mm nub (11 to fit and a spare) and
+  the 2 line-to-line keys. **14.9 h, 381 g** (was 12.6 h, 361 g of PLA). Pauses before z 5.8 at 4.8 h
+  and z 44.8 at 12.45 h, the same layers. Left nozzle; the right one gives the same plate.
+- **The fit in the PETG G-code is the PLA slice's:** nubs A 6.944 / B 7.665 mm, the 11 pockets
+  A 6.843–6.850 / B 7.564–7.569 mm, a 0.047–0.050 mm press a side. The 20 magnet pockets are open
+  before their pause and covered after it, and the 11 key pockets are open and roofed.
+- **What PETG changes:** the keys are untested in PETG (Ben's were PLA), and PETG is less stiff, so
+  the press and the latch hold with less force; the magnets sit over a 70 °C bed instead of 55 °C;
+  PETG oozes during a pause, so wipe the nozzle before resuming. Measurements for each are above.
+- **The deck, rendered:** `bom/cad/render_deck_keys.py` → `bom/cad/deck-keys-3d.png`.
+- **Files:** `bom/cad/deck_keys.py` (pockets; PETG density in the hold-down estimate), `cad_build_parts.py`,
+  `copper/cad/cad_cu_cell.py` and their STEP/STL/JSON outputs; `copper/deck_cu.py`, `plot_deck_layout.py`
+  and the three deck checks; `bom/h2d/make_h2d_plate.py` and its outputs; the READMEs, `bom.csv` and
+  the guides.
 
 ### 2026-11-30: the clip-in deck keys on the H2D plate
 

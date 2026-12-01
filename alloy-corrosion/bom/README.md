@@ -87,15 +87,17 @@ There are 19 printed parts, counting the deck keys (P19, 2026-11-09): about 0.5 
 below laid out on four A1 mini plates (plus an optional fifth for P14, cut in two), sliced, with
 the magnet pauses set (2026-11-06).
 
-**To print it all at once on the H2D in PLA,** use [`h2d/`](h2d/README.md): one sliced plate with
+**To print it all at once on the H2D in PETG,** use [`h2d/`](h2d/README.md): one sliced plate with
 every part below except P11, P13, P14 and the tip fit strip, which the lab already has or doesn't
-need (2026-11-06).
+need (2026-11-06; in PETG since 2026-12-01, when Ben said the lab will print it all in PETG).
 
 **Deck keys (2026-11-09):** every part that sits on the deck (P06, P08–P11) has press-fit key pockets
 underneath, and P19 is the key that drops into a PandaDeck slot. [`deck-keys.md`](deck-keys.md) has
 where each one goes and what moved to make room. The tray is now 2 mm taller, with the coupon face at
 deck z 22. **Since 2026-11-30 P19 is byu-vcl's clip-in key** (byu-vcl#354), which fits the slot
-better and clips under the deck; the pockets didn't change.
+better and clips under the deck; the pockets didn't change. **Since 2026-12-01 the tray and the cup
+block take four keys each,** reaching back to y 270's slot row, and the tip waste cup is centred on its
+key, so 13 keys in all.
 
 PETG for anything that touches liquid, at 100 % infill or with four walls around every wetted bore;
 0.12–0.16 mm layers. Print orientation, magnet pauses and post-processing for the cell parts are in
@@ -109,10 +111,10 @@ same rules. The cup block pauses at z 44.6 for its six magnets, same pole up as 
 | P03 | Well lid v2 for AS568-006 (main wells) | [STEP](cad/well_lid_v2_006.step) · [STL](cad/well_lid_v2_006.stl) | 5 | both | PETG 100% infill. USE THIS NOT copper/cad/well_lid (0.2 mm ceiling, see README), bottom face on the bed, pause at z 5.6 for the two magnets, four stations plus a spare |
 | P04 | Well lid v2 for AS568-008 (calibration well; 0.157 cm2) | [STEP](cad/well_lid_v2_008.step) · [STL](cad/well_lid_v2_008.stl) | 1 | Cu | PETG 100% infill. copper calibration only (copper/protocol.md section 5) |
 | P05 | Well lid v2 for AS568-010 (calibration well; 0.289 cm2) | [STEP](cad/well_lid_v2_010.step) · [STL](cad/well_lid_v2_010.stl) | 1 | Cu | PETG 100% infill. copper calibration only |
-| P06 | Coupon tray: 4 stations; WE and pad spring pins; M3 inserts; bus channels | [STEP](../copper/cad/coupon_tray.step) · [STL](../copper/cad/coupon_tray.stl) | 1 | both | PETG. 105 x 40 x 21.5 mm at deck x 170-275, y 220-260, pocket faces must be flat (they set the coupon face height z 22), two deck-key pockets under the front edge (2026-11-09: 2 mm taller for the 16 mm P75 pins) |
+| P06 | Coupon tray: 4 stations; WE and pad spring pins; M3 inserts; bus channels | [STEP](../copper/cad/coupon_tray.step) · [STL](../copper/cad/coupon_tray.stl) | 1 | both | PETG. 105 x 55 x 21.5 mm at deck x 170-275, y 220-275, pocket faces must be flat (they set the coupon face height z 22), four deck-key pockets, two under each long edge (2026-11-09: 2 mm taller for the 16 mm P75 pins; 2026-12-01: 15 mm deeper for the back pair) |
 | P07 | Shims 1 mm and 3 mm (under thinner pieces) | [1 mm STEP](../copper/cad/shim_1mm.step) · [3 mm STEP](../copper/cad/shim_3mm.step) | 4 + 4 | both | PETG. keeps every coupon face at deck z 22 |
-| P08 | Cup block: rinse 2 (ASW); rinse 1 (DI); park cup; each with the lid's 16 mm boss | [STEP](cad/cup_block_3.step) · [STL](cad/cup_block_3.stl) | 1 | both | PETG (4 walls around the bores). cups at deck (30/60/90, 245), seat z 45 as in the deck check, pause at z 44.6 for six magnets (same pole up), the aluminium plan uses the 60 and 90 positions; base reaches forward to y 216 for its two deck keys |
-| P09 | Tip waste cup (30 mm; top z 50) | [STEP](cad/tip_waste_cup.step) · [STL](cad/tip_waste_cup.stl) | 1 | both | PETG or PLA. copper deck (385, 150), aluminium deck (335, 60), one deck key |
+| P08 | Cup block: rinse 2 (ASW); rinse 1 (DI); park cup; each with the lid's 16 mm boss | [STEP](cad/cup_block_3.step) · [STL](cad/cup_block_3.stl) | 1 | both | PETG (4 walls around the bores). cups at deck (30/60/90, 245), seat z 45 as in the deck check, pause at z 44.6 for six magnets (same pole up), the aluminium plan uses the 60 and 90 positions; base reaches forward to y 216 and back to y 275 for its four deck keys (the back pair since 2026-12-01) |
+| P09 | Tip waste cup (30 mm; top z 50) | [STEP](cad/tip_waste_cup.step) · [STL](cad/tip_waste_cup.stl) | 1 | both | PETG or PLA. copper deck (387.5, 135), aluminium deck (337.5, 45), one deck key under its centre (since 2026-12-01; it was (385, 150) and (335, 60), 15.2 mm off its key) |
 | P10 | Tube rack 2 x 8 for open 0.5 mL tubes | [STEP](cad/tube_rack_2x8.step) · [STL](cad/tube_rack_2x8.stl) | 1 | both | PETG or PLA. deck x 170-266, y 28-62, tubes at x 176 + 12k, y 36 / 54 (8 mm back since 2026-11-09, for its deck keys), set hole_d from the fit strip (P12) first |
 | P11 | Second 2 x 15 tip rack (138 x 20 mm) | [STEP](cad/tip_rack_2x15.step) · [STL](cad/tip_rack_2x15.stl) | 1 | both | PETG or PLA. Or, preferred: a second rack 1, [STEP](cad/tip_rack_1_20ul.step) · [STL](cad/tip_rack_1_20ul.stl) ([tip-rack-1.md](tip-rack-1.md); Ben's version, exported from his Onshape document), A1 (266.332, 89), A2 (257.832, 89); two deck keys |
 | P12 | Fit-test strips for the tube rack and tip rack holes | [tube STEP](cad/fit_strip_tube.step) · [tip STEP](cad/fit_strip_tip.step) | 1 + 1 | both | PETG or PLA. print on the printer and filament the racks will use |
@@ -122,7 +124,7 @@ same rules. The cup block pauses at z 44.6 for its six magnets, same pole up as 
 | P16 | Bench cell clamp plate: coupon pocket; WE spring pin; 4 x M3 x 8 in 5 mm counterbores | [STEP](cad/bench_cell_clamp.step) · [STL](cad/bench_cell_clamp.stl) | 1 | Cu | PETG.  |
 | P17 | Bench cell loose cover: holes for a 10 mm graphite counter and a 6 mm reference; a spare; a vent | [STEP](cad/bench_cell_cover.step) · [STL](cad/bench_cell_cover.stl) | 1 | Cu | PETG or PLA.  |
 | P18 | Electrode cap with the AS568-016 radial seal (fallback only) | [STEP](../copper/cad/electrode_cap_oring.step) · [STL](../copper/cad/electrode_cap_oring.stl) | 0 | both | PETG 100% infill. print only if the clearance cap loses too much water on the bench (copper/cad/README.md finding 1) |
-| P19 | Deck key, clip-in (byu-vcl#354): a 10.4 x 24.8 mm pill for a PandaDeck slot, latch arms that clip under the deck, and a nub that presses 0.05 mm into a part's pocket | [STEP](cad/deck_clip_key.step) · [STL](cad/deck_clip_key.stl); line to line, in case a pocket prints tight: [STEP](cad/deck_clip_key_0.00.step) · [STL](cad/deck_clip_key_0.00.stl) | 9 | both | PETG or PLA, 3 walls, 20 % infill. latch end down, nub up; 2 each for P06, P08, P10, P11 and 1 for P09; push up from below to unclip ([deck-keys.md](deck-keys.md)) |
+| P19 | Deck key, clip-in (byu-vcl#354): a 10.4 x 24.8 mm pill for a PandaDeck slot, latch arms that clip under the deck, and a nub that presses 0.05 mm into a part's pocket | [STEP](cad/deck_clip_key.step) · [STL](cad/deck_clip_key.stl); line to line, in case a pocket prints tight: [STEP](cad/deck_clip_key_0.00.step) · [STL](cad/deck_clip_key_0.00.stl) | 13 | both | PETG or PLA, 3 walls, 20 % infill. latch end down, nub up; 4 each for P06 and P08, 2 each for P10 and P11, and 1 for P09; push up from below to unclip ([deck-keys.md](deck-keys.md)). Ben's tested keys were PLA; the H2D plate's are PETG |
 
 
 ## 2. What to buy

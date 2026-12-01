@@ -243,14 +243,14 @@ def hold_down():
     also hook under the deck, as long as each nub stays in its pocket). When the capper lifts the electrode
     cap off a lid or a cup, the two hold-down magnets pull up on that part and the cap's two spring pins push down on it
     (../../copper/cad/cad_check.json). Estimate whether the tray or the cup block tips up at the station the
-    cap leaves, about the far edge of its footprint. Printed masses: PLA 1.24 g/cm3; 100 % parts solid, the
+    cap leaves, about the far edge of its footprint. Printed masses: PETG 1.27 g/cm3 (PLA, 1.24, until 2026-12-01); 100 % parts solid, the
     rest a 0.8 mm shell plus 15 % infill. Loads: estimates from the BOM, listed below."""
     import trimesh
     chk = json.loads((HERE.parents[1] / "copper" / "cad" / "cad_check.json").read_text())["recommended_clearance_cap"]["hold_down"]
     mag_lo, mag_hi = chk["two_magnets_N"]
     pins = 0.59                                    # 2 x CPG-37 at 30 gf (B06), mid-stroke
     up = (round(mag_lo - pins, 2), round(mag_hi - pins, 2))
-    rho, shell, g = 1.24, 0.08, 9.81e-3            # g/cm3, cm, N per g
+    rho, shell, g = 1.27, 0.08, 9.81e-3            # PETG g/cm3, cm, N per g
 
     def printed(stl, solid):
         m = trimesh.load(HERE.parents[1] / stl, force="mesh")
@@ -264,7 +264,7 @@ def hold_down():
                  "3 Cu-Ni coupons, 6 mm": 3 * coupon_g, "PTFE blank": 3.8, "8 M3 x 8 screws and 8 inserts": 9.6,
                  "12 P75 pins and the wires": 3.2}
     cup_load = {"cup block (100 %)": cup_g, "six magnets": 1.1, "two rinse cups filled": 3.9}
-    out = {"cap_pull_up_N": up, "assumptions": {"pins_push_down_N": pins, "pla_g_cm3": rho, "shell_mm": 10 * shell}}
+    out = {"cap_pull_up_N": up, "assumptions": {"pins_push_down_N": pins, "petg_g_cm3": rho, "shell_mm": 10 * shell}}
     for name, load, bounds, xs in (("coupon_tray", tray_load, tb, (185.0, 210.0)), ("cup_block_3", cup_load, cb, (90.0, 60.0))):
         w = sum(load.values()) * g
         x0, x1 = bounds[0][0], bounds[1][0]

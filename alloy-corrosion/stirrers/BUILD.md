@@ -26,7 +26,7 @@ of Ben's 2026-10-02 calibration (mm; origin front-left, +y away from you), to be
 
 ## 1. Print
 
-1. **Corrosion parts, in PLA:** the one H2D plate in [`../bom/h2d/`](../bom/h2d/README.md) (11.4 h,
+1. **Corrosion parts, in PETG since 2026-12-01:** the one H2D plate in [`../bom/h2d/`](../bom/h2d/README.md) (14.9 h,
    without the vial caps and tip rack the lab already has; check the fits after it prints), or
    plates 1–4 of [`../bom/a1-mini/`](../bom/a1-mini/README.md). Plate 1
    first: its cap-over-boss and fit-strip checks decide whether the others print as they are.
@@ -141,14 +141,14 @@ says. Tip rack 1 stays where it is. Then, from the back of the deck to the front
 
 | Item | Where (deck x, y) | Notes |
 | --- | --- | --- |
-| Coupon tray (P06) | x 170–275, y 220–260; S1–S4 at x 185 / 210 / 235 / 260, y 240 | S1–S3 the pieces, S4 the PTFE blank |
+| Coupon tray (P06) | x 170–275, y 220–275 (15 mm deeper since 2026-12-01, for a second pair of keys); S1–S4 at x 185 / 210 / 235 / 260, y 240 | S1–S3 the pieces, S4 the PTFE blank |
 | Cup block (P08) | cups at (30, 245), (60, 245), (90, 245) | rinse 2 (ASW), rinse 1 (DI), park |
 | **Stirrers A–D** | vials at x ≈ 76; y 45, 90, 135, 180 (bases x 51.5–100.5, 44 mm deep) | keys in the slot pair either side of x 76. A at the front, cable forward; B–D with the −X wall to the left |
 | **Tip rack 1** (Ben's) | unmoved: A1 (291.332, 89), A2 (282.832, 89) | |
 | **Tip rack 2** (P11) | **A1 (266.332, 89), A2 (257.832, 89)**: one slot column (25 mm) left of rack 1, 5 mm gap | was planned at x 99.5–108 |
 | 9-position holder | x 318: **DI water at y 35, 1 M HNO₃ at y 68**; the rest empty | from y 101 back, drawing from it would put the capper on tip rack 2 |
 | Tube rack (P10) | x 170–266, y 28–62 (8 mm back since 2026-11-09, for its deck keys) | open each lid fully, hanging over the edge |
-| Tip waste (P09) | (385, 150) | |
+| Tip waste (P09) | (387.5, 135), centred on its deck key since 2026-12-01 (was (385, 150)) | |
 
 **What goes in the stirred vials** (20 mL VOA vials with magnetic caps, a 15 × 6 mm bar and the
 spacer in each):
@@ -169,8 +169,9 @@ the draw height on a filled vial so the tip is well under the surface and well a
 path the head or its cables sweep, to the hub at the Uno. A's goes forward from y 23. B, C and D's
 go left from x 51.5.
 
-**Key the corrosion parts in** (since 2026-11-09 they have deck keys, and since 2026-11-30 the clip-in
-keys of byu-vcl#354: [`../bom/deck-keys.md`](../bom/deck-keys.md)), and tape the tray and the cup block down
+**Key the corrosion parts in** (since 2026-11-09 they have deck keys, since 2026-11-30 the clip-in
+keys of byu-vcl#354, and since 2026-12-01 four under the tray and four under the cup block:
+[`../bom/deck-keys.md`](../bom/deck-keys.md)), and tape the tray and the cup block down
 as well with thin tape, as [`../build-guide.md` §4](../build-guide.md#4-on-the-deck) says, until bench test 1
 shows the keys hold them. The electrode cap's magnets pull up on those two.
 

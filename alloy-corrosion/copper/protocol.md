@@ -120,7 +120,7 @@ Deck positions used below (all proposals, to be re-jogged):
 | Rinse cups and park cup (4 mL vials) | (30, 245), (60, 245), (90, 245) | rinse 2: ASW; rinse 1: DI water; park: the reference's storage solution |
 | Tube rack, 2 × 8 open 0.5 mL tubes | x 176 + 12k, y 36 / 54 (8 mm back since 2026-11-09, for the deck keys) | one tube per well, plus the stock blanks |
 | Tip racks | rack 1 Ben's, A1 (291.332, 89); rack 2 A1 (108, 89) | at least 17 tips a night |
-| Tip waste | (385, 150) | moved, because the full holder now covers (335, 40) |
+| Tip waste | (387.5, 135) | moved, because the full holder now covers (335, 40); centred on its deck key since 2026-12-01 (was (385, 150)) |
 
 ## 3. Electrolyte
 

@@ -695,32 +695,32 @@
   ],
   "assumptions": {
    "pins_push_down_N": 0.59,
-   "pla_g_cm3": 1.24,
+   "petg_g_cm3": 1.27,
    "shell_mm": 0.8
   },
   "coupon_tray": {
    "loads_g": {
-    "tray (15 % infill)": 40.5,
-    "4 lids, 100 %, with magnets and pins": 26.9,
+    "tray (15 % infill)": 41.5,
+    "4 lids, 100 %, with magnets and pins": 27.5,
     "3 Cu-Ni coupons, 6 mm": 62.9,
     "PTFE blank": 3.8,
     "8 M3 x 8 screws and 8 inserts": 9.6,
     "12 P75 pins and the wires": 3.2
    },
-   "weight_N": 1.44,
-   "tips_at_x_185_above_N": 0.84,
-   "tips_at_x_210_above_N": 1.16,
+   "weight_N": 1.46,
+   "tips_at_x_185_above_N": 0.85,
+   "tips_at_x_210_above_N": 1.18,
    "holds_without_help": false
   },
   "cup_block_3": {
    "loads_g": {
-    "cup block (100 %)": 98.6,
+    "cup block (100 %)": 101.0,
     "six magnets": 1.1,
     "two rinse cups filled": 3.9
    },
-   "weight_N": 1.02,
-   "tips_at_x_90_above_N": 0.62,
-   "tips_at_x_60_above_N": 1.02,
+   "weight_N": 1.04,
+   "tips_at_x_90_above_N": 0.63,
+   "tips_at_x_60_above_N": 1.04,
    "holds_without_help": false
   }
  }

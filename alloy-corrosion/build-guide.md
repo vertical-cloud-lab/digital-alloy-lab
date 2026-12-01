@@ -26,8 +26,9 @@ It changes §4's table, and adds a staging move to every protocol.
 keys that drop into the PandaDeck's slots, as on the stir modules. Making room for them made the tray
 2 mm taller (coupon face at z 22) and moved the tube rack's rows 8 mm back. **Since 2026-11-30 the
 keys are byu-vcl's clip-in key** (byu-vcl#354): a 10.4 mm pill that fits the slot, latch arms that
-clip under the deck, and the same 0.05 mm press into the part. See
-[`bom/deck-keys.md`](bom/deck-keys.md), and §4 below.
+clip under the deck, and the same 0.05 mm press into the part. **Since 2026-12-01 the tray and the
+cup block reach back to y 275 for four keys each, and the tip waste cup is centred on its key,** at
+(387.5, 135). See [`bom/deck-keys.md`](bom/deck-keys.md), and §4 below.
 
 **Which deck.** On 22 October Sterling put copper corrosion first for the CubXL
 ([byu-vcl#298](https://github.com/vertical-cloud-lab/byu-vcl/issues/298#issuecomment-6352253304)),
@@ -56,11 +57,11 @@ in the stocks, the cups in use, station S4 and the tip waste.
 sliced plates, plus an optional fifth, with the magnet pauses set. Its README says what changes
 with PLA (2026-11-06).
 
-**On the H2D in PLA, all at once:** [`bom/h2d/`](bom/h2d/README.md) has every part the lab doesn't
-already have (no vial caps, tip rack, vial holder or stirrer prints) on one sliced plate: 28 pieces,
-11.4 h, with both magnet pauses set. Check the fits after it prints (2026-11-06). Since 2026-11-09 the
-plate has the keyed parts and ten deck keys, and since 2026-11-30 they are the clip-in keys: 38 pieces,
-12.6 h, 361 g.
+**On the H2D in PETG, all at once:** [`bom/h2d/`](bom/h2d/README.md) has every part the lab doesn't
+already have (no vial caps, tip rack, vial holder or stirrer prints) on one sliced plate, with both
+magnet pauses set. Check the fits after it prints (2026-11-06). Since 2026-11-30 its keys are the
+clip-in keys, and **since 2026-12-01 it is PETG** (Bambu PETG HF, 70 °C textured PEI), with the
+four-key tray and cup block and 14 keys: 42 pieces, 14.9 h, 381 g. It was PLA.
 
 For every part ([`copper/cad/README.md`](copper/cad/README.md#printing-and-assembly)): PETG for
 anything that touches liquid, 0.12–0.16 mm layers, 100 % infill for the lids and the cap (four
@@ -93,7 +94,7 @@ parts come to about 0.48 kg.
 | P14 | 9-position 20 mL holder (PANDA-BEAR's file) | 1 | only if the deck has no full holder yet | — |
 | P04, P05 | Well lids v2, AS568-008 and -010 | 1 each | as P03 | as P03 |
 | P15–P17 | Bench cell body, clamp and cover | 1 each | body floor down; leak-test it with DI water overnight | — |
-| P19 | Deck keys, clip-in, 0.05 mm press (plus two line to line, in case a pocket prints tight) | 7 (9 with P11) | latch end down, nub up, 3 walls, 20 % infill | — |
+| P19 | Deck keys, clip-in, 0.05 mm press (plus two line to line, in case a pocket prints tight) | 11 (13 with P11) | latch end down, nub up, 3 walls, 20 % infill | — |
 
 P04 and P05 are the copper calibration's larger wells, run on the CubXL. P15–P17 are the 1 cm²
 bench cell they are compared with
@@ -176,9 +177,9 @@ carriage.
    and two per station under the lid's brass pins. That is 12 in all. They are 16 mm long
    ([`build-animation/parts-check.md`](build-animation/parts-check.md)), so the tray was made 2 mm
    taller on 2026-11-09. A WE pin's tail now ends 1 mm above the deck, inside its bus channel.
-3. **Press the two deck keys (P19) into the pockets under the front edge,** triangle to triangle
-   ([`bom/deck-keys.md`](bom/deck-keys.md#fitting-them)). The tray's pockets are turned 180° from the
-   other parts', so its keys go in the other way round.
+3. **Press the four deck keys (P19) into the pockets underneath,** triangle to triangle
+   ([`bom/deck-keys.md`](bom/deck-keys.md#fitting-them)): two under the front edge, two under the back.
+   The front pockets are turned 180° from every other pocket, so their keys go in the other way round.
 4. **Wire the pins** in the 4 × 3 mm channels underneath with 26 AWG silicone wire (B16): the
    four working-electrode pins on one wire, the four reference pads on another, the four counter
    pads on a third. The cap is only ever on one station, so three wires serve all four. They leave
@@ -220,13 +221,13 @@ corrected ones are in [`bom/tip-rack-1.md`](bom/tip-rack-1.md#where-the-rest-of-
 
 | Item | Where (x, y) | Copper | Aluminium |
 | --- | --- | --- | --- |
-| Coupon tray (P06) | x 170–275, y 220–260; S1–S4 at x 185 / 210 / 235 / 260, y 240 | S1–S3 pieces; S4 the PTFE blank | four pieces |
+| Coupon tray (P06) | x 170–275, y 220–275 (15 mm deeper since 2026-12-01, for its back keys); S1–S4 at x 185 / 210 / 235 / 260, y 240 | S1–S3 pieces; S4 the PTFE blank | four pieces |
 | 9-position 20 mL holder | x 318; vials at y 35 + 33k | y 35 spare (FeSO₄, non-sulfide nights only); 68 1 M trace-metal HNO₃; 101 ASW; 134 ASW + 10 mg/L S; 167 ASW + 0.1 mg/L S; 200 DI water; **233 and 266 empty** | 101 0.6 M, 134 0.06 M and 167 0.006 M NaCl; 200 DI water |
 | Cup block (P08) | cups at (30, 245), (60, 245), (90, 245) | rinse 2 (ASW), rinse 1 (DI), park | rinse (60) and park (90) |
 | Tube rack (P10) | x 170–266, y 28–62; tubes at x 176 + 12k, y 36 and 54 | one tube per well, plus the stock blanks | one tube per spot |
 | Tip rack 1 | Ben's, unmoved: A1 (291.3, 89) | | |
 | Tip rack 2 (a second rack 1, [`tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step); or P11) | A1 (266.332, 89), A2 (257.832, 89): keyed one slot column left of rack 1, as on the stirrer deck | | |
-| Tip waste (P09) | | (385, 150) | (335, 60): its key needs a slot, so not (335, 40) |
+| Tip waste (P09) | | (387.5, 135), centred on its key since 2026-12-01 (was (385, 150)) | (337.5, 45), centred on its key (was (335, 60), and (335, 40) before the keys) |
 | Potentiostat | x 0–80, y 290–330, outside the working volume | | |
 
 The copper vials at y 233 and 266 stay empty because they sit under the bare pipette while the

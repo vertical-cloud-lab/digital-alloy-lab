@@ -1,10 +1,29 @@
-# Printing the corrosion setup on the H2D: one plate, in PLA
+# Printing the corrosion setup on the H2D: one plate, in PETG
 
 On [#180](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/180) (2026-11-06) Ben asked
 whether all the parts would print at once on the H2D. He left out what the lab already has: the vial
-caps, a tip rack, the stir modules and a vial rack. **Everything else fits on one H2D plate:** 38
+caps, a tip rack, the stir modules and a vial rack. **Everything else fits on one H2D plate:** 42
 pieces, laid out, checked and sliced by [`make_h2d_plate.py`](make_h2d_plate.py). **Nothing has been
 printed yet.** Times and grams are Bambu Studio's estimates.
+
+**Re-sliced 2026-12-01 in PETG, with four keys under the tray and the cup block,** for Ben on
+[#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264)
+([`../deck-keys.md`](../deck-keys.md#where-they-go)):
+- **The tray (P06) is 15 mm deeper and the cup block's base (P08) 16 mm deeper,** both now reaching
+  back to deck y 275, over the y 270 slot row. Each has a second pair of key pockets there, so 4 keys.
+- **The tip waste cup (P09) is centred on its key.** The cup moved on the deck, to (387.5, 135); its
+  key was 15.2 mm off its centre before.
+- **14 keys:** 12 with the 0.05 mm nub (11 to fit and a spare) and the 2 line-to-line keys.
+- **PETG:** the *Bambu PETG HF* profile, 245 °C on a 70 °C textured PEI plate. It was PLA.
+- **It still fits, re-laid out:** 42 pieces, at least 5.1 mm apart, inside x 35–318 and y 20–312.4.
+  **14.9 h and 381 g** (was 12.6 h and 361 g of PLA). Pause 1 comes at 4.8 h and pause 2 at 12.45 h,
+  at the same layers as before.
+- **The key fit is unchanged in the sliced G-code:** the 0.05 mm nubs are A 6.944 / B 7.665 mm and
+  the 11 pockets on the plate A 6.843–6.850 / B 7.564–7.569 mm, a 0.047–0.050 mm press a side.
+- The other checks pass as before: every extrusion is inside x 35.2–317.8 mm, within the left
+  nozzle's reach; the 20 magnet pockets are 2.26 mm from the nearest plastic before their pause and
+  0.17–0.19 mm after it; the 11 key pockets are open at mid-depth and roofed above. Sliced for the
+  right nozzle instead, it is the same plate in 14.9 h.
 
 **Re-sliced 2026-11-09 with deck keys** ([`../deck-keys.md`](../deck-keys.md)), for Ben on #180:
 - the tray, cup block, tube rack and tip waste cup now have key pockets underneath;
@@ -53,16 +72,16 @@ It was 28 pieces, 11.4 h and 326 g.
 | --- | --- |
 | **Print this** | [`h2d-corrosion-all.gcode.3mf`](h2d-corrosion-all.gcode.3mf), already sliced |
 | **To change something** | the Bambu Studio project [`h2d-corrosion-all.3mf`](h2d-corrosion-all.3mf) |
-| Pieces | 38 |
-| Time | **12.6 h** |
-| PLA | **361 g** (119 m) |
-| Pause 1 | before the z 5.8 layer, **4.25 h in**: 14 magnets, two in each of the 7 lids |
-| Pause 2 | before the z 44.8 layer, **10.7 h in**, with 1.9 h left: 6 magnets in the cup block |
+| Pieces | 42 |
+| Time | **14.9 h** |
+| PETG | **381 g** (124 m), *Bambu PETG HF* profile |
+| Pause 1 | before the z 5.8 layer, **4.8 h in**: 14 magnets, two in each of the 7 lids |
+| Pause 2 | before the z 44.8 layer, **12.45 h in**, with 2.5 h left: 6 magnets in the cup block |
 | Nozzle | sliced for the **left** nozzle, 0.4 mm standard; the right one also works (checked) |
 
-**Start it in the morning.** The second pause comes 10.7 h in. Started at 7:00, the print reaches pause
-1 at about 11:15 and pause 2 at about 17:40, and ends at about 19:35. The printer waits at each pause
-until someone presses *Resume*.
+**Start it early.** The second pause comes 12.45 h in. Started at 6:00, the print reaches pause 1 at
+about 10:50 and pause 2 at about 18:30, and ends at about 21:00. The printer waits at each pause
+until someone presses *Resume*, so a late pause only makes the print longer.
 
 ## What's on the plate
 
@@ -82,7 +101,7 @@ until someone presses *Resume*.
 | P15 | Bench cell body | 1 | 100 % |
 | P16 | Bench cell clamp plate | 1 | 15 % |
 | P17 | Bench cell cover | 1 | 15 % |
-| P19 | Deck key, clip-in, 0.05 mm press: 7 to fit and a spare | 8 | 20 %, 3 walls |
+| P19 | Deck key, clip-in, 0.05 mm press: 11 to fit and a spare | 12 | 20 %, 3 walls |
 | P19 | Deck key, clip-in, line to line: in case a pocket prints tight | 2 | 20 %, 3 walls |
 
 These are the BOM's quantities ([`../README.md` §1](../README.md#1-what-to-print)), and the same
@@ -103,7 +122,7 @@ parts, orientations and infill as the A1 mini plates.
 
 - The H2D's bed is 350 × 320 mm. Each nozzle reaches 325 mm of the width: the left nozzle x 0–325,
   the right one x 25–350.
-- The parts' footprints add up to 364 cm², under 40 % of the 300 × 320 mm that both nozzles reach.
+- The parts' footprints add up to 404 cm², 42 % of the 300 × 320 mm that both nozzles reach.
 - Every part sits at least 5 mm inside the area both nozzles reach, so the plate prints from either
   nozzle. Every part is also clear of the H2D's nozzle-wrap detection zone at the back
   (x 145–256, y 310–320).
@@ -111,35 +130,41 @@ parts, orientations and infill as the A1 mini plates.
 - The tallest part, the bench cell body (P15), is 90 mm, well under the H2D's 325 mm.
 
 The lids are in the front row, so they're easy to reach at the first pause. The cup block is right
-behind them, in front of the taller bench cell body, for the second pause.
+behind them, at the front left, in front of the taller bench cell body, for the second pause. The keys
+are at the back right, away from both.
 
 ## Printing it
 
 1. Open [`h2d-corrosion-all.gcode.3mf`](h2d-corrosion-all.gcode.3mf) in Bambu Studio and send it to
    the H2D.
 2. Check that the left nozzle is a 0.4 mm standard one, which is what the file was sliced for. When it
-   asks which spool to use, pick a PLA on the **left nozzle's** side.
-3. **If your PLA is on the right side,** open the project [`h2d-corrosion-all.3mf`](h2d-corrosion-all.3mf)
+   asks which spool to use, pick a PETG on the **left nozzle's** side.
+3. **If your PETG is on the right side,** open the project [`h2d-corrosion-all.3mf`](h2d-corrosion-all.3mf)
    instead, set the filament to the right nozzle, and slice again. The script's check does that:
-   12.6 h, the same 361 g, both pauses in place, and every extrusion inside the right nozzle's
+   14.9 h, the same 381 g, both pauses in place, and every extrusion inside the right nozzle's
    reach.
 
 It was sliced in Bambu Studio 02.09.01.70 with:
 - printer: H2D, 0.4 mm standard nozzles on both sides;
-- plate: textured PEI, at 55 °C (the H2D's PLA profile; the A1 mini's is 65 °C);
-- filament: the *Bambu PLA Basic* profile, at 220 °C;
+- plate: **textured PEI, at 70 °C** (the PETG profile's). Not the smooth or cool plate: PETG can bond to
+  smooth PEI hard enough to tear it;
+- filament: the *Bambu PETG HF* profile, at 245 °C;
 - process: *0.20mm Standard @BBL H2D*.
 
-With a high-flow nozzle, a different plate or another PLA, open the project, select yours and slice
-again. The project keeps the per-part infill, the scarf seams and both pauses. The sliced file has no
-preview picture, because the slicer ran without a display.
+**If the spool isn't Bambu PETG HF,** open the project, select its profile, and slice again. For a
+PETG with no profile of its own, *Generic PETG @BBL H2D* is the cautious choice: 255 °C, and slower,
+at 12 mm³/s against PETG HF's 25. The project keeps the per-part infill, the scarf seams and both
+pauses, and the layer heights, so the pauses stay at the same layers. The sliced file has no preview
+picture, because the slicer ran without a display.
 
 **At each pause:**
 1. Drop a 4 × 2 mm magnet (B08) into each pocket, **with the same pole up in every part**: 14 in the
    lids at pause 1, 6 in the cup block at pause 2.
 2. Make sure each magnet sits fully down, and fix it with a small drop of cyanoacrylate so the
    nozzle can't pull it out.
-3. Press *Resume*.
+3. **Wipe the nozzle before you resume** if a string or blob of PETG hangs from it. PETG oozes more
+   than PLA while the printer waits, and a blob can land on a magnet's cover layer.
+4. Press *Resume*.
 
 `make_h2d_plate.py` checked both pauses in the sliced G-code. In the last layer before each pause,
 the nearest plastic is 2.26 mm from each pocket's centre, which is the wall around the Ø4.1 mm
@@ -173,26 +198,34 @@ fits afterwards, and reprint only a part that fails.
      go in with thumb pressure, sit flat, and stay in when the tray is lifted.
    - **If it won't go in by hand,** use a line-to-line key there, with a drop of CA in the pocket.
      If several pockets are tight, set `KEY_PRESS` in [`../cad/deck_keys.py`](../cad/deck_keys.py),
-     rerun it, and reprint the keys. Eight take about an hour.
+     rerun it, and reprint the keys. Eight took 55 min on the A1 mini on #354.
+   - **These keys are PETG, and the ones Ben tested on #354 were PLA.** PETG is less stiff, so the
+     same 0.05 mm press grips with less force, and the latch clips in and holds with less. Check
+     that a key stays in the tray when the tray is lifted, and that a part with its keys clipped
+     in doesn't lift off the deck by hand.
    - **Then try one key alone in a deck slot.** It should drop in without rocking and clip under
      the deck. Push it up from below to take it out.
 
-To check the fits before committing 12 hours, delete everything in the project except one P03 lid,
-one cap, one carrier and the tube strip, and print just those first.
+To check the fits before committing 15 hours, delete everything in the project except one P03 lid,
+one cap, one carrier, the tube strip and two keys, and print just those first, in the same PETG.
 
 The rest of the post-processing and assembly is in
 [`../../build-guide.md` §2](../../build-guide.md#2-post-process-and-assemble).
 
-## PLA, and the other print choices
+## PETG, and the other print choices
 
-These are the same as on the A1 mini plates; [`../a1-mini/README.md`](../a1-mini/README.md#what-differs-from-the-bom)
-explains each.
-- **PLA, not the BOM's PETG.** Keep the parts below about 50 °C: no hot water and no dishwasher.
-  Recheck the cap's fit after weeks of soaking. Use plain white, black or natural PLA, not blue or
-  green (their pigment is usually copper phthalocyanine, and copper is what the ICP-MS measures), and
-  not metallic or silk PLA.
-  - To print in PETG instead, pick a PETG profile in the project and slice again. The layer height,
-    and so the pause heights, stay the same.
+These are the same as on the A1 mini plates, apart from the filament;
+[`../a1-mini/README.md`](../a1-mini/README.md#what-differs-from-the-bom) explains each.
+- **PETG, as the BOM asks, since 2026-12-01.** Ben said the lab will print it all in PETG. PETG
+  takes up less water than PLA and softens near 80 °C instead of 60 °C, so the lids, cups and cap
+  keep their fit better in seawater. Use plain white, black or natural PETG, not blue or green
+  (their pigment is usually copper phthalocyanine, and copper is what the ICP-MS measures).
+  - **Check the magnets after the print.** The bed is at 70 °C instead of PLA's 55 °C, and the lids'
+    magnets sit 3.6–5.6 mm above it for the last 10 hours of the print. They are N52, the grade
+    that loses strength at the lowest temperature: about 80 °C is the usual limit, and less for
+    thin discs like these. Bench test 1 measures the pull; compare a lid's magnets with a loose
+    one from the bag on a steel disc. If they come out weak, print the lids again at a 60 °C bed.
+  - **The keys are PETG too,** and untested in PETG (see the fit checks above).
 - **100 % infill only where the BOM asks for it:** the lids, caps, carriers, cup block and bench cell
   body.
 - **0.20 mm layers,** so that the lid's counterbore, its neck and both pause heights fall on layer
