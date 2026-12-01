@@ -114,13 +114,14 @@ reprinting or re-slicing. Only the coordinates in the CubOS deck file change. On
 | Cups: rinse 2, rinse 1, park | (30, 245), (60, 245), (90, 245) | (29.95, **243.13**), (59.95, 243.13), (89.95, 243.13) |
 | ICP-MS tubes | x 176 + 12k, y 36 / 54 | x 175.95 + 12k, y **34.13 / 52.13** |
 | Tip waste | (387.5, 135), centred on its deck key since 2026-12-01 (was (385, 150)) | (387.45, **133.13**) |
-| Stirred vials A–D | x 76, y 45 / 90 / 135 / 180 | x **74.95**, y 43.13 / 88.13 / 133.13 / 178.13 |
+| Stirred vials A–D (under-deck modules since 2026-12-01) | x 75, y 22.5 / 67.5 / 112.5 / 157.5 | x **74.95**, y **20.63 / 65.63 / 110.63 / 155.63** |
 | Tip rack 2, a second print of this rack keyed one column left | A1 (266.33, 89) | A1 **(266.332, 89)**, A2 (257.832, 89), exactly |
 | Tip rack 1, the 9-position holder | taught | unchanged |
 
-- **The stirred vials move 1.05 mm in X, not 0.05.** Their planned x 76 came from the stirrer Ben taught
-  at x 126, not from the grid. Keyed, a stirrer's vial sits midway between two slot columns, at
-  x 74.95 + 25n.
+- **The stirred vials move like the rest.** Since 2026-12-01 they are byu-vcl#348's under-deck modules,
+  planned on the grid at x 75 (the on-deck ones were at x 76, from the stirrer Ben taught at x 126). An
+  under-deck vial sits midway between two slot columns and two slot rows: x 74.95 + 25n,
+  y 20.63 + 45m.
 - **Print rack 2 as a second rack 1 rather than P11,** from [`cad/tip_rack_1_20ul.step`](cad/tip_rack_1_20ul.step).
   Keyed one slot column left of rack 1, its A1 lands at exactly rack 1's minus 25 mm. P11's pockets are
   1.0 mm behind its row A, so it would land with A1 at (266.70, 87.13).
@@ -135,8 +136,8 @@ change the rack's outline, so rerunning it on his version gave the same results:
 | Check | Result |
 | --- | --- |
 | Rigid-head check, 124 tool-down events | **0 problems** |
-| Staged well fills | **24 of 24 pass**. The tip comes no closer than 32.1 mm to a capped vial's axis (keep-out 24 mm), and a carried cap no closer than 34.0 mm (keep-out 28) |
-| Unstaged fills, for comparison | 3 of 24 pass, as before. Keep staging |
+| The under-deck stirrers' slot, footprint and low-head checks ([`../stirrers/deck_stir.py`](../stirrers/deck_stir.py), 2026-12-01) | **0 problems** |
+| The tip over a capped stirred vial at travel height | 34 mm in the model, so the staging move is no longer needed for clearance once a jog confirms it. (On the old on-deck modules, the staged fills all passed and only 3 of 24 unstaged ones did) |
 
 ## Files
 

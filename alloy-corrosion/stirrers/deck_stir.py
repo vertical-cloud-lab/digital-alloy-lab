@@ -67,6 +67,7 @@ PITCH_X, PITCH_Y = 25.0, 45.0
 GRID_X0, GRID_Y0 = 12.5, 0.0
 SLOT_W, SLOT_L = 10.5, 25.0          # as Ben measured them (#354): pills, long axis along Y
 DECK_KEYS = HERE.parent / "bom" / "cad" / "deck_keys.json"
+KEY_SHIFT = (0.0, 0.0)               # ../bom/cad/tip_rack_1.py moves every keyed part onto rack 1's grid
 # Ben's tip rack 1 (Cubware TipRack.stl): two pockets 90 mm apart, 3.86 mm from its A1 column toward A2
 # (deck_keys.py's GRID_EVIDENCE), so in the slots at x 287.5, y 90 and 180.
 OTHER_KEYS = {"tip rack 1 (Ben's)": [(287.5, 90.0), (287.5, 180.0)]}
@@ -100,6 +101,8 @@ CONTENTS = {
     "E": "spare (six-module variant)",
     "F": "spare (six-module variant)",
 }
+# The 2026-11-06 deck, which the build video (../build-animation/render_build.py, 9 November) still draws.
+OLD_ONDECK = {"names": ["A", "B", "C", "D"], "x": 76.0, "y": [45.0, 90.0, 135.0, 180.0], "rim": 63.0 + 4.6}
 CABLE = {"A": "-Y"}  # A is the module built on 2026-11-24, on a 10-28/10-30 base: notch in -Y, so it goes in front
 TIP_KEEPOUT = 24.0   # capped_vial_keepout.py's plan keep-out: 14 mm vial radius + 10 mm
 
@@ -160,7 +163,8 @@ def corrosion_keys():
     d = json.loads(DECK_KEYS.read_text())
     keys = {name: [(p["x"], p["y"]) for p in part["pockets"]] for name, part in d["parts"].items()}
     keys.update(OTHER_KEYS)
-    return keys
+    dx, dy = KEY_SHIFT
+    return {name: [(x + dx, y + dy) for x, y in pts] for name, pts in keys.items()}
 
 
 # --- check 1: the rigid-head rule ---------------------------------------------------------------------
@@ -286,8 +290,12 @@ def travel_check():
     }
 
 
-def run(mods):
+def run(mods, after_layout=None):
+    """All five checks on one set of modules. after_layout() runs once the deck is laid out, before the
+    checks (../bom/cad/tip_rack_1.py uses it to move the keyed parts onto rack 1's grid)."""
     cu_obstacles = apply_layout(mods)
+    if after_layout:
+        after_layout()
     summary = base.check()
     obs = base.obstacles()
     slots = slot_check(mods)

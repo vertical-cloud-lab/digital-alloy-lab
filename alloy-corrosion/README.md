@@ -33,7 +33,7 @@ commits. Nothing in it has been bought, built or tested.
 | [`build-guide.md`](build-guide.md) | **How to build it, in order**: print, assemble, bench-test, set up the deck, first checks. It collects the latest decisions from `bom/`, `copper/cad/` and `cubxl-setup.md` |
 | [`build-log.md`](build-log.md) | **The build as it happens** (from 2026-11-16, its own PR): what was ordered and what arrived, what printed and fit, every bench measurement against its estimate, and each problem with its fix |
 | [`build-animation/`](build-animation/README.md) | **The whole setup built from the parts up, as a video** (2026-11-09): every line of Ben's order list drawn at its vendor's size, the H2D print, the lid, cap, tray and bench cell assembled, the sulfide test, the deck. It caught five misfits; `parts-check.md` lists every part against what it has to fit |
-| [`stirrers/`](stirrers/README.md) | **With four stir modules on the deck** (byu-vcl#269): the order list for everything to buy now (no potentiostat, no tips), the build guide, and the deck with both tip racks side by side, checked (2026-11-06) |
+| [`stirrers/`](stirrers/README.md) | **With four stir modules on the deck**: the order list for everything to buy now (no potentiostat, no tips), the build guide, and the deck with both tip racks side by side, checked (2026-11-06). Since 2026-12-01 the modules are byu-vcl#348's under-deck ones, at x 75, with a six-module variant and the answer to whether six would help |
 
 ## In short
 

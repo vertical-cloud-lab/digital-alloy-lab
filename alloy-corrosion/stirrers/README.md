@@ -7,7 +7,7 @@ the corrosion tests stay evenly mixed. That first deck had four compact modules 
 deck in a line along y, where the left tip rack (P11) was planned, with the two tip racks side by
 side.
 
-On [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7299526156)
+On [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7299512266)
 (2026-12-01) Ben asked to remake the deck for the new module of
 [byu-vcl PR #348](https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7147372403),
 and whether six modules on the Uno would help, and fit. The new module hangs its fan, magnets and

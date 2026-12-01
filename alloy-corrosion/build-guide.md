@@ -17,10 +17,12 @@ arrives, prints, fits and fails in [`build-log.md`](build-log.md). Every positio
 deck frame of Ben's 2026-10-02 calibration (mm; origin front-left-bottom, +y away from the
 operator, +z up), to be re-jogged.
 
-**With four stir modules on the deck** (2026-11-06), follow [`stirrers/BUILD.md`](stirrers/BUILD.md),
-and order from [`stirrers/BOM.md`](stirrers/BOM.md). That deck moves tip rack 2 next to rack 1, puts
-the stirred stocks in a column at x ≈ 76, and keeps only DI water and acid in the 9-position holder.
-It changes §4's table, and adds a staging move to every protocol.
+**With four stir modules on the deck** (2026-11-06; under the deck since 2026-12-01), follow
+[`stirrers/BUILD.md`](stirrers/BUILD.md), and order from [`stirrers/BOM.md`](stirrers/BOM.md). That
+deck moves tip rack 2 next to rack 1, puts the stirred stocks in a column at x 75 (y 22.5–157.5,
+on byu-vcl#348's under-deck modules), and keeps only DI water and acid in the 9-position holder. It
+changes §4's table. The staging move the old on-deck modules needed before every draw can go once a
+jog confirms the tip clears the lower vials ([`stirrers/README.md`](stirrers/README.md)).
 
 **Deck keys** (2026-11-09): every printed deck part now has press-fit key pockets underneath, and
 keys that drop into the PandaDeck's slots, as on the stir modules. Making room for them made the tray

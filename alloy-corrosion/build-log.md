@@ -16,7 +16,8 @@ public. Or comment on the PR with `@claude`, the result and a photo, and ask for
 
 ## Where things stand on 2026-12-01
 
-**Nothing has been printed, assembled or tested yet.** Parts are on order.
+**Nothing has been printed, assembled or tested yet.** Parts are on order. The stir modules are
+byu-vcl#348's under-deck ones since 2026-12-01 ([`stirrers/README.md`](stirrers/README.md)).
 
 ### Orders
 
@@ -130,6 +131,9 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | Dummy cell (10 kΩ, 1 µF) at the end of the bus, steppers energised | noise low enough to trust nanoamps | |
 | EZstat-Pro checks C1–C6 | [byu-vcl PR #291 runbook §7](https://github.com/vertical-cloud-lab/byu-vcl/blob/9280485/potentiostat/ezstat-pro/README.md#7-corrosion-checks-for-the-alloy-work) | |
 | Two tube blanks on the first night: B36 tubes straight from the bag, not acid-leached, each with 300 µL of DI water and step 12's 20 µL of 1 M acid, open in the rack all night | Cu, Ni, Fe and Mn below the ICP-MS limit (Eppendorf's values give under 0.05 ng of Cu a tube). If so, skip the pre-leach in [`copper/protocol.md` §6](copper/protocol.md#6-icp-ms-the-sample-and-its-blanks) | |
+| The deck's front slot row, at y 0, for under-deck stirrer A, and nothing under the deck's front edge | slots there ([`stirrers/README.md`](stirrers/README.md#what-the-new-module-changes)). Without them the column holds three | |
+| A tipped pipette jogged slowly at travel height over a capped stirred vial | about 34 mm of gap in the model (16 mm over the holder's caps). If so, drop the staging move ([`stirrers/BUILD.md` §8](stirrers/BUILD.md#8-the-rules-every-protocol-follows)) | |
+| Each under-deck stirrer from rest at 300 rpm, three times in a row, and again after a decap and recap | starts every time; the first module started hands-off once in nine on 2026-11-24 | |
 
 ## Problems found before building
 
@@ -156,6 +160,49 @@ not rerun for the v2 lid's neck.
 
 ## Log
 
+### 2026-12-01: the stirrer deck remade for the under-deck module; six modules?
+
+From [Ben's request](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7299512266) ([the reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7299526156)): remake the deck
+layout for the new stir module of [byu-vcl PR #348](https://github.com/vertical-cloud-lab/byu-vcl/pull/348#issuecomment-7147372403),
+and look into six stir modules on the Arduino: would it help, and would it all fit on the deck?
+- **The module** hangs its fan, magnets and Hall sensor under the deck, so the deck is the spacer.
+  Its vial stands on the deck in a 37 × 44 mm collar, midway between two slot columns and two slot
+  rows. The frame and drive, 49 × 44 mm, hang 23.8 mm under the deck. The collar and the frame
+  clamp the deck between them with two M3 × 12 screws, through the half of each of four slots
+  nearest the vial.
+- **The new deck:** stirrers A–D at **x 75, y 22.5, 67.5, 112.5 and 157.5** (were x 76, y 45–180,
+  standing on the deck). A fifth would sit on the cup block. Nothing else moves: both tip racks,
+  the holder and every corrosion part stay put. Neighbours share the slots between them, and no
+  corrosion part's key is in any of the module's slots. A uses the front slot row, at y 0, which
+  needs checking on the deck.
+- **Checks** (`stirrers/deck_stir.py`): no problems in 124 tool-down events, or in the slot,
+  footprint and low-head checks. The low-head check looks, in plan, at the two places the head
+  comes lowest: the tipped pipette over vial + (55, 11) while the capper decaps, and the capper over
+  vial − (55, 11) while the pipette draws deep. Nothing stands within 28.4 mm of either.
+- **The staging move isn't needed for clearance any more.** Each stirred vial stands 18 mm lower
+  than the 9-vial holder's, and the tipped pipette's end passes 34 mm over its cap at travel height
+  (16 mm over the holder's caps, and 4.4 mm over the old module's, which wasn't enough). Drop the
+  rule once a slow jog confirms the gap.
+- **Six modules: they fit, and no more, but they wouldn't help the corrosion runs.**
+  - Fit: E and F at x 175, y 112.5 and 157.5, with every check passing (130 events). A search of
+    all 72 grid places that both tools reach finds no set of seven. At x 150 (75 mm from the first
+    column) the capper lands on the first column's capped vials when the pipette draws deep.
+  - Help: a night uses at most four stirred stocks (three for the sulfide series, or FeSO₄), and
+    the Uno stirs one at a time, between runs.
+  - The Uno: the four-stirrer plan already takes every free pin. Six would need a pair of 74HC4051
+    multiplexers (D10, D2 and three select pins, up to eight modules, one at a time), or a second
+    board on its own USB.
+- **The BOM:** the under-deck print set (frame v2, collar, base, carrier: one more for D), 6 inserts
+  and 2 + 2 screws per module. The second M3 screw kit (ST3, $9.99) is off the list, so the stirrer
+  order list is **$1,760.72** (was $1,770.71).
+- **Figures:** `stirrers/deck-stir.png` (four and six), `bom/cad/deck-keys.png` and
+  `bom/cad/deck-keys-3d.png` draw the new modules.
+- **Files:** `stirrers/deck_stir.py` and its outputs, `stirrers/README.md`, `BUILD.md`, `BOM.md`,
+  `order_list.py` and its outputs, `bom/cad/plot_deck_keys.py`, `bom/cad/render_deck_keys.py`, this
+  log, `build-guide.md` and the folder README. `bom/cad/tip_rack_1.py` reran its deck check with the
+  new modules on rack 1's grid (no problems; `tip_rack_1.json`, `bom/tip-rack-1.md`). The build video's
+  script now takes the 2026-11-06 deck it was drawn with from `deck_stir.OLD_ONDECK`; it wasn't re-rendered.
+
 ### 2026-12-01: four keys under the tray and the cup block, the tip waste centred, the plate in PETG
 
 From [Ben's request](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7298976198) ([the reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7298985721)): centre the tip
@@ -173,7 +220,7 @@ still prints on the H2D, show it on the deck, and print it all in PETG.
   key put into each overlaps the part only in its 2.0 mm³ press band.
 - **The deck checks still pass** with the deeper tray and the moved tip waste: no problems in 118
   tool-down events on the copper deck, 99 on the aluminium deck and 124 on the stirrer deck, and all
-  24 staged fills.
+  24 staged fills. (The stirrer deck was remade for the under-deck module later the same day, above.)
 - **The H2D plate, re-laid out, in PETG** (the *Bambu PETG HF* profile, 245 °C, 70 °C textured PEI):
   42 pieces, at least 5.1 mm apart, with 14 keys: 12 with the 0.05 mm nub (11 to fit and a spare) and
   the 2 line-to-line keys. **14.9 h, 381 g** (was 12.6 h, 361 g of PLA). Pauses before z 5.8 at 4.8 h
