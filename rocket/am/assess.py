@@ -30,7 +30,8 @@ TABLE = {
     "chamber": ("LPBF (or LPBF liner + DED jacket)", "GRCop-42; alt. CuCrZr, IN718", 3, 3, 3, 2, 2,
                 "milled-slot liner + electroformed or brazed jacket, separate manifold and fittings",
                 "48 internal coolant channels that narrow through the throat, the inlet manifold and the fuel elbow "
-                "print as one part; a copper alloy keeps the hot wall near 800 K where IN718 would pass 1400 K "
+                "print as one part. With these channels GRCop-42 runs the hot wall at 511 K, IN718 at 770 K (both "
+                "under 1000 K; copper sees ~10x less thermal strain), the lab's AlSi10Mg goes past its ~500 K limit "
                 "(analysis/regen.py)"),
     "injector": ("LPBF", "Inconel 718; alt. 316L", 3, 3, 2, 3, 2,
                  "machined body, faceplate, manifold rings, brazed or welded",
@@ -45,7 +46,8 @@ TABLE = {
     "press_manifold": ("LPBF", "316L; alt. Ti-6Al-4V", 3, 3, 2, 3, 2,
                        "regulator + 2 check valves + tees + fill, relief and transducer fittings (~15 joints)",
                        "internal passages replace a fitting tree: fewer leak paths and less volume; oxygen-service "
-                       "cleaning of internal passages needs a plan"),
+                       "cleaning of internal passages needs a plan. (The CAD block is an envelope; a printed body "
+                       "would be a fraction of its 2.3 kg)"),
     "fuel_aft_bulkhead": ("LPBF", "AlSi10Mg; alt. Scalmalloy", 1, 1, 2, 2, 2, "machined 6061 plug",
                           "rib-stiffened web and integral port bosses could save ~30-40 % mass; O-ring lands must "
                           "be machined after printing"),

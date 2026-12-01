@@ -65,26 +65,35 @@ def _common_vol(a, b):
         return float("nan")
 
 
-def _samples(m, box):
-    pts = np.vstack([m.vertices, m.triangles_center])
+def _in_box(m, box):
     lo, hi = np.array(box[:3]), np.array(box[3:])
-    return pts[np.all((pts >= lo) & (pts <= hi), axis=1)]
+    c = m.triangles_center
+    f = np.where(np.all((c >= lo) & (c <= hi), axis=1))[0]
+    return m.submesh([f], append=True) if len(f) else None
+
+
+def _cloud(m, n=20000):
+    pts, _ = trimesh.sample.sample_surface(m, n, seed=0)
+    return np.vstack([pts, m.vertices])
 
 
 def _gap(a, b):
-    """Approximate minimum distance between two tessellated surfaces, within their padded bbox overlap."""
+    """Minimum distance between two tessellated surfaces: point clouds pick the 300 closest candidates in each
+    direction, then exact point-to-triangle distances refine them."""
+    from scipy.spatial import cKDTree
     A, B = TM[a], TM[b]
     ba, bb = np.r_[A.bounds[0], A.bounds[1]], np.r_[B.bounds[0], B.bounds[1]]
     box = np.r_[np.maximum(ba[:3], bb[:3]) - NEAR, np.minimum(ba[3:], bb[3:]) + NEAR]
+    sa, sb = _in_box(A, box), _in_box(B, box)
+    if sa is None or sb is None:
+        return math.inf
+    ca, cb = _cloud(sa), _cloud(sb)
     best = math.inf
-    for src, dst in ((A, B), (B, A)):
-        pts = _samples(src, box)
-        if len(pts) == 0:
-            continue
-        if len(pts) > 60000:
-            pts = pts[np.random.default_rng(0).choice(len(pts), 60000, replace=False)]
-        _, d, _ = trimesh.proximity.closest_point(dst, pts)
-        best = min(best, float(d.min()))
+    for src, dst_mesh, dst_cloud in ((ca, sb, cb), (cb, sa, ca)):
+        d, _ = cKDTree(dst_cloud).query(src, k=1)
+        idx = np.argsort(d)[:300]
+        _, dd, _ = trimesh.proximity.closest_point(dst_mesh, src[idx])
+        best = min(best, float(dd.min()))
     return best
 
 

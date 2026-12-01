@@ -215,26 +215,34 @@ def main():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     P.mpl_style()
-    fig, ax = plt.subplots(figsize=(9.5, 4.2))
+    fig, ax = plt.subplots(figsize=(9.5, 4.4))
     xt = E["geometry"]["x_throat"]
     for name, rows in res.items():
         xx = [r["x_mm"] for r in rows]
-        c = WALLS[name]["color"]
-        ax.plot(xx, [r["Twg"] for r in rows], color=c, label=f"{name}: hot wall")
-        i = int(np.argmax([r["Twg"] for r in rows]))
-        ax.annotate(f"{name.split(' (')[0]} {rows[i]['Twg']:.0f} K", (rows[i]["x_mm"], rows[i]["Twg"]),
-                    xytext=(6, 4), textcoords="offset points", fontsize=8.5, color=P.INK)
+        ax.plot(xx, [r["Twg"] for r in rows], color=WALLS[name]["color"], label=name.split(" (")[0])
+    peaks = {n: max(r["Twg"] for r in rows) for n, rows in res.items()}
+    ax.annotate(f"Inconel 718: {peaks['Inconel 718 (LPBF+HIP)']:.0f} K", (xt, peaks["Inconel 718 (LPBF+HIP)"]),
+                xytext=(10, 6), textcoords="offset points", fontsize=8.5, color=P.INK)
+    ax.annotate(f"AlSi10Mg: {peaks['AlSi10Mg (LPBF)']:.0f} K (over its ~500 K limit)", (xt, peaks["AlSi10Mg (LPBF)"]),
+                xytext=(14, 22), textcoords="offset points", fontsize=8.5, color=P.INK,
+                arrowprops=dict(arrowstyle="-", color=P.INK2, lw=0.7))
+    ax.annotate(f"GRCop-42 and CuCrZr: {peaks['GRCop-42 (LPBF+HIP)']:.0f} K", (xt, peaks["GRCop-42 (LPBF+HIP)"]),
+                xytext=(14, -26), textcoords="offset points", fontsize=8.5, color=P.INK,
+                arrowprops=dict(arrowstyle="-", color=P.INK2, lw=0.7))
     rows = res["GRCop-42 (LPBF+HIP)"]
     ax.plot([r["x_mm"] for r in rows], [r["Tcool"] for r in rows], color=P.INK2, lw=1.4, ls=":",
-            label="coolant bulk (GRCop-42 case)")
+            label="coolant bulk")
+    for lim, txt in ((1000, "GRCop-42 / IN718 limit"), (800, "CuCrZr limit"), (500, "AlSi10Mg limit")):
+        ax.axhline(lim, color=P.AXIS, lw=0.9, ls=(0, (3, 3)))
+        ax.text(2, lim + 6, txt, color=P.INK2, fontsize=8, va="bottom")
     ax.axvline(xt, color=P.AXIS, lw=1, ls="--")
-    ax.text(xt + 2, ax.get_ylim()[1] * 0.97, "throat", color=P.INK2, fontsize=8.5, va="top")
+    ax.text(xt + 2, 262, "throat", color=P.INK2, fontsize=8.5, va="bottom")
+    ax.set_ylim(250, 1080)
     ax.set_xlabel("distance from injector face (mm)")
     ax.set_ylabel("temperature (K)")
-    ax.set_title("Gas-side wall temperature by wall alloy (same channels, 1 mm hot wall)", loc="left")
-    for name, wall in WALLS.items():
-        ax.axhline(wall["t_max"], color=wall["color"], lw=0.8, ls=(0, (2, 3)))
-    ax.legend(fontsize=8, loc="upper left", ncol=1)
+    ax.set_title("Gas-side wall temperature by wall alloy (same channels, 1 mm hot wall, barrier O/F 0.5)",
+                 loc="left")
+    ax.legend(fontsize=8.5, loc="upper right", ncol=1)
     fig.savefig(P.IMG / "regen_wall_temps.png")
     plt.close(fig)
 

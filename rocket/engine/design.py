@@ -224,6 +224,7 @@ def main():
     x, r = xr[:, 0], xr[:, 1]
     hch = np.interp(x, [0, geo["x_throat"], geo["length"]], [R["h_chamber"], R["h_throat"], R["h_exit"]])
     fig, ax = plt.subplots(figsize=(10, 3.4))
+    ax.set_axisbelow(True)
     ax.fill_between(x, r, r + R["hot_wall"], color="#c87533", lw=0, label="hot wall (liner)")
     ax.fill_between(x, r + R["hot_wall"], r + R["hot_wall"] + hch, color=P.SERIES[0], lw=0, alpha=0.85,
                     label="coolant channel (48x)")
@@ -237,7 +238,7 @@ def main():
     ax.annotate(f"chamber Ø{g['dc']:.1f}", (g["l_cyl"] * 0.5, g["rc"]), xytext=(0, -30),
                 textcoords="offset points", ha="center", fontsize=9, color=P.INK,
                 arrowprops=dict(arrowstyle="-", color=P.INK2, lw=0.8))
-    ax.annotate(f"exit Ø{g['de']:.1f} (ε = {eps:.2f})", (g["length"], g["re"]), xytext=(-10, -30),
+    ax.annotate(f"exit Ø{g['de']:.1f} (ε = {eps:.2f})", (g["length"], g["re"]), xytext=(-40, -48),
                 textcoords="offset points", ha="right", fontsize=9, color=P.INK,
                 arrowprops=dict(arrowstyle="-", color=P.INK2, lw=0.8))
     ax.set_aspect("equal")

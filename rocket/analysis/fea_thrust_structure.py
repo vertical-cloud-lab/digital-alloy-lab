@@ -23,10 +23,10 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import params as P  # noqa: E402
 
-ALLOYS = {
-    "Ti-6Al-4V (LPBF+HIP)": dict(E=113.8e3, nu=0.342),
-    "Scalmalloy (LPBF)": dict(E=70.0e3, nu=0.33),
+ALLOYS = {                  # first one is the design choice and the one rendered
     "AlSi10Mg (LPBF)": dict(E=70.0e3, nu=0.33),
+    "Scalmalloy (LPBF)": dict(E=70.0e3, nu=0.33),
+    "Ti-6Al-4V (LPBF+HIP)": dict(E=113.8e3, nu=0.342),
 }
 FS_Y, FS_U = 1.25, 1.5
 
@@ -129,7 +129,7 @@ def main():
     xyz, conn = mesh(P.OUT / "cache" / "thrust_structure.brep")
     meta = {m["key"]: m for m in json.loads((P.OUT / "parts.json").read_text())}
     vol_cm3 = meta["thrust_structure"]["volume_cm3"]
-    res, vm_ti = {}, None
+    res, vm_0 = {}, None
     for name, a in ALLOYS.items():
         r, vm = solve(xyz, conn, a["E"], a["nu"], F, st)
         m = P.MATERIALS[name]
@@ -137,8 +137,8 @@ def main():
         r["MS_yield"] = m["sy"] / 1e6 / (FS_Y * r["vm_max_MPa"]) - 1
         r["MS_ultimate"] = m["su"] / 1e6 / (FS_U * r["vm_max_MPa"]) - 1
         res[name] = r
-        if vm_ti is None:
-            vm_ti = vm
+        if vm_0 is None:
+            vm_0 = vm
         print(name, {k: round(v, 3) if isinstance(v, float) else v for k, v in r.items()})
     out = dict(load_N=F, load_case="vacuum thrust on the injector seat; outer ring fixed", FS_yield=FS_Y,
                FS_ultimate=FS_U, results=res, flight_max_accel_power_on_g=fl.get("max_accel_power_on_g"))
@@ -148,17 +148,19 @@ def main():
     pv.OFF_SCREEN = True
     cells = np.hstack([np.full((len(conn), 1), 10), conn]).ravel()
     grid = pv.UnstructuredGrid(cells, np.full(len(conn), pv.CellType.QUADRATIC_TETRA, np.uint8), xyz)
-    grid.cell_data["von Mises (MPa)"] = vm_ti
-    pl = pv.Plotter(off_screen=True, window_size=(1100, 800))
+    grid.cell_data["von Mises (MPa)"] = vm_0
+    pl = pv.Plotter(off_screen=True, window_size=(1100, 850))
     pl.set_background("white")
-    pl.add_mesh(grid, scalars="von Mises (MPa)", cmap="viridis", clim=(0, float(np.percentile(vm_ti, 99.7))),
-                scalar_bar_args=dict(title="von Mises, Ti-6Al-4V (MPa)", color="black", vertical=True,
+    surf = grid.linear_copy().extract_surface().cell_data_to_point_data()   # cell scalars do not draw off-screen here
+    pl.add_mesh(surf, scalars="von Mises (MPa)", cmap="viridis", clim=(0, float(np.percentile(vm_0, 99.7))),
+                scalar_bar_args=dict(title="von Mises (MPa)", color="black", vertical=True,
                                      position_x=0.86, position_y=0.15, height=0.7))
-    zc = float(xyz[:, 2].mean())
-    pl.camera_position = [(380, -420, zc - 260), (0, 0, zc), (0, 0, 1)]
-    r = res["Ti-6Al-4V (LPBF+HIP)"]
-    pl.add_text(f"Thrust structure, Ti-6Al-4V LPBF: {F / 1e3:.2f} kN vacuum thrust\n"
-                f"max von Mises {r['vm_max_MPa']:.0f} MPa, MS(yield, FS 1.25) {r['MS_yield']:+.2f}, "
+    pl.view_vector((0.75, -0.9, -0.55), viewup=(0, 0, 1))
+    pl.reset_camera()
+    pl.camera.zoom(1.25)
+    r = res["AlSi10Mg (LPBF)"]
+    pl.add_text(f"Thrust structure, AlSi10Mg LPBF, seen from below: {F / 1e3:.2f} kN vacuum thrust on the seat; colour scale clipped at the 99.7th percentile\n"
+                f"max von Mises {r['vm_max_MPa']:.0f} MPa, MS(yield, FS 1.25) {r['MS_yield']:+.1f}, "
                 f"deflection {r['max_disp_mm']:.3f} mm", position="upper_left", font_size=11, color="black")
     pl.screenshot(str(P.IMG / "fea_thrust_structure.png"))
     pl.close()

@@ -1,0 +1,59 @@
+{
+ "tank_wall": {
+  "meop_MPa": 3.8,
+  "hoop_MPa": 119.69999999999999,
+  "SF_yield": 2.3057644110275692,
+  "burst_2x_MEOP_MPa": 239.39999999999998,
+  "burst_below_ultimate": true
+ },
+ "bulkhead_web": {
+  "t_mm": 16.0,
+  "sigma_MPa": 179.5684274835205,
+  "SF_yield": 1.5370185275210995
+ },
+ "bolt_joint_first_cad_16xM6": {
+  "n": 16,
+  "d_mm": 6.0,
+  "end_load_kN": 115.64964826051514,
+  "per_bolt_kN": 7.228103016282196,
+  "bearing_MPa": 379.4279798573332,
+  "SF_bearing_yield": 1.0173208632245254,
+  "shear_MPa": 403.80463778112824,
+  "SF_shear_ult": 1.188693628279157,
+  "tearout_MPa": 126.47599328577773,
+  "SF_tearout_yield": 1.3093393908029642
+ },
+ "bolt_joint_now": {
+  "n": 20,
+  "d_mm": 8.0,
+  "end_load_kN": 115.64964826051514,
+  "per_bolt_kN": 5.782482413025757,
+  "bearing_MPa": 227.65678791439987,
+  "SF_bearing_yield": 1.695534772040876,
+  "shear_MPa": 176.29519551907796,
+  "SF_shear_ult": 2.7227060759466717,
+  "tearout_MPa": 56.91419697859997,
+  "SF_tearout_yield": 2.909643090673254
+ },
+ "pressurant": {
+  "needed_kg": 0.2517920315168998,
+  "expelled_volume_L": 32.286372633608195,
+  "bottles": {
+   "6.8 L": {
+    "fill_kg": 0.3011665189845251,
+    "usable_adiabatic_kg": 0.19334515617105702,
+    "usable_isothermal_kg": 0.24875053231611585,
+    "margin_adiabatic": 0.7678763899169704,
+    "margin_isothermal": 0.9879205899310607
+   },
+   "9.0 L": {
+    "fill_kg": 0.39860274571481275,
+    "usable_adiabatic_kg": 0.2558980008146343,
+    "usable_isothermal_kg": 0.3292286457125064,
+    "margin_adiabatic": 1.0163069866548138,
+    "margin_isothermal": 1.3075419572616984
+   }
+  },
+  "p_end_MPa": 4.8
+ }
+}

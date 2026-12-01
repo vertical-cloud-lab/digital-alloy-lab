@@ -1,0 +1,1941 @@
+{
+ "static": [
+  {
+   "a": "fuel_tank_wall",
+   "b": "fuel_aft_bulkhead",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 1.6586589813232422
+  },
+  {
+   "a": "fuel_tank_wall",
+   "b": "fuel_fwd_bulkhead",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 2.150679349899292
+  },
+  {
+   "a": "fuel_tank_wall",
+   "b": "tunnel",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.019075632095336914
+  },
+  {
+   "a": "fuel_tank_wall",
+   "b": "fuel_tank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 1.8241841517990446e-07,
+   "cls": "contact",
+   "seconds": 4.468245029449463
+  },
+  {
+   "a": "fuel_tank_wall",
+   "b": "intertank",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.3390374183654785
+  },
+  {
+   "a": "fuel_tank_wall",
+   "b": "intertank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 7.250195782895498,
+   "cls": "clear",
+   "seconds": 0.24295711517333984
+  },
+  {
+   "a": "fuel_tank_wall",
+   "b": "downcomer",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.01291203498840332
+  },
+  {
+   "a": "fuel_tank_wall",
+   "b": "fuel_outlet_stub",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.008801460266113281
+  },
+  {
+   "a": "fuel_tank_wall",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.15360522270202637
+  },
+  {
+   "a": "fuel_tank_wall",
+   "b": "engine_bay_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 7.250195782895498,
+   "cls": "clear",
+   "seconds": 0.24190664291381836
+  },
+  {
+   "a": "fuel_tank_wall",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": 25.410058654540727,
+   "cls": "clear",
+   "seconds": 0.3798234462738037
+  },
+  {
+   "a": "fuel_tank_wall",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.017398357391357422
+  },
+  {
+   "a": "fuel_aft_bulkhead",
+   "b": "tunnel",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.1794579029083252
+  },
+  {
+   "a": "fuel_aft_bulkhead",
+   "b": "fuel_tank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 5.587187588766291e-07,
+   "cls": "contact",
+   "seconds": 1.1437158584594727
+  },
+  {
+   "a": "fuel_aft_bulkhead",
+   "b": "downcomer",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.027955293655395508
+  },
+  {
+   "a": "fuel_aft_bulkhead",
+   "b": "fuel_outlet_stub",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.12490956751453972,
+   "cls": "contact",
+   "seconds": 0.2471303939819336
+  },
+  {
+   "a": "fuel_aft_bulkhead",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.9935636520385742
+  },
+  {
+   "a": "fuel_aft_bulkhead",
+   "b": "engine_bay_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 8.458817713312896e-08,
+   "cls": "contact",
+   "seconds": 0.911107063293457
+  },
+  {
+   "a": "fuel_aft_bulkhead",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.008848428726196289
+  },
+  {
+   "a": "fuel_fwd_bulkhead",
+   "b": "tunnel",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.21065998077392578
+  },
+  {
+   "a": "fuel_fwd_bulkhead",
+   "b": "fuel_tank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 5.587187588766291e-07,
+   "cls": "contact",
+   "seconds": 1.038478136062622
+  },
+  {
+   "a": "fuel_fwd_bulkhead",
+   "b": "intertank",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 1.126173496246338
+  },
+  {
+   "a": "fuel_fwd_bulkhead",
+   "b": "intertank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 8.458817713312896e-08,
+   "cls": "contact",
+   "seconds": 0.8032112121582031
+  },
+  {
+   "a": "fuel_fwd_bulkhead",
+   "b": "downcomer",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.0268707275390625
+  },
+  {
+   "a": "fuel_fwd_bulkhead",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.824418671600619,
+   "cls": "tight",
+   "seconds": 0.21806120872497559
+  },
+  {
+   "a": "fuel_fwd_bulkhead",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.018445968627929688
+  },
+  {
+   "a": "tunnel",
+   "b": "fuel_tank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.012307405471801758
+  },
+  {
+   "a": "tunnel",
+   "b": "intertank",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.006880044937133789
+  },
+  {
+   "a": "tunnel",
+   "b": "intertank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.004321575164794922
+  },
+  {
+   "a": "tunnel",
+   "b": "downcomer",
+   "overlap_mm3": 0.0,
+   "gap_mm": 7.868492919679446,
+   "cls": "clear",
+   "seconds": 0.25803375244140625
+  },
+  {
+   "a": "tunnel",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.010421991348266602
+  },
+  {
+   "a": "tunnel",
+   "b": "engine_bay_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.006537914276123047
+  },
+  {
+   "a": "fuel_tank_bolts",
+   "b": "intertank",
+   "overlap_mm3": 0.0,
+   "gap_mm": 9.000036347371294,
+   "cls": "clear",
+   "seconds": 0.12955546379089355
+  },
+  {
+   "a": "fuel_tank_bolts",
+   "b": "downcomer",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.013309955596923828
+  },
+  {
+   "a": "fuel_tank_bolts",
+   "b": "fuel_outlet_stub",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.012438058853149414
+  },
+  {
+   "a": "fuel_tank_bolts",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": 9.000036347371294,
+   "cls": "clear",
+   "seconds": 0.13055205345153809
+  },
+  {
+   "a": "fuel_tank_bolts",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.016531705856323242
+  },
+  {
+   "a": "intertank",
+   "b": "intertank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 6.347962547733045e-08,
+   "cls": "contact",
+   "seconds": 1.033994436264038
+  },
+  {
+   "a": "intertank",
+   "b": "lox_tank_wall",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.16849541664123535
+  },
+  {
+   "a": "intertank",
+   "b": "lox_aft_bulkhead",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 1.2133517265319824
+  },
+  {
+   "a": "intertank",
+   "b": "lox_tank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 9.000036347371294,
+   "cls": "clear",
+   "seconds": 0.1488652229309082
+  },
+  {
+   "a": "intertank",
+   "b": "intertank_bolts_lox",
+   "overlap_mm3": 0.0,
+   "gap_mm": 2.370667734467349e-06,
+   "cls": "contact",
+   "seconds": 2.0337014198303223
+  },
+  {
+   "a": "intertank",
+   "b": "downcomer",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.013134956359863281
+  },
+  {
+   "a": "intertank",
+   "b": "raceway",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.015282017858529793,
+   "cls": "contact",
+   "seconds": 0.13050222396850586
+  },
+  {
+   "a": "intertank",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": 2.113919582931133,
+   "cls": "clear",
+   "seconds": 1.0959360599517822
+  },
+  {
+   "a": "intertank",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.006287097930908203
+  },
+  {
+   "a": "intertank_bolts",
+   "b": "downcomer",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.005251884460449219
+  },
+  {
+   "a": "intertank_bolts",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.005191326141357422
+  },
+  {
+   "a": "intertank_bolts",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.004256010055541992
+  },
+  {
+   "a": "lox_tank_wall",
+   "b": "lox_aft_bulkhead",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 2.122230052947998
+  },
+  {
+   "a": "lox_tank_wall",
+   "b": "lox_fwd_bulkhead",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 1.7166211605072021
+  },
+  {
+   "a": "lox_tank_wall",
+   "b": "lox_tank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 1.8241841517919594e-07,
+   "cls": "contact",
+   "seconds": 4.342919111251831
+  },
+  {
+   "a": "lox_tank_wall",
+   "b": "intertank_bolts_lox",
+   "overlap_mm3": 0.0,
+   "gap_mm": 7.250195782895498,
+   "cls": "clear",
+   "seconds": 0.28690648078918457
+  },
+  {
+   "a": "lox_tank_wall",
+   "b": "downcomer",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.012388944625854492
+  },
+  {
+   "a": "lox_tank_wall",
+   "b": "press_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.23283004760742188
+  },
+  {
+   "a": "lox_tank_wall",
+   "b": "press_bay_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 7.250195782895498,
+   "cls": "clear",
+   "seconds": 0.3059659004211426
+  },
+  {
+   "a": "lox_tank_wall",
+   "b": "press_line_lox",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.011875152587890625
+  },
+  {
+   "a": "lox_tank_wall",
+   "b": "raceway",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.009615487901999122,
+   "cls": "contact",
+   "seconds": 0.2806880474090576
+  },
+  {
+   "a": "lox_tank_wall",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": 5.825004577636719,
+   "cls": "clear",
+   "seconds": 0.3465452194213867
+  },
+  {
+   "a": "lox_tank_wall",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.010313749313354492
+  },
+  {
+   "a": "lox_aft_bulkhead",
+   "b": "lox_tank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 5.587187588766291e-07,
+   "cls": "contact",
+   "seconds": 1.544184684753418
+  },
+  {
+   "a": "lox_aft_bulkhead",
+   "b": "intertank_bolts_lox",
+   "overlap_mm3": 0.0,
+   "gap_mm": 8.458817713312896e-08,
+   "cls": "contact",
+   "seconds": 0.9766521453857422
+  },
+  {
+   "a": "lox_aft_bulkhead",
+   "b": "downcomer",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.19548441818184925,
+   "cls": "tight",
+   "seconds": 0.15003609657287598
+  },
+  {
+   "a": "lox_aft_bulkhead",
+   "b": "raceway",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.014522552490234375
+  },
+  {
+   "a": "lox_aft_bulkhead",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.010164976119995117
+  },
+  {
+   "a": "lox_aft_bulkhead",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.012328386306762695
+  },
+  {
+   "a": "lox_fwd_bulkhead",
+   "b": "lox_tank_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 5.161564235390133e-07,
+   "cls": "contact",
+   "seconds": 1.236860752105713
+  },
+  {
+   "a": "lox_fwd_bulkhead",
+   "b": "lox_vent_valve",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.18700790405273438
+  },
+  {
+   "a": "lox_fwd_bulkhead",
+   "b": "press_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.7710943222045898
+  },
+  {
+   "a": "lox_fwd_bulkhead",
+   "b": "press_bay_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 8.458817713312896e-08,
+   "cls": "contact",
+   "seconds": 0.5951578617095947
+  },
+  {
+   "a": "lox_fwd_bulkhead",
+   "b": "press_manifold",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.035248756408691406
+  },
+  {
+   "a": "lox_fwd_bulkhead",
+   "b": "press_line_lox",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.8244212218788317,
+   "cls": "tight",
+   "seconds": 0.26085901260375977
+  },
+  {
+   "a": "lox_fwd_bulkhead",
+   "b": "raceway",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.01850414276123047
+  },
+  {
+   "a": "lox_fwd_bulkhead",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.024025917053222656
+  },
+  {
+   "a": "lox_fwd_bulkhead",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.018758296966552734
+  },
+  {
+   "a": "lox_tank_bolts",
+   "b": "downcomer",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.019873857498168945
+  },
+  {
+   "a": "lox_tank_bolts",
+   "b": "press_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": 9.000036347371294,
+   "cls": "clear",
+   "seconds": 0.12087178230285645
+  },
+  {
+   "a": "lox_tank_bolts",
+   "b": "raceway",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.9799232482910156,
+   "cls": "tight",
+   "seconds": 0.1740553379058838
+  },
+  {
+   "a": "lox_tank_bolts",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": 7.624018835406834,
+   "cls": "clear",
+   "seconds": 0.19377446174621582
+  },
+  {
+   "a": "lox_tank_bolts",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.015080451965332031
+  },
+  {
+   "a": "intertank_bolts_lox",
+   "b": "downcomer",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.004176139831542969
+  },
+  {
+   "a": "intertank_bolts_lox",
+   "b": "raceway",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.004136562347412109
+  },
+  {
+   "a": "intertank_bolts_lox",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.004879951477050781
+  },
+  {
+   "a": "intertank_bolts_lox",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.0040645599365234375
+  },
+  {
+   "a": "lox_vent_valve",
+   "b": "press_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.011732339859008789
+  },
+  {
+   "a": "lox_vent_valve",
+   "b": "press_bay_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.004621982574462891
+  },
+  {
+   "a": "downcomer",
+   "b": "lox_bellows",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.09510350227355957
+  },
+  {
+   "a": "downcomer",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.008934736251831055
+  },
+  {
+   "a": "downcomer",
+   "b": "engine_bay_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.003962039947509766
+  },
+  {
+   "a": "downcomer",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.003233194351196289
+  },
+  {
+   "a": "lox_bellows",
+   "b": "mov",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.35044121742248535
+  },
+  {
+   "a": "lox_bellows",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.029976606369018555
+  },
+  {
+   "a": "mov",
+   "b": "mfv",
+   "overlap_mm3": 0.0,
+   "gap_mm": 10.0,
+   "cls": "clear",
+   "seconds": 0.060593366622924805
+  },
+  {
+   "a": "mov",
+   "b": "valve_bracket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 1.2529125213623047
+  },
+  {
+   "a": "mov",
+   "b": "lox_feed",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.11180996894836426
+  },
+  {
+   "a": "mov",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.017787456512451172
+  },
+  {
+   "a": "fuel_outlet_stub",
+   "b": "mfv",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.0897986888885498
+  },
+  {
+   "a": "fuel_outlet_stub",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.010001897811889648
+  },
+  {
+   "a": "fuel_outlet_stub",
+   "b": "engine_bay_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.010410070419311523
+  },
+  {
+   "a": "mfv",
+   "b": "valve_bracket",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.8269431591033936
+  },
+  {
+   "a": "mfv",
+   "b": "fuel_feed",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.09331274032592773
+  },
+  {
+   "a": "mfv",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": 5.351228896038914,
+   "cls": "clear",
+   "seconds": 0.551349401473999
+  },
+  {
+   "a": "valve_bracket",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": 3.369838471400924e-05,
+   "cls": "contact",
+   "seconds": 0.16086673736572266
+  },
+  {
+   "a": "valve_bracket",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.0038847923278808594
+  },
+  {
+   "a": "lox_feed",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.015323877334594727
+  },
+  {
+   "a": "lox_feed",
+   "b": "injector",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.12624788284301758
+  },
+  {
+   "a": "lox_feed",
+   "b": "igniter",
+   "overlap_mm3": 0.0,
+   "gap_mm": 5.475000381469727,
+   "cls": "clear",
+   "seconds": 0.708932638168335
+  },
+  {
+   "a": "lox_feed",
+   "b": "thrust_structure",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.07828187942504883
+  },
+  {
+   "a": "lox_feed",
+   "b": "thrust_ring_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.007776021957397461
+  },
+  {
+   "a": "lox_feed",
+   "b": "fin_can",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.01145172119140625
+  },
+  {
+   "a": "lox_feed",
+   "b": "fin_can_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.006161928176879883
+  },
+  {
+   "a": "lox_feed",
+   "b": "fins",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.005510091781616211
+  },
+  {
+   "a": "fuel_feed",
+   "b": "engine_bay",
+   "overlap_mm3": 0.0,
+   "gap_mm": 8.893777256852182,
+   "cls": "clear",
+   "seconds": 0.6423051357269287
+  },
+  {
+   "a": "fuel_feed",
+   "b": "chamber",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 5.30142068862915
+  },
+  {
+   "a": "fuel_feed",
+   "b": "injector",
+   "overlap_mm3": 0.0,
+   "gap_mm": 2.4749984741210938,
+   "cls": "clear",
+   "seconds": 0.27185606956481934
+  },
+  {
+   "a": "fuel_feed",
+   "b": "engine_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 11.830684492873862,
+   "cls": "clear",
+   "seconds": 0.30284976959228516
+  },
+  {
+   "a": "fuel_feed",
+   "b": "thrust_structure",
+   "overlap_mm3": 0.0,
+   "gap_mm": 2.5181530835223587,
+   "cls": "clear",
+   "seconds": 0.3123490810394287
+  },
+  {
+   "a": "fuel_feed",
+   "b": "thrust_ring_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.004893064498901367
+  },
+  {
+   "a": "fuel_feed",
+   "b": "fin_can",
+   "overlap_mm3": 0.0,
+   "gap_mm": 8.89377725685217,
+   "cls": "clear",
+   "seconds": 0.3482036590576172
+  },
+  {
+   "a": "fuel_feed",
+   "b": "fin_can_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.005946636199951172
+  },
+  {
+   "a": "fuel_feed",
+   "b": "fins",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.006234407424926758
+  },
+  {
+   "a": "fuel_feed",
+   "b": "fin_brackets",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.009784936904907227
+  },
+  {
+   "a": "engine_bay",
+   "b": "engine_bay_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 2.370667734467349e-06,
+   "cls": "contact",
+   "seconds": 1.4473505020141602
+  },
+  {
+   "a": "engine_bay",
+   "b": "igniter",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.010740518569946289
+  },
+  {
+   "a": "engine_bay",
+   "b": "thrust_structure",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.8123235702514648
+  },
+  {
+   "a": "engine_bay",
+   "b": "thrust_ring_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 3.1830683093597277e-07,
+   "cls": "contact",
+   "seconds": 0.9421060085296631
+  },
+  {
+   "a": "engine_bay",
+   "b": "fin_can",
+   "overlap_mm3": 0.0,
+   "gap_mm": 4.0,
+   "cls": "clear",
+   "seconds": 0.09495210647583008
+  },
+  {
+   "a": "engine_bay",
+   "b": "fin_can_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 9.750145583031859,
+   "cls": "clear",
+   "seconds": 0.11117839813232422
+  },
+  {
+   "a": "engine_bay",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.4600071907043457
+  },
+  {
+   "a": "engine_bay_bolts",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.0063250064849853516
+  },
+  {
+   "a": "chamber",
+   "b": "injector",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 4.294912099838257
+  },
+  {
+   "a": "chamber",
+   "b": "igniter",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 3.9142088890075684
+  },
+  {
+   "a": "chamber",
+   "b": "engine_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 4.776658058166504
+  },
+  {
+   "a": "chamber",
+   "b": "fin_can",
+   "overlap_mm3": 0.0,
+   "gap_mm": 8.89377725685217,
+   "cls": "clear",
+   "seconds": 15.433928489685059
+  },
+  {
+   "a": "chamber",
+   "b": "fins",
+   "overlap_mm3": 0.0,
+   "gap_mm": 33.64755145506425,
+   "cls": "clear",
+   "seconds": 8.334216833114624
+  },
+  {
+   "a": "chamber",
+   "b": "fin_brackets",
+   "overlap_mm3": 0.0,
+   "gap_mm": 33.64755145506425,
+   "cls": "clear",
+   "seconds": 8.020885705947876
+  },
+  {
+   "a": "injector",
+   "b": "igniter",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.38810276985168457
+  },
+  {
+   "a": "injector",
+   "b": "engine_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.29978766451393374,
+   "cls": "tight",
+   "seconds": 0.9416887760162354
+  },
+  {
+   "a": "injector",
+   "b": "thrust_structure",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.5554690361022949
+  },
+  {
+   "a": "injector",
+   "b": "fin_can",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.03886127471923828
+  },
+  {
+   "a": "injector",
+   "b": "fins",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.021599769592285156
+  },
+  {
+   "a": "injector",
+   "b": "fin_brackets",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.02518749237060547
+  },
+  {
+   "a": "igniter",
+   "b": "engine_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.01664280891418457
+  },
+  {
+   "a": "igniter",
+   "b": "thrust_structure",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.035805702209472656
+  },
+  {
+   "a": "igniter",
+   "b": "thrust_ring_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.007358074188232422
+  },
+  {
+   "a": "igniter",
+   "b": "fin_can",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.012160062789916992
+  },
+  {
+   "a": "igniter",
+   "b": "fin_can_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.006234884262084961
+  },
+  {
+   "a": "igniter",
+   "b": "fins",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.006829500198364258
+  },
+  {
+   "a": "igniter",
+   "b": "fin_brackets",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.011369705200195312
+  },
+  {
+   "a": "engine_bolts",
+   "b": "thrust_structure",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.35828709602355957
+  },
+  {
+   "a": "engine_bolts",
+   "b": "fin_can",
+   "overlap_mm3": 0.0,
+   "gap_mm": 32.22171480339622,
+   "cls": "clear",
+   "seconds": 1.135347843170166
+  },
+  {
+   "a": "engine_bolts",
+   "b": "fins",
+   "overlap_mm3": 0.0,
+   "gap_mm": 35.46554666186239,
+   "cls": "clear",
+   "seconds": 0.9893820285797119
+  },
+  {
+   "a": "engine_bolts",
+   "b": "fin_brackets",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.023720264434814453
+  },
+  {
+   "a": "thrust_structure",
+   "b": "thrust_ring_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 7.053892989922744e-07,
+   "cls": "contact",
+   "seconds": 0.6468832492828369
+  },
+  {
+   "a": "thrust_structure",
+   "b": "fin_can",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.8470931053161621
+  },
+  {
+   "a": "thrust_structure",
+   "b": "fin_can_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 7.053892989922744e-07,
+   "cls": "contact",
+   "seconds": 0.7080779075622559
+  },
+  {
+   "a": "thrust_structure",
+   "b": "fins",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.050827980041503906
+  },
+  {
+   "a": "thrust_structure",
+   "b": "fin_brackets",
+   "overlap_mm3": 0.0,
+   "gap_mm": 20.328643301690377,
+   "cls": "clear",
+   "seconds": 0.2785501480102539
+  },
+  {
+   "a": "thrust_ring_bolts",
+   "b": "fin_can",
+   "overlap_mm3": 0.0,
+   "gap_mm": 9.750145583031859,
+   "cls": "clear",
+   "seconds": 0.09584164619445801
+  },
+  {
+   "a": "fin_can",
+   "b": "fin_can_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 1.7832609091241546e-06,
+   "cls": "contact",
+   "seconds": 1.2718713283538818
+  },
+  {
+   "a": "fin_can",
+   "b": "fins",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.07104407654911533,
+   "cls": "contact",
+   "seconds": 0.6188669204711914
+  },
+  {
+   "a": "fin_can",
+   "b": "fin_brackets",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.07104407654911533,
+   "cls": "contact",
+   "seconds": 0.4054384231567383
+  },
+  {
+   "a": "fin_can_bolts",
+   "b": "fins",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.02696371078491211
+  },
+  {
+   "a": "fins",
+   "b": "fin_brackets",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.23458003997802734
+  },
+  {
+   "a": "press_bay",
+   "b": "press_bay_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 6.347962547733045e-08,
+   "cls": "contact",
+   "seconds": 1.0126149654388428
+  },
+  {
+   "a": "press_bay",
+   "b": "copv",
+   "overlap_mm3": 0.0,
+   "gap_mm": 13.415607574750583,
+   "cls": "clear",
+   "seconds": 0.7336246967315674
+  },
+  {
+   "a": "press_bay",
+   "b": "copv_cradles",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.6164588928222656
+  },
+  {
+   "a": "press_bay",
+   "b": "press_manifold",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.014991521835327148
+  },
+  {
+   "a": "press_bay",
+   "b": "press_line_lox",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.02220439910888672
+  },
+  {
+   "a": "press_bay",
+   "b": "raceway",
+   "overlap_mm3": 0.0,
+   "gap_mm": 24.634183857714383,
+   "cls": "clear",
+   "seconds": 0.07566285133361816
+  },
+  {
+   "a": "press_bay",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": 2.1128150395609624,
+   "cls": "clear",
+   "seconds": 0.7316734790802002
+  },
+  {
+   "a": "press_bay",
+   "b": "avionics_coupler",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.49451422691345215
+  },
+  {
+   "a": "press_bay",
+   "b": "avionics_bulkheads",
+   "overlap_mm3": 0.0,
+   "gap_mm": 23.19482838762051,
+   "cls": "clear",
+   "seconds": 0.6333346366882324
+  },
+  {
+   "a": "press_bay",
+   "b": "avionics_sled",
+   "overlap_mm3": 0.0,
+   "gap_mm": 38.35332546613673,
+   "cls": "clear",
+   "seconds": 0.372312068939209
+  },
+  {
+   "a": "press_bay",
+   "b": "avionics_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 4.336808689942018e-19,
+   "cls": "contact",
+   "seconds": 0.6308157444000244
+  },
+  {
+   "a": "press_bay",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.6577513217926025
+  },
+  {
+   "a": "press_bay_bolts",
+   "b": "press_line_lox",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.010152339935302734
+  },
+  {
+   "a": "press_bay_bolts",
+   "b": "raceway",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.01014852523803711
+  },
+  {
+   "a": "press_bay_bolts",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.009491205215454102
+  },
+  {
+   "a": "press_bay_bolts",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.010241270065307617
+  },
+  {
+   "a": "copv",
+   "b": "copv_cradles",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.402585506439209
+  },
+  {
+   "a": "copv",
+   "b": "press_manifold",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.18639922142028809
+  },
+  {
+   "a": "copv_cradles",
+   "b": "rail_buttons",
+   "overlap_mm3": 0.0,
+   "gap_mm": 29.940449913125672,
+   "cls": "clear",
+   "seconds": 0.6954262256622314
+  },
+  {
+   "a": "press_manifold",
+   "b": "press_line_lox",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.1882314682006836
+  },
+  {
+   "a": "press_manifold",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.12226033210754395
+  },
+  {
+   "a": "raceway",
+   "b": "press_line_fuel",
+   "overlap_mm3": 0.0,
+   "gap_mm": 2.0250015258789062,
+   "cls": "clear",
+   "seconds": 0.5313553810119629
+  },
+  {
+   "a": "avionics_coupler",
+   "b": "avionics_bulkheads",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 1.0646350383758545
+  },
+  {
+   "a": "avionics_coupler",
+   "b": "avionics_sled",
+   "overlap_mm3": 0.0,
+   "gap_mm": 6.420509748941227,
+   "cls": "clear",
+   "seconds": 0.4952573776245117
+  },
+  {
+   "a": "avionics_coupler",
+   "b": "avionics_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 4.2744776200691816e-07,
+   "cls": "contact",
+   "seconds": 0.6227710247039795
+  },
+  {
+   "a": "avionics_coupler",
+   "b": "recovery_ubolt",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.015506744384765625
+  },
+  {
+   "a": "avionics_coupler",
+   "b": "recovery_tube",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.5517585277557373
+  },
+  {
+   "a": "avionics_coupler",
+   "b": "recovery_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 4.2744776200691816e-07,
+   "cls": "contact",
+   "seconds": 0.5853216648101807
+  },
+  {
+   "a": "avionics_bulkheads",
+   "b": "avionics_sled",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 1.1733202934265137
+  },
+  {
+   "a": "avionics_bulkheads",
+   "b": "avionics_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.00879669189453125
+  },
+  {
+   "a": "avionics_bulkheads",
+   "b": "recovery_ubolt",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.012377500534057617
+  },
+  {
+   "a": "avionics_bulkheads",
+   "b": "recovery_tube",
+   "overlap_mm3": 0.0,
+   "gap_mm": 23.194828149839296,
+   "cls": "clear",
+   "seconds": 0.6822559833526611
+  },
+  {
+   "a": "avionics_bulkheads",
+   "b": "recovery_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.00914907455444336
+  },
+  {
+   "a": "avionics_sled",
+   "b": "avionics_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.0073702335357666016
+  },
+  {
+   "a": "avionics_sled",
+   "b": "recovery_ubolt",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.007417201995849609
+  },
+  {
+   "a": "avionics_sled",
+   "b": "recovery_tube",
+   "overlap_mm3": 0.0,
+   "gap_mm": 33.55000968153212,
+   "cls": "clear",
+   "seconds": 0.28379249572753906
+  },
+  {
+   "a": "avionics_sled",
+   "b": "recovery_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.007168769836425781
+  },
+  {
+   "a": "recovery_ubolt",
+   "b": "recovery_tube",
+   "overlap_mm3": 0.0,
+   "gap_mm": Infinity,
+   "cls": "clear",
+   "seconds": 0.014885187149047852
+  },
+  {
+   "a": "recovery_tube",
+   "b": "recovery_bolts",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.6799416542053223
+  },
+  {
+   "a": "recovery_tube",
+   "b": "parachutes",
+   "overlap_mm3": 0.0,
+   "gap_mm": 13.415607574750583,
+   "cls": "clear",
+   "seconds": 0.4301118850708008
+  },
+  {
+   "a": "recovery_tube",
+   "b": "nose_cone",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.3722679615020752
+  },
+  {
+   "a": "nose_cone",
+   "b": "nose_tip",
+   "overlap_mm3": 0.0,
+   "gap_mm": 0.0,
+   "cls": "contact",
+   "seconds": 0.2785513401031494
+  }
+ ],
+ "sweep": [
+  {
+   "part": "fuel_aft_bulkhead",
+   "samples": 21,
+   "exact_checks": 3,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "fuel_fwd_bulkhead",
+   "samples": 21,
+   "exact_checks": 3,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "tunnel",
+   "samples": 41,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "intertank",
+   "samples": 26,
+   "exact_checks": 3,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "lox_tank_wall",
+   "samples": 31,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "lox_aft_bulkhead",
+   "samples": 31,
+   "exact_checks": 3,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "lox_fwd_bulkhead",
+   "samples": 21,
+   "exact_checks": 3,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "lox_vent_valve",
+   "samples": 16,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "downcomer",
+   "samples": 31,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "lox_bellows",
+   "samples": 16,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "mov",
+   "samples": 21,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "fuel_outlet_stub",
+   "samples": 13,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "mfv",
+   "samples": 21,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "valve_bracket",
+   "samples": 25,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "lox_feed",
+   "samples": 16,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "fuel_feed",
+   "samples": 16,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "engine_bay",
+   "samples": 26,
+   "exact_checks": 16,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "chamber",
+   "samples": 36,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "injector",
+   "samples": 36,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "igniter",
+   "samples": 36,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "engine_bolts",
+   "samples": 36,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "thrust_structure",
+   "samples": 36,
+   "exact_checks": 2,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "fin_can",
+   "samples": 36,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "press_bay",
+   "samples": 31,
+   "exact_checks": 3,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "copv",
+   "samples": 51,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "raceway",
+   "samples": 16,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "avionics_coupler",
+   "samples": 26,
+   "exact_checks": 6,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "avionics_bulkheads",
+   "samples": 26,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "avionics_sled",
+   "samples": 26,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "recovery_tube",
+   "samples": 31,
+   "exact_checks": 6,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "parachutes",
+   "samples": 41,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "nose_cone",
+   "samples": 41,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "nose_tip",
+   "samples": 16,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  },
+  {
+   "part": "rail_buttons",
+   "samples": 7,
+   "exact_checks": 0,
+   "blocked_by": [],
+   "first_block_offset_mm": null,
+   "max_overlap_mm3": 0.0
+  }
+ ],
+ "cold": {
+  "downcomer_length_mm": 974.8655043547485,
+  "downcomer_shortening_mm": 2.632136861757821,
+  "lox_tank_length_mm": 647.1074890112852,
+  "lox_tank_shortening_mm": 2.459008458242884,
+  "lox_bulkhead_radial_shrink_mm": 0.374015,
+  "downcomer_restrained_thermal_stress_MPa": 521.1
+ },
+ "settings": {
+  "tol_overlap_mm3": 0.5,
+  "contact_mm": 0.15,
+  "tight_mm": 2.0,
+  "near_mm": 10.0,
+  "mesh_prefilter_mm3": 5.0
+ }
+}

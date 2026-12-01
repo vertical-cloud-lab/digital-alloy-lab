@@ -15,54 +15,113 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import P, am_color, legend_entries, load, mat_color, plotter, side_camera  # noqa: E402
 
 CALLOUTS = {
-    "chamber": "regen chamber (GRCop-42)",
-    "injector": "injector (IN718)",
-    "thrust_structure": "thrust structure (AlSi10Mg)",
-    "press_manifold": "pressurant manifold (316L)",
-    "lox_aft_bulkhead": "LOX bulkhead + baffle",
-    "fuel_fwd_bulkhead": "fuel bulkhead",
-    "mov": "main valves",
-    "copv_cradles": "COPV cradles",
-    "fin_brackets": "fin brackets",
-    "nose_tip": "Ti nose tip",
+    "chamber": "regen chamber + nozzle\nGRCop-42 LPBF",
+    "injector": "injector\nIN718 LPBF",
+    "igniter": "torch igniter\nIN718 LPBF",
+    "thrust_structure": "thrust structure\nAlSi10Mg LPBF",
+    "fin_brackets": "fin brackets\n(trade study)",
+    "mov": "main LOX valve\n316L (trade study)",
+    "mfv": "main fuel valve\n316L (trade study)",
+    "fuel_aft_bulkhead": "fuel bulkheads\n(trade study)",
+    "lox_aft_bulkhead": "LOX bulkhead + baffle\n(trade study)",
+    "press_manifold": "pressurant manifold\n316L LPBF",
+    "copv_cradles": "COPV cradles\n(trade study)",
+    "avionics_bulkheads": "avionics bulkheads\n(trade study)",
+    "nose_tip": "nose tip\nTi-6Al-4V (trade study)",
 }
+
+
+def spread(xs, sep, lo, hi):
+    """Move sorted label x positions apart to at least `sep`, staying inside [lo, hi]."""
+    pos = [max(x, lo) for x in xs]
+    for i in range(1, len(pos)):
+        pos[i] = max(pos[i], pos[i - 1] + sep)
+    if pos and pos[-1] > hi:
+        pos[-1] = hi
+        for i in range(len(pos) - 2, -1, -1):
+            pos[i] = min(pos[i], pos[i + 1] - sep)
+    return pos
+
+
+def callout(img, meta, sc, zc, W, H, path):
+    """Put the render in a matplotlib figure and label the AM parts with leader lines."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    P.mpl_style()
+    pad = 150
+    fig = plt.figure(figsize=(W / 200, (H + 2 * pad) / 200), dpi=200)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.imshow(img, extent=(0, W, H + pad, pad))
+    ax.set_xlim(0, W)
+    ax.set_ylim(H + 2 * pad, 0)
+    ax.axis("off")
+    byk = {m["key"]: m for m in meta}
+    items = []
+    for k, lab in CALLOUTS.items():
+        if k not in byk:
+            continue
+        c = np.array(byk[k]["half"].center)
+        px, py = W / 2 + (c[2] - zc) * sc, pad + H / 2 + c[0] * sc
+        items.append((px, py, lab, byk[k]["verdict"]))
+    items.sort()
+    rows = {True: [it for i, it in enumerate(items) if i % 2 == 0], False: [it for i, it in enumerate(items) if i % 2]}
+    for up, row in rows.items():
+        xs = spread([it[0] for it in row], 300.0, 150.0, W - 150.0)
+        ty = pad * 0.45 if up else H + pad * 1.55
+        for (px, py, lab, v), tx in zip(row, xs):
+            ax.annotate(lab, (px, py), xytext=(tx, ty), ha="center", va="center", fontsize=7.5, color=P.INK,
+                        arrowprops=dict(arrowstyle="-", color=P.INK2, lw=0.6, shrinkA=2, shrinkB=0),
+                        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=P.AM_COLORS[v], lw=1.0))
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(color=P.AM_COLORS[k], label=t) for k, t in (
+        ("strong", "strong metal-AM candidate"), ("possible", "AM trade study"), ("no", "conventional"))],
+        loc="lower right", fontsize=7.5, frameon=False, ncol=3, bbox_to_anchor=(0.995, 0.0))
+    fig.savefig(path, dpi=200)
+    plt.close(fig)
 
 
 def main():
     meta = load()
     zmax = max(m["bbox_mm"][5] for m in meta)
 
-    # 1. full vehicle, half section, AM colours
-    pl = plotter((2400, 760))
+    # 1. full vehicle, half section, AM colours: orthographic side view, callouts drawn with matplotlib
+    W, H, z0, z1 = 3200, 640, -80.0, zmax + 80.0
+    sc = W / (z1 - z0)                                  # px per mm
+    zc = 0.5 * (z0 + z1)
+    pl = plotter((W, H))
     for m in meta:
-        conv = m["verdict"] == "no"
-        pl.add_mesh(m["half"], color=am_color(m), opacity=0.35 if conv and m["subsystem"] in (
-            "airframe", "fuel tank", "LOX tank", "recovery", "avionics", "nose") else 1.0,
-            smooth_shading=False, specular=0.2)
-    pts, labs = [], []
-    for m in meta:
-        if m["key"] in CALLOUTS:
-            c = np.array(m["mesh"].center)
-            pts.append([c[0] - 160, 0, c[2]])
-            labs.append(CALLOUTS[m["key"]])
-    pl.add_point_labels(np.array(pts), labs, font_size=15, text_color="black", shape_opacity=0.75,
-                        point_size=1, always_visible=True, show_points=False)
-    pl.add_legend(legend_entries(), bcolor="white", border=False, size=(0.2, 0.17), loc="lower right", face="r")
-    side_camera(pl, -50, zmax + 50, dist_scale=0.52, elev=8)
-    pl.screenshot(str(P.IMG / "rocket_am_cutaway.png"))
+        ghost = m["verdict"] == "no" and m["subsystem"] in ("airframe", "fuel tank", "LOX tank", "recovery",
+                                                              "avionics", "nose")
+        pl.add_mesh(m["half"], color=am_color(m), opacity=0.3 if ghost else 1.0, smooth_shading=False, specular=0.2)
+    pl.enable_parallel_projection()
+    pl.camera.position = (0, -6000, zc)
+    pl.camera.focal_point = (0, 0, zc)
+    pl.camera.up = (-1, 0, 0)
+    pl.camera.parallel_scale = (H / 2) / sc
+    img = pl.screenshot(return_img=True)
     pl.close()
+    callout(img, meta, sc, zc, W, H, P.IMG / "rocket_am_cutaway.png")
 
-    # 2. exploded along the axis, by assembly step
-    pl = plotter((2400, 700))
+    # 2. exploded along the axis by assembly step (same offsets as the animation), orthographic
+    W2, H2 = 3200, 900
+    z0e, z1e = -900.0, zmax + 1500.0
+    sc2 = W2 / (z1e - z0e)
+    pl = plotter((W2, H2))
     for m in meta:
         u = np.array(m["insert"], float)
         off = -u * m["explode"] * 1.2 if m["explode"] > 0 else np.zeros(3)
-        off = off + np.array([0, 0, (m["step"] - 5) * 140.0])
-        mesh = m["mesh"].translate(off, inplace=False)
-        pl.add_mesh(mesh, color=am_color(m), smooth_shading=False, specular=0.2,
-                    opacity=1.0 if m["verdict"] != "no" else 0.55)
-    pl.add_legend(legend_entries(), bcolor="white", border=False, size=(0.2, 0.17), loc="lower right", face="r")
-    side_camera(pl, -800, zmax + 900, dist_scale=0.5, elev=22, azim=0)
+        off = off + np.array([0, 0, (m["step"] - 5) * 130.0])
+        ghost = m["verdict"] == "no" and m["subsystem"] in ("airframe", "fuel tank", "LOX tank", "recovery",
+                                                              "avionics", "nose")
+        pl.add_mesh(m["half"].translate(off, inplace=False), color=am_color(m), smooth_shading=False,
+                    specular=0.2, opacity=0.3 if ghost else 1.0)
+    pl.enable_parallel_projection()
+    pl.camera.position = (-2500, -6000, 0.5 * (z0e + z1e))
+    pl.camera.focal_point = (0, 0, 0.5 * (z0e + z1e))
+    pl.camera.up = (-1, 0, 0)
+    pl.camera.parallel_scale = (H2 / 2) / sc2
+    pl.add_legend(legend_entries(), bcolor="white", border=False, size=(0.17, 0.14), loc="lower right", face="r")
     pl.screenshot(str(P.IMG / "rocket_exploded.png"))
     pl.close()
 
@@ -79,10 +138,10 @@ def main():
         pl.add_mesh(mesh, color=am_color(m), smooth_shading=False, specular=0.3,
                     opacity=0.3 if m["subsystem"] == "airframe" else 1.0)
     pl.add_legend(legend_entries(), bcolor="white", border=False, size=(0.3, 0.13), loc="upper left", face="r")
-    pl.camera.position = (900, -1300, 900)
-    pl.camera.focal_point = (0, 0, 420)
+    pl.camera.position = (-420, -1900, 760)
+    pl.camera.focal_point = (0, 0, 360)
     pl.camera.up = (0, 0, 1)
-    pl.camera.zoom(1.25)
+    pl.camera.zoom(1.1)
     pl.screenshot(str(P.IMG / "aft_section_am.png"))
     pl.close()
 
@@ -97,10 +156,10 @@ def main():
     pl.camera.position = (650, -800, 520)
     pl.camera.focal_point = (0, 0, 230)
     pl.camera.up = (0, 0, 1)
-    pl.camera.zoom(1.35)
+    pl.camera.zoom(1.05)
     pl.add_text("Engine module, quarter section: 48 printed coolant channels, inlet manifold and elbow (GRCop-42),\n"
                 "injector with LOX dome and fuel ring (IN718), torch igniter, AlSi10Mg thrust structure",
-                position="upper_left", font_size=11, color="black")
+                position="lower_left", font_size=11, color="black")
     pl.screenshot(str(P.IMG / "engine_cutaway.png"))
     pl.close()
     print("renders written")

@@ -96,7 +96,7 @@ def stations():
     s["v_fuel_l"], s["v_lox_l"] = v_f / 1e6, v_o / 1e6
     # clocking (deg): LOX side 0, fuel side 180, pressurant port 90, raceway 270; struts at 30 + 60k; fins 45 + 90k
     s["th_lox"], s["th_fuel"], s["th_press"], s["th_vent"], s["th_race"] = 0.0, 180.0, 90.0, 0.0, 270.0
-    s["tank_bolt_deg0"] = 11.25
+    s["tank_bolt_deg0"] = 180.0 / P.TANKS["n_radial_bolts"]    # half a pitch: no bolt under the raceway
     return s
 
 
@@ -186,7 +186,7 @@ def thrust_structure(s):
     for k in range(6):
         a = 30.0 + 60.0 * k
         p0 = polar(61.0, a, z_in1 - 3)
-        p1 = polar(s["tr_r0"] + 3, a, z0 + 12)
+        p1 = polar(s["tr_r0"] - 1, a, z0 + 12)
         struts.append(cyl_axis(6.5, p0, p1))
         nodes.append(cyl(8.0, z_in0, z_in1 + 3, *p0[:2]))
     ts = fuse(inner, outer, *struts, *nodes)
@@ -220,7 +220,7 @@ def bulkhead(s, z_wet, z_dry, ports=(), tunnel=False, outlet_center=False, anti_
     body = cut(body, pocket)
     if bosses:
         body = fuse(body, *[b.intersect(cyl(R_in, z0, z1)) for b in bosses])
-    zg = [z_wet - 7 * up, z_wet - 16 * up]
+    zg = [z_wet - 5 * up, z_wet - 12 * up]          # O-rings on the wet side of the radial-bolt row
     tools = [tube(zz - 1.8, zz + 1.8, R_in + 0.01, R_in - 2.6) for zz in zg]
     for (rr, th, dia) in ports:
         tools.append(cyl(dia / 2, z0 - 0.1, z1 + 0.1, *polar(rr, th)[:2]))
@@ -236,19 +236,20 @@ def bulkhead(s, z_wet, z_dry, ports=(), tunnel=False, outlet_center=False, anti_
     return bh
 
 
-def tank(s, z_t0, z_t1, lox):
+def tank(s, z_t0, z_t1, lox, aft_holes=None, fwd_holes=None):
     R_out, R_in = s["R_out"], s["R_in"]
     T = P.TANKS
     wall = tube(z_t0, z_t1, R_out, R_in)
-    b_aft, h_aft = radial_bolts(T["n_radial_bolts"], z_t0 + 9.0, R_out, s["tank_bolt_deg0"])
-    b_fwd, h_fwd = radial_bolts(T["n_radial_bolts"], z_t1 - 9.0, R_out, s["tank_bolt_deg0"])
+    kw = dict(d=T["bolt_d"], length=14.0, head_d=14.0, head_h=4.4)
+    b_aft, h_aft = radial_bolts(T["n_radial_bolts"], z_t0 + T["bolt_edge_mm"], R_out, s["tank_bolt_deg0"], **kw)
+    b_fwd, h_fwd = radial_bolts(T["n_radial_bolts"], z_t1 - T["bolt_edge_mm"], R_out, s["tank_bolt_deg0"], **kw)
     wall = cut(wall, h_aft, h_fwd)
     aft = bulkhead(s, z_t0 + s["bh_in"], z_t0 - s["bh_sh"],
                    ports=() if lox else ((60.0, s["th_fuel"], 19.3),),
                    tunnel=not lox, outlet_center=lox, anti_vortex=lox)
     fwd_ports = [(60.0, s["th_press"], 8.0), (66.0, s["th_vent"], 12.0)] if lox else [(70.0, s["th_race"], 8.0)]
     fwd = bulkhead(s, z_t1 - s["bh_in"], z_t1 + s["bh_sh"], ports=fwd_ports, tunnel=not lox)
-    return wall, cut(aft, h_aft), cut(fwd, h_fwd), compound([b_aft, b_fwd])
+    return wall, cut(aft, h_aft, aft_holes), cut(fwd, h_fwd, fwd_holes), compound([b_aft, b_fwd])
 
 
 def nose_profile(s, n=90):
@@ -272,8 +273,14 @@ def build():
     def add(*a, **k):
         parts.append(Part(*a, **k))
 
+    # ---- coupler bolt patterns (shared by the tubes and the bulkhead shoulders they thread into)
+    eb_bolts, eb_holes = radial_bolts(8, s["Z_FT0"] - s["bh_sh"] / 2, R_out, 22.5)
+    it_b1, it_h1 = radial_bolts(8, s["Z_FT1"] + s["bh_sh"] / 2, R_out, 22.5)
+    it_b2, it_h2 = radial_bolts(8, s["Z_LT0"] - s["bh_sh"] / 2, R_out, 22.5)
+    pb_b, pb_h = radial_bolts(8, s["Z_LT1"] + s["bh_sh"] / 2, R_out, 22.5)
+
     # ---- step 1-3: tanks and intertank
-    fw, fa, ff, fb = tank(s, s["Z_FT0"], s["Z_FT1"], lox=False)
+    fw, fa, ff, fb = tank(s, s["Z_FT0"], s["Z_FT1"], lox=False, aft_holes=eb_holes, fwd_holes=it_h1)
     add("fuel_tank_wall", "Fuel tank wall (8 in x 0.125 in tube)", "fuel tank", "Al 6061-T6", "no", fw, 1,
         (0, 0, 1), 0)
     add("fuel_aft_bulkhead", "Fuel tank aft bulkhead (outlet, tunnel socket)", "fuel tank", "Al 6061-T6",
@@ -284,26 +291,31 @@ def build():
                   T["tunnel_od"] / 2 - T["tunnel_wall"])
     add("tunnel", "LOX tunnel through the fuel tank (O-ring sealed at both bulkheads)", "fuel tank", "Al 6061-T6",
         "no", tunnel, 1, (0, 0, -1), 400)
-    add("fuel_tank_bolts", "Fuel tank radial bolts, 32x M6", "fasteners", "Steel fasteners", "no", fb, 1,
-        (0, 0, 0), 0, qty=32)
-    it_b1, it_h1 = radial_bolts(8, s["Z_FT1"] + s["bh_sh"] / 2, R_out, 22.5)
-    it_b2, it_h2 = radial_bolts(8, s["Z_LT0"] - s["bh_sh"] / 2, R_out, 22.5)
+    add("fuel_tank_bolts", f"Fuel tank radial bolts, {2 * T['n_radial_bolts']}x M{T['bolt_d']:.0f}", "fasteners",
+        "Steel fasteners", "no", fb, 1, (0, 0, 0), 0, qty=2 * T["n_radial_bolts"])
     thr = s["th_race"]
     z_it_mid = (s["Z_FT1"] + s["Z_LT0"]) / 2 + 5
     pass_it = cyl_axis(6.0, polar(R_in - 5, thr, z_it_mid), polar(R_out + 5, thr, z_it_mid))
     it = cut(tube(s["Z_FT1"], s["Z_LT0"], R_out, R_in), it_h1, it_h2, pass_it)
     add("intertank", "Intertank (press-line pass-through)", "airframe", "Al 6061-T6", "no", it, 2, (0, 0, -1), 250)
-    add("intertank_bolts", "Intertank radial bolts, 16x M6", "fasteners", "Steel fasteners", "no",
-        compound([it_b1, it_b2]), 2, (0, 0, 0), 0, qty=16)
-    lw, la, lf, lb = tank(s, s["Z_LT0"], s["Z_LT1"], lox=True)
+    add("intertank_bolts", "Intertank radial bolts to the fuel tank, 8x M6", "fasteners", "Steel fasteners", "no",
+        it_b1, 2, (0, 0, 0), 0, qty=8)
+    lw, la, lf, lb = tank(s, s["Z_LT0"], s["Z_LT1"], lox=True, aft_holes=it_h2, fwd_holes=pb_h)
     add("lox_tank_wall", "LOX tank wall (8 in x 0.125 in tube)", "LOX tank", "Al 6061-T6", "no", lw, 3,
         (0, 0, -1), 300)
     add("lox_aft_bulkhead", "LOX tank aft bulkhead (outlet, anti-vortex baffle)", "LOX tank", "Al 6061-T6",
         "possible", la, 3, (0, 0, -1), 300)
     add("lox_fwd_bulkhead", "LOX tank forward bulkhead (press inlet, vent port)", "LOX tank", "Al 6061-T6",
         "possible", lf, 3, (0, 0, -1), 200)
-    add("lox_tank_bolts", "LOX tank radial bolts, 32x M6", "fasteners", "Steel fasteners", "no", lb, 3,
-        (0, 0, 0), 0, qty=32)
+    add("lox_tank_bolts", f"LOX tank radial bolts, {2 * T['n_radial_bolts']}x M{T['bolt_d']:.0f}", "fasteners",
+        "Steel fasteners", "no", lb, 3, (0, 0, 0), 0, qty=2 * T["n_radial_bolts"])
+    add("intertank_bolts_lox", "Intertank radial bolts to the LOX tank, 8x M6", "fasteners", "Steel fasteners",
+        "no", it_b2, 3, (0, 0, 0), 0, qty=8)
+    # LOX vent valve sits on the LOX forward bulkhead: it goes on before the COPV can block it (sweep finding)
+    vx, vy, _ = polar(66.0, s["th_vent"])
+    zlf = s["Z_LT1"] + s["bh_sh"]
+    vent = fuse(cyl(10.0, zlf, zlf + 15, vx, vy), box(vx, vy, zlf + 35, 30, 30, 40))
+    add("lox_vent_valve", "LOX vent/relief valve (bought)", "pressurization", "316L", "no", vent, 3, (0, 0, -1), 150)
 
     # ---- step 4: engine-bay plumbing, installed from below before the engine
     z_dc_top = s["Z_LT0"] + s["bh_in"] - 2.0
@@ -319,7 +331,7 @@ def build():
         (0, 0, 1), 150)
     zv0, zv1 = zif + 215.0, zif + 275.0
     zvm = (zv0 + zv1) / 2
-    mov = fuse(box(0, 0, zvm, 50, 50, zv1 - zv0), cyl(12.0, zv1 - 0.01, zb0 + 0.01), cyl(12.0, zv0 - 12, zv0 + 0.01),
+    mov = fuse(box(0, 0, zvm, 50, 50, zv1 - zv0), cyl(12.0, zv1 - 0.01, zb0), cyl(12.0, zv0 - 12, zv0 + 0.01),
                cyl_axis(15.0, (0, 25, zvm), (0, 80, zvm)))
     mov = cut(mov, cyl(8.5, zv0 - 12.1, zb0 + 0.1))
     add("mov", "Main oxidizer valve body + actuator", "feed system", "316L", "possible", mov, 4, (0, 0, 1), 200)
@@ -353,7 +365,6 @@ def build():
     add("fuel_feed", "Fuel feed line, MFV to regen inlet", "feed system", "316L", "no", fuel_line, 4, (0, 0, 1),
         150)
     z_eb0 = s["Z_TR0"] + s["tr_h"] / 2 + 2
-    eb_bolts, eb_holes = radial_bolts(8, s["Z_FT0"] - s["bh_sh"] / 2, R_out, 22.5)
     ts, ts_bolts, ts_holes = thrust_structure(s)
     hatch = [box(*polar(R_out, a)[:2], zif + 255, 60, 60, 120).rotate(V(*polar(R_out, a)), V(*polar(R_out, a, 1)),
                                                                        a) for a in (60.0, 240.0)]
@@ -362,8 +373,8 @@ def build():
     eng_bay = cut(tube(z_eb0, s["Z_FT0"], R_out, R_in), ts_holes[1], eb_holes, rb_holes[0], *hatch)
     add("engine_bay", "Engine bay tube (2 access hatches)", "airframe", "Al 6061-T6", "no", eng_bay, 5, (0, 0, 1),
         250)
-    add("engine_bay_bolts", "Engine-bay radial bolts, 16x M6", "fasteners", "Steel fasteners", "no",
-        compound([eb_bolts, ts_bolts[1]]), 5, (0, 0, 0), 0, qty=16)
+    add("engine_bay_bolts", "Engine-bay radial bolts to the fuel tank, 8x M6", "fasteners", "Steel fasteners", "no",
+        eb_bolts, 5, (0, 0, 0), 0, qty=8)
     add("chamber", "Regen-cooled chamber + nozzle (48 channels, integral inlet manifold and elbow)", "engine",
         "GRCop-42 (LPBF+HIP)", "strong", chamber, 6, (0, 0, 1), 350)
     add("injector", "Injector (LOX dome, fuel manifold, faceplate, bolting flange)", "engine",
@@ -373,6 +384,8 @@ def build():
         eng_bolts, 6, (0, 0, 1), 350, qty=12)
     add("thrust_structure", "Thrust structure (six-strut truss + coupler ring)", "structure", "AlSi10Mg (LPBF)",
         "strong", ts, 6, (0, 0, 1), 350)
+    add("thrust_ring_bolts", "Engine-bay radial bolts to the thrust ring, 8x M6", "fasteners", "Steel fasteners",
+        "no", ts_bolts[1], 6, (0, 0, 0), 0, qty=8)
 
     # ---- step 7: fin can, fins, brackets
     z_fc0, z_fc1 = 10.0, s["Z_TR0"] + s["tr_h"] / 2 - 2
@@ -404,8 +417,7 @@ def build():
     rr = R_out + 9.0
     press_line = pipe([polar(32.0, thr, zr), polar(rr, thr, zr), polar(rr, thr, z_it_mid), polar(70.0, thr, z_it_mid),
                        polar(70.0, thr, s["Z_FT1"] + s["bh_sh"] - 22)], T["press_line_od"], 0.89, 12.0)
-    pb_b, pb_h = radial_bolts(8, s["Z_LT1"] + s["bh_sh"] / 2, R_out, 22.5)
-    av_b1, av_h1 = radial_bolts(6, s["Z_PB1"] - 40, R_out, 0)
+    av_b1, av_h1 = radial_bolts(6, s["Z_PB1"] - 40, R_out, 30.0, length=8.0)
     pb = cut(tube(s["Z_LT1"], s["Z_PB1"], R_out, R_in), pb_h, av_h1,
              cyl_axis(6.0, polar(R_in - 5, thr, zr), polar(R_out + 5, thr, zr)), rb_holes[1])
     add("press_bay", "Pressurant bay tube", "airframe", "CFRP", "no", pb, 8, (0, 0, -1), 300)
@@ -421,8 +433,8 @@ def build():
                                                                      angleDegrees2=0),
                     cq.Solid.makeSphere(rad, V(0, 0, zb - rc), angleDegrees1=0, angleDegrees2=90))
     copv = cut(fuse(capsule(rc, z_c0, zc1), cyl(14.0, z_c0 - 25, z_c0 + 5)), capsule(rc - 6, z_c0, zc1))
-    add("copv", "Helium COPV, 6.8 L / 31 MPa (bought)", "pressurization", "COPV (CF/Al liner)", "no", copv, 8,
-        (0, 0, -1), 500, mass_kg=3.6 + 0.30)
+    add("copv", f"Helium COPV, {Pp['copv_volume_l']:.0f} L / 31 MPa (bought)", "pressurization",
+        "COPV (CF/Al liner)", "no", copv, 8, (0, 0, -1), 500, mass_kg=4.6 + 0.40)
     cradles = []
     for zc in (z_c0 + 120, zc1 - 120):
         spokes = [rotz(box((R_in - 4 + rc + 5) / 2, 0, zc, R_in - 4 - rc - 5 + 1, 10, 24), 45 + 90 * k)
@@ -436,17 +448,13 @@ def build():
     man = cut(man, cyl(5.0, zm0 + 5, zm1 + 0.1))
     add("press_manifold", "Pressurant manifold: regulator, check valves, fill, relief, transducer ports",
         "pressurization", "316L (LPBF)", "strong", man, 8, (0, 0, -1), 0, notes="installed with the COPV")
-    vx, vy, _ = polar(66.0, s["th_vent"])
-    zlf = s["Z_LT1"] + s["bh_sh"]
-    vent = fuse(cyl(10.0, zlf - 0.01, zlf + 15, vx, vy), box(vx, vy, zlf + 35, 30, 30, 40))
-    add("lox_vent_valve", "LOX vent/relief valve (bought)", "pressurization", "316L", "no", vent, 8, (0, 0, -1), 300)
     lp = pipe([polar(32.0, s["th_press"], zm0 + 20), polar(60.0, s["th_press"], zm0 + 20),
                polar(60.0, s["th_press"], zlf - 22)], T["press_line_od"], 0.89, 10.0)
     add("press_line_lox", "Pressurant line to LOX tank (1/4 in)", "pressurization", "316L", "no", lp, 8, (0, 0, -1),
         0, notes="installed with the COPV")
     zr0, zr1 = z_it_mid - 30, zr + 30
-    rw = cut(box(R_out + 5, 0, (zr0 + zr1) / 2, 22, 24, zr1 - zr0),
-             box(R_out + 5, 0, (zr0 + zr1) / 2, 18.4, 20.4, zr1 - zr0 + 2), cyl(R_out + 0.01, zr0 - 2, zr1 + 2))
+    rw = cut(box(R_out + 5, 0, (zr0 + zr1) / 2, 22, 16, zr1 - zr0),            # 16 mm wide: fits between bolt heads
+             box(R_out + 5, 0, (zr0 + zr1) / 2, 18.4, 12.4, zr1 - zr0 + 2), cyl(R_out + 0.01, zr0 - 2, zr1 + 2))
     add("raceway", "Raceway fairing over the fuel-tank press line", "airframe", "CFRP", "no", rotz(rw, thr), 8,
         (0, 1, 0), 120)
     add("press_line_fuel", "Pressurant line to fuel tank (1/4 in, in the raceway)", "pressurization", "316L", "no",
@@ -454,7 +462,7 @@ def build():
 
     # ---- step 9: avionics bay
     zsb0, zsb1 = s["Z_PB1"], s["Z_PB1"] + 150
-    av_b2, av_h2 = radial_bolts(6, zsb1 + 40, R_out, 0)
+    av_b2, av_h2 = radial_bolts(6, zsb1 + 40, R_out, 30.0, length=8.0)
     cpl = cut(fuse(tube(zsb0 - 75, zsb1 + 75, R_in, R_in - 3), tube(zsb0, zsb1, R_out, R_in - 0.01)), av_h1, av_h2)
     add("avionics_coupler", "Avionics coupler + switch band", "avionics", "CFRP", "no", cpl, 9, (0, 0, -1), 250)
     av_bh = compound([cyl(R_in - 3, zsb0 - 75, zsb0 - 66), cyl(R_in - 3, zsb1 + 66, zsb1 + 75)])
@@ -466,12 +474,14 @@ def build():
                 cyl(4.0, zsb0 - 66, zsb1 + 66, -85, 0))
     add("avionics_sled", "Avionics sled: flight computers, GPS, radio, batteries", "avionics", "Avionics", "no",
         sled, 9, (0, 0, -1), 250, mass_kg=2.2)
-    add("avionics_bolts", "Avionics coupler bolts, 12x M6", "fasteners", "Steel fasteners", "no",
-        compound([av_b1, av_b2]), 9, (0, 0, 0), 0, qty=12)
+    add("avionics_bolts", "Avionics coupler bolts to the pressurant bay, 6x M6", "fasteners", "Steel fasteners",
+        "no", av_b1, 9, (0, 0, 0), 0, qty=6)
 
     # ---- step 10: recovery and nose
     rec = cut(tube(s["Z_RB0"], s["Z_RB1"], R_out, R_in), av_h2)
     add("recovery_tube", "Recovery bay tube", "recovery", "Fiberglass (G10)", "no", rec, 10, (0, 0, -1), 300)
+    add("recovery_bolts", "Recovery-bay coupler bolts, 6x M6", "fasteners", "Steel fasteners", "no", av_b2, 10,
+        (0, 0, 0), 0, qty=6)
     zr_ = s["Z_RB0"]
     chutes = fuse(cyl(60.0, zr_ + 150, zr_ + 280), tube(zr_ + 285, zr_ + 305, 80, 40), cyl(85.0, zr_ + 310, zr_ + 500))
     add("parachutes", "Drogue + main parachutes, shock cord", "recovery", "Nylon soft goods", "no", chutes, 10,

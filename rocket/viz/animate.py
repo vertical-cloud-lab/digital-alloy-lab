@@ -46,7 +46,7 @@ def write_video(frames, stem, fps, gif_width):
 
 def assembly(meta):
     STEPS = {m["step"]: m["step_label"] for m in meta}
-    W, H = 1600, 560
+    W, H = 1280, 560
     pl = plotter((W, H))
     pl.enable_depth_peeling(10)
     zmax = max(m["bbox_mm"][5] for m in meta)
@@ -61,22 +61,40 @@ def assembly(meta):
     pl.add_legend(legend_entries(), bcolor="white", border=False, size=(0.19, 0.16), loc="lower right", face="r")
     title = pl.add_text("", position="upper_left", font_size=13, color="black")
     steps = sorted({m["step"] for m in meta})
-    fps, move_s, hold_s = 15, 1.4, 0.4
+    fps, move_s, hold_s = 15, 1.5, 0.5
     frames = []
-    # camera: rocket horizontal (nose right), seen from -Y and a little from above (screen-up is -X)
-    def cam():
-        d, e = 4200.0, math.radians(16)
-        pl.camera.position = (-d * math.sin(e), -d * math.cos(e), zc)
-        pl.camera.focal_point = (0, 0, zc)
+
+    def cam(zf, d):
+        # rocket horizontal (nose right), seen from -Y and a little from above (screen-up is -X)
+        e = math.radians(16)
+        pl.camera.position = (-d * math.sin(e), -d * math.cos(e), zf)
+        pl.camera.focal_point = (0, 0, zf)
         pl.camera.up = (-1, 0, 0)
         pl.camera.view_angle = 30.0
-    cam()
+
+    def span(st):
+        z = []
+        for m in meta:
+            if m["step"] != st:
+                continue
+            u = np.array(m["insert"], float)
+            off = -u / np.linalg.norm(u) * m["explode"] * 1.6 if m["explode"] > 0 else np.zeros(3)
+            z += [m["bbox_mm"][2], m["bbox_mm"][5], m["bbox_mm"][2] + off[2], m["bbox_mm"][5] + off[2]]
+        return min(z), max(z)
+
+    full = (zc, 4300.0)
+    prev = full
+    pl.camera_set = True            # stop PyVista from re-fitting the camera to the (initially hidden) actors
     for st in steps:
+        z0, z1 = span(st)
+        target = (0.5 * (z0 + z1), float(np.clip((z1 - z0) * 0.62 + 600, 1300, 4300)))
         cur = [(m, a, op) for (m, a, op) in actors if m["step"] == st]
         title.SetText(2, f"Step {st}/{len(steps)}: {STEPS[st]}")
         n = int(move_s * fps)
         for i in range(n + int(hold_s * fps)):
-            t = ease(i / n) if i < n else 1.0
+            k = ease(i / (0.35 * n))
+            cam(prev[0] + (target[0] - prev[0]) * k, prev[1] + (target[1] - prev[1]) * k)
+            t = ease((i - 0.25 * n) / (0.75 * n)) if i < n else 1.0
             for m, a, op in cur:
                 a.SetVisibility(True)
                 u = np.array(m["insert"], float)
@@ -89,13 +107,17 @@ def assembly(meta):
                     a.GetProperty().SetOpacity(op * max(t, 0.05))
             pl.render()
             frames.append(pl.screenshot(return_img=True))
-    title.SetText(2, "Assembled: 49 parts, 0 interferences, every install path clear "
+        prev = target
+    title.SetText(2, f"Assembled: {len(meta)} parts, 0 interferences, every install path clear "
                      "(orange = strong metal-AM candidate, blue = trade study)")
-    for i in range(int(2.5 * fps)):
+    n = int(1.5 * fps)
+    for i in range(n + int(2.5 * fps)):
+        k = ease(i / n)
+        cam(prev[0] + (full[0] - prev[0]) * k, prev[1] + (full[1] - prev[1]) * k)
         pl.render()
         frames.append(pl.screenshot(return_img=True))
     pl.close()
-    write_video(frames, "assembly", fps, 1000)
+    write_video(frames, "assembly", fps, 960)
 
 
 def turntable(meta):

@@ -66,8 +66,10 @@ TANKS = dict(
     rho_lox=1141.0,            # kg/m3 at 90 K
     rho_fuel=855.6,            # kg/m3, 75 % w/w ethanol-water at 20 C
     bulkhead_len=38.0,         # mm, machined plug bulkhead with two O-ring grooves
-    n_radial_bolts=16,         # per bulkhead joint
-    bolt_d=6.0,                # mm (M6)
+    n_radial_bolts=20,         # per tank joint; 16 x M6 failed the bearing check (analysis/handcalcs.py)
+    bolt_d=8.0,                # mm (M8)
+    bolt_minor_area_mm2=32.8,  # M8 x 1.25 thread root area
+    bolt_edge_mm=16.0,         # bolt row distance from the tube end (2 D)
     tunnel_od=1.5 * IN,        # fuel-tank tunnel that the LOX downcomer passes through
     tunnel_wall=0.065 * IN,
     downcomer_od=0.75 * IN,    # LOX line
@@ -78,10 +80,10 @@ TANKS = dict(
 )
 
 PRESSURANT = dict(
-    copv_volume_l=6.8,         # off-the-shelf 4500 psi carbon cylinder class
+    copv_volume_l=9.0,         # 4500 psi carbon cylinder class; 6.8 L was short (analysis/handcalcs.py)
     copv_p0=31.0e6,            # Pa, fill pressure
-    copv_od=160.0,
-    copv_len=520.0,
+    copv_od=170.0,
+    copv_len=530.0,
     gas="He",
 )
 
