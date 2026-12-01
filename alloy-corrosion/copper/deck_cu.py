@@ -41,7 +41,8 @@ STOCKS = {  # name: (x, y). 20 mL VOA vials with magnetic caps: rim 56, cap top 
 }
 SPARE = {"spare (FeSO4 nights only)": (HOLDER_X, HOLDER_Y[0])}  # y 233 and 266 sit under the pipette while the capper works at S3-S4
 CUPS = {"rinse 2 (ASW)": (30.0, 245.0), "rinse 1 (DI)": (60.0, 245.0), "park cup": (90.0, 245.0)}
-TIP_WASTE = {"c": (385.0, 150.0), "r": 15.0, "top": 50.0}  # the full holder now covers (335, 40)
+# the full holder now covers (335, 40). Centred on its deck key's slot since 2026-12-01 (Ben on #264): was (385, 150)
+TIP_WASTE = {"c": (387.5, 135.0), "r": 15.0, "top": 50.0}
 STATION_ROLE = {1: "specimen", 2: "specimen", 3: "specimen", 4: "PTFE blank (fixture and carry-over blanks)"}
 
 # The electrode cap for copper is the CAD in cad/ (cad_cu_cell.py, cad_parts.json): reference tip 3.0 mm

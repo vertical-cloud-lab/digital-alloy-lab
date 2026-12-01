@@ -84,7 +84,7 @@ def plan(ax, d):
             add_poly(ax, tri(pk["x"], pk["y"], 3.1, 1.1, pk["corner_deg"]), fc=KEY, ec=INK, lw=0.5, zorder=5)
         b = m.bounds
         cx, cy = (b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2
-        dy = {"coupon_tray": 9, "cup_block_3": 9, "tube_rack_2x8": 9, "tip_waste_cup": 8, "tip_rack_2x15": -30}.get(name, 0)
+        dy = {"coupon_tray": 22, "cup_block_3": 22, "tube_rack_2x8": 9, "tip_waste_cup": 13, "tip_rack_2x15": -30}.get(name, 0)
         ax.text(cx, cy + dy, LABELS[name], ha="center", va="center", fontsize=7.5, color=INK, zorder=6,
                 bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
     ax.set_xlim(-12, 420)

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""One Bambu Lab H2D plate, in PLA, holding every printed part of the CubXL corrosion setup that the lab
-doesn't already have.
+"""One Bambu Lab H2D plate, in PETG, holding every printed part of the CubXL corrosion setup that the lab
+doesn't already have. PLA until 2026-12-01, when Ben said on #264 the lab will print it all in PETG.
 
 Ben asked on #180 (2026-11-06) for all the parts at once on the H2D, leaving out what the lab already
 has: the vial caps (P13), a tip rack (P11), the stir modules and a vial rack (P14). This script lays
@@ -57,7 +57,10 @@ GAP = 5.0  # minimum gap between parts
 
 MACHINE = "Bambu Lab H2D 0.4 nozzle"
 PROCESS = "0.20mm Standard @BBL H2D"
-FILAMENT = "Bambu PLA Basic @BBL H2D"
+# PETG since 2026-12-01 (Ben on #264; it was "Bambu PLA Basic @BBL H2D"). Bambu's PETG HF: 245 C nozzle, 70 C textured
+# PEI. For another brand of PETG, "Generic PETG @BBL H2D" is the cautious choice (12 mm3/s, so slower).
+FILAMENT = "Bambu PETG HF @BBL H2D 0.4 nozzle"
+FILAMENT_TYPE = "PETG"
 MACHINE_MODEL = "Bambu Lab H2D"  # its model_id goes into slice_info (the command-line slicer leaves it blank)
 # The command-line slicer doesn't know how many nozzles each H2D extruder holds, and stops with "No valid
 # nozzle found" unless told: one standard nozzle on each side.
@@ -81,30 +84,31 @@ NOT_PRINTED = [
 
 # (part, x, y, z-rotation in degrees), with x, y the centre of the part's footprint on the bed.
 # Front row: the seven lids, which get magnets at the first pause. Behind them the cup block, which
-# gets magnets at the second pause, so it is in front of the tall bench cell body.
+# gets magnets at the second pause, so nothing tall stands in front of it. Re-laid out 2026-12-01, when the
+# tray (now 55 mm) and the cup block (now 59 mm) grew 15-16 mm in y for a second pair of keys each.
 ITEMS = [
     # row 1, y 20-55: lids; the 008 and 010 calibration lids at the right end
     ("lid_006", 73, 37.5, 0), ("lid_006", 107, 37.5, 0), ("lid_006", 141, 37.5, 0),
     ("lid_006", 175, 37.5, 0), ("lid_006", 209, 37.5, 0), ("lid_008", 243, 37.5, 0), ("lid_010", 277, 37.5, 0),
-    # row 2, y 65-109: cup block (43 mm deep since its base reached forward for the deck keys), tube rack,
-    # tip waste cup
-    ("cup_block", 95, 87, 0), ("tube_rack", 199, 82, 0), ("tip_waste", 279, 87, 0),
-    # row 3, y 119-159: coupon tray, the two electrode caps, the three carriers
-    ("tray", 101.5, 139, 0), ("cap", 178, 139, 0), ("cap", 216, 139, 0),
-    ("carrier", 244, 139, 0), ("carrier", 258, 139, 0), ("carrier", 272, 139, 0),
-    # row 4, y 169-239: bench cell body, cover and clamp plate
-    ("cell_body", 82, 204, 0), ("cell_cover", 160, 204, 0), ("cell_clamp", 228, 204, 0),
-    # row 5, y 249-296: shims (1 mm in front, 3 mm behind) and the tube rack's fit strip
-    ("shim_1", 71.2, 259.2, 0), ("shim_1", 97.6, 259.2, 0), ("shim_1", 124, 259.2, 0), ("shim_1", 150.4, 259.2, 0),
-    ("shim_3", 71.2, 285.6, 0), ("shim_3", 97.6, 285.6, 0), ("shim_3", 124, 285.6, 0), ("shim_3", 150.4, 285.6, 0),
-    ("strip_tube", 213, 272.4, 0),
-    # right of the bench cell and the strip, x 256-318, y 172-258: the deck keys, byu-vcl's clip-in key from #354
-    # (2026-11-30; it was the stir module's gravity key). Seven to fit (tray 2, cup block 2, tube rack 2, tip
-    # waste 1) and a spare, all with the 0.05 mm nub, plus two line-to-line keys in case a pocket prints tight.
-    # 11.5 mm across the barbs, so 16.6 mm apart.
-    ("clip_key", 262, 185, 0), ("clip_key", 278.6, 185, 0), ("clip_key", 295.2, 185, 0), ("clip_key", 311.8, 185, 0),
-    ("clip_key", 262, 215, 0), ("clip_key", 278.6, 215, 0), ("clip_key", 295.2, 215, 0), ("clip_key", 311.8, 215, 0),
-    ("clip_key_000", 262, 245, 0), ("clip_key_000", 278.6, 245, 0),
+    # row 2, y 61-120: cup block, coupon tray, tip waste cup
+    ("cup_block", 81, 90.5, 0), ("tray", 188.5, 88.5, 0), ("tip_waste", 272, 83, 0),
+    # row 3, y 126-212: bench cell body and cover, the tube rack, the clamp plate behind it, the two electrode
+    # caps and the three carriers at the right
+    ("cell_body", 68, 159, 0), ("cell_cover", 143, 161, 0), ("tube_rack", 236, 143, 0), ("cell_clamp", 211, 189, 0),
+    ("cap", 304, 140, 0), ("cap", 304, 174, 0),
+    ("carrier", 248, 176, 0), ("carrier", 262, 176, 0), ("carrier", 276, 176, 0),
+    # left, y 200-267: the tube rack's fit strip, then the shims (1 mm in front, 3 mm behind)
+    ("strip_tube", 73, 207, 0),
+    ("shim_1", 45.2, 230.2, 0), ("shim_1", 71.6, 230.2, 0), ("shim_1", 98, 230.2, 0), ("shim_1", 124.4, 230.2, 0),
+    ("shim_3", 45.2, 256.6, 0), ("shim_3", 71.6, 256.6, 0), ("shim_3", 98, 256.6, 0), ("shim_3", 124.4, 256.6, 0),
+    # right, x 256-318, y 198-312: the deck keys, byu-vcl's clip-in key from #354 (2026-11-30). Eleven to fit
+    # (tray 4, cup block 4, tube rack 2, tip waste 1; since 2026-12-01 the tray and cup block have 4 each) and a
+    # spare, all with the 0.05 mm nub, plus two line-to-line keys, at the back, in case a pocket prints tight.
+    # 11.5 mm across the barbs, so 16.6 mm apart; 24.8 mm long, so 30 mm apart.
+    ("clip_key", 262, 210, 0), ("clip_key", 278.6, 210, 0), ("clip_key", 295.2, 210, 0), ("clip_key", 311.8, 210, 0),
+    ("clip_key", 262, 240, 0), ("clip_key", 278.6, 240, 0), ("clip_key", 295.2, 240, 0), ("clip_key", 311.8, 240, 0),
+    ("clip_key", 262, 270, 0), ("clip_key", 278.6, 270, 0), ("clip_key", 295.2, 270, 0), ("clip_key", 311.8, 270, 0),
+    ("clip_key_000", 295.2, 300, 0), ("clip_key_000", 311.8, 300, 0),
 ]
 
 # Pauses: (height of the pocket tops, parts whose pockets close there, what to insert).
@@ -244,7 +248,7 @@ def draw(items, res, path):
     ax.annotate("P02 x3", xy=(car[-1]["x"] + 4, car[-1]["y"]), xytext=(car[-1]["x"] + 14, car[-1]["y"] - 14),
                 fontsize=7.5, arrowprops=dict(arrowstyle="-", lw=0.6, color="#333"))
     s = res.get("slice")
-    sub = f"{len(items)} pieces in PLA"
+    sub = f"{len(items)} pieces in {FILAMENT_TYPE}"
     if s:
         sub += f", {s['time_h']:.1f} h, {s['filament_g']:.0f} g"
     sub += "; magnet pauses before z " + " and ".join(f"{p['pause_before_layer_z']:g}" for p in res["pauses"])
@@ -265,7 +269,7 @@ def draw(items, res, path):
     ax.text(1.02, 0.80, "H2D bed 350 x 320 mm, seen from above.\n"
             "Hatched: reached by one nozzle only.\nDashed: 5 mm inside where both reach.\n"
             "Labels are BOM IDs.\n\n"
-            "Bambu PLA Basic profile, 0.20 mm layers,\n0.4 mm nozzle, textured PEI plate.\n"
+            f"{FILAMENT.split(' @')[0]} profile, 0.20 mm\nlayers, 0.4 mm nozzle, textured PEI plate.\n"
             "Times and grams are Bambu Studio's\nestimates.",
             transform=ax.transAxes, va="top", fontsize=8)
     fig.tight_layout()

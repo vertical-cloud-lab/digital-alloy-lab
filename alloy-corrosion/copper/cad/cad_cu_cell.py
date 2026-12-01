@@ -65,7 +65,8 @@ P = dict(
     # 16 mm long, so with its tip 1 mm above the pocket floor a WE pin's tail used to end 1 mm below the
     # underside. Now it ends 1 mm above the deck, inside the bus channel, and the flat underside carries the
     # deck-key pockets (../../bom/cad/deck_keys.py).
-    tray_rect=(170.0, 220.0, 275.0, 260.0), tray_top=21.5, face_z=22.0,
+    # 15 mm deeper since 2026-12-01 (Ben on #264; was y 220-260): a second pair of deck keys on the y 270 row.
+    tray_rect=(170.0, 220.0, 275.0, 275.0), tray_top=21.5, face_z=22.0,
     stations_x=(185.0, 210.0, 235.0, 260.0), station_y=240.0,
     pocket=20.6, pocket_floor=16.0, insert_d=4.0, insert_h=6.0,
     we_pin_hole=1.4, bus_w=4.0, bus_h=3.0, bus_y=(240.0, 255.0), exit_x=222.5,
@@ -327,7 +328,7 @@ def coupon_tray():
         tray = tray.cut(boxs(p["stations_x"][0] - p["eyelet_x"] - 2, yb - p["bus_w"] / 2, -1,
                              p["stations_x"][-1] + p["eyelet_x"] + 2, yb + p["bus_w"] / 2, p["bus_h"]))
     tray = tray.cut(boxs(p["exit_x"] - p["bus_w"] / 2, p["bus_y"][0], -1, p["exit_x"] + p["bus_w"] / 2, y1 + 1, p["bus_h"]))
-    return keys.cut_pockets(tray, "coupon_tray")  # two deck-key pockets under the front edge, at slot centres
+    return keys.cut_pockets(tray, "coupon_tray")  # four deck-key pockets, two under each long edge, at slot centres
 
 
 def tray_pins():
@@ -418,7 +419,7 @@ def main():
         parts[f"shim_{t:.0f}mm"] = {"frame": "W (place at W z -6 for the pocket floor)", "what": f"{t:.0f} mm shim under a thinner piece", **files}
     # tray: the full tray in D, one station block (S1) in W, and the tray minus that block in D
     files = export("coupon_tray", tray, tol=0.05, ang=0.3, section_about=None)
-    parts["coupon_tray"] = {"frame": "D", "what": f"printed tray, 105 x 40 x {p['tray_top']:g} mm, four stations, two deck-key pockets underneath", **files}
+    parts["coupon_tray"] = {"frame": "D", "what": f"printed tray, 105 x 55 x {p['tray_top']:g} mm, four stations, four deck-key pockets underneath", **files}
     files = export("tray_spring_pins", tpins, tol=0.01, section_about=None)
     parts["tray_spring_pins"] = {"frame": "D", "what": "WE pins under each pocket and pad pins under each lid's eyelets", **files}
     sx1 = p["stations_x"][0]

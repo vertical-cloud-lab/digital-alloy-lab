@@ -100,11 +100,15 @@ MIN_WALL, MIN_CEILING = 1.5, 0.8
 # ------------------------------------------------------------------ the pockets, deck (D) frame
 # name: (x, y, corner direction in degrees, z of the part's underside). corner -90: a corner toward -Y,
 # as the stir module's; +90: turned round, with a flat toward -Y where a part's front edge is close.
+# 2026-12-01 (Ben on #264): the tray and the cup block are deeper in y, to y 275, so each has a second pair of
+# keys on the y 270 row, turned with a flat toward the new back edge; and the tip waste cup is centred on its key.
 POCKETS = {
-    "coupon_tray": [(187.5, 225.0, 90.0, 0.0), (262.5, 225.0, 90.0, 0.0)],
-    "cup_block_3": [(37.5, 225.0, -90.0, 0.0), (87.5, 225.0, -90.0, 0.0)],
+    "coupon_tray": [(187.5, 225.0, 90.0, 0.0), (262.5, 225.0, 90.0, 0.0),
+                    (187.5, 270.0, -90.0, 0.0), (262.5, 270.0, -90.0, 0.0)],
+    "cup_block_3": [(37.5, 225.0, -90.0, 0.0), (87.5, 225.0, -90.0, 0.0),
+                    (37.5, 270.0, -90.0, 0.0), (87.5, 270.0, -90.0, 0.0)],
     "tube_rack_2x8": [(187.5, 45.0, -90.0, 0.0), (237.5, 45.0, -90.0, 0.0)],
-    "tip_waste_cup": [(387.5, 135.0, 90.0, 0.0)],
+    "tip_waste_cup": [(387.5, 135.0, 90.0, 0.0)],   # under the cup's centre since 2026-12-01 (was 15.2 mm off it)
     "tip_rack_2x15": [(262.5, 90.0, -90.0, 0.0), (262.5, 180.0, -90.0, 0.0)],
 }
 
