@@ -3,8 +3,20 @@
 On [#180](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/180) (2026-11-06) Ben asked
 whether all the parts would print at once on the H2D. He left out what the lab already has: the vial
 caps, a tip rack, the stir modules and a vial rack. **Everything else fits on one H2D plate:** 42
-pieces, laid out, checked and sliced by [`make_h2d_plate.py`](make_h2d_plate.py). **Nothing has been
-printed yet.** Times and grams are Bambu Studio's estimates.
+pieces, laid out, checked and sliced by [`make_h2d_plate.py`](make_h2d_plate.py). **Sent to the H2D on
+2026-12-01 at 04:32 UTC,** in Bambu PETG Basic: see [`print-2026-12-01/`](print-2026-12-01/README.md).
+Times and grams are Bambu Studio's estimates.
+
+**Re-sliced 2026-12-01 for Bambu PETG Basic,** in the `@claude-print` run that sent it
+([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7300408945)):
+- **The lab's white PETG is Bambu PETG Basic,** read from the spool's RFID tag in the H2D's AMS
+  slot A3, not PETG HF. Bambu's PETG Basic profile runs 250 °C (245 °C on the first layer) and at most
+  18 mm³/s; PETG HF's runs 245 °C and 25 mm³/s, more than PETG Basic is rated for.
+- **The same plate otherwise:** the same 42 pieces and layout, the left nozzle, textured PEI at 70 °C,
+  and both pauses at the same layers (z 5.8 and 44.8). **15.2 h and 372 g** (was 14.9 h and 381 g in
+  PETG HF). Pause 1 comes 4.9 h in and pause 2 12.7 h in.
+- **The checks pass as before:** the same toolpath extents, magnet pockets 2.26 mm from the nearest
+  plastic before their pause and 0.17–0.19 mm after it, and the key nubs A 6.944 / B 7.665 mm.
 
 **Re-sliced 2026-12-01 in PETG, with four keys under the tray and the cup block,** for Ben on
 [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7298976198)
@@ -73,14 +85,14 @@ It was 28 pieces, 11.4 h and 326 g.
 | **Print this** | [`h2d-corrosion-all.gcode.3mf`](h2d-corrosion-all.gcode.3mf), already sliced |
 | **To change something** | the Bambu Studio project [`h2d-corrosion-all.3mf`](h2d-corrosion-all.3mf) |
 | Pieces | 42 |
-| Time | **14.9 h** |
-| PETG | **381 g** (124 m), *Bambu PETG HF* profile |
-| Pause 1 | before the z 5.8 layer, **4.8 h in**: 14 magnets, two in each of the 7 lids |
-| Pause 2 | before the z 44.8 layer, **12.45 h in**, with 2.5 h left: 6 magnets in the cup block |
+| Time | **15.2 h** |
+| PETG | **372 g** (124 m), *Bambu PETG Basic* profile |
+| Pause 1 | before the z 5.8 layer, **4.9 h in**: 14 magnets, two in each of the 7 lids |
+| Pause 2 | before the z 44.8 layer, **12.7 h in**, with 2.5 h left: 6 magnets in the cup block |
 | Nozzle | sliced for the **left** nozzle, 0.4 mm standard; the right one also works (checked) |
 
-**Start it early.** The second pause comes 12.45 h in. Started at 6:00, the print reaches pause 1 at
-about 10:50 and pause 2 at about 18:30, and ends at about 21:00. The printer waits at each pause
+**Start it early.** The second pause comes 12.7 h in. Started at 6:00, the print reaches pause 1 at
+about 10:55 and pause 2 at about 18:45, and ends at about 21:15. The printer waits at each pause
 until someone presses *Resume*, so a late pause only makes the print longer.
 
 ## What's on the plate
@@ -141,19 +153,26 @@ are at the back right, away from both.
    asks which spool to use, pick a PETG on the **left nozzle's** side.
 3. **If your PETG is on the right side,** open the project [`h2d-corrosion-all.3mf`](h2d-corrosion-all.3mf)
    instead, set the filament to the right nozzle, and slice again. The script's check does that:
-   14.9 h, the same 381 g, both pauses in place, and every extrusion inside the right nozzle's
+   15.2 h, the same 372 g, both pauses in place, and every extrusion inside the right nozzle's
    reach.
+
+**If Studio asks which nozzle to use** ("Switch diameter"), the H2D has nozzles of two sizes in, as on
+2026-12-01 (left 0.4 mm, right 0.6 mm TPU high flow). Studio then opens this file as a project and wants
+to slice it again, which would drop the script's settings. The run of 2026-12-01 sent a copy holding
+only the G-code and its metadata instead: Studio opens such a file in its preview-only mode and sends
+the G-code as it is. See [`print-2026-12-01/`](print-2026-12-01/README.md).
 
 It was sliced in Bambu Studio 02.09.01.70 with:
 - printer: H2D, 0.4 mm standard nozzles on both sides;
 - plate: **textured PEI, at 70 °C** (the PETG profile's). Not the smooth or cool plate: PETG can bond to
   smooth PEI hard enough to tear it;
-- filament: the *Bambu PETG HF* profile, at 245 °C;
+- filament: the *Bambu PETG Basic* profile, at 250 °C (245 °C on the first layer);
 - process: *0.20mm Standard @BBL H2D*.
 
-**If the spool isn't Bambu PETG HF,** open the project, select its profile, and slice again. For a
-PETG with no profile of its own, *Generic PETG @BBL H2D* is the cautious choice: 255 °C, and slower,
-at 12 mm³/s against PETG HF's 25. The project keeps the per-part infill, the scarf seams and both
+**If the spool isn't Bambu PETG Basic,** set `FILAMENT` in `make_h2d_plate.py` to its profile and run
+the script again, as the run of 2026-12-01 did, or open the project, select its profile, and slice
+again. For a PETG with no profile of its own, *Generic PETG @BBL H2D* is the cautious choice: 255 °C,
+and slower, at 12 mm³/s against PETG Basic's 18. The project keeps the per-part infill, the scarf seams and both
 pauses, and the layer heights, so the pauses stay at the same layers. The sliced file has no preview
 picture, because the slicer ran without a display.
 
