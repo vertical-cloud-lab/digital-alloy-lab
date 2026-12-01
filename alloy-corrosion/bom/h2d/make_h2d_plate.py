@@ -57,9 +57,11 @@ GAP = 5.0  # minimum gap between parts
 
 MACHINE = "Bambu Lab H2D 0.4 nozzle"
 PROCESS = "0.20mm Standard @BBL H2D"
-# PETG since 2026-12-01 (Ben on #264; it was "Bambu PLA Basic @BBL H2D"). Bambu's PETG HF: 245 C nozzle, 70 C textured
-# PEI. For another brand of PETG, "Generic PETG @BBL H2D" is the cautious choice (12 mm3/s, so slower).
-FILAMENT = "Bambu PETG HF @BBL H2D 0.4 nozzle"
+# PETG since 2026-12-01 (Ben on #264; it was "Bambu PLA Basic @BBL H2D"). Bambu PETG Basic since the print run of
+# 2026-12-01: the lab's white PETG, in the H2D's AMS slot A3, reads as Bambu PETG Basic from its RFID tag. Its profile
+# runs 250 C (245 C first layer) and 18 mm3/s, where PETG HF's runs 245 C and 25 mm3/s, so it is slower; both use a
+# 70 C textured PEI plate. For another brand of PETG, "Generic PETG @BBL H2D" is the cautious choice (12 mm3/s).
+FILAMENT = "Bambu PETG Basic @BBL H2D 0.4 nozzle"
 FILAMENT_TYPE = "PETG"
 MACHINE_MODEL = "Bambu Lab H2D"  # its model_id goes into slice_info (the command-line slicer leaves it blank)
 # The command-line slicer doesn't know how many nozzles each H2D extruder holds, and stops with "No valid

@@ -2,7 +2,7 @@
  "made_by": "make_h2d_plate.py",
  "printer": "Bambu Lab H2D 0.4 nozzle",
  "process": "0.20mm Standard @BBL H2D",
- "filament": "Bambu PETG HF @BBL H2D 0.4 nozzle",
+ "filament": "Bambu PETG Basic @BBL H2D 0.4 nozzle",
  "bed_mm": [
   350.0,
   320.0,
@@ -101,28 +101,28 @@
  "key_pockets_on_plate": 11,
  "slice": {
   "slicer_version": "02.09.01.70",
-  "time_s": 53689,
-  "time_h": 14.91,
-  "filament_g": 381.12,
+  "time_s": 54721,
+  "time_h": 15.2,
+  "filament_g": 372.18,
   "pause_count": 2,
   "filament_m": 123.79,
   "bed_type": "Textured PEI Plate",
   "bed_temp_C": 70,
-  "nozzle_temp_C": 245,
+  "nozzle_temp_C": 250,
   "filament_map_mode": "Manual",
   "nozzle": "left",
   "pauses": [
    {
     "before_layer_z": 5.8,
-    "progress_pct": 31,
-    "elapsed_h": 4.78,
-    "remaining_h": 10.13
+    "progress_pct": 32,
+    "elapsed_h": 4.92,
+    "remaining_h": 10.28
    },
    {
     "before_layer_z": 44.8,
     "progress_pct": 83,
-    "elapsed_h": 12.45,
-    "remaining_h": 2.47
+    "elapsed_h": 12.72,
+    "remaining_h": 2.48
    }
   ],
   "extrusion_xy_extent_mm": [
@@ -773,8 +773,8 @@
   },
   "other_nozzle_check": {
    "nozzle": "right",
-   "time_h": 14.92,
-   "filament_g": 381.12,
+   "time_h": 15.19,
+   "filament_g": 372.18,
    "pause_count": 2,
    "extrusion_xy_extent_mm": [
     35.2,
