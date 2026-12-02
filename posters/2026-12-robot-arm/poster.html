@@ -13,8 +13,12 @@
 <meta charset="utf-8">
 <title>A $3k robot arm, programmed by AI and guided by a camera, can take over repetitive lab tasks</title>
 <style>
-@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; src: url("fonts/InterVariable.woff2") format("woff2"); }
-@font-face { font-family: "Inter"; font-style: italic; font-weight: 100 900; src: url("fonts/InterVariable-Italic.woff2") format("woff2"); }
+/* Static Inter (not the variable font): Chrome embeds static fonts in the PDF as TrueType, which
+   print shops expect, but turns a variable font into Type 3 glyphs. For another weight, add its
+   file from the Inter release (extras/woff-hinted/) and a rule here. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; src: url("fonts/Inter-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: italic; font-weight: 400; src: url("fonts/Inter-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; src: url("fonts/Inter-Bold.woff2") format("woff2"); }
 
 @page { size: 48in 36in; margin: 0; }
 

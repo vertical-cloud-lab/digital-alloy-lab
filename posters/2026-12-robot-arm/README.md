@@ -14,7 +14,7 @@ charts drawn from data, and it reproduces the draft to within about 0.01 in on e
 | `data/auger-trials.csv` | Auger-swap trials ([robot-arms PR #83](https://github.com/vertical-cloud-lab/robot-arms/pull/83)), one row per trial. Empty for now, so the chart shows the placeholder. |
 | `figures/` | Made by `build.py`: `reliability.svg`, `auger-trials.svg`, `qr-project-page.svg`. Don't edit by hand. |
 | `images/` | The render and camera frames, unchanged from robot-arms (sources below). |
-| `fonts/` | Inter 4.1 variable font, SIL Open Font License 1.1 (`fonts/LICENSE.txt`). |
+| `fonts/` | Inter 4.1, regular, italic and bold, SIL Open Font License 1.1 (`fonts/LICENSE.txt`). Static files rather than the variable font, so Chrome embeds them in the PDF as TrueType. For another weight, add its file from the Inter release and an `@font-face` rule. |
 | `poster.pdf`, `poster-preview.png` | Build output, committed so the PDF can be downloaded from GitHub. |
 
 ## Build

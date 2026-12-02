@@ -69,28 +69,18 @@ BLUE, ORANGE, PLACEHOLDER_GREY = "#257ddf", "#f37231", "#b8b8b8"
 # ------------------------------------------------------------ fonts for matplotlib
 @functools.cache
 def inter(weight: int = 400, italic: bool = False) -> str:
-    """A static instance of the bundled Inter variable font (matplotlib can't pick a weight
-    from a variable font). Cached in the temp directory."""
+    """The bundled static Inter for this weight, converted from WOFF2 to TTF for matplotlib and
+    cached in the temp directory."""
     from fontTools.ttLib import TTFont
-    from fontTools.varLib import instancer
 
-    src = FONTS / ("InterVariable-Italic.woff2" if italic else "InterVariable.woff2")
+    name = {(400, False): "Inter-Regular", (400, True): "Inter-Italic", (700, False): "Inter-Bold"}[weight, italic]
+    src = FONTS / f"{name}.woff2"
     cache = Path(tempfile.gettempdir()) / "poster-inter"
     cache.mkdir(exist_ok=True)
-    out = cache / f"{src.stem}-{src.stat().st_size}-w{weight}.ttf"
+    out = cache / f"{name}-{src.stat().st_size}.ttf"
     if not out.exists():
-        font = instancer.instantiateVariableFont(TTFont(src), {"wght": weight, "opsz": 14})
+        font = TTFont(src)
         font.flavor = None
-        # Give each weight its own name: matplotlib caches glyph outlines by font name, so two
-        # weights sharing one name would come out mixed.
-        family = f"Inter Poster {weight}{' Italic' if italic else ''}"
-        for record in font["name"].names:
-            if record.nameID in (1, 3, 4, 16):
-                record.string = family
-            elif record.nameID == 6:
-                record.string = family.replace(" ", "-")
-            elif record.nameID == 17:
-                record.string = "Italic" if italic else "Regular"
         font.save(out)
     return str(out)
 
