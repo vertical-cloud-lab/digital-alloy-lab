@@ -1,6 +1,6 @@
 ---
 name: agent-work-case-study
-description: Turn one person's work with an AI agent on GitHub (Claude Code answering @claude in issues and PRs) into a short case study - a Mermaid flowchart that GitHub renders plus a node-by-node record of what the person asked, what the agent did and committed, what they checked or tried at the bench, who they looped in, where the agent or a prompt went wrong and how it was fixed, and the result, all with verbatim quotes and links. Use it for a talk figure, a lab write-up or a methods section that has to come from the record rather than from memory. Needs the gh CLI with read access to the repos and Python 3.9+.
+description: Turns one person's work with an AI agent on GitHub (Claude Code answering @claude in issues and PRs) into a short case study, a Mermaid flowchart that GitHub renders plus a node-by-node record of what the person asked, what the agent did and committed, what they checked or tried at the bench, who they looped in, where the agent or a prompt went wrong and how it was fixed, and the result, all with verbatim quotes and links. Use for a talk figure, a lab write-up or a methods section that has to come from the record rather than from memory. Needs the gh CLI with read access to the repos and Python 3.9+.
 ---
 
 # Agent-work case study, flow-chart style
@@ -91,4 +91,5 @@ Written Dec 2, 2026 from the record of vertical-cloud-lab/digital-alloy-lab, cal
 `--since` and `--until`. Its `--format tsv` and `--format json` outputs are **untested**, and so is the
 PR-review-comment path on a PR that has review comments (none of these PRs had any). `check_quotes.py`
 checked all 134 quotes in the two examples (0 problems) and failed a deliberately altered quote. Both charts
-were rendered with mermaid-cli 11.17.1.
+were rendered with mermaid-cli 11.17.1. [`evals/`](evals/) holds three task evals and ten trigger queries, five of them near
+misses, in the format of Anthropic's `skill-creator`; they have **not been run**.

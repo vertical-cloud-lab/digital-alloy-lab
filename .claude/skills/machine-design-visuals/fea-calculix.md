@@ -1,5 +1,7 @@
 # CalculiX FEA and thermal models
 
+**Contents:** [1. The prompts](#1-the-prompts) · [2. Scripts (PR 266 head 61c286c, PR 294 head 555a01d)](#2-scripts-pr-266-head-61c286c-pr-294-head-555a01d) · [3. How the models were set up](#3-how-the-models-were-set-up) · [4. Commands, tools, machine, time](#4-commands-tools-machine-time) · [5. How the pictures were made](#5-how-the-pictures-were-made) · [6. Headline numbers (outputs at the PR heads; first run, 78afc86, in brackets)](#6-headline-numbers-outputs-at-the-pr-heads-first-run-78afc86-in-brackets) · [7. Checks that caught wrong numbers or assumptions](#7-checks-that-caught-wrong-numbers-or-assumptions) · [8. Failure modes in running it](#8-failure-modes-in-running-it) · [9. What another group needs](#9-what-another-group-needs)
+
 How the structural FEA, the modal check and the thermal models of the desktop LPBF were made by Claude Code runs in
 GitHub Actions (PR #266, and the fast-track machine in PR #294). Everything below comes from the PR comments, commits,
 committed outputs and Actions logs. Short SHAs in the text are commits on the PR branches; links use full SHAs.

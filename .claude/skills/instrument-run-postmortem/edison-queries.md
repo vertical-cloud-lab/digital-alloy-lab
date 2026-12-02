@@ -1,5 +1,7 @@
 # Literature queries (Edison), and where they were discounted
 
+**Contents:** [What ran](#what-ran) · [How the queries were built](#how-the-queries-were-built) · [Submit, wait, fetch](#submit-wait-fetch) · [Redact before you commit](#redact-before-you-commit) · [Where the answer discounted Edison](#where-the-answer-discounted-edison) · [Later literature use in the same thread](#later-literature-use-in-the-same-thread)
+
 The record used [Edison Scientific](https://edisonscientific.gitbook.io/edison-cookbook/edison-client) through
 `edison-client`. Its version wasn't recorded. Any literature agent can stand in. What carries over is how the queries
 were built, how they were waited on and stored, and how the answer discounted them.

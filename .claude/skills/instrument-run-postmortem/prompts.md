@@ -1,5 +1,7 @@
 # Prompts from the record
 
+**Contents:** [Summary](#summary) · [The post-mortem prompt (worked)](#the-post-mortem-prompt-worked) · [Worked, but its advice was later corrected](#worked-but-its-advice-was-later-corrected) · [Failed runs](#failed-runs) · [Short requests that worked](#short-requests-that-worked) · [Hand-off prompts](#hand-off-prompts)
+
 Every agent request in [issue 219](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219) from the
 correction before the post-mortem to the run table a month later. Prompts are verbatim; `[...]` marks a cut and
 `[photo]` an image left out. Run figures are from each Actions log: the `duration_ms` and `num_turns` fields of the SDK's result, and the

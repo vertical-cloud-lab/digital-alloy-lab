@@ -1,12 +1,13 @@
 ---
 name: machine-design-visuals
-description: Make design-stage visuals and checks for a lab machine that hasn't been built. Covers a parametric CAD model assembled part by part, exact interference sweeps, CalculiX FEA (stress, modes, heat), OpenFOAM gas flow, LIGGGHTS powder spreading, robot operations in MuJoCo and FCL, laser spot size, melt-pool estimates checked against published tracks, and an exhaustive interlock-logic check, each with its render, GIF, plot or table. Everything ran on a CPU-only 4-core CI runner. Use it when someone asks you to design or check a machine before buying parts, to show how it would be built, used or tended by robots, or to run simulations that catch wrong numbers early. The worked example is the desktop laser powder bed fusion (LPBF) machine in vertical-cloud-lab/digital-alloy-lab issue #260 and PRs #266, #281 and #294, written from its prompts, run logs, commits and corrections.
+description: Designs and checks a lab machine before it is built, and makes the visuals that show it. Covers a parametric CAD model assembled part by part, exact interference sweeps, CalculiX FEA (stress, modes, heat), OpenFOAM gas flow, LIGGGHTS powder spreading, robot operations in MuJoCo and FCL, laser spot size, melt-pool estimates checked against published tracks, and an exhaustive interlock-logic check, each with its render, GIF, plot or table, all on a CPU-only 4-core CI runner. Use when asked to design or check a machine before parts are bought, to show how it would be built, used or tended by robots, or to run simulations that catch wrong numbers early. The worked example is a desktop laser powder bed fusion (LPBF) machine.
 ---
 
 # Machine design visuals, before anything is built
 
 How one lab had Claude Code design, draw and check a desktop LPBF machine in comment-triggered GitHub Actions runs
-(2026-11-13 to 11-30), written from the record: prompts, Actions logs, commits and corrections. Nothing was built, quoted
+(2026-11-13 to 11-30; vertical-cloud-lab/digital-alloy-lab issue #260 and PRs #266, #281 and #294), written from the
+record: prompts, Actions logs, commits and corrections. Nothing was built, quoted
 by a shop or reviewed by a laser safety officer, and no model was checked against hardware. Every number is a design
 estimate. The visuals were in the lab's MRS 2026 talk (https://sgbaird.github.io/mrs-2026/, "An agent-designed desktop
 LPBF machine", 19:36–26:47). For general CAD renders and how to ask for a visual, use byu-vcl's `cad-renders` and
@@ -116,4 +117,5 @@ frame audit, or a person reading the reply.
 | [optics-spot.md](optics-spot.md) | beam path and spot size |
 | [melt-pool.md](melt-pool.md) | melt pool against measured tracks |
 | [interlock-check.md](interlock-check.md) | exhaustive interlock logic and laser-safety numbers |
-| [memslot.py](memslot.py) | the shared memory ledger parallel jobs queued on (copied from the record) |
+| [memslot.py](memslot.py) | the shared memory ledger parallel jobs queued on, copied from the record. Run it as `python3 memslot.py <GB> <cmd...>`; it needs the `/tmp/capmem` wrapper from [tools-and-versions.md](tools-and-versions.md#memory-caps-what-kept-the-runner-alive) |
+| [evals/](evals/) | three task evals (`evals.json`) and ten trigger queries, five of them near misses (`trigger-evals.json`), in the format of Anthropic's `skill-creator`. **Not run yet** |

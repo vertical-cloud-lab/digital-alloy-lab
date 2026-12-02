@@ -1,5 +1,7 @@
 # Reference for agent-work-case-study
 
+**Contents:** [Reading the run logs](#reading-the-run-logs) · [Sorting events: edge cases](#sorting-events-edge-cases) · [Mermaid template](#mermaid-template) · [Privacy checklist](#privacy-checklist) · [Page skeleton](#page-skeleton)
+
 Long material for [`SKILL.md`](SKILL.md): log recipes, edge cases for sorting nodes, the Mermaid template,
 the render check, the privacy checklist and a page skeleton. Every command here was run while writing the two
 examples unless marked **untested**.

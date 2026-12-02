@@ -1,5 +1,7 @@
 # Tools, versions, machine and run times
 
+**Contents:** [The machine: a GitHub-hosted runner, no GPU](#the-machine-a-github-hosted-runner-no-gpu) · [Python packages (pinned, as committed)](#python-packages-pinned-as-committed) · [Solvers and system packages](#solvers-and-system-packages) · [Memory caps: what kept the runner alive](#memory-caps-what-kept-the-runner-alive) · [Run times and turns, from the logs](#run-times-and-turns-from-the-logs)
+
 What the desktop LPBF runs actually used, from the committed `requirements.txt`, `rerun_all.sh`, the runner setup
 script, the progress comments and the Actions logs. Where a line has no source, it was not confirmed.
 

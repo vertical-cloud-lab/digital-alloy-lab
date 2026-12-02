@@ -1,5 +1,7 @@
 # CAD assembly, build animations and the robot-build video
 
+**Contents:** [1. The prompts, in order (all by sgbaird; times UTC, 2026)](#1-the-prompts-in-order-all-by-sgbaird-times-utc-2026) · [2. The model and the build animation (versions 1-4)](#2-the-model-and-the-build-animation-versions-1-4) · [3. The person](#3-the-person) · [4. Failures and corrections, in order](#4-failures-and-corrections-in-order) · [5. How the robot-build video is made](#5-how-the-robot-build-video-is-made) · [6. The clipping audit](#6-the-clipping-audit) · [7. PR 294's progression video](#7-pr-294s-progression-video) · [8. What another group needs](#8-what-another-group-needs)
+
 How the desktop LPBF's part-by-part CAD assembly, its build animation (versions 1 to 4) and the two-robot
 "robot-build" video were made, and how a frame audit caught clipping. From issue #260, PR #266 (branch
 `claude/issue-260-20261113-2332`, head 61c286c) and PR #294: comments, commits and Actions logs. Nothing in these videos

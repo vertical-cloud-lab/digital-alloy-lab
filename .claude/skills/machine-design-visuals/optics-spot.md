@@ -1,5 +1,7 @@
 # Optics: spot size, focus and field from the fibre to the plate
 
+**Contents:** [The prompts](#the-prompts) · [Inputs, with sources (the SRC block of beam_path.py)](#inputs-with-sources-the-src-block-of-beam_pathpy) · [Scripts (permalinks)](#scripts-permalinks) · [How it ran](#how-it-ran) · [The figure](#the-figure) · [Headline numbers](#headline-numbers) · [Checks that caught wrong numbers or assumptions](#checks-that-caught-wrong-numbers-or-assumptions) · [What another group needs](#what-another-group-needs)
+
 How the desktop LPBF's beam-path checks were made, from the record of PR #266 and PR #281. The checks follow a Gaussian (M²) beam from the 500 W single-mode fibre laser through the collimator, galvo,
 f = 160 mm f-theta, chamber window and cover slide to the plate. They add a thermal lens for the glass and, in PR 281,
 a ray trace of stand-in f-theta designs. Nothing was built, measured or reviewed by a laser safety officer.

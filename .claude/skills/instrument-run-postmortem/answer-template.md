@@ -1,5 +1,7 @@
 # Answer template
 
+**Contents:** [0. What was done (checked list)](#0-what-was-done-checked-list) · [1. Short answer, framed as a hypothesis](#1-short-answer-framed-as-a-hypothesis) · [2. The confounders](#2-the-confounders) · [3. What it probably wasn't](#3-what-it-probably-wasnt) · [4. The operator's own words, if they agree](#4-the-operators-own-words-if-they-agree) · [5. Comparison table](#5-comparison-table) · [6. Correction to your own earlier advice](#6-correction-to-your-own-earlier-advice) · [7. Side questions the operator asked](#7-side-questions-the-operator-asked) · [8. Literature, and where you discount it](#8-literature-and-where-you-discount-it) · [9. Checklist for the next run](#9-checklist-for-the-next-run) · [10. Questions for the operator](#10-questions-for-the-operator) · [11. Files and notes](#11-files-and-notes)
+
 This follows the structure of
 [the real answer](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6485749381). Each
 section is a skeleton followed by the real lines, quoted verbatim. Put the long material (full timeline, transcripts,

@@ -1,5 +1,7 @@
 # Prompts, verbatim, and what followed
 
+**Contents:** [1. The opening request (issue #260)](#1-the-opening-request-issue-260) · [2. The prompts that started each model](#2-the-prompts-that-started-each-model) · [3. Prompts that moved the design](#3-prompts-that-moved-the-design) · [4. Prompts that went badly, and what followed](#4-prompts-that-went-badly-and-what-followed) · [5. What worked, from the record](#5-what-worked-from-the-record)
+
 Every quote below is copied from the comment's JSON, not retyped. Changes: `@claude` is put in code
 formatting so that pasting this file into a comment doesn't start a run; two shop staff names are
 replaced with [the machinist]; collapsed "Written by Claude Code from Sterling's prompt" notes are

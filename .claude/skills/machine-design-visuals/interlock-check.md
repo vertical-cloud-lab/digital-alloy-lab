@@ -1,5 +1,7 @@
 # The interlock check: exhaustive safety logic, single faults, the ladder and the laser-hazard numbers
 
+**Contents:** [The prompts](#the-prompts) · [Setup](#setup) · [Scripts (permalinks)](#scripts-permalinks) · [Commands, dependencies, run time](#commands-dependencies-run-time) · [The figure](#the-figure) · [Headline numbers](#headline-numbers) · [Checks that caught a wrong number or assumption](#checks-that-caught-a-wrong-number-or-assumption) · [What another group needs](#what-another-group-needs)
+
 From the record of PR #266 (full machine) and PR #294 (fast-track FT-1): an exhaustive check of the intended
 safety-controller logic, a contact-level check of a hard-wired safety-relay chain, and the laser-hazard numbers for the
 Laser Safety Officer (LSO). Nothing was wired, powered or reviewed by an electrician or the LSO: on hardware, **untested**.

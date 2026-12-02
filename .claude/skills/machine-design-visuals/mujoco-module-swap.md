@@ -1,5 +1,7 @@
 # MuJoCo checks, the robot module swap, and the exact interference sweep
 
+**Contents:** [1. The prompts](#1-the-prompts) · [2. How the models were set up](#2-how-the-models-were-set-up) · [3. Commands, versions, hardware, run times](#3-commands-versions-hardware-run-times) · [4. Renders](#4-renders) · [5. Headline numbers](#5-headline-numbers) · [6. What the checks caught, and the fixes](#6-what-the-checks-caught-and-the-fixes) · [7. Failure modes in running it](#7-failure-modes-in-running-it) · [8. What another group needs](#8-what-another-group-needs)
+
 How the desktop LPBF (issue #260, PR #266) was checked for clashes, loads and robot access, taken from the record of the
 Claude Code runs. The two-robot robot-build video (two UR12e on MiR250s assembling the machine) is not covered here;
 see [cad-assembly.md](cad-assembly.md). Paths are under `desktop-lpbf/` on PR 266's branch,

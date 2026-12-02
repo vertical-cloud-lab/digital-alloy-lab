@@ -1,5 +1,7 @@
 # CFD of the argon cross-flow (OpenFOAM)
 
+**Contents:** [1. The prompts](#1-the-prompts) · [2. How the model was set up (PR 266)](#2-how-the-model-was-set-up-pr-266) · [3. Scripts (permalinks)](#3-scripts-permalinks) · [4. The commands, tool, machine and run time](#4-the-commands-tool-machine-and-run-time) · [5. How the plots were made](#5-how-the-plots-were-made) · [6. Headline numbers](#6-headline-numbers) · [7. Checks that caught a wrong number or a wrong assumption](#7-checks-that-caught-a-wrong-number-or-a-wrong-assumption) · [8. Failure modes in running it](#8-failure-modes-in-running-it) · [9. The other CFD in PRs 281 and 294](#9-the-other-cfd-in-prs-281-and-294) · [10. What another group needs](#10-what-another-group-needs)
+
 How the gas-flow CFD of the desktop LPBF chamber was set up, run, plotted and corrected, from the record of issue #260
 and PRs #266 (main machine), #281 (monitoring) and #294 (fast track). All runs were CPU-only, on GitHub Actions
 runners, inside Claude Code sessions. *Branch head* below means PR 266's head, `61c286c5f133170b100a91d36a87404ca5798e33`.

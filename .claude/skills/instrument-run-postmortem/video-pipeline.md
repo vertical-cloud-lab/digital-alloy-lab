@@ -1,5 +1,7 @@
 # Video pipeline: pull, transcribe, read frames, align to a second camera
 
+**Contents:** [The footage](#the-footage) · [1. Pull](#1-pull) · [2. Transcribe](#2-transcribe) · [3. Frames and displays](#3-frames-and-displays) · [4. Put the operator video on the lab clock](#4-put-the-operator-video-on-the-lab-clock)
+
 This is what ran in the Oct 29, 2026 session
 ([run 40803396076](https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/40803396076)). The
 workflow hid the session's tool output ("Running Claude Code via SDK (full output hidden for security)" in the

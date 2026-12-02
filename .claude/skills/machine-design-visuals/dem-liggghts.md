@@ -1,5 +1,7 @@
 # DEM of the recoater pass (LIGGGHTS)
 
+**Contents:** [1. The prompt](#1-the-prompt) · [2. How the model was set up](#2-how-the-model-was-set-up) · [3. Scripts (permalinks at ef58e3d; not changed after it on the branch)](#3-scripts-permalinks-at-ef58e3d-not-changed-after-it-on-the-branch) · [4. The commands, tool, machine and run time](#4-the-commands-tool-machine-and-run-time) · [5. How the pictures and the GIF were made](#5-how-the-pictures-and-the-gif-were-made) · [6. Headline numbers](#6-headline-numbers) · [7. Checks that caught a wrong number or a wrong assumption](#7-checks-that-caught-a-wrong-number-or-a-wrong-assumption) · [8. Failure modes in running it](#8-failure-modes-in-running-it) · [9. What another group needs](#9-what-another-group-needs)
+
 How the powder-spreading DEM of the desktop LPBF was set up, run, drawn and checked, from the record of issue #260 and
 PR #266. Eleven LIGGGHTS runs of one blade pass, plus a theory script, all in one commit:
 [`ef58e3d`](https://github.com/vertical-cloud-lab/digital-alloy-lab/commit/ef58e3d33c1cbd6397e61f58c1b6cf7007d0b713)

@@ -1,5 +1,7 @@
 # Worked example: the Oct 28, 2026 atomizer run
 
+**Contents:** [The case](#the-case) · [The request and the session](#the-request-and-the-session) · [What the answer concluded](#what-the-answer-concluded) · [What followed](#what-followed) · [What this case teaches about the method](#what-this-case-teaches-about-the-method)
+
 ## The case
 
 The instrument is an AMAZEMET rePOWDER ultrasonic atomizer. Inside it, a charge is melted by induction in a

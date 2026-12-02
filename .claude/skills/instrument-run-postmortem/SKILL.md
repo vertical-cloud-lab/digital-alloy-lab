@@ -1,6 +1,6 @@
 ---
 name: instrument-run-postmortem
-description: Work out why an instrument run failed or behaved differently from a near-identical earlier run, from the operator's notes, photos and video, a fixed room camera or livestream, the instrument's displays, training material, earlier runs and the literature. Pulls and transcribes the videos, reads displays frame by frame, puts the operator video on the lab clock by matching its motion against the room camera, ties every claim to a timestamp, quote, frame or number, and answers with a hypothesis, a comparison table against the last good run, the confounders, a correction of any earlier advice, questions for the operator and a "repeat the good run, then change one thing per run" checklist. Use it after a failed, half-working or puzzling run when there is operator video to mine. Built from the Oct 2026 ultrasonic-atomizer post-mortem in vertical-cloud-lab/digital-alloy-lab issue 219.
+description: Works out why an instrument run failed, or behaved differently from a near-identical earlier run, from the operator's notes, photos and video, a fixed room camera or livestream, the instrument's displays, training material, earlier runs and the literature. Pulls and transcribes the videos, reads displays frame by frame, puts the operator video on the lab clock by matching its motion against the room camera, ties every claim to a timestamp, quote, frame or number, and answers with a hypothesis, a comparison table against the last good run, the confounders, a correction of any earlier advice, questions for the operator and a "repeat the good run, then change one thing per run" checklist. Use after a failed, half-working or puzzling run, especially one with operator video or a room camera to mine. The worked example is an ultrasonic metal atomizer.
 ---
 
 # Instrument-run post-mortem
@@ -92,4 +92,5 @@ from that record and the follow-ups. Anything that was not run is marked **untes
 | [prompts.md](prompts.md) | Every prompt in the thread, verbatim and linked, with how each run went |
 | [failure-modes.md](failure-modes.md) | What broke and the fix, from the logs and the follow-up comments |
 | [worked-example-atomizer.md](worked-example-atomizer.md) | The atomizer case end to end, and what the next four runs showed |
-| [scripts/](scripts/) | `stream_sync.py`, `dash_frags.py`, `hls_window_par.py`, copied from the commits that ran them |
+| [scripts/](scripts/) | `stream_sync.py`, `dash_frags.py`, `hls_window_par.py`, copied unchanged from the commits that ran them. Run them with the commands in [video-pipeline.md](video-pipeline.md); the two download scripts hard-code the proxy `socks5h://127.0.0.1:1080` |
+| [evals/](evals/) | three task evals (`evals.json`) and ten trigger queries, five of them near misses (`trigger-evals.json`), in the format of Anthropic's `skill-creator`. **Not run yet** |
