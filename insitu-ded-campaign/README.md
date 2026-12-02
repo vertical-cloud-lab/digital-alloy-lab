@@ -91,33 +91,79 @@ The format suits our questions. A few compositions sit around a switch in the pr
 are two speeds, and the task is to predict the sequence. A copper version would put NAB and Cu-Ni
 compositions on either side of the β/α and κ boundaries, measured the same way.
 
-**Powder-fed DED rigs built for beamlines exist** (details from abstracts, OpenAlex metadata, and
-open-access full text where noted):
+**Beamline DED rigs exist, and none is a commercial blown-powder machine.** These rows come from
+the facility scan and Edison `b1-01`. Every DOI resolves to the title named (OpenAlex). Rig details
+come from the abstract, from the open full text, or from Edison's or the facility scan's reading,
+marked (E) or (S).
 
-- CHESS (Cornell): a custom laser powder-fed DED system integrated at the beamline for operando
-  diffraction of non-equilibrium solidification and intrinsic heat treatment
-  ([doi:10.1063/5.0081186](https://doi.org/10.1063/5.0081186), *Rev. Sci. Instrum.* 2022).
-- Diamond I12 with UCL's blown-powder replicator: correlative imaging and diffraction of DED
-  ([doi:10.1016/j.actamat.2021.116777](https://doi.org/10.1016/j.actamat.2021.116777), *Acta Mater.* 2021).
-- An H13 tool-steel thin wall built by L-DED under high-energy XRD, showing five types of phase
-  transformation cycle along the wall
-  ([doi:10.1016/j.addma.2023.103408](https://doi.org/10.1016/j.addma.2023.103408), *Addit. Manuf.* 2023).
-- Wire-laser DED of 316L on IN625 under operando XRD at PSI: BCC and FCC formation, and temperature
-  profiles from the patterns
-  ([doi:10.1016/j.jmrt.2025.04.278](https://doi.org/10.1016/j.jmrt.2025.04.278), *J. Mater. Res. Technol.* 2025).
-- Laser melting of Ti-6Al-4V with high-speed micro-XRD at the SLS microXAS beamline: 17.3 keV, an
-  EIGER 1M at 1 kHz, two 150 W 980 nm diode lasers (open-access full text read)
-  ([doi:10.1038/s41598-017-16760-0](https://doi.org/10.1038/s41598-017-16760-0), *Sci. Rep.* 2017).
-- A review of in-situ synchrotron imaging, diffraction and SAXS for PBF and DED, with its gaps
-  ([doi:10.1016/j.matdes.2022.110790](https://doi.org/10.1016/j.matdes.2022.110790), *Mater. Des.* 2022).
+| Facility | Rig | Diffraction | Alloys | Source |
+|---|---|---|---|---|
+| APS 1-ID-E | APS laser-melting chamber, 520 W fiber laser and scanner, no powder | 61.3 keV, 250 Hz | Fe-Cr-Ni (AMB2025-08); alloy design guided by phase-transformation dynamics | AMB2025-08 PDF; [10.1016/j.addma.2022.103068](https://doi.org/10.1016/j.addma.2022.103068); [10.1016/j.scriptamat.2023.115946](https://doi.org/10.1016/j.scriptamat.2023.115946) (APS, Mines, Ohio State) |
+| APS 1-ID-E | Ohio State blown-powder rig, 400 W, four-nozzle head (S) | real-time XRD | Ti-6Al-4V from scrap-derived powder: martensite near the pool, tempering farther away (abstract) | [10.1016/j.cirp.2026.04.049](https://doi.org/10.1016/j.cirp.2026.04.049) |
+| APS 1-ID-E | modified commercial Additec µPrinter, wire-laser DED | 100 keV, 250 Hz (E, S) | IN718, 316L | [10.1016/j.ijmachtools.2023.104089](https://doi.org/10.1016/j.ijmachtools.2023.104089); [10.1038/s41467-025-59988-5](https://doi.org/10.1038/s41467-025-59988-5) |
+| CHESS FAST | Cornell's custom powder-fed DED rig, 500 W (S) | 61.3 keV, 100 Hz, MM-PAD or Eiger CdTe (E, S) | 304L, 316L, FeMnCoCr, IN625 | [10.1063/5.0081186](https://doi.org/10.1063/5.0081186) (abstract); [10.1038/s43246-023-00404-0](https://doi.org/10.1038/s43246-023-00404-0) |
+| Diamond I12 | UCL's BAMPR blown-powder replicator, 200 W | 70 keV, but diffraction mapped in the melt pool's frame at 6.67 s per point; imaging up to 5,000 fps (E) | IN718; an Al–Ni–Ce–Mn–Fe alloy (below) | [10.1016/j.actamat.2021.116777](https://doi.org/10.1016/j.actamat.2021.116777); [10.1088/2631-7990/ae3349](https://doi.org/10.1088/2631-7990/ae3349) |
+| PETRA III | IWT Bremen L-DED; IP Paris mini laser metal deposition at P21.2 (S) | full rings at 10 Hz (Bremen, S) | H13 tool steel; austenitic stainless | [10.1016/j.addma.2023.103408](https://doi.org/10.1016/j.addma.2023.103408) (abstract); [10.1016/j.addma.2023.103602](https://doi.org/10.1016/j.addma.2023.103602) |
+| SLS microXAS | ETH wire-laser DED; an earlier laser-melting rig | 17.3 keV, 1 kHz (laser melting; full text) | 316L on IN625; Ti-6Al-4V | [10.1016/j.jmrt.2025.04.278](https://doi.org/10.1016/j.jmrt.2025.04.278) (abstract); [10.1038/s41598-017-16760-0](https://doi.org/10.1038/s41598-017-16760-0) |
+| NSLS-II, ALS | none found. NSLS-II's HEX (27-ID, up to 200 keV, open to general users) is the obvious host (S) | — | — | — |
+| SSRL | powder-bed rigs only | — | — | [10.1063/1.5017236](https://doi.org/10.1063/1.5017236) |
 
-Edison's long answer on this question is
-[`edison/batch1/b1-01-insitu-xrd-ded.md`](edison/batch1/), and the facility scan is in §7.
+A review covers the field and its gaps
+([10.1016/j.matdes.2022.110790](https://doi.org/10.1016/j.matdes.2022.110790), *Mater. Des.* 2022).
+The fastest true diffraction time series are the APS 1-ID-E and CHESS FAST setups, at 100–250 Hz.
 
-**Copper is the gap.** OpenAlex and web searches turned up no in-situ synchrotron diffraction of a
-copper alloy (NAB, aluminum bronze or Cu-Ni) during laser deposition or laser melting, nor of NAB's
-κ and martensite transformations under any rapid heating. Edison `b1-04` and the PRECEDENT check
-`b1-06` test that claim (§10). If it holds, a copper AM Bench-style dataset is new.
+**The MX-Lab is not set up to go to a beamline as it is.** Size is not the obstacle: the 2020 data
+sheet gives 680 × 684 × 835 mm and 250 kg (S). But every in-situ DED study used a rig built or
+modified for the beam. Such a rig needs:
+
+- X-ray windows at deposit height in an inert chamber;
+- the substrate moving under a fixed beam and head;
+- sub-millimetre coupons;
+- laser interlocks wired into the hutch.
+
+The only commercial DED machine adapted so far is the wire-fed Additec µPrinter. Edison (`b1-01`)
+rates adapting an InssTek or FormAlloy head as "novel and publishable in its own right", but that
+would be a project of its own. The practical route is to borrow an existing rig through its owners:
+
+- the APS 1-ID-E chamber or the Ohio State rig;
+- Cornell's rig at CHESS;
+- UCL's BAMPR at Diamond.
+
+Then feed it our powder, with the spot and power matched to the MX-Lab's 400 µm and 500 W or less.
+
+**Novelty, after Edison**
+
+- **Aluminum is partly taken.** A 2026 Diamond study designed an Al–Ni–Ce–Mn–Fe DED alloy and
+  measured it with correlative in-situ X-ray imaging, XRD and infrared imaging
+  ([10.1088/2631-7990/ae3349](https://doi.org/10.1088/2631-7990/ae3349), *Int. J. Extreme Manuf.*,
+  abstract). According to Edison (`b1-03`, `b1-04`, `b1-05`):
+  - AMAZEMET ultrasonically atomized the powder;
+  - the run was five layers at 2 mm/s, with 10 Hz diffraction;
+  - its phases were compared with Thermo-Calc 2024b/TCAL8 Scheil, which missed the Al₁₁Ce₃ that
+    formed.
+
+  That is our atomizer's maker, our alloy class and our model check. An aluminum proposal must
+  therefore claim a specific composition and question, not the method.
+- **Copper is open.** Neither Edison (`b1-01`, `b1-04`) nor the facility scan found operando
+  diffraction of NAB or Cu-Ni during DED or laser melting.
+  - The closest copper-bearing work is a Ni-Cu cracking study
+    ([10.1016/j.addma.2025.104950](https://doi.org/10.1016/j.addma.2025.104950)).
+  - Edison ranks this question first: does a NAB track keep β′ martensite or form α + κ, and what
+    does reheating by the next layer do?
+  - The evidence so far is post mortem. Wire-arc NAB, for example, shows κII, κIII and κIV and no β′
+    ([10.1016/j.addma.2019.100872](https://doi.org/10.1016/j.addma.2019.100872), per Edison).
+- **The full campaign has no precedent that Edison's PRECEDENT check found** (`b1-06`). No
+  published work combines single-track blown-powder DED, operando XRD, CALPHAD phase-sequence
+  predictions, a closed-loop composition campaign and in-house atomized powder. The closest closed
+  loops used ex-situ XRD and bought powder:
+  - active learning of NiCoCr with powder-fed L-DED
+    ([10.1038/s44334-026-00098-5](https://doi.org/10.1038/s44334-026-00098-5));
+  - DED plus ML for multi-principal-element alloys
+    ([10.1016/j.msea.2023.145945](https://doi.org/10.1016/j.msea.2023.145945)).
+- **In-situ data have already caught Scheil out.** At CHESS, Scheil over-predicted BCC in FeMnCoCr
+  at low Mn (Edison's reading of
+  [10.1038/s41467-025-56616-0](https://doi.org/10.1038/s41467-025-56616-0)). Stage B exists for
+  model tests of exactly this kind.
 
 **Sample thickness is not a barrier for copper.** NIST mass attenuation coefficients at 60 keV
 ([Cu](https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z29.html),
@@ -132,8 +178,11 @@ lengths (1/µ). The NAB row is my mass-weighted estimate for C95800.
 | NAB (estimate) | ≈1.44 | ≈7.6 | ≈0.9 mm | ≈72% |
 | Al | 0.278 | 2.70 | 13 mm | 98% |
 
-The 0.3 mm sheet format therefore carries over to copper alloys at about 60 keV. Aluminum allows
-plates several millimetres thick, or a thin DED wall itself.
+The 0.3 mm sheet format therefore carries over to copper alloys at about 60 keV. A track on a 1–2 mm
+DED wall or substrate needs 80–100 keV for copper: the 1/e length in Cu is 1.46 mm at 80 keV and
+2.43 mm at 100 keV (same NIST table). APS 1-ID-E has run DED at 100 keV. CHESS FAST's published DED
+work, at about 61 keV, suits thin sheets. Aluminum allows plates several millimetres thick, or a
+thin DED wall itself.
 
 ## 3. The Thermo-Calc AM Module and single tracks
 
@@ -147,8 +196,24 @@ What the repo already holds:
   that also generates data valuable to Thermo-Calc". Al-Zr would need its own calibration.
 - **The module's outputs** ([`edison-trajectories/thermocalc_am_module.md`](../edison-trajectories/thermocalc_am_module.md)):
   steady-state and transient melt pools, printability maps, G and R with a CET overlay, thermal
-  history, and evaporation. It is built for powder bed fusion. Whether it covers blown-powder DED is
-  checked in §5.
+  history, and evaporation.
+- **Powder bed fusion only, as of 2026b.** Thermo-Calc's
+  [product page](https://thermocalc.com/products/add-on-modules/additive-manufacturing-module/)
+  says the module is "primarily designed for modeling the powder bed fusion process". The
+  [2026b user guide](https://thermocalc.com/wp-content/uploads/Documentation/Archive/2025-2029/2026b/2026b-additive-manufacturing-module-user-guide.pdf)
+  never mentions DED or blown powder (tools scan). Its single-track features carry over all the
+  same (the module's
+  [release history](https://thermocalc.com/wp-content/uploads/Brochures_and_Flyers/Current/am-module-release-history-sheet.pdf)):
+  - steady-state runs on a bare plate or a powder layer, at 1–5 min each;
+  - heat-source calibration that fits beam radius or absorptivity to measured width and depth
+    (2024a);
+  - wavelength-dependent absorptivity (2025a);
+  - evaporation with steady state (2026b).
+
+  Thermo-Calc's copper database TCCU7, released with 2026b, includes surface tension and viscosity
+  ([page](https://thermocalc.com/products/databases/copper-based-alloys/)). A bare-plate run,
+  calibrated to the width and depth of measured DED tracks, can stand in for DED. It gives no bead
+  height, powder catchment or dilution, so those must be measured.
 - **What we could measure, and SOPs:** PR #263 (`thermo-calc-measurements/` on branch
   `claude/issue-262-20261114-0207`). It has a single-track SOP (`sops/02-single-track-melt-pool.md`)
   and `analysis/melt_pool_calibration.py`, an Eagar–Tsai fit that agrees with ArroyaveLab's
@@ -202,38 +267,51 @@ millimetre spots, so one sectioned wall gives several measurements.
 
 ## 5. Simulation stack
 
-<!-- filled from the tools scan; see the end of this file for status -->
+Licences and costs below come from the tools scan, which read each repository. Costs are rough;
+Edison `b1-05` warns that most papers report no per-track runtime.
 
-| Layer | Open-source tool(s) | Role in the campaign | Commercial comparator |
+| Layer | Tool (licence) | Role in the campaign | Cost per track |
 |---|---|---|---|
-| Thermodynamics | pycalphad, `scheil`, ESPEI; MatCalc open `mc_ni` (Cu), COST 507-type Al databases | phase lists, freezing range, Scheil path, driving forces | Thermo-Calc (TCCU, TCAL) |
-| Kinetics | kawin (precipitation) | κ and Al3Zr precipitation during reheating and aging | TC-PRISMA |
-| Analytical thermal | Rosenthal, Eagar–Tsai (ArroyaveLab `eagar-tsai`; PR #263's fast fit) | melt-pool size, G, R and T(t) per track, in milliseconds | AM Module (steady state) |
-| Melt-pool CFD and thermal | see the tools scan below | the few tracks the analytical models get wrong, DED catchment | AM Module (transient), FLOW-3D |
-| Microstructure | see the tools scan below | grain structure from thermal fields | — |
+| Thermodynamics | pycalphad (MIT), `scheil` (MIT), ESPEI (MIT), OpenCalphad (GPL-3); MatCalc open `mc_ni` (ODbL) for Cu-Ni-Al-Fe-Mn | phase lists, freezing range, Scheil path; ESPEI refits a database from our DSC and in-situ data | seconds per composition |
+| Precipitation | kawin (MIT) | κ in NAB and Al₃Zr in Al alloys, run along computed thermal histories | seconds to minutes |
+| Analytical thermal | Eagar–Tsai or Rosenthal (ArroyaveLab `eagar-tsai`; PR #263's fast fit); 3DThesis (BSD-3) | width, depth, G, R and T(t) for every track; the absorptivity fit | milliseconds to seconds |
+| Continuum thermal and flow | AdditiveFOAM (GPL-3; DED heat sources, no powder stream) | the tracks the analytical models miss | about 5–11 min on 16 cores for a powder-bed track |
+| Deposition (walls) | adamantine (Apache-2.0; adds material along the path); GAMMA (Northwestern, DED-specific; no licence file, so ask first) | thermal history of thin walls and blocks | minutes |
+| Grain structure | ExaCA (MIT), with Myna (BSD-3) to chain 3DThesis or AdditiveFOAM into it | grain size and texture to compare with EBSD | minutes on one GPU |
+| Validation only | Truchas (BSD-3), laserbeamFoam (GPL-3), JAX-AM (GPL-3), MOOSE-based DED models | a handful of mechanism checks | hours or more |
+| Commercial comparator | Thermo-Calc AM Module (steady state via TC-Python), TCCU7 or TCAL | the calibrated reference the open stack is scored against | 1–5 min |
+
+No tool here predicts powder catchment, bead height or dilution, so those stay measured nodes in
+the network. Edison `b1-05` and the tools scan suggest the same order: measure catchment and
+calibrate on single tracks, then run a cheap thermal model, and save CFD and ExaCA for the
+informative candidates.
 
 ## 6. Who brings what
 
 | Party | Brings | Gets |
 |---|---|---|
 | BYU (this lab) | the atomizer and 0.5–2 kg powder lots; CALPHAD and BO over the function network; SEM/EDS/EBSD; corrosion | in-situ data that calibrates the models; access to beamtime |
-| University of Utah, Prof. Zak Fang's Metal AM lab | the InssTek MX-Lab: six hoppers, 500 W maximum infrared fiber laser, 400 µm beam, optional argon at ≤50 ppm O₂ (distributor specs in the copper/DED README §6.1) | new alloys and powders to run; co-authorship |
-| Colorado School of Mines | the FormAlloy X2 for larger deposits (about 2 kg to fill its hoppers, #219) | the same |
+| University of Utah, Prof. Zak Fang's Metal AM lab | a six-powder InssTek unit, probably an MX-Lab: up to six feeders, 400 µm beam, 150 mm stroke, argon at ≤50 ppm O₂, DMT melt-pool height control. Laser 300 W on the 2020 data sheet, 500 or 700 W on the current [product page](https://www.insstek.com/eng/contents/28); the model and power need confirming | new alloys and powders to run; co-authorship |
+| Colorado School of Mines | the FormAlloy X2 for larger deposits: 1 kW laser, four powder stations, 250 × 250 × 300 mm, closed-loop melt-pool control ([Mines](https://adapt.mines.edu/capabilities/)); about 2 kg to fill its hoppers (#219). FormAlloy also sells blue 450 nm lasers, as on UCSD's HT-READ machine | the same |
 | Thermo-Calc | AM Module runs and calibration advice (advisory role, per the April 2026 notes) | measured single tracks and in-situ data on alloys the module has not seen |
 | The collaborators named in the issue | the roles still to confirm (§8): in-situ synchrotron diffraction and beamline experience; autonomous experiment orchestration; ML with uncertainty; high-throughput corrosion | an alloy and process campaign to run their methods on, with powders, prints and models already in place |
 | A synchrotron facility | a laser AM chamber or DED rig with time-resolved XRD (§7) | a user experiment |
 
 ## 7. Proposal options
 
-<!-- beamline rows completed from the facility scan; see the end of this file for status -->
+Beamline dates come from each facility's pages, read by the facility scan; "inferred" marks a date projected from earlier cycles.
 
 | Vehicle | Fit | Timing | Notes |
 |---|---|---|---|
-| Synchrotron beamtime (general user proposal) | stage B itself | see the facility scan below | free at the point of use; the first deliverable to aim for |
+| APS general user proposal (1-ID-E) | stage B: the AMB2025-08 chamber, the Ohio State DED rig and the Additec rig all ran there, at up to 100 keV | 2027-1 closed Oct 21, 2026. The 2027-2 call is not posted; past second-cycle deadlines were Mar 5, 2025 and Mar 4, 2026, so expect early March 2027 (inferred) | proposals last 2 years; ask the 1-ID beamline scientist whether the laser chamber can be booked, and partner with a rig owner |
+| CHESS (FAST; SMB) | stage B with Cornell's DED rig; CHESS says groups bring their own chambers to FAST | 2027_1 proposals closed Nov 18, 2026; later 2027 dates not posted (three cycles a year) | FAST has no Rapid Access. SMB takes monthly Rapid Access with DoD priority, which matters if the copper work is Navy-funded |
+| NSLS-II (HEX, 27-ID) | a host with energy to spare, but no DED rig there yet | 2027-2 (May–Aug) due **Jan 31, 2027**; 2027-3 due May 31, 2027 | a rig would have to come with us |
+| Diamond I12 (BAMPR), ESRF | the UCL rig, through UCL | ESRF: Mar 1 and Sep 13, 2027. Diamond-II's dark period is planned from about Dec 2027 to mid-2029 (conference talk), so I12 work must happen in 2027 | a collaboration route, not a US user program |
 | NSF DMREF | the closest match: closed loop of theory, simulation and experiment, at least two senior personnel | biennial in odd-numbered years; the last window was Jan 21 – Feb 4, 2025 ([NSF 25-508](https://www.nsf.gov/funding/opportunities/dmref-designing-materials-revolutionize-engineer-our-future/nsf25-508/solicitation)), so a 2027 window is expected but not yet announced | $1.5–2.0 M over 4 years. NIST, ONR, DOE EERE, AFRL and DEVCOM ARL are partner agencies. Federal partners join as collaborators without NSF funds, named in the Project Description and the Management Plan; no letters needed. A senior person may be on only one DMREF proposal |
 | NSF MPS Materials Research Programs, Metals and Metallic Nanostructures ([NSF 26-521](https://www.nsf.gov/funding/opportunities/mps-materials-mps-materials-research-programs/nsf26-521/solicitation)) | single-PI science on the transformation path | proposals accepted anytime | one proposal per fiscal year as PI or co-PI across all eight programs; DMREF is separate |
 | NIST Measurement Science and Engineering grants | measurement science; cooperative agreements with no cost share | the FY25 notice (2025-NIST-MSE-01) closed Sep 15, 2026, and no FY26 or FY27 notice is posted ([Grants.gov](https://simpler.grants.gov/opportunity/9784a84d-b011-480b-b78a-f6410c6ad106)) | watch for the next notice |
 | ONR (copper path) | the seawater copper alloys of #218 | depends on the YIP outcome | in-situ data on NAB would strengthen a follow-on or white paper |
+| SSRL, ALS | not suited: SSRL's rigs are powder-bed only, with a long 2027 summer shutdown; the ALS takes no new proposals in March 2027, and ALS-U goes dark from October 2027 at the earliest | — | — |
 | AM Bench data | validation data; later, a copper or aluminum single-track set in the same format | NIST says AM Bench 2025 data go to its public data repository after the 2025 activities close; I found no AMB2025-08 dataset entry yet ([AM Bench](https://www.nist.gov/ambench)) | once released, the Fe-Cr-Ni patterns can test our Scheil and thermal pipeline before our own beamtime |
 
 ## 8. Risks and open questions
@@ -242,25 +320,30 @@ For the first conversation with the collaborators:
 
 1. **Roles and goals.** Which part each of them wants to lead: the beamline experiment, the
    autonomy and orchestration layer, or corrosion. Which alloy family they would rather study.
-2. **Rig.** Do we use an existing laser AM chamber, which means laser on a plate with powder only
-   if the rig has a nozzle, or a beamline DED rig (CHESS, Diamond I12)? Or is a compact commercial
-   DED machine worth carrying to a hutch at all? The facility scan below weighs this.
-3. **Copper and the laser.** NAB and Cu-Ni should melt under the beamline lasers in use (≈500 W
+2. **Rig.** Do we use the APS 1-ID-E laser chamber (bare plate, no powder), or a powder-fed rig
+   through its owners (Ohio State at APS, Cornell at CHESS, UCL at Diamond)? §2 explains why moving
+   the MX-Lab itself is not the easy path.
+3. **Novelty.** Lead with copper. The aluminum route overlaps the 2026 Diamond Al–Ce study (§2),
+   so it needs a sharper question, such as Zr or Mn supersaturation on reheating in the #277
+   alloys.
+4. **Copper and the laser.** NAB and Cu-Ni should melt under the beamline lasers in use (≈500 W
    fiber), going by the estimate in §3, but nobody has published it at this power. Plan a power
    ladder, and check that the rig tolerates back-reflection.
-4. **Samples.** For the AMB2025-08 format, arc-melt buttons, then roll or
+5. **Samples.** For the AMB2025-08 format, arc-melt buttons, then roll or
    cut 0.3 mm sheets (#153 plans arc-melting at Utah). Or cut thin slices from MX-Lab walls, so the
    in-situ sample shares the powder lot.
-5. **Export control.** The naval-copper framing may touch #305 (ITAR). Settle it before sharing data
+6. **Export control.** The naval-copper framing may touch #305 (ITAR). Settle it before sharing data
    with a federal partner or at a user facility.
-6. **Data.** Agree on formats and openness early. An AM Bench-like release of raw patterns, reduced
+7. **Data.** Agree on formats and openness early. An AM Bench-like release of raw patterns, reduced
    phase fractions and the matching ex-situ sections would be a paper in itself.
 
 ## 9. Next steps
 
 1. Sterling: confirm the collaborators' roles and the alloy family (§8, items 1–2).
-2. Pick a facility and the next proposal deadline from §7, and draft a 2-page beamtime proposal:
-   2–4 compositions × 2–3 speeds, the AMB2025-08 format, our models' predictions included up front.
+2. Pick a facility and a deadline from §7, and draft a 2-page beamtime proposal. APS 1-ID-E in
+   early March 2027 (inferred) is the natural first target; NSLS-II's Jan 31, 2027 deadline only
+   makes sense if a rig can travel. The design: 2–4 NAB or Cu-Ni compositions × 2–3 speeds, in the
+   AMB2025-08 format, with our predictions included up front.
 3. Run the first MX-Lab single-track matrix on the next 0.5 kg lot. Section it, then fit absorptivity
    with PR #263's `melt_pool_calibration.py`, as the April 2026 Thermo-Calc plan has it.
 4. Ask Thermo-Calc whether the AM Module handles blown-powder DED. Offer the single-track sections
