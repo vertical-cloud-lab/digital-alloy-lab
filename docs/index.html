@@ -202,11 +202,11 @@
 
 <section class="teaser">
   <div class="container">
-    <video autoplay muted loop playsinline poster="static/images/teaser.jpg" width="1280" height="720" aria-label="Four real clips: molten bronze falling onto the atomizer's vibrating plate and spraying off as droplets; the PiPER arm beside its digital twin; a person moving a leader arm that the PiPER follows; the PiPER picking up a roll of tape">
+    <video autoplay muted loop playsinline poster="static/images/teaser.jpg" width="1280" height="720" aria-label="Four real clips: through the atomizer's port, a thin stream of molten bronze hits the vibrating plate and sprays off as sparks; droplets flying off the plate, seen through the chamber window; bronze pieces melting in the glowing crucible; a lathe drilling the end of an aluminum bar for a charge cup">
       <source src="static/videos/teaser.mp4" type="video/mp4">
     </video>
-    <p class="subtitle">An open lab that designs new alloys with AI agents, turns them into powder, and is teaching a robot arm and its digital twin to handle the work in between.</p>
-    <p class="credit">Real footage, 25&nbsp;s. Atomizing 816&nbsp;g of 630 bronze in the rePOWDER on 10 Nov 2026, filmed through the chamber window (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6782720747">run log</a>). The PiPER arm beside its MuJoCo twin replaying the same joint log, 30 Oct. Teleoperation from an SO-101 leader arm, 13 Nov. A camera-guided pick of a roll of tape, 16 Oct. Each clip is below in full.</p>
+    <p class="subtitle">An open lab that designs new alloys with AI agents, melts and atomizes them into powder in-house, and plans the printer and the automated lab that come next.</p>
+    <p class="credit">Real footage, 22&nbsp;s. The stream meets the vibrating plate, and the charge melts in the crucible, during the 27 Oct 2026 run that made the lab's first bronze powder (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13/atomizer-runs/runs.csv">run log</a>). Droplets fly off the plate on 10 Nov (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6782720747">run log</a>). A charge cup is turned on the lathe, 26 Sep. More of each run is below.</p>
   </div>
 </section>
 
@@ -249,6 +249,18 @@
         <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=2137">35:37</a> Students working with agents</li>
       </ul>
     </div>
+    <div class="clips" style="margin-top:1.6rem">
+      <figure>
+        <div class="embed">
+          <button class="yt" type="button" data-id="YmvaeqOQAU4" data-start="0" aria-label="Play the MS&amp;T 2026 talk: Let's discover stronger aerospace alloys 10x faster with AI at a tenth of the cost">
+            <img src="static/images/mst_talk.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play"></span>
+          </button>
+        </div>
+      </figure>
+      <div class="prose">
+        <p><b>An earlier talk, and the goal.</b> At MS&amp;T 2026, an earlier talk, <i>Let's discover stronger aerospace alloys 10x faster with AI at a tenth of the cost</i> (26&nbsp;min), put the goal in its title. Ten times faster at a tenth of the cost is a goal, not a result: the lab-scale twin <a href="#vlab">further down</a> tests it, and so far finds smaller gains.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -288,20 +300,12 @@
     <div class="prose lead">
       <p>Every candidate alloy has to become powder before it can be printed. The lab makes its own in an AMAZEMET rePOWDER ultrasonic atomizer, installed in September 2026. A charge, a short cup machined from bar stock and filled with the alloying additions, is melted in a crucible under argon. The melt stream falls onto a plate vibrating at ultrasonic frequency, which throws it off as droplets that freeze into round particles before they land (<a class="ref" href="https://doi.org/10.1016/j.addma.2024.104033">Priyadarshi et al. 2024</a>). A run takes about a kilogram of metal or less (169&nbsp;g to 1.08&nbsp;kg so far), so a new composition is cheap to try.</p>
     </div>
-    <div class="clips">
-      <figure>
-        <video class="lazy" muted loop playsinline preload="none" poster="static/images/lathe_cups.jpg" width="640" height="640" aria-label="An aluminum bar spinning in a lathe chuck while a center drill bores into its end">
-          <source src="static/videos/lathe_cups.mp4" type="video/mp4">
-        </video>
-        <figcaption><b>A charge cup on the lathe.</b> Aluminum bar stock is drilled and turned into the cups that carry each melt's additions (26 Sep 2026, real time, <a href="https://youtu.be/z6rwmQW_3Vg">full video</a>).</figcaption>
-      </figure>
-      <figure>
-        <video class="lazy" muted loop playsinline preload="none" poster="static/images/atomize.jpg" width="640" height="640" aria-label="Through the chamber window: a thin orange stream of molten bronze hits a tilted plate and sprays off to the right as glowing droplets">
-          <source src="static/videos/atomize.mp4" type="video/mp4">
-        </video>
-        <figcaption><b>The stream meets the plate.</b> 816&nbsp;g of 630 bronze atomizing on 10 Nov 2026, filmed through the chamber window; the operator estimated 75&nbsp;% yield (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6782720747">run log</a>, real time, <a href="https://youtu.be/A9JGApq1X-A">full video</a>).</figcaption>
-      </figure>
-    </div>
+    <figure>
+      <video class="lazy" muted loop playsinline preload="none" poster="static/images/runs.jpg" width="1280" height="720" aria-label="Six real clips, each labelled: a lathe drilling an aluminum bar for a charge cup; bronze pieces melting in a glowing crucible; a stream of molten bronze hitting the vibrating plate behind a round port; a bright melt pool around the sealing rod; sparks off the plate through the chamber port; droplets flying off the plate through the chamber window">
+        <source src="static/videos/runs.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>From bar stock to spray, across three bronze runs.</b> Real footage, filmed at the lathe and through the atomizer's ports and window: a charge cup turned from aluminum bar (26 Sep 2026); the charge melting in the crucible and its stream meeting the plate in the 27 Oct run, which made the powder below; the melt and the spray on 5 Nov; and droplets flying off the plate on 10 Nov. Each clip is labelled with its speed. Full videos: <a href="https://youtu.be/z6rwmQW_3Vg">26 Sep</a>, <a href="https://youtu.be/2brsz-90seg">27 Oct</a>, <a href="https://youtu.be/EG-Gd858JFg">5 Nov</a>, <a href="https://youtu.be/A9JGApq1X-A">10 Nov</a>.</figcaption>
+    </figure>
     <figure class="mid">
       <video class="lazy" muted loop playsinline preload="none" poster="static/images/pour_viz.jpg" width="800" height="450" aria-label="A cut-away 3-D model of the atomizer: the melt stream falls onto the plate, droplets fly off and powder collects in the cone below">
         <source src="static/videos/pour_viz.mp4" type="video/mp4">
@@ -355,6 +359,12 @@
         <figcaption><b>The chamber in section (a render)</b> from the CadQuery model: the scan head above the lid's window, the chamber, and below it the build module the arm swaps (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/low-profile.md">the low-profile layout</a>).</figcaption>
       </figure>
     </div>
+    <figure>
+      <video class="lazy" muted loop playsinline preload="none" poster="static/images/lpbf_build.jpg" width="1280" height="720" aria-label="A CAD animation: stock plates and bought parts arrive, the chamber is milled from a plate, the heated build module and the process module are assembled, and the finished printer sits on a lift-module tray beside a person for scale">
+        <source src="static/videos/lpbf_build.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>From stock and parts to a finished machine, in CAD (a render, 6&times; speed).</b> What arrives, the chamber machined as a through-frame and a floor plate, the heated build module and the process module assembled, and the printer on the tray of a vertical lift module, 580&nbsp;mm tall, beside a person for scale. Version 4 of the build animation (<a href="https://youtu.be/X_4BOucR8GU">full video</a>, 2&nbsp;min&nbsp;54&nbsp;s).</figcaption>
+    </figure>
     <figure class="mid">
       <a href="static/images/lpbf_cfd.jpg"><img src="static/images/lpbf_cfd.jpg" alt="Two CFD mid-planes of the chamber with streamlines. Top, as drawn: a thin fast jet hugs the floor and one large eddy fills the chamber. Bottom, as changed: a thick fast sheet of gas crosses the whole build plate to the outlet" loading="lazy" width="1210" height="1348"></a>
       <figcaption><b>Gas flow over the plate, simulated in OpenFOAM.</b> Argon enters at the back wall (left) and should sweep across the plate to the outlet by the door (right), carrying spatter and fume away. (a) As drawn, at 115&nbsp;L/min, a thin jet hugs the floor under one big eddy: 3&nbsp;mm above the 75&nbsp;mm plate the gas averages 1.6&nbsp;m/s, and none of the plate reaches the design's 2.5&nbsp;m/s target. (b) With screens in both slots, a second slot under the lid and 200&nbsp;+&nbsp;40&nbsp;L/min, a thick sheet crosses the plate at 2.9&nbsp;m/s on average, all of it above the target. Coarse mesh; a finer mesh agrees (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/gas-flow.md">gas-flow.md</a>).</figcaption>
@@ -384,6 +394,14 @@
       <figcaption><b>In a vertical lab, equipment is brought to the operator.</b> A mobile arm opens the atomizer and sets a charged cup on the crucible floor, in the design study's 3-D animation (a render). From the MRS talk, starting at 29:13.</figcaption>
     </figure>
     <h3>A simulated year of alloy discovery</h3>
+    <figure>
+      <div class="embed">
+        <button class="yt" type="button" data-id="97BZNOI5V1w" data-start="0" aria-label="Play: A simulated year of alloy discovery in an automated lab, round 3b, like for like (digital twin, 16 min)">
+          <img src="static/images/bench_video.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play"></span>
+        </button>
+      </div>
+      <figcaption><b>A simulated year in the lab (simulation, not lab results).</b> Two campaigns share one simulated lab, one atomizer and one calendar for a year: FLAIME searches aluminum alloys for laser powder bed fusion, and ONR copper alloys for blown-powder printing. The 3-D lab moves as the event log says, while panels track the stages each alloy has passed, the compositions on a periodic table, and the best new alloy against days and against spending. Round 3b compares the automated and conventional labs like for like (27 Nov 2026, 16&nbsp;min).</figcaption>
+    </figure>
     <div class="prose">
       <p>A digital twin of the lab tests the plan before anything is bought. It replays alloy campaigns in a simulated automated lab, with every instrument's queue, failure rate and turnaround, to ask how much faster and cheaper closed-loop campaigns could be before the equipment is bought (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276">#276</a>). So far the answer is real but modest, and the threads say so. In a pre-registered, clocked and noisy synthetic lab, the automated route reached 60&nbsp;% of the optimum 2.5 to 2.9 times sooner than a conventional lab using bought powder, at 2.2 to 2.5 times the cost, and the days it saves come mostly from the lab, not the algorithm (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/297">#297</a>). An audit of the twin's first video found its aluminum speed-up shrinks from 1.9 to 1.16 times when the two labs are compared like for like (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/293">#293</a>), and no stored run comes near "ten times faster at a tenth of the cost" (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7175749704">#283</a>).</p>
     </div>

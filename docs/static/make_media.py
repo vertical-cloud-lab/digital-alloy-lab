@@ -3,7 +3,7 @@
 
 Every clip and figure on docs/index.html comes from one of two places:
   * a file in a public vertical-cloud-lab repo, fetched at a pinned commit (GitHub API), or
-  * a public video on YouTube (the lab channel, or the MRS Fall 2026 talk).
+  * a public video on YouTube (the lab's channel, or Sterling Baird's for the two talks).
 SOURCES.md says where each output came from and what was done to it. This script does the
 same thing as code, so the page can be rebuilt byte-for-byte from the list below.
 
@@ -49,14 +49,23 @@ GH = [
 # Public YouTube videos (video track only, H.264): key -> video id. Portrait phone clips use FMT_PORTRAIT.
 FMT = "bv*[height<=720][vcodec^=avc1]"
 FMT_PORTRAIT = "bv*[width<=1080][vcodec^=avc1]"
-PORTRAIT = {"atomize_bronze", "lathe_cups"}
+FMT_RUN = "bv*[width<=720][vcodec^=av01]/bv*[width<=720][vcodec^=avc1]"  # the long portrait run videos
+FMT_1080 = "bv*[height<=1080][vcodec^=avc1]"
+FORMATS = {"atomize_bronze": FMT_PORTRAIT, "lathe_cups": FMT_PORTRAIT, "run_1027": FMT_RUN, "run_1105": FMT_RUN,
+           "lpbf_cad4": FMT_1080}
 YT = {
-    "tape_pick": "M5MEyZLKfgI",    # PiPER camera-guided tape pick, test 2 run 4, 2026-10-16 (lab channel)
-    "teleop_first": "E3Q9NqakqIE",  # Teleoperation between SO-101 Leader and PiPER, 2026-11-13 (lab channel)
     "talk": "eUNQRj4TdqA",          # Fall MRS 2026 talk (posters for the click-to-play embeds only)
     "atomize_bronze": "A9JGApq1X-A",  # 10 Nov 2026 atomizer run, 630 bronze, phone through the viewport (lab channel)
     "lathe_cups": "z6rwmQW_3Vg",      # Atomizer charge prep (26 Sep 2026): turning aluminum cups on the lathe (lab channel)
+    # 27 Oct 2026 run, a phone at the furnace and atomizer ports. The video's title says Cu70/Ni30; the run log
+    # (atomizer-runs/runs.csv) records 630 bronze (C63000) for 27 Oct, lot k7m2q9.
+    "run_1027": "2brsz-90seg",
+    "run_1105": "EG-Gd858JFg",      # 5 Nov 2026 bronze run, video 1 of the run (lab channel)
+    "lpbf_cad4": "X_4BOucR8GU",     # Desktop LPBF machine: CAD animation of the build, version 4 (render, lab channel)
 }
+# Thumbnails of two embedded videos, kept as their click-to-play posters: key -> video id
+THUMBS = {"bench_thumb": "97BZNOI5V1w",  # A simulated year of alloy discovery, round 3b (lab channel)
+          "mst_thumb": "YmvaeqOQAU4"}    # MS&T 2026 talk (Sterling Baird's channel)
 
 # Poster stills for the talk embeds: output name -> seconds into the talk
 TALK_POSTERS = {"talk_title": 2, "talk_remote_dose": 935, "talk_vertical_lab": 1815}
@@ -87,7 +96,15 @@ def fetch(proxy):
         if list(SRC.glob(key + ".*")):
             continue
         args = ["yt-dlp", "--no-warnings", "--no-progress", "--js-runtimes", "node",
-                "--remote-components", "ejs:github", "-f", FMT_PORTRAIT if key in PORTRAIT else FMT,
+                "--remote-components", "ejs:github", "-f", FORMATS.get(key, FMT),
+                "-o", str(SRC / (key + ".%(ext)s")), f"https://www.youtube.com/watch?v={vid}"]
+        if proxy:
+            args[1:1] = ["--proxy", proxy]
+        sh(*args)
+    for key, vid in THUMBS.items():
+        if list(SRC.glob(key + ".*")):
+            continue
+        args = ["yt-dlp", "--no-warnings", "--skip-download", "--write-thumbnail", "--convert-thumbnails", "jpg",
                 "-o", str(SRC / (key + ".%(ext)s")), f"https://www.youtube.com/watch?v={vid}"]
         if proxy:
             args[1:1] = ["--proxy", proxy]
@@ -116,14 +133,6 @@ def jpg(inp, out, width=1600, quality=85):
 
 
 def build():
-    # Making powder, real time: the atomizer's plate through the chamber window, and a charge cup on the lathe.
-    # The phone clips are portrait; scale to 1080 wide first so the crops hold whichever size was fetched.
-    x264(src("atomize_bronze"), VID / "atomize.mp4", "scale=1080:-2,crop=1080:1080:0:285,scale=640:640:flags=lanczos",
-         extra_in=("-ss", "36", "-t", "16"), crf=27)
-    poster(VID / "atomize.mp4", IMG / "atomize.jpg", 6)
-    x264(src("lathe_cups"), VID / "lathe_cups.mp4", "scale=1080:-2,crop=1080:1080:0:160,scale=640:640:flags=lanczos",
-         extra_in=("-ss", "59", "-t", "12"), crf=27)
-    poster(VID / "lathe_cups.mp4", IMG / "lathe_cups.jpg", 4)
     # The pour, step by step, from the atomizer training animation (a render, 800x450 at 10 fps; kept at 10 fps).
     x264(src("pour_viz"), VID / "pour_viz.mp4", "scale=800:-2", crf=24, fps=10)
     poster(VID / "pour_viz.mp4", IMG / "pour_viz.jpg", 20.5)
@@ -141,16 +150,38 @@ def build():
     cfd_pair()
     x264(src("dem_spread"), VID / "lpbf_dem.mp4", "scale=900:-2:flags=lanczos,pad=900:164:0:2:color=white", crf=24, fps=10)
     poster(VID / "lpbf_dem.mp4", IMG / "lpbf_dem.jpg", 4.5)
+    # The desktop LPBF printer in CAD, from stock and parts to a finished machine (render; 174 s at 18 fps), at 6x.
+    x264(src("lpbf_cad4"), VID / "lpbf_build.mp4", "setpts=PTS/6,scale=1280:-2:flags=lanczos", crf=27)
+    poster(VID / "lpbf_build.mp4", IMG / "lpbf_build.jpg", 27.6)
+    # Posters for the click-to-play embeds: the MRS talk's frames, and two other videos' own thumbnails
     for name, t in TALK_POSTERS.items():
         poster(src("talk"), IMG / f"{name}.jpg", t)
+    jpg(src("bench_thumb"), IMG / "bench_video.jpg", width=1280, quality=86)
+    jpg(src("mst_thumb"), IMG / "mst_talk.jpg", width=1280, quality=86)
+    reel("runs", RUNS_REEL, poster_t=13)
 
 
-# Teaser: four real clips, 1280x720, joined with short crossfades. (key, start s, real-time s, speed, layout, label)
+def square(y0, w=720):
+    """A portrait phone clip as a w x w square from y0, centred over a blurred, darkened copy of the frame."""
+    return (f"split[a][b];[a]scale=1280:-2,crop=1280:720,gblur=sigma=30,eq=brightness=-0.12[bg];"
+            f"[b]scale={w}:-2,crop={w}:{w}:0:{y0},scale=720:720:flags=lanczos[fg];[bg][fg]overlay=280:0")
+
+
+# Reels of real footage, 1280x720, joined with short crossfades: (key, start s, source s, speed, layout, label)
 TEASER = [
-    ("atomize_bronze", 38, 7, 1, "square", "Atomizing 630 bronze in the rePOWDER, 10 Nov 2026 (real time)"),
-    ("wrist_run3", 8, 7, 1, "full", "The real arm and its digital twin, driven by the same joint log (real time)"),
-    ("teleop_first", 70, 9, 1.5, "teleop", "Teleoperation: an SO-101 leader arm drives the PiPER (1.5x)"),
-    ("tape_pick", 24, 21, 3, "tape", "Camera-guided pick of a roll of tape (3x)"),
+    ("run_1027", 498, 6, 1, square(280), "The stream meets the vibrating plate: bronze, 27 Oct 2026 (real time)"),
+    ("atomize_bronze", 38, 6, 1, square(285, 1080), "Droplets fly off the plate, through the chamber window, 10 Nov 2026 (real time)"),
+    ("run_1027", 240, 42, 7, square(540), "The charge melting in the crucible, 27 Oct 2026 (7x)"),
+    ("lathe_cups", 59, 5.5, 1, square(160, 1080), "Turning a charge cup on the lathe, 26 Sep 2026 (real time)"),
+]
+RUN1105_Y_MELT, RUN1105_Y_STREAM = 520, 300  # where the ports sit in the 5 Nov video's 720x1280 frame
+RUNS_REEL = [
+    ("lathe_cups", 59, 6, 1, square(160, 1080), "26 Sep 2026: turning a charge cup from aluminum bar stock (real time)"),
+    ("run_1027", 228, 56, 8, square(540), "27 Oct 2026: the bronze charge melting in the crucible (8x)"),
+    ("run_1027", 569, 7, 1, square(220), "27 Oct 2026: the stream meets the vibrating plate (real time)"),
+    ("run_1105", 2476, 30, 5, square(RUN1105_Y_MELT), "5 Nov 2026: the melt in the crucible, through the furnace port (5x)"),
+    ("run_1105", 2612, 7, 1, square(RUN1105_Y_STREAM), "5 Nov 2026: atomizing, through the chamber port (real time)"),
+    ("atomize_bronze", 38, 7, 1, square(285, 1080), "10 Nov 2026: droplets fly off the plate, through the chamber window (real time)"),
 ]
 XFADE = 0.5
 
@@ -167,25 +198,16 @@ def label_png(text, out):
     im.save(out)
 
 
-def teaser():
-    """docs/static/videos/teaser.mp4: real footage only, so it opens on the action."""
-    tmp = SRC / "teaser"
+def reel(name, segs, poster_t=3):
+    """docs/static/videos/<name>.mp4 from real footage only, each clip labelled in the lower left."""
+    tmp = SRC / name
     tmp.mkdir(exist_ok=True)
-    layouts = {
-        # portrait phone clip: the viewport as a centred square over a blurred copy of itself
-        "square": "split[a][b];[a]scale=1280:-2,crop=1280:720,gblur=sigma=30,eq=brightness=-0.12[bg];"
-                  "[b]scale=1080:-2,crop=1080:1080:0:285,scale=720:720:flags=lanczos[fg];[bg][fg]overlay=280:0",
-        "full": "scale=1280:720:flags=lanczos",
-        "teleop": "crop=1040:585:240:128,scale=1280:720:flags=lanczos",
-        # the tape-pick video's own captions sit above y=95 and below y=675, so crop them off
-        "tape": "crop=916:580:0:95,scale=-2:720:flags=lanczos,pad=1280:720:(ow-iw)/2:0:color=0x111111",
-    }
     parts = []
-    for i, (key, ss, dur, speed, lay, text) in enumerate(TEASER):
+    for i, (key, ss, dur, speed, layout, text) in enumerate(segs):
         png = tmp / f"label{i}.png"
         label_png(text, png)
         out = tmp / f"seg{i}.mp4"
-        fc = (f"[0:v]setpts=(PTS-STARTPTS)/{speed},fps=30,{layouts[lay]},setsar=1[v];"
+        fc = (f"[0:v]setpts=(PTS-STARTPTS)/{speed},fps=30,{layout},setsar=1[v];"
               f"[v][1:v]overlay=0:0,format=yuv420p[o]")
         sh("ffmpeg", "-v", "error", "-y", "-ss", ss, "-t", dur, "-i", src(key), "-loop", "1", "-i", png,
            "-filter_complex", fc, "-map", "[o]", "-t", round(dur / speed, 3), "-an",
@@ -193,7 +215,7 @@ def teaser():
         parts.append((out, dur / speed))
     # chain the crossfades
     ins, chain, t, prev = [], [], 0.0, "[0:v]"
-    for i, (pth, d) in enumerate(parts):
+    for pth, _ in parts:
         ins += ["-i", pth]
     for i in range(1, len(parts)):
         t += parts[i - 1][1] - XFADE
@@ -202,8 +224,13 @@ def teaser():
         prev = lab
     sh("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(chain) + f";{prev}format=yuv420p[o]",
        "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", 24, "-movflags", "+faststart",
-       VID / "teaser.mp4")
-    poster(VID / "teaser.mp4", IMG / "teaser.jpg", 3)
+       VID / f"{name}.mp4")
+    poster(VID / f"{name}.mp4", IMG / f"{name}.jpg", poster_t)
+
+
+def teaser():
+    """The teaser: real footage only, so it opens on the action."""
+    reel("teaser", TEASER, poster_t=3)
 
 
 def cfd_pair():
