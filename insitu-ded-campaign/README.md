@@ -26,7 +26,7 @@ It also asks for Edison and a manual literature search with the Pi. Contents:
 | [8](#8-risks-and-open-questions) | Risks and open questions to take to the collaborators |
 | [9](#9-next-steps) | Next steps |
 | [10](#10-literature) | Literature, with how each item was checked |
-| [`edison/`](edison/) | Edison batch 1: questions, runner, task IDs, answers and raw trajectories |
+| [11](#11-edison-batch-1) | Edison batch 1: what each job changed; files in [`edison/`](edison/) |
 
 ## 1. The campaign
 
@@ -368,4 +368,55 @@ and headless Chrome, so the tunnel did not open paywalled full text. Open-access
 worked. A headed browser on a virtual display, the Onshape-rig route, might pass those challenges.
 It was not tried here.
 
-<!-- the reference table is completed at the end of the run -->
+| Topic | Source | Checked against |
+|---|---|---|
+| Single-track in-situ XRD benchmark (Fe-Cr-Ni, APS 1-ID-E) | [NIST AM Bench AMB2025-08](https://www.nist.gov/document/am-bench-amb2025-08-measurements-and-challenge-problems) | NIST's PDF, read in full |
+| Blown-powder DED rig at CHESS | [10.1063/5.0081186](https://doi.org/10.1063/5.0081186), *Rev. Sci. Instrum.* 2022 | abstract |
+| Operando XRD of dendrite deformation, CHESS FAST | [10.1038/s43246-023-00404-0](https://doi.org/10.1038/s43246-023-00404-0), *Commun. Mater.* 2023 | title; details via Edison |
+| Scheil vs operando XRD, FeMnCoCr (CHESS) | [10.1038/s41467-025-56616-0](https://doi.org/10.1038/s41467-025-56616-0), *Nat. Commun.* 2025 | title; finding via Edison |
+| BAMPR imaging and diffraction of DED IN718 (Diamond I12) | [10.1016/j.actamat.2021.116777](https://doi.org/10.1016/j.actamat.2021.116777), *Acta Mater.* 2021 | title and institutions; details via Edison |
+| Operando DED of a designed Al–Ni–Ce–Mn–Fe alloy (Diamond) | [10.1088/2631-7990/ae3349](https://doi.org/10.1088/2631-7990/ae3349), *Int. J. Extreme Manuf.* 2026 | abstract; powder source and Scheil comparison via Edison |
+| Blown-powder DED of scrap-derived Ti-6Al-4V, real-time XRD (APS) | [10.1016/j.cirp.2026.04.049](https://doi.org/10.1016/j.cirp.2026.04.049), *CIRP Annals* 2026 | abstract |
+| Wire-laser DED of IN718, operando (APS) | [10.1016/j.ijmachtools.2023.104089](https://doi.org/10.1016/j.ijmachtools.2023.104089), *Int. J. Mach. Tools Manuf.* 2024 | title; beam and detector via Edison |
+| Dislocations during AM solidification (APS) | [10.1038/s41467-025-59988-5](https://doi.org/10.1038/s41467-025-59988-5), *Nat. Commun.* 2025 | title |
+| Phase-transformation dynamics guiding AM alloy design (APS) | [10.1016/j.addma.2022.103068](https://doi.org/10.1016/j.addma.2022.103068), *Addit. Manuf.* 2022 | title and institutions |
+| Ultrasonic assistance during laser melting, in-situ XRD (APS, Mines, Ohio State) | [10.1016/j.scriptamat.2023.115946](https://doi.org/10.1016/j.scriptamat.2023.115946), *Scripta Mater.* 2023 | title and institutions |
+| L-DED of H13 thin walls under HEXRD | [10.1016/j.addma.2023.103408](https://doi.org/10.1016/j.addma.2023.103408), *Addit. Manuf.* 2023 | abstract |
+| Wire-laser DED 316L on IN625, operando XRD (PSI) | [10.1016/j.jmrt.2025.04.278](https://doi.org/10.1016/j.jmrt.2025.04.278), *J. Mater. Res. Technol.* 2025 | abstract |
+| Laser melting of Ti-6Al-4V with 1 kHz micro-XRD (SLS) | [10.1038/s41598-017-16760-0](https://doi.org/10.1038/s41598-017-16760-0), *Sci. Rep.* 2017 | open-access full text |
+| Mini laser metal deposition with reciprocal-space mapping (PETRA III) | [10.1016/j.addma.2023.103602](https://doi.org/10.1016/j.addma.2023.103602), *Addit. Manuf.* 2023 | title and institutions |
+| In-situ synchrotron AM review | [10.1016/j.matdes.2022.110790](https://doi.org/10.1016/j.matdes.2022.110790), *Mater. Des.* 2022 | abstract |
+| Ni-Cu phase separation and cracking in AM (closest copper-bearing in-situ work) | [10.1016/j.addma.2025.104950](https://doi.org/10.1016/j.addma.2025.104950), *Addit. Manuf.* 2025 | title and institutions |
+| Wire-arc NAB microstructure (κII–κIV, no β′) | [10.1016/j.addma.2019.100872](https://doi.org/10.1016/j.addma.2019.100872), *Addit. Manuf.* 2019 | title; phases via Edison |
+| NAB repair by DED with in-situ Cu–Al synthesis | [10.1016/j.addma.2025.104787](https://doi.org/10.1016/j.addma.2025.104787), *Addit. Manuf.* 2025 | title |
+| HT-READ on a FormAlloy, and its update | [10.1016/j.actamat.2021.117352](https://doi.org/10.1016/j.actamat.2021.117352); [10.1016/j.cossms.2024.101164](https://doi.org/10.1016/j.cossms.2024.101164) | titles; workflow numbers via Edison |
+| DED as a combinatorial method for Al-Mn | [10.1016/j.matdes.2021.110290](https://doi.org/10.1016/j.matdes.2021.110290), *Mater. Des.* 2021 | abstract |
+| Active learning of NiCoCr with powder-fed L-DED | [10.1038/s44334-026-00098-5](https://doi.org/10.1038/s44334-026-00098-5), *npj Adv. Manuf.* 2026 | abstract |
+| DED plus ML for multi-principal-element alloys | [10.1016/j.msea.2023.145945](https://doi.org/10.1016/j.msea.2023.145945), *Mater. Sci. Eng. A* 2024 | title |
+| Scanning-droplet-cell corrosion screening | [10.1149/1945-7111/aceeb8](https://doi.org/10.1149/1945-7111/aceeb8), *J. Electrochem. Soc.* 2023; [10.1007/s11837-022-05367-0](https://doi.org/10.1007/s11837-022-05367-0), *JOM* 2022 | titles |
+| Autonomous multi-beamline synchrotron experiments | [10.48550/arXiv.2509.22959](https://doi.org/10.48550/arXiv.2509.22959), arXiv 2025 | title |
+| Scheduling across instruments in an autonomous lab | [10.1039/d6dd00437g](https://doi.org/10.1039/d6dd00437g), *Digital Discovery* 2026 | title |
+| X-ray attenuation, Cu, Fe and Al | NIST X-ray mass attenuation tables ([Cu](https://physics.nist.gov/PhysRefData/XrayMassCoef/ElemTab/z29.html)) | read directly |
+
+Instrument and software facts (MX-Lab, FormAlloy, the AM Module, licences) come from vendor and
+repository pages, linked where they are used. Facility deadlines are linked in §7 through the
+facility pages the scan read.
+
+## 11. Edison, batch 1
+
+Submitted 17:14 UTC, all six finished by 17:47 UTC (about 30 minutes). The questions are in
+[`edison/queries.py`](edison/queries.py); the context block names no people. Answers (question
+first) are in [`edison/batch1/`](edison/batch1/), and gzipped verbose trajectories are in
+[`edison/raw/`](edison/raw/).
+
+| Job | Type | Question | What it changed here |
+|---|---|---|---|
+| [`b1-01`](edison/batch1/b1-01-insitu-xrd-ded.md) | LITERATURE_HIGH | in-situ synchrotron XRD during DED: facilities, rigs, alloys, model comparisons | the rig table in §2; diffraction vs imaging rates; no commercial blown-powder head at any beamline |
+| [`b1-02`](edison/batch1/b1-02-calphad-meltpool-single-track-validation.md) | LITERATURE | how well CALPHAD-coupled melt-pool models predict single tracks | don't quote a 5% AM Module error for DED: the 4–6% hold-out numbers are LPBF with another solver. Fit width *and* depth, and hold tracks out |
+| [`b1-03`](edison/batch1/b1-03-single-track-ded-screening.md) | LITERATURE | single tracks and thin walls as a screening step, and what can be measured on them | measure deposit chemistry, not commanded ratios; mini-tensile needs a matched standard-size set; single-bead corrosion assays are unproven |
+| [`b1-04`](edison/batch1/b1-04-cu-al-transformations-for-insitu.md) | LITERATURE | which Cu and Al transformations need in-situ data | NAB β/β′ vs α + κ under cooling and reheating is the top target; pair with TEM for κIV |
+| [`b1-05`](edison/batch1/b1-05-open-source-sim-stack.md) | LITERATURE | open-source DED simulation tools | the order of the simulation stack in §5; few tools report per-track cost |
+| [`b1-06`](edison/batch1/b1-06-precedent-campaign.md) | PRECEDENT | has the whole campaign been done? | no; the closest studies split the elements (§2) |
+
+Edison's citations were not all re-read. The DOIs cited in this README were checked as §10 says, and
+numbers that rest on Edison alone are marked "via Edison" or (E).
