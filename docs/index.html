@@ -100,7 +100,7 @@
     .clips figure { margin: 0; }
     figcaption { font-size: .92rem; color: var(--muted); margin-top: .7rem; line-height: 1.5; }
     figcaption b { color: var(--text); }
-    .tag { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; border-radius: 4px; padding: .05rem .4rem; margin-right: .3rem; vertical-align: .08rem; }
+    .tag { display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; border-radius: 4px; padding: .05rem .4rem; margin-right: .08rem; vertical-align: .08rem; }
     .tag.real { background: #e3f1e6; color: #1f6b33; }
     .tag.sim { background: #fdf0d9; color: #8a5300; }
     .tag.render { background: #ece6f6; color: #5a3a8c; }
@@ -164,6 +164,7 @@
     }
     .muted { color: var(--muted); font-size: .95rem; margin: .25rem 0 0; }
     .note { font-size: .85rem; color: var(--soft); margin: .2rem 0 0; }
+    .tagkey { font-size: .9rem; color: var(--muted); line-height: 1.9; }
 
     /* Periodic table */
     .pt-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 1rem 0 .8rem; }
@@ -482,6 +483,7 @@
     <div class="prose">
       <p>So we treat the route as a network of experiments and choose each next step with Bayesian optimization of function networks (BOFN), which gives each step its own model (<a class="ref" href="https://arxiv.org/abs/2112.15311">Astudillo and Frazier 2021a</a>), and with its partial-evaluation variant, pKGFN, which can stop a candidate early, at a cheap step, when it is not worth printing (<a class="ref" href="https://proceedings.mlr.press/v235/buathong24a.html">Buathong et al. 2024</a>). The pieces of the loop are on this page: the element palette and why it matters, the function networks and the synthetic benchmarks we test them on, the powder we have made, the desktop LPBF printer we are designing, and a simulated "vertical lab" that runs the whole campaign for a year or more before anything is bought.</p>
       <p>The work happens in the open. Most of the design, analysis and lab operations run through AI agents (Claude Code) called from GitHub issues and pull requests, so each session's prompt, files and reply stay public in its thread. Where it stands in December 2026: the atomizer has made ten logged runs, five on aluminum and five on 630 bronze, a copper alloy; the function-network methods are benchmarked on synthetic problems; the desktop printer is designed but not built; and a campaign to find a printable alloy that beats AlSi10Mg while using fewer critical minerals than Scalmalloy began on 24 November, aiming at 40 atomizer runs in three months, 36 of them aluminum and 4 copper, with its paper due 28 February 2027 (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a>). A sibling page covers the lab's <a href="https://vertical-cloud-lab.github.io/powder-doser/">open-source powder doser</a>, which weighs the charges.</p>
+      <p class="tagkey">Figures are tagged by what they show: <span class="tag real">Real</span> footage and measurements; <span class="tag sim">Simulation</span> the printer, an arm or the whole lab, simulated on a computer; <span class="tag render">Render</span> CAD models and animations; <span class="tag synth">Synthetic</span> benchmark problems with a known answer; and <span class="tag plan">Plan</span> work proposed but not yet done.</p>
     </div>
     <div class="stats">
       <div class="stat"><b>15</b><span>alloying elements in the search, with aluminum at least 85&nbsp;wt%</span></div>
@@ -582,7 +584,7 @@
       <video class="lazy" muted loop playsinline preload="none" poster="static/images/bofn_partial.jpg" width="1280" height="668" aria-label="Animation of the benchmark's network. Nodes for CALPHAD, the atomizer, the printer and the tensile test light up one stage at a time, then all together as a full chain.">
         <source src="static/videos/bofn_partial.mp4" type="video/mp4">
       </video>
-      <figcaption><span class="tag synth">Synthetic</span><b>One alloy, one step at a time.</b> The network, then each partial evaluation pKGFN can buy: simulate ($10, which returns all three CALPHAD outputs), atomize ($1,500), print ($2,500) and test ($200), and last the full chain ($4,210). From <code>bofn_dag_partial_evaluation.gif</code> (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122">#122</a>), at its own pace.</figcaption>
+      <figcaption><span class="tag synth">Synthetic</span> <b>One alloy, one step at a time.</b> The network, then each partial evaluation pKGFN can buy: simulate ($10, which returns all three CALPHAD outputs), atomize ($1,500), print ($2,500) and test ($200), and last the full chain ($4,210). From <code>bofn_dag_partial_evaluation.gif</code> (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122">#122</a>), at its own pace.</figcaption>
     </figure>
 
     <h3>The synthetic aluminum network, in equations</h3>
@@ -601,7 +603,7 @@
       <video class="lazy" muted loop playsinline preload="none" poster="static/images/bofn_explain.jpg" width="1280" height="720" aria-label="Twelve-frame explainer of the synthetic benchmark: each node's equation beside a plot of what it does, then the optimum, the screen's blind spot and the effect of kappa.">
         <source src="static/videos/bofn_explain.mp4" type="video/mp4">
       </video>
-      <figcaption><span class="tag synth">Synthetic</span><b>The same network, one node per frame.</b> Twelve frames of about five seconds: the network; strengthening phase, freezing range and nucleants; powder quality; the print window; hot cracking; strength; the objective; the optimum; why the screen rejects it; and what &kappa; changes. From <code>explain_network.py</code> (#122). Its cracking frame says nucleants cut the effective freezing range by up to 85%; a later fact-check on <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7226314965">#121</a> put it at 76% over the design box.</figcaption>
+      <figcaption><span class="tag synth">Synthetic</span> <b>The same network, one node per frame.</b> Twelve frames of about five seconds: the network; strengthening phase, freezing range and nucleants; powder quality; the print window; hot cracking; strength; the objective; the optimum; why the screen rejects it; and what &kappa; changes. From <code>explain_network.py</code> (#122). Its cracking frame says nucleants cut the effective freezing range by up to 85%; a later fact-check on <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7226314965">#121</a> put it at 76% over the design box.</figcaption>
     </figure>
 
     <h3>Drive the network yourself</h3>
@@ -689,7 +691,7 @@
           </details>
         </div>
       </div>
-      <p class="nx-cap"><span class="tag synth">Synthetic</span><b>The benchmark's own equations, live.</b> Everything here is computed in the browser from <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/712d7ea/benchmarks/bofn-paper/bofn_alloy.py#L102-L128"><code>bofn_alloy.py</code></a>, the ground truth the policies below are scored against; nothing is learned. The best possible score at each &kappa; was found once, offline, by optimizing the same equations, and it matches the optimum quoted above. On the map the atomizer sits at <i>a</i>*, the laser on the dense ridge and the scan speed at the slow end of its range, the settings the optimizer itself lands on. Worked out from the equations the same way: the best alloy the screen passes reaches 99% of the optimum at &kappa;&nbsp;=&nbsp;0, 91% at &kappa;&nbsp;=&nbsp;0.5 and 70% at &kappa;&nbsp;=&nbsp;1, a ceiling for any policy that trusts the screen; screen-then-test, below, reaches 63% at &kappa;&nbsp;=&nbsp;1 after $100k. Past &kappa;&nbsp;&asymp;&nbsp;0.2, adding Zr starts to pay and the optimum jumps to a Zr-bearing alloy, which carries the full Zr by &kappa;&nbsp;=&nbsp;0.5.</p>
+      <p class="nx-cap"><span class="tag synth">Synthetic</span> <b>The benchmark's own equations, live.</b> Everything here is computed in the browser from <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/712d7ea/benchmarks/bofn-paper/bofn_alloy.py#L102-L128"><code>bofn_alloy.py</code></a>, the ground truth the policies below are scored against; nothing is learned. The best possible score at each &kappa; was found once, offline, by optimizing the same equations, and it matches the optimum quoted above. On the map the atomizer sits at <i>a</i>*, the laser on the dense ridge and the scan speed at the slow end of its range, the settings the optimizer itself lands on. Worked out from the equations the same way: the best alloy the screen passes reaches 99% of the optimum at &kappa;&nbsp;=&nbsp;0, 91% at &kappa;&nbsp;=&nbsp;0.5 and 70% at &kappa;&nbsp;=&nbsp;1, a ceiling for any policy that trusts the screen; screen-then-test, below, reaches 63% at &kappa;&nbsp;=&nbsp;1 after $100k. Past &kappa;&nbsp;&asymp;&nbsp;0.2, adding Zr starts to pay and the optimum jumps to a Zr-bearing alloy, which carries the full Zr by &kappa;&nbsp;=&nbsp;0.5.</p>
     </div>
 
     <h3>Does choosing the step pay?</h3>
@@ -718,11 +720,11 @@
         <summary>The curves as a table</summary>
         <div class="nx-tablewrap"><table></table></div>
       </details>
-      <figcaption><span class="tag synth">Synthetic</span><b>The race, dollar by dollar.</b> Each line is one policy's mean over 16 seeds (20 at &kappa;&nbsp;=&nbsp;1) of the true score of the best alloy it has printed and tested, as a percentage of the optimum. The dashed line is where screen-then-test ends up after $100k, the level the speed-up figure below measures against. Four policies are in color and the other four in gray; hover, tap or use the arrow keys for every policy's value and its standard error, or open the table. From the benchmark's statistics (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/benchmarks/bofn-paper/paper-stats/curves.csv"><code>curves.csv</code></a> and <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/benchmarks/bofn-paper/paper-stats/allocation.csv"><code>allocation.csv</code></a> in <code>paper-stats/</code>), the same runs as the figure below.</figcaption>
+      <figcaption><span class="tag synth">Synthetic</span> <b>The race, dollar by dollar.</b> Each line is one policy's mean over 16 seeds (20 at &kappa;&nbsp;=&nbsp;1) of the true score of the best alloy it has printed and tested, as a percentage of the optimum. The dashed line is where screen-then-test ends up after $100k, the level the speed-up figure below measures against. Four policies are in color and the other four in gray; hover, tap or use the arrow keys for every policy's value and its standard error, or open the table. From the benchmark's statistics (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/benchmarks/bofn-paper/paper-stats/curves.csv"><code>curves.csv</code></a> and <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/benchmarks/bofn-paper/paper-stats/allocation.csv"><code>allocation.csv</code></a> in <code>paper-stats/</code>), the same runs as the figure below.</figcaption>
     </figure>
     <figure class="mid">
       <a href="static/images/bofn_speedup.png"><img src="static/images/bofn_speedup.png" alt="Speed-up over screen-then-test for seven policies at kappa 0, 0.5 and 1, on a log axis, with intervals; arrows mark policies whose mean never reached screen-then-test's level" loading="lazy" width="1400" height="689"></a>
-      <figcaption><span class="tag synth">Synthetic</span><b>How much less money each policy needs to match what screen-then-test finds with $100k.</b> The axis is the ratio of spend, with 95% matched-seed intervals, at three values of &kappa;; an arrow means the policy's mean never got there within the budget. From the supporting information of the <i>Advanced Materials</i> article, where the benchmark is written up (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/adv-mater-article/figures/figS-bofn-speedup.png"><code>figS-bofn-speedup.png</code></a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120">#120</a>).</figcaption>
+      <figcaption><span class="tag synth">Synthetic</span> <b>How much less money each policy needs to match what screen-then-test finds with $100k.</b> The axis is the ratio of spend, with 95% matched-seed intervals, at three values of &kappa;; an arrow means the policy's mean never got there within the budget. From the supporting information of the <i>Advanced Materials</i> article, where the benchmark is written up (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/adv-mater-article/figures/figS-bofn-speedup.png"><code>figS-bofn-speedup.png</code></a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120">#120</a>).</figcaption>
     </figure>
     <div class="lead prose">
       <ul>
@@ -739,7 +741,7 @@
         <video controls preload="none" poster="static/images/bofn_timelapse_full.jpg" width="960" height="846" aria-label="Replay of one benchmark run per policy: each purchase lights its stage, its elements on a periodic table and its point on an alloy map, with best-so-far traced against spend.">
           <source src="static/videos/bofn_timelapse_full.mp4" type="video/mp4">
         </video>
-        <figcaption><span class="tag synth">Synthetic</span><b>One seed per policy, replayed.</b> Each purchase lights its stage, the elements it uses on a periodic table, and its point on a freezing-range and nucleant map, while best-so-far is traced against spend, at 18&nbsp;s per $100k. 2&nbsp;min 52&nbsp;s (<code>bofn_dag_timelapse.mp4</code>, #122).</figcaption>
+        <figcaption><span class="tag synth">Synthetic</span> <b>One seed per policy, replayed.</b> Each purchase lights its stage, the elements it uses on a periodic table, and its point on a freezing-range and nucleant map, while best-so-far is traced against spend, at 18&nbsp;s per $100k. 2&nbsp;min 52&nbsp;s (<code>bofn_dag_timelapse.mp4</code>, #122).</figcaption>
       </figure>
     </details>
   </div>
@@ -756,19 +758,19 @@
         <video class="lazy" muted loop playsinline preload="none" poster="static/images/run_heat.jpg" width="360" height="480" aria-label="Through the furnace's window, a graphite crucible glows red inside the induction coil">
           <source src="static/videos/run_heat.mp4" type="video/mp4">
         </video>
-        <figcaption><span class="tag real">Real</span><b>Heating.</b> The crucible, holding a charge of 630 bronze, glows through the furnace's window, 27 Oct (real time, <a href="https://youtu.be/2brsz-90seg?t=24">video</a>).</figcaption>
+        <figcaption><span class="tag real">Real</span> <b>Heating.</b> The crucible, holding a charge of 630 bronze, glows through the furnace's window, 27 Oct (real time, <a href="https://youtu.be/2brsz-90seg?t=24">video</a>).</figcaption>
       </figure>
       <figure>
         <video class="lazy" muted loop playsinline preload="none" poster="static/images/run_melt.jpg" width="360" height="480" aria-label="Looking down into the crucible: a white-hot pool of molten bronze around the dark stopper rod">
           <source src="static/videos/run_melt.mp4" type="video/mp4">
         </video>
-        <figcaption><span class="tag real">Real</span><b>Molten, before the pour.</b> The stopper rod stands in the molten bronze until the operator lifts it, 5 Nov (real time, <a href="https://youtu.be/EG-Gd858JFg?t=2478">video</a>).</figcaption>
+        <figcaption><span class="tag real">Real</span> <b>Molten, before the pour.</b> The stopper rod stands in the molten bronze until the operator lifts it, 5 Nov (real time, <a href="https://youtu.be/EG-Gd858JFg?t=2478">video</a>).</figcaption>
       </figure>
       <figure>
         <video class="lazy" muted loop playsinline preload="none" poster="static/images/run_pour.jpg" width="360" height="480" aria-label="Through the chamber's round window, a thin bright stream of metal falls onto a plate and sprays out sideways as droplets">
           <source src="static/videos/run_pour.mp4" type="video/mp4">
         </video>
-        <figcaption><span class="tag real">Real</span><b>The pour.</b> The bronze stream lands on the vibrating plate and leaves it as a spray of droplets, which freeze into powder as they fall, 27 Oct (real time, <a href="https://youtu.be/2brsz-90seg?t=497">video</a>).</figcaption>
+        <figcaption><span class="tag real">Real</span> <b>The pour.</b> The bronze stream lands on the vibrating plate and leaves it as a spray of droplets, which freeze into powder as they fall, 27 Oct (real time, <a href="https://youtu.be/2brsz-90seg?t=497">video</a>).</figcaption>
       </figure>
     </div>
     <h3>The whole procedure, start to finish</h3>
@@ -782,7 +784,7 @@
           <span class="play" aria-hidden="true"></span>
         </button>
       </div>
-      <figcaption><span class="tag real">Real</span><b>The first run, start to finish</b> (29 Sep 2026, 1&nbsp;h&nbsp;19&nbsp;min); the poster frame is the furnace, its control panel and the HMI, the atomizer's touch-screen operator panel. Another training video, also one take, <a href="https://youtu.be/9kn-HhXCr1o">starts at the gas wash of a full run and then covers consumables and plates</a> (30 Sep, 50&nbsp;min).</figcaption>
+      <figcaption><span class="tag real">Real</span> <b>The first run, start to finish</b> (29 Sep 2026, 1&nbsp;h&nbsp;19&nbsp;min); the poster frame is the furnace, its control panel and the HMI, the atomizer's touch-screen operator panel. Another training video, also one take, <a href="https://youtu.be/9kn-HhXCr1o">starts at the gas wash of a full run and then covers consumables and plates</a> (30 Sep, 50&nbsp;min).</figcaption>
     </figure>
     <ul class="chapters">
       <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=0">0:00</a> Powder container, splash guard, catch bowl</li>
@@ -815,7 +817,7 @@
             <span class="play" aria-hidden="true"></span>
           </button>
         </div>
-        <figcaption><span class="tag real">Real</span><b>Every recorded step, part 1 of 2:</b> the machine, and before a run (3&nbsp;h&nbsp;20&nbsp;min).</figcaption>
+        <figcaption><span class="tag real">Real</span> <b>Every recorded step, part 1 of 2:</b> the machine, and before a run (3&nbsp;h&nbsp;20&nbsp;min).</figcaption>
       </figure>
       <figure>
         <div class="embed">
@@ -824,7 +826,7 @@
             <span class="play" aria-hidden="true"></span>
           </button>
         </div>
-        <figcaption><span class="tag real">Real</span><b>Part 2 of 2:</b> during and after a run (3&nbsp;h&nbsp;29&nbsp;min).</figcaption>
+        <figcaption><span class="tag real">Real</span> <b>Part 2 of 2:</b> during and after a run (3&nbsp;h&nbsp;29&nbsp;min).</figcaption>
       </figure>
     </div>
     <details class="chap">
@@ -864,29 +866,29 @@
         <video class="lazy" muted loop playsinline preload="none" poster="static/images/lathe_cups.jpg" width="640" height="640" aria-label="An aluminum bar spinning in a lathe chuck while a center drill bores into its end">
           <source src="static/videos/lathe_cups.mp4" type="video/mp4">
         </video>
-        <figcaption><span class="tag real">Real</span><b>A charge cup on the lathe.</b> Aluminum bar stock is drilled and turned into the cups that carry each melt's additions (26 Sep 2026, real time, <a href="https://youtu.be/z6rwmQW_3Vg">full video</a>). The lab's <a href="https://vertical-cloud-lab.github.io/powder-doser/">powder doser</a> weighs the additions into them.</figcaption>
+        <figcaption><span class="tag real">Real</span> <b>A charge cup on the lathe.</b> Aluminum bar stock is drilled and turned into the cups that carry each melt's additions (26 Sep 2026, real time, <a href="https://youtu.be/z6rwmQW_3Vg">full video</a>). The lab's <a href="https://vertical-cloud-lab.github.io/powder-doser/">powder doser</a> weighs the additions into them.</figcaption>
       </figure>
       <figure>
         <video class="lazy" muted loop playsinline preload="none" poster="static/images/pour_viz.jpg" width="800" height="450" aria-label="A cut-away 3D model of the atomizer: the melt stream falls onto the plate, droplets fly off and powder collects in the cone below">
           <source src="static/videos/pour_viz.mp4" type="video/mp4">
         </video>
-        <figcaption><span class="tag render">Render</span><b>The pour, step by step.</b> From the lab's 3D training animation: vibration on, stopper (sealing) rod up, the stream hits the plate, the droplets freeze and fall into the cone (<a href="https://github.com/vertical-cloud-lab/byu-vcl/tree/b0f6560/atomizer-training">byu-vcl</a>).</figcaption>
+        <figcaption><span class="tag render">Render</span> <b>The pour, step by step.</b> From the lab's 3D training animation: vibration on, stopper (sealing) rod up, the stream hits the plate, the droplets freeze and fall into the cone (<a href="https://github.com/vertical-cloud-lab/byu-vcl/tree/b0f6560/atomizer-training">byu-vcl</a>).</figcaption>
       </figure>
     </div>
 
     <h3>What came out</h3>
     <figure>
       <a href="static/images/cu_prelim.jpg"><img src="static/images/cu_prelim.jpg" alt="Five panels: frames from the run video, the jar of powder, an SEM field of round particles, one particle at high magnification, and an EDS spectrum" loading="lazy" width="1300" height="484"></a>
-      <figcaption><span class="tag real">Real</span><b>The first copper-alloy powder, as it appears in the ONR YIP proposal.</b> Lot k7m2q9, 630 bronze atomized on 27 Oct 2026: frames from the run video, the jar, SEM of the particles, one particle up close, and its EDS spectrum. From <code>make_cu_prelim_figure.py</code> (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/217">#217</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/218">#218</a>).</figcaption>
+      <figcaption><span class="tag real">Real</span> <b>The first copper-alloy powder, as it appears in the ONR YIP proposal.</b> Lot k7m2q9, 630 bronze atomized on 27 Oct 2026: frames from the run video, the jar, SEM of the particles, one particle up close, and its EDS spectrum. From <code>make_cu_prelim_figure.py</code> (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/217">#217</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/218">#218</a>).</figcaption>
     </figure>
     <div class="clips">
       <figure>
         <a href="static/images/powder_sem.jpg"><img src="static/images/powder_sem.jpg" alt="Scanning electron micrograph: hundreds of smooth, nearly spherical bronze particles of different sizes, with a 200 micrometer scale bar" loading="lazy" width="1200" height="801"></a>
-        <figcaption><span class="tag real">Real</span><b>The same lot at 200&times;.</b> Almost every particle is round (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/225">#225</a>).</figcaption>
+        <figcaption><span class="tag real">Real</span> <b>The same lot at 200&times;.</b> Almost every particle is round (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/225">#225</a>).</figcaption>
       </figure>
       <figure>
         <a href="static/images/powder_psd.png"><img src="static/images/powder_psd.png" alt="Cumulative particle size distribution. By count, half the particles are smaller than 47 micrometers; by volume, half the powder is smaller than 104 micrometers" loading="lazy" width="1200" height="816"></a>
-        <figcaption><span class="tag real">Real</span><b>How big the particles are.</b> 5,937 particles segmented from nine SEM fields. Half the particles are under 47&nbsp;&micro;m, but most of the metal is in the larger ones: half the volume is under 104&nbsp;&micro;m, and 70% is in the 50 to 200&nbsp;&micro;m range that blown-powder printing (directed energy deposition, the copper project's process) uses (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/225#issuecomment-6460565680">analysis</a>).</figcaption>
+        <figcaption><span class="tag real">Real</span> <b>How big the particles are.</b> 5,937 particles segmented from nine SEM fields. Half the particles are under 47&nbsp;&micro;m, but most of the metal is in the larger ones: half the volume is under 104&nbsp;&micro;m, and 70% is in the 50 to 200&nbsp;&micro;m range that blown-powder printing (directed energy deposition, the copper project's process) uses (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/225#issuecomment-6460565680">analysis</a>).</figcaption>
       </figure>
     </div>
 
@@ -921,7 +923,7 @@
     </div>
     <figure class="small">
       <a href="static/images/tensile.jpg"><img src="static/images/tensile.jpg" alt="Engineering stress against strain for five as-built AlSi10Mg coupons, rising to about 360 to 390 megapascals at 4 to 6 percent strain" loading="lazy" width="1080" height="690"></a>
-      <figcaption><span class="tag real">Real</span><b>The testing end of the loop.</b> As-built AlSi10Mg coupons from commercial powder, printed flat on the Aconity MIDI and pulled at room temperature: tensile strength 376&nbsp;&plusmn;&nbsp;10&nbsp;MPa, yield 228&nbsp;&plusmn;&nbsp;13&nbsp;MPa and elongation 4.5&nbsp;&plusmn;&nbsp;0.5%, preliminary because the strain channel under-read the elastic slope. Test&nbsp;4 broke in the grip, so the values are from the other four (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/282#issuecomment-7175748423">#282</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/288">#288</a>).</figcaption>
+      <figcaption><span class="tag real">Real</span> <b>The testing end of the loop.</b> As-built AlSi10Mg coupons from commercial powder, printed flat on the Aconity MIDI and pulled at room temperature: tensile strength 376&nbsp;&plusmn;&nbsp;10&nbsp;MPa, yield 228&nbsp;&plusmn;&nbsp;13&nbsp;MPa and elongation 4.5&nbsp;&plusmn;&nbsp;0.5%, preliminary because the strain channel under-read the elastic slope. Test&nbsp;4 broke in the grip, so the values are from the other four (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/282#issuecomment-7175748423">#282</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/288">#288</a>).</figcaption>
     </figure>
 
     <h3>A desktop LPBF printer, designed by agents, not yet built</h3>
@@ -933,23 +935,23 @@
       <video class="lazy" muted loop playsinline preload="none" poster="static/images/lpbf_cad.jpg" width="960" height="540" aria-label="CAD animation of the desktop printer: its parts laid out, the chamber machined from a plate, the process module going together, and the finished printer on a tray with its control panel, pump and emergency stop">
         <source src="static/videos/lpbf_cad.mp4" type="video/mp4">
       </video>
-      <figcaption><span class="tag render">Render</span><b>The printer going together, part by part.</b> Highlights of the CAD build animation, version 4, at 3.6 to 7 times speed: the parts as they arrive, the chamber machined as a through-frame from 5.5&nbsp;in. plate, the process module going together, and the finished printer on a tray of the vertical lift module. The whole animation (2&nbsp;min 54&nbsp;s) is <a href="https://youtu.be/X_4BOucR8GU">on YouTube</a>; it was made for the MRS talk, which walks through the design from <a href="https://youtu.be/eUNQRj4TdqA?t=1176">19:36</a> (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7279641493">#266</a>). Earlier versions: <a href="https://youtu.be/ZGwjNoBWEmw">1</a>, <a href="https://youtu.be/13vLrdFv0to">2</a>, <a href="https://youtu.be/54KqThbeVOg">3</a>.</figcaption>
+      <figcaption><span class="tag render">Render</span> <b>The printer going together, part by part.</b> Highlights of the CAD build animation, version 4, at 3.6 to 7 times speed: the parts as they arrive, the chamber machined as a through-frame from 5.5&nbsp;in. plate, the process module going together, and the finished printer on a tray of the vertical lift module. The whole animation (2&nbsp;min 54&nbsp;s) is <a href="https://youtu.be/X_4BOucR8GU">on YouTube</a>; it was made for the MRS talk, which walks through the design from <a href="https://youtu.be/eUNQRj4TdqA?t=1176">19:36</a> (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7279641493">#266</a>). Earlier versions: <a href="https://youtu.be/ZGwjNoBWEmw">1</a>, <a href="https://youtu.be/13vLrdFv0to">2</a>, <a href="https://youtu.be/54KqThbeVOg">3</a>.</figcaption>
     </figure>
     <div class="clips">
       <figure>
         <a href="static/images/lpbf_section.jpg"><img src="static/images/lpbf_section.jpg" alt="A cutaway render of the desktop printer: a black scan head above a window in the chamber lid, the aluminum chamber, and the cylindrical build module below it, on a frame with an argon filter beside it" loading="lazy" width="1400" height="900"></a>
-        <figcaption><span class="tag render">Render</span><b>The chamber in section,</b> from the CadQuery model: the scan head above the lid's window, the chamber, and below it the build module the arm swaps (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/low-profile.md">the low-profile layout</a>).</figcaption>
+        <figcaption><span class="tag render">Render</span> <b>The chamber in section,</b> from the CadQuery model: the scan head above the lid's window, the chamber, and below it the build module the arm swaps (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/low-profile.md">the low-profile layout</a>).</figcaption>
       </figure>
       <figure>
         <a href="static/images/lpbf_cfd.jpg"><img src="static/images/lpbf_cfd.jpg" alt="Two CFD mid-planes of the chamber with streamlines. Top, as drawn: a thin fast jet hugs the floor and one large eddy fills the chamber. Bottom, as changed: a thick fast sheet of gas crosses the whole build plate to the outlet" loading="lazy" width="1210" height="1348"></a>
-        <figcaption><span class="tag sim">Simulation</span><b>Gas flow over the plate, in OpenFOAM.</b> Argon enters at the back wall (left) and should sweep across the plate to the outlet by the door (right), carrying spatter and fume away. (a) As drawn, at 115&nbsp;L/min, a thin jet hugs the floor under one big eddy: 3&nbsp;mm above the 75&nbsp;mm plate the gas averages 1.6&nbsp;m/s, and none of the plate reaches the design's 2.5&nbsp;m/s target. (b) With screens in both slots, a second slot under the lid and 200&nbsp;+&nbsp;40&nbsp;L/min, a thick sheet crosses the plate at 2.9&nbsp;m/s on average. Coarse mesh; a finer mesh agrees (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/gas-flow.md">gas-flow.md</a>).</figcaption>
+        <figcaption><span class="tag sim">Simulation</span> <b>Gas flow over the plate, in OpenFOAM.</b> Argon enters at the back wall (left) and should sweep across the plate to the outlet by the door (right), carrying spatter and fume away. (a) As drawn, at 115&nbsp;L/min, a thin jet hugs the floor under one big eddy: 3&nbsp;mm above the 75&nbsp;mm plate the gas averages 1.6&nbsp;m/s, and none of the plate reaches the design's 2.5&nbsp;m/s target. (b) With screens in both slots, a second slot under the lid and 200&nbsp;+&nbsp;40&nbsp;L/min, a thick sheet crosses the plate at 2.9&nbsp;m/s on average. Coarse mesh; a finer mesh agrees (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/gas-flow.md">gas-flow.md</a>).</figcaption>
       </figure>
     </div>
     <figure class="mid">
       <video class="lazy" muted loop playsinline preload="none" poster="static/images/lpbf_dem.jpg" width="900" height="164" aria-label="A discrete-element simulation: a gray blade nose moves right, pushing a heap of blue powder particles and leaving a thin layer behind it">
         <source src="static/videos/lpbf_dem.mp4" type="video/mp4">
       </video>
-      <figcaption><span class="tag sim">Simulation</span><b>One pass of the recoater, in LIGGGHTS.</b> The blade's rounded nose spreads aluminum powder over a 100&nbsp;&micro;m gap at 50&nbsp;mm/s. Across the runs, cohesion mattered more than the recoater settings: with the drier powder this gap covered 70 to 77% of the plate, and under 1% of it was left in holes wider than a median particle, while a stickier powder left 10 to 34% in such holes at every gap and speed tried. The contact model is softened, so the trends count for more than the absolute numbers (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/powder-spreading.md">powder-spreading.md</a>).</figcaption>
+      <figcaption><span class="tag sim">Simulation</span> <b>One pass of the recoater, in LIGGGHTS.</b> The blade's rounded nose spreads aluminum powder over a 100&nbsp;&micro;m gap at 50&nbsp;mm/s. Across the runs, cohesion mattered more than the recoater settings: with the drier powder this gap covered 70 to 77% of the plate, and under 1% of it was left in holes wider than a median particle, while a stickier powder left 10 to 34% in such holes at every gap and speed tried. The contact model is softened, so the trends count for more than the absolute numbers (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/powder-spreading.md">powder-spreading.md</a>).</figcaption>
     </figure>
     <div class="grid">
       <div class="card">
@@ -984,7 +986,7 @@
           <span class="play" aria-hidden="true"></span>
         </button>
       </div>
-      <figcaption><span class="tag sim">Simulation</span><b>Two simulated years of alloy discovery, from the day the money arrives.</b> One continuous replay, day 0 to day 730, on one seed of 16 (the median one), with the conventional lab's run on the same seed dashed in every plot. Parts of the lab stay see-through until the twin has them working, the space on day 67 and the automated cell on day 161, and experiments go to partners until then. A segment compares floor space at matched capacity: the lift modules' 45 trays laid out flat would need 6,192 square feet, against 3,029 stacked. The real atomizer footage in it is from aluminum runs only. Round 5 preview, 20&nbsp;min, to be re-rendered from round 6 (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/428">byu-vcl #428</a>).</figcaption>
+      <figcaption><span class="tag sim">Simulation</span> <b>Two simulated years of alloy discovery, from the day the money arrives.</b> One continuous replay, day 0 to day 730, on one seed of 16 (the median one), with the conventional lab's run on the same seed dashed in every plot. Parts of the lab stay see-through until the twin has them working, the space on day 67 and the automated cell on day 161, and experiments go to partners until then. A segment compares floor space at matched capacity: the lift modules' 45 trays laid out flat would need 6,192 square feet, against 3,029 stacked. The real atomizer footage in it is from aluminum runs only. Round 5 preview, 20&nbsp;min, to be re-rendered from round 6 (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/428">byu-vcl #428</a>).</figcaption>
     </figure>
     <h3>What the twin says so far</h3>
     <div class="prose">
@@ -1000,7 +1002,7 @@
     </div>
     <figure class="mid">
       <a href="static/images/clocked.png"><img src="static/images/clocked.png" alt="Two panels of step curves against days on a log scale from 7 to 1460, one for kappa equals 1 and one for kappa equals 0. Automated campaigns with BOFN and pKGFN rise past the 80 percent line soon after day 31; the conventional lab's gray curves rise after day 60 to 90 and, on the left, stop near 60 percent" loading="lazy" width="1575" height="600"></a>
-      <figcaption><span class="tag synth">Synthetic</span><b>Days, not evaluations.</b> The synthetic network from the BOFN section, put on a clock and made stricter: every station has a queue, a duration and noise, experiments run asynchronously, and a claimed alloy needs three tensile bars and a passed 30-day immersion test, a corrosion step this version adds, so nothing can be claimed before day 31. Each curve is the true value of the alloy a campaign would claim, as a percentage of the optimum, averaged over 10 seeds. With BOFN the automated lab reached T1 and T2 (60 and 80% of the optimum) in a median 36 to 42 days, 2.5 to 2.9&times; sooner than a conventional lab buying outside powder lots (90 to 107 days). When the screen is wrong (&kappa;&nbsp;=&nbsp;1, left), no conventional campaign reached T2 in four years, and neither did tiered screening on the automated lab in one year (tiered screening is screen-then-test with a shortlist that moves down the screen's ranking when it stops paying); BOFN and pKGFN reached it on every seed, in a median 41 to 42 days (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/297">#297</a>).</figcaption>
+      <figcaption><span class="tag synth">Synthetic</span> <b>Days, not evaluations.</b> The synthetic network from the BOFN section, put on a clock and made stricter: every station has a queue, a duration and noise, experiments run asynchronously, and a claimed alloy needs three tensile bars and a passed 30-day immersion test, a corrosion step this version adds, so nothing can be claimed before day 31. Each curve is the true value of the alloy a campaign would claim, as a percentage of the optimum, averaged over 10 seeds. With BOFN the automated lab reached T1 and T2 (60 and 80% of the optimum) in a median 36 to 42 days, 2.5 to 2.9&times; sooner than a conventional lab buying outside powder lots (90 to 107 days). When the screen is wrong (&kappa;&nbsp;=&nbsp;1, left), no conventional campaign reached T2 in four years, and neither did tiered screening on the automated lab in one year (tiered screening is screen-then-test with a shortlist that moves down the screen's ranking when it stops paying); BOFN and pKGFN reached it on every seed, in a median 41 to 42 days (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/297">#297</a>).</figcaption>
     </figure>
     <div class="prose">
       <p><b>The lab saves most of the days; the algorithm finds the alloy the screen can't see, and saves money.</b> Tiered screening reached T1 60 to 69 days sooner in the automated lab than with outside lots. In the same automated lab with &kappa;&nbsp;=&nbsp;1, BOFN beat tiered screening to T1 on 10 of 10 seeds and spent $65k&nbsp;&plusmn;&nbsp;12k less on the 8 seeds where both got there; when the screen is right (&kappa;&nbsp;=&nbsp;0), tiered screening got there 4&nbsp;&plusmn;&nbsp;1 days sooner. Against a conventional lab, the automated lab got there 2.5 to 2.9&times; sooner and spent 2.2 to 2.5&times; as much: not the &ldquo;10x faster with AI at a tenth of the cost&rdquo; of the MS&amp;T 2026 talk's title (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7183681548">#283</a>).</p>
@@ -1013,7 +1015,7 @@
             <span class="play" aria-hidden="true"></span>
           </button>
         </div>
-        <figcaption><span class="tag render">Render</span><b>A walk through the lab model.</b> The alloy route tray by tray, from the charge cup through melting and atomizing, sieving and printing, powder checks, testing, sample prep and the microscope, then what is new: the atomizer automated, services on every tray, safety equipment and floor cleaning, with a few seconds of the real atomizer. 3&nbsp;min 38&nbsp;s (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/390">byu-vcl #390</a>).</figcaption>
+        <figcaption><span class="tag render">Render</span> <b>A walk through the lab model.</b> The alloy route tray by tray, from the charge cup through melting and atomizing, sieving and printing, powder checks, testing, sample prep and the microscope, then what is new: the atomizer automated, services on every tray, safety equipment and floor cleaning, with a few seconds of the real atomizer. 3&nbsp;min 38&nbsp;s (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/390">byu-vcl #390</a>).</figcaption>
       </figure>
       <figure>
         <div class="embed">
@@ -1072,7 +1074,7 @@
           <li class="p2" style="--w:8.1%;--d:3.5s"><span class="sg-lab"><b>Stage 9: production</b><small>process frozen (MSFC-3716)</small></span><span class="sg-bar"><i></i><em>2</em></span></li>
         </ol>
       </div>
-      <figcaption><span class="tag plan">Plan</span><b>How many compositions each stage would see.</b> Based on panel (a) of the FLAIME framework figure (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/edison-trajectories/subfig_stagegate.py"><code>subfig_stagegate.py</code></a>): 5,000 compositions screened with CALPHAD and machine learning, 200 made into powder, 30 pulled as tensile bars by the end of Phase I, and 2 frozen for production in Phase II, with the gates between. Bar lengths are on a log scale. This is a plan, not a result, and the proposal does not run it as a fixed funnel: pKGFN picks each next experiment from everything measured so far, and a candidate can stop after any stage.</figcaption>
+      <figcaption><span class="tag plan">Plan</span> <b>How many compositions each stage would see.</b> Based on panel (a) of the FLAIME framework figure (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/edison-trajectories/subfig_stagegate.py"><code>subfig_stagegate.py</code></a>): 5,000 compositions screened with CALPHAD and machine learning, 200 made into powder, 30 pulled as tensile bars by the end of Phase I, and 2 frozen for production in Phase II, with the gates between. Bar lengths are on a log scale. This is a plan, not a result, and the proposal does not run it as a fixed funnel: pKGFN picks each next experiment from everything measured so far, and a candidate can stop after any stage.</figcaption>
     </figure>
 
     <h3>ONR Young Investigator Program: copper alloys for ships</h3>
@@ -1178,7 +1180,7 @@
             <span class="play" aria-hidden="true"></span>
           </button>
         </div>
-        <figcaption><span class="tag render">Render</span><b>The turnaround after a run, done by two mobile arms.</b> The steps of the atomizer's turnaround that a person now does by hand, worked out as robot steps from the lab's own procedure and animated with two UR arms on MiR250 bases: the plate swap, the crucible change, the vacuum, the powder container, the latch and the viewport cameras. A few jobs, such as the argon cylinders and the main switch, stay with a person, and the arms' step times are estimates, not measurements. 16&nbsp;min&nbsp;32&nbsp;s (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/353">byu-vcl #353</a>).</figcaption>
+        <figcaption><span class="tag render">Render</span> <b>The turnaround after a run, done by two mobile arms.</b> The steps of the atomizer's turnaround that a person now does by hand, worked out as robot steps from the lab's own procedure and animated with two UR arms on MiR250 bases: the plate swap, the crucible change, the vacuum, the powder container, the latch and the viewport cameras. A few jobs, such as the argon cylinders and the main switch, stay with a person, and the arms' step times are estimates, not measurements. 16&nbsp;min&nbsp;32&nbsp;s (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/353">byu-vcl #353</a>).</figcaption>
       </figure>
       <div class="prose">
         <p>The vertical lab's plan is that the arms do the repetitive work around the atomizer, the doser and the printers while people set the goals and handle what goes wrong. The twin says that tending the crucible around the clock would more than double the lab's throughput, from about 0.8 to 2.0 fully tested alloys a day, the model's biggest single step (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/332#issuecomment-6751696986">byu-vcl #332</a>). Before that is worth building, the model's guesses need measurements:</p>
