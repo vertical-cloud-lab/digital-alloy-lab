@@ -15,8 +15,8 @@
     :root {
       --text: #363636;
       --muted: #4a4a4a;
-      --soft: #7a7a7a;
-      --link: #3273dc;
+      --soft: #6b6b6b;
+      --link: #2466d1;
       --button: #363636;
       --light: #f5f5f5;
       --rule: #e8e8e8;
@@ -34,6 +34,8 @@
     }
     a { color: var(--link); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    p a, li a, figcaption a, td a, summary a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .16em; text-decoration-color: rgba(36, 102, 209, .4); }
+    p a:hover, li a:hover, figcaption a:hover, td a:hover, summary a:hover { text-decoration-color: currentColor; }
     .container { max-width: 960px; margin: 0 auto; padding: 0 1.25rem; }
     .narrow { max-width: 820px; }
     .wide { max-width: 1100px; }
@@ -130,7 +132,7 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .9rem; margin-top: 1rem; }
     .card { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: .85rem 1rem; }
     section:not(.light) .card { background: var(--light); border-color: var(--light); }
-    .card h4 { margin: 0 0 .25rem; font-size: 1rem; font-weight: 600; }
+    .card h3, .card h4 { margin: 0 0 .25rem; font-size: 1rem; font-weight: 600; }
     .card p { margin: 0; font-size: .9rem; color: var(--muted); }
     .card .meta { font-size: .8rem; color: var(--soft); margin-top: .35rem; }
     .tablewrap { overflow-x: auto; }
@@ -431,6 +433,7 @@
   </div>
 </header>
 
+<main>
 <section class="teaser">
   <div class="container">
     <video autoplay muted loop playsinline poster="static/images/teaser.jpg" width="1280" height="720" aria-label="Three real views side by side: bronze pieces melting in a glowing crucible, a stream of molten metal hitting a vibrating plate and spraying droplets, and an electron micrograph of round powder particles">
@@ -1101,32 +1104,32 @@
     <h2>Related projects</h2>
         <div class="grid">
       <div class="card">
-        <h4><a href="https://vertical-cloud-lab.github.io/powder-doser/">Powder doser</a></h4>
+        <h3><a href="https://vertical-cloud-lab.github.io/powder-doser/">Powder doser</a></h3>
         <p>The open-source, 3D-printed doser that weighs each charge's additions into its cup: 13 powders tested, with 1&nbsp;g doses within &plusmn;5% on seven of them.</p>
         <p class="meta">Project page</p>
       </div>
       <div class="card">
-        <h4><a href="https://github.com/vertical-cloud-lab/byu-vcl">Vertical Cloud Lab</a></h4>
+        <h3><a href="https://github.com/vertical-cloud-lab/byu-vcl">Vertical Cloud Lab</a></h3>
         <p>The vertical lab's 3-D model, the digital twin's rounds and videos, and the atomizer's training animations.</p>
         <p class="meta">Repository</p>
       </div>
       <div class="card">
-        <h4><a href="https://github.com/vertical-cloud-lab/robot-arms">Robot arms</a></h4>
+        <h3><a href="https://github.com/vertical-cloud-lab/robot-arms">Robot arms</a></h3>
         <p>A 6-DOF arm cell with wrist cameras, mounts and a reliability campaign: the first arm work toward a lab that tends itself.</p>
         <p class="meta">Repository</p>
       </div>
       <div class="card">
-        <h4><a href="https://github.com/vertical-cloud-lab/caliber">CALIBER</a></h4>
+        <h3><a href="https://github.com/vertical-cloud-lab/caliber">CALIBER</a></h3>
         <p>Quantitative EDS with standards, to measure what is actually in a new alloy's powder.</p>
         <p class="meta">Repository</p>
       </div>
       <div class="card">
-        <h4><a href="https://vertical-cloud-lab.github.io/tensegrity-optimization/">Tensegrity optimization</a></h4>
+        <h3><a href="https://vertical-cloud-lab.github.io/tensegrity-optimization/">Tensegrity optimization</a></h3>
         <p>Another of the lab's closed loops: drop tests drive Bayesian optimization of tensegrity-inspired structures printed from PLA and TPU.</p>
         <p class="meta">Project page</p>
       </div>
       <div class="card">
-        <h4><a href="https://sgbaird.github.io/mrs-2026/">MRS Fall 2026 resources</a></h4>
+        <h3><a href="https://sgbaird.github.io/mrs-2026/">MRS Fall 2026 resources</a></h3>
         <p>Everything from the talk at the top of this page, gathered on one page: the agent threads it shows, the projects and the code.</p>
         <p class="meta">Talk page</p>
       </div>
@@ -1339,7 +1342,7 @@
 <section id="bibtex" class="light">
   <div class="container narrow">
     <h2>BibTeX</h2>
-<pre><code>@misc{baird2026digitalalloylab,
+<pre tabindex="0" aria-label="BibTeX entry"><code>@misc{baird2026digitalalloylab,
   title        = {Digital Alloy Lab: {AI}-guided aluminum alloys for metal {3D} printing, made with fewer critical minerals},
   author       = {Baird, Sterling G. and {Vertical Cloud Lab}},
   year         = {2026},
@@ -1348,6 +1351,7 @@
 }</code></pre>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="container">
@@ -1848,7 +1852,7 @@ const PT_LAYERS = [
     }
     function stop() {
       clearInterval(timer); timer = null;
-      play.textContent = 'Play'; play.setAttribute('aria-label', 'Step through the layers automatically');
+      play.textContent = 'Play'; play.setAttribute('aria-label', 'Play: step through the layers automatically');
     }
     play.addEventListener('click', function () { timer ? stop() : (show((cur + 1) % PT_LAYERS.length), start()); });
     show(0);
