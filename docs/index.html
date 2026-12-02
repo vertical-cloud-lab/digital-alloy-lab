@@ -279,6 +279,28 @@
         <figcaption><b>The testing end of the loop.</b> As-built AlSi10Mg coupons, printed flat on the Aconity MIDI and pulled at room temperature: yield 228&nbsp;&plusmn;&nbsp;13&nbsp;MPa and elongation 4.5&nbsp;&plusmn;&nbsp;0.5&nbsp;%, both preliminary because the strain channel under-read the elastic slope. Test&nbsp;4 broke in the grip and is excluded (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/282#issuecomment-7175748423">#282</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/288">#288</a>).</figcaption>
       </figure>
     </div>
+
+    <h3>A desktop printer for small batches, designed but not yet built</h3>
+    <div class="clips">
+      <div class="prose">
+        <p>Utah's Aconity MIDI needs about a kilogram of powder just to fill its hopper, about what a whole atomizer run makes. So agents are designing a printer for small batches (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260">#260</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266">#266</a>): a fixed galvo scanner over a small chamber that is pumped down and filled with argon, with build modules 25, 50 and 75&nbsp;mm across, the smallest needing a few tens of grams of powder. It is laid out low enough to ride on a tray of a vertical lift module, where a mobile arm could tend it.</p>
+        <p>Nothing has been built. What exists is a parametric CadQuery model and the checks run on it: stresses and heat in CalculiX, gas flow in OpenFOAM, powder spreading in LIGGGHTS, and the arm's jobs in simulation, all 14 of which now pass, from swapping the build module to emptying the overflow jar. People still steer it: after a BYU machinist's review, the chamber became a frame and a bolted floor plate that the shops can make without a five-axis mill.</p>
+      </div>
+      <figure>
+        <a href="static/images/lpbf_section.jpg"><img src="static/images/lpbf_section.jpg" alt="A cutaway render of the desktop printer: a black scan head above a window in the chamber lid, the aluminum chamber, and the cylindrical build module below it, on a frame with an argon filter beside it" loading="lazy" width="1400" height="900"></a>
+        <figcaption><b>The chamber in section (a render)</b> from the CadQuery model: the scan head above the lid's window, the chamber, and below it the build module the arm swaps (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/low-profile.md">the low-profile layout</a>).</figcaption>
+      </figure>
+    </div>
+    <figure class="mid">
+      <a href="static/images/lpbf_cfd.jpg"><img src="static/images/lpbf_cfd.jpg" alt="Two CFD mid-planes of the chamber with streamlines. Top, as drawn: a thin fast jet hugs the floor and one large eddy fills the chamber. Bottom, as changed: a thick fast sheet of gas crosses the whole build plate to the outlet" loading="lazy" width="1210" height="1348"></a>
+      <figcaption><b>Gas flow over the plate, simulated in OpenFOAM.</b> Argon enters at the back wall (left) and should sweep across the plate to the outlet by the door (right), carrying spatter and fume away. (a) As drawn, at 115&nbsp;L/min, a thin jet hugs the floor under one big eddy: 3&nbsp;mm above the 75&nbsp;mm plate the gas averages 1.6&nbsp;m/s, and none of the plate reaches the design's 2.5&nbsp;m/s target. (b) With screens in both slots, a second slot under the lid and 200&nbsp;+&nbsp;40&nbsp;L/min, a thick sheet crosses the plate at 2.9&nbsp;m/s on average, all of it above the target. Coarse mesh; a finer mesh agrees (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/gas-flow.md">gas-flow.md</a>).</figcaption>
+    </figure>
+    <figure class="mid">
+      <video class="lazy" muted loop playsinline preload="none" poster="static/images/lpbf_dem.jpg" width="900" height="164" aria-label="A discrete-element simulation: a gray blade nose moves right, pushing a heap of blue powder particles and leaving a thin layer behind it">
+        <source src="static/videos/lpbf_dem.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>One pass of the recoater, simulated in LIGGGHTS.</b> The blade's rounded nose (gray) spreads aluminum powder over a 100&nbsp;&micro;m gap at 50&nbsp;mm/s, in about 60&nbsp;ms of simulated time. Across the runs, cohesion mattered more than the recoater settings: with the drier powder, this gap covered 70 to 77&nbsp;% of the plate with under 1&nbsp;% in holes, while a stickier powder left 10 to 34&nbsp;% of the plate in holes at every gap and speed tried. The contact model is softened, so the trends count for more than the absolute numbers (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/powder-spreading.md">powder-spreading.md</a>).</figcaption>
+    </figure>
   </div>
 </section>
 

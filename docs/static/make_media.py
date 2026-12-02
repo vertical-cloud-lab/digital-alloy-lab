@@ -53,6 +53,12 @@ GH = [
     # 630 bronze (C63000) lot k7m2q9, atomized 27 Oct 2026: SEM at 200x (1.150 um/px) and 5,937 segmented particles (#225)
     ("nab_sem", "digital-alloy-lab", "9ae2c34", "preliminary-data/sem-eds-atomized-powders/nab-c63000-k7m2q9/sem_200x.png"),
     ("nab_particles", "digital-alloy-lab", "9ae2c34", "preliminary-data/infographic/data/k7m2q9_particles.csv"),
+    # The desktop LPBF printer designed in #266 (open PR, pinned at its head): a section render, OpenFOAM mid-planes of
+    # the argon cross-flow as drawn (115 L/min) and as changed (200 + 40 L/min), and a LIGGGHTS DEM spreading pass
+    ("lpbf_section", "digital-alloy-lab", "61c286c", "desktop-lpbf/cad/img/low/section.png"),
+    ("cfd_drawn", "digital-alloy-lab", "61c286c", "desktop-lpbf/analysis/out/cfd/midplane_coarse_r6.png"),
+    ("cfd_fixed", "digital-alloy-lab", "61c286c", "desktop-lpbf/analysis/out/cfd/midplane_fix200_r6.png"),
+    ("dem_spread", "digital-alloy-lab", "61c286c", "desktop-lpbf/analysis/out/powder/dem_g100_v50_low.gif"),
 ]
 
 # Images attached to public issue comments: key -> URL
@@ -192,6 +198,11 @@ def build():
     mount_photos()
     swap_strategies()
     cell_build()
+    # The desktop LPBF printer (#266): a section render, the CFD before and after, and one DEM spreading pass (10 fps GIF)
+    jpg(src("lpbf_section"), IMG / "lpbf_section.jpg", width=1400, quality=86)
+    cfd_pair()
+    x264(src("dem_spread"), VID / "lpbf_dem.mp4", "scale=900:-2:flags=lanczos,pad=900:164:0:2:color=white", crf=24, fps=10)
+    poster(VID / "lpbf_dem.mp4", IMG / "lpbf_dem.jpg", 4.5)
     for name, t in TALK_POSTERS.items():
         poster(src("talk"), IMG / f"{name}.jpg", t)
     apriltag_figure()
@@ -329,6 +340,23 @@ def cell_build(hold=2.6, fade=0.6):
        "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", 26, "-movflags", "+faststart",
        VID / "cell_build.mp4")
     poster(VID / "cell_build.mp4", IMG / "cell_build.jpg", 0.5)
+
+
+def cfd_pair():
+    """The two #266 mid-plane CFD figures stacked, each under a short header in place of its title; the top one's x axis dropped."""
+    from PIL import Image, ImageDraw, ImageFont
+    top = Image.open(src("cfd_drawn")).convert("RGB").crop((0, 22, 1210, 618))
+    bot = Image.open(src("cfd_fixed")).convert("RGB").crop((0, 22, 1210, 682))
+    head, bg = 46, (252, 252, 252)
+    out = Image.new("RGB", (1210, 2 * head + top.height + bot.height), bg)
+    out.paste(top, (0, head))
+    out.paste(bot, (0, 2 * head + top.height))
+    d = ImageDraw.Draw(out)
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 24)
+    d.text((150, 12), "a. As drawn: 115 L/min", fill=(25, 25, 25), font=font)
+    d.text((150, head + top.height + 12), "b. Changed: 200 + 40 L/min, screens and a slot under the lid", fill=(25, 25, 25), font=font)
+    out.save(IMG / "lpbf_cfd.jpg", quality=86, optimize=True, progressive=True)
+    print("  -> lpbf_cfd.jpg", out.size)
 
 
 def sem_still():
