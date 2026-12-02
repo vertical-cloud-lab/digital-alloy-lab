@@ -160,6 +160,25 @@ not rerun for the v2 lid's neck.
 
 ## Log
 
+### 2026-12-02: every printed part in the lab's Onshape
+
+Ben asked on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264) for every printed part
+in a new "corrosion setup" folder inside the CubXL folder, with parts that go together in one document and
+assembled. **They're in Vertical Cloud Lab > vcl-shared > CubXL > corrosion setup: 8 documents, 26 Part
+Studios and 8 assemblies.** The links and checks are in [`bom/onshape/`](bom/onshape/README.md).
+
+- **The documents:** Electrode cap, Coupon tray, Cup block, Tube rack, Tip waste cup, Tip rack 2 x 15, Bench
+  cell and Deck keys. Each keyed part's document has the clip-in key too, and its assembly has the key in
+  every pocket.
+- **Each assembly's parts are fixed where the repo's CAD puts them,** in the repo's frames (CubOS deck
+  coordinates for the deck parts). There are no mates.
+- **Checked against the STL files:** every Part Studio holds one solid, within 0.53 % of the STL's volume and
+  0.07 mm of its bounding box. All 29 assembly instances are where the plan puts them.
+- **The bench cell clamp (P16) first came in as a surface.** Imported again with "join adjacent surfaces",
+  it's a solid of 13,282 mm³, as `build_parts.json` has.
+- **Not imported:** the vial caps and the vial holder (P13, P14, PANDA-BEAR's), a second rack 1 (Ben's
+  "20uL tip rack" is already in CubXL), the stir modules (already there), and the bought parts.
+
 ### 2026-12-01: the H2D plate sent, in white PETG Basic
 
 Ben asked on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7300400141)
