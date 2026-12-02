@@ -35,6 +35,8 @@ GH = {
     "bofn_timelapse": ("digital-alloy-lab", "712d7ea", "benchmarks/bofn-paper/dag/bofn_dag_timelapse.mp4"),
     "fig_speedup": ("digital-alloy-lab", "0719d0b", "adv-mater-article/figures/figS-bofn-speedup.png"),
     "clocked": ("digital-alloy-lab", "6e618cc", "benchmarks/bofn-clocked/clocked_claim_vs_days.png"),
+    # the same results redrawn with the panels stacked, for phones, by #315 (the other page for #313)
+    "clocked_tall": ("digital-alloy-lab", "7395a6b", "docs/static/images/bench_clocked_tall.png"),
     "onr_pdf": ("digital-alloy-lab", "b553306", "near-term-submissions/onr-yip/onr-yip-technical-proposal-cu-ded.pdf"),
     "cu_prelim": ("digital-alloy-lab", "b553306", "near-term-submissions/onr-yip/figures-cu-ded/cu_prelim.png"),
     "cu_space": ("digital-alloy-lab", "b553306", "near-term-submissions/onr-yip/figures-cu-ded/cu_search_space_periodic.png"),
@@ -196,6 +198,8 @@ def stills():
     im.quantize(colors=96, method=Image.MEDIANCUT).save(IMG / "bofn_speedup.png", optimize=True)
     Image.open(src("clocked")).convert("RGB").quantize(colors=128, method=Image.MEDIANCUT).save(
         IMG / "clocked.png", optimize=True)
+    Image.open(src("clocked_tall")).convert("RGB").quantize(colors=128, method=Image.MEDIANCUT).save(
+        IMG / "clocked_tall.png", optimize=True)
     im = Image.open(src("cu_prelim")).convert("RGB")
     im.resize((1300, round(im.height * 1300 / im.width)), Image.LANCZOS).save(IMG / "cu_prelim.jpg", quality=88)
     im = Image.open(src("cu_space")).convert("RGB")
