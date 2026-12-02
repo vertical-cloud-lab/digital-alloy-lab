@@ -203,6 +203,7 @@
     .nx-sw i:nth-child(6) { background: #1660ad; } .nx-sw i:nth-child(7) { background: #0a3f84; border-radius: 0 3px 3px 0; }
     .nx-tk span { text-align: right; transform: translateX(50%); font-variant-numeric: tabular-nums; }
     .nx-tk span:last-child { transform: none; }
+    @media (max-width: 560px) { .nx-tk span:nth-child(even) { visibility: hidden; } }
     .nx-keynote { font-size: .76rem; color: var(--muted); margin: .25rem 0 0 40px; line-height: 1.5; }
     .nx-dot, .nx-ring, .nx-dash { display: inline-block; vertical-align: -1px; margin-left: .2rem; }
     .nx-dot { width: 10px; height: 10px; border-radius: 50%; background: #e8590c; box-shadow: 0 0 0 2px #fff, 0 0 0 3px #bbb; }
