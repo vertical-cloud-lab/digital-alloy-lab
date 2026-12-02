@@ -45,7 +45,7 @@ for s in SLIDES:
     GH["slide_" + s] = ("digital-alloy-lab", "8584cf5", PT + s + ".png")
 
 # Videos on YouTube (video track only): key -> id
-YT = {"oct27": "2brsz-90seg", "nov05": "EG-Gd858JFg", "nov10": "A9JGApq1X-A"}
+YT = {"oct27": "2brsz-90seg", "nov05": "EG-Gd858JFg", "nov10": "A9JGApq1X-A", "firstrun": "58wJ_Khwgyk"}
 
 # YouTube thumbnails used as posters for click-to-play embeds: file -> (id, thumbnail name)
 THUMBS = {
@@ -54,6 +54,8 @@ THUMBS = {
     "yt_stitch1": ("LpjXVa_TMXg", "maxresdefault"), "yt_stitch2": ("Nz2Y1O3ekfg", "maxresdefault"),
     "yt_vlm_nov": ("b3kamYpyCpo", "maxresdefault"), "yt_atom_auto": ("60cEq9odW8s", "maxresdefault"),
 }
+# Posters cropped so that no one's face is in them: file -> (left, top, right, bottom) in the thumbnail
+CROPS = {"yt_stitch1": (0, 80, 640, 440)}
 
 
 def run(*cmd, **kw):
@@ -94,7 +96,7 @@ def poster(clip, t, out):
 
 def sem_pan(sem, out):
     """A 15 s sub-pixel pan and slow zoom over the SEM image, for the teaser's third panel."""
-    from PIL import Image
+    from PIL import Image, ImageFilter
     im = Image.open(sem).convert("RGB")
     W, H, N = 420, 720, 450
     sw, sh = im.size
@@ -169,7 +171,7 @@ def bofn():
 
 
 def stills():
-    from PIL import Image
+    from PIL import Image, ImageFilter
     im = Image.open(src("fig_speedup")).convert("RGB")
     im = im.resize((1400, round(im.height * 1400 / im.width)), Image.LANCZOS)
     im.quantize(colors=96, method=Image.MEDIANCUT).save(IMG / "bofn_speedup.png", optimize=True)
@@ -200,8 +202,23 @@ def stills():
     sheet.save(IMG / "ptable_slides.jpg", quality=84, optimize=True)
     for name in THUMBS:
         im = Image.open(SRC / (name + ".jpg")).convert("RGB")
+        if name in CROPS:  # the open cabinet and induction coil, without the person beside it
+            im = im.crop(CROPS[name]).resize((1280, 720), Image.LANCZOS).filter(
+                ImageFilter.UnsharpMask(radius=1.2, percent=50, threshold=2))
+            im.save(IMG / (name + ".jpg"), quality=85)
+            continue
         im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS).save(IMG / (name + ".jpg"),
                                                                                   quality=82, optimize=True)
+    # The first run's poster: the furnace, its control panel and the HMI at 1:00:50, with the
+    # phone in the corner cropped out (the video's own thumbnails are all close-ups of a person).
+    fr = SRC / "firstrun_3650.png"
+    run("ffmpeg", "-v", "error", "-y", "-ss", "3650", "-i", src("firstrun"), "-frames:v", "1", fr)
+    im = Image.open(fr).convert("RGB")
+    x0 = round(im.width * 122 / 640)
+    w = im.width - x0
+    im = im.crop((x0, 0, im.width, round(w * 9 / 16))).resize((1280, 720), Image.LANCZOS)
+    im.filter(ImageFilter.UnsharpMask(radius=1.8, percent=70, threshold=2)).save(
+        IMG / "yt_firstrun.jpg", quality=84, optimize=True, progressive=True)
 
 
 def build():

@@ -112,6 +112,12 @@
     .chapters li { break-inside: avoid; margin: 0 0 .3rem; }
     .chapters a.t { display: inline-block; min-width: 3.2em; font-variant-numeric: tabular-nums; }
     .chapters li.dal { font-weight: 600; }
+    .chapters.one { columns: 1; }
+    .chapters + .lead { margin-top: 1.4rem; }
+    details.chap { margin: .9rem 0 0; }
+    details.chap summary { cursor: pointer; color: var(--link); }
+    .chap2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+    .chap-h { font-weight: 600; margin: .8rem 0 .2rem; font-size: .95rem; }
 
     /* Numbers */
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; margin: 1.5rem 0 .5rem; }
@@ -292,6 +298,7 @@
       .prose p { text-align: left; }
       .clips, .clips.three { grid-template-columns: 1fr; }
       .chapters { columns: 1; }
+      .chap2 { grid-template-columns: 1fr; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .pt-tabs button { font-size: .8rem; padding: .25rem .6rem; }
     }
@@ -637,7 +644,39 @@
     </div>
     <h3>The whole procedure, start to finish</h3>
     <div class="lead prose">
-      <p>The vendor's training was filmed and transcribed, and every action recorded since then was stitched in order into one cut: unpacking a charge, the furnace, the plates and the stack, the gas wash, the melt and pour, the cooldown, brushing out the powder and cleaning the chamber, with the conversations left in (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/173">#173</a>). It is raw, unnarrated and long, so the written procedure links each step to its moment in the videos.</p>
+      <p>The first run of aluminum rods through the machine was filmed in one take on 29 September 2026, while the vendor's trainer did and explained each step: fitting the powder container and catch bowl, building, torquing and tuning the ultrasonic stack, purging the furnace and chamber, heating and melting, the pour, the cooldown and brushing out the powder. A chapter link starts the player at that step.</p>
+    </div>
+    <figure class="mid">
+      <div class="embed">
+        <button class="yt" type="button" data-id="58wJ_Khwgyk" data-start="0" aria-label="Play: the atomizer's first run, start to finish, 29 September 2026">
+          <img src="static/images/yt_firstrun.jpg" alt="" loading="lazy" width="1280" height="720">
+          <span class="play" aria-hidden="true"></span>
+        </button>
+      </div>
+      <figcaption><span class="tag real">Real</span><b>The first run, start to finish</b> (29 Sep 2026, 1&nbsp;h&nbsp;19&nbsp;min); the poster frame is the furnace, its control panel and the HMI. Another single take, <a href="https://youtu.be/9kn-HhXCr1o">a full run, then consumables and plates</a> (30 Sep, 50&nbsp;min), starts at the gas wash.</figcaption>
+    </figure>
+    <ul class="chapters">
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=0">0:00</a> Powder container, splash guard, catch bowl</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=397">6:37</a> Transducer care and booster choice</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=627">10:27</a> Connector rod, sonotrode, carbon-fiber plate</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=805">13:25</a> Torque the stack: 65 and 60 N·m in a vise</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=1143">19:03</a> Transducer cover; bench scan at 40 kHz</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=1486">24:46</a> Stack in housing; plate 50 N·m; wet test; aim</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=1843">30:43</a> Purge plan; chamber overpressure; O2 sensor</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=2027">33:47</a> Furnace gas wash (5 purges); leak warning</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=2254">37:34</a> Chamber vacuum, protective gas, O2 reading</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=2510">41:50</a> Heat to 250 °C and purge</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=2880">48:00</a> Purge at 500 °C, then melting pressure</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=3169">52:49</a> Set 1000 °C to melt, hold 790 °C, wait 2 min</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=3590">59:50</a> The pour onto the carbon-fiber plate</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=3731">1:02:11</a> Stop sequence; why the stream wandered</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=3861">1:04:21</a> Cooldown: open at 400 °C, off at 100 °C</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=4131">1:08:51</a> Q&amp;A: plate reuse, glowing plates, plate wear</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=4427">1:13:47</a> Off topic: respirator storage, lab layout</li>
+      <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=4576">1:16:16</a> Slag, vent the chamber, brush the powder</li>
+    </ul>
+    <div class="lead prose">
+      <p>Then every logged moment of the lab's 26 atomizer recordings, the training included, was put in the order of a run and joined end to end, with the conversations left in and subtitled: the machine and its HMI, charge preparation, the furnace, the plates and the stack, the gas wash, the melt and pour, the cooldown, brushing out the powder and cleaning the chamber (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/173">#173</a>). Nothing is narrated; a bar along the top names each clip's source video and day. The written procedure, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/173"><code>atomizer-training/sop.md</code></a>, links every step to its moment in the videos, and a one-page run-day checklist is built from the operators' notes (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/253">#253</a>).</p>
     </div>
     <div class="clips">
       <figure>
@@ -659,9 +698,38 @@
         <figcaption><span class="tag real">Real</span><b>Part 2 of 2:</b> during and after a run (3&nbsp;h&nbsp;29&nbsp;min).</figcaption>
       </figure>
     </div>
-    <div class="lead prose">
-      <p>For one run in a single take, there is <a href="https://youtu.be/58wJ_Khwgyk">the first run, start to finish</a> (29 Sep 2026, 1&nbsp;h&nbsp;19&nbsp;min, with the vendor's trainer) and <a href="https://youtu.be/9kn-HhXCr1o">a full run, then consumables and plates</a> (30 Sep, 50&nbsp;min). The written procedure is <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/173"><code>atomizer-training/sop.md</code></a>, with every step linked to a video moment, and a one-page run-day checklist built from the operators' notes (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/253">#253</a>). Four short tutorials cover <a href="https://youtu.be/t07lNjBmhRg">the machine and how it works</a>, <a href="https://youtu.be/R2m-PynLxlE">before a run</a>, <a href="https://youtu.be/4MyqZakpCtc">during a run</a> and <a href="https://youtu.be/eNdmhnCl16s">after a run</a>.</p>
-    </div>
+    <details class="chap">
+      <summary>Chapters of the two parts</summary>
+      <div class="chap2">
+        <div>
+          <p class="chap-h">Part 1: the machine, and before a run</p>
+          <ul class="chapters one">
+            <li><a class="t" href="https://youtu.be/LpjXVa_TMXg?t=0">0:00</a> Installation and commissioning</li>
+            <li><a class="t" href="https://youtu.be/LpjXVa_TMXg?t=528">8:48</a> The machine: a tour of the module</li>
+            <li><a class="t" href="https://youtu.be/LpjXVa_TMXg?t=1432">23:52</a> The HMI: pages, scan, program and pressure logic</li>
+            <li><a class="t" href="https://youtu.be/LpjXVa_TMXg?t=2388">39:48</a> Materials, boosters and particle size</li>
+            <li><a class="t" href="https://youtu.be/LpjXVa_TMXg?t=2658">44:18</a> Safety and PPE</li>
+            <li><a class="t" href="https://youtu.be/LpjXVa_TMXg?t=2776">46:16</a> Before a run: power-up and utilities</li>
+            <li><a class="t" href="https://youtu.be/LpjXVa_TMXg?t=3504">58:24</a> Before a run: the ultrasonic stack</li>
+            <li><a class="t" href="https://youtu.be/LpjXVa_TMXg?t=7489">2:04:49</a> Charge preparation: cups, rods and dosing</li>
+            <li><a class="t" href="https://youtu.be/LpjXVa_TMXg?t=9325">2:35:25</a> Before a run: furnace, nozzle, crucible and loading</li>
+            <li><a class="t" href="https://youtu.be/LpjXVa_TMXg?t=11290">3:08:10</a> Before a run: chamber, plate guard, bowl and container</li>
+          </ul>
+        </div>
+        <div>
+          <p class="chap-h">Part 2: during and after a run</p>
+          <ul class="chapters one">
+            <li><a class="t" href="https://youtu.be/Nz2Y1O3ekfg?t=0">0:00</a> During a run: gas wash and heating</li>
+            <li><a class="t" href="https://youtu.be/Nz2Y1O3ekfg?t=5104">1:25:04</a> During a run: the pour</li>
+            <li><a class="t" href="https://youtu.be/Nz2Y1O3ekfg?t=7561">2:06:01</a> After a run: shutdown, cooldown, venting, powder out</li>
+            <li><a class="t" href="https://youtu.be/Nz2Y1O3ekfg?t=9632">2:40:32</a> Cleaning between runs</li>
+            <li><a class="t" href="https://youtu.be/Nz2Y1O3ekfg?t=11130">3:05:30</a> Tools, consumables and spares</li>
+            <li><a class="t" href="https://youtu.be/Nz2Y1O3ekfg?t=12093">3:21:33</a> Lessons, planning and support</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+    <p class="note">Four short tutorials cover <a href="https://youtu.be/t07lNjBmhRg">the machine and how it works</a>, <a href="https://youtu.be/R2m-PynLxlE">before a run</a>, <a href="https://youtu.be/4MyqZakpCtc">during a run</a> and <a href="https://youtu.be/eNdmhnCl16s">after a run</a>.</p>
     <div class="clips">
       <figure>
         <video class="lazy" muted loop playsinline preload="none" poster="static/images/lathe_cups.jpg" width="640" height="640" aria-label="An aluminum bar spinning in a lathe chuck while a center drill bores into its end">
@@ -1207,7 +1275,25 @@
       f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
       f.referrerPolicy = 'strict-origin-when-cross-origin';
       f.allowFullscreen = true;
+      f.dataset.id = b.dataset.id;
       b.replaceWith(f);
+    });
+  });
+  // A chapter link plays in the player on this page when its video is here; otherwise it opens YouTube.
+  document.querySelectorAll('.chapters a.t').forEach(function (a) {
+    var m = a.getAttribute('href').match(/youtu\.be\/([\w-]{11})\?t=(\d+)/);
+    if (!m) return;
+    a.addEventListener('click', function (e) {
+      var host = document.querySelector('.yt[data-id="' + m[1] + '"], iframe[data-id="' + m[1] + '"]');
+      if (!host) return;
+      e.preventDefault();
+      if (host.tagName === 'IFRAME') {
+        host.src = 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&start=' + m[2];
+      } else {
+        host.dataset.start = m[2]; host.click();
+        host = document.querySelector('iframe[data-id="' + m[1] + '"]');
+      }
+      if (host) host.scrollIntoView({ block: 'center' });
     });
   });
   // Respect "reduce motion": stop the looping clips and give them controls instead.
