@@ -1,0 +1,22 @@
+{
+  "atomization": {
+    "task_id": "b06491c8-7fe0-4070-afee-1448093961c4",
+    "job": "LITERATURE_HIGH",
+    "submitted_utc": "2026-12-02T17:11:50Z"
+  },
+  "safety": {
+    "task_id": "f5a705b6-27dd-4361-b235-b119ed3ce9aa",
+    "job": "LITERATURE_HIGH",
+    "submitted_utc": "2026-12-02T17:11:51Z"
+  },
+  "printability": {
+    "task_id": "2a5ecc1c-795b-4cf0-bddd-8acab03fae1f",
+    "job": "LITERATURE_HIGH",
+    "submitted_utc": "2026-12-02T17:11:52Z"
+  },
+  "applications": {
+    "task_id": "4e204792-c946-4bc5-a0ce-464eb5304f98",
+    "job": "LITERATURE_HIGH",
+    "submitted_utc": "2026-12-02T17:11:52Z"
+  }
+}
