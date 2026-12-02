@@ -3,14 +3,18 @@
 Usage (Python 3.12 venv with edison-client; 3.14 breaks edison-client's deps):
     python edison_mg_lpbf.py submit   # submit the four tasks, write _task_ids.json
     python edison_mg_lpbf.py wait     # block until every task is done (foreground only)
-    python edison_mg_lpbf.py fetch    # write <key>.md and <key>_verbose.json for each task
+    python edison_mg_lpbf.py fetch    # write <key>.md, <key>.json, <key>_trajectory.json (redacted)
 
-Requires EDISON_PLATFORM_API_KEY in the environment.
+Requires EDISON_PLATFORM_API_KEY in the environment. Redaction follows
+edison-trajectories/skills-pr312-check/run_edison.py: e-mails, phone numbers, publisher
+download-IP stamps, and (from an untracked file named by EDISON_REDACT_NAMES_FILE, one per line)
+partner-company co-authors, since this repo is public.
 """
 
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 
@@ -18,7 +22,32 @@ from edison_client import EdisonClient, JobNames
 
 HERE = pathlib.Path(__file__).resolve().parent
 IDS = HERE / "_task_ids.json"
-DONE = {"success", "fail", "failed", "cancelled", "error"}
+DONE = {"success", "fail", "failed", "cancelled", "truncated", "error"}
+
+REDACTIONS = [
+    (re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"), "[email redacted]"),
+    (re.compile(r"(?i)\b(?:tel|phone|fax)\b\.?:?\s*[\d\s().+-]{7,}\d"), "[phone redacted]"),
+    (re.compile(r"\+\d[\d\s().-]{8,}\d"), "[phone redacted]"),
+    # Publisher PDFs stamp the downloader's address into the text.
+    (re.compile(r"(?i)((?:downloaded from|ip address)[: ]+)(?:\d{1,3}\.){3}\d{1,3}"), r"\1[redacted]"),
+]
+if os.environ.get("EDISON_REDACT_NAMES_FILE"):
+    for _name in pathlib.Path(os.environ["EDISON_REDACT_NAMES_FILE"]).read_text().splitlines():
+        if _name.strip():
+            _pat = r"(?<![^\W\d_])" + re.escape(_name.strip()) + r"(?![^\W\d_])"
+            REDACTIONS.append((re.compile(_pat, re.I), "[name redacted]"))
+
+
+def scrub(obj):
+    if isinstance(obj, str):
+        for pat, rep in REDACTIONS:
+            obj = pat.sub(rep, obj)
+        return obj
+    if isinstance(obj, list):
+        return [scrub(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: scrub(v) for k, v in obj.items()}
+    return obj
 
 LAB = (
     "BYU Vertical Cloud Lab (a university lab doing AI-guided alloy design for laser powder bed "
@@ -104,30 +133,30 @@ def fetch() -> None:
     ids = json.loads(IDS.read_text())
     for key, meta in ids.items():
         task = c.get_task(task_id=meta["task_id"], verbose=True)
-        status = str(task.status)
-        meta["status"] = status
-        raw = task.model_dump(mode="json") if hasattr(task, "model_dump") else dict(task)
-        (HERE / f"{key}_verbose.json").write_text(json.dumps(raw, indent=2, default=str) + "\n")
-        if status != "success":
-            print(f"{key}: status {status}, wrote verbose JSON only")
-            continue
-        env = raw.get("environment_frame") or {}
-        state = (env.get("state") or {}).get("state") or {}
-        resp = state.get("response") or {}
-        answer = (resp.get("answer") or {})
-        formatted = answer.get("formatted_answer") or raw.get("formatted_answer") or ""
-        plain = answer.get("answer") or raw.get("answer") or ""
-        body = formatted or plain
-        header = (
-            "<!--\n"
-            f"Edison Scientific LITERATURE_HIGH report for issue #319 ({key})\n"
-            f"Task ID: {meta['task_id']}\n"
-            f"Submitted: {meta['submitted_utc']}  Status: {status}\n"
-            "Retrieved with edison-client from GitHub Actions (EDISON_PLATFORM_API_KEY).\n"
-            "-->\n\n"
+        status = str(task.status).split(".")[-1].lower()
+        data = json.loads(task.model_dump_json()) if hasattr(task, "model_dump_json") else dict(task)
+        data = scrub(data)
+        (HERE / f"{key}_trajectory.json").write_text(json.dumps(data, indent=1) + "\n")
+        env = (data.get("environment_frame") or {}).get("state", {}).get("state", {}) or {}
+        resp = env.get("response", {}) if isinstance(env, dict) else {}
+        answer = ""
+        if isinstance(resp, dict):
+            ans = resp.get("answer") or {}
+            answer = ans.get("formatted_answer") or ans.get("answer") or ""
+        if not answer:
+            lite = c.get_task(task_id=meta["task_id"])
+            answer = getattr(lite, "formatted_answer", None) or getattr(lite, "answer", None) or ""
+        answer = scrub(str(answer))
+        meta.update(status=status, fetched_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()))
+        (HERE / f"{key}.json").write_text(json.dumps(meta, indent=2) + "\n")
+        (HERE / f"{key}.md").write_text(
+            f"# Mg LPBF, {key} (Edison {meta['job']}, {status})\n\n"
+            f"Task `{meta['task_id']}`, submitted {meta['submitted_utc']}, fetched {meta['fetched_utc']}. "
+            "Issue #319. Redacted: e-mails, phone numbers, download-IP stamps, partner-company co-authors.\n\n"
+            f"<details><summary>Query</summary>\n\n```text\n{QUERIES[key].strip()}\n```\n\n</details>\n\n"
+            f"{answer or '(no answer text found; see the trajectory file)'}\n"
         )
-        (HERE / f"{key}.md").write_text(header + f"Question: {QUERIES[key]}\n\n" + body + "\n")
-        print(f"{key}: wrote {key}.md ({len(body)} chars)")
+        print(f"{key}: {status}, {len(answer)} chars", flush=True)
     IDS.write_text(json.dumps(ids, indent=2) + "\n")
 
 
