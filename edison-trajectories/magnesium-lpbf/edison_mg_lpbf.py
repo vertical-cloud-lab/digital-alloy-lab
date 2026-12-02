@@ -57,13 +57,15 @@ LAB = (
     "University of Utah. The lab is assessing whether to add magnesium alloys."
 )
 
+# The submitted atomization query named that 2025 paper's first author, a partner-company
+# employee; the name is replaced here and redacted in the fetched files.
 QUERIES = {
     "atomization": f"""What is the published literature (2005-2026) on producing magnesium and magnesium-alloy powders suitable for laser powder bed fusion (LPBF/PBF-LB; typically a 15-63 or 20-63 um cut), and what does it imply for making Mg powder on a small ultrasonic atomizer? Cover, with citations and DOIs:
 (1) Production routes for spherical Mg and Mg-alloy powder: inert gas atomization (close-coupled, free-fall, EIGA), centrifugal / rotating-disk atomization, plasma rotating electrode process (PREP), plasma spheroidization, and ultrasonic atomization (AMAZEMET rePOWDER and other sonotrode-based systems). For each route report particle size distribution, yield in the LPBF cut, sphericity, satellites, internal porosity and oxygen content.
 (2) Which alloys have been atomized for additive manufacturing (pure Mg, AZ31, AZ61, AZ91, AM60, WE43 / Elektron 43, ZK60, Mg-Zn-Zr, Mg-Gd-Y-Zr, Mg-Ca, Mg-Zn-Ca, Mg-Ag, Mg-Li and others), and which companies sell LPBF-grade Mg powder.
 (3) Process physics specific to Mg: high vapor pressure (Mg boils near 1090 C, Zn lower), evaporation losses and composition drift with superheat, melt oxidation and burning, protective atmospheres (argon, helium, SF6, HFC-134a, fluoroketone cover gases and their alternatives), crucible materials compatible with molten Mg (low-carbon steel, graphite, boron nitride, MgO, alumina) and the corrosion penalty of Fe, Ni or Cu pickup, sonotrode materials compatible with molten Mg (Ti-6Al-4V, Mo/TZM, Nb, steel), sonotrode wetting and erosion, and how superheat, sonotrode frequency and amplitude, and melt flow rate set particle size.
 (4) Handling after atomization: controlled oxygen passivation, oxide and hydroxide film thickness, moisture pickup, storage, sieving under inert gas, and reuse of Mg powder in LPBF (oxygen growth per reuse cycle).
-Context: {LAB} Ciftci et al. (2025) reported Mg-Ag alloys and AZ31B atomized on a rePOWDER. We want to know whether and how we could make LPBF-grade Mg-alloy powder on this machine: hardware changes, atmosphere, crucible and sonotrode materials, expected yield in 20-63 um, oxygen content, and the main failure modes. Rank the most load-bearing references and say which claims are strongly vs weakly supported.""",
+Context: {LAB} An AMAZEMET-led paper (2025) reported Mg-Ag alloys and AZ31B atomized on a rePOWDER. We want to know whether and how we could make LPBF-grade Mg-alloy powder on this machine: hardware changes, atmosphere, crucible and sonotrode materials, expected yield in 20-63 um, oxygen content, and the main failure modes. Rank the most load-bearing references and say which claims are strongly vs weakly supported.""",
     "safety": f"""What do the published literature, consensus standards and incident record (2000-2026) say about the fire, explosion and health hazards of fine magnesium and magnesium-alloy powders during powder production (atomization) and laser powder bed fusion, and what controls does a university lab need? Cover, with citations, DOIs or standard numbers:
 (1) Combustion and explosion properties of Mg powders as a function of particle size and oxide content: minimum ignition energy (MIE), minimum explosible concentration (MEC), Kst and Pmax (dust explosion class), minimum ignition temperature of clouds and layers, limiting oxygen concentration in nitrogen, argon and CO2, and how these compare with Al, AlSi10Mg and Ti-6Al-4V powders. Reactivity with water and moisture (hydrogen generation), nitrogen (Mg3N2) and CO2.
 (2) Hazards specific to LPBF of Mg: condensate, spatter and soot collected in filters (nanoscale and pyrophoric), filter-cartridge fires and passivation procedures, chamber oxygen limits, depowdering and sieving, wet separators vs dry filters, and documented fires or explosions in AM facilities involving Mg, Al or Ti powder.
@@ -134,6 +136,9 @@ def fetch() -> None:
     for key, meta in ids.items():
         task = c.get_task(task_id=meta["task_id"], verbose=True)
         status = str(task.status).split(".")[-1].lower()
+        if status not in DONE:
+            print(f"{key}: {status}, not fetched yet", flush=True)
+            continue
         data = json.loads(task.model_dump_json()) if hasattr(task, "model_dump_json") else dict(task)
         data = scrub(data)
         (HERE / f"{key}_trajectory.json").write_text(json.dumps(data, indent=1) + "\n")
@@ -153,7 +158,7 @@ def fetch() -> None:
             f"# Mg LPBF, {key} (Edison {meta['job']}, {status})\n\n"
             f"Task `{meta['task_id']}`, submitted {meta['submitted_utc']}, fetched {meta['fetched_utc']}. "
             "Issue #319. Redacted: e-mails, phone numbers, download-IP stamps, partner-company co-authors.\n\n"
-            f"<details><summary>Query</summary>\n\n```text\n{QUERIES[key].strip()}\n```\n\n</details>\n\n"
+            f"<details><summary>Query</summary>\n\n```text\n{scrub(QUERIES[key].strip())}\n```\n\n</details>\n\n"
             f"{answer or '(no answer text found; see the trajectory file)'}\n"
         )
         print(f"{key}: {status}, {len(answer)} chars", flush=True)
