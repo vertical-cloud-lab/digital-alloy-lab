@@ -170,10 +170,11 @@ Studios and 8 assemblies.** The links and checks are in [`bom/onshape/`](bom/ons
 - **The documents:** Electrode cap, Coupon tray, Cup block, Tube rack, Tip waste cup, Tip rack 2 x 15, Bench
   cell and Deck keys. Each keyed part's document has the clip-in key too, and its assembly has the key in
   every pocket.
-- **Each assembly's parts are fixed where the repo's CAD puts them,** in the repo's frames (CubOS deck
-  coordinates for the deck parts). There are no mates.
+- **Each assembly holds its parts where the repo's CAD puts them,** in the repo's frames (CubOS deck
+  coordinates for the deck parts): the base part fixed, and one Group mate holding the rest to it.
 - **Checked against the STL files:** every Part Studio holds one solid, within 0.53 % of the STL's volume and
-  0.07 mm of its bounding box. All 29 assembly instances are where the plan puts them.
+  0.07 mm of its bounding box. All 29 assembly instances are where the plan puts them. Onshape's own
+  renders are in [`bom/onshape/onshape-assemblies.png`](bom/onshape/onshape-assemblies.png).
 - **The bench cell clamp (P16) first came in as a surface.** Imported again with "join adjacent surfaces",
   it's a solid of 13,282 mm³, as `build_parts.json` has.
 - **Not imported:** the vial caps and the vial holder (P13, P14, PANDA-BEAR's), a second rack 1 (Ben's

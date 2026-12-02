@@ -5,7 +5,7 @@
   "url": "https://cad.onshape.com/documents?nodeId=226ec787c161201bff865f30&resourceType=folder",
   "owner": "Vertical Cloud Lab"
  },
- "units": "mm; volumes in mm3; bounding boxes [x0, y0, z0, x1, y1, z1]",
+ "units": "mm; volumes in mm3; bounding boxes [x0, y0, z0, x1, y1, z1]; instance positions: moved by at_mm after turning about z",
  "documents": {
   "Electrode cap": {
    "url": "https://cad.onshape.com/documents/bd2489fc953aaaae02a086fe/w/f25ad5ffc3bc97bb21cb9838",
@@ -99,7 +99,8 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": true
       },
       {
        "part_studio": "P02 Electrode carrier",
@@ -108,12 +109,17 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": false
       }
      ],
      "found": {
       "instances": 2,
-      "fixed": 2,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
       "transforms_match_plan": true,
       "bbox_mm": [
        -14.0,
@@ -136,7 +142,8 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": true
       },
       {
        "part_studio": "P02 Electrode carrier",
@@ -145,12 +152,17 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": false
       }
      ],
      "found": {
       "instances": 2,
-      "fixed": 2,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
       "transforms_match_plan": true,
       "bbox_mm": [
        -14.0,
@@ -314,7 +326,8 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": true
       },
       {
        "part_studio": "P03 Well lid v2, AS568-006",
@@ -323,7 +336,8 @@
         240.0,
         22.0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": false
       },
       {
        "part_studio": "P03 Well lid v2, AS568-006",
@@ -332,7 +346,8 @@
         240.0,
         22.0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": false
       },
       {
        "part_studio": "P03 Well lid v2, AS568-006",
@@ -341,7 +356,8 @@
         240.0,
         22.0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": false
       },
       {
        "part_studio": "P03 Well lid v2, AS568-006",
@@ -350,7 +366,8 @@
         240.0,
         22.0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": false
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -359,7 +376,8 @@
         225.0,
         -15.0
        ],
-       "turned_about_z_deg": 180.0
+       "turned_about_z_deg": 180.0,
+       "fixed": false
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -368,7 +386,8 @@
         225.0,
         -15.0
        ],
-       "turned_about_z_deg": 180.0
+       "turned_about_z_deg": 180.0,
+       "fixed": false
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -377,7 +396,8 @@
         270.0,
         -15.0
        ],
-       "turned_about_z_deg": 0.0
+       "turned_about_z_deg": 0.0,
+       "fixed": false
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -386,12 +406,17 @@
         270.0,
         -15.0
        ],
-       "turned_about_z_deg": 0.0
+       "turned_about_z_deg": 0.0,
+       "fixed": false
       }
      ],
      "found": {
       "instances": 9,
-      "fixed": 9,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
       "transforms_match_plan": true,
       "bbox_mm": [
        170.0,
@@ -460,7 +485,8 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": true
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -469,7 +495,8 @@
         225.0,
         -15.0
        ],
-       "turned_about_z_deg": 0.0
+       "turned_about_z_deg": 0.0,
+       "fixed": false
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -478,7 +505,8 @@
         225.0,
         -15.0
        ],
-       "turned_about_z_deg": 0.0
+       "turned_about_z_deg": 0.0,
+       "fixed": false
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -487,7 +515,8 @@
         270.0,
         -15.0
        ],
-       "turned_about_z_deg": 0.0
+       "turned_about_z_deg": 0.0,
+       "fixed": false
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -496,12 +525,17 @@
         270.0,
         -15.0
        ],
-       "turned_about_z_deg": 0.0
+       "turned_about_z_deg": 0.0,
+       "fixed": false
       }
      ],
      "found": {
       "instances": 5,
-      "fixed": 5,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
       "transforms_match_plan": true,
       "bbox_mm": [
        14.0,
@@ -589,7 +623,8 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": true
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -598,7 +633,8 @@
         45.0,
         -15.0
        ],
-       "turned_about_z_deg": 0.0
+       "turned_about_z_deg": 0.0,
+       "fixed": false
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -607,12 +643,17 @@
         45.0,
         -15.0
        ],
-       "turned_about_z_deg": 0.0
+       "turned_about_z_deg": 0.0,
+       "fixed": false
       }
      ],
      "found": {
       "instances": 3,
-      "fixed": 3,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
       "transforms_match_plan": true,
       "bbox_mm": [
        170.0,
@@ -681,7 +722,8 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": true
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -690,12 +732,17 @@
         135.0,
         -15.0
        ],
-       "turned_about_z_deg": 180.0
+       "turned_about_z_deg": 180.0,
+       "fixed": false
       }
      ],
      "found": {
       "instances": 2,
-      "fixed": 2,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
       "transforms_match_plan": true,
       "bbox_mm": [
        365.5,
@@ -783,7 +830,8 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": true
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -792,7 +840,8 @@
         90.0,
         -15.0
        ],
-       "turned_about_z_deg": 0.0
+       "turned_about_z_deg": 0.0,
+       "fixed": false
       },
       {
        "part_studio": "P19 Deck key, clip-in",
@@ -801,12 +850,17 @@
         180.0,
         -15.0
        ],
-       "turned_about_z_deg": 0.0
+       "turned_about_z_deg": 0.0,
+       "fixed": false
       }
      ],
      "found": {
       "instances": 3,
-      "fixed": 3,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
       "transforms_match_plan": true,
       "bbox_mm": [
        252.5,
@@ -894,7 +948,8 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": true
       },
       {
        "part_studio": "P16 Bench cell clamp",
@@ -903,7 +958,8 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": false
       },
       {
        "part_studio": "P17 Bench cell cover",
@@ -912,12 +968,17 @@
         0,
         0
        ],
-       "turned_about_z_deg": 0
+       "turned_about_z_deg": 0,
+       "fixed": false
       }
      ],
      "found": {
       "instances": 3,
-      "fixed": 3,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
       "transforms_match_plan": true,
       "bbox_mm": [
        -35.0,
@@ -989,8 +1050,10 @@
   ],
   "bbox_max_diff_mm": 0.067,
   "assembly_instances": 29,
-  "all_fixed_and_placed": true,
+  "every_assembly_complete_and_placed": true,
+  "every_assembly_has_its_base_fixed_and_one_group": true,
   "assembly_bbox_max_diff_mm": 0.066,
-  "bench_cell_clamp": "came in as a surface on the first import; re-imported with join adjacent surfaces, it is a solid of 13,282 mm3 (build_parts.json: 13.28 cm3). Every import now uses that option"
+  "bench_cell_clamp": "came in as a surface on the first import; re-imported with join adjacent surfaces, it is a solid of 13,282 mm3 (build_parts.json: 13.28 cm3). Every import now uses that option",
+  "fixing": "the first pass fixed every part, and Onshape flagged each with 'More than one part is fixed'; each assembly now has its base part fixed and one Group mate holding all its parts where they were"
  }
 }

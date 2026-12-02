@@ -1,5 +1,6 @@
-"""Check what landed in Onshape against the repo's STL files: each part's volume and bounding box, each assembly's
-instances, fixed flags and transforms, and each assembly's bounding box against the STLs moved the same way."""
+"""Check what landed in Onshape against the repo's STL files: each part's body type, volume and bounding box; each
+assembly's instances, which one is fixed, its mate features and transforms; and each assembly's bounding box against
+the STLs moved the same way. Writes /tmp/onshape-import/check-<keys>.json (onshape.json is made from it)."""
 import json, math, os, struct, sys
 from pathlib import Path
 import numpy as np
@@ -74,10 +75,11 @@ for d in plan.DOCS:
         want = sorted([tuple(np.round(plan.transform(*t), 6)) for _, t in insts])
         got = sorted([tuple(np.round(q["transform"], 6)) for q in occ])
         R["assemblies"][aname] = {"instances": len(root["instances"]), "planned": len(insts),
-                                  "fixed": sum(1 for q in occ if q.get("fixed")),
+                                  "fixed": sum(1 for q in occ if q.get("fixed")), "fixed_is_base": [q["path"][0] for q in occ if q.get("fixed")] == [i["id"] for i in root["instances"] if i["elementId"] == S["parts"][insts[0][0]]["eid"]], "mate_features": [f.get("featureType") for f in (o.api("GET", f"/api/v6/assemblies/d/{did}/w/{wid}/e/{a['eid']}/features").get("features") or [])],
                                   "transforms_match_plan": want == got,
                                   "bbox_mm": [round(float(x), 2) for x in (*lo, *hi)],
                                   "bbox_max_diff_from_stls_mm": round(float(max(np.abs(lo - exp_lo).max(), np.abs(hi - exp_hi).max())), 3)}
+os.makedirs("/tmp/onshape-import", exist_ok=True)
 json.dump(report, open("/tmp/onshape-import/check-" + ("-".join(only) or "all") + ".json", "w"), indent=1)
 print(json.dumps(report, indent=1))
 print("api calls:", o.calls)

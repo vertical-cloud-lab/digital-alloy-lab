@@ -11,7 +11,9 @@ For each document in onshape_plan.DOCS:
    becomes the Part Studio's name. "Join adjacent surfaces" is on: without it, the bench cell clamp came in
    as a surface;
 3. set each part's name, part number (its BOM row) and description;
-4. make each assembly, and insert its parts fixed, at onshape_plan.py's transforms.
+4. make each assembly: insert its parts at onshape_plan.py's transforms, the first (the base part) fixed and the
+   rest free, then hold them all with one Group mate. Fixing every part works too, but Onshape then flags each
+   one with "More than one part is fixed".
 
 What's done is kept in the state file, so a rerun carries on where the last one stopped.
 
@@ -27,6 +29,7 @@ import onshape_plan as plan
 FOLDER = "226ec787c161201bff865f30"      # Vertical Cloud Lab > vcl-shared > CubXL > corrosion setup
 COMPANY = "69eaf7207a4e49d261c433fb"     # Vertical Cloud Lab, the owner of everything in CubXL
 STATE = os.environ.get("ONSHAPE_IMPORT_STATE", "/tmp/onshape-import/state.json")
+os.makedirs(os.path.dirname(STATE), exist_ok=True)
 state = json.load(open(STATE)) if os.path.exists(STATE) else {}
 save = lambda: json.dump(state, open(STATE, "w"), indent=1)
 only = sys.argv[1:]   # doc keys to do; all if empty
@@ -109,14 +112,19 @@ for d in plan.DOCS:
         a = o.api("POST", f"/api/v6/assemblies/d/{did}/w/{wid}", {"name": aname})
         aid = a["id"]
         groups = []
-        for k, (x, y, z, deg) in insts:
+        for n, (k, (x, y, z, deg)) in enumerate(insts):
             r = S["parts"][k]
             groups.append({"instances": [{"documentId": did, "elementId": r["eid"], "partId": r["pid"],
-                                          "isAssembly": False, "isWholePartStudio": False, "isFixed": True}],
+                                          "isAssembly": False, "isWholePartStudio": False, "isFixed": n == 0}],
                            "transform": plan.transform(x, y, z, deg)})
         o.api("POST", f"/api/v6/assemblies/d/{did}/w/{wid}/e/{aid}/transformedinstances", {"transformGroups": groups})
-        S["assemblies"][aname] = {"eid": aid, "n": len(insts)}
+        ids = [i["id"] for i in o.api("GET", f"/api/v6/assemblies/d/{did}/w/{wid}/e/{aid}")["rootAssembly"]["instances"]]
+        group = {"feature": {"btType": "BTMMateGroup-65", "featureType": "mateGroup", "name": "Group 1", "suppressed": False,
+                             "parameters": [{"btType": "BTMParameterQueryWithOccurrenceList-67", "parameterId": "occurrencesQuery",
+                                             "queries": [{"btType": "BTMIndividualOccurrenceQuery-626", "path": [i]} for i in ids]}]}}
+        st = o.api("POST", f"/api/v6/assemblies/d/{did}/w/{wid}/e/{aid}/features", group).get("featureState", {})
+        S["assemblies"][aname] = {"eid": aid, "n": len(insts), "grouped": True}
         save()
-        print(f"  assembly {aname!r}: {len(insts)} instances inserted")
+        print(f"  assembly {aname!r}: {len(insts)} instances, the first fixed, Group 1 {st.get('featureStatus')}")
 print("api calls:", o.calls)
 o.close()

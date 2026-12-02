@@ -21,11 +21,18 @@ them.
 
 [`onshape.json`](onshape.json) links every Part Studio and assembly, with the checks below.
 
+![The assemblies, as Onshape renders them](onshape-assemblies.png)
+
+*Rendered by Onshape's own shaded-view API ([`onshape_views.py`](onshape_views.py)). The cap with the bent
+reference isn't shown.*
+
 ## What's in a document
 - **Each Part Studio is the repo's STEP file, imported.** Its tab is named after the BOM row ("P01 Electrode
   cap"). Its part has the BOM row as its part number and the BOM's note as its description. No material is set.
-- **Each assembly's parts are fixed where the repo's CAD puts them,** with no mates. To move one, unfix it or
-  mate it.
+- **The assembly is the last tab,** at the bottom right, after the Part Studios.
+- **Each assembly holds its parts where the repo's CAD puts them.** The base part (the cap, tray, cup block,
+  rack, cup or cell body) is fixed, and one Group mate, *Group 1*, holds everything to it. To move a part on
+  its own, take it out of the group, or suppress the group and mate the parts properly.
 - **The parts keep the repo's frames,** so the assemblies line up with each other and with the deck:
   - the tray, cup block, tube rack, tip waste cup and tip rack are in CubOS deck coordinates. The tray sits at
     deck x 170–275, y 220–275, for example, well away from the origin;
@@ -53,8 +60,9 @@ files:
 - **All 26 Part Studios hold one solid each.** Their volumes are within 0.53 % of the STL's. An STL's flat
   facets cut inside a curve, so a part with round outsides comes out a little larger in Onshape, and one with
   many round holes a little smaller. Every bounding box is within 0.07 mm of the STL's.
-- **All 8 assemblies have every planned part (29 instances), each fixed, at the planned transform.** Each
-  assembly's bounding box matches the STLs moved the same way, within 0.07 mm.
+- **All 8 assemblies have every planned part (29 instances), at the planned transform.** In each, only the
+  base part is fixed, and the Group mate solves (status OK). Each assembly's bounding box matches the STLs
+  moved the same way, within 0.07 mm.
 - **The bench cell clamp (P16) first came in as a surface.** The STEP holds a closed solid, but Onshape didn't
   accept it as one. Imported again with "join adjacent surfaces", it's a solid of 13,282 mm³, as
   `build_parts.json` has (13.28 cm³). Every import now uses that option.
@@ -67,8 +75,12 @@ files:
    which lists each document's parts and each assembly's transforms. Each call is the REST API, made by
    `fetch()` inside the signed-in page ([`onshape_session.py`](onshape_session.py)), so it leaves through the
    same browser and network as the sign-in.
-4. Ran `onshape_check.py`, which wrote [`onshape.json`](onshape.json).
-5. Signed out, closed the browser and deleted its profile.
+4. The first pass fixed every part in each assembly. Onshape then flags each part with "More than one part
+   is fixed", so each assembly was redone with only its base part fixed and a Group mate. The script now does
+   that from the start.
+5. Ran `onshape_check.py`, which wrote [`onshape.json`](onshape.json), and `onshape_views.py`, which drew
+   [`onshape-assemblies.png`](onshape-assemblies.png).
+6. Signed out, closed the browser and deleted its profile.
 
 To add a part or an assembly, add it to `onshape_plan.py`, sign in as above, and run
 `python onshape_import.py <document key>`. It skips what its state file says is already done. Then run
