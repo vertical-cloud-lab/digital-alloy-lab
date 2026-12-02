@@ -117,8 +117,8 @@ layers.append(dict(key="copper", tab="Copper (ONR YIP)", title="Upper bound (wt%
                    legend_dashed="Added from Year 2",
                    caption="The copper search space from the ONR Young Investigator proposal: Cu-Ni and "
                            "nickel-aluminum bronze for naval seawater service, with copper the balance. "
-                           "Red outline: on the 2025 U.S. critical minerals list. Dashed: elements added from "
-                           "the second year."))
+                           "Red outline: searched from the start and on the 2025 U.S. critical minerals list, as "
+                           "copper itself is. Dashed: elements added from the second year."))
 
 block = "const PT_LAYERS = " + json.dumps(layers, ensure_ascii=False, indent=1) + ";"
 html_path = ROOT / "docs" / "index.html"
