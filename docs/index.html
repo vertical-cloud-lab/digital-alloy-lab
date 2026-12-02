@@ -486,10 +486,10 @@
     <div class="stats">
       <div class="stat"><b>15</b><span>alloying elements in the search, with aluminum at least 85&nbsp;wt%</span></div>
       <div class="stat"><b>22,803</b><span>ways to choose 2 to 8 of them</span></div>
-      <div class="stat"><b>10</b><span>atomizer runs logged in the open, 2&nbsp;October to 13&nbsp;November 2026</span></div>
-      <div class="stat"><b>~6,100</b><span>agent sessions by the PI in 18 months, across all projects; ~3,300 public when they ran</span></div>
+      <div class="stat"><b>10</b><span>atomizer runs logged in the open after the vendor's training, 2&nbsp;October to 13&nbsp;November 2026</span></div>
+      <div class="stat"><b>~6,100</b><span>agent sessions by Sterling Baird in 18 months, across all projects; ~3,300 public when they ran</span></div>
     </div>
-    <p class="note">The palette and its bounds are from <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/71">#71</a>; 22,803 is the sum of C(15,&nbsp;k) for k&nbsp;=&nbsp;2 to 8, the element combinations the FLAIME proposal explores. Session counts are from the <a href="https://youtu.be/eUNQRj4TdqA">MRS talk</a>'s description.</p>
+    <p class="note">The palette and its bounds are from <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/71">#71</a>; 22,803 is the sum of C(15,&nbsp;k) for k&nbsp;=&nbsp;2 to 8, the element combinations the FLAIME proposal explores. Session counts are from the <a href="https://youtu.be/eUNQRj4TdqA">MRS talk</a>'s description; the talk itself rounds to 6,000.</p>
   </div>
 </section>
 
@@ -530,7 +530,7 @@
             <span class="play" aria-hidden="true"></span>
           </button>
         </div>
-        <figcaption><b>Let's discover stronger aerospace alloys 10x faster with AI at a tenth of the cost.</b> MS&amp;T 2026, October 2026, 25&nbsp;min.</figcaption>
+        <figcaption><b>Let's discover stronger aerospace alloys 10x faster with AI at a tenth of the cost.</b> MS&amp;T 2026, October 2026, 26&nbsp;min.</figcaption>
       </figure>
       <figure>
         <div class="embed">
@@ -549,7 +549,7 @@
   <div class="container">
     <h2>Which elements, and how much?</h2>
     <div class="lead prose">
-      <p>Thirty-odd elements appear as intentional additions in registered aluminum alloys. Several of the ones that make printable alloys strong are imported almost entirely: scandium, titanium and manganese among them. The search space we settled on keeps 15 alloying elements, each with an upper bound set from the LPBF literature, so the optimizer can trade a little strength for a lot less import exposure. The table below steps through the layers behind that choice: what has been registered, what is imported, four reference alloys we benchmark against, and the bounds themselves. A copper version, from the Navy proposal, is the last layer.</p>
+      <p>Twenty-seven elements appear as intentional additions in the aluminum alloys registered today. Several of the ones that make printable alloys strong are imported almost entirely: scandium, titanium and manganese among them. The search space we settled on keeps 15 alloying elements, each with an upper bound set from the LPBF literature, so the optimizer can trade a little strength for a lot less import exposure. The table below steps through the layers behind that choice: what has been registered, what is imported, four reference alloys we benchmark against, and the bounds themselves. A copper version, from the lab's proposal to the Office of Naval Research (ONR) Young Investigator Program (YIP), is the last layer.</p>
     </div>
     <div class="pt-wrap" id="ptable">
       <div class="pt-tabs" role="group" aria-label="Periodic-table layers" id="pt-tabs"></div>
@@ -689,12 +689,12 @@
           </details>
         </div>
       </div>
-      <p class="nx-cap"><span class="tag synth">Synthetic</span><b>The benchmark's own equations, live.</b> Everything here is computed in the browser from <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/712d7ea/benchmarks/bofn-paper/bofn_alloy.py#L102-L128"><code>bofn_alloy.py</code></a>, the ground truth the policies above were scored against; nothing is learned. The best possible score at each &kappa; was found once, offline, by optimizing the same equations, and it matches the optimum quoted above. On the map the atomizer sits at <i>a</i>*, the laser on the dense ridge and the scan speed at zero, the settings the optimizer itself lands on. Worked out from the equations the same way: the best alloy the screen passes reaches 99% of the optimum at &kappa;&nbsp;=&nbsp;0, 91% at &kappa;&nbsp;=&nbsp;0.5 and 70% at &kappa;&nbsp;=&nbsp;1, a ceiling that screen-then-test's 63% after $100k sits under. Past &kappa;&nbsp;&asymp;&nbsp;0.2, adding Zr starts to pay and the optimum jumps to a Zr-bearing alloy, which carries the full Zr by &kappa;&nbsp;=&nbsp;0.5.</p>
+      <p class="nx-cap"><span class="tag synth">Synthetic</span><b>The benchmark's own equations, live.</b> Everything here is computed in the browser from <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/712d7ea/benchmarks/bofn-paper/bofn_alloy.py#L102-L128"><code>bofn_alloy.py</code></a>, the ground truth the policies below are scored against; nothing is learned. The best possible score at each &kappa; was found once, offline, by optimizing the same equations, and it matches the optimum quoted above. On the map the atomizer sits at <i>a</i>*, the laser on the dense ridge and the scan speed at the slow end of its range, the settings the optimizer itself lands on. Worked out from the equations the same way: the best alloy the screen passes reaches 99% of the optimum at &kappa;&nbsp;=&nbsp;0, 91% at &kappa;&nbsp;=&nbsp;0.5 and 70% at &kappa;&nbsp;=&nbsp;1, a ceiling for any policy that trusts the screen; screen-then-test, below, reaches 63% at &kappa;&nbsp;=&nbsp;1 after $100k. Past &kappa;&nbsp;&asymp;&nbsp;0.2, adding Zr starts to pay and the optimum jumps to a Zr-bearing alloy, which carries the full Zr by &kappa;&nbsp;=&nbsp;0.5.</p>
     </div>
 
     <h3>Does choosing the step pay?</h3>
     <div class="lead prose">
-      <p>Every policy gets $100k, and on each seed every policy starts from the same data: 32 simulations and five random alloys taken through the whole chain. The race below plays back the stored runs, averaged: the best alloy each policy has printed and tested so far, against the money spent. Switch &kappa; to see how the order depends on whether the screen is right.</p>
+      <p>Eight policies, each a rule for choosing the next purchase, get $100k each. Screen-then-test is the conventional route: simulate 256 compositions, keep the four best that the screen passes, and tune the atomizer and laser on those four only, reusing each powder across prints; a second version re-atomizes every time. Standard BO fits one model from the seven inputs to the score. BOFN and KGFN model each step but always buy the whole chain; BOFN with powder reuse may also reprint a powder it already has, at new laser settings; pKGFN buys one step at a time. Random choice is the control. On each seed, one repeat with its own random draws, every policy starts from the same data: 32 simulations and five random alloys taken through the whole chain. The race below plays back the stored runs, averaged: the best alloy each policy has printed and tested so far, against the money spent. Switch &kappa; to see how the order depends on whether the screen is right.</p>
     </div>
     <figure class="race" id="race">
       <div class="race-bar">
@@ -710,7 +710,7 @@
       </div>
       <p class="race-sum" id="race-sum" aria-live="polite"></p>
       <div class="race-alloc">
-        <p class="race-ah"><b>Where the money went.</b> Purchases per run, on average, at <span class="race-ak">&kappa; = 1</span>.<span class="race-bn"> Each bar is scaled to the largest in its column.</span></p>
+        <p class="race-ah"><b>Where the money went.</b> Purchases per benchmark run (one policy on one seed), on average, at <span class="race-ak">&kappa; = 1</span>.<span class="race-bn"> Each bar is scaled to the largest in its column.</span></p>
         <div class="nx-tablewrap"><table class="race-at"></table></div>
       </div>
       <details class="nx-table race-table">
@@ -721,14 +721,14 @@
     </figure>
     <figure class="mid">
       <a href="static/images/bofn_speedup.png"><img src="static/images/bofn_speedup.png" alt="Speed-up over screen-then-test for seven policies at kappa 0, 0.5 and 1, on a log axis, with intervals; arrows mark policies whose mean never reached screen-then-test's level" loading="lazy" width="1400" height="689"></a>
-      <figcaption><span class="tag synth">Synthetic</span><b>How much sooner each policy finds what screen-then-test finds with $100k.</b> Screen-then-test simulates 256 compositions and then makes the top four. The axis is the ratio of spend, with 95% matched-seed intervals, at three values of &kappa;; an arrow means the policy's mean never got there within the budget. From the supporting information of the <i>Advanced Materials</i> article, where the benchmark is written up (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/adv-mater-article/figures/figS-bofn-speedup.png"><code>figS-bofn-speedup.png</code></a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120">#120</a>).</figcaption>
+      <figcaption><span class="tag synth">Synthetic</span><b>How much less money each policy needs to match what screen-then-test finds with $100k.</b> The axis is the ratio of spend, with 95% matched-seed intervals, at three values of &kappa;; an arrow means the policy's mean never got there within the budget. From the supporting information of the <i>Advanced Materials</i> article, where the benchmark is written up (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/adv-mater-article/figures/figS-bofn-speedup.png"><code>figS-bofn-speedup.png</code></a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120">#120</a>).</figcaption>
     </figure>
     <div class="lead prose">
       <ul>
         <li><b>When the screen is wrong (&kappa;&nbsp;=&nbsp;1)</b>, every model-based policy beats screen-then-test. BOFN with powder reuse ends at 90% of the optimum after $100k, against 63%, and matches screen-then-test's $100k result with about a quarter of the money (3.8&times;, 95% interval 2.4 to 5.9).</li>
-        <li><b>When the screen is right (&kappa;&nbsp;=&nbsp;0)</b>, screen-then-test has the best mean, 85%, and no other policy's mean reaches its $100k level within the budget, though its lead over the two BOFN policies isn't resolved.</li>
+        <li><b>When the screen is right (&kappa;&nbsp;=&nbsp;0)</b>, screen-then-test has the best mean, 85%, and no other policy's mean reaches its $100k level within the budget, though its lead over the two BOFN policies is within the error bars.</li>
         <li><b>BOFN with powder reuse has the best worst case</b>: 77, 86 and 90% of the optimum at &kappa; = 0, 0.5 and 1.</li>
-        <li><b>Choosing the step never bought a better final alloy.</b> At $100k no partial-minus-full contrast excludes zero at any &kappa;. pKGFN at best ties full-chain BOFN, here and in the clocked benchmark in the vertical-lab section below. It spends about nine-tenths of its money on prints, some 36 a run from about five atomizer runs, and tests only seven or eight of them (the table under the race).</li>
+        <li><b>Choosing the step never bought a better final alloy.</b> At $100k, at every &kappa;, the 95% interval for each partial-evaluation policy's gain over its full-chain counterpart includes zero. pKGFN at best ties full-chain BOFN, here and in the clocked benchmark in the vertical-lab section below. In each benchmark run it spends about nine-tenths of its money on some 36 prints, made from about five powders, and tests only seven or eight of them (the table under the race).</li>
       </ul>
       <p class="note">16 seeds at &kappa;&nbsp;=&nbsp;0 and 0.5 and 20 at &kappa;&nbsp;=&nbsp;1, noise-free, 416 runs in all; 252 of them (140 at &kappa;&nbsp;=&nbsp;1 and 56 at each of the others) were rerun on three CPU models and repeated every action exactly; summary in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7226314965">#121</a>. The same machinery, with eight stages and a 30-day immersion test, drives the copper proposal's benchmark (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/206">bofn-cu-ded, #206</a>). The BoTorch code is in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/main/benchmarks"><code>benchmarks/</code></a> and on the <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122">#122</a> branch; the runs at &kappa;&nbsp;=&nbsp;0 and 0.5 and the statistics above are in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/0719d0b/benchmarks/bofn-paper"><code>benchmarks/bofn-paper</code> at 0719d0b</a>.</p>
     </div>
@@ -772,7 +772,7 @@
     </div>
     <h3>The whole procedure, start to finish</h3>
     <div class="lead prose">
-      <p>The first run of aluminum rods through the machine was filmed in one take on 29 September 2026, while the vendor's trainer did and explained each step: fitting the powder container and catch bowl, building, torquing and tuning the ultrasonic stack, purging the furnace and chamber, heating and melting, the pour, the cooldown and brushing out the powder. A chapter link starts the player at that step.</p>
+      <p>The machine's first run, a training run on aluminum rods, was filmed in one take on 29 September 2026, while the vendor's trainer did and explained each step: fitting the powder container and catch bowl, building, torquing and tuning the ultrasonic stack, purging the furnace and chamber, heating and melting, the pour, the cooldown and brushing out the powder. A chapter link starts the player at that step.</p>
     </div>
     <figure class="mid">
       <div class="embed">
@@ -781,7 +781,7 @@
           <span class="play" aria-hidden="true"></span>
         </button>
       </div>
-      <figcaption><span class="tag real">Real</span><b>The first run, start to finish</b> (29 Sep 2026, 1&nbsp;h&nbsp;19&nbsp;min); the poster frame is the furnace, its control panel and the HMI. Another single take, <a href="https://youtu.be/9kn-HhXCr1o">a full run, then consumables and plates</a> (30 Sep, 50&nbsp;min), starts at the gas wash.</figcaption>
+      <figcaption><span class="tag real">Real</span><b>The first run, start to finish</b> (29 Sep 2026, 1&nbsp;h&nbsp;19&nbsp;min); the poster frame is the furnace, its control panel and the HMI. A second training video, also one take, <a href="https://youtu.be/9kn-HhXCr1o">starts at the gas wash of a full run and then covers consumables and plates</a> (30 Sep, 50&nbsp;min).</figcaption>
     </figure>
     <ul class="chapters">
       <li><a class="t" href="https://youtu.be/58wJ_Khwgyk?t=0">0:00</a> Powder container, splash guard, catch bowl</li>
@@ -891,7 +891,7 @@
 
     <h3>Ten runs in the open</h3>
     <div class="prose lead">
-      <p>Every run's settings, yield and problems are posted to a thread where agents compare them with the earlier runs and the manual (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219">#219</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159">#159</a>). The first ten runs read as a learning curve. The five aluminum runs made little powder while the operators worked out where the stream lands, how close the plate must sit and which plate wants which booster. The 27 Oct bronze run then turned an estimated 91% of a 1.08&nbsp;kg charge into powder below 250&nbsp;&micro;m, at most 94%, since its powder was sieved together with the next run's (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6517044293">#219</a>); that is the lot above. The next four ranged from about 3% to about 75%, and the 13 Nov run made hot pellets that cracked the collection cup's glass. Two lessons stand out: change one thing per run, and stop a pour that has made no powder after 20 to 30 seconds, a rule from the <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1ea7c0e/atomizer-runs/2026-11-13/README.md#prevention">13 Nov run record</a> that the run-day checklist (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/253">#253</a>) doesn't include yet. A lab-built collection cup, checked with a thermal model that reproduces the 13 Nov failure, is designed but not yet built (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/302">#302</a>).</p>
+      <p>Every run's settings, yield and problems are posted to a thread where agents compare them with the earlier runs and the manual (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219">#219</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159">#159</a>). The first ten runs read as a learning curve. The five aluminum runs made little powder while the operators worked out where the stream lands, how close the plate must sit and which plate wants which booster. The 27 Oct bronze run then turned an estimated 91% of a 1.08&nbsp;kg charge into powder below 250&nbsp;&micro;m, at most 94%, since its powder was sieved together with the next run's (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6517044293">#219</a>); that is the lot above. Of the next four, 28 Oct made about 3%, 5 Nov went well until the induction generator tripped, 10 Nov made about 75%, and 13 Nov made hot pellets that cracked the collection cup's glass. Two lessons stand out: change one thing per run, and stop a pour that has made no powder after 20 to 30 seconds, a rule from the <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1ea7c0e/atomizer-runs/2026-11-13/README.md#prevention">13 Nov run record</a> that the run-day checklist (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/253">#253</a>) doesn't include yet. A lab-built collection cup, checked with a thermal model that reproduces the 13 Nov failure, is designed but not yet built (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/302">#302</a>).</p>
     </div>
     <div class="tablewrap">
       <table class="runs" role="table">
@@ -905,7 +905,7 @@
         <tr role="row"><td role="cell" data-label="Date">28 Oct</td><td role="cell" data-label="Alloy">630 bronze</td><td role="cell" data-label="Charge (g)">858</td><td role="cell" data-label="Powder">About 3%</td><td role="cell" data-label="Next run">New plate and nozzle every run; change one thing per run</td><td role="cell" data-label="Video"></td></tr>
         <tr role="row"><td role="cell" data-label="Date">5 Nov</td><td role="cell" data-label="Alloy">630 bronze</td><td role="cell" data-label="Charge (g)">952</td><td role="cell" data-label="Powder">Good until the induction generator tripped</td><td role="cell" data-label="Next run">Watch the generator through the pour; thinner nitride coats</td><td role="cell" data-label="Video"><a href="https://youtu.be/EG-Gd858JFg">run</a></td></tr>
         <tr role="row"><td role="cell" data-label="Date">10 Nov</td><td role="cell" data-label="Alloy">630 bronze</td><td role="cell" data-label="Charge (g)">816</td><td role="cell" data-label="Powder">About 75% (estimate)</td><td role="cell" data-label="Next run">Reuse the plate, flipped over</td><td role="cell" data-label="Video"><a href="https://youtu.be/A9JGApq1X-A">phone</a></td></tr>
-        <tr role="row"><td role="cell" data-label="Date">13 Nov</td><td role="cell" data-label="Alloy">630 bronze</td><td role="cell" data-label="Charge (g)">816</td><td role="cell" data-label="Powder">Pellets; the hot shot cracked the cup's glass</td><td role="cell" data-label="Next run">Stop a pour that makes no powder; fit the cone shields</td><td role="cell" data-label="Video"></td></tr>
+        <tr role="row"><td role="cell" data-label="Date">13 Nov</td><td role="cell" data-label="Alloy">630 bronze</td><td role="cell" data-label="Charge (g)">816</td><td role="cell" data-label="Powder">Pellets; the hot shot cracked the collection cup's glass</td><td role="cell" data-label="Next run">Stop a pour that makes no powder; fit the cone shields</td><td role="cell" data-label="Video"></td></tr>
       </table>
     </div>
     <p class="note">From <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13/atomizer-runs/runs.csv">atomizer-runs/runs.csv</a> (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/286">#286</a>), which links each row to its sources. Most yields are the operators' estimates; only the 27 and 28 Oct powder was sieved and weighed, together, so 27 Oct's share is itself an estimate. Videos linked are the public ones; the rest of each run's footage is in the lab channel's run playlist.</p>
