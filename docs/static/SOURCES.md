@@ -61,6 +61,11 @@ and `make_media.py` give their recipes.
   `8584cf5:figures/dag-thumbnails/periodic-table/`, and the copper search space from
   `52ec842:near-term-submissions/onr-yip/figures-src/make_search_space_figure.py`. Run
   `python docs/static/ptable_data.py` to rewrite the layers between the `PT_LAYERS` markers.
+- **The network explorer** in *Choosing the next experiment* runs the synthetic network's
+  equations (`bofn_alloy.py` lines 102 to 128 at `712d7ea`) in the browser; a check in Node found
+  them equal to a NumPy port to within 1e-16. The optimum and the best score among alloys the
+  screen passes, at &kappa; = 0, 0.01, ..., 1, are stored in the page;
+  [`explorer_tables.py`](explorer_tables.py) recomputes them with SciPy from the same equations.
 - **The FLAIME stage-gate figure** is HTML and CSS, with its stages, counts and gates taken from
   [`edison-trajectories/subfig_stagegate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/edison-trajectories/subfig_stagegate.py),
   panel (a) of the proposal's framework figure. It is labelled as a plan.
