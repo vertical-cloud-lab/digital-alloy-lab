@@ -3,10 +3,10 @@
 The race plots the BOFN benchmark's mean curves: the best alloy each policy has printed and
 tested so far, as a percentage of the optimum, against money spent, on a $1k grid from $0 to
 $100k, with one standard error, for eight policies at kappa = 0, 0.5 and 1. They are the
-methods article's own statistics, benchmarks/bofn-paper/paper-stats/curves.csv at 0719d0b
+benchmark's own statistics, benchmarks/bofn-paper/paper-stats/curves.csv at 0719d0b
 (written by paper_stats.py there from results-rerun/ and results-kgfn/, the same runs as the
 speed-up figure on the page), the means to 0.01 percentage points, so that the page rounds them
-to whole percentages as the article does, and the standard errors to 0.1. With them go the mean
+to whole percentages as the Advanced Materials article does, and the standard errors to 0.1. With them go the mean
 purchases of each stage per run, from paper-stats/allocation.csv at the same commit.
 
     python docs/static/race_data.py           # rewrites the block between the RACE markers in index.html

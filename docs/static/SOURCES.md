@@ -41,11 +41,11 @@ and `make_media.py` give their recipes.
 | `images/teaser.jpg`, `run_*.jpg` | Their clips at 7.5 and 3 s | Poster frames |
 | `images/bofn_explain.jpg`, `bofn_partial.jpg`, `bofn_timelapse_full.jpg` | Their clips at 31, 0.5 and 171 s | Poster frames |
 | `images/lpbf_cad.jpg` | Its clip at 12.4 s, the finished printer | Poster frame |
-| `images/bofn_speedup.png` | digital-alloy-lab [`0719d0b`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/0719d0b/bofn-methods-article) `bofn-methods-article/figures/fig-speedup.png` (#121). **Synthetic.** | 1400 px wide, 96 colours |
-| `images/clocked.png` | digital-alloy-lab [`6e618cc`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/6e618cc/benchmarks/bofn-clocked) `benchmarks/bofn-clocked/clocked_claim_vs_days.png` (#297). **Synthetic.** | 128 colours |
+| `images/bofn_speedup.png` | digital-alloy-lab [`0719d0b`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/0719d0b/adv-mater-article/figures) `adv-mater-article/figures/figS-bofn-speedup.png`, the *Advanced Materials* article's SI figure (#120, #121; the same file as the retired draft's `fig-speedup.png`). **Synthetic.** | 1400 px wide, 96 colors |
+| `images/clocked.png` | digital-alloy-lab [`6e618cc`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/6e618cc/benchmarks/bofn-clocked) `benchmarks/bofn-clocked/clocked_claim_vs_days.png` (#297). **Synthetic.** | 128 colors |
 | `images/onr_workflow.jpg` | digital-alloy-lab `b553306` (branch of #218) `near-term-submissions/onr-yip/onr-yip-technical-proposal-cu-ded.pdf`, Fig. 1 | Rendered at 4&times; from the line above the figure to its caption, 60 pt in from each side |
 | `images/cu_prelim.jpg` | The same commit, `near-term-submissions/onr-yip/figures-cu-ded/cu_prelim.png` (#217, #218) | 1300 px wide |
-| `images/cu_search_space.png` | The same commit, `figures-cu-ded/cu_search_space_periodic.png` (#214, #218) | 1300 px wide, 128 colours |
+| `images/cu_search_space.png` | The same commit, `figures-cu-ded/cu_search_space_periodic.png` (#214, #218) | 1300 px wide, 128 colors |
 | `images/ptable_slides.jpg` | digital-alloy-lab [`8584cf5`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/8584cf5/figures/dag-thumbnails/periodic-table) (branch `consolidation-2`) `figures/dag-thumbnails/periodic-table/periodic_table_slide_{0_registered_elements_nir,1..5}.png` | Three across, 1600 px wide |
 | `images/yt_*.jpg` | YouTube thumbnails: `yt_mst2026` [`YmvaeqOQAU4`](https://youtu.be/YmvaeqOQAU4), `yt_mrs2025` [`6uJP2CKMbEM`](https://youtu.be/6uJP2CKMbEM) (its third auto frame), `yt_campaign2y` [`Ty6njW-GF74`](https://youtu.be/Ty6njW-GF74) (its third auto frame, the floor-space segment), `yt_stitch2` [`Nz2Y1O3ekfg`](https://youtu.be/Nz2Y1O3ekfg), `yt_vlm_nov` [`b3kamYpyCpo`](https://youtu.be/b3kamYpyCpo), `yt_atom_auto` [`60cEq9odW8s`](https://youtu.be/60cEq9odW8s) | Posters for the click-to-play embeds, 1280 px wide |
 | `images/yt_firstrun.jpg` | [`58wJ_Khwgyk`](https://youtu.be/58wJ_Khwgyk), the first run, at 1:00:50: the furnace, its control panel and the HMI | Cropped from the left to drop a phone screen, 1280 px wide. The video's own thumbnails are all close-ups of a person, so none is used |
@@ -70,13 +70,13 @@ and `make_media.py` give their recipes.
   them equal to a NumPy port to within 1e-16. The optimum and the best score among alloys the
   screen passes, at &kappa; = 0, 0.01, ..., 1, are stored in the page;
   [`explorer_tables.py`](explorer_tables.py) recomputes them with SciPy from the same equations.
-- **The spend race** in *Does choosing the step pay?* draws the methods article's mean curves,
+- **The spend race** in *Does choosing the step pay?* draws the benchmark's mean curves,
   [`benchmarks/bofn-paper/paper-stats/curves.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/benchmarks/bofn-paper/paper-stats/curves.csv)
   at `0719d0b`, from the same runs as `images/bofn_speedup.png`: eight policies at &kappa; = 0,
   0.5 and 1 on a $1k grid, the means to 0.01 and the standard errors to 0.1 percentage points.
   The table of purchases per run under it is `allocation.csv` from the same folder.
   [`race_data.py`](race_data.py) rewrites them between the `RACE` markers. The four highlighted
-  policies use the first four slots of a categorical palette checked for colour-blind separation
+  policies use the first four slots of a categorical palette checked for color-blind separation
   (worst adjacent pair &Delta;E 11.8); three of them are under 3:1 contrast on white, so every
   line also has a direct label, a tooltip row and a table row.
 - **The FLAIME stage-gate figure** is HTML and CSS, with its stages, counts and gates taken from

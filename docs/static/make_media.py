@@ -33,7 +33,7 @@ GH = {
     "bofn_explain": ("digital-alloy-lab", "712d7ea", "benchmarks/bofn-paper/explain/synthetic_network.gif"),
     "bofn_partial": ("digital-alloy-lab", "712d7ea", "benchmarks/bofn-paper/dag/bofn_dag_partial_evaluation.gif"),
     "bofn_timelapse": ("digital-alloy-lab", "712d7ea", "benchmarks/bofn-paper/dag/bofn_dag_timelapse.mp4"),
-    "fig_speedup": ("digital-alloy-lab", "0719d0b", "bofn-methods-article/figures/fig-speedup.png"),
+    "fig_speedup": ("digital-alloy-lab", "0719d0b", "adv-mater-article/figures/figS-bofn-speedup.png"),
     "clocked": ("digital-alloy-lab", "6e618cc", "benchmarks/bofn-clocked/clocked_claim_vs_days.png"),
     "onr_pdf": ("digital-alloy-lab", "b553306", "near-term-submissions/onr-yip/onr-yip-technical-proposal-cu-ded.pdf"),
     "cu_prelim": ("digital-alloy-lab", "b553306", "near-term-submissions/onr-yip/figures-cu-ded/cu_prelim.png"),
