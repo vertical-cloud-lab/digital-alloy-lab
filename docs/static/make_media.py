@@ -39,17 +39,22 @@ GH = [
     ("tags_cubes", "robot-arms", "2600668", "PiPER Sandbox Scripts/AprilTags/Tag Cubes/docs/cell_mpzy.jpg"),
     ("wf1_layout", "robot-arms", "f80fd0b", "PiPER Sandbox Scripts/Powder-Doser Workflow 1/layout.png"),
     ("wf1_tags_seen", "robot-arms", "f80fd0b", "PiPER Sandbox Scripts/Powder-Doser Workflow 1/test1-20261201/tags_seen.jpg"),
+    ("pour_viz", "byu-vcl", "b0f6560", "atomizer-training/viz3d/out/06_pour.gif"),
+    # 630 bronze (C63000) lot k7m2q9, atomized 27 Oct 2026: SEM at 200x (1.150 um/px) and 5,937 segmented particles (#225)
+    ("nab_sem", "digital-alloy-lab", "9ae2c34", "preliminary-data/sem-eds-atomized-powders/nab-c63000-k7m2q9/sem_200x.png"),
+    ("nab_particles", "digital-alloy-lab", "9ae2c34", "preliminary-data/infographic/data/k7m2q9_particles.csv"),
 ]
 
 # Public YouTube videos (video track only, H.264): key -> video id. Portrait phone clips use FMT_PORTRAIT.
 FMT = "bv*[height<=720][vcodec^=avc1]"
 FMT_PORTRAIT = "bv*[width<=1080][vcodec^=avc1]"
-PORTRAIT = {"atomize_bronze"}
+PORTRAIT = {"atomize_bronze", "lathe_cups"}
 YT = {
     "tape_pick": "M5MEyZLKfgI",    # PiPER camera-guided tape pick, test 2 run 4, 2026-10-16 (lab channel)
     "teleop_first": "E3Q9NqakqIE",  # Teleoperation between SO-101 Leader and PiPER, 2026-11-13 (lab channel)
     "talk": "eUNQRj4TdqA",          # Fall MRS 2026 talk (posters for the click-to-play embeds only)
     "atomize_bronze": "A9JGApq1X-A",  # 10 Nov 2026 atomizer run, 630 bronze, phone through the viewport (lab channel)
+    "lathe_cups": "z6rwmQW_3Vg",      # Atomizer charge prep (26 Sep 2026): turning aluminum cups on the lathe (lab channel)
 }
 
 # Poster stills for the talk embeds: output name -> seconds into the talk
@@ -126,9 +131,22 @@ def build():
     # Generative prototyping of the wrist-camera mount: assembly steps, then the H2D plate build.
     x264(src("mount_steps"), VID / "camera_mount_assembly.mp4", "scale=760:-2:flags=lanczos", crf=24, fps=15)
     poster(VID / "camera_mount_assembly.mp4", IMG / "camera_mount_assembly.jpg", 40)
+    # Making powder, real time: the atomizer's plate through the chamber window, and a charge cup on the lathe.
+    # The phone clips are portrait; scale to 1080 wide first so the crops hold whichever size was fetched.
+    x264(src("atomize_bronze"), VID / "atomize.mp4", "scale=1080:-2,crop=1080:1080:0:285,scale=640:640:flags=lanczos",
+         extra_in=("-ss", "36", "-t", "16"), crf=27)
+    poster(VID / "atomize.mp4", IMG / "atomize.jpg", 6)
+    x264(src("lathe_cups"), VID / "lathe_cups.mp4", "scale=1080:-2,crop=1080:1080:0:160,scale=640:640:flags=lanczos",
+         extra_in=("-ss", "59", "-t", "12"), crf=27)
+    poster(VID / "lathe_cups.mp4", IMG / "lathe_cups.jpg", 4)
+    # The pour, step by step, from the atomizer training animation (a render, 800x450 at 10 fps; kept at 10 fps).
+    x264(src("pour_viz"), VID / "pour_viz.mp4", "scale=800:-2", crf=24, fps=10)
+    poster(VID / "pour_viz.mp4", IMG / "pour_viz.jpg", 20.5)
     # Stills
     jpg(src("swap_twin_frames"), IMG / "auger_swap_twin.jpg", width=1920)
     jpg(src("cell_photo"), IMG / "robot_cell.jpg", width=1600)
+    sem_still()
+    psd_figure()
     for name, t in TALK_POSTERS.items():
         poster(src("talk"), IMG / f"{name}.jpg", t)
     apriltag_figure()
@@ -163,7 +181,7 @@ def teaser():
     layouts = {
         # portrait phone clip: the viewport as a centred square over a blurred copy of itself
         "square": "split[a][b];[a]scale=1280:-2,crop=1280:720,gblur=sigma=30,eq=brightness=-0.12[bg];"
-                  "[b]crop=1080:1080:0:285,scale=720:720:flags=lanczos[fg];[bg][fg]overlay=280:0",
+                  "[b]scale=1080:-2,crop=1080:1080:0:285,scale=720:720:flags=lanczos[fg];[bg][fg]overlay=280:0",
         "full": "scale=1280:720:flags=lanczos",
         "teleop": "crop=1040:585:240:128,scale=1280:720:flags=lanczos",
         # the tape-pick video's own captions sit above y=95 and below y=675, so crop them off
@@ -193,6 +211,86 @@ def teaser():
        "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", 24, "-movflags", "+faststart",
        VID / "teaser.mp4")
     poster(VID / "teaser.mp4", IMG / "teaser.jpg", 3)
+
+
+def sem_still():
+    """The k7m2q9 SEM field at 1200 px wide, with a 200 um scale bar (source: 1.150 um/px, data bar removed)."""
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.open(src("nab_sem")).convert("RGB")
+    W = 1200
+    um_per_px = 1.150 * im.width / W
+    im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    bar = round(200 / um_per_px)
+    x1, y1 = W - 36, im.height - 40
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
+    d.rounded_rectangle([x1 - bar - 18, y1 - 50, x1 + 18, y1 + 22], 8, fill=(0, 0, 0))
+    d.rectangle([x1 - bar, y1, x1, y1 + 8], fill=(255, 255, 255))
+    tw = d.textlength("200 \u00b5m", font=font)
+    d.text((x1 - bar / 2 - tw / 2, y1 - 42), "200 \u00b5m", fill=(255, 255, 255), font=font)
+    im.save(IMG / "powder_sem.jpg", quality=84, optimize=True, progressive=True)
+    print("  -> powder_sem.jpg", im.size)
+
+
+def psd_figure():
+    """Cumulative size distribution of the 5,937 particles, by count and by volume.
+
+    Uses the per-particle weights from #225's analysis (edge-bias correction), so the D-values match the
+    thread: D50 46.9 um by count and 103.7 um by volume, with 69.8 % of the volume between 50 and 200 um."""
+    import csv
+    import numpy as np
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    rows = list(csv.DictReader(open(src("nab_particles"))))
+    d = np.array([float(r["ecd_um"]) for r in rows])
+    w = np.array([float(r["weight"]) for r in rows])
+    order = np.argsort(d)
+    ds = d[order]
+
+    def cum(wt):
+        c = np.cumsum(wt[order])
+        return 100 * c / c[-1]
+
+    ink, ink2, grid, base = "#191919", "#666666", "#e8e8e8", "#bdbdbd"
+    blue, orange = "#257de0", "#f47230"   # reference palette slots 1 and 2 (validated on white)
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12})
+    fig, ax = plt.subplots(figsize=(6.0, 4.08), dpi=200)
+    ax.axvspan(50, 200, color="#f2f2f2", zorder=0, lw=0)
+    cv, cn = cum(w * d ** 3), cum(w)
+    share = float(np.interp(200, ds, cv) - np.interp(50, ds, cv))
+    ax.plot(ds, cv, color=blue, lw=2, solid_capstyle="round", zorder=3)
+    ax.plot(ds, cn, color=orange, lw=2, solid_capstyle="round", zorder=3)
+    for c, col, name, dx, ha in [(cn, orange, "by count", -10, "right"), (cv, blue, "by volume", 10, "left")]:
+        d50 = float(np.interp(50, c, ds))
+        ax.plot([d50], [50], "o", ms=8, mfc=col, mec="white", mew=2, zorder=4)
+        ax.annotate(f"{name}\nD50 = {d50:.0f} \u00b5m", (d50, 50), xytext=(dx, 0), textcoords="offset points",
+                    color=ink, fontsize=11, va="center", ha=ha, zorder=5)
+    ax.text(np.sqrt(50 * 200), 4, f"{share:.0f} % of the volume\nis 50\u2013200 \u00b5m", ha="center", va="bottom",
+            color=ink2, fontsize=10.5)
+    ax.set_xscale("log")
+    ax.set_xlim(10, 320)
+    ax.set_xticks([10, 20, 50, 100, 200, 300])
+    ax.set_xticklabels(["10", "20", "50", "100", "200", "300"])
+    ax.minorticks_off()
+    ax.set_ylim(0, 102)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("Particle diameter (\u00b5m)", color=ink2)
+    ax.set_ylabel("Smaller than this size (%)", color=ink2)
+    ax.grid(axis="y", color=grid, lw=1)
+    ax.set_axisbelow(True)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(base)
+    ax.tick_params(colors=ink2, length=0)
+    ax.legend(handles=[Line2D([], [], color=orange, lw=2, label="by count"),
+                       Line2D([], [], color=blue, lw=2, label="by volume")],
+              loc="upper left", frameon=False, labelcolor=ink, fontsize=10.5, handlelength=1.6)
+    fig.tight_layout(pad=0.6)
+    fig.savefig(IMG / "powder_psd.png", facecolor="white")
+    plt.close(fig)
+    print("  -> powder_psd.png")
 
 
 def apriltag_figure():
