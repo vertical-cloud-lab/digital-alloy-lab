@@ -81,7 +81,12 @@ and `make_media.py` give their recipes.
   line also has a direct label, a tooltip row and a table row.
 - **The FLAIME stage-gate figure** is HTML and CSS, with its stages, counts and gates taken from
   [`edison-trajectories/subfig_stagegate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/edison-trajectories/subfig_stagegate.py),
-  panel (a) of the proposal's framework figure. It is labelled as a plan.
+  panel (a) of the proposal's framework figure. It is labelled as a plan. Two gate labels are
+  reworded so that they don't contradict the script's counts: its quality gate "filters defective
+  powder lots, not compositions", yet 200 compositions become 190 across it, so the page says
+  "Quality gate on each powder lot"; and its "Top 3-5 → GA" is followed by 10 compositions at
+  Stage 6, so the page says "Best go to Phase II; top 3 to 5 gas-atomized". The counts are the
+  script's.
 - **The walk-through of the ONR figure** is an SVG overlay on `images/onr_workflow.jpg`.
 - **The formulas** are MathML, converted from LaTeX with `latex2mathml`; each keeps its LaTeX in
   `alttext`. They follow `bofn_alloy.py` lines 102 to 128 at `712d7ea`.
