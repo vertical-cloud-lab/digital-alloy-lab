@@ -14,6 +14,10 @@ LPBF machine", 19:36–26:47). For general CAD renders and how to ask for a visu
 `visual-requests` skills ([byu-vcl PR 491](https://github.com/vertical-cloud-lab/byu-vcl/pull/491)); this one keeps to
 what was specific to this machine.
 
+This is a snapshot of the record as of 2026-12-02. Where it disagrees with the current code, the CAD model or a newer
+instruction, follow those and say which one you followed. **Not for** a part that is already built and measured (work
+from the measurements), or a render of existing CAD with no design question (byu-vcl's `cad-renders`).
+
 ## What you need
 
 - **Compute:** 4 cores and 15 GB RAM, no GPU, if every heavy job runs under a memory cap. Without caps the runner was
@@ -38,14 +42,20 @@ numbers next to its pictures (`analysis/out/<model>/`).
    clashes, one a door hinge angle with the wrong sign. → [mujoco-module-swap.md](mujoco-module-swap.md)
 3. **Structural and modal FEA** of what holds vacuum, carries optics or spreads powder: gmsh C3D10 meshes straight
    from the CAD solids, CalculiX, one case per process, criterion written into the result table. The first layout's
-   optics bridge was 79 Hz against a 100 Hz limit. → [fea-calculix.md](fea-calculix.md)
+   optics bridge was 79 Hz against a 100 Hz limit. That limit is a rule of thumb, with no published value for LPBF
+   optics mounts, and a galvo's scan and hatch rates can excite tens to hundreds of hertz, so compare the modes with
+   those too. → [fea-calculix.md](fea-calculix.md)
 4. **Thermal models** of anything heated, with the laser's absorbed power as a load (axisymmetric CAX8 in CalculiX).
    They changed the heaters (1–2 × 40 W never reach 200 °C) and the plate clearance (−36 µm hot). → [fea-calculix.md](fea-calculix.md)
 5. **Gas flow over the work zone:** OpenFOAM simpleFoam (k-ω SST) on a blockMesh box grid built from the CAD's
-   parameters. At the design point the plate averaged 1.5 m/s and none of it reached the 2.5 m/s target.
+   parameters. At the design point the plate averaged 1.5 m/s and none of it reached the 2.5 m/s target. The target
+   fits the literature: porosity rose steeply at 2 m/s and below in Reijonen et al. 2020, and near 4 m/s the gas starts
+   lifting powder. Published velocities are taken at different heights, so give the height with every velocity.
    → [cfd-openfoam.md](cfd-openfoam.md)
 6. **Powder spreading:** LIGGGHTS DEM of one blade pass on a 0.4 mm periodic slice, gap × speed × cohesion, 11 cases.
-   It showed the FEA's 10 N blade load was about 1000 × too high. → [dem-liggghts.md](dem-liggghts.md)
+   It showed the FEA's 10 N blade load was far above any spreading load, so 10 N was re-read as a jam load. The one
+   measured study found about 0.04–0.3 N on a blade this long: 35–240 × below 10 N, not the DEM's ~1000 ×, so the
+   DEM's millinewtons may be low. → [dem-liggghts.md](dem-liggghts.md)
 7. **Every operation a robot or person must do,** trying up to 12 places the robot could stand: a UR12e on a MiR250 swapping
    the build module, emptying the jar, opening the door. MuJoCo for joint sweeps, door drop and transit; FCL, IK and
    RRT-Connect for the arm, audited every frame. → [mujoco-module-swap.md](mujoco-module-swap.md)
@@ -54,10 +64,15 @@ numbers next to its pictures (`analysis/out/<model>/`).
    chosen. An `assert` ties the CAD's lens height to the computed shift. → [optics-spot.md](optics-spot.md)
 9. **The melt pool,** checked against published single tracks before trusting a power and speed. A 3D conduction
    solve matched six AlSi10Mg track widths within −9 to +10 %, where Rosenthal and Eagar–Tsai were 14–44 % too narrow at 0.917 m/s;
-   a second run fitted Eagar–Tsai's absorptivity (0.20) to 15 tracks. → [melt-pool.md](melt-pool.md)
+   a second run fitted Eagar–Tsai's absorptivity (0.20) to 15 tracks (rms log error 0.17). The first comparison isn't
+   like for like: the 3D model's A (0.35) was fitted to those widths, while the scaling laws took a lower A. Both
+   values sit in the 0.17–0.36 measured for AlSi10Mg in conduction mode, and A roughly triples once a track keyholes,
+   so don't carry one A across 100–500 W. For AlSi10Mg keyhole limits use Patel et al. 2022's Ke bands, not Gan's
+   Ke > 6. → [melt-pool.md](melt-pool.md)
 10. **The safety logic:** every input combination (2^24 cases; 0.64 s with numpy when re-run for this skill) and every single fault (49).
     The first version failed twice, which added a second servo contactor and a relay cross-check. A relay-chain model
-    found two lid switches in series hide each other's faults. → [interlock-check.md](interlock-check.md)
+    found two lid switches in series hide each other's faults: the fault masking that ISO/TR 24119 describes.
+    → [interlock-check.md](interlock-check.md)
 11. **The build animation and the robot-build video, then an audit of what was drawn,** frame by frame (body pairs
     deeper than 1.5 mm, camera cuts per minute, pan speed, foot slip), before upload. → [cad-assembly.md](cad-assembly.md)
 
@@ -65,6 +80,18 @@ After each design change, re-run the suite in sequence, each step under its own 
 [`rerun_all.sh`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c5f133170b100a91d36a87404ca5798e33/desktop-lpbf/analysis/rerun_all.sh)
 (19 steps). Full re-runs found stale committed numbers more than once (lid safety factor 18 → 5.8, blade sag 3.4 →
 5.1 µm, now over its limit).
+
+## Don'ts (each one cost a run here)
+
+- Don't run two heavy solvers or renderers without memory caps. The runner was killed at 86 min
+  ([failure-modes.md](failure-modes.md) §1).
+- Don't type geometry into an analysis. Import it from the CAD model, or a re-run quietly repeats an old layout (§10).
+- Don't trust a number from one route only. Most of the wrong numbers in the
+  [table](failure-modes.md#wrong-numbers-the-checks-caught) were caught by a second route.
+- Don't draw illustrative parts or made-up motion where vendor CAD or recorded data exist (§13).
+- Don't call anything built, measured, quoted or approved by a laser safety officer. Every number here is a design
+  estimate.
+- Don't leave results only in `/tmp`, which dies with the runner. Push as you go (§7).
 
 ## How each visual was made
 

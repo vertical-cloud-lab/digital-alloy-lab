@@ -1,6 +1,6 @@
 # Melt pool against measured single tracks
 
-**Contents:** [The prompts](#the-prompts) · [Setup](#setup) · [The measured tracks](#the-measured-tracks) · [How well it matched](#how-well-it-matched) · [Scripts, commands, run time, figures](#scripts-commands-run-time-figures) · [Headline numbers](#headline-numbers) · [Checks that caught wrong numbers or assumptions](#checks-that-caught-wrong-numbers-or-assumptions) · [What another group needs](#what-another-group-needs)
+**Contents:** [The prompts](#the-prompts) · [Setup](#setup) · [The measured tracks](#the-measured-tracks) · [How well it matched](#how-well-it-matched) · [Scripts, commands, run time, figures](#scripts-commands-run-time-figures) · [Headline numbers](#headline-numbers) · [Checks that caught wrong numbers or assumptions](#checks-that-caught-wrong-numbers-or-assumptions) · [What another group needs](#what-another-group-needs) · [Literature check (2026-12-02)](#literature-check-2026-12-02)
 
 Two runs modelled the desktop LPBF's melt pool with different models, data and absorptivities. No track has been melted
 on this machine: every prediction below is **untested** on it.
@@ -150,3 +150,37 @@ Bosio's fast tracks, too narrow on Tang's. Depth was not fitted. The README: "A 
   matched while Gan's keyhole depth was 1.8–3.2× too deep.
 - On the machine: PR 294's rung 2 (a 5 × 5 track matrix, 155–355 W × 0.62–2.5 m/s, on one 50 µm layer) and rung 3
   (the same at 200 °C) re-fit A before any cube. **untested**: nothing has been run on hardware.
+
+## Literature check (2026-12-02)
+
+From Edison's `lpbf_design_checks` answer ([`edison-trajectories/skills-pr312-check/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-310-20261202-0409/edison-trajectories/skills-pr312-check)) and a manual search on 2026-12-02. Every DOI below was checked against Crossref.
+
+- **Both absorptivities are plausible fits.** Patel et al. 2022
+  ([10.1016/j.addma.2022.103112](https://doi.org/10.1016/j.addma.2022.103112)) measured, for AlSi10Mg at 1,070 nm,
+  A = 0.24 ± 0.05 (range 0.17–0.36) in conduction mode and 0.65 ± 0.16 in transition and keyhole mode. So 0.20 and 0.35
+  both fit conduction mode, but one A across 100–500 W doesn't.
+  - For comparison, a flat aluminium surface absorbs about 0.05, and at low power a powder layer absorbs roughly twice
+    what bare plate does (Trapp et al. 2017, [10.1016/j.apmt.2017.08.006](https://doi.org/10.1016/j.apmt.2017.08.006)).
+  - Edison read an older Patel and Vlasea preprint ([10.2139/ssrn.3490412](https://doi.org/10.2139/ssrn.3490412)). It
+    put conduction mode at about 0.15 and called 0.35 high. The 2022 measurements supersede that.
+  - Quote both values as fits, not as material properties (Whalen et al. 2021,
+    [10.1007/s40192-021-00238-z](https://doi.org/10.1007/s40192-021-00238-z), on the uncertainty of A in
+    Eagar–Tsai).
+- **With A fitted, Eagar–Tsai predicts width well** in the literature, and in PR 294's own fit (rms log error 0.17).
+  PR 281's 14–44 % shortfall came with A taken from Gan's Eq. 6, while the 3D model's A was fitted to the same six
+  widths. It says more about the A than about the models.
+- **Liquid k × 2.5 for Marangoni flow** is widely used, but it's ad hoc. Factors in use run from 1.76× (Ti-6Al-4V)
+  and 2.73× (SLM Al7075 at 150 W) to 7–33×, some of them anisotropic (Nikam et al. 2022,
+  [10.1016/j.addma.2022.102870](https://doi.org/10.1016/j.addma.2022.102870), and the sources it cites). Calibrate it
+  against AlSi10Mg cross-sections rather than treating 2.5 as a constant.
+- **Say which keyhole scale sets a limit.** The scales below differ several-fold.
+  - King et al. 2014's ΔH/h_s = 30 ± 4 was measured on 316L
+    ([10.1016/j.jmatprotec.2014.06.005](https://doi.org/10.1016/j.jmatprotec.2014.06.005)). It comes with its own
+    conventions (h_s = ρcT_m, and the paper's beam σ and absorptivity), so compute it the same way before comparing.
+    Forien et al. 2020 ([10.1016/j.addma.2020.101336](https://doi.org/10.1016/j.addma.2020.101336)) show how the value
+    moves with the definitions.
+  - Gan et al. 2021 ([10.1038/s41467-021-22704-0](https://doi.org/10.1038/s41467-021-22704-0)) put conduction below
+    Ke 1.4, transition at 1.4–6 and keyhole above 6, for Ti-6Al-4V, Al6061 and 316L.
+  - For AlSi10Mg, Patel et al. 2022 found conduction up to Ke 12, transition at 12–20 and keyhole above 20, and
+    report that Gan's thresholds don't hold for aluminium alloys. Edison retrieved a different Gan paper, so this
+    point comes from the manual search.

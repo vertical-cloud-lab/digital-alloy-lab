@@ -1,6 +1,6 @@
 # Answer template
 
-**Contents:** [0. What was done (checked list)](#0-what-was-done-checked-list) · [1. Short answer, framed as a hypothesis](#1-short-answer-framed-as-a-hypothesis) · [2. The confounders](#2-the-confounders) · [3. What it probably wasn't](#3-what-it-probably-wasnt) · [4. The operator's own words, if they agree](#4-the-operators-own-words-if-they-agree) · [5. Comparison table](#5-comparison-table) · [6. Correction to your own earlier advice](#6-correction-to-your-own-earlier-advice) · [7. Side questions the operator asked](#7-side-questions-the-operator-asked) · [8. Literature, and where you discount it](#8-literature-and-where-you-discount-it) · [9. Checklist for the next run](#9-checklist-for-the-next-run) · [10. Questions for the operator](#10-questions-for-the-operator) · [11. Files and notes](#11-files-and-notes)
+**Contents:** [0. What was done (checked list)](#0-what-was-done-checked-list) · [1. Short answer, framed as a hypothesis](#1-short-answer-framed-as-a-hypothesis) · [2. The confounders](#2-the-confounders) · [3. What it probably wasn't](#3-what-it-probably-wasnt) · [4. The operator's own words, if they agree](#4-the-operators-own-words-if-they-agree) · [5. Comparison table](#5-comparison-table) · [6. Correction to your own earlier advice](#6-correction-to-your-own-earlier-advice) · [7. Side questions the operator asked](#7-side-questions-the-operator-asked) · [8. Literature, and where you discount it](#8-literature-and-where-you-discount-it) · [9. Checklist for the next run](#9-checklist-for-the-next-run) · [10. Questions for the operator](#10-questions-for-the-operator) · [11. Files and notes](#11-files-and-notes) · [Literature check (2026-12-02)](#literature-check-2026-12-02)
 
 This follows the structure of
 [the real answer](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6485749381). Each
@@ -128,3 +128,33 @@ undone:
 
 > - Full Whisper large-v3 runs about 4× slower than real time on this runner, so it was used only on the key passages. [...]
 > - I didn't take up Sterling's Oct 28 question about the DED powder plan; the session that should have answered it ran out of credits.
+
+## Literature check (2026-12-02)
+
+From Edison's `postmortem_methods` answer ([`edison-trajectories/skills-pr312-check/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-310-20261202-0409/edison-trajectories/skills-pr312-check)) and a manual search on 2026-12-02. Every DOI below was checked against Crossref.
+
+- **Two runs can't separate causes.** With one good run and one bad run, every difference is confounded with the
+  outcome. Rank hypotheses; don't name a cause.
+- **Build the comparison table as a change analysis** (Kepner–Tregoe "is / is not"). List everything that differed
+  since the last good run, including consumable reuse, cleaning, lot, operator and order. Keep only the causes that
+  explain both what failed and what didn't.
+- **One factor at a time** is the right first move for getting a known-good state back when runs are expensive. It
+  misses interactions, though, and with wear or reuse it is confounded with run order. Designed experiments estimate
+  effects more precisely and find interactions that it misses (Czitrom 1999,
+  [10.1080/00031305.1999.10474445](https://doi.org/10.1080/00031305.1999.10474445)). Once the good run repeats,
+  suggest a small factorial, with the consumable's identity and use count as a factor or a block.
+- **Swap parts between the good set-up and the bad one.** This is the formal version of "start from the known-good
+  run". Shainin's component search swaps components one at a time, then in pairs (Steiner, MacKay and Ramberg 2008,
+  [10.1080/08982110701648125](https://doi.org/10.1080/08982110701648125)); in its worked example the cause was an
+  interaction between two components. Adaptive one-at-a-time also does well when the goal is to improve the process
+  rather than model it, and when noise is small next to the effects (Frey et al. 2003,
+  [10.1007/s00163-002-0026-9](https://doi.org/10.1007/s00163-002-0026-9)).
+- **Write the predictions down before the next runs**, so that scoring them (step 9) can't bend to the outcome.
+- **Ultrasonic atomization.** In the record, reusing the plate turned out to be the best-supported confounder.
+  - Over-feeding the plate is documented: a fast wire feed left molten metal on the sonotrode and stopped the ultrasonic
+    system (316L; Bałasz et al. 2024, [10.3390/ma17225642](https://doi.org/10.3390/ma17225642)).
+  - Aluminium-bronze chips have been ultrasonically atomized into spherical powder (Müller et al. 2023,
+    [10.1088/1757-899X/1296/1/012036](https://doi.org/10.1088/1757-899X/1296/1/012036)).
+  - Wetting and plate condition are known to matter, but nothing peer-reviewed covers reusing a plate.
+
+  Log plate photos and the use count before and after each run.

@@ -1,6 +1,6 @@
 # Video pipeline: pull, transcribe, read frames, align to a second camera
 
-**Contents:** [The footage](#the-footage) · [1. Pull](#1-pull) · [2. Transcribe](#2-transcribe) · [3. Frames and displays](#3-frames-and-displays) · [4. Put the operator video on the lab clock](#4-put-the-operator-video-on-the-lab-clock)
+**Contents:** [The footage](#the-footage) · [1. Pull](#1-pull) · [2. Transcribe](#2-transcribe) · [3. Frames and displays](#3-frames-and-displays) · [4. Put the operator video on the lab clock](#4-put-the-operator-video-on-the-lab-clock) · [5. Literature check (2026-12-02)](#5-literature-check-2026-12-02)
 
 This is what ran in the Oct 29, 2026 session
 ([run 40803396076](https://github.com/vertical-cloud-lab/digital-alloy-lab/actions/runs/40803396076)). The
@@ -176,3 +176,31 @@ Ask operators to say the clock time on camera, and to keep the camera on their b
 **Adapting it.** The overlay crop (190×28 at 2,2), the clock regex and the 24 skipped rows in `motion --grid` fit that
 stream's overlay. Change them for yours. The script needs `ffmpeg`, `tesseract`, `numpy`, `Pillow` and the DejaVu
 Sans Bold font, and runs on CPU. The record doesn't say how long the alignment took.
+
+## 5. Literature check (2026-12-02)
+
+From Edison's `postmortem_methods` answer ([`edison-trajectories/skills-pr312-check/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-310-20261202-0409/edison-trajectories/skills-pr312-check)) and a manual search on 2026-12-02. Every DOI below was checked against Crossref.
+
+- **Without VAD, Whisper invents text on non-speech.** Barański et al. 2025
+  ([10.1109/ICASSP49660.2025.10890105](https://doi.org/10.1109/ICASSP49660.2025.10890105)) measured hallucinations
+  caused by non-speech audio. `large-v3` produced text on 40.3 % of the non-speech clips. Silero VAD, then removal of
+  stock phrases (a "bag of hallucinations") and of loops, brought that near zero. Koenecke et al. 2024
+  ([10.1145/3630106.3658996](https://doi.org/10.1145/3630106.3658996)) found whole invented phrases in about 1 % of
+  transcripts, 38 % of them harmful, more often for speakers with long non-vocal stretches. They didn't test VAD as a
+  fix. The record kept VAD off because VAD dropped speech under machine noise.
+  If you do the same, delete stock lines and loops and say so, as the record did with "Thank you." and "Let's go."
+- **A second Whisper model isn't independent.** `large-v3-turbo` is `large-v3` pruned from 32 decoder layers to 4
+  and fine-tuned: 809 M parameters against 1,550 M, about 8× faster, with "minor quality degradation" (its model
+  card, https://huggingface.co/openai/whisper-large-v3-turbo). The two share training data and failure modes. Their agreement is a screen, not proof. Listen to any quote the answer rests
+  on.
+- **Untested:** `condition_on_previous_text=False`, an `initial_prompt` holding the instrument's vocabulary, and
+  faster-whisper's `hallucination_silence_threshold`. No controlled study of these on noisy lab speech was found.
+- **Sync acceptance.** Published methods use audio or visual events, clocks in view, or motion and geometric
+  consistency. None gives a threshold for Pearson's r. Accept an offset on a unique peak, a plausible lag and
+  agreement between independent anchors; here those were both halves, the spoken time and the inset clocks.
+  - The nearest published acceptance rule comes from PIV. There, a first-to-second correlation peak ratio above about
+    1.2 is the usual cut, and about 2 rejects spurious matches (Xue et al. 2014,
+    [10.1088/0957-0233/25/11/115301](https://doi.org/10.1088/0957-0233/25/11/115301)).
+  - The record's 0.764 / 0.177 ≈ 4.3 passes easily. The rejected video's several peaks at 0.43–0.45 give a ratio near 1.
+  - Calibrate on clips with known offsets before trusting any threshold. For a long
+  recording, check drift as well as offset, which the halves check does.

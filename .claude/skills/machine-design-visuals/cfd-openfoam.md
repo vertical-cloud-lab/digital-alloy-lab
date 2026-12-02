@@ -1,6 +1,6 @@
 # CFD of the argon cross-flow (OpenFOAM)
 
-**Contents:** [1. The prompts](#1-the-prompts) · [2. How the model was set up (PR 266)](#2-how-the-model-was-set-up-pr-266) · [3. Scripts (permalinks)](#3-scripts-permalinks) · [4. The commands, tool, machine and run time](#4-the-commands-tool-machine-and-run-time) · [5. How the plots were made](#5-how-the-plots-were-made) · [6. Headline numbers](#6-headline-numbers) · [7. Checks that caught a wrong number or a wrong assumption](#7-checks-that-caught-a-wrong-number-or-a-wrong-assumption) · [8. Failure modes in running it](#8-failure-modes-in-running-it) · [9. The other CFD in PRs 281 and 294](#9-the-other-cfd-in-prs-281-and-294) · [10. What another group needs](#10-what-another-group-needs)
+**Contents:** [1. The prompts](#1-the-prompts) · [2. How the model was set up (PR 266)](#2-how-the-model-was-set-up-pr-266) · [3. Scripts (permalinks)](#3-scripts-permalinks) · [4. The commands, tool, machine and run time](#4-the-commands-tool-machine-and-run-time) · [5. How the plots were made](#5-how-the-plots-were-made) · [6. Headline numbers](#6-headline-numbers) · [7. Checks that caught a wrong number or a wrong assumption](#7-checks-that-caught-a-wrong-number-or-a-wrong-assumption) · [8. Failure modes in running it](#8-failure-modes-in-running-it) · [9. The other CFD in PRs 281 and 294](#9-the-other-cfd-in-prs-281-and-294) · [10. What another group needs](#10-what-another-group-needs) · [11. Literature check (2026-12-02)](#11-literature-check-2026-12-02)
 
 How the gas-flow CFD of the desktop LPBF chamber was set up, run, plotted and corrected, from the record of issue #260
 and PRs #266 (main machine), #281 (monitoring) and #294 (fast track). All runs were CPU-only, on GitHub Actions
@@ -180,3 +180,25 @@ From gas-flow.md §1 (2026-11-20, fine mesh) and §0.1 (round 6), at the branch 
   case at a time on a 4-core, 15 GB runner, under a memory cap, and commit results as they land.
 - Before trusting it: a coarse/fine pair, a control run whenever the scripts change, and the velocity map gas-flow.md
   §8 asks for (hot-wire or vane at 1, 3 and 10 mm over the plate). Nothing here has been measured.
+
+## 11. Literature check (2026-12-02)
+
+From Edison's `lpbf_design_checks` answer ([`edison-trajectories/skills-pr312-check/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-310-20261202-0409/edison-trajectories/skills-pr312-check)) and a manual search on 2026-12-02. Every DOI below was checked against Crossref.
+
+- **The 2.5 m/s target is supported.** Reijonen et al. 2020, an SLM 125 HL in argon
+  ([10.1016/j.addma.2019.101030](https://doi.org/10.1016/j.addma.2019.101030)): porosity stayed below 0.1 % at
+  2.5 m/s and above, and rose steeply at 2 m/s and below. Their figure is the nominal velocity in the inlet pipe, not a
+  mean over the plate, so it guides the target but isn't a like-for-like limit.
+- **Published velocities come from different heights.**
+  - On a commercial machine, NIST measured a peak of about 3.5 m/s at the nozzle (25 mm up) and at most about 2 m/s
+    at 10 mm above mid-plate (Weaver et al. 2021, [10.6028/NIST.AMS.100-43](https://doi.org/10.6028/NIST.AMS.100-43)).
+  - Below 1 m/s gave large lack-of-fusion pores on an EOS M290 (Shen et al. 2020,
+    [10.1007/s11837-020-04020-y](https://doi.org/10.1007/s11837-020-04020-y)).
+
+  Give the height with every velocity, as the record's "at 3 mm" does.
+- **There is an upper bound.** About 4 m/s starts lifting undisturbed powder (316L; Liu et al. 2026,
+  [10.1016/j.amf.2026.200404](https://doi.org/10.1016/j.amf.2026.200404)). The fix's 2.6–3.3 m/s at 3 mm is under it.
+  For this powder, the bed-shear check against Shao and Lu (2000) is still the closer test.
+- **Steady k-ω SST RANS** is common for chamber flow and adequate for mean velocities and recirculation. It doesn't
+  resolve unsteady vortices or spatter-flow coupling. No study validating it against time-resolved data in an LPBF
+  chamber was found.

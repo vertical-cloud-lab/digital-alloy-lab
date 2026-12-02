@@ -1,6 +1,6 @@
 # CalculiX FEA and thermal models
 
-**Contents:** [1. The prompts](#1-the-prompts) · [2. Scripts (PR 266 head 61c286c, PR 294 head 555a01d)](#2-scripts-pr-266-head-61c286c-pr-294-head-555a01d) · [3. How the models were set up](#3-how-the-models-were-set-up) · [4. Commands, tools, machine, time](#4-commands-tools-machine-time) · [5. How the pictures were made](#5-how-the-pictures-were-made) · [6. Headline numbers (outputs at the PR heads; first run, 78afc86, in brackets)](#6-headline-numbers-outputs-at-the-pr-heads-first-run-78afc86-in-brackets) · [7. Checks that caught wrong numbers or assumptions](#7-checks-that-caught-wrong-numbers-or-assumptions) · [8. Failure modes in running it](#8-failure-modes-in-running-it) · [9. What another group needs](#9-what-another-group-needs)
+**Contents:** [1. The prompts](#1-the-prompts) · [2. Scripts (PR 266 head 61c286c, PR 294 head 555a01d)](#2-scripts-pr-266-head-61c286c-pr-294-head-555a01d) · [3. How the models were set up](#3-how-the-models-were-set-up) · [4. Commands, tools, machine, time](#4-commands-tools-machine-time) · [5. How the pictures were made](#5-how-the-pictures-were-made) · [6. Headline numbers (outputs at the PR heads; first run, 78afc86, in brackets)](#6-headline-numbers-outputs-at-the-pr-heads-first-run-78afc86-in-brackets) · [7. Checks that caught wrong numbers or assumptions](#7-checks-that-caught-wrong-numbers-or-assumptions) · [8. Failure modes in running it](#8-failure-modes-in-running-it) · [9. What another group needs](#9-what-another-group-needs) · [Literature check (2026-12-02)](#literature-check-2026-12-02)
 
 How the structural FEA, the modal check and the thermal models of the desktop LPBF were made by Claude Code runs in
 GitHub Actions (PR #266, and the fast-track machine in PR #294). Everything below comes from the PR comments, commits,
@@ -214,3 +214,14 @@ bash desktop-lpbf/analysis/rerun_all.sh fea hotswap_fea door_seal_fea thermal_mo
   a handbook formula, and store the model commit with the result.
 - **Untested:** the install and these commands on a fresh machine as a whole; no log shows them. No run used PARDISO,
   PaStiX, a GPU or a Docker image for CalculiX.
+
+## Literature check (2026-12-02)
+
+From Edison's `lpbf_design_checks` answer ([`edison-trajectories/skills-pr312-check/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-310-20261202-0409/edison-trajectories/skills-pr312-check)) and a manual search on 2026-12-02. Every DOI below was checked against Crossref.
+
+- **The optics bridge's 100 Hz first-mode limit is a rule of thumb.** No published limit for LPBF optics or galvo
+  mounts was found. Optical-table practice puts the first mode well above 100 Hz, because floor vibration in a lab
+  is mostly 1–100 Hz (Newport's example table sits near 220 Hz,
+  https://www.newport.com/n/vibration-control-fundamentals). A galvo also loads its mount with reaction torque at
+  scan and hatch rates of tens to hundreds of hertz, so 100 Hz may fall inside its own excitation band. Check the
+  modes against the scan pattern's frequencies too.

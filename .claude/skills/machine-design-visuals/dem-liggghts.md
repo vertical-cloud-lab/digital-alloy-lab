@@ -1,6 +1,6 @@
 # DEM of the recoater pass (LIGGGHTS)
 
-**Contents:** [1. The prompt](#1-the-prompt) · [2. How the model was set up](#2-how-the-model-was-set-up) · [3. Scripts (permalinks at ef58e3d; not changed after it on the branch)](#3-scripts-permalinks-at-ef58e3d-not-changed-after-it-on-the-branch) · [4. The commands, tool, machine and run time](#4-the-commands-tool-machine-and-run-time) · [5. How the pictures and the GIF were made](#5-how-the-pictures-and-the-gif-were-made) · [6. Headline numbers](#6-headline-numbers) · [7. Checks that caught a wrong number or a wrong assumption](#7-checks-that-caught-a-wrong-number-or-a-wrong-assumption) · [8. Failure modes in running it](#8-failure-modes-in-running-it) · [9. What another group needs](#9-what-another-group-needs)
+**Contents:** [1. The prompt](#1-the-prompt) · [2. How the model was set up](#2-how-the-model-was-set-up) · [3. Scripts (permalinks at ef58e3d; not changed after it on the branch)](#3-scripts-permalinks-at-ef58e3d-not-changed-after-it-on-the-branch) · [4. The commands, tool, machine and run time](#4-the-commands-tool-machine-and-run-time) · [5. How the pictures and the GIF were made](#5-how-the-pictures-and-the-gif-were-made) · [6. Headline numbers](#6-headline-numbers) · [7. Checks that caught a wrong number or a wrong assumption](#7-checks-that-caught-a-wrong-number-or-a-wrong-assumption) · [8. Failure modes in running it](#8-failure-modes-in-running-it) · [9. What another group needs](#9-what-another-group-needs) · [10. Literature check (2026-12-02)](#10-literature-check-2026-12-02)
 
 How the powder-spreading DEM of the desktop LPBF was set up, run, drawn and checked, from the record of issue #260 and
 PR #266. Eleven LIGGGHTS runs of one blade pass, plus a theory script, all in one commit:
@@ -180,3 +180,19 @@ of the stroke:
   AlSi10Mg calibrations; they are not calibrated to any real powder.
 - Before trusting it: a stiffness check (here 10 x), a second seed, and the test-rig weighings in powder-spreading.md
   §5 (deposit per pass at several gaps and speeds, cold and at 200 C). Nothing here has been checked on hardware.
+
+## 10. Literature check (2026-12-02)
+
+From Edison's `lpbf_design_checks` answer ([`edison-trajectories/skills-pr312-check/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-310-20261202-0409/edison-trajectories/skills-pr312-check)) and a manual search on 2026-12-02. Every DOI below was checked against Crossref.
+
+- **A 0.4 mm periodic slice is standard practice.** Published spreading DEM uses slices 0.3–0.5 mm wide: 4 × 0.3 mm
+  (Marchais et al. 2021, [10.1007/s40571-020-00380-z](https://doi.org/10.1007/s40571-020-00380-z)) and 4 × 0.5 mm
+  (Habiba and Hebert 2023, [10.3390/ma16072824](https://doi.org/10.3390/ma16072824)).
+- **One measured spreading force exists, and it's higher than the DEM's.** Brika and Brailovski 2023
+  ([10.3390/jmmp7040135](https://doi.org/10.3390/jmmp7040135)) measured 0.006–0.041 N per cm of blade, with
+  Ti-6Al-4V powder (D50 36 µm), 30–100 µm layers and 100–500 mm/s.
+  - On a 70 mm blade that's about 0.04–0.3 N: 35–240× below 10 N rather than ~1000×, and roughly 15–100× above this
+    DEM's 3 mN or less.
+  - Edison found no published force, and no AlSi10Mg data turned up.
+  - Reading 10 N as a jam load still holds. The DEM's absolute force may be low, so check it against a measurement
+    before using it for anything but the comparison with 10 N.

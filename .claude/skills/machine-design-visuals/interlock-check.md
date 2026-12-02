@@ -1,6 +1,6 @@
 # The interlock check: exhaustive safety logic, single faults, the ladder and the laser-hazard numbers
 
-**Contents:** [The prompts](#the-prompts) · [Setup](#setup) · [Scripts (permalinks)](#scripts-permalinks) · [Commands, dependencies, run time](#commands-dependencies-run-time) · [The figure](#the-figure) · [Headline numbers](#headline-numbers) · [Checks that caught a wrong number or assumption](#checks-that-caught-a-wrong-number-or-assumption) · [What another group needs](#what-another-group-needs)
+**Contents:** [The prompts](#the-prompts) · [Setup](#setup) · [Scripts (permalinks)](#scripts-permalinks) · [Commands, dependencies, run time](#commands-dependencies-run-time) · [The figure](#the-figure) · [Headline numbers](#headline-numbers) · [Checks that caught a wrong number or assumption](#checks-that-caught-a-wrong-number-or-assumption) · [What another group needs](#what-another-group-needs) · [Literature check (2026-12-02)](#literature-check-2026-12-02)
 
 From the record of PR #266 (full machine) and PR #294 (fast-track FT-1): an exhaustive check of the intended
 safety-controller logic, a contact-level check of a hard-wired safety-relay chain, and the laser-hazard numbers for the
@@ -153,3 +153,29 @@ and saves SVG and a 150 dpi PNG:
 - Never checked, so **untested**: the real controller program, its response and test-pulse timing; common-cause faults;
   the performance level (no B10d or MTTFd values; PL d, Cat. 3 is a target, not a result); the relay and the used
   laser's interlock pins as measured on the units; the wired machine. The LSO's own evaluation decides the numbers.
+
+## Literature check (2026-12-02)
+
+From Edison's `lpbf_design_checks` answer ([`edison-trajectories/skills-pr312-check/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-310-20261202-0409/edison-trajectories/skills-pr312-check)) and a manual search on 2026-12-02. Every DOI below was checked against Crossref.
+
+- **Fault masking in series is documented.** ISO/TR 24119:2015 gives the diagnostic coverage you may claim when
+  interlocks with potential-free contacts are wired in series. Kasprzyczak 2023
+  ([10.5604/01.3001.0053.9063](https://doi.org/10.5604/01.3001.0053.9063)) summarises it as an error to avoid under
+  ISO 13849. The method caps the coverage of two series switches at "medium" at best, and lower with more guards or
+  guards opened often. This is the effect `test_two_lid_switches_mask_each_other_one_does_not` pins.
+- **The coverage table.** SICK reproduces it in its "Safe series connection" guide (8018284). A guard opened more
+  than once an hour counts as frequently opened.
+
+  | Frequently opened guards | Other guards in series | DC |
+  |---|---|---|
+  | none | 2–4 | medium |
+  | none | 5–30 | low |
+  | none | more than 30 | none |
+  | one | 1 | medium |
+  | one | 2–4 | low |
+  | one | 5 or more | none |
+  | more than one | any | none |
+
+  DC none caps the function at PL c. The draft revision of ISO 14119 moves TR 24119 into a new Annex J.
+- **The usual architecture** for an enclosed Class 4 laser is dual-channel with cross-monitoring (ISO 13849-1
+  Category 3 or 4), with each switch monitored on its own. The IEC 60825-4 guard details weren't retrieved.

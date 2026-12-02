@@ -1,6 +1,6 @@
 # Reference for agent-work-case-study
 
-**Contents:** [Reading the run logs](#reading-the-run-logs) · [Sorting events: edge cases](#sorting-events-edge-cases) · [Mermaid template](#mermaid-template) · [Privacy checklist](#privacy-checklist) · [Page skeleton](#page-skeleton)
+**Contents:** [Reading the run logs](#reading-the-run-logs) · [Sorting events: edge cases](#sorting-events-edge-cases) · [Mermaid template](#mermaid-template) · [Privacy checklist](#privacy-checklist) · [Page skeleton](#page-skeleton) · [Literature check (2026-12-02)](#literature-check-2026-12-02)
 
 Long material for [`SKILL.md`](SKILL.md): log recipes, edge cases for sorting nodes, the Mermaid template,
 the render check, the privacy checklist and a page skeleton. Every command here was run while writing the two
@@ -161,3 +161,23 @@ For a public repo, check every node, quote and link for:
 ## What the record shows about the prompts
 ## The result, and what it is not
 ```
+
+## Literature check (2026-12-02)
+
+From Edison's `case_study_methods` answer ([`edison-trajectories/skills-pr312-check/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/claude/issue-310-20261202-0409/edison-trajectories/skills-pr312-check)) and a manual search on 2026-12-02. Every DOI below was checked against Crossref.
+
+- **Sequence is not cause.** Process tracing (Collier 2011,
+  [10.1017/S1049096511001429](https://doi.org/10.1017/S1049096511001429)) separates describing a time-ordered
+  sequence from inferring causes. A node list is the first of these.
+- **Triangulate across kinds of evidence:** the ask, the diff, the run output and a person's check. Several texts the
+  agent wrote (comment, commit message, summary) count as one source.
+- **Member checking.** The person reviews the draft, and their corrections sit beside the original reading. It checks
+  fairness, not truth.
+- **Selection.** State the selection rule and the denominator, and include dead ends, because survivorship and picking
+  successful arcs are the known biases. Mining studies of agent PRs show how to report the denominator: AIDev
+  ([10.1145/3793302.3797249](https://doi.org/10.1145/3793302.3797249)), and Watanabe et al. on Claude Code PRs
+  ([10.1145/3798166](https://doi.org/10.1145/3798166)).
+- **Ethics.** AoIR's *Internet Research: Ethical Guidelines 3.0* (2019, https://aoir.org/reports/ethics3.pdf) treats
+  publication as a decision of its own. A public post is not permission to republish it under a name. Ask for
+  consent before publishing exact quotes that identify someone, and ask the IRB whether a paper needs a
+  determination.

@@ -20,11 +20,17 @@ For how to run the post-mortem itself (video, logs, literature), see
 library only. To render-check charts: Node 18+, `@mermaid-js/mermaid-cli` and a Chromium (tested with
 mermaid-cli 11.17.1). Actions logs are kept 90 days by default; older ones return HTTP 410.
 
+This is a snapshot of the record as of 2026-12-02. Where it disagrees with the current scripts or a newer
+instruction, follow those and say which one you followed. **Not for** summarising one thread or PR with no arc, or
+for showing that the agent caused a result: a flowchart shows sequence, not cause.
+
 ## Steps
 
 1. **Fix the arc in one sentence before reading.** One person, a question at the start and a measured
    result at the end, or a plain statement of what is still missing. Example: from asking how EDS
-   parameters are chosen to the Mg result against his own standards.
+   parameters are chosen to the Mg result against his own standards. Write down how the arc was chosen and
+   the denominator (for example, all tagged asks in the window and how many made the page), and keep at
+   least one dead end, so the page isn't a highlight reel.
 2. **Pull the person's timeline.** [`scripts/timeline.py`](scripts/timeline.py) lists every issue or PR
    they opened and every comment they wrote, sorted by time, each with its URL. `--bot-replies` adds the
    agent's reply to each tagged comment (status, duration, run link, branch, headline); `--commits` adds PR
@@ -56,6 +62,9 @@ mermaid-cli 11.17.1). Actions logs are kept 90 days by default; older ones retur
 5. **Pick the quotes.** Verbatim only, in curly double quotes, with the source URL on the same line. Use
    the shortest span that carries the point, keep typos, put replaced text in `[brackets]`, and mark cuts
    with an ellipsis. Never put quote marks around a paraphrase. Log lines go in `code`, not in quotes.
+   Quote the agent's own summaries as claims, and check each against the diff, the run log or a person's
+   check: its comment, its commit message and its summary come from one source, so their agreement isn't
+   corroboration. Write "then", not "so", between nodes unless a check ties the two.
 6. **Draw the flow.** One `subgraph` per phase with `direction LR`, phases linked `P1 --> P2 --> P3` so they
    stack top to bottom. Labels are short, quoted, and contain no quote marks; write `PR 230`, not `#230`.
    Node IDs match the entries below the chart. Template in
@@ -69,6 +78,10 @@ mermaid-cli 11.17.1). Actions logs are kept 90 days by default; older ones retur
    - Render the chart (`mmdc -p pp.json -i flow.mmd -o flow.png`, see `reference.md`) or open GitHub's
      preview. Every edge must name a defined node.
    - Re-read each node against its link for dates, who, and numbers. Mark anything not run as **untested**.
+   - Show the page to the person before it is used, and get their OK to be named and quoted verbatim; note
+     that on the page. Public comments are not consent to republish them under a name (AoIR Internet
+     Research: Ethical Guidelines 3.0). For a paper, ask the IRB whether it needs a determination. Keep any
+     corrections they make next to your original reading rather than in its place.
 
 ## What made the prompts work or fail (from the two examples)
 
