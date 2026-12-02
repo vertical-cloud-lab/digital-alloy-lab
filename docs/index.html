@@ -372,7 +372,7 @@
     <div class="prose">
       <p>Most aluminum alloys made for laser powder bed fusion (LPBF) get their strength and printability from elements the United States imports: scandium in Scalmalloy, and the manganese, chromium and zirconium in newer high-strength grades. We are looking for printable alloys that use less of them. A candidate has to go the whole way to count: chosen from a 15-element palette, screened with CALPHAD, weighed into a charge cup, melted and sprayed into powder in our own ultrasonic atomizer, printed, and tested. That route has many steps, a few machines, and costs that differ by orders of magnitude from one step to the next.</p>
       <p>So we treat the route as a network of experiments and choose each next step with Bayesian optimization over function networks (BOFN), which can stop a candidate early, at a cheap step, when it is not worth printing (<a class="ref" href="https://arxiv.org/abs/2112.15311">Astudillo and Frazier 2021</a>). The pieces of the loop are on this page: the element palette and why it matters, the function networks and the synthetic benchmarks we test them on, the powder we have made, the desktop LPBF printer we are designing, and a simulated "vertical lab" that runs the whole campaign for a year or more before anything is bought.</p>
-      <p>The work happens in the open. Most of the design, analysis and lab operations run through AI agents (Claude Code) called from GitHub issues and pull requests, so each session's prompt, logs, files and reply stay public at a fixed link. Where it stands in December 2026: the atomizer has run more than ten times on aluminum and copper alloys, the function-network methods are benchmarked on synthetic problems, the desktop printer is designed but not built, and the first aluminum design campaign is planned for 2027. A sibling page covers the lab's <a href="https://vertical-cloud-lab.github.io/powder-doser/">open-source powder doser</a>, which weighs the charges.</p>
+      <p>The work happens in the open. Most of the design, analysis and lab operations run through AI agents (Claude Code) called from GitHub issues and pull requests, so each session's prompt, files and reply stay public in its thread. Where it stands in December 2026: the atomizer has made ten logged runs, five on aluminum and five on 630 bronze, a copper alloy; the function-network methods are benchmarked on synthetic problems; the desktop printer is designed but not built; and a campaign to find a printable alloy that beats AlSi10Mg with fewer critical minerals began on 24 November, aiming at 40 atomizer runs in three months, with its paper due 28 February 2027 (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a>). A sibling page covers the lab's <a href="https://vertical-cloud-lab.github.io/powder-doser/">open-source powder doser</a>, which weighs the charges.</p>
     </div>
     <div class="stats">
       <div class="stat"><b>15</b><span>alloying elements in the search, with aluminum at least 85&nbsp;wt%</span></div>
@@ -591,11 +591,11 @@
     <div class="lead prose">
       <ul>
         <li><b>When the screen is wrong (&kappa;&nbsp;=&nbsp;1)</b>, every model-based policy beats screen-then-test. BOFN with powder reuse ends at 90% of the optimum after $100k, against 63%, and matches screen-then-test's $100k result with about a quarter of the money (3.8&times;, 95% interval 2.4 to 5.9).</li>
-        <li><b>When the screen is right (&kappa;&nbsp;=&nbsp;0)</b>, screen-then-test has the best mean, 85%, and no other policy's mean reaches its $100k level within the budget.</li>
+        <li><b>When the screen is right (&kappa;&nbsp;=&nbsp;0)</b>, screen-then-test has the best mean, 85%, and no other policy's mean reaches its $100k level within the budget, though its lead over the two BOFN policies isn't resolved.</li>
         <li><b>BOFN with powder reuse has the best worst case</b>: 77, 86 and 90% of the optimum at &kappa; = 0, 0.5 and 1.</li>
         <li><b>Choosing the step never bought a better final alloy.</b> At $100k no partial-minus-full contrast excludes zero at any &kappa;. pKGFN at best ties full-chain BOFN, here and in the clocked benchmark in the vertical-lab section below.</li>
       </ul>
-      <p class="note">16 seeds at &kappa;&nbsp;=&nbsp;0 and 0.5 and 20 at &kappa;&nbsp;=&nbsp;1, noise-free, every run reproduced action for action on a third CPU model; summary in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7226314965">#121</a>. The same machinery, with eight stages and a 30-day immersion test, drives the copper proposal's benchmark (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/206">bofn-cu-ded, #206</a>). The BoTorch code is in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/main/benchmarks"><code>benchmarks/</code></a> and on the <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122">#122</a> branch.</p>
+      <p class="note">16 seeds at &kappa;&nbsp;=&nbsp;0 and 0.5 and 20 at &kappa;&nbsp;=&nbsp;1, noise-free; all 252 stored runs reran action for action, those at &kappa;&nbsp;=&nbsp;0 and 0.5 on a third CPU model; summary in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7226314965">#121</a>. The same machinery, with eight stages and a 30-day immersion test, drives the copper proposal's benchmark (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/206">bofn-cu-ded, #206</a>). The BoTorch code is in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/main/benchmarks"><code>benchmarks/</code></a> and on the <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122">#122</a> branch.</p>
     </div>
     <details>
       <summary>A replay of one run per policy</summary>
@@ -735,8 +735,8 @@
 
     <h3>A desktop LPBF printer, designed by agents, not yet built</h3>
     <div class="prose lead">
-      <p>Utah's Aconity needs about a kilogram of powder just to fill its hopper, about what a whole atomizer run makes. So agents are designing a printer for small batches, starting from a list of priorities in the issue: spreadability, safety, automation, smooth motion, a small hopper and high-purity gas (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260">#260</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266">#266</a>). Aluminum scans at 0.7 to 2.3&nbsp;m/s, too fast for a gantry to move the beam, so a fixed galvo scanner sits over a small chamber that is pumped down and filled with argon, with heated build modules 25, 50 and 75&nbsp;mm across. Laid out low, 118 parts and 564&nbsp;mm tall, it fits a tray of the vertical lift module in the next section, where a mobile arm could tend it.</p>
-      <p>Eleven rounds of design ran from 13 to 30 November, each checked in simulation: stresses and heat in CalculiX, gas flow in OpenFOAM, powder spreading in LIGGGHTS, and the arm's jobs in MuJoCo, all 14 of which pass, from swapping the build module to emptying the overflow jar. People still steer it: after a BYU machinist's review, the chamber became a frame and a bolted floor plate that the shops can make without a five-axis mill. The parts estimate is $39k to $113k, or roughly $34k to $45k with used major parts (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/cost-scenarios.md">cost-scenarios.md</a>). Nothing has been bought or built, and the laser safety review has not started.</p>
+      <p>Utah's Aconity needs about a kilogram of powder just to fill it (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294">#294</a>), several times what any aluminum run has made so far. So agents are designing a printer for small batches, starting from a list of priorities in the issue: spreadability, safety, automation, smooth motion, a small hopper and high-purity gas (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260">#260</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266">#266</a>). Aluminum scans at 0.7 to 2.3&nbsp;m/s, too fast for a gantry to move the beam, so a fixed galvo scanner sits over a small chamber that is pumped down and filled with argon, with heated build modules 25, 50 and 75&nbsp;mm across. Laid out low, 118 parts and 581&nbsp;mm tall on its levelling mounts, it fits a tray of the vertical lift module in the next section, where a mobile arm could tend it.</p>
+      <p>Ten rounds of design ran from 13 to 27 November, most checked in simulation: stresses and heat in CalculiX, gas flow in OpenFOAM and powder spreading in LIGGGHTS, while the arm's 14 jobs, from swapping the build module to emptying the overflow jar, all pass a collision-checked motion-planning audit (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/robot-ops.md">robot-ops.md</a>). People still steer it: after a BYU machinist's review, the chamber became a frame and a bolted floor plate that the shops can make without a five-axis mill. The parts list comes to $70k to $154k since a 22 November audit added the parts it was missing (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/README.md">README</a>), or $70k to $76k with used major parts (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294">#294</a>). Nothing has been bought or built, and the laser safety review has not started.</p>
     </div>
     <figure class="mid">
       <div class="embed">
@@ -766,12 +766,12 @@
     <div class="grid">
       <div class="card">
         <h4><a href="https://youtu.be/kdaj7jzdJyI">A fast track to a working machine</a></h4>
-        <p>The full design can't be running in six weeks, because a new laser alone has a 12 to 15 week lead time. The fast track grows one machine from an optics bench to a purge box built around a used 400&nbsp;W fiber laser and scan head, in 3 to 6 weeks (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294">#294</a>).</p>
+        <p>The full design can't be running in six weeks, because a new laser alone has a 12 to 15 week lead time. The fast track grows one machine from an optics bench to a purge box built around a used 400&nbsp;W fiber laser and scan head. The aim was 3 to 6 weeks; the estimate is 4 to 11 weeks to the first coupons, or 3.5 with two people in the shop full time (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294">#294</a>).</p>
         <p class="meta"><span class="tag render">Render</span> 5&nbsp;min 52&nbsp;s</p>
       </div>
       <div class="card">
         <h4><a href="https://youtu.be/s2SrsYvCxkE">Two mobile arms build it</a></h4>
-        <p>A planning study in which two UR12e arms on MiR250 bases machine, assemble and install the printer, with collision checks at every step (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7228246235">#266, round 10</a>).</p>
+        <p>A planning study in which two UR12e arms on MiR250 bases machine, assemble and install the printer, with collision checks at every step. In round 10, 108 of 112 checked steps passed, and a person still does a few jobs, such as driving one screw and setting an O-ring (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7228246235">#266, round 10</a>).</p>
         <p class="meta"><span class="tag render">Render</span> 40&nbsp;min</p>
       </div>
       <div class="card">
@@ -815,7 +815,7 @@
       <figcaption><span class="tag synth">Synthetic</span><b>Days, not evaluations.</b> The synthetic network from the BOFN section on a clock: every station has a queue, a duration and noise, experiments run asynchronously, and every claim needs a 30-day immersion test, so nothing can be claimed before day 31. Each curve is the true value of the alloy a campaign would claim, as a percentage of the optimum, averaged over 10 seeds. With BOFN the automated lab reached T1 and T2 (60 and 80% of the optimum) in a median 36 to 42 days, 2.5 to 2.9&times; sooner than a conventional lab buying outside powder lots (90 to 107 days). When the crack screen misses the inoculant (left), no conventional campaign reached T2 in four years, and neither did tiered screening on the automated lab in one; BOFN and pKGFN reached it on every seed, in 41 to 42 days (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/297">#297</a>).</figcaption>
     </figure>
     <div class="prose">
-      <p><b>The lab buys most of the days; the algorithm buys the alloy and the money.</b> Tiered screening finished 60 to 69 days sooner in the automated lab than with outside lots. In the same automated lab with &kappa;&nbsp;=&nbsp;1, BOFN beat tiered screening to T1 on 10 of 10 seeds and spent $65k&nbsp;&plusmn;&nbsp;12k less on the 8 seeds where both got there; when the screen is right (&kappa;&nbsp;=&nbsp;0), tiered screening got there 4&nbsp;&plusmn;&nbsp;1 days sooner. So the benchmark supports about three times faster for about two and a half times the money, not ten times faster at a tenth of the cost (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7183681548">#283</a>).</p>
+      <p><b>The lab buys most of the days; the algorithm buys the alloy and the money.</b> Tiered screening finished 60 to 69 days sooner in the automated lab than with outside lots. In the same automated lab with &kappa;&nbsp;=&nbsp;1, BOFN beat tiered screening to T1 on 10 of 10 seeds and spent $65k&nbsp;&plusmn;&nbsp;12k less on the 8 seeds where both got there; when the screen is right (&kappa;&nbsp;=&nbsp;0), tiered screening got there 4&nbsp;&plusmn;&nbsp;1 days sooner. Against a conventional lab, the automated lab got there 2.5 to 3 times sooner and spent 2 to 2.5 times as much: not ten times faster at a tenth of the cost (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7183681548">#283</a>).</p>
     </div>
     <div class="clips">
       <figure>
@@ -845,7 +845,7 @@
   <div class="container">
     <h2>Proposals</h2>
         <div class="prose lead">
-      <p>Each proposal is drafted in the open, in this repository and its threads, with agents doing much of the drafting, checking and figure-making. Two of them carry most of the plan on this page.</p>
+      <p>The proposals are drafted largely in the open, in this repository and its threads, with agents doing much of the drafting, checking and figure-making; review history and some files stay in a private repository. Two of them carry most of the plan on this page.</p>
     </div>
     <h3>FLAIME: Fast Learning AI for Mineral Efficiency</h3>
     <div class="prose">
@@ -857,7 +857,7 @@
         <li>a discovery yield of at least 3%, with at least 40% less mineral burden than Scalmalloy;</li>
         <li>an acceleration factor of at least 3&times; over a random baseline fixed in advance, with bootstrap intervals over at least 20 seeds (<a class="ref" href="https://doi.org/10.1021/acs.chemrev.4c00055">Tom et al. 2024</a>).</li>
       </ol>
-      <p>The proposal estimates a cycle from powder to tensile bar ten times shorter: 3&times; from choosing experiments, times 3&times; from running them in a closed loop. The clocked benchmark in the previous section finds about 3&times; in all, mostly from the lab, for about 2.5&times; the money (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7183681548">#283</a>).</p>
+      <p>The proposal estimates a cycle from powder to tensile bar ten times shorter: 3&times; from choosing experiments, times 3&times; from running them in a closed loop. The clocked benchmark in the previous section finds 2.5 to 3&times; sooner in all, mostly from the lab, for 2 to 2.5&times; the money (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7183681548">#283</a>).</p>
     </div>
     <figure class="mid">
       <div class="sg" id="sg">
@@ -868,8 +868,8 @@
         </div>
         <ol class="sg-rows">
           <li class="p1" style="--w:100%;--d:0s"><span class="sg-lab"><b>CALPHAD and BOFN</b><small>Scheil, phase stability, ML</small></span><span class="sg-bar"><i></i><em>5,000</em></span></li>
-          <li class="sg-gate" style="--d:.3s"><span>Quality gate</span></li>
           <li class="p1" style="--w:62.2%;--d:.35s"><span class="sg-lab"><b>Stage 0: powder QA</b><small>size, flow, oxygen (ISO 52907)</small></span><span class="sg-bar"><i></i><em>200</em></span></li>
+          <li class="sg-gate" style="--d:.65s"><span>Quality gate: rejects powder lots, not compositions</span></li>
           <li class="p1" style="--w:61.6%;--d:.7s"><span class="sg-lab"><b>Stage 1: single tracks</b><small>5 to 10 tracks; melt-pool width, depth, length</small></span><span class="sg-bar"><i></i><em>190</em></span></li>
           <li class="p1" style="--w:58.0%;--d:1.05s"><span class="sg-lab"><b>Stage 2: thin walls</b><small>2 to 4 walls; crack screening</small></span><span class="sg-bar"><i></i><em>140</em></span></li>
           <li class="sg-gate" style="--d:1.35s"><span>Kou index below 0.1?</span></li>
@@ -915,7 +915,7 @@
     <div class="grid">
       <div class="card">
         <h4><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/119">AFOSR Young Investigator Program, FY27</a></h4>
-        <p>White paper sent on 9 October, with the full-proposal outline ready in case it is invited (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/90">#90</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/119">#119</a>).</p>
+        <p>White paper sent on 9 October, with an outline of the full proposal ready; invitations were due by 6 November, and the outcome isn't recorded here (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/90">#90</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/119">#119</a>).</p>
       </div>
       <div class="card">
         <h4><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/116">DOE Office of Science</a></h4>
@@ -993,12 +993,12 @@
         <figcaption><span class="tag render">Render</span><b>The turnaround after a run, done by two mobile arms.</b> Every step of the atomizer's turnaround that a person now does by hand, worked out as robot steps from the lab's own procedure and animated with two UR arms on MiR250 bases: the plate swap, the crucible change, the vacuum, the powder container, the latch and the viewport cameras. The arms' step times are estimates, not measurements. 16&nbsp;min (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/353">byu-vcl #353</a>).</figcaption>
       </figure>
       <div class="prose">
-        <p>The vertical lab's plan is that the arms do the repetitive work around the atomizer, the doser and the printers while people set the goals and handle what goes wrong. The twin says that tending the crucible around the clock would more than double the atomizer's throughput, from 0.91 to 2.0 alloys a day (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/332">byu-vcl #332</a>). Before that is worth building, the model's guesses need measurements:</p>
+        <p>The vertical lab's plan is that the arms do the repetitive work around the atomizer, the doser and the printers while people set the goals and handle what goes wrong. The twin says that tending the crucible around the clock would more than double the lab's throughput, from about 0.8 to 2.0 fully tested alloys a day, the model's biggest single step (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/332#issuecomment-6751696986">byu-vcl #332</a>). Before that is worth building, the model's guesses need measurements:</p>
         <ul>
           <li><b>Time the real cycle:</b> the atomizer's turnaround from one composition to the next, step by step (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/332">byu-vcl #332</a>).</li>
           <li><b>Time a mobile arm at an instrument:</b> dock one MiR250 with a UR arm at a bench and time the load (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/410">byu-vcl #410</a>).</li>
           <li><b>Give the arms eyes:</b> cameras on two sides and a mast of each mobile manipulator (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/364">byu-vcl #364</a>).</li>
-          <li><b>Run the whole cycle around the clock,</b> doser to atomizer to printer, first as an animation (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/444">byu-vcl #444</a>).</li>
+          <li><b>Run the whole cycle around the clock,</b> doser to atomizer to printer; one cycle is already animated (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/444">byu-vcl #444</a>).</li>
         </ul>
       </div>
     </div>
@@ -1009,9 +1009,9 @@
       <div class="card"><h4>The first alloy campaign</h4><p>Thermo-Calc modelling picks the compositions, and 36 aluminum runs look for an alloy that beats AlSi10Mg while using fewer critical minerals than Scalmalloy. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a></p></div>
       <div class="card"><h4>The M2 pilot</h4><p>Print the 42 walls on BYU's Concept Laser M2 and section them, to check the melt-pool model before it guides aluminum. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/243">#243</a></p></div>
       <div class="card"><h4>Build the desktop printer</h4><p>Start with the fast track, a used laser and scan head on an optics bench, then the full design with its in-situ monitoring. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294">#294</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/270">#270</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/281">#281</a></p></div>
-      <div class="card"><h4>Safer powder handling</h4><p>An explosion-proof vacuum for fine aluminum powder, and a fix for the collection cup that failed. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/128">#128</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/139">#139</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269">#269</a></p></div>
+      <div class="card"><h4>Safer powder handling</h4><p>Put the explosion-proof vacuum for fine aluminum powder, which has arrived, into service, and fix the collection cup that failed. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/128">#128</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/139">#139</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269">#269</a></p></div>
       <div class="card"><h4>A cell that machines charge cups</h4><p>Cups turned, washed and dried without a person, since each campaign alloy is melted from a cup filled with its additions. <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/367">byu-vcl #367</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/250">#250</a></p></div>
-      <div class="card"><h4>The corrosion screen</h4><p>Finish the CubXL corrosion station, then hand it vials with a robot arm, the first real arm in the vertical lab. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264">#264</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/180">#180</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/266">byu-vcl #266</a></p></div>
+      <div class="card"><h4>The corrosion screen</h4><p>Finish the CubXL corrosion station, then have a robot arm hand it vials. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264">#264</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/180">#180</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/266">byu-vcl #266</a></p></div>
       <div class="card"><h4>The methods paper</h4><p>BOFN and pKGFN on the synthetic network, with matched seeds and bootstrap intervals, and how to treat experiments that fail rather than being abandoned. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121">#121</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/274">#274</a></p></div>
       <div class="card"><h4>A twin that has to predict</h4><p>Fit the twin on the first campaign, then score it on how well it predicts the second, and price used equipment from the real market in round 6. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120#issuecomment-7226072350">#120</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/424">byu-vcl #424</a></p></div>
     </div>
@@ -1021,9 +1021,9 @@
         <li><b>Atomizer to printer, closed.</b> Atomize a candidate, print single tracks on the desktop printer, section them, and feed the melt-pool measurements back to the alloy model, with no step that needs a person.</li>
         <li><b>The seawater screen as a node.</b> If the one-hour electrochemical screen tracks weeks of immersion, as the ONR proposal will test, it becomes a cheap node that BOFN can query before committing to the slow one.</li>
         <li><b>The melt pool as a node.</b> Signals from the printer's monitoring could stop a bad print early, the way the crack screen stops a bad alloy, if they become one more node in the network (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/281">#281</a>).</li>
-        <li><b>An agent that watches the run.</b> Cameras already let an agent read the atomizer's control panel when asked. Reading them throughout a run could log every setting as it changes, and flag a pour that isn't making powder while there is still time to stop it, as on 13 November.</li>
+        <li><b>An agent that watches the run.</b> Cameras already let an agent read the atomizer's control panel when asked (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/CLAUDE.md">CLAUDE.md</a>). Reading them throughout a run could log every setting as it changes, and flag a pour that isn't making powder while there is still time to stop it, as on 13 November.</li>
         <li><b>The twin as a public benchmark.</b> Release the clocked network and the twin's event logs as a benchmark for scheduling and planning in self-driving labs, where most benchmarks still count evaluations, not days or dollars.</li>
-        <li><b>Remote visitors.</b> A visitor runs a dose from a phone and watches the lab work in real time (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/437">byu-vcl #437</a>).</li>
+        <li><b>Remote visitors.</b> A visitor picks a demo from a menu and watches the lab run it in real time (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/437">byu-vcl #437</a>).</li>
       </ul>
     </div>
   </div>
@@ -1064,7 +1064,7 @@
     <h3>Talks</h3>
     <div class="grid">
       <div class="card"><h4><a href="https://youtu.be/eUNQRj4TdqA">MRS Fall 2026</a></h4><p>Agentic Lifestyles for Materials Research in the Era of AI (invited, 30 Nov 2026, 44&nbsp;min).</p></div>
-      <div class="card"><h4><a href="https://youtu.be/YmvaeqOQAU4">MS&amp;T 2026</a></h4><p>Let's discover stronger aerospace alloys 10x faster with AI at a tenth of the cost (26&nbsp;min). The clocked benchmark above tests that goal: about 3&times;, for about 2.5&times; the money.</p></div>
+      <div class="card"><h4><a href="https://youtu.be/YmvaeqOQAU4">MS&amp;T 2026</a></h4><p>Let's discover stronger aerospace alloys 10x faster with AI at a tenth of the cost (26&nbsp;min). The clocked benchmark above tests that goal: 2.5 to 3&times; sooner, for 2 to 2.5&times; the money.</p></div>
       <div class="card"><h4><a href="https://youtu.be/6uJP2CKMbEM">MRS Fall 2025</a></h4><p>Towards an Autonomous Vertical Cloud Lab for Additively Manufactured Aerospace Alloys (26&nbsp;min).</p></div>
     </div>
   </div>
