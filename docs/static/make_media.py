@@ -45,12 +45,13 @@ for s in SLIDES:
     GH["slide_" + s] = ("digital-alloy-lab", "8584cf5", PT + s + ".png")
 
 # Videos on YouTube (video track only): key -> id
-YT = {"oct27": "2brsz-90seg", "nov05": "EG-Gd858JFg", "nov10": "A9JGApq1X-A", "firstrun": "58wJ_Khwgyk"}
+YT = {"oct27": "2brsz-90seg", "nov05": "EG-Gd858JFg", "nov10": "A9JGApq1X-A", "firstrun": "58wJ_Khwgyk",
+      "lpbf_v4": "X_4BOucR8GU"}
 
 # YouTube thumbnails used as posters for click-to-play embeds: file -> (id, thumbnail name)
 THUMBS = {
     "yt_mst2026": ("YmvaeqOQAU4", "maxresdefault"), "yt_mrs2025": ("6uJP2CKMbEM", "maxres3"),
-    "yt_campaign2y": ("Ty6njW-GF74", "maxres3"), "yt_lpbf_v4": ("X_4BOucR8GU", "maxresdefault"),
+    "yt_campaign2y": ("Ty6njW-GF74", "maxres3"),
     "yt_stitch1": ("LpjXVa_TMXg", "maxresdefault"), "yt_stitch2": ("Nz2Y1O3ekfg", "maxresdefault"),
     "yt_vlm_nov": ("b3kamYpyCpo", "maxresdefault"), "yt_atom_auto": ("60cEq9odW8s", "maxresdefault"),
 }
@@ -170,6 +171,24 @@ def bofn():
     poster(VID / "bofn_timelapse_full.mp4", 171, IMG / "bofn_timelapse_full.jpg")
 
 
+def lpbf_cad():
+    """14 s of highlights from the printer's CAD build animation, version 4: what arrives and the chamber
+    (16 to 34 s at 3.6x), the process module (100 to 142 s at 7x) and the finished printer (150 to 170 s
+    at 5x), with 0.5 s cross-fades. Each part is cropped to 16:9 between the video's chapter title and
+    its captions; the first keeps the left edge, where the parts' labels are."""
+    seg = ("[0:v]trim={0}:{1},setpts=(PTS-STARTPTS)/{2},scale=1280:720,crop=1066:600:{3}:46,"
+           "scale=960:540,fps=30,format=yuv420p[{4}]")
+    fc = ";".join([seg.format(16, 34, 3.6, 0, "a"), seg.format(100, 142, 7, 107, "b"),
+                   seg.format(150, 170, 5, 107, "c"),
+                   "[a][b]xfade=transition=fade:duration=0.5:offset=4.5[ab]",
+                   "[ab][c]xfade=transition=fade:duration=0.5:offset=10,"
+                   "fade=t=in:st=0:d=0.4,fade=t=out:st=13.6:d=0.4[v]"])
+    run("ffmpeg", "-v", "error", "-y", "-i", src("lpbf_v4"), "-filter_complex", fc, "-map", "[v]", "-an",
+        "-c:v", "libx264", "-crf", 27, "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+        VID / "lpbf_cad.mp4")
+    poster(VID / "lpbf_cad.mp4", 12.4, IMG / "lpbf_cad.jpg")
+
+
 def stills():
     from PIL import Image, ImageFilter
     im = Image.open(src("fig_speedup")).convert("RGB")
@@ -227,6 +246,7 @@ def build():
     bofn()
     stills()
     run_clips()
+    lpbf_cad()
     teaser()
 
 

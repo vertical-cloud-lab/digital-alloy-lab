@@ -32,6 +32,7 @@ and `make_media.py` give their recipes.
 | `videos/lathe_cups.mp4` | *From #315*: [`z6rwmQW_3Vg`](https://youtu.be/z6rwmQW_3Vg), 59 to 71 s (26 Sep 2026) | Real time, cropped to a square |
 | `videos/pour_viz.mp4` | *From #315*: byu-vcl [`b0f6560`](https://github.com/vertical-cloud-lab/byu-vcl/tree/b0f6560/atomizer-training/viz3d) `atomizer-training/viz3d/out/06_pour.gif`. **Render.** | GIF to H.264, 800 px wide |
 | `videos/lpbf_dem.mp4` | *From #315*: digital-alloy-lab [`61c286c`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/powder-spreading.md) `desktop-lpbf/analysis/out/powder/dem_g100_v50_low.gif` (#266). **Simulation.** | GIF to H.264, 900 px wide |
+| `videos/lpbf_cad.mp4` | [`X_4BOucR8GU`](https://youtu.be/X_4BOucR8GU), the printer's CAD build animation, version 4 (30 Nov 2026): 16 to 34 s (what arrives, machining the chamber), 100 to 142 s (the process module) and 150 to 170 s (the finished printer on its tray). **Render.** | 3.6, 7 and 5&times; speed, 0.5 s cross-fades, 14 s in all. Cropped to 16:9 between the video's chapter titles and captions (the first part from the left edge, to keep the parts' labels whole), 960&times;540, CRF 27 |
 
 ## Stills
 
@@ -39,13 +40,14 @@ and `make_media.py` give their recipes.
 |---|---|---|
 | `images/teaser.jpg`, `run_*.jpg` | Their clips at 7.5 and 3 s | Poster frames |
 | `images/bofn_explain.jpg`, `bofn_partial.jpg`, `bofn_timelapse_full.jpg` | Their clips at 31, 0.5 and 171 s | Poster frames |
+| `images/lpbf_cad.jpg` | Its clip at 12.4 s, the finished printer | Poster frame |
 | `images/bofn_speedup.png` | digital-alloy-lab [`0719d0b`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/0719d0b/bofn-methods-article) `bofn-methods-article/figures/fig-speedup.png` (#121). **Synthetic.** | 1400 px wide, 96 colours |
 | `images/clocked.png` | digital-alloy-lab [`6e618cc`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/6e618cc/benchmarks/bofn-clocked) `benchmarks/bofn-clocked/clocked_claim_vs_days.png` (#297). **Synthetic.** | 128 colours |
 | `images/onr_workflow.jpg` | digital-alloy-lab `b553306` (branch of #218) `near-term-submissions/onr-yip/onr-yip-technical-proposal-cu-ded.pdf`, Fig. 1 | Rendered at 4&times; from the line above the figure to its caption, 60 pt in from each side |
 | `images/cu_prelim.jpg` | The same commit, `near-term-submissions/onr-yip/figures-cu-ded/cu_prelim.png` (#217, #218) | 1300 px wide |
 | `images/cu_search_space.png` | The same commit, `figures-cu-ded/cu_search_space_periodic.png` (#214, #218) | 1300 px wide, 128 colours |
 | `images/ptable_slides.jpg` | digital-alloy-lab [`8584cf5`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/8584cf5/figures/dag-thumbnails/periodic-table) (branch `consolidation-2`) `figures/dag-thumbnails/periodic-table/periodic_table_slide_{0_registered_elements_nir,1..5}.png` | Three across, 1600 px wide |
-| `images/yt_*.jpg` | YouTube thumbnails: `yt_mst2026` [`YmvaeqOQAU4`](https://youtu.be/YmvaeqOQAU4), `yt_mrs2025` [`6uJP2CKMbEM`](https://youtu.be/6uJP2CKMbEM) (its third auto frame), `yt_campaign2y` [`Ty6njW-GF74`](https://youtu.be/Ty6njW-GF74) (its third auto frame, the floor-space segment), `yt_lpbf_v4` [`X_4BOucR8GU`](https://youtu.be/X_4BOucR8GU), `yt_stitch2` [`Nz2Y1O3ekfg`](https://youtu.be/Nz2Y1O3ekfg), `yt_vlm_nov` [`b3kamYpyCpo`](https://youtu.be/b3kamYpyCpo), `yt_atom_auto` [`60cEq9odW8s`](https://youtu.be/60cEq9odW8s) | Posters for the click-to-play embeds, 1280 px wide |
+| `images/yt_*.jpg` | YouTube thumbnails: `yt_mst2026` [`YmvaeqOQAU4`](https://youtu.be/YmvaeqOQAU4), `yt_mrs2025` [`6uJP2CKMbEM`](https://youtu.be/6uJP2CKMbEM) (its third auto frame), `yt_campaign2y` [`Ty6njW-GF74`](https://youtu.be/Ty6njW-GF74) (its third auto frame, the floor-space segment), `yt_stitch2` [`Nz2Y1O3ekfg`](https://youtu.be/Nz2Y1O3ekfg), `yt_vlm_nov` [`b3kamYpyCpo`](https://youtu.be/b3kamYpyCpo), `yt_atom_auto` [`60cEq9odW8s`](https://youtu.be/60cEq9odW8s) | Posters for the click-to-play embeds, 1280 px wide |
 | `images/yt_firstrun.jpg` | [`58wJ_Khwgyk`](https://youtu.be/58wJ_Khwgyk), the first run, at 1:00:50: the furnace, its control panel and the HMI | Cropped from the left to drop a phone screen, 1280 px wide. The video's own thumbnails are all close-ups of a person, so none is used |
 | `images/yt_stitch1.jpg` | [`LpjXVa_TMXg`](https://youtu.be/LpjXVa_TMXg)'s default thumbnail | Cropped to the open cabinet and induction coil, leaving out the person beside them (`CROPS` in `make_media.py`) |
 | `images/talk_title.jpg`, `talk_vertical_lab.jpg` | *From #315*: the MRS Fall 2026 talk, [`eUNQRj4TdqA`](https://youtu.be/eUNQRj4TdqA), at 2 and 1815 s | Posters |
