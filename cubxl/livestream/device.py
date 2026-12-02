@@ -3,6 +3,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 
 import requests
 from my_secrets import (
@@ -65,6 +66,13 @@ try:
     from my_secrets import MAX_BITRATE
 except ImportError:
     MAX_BITRATE = None
+# X264_THREADS (added for the CubXL, digital-alloy-lab#314): libx264's thread
+#   count; None leaves ffmpeg's default (1.5 per core). Each thread holds its own
+#   frames, so on a 1 GB Pi fewer threads is less memory.
+try:
+    from my_secrets import X264_THREADS
+except ImportError:
+    X264_THREADS = None
 
 # Optional settings; older my_secrets.py files may not define them.
 # CAMERA_SOURCE: "rpicam-vid", as on every other picam, or "picamera2": picam_source.py
@@ -100,6 +108,24 @@ try:
     from my_secrets import SETUP_BOX
 except ImportError:
     SETUP_BOX = None
+
+# Optional settings added for the CubXL (digital-alloy-lab#314); older
+# my_secrets.py files may not define them, and then nothing changes.
+# CAMERA_NUM: which camera, numbered as `rpicam-hello --list-cameras` lists
+#   them. The CubXL Pi has two Camera Module 3 Wides; 0 is the whole-deck view.
+# LENS_POSITION: for a camera with autofocus (Camera Module 3). A number fixes
+#   the focus at that many dioptres (1 / distance in m), so the picture doesn't
+#   refocus on whatever passes under the camera, such as the CubXL's gantry
+#   head. "continuous" turns continuous autofocus on. None leaves the camera's
+#   default.
+try:
+    from my_secrets import CAMERA_NUM
+except ImportError:
+    CAMERA_NUM = 0
+try:
+    from my_secrets import LENS_POSITION
+except ImportError:
+    LENS_POSITION = None
 
 # Where picam_source.py writes the focus score for the overlay (tmpfs).
 OVERLAY_FILE = "/dev/shm/picam-overlay.txt"
@@ -239,6 +265,16 @@ def start_stream(
     if CAMERA_HFLIP:
         libcamera_cmd.extend(["--hflip"])
 
+    # Which camera, and how it focuses (CAMERA_NUM, LENS_POSITION above)
+    if CAMERA_NUM:
+        libcamera_cmd.extend(["--camera", str(CAMERA_NUM)])
+    if LENS_POSITION == "continuous":
+        libcamera_cmd.extend(["--autofocus-mode", "continuous"])
+    elif LENS_POSITION is not None:
+        libcamera_cmd.extend(
+            ["--autofocus-mode", "manual", "--lens-position", str(LENS_POSITION)]
+        )
+
     # Add output parameters last
     libcamera_cmd.extend(["-o", output_target])  # Output to stdout (pipe)
 
@@ -265,6 +301,12 @@ def start_stream(
             libcamera_cmd.append("--hflip")
         if setup_overlay:
             libcamera_cmd.extend(["--overlay-file", OVERLAY_FILE])
+        if CAMERA_NUM:
+            libcamera_cmd.extend(["--camera", str(CAMERA_NUM)])
+        if LENS_POSITION == "continuous":
+            libcamera_cmd.append("--autofocus")
+        elif LENS_POSITION is not None:
+            libcamera_cmd.extend(["--lens-position", str(LENS_POSITION)])
 
     # Build video filter chain for ffmpeg
     video_filters = []
@@ -429,6 +471,8 @@ def start_stream(
             ffmpeg_cmd.extend(
                 ["-maxrate", str(max_bitrate), "-bufsize", str(2 * max_bitrate)]
             )
+        if X264_THREADS:
+            ffmpeg_cmd.extend(["-threads", str(X264_THREADS)])
         if codec == "yuv420":
             # Tag what the scale filter above produced.
             ffmpeg_cmd.extend(
@@ -591,6 +635,25 @@ if __name__ == "__main__":
             f"Must be a positive integer in bit/s (e.g., 4000000), or None"
         )
 
+    # Validate the camera number and focus
+    if not isinstance(CAMERA_NUM, int) or CAMERA_NUM < 0:
+        raise ValueError(
+            f"Invalid CAMERA_NUM '{CAMERA_NUM}'. Must be 0 or a positive integer"
+        )
+    if not (
+        LENS_POSITION is None
+        or LENS_POSITION == "continuous"
+        or (
+            isinstance(LENS_POSITION, (int, float))
+            and not isinstance(LENS_POSITION, bool)
+            and LENS_POSITION >= 0
+        )
+    ):
+        raise ValueError(
+            f"Invalid LENS_POSITION '{LENS_POSITION}'. "
+            f'Must be dioptres (e.g., 1.0), "continuous", or None'
+        )
+
     # For 90/270 rotation, output is portrait (swapped dimensions)
     if CAMERA_ROTATION in (90, 270):
         output_width, output_height = height, width
@@ -606,12 +669,13 @@ if __name__ == "__main__":
     print(f"Using frame rate: {FRAME_RATE} fps")
     print(f"Sensor mode: {SENSOR_MODE or 'auto'}")
     print(f"Camera codec: {CAMERA_CODEC}")
+    print(f"Camera: {CAMERA_NUM}, focus: {LENS_POSITION if LENS_POSITION is not None else 'default'}")
     print(f"Camera source: {CAMERA_SOURCE}")
     if CAMERA_SOURCE == "picamera2":
         print(f"Stills: 127.0.0.1:{STILL_PORT}/still, {STILL_SIZE or 'sensor mode size'}")
         print(f"Setup overlay: {'on' if SETUP_OVERLAY else 'off'}, box: {SETUP_BOX or 'none'}")
     print(f"Camera bitrate: {BITRATE or 1000000} bit/s")
-    print(f"x264 preset: {X264_PRESET}, cap: {MAX_BITRATE or 'none'} bit/s")
+    print(f"x264 preset: {X264_PRESET}, cap: {MAX_BITRATE or 'none'} bit/s, threads: {X264_THREADS or 'auto'}")
     print(f"Timestamp overlay: {'enabled' if TIMESTAMP_OVERLAY else 'disabled'}")
     if PIXELATE_BLOCKS:
         print(f"Pixelation: {PIXELATE_BLOCKS} blocks along the long side")
@@ -679,3 +743,6 @@ if __name__ == "__main__":
                 break
             else:
                 print("Retrying..")
+                # A camera another program holds makes every attempt fail at
+                # once; pause, rather than respawning the pipeline in a tight loop.
+                time.sleep(3)

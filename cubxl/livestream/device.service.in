@@ -1,5 +1,6 @@
 [Unit]
-Description=Start picam device.py script
+Description=CubXL deck camera YouTube stream (picam device.py)
+Documentation=https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/main/cubxl/livestream
 Wants=network-online.target
 After=network-online.target
 StartLimitIntervalSec=3600
@@ -12,8 +13,11 @@ Environment=HOME=@HOME@
 Environment=PYTHONUNBUFFERED=1
 WorkingDirectory=@HOME@/ac-training-lab/src/ac_training_lab/picam
 ExecStart=@HOME@/ac-training-lab/src/ac_training_lab/picam/venv/bin/python3 @HOME@/ac-training-lab/src/ac_training_lab/picam/device.py
-# This Pi also runs CubOS and the OT-2 link; let them win when the CPU is busy.
+# This Pi also runs the CubXL (CubOS), the OT-2 link and the EZstat link: let
+# them win when the CPU is busy, and if memory runs out (1 GB), let the kernel
+# kill the stream before anything else. Restart= brings it back.
 Nice=5
+OOMScoreAdjust=500
 Restart=always
 RestartSec=10
 TimeoutStartSec=60

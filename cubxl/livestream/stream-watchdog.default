@@ -1,0 +1,7 @@
+# /etc/default/stream-watchdog on the CubXL Pi, read by stream-watchdog.sh.
+# Never reboot this Pi: it also runs the CubXL, the OT-2 link and the EZstat
+# link, and a protocol run doesn't need the Wi-Fi, so a reboot after a long
+# Wi-Fi outage could stop a run part-way. The watchdog still restarts a stalled
+# or failed stream (at most 6 times a day) and turns the Wi-Fi radio off and on
+# after 10 min without a connection.
+MAX_REBOOTS_PER_DAY=0

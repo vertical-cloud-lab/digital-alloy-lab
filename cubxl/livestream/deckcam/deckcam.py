@@ -27,6 +27,16 @@ camera actually sees, which is exactly wrong for deciding where to put it.
 
 Standard library only, plus ``rpicam-vid`` from rpicam-apps, which Raspberry
 Pi OS already ships.
+
+Following the YouTube stream (digital-alloy-lab#314). Since 2026-12-02 the same
+camera also streams to YouTube, from ``picam_source.py`` under
+``device.service``, which holds the camera all the time. With
+``DECKCAM_STREAM_URL`` set (``http://127.0.0.1:8081``), deckcam asks that
+process for frames whenever it answers, instead of starting ``rpicam-vid``:
+the live view polls its ``/frame.jpg`` (the stream's own frames) at ``--fps``,
+``/snapshot.jpg`` is one of those, and ``/still.jpg`` passes on its
+full-resolution ``/still``. When the stream is stopped, deckcam opens the
+camera itself as before. ``/status`` says which (``"source"``).
 """
 
 from __future__ import annotations
@@ -41,6 +51,8 @@ import signal
 import subprocess
 import threading
 import time
+import urllib.error
+import urllib.request
 from collections import deque
 
 log = logging.getLogger("deckcam")
@@ -112,7 +124,8 @@ async function poll() {
     const s = await (await fetch("/status")).json();
     document.getElementById("status").textContent = s.last_error
       ? "camera error: " + s.last_error
-      : `${s.width}x${s.height}, ${s.fps.toFixed(1)} fps, ${s.viewers} viewer(s)`;
+      : `${s.width}x${s.height}, ${s.fps.toFixed(1)} fps, ${s.viewers} viewer(s)` +
+        (s.source === "stream" ? ", from the YouTube stream's camera process" : "");
     // The server ends a stream that has gone 10 s without frames; reopen it.
     orphaned = s.viewers === 0 ? orphaned + 1 : 0;
     if (orphaned >= 2 && document.visibilityState === "visible") {
@@ -132,12 +145,19 @@ draw();
 
 
 class Camera:
-    """Owns the rpicam-vid process: started for the first viewer, stopped after the last."""
+    """Owns the rpicam-vid process: started for the first viewer, stopped after the last.
 
-    def __init__(self, cmd, idle_s=10.0, warmup_s=2.0):
+    With ``stream_url``, frames come from the YouTube stream's camera process
+    instead whenever it answers (see the module docstring).
+    """
+
+    def __init__(self, cmd, idle_s=10.0, warmup_s=2.0, stream_url=None, fps=10.0):
         self.cmd = cmd
         self.idle_s = idle_s
         self.warmup_s = warmup_s
+        self.stream_url = stream_url.rstrip("/") if stream_url else None
+        self.fps = fps
+        self.source = "camera"
         self.cond = threading.Condition()
         self.frame = None
         self.frame_time = 0.0
@@ -209,7 +229,25 @@ class Camera:
             if not self.running or time.monotonic() - self.frame_time > 3:
                 fps = 0.0
             return {"running": self.running, "viewers": self.viewers,
-                    "fps": round(fps, 1), "last_error": self.last_error}
+                    "fps": round(fps, 1), "last_error": self.last_error,
+                    "source": self.source if self.running else None}
+
+    def stream_up(self):
+        """True if the YouTube stream's camera process answers (it then holds the camera)."""
+        if not self.stream_url:
+            return False
+        try:
+            with urllib.request.urlopen(self.stream_url + "/status", timeout=2) as r:
+                return r.status == 200
+        except (OSError, ValueError):
+            return False
+
+    def still(self, timeout=20.0):
+        """The stream's full-resolution still, or None if the stream isn't up."""
+        if not self.stream_up():
+            return None
+        with urllib.request.urlopen(self.stream_url + "/still", timeout=timeout) as r:
+            return r.read()
 
     def close(self):
         """Stop the camera for good (server shutdown)."""
@@ -227,9 +265,55 @@ class Camera:
             with self.cond:
                 while not self._wanted():
                     self.cond.wait(1.0)
-            ok = self._run_once()
+            ok = self._run_from_stream() if self.stream_up() else self._run_once()
             if not ok:
                 time.sleep(3)  # e.g. camera busy: back off instead of spinning
+
+    def _run_from_stream(self):
+        """Poll the stream's /frame.jpg at self.fps while anyone wants frames."""
+        url = self.stream_url + "/frame.jpg"
+        log.info("the YouTube stream holds the camera: taking frames from %s", url)
+        with self.cond:
+            self.running = True
+            self.source = "stream"
+            # The stream's exposure has long settled, so its first frame will do.
+            self.started_at = time.monotonic() - self.warmup_s
+            self.frame_times.clear()
+        period = 1.0 / max(self.fps, 0.1)
+        failures = 0
+        got_frame = False
+        try:
+            while True:
+                with self.cond:
+                    if self.closing:
+                        return True
+                    if not self._wanted():
+                        log.info("no viewers for %.0f s, stopping", self.idle_s)
+                        return True
+                t0 = time.monotonic()
+                try:
+                    with urllib.request.urlopen(url, timeout=5) as r:
+                        jpeg = r.read()
+                    if jpeg.startswith(SOI):
+                        self._publish(jpeg)
+                        got_frame = True
+                        failures = 0
+                except (OSError, ValueError) as e:
+                    failures += 1
+                    if failures >= 3:
+                        # Stopped or restarting: the next round opens the camera
+                        # itself if the stream is still gone.
+                        log.warning("the stream's frames stopped: %s", e)
+                        with self.cond:
+                            self.last_error = f"the YouTube stream's frames stopped: {e}"
+                        return got_frame
+                time.sleep(max(0.0, period - (time.monotonic() - t0)))
+        finally:
+            with self.cond:
+                self.running = False
+                self.source = "camera"
+                self.started_at = float("inf")
+                self.cond.notify_all()
 
     def _run_once(self):
         log.info("starting: %s", " ".join(self.cmd))
@@ -363,6 +447,19 @@ def make_handler(camera, info):
                     self._send(503, msg.encode(), "text/plain; charset=utf-8")
                 else:
                     self._send(200, jpeg, "image/jpeg")
+            elif path == "/still.jpg":
+                # Full resolution from the stream's camera process; a snapshot
+                # from the camera itself when the stream isn't running.
+                try:
+                    jpeg = camera.still() or camera.snapshot()
+                except (OSError, ValueError) as e:
+                    jpeg, err = None, f"the stream's still failed: {e}"
+                else:
+                    err = camera.status()["last_error"] or "no frame from the camera"
+                if jpeg is None:
+                    self._send(503, err.encode(), "text/plain; charset=utf-8")
+                else:
+                    self._send(200, jpeg, "image/jpeg")
             elif path == "/stream.mjpg":
                 self._stream()
             else:
@@ -431,13 +528,18 @@ def main(argv=None):
                    default=env("DECKCAM_ROTATE180", "") not in ("", "0", "false"))
     p.add_argument("--idle", type=float, default=float(env("DECKCAM_IDLE_S", "10")),
                    help="seconds to keep the camera running after the last viewer leaves")
+    p.add_argument("--stream-url", default=env("DECKCAM_STREAM_URL", ""),
+                   help="the YouTube stream's picam_source.py (e.g. http://127.0.0.1:8081): "
+                        "take frames from it while it holds the camera")
     p.add_argument("-v", "--verbose", action="store_true")
     args = p.parse_args(argv)
 
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(levelname)s %(message)s")
-    camera = Camera(build_command(args), idle_s=args.idle)
-    info = {"width": args.width, "height": args.height, "mode": args.mode}
+    camera = Camera(build_command(args), idle_s=args.idle,
+                    stream_url=args.stream_url or None, fps=args.fps)
+    info = {"width": args.width, "height": args.height, "mode": args.mode,
+            "stream_url": args.stream_url or None}
     server = http.server.ThreadingHTTPServer((args.host, args.port),
                                              make_handler(camera, info))
     server.daemon_threads = True

@@ -29,6 +29,18 @@ device.py runs this in place of rpicam-vid when my_secrets.py has CAMERA_SOURCE 
 under the system python3, which has picamera2 (device.py's venv doesn't). By hand, off-air:
 
     python3 picam_source.py --size 1920x1440 --framerate 3 > /dev/null
+
+CubXL additions (digital-alloy-lab#314), all optional, so the OT-2 lid camera's command line
+still means the same:
+
+    --camera N            which camera (rpicam-hello --list-cameras numbering), default 0
+    --lens-position D     fix the focus at D dioptres (1 / distance in m); for an autofocus
+                          camera (Camera Module 3) that should not refocus on whatever passes
+                          under it, like the CubXL's gantry head
+    --autofocus           continuous autofocus instead
+    /frame.jpg            the latest stream frame as a JPEG, cheap enough to poll many times a
+                          second. deckcam.py uses it for its live view while the stream holds
+                          the camera; /still stays the full-resolution picture.
 """
 from __future__ import annotations
 
@@ -46,7 +58,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
 
 import numpy as np
-from libcamera import ColorSpace, Transform
+import simplejpeg
+from libcamera import ColorSpace, Transform, controls
 from picamera2 import MappedArray, Picamera2
 
 # Metadata worth keeping with a still (the rest is ISP detail).
@@ -95,6 +108,16 @@ def slim(meta: dict) -> dict:
     return {k: meta[k] for k in META_KEYS if k in meta}
 
 
+def i420_jpeg(frame: np.ndarray, w: int, h: int, quality: int) -> bytes:
+    """JPEG of a tightly packed I420 frame. The frames are full-range sYCC, which is what JPEG's
+    YCbCr is, so the planes go in as they are."""
+    cw, ch = w // 2, h // 2
+    y = frame[: w * h].reshape(h, w)
+    u = frame[w * h: w * h + cw * ch].reshape(ch, cw)
+    v = frame[w * h + cw * ch: w * h + 2 * cw * ch].reshape(ch, cw)
+    return simplejpeg.encode_jpeg_yuv_planes(y, u, v, quality=quality)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--size", default="1920x1440", help="stream frames, WIDTHxHEIGHT")
@@ -106,6 +129,11 @@ def main() -> int:
     ap.add_argument("--port", type=int, default=8081)
     ap.add_argument("--quality", type=int, default=93, help="JPEG quality of stills")
     ap.add_argument("--overlay-file", help="write the centre focus score here once a frame")
+    ap.add_argument("--camera", type=int, default=0, help="camera number, as rpicam-hello lists them")
+    focus = ap.add_mutually_exclusive_group()
+    focus.add_argument("--lens-position", type=float, default=None,
+                       help="fixed focus, in dioptres (1 / distance in m)")
+    focus.add_argument("--autofocus", action="store_true", help="continuous autofocus")
     args = ap.parse_args()
 
     # Frames go to the original stdout and nothing else does: our prints, picamera2's warnings
@@ -126,7 +154,7 @@ def main() -> int:
 
     signal.signal(signal.SIGTERM, on_term)
 
-    picam2 = Picamera2()
+    picam2 = Picamera2(args.camera)
     picam2.options["quality"] = args.quality
     config = picam2.create_video_configuration(
         main={"size": still, "format": "YUV420"},
@@ -142,11 +170,24 @@ def main() -> int:
     picam2.configure(config)
     actual = picam2.camera_configuration()
     stride = actual["lores"]["stride"]
-    print(f"picam_source: main {actual['main']['size']}, lores {actual['lores']['size']} "
+    print(f"picam_source: camera {args.camera} ({picam2.camera_properties.get('Model')}), "
+          f"main {actual['main']['size']}, lores {actual['lores']['size']} "
           f"(stride {stride}), sensor {actual['sensor']}, {args.framerate} fps", flush=True)
+    if "AfMode" in picam2.camera_controls:
+        if args.autofocus:
+            picam2.set_controls({"AfMode": controls.AfModeEnum.Continuous})
+            print("picam_source: continuous autofocus", flush=True)
+        elif args.lens_position is not None:
+            picam2.set_controls({"AfMode": controls.AfModeEnum.Manual,
+                                 "LensPosition": args.lens_position})
+            print(f"picam_source: focus fixed at {args.lens_position} dioptres", flush=True)
+    elif args.autofocus or args.lens_position is not None:
+        print("picam_source: this camera has no focus control; ignoring the focus setting",
+              flush=True)
 
     state = {"started": time.time(), "frames": 0, "dropped": 0, "stills": 0, "last_still": None,
-             "focus": None, "meta": {}}
+             "focus": None, "meta": {}, "frame_jpegs": 0}
+    latest = {"frame": None}  # the newest stream frame, packed I420, for /frame.jpg
     stamps: deque[float] = deque(maxlen=30)
     best: deque[tuple[float, float]] = deque()
     lock = threading.Lock()
@@ -194,6 +235,16 @@ def main() -> int:
                     return
                 self.reply(200, job["jpeg"], "image/jpeg",
                            {"X-Still-Metadata": json.dumps(job["meta"], default=str)})
+            elif path in ("/frame", "/frame.jpg"):
+                with lock:
+                    frame = latest["frame"]
+                if frame is None:
+                    self.reply(503, b"no frame yet\n", "text/plain")
+                    return
+                jpeg = i420_jpeg(frame, w, h, 80)
+                with lock:
+                    state["frame_jpegs"] += 1
+                self.reply(200, jpeg, "image/jpeg", {"Cache-Control": "no-store"})
             elif path == "/status":
                 with lock:
                     s = dict(state)
@@ -204,7 +255,7 @@ def main() -> int:
                          focus_grid=f"{GRID}x{GRID} patches of {PATCH[0]}x{PATCH[1]} full-resolution px")
                 self.reply(200, (json.dumps(s, default=str, indent=1) + "\n").encode(), "application/json")
             else:
-                self.reply(404, b"try /still or /status\n", "text/plain")
+                self.reply(404, b"try /still, /frame.jpg or /status\n", "text/plain")
 
     def serve():
         for attempt in range(10):
@@ -267,6 +318,7 @@ def main() -> int:
                 state["focus"] = {"centre": centre, "best_2min": max(v for _, v in best), "grid": grid}
                 state["meta"] = slim(meta)
                 stamps.append(now)
+                latest["frame"] = frame
             if args.overlay_file:
                 tmp = args.overlay_file + ".tmp"
                 with open(tmp, "w") as f:

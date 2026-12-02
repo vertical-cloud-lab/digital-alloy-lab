@@ -1,8 +1,10 @@
 [Unit]
 Description=Start a fresh YouTube broadcast (restart device.service) so no broadcast runs past YouTube's 12 h archive limit
-# The other stream-cam Pis reboot at 05:00, 13:00 and 21:00 for this. This Pi
-# also runs CubOS and the OT-2 link, so only the stream is restarted.
+# The Zero 2 W stream cams reboot at 05:00, 13:00 and 21:00 for this. The CubXL
+# Pi also runs the CubXL, the OT-2 link and the EZstat link, so only the stream
+# is restarted, as on the OT-2 lid camera's Pi until 2026-10-19 (byu-vcl#234).
+# try-restart: a stream someone stopped on purpose stays stopped.
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/systemctl restart device.service
+ExecStart=/usr/bin/systemctl try-restart device.service
