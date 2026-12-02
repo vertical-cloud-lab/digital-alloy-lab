@@ -70,6 +70,14 @@ and `make_media.py` give their recipes.
   them equal to a NumPy port to within 1e-16. The optimum and the best score among alloys the
   screen passes, at &kappa; = 0, 0.01, ..., 1, are stored in the page;
   [`explorer_tables.py`](explorer_tables.py) recomputes them with SciPy from the same equations.
+- **The spend race** in *Does choosing the step pay?* draws the methods article's mean curves,
+  [`benchmarks/bofn-paper/paper-stats/curves.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/benchmarks/bofn-paper/paper-stats/curves.csv)
+  at `0719d0b`, from the same runs as `images/bofn_speedup.png`: eight policies at &kappa; = 0,
+  0.5 and 1 on a $1k grid, the means to 0.01 and the standard errors to 0.1 percentage points.
+  [`race_data.py`](race_data.py) rewrites them between the `RACE` markers. The four highlighted
+  policies use the first four slots of a categorical palette checked for colour-blind separation
+  (worst adjacent pair &Delta;E 11.8); three of them are under 3:1 contrast on white, so every
+  line also has a direct label, a tooltip row and a table row.
 - **The FLAIME stage-gate figure** is HTML and CSS, with its stages, counts and gates taken from
   [`edison-trajectories/subfig_stagegate.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/edison-trajectories/subfig_stagegate.py),
   panel (a) of the proposal's framework figure. It is labelled as a plan.
