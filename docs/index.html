@@ -629,7 +629,7 @@
   <div class="container">
     <h2>The vertical alloy lab, simulated first</h2>
         <div class="prose lead">
-      <p>The atomizer, the doser and the printers are meant to end up in one automated lab. In a vertical lab the instruments sit on trays in vertical lift modules, tall automated shelving that brings a tray to its opening, and UR12e arms on MiR250 mobile bases carry samples between them, so the lab grows upward instead of across the floor. Mobile robots already work in chemistry labs built for people (<a class="ref" href="https://doi.org/10.1038/s41586-020-2442-2">Burger et al. 2020</a>; <a class="ref" href="https://doi.org/10.1038/s41586-024-08173-7">Dai et al. 2024</a>), and the A-Lab made 41 new inorganic compounds in 17 days of continuous operation (<a class="ref" href="https://doi.org/10.1038/s41586-023-06734-w">Szymanski et al. 2023</a>). None of the vertical lab has been bought, so it is built first as a digital twin: a simulation of every station, queue, breakdown and purchase, run by the same optimizers as the synthetic network above and on the same random seeds as a conventional lab, so that the two can be compared like with like (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276">#276</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/405">byu-vcl #405</a>).</p>
+      <p>The atomizer, the doser and the printers are meant to end up in one automated lab. In a vertical lab the instruments sit on trays in vertical lift modules, tall automated shelving that brings a tray to its opening, and UR12e arms on MiR250 mobile bases carry samples between them, so the lab grows upward instead of across the floor. Mobile robots already work in chemistry labs built for people (<a class="ref" href="https://doi.org/10.1038/s41586-020-2442-2">Burger et al. 2020</a>; <a class="ref" href="https://doi.org/10.1038/s41586-024-08173-7">Dai et al. 2024</a>), and the A-Lab reported 41 new inorganic compounds from 17 days of continuous operation (<a class="ref" href="https://doi.org/10.1038/s41586-023-06734-w">Szymanski et al. 2023</a>), though a reanalysis questioned how many were new (<a class="ref" href="https://doi.org/10.1103/PRXEnergy.3.011002">Leeman et al. 2024</a>). None of the vertical lab has been bought, so it is built first as a digital twin: a simulation of every station, queue, breakdown and purchase, run by the same optimizers as the synthetic network above and on the same random seeds as a conventional lab, so that the two can be compared like with like (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276">#276</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/405">byu-vcl #405</a>).</p>
     </div>
     <figure class="mid">
       <div class="embed">
@@ -638,7 +638,7 @@
           <span class="play" aria-hidden="true"></span>
         </button>
       </div>
-      <figcaption><span class="tag sim">Simulation</span><b>Two simulated years of alloy discovery, from the day the money arrives.</b> One continuous replay, day 0 to day 730, on one seed of 16 (the median one), with the conventional lab's run on the same seed dashed in every plot. Parts of the lab stay see-through until the twin has them working, the space on day 67 and the automated cell on day 161, and experiments go to partners until then. A segment compares floor space at matched capacity: the lift modules' 45 trays laid out flat would need 6,192 square feet, against 3,029 stacked. The real atomizer footage in it is from aluminum runs only. Round 5 preview, 19&nbsp;min 54&nbsp;s, to be re-rendered from round 6 (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/428">byu-vcl #428</a>).</figcaption>
+      <figcaption><span class="tag sim">Simulation</span><b>Two simulated years of alloy discovery, from the day the money arrives.</b> One continuous replay, day 0 to day 730, on one seed of 16 (the median one), with the conventional lab's run on the same seed dashed in every plot. Parts of the lab stay see-through until the twin has them working, the space on day 67 and the automated cell on day 161, and experiments go to partners until then. A segment compares floor space at matched capacity: the lift modules' 45 trays laid out flat would need 6,192 square feet, against 3,029 stacked. The real atomizer footage in it is from aluminum runs only. Round 5 preview, 20&nbsp;min, to be re-rendered from round 6 (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/428">byu-vcl #428</a>).</figcaption>
     </figure>
     <h3>What the twin says so far</h3>
     <div class="prose">
@@ -667,7 +667,7 @@
             <span class="play" aria-hidden="true"></span>
           </button>
         </div>
-        <figcaption><span class="tag render">Render</span><b>A walk through the lab model.</b> The alloy route tray by tray, from the charge cup through melting and atomizing, sieving and printing, powder checks, testing, sample prep and the microscope, then what is new: the atomizer automated, services on every tray, safety equipment and floor cleaning, with a few seconds of the real atomizer. 3&nbsp;min 37&nbsp;s (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/390">byu-vcl #390</a>).</figcaption>
+        <figcaption><span class="tag render">Render</span><b>A walk through the lab model.</b> The alloy route tray by tray, from the charge cup through melting and atomizing, sieving and printing, powder checks, testing, sample prep and the microscope, then what is new: the atomizer automated, services on every tray, safety equipment and floor cleaning, with a few seconds of the real atomizer. 3&nbsp;min 38&nbsp;s (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/390">byu-vcl #390</a>).</figcaption>
       </figure>
       <figure>
         <div class="embed">
@@ -782,35 +782,240 @@
 <section id="related">
   <div class="container">
     <h2>Related projects</h2>
-    <!-- RELATED-SECTION -->
+        <div class="grid">
+      <div class="card">
+        <h4><a href="https://vertical-cloud-lab.github.io/powder-doser/">Powder doser</a></h4>
+        <p>The open-source, 3D-printed doser that weighs each charge's additions into its cup: 13 powders tested, with 1&nbsp;g doses within &plusmn;5% on seven of them.</p>
+        <p class="meta">Project page</p>
+      </div>
+      <div class="card">
+        <h4><a href="https://github.com/vertical-cloud-lab/byu-vcl">Vertical Cloud Lab</a></h4>
+        <p>The vertical lab's 3-D model, the digital twin's rounds and videos, and the atomizer's training animations.</p>
+        <p class="meta">Repository</p>
+      </div>
+      <div class="card">
+        <h4><a href="https://github.com/vertical-cloud-lab/robot-arms">Robot arms</a></h4>
+        <p>A 6-DOF arm cell with wrist cameras, mounts and a reliability campaign: the first arm work toward a lab that tends itself.</p>
+        <p class="meta">Repository</p>
+      </div>
+      <div class="card">
+        <h4><a href="https://github.com/vertical-cloud-lab/caliber">CALIBER</a></h4>
+        <p>Quantitative EDS with standards, to measure what is actually in a new alloy's powder.</p>
+        <p class="meta">Repository</p>
+      </div>
+      <div class="card">
+        <h4><a href="https://vertical-cloud-lab.github.io/tensegrity-optimization/">Tensegrity optimization</a></h4>
+        <p>Another of the lab's closed loops: drop tests drive Bayesian optimization of tensegrity-inspired structures printed from PLA and TPU.</p>
+        <p class="meta">Project page</p>
+      </div>
+      <div class="card">
+        <h4><a href="https://sgbaird.github.io/mrs-2026/">MRS Fall 2026 resources</a></h4>
+        <p>Everything from the talk at the top of this page, gathered on one page: the agent threads it shows, the projects and the code.</p>
+        <p class="meta">Talk page</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section id="future" class="light">
   <div class="container">
     <h2>Future work</h2>
-    <!-- FUTURE-SECTION -->
+        <div class="prose lead">
+      <p>The next steps are about getting one aluminum alloy all the way around the loop, in the lab's own powder, and then making the loop run with fewer people in it. Each step has a thread.</p>
+    </div>
+    <h3>Robots that tend the atomizer</h3>
+    <div class="clips">
+      <figure>
+        <div class="embed">
+          <button class="yt" type="button" data-id="60cEq9odW8s" data-start="0" aria-label="Play: Vertical cloud lab, automating the atomizer, the turnaround after a run (3-D animation)">
+            <img src="static/images/yt_atom_auto.jpg" alt="" loading="lazy" width="1280" height="720">
+            <span class="play" aria-hidden="true"></span>
+          </button>
+        </div>
+        <figcaption><span class="tag render">Render</span><b>The turnaround after a run, done by two mobile arms.</b> Every step of the atomizer's turnaround that a person now does by hand, worked out as robot steps from the lab's own procedure and animated with two UR arms on MiR250 bases: the plate swap, the crucible change, the vacuum, the powder container, the latch and the viewport cameras. The arms' step times are estimates, not measurements. 16&nbsp;min (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/353">byu-vcl #353</a>).</figcaption>
+      </figure>
+      <div class="prose">
+        <p>The vertical lab's plan is that the arms do the repetitive work around the atomizer, the doser and the printers while people set the goals and handle what goes wrong. The twin says that tending the crucible around the clock would more than double the atomizer's throughput, from 0.91 to 2.0 alloys a day (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/332">byu-vcl #332</a>). Before that is worth building, the model's guesses need measurements:</p>
+        <ul>
+          <li><b>Time the real cycle:</b> the atomizer's turnaround from one composition to the next, step by step (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/332">byu-vcl #332</a>).</li>
+          <li><b>Time a mobile arm at an instrument:</b> dock one MiR250 with a UR arm at a bench and time the load (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/410">byu-vcl #410</a>).</li>
+          <li><b>Give the arms eyes:</b> cameras on two sides and a mast of each mobile manipulator (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/364">byu-vcl #364</a>).</li>
+          <li><b>Run the whole cycle around the clock,</b> doser to atomizer to printer, first as an animation (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/444">byu-vcl #444</a>).</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Next steps, each with a thread</h3>
+    <div class="grid">
+      <div class="card"><h4>Print the lab's own powder</h4><p>Take powder from the atomizer to the Aconity MIDI at Utah, so one material goes around the whole loop. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/138#issuecomment-6353376533">#138</a></p></div>
+      <div class="card"><h4>A repeatability baseline</h4><p>Repeat atomizer runs at fixed settings, then make AlSi10Mg and Scalmalloy in house and print them against the same alloys bought from suppliers. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353392941">#159</a></p></div>
+      <div class="card"><h4>The first alloy campaign</h4><p>Thermo-Calc modelling picks the compositions, and 36 aluminum runs look for an alloy that beats AlSi10Mg while using fewer critical minerals than Scalmalloy. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a></p></div>
+      <div class="card"><h4>The M2 pilot</h4><p>Print the 42 walls on BYU's Concept Laser M2 and section them, to check the melt-pool model before it guides aluminum. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/243">#243</a></p></div>
+      <div class="card"><h4>Build the desktop printer</h4><p>Start with the fast track, a used laser and scan head on an optics bench, then the full design with its in-situ monitoring. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294">#294</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/270">#270</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/281">#281</a></p></div>
+      <div class="card"><h4>Safer powder handling</h4><p>An explosion-proof vacuum for fine aluminum powder, and a fix for the collection cup that failed. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/128">#128</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/139">#139</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269">#269</a></p></div>
+      <div class="card"><h4>A cell that machines charge cups</h4><p>Cups turned, washed and dried without a person, since each campaign alloy is melted from a cup filled with its additions. <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/367">byu-vcl #367</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/250">#250</a></p></div>
+      <div class="card"><h4>The corrosion screen</h4><p>Finish the CubXL corrosion station, then hand it vials with a robot arm, the first real arm in the vertical lab. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264">#264</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/180">#180</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/266">byu-vcl #266</a></p></div>
+      <div class="card"><h4>The methods paper</h4><p>BOFN and pKGFN on the synthetic network, with matched seeds and bootstrap intervals, and how to treat experiments that fail rather than being abandoned. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121">#121</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/274">#274</a></p></div>
+      <div class="card"><h4>A twin that has to predict</h4><p>Fit the twin on the first campaign, then score it on how well it predicts the second, and price used equipment from the real market in round 6. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120#issuecomment-7226072350">#120</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/424">byu-vcl #424</a></p></div>
+    </div>
+    <h3>Ideas we haven't started</h3>
+    <div class="prose">
+      <ul>
+        <li><b>Atomizer to printer, closed.</b> Atomize a candidate, print single tracks on the desktop printer, section them, and feed the melt-pool measurements back to the alloy model, with no step that needs a person.</li>
+        <li><b>The seawater screen as a node.</b> If the one-hour electrochemical screen tracks weeks of immersion, as the ONR proposal will test, it becomes a cheap node that BOFN can query before committing to the slow one.</li>
+        <li><b>The melt pool as a node.</b> Signals from the printer's monitoring could stop a bad print early, the way the crack screen stops a bad alloy, if they become one more node in the network (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/281">#281</a>).</li>
+        <li><b>An agent that watches the run.</b> Cameras already let an agent read the atomizer's control panel when asked. Reading them throughout a run could log every setting as it changes, and flag a pour that isn't making powder while there is still time to stop it, as on 13 November.</li>
+        <li><b>The twin as a public benchmark.</b> Release the clocked network and the twin's event logs as a benchmark for scheduling and planning in self-driving labs, where most benchmarks still count evaluations, not days or dollars.</li>
+        <li><b>Remote visitors.</b> A visitor runs a dose from a phone and watches the lab work in real time (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/437">byu-vcl #437</a>).</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section id="videos">
   <div class="container">
     <h2>Videos</h2>
-    <!-- VIDEOS-SECTION -->
+        <p class="note">Talks are on Sterling Baird's channel and the rest on the lab's. Unlisted videos are marked; renders and simulations are tagged.</p>
+    <h3>Making powder</h3>
+    <div class="grid">
+      <div class="card"><h4><a href="https://youtu.be/LpjXVa_TMXg">Every recorded step, part 1</a></h4><p>The machine, and before a run (3&nbsp;h&nbsp;20&nbsp;min); <a href="https://youtu.be/Nz2Y1O3ekfg">part 2</a>, during and after a run (3&nbsp;h&nbsp;29&nbsp;min).</p><p class="meta"><span class="tag real">Real</span> Unlisted</p></div>
+      <div class="card"><h4><a href="https://youtu.be/58wJ_Khwgyk">The first run, start to finish</a></h4><p>Training video 5, 29 Sep 2026 (1&nbsp;h&nbsp;19&nbsp;min).</p><p class="meta"><span class="tag real">Real</span> Unlisted</p></div>
+      <div class="card"><h4><a href="https://youtu.be/9kn-HhXCr1o">A full run, then consumables and plates</a></h4><p>Training video 9, 30 Sep 2026 (50&nbsp;min).</p><p class="meta"><span class="tag real">Real</span></p></div>
+      <div class="card"><h4><a href="https://youtu.be/t07lNjBmhRg">Four short tutorials</a></h4><p>The machine and how it works, then <a href="https://youtu.be/R2m-PynLxlE">before</a>, <a href="https://youtu.be/4MyqZakpCtc">during</a> and <a href="https://youtu.be/eNdmhnCl16s">after</a> a run (7 to 17&nbsp;min each).</p><p class="meta"><span class="tag real">Real</span> Unlisted</p></div>
+      <div class="card"><h4><a href="https://youtu.be/A9JGApq1X-A">Atomizing 630 bronze</a></h4><p>A phone at the chamber window during the 10 Nov 2026 run (1&nbsp;min).</p><p class="meta"><span class="tag real">Real</span></p></div>
+      <div class="card"><h4><a href="https://youtu.be/EG-Gd858JFg">The 5 Nov run</a></h4><p>Video 1 of the 5 Nov 2026 bronze run, ending with the melt and the pour (44&nbsp;min).</p><p class="meta"><span class="tag real">Real</span></p></div>
+      <div class="card"><h4><a href="https://youtu.be/2brsz-90seg">The 27 Oct run</a></h4><p>The atomizer's and furnace's ports during the best run so far (12&nbsp;min).</p><p class="meta"><span class="tag real">Real</span></p></div>
+      <div class="card"><h4><a href="https://youtu.be/DWH1CEygsTI">Gas wash, melt and pour</a></h4><p>Video 3 of the 6 Oct 2026 aluminum run; <a href="https://youtu.be/dnPs56DPt6I">video 2</a> covers the furnace and the ultrasonic scan, and <a href="https://youtu.be/2sNAJX89b6s">video 1</a> the paperwork.</p><p class="meta"><span class="tag real">Real</span></p></div>
+      <div class="card"><h4><a href="https://youtu.be/qYyT39D5Yzo">The first run on our own</a></h4><p>Startup, plates and loading (2 Oct 2026, 22&nbsp;min).</p><p class="meta"><span class="tag real">Real</span></p></div>
+      <div class="card"><h4><a href="https://youtu.be/QXSj0j1OqL8">Preparing a charge</a></h4><p>Dosing Al&nbsp;4047 at the doser bench (30 Sep 2026); <a href="https://youtu.be/LSQmxwmlTkQ">drilling a graphite nozzle</a> the same day, and <a href="https://youtu.be/z6rwmQW_3Vg">turning charge cups</a> on the lathe (26 Sep).</p><p class="meta"><span class="tag real">Real</span></p></div>
+      <div class="card"><h4><a href="https://youtu.be/Kv9DT3Vo0GE">Installing the atomizer</a></h4><p>The enclosure under construction (1 Sep 2026), <a href="https://youtu.be/07QOPRHIEvw">the machine in it</a> (3 Sep), and <a href="https://youtu.be/2wMgeI-E7zw">a walk-around of the utilities</a> at commissioning (28 Sep).</p><p class="meta"><span class="tag real">Real</span></p></div>
+      <div class="card"><h4><a href="https://youtu.be/LfEAPJNBUk8">Eight standard powder tests</a></h4><p>Flow, density, angle of repose, size, moisture and shear, animated (28 Nov 2026).</p><p class="meta"><span class="tag render">Render</span></p></div>
+    </div>
+    <h3>The desktop LPBF printer</h3>
+    <div class="grid">
+      <div class="card"><h4><a href="https://youtu.be/X_4BOucR8GU">CAD build animation, version 4</a></h4><p>30 Nov 2026 (2&nbsp;min 54&nbsp;s); earlier: <a href="https://youtu.be/ZGwjNoBWEmw">1</a>, <a href="https://youtu.be/13vLrdFv0to">2</a>, <a href="https://youtu.be/54KqThbeVOg">3</a>.</p><p class="meta"><span class="tag render">Render</span></p></div>
+      <div class="card"><h4><a href="https://youtu.be/kdaj7jzdJyI">The fast track</a></h4><p>One machine grown from an optics bench to a vacuum-cube LPBF (27 Nov 2026, 6&nbsp;min).</p><p class="meta"><span class="tag render">Render</span></p></div>
+      <div class="card"><h4><a href="https://youtu.be/s2SrsYvCxkE">Built by two mobile arms</a></h4><p>A planning study: two UR arms on MiR250 bases machine, assemble and install the printer (27 Nov 2026, 40&nbsp;min).</p><p class="meta"><span class="tag render">Render</span></p></div>
+    </div>
+    <h3>The vertical lab and its twin</h3>
+    <div class="grid">
+      <div class="card"><h4><a href="https://youtu.be/Ty6njW-GF74">Two simulated years of alloy discovery</a></h4><p>From the day the money arrives, on one seed, both labs side by side; round 5 preview (27 Nov 2026, 20&nbsp;min).</p><p class="meta"><span class="tag sim">Simulation</span> Unlisted</p></div>
+      <div class="card"><h4><a href="https://youtu.be/b3kamYpyCpo">The vertical cloud lab, November 2026</a></h4><p>The alloy route, what's new, and the digital twin (28 Nov 2026, 3&nbsp;min 38&nbsp;s).</p><p class="meta"><span class="tag render">Render</span></p></div>
+      <div class="card"><h4><a href="https://youtu.be/60cEq9odW8s">Automating the atomizer</a></h4><p>The turnaround after a run, by two mobile arms (19 Nov 2026, 16&nbsp;min).</p><p class="meta"><span class="tag render">Render</span> Unlisted</p></div>
+      <div class="card"><h4><a href="https://youtu.be/sYAtdW0rxBI">A simulated arm at three lab jobs</a></h4><p>Print removal, an auger swap and an atomizer charge, by an agent driving a simulated PiPER (28 Nov 2026, 15&nbsp;min). More in <a href="https://github.com/vertical-cloud-lab/robot-arms">robot-arms</a>.</p><p class="meta"><span class="tag sim">Simulation</span></p></div>
+    </div>
+    <h3>Talks</h3>
+    <div class="grid">
+      <div class="card"><h4><a href="https://youtu.be/eUNQRj4TdqA">MRS Fall 2026</a></h4><p>Agentic Lifestyles for Materials Research in the Era of AI (invited, 30 Nov 2026, 44&nbsp;min).</p></div>
+      <div class="card"><h4><a href="https://youtu.be/YmvaeqOQAU4">MS&amp;T 2026</a></h4><p>Let's discover stronger aerospace alloys 10x faster with AI at a tenth of the cost (26&nbsp;min). The clocked benchmark above tests that goal: about 3&times;, for about 2.5&times; the money.</p></div>
+      <div class="card"><h4><a href="https://youtu.be/6uJP2CKMbEM">MRS Fall 2025</a></h4><p>Towards an Autonomous Vertical Cloud Lab for Additively Manufactured Aerospace Alloys (26&nbsp;min).</p></div>
+    </div>
   </div>
 </section>
 
 <section id="abstracts" class="light">
   <div class="container narrow">
     <h2>Abstracts and documents</h2>
-    <!-- ABSTRACTS-SECTION -->
+        <div class="prose">
+      <ul>
+        <li><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/tms-2027-ultrasonic-atomization-abstract.md">Optimizing ultrasonic atomization parameters for supply-chain-resilient aluminum powders in laser powder bed fusion</a>. TMS 2027, Atomization and Powder Metallurgy for Advanced Applications.</li>
+        <li><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/tms-2027-lpbf-process-parameter-optimization-abstract.md">Accelerated, transfer-aware optimization of LPBF process parameters</a>: Thermo-Calc printability maps, Bayesian optimization and an LLM agent, across a wide aluminum composition space and several machines. TMS 2027.</li>
+        <li><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/102">Compositional analysis of AM powders and prints</a>. TMS 2027.</li>
+        <li><a href="https://youtu.be/eUNQRj4TdqA">Agentic lifestyles for materials research in the era of AI</a>. Invited talk, MRS Fall Meeting 2026, Boston (MT03.02.02); <a href="https://sgbaird.github.io/mrs-2026/">resources</a>.</li>
+        <li><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/literature-search-synthesis.md">Literature synthesis</a>: self-driving labs, powder production, CALPHAD for AM, digital twins, and function networks for Bayesian optimization; and <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/bofn-llm-bo-synthesis.md">BOFN and LLM-guided optimization</a>.</li>
+        <li>In preparation: the BOFN methods paper (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121">#121</a>) and an article for an <i>Advanced Materials</i> collection (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120">#120</a>).</li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section id="refs">
   <div class="container narrow">
     <h2>References</h2>
-    <!-- REFS-SECTION -->
+        <p class="note">Papers this work builds on, most from the self-driving-lab literature. Citations in the text link straight to the paper. The list grew from two <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/main/outputs/issue-313-dal-page">Edison literature searches</a> run for this page, and every DOI was checked against Crossref on 2 December 2026.</p>
+    <h3>Self-driving labs, and how to benchmark them</h3>
+    <ul class="refs">
+      <li><a href="https://doi.org/10.1038/s44160-022-00231-0">Abolhasani and Kumacheva 2023</a>. The rise of self-driving labs in chemical and materials sciences. <i>Nature Synthesis</i> 2, 483-492. <span class="why">A short review of the field.</span></li>
+      <li><a href="https://doi.org/10.1021/acs.chemrev.4c00055">Tom et al. 2024</a>. Self-driving laboratories for chemistry and materials science. <i>Chemical Reviews</i> 124, 9633-9732. <span class="why">The long review, and the acceleration factor FLAIME promises to report.</span></li>
+      <li><a href="https://doi.org/10.1016/j.trechm.2019.02.007">H&auml;se et al. 2019</a>. Next-generation experimentation with self-driving laboratories. <i>Trends in Chemistry</i> 1, 282-291. <span class="why">An early statement of the idea.</span></li>
+      <li><a href="https://doi.org/10.1016/j.matt.2021.06.036">Stach et al. 2021</a>. Autonomous experimentation systems for materials development: a community perspective. <i>Matter</i> 4, 2702-2726. <span class="why">Where autonomy in materials stood, and what it lacked.</span></li>
+      <li><a href="https://doi.org/10.1038/s41467-025-59231-1">Canty et al. 2025</a>. Science acceleration and accessibility with self-driving labs. <i>Nature Communications</i> 16, 3856. <span class="why">What self-driving labs speed up, and who gets to use them.</span></li>
+      <li><a href="https://doi.org/10.1039/C9SC05999G">Rohr et al. 2020</a>. Benchmarking the acceleration of materials discovery by sequential learning. <i>Chemical Science</i> 11, 2696-2706. <span class="why">How to measure a speed-up, as in the benchmarks above.</span></li>
+      <li><a href="https://doi.org/10.1038/s41467-024-45569-5">Volk and Abolhasani 2024</a>. Performance metrics to unleash the power of self-driving labs in chemistry and materials science. <i>Nature Communications</i> 15, 1378. <span class="why">Which numbers a self-driving lab should report.</span></li>
+      <li><a href="https://doi.org/10.1039/d5dd00337g">Adesiji et al. 2026</a>. Benchmarking self-driving labs. <i>Digital Discovery</i> 5, 14-27. <span class="why">Acceleration and enhancement factors across published campaigns.</span></li>
+      <li><a href="https://doi.org/10.1088/2632-2153/abedc8">H&auml;se et al. 2021</a>. Olympus: a benchmarking framework for noisy optimization and experiment planning. <i>Machine Learning: Science and Technology</i> 2, 035021. <span class="why">Benchmarks with experimental noise built in.</span></li>
+      <li><a href="https://doi.org/10.1002/cmtd.202000051">Felton et al. 2021</a>. Summit: benchmarking machine learning methods for reaction optimisation. <i>Chemistry-Methods</i> 1, 116-122. <span class="why">Simulated benchmarks for choosing an optimizer before running experiments.</span></li>
+    </ul>
+    <h3>Function networks and cost-aware Bayesian optimization</h3>
+    <ul class="refs">
+      <li><a href="https://proceedings.mlr.press/v97/astudillo19a.html">Astudillo and Frazier 2019</a>. Bayesian optimization of composite functions. <i>Proceedings of the 36th International Conference on Machine Learning</i>, PMLR 97. <span class="why">Modelling the steps inside an objective instead of only its output.</span></li>
+      <li><a href="https://arxiv.org/abs/2112.15311">Astudillo and Frazier 2021</a>. Bayesian optimization of function networks. <i>Advances in Neural Information Processing Systems</i> 34 (arXiv:2112.15311). <span class="why">BOFN, the method behind the alloy search's network of steps.</span></li>
+      <li><a href="https://arxiv.org/abs/2201.00272">Astudillo and Frazier 2021</a>. Thinking inside the box: a tutorial on grey-box Bayesian optimization. <i>Winter Simulation Conference</i> (arXiv:2201.00272). <span class="why">Where function networks sit among grey-box methods.</span></li>
+      <li><a href="https://proceedings.mlr.press/v235/buathong24a.html">Buathong et al. 2024</a>. Bayesian optimization of function networks with partial evaluations. <i>Proceedings of the 41st International Conference on Machine Learning</i>, PMLR 235. <span class="why">pKGFN: run only the cheap first steps when that is worth more per dollar.</span></li>
+      <li><a href="https://doi.org/10.1039/d4dd00225c">Schoepfer et al. 2024</a>. Cost-informed Bayesian reaction optimization. <i>Digital Discovery</i> 3, 2289-2297. <span class="why">Putting the price of each experiment into the choice.</span></li>
+      <li><a href="https://doi.org/10.1093/bioinformatics/btab291">Frisby et al. 2021</a>. Asynchronous parallel Bayesian optimization for AI-driven cloud laboratories. <i>Bioinformatics</i> 37, i451-i459. <span class="why">Choosing new experiments while others are still running.</span></li>
+      <li><a href="https://doi.org/10.1038/s41524-023-01006-7">Khatamsaz et al. 2023</a>. Bayesian optimization with active learning of design constraints using an entropy-based approach. <i>npj Computational Materials</i> 9, 49. <span class="why">Learning which alloys are feasible while searching for good ones.</span></li>
+      <li><a href="https://doi.org/10.1557/s43578-024-01489-0">Sundar et al. 2025</a>. CALPHAD-based Bayesian optimization to accelerate alloy discovery for high-temperature applications. <i>Journal of Materials Research</i> 40, 112-122. <span class="why">CALPHAD inside the optimization loop.</span></li>
+    </ul>
+    <h3>Closed loops and autonomous labs</h3>
+    <ul class="refs">
+      <li><a href="https://doi.org/10.1126/sciadv.aaz8867">MacLeod et al. 2020</a>. Self-driving laboratory for accelerated discovery of thin-film materials. <i>Science Advances</i> 6, eaaz8867. <span class="why">A modular robot and optimizer loop over both composition and processing.</span></li>
+      <li><a href="https://doi.org/10.1038/s41467-020-19597-w">Kusne et al. 2020</a>. On-the-fly closed-loop materials discovery via Bayesian active learning. <i>Nature Communications</i> 11, 5966. <span class="why">Characterization and active learning in one loop.</span></li>
+      <li><a href="https://doi.org/10.1038/s41586-023-06734-w">Szymanski et al. 2023</a>. An autonomous laboratory for the accelerated synthesis of novel materials. <i>Nature</i> 624, 86-91. <span class="why">Robots and AI making inorganic powders for weeks on end.</span></li>
+      <li><a href="https://doi.org/10.1103/PRXEnergy.3.011002">Leeman et al. 2024</a>. Challenges in high-throughput inorganic materials prediction and autonomous synthesis. <i>PRX Energy</i> 3, 011002. <span class="why">A reanalysis that questioned which of those compounds were new: a reminder to check what was made.</span></li>
+      <li><a href="https://doi.org/10.1039/d4dd00129j">Fei et al. 2024</a>. AlabOS: a Python-based reconfigurable workflow management framework for autonomous laboratories. <i>Digital Discovery</i> 3, 2275-2288. <span class="why">Scheduling many samples across shared instruments.</span></li>
+      <li><a href="https://doi.org/10.1126/science.adk9227">Strieth-Kalthoff et al. 2024</a>. Delocalized, asynchronous, closed-loop discovery of organic laser emitters. <i>Science</i> 384, eadk9227. <span class="why">One closed loop shared by labs in several countries.</span></li>
+      <li><a href="https://doi.org/10.1038/s41586-023-06792-0">Boiko et al. 2023</a>. Autonomous chemical research with large language models. <i>Nature</i> 624, 570-578. <span class="why">A language-model agent that planned and ran experiments.</span></li>
+      <li><a href="https://doi.org/10.1371/journal.pone.0229862">Roch et al. 2020</a>. ChemOS: an orchestration software to democratize autonomous discovery. <i>PLOS ONE</i> 15, e0229862. <span class="why">Software that ties instruments, optimizers and people together.</span></li>
+    </ul>
+    <h3>Printable aluminum alloys</h3>
+    <ul class="refs">
+      <li><a href="https://doi.org/10.1038/nature23894">Martin et al. 2017</a>. 3D printing of high-strength aluminium alloys. <i>Nature</i> 549, 365-369. <span class="why">Zirconium-based nucleants make crack-prone aluminum alloys printable.</span></li>
+      <li><a href="https://doi.org/10.1016/j.matdes.2016.11.040">Spierings et al. 2017</a>. Microstructural features of Sc- and Zr-modified Al-Mg alloys processed by selective laser melting. <i>Materials &amp; Design</i> 115, 52-63. <span class="why">The scandium alloys this search wants to need less of.</span></li>
+      <li><a href="https://doi.org/10.3390/ma12071007">Aversa et al. 2019</a>. New aluminum alloys specifically designed for laser powder bed fusion: a review. <i>Materials</i> 12, 1007. <span class="why">The alloy families written for LPBF so far.</span></li>
+      <li><a href="https://doi.org/10.1088/2631-7990/ad1657">Liu et al. 2024</a>. Alloy design for laser powder bed fusion additive manufacturing: a critical review. <i>International Journal of Extreme Manufacturing</i> 6, 022002. <span class="why">Design rules for printable alloys.</span></li>
+      <li><a href="https://doi.org/10.1016/j.jallcom.2023.171685">Mehta et al. 2023</a>. Advancing novel Al-Mn-Cr-Zr based family of alloys tailored for powder bed fusion-laser beam process. <i>Journal of Alloys and Compounds</i> 967, 171685. <span class="why">The Al-Mn-Cr-Zr family, one of FLAIME's starting systems.</span></li>
+      <li><a href="https://doi.org/10.1016/j.actamat.2020.07.014">Plotkowski et al. 2020</a>. Microstructure and properties of a high temperature Al-Ce-Mn alloy produced by additive manufacturing. <i>Acta Materialia</i> 196, 595-608. <span class="why">A cerium alloy that holds its strength when hot.</span></li>
+      <li><a href="https://doi.org/10.1016/j.addma.2020.101461">Glerum et al. 2020</a>. Synthesis of precipitation-strengthened Al-Sc, Al-Zr and Al-Sc-Zr alloys via selective laser melting of elemental powder blends. <i>Additive Manufacturing</i> 36, 101461. <span class="why">New compositions from blended elemental powders, without atomizing each one.</span></li>
+      <li><a href="https://doi.org/10.1002/adma.202509507">Taheri-Mousavi et al. 2026</a>. Additively manufacturable high-strength aluminum alloys with coarsening-resistant microstructures. <i>Advanced Materials</i> 38, e09507. <span class="why">Computation-led design of a printable high-strength aluminum alloy.</span></li>
+      <li><a href="https://doi.org/10.1016/j.actamat.2015.01.034">Kou 2015</a>. A criterion for cracking during solidification. <i>Acta Materialia</i> 88, 366-374. <span class="why">The cracking index behind the crack screen and FLAIME's thin-wall gate.</span></li>
+    </ul>
+    <h3>Designing alloys with CALPHAD and data</h3>
+    <ul class="refs">
+      <li><a href="https://doi.org/10.1016/j.mtla.2019.100574">Thapliyal et al. 2020</a>. An integrated computational materials engineering-anchored closed-loop method for design of aluminum alloys for additive manufacturing. <i>Materialia</i> 9, 100574. <span class="why">CALPHAD, printing and testing in one design loop.</span></li>
+      <li><a href="https://doi.org/10.1016/j.addma.2022.102876">Dreano et al. 2022</a>. Computational design of a crack-free aluminum alloy for additive manufacturing. <i>Additive Manufacturing</i> 55, 102876. <span class="why">Screening compositions for cracking before printing them.</span></li>
+      <li><a href="https://doi.org/10.1016/j.jmps.2025.106120">Glaser et al. 2025</a>. Computational design of additively manufacturable, cost-effective, high-strength aluminum alloys exploiting rapid solidification. <i>Journal of the Mechanics and Physics of Solids</i> 200, 106120. <span class="why">Cost as a design objective next to strength.</span></li>
+    </ul>
+    <h3>Critical minerals</h3>
+    <ul class="refs">
+      <li><a href="https://doi.org/10.3133/mcs2024">U.S. Geological Survey 2024</a>. <i>Mineral Commodity Summaries 2024</i>. <span class="why">The import-reliance numbers in the periodic table.</span></li>
+      <li><a href="https://doi.org/10.3390/su14137535">Graedel and Miatto 2022</a>. Alloy profusion, spice metals, and resource loss by design. <i>Sustainability</i> 14, 7535. <span class="why">Why small additions of scarce elements are hard to recover.</span></li>
+      <li><a href="https://doi.org/10.1111/jiec.12295">Panousi et al. 2016</a>. Criticality of seven specialty metals. <i>Journal of Industrial Ecology</i> 20, 837-853. <span class="why">How criticality is measured, scandium included.</span></li>
+    </ul>
+    <h3>Making powder</h3>
+    <ul class="refs">
+      <li><a href="https://doi.org/10.1016/j.addma.2024.104033">Priyadarshi et al. 2024</a>. New insights into the mechanism of ultrasonic atomization for the production of metal powders in additive manufacturing. <i>Additive Manufacturing</i> 83, 104033. <span class="why">How an ultrasonic atomizer makes powder, imaged in situ.</span></li>
+      <li><a href="https://doi.org/10.1016/j.matdes.2023.111907">Monti et al. 2023</a>. A new Al-Cu alloy for LPBF developed via ultrasonic atomization. <i>Materials &amp; Design</i> 229, 111907. <span class="why">A new printable aluminum alloy made the way this lab makes powder.</span></li>
+      <li><a href="https://doi.org/10.1007/s40964-023-00484-x">Gibbons et al. 2024</a>. Metal powder feedstock evaluation and management for powder bed fusion: a review of literature, standards, specifications and practices. <i>Progress in Additive Manufacturing</i> 9, 805-833. <span class="why">Which powder properties to measure, and to which standards.</span></li>
+    </ul>
+    <h3>Printing in a loop, and open printers</h3>
+    <ul class="refs">
+      <li><a href="https://doi.org/10.1146/annurev-matsci-080423-121436">Adapa et al. 2025</a>. Rapid development of metal additive manufacturing using artificial intelligence/machine learning and high-throughput material testing. <i>Annual Review of Materials Research</i> 55, 175-201. <span class="why">Small, fast tests and Bayesian optimization for metal printing.</span></li>
+      <li><a href="https://doi.org/10.1557/s43577-021-00051-1">Deneault et al. 2021</a>. Toward autonomous additive manufacturing: Bayesian optimization on a 3D printer. <i>MRS Bulletin</i> 46, 566-575. <span class="why">A printer tuned in a closed loop.</span></li>
+      <li><a href="https://doi.org/10.1126/sciadv.aaz1708">Gongora et al. 2020</a>. A Bayesian experimental autonomous researcher for mechanical design. <i>Science Advances</i> 6, eaaz1708. <span class="why">Printing and testing parts in a closed loop.</span></li>
+      <li><a href="https://doi.org/10.1016/j.addma.2017.06.007">Bidare et al. 2017</a>. An open-architecture metal powder bed fusion system for in-situ process measurements. <i>Additive Manufacturing</i> 16, 177-185. <span class="why">A research printer built to be measured, like the desktop design.</span></li>
+      <li><a href="https://doi.org/10.1108/RPJ-12-2023-0422">Kjer et al. 2024</a>. Applying systems engineering principles to develop an open source laser based metal powder bed fusion system. <i>Rapid Prototyping Journal</i> 30, 1911-1928. <span class="why">An open-source metal LPBF machine.</span></li>
+    </ul>
+    <h3>Robots, simulators and low-cost labs</h3>
+    <ul class="refs">
+      <li><a href="https://doi.org/10.1038/s41586-020-2442-2">Burger et al. 2020</a>. A mobile robotic chemist. <i>Nature</i> 583, 237-241. <span class="why">A mobile arm working ordinary lab instruments, the idea behind the vertical lab.</span></li>
+      <li><a href="https://doi.org/10.1038/s41586-024-08173-7">Dai et al. 2024</a>. Autonomous mobile robots for exploratory synthetic chemistry. <i>Nature</i> 635, 890-897. <span class="why">Mobile robots sharing instruments with people.</span></li>
+      <li><a href="https://doi.org/10.1016/j.matt.2024.10.015">Darvish et al. 2025</a>. ORGANA: a robotic assistant for automated chemistry experimentation and characterization. <i>Matter</i> 8, 101897. <span class="why">An arm guided by vision that takes requests in plain language.</span></li>
+      <li><a href="https://doi.org/10.1109/IROS.2012.6386109">Todorov et al. 2012</a>. MuJoCo: a physics engine for model-based control. <i>IEEE/RSJ IROS</i>, 5026-5033. <span class="why">The simulator behind the arms' jobs at the printer.</span></li>
+      <li><a href="https://doi.org/10.1016/j.matt.2022.11.007">Baird and Sparks 2022</a>. What is a minimal working example for a self-driving laboratory? <i>Matter</i> 5, 4170-4178. <span class="why">The case for small, cheap self-driving labs.</span></li>
+      <li><a href="https://doi.org/10.1016/j.xpro.2023.102329">Baird and Sparks 2023</a>. Building a &ldquo;Hello World&rdquo; for self-driving labs: the closed-loop spectroscopy lab light-mixing demo. <i>STAR Protocols</i> 4, 102329. <span class="why">A self-driving lab that fits on a desk.</span></li>
+      <li><a href="https://doi.org/10.1039/D3DD00223C">Lo et al. 2024</a>. Review of low-cost self-driving laboratories in chemistry and materials science: the &ldquo;frugal twin&rdquo; concept. <i>Digital Discovery</i> 3, 842-868. <span class="why">Cheap platforms as testbeds for the software.</span></li>
+      <li><a href="https://doi.org/10.1039/D4DD00411F">Doloi et al. 2025</a>. Democratizing self-driving labs: advances in low-cost 3D printing for laboratory automation. <i>Digital Discovery</i> 4, 1685-1721. <span class="why">Printed parts for lab automation, like the doser.</span></li>
+    </ul>
   </div>
 </section>
 
