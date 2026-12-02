@@ -1,6 +1,6 @@
 # Mg LPBF, atomization (Edison LITERATURE_HIGH, success)
 
-Task `b06491c8-7fe0-4070-afee-1448093961c4`, submitted 2026-12-02T17:11:50Z, fetched 2026-12-02T17:31:30Z. Issue #319. Redacted: e-mails, phone numbers, download-IP stamps, partner-company co-authors.
+Task `b06491c8-7fe0-4070-afee-1448093961c4`, submitted 2026-12-02T17:11:50Z, fetched 2026-12-02T17:33:18Z. Issue #319. Redacted: e-mails, phone numbers, download-IP stamps, partner-company co-authors.
 
 <details><summary>Query</summary>
 
