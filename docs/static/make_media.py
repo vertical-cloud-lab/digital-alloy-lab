@@ -14,7 +14,8 @@ Needs gh, yt-dlp, ffmpeg (with libvidstab and libfreetype), Pillow and PyMuPDF.
 
 Assets reused unchanged from PR #315 (route_network, tensile, powder_sem, powder_psd, lpbf_section,
 lpbf_cfd, lathe_cups, pour_viz, lpbf_dem, talk_title, talk_vertical_lab) are built by that PR's own
-docs/static/make_media.py at eb953b0; see SOURCES.md.
+docs/static/make_media.py at eb953b0, and talk_remote_dose (the talk at 935 s) by the same file at
+7395a6b; see SOURCES.md.
 """
 import argparse
 import math
