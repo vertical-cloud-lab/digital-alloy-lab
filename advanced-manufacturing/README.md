@@ -52,8 +52,8 @@ fetches or wasn't opened. Everything else was read on the page or checked agains
 - **BYU already has part of a traditional-route line.** The proposal lists a 6-inch rolling mill, furnaces
   to 1600 °C (2500 °C in the PI's induction furnace), 100 and 20 kip frames and a Charpy tester. BYU's friction
   stir center adds a MELD additive friction stir deposition machine (solid-state AM).
-  - **Not found anywhere in Utah:** a Gleeble, a research foundry, VIM, an extrusion press, or a
-    sheet-formability tester.
+  - **Not found at BYU, Utah or USU:** a Gleeble, a research foundry, a VIM furnace for ingots, an extrusion
+    press, or a sheet-formability tester.
   - **Nearest verified Gleeble:** Colorado School of Mines (ASPPRC).
 - **Pilot scale is reachable through DOE labs, consortia and contract melters:**
   - **Ames MPC:** grams to 25 kg ingots, rolling, swaging and gas atomization, fee for service.
@@ -73,7 +73,8 @@ fetches or wasn't opened. Everything else was read on the page or checked agains
     bulk workflow found (RAP, BIRDSHOT) runs them by hand.
 - **Qualification sets the timeline, not discovery:**
   - MGI puts first use at 10–20 years after initial research.
-  - QuesTek's computationally designed M54 steel went from clean sheet to MMPDS in under six years.
+  - QuesTek's computationally designed M54 steel went from a clean-sheet design to flight qualification and
+    an MMPDS listing in under six years.
   - An MMPDS program for a printed superalloy (ABD-900AM) calls for 10 powder heats and 20 lots.
   - So the lab's job at scale is to hand over a ranked, de-risked alloy with its process window, not an
     allowable.
@@ -97,7 +98,7 @@ Every discovery step the lab runs now works on grams to about a kilogram of meta
 | Step | Scale now | Source |
 |---|---|---|
 | Ultrasonic atomization (AMAZEMET rePOWDER) | Charges of 169–180 g (Al) and 816–1,080 g (C63000 bronze). The best run, Oct 27, gave 984.6 g of powder below 250 µm, about 91 % of its charge. The Al runs so far made little powder. | [run table, PR 286](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/issue-219-20261125-2156/atomizer-runs/README.md) |
-| LPBF (Utah Aconity MIDI) | About 1 kg to fill the hopper | repo note citing byu-vcl issue 77 |
+| LPBF (Utah Aconity MIDI) | About 1 kg to fill the hopper | [PR 52 review replies](../edison-trajectories/pr52-followup/pr52-review-replies.md), citing byu-vcl issue 77 |
 | DED (Utah InssTek MX-Lab; Mines FormAlloy X2) | Single tracks, thin walls and small blocks on the MX-Lab; larger deposits on the X2, which takes about 2 kg to fill its hoppers | [#317 campaign plan](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/issue-317-20261202-1704/insitu-ded-campaign/README.md) |
 | Arc melting (Utah, Sparks group) | Master alloys from powder. AMAZEMET advised an arc melter over the induction furnace for this | [#153](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/153) |
 
@@ -122,7 +123,7 @@ also lists friction stir welding and refill friction stir spot welding machines
 |---|---|---|---|---|
 | **0. Computation** | none | CALPHAD (Scheil freezing range, solvus–solidus window, cracking indices), casting and forming simulation | which routes an alloy could take, and its heat-treatment window | anything about defects |
 | **1. Discovery** | 0.5–50 g | arc buttons, DSC, single tracks, small atomizer lots | phases, hardness, aging response, printability | castability, workability, defect populations |
-| **2. Screening** | 0.2–10 kg | atomizer lots (0.2–1 kg) for LPBF or DED coupons; book, wedge and step molds; suction-cast or swaged rod; Gleeble cylinders; lab rolling | tensile ranking, cooling-rate sensitivity, hot-tearing ranking, hot-working window, strength of lab sheet (within about 10 % of production in RAP) | texture, r-value and earing; inclusion-controlled fatigue and toughness; production yield |
+| **2. Screening** | 0.2–10 kg | atomizer lots (0.2–1 kg) for LPBF or DED coupons; book, wedge and step molds; suction-cast or swaged rod; Gleeble cylinders; lab rolling | tensile ranking, cooling-rate sensitivity, hot-tearing ranking, hot-working window, strength of lab sheet (within about 10 % of conventionally processed sheet in RAP) | texture, r-value and earing; inclusion-controlled fatigue and toughness; production yield |
 | **3. Pilot** | 5–500 kg | VIM, VAR and ESR ingots; pilot gas atomization (2–12 kg of Al at Ames); press forging, hot and cold mills; extrusion; HPDC trials; HIP | realistic multi-pass schedules, product forms, first full property sets, first application tests | statistically based allowables, which need several heats and lots |
 | **4. Production** | tonnes | DC slabs and billets; continuous casting; gigacasting; VIGA batches of 5–2,500 kg; tandem mills; CASH lines | cost, scrap rate, specifications, MMPDS allowables | — |
 
@@ -164,7 +165,7 @@ direct-chill, wedge, melt-spinning and gas-atomization rows come from
 
 | Tool | What it stands in for | Metal needed | Where |
 |---|---|---|---|
-| Copper wedge or step mold | the cooling-rate range of castings, 0.25–100 K/s in one pour; dendrite arm spacing vs property | 0.1–1 kg | buy the molds ($); pour from a crucible furnace or the induction furnace |
+| Copper wedge or step mold | the cooling-rate range of castings, 0.25–100 K/s in one pour; dendrite arm spacing vs property | 0.1–1 kg | buy the molds ($); pour from a crucible furnace |
 | Constrained-rod hot-tear mold, with a load cell | hot-tearing ranking of casting and wrought candidates | 0.5–2 kg | buy or machine ($) ([WPI design](https://digital.wpi.edu/downloads/44558d40f)†) |
 | Bridgman directional solidification | set thermal gradient G and growth rate R separately | rods | specialist labs (NETL plans one†) |
 | Melt spinning | about 10⁴–10⁶ K/s, close to AM rates, for phase selection | grams | specialist labs |
@@ -185,8 +186,9 @@ direct-chill, wedge, melt-spinning and gas-atomization rows come from
 | Crucible or tilting furnace, with book, wedge and step molds and test-bar molds | 1–10 kg | gravity pour | the main lab tool for castability; also makes rolling slabs | $ |
 | Robotic arc melter, NIMS and Tsukuba ([STAM Methods 2026](https://doi.org/10.1080/27660400.2025.2611510), [arXiv 2509.12011](https://arxiv.org/abs/2509.12011)) | about 0.5 g | automated dosing, purge in under 3.5 min, melt and flip | ROS2 and a PLC; a template for automating this step | research build |
 
-The same melt that makes a screening button can also be cast into a **feed rod for the rePOWDER**. Whether
-the AM 500's rod molds come in 20 mm is UNVERIFIED.
+The same melt that makes a screening button can also be cast into a **feed rod for the rePOWDER**, which
+takes 20 mm rod ([#152](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/152)). Whether the AM 500's
+rod molds come in 20 mm is UNVERIFIED.
 
 ### 4.2 Pilot and production casting
 
@@ -238,7 +240,7 @@ What a foundry measures, and the lab doesn't yet:
   - Wrought alloys tear far more than casting alloys ([WPI](https://digital.wpi.edu/downloads/44558d40f)†;
     [ACRC report](https://acrc.manufacturing.uci.edu/wp-content/uploads/2020/08/A4-14_Hot_Tearing_in_Aluminum_Cast_Alloys_-_Measures_and_Effect_of_Process_Variables.pdf)†;
     Al-Mg-Si study, [Met. Mater. Trans. A 2021](https://doi.org/10.1007/s11661-020-06101-8)).
-  - The same Scheil cracking indices the lab uses for LPBF printability rank these alloys too (#262 S5).
+  - The same Scheil cracking indices the lab uses for LPBF printability rank these alloys too (S5 in PR 263).
 - **Cooling-rate sensitivity:** wedge and step plates.
   - A390 step plates of 4, 10, 20 and 40 mm cooled at 11.6, 9.2, 5.7 and 3.3 K/s (Machines 2025).
 - **Specifications** (titles from astm.org listings†):
