@@ -43,7 +43,8 @@ render, a simulation or a synthetic benchmark; everything else is real footage.
 | `images/lpbf_cfd.jpg` | digital-alloy-lab `61c286c` `desktop-lpbf/analysis/out/cfd/midplane_coarse_r6.png` and `midplane_fix200_r6.png` (PR #266, [`gas-flow.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/61c286c/desktop-lpbf/gas-flow.md)). **Simulation.** | Stacked. Each title is replaced by a short header, and the top panel's x axis is dropped |
 | `images/lpbf_dem.jpg` | `videos/lpbf_dem.mp4` at 4.5 s | Poster frame |
 | `images/talk_title.jpg`, `talk_remote_dose.jpg`, `talk_vertical_lab.jpg` | The Fall MRS 2026 talk, [`eUNQRj4TdqA`](https://youtu.be/eUNQRj4TdqA), at 2, 935 and 1815 s | Posters for the click-to-play embeds |
-| `images/bench_video.jpg`, `mst_talk.jpg` | The YouTube thumbnails of [`97BZNOI5V1w`](https://youtu.be/97BZNOI5V1w) and [`YmvaeqOQAU4`](https://youtu.be/YmvaeqOQAU4) | Posters for their click-to-play embeds, resized to 1280 px |
+| `images/mst_talk.jpg` | The YouTube thumbnail of [`YmvaeqOQAU4`](https://youtu.be/YmvaeqOQAU4) | Poster for its click-to-play embed, resized to 1280 px |
+| `images/bench_clocked.png` | digital-alloy-lab [`6e618cc`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/6e618cc/benchmarks/bofn-clocked) `benchmarks/bofn-clocked/results/e1/*.json`: the 140 campaign records of #297's first experiment (7 labs or policies, 2 CALPHAD cases, 10 seeds; PR #297, open, pinned at its head). **Synthetic benchmark.** | The curves of #297's `clocked_claim_vs_days.png`, recomputed the way its `plot.py` and `analyze.claim_at` do and redrawn with larger type: the claimed alloy's true value against days, mean of 10 seeds |
 
 ## Data in the text
 
@@ -55,11 +56,15 @@ render, a simulation or a synthetic benchmark; everything else is real footage.
 
 ## Embedded and linked videos
 
-The talks and the benchmark video are embedded click-to-play from `youtube-nocookie.com`, so nothing
-loads from YouTube until someone presses play. Every video the page embeds or links is public:
+The talks are embedded click-to-play from `youtube-nocookie.com`, so nothing loads from YouTube until
+someone presses play. Every video the page embeds or links is public:
 
 - making powder: `A9JGApq1X-A`, `EG-Gd858JFg`, `2brsz-90seg`, `DWH1CEygsTI`, `dnPs56DPt6I`, `qYyT39D5Yzo`,
   `QXSj0j1OqL8`, `LSQmxwmlTkQ`, `z6rwmQW_3Vg`, `2wMgeI-E7zw`, `Kv9DT3Vo0GE`, `07QOPRHIEvw` and `LfEAPJNBUk8`;
 - the desktop LPBF printer: `X_4BOucR8GU`, `ZGwjNoBWEmw`, `kdaj7jzdJyI` and `s2SrsYvCxkE`;
-- the vertical lab and its twin: `97BZNOI5V1w`, `Pz7hxqfODmE`, `7DjfEBGe4Jw`, `b3kamYpyCpo`, `79FL6mTFSsI` and `sYAtdW0rxBI`;
+- the vertical lab: `b3kamYpyCpo`, `79FL6mTFSsI` and `sYAtdW0rxBI`;
 - talks, on Sterling Baird's channel: `eUNQRj4TdqA`, `YmvaeqOQAU4` and `dIJwT7zJLyw`.
+
+The twin's benchmark video `97BZNOI5V1w` is left out on purpose: it switched seeds partway through its replay,
+so it shouldn't be used ([byu-vcl #425](https://github.com/vertical-cloud-lab/byu-vcl/issues/425)). Its earlier
+rounds went with it.

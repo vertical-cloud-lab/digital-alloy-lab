@@ -28,7 +28,6 @@ IMG = HERE / "images"
 
 # Files in public lab repos, pinned: (key, repo, commit, path)
 GH = [
-    ("wrist_run3", "robot-arms", "c0c0a16", "docs/media/mrs-2026/piper_wrist_cameras_run3.mp4"),
     ("pour_viz", "byu-vcl", "b0f6560", "atomizer-training/viz3d/out/06_pour.gif"),
     # The aluminum route as a network of experiments (#284), and as-built AlSi10Mg tensile curves (#288)
     ("route_network", "digital-alloy-lab", "a68b67d", "figures/al-lpbf-network/al-lpbf-network.png"),
@@ -45,6 +44,9 @@ GH = [
     ("cfd_fixed", "digital-alloy-lab", "61c286c", "desktop-lpbf/analysis/out/cfd/midplane_fix200_r6.png"),
     ("dem_spread", "digital-alloy-lab", "61c286c", "desktop-lpbf/analysis/out/powder/dem_g100_v50_low.gif"),
 ]
+# The clocked synthetic benchmark (#297, open; pinned at its head): E1's 140 campaign records (7 labs or policies x
+# 2 CALPHAD cases x 10 seeds), for the figure of the claimed alloy's value against days
+BENCH = ("digital-alloy-lab", "6e618cc", "benchmarks/bofn-clocked/results/e1")
 
 # Public YouTube videos (video track only, H.264): key -> video id. Portrait phone clips use FMT_PORTRAIT.
 FMT = "bv*[height<=720][vcodec^=avc1]"
@@ -64,8 +66,7 @@ YT = {
     "lpbf_cad4": "X_4BOucR8GU",     # Desktop LPBF machine: CAD animation of the build, version 4 (render, lab channel)
 }
 # Thumbnails of two embedded videos, kept as their click-to-play posters: key -> video id
-THUMBS = {"bench_thumb": "97BZNOI5V1w",  # A simulated year of alloy discovery, round 3b (lab channel)
-          "mst_thumb": "YmvaeqOQAU4"}    # MS&T 2026 talk (Sterling Baird's channel)
+THUMBS = {"mst_thumb": "YmvaeqOQAU4"}  # MS&T 2026 talk (Sterling Baird's channel)
 
 # Poster stills for the talk embeds: output name -> seconds into the talk
 TALK_POSTERS = {"talk_title": 2, "talk_remote_dose": 935, "talk_vertical_lab": 1815}
@@ -92,6 +93,16 @@ def fetch(proxy):
         url = f"repos/vertical-cloud-lab/{repo}/contents/{urllib.parse.quote(path)}?ref={sha}"
         with open(out, "wb") as f:
             sh("gh", "api", url, "-H", "Accept: application/vnd.github.raw", stdout=f)
+    repo, sha, path = BENCH
+    out_dir = SRC / "bench_e1"
+    if not any(out_dir.glob("*.json")):
+        out_dir.mkdir(parents=True, exist_ok=True)
+        names = subprocess.run(["gh", "api", f"repos/vertical-cloud-lab/{repo}/contents/{path}?ref={sha}", "--jq",
+                                ".[].name"], check=True, capture_output=True, text=True).stdout.split()
+        for name in names:
+            with open(out_dir / name, "wb") as f:
+                sh("gh", "api", f"repos/vertical-cloud-lab/{repo}/contents/{path}/{name}?ref={sha}",
+                   "-H", "Accept: application/vnd.github.raw", stdout=f)
     for key, vid in YT.items():
         if list(SRC.glob(key + ".*")):
             continue
@@ -153,12 +164,12 @@ def build():
     # The desktop LPBF printer in CAD, from stock and parts to a finished machine (render; 174 s at 18 fps), at 6x.
     x264(src("lpbf_cad4"), VID / "lpbf_build.mp4", "setpts=PTS/6,scale=1280:-2:flags=lanczos", crf=27)
     poster(VID / "lpbf_build.mp4", IMG / "lpbf_build.jpg", 27.6)
-    # Posters for the click-to-play embeds: the MRS talk's frames, and two other videos' own thumbnails
+    # Posters for the click-to-play embeds: the MRS talk's frames, and the MS&T talk's own thumbnail
     for name, t in TALK_POSTERS.items():
         poster(src("talk"), IMG / f"{name}.jpg", t)
-    jpg(src("bench_thumb"), IMG / "bench_video.jpg", width=1280, quality=86)
     jpg(src("mst_thumb"), IMG / "mst_talk.jpg", width=1280, quality=86)
     reel("runs", RUNS_REEL, poster_t=13)
+    bench_figure()
 
 
 def square(y0, w=720):
@@ -328,6 +339,87 @@ def psd_figure():
     fig.savefig(IMG / "powder_psd.png", facecolor="white")
     plt.close(fig)
     print("  -> powder_psd.png")
+
+
+def bench_figure():
+    """#297's clocked synthetic lab: the true value of each campaign's claimed alloy against days, mean of 10 seeds.
+
+    The same curves as #297's clocked_claim_vs_days.png (plot.py and analyze.claim_at at 6e618cc), redrawn with
+    type that stays legible at the page's width. Synthetic: the truth, the noise, the durations and the prices
+    are all the benchmark's assumptions."""
+    import json
+    import numpy as np
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    runs = {}
+    for f in sorted((SRC / "bench_e1").glob("*.json")):
+        r = json.load(open(f))
+        runs.setdefault((r["kappa"], r["fac"], r["pol"]), []).append(r)
+    if len(runs) != 14 or any(len(v) != 10 for v in runs.values()):
+        sys.exit("expected 14 configurations of 10 seeds in bench_e1; run `fetch` first")
+
+    def claim(r, day):  # analyze.claim_at: the latest claim's true value, as a fraction of the optimum
+        v = 0.0
+        for t, _, val in r["score_hist"]:
+            if t <= day + 1e-9:
+                v = val
+        return v / r["opt"]
+
+    ink, ink2, grid, gray = "#191919", "#666666", "#e3e3e3", "#8a8a8a"
+    series = [  # #297's order, labels and colors (reference palette slots 1 to 5, validated on white)
+        ("conv_lots", "conv", "Conventional, bought powder", dict(color=gray, ls="-")),
+        ("conv_atomizer", "conv", "Conventional, own atomizer", dict(color=gray, ls=(0, (4, 2.5)))),
+        ("vertical", "tiered", "Automated, tiered screening", dict(color="#257de0")),
+        ("vertical", "gpbo", "Automated, GP-BO", dict(color="#f47230")),
+        ("vertical", "bofn", "Automated, BOFN", dict(color="#00b894")),
+        ("vertical", "pkgfn", "Automated, pKGFN", dict(color="#f2a600")),
+        ("vertical", "random", "Automated, random", dict(color="#ee7fac")),
+    ]
+    days = np.unique(np.concatenate([np.arange(0, 120, 0.5), np.arange(120, 1461, 2.0)]))
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12.5})
+    fig, axes = plt.subplots(1, 2, figsize=(10.6, 5.0), dpi=180, sharey=True)
+    for ax, kappa, title in zip(axes, (1.0, 0.0), ("CALPHAD's screen misses the inoculant",
+                                                    "CALPHAD's screen is right")):
+        for fac, pol, label, style in series:
+            R = runs[(kappa, fac, pol)]
+            mean = 100 * np.array([[claim(r, d) for d in days] for r in R]).mean(0)
+            keep = days <= R[0]["horizon"]  # automated campaigns end at one year
+            ax.plot(np.maximum(days[keep], 1), mean[keep], lw=2, label=label, solid_capstyle="round", **style)
+        for frac in (60, 80):
+            ax.axhline(frac, color=ink2, lw=0.8, ls=":", zorder=0)
+            ax.text(7.6, frac + 1.3, f"{frac} %", color=ink2, fontsize=11, ha="left")
+        ax.axvline(31, color=ink2, lw=0.9, ls="--", zorder=0)
+        ax.set_xscale("log")
+        ax.set_xlim(7, 1460)
+        ax.set_xticks([7, 30, 90, 365, 1460], ["7", "30", "90", "365\n(1 year)", "1460\n(4 years)"])
+        ax.minorticks_off()
+        ax.set_ylim(0, 100)
+        ax.set_yticks([0, 20, 40, 60, 80, 100])
+        ax.grid(True, color=grid, lw=0.7)
+        ax.set_axisbelow(True)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_color("#bdbdbd")
+        ax.tick_params(colors=ink2, length=0)
+        ax.set_xlabel("Days from the start of the campaign (log scale)", color=ink2)
+        ax.set_title(title, loc="left", color=ink, fontsize=13)
+    axes[0].set_ylabel("True value of the claimed alloy\n(% of the optimum, mean of 10 seeds)", color=ink2)
+    h, l = axes[0].get_legend_handles_labels()
+    h.append(Line2D([], [], color=ink2, lw=0.9, ls="--"))  # a claim needs a passed 30-day immersion
+    l.append("Day 31, first possible claim")
+    leg = fig.legend(h, l, loc="lower center", ncol=4, frameon=False, labelcolor=ink, fontsize=10.5,
+                     handlelength=1.7, bbox_to_anchor=(0.5, 0.0), columnspacing=1.1)
+    fig.suptitle("A synthetic benchmark, not lab results (#297)", x=0.012, ha="left", color=ink2, fontsize=11.5)
+    fig.tight_layout(rect=(0, 0.12, 1, 0.98), w_pad=3.0)
+    fig.canvas.draw()
+    box = leg.get_window_extent()
+    if box.x0 < 0 or box.x1 > fig.bbox.width:
+        sys.exit(f"bench_clocked: the legend is wider than the figure ({box.x0:.0f} to {box.x1:.0f} px)")
+    fig.savefig(IMG / "bench_clocked.png", facecolor="white")
+    plt.close(fig)
+    print("  -> bench_clocked.png")
 
 
 if __name__ == "__main__":

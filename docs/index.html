@@ -242,7 +242,7 @@
       <li><time>13 Nov</time><span>The tenth logged run: hot pellets crack the collection cup's glass, and a stop rule follows (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1ea7c0e/atomizer-runs/2026-11-13/README.md#prevention">run record</a>)</span></li>
       <li><time>13 Nov</time><span>Agents start designing a desktop LPBF printer for small batches (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260">#260</a>)</span></li>
       <li><time>26 Nov</time><span>An audit of the lab-scale twin's first video: like for like, the aluminum speed-up shrinks from 1.9 to 1.16 times (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/293">#293</a>)</span></li>
-      <li><time>27 Nov</time><span>The twin's benchmark, recut like for like (<a href="https://youtu.be/97BZNOI5V1w">video</a>)</span></li>
+      <li><time>26 Nov</time><span>In a clocked, noisy synthetic lab, the automated route reaches 60&nbsp;% of the optimum 2.5 to 2.9 times sooner than a conventional lab with bought powder, at 2.2 to 2.5 times the cost (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/297">#297</a>)</span></li>
       <li><time>30 Nov</time><span>The invited talk at the MRS Fall Meeting (<a href="https://youtu.be/eUNQRj4TdqA">video</a>)</span></li>
     </ol>
   </div>
@@ -278,7 +278,7 @@
         </div>
       </figure>
       <div class="prose">
-        <p><b>An earlier talk, and the goal.</b> The MS&amp;T 2026 talk, <i>Let's discover stronger aerospace alloys 10x faster with AI at a tenth of the cost</i> (26&nbsp;min), put the goal in its title. Ten times faster at a tenth of the cost is a goal, not a result: the lab-scale twin <a href="#vlab">further down</a> tests it, and so far finds smaller gains.</p>
+        <p><b>An earlier talk, and the goal.</b> The MS&amp;T 2026 talk, <i>Let's discover stronger aerospace alloys 10x faster with AI at a tenth of the cost</i> (26&nbsp;min), put the goal in its title. Ten times faster at a tenth of the cost is a goal, not a result: the benchmarks <a href="#vlab">further down</a> test it, and so far find smaller gains.</p>
       </div>
     </div>
   </div>
@@ -413,18 +413,14 @@
       </div>
       <figcaption><b>In a vertical lab, equipment is brought to the operator.</b> A mobile arm opens the atomizer and sets a charged cup on the crucible floor, in the design study's 3-D animation (a render). From the MRS talk, starting at 29:13.</figcaption>
     </figure>
-    <h3>A simulated year of alloy discovery</h3>
-    <figure>
-      <div class="embed">
-        <button class="yt" type="button" data-id="97BZNOI5V1w" data-start="0" aria-label="Play: A simulated year of alloy discovery in an automated lab, round 3b, like for like (digital twin, 16 min)">
-          <img src="static/images/bench_video.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play"></span>
-        </button>
-      </div>
-      <figcaption><b>A simulated year in the lab (simulation, not lab results).</b> Two campaigns share one simulated lab, one atomizer and one calendar for a year: FLAIME searches aluminum alloys for laser powder bed fusion, and ONR copper alloys for blown-powder printing. The 3-D lab moves as the event log says, while panels track the stages each alloy has passed, the compositions on a periodic table, and the best new alloy against days and against spending. Round 3b compares the automated and conventional labs like for like (27 Nov 2026, 16&nbsp;min).</figcaption>
-    </figure>
+    <h3>How much sooner, in a synthetic lab</h3>
     <div class="prose">
-      <p>A digital twin of the lab tests the plan before anything is bought. It replays alloy campaigns in a simulated automated lab, with every instrument's queue, failure rate and turnaround, to ask how much faster and cheaper closed-loop campaigns could be (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276">#276</a>). So far the answer is real but modest, and the threads say so. In a pre-registered, clocked and noisy synthetic lab, the automated route reached 60&nbsp;% of the optimum 2.5 to 2.9 times sooner than a conventional lab using bought powder, at 2.2 to 2.5 times the cost, and the days it saves come mostly from the lab, not the algorithm (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/297">#297</a>). An audit of the twin's first video found its aluminum speed-up shrinks from 1.9 to 1.16 times when the two labs are compared like for like (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/293">#293</a>), and no stored run comes near "ten times faster at a tenth of the cost" (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7175749704">#283</a>).</p>
+      <p>A digital twin of the lab tests the plan before anything is bought. It replays alloy campaigns in a simulated automated lab, with every instrument's queue, failure rate and turnaround, to ask how much faster and cheaper closed-loop campaigns could be (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276">#276</a>). So far the answer is real but modest, and the threads say so. In a pre-registered, clocked and noisy synthetic lab, the automated route reached 60&nbsp;% of the optimum 2.5 to 2.9 times sooner than a conventional lab using bought powder, at 2.2 to 2.5 times the cost, and the days it saves come mostly from the lab, not the algorithm (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/297">#297</a>). An audit of the twin's first video found its aluminum speed-up shrinks from 1.9 to 1.16 times when the two labs are compared like for like (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/293">#293</a>), and no stored run comes near "ten times faster at a tenth of the cost" (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7175749704">#283</a>). A video of the lab-scale twin replaying two years of both campaigns, on one seed throughout, is being cut (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/425">byu-vcl&nbsp;#425</a>).</p>
     </div>
+    <figure>
+      <a href="static/images/bench_clocked.png"><img src="static/images/bench_clocked.png" alt="Two line charts, one per CALPHAD case, of the true value of each campaign's claimed alloy against days on a log scale, for two conventional labs and five policies in the automated lab. Nothing is claimed before day 31. In the left chart, the automated lab's BOFN and pKGFN lines pass 80 percent by day 45 and GP-BO's by day 96, while both conventional lines level off near 60 percent. In the right chart, six of the seven lines end above 80 percent, the automated ones first" loading="lazy" width="1908" height="900"></a>
+      <figcaption><b>How soon each kind of lab finds a good alloy (a synthetic benchmark, not lab results).</b> Each line is the mean of 10 seeded campaigns: the true value of the alloy a campaign has claimed so far, as a percentage of the best possible, against days on a log scale. A claim needs three tensile bars and a passed 30-day immersion, so none comes before day 31, and automated campaigns stop at 80&nbsp;% or after a year. When CALPHAD's crack screen misses the inoculant (left), BOFN and pKGFN reach 60&nbsp;% in a median of 37 to 38 days and the conventional lab with bought powder in 107, and neither conventional lab reaches 80&nbsp;% in four years. When the screen is right (right), the conventional lab with bought powder reaches 80&nbsp;% too, in a median of 100 days against BOFN's 40. Redrawn from the results of <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/6e618cc/benchmarks/bofn-clocked/README.md">#297</a> (an open PR, pinned at <code>6e618cc</code>), whose <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/6e618cc/benchmarks/bofn-clocked/results/summary.md">tables</a> give the money and the spread.</figcaption>
+    </figure>
     <h3>Running the lab from GitHub</h3>
     <div class="clips">
       <div class="prose">
@@ -496,9 +492,8 @@
       <div class="card"><h4><a href="https://youtu.be/kdaj7jzdJyI">The fast track</a></h4><p><b>Render.</b> One machine grown from an optics bench to a vacuum-cube LPBF (27 Nov 2026).</p></div>
       <div class="card"><h4><a href="https://youtu.be/s2SrsYvCxkE">Built by two mobile arms</a></h4><p><b>Render.</b> A planning study: two UR arms on MiR250 bases assemble the printer (27 Nov 2026, 40 min).</p></div>
     </div>
-    <h3>The vertical lab and its twin</h3>
+    <h3>The vertical lab</h3>
     <div class="grid">
-      <div class="card"><h4><a href="https://youtu.be/97BZNOI5V1w">A simulated year of alloy discovery, like for like</a></h4><p><b>Simulation.</b> FLAIME's aluminum search and ONR's copper search share one simulated lab, one atomizer and one calendar for a year; round 3b compares the two labs like for like (27 Nov 2026, 16 min). Read it with the audit in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/293">#293</a>; also <a href="https://youtu.be/Pz7hxqfODmE">the first round</a> and <a href="https://youtu.be/7DjfEBGe4Jw">round 3</a>.</p></div>
       <div class="card"><h4><a href="https://youtu.be/b3kamYpyCpo">The vertical cloud lab, November 2026</a></h4><p><b>Render.</b> The alloy route in 3-D, beside footage of the real atomizer (28 Nov 2026).</p></div>
       <div class="card"><h4><a href="https://youtu.be/79FL6mTFSsI">The vertical cloud lab, start to finish</a></h4><p><b>Render.</b> A lift-module lab running the whole alloy route in 3-D (24 Nov 2026, 89 min).</p></div>
       <div class="card"><h4><a href="https://youtu.be/sYAtdW0rxBI">A simulated PiPER at three lab jobs</a></h4><p><b>Simulation.</b> Print removal, an auger swap and an atomizer charge, by a Claude agent following Apple's AMP1 prompt, in Apple's harness; 4 of 7 episodes succeeded (28 Nov 2026). More arm videos are in <a href="https://github.com/vertical-cloud-lab/robot-arms">robot-arms</a>.</p></div>
