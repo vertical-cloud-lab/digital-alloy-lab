@@ -273,10 +273,26 @@
     .race-tip small { color: var(--soft); font-variant-numeric: tabular-nums; }
     .race-tip span { color: var(--muted); }
     .race-sum { font-size: .92rem; margin: .55rem 0 0; min-height: 4.2em; }
+    .race-alloc { margin: .9rem 0 0; }
+    .race-ah { font-size: .88rem; margin: 0 0 .35rem; color: var(--muted); }
+    .race-ah b { color: var(--text); }
+    .race-at { border-collapse: collapse; width: 100%; font-size: .82rem; font-variant-numeric: tabular-nums; }
+    .race-at th, .race-at td { padding: .22rem .5rem; border-bottom: 1px solid #e3e3e3; text-align: left; }
+    .race-at thead th { font-weight: 600; color: var(--muted); white-space: nowrap; }
+    .race-at thead small { font-weight: 400; color: var(--soft); }
+    .race-at tbody th { font-weight: 400; white-space: nowrap; }
+    .race-at tbody th i { display: inline-block; width: 14px; border-top: 2px solid; vertical-align: middle; margin-right: .45rem; }
+    .race-at .n { display: inline-block; min-width: 2.4em; text-align: right; margin-right: .5rem; }
+    .race-at .b { display: inline-block; width: calc(100% - 3.2em); max-width: 130px; height: 6px; vertical-align: middle; }
+    .race-at .b i { display: block; height: 100%; background: #7d8fa3; border-radius: 0 3px 3px 0; min-width: 1px; }
     .race-table td small { display: block; color: var(--soft); }
     .race-table th[scope="row"] { text-align: left; white-space: nowrap; }
     @media (max-width: 560px) {
       .race-seg button { padding: .3rem .6rem; }
+      .race-at .b, .race-bn { display: none; }
+      .race-at th, .race-at td { padding: .22rem .3rem; }
+      .race-at thead th { white-space: normal; }
+      .race-at thead small { display: block; }
       .race-tip div { grid-template-columns: 12px 3em 2.7em auto; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -659,11 +675,15 @@
         <div class="race-tip" hidden></div>
       </div>
       <p class="race-sum" id="race-sum" aria-live="polite"></p>
+      <div class="race-alloc">
+        <p class="race-ah"><b>Where the money went.</b> Purchases per run, on average, at <span class="race-ak">&kappa; = 1</span>.<span class="race-bn"> Each bar is scaled to the largest in its column.</span></p>
+        <div class="nx-tablewrap"><table class="race-at"></table></div>
+      </div>
       <details class="nx-table race-table">
         <summary>The curves as a table</summary>
         <div class="nx-tablewrap"><table></table></div>
       </details>
-      <figcaption><span class="tag synth">Synthetic</span><b>The race, dollar by dollar.</b> Each line is one policy's mean over 16 seeds (20 at &kappa;&nbsp;=&nbsp;1) of the true score of the best alloy it has printed and tested, as a percentage of the optimum. The dashed line is where screen-then-test ends up after $100k, the level the speed-up figure below measures against. Four policies are in color and the other four in gray; hover, tap or use the arrow keys for every policy's value and its standard error, or open the table. From the methods article's statistics (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/benchmarks/bofn-paper/paper-stats/curves.csv"><code>paper-stats/curves.csv</code></a>), the same runs as the figure below.</figcaption>
+      <figcaption><span class="tag synth">Synthetic</span><b>The race, dollar by dollar.</b> Each line is one policy's mean over 16 seeds (20 at &kappa;&nbsp;=&nbsp;1) of the true score of the best alloy it has printed and tested, as a percentage of the optimum. The dashed line is where screen-then-test ends up after $100k, the level the speed-up figure below measures against. Four policies are in color and the other four in gray; hover, tap or use the arrow keys for every policy's value and its standard error, or open the table. From the methods article's statistics (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/benchmarks/bofn-paper/paper-stats/curves.csv"><code>curves.csv</code></a> and <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/benchmarks/bofn-paper/paper-stats/allocation.csv"><code>allocation.csv</code></a> in <code>paper-stats/</code>), the same runs as the figure below.</figcaption>
     </figure>
     <figure class="mid">
       <a href="static/images/bofn_speedup.png"><img src="static/images/bofn_speedup.png" alt="Speed-up over screen-then-test for seven policies at kappa 0, 0.5 and 1, on a log axis, with intervals; arrows mark policies whose mean never reached screen-then-test's level" loading="lazy" width="1400" height="689"></a>
@@ -674,7 +694,7 @@
         <li><b>When the screen is wrong (&kappa;&nbsp;=&nbsp;1)</b>, every model-based policy beats screen-then-test. BOFN with powder reuse ends at 90% of the optimum after $100k, against 63%, and matches screen-then-test's $100k result with about a quarter of the money (3.8&times;, 95% interval 2.4 to 5.9).</li>
         <li><b>When the screen is right (&kappa;&nbsp;=&nbsp;0)</b>, screen-then-test has the best mean, 85%, and no other policy's mean reaches its $100k level within the budget, though its lead over the two BOFN policies isn't resolved.</li>
         <li><b>BOFN with powder reuse has the best worst case</b>: 77, 86 and 90% of the optimum at &kappa; = 0, 0.5 and 1.</li>
-        <li><b>Choosing the step never bought a better final alloy.</b> At $100k no partial-minus-full contrast excludes zero at any &kappa;. pKGFN at best ties full-chain BOFN, here and in the clocked benchmark in the vertical-lab section below.</li>
+        <li><b>Choosing the step never bought a better final alloy.</b> At $100k no partial-minus-full contrast excludes zero at any &kappa;. pKGFN at best ties full-chain BOFN, here and in the clocked benchmark in the vertical-lab section below. It spends about nine-tenths of its money on prints, some 36 a run from about five atomizer runs, and tests only seven or eight of them (the table under the race).</li>
       </ul>
       <p class="note">16 seeds at &kappa;&nbsp;=&nbsp;0 and 0.5 and 20 at &kappa;&nbsp;=&nbsp;1, noise-free; all 252 stored runs reran action for action, those at &kappa;&nbsp;=&nbsp;0 and 0.5 on a third CPU model; summary in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7226314965">#121</a>. The same machinery, with eight stages and a 30-day immersion test, drives the copper proposal's benchmark (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/206">bofn-cu-ded, #206</a>). The BoTorch code is in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/main/benchmarks"><code>benchmarks/</code></a> and on the <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122">#122</a> branch; the runs at &kappa;&nbsp;=&nbsp;0 and 0.5 and the statistics above are at <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/0719d0b/bofn-methods-article"><code>0719d0b</code></a>.</p>
     </div>
@@ -2207,6 +2227,11 @@ const PT_LAYERS = [
           random: [7.5,7.5,7.5,7.5,7.5,6.8,6.8,6.8,6.8,5.4,5.4,5.4,5.4,5.4,5.4,5.4,5.4,5.4,5.4,5.4,5.4,5.4,5.4,5.4,5.4,5.4,5.3,5.3,5.3,5.3,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.5,4.1,4.1,4.1,4.1,4.1,4,4,4,4,3.9,3.9,3.9,3.9,3.9,3.9,3.9,3.9,3.9,3.9,3.9,3.9,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.6,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.7,3.4,3.4,3.4,3.4,2.2,2.2,2.2,2.2,2.2,2.2,2.2,2.2],
         },
       },
+      buys: {
+        "0": { eifn_reuse: [11,11,30.38,30.38], tiered: [224,12.62,28.62,28.62], eifn: [22.94,23,23,23], pkgfn: [1.19,5.56,35.81,8], kgfn: [10.56,23,23,23], ei: [23,23,23,23], tiered_naive: [224,23,23,23], random: [23,23,23,23] },
+        "0.5": { eifn_reuse: [11.31,11.31,30.31,30.31], tiered: [224,12.44,28.81,28.81], eifn: [23,23,23,23], pkgfn: [1.12,4.62,36.38,7.88], kgfn: [11.31,23,23,23], ei: [23,23,23,23], tiered_naive: [224,23,23,23], random: [23,23,23,23] },
+        "1": { eifn_reuse: [11.75,11.75,30,30], tiered: [224,13.1,28.45,28.45], eifn: [23,23,23,23], pkgfn: [1.85,4.75,36.3,6.95], kgfn: [15,23,23,23], ei: [23,23,23,23], tiered_naive: [224,23,23,23], random: [23,23,23,23] },
+      }
     };
     /* RACE:END */
     var POL = [
@@ -2406,6 +2431,33 @@ const PT_LAYERS = [
       });
     }
 
+    var buyT = root.querySelector('.race-at');
+    var STAGES = [['Simulate', '$10'], ['Atomize', '$1,500'], ['Print', '$2,500'], ['Test', '$200']];
+    function fillBuys() {
+      var b = RACE.buys[kap], max = [0, 0, 0, 0];
+      POL.forEach(function (p) { b[p.k].forEach(function (v, j) { max[j] = Math.max(max[j], v); }); });
+      buyT.textContent = '';
+      var hr = buyT.createTHead().insertRow(), th = document.createElement('th');
+      th.scope = 'col'; th.textContent = 'Policy'; hr.appendChild(th);
+      STAGES.forEach(function (st) {
+        var h = document.createElement('th'), sm = document.createElement('small');
+        h.scope = 'col'; h.textContent = st[0] + ' '; sm.textContent = st[1]; h.appendChild(sm); hr.appendChild(h);
+      });
+      var tb = buyT.createTBody();
+      POL.forEach(function (p) {
+        var tr = tb.insertRow(), h = document.createElement('th'), key = document.createElement('i');
+        h.scope = 'row'; key.style.borderColor = p.c || GRAY;
+        h.appendChild(key); h.appendChild(document.createTextNode(nm(p))); tr.appendChild(h);
+        b[p.k].forEach(function (v, j) {
+          var td = tr.insertCell(), n = document.createElement('span'), bar = document.createElement('span'), fill = document.createElement('i');
+          n.className = 'n'; n.textContent = Math.abs(v - Math.round(v)) < 0.05 ? String(Math.round(v)) : v.toFixed(1);
+          bar.className = 'b'; fill.style.width = (100 * v / max[j]).toFixed(1) + '%';
+          bar.appendChild(fill); td.appendChild(n); td.appendChild(bar);
+        });
+      });
+      root.querySelector('.race-ak').textContent = '\u03ba = ' + kap;
+    }
+
     function tick(now) {
       raf = 0;
       if (t0) prog = Math.min(100, (now - t0) / DUR * 100);
@@ -2445,7 +2497,7 @@ const PT_LAYERS = [
         POL.forEach(function (p) { snap[p.k] = []; for (var i = 0; i <= 100; i++) snap[p.k].push(val(p.k, i)); });
         from = snap; kap = k; morph = reduce ? 1 : 0; m0 = performance.now();
         root.querySelectorAll('.race-seg button').forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
-        summarize(); fillTable(); draw(); kick();
+        summarize(); fillTable(); fillBuys(); draw(); kick();
       });
     });
     root.querySelector('.race-play').addEventListener('click', race);
@@ -2476,7 +2528,7 @@ const PT_LAYERS = [
       M = { l: 34, r: narrow ? 46 : 150, t: 30, b: 44 };
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
       svg.setAttribute('width', W); svg.setAttribute('height', H);
-      build(); draw();
+      build(); draw(); fillBuys();
     }
     var rt = 0;
     window.addEventListener('resize', function () {

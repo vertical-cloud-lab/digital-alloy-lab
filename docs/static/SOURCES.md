@@ -74,6 +74,7 @@ and `make_media.py` give their recipes.
   [`benchmarks/bofn-paper/paper-stats/curves.csv`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/0719d0b/benchmarks/bofn-paper/paper-stats/curves.csv)
   at `0719d0b`, from the same runs as `images/bofn_speedup.png`: eight policies at &kappa; = 0,
   0.5 and 1 on a $1k grid, the means to 0.01 and the standard errors to 0.1 percentage points.
+  The table of purchases per run under it is `allocation.csv` from the same folder.
   [`race_data.py`](race_data.py) rewrites them between the `RACE` markers. The four highlighted
   policies use the first four slots of a categorical palette checked for colour-blind separation
   (worst adjacent pair &Delta;E 11.8); three of them are under 3:1 contrast on white, so every
