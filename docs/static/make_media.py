@@ -30,12 +30,10 @@ IMG = HERE / "images"
 GH = [
     ("wrist_run3", "robot-arms", "c0c0a16", "docs/media/mrs-2026/piper_wrist_cameras_run3.mp4"),
     ("mount_steps", "robot-arms", "c0c0a16", "piper-camera-mount/renders/assembly_steps.gif"),
-    ("mount_print", "robot-arms", "c0c0a16", "piper-camera-mount/renders/h2d_plate_build.gif"),
     ("cell_photo", "robot-arms", "c0c0a16", "docs/media/mrs-2026/enclosure_cameras.jpg"),
     ("auger_swap_cf", "robot-arms", "2678913", "end-effectors/auger-swap/renders/alt_a_cf.gif"),
     ("swap_twin_frames", "robot-arms", "2600668", "PiPER Sandbox Scripts/Digital Twin/docs/swap_augers_frames.jpg"),
     ("tags_printer", "robot-arms", "2600668", "PiPER Sandbox Scripts/AprilTags/printer_apriltags.jpg"),
-    ("tags_plan", "robot-arms", "2600668", "PiPER Sandbox Scripts/AprilTags/apriltag_locations_augers.jpg"),
     ("tags_cubes", "robot-arms", "2600668", "PiPER Sandbox Scripts/AprilTags/Tag Cubes/docs/cell_mpzy.jpg"),
     ("wf1_layout", "robot-arms", "f80fd0b", "PiPER Sandbox Scripts/Powder-Doser Workflow 1/layout.png"),
     ("wf1_tags_seen", "robot-arms", "f80fd0b", "PiPER Sandbox Scripts/Powder-Doser Workflow 1/test1-20261201/tags_seen.jpg"),
@@ -49,6 +47,8 @@ GH = [
     ("test1_figure", "robot-arms", "e258e11", "docs/issue-19/test1-2026-10-16-shelf-to-start/test1_figure.png"),
     # The aluminum route as a network of experiments (#284), and as-built AlSi10Mg tensile curves (#288)
     ("route_network", "digital-alloy-lab", "a68b67d", "figures/al-lpbf-network/al-lpbf-network.png"),
+    # Synthetic BOFN benchmark timelapse, second half (four policies, 22 s each, 5 fps) (#122)
+    ("bofn_timelapse", "digital-alloy-lab", "712d7ea", "benchmarks/bofn-paper/dag/bofn_dag_timelapse_2.gif"),
     ("tensile_curves", "digital-alloy-lab", "9ae2c34", "preliminary-data/tensile-alsi10mg-utah/stress-strain.png"),
     # 630 bronze (C63000) lot k7m2q9, atomized 27 Oct 2026: SEM at 200x (1.150 um/px) and 5,937 segmented particles (#225)
     ("nab_sem", "digital-alloy-lab", "9ae2c34", "preliminary-data/sem-eds-atomized-powders/nab-c63000-k7m2q9/sem_200x.png"),
@@ -60,7 +60,16 @@ URLS = {
     # robot-arms #54 (30 Oct 2026): the printed wrist-camera mount on the PiPER's gripper
     "mount_photo1": "https://github.com/user-attachments/assets/a309f8c8-d12f-4dd6-93f4-4aff0d2936f7",
     "mount_photo2": "https://github.com/user-attachments/assets/a1048a4d-bd7c-40b3-8aed-3c7e022eb68f",
+    # Building the PiPER cell: robot-arms #2 (1 and 7 Oct) and #38 (22 Oct)
+    "build_1001": "https://github.com/user-attachments/assets/ad3559a1-3f4f-4b6a-89a3-3cf8b85465f6",
+    "build_1007": "https://github.com/user-attachments/assets/378476cd-fea9-4703-8adc-b68a9e2c99ba",
+    "build_1022a": "https://github.com/user-attachments/assets/4fe6e404-f497-485a-8710-42a965d30652",
+    "build_1022b": "https://github.com/user-attachments/assets/1013d981-4ba4-4010-84b8-bb7a93ce35c9",
 }
+
+# Files fetched by blob SHA, where the file name itself shouldn't be published (it names a lab device):
+# key -> (repo, blob sha). build_1030: the cell camera's still from robot-arms e1e21dd, docs/issue-24/camera-check-2026-10-30/
+BLOBS = {"build_1030": ("robot-arms", "29a5c47586b2242a46a2937f50dba3ff3df1700f")}
 
 # Public YouTube videos (video track only, H.264): key -> video id. Portrait phone clips use FMT_PORTRAIT.
 FMT = "bv*[height<=720][vcodec^=avc1]"
@@ -103,6 +112,11 @@ def fetch(proxy):
         out = SRC / (key + ".png")
         if not out.exists():
             sh("curl", "-sSfL", "-o", out, url)
+    for key, (repo, sha) in BLOBS.items():
+        out = SRC / (key + ".jpg")
+        if not out.exists():
+            with open(out, "wb") as f:
+                sh("gh", "api", f"repos/vertical-cloud-lab/{repo}/git/blobs/{sha}", "-H", "Accept: application/vnd.github.raw", stdout=f)
     for key, vid in YT.items():
         if list(SRC.glob(key + ".*")):
             continue
@@ -149,7 +163,7 @@ def build():
     # Auger swap with the finger fixture (render, custom fingers, tilt-lock slider), 7.14 fps GIF.
     x264(src("auger_swap_cf"), VID / "auger_swap.mp4", "scale=960:-2:flags=lanczos", crf=24, fps=15)
     poster(VID / "auger_swap.mp4", IMG / "auger_swap.jpg", 19)
-    # Generative prototyping of the wrist-camera mount: assembly steps, then the H2D plate build.
+    # Generative prototyping of the wrist-camera mount: the assembly steps (render).
     x264(src("mount_steps"), VID / "camera_mount_assembly.mp4", "scale=760:-2:flags=lanczos", crf=24, fps=15)
     poster(VID / "camera_mount_assembly.mp4", IMG / "camera_mount_assembly.jpg", 40)
     # Making powder, real time: the atomizer's plate through the chamber window, and a charge cup on the lathe.
@@ -167,12 +181,17 @@ def build():
     jpg(src("swap_twin_frames"), IMG / "auger_swap_twin.jpg", width=1920)
     jpg(src("cell_photo"), IMG / "robot_cell.jpg", width=1600)
     jpg(src("route_network"), IMG / "route_network.jpg", width=2200, quality=90)
+    # The partial-evaluation policy (pKGFN) buying one stage at a time: the last 22 s of the GIF, at its own 5 fps.
+    x264(src("bofn_timelapse"), VID / "bofn_timelapse.mp4", "scale=800:-2:flags=lanczos", extra_in=("-ss", "66", "-t", "22"),
+         crf=24, fps=5)
+    poster(VID / "bofn_timelapse.mp4", IMG / "bofn_timelapse.jpg", 21)
     jpg(src("tensile_curves"), IMG / "tensile.jpg", width=1080, quality=90)
     sem_still()
     psd_figure()
     jpg(src("test1_figure"), IMG / "arm_accuracy.jpg", width=1375, quality=88)
     mount_photos()
     swap_strategies()
+    cell_build()
     for name, t in TALK_POSTERS.items():
         poster(src("talk"), IMG / f"{name}.jpg", t)
     apriltag_figure()
@@ -265,6 +284,53 @@ def swap_strategies():
     poster(VID / "swap_strategies.mp4", IMG / "swap_strategies.jpg", 9)
 
 
+CELL_BUILD = [
+    ("build_1001", "1 Oct: the plan, a shelf sketched in yellow over the table"),
+    ("build_1007", "7 Oct: the shelf, built"),
+    ("build_1022a", "22 Oct: the PVC frame"),
+    ("build_1022b", "22 Oct: the first canvas wall"),
+    ("build_1030", "30 Oct: walls up, seen by the cell's front camera"),
+]
+
+
+def cell_build(hold=2.6, fade=0.6):
+    """The PiPER cell going up, from dated photos (no video of the build exists): 1280x720 slides, crossfaded."""
+    from PIL import Image, ImageFilter, ImageEnhance, ImageOps
+    tmp = SRC / "cell_build"
+    tmp.mkdir(exist_ok=True)
+    clips = []
+    for i, (key, text) in enumerate(CELL_BUILD):
+        im = ImageOps.exif_transpose(Image.open(src(key))).convert("RGB")
+        bg = im.copy()
+        sc = max(1280 / bg.width, 720 / bg.height)
+        bg = bg.resize((round(bg.width * sc), round(bg.height * sc)), Image.LANCZOS)
+        bg = bg.crop(((bg.width - 1280) // 2, (bg.height - 720) // 2, (bg.width - 1280) // 2 + 1280, (bg.height - 720) // 2 + 720))
+        bg = ImageEnhance.Brightness(bg.filter(ImageFilter.GaussianBlur(30))).enhance(0.8)
+        sc = min(1280 / im.width, 720 / im.height)
+        fg = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+        bg.paste(fg, ((1280 - fg.width) // 2, (720 - fg.height) // 2))
+        frame = tmp / f"slide{i}.png"
+        bg.save(frame)
+        label = tmp / f"label{i}.png"
+        label_png(text, label)
+        out = tmp / f"slide{i}.mp4"
+        sh("ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", frame, "-loop", "1", "-i", label, "-filter_complex",
+           "[0:v][1:v]overlay=0:0,fps=30,format=yuv420p[o]", "-map", "[o]", "-t", hold, "-c:v", "libx264",
+           "-preset", "slow", "-crf", 18, out)
+        clips.append(out)
+    ins, chain, t, prev = [], [], 0.0, "[0:v]"
+    for c in clips:
+        ins += ["-i", c]
+    for i in range(1, len(clips)):
+        t += hold - fade
+        chain.append(f"{prev}[{i}:v]xfade=transition=fade:duration={fade}:offset={t:.3f}[x{i}]")
+        prev = f"[x{i}]"
+    sh("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(chain) + f";{prev}format=yuv420p[o]",
+       "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", 26, "-movflags", "+faststart",
+       VID / "cell_build.mp4")
+    poster(VID / "cell_build.mp4", IMG / "cell_build.jpg", 0.5)
+
+
 def sem_still():
     """The k7m2q9 SEM field at 1200 px wide, with a 200 um scale bar (source: 1.150 um/px, data bar removed)."""
     from PIL import Image, ImageDraw, ImageFont
@@ -346,7 +412,7 @@ def psd_figure():
 
 
 def apriltag_figure():
-    """Four panels: tags found on a real frame, the tag plan, tag cubes in the twin, the workflow layout."""
+    """Four panels: tags found on a real frame, tags on the printer, tag cubes in the twin, the workflow layout."""
     from PIL import Image, ImageDraw, ImageFont
     font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 34)
     panels = [("a", "wf1_tags_seen"), ("b", "tags_printer"), ("c", "tags_cubes"), ("d", "wf1_layout")]

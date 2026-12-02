@@ -262,6 +262,12 @@
       <a href="static/images/route_network.jpg"><img src="static/images/route_network.jpg" alt="The aluminum route as a row of photos: a CALPHAD plot, a charge cup at the powder doser, molten metal in the atomizer, a sieve (render), a printed plate of walls and bars, a density scanner (render), then tensile bars and a corrosion station, with a dashed arrow from the results back to the start" loading="lazy" width="2200" height="677"></a>
       <figcaption><b>The aluminum route.</b> What each step measures, and how long it takes. Photographs from the lab except the sieve and the density scanner, which are renders; the printed plate came from the University of Utah's Aconity MIDI, and the CALPHAD panel is the lab's own Thermo-Calc Scheil calculation (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/284#issuecomment-7175752102">#284</a>).</figcaption>
     </figure>
+    <figure class="mid">
+      <video class="lazy" muted loop playsinline preload="none" poster="static/images/bofn_timelapse.jpg" width="800" height="706" aria-label="An animated network diagram: stages light up red as the optimizer buys them, elements light up on a periodic table, alloys appear on a composition map, and a red line of best alloy against spend climbs above gray lines for the other policies">
+        <source src="static/videos/bofn_timelapse.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>How the optimizer spends a budget.</b> One seeded run of a <b>synthetic</b> benchmark, not lab results. The partial-evaluation policy prices every stage (CALPHAD $10, atomizing $1,500, printing $2,500, testing $200, in the benchmark's units) and buys whichever single stage is worth the most per dollar. Each purchase lights its stage on the network, its elements on the periodic table and its alloy on the composition map. Below, the best alloy shown so far against spend, with the other policies' runs of the same seed in gray (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122#issuecomment-6228241511">#122</a>).</figcaption>
+    </figure>
     <div class="clips">
       <div class="prose">
         <p><b>Where it stands.</b> Every step of the loop has now run once, but not yet on one material (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/288#issuecomment-7200915006">#288</a>). The copper-alloy powder in the next section came out of the atomizer, the corrosion station has passed its pipette and stirrer checks, and AlSi10Mg printed from commercial powder at Utah reached a tensile strength of 376&nbsp;&plusmn;&nbsp;10&nbsp;MPa as built, about 81&nbsp;% of the datasheets' machined values.</p>
@@ -368,11 +374,17 @@
   <div class="container">
     <h2>A robot arm cell, built with agents</h2>
     <div class="prose lead">
-      <p>The arm is an AgileX PiPER, a six-axis arm that costs a few thousand dollars, bolted to a plywood table inside a PVC-frame enclosure that students built in October 2026. Three Raspberry Pi cameras watch the cell: two on the posts and two on the gripper itself. Students describe what they need in an issue; the agent designs the part, checks it in a digital twin, slices it and, once a person approves, prints it on the lab's Bambu printers.</p>
+      <p>The arm is an AgileX PiPER, a six-axis arm that costs a few thousand dollars, bolted to a plywood table inside a PVC-frame enclosure that students built in October 2026. Raspberry Pi cameras watch it: one on each of two corner posts, two on the gripper itself, and later one overhead. Students describe what they need in an issue; the agent designs the part, checks it in a digital twin, slices it and, once a person approves, prints it on the lab's Bambu printers.</p>
     </div>
     <figure>
       <a href="static/images/robot_cell.jpg"><img src="static/images/robot_cell.jpg" alt="The PiPER cell: an A1 mini printer, the arm with its wrist cameras, a black shelf and a pink bin on a plywood table, with the back camera on a post; insets show the back camera and the wrist cameras" loading="lazy" width="1600" height="719"></a>
-      <figcaption><b>The cell, from its front camera.</b> The arm with its two wrist cameras, a Bambu Lab A1 mini that it will unload, a shelf and a bin. Insets: the back camera, and the wrist cameras seen from it (30 Nov 2026, <a href="https://github.com/vertical-cloud-lab/robot-arms/blob/c0c0a16/docs/media/mrs-2026/README.md">robot-arms&nbsp;#10</a>).</figcaption>
+      <figcaption><b>The cell, from its front camera.</b> The arm with its two wrist cameras, a Bambu Lab A1 mini that it will unload, a shelf and a bin. Insets: the back camera, and the wrist cameras seen from it. Two stills from the camera check on 30 Oct 2026 (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/40">robot-arms&nbsp;#40</a>; <a href="https://github.com/vertical-cloud-lab/robot-arms/blob/c0c0a16/docs/media/mrs-2026/README.md">how the composite was made</a>).</figcaption>
+    </figure>
+    <figure class="mid">
+      <video class="lazy" muted loop playsinline preload="none" poster="static/images/cell_build.jpg" width="1280" height="720" aria-label="Five dated photos of the cell going up: a shelf sketched over the table, the shelf, the PVC frame, its first canvas wall, and the walled cell seen from its front camera">
+        <source src="static/videos/cell_build.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>Building the cell, October 2026.</b> Nobody filmed the build, so this is five dated photos from the threads rather than a timelapse: the plan sketched over a photo of the table (1 Oct) and the shelf it became (7 Oct, <a href="https://github.com/vertical-cloud-lab/robot-arms/issues/2">robot-arms&nbsp;#2</a>), the PVC frame and its first canvas wall (22 Oct, <a href="https://github.com/vertical-cloud-lab/robot-arms/issues/38">#38</a>), and the walled cell from its own front camera (30 Oct, <a href="https://github.com/vertical-cloud-lab/robot-arms/issues/24">#24</a>).</figcaption>
     </figure>
 
     <h3>Generative prototyping: the wrist-camera mount</h3>
