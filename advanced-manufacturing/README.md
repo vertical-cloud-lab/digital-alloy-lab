@@ -77,9 +77,18 @@ fetches or wasn't opened. Everything else was read on the page or checked agains
   - An MMPDS program for a printed superalloy (ABD-900AM) calls for 10 powder heats and 20 lots.
   - So the lab's job at scale is to hand over a ranked, de-risked alloy with its process window, not an
     allowable.
-- **Application tests** are listed by sector in [§7.2](#72-application-specific-testing-by-sector), with
-  standard numbers. Most need production-form material. Only some have small-specimen surrogates the lab
-  can run on prints.
+- **Application tests split by scale** ([§7.2](#72-application-specific-testing-by-sector) by sector, with
+  standard numbers; [§7.3](#73-what-forces-scale-up) and [§7.4](#74-small-specimen-surrogates)):
+  - **Coupon tests the lab can run on prints and buttons now,** mostly in-house and under $1k each:
+    - intergranular corrosion, exfoliation and sensitization (ASTM G110, G34, G66, G67);
+    - cavitation erosion (G32), and galvanic and polarization tests;
+    - conductivity, laser flash and wear;
+    - indentation plastometry (E3499) or small punch (E3205) in place of tensile.
+  - **Tests that need production-form material:** MMPDS allowables (10 heats and 10 lots, at least 100
+    tests), a valid K_IC (10–25 mm thick in Al), short-transverse stress-corrosion cracking, ballistic V50,
+    crush, casting radiography and weld qualification.
+  - **Utah has no accredited commercial metals test lab;** the nearest are in Colorado and Arizona. USU's
+    Space Dynamics Laboratory in Logan does outgassing tests.
 
 ## 1. Where the lab sits today
 
@@ -475,7 +484,226 @@ tester (§1) cover room-temperature tensile, compression, torsion and impact.
 
 ### 7.2 Application-specific testing by sector
 
-*Being written; filled in from the application-testing survey in the next commit.*
+These are the tests that decide whether an alloy is accepted for a use, beyond tensile and hardness.
+- **Sources:** standard numbers, editions and titles were checked on astm.org's committee listings and on
+  ISO, SAE, NASA, AWS, MIL, CSA, UL and VDA catalog pages in December 2026.
+- **"Typical"** marks specimen sizes and durations from general practice that weren't checked against the
+  standard's text.
+- **Service cost per test** (my estimates): **S1** under $1k, **S2** $1–10k, **S3** $10–100k, **S4** over $100k.
+  Equipment uses the $ tiers above; no public list prices were found.
+- **Where:** "in-house" means a coupon test with glassware, a bath or the lab's potentiostat. Test labs are
+  listed in §7.5.
+
+**Aerospace structures (Al)**
+
+| Need | Test and standard | Equipment | Specimen, time, cost | Where |
+|---|---|---|---|---|
+| High-cycle fatigue | constant-amplitude axial fatigue, ASTM E466-21; statistics by E3498-26 (E739 was withdrawn in 2024) | servo-hydraulic frame ($$); 20 kHz ultrasonic fatigue for ranking | 15–30 bars per S-N curve; 10⁷ cycles is about 4 days at 30 Hz; S2–S3 per curve | Westmoreland (WMTR), Metcut, IMR, LTI, Element, NIAR |
+| Damage tolerance | fatigue crack growth, E647-24; spectrum loads counted by E1049 | the same frames, plus crack-length measurement | C(T) specimens; 1–3 days; S2 | the same |
+| Fracture toughness | K_IC by E399-24, with B645-21 for aluminum; J and CTOD by E1820 (B646 for aluminum); K_R curves for sheet by E561-23 | the same; wide panels need large frames | a valid K_IC needs 10–25 mm thickness in Al (§7.3); S1–S2 | the same |
+| Stress-corrosion cracking, 2xxx and 7xxx | alternate immersion in 3.5 % NaCl (G44-21) of short-transverse bars or C-rings (G47-26, G49-26, G38-26), rated by G64; residual strength by breaking load (G139); threshold on precracked double beams (G168-26); low-Cu 7xxx in boiling NaCl (G103) | immersion tank and stressing jigs, lab-built ($) | 10 days (2xxx) or 20 days (7xxx), typical; S2 | LTI, IMR, Element, WMTR |
+| Exfoliation and intergranular corrosion | EXCO (G34-23) for 2xxx and 7xxx; ASSET (G66-23) for 5xxx; NaCl + H₂O₂ immersion (G110) for heat-treatable alloys; modified salt spray (G85) | beakers, a bath, metallography | coupons; 6–96 h; S1 | in-house |
+| Sensitization of Al-Mg (Scalmalloy-type) | nitric acid mass loss, NAMLT (G67-24a), after sensitizing anneals | balance, bath | coupons; 24 h; S1 | in-house |
+| Temper check | corrosion potential (G69-20) | potentiostat | minutes; S1 | in-house |
+
+**Space and launch**
+
+| Need | Test and standard | Equipment | Specimen, time, cost | Where |
+|---|---|---|---|---|
+| Ignition and burning in oxygen | NASA-STD-6001B (Change 3, 2025); mechanical impact in liquid and gaseous O₂ (G86); promoted combustion (G124-18); oxygen-service guides G94 and G88 | high-pressure O₂ test cells | small discs and rods; S2–S3 | NASA White Sands Test Facility, which runs an O₂-compatibility program for AM metals |
+| Hydrogen embrittlement | disc rupture in He vs H₂ (F1459); tension in high-pressure H₂ (G142); slow strain rate (G129-21); permeation (G148) | autoclave load frames ($$$) | small bars; days; S2–S3 | [Sandia's Hydrogen Effects on Materials Laboratory](https://energy.sandia.gov/facilities/hydrogen-effects-on-materials-laboratory/) (gaseous H₂ above 100 MPa, 230–400 K); the [H-Mat consortium](https://www.energy.gov/cmei/fuels/h-mat-hydrogen-materials-compatibility-consortium) |
+| Outgassing (coatings, seals and lubricants more than bare metal) | total mass loss and condensables, E595-15(2021) | micro-VCM apparatus ($) | hundreds of mg; 24 h at 125 °C; S1 | **USU Space Dynamics Laboratory, Logan** ([brochure](https://www.sdl.usu.edu/downloads/brochures/space-qualification.pdf)); NASA Goddard's outgassing database |
+| Cryogenic properties | the [cryogenic report](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/issue-254-20261112-1637/cryogenic-testing-aerospace-alloys.md) | | | |
+
+**Automotive**
+
+| Need | Test and standard | Equipment | Specimen, time, cost | Where |
+|---|---|---|---|---|
+| Crash flow stress | high-rate tensile: ISO 26203-1:2025 (elastic-bar systems) and ISO 26203-2:2011 (servo-hydraulic, up to 10³ s⁻¹) | [Instron VHS](https://www.instron.com/en/products/testing-systems/dynamic-and-fatigue-systems/vhs-systems/) (to 25 m/s); [ZwickRoell HTM](https://www.zwickroell.com/products/dynamic-and-fatigue-testing-systems/servohydraulic-testing-machines/high-speed-testing-machine-htm/) (to 20 m/s) ($$$) | sheet dog-bones; S1–S2 per strain rate | no commercial provider confirmed |
+| Crash fracture, bendability | VDA 238-100 plate bend (§5.7) | fixture on a universal frame ($) | about 60 × 60 mm, typical; minutes; S1 | in-house |
+| Axial crush | no ASTM or ISO standard found; OEM specs | drop tower or sled | production extrusions; S2–S3 | OEM and supplier labs |
+| Paint-bake response (6xxx) | no standard found; about 2 % prestrain, then 170–185 °C for about 20 min (UNVERIFIED) | frame and oven | sheet tensile; S1 | in-house |
+| Corrosion | neutral salt fog (B117-26a); cyclic SAE J2334 and GMW14872; filiform on coated Al (D2803, ISO 4623-2) | cyclic cabinet with humidity control, e.g., [Q-Lab Q-FOG CRH](https://www.q-lab.com/crh) ($–$$) | panels; 4–12 weeks; S1–S2 | Q-Lab, LTI, Element |
+| Casting soundness | radiography against reference films (E505-22 for die castings, E155 for castings); CT (E1570); leak testing (E432, E1003, E498) | X-ray or CT ($$–$$$); helium leak detector ($) | real castings; S1–S2 | IMR, Element, ATS |
+| EV battery enclosures | torch and grit (TaG) and thermal runaway (BETR), UL 2596 | UL's rigs | plaques; S2 | [UL Solutions](https://www.ul.com/services/battery-enclosure-material-screening-bems-services) |
+
+**Marine and naval (NAB, 5xxx)**
+
+| Need | Test and standard | Equipment | Specimen, time, cost | Where |
+|---|---|---|---|---|
+| Uniform and localized corrosion | lab immersion (G31-21); natural seawater (G52-20); crevice (G78-20, written for stainless steels, adaptable) | tanks; crevice formers ($) | weeks in the lab, 1–5 years at sea; S1 or S2–S3 | [NASA Kennedy Corrosion Engineering Laboratory](https://www.nasa.gov/kennedy/partnerships/corrosionengineeringlaboratory/) (seawater flow tanks, beach site, outside customers) |
+| Galvanic corrosion (NAB with steel or Ti; Al with fasteners) | couples, zero-resistance ammeter (G71, G82) | potentiostat | days to weeks; S1 | in-house |
+| **Cavitation erosion** (propellers, pumps) | vibratory (G32-16(2021)e1); cavitating jet (G134-17(2023)) | 20 kHz ultrasonic horn ($) | Ø15.9 mm button, typical; 6–20 h; S1 | in-house |
+| Erosion-corrosion and impingement | rotating apparatus (G73); jet impingement (G208, adapted); wear-corrosion synergy (G119) | jet rig plus potentiostat | days; S1–S2 | the Copper Development Association's [NAB jet-impingement study](https://archive.copper.org/applications/marine/nickel_al_bronze/NACE05233/) is a template |
+| Biofouling | raft exposure (D3623, D6990) | raft | months; S2 | coastal sites |
+| 5xxx sensitization | NAMLT and ASSET (above); marine plate spec B928 | | 24 h; S1 | in-house |
+| NAB product acceptance | MIL-B-24480A (C95800 castings for seawater, excluding propellers; catalogs disagree on whether it is active); B148-24 (aluminum-bronze sand castings); B150/B150M-26 (aluminum-bronze rod, bar and shapes, including C63000); radiography of Cu castings (E272-21) | | castings; S2 | a foundry, plus IMR or Element |
+
+**Defense and armor**
+
+| Need | Test and standard | Equipment | Specimen, time, cost | Where |
+|---|---|---|---|---|
+| Ballistic resistance | V50, MIL-STD-662F (1997) | gun range, chronographs, witness plate | production plate; 6–10 shots per V50, typical; S2–S3 | H.P. White Laboratory, Aberdeen Test Center (both UNVERIFIED) |
+| Al armor plate acceptance | MIL-DTL-46027 (5083, 5456, 5059); MIL-DTL-46063H (7039); MIL-DTL-32262 (6061 appliqué; Rev A adds weldable 6055); MIL-DTL-32341 (2139, 2195, 2060); MIL-DTL-32375 (7xxx appliqué). Titles of the last two UNVERIFIED | | plate lots | |
+| Impact toughness | Charpy (E23-25); instrumented (E2298-25). FCC Al and Cu have no ductile-brittle transition, so this ranks rather than screens | BYU's Charpy tester (§1) | 10 × 10 × 55 mm; S1 | in-house |
+
+**Electrical and thermal (Cu alloys)**
+
+| Need | Test and standard | Equipment | Specimen, time, cost | Where |
+|---|---|---|---|---|
+| Conductivity | four-wire resistivity (B193-25); eddy current (E1004-23) | micro-ohmmeter; eddy-current meter such as the [Foerster SIGMATEST](https://www.foerstergroup.com/en/usa/products/sigmatest/) ($) | wire, strip or flat coupon; minutes; S1 | in-house (PR 263 recommends the meter) |
+| Thermal diffusivity | laser flash (E1461); heat capacity by DSC (E1269); expansion (E228) | NETZSCH LFA 467 HT, to 1250 °C ($$) | Ø12.7 × 1.5–2.5 mm discs; hours; S1 | PR 263 |
+| Softening resistance | isochronal anneals, then Vickers (E92-26) or conductivity; no dedicated standard | furnace and Vickers tester | S1 | in-house |
+| Connector stress relaxation | E328-26 | bent-beam fixtures in ovens ($) | strip; about 1,000 h, typical; S2 | in-house |
+| Strip formability and springs | bend formability of Cu strip (B820-26); bend ductility (E290-26); spring bending (E855-21); bending fatigue (B593-21) | bend dies ($) | minutes; S1–S2 | in-house |
+| Fretting of contacts | G204-21; fretting fatigue (E2789); connector durability by resistance (B794) | tribometer with a fretting stage | hours; S1–S2 | in-house or a university |
+| Benchmarks for Be-Cu replacements | Cu-Be strip (B194-22); Cu-Ni-Si and Cu-Ni-Sn strip (B422/B422M-22); spinodal Cu-Ni-Sn strip (B740-21) | | | |
+
+**Joining**
+
+| Need | Test and standard | Equipment | Specimen, time, cost | Where |
+|---|---|---|---|---|
+| Hot cracking | ISO 17641-1:2004 and ISO 17641-2:2015 (self-restraint tests); ISO/TR 17641-3:2005 (externally loaded: Varestraint, Transvarestraint, hot tensile) | custom Varestraint rig or a Gleeble ($$–$$$) | S2 | written for stainless steels and Ni alloys; extendable to Al |
+| Aerospace welds | AWS D17.1/D17.1M:2024 (fusion welding for aerospace: Al, Mg, Ni, Fe, Co, Ti) | | production-thickness coupons; S2–S3 | |
+| Structural Al welds | AWS D1.2/D1.2M:2026. It has no prequalified procedures, so every procedure must be qualified | | | |
+| Weld tests | guided bend (E190-21); stress-corrosion specimens from weldments (G58) | | | |
+| Friction-stir weldability | bead-on-plate and butt welds | BYU's friction stir center (§1) | plate | BYU |
+
+**Biomedical (Mg)**
+
+| Need | Test and standard | Equipment | Specimen, time, cost | Where |
+|---|---|---|---|---|
+| Biocompatibility | ISO 10993-1:2025 (the framework); ISO 10993-15:2019 (degradation products of metals) | outsourced program | S3–S4 | Nelson Labs, headquartered in Salt Lake City (its ISO 10993 scope UNVERIFIED) |
+| In-vitro degradation | absorbable metals (F3268-26); characterization of absorbable metals (F3160-21) | 37 °C immersion, potentiostat | days to weeks; S1 | in-house |
+| Localized and galvanic corrosion | cyclic polarization (F2129-25); galvanic (F3044-26) | potentiostat | hours; S1 | in-house |
+| Corrosion fatigue | F1801-20; absorbable metals (F3744-26) | frame plus bath | S2–S3 | IMR |
+| Device fatigue | bone plates (F382-24); screws (F543-23); spinal constructs (F1717-21) | | finished devices; S2–S3 | |
+
+**Wear**
+
+| Need | Test and standard | Equipment | Specimen, time, cost | Where |
+|---|---|---|---|---|
+| Sliding wear | pin- or ball-on-disk (G99-23); reciprocating (G133-26); block-on-ring (G77) | [Anton Paar TRB³](https://www.anton-paar.com/corp-en/products/details/trb3-pin-on-disk-tribometer/) (to 60 N, optional 450 °C; $–$$); Bruker UMT TriboLab ($$) | pins and discs; hours; S1 | in-house |
+| Abrasion | dry sand and rubber wheel (G65) | G65 rig ($) | blocks; S1 | in-house |
+| Galling (bronze bearings) | G98-23; couples (G196-24) | universal frame | S1 | in-house |
+| Tribocorrosion | G119 | tribometer plus potentiostat | S1 | in-house |
+
+**Other sectors, briefly:**
+- **High temperature:** the [elevated-temperature report](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/issue-254-20261128-0845/elevated-temperature-and-mechanical-testing.md)
+  covers creep (E139-24), hot tensile (E21-20), low-cycle fatigue (E606), thermomechanical fatigue (E2368-25),
+  creep-fatigue (E2714-26) and oxidation (ISO 21608, ISO 13573). Hot-salt cracking is G41-24.
+- **Nuclear:**
+  - Ion irradiation (E521-25a; helium effects in E942-25) damages a layer micrometers deep, read by
+    nanoindentation or TEM.
+  - Neutron and ion irradiation and post-irradiation examination are available through DOE's
+    [Nuclear Science User Facilities](https://nsuf.inl.gov/Home/Article/121): peer-reviewed, at no cost to the
+    user. Rapid Turnaround Experiments finish within 9 months. The FY2026 first call closed Jan 29, 2026.
+- **Hydrogen storage and transport:** CSA/ANSI CHMC 1-2026 covers metals for compressed hydrogen, and its
+  Annex I keeps a screening test for Al alloys. SAE J2579 covers vehicle fuel systems. ASTM F1624 is for
+  steel only.
+- **Oil and gas:** sour service (NACE TM0177-2024, ANSI/NACE MR0175/ISO 15156) needs a specialist H₂S lab.
+- **Finishing (anodized Al):**
+  - Tests: coating mass (B137), thickness by eddy current (B244), seal quality (B680), stain resistance
+    (B136), hard-coat abrasion (B1023). Specifications: B580-25 and ISO 7599:2018.
+  - All are S1 and can be done in-house.
+  - High-Si AM aluminum is commonly said to anodize dark and uneven; that wasn't checked here.
+- **AM qualification:**
+  - **AlSi10Mg material specs:** ASTM F3318-18, and SAE
+    [AMS7030](https://saemobilus.sae.org/standards/ams7030-aluminum-alloy-100si-035mg-stress-relieved-hot-isostatic-pressed-hip-solution-treated-artificially-aged-produced-laser-powder-bed-fusion-l-pbf)
+    (August 2024; L-PBF, HIP, solution treated and aged).
+  - **No AMS was found for Al-Mg-Sc-Zr.** AMS7071 (A7050-RAM2) and AMS7062 (HPA1) are on the AMS-AM
+    committee's list; their status is UNVERIFIED.
+  - **Process and machine:** AMS7003A (the L-PBF process); ISO/ASTM 52904-24 (PBF for critical
+    applications); 52930-21 (installation, operation and performance qualification of PBF-LB machines);
+    52920-23 (production sites); 52941-26 (machine performance tests for aerospace).
+  - **Post-processing and properties:** F3301-18a (thermal post-processing); ISO/ASTM 52908-23 (inspection
+    and testing); F3122-24 (evaluating mechanical properties); F3637-23 (density); F3624-23 (surface
+    texture).
+  - **NDE:** E3166-20e1 (NDE of AM aerospace parts); E3353-22 (in-process optical and thermal monitoring of
+    LPBF); E1570 (CT).
+  - **Spaceflight:** NASA-STD-6030 (2021), which replaced MSFC-SPEC-3717.
+  - **DED, for the Cu work:** the F3187-16(2023) guide.
+
+### 7.3 What forces scale-up
+
+**MMPDS** is the handbook of design allowables for aerospace metals. Its data requirements (Battelle's
+[2015 overview](https://www.mmpds.org/wp-content/uploads/2015/03/mmpds_2015_statistical_property_analysis_overview.pdf)):
+
+| Basis | Minimum data |
+|---|---|
+| A- and B-basis, primary tensile, computed directly | 10 heats and 10 lots, at least 100 tests; a non-parametric A-basis needs 299 |
+| Secondary properties (compression, shear, bearing) | 3 heats and 10 lots, 20 paired tests |
+| S-basis | the specification minimum |
+| AMS specification minima | 3 heats, 30 tests |
+
+- **What the bases mean:**
+  - **A-basis** is the lower of T99 (a value 99 % of the population exceeds, at 95 % confidence) and the
+    specification minimum.
+  - **B-basis** is T90.
+- **How data reach the handbook:**
+  - MMPDS needs a public specification (AMS or ASTM), so one has to be written first if none exists.
+  - The producer generates the data **from production material**.
+  - Battelle runs the statistics, and a government–industry committee reviews the data each year.
+- **AM data:** [Volume II](https://www.mmpds.org/wp-content/uploads/2025/05/Slick-Sheet_884_Metallic-Materials-Properties-Development-and-Standardization-MMPDS.pdf)
+  (July 2024) covers process-intensive materials, including AM, with C-, D- and S-basis values. Battelle notes
+  that these need a larger sample.
+- **Writing an AMS:** an SAE committee (AMS-AM for AM metals) drafts and ballots it. Registering the alloy
+  designation (the Aluminum Association for Al, UNS for Cu) is a separate step, not checked here.
+
+**Tests that need production-form material**, because lab samples miss ingot segregation, texture, thick-section
+quench and, for AM, machine-to-machine and powder-reuse variation:
+- **Valid K_IC.** E399 needs thickness B and crack length a of at least 2.5(K_IC/σ_YS)². At K_IC = 30 MPa√m that
+  is B ≥ 25 mm for a 300 MPa yield strength (a C(T) about 60 mm wide), and B ≥ 10 mm at 475 MPa.
+- **Short-transverse SCC** needs thick plate. An AM build direction isn't equivalent.
+- **Wide-panel K_R curves** (E561).
+- **Ballistic V50** and armor-plate lot acceptance.
+- **Axial crush** of extrusions.
+- **Casting radiography and leak tests,** on real castings.
+- **AWS D17.1 and D1.2 weld qualification,** on production-thickness joints.
+- **Natural seawater and atmospheric exposure,** which takes panels and years.
+- **NAB casting acceptance** to MIL-B-24480.
+- **Implant device fatigue** (F382, F543, F1717), on finished devices.
+
+### 7.4 Small-specimen surrogates
+
+What the lab can run on prints and buttons now, and how far each result carries:
+
+| Full-size test | Surrogate | Standard | Specimen | How well it agrees |
+|---|---|---|---|---|
+| Tensile (E8, B557) | indentation plastometry (PIP) | E3499-25 | a few mm thick; about 72 mm³ against 2,100 mm³ for a sub-size E8 bar; 5–15 min | yield, UTS and work hardening in homogeneous, near-isotropic metal. Gives no elongation. Strongly anisotropic AM builds are a limitation. Plastometrex PLX-Benchtop ($$, estimate) |
+| Tensile, creep, toughness ranking | small punch | E3205-26; EN 10371:2021 | discs about Ø8 × 0.5 mm, typical | UTS is good with a correlation for each alloy class; yield fair; toughness qualitative; creep ranks only. Reviews: [J. Mater. Sci. 2021](https://doi.org/10.1007/s10853-021-05929-8), [NIST IR 8303](https://doi.org/10.6028/NIST.IR.8303) |
+| Tensile | shear punch | none | thin discs | reported to track tensile better than small punch does (a 2022 *Materials & Design* paper; details UNVERIFIED) |
+| Tensile | sub-size and mini tensile | E8 sub-size; B557 | 10–25 mm gauge, typical | strength good; elongation depends on size, porosity and surface |
+| S-N fatigue | 20 kHz ultrasonic fatigue | none found | small hourglass | ranks very-high-cycle behavior; not allowable-grade |
+| K_IC, crack growth | mini C(T), J-integral | E1820 | small | K_IC invalid below the size limit; J usable for ranking |
+| SCC | slow strain rate on small bars | G129-21 | small bars | ranking only; no short-transverse threshold |
+| Intergranular corrosion, exfoliation, sensitization, cavitation, conductivity, thermal diffusivity | the standard test itself | G110, G34, G66, G67, G32, E1004, E1461 | already coupon-scale | full value, provided the coupon's thermal history matches the product |
+| Immersion and salt-fog corrosion | robotic electrochemistry, scanning droplet cell | G5, G59, G61, G102, G69 | mm-scale | good for ranking pitting and passivity; fair against immersion and salt fog; poor for SCC and exfoliation |
+
+### 7.5 Test labs
+
+| Lab | Where | What was confirmed on its site |
+|---|---|---|
+| Westmoreland Mechanical Testing & Research (WMTR) | Youngstown, PA; a UK site | Charpy, corrosion, creep, CTOD, low- and high-cycle fatigue, fracture toughness |
+| IMR Test Labs | Lansing, NY; labs in Ithaca NY, Louisville KY, Portland OR | ISO 17025 and Nadcap; fatigue, corrosion |
+| Metcut Research | Cincinnati, OH | mechanical testing of metals, 300+ machines |
+| Laboratory Testing Inc. (LTI) | near Philadelphia, PA | Nadcap and A2LA; fatigue, crack growth, fracture, salt spray, cyclic corrosion |
+| Element | a network | Nadcap aerospace mechanical and corrosion testing (no Utah site confirmed) |
+| Applied Technical Services (ATS) | includes Denver, CO and Phoenix, AZ | A2LA ISO 17025 tensile and metallurgy |
+| Touchstone Testing Lab | Triadelphia, WV | A2LA; mechanical, corrosion, failure analysis |
+| Test Metals | Colorado | ISO 17025; tensile, hardness, Charpy |
+| NIAR, Wichita State | Wichita, KS | aerospace static and fatigue testing |
+| Q-Lab | Homestead, FL; Saarbrücken, Germany | cyclic corrosion |
+| UL Solutions | — | UL 2596 battery-enclosure tests |
+
+- **In Utah:** no accredited commercial metals test lab was found. USU's Space Dynamics Laboratory (Logan)
+  does outgassing and thermal vacuum. Nelson Labs (Salt Lake City) does medical-device testing. The nearest
+  metals labs are ATS in Denver and Phoenix and Test Metals in Colorado.
+- **Government facilities** (agreement types UNVERIFIED unless stated):
+  - NASA White Sands (oxygen compatibility; open to private firms since 1980);
+  - NASA Kennedy's corrosion lab (seawater and beach exposure, through KSC partnerships);
+  - Sandia's hydrogen lab and H-Mat;
+  - DOE NSUF (irradiation, at no cost to the user; see above).
 
 ## 8. High-throughput and autonomous bulk-alloy workflows
 
@@ -526,8 +754,8 @@ while Scalmalloy is sold only as LPBF powder.
 - **The scale bridge** for the Cu work is DED or WAAM, plus cold spray.
   - The XSPEE3D sprays aluminum bronze at 93 g/min (§4.6), about 5.6 kg/h, roughly one atomizer charge
     every 10–15 minutes.
-- **Application tests** that decide marine use are in §7.2, notably cavitation erosion and selective-phase
-  corrosion.
+- **Application tests** that decide marine use are in §7.2, notably cavitation erosion, erosion-corrosion
+  and galvanic corrosion, and NAB castings are accepted to MIL-B-24480A and ASTM B148.
 - **Conductor alloys** (Cu-Cr-Zr, Cu-Ni, possible Be-Cu replacements) go through continuous casting, then
   drawing or swaging, and conductivity. NASA's GRCop alloys show the path: extruded wrought first, then LPBF
   (§12).
@@ -565,7 +793,7 @@ Utah and the Mountain West first.
 | **Ohio State CPF** | servo-press sheet forming | membership |
 | **Gleeble toll testing** | Lucideon; university Gleebles (§5.6) | quote |
 | **Contract melting and rolling** | ACI Alloys, Sophisticated Alloys, VEM (VIM and arc); Ulbrich (precision strip, "small quantities for R&D"); Fort Wayne Metals (ingot to wire) | quote |
-| **Test labs** | §7.2 and the #254 reports | quote |
+| **Test labs** | §7.5 and the #254 reports | quote |
 
 **Funding instruments for pilot equipment:**
 - **NSF MRI** ([NSF 23-519](https://www.nsf.gov/funding/opportunities/mri-major-research-instrumentation-program/nsf23-519/solicitation)):
@@ -639,5 +867,4 @@ use" ([MGI white paper, 2011](https://mgi.gov/sites/mgi/files/materials_genome_i
   - current LIFT equipment;
   - whether BYU's rolling mill rolls hot;
   - whether BYU or Utah has a Gleeble;
-  - Copper Development Association and NAVSEA casting specs for C63000 (only partly covered in §7.2);
   - the binder-jetting build rate.
