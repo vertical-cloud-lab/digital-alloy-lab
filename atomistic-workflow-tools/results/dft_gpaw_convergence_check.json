@@ -1,0 +1,43 @@
+{
+ "kpt_density": 6.0,
+ "smearing": "Marzari-Vanderbilt",
+ "geometries": "Materials Project",
+ "settings": {
+  "reference": {
+   "ecut_eV": 500.0,
+   "smearing_width_eV": 0.1,
+   "energy_per_atom_eV": {
+    "Al3Zr_L12": -5.113975745548841,
+    "Al3Zr_D023": -5.140765433054765
+   },
+   "L1_2_minus_D0_23_meV_per_atom": 26.79,
+   "irreducible_kpts": {
+    "Al3Zr_L12": 56,
+    "Al3Zr_D023": 369
+   },
+   "seconds": {
+    "Al3Zr_L12": 10.8,
+    "Al3Zr_D023": 627.3
+   },
+   "change_from_reference_meV_per_atom": -0.0
+  },
+  "cutoff 600 eV": {
+   "ecut_eV": 600.0,
+   "smearing_width_eV": 0.1,
+   "energy_per_atom_eV": {
+    "Al3Zr_L12": -5.117210193727006,
+    "Al3Zr_D023": -5.144016249102359
+   },
+   "L1_2_minus_D0_23_meV_per_atom": 26.81,
+   "irreducible_kpts": {
+    "Al3Zr_L12": 56,
+    "Al3Zr_D023": 369
+   },
+   "seconds": {
+    "Al3Zr_L12": 11.8,
+    "Al3Zr_D023": 1013.0
+   },
+   "change_from_reference_meV_per_atom": 0.02
+  }
+ }
+}

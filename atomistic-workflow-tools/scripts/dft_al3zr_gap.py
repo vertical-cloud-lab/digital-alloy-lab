@@ -35,13 +35,14 @@ HERE = pathlib.Path(__file__).resolve().parent
 
 
 @job
-def gpaw_static(label: str, structure: dict, ecut: float, kdens: float, gpaw_env: str, workdir: str, nproc: int) -> dict:
+def gpaw_static(label: str, structure: dict, ecut: float, kdens: float, gpaw_env: str, workdir: str, nproc: int,
+                width: float = 0.1) -> dict:
     """Run one GPAW static calculation as an external program and return its result."""
     from ase.io import write
 
     wd = pathlib.Path(workdir).resolve()  # GPAW runs with cwd=wd, so every path must be absolute
     wd.mkdir(parents=True, exist_ok=True)
-    tag = f"{label}_ecut{ecut:.0f}_k{kdens:g}"
+    tag = f"{label}_ecut{ecut:.0f}_k{kdens:g}" + ("" if abs(width - 0.1) < 1e-9 else f"_w{width:g}")
     atoms = AseAtomsAdaptor.get_atoms(Structure.from_dict(structure))
     write(wd / f"{tag}.traj", atoms)
     out = wd / f"{tag}.json"
@@ -49,12 +50,13 @@ def gpaw_static(label: str, structure: dict, ecut: float, kdens: float, gpaw_env
         subprocess.run(
             # GPAW 26 only enables MPI when started as `gpaw python`
             [f"{gpaw_env}/bin/mpiexec", "-n", str(nproc), f"{gpaw_env}/bin/gpaw", "python", str(HERE / "gpaw_static.py"),
-             str(wd / f"{tag}.traj"), str(ecut), str(kdens), str(out)],
+             str(wd / f"{tag}.traj"), str(ecut), str(kdens), str(out), str(width)],
             check=True, capture_output=True, cwd=wd, timeout=1500,
             env={**os.environ, "PATH": f"{gpaw_env}/bin:" + os.environ["PATH"], "OMP_NUM_THREADS": "1"},
         )
     result = json.loads(out.read_text())
     result["label"] = label
+    result.setdefault("smearing_width_eV", 0.1)  # files written before the width became an argument
     return result
 
 
