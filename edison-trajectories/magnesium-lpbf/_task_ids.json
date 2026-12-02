@@ -4,7 +4,7 @@
     "job": "LITERATURE_HIGH",
     "submitted_utc": "2026-12-02T17:11:50Z",
     "status": "success",
-    "fetched_utc": "2026-12-02T17:33:18Z"
+    "fetched_utc": "2026-12-02T17:34:10Z"
   },
   "safety": {
     "task_id": "f5a705b6-27dd-4361-b235-b119ed3ce9aa",
@@ -16,11 +16,13 @@
     "job": "LITERATURE_HIGH",
     "submitted_utc": "2026-12-02T17:11:52Z",
     "status": "success",
-    "fetched_utc": "2026-12-02T17:33:19Z"
+    "fetched_utc": "2026-12-02T17:34:12Z"
   },
   "applications": {
     "task_id": "4e204792-c946-4bc5-a0ce-464eb5304f98",
     "job": "LITERATURE_HIGH",
-    "submitted_utc": "2026-12-02T17:11:52Z"
+    "submitted_utc": "2026-12-02T17:11:52Z",
+    "status": "success",
+    "fetched_utc": "2026-12-02T17:34:13Z"
   }
 }

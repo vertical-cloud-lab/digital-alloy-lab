@@ -1,6 +1,6 @@
 # Mg LPBF, printability (Edison LITERATURE_HIGH, success)
 
-Task `2a5ecc1c-795b-4cf0-bddd-8acab03fae1f`, submitted 2026-12-02T17:11:52Z, fetched 2026-12-02T17:33:19Z. Issue #319. Redacted: e-mails, phone numbers, download-IP stamps, partner-company co-authors.
+Task `2a5ecc1c-795b-4cf0-bddd-8acab03fae1f`, submitted 2026-12-02T17:11:52Z, fetched 2026-12-02T17:34:12Z. Issue #319. Redacted: e-mails, phone numbers, download-IP stamps, partner-company co-authors.
 
 <details><summary>Query</summary>
 
