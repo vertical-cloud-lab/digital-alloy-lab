@@ -167,6 +167,7 @@
     .muted { color: var(--muted); font-size: .95rem; margin: .25rem 0 0; }
     .note { font-size: .85rem; color: var(--soft); margin: .2rem 0 0; }
     .tagkey { font-size: .9rem; color: var(--muted); line-height: 1.9; text-align: left; }
+    sup, sub { line-height: 0; }   /* keep sub- and superscripts from opening a gap above or below their line */
     /* Timeline */
     ol.timeline { list-style: none; padding: 0; margin: .8rem 0 .4rem; border-left: 2px solid #d9dee4; }
     ol.timeline li { position: relative; display: grid; grid-template-columns: 4.2rem 1fr; gap: .7rem; padding: .3rem 0 .3rem 1rem; font-size: .93rem; line-height: 1.55; }
@@ -1250,6 +1251,7 @@
         <li><b>An agent that watches the run.</b> Cameras already let an agent read the atomizer's control panel when asked (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/CLAUDE.md">CLAUDE.md</a>). Reading them throughout a run could log every setting as it changes, and flag a pour that isn't making powder while there is still time to stop it, as on 13 November.</li>
         <li><b>The twin as a public benchmark.</b> Release the clocked network and the twin's event logs as a benchmark for scheduling and planning in self-driving labs, where most benchmarks still count evaluations, not days or dollars.</li>
         <li><b>Remote visitors.</b> Let a visitor start a demo, such as a dose, and watch the lab run it live; the lab's menu of remote demos for talks is a start (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/437">byu-vcl #437</a>).</li>
+        <li><b>Three directions scoped on 2 December.</b> Reports by agents, from threads opened that day, ask whether magnesium could go through the same models of atomizer and printer, which others have already done, though its powder is considerably more hazardous than aluminum's (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/319">#319</a>); how DFT and atomistic foundation models could check CALPHAD where its database extrapolates, and give the models atomic-scale inputs such as precipitate stability and oxygen pickup (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/318">#318</a>); and what it would take to carry an alloy found on prints into castings and rolled plate, made from metal that solidifies 10<sup>3</sup> to 10<sup>5</sup> times more slowly than a print (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/320">#320</a>).</li>
       </ul>
     </div>
   </div>
