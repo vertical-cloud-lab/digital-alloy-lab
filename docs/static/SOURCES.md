@@ -33,7 +33,7 @@ a simulation; everything else is real footage.
 | `images/twin_vs_real.jpg`, `tape_pick.jpg`, `teleop.jpg`, `auger_swap.jpg`, `camera_mount_assembly.jpg` | Their clips at 10, 11, 8, 19 and 40 s | Poster frames |
 | `images/robot_cell.jpg` | robot-arms `c0c0a16` `docs/media/mrs-2026/enclosure_cameras.jpg` | Resized to 1600 px |
 | `images/auger_swap_twin.jpg` | robot-arms `2600668` `PiPER Sandbox Scripts/Digital Twin/docs/swap_augers_frames.jpg`. **Simulation.** | Resized to 1920 px |
-| `images/apriltags.jpg` | Four panels:<br>a. robot-arms `f80fd0b` `PiPER Sandbox Scripts/Powder-Doser Workflow 1/test1-20261201/tags_seen.jpg`<br>b. `2600668` `PiPER Sandbox Scripts/AprilTags/printer_apriltags.jpg`<br>c. `2600668` `PiPER Sandbox Scripts/AprilTags/Tag Cubes/docs/cell_mpzy.jpg`<br>d. `f80fd0b` `PiPER Sandbox Scripts/Powder-Doser Workflow 1/layout.png` | Each fitted to a 960×640 cell, with a–d labels |
+| `images/apriltags.jpg` | Four panels:<br>a. robot-arms `f80fd0b` `PiPER Sandbox Scripts/Powder-Doser Workflow 1/test1-20261201/tags_seen.jpg`<br>b. `2600668` `PiPER Sandbox Scripts/AprilTags/printer_apriltags.jpg`<br>c. `2600668` `PiPER Sandbox Scripts/AprilTags/Tag Cubes/docs/cell_mpzy.jpg`<br>d. `f80fd0b` `PiPER Sandbox Scripts/Powder-Doser Workflow 1/layout.png` | Each fitted to a 960×640 cell, with labels a to d |
 | `images/talk_title.jpg`, `talk_remote_dose.jpg`, `talk_vertical_lab.jpg` | The Fall MRS 2026 talk, [`eUNQRj4TdqA`](https://youtu.be/eUNQRj4TdqA), at 2, 935 and 1815 s | Posters for the click-to-play embeds |
 
 ## Embedded and linked videos

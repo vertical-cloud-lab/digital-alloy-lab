@@ -267,7 +267,7 @@ def psd_figure():
         ax.plot([d50], [50], "o", ms=8, mfc=col, mec="white", mew=2, zorder=4)
         ax.annotate(f"{name}\nD50 = {d50:.0f} \u00b5m", (d50, 50), xytext=(dx, 0), textcoords="offset points",
                     color=ink, fontsize=11, va="center", ha=ha, zorder=5)
-    ax.text(np.sqrt(50 * 200), 4, f"{share:.0f} % of the volume\nis 50\u2013200 \u00b5m", ha="center", va="bottom",
+    ax.text(np.sqrt(50 * 200), 4, f"{share:.0f} % of the volume\nis 50 to 200 \u00b5m", ha="center", va="bottom",
             color=ink2, fontsize=10.5)
     ax.set_xscale("log")
     ax.set_xlim(10, 320)
