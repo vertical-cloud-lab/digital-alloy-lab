@@ -31,7 +31,7 @@ manual check.
    so each needs a Mg-specific hazard review, argon-only inerting, wet or passivated dust handling,
    Class D agents, and an Al/Mg changeover plan before the first Mg melt or print (section 2).
 3. **WE43 is the most printable alloy and AZ91D the most practical rare-earth-free one.** WE43
-   reaches > 99.5 % density across groups and rarely cracks. AZ91D reaches 99.4–99.7 % but smokes
+   reaches > 99 % density in several groups (up to 99.9 %) and rarely cracks. AZ91D reaches 99.4–99.7 % but smokes
    heavily, and gas flow then decides the result. ZK60 and other Zn-rich alloys hot-crack.
 4. **The data-driven niche is open.** We found one Bayesian-optimization study (AZ31,
    multi-objective, about 200 builds) and one XGBoost study (pure Mg). Neither we nor Edison found a
@@ -91,7 +91,7 @@ not.
 - **After atomization.** Air grows a ~12 nm native MgO film overnight (Steinmetz 2011,
   [10.31274/etd-180810-3181](https://doi.org/10.31274/etd-180810-3181), Edison). Controlled
   passivation trades handling safety against melting: thicker oxide made porosity worse in AZ91D
-  LPBF (Haas et al. 2025). Gas-atomized Mg below 44 µm (D50 ≈ 21 µm) did not flow in a Hall test
+  LPBF (Haas et al. 2025). Gas-atomized Mg below 44 µm (D50 ≈ 21 µm) was not free-flowing
   (Tandon & Madan 2014, [10.1007/978-3-319-48231-6_7](https://doi.org/10.1007/978-3-319-48231-6_7),
   read via the Pi). Powder reuse data are nearly absent; one WE43 series ran 18 reuse cycles with
   porosity rising from 0.43 to 0.61 % (Hrushko et al. 2026,
@@ -226,7 +226,7 @@ ignitability the largest risk (Haas et al. 2025, read via the Pi). Their control
 
 | Alloy | Best density | Parameters | Machine | Tensile (YS / UTS / elongation) | Source |
 |---|---|---|---|---|---|
-| WE43 | > 99 % | **200 W, 1100 mm/s, 0.13 mm hatch, 30 µm**; window 100–250 W at 32–37 J/mm³ | SLM 125 HL | As-built 215 / 251 MPa / 2.6 %; T6 219 / 251 MPa / 4.3 % | Hyer et al. 2020, [10.1016/j.addma.2020.101123](https://doi.org/10.1016/j.addma.2020.101123) |
+| WE43 | > 99 % | **200 W, 1100 mm/s, 0.13 mm hatch, 30 µm**; window 100–250 W at 32–37 J/mm³, both as stated in the abstract (P/(v·h·t) for these settings gives ≈ 47 J/mm³, so check the paper's definition) | SLM 125 HL | As-built 215 / 251 MPa / 2.6 %; T6 219 / 251 MPa / 4.3 % | Hyer et al. 2020, [10.1016/j.addma.2020.101123](https://doi.org/10.1016/j.addma.2020.101123) |
 | WE43 | 99.9 % | 20 µm layers, 40 °C plate; DoE over 20–100 W, 100–1500 mm/s | SLM 125HL | n/a | Julmi et al. 2021, [10.3390/ma14040887](https://doi.org/10.3390/ma14040887) |
 | WE43 | > 99.5 % with **0.23 wt.% Mg loss** (vs ~2 wt.% earlier) | Chosen with a Langmuir vaporization model | n/a | n/a | Attarzadeh & Asadi 2022, [10.1016/j.jma.2022.02.011](https://doi.org/10.1016/j.jma.2022.02.011) |
 | AZ91D | **99.74 %** | 78.9–142.5 J/mm³ (best at 128.2); AZ91 build plate at 150 °C, first layer exposed 3× | SLM 280 HL, smaller build volume, CFD-designed gas nozzles | n/a | Haas et al. 2025, [10.1007/s00501-025-01559-8](https://doi.org/10.1007/s00501-025-01559-8) |
@@ -357,8 +357,8 @@ Open problems that suit the lab's BOFN approach:
 
 ## 5. What this means for the lab
 
-Mg fits the lab's tools: the induction rePOWDER, BO over atomization and print, and CALPHAD with
-TCMG. Three things should be decided first:
+Mg fits the lab's tools: the induction rePOWDER, BO over atomization and print, and CALPHAD
+(Thermo-Calc has a Mg database, TCMG). Three things should be decided first:
 
 1. **Is Utah's MIDI available for Mg?** If not, the first prints would have to go to a group that
    already runs Mg, such as the SLM 125/280 users above, or to a service bureau.
@@ -366,7 +366,7 @@ TCMG. Three things should be decided first:
    first Mg melt or print.
 3. **Which framing?** A rare-earth-free degradable alloy (ZX-type, Mg-Al-Mn, Mg-Sn) fits a
    critical-minerals story far better than WE43. It is also where in-house atomization adds the most,
-   because commercial powder covers only WE43, AZ91D, AZ31B and pure Mg.
+   because the commercial LPBF powders in the papers we read are almost all WE43, AZ91D or AZ31B.
 
 A staged path, if pursued:
 
