@@ -1,6 +1,6 @@
 # Mg LPBF, applications (Edison LITERATURE_HIGH, success)
 
-Task `4e204792-c946-4bc5-a0ce-464eb5304f98`, submitted 2026-12-02T17:11:52Z, fetched 2026-12-02T17:34:13Z. Issue #319. Redacted: e-mails, phone numbers, download-IP stamps, partner-company co-authors.
+Task `4e204792-c946-4bc5-a0ce-464eb5304f98`, submitted 2026-12-02T17:11:52Z, fetched 2026-12-02T17:40:22Z. Issue #319. Redacted: e-mails, phone numbers, download-IP stamps, partner-company co-authors.
 
 <details><summary>Query</summary>
 
