@@ -40,10 +40,24 @@ GH = [
     ("wf1_layout", "robot-arms", "f80fd0b", "PiPER Sandbox Scripts/Powder-Doser Workflow 1/layout.png"),
     ("wf1_tags_seen", "robot-arms", "f80fd0b", "PiPER Sandbox Scripts/Powder-Doser Workflow 1/test1-20261201/tags_seen.jpg"),
     ("pour_viz", "byu-vcl", "b0f6560", "atomizer-training/viz3d/out/06_pour.gif"),
+    # The four auger-swap strategies generated in robot-arms #42 (renders, 640x416 at 7.14 fps)
+    ("swap_s1", "robot-arms", "2678913", "end-effectors/auger-swap/renders/s1.gif"),
+    ("swap_s2", "robot-arms", "2678913", "end-effectors/auger-swap/renders/s2.gif"),
+    ("swap_alt_a", "robot-arms", "2678913", "end-effectors/auger-swap/renders/alt_a.gif"),
+    ("swap_alt_b", "robot-arms", "2678913", "end-effectors/auger-swap/renders/alt_b.gif"),
+    # Tape-pick test 1: where the joint angles say the roll is, against where the camera saw it (robot-arms #20)
+    ("test1_figure", "robot-arms", "e258e11", "docs/issue-19/test1-2026-10-16-shelf-to-start/test1_figure.png"),
     # 630 bronze (C63000) lot k7m2q9, atomized 27 Oct 2026: SEM at 200x (1.150 um/px) and 5,937 segmented particles (#225)
     ("nab_sem", "digital-alloy-lab", "9ae2c34", "preliminary-data/sem-eds-atomized-powders/nab-c63000-k7m2q9/sem_200x.png"),
     ("nab_particles", "digital-alloy-lab", "9ae2c34", "preliminary-data/infographic/data/k7m2q9_particles.csv"),
 ]
+
+# Images attached to public issue comments: key -> URL
+URLS = {
+    # robot-arms #54 (30 Oct 2026): the printed wrist-camera mount on the PiPER's gripper
+    "mount_photo1": "https://github.com/user-attachments/assets/a309f8c8-d12f-4dd6-93f4-4aff0d2936f7",
+    "mount_photo2": "https://github.com/user-attachments/assets/a1048a4d-bd7c-40b3-8aed-3c7e022eb68f",
+}
 
 # Public YouTube videos (video track only, H.264): key -> video id. Portrait phone clips use FMT_PORTRAIT.
 FMT = "bv*[height<=720][vcodec^=avc1]"
@@ -82,6 +96,10 @@ def fetch(proxy):
         url = f"repos/vertical-cloud-lab/{repo}/contents/{urllib.parse.quote(path)}?ref={sha}"
         with open(out, "wb") as f:
             sh("gh", "api", url, "-H", "Accept: application/vnd.github.raw", stdout=f)
+    for key, url in URLS.items():
+        out = SRC / (key + ".png")
+        if not out.exists():
+            sh("curl", "-sSfL", "-o", out, url)
     for key, vid in YT.items():
         if list(SRC.glob(key + ".*")):
             continue
@@ -147,6 +165,9 @@ def build():
     jpg(src("cell_photo"), IMG / "robot_cell.jpg", width=1600)
     sem_still()
     psd_figure()
+    jpg(src("test1_figure"), IMG / "arm_accuracy.jpg", width=1375, quality=88)
+    mount_photos()
+    swap_strategies()
     for name, t in TALK_POSTERS.items():
         poster(src("talk"), IMG / f"{name}.jpg", t)
     apriltag_figure()
@@ -211,6 +232,32 @@ def teaser():
        "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", 24, "-movflags", "+faststart",
        VID / "teaser.mp4")
     poster(VID / "teaser.mp4", IMG / "teaser.jpg", 3)
+
+
+def mount_photos():
+    """The two #54 photos of the printed mount on the gripper, side by side at one height."""
+    from PIL import Image
+    ims = [Image.open(src(k)).convert("RGB") for k in ("mount_photo1", "mount_photo2")]
+    h, gap = 900, 12
+    ims = [im.resize((round(im.width * h / im.height), h), Image.LANCZOS) for im in ims]
+    out = Image.new("RGB", (sum(im.width for im in ims) + gap, h), "white")
+    out.paste(ims[0], (0, 0))
+    out.paste(ims[1], (ims[0].width + gap, 0))
+    out.save(IMG / "mount_photos.jpg", quality=84, optimize=True, progressive=True)
+    print("  -> mount_photos.jpg", out.size)
+
+
+def swap_strategies():
+    """2x2 grid of the four generated swap strategies (each GIF carries its own title), cut at the shortest (20.5 s)."""
+    keys = ["swap_s1", "swap_s2", "swap_alt_a", "swap_alt_b"]
+    ins = []
+    for k in keys:
+        ins += ["-i", src(k)]
+    fc = ";".join(f"[{i}:v]fps=15,scale=640:416,setsar=1[g{i}]" for i in range(4))
+    fc += ";[g0][g1][g2][g3]xstack=inputs=4:layout=0_0|644_0|0_420|644_420:fill=white:shortest=1,format=yuv420p[o]"
+    sh("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", fc, "-map", "[o]", "-t", "20.5", "-an",
+       "-c:v", "libx264", "-preset", "slow", "-crf", 26, "-movflags", "+faststart", VID / "swap_strategies.mp4")
+    poster(VID / "swap_strategies.mp4", IMG / "swap_strategies.jpg", 9)
 
 
 def sem_still():
