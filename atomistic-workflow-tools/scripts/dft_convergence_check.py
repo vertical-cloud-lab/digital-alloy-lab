@@ -61,8 +61,9 @@ def main():
             "irreducible_kpts": {k: v["n_irreducible_kpts"] for k, v in res.items()},
             "seconds": {k: v["seconds"] for k, v in res.items()},
         }
-        base = out["settings"]["reference"]["L1_2_minus_D0_23_meV_per_atom"]
-        out["settings"][name]["change_from_reference_meV_per_atom"] = round(gap - base, 2)
+        if name == "reference":
+            base = gap
+        out["settings"][name]["change_from_reference_meV_per_atom"] = round(gap - base, 2) + 0.0
         json.dump(out, open(args.output, "w"), indent=1)
         print(f"{name}: L1_2 - D0_23 = {gap:+.2f} meV/atom (change {gap - base:+.2f})", flush=True)
 

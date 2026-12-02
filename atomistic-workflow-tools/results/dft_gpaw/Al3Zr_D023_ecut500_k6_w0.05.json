@@ -1,0 +1,1 @@
+{"energy_eV": -41.126293224661644, "natoms": 8, "energy_per_atom_eV": -5.1407866530827055, "formula": "Al6Zr2", "ecut_eV": 500.0, "kpt_density": 6.0, "smearing_width_eV": 0.05, "n_bz_kpts": 1400, "n_irreducible_kpts": 369, "seconds": 612.0, "mpi_processes": 2}
