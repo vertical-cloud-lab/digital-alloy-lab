@@ -12,7 +12,7 @@ charts drawn from data, and it reproduces the draft to within about 0.01 in on e
 | `poster.html` | All text, layout and colours. Sizes are in inches and points, so a number is the size it prints at. |
 | `build.py` | Draws the charts and QR codes, renders `poster.pdf` with headless Chrome, writes `poster-preview.png`, and checks the layout. Chart data and QR links are in its `CONFIG` block. |
 | `data/auger-trials.csv` | Auger-swap trials ([robot-arms PR #83](https://github.com/vertical-cloud-lab/robot-arms/pull/83)), one row per trial. Empty for now, so the chart shows the placeholder. |
-| `figures/` | Made by `build.py`: `reliability.svg`, `auger-trials.svg`, `qr-project-page.svg`. Don't edit by hand. |
+| `figures/` | Made by `build.py`: `reliability.svg`, `auger-trials.svg`, and `qr-project-page.svg` (plus a 1350 px `qr-project-page.png` for slides). Don't edit by hand. |
 | `images/` | The render and camera frames, unchanged from robot-arms (sources below). |
 | `fonts/` | Inter 4.1, regular, italic and bold, SIL Open Font License 1.1 (`fonts/LICENSE.txt`). Static files rather than the variable font, so Chrome embeds them in the PDF as TrueType. For another weight, add its file from the Inter release and an `@font-face` rule. |
 | `poster.pdf`, `poster-preview.png` | Build output, committed so the PDF can be downloaded from GitHub. |

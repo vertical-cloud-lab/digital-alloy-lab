@@ -215,6 +215,8 @@ def qr_codes():
     for name, url in QR_CODES.items():
         qr = segno.make(url, error="q", micro=False)
         qr.save(FIGURES / name, kind="svg", border=0, dark="#111111", light=None, xmldecl=False, omitsize=True)
+        # a PNG with the standard 4-module quiet zone, for slides or tools that don't take SVG
+        qr.save(FIGURES / Path(name).with_suffix(".png").name, kind="png", border=4, scale=30, dark="black", light="white")
         print(f"  {name}: version {qr.version}, error level {qr.error}, {qr.symbol_size(border=0)[0]} modules -> {url}")
 
 
@@ -314,6 +316,21 @@ def render():
     return report
 
 
+def drop_timestamps():
+    """Clear Chrome's creation and modification dates, so rebuilding an unchanged poster
+    leaves poster.pdf byte-for-byte the same (no spurious git diffs)."""
+    import pymupdf
+
+    doc = pymupdf.open(PDF)
+    meta = doc.metadata
+    meta.update(creationDate="", modDate="", creator="poster.html, rendered by build.py in headless Chrome")
+    doc.set_metadata(meta)
+    tmp = PDF.with_name(PDF.stem + ".tmp.pdf")
+    doc.save(tmp, garbage=1, deflate=True, no_new_id=True)
+    doc.close()
+    tmp.replace(PDF)
+
+
 def check_pdf(report):
     import pymupdf
 
@@ -357,6 +374,7 @@ def main():
     if args.figures:
         return
     report = render()
+    drop_timestamps()
     problems = report["problems"] + check_pdf(report)
     print(f"{PDF.name} and {PREVIEW.name} written")
     for card in report["cards"]:
