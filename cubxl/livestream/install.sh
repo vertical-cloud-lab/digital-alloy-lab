@@ -1,8 +1,9 @@
 #!/bin/bash
 # Set up the CubXL deck camera's YouTube stream on the CubXL Pi (Pi 5, 1 GB).
 # Run ON THE PI as the normal user, from a copy of this directory, with the sudo
-# password on stdin:
-#   bash install.sh < <(printenv CUBXL_PI_PASSWORD)   # or interactively
+# password on stdin. From a runner:
+#   printf '%s\n' "$CUBXL_PI_PASSWORD" | ssh <pi> 'bash <copy>/install.sh'
+# or on the Pi, `bash install.sh` and type the password at the prompt.
 # Idempotent: re-running updates the files and starts or restarts nothing by
 # itself, except deckcam (idle unless someone is watching it), so that it picks
 # up the patched deckcam.py.
@@ -10,7 +11,7 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 PICAM="$HOME/ac-training-lab/src/ac_training_lab/picam"
 STAMP=$(date +%Y-%m-%d)
-read -r -s SUDO_PW
+read -r -s -p "sudo password: " SUDO_PW  # the prompt shows only on a terminal
 sudo_() { printf '%s\n' "$SUDO_PW" | sudo -S -k -p '' "$@"; }
 
 echo "1/7 packages"
