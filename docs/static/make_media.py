@@ -378,48 +378,59 @@ def bench_figure():
         ("vertical", "random", "Automated, random", dict(color="#ee7fac")),
     ]
     days = np.unique(np.concatenate([np.arange(0, 120, 0.5), np.arange(120, 1461, 2.0)]))
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12.5})
-    fig, axes = plt.subplots(1, 2, figsize=(10.6, 5.0), dpi=180, sharey=True)
-    for ax, kappa, title in zip(axes, (1.0, 0.0), ("CALPHAD's screen misses the inoculant",
-                                                    "CALPHAD's screen is right")):
+    curves = {}
+    for kappa in (1.0, 0.0):
         for fac, pol, label, style in series:
             R = runs[(kappa, fac, pol)]
-            mean = 100 * np.array([[claim(r, d) for d in days] for r in R]).mean(0)
             keep = days <= R[0]["horizon"]  # automated campaigns end at one year
-            ax.plot(np.maximum(days[keep], 1), mean[keep], lw=2, label=label, solid_capstyle="round", **style)
-        for frac in (60, 80):
-            ax.axhline(frac, color=ink2, lw=0.8, ls=":", zorder=0)
-            ax.text(7.6, frac + 1.3, f"{frac} %", color=ink2, fontsize=11, ha="left")
-        ax.axvline(31, color=ink2, lw=0.9, ls="--", zorder=0)
-        ax.set_xscale("log")
-        ax.set_xlim(7, 1460)
-        ax.set_xticks([7, 30, 90, 365, 1460], ["7", "30", "90", "365\n(1 year)", "1460\n(4 years)"])
-        ax.minorticks_off()
-        ax.set_ylim(0, 100)
-        ax.set_yticks([0, 20, 40, 60, 80, 100])
-        ax.grid(True, color=grid, lw=0.7)
-        ax.set_axisbelow(True)
-        for side in ("top", "right", "left"):
-            ax.spines[side].set_visible(False)
-        ax.spines["bottom"].set_color("#bdbdbd")
-        ax.tick_params(colors=ink2, length=0)
-        ax.set_xlabel("Days from the start of the campaign (log scale)", color=ink2)
-        ax.set_title(title, loc="left", color=ink, fontsize=13)
-    axes[0].set_ylabel("True value of the claimed alloy\n(% of the optimum, mean of 10 seeds)", color=ink2)
-    h, l = axes[0].get_legend_handles_labels()
-    h.append(Line2D([], [], color=ink2, lw=0.9, ls="--"))  # a claim needs a passed 30-day immersion
-    l.append("Day 31, first possible claim")
-    leg = fig.legend(h, l, loc="lower center", ncol=4, frameon=False, labelcolor=ink, fontsize=10.5,
-                     handlelength=1.7, bbox_to_anchor=(0.5, 0.0), columnspacing=1.1)
-    fig.suptitle("A synthetic benchmark, not lab results (#297)", x=0.012, ha="left", color=ink2, fontsize=11.5)
-    fig.tight_layout(rect=(0, 0.12, 1, 0.98), w_pad=3.0)
-    fig.canvas.draw()
-    box = leg.get_window_extent()
-    if box.x0 < 0 or box.x1 > fig.bbox.width:
-        sys.exit(f"bench_clocked: the legend is wider than the figure ({box.x0:.0f} to {box.x1:.0f} px)")
-    fig.savefig(IMG / "bench_clocked.png", facecolor="white")
-    plt.close(fig)
-    print("  -> bench_clocked.png")
+            mean = 100 * np.array([[claim(r, d) for d in days[keep]] for r in R]).mean(0)
+            curves[(kappa, label)] = (np.maximum(days[keep], 1), mean)
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12.5})
+    # Wide for the page; tall, panels stacked, for phones (the page serves it through <picture> under 600 px)
+    for name, size, grid_shape, ncol, rect in (("bench_clocked.png", (10.6, 5.0), (1, 2), 4, (0, 0.12, 1, 0.98)),
+                                               ("bench_clocked_tall.png", (6.2, 10.4), (2, 1), 2, (0, 0.11, 1, 0.985))):
+        fig, axes = plt.subplots(*grid_shape, figsize=size, dpi=180, sharey=True)
+        for ax, kappa, title in zip(axes, (1.0, 0.0), ("CALPHAD's screen misses the inoculant",
+                                                        "CALPHAD's screen is right")):
+            for fac, pol, label, style in series:
+                x, y = curves[(kappa, label)]
+                ax.plot(x, y, lw=2, label=label, solid_capstyle="round", **style)
+            for frac in (60, 80):
+                ax.axhline(frac, color=ink2, lw=0.8, ls=":", zorder=0)
+                ax.text(7.6, frac + 1.3, f"{frac} %", color=ink2, fontsize=11, ha="left")
+            ax.axvline(31, color=ink2, lw=0.9, ls="--", zorder=0)
+            ax.set_xscale("log")
+            ax.set_xlim(7, 1460)
+            ax.set_xticks([7, 30, 90, 365, 1460], ["7", "30", "90", "365\n(1 year)", "1460\n(4 years)"])
+            ax.minorticks_off()
+            ax.set_ylim(0, 100)
+            ax.set_yticks([0, 20, 40, 60, 80, 100])
+            ax.yaxis.set_tick_params(labelleft=True)
+            ax.grid(True, color=grid, lw=0.7)
+            ax.set_axisbelow(True)
+            for side in ("top", "right", "left"):
+                ax.spines[side].set_visible(False)
+            ax.spines["bottom"].set_color("#bdbdbd")
+            ax.tick_params(colors=ink2, length=0)
+            ax.set_xlabel("Days from the start of the campaign (log scale)", color=ink2)
+            ax.set_title(title, loc="left", color=ink, fontsize=13)
+        ylabel = "True value of the claimed alloy\n(% of the optimum, mean of 10 seeds)"
+        for ax in (axes if grid_shape == (2, 1) else axes[:1]):
+            ax.set_ylabel(ylabel, color=ink2)
+        h, l = axes[0].get_legend_handles_labels()
+        h.append(Line2D([], [], color=ink2, lw=0.9, ls="--"))  # a claim needs a passed 30-day immersion
+        l.append("Day 31, first possible claim")
+        leg = fig.legend(h, l, loc="lower center", ncol=ncol, frameon=False, labelcolor=ink, fontsize=10.5,
+                         handlelength=1.7, bbox_to_anchor=(0.5, 0.0), columnspacing=1.1)
+        fig.suptitle("A synthetic benchmark, not lab results (#297)", x=0.012, ha="left", color=ink2, fontsize=11.5)
+        fig.tight_layout(rect=rect, w_pad=3.0, h_pad=2.0)
+        fig.canvas.draw()
+        box = leg.get_window_extent()
+        if box.x0 < 0 or box.x1 > fig.bbox.width:
+            sys.exit(f"{name}: the legend is wider than the figure ({box.x0:.0f} to {box.x1:.0f} px)")
+        fig.savefig(IMG / name, facecolor="white")
+        plt.close(fig)
+        print("  ->", name)
 
 
 if __name__ == "__main__":

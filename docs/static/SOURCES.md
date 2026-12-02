@@ -44,7 +44,7 @@ render, a simulation or a synthetic benchmark; everything else is real footage.
 | `images/lpbf_dem.jpg` | `videos/lpbf_dem.mp4` at 4.5 s | Poster frame |
 | `images/talk_title.jpg`, `talk_remote_dose.jpg`, `talk_vertical_lab.jpg` | The Fall MRS 2026 talk, [`eUNQRj4TdqA`](https://youtu.be/eUNQRj4TdqA), at 2, 935 and 1815 s | Posters for the click-to-play embeds |
 | `images/mst_talk.jpg` | The YouTube thumbnail of [`YmvaeqOQAU4`](https://youtu.be/YmvaeqOQAU4) | Poster for its click-to-play embed, resized to 1280 px |
-| `images/bench_clocked.png` | digital-alloy-lab [`6e618cc`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/6e618cc/benchmarks/bofn-clocked) `benchmarks/bofn-clocked/results/e1/*.json`: the 140 campaign records of #297's first experiment (7 labs or policies, 2 CALPHAD cases, 10 seeds; PR #297, open, pinned at its head). **Synthetic benchmark.** | The curves of #297's `clocked_claim_vs_days.png`, recomputed the way its `plot.py` and `analyze.claim_at` do and redrawn with larger type: the claimed alloy's true value against days, mean of 10 seeds |
+| `images/bench_clocked.png`, `bench_clocked_tall.png` | digital-alloy-lab [`6e618cc`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/6e618cc/benchmarks/bofn-clocked) `benchmarks/bofn-clocked/results/e1/*.json`: the 140 campaign records of #297's first experiment (7 labs or policies, 2 CALPHAD cases, 10 seeds; PR #297, open, pinned at its head). **Synthetic benchmark.** | The curves of #297's `clocked_claim_vs_days.png`, recomputed the way its `plot.py` and `analyze.claim_at` do and redrawn with larger type: the claimed alloy's true value against days, mean of 10 seeds. The tall version stacks the two panels for phones |
 
 ## Data in the text
 
