@@ -172,17 +172,25 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>
         <span>Talk</span>
       </a>
-      <a class="button" href="https://github.com/vertical-cloud-lab/robot-arms">
+      <a class="button" href="#design">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 11l8-4M8 13l8 4"/></svg>
+        <span>Alloy design</span>
+      </a>
+      <a class="button" href="#powder">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="9" r="1.5"/><circle cx="10" cy="16" r="2.5"/><circle cx="17.5" cy="16.5" r="1.2"/></svg>
+        <span>Making powder</span>
+      </a>
+      <a class="button" href="#arm">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h8M8 20v-4l4-6 5 2"/><circle cx="12" cy="10" r="1.6"/><circle cx="8" cy="16" r="1.6"/><path d="M17 12l3-3"/></svg>
         <span>Robot arm</span>
       </a>
-      <a class="button" href="https://vertical-cloud-lab.github.io/powder-doser/">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l-3 8v6l-4 4v-10z"/></svg>
-        <span>Powder doser</span>
+      <a class="button" href="#twin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="11" height="11" rx="1.5"/><rect x="10" y="3" width="11" height="11" rx="1.5"/></svg>
+        <span>Digital twins</span>
       </a>
-      <a class="button" href="https://github.com/vertical-cloud-lab/byu-vcl">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M4 15h16"/></svg>
-        <span>Vertical lab</span>
+      <a class="button" href="#future">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
+        <span>Future work</span>
       </a>
       <a class="button" href="#videos">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg>
@@ -207,13 +215,14 @@
     <h2>Overview</h2>
     <div class="prose">
       <p>Aluminum alloys for laser powder bed fusion (LPBF) often lean on elements the United States imports, such as scandium and zirconium. We are looking for printable alloys that use fewer of them. Each candidate has to go the whole way: designed with CALPHAD and Bayesian optimization, weighed into a charge cup, melted and sprayed into powder in our own ultrasonic atomizer, dosed, printed, and then characterized. That route has many steps and many machines, so it is slow and expensive to walk by hand, one alloy at a time.</p>
-      <p>This repository is where that work happens in the open. Most of the design, analysis and lab operations run through AI agents (Claude Code) pinged from GitHub issues and pull requests, so the prompt, the logs, the files and the reply of each session are public when it ends. The same agents designed the parts on this page, drove the robot arm, built its digital twin, and planned the lab that would let mobile robot arms carry samples between the atomizer, the dosers and the printers. This page collects the parts of that story that are easiest to show: real footage, simulations next to the real thing, and the threads behind them.</p>
+      <p>This repository is where that work happens in the open. Most of the design, analysis and lab operations run through AI agents (Claude Code) called from GitHub issues and pull requests, so each session's prompt, logs, files and reply are public when it ends. The same agents designed the parts on this page, drove the robot arm, built its digital twin, and planned a lab in which mobile robot arms would carry samples between the atomizer, the dosers and the printers. The atomizer also makes copper-alloy powder for a related project on blown-powder printing, which is why the first powder below is bronze.</p>
+      <p>Where it stands in December 2026: every step of the loop has run once, but not yet on one material, and the first aluminum campaign is planned for early 2027. This page shows the parts that are easiest to see: real footage, simulations next to the real thing, data, and the threads behind each of them. Sibling pages cover the <a href="https://vertical-cloud-lab.github.io/powder-doser/">powder doser</a> and the lab's <a href="https://vertical-cloud-lab.github.io/tensegrity-optimization/">tensegrity robots</a>.</p>
     </div>
     <div class="stats">
       <div class="stat"><b>~6,100</b><span>agent sessions in 18 months</span></div>
       <div class="stat"><b>~3,300</b><span>public when they ran</span></div>
       <div class="stat"><b>15</b><span>candidate alloying elements</span></div>
-      <div class="stat"><b>1</b><span>atomizer, installed Sep&nbsp;2026</span></div>
+      <div class="stat"><b>10</b><span>atomizer runs logged in the open, 2&nbsp;Oct to 13&nbsp;Nov</span></div>
     </div>
     <p style="font-size:.85rem;color:var(--soft);margin:.2rem 0 0">Session counts are from the <a href="https://youtu.be/eUNQRj4TdqA">MRS talk</a>. The 15-element palette is from <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/71">#71</a>.</p>
   </div>
@@ -247,7 +256,7 @@
   <div class="container">
     <h2>Designing alloys as a network of experiments</h2>
     <div class="prose lead">
-      <p>The search treats the route from composition to tested part as a network of steps, not one black box. Each candidate, aluminum with varying zinc, magnesium, copper, zirconium and scandium (the last two form the Al<sub>3</sub>Zr and Al<sub>3</sub>Sc particles that let it print without cracking), passes through cheap, fast steps before slow, costly ones: a CALPHAD calculation takes minutes, atomizing a day, printing days and a salt-spray test weeks. Bayesian optimization of function networks models every step, so a candidate that fails early never reaches the printer, and each result updates the models that choose the next experiment by its expected gain per cost (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a>).</p>
+      <p>The search treats the route from composition to tested part as a network of steps, not one black box. Each candidate, aluminum with varying zinc, magnesium, copper, zirconium and scandium (the last two form the Al<sub>3</sub>Zr and Al<sub>3</sub>Sc particles that let it print without cracking), passes through cheap, fast steps before slow, costly ones: a CALPHAD calculation takes minutes, atomizing a day, printing days and a salt-spray test weeks. Bayesian optimization of function networks models every step, so a candidate that fails early never reaches the printer, and each result updates the models that choose the next experiment by its expected gain per cost (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/13">#13</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a>). In synthetic benchmarks this pays off when the cheap screen misleads: if CALPHAD misses what matters, the network approach reaches the best alloy that screen-then-test finds for about 3.8 times less spend, but if CALPHAD is right, screening first does better (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7226314965">#121</a>).</p>
     </div>
     <figure>
       <a href="static/images/route_network.jpg"><img src="static/images/route_network.jpg" alt="The aluminum route as a row of photos: a CALPHAD plot, a charge cup at the powder doser, molten metal in the atomizer, a sieve (render), a printed plate of walls and bars, a density scanner (render), then tensile bars and a corrosion station, with a dashed arrow from the results back to the start" loading="lazy" width="2200" height="677"></a>
@@ -260,7 +269,7 @@
       </div>
       <figure>
         <a href="static/images/tensile.jpg"><img src="static/images/tensile.jpg" alt="Engineering stress against strain for five as-built AlSi10Mg coupons, rising to about 360 to 390 megapascals at 4 to 6 percent strain" loading="lazy" width="1080" height="690"></a>
-        <figcaption><b>The testing end of the loop.</b> As-built AlSi10Mg coupons, printed flat on the Aconity MIDI and pulled at room temperature: yield 228&nbsp;&plusmn;&nbsp;13&nbsp;MPa, elongation 4.5&nbsp;&plusmn;&nbsp;0.5&nbsp;%. Test&nbsp;4 broke in the grip and is excluded (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/282#issuecomment-7175748423">#282</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/288">#288</a>).</figcaption>
+        <figcaption><b>The testing end of the loop.</b> As-built AlSi10Mg coupons, printed flat on the Aconity MIDI and pulled at room temperature: yield 228&nbsp;&plusmn;&nbsp;13&nbsp;MPa and elongation 4.5&nbsp;&plusmn;&nbsp;0.5&nbsp;%, both preliminary because the strain channel under-read the elastic slope. Test&nbsp;4 broke in the grip and is excluded (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/282#issuecomment-7175748423">#282</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/288">#288</a>).</figcaption>
       </figure>
     </div>
   </div>
@@ -495,6 +504,9 @@
       <div class="card"><h4>A cell that machines charge cups</h4><p>Cups turned, washed and dried without a person, since every melt starts with one. <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/367">byu-vcl #367</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/250">#250</a></p></div>
       <div class="card"><h4>A desktop LPBF printer</h4><p>Designed with agents, model by model, to print small alloy coupons beside the atomizer. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260">#260</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266">#266</a></p></div>
       <div class="card"><h4>The first alloy campaign</h4><p>Bayesian optimization over function networks, run against the real lab's clock and costs. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a></p></div>
+      <div class="card"><h4>A repeatability baseline</h4><p>Repeat atomizer runs at fixed settings, then make AlSi10Mg and Scalmalloy in-house and print them against the same alloys bought from suppliers. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353392941">#159</a></p></div>
+      <div class="card"><h4>Print the lab's own powder</h4><p>Take powder from the atomizer to the Aconity MIDI at Utah, so one material finally goes around the whole loop. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/138#issuecomment-6353376533">#138</a></p></div>
+      <div class="card"><h4>A twin that has to predict</h4><p>Fit the lab-scale twin on the first campaign, then score it on how well it predicts the second. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120#issuecomment-7226072350">#120</a></p></div>
       <div class="card"><h4>A twin of the whole network</h4><p>Benchmark the full route in simulation before it is built, and audit the claims it supports. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276">#276</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283">#283</a></p></div>
       <div class="card"><h4>Agentic manipulation policies</h4><p>Let a language-model policy plan the arm's motions, first in simulation. <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/87">robot-arms #87</a></p></div>
       <div class="card"><h4>An autonomous prototyping cell</h4><p>An arm that prints, assembles and tests a powder doser by itself. <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/95">robot-arms #95</a></p></div>
