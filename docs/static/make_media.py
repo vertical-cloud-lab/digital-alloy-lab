@@ -41,11 +41,15 @@ GH = [
     ("wf1_tags_seen", "robot-arms", "f80fd0b", "PiPER Sandbox Scripts/Powder-Doser Workflow 1/test1-20261201/tags_seen.jpg"),
 ]
 
-# Public YouTube videos (video track only, <= 720p H.264): key -> video id
+# Public YouTube videos (video track only, H.264): key -> video id. Portrait phone clips use FMT_PORTRAIT.
+FMT = "bv*[height<=720][vcodec^=avc1]"
+FMT_PORTRAIT = "bv*[width<=1080][vcodec^=avc1]"
+PORTRAIT = {"atomize_bronze"}
 YT = {
     "tape_pick": "M5MEyZLKfgI",    # PiPER camera-guided tape pick, test 2 run 4, 2026-10-16 (lab channel)
     "teleop_first": "E3Q9NqakqIE",  # Teleoperation between SO-101 Leader and PiPER, 2026-11-13 (lab channel)
     "talk": "eUNQRj4TdqA",          # Fall MRS 2026 talk (posters for the click-to-play embeds only)
+    "atomize_bronze": "A9JGApq1X-A",  # 10 Nov 2026 atomizer run, 630 bronze, phone through the viewport (lab channel)
 }
 
 # Poster stills for the talk embeds: output name -> seconds into the talk
@@ -77,7 +81,7 @@ def fetch(proxy):
         if list(SRC.glob(key + ".*")):
             continue
         args = ["yt-dlp", "--no-warnings", "--no-progress", "--js-runtimes", "node",
-                "--remote-components", "ejs:github", "-f", "bv*[height<=720][vcodec^=avc1]",
+                "--remote-components", "ejs:github", "-f", FMT_PORTRAIT if key in PORTRAIT else FMT,
                 "-o", str(SRC / (key + ".%(ext)s")), f"https://www.youtube.com/watch?v={vid}"]
         if proxy:
             args[1:1] = ["--proxy", proxy]
@@ -130,6 +134,67 @@ def build():
     apriltag_figure()
 
 
+# Teaser: four real clips, 1280x720, joined with short crossfades. (key, start s, real-time s, speed, layout, label)
+TEASER = [
+    ("atomize_bronze", 38, 7, 1, "square", "Atomizing 630 bronze in the rePOWDER, 10 Nov 2026 (real time)"),
+    ("wrist_run3", 8, 7, 1, "full", "The real arm and its digital twin, driven by the same joint log (real time)"),
+    ("teleop_first", 70, 9, 1.5, "teleop", "Teleoperation: an SO-101 leader arm drives the PiPER (1.5x)"),
+    ("tape_pick", 24, 21, 3, "tape", "Camera-guided pick of a roll of tape (3x)"),
+]
+XFADE = 0.5
+
+
+def label_png(text, out):
+    """A caption box for the lower left of the teaser, as a transparent PNG."""
+    from PIL import Image, ImageDraw, ImageFont
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 22)
+    im = Image.new("RGBA", (1280, 720), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    x0, y0 = d.textbbox((0, 0), text, font=font)[2:]
+    d.rounded_rectangle([18, 720 - 18 - y0 - 20, 18 + x0 + 24, 720 - 18], 8, fill=(0, 0, 0, 165))
+    d.text((30, 720 - 18 - y0 - 10), text, fill=(255, 255, 255, 255), font=font)
+    im.save(out)
+
+
+def teaser():
+    """docs/static/videos/teaser.mp4: real footage only, so it opens on the action."""
+    tmp = SRC / "teaser"
+    tmp.mkdir(exist_ok=True)
+    layouts = {
+        # portrait phone clip: the viewport as a centred square over a blurred copy of itself
+        "square": "split[a][b];[a]scale=1280:-2,crop=1280:720,gblur=sigma=30,eq=brightness=-0.12[bg];"
+                  "[b]crop=1080:1080:0:285,scale=720:720:flags=lanczos[fg];[bg][fg]overlay=280:0",
+        "full": "scale=1280:720:flags=lanczos",
+        "teleop": "crop=1040:585:240:128,scale=1280:720:flags=lanczos",
+        # the tape-pick video's own captions sit above y=95 and below y=675, so crop them off
+        "tape": "crop=916:580:0:95,scale=-2:720:flags=lanczos,pad=1280:720:(ow-iw)/2:0:color=0x111111",
+    }
+    parts = []
+    for i, (key, ss, dur, speed, lay, text) in enumerate(TEASER):
+        png = tmp / f"label{i}.png"
+        label_png(text, png)
+        out = tmp / f"seg{i}.mp4"
+        fc = (f"[0:v]setpts=(PTS-STARTPTS)/{speed},fps=30,{layouts[lay]},setsar=1[v];"
+              f"[v][1:v]overlay=0:0,format=yuv420p[o]")
+        sh("ffmpeg", "-v", "error", "-y", "-ss", ss, "-t", dur, "-i", src(key), "-loop", "1", "-i", png,
+           "-filter_complex", fc, "-map", "[o]", "-t", round(dur / speed, 3), "-an",
+           "-c:v", "libx264", "-preset", "slow", "-crf", 18, out)
+        parts.append((out, dur / speed))
+    # chain the crossfades
+    ins, chain, t, prev = [], [], 0.0, "[0:v]"
+    for i, (pth, d) in enumerate(parts):
+        ins += ["-i", pth]
+    for i in range(1, len(parts)):
+        t += parts[i - 1][1] - XFADE
+        lab = f"[x{i}]"
+        chain.append(f"{prev}[{i}:v]xfade=transition=fade:duration={XFADE}:offset={t:.3f}{lab}")
+        prev = lab
+    sh("ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(chain) + f";{prev}format=yuv420p[o]",
+       "-map", "[o]", "-an", "-c:v", "libx264", "-preset", "slow", "-crf", 24, "-movflags", "+faststart",
+       VID / "teaser.mp4")
+    poster(VID / "teaser.mp4", IMG / "teaser.jpg", 3)
+
+
 def apriltag_figure():
     """Four panels: tags found on a real frame, the tag plan, tag cubes in the twin, the workflow layout."""
     from PIL import Image, ImageDraw, ImageFont
@@ -154,10 +219,12 @@ def apriltag_figure():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "build", "all"])
+    ap.add_argument("cmd", choices=["fetch", "build", "teaser", "all"])
     ap.add_argument("--proxy", help="proxy for YouTube, e.g. socks5://127.0.0.1:1080")
     a = ap.parse_args()
     if a.cmd in ("fetch", "all"):
         fetch(a.proxy)
     if a.cmd in ("build", "all"):
         build()
+    if a.cmd in ("teaser", "all"):
+        teaser()

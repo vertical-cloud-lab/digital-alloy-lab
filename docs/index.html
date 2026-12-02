@@ -8,7 +8,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Digital Alloy Lab">
   <meta property="og:description" content="3D-printable aluminum alloys, made in an open lab with agents, robots and digital twins. Vertical Cloud Lab, BYU.">
-  <meta property="og:image" content="https://vertical-cloud-lab.github.io/digital-alloy-lab/static/images/twin_vs_real.jpg">
+  <meta property="og:image" content="https://vertical-cloud-lab.github.io/digital-alloy-lab/static/images/teaser.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:,">
   <style>
@@ -187,11 +187,11 @@
 
 <section class="teaser">
   <div class="container">
-    <video autoplay muted loop playsinline poster="static/images/twin_vs_real.jpg" width="1280" height="720" aria-label="Top left, the real PiPER arm raising and rolling its gripper, seen by the cell camera. Top right, its digital twin replaying the same joint log. Below, what the two wrist cameras would see">
-      <source src="static/videos/twin_vs_real.mp4" type="video/mp4">
+    <video autoplay muted loop playsinline poster="static/images/teaser.jpg" width="1280" height="720" aria-label="Four real clips: molten bronze falling onto the atomizer's vibrating plate and spraying off as droplets; the PiPER arm beside its digital twin; a person moving a leader arm that the PiPER follows; the PiPER picking up a roll of tape">
+      <source src="static/videos/teaser.mp4" type="video/mp4">
     </video>
-    <p class="subtitle">The robot arm that will handle our powder, and its digital twin replaying the same joint log, side by side.</p>
-    <p class="credit">Top left: the AgileX PiPER, filmed by the cell's front camera on 30 Oct 2026, with the agent-designed wrist-camera mount on its gripper. Top right: the MuJoCo twin built from AgileX's URDF, driven by the run's 50&nbsp;Hz joint log. Bottom: the views of the two wrist cameras, simulated from their CAD poses. Real time, 39&nbsp;s (<a href="https://github.com/vertical-cloud-lab/robot-arms/blob/c0c0a16/docs/media/mrs-2026/README.md">how it was made</a>).</p>
+    <p class="subtitle">An open lab that designs new alloys with AI agents, turns them into powder, and is teaching a robot arm and its digital twin to handle the work in between.</p>
+    <p class="credit">Real footage, 25&nbsp;s. Atomizing 816&nbsp;g of 630 bronze in the rePOWDER on 10 Nov 2026, filmed through the chamber window (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6782720747">run log</a>). The PiPER arm beside its MuJoCo twin replaying the same joint log, 30 Oct. Teleoperation from an SO-101 leader arm, 13 Nov. A camera-guided pick of a roll of tape, 16 Oct. Each clip is below in full.</p>
   </div>
 </section>
 
@@ -334,7 +334,15 @@
   <div class="container">
     <h2>Digital twins, next to the real thing</h2>
     <div class="prose lead">
-      <p>The arm's twin is a MuJoCo model built from AgileX's URDF and the cell as measured, with the cameras where they really are. Before a run, the agent plays the planned motion in the twin and checks it for collisions; after a run, the twin replays the logged joint angles, so the real footage and the simulation can be compared frame by frame, as in the clip at the top of this page. The same model chose where to put the cameras: across 400 simulated arm poses, two side cameras about 90&deg; apart plus one overhead locate the fingertips to within 2&nbsp;mm in 92&nbsp;percent of poses, and the pair that fits the lab's two 500&nbsp;mm camera ribbons does as well as the best pair without that limit (<a href="https://github.com/vertical-cloud-lab/robot-arms/issues/24">robot-arms&nbsp;#24</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/40">#40</a>).</p>
+      <p>The arm's twin is a MuJoCo model built from AgileX's URDF and the cell as measured, with the cameras where they really are. Before a run, the agent plays the planned motion in the twin and checks it for collisions; after a run, the twin replays the logged joint angles, so the real footage and the simulation can be compared frame by frame, as in the clip below. The same model chose where to put the cameras: across 400 simulated arm poses, two side cameras about 90&deg; apart plus one overhead locate the fingertips to within 2&nbsp;mm in 92&nbsp;percent of poses, and the pair that fits the lab's two 500&nbsp;mm camera ribbons does as well as the best pair without that limit (<a href="https://github.com/vertical-cloud-lab/robot-arms/issues/24">robot-arms&nbsp;#24</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/40">#40</a>).</p>
+    </div>
+    <figure>
+      <video class="lazy" muted loop playsinline preload="none" poster="static/images/twin_vs_real.jpg" width="1280" height="720" aria-label="Top left, the real PiPER arm raising and rolling its gripper, seen by the cell camera. Top right, its digital twin replaying the same joint log. Below, what the two wrist cameras would see">
+        <source src="static/videos/twin_vs_real.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>The real arm and its twin, driven by the same joint log.</b> Top left: the PiPER, filmed by the cell's front camera on 30 Oct 2026, with the agent-designed wrist-camera mount on its gripper; this is the only real panel. Top right: the MuJoCo twin built from AgileX's URDF, driven by the run's 50&nbsp;Hz joint log. Bottom: the views of the two wrist cameras, simulated from their CAD poses. Real time, 39&nbsp;s (<a href="https://github.com/vertical-cloud-lab/robot-arms/blob/c0c0a16/docs/media/mrs-2026/README.md">how it was made</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/10#issuecomment-7282218488">robot-arms #10</a>).</figcaption>
+    </figure>
+    <div class="prose">
       <p>A second twin works at the scale of the whole lab. It replays a year of alloy discovery in a simulated automated lab, with every instrument's queue, failure rate and turnaround, to ask how much faster and cheaper closed-loop campaigns could be before the equipment is bought (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276">#276</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283">#283</a>).</p>
     </div>
     <div class="grid">
