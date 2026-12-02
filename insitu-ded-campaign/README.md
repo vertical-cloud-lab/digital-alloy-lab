@@ -234,7 +234,7 @@ millimetre spots, so one sectioned wall gives several measurements.
 | NSF MPS Materials Research Programs, Metals and Metallic Nanostructures ([NSF 26-521](https://www.nsf.gov/funding/opportunities/mps-materials-mps-materials-research-programs/nsf26-521/solicitation)) | single-PI science on the transformation path | proposals accepted anytime | one proposal per fiscal year as PI or co-PI across all eight programs; DMREF is separate |
 | NIST Measurement Science and Engineering grants | measurement science; cooperative agreements with no cost share | the FY25 notice (2025-NIST-MSE-01) closed Sep 15, 2026, and no FY26 or FY27 notice is posted ([Grants.gov](https://simpler.grants.gov/opportunity/9784a84d-b011-480b-b78a-f6410c6ad106)) | watch for the next notice |
 | ONR (copper path) | the seawater copper alloys of #218 | depends on the YIP outcome | in-situ data on NAB would strengthen a follow-on or white paper |
-| AM Bench data | validation data now; a copper or aluminum single-track set later | AMB2025 data are released | AMB2025-08's Fe-Cr-Ni data can test our Scheil and thermal pipeline before our own beamtime |
+| AM Bench data | validation data; later, a copper or aluminum single-track set in the same format | NIST says AM Bench 2025 data go to its public data repository after the 2025 activities close; I found no AMB2025-08 dataset entry yet ([AM Bench](https://www.nist.gov/ambench)) | once released, the Fe-Cr-Ni patterns can test our Scheil and thermal pipeline before our own beamtime |
 
 ## 8. Risks and open questions
 
@@ -265,8 +265,9 @@ For the first conversation with the collaborators:
    with PR #263's `melt_pool_calibration.py`, as the April 2026 Thermo-Calc plan has it.
 4. Ask Thermo-Calc whether the AM Module handles blown-powder DED. Offer the single-track sections
    and, later, the in-situ data.
-5. Download the AMB2025-08 data and run our Scheil and thermal pipeline on it. It is a cheap
-   rehearsal and a preliminary result.
+5. When the AMB2025-08 data are released, run our Scheil and thermal pipeline on them. Until then,
+   predict the challenge from its PDF (compositions, speeds, laser): a cheap rehearsal and a
+   preliminary result.
 6. If DMREF opens in early 2027: pick a second senior person (Utah's MX-Lab lead is the natural
    one) and write the federal collaborators into the Project Description and the Management Plan.
 

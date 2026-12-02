@@ -3,36 +3,48 @@
     "batch": 1,
     "task_id": "8cbd52b3-8bfb-41c1-bb18-828974908dcf",
     "job": "LITERATURE_HIGH",
-    "submitted": "2026-12-02T17:14:45Z"
+    "submitted": "2026-12-02T17:14:45Z",
+    "status": "success",
+    "fetched": "2026-12-02T17:47:15Z"
   },
   "b1-02-calphad-meltpool-single-track-validation": {
     "batch": 1,
     "task_id": "d2f8afe8-c8aa-4987-9fc4-6aedeced3508",
     "job": "LITERATURE",
-    "submitted": "2026-12-02T17:14:46Z"
+    "submitted": "2026-12-02T17:14:46Z",
+    "status": "success",
+    "fetched": "2026-12-02T17:47:17Z"
   },
   "b1-03-single-track-ded-screening": {
     "batch": 1,
     "task_id": "728d910e-e75d-453a-a6a6-a989a557953f",
     "job": "LITERATURE",
-    "submitted": "2026-12-02T17:14:47Z"
+    "submitted": "2026-12-02T17:14:47Z",
+    "status": "success",
+    "fetched": "2026-12-02T17:47:20Z"
   },
   "b1-04-cu-al-transformations-for-insitu": {
     "batch": 1,
     "task_id": "5bdc528c-adb2-49de-8e8e-fd52f0faa4f8",
     "job": "LITERATURE",
-    "submitted": "2026-12-02T17:14:48Z"
+    "submitted": "2026-12-02T17:14:48Z",
+    "status": "success",
+    "fetched": "2026-12-02T17:47:23Z"
   },
   "b1-05-open-source-sim-stack": {
     "batch": 1,
     "task_id": "02bdadc7-c813-4c3a-9776-3133c26809cf",
     "job": "LITERATURE",
-    "submitted": "2026-12-02T17:14:49Z"
+    "submitted": "2026-12-02T17:14:49Z",
+    "status": "success",
+    "fetched": "2026-12-02T17:47:25Z"
   },
   "b1-06-precedent-campaign": {
     "batch": 1,
     "task_id": "eded2492-ccaa-4367-8340-1d7951c74add",
     "job": "PRECEDENT",
-    "submitted": "2026-12-02T17:14:50Z"
+    "submitted": "2026-12-02T17:14:50Z",
+    "status": "success",
+    "fetched": "2026-12-02T17:47:26Z"
   }
 }
