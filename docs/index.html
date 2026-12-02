@@ -167,6 +167,12 @@
     .muted { color: var(--muted); font-size: .95rem; margin: .25rem 0 0; }
     .note { font-size: .85rem; color: var(--soft); margin: .2rem 0 0; }
     .tagkey { font-size: .9rem; color: var(--muted); line-height: 1.9; }
+    /* Timeline */
+    ol.timeline { list-style: none; padding: 0; margin: .8rem 0 .4rem; border-left: 2px solid #d9dee4; }
+    ol.timeline li { position: relative; display: grid; grid-template-columns: 4.2rem 1fr; gap: .7rem; padding: .3rem 0 .3rem 1rem; font-size: .93rem; line-height: 1.55; }
+    ol.timeline li::before { content: ""; position: absolute; left: -7px; top: .72rem; width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 2px solid #8a96a3; }
+    ol.timeline time { color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    @media (max-width: 420px) { ol.timeline li { grid-template-columns: 3.6rem 1fr; gap: .5rem; padding-left: .8rem; } }
 
     /* Periodic table */
     .pt-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 1rem 0 .8rem; }
@@ -494,6 +500,25 @@
       <div class="stat"><b>~6,100</b><span>agent sessions by Sterling Baird in 18 months, across all projects; ~3,300 public when they ran</span></div>
     </div>
     <p class="note">The palette and its bounds are from <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/71">#71</a>; 22,803 is the sum of C(15,&nbsp;k) for k&nbsp;=&nbsp;2 to 8, the element combinations the FLAIME proposal explores. Session counts are from the <a href="https://youtu.be/eUNQRj4TdqA">MRS talk</a>'s description; the talk itself rounds to 6,000.</p>
+    <h3 id="timeline">The fall of 2026, step by step</h3>
+    <ol class="timeline">
+      <li><time datetime="2026-09-01">1 Sep</time><span>The atomizer's argon enclosure goes up (<a href="https://youtu.be/Kv9DT3Vo0GE">video</a>).</span></li>
+      <li><time datetime="2026-09-03">3 Sep</time><span>The AMAZEMET rePOWDER atomizer is installed in it (<a href="https://youtu.be/07QOPRHIEvw">video</a>).</span></li>
+      <li><time datetime="2026-09-26">26 Sep</time><span>Charge cups, which carry each melt's additions, are turned on the lathe (<a href="https://youtu.be/z6rwmQW_3Vg">video</a>).</span></li>
+      <li><time datetime="2026-09-29">29 Sep</time><span>The vendor's training: the first run, filmed start to finish (<a href="#powder">below</a>).</span></li>
+      <li><time datetime="2026-09-30">30 Sep</time><span>Asked in a GitHub comment, the powder doser weighs out 8&nbsp;g of freshly atomized Al&nbsp;4047. Its firmware crashes at 3.47&nbsp;g; an agent fixes it, and the cup ends at 8.001&nbsp;g (<a href="https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5919458255">powder-doser PR&nbsp;166</a>).</span></li>
+      <li><time datetime="2026-10-02">2 Oct</time><span>The first atomizer run on our own, in aluminum (<a href="https://youtu.be/qYyT39D5Yzo">video</a>).</span></li>
+      <li><time datetime="2026-10-27">27 Oct</time><span>The best run so far: about 91% of a 1.08&nbsp;kg charge of 630 bronze becomes powder below 250&nbsp;&micro;m (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6517044293">#219</a>).</span></li>
+      <li><time datetime="2026-11-09">9 Nov</time><span>A pilot on BYU's Concept Laser M2 is planned, to check Thermo-Calc's melt-pool predictions (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/243">#243</a>).</span></li>
+      <li><time datetime="2026-11-13">13 Nov</time><span>The tenth logged run: hot pellets crack the collection cup's glass (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269">#269</a>).</span></li>
+      <li><time datetime="2026-11-13">13 Nov</time><span>Agents start designing a desktop LPBF printer (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260">#260</a>).</span></li>
+      <li><time datetime="2026-11-24">24 Nov</time><span>The first alloy campaign begins (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a>).</span></li>
+      <li><time datetime="2026-11-26">26 Nov</time><span>An audit of the twin's round-2 video: with both labs ordering metal as they go, aluminum's 1.9&times; speed-up becomes 1.16&times; (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/293">#293</a>).</span></li>
+      <li><time datetime="2026-11-26">26 Nov</time><span>On a clocked version of the synthetic benchmark, the automated lab reaches both targets 2.5 to 2.9&times; sooner than a conventional lab buying powder, for 2.2 to 2.5&times; the money (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/297">#297</a>).</span></li>
+      <li><time datetime="2026-11-28">28 Nov</time><span>The BOFN benchmark goes into the <i>Advanced Materials</i> article instead of a paper of its own (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121">#121</a>).</span></li>
+      <li><time datetime="2026-11-30">30 Nov</time><span>The invited talk at the MRS Fall Meeting in Boston (<a href="#talk">above</a>).</span></li>
+    </ol>
+    <p class="note">Dates from GitHub threads are in UTC. Adapted from the timeline on <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/315">#315</a>, the other page built for this issue; each line was checked against its thread.</p>
   </div>
 </section>
 
