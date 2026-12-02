@@ -176,13 +176,13 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="2"/><circle cx="16" cy="9" r="1.5"/><circle cx="10" cy="16" r="2.5"/><circle cx="17.5" cy="16.5" r="1.2"/></svg>
         <span>Making powder</span>
       </a>
-      <a class="button" href="#arm">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h8M8 20v-4l4-6 5 2"/><circle cx="12" cy="10" r="1.6"/><circle cx="8" cy="16" r="1.6"/><path d="M17 12l3-3"/></svg>
-        <span>Robot arm</span>
+      <a class="button" href="#lpbf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M12 2v6M9.5 5.5L12 8l2.5-2.5M7 16h10"/></svg>
+        <span>Desktop LPBF</span>
       </a>
-      <a class="button" href="#twin">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="11" height="11" rx="1.5"/><rect x="10" y="3" width="11" height="11" rx="1.5"/></svg>
-        <span>Digital twins</span>
+      <a class="button" href="#vlab">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="1.5"/><path d="M5 8h14M5 14h14"/></svg>
+        <span>Vertical lab</span>
       </a>
       <a class="button" href="#future">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M13 6l6 6-6 6"/></svg>
@@ -215,8 +215,8 @@
     <h2>Overview</h2>
     <div class="prose">
       <p>Aluminum alloys for laser powder bed fusion (LPBF) often lean on elements the United States imports, such as scandium and zirconium. We are looking for printable alloys that use fewer of them. Each candidate has to go the whole way: designed with CALPHAD and Bayesian optimization, weighed into a charge cup, melted and sprayed into powder in our own ultrasonic atomizer, dosed, printed, and then characterized. That route has many steps and many machines, so it is slow and expensive to walk by hand, one alloy at a time.</p>
-      <p>This repository is where that work happens in the open. Most of the design, analysis and lab operations run through AI agents (Claude Code) called from GitHub issues and pull requests, so each session's prompt, logs, files and reply are public when it ends. The same agents designed the parts on this page, drove the robot arm, built its digital twin, and planned a lab in which mobile robot arms would carry samples between the atomizer, the dosers and the printers. Self-driving labs, where robots run the experiments that algorithms choose, are well established in chemistry and materials (<a class="ref" href="https://doi.org/10.1038/s44160-022-00231-0">Abolhasani and Kumacheva 2023</a>; <a class="ref" href="https://doi.org/10.1021/acs.chemrev.4c00055">Tom et al. 2024</a>), and language-model agents have planned and run experiments before (<a class="ref" href="https://doi.org/10.1038/s41586-023-06792-0">Boiko et al. 2023</a>). Here the agents help build the lab itself. The atomizer also makes copper-alloy powder for a related project on blown-powder printing, which is why the first powder below is bronze.</p>
-      <p>Where it stands in December 2026: every step of the loop has run once, but not yet on one material, and the first aluminum campaign is planned for early 2027. This page shows the parts that are easiest to see: real footage, simulations next to the real thing, data, and the threads behind each of them. Sibling pages cover the <a href="https://vertical-cloud-lab.github.io/powder-doser/">powder doser</a> and the lab's <a href="https://vertical-cloud-lab.github.io/tensegrity-optimization/">tensegrity robots</a>.</p>
+      <p>This repository is where that work happens in the open. Most of the design, analysis and lab operations run through AI agents (Claude Code) called from GitHub issues and pull requests, so each session's prompt, logs, files and reply are public when it ends. The same agents review each atomizer run, designed a desktop laser printer for small batches, built a digital twin of the whole lab, and planned a lab in which mobile robot arms would carry samples between the atomizer, the dosers and the printers. Self-driving labs, where robots run the experiments that algorithms choose, are well established in chemistry and materials (<a class="ref" href="https://doi.org/10.1038/s44160-022-00231-0">Abolhasani and Kumacheva 2023</a>; <a class="ref" href="https://doi.org/10.1021/acs.chemrev.4c00055">Tom et al. 2024</a>), and language-model agents have planned and run experiments before (<a class="ref" href="https://doi.org/10.1038/s41586-023-06792-0">Boiko et al. 2023</a>). Here the agents help build the lab itself. The atomizer also makes copper-alloy powder for a related project on blown-powder printing, which is why the first powder below is bronze.</p>
+      <p>Where it stands in December 2026: every step of the loop has run once, but not yet on one material, and the first aluminum campaign is scheduled to run through February 2027 (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/256#issuecomment-7123300072">#256</a>). This page shows the parts that are easiest to see: real footage, simulations next to the real thing, data, and the threads behind each of them. Sibling pages cover the <a href="https://vertical-cloud-lab.github.io/powder-doser/">powder doser</a> and the lab's <a href="https://vertical-cloud-lab.github.io/tensegrity-optimization/">tensegrity robots</a>.</p>
     </div>
     <div class="stats">
       <div class="stat"><b>~6,100</b><span>agent sessions in 18 months</span></div>
@@ -224,7 +224,7 @@
       <div class="stat"><b>15</b><span>candidate alloying elements</span></div>
       <div class="stat"><b>10</b><span>atomizer runs logged in the open, 2&nbsp;Oct to 13&nbsp;Nov</span></div>
     </div>
-    <p style="font-size:.85rem;color:var(--soft);margin:.2rem 0 0">Session counts are from the <a href="https://youtu.be/eUNQRj4TdqA">MRS talk</a>. The 15-element palette is from <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/71">#71</a>.</p>
+    <p style="font-size:.85rem;color:var(--soft);margin:.2rem 0 0">Session counts are from the description of the <a href="https://youtu.be/eUNQRj4TdqA">MRS talk</a> and cover all of the speaker's projects, not only this one. The 15-element palette is from <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/71">#71</a>. Dates on this page are UTC, as the threads record them.</p>
   </div>
 </section>
 
@@ -242,10 +242,10 @@
         <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=278">4:38</a> Why metal 3D printing, and the alloy search space</li>
         <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=523">8:43</a> Making powder: ultrasonic atomization</li>
         <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=733">12:13</a> Charge cups and a generatively prototyped powder doser</li>
-        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=1046">17:26</a> Camera mounts and a robot arm</li>
         <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=1176">19:36</a> An agent-designed desktop LPBF machine</li>
         <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=1607">26:47</a> The vertical lab</li>
         <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=1959">32:39</a> How a lab agent session works</li>
+        <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=2057">34:17</a> Literature searches and an HPC campaign</li>
         <li><a class="t" href="https://youtu.be/eUNQRj4TdqA?t=2137">35:37</a> Students working with agents</li>
       </ul>
     </div>
@@ -256,22 +256,22 @@
   <div class="container">
     <h2>Designing alloys as a network of experiments</h2>
     <div class="prose lead">
-      <p>The search treats the route from composition to tested part as a network of steps, not one black box. Each candidate, aluminum with varying zinc, magnesium, copper, zirconium and scandium (the last two form the Al<sub>3</sub>Zr and Al<sub>3</sub>Sc particles that let it print without cracking; <a class="ref" href="https://doi.org/10.1038/nature23894">Martin et al. 2017</a>, <a class="ref" href="https://doi.org/10.1016/j.matdes.2016.11.040">Spierings et al. 2017</a>), passes through cheap, fast steps before slow, costly ones: a CALPHAD calculation takes minutes, atomizing a day, printing days and a salt-spray test weeks. Bayesian optimization of function networks (<a class="ref" href="https://arxiv.org/abs/2112.15311">Astudillo and Frazier 2021</a>) models every step, so a candidate that fails early never reaches the printer, and each result updates the models that choose the next experiment by its expected gain per cost (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/13">#13</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a>). In synthetic benchmarks this pays off when the cheap screen misleads: if CALPHAD misses what matters, the network approach reaches the best alloy that screen-then-test finds for about 3.8 times less spend, but if CALPHAD is right, screening first does better (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7226314965">#121</a>). Speed-ups like these depend on the problem and the baseline, which is why the field is still settling how to report them (<a class="ref" href="https://doi.org/10.1039/C9SC05999G">Rohr et al. 2020</a>; <a class="ref" href="https://doi.org/10.1038/s41467-024-45569-5">Volk and Abolhasani 2024</a>).</p>
+      <p>The search treats the route from composition to tested part as a network of steps, not one black box. Each candidate, aluminum with varying zinc, magnesium, copper, zirconium and scandium (the last two form the Al<sub>3</sub>Zr and Al<sub>3</sub>Sc particles that let it print without cracking; <a class="ref" href="https://doi.org/10.1038/nature23894">Martin et al. 2017</a>, <a class="ref" href="https://doi.org/10.1016/j.matdes.2016.11.040">Spierings et al. 2017</a>), passes through cheap, fast steps before slow, costly ones: a CALPHAD calculation takes minutes, atomizing a day, printing days and a salt-spray test days to weeks (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/284#issuecomment-7175752102">#284</a>). Bayesian optimization of function networks (<a class="ref" href="https://arxiv.org/abs/2112.15311">Astudillo and Frazier 2021</a>) models every step, so a candidate that fails early never reaches the printer, and each result updates the models that choose the next experiment by its expected gain per cost (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/13">#13</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120#issuecomment-7226072350">#120</a>). In synthetic benchmarks this pays off when the cheap screen misleads: if CALPHAD misses what matters, the network approach reaches the best alloy that screen-then-test finds for about 3.8 times less spend, but if CALPHAD is right, screening first does better (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/121#issuecomment-7226314965">#121</a>). Speed-ups like these depend on the problem and the baseline, which is why the field is still settling how to report them (<a class="ref" href="https://doi.org/10.1039/C9SC05999G">Rohr et al. 2020</a>; <a class="ref" href="https://doi.org/10.1038/s41467-024-45569-5">Volk and Abolhasani 2024</a>).</p>
     </div>
     <figure>
-      <a href="static/images/route_network.jpg"><img src="static/images/route_network.jpg" alt="The aluminum route as a row of photos: a CALPHAD plot, a charge cup at the powder doser, molten metal in the atomizer, a sieve (render), a printed plate of walls and bars, a density scanner (render), then tensile bars and a corrosion station, with a dashed arrow from the results back to the start" loading="lazy" width="2200" height="677"></a>
-      <figcaption><b>The aluminum route.</b> What each step measures, and how long it takes. Photographs from the lab except the sieve and the density scanner, which are renders; the printed plate came from the University of Utah's Aconity MIDI, and the CALPHAD panel is the lab's own Thermo-Calc Scheil calculation (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/284#issuecomment-7175752102">#284</a>).</figcaption>
+      <a href="static/images/route_network.jpg"><img src="static/images/route_network.jpg" alt="The aluminum route as a row of photos: a CALPHAD plot, a charge cup at the powder doser, molten metal in the atomizer, a sieve shaker (render), a printed plate of tensile bars, a digital microscope for density (render), then tensile bars and a corrosion station, with a dashed arrow from the results back to the start" loading="lazy" width="2200" height="677"></a>
+      <figcaption><b>The aluminum route.</b> What each step measures, and how long it takes. Photographs from the lab except the sieve shaker and the digital microscope used for density, which are renders; the printed plate came from the University of Utah's Aconity MIDI, and the CALPHAD panel is the lab's own Thermo-Calc Scheil calculation (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/284#issuecomment-7175752102">#284</a>).</figcaption>
     </figure>
     <figure class="mid">
-      <video class="lazy" muted loop playsinline preload="none" poster="static/images/bofn_timelapse.jpg" width="800" height="706" aria-label="An animated network diagram: stages light up red as the optimizer buys them, elements light up on a periodic table, alloys appear on a composition map, and a red line of best alloy against spend climbs above gray lines for the other policies">
+      <video class="lazy" muted loop playsinline preload="none" poster="static/images/bofn_timelapse.jpg" width="800" height="706" aria-label="An animated network diagram: stages light up red as the optimizer buys them, elements light up on a periodic table, alloys appear on a composition map, and a red line of best alloy against spend climbs among gray lines for the other policies">
         <source src="static/videos/bofn_timelapse.mp4" type="video/mp4">
       </video>
-      <figcaption><b>How the optimizer spends a budget.</b> One seeded run of a <b>synthetic</b> benchmark, not lab results. The partial-evaluation policy prices every stage (CALPHAD $10, atomizing $1,500, printing $2,500, testing $200, in the benchmark's units) and buys whichever single stage is worth the most per dollar. Each purchase lights its stage on the network, its elements on the periodic table and its alloy on the composition map. Below, the best alloy shown so far against spend, with the other policies' runs of the same seed in gray (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122#issuecomment-6228241511">#122</a>).</figcaption>
+      <figcaption><b>How the optimizer spends a budget.</b> One seeded run of a <b>synthetic</b> benchmark, not lab results. The partial-evaluation policy prices every stage (CALPHAD $10, atomizing $1,500, printing $2,500, testing $200, in the benchmark's units; <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122#issuecomment-6240041241">#122</a>) and buys whichever single stage is worth the most per dollar. Each purchase lights its stage on the network, its elements on the periodic table and its alloy on the composition map. Below, the best alloy shown so far against spend, with the other policies' runs of the same seed in gray (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/122#issuecomment-6228241511">#122</a>).</figcaption>
     </figure>
     <div class="clips">
       <div class="prose">
-        <p><b>Where it stands.</b> Every step of the loop has now run once, but not yet on one material (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/288#issuecomment-7200915006">#288</a>). The copper-alloy powder in the next section came out of the atomizer, the corrosion station has passed its pipette and stirrer checks, and AlSi10Mg printed from commercial powder at Utah reached a tensile strength of 376&nbsp;&plusmn;&nbsp;10&nbsp;MPa as built, about 81&nbsp;% of the datasheets' machined values.</p>
-        <p>The first campaign plans 36 aluminum and 4 copper runs. Its goal is to push out the front of yield strength against critical-mineral burden without scandium, and to beat a commercial printable alloy printed in-house (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/256">#256</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277#issuecomment-7228308921">#277</a>). Meanwhile a pilot on BYU's Concept Laser M2 will print 42 single-track walls of 316L stainless at 33 laser settings, spread by a Sobol sequence rather than a grid, to check the melt-pool model against cross-sections (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/243">#243</a>). Closed loops have tuned printers before, mostly extrusion printers (<a class="ref" href="https://doi.org/10.1557/s43577-021-00051-1">Deneault et al. 2021</a>; <a class="ref" href="https://doi.org/10.1126/sciadv.aaz1708">Gongora et al. 2020</a>); for metal, a recent review makes the case for small, fast tests feeding Bayesian optimization (<a class="ref" href="https://doi.org/10.1146/annurev-matsci-080423-121436">Adapa et al. 2025</a>).</p>
+        <p><b>Where it stands.</b> Every step of the loop has now run once, but not yet on one material (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/288#issuecomment-7200915006">#288</a>). The copper-alloy powder in the next section came out of the atomizer, the corrosion station is being built on the lab's CubXL (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264">#264</a>), and AlSi10Mg printed from commercial powder at Utah reached a tensile strength of 376&nbsp;&plusmn;&nbsp;10&nbsp;MPa as built, about 81&nbsp;% of the datasheets' machined values.</p>
+        <p>The first campaign plans 36 aluminum and 4 copper runs. Its goal is to push out the front of yield strength against critical-mineral burden without scandium, and to beat a commercial printable alloy printed in-house (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/256">#256</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277#issuecomment-7228308921">#277</a>). Meanwhile a pilot on BYU's Concept Laser M2 will print 42 small walls of 316L stainless, each many tracks wide and many layers tall, at 33 parameter sets: 32 spread by a Sobol sequence rather than a grid, plus the standard 316L setting as a control. Cross-sections of the walls will check the melt-pool model (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/243#issuecomment-7021458367">#243</a>). Closed loops have used 3D printers before, mostly extrusion printers, to tune print settings (<a class="ref" href="https://doi.org/10.1557/s43577-021-00051-1">Deneault et al. 2021</a>) or part designs (<a class="ref" href="https://doi.org/10.1126/sciadv.aaz1708">Gongora et al. 2020</a>). For metal, a recent review makes the case for small, fast tests feeding Bayesian optimization (<a class="ref" href="https://doi.org/10.1146/annurev-matsci-080423-121436">Adapa et al. 2025</a>).</p>
       </div>
       <figure>
         <a href="static/images/tensile.jpg"><img src="static/images/tensile.jpg" alt="Engineering stress against strain for five as-built AlSi10Mg coupons, rising to about 360 to 390 megapascals at 4 to 6 percent strain" loading="lazy" width="1080" height="690"></a>
@@ -279,10 +279,75 @@
       </figure>
     </div>
 
-    <h3>A desktop printer for small batches, designed but not yet built</h3>
+  </div>
+</section>
+
+<section id="powder" class="light">
+  <div class="container">
+    <h2>Making powder</h2>
+    <div class="prose lead">
+      <p>Every candidate alloy has to become powder before it can be printed. The lab makes its own in an AMAZEMET rePOWDER ultrasonic atomizer, installed in September 2026. A charge, a short cup machined from bar stock and filled with the alloying additions, is melted in a crucible under argon. The melt stream falls onto a plate vibrating at ultrasonic frequency, which throws it off as droplets that freeze into round particles before they land (<a class="ref" href="https://doi.org/10.1016/j.addma.2024.104033">Priyadarshi et al. 2024</a>). A run takes about a kilogram of metal or less (169&nbsp;g to 1.08&nbsp;kg so far), so a new composition is cheap to try.</p>
+    </div>
+    <div class="clips">
+      <figure>
+        <video class="lazy" muted loop playsinline preload="none" poster="static/images/lathe_cups.jpg" width="640" height="640" aria-label="An aluminum bar spinning in a lathe chuck while a center drill bores into its end">
+          <source src="static/videos/lathe_cups.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>A charge cup on the lathe.</b> Aluminum bar stock is drilled and turned into the cups that carry each melt's additions (26 Sep 2026, real time, <a href="https://youtu.be/z6rwmQW_3Vg">full video</a>).</figcaption>
+      </figure>
+      <figure>
+        <video class="lazy" muted loop playsinline preload="none" poster="static/images/atomize.jpg" width="640" height="640" aria-label="Through the chamber window: a thin orange stream of molten bronze hits a tilted plate and sprays off to the right as glowing droplets">
+          <source src="static/videos/atomize.mp4" type="video/mp4">
+        </video>
+        <figcaption><b>The stream meets the plate.</b> 816&nbsp;g of 630 bronze atomizing on 10 Nov 2026, filmed through the chamber window; the operator estimated 75&nbsp;% yield (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6782720747">run log</a>, real time, <a href="https://youtu.be/A9JGApq1X-A">full video</a>).</figcaption>
+      </figure>
+    </div>
+    <figure class="mid">
+      <video class="lazy" muted loop playsinline preload="none" poster="static/images/pour_viz.jpg" width="800" height="450" aria-label="A cut-away 3-D model of the atomizer: the melt stream falls onto the plate, droplets fly off and powder collects in the cone below">
+        <source src="static/videos/pour_viz.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>How a pour works, step by step.</b> A <b>render</b> from the lab's 3-D training animation of a generic run: vibration on, sealing rod up, the stream hits the plate, the droplets freeze and fall into the cone, and the operator watches the window throughout (<a href="https://github.com/vertical-cloud-lab/byu-vcl/tree/b0f6560/atomizer-training">byu-vcl</a>).</figcaption>
+    </figure>
+    <div class="clips">
+      <figure>
+        <a href="static/images/powder_sem.jpg"><img src="static/images/powder_sem.jpg" alt="Scanning electron micrograph: hundreds of smooth, nearly spherical bronze particles of different sizes, with a 200 micrometre scale bar" loading="lazy" width="1200" height="801"></a>
+        <figcaption><b>The first bronze powder.</b> Lot k7m2q9, 630 bronze atomized on 27 Oct 2026, at 200&times; in the SEM. Almost every particle is round (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/225">#225</a>).</figcaption>
+      </figure>
+      <figure>
+        <a href="static/images/powder_psd.png"><img src="static/images/powder_psd.png" alt="Cumulative particle size distribution. By count, half the particles are smaller than 47 micrometres; by volume, half the powder is smaller than 104 micrometres; 70 percent of the volume lies between 50 and 200 micrometres" loading="lazy" width="1200" height="816"></a>
+        <figcaption><b>How big the particles are.</b> 5,937 particles segmented from nine SEM fields. Half the particles are under 47&nbsp;&micro;m, but most of the metal is in the larger ones: half the volume is under 104&nbsp;&micro;m, and 70&nbsp;% is in the 50 to 200&nbsp;&micro;m range that blown-powder printing uses (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/225#issuecomment-6460565680">analysis</a>).</figcaption>
+      </figure>
+    </div>
+    <div class="prose">
+      <p>The team learned the machine in the open. The vendor's training sessions were filmed and transcribed (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/173">#173</a>), and every run's settings, yield and problems are posted to run threads where the agents compare them (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159">#159</a> for the aluminum runs, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219">#219</a> for the bronze runs). The first ten runs read as a learning curve. The five aluminum runs made little powder while the operators worked out where the stream lands, how close the plate must sit and which plate wants which booster. The 27 Oct bronze run then turned an estimated 91&nbsp;% of a 1.08&nbsp;kg charge into powder under 250&nbsp;&micro;m, the lot above (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6517044293">#219</a>). The next four ranged from almost no powder to about 75&nbsp;%, and the 13 Nov run made hot pellets that cracked the collection cup's glass. Two lessons became rules for the next runs: change one thing per run (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6485749381">#219</a>), and stop a pour that makes no powder within about 20 to 30 seconds (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/1ea7c0e/atomizer-runs/2026-11-13/README.md#prevention">13 Nov run record</a>). The draft run-day checklist (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/253">#253</a>) doesn't include them yet. A lab-built collection cup, checked with a thermal model that reproduces the 13 Nov failure, is designed but not yet built (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/302">#302</a>).</p>
+      <details><summary>The ten runs</summary>
+        <div class="tablewrap">
+          <table class="runs">
+            <tr><th>Date</th><th>Alloy</th><th>Charge (g)</th><th>Powder</th><th>Changed for the next run</th></tr>
+            <tr><td>2 Oct</td><td>Al 4047 in a 6063 cup</td><td></td><td>Most of it not atomized</td><td>Lower pour pressure; plate closer to the stream</td></tr>
+            <tr><td>6 Oct</td><td>Al 6063</td><td>180</td><td>Little</td><td>Check where the stream lands before heating; vibration on before the pour</td></tr>
+            <tr><td>8 Oct</td><td>Al rods</td><td></td><td>A little, fine</td><td>The vendor's rule: each plate material with its own booster</td></tr>
+            <tr><td>21 Oct</td><td>Al 4047</td><td>169</td><td>Very little</td><td>A gauge to set the plate height the same way every run</td></tr>
+            <tr><td>22 Oct</td><td>Al 4047</td><td>169</td><td>More, still below target</td><td>Next runs move to 630 bronze for a copper project</td></tr>
+            <tr><td>27 Oct</td><td>630 bronze</td><td>1,080</td><td>About 91&nbsp;% below 250&nbsp;&micro;m, sieved and weighed with the 28 Oct powder and split by estimate</td><td>(the next run changed several things at once)</td></tr>
+            <tr><td>28 Oct</td><td>630 bronze</td><td>858</td><td>About 3&nbsp;%</td><td>New plate and nozzle every run; change one thing per run</td></tr>
+            <tr><td>5 Nov</td><td>630 bronze</td><td>952</td><td>Good until the generator tripped</td><td>Watch the generator through the pour; thinner nitride coats</td></tr>
+            <tr><td>10 Nov</td><td>630 bronze</td><td>816</td><td>About 75&nbsp;% (estimate)</td><td>Reuse the plate, flipped over</td></tr>
+            <tr><td>13 Nov</td><td>630 bronze</td><td>816</td><td>Pellets; hot shot cracked the cup's glass</td><td>Stop a pour that makes no powder; fit the cone shields</td></tr>
+          </table>
+        </div>
+        <p class="muted">From <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13/atomizer-runs/runs.csv">atomizer-runs/runs.csv</a>, which links each row to its sources. Most yields are the operator's estimate. Only the 27 and 28 Oct powder was sieved and weighed, together, so 27 Oct's share is an estimate (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6517044293">#219</a>).</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="lpbf">
+  <div class="container">
+    <h2>A desktop printer for small batches</h2>
     <div class="clips">
       <div class="prose">
-        <p>Utah's Aconity MIDI needs about a kilogram of powder just to fill its hopper, about what a whole atomizer run makes. So agents are designing a printer for small batches (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260">#260</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266">#266</a>): a fixed galvo scanner over a small chamber that is pumped down and filled with argon, with build modules 25, 50 and 75&nbsp;mm across, the smallest needing a few tens of grams of powder. It is laid out low enough to ride on a tray of a vertical lift module, where a mobile arm could tend it.</p>
+        <p><b>Designed, not yet built.</b> Utah's Aconity MIDI needs about a kilogram of powder just to fill its hopper, about what a whole atomizer run makes. So agents are designing a printer for small batches (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260">#260</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266">#266</a>): a fixed galvo scanner over a small chamber that is pumped down and filled with argon, with build modules 25, 50 and 75&nbsp;mm across, the smallest needing a few tens of grams of powder. It is laid out low enough to ride on a tray of a vertical lift module, where a mobile arm could tend it.</p>
         <p>Nothing has been built. What exists is a parametric CadQuery model and the checks run on it: stresses and heat in CalculiX, gas flow in OpenFOAM, powder spreading in LIGGGHTS, and the arm's jobs in simulation, all 14 of which now pass, from swapping the build module to emptying the overflow jar. People still steer it: after a BYU machinist's review, the chamber became a frame and a bolted floor plate that the shops can make without a five-axis mill. The talk walks through the design from <a href="https://youtu.be/eUNQRj4TdqA?t=1176">19:36</a>, and its <a href="https://youtu.be/X_4BOucR8GU">CAD build animation</a> and a <a href="https://youtu.be/s2SrsYvCxkE">study of two mobile arms assembling it</a> are both renders.</p>
       </div>
       <figure>
@@ -303,221 +368,12 @@
   </div>
 </section>
 
-<section id="powder" class="light">
+<section id="vlab" class="light">
   <div class="container">
-    <h2>Making powder</h2>
+    <h2>The vertical alloy lab</h2>
     <div class="prose lead">
-      <p>Every candidate alloy has to become powder before it can be printed. The lab makes its own in an AMAZEMET rePOWDER ultrasonic atomizer, installed in September 2026. A charge, a short cup machined from bar stock and filled with the alloying additions, is melted in a crucible under argon. The melt stream falls onto a plate vibrating at ultrasonic frequency, which throws it off as droplets that freeze into round particles before they land (<a class="ref" href="https://doi.org/10.1016/j.addma.2024.104033">Priyadarshi et al. 2024</a>). A run takes less than a kilogram of metal, so a new composition is cheap to try.</p>
-    </div>
-    <div class="clips">
-      <figure>
-        <video class="lazy" muted loop playsinline preload="none" poster="static/images/lathe_cups.jpg" width="640" height="640" aria-label="An aluminum bar spinning in a lathe chuck while a center drill bores into its end">
-          <source src="static/videos/lathe_cups.mp4" type="video/mp4">
-        </video>
-        <figcaption><b>A charge cup on the lathe.</b> Aluminum bar stock is drilled and turned into the cups that carry each melt's additions (26 Sep 2026, real time, <a href="https://youtu.be/z6rwmQW_3Vg">full video</a>).</figcaption>
-      </figure>
-      <figure>
-        <video class="lazy" muted loop playsinline preload="none" poster="static/images/atomize.jpg" width="640" height="640" aria-label="Through the chamber window: a thin orange stream of molten bronze hits a tilted plate and sprays off to the right as glowing droplets">
-          <source src="static/videos/atomize.mp4" type="video/mp4">
-        </video>
-        <figcaption><b>The stream meets the plate.</b> 816&nbsp;g of 630 bronze atomizing on 10 Nov 2026, filmed through the chamber window; the operator estimated 75&nbsp;% yield (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219#issuecomment-6782720747">run log</a>, real time, <a href="https://youtu.be/A9JGApq1X-A">full video</a>).</figcaption>
-      </figure>
-    </div>
-    <figure class="mid">
-      <video class="lazy" muted loop playsinline preload="none" poster="static/images/pour_viz.jpg" width="800" height="450" aria-label="A cut-away 3-D model of the atomizer: the melt stream falls onto the plate, droplets fly off and powder collects in the cone below">
-        <source src="static/videos/pour_viz.mp4" type="video/mp4">
-      </video>
-      <figcaption><b>The same pour, step by step.</b> A <b>render</b> from the lab's 3-D training animation of a run: vibration on, sealing rod up, the stream hits the plate, the droplets freeze and fall into the cone, and the operator watches the window throughout (<a href="https://github.com/vertical-cloud-lab/byu-vcl/tree/b0f6560/atomizer-training">byu-vcl</a>).</figcaption>
-    </figure>
-    <div class="clips">
-      <figure>
-        <a href="static/images/powder_sem.jpg"><img src="static/images/powder_sem.jpg" alt="Scanning electron micrograph: hundreds of smooth, nearly spherical bronze particles of different sizes, with a 200 micrometre scale bar" loading="lazy" width="1200" height="801"></a>
-        <figcaption><b>The first bronze powder.</b> Lot k7m2q9, 630 bronze atomized on 27 Oct 2026, at 200&times; in the SEM. Almost every particle is round (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/225">#225</a>).</figcaption>
-      </figure>
-      <figure>
-        <a href="static/images/powder_psd.png"><img src="static/images/powder_psd.png" alt="Cumulative particle size distribution. By count, half the particles are smaller than 47 micrometres; by volume, half the powder is smaller than 104 micrometres; 70 percent of the volume lies between 50 and 200 micrometres" loading="lazy" width="1200" height="816"></a>
-        <figcaption><b>How big the particles are.</b> 5,937 particles segmented from nine SEM fields. Half the particles are under 47&nbsp;&micro;m, but most of the metal is in the larger ones: half the volume is under 104&nbsp;&micro;m, and 70&nbsp;% is in the 50 to 200&nbsp;&micro;m range that blown-powder printing uses (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/225#issuecomment-6460565680">analysis</a>).</figcaption>
-      </figure>
-    </div>
-    <div class="prose">
-      <p>The team learned the machine in the open. The vendor's training sessions were filmed and transcribed (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/173">#173</a>), and every run's settings, yield and problems are posted to a thread where the agents compare them (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/219">#219</a>). The first ten runs read as a learning curve. The five aluminum runs made little powder while the operators worked out where the stream lands, how close the plate must sit and which plate wants which booster. The 27 Oct bronze run then turned about 91&nbsp;% of a 1.08&nbsp;kg charge into powder, the lot above. The next four ranged from 3&nbsp;% to about 75&nbsp;%, and the 13 Nov run made hot pellets that cracked the collection cup's glass. Those lessons are now rules in the run-day checklist: change one thing per run, and stop a pour that makes no powder within 30 seconds (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/253">#253</a>). A lab-built collection cup, checked with a thermal model that reproduces the 13 Nov failure, is designed but not yet built (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/302">#302</a>).</p>
-      <details><summary>The ten runs</summary>
-        <div class="tablewrap">
-          <table class="runs">
-            <tr><th>Date</th><th>Alloy</th><th>Charge (g)</th><th>Powder</th><th>Changed for the next run</th></tr>
-            <tr><td>2 Oct</td><td>Al 4047 in a 6063 cup</td><td></td><td>Most of it not atomized</td><td>Lower pour pressure; plate closer to the stream</td></tr>
-            <tr><td>6 Oct</td><td>Al 6063</td><td>180</td><td>Little</td><td>Check where the stream lands before heating; vibration on before the pour</td></tr>
-            <tr><td>8 Oct</td><td>Al rods</td><td></td><td>A little, fine</td><td>The vendor's rule: each plate material with its own booster</td></tr>
-            <tr><td>21 Oct</td><td>Al 4047</td><td>169</td><td>Very little</td><td>A gauge to set the plate height the same way every run</td></tr>
-            <tr><td>22 Oct</td><td>Al 4047</td><td>169</td><td>More, still below target</td><td>Next runs move to 630 bronze for a copper project</td></tr>
-            <tr><td>27 Oct</td><td>630 bronze</td><td>1,080</td><td>About 91&nbsp;% below 250&nbsp;&micro;m, sieved and weighed</td><td>(the next run changed several things at once)</td></tr>
-            <tr><td>28 Oct</td><td>630 bronze</td><td>858</td><td>About 3&nbsp;%</td><td>New plate and nozzle every run; change one thing per run</td></tr>
-            <tr><td>5 Nov</td><td>630 bronze</td><td>952</td><td>Good until the generator tripped</td><td>Watch the generator through the pour; thinner nitride coats</td></tr>
-            <tr><td>10 Nov</td><td>630 bronze</td><td>816</td><td>About 75&nbsp;% (estimate)</td><td>Reuse the plate, flipped over</td></tr>
-            <tr><td>13 Nov</td><td>630 bronze</td><td>816</td><td>Pellets; hot shot cracked the cup's glass</td><td>Stop a pour that makes no powder; fit the cone shields</td></tr>
-          </table>
-        </div>
-        <p class="muted">From <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/8320f13/atomizer-runs/runs.csv">atomizer-runs/runs.csv</a>, which links each row to its sources. Most yields are the operator's estimate; only 27 Oct was sieved and weighed.</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section id="remote">
-  <div class="container">
-    <h2>Running the lab from anywhere</h2>
-    <div class="prose lead">
-      <p>Two kinds of remote operation run in the lab today. In the first, a person types a request in a GitHub comment, from a laptop or a phone, and an agent runs the instrument and reports back in the thread. In the second, a person drives the robot arm directly, with a small leader arm on their desk and the arm's camera on their screen. Remote operation is part of how self-driving labs scale: one closed loop has already spanned labs in several countries (<a class="ref" href="https://doi.org/10.1126/science.adk9227">Strieth-Kalthoff et al. 2024</a>), and orchestration software such as ChemOS was built to take remote and human input (<a class="ref" href="https://doi.org/10.1371/journal.pone.0229862">Roch et al. 2020</a>).</p>
-    </div>
-    <div class="clips">
-      <figure>
-        <div class="embed">
-          <button class="yt" type="button" data-id="eUNQRj4TdqA" data-start="928" aria-label="Play the talk from 15:28: dosing 8 g of Al 4047 from a comment typed on a phone">
-            <img src="static/images/talk_remote_dose.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play"></span>
-          </button>
-        </div>
-        <figcaption><b>A dose from a phone.</b> "@claude dispense 8 grams of the freshly atomized Al&nbsp;4047 powder that we just loaded." The agent ran the powder doser, found and fixed a firmware memory error halfway, and finished the dose after a clog, all in one pull-request thread. From the MRS talk, starting at 15:28.
-          <details><summary>More</summary><p>The session is <a href="https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5919458255">powder-doser PR&nbsp;166</a> (30 Sep 2026). The livestream over the balance, the phone's screen recording and a camera on the bench were synced afterwards to make the clip; the powder-doser <a href="https://vertical-cloud-lab.github.io/powder-doser/">project page</a> has the full story.</p></details>
-        </figcaption>
-      </figure>
-      <figure>
-        <video class="lazy" muted loop playsinline preload="none" poster="static/images/teleop.jpg" width="1040" height="600" aria-label="A person moves a blue SO-101 leader arm on the desk; the PiPER arm in its enclosure behind the laptop follows, and the laptop shows the arm's camera">
-          <source src="static/videos/teleop.mp4" type="video/mp4">
-        </video>
-        <figcaption><b>Teleoperation with a leader arm.</b> An SO-101 leader arm (front, blue) drives the PiPER in its enclosure (back), with the arm's camera on the laptop. First real-arm session, 13 Nov 2026, shown 1.5 times real speed.
-          <details><summary>More</summary><p>The SO-101 has one joint fewer than the PiPER, so two keys drive the missing wrist joint. The script runs from a clone of the repo on any computer on the lab's tailnet (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/68">robot-arms&nbsp;#68</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/73">#73</a>). Full videos: <a href="https://youtu.be/E3Q9NqakqIE">first test</a>, <a href="https://youtu.be/QHEysggd8S4">print removal</a>.</p></details>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<section id="arm" class="light">
-  <div class="container">
-    <h2>A robot arm cell, built with agents</h2>
-    <div class="prose lead">
-      <p>The arm is an AgileX PiPER, a six-axis arm that costs a few thousand dollars, bolted to a plywood table inside a PVC-frame enclosure that students built in October 2026. Raspberry Pi cameras watch it: one on each of two corner posts, two on the gripper itself, and later one overhead. Students describe what they need in an issue; the agent designs the part, checks it in a digital twin, slices it and, once a person approves, prints it on the lab's Bambu printers. An arm that works a lab's existing instruments, instead of replacing them with custom automation, goes back to the mobile robotic chemist (<a class="ref" href="https://doi.org/10.1038/s41586-020-2442-2">Burger et al. 2020</a>; <a class="ref" href="https://doi.org/10.1016/j.matt.2024.10.015">Darvish et al. 2025</a>); cheap arms and printed parts are what make it affordable in a small lab (<a class="ref" href="https://doi.org/10.1016/j.matt.2022.11.007">Baird and Sparks 2022</a>; <a class="ref" href="https://doi.org/10.1039/D3DD00223C">Lo et al. 2024</a>; <a class="ref" href="https://doi.org/10.1039/D4DD00411F">Doloi et al. 2025</a>).</p>
-    </div>
-    <figure>
-      <a href="static/images/robot_cell.jpg"><img src="static/images/robot_cell.jpg" alt="The PiPER cell: an A1 mini printer, the arm with its wrist cameras, a black shelf and a pink bin on a plywood table, with the back camera on a post; insets show the back camera and the wrist cameras" loading="lazy" width="1600" height="719"></a>
-      <figcaption><b>The cell, from its front camera.</b> The arm with its two wrist cameras, a Bambu Lab A1 mini that it will unload, a shelf and a bin. Insets: the back camera, and the wrist cameras seen from it. Two stills from the camera check on 30 Oct 2026 (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/40">robot-arms&nbsp;#40</a>; <a href="https://github.com/vertical-cloud-lab/robot-arms/blob/c0c0a16/docs/media/mrs-2026/README.md">how the composite was made</a>).</figcaption>
-    </figure>
-    <figure class="mid">
-      <video class="lazy" muted loop playsinline preload="none" poster="static/images/cell_build.jpg" width="1280" height="720" aria-label="Five dated photos of the cell going up: a shelf sketched over the table, the shelf, the PVC frame, its first canvas wall, and the walled cell seen from its front camera">
-        <source src="static/videos/cell_build.mp4" type="video/mp4">
-      </video>
-      <figcaption><b>Building the cell, October 2026.</b> Nobody filmed the build, so this is five dated photos from the threads rather than a timelapse: the plan sketched over a photo of the table (1 Oct) and the shelf it became (7 Oct, <a href="https://github.com/vertical-cloud-lab/robot-arms/issues/2">robot-arms&nbsp;#2</a>), the PVC frame and its first canvas wall (22 Oct, <a href="https://github.com/vertical-cloud-lab/robot-arms/issues/38">#38</a>), and the walled cell from its own front camera (30 Oct, <a href="https://github.com/vertical-cloud-lab/robot-arms/issues/24">#24</a>).</figcaption>
-    </figure>
-
-    <h3>Generative prototyping: the wrist-camera mount</h3>
-    <div class="clips">
-      <figure>
-        <video class="lazy" muted loop playsinline preload="none" poster="static/images/camera_mount_assembly.jpg" width="760" height="570" aria-label="The wrist-camera mount assembling onto the PiPER gripper, step by step">
-          <source src="static/videos/camera_mount_assembly.mp4" type="video/mp4">
-        </video>
-      </figure>
-      <div class="prose">
-        <p>The mount holds a Raspberry Pi&nbsp;5, an HQ Camera with a 6&nbsp;mm lens and a Camera Module&nbsp;3 Wide on the PiPER's two-finger gripper. The agent wrote it as parametric CadQuery in the frame of AgileX's own gripper model: a bracket on the gripper's camera tab, a clamp collar around its body, and a pod that turns both cameras 17&deg; toward the gripper axis. It checked all 49 part pairs for interference with the fingers closed and open, and sliced the set as one plate on the A1 mini (2&nbsp;h&nbsp;49&nbsp;min, 87&nbsp;g, no supports).</p>
-        <p>Then the printed parts met real hardware. The lens's thumbscrews hit the cradle, and a raised lip blocked the aperture set screw; a student posted a photo with the problem circled, and the next revision fixed it. That loop, from prompt to printed part to photo to revision, is how most of the lab's fixtures are made (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/10">robot-arms&nbsp;#10</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms/issues/4">#4</a>).</p>
-      </div>
-    </div>
-
-    <figure class="mid">
-      <a href="static/images/mount_photos.jpg"><img src="static/images/mount_photos.jpg" alt="Two photos of the printed mount on the PiPER's gripper: the HQ camera with its lens on top, the wide camera beside it, and the Pi 5 board underneath" loading="lazy" width="1600" height="900"></a>
-      <figcaption><b>The printed mount on the arm.</b> The HQ camera and its lens, the wide camera and the Pi&nbsp;5, on the gripper after the revision that cleared the lens's thumbscrews (30 Oct 2026, photos from <a href="https://github.com/vertical-cloud-lab/robot-arms/issues/54">robot-arms&nbsp;#54</a>).</figcaption>
-    </figure>
-
-    <h3>The tape-roll test</h3>
-    <div class="clips">
-      <figure>
-        <video class="lazy" muted loop playsinline preload="none" poster="static/images/tape_pick.jpg" width="916" height="720" aria-label="The PiPER rises, steers its gripper to a roll of tape on the shelf, grasps it, carries it around its base and sets it down on the table">
-          <source src="static/videos/tape_pick.mp4" type="video/mp4">
-        </video>
-      </figure>
-      <div class="prose">
-        <p>The arm's first real task, in October 2026, was to find a roll of tape with a camera, pick it up and put it somewhere else. The green box marks where the camera sees the roll; the arm re-aims at it on every frame as it closes in, comes straight down, checks its grip by the gripper's effort, then carries the roll around its base and sets it down.</p>
-        <p>Getting there took four days of short runs in the thread: a pre-grasp, a straight-line descent streamed in small steps after an unsynchronized joint move stuttered and dropped the roll, a softer park, and a seek for a roll moved to a new spot. This is test&nbsp;2, run&nbsp;4 (16 Oct 2026), shown three times real speed (<a href="https://github.com/vertical-cloud-lab/robot-arms/issues/19">robot-arms&nbsp;#19</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/20">#20</a>, <a href="https://youtu.be/M5MEyZLKfgI">full video</a>).</p>
-      </div>
-    </div>
-
-    <h3>AprilTags for localization</h3>
-    <div class="prose lead">
-      <p>The cell's cameras find things by AprilTags (<a class="ref" href="https://doi.org/10.1109/ICRA.2011.5979561">Olson 2011</a>; <a class="ref" href="https://doi.org/10.1109/IROS.2016.7759617">Wang and Olson 2016</a>; family tag36h11), small printed fiducials on the table, the printer, the bins and the powder doser. One tag gives a pose, but a noisy one. Solving for all twelve corners of three tags at once, with their layout known, measures the plane of the printer's bed to about 0.1&deg;, against 2.6&deg; from three tags located one at a time; a fourth tag adds little accuracy but lets one be hidden by the arm. On a dark surface a tag needs a white border one cell wide, or it is not detected at all. The tags are now printed as black-and-white cubes, with a mount for each spot in the cell (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/77">robot-arms&nbsp;#77</a>).</p>
-    </div>
-    <figure>
-      <a href="static/images/apriltags.jpg"><img src="static/images/apriltags.jpg" alt="Four panels: (a) the cell's front camera with the tags it found outlined, (b) tags on the A1 mini's bed and body, (c) tag cubes in the digital twin's cell, (d) a top-down layout of the first powder-doser workflow" loading="lazy" width="1936" height="1296"></a>
-      <figcaption><b>Tags in the real cell and in its twin.</b> (a) The front camera's view on 1 Dec 2026, every tag it found outlined. (b) Tags on the A1 mini, one decoded (green) and three found but too oblique to read (orange). (c) Thirteen tag cubes in the digital twin's cell, rendered from the same camera pose. (d) The plan for the first powder-doser workflow: the arm finds the auger's holder and a box by their tags, checks every pose against keep-out zones, and grades each run.
-        <details><summary>Full caption</summary><p>(a) and (d) are from <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/83">robot-arms&nbsp;#83</a>, Powder-Doser Workflow&nbsp;1: pick an auger out of a test clamp and place it in a printed box, 30 runs at each of three spots, each graded A to F. Its first attempt (1 Dec 2026) stopped before the arm moved, because the camera was not yet calibrated and the tags it expected were hidden; that is the panel (a) frame. (b) and (c) are from <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/77">robot-arms&nbsp;#77</a>.</p></details>
-      </figcaption>
-    </figure>
-
-    <h3>Swapping an auger through its tap collar</h3>
-    <div class="prose lead">
-      <p>The powder doser's auger passes through a tap collar, a ring on a wire that taps the tube to keep powder moving. To swap augers, the arm has to get the old auger out of the collar and the new one in, and the collar can't come with it. Students and the agent worked out a trick that needs no new actuator: a printed <i>finger fixture</i> on the doser's base, a fork whose slot is wide enough for the auger tube but too narrow for the collar. The arm pulls the auger back through the fork, which strips the collar off and leaves it standing there; the new auger goes in through the same fork and picks the collar back up. Custom finger sleeves on the stock gripper and a printed tilt-lock slider hold the doser still while the arm pulls (<a href="https://github.com/vertical-cloud-lab/robot-arms/issues/42">robot-arms&nbsp;#42</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/44">#44</a>). Students steered each round in the thread. They asked for fingers that keep the collar from falling over while a new auger goes in (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/44#issuecomment-6426886312">#44</a>). Calling the fixture unnecessarily tall, they had it cut from 89 to 47&nbsp;mm, on about a sixth of the material (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/44#issuecomment-6506349962">#44</a>). And when they drew on screenshots, red for thin supports and a black line for where to trim the slider's guide, the agent made those changes (#44, <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/44#issuecomment-6508700624">29&nbsp;Oct</a> and <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/44#issuecomment-6839992268">13&nbsp;Nov</a>).</p>
-    </div>
-    <figure>
-      <video class="lazy" muted loop playsinline preload="none" poster="static/images/swap_strategies.jpg" width="1284" height="836" aria-label="Four rendered end effectors swapping an auger side by side: two custom tools driven by servos, and two that use the stock gripper with printed sleeves">
-        <source src="static/videos/swap_strategies.mp4" type="video/mp4">
-      </video>
-      <figcaption><b>Four ways to do it, generated before anything was printed.</b> All <b>renders</b>. For each strategy the agent built a CAD model and animated the swap, then ranked them by complexity and by the weight the arm must carry: two custom tools driven by servos (top) and two that keep the stock gripper and add printed sleeves (bottom) (<a href="https://github.com/vertical-cloud-lab/robot-arms/issues/42#issuecomment-6408947353">robot-arms&nbsp;#42</a>). Below, the sleeve version with custom fingers and a tilt-lock slider, rendered in full.</figcaption>
-    </figure>
-    <figure class="clip">
-      <video class="lazy" muted loop playsinline preload="none" poster="static/images/auger_swap.jpg" width="960" height="624" aria-label="Rendered: the arm frees the tilt-lock slider, pulls the auger out of its clips, strips the tap collar in the finger fixture, drops the old auger in a bin, fetches a new one, pushes it through the fork and collar, and presses it back into the clips">
-        <source src="static/videos/auger_swap.mp4" type="video/mp4">
-      </video>
-      <figcaption><b>The auger swap, rendered.</b> Free the slider, pull the auger out of its clips, strip the collar in the fork, bin the old auger, fetch a new one from the rack, push it through the fork and the collar, and press it into the clips. The arm is posed by inverse kinematics from AgileX's URDF in every frame. Render, not footage: the real swap is still to come.</figcaption>
-    </figure>
-    <figure>
-      <a href="static/images/auger_swap_twin.jpg"><img src="static/images/auger_swap_twin.jpg" alt="Eight frames from the MuJoCo simulation: the arm grips the installed auger, peels it from the clips, parks it in a rack, picks up a second auger, rolls it into both clips and seats it on the pinion" loading="lazy" width="1920" height="564"></a>
-      <figcaption><b>The same swap in the physics twin.</b> In MuJoCo, the arm peels the installed auger out of its two clips (18.0 and 16.7&nbsp;N), parks it, and rolls a second one in (18.1 and 19.1&nbsp;N), seated within 0.24&nbsp;mm with its gear meshing; the clip model had predicted 17.9&nbsp;N. The simulation also caught a design problem: a closed collar around the tube can't let the auger out, so the real collar needs an open top or a hinge (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/77#issuecomment-6873360279">robot-arms&nbsp;#77</a>).</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="twin">
-  <div class="container">
-    <h2>Digital twins, next to the real thing</h2>
-    <div class="prose lead">
-      <p>The arm's twin is a MuJoCo model (<a class="ref" href="https://doi.org/10.1109/IROS.2012.6386109">Todorov et al. 2012</a>) built from AgileX's URDF and the cell as measured, with the cameras where they really are. Before a run, the agent plays the planned motion in the twin and checks it for collisions, as MATTERIX does for chemistry labs (<a class="ref" href="https://doi.org/10.1038/s43588-025-00924-4">Darvish et al. 2026</a>); after a run, the twin replays the logged joint angles, so the real footage and the simulation can be compared frame by frame, as in the clip below. The same model chose where to put the cameras: across 400 simulated arm poses, two side cameras about 90&deg; apart plus one overhead locate the fingertips to within 2&nbsp;mm in 92&nbsp;percent of poses, and the pair that fits the lab's two 500&nbsp;mm camera ribbons does as well as the best pair without that limit (<a href="https://github.com/vertical-cloud-lab/robot-arms/issues/24">robot-arms&nbsp;#24</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/40">#40</a>).</p>
-    </div>
-    <figure>
-      <video class="lazy" muted loop playsinline preload="none" poster="static/images/twin_vs_real.jpg" width="1280" height="720" aria-label="Top left, the real PiPER arm raising and rolling its gripper, seen by the cell camera. Top right, its digital twin replaying the same joint log. Below, what the two wrist cameras would see">
-        <source src="static/videos/twin_vs_real.mp4" type="video/mp4">
-      </video>
-      <figcaption><b>The real arm and its twin, driven by the same joint log.</b> Top left: the PiPER, filmed by the cell's front camera on 30 Oct 2026, with the agent-designed wrist-camera mount on its gripper; this is the only real panel. Top right: the MuJoCo twin built from AgileX's URDF, driven by the run's 50&nbsp;Hz joint log. Bottom: the views of the two wrist cameras, simulated from their CAD poses. Real time, 39&nbsp;s (<a href="https://github.com/vertical-cloud-lab/robot-arms/blob/c0c0a16/docs/media/mrs-2026/README.md">how it was made</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/10#issuecomment-7282218488">robot-arms #10</a>).</figcaption>
-    </figure>
-    <h3>How well do the joint angles match the camera?</h3>
-    <figure>
-      <a href="static/images/arm_accuracy.jpg"><img src="static/images/arm_accuracy.jpg" alt="Left: a top view of the roll's path around the arm base, computed from the joint angles. Right: a camera frame of the arm with an orange line for where the joint angles put the roll and green dots where the camera saw it, nearly on top of each other" loading="lazy" width="1375" height="594"></a>
-      <figcaption><b>Tape-pick test 1, 16 Oct 2026.</b> Left: the carry from the shelf to the start, from the arm's own joint angles at 100&nbsp;Hz. Right: the same carry on the cell camera's frame. The orange line is where the joint angles put the roll, projected through the fitted camera; the green dots are where the camera saw it, every third frame. They sit a median 2.4&nbsp;px apart (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/20#issuecomment-6206324136">robot-arms&nbsp;#20</a>).</figcaption>
-    </figure>
-    <div class="stats">
-      <div class="stat"><b>2&nbsp;px</b><span>median residual of the camera fit, from about 900 frames of a known carry</span></div>
-      <div class="stat"><b>8&deg;</b><span>J1 drift per run in test&nbsp;2, which the camera caught and the joint sensors did not</span></div>
-      <div class="stat"><b>3&nbsp;mm</b><span>run&nbsp;4's miss, by the camera: the roll set down at 248&nbsp;mm and 0.6&deg;, aiming for 247&nbsp;mm and 0&deg;</span></div>
-      <div class="stat"><b>0.07&nbsp;mm</b><span>frame-to-frame scatter of a 25&nbsp;mm AprilTag at 1&nbsp;m, sideways</span></div>
-    </div>
-    <div class="prose">
-      <p>The runs taught one lesson the hard way. The arm's commanded and reported joint angles agreed to within 0.2&deg; throughout, yet in test&nbsp;2 J1's reading jumped by 8&deg; when the motors switched on, without the arm moving, and the fingers came down 65&nbsp;mm beside the roll. Only the camera saw it. The script then learned to compare J1 before and after the motors switch on: on the next run it caught a 24&deg; jump and refused to move, and on the run after that the roll landed within about 3&nbsp;mm of its target (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/20#issuecomment-6207992243">robot-arms&nbsp;#20</a>). The AprilTag check in <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/40#issuecomment-6869819000">#40</a> measured how finely the camera itself can see.</p>
-    </div>
-
-    <div class="prose">
-      <p>A second twin works at the scale of the whole lab. It replays alloy campaigns in a simulated automated lab, with every instrument's queue, failure rate and turnaround, to ask how much faster and cheaper closed-loop campaigns could be before the equipment is bought (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276">#276</a>). So far the answer is real but modest, and the threads say so. In a pre-registered, clocked and noisy synthetic lab, the automated route reached 60&nbsp;% of the optimum 2.5 to 2.9 times sooner than a conventional lab using bought powder, at 2.2 to 2.5 times the cost, and the days it saves come mostly from the lab, not the algorithm (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/297">#297</a>). An audit of the twin's first video found its aluminum speed-up shrinks from 1.9 to 1.16 times when the two labs are compared like for like (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/293">#293</a>), and no stored run comes near "ten times faster at a tenth of the cost" (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7175749704">#283</a>).</p>
-    </div>
-    <div class="grid">
-      <div class="card"><h4><a href="https://youtu.be/sYAtdW0rxBI">PiPER in simulation, driven by an agentic policy</a></h4><p>Print removal, the auger swap and an atomizer charge, run by Apple's AMP1 harness on a simulated PiPER (28 Nov 2026).</p></div>
-      <div class="card"><h4><a href="https://youtu.be/Pz7hxqfODmE">A simulated year of alloy discovery</a></h4><p>Two campaigns replayed for a year in a digital twin of the lab's design. A simulated benchmark, not lab results; read it with the audit in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/293">#293</a>.</p></div>
-      <div class="card"><h4><a href="https://youtu.be/b3kamYpyCpo">The vertical cloud lab, November 2026</a></h4><p>The alloy route in 3-D, the lab's own atomizer, and the twin.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="future" class="light">
-  <div class="container">
-    <h2>Future work</h2>
-    <div class="prose lead">
-      <p>The robot cell is a small rehearsal for a bigger idea, the <i>vertical lab</i>. Instruments sit on the powered trays of tall vertical lift modules, and mobile robot arms bring each experiment to them, so a lab with the same instruments needs less floor. In the design study, two Universal Robots arms on MiR250 mobile bases do every transfer and the atomizer's turnaround, while the lift modules only present trays, all in a simulated 3-D model of the whole alloy route (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/303">byu-vcl #303</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/318">#318</a>).</p>
-      <p>It is a design study, not a built lab, and the threads are candid about it. The modelled lab finishes about one fully tested alloy a day (0.91), limited by the people tending the atomizer's crucible rather than by the machines (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/332">#332</a>). For the lab as simulated, the lift modules save floor area, about 27&nbsp;% for the same 43 instruments, but little else (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/406">#406</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/410">#410</a>). So the near-term work is what would sit on the trays: arms that can tend real instruments, fixtures they can grip, and a twin that has been checked against footage.</p>
+      <p>The lab is being planned as a <i>vertical lab</i>. Instruments sit on the powered trays of tall vertical lift modules, and mobile robot arms bring each experiment to them, so a lab with the same instruments needs less floor. In the design study, two Universal Robots arms on MiR250 mobile bases do every transfer and the atomizer's turnaround, while the lift modules only present trays, all in a simulated 3-D model of the whole alloy route (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/303">byu-vcl #303</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/318">#318</a>).</p>
+      <p>It is a design study, not a built lab, and the threads are candid about it. The modelled lab finishes about one fully tested alloy a day (0.91), limited by the people tending the atomizer's crucible rather than by the machines (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/332">#332</a>). For the lab as simulated, the lift modules save floor area, about 27&nbsp;% for the same 43 instruments, but little else (<a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/406">#406</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/410">#410</a>). So the near-term work is what would sit on the trays: the atomizer, a printer small enough for one, arms that can tend real instruments, and a twin that has been checked against real runs.</p>
     </div>
     <figure class="clip">
       <div class="embed">
@@ -527,64 +383,98 @@
       </div>
       <figcaption><b>In a vertical lab, equipment is brought to the operator.</b> A mobile arm opens the atomizer and sets a charged cup on the crucible floor, in the design study's 3-D animation (a render). From the MRS talk, starting at 29:13.</figcaption>
     </figure>
+    <h3>A simulated year of alloy discovery</h3>
+    <div class="prose">
+      <p>A digital twin of the lab tests the plan before anything is bought. It replays alloy campaigns in a simulated automated lab, with every instrument's queue, failure rate and turnaround, to ask how much faster and cheaper closed-loop campaigns could be before the equipment is bought (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276">#276</a>). So far the answer is real but modest, and the threads say so. In a pre-registered, clocked and noisy synthetic lab, the automated route reached 60&nbsp;% of the optimum 2.5 to 2.9 times sooner than a conventional lab using bought powder, at 2.2 to 2.5 times the cost, and the days it saves come mostly from the lab, not the algorithm (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/297">#297</a>). An audit of the twin's first video found its aluminum speed-up shrinks from 1.9 to 1.16 times when the two labs are compared like for like (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/293">#293</a>), and no stored run comes near "ten times faster at a tenth of the cost" (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7175749704">#283</a>).</p>
+    </div>
+    <h3>Running the lab from GitHub</h3>
+    <div class="clips">
+      <div class="prose">
+        <p>Today the lab already runs from GitHub. A person types a request in an issue or pull-request comment, from a laptop or a phone, and an agent runs the instrument and reports back in the same thread, where anyone can read the prompt, the logs and the result. Remote operation is part of how self-driving labs scale: one closed loop has already spanned labs in several countries (<a class="ref" href="https://doi.org/10.1126/science.adk9227">Strieth-Kalthoff et al. 2024</a>), and orchestration software such as ChemOS was built to take remote and human input (<a class="ref" href="https://doi.org/10.1371/journal.pone.0229862">Roch et al. 2020</a>).</p>
+        <p>The arms that would do the carrying are a project of their own, in <a href="https://github.com/vertical-cloud-lab/robot-arms">robot-arms</a>: an AgileX PiPER in a camera-watched cell, with a MuJoCo twin (<a class="ref" href="https://doi.org/10.1109/IROS.2012.6386109">Todorov et al. 2012</a>) that replays the real arm's logged joint angles (<a href="https://github.com/vertical-cloud-lab/robot-arms/issues/54">robot-arms&nbsp;#54</a>). An arm that works a lab's existing instruments, instead of replacing them with custom automation, goes back to the mobile robotic chemist (<a class="ref" href="https://doi.org/10.1038/s41586-020-2442-2">Burger et al. 2020</a>; <a class="ref" href="https://doi.org/10.1016/j.matt.2024.10.015">Darvish et al. 2025</a>), and cheap arms and printed parts are what make it affordable in a small lab (<a class="ref" href="https://doi.org/10.1016/j.matt.2022.11.007">Baird and Sparks 2022</a>; <a class="ref" href="https://doi.org/10.1039/D3DD00223C">Lo et al. 2024</a>; <a class="ref" href="https://doi.org/10.1039/D4DD00411F">Doloi et al. 2025</a>). In simulation, a Claude agent following Apple's AMP1 prompt, in Apple's harness, has already charged the atomizer (<a href="https://youtu.be/sYAtdW0rxBI">video</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/87#issuecomment-7237740571">robot-arms&nbsp;#87</a>).</p>
+      </div>
+      <figure>
+        <div class="embed">
+          <button class="yt" type="button" data-id="eUNQRj4TdqA" data-start="928" aria-label="Play the talk from 15:28: dosing 8 g of Al 4047 from a comment typed on a phone">
+            <img src="static/images/talk_remote_dose.jpg" alt="" loading="lazy" width="1280" height="720"><span class="play"></span>
+          </button>
+        </div>
+        <figcaption><b>A dose from a phone.</b> "@claude dispense 8 grams of the freshly atomized Al&nbsp;4047 powder (9fxeqt) that we just loaded." The agent ran the powder doser, found and fixed a firmware memory error halfway, and finished the dose after a clog, all in one pull-request thread. From the MRS talk, starting at 15:28.
+          <details><summary>More</summary><p>The session is <a href="https://github.com/vertical-cloud-lab/powder-doser/pull/166#issuecomment-5919458255">powder-doser PR&nbsp;166</a> (30 Sep 2026). The livestream over the balance, the phone's screen recording and a camera on the bench were synced afterwards to make the clip; the powder-doser <a href="https://vertical-cloud-lab.github.io/powder-doser/">project page</a> has the full story.</p></details>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="future">
+  <div class="container">
+    <h2>Future work</h2>
+    <div class="prose lead">
+      <p>The next steps are about getting one aluminum alloy all the way around the loop, in the lab's own powder, and then making the loop run with fewer people in it. Each has a thread.</p>
+    </div>
     <h3>Next steps, each with a thread</h3>
     <div class="grid">
-      <div class="card"><h4>The auger swap on the real arm</h4><p>Print the finger fixture, slider and sleeves, and run the swap the twin already passes. <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/44">robot-arms #44</a></p></div>
-      <div class="card"><h4>Powder-Doser Workflow 1</h4><p>Pick and place an auger by AprilTags, 30 runs at each of three spots, each graded A to F. <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/83">robot-arms #83</a></p></div>
-      <div class="card"><h4>A pre-registered reliability campaign</h4><p>How often does a low-cost arm load an instrument correctly? The hypotheses, power analysis and analysis code are fixed before the first trial. <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/89">robot-arms #89</a></p></div>
-      <div class="card"><h4>The first real arm in the vertical lab</h4><p>A PiPER that hands vials to the CubXL corrosion station through a printed dock. <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/266">byu-vcl #266</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/272">#272</a></p></div>
-      <div class="card"><h4>Time a mobile arm at an instrument</h4><p>Dock one MiR250 with a UR arm at a bench and time the load, to replace the model's guesses with a measurement. <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/410">byu-vcl #410</a></p></div>
-      <div class="card"><h4>The atomizer's real cycle</h4><p>Measure the turnaround from one composition to the next, and try tending the crucible around the clock, which the model says doubles throughput. <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/332">byu-vcl #332</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/353">#353</a></p></div>
-      <div class="card"><h4>A cell that machines charge cups</h4><p>Cups turned, washed and dried without a person, since every melt starts with one. <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/367">byu-vcl #367</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/250">#250</a></p></div>
-      <div class="card"><h4>A desktop LPBF printer</h4><p>Designed with agents, model by model, to print small alloy coupons beside the atomizer. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260">#260</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266">#266</a></p></div>
-      <div class="card"><h4>The first alloy campaign</h4><p>Bayesian optimization over function networks, run against the real lab's clock and costs. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a></p></div>
-      <div class="card"><h4>A repeatability baseline</h4><p>Repeat atomizer runs at fixed settings, then make AlSi10Mg and Scalmalloy in-house and print them against the same alloys bought from suppliers. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353392941">#159</a></p></div>
       <div class="card"><h4>Print the lab's own powder</h4><p>Take powder from the atomizer to the Aconity MIDI at Utah, so one material finally goes around the whole loop. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/138#issuecomment-6353376533">#138</a></p></div>
+      <div class="card"><h4>A repeatability baseline</h4><p>Repeat atomizer runs at fixed settings, then make AlSi10Mg and Scalmalloy in-house and print them against the same alloys bought from suppliers. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/159#issuecomment-6353392941">#159</a></p></div>
+      <div class="card"><h4>The first alloy campaign</h4><p>Thermo-Calc modelling picks the compositions, and 36 aluminum runs look for an alloy that beats AlSi10Mg while using fewer critical minerals than Scalmalloy. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a></p></div>
+      <div class="card"><h4>The M2 pilot</h4><p>Print the 42 walls on BYU's Concept Laser M2 and section them, to check the melt-pool model before it guides aluminum. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/243">#243</a></p></div>
+      <div class="card"><h4>Build the desktop LPBF printer</h4><p>Designed with agents, model by model, to print small alloy coupons beside the atomizer. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260">#260</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266">#266</a></p></div>
       <div class="card"><h4>A twin that has to predict</h4><p>Fit the lab-scale twin on the first campaign, then score it on how well it predicts the second. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/120#issuecomment-7226072350">#120</a></p></div>
       <div class="card"><h4>A twin of the whole network</h4><p>Benchmark the full route in simulation before it is built, and audit the claims it supports. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/276">#276</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283">#283</a></p></div>
-      <div class="card"><h4>Agentic manipulation policies</h4><p>Let a language-model policy plan the arm's motions, first in simulation. <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/87">robot-arms #87</a></p></div>
-      <div class="card"><h4>An autonomous prototyping cell</h4><p>An arm that prints, assembles and tests a powder doser by itself. <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/95">robot-arms #95</a></p></div>
+      <div class="card"><h4>The atomizer's real cycle</h4><p>Measure the turnaround from one composition to the next, and try tending the crucible around the clock, which the model says more than doubles throughput (0.91 to 2.0 alloys a day). <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/332">byu-vcl #332</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/353">#353</a></p></div>
+      <div class="card"><h4>A cell that machines charge cups</h4><p>Cups turned, washed and dried without a person, since every melt starts with one. <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/367">byu-vcl #367</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/250">#250</a></p></div>
+      <div class="card"><h4>The corrosion screen</h4><p>Finish the CubXL corrosion station, then hand it vials with a PiPER through a printed dock, the first real arm in the vertical lab. <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264">#264</a>, <a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/266">byu-vcl #266</a></p></div>
+      <div class="card"><h4>Time a mobile arm at an instrument</h4><p>Dock one MiR250 with a UR arm at a bench and time the load, to replace the model's guesses with a measurement. <a href="https://github.com/vertical-cloud-lab/byu-vcl/pull/410">byu-vcl #410</a></p></div>
     </div>
     <h3>Ideas we haven't started</h3>
     <div class="prose"><ul>
-      <li><b>Teleop sessions as training data.</b> Each SO-101 session could be recorded, with both arms' joint angles and the cameras, as a demonstration for a learned policy, as ALOHA did with low-cost leader arms (<a class="ref" href="https://doi.org/10.15607/RSS.2023.XIX.016">Zhao et al. 2023</a>). The policy would then be checked in the twin before it runs on the real arm (<a href="https://github.com/vertical-cloud-lab/robot-arms/pull/73">robot-arms #73</a>, <a href="https://github.com/vertical-cloud-lab/robot-arms/pull/87">#87</a>).</li>
-      <li><b>The twin as a live safety check.</b> The cell camera already sees the arm, and the twin knows where it should be. Comparing the two on every frame could stop a run the moment they disagree, instead of finding the drift afterwards.</li>
       <li><b>Atomizer to printer, closed.</b> Atomize a candidate composition, print single tracks on the desktop printer, section them, and feed the melt-pool measurements back to the alloy model, with no step that needs a person.</li>
-      <li><b>Remote visitors.</b> A visitor runs a dose or a pick from a phone, with the cell camera and the twin side by side, so they see the lab working in real time (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/437">byu-vcl #437</a>).</li>
+      <li><b>An agent that watches the run.</b> Cameras already let an agent read the atomizer's control panel and screen when asked. Reading them throughout a run could log every setting as it changes, and flag a pour that isn't making powder while there is still time to stop it.</li>
+      <li><b>Remote visitors.</b> A visitor runs a dose from a phone and watches the lab work in real time (<a href="https://github.com/vertical-cloud-lab/byu-vcl/issues/437">byu-vcl #437</a>).</li>
     </ul></div>
   </div>
 </section>
 
-<section id="videos">
+<section id="videos" class="light">
   <div class="container">
     <h2>Videos</h2>
-    <p class="muted">All public, on the lab's YouTube channel except the talk. Renders and simulations are marked.</p>
-    <h3>The robot arm</h3>
-    <div class="grid">
-      <div class="card"><h4><a href="https://youtu.be/E3Q9NqakqIE">Teleoperation, first test</a></h4><p>An SO-101 leader arm drives the PiPER (13 Nov 2026).</p></div>
-      <div class="card"><h4><a href="https://youtu.be/QHEysggd8S4">Teleoperation and print removal</a></h4><p>Taking a print off the A1 mini through the leader arm (14 Nov 2026); <a href="https://youtu.be/iP7FLfve1CI">first attempt</a>.</p></div>
-      <div class="card"><h4><a href="https://youtu.be/M5MEyZLKfgI">Camera-guided tape pick</a></h4><p>Test 2, run 4, seen by the cell camera (16 Oct 2026).</p></div>
-      <div class="card"><h4><a href="https://youtu.be/sYAtdW0rxBI">The PiPER in simulation</a></h4><p><b>Simulation.</b> Print removal, the auger swap and an atomizer charge, planned by Apple's AMP1 policy (28 Nov 2026).</p></div>
-    </div>
+    <p class="muted">All public. The talks are on Sterling Baird's channel and the rest on the lab's. Renders and simulations are marked.</p>
     <h3>Making powder</h3>
     <div class="grid">
       <div class="card"><h4><a href="https://youtu.be/A9JGApq1X-A">Atomizing 630 bronze</a></h4><p>A phone at the chamber window during the 10 Nov 2026 run.</p></div>
+      <div class="card"><h4><a href="https://youtu.be/EG-Gd858JFg">The 5 Nov run</a></h4><p>Video 1 of the 5 Nov 2026 bronze run (44 min).</p></div>
+      <div class="card"><h4><a href="https://youtu.be/DWH1CEygsTI">Gas wash, melt and pour</a></h4><p>Video 3 of the 6 Oct 2026 aluminum run; <a href="https://youtu.be/dnPs56DPt6I">video 2</a> covers the furnace and the ultrasonic scan.</p></div>
+      <div class="card"><h4><a href="https://youtu.be/qYyT39D5Yzo">The first run on our own</a></h4><p>Startup, plates and loading (2 Oct 2026).</p></div>
+      <div class="card"><h4><a href="https://youtu.be/QXSj0j1OqL8">Preparing a charge</a></h4><p>Dosing Al&nbsp;4047 powder at the doser bench (30 Sep 2026); <a href="https://youtu.be/LSQmxwmlTkQ">drilling a graphite nozzle</a> the same day.</p></div>
       <div class="card"><h4><a href="https://youtu.be/z6rwmQW_3Vg">Turning charge cups</a></h4><p>Aluminum bar stock to cups on the lathe (26 Sep 2026).</p></div>
       <div class="card"><h4><a href="https://youtu.be/2wMgeI-E7zw">Atomizer commissioning</a></h4><p>A walk-around of the utilities and consumables (28 Sep 2026).</p></div>
       <div class="card"><h4><a href="https://youtu.be/Kv9DT3Vo0GE">Atomizer installation</a></h4><p>The enclosure under construction (1 Sep 2026), and <a href="https://youtu.be/07QOPRHIEvw">the machine in it</a> (3 Sep).</p></div>
+      <div class="card"><h4><a href="https://youtu.be/LfEAPJNBUk8">Eight standard powder tests</a></h4><p><b>Animation.</b> Flow, density, angle of repose, size, moisture and shear (28 Nov 2026).</p></div>
     </div>
-    <h3>Talks, twins and designs</h3>
+    <h3>The desktop LPBF printer</h3>
     <div class="grid">
-      <div class="card"><h4><a href="https://youtu.be/eUNQRj4TdqA">Fall MRS 2026 talk</a></h4><p>Agentic Lifestyles for Materials Research in the Era of AI (44 min).</p></div>
-      <div class="card"><h4><a href="https://youtu.be/Pz7hxqfODmE">A simulated year of alloy discovery</a></h4><p><b>Simulation.</b> The lab-scale twin replays two campaigns; also <a href="https://youtu.be/7DjfEBGe4Jw">round 3</a> (26 Nov 2026).</p></div>
+      <div class="card"><h4><a href="https://youtu.be/X_4BOucR8GU">CAD build animation</a></h4><p><b>Render.</b> Version 4 of the build animation (30 Nov 2026); also <a href="https://youtu.be/ZGwjNoBWEmw">version 1</a> (19 Nov).</p></div>
+      <div class="card"><h4><a href="https://youtu.be/kdaj7jzdJyI">The fast track</a></h4><p><b>Render.</b> One machine grown from an optics bench to a vacuum-cube LPBF (27 Nov 2026).</p></div>
+      <div class="card"><h4><a href="https://youtu.be/s2SrsYvCxkE">Built by two mobile arms</a></h4><p><b>Render.</b> A planning study: two UR arms on MiR250 bases assemble the printer (27 Nov 2026, 40 min).</p></div>
+    </div>
+    <h3>The vertical lab and its twin</h3>
+    <div class="grid">
+      <div class="card"><h4><a href="https://youtu.be/97BZNOI5V1w">A simulated year of alloy discovery, like for like</a></h4><p><b>Simulation.</b> FLAIME's aluminum search and ONR's copper search share one simulated lab, one atomizer and one calendar for a year; round 3b compares the two labs like for like (27 Nov 2026, 16 min). Read it with the audit in <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/293">#293</a>; also <a href="https://youtu.be/Pz7hxqfODmE">the first round</a> and <a href="https://youtu.be/7DjfEBGe4Jw">round 3</a>.</p></div>
       <div class="card"><h4><a href="https://youtu.be/b3kamYpyCpo">The vertical cloud lab, November 2026</a></h4><p><b>Render.</b> The alloy route in 3-D, beside footage of the real atomizer (28 Nov 2026).</p></div>
-      <div class="card"><h4><a href="https://youtu.be/s2SrsYvCxkE">A desktop LPBF machine built by two mobile arms</a></h4><p><b>Render.</b> A planning study: two UR arms on MiR250 bases assemble the printer (27 Nov 2026).</p></div>
-      <div class="card"><h4><a href="https://youtu.be/X_4BOucR8GU">Desktop LPBF machine, CAD build</a></h4><p><b>Render.</b> Version 4 of the build animation (30 Nov 2026).</p></div>
+      <div class="card"><h4><a href="https://youtu.be/79FL6mTFSsI">The vertical cloud lab, start to finish</a></h4><p><b>Render.</b> A lift-module lab running the whole alloy route in 3-D (24 Nov 2026, 89 min).</p></div>
+      <div class="card"><h4><a href="https://youtu.be/sYAtdW0rxBI">A PiPER arm charges the atomizer</a></h4><p><b>Simulation.</b> Print removal, an auger swap and an atomizer charge, by a Claude agent following Apple's AMP1 prompt, in Apple's harness (28 Nov 2026). More arm videos are in <a href="https://github.com/vertical-cloud-lab/robot-arms">robot-arms</a>.</p></div>
+    </div>
+    <h3>Talks</h3>
+    <div class="grid">
+      <div class="card"><h4><a href="https://youtu.be/eUNQRj4TdqA">Fall MRS 2026</a></h4><p>Agentic Lifestyles for Materials Research in the Era of AI (30 Nov 2026, 44 min).</p></div>
+      <div class="card"><h4><a href="https://youtu.be/YmvaeqOQAU4">MS&amp;T 2026</a></h4><p>Let's discover stronger aerospace alloys 10x faster with AI at a tenth of the cost (26 min). The twin's audits above test that goal.</p></div>
+      <div class="card"><h4><a href="https://youtu.be/dIJwT7zJLyw">Agentic lifestyles in the age of AI</a></h4><p>Human connection, visibility, transparency and provenance (17 Nov 2026, 16 min).</p></div>
     </div>
   </div>
 </section>
 
-<section id="abstracts" class="light">
+<section id="abstracts">
   <div class="container narrow">
     <h2>Abstracts and documents</h2>
     <div class="prose">
@@ -598,7 +488,7 @@
   </div>
 </section>
 
-<section id="refs">
+<section id="refs" class="light">
   <div class="container narrow">
     <h2>References and related work</h2>
     <p class="muted">Papers this work builds on, most from the self-driving-lab literature. Citations in the text link straight to the paper. The list started from an <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/main/outputs/issue-313-project-page/edison-sdl-citations">Edison literature search</a>, and every DOI was checked against Crossref.</p>
@@ -654,7 +544,7 @@
   </div>
 </section>
 
-<section id="bibtex" class="light">
+<section id="bibtex">
   <div class="container narrow">
     <h2>BibTeX</h2>
 <pre><code>@misc{baird2026digitalalloylab,
