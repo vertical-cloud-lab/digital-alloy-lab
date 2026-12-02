@@ -248,7 +248,7 @@ def wait(limit_min=45, every_s=120):
                 continue
             st = status_of(c.get_task(task_id=meta["task_id"]))
             print(f"{datetime.now(timezone.utc):%H:%M:%S} {key}: {st}", flush=True)
-            if st in {"success", "fail", "failed", "cancelled", "error"}:
+            if st in {"success", "fail", "failed", "cancelled", "truncated", "error"}:
                 done.add(key)
         if len(done) == len(ids):
             print("all finished", flush=True)
