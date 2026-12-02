@@ -47,6 +47,9 @@ GH = [
     ("swap_alt_b", "robot-arms", "2678913", "end-effectors/auger-swap/renders/alt_b.gif"),
     # Tape-pick test 1: where the joint angles say the roll is, against where the camera saw it (robot-arms #20)
     ("test1_figure", "robot-arms", "e258e11", "docs/issue-19/test1-2026-10-16-shelf-to-start/test1_figure.png"),
+    # The aluminum route as a network of experiments (#284), and as-built AlSi10Mg tensile curves (#288)
+    ("route_network", "digital-alloy-lab", "a68b67d", "figures/al-lpbf-network/al-lpbf-network.png"),
+    ("tensile_curves", "digital-alloy-lab", "9ae2c34", "preliminary-data/tensile-alsi10mg-utah/stress-strain.png"),
     # 630 bronze (C63000) lot k7m2q9, atomized 27 Oct 2026: SEM at 200x (1.150 um/px) and 5,937 segmented particles (#225)
     ("nab_sem", "digital-alloy-lab", "9ae2c34", "preliminary-data/sem-eds-atomized-powders/nab-c63000-k7m2q9/sem_200x.png"),
     ("nab_particles", "digital-alloy-lab", "9ae2c34", "preliminary-data/infographic/data/k7m2q9_particles.csv"),
@@ -163,6 +166,8 @@ def build():
     # Stills
     jpg(src("swap_twin_frames"), IMG / "auger_swap_twin.jpg", width=1920)
     jpg(src("cell_photo"), IMG / "robot_cell.jpg", width=1600)
+    jpg(src("route_network"), IMG / "route_network.jpg", width=2200, quality=90)
+    jpg(src("tensile_curves"), IMG / "tensile.jpg", width=1080, quality=90)
     sem_still()
     psd_figure()
     jpg(src("test1_figure"), IMG / "arm_accuracy.jpg", width=1375, quality=88)

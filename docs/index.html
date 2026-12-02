@@ -243,7 +243,30 @@
   </div>
 </section>
 
-<section id="powder">
+<section id="design">
+  <div class="container">
+    <h2>Designing alloys as a network of experiments</h2>
+    <div class="prose lead">
+      <p>The search treats the route from composition to tested part as a network of steps, not one black box. Each candidate, aluminum with varying zinc, magnesium, copper, zirconium and scandium (the last two form the Al<sub>3</sub>Zr and Al<sub>3</sub>Sc particles that let it print without cracking), passes through cheap, fast steps before slow, costly ones: a CALPHAD calculation takes minutes, atomizing a day, printing days and a salt-spray test weeks. Bayesian optimization of function networks models every step, so a candidate that fails early never reaches the printer, and each result updates the models that choose the next experiment by its expected gain per cost (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277">#277</a>).</p>
+    </div>
+    <figure>
+      <a href="static/images/route_network.jpg"><img src="static/images/route_network.jpg" alt="The aluminum route as a row of photos: a CALPHAD plot, a charge cup at the powder doser, molten metal in the atomizer, a sieve (render), a printed plate of walls and bars, a density scanner (render), then tensile bars and a corrosion station, with a dashed arrow from the results back to the start" loading="lazy" width="2200" height="677"></a>
+      <figcaption><b>The aluminum route.</b> What each step measures, and how long it takes. Photographs from the lab except the sieve and the density scanner, which are renders; the printed plate came from the University of Utah's Aconity MIDI, and the CALPHAD panel is the lab's own Thermo-Calc Scheil calculation (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/284#issuecomment-7175752102">#284</a>).</figcaption>
+    </figure>
+    <div class="clips">
+      <div class="prose">
+        <p><b>Where it stands.</b> Every step of the loop has now run once, but not yet on one material (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/288#issuecomment-7200915006">#288</a>). The copper-alloy powder in the next section came out of the atomizer, the corrosion station has passed its pipette and stirrer checks, and AlSi10Mg printed from commercial powder at Utah reached a tensile strength of 376&nbsp;&plusmn;&nbsp;10&nbsp;MPa as built, about 81&nbsp;% of the datasheets' machined values.</p>
+        <p>The first campaign plans 36 aluminum and 4 copper runs. Its goal is to push out the front of yield strength against critical-mineral burden without scandium, and to beat a commercial printable alloy printed in-house (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/256">#256</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277#issuecomment-7228308921">#277</a>). Meanwhile a pilot on BYU's Concept Laser M2 will print 42 single-track walls of 316L stainless at 33 laser settings, spread by a Sobol sequence rather than a grid, to check the melt-pool model against cross-sections (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/243">#243</a>).</p>
+      </div>
+      <figure>
+        <a href="static/images/tensile.jpg"><img src="static/images/tensile.jpg" alt="Engineering stress against strain for five as-built AlSi10Mg coupons, rising to about 360 to 390 megapascals at 4 to 6 percent strain" loading="lazy" width="1080" height="690"></a>
+        <figcaption><b>The testing end of the loop.</b> As-built AlSi10Mg coupons, printed flat on the Aconity MIDI and pulled at room temperature: yield 228&nbsp;&plusmn;&nbsp;13&nbsp;MPa, elongation 4.5&nbsp;&plusmn;&nbsp;0.5&nbsp;%. Test&nbsp;4 broke in the grip and is excluded (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/282#issuecomment-7175748423">#282</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/288">#288</a>).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="powder" class="light">
   <div class="container">
     <h2>Making powder</h2>
     <div class="prose lead">
