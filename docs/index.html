@@ -154,6 +154,45 @@
       #pt-svg .tile rect.bg, #pt-svg .tile rect.ring, #pt-svg .fade { transition: none; }
     }
 
+    /* FLAIME stage-gate plan */
+    .tag.plan { background: #e6eef8; color: #2b5a8c; }
+    .sg { background: #fff; border-radius: 8px; padding: .9rem 1.1rem 1rem; box-shadow: 0 0 0 1px var(--rule); }
+    .sg-head { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; font-size: .85rem; color: var(--muted); margin-bottom: .55rem; }
+    .sg-key::before { content: ""; display: inline-block; width: .8rem; height: .8rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; background: var(--c); }
+    .sg-key.p1 { --c: #3b6ea8; }
+    .sg-key.p2 { --c: #a9bdd6; }
+    .sg-replay { margin-left: auto; font: inherit; font-size: .85rem; border: 1px dashed #cfcfcf; background: #fff; color: var(--text); border-radius: 9999px; padding: .2rem .75rem; cursor: pointer; }
+    .sg-rows { list-style: none; margin: 0; padding: 0; }
+    .sg-rows li { display: grid; grid-template-columns: 16rem 1fr; gap: .9rem; align-items: center; padding: .16rem 0; }
+    .sg-lab b { display: block; font-size: .92rem; font-weight: 600; line-height: 1.25; }
+    .sg-lab small { display: block; font-size: .78rem; color: var(--soft); line-height: 1.25; }
+    .sg-bar { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+    .sg-bar i { display: block; flex: 0 0 auto; height: 1.1rem; border-radius: 3px; background: #3b6ea8; width: 0; transition: width 1s cubic-bezier(.2, .7, .2, 1) var(--d); }
+    .p2 .sg-bar i { background: #a9bdd6; }
+    .sg.on .sg-bar i { width: calc(var(--w) * .82); }
+    .sg-bar em { font-style: normal; font-variant-numeric: tabular-nums; font-size: .9rem; font-weight: 600; opacity: 0; transition: opacity .4s ease calc(var(--d) + .6s); }
+    .sg.on .sg-bar em { opacity: 1; }
+    .sg-rows li.sg-gate { display: block; padding: .05rem 0 .05rem 16.9rem; }
+    .sg-gate span { display: inline-block; font-size: .78rem; font-weight: 600; color: #a14a00; border: 1.5px solid #e8590c; border-radius: 9999px; padding: 0 .55rem; background: #fff; opacity: 0; transform: translateY(-4px); transition: opacity .4s ease var(--d), transform .4s ease var(--d); }
+    .sg.on .sg-gate span { opacity: 1; transform: none; }
+    @media (max-width: 720px) {
+      .sg-rows li { grid-template-columns: 1fr; gap: .1rem; padding: .3rem 0; }
+      .sg-rows li.sg-gate { padding-left: 0; }
+    }
+
+    /* A walk through a proposal figure */
+    .ovl { position: relative; }
+    .ovl img { display: block; width: 100%; height: auto; }
+    .ovl svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .ovl .hl { fill: none; stroke: #e8590c; stroke-width: 6; opacity: 0; animation: ovl-hl 13s infinite; }
+    .ovl .loop { fill: none; stroke: #e8590c; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2300; stroke-dashoffset: 2300; animation: ovl-loop 13s infinite; }
+    @keyframes ovl-hl { 0% { opacity: 0; } 1.5% { opacity: 1; } 7.5% { opacity: 1; } 9.5% { opacity: 0; } 100% { opacity: 0; } }
+    @keyframes ovl-loop { 0%, 76% { stroke-dashoffset: 2300; opacity: 1; } 95% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .ovl .hl, .ovl .loop { animation: none; }
+      .sg-bar i, .sg-bar em, .sg-gate span { transition: none; }
+    }
+
     /* Formulas (MathML) */
     .eq { overflow-x: auto; margin: .6rem 0 1rem; padding: .7rem 1rem; background: var(--light); border-radius: 6px; }
     section.light .eq { background: #fff; }
@@ -249,11 +288,11 @@
 
 <section class="teaser">
   <div class="container">
-    <video autoplay muted loop playsinline poster="static/images/atomize.jpg" width="640" height="640" aria-label="Molten metal pouring onto the atomizer's vibrating plate and breaking into droplets">
-      <source src="static/videos/atomize.mp4" type="video/mp4">
+    <video autoplay muted loop playsinline poster="static/images/teaser.jpg" width="1280" height="720" aria-label="Three real views side by side: bronze pieces melting in a glowing crucible, a stream of molten metal hitting a vibrating plate and spraying droplets, and an electron micrograph of round powder particles">
+      <source src="static/videos/teaser.mp4" type="video/mp4">
     </video>
     <p class="subtitle">An open lab that picks which alloy to try next with Bayesian optimization over a network of experiments, makes the powder itself, and is designing the printer and the lab that would run the loop for years.</p>
-    <p class="credit">Teaser being rebuilt from the run videos (#313).</p>
+    <p class="credit">Real footage from the lab's atomizer. Left, a charge of 630 bronze melting in the crucible on 27 October, at ten times speed; middle, the stream breaking up on the vibrating plate on 10 November, in real time; right, the powder from 27 October under the electron microscope.</p>
   </div>
 </section>
 
@@ -415,10 +454,29 @@
 <section id="powder">
   <div class="container">
     <h2>Making powder</h2>
-        <div class="prose lead">
+    <div class="prose lead">
       <p>Every candidate alloy has to become powder before it can be printed, and buying a custom powder lot takes weeks and costs thousands of dollars. So the lab makes its own, in an AMAZEMET rePOWDER ultrasonic atomizer installed in an argon enclosure in September 2026. A charge, a short cup machined from aluminum bar and filled with the alloying additions, is melted in a crucible under argon. The melt stream falls onto a plate vibrating at ultrasonic frequency, which throws it off as droplets that freeze into round particles before they land (<a class="ref" href="https://doi.org/10.1016/j.addma.2024.104033">Priyadarshi et al. 2024</a>). A run takes from about 170&nbsp;g to a kilogram of metal, so a new composition is cheap to try, and making the powder turns it from a purchase into a choice the search can make.</p>
     </div>
-    <!-- RUN-GALLERY -->
+    <div class="clips three">
+      <figure>
+        <video class="lazy" muted loop playsinline preload="none" poster="static/images/run_heat.jpg" width="360" height="480" aria-label="Through the furnace's window, a graphite crucible glows red inside the induction coil">
+          <source src="static/videos/run_heat.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="tag real">Real</span><b>Heating.</b> The crucible glowing through the furnace's window, 27 Oct (real time, <a href="https://youtu.be/2brsz-90seg?t=24">video</a>).</figcaption>
+      </figure>
+      <figure>
+        <video class="lazy" muted loop playsinline preload="none" poster="static/images/run_melt.jpg" width="360" height="480" aria-label="Looking down into the crucible: a white-hot pool of molten bronze around the dark stopper rod">
+          <source src="static/videos/run_melt.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="tag real">Real</span><b>Molten, before the pour.</b> The stopper rod stands in the melt until the operator lifts it, 5 Nov (real time, <a href="https://youtu.be/EG-Gd858JFg?t=2478">video</a>).</figcaption>
+      </figure>
+      <figure>
+        <video class="lazy" muted loop playsinline preload="none" poster="static/images/run_pour.jpg" width="360" height="480" aria-label="Through the chamber's round window, a thin bright stream of metal falls onto a plate and sprays out sideways as droplets">
+          <source src="static/videos/run_pour.mp4" type="video/mp4">
+        </video>
+        <figcaption><span class="tag real">Real</span><b>The pour.</b> The stream lands on the vibrating plate and leaves it as a spray of droplets, which freeze into powder as they fall, 27 Oct (real time, <a href="https://youtu.be/2brsz-90seg?t=497">video</a>).</figcaption>
+      </figure>
+    </div>
     <h3>The whole procedure, start to finish</h3>
     <div class="lead prose">
       <p>The vendor's training was filmed and transcribed, and every action recorded since then was stitched in order into one cut: unpacking a charge, the furnace, the plates and the stack, the gas wash, the melt and pour, the cooldown, brushing out the powder and cleaning the chamber, with the conversations left in (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/173">#173</a>). It is raw, unnarrated and long, so the written procedure links each step to its moment in the videos.</p>
@@ -628,7 +686,96 @@
 <section id="proposals" class="light">
   <div class="container">
     <h2>Proposals</h2>
-    <!-- PROPOSALS-SECTION -->
+        <div class="prose lead">
+      <p>Each proposal is drafted in the open, in this repository and its threads, with agents doing much of the drafting, checking and figure-making. Two of them carry most of the plan on this page.</p>
+    </div>
+    <h3>FLAIME: Fast Learning AI for Mineral Efficiency</h3>
+    <div class="prose">
+      <p>FLAIME is a Phase I proposal to the DOE Genesis Mission (DE-FOA-0003612, Topic 3B, critical minerals). It asks for nine months to run this page's whole loop on aluminum: BOFN with pKGFN choosing each next experiment across CALPHAD, atomization, LPBF and testing, over the 22,803 combinations of 2 to 8 elements from the 15-element palette. Its objectives (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/genesis-mission-proposal/flaime-genesis-proposal.tex">source</a>):</p>
+      <ol>
+        <li>a closed-loop BOFN and pKGFN platform, cost-aware, across the whole powder-to-property route;</li>
+        <li>CALPHAD over all 22,803 combinations, with the burden of critical minerals as one of the objectives;</li>
+        <li>100 to 200 compositions made and tested through a minimum-viable-specimen route: single tracks, density cubes, then sub-size tensile bars;</li>
+        <li>a discovery yield of at least 3%, with at least 40% less mineral burden than Scalmalloy;</li>
+        <li>an acceleration factor of at least 3&times; over a random baseline fixed in advance, with bootstrap intervals over at least 20 seeds (<a class="ref" href="https://doi.org/10.1021/acs.chemrev.4c00055">Tom et al. 2024</a>).</li>
+      </ol>
+      <p>The proposal estimates a cycle from powder to tensile bar ten times shorter: 3&times; from choosing experiments, times 3&times; from running them in a closed loop. The clocked benchmark in the previous section finds about 3&times; in all, mostly from the lab, for about 2.5&times; the money (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/283#issuecomment-7183681548">#283</a>).</p>
+    </div>
+    <figure class="mid">
+      <div class="sg" id="sg">
+        <div class="sg-head">
+          <span class="sg-key p1">Phase I, nine months</span>
+          <span class="sg-key p2">Phase II</span>
+          <button class="sg-replay" type="button">Replay</button>
+        </div>
+        <ol class="sg-rows">
+          <li class="p1" style="--w:100%;--d:0s"><span class="sg-lab"><b>CALPHAD and BOFN</b><small>Scheil, phase stability, ML</small></span><span class="sg-bar"><i></i><em>5,000</em></span></li>
+          <li class="sg-gate" style="--d:.3s"><span>Quality gate</span></li>
+          <li class="p1" style="--w:62.2%;--d:.35s"><span class="sg-lab"><b>Stage 0: powder QA</b><small>size, flow, oxygen (ISO 52907)</small></span><span class="sg-bar"><i></i><em>200</em></span></li>
+          <li class="p1" style="--w:61.6%;--d:.7s"><span class="sg-lab"><b>Stage 1: single tracks</b><small>5 to 10 tracks; melt-pool width, depth, length</small></span><span class="sg-bar"><i></i><em>190</em></span></li>
+          <li class="p1" style="--w:58.0%;--d:1.05s"><span class="sg-lab"><b>Stage 2: thin walls</b><small>2 to 4 walls; crack screening</small></span><span class="sg-bar"><i></i><em>140</em></span></li>
+          <li class="sg-gate" style="--d:1.35s"><span>Kou index below 0.1?</span></li>
+          <li class="p1" style="--w:54.1%;--d:1.4s"><span class="sg-lab"><b>Stage 3: density cubes</b><small>10&nbsp;mm cubes</small></span><span class="sg-bar"><i></i><em>100</em></span></li>
+          <li class="sg-gate" style="--d:1.7s"><span>Relative density at least 99.5%?</span></li>
+          <li class="p1" style="--w:48.1%;--d:1.75s"><span class="sg-lab"><b>Stage 4: process window</b><small>power, speed and hatch spacing</small></span><span class="sg-bar"><i></i><em>60</em></span></li>
+          <li class="p1" style="--w:39.9%;--d:2.1s"><span class="sg-lab"><b>Stage 5: tensile coupons</b><small>ASTM E8: yield, strength, elongation</small></span><span class="sg-bar"><i></i><em>30</em></span></li>
+          <li class="sg-gate" style="--d:2.4s"><span>Top 3 to 5 go to gas atomization</span></li>
+          <li class="p2" style="--w:27.0%;--d:2.45s"><span class="sg-lab"><b>Stage 6: post-processing</b><small>heat treatment, stress relief, HIP</small></span><span class="sg-bar"><i></i><em>10</em></span></li>
+          <li class="p2" style="--w:24.4%;--d:2.8s"><span class="sg-lab"><b>Stage 7: geometry benchmarks</b><small>ISO 52902: accuracy, roughness</small></span><span class="sg-bar"><i></i><em>8</em></span></li>
+          <li class="p2" style="--w:16.3%;--d:3.15s"><span class="sg-lab"><b>Stage 8: industrial qualification</b><small>NDE, traceability (ISO 52930)</small></span><span class="sg-bar"><i></i><em>4</em></span></li>
+          <li class="p2" style="--w:8.1%;--d:3.5s"><span class="sg-lab"><b>Stage 9: production</b><small>process frozen (MSFC-3716)</small></span><span class="sg-bar"><i></i><em>2</em></span></li>
+        </ol>
+      </div>
+      <figcaption><span class="tag plan">Plan</span><b>How many compositions each stage would see.</b> Based on panel (a) of the FLAIME framework figure (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/main/edison-trajectories/subfig_stagegate.py"><code>subfig_stagegate.py</code></a>): 5,000 compositions screened in CALPHAD, 200 made into powder, 30 pulled as tensile bars by the end of Phase I, and 2 frozen for production in Phase II, with the gates between. Bar lengths are on a log scale. This is a plan, not a result, and the proposal does not run it as a fixed funnel: BOFN picks each next experiment from everything measured so far, and can stop a candidate at any stage.</figcaption>
+    </figure>
+
+    <h3>ONR Young Investigator Program: copper alloys for ships</h3>
+    <div class="prose">
+      <p>A proposal to ONR's FY27 Young Investigator Program (N0001426SF004) takes the same loop to copper-nickel and nickel-aluminum bronze, deposited by blown-powder directed energy deposition (DED) for parts and repairs in seawater. Its five objectives are a search with partial, cost-aware evaluations over several objectives at once; a search that keeps going while experiments are still pending; process physics, with the phases computed along the DED thermal history; the whole route shown on real parts, from powder to deposit, repair coupon, tensile test and seawater corrosion; and a test of whether a one-hour electrochemical screen can stand in for weeks of immersion (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/117">#117</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/206">#206</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/218">#218</a>). The 27 October bronze lot in the powder section is its first preliminary result, and its copper search space is the last layer of the periodic table above.</p>
+    </div>
+    <figure>
+      <div class="ovl">
+        <a href="static/images/onr_workflow.jpg"><img src="static/images/onr_workflow.jpg" alt="The copper workflow as a row of photos with labels: CALPHAD and heat flow (minutes), a charge cup filled by the powder doser (minutes), atomize (a day), small DED at Utah (days), large DED at Mines (weeks), microscopy (a day), then four outputs: tensile (days), a seawater screen (an hour), immersion (weeks) and a repair coupon (weeks). A dashed line runs from the outputs back to the start: each result updates the models, which choose the next step by expected gain per cost" loading="lazy" width="1968" height="672"></a>
+        <svg viewBox="0 0 1968 672" aria-hidden="true">
+          <rect class="hl" style="animation-delay:0s" x="58" y="146" width="232" height="468" rx="14"/>
+          <rect class="hl" style="animation-delay:1s" x="302" y="146" width="226" height="392" rx="14"/>
+          <rect class="hl" style="animation-delay:2s" x="544" y="146" width="228" height="356" rx="14"/>
+          <rect class="hl" style="animation-delay:3s" x="786" y="146" width="228" height="390" rx="14"/>
+          <rect class="hl" style="animation-delay:4s" x="1028" y="146" width="228" height="432" rx="14"/>
+          <rect class="hl" style="animation-delay:5s" x="1270" y="146" width="228" height="316" rx="14"/>
+          <rect class="hl" style="animation-delay:6s" x="1512" y="12" width="252" height="100" rx="14"/>
+          <rect class="hl" style="animation-delay:7s" x="1512" y="132" width="372" height="100" rx="14"/>
+          <rect class="hl" style="animation-delay:8s" x="1512" y="252" width="252" height="100" rx="14"/>
+          <rect class="hl" style="animation-delay:9s" x="1512" y="382" width="400" height="262" rx="14"/>
+          <path class="loop" d="M1580,478 V648 H50 V232 H66"/>
+        </svg>
+      </div>
+      <figcaption><b>The copper route as a network, from the proposal.</b> Fig.&nbsp;1 of the ONR YIP proposal, with the lab's own photos and how long each step takes, from minutes to weeks; the highlight walks through it, then traces the loop back: each result updates the models, which choose the next step by expected gain per cost (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/215">#215</a>).</figcaption>
+    </figure>
+
+    <h3>Other proposals and drafts</h3>
+    <div class="grid">
+      <div class="card">
+        <h4><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/119">AFOSR Young Investigator Program, FY27</a></h4>
+        <p>White paper sent on 9 October, with the full-proposal outline ready in case it is invited (<a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/90">#90</a>, <a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/119">#119</a>).</p>
+      </div>
+      <div class="card">
+        <h4><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/116">DOE Office of Science</a></h4>
+        <p>Pre-application draft for Basic Energy Sciences, Synthesis and Processing Science (DE-FOA-0003665).</p>
+      </div>
+      <div class="card">
+        <h4><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/115">NSF CMMI</a></h4>
+        <p>One-page summary and cover e-mail for Advanced Manufacturing, Design, and Operations (NSF 26-515).</p>
+      </div>
+      <div class="card">
+        <h4><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/114">DARPA DSO</a></h4>
+        <p>Executive summary draft for the Defense Sciences Office's office-wide call (HR001126S0015).</p>
+      </div>
+      <div class="card">
+        <h4><a href="https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/118">ARO Early Career Program</a></h4>
+        <p>A first e-mail to the program manager.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1179,6 +1326,20 @@ const PT_LAYERS = [
     } else {
       start();
     }
+  })();
+
+  // FLAIME stage-gate plan: grow the bars when the figure scrolls into view.
+  (function () {
+    var sg = document.getElementById('sg');
+    if (!sg) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function play() { sg.classList.remove('on'); void sg.offsetWidth; sg.classList.add('on'); }
+    sg.querySelector('.sg-replay').addEventListener('click', play);
+    if (reduce || !('IntersectionObserver' in window)) { sg.classList.add('on'); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { play(); io.disconnect(); } });
+    }, { threshold: 0.35 });
+    io.observe(sg);
   })();
 </script>
 </body>
