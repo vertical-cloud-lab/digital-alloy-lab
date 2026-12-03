@@ -37,10 +37,10 @@ Large melting furnaces hold their value better: a used vacuum arc remelting furn
 ## testkit | What the test and characterization kit costs
 Testing has its own price ladder, and here the used market is deep.
 Conductivity meters, ultrasonic flaw detectors and ultrasonic processors for cavitation tests cost under twenty thousand dollars.
-Salt-fog and cyclic corrosion cabinets cost about 9 to 50 thousand dollars, and tribometers and Charpy testers 50 to 130 thousand.
+Salt-fog and cyclic corrosion cabinets mostly cost 9 to 52 thousand dollars, with one chamber at 230 thousand, and tribometers and Charpy testers 54 to 130 thousand.
 Spark emission spectrometers, laser flash instruments and indentation plastometers run about 50 to 270 thousand.
-Servo-hydraulic frames cost 150 to 360 thousand, and Gleebles, serial-sectioning robots and {CT|C-T} scanners about half a million to two million.
-Used test kit is cheaper still: salt spray cabinets list for about 3 to 14 thousand dollars, spark spectrometers for 16 to 41 thousand, and a servo-hydraulic frame for 37 thousand, a quarter of the cheapest new one.
+Servo-hydraulic frames cost 150 to 360 thousand, and Gleebles, serial-sectioning robots and {CT|C-T} scanners 400 thousand to two million.
+Used test equipment also lists well below new: salt spray cabinets for about 3 to 14 thousand dollars, spark spectrometers for 16 to 41 thousand, and a servo-hydraulic frame for 37 thousand, a quarter of the cheapest new one.
 Used listings are asking prices, often without installation, service or software, so they are a floor rather than a quote.
 
 ## bridges | The cheapest bridges between scales take grams

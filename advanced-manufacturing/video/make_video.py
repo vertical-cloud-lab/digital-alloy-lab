@@ -263,7 +263,8 @@ def money(v):
 
 def header(fig, scene, t, th, sub=None):
     a = ramp(t, 0.05, 0.5)
-    fig.text(0.05, 0.925, scene["title"], fontsize=34, color=th["ink"], alpha=a, weight="bold", va="center")
+    fig.text(0.05, 0.925, scene["title"], fontsize=scene.get("title_size", 34), color=th["ink"], alpha=a,
+             weight="bold", va="center")
     if sub:
         fig.text(0.05, 0.875, sub, fontsize=17, color=th["ink2"], alpha=a, va="center")
 
@@ -984,16 +985,17 @@ def cmd_figures():
     fps, dur = 15, 10.0
     for f in range(int(fps * dur)):
         frame(f / fps)
-        fig.savefig(tmp / f"f{f:04d}.png", facecolor=th["bg"], dpi=60)
+        fig.savefig(tmp / f"f{f:04d}.png", facecolor=th["bg"], dpi=80)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(tmp / "f%04d.png"),
                     "-vf", "split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=none",
                     "-loop", "0", str(figs / "cost_ladder.gif")], check=True)
     plt.close(fig)
-    sc = dict(id="testkit", title="Test and characterization equipment: approximate prices", lines=["x"])
+    sc = dict(id="testkit", title="Test and characterization equipment: approximate prices", lines=["x"],
+              title_size=26)
     fig = plt.figure(figsize=(16, 9), dpi=100)
     fig.patch.set_facecolor(th["bg"])
     s_testkit(fig, sc, 99, [0.0], 99, th, cost)
-    fig.savefig(figs / "cost_testkit.png", facecolor=th["bg"])
+    fig.savefig(figs / "cost_testkit.png", facecolor=th["bg"], bbox_inches="tight", pad_inches=0.3)
     print(figs / "cost_ladder.png", figs / "cost_ladder.gif", figs / "cost_testkit.png")
 
 

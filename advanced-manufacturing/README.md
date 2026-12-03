@@ -21,15 +21,28 @@ done. Wherever the repo already covers something, this page links to it rather t
   [`edison-trajectories/companies_powder_atomization.md`](../edison-trajectories/companies_powder_atomization.md).
 - **Desktop LPBF** (#260), **in-situ DED** (#317) and **Mg LPBF** (#319) on their own branches.
 
+**Video:** [*From grams to production*](VIDEO_URL) (VIDEO_MIN, narrated) walks through this page: the
+scale gap, the cooling-rate gap, what the equipment costs new and used, the gates for an alloy found on
+prints, where to rent pilot scale, and the options in order. The voice is synthesized (Kokoro TTS), and
+the script, with the numbers as spoken, is [`video/narration.md`](video/narration.md).
+
 Files here:
 - [`equipment.csv`](equipment.csv): one row per piece of equipment or service, with scale, examples,
   cost tier, where to get it, standards and source.
+- [`costs.csv`](costs.csv): 155 sourced price records (new, used, and rent or service) for the rows of
+  `equipment.csv` (§11). [`check_costs.py`](check_costs.py) re-checks the federal ones.
+- [`figures/cost_ladder.gif`](figures/cost_ladder.gif) (and [`.png`](figures/cost_ladder.png)) and
+  [`figures/cost_testkit.png`](figures/cost_testkit.png): the price charts in §11, drawn from `costs.csv`
+  and [`figures/metal_per_run.csv`](figures/metal_per_run.csv).
+- [`video/`](video/): the video's script ([`narration.md`](video/narration.md)) and renderer
+  ([`make_video.py`](video/make_video.py), Kokoro TTS and matplotlib), which also draws the price charts.
 - [`figures/cooling_rates.png`](figures/cooling_rates.png), drawn by
   [`cooling_rates.py`](figures/cooling_rates.py) from [`cooling_rates.csv`](figures/cooling_rates.csv), which gives
   each row's source.
 
 **Cost tiers** (my estimates unless a public price is cited): **$** under $50k, **$$** $50–250k,
-**$$$** $250k–1M, **$$$$** over $1M. These are wider bands than PR 263's.
+**$$$** $250k–1M, **$$$$** over $1M. These are wider bands than PR 263's. Sourced prices, new and used,
+are in [§11](#11-what-the-equipment-costs-new-and-used).
 **†** marks facts read from search-engine extracts of a page, when the page itself blocked automated
 fetches or wasn't opened. Everything else was read on the page or checked against Crossref.
 
@@ -64,6 +77,12 @@ fetches or wasn't opened. Everything else was read on the page or checked agains
   - **Consortia and university centers:** CANFSA (Mines and Iowa State, non-ferrous alloys, membership),
     LIFT (Detroit), the UNI Metal Casting Center (sand printing as a service).
   - **Contract VIM and arc melters:** ACI Alloys, Sophisticated Alloys, VEM.
+- **Approximate prices** ([§11](#11-what-the-equipment-costs-new-and-used), [`costs.csv`](costs.csv)):
+  - discovery tools $5–30k new; screening tools about $80k–1.4M; pilot melting, forging and extrusion about
+    $0.5–5M; production equipment tens of millions;
+  - used lab tools often list at a tenth to a fifth of the cheapest new price;
+  - renting Gleeble time ($50–280 an hour) or LPBF time ($105–300 an hour) costs far less than buying for a
+    few runs.
 - **Automation is uneven across the chain:**
   - **Synthesis:** robotic arc melters exist (NIMS, 0.5 g; UW–Madison's AlloyBot claims more than 100
     compositions a week).
@@ -201,7 +220,7 @@ rod molds come in 20 mm is UNVERIFIED.
 | Direct-chill (DC) casting of slabs and billets | Wagstaff AirSlip and others† | 0.4–20 K/s, center to surface | crack-prone high-strength alloys are modeled before a cast ([TMS 2024](https://doi.org/10.1007/978-3-031-50308-5_128)†) |
 | Continuous casting of copper | [Rautomead](https://www.expometals.net/fr/hall/machines/stand/rautomead-limited/products/continuous-casting-machines-for-oxygen-free-copper-rod-production) upcast†: oxygen-free Cu at 5,000–20,000 t/yr, 8–32 mm rod; also Cu-Mg, Cu-Ag, Cu-Sn | — | the route for conductor alloys |
 | Twin-roll casting | — | about 117 K/s | the fastest bulk route for Al sheet |
-| Investment casting | — | — | the A20X / A205 route (§12) |
+| Investment casting | — | — | the A20X / A205 route (§13) |
 
 **Pilot melting you can buy time on:**
 - **NETL Albany** ([AASC](https://netl.doe.gov/key-lab-initiatives/aasc)†):
@@ -492,7 +511,8 @@ These are the tests that decide whether an alloy is accepted for a use, beyond t
 - **"Typical"** marks specimen sizes and durations from general practice that weren't checked against the
   standard's text.
 - **Service cost per test** (my estimates): **S1** under $1k, **S2** $1–10k, **S3** $10–100k, **S4** over $100k.
-  Equipment uses the $ tiers above; no public list prices were found.
+  Equipment uses the $ tiers above; [§11](#11-what-the-equipment-costs-new-and-used) gives sourced prices
+  for most of it.
 - **Where:** "in-house" means a coupon test with glassware, a bath or the lab's potentiostat. Test labs are
   listed in §7.5.
 
@@ -760,7 +780,7 @@ while Scalmalloy is sold only as LPBF powder.
   and galvanic corrosion, and NAB castings are accepted to MIL-B-24480A and ASTM B148.
 - **Conductor alloys** (Cu-Cr-Zr, Cu-Ni, possible Be-Cu replacements) go through continuous casting, then
   drawing or swaging, and conductivity. NASA's GRCop alloys show the path: extruded wrought first, then LPBF
-  (§12).
+  (§13).
 
 ### W3. A bulk branch beside the LPBF loop
 
@@ -804,7 +824,115 @@ Utah and the Mountain West first.
   cycle is probably fall 2027.
 - `alloy-workflow-review.md` §6 has the wider funding picture.
 
-## 11. Options, in order
+## 11. What the equipment costs, new and used
+
+![Animated chart: metal per run and approximate price for each piece of processing equipment, tier by tier](figures/cost_ladder.gif)
+
+*Metal per run (left) and approximate price (right) for the processing equipment in §4 and §5, from
+discovery to production. Blue bars span the new prices found for each row; orange rings are used listings.
+Drawn by [`video/make_video.py`](video/make_video.py) (`python make_video.py figures`) from
+[`costs.csv`](costs.csv) and [`figures/metal_per_run.csv`](figures/metal_per_run.csv); a still version is
+[`figures/cost_ladder.png`](figures/cost_ladder.png).*
+
+- **The data:** [`costs.csv`](costs.csv) has 155 price records for 40 of the 79 rows in `equipment.csv`:
+  104 new prices, 35 used listings and 16 rental or service rates. Each record gives its source link, the
+  figure as the source gave it, what the figure covers (installation, options, VAT), and how well it matches
+  the row: exact, comparable, partial or weak. The figures and the table below use only exact and comparable
+  records.
+- **New prices** come from federal purchase records (USAspending, and NSF awards), public tenders (UK
+  Contracts Finder and Find a Tender, EU-Supply), a company filing, dealer price pages and press releases.
+  [`check_costs.py`](check_costs.py) re-checks all 81 federal records against the USAspending and NSF APIs;
+  on 2026-12-03 every amount and start year matched.
+- **Used prices** are asking prices on Machinio, LabX, Exapro and Machineseeker, read on 2026-12-03 in a
+  headed Chrome browser on the GitHub runner. Its traffic left through one of the lab's Raspberry Pis on
+  BYU's network, and it was driven with ordinary pointer, scroll and keyboard input. eBay sent every search
+  to a sign-in page, so no eBay prices are included.
+- **Currency:** 2026 prices in euros and pounds are converted at the ECB reference rates of 2026-12-02
+  (1.09 dollars per euro, 1.30 per pound), older ones at a rate for their year; each record gives its rate.
+- **Read them as orders of magnitude.** A purchase record often bundles installation, training or
+  accessories. A used listing is an asking price without installation, service or software, so it is a
+  floor rather than a quote. Prices from the lab's partner companies are left out on purpose.
+- **Cost tiers:** where the sourced prices disagreed with the tiers in `equipment.csv`, the tiers were
+  changed: E029 and E031 (now `$$-$$$$`) and E038 (`$$$ new; $-$$ used`).
+
+**What it comes to:**
+- **Discovery tools cost $5–30k new:** arc melters, jeweler's rolling mills and heated bench presses. Lab
+  SPS/FAST presses are the exception, at $140k–1.4M.
+- **Screening tools:** suction or tilt-cast arc melters $79–250k; lab HIPs $150k–1.4M; single-laser LPBF
+  printers in the EOS M 290 class $530k–1.4M in federal purchases. Used induction melters list at $5–13k and
+  used vacuum casters at $31–40k.
+- **Pilot melting, forging and extrusion: about $0.5–5M.** VIM furnaces $540k–1.3M, a 1,500 t forging press
+  $1.1M, a pilot gas atomizer $2.4M, a cold-spray system $4.9M.
+- **Production: tens of millions.** A 16,000 t gigacasting press more than $14M, production HIPs $20–22M,
+  extrusion press lines $30–54M, and one aluminum CASH line about $180M.
+- **Used lab tools often list at a tenth to a fifth of the cheapest new price:** an SLM 280 printer at $71k,
+  a Dr. Sinter SPS press at $25k, a 1986 lab HIP at $30k, a servo-hydraulic frame at $37k. Large furnaces
+  hold their value: a used 450 lb VAR/ESR furnace lists at $1.1M, about 60% of the one new price found.
+- **Renting beats buying for a few runs:** Gleeble time costs $50–280 an hour against $590k–2M to buy one;
+  LPBF time $105–300 an hour plus powder; a lab HIP run $525–1,050 at Northwestern; a commercial HIP run
+  $2.6–4.3k and a contract VIM order about $18–19k (both NASA purchases).
+- **Test equipment:** conductivity meters, flaw detectors and ultrasonic processors under $20k; corrosion
+  cabinets mostly $9–52k; tribometers and Charpy testers $54–130k; spark OES, laser flash and indentation
+  plastometers $52–270k; servo-hydraulic frames $150–360k; Gleebles, serial-sectioning robots and CT
+  scanners $410k–2M.
+
+![Chart: new price ranges and used listings for the test and characterization equipment](figures/cost_testkit.png)
+
+**By row.** Each cell is the range over the exact and comparable records, with their count in brackets;
+every record is in [`costs.csv`](costs.csv).
+
+| Step | Item (`equipment.csv` id) | New, USD (records) | Used, USD (listings) | Rent or service (records) |
+|---|---|---|---|---|
+| Melting and casting | Small arc melter (E001) | $19k–30k (2) | — | — |
+|  | Arc melter with tilt and suction casting (E002) | $100k–250k (3) | — | — |
+|  | Arc melter (E003) | $79k (1) | — | — |
+|  | Vacuum tilt caster (jewelry industry) (E006) | — | $31k–40k (2) | — |
+|  | Crucible furnace with book, wedge, step and test-bar molds (E007) | — | $5k–13k (3) | — |
+|  | VIM, VAR and ESR (E010) | $540k–1.8M (4) | $1.1M (1) | — |
+|  | Contract VIM and arc melting (E013) | — | — | $18k–31k per order (3) |
+|  | 3D sand printer (E014) | $960k–1.4M (2) | — | — |
+|  | HPDC cell (E017) | — | $48k–130k (2) | — |
+|  | Gigacasting press (E018) | $14M (1) | — | — |
+| Melt quality | Spark optical emission spectrometer (E021) | $52k–270k (5) | $16k–41k (2) | — |
+| Powder | Lab close-coupled gas atomizer (E026) | $2.4M (1) | — | — |
+| Consolidation | SPS/FAST press (E029) | $140k–1.4M (8) | $25k (1) | — |
+|  | Lab HIP (E031) | $150k–1.4M (4) | $30k (1) | $525–1.1k per run (1) |
+|  | Production HIP with quench (E032) | $20M–22M (2) | — | $2.6k–4.3k per run (3) |
+| AM | Single-laser LPBF (E035) | $530k–1.4M (5) | $71k (1) | $105–300 per hour (2) |
+|  | 12-laser LPBF (E036) | — | $660k (1) | — |
+|  | Cold-spray AM (E037) | $4.9M (1) | — | — |
+|  | WAAM cell (E038) | $420k (1) | $23k–89k (2) | — |
+| Deformation | Bench rolling mill (E041) | $5.4k–6.3k (2) | — | — |
+|  | Lab rolling mill (E042) | — | — | $315–630 per hour (1) |
+|  | Pilot hot and cold mills (E043) | — | $88k (1) | — |
+|  | Hot and cold tandem mills; CASH lines (E044) | $180M (1) | — | — |
+|  | Heated-platen bench press (E045) | $12k–24k (2) | $1.4k–33k (5) | — |
+|  | Press forge (E046) | $1.1M (1) | — | — |
+|  | Extrusion press (E048) | $1.7M–54M (3) | $25k (1) | — |
+|  | Gleeble (E053) | $590k–2M (5) | — | $50–280 per hour (2) |
+|  | Quench and deformation dilatometer (E055) | $290k (1) | — | — |
+| Quality control | Eddy-current conductivity meter (E057) | $7.6k–9.3k (2) | — | — |
+|  | Ultrasonic, radiography and CT (E058) | $9.5k–1.5M (6) | — | — |
+| Testing | Servo-hydraulic fatigue frame (E059) | $150k–360k (3) | $37k (1) | $32–200 per hour (1) |
+|  | Ultrasonic cavitation rig (E062) | $6.3k–10k (2) | — | — |
+|  | Cyclic corrosion cabinet (E063) | $9k–230k (8) | $2.6k–14k (6) | — |
+|  | High-speed tensile frame (E064) | $760k (1) | — | — |
+|  | Laser flash apparatus (E071) | $130k–180k (2) | — | — |
+|  | Pin-on-disk tribometer (E072) | $64k–97k (2) | — | — |
+|  | Indentation plastometer (E073) | $130k–160k (3) | — | — |
+|  | Charpy and Izod tester (E076) | $54k–130k (4) | — | — |
+| Specimen preparation | Automated grinding and polishing line (E078) | $62k–130k (3) | $2.6k–60k (3) | — |
+|  | Robotic serial sectioning (E079) | $410k–840k (3) | — | — |
+
+- **Not priced yet: 39 rows.**
+  - **No purchase price to find:** services and research builds, such as contract melting centers, DOE
+    facilities, robotic and self-driving melters, and irradiation and hydrogen test labs.
+  - **Simple fixtures:** wedge and hot-tear molds, bend and small-punch fixtures.
+  - **Equipment still missing a price:** DC and upcast casters, inclusion counters, small gas and VIGA or
+    EIGA atomizers, industrial SPS, EBAM and AFSD machines, sheet-metal testers, hot-form-and-quench and
+    servo presses, multi-hit mill simulators, furnaces, and robot-fed tensile frames.
+
+## 12. Options, in order
 
 1. **Give each process route its own branch in the BOFN graph,** and run G0 (CALPHAD) on every campaign alloy
    for casting and wrought suitability. Costs nothing, and it tells the new-alloy discovery campaign (#277) which of its
@@ -829,7 +957,7 @@ Utah and the Mountain West first.
    - a lab hot mill ($$);
    - an automated hardness and eddy-current station ($–$$$).
 
-## 12. Case studies: from discovery to production
+## 13. Case studies: from discovery to production
 
 | Alloy | Origin | Forms | Years | Scale-up and qualification |
 |---|---|---|---|---|
@@ -854,13 +982,18 @@ use" ([MGI white paper, 2011](https://mgi.gov/sites/mgi/files/materials_genome_i
   non-representative and non-reproducible properties" ([JMEP 2015](https://doi.org/10.1007/s11665-015-1679-7)†).
 - **Gap:** no study was found that follows an LPBF aluminum alloy from coupons to production-scale material.
 
-## 13. How this was made, and gaps
+## 14. How this was made, and gaps
 
 - **How it was made:** four research passes, one each for casting, deformation processing, application
   testing, and high-throughput workflows and access. Each used vendor, standards-body, facility and DOI
   sources, and I spot-checked them (Crossref for DOIs; the vendor sheets for the AM rates and the
   METALLIC flyer). Facility and equipment statements are as each page gave them on 2026-12-02. Nothing was
   booked, and no one was contacted.
+- **Prices (§11):** gathered on 2026-12-03 from public purchase records, tenders, filings, dealer pages and
+  used-equipment marketplaces, as described in §11; the federal records are re-checked by
+  [`check_costs.py`](check_costs.py). No quotes were requested.
+- **Video:** the narration is [`video/narration.md`](video/narration.md), voiced by Kokoro TTS (`af_heart`),
+  with frames drawn by [`video/make_video.py`](video/make_video.py) from this folder's CSV files.
 - **Gaps:**
   - arc-button cooling rates;
   - hydrogen and fluidity test details;
@@ -869,4 +1002,5 @@ use" ([MGI white paper, 2011](https://mgi.gov/sites/mgi/files/materials_genome_i
   - current LIFT equipment;
   - whether BYU's rolling mill rolls hot;
   - whether BYU or Utah has a Gleeble;
-  - the binder-jetting build rate.
+  - the binder-jetting build rate;
+  - prices for 39 rows of `equipment.csv` (§11), and eBay sold prices, which need a signed-in account.
