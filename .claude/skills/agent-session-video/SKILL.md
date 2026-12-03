@@ -39,7 +39,7 @@ video for a post-mortem, which [`../instrument-run-postmortem/`](../instrument-r
    request is posted; a livestream with a clock burned into the picture; and, if you can, a fixed camera on the
    bench. The teaser has no footage of the 14:47 request itself, because the bench camera stopped at 14:42 and
    the screen recording started at 14:59.
-2. **Fetch only what the edit needs.** YouTube answered the runner with "Sign in to confirm you're not a bot",
+2. **Fetch only what the edit needs.** YouTube answered the runner with "Sign in to confirm you’re not a bot",
    so the downloads went through an SSH SOCKS tunnel (`ssh -D 1080`), with `pproxy` in front as an HTTP
    proxy. For an 8 h broadcast, yt-dlp's time-range download failed with HTTP 403. The script reads the DASH
    `sidx` index instead and fetches only the fragments in the window, 1 MiB at a time, rate-capped. That came

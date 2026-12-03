@@ -73,7 +73,7 @@ first cut's text was "too small to read", and the fix had to be requested.
 
 ## Fetching a window of a long stream
 
-- YouTube refuses cloud runners ("Sign in to confirm you're not a bot"). Fetch through a machine on a campus or
+- YouTube refuses cloud runners ("Sign in to confirm you’re not a bot"). Fetch through a machine on a campus or
   home network: `ssh -D 1080 -N <user>@<host>`. yt-dlp takes `--proxy socks5h://127.0.0.1:1080` directly. For
   tools that only speak HTTP proxies, put `pproxy -l http://127.0.0.1:8118 -r socks5://127.0.0.1:1080` in front.
   The relay machine only forwards traffic, and nothing is installed on it.
