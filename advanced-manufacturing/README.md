@@ -21,7 +21,7 @@ done. Wherever the repo already covers something, this page links to it rather t
   [`edison-trajectories/companies_powder_atomization.md`](../edison-trajectories/companies_powder_atomization.md).
 - **Desktop LPBF** (#260), **in-situ DED** (#317) and **Mg LPBF** (#319) on their own branches.
 
-**Video:** [*From grams to production*](VIDEO_URL) (VIDEO_MIN, narrated) walks through this page: the
+**Video:** [*From grams to production*](https://www.youtube.com/watch?v=d2KUxwjWkuE) (8½ minutes, narrated) walks through this page: the
 scale gap, the cooling-rate gap, what the equipment costs new and used, the gates for an alloy found on
 prints, where to rent pilot scale, and the options in order. The voice is synthesized (Kokoro TTS), and
 the script, with the numbers as spoken, is [`video/narration.md`](video/narration.md).

@@ -3,6 +3,7 @@
 
     python make_video.py stills         # one PNG per scene, for checking layout -> OUT/stills/
     python make_video.py video          # TTS, render, mux -> OUT/grams_to_production.mp4
+    ONLY=qualify,options python make_video.py video   # re-render only those scenes, reuse the other segments
     python make_video.py figures        # light-theme cost figures -> ../figures/cost_*.png and cost_ladder.gif
 
 OUT defaults to /tmp/am-video. The narration is narration.md (one line per sentence). Prices come from
@@ -783,7 +784,7 @@ def s_access(fig, sc, t, cues, T, th, cost):
 
 
 def s_qualify(fig, sc, t, cues, T, th, cost):
-    header(fig, sc, t, th, "MMPDS data requirements (Battelle, 2015) and discovery-to-use timelines (README §7.3, §12)")
+    header(fig, sc, t, th, "MMPDS data requirements (Battelle, 2015) and discovery-to-use timelines (README §7.3, §13)")
     ax = fig.add_axes([0.04, 0.2, 0.3, 0.6])
     ax.axis("off")
     ax.set_xlim(-0.8, 10.2)
@@ -818,7 +819,7 @@ def s_qualify(fig, sc, t, cues, T, th, cost):
             bx.plot([lo, lo + g * (hi - lo)], [y, y], color=th["orange"], lw=12, solid_capstyle="round")
 
 
-OPTIONS = [  # (option, cost note) from README §11, with prices from costs.csv
+OPTIONS = [  # (option, cost note) from README §12, with prices from costs.csv (§11)
     ("Give each process route its own branch in BOFN; run G0 (CALPHAD) on every campaign alloy", "no cost"),
     ("Buy the small casting kit: wedge, step and hot-tear molds, B108 bar molds, a crucible furnace", "$"),
     ("Find a Gleeble: ask BYU ME, then Mines ASPPRC or toll testing", "toll test"),
@@ -830,7 +831,7 @@ OPTIONS = [  # (option, cost note) from README §11, with prices from costs.csv
 
 
 def s_options(fig, sc, t, cues, T, th, cost):
-    header(fig, sc, t, th, "README §11, with the cost of each step")
+    header(fig, sc, t, th, "README §12, with the cost of each step (§11)")
     timing = [1, 2, 3, 4, 4, 5, 5]
     y0, dy = 0.8, 0.088
     for i, (opt, note) in enumerate(OPTIONS):
@@ -926,8 +927,13 @@ def cmd_video(theme="dark"):
     timings = [timeline(c) for c in clips]
     jobs = [(i, sc, cues, T, theme, OUT / f"seg_{i:02d}_{sc['id']}.mp4")
             for i, (sc, (cues, T)) in enumerate(zip(scenes, timings))]
+    only = {x for x in os.environ.get("ONLY", "").split(",") if x}  # e.g. ONLY=qualify,options re-renders those
+    todo = [j for j in jobs if not only or j[1]["id"] in only]
+    stale = [j[5].name for j in jobs if j[1]["id"] not in only and only and not j[5].exists()]
+    if stale:
+        raise SystemExit(f"ONLY is set but these segments are missing: {stale}")
     with Pool(min(4, os.cpu_count() or 1)) as pool:
-        segs = pool.map(render_scene, sorted(jobs, key=lambda j: -j[3]))
+        pool.map(render_scene, sorted(todo, key=lambda j: -j[3]))
     total = write_audio(clips, timings, OUT / "narration.wav")
     lst = OUT / "segments.txt"
     lst.write_text("".join(f"file '{j[5]}'\n" for j in jobs))
