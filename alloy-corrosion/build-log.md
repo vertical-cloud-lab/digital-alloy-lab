@@ -14,21 +14,55 @@ what happened, why, the fix, and which file changed. Put photos in `build-photos
 file, and keep people's faces and any screen showing a login out of them, since this repo is
 public. Or comment on the PR with `@claude`, the result and a photo, and ask for it to be logged.
 
-## Where things stand on 2026-12-01
+## Where things stand on 2026-12-03
 
-**Nothing has been printed, assembled or tested yet.** Parts are on order. The stir modules are
-byu-vcl#348's under-deck ones since 2026-12-01 ([`stirrers/README.md`](stirrers/README.md)).
+**Nothing has been assembled or tested yet.** The H2D plate has printed, and most of it came out
+well. The electrode caps, carriers, coupon tray, tube rack and "coupon tray lids (B03)" are to be
+reprinted with a 0.2 mm nozzle and supports (Ben, 2026-12-03). **6 of the 22 ordered lines have
+arrived** (below). The stir modules are byu-vcl#348's under-deck ones since 2026-12-01
+([`stirrers/README.md`](stirrers/README.md)).
 
 ### Orders
 
 Ben's order list (`Items to Order.txt`, posted on
 [#180](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/180#issuecomment-6753391753))
-has 21 lines. Ben, please correct this table if the ME orders differ from the list.
+has 21 lines, in ME orders 13669 (2026-11-09) and 13688 (2026-11-11, the magnets, approved by
+Sterling that day). ME order 13760 (2026-11-20) added the reference electrode. Ben, please correct
+this table if the ME orders differ from the list. **Arrived** is from Ben's photos of
+[2026-12-03](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394391516),
+copied to [`build-photos/`](build-photos/); tick a row when its parcel comes.
 
-| Order | What | Status |
-| --- | --- | --- |
-| ME order 13669 (2026-11-09) | "Most of the parts": the list's B01–B04 (O-rings, 100 of each), B06, B07, B10, B11, B12, B14, B15, B16, B17, B20, B21, B22, B26, B40 and B46 | ordered; arrivals not logged |
-| ME order 13688 (2026-11-11) | The magnets alone: B08, 4 × 2 mm N52, 250 | approved by Sterling on 2026-11-11; arrival not logged |
+| ME order | Line | BOM | Item | Vendor | Qty | Arrived |
+| --- | --- | --- | --- | --- | --- | --- |
+| 13669 | 1 | B21 | Platinum wire, 0.25 mm, 0.2 m (PT543404) | Advent Research Materials | 1 | ✅ 2026-12-02. **Hard temper:** anneal it before winding (log, 2026-12-03) |
+| 13669 | 2 | B20 | Master reference, fritted Ag/AgCl, 6 mm glass body | Ossila | 1 | |
+| 13669 | 3 | B01 | O-rings AS568-006, FDA brown FKM 75 | The O-Ring Store | 100 | |
+| 13669 | 4 | B02 | O-rings AS568-008 | The O-Ring Store | 100 | |
+| 13669 | 5 | B03 | O-rings AS568-010 | The O-Ring Store | 100 | |
+| 13669 | 6 | B04 | O-rings AS568-013 | The O-Ring Store | 100 | |
+| 13669 | 7 | B06 | Spring pins CPG-37-TH-TR | Digi-Key | 10 | ✅ by 2026-12-03, 10 on tape. Each looks to sit in a black sleeve (log, 2026-12-03) |
+| 13669 | 8 | B11 | Copper foil tape 3M 1181, 1/4 in | Digi-Key | 1 | ✅ by 2026-12-03, 54 ft (18 yd) |
+| 13669 | 9 | B26 | Resistor, 10 kΩ, 0.1 % (MFP-25BRD52-10K) | Digi-Key | 1 | ✅ by 2026-12-03 |
+| 13669 | 10 | B26 | Film capacitor, 1 µF (ECQ-E1105KF) | Digi-Key | 1 | ✅ by 2026-12-03 |
+| 13669 | 11 | B07 | Pogo pins P75-B1, 10-pack | Adafruit | 2 | |
+| 13669 | 12 | B15 | Wire-wrap wire, 30 AWG, 200 m | Adafruit | 1 | |
+| 13669 | 13 | B16 | Silicone wire, 26 AWG, 25 ft | Adafruit | 1 | |
+| 13669 | 14 | B17 | Shielded cable, Belden 9534 | ShowMeCables | 3 ft | ✅ by 2026-12-03, 3 ft, cut 2026-11-25 |
+| 13669 | 15 | B22 | Graphite rod, 10 × 100 mm | ChemicalStore | 2 | |
+| 13669 | 16 | B10 | O1 drill rod, 3 mm × 3 ft | McMaster-Carr | 1 | |
+| 13669 | 17 | B14 | M3 × 8 socket head screws, 18-8 | McMaster-Carr | 1 pack | |
+| 13669 | 18 | B46 | PTFE rod, 3/4 in | McMaster-Carr | 1 | |
+| 13669 | 19 | B12 | Brass rod, 1/16 in × 12 in, 3-pack | Ace Hardware | 1 | |
+| 13669 | 20 | B40 | CHEMets sulfide kit K-9510 | AquaPhoenix Scientific | 1 | |
+| 13688 | 21 | B08 | Magnets, 4 × 2 mm N52, 250 | totalElement | 1 | not in the photos. Here too if the H2D print's 20 magnets came from it: Ben, please confirm |
+| 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | shipped (Ben, 2026-12-03) |
+
+**B19, which form?** The order is for the custom electrode: either the straight 15.5 mm barrel
+with a bare silver wire, which the BOM and build guide describe and the caps on the H2D plate
+take, or the custom bent LF-2-Bent90, which needs
+[`electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl) instead
+([`copper/cad/README.md`](copper/cad/README.md)). Ben, which one is coming? It decides which cap
+to reprint.
 
 **O-rings:** B01–B04 stay with The O-Ring Store's 100-packs. Filters4You's quote for its 10-packs
 came to $157 on 2026-11-13, not the $23.96 its pages list.
@@ -37,7 +71,6 @@ came to $157 on 2026-11-13, not the $23.96 its pages list.
 
 | BOM | Item | What's needed |
 | --- | --- | --- |
-| B19 | Leak-free Ag/AgCl reference | **Quoted: $235 plus $15 shipping**, with no charge for the custom length (Ben, 2026-11-19). Order the straight 15.5 mm barrel with a bare silver wire (what the BOM and build guide describe), or the custom bent LF-2-Bent90, which needs [`electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl) instead of the electrode cap on the H2D plate ([`copper/cad/README.md`](copper/cad/README.md)). A stock LF-2 costs the same and needs a new cap (log, 2026-11-19) |
 | B45 | C95800 bar | A quote, with the mill cert |
 | B43, B44 | C71500 and C70600 bars | Ben's question: does the lab already have Cu–Ni stock? |
 | B41 | Trace-metal nitric acid, 500 mL | **From BYU Chem Stores**, $119.66 (Ben, 2026-11-16), against $193 shipped as hazmat |
@@ -92,6 +125,7 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | A deck key alone in a deck slot | drops in without rocking (10.4 mm pill, about 0.1 mm of clearance), clips under the deck, comes out when pushed up from below. In PETG the latch clips with less force than the PLA keys did | |
 | The tray and the cup block with all four keys clipped in | the back pair (deck y 270) drops into its slots at the same time as the front pair: the slot pitch is 45 mm, and the pockets are 45.00 mm apart in the model | |
 | A lid's magnets after the print, on a steel disc, against a loose magnet from the bag | about the same pull. The PETG bed is 70 °C and the lids' magnets sit 3.6–5.6 mm above it for 10 h; N52 is the most heat-sensitive grade | |
+| A CPG-37 pin (B06) off its tape: does the black sleeve come off? Then its free height above the flange | the bare pin: Ø2.00 flange, 2.20 mm free (datasheet). The cap's Ø2.1 counterbore is for the bare pin, not the Ø2.30 housing the datasheet lists | |
 | Carrier into the cap | presses in and stays | |
 | Tube fit strip | the 8.2 mm hole holds a real 0.5 mL tube by its rim | |
 | O-ring in the lid's counterbore | loose (OD 6.46 mm in Ø7.30): set it on the coupon first | |
@@ -152,13 +186,46 @@ the files named; check it on the real part.
 | 8 | The slot grid is 1.87 mm in front of the first estimate | Keyed parts land 1.87 mm forward of their planned y; teach every position | [`bom/tip-rack-1.md`](bom/tip-rack-1.md) |
 | 9 | The cap seats at 0° or 180°, and 180° swaps the reference and counter pads | Mark an index; the OCP check at cap-on catches a backwards cap | [`build-guide.md` §2](build-guide.md#the-electrode-cap-p01-and-p02) |
 | 10 | A tube lid standing at 90° reaches z 50, above the capper's path | Open every tube lid fully, over the rack's edge | [`build-guide.md` §4](build-guide.md#4-on-the-deck) |
-| 11 | The Pt wire is hard temper | Anneal it before winding the coil | [`build-animation/parts-check.md`](build-animation/parts-check.md) |
+| 11 | The Pt wire is hard temper (its label says so too, 2026-12-03) | Anneal it before winding the coil | [`build-guide.md` §2](build-guide.md#the-electrode-cap-p01-and-p02), [`build-animation/parts-check.md`](build-animation/parts-check.md) |
 | 12 | Dissolved copper may plate onto the counter during the anodic hold, so ICP-MS would read low | Compare on the bench; nobody has measured it | [Edison c2-01](copper-ded-edison/batch2/c2-01-graphite-counter-in-well.md) |
 
 Still open in the design: one well per lid (no offset lid drawn), and the copper well simulation
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-03: the first parts arrived
+
+From [Ben's photos](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394391516),
+copied to [`build-photos/`](build-photos/). **6 of the 22 ordered lines are here:** all four
+Digi-Key lines, the Pt wire and the Belden cable. They're ticked in [Orders](#orders). Ben also
+wrote that the custom reference (B19) has shipped and that some of the hardware has come; only
+what the photos show is ticked.
+
+| Photo | What it shows |
+| --- | --- |
+| [`2026-12-03-b21-pt-wire.jpg`](build-photos/2026-12-03-b21-pt-wire.jpg) | **B21:** Advent PT543404, Pt 99.95 %, 0.25 mm, 0.2 m, temper hard |
+| [`2026-12-03-b11-copper-tape.jpg`](build-photos/2026-12-03-b11-copper-tape.jpg) | **B11:** Digi-Key 3M1181A-ND, 3M 1181, 1/4 in × 54 ft, quantity 1 |
+| [`2026-12-03-b17-belden-9534.jpg`](build-photos/2026-12-03-b17-belden-9534.jpg) | **B17:** Belden 9534, 4 × 24 AWG with a foil shield, 3 ft, cut 2026-11-25 |
+| [`2026-12-03-b06-b26-digikey.jpg`](build-photos/2026-12-03-b06-b26-digikey.jpg) | **B06:** CPG-37-TH-TR, 10 on tape. **B26:** the Yageo 10 kΩ 0.1 % resistor and the Panasonic 1 µF film capacitor, one each |
+
+Every part number and quantity matches the order list. Three things to act on:
+- **The Pt wire is hard temper,** as [`parts-check.md`](build-animation/parts-check.md) found from
+  Advent's page (problem 11). Hard wire springs open off the mandrel, so anneal it before winding
+  the coil. The build guide's step now says so
+  ([§2, step 4](build-guide.md#the-electrode-cap-p01-and-p02)).
+- **Each CPG-37 pin looks to sit in a black sleeve,** probably the plastic housing that the
+  datasheet lists with the pin (Ø2.30 × 4.10). The cap's Ø2.1 counterbore is drawn for the bare
+  pin. Take one pin off the tape and check that the sleeve comes off before cutting the
+  counterbores (a new row under [After the print](#after-the-print-build-guidemd-1)). Digi-Key's
+  label gives 28 gf initial force, which matches the datasheet's 28 gf at 1.60 mm.
+- **Belden 9534's foil is aluminium,** by Belden's data sheet. Solder the drain wire, not the
+  foil, to the potentiostat's ground ([`parts-check.md`](build-animation/parts-check.md)).
+
+**Still to come** (not in the photos): the O-rings (B01–B04), the Adafruit pins and wire (B07, B15,
+B16), the graphite rods (B22), the McMaster drill rod, screws and PTFE rod (B10, B14, B46), the brass
+rod (B12), the sulfide kit (B40), the Ossila reference (B20), the magnets (B08) and the custom
+reference (B19, shipped). If the 20 magnets in the H2D print came from B08, it's here too.
 
 ### 2026-12-02: every printed part in the lab's Onshape
 

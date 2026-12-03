@@ -124,6 +124,10 @@ substitutions:
 4. **Wind the counter:** five turns of 0.25 mm Pt wire (B21) on a 5.0 mm mandrel. Tie the coil to
    the carrier's three legs and take its lead up through the carrier's 0.6 mm hole. Press the
    carrier into the cap.
+   - **Anneal the wire before winding it.** Advent's wire is hard temper (its label says so,
+     2026-12-03), and hard wire springs open off the mandrel. Draw the length to be wound slowly
+     through the blue part of a clean gas flame until it glows red, holding it by a cool end,
+     and let it cool in air.
 5. **Fit the reference:** push the leak-free 2 mm Ag/AgCl (B19) in from the top, tip first, until
    it stands 3.0 mm below the skirt, which puts its tip 3.0 mm above the metal. Its bare silver
    wire stands up out of the bore. Bend it 90° where it reaches the groove's floor, about 2 mm
