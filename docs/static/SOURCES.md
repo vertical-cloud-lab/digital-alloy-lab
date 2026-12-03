@@ -1,8 +1,8 @@
 # Sources for the project page
 
 Every clip and image under `docs/static/` comes from a public video on YouTube or from a file in a
-public `vertical-cloud-lab` repo at a pinned commit. [`make_media.py`](make_media.py) rebuilds the
-ones made for this page:
+public `vertical-cloud-lab` repo at a pinned commit. [`make_media.py`](make_media.py) rebuilds all
+of them:
 
 ```bash
 python make_media.py fetch --proxy socks5://127.0.0.1:1080   # sources into /tmp/dal-page-src
@@ -13,10 +13,14 @@ YouTube refuses datacenter IPs, so in CI `fetch` runs through an SSH SOCKS tunne
 clips are silent H.264 (yuv420p, `+faststart`). A clip's tag or label says when it is a render, a
 simulation, a synthetic benchmark or a plan; everything else is real footage.
 
-The assets marked *from #315* are copied unchanged from
-[PR #315](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/315) at `eb953b0`, whose own
+The assets marked *from #315* were first made for
+[PR #315](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/315), the other draft of this
+page, and are copied from it unchanged, at `eb953b0` (`talk_remote_dose.jpg` at `7395a6b`). Their
+recipes are copied into `make_media.py` as `from_315()`. The eight that come from files in lab repos
+rebuilt from it byte for byte on 3 December 2026; the lathe clip and the three talk posters need
+YouTube, through the tunnel, and weren't rerun. #315's own
 [`SOURCES.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/eb953b0/docs/static/SOURCES.md)
-and `make_media.py` give their recipes.
+has more on each.
 
 ## Clips
 

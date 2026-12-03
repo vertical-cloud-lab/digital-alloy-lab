@@ -10,12 +10,14 @@ done to it; this script does the same as code.
     python make_media.py all   [--proxy ...]
 
 YouTube refuses datacenter IPs, so in CI pass --proxy with an SSH SOCKS tunnel through a lab Pi.
-Needs gh, yt-dlp, ffmpeg (with libvidstab and libfreetype), Pillow and PyMuPDF.
+Needs gh, yt-dlp, ffmpeg (with libvidstab and libfreetype), Pillow, PyMuPDF, NumPy, Matplotlib, and
+the Lato and DejaVu fonts.
 
-Assets reused unchanged from PR #315 (route_network, tensile, powder_sem, powder_psd, lpbf_section,
-lpbf_cfd, lathe_cups, pour_viz, lpbf_dem, talk_title, talk_vertical_lab) are built by that PR's own
-docs/static/make_media.py at eb953b0, and talk_remote_dose (the talk at 935 s) by the same file at
-7395a6b; see SOURCES.md.
+Twelve assets were first made for PR #315, the other draft of this page, and are copied from it
+unchanged: route_network, tensile, powder_sem, powder_psd, lpbf_section, lpbf_cfd, lpbf_dem,
+pour_viz, lathe_cups, talk_title, talk_vertical_lab and talk_remote_dose. from_315() below carries
+their recipes, copied from that PR's docs/static/make_media.py at eb953b0 (lathe_cups) and 7395a6b
+(the rest), so this script rebuilds every asset on the page; see SOURCES.md.
 """
 import argparse
 import math
@@ -41,6 +43,19 @@ GH = {
     "onr_pdf": ("digital-alloy-lab", "b553306", "near-term-submissions/onr-yip/onr-yip-technical-proposal-cu-ded.pdf"),
     "cu_prelim": ("digital-alloy-lab", "b553306", "near-term-submissions/onr-yip/figures-cu-ded/cu_prelim.png"),
     "cu_space": ("digital-alloy-lab", "b553306", "near-term-submissions/onr-yip/figures-cu-ded/cu_search_space_periodic.png"),
+    # From #315's recipes (see from_315): the pour in the training animation (a render), the aluminum route (#284),
+    # as-built AlSi10Mg tensile curves (#288), 630 bronze lot k7m2q9's SEM at 200x (1.150 um/px) and its 5,937
+    # segmented particles (#225), and the desktop LPBF printer of #266: a section render, OpenFOAM mid-planes as
+    # drawn (115 L/min) and as changed (200 + 40 L/min), and a LIGGGHTS DEM spreading pass
+    "pour_viz": ("byu-vcl", "b0f6560", "atomizer-training/viz3d/out/06_pour.gif"),
+    "route_network": ("digital-alloy-lab", "a68b67d", "figures/al-lpbf-network/al-lpbf-network.png"),
+    "tensile_curves": ("digital-alloy-lab", "9ae2c34", "preliminary-data/tensile-alsi10mg-utah/stress-strain.png"),
+    "nab_sem": ("digital-alloy-lab", "9ae2c34", "preliminary-data/sem-eds-atomized-powders/nab-c63000-k7m2q9/sem_200x.png"),
+    "nab_particles": ("digital-alloy-lab", "9ae2c34", "preliminary-data/infographic/data/k7m2q9_particles.csv"),
+    "lpbf_section": ("digital-alloy-lab", "61c286c", "desktop-lpbf/cad/img/low/section.png"),
+    "cfd_drawn": ("digital-alloy-lab", "61c286c", "desktop-lpbf/analysis/out/cfd/midplane_coarse_r6.png"),
+    "cfd_fixed": ("digital-alloy-lab", "61c286c", "desktop-lpbf/analysis/out/cfd/midplane_fix200_r6.png"),
+    "dem_spread": ("digital-alloy-lab", "61c286c", "desktop-lpbf/analysis/out/powder/dem_g100_v50_low.gif"),
 }
 PT = "figures/dag-thumbnails/periodic-table/periodic_table_slide_"
 SLIDES = ["0_registered_elements_nir", "1_alsi10mg", "2_scalmalloy", "3_al_hs1", "4_7a77", "5_search_space"]
@@ -49,7 +64,13 @@ for s in SLIDES:
 
 # Videos on YouTube (video track only): key -> id
 YT = {"oct27": "2brsz-90seg", "nov05": "EG-Gd858JFg", "nov10": "A9JGApq1X-A", "firstrun": "58wJ_Khwgyk",
-      "lpbf_v4": "X_4BOucR8GU"}
+      "lpbf_v4": "X_4BOucR8GU",
+      # From #315's recipes: the MRS Fall 2026 talk, for three poster frames, and turning charge cups (26 Sep 2026)
+      "talk": "eUNQRj4TdqA", "lathe_cups": "z6rwmQW_3Vg"}
+# yt-dlp formats where #315's recipes need its own (720p frames for the talk's posters; the portrait phone clip)
+YT_FORMAT = {"talk": "bv*[height<=720][vcodec^=avc1]", "lathe_cups": "bv*[width<=1080][vcodec^=avc1]"}
+# Poster frames from the MRS talk for its click-to-play embeds: file -> seconds into the talk
+TALK_POSTERS = {"talk_title": 2, "talk_remote_dose": 935, "talk_vertical_lab": 1815}
 
 # YouTube thumbnails used as posters for click-to-play embeds: file -> (id, thumbnail name)
 THUMBS = {
@@ -77,7 +98,8 @@ def fetch(proxy=None):
                     "-H", "Accept: application/vnd.github.raw", stdout=f)
     for key, vid in YT.items():
         if not list(SRC.glob(key + ".*")):
-            cmd = ["yt-dlp", "-f", "bv*[ext=mp4]/bv*", "-o", str(SRC / (key + ".%(ext)s")), f"https://youtu.be/{vid}"]
+            cmd = ["yt-dlp", "-f", YT_FORMAT.get(key, "bv*[ext=mp4]/bv*"), "-o", str(SRC / (key + ".%(ext)s")),
+                   f"https://youtu.be/{vid}"]
             run(*(cmd[:1] + (["--proxy", proxy] if proxy else []) + cmd[1:]))
     for name, (vid, thumb) in THUMBS.items():
         out = SRC / (name + ".jpg")
@@ -245,11 +267,153 @@ def stills():
         IMG / "yt_firstrun.jpg", quality=84, optimize=True, progressive=True)
 
 
+# ---- The twelve assets first made for PR #315. The helpers and recipes below are that PR's
+# docs/static/make_media.py at 7395a6b (lathe_cups at eb953b0), copied unchanged apart from names.
+
+def x264_315(inp, out, vf, extra_in=(), crf=26, fps=30, preset="slow"):
+    """Silent, web-friendly H.264 (yuv420p, faststart), as #315 encoded its clips."""
+    out.parent.mkdir(parents=True, exist_ok=True)
+    run("ffmpeg", "-v", "error", "-y", *extra_in, "-i", inp, "-an", "-vf", f"{vf},fps={fps},format=yuv420p",
+        "-c:v", "libx264", "-preset", preset, "-crf", crf, "-movflags", "+faststart", out)
+
+
+def jpg(inp, out, width=1600, quality=85):
+    from PIL import Image
+    im = Image.open(inp).convert("RGB")
+    if im.width > width:
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im.save(out, quality=quality, optimize=True, progressive=True)
+    print("  ->", out.name, im.size)
+
+
+def cfd_pair():
+    """The two #266 mid-plane CFD figures stacked, each under a short header in place of its title; the top one's x axis dropped."""
+    from PIL import Image, ImageDraw, ImageFont
+    top = Image.open(src("cfd_drawn")).convert("RGB").crop((0, 22, 1210, 618))
+    bot = Image.open(src("cfd_fixed")).convert("RGB").crop((0, 22, 1210, 682))
+    head, bg = 46, (252, 252, 252)
+    out = Image.new("RGB", (1210, 2 * head + top.height + bot.height), bg)
+    out.paste(top, (0, head))
+    out.paste(bot, (0, 2 * head + top.height))
+    d = ImageDraw.Draw(out)
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 24)
+    d.text((150, 12), "a. As drawn: 115 L/min", fill=(25, 25, 25), font=font)
+    d.text((150, head + top.height + 12), "b. Changed: 200 + 40 L/min, screens and a slot under the lid", fill=(25, 25, 25), font=font)
+    out.save(IMG / "lpbf_cfd.jpg", quality=86, optimize=True, progressive=True)
+    print("  -> lpbf_cfd.jpg", out.size)
+
+
+def sem_still():
+    """The k7m2q9 SEM field at 1200 px wide, with a 200 um scale bar (source: 1.150 um/px, data bar removed)."""
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.open(src("nab_sem")).convert("RGB")
+    W = 1200
+    um_per_px = 1.150 * im.width / W
+    im = im.resize((W, round(im.height * W / im.width)), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    bar = round(200 / um_per_px)
+    x1, y1 = W - 36, im.height - 40
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 26)
+    d.rounded_rectangle([x1 - bar - 18, y1 - 50, x1 + 18, y1 + 22], 8, fill=(0, 0, 0))
+    d.rectangle([x1 - bar, y1, x1, y1 + 8], fill=(255, 255, 255))
+    tw = d.textlength("200 µm", font=font)
+    d.text((x1 - bar / 2 - tw / 2, y1 - 42), "200 µm", fill=(255, 255, 255), font=font)
+    im.save(IMG / "powder_sem.jpg", quality=84, optimize=True, progressive=True)
+    print("  -> powder_sem.jpg", im.size)
+
+
+def psd_figure():
+    """Cumulative size distribution of the 5,937 particles, by count and by volume.
+
+    Uses the per-particle weights from #225's analysis (edge-bias correction), so the D-values match the
+    thread: D50 46.9 um by count and 103.7 um by volume, with 69.8 % of the volume between 50 and 200 um."""
+    import csv
+    import numpy as np
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    rows = list(csv.DictReader(open(src("nab_particles"))))
+    d = np.array([float(r["ecd_um"]) for r in rows])
+    w = np.array([float(r["weight"]) for r in rows])
+    order = np.argsort(d)
+    ds = d[order]
+
+    def cum(wt):
+        c = np.cumsum(wt[order])
+        return 100 * c / c[-1]
+
+    ink, ink2, grid, base = "#191919", "#666666", "#e8e8e8", "#bdbdbd"
+    blue, orange = "#257de0", "#f47230"   # reference palette slots 1 and 2 (validated on white)
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 12})
+    fig, ax = plt.subplots(figsize=(6.0, 4.08), dpi=200)
+    ax.axvspan(50, 200, color="#f2f2f2", zorder=0, lw=0)
+    cv, cn = cum(w * d ** 3), cum(w)
+    share = float(np.interp(200, ds, cv) - np.interp(50, ds, cv))
+    ax.plot(ds, cv, color=blue, lw=2, solid_capstyle="round", zorder=3)
+    ax.plot(ds, cn, color=orange, lw=2, solid_capstyle="round", zorder=3)
+    for c, col, name, dx, ha in [(cn, orange, "by count", -10, "right"), (cv, blue, "by volume", 10, "left")]:
+        d50 = float(np.interp(50, c, ds))
+        ax.plot([d50], [50], "o", ms=8, mfc=col, mec="white", mew=2, zorder=4)
+        ax.annotate(f"{name}\nD50 = {d50:.0f} µm", (d50, 50), xytext=(dx, 0), textcoords="offset points",
+                    color=ink, fontsize=11, va="center", ha=ha, zorder=5)
+    ax.text(np.sqrt(50 * 200), 4, f"{share:.0f} % of the volume\nis 50 to 200 µm", ha="center", va="bottom",
+            color=ink2, fontsize=10.5)
+    ax.set_xscale("log")
+    ax.set_xlim(10, 320)
+    ax.set_xticks([10, 20, 50, 100, 200, 300])
+    ax.set_xticklabels(["10", "20", "50", "100", "200", "300"])
+    ax.minorticks_off()
+    ax.set_ylim(0, 102)
+    ax.set_yticks([0, 25, 50, 75, 100])
+    ax.set_xlabel("Particle diameter (µm)", color=ink2)
+    ax.set_ylabel("Smaller than this size (%)", color=ink2)
+    ax.grid(axis="y", color=grid, lw=1)
+    ax.set_axisbelow(True)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(base)
+    ax.tick_params(colors=ink2, length=0)
+    ax.legend(handles=[Line2D([], [], color=orange, lw=2, label="by count"),
+                       Line2D([], [], color=blue, lw=2, label="by volume")],
+              loc="upper left", frameon=False, labelcolor=ink, fontsize=10.5, handlelength=1.6)
+    fig.tight_layout(pad=0.6)
+    fig.savefig(IMG / "powder_psd.png", facecolor="white")
+    plt.close(fig)
+    print("  -> powder_psd.png")
+
+
+def from_315():
+    """The twelve assets first made for PR #315, with that PR's recipes."""
+    # The pour, step by step, from the atomizer training animation (a render, 800x450 at 10 fps; kept at 10 fps).
+    x264_315(src("pour_viz"), VID / "pour_viz.mp4", "scale=800:-2", crf=24, fps=10)
+    poster(VID / "pour_viz.mp4", 20.5, IMG / "pour_viz.jpg")
+    # A charge cup turned on the lathe (26 Sep 2026): 12 s of the portrait phone video, cropped to a square.
+    x264_315(src("lathe_cups"), VID / "lathe_cups.mp4", "scale=1080:-2,crop=1080:1080:0:160,scale=640:640:flags=lanczos",
+             extra_in=("-ss", "59", "-t", "12"), crf=27)
+    poster(VID / "lathe_cups.mp4", 4, IMG / "lathe_cups.jpg")
+    jpg(src("route_network"), IMG / "route_network.jpg", width=2200, quality=90)
+    jpg(src("tensile_curves"), IMG / "tensile.jpg", width=1080, quality=90)
+    sem_still()
+    psd_figure()
+    # The desktop LPBF printer (#266): a section render, the CFD before and after, and one DEM spreading pass (10 fps GIF)
+    jpg(src("lpbf_section"), IMG / "lpbf_section.jpg", width=1400, quality=86)
+    cfd_pair()
+    x264_315(src("dem_spread"), VID / "lpbf_dem.mp4", "scale=900:-2:flags=lanczos,pad=900:164:0:2:color=white",
+             crf=24, fps=10)
+    poster(VID / "lpbf_dem.mp4", 4.5, IMG / "lpbf_dem.jpg")
+    # Posters for the talk's click-to-play embeds: its title, the 8 g dose and the vertical lab
+    for name, t in TALK_POSTERS.items():
+        poster(src("talk"), t, IMG / f"{name}.jpg")
+
+
 def build():
     VID.mkdir(exist_ok=True)
     IMG.mkdir(exist_ok=True)
     bofn()
     stills()
+    from_315()  # before teaser(), whose third panel pans over powder_sem.jpg
     run_clips()
     lpbf_cad()
     teaser()
