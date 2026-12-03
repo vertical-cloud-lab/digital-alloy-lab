@@ -25,13 +25,14 @@ A copper wedge mold covers {0.25 to 100 K/s|a quarter of a kelvin per second to 
 
 ## ladder | What the processing equipment costs
 Here is the processing equipment ladder, with approximate prices.
-Across is how much metal one run handles, and up is the price.
-Filled dots are new prices from federal purchase records, public tenders, list prices and press releases, and rings are used listings on second-hand marketplaces.
+On the left is how much metal one run handles, and on the right the price, both on log scales.
+Blue bars span new prices from federal purchase records, public tenders, list prices and press releases, and orange rings are used listings on second-hand marketplaces.
 At the discovery end, arc melters, jeweler's rolling mills and heated bench presses cost about 5 to 30 thousand dollars new, and lab spark plasma sintering presses 135 thousand to 1.4 million.
 Screening tools span used induction melters at 5 to 13 thousand dollars, lab hot isostatic presses at 150 thousand to 1.4 million, and printers in the {EOS M 290|E-O-S M 290} class, which federal buyers paid half a million to 1.4 million for.
 Pilot melting, forging and extrusion equipment costs about half a million to five million dollars.
 Production presses, hot isostatic presses and extrusion lines cost tens of millions, and one aluminum heat-treatment line about 180 million.
-USEDLINE
+Used machines often list for a tenth to a fifth of the cheapest new price, such as an {SLM 280|S-L-M 280} printer at 71 thousand dollars and a spark plasma sintering press at 25 thousand.
+Large melting furnaces hold their value better: a used vacuum arc remelting furnace lists at 1.1 million dollars, about 60 percent of the one new price found.
 
 ## testkit | What the test and characterization kit costs
 Testing has its own price ladder, and here the used market is deep.
@@ -39,7 +40,8 @@ Conductivity meters, ultrasonic flaw detectors and ultrasonic processors for cav
 Salt-fog and cyclic corrosion cabinets cost about 9 to 50 thousand dollars, and tribometers and Charpy testers 50 to 130 thousand.
 Spark emission spectrometers, laser flash instruments and indentation plastometers run about 50 to 270 thousand.
 Servo-hydraulic frames cost 150 to 360 thousand, and Gleebles, serial-sectioning robots and {CT|C-T} scanners about half a million to two million.
-USEDTEST
+Used test kit is cheaper still: salt spray cabinets list for about 3 to 14 thousand dollars, spark spectrometers for 16 to 41 thousand, and a servo-hydraulic frame for 37 thousand, a quarter of the cheapest new one.
+Used listings are asking prices, often without installation, service or software, so they are a floor rather than a quote.
 
 ## bridges | The cheapest bridges between scales take grams
 The cheapest bridges between scales take grams, not tonnes.

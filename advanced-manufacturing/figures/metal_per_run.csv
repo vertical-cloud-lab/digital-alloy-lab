@@ -3,7 +3,7 @@ E001,"Arc melter, 5-20 g",discovery,0.005,0.02,"equipment.csv: MAM-1, 5-20 g",MA
 E041,Jeweler's powered rolling mill,discovery,0.01,0.1,"equipment.csv: bench mills, 10-100 g",,10,-10
 E045,Heated bench press,discovery,0.01,0.5,estimate: lab billets and ring-compression samples,,10,-10
 E029,Lab SPS / FAST press,discovery,0.005,0.3,Royce HP D 25 takes under 10 g; an 80 x 20 mm Al disc is about 0.27 kg (estimate),,10,10
-E002|E003,Arc melter with suction or tilt casting,screening,0.05,0.5,equipment.csv: Arc 200 200 g nominal; AM 500 up to about 500 g,,12,-14
+E002|E003,Suction or tilt-cast arc melter,screening,0.05,0.5,equipment.csv: Arc 200 200 g nominal; AM 500 up to about 500 g,,12,-14
 E006,Vacuum (tilt) caster,screening,0.5,4,equipment.csv: up to about 4 kg Cu,,12,10
 E007,Small induction melter,screening,1,10,equipment.csv: crucible furnaces for 1-10 kg,,12,-10
 E031,Lab HIP,screening,1,20,estimate: a 6.6 L hot zone (QIH 15L) holds up to about 18 kg of Al,,-12,-26

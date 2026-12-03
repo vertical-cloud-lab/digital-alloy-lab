@@ -418,78 +418,125 @@ def s_cooling(fig, sc, t, cues, T, th, cost):
         txt.set_alpha(ramp(t, t_rows, 0.6))
 
 
-def s_ladder(fig, sc, t, cues, T, th, cost, gif=False):
-    if not gif:
-        header(fig, sc, t, th, "New prices from public sources; used prices from second-hand listings "
-                                "(costs.csv). Metal per run from figures/metal_per_run.csv")
-    rows = ladder_rows(cost)
-    ax = fig.add_axes([0.085, 0.2, 0.68, 0.64] if not gif else [0.085, 0.13, 0.68, 0.78])
-    style_axes(ax, th)
-    mass_axis(ax, th)
-    usd_axis(ax, th)
-    starts = {tier: cue(cues, i) for tier, i in zip(TIERS, (3, 4, 5, 6))}
-    if gif:
-        starts = {"discovery": 0.5, "screening": 2.0, "pilot": 4.0, "production": 5.5}
-    order = {tier: 0 for tier in TIERS}
-    for r in sorted(rows, key=lambda r: (TIERS.index(r["tier"]), r["kg_lo"])):
-        ti = TIERS.index(r["tier"])
-        k = order[r["tier"]]
-        order[r["tier"]] += 1
-        t0 = starts[r["tier"]] + 0.28 * k
-        s = pop(t, t0)
-        if s <= 0:
+def ladder_layout(rows):
+    """Rows grouped by tier, discovery at the top and cheapest first within a tier. Returns the rows with a y
+    position, the tier headers as (tier, y), and the largest y."""
+    def mid(r):
+        new = price_summary(r["obs"], "new")
+        lo, hi = new if new else (min(o["lo"] for o in r["obs"]), max(o["hi"] for o in r["obs"]))
+        return math.sqrt(lo * hi)
+
+    out, heads, y = [], [], 0.0
+    for tier in TIERS:
+        grp = sorted((r for r in rows if r["tier"] == tier), key=mid)
+        if not grp:
             continue
-        c = th["tiers"][ti]
-        obs = r["obs"]
-        new = price_summary(obs, "new")
-        used = [o for o in obs if o["kind"] == "used"]
-        x = math.sqrt(r["kg_lo"] * r["kg_hi"])
-        a = min(1.0, s)
-        y = math.sqrt(new[0] * new[1]) if new else math.sqrt(used[0]["lo"] * used[0]["hi"])
-        if r["kg_hi"] > r["kg_lo"]:
-            ax.plot([r["kg_lo"], r["kg_hi"]], [y, y], color=c, lw=2, alpha=0.55 * a, solid_capstyle="round",
-                    zorder=2)
+        heads.append((tier, y))
+        for r in grp:
+            y += 1.0
+            out.append(dict(r, y=y))
+        y += 1.3
+    return out, heads, y - 1.3
+
+
+def tier_focus(t, cues, ti):
+    """Alpha for the rows of tier `ti`: all tiers at full strength, except while the narration is on one tier
+    (cues 3-6), when the other tiers dim."""
+    bounds = [cue(cues, i) for i in (3, 4, 5, 6, 7)]
+
+    def target(state):  # 0: before cue 3; 1-4: tier 0-3 in focus; 5: from cue 7 on
+        return 1.0 if state in (0, 5) or state - 1 == ti else 0.3
+
+    state = sum(t >= b for b in bounds)
+    if state == 0:
+        return 1.0
+    return target(state - 1) + (target(state) - target(state - 1)) * ramp(t, bounds[state - 1], 0.45)
+
+
+def pulse_at(t, t0, d=1.2, amp=0.45):
+    if t < t0 or t > t0 + d:
+        return 1.0
+    return 1 + amp * math.sin(math.pi * (t - t0) / d)
+
+
+def s_ladder(fig, sc, t, cues, T, th, cost, gif=False):
+    """Two panels sharing rows: metal per run on the left, price on the right, one row per machine."""
+    if not gif:
+        header(fig, sc, t, th, "New prices from public records; used prices from second-hand listings (costs.csv). "
+                               "Metal per run from figures/metal_per_run.csv")
+    rows, heads, last = ladder_layout(ladder_rows(cost))
+    bot, top = (0.165, 0.835) if not gif else (0.085, 0.865)
+    fs = 13 if not gif else 12
+    ax1 = fig.add_axes([0.255, bot, 0.215, top - bot])
+    ax2 = fig.add_axes([0.52, bot, 0.45, top - bot])
+    for ax in (ax1, ax2):
+        style_axes(ax, th, ygrid=False)
+        ax.set_ylim(last + 0.8, -0.8)
+        ax.set_yticks([])
+        ax.spines["left"].set_visible(False)
+        ax.tick_params(axis="x", labelsize=fs + 1)
+    mass_axis(ax1, th, label="Metal per run (log scale)")
+    ax1.set_xticklabels([s_ if i % 2 == 0 else "" for i, (_, s_) in enumerate(MASS_TICKS)])
+    usd_axis(ax2, th, which="x", lo=1e3, hi=1e9, label="Approximate price, USD (log scale)")
+    for ax in (ax1, ax2):
+        ax.xaxis.label.set_fontsize(fs + 2)
+    lab_tr = matplotlib.transforms.blended_transform_factory(ax1.transAxes, ax1.transData)
+    head_tr = matplotlib.transforms.blended_transform_factory(fig.transFigure, ax1.transData)
+    gif_start = (0.4, 1.9, 3.4, 4.9)
+    for tier, hy in heads:
+        ti = TIERS.index(tier)
+        t0 = gif_start[ti] if gif else cue(cues, 0) + 0.3
+        ha = ramp(t, t0, 0.5) * (1.0 if gif else tier_focus(t, cues, ti))
+        ax1.text(0.04, hy, tier.capitalize(), transform=head_tr, fontsize=fs + 1, weight="bold", color=th["ink"],
+                 alpha=ha, va="center")
+        for ax in (ax1, ax2):
+            ax.axhline(hy, color=th["grid"], lw=1, alpha=ramp(t, t0, 0.5), zorder=1)
+    k_in_tier = {tier: 0 for tier in TIERS}
+    pulses = [] if gif else [cue(cues, 2), cue(cues, 7)]
+    for k, r in enumerate(rows):
+        ti = TIERS.index(r["tier"])
+        kk = k_in_tier[r["tier"]]
+        k_in_tier[r["tier"]] += 1
+        t0 = gif_start[ti] + 0.15 * kk if gif else cue(cues, 0) + 0.5 + 0.07 * k
+        g = ramp(t, t0, 0.6)
+        if g <= 0:
+            continue
+        fa = 1.0 if gif else tier_focus(t, cues, ti)
+        y = r["y"]
+        ax1.text(-0.04, y, r["label"], transform=lab_tr, fontsize=fs, color=th["ink"], alpha=g * fa,
+                 ha="right", va="center")
+        lo, hi = r["kg_lo"], r["kg_hi"]
+        if hi > lo * 1.05:
+            x1 = 10 ** (math.log10(lo) + g * (math.log10(hi) - math.log10(lo)))
+            ax1.plot([lo, x1], [y, y], color=th["ink2"], lw=6, solid_capstyle="round", alpha=fa, zorder=3)
+        else:
+            ax1.plot([lo], [y], "o", ms=10 * pop(t, t0), color=th["ink2"], mec=th["bg"], mew=2, alpha=fa, zorder=3)
+        new = price_summary(r["obs"], "new")
         if new:
-            if new[1] > new[0]:
-                ax.plot([x, x], [new[0], new[1]], color=c, lw=2.5, alpha=a, solid_capstyle="round", zorder=3)
-            ax.plot([x], [y], "o", ms=12 * s, color=c, mec=th["bg"], mew=2, zorder=5)
-        ua = ramp(t, t0 + 0.3, 0.5) * a
-        pulse = 1.0
-        if not gif and len(cues) > 7 and t >= cues[7]:
-            x7 = min(1.0, (t - cues[7]) / 1.2)
-            pulse = 1 + 0.45 * math.sin(math.pi * x7)
-        for u in used:
-            uy = math.sqrt(u["lo"] * u["hi"])
-            if ua > 0:
-                ax.plot([x], [uy], "o", ms=11 * s * pulse, mfc=th["bg"], mec=c, mew=2.2, alpha=ua, zorder=4)
-        la = ramp(t, t0 + 0.2, 0.4)
-        far = abs(r["dx"]) > 20 or abs(r["dy"]) > 20
-        ax.annotate(r["label"], (x, y), xytext=(r["dx"], r["dy"]), textcoords="offset points", fontsize=12.5,
-                    color=th["ink"], alpha=la, zorder=6, ha="left" if r["dx"] >= 0 else "right", va="center",
-                    arrowprops=dict(arrowstyle="-", color=th["ink2"], lw=0.8, alpha=la, shrinkA=2, shrinkB=6)
-                    if far else None)
-    # legend: tiers, then the marker key
-    lx = fig.add_axes([0.79, 0.2, 0.19, 0.64] if not gif else [0.79, 0.13, 0.19, 0.78])
-    lx.axis("off")
-    lx.set_xlim(0, 1)
-    lx.set_ylim(0, 1)
-    la = 1.0 if gif else ramp(t, cue(cues, 0), 0.6)
-    lx.text(0, 0.97, "Scale tier", fontsize=15, color=th["ink2"], alpha=la, va="top")
-    for i, tier in enumerate(TIERS):
-        lx.plot([0.05], [0.89 - 0.06 * i], "o", ms=12, color=th["tiers"][i], mec=th["bg"], mew=2, alpha=la)
-        lx.text(0.12, 0.89 - 0.06 * i, tier.capitalize(), fontsize=15, color=th["ink"], va="center", alpha=la)
-    ka = 1.0 if gif else ramp(t, cue(cues, 2), 0.6)
-    lx.text(0, 0.6, "Marker", fontsize=15, color=th["ink2"], alpha=ka, va="top")
-    lx.plot([0.05], [0.52], "o", ms=12, color=th["ink2"], mec=th["bg"], mew=2, alpha=ka)
-    lx.plot([0.05, 0.05], [0.49, 0.55], color=th["ink2"], lw=2.5, alpha=ka)
-    lx.text(0.12, 0.52, "new: range and middle", fontsize=14, color=th["ink"], va="center", alpha=ka)
-    lx.plot([0.05], [0.45], "o", ms=11, mfc=th["bg"], mec=th["ink2"], mew=2.2, alpha=ka)
-    lx.text(0.12, 0.45, "used listing", fontsize=14, color=th["ink"], va="center", alpha=ka)
-    lx.plot([0.0, 0.1], [0.38, 0.38], color=th["ink2"], lw=2, alpha=0.55 * ka)
-    lx.text(0.12, 0.38, "metal per run, range", fontsize=14, color=th["ink"], va="center", alpha=ka)
-    if gif:
-        lx.text(0, 0.22, "Approximate prices, Dec 2026.\nSources per row in costs.csv;\nmetal per run in\n"
-                "figures/metal_per_run.csv.", fontsize=12.5, color=th["ink2"], va="top", linespacing=1.4)
+            plo, phi = new
+            if phi > plo * 1.05:
+                x1 = 10 ** (math.log10(plo) + g * (math.log10(phi) - math.log10(plo)))
+                ax2.plot([plo, x1], [y, y], color=th["blue"], lw=6, solid_capstyle="round", alpha=fa, zorder=3)
+            else:
+                ax2.plot([plo], [y], "o", ms=10 * pop(t, t0), color=th["blue"], mec=th["bg"], mew=2, alpha=fa,
+                         zorder=4)
+        ua = ramp(t, t0 + 0.3, 0.5) * fa
+        pl = max(pulse_at(t, p) for p in pulses) if pulses else 1.0
+        for o in r["obs"]:
+            if o["kind"] == "used" and ua > 0:
+                ax2.plot([math.sqrt(o["lo"] * o["hi"])], [y], "o", ms=10 * pl, mfc=th["bg"], mec=th["orange"],
+                         mew=2.2, alpha=ua, zorder=5)
+    # legend, in the empty top-right corner of the price panel
+    la = 1.0 if gif else ramp(t, cue(cues, 2), 0.6)
+    if la > 0:
+        ax2.plot([0.655, 0.695], [0.965, 0.965], transform=ax2.transAxes, color=th["blue"], lw=6,
+                 solid_capstyle="round", alpha=la, clip_on=False)
+        ax2.text(0.715, 0.965, "new: range of public prices", transform=ax2.transAxes, fontsize=fs, color=th["ink"],
+                 va="center", alpha=la)
+        ax2.plot([0.675], [0.915], "o", transform=ax2.transAxes, ms=10, mfc=th["bg"], mec=th["orange"], mew=2.2,
+                 alpha=la, clip_on=False)
+        ax2.text(0.715, 0.915, "used listing", transform=ax2.transAxes, fontsize=fs, color=th["ink"], va="center",
+                 alpha=la)
 
 
 TESTKIT = [  # (ids, label, filter on the item text)
@@ -522,7 +569,7 @@ def s_testkit(fig, sc, t, cues, T, th, cost):
     ax.set_yticklabels([lab for lab, _ in items], fontsize=14, color=th["ink"])
     ax.tick_params(axis="y", length=0, pad=10)
     ax.spines["left"].set_visible(False)
-    t_used = cue(cues, len(cues) - 1) if len(cues) > 1 else 0.0
+    t_used = cue(cues, 5) if len(cues) > 1 else 0.0
     for y, (lab, obs) in enumerate(items):
         t0 = cue(cues, 0) + 0.4 + 0.3 * y
         g = ramp(t, t0, 0.6)
@@ -544,7 +591,7 @@ def s_testkit(fig, sc, t, cues, T, th, cost):
     handles = [plt.Line2D([], [], color=th["blue"], lw=10, solid_capstyle="round", label="new, range of records"),
                plt.Line2D([], [], color=th["orange"], marker="o", ms=11, mfc=th["bg"], mew=2.2, lw=0,
                           label="used listing")]
-    ax.legend(handles=handles, loc="lower right", frameon=False, fontsize=14, labelcolor=th["ink"])
+    ax.legend(handles=handles, loc="upper right", frameon=False, fontsize=14, labelcolor=th["ink"])
 
 
 RENT = [  # (label, rent ids, rent filter, rent unit, buy ids, buy filter)
@@ -552,7 +599,7 @@ RENT = [  # (label, rent ids, rent filter, rent unit, buy ids, buy filter)
     ("LPBF printer", "E035", "", "per hour, powder extra", "E035", "EOS"),
     ("Lab HIP", "E031", "", "per run", "E031", ""),
     ("Production HIP", "E032", "", "per run", "E032", ""),
-    ("VIM furnace", "E013", "VIM", "per contract order", "E010", "VIM|vacuum induction|VACUUM INDUCTION"),
+    ("VIM furnace", "E013", "VIM", "per order", "E010", "VIM|vacuum induction|VACUUM INDUCTION"),
 ]
 
 
@@ -919,14 +966,16 @@ def cmd_figures():
     cost = load_costs()
     figs = AM / "figures"
     sc = dict(id="ladder", title="", lines=[])
-    fig = plt.figure(figsize=(16, 9), dpi=100)
+    fig = plt.figure(figsize=(16, 10), dpi=100)
 
     def frame(t):
         fig.clf()
         fig.patch.set_facecolor(th["bg"])
         s_ladder(fig, sc, t, [], 99, th, cost, gif=True)
-        fig.text(0.085, 0.955, "Equipment price against metal per run, from grams to production",
+        fig.text(0.04, 0.955, "Processing equipment: metal per run and approximate price, grams to production",
                  fontsize=20, color=th["ink"], weight="bold", va="center")
+        fig.text(0.04, 0.915, "Prices as of December 2026, with a source for every row in costs.csv; metal per run "
+                 "in figures/metal_per_run.csv", fontsize=12.5, color=th["ink2"], va="center")
 
     frame(99)
     fig.savefig(figs / "cost_ladder.png", facecolor=th["bg"])
