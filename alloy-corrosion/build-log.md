@@ -29,7 +29,7 @@ Ben's order list (`Items to Order.txt`, posted on
 has 21 lines, in ME orders 13669 (2026-11-09) and 13688 (2026-11-11, the magnets, approved by
 Sterling that day). ME order 13760 (2026-11-20) added the reference electrode. Ben, please correct
 this table if the ME orders differ from the list. **Arrived** is from Ben's photos of
-[2026-12-03](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394391516),
+[2026-12-03](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394378040),
 copied to [`build-photos/`](build-photos/); tick a row when its parcel comes.
 
 | ME order | Line | BOM | Item | Vendor | Qty | Arrived |
@@ -196,11 +196,12 @@ not rerun for the v2 lid's neck.
 
 ### 2026-12-03: the first parts arrived
 
-From [Ben's photos](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394391516),
+From [Ben's photos](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394378040),
 copied to [`build-photos/`](build-photos/). **6 of the 22 ordered lines are here:** all four
-Digi-Key lines, the Pt wire and the Belden cable. They're ticked in [Orders](#orders). Ben also
-wrote that the custom reference (B19) has shipped and that some of the hardware has come; only
-what the photos show is ticked.
+Digi-Key lines, the Pt wire and the Belden cable. They're ticked in [Orders](#orders).
+[Ben also wrote](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7387828918)
+that the custom reference (B19) has shipped and that some of the hardware has come; only what the
+photos show is ticked.
 
 | Photo | What it shows |
 | --- | --- |
