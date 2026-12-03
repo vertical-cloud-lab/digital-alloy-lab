@@ -2,13 +2,15 @@
 """The H2D reprint of 2026-12-03: the parts that need finer detail, with a 0.2 mm nozzle and supports, in PETG.
 
 Ben asked on #264 (2026-12-03) to reprint the electrode caps, the electrode carriers, the coupon tray, the tube rack
-and the "coupon tray lids (B03)" (the AS568-010 well lid, P05) with a 0.2 mm nozzle, white PETG and supports, after
-the PETG plate of 2026-12-01 (make_h2d_plate.py, 0.4 mm nozzle, no supports). This script lays those parts out on one
+and the "coupon tray lids (B03)" with a 0.2 mm nozzle, white PETG and supports, after the PETG plate of 2026-12-01
+(make_h2d_plate.py, 0.4 mm nozzle, no supports). Checking the first slice, he asked for all seven lids and took the
+tube rack off; the tube rack's support settings below stay, for a reprint of it. This script lays those parts out on one
 H2D plate and slices it on Bambu's 0.2 mm nozzle profiles, with tree supports on, for the left nozzle.
 
 Supports are kept out of the pockets that must stay empty, by painting the pockets' roofs as support blockers:
 - the lids' magnet pockets, which take two magnets each at the pause;
-- the coupon tray's four deck-key pockets, whose walls set the key's 0.05 mm press.
+- the coupon tray's four deck-key pockets, whose walls set the key's 0.05 mm press;
+- the tube rack's 16 tube-tip recesses, which would otherwise draw supports up through the tube holes.
 The G-code is then checked layer by layer: nothing is printed in a magnet pocket below its pause, or in a key pocket,
 and the key pockets' as-sliced sizes are compared with the keys printed on 2026-12-01 (../h2d/plate.json).
 
@@ -61,23 +63,50 @@ SUPPORT = {"enable_support": "1", "support_type": "tree(auto)", "support_thresho
            "support_on_build_plate_only": "0", "support_top_z_distance": "0.2", "support_bottom_z_distance": "0.2"}
 
 h2d.PLATE_NAME = "Corrosion reprint, 0.2 mm nozzle, supports"
-h2d.LID_KEYS = ("lid_010",)
 
-# (part, x, y, z-rotation), x, y the centre of the part's footprint on the bed. The lids at the front, for the
-# magnets at the pause; the tray and the tube rack behind them; the caps and carriers to the right.
+# (part, x, y, z-rotation), x, y the centre of the part's footprint on the bed. The seven lids in a row at the front,
+# for the magnets at the pause; the tray behind them; the caps and carriers to the right. Ben on #264
+# (2026-12-03T23:12Z): all seven lids (five -006, one -008, one -010), and no tube rack.
 ITEMS = [
-    ("lid_010", 150, 40, 0), ("lid_010", 180, 40, 0),
+    ("lid_006", 75, 40, 0), ("lid_006", 105, 40, 0), ("lid_006", 135, 40, 0), ("lid_006", 165, 40, 0),
+    ("lid_006", 195, 40, 0), ("lid_008", 225, 40, 0), ("lid_010", 255, 40, 0),
     ("tray", 110, 102.5, 0), ("cap", 205, 90, 0), ("cap", 240, 90, 0),
-    ("tube_rack", 110, 170, 0), ("carrier", 200, 125, 0), ("carrier", 215, 125, 0), ("carrier", 230, 125, 0),
+    ("carrier", 200, 125, 0), ("carrier", 215, 125, 0), ("carrier", 230, 125, 0),
 ]
 h2d.ITEMS = ITEMS
-h2d.PAUSES = [(5.6, ("lid_010",), "four 4 x 2 mm magnets, two per lid, same pole up as the other lids")]
+h2d.PAUSES = [(5.6, h2d.LID_KEYS, "fourteen 4 x 2 mm magnets, two per lid, same pole up")]
 h2d.NOT_PRINTED = []
 
 # The pockets that must stay empty. Magnet pockets: 4.1 mm across, roof at z 5.6 in the lid. Key pockets: the
 # tray's, roof at z 2.1, opening onto the bed. (The tube rack prints upside down, so its key pockets open upward
 # and need no support.)
 MAGNET_R, KEY_CLEAR_R = 2.05, 2.3
+# The tube rack, upside down: each tube's tip recess in the base plate has a 4.8 mm ceiling at z 29. Supported, it
+# draws trees from the bed up through the 16 tube holes (seen in Studio's preview, 2026-12-03), so those ceilings
+# are blocked too: a 4.8 mm circle bridges, and nothing touches that face.
+TUBE_TIP_ROOF_Z = 29.0
+# Blocking those alone wasn't enough: the base plate's underside (z 27) right over each hole still drew a column of
+# support from the bed up through the hole. So the underside is blocked within 1 mm outside each hole as well, and
+# its supports stand on the hole plate between the holes. The 2.7 mm ring left round each recess bridges.
+TUBE_CEILING_Z, TUBE_BLOCK_R = 27.0, 5.1
+# Even then, tree supports for the rest of that underside wandered over the holes on their way down and stood on
+# the bed inside them (14 of 16). Normal supports drop straight down; in Bambu's snug style they also keep the
+# blocked rings open (its grid style filled them back in). So the rack's supports land on the hole plate between
+# the holes, and come out through the rack's open front and back.
+PER_PART_SUPPORT = {"tube_rack": {"support_type": "normal(auto)", "support_style": "snug"}}
+# The four end holes cut 1.1 mm into the end walls up to z 3.5; that ledge's ceiling drew support up from the bed
+# inside those holes. A 1.1 mm ledge needs none, so it is blocked as well.
+TUBE_LEDGE_Z = 3.5
+
+
+def tube_holes(it):
+    """The tube rack's 16 tube holes, as shapely polygons in bed x-y, from a section through its hole plate."""
+    from shapely.geometry import Polygon
+    sec = a1.section_xy(it["mesh"], 1.25)
+    holes = [Polygon(h.coords) for g in getattr(sec, "geoms", [sec]) for h in g.interiors]
+    holes = [h for h in holes if h.area > 30]
+    assert len(holes) == 16, len(holes)
+    return holes
 
 
 def blocker_faces(mesh, items_xy, z_roof, radius):
@@ -117,6 +146,10 @@ def paint_blockers(p3mf: Path, items, magnet_pockets, key_pockets):
         kp = [(x, y) for (nm, x, y, (z0, z1)) in key_pockets if nm == name and z0 < 0.5]
         if kp:
             roofs.append((kp, h2d.POCKET_DEPTH, 4.5))
+        if it["key"] == "tube_rack":  # the 16 tube-tip recesses' ceilings, and the base plate's underside over each hole
+            roofs.append(([(it["x"], it["y"])], TUBE_TIP_ROOF_Z, 60.0))
+            roofs.append(([h.centroid.coords[0] for h in tube_holes(it)], TUBE_CEILING_Z, TUBE_BLOCK_R))
+            roofs.append(([(it["x"], it["y"])], TUBE_LEDGE_Z, 60.0))
         if not roofs:
             continue
         path, tr = comp[oid]
@@ -198,6 +231,25 @@ def empty_pocket_check(gcode, items, magnet_pockets, key_pockets):
     return out
 
 
+def tube_hole_check(gcode, items):
+    """No support inside the tube rack's tube holes (the hole plate, on the bed, z 0 to 2.5)."""
+    out = []
+    for it in items:
+        if it["key"] != "tube_rack":
+            continue
+        holes = tube_holes(it)
+        grown = [h.buffer(0.5) for h in holes]
+        bad = set()
+        for z, feat, x0, y0, x1, y1 in a1.extrusions(gcode):
+            if z > 2.6 or not feat.lower().startswith("support"):
+                continue
+            p = Point((x0 + x1) / 2, (y0 + y1) / 2)
+            bad.update(i for i, h in enumerate(grown) if h.contains(p))
+        assert not bad, f"{it['name']}: support in {len(bad)} tube holes"
+        out.append({"part": it["name"], "tube_holes": len(holes), "holes_with_support_below_z_2.6": 0})
+    return out
+
+
 def support_summary(gcode, items):
     """Where the supports are: for each part, the support extrusions over its footprint (by layer z), in mm of
     toolpath, the z range and the area they cover from above."""
@@ -234,7 +286,15 @@ def bambu_plate(items, res, bambu: Path, work: Path):
     names = []
     for it in items:
         f = stl_dir / f"{it['name']}.stl"
-        it["mesh"].export(f)
+        m = it["mesh"]
+        if it["key"] == "tube_rack":
+            # Its base plate's underside is a few big triangles, and a painted blocker covers whole triangles, so
+            # split them to 1.5 mm first: the same solid, in small enough pieces to block only round the holes.
+            import trimesh
+            v, fc = trimesh.remesh.subdivide_to_size(m.vertices, m.faces, max_edge=1.5)
+            m = trimesh.Trimesh(v, fc)
+            assert m.is_watertight and abs(m.volume - it["mesh"].volume) < 1e-3 * it["mesh"].volume
+        m.export(f)
         names.append(f.name)
     settings = ["--load-settings", f"{presets['machine']};{presets['process']}", "--load-filaments",
                 str(presets["filament"]), *h2d.NOZZLES]
@@ -253,6 +313,7 @@ def bambu_plate(items, res, bambu: Path, work: Path):
             extra.append(f'<metadata key="sparse_infill_density" value="{infill}"/>')
         if it["key"] in h2d.LID_KEYS + ("cap",):
             extra.append('<metadata key="seam_slope_type" value="all"/>')
+        extra += [f'<metadata key="{k_}" value="{v_}"/>' for k_, v_ in PER_PART_SUPPORT.get(it["key"], {}).items()]
         if extra:
             pat = f'(<object id="\\d+">\\s*<metadata key="name" value="{re.escape(it["name"])}\\.stl"/>)'
             ms, n = re.subn(pat, lambda mm: mm.group(1) + "\n    " + "\n    ".join(extra), ms)
@@ -293,6 +354,7 @@ def bambu_plate(items, res, bambu: Path, work: Path):
     s["support_blocker_triangles"] = counts
     s["empty_pockets"] = empty_pocket_check(gcode, items, res["pockets"], h2d.key_pockets_on_plate(items))
     s["supports_by_part"] = support_summary(gcode, items)
+    s["tube_holes"] = tube_hole_check(gcode, items)
     # The key pockets as sliced, against the keys printed on 2026-12-01 with the 0.4 mm nozzle.
     old = json.loads((HERE / "plate.json").read_text())["slice"]["key_fit"]["keys"]
     for rec in s["key_fit"]["pockets"]:
@@ -330,7 +392,7 @@ def draw_layout(items, res, path):
             for hole in g.interiors:
                 ax.add_patch(MplPolygon(np.asarray(hole.coords), closed=True, facecolor="#f4f4f2", edgecolor="#333", lw=0.4))
         if it["key"] != "carrier":
-            label = PARTS[it["key"]][0] + ("\n-010" if it["key"] == "lid_010" else "")
+            label = PARTS[it["key"]][0] + ("\n" + it["key"][-3:].replace("0", "-0", 1) if it["key"] in h2d.LID_KEYS else "")
             ax.text(it["x"], it["y"], label, ha="center", va="center", fontsize=7.5,
                     bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.8))
     car = [it for it in items if it["key"] == "carrier"]
@@ -380,7 +442,7 @@ def section(a, cx, cy, ang, half=0.12):
 
 # One section per kind of part: (angle of the plane in degrees, offset of the plane from the part's centre, what
 # it shows). The lids' and caps' diagonals run through both magnet pockets or both pin holes and the centre.
-CUTS = {"lid_010": (math.degrees(math.atan2(8.92, 5.15)), (0, 0), "the O-ring counterbore and both magnet pockets"),
+CUTS = {"lid_006": (math.degrees(math.atan2(8.92, 5.15)), (0, 0), "the counterbore and both magnet pockets"),
         "cap": (math.degrees(math.atan2(8.9, 5.15)), (0, 0), "the boss cavity, the carrier socket and both pin holes"),
         "carrier": (0, (0, 0), "the plug, flange and legs"),
         "tray": (90, (-35, 0), "two deck-key pockets and the two bus channels"),
@@ -400,8 +462,10 @@ def draw_sliced(gcode, items, res, path):
         segs.setdefault("support" if feat.lower().startswith("support") else "model", []).append((z, x0, y0, x1, y1))
     S = {k: np.asarray(v) for k, v in segs.items()}
     COL = {"model": "#8a939c", "support": "#e07b16"}
-    fig = plt.figure(figsize=(17, 17))
-    gs = fig.add_gridspec(4, 6, height_ratios=[3.2, 1.25, 1.25, 1.5], hspace=0.42, wspace=0.35)
+    rack = any(it["key"] == "tube_rack" for it in items)
+    fig = plt.figure(figsize=(17, 17 if rack else 14.5))
+    gs = fig.add_gridspec(4 if rack else 3, 6, height_ratios=[3.2, 1.25, 1.25, 1.5][:4 if rack else 3], hspace=0.42,
+                          wspace=0.35)
     ax = fig.add_subplot(gs[0, :4])
     for k in ("model", "support"):
         if k in S:
@@ -431,17 +495,21 @@ def draw_sliced(gcode, items, res, path):
             n = sum(1 for i in items if i["key"] == it["key"])
             txt.append(f"  {PARTS[it['key']][0]} {PARTS[it['key']][1].split(',')[0].split(' (')[0]}"
                        f"{' (each)' if n > 1 else ''}: {r['toolpath_m']:.1f} m, to z {r['z_mm'][1]:.1f}")
-    txt += ["", "Kept empty (painted support blockers):", "  the 4 magnet pockets, the tray's 4 key pockets",
+    nkey = sum(1 for p in h2d.key_pockets_on_plate(items) if p[3][0] < 0.5)
+    txt += ["", "Kept empty (painted support blockers):",
+            f"  the {len(res['pockets'])} magnet pockets, the tray's {nkey} key pockets",
             "", "Tree supports, 30 degrees, everywhere;", "0.2 mm gap above and below a support"]
     axt = fig.add_subplot(gs[0, 4:])
     axt.axis("off")
     axt.text(0, 1, "\n".join(txt), va="top", fontsize=9.5, family="DejaVu Sans")
 
     kinds = []
-    for it in items:
-        if it["key"] not in [k["key"] for k in kinds]:
+    for it in items:  # one of each kind of part; the three lids differ only in their bore, so one stands for them
+        if it["key"] in CUTS and it["key"] not in [k["key"] for k in kinds]:
             kinds.append(it)
-    cells = {"lid_010": gs[1, 0:2], "cap": gs[1, 2:4], "carrier": gs[1, 4:6], "tray": gs[2, 0:6], "tube_rack": gs[3, 0:6]}
+    cells = {"lid_006": gs[1, 0:2], "cap": gs[1, 2:4], "carrier": gs[1, 4:6], "tray": gs[2, 0:6]}
+    if rack:
+        cells["tube_rack"] = gs[3, 0:6]
     for it in kinds:
         ang, (ox, oy), what = CUTS[it["key"]]
         ax2 = fig.add_subplot(cells[it["key"]])
