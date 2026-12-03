@@ -7,10 +7,10 @@ description: Makes a short video of how one @claude request played out, for a ta
 
 Two kinds of video, each made in a lab thread and used in the MRS Fall 2026 talk or a project page:
 
-1. **The thread beside the hardware.** Someone asks `@claude` for an 8 g powder dose from a phone. Their
-   screen recording of the pull-request thread is cut together with the balance livestream and a bench camera,
-   so the audience sees the checklist tick over while the powder pours, the stall, the plain-language follow-up
-   typed after a clog, the plan and the report. [powder-doser PR 174](https://github.com/vertical-cloud-lab/powder-doser/pull/174)
+1. **The thread beside the hardware.** Someone asks `@claude` in a pull request for an 8 g powder dose and
+   follows the run on a phone. The phone's screen recording of the thread is cut together with the balance
+   livestream and a bench camera, so the audience sees the checklist tick over while the powder pours, the
+   stall, the plain-language follow-up typed after a clog, the plan and the report. [powder-doser PR 174](https://github.com/vertical-cloud-lab/powder-doser/pull/174)
    made a 47 s, 16:9 slide version; the [talk](https://youtu.be/eUNQRj4TdqA?t=928) shows the dose at 15:28. The
    project page's 29 s teaser is a re-cut of the same sources.
 2. **The agent's own screen.** The agent records the runner's virtual display while it builds a part in Onshape
@@ -48,7 +48,7 @@ video for a post-mortem, which [`../instrument-run-postmortem/`](../instrument-r
    follows:
    - **Livestream:** use the frame where the burned-in clock changes. That is good to one frame.
    - **Screen recording:** use the frame where the phone's status-bar clock changes. This assumes the phone's
-     clock and the camera's agree, assumed good to about a second because both are network-synced.
+     clock agrees with the camera's to about a second, since both are network-synced.
    - **Bench camera:** cross-correlate its frame-to-frame motion against the livestream. Report the peak *and*
      the best value more than 5 s away (r = 0.43 against 0.18).
 
@@ -57,10 +57,10 @@ video for a post-mortem, which [`../instrument-run-postmortem/`](../instrument-r
    speed, a layout and a crop, and both panels play the same window. To re-cut, you edit the list and render
    again. Keep the stall and the plain-language correction in, because they are the human-in-the-loop part.
 5. **Make the phone's text readable.** The first cut showed the recording at its own scale in a 1080 px square,
-   and the text was "too small to read". The fix was to show the whole phone, pillarboxed, for 1.4 s. Then zoom over 1 s into a
-   16:9 crop of the recording (1080 × 607.5 px) that fills the 1920 × 1080 frame, which is 1.78× larger. The
-   livestream stays on as a 300 px inset, or as a full right-hand panel in the teaser, so the hardware never
-   leaves the screen.
+   and the text was "too small to read". The fix was to show the whole phone, pillarboxed, for 1.4 s. Then
+   zoom over 1 s into a 16:9 crop of the recording (1080 × 607.5 px) that fills the 1920 × 1080 frame, which
+   is 1.78× larger. The livestream stays on as a 300 px inset, or as a full right-hand panel in the teaser, so
+   the hardware never leaves the screen.
 6. **Overlay as little as possible.** The request said "No text though", so the only overlay is a small `×N`
    speed in a corner, plus 0.27 s crossfades where the edit jumps forward in time.
 7. **Check it before you post it.** Make a storyboard with one frame per edit entry and a contact sheet with a
