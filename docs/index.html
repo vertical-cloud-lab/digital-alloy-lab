@@ -1444,17 +1444,23 @@
 </footer>
 
 <script>
-  // Swap a video's thumbnail for YouTube's player on click.
+  // Swap a video's thumbnail for YouTube's player on click, and start it. Desktop Chrome, Edge and
+  // Firefox play from that one press. Safari, and every browser on iOS, only load YouTube's player from it,
+  // and its own play button takes a second press (WebKit won't autoplay with sound in a new frame).
+  function ytEmbed(old, id, start, label) {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0&start=' + start;
+    f.title = label;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    f.dataset.id = id;
+    old.replaceWith(f);
+    return f;
+  }
   document.querySelectorAll('.yt').forEach(function (b) {
     b.addEventListener('click', function () {
-      var f = document.createElement('iframe');
-      f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&start=' + b.dataset.start;
-      f.title = b.getAttribute('aria-label');
-      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
-      f.referrerPolicy = 'strict-origin-when-cross-origin';
-      f.allowFullscreen = true;
-      f.dataset.id = b.dataset.id;
-      b.replaceWith(f);
+      ytEmbed(b, b.dataset.id, b.dataset.start, b.getAttribute('aria-label'));
     });
   });
   // A chapter link plays in the player on this page when its video is here; otherwise it opens YouTube.
@@ -1465,13 +1471,8 @@
       var host = document.querySelector('.yt[data-id="' + m[1] + '"], iframe[data-id="' + m[1] + '"]');
       if (!host) return;
       e.preventDefault();
-      if (host.tagName === 'IFRAME') {
-        host.src = 'https://www.youtube-nocookie.com/embed/' + m[1] + '?autoplay=1&start=' + m[2];
-      } else {
-        host.dataset.start = m[2]; host.click();
-        host = document.querySelector('iframe[data-id="' + m[1] + '"]');
-      }
-      if (host) host.scrollIntoView({ block: 'center' });
+      var label = host.tagName === 'IFRAME' ? host.title : host.getAttribute('aria-label');
+      ytEmbed(host, m[1], m[2], label).scrollIntoView({ block: 'center' });
     });
   });
   // Respect "reduce motion": stop the looping clips and give them controls instead.
@@ -1481,6 +1482,21 @@
       v.removeAttribute('autoplay'); v.pause(); v.controls = true;
     });
   }
+  // Where the browser blocks autoplay (Low Power Mode on iOS, "Block audio and video" in Firefox,
+  // Safari's "Never auto-play"), a clip without controls would sit on its poster and ignore a press.
+  // Give it controls when its play is refused, and let a press on any clip start it.
+  var teaser = document.querySelector('.teaser video');
+  if (teaser && !reduce) {
+    var tp = teaser.play();
+    if (tp && tp.catch) tp.catch(function () { teaser.controls = true; });
+  }
+  document.querySelectorAll('video').forEach(function (v) {
+    v.addEventListener('click', function () {
+      if (v.controls) return;
+      v.controls = true;
+      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  });
   // Clips below the teaser load only when scrolled to, and play only while on screen.
   var lazy = document.querySelectorAll('video.lazy');
   if (!reduce && 'IntersectionObserver' in window) {
