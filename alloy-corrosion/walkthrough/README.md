@@ -20,7 +20,7 @@ It replaces two older videos as the overview.
 | Chip | Means |
 | --- | --- |
 | PRINTED ON THE H2D | On the 1 Dec H2D plate (white PETG, 42 pieces), printed |
-| REPRINTING: 0.2 MM NOZZLE | Printed, but going back on the H2D with supports and the 0.2 mm nozzle (Ben, 3 Dec): two electrode caps, three carriers, the coupon tray, the tube rack and two -010 lids. Sliced in [`bom/h2d/reprint-0.2/`](../bom/h2d/reprint-0.2/), not sent yet |
+| REPRINTING: 0.2 MM NOZZLE | Printed, but going back on the H2D with supports and the 0.2 mm nozzle (Ben, 3 Dec): the two electrode caps, three carriers, the coupon tray and all seven lids, 13 pieces. The tube rack stays as printed. The plate is in [`bom/h2d/reprint-0.2/`](../bom/h2d/reprint-0.2/) |
 | ARRIVED | In by 3 Dec (Ben's photos): the four Digi-Key lines (the CPG-37 pins, the copper tape, and the dummy cell's resistor and capacitor), the Pt wire and the Belden cable |
 | SHIPPED | The custom reference (ME order 13760) |
 | ORDERED | Ordered, arrival not logged in [`build-log.md`](../build-log.md) |
@@ -88,9 +88,9 @@ The middle of the spot chapter as a GIF: [`walkthrough-spot.gif`](walkthrough-sp
 
 | File | What |
 | --- | --- |
-| [`walkthrough.mp4`](walkthrough.mp4) | The video, H.264, 30 fps |
+| [`walkthrough.mp4`](walkthrough.mp4) | The video, H.264 at CRF 26, 30 fps |
 | [`walkthrough-sheet.png`](walkthrough-sheet.png) | One frame from each chapter |
-| [`walkthrough-spot.gif`](walkthrough-spot.gif) | The middle of the spot chapter, at 10 fps: the cap set on S1, the 52 min measurement, the cap lifted off and rinsed |
+| [`walkthrough-spot.gif`](walkthrough-spot.gif) | The middle of the spot chapter, at 5 fps: the cap set on S1, the 52 min measurement, the cap lifted off and rinsed |
 | [`chapters.json`](chapters.json) | Each chapter's start time and length |
 | [`render_walkthrough.py`](render_walkthrough.py) | Makes all of the above. The engine (keyframed objects, cards, tags) is [`../build-animation/render_build.py`](../build-animation/render_build.py) |
 
@@ -103,7 +103,7 @@ cached in `/tmp/walkthrough-cache`.
 
 ```bash
 pip install pyvista gmsh cadquery matplotlib imageio imageio-ffmpeg numpy pillow trimesh shapely
-# four parallel parts (about 12 min on 4 cores), then join them and make the sheet, the GIF and chapters.json
+# four parallel parts (about 15 min on 4 cores; the spot chapter is the longest), then join them, re-encode, and make the sheet, the GIF and chapters.json
 for i in 0 1 2 3; do
   xvfb-run -a -s "-screen 0 1400x900x24" python render_walkthrough.py --capper-cad /tmp/byu-vcl-capper-cad --part $i/4 &
 done; wait

@@ -8,7 +8,7 @@ down to one spot:
 
  1. The whole setup: every module on the stirrer deck, named, and the EZstat-Pro beside the CubXL.
  2. What one spot does (a card).
- 3. The printed parts: the H2D plate, and the five parts going back on with a 0.2 mm nozzle.
+ 3. The printed parts: the H2D plate, and the 13 pieces going back on with a 0.2 mm nozzle.
  4. A well lid.  5. The electrode cap, with the counterbored pins and the custom reference.
  6. The coupon tray: inserts, 12 pins, 4 keys, the bus; loading a station.
  7. The clip-in deck keys.  8. The under-deck stir modules.
@@ -947,7 +947,7 @@ class Plate(Shot):
             self.add(key, pm, COL["pla"], specular=0.15)
             groups.setdefault(it["key"], []).append((key, it))
         self.groups = groups
-        reprint = [k for g_ in ("cap", "carrier", "tray", "tube_rack", "lid_010") for k, _ in groups.get(g_, [])]  # bom/h2d/reprint-0.2
+        reprint = [k for g_ in ("cap", "carrier", "tray", "lid_006", "lid_008", "lid_010") for k, _ in groups.get(g_, [])]  # bom/h2d/reprint-0.2
         for k in reprint:
             self.objs[k].hl.append((11.0, self.dur))
         sl = plate["slice"]
@@ -970,9 +970,9 @@ class Plate(Shot):
         self.card(5.0, 11.0, "What the lab already had, so isn't on it", "onhand",
                   ["The vial caps, the 9-position holder, tip rack 1 (a second one is tip rack 2) and the stir modules' parts."])
         self.card(11.0, self.dur, "Going back on the H2D (Ben, 3 Dec)", "reprint",
-                  ["Most parts came out well. These go back on with supports and the 0.2 mm nozzle, for their finer details:",
-                   "the two electrode caps (P01), three carriers (P02), the coupon tray (P06), the tube rack (P10) and two -010 well lids (P05).",
-                   "Sliced on 3 Dec: 9 pieces, 25.7 h, 91 g. Not sent yet: Ben checks the plate first. Then check the fits (chapter 13)."])
+                  ["The essential parts are good. These go back on with supports and the 0.2 mm nozzle, for their finer details:",
+                   "the two electrode caps (P01), three carriers (P02), the coupon tray (P06) and all seven well lids (P03–P05). The tube rack stays as printed.",
+                   "13 pieces, 26.7 h, 97 g, with the lids' 14 magnets at a pause. Ben gave the go at 23:19 UTC. Then check the fits (chapter 13)."])
         cx, cy = bx / 2, by / 2
         self.cam(0, (cx + 44, cy - 8, 10), 680, -100, 50)  # focal shifted to screen right: the plate sits left of the card
         self.cam(5.0, (cx + 42, cy - 37, 10), 560, -112, 44)
@@ -990,9 +990,9 @@ class Lid(RB.Lid):
         super().build()
         self.cards, self.caps = [], []
         self.tags = [(a, b, an, tx, (70, 60) if tx.startswith("brass pin") else off, sm) for a, b, an, tx, off, sm in self.tags]
-        self.card(0.2, 2.4, "Well lid v2 (P03): 24 × 35 × 6 mm, with the Ø16 boss", "printed",
+        self.card(0.2, 2.4, "Well lid v2 (P03): 24 × 35 × 6 mm, with the Ø16 boss", "reprint",
                   ["Seven: five for the AS568-006, one -008 and one -010 for the calibration. Two magnets sealed in at pause 1.",
-                   "Only the -010 lid (P05) goes back on the H2D with the 0.2 mm nozzle: two of them (3 Dec)."], "P03")
+                   "All seven go back on the H2D with the 0.2 mm nozzle (Ben, 3 Dec)."], "P03")
         self.card(2.4, 6.6, "First, the counterbore's ceiling, where the O-ring seals", "ordered",
                   ["If the bridged layer came out rough, face it with a 7 mm or 1/4 in end mill in a drill press (the Prototyping lab's).",
                    "!0.05 mm at most: each 0.1 mm cuts the ring's squeeze from 21 % to about 16 %.",
@@ -1403,8 +1403,8 @@ class Title(Card2D):
         x = 90
         for s in ("onhand", "todo", "cut", "step", "check"):
             x += chip(d, x, y + 34, s, 13) + 12
-        d.text((90, H - 110), "Where it stands: the H2D plate is printed, and five of its parts are going back on with a 0.2 mm nozzle. The Digi-Key parts,", font=font(16), fill=MUTED + (a,))
-        d.text((90, H - 86), "the copper tape and the Pt wire are in; the custom reference has shipped. Nothing is assembled or tested yet.", font=font(16), fill=MUTED + (a,))
+        d.text((90, H - 110), "Where it stands: the H2D plate is printed, and 13 of its pieces are going back on with a 0.2 mm nozzle (Ben's go, 3 Dec). The four Digi-Key lines,", font=font(16), fill=MUTED + (a,))
+        d.text((90, H - 86), "the Pt wire and the Belden cable are in; the custom reference has shipped. Nothing is assembled or tested yet.", font=font(16), fill=MUTED + (a,))
         return np.asarray(im)
 
 
@@ -1584,7 +1584,7 @@ def main():
         print(f"chapter {i} {S.__name__}: {n} frames", flush=True)
 
 
-SHEET_AT = {"Glance": 0.3, "Plate": 0.8, "Lid": 0.75, "Cap": 0.7, "Tray": 0.85, "Keys": 0.55, "Stir": 0.8, "SetUp": 0.97,
+SHEET_AT = {"Glance": 0.34, "Plate": 0.8, "Lid": 0.75, "Cap": 0.7, "Tray": 0.85, "Keys": 0.55, "Stir": 0.8, "SetUp": 0.97,
             "Spot": 0.42, "Bench": 0.93}
 
 
@@ -1594,8 +1594,11 @@ def assemble():
     segs = [SEG / f"{i:02d}.mp4" for i in range(len(SHOTS))]
     lst = SEG / "list.txt"
     lst.write_text("".join(f"file '{s.name}'\n" for s in segs))
-    subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
-                    "-movflags", "+faststart", str(OUT)], check=True, cwd=SEG)
+    ff, joined = imageio_ffmpeg.get_ffmpeg_exe(), SEG / "joined.mp4"
+    subprocess.run([ff, "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(joined)], check=True, cwd=SEG)
+    # the segments are CRF 20 (render_build.writer): 55 MB. CRF 26 looks the same on these flat renders, at about half
+    subprocess.run([ff, "-y", "-loglevel", "error", "-i", str(joined), "-c:v", "libx264", "-crf", "26", "-preset", "slow", "-tune", "animation",
+                    "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(OUT)], check=True)
     tiles, chapters, t = [], [], 0.0
     for S, seg in zip(SHOTS, segs):
         rd = imageio.get_reader(seg)
@@ -1622,9 +1625,9 @@ def assemble():
     rd = imageio.get_reader(segs[i])
     n = rd.count_frames()
     a, b = int(n * 0.30), int(n * 0.60)
-    frames = [np.asarray(Image.fromarray(f).resize((560, 315), Image.LANCZOS)) for k, f in enumerate(rd) if a <= k <= b and k % 3 == 0]
+    frames = [Image.fromarray(f).resize((480, 270), Image.LANCZOS) for k, f in enumerate(rd) if a <= k <= b and k % 6 == 0]
     rd.close()
-    imageio.mimsave(HERE / "walkthrough-spot.gif", frames, duration=100, loop=0)
+    frames[0].save(HERE / "walkthrough-spot.gif", save_all=True, append_images=frames[1:], duration=200, loop=0, optimize=True)  # 5 fps
 
 
 if __name__ == "__main__":
