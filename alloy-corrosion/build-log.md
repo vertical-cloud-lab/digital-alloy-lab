@@ -194,6 +194,29 @@ not rerun for the v2 lid's neck.
 
 ## Log
 
+### 2026-12-03: a walkthrough video of the whole setup
+
+Ben asked on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264) for "a video walking me
+through the entire setup". **[`walkthrough/walkthrough.mp4`](walkthrough/README.md) (5 min 35 s) draws the
+setup as this PR has it today**, from the current CAD and build guides. It has 13 chapters:
+
+- the deck from above, and what one spot does;
+- the H2D plate, and the parts going back on with the 0.2 mm nozzle;
+- the well lid, the electrode cap, the tray, the deck keys and the stir modules;
+- setting up the deck, and wiring the EZstat-Pro;
+- one spot step by step (copper protocol §4, no EIS);
+- the bench cell, and what's next.
+
+- **Each side card gives its part's state on 3 Dec.** Printed; being reprinted; arrived (the four Digi-Key
+  lines, the Pt wire and the Belden cable); shipped (the custom reference, ME order 13760); ordered; or not
+  ordered yet. Nothing is assembled yet.
+- **It replaces two videos as the overview.** `build-animation/build-from-scratch.mp4` (9 Nov) and
+  `copper/cubxl-cu-spot.mp4` (28 Oct) predate the deck keys, the deeper tray, the under-deck stir modules and
+  the custom reference.
+- **Some of it is schematic:** the deck positions (proposals, all to be re-jogged), the head's tool offsets,
+  the spot chapter's timing (52 min of measurement in 9 s), and the EZstat-Pro and cable routes.
+  [`walkthrough/README.md`](walkthrough/README.md) lists what's drawn from CAD and what isn't.
+
 ### 2026-12-03: the first parts arrived
 
 From [Ben's photos](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394378040),
