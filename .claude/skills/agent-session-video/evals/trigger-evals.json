@@ -1,0 +1,42 @@
+[
+  {
+    "query": "make a sped-up video of the doser dose from the PR thread with the livestream next to it, for my slides",
+    "should_trigger": true
+  },
+  {
+    "query": "cut my phone's screen recording of the @claude thread together with the bench camera, time-synced",
+    "should_trigger": true
+  },
+  {
+    "query": "record your screen while you do this in Onshape and upload it to YouTube",
+    "should_trigger": true
+  },
+  {
+    "query": "show how this Claude session progressed as a short video for the project page",
+    "should_trigger": true
+  },
+  {
+    "query": "make a 30 s teaser of the agent running the powder doser, thread on the left and hardware on the right",
+    "should_trigger": true
+  },
+  {
+    "query": "render an exploded-view animation of the lid mount assembly",
+    "should_trigger": false
+  },
+  {
+    "query": "transcribe Gage's atomizer video and line it up with the room stream for the post-mortem",
+    "should_trigger": false
+  },
+  {
+    "query": "flowchart of everything Ronnie asked the agent in caliber, with quotes",
+    "should_trigger": false
+  },
+  {
+    "query": "upload this mp4 to the lab YouTube channel as unlisted",
+    "should_trigger": false
+  },
+  {
+    "query": "make a GIF of the CFD results for the LPBF gas flow",
+    "should_trigger": false
+  }
+]

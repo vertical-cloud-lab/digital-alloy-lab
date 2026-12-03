@@ -1,0 +1,43 @@
+{
+  "skill_name": "agent-session-video",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "I screen-recorded my phone while @claude ran the doser from a PR thread, and the bench livestream was on YouTube the whole time. Make a 40 s 16:9 clip for a slide: the thread on the left, the livestream on the right at the same moment, sped up with a small multiplier, no other text.",
+      "expected_output": "A plan or script that puts each source on one wall clock (burned-in clock, status-bar clock, motion cross-correlation with the runner-up reported), an edit list of wall-clock windows with speeds, a whole-phone-then-zoom layout so the text is readable, a storyboard and contact sheet, and an unlisted upload linked back to the thread.",
+      "files": [],
+      "expectations": [
+        "Gives each source a single wall-clock offset and says how each offset was found",
+        "Reports the cross-correlation peak together with the best value away from it",
+        "Zooms into a 16:9 crop of the phone recording rather than showing the whole portrait phone throughout",
+        "Uses an edit list of wall-clock windows, speeds and layouts rather than hand edits",
+        "Produces a storyboard or contact sheet to check the cut before posting",
+        "Fetches only the needed window of a long broadcast, through a proxy if YouTube refuses the runner"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Record your screen while you build this bracket in Onshape through the browser, and put the video on YouTube with chapters.",
+      "expected_output": "Signs in before recording, records the virtual display with ffmpeg x11grab and -draw_mouse 0, draws a pointer and captions with a page overlay that ignores pointer events, turns captions into chapters of at least 10 s starting at 0:00, checks the part before uploading, and uploads unlisted with a link back.",
+      "files": [],
+      "expectations": [
+        "Starts recording only after the login, or cuts the login",
+        "Draws its own pointer because Playwright input does not move the X cursor",
+        "Makes chapters that start at 0:00, number at least three and last at least 10 s each",
+        "Checks the result (for example the part's volume) before uploading",
+        "Notes that an upload-only token cannot delete a bad take"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "The last session video went out silent even though I asked for the machine's sound at 1x. What went wrong and how do we avoid it?",
+      "expected_output": "Explains that the request was edited 64 s after posting, after the run had started and read it, so the run never saw the sound request; recommends re-reading the triggering comment before finishing and asking about audio; notes that keeping pitch needs a 1x beat or atempo, and that the audio path is untested.",
+      "files": [],
+      "expectations": [
+        "Identifies the edit after the run started as the cause",
+        "Recommends re-reading the triggering comment before finishing",
+        "Marks the audio path as untested rather than claiming it works"
+      ]
+    }
+  ]
+}
