@@ -250,6 +250,14 @@
     [
       "23:44:42",
       "layer 1 frame"
+    ],
+    [
+      "00:14:16",
+      "layer 2 (layer 1 took 29.9 min; the G-code says 29)"
+    ],
+    [
+      "00:14:29",
+      "layer 2 frame"
     ]
   ],
   "notes": [
