@@ -1,0 +1,284 @@
+{
+ "Ks_N_per_m": 208670.0,
+ "Ki_N_per_A": 26.0834,
+ "rotor_mass_model_kg": 18.56107374501505,
+ "rotation_test": {
+  "rows_fast": 286718,
+  "rows_slow": 28673,
+  "duration_s": 14.33585,
+  "fs_currents_Hz": 20000.0,
+  "fs_positions_Hz": 2000.0,
+  "channels_fast": [
+   "Name",
+   "CurrDXn",
+   "CurrNXn",
+   "CurrNXp",
+   "CurrZn",
+   "CurrZp",
+   "CurrDYn",
+   "CurrDYp",
+   "CurrNYp",
+   "CurrNYn",
+   "POS_Z_SCALED",
+   "CurrDXp"
+  ],
+  "channels_slow": [
+   "Name1",
+   "PositiondX",
+   "PositiondY",
+   "PositionnX",
+   "PositionnY"
+  ],
+  "xy_orbit_columns_are_duplicates": true,
+  "bias_current_A": {
+   "DX": 7.998,
+   "DY": 7.999,
+   "NX": 7.996,
+   "NY": 7.998,
+   "Z": 6.042
+  },
+  "mean_control_current_A": {
+   "DX": 0.559,
+   "DY": 2.786,
+   "NX": 0.238,
+   "NY": 2.506,
+   "Z": -1.221
+  },
+  "weight_from_Y_currents_N": 138.0,
+  "mass_from_Y_currents_kg": 14.07,
+  "speed_start_rpm": 94.7,
+  "speed_steady_rpm_median": 300.1,
+  "speed_steady_rpm_p5_p95": [
+   295.4,
+   303.5
+  ],
+  "speed_D_vs_N_orbit_median_abs_diff_rpm": 0.78,
+  "revolutions_tracked": 66,
+  "ramp_end_s": 2.69,
+  "steady_1x": {
+   "dX": {
+    "pos_1x_um": 67.48,
+    "pos_2x_um": 12.43,
+    "ic_1x_A": 2.397,
+    "Ks_over_Ki_times_pos_1x_A": 0.54,
+    "Ki_ic_1x_N": 62.52,
+    "Ks_pos_1x_N": 14.08,
+    "phase_ic_minus_pos_deg": 126.5
+   },
+   "dY": {
+    "pos_1x_um": 90.73,
+    "pos_2x_um": 13.09,
+    "ic_1x_A": 2.665,
+    "Ks_over_Ki_times_pos_1x_A": 0.726,
+    "Ki_ic_1x_N": 69.51,
+    "Ks_pos_1x_N": 18.93,
+    "phase_ic_minus_pos_deg": 133.9
+   },
+   "nX": {
+    "pos_1x_um": 55.71,
+    "pos_2x_um": 9.96,
+    "ic_1x_A": 1.959,
+    "Ks_over_Ki_times_pos_1x_A": 0.446,
+    "Ki_ic_1x_N": 51.11,
+    "Ks_pos_1x_N": 11.63,
+    "phase_ic_minus_pos_deg": 124.0
+   },
+   "nY": {
+    "pos_1x_um": 65.71,
+    "pos_2x_um": 5.61,
+    "ic_1x_A": 1.918,
+    "Ks_over_Ki_times_pos_1x_A": 0.526,
+    "Ki_ic_1x_N": 50.02,
+    "Ks_pos_1x_N": 13.71,
+    "phase_ic_minus_pos_deg": 129.3
+   }
+  },
+  "first_revs_1x_um": {
+   "dX": 11.84,
+   "dY": 13.4,
+   "nX": 9.56,
+   "nY": 9.85
+  },
+  "first_revs_speed_rpm": 143.2,
+  "ramp_amp_speed_exponent": {
+   "dX": 2.17,
+   "dY": 2.2,
+   "nX": 2.14,
+   "nY": 2.17
+  },
+  "dY_1x_um_first_rev_after_ramp": 66.0,
+  "dY_1x_um_steady": 90.73,
+  "f_1x_Hz": 5.002,
+  "spectrum_peaks_dY_um_per_rtHz": [
+   {
+    "f_Hz": 4.88,
+    "order": 0.98,
+    "asd": 83.99
+   },
+   {
+    "f_Hz": 10.01,
+    "order": 2.0,
+    "asd": 19.8
+   },
+   {
+    "f_Hz": 14.89,
+    "order": 2.98,
+    "asd": 11.91
+   },
+   {
+    "f_Hz": 20.02,
+    "order": 4.0,
+    "asd": 7.838
+   },
+   {
+    "f_Hz": 24.9,
+    "order": 4.98,
+    "asd": 3.834
+   },
+   {
+    "f_Hz": 30.03,
+    "order": 6.0,
+    "asd": 2.489
+   },
+   {
+    "f_Hz": 34.91,
+    "order": 6.98,
+    "asd": 1.639
+   },
+   {
+    "f_Hz": 40.04,
+    "order": 8.01,
+    "asd": 0.7399
+   }
+  ],
+  "spectrum_peaks_icDY_A_per_rtHz": [
+   {
+    "f_Hz": 4.88,
+    "order": 0.98,
+    "asd": 2.586
+   },
+   {
+    "f_Hz": 10.07,
+    "order": 2.01,
+    "asd": 0.4217
+   },
+   {
+    "f_Hz": 14.95,
+    "order": 2.99,
+    "asd": 0.2731
+   },
+   {
+    "f_Hz": 20.14,
+    "order": 4.03,
+    "asd": 0.1493
+   },
+   {
+    "f_Hz": 25.02,
+    "order": 5.0,
+    "asd": 0.1051
+   },
+   {
+    "f_Hz": 29.91,
+    "order": 5.98,
+    "asd": 0.05992
+   },
+   {
+    "f_Hz": 35.1,
+    "order": 7.02,
+    "asd": 0.04614
+   },
+   {
+    "f_Hz": 84.84,
+    "order": 16.96,
+    "asd": 0.03458
+   }
+  ],
+  "pos_rms_steady_um": {
+   "dX": 51.42,
+   "dY": 60.93,
+   "nX": 42.25,
+   "nY": 43.7
+  },
+  "pos_rms_steady_minus_1x2x_um": {
+   "dX": 3.33,
+   "dY": 4.46,
+   "nX": 3.29,
+   "nY": 2.89
+  },
+  "axial_POS_Z_SCALED_std": 3.47
+ },
+ "liftup_test": {
+  "exp_rows": 8178,
+  "sim_rows": 30002,
+  "exp_dt_s": 0.0005000000000000004,
+  "sim_dt_s": 4.999999999999449e-05,
+  "columns": [
+   "time_s",
+   "z1_um (horizontal, sensor 1)",
+   "y1_um (vertical, sensor 1)",
+   "z2_um (horizontal, sensor 2)",
+   "y2_um (vertical, sensor 2)"
+  ],
+  "sim_time_shift_s": 1.4145,
+  "rmse_sim_vs_exp_y1_um": 19.3,
+  "rmse_sim_vs_exp_y2_um": 16.7,
+  "horizontal_rest_offsets_um": {
+   "z1": -18.6,
+   "z2": 44.2
+  },
+  "metrics": [
+   {
+    "data": "experiment",
+    "signal": "y1 (sensor 1)",
+    "rest_position_um": -530.0,
+    "final_position_um": 0.19,
+    "step_um": 530.2,
+    "rise_10_90_ms": 15.0,
+    "t10_s": 2.1482,
+    "peak_um": 129.3,
+    "overshoot_pct": 24.4,
+    "settling_5pct_ms_after_t10": 75.0,
+    "final_std_um": 0.87
+   },
+   {
+    "data": "experiment",
+    "signal": "y2 (sensor 2)",
+    "rest_position_um": -494.4,
+    "final_position_um": 0.16,
+    "step_um": 494.5,
+    "rise_10_90_ms": 15.0,
+    "t10_s": 2.1437,
+    "peak_um": 42.3,
+    "overshoot_pct": 8.5,
+    "settling_5pct_ms_after_t10": 46.5,
+    "final_std_um": 0.66
+   },
+   {
+    "data": "simulation",
+    "signal": "y1 (sensor 1)",
+    "rest_position_um": -528.1,
+    "final_position_um": -0.01,
+    "step_um": 528.1,
+    "rise_10_90_ms": 19.0,
+    "t10_s": 2.1468,
+    "peak_um": 146.9,
+    "overshoot_pct": 27.8,
+    "settling_5pct_ms_after_t10": 67.0,
+    "final_std_um": 0.18
+   },
+   {
+    "data": "simulation",
+    "signal": "y2 (sensor 2)",
+    "rest_position_um": -494.9,
+    "final_position_um": -0.01,
+    "step_um": 494.9,
+    "rise_10_90_ms": 16.95,
+    "t10_s": 2.1433,
+    "peak_um": 37.8,
+    "overshoot_pct": 7.6,
+    "settling_5pct_ms_after_t10": 41.0,
+    "final_std_um": 0.18
+   }
+  ]
+ }
+}

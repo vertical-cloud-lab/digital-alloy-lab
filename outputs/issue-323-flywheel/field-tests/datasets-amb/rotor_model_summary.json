@@ -1,0 +1,323 @@
+{
+ "n_dof": 14,
+ "dof_order": [
+  "a1_x",
+  "a1_y",
+  "a2_x",
+  "a2_y",
+  "s1_x",
+  "s1_y",
+  "s2_x",
+  "s2_y",
+  "b1_x",
+  "b1_y",
+  "b2_x",
+  "b2_y",
+  "u_x",
+  "u_y"
+ ],
+ "nodes": {
+  "a1": 8,
+  "a2": 41,
+  "s1": 10,
+  "s2": 38,
+  "b1": 5,
+  "b2": 44,
+  "u": 33
+ },
+ "Ks_N_per_m": 208670.0,
+ "Ki_N_per_A": 26.0834,
+ "actuator_bandwidth_rad_s": 2387.610416728243,
+ "actuator_bandwidth_Hz": 380.0,
+ "rotor_mass_kg": 18.561073745015054,
+ "M_symmetric": true,
+ "K_rigid_body_residual": 6.936964186784387e-14,
+ "Gm_block_is_Minv_G": true,
+ "Gm_block_itself_skew": false,
+ "C_vs_K_proportional_beta_s": 1.9119154863431067e-06,
+ "C_minus_betaK_rel": 0.21378973551694752,
+ "free_free_bending_Hz": [
+  252.31,
+  513.95,
+  1204.11,
+  1970.24,
+  2847.15
+ ],
+ "free_free_bending_Hz_undamped_x": [
+  0.0,
+  0.0002122205911838684,
+  252.3590593128861,
+  514.0536633610583,
+  1204.1738079224738,
+  1970.3387834942305,
+  2847.293629954269
+ ],
+ "bending1_shape_x_at": {
+  "a1": 0.329,
+  "a2": 0.397,
+  "s1": -0.157,
+  "s2": -0.146,
+  "b1": 0.66,
+  "b2": 1.0,
+  "u": -0.459
+ },
+ "closed_loop_stable_at_0rpm_if_filter_freqs_in_rad_per_s": true,
+ "max_real_eig_if_rad_per_s": -14.33230960189428,
+ "closed_loop_stable_at_0rpm_if_filter_freqs_in_Hz": true,
+ "max_real_eig_if_Hz": -35.26646528397342,
+ "closed_loop_modes_0rpm_f_Hz_zeta": [
+  [
+   45.7,
+   0.469
+  ],
+  [
+   45.7,
+   0.469
+  ],
+  [
+   46.3,
+   0.708
+  ],
+  [
+   46.3,
+   0.708
+  ],
+  [
+   179.7,
+   0.189
+  ],
+  [
+   179.7,
+   0.189
+  ],
+  [
+   214.7,
+   0.602
+  ],
+  [
+   214.7,
+   0.602
+  ],
+  [
+   247.6,
+   0.009
+  ],
+  [
+   247.6,
+   0.009
+  ],
+  [
+   249.2,
+   0.265
+  ],
+  [
+   249.2,
+   0.265
+  ],
+  [
+   281.8,
+   0.083
+  ],
+  [
+   281.8,
+   0.083
+  ],
+  [
+   513.7,
+   0.02
+  ],
+  [
+   513.7,
+   0.02
+  ],
+  [
+   1203.9,
+   0.01
+  ],
+  [
+   1203.9,
+   0.01
+  ]
+ ],
+ "min_damping_ratio_vs_rpm": {
+  "0": 0.0092,
+  "2500": 0.0091,
+  "5000": 0.0091,
+  "7500": 0.009,
+  "10000": 0.009,
+  "12500": 0.009,
+  "15000": 0.009,
+  "17500": 0.009,
+  "20000": 0.009,
+  "22500": 0.009,
+  "25000": 0.009,
+  "27500": 0.009,
+  "30000": 0.0091,
+  "32500": 0.0091,
+  "35000": 0.0092,
+  "37500": 0.0092,
+  "40000": 0.0093
+ },
+ "first_unstable_rpm_on_grid": null,
+ "synchronous_crossings_zeta_below_0p3": [
+  {
+   "rpm": 11000,
+   "f_Hz": 183.3,
+   "zeta": 0.19
+  },
+  {
+   "rpm": 14750,
+   "f_Hz": 245.8,
+   "zeta": 0.009
+  },
+  {
+   "rpm": 15250,
+   "f_Hz": 254.2,
+   "zeta": 0.01
+  },
+  {
+   "rpm": 17000,
+   "f_Hz": 283.3,
+   "zeta": 0.084
+  },
+  {
+   "rpm": 30000,
+   "f_Hz": 500.0,
+   "zeta": 0.02
+  },
+  {
+   "rpm": 32000,
+   "f_Hz": 533.3,
+   "zeta": 0.02
+  }
+ ],
+ "rigid_body_modes_0rpm": [
+  [
+   45.7,
+   0.469
+  ],
+  [
+   45.7,
+   0.469
+  ],
+  [
+   46.3,
+   0.708
+  ],
+  [
+   46.3,
+   0.708
+  ]
+ ],
+ "rigid_body_critical_rpm_approx": [
+  2742,
+  2778
+ ],
+ "amb_effective": {
+  "DE_5Hz": {
+   "k_N_per_m": 398350,
+   "c_Ns_per_m": 2071.0
+  },
+  "DE_30Hz": {
+   "k_N_per_m": 544069,
+   "c_Ns_per_m": 1955.9
+  },
+  "DE_100Hz": {
+   "k_N_per_m": 1915021,
+   "c_Ns_per_m": 928.5
+  },
+  "DE_250Hz": {
+   "k_N_per_m": -5074369,
+   "c_Ns_per_m": 19.1
+  },
+  "NDE_5Hz": {
+   "k_N_per_m": 405716,
+   "c_Ns_per_m": 1897.5
+  },
+  "NDE_30Hz": {
+   "k_N_per_m": 534979,
+   "c_Ns_per_m": 1694.6
+  },
+  "NDE_100Hz": {
+   "k_N_per_m": 1066628,
+   "c_Ns_per_m": 518.9
+  },
+  "NDE_250Hz": {
+   "k_N_per_m": 8265289,
+   "c_Ns_per_m": 903.6
+  }
+ },
+ "sensitivity_peak_dB_maxsv": 13.25,
+ "sensitivity_peak_f_Hz": 246.4,
+ "sensitivity_peak_dB_diag": [
+  7.11,
+  7.11,
+  12.52,
+  12.52
+ ],
+ "iso14839_3_zone_limits_dB": {
+  "A/B": 9.5,
+  "B/C": 12.0,
+  "C/D": 14.0
+ },
+ "axial_id": {
+  "FIRI": {
+   "rows": 46,
+   "f_range_Hz": [
+    1.0,
+    46.0
+   ],
+   "mag_range": [
+    5.631680437545583e-07,
+    0.0002201410534325987
+   ],
+   "f_at_phase_minus_pi_over_2_or_peak_Hz": 1.0,
+   "units": "not stated in the file or the dataset description"
+  },
+  "3AMB": {
+   "rows": 44,
+   "f_range_Hz": [
+    1.0,
+    44.0
+   ],
+   "mag_range": [
+    4.86113097433676e-06,
+    9.42001518549276e-05
+   ],
+   "f_at_phase_minus_pi_over_2_or_peak_Hz": 1.0,
+   "units": "not stated in the file or the dataset description"
+  }
+ },
+ "lqg_controller": {
+  "class": "ss",
+  "Ts_s": 5e-05,
+  "n_states": 36,
+  "inputs": [
+   "r1",
+   "r2",
+   "r3",
+   "r4",
+   "y(5)",
+   "y(6)",
+   "y(7)",
+   "y(8)"
+  ],
+  "outputs": [
+   "zr(1)",
+   "zr(2)",
+   "zr(3)",
+   "zr(4)"
+  ],
+  "max_abs_discrete_pole": 1.0,
+  "pole_frequencies_Hz": [
+   0.0,
+   143.0,
+   166.0,
+   253.0,
+   514.0,
+   1204.0,
+   1970.0,
+   2847.0
+  ]
+ }
+}
