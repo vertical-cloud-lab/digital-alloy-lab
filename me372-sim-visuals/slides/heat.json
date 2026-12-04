@@ -1,120 +1,61 @@
 [
- {
-  "clip": "clips/ht_meltpool.mp4",
-  "title": "Rosenthal hand calc gives a melt pool 10–20 % smaller",
-  "notes": [
-   "Course idea: hand calc vs. FEA: the closed-form Rosenthal point source and a 3-D finite-volume (fv3d) conduction solve size the same melt pool; the hand calc lands within 10–20 % and errs small.",
-   "A 96 µm laser spot (320 W, 1.1 m/s, AlSi10Mg on a 25 °C plate) crosses the plate; the colour is the Rosenthal surface temperature, the blue line the 869 K liquidus, the dashed box the fv3d liquid pool extent. Pool L × W × D: fv3d 324 × 208 × 93 µm vs. Rosenthal 259 × 167 × 84 µm.",
-   "Caveats: the field is the analytic point-source solution drawn by this script from the committed inputs (k = 152 W/m K, effective heat capacity incl. latent heat, so α_eff = 3.17e-5 m²/s); it reproduces the committed L_R/W_R (258/164 vs. 259/167 µm on a 2 µm grid). Only the fv3d pool dimensions and front/back positions are committed, so its pool is drawn as a bounding box, not a field. Absorptivity differs: Rosenthal uses Gan's A = 0.365, fv3d A = 0.35 (fitted to widths). The point source is singular at the spot, so the colour is clipped at the 2535 K boiling point. No track has been melted on this machine yet; both are untested predictions."
-  ],
-  "sources": [
-   {
-    "path": "desktop-lpbf/analysis/out/monitoring/melt/analytic.json",
-    "pr": 281,
-    "commit": "6d1a786"
-   },
-   {
-    "path": "desktop-lpbf/analysis/out/monitoring/melt/fv_cases.jsonl",
-    "pr": 281,
-    "commit": "6d1a786"
-   },
-   {
-    "path": "desktop-lpbf/analysis/out/monitoring/melt/fv_summary.md",
-    "pr": 281,
-    "commit": "6d1a786"
-   },
-   {
-    "path": "desktop-lpbf/analysis/monitoring/melt/analytic.py",
-    "pr": 281,
-    "commit": "6d1a786"
-   },
-   {
-    "path": "desktop-lpbf/analysis/monitoring/melt/props.py",
-    "pr": 281,
-    "commit": "6d1a786"
-   }
-  ],
-  "script": "me372-sim-visuals/src/ht_meltpool.py"
- },
- {
-  "clip": "clips/ht_plate.mp4",
-  "title": "Build plates heat to 200 °C in minutes, cool in 16–41 min",
-  "notes": [
-   "Course idea: boundary-condition assumptions: the same plate FEA gives a 1–4 min warm-up or a 16–41 min cool-down depending on which boundary conditions apply (full heater power in vs. only convection, radiation and conduction out).",
-   "Plate top-centre temperature from CalculiX transient FEA for the three heated build modules (S25, M50, L75). Heaters on at full installed power (100, 150, 250 W) from 25 °C: 200 °C in 1.3, 3.4 and 4.1 min. Heaters off from the build-end steady state: the 50 °C door interlock is reached after 16, 29 and 41 min.",
-   "Caveats: axisymmetric r–z model (CAX8, ccx 2.21); chamber at 25 °C, powder on the plate (ε 0.5), forced argon h ≈ 17 W/m²K on the plate top, 5 W/m²K under the floor, assumed contact and gap conductances. Each heat-up trace is cut where the plate centre first reaches 200 °C (the controller would throttle there; the block is then at 242/211/209 °C). With the suggested 3 × 50 W for L75 the warm-up is 8.7 min. Simulated only; no measured plate temperatures yet."
-  ],
-  "sources": [
-   {
-    "path": "desktop-lpbf/analysis/out/thermal/thermal.json",
-    "pr": 294,
-    "commit": "555a01d"
-   },
-   {
-    "path": "desktop-lpbf/analysis/out/thermal/thermal.md",
-    "pr": 294,
-    "commit": "555a01d"
-   }
-  ],
-  "script": "me372-sim-visuals/src/ht_plate.py"
- },
- {
-  "clip": "clips/ht_cup.mp4",
-  "title": "Moving the clamp up cuts gasket peak 263 → 67 °C",
-  "notes": [
-   "Course idea: boundary-condition assumptions: the gasket's peak depends on where the joint sits relative to the heat source and on the assumed source (816 g of shot landing at once at 1050 °C); moving the joint changes the conduction path, not the load.",
-   "Tri-clamp gasket temperature over the hour after an 816 g shot charge lands on the puck (transient FEA). Joint 134 mm below the KF face (split cup B): peak 263 °C at 7 min, above the FKM gasket's 200 °C continuous rating. Joint 40.5 mm below the KF face (turned KF-50 to 3 in adapter, B′): peak 67 °C at 13 min.",
-   "Caveats: CalculiX axisymmetric transient model; the shot is a 60 %-dense packed bed at 1050 °C, 70 % liquid, k_eff 5 W/m K, all landing at t = 0 (k_eff 2 or 20 W/m K gives 268 or 233 °C for B). Gasket = hottest gasket node. Trade-off not shown: shot that fuses in the bore just under the joint heats B′'s gasket more (100 g hang-up: 39 °C for B vs. 164 °C for B′). Simulated only."
-  ],
-  "sources": [
-   {
-    "path": "atomizer-collection-cup/analysis/out/thermal/B_816/result.json",
-    "pr": 302,
-    "commit": "05ee31b"
-   },
-   {
-    "path": "atomizer-collection-cup/analysis/out/thermal/B_816_adapter/result.json",
-    "pr": 302,
-    "commit": "05ee31b"
-   },
-   {
-    "path": "atomizer-collection-cup/analysis/out/thermal_summary.md",
-    "pr": 302,
-    "commit": "05ee31b"
-   },
-   {
-    "path": "atomizer-collection-cup/analysis/thermal.py",
-    "pr": 302,
-    "commit": "05ee31b"
-   }
-  ],
-  "script": "me372-sim-visuals/src/ht_cup.py"
- },
- {
-  "clip": "clips/ht_cup_field.mp4",
-  "title": "Heat from the shot pile climbs the wall to the gasket",
-  "notes": [
-   "Course idea: boundary-condition assumptions: the gasket heats only by conduction up the cup wall from an assumed source (816 g of shot landing at once at 1050 °C), so where the joint sits on that path sets its peak.",
-   "Design B's axisymmetric temperature field (r–z section, mirrored) at 10 s, 1, 5, 15, 30 and 60 min: the 1050 °C pile cools to about 180 °C while the wall above it warms; the dashed line is the tri-clamp gasket (134 mm below the KF face), which peaks at 263 °C after 7 min. With the clamp moved up to 40.5 mm below the KF face (B′) the gasket peaks at 67 °C.",
-   "Caveats: this is a single committed render (thermal_field_B_816.png, six snapshots from the CalculiX run, inferno 20–1050 °C) revealed panel by panel and relabelled at slide size, not new simulation output; no field files (.frd) are committed, so the field cannot be interpolated between snapshots. B′ has no committed field render, only its peak (67 °C, thermal_summary.md). The gasket line is placed from the plot's z axis (z = −134 mm). Same model assumptions as the previous slide (packed bed, k_eff 5 W/m K, all shot at t = 0)."
-  ],
-  "sources": [
-   {
-    "path": "atomizer-collection-cup/analysis/img/thermal_field_B_816.png",
-    "pr": 302,
-    "commit": "05ee31b"
-   },
-   {
-    "path": "atomizer-collection-cup/analysis/out/thermal_summary.md",
-    "pr": 302,
-    "commit": "05ee31b"
-   },
-   {
-    "path": "atomizer-collection-cup/analysis/thermal.py",
-    "pr": 302,
-    "commit": "05ee31b"
-   }
-  ],
-  "script": "me372-sim-visuals/src/ht_cup_field.py"
- }
+  {
+    "clip": "clips/ht_meltpool.mp4",
+    "title": "Rosenthal hand calc gives a melt pool 10–20 % smaller",
+    "notes": [
+      "Course idea: hand calc vs. FEA: the closed-form Rosenthal point source and a 3-D finite-volume (fv3d) conduction solve size the same melt pool; the hand calc lands within 10–20 % and errs small.",
+      "A 96 µm laser spot (320 W, 1.1 m/s, AlSi10Mg on a 25 °C plate) crosses the plate; the colour is the Rosenthal surface temperature, the blue line the 869 K liquidus, the dashed box the fv3d liquid pool extent. Pool L × W × D: fv3d 324 × 208 × 93 µm vs. Rosenthal 259 × 167 × 84 µm.",
+      "Caveats: the field is the analytic point-source solution drawn by this script from the committed inputs (k = 152 W/m K, effective heat capacity incl. latent heat, so α_eff = 3.17e-5 m²/s); it reproduces the committed L_R/W_R (258/164 vs. 259/167 µm on a 2 µm grid). Only the fv3d pool dimensions and front/back positions are committed, so its pool is drawn as a bounding box, not a field. Absorptivity differs: Rosenthal uses Gan's A = 0.365, fv3d A = 0.35 (fitted to widths). The point source is singular at the spot, so the colour is clipped at the 2535 K boiling point. No track has been melted on this machine yet; both are untested predictions."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/monitoring/melt/analytic.json",
+        "pr": 281,
+        "commit": "6d1a786"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/monitoring/melt/fv_cases.jsonl",
+        "pr": 281,
+        "commit": "6d1a786"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/monitoring/melt/fv_summary.md",
+        "pr": 281,
+        "commit": "6d1a786"
+      },
+      {
+        "path": "desktop-lpbf/analysis/monitoring/melt/analytic.py",
+        "pr": 281,
+        "commit": "6d1a786"
+      },
+      {
+        "path": "desktop-lpbf/analysis/monitoring/melt/props.py",
+        "pr": 281,
+        "commit": "6d1a786"
+      }
+    ],
+    "script": "me372-sim-visuals/src/ht_meltpool.py"
+  },
+  {
+    "clip": "clips/ht_plate.mp4",
+    "title": "Build plates heat to 200 °C in minutes, cool in 16–41 min",
+    "notes": [
+      "Course idea: boundary-condition assumptions: the same plate FEA gives a 1–4 min warm-up or a 16–41 min cool-down depending on which boundary conditions apply (full heater power in vs. only convection, radiation and conduction out).",
+      "Plate top-centre temperature from CalculiX transient FEA for the three heated build modules (S25, M50, L75). Heaters on at full installed power (100, 150, 250 W) from 25 °C: 200 °C in 1.3, 3.4 and 4.1 min. Heaters off from the build-end steady state: the 50 °C door interlock is reached after 16, 29 and 41 min.",
+      "Caveats: axisymmetric r–z model (CAX8, ccx 2.21); chamber at 25 °C, powder on the plate (ε 0.5), forced argon h ≈ 17 W/m²K on the plate top, 5 W/m²K under the floor, assumed contact and gap conductances. Each heat-up trace is cut where the plate centre first reaches 200 °C (the controller would throttle there; the block is then at 242/211/209 °C). With the suggested 3 × 50 W for L75 the warm-up is 8.7 min. Simulated only; no measured plate temperatures yet."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/thermal/thermal.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/thermal/thermal.md",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/ht_plate.py"
+  }
 ]

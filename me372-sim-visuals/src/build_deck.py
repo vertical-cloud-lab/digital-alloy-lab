@@ -13,10 +13,12 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOPICS = [
     ("heat", "Heat transfer"),
-    ("fluids", "Fluid dynamics"),
-    ("structures", "Structures and vibration"),
+    ("fluids", "Fluid dynamics (CFD)"),
+    ("stress", "Structural FEA: stress"),
+    ("modal", "Modal FEA: vibration"),
     ("materials", "Materials science"),
     ("extra", "Optics and laser safety"),
+    ("robot", "Automation: robot module swap"),
 ]
 REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 
@@ -106,11 +108,11 @@ def main():
     secs.append(
         '<section class="slide cover">'
         '<h1>The simulations behind a desktop metal printer</h1>'
-        '<p>Heat transfer · fluids · structures · materials</p>'
+        '<p>Heat transfer · CFD · stress · modes · materials · optics</p>'
         '<p>ME EN 372 · December 4, 2026</p>'
         + notes_html([
             "Course idea: every slide is a model with inputs you can defend, the same job as your oral defense.",
-            "Two machines from the Digital Alloy Lab: a desktop laser powder-bed fusion (LPBF) printer and the collection cup under an ultrasonic atomizer.",
+            "One machine from the Digital Alloy Lab: a desktop laser powder-bed fusion (LPBF) printer. Each simulation method gets its own section of three or more slides.",
             "Keys: arrows or click to move, N toggles these notes, F fullscreen, R replays the clip.",
         ])
         + "</section>"
@@ -164,8 +166,9 @@ def main():
 
 A click-through deck for ME EN 372 (machine design), December 4, 2026
 ([issue 324]({REPO}/issues/324)). {n_clips} animated slides go one level deeper into the
-simulations behind the Digital Alloy Lab's desktop LPBF machine and the atomizer collection cup:
-heat transfer, fluid dynamics, structures and vibration, and materials science.
+simulations behind the Digital Alloy Lab's desktop laser powder-bed fusion (LPBF) machine, one
+section per simulation method: heat transfer, fluid dynamics (CFD), structural FEA (stress), modal
+FEA (vibration), materials science, and optics and laser safety.
 
 ## Presenting
 
@@ -182,7 +185,7 @@ inside the clips is at least 48 px at 1080p.
 ## Slides
 
 Source files are pinned to the PR head commit they were read from (PR 266 `61c286c`,
-PR 281 `6d1a786`, PR 294 `555a01d`, PR 302 `05ee31b`, PR 249 `cc25b6f`, PR 312 `8c6f035`).
+PR 281 `6d1a786`, PR 294 `555a01d`, PR 249 `cc25b6f`, PR 312 `8c6f035`).
 
 | # | Topic | Title | Clip | Source (PR, commit) | Script | Course idea |
 |---|---|---|---|---|---|---|
@@ -195,7 +198,7 @@ Slide 1 is the cover, and each topic opens with a section slide.
 ```bash
 pip install matplotlib numpy scipy imageio-ffmpeg pillow
 # the scripts read the PR branches' committed outputs from worktrees under /tmp/src
-for n in 249 266 281 294 302; do
+for n in 249 266 281 294; do
   git fetch origin pull/$n/head:pr$n && git worktree add --detach /tmp/src/pr$n pr$n
 done
 python me372-sim-visuals/src/<clip script>.py      # writes clips/<name>.mp4

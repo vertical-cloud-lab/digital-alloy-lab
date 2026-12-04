@@ -1,0 +1,56 @@
+[
+  {
+    "clip": "clips/st_vacuum.mp4",
+    "title": "Roark's formula matches the window FEA within 9 %",
+    "notes": [
+      "Course idea: hand calc vs. FEA: one Roark formula for a simply supported circular plate predicts the vacuum window's peak stress within 9 % and its sag within 1 % of the 3D FEA.",
+      "As the chamber pumps down to 101.3 kPa of net pressure, the Ø50.8 × 8 mm fused-silica laser window in the lid bows into the chamber. At full vacuum: peak stress 1.08 MPa (Roark) vs 1.18 MPa (FEA, max principal); sag 0.73 vs 0.74 µm. Safety factor about 45 against the 52.4 MPa abraded strength, so a 2.4-2.9 mm window would do.",
+      "FEA: CalculiX C3D10, 16,253 nodes, the window alone, simply supported on a Ø48 ring (an unclamped O-ring), linear static; the counters scale linearly with pressure from the committed full-vacuum values. The Roark sag (0.73 µm) is computed in the script (E 72.7 GPa, ν 0.16, Corning 7980), not committed; the drawn shape is the Kirchhoff plate solution, magnified 8000x. The FEA's peak sits at the rim by the support ring, while Roark's is at the centre: a thick plate (t/2a = 0.17) on a line support, which Kirchhoff theory does not capture. The rest of the chamber (frame and lid: 28.8 MPa peak, 62 µm) is in fea.md, not in this clip."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.md",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/st_vacuum.py"
+  },
+  {
+    "clip": "clips/st_chamber.mp4",
+    "title": "Full vacuum stresses the chamber to a tenth of yield",
+    "notes": [
+      "Course idea: boundary-condition assumptions: with the lid bonded on (this clip) the chamber peaks at 28.8 MPa and 62 µm; left open, with the lid only a 5.9 kN load on its land (case 1), it peaks at 53.9 MPa and 208 µm. How the lid is tied to the walls roughly halves the stress.",
+      "The committed von Mises render of the frame, floor plate and lid under full vacuum (deformation ×500) fades in as the pressure difference ramps to 101.3 kPa, while the peak stress counts up to 28.8 MPa and the largest displacement to 62 µm: a safety factor of 9.6 on 6061-T6 yield (276 MPa), 3.8 on the welded heat-affected zone (110 MPa), Goodman 5.1.",
+      "CalculiX C3D10, 280,819 nodes, linear static; four leg pads fixed; lid and floor plate bonded to the frame (the real lid sits on an O-ring and screws, so the truth lies between cases 1 and 1b); door, window, dose and camera covers enter as loads round their flanges. The peak is a local hot spot at the inlet slot's round end on the back wall (x 60, z 8 mm): the 99.5th percentile is 9.6 MPa and the render's colour bar stops at 11.6 MPa. The colour fading in with pressure is a presentation device: the render is the full-vacuum result (its ×500 deformed shape shows at every frame), and the counters scale it linearly. fea.md gives no flat-wall hand calc for the chamber, so none is shown."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.md",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/c1b_chamber_lid_vm.png",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/c1_chamber_vm.png",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/st_chamber.py"
+  }
+]
