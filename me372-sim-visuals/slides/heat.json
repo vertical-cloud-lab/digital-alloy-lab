@@ -79,5 +79,32 @@
       }
     ],
     "script": "me372-sim-visuals/src/ht_laser_heat.py"
+  },
+  {
+    "clip": "clips/ht_fasttrack_thermal.mp4",
+    "title": "Past 11 W of laser heat, the substrate climbs 40 K",
+    "notes": [
+      "Course idea: boundary-condition assumptions. The heaters are modelled as controllers that hold the substrate top and the block thermocouple at 200 °C, the box air is a prescribed 39 °C and the joints get estimated contact conductances, so the heater split and the 40 K climb follow from those boundary conditions as much as from the geometry.",
+      "Fast-track FT-1 cassette (CAD v2), steady finite-element heat transfer with the lab's own P1 solver (55.7k nodes, linear tetrahedra), checked against CalculiX 2.21 on the well block to 0.0005 K; 6061-T6 plate and block (k 167 W/mK), 304 rod, Macor standoffs, natural convection and radiation to 39 °C box air, 2.5 m/s cross-flow over the substrate, 2,000 W/m²K substrate-to-plate contact (estimate). Holding 200 °C takes 11.0 W in the plate and 45.8 W in the block; the gland O-rings run at 51/42 °C (FKM rated to 200 °C) and the X-VSR20A stage platform at 26.7 °C (rating 0-50 °C). With 34.6 W of laser heat absorbed (A = 0.3, 6.46 s layers, no dwell) the plate heater switches off after 8.5 s, the block heater drops to 24 W, and the substrate top settles 40 K above 200 °C within 30-50 layers (3-5 min); the stage peaks at 26.75 °C. To keep within +10 K a layer must take 16 s (A = 0.3) to 32 s (A = 0.6).",
+      "Caveats: the picture is the committed no-laser section render (y = 0, first layers, square-root colour scale) with its small labels painted out and large ones added. The FE did not render a with-laser section, so the field does not change during the laser phase, and the O-ring label fades out there because the with-laser O-ring temperature is not reported. The counters interpolate between the committed end points (plate 11.0 to 0 W, block 45.8 to 24 W, substrate 200 to 240 °C) with the 3-5 min climb compressed to 3 s; the laser arrow is schematic, the laser heat is a uniform flux over the coupon footprints (no melt pool), and the box air is prescribed, not solved."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/fast-track/analysis/out/fea/thermal-section.png",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/fast-track/analysis/out/fea/thermal.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/fast-track/analysis/out/fea/thermal.md",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/ht_fasttrack_thermal.py"
   }
 ]
