@@ -125,10 +125,10 @@
    "place": "D frame, as is",
    "bbox_mm": [
     92.0,
-    43.0,
+    59.0,
     49.03
    ],
-   "volume_cm3": 75.11,
+   "volume_cm3": 79.68,
    "positions_xy": [
     [
      30.0,
@@ -153,7 +153,7 @@
    "reservoir": "8.0 mm bore from z 8.0",
    "fill_ul_to_2mm_below_boss_top": 1960,
    "electrodes_lowest_z_seated": 41.2,
-   "base": "x 14-106, y 216-259, 3.2 thick",
+   "base": "x 14-106, y 216-275, 3.2 thick",
    "deck_key_pockets": [
     [
      37.5,
@@ -162,14 +162,22 @@
     [
      87.5,
      225.0
+    ],
+    [
+     37.5,
+     270.0
+    ],
+    [
+     87.5,
+     270.0
     ]
    ]
   },
   "tip_waste_cup": {
    "step": "tip_waste_cup.step",
    "stl": "tip_waste_cup.stl",
-   "what": "tip waste, 30 mm, top z 50, one deck-key pocket",
-   "place": "D frame at the copper deck's (385, 150); its key pocket is at (387.5, 135). The aluminium deck's (335, 40) has no slot centre under the cup: move it to a slot, e.g. (337.5, 135)",
+   "what": "tip waste, 30 mm, top z 50, one deck-key pocket under its centre",
+   "place": "D frame at the copper deck's (387.5, 135.0), its key pocket under the cup's centre (2026-12-01; the cup was at (385, 150), 15.2 mm off its key). The aluminium deck puts it at (337.5, 45)",
    "bbox_mm": [
     44.04,
     44.06,

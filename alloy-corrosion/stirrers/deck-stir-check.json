@@ -1,968 +1,1380 @@
 {
- "layout": {
-  "stirrers": {
-   "A": {
-    "vial_xy": [
-     76.0,
-     45.0
-    ],
-    "holds": "ASW (D1141, no heavy metals)",
-    "stage_xy": [
-     171.0,
-     56.0
-    ]
-   },
-   "B": {
-    "vial_xy": [
-     76.0,
-     90.0
-    ],
-    "holds": "ASW + 0.1 mg/L S",
-    "stage_xy": [
-     171.0,
-     101.0
-    ]
-   },
-   "C": {
-    "vial_xy": [
-     76.0,
-     135.0
-    ],
-    "holds": "ASW + 10 mg/L S",
-    "stage_xy": [
-     171.0,
-     146.0
-    ]
-   },
-   "D": {
-    "vial_xy": [
-     76.0,
-     180.0
-    ],
-    "holds": "spare: FeSO4 on non-sulfide nights, or a fourth electrolyte",
-    "stage_xy": [
-     171.0,
-     191.0
-    ]
-   }
-  },
-  "stirrer_base_mm": [
+ "made_by": "deck_stir.py",
+ "module": {
+  "source": "byu-vcl PR #348, hardware/vial-stirrer-cubxl/under-deck/ (branch claude/issue-133-20261116-2143 at 467ced4)",
+  "collar_mm": [
+   37.0,
+   44.0
+  ],
+  "collar_top_above_deck_mm": 17.1,
+  "frame_mm": [
    49.0,
    44.0
   ],
-  "stirred_vial_rim_z": 67.6,
-  "stirred_cap_top_z": 82.6,
-  "tip_rack_1": {
-   "a1": [
-    291.332,
-    89.0
-   ],
-   "a2": [
-    282.832,
-    89.0
-   ],
-   "pickup_z": 59.0
-  },
-  "tip_rack_2": {
-   "a1": [
-    266.332,
-    89.0
-   ],
-   "a2": [
-    257.832,
-    89.0
-   ],
-   "pickup_z": 59.0
-  },
-  "tip_rack_2_rect": [
-   252.082,
-   85.0,
-   272.082,
-   212.0
+  "drive_below_deck_underside_mm": 23.8,
+  "slots_from_vial_mm": [
+   12.5,
+   22.5
   ],
-  "holder_stocks": {
-   "DI water": [
-    318.0,
-    35.0
+  "vial_rim_z": 38.0,
+  "cap_top_z": 53.0,
+  "draw_z": 8.0,
+  "vial_positions": "x = 25 n, y = 22.5 + 45 m: midway between two slot columns and two slot rows"
+ },
+ "travel_check": {
+  "tip_end_at_travel_z": 87.0,
+  "over_a_stirred_cap_mm": 34.0,
+  "over_a_holder_cap_mm": 16.0,
+  "over_the_old_on_deck_cap_mm": 4.4,
+  "note": "model heights. The old on-deck module's 4.4 mm proved too little on 2026-11-05 (the tip didn't clear its cap), hence that deck's staging move. A stirred cap now sits 18 mm below the holder's."
+ },
+ "four": {
+  "modules": {
+   "A": {
+    "vial_xy": [
+     75.0,
+     22.5
+    ],
+    "holds": "ASW (D1141, no heavy metals)",
+    "cable_leaves": "-Y"
+   },
+   "B": {
+    "vial_xy": [
+     75.0,
+     67.5
+    ],
+    "holds": "ASW + 0.1 mg/L S",
+    "cable_leaves": "-X"
+   },
+   "C": {
+    "vial_xy": [
+     75.0,
+     112.5
+    ],
+    "holds": "ASW + 10 mg/L S",
+    "cable_leaves": "-X"
+   },
+   "D": {
+    "vial_xy": [
+     75.0,
+     157.5
+    ],
+    "holds": "spare: FeSO4 on non-sulfide nights, or a fourth electrolyte",
+    "cable_leaves": "-X"
+   }
+  },
+  "rigid_head_check": {
+   "events_checked": 124,
+   "events_with_problems": 0,
+   "tightest_pass_mm": {
+    "pipette_bare over park cup": 16.0,
+    "capper over tube rack": 22.0,
+    "pipette_bare over vial holder": 25.0,
+    "capper over vial holder": 44.0
+   },
+   "travel_clearance_mm": {
+    "pipette tip end at travel": 87.0,
+    "electrode cap tips at travel": 86.2,
+    "tallest deck item": 71.0
+   },
+   "hang_mm": {
+    "capper": 16.0,
+    "capper+cap": 35.8,
+    "pipette": 35.0,
+    "pipette_bare": 0.0
+   }
+  },
+  "rigid_head_problems": [],
+  "slot_check": {
+   "slots": [
+    {
+     "module": "A",
+     "slot": [
+      62.5,
+      0.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "A",
+     "slot": [
+      62.5,
+      45.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "A",
+     "slot": [
+      87.5,
+      0.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "A",
+     "slot": [
+      87.5,
+      45.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "B",
+     "slot": [
+      62.5,
+      45.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "B",
+     "slot": [
+      62.5,
+      90.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "B",
+     "slot": [
+      87.5,
+      45.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "B",
+     "slot": [
+      87.5,
+      90.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "C",
+     "slot": [
+      62.5,
+      90.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "C",
+     "slot": [
+      62.5,
+      135.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "C",
+     "slot": [
+      87.5,
+      90.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "C",
+     "slot": [
+      87.5,
+      135.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "D",
+     "slot": [
+      62.5,
+      135.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "D",
+     "slot": [
+      62.5,
+      180.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "D",
+     "slot": [
+      87.5,
+      135.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "D",
+     "slot": [
+      87.5,
+      180.0
+     ],
+     "half_used": "-Y"
+    }
    ],
-   "1 M HNO3, trace metal": [
-    318.0,
-    68.0
+   "shared_by_neighbours": [
+    {
+     "slot": [
+      62.5,
+      45.0
+     ],
+     "modules": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "slot": [
+      62.5,
+      90.0
+     ],
+     "modules": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "slot": [
+      62.5,
+      135.0
+     ],
+     "modules": [
+      "C",
+      "D"
+     ]
+    },
+    {
+     "slot": [
+      87.5,
+      45.0
+     ],
+     "modules": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "slot": [
+      87.5,
+      90.0
+     ],
+     "modules": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "slot": [
+      87.5,
+      135.0
+     ],
+     "modules": [
+      "C",
+      "D"
+     ]
+    }
+   ],
+   "lowest_slot_row_y": 0.0,
+   "problems": []
+  },
+  "footprint_check": {
+   "A": {
+    "collar_rect": [
+     56.5,
+     0.5,
+     93.5,
+     44.5
+    ],
+    "collar_nearest": {
+     "mm": 1.0,
+     "what": "collar B"
+    },
+    "frame_rect": [
+     50.5,
+     0.5,
+     99.5,
+     44.5
+    ],
+    "frame_nearest_under_deck": {
+     "mm": 1.0,
+     "what": "frame B"
+    }
+   },
+   "B": {
+    "collar_rect": [
+     56.5,
+     45.5,
+     93.5,
+     89.5
+    ],
+    "collar_nearest": {
+     "mm": 1.0,
+     "what": "collar A"
+    },
+    "frame_rect": [
+     50.5,
+     45.5,
+     99.5,
+     89.5
+    ],
+    "frame_nearest_under_deck": {
+     "mm": 1.0,
+     "what": "frame A"
+    }
+   },
+   "C": {
+    "collar_rect": [
+     56.5,
+     90.5,
+     93.5,
+     134.5
+    ],
+    "collar_nearest": {
+     "mm": 1.0,
+     "what": "collar B"
+    },
+    "frame_rect": [
+     50.5,
+     90.5,
+     99.5,
+     134.5
+    ],
+    "frame_nearest_under_deck": {
+     "mm": 1.0,
+     "what": "frame B"
+    }
+   },
+   "D": {
+    "collar_rect": [
+     56.5,
+     135.5,
+     93.5,
+     179.5
+    ],
+    "collar_nearest": {
+     "mm": 1.0,
+     "what": "collar C"
+    },
+    "frame_rect": [
+     50.5,
+     135.5,
+     99.5,
+     179.5
+    ],
+    "frame_nearest_under_deck": {
+     "mm": 1.0,
+     "what": "frame C"
+    }
+   }
+  },
+  "footprint_problems": [],
+  "low_head_check": {
+   "A": {
+    "pipette tip while the capper decaps": {
+     "xy": [
+      130.0,
+      33.5
+     ],
+     "tool_radius_mm": 6.0,
+     "nearest_mm": 32.4,
+     "nearest": "collar B"
+    },
+    "capper while the pipette draws deep": {
+     "xy": [
+      20.0,
+      11.5
+     ],
+     "tool_radius_mm": 10.0,
+     "nearest_mm": 39.9,
+     "nearest": "collar B"
+    }
+   },
+   "B": {
+    "pipette tip while the capper decaps": {
+     "xy": [
+      130.0,
+      78.5
+     ],
+     "tool_radius_mm": 6.0,
+     "nearest_mm": 32.4,
+     "nearest": "collar C"
+    },
+    "capper while the pipette draws deep": {
+     "xy": [
+      20.0,
+      56.5
+     ],
+     "tool_radius_mm": 10.0,
+     "nearest_mm": 28.4,
+     "nearest": "collar A"
+    }
+   },
+   "C": {
+    "pipette tip while the capper decaps": {
+     "xy": [
+      130.0,
+      123.5
+     ],
+     "tool_radius_mm": 6.0,
+     "nearest_mm": 32.4,
+     "nearest": "collar D"
+    },
+    "capper while the pipette draws deep": {
+     "xy": [
+      20.0,
+      101.5
+     ],
+     "tool_radius_mm": 10.0,
+     "nearest_mm": 28.4,
+     "nearest": "collar B"
+    }
+   },
+   "D": {
+    "pipette tip while the capper decaps": {
+     "xy": [
+      130.0,
+      168.5
+     ],
+     "tool_radius_mm": 6.0,
+     "nearest_mm": 43.9,
+     "nearest": "collar C"
+    },
+    "capper while the pipette draws deep": {
+     "xy": [
+      20.0,
+      146.5
+     ],
+     "tool_radius_mm": 10.0,
+     "nearest_mm": 28.4,
+     "nearest": "collar C"
+    }
+   }
+  },
+  "low_head_problems": [],
+  "problems": 0
+ },
+ "six": {
+  "modules": {
+   "A": {
+    "vial_xy": [
+     75.0,
+     22.5
+    ],
+    "holds": "ASW (D1141, no heavy metals)",
+    "cable_leaves": "-Y"
+   },
+   "B": {
+    "vial_xy": [
+     75.0,
+     67.5
+    ],
+    "holds": "ASW + 0.1 mg/L S",
+    "cable_leaves": "-X"
+   },
+   "C": {
+    "vial_xy": [
+     75.0,
+     112.5
+    ],
+    "holds": "ASW + 10 mg/L S",
+    "cable_leaves": "-X"
+   },
+   "D": {
+    "vial_xy": [
+     75.0,
+     157.5
+    ],
+    "holds": "spare: FeSO4 on non-sulfide nights, or a fourth electrolyte",
+    "cable_leaves": "-X"
+   },
+   "E": {
+    "vial_xy": [
+     175.0,
+     112.5
+    ],
+    "holds": "spare (six-module variant)",
+    "cable_leaves": "-X"
+   },
+   "F": {
+    "vial_xy": [
+     175.0,
+     157.5
+    ],
+    "holds": "spare (six-module variant)",
+    "cable_leaves": "-X"
+   }
+  },
+  "rigid_head_check": {
+   "events_checked": 130,
+   "events_with_problems": 0,
+   "tightest_pass_mm": {
+    "pipette_bare over park cup": 16.0,
+    "capper over tube rack": 22.0,
+    "pipette_bare over vial holder": 25.0,
+    "capper over collar E": 25.9,
+    "capper over collar F": 25.9,
+    "capper over vial holder": 44.0
+   },
+   "travel_clearance_mm": {
+    "pipette tip end at travel": 87.0,
+    "electrode cap tips at travel": 86.2,
+    "tallest deck item": 71.0
+   },
+   "hang_mm": {
+    "capper": 16.0,
+    "capper+cap": 35.8,
+    "pipette": 35.0,
+    "pipette_bare": 0.0
+   }
+  },
+  "rigid_head_problems": [],
+  "slot_check": {
+   "slots": [
+    {
+     "module": "A",
+     "slot": [
+      62.5,
+      0.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "A",
+     "slot": [
+      62.5,
+      45.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "A",
+     "slot": [
+      87.5,
+      0.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "A",
+     "slot": [
+      87.5,
+      45.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "B",
+     "slot": [
+      62.5,
+      45.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "B",
+     "slot": [
+      62.5,
+      90.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "B",
+     "slot": [
+      87.5,
+      45.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "B",
+     "slot": [
+      87.5,
+      90.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "C",
+     "slot": [
+      62.5,
+      90.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "C",
+     "slot": [
+      62.5,
+      135.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "C",
+     "slot": [
+      87.5,
+      90.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "C",
+     "slot": [
+      87.5,
+      135.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "D",
+     "slot": [
+      62.5,
+      135.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "D",
+     "slot": [
+      62.5,
+      180.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "D",
+     "slot": [
+      87.5,
+      135.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "D",
+     "slot": [
+      87.5,
+      180.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "E",
+     "slot": [
+      162.5,
+      90.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "E",
+     "slot": [
+      162.5,
+      135.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "E",
+     "slot": [
+      187.5,
+      90.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "E",
+     "slot": [
+      187.5,
+      135.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "F",
+     "slot": [
+      162.5,
+      135.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "F",
+     "slot": [
+      162.5,
+      180.0
+     ],
+     "half_used": "-Y"
+    },
+    {
+     "module": "F",
+     "slot": [
+      187.5,
+      135.0
+     ],
+     "half_used": "+Y"
+    },
+    {
+     "module": "F",
+     "slot": [
+      187.5,
+      180.0
+     ],
+     "half_used": "-Y"
+    }
+   ],
+   "shared_by_neighbours": [
+    {
+     "slot": [
+      62.5,
+      45.0
+     ],
+     "modules": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "slot": [
+      62.5,
+      90.0
+     ],
+     "modules": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "slot": [
+      62.5,
+      135.0
+     ],
+     "modules": [
+      "C",
+      "D"
+     ]
+    },
+    {
+     "slot": [
+      87.5,
+      45.0
+     ],
+     "modules": [
+      "A",
+      "B"
+     ]
+    },
+    {
+     "slot": [
+      87.5,
+      90.0
+     ],
+     "modules": [
+      "B",
+      "C"
+     ]
+    },
+    {
+     "slot": [
+      87.5,
+      135.0
+     ],
+     "modules": [
+      "C",
+      "D"
+     ]
+    },
+    {
+     "slot": [
+      162.5,
+      135.0
+     ],
+     "modules": [
+      "E",
+      "F"
+     ]
+    },
+    {
+     "slot": [
+      187.5,
+      135.0
+     ],
+     "modules": [
+      "E",
+      "F"
+     ]
+    }
+   ],
+   "lowest_slot_row_y": 0.0,
+   "problems": []
+  },
+  "footprint_check": {
+   "A": {
+    "collar_rect": [
+     56.5,
+     0.5,
+     93.5,
+     44.5
+    ],
+    "collar_nearest": {
+     "mm": 1.0,
+     "what": "collar B"
+    },
+    "frame_rect": [
+     50.5,
+     0.5,
+     99.5,
+     44.5
+    ],
+    "frame_nearest_under_deck": {
+     "mm": 1.0,
+     "what": "frame B"
+    }
+   },
+   "B": {
+    "collar_rect": [
+     56.5,
+     45.5,
+     93.5,
+     89.5
+    ],
+    "collar_nearest": {
+     "mm": 1.0,
+     "what": "collar A"
+    },
+    "frame_rect": [
+     50.5,
+     45.5,
+     99.5,
+     89.5
+    ],
+    "frame_nearest_under_deck": {
+     "mm": 1.0,
+     "what": "frame A"
+    }
+   },
+   "C": {
+    "collar_rect": [
+     56.5,
+     90.5,
+     93.5,
+     134.5
+    ],
+    "collar_nearest": {
+     "mm": 1.0,
+     "what": "collar B"
+    },
+    "frame_rect": [
+     50.5,
+     90.5,
+     99.5,
+     134.5
+    ],
+    "frame_nearest_under_deck": {
+     "mm": 1.0,
+     "what": "frame B"
+    }
+   },
+   "D": {
+    "collar_rect": [
+     56.5,
+     135.5,
+     93.5,
+     179.5
+    ],
+    "collar_nearest": {
+     "mm": 1.0,
+     "what": "collar C"
+    },
+    "frame_rect": [
+     50.5,
+     135.5,
+     99.5,
+     179.5
+    ],
+    "frame_nearest_under_deck": {
+     "mm": 1.0,
+     "what": "frame C"
+    }
+   },
+   "E": {
+    "collar_rect": [
+     156.5,
+     90.5,
+     193.5,
+     134.5
+    ],
+    "collar_nearest": {
+     "mm": 1.0,
+     "what": "collar F"
+    },
+    "frame_rect": [
+     150.5,
+     90.5,
+     199.5,
+     134.5
+    ],
+    "frame_nearest_under_deck": {
+     "mm": 1.0,
+     "what": "frame F"
+    }
+   },
+   "F": {
+    "collar_rect": [
+     156.5,
+     135.5,
+     193.5,
+     179.5
+    ],
+    "collar_nearest": {
+     "mm": 1.0,
+     "what": "collar E"
+    },
+    "frame_rect": [
+     150.5,
+     135.5,
+     199.5,
+     179.5
+    ],
+    "frame_nearest_under_deck": {
+     "mm": 1.0,
+     "what": "frame E"
+    }
+   }
+  },
+  "footprint_problems": [],
+  "low_head_check": {
+   "A": {
+    "pipette tip while the capper decaps": {
+     "xy": [
+      130.0,
+      33.5
+     ],
+     "tool_radius_mm": 6.0,
+     "nearest_mm": 32.4,
+     "nearest": "collar B"
+    },
+    "capper while the pipette draws deep": {
+     "xy": [
+      20.0,
+      11.5
+     ],
+     "tool_radius_mm": 10.0,
+     "nearest_mm": 39.9,
+     "nearest": "collar B"
+    }
+   },
+   "B": {
+    "pipette tip while the capper decaps": {
+     "xy": [
+      130.0,
+      78.5
+     ],
+     "tool_radius_mm": 6.0,
+     "nearest_mm": 23.1,
+     "nearest": "collar E"
+    },
+    "capper while the pipette draws deep": {
+     "xy": [
+      20.0,
+      56.5
+     ],
+     "tool_radius_mm": 10.0,
+     "nearest_mm": 28.4,
+     "nearest": "collar A"
+    }
+   },
+   "C": {
+    "pipette tip while the capper decaps": {
+     "xy": [
+      130.0,
+      123.5
+     ],
+     "tool_radius_mm": 6.0,
+     "nearest_mm": 20.5,
+     "nearest": "collar E"
+    },
+    "capper while the pipette draws deep": {
+     "xy": [
+      20.0,
+      101.5
+     ],
+     "tool_radius_mm": 10.0,
+     "nearest_mm": 28.4,
+     "nearest": "collar B"
+    }
+   },
+   "D": {
+    "pipette tip while the capper decaps": {
+     "xy": [
+      130.0,
+      168.5
+     ],
+     "tool_radius_mm": 6.0,
+     "nearest_mm": 20.5,
+     "nearest": "collar F"
+    },
+    "capper while the pipette draws deep": {
+     "xy": [
+      20.0,
+      146.5
+     ],
+     "tool_radius_mm": 10.0,
+     "nearest_mm": 28.4,
+     "nearest": "collar C"
+    }
+   },
+   "E": {
+    "pipette tip while the capper decaps": {
+     "xy": [
+      230.0,
+      123.5
+     ],
+     "tool_radius_mm": 6.0,
+     "nearest_mm": 16.1,
+     "nearest": "tip rack 2"
+    },
+    "capper while the pipette draws deep": {
+     "xy": [
+      120.0,
+      101.5
+     ],
+     "tool_radius_mm": 10.0,
+     "nearest_mm": 16.5,
+     "nearest": "collar C"
+    }
+   },
+   "F": {
+    "pipette tip while the capper decaps": {
+     "xy": [
+      230.0,
+      168.5
+     ],
+     "tool_radius_mm": 6.0,
+     "nearest_mm": 16.1,
+     "nearest": "tip rack 2"
+    },
+    "capper while the pipette draws deep": {
+     "xy": [
+      120.0,
+      146.5
+     ],
+     "tool_radius_mm": 10.0,
+     "nearest_mm": 16.5,
+     "nearest": "collar D"
+    }
+   }
+  },
+  "low_head_problems": [],
+  "problems": 0,
+  "most_that_fit": {
+   "candidates": 72,
+   "pass_alone": [
+    [
+     75.0,
+     22.5
+    ],
+    [
+     75.0,
+     67.5
+    ],
+    [
+     75.0,
+     112.5
+    ],
+    [
+     75.0,
+     157.5
+    ],
+    [
+     100.0,
+     22.5
+    ],
+    [
+     100.0,
+     67.5
+    ],
+    [
+     100.0,
+     112.5
+    ],
+    [
+     100.0,
+     157.5
+    ],
+    [
+     125.0,
+     67.5
+    ],
+    [
+     125.0,
+     112.5
+    ],
+    [
+     125.0,
+     157.5
+    ],
+    [
+     150.0,
+     67.5
+    ],
+    [
+     150.0,
+     112.5
+    ],
+    [
+     150.0,
+     157.5
+    ],
+    [
+     175.0,
+     112.5
+    ],
+    [
+     175.0,
+     157.5
+    ]
+   ],
+   "most": 6,
+   "largest_sets": [
+    {
+     "vials": [
+      [
+       75.0,
+       22.5
+      ],
+      [
+       75.0,
+       67.5
+      ],
+      [
+       75.0,
+       112.5
+      ],
+      [
+       75.0,
+       157.5
+      ],
+      [
+       175.0,
+       112.5
+      ],
+      [
+       175.0,
+       157.5
+      ]
+     ],
+     "all_checks_pass": true
+    },
+    {
+     "vials": [
+      [
+       75.0,
+       67.5
+      ],
+      [
+       75.0,
+       112.5
+      ],
+      [
+       75.0,
+       157.5
+      ],
+      [
+       100.0,
+       22.5
+      ],
+      [
+       175.0,
+       112.5
+      ],
+      [
+       175.0,
+       157.5
+      ]
+     ],
+     "all_checks_pass": true
+    },
+    {
+     "vials": [
+      [
+       75.0,
+       22.5
+      ],
+      [
+       75.0,
+       112.5
+      ],
+      [
+       75.0,
+       157.5
+      ],
+      [
+       150.0,
+       67.5
+      ],
+      [
+       175.0,
+       112.5
+      ],
+      [
+       175.0,
+       157.5
+      ]
+     ],
+     "all_checks_pass": true
+    },
+    {
+     "vials": [
+      [
+       75.0,
+       22.5
+      ],
+      [
+       75.0,
+       112.5
+      ],
+      [
+       75.0,
+       157.5
+      ],
+      [
+       100.0,
+       67.5
+      ],
+      [
+       175.0,
+       112.5
+      ],
+      [
+       175.0,
+       157.5
+      ]
+     ],
+     "all_checks_pass": true
+    },
+    {
+     "vials": [
+      [
+       75.0,
+       22.5
+      ],
+      [
+       75.0,
+       112.5
+      ],
+      [
+       75.0,
+       157.5
+      ],
+      [
+       125.0,
+       67.5
+      ],
+      [
+       175.0,
+       112.5
+      ],
+      [
+       175.0,
+       157.5
+      ]
+     ],
+     "all_checks_pass": true
+    },
+    {
+     "vials": [
+      [
+       75.0,
+       112.5
+      ],
+      [
+       75.0,
+       157.5
+      ],
+      [
+       100.0,
+       22.5
+      ],
+      [
+       150.0,
+       67.5
+      ],
+      [
+       175.0,
+       112.5
+      ],
+      [
+       175.0,
+       157.5
+      ]
+     ],
+     "all_checks_pass": true
+    },
+    {
+     "vials": [
+      [
+       75.0,
+       112.5
+      ],
+      [
+       75.0,
+       157.5
+      ],
+      [
+       100.0,
+       22.5
+      ],
+      [
+       100.0,
+       67.5
+      ],
+      [
+       175.0,
+       112.5
+      ],
+      [
+       175.0,
+       157.5
+      ]
+     ],
+     "all_checks_pass": true
+    },
+    {
+     "vials": [
+      [
+       75.0,
+       112.5
+      ],
+      [
+       75.0,
+       157.5
+      ],
+      [
+       100.0,
+       22.5
+      ],
+      [
+       125.0,
+       67.5
+      ],
+      [
+       175.0,
+       112.5
+      ],
+      [
+       175.0,
+       157.5
+      ]
+     ],
+     "all_checks_pass": true
+    }
    ]
   }
  },
- "rigid_head_check": {
-  "events_checked": 124,
-  "events_with_problems": 0,
-  "tightest_pass_mm": {
-   "pipette_bare over park cup": 16.0,
-   "capper over tube rack": 22.0,
-   "pipette_bare over vial holder": 25.0,
-   "capper over vial holder": 44.0
-  },
-  "travel_clearance_mm": {
-   "pipette tip end at travel": 87.0,
-   "electrode cap tips at travel": 86.2,
-   "tallest deck item": 71.0
-  },
-  "hang_mm": {
-   "capper": 16.0,
-   "capper+cap": 35.8,
-   "pipette": 35.0,
-   "pipette_bare": 0.0
-  }
- },
- "rigid_head_problems": [],
- "move_check": {
-  "unstaged": {
-   "fills": 24,
-   "fills_passing": 3,
-   "worst_tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate A #2",
-    "capped_vial": "B"
-   },
-   "worst_carried_cap": {
-    "closest_mm": 12.0,
-    "move": "aspirate A #1",
-    "capped_vial": "B"
-   }
-  },
-  "staged": {
-   "fills": 24,
-   "fills_passing": 24,
-   "worst_tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "worst_carried_cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S1 #1",
-    "capped_vial": "A"
-   }
-  }
- },
- "move_check_keepouts_mm": {
-  "tip": 24.0,
-  "carried cap": 28.0
- },
- "move_check_fills": [
-  {
-   "stock": "A",
-   "well": "S1",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate A #2",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 45.0,
-    "move": "aspirate A #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "A",
-   "well": "S1",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate A #2",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 12.0,
-    "move": "aspirate A #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "A",
-   "well": "S1",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 40.0,
-    "move": "stage A",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "A",
-   "well": "S1",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "aspirate A #1",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 40.0,
-    "move": "stage A",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "A",
-   "well": "S2",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate A #2",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 45.0,
-    "move": "aspirate A #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "A",
-   "well": "S2",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate A #2",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 12.0,
-    "move": "aspirate A #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "A",
-   "well": "S2",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 40.0,
-    "move": "stage A",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "A",
-   "well": "S2",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "aspirate A #1",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 40.0,
-    "move": "stage A",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "A",
-   "well": "S3",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate A #2",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 45.0,
-    "move": "aspirate A #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "A",
-   "well": "S3",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate A #2",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 12.0,
-    "move": "aspirate A #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "A",
-   "well": "S3",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 40.0,
-    "move": "stage A",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "A",
-   "well": "S3",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "aspirate A #1",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 40.0,
-    "move": "stage A",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "B",
-   "well": "S1",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate B #2",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S1 #1",
-    "capped_vial": "A"
-   },
-   "pass": false
-  },
-  {
-   "stock": "B",
-   "well": "S1",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate B #2",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 33.0,
-    "move": "aspirate B #1",
-    "capped_vial": "A"
-   },
-   "pass": false
-  },
-  {
-   "stock": "B",
-   "well": "S1",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S1 #1",
-    "capped_vial": "A"
-   },
-   "pass": true
-  },
-  {
-   "stock": "B",
-   "well": "S1",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "aspirate B #1",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S1 #1",
-    "capped_vial": "A"
-   },
-   "pass": true
-  },
-  {
-   "stock": "B",
-   "well": "S2",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate B #2",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S2 #1",
-    "capped_vial": "A"
-   },
-   "pass": false
-  },
-  {
-   "stock": "B",
-   "well": "S2",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate B #2",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 33.0,
-    "move": "aspirate B #1",
-    "capped_vial": "A"
-   },
-   "pass": false
-  },
-  {
-   "stock": "B",
-   "well": "S2",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S2 #1",
-    "capped_vial": "A"
-   },
-   "pass": true
-  },
-  {
-   "stock": "B",
-   "well": "S2",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "aspirate B #1",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S2 #1",
-    "capped_vial": "A"
-   },
-   "pass": true
-  },
-  {
-   "stock": "B",
-   "well": "S3",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate B #2",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S3 #1",
-    "capped_vial": "A"
-   },
-   "pass": false
-  },
-  {
-   "stock": "B",
-   "well": "S3",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate B #2",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 33.0,
-    "move": "aspirate B #1",
-    "capped_vial": "A"
-   },
-   "pass": false
-  },
-  {
-   "stock": "B",
-   "well": "S3",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S3 #1",
-    "capped_vial": "A"
-   },
-   "pass": true
-  },
-  {
-   "stock": "B",
-   "well": "S3",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "aspirate B #1",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S3 #1",
-    "capped_vial": "A"
-   },
-   "pass": true
-  },
-  {
-   "stock": "C",
-   "well": "S1",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate C #2",
-    "capped_vial": "D"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S1 #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "C",
-   "well": "S1",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate C #1",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 12.0,
-    "move": "aspirate C #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "C",
-   "well": "S1",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S1 #1",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "C",
-   "well": "S1",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "aspirate C #1",
-    "capped_vial": "D"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S1 #1",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "C",
-   "well": "S2",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate C #2",
-    "capped_vial": "D"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S2 #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "C",
-   "well": "S2",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate C #1",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 12.0,
-    "move": "aspirate C #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "C",
-   "well": "S2",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S2 #1",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "C",
-   "well": "S2",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "aspirate C #1",
-    "capped_vial": "D"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S2 #1",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "C",
-   "well": "S3",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate C #2",
-    "capped_vial": "D"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S3 #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "C",
-   "well": "S3",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate C #1",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 12.0,
-    "move": "aspirate C #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "C",
-   "well": "S3",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S3 #1",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "C",
-   "well": "S3",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "aspirate C #1",
-    "capped_vial": "D"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S3 #1",
-    "capped_vial": "B"
-   },
-   "pass": true
-  },
-  {
-   "stock": "D",
-   "well": "S1",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S1 #1",
-    "capped_vial": "C"
-   },
-   "pass": true
-  },
-  {
-   "stock": "D",
-   "well": "S1",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate D #1",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 12.0,
-    "move": "aspirate D #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "D",
-   "well": "S1",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S1 #1",
-    "capped_vial": "C"
-   },
-   "pass": true
-  },
-  {
-   "stock": "D",
-   "well": "S1",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 45.0,
-    "move": "aspirate D #1",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S1 #1",
-    "capped_vial": "C"
-   },
-   "pass": true
-  },
-  {
-   "stock": "D",
-   "well": "S2",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S2 #1",
-    "capped_vial": "C"
-   },
-   "pass": true
-  },
-  {
-   "stock": "D",
-   "well": "S2",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate D #1",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 12.0,
-    "move": "aspirate D #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "D",
-   "well": "S2",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S2 #1",
-    "capped_vial": "C"
-   },
-   "pass": true
-  },
-  {
-   "stock": "D",
-   "well": "S2",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 45.0,
-    "move": "aspirate D #1",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S2 #1",
-    "capped_vial": "C"
-   },
-   "pass": true
-  },
-  {
-   "stock": "D",
-   "well": "S3",
-   "staged": false,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S3 #1",
-    "capped_vial": "C"
-   },
-   "pass": true
-  },
-  {
-   "stock": "D",
-   "well": "S3",
-   "staged": false,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 0.0,
-    "move": "aspirate D #1",
-    "capped_vial": "B"
-   },
-   "carried cap": {
-    "closest_mm": 12.0,
-    "move": "aspirate D #1",
-    "capped_vial": "B"
-   },
-   "pass": false
-  },
-  {
-   "stock": "D",
-   "well": "S3",
-   "staged": true,
-   "decap_before_tip": false,
-   "tip": {
-    "closest_mm": 34.0,
-    "move": "pick up tip",
-    "capped_vial": "A"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S3 #1",
-    "capped_vial": "C"
-   },
-   "pass": true
-  },
-  {
-   "stock": "D",
-   "well": "S3",
-   "staged": true,
-   "decap_before_tip": true,
-   "tip": {
-    "closest_mm": 45.0,
-    "move": "aspirate D #1",
-    "capped_vial": "C"
-   },
-   "carried cap": {
-    "closest_mm": 34.0,
-    "move": "dispense S3 #1",
-    "capped_vial": "C"
-   },
-   "pass": true
-  }
- ]
+ "keepout_note": "capped_vial_keepout.py's 24 mm plan keep-out is height-blind: it was written for the raised on-deck vial, and will still flag passes over the stirred vials that now clear by height."
 }

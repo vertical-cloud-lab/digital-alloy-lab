@@ -306,7 +306,7 @@ all in [`deck_cu.py`](deck_cu.py):
 | Stocks | y 68: 1 M trace-metal HNO₃; 101: ASW; 134: ASW + 10 mg/L S; 167: ASW + 0.1 mg/L S; 200: DI water; 35: spare | **y 233 and 266 stay empty** |
 | Cups | rinse 2, ASW (30, 245); rinse 1, DI (60, 245); park (90, 245) | the ASW rinse is new |
 | Station S4 | (260, 240) | a PTFE blank disk: fixture and carry-over blanks |
-| Tip waste | (385, 150) | moved: the full holder now covers (335, 40) |
+| Tip waste | (387.5, 135) | moved: the full holder now covers (335, 40). Centred on its deck key since 2026-12-01 (was (385, 150)) |
 | Electrode cap | park cup | electrodes 3.0 mm below the skirt, not 4.5, so it hangs 35 mm below the carriage |
 
 The check reruns the aluminum plan's rigid-head rule (whenever one tool is lowered, the other is at
