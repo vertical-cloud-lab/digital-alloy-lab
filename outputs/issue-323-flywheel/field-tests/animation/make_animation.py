@@ -306,7 +306,155 @@ def scene4(fig, u):
     ax2.legend(loc="upper right", fontsize=9.5, frameon=False, labelcolor=INK)
 
 
-SCENES = {1: (14, scene1), 2: (14, scene2), 3: (15, scene3), 4: (13, scene4)}
+# ------------------------------------------------------------------ scene 5
+def scene5(fig, u):
+    import pandas as pd
+    header(fig, "5", "Texture moves stiffness more than composition does",
+           "Structural metals share E/ρ ≈ 24–27 MJ/kg. Grain orientation in the same steel spans 181–234 GPa in-plane.")
+    footer(fig, "orix + Voigt/Reuss/Hill, FFT full-field check (materials-models/, damask/); Materials Project elastic tensors (datasets-ml/)")
+    T = json.loads((FT / "materials-models" / "texture_modulus_results.json").read_text())["Fe"]
+    F = json.loads((FT / "damask" / "fft_homogenization_results.json").read_text())["summary"]
+    rows = [("random", "random", "random"),
+            ("<111>∥ND fibre", "<111>||ND fibre (gamma), 10 deg spread", "<111>||ND fibre (10 deg)"),
+            ("<100>∥ND fibre\n(AM build texture)", "<100>||ND fibre (AM build dir.), 10 deg spread", "<100>||ND fibre (10 deg)")]
+    ax = fig.add_axes([0.17, 0.14, 0.29, 0.66])
+    style(ax)
+    k = min(u / 0.5, 1.0)
+    y = np.arange(len(rows))[::-1]
+    for i, (lab, key, fkey) in enumerate(rows):
+        H = T["textures"][key]["H"]
+        e_in, e_ax = H["E_RD"], H["E_ND_axial"]
+        ax.barh(y[i] + 0.18, e_in * k, height=0.32, color="#257de0")
+        ax.barh(y[i] - 0.18, e_ax * k, height=0.32, color="#f47230")
+        if u > 0.5:
+            ax.text(e_in + 4, y[i] + 0.18, f"{e_in:.0f}", va="center", fontsize=10, color=INK)
+            ax.text(e_ax + 4, y[i] - 0.18, f"{e_ax:.0f}", va="center", fontsize=10, color=INK)
+            fr = [r for r in F if r["texture"] == fkey]
+            if fr and u > 0.65:
+                ax.plot([fr[0]["E_inplane_fft"]], [y[i] + 0.18], "|", ms=16, mew=2.5, color=INK)
+                ax.plot([fr[0]["E_axial_fft"]], [y[i] - 0.18], "|", ms=16, mew=2.5, color=INK)
+    ax.set_yticks(y); ax.set_yticklabels([r[0] for r in rows], fontsize=10, color=INK)
+    ax.set_xlim(0, 320); ax.set_title("Young's modulus of bcc Fe (GPa)", fontsize=10.5, color=INK, loc="left")
+    from matplotlib.patches import Patch
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Patch(color="#257de0", label="in-plane (radial/hoop)"), Patch(color="#f47230", label="axial (disk normal)"),
+                       Line2D([], [], ls="", marker="|", ms=12, mew=2.5, color=INK, label="FFT full-field check")],
+              loc="lower right", fontsize=8.5, frameon=False, labelcolor=INK)
+    ax.grid(axis="y", visible=False)
+    # right: Materials Project E/rho map
+    d = pd.read_csv(FT / "datasets-ml" / "elastic_specific_modulus.csv")
+    ax2 = fig.add_axes([0.57, 0.14, 0.40, 0.66])
+    style(ax2)
+    oth = d[d["category"] == "other"]
+    ax2.scatter(oth["density_g_cm3"], oth["E_over_rho_MJ_per_kg"], s=8, color="#cfcfcf", lw=0, label="other compounds (1,152)")
+    if u > 0.25:
+        met = d[d["category"] == "metal_element"]
+        ax2.scatter(met["density_g_cm3"], met["E_over_rho_MJ_per_kg"], s=46, color="#257de0", edgecolor=SURF, lw=1.2, label="metallic elements")
+        for _, r in met.iterrows():
+            if r["formula"] in ("Fe", "Ti", "Al", "Mg", "Ni", "Be"):
+                dx = -1.0 if r["formula"] == "Be" else 0.25
+                ax2.text(r["density_g_cm3"] + dx, r["E_over_rho_MJ_per_kg"] + 4, r["formula"], fontsize=10, color=INK)
+    if u > 0.45:
+        rf = d[d["category"] == "reinforcement"]
+        ax2.scatter(rf["density_g_cm3"], rf["E_over_rho_MJ_per_kg"], s=46, color="#f47230", edgecolor=SURF, lw=1.2, label="stiff ceramic phases")
+        for _, r in rf.iterrows():
+            if r["formula"] in ("TiB2", "TiC", "Al2O3") or (r["formula"] == "SiC" and r["E_over_rho_MJ_per_kg"] > 136.6):
+                ax2.text(r["density_g_cm3"] + 0.25, r["E_over_rho_MJ_per_kg"] + 4, r["formula"], fontsize=10, color=INK)
+    ax2.axhspan(24, 27.5, color="#efefef", zorder=0)
+    ax2.text(19.8, 7, "band: Fe, Ti, Al, Mg (24–27 MJ/kg)", ha="right", fontsize=9.5, color=INK2)
+    ax2.set_xlim(0, 20); ax2.set_ylim(0, 200)
+    ax2.set_xlabel("density (g/cm³)"); ax2.set_ylabel("specific modulus E/ρ (MJ/kg)")
+    ax2.legend(loc="upper right", fontsize=9, frameon=False, labelcolor=INK)
+    ax2.set_title("DFT (PBE) elastic tensors, Materials Project (de Jong 2015)", fontsize=10, color=INK2, loc="left")
+
+
+# ------------------------------------------------------------------ scene 6
+def scene6(fig, u):
+    import pandas as pd
+    header(fig, "6", "What the open data and ML models can (and can't) see",
+           "Fatigue data reward heat treatment more than cleanliness; universal ML potentials miss steel's modulus by 12–59 %.")
+    footer(fig, "NIMS fatigue (Agrawal 2014), CHGNet / MACE (materials-models/), Fraunhofer unbalance data (Mey 2020), datasets-ml/")
+    # (a) NIMS partial dependence ranges
+    p = pd.read_csv(FT / "datasets-ml" / "nims_inclusion_pdp.csv")
+    rng = p.groupby("feature")["predicted_fatigue_MPa"].agg(lambda x: x.max() - x.min())
+    labels = {"TT": "tempering temperature", "dA": "inclusions dA", "dB": "inclusions dB", "dC": "inclusions dC"}
+    ax = fig.add_axes([0.15, 0.15, 0.17, 0.62])
+    style(ax)
+    order = ["TT", "dA", "dB", "dC"]
+    k = min(u / 0.35, 1.0)
+    yy = np.arange(len(order))[::-1]
+    ax.barh(yy, [rng[o] * k for o in order], color="#257de0", height=0.55)
+    for yv, o in zip(yy, order):
+        if u > 0.35:
+            ax.text(rng[o] * k + 3, yv, f"{rng[o]:.0f} MPa", va="center", fontsize=10, color=INK)
+    ax.set_yticks(yy); ax.set_yticklabels([labels[o] for o in order], fontsize=10, color=INK)
+    ax.set_xlim(0, 190); ax.set_xlabel("swing in predicted fatigue (MPa)")
+    ax.set_title("NIMS steels: 437 heats, R² 0.98", fontsize=10.5, color=INK, loc="left")
+    ax.grid(axis="y", visible=False)
+    # (b) MLIP polycrystal E error
+    M = json.loads((FT / "materials-models" / "mlip_summary.json").read_text())
+    ax2 = fig.add_axes([0.47, 0.15, 0.20, 0.62])
+    style(ax2)
+    names = [M[k_]["label"].replace(" medium", "") for k_ in M]
+    vals = [M[k_]["MAPE_E_VRH_pct"] for k_ in M]
+    fe = [abs(M[k_]["E_VRH_err_pct"]["Fe"]) for k_ in M]
+    kk = min(max(u - 0.25, 0) / 0.35, 1.0)
+    yy2 = np.arange(len(names))[::-1]
+    ax2.barh(yy2 + 0.17, [v * kk for v in vals], height=0.32, color="#257de0", label="mean, 5 solids")
+    ax2.barh(yy2 - 0.17, [v * kk for v in fe], height=0.32, color="#f47230", label="bcc Fe")
+    ax2.axvspan(1, 5, color="#efefef", zorder=0)
+    ax2.set_ylim(yy2[-1] - 0.6, yy2[0] + 0.95)
+    ax2.text(5.5, yy2[0] + 0.55, "← alloying effects: 1–5 %", fontsize=9, color=INK2, va="center")
+    for yv, v, f_ in zip(yy2, vals, fe):
+        if u > 0.6:
+            ax2.text(v + 1.5, yv + 0.17, f"{v:.0f} %", va="center", fontsize=9.5, color=INK)
+            ax2.text(f_ + 1.5, yv - 0.17, f"{f_:.0f} %", va="center", fontsize=9.5, color=INK)
+    ax2.set_yticks(yy2); ax2.set_yticklabels(names, fontsize=10, color=INK)
+    ax2.set_xlim(0, 85); ax2.set_xlabel("|error| in polycrystal Young's modulus (%)")
+    ax2.set_title("ML potentials vs experiment", fontsize=10.5, color=INK, loc="left")
+    ax2.legend(loc="center right", fontsize=8.5, frameon=False, labelcolor=INK)
+    ax2.grid(axis="y", visible=False)
+    # (c) Fraunhofer 1x amplitude vs speed by unbalance level (ordinal ramp)
+    un = pd.read_csv(FT / "datasets-ml" / "unbalance_1x_amplitude.csv")
+    ax3 = fig.add_axes([0.76, 0.15, 0.22, 0.62])
+    style(ax3)
+    ramp_cols = ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0e3d7e"]
+    kk3 = min(max(u - 0.5, 0) / 0.35, 1.0)
+    for lvl, g in un.groupby("unbalance_level"):
+        g = g.sort_values("speed_rpm")
+        n = max(2, int(len(g) * kk3))
+        ax3.plot(g["speed_rpm"].values[:n], g["amp_1x"].values[:n], color=ramp_cols[int(lvl)], lw=2, label=f"level {int(lvl)}")
+    ax3.set_yscale("log"); ax3.set_xlim(600, 2400); ax3.set_ylim(1e-5, 3e-2)
+    ax3.set_xlabel("shaft speed (rpm)"); ax3.set_ylabel("1× vibration amplitude (sensor units)")
+    ax3.set_title("rotor rig, 5 unbalance levels\nbinary 99.2 %, 5-class 78.6 %" if u > 0.85 else "rotor rig, 5 unbalance levels\n ", fontsize=10.5, color=INK, loc="left")
+    ax3.legend(loc="lower right", fontsize=8.5, frameon=False, labelcolor=INK, title="unbalance", title_fontsize=8.5)
+
+
+# ------------------------------------------------------------------ scene 7
+def scene7(fig, u):
+    header(fig, "7", "What the alloy can buy a flywheel rotor",
+           "Ranked by size of effect on the 2.4 t steel-disk baseline. Damping belongs in the stator, not the rotor.")
+    footer(fig, "all numbers from the field tests in outputs/issue-323-flywheel/field-tests/")
+    items = [
+        ("Strength / density", "18Ni(300) vs 4340 at the same size: 58 vs 31 kWh", "but tolerable inclusion √area drops 258 → 44 µm"),
+        ("Cleanliness and NDE", "a 1 mm centre flaw: 2.7–3.7×10⁴ cycles (4340), 3.5×10³ (maraging)", "VIM/VAR/ESR metal, ultrasonic inspection sized to tens of µm"),
+        ("Dimensional stability", "4.3 % retained austenite in 4340 → 0.46 mm radial growth", "10 % asymmetric → G8.3; a −80 °C treatment → G2.8"),
+        ("Through-hardening", "4340: D_I ≈ 168 mm, an oil quench hardens ~83 mm of plate", "a 150 mm disk: only 300M, or 4330V with a water quench"),
+        ("Thermal properties α/k", "1 K across the shaft bows it 7.7 µm ≈ balance grade G4", "Ti-6Al-4V is 4.6× worse than 4340 for the same heat flux"),
+        ("Texture", "in-plane E 181–234 GPa in the same steel", "natural frequencies −8 % to +5 %"),
+        ("Specific stiffness", "Fe–TiB₂: +21 % E/ρ → +10 % bending frequency", "rigid-body modes on magnetic bearings move only 3 %"),
+        ("Rotor damping", "keep it low: a Mn–Cu rotor (η = 0.03) goes unstable above 1.67 ω_n", "put high-damping alloys in bearing supports"),
+    ]
+    n_show = int(np.clip(u / 0.75, 0, 1) * len(items) + 0.999)
+    for i, (head, a, b) in enumerate(items[:n_show]):
+        yv = 0.80 - i * 0.087
+        fig.text(0.07, yv, f"{i + 1}", fontsize=15, color="#257de0", weight="bold", va="top")
+        fig.text(0.10, yv, head, fontsize=13, color=INK, weight="bold", va="top")
+        fig.text(0.34, yv, a, fontsize=12, color=INK, va="top")
+        fig.text(0.34, yv - 0.035, b, fontsize=11, color=INK2, va="top")
+
+
+SCENES = {1: (14, scene1), 2: (14, scene2), 3: (15, scene3), 4: (13, scene4), 5: (13, scene5), 6: (14, scene6), 7: (14, scene7)}
 
 
 def render(scenes, fps, preview, out_stem):
@@ -361,7 +509,7 @@ def render(scenes, fps, preview, out_stem):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--scenes", default="1,2,3,4")
+    ap.add_argument("--scenes", default="1,2,3,4,5,6,7")
     ap.add_argument("--fps", type=int, default=20)
     ap.add_argument("--preview", action="store_true")
     ap.add_argument("--out", default="flywheel_field_tests")
