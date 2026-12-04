@@ -1,0 +1,24 @@
+[
+  {
+    "clip": "clips/rb_module_swap.mp4",
+    "title": "A robot lifts the module out with 0.5 mm to spare",
+    "notes": [
+      "Course idea: hand calc vs. simulation. The collision check (the FCL distance along the planned path) is the simulation; the mobile base's tip factor of 1.9 (the force that would tip or slide the MiR250, over the job's 158 N pull) is a statics hand calc you could do on paper.",
+      "A UR12e arm with a 2F-85 gripper and a D405 camera, on a MiR250 mobile base carrying 131 kg of ballast, lifts the M50 build module out of the printer. The path is planned with IK branches and RRT-Connect, and every frame is checked for collisions with FCL. It passes with no bad frames: 26.0 s of robot time, 0.5 mm minimum clearance (the held module against the Z mounting flange), peak static torque 53 % of wrist 1's limit, payload 3.5 kg. The S25 and L75 modules pass too (0.5 mm; 55 % and 52 % of wrist 1).",
+      "Caveats: the picture is the committed MuJoCo render (ops_module_swap_M50.gif), upscaled; the counters fade in on a timer and aren't tied to frames of the path. Torques are static joint torques with no dynamics. The clearance is measured between CAD meshes, so real part tolerances eat into the 0.5 mm."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/robot/ops_module_swap_M50.gif",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/robot/ops_r6b.md",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/rb_module_swap.py"
+  }
+]
