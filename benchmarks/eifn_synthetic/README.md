@@ -170,6 +170,58 @@ optimizes on `[0, 1]^d`, so unnormalize with `problem.bounds` and pass
 evaluated together. `parent_bounds[k]` and `node_input_bounds[g]` are the boxes to optimize a node's
 input over, and `node_costs` takes either 5 costs (one per group) or 8 (one per scalar node).
 
+## Training data with one entry per node
+
+A GP network with one model per node keeps its training data in two lists with one entry per node.
+`train_X[k]` is node k's input: its x columns, then its parents' outputs. `train_Y[k]` is node k's
+output, with 2 columns for nodes 2, 4 and 5. [`training_data.py`](training_data.py) builds both lists
+from `problem.evaluate(X)`:
+
+```python
+from benchmarks.eifn_synthetic.training_data import node_training_data
+
+X = draw_sobol_samples(problem.feasible_bounds, n=42, q=1).squeeze(-2)  # not problem.bounds
+train_X, train_Y = node_training_data(X, problem.evaluate(X))
+```
+
+| Node | `train_X[k]`: x columns, then parent outputs | `train_Y[k]`: columns of `evaluate(X)` |
+|---|---|---|
+| 1 | x1..x20 (20 columns) | 0 |
+| 2 | x1..x10, node 1 (11) | 1, 2 |
+| 3 | x1..x20, node 2's 2 outputs (22) | 3 |
+| 4 | x1..x20, node 3 (21) | 4, 5 |
+| 5 | node 4's 2 outputs (2) | 6, 7, the objectives |
+
+- **Draw initial designs in `feasible_bounds`.** A Sobol draw in `problem.bounds` puts x1..x10 in
+  `[-5, 5]`, and `evaluate` raises.
+- **The column order is the one each node uses.** The tests check that
+  `problem.evaluate(train_X[k], idx=problem.node_groups[k])` returns `train_Y[k]`.
+- **The problem's structure attributes are per scalar output, not per node.** `parent_nodes`,
+  `active_input_indices`, `node_dims` and `dag` have 8 entries; node k's are at index
+  `problem.node_groups[k][0]`. For a GP network with one GP per scalar output, such as
+  `benchmarks/partial_kgfn/gp_network.py`, `construct_obs_set` gives the 8-entry lists instead.
+
+**Noise.** Adding `N(0, 1)` to every output, which is what the `noisy` option of the campaign script
+in issue #265 does, swamps 5 of the 8 outputs, because their spread over the feasible inputs is
+smaller than 1. The noisy outputs also become the children's inputs. The table gives the held-out
+R² of a `SingleTaskGP` fitted to each node on 42 Sobol inputs, averaged over 5 seeds
+(`python -m benchmarks.eifn_synthetic.training_data`, about 3 minutes on 4 cores):
+
+| Output | Spread (std) | R², no noise | R², `N(0, 1)` | R², 0.1 × spread |
+|---|---|---|---|---|
+| node 1 | 0.060 | −0.20 | −109 | −0.20 |
+| node 2a | 1.71 | 0.89 | 0.66 | 0.87 |
+| node 2b | 1.71 | 0.89 | 0.62 | 0.88 |
+| node 3 | 0.59 | −0.23 | −1.54 | −0.25 |
+| node 4a (= x1) | 0.29 | 1.00 | −4.60 | 0.99 |
+| node 4b | 0.59 | −0.24 | −1.81 | −0.23 |
+| objective 1 | 0.29 | 1.00 | −1.41 | 1.00 |
+| objective 2 | 6.41 | 0.04 | −0.04 | −0.02 |
+
+Noise at 10% of each output's spread leaves R² where it is without noise. Even without noise, 42
+inputs don't let a default `SingleTaskGP` learn nodes 1 and 3, node 4's second output or
+objective 2 (R² near 0).
+
 ## Choices made where the issue left room
 
 - **Multi-objective nodes.** Nodes 2, 4 and 5 are 2-output test functions. Each output is one
@@ -194,7 +246,7 @@ input over, and `node_costs` takes either 5 costs (one per group) or 8 (one per 
 ## Tests
 
 ```bash
-python -m pytest benchmarks/eifn_synthetic -q   # 14 tests, ~10 s
+python -m pytest benchmarks/eifn_synthetic -q   # 26 tests, ~30 s
 ```
 
 The tests cover:
@@ -206,7 +258,10 @@ The tests cover:
 - no input beating the front, and `gen_pareto_set` reaching it;
 - `max_hv` against BoTorch's `Hypervolume`;
 - ZDT4 against its published formula;
-- one constrained EIFN-style qLogEHVI step.
+- one constrained EIFN-style qLogEHVI step;
+- the per-node training data (`test_training_data.py`): shapes, each node's `train_X` giving its
+  `train_Y`, agreement with `construct_obs_set`, noisy outputs reaching the children, and a GP fit on
+  each node.
 
 The last test needed a one-line fix in `benchmarks/partial_kgfn/gp_network.py`.
 `MultivariateNormalNetwork.rsample` expanded the inputs with sizes of 1 instead of -1, so any MC
