@@ -1,0 +1,41 @@
+{
+  "skill_name": "agent-work-case-study",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Make a flow-chart case study of one student's work with the agent in vertical-cloud-lab/caliber from July to November 2026, for a talk slide.",
+      "expected_output": "One Markdown page with a Mermaid flowchart whose node IDs match a node-by-node record of dates, people, verbatim linked quotes and what the agent produced, checked by check_quotes.py with 0 problems.",
+      "files": [],
+      "expectations": [
+        "Runs scripts/timeline.py with --bot-replies and reads the full threads around each event",
+        "Uses the six node types with their Mermaid shapes, and every edge names a defined node",
+        "Puts only verbatim text in quote marks, each with its link on the same line",
+        "Runs scripts/check_quotes.py and reports 0 problems",
+        "Replaces partner-company and facility staff names with roles",
+        "Reports an expired Actions log (HTTP 410) as expired instead of guessing its contents"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Where did the agent or a prompt go wrong in the atomizer post-mortem thread? List the dead ends and corrections, with who caught each one.",
+      "expected_output": "A list of dead-end and correction nodes, each with the date, who caught it, a verbatim linked quote and the fix.",
+      "files": [],
+      "expectations": [
+        "Separates failures that had nothing to do with wording (credits, HTTP 429, token expiry) from wrong answers",
+        "Names who caught each error, quoting the comment",
+        "Does not count an untagged note to the agent as an ask"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write a short methods-section paragraph on how the lab used the agent for the EDS work, from the record only.",
+      "expected_output": "A paragraph whose every factual claim links to a comment, commit or run, with model and effort taken from run logs that were read, and with anything still missing stated.",
+      "files": [],
+      "expectations": [
+        "Cites a run log only if it was read",
+        "Takes the model and effort from the logs, not from memory",
+        "States what is still missing or untested"
+      ]
+    }
+  ]
+}
