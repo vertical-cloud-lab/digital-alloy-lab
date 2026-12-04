@@ -9,7 +9,7 @@ Committed (PR 294, 555a01d, desktop-lpbf/analysis/out/fea/fea.json case "6", fea
 The pictures are the committed mode-1 renders c6a/c6b_bridge_mode1.png with their header,
 colour bar and undeformed wireframe removed. The oscillation is schematic: each render is
 warped horizontally by (s - 1) * D * w(x, y), s = cos(wt), where w is a smooth weight
-(0 at the post feet, 1 on the plate, cantilever-shaped in between) and D the render's own
+(0 at the post feet, 1 on the plate, linear along each post) and D the render's own
 plate offset in px; s = 0.25 + 0.75 cos(wt) runs from the committed render (s = 1) to
 half of its mirror (s = -0.5), to keep the warp small. Amplitude is arbitrary; the two panels cycle 4 : 7 per loop (~ 74 : 128 Hz).
 """
@@ -81,9 +81,9 @@ def prep(p):
             pts.append((x + dx, y + dy)); vals.append(0.0)
     for x, y in p["plate"]:
         pts.append((x, y)); vals.append(1.0)
-    for (xf, yf), (xt, yt) in zip(p["feet"], p["tops"]):   # guided-cantilever shape along posts
+    for (xf, yf), (xt, yt) in zip(p["feet"], p["tops"]):   # linear along posts (matches the renders' bent posts best)
         for xi in (0.2, 0.4, 0.6, 0.8):
-            pts.append((xf + xi * (xt - xf), yf + xi * (yt - yf))); vals.append(3 * xi**2 - 2 * xi**3)
+            pts.append((xf + xi * (xt - xf), yf + xi * (yt - yf))); vals.append(xi)
     rbf = tps(np.array(pts, float), np.array(vals))
     yy, xx = np.mgrid[R0:R1, C0:C1]
     w = rbf(np.c_[xx.ravel(), yy.ravel()]).reshape(xx.shape)
@@ -128,7 +128,9 @@ if __name__ == "__main__":
     update(0)
     fig.savefig("/tmp/st_bridge_mode_check.png", dpi=DPI)
     update(NF // 8)
-    fig.savefig("/tmp/st_bridge_mode_check2.png", dpi=DPI); print("posters /tmp/st_bridge_mode_check*.png")
+    fig.savefig("/tmp/st_bridge_mode_check2.png", dpi=DPI)
+    update(14)
+    fig.savefig("/tmp/st_bridge_mode_check3.png", dpi=DPI); print("posters /tmp/st_bridge_mode_check*.png")
     if "--poster-only" in sys.argv:
         sys.exit()
     anim = FuncAnimation(fig, update, frames=NF, blit=True)
