@@ -109,7 +109,8 @@
       "pocket_top_z_mm": 5.6,
       "gcode_minutes_after_layer_1_starts": 851,
       "slice_elapsed_h": 14.31,
-      "insert": "14 magnets, 4 x 2 mm (B08), two per lid, same pole up"
+      "insert": "14 magnets, 4 x 2 mm (B08), two per lid, same pole up",
+      "due_at_observed_pace_utc": "about 14:10 on 2026-12-04 (07:10 in Provo): 851 min x 1.019 after layer 1"
     },
     "after_pause_1_min": 743,
     "studio_estimated_finish_utc": "02:07-02:13 on 2026-12-05 (Studio's Device page), not counting the time spent paused"
@@ -253,23 +254,23 @@
     ],
     [
       "00:14:16",
-      "layer 2 (layer 1 took 29.9 min; the G-code says 29)"
+      "layer 2 (the G-code: 00:13, 3.0 % behind)"
     ],
     [
       "00:14:29",
       "layer 2 frame"
     ],
     [
-      "00:34:13",
-      "layer 3 (the G-code: 00:33:24)"
+      "00:34:03",
+      "layer 3 (the G-code: 00:33, 1.3 % behind)"
     ],
     [
-      "00:54:09",
-      "layer 4 (the G-code: 00:52:24)"
+      "00:53:58",
+      "layer 4 (the G-code: 00:52, 2.3 % behind)"
     ],
     [
-      "01:14:07",
-      "layer 5 (the G-code: 01:12:24), about 2 % behind"
+      "01:13:56",
+      "layer 5 (the G-code: 01:12, 1.7 % behind)"
     ],
     [
       "01:14:14",
@@ -277,15 +278,15 @@
     ],
     [
       "01:33:55",
-      "layer 6 (the G-code: 01:32:24)"
+      "layer 6 (the G-code: 01:32, 1.4 % behind)"
     ],
     [
-      "01:49:02",
-      "layer 7"
+      "01:48:51",
+      "layer 7 (the G-code: 01:47, 1.2 % behind)"
     ],
     [
-      "02:04:07",
-      "layer 8 (the G-code: 02:01:24), 2.0 % behind"
+      "02:03:56",
+      "layer 8 (the G-code: 02:01, 1.8 % behind)"
     ],
     [
       "02:04:20",
@@ -293,23 +294,47 @@
     ],
     [
       "02:19:17",
-      "layer 9"
+      "layer 9 (the G-code: 02:16, 1.9 % behind)"
     ],
     [
       "02:34:37",
-      "layer 10"
+      "layer 10 (the G-code: 02:31, 1.9 % behind)"
     ],
     [
       "02:49:56",
-      "layer 11"
+      "layer 11 (the G-code: 02:46, 1.9 % behind)"
     ],
     [
       "03:05:03",
-      "layer 12 (the G-code: 03:01:24), 1.9 % behind"
+      "layer 12 (the G-code: 03:01, 1.9 % behind)"
     ],
     [
       "03:05:17",
       "layer 12 frame"
+    ],
+    [
+      "03:20:11",
+      "layer 13 (the G-code: 03:16, 1.8 % behind)"
+    ],
+    [
+      "03:35:16",
+      "layer 14 (the G-code: 03:31, 1.7 % behind)"
+    ],
+    [
+      "03:44:14",
+      "layer 14 frame; the watch ends"
+    ],
+    [
+      "03:45:00",
+      "screen recording stopped"
+    ],
+    [
+      "03:45:18",
+      "Studio logged out"
+    ],
+    [
+      "03:45:34",
+      "Studio closed; its config, caches and the raw recording deleted"
     ]
   ],
   "notes": [
@@ -325,8 +350,120 @@
     "studio_estimated_finish_utc": "02:16 on 2026-12-05, not counting the pause"
   },
   "watching": {
-    "how": "Studio's Device page, live view; screen OCR every 10 s (tesseract), a camera frame at each stage or layer change and every 5 min; thread polled",
-    "until_utc": "about 04:15, the job's 6 h limit",
+    "how": "Studio's Device page, live view; screen OCR every 10 s (tesseract), a camera frame at each stage or layer change and every 5 min; the thread polled every 60 s",
+    "from_utc": "2026-12-03T23:25:32Z",
+    "until_utc": "2026-12-04T03:44:14Z",
+    "seen": "every piece flat and clean through layer 14 (z 1.4): no lifting, stringing or blobs, no new dialog or HMS alert; left nozzle 250 °C and bed 70 °C throughout after the start",
+    "pace": "layer 1 took 29.9 min (the G-code: 29); layers 2-14 took 15-20 min each, as the G-code says; 1.7-1.9 % behind the G-code from layer 7 on",
+    "frames": [
+      "layer1-234442Z.jpg",
+      "layer2-001429Z.jpg",
+      "layer5-011414Z.jpg",
+      "layer8-020420Z.jpg",
+      "layer12-030517Z.jpg",
+      "layer14-034414Z.jpg"
+    ],
     "replies_during_print": []
-  }
+  },
+  "layers": [
+    {
+      "layer": 1,
+      "z_mm": 0.1,
+      "start_utc": "23:44:24",
+      "gcode_utc": "23:44",
+      "behind_pct": null
+    },
+    {
+      "layer": 2,
+      "z_mm": 0.2,
+      "start_utc": "00:14:16",
+      "gcode_utc": "00:13",
+      "behind_pct": 3.0
+    },
+    {
+      "layer": 3,
+      "z_mm": 0.3,
+      "start_utc": "00:34:03",
+      "gcode_utc": "00:33",
+      "behind_pct": 1.3
+    },
+    {
+      "layer": 4,
+      "z_mm": 0.4,
+      "start_utc": "00:53:58",
+      "gcode_utc": "00:52",
+      "behind_pct": 2.3
+    },
+    {
+      "layer": 5,
+      "z_mm": 0.5,
+      "start_utc": "01:13:56",
+      "gcode_utc": "01:12",
+      "behind_pct": 1.7
+    },
+    {
+      "layer": 6,
+      "z_mm": 0.6,
+      "start_utc": "01:33:55",
+      "gcode_utc": "01:32",
+      "behind_pct": 1.4
+    },
+    {
+      "layer": 7,
+      "z_mm": 0.7,
+      "start_utc": "01:48:51",
+      "gcode_utc": "01:47",
+      "behind_pct": 1.2
+    },
+    {
+      "layer": 8,
+      "z_mm": 0.8,
+      "start_utc": "02:03:56",
+      "gcode_utc": "02:01",
+      "behind_pct": 1.8
+    },
+    {
+      "layer": 9,
+      "z_mm": 0.9,
+      "start_utc": "02:19:17",
+      "gcode_utc": "02:16",
+      "behind_pct": 1.9
+    },
+    {
+      "layer": 10,
+      "z_mm": 1.0,
+      "start_utc": "02:34:37",
+      "gcode_utc": "02:31",
+      "behind_pct": 1.9
+    },
+    {
+      "layer": 11,
+      "z_mm": 1.1,
+      "start_utc": "02:49:56",
+      "gcode_utc": "02:46",
+      "behind_pct": 1.9
+    },
+    {
+      "layer": 12,
+      "z_mm": 1.2,
+      "start_utc": "03:05:03",
+      "gcode_utc": "03:01",
+      "behind_pct": 1.9
+    },
+    {
+      "layer": 13,
+      "z_mm": 1.3,
+      "start_utc": "03:20:11",
+      "gcode_utc": "03:16",
+      "behind_pct": 1.8
+    },
+    {
+      "layer": 14,
+      "z_mm": 1.4,
+      "start_utc": "03:35:16",
+      "gcode_utc": "03:31",
+      "behind_pct": 1.7
+    }
+  ],
+  "after_this_run": "Nobody watches the print after 03:44 UTC. At 03:45 the run logged Studio out (Home, account menu, Log out), closed it, and deleted its config folder (~/.config/BambuStudio, which holds the printers' LAN access codes) and its web-view cache and storage. The screen recording (2 fps, 22:39:04 to 03:45:00) was deleted unpublished, because its login stretch shows the account's e-mail and this run had no tool to cut that out and no token to upload a video."
 }

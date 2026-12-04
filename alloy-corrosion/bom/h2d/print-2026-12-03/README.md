@@ -43,7 +43,7 @@ marked on the layer slider. *Print plate* sent that file as it is, so nothing wa
 
 The G-code puts the pause about 14.2 h after layer 1 starts. On 1 Dec this H2D ran 7 % behind its
 estimate. Layer 1 started at 23:44:24 UTC, so the pause should come between about 06:55 and 07:55
-in Provo on Thursday 4 Dec (13:55–14:55 UTC). Follow
+in Provo on Thursday 4 Dec (13:55–14:55 UTC); at the pace seen through layer 14, at about 07:10. Follow
 [the H2D plate's pause steps](../README.md): a 4 × 2 mm magnet (B08) in each pocket, two per lid,
 **same pole up in every lid**, each fixed with a small drop of cyanoacrylate. Wipe off any PETG string
 or blob hanging from the nozzle, then press *Resume*. The print then needs about 12.4 h more, or about
@@ -68,3 +68,42 @@ Layer 1 started at 23:44:24 UTC, 18.9 min after Send. Before it, the printer che
 foreign objects, changed filament, calibrated the flow, cleaned the nozzle, levelled the bed and ran
 its vibration compensation. The bed is up at the nozzle here, and the textured PEI plate's
 PLA/ABS/PETG label shows at its right edge.
+
+## Watching, 23:25 to 03:44 UTC
+
+| Layer | z (mm) | Started (UTC) | The G-code says | Behind |
+| --- | --- | --- | --- | --- |
+| 1 | 0.1 | 23:44:24 | 23:44 |  |
+| 2 | 0.2 | 00:14:16 | 00:13 | 3.0 % |
+| 3 | 0.3 | 00:34:03 | 00:33 | 1.3 % |
+| 4 | 0.4 | 00:53:58 | 00:52 | 2.3 % |
+| 5 | 0.5 | 01:13:56 | 01:12 | 1.7 % |
+| 6 | 0.6 | 01:33:55 | 01:32 | 1.4 % |
+| 7 | 0.7 | 01:48:51 | 01:47 | 1.2 % |
+| 8 | 0.8 | 02:03:56 | 02:01 | 1.8 % |
+| 9 | 0.9 | 02:19:17 | 02:16 | 1.9 % |
+| 10 | 1.0 | 02:34:37 | 02:31 | 1.9 % |
+| 11 | 1.1 | 02:49:56 | 02:46 | 1.9 % |
+| 12 | 1.2 | 03:05:03 | 03:01 | 1.9 % |
+| 13 | 1.3 | 03:20:11 | 03:16 | 1.8 % |
+| 14 | 1.4 | 03:35:16 | 03:31 | 1.7 % |
+
+| Layer 2, 00:14 | Layer 5, 01:14 | Layer 8, 02:04 |
+| --- | --- | --- |
+| ![](layer2-001429Z.jpg) | ![](layer5-011414Z.jpg) | ![](layer8-020420Z.jpg) |
+
+| Layer 12, 03:05 | Layer 14, 03:44 |
+| --- | --- |
+| ![](layer12-030517Z.jpg) | ![](layer14-034414Z.jpg) |
+
+Through layer 14 (z 1.4) every piece stayed flat and clean, with no lifting, strings or blobs, and no
+dialog or HMS alert came up. The left nozzle held 250 °C and the bed 70 °C. Layers 2 to 14 each took as
+long as the G-code says; layer 1 took 29.9 min against 29, so the print runs 1.7–1.9 % behind. At
+that pace the magnet pause comes at about **14:10 UTC, 07:10 in Provo on 4 Dec**. Layer times came from
+reading Studio's job panel every 10 s.
+
+The watch ended at 03:44 UTC, ahead of the run's six-hour limit, and nobody watches the print after
+that. Check on it with Bambu Handy or Studio's Device page, logged in to the lab account. Studio was
+logged out and closed on the runner, and its config folder (which holds the printers' LAN access codes)
+and its caches were deleted. The screen recording was deleted without being published: its login stretch shows the
+account's e-mail, and this run had no tool to cut that out and no token to upload a video.
