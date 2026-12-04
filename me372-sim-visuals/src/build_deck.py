@@ -72,6 +72,7 @@ function show(k){
   i=Math.max(0,Math.min(slides.length-1,k));
   slides.forEach((s,j)=>{s.classList.toggle('active',j===i);const v=s.querySelector('video');
     if(v){if(j===i){v.currentTime=0;v.play().catch(()=>{});}else{v.pause();}}});
+  const h=slides[i].querySelector('h2'); if(h){let fs=64; h.style.fontSize=fs+'px'; while(h.scrollWidth>h.clientWidth&&fs>52){fs-=2; h.style.fontSize=fs+'px';}}
   const a=slides[i].querySelector('aside.notes');
   notes.innerHTML=`<div class="n">${i+1} / ${slides.length}</div>`+(a?a.innerHTML:'');
   history.replaceState(null,'','#'+(i+1));

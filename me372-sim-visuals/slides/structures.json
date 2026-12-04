@@ -1,130 +1,130 @@
 [
- {
-  "clip": "clips/st_gantry_modes.mp4",
-  "title": "Bolted joints drop the gantry's first mode below 60 Hz",
-  "notes": [
-   "Course idea: modes and boundary-condition assumptions: modelling the same frame's joints as bonded or as bolted springs moves its first natural frequency by up to 30 %.",
-   "Mode 1 is a side-to-side sway of the scan head along the cross-beams. Bonded (all members fused into one mesh): 61.9 Hz. Each bolted T-slot bracket as springs (1-10 kN·m/rad, 10-50 kN/mm), feet fixed: 43.9-54.4 Hz, under the 60 Hz target (34.1 Hz with the feet on a bolted plate). Two more diagonals, stiffer brace ends and thick foot plates bring it back to 62.0 Hz.",
-   "Frequencies are the committed CalculiX 3D results (struct-joints.json, PR 294); the joint stiffnesses are literature estimates and a tap test of the built frame is still planned. The drawn shape is schematic: a 2D portal-frame beam model solved in numpy (posts at ±266 mm, beam at z 484 mm, 7.1 kg head and lens at mid-span, an assumed 30x30 aluminium profile, 3 kN·m/rad joint springs); its own frequencies are not used. Motion is magnified and slowed about 55x, keeping the ratio (9:7 cycles per loop, about 61.9:48.8 Hz)."
-  ],
-  "sources": [
-   {
-    "path": "desktop-lpbf/fast-track/analysis/out/fea/struct-joints.json",
-    "pr": 294,
-    "commit": "555a01d"
-   },
-   {
-    "path": "desktop-lpbf/fast-track/analysis/out/fea/struct.md",
-    "pr": 294,
-    "commit": "555a01d"
-   },
-   {
-    "path": "desktop-lpbf/fast-track/analysis/fea/ft_joints.py",
-    "pr": 294,
-    "commit": "555a01d"
-   }
-  ],
-  "script": "me372-sim-visuals/src/st_gantry_modes.py"
- },
- {
-  "clip": "clips/st_vacuum.mp4",
-  "title": "Roark's plate formula matches the window FEA within 9 %",
-  "notes": [
-   "Course idea: hand calc vs. FEA: one Roark formula for a simply supported circular plate predicts the vacuum window's peak stress within 9 % and its sag within 1 % of the 3D FEA.",
-   "As the chamber pumps down to 101.3 kPa of net pressure, the Ø50.8 × 8 mm fused-silica laser window in the lid bows into the chamber. At full vacuum: peak stress 1.08 MPa (Roark) vs 1.18 MPa (FEA, max principal); sag 0.73 vs 0.74 µm. Safety factor about 45 against the 52.4 MPa abraded strength, so a 2.4-2.9 mm window would do.",
-   "FEA: CalculiX C3D10, 16,253 nodes, the window alone, simply supported on a Ø48 ring (an unclamped O-ring), linear static; the counters scale linearly with pressure from the committed full-vacuum values. The Roark sag (0.73 µm) is computed in the script (E 72.7 GPa, ν 0.16, Corning 7980), not committed; the drawn shape is the Kirchhoff plate solution, magnified 8000x. The FEA's peak sits at the rim by the support ring, while Roark's is at the centre: a thick plate (t/2a = 0.17) on a line support, which Kirchhoff theory does not capture. The rest of the chamber (frame and lid: 28.8 MPa peak, 62 µm) is in fea.md, not in this clip."
-  ],
-  "sources": [
-   {
-    "path": "desktop-lpbf/analysis/out/fea/fea.json",
-    "pr": 294,
-    "commit": "555a01d"
-   },
-   {
-    "path": "desktop-lpbf/analysis/out/fea/fea.md",
-    "pr": 294,
-    "commit": "555a01d"
-   }
-  ],
-  "script": "me372-sim-visuals/src/st_vacuum.py"
- },
- {
-  "clip": "clips/st_chamber.mp4",
-  "title": "Chamber under full vacuum: safety factor 9.6 against yield",
-  "notes": [
-   "Course idea: boundary-condition assumptions: with the lid bonded on (this clip) the chamber peaks at 28.8 MPa and 62 µm; left open, with the lid only a 5.9 kN load on its land (case 1), it peaks at 53.9 MPa and 208 µm. How the lid is tied to the walls roughly halves the stress.",
-   "The committed von Mises render of the frame, floor plate and lid under full vacuum (deformation ×500) fades in as the pressure difference ramps to 101.3 kPa, while the peak stress counts up to 28.8 MPa and the largest displacement to 62 µm: a safety factor of 9.6 on 6061-T6 yield (276 MPa), 3.8 on the welded heat-affected zone (110 MPa), Goodman 5.1.",
-   "CalculiX C3D10, 280,819 nodes, linear static; four leg pads fixed; lid and floor plate bonded to the frame (the real lid sits on an O-ring and screws, so the truth lies between cases 1 and 1b); door, window, dose and camera covers enter as loads round their flanges. The peak is a local hot spot at the inlet slot's round end on the back wall (x 60, z 8 mm): the 99.5th percentile is 9.6 MPa and the render's colour bar stops at 11.6 MPa. The colour fading in with pressure is a presentation device: the render is the full-vacuum result (its ×500 deformed shape shows at every frame), and the counters scale it linearly. fea.md gives no flat-wall hand calc for the chamber, so none is shown."
-  ],
-  "sources": [
-   {
-    "path": "desktop-lpbf/analysis/out/fea/fea.json",
-    "pr": 294,
-    "commit": "555a01d"
-   },
-   {
-    "path": "desktop-lpbf/analysis/out/fea/fea.md",
-    "pr": 294,
-    "commit": "555a01d"
-   },
-   {
-    "path": "desktop-lpbf/analysis/out/fea/c1b_chamber_lid_vm.png",
-    "pr": 294,
-    "commit": "555a01d"
-   },
-   {
-    "path": "desktop-lpbf/analysis/out/fea/c1_chamber_vm.png",
-    "pr": 294,
-    "commit": "555a01d"
-   }
-  ],
-  "script": "me372-sim-visuals/src/st_chamber.py"
- },
- {
-  "clip": "clips/st_cup_fillet.mp4",
-  "title": "Rounding the floor corner to R6 cuts peak stress 30 %",
-  "notes": [
-   "Course idea: Kt: a sharp inside corner concentrates stress; turning the same corner to a 6 mm radius lowers the floor's peak from 87 to 61 MPa under the same load, a ratio of 1.43.",
-   "The atomizer collection cup's floor-to-wall corner (half-section) rounds from a sharp welded corner to a turned R6 fillet while the peak stress falls from 87 MPa (0.82 of yield there) to 61 MPa, with 816 g of hot shot in the cup. The fillet is why the floor became a turned 316L end cap.",
-   "Both peaks are thermal stresses from CalculiX axisymmetric (CAX6) runs of the hot pile: the 87 MPa sharp corner is from the design history in the README; the R6 case is B_hot_60s, 60.8 MPa at r 31.8, z -244 mm, where 316L yields at 161 MPa. The section is a schematic close-up (1.65 mm wall, 8 mm floor), and the frames between sharp and R6 are a morph between the two results, not computed at intermediate radii. Kt is not shown: the committed hand-calc nominal stresses (floor plate 3.08 MPa simply supported, 1.87 MPa fixed edge) are for the 0.12 MPa pressure case, not this thermal load. A truly sharp corner is a singularity in FEA, so the 87 MPa peak depends on the mesh."
-  ],
-  "sources": [
-   {
-    "path": "atomizer-collection-cup/README.md",
-    "pr": 302,
-    "commit": "05ee31b"
-   },
-   {
-    "path": "atomizer-collection-cup/analysis/out/structural_summary.md",
-    "pr": 302,
-    "commit": "05ee31b"
-   },
-   {
-    "path": "atomizer-collection-cup/analysis/out/structural_summary.json",
-    "pr": 302,
-    "commit": "05ee31b"
-   },
-   {
-    "path": "atomizer-collection-cup/analysis/structural.py",
-    "pr": 302,
-    "commit": "05ee31b"
-   },
-   {
-    "path": "atomizer-collection-cup/analysis/axifea.py",
-    "pr": 302,
-    "commit": "05ee31b"
-   },
-   {
-    "path": "atomizer-collection-cup/params.py",
-    "pr": 302,
-    "commit": "05ee31b"
-   },
-   {
-    "path": "atomizer-collection-cup/analysis/out/handcalcs.md",
-    "pr": 302,
-    "commit": "05ee31b"
-   }
-  ],
-  "script": "me372-sim-visuals/src/st_cup_fillet.py"
- }
+  {
+    "clip": "clips/st_gantry_modes.mp4",
+    "title": "Bolted joints drop the gantry's first mode below 60 Hz",
+    "notes": [
+      "Course idea: modes and boundary-condition assumptions: modelling the same frame's joints as bonded or as bolted springs moves its first natural frequency by up to 30 %.",
+      "Mode 1 is a side-to-side sway of the scan head along the cross-beams. Bonded (all members fused into one mesh): 61.9 Hz. Each bolted T-slot bracket as springs (1-10 kN·m/rad, 10-50 kN/mm), feet fixed: 43.9-54.4 Hz, under the 60 Hz target (34.1 Hz with the feet on a bolted plate). Two more diagonals, stiffer brace ends and thick foot plates bring it back to 62.0 Hz.",
+      "Frequencies are the committed CalculiX 3D results (struct-joints.json, PR 294); the joint stiffnesses are literature estimates and a tap test of the built frame is still planned. The drawn shape is schematic: a 2D portal-frame beam model solved in numpy (posts at ±266 mm, beam at z 484 mm, 7.1 kg head and lens at mid-span, an assumed 30x30 aluminium profile, 3 kN·m/rad joint springs); its own frequencies are not used. Motion is magnified and slowed about 55x, keeping the ratio (9:7 cycles per loop, about 61.9:48.8 Hz)."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/fast-track/analysis/out/fea/struct-joints.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/fast-track/analysis/out/fea/struct.md",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/fast-track/analysis/fea/ft_joints.py",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/st_gantry_modes.py"
+  },
+  {
+    "clip": "clips/st_vacuum.mp4",
+    "title": "Roark's formula matches the window FEA within 9 %",
+    "notes": [
+      "Course idea: hand calc vs. FEA: one Roark formula for a simply supported circular plate predicts the vacuum window's peak stress within 9 % and its sag within 1 % of the 3D FEA.",
+      "As the chamber pumps down to 101.3 kPa of net pressure, the Ø50.8 × 8 mm fused-silica laser window in the lid bows into the chamber. At full vacuum: peak stress 1.08 MPa (Roark) vs 1.18 MPa (FEA, max principal); sag 0.73 vs 0.74 µm. Safety factor about 45 against the 52.4 MPa abraded strength, so a 2.4-2.9 mm window would do.",
+      "FEA: CalculiX C3D10, 16,253 nodes, the window alone, simply supported on a Ø48 ring (an unclamped O-ring), linear static; the counters scale linearly with pressure from the committed full-vacuum values. The Roark sag (0.73 µm) is computed in the script (E 72.7 GPa, ν 0.16, Corning 7980), not committed; the drawn shape is the Kirchhoff plate solution, magnified 8000x. The FEA's peak sits at the rim by the support ring, while Roark's is at the centre: a thick plate (t/2a = 0.17) on a line support, which Kirchhoff theory does not capture. The rest of the chamber (frame and lid: 28.8 MPa peak, 62 µm) is in fea.md, not in this clip."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.md",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/st_vacuum.py"
+  },
+  {
+    "clip": "clips/st_chamber.mp4",
+    "title": "Full vacuum stresses the chamber to a tenth of yield",
+    "notes": [
+      "Course idea: boundary-condition assumptions: with the lid bonded on (this clip) the chamber peaks at 28.8 MPa and 62 µm; left open, with the lid only a 5.9 kN load on its land (case 1), it peaks at 53.9 MPa and 208 µm. How the lid is tied to the walls roughly halves the stress.",
+      "The committed von Mises render of the frame, floor plate and lid under full vacuum (deformation ×500) fades in as the pressure difference ramps to 101.3 kPa, while the peak stress counts up to 28.8 MPa and the largest displacement to 62 µm: a safety factor of 9.6 on 6061-T6 yield (276 MPa), 3.8 on the welded heat-affected zone (110 MPa), Goodman 5.1.",
+      "CalculiX C3D10, 280,819 nodes, linear static; four leg pads fixed; lid and floor plate bonded to the frame (the real lid sits on an O-ring and screws, so the truth lies between cases 1 and 1b); door, window, dose and camera covers enter as loads round their flanges. The peak is a local hot spot at the inlet slot's round end on the back wall (x 60, z 8 mm): the 99.5th percentile is 9.6 MPa and the render's colour bar stops at 11.6 MPa. The colour fading in with pressure is a presentation device: the render is the full-vacuum result (its ×500 deformed shape shows at every frame), and the counters scale it linearly. fea.md gives no flat-wall hand calc for the chamber, so none is shown."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.md",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/c1b_chamber_lid_vm.png",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/c1_chamber_vm.png",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/st_chamber.py"
+  },
+  {
+    "clip": "clips/st_cup_fillet.mp4",
+    "title": "Rounding the floor corner to R6 cuts peak stress 30 %",
+    "notes": [
+      "Course idea: Kt: a sharp inside corner concentrates stress; turning the same corner to a 6 mm radius lowers the floor's peak from 87 to 61 MPa under the same load, a ratio of 1.43.",
+      "The atomizer collection cup's floor-to-wall corner (half-section) rounds from a sharp welded corner to a turned R6 fillet while the peak stress falls from 87 MPa (0.82 of yield there) to 61 MPa, with 816 g of hot shot in the cup. The fillet is why the floor became a turned 316L end cap.",
+      "Both peaks are thermal stresses from CalculiX axisymmetric (CAX6) runs of the hot pile: the 87 MPa sharp corner is from the design history in the README; the R6 case is B_hot_60s, 60.8 MPa at r 31.8, z -244 mm, where 316L yields at 161 MPa. The section is a schematic close-up (1.65 mm wall, 8 mm floor), and the frames between sharp and R6 are a morph between the two results, not computed at intermediate radii. Kt is not shown: the committed hand-calc nominal stresses (floor plate 3.08 MPa simply supported, 1.87 MPa fixed edge) are for the 0.12 MPa pressure case, not this thermal load. A truly sharp corner is a singularity in FEA, so the 87 MPa peak depends on the mesh."
+    ],
+    "sources": [
+      {
+        "path": "atomizer-collection-cup/README.md",
+        "pr": 302,
+        "commit": "05ee31b"
+      },
+      {
+        "path": "atomizer-collection-cup/analysis/out/structural_summary.md",
+        "pr": 302,
+        "commit": "05ee31b"
+      },
+      {
+        "path": "atomizer-collection-cup/analysis/out/structural_summary.json",
+        "pr": 302,
+        "commit": "05ee31b"
+      },
+      {
+        "path": "atomizer-collection-cup/analysis/structural.py",
+        "pr": 302,
+        "commit": "05ee31b"
+      },
+      {
+        "path": "atomizer-collection-cup/analysis/axifea.py",
+        "pr": 302,
+        "commit": "05ee31b"
+      },
+      {
+        "path": "atomizer-collection-cup/params.py",
+        "pr": 302,
+        "commit": "05ee31b"
+      },
+      {
+        "path": "atomizer-collection-cup/analysis/out/handcalcs.md",
+        "pr": 302,
+        "commit": "05ee31b"
+      }
+    ],
+    "script": "me372-sim-visuals/src/st_cup_fillet.py"
+  }
 ]
