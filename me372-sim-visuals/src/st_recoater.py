@@ -1,4 +1,4 @@
-"""st_recoater_zarm: recoater carriage block + arm + blade holder, first layout vs as built (case 4).
+"""st_recoater: recoater carriage block + arm + blade holder, first layout vs as built (case 4).
 
 Committed (PR 294, 555a01d, desktop-lpbf/analysis/out/fea/fea.json case "4", fea.md):
   6061-T6, CalculiX C3D10. Spreading load 10 N up + 10 N drag (-x) on the holder's bottom face;
@@ -74,8 +74,8 @@ def update(i):
 
 if __name__ == "__main__":
     update(NF - 1)
-    fig.savefig("/tmp/st_recoater_zarm_check.png", dpi=DPI); print("poster /tmp/st_recoater_zarm_check.png")
+    fig.savefig("/tmp/st_recoater_check.png", dpi=DPI); print("poster /tmp/st_recoater_check.png")
     if "--poster-only" in sys.argv:
         sys.exit()
     anim = FuncAnimation(fig, update, frames=NF)
-    save_clip(anim, "st_recoater_zarm")
+    save_clip(anim, "st_recoater")

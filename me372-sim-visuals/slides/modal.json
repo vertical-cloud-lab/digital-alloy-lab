@@ -25,5 +25,37 @@
       }
     ],
     "script": "me372-sim-visuals/src/st_gantry_modes.py"
+  },
+  {
+    "clip": "clips/st_bridge_mode.mp4",
+    "title": "Redesign lifts the bridge's mode 1 past 100 Hz",
+    "notes": [
+      "Course idea: modes. The same first mode (the optics bridge swaying sideways on its four posts) sits at 74 Hz in the first layout and at 128 Hz as built, and only the as-built bridge clears the 100 Hz target.",
+      "CalculiX 2.21 modal analysis (C3D10, hmax 10 mm, SPOOLES) of the bridge plate and four posts in 6061-T6, post feet fixed, with the galvo/lens (3.1 kg), shutter (1.2 kg) and collimator (0.5 kg) as rigid masses at their centres of mass (6.9 kg of optics). First layout (15 mm plate, 40x40x4 posts, 64,271 nodes): f1-f6 = 74, 80, 130, 146, 314, 414 Hz, FAIL; as built in lpbf_low.py (133,809 nodes): 128, 141, 226, 240, 487, 536 Hz, pass. In mode 1 the galvo translates along -x (0.92 of the peak motion as built). The criterion is f1 > 100 Hz (60 Hz minimum) so that building and VLM vibration don't excite the galvo; the gravity sag at the lens bore also drops from 15.7 to 5.0 um.",
+      "Caveats: the motion is schematic. Each clip panel is the committed mode-1 render (deformation x5 and x10; its header, colour bar and undeformed wireframe removed) warped sideways by a smooth weight (0 at the feet, 1 on the plate) times cos(wt), swinging from the render to half of its mirror; the amplitude is arbitrary and the 4:7 cycle ratio only approximates 74:128 Hz. The first-layout render's own header reads 79 Hz, the value of an earlier run (model 9f45d80, fea.md's mesh check); 74 Hz is the 2026-11-23 result in fea.json and fea.md."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.md",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/c6a_bridge_mode1.png",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/c6b_bridge_mode1.png",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/st_bridge_mode.py"
   }
 ]

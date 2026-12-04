@@ -1,27 +1,5 @@
 [
   {
-    "clip": "clips/st_vacuum.mp4",
-    "title": "Roark's formula matches the window FEA within 9 %",
-    "notes": [
-      "Course idea: hand calc vs. FEA: one Roark formula for a simply supported circular plate predicts the vacuum window's peak stress within 9 % and its sag within 1 % of the 3D FEA.",
-      "As the chamber pumps down to 101.3 kPa of net pressure, the Ø50.8 × 8 mm fused-silica laser window in the lid bows into the chamber. At full vacuum: peak stress 1.08 MPa (Roark) vs 1.18 MPa (FEA, max principal); sag 0.73 vs 0.74 µm. Safety factor about 45 against the 52.4 MPa abraded strength, so a 2.4-2.9 mm window would do.",
-      "FEA: CalculiX C3D10, 16,253 nodes, the window alone, simply supported on a Ø48 ring (an unclamped O-ring), linear static; the counters scale linearly with pressure from the committed full-vacuum values. The Roark sag (0.73 µm) is computed in the script (E 72.7 GPa, ν 0.16, Corning 7980), not committed; the drawn shape is the Kirchhoff plate solution, magnified 8000x. The FEA's peak sits at the rim by the support ring, while Roark's is at the centre: a thick plate (t/2a = 0.17) on a line support, which Kirchhoff theory does not capture. The rest of the chamber (frame and lid: 28.8 MPa peak, 62 µm) is in fea.md, not in this clip."
-    ],
-    "sources": [
-      {
-        "path": "desktop-lpbf/analysis/out/fea/fea.json",
-        "pr": 294,
-        "commit": "555a01d"
-      },
-      {
-        "path": "desktop-lpbf/analysis/out/fea/fea.md",
-        "pr": 294,
-        "commit": "555a01d"
-      }
-    ],
-    "script": "me372-sim-visuals/src/st_vacuum.py"
-  },
-  {
     "clip": "clips/st_chamber.mp4",
     "title": "Full vacuum stresses the chamber to a tenth of yield",
     "notes": [
@@ -54,24 +32,14 @@
     "script": "me372-sim-visuals/src/st_chamber.py"
   },
   {
-    "clip": "clips/st_recoater_zarm.mp4",
-    "title": "Recoater redesign cut blade sag from 28 to 5 µm",
+    "clip": "clips/st_vacuum.mp4",
+    "title": "Roark's formula matches the window FEA within 9 %",
     "notes": [
-      "Course idea: Kt / stress concentration — in both layouts the peak (magenta dot) sits at the re-entrant corner where the arm meets the blade holder; the first layout funnels the load through a narrow neck, the as-built one joins the holder directly to the block, and the 50 N hit's safety factor rises from 3.7 to 24.",
-      "CalculiX C3D10, 6061-T6 (yield 276 MPa). Spreading load 10 N up + 10 N drag on the holder's bottom face; hit 50 N on its front end; carriage face fixed in y and z, nut bore in x. First layout (114,961 nodes): 13.1 MPa peak von Mises and 28.1 µm blade deflection while spreading, 75.1 MPa in the hit (SF 3.7). As built in lpbf_low.py (300,172 nodes): 2.1 MPa and 5.1 µm, 11.4 MPa in the hit (SF 24.1).",
-      "Caveats: the criterion is < 5 µm blade deflection while spreading, so the as-built 5.1 µm is just over it and fea.md still marks both layouts FAIL (as built grew from 3.4 µm when the blade widened to ±50 mm). The two renders use different colour scales (0–13.1 vs 0–2.1 MPa) and deformation scales (×500 vs ×2000). The load ramp and colour fade are a presentation device: the solve is linear static, so the counters just scale with load. The Z lift arm (case 5: 2.8 MPa, SF 98, plate tilt 7.0 µm over Ø50, pass) is not shown."
+      "Course idea: hand calc vs. FEA: one Roark formula for a simply supported circular plate predicts the vacuum window's peak stress within 9 % and its sag within 1 % of the 3D FEA.",
+      "As the chamber pumps down to 101.3 kPa of net pressure, the Ø50.8 × 8 mm fused-silica laser window in the lid bows into the chamber. At full vacuum: peak stress 1.08 MPa (Roark) vs 1.18 MPa (FEA, max principal); sag 0.73 vs 0.74 µm. Safety factor about 45 against the 52.4 MPa abraded strength, so a 2.4-2.9 mm window would do.",
+      "FEA: CalculiX C3D10, 16,253 nodes, the window alone, simply supported on a Ø48 ring (an unclamped O-ring), linear static; the counters scale linearly with pressure from the committed full-vacuum values. The Roark sag (0.73 µm) is computed in the script (E 72.7 GPa, ν 0.16, Corning 7980), not committed; the drawn shape is the Kirchhoff plate solution, magnified 8000x. The FEA's peak sits at the rim by the support ring, while Roark's is at the centre: a thick plate (t/2a = 0.17) on a line support, which Kirchhoff theory does not capture. The rest of the chamber (frame and lid: 28.8 MPa peak, 62 µm) is in fea.md, not in this clip."
     ],
     "sources": [
-      {
-        "path": "desktop-lpbf/analysis/out/fea/c4a_recoater_vm.png",
-        "pr": 294,
-        "commit": "555a01d"
-      },
-      {
-        "path": "desktop-lpbf/analysis/out/fea/c4b_recoater_vm.png",
-        "pr": 294,
-        "commit": "555a01d"
-      },
       {
         "path": "desktop-lpbf/analysis/out/fea/fea.json",
         "pr": 294,
@@ -83,7 +51,7 @@
         "commit": "555a01d"
       }
     ],
-    "script": "me372-sim-visuals/src/st_recoater_zarm.py"
+    "script": "me372-sim-visuals/src/st_vacuum.py"
   },
   {
     "clip": "clips/st_lid.mp4",
@@ -116,5 +84,64 @@
       }
     ],
     "script": "me372-sim-visuals/src/st_lid.py"
+  },
+  {
+    "clip": "clips/st_recoater.mp4",
+    "title": "Recoater redesign cut blade sag from 28 to 5 µm",
+    "notes": [
+      "Course idea: Kt / stress concentration — in both layouts the peak (magenta dot) sits at the re-entrant corner where the arm meets the blade holder; the first layout funnels the load through a narrow neck, the as-built one joins the holder directly to the block, and the 50 N hit's safety factor rises from 3.7 to 24.",
+      "CalculiX C3D10, 6061-T6 (yield 276 MPa). Spreading load 10 N up + 10 N drag on the holder's bottom face; hit 50 N on its front end; carriage face fixed in y and z, nut bore in x. First layout (114,961 nodes): 13.1 MPa peak von Mises and 28.1 µm blade deflection while spreading, 75.1 MPa in the hit (SF 3.7). As built in lpbf_low.py (300,172 nodes): 2.1 MPa and 5.1 µm, 11.4 MPa in the hit (SF 24.1).",
+      "Caveats: the criterion is < 5 µm blade deflection while spreading, so the as-built 5.1 µm is just over it and fea.md still marks both layouts FAIL (as built grew from 3.4 µm when the blade widened to ±50 mm). The two renders use different colour scales (0–13.1 vs 0–2.1 MPa) and deformation scales (×500 vs ×2000). The load ramp and colour fade are a presentation device: the solve is linear static, so the counters just scale with load. The Z lift arm (case 5: 2.8 MPa, SF 98, plate tilt 7.0 µm over Ø50, pass) is not shown."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/fea/c4a_recoater_vm.png",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/c4b_recoater_vm.png",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.md",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/st_recoater.py"
+  },
+  {
+    "clip": "clips/st_zarm.mp4",
+    "title": "The Z arm is sized by stiffness: SF 98, tilt 7 µm",
+    "notes": [
+      "Course idea: boundary-condition assumptions. The carriage face is held fixed, so the 7.0 µm tilt is the arm alone; the carriage, rail and actuator add their own compliance. With a safety factor of 98 on yield, stiffness (the 10 µm tilt limit), not strength, is the requirement that sizes this part.",
+      "Z lift arm as built (lpbf_low.py), 6061-T6, CalculiX, 16,985 nodes. Load: 50 N down plus 10 N sideways at the rod bore; carriage face fixed. Peak von Mises 2.8 MPa (SF 98 on the 276 MPa yield), rod sag 5.5 µm, plate tilt 140 µrad, which is 7.0 µm across the Ø50 build plate, against a 10 µm limit: pass.",
+      "Caveats: linear static, so the field and every counter scale with load; the load ramp and the colour fading in are a presentation device. The picture is the committed render c5_zarm_vm.png (deformation ×1000) with its small labels replaced by large ones. fea.md's solver check on the same part (16,887 nodes) gives a 2.95 vs 2.90 MPa peak and 7.03 µm tilt either way."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/fea/c5_zarm_vm.png",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.md",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/st_zarm.py"
   }
 ]
