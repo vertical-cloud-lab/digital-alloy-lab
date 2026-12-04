@@ -1,0 +1,313 @@
+row,family,oof_RF,oof_GB
+0,"maraging-type (Ni >= 10, Co >= 5 at%)",2397.2,2388.3
+1,stainless (Cr >= 10 at%),1351.6,1359.9
+2,"maraging-type (Ni >= 10, Co >= 5 at%)",1675.3,1720.1
+3,"maraging-type (Ni >= 10, Co >= 5 at%)",2411.1,2514.3
+4,"maraging-type (Ni >= 10, Co >= 5 at%)",2398.4,2350.7
+5,stainless (Cr >= 10 at%),1328.2,1343.2
+6,"maraging-type (Ni >= 10, Co >= 5 at%)",2340.3,2520.3
+7,stainless (Cr >= 10 at%),1242.0,1245.3
+8,stainless (Cr >= 10 at%),1238.0,1167.0
+9,stainless (Cr >= 10 at%),1319.9,1297.2
+10,"maraging-type (Ni >= 10, Co >= 5 at%)",2392.3,2363.5
+11,"maraging-type (Ni >= 10, Co >= 5 at%)",2422.9,2427.7
+12,stainless (Cr >= 10 at%),1379.8,1330.2
+13,"maraging-type (Ni >= 10, Co >= 5 at%)",2304.5,2418.4
+14,stainless (Cr >= 10 at%),1306.3,1301.2
+15,stainless (Cr >= 10 at%),1341.7,1327.1
+16,"maraging-type (Ni >= 10, Co >= 5 at%)",2354.0,2415.2
+17,stainless (Cr >= 10 at%),1325.3,1329.3
+18,"maraging-type (Ni >= 10, Co >= 5 at%)",1282.4,1307.0
+19,stainless (Cr >= 10 at%),1174.9,1174.3
+20,"maraging-type (Ni >= 10, Co >= 5 at%)",2326.5,2396.0
+21,"maraging-type (Ni >= 10, Co >= 5 at%)",2270.9,2405.9
+22,stainless (Cr >= 10 at%),1370.3,1420.4
+23,stainless (Cr >= 10 at%),1412.9,1395.1
+24,stainless (Cr >= 10 at%),1294.8,1280.0
+25,stainless (Cr >= 10 at%),1324.5,1309.9
+26,stainless (Cr >= 10 at%),1753.4,1795.2
+27,"maraging-type (Ni >= 10, Co >= 5 at%)",1453.9,1477.0
+28,stainless (Cr >= 10 at%),1549.1,1553.2
+29,stainless (Cr >= 10 at%),1451.3,1463.1
+30,"maraging-type (Ni >= 10, Co >= 5 at%)",2134.0,2355.9
+31,stainless (Cr >= 10 at%),1503.8,1534.0
+32,stainless (Cr >= 10 at%),1466.0,1472.1
+33,stainless (Cr >= 10 at%),1739.0,1818.4
+34,stainless (Cr >= 10 at%),1309.2,1303.6
+35,stainless (Cr >= 10 at%),1687.5,1787.1
+36,stainless (Cr >= 10 at%),1199.4,1192.5
+37,stainless (Cr >= 10 at%),1255.8,1242.5
+38,stainless (Cr >= 10 at%),1398.2,1384.9
+39,stainless (Cr >= 10 at%),1297.9,1306.9
+40,stainless (Cr >= 10 at%),1349.3,1341.0
+41,stainless (Cr >= 10 at%),1418.1,1450.9
+42,"maraging-type (Ni >= 10, Co >= 5 at%)",1630.4,1794.4
+43,stainless (Cr >= 10 at%),1198.0,1183.4
+44,stainless (Cr >= 10 at%),1341.6,1325.6
+45,stainless (Cr >= 10 at%),1305.2,1299.8
+46,stainless (Cr >= 10 at%),1226.5,1196.5
+47,stainless (Cr >= 10 at%),1369.7,1337.0
+48,"maraging-type (Ni >= 10, Co >= 5 at%)",1776.8,2007.9
+49,"maraging-type (Ni >= 10, Co >= 5 at%)",1539.7,1397.4
+50,stainless (Cr >= 10 at%),1193.8,1179.6
+51,stainless (Cr >= 10 at%),1389.3,1418.1
+52,stainless (Cr >= 10 at%),1274.5,1257.2
+53,other high Co/Ni (secondary hardening),1608.8,1615.2
+54,stainless (Cr >= 10 at%),1371.9,1365.8
+55,"maraging-type (Ni >= 10, Co >= 5 at%)",1516.2,1385.1
+56,"maraging-type (Ni >= 10, Co >= 5 at%)",1496.7,1503.6
+57,stainless (Cr >= 10 at%),1339.6,1343.7
+58,"maraging-type (Ni >= 10, Co >= 5 at%)",1618.3,1583.7
+59,stainless (Cr >= 10 at%),1240.7,1219.0
+60,stainless (Cr >= 10 at%),1364.9,1374.5
+61,stainless (Cr >= 10 at%),1522.1,1562.5
+62,stainless (Cr >= 10 at%),1352.3,1417.2
+63,"maraging-type (Ni >= 10, Co >= 5 at%)",1261.6,1304.8
+64,stainless (Cr >= 10 at%),1363.6,1362.1
+65,stainless (Cr >= 10 at%),1301.4,1265.5
+66,other high Co/Ni (secondary hardening),1388.7,1414.6
+67,stainless (Cr >= 10 at%),1320.5,1318.1
+68,stainless (Cr >= 10 at%),1310.4,1307.2
+69,stainless (Cr >= 10 at%),1424.9,1476.7
+70,stainless (Cr >= 10 at%),1451.1,1444.3
+71,stainless (Cr >= 10 at%),1315.6,1323.5
+72,stainless (Cr >= 10 at%),1319.4,1233.3
+73,stainless (Cr >= 10 at%),1488.5,1513.9
+74,stainless (Cr >= 10 at%),1319.1,1311.0
+75,stainless (Cr >= 10 at%),1330.8,1341.7
+76,stainless (Cr >= 10 at%),1371.9,1422.0
+77,other high Co/Ni (secondary hardening),1571.2,1583.2
+78,stainless (Cr >= 10 at%),1407.5,1378.8
+79,"maraging-type (Ni >= 10, Co >= 5 at%)",1476.9,1563.0
+80,stainless (Cr >= 10 at%),1534.9,1598.4
+81,"maraging-type (Ni >= 10, Co >= 5 at%)",1468.2,1504.5
+82,stainless (Cr >= 10 at%),1199.9,1183.0
+83,"maraging-type (Ni >= 10, Co >= 5 at%)",1516.7,1584.1
+84,stainless (Cr >= 10 at%),1348.3,1363.9
+85,other high Co/Ni (secondary hardening),1521.0,1495.6
+86,stainless (Cr >= 10 at%),1457.5,1543.2
+87,stainless (Cr >= 10 at%),1283.5,1301.1
+88,stainless (Cr >= 10 at%),1293.1,1263.1
+89,"maraging-type (Ni >= 10, Co >= 5 at%)",1251.2,1268.7
+90,stainless (Cr >= 10 at%),1345.1,1321.6
+91,stainless (Cr >= 10 at%),1297.4,1285.2
+92,stainless (Cr >= 10 at%),1346.1,1344.3
+93,"maraging-type (Ni >= 10, Co >= 5 at%)",1442.2,1446.2
+94,stainless (Cr >= 10 at%),1331.6,1303.4
+95,stainless (Cr >= 10 at%),1168.4,1194.3
+96,stainless (Cr >= 10 at%),1348.0,1357.4
+97,other high Co/Ni (secondary hardening),1522.0,1543.2
+98,stainless (Cr >= 10 at%),1334.2,1332.0
+99,stainless (Cr >= 10 at%),1362.8,1366.9
+100,"maraging-type (Ni >= 10, Co >= 5 at%)",1813.3,1640.1
+101,stainless (Cr >= 10 at%),1312.8,1289.5
+102,stainless (Cr >= 10 at%),1317.2,1323.2
+103,stainless (Cr >= 10 at%),1350.6,1365.9
+104,stainless (Cr >= 10 at%),1315.5,1288.4
+105,"maraging-type (Ni >= 10, Co >= 5 at%)",1320.1,1298.4
+106,"maraging-type (Ni >= 10, Co >= 5 at%)",1319.9,1204.8
+107,"maraging-type (Ni >= 10, Co >= 5 at%)",1387.0,1367.6
+108,stainless (Cr >= 10 at%),1286.6,1309.3
+109,stainless (Cr >= 10 at%),1358.2,1384.9
+110,"maraging-type (Ni >= 10, Co >= 5 at%)",1416.0,1328.8
+111,stainless (Cr >= 10 at%),1332.6,1329.7
+112,stainless (Cr >= 10 at%),1318.7,1389.6
+113,stainless (Cr >= 10 at%),1343.1,1346.2
+114,stainless (Cr >= 10 at%),1195.3,1203.1
+115,stainless (Cr >= 10 at%),1292.8,1276.3
+116,stainless (Cr >= 10 at%),1328.1,1343.0
+117,stainless (Cr >= 10 at%),1351.7,1332.6
+118,"maraging-type (Ni >= 10, Co >= 5 at%)",1420.7,1478.6
+119,"maraging-type (Ni >= 10, Co >= 5 at%)",1333.4,1366.5
+120,stainless (Cr >= 10 at%),1176.7,1157.9
+121,stainless (Cr >= 10 at%),1377.8,1411.8
+122,other high Co/Ni (secondary hardening),1523.8,1500.9
+123,"maraging-type (Ni >= 10, Co >= 5 at%)",1152.5,1068.5
+124,"maraging-type (Ni >= 10, Co >= 5 at%)",1093.3,1110.4
+125,other high Co/Ni (secondary hardening),1498.5,1480.5
+126,"maraging-type (Ni >= 10, Co >= 5 at%)",1729.8,1745.6
+127,"maraging-type (Ni >= 10, Co >= 5 at%)",1255.2,1321.2
+128,other high Co/Ni (secondary hardening),1398.2,1396.6
+129,stainless (Cr >= 10 at%),1381.8,1386.1
+130,"maraging-type (Ni >= 10, Co >= 5 at%)",1751.4,1759.1
+131,"maraging-type (Ni >= 10, Co >= 5 at%)",1300.9,1267.5
+132,"maraging-type (Ni >= 10, Co >= 5 at%)",1079.8,1075.5
+133,stainless (Cr >= 10 at%),1232.7,1198.2
+134,"maraging-type (Ni >= 10, Co >= 5 at%)",1779.7,1792.9
+135,"maraging-type (Ni >= 10, Co >= 5 at%)",1723.6,1773.4
+136,"maraging-type (Ni >= 10, Co >= 5 at%)",1768.0,1762.0
+137,"maraging-type (Ni >= 10, Co >= 5 at%)",1770.6,1767.1
+138,"maraging-type (Ni >= 10, Co >= 5 at%)",1756.2,1755.0
+139,stainless (Cr >= 10 at%),1399.8,1422.0
+140,"maraging-type (Ni >= 10, Co >= 5 at%)",1743.2,1762.5
+141,"maraging-type (Ni >= 10, Co >= 5 at%)",1585.0,1566.6
+142,stainless (Cr >= 10 at%),1213.8,1185.1
+143,"maraging-type (Ni >= 10, Co >= 5 at%)",1154.6,1132.2
+144,other high Co/Ni (secondary hardening),1219.0,1203.9
+145,stainless (Cr >= 10 at%),1383.6,1393.0
+146,"maraging-type (Ni >= 10, Co >= 5 at%)",1445.3,1432.0
+147,"maraging-type (Ni >= 10, Co >= 5 at%)",1233.7,1140.9
+148,stainless (Cr >= 10 at%),1281.9,1238.7
+149,"maraging-type (Ni >= 10, Co >= 5 at%)",1187.1,1120.5
+150,"maraging-type (Ni >= 10, Co >= 5 at%)",1132.0,1025.0
+151,"maraging-type (Ni >= 10, Co >= 5 at%)",1236.3,1211.9
+152,stainless (Cr >= 10 at%),1264.4,1275.9
+153,"maraging-type (Ni >= 10, Co >= 5 at%)",1114.5,1004.2
+154,other high Co/Ni (secondary hardening),1365.0,1379.4
+155,"maraging-type (Ni >= 10, Co >= 5 at%)",1468.3,1284.0
+156,other high Co/Ni (secondary hardening),1521.1,1540.8
+157,stainless (Cr >= 10 at%),1375.5,1395.2
+158,"maraging-type (Ni >= 10, Co >= 5 at%)",1426.5,1448.8
+159,other high Co/Ni (secondary hardening),1604.9,1779.2
+160,"maraging-type (Ni >= 10, Co >= 5 at%)",1243.1,1184.9
+161,stainless (Cr >= 10 at%),1219.8,1157.9
+162,other high Co/Ni (secondary hardening),1422.2,1437.1
+163,stainless (Cr >= 10 at%),1206.7,1148.4
+164,stainless (Cr >= 10 at%),1203.9,1191.7
+165,other high Co/Ni (secondary hardening),1540.9,1594.2
+166,other high Co/Ni (secondary hardening),1550.9,1552.4
+167,"maraging-type (Ni >= 10, Co >= 5 at%)",1192.1,1109.1
+168,stainless (Cr >= 10 at%),1228.2,1212.3
+169,other high Co/Ni (secondary hardening),1528.8,1532.2
+170,other high Co/Ni (secondary hardening),1535.8,1494.5
+171,"maraging-type (Ni >= 10, Co >= 5 at%)",1259.1,1207.0
+172,other high Co/Ni (secondary hardening),1422.8,1394.3
+173,other high Co/Ni (secondary hardening),1534.8,1525.6
+174,stainless (Cr >= 10 at%),1142.3,1120.6
+175,other high Co/Ni (secondary hardening),1512.7,1603.4
+176,stainless (Cr >= 10 at%),1140.1,1126.3
+177,stainless (Cr >= 10 at%),1525.9,1561.4
+178,other high Co/Ni (secondary hardening),1357.2,1308.7
+179,other high Co/Ni (secondary hardening),1486.1,1500.9
+180,stainless (Cr >= 10 at%),1337.3,1342.8
+181,stainless (Cr >= 10 at%),1329.8,1269.7
+182,stainless (Cr >= 10 at%),1335.6,1332.3
+183,stainless (Cr >= 10 at%),1317.8,1306.2
+184,stainless (Cr >= 10 at%),1307.4,1305.3
+185,stainless (Cr >= 10 at%),1305.2,1284.8
+186,stainless (Cr >= 10 at%),1302.1,1290.0
+187,stainless (Cr >= 10 at%),1321.6,1315.6
+188,stainless (Cr >= 10 at%),1319.7,1322.5
+189,stainless (Cr >= 10 at%),1351.2,1346.9
+190,other high Co/Ni (secondary hardening),1458.2,1473.3
+191,stainless (Cr >= 10 at%),1321.1,1319.0
+192,stainless (Cr >= 10 at%),1292.5,1280.4
+193,stainless (Cr >= 10 at%),1293.4,1286.1
+194,stainless (Cr >= 10 at%),1309.9,1323.7
+195,stainless (Cr >= 10 at%),1298.5,1311.1
+196,stainless (Cr >= 10 at%),1298.9,1309.7
+197,other high Co/Ni (secondary hardening),1423.9,1399.2
+198,stainless (Cr >= 10 at%),1307.0,1325.2
+199,stainless (Cr >= 10 at%),1198.7,1105.1
+200,stainless (Cr >= 10 at%),1169.5,1142.0
+201,stainless (Cr >= 10 at%),1289.0,1263.6
+202,stainless (Cr >= 10 at%),1267.2,1157.3
+203,stainless (Cr >= 10 at%),1207.8,1196.8
+204,stainless (Cr >= 10 at%),1306.3,1292.0
+205,stainless (Cr >= 10 at%),1558.6,1550.1
+206,stainless (Cr >= 10 at%),1216.6,1164.4
+207,stainless (Cr >= 10 at%),1279.3,1257.0
+208,other high Co/Ni (secondary hardening),1680.1,1678.5
+209,other high Co/Ni (secondary hardening),1373.6,1361.0
+210,stainless (Cr >= 10 at%),1333.2,1328.3
+211,stainless (Cr >= 10 at%),1181.0,1167.1
+212,stainless (Cr >= 10 at%),1202.7,1246.1
+213,stainless (Cr >= 10 at%),1190.0,1181.5
+214,stainless (Cr >= 10 at%),1261.1,1268.4
+215,other high Co/Ni (secondary hardening),1443.6,1468.2
+216,other high Co/Ni (secondary hardening),1450.0,1440.6
+217,stainless (Cr >= 10 at%),1201.0,1237.8
+218,stainless (Cr >= 10 at%),1193.6,1173.0
+219,stainless (Cr >= 10 at%),1209.7,1264.6
+220,stainless (Cr >= 10 at%),1268.9,1357.0
+221,stainless (Cr >= 10 at%),1172.6,1150.4
+222,stainless (Cr >= 10 at%),1185.7,1188.8
+223,stainless (Cr >= 10 at%),1194.2,1205.6
+224,stainless (Cr >= 10 at%),1193.3,1185.4
+225,stainless (Cr >= 10 at%),1179.3,1187.9
+226,stainless (Cr >= 10 at%),1194.2,1214.6
+227,other high Co/Ni (secondary hardening),1351.3,1401.3
+228,stainless (Cr >= 10 at%),1186.6,1170.9
+229,stainless (Cr >= 10 at%),1218.9,1228.1
+230,other high Co/Ni (secondary hardening),1787.0,1848.8
+231,stainless (Cr >= 10 at%),1178.7,1151.1
+232,stainless (Cr >= 10 at%),1241.8,1232.5
+233,stainless (Cr >= 10 at%),1232.6,1261.0
+234,other high Co/Ni (secondary hardening),1706.2,1696.5
+235,stainless (Cr >= 10 at%),1133.9,1111.0
+236,other high Co/Ni (secondary hardening),1283.0,1267.3
+237,stainless (Cr >= 10 at%),1128.3,1135.5
+238,other high Co/Ni (secondary hardening),1138.7,1158.4
+239,stainless (Cr >= 10 at%),1276.6,1236.2
+240,other high Co/Ni (secondary hardening),1362.8,1338.3
+241,other high Co/Ni (secondary hardening),1417.2,1388.0
+242,stainless (Cr >= 10 at%),1184.3,1118.2
+243,other high Co/Ni (secondary hardening),1671.8,1756.9
+244,stainless (Cr >= 10 at%),1330.5,1346.8
+245,other high Co/Ni (secondary hardening),1727.1,1818.3
+246,other high Co/Ni (secondary hardening),1900.1,1997.7
+247,other high Co/Ni (secondary hardening),1388.4,1358.1
+248,stainless (Cr >= 10 at%),1200.2,1141.1
+249,other high Co/Ni (secondary hardening),1419.3,1442.7
+250,other high Co/Ni (secondary hardening),1566.7,1591.6
+251,other high Co/Ni (secondary hardening),1734.6,1710.3
+252,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1539.1,1704.1
+253,stainless (Cr >= 10 at%),1603.1,1678.1
+254,other high Co/Ni (secondary hardening),1337.1,1295.3
+255,other high Co/Ni (secondary hardening),1337.0,1388.0
+256,other high Co/Ni (secondary hardening),1722.9,1738.4
+257,other high Co/Ni (secondary hardening),1363.6,1375.3
+258,other high Co/Ni (secondary hardening),1689.8,1739.3
+259,other high Co/Ni (secondary hardening),1561.3,1595.2
+260,"maraging-type (Ni >= 10, Co >= 5 at%)",1574.2,1473.8
+261,other high Co/Ni (secondary hardening),1619.8,1711.1
+262,other high Co/Ni (secondary hardening),1608.9,1568.4
+263,other high Co/Ni (secondary hardening),1203.8,1167.9
+264,other high Co/Ni (secondary hardening),1095.0,1048.6
+265,other high Co/Ni (secondary hardening),1177.9,1120.9
+266,other high Co/Ni (secondary hardening),1103.8,1055.7
+267,other high Co/Ni (secondary hardening),1142.3,1134.7
+268,other high Co/Ni (secondary hardening),1613.2,1578.6
+269,other high Co/Ni (secondary hardening),1265.8,1274.2
+270,other high Co/Ni (secondary hardening),1382.5,1407.1
+271,other high Co/Ni (secondary hardening),1325.3,1205.5
+272,other high Co/Ni (secondary hardening),1310.6,1281.9
+273,other high Co/Ni (secondary hardening),1764.5,1818.8
+274,other high Co/Ni (secondary hardening),1597.7,1530.0
+275,other high Co/Ni (secondary hardening),1641.5,1653.5
+276,other high Co/Ni (secondary hardening),1296.3,1310.8
+277,other high Co/Ni (secondary hardening),1225.6,1203.4
+278,other high Co/Ni (secondary hardening),1239.4,1264.4
+279,other high Co/Ni (secondary hardening),1641.1,1640.6
+280,other high Co/Ni (secondary hardening),1259.5,1264.6
+281,other high Co/Ni (secondary hardening),1383.9,1397.5
+282,other high Co/Ni (secondary hardening),1236.1,1222.0
+283,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1743.6,1822.7
+284,other high Co/Ni (secondary hardening),1277.9,1303.4
+285,other high Co/Ni (secondary hardening),1391.9,1300.3
+286,other high Co/Ni (secondary hardening),1212.6,1198.9
+287,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1686.6,1647.9
+288,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1711.6,1736.9
+289,other high Co/Ni (secondary hardening),1424.2,1433.0
+290,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1613.9,1560.8
+291,other high Co/Ni (secondary hardening),1247.9,1244.6
+292,other high Co/Ni (secondary hardening),1459.3,1415.5
+293,other high Co/Ni (secondary hardening),1507.2,1522.3
+294,other high Co/Ni (secondary hardening),1236.2,1198.1
+295,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1736.2,1764.2
+296,other high Co/Ni (secondary hardening),1797.3,1824.8
+297,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1766.0,1741.6
+298,other high Co/Ni (secondary hardening),1365.2,1352.9
+299,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1703.0,1727.6
+300,other high Co/Ni (secondary hardening),1358.5,1336.4
+301,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1711.3,1712.0
+302,other high Co/Ni (secondary hardening),1667.3,1669.7
+303,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1702.0,1754.9
+304,stainless (Cr >= 10 at%),1192.3,1095.6
+305,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1611.7,1591.6
+306,other high Co/Ni (secondary hardening),1225.6,1219.6
+307,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1618.9,1641.3
+308,other high Co/Ni (secondary hardening),1207.2,1058.6
+309,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1616.2,1557.5
+310,"Cr-Mo-V(-Co) tool-steel type (Ni, Co < 5, Cr < 10 at%)",1705.1,1731.4
+311,other high Co/Ni (secondary hardening),1562.5,1512.3

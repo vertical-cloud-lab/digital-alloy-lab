@@ -1,0 +1,138 @@
+{
+ "rows_total": 1545,
+ "rows_RT_with_YS": 722,
+ "by_test": {
+  "C": 435,
+  "T": 287
+ },
+ "specific_YS_kNm_per_kg_T": {
+  "n": 287,
+  "median": 67.46987951807229,
+  "p90": 142.62500000000006,
+  "max": 209.85915492957747,
+  "by_phase_median": {
+   "BCC": 109.2,
+   "FCC": 47.3,
+   "other": 75.2
+  },
+  "n_above_250": 0
+ },
+ "specific_YS_kNm_per_kg_C": {
+  "n": 435,
+  "median": 171.14754098360658,
+  "p90": 266.75931528662426,
+  "max": 422.98245614035085,
+  "by_phase_median": {
+   "BCC": 152.7,
+   "FCC": 39.8,
+   "other": 188.9
+  },
+  "n_above_250": 61
+ },
+ "top10_tension_specific_YS": [
+  {
+   "FORMULA": "Al0.476 Co0.476 Cr0.476 Fe0.476 Ni1",
+   "phase": "other",
+   "rho": 7.1,
+   "YS": 1490.0,
+   "spec_YS": 209.86,
+   "elong": 16.0
+  },
+  {
+   "FORMULA": "Al0.286 Cr0.343 Fe1 Mn0.657 Ni0.571",
+   "phase": "FCC",
+   "rho": 7.2,
+   "YS": 1400.0,
+   "spec_YS": 194.44,
+   "elong": 5.83
+  },
+  {
+   "FORMULA": "Hf1 Nb1 Ta1 Ti1 Zr1",
+   "phase": "BCC",
+   "rho": 9.9,
+   "YS": 1900.0,
+   "spec_YS": 191.92,
+   "elong": 7.9
+  },
+  {
+   "FORMULA": "Al0.476 Co0.476 Cr0.476 Fe0.476 Ni1",
+   "phase": "other",
+   "rho": 7.1,
+   "YS": 1263.0,
+   "spec_YS": 177.89,
+   "elong": 21.4
+  },
+  {
+   "FORMULA": "Al0.1 Co1 Cr1 Fe1 Ni1",
+   "phase": "FCC",
+   "rho": 8.0,
+   "YS": 1403.0,
+   "spec_YS": 175.38,
+   "elong": 1.2
+  },
+  {
+   "FORMULA": "Co1 Cr1 Fe1 Mn1 Ni1",
+   "phase": "FCC",
+   "rho": 8.0,
+   "YS": 1371.21,
+   "spec_YS": 171.4,
+   "elong": 1.58
+  },
+  {
+   "FORMULA": "Co1 Cr1 Fe1 Mn1 Ni1",
+   "phase": "FCC",
+   "rho": 8.0,
+   "YS": 1362.74,
+   "spec_YS": 170.34,
+   "elong": 3.15
+  },
+  {
+   "FORMULA": "Al0.5 Co1 Cr1 Cu1 Fe1 Ni1",
+   "phase": "FCC",
+   "rho": 7.6,
+   "YS": 1290.0,
+   "spec_YS": 169.74,
+   "elong": 5.0
+  },
+  {
+   "FORMULA": "Al0.5 Co1 Cr1 Cu1 Fe1 Ni1",
+   "phase": "other",
+   "rho": 7.6,
+   "YS": 1284.0,
+   "spec_YS": 168.95,
+   "elong": 7.6
+  },
+  {
+   "FORMULA": "Al0.143 Cr0.343 Fe1 Mn0.8 Ni0.571",
+   "phase": "FCC",
+   "rho": 7.5,
+   "YS": 1253.0,
+   "spec_YS": 167.07,
+   "elong": 6.78
+  }
+ ],
+ "E_over_rho_measured": {
+  "n_alloys": 60,
+  "median": 19.708978328173373,
+  "p10_p90": [
+   6.612488849241749,
+   28.33299512987013
+  ],
+  "max": 38.288590604026844,
+  "max_formula": "Al1 Cu0.077 Mg0.077 Mn0.077 Si0.231 Zn0.077"
+ },
+ "E_over_rho_calculated": {
+  "n_alloys": 221,
+  "median": 22.96875,
+  "p10_p90": [
+   13.838383838383837,
+   27.5
+  ]
+ },
+ "reference_specific_YS": {
+  "AISI 4340 (Q&T 205 C)": 213.4,
+  "18Ni(300) maraging": 250.0,
+  "Ti-6Al-4V (annealed)": 198.6,
+  "7075-T6 Al": 179.0
+ }
+}
