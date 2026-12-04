@@ -1,0 +1,85 @@
+{
+  "total": 63.569,
+  "sentences": [
+    {
+      "scene": "makers",
+      "scene_index": 0,
+      "sentence_index": 0,
+      "text": "Flywheel makers have split into two camps.",
+      "start": 0.6,
+      "end": 2.819
+    },
+    {
+      "scene": "makers",
+      "scene_index": 0,
+      "sentence_index": 1,
+      "text": "Active Power, VYCON, Amber Kinetics and the new Chinese grid units use steel rotors. Beacon Power and Stornetic use carbon fiber.",
+      "start": 3.169,
+      "end": 11.169
+    },
+    {
+      "scene": "window",
+      "scene_index": 1,
+      "sentence_index": 0,
+      "text": "Vibration sets the bottom of the usable speed range, and fatigue sets the top.",
+      "start": 11.519,
+      "end": 15.999
+    },
+    {
+      "scene": "window",
+      "scene_index": 1,
+      "sentence_index": 1,
+      "text": "On the 4340 fatigue curve Texas A&M used, a twelve percent higher fatigue limit doubles the cycle life.",
+      "start": 16.349,
+      "end": 23.389
+    },
+    {
+      "scene": "balance",
+      "scene_index": 2,
+      "sentence_index": 0,
+      "text": "The balance also has to survive the stretch.",
+      "start": 23.739,
+      "end": 26.064
+    },
+    {
+      "scene": "balance",
+      "scene_index": 2,
+      "sentence_index": 1,
+      "text": "By our estimate, a one percent stiffness difference across the Texas A&M disk moves its center of mass nine microns at full speed, twice a turbine-grade tolerance.",
+      "start": 26.414,
+      "end": 36.483
+    },
+    {
+      "scene": "hub",
+      "scene_index": 3,
+      "sentence_index": 0,
+      "text": "On composite rotors, Beacon Power found that hub strain capped rim speed.",
+      "start": 36.833,
+      "end": 40.951
+    },
+    {
+      "scene": "hub",
+      "scene_index": 3,
+      "sentence_index": 1,
+      "text": "Hub alloys that stretch further before yielding, like maraging steel or beta titanium, help.",
+      "start": 41.301,
+      "end": 46.954
+    },
+    {
+      "scene": "damping",
+      "scene_index": 4,
+      "sentence_index": 0,
+      "text": "Damping belongs in the bearing supports, because damping that spins with the rotor can destabilize it once it runs above resonance.",
+      "start": 47.304,
+      "end": 54.579
+    },
+    {
+      "scene": "damping",
+      "scene_index": 4,
+      "sentence_index": 1,
+      "text": "Metallurgy won't replace good bearings, but cleaner, more uniform, fatigue-resistant alloys widen the stable speed window.",
+      "start": 54.929,
+      "end": 61.969
+    }
+  ]
+}

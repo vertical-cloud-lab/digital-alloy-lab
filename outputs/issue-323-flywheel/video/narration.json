@@ -1,0 +1,41 @@
+{
+  "voice": "af_heart",
+  "speed": 1.12,
+  "scenes": [
+    {
+      "id": "makers",
+      "sentences": [
+        "Flywheel makers have split into two camps.",
+        "Active Power, VYCON, Amber Kinetics and the new Chinese grid units use steel rotors. Beacon Power and Stornetic use carbon fiber."
+      ]
+    },
+    {
+      "id": "window",
+      "sentences": [
+        "Vibration sets the bottom of the usable speed range, and fatigue sets the top.",
+        "On the 4340 fatigue curve Texas A&M used, a twelve percent higher fatigue limit doubles the cycle life."
+      ]
+    },
+    {
+      "id": "balance",
+      "sentences": [
+        "The balance also has to survive the stretch.",
+        "By our estimate, a one percent stiffness difference across the Texas A&M disk moves its center of mass nine microns at full speed, twice a turbine-grade tolerance."
+      ]
+    },
+    {
+      "id": "hub",
+      "sentences": [
+        "On composite rotors, Beacon Power found that hub strain capped rim speed.",
+        "Hub alloys that stretch further before yielding, like maraging steel or beta titanium, help."
+      ]
+    },
+    {
+      "id": "damping",
+      "sentences": [
+        "Damping belongs in the bearing supports, because damping that spins with the rotor can destabilize it once it runs above resonance.",
+        "Metallurgy won't replace good bearings, but cleaner, more uniform, fatigue-resistant alloys widen the stable speed window."
+      ]
+    }
+  ]
+}

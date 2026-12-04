@@ -1,0 +1,60 @@
+{
+  "tamu": {
+    "stored_kwh_top_speed": 117.54424686019618,
+    "center_stress_mpa": 1009.7470053149088,
+    "center_stress_ksi": 146.45142755791233,
+    "spec_energy_wh_kg": 21.59548904284332,
+    "cycles": {
+      "60% DOD": {
+        "knee 80 ksi": 550170.490792485,
+        "knee 90 ksi": 1795164.4619552454
+      },
+      "85% DOD": {
+        "knee 80 ksi": 113319.31068400659,
+        "knee 90 ksi": 235778.0069165808
+      }
+    }
+  },
+  "unbalance": {
+    "ecc_um_1pct_stiffness_asym_tamu": 9.360153237649516,
+    "iso_g2.5_um_5000rpm": 4.7746482927568605,
+    "iso_g1_um_5000rpm": 1.909859317102744
+  },
+  "amber_m32": {
+    "mass_kg": 2267.96185,
+    "spec_wh_kg": 14.109584779832165,
+    "overspeed_rpm": 11800,
+    "overstress": 0.7190123456790123,
+    "resonance_rpm": 2500,
+    "energy_below_resonance": 0.0771604938271605,
+    "sigma_eff_mpa_K0.6": 664.5614431300949
+  },
+  "active_power": {
+    "tip_m_s": 338.85632,
+    "radius_m": 0.32358394995557443,
+    "energy_kwh": 1.7222222222222223
+  },
+  "specific_modulus_GPa_cm3_g": {
+    "steel": 26.114649681528665,
+    "Ti-6Al-4V": 25.733634311512418,
+    "Al 7075": 25.516014234875446,
+    "Fe-TiB2 HMS (cast, 15 vol%)": 34.0
+  },
+  "bending_freq_gain_hms": 0.1180339887498949,
+  "hub_elastic_strain_pct": {
+    "Al 7075-T6": 0.701534170153417,
+    "AISI 4340 (Q&T)": 0.6829268292682927,
+    "Ti-6Al-4V": 0.7719298245614035,
+    "Maraging 300": 1.0526315789473684,
+    "Beta Ti (Ti-15V-3Cr-3Al-3Sn, aged)": 1.1,
+    "Gum metal (Ti-Nb-Ta-Zr-O, cold worked)": 2.5
+  },
+  "cfrp_rim_hoop_strain_pct": {
+    "v=600 m/s": 0.4114285714285714,
+    "v=800 m/s": 0.7314285714285714
+  },
+  "whirl_threshold_examples": {
+    "zeta_ext=zeta_int": 2.0,
+    "zeta_ext=0.1*zeta_int": 1.1
+  }
+}
