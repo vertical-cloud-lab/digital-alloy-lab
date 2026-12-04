@@ -1,0 +1,29 @@
+[
+ {
+  "clip": "clips/st_gantry_modes.mp4",
+  "title": "Bolted joints drop the gantry's first mode below 60 Hz",
+  "notes": [
+   "Course idea: modes and boundary-condition assumptions: modelling the same frame's joints as bonded or as bolted springs moves its first natural frequency by up to 30 %.",
+   "Mode 1 is a side-to-side sway of the scan head along the cross-beams. Bonded (all members fused into one mesh): 61.9 Hz. Each bolted T-slot bracket as springs (1-10 kN·m/rad, 10-50 kN/mm), feet fixed: 43.9-54.4 Hz, under the 60 Hz target (34.1 Hz with the feet on a bolted plate). Two more diagonals, stiffer brace ends and thick foot plates bring it back to 62.0 Hz.",
+   "Frequencies are the committed CalculiX 3D results (struct-joints.json, PR 294); the joint stiffnesses are literature estimates and a tap test of the built frame is still planned. The drawn shape is schematic: a 2D portal-frame beam model solved in numpy (posts at ±266 mm, beam at z 484 mm, 7.1 kg head and lens at mid-span, an assumed 30x30 aluminium profile, 3 kN·m/rad joint springs); its own frequencies are not used. Motion is magnified and slowed about 55x, keeping the ratio (9:7 cycles per loop, about 61.9:48.8 Hz)."
+  ],
+  "sources": [
+   {
+    "path": "desktop-lpbf/fast-track/analysis/out/fea/struct-joints.json",
+    "pr": 294,
+    "commit": "555a01d"
+   },
+   {
+    "path": "desktop-lpbf/fast-track/analysis/out/fea/struct.md",
+    "pr": 294,
+    "commit": "555a01d"
+   },
+   {
+    "path": "desktop-lpbf/fast-track/analysis/fea/ft_joints.py",
+    "pr": 294,
+    "commit": "555a01d"
+   }
+  ],
+  "script": "me372-sim-visuals/src/st_gantry_modes.py"
+ }
+]

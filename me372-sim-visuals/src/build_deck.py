@@ -16,7 +16,7 @@ TOPICS = [
     ("fluids", "Fluid dynamics"),
     ("structures", "Structures and vibration"),
     ("materials", "Materials science"),
-    ("extra", "Optics and laser safety"),
+    ("extra", "Optics"),
 ]
 REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 
@@ -58,7 +58,7 @@ aside.notes{display:none}
 #notes.show{display:block}
 #notes .n{color:#9ab;font-size:15px;margin-bottom:6px}
 #notes p{margin:4px 0}
-#hint{position:fixed;right:12px;bottom:10px;color:#666;font-size:13px;z-index:5}
+#hint{position:fixed;right:12px;bottom:10px;color:#666;font-size:13px;z-index:5;transition:opacity 1s}
 """
 
 JS = """
@@ -86,7 +86,7 @@ addEventListener('keydown',e=>{
   else if(e.key==='r'||e.key==='R'){const v=slides[i].querySelector('video');if(v){v.currentTime=0;v.play();}}
 });
 stage.addEventListener('click',e=>{ (e.clientX<innerWidth/4)?show(i-1):show(i+1); });
-addEventListener('resize',fit); fit(); show(i);
+addEventListener('resize',fit); fit(); show(i); setTimeout(()=>{document.getElementById('hint').style.opacity=0},5000);
 """
 
 
@@ -113,12 +113,12 @@ def main():
         ])
         + "</section>"
     )
-    for key, name, slides in topics:
+    for t, (key, name, slides) in enumerate(topics, 1):
         items = "".join(f"<li>{html.escape(s['title'])}</li>" for s in slides)
         secs.append(
-            f'<section class="slide section"><div class="kicker">{len(slides)} slides</div>'
-            f"<h1>{html.escape(name)}</h1>"
-            + notes_html([f"Section: {name}."])
+            f'<section class="slide section"><div class="kicker">Part {t} of {len(topics)}</div>'
+            f"<h1>{html.escape(name)}</h1><ol>{items}</ol>"
+            + notes_html([f"Section: {name}, {len(slides)} slide{'s' if len(slides) != 1 else ''}."])
             + "</section>"
         )
         for s in slides:

@@ -1,0 +1,39 @@
+[
+ {
+  "clip": "clips/ht_meltpool.mp4",
+  "title": "Rosenthal hand calc gives a melt pool 10–20 % smaller",
+  "notes": [
+   "Course idea: hand calc vs. FEA: the closed-form Rosenthal point source and a 3-D finite-volume (fv3d) conduction solve size the same melt pool; the hand calc lands within 10–20 % and errs small.",
+   "A 96 µm laser spot (320 W, 1.1 m/s, AlSi10Mg on a 25 °C plate) crosses the plate; the colour is the Rosenthal surface temperature, the blue line the 869 K liquidus, the dashed box the fv3d liquid pool extent. Pool L × W × D: fv3d 324 × 208 × 93 µm vs. Rosenthal 259 × 167 × 84 µm.",
+   "Caveats: the field is the analytic point-source solution drawn by this script from the committed inputs (k = 152 W/m K, effective heat capacity incl. latent heat, so α_eff = 3.17e-5 m²/s); it reproduces the committed L_R/W_R (258/164 vs. 259/167 µm on a 2 µm grid). Only the fv3d pool dimensions and front/back positions are committed, so its pool is drawn as a bounding box, not a field. Absorptivity differs: Rosenthal uses Gan's A = 0.365, fv3d A = 0.35 (fitted to widths). The point source is singular at the spot, so the colour is clipped at the 2535 K boiling point. No track has been melted on this machine yet; both are untested predictions."
+  ],
+  "sources": [
+   {
+    "path": "desktop-lpbf/analysis/out/monitoring/melt/analytic.json",
+    "pr": 281,
+    "commit": "6d1a786"
+   },
+   {
+    "path": "desktop-lpbf/analysis/out/monitoring/melt/fv_cases.jsonl",
+    "pr": 281,
+    "commit": "6d1a786"
+   },
+   {
+    "path": "desktop-lpbf/analysis/out/monitoring/melt/fv_summary.md",
+    "pr": 281,
+    "commit": "6d1a786"
+   },
+   {
+    "path": "desktop-lpbf/analysis/monitoring/melt/analytic.py",
+    "pr": 281,
+    "commit": "6d1a786"
+   },
+   {
+    "path": "desktop-lpbf/analysis/monitoring/melt/props.py",
+    "pr": 281,
+    "commit": "6d1a786"
+   }
+  ],
+  "script": "me372-sim-visuals/src/ht_meltpool.py"
+ }
+]

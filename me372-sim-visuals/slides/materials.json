@@ -1,0 +1,29 @@
+[
+ {
+  "clip": "clips/mat_process_map.mp4",
+  "title": "A narrow power window between unfused powder and keyholes",
+  "notes": [
+   "Course idea: boundary-condition/input assumptions. One input (laser power, at a fixed 0.9 m/s) moves the same AlSi10Mg part from porous to dense to keyholed, and where the lines sit depends on the absorptivity the model assumes.",
+   "The squares are the in-house Thermo-Calc AM-module classes for AlSi10Mg (58 grid points, 100-400 W, 0.3-2.1 m/s); the red line is its digitized keyhole boundary. At 0.9 m/s the dot reads lack of fusion below about 125 W, dense from 125 to 295 W, and keyhole above 295 W.",
+   "Simulated, not measured: classes come from the AM module (absorptivity about 0.31), not from printed tracks. No lack-of-fusion line was digitized, so the dot switches at 125 W, midway between the 100 W (lack of fusion) and 150 W (dense) grid points; 'lack of fusion' merges the module's depth and hatch-overlap tests. The map has no separate transition class, so the slide shows three regimes. The keyhole line follows a near-constant keyhole number (Ke about 15.6, Gan et al. 2021)."
+  ],
+  "sources": [
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/cfd/amalgamation-map-classes.csv",
+    "pr": 249,
+    "commit": "cc25b6f"
+   },
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/am-module-keyhole-boundary-normalized.csv",
+    "pr": 249,
+    "commit": "cc25b6f"
+   },
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/README.md",
+    "pr": 249,
+    "commit": "cc25b6f"
+   }
+  ],
+  "script": "me372-sim-visuals/src/mat_process_map.py"
+ }
+]

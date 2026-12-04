@@ -1,0 +1,16 @@
+[
+  {
+    "clip": "clips/ox_thermal_lens.mp4",
+    "title": "A dirty cover slide pulls the focus off the plate",
+    "notes": [
+      "Course idea: boundary-condition assumptions. The slide's rim was modelled both held at ambient and insulated; the lens power changes by less than 0.1 % (0.2888 vs 0.2886 1/m for the light film), so the conclusion doesn't hinge on that BC.",
+      "Current 2.5 mm collimator, 500 W at 1070 nm, f = 160 mm. Absorbed power of 0.03 W (clean, AR coated), 0.25 W (0.05 % film), 2.5 W (0.5 % fog) and 10 W (2 % soot) moves the focus 0.6, 4.5, 34 and 76 mm toward the lens, against a Rayleigh range of ±6.1 mm (blue band). The spot on the plate grows from 92 µm to about 1.1 mm and peak intensity falls below 1 %.",
+      "Caveats: steady-state, paraxial thin-lens model (Δz = h²D/(1 + hD)) with a static beam, the worst case. The fogged and sooted slides would sit about 460 K and 1800 K above ambient at the centre, so a sooted slide would crack before it reached this shift. The lens forms in about 1.2 s locally (whole disc about 108 s). The beam envelope is a Gaussian-beam sketch driven by those numbers, not a ray trace."
+    ],
+    "sources": [
+      {"path": "desktop-lpbf/analysis/out/optics/thermal_lens.json", "pr": 294, "commit": "555a01d"},
+      {"path": "desktop-lpbf/analysis/out/optics/beam_path.md", "pr": 294, "commit": "555a01d"}
+    ],
+    "script": "me372-sim-visuals/src/ox_thermal_lens.py"
+  }
+]
