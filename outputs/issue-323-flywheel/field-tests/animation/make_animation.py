@@ -138,7 +138,7 @@ def scene2(fig, u, df):
     rpm_top = 1.2 * w43 * 60 / 2 / np.pi
     rpm = rpm_top * min(u / 0.85, 1.0)
     header(fig, "2", "Bearings, not alloys, place the critical speeds",
-           "Steel, titanium and aluminium share E/ρ ≈ 25–26 MJ/kg, so swapping them barely moves the rotor's modes.")
+           "Rigid-body modes follow bearing stiffness and rotor mass; bending modes follow √(E/ρ), which steel, Ti and Al share.")
     footer(fig, "ROSS 3.0 finite-element rotor model, rotordynamics-ross/")
     for i, (bear, label) in enumerate([("AMB", "active magnetic bearings (k = 2×10⁷ N/m)"),
                                        ("stiff", "rolling bearings (k = 5×10⁸ N/m)")]):
