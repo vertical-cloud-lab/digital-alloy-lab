@@ -84,6 +84,8 @@ def html_body(md_text):
         body, flags=re.S)
     for title in NEWPAGE:
         body = re.sub(r'<h2 id="([^"]+)">' + re.escape(title), r'<h2 class="newpage" id="\1">' + title, body)
+    # In print the badge already sets the panel apart, so drop the colon after it
+    body = re.sub(r'(<span class="tag (?:kp|sc)">\w+</span>):', r"\1", body)
     return body
 
 
