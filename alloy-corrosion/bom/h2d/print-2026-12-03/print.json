@@ -258,6 +258,22 @@
     [
       "00:14:29",
       "layer 2 frame"
+    ],
+    [
+      "00:34:13",
+      "layer 3 (the G-code: 00:33:24)"
+    ],
+    [
+      "00:54:09",
+      "layer 4 (the G-code: 00:52:24)"
+    ],
+    [
+      "01:14:07",
+      "layer 5 (the G-code: 01:12:24), about 2 % behind"
+    ],
+    [
+      "01:14:14",
+      "layer 5 frame"
     ]
   ],
   "notes": [
