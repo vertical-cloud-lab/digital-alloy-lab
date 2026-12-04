@@ -25,5 +25,27 @@
    }
   ],
   "script": "me372-sim-visuals/src/mat_process_map.py"
+ },
+ {
+  "clip": "clips/mat_GR_map.mp4",
+  "title": "From pool bottom to top, G/R drops a hundredfold",
+  "notes": [
+   "Course idea: hand calc vs. simulation. A hand estimate gives one cooling rate per track; the 3D melt-pool model shows G and R vary along the pool boundary, so grain shape varies within one track.",
+   "AlSi10Mg, 320 W, 1.1 m/s, 25 C plate. At the pool bottom the model gives G = 5.2e6 K/m and R = 0.13 m/s (G/R about 4e7 K s/m^2, columnar); at the top of the trailing edge G = 4.0e5 K/m and R = 1.1 m/s (G/R about 4e5 K s/m^2), a hundredfold lower and toward equiaxed. Dashed grey lines are constant G/R (one decade apart).",
+   "Only the two end points are model output (fv3d.py finite-volume conduction model with an enhanced-conductivity stand-in for melt flow, absorptivity fixed at 0.35); the dotted path between them is a straight line in log-log space, drawn for the animation. No numeric CET line is drawn: it needs alloy-specific nucleation constants the committed sources don't have, so 'columnar' and 'toward equiaxed' mark directions, not a boundary."
+  ],
+  "sources": [
+   {
+    "path": "desktop-lpbf/analysis/out/monitoring/melt/fv_cases.jsonl",
+    "pr": 281,
+    "commit": "6d1a786"
+   },
+   {
+    "path": "desktop-lpbf/analysis/monitoring/melt/plots.py",
+    "pr": 281,
+    "commit": "6d1a786"
+   }
+  ],
+  "script": "me372-sim-visuals/src/mat_GR_map.py"
  }
 ]

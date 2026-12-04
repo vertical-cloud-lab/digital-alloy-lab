@@ -28,7 +28,7 @@ for k in (1e5, 1e6, 1e7, 1e8, 1e9):          # G/R iso-lines (morphology)
 ax.set_xlabel("solidification rate R (m/s)")
 ax.set_ylabel("gradient G (K/m)")
 ax.text(0.035, 1.6e7, "columnar", color=C[0], fontsize=44, weight="bold", va="center")
-ax.text(2.8, 1.5e5, "toward\nequiaxed", color=C[1], fontsize=44, weight="bold", ha="right", va="center")
+ax.text(2.8, 2.0e5, "toward\nequiaxed", color=C[1], fontsize=44, weight="bold", ha="right", va="center")
 ax.scatter([Rb, Rt], [Gb, Gt], s=500, color="white", edgecolor=NEUTRAL, lw=4, zorder=3)
 ax.text(Rb * 0.88, Gb, "bottom", fontsize=38, ha="right", va="center", color=NEUTRAL)
 ax.text(Rt, Gt * 0.72, "top", fontsize=38, ha="center", va="top", color=NEUTRAL)
@@ -36,7 +36,7 @@ s = np.linspace(0, 1, 100)
 ax.plot(Rb * (Rt / Rb) ** s, Gb * (Gt / Gb) ** s, color=NEUTRAL, lw=3, ls=":", zorder=2)
 
 dot = ax.scatter([Rb], [Gb], s=1300, color=C[0], edgecolor="white", lw=4, zorder=5)
-lab = ax.text(0, 0, "", fontsize=40, weight="bold", zorder=6,
+lab = ax.text(0.035, 1.6e5, "", fontsize=40, weight="bold", zorder=6,
               bbox=dict(boxstyle="round,pad=0.25", fc="white", ec="none", alpha=0.9))
 
 N = 144
@@ -46,7 +46,7 @@ def update(i):
     gr = G / R; e = int(np.floor(np.log10(gr))); m = gr / 10 ** e
     c = C[0] if f < 0.5 else C[1]
     dot.set_offsets([[R, G]]); dot.set_facecolor(c)
-    lab.set_position((R * 1.35, G * 1.25)); lab.set_color(c)
+    lab.set_color(c)
     lab.set_text(rf"$G/R$ = {m:.0f}$\times10^{{{e}}}$ K s/m$^2$")
     return dot, lab
 

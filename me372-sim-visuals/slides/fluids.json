@@ -52,5 +52,32 @@
    }
   ],
   "script": "me372-sim-visuals/src/cfd_shear.py"
+ },
+ {
+  "clip": "clips/cfd_keyhole.mp4",
+  "title": "First-principles keyhole depth tracks X-ray, except aluminium",
+  "notes": [
+   "Course idea: hand calc vs. FEA: a reduced first-principles model (nothing fitted to keyhole data) is validated point by point against measurement on a parity plot, the same way a hand calc is checked against FEA or test; the dashed line is perfect agreement.",
+   "87 keyhole depths measured by synchrotron X-ray imaging at Argonne's APS (Gan et al. 2021) against the v2 model on its own absorptance: median model/X-ray 0.87x for Ti-6Al-4V (71 points, R^2 0.93), 0.73x for SS316 (7), 2.28x for Al6061 (9), which sits well above the line.",
+   "The v2 model is Drude-Fresnel optics of the liquid alloy, a ray tracer for multiple reflections in a tilted-cone keyhole, and an energy balance; it is not CFD and has no melt flow. Al6061 comes out too deep because the cone traps ~0.85 of the beam where Gan et al.'s absorptivity is 0.18. The laserbeamFoam CFD runs (cfd/*-pool-vs-time.csv) are not shown here; their coarse keyholes are 2-5x shallower than Gan's X-ray-fitted law."
+  ],
+  "sources": [
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/first-principles/v2/v2-gan2021-xray-keyhole-depths.csv",
+    "pr": 249,
+    "commit": "cc25b6f"
+   },
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/first-principles/v2/README.md",
+    "pr": 249,
+    "commit": "cc25b6f"
+   },
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/README.md",
+    "pr": 249,
+    "commit": "cc25b6f"
+   }
+  ],
+  "script": "me372-sim-visuals/src/cfd_keyhole.py"
  }
 ]

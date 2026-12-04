@@ -63,7 +63,6 @@ ax.plot(r, np.full_like(r, T / 2), color="#bdbdbd", lw=3, ls="--", zorder=1)
 ax.plot(r, np.full_like(r, -T / 2), color="#bdbdbd", lw=3, ls="--", zorder=1)
 plate = Polygon(np.zeros((2 * len(r), 2)), closed=True, fc="#a9cbe8", ec=C[0], lw=4, zorder=3)
 ax.add_patch(plate)
-centre_dot, = ax.plot([], [], "o", ms=22, color=BAD, mec="white", mew=3, zorder=5)
 arrow_x = np.linspace(-20, 20, 7)
 arrows = []
 ax.text(0, -19.5, "sag ×8000", ha="center", va="center", fontsize=36, color=NEUTRAL)
@@ -91,7 +90,6 @@ def update(i):
     top = np.c_[r, T / 2 - z]
     bot = np.c_[r[::-1], -T / 2 - z[::-1]]
     plate.set_xy(np.vstack([top, bot]))
-    centre_dot.set_data([0], [-T / 2 - z[100]])
     for a in arrows:
         a.remove()
     arrows.clear()

@@ -32,7 +32,8 @@ def load():
         except Exception as e:  # half-written file
             print("skip", p, e)
             continue
-        slides = [s for s in slides if os.path.exists(os.path.join(ROOT, s["clip"]))]
+        slides = [s for s in slides if os.path.exists(os.path.join(ROOT, s["clip"]))
+                  and os.path.getsize(os.path.join(ROOT, s["clip"])) > 20000]
         if slides:
             out.append((key, name, slides))
     return out

@@ -35,5 +35,27 @@
    }
   ],
   "script": "me372-sim-visuals/src/ht_meltpool.py"
+ },
+ {
+  "clip": "clips/ht_plate.mp4",
+  "title": "Build plates reach 200 °C in minutes, cool in 16–41",
+  "notes": [
+   "Course idea: boundary-condition assumptions: the same plate FEA gives a 1–4 min warm-up or a 16–41 min cool-down depending on which boundary conditions apply (full heater power in vs. only convection, radiation and conduction out).",
+   "Plate top-centre temperature from CalculiX transient FEA for the three heated build modules (S25, M50, L75). Heaters on at full installed power (100, 150, 250 W) from 25 °C: 200 °C in 1.3, 3.4 and 4.1 min. Heaters off from the build-end steady state: the 50 °C door interlock is reached after 16, 29 and 41 min.",
+   "Caveats: axisymmetric r–z model (CAX8, ccx 2.21); chamber at 25 °C, powder on the plate (ε 0.5), forced argon h ≈ 17 W/m²K on the plate top, 5 W/m²K under the floor, assumed contact and gap conductances. Each heat-up trace is cut where the plate centre first reaches 200 °C (the controller would throttle there; the block is then at 242/211/209 °C). With the suggested 3 × 50 W for L75 the warm-up is 8.7 min. Simulated only; no measured plate temperatures yet."
+  ],
+  "sources": [
+   {
+    "path": "desktop-lpbf/analysis/out/thermal/thermal.json",
+    "pr": 294,
+    "commit": "555a01d"
+   },
+   {
+    "path": "desktop-lpbf/analysis/out/thermal/thermal.md",
+    "pr": 294,
+    "commit": "555a01d"
+   }
+  ],
+  "script": "me372-sim-visuals/src/ht_plate.py"
  }
 ]
