@@ -5,7 +5,8 @@ metallurgical advantages to be gained that would improve the vibration and stabi
 mechanical energy storage? Look at the key companies, their published specs, and the literature.
 
 - **Video (64 s, narrated, captioned):** [`video/flywheel_metallurgy.mp4`](video/flywheel_metallurgy.mp4), with
-  one still per scene in [`video/stills/`](video/stills/)
+  one still per scene in [`video/stills/`](video/stills/) and a silent 640 px preview,
+  [`video/preview.gif`](video/preview.gif)
 - **Edison Scientific reports:** [`edison-metallurgy/`](edison-metallurgy/) (`LITERATURE_HIGH`) and
   [`edison-companies-specs/`](edison-companies-specs/) (`LITERATURE`)
 - **Numbers on screen:** [`video/flywheel_numbers.py`](video/flywheel_numbers.py) (writes `video/numbers.json`)
