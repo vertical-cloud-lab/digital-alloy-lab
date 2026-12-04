@@ -57,5 +57,32 @@
       }
     ],
     "script": "me372-sim-visuals/src/st_bridge_mode.py"
+  },
+  {
+    "clip": "clips/st_joint_options.mp4",
+    "title": "Two diagonals and stiff brace ends clear 60 Hz",
+    "notes": [
+      "Course idea: boundary-condition assumptions. Every bar is the same g3 gantry model with a different stiffness for its bolted joints and feet, and the last bar shows that the fixed-feet assumption alone is worth almost 9 Hz (70.7 Hz with the feet fixed, 62.0 Hz on a thick foot plate).",
+      "CalculiX modal analysis of the g3 gantry frame (12 mm mesh, about 96,600 nodes, with the inertia of the 5.8 kg scan head and 1.34 kg lens), each bolted joint modelled as rotational and translational springs (3 kN m/rad and 20 kN/mm for a single T-slot bracket, an estimate). Mode 1: as drawn 48.8 Hz (43.9 Hz at the soft end of the bracket range); the 12 brace ends stiffened to 100 kN m/rad and 100 kN/mm, 55.3 Hz; plus a lower front diagonal (left post's foot to the right post at z 140) and a back diagonal over the box, all 16 brace ends stiffened, 70.7 Hz with the feet fixed and 62.0 Hz on a thick foot plate (100 kN m/rad, 100 kN/mm). The same frame on a plain bolted foot plate gives 54.8 Hz; the bonded model gave 61.9 Hz; the minimum is 60 Hz.",
+      "Caveats: the joint and foot stiffnesses are estimates, so struct.md asks for a tap test of the built frame. The bars growing one at a time is presentation only. No committed render of the g3 frame's mode shape was among the sources (struct-gantry-mode1.png shows the earlier T-slot gantry at 13 Hz), so this clip animates no mode shape; the existing bonded-vs-bolted slide carries the motion."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/fast-track/analysis/out/fea/struct.md",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/fast-track/analysis/out/fea/struct-joints.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/fast-track/analysis/out/fea/struct-joints-options.png",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/st_joint_options.py"
   }
 ]

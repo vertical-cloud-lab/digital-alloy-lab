@@ -108,11 +108,11 @@ def main():
     secs.append(
         '<section class="slide cover">'
         '<h1>The simulations behind a desktop metal printer</h1>'
-        '<p>Heat transfer · CFD · stress · modes · materials · optics</p>'
+        '<p>Heat transfer · CFD · stress · modes · materials · optics · robot</p>'
         '<p>ME EN 372 · December 4, 2026</p>'
         + notes_html([
             "Course idea: every slide is a model with inputs you can defend, the same job as your oral defense.",
-            "One machine from the Digital Alloy Lab: a desktop laser powder-bed fusion (LPBF) printer. Each simulation method gets its own section of three or more slides.",
+            "One machine from the Digital Alloy Lab: a desktop laser powder-bed fusion (LPBF) printer. Each simulation method gets its own section, and an optional last section shows the robot that tends the machine.",
             "Keys: arrows or click to move, N toggles these notes, F fullscreen, R replays the clip.",
         ])
         + "</section>"
