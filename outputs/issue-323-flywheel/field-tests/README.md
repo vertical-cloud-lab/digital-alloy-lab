@@ -17,9 +17,11 @@ is a **generic solid steel flywheel, not any vendor's design**: an AISI 4340 dis
 
 ## What the field tests say
 
-The rotor's alloy has little effect on where the critical speeds fall. Structural metals share
-E/ρ ≈ 24–27 MJ/kg, and on magnetic bearings the rigid-body modes move **3 %** between alloys.
-A 25× change in bearing stiffness moves them **3.4×**. Where metallurgy matters is how much energy the
+The rotor's alloy has little effect on where the critical speeds fall. On magnetic bearings the
+criticals are rigid-body modes, set by bearing stiffness and rotor mass, not modulus: Fe–TiB₂
+(+23 % E/ρ) moves them **3 %**, and a 25× change in bearing stiffness moves them **3.4×**. Ti and Al
+move them only because a rotor of the same size is 2–3× lighter. Shaft-bending modes scale with
+√(E/ρ), which is nearly the same (24–27 MJ/kg) for steel, Ti, Al and Mg. Where metallurgy matters is how much energy the
 rotor can hold, how long it lasts, and how well it **keeps its balance**. Ranked by size of effect on
 the baseline:
 
@@ -31,7 +33,7 @@ the baseline:
    under about 0.1 mm (4340) or 0.03 mm (maraging) do not grow.
 3. **Dimensional stability is where metallurgy meets vibration.** 4340 quenched to 20 °C keeps about
    4.3 % retained austenite. If that transforms in service, the disk grows 0.46 mm in radius; at 10 %
-   asymmetry that is balance grade **G8.3**, against a G2.5 target. A −80 °C treatment brings it to G2.8,
+   asymmetry that is a balance quality of **G8.3** (e·Ω = 8.3 mm/s; ISO 21940-11 grades run G1, G2.5, G6.3, …), against a G2.5 target. A −80 °C treatment brings it to G2.8,
    and a ≥500 °C temper removes most of it.
 4. **Through-hardening limits the section.** 4340 has D_I ≈ 168 mm and through-hardens about 83 mm of
    plate in oil. On the 50 %-martensite criterion, a 150 mm disk passes only in 300M, or in 4330V with
@@ -50,7 +52,8 @@ the baseline:
 8. **Keep damping out of the rotor.** Damping that rotates with the shaft drives forward whirl above
    Ω_th = ω_n(1 + 2ζ/η). On lightly damped bearings, a Mn–Cu rotor (η = 0.03) goes unstable at
    1.67 ω_n; steel (η = 3×10⁻⁴) would need 68 ω_n. High-damping alloys belong in bearing supports and
-   damper rings.
+   damper rings. To measure a steel's η ≈ 10⁻⁴, use a parametric fit (pyEMA) or a long ring-down:
+   half-power peak picking on a 1 s hammer record reads 2–3.5× too high.
 
 Edison's review comes to the same overall picture. Each link of composition → microstructure →
 property has been validated on coupons, and property → rotor response on rotors, but **nobody has
@@ -75,6 +78,7 @@ maps composition to damping.
 | Precipitation | **kawin** | its Al₃Zr example | example output | runs; no open maraging mobility data | [`materials-models/`](materials-models/RESULTS.md) |
 | ML potentials | **MACE-MP-0**, MACE-MPA-0, MACE-OMAT-0, **CHGNet** 0.3.0 | elastic constants of Fe, Ni, Al, Ti, TiB₂ | experiment | **not usable for 1–5 % alloying effects**: mean E errors 12–59 %; for bcc Fe from −65 % (CHGNet) to +28 % (MACE-OMAT-0); MACE-MP-0 calls α-Ti unstable, CHGNet bcc Fe | [`materials-models/`](materials-models/RESULTS.md) |
 | ML on property data | scikit-learn RF / GBM | matbench steels, NIMS fatigue | Matbench leaderboard; Agrawal 2014 | GBM MAE 85.4 MPa (leaderboard best 75.5, MODNet 87.8); NIMS R² 0.984 (paper > 0.97) | [`datasets-ml/`](datasets-ml/RESULTS.md) |
+| Modal testing / damping measurement | **pyEMA** 0.31 (LSCF), ring-down, half-power | synthetic hammer tests, η = 3×10⁻⁴ and 3×10⁻² | known damping | **pyEMA and ring-down within 2 %**; half-power is 2–3.5× high for steel on a 1 s record | [`vibration-ema/`](vibration-ema/RESULTS.md) |
 | ML on vibration data | FFT + random forest / small NN | Fraunhofer unbalance rig | Mey et al. 2020: 98.6 % | 99.2 % binary, 78.6 % for 5 classes | [`datasets-ml/`](datasets-ml/RESULTS.md) |
 
 ## Data sets downloaded and analysed
