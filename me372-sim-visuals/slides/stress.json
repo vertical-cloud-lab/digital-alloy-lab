@@ -52,5 +52,37 @@
       }
     ],
     "script": "me372-sim-visuals/src/st_chamber.py"
+  },
+  {
+    "clip": "clips/st_recoater_zarm.mp4",
+    "title": "Recoater redesign cut blade sag from 28 to 5 µm",
+    "notes": [
+      "Course idea: Kt / stress concentration — in both layouts the peak (magenta dot) sits at the re-entrant corner where the arm meets the blade holder; the first layout funnels the load through a narrow neck, the as-built one joins the holder straight onto a taller block, and the 50 N hit's safety factor rises from 3.7 to 24.",
+      "CalculiX C3D10, 6061-T6 (yield 276 MPa). Spreading load 10 N up + 10 N drag on the holder's bottom face; hit 50 N on its front end; carriage face fixed in y and z, nut bore in x. First layout (114,961 nodes): 13.1 MPa peak von Mises and 28.1 µm blade deflection while spreading, 75.1 MPa in the hit (SF 3.7). As built in lpbf_low.py (300,172 nodes): 2.1 MPa and 5.1 µm, 11.4 MPa in the hit (SF 24.1).",
+      "Caveats: the criterion is < 5 µm blade deflection while spreading, so the as-built 5.1 µm is just over it and fea.md still marks both layouts FAIL (as built grew from 3.4 µm when the blade widened to ±50 mm). The two renders use different colour scales (0–13.1 vs 0–2.1 MPa) and deformation scales (×500 vs ×2000). The load ramp and colour fade are a presentation device: the solve is linear static, so the counters just scale with load. The Z lift arm (case 5: 2.8 MPa, SF 98, plate tilt 7.0 µm over Ø50, pass) is not shown."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/fea/c4a_recoater_vm.png",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/c4b_recoater_vm.png",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/fea/fea.md",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/st_recoater_zarm.py"
   }
 ]

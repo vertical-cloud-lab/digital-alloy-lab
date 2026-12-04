@@ -57,5 +57,27 @@
       }
     ],
     "script": "me372-sim-visuals/src/ht_plate.py"
+  },
+  {
+    "clip": "clips/ht_laser_heat.mp4",
+    "title": "Laser heat pushes gland O-rings past 150 °C",
+    "notes": [
+      "Course idea: boundary-condition assumptions: the plate heater is modelled as a controller that holds the plate at 200 °C, so added laser heat first only displaces heater power (52 W down to 0 W at 51 W absorbed) and only after the heater saturates at zero does the plate, and everything below it, start to climb.",
+      "CalculiX axisymmetric steady heat transfer of the M50 heated build module at the end of a build (thermal_laser.py on thermal_module.py's geometry, mesh, materials and BCs), chamber 25 °C, powder emissivity 0.5, laser entered as a body flux in the plate equal to the beam's time-averaged absorbed power, swept 0-150 W; heat balance closes to 0.00 W in every run. A dense layout (70 % of the plate, 350 W, 1300 mm/s, 0.13 mm hatch, absorptance 0.45, 8 s recoat) puts in 81 W: heater off, plate 288 °C, rod-gland O-rings 156 °C (over the preferred 150 °C, under FKM's 200 °C, reached at 113 W), magnet face 74 °C (NdFeB limit 80 °C, reached at 93 W). The fix the same model shows: a small fan on the module below the floor (h 40 instead of 5 W/m²K) brings the dense-build O-rings to 77 °C and the magnet face to 27 °C.",
+      "Caveats: one module and position (M50, build end) is shown; at build start the O-rings stay at 49-71 °C and the magnet face at 41-56 °C across the whole sweep. The FE gives six steady points (0, 30, 60, 90, 120, 150 W); the lines and counters between them are linear interpolation (plate held at 200 °C until the committed 51 W switch-off), and the sweep in time is a presentation device, not a transient. Absorbed power is a time average, with no melt pool or moving spot; absorptance 0.45 (0.6 in keyhole mode raises the dense build to 108 W)."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/thermal/laser_heat.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/thermal/laser_heat.md",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/ht_laser_heat.py"
   }
 ]
