@@ -16,7 +16,7 @@ TOPICS = [
     ("fluids", "Fluid dynamics"),
     ("structures", "Structures and vibration"),
     ("materials", "Materials science"),
-    ("extra", "Optics"),
+    ("extra", "Optics and laser safety"),
 ]
 REPO = "https://github.com/vertical-cloud-lab/digital-alloy-lab"
 
@@ -192,14 +192,18 @@ Slide 1 is the cover, and each topic opens with a section slide.
 ## Rebuilding
 
 ```bash
-pip install matplotlib numpy scipy imageio-ffmpeg
+pip install matplotlib numpy scipy imageio-ffmpeg pillow
+# the scripts read the PR branches' committed outputs from worktrees under /tmp/src
+for n in 249 266 281 294 302; do
+  git fetch origin pull/$n/head:pr$n && git worktree add --detach /tmp/src/pr$n pr$n
+done
 python me372-sim-visuals/src/<clip script>.py      # writes clips/<name>.mp4
 python me372-sim-visuals/src/build_deck.py         # rewrites index.html and this README
 ```
 
 `src/me372style.py` holds the shared frame size, fonts (35 pt minimum = 48.6 px at dpi 100),
-colours, the reserved title band and the H.264 writer. The scripts read source data from
-worktrees of the PR branches; see the `SRC` paths at the top of each script.
+colours, the reserved title band and the H.264 writer. `slides/<topic>.json` holds each slide's
+title, speaker notes, sources and script; `build_deck.py` turns them into the deck and this table.
 """
     open(os.path.join(ROOT, "README.md"), "w").write(readme)
     print(f"deck: {k} slides, {n_clips} clips")

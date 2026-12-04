@@ -19,14 +19,14 @@ print(len(frames), "GIF frames", frames[0].shape)
 crop = [f[17:121, 71:888] for f in frames]
 
 fig = new_fig()
-H = 0.90 * (W_PX / H_PX) * (0.73 / 5.8)                 # equal aspect at 90 % width
-ax = fig.add_axes([0.07, 0.30, 0.90, H])
+H = 0.85 * (W_PX / H_PX) * (0.73 / 5.8)                 # equal aspect at 85 % width
+ax = fig.add_axes([0.11, 0.30, 0.85, H])
 im = ax.imshow(crop[0], extent=[0, 5.8, -0.03, 0.70], aspect="equal", interpolation="antialiased")
 ax.set_xlim(0, 5.8); ax.set_ylim(-0.03, 0.70)
 ax.set_xticks([0, 1, 2, 3, 4, 5]); ax.set_yticks([0, 0.5])
 ax.set_xlabel("x (mm)"); ax.set_ylabel("z (mm)")
-fig.text(0.07, 0.62, "blade 50 mm/s   gap 100 µm", fontsize=40, color=NEUTRAL)
-fig.text(0.97, 0.62, "24 % packed", fontsize=44, weight="bold", color=C[0], ha="right")
+fig.text(0.11, 0.62, "blade 50 mm/s   gap 100 µm", fontsize=40, color=NEUTRAL)
+fig.text(0.96, 0.62, "24 % packed", fontsize=44, weight="bold", color=C[0], ha="right")
 
 REP = 3                                                    # 41 frames x 3 = 123 frames, about 5 s at 24 fps
 def update(i):

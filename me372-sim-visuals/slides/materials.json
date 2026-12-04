@@ -74,5 +74,37 @@
    }
   ],
   "script": "me372-sim-visuals/src/mat_mushy.py"
+ },
+ {
+  "clip": "clips/mat_powder.mp4",
+  "title": "A 100 µm powder layer packs only 24 % metal",
+  "notes": [
+   "Course idea: boundary-condition/input assumptions. The DEM inputs (blade gap, blade speed, and the assumed powder cohesion) set the layer: at the same 100 µm gap and 50 mm/s, raising cohesion from 0.2 to 1.0 mJ/m^2 drops the packed fraction from 0.24 to 0.11 and plate coverage from 77 % to 38 %.",
+   "LIGGGHTS side view: a round-nosed blade (grey) pushes a powder heap (blue) left to right at 50 mm/s with a 100 µm gap (dashed line) over a bumpy substrate (grey dots). What stays behind is a sparse layer: solid fraction 0.24 in the gap, equivalent to 23.6 µm of solid metal, covering 77 % of the plate.",
+   "Simulated, not measured: AlSi10Mg-type log-normal powder (D50 36 µm, D90 about 57 µm) on a 0.4 mm periodic-width strip with 3 mm of blade travel; cohesion (surface energy 0.2 mJ/m^2, the 'low' case) is an assumed input. The view is a projection through the strip's width, so the layer looks denser than its 24 % packing. Frames are the committed 41-frame GIF (each shown 3 times), with its small title and labels cropped and the axes redrawn at full size."
+  ],
+  "sources": [
+   {
+    "path": "desktop-lpbf/analysis/out/powder/dem_g100_v50_low.gif",
+    "pr": 294,
+    "commit": "555a01d"
+   },
+   {
+    "path": "desktop-lpbf/analysis/out/powder/dem_results.md",
+    "pr": 294,
+    "commit": "555a01d"
+   },
+   {
+    "path": "desktop-lpbf/analysis/powder/dem_figures.py",
+    "pr": 294,
+    "commit": "555a01d"
+   },
+   {
+    "path": "desktop-lpbf/analysis/powder/dem_spread.py",
+    "pr": 294,
+    "commit": "555a01d"
+   }
+  ],
+  "script": "me372-sim-visuals/src/mat_powder.py"
  }
 ]

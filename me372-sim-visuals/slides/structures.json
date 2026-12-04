@@ -49,6 +49,38 @@
   "script": "me372-sim-visuals/src/st_vacuum.py"
  },
  {
+  "clip": "clips/st_chamber.mp4",
+  "title": "Chamber under full vacuum: safety factor 9.6 against yield",
+  "notes": [
+   "Course idea: boundary-condition assumptions: with the lid bonded on (this clip) the chamber peaks at 28.8 MPa and 62 µm; left open, with the lid only a 5.9 kN load on its land (case 1), it peaks at 53.9 MPa and 208 µm. How the lid is tied to the walls roughly halves the stress.",
+   "The committed von Mises render of the frame, floor plate and lid under full vacuum (deformation ×500) fades in as the pressure difference ramps to 101.3 kPa, while the peak stress counts up to 28.8 MPa and the largest displacement to 62 µm: a safety factor of 9.6 on 6061-T6 yield (276 MPa), 3.8 on the welded heat-affected zone (110 MPa), Goodman 5.1.",
+   "CalculiX C3D10, 280,819 nodes, linear static; four leg pads fixed; lid and floor plate bonded to the frame (the real lid sits on an O-ring and screws, so the truth lies between cases 1 and 1b); door, window, dose and camera covers enter as loads round their flanges. The peak is a local hot spot at the inlet slot's round end on the back wall (x 60, z 8 mm): the 99.5th percentile is 9.6 MPa and the render's colour bar stops at 11.6 MPa. The colour fading in with pressure is a presentation device: the render is the full-vacuum result (its ×500 deformed shape shows at every frame), and the counters scale it linearly. fea.md gives no flat-wall hand calc for the chamber, so none is shown."
+  ],
+  "sources": [
+   {
+    "path": "desktop-lpbf/analysis/out/fea/fea.json",
+    "pr": 294,
+    "commit": "555a01d"
+   },
+   {
+    "path": "desktop-lpbf/analysis/out/fea/fea.md",
+    "pr": 294,
+    "commit": "555a01d"
+   },
+   {
+    "path": "desktop-lpbf/analysis/out/fea/c1b_chamber_lid_vm.png",
+    "pr": 294,
+    "commit": "555a01d"
+   },
+   {
+    "path": "desktop-lpbf/analysis/out/fea/c1_chamber_vm.png",
+    "pr": 294,
+    "commit": "555a01d"
+   }
+  ],
+  "script": "me372-sim-visuals/src/st_chamber.py"
+ },
+ {
   "clip": "clips/st_cup_fillet.mp4",
   "title": "Rounding the floor corner to R6 cuts peak stress 30 %",
   "notes": [

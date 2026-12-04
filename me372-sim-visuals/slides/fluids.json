@@ -27,6 +27,33 @@
   "script": "me372-sim-visuals/src/cfd_crossflow.py"
  },
  {
+  "clip": "clips/cfd_spatter.mp4",
+  "title": "Cross-flow clears most condensate; little spatter returns",
+  "notes": [
+   "Course idea: boundary-condition assumptions: tracer outcomes are only as good as the assumed inputs: where and how fast spatter is launched (from the central 50 mm at 1-6 m/s), the particle sizes, and the release heights of the condensate.",
+   "Same fix200 design (200 + 40 L/min, round 6). Left: where 600 spatter particles per size land; 0 % of 50 um, 2.7 % of 100 um and 1.8 % of 150 um come back down on the 75 mm plate. Right: sample condensate paths; of 1,500 tracers released 1-10 mm above the plate, 74 % leave through the outlet within 12 s (median 0.12 s); released 10-30 mm up, 85 % (median 1.8 s).",
+   "Particles are tracked after the fact through the steady RANS field (OpenFOAM simpleFoam, k-omega SST, ~178k cells), so they do not affect the gas; no plume, heat or transient flow. The clip reveals the committed render particles_fix200_r6.png; the paths shown are a 12-tracer sample, while the percentages are from the full tracer sets in cfd_r6.json."
+  ],
+  "sources": [
+   {
+    "path": "desktop-lpbf/analysis/out/cfd/particles_fix200_r6.png",
+    "pr": 294,
+    "commit": "555a01d"
+   },
+   {
+    "path": "desktop-lpbf/analysis/out/cfd/cfd_r6.json",
+    "pr": 294,
+    "commit": "555a01d"
+   },
+   {
+    "path": "desktop-lpbf/analysis/out/cfd/cfd_summary.md",
+    "pr": 294,
+    "commit": "555a01d"
+   }
+  ],
+  "script": "me372-sim-visuals/src/cfd_spatter.py"
+ },
+ {
   "clip": "clips/cfd_shear.mp4",
   "title": "Only the 140 L/min screened jet stays below pickup",
   "notes": [
@@ -79,5 +106,52 @@
    }
   ],
   "script": "me372-sim-visuals/src/cfd_keyhole.py"
+ },
+ {
+  "clip": "clips/cfd_lbf.mp4",
+  "title": "Absorptivity input decides whether the CFD keyhole opens",
+  "notes": [
+   "Course idea: boundary-condition assumptions: the absorbed fraction of laser power is the heat-input boundary condition; with the same solver, mesh and process, changing only it flips the track from conduction mode to a keyhole.",
+   "laserbeamFoam keyhole depth vs time for the BYU blend (Al-24Si), 375 W, 0.4 m/s: own Fresnel absorptivity with 40 uOhm cm liquid resistivity absorbs 0.14 and stays in conduction mode (~13 um dent); the AM module's A = 0.38 gives a 130-220 um keyhole (mean 172 um over the second half); Fresnel with 65 uOhm cm absorbs 0.66 and reaches ~240 um (mean 211 um). All stay below the 322 um that Gan et al.'s X-ray-fitted depth law gives at this render (dashed).",
+   "Coarse meshes (15-25 um cells) and short tracks (1.0-1.6 ms of scan) to fit a ~2.5 h CI job; depths are written every 0.1 ms and the keyhole is unsteady, so the curves fluctuate. The README judges these CFD keyholes 2-5x shallower than Gan's law and the less trustworthy of the two; bare plate, no powder layer. The dashed line is Gan's law evaluated at this render, not a measurement of this alloy."
+  ],
+  "sources": [
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/cfd/blend-fresnel-pool-vs-time.csv",
+    "pr": 249,
+    "commit": "cc25b6f"
+   },
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/cfd/blend-fresnel-rho65-pool-vs-time.csv",
+    "pr": 249,
+    "commit": "cc25b6f"
+   },
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/cfd/blend-matchedA-pool-vs-time.csv",
+    "pr": 249,
+    "commit": "cc25b6f"
+   },
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/cfd/blend-fresnel-summary.json",
+    "pr": 249,
+    "commit": "cc25b6f"
+   },
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/cfd/blend-fresnel-rho65-summary.json",
+    "pr": 249,
+    "commit": "cc25b6f"
+   },
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/cfd/blend-matchedA-summary.json",
+    "pr": 249,
+    "commit": "cc25b6f"
+   },
+   {
+    "path": "arroyave-orchid-tools/keyhole-alternatives/README.md",
+    "pr": 249,
+    "commit": "cc25b6f"
+   }
+  ],
+  "script": "me372-sim-visuals/src/cfd_lbf.py"
  }
 ]
