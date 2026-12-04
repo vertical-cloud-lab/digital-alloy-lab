@@ -37,5 +37,27 @@
       }
     ],
     "script": "me372-sim-visuals/src/ox_guard_burn.py"
+  },
+  {
+    "clip": "clips/ox_beam_path.mp4",
+    "title": "Wider collimated beam: smaller spot, less depth",
+    "notes": [
+      "Course idea: hand calc vs. FEA, here the whole optical train is a Gaussian-beam hand calc (d = 4M²λf/(πD), z_R = πw0²/(M²λ)) and every input traces to a datasheet; the slide walks the beam stage by stage so you can point at where each number came from.",
+      "The IPG YLR-500 fibre laser is 1070 nm with M² 1.05 typical (1.1 max), and its 140 mrad bare-fibre divergence implies a 10.2 µm beam at the fibre end. The affixed IPG collimator (drawn since 2026-11-23, f_c 17.9 mm) makes a 2.5 mm beam, and the Thorlabs FTH160-1064 f-theta lens (f = 160 mm) focuses it to a 92 µm spot with z_R ±5.9 mm. Other collimators: the 1.2× Sill expander gives 3.0 mm, 76 µm, ±4.1 mm; the Wavelength COL-1070 f 30 gives 4.2 mm, 54 µm, ±2.1 mm; the IPG 5 mm gives 46 µm, ±1.5 mm; the IPG 7.5 mm gives 31 µm, ±0.65 mm. The spot scales as 1/D but the depth of focus as 1/D², so the drawn 2.5 mm collimator buys a forgiving focus (desktop-lpbf/analysis/out/optics/beam_path.json and beam_path.md, PR 294).",
+      "Caveats: positions along the path are schematic, not to scale, the top panel draws the beam radius mirrored on a log scale, and the galvo fold is drawn straight through. The numbers are paraxial (no lens prescription), at M² 1.05 and the nominal 140 mrad divergence; at M² 1.1 the drawn spot is 96 µm with z_R 6.14 mm. The bottom panel is the hand-calc envelope through the committed spot and z_R; the 1.2× expander has no power rating in its catalogue entry."
+    ],
+    "sources": [
+      {
+        "path": "desktop-lpbf/analysis/out/optics/beam_path.json",
+        "pr": 294,
+        "commit": "555a01d"
+      },
+      {
+        "path": "desktop-lpbf/analysis/out/optics/beam_path.md",
+        "pr": 294,
+        "commit": "555a01d"
+      }
+    ],
+    "script": "me372-sim-visuals/src/ox_beam_path.py"
   }
 ]
