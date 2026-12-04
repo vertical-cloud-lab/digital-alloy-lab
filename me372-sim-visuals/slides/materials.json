@@ -47,5 +47,32 @@
    }
   ],
   "script": "me372-sim-visuals/src/mat_GR_map.py"
+ },
+ {
+  "clip": "clips/mat_mushy.mp4",
+  "title": "7075 stays mushy 2.5 times longer, so it hot-cracks",
+  "notes": [
+   "Course idea: hand calc vs. simulation. The hand estimate (time = freezing range / cooling rate) ranks alloys by freezing range alone; the melt-pool model also carries each alloy's cooling rate, so 6061's wider range than AlSi10Mg's is offset by faster cooling, while 7075's 158 K range still wins by a wide margin.",
+   "Median time between the liquidus and the solidus on the rear of the melt pool, all at 320 W, 1.1 m/s, 25 C plate: AlSi10Mg 45 us (freezing range 39 K), 6061 41 us (70 K), 7075 111 us (158 K). A long mushy zone leaves thin liquid films between dendrites for longer while shrinkage pulls on them, which is why 7075 hot-cracks in LPBF.",
+   "From a 3D finite-volume conduction model (fv3d.py) with a Marangoni factor of 2.5 on liquid conductivity and absorptivity fixed at 0.35; medians over the rear liquidus surface (ranges: AlSi10Mg 33-60, 6061 36-72, 7075 103-151 us). Solidus and liquidus are equilibrium values (6061 582/652 C and 7075 477/635 C from ASM Handbook Vol. 2; AlSi10Mg 557/596 C as used in props.py); non-equilibrium (Scheil) freezing would stretch 7075's range further. Mushy time is a susceptibility indicator, not a crack prediction: strain and grain shape matter too."
+  ],
+  "sources": [
+   {
+    "path": "desktop-lpbf/analysis/out/monitoring/melt/fv_cases.jsonl",
+    "pr": 281,
+    "commit": "6d1a786"
+   },
+   {
+    "path": "desktop-lpbf/analysis/out/monitoring/melt/tables.md",
+    "pr": 281,
+    "commit": "6d1a786"
+   },
+   {
+    "path": "desktop-lpbf/analysis/monitoring/melt/props.py",
+    "pr": 281,
+    "commit": "6d1a786"
+   }
+  ],
+  "script": "me372-sim-visuals/src/mat_mushy.py"
  }
 ]

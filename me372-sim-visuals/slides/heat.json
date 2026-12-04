@@ -57,5 +57,37 @@
    }
   ],
   "script": "me372-sim-visuals/src/ht_plate.py"
+ },
+ {
+  "clip": "clips/ht_cup.mp4",
+  "title": "Moving the clamp up cuts gasket peak 263 → 67 °C",
+  "notes": [
+   "Course idea: boundary-condition assumptions: the gasket's peak depends on where the joint sits relative to the heat source and on the assumed source (816 g of shot landing at once at 1050 °C); moving the joint changes the conduction path, not the load.",
+   "Tri-clamp gasket temperature over the hour after an 816 g shot charge lands on the puck (transient FEA). Joint 134 mm below the KF face (split cup B): peak 263 °C at 7 min, above the FKM gasket's 200 °C continuous rating. Joint 40.5 mm below the KF face (turned KF-50 to 3 in adapter, B′): peak 67 °C at 13 min.",
+   "Caveats: CalculiX axisymmetric transient model; the shot is a 60 %-dense packed bed at 1050 °C, 70 % liquid, k_eff 5 W/m K, all landing at t = 0 (k_eff 2 or 20 W/m K gives 268 or 233 °C for B). Gasket = hottest gasket node. Trade-off not shown: shot that fuses in the bore just under the joint heats B′'s gasket more (100 g hang-up: 39 °C for B vs. 164 °C for B′). Simulated only."
+  ],
+  "sources": [
+   {
+    "path": "atomizer-collection-cup/analysis/out/thermal/B_816/result.json",
+    "pr": 302,
+    "commit": "05ee31b"
+   },
+   {
+    "path": "atomizer-collection-cup/analysis/out/thermal/B_816_adapter/result.json",
+    "pr": 302,
+    "commit": "05ee31b"
+   },
+   {
+    "path": "atomizer-collection-cup/analysis/out/thermal_summary.md",
+    "pr": 302,
+    "commit": "05ee31b"
+   },
+   {
+    "path": "atomizer-collection-cup/analysis/thermal.py",
+    "pr": 302,
+    "commit": "05ee31b"
+   }
+  ],
+  "script": "me372-sim-visuals/src/ht_cup.py"
  }
 ]

@@ -11,7 +11,13 @@ sys.path.insert(0, "/home/runner/work/digital-alloy-lab/digital-alloy-lab/me372-
 from me372style import *
 
 SRC = "/tmp/src/pr294/desktop-lpbf/analysis/out/thermal/thermal.json"
-tr = json.load(open(SRC))["transient"]
+import os, subprocess
+REPO = "/home/runner/work/digital-alloy-lab/digital-alloy-lab"
+if os.path.exists(SRC):
+    tr = json.load(open(SRC))["transient"]
+else:   # fall back to the committed file on PR 294's head (555a01d)
+    tr = json.loads(subprocess.check_output(["git", "-C", REPO, "show",
+        "555a01d:desktop-lpbf/analysis/out/thermal/thermal.json"]))["transient"]
 MODS = ["S25", "M50", "L75"]
 COL = {"S25": C[0], "M50": C[1], "L75": C[2]}
 

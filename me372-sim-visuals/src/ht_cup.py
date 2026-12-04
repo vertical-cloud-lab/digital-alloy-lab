@@ -5,7 +5,8 @@ series N_GASKET (CalculiX axisymmetric transient, 180 output times over 1 h). B 
 tri-clamp joint 134 mm under the KF face; B' (B_816_adapter) = turned KF-50 to 3 in adapter, joint 40.5 mm
 under the KF face (thermal_summary.md). Peaks: 263.3 C at 420 s (B) vs 66.8 C at 799 s (B').
 """
-import sys, json
+import sys, json, os, subprocess
+REPO = "/home/runner/work/digital-alloy-lab/digital-alloy-lab"
 sys.path.insert(0, "/home/runner/work/digital-alloy-lab/digital-alloy-lab/me372-sim-visuals/src")
 from me372style import *
 
@@ -13,7 +14,12 @@ BASE = "/tmp/src/pr302/atomizer-collection-cup/analysis/out/thermal"
 CASES = [("B_816", "clamp 134 mm down", BAD), ("B_816_adapter", "clamp 40.5 mm down", GOOD)]
 data = []
 for c, lab, col in CASES:
-    d = json.load(open(f"{BASE}/{c}/result.json"))
+    f = f"{BASE}/{c}/result.json"
+    if os.path.exists(f):
+        d = json.load(open(f))
+    else:   # fall back to the committed file on PR 302's head (05ee31b)
+        d = json.loads(subprocess.check_output(["git", "-C", REPO, "show",
+            f"05ee31b:atomizer-collection-cup/analysis/out/thermal/{c}/result.json"]))
     s = d["series"]["N_GASKET"]
     t = np.asarray(s["t"], float) / 60.0
     T = np.asarray(s["T"], float)
@@ -36,6 +42,8 @@ for t, T, Tm, tm, lab, col in data:
     en = ax.text(61.5, T[-1], lab, color=col, ha="left", va="center", fontweight="bold",
                  alpha=0.0, clip_on=False)
     lines.append(ln); dots.append(dt); pks.append(pk); ends.append(en)
+ax.axhline(200, color=NEUTRAL, lw=3, ls="--", zorder=1)   # FKM continuous rating (thermal_summary.md)
+ax.text(59, 206, "FKM gasket limit 200 °C", ha="right", va="bottom", color=NEUTRAL)
 cur = ax.axvline(0, color="#1d1d1f", lw=2, alpha=0.35)
 
 NF, HOLD = 168, 36
@@ -54,7 +62,7 @@ def update(i):
         ln.set_data(x, y)
         dt.set_data(([x[-1]], [y[-1]]) if len(x) else ([], []))
         pk.set_alpha(1.0 if tc >= tm else 0.0)
-        en.set_alpha(1.0 if s >= 1 else 0.0)
+        en.set_alpha(1.0)
     cur.set_xdata([tc]); cur.set_alpha(0.35 if s < 1 else 0.0)
     return []
 

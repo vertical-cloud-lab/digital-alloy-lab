@@ -47,5 +47,52 @@
    }
   ],
   "script": "me372-sim-visuals/src/st_vacuum.py"
+ },
+ {
+  "clip": "clips/st_cup_fillet.mp4",
+  "title": "Rounding the floor corner to R6 cuts peak stress 30 %",
+  "notes": [
+   "Course idea: Kt: a sharp inside corner concentrates stress; turning the same corner to a 6 mm radius lowers the floor's peak from 87 to 61 MPa under the same load, a ratio of 1.43.",
+   "The atomizer collection cup's floor-to-wall corner (half-section) rounds from a sharp welded corner to a turned R6 fillet while the peak stress falls from 87 MPa (0.82 of yield there) to 61 MPa, with 816 g of hot shot in the cup. The fillet is why the floor became a turned 316L end cap.",
+   "Both peaks are thermal stresses from CalculiX axisymmetric (CAX6) runs of the hot pile: the 87 MPa sharp corner is from the design history in the README; the R6 case is B_hot_60s, 60.8 MPa at r 31.8, z -244 mm, where 316L yields at 161 MPa. The section is a schematic close-up (1.65 mm wall, 8 mm floor), and the frames between sharp and R6 are a morph between the two results, not computed at intermediate radii. Kt is not shown: the committed hand-calc nominal stresses (floor plate 3.08 MPa simply supported, 1.87 MPa fixed edge) are for the 0.12 MPa pressure case, not this thermal load. A truly sharp corner is a singularity in FEA, so the 87 MPa peak depends on the mesh."
+  ],
+  "sources": [
+   {
+    "path": "atomizer-collection-cup/README.md",
+    "pr": 302,
+    "commit": "05ee31b"
+   },
+   {
+    "path": "atomizer-collection-cup/analysis/out/structural_summary.md",
+    "pr": 302,
+    "commit": "05ee31b"
+   },
+   {
+    "path": "atomizer-collection-cup/analysis/out/structural_summary.json",
+    "pr": 302,
+    "commit": "05ee31b"
+   },
+   {
+    "path": "atomizer-collection-cup/analysis/structural.py",
+    "pr": 302,
+    "commit": "05ee31b"
+   },
+   {
+    "path": "atomizer-collection-cup/analysis/axifea.py",
+    "pr": 302,
+    "commit": "05ee31b"
+   },
+   {
+    "path": "atomizer-collection-cup/params.py",
+    "pr": 302,
+    "commit": "05ee31b"
+   },
+   {
+    "path": "atomizer-collection-cup/analysis/out/handcalcs.md",
+    "pr": 302,
+    "commit": "05ee31b"
+   }
+  ],
+  "script": "me372-sim-visuals/src/st_cup_fillet.py"
  }
 ]
