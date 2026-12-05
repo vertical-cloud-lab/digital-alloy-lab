@@ -6,7 +6,7 @@ Writes analysis/out/thermal_summary.{md,json} and analysis/img/thermal_{seals,ma
 - peak temperature of every seal, the thermocouple spots and the glass, with times;
 - the largest shot mass each design takes before its hottest seal reaches 150 C (a working limit with margin)
   and 200 C (FKM's continuous rating), by linear interpolation between the mass cases;
-- when each thermocouple would cross its alarm (top 120 C, bottom 150 C) in a bad run, a good run and a hang-up;
+- when each thermocouple would cross its alarm (B': top 85 C, bottom 150 C) in a bad run, a good run and a hang-up;
 - the field plots for the main cases (analysis/out/thermal/<case>/field.png) copied next to the summary.
 """
 
@@ -23,7 +23,10 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
 IMG = HERE / "img"
 LIMITS = {"EPDM": (150, 175), "FKM": (200, 230), "FFKM": (240, 325)}
-ALARM = {"TC_TOP": 120.0, "TC_BOTTOM": 150.0}
+# B' alarms. Top: above the hottest normal run (816 g on the puck, pile k 2 W/m K: 72 C after ~23 min) and crossed
+# within 20 s by a 25 g hang-up at the KF joint. Bottom: crossed 2-3 min into any run of 400 g or more that arrives as
+# shot, never by a good (powder) run.
+ALARM = {"TC_TOP": 85.0, "TC_BOTTOM": 150.0}
 
 
 def load():
@@ -54,9 +57,11 @@ def hottest_seal(r):
     return best
 
 
-def safe_mass(res, design, seal):
+def safe_mass(res, design, seal, options=None):
+    """options: the base cases' exact options dict ({"adapter": True} for B'); variants (k, puck, liner) are left out."""
+    options = options or {}
     pts = sorted((r["mass_g"], r["peaks"][seal]["T_max"]) for n, r in res.items()
-                 if r["design"] == design and not r["options"] and not r["extra"] and seal in r["peaks"])
+                 if r["design"] == design and r["options"] == options and not r["extra"] and seal in r["peaks"])
     out = {}
     for lim in (150.0, 200.0):
         m = None
@@ -84,24 +89,26 @@ def main():
           "TC bottom max | Floor/plate max | Glass dT max (K) |",
           "|---|---|---|---|---:|---:|---:|---:|"]
     what = {
-        "B_100": "100 g shot on the puck", "B_400": "400 g shot on the puck", "B_816": "816 g shot on the puck (Nov 13 charge)",
-        "B_816_k2": "816 g, pile k 2 W/m K", "B_816_k20": "816 g, pile k 20 W/m K (fused)",
-        "B_816_puck12": "816 g, 12 mm puck (pile 13 mm lower)",
-        "B_816_powder400": "816 g of powder at 400 C (a good run)", "B_hangup_25": "25 g of shot fused in the bore just under the joint",
-        "B_hangup_100": "100 g of shot fused in the bore just under the joint",
+        "B_100_adapter": "B': 100 g shot on the puck", "B_400_adapter": "B': 400 g shot on the puck",
+        "B_816_adapter": "B': 816 g shot on the puck (the Nov 13 charge)",
+        "B_816_k2_adapter": "B': 816 g, pile k 2 W/m K", "B_816_k20_adapter": "B': 816 g, pile k 20 W/m K (fused)",
+        "B_816_puck12_adapter": "B': 816 g, 12 mm puck (pile 13 mm lower)",
+        "B_816_adapter_liner105": "B': 816 g, liner 105 mm (not full length)",
+        "B_816_adapter_liner80": "B': 816 g, liner 80 mm (not full length)",
+        "B_816_powder400_adapter": "B': 816 g of powder at 400 C (a good run)",
+        "B_hangup_25_adapter": "B': 25 g of shot fused in the bore just under the KF joint",
+        "B_hangup_100_adapter": "B': 100 g of shot fused in the bore just under the KF joint",
+        "B_400": "B (welded upper part, 210 mm cup): 400 g shot on the puck",
         "A_100": "100 g shot on the puck", "A_250": "250 g shot on the puck", "A_400": "400 g shot on the puck",
         "C_400": "400 g shot in the pan, fused quartz", "C_816": "816 g shot in the pan, fused quartz",
         "C_400_boro": "400 g shot in the pan, borosilicate", "S_seat_120": "stock cup: 120 g of shot against the EPDM seat (Nov 13)",
         "S_glass_300": "stock cup: 300 g of shot fallen into the glass, against its wall (Nov 13)",
-        "B_816_fine": "B_816 on a 0.55x finer mesh (convergence)",
-        "A_250_puck60": "250 g shot, 60 mm puck", "A_400_puck60": "400 g shot, 60 mm puck", "B_hangup_25_fine": "B_hangup_25 on a 0.55x finer mesh",
-        "B_816_adapter": "B' (turned adapter, joint 33 mm under the KF face): 816 g shot on the puck",
-        "B_hangup_25_adapter": "B': 25 g of shot fused in the bore just under the KF joint",
-        "B_hangup_100_adapter": "B': 100 g of shot fused in the bore just under the KF joint"}
-    order = ["B_100", "B_400", "B_816", "B_816_k2", "B_816_k20", "B_816_puck12", "B_816_powder400",
-             "B_hangup_25", "B_hangup_100", "B_816_adapter", "B_hangup_25_adapter", "B_hangup_100_adapter",
-             "A_100", "A_250", "A_400",
-             "A_250_puck60", "A_400_puck60", "C_400", "C_816", "C_400_boro", "S_seat_120", "S_glass_300"]
+        "A_250_puck60": "250 g shot, 60 mm puck", "A_400_puck60": "400 g shot, 60 mm puck"}
+    order = ["B_100_adapter", "B_400_adapter", "B_816_adapter", "B_816_k2_adapter", "B_816_k20_adapter",
+             "B_816_puck12_adapter", "B_816_adapter_liner105", "B_816_adapter_liner80", "B_816_powder400_adapter",
+             "B_hangup_25_adapter", "B_hangup_100_adapter", "B_400",
+             "A_100", "A_250", "A_400", "A_250_puck60", "A_400_puck60", "C_400", "C_816", "C_400_boro", "S_seat_120",
+             "S_glass_300"]
     for name in order:
         if name not in res:
             continue
@@ -118,7 +125,8 @@ def main():
                   f"{'; '.join(others)} | {pk.get('TC_TOP', {}).get('T_max', float('nan')):.0f} | "
                   f"{pk.get('TC_BOTTOM', {}).get('T_max', float('nan')):.0f} | {floor:.0f} | "
                   f"{pk.get('glass_dT', {}).get('dT_max', '')} |")
-    limits = {"B (tri-clamp gasket)": safe_mass(res, "B", "N_GASKET"), "B (KF O-ring)": safe_mass(res, "B", "N_ORING"),
+    limits = {"B' (tri-clamp gasket)": safe_mass(res, "B", "N_GASKET", {"adapter": True}),
+              "B' (KF O-ring)": safe_mass(res, "B", "N_ORING", {"adapter": True}),
               "A (bottom O-ring)": safe_mass(res, "A", "N_BORING"),
               "C (bottom glass seal)": safe_mass(res, "C", "N_SEAL_BOT")}
     md += ["\n## Largest shot mass before the hottest seal reaches 150 C / 200 C\n",
@@ -128,7 +136,7 @@ def main():
         md.append(f"| {k} | {v['seal'][2:].lower()} | {v['to_150C']} | {v['to_200C']} | "
                   f"{', '.join(f'{m:.0f}: {t:.0f}' for m, t in v['points'])} |")
     alarms = {}
-    for name in ("B_400", "B_816", "B_816_powder400", "B_hangup_25", "B_hangup_100", "B_816_adapter",
+    for name in ("B_400_adapter", "B_816_adapter", "B_816_k2_adapter", "B_816_powder400_adapter",
                  "B_hangup_25_adapter", "B_hangup_100_adapter", "A_100", "A_250"):
         if name not in res:
             continue
@@ -145,42 +153,57 @@ def main():
             a["tc_bottom_at_60s"] = round(float(np.interp(60, t, T)), 0)
             a["tc_bottom_at_3600s"] = round(float(T[-1]), 0)
         alarms[name] = {k: (round(v, 0) if isinstance(v, float) else v) for k, v in a.items()}
+    at, ab = ALARM["TC_TOP"], ALARM["TC_BOTTOM"]
     md += ["\n## When the alarms would sound (s after the metal lands)\n",
-           "Top thermocouple alarm 120 C, bottom 150 C; blank = never within the hour.\n",
-           "| Case | top TC >= 120 C | bottom TC >= 150 C | O-ring >= 150 C | O-ring >= 200 C | bottom TC at 60 s | at 1 h |",
+           f"Top thermocouple (the adapter's neck) alarm {at:.0f} C, bottom {ab:.0f} C; blank = never within the hour. "
+           "A's thermocouples are B's alarm spots on A's nipple, for reference.\n",
+           f"| Case | top TC >= {at:.0f} C | bottom TC >= {ab:.0f} C | O-ring >= 150 C | O-ring >= 200 C | bottom TC at 60 s | at 1 h |",
            "|---|---:|---:|---:|---:|---:|---:|"]
     for k, a in alarms.items():
         f = lambda x: "" if x is None else f"{x:.0f}"  # noqa: E731
-        md.append(f"| {k} | {f(a.get('tc_top_120C_s'))} | {f(a.get('tc_bottom_150C_s'))} | {f(a.get('oring_150C_s'))} | "
+        md.append(f"| {k} | {f(a.get(f'tc_top_{int(at)}C_s'))} | {f(a.get(f'tc_bottom_{int(ab)}C_s'))} | {f(a.get('oring_150C_s'))} | "
                   f"{f(a.get('oring_200C_s'))} | {a.get('tc_bottom_at_60s', '')} | {a.get('tc_bottom_at_3600s', '')} |")
-    pairs = [(n, n + "_adapter") for n in ("B_816", "B_hangup_25", "B_hangup_100")
-             if n in res and n + "_adapter" in res]
-    if pairs:
-        md += ["\n## Next step: B' (the turned KF-50 to 3 in adapter) against the split B\n",
-               "Same pot, puck, liner and gasket; the tri-clamp joint moves from 134 mm to 40.5 mm under the KF face "
-               "(`cad/parts.py` b_adapter_profiles, drawing sheet 5). Peak temperatures (C):\n",
-               "| What lands | KF O-ring: B / B' | tri-clamp gasket: B / B' | TC top: B / B' | TC bottom: B / B' |",
-               "|---|---|---|---|---|"]
-        for a_, b_ in pairs:
-            pa, pb = res[a_]["peaks"], res[b_]["peaks"]
-            cell = lambda k: f"{pa[k]['T_max']:.0f} / **{pb[k]['T_max']:.0f}**"  # noqa: E731
-            md.append(f"| {what.get(a_, a_)} | {cell('N_ORING')} | {cell('N_GASKET')} | {cell('TC_TOP')} | "
-                      f"{cell('TC_BOTTOM')} |")
-        # B''s top thermocouple sits on a thicker wall, so it gets its own, lower alarm
-        lim = 70.0
-        notes = []
-        for n in ("B_hangup_25_adapter", "B_hangup_100_adapter"):
-            if n in res:
-                t_ = first_cross(res[n]["series"]["TC_TOP"], lim)
-                notes.append(f"{res[n]['mass_g']:.0f} g hung up: {'never' if t_ is None else f'{t_:.0f} s'}")
-        if "B_816_adapter" in res:
-            notes.append(f"816 g of shot on the puck: peak {res['B_816_adapter']['peaks']['TC_TOP']['T_max']:.0f} C, "
-                         "no alarm")
-        md.append(f"\nB' top alarm at {lim:.0f} C (its 120 C is never reached by a 25 g hang-up): " + "; ".join(notes) + ".")
+    if "B_400" in res and "B_400_adapter" in res:
+        pa, pb = res["B_400"]["peaks"], res["B_400_adapter"]["peaks"]
+        cell = lambda k: f"{pa[k]['T_max']:.0f} / **{pb[k]['T_max']:.0f}**"  # noqa: E731
+        md += ["\n## B against B', both 210 mm long (the room Gage measured)\n",
+               "Same pot diameter, puck, liner and gasket. B's welded upper part (KF stub + 102 mm reducer) puts its "
+               "tri-clamp 134 mm under the KF face and leaves a short pot; B''s turned adapter puts it 40.5 mm under. "
+               "B cannot take 816 g at this length (the pile would reach above its gasket), so the two are compared at "
+               "400 g. Peak temperatures (C), B / B':\n",
+               "| What lands | KF O-ring | tri-clamp gasket | TC top | TC bottom |", "|---|---|---|---|---|",
+               f"| 400 g shot on the puck | {cell('N_ORING')} | {cell('N_GASKET')} | {cell('TC_TOP')} | "
+               f"{cell('TC_BOTTOM')} |"]
+    lin = [n for n in ("B_816_adapter", "B_816_adapter_liner105", "B_816_adapter_liner80") if n in res]
+    if len(lin) > 1:
+        md += ["\n## B''s liner length (816 g of shot)\n",
+               "The full-length liner (132.5 mm, its top 3 mm under the pot's ferrule face) carries some heat up to the "
+               "gasket. Shorter liners standing on the puck:\n",
+               "| Liner | tri-clamp gasket max (C) | KF O-ring max (C) | TC top max (C) |", "|---|---:|---:|---:|"]
+        for n in lin:
+            pk = res[n]["peaks"]
+            ll = res[n]["options"].get("liner_len")
+            md.append(f"| {'full, 132.5 mm' if ll is None else f'{ll:.0f} mm'} | {pk['N_GASKET']['T_max']:.0f} | "
+                      f"{pk['N_ORING']['T_max']:.0f} | {pk['TC_TOP']['T_max']:.0f} |")
+        md.append("\nAll are well inside PTFE (260 C) and FKM (204 C), so the build keeps the full-length liner, which "
+                  "covers the whole pot wall.")
+    notes = []
+    for n in ("B_hangup_25_adapter", "B_hangup_100_adapter"):
+        if n in res:
+            t_ = first_cross(res[n]["series"]["TC_TOP"], at)
+            notes.append(f"{res[n]['mass_g']:.0f} g hung up at the KF joint: {'never' if t_ is None else f'{t_:.0f} s'}")
+    normal = [n for n in ("B_816_adapter", "B_816_k2_adapter", "B_816_k20_adapter", "B_816_puck12_adapter") if n in res]
+    if normal:
+        hot = max(normal, key=lambda n: res[n]["peaks"]["TC_TOP"]["T_max"])
+        notes.append(f"816 g of shot on the puck: peak {res[hot]['peaks']['TC_TOP']['T_max']:.0f} C at most ({hot}), "
+                     "no alarm")
+    if notes:
+        md.append(f"\nB' top alarm at {at:.0f} C: " + "; ".join(notes) + ".")
     md += ["\n## Checks on the model\n",
            "- `analysis/verify_axifea.py`: steady film, radiation and surface-flux cases match closed-form answers to "
            "0.001 K; a lumped transient is within 0.8 %.",
-           "- Sensitivity of B_816 to the pile's conductivity (2, 5, 20 W/m K) and to a shorter puck: see the table.",
+           "- Sensitivity of B_816_adapter to the pile's conductivity (2, 5, 20 W/m K), a shorter puck and a shorter "
+           "liner: see the tables.",
            "- Mesh convergence (checked on the previous iteration of B, welded shut with no liner): a 0.55x finer mesh "
            "moved the 816 g O-ring peak from 38.9 to 38.4 C and the 25 g hang-up from 195 to 188 C.",
            "- Not modelled: wall-to-wall radiation and argon convection inside (the pile's radiation is put on the "
@@ -194,7 +217,8 @@ def main():
     plots(res, limits)
     for p_ in IMG.glob("thermal_field_*.png"):
         p_.unlink()
-    for name in ("B_816", "A_250", "C_400", "B_hangup_100", "S_seat_120", "S_glass_300", "B_816_powder400"):
+    for name in ("B_816_adapter", "A_250", "C_400", "B_hangup_100_adapter", "S_seat_120", "S_glass_300",
+                 "B_816_powder400_adapter"):
         src = OUT / "thermal" / name / "field.png"
         if src.exists():
             shutil.copy(src, IMG / f"thermal_field_{name}.png")
@@ -204,7 +228,8 @@ def main():
 def plots(res, limits):
     IMG.mkdir(exist_ok=True)
     fig, axes = plt.subplots(1, 3, figsize=(16, 4.8))
-    groups = {"B: welded 316L": ["B_100", "B_400", "B_816", "B_hangup_25", "B_hangup_100", "B_816_powder400"],
+    groups = {"B': turned adapter + welded pot": ["B_100_adapter", "B_400_adapter", "B_816_adapter", "B_hangup_25_adapter",
+                                                  "B_hangup_100_adapter", "B_816_powder400_adapter"],
               "A: KF nipple + blank": ["A_100", "A_250", "A_400"],
               "C: quartz rebuild / stock (Nov 13)": ["C_400", "C_816", "C_400_boro", "S_seat_120", "S_glass_300"]}
     cmap = plt.get_cmap("tab10")
@@ -235,7 +260,7 @@ def plots(res, limits):
     fig.savefig(IMG / "thermal_seals.png", dpi=125)
     plt.close(fig)
     fig, ax = plt.subplots(figsize=(6.5, 4.3))
-    for (lab, v), c in zip(limits.items(), ("tab:blue", "tab:orange", "tab:green")):
+    for (lab, v), c in zip(limits.items(), ("tab:blue", "tab:orange", "tab:green", "tab:red")):
         if v["points"]:
             m, t = zip(*v["points"])
             ax.plot(m, t, "o-", color=c, label=lab)
@@ -252,8 +277,8 @@ def plots(res, limits):
     plt.close(fig)
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.3))
     for ax, tc in zip(axes, ("TC_TOP", "TC_BOTTOM")):
-        for n, c in (("B_816", "tab:red"), ("B_400", "tab:orange"), ("B_816_powder400", "tab:green"),
-                     ("B_hangup_25", "tab:purple"), ("B_hangup_100", "tab:brown")):
+        for n, c in (("B_816_adapter", "tab:red"), ("B_400_adapter", "tab:orange"), ("B_816_powder400_adapter", "tab:green"),
+                     ("B_hangup_25_adapter", "tab:purple"), ("B_hangup_100_adapter", "tab:brown")):
             if n in res and tc in res[n]["series"]:
                 ser = res[n]["series"][tc]
                 ax.plot(ser["t"], ser["T"], color=c, label=n)
@@ -263,7 +288,8 @@ def plots(res, limits):
         ax.set_xlim(1, 3600)
         ax.set_xlabel("time (s)")
         ax.set_ylabel("thermocouple spot (C)")
-        ax.set_title({"TC_TOP": "Top thermocouple (stub, under the flange)", "TC_BOTTOM": "Bottom thermocouple (6 mm above the floor)"}[tc])
+        ax.set_title({"TC_TOP": "B': top thermocouple (the adapter's neck, under the KF clamp)",
+                      "TC_BOTTOM": "B': bottom thermocouple (on the end cap's rim)"}[tc])
         ax.grid(alpha=0.3)
         ax.legend(fontsize=7)
     fig.tight_layout()

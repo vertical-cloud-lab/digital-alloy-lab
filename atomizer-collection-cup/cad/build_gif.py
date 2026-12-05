@@ -1,16 +1,18 @@
-"""Animated build and use of option B, from the parts as ordered to a run and removal, plus a collision check
-of every move against the machine.
+"""Animated build and use of B' (the turned adapter + welded pot), from the parts as ordered to a run and the pot's
+removal, plus a collision check of every move against the machine.
 
     xvfb-run -a -s "-screen 0 1920x1080x24" python cad/build_gif.py          # ~4 min
     writes cad/img/build_b.gif (and build_b.mp4 if ffmpeg is present) and cad/out/build_collisions.json
 
-Chapters: 1 what is ordered (with prices from bom/), 2 machining (stock -> part), 3 tack and weld in the V-block
-fixture, 4 leak test, 5 puck, liner and thermocouples, 6 shields in the cone and the cup clamped on,
-7 a run (the pile and the temperatures from the thermal FEA), 8 unclamp, drop, slide out and cap.
-Every part is the model in parts.py / mill_cam.py; nothing is a stand-in except the floor and the bench.
-The collision check sweeps the moving cup (vessel, centring ring, over-pressure ring) along the install and
-removal paths in 2 mm / 10 mm steps and intersects it exactly (OpenCascade) with the cone, its flange and the
-open clamp.
+Chapters: 1 what is ordered (with prices from bom/), 2 machining (stock -> part, the adapter turned from 4 in bar),
+3 the pot welded (ferrule + tube in the V-block fixture, then the end cap), 4 leak test, 5 puck, liner and
+thermocouples, 6 shields in the cone, the adapter on once, the pot on every run, 7 a run (the pile and the
+temperatures from the thermal FEA), 8 the pot off: open the tri-clamp, drop, slide out and cap.
+Every part is the model in parts.py / mill_cam.py; nothing is a stand-in except the floor (240 mm under the cone's
+sealing face, as Gage measured) and the bench.
+The collision check sweeps the adapter (with the centring ring and over-pressure ring) along its install and removal
+paths, and the pot along its removal path every run, and intersects them exactly (OpenCascade) with the cone, its
+flange and side port, the KF clamp and the top thermocouple.
 """
 
 import json
@@ -27,18 +29,21 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "cam"))
+sys.path.insert(0, str(ROOT / "analysis"))
 import params as P  # noqa: E402
 import parts as PT  # noqa: E402
 import viz  # noqa: E402
+from thermal_report import ALARM  # noqa: E402
 
 IMG = HERE / "img"
 OUT = HERE / "out"
 IMG.mkdir(exist_ok=True)
 OUT.mkdir(exist_ok=True)
 SIZE = (960, 720)
-BENCH_Z = -P.Z_JOINT_FACE           # draw the bench chapters on the floor plane, out of the machine's way
+BENCH_Z = P.Z_FLOOR                  # draw the bench chapters on the floor plane, out of the machine's way
 OPEN = 110.0                         # clamp opening angle for install and removal
 DROP = P.JOINT.recess_depth + 3.0    # drop that frees the centring ring from the cone flange's recess
+POT_DROP = 5.0                       # the pot's drop off the adapter once the tri-clamp is off
 SLIDE = (0.0, -1.0)                  # slide direction (toward the operator), checked below
 
 
@@ -63,97 +68,79 @@ def ease(t):
 
 # ------------------------------------------------------------------------------------------- the parts
 def b_parts():
+    """B' as built: the turned adapter (stays on the cone) and the welded pot, each piece as bought and as made."""
     import cadquery as cq
-    kf, b = P.JOINT, P.B
-    prof, z = PT.option_b_vessel_profile()
-    g = kf.ring_thk / 2
+    kf, b, tc3 = P.JOINT, P.B, P.TC3
+    up, pot, gk, z = PT.b_adapter_profiles()
     out = {}
-    # the weldment's pieces, each as it is ordered/made (same outline as the vessel, split at the welds)
-    top = z["top"]
-    stub = [p for p in prof if p[1] >= z["z_stub"] - 8.0 - 1e-6]
-    out["stub"] = PT.revolve(PT.kf_flange_profile(kf, top, down=True, tube_len=b["stub_len"]))
-    rt, R_o, R_i, rb = kf.tube_od / 2, z["R_o"], z["R_i"], kf.bore / 2
-    red_top, red_bot = z["z_stub"], z["z_red"]
-    out["reducer"] = PT.revolve([(rb, red_top), (rt, red_top), (rt, red_top - 8.0), (R_o, red_bot + 8.0),
-                                 (R_o, red_bot), (R_i, red_bot), (R_i, red_bot + 8.0), (rb, red_top - 8.0)])
-    out["tube"] = PT.tube(R_o, R_i, z["z_cap"], red_bot)
+    R_o, R_i = z["R_o"], z["R_i"]
     fr = b["bottom_fillet"]
     arc = [(R_i - fr + fr * math.cos(math.radians(a)), z["floor"] + fr + fr * math.sin(math.radians(a)))
            for a in np.linspace(0, -90, 10)]
     out["disc"] = PT.revolve([(0, z["z_bot"]), (R_o - 0.5, z["z_bot"]), (R_o, z["z_bot"] + 0.5), (R_o, z["z_cap"]),
                               (R_i, z["z_cap"])] + arc + [(0, z["floor"])])          # the turned end cap
-    parts = {n: s for n, s, c, m in PT.option_b()}
-    out["puck"] = next(s for n, s in parts.items() if "puck" in n)
-    out["liner"] = next(s for n, s in parts.items() if "liner" in n)
-    out["tc_top"] = next(s for n, s in parts.items() if "thermocouple (top)" in n)
-    out["tc_bot"] = next(s for n, s in parts.items() if "thermocouple (bottom)" in n)
-    out["band_top"] = next(s for n, s in parts.items() if "band clamp (top)" in n)
-    out["band_bot"] = next(s for n, s in parts.items() if "band clamp (bottom)" in n)
-    up, pot, gk, zs = PT.b_split_profiles()
-    tc3, fl = P.TC3, b["ferrule_len"]
+    parts = {n: s for n, s, c, m in PT.option_b(adapter=True)}
+    for key, tag in (("puck", "puck"), ("liner", "liner"), ("tc_top", "thermocouple (top)"),
+                     ("tc_bot", "thermocouple (bottom)"), ("band_top", "band clamp (top)"),
+                     ("band_bot", "band clamp (bottom)")):
+        out[key] = next(s for n, s in parts.items() if tag in n)
     out["upper"], out["pot"], out["gasket3"] = PT.revolve(up), PT.revolve(pot), PT.revolve(gk)
     out["vessel"] = out["pot"]
-    out["clamp3"] = PT.kf_clamp(tc3, zs["z_joint"])
-    out["cap3"] = PT.tube(tc3.flange_od / 2, 0, zs["z_fB"] + b["gasket_t"], zs["z_fB"] + b["gasket_t"] + 6.0)
-    out["ferA"] = PT.revolve(PT.kf_flange_profile(tc3, zs["z_fA"], down=False, tube_len=fl, recess=False))
-    out["ferB"] = PT.revolve(PT.kf_flange_profile(tc3, zs["z_fB"], down=True, tube_len=fl, recess=False))
-    out["tube"] = PT.tube(R_o, R_i, z["z_cap"], zs["z_tt"])
-    z = zs
+    out["clamp3"] = PT.kf_clamp(tc3, z["z_joint"])
+    out["cap3"] = PT.tube(tc3.flange_od / 2, 0, z["z_fB"] + b["gasket_t"], z["z_fB"] + b["gasket_t"] + 6.0)
+    out["ferB"] = PT.revolve(PT.kf_flange_profile(tc3, z["z_fB"], down=True, tube_len=b["ferrule_len"], recess=False))
+    out["tube"] = PT.tube(R_o, R_i, z["z_cap"], z["z_tt"])
     ring, oring = PT.kf_centring_ring(kf, 0.0)
     out["ring"], out["oring"], out["opr"] = ring, oring, PT.kf_overpressure_ring(0.0)
-    out["cap"] = PT.kf_blank(kf, 0.0).rotate((0, 0, 0), (1, 0, 0), 180)
-    # stock as bought
+    # stock as bought (the BOM's cut lengths)
+    out["stock_bar_adapter"] = PT.tube(4.0 * 25.4 / 2, 0, 0, 2.5 * 25.4)
+    out["stock_ferrule"] = out["ferB"]
     out["stock_tube"] = PT.tube(R_o, R_i, 0, 304.8)
-    out["stock_bar_disc"] = PT.tube(3.25 * 25.4 / 2, 0, 0, 31.0)
-    out["stock_bar_puck"] = PT.tube(3.0 * 25.4 / 2, 0, 0, b["puck_h"] + 11.0)
+    out["stock_bar_disc"] = PT.tube(3.25 * 25.4 / 2, 0, 0, 1.5 * 25.4)
+    out["stock_bar_puck"] = PT.tube(3.0 * 25.4 / 2, 0, 0, 1.5 * 25.4)
     out["stock_liner"] = PT.tube(b["liner_od"] / 2, b["liner_od"] / 2 - b["liner_wall"], 0, 304.8)
     import mill_cam as MC
     out["fixture"] = MC.fixture_solid()
     out["fixture_stock"] = cq.Workplane("XY").box(MC.L + 5, MC.W, MC.STOCK_H, centered=(False, True, False)).val() \
         .translate((-2.5, 0, -MC.STOCK_H + 3.5))
-    # weld beads at W1, W2 (horizontal axis in the fixture) and W3 (upright)
+
     def bead(r, zz):
         return (cq.Workplane("XZ").center(r + 0.3, zz).circle(1.4)
                 .revolve(360, (-(r + 0.3), 0, 0), (-(r + 0.3), 1, 0)).val())
-    out["w1"] = bead(rt, red_top)          # the stub's tube end meets the reducer's 2 in end
-    out["w2"] = bead(R_o, red_bot)
-    out["w3"] = bead(R_o, z["z_cap"])
-    out["w2b"] = bead(R_o, zs["z_tt"])
+    out["w2b"] = bead(R_o, z["z_tt"])      # the ferrule's weld end meets the tube
+    out["w3"] = bead(R_o, z["z_cap"])      # the tube meets the end cap
     shield_r = P.CONE_TOP_D / 2 - 6.0
     out["shield"] = PT.tube(shield_r, 0.0, 0, 1.5)
     return out, z
 
 
 def price_lines():
-    """Running cost from bom/vendor-lookups.csv (the picks named in bom/README.md)."""
+    """Running cost from bom/vendor-lookups.csv: the same picks and cut lengths as BOM.md (bom/make_bom.py)."""
     import csv
-    picks = [("McMaster-Carr", "4518K38", "KF-50 stub"), ("McMaster-Carr", "5237K471", "3x2 in reducer"),
-             ("OnlineMetals", "4256", "3 in x 0.065 tube"), ("Speedy Metals", "p-2646", "3-1/4 in 316 bar"),
-             ("McMaster-Carr", "11116N864", "liner tube"), ("Speedy Metals", "p-1872", "3 in 304 bar"),
-             ("A&N Corporation (ANCORP)", "4000076", "over-pressure ring"),
-             ("Auber Instruments", "TC-K-WS", "2 x thermocouple"), ("Auber Instruments", "SYL-2813AC", "2-ch meter")]
+    picks = [("Speedy Metals", "p-2649", "4 in 316 bar", 2.5), ("OnlineMetals", "4256", "3 in x 0.065 tube", 1),
+             ("Speedy Metals", "p-2646", "3-1/4 in 316 bar", 1.5), ("McMaster-Carr", "11116N864", "liner tube", 1),
+             ("Speedy Metals", "p-1872", "3 in 304 bar", 1.5),
+             ("A&N Corporation (ANCORP)", "4000076", "over-pressure ring", 1),
+             ("Auber Instruments", "TC-K-WS", "2 x thermocouple", 2), ("Auber Instruments", "SYL-2813AC", "2-ch meter", 1)]
     rows = list(csv.DictReader(open(ROOT / "bom" / "vendor-lookups.csv")))
     out = []
-    for vendor, pn, label in picks:
+    for vendor, pn, label, k in picks:
         r = next((r for r in rows if r["vendor"].startswith(vendor.split(" (")[0]) and pn in r["part_number"]), None)
         try:
-            price = float(r["price_usd"]) if r else float("nan")
+            price = float(r["price_usd"]) * k if r else float("nan")
         except ValueError:
             price = float("nan")
-        if label.startswith("2 x"):
-            price *= 2
         out.append((label, price))
     return out
 
 
 # ------------------------------------------------------------------------------------------- collisions
 def collision_check(pt, z):
-    import cadquery as cq
     kf = P.JOINT
-    static = [("cone outlet flange + spigot", s) for n, s, c, m in PT.cone_section() if "flange" in n]
-    static += [(n, s) for n, s, c, m in PT.cone_section() if "funnel" in n]
+    cone = PT.cone_section()
+    static = [(n, s) for n, s, c, m in cone if "flange" in n or "funnel" in n or "port" in n]
     clamp_open = PT.kf_clamp(kf, 0.0, open_deg=OPEN)
-    moving = [("upper part", pt["upper"]), ("centring ring", pt["ring"]), ("over-pressure ring", pt["opr"])]
+    moving = [("adapter", pt["upper"]), ("centring ring", pt["ring"]), ("over-pressure ring", pt["opr"])]
     path = []
     for zz in np.arange(-120.0, 0.01, 4.0):            # rise straight up into the flange
         path.append(("rise", 0.0, zz))
@@ -161,15 +148,25 @@ def collision_check(pt, z):
         path.append(("drop", 0.0, zz))
     for s in np.arange(0.0, 160.01, 10.0):              # slide toward the operator
         path.append(("slide", s, -DROP))
-    hits = []
-    worst = {}
     results = {}
-    for state, extra in (("clamp off", []), ("clamp left on, open %.0f deg" % OPEN, [("KF clamp, open", clamp_open)])):
+    for state, extra in (("adapter, clamp off", []),
+                         ("adapter, clamp left on, open %.0f deg" % OPEN, [("KF clamp, open", clamp_open)])):
         hits = _sweep(path, moving, static + extra)
         results[state] = dict(hits=len(hits), detail=hits[:40])
-    res = dict(open_deg=OPEN, drop_mm=DROP, slide_dir=SLIDE, positions=len(path), states=results,
-               note="rise: the cup alone (the ring is laid on its flange afterwards); drop and slide: cup + ring + "
-                    "over-pressure ring together. Overlaps under 1 mm3 are contact, not interference.")
+    # every run: the pot (with its gasket) drops off the adapter and slides out under what stays on the cone
+    pot_path = [("drop", 0.0, zz) for zz in np.arange(0.0, -POT_DROP - 0.01, -0.5)]
+    pot_path += [("slide", s, -POT_DROP) for s in np.arange(0.0, 160.01, 10.0)]
+    stay = static + [("adapter", pt["upper"]), ("KF clamp, closed", PT.kf_clamp(kf, 0.0)), ("centring ring", pt["ring"]),
+                     ("top thermocouple", pt["tc_top"]), ("top band", pt["band_top"])]
+    hits = _sweep(pot_path, [("pot", pt["pot"]), ("gasket", pt["gasket3"])], stay)
+    results["pot off (every run)"] = dict(hits=len(hits), detail=hits[:40])
+    gap = z["z_bot"] - P.Z_FLOOR
+    res = dict(open_deg=OPEN, drop_mm=DROP, pot_drop_mm=POT_DROP, slide_dir=SLIDE, floor_gap_mm=round(gap, 1),
+               positions=len(path) + len(pot_path), states=results,
+               note="rise: the adapter alone (the ring is laid on its flange afterwards); drop and slide: adapter + ring + "
+                    "over-pressure ring together (only when the adapter comes off, not every run). The pot (with its "
+                    f"gasket) drops {POT_DROP:.0f} mm off the adapter and slides out every run, {gap:.0f} mm above the "
+                    "floor. Overlaps under 1 mm3 are contact, not interference.")
     (OUT / "build_collisions.json").write_text(json.dumps(res, indent=1) + "\n")
     return res
 
@@ -179,8 +176,8 @@ def _sweep(path, moving, static):
     for phase, s, zz in path:
         dx, dy = SLIDE[0] * s, SLIDE[1] * s
         for mn, ms in moving:
-            if mn != "upper part" and phase == "rise":
-                continue                                # the ring is placed on the cup's flange after it rises
+            if mn != "adapter" and phase == "rise":
+                continue                                # the ring is placed on the adapter's flange after it rises
             m2 = ms.translate((dx, dy, zz))
             bb = m2.BoundingBox()
             for sn, ss in static:
@@ -255,10 +252,10 @@ def render(n_scale=1.0):
     steel, dark, hot = PT.STEEL, PT.STEEL_DK, PT.STEEL_HOT
     kf = P.JOINT
     # ---- 1. what is ordered
-    layout = [("stub", (0, 0, 0)), ("reducer", (110, 0, 0)), ("stock_tube", (230, 0, 0)), ("stock_bar_disc", (350, 0, 0)),
-              ("stock_liner", (450, 0, 0)), ("stock_bar_puck", (560, 0, 0)), ("ring", (660, 0, 0)), ("opr", (660, 0, 0)),
-              ("oring", (660, 0, 0))]
-    labels = ["KF-50 stub", "3x2 reducer", "3 in tube", "3-1/4 bar", "2-3/4 tube", "3 in bar", "ring + OP ring"]
+    layout = [("stock_bar_adapter", (0, 0, 0)), ("stock_ferrule", (115, 0, 0)), ("stock_tube", (230, 0, 0)),
+              ("stock_bar_disc", (350, 0, 0)), ("stock_liner", (450, 0, 0)), ("stock_bar_puck", (560, 0, 0)),
+              ("ring", (660, 0, 0)), ("opr", (660, 0, 0)), ("oring", (660, 0, 0))]
+    labels = ["4 in bar", "3 in ferrule", "3 in tube", "3-1/4 bar", "2-3/4 tube", "3 in bar", "ring + OP ring"]
     total = 0.0
     n1 = int(20 * n_scale)
     for f in range(n1):
@@ -271,23 +268,26 @@ def render(n_scale=1.0):
             # stand each part on the bench: shift so its lowest point sits on z = 0
             dz = -m.bounds[4]
             add(pl, m, steel if key not in ("oring",) else PT.FKM, (off[0], off[1], dz))
-        for i, (lab, x) in enumerate(zip(labels, (0, 110, 230, 350, 450, 560, 660))):
+        for i, (lab, x) in enumerate(zip(labels, (0, 115, 230, 350, 450, 560, 660))):
             pl.add_point_labels([(x, -60, -12)], [lab], font_size=10, text_color="black", shape_opacity=0.0,
                                 show_points=False, always_visible=True)
         lines = "\n".join(f"{lab:<20s} ${p:7.2f}" for lab, p in S.prices[:k_show + 1])
         pl.add_text(lines + f"\n{'running total':<20s} ${total:7.2f}", position="upper_right", font_size=8,
                     color="black", font="courier")
         scale_bar(pl, 0, -90, 0)
-        caption(pl, "1  Order: catalogue parts and bar stock", "prices: public catalogue, 2026-11-27 (bom/)")
+        caption(pl, "1  Order: bar, tube and a few catalogue parts", "prices: public catalogue, 2026-11-27 (bom/; the "
+                "3 in ferrule, tri-clamp and gaskets had no public price)")
         pl.camera_position = [(340, -1150, 520), (340, 0, 80), (0, 0, 1)]
         frames.append(pl.screenshot(return_img=True))
         pl.close()
     # ---- 2. machining: stock -> parts
-    pairs = [("stock_tube", "tube", (0, 0, 0), "saw + face to %.2f" % (z["z_red"] - z["floor"])),
-             ("stock_bar_disc", "disc", (140, 0, 0), "turn: end cap, R6 inside"),
-             ("stock_bar_puck", "puck", (260, 0, 0), "turn: catch puck"),
-             ("stock_liner", "liner", (380, 0, 0), "saw + face liner"),
-             ("fixture_stock", "fixture", (560, 0, 0), "mill: V-block fixture")]
+    lb = M["liner"].bounds
+    pairs = [("stock_bar_adapter", "upper", (-20, 0, 0), "turn: the adapter"),
+             ("stock_tube", "tube", (110, 0, 0), "saw + face to %.1f" % (z["z_tt"] - z["z_cap"])),
+             ("stock_bar_disc", "disc", (230, 0, 0), "turn: end cap, R6 inside"),
+             ("stock_bar_puck", "puck", (340, 0, 0), "turn: catch puck"),
+             ("stock_liner", "liner", (450, 0, 0), "saw + face liner to %.1f" % (lb[5] - lb[4])),
+             ("fixture_stock", "fixture", (620, 0, 0), "mill: V-block fixture")]
     n2 = int(24 * n_scale)
     for f in range(n2):
         t = f / max(n2 - 1, 1)
@@ -305,35 +305,33 @@ def render(n_scale=1.0):
                                 show_points=False, always_visible=True)
         scale_bar(pl, -40, -110, 0)
         caption(pl, "2  Machine: lathe and mill programs in cam/gcode/", "all checked by stock-removal simulation"
-                " (lathe) and CAMotics (mill)")
-        pl.camera_position = [(300, -1450, 700), (300, 0, 40), (0, 0, 1)]
+                " (lathe) and CAMotics (mill); the adapter needs a chuck that holds 4 in bar")
+        pl.camera_position = [(310, -1500, 720), (310, 0, 40), (0, 0, 1)]
         frames.append(pl.screenshot(return_img=True))
         pl.close()
-    # ---- 3. fixture: lay the stub + reducer + tube in the V, tack, weld; then the disc, upright
+    # ---- 3. the pot: the ferrule + tube in the V-block (W2b), then the end cap upright (W3)
     import mill_cam as MC
     ax_h = MC.axis_height()
-    rot = ((0, 1, 0), -90.0, (0, 0, 0))     # part axis (z) -> fixture x; the sealing face at x = 0
-    sealing = z["top"]
+    rot = ((0, 1, 0), -90.0, (0, 0, 0))     # part axis (z) -> fixture -x
+    ref = z["z_tt"] - 2.0                     # W2b 2 mm past the block's x = 0 end, the ferrule overhanging it
 
     def in_fixture(key, extra=(0, 0, 0)):
-        # rotate about y so +z goes to -x, then move the sealing face to x = 0 at the axis height
-        return M[key], (extra[0] + sealing, extra[1], ax_h + extra[2])
-    n3 = int(36 * n_scale)
+        return M[key], (extra[0] + ref, extra[1], ax_h + extra[2])
+    n3 = int(30 * n_scale)
     for f in range(n3):
         t = f / max(n3 - 1, 1)
         pl = S.plotter()
         add(pl, M["fixture"], (0.80, 0.82, 0.86))
         lift = 120 * (1 - ease(t / 0.35))
-        for key in ("stub", "reducer", "ferA"):
+        for key in ("ferB", "tube"):
             m, off = in_fixture(key, (0, 0, lift))
-            add(pl, m, steel, off, rot=((0, 1, 0), -90.0, (0, 0, 0)))
+            add(pl, m, steel, off, rot=rot)
         if t > 0.45:
-            for wkey in ("w1", "w2"):
-                m, off = in_fixture(wkey)
-                add(pl, m, hot, off, rot=((0, 1, 0), -90.0, (0, 0, 0)), opacity=ease((t - 0.45) / 0.3))
-        sub = ("upper part: flange rim on a 0.64 mm shim; the 3 in ferrule overhangs the block's end" if t < 0.45 else
-               "tack x3 per seam, then W1 and W2a: TIG, argon back-purge, chills on the flange and ferrule")
-        caption(pl, "3  Weld the upper part in the V-block fixture", sub)
+            m, off = in_fixture("w2b")
+            add(pl, m, hot, off, rot=rot, opacity=ease((t - 0.45) / 0.3))
+        sub = ("the 3 in tube in the 90 deg V, the ferrule past the block's end" if t < 0.45 else
+               "tack x3, then W2b: TIG, argon back-purge, a chill ring on the ferrule's flange")
+        caption(pl, "3  Weld the pot: ferrule + tube in the V-block fixture", sub)
         pl.camera_position = [(-420, -760, 520), (110, 0, 0), (0, 0, 1)]
         frames.append(pl.screenshot(return_img=True))
         pl.close()
@@ -347,8 +345,8 @@ def render(n_scale=1.0):
         add(pl, M["disc"], steel, (0, 0, -80 * (1 - ease(t / 0.5))), section=True)
         if t > 0.55:
             add(pl, M["w3"], hot, section=True, opacity=ease((t - 0.55) / 0.3))
-        caption(pl, "3  The pot: 3 in ferrule + tube (W2b), end cap (W3, 20 mm up, clear of the R6 corner)",
-                "section view")
+        caption(pl, "3  The pot: the end cap on, W3 (20 mm up, clear of the R6 corner)",
+                "section view; the adapter is one piece of bar, with no welds")
         pl.camera_position = [(260, -900, -80), (0, 0, -130), (0, 0, 1)]
         frames.append(pl.screenshot(return_img=True))
         pl.close()
@@ -362,8 +360,8 @@ def render(n_scale=1.0):
         add(pl, M["cap3"], dark, (0, 0, 60 * (1 - ease(t / 0.5))), section=True)
         if t > 0.6:
             add(pl, M["clamp3"], steel, section=True)
-        caption(pl, "4  Hydro proof 1.2 bar, then soap at +0.3 bar (each welded part)",
-                "3 in tri-clamp cap with a port; the upper part gets the same plus a KF blank on top")
+        caption(pl, "4  The pot: hydro proof 1.2 bar, then soap at +0.3 bar",
+                "3 in tri-clamp cap with a port; later the assembled cup gets a soap test with a KF blank on the adapter")
         pl.camera_position = [(260, -900, -80), (0, 0, -120), (0, 0, 1)]
         frames.append(pl.screenshot(return_img=True))
         pl.close()
@@ -379,7 +377,8 @@ def render(n_scale=1.0):
             for k in ("band_bot", "tc_bot"):
                 add(pl, M[k], dark if "band" in k else PT.BRASS_TC, opacity=ease((t - 0.65) / 0.3))
         caption(pl, "5  Fit out the pot: puck, liner, bottom thermocouple",
-                "the puck and liner pass the pot's 72.9 mm opening; alarms 120 C top, 150 C bottom")
+                f"the puck and liner pass the pot's 72.9 mm opening; alarms {ALARM['TC_TOP']:.0f} C top, "
+                f"{ALARM['TC_BOTTOM']:.0f} C bottom")
         pl.camera_position = [(260, -900, -80), (0, 0, -120), (0, 0, 1)]
         frames.append(pl.screenshot(return_img=True))
         pl.close()
@@ -397,7 +396,7 @@ def render(n_scale=1.0):
         for m, c in S.cone:
             add(pl, m, c, section=True)
         add(pl, M["shield"], (0.88, 0.88, 0.9), (0, 0, z_shield + 200 * (1 - ease(t / 0.2))), section=True)
-        rise_u = -40 * (1 - ease((t - 0.2) / 0.2))          # the upper part, once
+        rise_u = -40 * (1 - ease((t - 0.2) / 0.2))          # the adapter, once
         for k in up_keys:
             add(pl, M[k], cup_cols[k], (0, 0, rise_u), section=True)
         if t > 0.4:
@@ -416,7 +415,7 @@ def render(n_scale=1.0):
             add(pl, M["clamp3"], steel, section=True)
         floor_plane(pl)
         sub = ("AMAZEMET's shields go in the cone's mouth (always, and more than one for copper alloys)" if t < 0.2
-               else "once: KF clamp OFF, lift the upper part on, ring + O-ring + over-pressure ring, clamp finger-tight"
+               else "once: KF clamp OFF, lift the adapter on, ring + O-ring + over-pressure ring, clamp finger-tight"
                if t < 0.6 else "every run: the pot goes on with a PTFE gasket and the 3 in tri-clamp; plug in its thermocouple")
         caption(pl, "6  Install under the cone", sub)
         pl.camera_position = [(420, -1100, 60), (0, -60, -110), (0, 0, 1)]
@@ -445,7 +444,7 @@ def render(n_scale=1.0):
         col = glow(Tp)
         add(pl, pile, col, section=True)
         floor_plane(pl)
-        txt = (f"t = {tt:5.0f} s after 816 g of shot lands at 1050 C (thermal FEA case B_816)\n"
+        txt = (f"t = {tt:5.0f} s after 816 g of shot lands at 1050 C (thermal FEA case B_816_adapter)\n"
                f"pile (mean) {Tp:5.0f} C   floor {np.interp(tt, th['t'], th['bottom']):4.0f} C   "
                f"TC top {np.interp(tt, th['t'], th['tc_top']):3.0f} C   O-ring {np.interp(tt, th['t'], th['oring']):3.0f} C")
         caption(pl, "7  A bad run: the whole charge as shot", txt)
@@ -461,7 +460,7 @@ def render(n_scale=1.0):
         pl = S.plotter()
         for m, c in S.cone:
             add(pl, m, c, section=True)
-        for k in up_keys:                                     # the upper part stays on the cone
+        for k in up_keys:                                     # the adapter stays on the cone
             add(pl, M[k], cup_cols[k], section=True)
         for k in ("ring", "opr"):
             add(pl, M[k], dark, section=True)
@@ -469,7 +468,7 @@ def render(n_scale=1.0):
         add(pl, S.clamp_mesh(0), steel, section=True)
         if t < 0.15:
             add(pl, M["clamp3"], steel, (0, 0, 0), section=True, opacity=1 - ease(t / 0.15))
-        drop = -5.0 * ease((t - 0.15) / 0.15)
+        drop = -POT_DROP * ease((t - 0.15) / 0.15)
         s = 260 * ease((t - 0.3) / 0.4)
         off = (SLIDE[0] * s, SLIDE[1] * s, drop)
         for k in cup_keys:
@@ -478,7 +477,7 @@ def render(n_scale=1.0):
         if t > 0.75:
             add(pl, M["cap3"], dark, (off[0], off[1], off[2] + 60 * (1 - ease((t - 0.75) / 0.2))), section=True)
         floor_plane(pl)
-        sub = ("open the 3 in tri-clamp, lower the pot a few mm, slide it out; the upper part stays on the cone"
+        sub = ("open the 3 in tri-clamp, lower the pot a few mm, slide it out; the adapter stays on the cone"
                if t < 0.75 else "3 in cap on the pot to carry it under argon; cool below 60 C before opening")
         caption(pl, "8  Remove", sub)
         pl.camera_position = [(420, -1100, 60), (0, -60, -110), (0, 0, 1)]
@@ -490,7 +489,7 @@ def render(n_scale=1.0):
 
 
 def floor_plane(pl):
-    plane = pv.Plane(center=(0, -80, -P.Z_JOINT_FACE), direction=(0, 0, 1), i_size=520, j_size=520)
+    plane = pv.Plane(center=(0, -80, P.Z_FLOOR), direction=(0, 0, 1), i_size=520, j_size=520)
     pl.add_mesh(plane, color=(0.80, 0.81, 0.83))
 
 
@@ -515,7 +514,7 @@ def glow(T):
 
 
 def load_thermal():
-    p = ROOT / "analysis" / "out" / "thermal" / "B_816" / "result.json"
+    p = ROOT / "analysis" / "out" / "thermal" / "B_816_adapter" / "result.json"
     r = json.loads(p.read_text())
     s = r["series"]
     t = np.array(s["N_PILE"]["t"])

@@ -50,8 +50,8 @@ BP_NOT_PRICED = [
             "816 g arriving as shot", "sanitary catalogue, not priced"),
     ("B27", "3 in tri-clamp end cap, plain (carries the pot to the glovebox or bench under argon)", "sanitary catalogue, not priced"),
     ("B13", "3 in tri-clamp end cap with a 1/4 NPT port (the pot's hydro test closure)", "sanitary catalogue, not priced"),
-    ("B12", "All-stainless worm clamps with a ~9 mm band: one for the adapter's 58.6 mm neck, one for the 82.55 mm end "
-            "cap (McMaster 5415K's 12.7 mm band is too wide and its screw is zinc-plated)", "not priced"),
+    ("B12", "All-stainless worm clamps with a ~9 mm band: one for the adapter's 58.6 mm neck, one for the end cap's "
+            "76.2 mm rim (McMaster 5415K's 12.7 mm band is too wide and its screw is zinc-plated)", "not priced"),
     ("B18", "6061-T6 flat bar 2-1/2 x 4-1/2 in, 5 in (weld fixture, 120 mm)", "shop stock or any metals supplier"),
     ("B14b", "Test rig: 0-2 bar gauge, 1/4 NPT relief valve set ~1.5 bar, ball valve, hand pump or water line", "not priced"),
     ("B15b", "Meter wiring: enclosure, IEC cord, fuse holder, wire, two type K mini connectors", "not priced"),
