@@ -7,6 +7,10 @@ against the machine's cone section. Anything above 1 mm3 is reported. The O-ring
 to their compressed height, so they touch the flanges without overlapping.
 Removal: the cup has to drop straight down far enough for the centring ring to clear (ring
 thickness + 3 mm), then slide out sideways, so the room under it must be at least that.
+Room: the floor is at params.Z_FLOOR (the cone's sealing face measured 240 mm above it, 2026-12-04), and
+each cup's lowest point must stay FLOOR_CLEARANCE_MIN above it.
+Charge: for B and B', the puck plus an 816 g pile of shot (60 % dense, in the liner) against the pot's
+depth under the tri-clamp gasket.
 """
 
 import itertools
@@ -34,8 +38,28 @@ ASSEMBLIES = {
     "option_a": lambda: PT.joint_hardware() + PT.option_a(),
     "option_b": lambda: PT.joint_hardware() + PT.option_b(),
     "option_c": lambda: PT.joint_hardware() + PT.option_c(),
-    "option_b_adapter": lambda: PT.joint_hardware() + PT.option_b(adapter=True),     # next step, concept
+    "option_b_adapter": lambda: PT.joint_hardware() + PT.option_b(adapter=True),     # B', the build
 }
+
+
+def charge_check(mass_g=816.0, frac=0.60):
+    """Where an 816 g pile of shot stands in each B pot, against the tri-clamp gasket above it (mm, cm3)."""
+    import math
+    b = P.B
+    out = {}
+    for name, fn in (("B (welded upper part)", PT.b_split_profiles), ("B' (turned adapter)", PT.b_adapter_profiles)):
+        _, _, _, z = fn(recess=False)
+        r_l = b["liner_od"] / 2 - b["liner_wall"]
+        z_puck_top = z["floor"] + 0.2 + b["puck_h"]
+        h = mass_g * 1e-3 / (P.SHOT["rho"] * frac * math.pi * (r_l * 1e-3) ** 2) * 1e3
+        z_gk = z["z_fB"]
+        z_liner_top = z.get("z_liner_top", z["z_fB"] - b.get("liner_gap_top", 3.0))
+        out[name] = {"pot_depth_under_gasket_mm": round(z_gk - z["floor"], 1),
+                     "puck_plus_pile_mm": round(z_puck_top + h - z["floor"], 1),
+                     "pile_top_to_gasket_mm": round(z_gk - (z_puck_top + h), 1),
+                     "liner_volume_above_puck_cm3": round(math.pi * r_l ** 2 * (z_liner_top - z_puck_top) / 1e3),
+                     "holds_816_g_in_liner": bool(z_puck_top + h <= z_liner_top)}
+    return out
 
 # pairs that are meant to touch along a face or a line (contact, not interference)
 TOUCH_OK = ("weld bead", "thermocouple", "band clamp")
@@ -78,7 +102,7 @@ def main():
         zmin = min(s.BoundingBox().zmin for _, s, _, _ in parts)
         rmax = max(max(abs(s.BoundingBox().xmax), abs(s.BoundingBox().xmin), abs(s.BoundingBox().ymax),
                        abs(s.BoundingBox().ymin)) for _, s, _, _ in parts)
-        room = zmin + P.Z_JOINT_FACE           # gap between the cup's lowest point and the mat
+        room = zmin - P.Z_FLOOR                # gap between the cup's lowest point and the floor
         need = P.JOINT.ring_thk + 3.0
         inter = check(name, parts, cone)
         asm = cq.Assembly(name=name)
@@ -88,7 +112,7 @@ def main():
         report["assemblies"][name] = {
             "parts": len(parts), "mass_kg": round(mass, 2), "lowest_point_z_mm": round(zmin, 1),
             "length_below_joint_mm": round(-zmin, 1), "max_radius_mm": round(rmax, 1),
-            "gap_to_mat_mm": round(room, 1), "drop_needed_to_remove_mm": need,
+            "gap_to_floor_mm": round(room, 1), "drop_needed_to_remove_mm": need,
             "fits": room >= max(P.FLOOR_CLEARANCE_MIN, need), "interferences": inter,
         }
         print(name, report["assemblies"][name]["mass_kg"], "kg", len(inter), "interferences", flush=True)
@@ -97,16 +121,26 @@ def main():
         full.add(s, name=f"{i:02d}_{n}".replace(" ", "_")[:60], color=cq.Color(*col))
     full.save(str(OUT / "machine_cone_section.step"))
     report["capacity_cm3"] = {k: round(v) for k, v in P.option_capacity_cm3().items()}
+    report["charge_816g"] = charge_check()
     (OUT / "checks.json").write_text(json.dumps(report, indent=2) + "\n")
-    lines = [f"# CAD checks ({P.JOINT.name} joint, joint face {P.Z_JOINT_FACE:.0f} mm above the mat)\n",
-             "| Assembly | Parts | Mass (kg) | Length below joint (mm) | Gap to mat (mm) | Fits | Interferences |",
+    lines = [f"# CAD checks ({P.JOINT.name} joint, cone's sealing face {P.Z_JOINT_FACE:.0f} mm above the floor)\n",
+             f"Room measured 2026-12-04 (Gage's safe value; the photo reads {P.Z_JOINT_FACE_PHOTO:.0f}). A cup fits if its "
+             f"lowest point stays at least {P.FLOOR_CLEARANCE_MIN:.0f} mm above the floor.\n",
+             "| Assembly | Parts | Mass (kg) | Length below joint (mm) | Gap to floor (mm) | Fits | Interferences |",
              "|---|---:|---:|---:|---:|---|---|"]
     for n, r in report["assemblies"].items():
         it = "none" if not r["interferences"] else "; ".join(f"{x['a']} / {x['b']} {x['mm3']} mm3"
                                                            for x in r["interferences"])
         lines.append(f"| {n} | {r['parts']} | {r['mass_kg']} | {r['length_below_joint_mm']} | "
-                     f"{r['gap_to_mat_mm']} | {'yes' if r['fits'] else '**no**'} | {it} |")
+                     f"{r['gap_to_floor_mm']} | {'yes' if r['fits'] else '**no**'} | {it} |")
     lines.append("\nUsable volume (cm3): " + ", ".join(f"{k} {v}" for k, v in report["capacity_cm3"].items()))
+    lines += ["\n## An 816 g charge of shot in each B pot\n",
+              "Puck on the floor, the pile 60 % dense inside the liner. The gasket is the pot's ferrule face.\n",
+              "| Design | Pot depth under the gasket (mm) | Puck + pile (mm) | Pile top to gasket (mm) | Liner volume above "
+              "the puck (cm3) | Holds 816 g in the liner |", "|---|---:|---:|---:|---:|---|"]
+    for n, r in report["charge_816g"].items():
+        lines.append(f"| {n} | {r['pot_depth_under_gasket_mm']} | {r['puck_plus_pile_mm']} | {r['pile_top_to_gasket_mm']} | "
+                     f"{r['liner_volume_above_puck_cm3']} | {'yes' if r['holds_816_g_in_liner'] else '**no**'} |")
     (OUT / "checks.md").write_text("\n".join(lines) + "\n")
 
 

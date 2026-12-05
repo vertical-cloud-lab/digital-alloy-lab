@@ -10,8 +10,10 @@ from dataclasses import dataclass, field
 # ----------------------------------------------------------------------------------------- interface
 # The cone's outlet joint: ISO-KF, size KF-50 (dims/README.md: a metal centring ring inside a brown O-ring on a
 # flat face, a hinged wing-nut clamp; O-ring OD / flange OD = 0.827 in photo 04, which rules out KF-40).
-# Flange, ring, O-ring and clamp sizes are the vendors' (bom/vendor_dims.json: Lesker QF50 drawings, MDC PG092,
-# McMaster 4518K38/K61/K65/K74 STEP files measured with CadQuery).
+# Confirmed with calipers on 2026-12-04 (Gage, issue 269, IMG_0611): the cone's flange is 75.89 OD, a KF-50
+# (ISO 2861: 75.0), not KF-40 (55), a 3 in tri-clamp (90.9) or the 78.6 the photo fit allowed. See CONE_KF.
+# The cup's own flange, ring, O-ring and clamp sizes are the vendors' (bom/vendor_dims.json: Lesker QF50 drawings,
+# MDC PG092, McMaster 4518K38/K61/K65/K74 STEP files measured with CadQuery).
 
 
 @dataclass(frozen=True)
@@ -54,12 +56,32 @@ KF40 = KF("KF-40", flange_od=55.0, tube_od=38.1, tube_wall=1.65, lip=7.0, hub_od
           ring_id=36.0, ring_od=42.0, ring_thk=4.0, oring_cs=5.0, clamp_od=76.0, clamp_w=24.0)
 JOINT = KF50
 
-# Room under the cone: NOT measured (dims/README.md: no photo or frame shows it at a known scale). 300 +/- 50 mm
-# is the rough October model's value (viz3d: clamp at z = 288-300 mm). Measure with the cone latched.
-Z_JOINT_FACE = 300.0          # cone's outlet sealing face above the mat (mm)
-FLOOR_CLEARANCE_MIN = 25.0    # keep the cup's bottom at least this far above the mat
-CONE_OUTLET_SPIGOT_OD = 50.8  # the cone's own outlet tube, above its KF flange
-CONE_OUTLET_LEN = 40.0        # visible length of that spigot below the cone body
+# The machine's own outlet flange, as measured on 2026-12-04 (dims/README.md, "Measured on the machine"): flange OD
+# 75.89 and bore 48.88 by calipers (IMG_0611, IMG_0612); its weld neck 55.2 +/- 1.5 OD from IMG_0613 at the flange's
+# scale. The 48.88 bore is 1.4 mm wider than the 47.5 bore of a 2 in KF stub, so a stub-bore cup would put a 0.7 mm
+# step facing up at the joint; B' is bored to B["adapter_bore"] instead (the bore only widens going down).
+CONE_KF = KF("KF-50 (cone, measured)", flange_od=75.89, tube_od=55.2, tube_wall=(55.2 - 48.88) / 2, lip=5.08,
+             hub_od=58.6, taper_deg=15.0, ring_id=49.7, ring_od=53.34, ring_thk=4.0, oring_cs=5.33, clamp_od=90.0,
+             clamp_w=22.0, recess_d=52.32, recess_depth=2.0, ring_body_od=51.9)
+
+# Room under the cone, measured on 2026-12-04 (Gage, issue 269, IMG_0613): a tape from the concrete floor reads
+# 24.4 cm (9.6 in) at the cone's sealing face, +/- 0.3 cm (the tape's inch and cm ticks agree; parallax and lean
+# included). Gage gave 24 cm as the safe value, and the cups are sized to that. The floor under the cone is bare
+# concrete; the grey mat is in front of the machine. (Before: an unmeasured 300 +/- 50 from the October model.)
+Z_JOINT_FACE = 240.0          # cone's outlet sealing face above the floor (mm); the photo reads 244 +/- 3
+Z_JOINT_FACE_PHOTO = 244.0
+FLOOR_CLEARANCE_MIN = 25.0    # keep the cup's bottom at least this far above the floor
+Z_FLOOR = KF50.ring_thk / 2 - Z_JOINT_FACE   # the floor in the model frame (z = 0 at the joint's mid-plane)
+CONE_OUTLET_SPIGOT_OD = CONE_KF.tube_od      # the cone's own outlet tube, above its KF flange (55.2, IMG_0613)
+CONE_OUTLET_LEN = 40.0        # visible length of that spigot below the cone body (IMG_0613: about 42)
+# A side port on the cone's outlet neck, first seen in IMG_0612/0613 (its end is closed in the photos; purpose not
+# known): about 15.6 OD, its underside 12.4 +/- 3 above the cone's sealing face, reaching 48 mm from the axis. A KF
+# clamp reaches clamp_w / 2 - ring_thk / 2 above that face: 9 mm for the 22 mm clamp drawn here, 11.2 mm for
+# McMaster's 26.4 mm one. Reuse the stock cup's clamp, which fits under it.
+CONE_SIDE_PORT = dict(od=15.6, z_under=12.4, r_end=48.3, angle_deg=0.0)
+# The cone's cooling-water quick couplings (ROS) hang beside the outlet, their inner edge about 62-66 mm from the
+# axis, to about 70 mm below the sealing face, then the hoses loop to the floor (IMG_0611, IMG_0613). Turn both
+# clamps' wing nuts away from them.
 CONE_HALF_ANGLE = 30.0        # deg from the axis; the cone section under the chamber (photos)
 CONE_TOP_D = 210.0            # the cone's mouth (frame with the two green toggle latches)
 CONE_H = 120.0
@@ -101,7 +123,8 @@ B = dict(
                                # drawn with 8 mm straight ends (parts.py tan_len); McMaster's STEP is a plain cone
                                # (cad/out/vendor_check.md), so check the real part's ends before welding
     body_od=76.2, body_wall=1.65,  # 3 in x 0.065 in 316 tube (OnlineMetals 4256)
-    body_len=250.0,            # KF face to the outside of the bottom; check against the measured room
+    body_len=210.0,            # KF face to the outside of the bottom: 240 of room - 4 (ring gap) - 210 = 26 above the
+                               # floor (30 at the photo's 244). Was 250 for an assumed 300 of room.
     bottom_t=8.0,              # floor of the turned 316L end cap (heat sink)
     bottom_rim=12.0,           # the cap's rim above the floor: W3 is a wall-to-wall butt weld 20 mm up, away from
     bottom_fillet=6.0,         # the inside corner, which is turned to R6 (Edison final check: no sharp welded corner)
@@ -112,6 +135,10 @@ B = dict(
     # (A cup welded shut below the 47.5 mm KF neck can't take a 70 mm puck or liner: found in review.)
     split=True, ferrule_len=12.7, ferrule_od=90.9, gasket_t=1.6,    # 3 in short weld ferrules (14WMP), ASME BPE sizes
     liner=True, liner_od=69.85, liner_wall=1.65,   # 2-3/4 in x 0.065 in 304 tube, stands on the puck
+    liner_gap_top=3.0,         # the liner's top sits this far under the pot's ferrule face
+    # B' (the turned adapter, now the build): bored 50.0 at the KF face, wider than the cone's measured 48.88 and the
+    # centring ring's 49.4-50.0, so the bore only widens going down (the 47.5 of a 2 in stub would leave a step).
+    adapter_bore=50.0,
     puck_d=70.0, puck_h=25.0, puck_chamfer=2.0, puck_chamfer_bottom=6.0,   # 6 x 45 deg clears the R6 corner
 )
 
@@ -153,10 +180,12 @@ MATERIALS = {  # k W/m/K, rho kg/m3, cp J/kg/K, E GPa, nu, alpha 1/K, emissivity
     "EPDM": dict(k=0.25, rho=1150, cp=1800, E=0.005, nu=0.49, alpha=160e-6, eps=0.9),
 }
 
+MEASURED = {   # 2026-12-04, Gage (issue 269, IMG_0611-0613)
+    "cone flange OD (calipers)": 75.89, "cone bore (calipers)": 48.88,
+    "cone sealing face above the floor (tape, Gage's safe value)": 240.0, "the same, read off the photo": 244.0,
+}
 MEASURE_FIRST = [
-    "cone outlet joint: KF or tri-clamp, and its size (read the clamp, or caliper the flange OD)",
-    "height of the cone's outlet sealing face above the mat, with the cone latched",
-    "bore of the cone's outlet spigot",
+    "the size stamped on the existing KF clamp, and its width (the side port sits 12.4 +/- 3 mm above the face)",
     "stock cup: overall height, and the glass OD, wall and length (the broken glass is in hand)",
     "stock plates: groove ID/OD/depth for the glass seals, plate thickness, tie-rod size and bolt circle",
     "whether the cup's weight hangs on the clamp or rests on a support",
@@ -165,8 +194,21 @@ MEASURE_FIRST = [
 ]
 
 
+def b_pot_levels(adapter=True):
+    """z of the pot's ferrule face (the gasket's underside) and its inside floor, for B' (adapter=True) or B's welded
+    upper part (False). Mirrors cad/parts.py (b_adapter_profiles, b_split_profiles); z = 0 at the KF joint."""
+    b, g = B, JOINT.ring_thk / 2
+    top = -g
+    if adapter:
+        z_fA = top - 23.0 - (TC3.hub_od / 2 - JOINT.hub_od / 2) - TC3.lip
+    else:
+        z_fA = top - b["stub_len"] - b["reducer_len"] - b["ferrule_len"]
+    return dict(z_fB=z_fA - b["gasket_t"], floor=top - b["body_len"] + b["bottom_t"])
+
+
 def option_capacity_cm3():
-    """Usable volume of each lab-built option (to 15 mm below the top face), cm3."""
+    """Usable volume of each lab-built option, cm3. A: to 15 mm below the top face. B and B': the liner above the
+    puck, up to the liner's top (liner_gap_top under the pot's ferrule face), or the pot under that face if empty."""
     import math
     j = JOINT
     a_bore = math.pi / 4 * j.bore ** 2
@@ -177,9 +219,11 @@ def option_capacity_cm3():
     out["A (no liner, no puck)"] = a_bore * (A["nipple_len"] - 15.0) / 1e3
     a_body = math.pi / 4 * (B["body_od"] - 2 * B["body_wall"]) ** 2
     a_bliner = math.pi / 4 * (B["liner_od"] - 2 * B["liner_wall"]) ** 2
-    h_straight = B["body_len"] - B["stub_len"] - B["reducer_len"] - B["bottom_t"]
-    out["B (no liner, no puck)"] = (a_body * h_straight + a_bore * (B["stub_len"] + B["reducer_len"] - 15.0)) / 1e3
-    out["B (liner + puck)"] = (a_bliner * (h_straight - B["puck_h"]) + a_bore * (B["stub_len"] + B["reducer_len"] - 15.0)) / 1e3
+    for tag, ad in (("B'", True), ("B", False)):
+        z = b_pot_levels(ad)
+        depth = z["z_fB"] - z["floor"]
+        out[f"{tag} (no liner, no puck)"] = a_body * depth / 1e3
+        out[f"{tag} (liner + puck)"] = a_bliner * (depth - B.get("liner_gap_top", 3.0) - 0.2 - B["puck_h"] - 0.2) / 1e3
     return out
 
 

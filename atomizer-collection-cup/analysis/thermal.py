@@ -5,7 +5,8 @@ the glass and the thermocouple spots get, and how fast?
     python analysis/thermal.py B_816 A_250     # selected cases
 
 Model (sizes from ../params.py, the same numbers as the CAD):
-- The machine's cone outlet flange and spigot, 40 mm of it, its top held at 25 C (the cone is water-cooled).
+- The machine's cone outlet flange and spigot, 40 mm of it, its top held at 25 C (the cone is water-cooled). Its
+  bore (48.88) and flange OD (75.89) are as measured on 2026-12-04 (params.CONE_KF).
 - The KF joint: the centring ring (with a 0.3 mm contact layer, h = 1000 W/m2K, on each face), the O-ring
   squashed to the ring's thickness, and the argon gap outboard of it. The clamp is left out, which is
   conservative: in the machine it also carries heat from the cup's flange to the cooled cone flange.
@@ -141,7 +142,8 @@ def joint_regions(oring_mat="FKM"):
     c = 0.3
     ro_or = kf.ring_od / 2 + 4.9
     regs = [
-        F.Region("cone_flange", "S316L", PT.kf_flange_profile(kf, +g, down=False, tube_len=P.CONE_OUTLET_LEN, recess=False), 1.5),
+        F.Region("cone_flange", "S316L", PT.kf_flange_profile(P.CONE_KF, +g, down=False, tube_len=P.CONE_OUTLET_LEN,
+                                                              recess=False), 1.5),
         F.Region("ring", "S304", rect(kf.ring_id / 2, kf.ring_od / 2, -g + c, g - c), 0.4),
         F.Region("ring_c_lo", "CONTACT_RING", rect(kf.ring_id / 2, kf.ring_od / 2, -g, -g + c), 0.3),
         F.Region("ring_c_hi", "CONTACT_RING", rect(kf.ring_id / 2, kf.ring_od / 2, g - c, g), 0.3),
@@ -149,6 +151,15 @@ def joint_regions(oring_mat="FKM"):
         F.Region("joint_gap", "GAP4", rect(ro_or, rf, -g, g), 0.8),
     ]
     return regs
+
+
+def joint_cavity_pts(r_cup, e=0.01):
+    """The upper end of a cavity outline: from the cup's bore at the joint, out through the centring ring's bore
+    and in to the cone's measured bore (48.88), up to the top of the modelled spigot."""
+    g = P.JOINT.ring_thk / 2
+    top = g + P.CONE_OUTLET_LEN
+    r_ring, r_cone = P.JOINT.ring_id / 2, P.CONE_KF.bore / 2
+    return [(r_cup + e, -g), (r_ring + e, -g), (r_ring + e, g), (r_cone + e, g), (r_cone + e, top), (0, top)]
 
 
 def pile_height(mass_g, radius):
@@ -197,8 +208,9 @@ def design_B(mass_g, liner=None, puck=True, puck_mat="S304", pile_mat="PILE", pi
         zz = floor + 0.5 + b["puck_h"]
     r_pile = R_i
     if b.get("split"):
-        # the adapter variant keeps the same liner (its top 3 mm under the split design's joint), so only the joint moves
-        top_liner = (PT.b_split_profiles(recess=False)[3] if adapter else z)["z_fB"] - 3.0
+        # each variant's liner reaches to 3 mm under its own pot's ferrule face (B' got its own, longer liner when the
+        # room under the cone was measured and the pot shortened to fit)
+        top_liner = z["z_liner_top"] if adapter else z["z_fB"] - b.get("liner_gap_top", 3.0)
     else:
         top_liner = z["z_red"] + 8.0 - 3.0
     if liner:
@@ -225,7 +237,7 @@ def design_B(mass_g, liner=None, puck=True, puck_mat="S304", pile_mat="PILE", pi
         regs.append(F.Region("pile", pile_mat, [tuple(c) for c in list(g_.exterior.coords)[:-1]], 2.0, init_T=T0))
         info = dict(pile_top=hi_, pile_r=R_i, pile_h=hi_ - floor)
     elif hangup:
-        rb_, r_in = P.JOINT.bore / 2, 14.0
+        rb_, r_in = (z["rb"] if adapter else P.JOINT.bore / 2), 14.0
         h = mass_g * 1e-3 / (P.SHOT["rho"] * PILE_FRAC * math.pi * ((rb_ * 1e-3) ** 2 - (r_in * 1e-3) ** 2)) * 1e3
         z0 = z["top"] - 2.0
         regs.append(F.Region("pile", pile_mat, rect(r_in, rb_, z0 - h, z0), 1.0, init_T=T0))
@@ -236,13 +248,10 @@ def design_B(mass_g, liner=None, puck=True, puck_mat="S304", pile_mat="PILE", pi
         info = dict(pile_top=zz + h, pile_r=r_pile, pile_h=h)
     if adapter:
         cavity = Polygon([(0, z["z_bot"]), (R_i + 0.01, z["z_bot"]), (R_i + 0.01, z["z_cone1"]),
-                          (P.JOINT.bore / 2 + 0.01, z["z_cone0"]),
-                          (P.JOINT.bore / 2 + 0.01, P.JOINT.ring_thk / 2 + P.CONE_OUTLET_LEN),
-                          (0, P.JOINT.ring_thk / 2 + P.CONE_OUTLET_LEN)])
+                          (z["rb"] + 0.01, z["z_cone0"])] + joint_cavity_pts(z["rb"]))
     else:
         cavity = Polygon([(0, z["z_bot"]), (R_i + 0.01, z["z_bot"]), (R_i + 0.01, z["z_red"] + 8.0),
-                          (P.JOINT.bore / 2 + 0.01, z["z_stub"] - 8.0),
-                          (P.JOINT.bore / 2 + 0.01, P.JOINT.ring_thk / 2 + P.CONE_OUTLET_LEN), (0, P.JOINT.ring_thk / 2 + P.CONE_OUTLET_LEN)])
+                          (P.JOINT.bore / 2 + 0.01, z["z_stub"] - 8.0)] + joint_cavity_pts(P.JOINT.bore / 2))
     tc_top = ((P.JOINT.hub_od / 2, z["z_tc"]) if adapter                                  # on the adapter's neck
               else (P.JOINT.tube_od / 2, (z["top"] - P.JOINT.lip - 1.5 + z["z_stub"]) / 2))
     probes = {"TC_top": tc_top,
@@ -305,7 +314,7 @@ def design_A(mass_g, liner=True, puck=True, puck_h=None):
         r_pile = li_
     h = pile_height(mass_g, r_pile)
     regs.append(F.Region("pile", "PILE", rect(0, r_pile, zz, zz + h), 1.5, init_T=T_SHOT))
-    cavity = Polygon([(0, zb), (rb + 0.01, zb), (rb + 0.01, g + P.CONE_OUTLET_LEN), (0, g + P.CONE_OUTLET_LEN)])
+    cavity = Polygon([(0, zb), (rb + 0.01, zb)] + joint_cavity_pts(rb))
     probes = {"TC_top": (kf.tube_od / 2, top_face - kf.lip - 9.0),
               "TC_bottom": (kf.tube_od / 2, bot_face + kf.lip + 9.0),
               "flange_rim": (kf.flange_od / 2, top_face - 1.0),
@@ -377,7 +386,7 @@ def design_C(mass_g, glass="QUARTZ", seal="FKM", sleeve=True, pan=True):
     cavity = Polygon([(0, zb_pl), (ri_g + e, zb_pl), (ri_g + e, zt_gl), (g_in + e, zt_gl), (g_in + e, zp),
                       (rpb + e, zp), (rpb + e, zb_sp), (rbore + e, zb_sp), (rbore + e, zt_sp - lip_t),
                       (rcb + e, zt_sp - lip_t), (rcb + e, zt_sp), (r2 - 1.6 + e, z_r), (rb + 0.2 + e, z_n - 2.0),
-                      (rb + e, z_n - 2.0), (rb + e, top), (0, top)])
+                      (rb + e, z_n - 2.0)] + joint_cavity_pts(rb, e))
     probes = {"glass_rim_top": (ro_g, zt_gl - 1.0), "glass_bottom_out": (ro_g, zb_gl + 5.0),
               "flange_rim": (kf.flange_od / 2, -g - 1.0), "plate_rim": (Rb, zb_pl - 5.0)}
     return regs, cavity, probes, dict(pile_top=zz + h, pile_r=r_pile, pile_h=h)
@@ -433,8 +442,8 @@ def design_S(mass_g, r_in=14.0, where="seat"):
     e = 0.01
     cavity = Polygon([(0, zb_pl), (ri_g + e, zb_pl), (ri_g + e, zt_gl), (g_in + e, zt_gl), (g_in + e, zp),
                       (rv + e, zp), (rv + e, zc - 10), (r_out + e, zc - 10), (r_out + e, zc + 10), (rv + e, zc + 10),
-                      (rv + e, zt_v), (r2 - 1.6 + e, z_r), (rb + 0.2 + e, z_n - 2.0), (rb + e, z_n - 2.0),
-                      (rb + e, top), (0, top)])
+                      (rv + e, zt_v), (r2 - 1.6 + e, z_r), (rb + 0.2 + e, z_n - 2.0), (rb + e, z_n - 2.0)]
+                     + joint_cavity_pts(rb, e))
     probes = {"glass_rim_top": (ro_g, zt_gl - 1.0), "glass_bottom_out": (ro_g, zb_gl + 5.0),
               "flange_rim": (kf.flange_od / 2, -g - 1.0), "valve_od": (Ro, zc)}
     return regs, cavity, probes, info
@@ -442,21 +451,25 @@ def design_S(mass_g, r_in=14.0, where="seat"):
 
 DESIGNS = {"A": design_A, "B": design_B, "C": design_C, "S": design_S}
 CASES = {
-    "B_100": ("B", 100, {}), "B_400": ("B", 400, {}), "B_816": ("B", 816, {}),
-    "B_816_k2": ("B", 816, {}, {"pile_k": 2.0}), "B_816_k20": ("B", 816, {}, {"pile_k": 20.0}),
+    # B' (turned KF-50 to 3 in adapter + pot, 210 mm long): the build since the room under the cone was measured
+    # (2026-12-04, 240 mm). The tri-clamp joint is 40.5 mm under the KF face; the pot holds the puck, the liner and
+    # the pile.
+    "B_100_adapter": ("B", 100, {"adapter": True}), "B_400_adapter": ("B", 400, {"adapter": True}),
+    "B_816_adapter": ("B", 816, {"adapter": True}),
+    "B_816_k2_adapter": ("B", 816, {"adapter": True}, {"pile_k": 2.0}),
+    "B_816_k20_adapter": ("B", 816, {"adapter": True}, {"pile_k": 20.0}),
+    "B_816_puck12_adapter": ("B", 816, {"adapter": True, "puck_h": 12.0}),
+    "B_816_powder400_adapter": ("B", 816, {"adapter": True, "pile_mat": "POWDER", "pile_T": 400.0}),
+    "B_hangup_25_adapter": ("B", 25, {"hangup": True, "adapter": True}),
+    "B_hangup_100_adapter": ("B", 100, {"hangup": True, "adapter": True}),
+    # B with its welded upper part, cut to the same 210 mm: its pot is 67 mm deep under the gasket, so 816 g would
+    # stand above the joint (cad/out/checks.md). 400 g shows what even a part charge does to its gasket.
+    "B_400": ("B", 400, {}),
 
     "A_100": ("A", 100, {}), "A_250": ("A", 250, {}), "A_400": ("A", 400, {}),
-    "C_400": ("C", 400, {}), "C_816": ("C", 816, {}),
-    "B_hangup_25": ("B", 25, {"hangup": True}), "B_hangup_100": ("B", 100, {"hangup": True}),
-    "B_816_powder400": ("B", 816, {"pile_mat": "POWDER", "pile_T": 400.0}),
-    "S_seat_120": ("S", 120, {}), "S_glass_300": ("S", 300, {"where": "glass"}),
     "A_250_puck60": ("A", 250, {"puck_h": 60.0}), "A_400_puck60": ("A", 400, {"puck_h": 60.0}),
-    "B_816_puck12": ("B", 816, {"puck_h": 12.0}),
-
-    "C_400_boro": ("C", 400, {"glass": "BORO"}),
-    # next step: the turned KF-50 to 3 in adapter, which puts the tri-clamp joint 40.5 mm under the KF face
-    "B_816_adapter": ("B", 816, {"adapter": True}), "B_hangup_100_adapter": ("B", 100, {"hangup": True, "adapter": True}),
-    "B_hangup_25_adapter": ("B", 25, {"hangup": True, "adapter": True}),
+    "C_400": ("C", 400, {}), "C_816": ("C", 816, {}), "C_400_boro": ("C", 400, {"glass": "BORO"}),
+    "S_seat_120": ("S", 120, {}), "S_glass_300": ("S", 300, {"where": "glass"}),
 }
 SEAL_SETS = {"A": ["oring", "boring"], "B": ["oring", "gasket"], "C": ["oring", "seal_top", "seal_bot"],
              "S": ["oring", "seat", "seal_top", "seal_bot"]}

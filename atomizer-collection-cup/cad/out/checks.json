@@ -1,6 +1,6 @@
 {
   "joint": "KF-50",
-  "z_joint_face_mm": 300.0,
+  "z_joint_face_mm": 240.0,
   "assemblies": {
     "stock": {
       "parts": 38,
@@ -8,9 +8,9 @@
       "lowest_point_z_mm": -234.0,
       "length_below_joint_mm": 234.0,
       "max_radius_mm": 183.3,
-      "gap_to_mat_mm": 66.0,
+      "gap_to_floor_mm": 4.0,
       "drop_needed_to_remove_mm": 7.0,
-      "fits": true,
+      "fits": false,
       "interferences": []
     },
     "option_a": {
@@ -19,18 +19,18 @@
       "lowest_point_z_mm": -175.0,
       "length_below_joint_mm": 175.0,
       "max_radius_mm": 66.0,
-      "gap_to_mat_mm": 125.0,
+      "gap_to_floor_mm": 63.0,
       "drop_needed_to_remove_mm": 7.0,
       "fits": true,
       "interferences": []
     },
     "option_b": {
       "parts": 18,
-      "mass_kg": 3.42,
-      "lowest_point_z_mm": -252.0,
-      "length_below_joint_mm": 252.0,
+      "mass_kg": 3.18,
+      "lowest_point_z_mm": -212.0,
+      "length_below_joint_mm": 212.0,
       "max_radius_mm": 99.3,
-      "gap_to_mat_mm": 48.0,
+      "gap_to_floor_mm": 26.0,
       "drop_needed_to_remove_mm": 7.0,
       "fits": true,
       "interferences": []
@@ -41,18 +41,18 @@
       "lowest_point_z_mm": -234.0,
       "length_below_joint_mm": 234.0,
       "max_radius_mm": 85.0,
-      "gap_to_mat_mm": 66.0,
+      "gap_to_floor_mm": 4.0,
       "drop_needed_to_remove_mm": 7.0,
-      "fits": true,
+      "fits": false,
       "interferences": []
     },
     "option_b_adapter": {
       "parts": 16,
-      "mass_kg": 3.64,
-      "lowest_point_z_mm": -252.0,
-      "length_below_joint_mm": 252.0,
+      "mass_kg": 3.61,
+      "lowest_point_z_mm": -212.0,
+      "length_below_joint_mm": 212.0,
       "max_radius_mm": 99.3,
-      "gap_to_mat_mm": 48.0,
+      "gap_to_floor_mm": 26.0,
       "drop_needed_to_remove_mm": 7.0,
       "fits": true,
       "interferences": []
@@ -61,7 +61,25 @@
   "capacity_cm3": {
     "A (liner + puck)": 159,
     "A (no liner, no puck)": 257,
-    "B (no liner, no puck)": 694,
-    "B (liner + puck)": 522
+    "B' (no liner, no puck)": 671,
+    "B' (liner + puck)": 460,
+    "B (no liner, no puck)": 280,
+    "B (liner + puck)": 134
+  },
+  "charge_816g": {
+    "B (welded upper part)": {
+      "pot_depth_under_gasket_mm": 67.1,
+      "puck_plus_pile_mm": 76.6,
+      "pile_top_to_gasket_mm": -9.6,
+      "liner_volume_above_puck_cm3": 135,
+      "holds_816_g_in_liner": false
+    },
+    "B' (turned adapter)": {
+      "pot_depth_under_gasket_mm": 160.7,
+      "puck_plus_pile_mm": 76.6,
+      "pile_top_to_gasket_mm": 84.1,
+      "liner_volume_above_puck_cm3": 461,
+      "holds_816_g_in_liner": true
+    }
   }
 }

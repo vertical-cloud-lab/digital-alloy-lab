@@ -1,7 +1,8 @@
 """CadQuery parts for the collection cup: the machine's cone outlet, the stock cup, and the lab-built options.
 
 Coordinates: mm, z up, z = 0 at the mid-plane of the cone's outlet joint (the ISO-KF centring ring).
-The cup hangs below (z < 0); the mat the machine stands on is at z = -params.Z_JOINT_FACE.
+The cup hangs below (z < 0); the floor under the cone is at z = params.Z_FLOOR (the cone's sealing face, at
+z = +ring_thk / 2, is params.Z_JOINT_FACE above it).
 Every size comes from ../params.py. Each function returns a list of (name, solid, colour, material)
 so the assembly, the interference check, the mass table and the renders all use the same parts.
 """
@@ -142,12 +143,21 @@ def cone_section():
 
     Shape from training video 6 (0:24-0:30) and the Nov 13 cleaning video: a polished funnel in a
     square-cornered frame with two green-handled toggle latches, a jacket, and a short outlet spigot.
+    The outlet flange, its bore and neck, and the side port on the neck are as measured on 2026-12-04
+    (params.CONE_KF, params.CONE_SIDE_PORT; dims/README.md).
     """
-    kf = P.JOINT
+    kf = P.CONE_KF
     g = kf.ring_thk / 2
     parts = []
     flange = kf_flange(kf, +g, down=False, tube_len=P.CONE_OUTLET_LEN)
-    parts.append(("cone outlet flange", flange, STEEL, "316L"))
+    parts.append(("cone outlet flange (measured)", flange, STEEL, "316L"))
+    sp = P.CONE_SIDE_PORT
+    r_neck = kf.tube_od / 2
+    z_port = g + sp["z_under"] + sp["od"] / 2
+    port = (cq.Workplane("YZ").circle(sp["od"] / 2).extrude(sp["r_end"] - r_neck + 3.0).val()
+            .translate((r_neck - 3.0, 0, z_port)).rotate((0, 0, 0), (0, 0, 1), sp["angle_deg"]))
+    port = port.cut(tube(kf.bore / 2, 0, g, g + P.CONE_OUTLET_LEN + 1))
+    parts.append(("cone outlet side port", port, STEEL, "316L"))
     z0 = g + P.CONE_OUTLET_LEN
     r_top = P.CONE_TOP_D / 2
     h = P.CONE_H
@@ -403,14 +413,15 @@ def b_split_profiles(recess=True):
 
 
 def b_adapter_profiles(recess=True):
-    """Next-step variant of B's upper part (concept, not drawn or CAM'd): one turned 316L adapter from 4 in bar,
-    KF-50 flange on top, a neck for the KF clamp and the top thermocouple, an internal 45 deg cone from the 47.5 bore
-    to the 72.9 bore, and a 3 in tri-clamp flange at the bottom, 39.7 mm below the KF face. The pot is the same as in
-    b_split_profiles but its tube is longer, so the joint sits about 94 mm higher above the pile."""
+    """B' (the build since the room was measured): B's upper part as one turned 316L adapter from 4 in bar, KF-50
+    flange on top, a neck for the KF clamp and the top thermocouple, an internal 45 deg cone from the 50.0 bore
+    (B["adapter_bore"]: wider than the cone's measured 48.88 and the centring ring's ~49.7, so nothing steps in)
+    to the 72.9 bore, and a 3 in tri-clamp flange at the bottom, 39.7 mm below the KF face. The pot is B's with
+    a longer tube, so the joint sits well above the pile."""
     kf, tc, b = P.JOINT, P.TC3, P.B
     full, z = option_b_vessel_profile(recess)
     top = z["top"]
-    rb, rf, rh = kf.bore / 2, kf.flange_od / 2, kf.hub_od / 2
+    rb, rf, rh = b.get("adapter_bore", kf.bore) / 2, kf.flange_od / 2, kf.hub_od / 2
     t_edge = kf.lip - (rf - rh) * math.tan(math.radians(kf.taper_deg))
     R_o, R_i = z["R_o"], z["R_i"]
     trf, trh = tc.flange_od / 2, tc.hub_od / 2
@@ -420,8 +431,8 @@ def b_adapter_profiles(recess=True):
     z_neck = top - 23.0
     z_hub3 = z_neck - (trh - rh)                         # 45 deg out to the ferrule's hub
     z_fA = z_hub3 - tc.lip                               # ferrule face
-    z_cone0 = z_neck - 2.0                               # the bore stays 47.5 under the neck (5.55 mm wall)
-    z_cone1 = z_cone0 - (R_i - rb)                       # 45 deg inside, 47.5 -> 72.9
+    z_cone0 = z_neck - 2.0                               # the bore stays 50.0 under the neck (4.3 mm wall)
+    z_cone1 = z_cone0 - (R_i - rb)                       # 45 deg inside, 50.0 -> 72.9
     # R2 where the neck meets the 45 deg shoulder: a sharp inside corner there took the elastic thermal stress of a
     # 100 g hang-up to 6.3x yield (analysis/structural.py, upper part)
     fr_n = 2.0
@@ -440,7 +451,8 @@ def b_adapter_profiles(recess=True):
            (0, z["z_bot"]), (0, flr)] + arc + [(R_i, z_fB)]
     gasket = [(R_i, z_fB), (trf, z_fB), (trf, z_fA), (R_i, z_fA)]
     z = dict(z, z_fA=z_fA, z_fB=z_fB, z_tt=z_fB - b["ferrule_len"], z_joint=(z_fA + z_fB) / 2,
-             z_cone0=z_cone0, z_cone1=z_cone1, z_neck=z_neck, z_tc=top - 17.0)
+             z_cone0=z_cone0, z_cone1=z_cone1, z_neck=z_neck, z_tc=top - 17.0, rb=rb,
+             z_liner_top=z_fB - b.get("liner_gap_top", 3.0))
     return up, pot, gasket, z
 
 
@@ -453,15 +465,18 @@ def puck_profile_b(z0=0.0):
 
 def option_b(with_liner=None, with_puck=True, explode=0.0, tcs=True, adapter=False):
     """Welded 316L cup: KF stub + 2x3 in reducer + 3 in tube + 8 mm bottom disc; liner, puck, thermocouples.
-    adapter=True: the next-step variant, a turned KF-50 to 3 in adapter in place of the welded upper part (concept)."""
+    adapter=True: B', a turned KF-50 to 3 in adapter in place of the welded upper part (the build since the room under
+    the cone was measured: B's 102 mm reducer leaves its pot too shallow for a full charge in 210 mm)."""
     kf = P.JOINT
     b = P.B
     if with_liner is None:
         with_liner = b.get("liner", True)
     prof, z = option_b_vessel_profile()
-    z_liner_top = (b_split_profiles()[3]["z_fB"] - 3.0) if b.get("split") else z["z_red"] + 8.0 - 3.0
+    z_liner_top = ((b_split_profiles()[3]["z_fB"] - b.get("liner_gap_top", 3.0)) if b.get("split")
+                   else z["z_red"] + 8.0 - 3.0)
     if adapter:
         up, pot, gk, z = b_adapter_profiles()
+        z_liner_top = z["z_liner_top"]           # B' has its own, longer liner: 3 mm under its pot's ferrule face
         parts = [("B': turned KF-50 to 3 in adapter (316L)", revolve(up), STEEL, "316L"),
                  ("B': tri-clamp gasket 3 in (PTFE)", revolve(gk).translate((0, 0, -explode * 0.5)), FKM, "FKM"),
                  ("B': pot (3 in ferrule + tube + end cap), welded", revolve(pot).translate((0, 0, -explode)),
