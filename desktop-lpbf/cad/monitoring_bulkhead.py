@@ -258,7 +258,7 @@ def draw(parts, add, h, module="M50"):
         out.append(cable((K["x"] + dx, y_pl1 + 1.0, K["z"] + dz), y_k + 10.0 + 12.0 * j, BEND_LEAD, od, stub=15.0))
     add("Guard bulkhead mating plugs and cables outside the guard (straight BNC, RJ45 and M12 plugs, then a 40 mm bend toward the rack; the "
         "KEL's three leads with a 25 mm bend: envelopes, cables of M1-03, MN-10 and MN-02)", comp(out), C["hose"], 12, (0, 340, 0), mat="misc",
-        mass_kg=0.15, tags=TAG)
+        mass_kg=0.15, bom="M0-B7", tags=TAG)
 
     # ------------------------------------------------------------------ mating plugs and cables, inside (envelopes)
     ins = []
@@ -278,7 +278,7 @@ def draw(parts, add, h, module="M50"):
             ins.append(cyl(d / 2, (x, y0, ROW_Z), "-y", L))
         ins.append(cyl(od / 2, (x, y0 - L + 1.0, ROW_Z), "-y", y0 - L + 1.0 - INSIDE_TO_Y))
     add("Guard bulkhead mating plugs and cables inside the guard (straight BNC, RJ45 and M12 plugs; the cables run straight forward at z 318 "
-        "over the collimator: envelopes)", comp(ins), C["hose"], 12, (0, 60, 0), mat="misc", mass_kg=0.08, tags=TAG)
+        "over the collimator: envelopes)", comp(ins), C["hose"], 12, (0, 60, 0), mat="misc", mass_kg=0.08, bom="M0-B7", tags=TAG)
 
     REPORT.update(plate=dict(x=P["x"], z=P["z"], y=(Y_OUT, round(y_pl1, 2)), t=t), panel_cutout=CUT, screws=SCREWS,
                   row_z=ROW_Z, bnc_x=BNC_X, rj45_x=RJ45_X, m12_x=M12["x"], kel=dict(x=K["x"], z=K["z"]),

@@ -37,7 +37,10 @@ R = [
     ["L-13", "Galvo SCANLAB basiCube 20: power", "2-axis galvo scan head (process)", "yes", "L5", "DC power", "24 V single rail, <= 2.6 A (A1: basiCube series data, 24 V or 30 V variants)", "PB1 HDR-100-24", "-", "basiCube power connector", "2 x 18 AWG, 1.6 m", "-", "not +/-15 V (tray_budget.py and Edison r5 both assumed +/-15 V)"],
     ["L-14", "Galvo scanner link (SL2-100 with the RTC6; XY2-100 only through SCANLAB's converter)", "galvo", "yes", "L5/C1", "RS-422 differential", "-", "RTC6", "scan-head connector (9-pin D-sub on the RTC6)", "SCANLAB cable", "SCANLAB cable, 2-3 m, shielded twisted pairs", "-", "order the basiCube 20 in its SL2-100 version; keep away from servo power"],
     ["L-15", "Galvo status / ready", "galvo", "yes", "L5", "via XY2-100 status channel", "-", "RTC6 -> PLC", "RTC6 digital in", "-", "-", "-", "Edison r5: galvo powered and in position control before emission is permitted (PLC permissive)"],
-    ["L-16", "Melt-pool photodiode Thorlabs PDA36A2", "not drawn", "no", "T2", "analog 0-10 V, 12 MHz bw", "+/-12 V supply (Thorlabs)", "RTC6 analog in / DAQ", "-", "BNC", "RG-58, 2 m", "-", "commissioning; coaxial port in the galvo not chosen"],
+    # L-16 as corrected on 2026-11-25 by the monitoring work (PR 281), which edited electrical-io.csv and not this list
+    ["L-16", "Melt-pool photodiode Thorlabs PDA36A2", "not drawn", "no", "T2", "analog 0-10 V, 12 MHz bw", "+/-12 V supply (Thorlabs)",
+     "PicoScope 4444 (MN-13); the RTC6 has no analog input (monitoring/sync-and-data.md §0)", "A", "BNC", "RG-58, 2 m", "-",
+     "commissioning and monitoring; the coaxial branch is chosen (monitoring/optics.md: PD-A 680-720 nm behind the DMLP805); was 'RTC6 analog in / DAQ' until 2026-11-25, which can't work"],
     # ---------------- motion
     ["M-01", "Recoater servo Teknic ClearPath-SD CPM-SDSK-2311S", "Recoater servo (process)", "yes", "M2", "DC power + step/dir/enable + HLFB", "48 V bus, 5 A peak (estimate)", "CC M-0", "M-0", "Molex Mini-Fit 8-pin (control), 4-pin (power)", "CPM-CABLE-CTRL-MU120 + CPM-CABLE-PWR-MS120 (3 m)", "-", "bus through K3A + K3B"],
     ["M-02", "Z servo ClearPath-SD (folded, belt 2:1)", "Z servo (process, under the floor)", "yes", "M2", "as M-01", "48 V", "CC M-1", "M-1", "Mini-Fit", "as M-01, plus 0.3 m loop for the 45 mm drop at a swap", "-", ""],
@@ -133,6 +136,17 @@ def main():
         w = csv.writer(f)
         w.writerow(H)
         w.writerows(R)
+        # The monitoring signals (MN-01 ...) are kept in monitoring-io.csv, with the same columns, and follow the machine's own
+        # rows here. PR 281 appended them to electrical-io.csv by hand, so until 2026-12-05 a re-run of this script dropped them.
+        mon = ROOT / "monitoring-io.csv"
+        n_mon = 0
+        if mon.exists():
+            with open(mon, newline="") as g:
+                rows = list(csv.reader(g))
+            assert rows[0] == H, "monitoring-io.csv and electrical-io.csv must have the same columns"
+            w.writerows(rows[1:])
+            n_mon = len(rows) - 1
+    print(f"electrical-io.csv: {len(R)} rows from this list + {n_mon} from monitoring-io.csv")
     # channel counts
     plc_di = sum(1 for r in R if r[7].startswith("PLC") for _ in [0] if "s1." in r[8] or "s2." in r[8])
     cnt = Counter()

@@ -547,6 +547,19 @@ Against today's lines this raises the BOM by about **$6.1k at the low end and $2
 L7 +$41 / −$505; A2 slides +$726 / +$982; T1 +$2,158 / −$151; T2 +$1,287 / +$1,437; M6 +$184 / +$94; T3 +$811 / +$891;
 F5 +$75 / +$200). L1, L3, L5 wait on quotes.
 
+**2026-12-05: where these numbers stand.** The table above is the proposal of 2026-11-22, kept as written. `bom.csv`
+took it, and three of its rows have moved since:
+
+- **L4 is $2,007.50–2,507.50**, the shutter estimate plus the dump (O3 + O4). The row above gives $507.50–2,000: the
+  dump with no shutter at the low end and a shutter with no dump at the high end. `bom.csv` carried that until today.
+- **M6 is $254.26–314.26.** [`monitoring-bom.csv`](monitoring-bom.csv) prices the 12 mm lens (M3-01, Edmund 58-001,
+  $397), the light behind the back-wall window (M3-02, $513) and that window (M0-03 and M0-14), and `bom.csv` counts
+  them in T4. Rows O20, O23 and O23b here are now qty 0, so nothing is counted twice.
+- **T1 and T2** follow the later rows (O14 at $2,785; O5d added and O16 dropped on 2026-11-25).
+
+The list's priced rows now total **$23,435–24,799**.
+[`analysis/out/audit/bom-reconcile.md`](analysis/out/audit/bom-reconcile.md) checks every line this list feeds.
+
 **Model parts with no BOM line, or the wrong one:**
 - The **enclosed beam tube, galvo riser plate, f-theta adapter ring and field stop** carry L4, L5, L6 and L7 in the
   model; the audit moved them to F5. They should carry F5 in `lpbf_low.py` too.

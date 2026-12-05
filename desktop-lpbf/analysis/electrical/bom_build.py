@@ -160,20 +160,28 @@ def main():
     sub = lambda *ids: sum(p[6] * p[7] for p in P if p[0] in ids)
     h1_add = sub("E6-01", "E6-02", "E6-03", "E6-05", "E6-06", "E6-07", "E4-06")
     rng = lambda a, n: [f"{a}-{i:02d}" for i in range(1, n + 1)]
+    # What each "adds to" line cost before the electrical parts were added (bom.csv at 8b60c79, 2026-11-22). Until
+    # 2026-12-05 these rows were computed as "bom.csv's current figure + the added parts", so a re-run after bom.csv had
+    # taken the rows added the parts a second time (a phantom +$1,043 to +$1,217). With the bases fixed here the rows are
+    # the same on every run, and analysis/audit/bom_reconcile.py can check bom.csv against them.
+    BASE = {"C1": (60.0, 6000.0), "S3": (76.67, 76.67), "S4": (367.15, 467.15), "A1": (1131.82, 1600.0), "A3": (969.73, 1119.73),
+            # H1: $2,191.00 / $4,100.00 less the six Cantherm RT240 thermal cutoffs ($6.36, options-vendors.csv), dropped with the
+            # cutoff on 2026-11-23 (electrical.md 13.4; bom.csv at 9511a37)
+            "H1_low": 2191.0 - 6.36, "H1_high": 4100.0 - 6.36}
     prop = [
-        ("C1", "adds the RTC6 laser-connector breakout (ZL-RTB-DB15 + ZL-DB15-CBL-2)", 1, float(old["C1"]["unit_low_usd"]) + sub("E3-21", "E3-22"), float(old["C1"]["unit_high_usd"]) + sub("E3-21", "E3-22")),
+        ("C1", "adds the RTC6 laser-connector breakout (ZL-RTB-DB15 + ZL-DB15-CBL-2)", 1, BASE["C1"][0] + sub("E3-21", "E3-22"), BASE["C1"][1] + sub("E3-21", "E3-22")),
         ("C3", "Teknic ClearCore CLCR-4-13 + DIN-MNT + 2 ClearPath cable sets + SureStep STP-DRV-4830", 1, sub("E3-01", "E3-02", "E3-03", "E3-04", "E3-05"), 400.0),
         ("C4", "Mean Well SDR-240-24 + SDR-240-48 + HDR-100-24 + DDR-30G-5 + Phoenix CBMC E4 (high: Teknic IPC-5 for the servo bus)", 1, sub(*rng("E2", 5)), sub(*rng("E2", 5)) - 104.38 + 253.0),
         ("C5", "AutomationDirect Productivity1000: P1-540 + 2 P1-16ND3 + 4 P1-08TD2 + P1-04THM + P1-08ADL-1 + P1-04ADL-2 + P1-04DAL-2 + terminal blocks (replaces 2 MAX31856 boards)", 1, sub(*[f"E3-{i:02d}" for i in range(6, 15)]), sub(*[f"E3-{i:02d}" for i in range(6, 15)])),
         ("C6", "4U rack drawer (Middle Atlantic UD class) + PB2 box + 80 mm fan + DIN terminals, rail, duct, ferrules (replaces the 10 x 12 x 6 in enclosure)", 1, sub(*rng("E9", 9)), sub(*rng("E9", 9))),
         ("S1", "Banner XS26-2 + XS16si + XS2so + SC-USB2 + 4 WEG CWBS9-33-30C03 (K3A, K3B, K4, K5)", 1, sub("E3-15", "E3-16", "E3-17", "E3-18", "E3-19"), sub("E3-15", "E3-16", "E3-17", "E3-18", "E3-19")),
         ("S2", "IDEC HS5L-VC44M-G spring lock + HS9Z-A51 actuator + IDEC HS6B-12B05 guard-position switch (replaces Omron D4JL)", 1, sub("E5-01", "E5-02", "E5-03"), sub("E5-01", "E5-02", "E5-03")),
-        ("S3", "qty 2 -> 4: two more E-stops IDEC XW1E-BV402M-R with enclosures (guard front, gas module); line total shown", 1, 2 * float(old["S3"]["unit_low_usd"]) + sub("E5-04", "E5-05"), 2 * float(old["S3"]["unit_high_usd"]) + sub("E5-04", "E5-05")),
-        ("S4", "adds an amber HOT lamp ECX2053-24L", 1, float(old["S4"]["unit_low_usd"]) + sub("E5-07"), float(old["S4"]["unit_high_usd"]) + sub("E5-07")),
-        ("H1", "rod-end weld-in feedthroughs (per module 3 SST FA11631 + 3 FA11632 single type K leads + 1 FA10443 4-pin 16 A Cu), Kapton wire, shielded type K extension, SMPW-K, wall and cake TCs; drops the $50 potting and the $1,389 KF50 high option", 1, 2191.0 + h1_add, float(old["H1"]["unit_high_usd"]) - 1389.0 + h1_add),
+        ("S3", "qty 2 -> 4: two more E-stops IDEC XW1E-BV402M-R with enclosures (guard front, gas module); line total shown", 1, 2 * BASE["S3"][0] + sub("E5-04", "E5-05"), 2 * BASE["S3"][1] + sub("E5-04", "E5-05")),
+        ("S4", "adds an amber HOT lamp ECX2053-24L", 1, BASE["S4"][0] + sub("E5-07"), BASE["S4"][1] + sub("E5-07")),
+        ("H1", "rod-end weld-in feedthroughs (per module 3 SST FA11631 + 3 FA11632 single type K leads + 1 FA10443 4-pin 16 A Cu), Kapton wire, shielded type K extension, SMPW-K, wall and cake TCs; drops the $50 potting and the $1,389 KF50 high option", 1, BASE["H1_low"] + h1_add, BASE["H1_high"] - 1389.0 + h1_add),
         ("H2", "Mean Well LRS-350-24 + Crydom D1D20 + HS151 + 2 WEG CWBS12-33-30C03 (K1, K2) + DwyerOmega CN708 + Omron K8DT-TH1CD", 1, 34.81 + 204.60 + sub("E4-01", "E4-02", "E4-03", "E4-04"), 34.81 + 204.60 + sub("E4-01", "E4-02", "E4-03", "E4-04")),
-        ("A1", "adds 12 Murrelektronik M12 PUR shielded cordsets, 5 m", 1, float(old["A1"]["unit_low_usd"]) + sub("E6-08"), float(old["A1"]["unit_high_usd"]) + sub("E6-08")),
-        ("A3", "adds a Metal Work 5U11S101 air pressure switch, a NITRA ARV-21 lockable dump valve and two D-M9B switches on the rotary actuator", 1, float(old["A3"]["unit_low_usd"]) + sub("E8-05", "E8-06", "E8-08"), float(old["A3"]["unit_high_usd"]) + sub("E8-05", "E8-06", "E8-08")),
+        ("A1", "adds 12 Murrelektronik M12 PUR shielded cordsets, 5 m", 1, BASE["A1"][0] + sub("E6-08"), BASE["A1"][1] + sub("E6-08")),
+        ("A3", "adds a Metal Work 5U11S101 air pressure switch, a NITRA ARV-21 lockable dump valve and two D-M9B switches on the rotary actuator", 1, BASE["A3"][0] + sub("E8-05", "E8-06", "E8-08"), BASE["A3"][1] + sub("E8-05", "E8-06", "E8-08")),
         ("E1", "NEW Power box PB1: Socomec 22013003 UL 98 disconnect + 147E1111 handle + shaft, 6 Eaton FAZ UL 489 MCBs (Q3 2P D10 for the nXDS6i at 208 V), 3 WEG CWB9-11-30C03 contactors, 16 x 12 x 6 in NEMA 12 enclosure, Fandis FF12D24UN filter fan", 1, sub(*rng("E1", 12)), sub(*rng("E1", 12))),
         ("E2", "NEW AutomationDirect STRIDE SE3-SW8U Ethernet switch", 1, sub("E3-20"), sub("E3-20")),
         ("E3", "NEW 2 AutomationDirect KSE-AP-3F (Z home, lower limit) + 2 Turck BIM-M12E-AP4X-H1141 with DMR20-10-4 magnets (recoater home, over-travel, through the back wall) + mounts + a +/-5 mbar chamber-at-ambient pressure switch", 1, sub("E9-10", "E9-17", "E9-18", "E9-19", "E5-06"), sub("E9-10", "E9-17", "E9-18", "E9-19", "E5-06")),
@@ -191,7 +199,8 @@ def main():
         dl += lo - ol
         dh += hi - oh
         L.append(f"| {pid} | {txt} | {ol:,.2f} / {oh:,.2f} | {lo:,.2f} / {hi:,.2f} | {lo - ol:+,.2f} |")
-    L += ["", f"**Net change to the machine BOM: {dl:+,.2f} USD at the low end, {dh:+,.2f} at the high end** (qty 1 per line; S3 and C5 change from qty 2 to a line total)."]
+    L += ["", f"**Difference between these rows and bom.csv as it stands: {round(dl, 2) + 0.0:+,.2f} USD at the low end, {round(dh, 2) + 0.0:+,.2f} at the high end** (0.00 means bom.csv has taken every row; "
+               "qty 1 per line; S3 and C5 changed from qty 2 to a line total). The \"old\" column is bom.csv now, not bom.csv before the electrical work."]
     (OUT / "bom_summary.md").write_text("\n".join(L) + "\n")
     # the same rows in bom.csv's own columns, ready to paste (replaces the row with the same id; E1-E5 are new)
     meta = {

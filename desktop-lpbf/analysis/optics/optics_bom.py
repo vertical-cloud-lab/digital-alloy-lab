@@ -137,8 +137,11 @@ add("O18", "instrument", "Photodiode lens and mounts (f ~ 30-50 mm achromat, SM1
     "estimate", "", "", "T2", "add", "Coaxial photodiode chain (SM1 tube ...)", "")
 add("O19", "camera", "Layer camera, 12.3 MP IMX477, 1.55 um pixels, C/CS mount", "Adafruit 4561 (Raspberry Pi SC0261)", "Adafruit", 1, 55.00, 55.00, "fetched",
     "https://www.adafruit.com/product/4561", "2026-11-22T05:45Z", "M6", "price (was a $100-300 estimate)", "Layer camera (Pi HQ + C-mount lens)", "Out of stock at Adafruit and PiShop at fetch time")
-add("O20", "camera", "12 mm C-mount lens (26 um per pixel; all three plates fit the frame)", "TBD (12 mm C-mount, f/1.4-16)", "Arducam / reseller", 1, 30, 80,
-    "estimate (Arducam pages not reached)", "", "", "M6", "add", "Layer camera (Pi HQ + C-mount lens)", "")
+# 2026-12-05 (the fold of PR 281 into PR 266): O20, O23 and O23b are qty 0. monitoring-bom.csv prices the parts that replace them
+# (M3-01, M3-02, M0-03 + M0-14), and bom.csv counts those in T4, so counting these estimates in M6 as well would count them twice.
+add("O20", "camera", "12 mm C-mount lens (26 um per pixel; all three plates fit the frame)", "TBD (12 mm C-mount, f/1.4-16)", "Arducam / reseller", 0, 30, 80,
+    "estimate (Arducam pages not reached)", "", "", "M6", "superseded 2026-12-05 by monitoring-bom.csv M3-01 (Edmund 58-001, $397, in bom.csv T4)",
+    "Layer camera (Pi HQ + C-mount lens)", "")
 add("O20a", "camera", "16 mm C-mount lens, f/1.4-16 (19 um per pixel; S25 and M50 only)", "Adafruit 4562 (Raspberry Pi 16 mm telephoto)", "Adafruit", 0, 77.50, 77.50,
     "fetched", "https://www.adafruit.com/product/4562", "2026-11-22T05:45Z", "M6", "alternative", "Layer camera", "6 mm CS lens (Adafruit 4563) is $49.30: 54 um per pixel")
 add("O21", "camera", "1070 nm blocking filter for the camera, Ø25 mm short-pass 950 nm (rejects 970-1500 nm), behind a plain window", "FESH0950", "Thorlabs", 1,
@@ -146,11 +149,13 @@ add("O21", "camera", "1070 nm blocking filter for the camera, Ø25 mm short-pass
     "Camera window (Ø1 in. x 3 mm fused silica; FESH0950 ...)", "")
 add("O22", "camera", "Scheimpflug wedge, 2.2 deg, between lens and sensor", "custom (aluminium)", "in-house", 1, 10, 30, "estimate", "", "", "M6", "add", "not drawn", "")
 add("O23", "camera", "LED bar outside the chamber, behind a new window low in the back wall left of the inlet plenum (x ~ -105, z ~ 25): 8-14 deg light across the recoater streaks (optics.md §9.2)",
-    "TBD (12/24 V LED bar)", "TBD", 1, 20, 60, "estimate", "", "", "M6", "replace the in-chamber bar (2026-11-25)",
+    "TBD (12/24 V LED bar)", "TBD", 0, 20, 60, "estimate", "", "", "M6",
+    "superseded 2026-12-05 by monitoring-bom.csv M3-02 (Machine Vision Direct LC300-WHI, $513, in bom.csv T4); it replaces the in-chamber bar (2026-11-25)",
     "Layer-light LED bar (drawn inside, on the lid's underside: a placeholder)", "Outside: no feedthrough, no electronics, heat or outgassing in the argon. A 100 um step casts a 16-27 px shadow the camera sees (2-3 px from the lid as drawn); fused metal stays dark (layer_light.md)")
 add("O23b", "camera", "Window for the back-wall light: KF40 viewport (Kodial; fused silica $280), or a Ø1 in. window bolted on like the camera's", "QF40-150-VP",
-    "Kurt J. Lesker", 1, 180.00, 280.00, "fetched (by a research agent; QF40-150-VPQ fused silica $280, in stock)",
-    "https://www.lesker.com/viewports/viewports-kf-flanged-kodial-glass.cfm", "2026-11-25", "M6", "add (a new chamber port and a Ø22 hole in the lower back liner; not drawn)", "not drawn",
+    "Kurt J. Lesker", 0, 180.00, 280.00, "fetched (by a research agent; QF40-150-VPQ fused silica $280, in stock)",
+    "https://www.lesker.com/viewports/viewports-kf-flanged-kodial-glass.cfm", "2026-11-25", "M6",
+    "superseded 2026-12-05 by monitoring-bom.csv M0-03 + M0-14 (the BW window and its clamp frame, $49.28-129.28, in bom.csv T4; drawn in cad/monitoring_parts.py)", "not drawn",
     "A KF40 flange (Ø55) at x -100 overlaps the inlet plenum's flange (x +/-78): put it at x <= -106, or use a Ø1 in. window. If the LSO wants the wall to stay a 1070 nm barrier, use a 950 nm short-pass glass (FESH0950 class)")
 add("O24", "calibration", "Black-anodised 6061 coupons for scan-field grids and Z-scan burns (one sheet, cut)", "TBD (McMaster anodised sheet)", "McMaster-Carr", 1, 40, 120,
     "estimate", "", "", "T3 (new)", "add", "-", "Read the grids with a 2400 dpi flatbed scanner or a measuring microscope")

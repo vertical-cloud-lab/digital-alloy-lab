@@ -5,6 +5,46 @@ question: "Have you been thorough in terms of both mechanical and electrical com
 This note covers the mechanical and whole-machine side. The electrical design and the optics audit are separate notes.
 Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
+## 2026-12-05: re-run with PR 281's monitoring merged
+
+**Today's total (2026-12-05): $87,290 – $174,507** in 66 lines. One line, T5 (monitoring steps 7–8), is an option at
+qty 0 and is outside the total. The tables under "Counts by status" are generated from today's model and today's
+`bom.csv`. The "Short answer" further down is the audit as it ended on 2026-11-22 and was not rewritten.
+
+- **How the total got here.** $70,478 – $154,119 on 2026-11-22 (62 lines). $76,339 – $161,155 on 2026-11-25, after
+  round 6's zero-point clamps (64 lines). $85,843 – $174,142 with PR 281's lines: T4, the monitoring steps 0–6, at
+  $9,881 – $13,365, and T2 down by $377.52 (the notch filter out, a beam trap in). $87,290 – $174,507 today, after three
+  corrections: L4 counts the shutter and the dump, M6 hands its lens and second light to T4, and FX follows the
+  regenerated fastener list (README §6).
+- **One BOM.** [`analysis/audit/bom_reconcile.py`](analysis/audit/bom_reconcile.py) checks the four lists that roll up
+  into `bom.csv` (fasteners, monitoring, electrical, optics) against their lines, and every note that quotes the
+  total. Its report is [`analysis/out/audit/bom-reconcile.md`](analysis/out/audit/bom-reconcile.md).
+- **The default model's counts did not move:** 125 priced, 3 unpriced, 50 generic, 82 custom, 2 missing and
+  9 inconsistent, of 272. The merge added no part to the default model. It moved the PB2 box and its screws by 12 mm.
+- **With the monitoring hardware on** (`LPBF_MONITORING=1`): 341 parts. The monitoring parts carry their row in
+  [`monitoring-bom.csv`](monitoring-bom.csv) as their tag (M0-03, M7-01 and so on), which is not a `bom.csv` line, so
+  the first run today counted 70 of them as missing. The audit now maps such a tag to T4 (steps 0–6) or T5 (steps
+  7–8) and takes the part's status from its row. Of the 71 parts the switch adds, 45 map to T4, 24 to T5, one is a
+  liner (A2) and one is the photodiode T2 already had. The counts are then 165 priced, 5 unpriced, 59 generic,
+  100 custom, 2 missing and 9 inconsistent
+  ([`model_vs_bom_monitoring.csv`](analysis/out/audit/model_vs_bom_monitoring.csv)). The two missing are the same two as
+  in the default model. The bulkhead's plugs and cables had no tag; they now carry M0-B7.
+- **Still open.** The 9 inconsistent parts and the 2 missing ones (the scan PC and the recoater sensor posts) are as
+  round 6 left them. T4 and T5 show "none" under "bom.csv lines and the model" because that table is the default
+  model's.
+
+To re-run:
+
+```bash
+python desktop-lpbf/analysis/mass_budget.py
+python desktop-lpbf/analysis/audit/completeness.py --dump-tags .
+python desktop-lpbf/analysis/audit/completeness.py --tag bomonly
+python desktop-lpbf/analysis/audit/completeness.py desktop-lpbf/electrical-bom.csv desktop-lpbf/optics-bom.csv desktop-lpbf/monitoring-bom.csv
+LPBF_MONITORING=1 python desktop-lpbf/analysis/audit/completeness.py --tags desktop-lpbf/analysis/out/audit/model_tags_monitoring.json --dump-tags .
+python desktop-lpbf/analysis/audit/completeness.py --tags desktop-lpbf/analysis/out/audit/model_tags_monitoring.json --tag monitoring desktop-lpbf/electrical-bom.csv desktop-lpbf/optics-bom.csv desktop-lpbf/monitoring-bom.csv
+python desktop-lpbf/analysis/audit/bom_reconcile.py
+```
+
 ## Round 6 (2026-11-25): stale names, and the model's own part list
 
 The audit was re-run on the merged round-6 model (4e95878, with the zero-point clamps, the refined pump and HEPA housing). The counts table
@@ -168,7 +208,7 @@ Every item is counted once, in one bom.csv line:
 
 ## Counts by status (generated)
 
-| Status | Before (bom.csv at the start of this audit) | Now, bom.csv | Now, bom.csv + electrical-bom.csv, optics-bom.csv |
+| Status | Before (bom.csv at the start of this audit) | Now, bom.csv | Now, bom.csv + electrical-bom.csv, optics-bom.csv, monitoring-bom.csv |
 |---|---|---|---|
 | real part priced | 87 | 125 | 125 |
 | real part unpriced | 2 | 3 | 3 |
@@ -179,7 +219,7 @@ Every item is counted once, in one bom.csv line:
 | excluded | 1 | 1 | 1 |
 | **total** | 223 | 272 | 272 |
 
-Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $76,339 - $161,155. Extra purchase lists read: electrical-bom.csv, optics-bom.csv.
+Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $87,290 - $174,507. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
 
 
 ## BOM lines this audit changed (generated from [`analysis/out/audit/bom_before.csv`](analysis/out/audit/bom_before.csv), the BOM at the start)
@@ -187,6 +227,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | Line | Item now | Was (USD, qty x unit) | Now (USD) | Candidate now |
 |---|---|---|---|---|
 | L3 | Collimator / beam expander | 0 – 512 | 0 – 790 | IPG affixed 2.5 mm collimator, ordered with the laser (price: ask with the laser order): drawn |
+| L4 | Safety shutter + beam dump | 508 – 2,000 | 2,008 – 2,508 | Industrial fiber-laser shutter, >= 500 W CW at 1070 nm, normally closed and monitored (quote; estimate $1,500-2,000) + Thorlabs LB2L liquid-cooled 500 W beam... |
 | L6 | F-theta lens | 486 – 2,500 | 1,256 – 2,500 | Thorlabs FTH160-1064 ($1,011.78) + 2 x FTHW75-1064 spare protective windows ($122.03 each) |
 | L7 | Chamber laser window | 254 – 800 | 295 – 295 | Edmund Optics 38-990 |
 | C1 | Scan + laser controller | 60 – 6,000 | 125 – 6,065 | SCANLAB RTC6 (quote); adds the RTC6 laser-connector breakout (ZL-RTB-DB15 + ZL-DB15-CBL-2) |
@@ -199,7 +240,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | M3 | Z stage (less servo): integrated actuator under the floor | 752 – 852 | 923 – 1,113 | THK KR2602A-0110-0-01A0 KR26 actuator, 2 mm lead, 110 mm stroke (Oriental Motor, a THK reseller: $883.00); GT2/HTD belt and two pulleys; custom Z flange, bel... |
 | M4 | Metering base, roller drive and overflow | 282 – 682 | 776 – 1,851 | McMaster 6627T91 NEMA 17 stepper; Ferrotec SSL-005-NN feedthrough (5 mm shaft; drawn); 5-to-5 mm coupling; custom metering base and roller; overflow jar from... |
 | M5 | Recoater blade cartridges | 127 – 527 | 275 – 675 | McMaster 2634T15 HSS flat stock (hard blade, the model's default) + 1187N14 3 mm silicone cord (compliant); custom quick-swap holders, each located in the ar... |
-| M6 | Layer camera + lighting | 100 – 300 | 304 – 454 | Raspberry Pi HQ camera (Adafruit 4561, $55) + 12 mm C-mount lens (not chosen) + Thorlabs FESH0950 short-pass filter ($169.26) behind a plain window + 2.2 deg... |
+| M6 | Layer camera + lighting | 100 – 300 | 254 – 314 | Raspberry Pi HQ camera (Adafruit 4561, $55) + Thorlabs FESH0950 short-pass filter ($169.26) behind a plain window + 2.2 deg Scheimpflug wedge (in-house) + th... |
 | G1 | Process chamber: through-frame, floor plate, lid, door and their small parts | 2,435 – 6,435 | 1,323 – 1,623 | Midwest Steel & Aluminum 6061-T651 plate 5-1/2 in. cut to 9.5 x 15 in. (frame blank; McMaster stops at 4 in.), McMaster 89155K165 1 in. plate (floor), 89155K... |
 | G2 | Vacuum pump | 2,079 – 5,491 | 5,470 – 7,469 | Edwards nXDS6i dry scroll (A73501983; 0.02 mbar, 6.2 m3/h pumping speed (6.8 displacement), 26.2 kg) + McMaster 3394N12 KF-25 inlet filter + 2 x 3497N23 KF-2... |
 | G7 | Valves / fittings / gauges | 3,281 – 3,781 | 3,890 – 4,190 | McMaster: 3861N11 0-15 psia + 5539N26 0-10 inH2O transmitters, 2 x 8077K237 24 V NC solenoids, 4123K45 KF-25 ball valve, 7833K76 needle valve, KF-25/40 alumi... |
@@ -210,13 +251,15 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | S3 | E-stops (rack, guard front, gas module, spare) | 153 – 153 | 277 – 277 | IDEC XA1E-BV3U02-R; qty 2 -> 4: two more E-stops IDEC XW1E-BV402M-R with enclosures (guard front, gas module); line total shown |
 | S4 | Key switch + emission indicator + manual reset + HOT lamp | 367 – 467 | 373 – 473 | McMaster 6749K3 key switch, 7545K316 + 7545K7 red emission light, 6749K201 illuminated reset, 1577T43 LED stack light; adds an amber HOT lamp ECX2053-24L |
 | S7 | Room O2-deficiency monitor | 459 – 459 | 663 – 1,275 | Macurco OX-6 fixed O2 monitor (0-25 % O2, 4-20 mA, 2 relays, LED): $663 (Kele, search extract; list $1,275) |
-| S9 | Rack, guard frame, guard panels and sliding guard door | 2,009 – 2,309 | 1,136 – 1,786 | 12U 4-post open-frame rack, ~560 mm tall (StarTech 4POSTRACK12U class: price not shown, not chosen); McMaster 20 mm T-slot 5537T101 x 4 (8 ft), corner bracke... |
+| S9 | Rack, guard frame, guard panels and sliding guard door | 2,009 – 2,309 | 1,136 – 1,786 | 12U 4-post open-frame rack, ~580 mm tall (StarTech 4POSTRACK12U class: price not shown, not chosen); McMaster 20 mm T-slot 5537T101 x 4 (8 ft), corner bracke... |
 | F3 | Levelling mounts (process and gas modules) | new line | 61 – 61 | McMaster 5537T983 |
 | F4 | Module base plates (process and gas) | new line | 1,349 – 1,499 | McMaster 86825K49 5/8 in. MIC-6, 24 x 72 in. (one sheet nests both plates) |
 | F5 | Optics bridge, posts and beam-path mounts | new line | 958 – 1,216 | McMaster 89155K86 (bridge), 6546K31 (posts); 3/8 in. 6061 offcuts for the riser, ring and aperture; McMaster 95055K25 / 95055K19 / 95055K13 shim stock |
 | T1 | Laser power sensor (calibration head on the plate) | 1,691 – 4,000 | 2,785 – 2,785 | Gentec-EO UP55M-500W-H12-D0 500 W water-cooled head, 89 x 89 x 43 mm ($1,969) + U-LINK USB interface ($816) |
-| T2 | Melt-pool photodiode and its optics | 400 – 400 | 2,059 – 2,409 | Thorlabs PDA36A2 ($400.01) + DMSP1000 dichroic ($331.76) + NB1-K14 fold mirror ($172.87) + NF1064-44 ($635.55) + FESH1000 ($169.26) + AC254-050-B lens and SM... |
+| T2 | Melt-pool photodiode and its optics | 400 – 400 | 1,682 – 2,032 | Thorlabs PDA36A2 ($400.01) + DMSP1000 dichroic ($331.76) + NB1-K14 fold mirror ($172.87) + BTC30 beam trap on the dichroic cube's far port ($258.03) + FESH10... |
 | T3 | Calibration tools | new line | 811 – 891 | McMaster anodised sheet (not chosen) + Edmund 57-983 ($670) + Thorlabs VRC2 ($100.63) |
+| T4 | In-situ monitoring, steps 0-6 (monitoring.md §9) | new line | 9,881 – 13,365 | PicoScope 4444 ($1,645) + MISTRAS PICO in a 316L cartridge, Solid Sealing FA40102 weld-in, preamp and decoupler (sensor and preamp quote-only) + Thorlabs DMS... |
+| T5 | In-situ monitoring, steps 7-8 (option, not in the total) | new line | 0 – 0 | Kron Chronos 2.1-HD ($6,800) + lens + Thorlabs M850D3 LED and ACL25416U-B asphere on a custom heat sink, pulsed by a DC2200 ($3,059-3,159 for the light) + ho... |
 | H1 | Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring | 2,241 – 4,100 | 3,754 – 4,274 | McMaster 3714N36 x10, 3871K606 x9 + 3869K35/34 plugs, 8489K75 Macor, 2317K275 shim; Molex 1205020022/1205000300 M12 x3; rod-end weld-in feedthroughs (per mod... |
 | H2 | Heater power, switching, independent limit and the plate < 50 C channel | 325 – 770 | 862 – 862 | Mean Well LRS-350-24 + Crydom D1D20 + HS151 + 2 WEG CWBS12-33-30C03 (K1, K2) + DwyerOmega CN708 + Omron K8DT-TH1CD |
 | H3 | Module cooling fan under the floor | new line | 44 – 74 | McMaster 1939K12 |
@@ -229,6 +272,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | A3 | Pneumatic door drive and latch actuators, valves and air prep; robot handles and tags | new line | 1,139 – 1,289 | SMC CDRQ2BS20-180 rotary actuator, 2 x CDQ2B20-15DZ-F7PS cylinders, SS5Y3-45FD-05U-N7 manifold + 2 x SY3140-5LOZ valves, 4 x AS2201F-01-06S speed controllers... |
 | D1 | Tray dock (tray half) and umbilicals | new line | 539 – 5,628 | HARTING Han-Modular docking frame 09140161701 + carrier 09140161711 + float washers, Han C power and Han DD signal modules, RJ45 and pneumatic modules (elect... |
 | D2 | UPS (2U, in the rack) | new line | 1,138 – 2,707 | Eaton 5PX1500RTG2 (1440 VA / 1440 W, line-interactive; CDW $1,137.99) |
+| FX | Screws, helical inserts, dowels, set screws, retainers and disc springs | 319 – 319 | 316 – 316 | McMaster-Carr, 27 part numbers, 285 pieces for one machine with all three build modules: see fasteners.csv |
 | E1 | Power box PB1: main disconnect, branch protection, contactors | new line | 914 – 914 | Power box PB1: Socomec 22013003 UL 98 disconnect + 147E1111 handle + shaft, 6 Eaton FAZ UL 489 MCBs (Q3 2P D10 for the nXDS6i at 208 V), 3 WEG CWB9-11-30C03 ... |
 | E2 | Ethernet switch | new line | 124 – 124 | AutomationDirect STRIDE SE3-SW8U Ethernet switch |
 | E3 | Axis home sensors and chamber-at-ambient switch | new line | 517 – 517 | 2 AutomationDirect KSE-AP-3F (Z home, lower limit) + 2 Turck BIM-M12E-AP4X-H1141 with DMR20-10-4 magnets (recoater home, over-travel, through the back wall) ... |
@@ -236,7 +280,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | E5 | Optional: milliohm meter, UPS network card, LED-bar feedthrough | new line | 0 – 1,571 | FLIR Extech 380580 milliohm meter, Eaton NETWORK-M3 card, SST FA11643 LED-bar feedthrough |
 | X1 | Machining and fabrication of the custom parts not costed elsewhere | new line | 7,708 – 20,770 | BYU ME Prototyping Lab (Haas VF-4 + HRT210) or a job shop |
 
-BOM total: $39,440 – $112,978 before, $76,339 – $161,155 now.
+BOM total: $39,440 – $112,978 before, $87,290 – $174,507 now.
 
 
 ## Every model part (generated; also in [`analysis/out/audit/model_vs_bom.csv`](analysis/out/audit/model_vs_bom.csv))
@@ -302,7 +346,7 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | generic | E-stop enclosure, guard right side, near the front (1-hole yellow, 70 x 70 x 70 mm class) | bought | S3 | – |  |
 | generic | E-stops IDEC XW1E-BV402M-R, front of the gas module's O2 box (40 mm mushroom, 2 NC) | bought | S3 | – |  |
 | generic | E-stops IDEC XW1E-BV402M-R, guard right side, near the front (40 mm mushroom, 2 NC) | bought | S3 | – |  |
-| generic | 19 in. rack frame (12U, 560 mm tall) | bought | S9 | – | 12U open frame, 560 mm tall: not chosen (StarTech 4POSTRACK12U class, price not shown) |
+| generic | 19 in. rack frame (12U, 580 mm tall) | bought | S9 | – | 12U open frame, 580 mm tall since 2026-11-27 (was 560): not chosen (StarTech 4POSTRACK12U class, price not shown) |
 | generic | Coaxial photodiode chain (SM1 tube: FESH1000 short-pass, NF1064-44 notch, AC254-050-B lens; ... | bought | T2 | – |  |
 | generic | Coaxial-monitoring dichroic (Thorlabs DMSP1000, 45 deg: reflects 1070 nm into the galvo, pas... | bought | T2 | – |  |
 | generic | Fold mirror (Thorlabs NB1-K14, Ø1 in. Nd:YAG laser-line mirror, 45 deg) in a 30 mm cage cube | bought | T2 | – |  |
@@ -364,7 +408,7 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | real part priced | Cartridge heaters M50 (3 x 50 W, 24 V, Ø6 x 22) | bought | H1 | 3714N36 |  |
 | real part priced | Type K thermocouples M50 (control, edge, limit; 0.04 in. ungrounded, 316 sheath) | bought | H1 | 3871K606 |  |
 | real part priced | Fiber laser source, 500 W single-mode, IPG YLR-500-U3-SM-AC (4U) | bought | L1 | YLR-500-U3-SM-AC |  |
-| real part priced | Process fiber (armoured, ≥ 100 mm bend radius) | bought | L1 | YLR-500-U3-SM-AC | comes fitted to the laser |
+| real part priced | Process fiber (armoured, ≥ 70 mm bend radius, drawn at 75-77 mm) | bought | L1 | YLR-500-U3-SM-AC | comes fitted to the laser |
 | real part priced | 2-axis galvo scan head (SCANLAB basiCube 20) | bought | L5 | basiCube 20 |  |
 | real part priced | f-theta lens, f = 160 mm (Thorlabs FTH160-1064) | bought | L6 | FTH160-1064 |  |
 | real part priced | Ø2 in. fused-silica window, 9.53 mm, AR 1064 (Edmund 38-990) | bought | L7 | 38-990 | Edmund 38-990, Ø50.8 x 9.53 mm (optics-bom.csv O11) |
@@ -386,7 +430,7 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | real part priced | OD 7+ viewing window (1070 nm, polycarbonate) | bought | S5 | LW1P1/M |  |
 | real part priced | Guard door rail (top + bottom) | bought | S9 | 5537T353 | rails are the frame's own 20 mm T-slot; McMaster 5537T353 rollers |
 | real part priced | Guard frame (20 mm T-slot) | bought | S9 | 5537T101 |  |
-| custom | Overflow-jar sensor bracket (6061, 6 mm, on the front-right leg) | custom (machined) | A1 | – | not in machining/hours.csv |
+| custom | Overflow-jar sensor bracket (6061, 6 mm, on the front-right leg) | custom (machined) | A1 | – |  |
 | custom | Lift-out wall liner, back lower left (0.5 mm 316L, behind the ball screw, spring clips) | custom (machined) | A2 | 2317K278 | not in machining/hours.csv |
 | custom | Lift-out wall liner, back lower right (0.5 mm 316L, behind the ball screw, spring clips) | custom (machined) | A2 | 2317K278 | not in machining/hours.csv |
 | custom | Lift-out wall liner, back upper left (0.5 mm 316L, behind the ball screw, spring clips) | custom (machined) | A2 | 2317K278 | not in machining/hours.csv |
@@ -395,8 +439,8 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | custom | Lift-out wall liner, right (0.5 mm 316L, screw hole slotted to the back edge, spring clips) | custom (machined) | A2 | 2317K278 | not in machining/hours.csv |
 | custom | AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-regist... | custom (machined) | A3 | – |  |
 | custom | Blade-cartridge grip fin (6061, 4 mm, on the holder's front end) | custom (machined) | A3 | – |  |
-| custom | Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face) | custom (machined) | A3 | – | not in machining/hours.csv |
-| custom | Door drive shaft and disc (Ø6 D-shaft keyed into a 6061 disc screwed to the door's left edge) | custom (machined) | A3 | – | not in machining/hours.csv |
+| custom | Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face) | custom (machined) | A3 | – |  |
+| custom | Door drive shaft and disc (Ø6 D-shaft keyed into a 6061 disc screwed to the door's left edge) | custom (machined) | A3 | – |  |
 | custom | Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg) | custom (machined) | A3 | – | not in machining/hours.csv |
 | custom | Drawer latch wing head, right (26 mm wing on the quarter-turn stud: the robot turns it 90 deg) | custom (machined) | A3 | – | not in machining/hours.csv |
 | custom | Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061) | custom (machined) | A3 | – |  |
@@ -408,36 +452,36 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | custom | Module M50 bottom flange: gland plate (316L, bolted to the welded collar; two FKM 2-114 rod ... | custom (machined) | B1 | 2-114 |  |
 | custom | Module M50 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip ... | custom (machined) | B1 | – |  |
 | custom | Piston head M50 (6061-T6, cool side of the break; Tier B: 316L with a water channel) | custom (machined) | B1 | – |  |
-| custom | Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front | custom (machined) | B1 | – | not in machining/hours.csv |
+| custom | Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front | custom (machined) | B1 | – |  |
 | custom | Striker disc M50 (416 stainless, on the pot magnet) | custom (machined) | B2 | 89095K23 |  |
-| custom | Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate... | custom (machined) | B3 | – | not in machining/hours.csv |
-| custom | Zero-point module plates (2 x 6061, 10 mm, each on two posts) | custom (machined) | B3 | – | not in machining/hours.csv |
-| custom | Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts) | custom (machined) | B3 | – | not in machining/hours.csv |
+| custom | Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate... | custom (machined) | B3 | – |  |
+| custom | Zero-point module plates (2 x 6061, 10 mm, each on two posts) | custom (machined) | B3 | – |  |
+| custom | Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts) | custom (machined) | B3 | – |  |
 | custom | Umbilical duct along the back edge | custom (sheet) | D1 | – |  |
-| custom | PB1 stand (2 x 30 x 15 mm 6061 rails, bolted to the tray) | custom (machined) | E1 | – | not in machining/hours.csv |
-| custom | Recoater sensor clamps (6061, split clamp on each post) | custom (machined) | E3 | – | not in machining/hours.csv |
-| custom | Z sensor bracket (6061, clamped to the actuator body's -x side) | custom (machined) | E3 | – | not in machining/hours.csv |
+| custom | PB1 stand (2 x 30 x 15 mm 6061 rails, bolted to the tray) | custom (machined) | E1 | – |  |
+| custom | Recoater sensor clamps (6061, split clamp on each post) | custom (machined) | E3 | – |  |
+| custom | Z sensor bracket (6061, clamped to the actuator body's -x side) | custom (machined) | E3 | – |  |
 | custom | Base plate, gas module (MIC-6, 15 mm) | custom (machined) | F4 | – |  |
 | custom | Base plate, process module (MIC-6, 15 mm) | custom (machined) | F4 | – |  |
-| custom | Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg) | custom (machined) | F5 | – | not in machining/hours.csv |
-| custom | Field-stop aperture, M50 insert (Ø41, passive beam limit; swapped with the module) | custom (machined) | F5 | – | not in machining/hours.csv |
-| custom | Galvo riser plate (6061, 5 mm, Ø56 bore: clears the f-theta's Ø53 nose over the shim range a... | custom (machined) | F5 | – | not in machining/hours.csv |
+| custom | Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg) | custom (machined) | F5 | – |  |
+| custom | Field-stop aperture, M50 insert (Ø41, passive beam limit; swapped with the module) | custom (machined) | F5 | – |  |
+| custom | Galvo riser plate (6061, 5 mm, Ø56 bore: clears the f-theta's Ø53 nose over the shim range a... | custom (machined) | F5 | – |  |
 | custom | Optics bridge (6061, 25 mm) | custom (machined) | F5 | – |  |
 | custom | Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in) | custom (machined) | F5 | – |  |
-| custom | f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge) | custom (machined) | F5 | – | not in machining/hours.csv |
-| custom | Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. wi... | custom (machined) | G1 | – | not in machining/hours.csv |
+| custom | f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge) | custom (machined) | F5 | – |  |
+| custom | Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. wi... | custom (machined) | G1 | – |  |
 | custom | Camera window retaining ring (bottoms metal-to-metal on the boss) | custom (machined) | G1 | – |  |
 | custom | Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears) | custom (machined) | G1 | – |  |
 | custom | Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port... | custom (machined) | G1 | – |  |
-| custom | Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side) | custom (machined) | G1 | – | not in machining/hours.csv |
+| custom | Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side) | custom (machined) | G1 | – |  |
 | custom | Chamber lid (6061-T6, 16 mm, cover-slide drawer slot) | custom (machined) | G1 | – |  |
 | custom | Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove) | custom (machined) | G1 | – |  |
 | custom | Cross-flow inlet plenum + nozzle (316L, bolted flange) | custom (sheet) | G1 | – | model tag G4 (blower), which does not cost them |
 | custom | Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange) | custom (sheet) | G1 | – | model tag G4 (blower), which does not cost them |
 | custom | Door handle | custom (machined) | G1 | – |  |
-| custom | Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's ... | custom (machined) | G1 | – | two 6061 brackets that carry the latches on the door (2026-11-23); not in machining/hours.csv |
+| custom | Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's ... | custom (machined) | G1 | – | two 6061 brackets that carry the latches on the door (2026-11-23) |
 | custom | Gas knife (cover-slide purge, 316L) | custom (sheet) | G1 | – |  |
-| custom | Hinge pins (Ø5, 316) | custom (machined) | G1 | – | not in machining/hours.csv |
+| custom | Hinge pins (Ø5, 17-4 PH) | custom (machined) | G1 | – | not in machining/hours.csv |
 | custom | Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor pl... | custom (machined) | G1 | – |  |
 | custom | Vacuum port adapter plate (304, 8 mm, FKM face O-ring) | custom (machined) | G1 | – | machined 304; not in analysis/out/machining/hours.csv |
 | custom | Window flange (6061, two FKM O-ring grooves) | custom (machined) | G1 | – |  |
@@ -457,12 +501,12 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | custom | Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings) | custom (machined) | M4 | – |  |
 | custom | Overflow funnel block (316L, bolted, FKM face O-ring) | custom (machined) | M4 | – |  |
 | custom | Overflow jar (KF-40 flange on a 2.5 in. 316L cup, 47 mm, ~104 cm3, welded bottom) | custom (machined) | M4 | 4518K42 | KF-40 flange (4518K42 half nipple cut to 6 mm) welded into a 316L cup (rounds 5-6); not in machining/hours.csv |
-| custom | Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -... | custom (machined) | M4 | – | not in machining/hours.csv |
+| custom | Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -... | custom (machined) | M4 | – |  |
 | custom | Blade holder (6061, 18 x 31, quick-swap) | custom (machined) | M5 | – |  |
 | custom | Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring) | custom (machined) | R1 | – | machined 316L; not in hours.csv |
 | custom | Reservoir M (97 cm3, 304 SS wedge hopper, 70 mm outlet for the M50 module; same 30 x 112 mm ... | custom (sheet) | R1 | – |  |
 | custom | Reservoir M lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal o... | custom (machined) | R1 | – |  |
-| custom | Reservoir M pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of th... | custom (machined) | R1 | – | 6061 fin, extends the lid handle (2026-11-23); not in machining/hours.csv |
+| custom | Reservoir M pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of th... | custom (machined) | R1 | – | 6061 fin, extends the lid handle (2026-11-23) |
 | custom | Reservoir M shutter (shown open, as docked; in a slot closed at both ends, springs shut when... | custom (sheet) | R1 | – |  |
 | custom | Operator panel box (on the rack's front post) | custom (sheet) | S4 | – |  |
 | custom | Laser guard panels (1.5 mm aluminium) | custom (sheet) | S9 | 88895K51 | cut from 5052 sheet |
@@ -518,6 +562,8 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | T1 | Laser power sensor (calibration head on the plate) | **none** | commissioning tool |
 | T2 | Melt-pool photodiode and its optics | 3 |  |
 | T3 | Calibration tools | **none** |  |
+| T4 | In-situ monitoring, steps 0-6 (monitoring.md §9) | **none** |  |
+| T5 | In-situ monitoring, steps 7-8 (option, not in the total) | **none** |  |
 | H1 | Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring | 6 |  |
 | H2 | Heater power, switching, independent limit and the plate < 50 C channel | **none** | inside the drawn DIN-rail drawer |
 | H3 | Module cooling fan under the floor | **none** | not drawn yet (heat.md) |
@@ -545,16 +591,17 @@ Most of these are expected: stock for the custom parts (a plate or bar has no pa
 
 | File | Rows with no model part | By reason (a guess from the file, qty and the line's text) |
 |---|---|---|
-| assembly-tooling.csv | 26 | tool or fixture 26 |
+| assembly-tooling.csv | 33 | tool or fixture 33 |
 | audit-prices.csv | 26 | alternative (qty 0) 5; other 12; stock for custom parts 9 |
 | electrical-bom.csv | 97 | alternative (qty 0) 18; other 62; stale: line C5's notes retire it 7; stale: line S2's notes retire it 3; stock for custom parts 7 |
-| fasteners.csv | 5 | other 5 |
+| fasteners.csv | 3 | other 3 |
 | mcmaster-parts.csv | 42 | alternative (qty 0) 4; alternative in line G2 1; other 4; stale: line C6 no longer cites mcmaster-parts.csv 4; stale: line G1 no longer cites mcmaster-parts.csv 3; stale: line G7's notes retire it 1; stale: line G8's notes retire it 1; stale: line M1's notes retire it 2; stale: line M3 no longer cites mcmaster-parts.csv 6; stale: line M4's notes retire it 3; stale: line S4 no longer cites mcmaster-parts.csv 2; stale: line S9's notes retire it 6; stock for custom parts 5 |
-| optics-bom.csv | 36 | alternative (qty 0) 12; alternative in line L4 1; other 17; stock for custom parts 6 |
+| monitoring-bom.csv | 137 | alternative (qty 0) 3; other 110; stock for custom parts 24 |
+| optics-bom.csv | 37 | alternative (qty 0) 16; other 17; stock for custom parts 4 |
 | options-mcmaster.csv | 19 | alternative in line A2 1; other 7; stale: line H1 no longer cites options-mcmaster.csv 5; stock for custom parts 6 |
 | options-vendors.csv | 23 | alternative (qty 0) 6; stale: line A1 no longer cites options-vendors.csv 3; stale: line A2 no longer cites options-vendors.csv 3; stale: line H1 no longer cites options-vendors.csv 8; stale: line H2 no longer cites options-vendors.csv 3 |
 | plate-materials.csv | 11 | plate-material options (study) 11 |
-| robot-tooling.csv | 25 | robot cell 25 |
+| robot-tooling.csv | 30 | robot cell 30 |
 | safety-parts.csv | 28 | room safety, PPE or option 28 |
 | seal-parts.csv | 16 | alternative (qty 0) 2; other 6; stock for custom parts 8 |
 | vendor-lookups.csv | 29 | other 29 |

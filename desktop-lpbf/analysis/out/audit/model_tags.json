@@ -42,7 +42,7 @@
   "tags": []
  },
  {
-  "part": "19 in. rack frame (12U, 560 mm tall)",
+  "part": "19 in. rack frame (12U, 580 mm tall)",
   "bom": "S9",
   "mcm": "",
   "mat": "steel",
@@ -1148,10 +1148,10 @@
   "tags": []
  },
  {
-  "part": "Hinge pins (Ø5, 316)",
+  "part": "Hinge pins (Ø5, 17-4 PH)",
   "bom": "G1",
   "mcm": "",
-  "mat": "ss316l",
+  "mat": "ss174ph",
   "module": "process",
   "tags": []
  },
@@ -1292,7 +1292,7 @@
   "tags": []
  },
  {
-  "part": "Process fiber (armoured, ≥ 100 mm bend radius)",
+  "part": "Process fiber (armoured, ≥ 70 mm bend radius, drawn at 75-77 mm)",
   "bom": "L1",
   "mcm": "",
   "mat": "misc",

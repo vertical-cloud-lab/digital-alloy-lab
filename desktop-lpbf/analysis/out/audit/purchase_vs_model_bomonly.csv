@@ -43,6 +43,8 @@ bom.csv line,bom.csv,P1,,Glovebox,0,P1,
 bom.csv line,bom.csv,T1,,Laser power sensor (calibration head on the plate),0,T1,
 bom.csv line,bom.csv,T2,,Melt-pool photodiode and its optics,3,T2,
 bom.csv line,bom.csv,T3,,Calibration tools,0,T3,
+bom.csv line,bom.csv,T4,,"In-situ monitoring, steps 0-6 (monitoring.md §9)",0,T4,
+bom.csv line,bom.csv,T5,,"In-situ monitoring, steps 7-8 (option, not in the total)",0,T5,
 bom.csv line,bom.csv,H1,,"Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring",6,H1,
 bom.csv line,bom.csv,H2,,"Heater power, switching, independent limit and the plate < 50 C channel",0,H2,
 bom.csv line,bom.csv,H3,,Module cooling fan under the floor,0,H3,
@@ -105,11 +107,9 @@ purchase row,mcmaster-parts.csv,C6,7812K14,"Powder-Coated Steel Watertight Enclo
 purchase row,mcmaster-parts.csv,C6,7812K54,"11"" x 9"" Steel Panel for Powder-Coated Steel Watertight Enclosure",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
 purchase row,mcmaster-parts.csv,C6,8961K15,"Steel DIN 3 Rail, 7.5mm Deep, 1m Long",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
 purchase row,mcmaster-parts.csv,C6,69915K54,"Liquid-Tight Plastic Cord Grip, Straight, for 0.2""-0.35"" Cord OD, 1/2 NPT Thread, Nylon",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
-purchase row,fasteners.csv,row2,95966A705,"Socket Head Captive Panel Screw, M6 x 1 mm Thread, 20 mm Long (6 mm thread, 4.2 mm reduced shank)",0,FX,
-purchase row,fasteners.csv,row7,91732A767,"18-8 Stainless Steel Helical Threaded Insert, Pronged, M2.5 x 0.45 mm Thread Size, 3.8 mm Installed Length",0,FX,
-purchase row,fasteners.csv,row15,91065A610,"Retainer for M6 x 1 mm Thread Size Captive Panel Screws, 18-8 Stainless Steel",0,FX,
-purchase row,fasteners.csv,row16,92029A142,"316 Stainless Steel Cup-Point Set Screw, M4 x 0.7 mm Thread, 6 mm Long",0,FX,
-purchase row,fasteners.csv,row18,92290A854,"316 Stainless Steel Socket Head Screw, M2.5 x 0.45 mm Thread, 30 mm Long, Fully Threaded",0,FX,
+purchase row,fasteners.csv,row6,91732A767,"18-8 Stainless Steel Helical Threaded Insert, Pronged, M2.5 x 0.45 mm Thread Size, 3.8 mm Installed Length",0,FX,
+purchase row,fasteners.csv,row14,92029A142,"316 Stainless Steel Cup-Point Set Screw, M4 x 0.7 mm Thread, 6 mm Long",0,FX,
+purchase row,fasteners.csv,row16,92290A854,"316 Stainless Steel Socket Head Screw, M2.5 x 0.45 mm Thread, 30 mm Long, Fully Threaded",0,FX,
 purchase row,seal-parts.csv,row4,2-110 9464K977,Rod glands S25 (2),0,G8,stock for custom parts
 purchase row,seal-parts.csv,row7,2-041 9464K836,Gland-plate face seal L75,0,G8,stock for custom parts
 purchase row,seal-parts.csv,row8,2-014,Hermetic-connector face seal on each rod end (3 modules),0,G8,stock for custom parts
@@ -175,12 +175,17 @@ purchase row,robot-tooling.csv,RA4,automation.py,drawer latch wing heads,0,,robo
 purchase row,robot-tooling.csv,RA4b,MKB25-10LZ MKB25-10RZ,drawer clamp (powered alternative to RA4),0,,robot cell
 purchase row,robot-tooling.csv,RA5,automation.py,blade-cartridge grip fin,0,,robot cell
 purchase row,robot-tooling.csv,RA5c,94748A956,blade-cartridge pin (alternative to RA5b),0,,robot cell
-purchase row,robot-tooling.csv,RA6,automation.py,liner pull tabs,0,,robot cell
+purchase row,robot-tooling.csv,RA6,automation.py add_liner_tabs,liner pull tabs,0,,robot cell
 purchase row,robot-tooling.csv,RA7,automation.py,AprilTag plates,0,,robot cell
 purchase row,robot-tooling.csv,RA8,49517 receiver 49607 shank,build-plate drawbar ball lock,0,,robot cell
 purchase row,robot-tooling.csv,RA9,CDQ2B40-10DCMZ,drawbar release cylinder,0,,robot cell
 purchase row,robot-tooling.csv,RA12,SS5Y3-45FD-05U-N7,valve manifold,0,A3,robot cell
 purchase row,robot-tooling.csv,RA13,modules_low.py MODULE_GRIP,module grip block,0,,robot cell
+purchase row,robot-tooling.csv,RA14,automation.py section 8,overflow-jar grip fin,0,,robot cell
+purchase row,robot-tooling.csv,RT32,shop_clips.NUT_RUNNER,nut runner held by a fin,0,,robot cell
+purchase row,robot-tooling.csv,RT33,plan.Arm3FGLong shop_plan.Arm3FGLong,3FG15 long fingertips,0,,robot cell
+purchase row,robot-tooling.csv,RT34,deck blocks shop_clips,deck blocks and V-blocks,0,,robot cell
+purchase row,robot-tooling.csv,RT35,1 in. parallel in the Kurt XL6A standard shop item,vise parallel,0,,robot cell
 purchase row,assembly-tooling.csv,E1,UR12e,UR12e collaborative arm (the UR10e renamed),0,,tool or fixture
 purchase row,assembly-tooling.csv,E2,MiR250,MiR250 with a 131 kg ballast plate and a 480 mm cabinet,0,,tool or fixture
 purchase row,assembly-tooling.csv,E3,2F-85 GRP-CPL-062,Robotiq 2F-85 with the ISO 9409 coupling,0,,tool or fixture
@@ -207,6 +212,13 @@ purchase row,assembly-tooling.csv,C10,,three temporary M3 guide pins for stackin
 purchase row,assembly-tooling.csv,C11,cell2.mir cell2.mir_bodies,tool stand on each MiR's cabinet (as byu-vcl PR 318's finger stand),0,,tool or fixture
 purchase row,assembly-tooling.csv,C12,,small-part vacuum nozzle: Ø5 x 60 mm stem with a 4 mm silicone cup on the VGC10's adaptor plate,0,,tool or fixture
 purchase row,assembly-tooling.csv,C13,trunnion_jaws.step,"trunnion turn-over positioner: two stands, axis 1000 mm up along x, Ø50 shafts, two 12 x 90 x 70 mm jaws on th",0,,tool or fixture
+purchase row,assembly-tooling.csv,C14,analysis/out/assembly/tooling/ tooling.liner_wand,"liner wand: a 12 x 12 mm aluminium bar, 300 mm from its changer plate to two Ø15 bellows suction cups 50 mm ap",0,,tool or fixture
+purchase row,assembly-tooling.csv,C15,,"ring pad: an annular silicone lip (OD 24.0 / ID 21.4, 3 mm; round 9: was 24.6) with a soft centre plug on a Ø8",0,,tool or fixture
+purchase row,assembly-tooling.csv,C16,,"pin pusher: a Ø4.5 x 60 mm push rod with a Ø4 x 3 mm N52 disc magnet in its tip, on a 12 x 12 x 150 mm bar fro",0,,tool or fixture
+purchase row,assembly-tooling.csv,C17,,"screw presenter: a vibratory rail that presents one screw head-up at a pick-up nest, hung on each MiR cabinet'",0,,tool or fixture
+purchase row,assembly-tooling.csv,C18,,"bit extensions for the screwdriver and nutrunners: 60, 100 and 160 mm",0,,tool or fixture
+purchase row,assembly-tooling.csv,C19,,"jib with a small chain hoist and a lifting bar, run by a person, for the assembly carries over ~10 kg",0,,tool or fixture
+purchase row,assembly-tooling.csv,C20,analysis/assembly/tooling.py nest_blade,"blade-cartridge bench nest: a riser and back wall on a 12 mm base plate, with two Ø3 dowel pins on the recoate",0,,tool or fixture
 purchase row,options-mcmaster.csv,H1,6455N24,"Insertion Heater with Standard Wire Lead Covering for 1/4"" Hole, 120V AC, 1-1/2"" Long Heating Element, 50W",0,H1,stale: line H1 no longer cites options-mcmaster.csv
 purchase row,options-mcmaster.csv,H1,3618K422,"Insertion Heater with Standard Wire Lead Covering for 1/4"" Hole, 120V AC, 1-1/2"" Long Heating Element, 100W",0,H1,stale: line H1 no longer cites options-mcmaster.csv
 purchase row,options-mcmaster.csv,H1,5586N19,"Dual-Output Thermocouple Probe for Liquids and Gases, Type K/K, 6"" Long x 1/8"" Diameter Probe",0,H1,stale: line H1 no longer cites options-mcmaster.csv
@@ -267,7 +279,7 @@ purchase row,vendor-lookups.csv,row6,GBE02-C,"2X Achromatic Galilean Beam Expand
 purchase row,vendor-lookups.csv,row7,GBE03-C,"3X Achromatic Galilean Beam Expander, AR 1050-1650 nm",0,,
 purchase row,vendor-lookups.csv,row8,WG41050-C,"Ø1"" UVFS Broadband Precision Window, AR 1050-1700 nm, t = 5 mm",0,L7,
 purchase row,vendor-lookups.csv,row10,LG1,"Laser Safety Glasses, Light Green Lenses, 59% VLT, Universal Style",0,,
-purchase row,vendor-lookups.csv,row11,LB2L/M,"Liquid-Cooled Beam Block, 1-12 um, 500 W Max Avg. Power, Pulsed and CW",0,L4,
+purchase row,vendor-lookups.csv,row11,LB2L/M,"Liquid-Cooled Beam Block, 1-12 um, 500 W Max Avg. Power, Pulsed and CW",0,,
 purchase row,vendor-lookups.csv,row12,S322C,"Thermal Power Sensor Head, 0.25-11 um, 100 mW-200 W, Ø25 mm, Fan Cooled",0,T1,
 purchase row,vendor-lookups.csv,row13,PDA36A2,"Si Switchable Gain Detector, 350-1100 nm, 12 MHz BW, 13 mm2",0,T2,
 purchase row,vendor-lookups.csv,row14,SG7110,Fiber Galvo Scanner Head (10 mm),0,L5,

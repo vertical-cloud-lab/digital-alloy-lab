@@ -5,6 +5,46 @@ question: "Have you been thorough in terms of both mechanical and electrical com
 This note covers the mechanical and whole-machine side. The electrical design and the optics audit are separate notes.
 Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
+## 2026-12-05: re-run with PR 281's monitoring merged
+
+**Today's total (2026-12-05): $87,290 – $174,507** in 66 lines. One line, T5 (monitoring steps 7–8), is an option at
+qty 0 and is outside the total. The tables under "Counts by status" are generated from today's model and today's
+`bom.csv`. The "Short answer" further down is the audit as it ended on 2026-11-22 and was not rewritten.
+
+- **How the total got here.** $70,478 – $154,119 on 2026-11-22 (62 lines). $76,339 – $161,155 on 2026-11-25, after
+  round 6's zero-point clamps (64 lines). $85,843 – $174,142 with PR 281's lines: T4, the monitoring steps 0–6, at
+  $9,881 – $13,365, and T2 down by $377.52 (the notch filter out, a beam trap in). $87,290 – $174,507 today, after three
+  corrections: L4 counts the shutter and the dump, M6 hands its lens and second light to T4, and FX follows the
+  regenerated fastener list (README §6).
+- **One BOM.** [`analysis/audit/bom_reconcile.py`](analysis/audit/bom_reconcile.py) checks the four lists that roll up
+  into `bom.csv` (fasteners, monitoring, electrical, optics) against their lines, and every note that quotes the
+  total. Its report is [`analysis/out/audit/bom-reconcile.md`](analysis/out/audit/bom-reconcile.md).
+- **The default model's counts did not move:** 125 priced, 3 unpriced, 50 generic, 82 custom, 2 missing and
+  9 inconsistent, of 272. The merge added no part to the default model. It moved the PB2 box and its screws by 12 mm.
+- **With the monitoring hardware on** (`LPBF_MONITORING=1`): 341 parts. The monitoring parts carry their row in
+  [`monitoring-bom.csv`](monitoring-bom.csv) as their tag (M0-03, M7-01 and so on), which is not a `bom.csv` line, so
+  the first run today counted 70 of them as missing. The audit now maps such a tag to T4 (steps 0–6) or T5 (steps
+  7–8) and takes the part's status from its row. Of the 71 parts the switch adds, 45 map to T4, 24 to T5, one is a
+  liner (A2) and one is the photodiode T2 already had. The counts are then 165 priced, 5 unpriced, 59 generic,
+  100 custom, 2 missing and 9 inconsistent
+  ([`model_vs_bom_monitoring.csv`](analysis/out/audit/model_vs_bom_monitoring.csv)). The two missing are the same two as
+  in the default model. The bulkhead's plugs and cables had no tag; they now carry M0-B7.
+- **Still open.** The 9 inconsistent parts and the 2 missing ones (the scan PC and the recoater sensor posts) are as
+  round 6 left them. T4 and T5 show "none" under "bom.csv lines and the model" because that table is the default
+  model's.
+
+To re-run:
+
+```bash
+python desktop-lpbf/analysis/mass_budget.py
+python desktop-lpbf/analysis/audit/completeness.py --dump-tags .
+python desktop-lpbf/analysis/audit/completeness.py --tag bomonly
+python desktop-lpbf/analysis/audit/completeness.py desktop-lpbf/electrical-bom.csv desktop-lpbf/optics-bom.csv desktop-lpbf/monitoring-bom.csv
+LPBF_MONITORING=1 python desktop-lpbf/analysis/audit/completeness.py --tags desktop-lpbf/analysis/out/audit/model_tags_monitoring.json --dump-tags .
+python desktop-lpbf/analysis/audit/completeness.py --tags desktop-lpbf/analysis/out/audit/model_tags_monitoring.json --tag monitoring desktop-lpbf/electrical-bom.csv desktop-lpbf/optics-bom.csv desktop-lpbf/monitoring-bom.csv
+python desktop-lpbf/analysis/audit/bom_reconcile.py
+```
+
 ## Round 6 (2026-11-25): stale names, and the model's own part list
 
 The audit was re-run on the merged round-6 model (4e95878, with the zero-point clamps, the refined pump and HEPA housing). The counts table

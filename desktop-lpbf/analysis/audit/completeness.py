@@ -51,7 +51,7 @@ STATUSES = ["real part priced", "real part unpriced", "generic", "custom", "miss
 # (name regex, bom line, keyword the line must contain to cover the part, kind override, part numbers, note)
 # kind: 'custom' (machined/sheet/weld), 'generic' (no part number), 'bought' (pn given), 'excluded', None (automatic)
 MAP = [
-    (r"^19 in\. rack frame", "S9", r"\brack\b", "generic", [], "12U open frame, 560 mm tall: not chosen (StarTech 4POSTRACK12U class, price not shown)"),
+    (r"^19 in\. rack frame", "S9", r"\brack\b", "generic", [], "12U open frame, 580 mm tall since 2026-11-27 (was 560): not chosen (StarTech 4POSTRACK12U class, price not shown)"),
     (r"^Rack side panels", "S9", r"side panel", "custom", [], "vented sheet panels"),
     (r"^UPS \(Eaton 5PX1500RTG2", "D2", r"5PX1500RTG2", "bought", ["5PX1500RTG2"], "model tag is C6 (controls enclosure), which has no UPS"),
     (r"^Fiber laser source", "L1", r"YLR-500", "bought", ["YLR-500-U3-SM-AC"], ""),
@@ -393,9 +393,11 @@ def main():
     ap.add_argument("--tag", default="")
     ap.add_argument("--no-audit-prices", action="store_true")
     ap.add_argument("--dump-tags", metavar="SNAPSHOT_REPO")
+    ap.add_argument("--tags", default="", help="the tag dump to write or read (default analysis/out/audit/model_tags.json); "
+                    "use another file for the model with LPBF_MONITORING=1")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    tags_path = OUT / "model_tags.json"
+    tags_path = pathlib.Path(a.tags).resolve() if a.tags else OUT / "model_tags.json"
     if a.dump_tags:
         dump_tags(a.dump_tags, tags_path)
         return
@@ -424,6 +426,10 @@ def main():
     files += [pathlib.Path(x).resolve() for x in a.extra]
     idx, prow = build_index(files, bom)
     machined = {r["part"] for r in read_csv(LPBF / "analysis/out/machining/hours.csv")}
+    # 2026-12-05: the monitoring parts (cad/monitoring_parts.py, drawn with LPBF_MONITORING=1) are tagged with their row in
+    # monitoring-bom.csv (M0-03, M7-01, ...), not with a bom.csv line. bom.csv counts steps 0-6 in T4 and steps 7-8 in T5.
+    monrows = {r["id"]: r for r in read_csv(LPBF / "monitoring-bom.csv")} if (LPBF / "monitoring-bom.csv").exists() else {}
+    used_mon = set()
     tray_txt = (LPBF / "analysis/out/tray/tray_budget.md").read_text() if (LPBF / "analysis/out/tray/tray_budget.md").exists() else ""
 
     out, line_parts = [], defaultdict(list)
@@ -495,11 +501,34 @@ def main():
             status = "generic"
         price = priced_rows[0]["price"] if priced_rows else None
         refs = sorted({f"{h['file']}:{h['id']}" for h in hits})[:4]
+        mrow = monrows.get(t.get("bom", ""))
+        if mrow and kind != "excluded":
+            mline = "T4" if int(mrow["step"]) <= 6 else "T5"
+            covered_by = mline if mline in bom else ""
+            basis_m, action_m = mrow["price_basis"].lower(), mrow["action"].lower()
+            if action_m.startswith(("make", "outsource")) or mrow["part_number"].lower().startswith("custom"):
+                status = "custom"
+                kind = "custom (machined)" if kind == "bought" else kind
+            elif basis_m.startswith("quote-only"):
+                status = "real part unpriced"
+            elif basis_m.startswith(("fetched", "list", "quote", "reseller", "search")):
+                status = "real part priced"
+            else:
+                status = "generic"                     # an estimate or an analogue's price
+            if not covered_by:
+                status = "missing from BOM"
+            try:
+                price = float(mrow["unit_low_usd"])
+            except ValueError:
+                price = None
+            refs = [f"monitoring-bom.csv:{mrow['id']}"]
+            note = (note + "; " if note else "") + f"monitoring-bom.csv {mrow['id']}, step {mrow['step']}" + (" (an option: T5 is qty 0)" if mline == "T5" else "")
+            used_mon.add(mrow["id"])
         if not covered_by:
             mt = t.get("bom", "")
             why = f"model tag {mt} has no bom.csv line" if mt and mt not in bom else (f"model tag {mt} does not cover it" if mt else "no model tag")
             note = (note + "; " if note else "") + why
-        if machined and kind == "custom (machined)" and not any(n[:40] == m[:40] for m in machined) and "not in" not in note:
+        if machined and kind == "custom (machined)" and not mrow and not any(n[:40] == m[:40] for m in machined) and "not in" not in note:
             note = (note + "; " if note else "") + "not in machining/hours.csv"
         row = dict(part=n, module=p["module"], material=p["material"], mass_kg=p["mass_kg"], kind=kind, model_bom_tag=t.get("bom", ""),
                    model_mcm=mcm, part_numbers=" ".join(sorted(real_pns)), bom_line=covered_by, purchase_refs=" ".join(refs),
@@ -521,6 +550,8 @@ def main():
         rev.append(dict(kind="bom.csv line", file="bom.csv", id=i, part_numbers="", item=b["item"][:110],
                         model_parts=len(line_parts.get(i, [])), costed_by=i, reason=""))
     for rec in prow:
+        if rec["file"] == "monitoring-bom.csv" and rec["id"] in used_mon:
+            rec["used"] = True
         if not rec["used"]:
             rev.append(dict(kind="purchase row", file=rec["file"], id=rec["id"], part_numbers=" ".join(rec["pns"])[:80], item=rec["desc"],
                             model_parts=0, costed_by=rec["costed_by"], reason=reason_for(rec, bom, old_bom)))
@@ -535,7 +566,8 @@ def main():
     summary = dict(bom=str(a.bom), parts=len(out), by_status={s: cnt.get(s, 0) for s in STATUSES},
                    by_kind=dict(Counter(r["kind"] for r in out)), bom_lines=len(bom),
                    bom_lines_without_model_part=[i for i in bom if not line_parts.get(i)],
-                   model_tags_without_bom_line=sorted({r["model_bom_tag"] for r in out if r["model_bom_tag"] and r["model_bom_tag"] not in bom}),
+                   model_tags_without_bom_line=sorted({r["model_bom_tag"] for r in out if r["model_bom_tag"] and r["model_bom_tag"] not in bom
+                                                      and r["model_bom_tag"] not in monrows}),
                    bom_total_usd=[round(lo), round(hi)], extra=[str(x) for x in a.extra])
     (OUT / f"summary{sfx}.json").write_text(json.dumps(summary, indent=1))
     print(json.dumps(summary["by_status"]), "| BOM total", summary["bom_total_usd"], "| tags w/o line", summary["model_tags_without_bom_line"])

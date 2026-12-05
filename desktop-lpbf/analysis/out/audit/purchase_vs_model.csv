@@ -43,6 +43,8 @@ bom.csv line,bom.csv,P1,,Glovebox,0,P1,
 bom.csv line,bom.csv,T1,,Laser power sensor (calibration head on the plate),0,T1,
 bom.csv line,bom.csv,T2,,Melt-pool photodiode and its optics,3,T2,
 bom.csv line,bom.csv,T3,,Calibration tools,0,T3,
+bom.csv line,bom.csv,T4,,"In-situ monitoring, steps 0-6 (monitoring.md §9)",0,T4,
+bom.csv line,bom.csv,T5,,"In-situ monitoring, steps 7-8 (option, not in the total)",0,T5,
 bom.csv line,bom.csv,H1,,"Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring",6,H1,
 bom.csv line,bom.csv,H2,,"Heater power, switching, independent limit and the plate < 50 C channel",0,H2,
 bom.csv line,bom.csv,H3,,Module cooling fan under the floor,0,H3,
@@ -105,11 +107,9 @@ purchase row,mcmaster-parts.csv,C6,7812K14,"Powder-Coated Steel Watertight Enclo
 purchase row,mcmaster-parts.csv,C6,7812K54,"11"" x 9"" Steel Panel for Powder-Coated Steel Watertight Enclosure",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
 purchase row,mcmaster-parts.csv,C6,8961K15,"Steel DIN 3 Rail, 7.5mm Deep, 1m Long",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
 purchase row,mcmaster-parts.csv,C6,69915K54,"Liquid-Tight Plastic Cord Grip, Straight, for 0.2""-0.35"" Cord OD, 1/2 NPT Thread, Nylon",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
-purchase row,fasteners.csv,row2,95966A705,"Socket Head Captive Panel Screw, M6 x 1 mm Thread, 20 mm Long (6 mm thread, 4.2 mm reduced shank)",0,FX,
-purchase row,fasteners.csv,row7,91732A767,"18-8 Stainless Steel Helical Threaded Insert, Pronged, M2.5 x 0.45 mm Thread Size, 3.8 mm Installed Length",0,FX,
-purchase row,fasteners.csv,row15,91065A610,"Retainer for M6 x 1 mm Thread Size Captive Panel Screws, 18-8 Stainless Steel",0,FX,
-purchase row,fasteners.csv,row16,92029A142,"316 Stainless Steel Cup-Point Set Screw, M4 x 0.7 mm Thread, 6 mm Long",0,FX,
-purchase row,fasteners.csv,row18,92290A854,"316 Stainless Steel Socket Head Screw, M2.5 x 0.45 mm Thread, 30 mm Long, Fully Threaded",0,FX,
+purchase row,fasteners.csv,row6,91732A767,"18-8 Stainless Steel Helical Threaded Insert, Pronged, M2.5 x 0.45 mm Thread Size, 3.8 mm Installed Length",0,FX,
+purchase row,fasteners.csv,row14,92029A142,"316 Stainless Steel Cup-Point Set Screw, M4 x 0.7 mm Thread, 6 mm Long",0,FX,
+purchase row,fasteners.csv,row16,92290A854,"316 Stainless Steel Socket Head Screw, M2.5 x 0.45 mm Thread, 30 mm Long, Fully Threaded",0,FX,
 purchase row,seal-parts.csv,row4,2-110 9464K977,Rod glands S25 (2),0,G8,stock for custom parts
 purchase row,seal-parts.csv,row7,2-041 9464K836,Gland-plate face seal L75,0,G8,stock for custom parts
 purchase row,seal-parts.csv,row8,2-014,Hermetic-connector face seal on each rod end (3 modules),0,G8,stock for custom parts
@@ -175,12 +175,17 @@ purchase row,robot-tooling.csv,RA4,automation.py,drawer latch wing heads,0,,robo
 purchase row,robot-tooling.csv,RA4b,MKB25-10LZ MKB25-10RZ,drawer clamp (powered alternative to RA4),0,,robot cell
 purchase row,robot-tooling.csv,RA5,automation.py,blade-cartridge grip fin,0,,robot cell
 purchase row,robot-tooling.csv,RA5c,94748A956,blade-cartridge pin (alternative to RA5b),0,,robot cell
-purchase row,robot-tooling.csv,RA6,automation.py,liner pull tabs,0,,robot cell
+purchase row,robot-tooling.csv,RA6,automation.py add_liner_tabs,liner pull tabs,0,,robot cell
 purchase row,robot-tooling.csv,RA7,automation.py,AprilTag plates,0,,robot cell
 purchase row,robot-tooling.csv,RA8,49517 receiver 49607 shank,build-plate drawbar ball lock,0,,robot cell
 purchase row,robot-tooling.csv,RA9,CDQ2B40-10DCMZ,drawbar release cylinder,0,,robot cell
 purchase row,robot-tooling.csv,RA12,SS5Y3-45FD-05U-N7,valve manifold,0,A3,robot cell
 purchase row,robot-tooling.csv,RA13,modules_low.py MODULE_GRIP,module grip block,0,,robot cell
+purchase row,robot-tooling.csv,RA14,automation.py section 8,overflow-jar grip fin,0,,robot cell
+purchase row,robot-tooling.csv,RT32,shop_clips.NUT_RUNNER,nut runner held by a fin,0,,robot cell
+purchase row,robot-tooling.csv,RT33,plan.Arm3FGLong shop_plan.Arm3FGLong,3FG15 long fingertips,0,,robot cell
+purchase row,robot-tooling.csv,RT34,deck blocks shop_clips,deck blocks and V-blocks,0,,robot cell
+purchase row,robot-tooling.csv,RT35,1 in. parallel in the Kurt XL6A standard shop item,vise parallel,0,,robot cell
 purchase row,assembly-tooling.csv,E1,UR12e,UR12e collaborative arm (the UR10e renamed),0,,tool or fixture
 purchase row,assembly-tooling.csv,E2,MiR250,MiR250 with a 131 kg ballast plate and a 480 mm cabinet,0,,tool or fixture
 purchase row,assembly-tooling.csv,E3,2F-85 GRP-CPL-062,Robotiq 2F-85 with the ISO 9409 coupling,0,,tool or fixture
@@ -207,6 +212,13 @@ purchase row,assembly-tooling.csv,C10,,three temporary M3 guide pins for stackin
 purchase row,assembly-tooling.csv,C11,cell2.mir cell2.mir_bodies,tool stand on each MiR's cabinet (as byu-vcl PR 318's finger stand),0,,tool or fixture
 purchase row,assembly-tooling.csv,C12,,small-part vacuum nozzle: Ø5 x 60 mm stem with a 4 mm silicone cup on the VGC10's adaptor plate,0,,tool or fixture
 purchase row,assembly-tooling.csv,C13,trunnion_jaws.step,"trunnion turn-over positioner: two stands, axis 1000 mm up along x, Ø50 shafts, two 12 x 90 x 70 mm jaws on th",0,,tool or fixture
+purchase row,assembly-tooling.csv,C14,analysis/out/assembly/tooling/ tooling.liner_wand,"liner wand: a 12 x 12 mm aluminium bar, 300 mm from its changer plate to two Ø15 bellows suction cups 50 mm ap",0,,tool or fixture
+purchase row,assembly-tooling.csv,C15,,"ring pad: an annular silicone lip (OD 24.0 / ID 21.4, 3 mm; round 9: was 24.6) with a soft centre plug on a Ø8",0,,tool or fixture
+purchase row,assembly-tooling.csv,C16,,"pin pusher: a Ø4.5 x 60 mm push rod with a Ø4 x 3 mm N52 disc magnet in its tip, on a 12 x 12 x 150 mm bar fro",0,,tool or fixture
+purchase row,assembly-tooling.csv,C17,,"screw presenter: a vibratory rail that presents one screw head-up at a pick-up nest, hung on each MiR cabinet'",0,,tool or fixture
+purchase row,assembly-tooling.csv,C18,,"bit extensions for the screwdriver and nutrunners: 60, 100 and 160 mm",0,,tool or fixture
+purchase row,assembly-tooling.csv,C19,,"jib with a small chain hoist and a lifting bar, run by a person, for the assembly carries over ~10 kg",0,,tool or fixture
+purchase row,assembly-tooling.csv,C20,analysis/assembly/tooling.py nest_blade,"blade-cartridge bench nest: a riser and back wall on a 12 mm base plate, with two Ø3 dowel pins on the recoate",0,,tool or fixture
 purchase row,options-mcmaster.csv,H1,6455N24,"Insertion Heater with Standard Wire Lead Covering for 1/4"" Hole, 120V AC, 1-1/2"" Long Heating Element, 50W",0,H1,stale: line H1 no longer cites options-mcmaster.csv
 purchase row,options-mcmaster.csv,H1,3618K422,"Insertion Heater with Standard Wire Lead Covering for 1/4"" Hole, 120V AC, 1-1/2"" Long Heating Element, 100W",0,H1,stale: line H1 no longer cites options-mcmaster.csv
 purchase row,options-mcmaster.csv,H1,5586N19,"Dual-Output Thermocouple Probe for Liquids and Gases, Type K/K, 6"" Long x 1/8"" Diameter Probe",0,H1,stale: line H1 no longer cites options-mcmaster.csv
@@ -267,7 +279,7 @@ purchase row,vendor-lookups.csv,row6,GBE02-C,"2X Achromatic Galilean Beam Expand
 purchase row,vendor-lookups.csv,row7,GBE03-C,"3X Achromatic Galilean Beam Expander, AR 1050-1650 nm",0,,
 purchase row,vendor-lookups.csv,row8,WG41050-C,"Ø1"" UVFS Broadband Precision Window, AR 1050-1700 nm, t = 5 mm",0,L7,
 purchase row,vendor-lookups.csv,row10,LG1,"Laser Safety Glasses, Light Green Lenses, 59% VLT, Universal Style",0,,
-purchase row,vendor-lookups.csv,row11,LB2L/M,"Liquid-Cooled Beam Block, 1-12 um, 500 W Max Avg. Power, Pulsed and CW",0,L4,
+purchase row,vendor-lookups.csv,row11,LB2L/M,"Liquid-Cooled Beam Block, 1-12 um, 500 W Max Avg. Power, Pulsed and CW",0,,
 purchase row,vendor-lookups.csv,row12,S322C,"Thermal Power Sensor Head, 0.25-11 um, 100 mW-200 W, Ø25 mm, Fan Cooled",0,T1,
 purchase row,vendor-lookups.csv,row13,PDA36A2,"Si Switchable Gain Detector, 350-1100 nm, 12 MHz BW, 13 mm2",0,T2,
 purchase row,vendor-lookups.csv,row14,SG7110,Fiber Galvo Scanner Head (10 mm),0,L5,
@@ -419,10 +431,11 @@ purchase row,optics-bom.csv,O2d,70-164 S6EXK0015-328 Sill S6EXK0015-328,Option: 
 purchase row,optics-bom.csv,O2e,COL-1070-D25-F30,"Option: QBH collimator f = 30 mm -> D 4.2 mm, 57 um at f = 160 mm (laser ordered with its QBH-compatible end)",0,L3,alternative (qty 0)
 purchase row,optics-bom.csv,O2f,custom,"Option: custom collimator f ~ 23 mm -> D 3.2 mm, 75 um at f = 160 mm",0,L3,alternative (qty 0)
 purchase row,optics-bom.csv,O3,industrial fibre-laser shutter,"Safety shutter, >= 500 W CW at 1070 nm, normally closed, position feedback to the safety controller",0,L4,
-purchase row,optics-bom.csv,O4,LB2L,"Commissioning beam dump, 500 W at 1 L/min, water-cooled (graphite)",0,L4,alternative in line L4
+purchase row,optics-bom.csv,O4,LB2L,"Commissioning beam dump, 500 W at 1 L/min, water-cooled (graphite)",0,L4,
 purchase row,optics-bom.csv,O5,DMSP1000 Ø1 in.,"45 deg short-pass dichroic: HR 1070 nm (laser reflected into the galvo), HT 520-985 nm to the coaxial photodio",0,T2,
 purchase row,optics-bom.csv,O5b,NB1-K14,"45 deg fold mirror, Ø1 in. Nd:YAG laser line (R > 99.5 % at 1047-1064 nm; typ. 99.80 % s / 99.41 % p at 1070 n",0,T2,
 purchase row,optics-bom.csv,O5c,CM1-DCH/M CM1-DCH/M class,"30 mm cage cubes for the dichroic and the fold mirror (CM1-DCH/M class), with SM1 tube adapters",0,T2,stock for custom parts
+purchase row,optics-bom.csv,O5d,BTC30,"Beam trap on the DMSP1000 cube's far (-y) port, 30 mm cage, 5 W CW (0.3-0.6 W of the forward beam leaks throug",0,T2,
 purchase row,optics-bom.csv,O8,"S4LFT-series S4LFT-series, f ~ 160 mm",Alternative: industrial fused-silica f-theta qualified for >= 500 W CW (Sill S4LFT class),0,L6,alternative (qty 0)
 purchase row,optics-bom.csv,O9,FTHW75-1064,Spare protective window for the f-theta (Ø75 x 2 mm),0,L6,
 purchase row,optics-bom.csv,O12b,"/ PW02FYZ50X2 0-6kW Cloudray HC PW02FS50X2 PW02FYZ50X2 Raytools, '0-6kW'","Trial consumable: fibre-laser protective windows, JGS1 fused silica, Ø50 x 2 mm",0,A2,
@@ -433,18 +446,155 @@ purchase row,optics-bom.csv,O14c,201878B UP55G-600F-HD-D0,"Alternative: fan-cool
 purchase row,optics-bom.csv,O14a,203510 U-LINK,USB interface for the power head,0,T1,
 purchase row,optics-bom.csv,O14b,7Z02779,"Alternative head: Ophir FL600A-LP2-65 (600 W, fan, LP2 coating 11 kW/cm2 at 600 W) + Juno USB ($752) + fan sup",0,T1,alternative (qty 0)
 purchase row,optics-bom.csv,O15,PDA36A2,"Coaxial melt-pool photodiode, Si 350-1100 nm, switchable gain",0,T2,
-purchase row,optics-bom.csv,O16,NF1064-44,"Notch filter for the photodiode, 1064 nm, 44 nm FWHM, OD > 6 (1070 nm inside the band)",0,T2,
+purchase row,optics-bom.csv,O16,NF1064-44,"Notch filter for the photodiode, 1064 nm, 44 nm FWHM, OD > 6 (1070 nm inside the band)",0,T2,alternative (qty 0)
 purchase row,optics-bom.csv,O17,FESH1000,"Short-pass filter for the photodiode, 1000 nm edge (OD > 4, 1013-1500 nm)",0,T2,
 purchase row,optics-bom.csv,O18,AC254-050-B SM1 parts,"Photodiode lens and mounts (f ~ 30-50 mm achromat, SM1 tubes, 45 deg mirror mount)",0,T2,stock for custom parts
 purchase row,optics-bom.csv,O19,Adafruit 4561 Raspberry Pi SC0261 SC0261,"Layer camera, 12.3 MP IMX477, 1.55 um pixels, C/CS mount",0,M6,
-purchase row,optics-bom.csv,O20,"12 mm C-mount, f/1.4-16 TBD f/1.4-16",12 mm C-mount lens (26 um per pixel; all three plates fit the frame),0,M6,stock for custom parts
+purchase row,optics-bom.csv,O20,"12 mm C-mount, f/1.4-16 TBD f/1.4-16",12 mm C-mount lens (26 um per pixel; all three plates fit the frame),0,optics-bom.csv:O20,alternative (qty 0)
 purchase row,optics-bom.csv,O20a,Adafruit 4562 Raspberry Pi 16 mm telephoto,"16 mm C-mount lens, f/1.4-16 (19 um per pixel; S25 and M50 only)",0,M6,alternative (qty 0)
 purchase row,optics-bom.csv,O22,aluminium custom,"Scheimpflug wedge, 2.2 deg, between lens and sensor",0,M6,
-purchase row,optics-bom.csv,O23,12/24 V LED bar TBD,"LED bar outside the chamber, behind a new window low in the back wall left of the inlet plenum (x ~ -105, z ~ ",0,M6,stock for custom parts
-purchase row,optics-bom.csv,O23b,QF40-150-VP,"Window for the back-wall light: KF40 viewport (Kodial; fused silica $280), or a Ø1 in. window bolted on like t",0,M6,
+purchase row,optics-bom.csv,O23,12/24 V LED bar TBD,"LED bar outside the chamber, behind a new window low in the back wall left of the inlet plenum (x ~ -105, z ~ ",0,optics-bom.csv:O23,alternative (qty 0)
+purchase row,optics-bom.csv,O23b,QF40-150-VP,"Window for the back-wall light: KF40 viewport (Kodial; fused silica $280), or a Ø1 in. window bolted on like t",0,optics-bom.csv:O23b,alternative (qty 0)
 purchase row,optics-bom.csv,O24,McMaster anodised sheet TBD,"Black-anodised 6061 coupons for scan-field grids and Z-scan burns (one sheet, cut)",0,T3,stock for custom parts
 purchase row,optics-bom.csv,O25,57-983,"Glass dot-grid distortion target, 50 x 50 mm, 1.0 mm pitch (layer-camera calibration)",0,T3,
 purchase row,optics-bom.csv,O26,VRC2,IR detector card (alignment at low power),0,T3,
 purchase row,optics-bom.csv,O27,BC207VIS/M BSF20-C,"Camera beam profiler (350-1100 nm, 20 um-7 mm) + Ø2 in. UVFS beam sampler (BSF20-C, $155.15)",0,T3,alternative (qty 0)
 purchase row,optics-bom.csv,O28,LG1,Laser-safety eyewear,0,S6,
 purchase row,optics-bom.csv,O30,TBD,"Free-space isolator, 500 W, random polarisation, 1070 nm",0,optics-bom.csv:O30,alternative (qty 0)
+purchase row,monitoring-bom.csv,M0-01,36-983,"LW window: UV fused silica Ø40 x 4 mm, NIR I AR 600-1050 nm (no Ø38.1 mm NIR-coated catalogue window exists)",0,T4,
+purchase row,monitoring-bom.csv,M0-02,P0253-1034-00001,"LW cover slides, fused silica Ø30 x 1.5 mm (laser-head protective glass), 6 to start",0,monitoring-bom.csv:M0-02,
+purchase row,monitoring-bom.csv,M0-03,custom,"BW window: rectangle ~57.7 x 26.7 x 3 mm, UV fused silica, corners chamfered 2 mm",0,L3,
+purchase row,monitoring-bom.csv,M0-04,custom flat_parts_dxf.py,LP blanking cap until the steep camera is bought: the adapter boss's Ø40.8 outline with four lugs for 4 x M4 o,0,L3,
+purchase row,monitoring-bom.csv,M0-06,"FKM 75A sheet, 1.0 mm","FKM sheet 1.0 mm for the windows' flat gaskets and flat rings (LW, BW, LP)",0,monitoring-bom.csv:M0-06,stock for custom parts
+purchase row,monitoring-bom.csv,M0-07,"1201T37 2-025 AS568-025 AS568-025 FKM 75A McMaster 1201T37, not read","FKM O-ring AS568-025, 75A, for the LP adapter boss's face seal on the lid (the groove's ring, monitoring_parts",0,T4,
+purchase row,monitoring-bom.csv,M0-08,7833K75,"Needle valve for the LW slide purge, brass, 1/8 NPT",0,monitoring-bom.csv:M0-08,
+purchase row,monitoring-bom.csv,M0-09,5779K652,"Push-to-connect elbow, 1/4 in. tube x 1/8 NPT",0,monitoring-bom.csv:M0-09,stock for custom parts
+purchase row,monitoring-bom.csv,M0-10,51495K134,"Push-to-connect tee, 1/4 in. tube (off the argon line)",0,monitoring-bom.csv:M0-10,stock for custom parts
+purchase row,monitoring-bom.csv,M0-11,5648K74,"Polyurethane tube 1/4 in. OD, per ft",0,monitoring-bom.csv:M0-11,stock for custom parts
+purchase row,monitoring-bom.csv,M0-12,"SS-200-1-4ST SS-200-1-4ST class, bored through","SAE-4 (7/16-20) x 1/8 in. tube fitting, bored through, 316, with a 1/8 in. 316 tube bent and flattened as the ",0,monitoring-bom.csv:M0-12,stock for custom parts
+purchase row,monitoring-bom.csv,M0-13,custom flat_parts_dxf.py,"LW window clamp ring, 6061 1/4 in. plate, Ø58 with a flat toward the through-beam's fibre head, ID 31, 4 x Ø4.",0,L3,stock for custom parts
+purchase row,monitoring-bom.csv,M0-14,custom flat_parts_dxf.py,"BW window clamp frame, 6061 3/16 in. plate, 72.9 x 61.9 mm as trimmed to the back wall and clear of the inlet ",0,L3,stock for custom parts
+purchase row,monitoring-bom.csv,M0-15,custom hours_monitoring.csv,"Cover-slide holders (LW on the left liner; LP), 316 sheet clips",0,L3,stock for custom parts
+purchase row,monitoring-bom.csv,M0-17,BTC30,"Beam trap on cube 1's far port, 30 mm cage, 5 W CW (the DMSP1000 passes 0.3-0.6 W of the forward beam)",0,T2,
+purchase row,monitoring-bom.csv,M0-16,M4 x 12 A4 SHCS,"M4 x 12 socket-head screws, A4 stainless, for the clamp ring and frame (7)",0,monitoring-bom.csv:M0-16,
+purchase row,monitoring-bom.csv,M0-C1,AFB1224SH,"Guard exhaust fans, 120 x 120 x 25 mm, 24 V, 3400 rpm (Delta AFB1224SH: 192 m3/h free air, 107 Pa, 46.5 dB(A),",0,monitoring-bom.csv:M0-C1,
+purchase row,monitoring-bom.csv,M0-C2,08130-02 black E.D.: Mouser 1.15 08130-SS 08130-SS stainless Qualtek 08130,Finger guards for the 120 mm exhaust fans (Qualtek 08130),0,monitoring-bom.csv:M0-C2,
+purchase row,monitoring-bom.csv,M0-C3,custom monitoring_cooling.py LOUVRE,Light traps for the guard's inlet (176 x 320 mm) and exhaust (244 x 230 mm): 1 mm aluminium blades bent to six,0,L3,
+purchase row,monitoring-bom.csv,M0-C4,BKF12 Thorlabs BKF12,"Black aluminium foil to line the trap blades (Thorlabs BKF12, 5.5 % reflectance at 1064 nm on Thorlabs' graph;",0,monitoring-bom.csv:M0-C4,
+purchase row,monitoring-bom.csv,M0-C5,9803K313 choose 30 or 60 ppi,"Inlet filter media: 30 ppi polyurethane foam pad, 1/4 in., 16 x 20 in (two 176 x 320 mm pieces: one fitted, on",0,monitoring-bom.csv:M0-C5,
+purchase row,monitoring-bom.csv,M0-C6,custom monitoring_cooling.py,"Exhaust plenum outside the back panel (1.5 mm aluminium box, gasket) carrying the two fans, and the inlet filt",0,L3,
+purchase row,monitoring-bom.csv,M0-C7,NF-A4x10 NF-A4x10 24V PWM,"PB2 vent fan, 40 x 40 x 10 mm 24 V (Noctua NF-A4x10 24V PWM: 8.9 m3/h, 19 Pa, 19.6 dB(A)), over a Ø38 hole in ",0,monitoring-bom.csv:M0-C7,
+purchase row,monitoring-bom.csv,M0-C8,Adafruit PID 5815,Raspberry Pi 5 Active Cooler for PB2's Pi,0,monitoring-bom.csv:M0-C8,
+purchase row,monitoring-bom.csv,M0-C9,fan coil,"Option, not drawn: chilled-water fan coil in a closed guard (120 mm radiator, 24 V fan, quick couplings on the",0,monitoring-bom.csv:M0-C9,
+purchase row,monitoring-bom.csv,M0-C10,AC-094,"Option, not recommended: thermoelectric air-to-air enclosure cooler, 24 V (TE Technology AC-094)",0,monitoring-bom.csv:M0-C10,
+purchase row,monitoring-bom.csv,M0-B1,: dxf/bulkhead_plate.dxf custom monitoring_bulkhead.plate_dxf,"Guard bulkhead plate MN-28: 6061-T6 0.080 in. (2.03 mm), 180 x 126 mm, laser-cut: four D-size cut-outs (Ø24 + ",0,L3,stock for custom parts
+purchase row,monitoring-bom.csv,M0-B2,NBB75DFIB,Isolated BNC feedthroughs in black D-shape housings (Neutrik NBB75DFIB) for the two photodiodes and the AE (MN,0,monitoring-bom.csv:M0-B2,
+purchase row,monitoring-bom.csv,M0-B3,NE8FDX-P6-B,"RJ45 feedthrough, Cat6A, shielded, black D-shape (Neutrik NE8FDX-P6-B) for the Chronos's Ethernet (MN-10)",0,monitoring-bom.csv:M0-B3,
+purchase row,monitoring-bom.csv,M0-B4,7000-48111-0000000,"M12 8-pole A-coded panel feed-through, male/female, shielded (Murrelektronik 7000-48111-0000000) for the RTC6 ",0,monitoring-bom.csv:M0-B4,
+purchase row,monitoring-bom.csv,M0-B5,42216 KEL 10|6,"Split cable entry frame for pre-terminated leads, six KT small grommets, IP54 (icotek KEL 10|6, 42216) for the",0,monitoring-bom.csv:M0-B5,
+purchase row,monitoring-bom.csv,M0-B5a,41205 KT 5,"KT grommets for the KEL frame: three sized to the leads (KT 5 clamps 5-6 mm), three blind for the spare places",0,monitoring-bom.csv:M0-B5a,
+purchase row,monitoring-bom.csv,M0-B6,custom monitoring_bulkhead.py SHROUD,"Light shroud over the KEL's inside: 1.5 mm 5052, bent and riveted, black anodised; a labyrinth 34 mm deep with",0,L3,
+purchase row,monitoring-bom.csv,M0-B7,7000-17041-2920300 8-pole Cat6A Cat6A S/FTP patch cable M12 8-pole male shielded,"Cables the bulkhead adds: inside, an M12 8-pole female cordset to PB2 (Murrelektronik 7000-17041-2920300, 3 m,",0,monitoring-bom.csv:M0-B7,
+purchase row,monitoring-bom.csv,M0-B8,"rivet nuts, screws, caps, strap","Bulkhead hardware: 8 x M4 steel rivet nuts and M4 screws with serrated washers (the plate's bond), a bonding s",0,monitoring-bom.csv:M0-B8,stock for custom parts
+purchase row,monitoring-bom.csv,M1-01,PQ088 Pico 4444 TEquipment catalog PQ088,"Digitizer: PicoScope 4444, 4 differential inputs, 12/14-bit, 20 MHz, 400 MS/s, 256 MS memory",0,monitoring-bom.csv:M1-01,
+purchase row,monitoring-bom.csv,M1-02,Pico TA271 TA271,Pico TA271 D9-to-BNC single-ended adaptor,0,monitoring-bom.csv:M1-02,
+purchase row,monitoring-bom.csv,M1-03,2249-C-48,"BNC M-M RG-58 cables, 48 in.",0,monitoring-bom.csv:M1-03,
+purchase row,monitoring-bom.csv,M1-04,T3285,BNC tee F-M-F (sync line to the digitizer and the cameras),0,monitoring-bom.csv:M1-04,
+purchase row,monitoring-bom.csv,M1-05,ZL-RTB-DB25,"D-sub 25 to terminal block, DIN rail (the RTC6's extension port to the sync wiring)",0,monitoring-bom.csv:M1-05,
+purchase row,monitoring-bom.csv,M1-06,5740,"4-channel digital isolator boards, 5 V TTL (camera triggers and layer marks, isolated from the RTC6)",0,monitoring-bom.csv:M1-06,
+purchase row,monitoring-bom.csv,M1-07,BNC bulkheads enclosure,"Sync breakout box: enclosure, 8 BNC bulkheads, 5 V isolated DC-DC",0,C6,
+purchase row,monitoring-bom.csv,M1-08,4 TB NVMe/USB SSD,"Data storage, 4 TB SSD (a fully instrumented build is 0.1-1 TB raw, monitoring.md §5.3)",0,monitoring-bom.csv:M1-08,
+purchase row,monitoring-bom.csv,M1-09,782263-01,"Alternative digitizer: NI USB-6366, 8 simultaneous 16-bit inputs at 2 MS/s each",0,monitoring-bom.csv:M1-09,
+purchase row,monitoring-bom.csv,M2-01,SLS201L/M,Stabilised tungsten-halogen lamp 360-2600 nm (reference price; borrow),0,monitoring-bom.csv:M2-01,alternative (qty 0)
+purchase row,monitoring-bom.csv,M2-02,CCT10,Compact spectrometer 200-1000 nm (reference price; borrow),0,monitoring-bom.csv:M2-02,alternative (qty 0)
+purchase row,monitoring-bom.csv,M2-03,90-951,"NIR spectrometer 900-1650 nm (reference price; borrow, or ask SCANLAB for the coating curve)",0,monitoring-bom.csv:M2-03,alternative (qty 0)
+purchase row,monitoring-bom.csv,M3-01,58-001,"12 mm C-mount lens, f/1.8-16, 2/3 in. format (to run the Pi HQ at f/2-2.8)",0,M6,
+purchase row,monitoring-bom.csv,M3-02,LC300-WHI,"White LED bar light 300 mm, 24 V, behind the back-wall window (raking light)",0,monitoring-bom.csv:M3-02,stock for custom parts
+purchase row,monitoring-bom.csv,M3-03,BC-M12F4-22-5,M12 4-pin cable 5 m for the light,0,monitoring-bom.csv:M3-03,
+purchase row,monitoring-bom.csv,M3-04,WLS28-2XW285DXQ,"Second (steep) light by the camera: 285 mm industrial LED strip, 12-30 V",0,monitoring-bom.csv:M3-04,
+purchase row,monitoring-bom.csv,M3-06,FESH1000,Second 1070 nm blocker behind the FESH0950 (for video during lasing),0,T2,
+purchase row,monitoring-bom.csv,M3-05,2-ch 24 V module,Two-channel 24 V switching for the lights (MOSFET or relay module on PLC outputs),0,monitoring-bom.csv:M3-05,
+purchase row,monitoring-bom.csv,M4-01,PICO,"AE sensor in each AE module's cartridge (M50, L75), on the waveguide's foot: MISTRAS PICO, Ø5 x 4 mm, 200-750 ",0,T4,
+purchase row,monitoring-bom.csv,M4-02,1220-5135 28 V 1220-5145 5 V PreAmp One,AE preamplifier 20/40/60 dB (MISTRAS 2/4/6 class),0,monitoring-bom.csv:M4-02,
+purchase row,monitoring-bom.csv,M4-03,DCPL2 PS4DCPL-V1,Preamp power / decoupling box (28 V phantom to a plain BNC input),0,monitoring-bom.csv:M4-03,
+purchase row,monitoring-bom.csv,M4-04,10195K41,"Couplant at both ends of the waveguide: Krytox LVP PFPE vacuum grease, 2 oz (-15 to 300 C, 1e-5 Torr at 200 C)",0,monitoring-bom.csv:M4-04,
+purchase row,monitoring-bom.csv,M4-05,Pentel Ain Lead 0.5 mm 2H,Pencil leads 0.5 mm 2H for Hsu-Nielsen breaks (plus any 0.5 mm pencil),0,monitoring-bom.csv:M4-05,
+purchase row,monitoring-bom.csv,M4-06,1325T1,"Waveguides: 316 rod Ø1/8 in. (3.18 mm) x 1 ft, makes three 94 mm guides (M50, L75, a spare); the Ø4 head domed",0,monitoring-bom.csv:M4-06,stock for custom parts
+purchase row,monitoring-bom.csv,M4-07,029BB 09S316 LC 029BB 09S316,"Cartridge spring: Lee Spring LC 029BB 09S316 (316, OD 4.78, free 19.05 mm, 3.94 N/mm), 2 + 2 spares",0,monitoring-bom.csv:M4-07,
+purchase row,monitoring-bom.csv,M4-08,CA2848,SMA-to-BNC cable 48 in. (preamp to the digitizer),0,monitoring-bom.csv:M4-08,
+purchase row,monitoring-bom.csv,M4-09,custom hours_monitoring.csv,"S25 only: AE sensor clamp on the rod end, 6061 plate + spring (S25's Ø7.7 rod has no room for the waveguide an",0,L3,stock for custom parts
+purchase row,monitoring-bom.csv,M4-10,custom,"AE cartridge (turned 316L: Ø6.3 x 0.35 tube, 25.8 mm, floor, stop cap with the guide hole, legs over the cross",0,L3,stock for custom parts
+purchase row,monitoring-bom.csv,M4-11,FA40102,"Microdot (10-32) weld-in feedthrough for the sensor's lead, in the rod end's cap: Solid Sealing FA40102",0,T4,stock for custom parts
+purchase row,monitoring-bom.csv,M4-12,FA21382,"Air-side Microdot plug and cable to the preamp, 120 in.: Solid Sealing FA21382",0,monitoring-bom.csv:M4-12,
+purchase row,monitoring-bom.csv,M4-13,custom,Gas-side lead: Kapton coax pigtail on the feedthrough's pin (push-on socket) up the rod to an in-line 10-32 jo,0,L3,stock for custom parts
+purchase row,monitoring-bom.csv,M5-01,FESH1000,"Shared 1070 nm blocker after cube 1: short-pass 1000 nm (replaces the NF1064-44, which would cut 700 nm)",0,T2,
+purchase row,monitoring-bom.csv,M5-02,DMLP805,"Cube 3 dichroic: long-pass 805 nm, Ø1 in. (reflects < 790 nm to photodiode A, passes > 825 nm to B)",0,T4,
+purchase row,monitoring-bom.csv,M5-03,FBH700-40,"Photodiode A band: 700 nm, 40 nm FWHM",0,T4,
+purchase row,monitoring-bom.csv,M5-04,FBH900-40,"Photodiode B band: 900 nm, 40 nm FWHM",0,T4,
+purchase row,monitoring-bom.csv,M5-05,PDA36A2,"Photodiode B, Si switchable gain (A is the existing optics-bom O15)",0,T2,
+purchase row,monitoring-bom.csv,M5-06,AC254-050-B,Photodiode lens f = 50 mm achromat (one exists as O18),0,T2,
+purchase row,monitoring-bom.csv,M5-07,P500K,"Field stops, 500 um pinholes, one per photodiode",0,monitoring-bom.csv:M5-07,
+purchase row,monitoring-bom.csv,M5-08,B4C/M C4W FFM1,30 mm cage cube for a round Ø1 in. dichroic (C4W + B4C/M + FFM1): cube 3,0,monitoring-bom.csv:M5-08,
+purchase row,monitoring-bom.csv,M5-09,"CP33/M CP33/M, ER2/3/4, SM1L10, SM1A3 ER2/3/4 SM1A3 SM1L10","Cage plates, rods and lens tubes for the branch (typical counts)",0,monitoring-bom.csv:M5-09,stock for custom parts
+purchase row,monitoring-bom.csv,M5-10,2249-C-48,BNC cable 48 in. (photodiode B to the digitizer),0,monitoring-bom.csv:M5-10,
+purchase row,monitoring-bom.csv,M6-01,DMSP950,"Cube 2 dichroic: short-pass 950 nm, Ø1 in. (reflects 955-990 nm to the camera)",0,T4,
+purchase row,monitoring-bom.csv,M6-02,CAM-IMX296RAW mono,"Monochrome IMX296 board for the Pi 5 (C/CS mount, trigger input)",0,T4,
+purchase row,monitoring-bom.csv,M6-03,AC254-075-B,Tube lens f = 75 mm achromat (7.4 um/px),0,monitoring-bom.csv:M6-03,stock for custom parts
+purchase row,monitoring-bom.csv,M6-04,FESH1000,Second 1070 nm blocker in the camera arm (short-pass 1000 nm),0,T2,
+purchase row,monitoring-bom.csv,M6-05,B4C/M C4W FFM1,30 mm cage cube for a round Ø1 in. dichroic: cube 2,0,monitoring-bom.csv:M6-05,
+purchase row,monitoring-bom.csv,M6-06,SM1A9,"SM1-to-C-mount adapter (external C-mount, internal SM1) for the camera",0,monitoring-bom.csv:M6-06,
+purchase row,monitoring-bom.csv,M6-07,Adafruit 5820,"Pi 5 camera cable 22-to-15-pin, 500 mm",0,monitoring-bom.csv:M6-07,
+purchase row,monitoring-bom.csv,M6-08,CXY1A,30 mm cage XY translator (centres the camera on the beam),0,monitoring-bom.csv:M6-08,
+purchase row,monitoring-bom.csv,M6-09,custom hours_monitoring.csv,Camera adapter plate (IMX296 board on a 30 mm cage plate),0,L3,stock for custom parts
+purchase row,monitoring-bom.csv,M7-01,2.1-HD Chronos 2.1-HD,"Kron Chronos 2.1-HD, 8 GB, mono (4/3 in. sensor; 24,046 fps at 640 x 96)",0,T5,
+purchase row,monitoring-bom.csv,M7-02,LM50JC10M,"50 mm C-mount lens focusing at 176 mm (MOD 100 mm), 400-1000 nm coating",0,monitoring-bom.csv:M7-02,
+purchase row,monitoring-bom.csv,M7-03,FBH850-10,"Camera filter: 850 nm, 10 nm FWHM",0,monitoring-bom.csv:M7-03,
+purchase row,monitoring-bom.csv,M7-04,FESH1000,Second 1070 nm blocker (short-pass 1000 nm),0,T2,
+purchase row,monitoring-bom.csv,M7-05,M850D3,"850 nm LED on a Ø22 metal-core board, 1.4 W min at 1.5 A CW, 2 A pulsed, 1 x 1 mm die (Thorlabs M850D3)",0,T5,
+purchase row,monitoring-bom.csv,M7-05a,ACL25416U-B,"Aspheric condenser Ø25.4 mm, f = 16 mm, NA 0.79, AR 650-1050 nm: images the die onto the plate (m ~11)",0,T5,stock for custom parts
+purchase row,monitoring-bom.csv,M7-05b,SM1L05,"SM1 lens tube, 0.5 in. (one SM1RR included): holds the asphere, screws into the heat sink",0,monitoring-bom.csv:M7-05b,stock for custom parts
+purchase row,monitoring-bom.csv,M7-05c,custom,"BW light heat sink: 6061, Ø36 x 40, SM1 internal thread (single-point), five fins, black anodised",0,L3,
+purchase row,monitoring-bom.csv,M7-05d,custom hours_monitoring.csv,"BW light bracket and clamp: 1/4 in. 6061 L (flange on the back wall, 2 x M4 into new tapped holes; arm over th",0,L3,
+purchase row,monitoring-bom.csv,M7-05e,SM1RR,"SM1 retaining ring (the second one, behind the asphere)",0,monitoring-bom.csv:M7-05e,
+purchase row,monitoring-bom.csv,M7-05f,TCDT1,Thermally conductive double-sided tape (the LED board on the heat sink),0,monitoring-bom.csv:M7-05f,
+purchase row,monitoring-bom.csv,M7-05g,CAB-LEDD1,"LED cable, 2 m, M8 4-pin to open wires (LED to the driver's LED2 terminal)",0,monitoring-bom.csv:M7-05g,
+purchase row,monitoring-bom.csv,M7-05h,CA2812,"SMA to BNC cable (the Pico 2's strobe, through its buffer, to the driver's TTL input)",0,monitoring-bom.csv:M7-05h,
+purchase row,monitoring-bom.csv,M7-05i,FBH850-40,"Option: FBH850-40 in place of M7-03's FBH850-10 (4.1 x the LED's light in band; same price, so a swap)",0,monitoring-bom.csv:M7-05i,
+purchase row,monitoring-bom.csv,M7-06,DC2200,"LED driver with TTL modulation (Thorlabs DC2200), LED2 terminal: 0-2 A at up to 27 kHz",0,T5,
+purchase row,monitoring-bom.csv,M7-07,12' BNC Extension Cable,Kron BNC extension cable 4 m (trigger to the sync box),0,monitoring-bom.csv:M7-07,
+purchase row,monitoring-bom.csv,M7-08,custom hours_monitoring.csv,"LW camera bracket: 5/8 in. (15.9 mm) x 80 mm 6061 plate on an angle root at the floor plate's edge, and a fixe",0,L3,stock for custom parts
+purchase row,monitoring-bom.csv,M7-09,Nikon 2199,"Option: full-frame lens, Nikon F 50 mm f/1.8G (order the Chronos with the F mount)",0,monitoring-bom.csv:M7-09,
+purchase row,monitoring-bom.csv,M7-10,808LD-2-CCMMINI-2-MM AeroDIODE,"Option: 808 nm 10 W fibre-coupled source, pulses from 10 us (Class 4: LSO review first)",0,monitoring-bom.csv:M7-10,
+purchase row,monitoring-bom.csv,M7-11,Chronos 1.4,Option: Chronos 1.4 (1 us minimum exposure),0,monitoring-bom.csv:M7-11,
+purchase row,monitoring-bom.csv,M7-12,CAM-IMX296RAW mono,Option: monochrome IMX296 board for the lid port (LP),0,T4,
+purchase row,monitoring-bom.csv,M7-13,LM50JC10M,"Option: 50 mm C-mount lens, MOD 100 mm",0,monitoring-bom.csv:M7-13,
+purchase row,monitoring-bom.csv,M7-14,FBH850-10 FESH1000,"Option: filters, 850 nm 10 nm bandpass + 1070 nm short-pass",0,T2,
+purchase row,monitoring-bom.csv,M7-15,Adafruit 5812,"Option: Raspberry Pi 5, 4 GB (the PB2 Pi's two camera ports are taken)",0,monitoring-bom.csv:M7-15,
+purchase row,monitoring-bom.csv,M7-16,custom hours_monitoring.csv,"Option: LP adapter boss (compound angle), SendCutSend CNC",0,L3,
+purchase row,monitoring-bom.csv,M7-17,25-245,"Option: LP window, UV fused silica Ø25.4 x 3 mm, uncoated (on the boss, square to the sight line)",0,monitoring-bom.csv:M7-17,
+purchase row,monitoring-bom.csv,M7-18,P0595-90154,"Option: LP cover slides, fused silica Ø24.4 x 2 mm (laser-head protective glass), 6 to start",0,monitoring-bom.csv:M7-18,
+purchase row,monitoring-bom.csv,M7-C1,custom monitoring_cooling.py,"Side camera hood and its duct: plenum behind the inlet trap, duct over the camera, hood round its body (1 mm a",0,L3,
+purchase row,monitoring-bom.csv,M7-C2,AFB0624H-A,"Hood fan, 60 x 60 x 25 mm 24 V (Delta AFB0624H-A: 40 m3/h free air, 52 Pa, 34 dB(A)), in the duct",0,monitoring-bom.csv:M7-C2,
+purchase row,monitoring-bom.csv,M7-C3,85345K741,"G-10/FR-4 sheet, 1/4 in., 6 x 6 in (McMaster 85345K741): the side camera bracket's root pad and the LP camera'",0,monitoring-bom.csv:M7-C3,stock for custom parts
+purchase row,monitoring-bom.csv,M7-C4,P573,Fanless aluminium heat-sink case for the LP camera's Pi 5 (Geekworm P573),0,monitoring-bom.csv:M7-C4,
+purchase row,monitoring-bom.csv,M8-01,PDA20CS2,Route A: InGaAs photodiode behind the DMSP1000 (1625-1725 nm leaks through it at 3-30 %),0,monitoring-bom.csv:M8-01,
+purchase row,monitoring-bom.csv,M8-02,FELH1250,"Route A: two 1070 nm blockers, long-pass 1250 nm",0,monitoring-bom.csv:M8-02,
+purchase row,monitoring-bom.csv,M8-03,AC254-100-C P1000K,"Route A: lens f = 100 mm, 1050-1700 nm AR, and a 1.0 mm pinhole",0,monitoring-bom.csv:M8-03,
+purchase row,monitoring-bom.csv,M8-04,DMLP1180 DMSP1180 DMSP1180 class cube,Route A: fourth cube in the camera arm with a ~1180 nm dichroic (DMLP1180 / DMSP1180 class),0,T2,
+purchase row,monitoring-bom.csv,M8-05,FESH1000,Route A: the shared FESH1000 moves into the two Si photodiode arms (it blocks 1550-1650 nm),0,T2,
+purchase row,monitoring-bom.csv,M8-06,NFD01-1064-25x36,Not recommended: notch dichroic NFD01-1064 in place of the DMSP1000 (no CW rating),0,monitoring-bom.csv:M8-06,
+purchase row,monitoring-bom.csv,M8-07,Alvium 1800 U-030 VSWIR Edmund #92-403 U-030,"Route B: coaxial SWIR camera in the camera arm (Alvium 1800 U-030 VSWIR, IMX991 InGaAs, 5 um)",0,T5,
+purchase row,monitoring-bom.csv,M8-08,AC254-100-C,"Route B: tube lens f = 100 mm, 1050-1700 nm AR (8 um/px)",0,monitoring-bom.csv:M8-08,stock for custom parts
+purchase row,monitoring-bom.csv,M8-09,FELH1250,"Route B: two 1070 nm blockers, long-pass 1250 nm, in front of the SWIR camera",0,monitoring-bom.csv:M8-09,
+purchase row,monitoring-bom.csv,M8-10,Edmund stock #28-709 TRI003S-WC,"Route C: off-axis SWIR camera at LW, 640 x 512 class, InGaAs, GigE, hardware trigger (LUCID Triton TRI003S-WC)",0,monitoring-bom.csv:M8-10,
+purchase row,monitoring-bom.csv,M8-11,23-224,Route C: 50 mm SWIR C-mount lens 900-1700 nm,0,monitoring-bom.csv:M8-11,
+purchase row,monitoring-bom.csv,M8-12,NENIR20A,"Route C: NIR ND filter OD 2, SM1 mounted (the pool is ~240x brighter than 600 C metal at 1.55 um)",0,monitoring-bom.csv:M8-12,
+purchase row,monitoring-bom.csv,TOTAL-0,,"Step 0, before machining: the ports' parts: new $1,794.92-2,513.24; with used listings $1,794.92; options not ",0,monitoring-bom.csv:TOTAL-0,
+purchase row,monitoring-bom.csv,TOTAL-1,,"Step 1, clock and recorder: new $2,257.30-2,457.30; with used listings $2,001.30; options not counted (M1-09):",0,monitoring-bom.csv:TOTAL-1,
+purchase row,monitoring-bom.csv,TOTAL-2,,"Step 2, spectral check of the scan head: new $0.00-0.00; with used listings $0.00",0,monitoring-bom.csv:TOTAL-2,
+purchase row,monitoring-bom.csv,TOTAL-3,,"Step 3, layer camera tuned: new $1,302.20-1,327.20; with used listings $1,302.20",0,monitoring-bom.csv:TOTAL-3,
+purchase row,monitoring-bom.csv,TOTAL-4,,"Step 4, acoustic emission: new $1,788.12-4,328.12; with used listings $1,638.07; options not counted (M4-09): ",0,monitoring-bom.csv:TOTAL-4,
+purchase row,monitoring-bom.csv,TOTAL-5,,"Step 5, two-colour coaxial: new $2,179.12-2,179.12; with used listings $2,179.12",0,monitoring-bom.csv:TOTAL-5,
+purchase row,monitoring-bom.csv,TOTAL-6,,"Step 6, coaxial camera: new $987.05-987.05; with used listings $987.05; options not counted (M6-08): $215.57 n",0,monitoring-bom.csv:TOTAL-6,
+purchase row,monitoring-bom.csv,TOTAL-7,,"Step 7, side high-speed camera (and the steep lid camera): new $11,375.50-11,635.50; with used listings $9,575",0,monitoring-bom.csv:TOTAL-7,
+purchase row,monitoring-bom.csv,TOTAL-8,,"Step 8, cooling through solidification: new $2,160.32-2,160.32; with used listings $2,160.32; options not coun",0,monitoring-bom.csv:TOTAL-8,
