@@ -1,0 +1,3 @@
+# keep and viab_node re-run with the edited policy.py (failure log and length scales; they reproduce the Nov 26 runs)
+al 1 mixed 0-19 keep viab_node
+al 1 edge 0-15 keep viab_node

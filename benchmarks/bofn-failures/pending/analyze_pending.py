@@ -33,8 +33,9 @@ MAIN = CELLS[:4]
 CELL_NAME = {("al-k1", "mixed"): "Al, κ=1", ("al-k0", "mixed"): "Al, κ=0", ("cu-toy-k1", "mixed"): "Cu, hand-written",
              ("cu-phys-k1", "mixed"): "Cu, physics", ("al-k1", "edge"): "Al κ=1, boundary at the optimum (edge)",
              ("al-k1", "mislabel"): "Al κ=1, 30 % mislabelled"}
-STRATS = ["nofail", "drop", "abandon", "partial", "partial_joint", "keep", "pend_node", "impute", "viab_x", "viab_node", "viab_node_pend"]
-NEW = ("pend_node", "viab_node_pend", "partial_joint")
+STRATS = ["nofail", "drop", "abandon", "partial", "partial_joint", "keep", "pend_node", "impute", "impute_extreme", "viab_x", "viab_node", "viab_node_mc",
+          "viab_node_pend", "viab_node_pend3"]
+NEW = ("pend_node", "viab_node_pend", "partial_joint", "viab_node_pend3", "viab_node_mc")
 LABEL = {
     "nofail": "no failures (reference)",
     "drop": "drop: all FAILED",
@@ -44,20 +45,26 @@ LABEL = {
     "keep": "keep: partial data, nothing pending",
     "pend_node": "pend_node: the Dec 4 lean",
     "impute": "impute the worst value seen",
+    "impute_extreme": "impute far below the worst (a made-up penalty)",
     "viab_x": "viab_x: Ax 1.3 AddExecutionViability",
     "viab_node": "viab_node: node-level viability",
     "viab_node_pend": "viab_node + the Dec 4 lists",
+    "viab_node_pend3": "viab_node + the lists until it switches on",
+    "viab_node_mc": "viab_node, other random numbers (control)",
 }
 FAMILY = {"nofail": "ref", "drop": "none", "abandon": "none", "partial": "none", "partial_joint": "none", "keep": "none", "pend_node": "none",
-          "impute": "impute", "viab_x": "viab", "viab_node": "viab", "viab_node_pend": "viab"}
+          "impute": "impute", "impute_extreme": "impute", "viab_x": "viab", "viab_node": "viab", "viab_node_pend": "viab", "viab_node_pend3": "viab", "viab_node_mc": "viab"}
 COLOR = {"none": "#f47230", "impute": "#00b894", "viab": "#257de0", "ref": "#8c8c8c"}
 # the comparisons that answer the Dec 4 question (a - b)
 CONTRASTS = [
     ("pend_node", "keep", "what the lists add, with no failure model"),
     ("pend_node", "viab_node", "the lists instead of a failure model"),
     ("pend_node", "impute", "the lists instead of worst-value imputation"),
+    ("pend_node", "impute_extreme", "the lists instead of a made-up penalty far below the worst"),
     ("viab_node_pend", "viab_node", "the lists on top of node-level viability"),
     ("partial_joint", "partial", "joint X_pending vs the Nov 26 believer (Ax ≥ 1.2.4)"),
+    ("viab_node_pend3", "viab_node", "the lists only until the viability model switches on"),
+    ("viab_node_mc", "viab_node", "control: the same strategy on other random numbers"),
 ]
 GATE_NODE = {"al": ("L", "rho", ["P", "v", "f", "g", "q"]), "cu": ("M", "rho_m", ["P", "v", "f", "g", "h", "q", "ρ_u"])}
 R50, R90 = 0.78, 1.85  # bubble radii from bubble.py (RBF, z = +1), in length scales
