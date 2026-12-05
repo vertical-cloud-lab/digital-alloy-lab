@@ -1,0 +1,13 @@
+How noisy are alloy additive-manufacturing measurements, and how far do one lab's results fall from published values for the same alloy?
+
+I need numbers to set the noise in a synthetic benchmark for Bayesian optimization of laser powder bed fusion (LPBF) aluminium alloys, made from powders the lab atomizes itself (and a few copper alloys). For each quantity, give the within-lab repeatability (same build, specimen to specimen), the build-to-build or batch-to-batch variation, and the between-lab (reproducibility) spread, as standard deviations or coefficients of variation, with DOIs:
+
+1. Yield strength, UTS and elongation of LPBF AlSi10Mg (and Scalmalloy or other Al alloys if available): within-build scatter, build-to-build, machine-to-machine, and interlaboratory or round-robin studies (for example ASTM, America Makes, NASA or NIST round robins). How does elongation scatter compare with strength scatter?
+2. Relative density (Archimedes, CT, image analysis), its measurement error, and build-to-build porosity variation.
+3. Vickers hardness repeatability on AM aluminium.
+4. Powder: run-to-run variation of atomization yield and PSD (D10, D50, D90) for gas or ultrasonic atomization; laser-diffraction measurement repeatability; oxygen content scatter.
+5. Composition: how far measured composition falls from the nominal charge (evaporative Mg and Zn loss in melting, atomization and LPBF; incomplete dissolution of Si, Zr or Ti master alloys), and EDS vs ICP-OES uncertainty for Al alloys.
+6. CALPHAD and simple process models (Eagar-Tsai or Rosenthal melt pools, Scheil-based cracking indices) against measurement: typical errors in liquidus, melt-pool depth and printability predictions.
+7. Literature vs a new lab: when a lab reproduces a published LPBF aluminium alloy (same nominal composition), how different are its strength, ductility and density? Are there systematic offsets (in-house powder, different machine, specimen geometry, as-built vs heat-treated)?
+
+Finish with a table: quantity, within-lab SD or CV, build-to-build SD or CV, between-lab SD or CV, source DOI.

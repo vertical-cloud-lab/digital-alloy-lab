@@ -1,0 +1,14 @@
+Seed data for a small AI-guided copper alloy campaign.
+
+Context: a university lab will make about four copper-alloy powders on a small ultrasonic atomizer (melts at about 1,300 C in a boron-nitride-coated graphite crucible; the first feedstock was C63000 nickel-aluminium bronze, Cu-10Al-5Ni-3Fe) and print them by directed energy deposition (DED) and/or laser powder bed fusion (LPBF). The design space is Cu-Al-Ni-Fe-Mn (nickel-aluminium bronzes such as C95800 and C63000, and aluminium bronzes) and Cu-Ni (C70600, C71500), possibly Cu-Sn bronzes. The optimizer is Bayesian optimization over a function network, one Gaussian process per step: composition -> atomization (yield, particle size distribution, oxygen) -> AM process parameters -> density and defects -> microstructure (kappa phases, beta-prime martensite, retained beta) -> hardness, tensile, seawater corrosion. Each step needs starting data.
+
+Survey what seed data exist for each step:
+
+1. Machine-readable datasets (DOI or URL, size, licence) for copper alloys in AM or powder making, including NASA GRCop data and composition-property datasets from machine-learning papers on copper alloys.
+2. Published LPBF, DED, wire-arc and cold-spray studies of nickel-aluminium bronze and aluminium bronzes: composition, process window, density, as-built and heat-treated tensile properties, hardness, corrosion rate. A table with DOIs.
+3. Published atomization of nickel-aluminium bronze or aluminium bronze, especially ultrasonic atomization (for example on the AMAZEMET rePOWDER), with the yield, PSD and oxygen obtained.
+4. LPBF and DED data for copper-nickel (cupronickel) alloys and for CuSn10 or CuSn8 bronze.
+5. Vendor datasheets for AM copper alloys (EOS, Nikon SLM Solutions, Hoganas, Carpenter Additive, Oerlikon, Kymera and similar) and what they give.
+6. Which steps of the chain have essentially no published data for these alloys.
+
+Give a DOI or URL for every source, and say clearly where data are absent.
