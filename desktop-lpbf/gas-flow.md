@@ -833,6 +833,14 @@ simulated.
   are turbulent. Residuals stalled near 3 × 10⁻³ (U) because the upper recirculation wanders; the near-bed probes
   drifted by ±3–5 % over the last 500 iterations. A laminar or transitional model would keep the wall jet thinner and
   faster near the slot.
+  - **What that wandering does to a re-run (2026-12-05).** Round 6's coarse case was solved again from byte-identical
+    input ([the fold note](analysis/out/audit/fold-2026-12-05/README.md) §3). The near-bed and integral numbers came back
+    within 1 % (1.62 m/s at 3 mm over Ø75 against 1.61; 526.7 Pa against 526.4). The slow upper region and the tracer
+    fates did not: 0.39 m/s under the slide against 0.46, and 3.8 % of the 10–30 mm condensate into the slide recess
+    against 6.2 %. In that run the probes at 10 mm and at z = 115 mm swing ±16–20 % over the last 500 iterations, and
+    the tracers are counted on one snapshot of that field. So read §0's speeds above the jet as ±20 % and its tracer
+    fractions as good to a factor of about 1.5. Its comparisons still hold: with the outlet at the right, 0.11 m/s under
+    the slide and 0.7 % into the recess.
 - **Spatter launch is assumed** (1–6 m/s, 20–90° elevation, random azimuth, from the central Ø50 area); the fates of
   100–150 µm spatter depend more on this than on the gas flow. No turbulent dispersion for spatter; condensate as
   massless tracers with an eddy diffusivity ν + ν_t/0.7, no thermophoresis, no agglomeration.
