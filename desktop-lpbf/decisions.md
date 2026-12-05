@@ -158,6 +158,16 @@ Each blocks a drawing or an order.
     camera, acoustic emission, the two-colour coaxial channel and the coaxial camera). Line T5 holds steps 7–8 ($11,736–19,694:
     the side high-speed camera and the cooling channel) at quantity 0. **Pick: cut all the ports with the frame, buy step 0 with
     the frame and steps 1–6 in order as each one's question comes up; leave T5 out.**
+    **New on 2026-12-05, from the hand and robot operations run with the monitoring hardware on** (the first time anyone ran
+    them; [`analysis/out/audit/fold-2026-12-05/`](analysis/out/audit/fold-2026-12-05/README.md) §3a):
+    - **Step 0's left-wall purge tube pins the left liner.** The 1/8 in. tube comes in through the wall's Ø4 passage and a Ø5
+      hole in the liner, then bends down inside the liner to blow across the cover slide. With it fitted, the liner can't move
+      the 4 mm in off the wall that starts its way out, by hand (M3.6) or by the robot, so it can't come out for an alloy change.
+      Bent, the tube can't be drawn back out through its Ø4 passage either. One of these has to change before the port is cut:
+      the liner's hole (slotted to the liner's edge), the tube (straight, withdrawn from outside), or where the nozzle is held.
+      Not drawn: that is the next run's work.
+    - **With T5's side camera fitted, its hood blocks the recoater shaft's feedthrough** on its way off the left wall (M8.4).
+      Taking the camera and hood off first isn't in the operation list. This matters only if T5 is bought.
 17. **From the atomizer's pot to a reservoir** ([`modules.md`](modules.md) §3.1). Nothing defines it: the container, the gas,
     the sieve, the drying, the funnel, the balance and the lot record. Of what the step needs, the BOM has only the glovebox.
     **Pick: a person in the glovebox for the first builds**, with the step written out and its small parts priced in the next

@@ -741,7 +741,9 @@ def job_plate(cell: Cell, mode="drawbar", arm_x=0.0, **kw):
     wiper = cell.name("Plate rim wiper")
     block = cell.name("Heater block")
     held = [plate, wiper]
-    fix = [block, cell.name("Build module")]
+    # with the monitoring hardware (PR 281) the AE waveguide's domed head rests on the plate's spigot on its spring, as the plate rests
+    # on the block: a designed contact. Not in the default model (2026-12-05)
+    fix = [block, cell.name("Build module")] + cell.names("AE waveguide")
     al = allow_of(*held, *fix) | allow_of(*fix, kind="held")
     pd = M.MP.MODULES[cell.module]["plate_d"]
     zg = 2.5                                             # groove centre at exchange height (+8): z 1..4
@@ -1048,7 +1050,10 @@ def job_liner(cell: Cell, arm_x=0.0, side="right", yaw=0.0, **kw):
             state0={"gdoor": GT, "door": DOOR_OPEN, "recoater": 0.0 if side == "right" else cell.M.MOTION["recoater"]["hi"]})
     tab = cell.name(f"Liner pull tab, {side}")
     liner = cell.name(f"Lift-out wall liner, {side}")
-    held = [tab, liner]
+    # with the monitoring hardware (PR 281) the left liner carries the LW cover slide in a clip folded onto it: they leave with it.
+    # Neither name is in the default model (2026-12-05)
+    riders = cell.names("LW cover slide") + cell.names("LW cover-slide clip") if side == "left" else []
+    held = [tab, liner] + riders
     al = allow_of(*held, cell.name("Process chamber body"))
     T = A.LINER_TAB
     xc = s * (T["x_in"] + T["t"] / 2)                    # the grip plate's mid-plane

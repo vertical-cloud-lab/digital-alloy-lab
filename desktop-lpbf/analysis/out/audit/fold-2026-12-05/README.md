@@ -79,7 +79,9 @@ pair, in six static states and eight sweeps each.
 | The automation parts' interference (handles, actuators, grip fins, tags) | `analysis/robot/automation_check.py M50` | the committed report was of an earlier model with 11 automation parts: 0 interferences | 12 automation parts, 0 interferences in five states and four sweeps ([`automation_interference.md`](../../robot/automation_interference.md)) |
 | Door seal (CalculiX, 10 load cases) | `analysis/seals/door_seal_fea.py` | round 6's 8 cases: the lowest squeeze is 15.2 to 23.9 %, by case | the same within meshing: the lowest squeeze agrees to 0.003 percentage points in every case, and no load, squeeze or safety factor moves by more than 1.5 %. The mesh is 76,223 nodes (76,165 to 76,609 in the committed cases). The run also gives two cases the committed table lacks, D1780 and F1200 ([`door-seal-fea-rerun.md`](door-seal-fea-rerun.md)). The committed files are left, because [`seals.md`](../../../../seals.md) quotes them |
 | Hot-swap joints (CalculiX: plate lugs, block ledge, kinematic seat, screws) | `analysis/hotswap/hotswap_fea.py` | | the same within meshing. The largest change in a stress is 1.7 % (L75 block ledge: 45.8 to 46.6 MPa, its margin on yield 2.25 to 2.21). The plate lugs are 42.9 MPa on M50 (43.0) and 107.1 MPa on L75 (107.1). The committed files are left |
-| Chamber, lid and bridge FEA; the module's heat; the laser's heat (`fea`, `thermal_module`, `thermal_laser`) | `analysis/rerun_all.sh` | | still running when this was first committed (19:40 UTC); this row is replaced when they finish |
+| Structural FEA (CalculiX): chamber, chamber with lid, lid, door, recoater, Z arm, optics bridge, window | `analysis/fea/fea.py` | cases 1, 1b and 6 last run on 2026-11-23; 2 and 4 on 2026-11-22; 3, 5 and 7 before 2026-11-22 (when runs began to be recorded) | every case run again ([`fea.md`](../../fea/fea.md) now holds this run). **The same within meshing in cases 1, 1b, 4, 5, 6 and 7:** the chamber 54.4 MPa (53.9), SF 5.1; with its lid 27.6 MPa (28.8), SF 10.0 (9.6); the recoater as built, blade 5.1 µm as before, still just over its 5 µm limit, hit SF 23.6 (24.1); the Z arm's tilt 7.0 µm; the bridge's f1 128 Hz; the window SF 46 (45). **Two cases rose and still pass, because their last runs were older than their parts, not because of the merge:** the lid (case 2) 50.5 MPa, SF 5 (47.3, SF 6; run 2026-11-22, before rounds 5 and 6 changed the lid), and the door (case 3) 10.0 MPa, SF 28 (7.2, SF 38), with its peak now in the 0.5 mm deboss of the logo added on 2026-11-23. The recoater's as-built body would not mesh: `clean()` left it invalid, so `fea.py` now meshes the fused body when that happens (44 faces against 39, 0.015 % more volume) |
+| The module's heat | `analysis/thermal_module.py` | | same |
+| The laser's heat, with the water-jacket table | `analysis/thermal_laser.py` | | same |
 
 **The door, from the MuJoCo re-run.** On 2026-11-21 gravity held the unlatched chamber door shut until it was pulled past 11°,
 and [`low-profile.md`](../../../../low-profile.md) §4.2 counted on that ("a released latch doesn't drop it"). On today's model
@@ -88,6 +90,44 @@ with no damping, it reaches 1.89 m/s at its free edge and 25.8 N·m at the stop.
 ([`robot-ops.md`](../../../../robot-ops.md)), but no note says it holds the door when the latches release or when it is
 unpowered. This is in [`decisions.md`](../../../../decisions.md) under item 11. It is not from the merge: the last MuJoCo run
 was on 2026-11-21, before rounds 4 to 10.
+
+## 3a. The operations with the monitoring hardware on
+
+Nobody had run the operations with PR 281's hardware fitted. PR 281 checked its own parts in place, and this branch checked the
+operations on the default model. Both kinds were run here on M50 with `LPBF_MONITORING=1`: the hand operations
+([`results-M50-monitoring.md`](../../ops/results-M50-monitoring.md)) and the robot's 14 M50 jobs
+([`ops_fold_monitoring.md`](../../robot/ops_fold_monitoring.md)).
+
+**Two fixes came first; neither changes a default-model result.**
+- **Parts that ride along.** Some monitoring parts are fixed to a part an operation takes out, and now leave with it: the cover
+  slide and its clip on the left liner; the steep camera's adapter, window, cover slide, filters, lens and camera, and the
+  G-10 ring under them, on the lid; and the acoustic-emission waveguide, cartridge, spring, sensor and feedthrough in the module's rod end
+  (`RIDERS` in [`operations.py`](../../../ops/operations.py); `job_liner` in [`robot/ops.py`](../../../robot/ops.py)). The
+  waveguide's domed head rests on the build plate's spigot on its spring, so the robot's plate job counts that as a contact by
+  design, as it does the plate on its block (`job_plate`). None of these parts is in the default model. Before these fixes the robot's
+  plate job failed on the waveguide's head, and its left liner also on the cover slide, which had stayed behind.
+- **A false pass in the hand-operations check.** PR 281's cut-outs leave the guard panels' mesh open, so it doesn't close into a
+  solid, and the check put its convex hull in its place, 100 times the panels' volume. Once one exact check had cleared a contact
+  between two parts, the path check passed over the rest of their contacts on that path. That let M9.2's roller coupling pass
+  through the back guard panel. Every contact with a stand-in hull is now confirmed exactly ([`checks.py`](../../../ops/checks.py)).
+  No part of the default model needs a stand-in hull, and all 171 of its steps re-run identical. The two models' meshes had
+  also shared one cache file, whose key now includes the part list.
+
+| Run on M50 | Hand operations (123 checked steps) | The robot's 14 jobs |
+|---|---|---|
+| Default model | 99 pass, 1 warn, 23 fail | 14 pass |
+| Monitoring hardware on | 97 pass, 1 warn, 25 fail | 13 pass; the left liner fails |
+
+What differs, step by step (the robot's jobs that differ are in the last row):
+
+| Step | Default model | Monitoring on | What it means |
+|---|---|---|---|
+| M3.6: the left liner out, for an alloy change | pass | **fail**: the left-wall port's purge tube stops it after 2 mm | **Real.** The 1/8 in. tube comes through the wall's Ø4 passage and a Ø5 hole in the liner, then bends down inside the liner to blow across the cover slide. The liner can't make the 4 mm move off the wall that starts its way out, and bent, the tube can't be drawn back out through its passage. In [`decisions.md`](../../../../decisions.md) under item 16 |
+| M8.4: the recoater shaft's feedthrough off the left wall | pass | **fail**: the side camera's hood stops it after 65 mm | **Real, for line T5 only** (the side high-speed camera, an option). Taking the camera and its hood off first isn't in the operation list. Item 16 |
+| M8.1 to M8.3 (the hand to the recoater servo, the servo off its standoff, the motor standoff) and M10.2 (the left through-beam head) | fail: the optics bridge's posts, the guard panels, the chamber | fail: the side camera, its hood, wedge and duct, filters and lens are met first | the same failures, met sooner when T5 is fitted |
+| M7.2: the gland plate, heater stack, rod and rod end down out of the bore | pass | pass, with the acoustic-emission parts riding in the rod end | |
+| M9.2: the roller drive's coupling and feedthrough | fail | fail, the same | passed falsely before the fix above |
+| The robot's left liner | pass | **fail**, in all 7 of the planner's variants: the purge tube, at the first 4 mm off the wall | **Real**, the same finding as M3.6. The robot's other 13 jobs pass. Twelve of them give the same frames and the same closest clearance as on the default model; the cover-slide drawer's path changed, 0.6 mm at its closest (1.8 mm) |
 
 ## 4. Not re-run
 
@@ -126,6 +166,10 @@ bash desktop-lpbf/analysis/rerun_all.sh door_seal_fea hotswap_fea fea thermal_mo
 cd desktop-lpbf
 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --tag _fold
 python analysis/robot/automation_check.py M50
+
+# §3a: the operations with the monitoring hardware on (M50; hand about 5 min, robot about 8 min; the robot's cell cache in a file of its own)
+LPBF_MONITORING=1 OMP_NUM_THREADS=1 python analysis/ops/run_ops.py cad M50 --no-png --tag=-monitoring
+LPBF_MONITORING=1 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm_mon.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --modules M50 --tag _fold_monitoring
 
 # the CFD case from two versions of the model, to see whether the solver's input changed (seconds; no solve)
 python analysis/cfd/make_case.py --res coarse --iters 1500 --out /tmp/cfd/a --cad-dir cad
