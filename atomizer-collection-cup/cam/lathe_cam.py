@@ -5,8 +5,9 @@
 Parts (sizes from ../params.py):
   B_bottom_disc  316L, option B's welded floor: OD = the body tube's OD, 1 x 45 deg weld-prep chamfer
   B_puck, A_puck 304 catch pucks
-  B_liner        304 tube cut to length: face both ends, chamfer
-  B_body_tube    316L 3 in tube: face both ends square for the welds
+  B_liner        304 tube cut to length: face both ends, chamfer (B''s liner: 3 mm under its pot's ferrule face)
+  B_body_tube    316L 3 in tube: face both ends square for the welds (B''s pot tube)
+  B_adapter      316L, B''s turned KF-50 to 3 in tri-clamp adapter (the build since the room was measured)
   C_sleeve       304 entrance sleeve with a lip (option C); turned lip-end first, in the chuck
   C_spacer       316L valve-delete spacer (option C); the tie-rod holes are drilled on the mill (mill_cam.py)
 
@@ -86,24 +87,33 @@ class Part:
     drill_r: float = None        # drill radius for a blind pocket
 
 
-def liner_length_b():
-    """From the puck's top to 3 mm below the reducer's tangent (or, split, below the pot's ferrule face)."""
+def _pot_top_from_face(adapter):
+    """Distance from the KF sealing face down to the pot's ferrule face (the gasket's underside)."""
+    import parts as PT
+    _, _, _, z = (PT.b_adapter_profiles if adapter else PT.b_split_profiles)(recess=False)
+    return z["top"] - z["z_fB"]
+
+
+def liner_length_b(adapter=True):
+    """From the puck's top to liner_gap_top below the pot's ferrule face (B', or B with its welded upper part)."""
     b = P.B
     from_floor = b["bottom_t"] + b["puck_h"]
     if b.get("split"):
-        to_face = b["stub_len"] + b["reducer_len"] + b["ferrule_len"] + b["gasket_t"]
-        return round(b["body_len"] - from_floor - to_face - 3.0 - 0.2, 1)
+        L = b["body_len"] - from_floor - _pot_top_from_face(adapter) - b.get("liner_gap_top", 3.0) - 0.2
+        if adapter and b.get("adapter_liner_len"):
+            L = min(L, b["adapter_liner_len"])
+        return round(L, 1)
     z_red_top_tangent = b["stub_len"] + b["reducer_len"] - 8.0
     return round(b["body_len"] - from_floor - z_red_top_tangent - 3.0 - 0.2, 1)
 
 
-def body_tube_length_b():
-    """From the reducer's 3 in end (or, split, from the pot's ferrule) to the end cap's rim."""
+def body_tube_length_b(adapter=True):
+    """From the pot's ferrule to the end cap's rim (B', or B with its welded upper part)."""
     b = P.B
-    L = b["body_len"] - b["stub_len"] - b["reducer_len"] - b["bottom_t"] - b.get("bottom_rim", 0.0)
     if b.get("split"):
-        L -= 2 * b["ferrule_len"] + b["gasket_t"]
-    return round(L, 2)
+        return round(b["body_len"] - _pot_top_from_face(adapter) - b["ferrule_len"] - b["bottom_t"]
+                     - b.get("bottom_rim", 0.0), 2)
+    return round(b["body_len"] - b["stub_len"] - b["reducer_len"] - b["bottom_t"] - b.get("bottom_rim", 0.0), 2)
 
 
 def parts():
@@ -141,8 +151,8 @@ def parts():
                     ops=["face", "op2_face"],
                     note=f"3 in. x 0.065 in. 316/316L tube, sawn to {Lb + 3:.0f} mm and faced square to {Lb:.1f} mm "
                          "(weld ends square and burr-free, no gap). Spider or plug in the bore against chatter."))
-    # B' (next step): the turned KF-50 to 3 in adapter. Part frame: KF face at z = 0 (chuck side in setup 1), tri-clamp
-    # face at the free end, so the 72.9 bore, the 45 deg cone and the 47.5 bore are all bored from the TC end.
+    # B' (the build): the turned KF-50 to 3 in adapter. Part frame: KF face at z = 0 (chuck side in setup 1), tri-clamp
+    # face at the free end, so the 72.9 bore, the 45 deg cone and the 50.0 bore are all bored from the TC end.
     import parts as PT
     up, _, _, za = PT.b_adapter_profiles(recess=True)
     top = za["top"]
@@ -151,8 +161,9 @@ def parts():
     out.append(Part("B_adapter", "316L", (0, 4.0 * INCH / 2, -10.0, Ha + 1.0), sec_a,
                     ops=["face", "drill", "bore", "rough_od", "finish_od", "groove_od", "part", "op2_face",
                          "op2_bore_chamfer"],
-                    note="4 in. 316/316L bar. B' upper part (concept, sheet 5): TC end first, then the KF face and its "
-                         "centring-ring recess on soft jaws. Copy the TC face's gasket groove from a bought ferrule."))
+                    note="4 in. 316/316L bar. B' upper part (sheet 5), bored 50.0 at the KF face: TC end first, then the "
+                         "KF face and its centring-ring recess on soft jaws. Copy the TC face's gasket groove from a bought "
+                         "ferrule."))
     lip_t, so, sl, sw, sL = 3.0, c["sleeve_od"] / 2, c["sleeve_lip_od"] / 2, c["sleeve_wall"], c["sleeve_len"]
     si = so - sw
     # machined lip-end down (in the chuck side), so the OD steps down toward the free end

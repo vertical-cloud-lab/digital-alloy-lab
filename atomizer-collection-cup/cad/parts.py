@@ -450,9 +450,11 @@ def b_adapter_profiles(recess=True):
     pot = [(trf, z_fB), (trf, z_fB - t_edge3), (trh, z_fB - tc.lip), (R_o, z_fB - tc.lip - 1.5), (R_o, z["z_bot"]),
            (0, z["z_bot"]), (0, flr)] + arc + [(R_i, z_fB)]
     gasket = [(R_i, z_fB), (trf, z_fB), (trf, z_fA), (R_i, z_fA)]
+    z_liner_top = z_fB - b.get("liner_gap_top", 3.0)
+    if b.get("adapter_liner_len"):          # a shorter liner standing on the puck (CAD: puck 0.2 up, liner 0.2 on it)
+        z_liner_top = min(z_liner_top, flr + 0.2 + b["puck_h"] + 0.2 + b["adapter_liner_len"])
     z = dict(z, z_fA=z_fA, z_fB=z_fB, z_tt=z_fB - b["ferrule_len"], z_joint=(z_fA + z_fB) / 2,
-             z_cone0=z_cone0, z_cone1=z_cone1, z_neck=z_neck, z_tc=top - 17.0, rb=rb,
-             z_liner_top=z_fB - b.get("liner_gap_top", 3.0))
+             z_cone0=z_cone0, z_cone1=z_cone1, z_neck=z_neck, z_tc=top - 17.0, rb=rb, z_liner_top=z_liner_top)
     return up, pot, gasket, z
 
 

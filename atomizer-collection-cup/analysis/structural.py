@@ -149,11 +149,12 @@ def run_static(name, m, mat_cards, sections, bc_lines, load_lines, temps=None, e
     return rows, uvals
 
 
-def b_vessel_mesh():
-    """B's pressure boundary that sees the hot pile: the whole weldment, or (split) the lower pot."""
+def b_vessel_mesh(adapter=True):
+    """The pressure boundary that sees the hot pile: B''s pot (adapter=True, the build), B's split pot, or the whole
+    unsplit weldment."""
     import parts as PT
     if P.B.get("split"):
-        up, pot, gk, z = PT.b_split_profiles()
+        up, pot, gk, z = PT.b_adapter_profiles() if adapter else PT.b_split_profiles()
         m = F.build_mesh([F.Region("vessel", "S316L", pot, 0.8)], order=2)
         return m, z
     prof, z = PT.option_b_vessel_profile()
@@ -219,8 +220,8 @@ def b_cases():
         vm, p1 = mises_principal(rows[:, 2:8])
         umax = max(math.hypot(v[0], v[1]) for v in u.values())
         res[name] = dict(vm_max=round(float(vm.max()), 2), u_max_mm=round(umax, 4))
-    # hot cases: the B_816 field at each saved time, plus the run pressure
-    fields = temp_interpolator("B_816", ["vessel"])
+    # hot cases: the B_816_adapter field (B''s pot, 816 g of shot) at each saved time, plus the run pressure
+    fields = temp_interpolator("B_816_adapter", ["vessel"])
     pts = np.array([m.nodes[n] for n in sorted(m.nodes)])
     allowable = []
     for t, interp in fields:
@@ -257,8 +258,8 @@ def upper_hangup_cases():
     cards = steel_cards()
     sec = "*SOLID SECTION, ELSET=E_upper, MATERIAL=S316L\n"
     res = {}
-    for tag, fn, cases in (("B", PT.b_split_profiles, ("B_hangup_25", "B_hangup_100")),
-                           ("B'", PT.b_adapter_profiles, ("B_hangup_25_adapter", "B_hangup_100_adapter"))):
+    # B's welded upper part is no longer built (it doesn't fit the measured room), so only B''s adapter is checked
+    for tag, fn, cases in (("B'", PT.b_adapter_profiles, ("B_hangup_25_adapter", "B_hangup_100_adapter")),):
         up, _, _, z = fn(recess=True)
         m = F.build_mesh([F.Region("upper", "S316L", up, 0.6)], order=2)
         top = z["top"]
@@ -403,7 +404,10 @@ def main(argv):
         res["upper"] = upper_hangup_cases()
     path.write_text(json.dumps(res, indent=1) + "\n")
     L = ["# Structural FEA summary (CalculiX, axisymmetric CAX6)\n",
-         "## Option B vessel (316L weldment)\n", "| Case | max von Mises (MPa) | where (r, z mm) | T there (C) | "
+         "## B' pot (316L weldment: 3 in ferrule + tube + end cap), 210 mm cup\n",
+         "Pressure +0.12 MPa (1.5 x relief) inside, full vacuum outside, and the 816 g shot field (B_816_adapter) "
+         "with the run pressure. Hung on the tri-clamp at its ferrule's back taper.\n",
+         "| Case | max von Mises (MPa) | where (r, z mm) | T there (C) | "
          "316L yield there (MPa) | ratio | max displacement (mm) |", "|---|---:|---|---:|---:|---:|---:|"]
     for k, v in res["B"].items():
         L.append(f"| {k} | {v['vm_max']} | {v.get('at_rz', '')} | {v.get('T_there', 25)} | "
@@ -415,7 +419,7 @@ def main(argv):
     for k, v in res["glass"].items():
         L.append(f"| {k} | {v['glass']} | {v['p1_max']} | {v['t_worst_s']:.0f} | {v['design_tensile']} | {v['short_term']} |")
     if res.get("upper"):
-        L += ["\n## Upper part, shot fused in the bore just under the KF joint (B welded, B' turned adapter)\n",
+        L += ["\n## B''s adapter, shot fused in the bore just under the KF joint\n",
               "Elastic thermal stress at the worst of the saved times (10, 60, 300, 900, 1800, 3600 s), held on one ring "
               "at the KF flange's back taper. Face dish: how far the KF face's O-ring land tilts while hot.\n",
               "| Case | design | worst at t (s) | max von Mises (MPa) | where (r, z mm) | T there (C) | yield there (MPa) | "

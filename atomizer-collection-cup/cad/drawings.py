@@ -3,11 +3,12 @@
     python cad/drawings.py      # writes cad/drawings/collection_cup_drawings.pdf and one PNG per sheet
 
 Sheets:
-  1  B weldment: half section, weld callouts, overall and interface sizes, the catalogue parts it is made of
-  2  B turned and cut parts: bottom disc, catch puck, liner, body tube
-  3  B weld-alignment fixture (6061): top view and end section
+  1  B' assembled: the turned adapter on the cone, the welded pot on its tri-clamp, the floor under it; weld
+     callouts, overall and interface sizes (the cone's as measured 2026-12-04), the parts it is made of
+  2  B' turned and cut parts: end cap, catch puck, liner, pot tube
+  3  Weld-alignment V-block fixture (6061) for the pot: top view and end section
   4  A catalogue cup: nipple, blank, liner, puck (and the joint hardware for both)
-  5  B' (next step, concept): a turned KF-50 to 3 in adapter in place of the welded upper part
+  5  B' adapter: the turned KF-50 to 3 in tri-clamp adapter, dimensioned, and the cup it makes
 General tolerances ISO 2768-mK unless stated. Dimensions in mm.
 """
 
@@ -105,6 +106,88 @@ def weld_symbol(ax, xy, xytext, text):
 
 
 # --------------------------------------------------------------------------------------------- sheet 1
+def sheet_b_adapter_assembly(pdf):
+    """Sheet 1: B' as built. The adapter stays on the cone's KF-50 outlet; the pot (3 in ferrule + tube + end cap,
+    welds W2b and W3) hangs from it on a 3 in tri-clamp and comes off after every run."""
+    kf, tc, b = P.JOINT, P.TC3, P.B
+    up, pot, gk, z = PT.b_adapter_profiles()
+    fig, ax = sheet("B': adapter + welded pot", 1,
+                    "Adapter 316/316L bar (sheet 5); pot: 3 in ferrule 316L, tube 316/316L, end cap 316/316L; filler ER316L",
+                    ["Pot welds W2b, W3: TIG (pulsed, <=0.5 kJ/mm), argon back-purge, full penetration; chill the ferrule face.",
+                     "Hydro proof the pot at 1.2 bar (ported 3 in cap), then soap at +0.3 bar; rate-of-rise on the machine.",
+                     "Pickle/passivate the welds (citric or nitric) or brush with a stainless-only brush.",
+                     "Weld the pot in the V-block fixture (sheet 3), in two placements; check it runs true to 0.3 TIR."])
+    section_fill(ax, up)
+    section_fill(ax, pot, color="0.92")
+    section_fill(ax, gk, color="0.3")
+    zf = z["floor"]
+    section_fill(ax, PT.puck_profile_b(zf + 0.2), color="0.7")
+    zl0, zl1 = zf + 0.2 + b["puck_h"] + 0.2, z["z_liner_top"]
+    lo, li = b["liner_od"] / 2, b["liner_od"] / 2 - b["liner_wall"]
+    section_fill(ax, [(li, zl0), (lo, zl0), (lo, zl1), (li, zl1)], color="0.75")
+    h816 = 0.816 / (P.SHOT["rho"] * 0.6 * math.pi * (li * 1e-3) ** 2) * 1e3
+    ax.plot([-li, li], [zl0 + h816] * 2, color="tab:red", lw=1.0, ls="--")
+    ax.text(-li - 3, zl0 + h816 + 1, f"816 g of shot, packed\n({z['z_fB'] - zl0 - h816:.0f} mm under the gasket)",
+            fontsize=6.5, color="tab:red", ha="right", va="bottom")
+    ax.text(-tc.flange_od / 2 - 3, z["z_joint"], "3 in tri-clamp, PTFE gasket", fontsize=7, va="center", ha="right")
+    centreline(ax, z["z_bot"] - 15, 15)
+    top, zb, R_o = z["top"], z["z_bot"], z["R_o"]
+    # the cone above (its flange as measured) and the floor below
+    cone = PT.kf_flange_profile(P.CONE_KF, -top, down=False, tube_len=14.0, recess=False)
+    section_fill(ax, cone, color="0.97")
+    ax.text(-P.CONE_KF.flange_od / 2 - 4, -top + 8, f"cone outlet (measured): Ø{P.CONE_KF.flange_od:.2f}, bore "
+            f"Ø{P.CONE_KF.bore:.2f}", fontsize=6.5, ha="right", va="center", color="0.3")
+    z_floor = P.Z_FLOOR
+    ax.plot([-150, 150], [z_floor, z_floor], color="k", lw=1.4)
+    for xh in range(-150, 151, 8):
+        ax.plot([xh, xh - 5], [z_floor, z_floor - 5], color="k", lw=0.5)
+    ax.text(-150, z_floor + 2, f"floor (concrete): {P.Z_JOINT_FACE:.0f} mm under the cone's sealing face "
+            f"(photo {P.Z_JOINT_FACE_PHOTO:.0f}); pot {zb - z_floor:.0f} mm clear", fontsize=7, va="bottom")
+    # dimensions on the right
+    x = R_o + 30
+    for y in (top, z["z_fA"], z["z_tt"], z["z_cap"], z["floor"], zb):
+        ext(ax, (R_o + 1, y), (x + 3, y))
+    dim_v(ax, x, zb, top, f"{b['body_len']:.0f} overall (sealing face to bottom)")
+    dim_v(ax, x - 10, z["z_fA"], top, f"{top - z['z_fA']:.1f} adapter", fs=6.5)
+    dim_v(ax, x - 20, z["z_tt"], z["z_fA"], f"{b['gasket_t']:.1f}+{b['ferrule_len']:.1f}", fs=5.5)
+    dim_v(ax, x - 10, z["z_cap"], z["z_tt"], f"{z['z_tt'] - z['z_cap']:.1f} tube", fs=6.5)
+    dim_v(ax, x - 10, zb, z["z_cap"], f"{z['z_cap'] - zb:.0f} cap", fs=6.5)
+    dim_v(ax, x - 20, zb, z["floor"], f"{b['bottom_t']:.0f}", fs=6.0)
+    dim_v(ax, x + 12, z_floor, zb, f"{zb - z_floor:.0f}", fs=6.5)
+    leader(ax, (z["R_i"] - 2.5, z["floor"] + 1.2), (z["R_i"] + 34, z["floor"] + 22), f"R{b['bottom_fillet']:.0f} inside")
+    # diameters
+    dim_h(ax, -kf.flange_od / 2, kf.flange_od / 2, top + 22, f"KF-50 flange Ø{kf.flange_od:.2f}")
+    dim_h(ax, -z["rb"], z["rb"], z["z_neck"] + 6, f"bore Ø{2 * z['rb']:.1f} (> cone {P.CONE_KF.bore:.2f})", fs=6.5,
+          above=False)
+    dim_h(ax, -R_o, R_o, zb - 8, f"Ø{b['body_od']:.1f} x {b['body_wall']:.2f} wall (3 in x 0.065 in)", above=False)
+    # welds
+    weld_symbol(ax, (-R_o, z["z_tt"]), (-140, z["z_tt"] - 6), "W2b: square butt, TIG, full pen.\n3 in ferrule to tube (pot)")
+    weld_symbol(ax, (-R_o, z["z_cap"]), (-140, z["z_cap"] + 14), "W3: square butt, TIG, full pen.\ntube to the end cap's rim")
+    rows = [("1", f"KF-50 x 3 in tri-clamp adapter, turned, bore Ø{2 * z['rb']:.1f}", "4 in 316/316L bar (sheet 5)", "1"),
+            ("2", f"3 in OD x 0.065 316 tube, cut and faced to {z['z_tt'] - z['z_cap']:.1f}", "OnlineMetals 4256", "1"),
+            ("3", "end cap Ø76.2 x 20, R6 inside, 316/316L (sheet 2)", "turned from 3-1/4 in bar", "1"),
+            ("4", "3 in short weld ferrule (14WMP), 316L, on the pot", "sanitary catalogue (not priced)", "1"),
+            ("5", "3 in tri-clamp, pressure-rated; PTFE gaskets (spares)", "sanitary catalogue (not priced)", "1 + 3"),
+            ("6", f"liner 2-3/4 x 0.065 304, {zl1 - zl0:.1f} long; puck Ø70 x 25 (sheet 2)", "McMaster 11116N864; 3 in bar", "1 + 1")]
+    y0 = top + 64
+    ax.text(-170, y0 + 8, "Parts", fontsize=9, weight="bold")
+    for i, r in enumerate(rows):
+        ax.text(-170, y0 - 7 * i, "  ".join(r[:2]), fontsize=7.5)
+        ax.text(-20, y0 - 7 * i, r[2], fontsize=7.5)
+    ax.text(95, y0 + 8, "Interfaces", fontsize=9, weight="bold")
+    for i, t in enumerate(["Cone joint: ISO-KF-50, the existing hinged clamp",
+                           "  (a side port sits 12.4 mm above the cone's face)",
+                           "Centring ring: stainless + FKM, AS568-330",
+                           "+ over-pressure ring 69.85 x 66.55 (A&N 4000076)",
+                           f"Room measured 2026-12-04: {P.Z_JOINT_FACE:.0f} mm, face to floor"]):
+        ax.text(95, y0 - 7 * i, t, fontsize=7.5)
+    ax.set_xlim(-180, 200)
+    ax.set_ylim(z_floor - 12, top + 76)
+    pdf.savefig(fig)
+    fig.savefig(OUT / "sheet1_B_adapter_pot.png", dpi=110)
+    plt.close(fig)
+
+
 def sheet_b_weldment(pdf):
     kf, b = P.JOINT, P.B
     prof, z = PT.option_b_vessel_profile()
@@ -186,16 +269,16 @@ def sheet_b_weldment(pdf):
 def sheet_b_parts(pdf):
     import lathe_cam as LC
     parts = {p.name: p for p in LC.parts()}
-    fig, ax = sheet("B: turned and cut parts", 2, "End cap 316/316L; puck and liner 304; tube 316",
+    fig, ax = sheet("B': turned and cut parts (the pot's)", 2, "End cap 316/316L; puck and liner 304; tube 316",
                     ["Lathe programs and their stock-removal checks: cam/gcode/*.nc, cam/out/lathe_*.png.",
                      "Puck and liner go in and out of the pot through its 72.9 mm ferrule (pot off the cup).",
                      "End cap: rim bore 72.90 = the tube's bore (square butt W3); floor 8; R6 inside corner.",
-                     "Tube: square ends, no burr, no gap at W2/W3 (fit-up for autogenous root)."])
+                     "Tube: square ends, no burr, no gap at W2b/W3 (fit-up for autogenous root)."])
     x0 = 0
     for name, label, extra in (("B_bottom_cap", "End cap (W3 at the rim)", "floor 8, rim 12 (bore 72.90), R6 inside"),
                                ("B_puck", "Catch puck", "6 x 45 deg under (clears R6), 2 x 45 on top"),
                                ("B_liner", "Liner", "2-3/4 x 0.065 304, stands on the puck"),
-                               ("B_body_tube", "Body tube", "3 in x 0.065, faced square")):
+                               ("B_body_tube", "Pot tube", "3 in x 0.065, faced square")):
         if name not in parts:
             continue
         p = parts[name]
@@ -223,7 +306,7 @@ def sheet_b_parts(pdf):
         ax.text(x0, -22, p.note[:70] + ("..." if len(p.note) > 70 else ""), ha="center", fontsize=6)
         x0 += 2 * rmax + 45
     ax.set_xlim(-60, x0 - 20)
-    ax.set_ylim(-30, 150)
+    ax.set_ylim(-30, 175)
     pdf.savefig(fig)
     fig.savefig(OUT / "sheet2_B_parts.png", dpi=110)
     plt.close(fig)
@@ -232,11 +315,11 @@ def sheet_b_parts(pdf):
 # --------------------------------------------------------------------------------------------- sheet 3
 def sheet_fixture(pdf):
     import mill_cam as MC
-    fig, ax = sheet("B: weld-alignment V-block fixture", 3, "6061-T6 flat bar 2-1/2 x 4-1/2 in, sawn to 120",
+    fig, ax = sheet("Weld-alignment V-block fixture (the pot's welds)", 3, "6061-T6 flat bar 2-1/2 x 4-1/2 in, sawn to 120",
                     ["CAM: cam/gcode/fixture_op1.nc (face bottom), fixture_op2.nc (top); checked in CAMotics.",
-                     f"Flange rim rests on a folded 0.025 in ({MC.SHIM:.2f} mm) shim so the flange and tube share an axis.",
+                     "B': W2b with the pot's ferrule past x=0, then slide the pot so the cap overhangs x=120 for W3.",
                      f"Part axis {MC.axis_height():.2f} above the top face; strap clamps on the 4 x M6.",
-                     "Each part's 3 in ferrule overhangs an end: upper part ferrule past x=120, pot ferrule past x=0."])
+                     f"The slot and the {MC.SHIM:.2f} mm shim were for B's welded upper part (KF stub + reducer), not built."])
     L, W, H = MC.L, MC.W, MC.H
     # top view (x along, y across), origin at (0, 80)
     oy = 110
@@ -329,13 +412,12 @@ def sheet_a(pdf):
 
 # --------------------------------------------------------------------------------------------- sheet 5
 def sheet_b_adapter(pdf):
-    """B': the turned adapter (concept). Left: the part, dimensioned. Right: the cup with it, against the split."""
+    """B': the turned adapter. Left: the part, dimensioned. Right: the cup it makes."""
     import json
     kf, tc, b = P.JOINT, P.TC3, P.B
     up, pot, gk, z = PT.b_adapter_profiles()
-    _, _, _, zs = PT.b_split_profiles()
     res = {}
-    for case in ("B_816_adapter", "B_816", "B_hangup_100_adapter", "B_hangup_100"):
+    for case in ("B_816_adapter", "B_hangup_100_adapter"):
         f = ROOT / "analysis" / "out" / "thermal" / case / "result.json"
         if f.exists():
             pk = json.loads(f.read_text())["peaks"]
@@ -344,27 +426,27 @@ def sheet_b_adapter(pdf):
     def peak(case, key):
         v = res.get(case, {}).get(key)
         return f"{v:.0f} C" if v is not None else "(not run)"
-    fig, ax = sheet("B': turned KF-50 to 3 in adapter (concept)", 5,
+    fig, ax = sheet("B': turned KF-50 to 3 in tri-clamp adapter", 5,
                     "316/316L round bar, 4 in (101.6) x 2-1/2 in (BOM line B'1)",
-                    ["Replaces B's welded upper part (stub + reducer + ferrule, welds W1, W2a). Lathe: cam/gcode/B_adapter_op*.nc.",
+                    ["In place of B's welded upper part (no welds). Lathe: cam/gcode/B_adapter_op*.nc. Have a machinist check it.",
                      "TC flange: copy its OD, land, 20 deg back and gasket groove from a bought 3 in 14WMP ferrule *.",
                      "TC end first (bore, cone, face, flange backs), then the KF face on soft jaws. KF face flat, Ra 0.8.",
-                     f"FEA, 816 g of shot: gasket {peak('B_816_adapter', 'N_GASKET')} (split B "
-                     f"{peak('B_816', 'N_GASKET')}), KF O-ring {peak('B_816_adapter', 'N_ORING')}."])
+                     f"FEA, 816 g of shot: gasket {peak('B_816_adapter', 'N_GASKET')}, KF O-ring "
+                     f"{peak('B_816_adapter', 'N_ORING')}; 100 g hung up under the joint: O-ring {peak('B_hangup_100_adapter', 'N_ORING')}."])
     ax.set_position([0.03, 0.17, 0.58, 0.78])
     z0 = z["z_fA"]
     sec = [(r, zz - z0) for r, zz in up]
     H = z["top"] - z0
     section_fill(ax, sec)
     centreline(ax, -10, H + 10)
-    rf, rh, rb, rr = kf.flange_od / 2, kf.hub_od / 2, kf.bore / 2, kf.recess_d / 2
+    rf, rh, rb, rr = kf.flange_od / 2, kf.hub_od / 2, z["rb"], kf.recess_d / 2
     trf, trh, Ri = tc.flange_od / 2, tc.hub_od / 2, z["R_i"]
     z_neck, z_c0, z_c1 = z["z_neck"] - z0, z["z_cone0"] - z0, z["z_cone1"] - z0
     z_hub3 = z_neck - (trh - rh)
     # diameters
     dim_h(ax, -rf, rf, H + 12, f"KF-50 flange Ø{kf.flange_od:.2f}")
     dim_h(ax, -rr, rr, H + 5, f"recess Ø{kf.recess_d:.2f} x {kf.recess_depth:.1f} deep", fs=6.5)
-    dim_h(ax, -rb, rb, H - 9, f"Ø{kf.bore:.1f}", fs=6.5, above=False)
+    dim_h(ax, -rb, rb, H - 9, f"Ø{2 * rb:.1f} (wider than the cone's {P.CONE_KF.bore:.2f})", fs=6.5, above=False)
     dim_h(ax, -trf, trf, -12, f"3 in tri-clamp flange Ø{tc.flange_od:.1f} *", above=False)
     dim_h(ax, -Ri, Ri, 4, f"Ø{2 * Ri:.1f} bore (= the pot's tube bore)", fs=6.5)
     leader(ax, (rh, z_neck + 3), (rf + 22, z_neck + 9), f"neck Ø{kf.hub_od:.1f}")
@@ -401,36 +483,34 @@ def sheet_b_adapter(pdf):
     section_fill(a2, pot, color="0.92")
     zf = z["floor"]
     section_fill(a2, PT.puck_profile_b(zf + 0.2), color="0.7")
-    zl0, zl1 = zf + 0.2 + b["puck_h"], zs["z_fB"] - 3.0
+    zl0, zl1 = zf + 0.2 + b["puck_h"], z["z_liner_top"]
     lo, li = b["liner_od"] / 2, b["liner_od"] / 2 - b["liner_wall"]
     section_fill(a2, [(li, zl0), (lo, zl0), (lo, zl1), (li, zl1)], color="0.75")
     centreline(a2, z["z_bot"] - 10, 15)
     h816 = 0.816 / (P.SHOT["rho"] * 0.6 * math.pi * (li * 1e-3) ** 2) * 1e3
     a2.plot([-li, li], [zl0 + h816] * 2, color="tab:red", lw=1.0, ls="--")
     a2.text(-li - 3, zl0 + h816, "816 g of shot (packed)", fontsize=6.5, color="tab:red", ha="right", va="center")
-    a2.plot([-trf - 4, trf + 4], [zs["z_joint"]] * 2, color="0.4", lw=0.8, ls=":")
-    a2.text(trf + 6, zs["z_joint"], "split B's joint", fontsize=6.5, color="0.3", va="center")
-    a2.text(trf + 6, z["z_joint"], "B' joint (PTFE gasket)", fontsize=6.5, va="center")
+    a2.text(trf + 6, z["z_joint"], "joint (PTFE gasket)", fontsize=6.5, va="center")
     xx = trf + 40
     for y in (z["top"], z["z_joint"], z["z_tt"], z["z_cap"], z["z_bot"]):
         ext(a2, (z["R_o"] + 1, y), (xx + 3, y))
     dim_v(a2, xx, z["z_joint"], z["top"], f"{z['top'] - z['z_joint']:.1f}", fs=6.5)
     dim_v(a2, xx, z["z_cap"], z["z_tt"], f"{z['z_tt'] - z['z_cap']:.1f} tube", fs=6.5)
-    dim_v(a2, xx + 14, z["z_bot"], z["top"], f"{z['top'] - z['z_bot']:.0f} overall (as B)", fs=6.5)
+    dim_v(a2, xx + 14, z["z_bot"], z["top"], f"{z['top'] - z['z_bot']:.0f} overall", fs=6.5)
     a2.text(0, z["top"] + 16, "B' assembled (the pot comes off at the joint)", ha="center", fontsize=10,
             weight="bold")
-    a2.text(0, z["z_bot"] - 14, "Pot: 3 in ferrule + 3 in x 0.065 tube + the same end cap; W2b and W3 only.\n"
-            "Same puck, liner, gasket and clamp as B.", ha="center", fontsize=6.5, va="top")
+    a2.text(0, z["z_bot"] - 14, "Pot: 3 in ferrule + 3 in x 0.065 tube + end cap; welds W2b and W3 (sheet 1).\n"
+            f"Liner {zl1 - zl0:.1f} long, its top 3 mm under the pot's ferrule face.", ha="center", fontsize=6.5, va="top")
     a2.set_xlim(-trf - 30, trf + 75)
     a2.set_ylim(z["z_bot"] - 30, z["top"] + 25)
     pdf.savefig(fig)
-    fig.savefig(OUT / "sheet5_B_adapter_concept.png", dpi=110)
+    fig.savefig(OUT / "sheet5_B_adapter.png", dpi=110)
     plt.close(fig)
 
 
 def main():
     with PdfPages(OUT / "collection_cup_drawings.pdf") as pdf:
-        sheet_b_weldment(pdf)
+        sheet_b_adapter_assembly(pdf)
         sheet_b_parts(pdf)
         sheet_fixture(pdf)
         sheet_a(pdf)

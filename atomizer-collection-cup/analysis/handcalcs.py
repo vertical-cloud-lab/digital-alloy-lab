@@ -67,8 +67,9 @@ def main():
     sys.path.insert(0, str(ROOT / "cad"))
     import parts as PT
     za = PT.b_adapter_profiles(recess=False)[3]
-    for name, D, t_, L in (("B body", b["body_od"], b["body_wall"], b["body_len"] - b["stub_len"] - b["reducer_len"]),
-                           ("B' pot tube (turned adapter)", b["body_od"], b["body_wall"], za["z_tt"] - za["z_cap"]),
+    zs = PT.b_split_profiles(recess=False)[3]
+    for name, D, t_, L in (("B' pot tube (turned adapter, the build)", b["body_od"], b["body_wall"], za["z_tt"] - za["z_cap"]),
+                           ("B pot tube (welded upper part, not built)", b["body_od"], b["body_wall"], zs["z_tt"] - zs["z_cap"]),
                            ("A nipple", kf.tube_od, kf.tube_wall, P.A["nipple_len"])):
         for T, E_T in ((25, 193000.0), (400, 166000.0)):
             pcr_wt = 2.42 * E_T * (t_ / D) ** 2.5 / ((1 - nu ** 2) ** 0.75 * (L / D - 0.45 * (t_ / D) ** 0.5))
@@ -136,7 +137,7 @@ def main():
 
 
 def clearance_from_fea():
-    """Radial clearance between the liner/puck and the vessel bore at each saved time of B_816 (mm)."""
+    """Radial clearance between the liner/puck and B''s pot bore at each saved time of B_816_adapter (mm)."""
     try:
         import axifea as F
         import thermal as TH
@@ -144,10 +145,10 @@ def clearance_from_fea():
         sys.path.insert(0, str(HERE))
         import axifea as F
         import thermal as TH
-    d = TH.OUT / "B_816" / "pass2.frd"
+    d = TH.OUT / "B_816_adapter" / "pass2.frd"
     if not d.exists():
         return "run thermal.py first"
-    spec = TH.CASES["B_816"]
+    spec = TH.CASES["B_816_adapter"]
     regs, cav, probes, info = TH.DESIGNS["B"](spec[1], **spec[2])
     for r in regs:
         r.size *= TH.MESH_SCALE

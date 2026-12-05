@@ -167,7 +167,7 @@ def pile_height(mass_g, radius):
 
 
 def design_B(mass_g, liner=None, puck=True, puck_mat="S304", pile_mat="PILE", pile_T=None, hangup=False, puck_h=None,
-             adapter=False):
+             adapter=False, liner_len=None):
     """hangup=True: the mass is a lump of shot fused to the stub's bore just under the joint (the Nov 13 failure
     mode: hot metal held near the seal), and nothing at the bottom. pile_mat="POWDER", pile_T: a good run."""
     import parts as PT
@@ -211,6 +211,10 @@ def design_B(mass_g, liner=None, puck=True, puck_mat="S304", pile_mat="PILE", pi
         # each variant's liner reaches to 3 mm under its own pot's ferrule face (B' got its own, longer liner when the
         # room under the cone was measured and the pot shortened to fit)
         top_liner = z["z_liner_top"] if adapter else z["z_fB"] - b.get("liner_gap_top", 3.0)
+        if liner_len is None and adapter and b.get("adapter_liner_len"):
+            liner_len = b["adapter_liner_len"]
+        if liner_len is not None:              # a shorter liner, standing on the puck (zz + 0.5 is its foot)
+            top_liner = min(top_liner, zz + 0.5 + liner_len)
     else:
         top_liner = z["z_red"] + 8.0 - 3.0
     if liner:
@@ -462,6 +466,9 @@ CASES = {
     "B_816_powder400_adapter": ("B", 816, {"adapter": True, "pile_mat": "POWDER", "pile_T": 400.0}),
     "B_hangup_25_adapter": ("B", 25, {"hangup": True, "adapter": True}),
     "B_hangup_100_adapter": ("B", 100, {"hangup": True, "adapter": True}),
+    # how long B''s liner should be: to 3 mm under the joint (132.5 mm, the base cases), or shorter
+    "B_816_adapter_liner80": ("B", 816, {"adapter": True, "liner_len": 80.0}),
+    "B_816_adapter_liner105": ("B", 816, {"adapter": True, "liner_len": 105.0}),
     # B with its welded upper part, cut to the same 210 mm: its pot is 67 mm deep under the gasket, so 816 g would
     # stand above the joint (cad/out/checks.md). 400 g shows what even a part charge does to its gasket.
     "B_400": ("B", 400, {}),

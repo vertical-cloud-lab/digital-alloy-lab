@@ -61,7 +61,7 @@
       "setup 1",
       "setup 2 (flipped)"
     ],
-    "note": "2-3/4 in. x 0.065 in. 304 tube (McMaster 11116N864), sawn to 82 mm and faced to 78.9 mm; held on its OD in a collet or soft jaws with 12 mm out. Deburr the bore by hand."
+    "note": "2-3/4 in. x 0.065 in. 304 tube (McMaster 11116N864), sawn to 136 mm and faced to 132.5 mm; held on its OD in a collet or soft jaws with 12 mm out. Deburr the bore by hand."
   },
   {
     "part": "B_body_tube",
@@ -77,7 +77,7 @@
       "setup 1",
       "setup 2 (flipped)"
     ],
-    "note": "3 in. x 0.065 in. 316/316L tube, sawn to 85 mm and faced square to 82.3 mm (weld ends square and burr-free, no gap). Spider or plug in the bore against chatter."
+    "note": "3 in. x 0.065 in. 316/316L tube, sawn to 139 mm and faced square to 136.0 mm (weld ends square and burr-free, no gap). Spider or plug in the bore against chatter."
   },
   {
     "part": "B_adapter",
@@ -88,12 +88,12 @@
     "leftover_max_mm": 0.1,
     "rapids_through_stock": 0,
     "crashes": [],
-    "cut_time_min": 58.3,
+    "cut_time_min": 59.1,
     "programs": [
       "setup 1",
       "setup 2 (flipped)"
     ],
-    "note": "4 in. 316/316L bar. B' upper part (concept, sheet 5): TC end first, then the KF face and its centring-ring recess on soft jaws. Copy the TC face's gasket groove from a bought ferrule."
+    "note": "4 in. 316/316L bar. B' upper part (sheet 5), bored 50.0 at the KF face: TC end first, then the KF face and its centring-ring recess on soft jaws. Copy the TC face's gasket groove from a bought ferrule."
   },
   {
     "part": "C_sleeve",
