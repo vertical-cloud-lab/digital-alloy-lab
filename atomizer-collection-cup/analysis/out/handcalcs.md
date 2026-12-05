@@ -43,29 +43,29 @@ Each block names its formula and source in `handcalcs.py`.
 
 ```json
 {
- "B body at 25 C": {
-  "L_mm": 129.3,
-  "Pcr_short_MPa": 21.2,
+ "B' pot tube (turned adapter, the build) at 25 C": {
+  "L_mm": 136.0,
+  "Pcr_short_MPa": 20.13,
   "Pcr_long_tube_MPa": 4.31,
-  "safety_factor_vs_1bar": 212.0
+  "safety_factor_vs_1bar": 201.0
  },
- "B body at 400 C": {
-  "L_mm": 129.3,
-  "Pcr_short_MPa": 18.24,
+ "B' pot tube (turned adapter, the build) at 400 C": {
+  "L_mm": 136.0,
+  "Pcr_short_MPa": 17.31,
   "Pcr_long_tube_MPa": 3.7,
-  "safety_factor_vs_1bar": 182.0
+  "safety_factor_vs_1bar": 173.0
  },
- "B' pot tube (turned adapter) at 25 C": {
-  "L_mm": 176.0,
-  "Pcr_short_MPa": 15.42,
+ "B pot tube (welded upper part, not built) at 25 C": {
+  "L_mm": 42.4,
+  "Pcr_short_MPa": 70.65,
   "Pcr_long_tube_MPa": 4.31,
-  "safety_factor_vs_1bar": 154.0
+  "safety_factor_vs_1bar": 706.0
  },
- "B' pot tube (turned adapter) at 400 C": {
-  "L_mm": 176.0,
-  "Pcr_short_MPa": 13.26,
+ "B pot tube (welded upper part, not built) at 400 C": {
+  "L_mm": 42.4,
+  "Pcr_short_MPa": 60.77,
   "Pcr_long_tube_MPa": 3.7,
-  "safety_factor_vs_1bar": 133.0
+  "safety_factor_vs_1bar": 608.0
  },
  "A nipple at 25 C": {
   "L_mm": 160.0,
@@ -154,60 +154,60 @@ Each block names its formula and source in `handcalcs.py`.
  {
   "t_s": 10.0,
   "T_puck": 125,
-  "T_vessel": 33,
+  "T_vessel": 32,
   "puck_gap_mm": 1.392,
-  "T_liner": 585,
-  "liner_gap_mm": 1.152,
+  "T_liner": 360,
+  "liner_gap_mm": 1.312,
   "puck_clear_of_opening_mm": 2.9,
   "liner_clear_of_opening_mm": 3.05
  },
  {
   "t_s": 60.0,
   "T_puck": 271,
-  "T_vessel": 101,
-  "puck_gap_mm": 1.338,
-  "T_liner": 684,
-  "liner_gap_mm": 1.118,
+  "T_vessel": 90,
+  "puck_gap_mm": 1.332,
+  "T_liner": 436,
+  "liner_gap_mm": 1.294,
   "puck_clear_of_opening_mm": 2.9,
   "liner_clear_of_opening_mm": 3.05
  },
  {
   "t_s": 300.0,
   "T_puck": 391,
-  "T_vessel": 295,
-  "puck_gap_mm": 1.378,
-  "T_liner": 556,
-  "liner_gap_mm": 1.336,
+  "T_vessel": 264,
+  "puck_gap_mm": 1.359,
+  "T_liner": 429,
+  "liner_gap_mm": 1.407,
   "puck_clear_of_opening_mm": 2.9,
   "liner_clear_of_opening_mm": 3.05
  },
  {
   "t_s": 900.0,
-  "T_puck": 366,
-  "T_vessel": 300,
-  "puck_gap_mm": 1.399,
-  "T_liner": 363,
-  "liner_gap_mm": 1.477,
+  "T_puck": 360,
+  "T_vessel": 272,
+  "puck_gap_mm": 1.385,
+  "T_liner": 309,
+  "liner_gap_mm": 1.495,
   "puck_clear_of_opening_mm": 2.9,
   "liner_clear_of_opening_mm": 3.05
  },
  {
   "t_s": 1800.0,
-  "T_puck": 284,
-  "T_vessel": 232,
-  "puck_gap_mm": 1.411,
-  "T_liner": 269,
-  "liner_gap_mm": 1.496,
+  "T_puck": 277,
+  "T_vessel": 209,
+  "puck_gap_mm": 1.401,
+  "T_liner": 227,
+  "liner_gap_mm": 1.51,
   "puck_clear_of_opening_mm": 2.9,
   "liner_clear_of_opening_mm": 3.05
  },
  {
   "t_s": 3600.0,
-  "T_puck": 179,
-  "T_vessel": 146,
-  "puck_gap_mm": 1.427,
-  "T_liner": 171,
-  "liner_gap_mm": 1.507,
+  "T_puck": 171,
+  "T_vessel": 130,
+  "puck_gap_mm": 1.422,
+  "T_liner": 141,
+  "liner_gap_mm": 1.516,
   "puck_clear_of_opening_mm": 2.9,
   "liner_clear_of_opening_mm": 3.05
  }
