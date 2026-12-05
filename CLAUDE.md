@@ -235,30 +235,38 @@ GH_TOKEN=$GH_READ_PAT_STAGING gh api "repos/sgbaird/agent-staging/contents/<path
 fork of [`Ursa-Laboratories/CubOS`](https://github.com/Ursa-Laboratories/CubOS), the software
 the CubXL runs. Ursa invited a PR for the stir module
 ([byu-vcl issue 133](https://github.com/vertical-cloud-lab/byu-vcl/issues/133#issuecomment-6695975301)).
-`CUBOS_FORK_PAT` (job env in `.github/workflows/claude.yml`) is a fine-grained PAT with
-Contents: read/write on the fork and nothing else.
+`CUBOS_FORK_DEPLOY_KEY` (job env in `.github/workflows/claude.yml`) is an SSH deploy key with
+write access to the fork and nothing else, shared with byu-vcl.
 
-**The token can push to the fork but cannot open the PR on Ursa.** GitHub doesn't let a
-fine-grained PAT contribute to a public repo whose org the token's user isn't a member of. So the
-last step is a link that a person clicks, and the PR opens under their name.
+**The key can push to the fork but can't open a PR anywhere.** A deploy key only speaks git over
+SSH: no API, so no PRs, comments or reviews. Every PR, into the fork's own `main` or onto Ursa,
+ends as a link that a person clicks, and the PR opens under their name.
 
-1. **Sync the fork, then branch from upstream `main`.** Work in `/tmp`, never in this checkout:
+1. **Load the key and sync the fork.** Work in `/tmp`, never in this checkout:
    ```
-   GH_TOKEN=$CUBOS_FORK_PAT gh api -X POST repos/vertical-cloud-lab/CubOS/merge-upstream -f branch=main
-   git clone https://github.com/vertical-cloud-lab/CubOS.git /tmp/CubOS && cd /tmp/CubOS
+   (umask 077 && printf '%s\n' "$CUBOS_FORK_DEPLOY_KEY" > /tmp/cubos_fork_key)
+   export GIT_SSH_COMMAND="ssh -i /tmp/cubos_fork_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+   git clone https://github.com/Ursa-Laboratories/CubOS.git /tmp/CubOS && cd /tmp/CubOS
+   git push git@github.com:vertical-cloud-lab/CubOS.git refs/remotes/origin/main:refs/heads/main
    git checkout -b claude/dal-<issue>-<slug>
    ```
+   The sync push is a fast-forward of the fork's `main` to upstream's. A ruleset on the fork's
+   `main` refuses anything else (and deletion), so if it's refused, the fork's `main` has commits
+   of its own: say so and stop.
 2. **Follow CubOS's own rules.** Read its `CONTRIBUTING.md`, `AGENTS.md` and `CLAUDE.md`, and
    run its tests before pushing. The CubXL runs CubOS `496819c` plus the patches in byu-vcl's
    [`cubos/patches/`](https://github.com/vertical-cloud-lab/byu-vcl/tree/main/cubos/patches).
    Port a change onto current upstream `main`; don't send a patch against `496819c`.
 3. **Push the branch to the fork:**
-   `git push https://x-access-token:$CUBOS_FORK_PAT@github.com/vertical-cloud-lab/CubOS.git claude/dal-<issue>-<slug>`.
-   Never push to the fork's `main` or force-push a branch someone has opened a PR from. The
-   token has no Workflows permission, so leave `.github/workflows/` alone.
+   `git push git@github.com:vertical-cloud-lab/CubOS.git claude/dal-<issue>-<slug>`.
+   Never push to the fork's `main` except the sync above, and never force-push a branch someone
+   has opened a PR from. Leave CubOS's `.github/workflows/` alone unless the change needs it.
 4. **Hand over the PR link** in your comment, with the title and body ready to paste:
-   `https://github.com/Ursa-Laboratories/CubOS/compare/main...vertical-cloud-lab:CubOS:<branch>?expand=1`.
-   Say who should click it: by default the person who pinged you.
+   - onto Ursa: `https://github.com/Ursa-Laboratories/CubOS/compare/main...vertical-cloud-lab:CubOS:<branch>?expand=1`
+   - inside the fork: `https://github.com/vertical-cloud-lab/CubOS/compare/main...<branch>?expand=1`
+
+   Say who should click it: by default the person who pinged you. A series with its own script
+   (byu-vcl's `cubos/fork/*/open_pr.sh`) does steps 1, 3 and 4 itself.
 
 - **Only push to the fork when the person pinging you asks for a CubOS change or PR**, never as
   a side effect of other work.
@@ -266,8 +274,9 @@ last step is a link that a person clicks, and the PR opens under their name.
   apply to the code, commit messages and PR text. Also leave out links that won't resolve for
   Ursa (ME orders, private repos), and keep lab-specific configs (deck files, the CubXL's
   gantry YAML) out unless the change needs them.
-- Never echo the token or save it in a remote or a commit. If it is unset or returns 401/403,
-  say so and stop. It expires 2027-11-10.
+- Never echo the key, and never write it anywhere but a `0600` file under `/tmp` (no repo, no
+  commit, no artifact). If it's unset or the push is denied, say so and stop. It doesn't expire;
+  it's revoked by deleting it under the fork's Settings → Deploy keys.
 
 ## YouTube uploads
 
