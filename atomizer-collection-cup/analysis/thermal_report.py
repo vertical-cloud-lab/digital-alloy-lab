@@ -168,7 +168,7 @@ def main():
         cell = lambda k: f"{pa[k]['T_max']:.0f} / **{pb[k]['T_max']:.0f}**"  # noqa: E731
         md += ["\n## B against B', both 210 mm long (the room Gage measured)\n",
                "Same pot diameter, puck, liner and gasket. B's welded upper part (KF stub + 102 mm reducer) puts its "
-               "tri-clamp 134 mm under the KF face and leaves a short pot; B''s turned adapter puts it 40.5 mm under. "
+               "tri-clamp 134 mm under the KF face and leaves a short pot; the turned adapter of B' puts it 40.5 mm under. "
                "B cannot take 816 g at this length (the pile would reach above its gasket), so the two are compared at "
                "400 g. Peak temperatures (C), B / B':\n",
                "| What lands | KF O-ring | tri-clamp gasket | TC top | TC bottom |", "|---|---|---|---|---|",
@@ -176,7 +176,7 @@ def main():
                f"{cell('TC_BOTTOM')} |"]
     lin = [n for n in ("B_816_adapter", "B_816_adapter_liner105", "B_816_adapter_liner80") if n in res]
     if len(lin) > 1:
-        md += ["\n## B''s liner length (816 g of shot)\n",
+        md += ["\n## Liner length in B' (816 g of shot)\n",
                "The full-length liner (132.5 mm, its top 3 mm under the pot's ferrule face) carries some heat up to the "
                "gasket. Shorter liners standing on the puck:\n",
                "| Liner | tri-clamp gasket max (C) | KF O-ring max (C) | TC top max (C) |", "|---|---:|---:|---:|"]

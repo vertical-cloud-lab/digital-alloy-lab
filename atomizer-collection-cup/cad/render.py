@@ -66,7 +66,8 @@ def draw(pl, parts, offset=(0, 0, 0), cut=True, glass_op=0.35):
         pl.add_mesh(m, color=col, opacity=op, smooth_shading=True, specular=0.35, specular_power=15)
 
 
-def floor(pl, x0, x1, z, y=(-150, 250)):
+def floor(pl, x0, x1, z, y=(-250, 0)):
+    """The floor, in front of the section plane only (behind it, it would hide the gap under a cup)."""
     plane = pv.Plane(center=((x0 + x1) / 2, (y[0] + y[1]) / 2, z), direction=(0, 0, 1),
                      i_size=x1 - x0, j_size=y[1] - y[0])
     pl.add_mesh(plane, color=(0.55, 0.57, 0.6), opacity=1.0)

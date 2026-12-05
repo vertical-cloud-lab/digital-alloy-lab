@@ -489,7 +489,8 @@ def render(n_scale=1.0):
 
 
 def floor_plane(pl):
-    plane = pv.Plane(center=(0, -80, P.Z_FLOOR), direction=(0, 0, 1), i_size=520, j_size=520)
+    # in front of the section plane only: a floor running on behind it would hide the pot's gap to the floor
+    plane = pv.Plane(center=(0, -200, P.Z_FLOOR), direction=(0, 0, 1), i_size=520, j_size=400)
     pl.add_mesh(plane, color=(0.80, 0.81, 0.83))
 
 
