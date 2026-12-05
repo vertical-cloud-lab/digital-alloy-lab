@@ -1,5 +1,15 @@
 # Robot tending: every job planned and audited the byu-vcl PR 318 way
 
+> **Update 2026-12-05 (decisions.md item 11): the chamber door stays where it is let go.** Two torsion springs on its hinge axis
+> and a friction pack hold it at every angle, latched or not, air on or off ([`door_hold.md`](analysis/out/door/door_hold.md)).
+> The door jobs no longer wait for it to fall: `chamber_door_open` pulls the handle to 20° against the friction (6.6–13.7 N; the
+> job pulls with 15 N), lets go, and the door drive takes it to 95°; `chamber_door_powered` closes it with the drive, now supplied
+> at 0.6 MPa. Both pass on M50 ([`ops_door.md`](analysis/out/robot/ops_door.md)): 6.2 mm closest (a fingertip to the cover-slide
+> drawer) and 32.6 % elbow, and 20.1 mm with the arm parked. **The arm can't take the door further by its handle:** pulled to
+> 40°, 60° or 95°, every one of the six MiR positions fails, the wrist or forearm on the VLM tray or the guard's frame, or a
+> fingertip on the handle as the handle turns down. So opening past 20° and closing stay the drive's (the robot's own close was
+> already out: below). `door_mj.py` now runs what the jobs rely on (section "The chamber door in MuJoCo").
+
 > **Update 2026-11-25 (round 6): the liner, reservoir and blade-cartridge jobs have run, and all four pass on M50** (section "Round 6"
 > below, [`ops_r6.md`](analysis/out/robot/ops_r6.md)). On the first run only the reservoir passed.
 > - **Liners:** the round-5 pull tab sat 15 mm outboard of the door opening's side, so the plate fingers cut 3 mm into the opening's
