@@ -141,8 +141,8 @@
     },
     "tip_frame": 237
    },
-   "plan_s": 22.2,
-   "audit_s": 13.5,
+   "plan_s": 15.4,
+   "audit_s": 10.9,
    "note": "",
    "variants_tried": [
     {
@@ -156,5 +156,5 @@
    ]
   }
  ],
- "runtime_s": 109.6
+ "runtime_s": 84.9
 }

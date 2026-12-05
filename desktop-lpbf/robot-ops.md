@@ -9,6 +9,9 @@
 > 40°, 60° or 95°, every one of the six MiR positions fails, the wrist or forearm on the VLM tray or the guard's frame, or a
 > fingertip on the handle as the handle turns down. So opening past 20° and closing stay the drive's (the robot's own close was
 > already out: below). `door_mj.py` now runs what the jobs rely on (section "The chamber door in MuJoCo").
+> **All 22 jobs pass on the merged model** (items 11 and 16; [`ops_items11_16.md`](analysis/out/robot/ops_items11_16.md)). 21 give
+> the fold's frames, bad frames, closest clearance, torque and time; `chamber_door_open` takes 13.6 s against 15.0, since it no
+> longer waits for the door to fall. The balance's parts are in no job's closest pair.
 
 > **Update 2026-12-05 (decisions.md item 16): with the monitoring hardware on, the left liner job passes again**
 > ([`ops_item16_purge.md`](analysis/out/robot/ops_item16_purge.md)). The fold's run failed it in all 7 MiR positions: the left-wall
@@ -20,13 +23,15 @@
 >   work. A robot job for the knob was not tried.
 > - **What the job does now:** `job_liner` starts with the tube, its valve, rod and knob 10 mm out, and the liner carries the slide,
 >   its clip and the purge channel on the clip.
-> - **Result on M50:** pass from x −450, 0 bad frames out of 422, 1.6 mm closest (the liner over the open chamber door), 33.6 %
->   elbow, 24.6 s robot time, 0.087 kg held. Without the monitoring hardware the job gives the same frames, clearance and time
->   (0.073 kg held; [`ops_item16_default.md`](analysis/out/robot/ops_item16_default.md), the same as the fold's `ops_fold.md`).
-> - **All 14 M50 jobs with the monitoring hardware on pass** ([`ops_item16_monitoring.md`](analysis/out/robot/ops_item16_monitoring.md)).
->   Twelve give the same frames and closest clearance as the fold's run. The cover-slide drawer's planned path changed again: 1.8 mm
->   at its closest (the fold's run with the monitoring hardware: 0.6 mm; without it: 1.8 mm). The knob and rod in front of the
->   chamber's left side are in none of the jobs' closest pairs.
+> - **Result on M50** (re-run on the merged model, with item 11's door balance: the same): pass from x −450, 0 bad frames out of
+>   422, 1.6 mm closest (the liner over the open chamber door), 33.6 % elbow, 24.6 s robot time, 0.087 kg held. Without the
+>   monitoring hardware the job gives the same frames, clearance and time (0.073 kg held; [`ops_items11_16.md`](analysis/out/robot/ops_items11_16.md),
+>   the same as the fold's `ops_fold.md`).
+> - **All 22 jobs pass with the monitoring hardware on, on the merged model** ([`ops_items11_16_monitoring.md`](analysis/out/robot/ops_items11_16_monitoring.md)).
+>   Against the fold's runs with the monitoring hardware, three changed: the left liner now passes; the cover-slide drawer's planned
+>   path changed again, 1.8 mm at its closest (the fold's: 0.6 mm; without the monitoring hardware: 1.8 mm); and `chamber_door_open`
+>   takes 13.6 s against 15.0 (item 11). The other 19 give the same frames, clearance, torque and time. The knob and rod in front
+>   of the chamber's left side, and the door balance, are in none of the jobs' closest pairs.
 
 > **Update 2026-11-25 (round 6): the liner, reservoir and blade-cartridge jobs have run, and all four pass on M50** (section "Round 6"
 > below, [`ops_r6.md`](analysis/out/robot/ops_r6.md)). On the first run only the reservoir passed.
@@ -185,7 +190,10 @@ Not in the table:
 - **The liners** (2026-11-23; run 2026-11-25, round 6): patch request 7 is drawn, and `ops.py` has `liner_right` and `liner_left`.
   Each job puts the lips on the side liner's tab, then moves it 4 mm in, 21 mm forward off the ball screw, in to x ±105, down 6 mm
   and out through the door, with the recoater at the other end of its stroke. The same path passes as hand operation M3 (tightest
-  0.36 mm). Round 6 ran them: they failed on the round-5 tab and pass on the hanger tab (section "Round 6"). The reservoir job grips
+  0.36 mm). Round 6 ran them: they failed on the round-5 tab and pass on the hanger tab (section "Round 6"). **With the monitoring
+  hardware fitted (2026-12-05, decisions.md item 16), the left liner has a step before and after it:** a person withdraws the LW
+  purge tube 10 mm by its knob before `liner_left` starts (hand steps M3.6–M3.7), and pushes it back to its stop once the liners
+  are back in (M3.12). `job_liner` starts with the tube out; the robot doesn't touch the knob. The reservoir job grips
   the pull tab at y −84, and the blade job lets the holder slide off its two dowels and plungers; both pass (round 6).
 - **The build module's force column** gives the removal (106 N down: the spigot O-ring's 132 N less the module's 26 N) and the
   insertion (158 N up). Since round 4 the job passes, and both forces are over the 100 N force mode (round 4, still open).
@@ -606,11 +614,11 @@ OMP_NUM_THREADS=1 MUJOCO_GL=egl /tmp/capmem 3.5 xvfb-run -a python analysis/robo
 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl /tmp/capmem 4 xvfb-run -a python analysis/robot/ops.py --jobs liner_right,liner_left,reservoir,blade_cartridge --modules M50 --render --tag _r6
 # round 6 on the merged model: the jar (by its grip fin) and the module swap (zero-point clamps) on all three modules (~25 min)
 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl /tmp/capmem 4 xvfb-run -a python analysis/robot/ops.py --jobs overflow_jar,module_swap --modules M50,S25,L75 --render --tag _r6b
-# decisions.md item 16 (2026-12-05): the left liner with the monitoring hardware on (the purge tube pulled out first), then without it
-# (about 2 min each); and all 14 M50 jobs with the monitoring hardware on (about 8 min)
+# decisions.md items 11 and 16 (2026-12-05), on the merged model: the left liner with the monitoring hardware on (the purge tube
+# pulled out first; about 2 min), then all 22 jobs without and with the monitoring hardware (about 12 and 14 min)
 LPBF_MONITORING=1 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs liner_left --modules M50 --tag _item16_purge
-UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs liner_left --modules M50 --tag _item16_default
-LPBF_MONITORING=1 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --modules M50 --tag _item16_monitoring
+UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --tag _items11_16
+LPBF_MONITORING=1 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --tag _items11_16_monitoring
 ```
 The round-6 runs on the merged model were made in one long-lived Python process that keeps the cell between jobs (it calls the same
 `ops.run_variant`, `ops.run_job`, `ops.audit` and `ops.render`), so `ops_r6b.json` lists the jobs in the order they ran.
