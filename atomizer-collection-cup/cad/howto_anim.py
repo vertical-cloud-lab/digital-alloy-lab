@@ -205,6 +205,18 @@ def callout(d, anchor, at, text, col):
         d.text((x0 + 6, y0 + 3 + 18 * i), t, font=f, fill=(25, 25, 25))
 
 
+def inset(img, path, xy, width, caption):
+    """Paste a photo (scaled to `width`) at xy with a one-line caption under it."""
+    ph = Image.open(path).convert("RGB")
+    ph = ph.resize((width, int(ph.height * width / ph.width)), Image.LANCZOS)
+    d = ImageDraw.Draw(img)
+    x, y = xy
+    d.rectangle([x - 3, y - 3, x + ph.width + 2, y + ph.height + 20], fill=(255, 255, 255), outline=(120, 120, 120))
+    img.paste(ph, (x, y))
+    d.text((x + 2, y + ph.height + 2), caption, font=font(12), fill=(60, 60, 60))
+    return img
+
+
 def header(img, chapter, title, sub, foot=""):
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, W3D, 62], fill=(255, 255, 255))
@@ -443,13 +455,16 @@ def repair(n_scale=1.0, stills=False):
                            BAD, (250, -75)))
         if sec and t > 0.74:
             labels.append(((-(ro - rw / 2), 0, z["glass_bot"] - 1 + lift), "Bottom glass seal (EPDM):\nburnt",
-                           BAD, (-200, 60)))
+                           BAD, (-150, -75)))
         img = st.shot(cam, labels=labels)
         header(img, 1, "What burned and cracked on Nov 13",
                ("Hot shot piled up under the valve: it burned the EPDM valve seat and both glass seals and cracked "
                 "the glass. The steel parts are reusable.") if not sec else
                "Cut in half to show the seals: the seat and both glass seals are what has to be replaced, "
                "with the glass.", "stock cup: AMAZEMET; sizes from photos (dims/), +/-10 %")
+        inset(img, HERE / "img" / "photo_nov17_valve_seat.jpg", (12, 500), 180, "Nov 17: the valve seat")
+        inset(img, HERE / "img" / "photo_nov17_glass_plate.jpg", (W3D - 262, 525), 250,
+              "Nov 17: glass and bottom plate")
         frame(img, active=("R1", "R2", "R3"))
     hold(10)
     if stills:
@@ -529,7 +544,7 @@ def repair(n_scale=1.0, stills=False):
                "Fit the new seat over the disc and stem (soapy water helps), line up the stem holes" if t < 0.72 else
                "Close the halves and tighten the four bolts evenly; turn the lever: it must move freely and seal")
         labels = []
-        if 0.3 < t < 0.6:
+        if 0.3 < t < 0.52:
             labels.append(((top_home[0] + old_side - 30, -60 * seg(t, 0.4, 0.55), zc + top_home[2] + seat_now + lift),
                            "Burnt seat: scrap", BAD, (-60, -80)))
         if t > 0.58:
@@ -553,23 +568,24 @@ def repair(n_scale=1.0, stills=False):
         st.hide_all()
         st.show("bench")
         sb = 80 * (1 - seg(t, 0.0, 0.14))                     # bottom seal into its groove
-        stp = -80 * (1 - seg(t, 0.06, 0.2))                   # top seal into the top plate's groove (upside down)
+        stp = 90 * (1 - seg(t, 0.34, 0.44))                   # top seal onto the glass's top rim
         gl = 160 * (1 - seg(t, 0.22, 0.34))                   # new glass down into the bottom seal
-        gside = -230 * (1 - seg(t, 0.14, 0.24))
-        k_g = seg(t, 0.36, 0.42)                              # guard back over and down
+        gside = 0.0
+        k_g = seg(t, 0.44, 0.50)                              # guard back over and down
         o_guard = (guard_home[0] * (1 - k_g), guard_home[1] * (1 - k_g),
-                   guard_home[2] + (150 - guard_home[2]) * seg(t, 0.34, 0.37) - 150 * seg(t, 0.41, 0.46))
-        rot = 180 * seg(t, 0.46, 0.56)                        # splash plate turned
-        tx = top_home[0] * (1 - seg(t, 0.60, 0.68))           # top assembly up, over and down
-        tz = top_home[2] + (170 - top_home[2]) * seg(t, 0.56, 0.60) - 170 * seg(t, 0.67, 0.78)
+                   guard_home[2] + (150 - guard_home[2]) * seg(t, 0.42, 0.45) - 150 * seg(t, 0.49, 0.54))
+        rot = 180 * seg(t, 0.52, 0.60)                        # splash plate turned
+        tx = top_home[0] * (1 - seg(t, 0.62, 0.70))           # top assembly up, over and down
+        tz = top_home[2] + (170 - top_home[2]) * seg(t, 0.58, 0.62) - 170 * seg(t, 0.69, 0.78)
         nuts = seg(t, 0.78, 0.86)
         o_top = (tx, 0, tz)
         add3 = stock_pose(o_top=o_top, o_guard=o_guard, splash_rot=rot,
                           o_acorn=(0, 0, 60 * (1 - nuts)), acorn_op=nuts)
         st.show("new valve seat", add3(o_top))
         st.show("new bottom glass seal", add3((0, 0, sb)))
-        st.show("new top glass seal", add3((tx, 0, tz + stp)))
-        st.show("new glass", add3((gside, -120 * (1 - seg(t, 0.14, 0.24)), gl)))
+        if t > 0.3:
+            st.show("new top glass seal", add3((0, 0, stp)))
+        st.show("new glass", add3((gside, -230 * (1 - seg(t, 0.12, 0.24)), gl)))
         order = [0, 2, 1, 3]
         labels = []
         if t < 0.2:
@@ -579,11 +595,11 @@ def repair(n_scale=1.0, stills=False):
                            NEW, (170, -40)))
         elif t < 0.34:
             r = links.get("R1", {})
-            labels.append(((gside - 50, -120 * (1 - seg(t, 0.14, 0.24)), (z["glass_top"] + z["glass_bot"]) / 2 + gl + lift),
+            labels.append(((gside - 50, -230 * (1 - seg(t, 0.12, 0.24)), (z["glass_top"] + z["glass_bot"]) / 2 + gl + lift),
                            "New glass: spare from the kit,\nor " + (r.get("vendor", "") + " " +
                                                                     r.get("part_number", "")).strip(), NEW,
                            (-140, -120)))
-        elif t < 0.62:
+        elif 0.5 < t < 0.64:
             rs = P.STOCK["valve_bore"] / 2
             labels.append(((tx + rs * 0.7, 0, z["valve_bot"] - 2 + tz + lift), "Splash plate turned 180°\n(Gage, Nov 19)",
                            (0.15, 0.35, 0.75), (-200, -40)))
@@ -595,10 +611,11 @@ def repair(n_scale=1.0, stills=False):
                 bc = P.STOCK["tie_rod_bc"] / 2
                 labels.append(((bc * math.cos(a_), bc * math.sin(a_), z["valve_bot"] + 18 + lift), str(j + 1),
                                (0.15, 0.35, 0.75), (0, -50)))
-        sub = ("New seals into the grooves: clean, dry, seated all round" if t < 0.16 else
+        sub = ("New bottom seal into its groove: clean, dry, seated all round" if t < 0.16 else
                "New glass into the bottom seal, centred: glass must not touch metal anywhere" if t < 0.34 else
-               "Guard back on" if t < 0.46 else
-               "Splash plate turned 180° from where it was on Nov 13" if t < 0.58 else
+               "New top seal on the glass's top rim" if t < 0.44 else
+               "Guard back on" if t < 0.52 else
+               "Splash plate turned 180° from where it was on Nov 13" if t < 0.60 else
                "Top assembly down over the tie rods, onto the glass" if t < 0.78 else
                "Acorn nuts on; tighten in a cross pattern (1-2-3-4), a quarter turn at a time, until the "
                "seals just compress")
@@ -843,7 +860,7 @@ def make(n_scale=1.0, stills=False):
             bb = M["w2b"].bounds
             labels.append(((-2.0, -40, ax_h + 25), "W2b: TIG, argon back-purge,\ncopper chill ring on the flange",
                            HOT, (-150, -120)))
-        img = st.shot([(-420, -760, 520), (110, 0, 0), (0, 0, 1)], labels=labels)
+        img = st.shot([(-420 + 40, -760, 520), (70, 0, 40), (0, 0, 1)], parallel=150, labels=labels)
         header(img, 3, "Weld the pot: ferrule + tube in the V-block",
                "Tack three times, then weld; ER316L rod (B16)")
         frame(img, done=done_all)
@@ -975,6 +992,104 @@ def make(n_scale=1.0, stills=False):
     return frames, chapters
 
 
+# ------------------------------------------------------------------------------------------- where to measure
+def dim(d, a, b, label, col=(0.10, 0.35, 0.80), off=(0, 0), end_ticks=True):
+    """Dimension line between projected points a and b, with arrowheads and a label at its middle (+off)."""
+    rgb = tuple(int(255 * c) for c in col)
+    d.line([a, b], fill=rgb, width=2)
+    for p, q in ((a, b), (b, a)):
+        ang = math.atan2(q[1] - p[1], q[0] - p[0])
+        for s_ in (-0.45, 0.45):
+            d.line([p, (p[0] + 11 * math.cos(ang + s_), p[1] + 11 * math.sin(ang + s_))], fill=rgb, width=2)
+    mx, my = (a[0] + b[0]) / 2 + off[0], (a[1] + b[1]) / 2 + off[1]
+    f = font(15, "bold")
+    w = d.textlength(label, font=f) + 10
+    d.rectangle([mx - w / 2, my - 11, mx + w / 2, my + 11], fill=(255, 255, 255), outline=rgb, width=2)
+    d.text((mx - w / 2 + 5, my - 9), label, font=f, fill=rgb)
+
+
+def guide():
+    """cad/img/measure_guide.png: where the dimensions still needed are, on the cone joint and the stock cup."""
+    import cadquery as cq
+    kf = P.JOINT
+    # ---- left: the cone's outlet, the KF clamp and centring ring, and the pot's way out (B')
+    st = Stage()
+    for i, (n, s_, c, m) in enumerate(PT.cone_section()):
+        st.add(f"cone {i}", half(mesh(s_)), c)
+    ring, oring = PT.kf_centring_ring(kf, 0.0)
+    st.add("ring", half(mesh(ring)), DARK)
+    st.add("oring", half(mesh(oring)), PT.FKM)
+    st.add("clamp", half(mesh(PT.kf_clamp(kf, 0.0))), STEEL)
+    for k in list(st.a):
+        st.show(k)
+    cam = [(250, -900, 90), (0, 0, 8), (0, 0, 1)]
+    img = st.shot(cam, parallel=64)
+    d = ImageDraw.Draw(img)
+    pr = st.project
+    rw = kf.clamp_w / 2
+    xo = kf.clamp_od / 2 + 4
+    a, b = pr([(-xo, 0, -rw), (-xo, 0, rw)])
+    dim(d, a, b, "M1  clamp width", off=(-95, 0))
+    ri = kf.ring_id / 2
+    a, b = pr([(-ri, 0, 0.0), (ri, 0, 0.0)])
+    dim(d, a, b, "M2  centring-ring bore", off=(0, 60))
+    sp = P.CONE_SIDE_PORT
+    zp = kf.ring_thk / 2 + sp["z_under"] + sp["od"] / 2
+    ang = math.radians(sp["angle_deg"])
+    rp = sp["r_end"] - 4
+    (px, py), = pr([(rp * math.cos(ang), max(rp * math.sin(ang), 1.0), zp)])
+    callout(d, (px, py), (px + 120, py - 70), "side port, 12.4 ± 3 mm\nabove the sealing face", (0.3, 0.3, 0.3))
+    header(img, "A", "The cone's joint (for B')",
+           "M1: the KF clamp's width and the size stamped on it: the clamp must fit under the side port. "
+           "M2: the bore of the centring ring on the cone now (standard 49.4-50; a photo suggests ~44)")
+    for i, t in enumerate(textwrap.wrap("M3: room to slide the pot out toward the operator: about 160 mm clear in "
+                                        "front of the cone, from 26 to 236 mm above the floor. Check where the "
+                                        "cooling-water hoses run.", 100)):
+        d.text((16, H - 48 + 18 * i), t, font=font(14), fill=(30, 30, 30))
+    left = img
+    st.pl.close()
+    # ---- right: the stock cup, cut in half
+    st = Stage()
+    cup, z, zc = stock_groups()
+    for name, (shape, col) in cup.items():
+        if name in ("glass, cracked",):
+            continue
+        st.add(name, half(mesh(shape)), col, 0.5 if "glass tube" in name else 1.0)
+    for k in list(st.a):
+        st.show(k)
+    s_ = P.STOCK
+    ro, rw_ = s_["glass_od"] / 2, s_["glass_wall"]
+    cam = [(320, -1000, 60), (0, 0, -120), (0, 0, 1)]
+    img = st.shot(cam, parallel=150)
+    d = ImageDraw.Draw(img)
+    pr = st.project
+    zg = (z["glass_top"] + z["glass_bot"]) / 2
+    a, b = pr([(-ro, 0, zg), (ro, 0, zg)])
+    dim(d, a, b, "M4  glass OD and wall", off=(0, -24))
+    a, b = pr([(ro + 30, 0, z["glass_bot"]), (ro + 30, 0, z["glass_top"])])
+    dim(d, a, b, "M5  glass length", off=(95, 0))
+    g_out, g_in = ro + 1.5, ro - rw_ - 1.5
+    a, b = pr([(-g_out, 0, z["bplate_top"] + 0.5), (-g_in, 0, z["bplate_top"] + 0.5)])
+    dim(d, a, b, "M6  groove ID / OD / depth (both plates)", off=(-40, 40))
+    vb = s_["valve_bore"] / 2
+    a, b = pr([(-vb + 3.0, 0, zc), (vb - 3.0, 0, zc)])
+    dim(d, a, b, "M7  valve seat ID / OD / height, size marking", off=(0, -60))
+    a, b = pr([(0, 0, z["valve_bot"] - 12.0), (vb - 1.0, 0, z["valve_bot"] - 12.0)])
+    dim(d, a, b, "M8  splash plate: mark its direction", off=(170, 18))
+    header(img, "B", "The stock cup, to order generic glass and seals",
+           "Only needed if the spares kit and AMAZEMET's parts aren't used. Calipers on the old parts, or on a new seal "
+           "from the kit")
+    right = img
+    st.pl.close()
+    out = Image.new("RGB", (2 * W3D, H), (255, 255, 255))
+    out.paste(left, (0, 0))
+    out.paste(right, (W3D, 0))
+    ImageDraw.Draw(out).line([(W3D, 0), (W3D, H)], fill=(190, 190, 190), width=2)
+    IMG.mkdir(exist_ok=True)
+    out.save(IMG / "measure_guide.png")
+    print("measure_guide.png")
+
+
 # ------------------------------------------------------------------------------------------- output
 def save(frames, name, gif_scale=0.75, dt=0.11):
     """GIF (scaled, one shared 160-colour palette, no dithering, so Pillow only stores what changes between frames)
@@ -1013,6 +1128,8 @@ def main(argv):
         fr, ch = repair(n_scale, stills)
         save(fr, "repair_stock")
         print("chapters:", ch)
+    if what == "guide":
+        guide()
     if what in ("make", "both"):
         fr, ch = make(n_scale, stills)
         save(fr, "make_bprime")
