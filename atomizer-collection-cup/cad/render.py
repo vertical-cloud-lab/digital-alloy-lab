@@ -3,9 +3,9 @@
     xvfb-run -a -s "-screen 0 1920x1080x24" python cad/render.py          # everything, ~3 min
     xvfb-run -a -s "-screen 0 1920x1080x24" python cad/render.py lineup   # one item
 
-Writes cad/img/: lineup.png (the stock cup and options A, B and C under the cone, cut in half),
-option_b_exploded.png, option_a_exploded.png, option_c_exploded.png, and assembly_b.gif (assemble,
-hang under the cone, clamp, then unclamp, drop, slide out and cap).
+Writes cad/img/: lineup.png (the stock cup and options A, B' and C under the cone, cut in half, on the floor
+Gage measured), option_b_exploded.png (B': the build), option_a_exploded.png, option_c_exploded.png, and, with
+`gif`, assembly_b.gif (B's old one-piece weldment going on and off; superseded by build_gif.py).
 """
 
 import math
@@ -75,7 +75,7 @@ def floor(pl, x0, x1, z, y=(-150, 250)):
 def lineup():
     """Four cups side by side under copies of the cone, cut in half."""
     sets = [("Stock (glass, valve)", PT.stock_cup()), ("A: catalogue KF nipple", PT.option_a()),
-            ("B: welded 316L (recommended)", PT.option_b()), ("C: quartz + spacer", PT.option_c())]
+            ("B': turned adapter + pot (build)", PT.option_b(adapter=True)), ("C: quartz + spacer", PT.option_c())]
     pl = new_plotter((2400, 1250))
     dx = 330.0
     for i, (title, parts) in enumerate(sets):
@@ -83,8 +83,8 @@ def lineup():
         draw(pl, PT.cone_section() + PT.joint_hardware() + parts, offset=off)
         pl.add_point_labels([(i * dx, -60, 260)], [title], font_size=26, text_color="black",
                             shape_opacity=0.0, show_points=False, always_visible=True)
-    floor(pl, -200, 3 * dx + 200, -P.Z_JOINT_FACE)
-    pl.add_point_labels([(-160, -60, -P.Z_JOINT_FACE + 8)], [f"mat ({P.Z_JOINT_FACE:.0f} mm below the joint)"],
+    floor(pl, -200, 3 * dx + 200, P.Z_FLOOR)
+    pl.add_point_labels([(-160, -60, P.Z_FLOOR + 8)], [f"floor ({P.Z_JOINT_FACE:.0f} mm under the cone's sealing face)"],
                         font_size=18, text_color=(0.2, 0.2, 0.2), shape_opacity=0.0, show_points=False,
                         always_visible=True)
     pl.camera_position = [(1.5 * dx, -1650, 60), (1.5 * dx, 0, -40), (0, 0, 1)]
@@ -95,17 +95,21 @@ def lineup():
 
 
 def exploded(which):
-    if which == "b":
-        parts = PT.joint_hardware() + PT.option_b(explode=0.0)
-        stack = [("B: catch puck (304)", -110), ("B: sacrificial liner (304)", -245), ("joint: centring ring", 40),
+    if which == "b":                    # B', the build: the adapter stays on the cone, the pot comes off each run
+        parts = PT.joint_hardware() + PT.option_b(explode=0.0, adapter=True)
+        stack = [("B': tri-clamp gasket", -62), ("B': pot", -105), ("B: weld bead", -105), ("B: catch puck", -155),
+                 ("B: sacrificial liner", -330), ("B: thermocouple band clamp (bottom)", -105),
+                 ("B: type K thermocouple (bottom)", -105), ("B': 3 in tri-clamp", -30), ("joint: centring ring", 40),
                  ("joint: O-ring", 40), ("joint: over-pressure ring", 40), ("joint: KF clamp", 85)]
-        labels = {"B: welded 316L vessel": "316L weldment: KF-50 stub + 3x2 in reducer\n+ 3 in tube + 8 mm floor (W1-W3)",
+        labels = {"B': turned KF-50 to 3 in adapter (316L)": "turned 316L adapter, KF-50 to 3 in tri-clamp\n(stays on the cone; top TC on its neck)",
+                  "B': tri-clamp gasket 3 in (PTFE)": "3 in tri-clamp gasket (PTFE)",
+                  "B': pot (3 in ferrule + tube + end cap), welded": "316L pot: 3 in ferrule + tube\n+ 8 mm end cap (W2b, W3)",
+                  "B': 3 in tri-clamp": "3 in tri-clamp (comes off every run)",
                   "B: sacrificial liner (304)": "304 liner, 2-3/4 x 0.065 (drops in, sacrificial)",
                   "B: catch puck (304)": "304 catch puck (sits on the floor)",
                   "joint: centring ring": "centring ring + FKM O-ring (AS568-330)",
                   "joint: over-pressure ring": "over-pressure ring (A&N 4000076)",
                   "joint: KF clamp": "existing KF clamp (finger-tight)",
-                  "B: thermocouple band clamp (top)": "type K washer TC under a band (top)",
                   "B: thermocouple band clamp (bottom)": "type K washer TC under a band (bottom)"}
     elif which == "a":
         parts = PT.joint_hardware() + PT.option_a()
@@ -141,9 +145,9 @@ def exploded(which):
             txt.append(labels[name])
     pl.add_point_labels(pts, txt, font_size=20, text_color="black", shape_color="white", shape_opacity=0.8,
                         point_color="black", point_size=8, always_visible=True)
-    pl.camera_position = [(260, -1300, -60), (60, 0, -150 if which == "b" else -120), (0, 0, 1)]
+    pl.camera_position = [(260, -1300, -60), (60, 0, -200 if which == "b" else -120), (0, 0, 1)]
     pl.camera.parallel_projection = True
-    pl.camera.parallel_scale = 330 if which == "b" else 260
+    pl.camera.parallel_scale = 370 if which == "b" else 260
     pl.screenshot(str(IMG / f"option_{which}_exploded.png"))
     pl.close()
 
@@ -216,7 +220,7 @@ def assembly_gif(n=120):
             k = ease((t - 0.92) / 0.08)
             pl.add_mesh(cap_m.translate(off + [0, 0, 120 * (1 - k) - kf.ring_thk / 2 - 0.0], inplace=False),
                         color=PT.STEEL_DK, smooth_shading=True)
-        floor(pl, -250, 650, -P.Z_JOINT_FACE)
+        floor(pl, -250, 650, P.Z_FLOOR)
         step = ("puck in" if t < 0.15 else "liner in" if t < 0.3 else "lift onto the cone" if t < 0.5 else
                 "close the clamp" if t < 0.6 else "run" if t < 0.68 else "open the clamp" if t < 0.76 else
                 f"drop {kf.ring_thk + 3:.0f} mm to clear the ring" if t < 0.84 else "slide out" if t < 0.92
@@ -232,7 +236,7 @@ def assembly_gif(n=120):
 
 
 if __name__ == "__main__":
-    what = sys.argv[1:] or ["lineup", "b", "a", "c", "gif"]
+    what = sys.argv[1:] or ["lineup", "b", "a", "c"]
     if "lineup" in what:
         lineup()
     for w in ("a", "b", "c"):
