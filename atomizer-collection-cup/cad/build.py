@@ -103,7 +103,10 @@ def main():
         rmax = max(max(abs(s.BoundingBox().xmax), abs(s.BoundingBox().xmin), abs(s.BoundingBox().ymax),
                        abs(s.BoundingBox().ymin)) for _, s, _, _ in parts)
         room = zmin - P.Z_FLOOR                # gap between the cup's lowest point and the floor
-        need = P.JOINT.ring_thk + 3.0
+        need = P.JOINT.ring_thk + 3.0          # the drop that frees the centring ring
+        # new builds keep FLOOR_CLEARANCE_MIN; the stock cup and C (the stock cup's height) are existing hardware,
+        # judged by the drop alone
+        rule = need if name in ("stock", "option_c") else max(P.FLOOR_CLEARANCE_MIN, need)
         inter = check(name, parts, cone)
         asm = cq.Assembly(name=name)
         for i, (n, s, col, mat) in enumerate(parts):
@@ -112,8 +115,8 @@ def main():
         report["assemblies"][name] = {
             "parts": len(parts), "mass_kg": round(mass, 2), "lowest_point_z_mm": round(zmin, 1),
             "length_below_joint_mm": round(-zmin, 1), "max_radius_mm": round(rmax, 1),
-            "gap_to_floor_mm": round(room, 1), "drop_needed_to_remove_mm": need,
-            "fits": room >= max(P.FLOOR_CLEARANCE_MIN, need), "interferences": inter,
+            "gap_to_floor_mm": round(room, 1), "drop_needed_to_remove_mm": need, "fit_rule_mm": rule,
+            "fits": room >= rule, "interferences": inter,
         }
         print(name, report["assemblies"][name]["mass_kg"], "kg", len(inter), "interferences", flush=True)
     full = cq.Assembly(name="machine_cone")
@@ -124,15 +127,19 @@ def main():
     report["charge_816g"] = charge_check()
     (OUT / "checks.json").write_text(json.dumps(report, indent=2) + "\n")
     lines = [f"# CAD checks ({P.JOINT.name} joint, cone's sealing face {P.Z_JOINT_FACE:.0f} mm above the floor)\n",
-             f"Room measured 2026-12-04 (Gage's safe value; the photo reads {P.Z_JOINT_FACE_PHOTO:.0f}). A cup fits if its "
-             f"lowest point stays at least {P.FLOOR_CLEARANCE_MIN:.0f} mm above the floor.\n",
-             "| Assembly | Parts | Mass (kg) | Length below joint (mm) | Gap to floor (mm) | Fits | Interferences |",
-             "|---|---:|---:|---:|---:|---|---|"]
+             f"Room measured 2026-12-04 (Gage's safe value; the photo reads {P.Z_JOINT_FACE_PHOTO:.0f}). A new cup (A, B, "
+             f"B') fits if its lowest point stays at least {P.FLOOR_CLEARANCE_MIN:.0f} mm above the floor. The stock cup "
+             f"and C, which keeps the stock cup's height, are judged by the {P.JOINT.ring_thk + 3.0:.0f} mm drop that "
+             "frees the centring ring. The stock cup's 234 mm is a photo estimate (params.STOCK): it does come off the "
+             "machine, so it is shorter than that or the face sits nearer the photo's reading.\n",
+             "| Assembly | Parts | Mass (kg) | Length below joint (mm) | Gap to floor (mm) | Needs (mm) | Fits | "
+             "Interferences |",
+             "|---|---:|---:|---:|---:|---:|---|---|"]
     for n, r in report["assemblies"].items():
         it = "none" if not r["interferences"] else "; ".join(f"{x['a']} / {x['b']} {x['mm3']} mm3"
                                                            for x in r["interferences"])
         lines.append(f"| {n} | {r['parts']} | {r['mass_kg']} | {r['length_below_joint_mm']} | "
-                     f"{r['gap_to_floor_mm']} | {'yes' if r['fits'] else '**no**'} | {it} |")
+                     f"{r['gap_to_floor_mm']} | {r['fit_rule_mm']:.0f} | {'yes' if r['fits'] else '**no**'} | {it} |")
     lines.append("\nUsable volume (cm3): " + ", ".join(f"{k} {v}" for k, v in report["capacity_cm3"].items()))
     lines += ["\n## An 816 g charge of shot in each B pot\n",
               "Puck on the floor, the pile 60 % dense inside the liner. The gasket is the pot's ferrule face.\n",

@@ -419,7 +419,7 @@ def main(argv):
     for k, v in res["glass"].items():
         L.append(f"| {k} | {v['glass']} | {v['p1_max']} | {v['t_worst_s']:.0f} | {v['design_tensile']} | {v['short_term']} |")
     if res.get("upper"):
-        L += ["\n## B''s adapter, shot fused in the bore just under the KF joint\n",
+        L += ["\n## The B' adapter, shot fused in the bore just under the KF joint\n",
               "Elastic thermal stress at the worst of the saved times (10, 60, 300, 900, 1800, 3600 s), held on one ring "
               "at the KF flange's back taper. Face dish: how far the KF face's O-ring land tilts while hot.\n",
               "| Case | design | worst at t (s) | max von Mises (MPa) | where (r, z mm) | T there (C) | yield there (MPa) | "

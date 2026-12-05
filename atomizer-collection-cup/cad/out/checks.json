@@ -10,6 +10,7 @@
       "max_radius_mm": 183.3,
       "gap_to_floor_mm": 4.0,
       "drop_needed_to_remove_mm": 7.0,
+      "fit_rule_mm": 7.0,
       "fits": false,
       "interferences": []
     },
@@ -21,6 +22,7 @@
       "max_radius_mm": 66.0,
       "gap_to_floor_mm": 63.0,
       "drop_needed_to_remove_mm": 7.0,
+      "fit_rule_mm": 25.0,
       "fits": true,
       "interferences": []
     },
@@ -32,6 +34,7 @@
       "max_radius_mm": 99.3,
       "gap_to_floor_mm": 26.0,
       "drop_needed_to_remove_mm": 7.0,
+      "fit_rule_mm": 25.0,
       "fits": true,
       "interferences": []
     },
@@ -43,6 +46,7 @@
       "max_radius_mm": 85.0,
       "gap_to_floor_mm": 4.0,
       "drop_needed_to_remove_mm": 7.0,
+      "fit_rule_mm": 7.0,
       "fits": false,
       "interferences": []
     },
@@ -54,6 +58,7 @@
       "max_radius_mm": 99.3,
       "gap_to_floor_mm": 26.0,
       "drop_needed_to_remove_mm": 7.0,
+      "fit_rule_mm": 25.0,
       "fits": true,
       "interferences": []
     }

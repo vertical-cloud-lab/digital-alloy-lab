@@ -106,6 +106,13 @@ def weld_symbol(ax, xy, xytext, text):
 
 
 # --------------------------------------------------------------------------------------------- sheet 1
+def _liner_len():
+    """The liner's cut length, as the lathe CAM faces it (the CAD seats the puck and liner 0.2 mm apart, so its liner
+    is 0.2 mm shorter)."""
+    import lathe_cam as LC
+    return LC.liner_length_b(adapter=True)
+
+
 def sheet_b_adapter_assembly(pdf):
     """Sheet 1: B' as built. The adapter stays on the cone's KF-50 outlet; the pot (3 in ferrule + tube + end cap,
     welds W2b and W3) hangs from it on a 3 in tri-clamp and comes off after every run."""
@@ -116,7 +123,7 @@ def sheet_b_adapter_assembly(pdf):
                     ["Pot welds W2b, W3: TIG (pulsed, <=0.5 kJ/mm), argon back-purge, full penetration; chill the ferrule face.",
                      "Hydro proof the pot at 1.2 bar (ported 3 in cap), then soap at +0.3 bar; rate-of-rise on the machine.",
                      "Pickle/passivate the welds (citric or nitric) or brush with a stainless-only brush.",
-                     "Weld the pot in the V-block fixture (sheet 3), in two placements; check it runs true to 0.3 TIR."])
+                     "Weld the pot in the V-block fixture (sheet 3), one placement; check it hangs square to 0.5 mm."])
     section_fill(ax, up)
     section_fill(ax, pot, color="0.92")
     section_fill(ax, gk, color="0.3")
@@ -168,7 +175,7 @@ def sheet_b_adapter_assembly(pdf):
             ("3", "end cap Ø76.2 x 20, R6 inside, 316/316L (sheet 2)", "turned from 3-1/4 in bar", "1"),
             ("4", "3 in short weld ferrule (14WMP), 316L, on the pot", "sanitary catalogue (not priced)", "1"),
             ("5", "3 in tri-clamp, pressure-rated; PTFE gaskets (spares)", "sanitary catalogue (not priced)", "1 + 3"),
-            ("6", f"liner 2-3/4 x 0.065 304, {zl1 - zl0:.1f} long; puck Ø70 x 25 (sheet 2)", "McMaster 11116N864; 3 in bar", "1 + 1")]
+            ("6", f"liner 2-3/4 x 0.065 304, {_liner_len():.1f} long; puck Ø70 x 25 (sheet 2)", "McMaster 11116N864; 3 in bar", "1 + 1")]
     y0 = top + 64
     ax.text(-170, y0 + 8, "Parts", fontsize=9, weight="bold")
     for i, r in enumerate(rows):
@@ -317,7 +324,7 @@ def sheet_fixture(pdf):
     import mill_cam as MC
     fig, ax = sheet("Weld-alignment V-block fixture (the pot's welds)", 3, "6061-T6 flat bar 2-1/2 x 4-1/2 in, sawn to 120",
                     ["CAM: cam/gcode/fixture_op1.nc (face bottom), fixture_op2.nc (top); checked in CAMotics.",
-                     "B': W2b with the pot's ferrule past x=0, then slide the pot so the cap overhangs x=120 for W3.",
+                     "B': the pot's 136 mm tube spans the block: W2b with the ferrule past x=0, W3 with the cap past x=120.",
                      f"Part axis {MC.axis_height():.2f} above the top face; strap clamps on the 4 x M6.",
                      f"The slot and the {MC.SHIM:.2f} mm shim were for B's welded upper part (KF stub + reducer), not built."])
     L, W, H = MC.L, MC.W, MC.H
