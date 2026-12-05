@@ -123,7 +123,7 @@ The FEA's stresses at these pressures are small: 9.5 MPa at +1.2 bar and 9.0 MPa
 
 | Channel | Alarm | What the FEA says it means |
 |---|---|---|
-| Top | **85 °C** | With the pile in the pot, the top peaks at 29 / 43 / 70 °C for 100 / 400 / 816 g of shot, about 20 minutes after it lands (72 °C if the pile conducts poorly). 85 °C within the first minute means hot metal is held near the KF joint, the Nov 13 failure mode: a 25 g hang-up crosses it at 17 s and peaks at 102 °C. **It can't save the O-ring:** with 25 g of shot fused in the bore just under the joint, the O-ring passes 150 °C at 2 s. Stop the pour, and replace the O-ring afterwards. |
+| Top | **85 °C** | With the pile in the pot, the top peaks at 29 / 43 / 70 °C for 100 / 400 / 816 g of shot, 20–40 minutes after it lands (72 °C if the pile conducts poorly). 85 °C within the first minute means hot metal is held near the KF joint, the Nov 13 failure mode: a 25 g hang-up crosses it at 17 s and peaks at 102 °C. **It can't save the O-ring:** with 25 g of shot fused in the bore just under the joint, the O-ring passes 150 °C at 2 s. Stop the pour, and replace the O-ring afterwards. |
 | Bottom | **150 °C** | Shot is in the pot. It sounds 144 s after 816 g lands and 166 s after 400 g. A good run's powder (816 g arriving at 400 °C) peaks at 86 °C. 100 g of shot peaks at 107 °C, so no alarm doesn't prove there was no shot. **The stop rule during the pour stays visual:** if the plate isn't making powder within 20–30 s, close the sealing rod. |
 
 ## 6. Install

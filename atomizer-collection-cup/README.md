@@ -141,7 +141,7 @@ runs and small copper charges only, always with the shields. It fits the measure
     KF-50 to 3 in tri-clamp adapter would also do if its bore is 50 mm or wider with no step facing up; the 2 in
     version wasn't found at McMaster, Duniway or A&N, and the 3 in one hasn't been searched for.
 - **The 85 °C top alarm rests on the FEA.** Log the first runs: a normal run's top trace should peak at about
-  30–70 °C some 20 minutes after the pour. Set the alarm from the traces if they differ.
+  30–70 °C some 20–40 minutes after the pour. Set the alarm from the traces if they differ.
 - The 1.5 mm gap between the liner and the pot's wall is shadowed by the adapter's 50 mm bore, so falling shot
   can only reach it by bouncing. If powder does collect there, it comes out when the liner is lifted.
 - The sanitary parts (ferrule, clamp, gaskets, caps) aren't priced yet. Their sizes are the ASME BPE / 3-A
