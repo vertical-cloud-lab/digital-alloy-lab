@@ -1,0 +1,63 @@
+{
+ "scene": "sop04_c4",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 9,
+ "allow": [
+  [
+   "op/glove",
+   "eddy:probe*"
+  ],
+  [
+   "eddy:probe*",
+   "cp*"
+  ],
+  [
+   "eddy:probe*",
+   "eddy:standards*"
+  ],
+  [
+   "cable*",
+   "*"
+  ],
+  [
+   "op/glove",
+   "cp*"
+  ],
+  [
+   "cp*",
+   "mat"
+  ]
+ ],
+ "pairs": {
+  "op/glove | bench/top": {
+   "frames": 6,
+   "first": 893,
+   "last": 1688,
+   "max_depth_mm": 5.79,
+   "steps": [
+    "Calibration",
+    "Measure"
+   ]
+  },
+  "op/glove | mat": {
+   "frames": 5,
+   "first": 896,
+   "last": 1691,
+   "max_depth_mm": 5.23,
+   "steps": [
+    "Calibration",
+    "Measure"
+   ]
+  },
+  "op/shoes | bench/kick": {
+   "frames": 2,
+   "first": 953,
+   "last": 956,
+   "max_depth_mm": 5.66,
+   "steps": [
+    "Calibration"
+   ]
+  }
+ }
+}

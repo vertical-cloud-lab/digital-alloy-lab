@@ -1,0 +1,61 @@
+{
+ "scene": "sop03_c4",
+ "checked_every": 3,
+ "depth_threshold_mm": 1.5,
+ "frames_in_collision": 0,
+ "allow": [
+  [
+   "mount/*",
+   "vhx:turntable*"
+  ],
+  [
+   "mount/*",
+   "vhx:table*"
+  ],
+  [
+   "vhx:table*",
+   "vhx:turntable*"
+  ],
+  [
+   "polisher:holder*",
+   "polisher:cloth*"
+  ],
+  [
+   "polisher:holder*",
+   "polisher:paper*"
+  ],
+  [
+   "polisher:head*",
+   "polisher:body/inst_grey*"
+  ],
+  [
+   "polisher:platen*",
+   "polisher:body/inst_grey*"
+  ],
+  [
+   "vhx:table*",
+   "vhx:body*"
+  ],
+  [
+   "secB/*",
+   "bench/*"
+  ],
+  [
+   "secF/*",
+   "bench/*"
+  ],
+  [
+   "secF/*",
+   "secB/*"
+  ],
+  [
+   "cutplane/*",
+   "*"
+  ],
+  [
+   "zarrow/*",
+   "*"
+  ]
+ ],
+ "pairs": {}
+}

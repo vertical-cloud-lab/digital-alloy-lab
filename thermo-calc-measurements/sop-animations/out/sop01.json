@@ -1,0 +1,576 @@
+{
+ "name": "sop01",
+ "fps": 30,
+ "n_frames": 11077,
+ "chapters": [
+  "sop01_c1",
+  "sop01_c2",
+  "sop01_c3",
+  "sop01_c4",
+  "sop01_c5",
+  "sop01_c6"
+ ],
+ "substeps": [
+  {
+   "label": "SOP 01",
+   "caption": "SOP 01 · DSC melting and freezing of atomized powder",
+   "start_frame": 0,
+   "end_frame": 119,
+   "card": true,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Overview",
+   "caption": "The DSC bench, left to right | splitter, microbalance, STA, PC; argon and pump",
+   "start_frame": 120,
+   "end_frame": 363,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "A riffle-split sub-sample, not a scoop off the top",
+   "start_frame": 364,
+   "end_frame": 465,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "A riffle-split sub-sample, not a scoop off the top",
+   "start_frame": 466,
+   "end_frame": 517,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "A riffle-split sub-sample, not a scoop off the top",
+   "start_frame": 518,
+   "end_frame": 645,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Half runs to each pan through alternate chutes",
+   "start_frame": 646,
+   "end_frame": 871,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Repeat on one half, down to about 1 g",
+   "start_frame": 872,
+   "end_frame": 991,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Take one half to the balance",
+   "start_frame": 992,
+   "end_frame": 1081,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Samples",
+   "caption": "Take one half to the balance",
+   "start_frame": 1082,
+   "end_frame": 1207,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Weigh",
+   "caption": "Tare an empty alumina crucible on the microbalance",
+   "start_frame": 1208,
+   "end_frame": 1275,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Weigh",
+   "caption": "Tare an empty alumina crucible on the microbalance",
+   "start_frame": 1276,
+   "end_frame": 1371,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Weigh",
+   "caption": "Tare an empty alumina crucible on the microbalance",
+   "start_frame": 1372,
+   "end_frame": 1465,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Weigh",
+   "caption": "Close the shield and tare: 0.000 mg",
+   "start_frame": 1466,
+   "end_frame": 1567,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Weigh",
+   "caption": "Spoon in 10-25 mg with a micro-spatula",
+   "start_frame": 1568,
+   "end_frame": 1667,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Weigh",
+   "caption": "Spoon in 10-25 mg with a micro-spatula",
+   "start_frame": 1668,
+   "end_frame": 1773,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Weigh",
+   "caption": "Close the shield and read: 15.200 mg",
+   "start_frame": 1774,
+   "end_frame": 1977,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Weigh",
+   "caption": "Lid on. Two replicates per alloy | A 15.20 mg, B 15.08 mg",
+   "start_frame": 1978,
+   "end_frame": 2071,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Weigh",
+   "caption": "Lid on. Two replicates per alloy | A 15.20 mg, B 15.08 mg",
+   "start_frame": 2072,
+   "end_frame": 2159,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Weigh",
+   "caption": "Lid on. Two replicates per alloy | A 15.20 mg, B 15.08 mg",
+   "start_frame": 2160,
+   "end_frame": 2267,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Record",
+   "caption": "Record run ID, sieve cut, humidity, days since atomization",
+   "start_frame": 2268,
+   "end_frame": 2465,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Record",
+   "caption": "Record run ID, sieve cut, humidity, days since atomization",
+   "start_frame": 2466,
+   "end_frame": 2483,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Chip",
+   "caption": "Printed or cast: a chip of similar mass | from a cube or the crucible remnant",
+   "start_frame": 2484,
+   "end_frame": 2725,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Chip",
+   "caption": "Clean it in ethanol and dry it",
+   "start_frame": 2726,
+   "end_frame": 2807,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Chip",
+   "caption": "Clean it in ethanol and dry it",
+   "start_frame": 2808,
+   "end_frame": 2939,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Chip",
+   "caption": "Dried, into a crucible, flat side down",
+   "start_frame": 2940,
+   "end_frame": 3041,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Chip",
+   "caption": "Dried, into a crucible, flat side down",
+   "start_frame": 3042,
+   "end_frame": 3137,
+   "chapter": "sop01_c1"
+  },
+  {
+   "label": "Set-up",
+   "caption": "A heat-flux DSC/STA to 750 C (Al), 1150 C (Cu) | here a NETZSCH STA 449 F5: RT-1600 C, vacuum-tight",
+   "start_frame": 3138,
+   "end_frame": 3365,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Crucibles",
+   "caption": "Alumina crucibles with lids, for Al and Cu alloys | 85 uL, 6.8 mm, 99.7 % Al2O3",
+   "start_frame": 3366,
+   "end_frame": 3499,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Crucibles",
+   "caption": "Never platinum with aluminium | molten Al attacks Pt: it ruins the pan, maybe the sensor",
+   "start_frame": 3500,
+   "end_frame": 3679,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Load",
+   "caption": "Take the crucibles to the STA",
+   "start_frame": 3680,
+   "end_frame": 3835,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Load",
+   "caption": "Open the furnace: safety and up together",
+   "start_frame": 3836,
+   "end_frame": 3919,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Load",
+   "caption": "Open the furnace: the hoist lifts it",
+   "start_frame": 3920,
+   "end_frame": 4015,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Load",
+   "caption": "Swing the furnace to the side",
+   "start_frame": 4016,
+   "end_frame": 4113,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Load",
+   "caption": "Empty reference crucible, with lid, on the back position",
+   "start_frame": 4114,
+   "end_frame": 4269,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Load",
+   "caption": "Empty reference crucible, with lid, on the back position",
+   "start_frame": 4270,
+   "end_frame": 4387,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Load",
+   "caption": "Sample crucible on the front position, close to you",
+   "start_frame": 4388,
+   "end_frame": 4493,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Load",
+   "caption": "Sample crucible on the front position, close to you",
+   "start_frame": 4494,
+   "end_frame": 4625,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Load",
+   "caption": "Swing the furnace back and lower it",
+   "start_frame": 4626,
+   "end_frame": 4719,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Load",
+   "caption": "Swing the furnace back and lower it",
+   "start_frame": 4720,
+   "end_frame": 4809,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Purge",
+   "caption": "Pump down to 1e-2 mbar, backfill with argon | three times, to clear the air",
+   "start_frame": 4810,
+   "end_frame": 5037,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Purge",
+   "caption": "Purge with argon at about 50 mL/min | >= 99.999 %, through the mass-flow controllers",
+   "start_frame": 5038,
+   "end_frame": 5187,
+   "chapter": "sop01_c2"
+  },
+  {
+   "label": "Calibrate",
+   "caption": "Calibrate temperature and enthalpy with pure metals | that bracket the range",
+   "start_frame": 5188,
+   "end_frame": 5321,
+   "chapter": "sop01_c3"
+  },
+  {
+   "label": "Calibrate",
+   "caption": "Calibrate temperature and enthalpy with pure metals | that bracket the range",
+   "start_frame": 5322,
+   "end_frame": 5387,
+   "chapter": "sop01_c3"
+  },
+  {
+   "label": "Calibrate",
+   "caption": "In, Zn, Al for the Al alloys; Ag, Au for Cu | same crucibles, gas and rate as the samples",
+   "start_frame": 5388,
+   "end_frame": 5603,
+   "chapter": "sop01_c3"
+  },
+  {
+   "label": "Calibrate",
+   "caption": "Fit the time constant tau to the trailing edge | of the Zn or Al standard's peak",
+   "start_frame": 5604,
+   "end_frame": 5819,
+   "chapter": "sop01_c3"
+  },
+  {
+   "label": "Calibrate",
+   "caption": "Check tau weekly | and after any change of crucible type",
+   "start_frame": 5820,
+   "end_frame": 5939,
+   "chapter": "sop01_c3"
+  },
+  {
+   "label": "Calibrate",
+   "caption": "Al standard: onset 660.3 +- 0.5 K | heat of fusion about 397 J/g, within 3 %",
+   "start_frame": 5940,
+   "end_frame": 6125,
+   "chapter": "sop01_c3"
+  },
+  {
+   "label": "Calibrate",
+   "caption": "Al standard: onset 660.3 +- 0.5 K | heat of fusion about 397 J/g, within 3 %",
+   "start_frame": 6126,
+   "end_frame": 6157,
+   "chapter": "sop01_c3"
+  },
+  {
+   "label": "Program 1",
+   "caption": "The program for Al alloys | for Cu alloys every temperature is about 450 K higher",
+   "start_frame": 6158,
+   "end_frame": 6409,
+   "chapter": "sop01_c4"
+  },
+  {
+   "label": "Program 1",
+   "caption": "Hold at 30 C, then 20 K/min to 450 C",
+   "start_frame": 6410,
+   "end_frame": 6541,
+   "chapter": "sop01_c4"
+  },
+  {
+   "label": "Program 2",
+   "caption": "Heat 1 at 10 K/min to 720 C, hold 2 min | the powder sinters, then melts into a bead",
+   "start_frame": 6542,
+   "end_frame": 6754,
+   "chapter": "sop01_c4"
+  },
+  {
+   "label": "Program 2",
+   "caption": "Heat 1 at 10 K/min to 720 C, hold 2 min | the powder sinters, then melts into a bead",
+   "start_frame": 6755,
+   "end_frame": 6979,
+   "chapter": "sop01_c4"
+  },
+  {
+   "label": "Program 3",
+   "caption": "Cool at 10 K/min to 450 C | for undercooling and nucleation, not the liquidus",
+   "start_frame": 6980,
+   "end_frame": 7207,
+   "chapter": "sop01_c4"
+  },
+  {
+   "label": "Program 4",
+   "caption": "Heat 2 at 10 K/min to 720 C | the solidified bead: closer to Scheil",
+   "start_frame": 7208,
+   "end_frame": 7432,
+   "chapter": "sop01_c4"
+  },
+  {
+   "label": "Program 4",
+   "caption": "Then cool to room temperature: a run of about 2.3 h",
+   "start_frame": 7433,
+   "end_frame": 7549,
+   "chapter": "sop01_c4"
+  },
+  {
+   "label": "Program 5",
+   "caption": "Repeat on fresh powder at 5 and 20 K/min | extrapolate onset and end to beta -> 0",
+   "start_frame": 7550,
+   "end_frame": 7741,
+   "chapter": "sop01_c4"
+  },
+  {
+   "label": "Program 6",
+   "caption": "An empty-crucible baseline each day, subtracted | same program, same crucibles",
+   "start_frame": 7742,
+   "end_frame": 7921,
+   "chapter": "sop01_c4"
+  },
+  {
+   "label": "Time",
+   "caption": "About 2-2.5 h a run: three rates fill a day | with an autosampler they run overnight",
+   "start_frame": 7922,
+   "end_frame": 8086,
+   "chapter": "sop01_c4"
+  },
+  {
+   "label": "Time",
+   "caption": "About 20 min hands-on per sample",
+   "start_frame": 8087,
+   "end_frame": 8206,
+   "chapter": "sop01_c4"
+  },
+  {
+   "label": "After the run",
+   "caption": "Cool, open the furnace, take the crucible out",
+   "start_frame": 8207,
+   "end_frame": 8294,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "After the run",
+   "caption": "Cool, open the furnace, take the crucible out",
+   "start_frame": 8295,
+   "end_frame": 8388,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "After the run",
+   "caption": "Cool, open the furnace, take the crucible out",
+   "start_frame": 8389,
+   "end_frame": 8482,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "After the run",
+   "caption": "Cool, open the furnace, take the crucible out",
+   "start_frame": 8483,
+   "end_frame": 8588,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "After the run",
+   "caption": "Cool, open the furnace, take the crucible out",
+   "start_frame": 8589,
+   "end_frame": 8702,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "After the run",
+   "caption": "Cool, open the furnace, take the crucible out",
+   "start_frame": 8703,
+   "end_frame": 8770,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "Mass",
+   "caption": "Weigh it again: mass loss under 0.5 % | more means oxidation or evaporation (Mg, Zn)",
+   "start_frame": 8771,
+   "end_frame": 8986,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "Bead",
+   "caption": "The solidified bead: keep it for XRD and SEM",
+   "start_frame": 8987,
+   "end_frame": 9178,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "Analysis",
+   "caption": "dsc_solidification.py on Heat 2 | lag-corrected, sigmoidal baseline",
+   "start_frame": 9179,
+   "end_frame": 9220,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Solidus: the extrapolated onset | liquidus: end of the peak (99.9 %) after the lag correction",
+   "start_frame": 9221,
+   "end_frame": 9460,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Also 1 %/99 % T, latent heat (J/g), Kou and CSC | measured minus model dT at fs = 0.1-0.9",
+   "start_frame": 9461,
+   "end_frame": 9654,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Model: Scheil for the MEASURED composition | Thermo-Calc or pycalphad, composition from SOP 05",
+   "start_frame": 9655,
+   "end_frame": 9844,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Heat 1 vs Heat 2: a lower onset on Heat 1 | is incipient melting of segregated powder",
+   "start_frame": 9845,
+   "end_frame": 10048,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "Analysis",
+   "caption": "Heat 1 vs Heat 2: a lower onset on Heat 1 | is incipient melting of segregated powder",
+   "start_frame": 10049,
+   "end_frame": 10066,
+   "chapter": "sop01_c5"
+  },
+  {
+   "label": "Acceptance",
+   "caption": "Al standard within +-0.5 K and 3 %; replicates within 2 K | mass loss under 0.5 %",
+   "start_frame": 10067,
+   "end_frame": 10306,
+   "chapter": "sop01_c6"
+  },
+  {
+   "label": "Export",
+   "caption": "Liquidus and solidus become ESPEI ZPF entries | espei_export.py, plus ORCHID-style rows",
+   "start_frame": 10307,
+   "end_frame": 10516,
+   "chapter": "sop01_c6"
+  },
+  {
+   "label": "Open questions",
+   "caption": "Which BYU DSC reaches 750 C (1150 C for Cu)? | and does it have an autosampler?",
+   "start_frame": 10517,
+   "end_frame": 10708,
+   "chapter": "sop01_c6"
+  },
+  {
+   "label": "Open questions",
+   "caption": "Does the oxide shell on the powder distort Heat 1? | compare with a chip of the same alloy",
+   "start_frame": 10709,
+   "end_frame": 10774,
+   "chapter": "sop01_c6"
+  },
+  {
+   "label": "Open questions",
+   "caption": "Does the oxide shell on the powder distort Heat 1? | compare with a chip of the same alloy",
+   "start_frame": 10775,
+   "end_frame": 10890,
+   "chapter": "sop01_c6"
+  },
+  {
+   "label": "Open questions",
+   "caption": "Name the primary phase before a ZPF entry | XRD or SEM of the DSC bead",
+   "start_frame": 10891,
+   "end_frame": 10956,
+   "chapter": "sop01_c6"
+  },
+  {
+   "label": "Open questions",
+   "caption": "Name the primary phase before a ZPF entry | XRD or SEM of the DSC bead",
+   "start_frame": 10957,
+   "end_frame": 11076,
+   "chapter": "sop01_c6"
+  }
+ ]
+}
