@@ -22,7 +22,7 @@ CSS = """
 @page {
   size: Letter;
   margin: 0.5in 0.55in 0.6in 0.55in;
-  @bottom-left { content: "Atomizer SOP · Rev. 2026-12-04"; font: 8pt Lato, sans-serif; color: #555; }
+  @bottom-left { content: "Atomizer SOP · Rev. 2026-12-05"; font: 8pt Lato, sans-serif; color: #555; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Lato, sans-serif; color: #555; }
 }
 html { font: 10.5pt/1.35 Lato, "Liberation Sans", sans-serif; color: #111; }
