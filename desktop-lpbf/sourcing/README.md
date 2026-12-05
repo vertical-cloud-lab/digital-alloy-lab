@@ -2,6 +2,65 @@
 
 Checked on 2026-11-19 between 19:57 and 20:10 UTC, through the lab's CubXL Pi (BYU network), for [PR 266](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266) and issue #260. Every row is in [`listings.csv`](listings.csv), with its URL and fetch time. These are asking prices from listings. No seller was contacted, nothing was bought, and listings change daily.
 
+## Re-read on 2026-12-05
+
+Sixteen days later, every listing in [`listings.csv`](listings.csv) and in
+[`../cost/used-options.csv`](../cost/used-options.csv) was read again, 63 in all, with the ten biggest alternatives in
+[`../cost/cheaper-equivalents.csv`](../cost/cheaper-equivalents.csv). The rest of this note is as written on 2026-11-19:
+read its prices with [`reread-2026-12-05.csv`](reread-2026-12-05.csv) beside it. What the re-read does to the cost
+scenarios is in [`../cost-scenarios.md`](../cost-scenarios.md) §1.1.
+
+| Status today | Listings |
+|---|---:|
+| listed, same price | 50 |
+| listed, price changed (all seven down) | 7 |
+| ended and listed again by the same seller, same price | 1 |
+| sold | 1 |
+| out of stock | 1 |
+| page gone (the URL now redirects to a catalogue page) | 2 |
+| unreadable (HTTP 500 three times) | 1 |
+
+- **The lasers in the short answer below are all still listed at the same prices:** the three YLR-400-SM-EOS ($1,299.99,
+  $2,099.99, $3,995), the two 200 W units, the Korean YLR-500-AC and the two Chinese YLR-500-WC. One YLR-400-WC fell
+  from $5,000 to $4,500, and the YLR-400-WC-Y14 with its collimator from $21,999.99 to $20,899.99. The $1,299.99 unit
+  has a cut fibre ([`../cost-scenarios.md`](../cost-scenarios.md) §1.4), so the $2,099.99 one is the laser to try
+  first.
+- **Also down:** a used RTC6 PCIe card ($2,350 to $1,950), the Agilent IDP-3 dry scroll pump ($1,149.99 to $1,000), a
+  LINOS f = 254 mm lens ($599.99 to $539.99), a Michell dew-point transmitter ($1,100 to $800) and the 2022 TruPrint
+  1000 (EUR 90,000 to 75,000).
+- **Gone:** an Edwards RV3 pump sold on Nov 24; the Varian TriScroll 300 and AMETEK blower pages now redirect to
+  catalogue pages; the rebuilt XDS10 is out of stock. A reseller's page for a new YLR-400-WC-Y14 returned HTTP 500
+  three times, so its price was not read.
+- **19 listings that were not in the earlier files** are in [`new-listings-2026-12-05.csv`](new-listings-2026-12-05.csv),
+  read from search cards only. "New" means not in the two input files: the cards show no listing date.
+
+**How it was read** (17:50 to 18:45 UTC). The same rig as below, this time through the room-camera Pi, because the
+CubXL Pi was offline (exit network: BYU, AS6510). eBay served its block page on the first load and none after a
+10-minute pause; 43 eBay pages were loaded in all (15 searches, 27 item pages and the home page), each typed into the
+address bar as [`scripts/xnav.sh`](scripts/xnav.sh) does. Dealer pages were read with `curl` (20) or in the rig's
+browser where `curl` was refused (3).
+
+**What each file holds.**
+- [`reread-2026-12-05.csv`](reread-2026-12-05.csv): one row per listing URL, 73 rows (63 listings and 10 alternatives).
+  It gives the files the URL came from, the BOM line, whether the cost scenarios pick it (copied from
+  `used-options.csv`), the price and shipping before, the status, price, shipping, returns and condition today, how
+  it was read (`item page`, `search card`, `dealer page`), when, and a note.
+- [`../cost/apply_reread.py`](../cost/apply_reread.py) writes a re-read into `used-options.csv` and
+  `cheaper-equivalents.csv`. `listings.csv` is left as read on 2026-11-19.
+
+**What not to rely on.**
+- 23 rows were read from search cards only: price, shipping and the returns badge are current, but the description
+  was not opened again.
+- The $99.99 LINOS lens was ended by its seller on Nov 23 and listed again under a new item number; the new listing
+  was read from a card.
+- The money columns hold text in places ("Freight", "Free local pickup", "calculated at checkout", prices in EUR).
+- Warranty prices at the scan-head dealer, and stock on most pages, were not read again.
+
+**To re-read again:** make `reread-<date>.csv` with the same columns, then run
+`python desktop-lpbf/cost/apply_reread.py desktop-lpbf/sourcing/reread-<date>.csv` and
+`python desktop-lpbf/cost/cost_scenarios.py --lines --at-spec --dropped`. A pick that is no longer listed is reported
+and no longer counted; choosing its replacement is left to a person.
+
 ## Short answer
 
 - **The laser class this machine needs is on the used market, in the US, for about a tenth of the new price.** IPG quoted about $23k for a new 500 W single-mode YLR, with 10–12 weeks after the order ([`../quotes/ipg-ylr-500-u3-sm-ac.md`](../quotes/ipg-ylr-500-u3-sm-ac.md)). On eBay:
@@ -181,4 +240,6 @@ The lab still owes the same safety work as for a new laser: BYU Laser Safety Off
 | File | What it is |
 |---|---|
 | [`listings.csv`](listings.csv) | 42 listings: category, BOM line, item as listed, condition, price, shipping, location, returns, seller type, URL, fetch time and fit notes |
+| [`reread-2026-12-05.csv`](reread-2026-12-05.csv) | the re-read of 2026-12-05: 63 listings and 10 cheaper alternatives, before and today |
+| [`new-listings-2026-12-05.csv`](new-listings-2026-12-05.csv) | 19 listings found on 2026-12-05 that were not in the earlier files (search cards only) |
 | [`scripts/`](scripts/) | the eBay search and extraction scripts: typed navigation with `xdotool`, a raw-CDP read and the query list |

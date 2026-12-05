@@ -17,16 +17,26 @@ and each end, the scenario uses min(base, alternative): an alternative never mak
 BOM option that is already cheaper (e.g. the $60 open-source scan controller at C1's low end) stays.
 So the low end of every scenario still contains the BOM's under-spec low options (a PRC laser, a marking
 galvo, OPAL). The at-spec table, always printed, is the like-for-like comparison: the CW optics chain at the
-design's spec (new = the BOM's high end for L1, L3, L5, L6, C1; used = the used picks) with the cheapest listed
+design's spec (new = the parts the design draws on L1, L3, L5, L6 and C1; used = the used picks) with the cheapest listed
 option on every other line. Lead times are not computed here; see ../cost-scenarios.md section 4.
+
+Two checks keep the tables on today's BOM (added 2026-12-05, after the BOM had outgrown both CSVs):
+  * a cheaper-equivalents row counts only while the part it replaces is still named in its BOM line (the line's
+    candidate text, or the list that rolls up into it: electrical-bom.csv, fasteners.csv, G7's rows of
+    mcmaster-parts.csv). Rows that fall out are printed with --dropped;
+  * the bases of the components replaced in a line may not add up to more than the line itself, at either end.
+    If they do, a base value predates the BOM: the script says which line and exits 1 instead of printing totals.
+A used listing with anything but "listed" in its `status` column is never picked.
 
 Re-run (standard library only), from the repo root:
     python desktop-lpbf/cost/cost_scenarios.py            # totals table
     python desktop-lpbf/cost/cost_scenarios.py --lines    # plus every BOM line that changes
     python desktop-lpbf/cost/cost_scenarios.py --at-spec  # plus the CW chain's lines, new vs used, at spec
+    python desktop-lpbf/cost/cost_scenarios.py --dropped  # plus the cheaper rows whose part is no longer in its line
 """
 import csv
 import pathlib
+import re
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -48,8 +58,25 @@ def read_bom():
     lines = {}
     for r in csv.DictReader(open(BOM)):
         q = float(r["qty"])
-        lines[r["id"]] = {"item": r["item"], "low": q * float(r["unit_low_usd"]), "high": q * float(r["unit_high_usd"])}
+        lines[r["id"]] = {"item": r["item"], "low": q * float(r["unit_low_usd"]), "high": q * float(r["unit_high_usd"]),
+                          "candidate": r["candidate"]}
     return lines
+
+
+def bom_corpus(lines, line):
+    """Today's part numbers for a BOM line: its candidate text plus the lists that roll up into it."""
+    lpbf = HERE.parent
+    text = lines[line]["candidate"] if line in lines else ""
+    for r in csv.DictReader(open(lpbf / "electrical-bom.csv")):
+        if (r.get("bom.csv line (replaces / adds to)") or "").split(" ")[0] == line:
+            text += " " + r["part number"]
+    if line == "FX":
+        text += " " + " ".join(r["part_number"] for r in csv.DictReader(open(lpbf / "fasteners.csv")))
+    if line == "G7":  # G7's McMaster subtotal is its mcmaster-parts.csv rows, less the 4277T52 and the 4518K73 it replaced
+        text += " " + " ".join(r["part_number"] for r in csv.DictReader(open(lpbf / "mcmaster-parts.csv"))
+                               if r["bom_line"].startswith("G7") and r["part_number"] not in ("4277T52", "4518K73"))
+    # P1's low end is its alternative, McMaster 4083N11 ($1,693.76); H1 writes 3869K34 as "3869K35/34"
+    return text + {"H1": " 3869K34", "P1": " 4083N11"}.get(line, "")
 
 
 def read_used():
@@ -59,6 +86,8 @@ def read_used():
         pick = r["pick"].strip()
         if not pick or not r["replaces"]:
             continue
+        if (r.get("status") or "listed").strip().lower() != "listed":
+            continue  # ended or sold since it was picked: never counted
         c = comp.setdefault(r["replaces"], {"line": r["bom_line"], "base_low": num(r["base_low_usd"]) or 0.0,
                                             "base_high": num(r["base_high_usd"]) or 0.0, "low": None, "high": None})
         cost = sum(num(r[k]) or 0.0 for k in ("price_usd", "shipping_usd", "extra_usd"))
@@ -68,9 +97,14 @@ def read_used():
     return comp
 
 
-def read_cheaper():
-    """component -> {line, base_low, base_high, low, high}: the cheapest counted alternative for each component."""
+DROPPED = []  # counted cheaper-equivalents rows whose replaced part is no longer in its BOM line
+
+
+def read_cheaper(lines=None):
+    """component -> {line, base_low, base_high, low, high}: the cheapest counted alternative for each component whose
+    replaced part is still in today's BOM line (the others go to DROPPED)."""
     comp = {}
+    DROPPED.clear()
     if not CHEAP.exists():
         return comp
     for r in csv.DictReader(open(CHEAP)):
@@ -79,6 +113,14 @@ def read_cheaper():
         alt = num(r["alt_line_usd"])
         if alt is None:
             continue
+        if lines is not None:
+            line = r["bom_line"].split(",")[0].strip()
+            toks = re.findall(r"\b\d{3,5}[A-Z]\d{1,4}\b|\b[A-Z0-9][A-Z0-9-]{4,}\b", r["base_part"])
+            if not toks or not any(t in bom_corpus(lines, line) for t in toks):
+                ends = [max(0.0, (num(r[k]) or 0.0) - alt) if (num(r[k]) or 0.0) > 0 else 0.0
+                        for k in ("base_low_usd", "base_high_usd")]   # what it saved at each end when it was read
+                DROPPED.append((line, r["replaces"], r["base_part"], r["alt_part_number"], ends[0], ends[1]))
+                continue
         c = comp.setdefault(r["replaces"], {"line": r["bom_line"], "base_low": num(r["base_low_usd"]) or 0.0,
                                             "base_high": num(r["base_high_usd"]) or 0.0, "low": None, "high": None})
         for end in ("low", "high"):
@@ -109,9 +151,34 @@ def totals(t):
     return sum(v[0] for v in t.values()), sum(v[1] for v in t.values())
 
 
+def check_bases(lines, *sources):
+    """The components replaced in one line cannot be worth more than the line. Returns the lines where they are."""
+    per = {}
+    for s in sources:
+        for key, c in s.items():
+            per.setdefault(c["line"], {}).setdefault(key, c)
+    bad = []
+    for line, comps in sorted(per.items()):
+        if line not in lines:
+            continue
+        for end in ("low", "high"):
+            tot = sum(c["base_" + end] for c in comps.values())
+            if tot > lines[line][end] + 0.01:
+                bad.append(f"{line} {end}: the replaced components' bases add up to {tot:,.2f}, the line is "
+                           f"{lines[line][end]:,.2f} ({', '.join(sorted(comps))})")
+    return bad
+
+
 def main():
     lines = read_bom()
-    used, cheap = read_used(), read_cheaper()
+    used, cheap = read_used(), read_cheaper(lines)
+    bad = check_bases(lines, used, cheap)
+    if bad:
+        print("Base values that predate today's bom.csv (fix them in the CSVs):\n  " + "\n  ".join(bad))
+        return 1
+    n_opt = sum(1 for v in lines.values() if v["low"] == 0 and v["high"] == 0)
+    print(f"bom.csv today: {len(lines)} lines, {sum(v['low'] for v in lines.values()):,.2f} - "
+          f"{sum(v['high'] for v in lines.values()):,.2f} USD ({n_opt} at $0: options at qty 0 or free)\n")
     sc = {
         "Baseline, all new (bom.csv)": apply(lines),
         "Used majors": apply(lines, used),
@@ -134,7 +201,17 @@ def main():
               f"| {hi - cw_hi + ENGRAVER_USD:,.0f} | {lo - cw_lo + ENGRAVER_USD - base_lo:+,.0f} | {hi - cw_hi + ENGRAVER_USD - base_hi:+,.0f} |")
         print(f"| Engraver testbed first, then the CW chain ({short} prices) | {lo + ENGRAVER_USD:,.0f} | {hi + ENGRAVER_USD:,.0f} "
               f"| {lo + ENGRAVER_USD - base_lo:+,.0f} | {hi + ENGRAVER_USD - base_hi:+,.0f} |")
-    print(f"\nCounted replacements: {len(used)} used-market components, {len(cheap)} cheaper-equivalent components.")
+    print(f"\nCounted replacements: {len(used)} used-market components, {len(cheap)} cheaper-equivalent components; "
+          f"{len(DROPPED)} cheaper rows left out because the part they replace is no longer in its BOM line.")
+    if "--dropped" in sys.argv:
+        print("\nCheaper rows left out. The saving is what the row gave at each end of its line when it was read; "
+              "0 means the alternative cost more than the part.")
+        print("\n| Line | Component | Part it replaced | Alternative | Saved, low end (USD) | Saved, high end (USD) |")
+        print("|---|---|---|---|---:|---:|")
+        for line, key, part, alt_part, lo, hi in DROPPED:
+            print(f"| {line} | {key} | {part[:48]} | {alt_part[:40]} | {lo:,.2f} | {hi:,.2f} |")
+        never = sum(1 for d in DROPPED if d[4] == 0 and d[5] == 0)
+        print(f"\n{len(DROPPED)} rows, {never} of which saved nothing at either end.")
 
     if "--lines" in sys.argv:
         print("\n| Line | Item | Baseline | Used | Cheaper | Both |")
@@ -147,24 +224,34 @@ def main():
             fmt = lambda c: f"{c[0]:,.0f}–{c[1]:,.0f}"
             print(f"| {k} | {v['item'][:48]} | " + " | ".join(fmt(c) for c in cells) + " |")
 
-    # Like-for-like: the CW optics chain at the design's spec. New = the BOM's high end for L1, L3, L5, L6 and C1
-    # (IPG quote, Thorlabs expander, SCANLAB basiCube quote, high-power lens, RTC6 estimate; L2 = 0 for the
-    # air-cooled IPG). Used = the used picks for the same lines, without the min() rule (a SCANLAB card, not OPAL).
+    # Like-for-like: the CW optics chain at the design's spec. New = what the design draws (AT_SPEC_END picks that end of
+    # each line): the IPG laser quote; IPG's affixed collimator, whose price is still to come, so $0 here; SCANLAB's
+    # basiCube 20 and RTC6 with its breakout, both placeholders and not quotes; the Thorlabs FTH160-1064 with two spare
+    # windows. Until 2026-12-05 this took the high end of every line, which counted L3's fallback expander ($790) and L6's
+    # alternative lens ($2,500) and overstated the drawn chain by about $2.0k. Used = the used picks for the same lines
+    # without the min() rule (a SCANLAB card, not OPAL), plus whatever part of the line a pick does not replace (the
+    # lens's spare windows, the card's breakout).
+    AT_SPEC_END = {"L1": "high", "L3": "low", "L5": "high", "L6": "low", "C1": "high"}
     keymap = {"L1": "L1:laser", "L3": "L3:collimator", "L5": "L5:head", "L6": "L6:lens", "C1": "C1:controller"}
     rows, new_chain, used_lo, used_hi = [], 0.0, 0.0, 0.0
     for ln, key in keymap.items():
-        u = used.get(key, {})
-        ulo = u.get("low") if u.get("low") is not None else 0.0  # e.g. the laser's own collimator: $0
-        uhi = u.get("high") if u.get("high") is not None else ulo
-        if u.get("low") is None and ln != "L3":
-            ulo = uhi
-        rows.append((ln, lines[ln]["high"], ulo, uhi))
-        new_chain += lines[ln]["high"]; used_lo += ulo; used_hi += uhi
+        end = AT_SPEC_END[ln]
+        new = lines[ln][end]
+        u = used.get(key)
+        if u is None or (u["low"] is None and u["high"] is None):
+            ulo = uhi = new                                   # no used pick: the new part stays
+        else:
+            keep = max(0.0, new - u["base_" + end])           # the part of the line the pick does not replace
+            lo = u["low"] if u["low"] is not None else (0.0 if ln == "L3" else u["high"])   # L3: the laser's own collimator
+            hi = u["high"] if u["high"] is not None else lo
+            ulo, uhi = keep + lo, keep + hi
+        rows.append((ln, new, ulo, uhi))
+        new_chain += new; used_lo += ulo; used_hi += uhi
     print("\nAt spec: the CW optics chain (L1 laser, L3 collimator, L5 scan head, L6 lens, C1 scan card) at the design's"
           " spec, with the cheapest listed option on every other line.\n")
     print("| Build | CW chain (USD) | Machine total (USD) |")
     print("|---|---:|---:|")
-    for name, label, chain in (("Baseline, all new (bom.csv)", "All new (IPG quote, SCANLAB quotes)", (new_chain, new_chain)),
+    for name, label, chain in (("Baseline, all new (bom.csv)", "All new (IPG quote, SCANLAB placeholders)", (new_chain, new_chain)),
                                ("Cheaper same-spec equivalents", "All new chain + cheaper equivalents elsewhere", (new_chain, new_chain)),
                                ("Used majors", "Used CW chain + other used majors", (used_lo, used_hi)),
                                ("Both (used majors + cheaper equivalents)", "Used CW chain + used majors + cheaper equivalents", (used_lo, used_hi))):
@@ -174,11 +261,14 @@ def main():
         m = f"{rest + chain[0]:,.0f}" if chain[0] == chain[1] else f"{rest + chain[0]:,.0f}–{rest + chain[1]:,.0f}"
         print(f"| {label} | {c} | {m} |")
     if "--at-spec" in sys.argv:
-        print("\n| CW chain line | New at spec (BOM high) | Used low pick | Used high pick |")
+        print("\n| CW chain line | New at spec (as drawn) | Used low pick | Used high pick |")
         print("|---|---:|---:|---:|")
         for ln, n, lo, hi in rows:
             print(f"| {ln} | {n:,.0f} | {lo:,.0f} | {hi:,.0f} |")
         print(f"| **Total** | **{new_chain:,.0f}** | **{used_lo:,.0f}** | **{used_hi:,.0f}** |")
 
+    return 0
+
+
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

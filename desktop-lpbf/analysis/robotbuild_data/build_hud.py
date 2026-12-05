@@ -127,6 +127,9 @@ CAT_OF = {
     "F3": "frame",
     "P1": "offtable", "S6": "offtable", "S7": "offtable", "S8": "offtable", "T1": "offtable", "T3": "offtable",
     "E5": "offtable",
+    # the in-situ monitoring lines (merged from PR 281 on 2026-12-05): their parts are in the model only with monitoring=True,
+    # which the video's build does not use, so their cost is counted off the table. T5 is an option at quantity 0.
+    "T4": "offtable", "T5": "offtable",
     "X1": "services",
 }
 # (category, low, high, what); the last entry of each takes the rest of the line

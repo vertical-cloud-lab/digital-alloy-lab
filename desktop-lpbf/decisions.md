@@ -7,8 +7,9 @@ what waits on it, and what I would pick. The picks are mine: nothing here has be
 by BYU's Laser Safety Officer, EHS or export-control office.
 
 **BOM total: $87,290 – $174,507** (66 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
-the high end the premium one). With the laser chain and the other large items bought used, and cheaper same-spec catalogue parts,
-see [`cost-scenarios.md`](cost-scenarios.md).
+the high end the premium one). At the design's spec it is $124.5k all new, $81.0k–86.7k with the laser chain and the other large
+items bought used, and $77.7k–83.4k with cheaper same-spec catalogue parts as well ([`cost-scenarios.md`](cost-scenarios.md), on
+listings re-read on 2026-12-05).
 
 | # | Decision | Waits on it | My pick |
 |---|---|---|---|
@@ -44,7 +45,7 @@ safety reviews.
 | | Fast track, FT-1 (PR 294) | This machine (PR 266) |
 |---|---|---|
 | What it is | a purge box: used IPG 400 W laser, used hurrySCAN 25, RTC4, f = 254 mm lens, two stock stages, one Ø40 mm heated plate | three build modules on a VLM tray, pumped and purged, robot-served, with the monitoring ports |
-| Cost | $30.6k–49.8k with its monitoring set | $87.3k–174.5k all new; less with used parts ([`cost-scenarios.md`](cost-scenarios.md)) |
+| Cost | $30.6k–49.8k with its monitoring set | $87.3k–174.5k all new across the BOM's range; at spec, $124.5k all new and $81.0k–86.7k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
 | First result | first coupons 3.5 to 11 weeks after the orders, set by how the shop is staffed | assembled at 10–11.5 weeks with the laser chain used and the parts split between BYU's shop and vendors; 13–16 weeks with a new laser; commissioning follows |
 | Shop hours | 81–166 | 287 |
 | Oxygen | 100–1,000 ppm (flow purge, no vacuum) | about 1–2 ppm in theory, a few to tens of ppm at the sensor |
@@ -66,8 +67,11 @@ go/no-go. If FT-1 is first, FT-0 and FT-1 replace phases 0 and 1, and the engrav
 
 **The choice.** IPG quoted a new YLR-500-U3-SM-AC at about $23k, 10–12 weeks after the order
 ([`quotes/`](quotes/ipg-ylr-500-u3-sm-ac.md)); with BYU's purchase order and freight it arrives at 12–15 weeks. Used single-mode
-IPG lasers of 400–500 W are listed in the US for a tenth of that, some with 30-day returns, and ship in about a week.
-[`cost-scenarios.md`](cost-scenarios.md) §1 has the listings and the pick; [`sourcing/`](sourcing/README.md) has the rest.
+IPG lasers of 400–500 W are listed in the US for a tenth of that, some with 30-day returns, and ship in about a week. The one to
+try first, a YLR-400-SM-EOS at $2,099.99 or best offer with 30-day returns, was still listed at the same price on 2026-12-05,
+16 days after it was first read. [`cost-scenarios.md`](cost-scenarios.md) §1 has the listings, the picks and two things to settle
+before buying the rest of the used chain (the lens's focal length, and the scan card's interface);
+[`sourcing/`](sourcing/README.md) has the rest.
 
 **What a used laser risks** (none of the listings states any of these): back-reflection protection, which matters on aluminium;
 hours; whether an EOS-variant unit runs stand-alone on the standard interface; and no vendor support. A 400 W unit is also below

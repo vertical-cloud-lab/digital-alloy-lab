@@ -2,7 +2,7 @@
 
 `bom.csv` has 66 lines and totals **$87,289.87 – $174,506.60** ($87,290 – $174,507). 1 line is an option at qty 0 and not in the total: T5.
 
-**2 disagreements.**
+**Everything agrees.**
 
 ## Each roll-up list against its line
 
@@ -52,5 +52,5 @@ Rules: *equal*, the line is the list's sum; *equal+extra*, the list's sum plus a
 | completeness-audit.md | the generated part's first line | $87,290 – $174,507 | agree |
 | completeness-audit.md | the generated part's total | $87,290 – $174,507 | agree |
 | completeness-audit.md | the head's dated total | $87,290 – $174,507 | agree |
-| cost-scenarios.md | the cost scenarios' base | not found | **MISSING** |
-| decisions.md | the decisions list's base | not found | **MISSING** |
+| cost-scenarios.md | the cost scenarios' base | $87,290 – $174,507 | agree |
+| decisions.md | the decisions list's base | $87,290 – $174,507 | agree |

@@ -1,5 +1,15 @@
 # Lead times, running cost and time estimates for the robot-built video (2026-11-25)
 
+> **2026-12-05:** `bom.csv` has 66 lines and totals $87,290–174,507 since PR 281's monitoring lines were merged; this note's
+> dollar tables are on the 64-line BOM of 2026-11-25 ($76,339–161,155). The lead times stand. The used listings were read
+> again on 2026-12-05 and [`../cost-scenarios.md`](../cost-scenarios.md) has today's totals: at spec, $124.5k all new and
+> $81.0k–86.7k with used majors. Items 1 to 4 of §6 (stale totals, stale bases, 25 cheaper rows, the at-spec rule) are fixed in
+> `cost/` and in that note. [`hud.json`](hud.json) and its two CSVs are left as they were, because they are the published
+> video's numbers. `python desktop-lpbf/analysis/robotbuild_data/build_hud.py` rebuilds them and runs on today's BOM (it now
+> knows lines T4 and T5), but it still takes its used prices from the 2026-11-25 re-check and uses the old at-spec rule, so
+> its totals differ from `cost-scenarios.md`'s by $150–450 (used majors) and about $2.0k (at spec, all new). Bring it in line
+> before the next video.
+
 For [issue #260](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260) and PR 266, round 7. Sterling asked
 on 2026-11-25 for three things in the video. He wanted the running cost by category, with the expensive items called out
 one by one, and a running total of used against new. He wanted the anticipated lead times, especially the long ones, and
