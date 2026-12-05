@@ -237,6 +237,32 @@ I paired the 0.688 m/s range ends with 200 and 350 W):
   [Leis et al. 2022](https://doi.org/10.3390/met12122000) (via Edison) calculate up to 1.2–1.75 × 10⁶ K/s over 250–450 W. The 3D model's
   medians for AlSi10Mg are 0.2–1.2 × 10⁶ K/s (§3.4).
 
+### 2.2 The keyhole models in PR 249 (pointer, 2026-12-05)
+
+[PR 249](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/249) asks which open models can stand in for a
+commercial AM module on keyholing and keyhole-mode pool size (issue #235). It is open and not merged. Its work is in
+`arroyave-orchid-tools/keyhole-alternatives/` on its branch: the [open-model tests](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/cc25b6f/arroyave-orchid-tools/keyhole-alternatives/README.md), a first-principles model
+([version 1](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/cc25b6f/arroyave-orchid-tools/keyhole-alternatives/first-principles/README.md), [version 2](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/cc25b6f/arroyave-orchid-tools/keyhole-alternatives/first-principles/v2/README.md)) and seven laserbeamFoam runs.
+It was written for the atomizer's alloys, not for this machine. Four of its results bear on the process window here:
+
+1. **The keyhole boundary follows a constant keyhole number, but not Gan's 6.** Fitted to the AM module's own boundary, the
+   threshold is Ke 15.6 for AlSi10Mg and 9.2 for the lab's blend. That agrees with §2.1: the measured conduction-shaped tracks
+   reach Ke 13, and Gan puts porosity above ~16. So for AlSi10Mg read the keyhole line on the map above at Ke 13–16 (its
+   dotted line is 13), not at 6, until our own tracks set it. Ke is linear in the absorptivity assumed (0.31 there, Gan's formula
+   here), so compare numbers only on the same assumption.
+2. **The spot explains most of the gap between that module and §2.1's tracks.** The module's AlSi10Mg boundary is 295 W at
+   0.9 m/s with an 80 µm spot (1/e² radius 40 µm, 150 °C plate). Ke goes as r₀^−1.5, so the same Ke is about 390 W at this
+   machine's 96 µm and about 460 W at Patel & Vlasea's 108 µm. Their tracks staying conduction-shaped up to 350 W fits that.
+3. **Nothing here predicts keyhole depth in an aluminium powder bed.** Gan's depth law is within 6–13 % (median) of the
+   published X-ray depths, Al6061 included, but those are bare plates. §2.1 found it 1.8–3.2× the measured pool depth in
+   AlSi10Mg powder from 300 W, and PR 249's own model is 2.3× too deep on Al6061.
+4. **Its single-track matrix is this machine's first experiment.** The version 2 write-up
+   ("[What would settle it](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/cc25b6f/arroyave-orchid-tools/keyhole-alternatives/first-principles/v2/README.md#what-would-settle-it-single-tracks-on-our-own-machine)")
+   lists AlSi10Mg tracks at 150–350 W and 0.9 m/s, sectioned for depth, width and depth-to-width ratio, with the low-power
+   tracks run on both an as-built surface and a powder layer. It assumes the 80 µm spot. For the same Ke at 96 µm, multiply
+   its powers by about 1.3 (200–460 W, inside the 500 W laser's range). The coaxial photodiodes and camera record every
+   track, so this note would get first-hand tracks in place of the second-hand ones §8 lists as a limit.
+
 ## 3. The 3D model ([`fv3d.py`](../analysis/monitoring/melt/fv3d.py))
 
 ### 3.1 Method

@@ -341,6 +341,7 @@ Sizing comes from `budgets.py`, assuming AlSi10Mg, 30 µm layers, a 1.8 dose fac
   - A fluted metering roller or vibratory slot drops one line of powder per layer in front of the recoater.
   - A **load cell under the cartridge** weighs each dose, which gives automatic powder accounting and a "short feed" alarm.
   - Cartridges are filled in the glovebox, or by the automated powder line. They dock through a small purgeable antechamber, so the process chamber never sees air.
+  - **Not defined yet (2026-12-05):** how powder gets from the atomizer's collection pot ([PR 331](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/331)) into a reservoir: the container, the gas, the sieve, the drying, the funnel, the balance and the lot record. "The automated powder line" is not defined here either. [`modules.md`](modules.md) §3.1 lists the gap for the next run.
 - **Small overflow.** It is sealed and recoverable, because every gram of a new alloy matters.
 - **Build piston.** The bore is 53.8 mm (a lapped 2-1/4 in. 304 tube) with a Ø53 mm plate and a Ø25 mm insert, the stroke about 60 mm, with a bronze-filled PTFE wear ring. Layers run 20–60 µm with ≤ 2 µm repeatability.
 - **Recoater.**
@@ -512,6 +513,10 @@ Changes made because of it:
 - Heriot-Watt's 30 mm rig cited as the main precedent.
 
 Its price claims are unsourced, so they are not used: a 500 W SPI redPOWER at ~$15–25k, an SG S9320D at ~$3–5k, and an NI cRIO at ~$5–10k against ~$100 for a Teensy.
+
+## 5b. The fast track (PR 294) is a second machine
+
+[PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294) is stacked on this PR and is not merged into it, because it designs a different machine for a different question: what gives the first multi-layer aluminium coupons 3 to 6 weeks after the orders go out. Its answer, FT-1, is a purge box: a used IPG 400 W laser and a used hurrySCAN 25 on an RTC4 card, a stock stainless NEMA box that argon flows through (no vacuum, 100–1,000 ppm O₂), two stock Zaber stages and one Ø40 mm heated plate. It costs $30.6k–49.8k with its monitoring set and reaches first coupons in 3.5 to 11 weeks, depending on how the shop is staffed. FT-0 is its first half (single tracks, spread by hand) and FT-1V is the same machine in a stock vacuum cube. The machine in this PR is the one the lab is working toward: three build modules on a VLM tray, pumped and purged to 1–10 ppm, served by a robot, at $87.3k–174.5k and about 10 to 11.5 weeks to an assembled machine even with the laser chain bought used ([`robot-build/lead-times.md`](robot-build/lead-times.md)). The two relate in three ways. First, parts: what FT-1 buys is on this machine's BOM (the laser chain, the heater control, the O₂ analyzer, the safety parts, the monitoring set) or becomes its phase 0 spreadability rig (the box, the stages, the hopper and blade). Second, answers: FT-1 on real powder would settle questions this design still carries, such as whether a moving hopper feeds our aluminium powders, the dose factor, what the plate's temperature does under dense scanning and which spot size works. Third, they compete for the same shop hours and the same LSO and EHS reviews, so which is built first is Sterling's decision ([`decisions.md`](decisions.md)). The designs differ wherever FT-1 took a shortcut (an f = 254 mm lens and a 76 µm spot against f = 160 mm and 96 µm here, an RTC4 against an RTC6, a flow purge against a pump-down), so a number from one note doesn't carry to the other unchecked.
 
 ## 6. Bill of materials (core electronics and unit operations)
 

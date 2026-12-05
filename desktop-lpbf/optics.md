@@ -885,6 +885,10 @@ What the numbers mean:
     at ~320 W.
   - At 500 W every option is above EOS's keyhole number at 1.1 m/s (the 96 µm spot by 1.6×). Full power needs ~2.7 m/s with
     skywriting, or a bigger spot.
+  - **Where the keyhole line is for aluminium (2026-12-05).** The transition range of 1.4–6 is Gan's, from bare plates. For
+    AlSi10Mg in a powder bed the working line is a keyhole number of 13–16:
+    [`monitoring/melt-pool.md`](monitoring/melt-pool.md) §2.1 (measured tracks) and §2.2, which points to the keyhole models in
+    [PR 249](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/249) and its single-track matrix.
   - Focus placement matters for AlSi10Mg. In [Zhou et al. 2019](https://doi.org/10.3390/ma12010073) (Concept Laser M2,
     320 W, defocus −2 to +2 mm, sign as the paper labels it), negative defocus gave keyhole pores. The best density and
     strength came at +0.5 mm.

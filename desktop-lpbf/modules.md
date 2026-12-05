@@ -190,6 +190,62 @@ The interference sweep runs this whole path (400 mm) for every module; it is cle
 - **≥ 500 cm³:** a blanked KF-16 port on the metering base's side is kept for a reservoir beside the chamber with an auger. Not modelled
   further. Under the beam tube there is no height for a taller reservoir.
 
+### 3.1 Gap for the next run: from the atomizer's collection pot to a reservoir (2026-12-05)
+
+Nothing in this folder says how powder gets from the atomizer into a reservoir. Each end is drawn, and the steps between them are
+not. This section records the gap and designs nothing.
+
+**The atomizer's end** ([PR 331](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/331) at `9455fd0`, not merged:
+[`atomizer-collection-cup/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9455fd0/atomizer-collection-cup/README.md)):
+
+- The collection cup splits at a 3 in tri-clamp. Its lower half is a welded 316L pot (a ferrule, 136 mm of 3 in tube and an end
+  cap) holding a loose 304 catch puck and a full-length 304 liner, with 460 cm³ of usable volume inside the liner.
+- The pot comes off after every run with its full 72.9 mm opening. A plain 3 in tri-clamp cap (its BOM line B27) "carries the pot
+  to the glovebox or bench under argon". That is the last thing PR 331 says about the powder.
+
+**The printer's end** (this folder):
+
+- Reservoirs of 38 / 97 / 233 cm³ (S / M / L: 51 / 130 / 314 g of AlSi10Mg powder at the model's 1.35 g/cm³). Each fills through
+  the opening under its O-ring lid (4 mm plate, two M3 screws): 16 × 22 mm on S, 16 × 48 mm on M and 38 × 86 mm on L. The shutter
+  under the outlet is sprung shut when the reservoir is off the dock. The NFC tag carries alloy, lot and tare.
+- Filling is one line in each of three places: operation U1's "Fill it in the glovebox (or under argon in a hood): ~80 g per 15 mm
+  build; weigh, close, NFC tag" (15 min; a note, not a checked step), the README's "Cartridges are filled in the glovebox, or by the
+  automated powder line" (§3.3) and its "Sieve, load and unload in an inert glovebox" (§4).
+- Of the things this step needs, [`bom.csv`](bom.csv) has only the glovebox (line P1). It has no sieves, balance, funnel, oven or
+  transfer containers.
+- The spreading and process notes assume powder sieved to 15–63 µm and dried ([`powder-spreading.md`](powder-spreading.md)), and
+  [`vacuum-and-purge.md`](vacuum-and-purge.md) says water in the powder matters more to aluminium prints than the pump does.
+
+**What is not written down.** The next run (D2, step 5) should answer these as one step list that names the container, the gas and
+the record at each hand-off:
+
+1. **Where the pot is opened, and in what gas.** The three texts disagree: the glovebox, "under argon in a hood" (U1) or "the bench
+   under argon" (PR 331). Whether fresh aluminium fines may be opened outside the glovebox at all is a question for EHS
+   ([`safety.md`](safety.md)). Does the capped pot, with its clamp, pass the glovebox's airlock? The airlock's size is not recorded here.
+2. **Getting the powder out of the pot.** The puck and liner are loose and lift out. Is the powder poured from the pot or carried in
+   the liner? Where do the puck and liner go between runs?
+3. **Sieving.** Which stack, where, and by whom. The lab's sieve order
+   ([PR 175](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/175), open) is a 3 in stack with a No. 60 scalp and a
+   20–63 µm cut. This folder assumes 15–63 µm, so one of the two has to change. Where do the oversize and the fines go?
+4. **Drying.** `powder-spreading.md` wants the powder dried (vacuum, about 200 °C, 2 h). Before sieving, after it, or in the
+   reservoir? A reservoir carries FKM O-rings, springs and an NFC tag, and nobody has checked what temperature it can take.
+5. **Filling.** From a 72.9 mm pot or a sieve pan into a 16 × 22 mm opening (S): a funnel per alloy (the lab's rule,
+   [`low-profile.md`](low-profile.md) §3), bonded and grounded, and something to hold the reservoir upright, since it stands on a
+   dovetail plate and a shutter. None of these is drawn or listed. The model draws a reservoir 80 % full; the fill level is not specified.
+6. **Weighing and the record.** Which balance, and where. The dock's reader reads the tag; nothing says who writes it, or with
+   what. The lot has to come from the atomizer run, and nothing defines that run's identifier or where the sieve yield and the fill
+   mass are logged. The mass balance of this step (pot in = oversize + fines + reservoir fills + what stays on the tools) is not
+   closed anywhere. [`requirements-later.md`](requirements-later.md) §3 closes it only from the reservoir onward.
+7. **Matching the amounts.** One pot of in-size powder would fill 12 S, 4.8 M or 2.0 L reservoirs. What a run yields in the cut
+   for aluminium is not recorded here (PR 331's design case is the 13 November bronze run, which made shot). So nobody can yet say
+   how many atomizer runs feed one build (about 80 g per 15 mm of height on M50), or where the surplus is kept and in what.
+8. **Cross-contamination.** Liners, funnels and sieves are kept per alloy. The pot, its cap, the balance pan and the glovebox floor
+   are shared. What is cleaned between alloys, and how is it checked?
+9. **By hand or by robot.** "The automated powder line" (README §3.3) is not defined in this folder. The reservoir's handle sits at
+   one height for a gripper; the pot, its clamp and its cap are hand parts. Is this step a person's for now?
+10. **The way back.** After a build the overflow is sieved and returns to a reservoir (operation U4): the same undefined station.
+    D2 redesigns the overflow, so the two should be defined together.
+
 ## 4. Automation-friendliness
 
 ![Robot-facing state](cad/img/modules/automation-open.png)
@@ -269,6 +325,8 @@ About $8,400 in parts, before machining and before Tier B. [`bom.csv`](bom.csv) 
 
 ## 7. Open items
 
+- **From the atomizer's collection pot to a reservoir: not defined** (2026-12-05). §3.1 lists what each end has and the ten
+  questions between them, for the next run.
 - **Heaters.** McMaster's 24 V cartridge (3714N36) lists no temperature rating and has PTFE in its lead insulation; Slice
   Engineering's 50 W lists 250 °C. The blocks run at 204–221 °C, so prefer a 400 °C-rated cartridge (E3D lists one, priced in GBP)
   or Tier B's 120 V cartridges.
