@@ -52,6 +52,7 @@ import torch
 from torch import Tensor
 
 from benchmarks.eifn_synthetic.five_node_mo_network import FiveNodeMOFunctionNetwork
+from benchmarks.eifn_synthetic.tunable_network import TunableFiveNodeNetwork
 
 # ---------------------------------------------------------------------------
 # What the 20 inputs stand for
@@ -513,20 +514,24 @@ class RealisticCampaign:
         failures: Optional[FailureSpec] = None,
         literature: Optional[LiteratureSpec] = None,
         negate: bool = False,
+        ruggedness: float = 1.0,
         n_reference: int = 2**14,
         dtype: torch.dtype = torch.double,
     ) -> None:
         self.seed = seed
         self.dtype = dtype
-        self.problem = FiveNodeMOFunctionNetwork(negate=False, dtype=dtype)
+        self.ruggedness = ruggedness
+        self.problem: FiveNodeMOFunctionNetwork = TunableFiveNodeNetwork(ruggedness=ruggedness, negate=False, dtype=dtype)
         self.negate = negate
         self.constraints = RealLikeConstraints(constraints, dtype=dtype)
         self.noise = noise or NoiseSpec()
         self.failures = failures or FailureSpec()
         self.literature = literature or LiteratureSpec()
 
-        # reference population: feasible designs, noise-free outputs
-        X_ref = self.constraints.sample(n_reference, seed=10_000 + seed)
+        # reference population: feasible designs, noise-free outputs. It, the
+        # baselines and the noise levels are the same for every seed; the seed
+        # sets the noise draws, failures and the literature record.
+        X_ref = self.constraints.sample(n_reference, seed=10_000)
         Y_ref = self.problem.evaluate(X_ref)
         q = torch.quantile(Y_ref, torch.tensor([0.25, 0.75], dtype=dtype), dim=0)
         spread = (q[1] - q[0]) / 1.349
@@ -553,18 +558,22 @@ class RealisticCampaign:
 
     # ------------------------------------------------------------ baselines
 
-    def _make_baselines(self) -> Tensor:
+    def _make_baselines(self, quantile: float = 0.10) -> Tensor:
         """AlSi10Mg-like and Scalmalloy-like inputs: the family's composition
-        and the best of 64 feasible process settings, the way a published alloy
-        comes with a tuned, but not optimal, process."""
+        and the process setting at the ``quantile`` of objective 2 over feasible
+        process settings for that composition. A published alloy comes with a
+        tuned process, but not the best one: in this network any composition
+        can reach the front by re-tuning the process (see the README), so the
+        best-of-many setting would leave no room to improve on the baselines."""
         out = []
         for k, name in enumerate(("AlSi10Mg-like", "Scalmalloy-like")):
             x_comp = family_x(name, self.dtype)
-            pool = self.constraints.sample(4096, seed=20_000 + 7 * k + self.seed)
+            pool = self.constraints.sample(4096, seed=20_000 + 7 * k)
             pool[:, :10] = x_comp
-            pool = pool[self.constraints.is_feasible(pool)][:64]
+            pool = pool[self.constraints.is_feasible(pool)]
             f2 = self.problem.evaluate(pool)[:, 7]
-            out.append(pool[f2.argmin()])
+            target = torch.quantile(f2, quantile)
+            out.append(pool[(f2 - target).abs().argmin()])
         return torch.stack(out)
 
     @property
