@@ -316,6 +316,33 @@ account and pick **BYU Vertical Cloud Lab**:
 python -c "import sys; sys.path.insert(0, 'youtube'); import generate_youtube_token as g; g.REPO = 'vertical-cloud-lab/digital-alloy-lab'; sys.argv = ['g', '--profile', 'full', '--to-github']; g.main()"
 ```
 
+## The atomizer inventory is in MongoDB (`atomizer-inventory/inventory.py`)
+
+The atomizer's consumables, spares and feedstock are in MongoDB, not in a file or the inventory
+sheet: `atomizer-inventory` (one document per item) and `atomizer-inventory-log` (one per change),
+in the database `$MONGODB_DATABASE` ([#309](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/309)).
+Change them only with [`atomizer-inventory/inventory.py`](atomizer-inventory/inventory.py), from
+whatever thread reports the change. Never edit a file, open a PR or edit in Atlas to change a
+number. [`atomizer-inventory/README.md`](atomizer-inventory/README.md) has the commands and what
+the numbers mean.
+
+- **A run comment with a `Used:` line** (usually in #159): match each part to one item id with
+  `show --match <word>`, which searches ids, names and aliases. Then log the whole run in one
+  `use` with `--run <date>`, using `--kit` where it fits. Log leftovers put back with `receive`,
+  and retired parts with `use --in-use`. Post the table it prints. If a part matches no item or
+  more than one, or an amount is unclear, ask; don't guess. If a run comment has no `Used:` line,
+  ask what the run used.
+- **Every write needs `--by`** (the GitHub login of the person who reported it, not the bot's)
+  **and `--source`** (the URL of their comment).
+- **Mistakes:** `undo <batch>` reverses a use, receive or install. Fix anything else with `count`
+  or `set`. Never delete log entries.
+- **`MONGODB_URI` is a secret.** Never print it or the cluster's host names; `inventory.py`
+  strips both from its errors. If it's unset, say so and stop.
+- **A paused cluster** fails with `ConfigurationError: The DNS query name does not exist`. It
+  isn't a DNS fault or a stale secret: Atlas pauses a free cluster after 30 days without a
+  connection, and only someone with access to the Atlas project can resume it
+  ([byu-vcl PR 502](https://github.com/vertical-cloud-lab/byu-vcl/pull/502)).
+
 ## The atomizer camera Pis (`rpi-5-3ray`, `rpi-5-6ktj`, `rpi-zero2w-ex3f`) over Tailscale
 
 Three Raspberry Pis are on the lab tailnet, and their variables are named for what each one
