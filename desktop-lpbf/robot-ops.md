@@ -1,5 +1,19 @@
 # Robot tending: every job planned and audited the byu-vcl PR 318 way
 
+> **Update 2026-12-05 (decisions.md item 16): with the monitoring hardware on, the left liner job passes again**
+> ([`ops_item16_purge.md`](analysis/out/robot/ops_item16_purge.md)). The fold's run failed it in all 7 MiR positions: the left-wall
+> purge tube ran through the liner's Ø5 hole, so the liner couldn't make its first 4 mm move off the wall. The tube is now straight
+> and is pulled 10 mm out from outside first ([`operations.md`](operations.md), "Item 16").
+> - **A person pulls it, not the robot** (hand steps M3.6–M3.7, about a minute, by a knob in front of the chamber's left side).
+>   Operation M3 needs a person anyway: the four back liner pieces have no robot tab, and the passivation and cleaning are hand
+>   work. A robot job for the knob was not tried.
+> - **What the job does now:** `job_liner` starts with the tube, its valve, rod and knob 10 mm out, and the liner carries the slide,
+>   its clip and the purge channel on the clip.
+> - **Result on M50:** pass from x −450, 0 bad frames out of 422, 1.6 mm closest (the liner over the open chamber door), 33.6 %
+>   elbow, 24.6 s robot time, 0.087 kg held. Without the monitoring hardware the job gives the same frames, clearance and time
+>   (0.073 kg held; [`ops_item16_default.md`](analysis/out/robot/ops_item16_default.md), the same as the fold's `ops_fold.md`).
+> - **Not re-run:** the robot's other 13 jobs. None of them touches the purge parts or the left liner.
+
 > **Update 2026-11-25 (round 6): the liner, reservoir and blade-cartridge jobs have run, and all four pass on M50** (section "Round 6"
 > below, [`ops_r6.md`](analysis/out/robot/ops_r6.md)). On the first run only the reservoir passed.
 > - **Liners:** the round-5 pull tab sat 15 mm outboard of the door opening's side, so the plate fingers cut 3 mm into the opening's
@@ -569,6 +583,11 @@ OMP_NUM_THREADS=1 MUJOCO_GL=egl /tmp/capmem 3.5 xvfb-run -a python analysis/robo
 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl /tmp/capmem 4 xvfb-run -a python analysis/robot/ops.py --jobs liner_right,liner_left,reservoir,blade_cartridge --modules M50 --render --tag _r6
 # round 6 on the merged model: the jar (by its grip fin) and the module swap (zero-point clamps) on all three modules (~25 min)
 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl /tmp/capmem 4 xvfb-run -a python analysis/robot/ops.py --jobs overflow_jar,module_swap --modules M50,S25,L75 --render --tag _r6b
+# decisions.md item 16 (2026-12-05): the left liner with the monitoring hardware on (the purge tube pulled out first), then without it
+# (about 2 min each); and all 14 M50 jobs with the monitoring hardware on (about 8 min)
+LPBF_MONITORING=1 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs liner_left --modules M50 --tag _item16_purge
+UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs liner_left --modules M50 --tag _item16_default
+LPBF_MONITORING=1 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --modules M50 --tag _item16_monitoring
 ```
 The round-6 runs on the merged model were made in one long-lived Python process that keeps the cell between jobs (it calls the same
 `ops.run_variant`, `ops.run_job`, `ops.audit` and `ops.render`), so `ops_r6b.json` lists the jobs in the order they ran.

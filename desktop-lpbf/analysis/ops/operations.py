@@ -49,8 +49,11 @@ def screws(label, joint, minutes, torque=False, pn=None, note=""):
     return dict(do="screws", label=label, joint=joint, torque=torque, pn=pn, minutes=minutes, note=note)
 
 
-def remove(label, keys, paths, minutes=2, exclude=(), rot=None, note="", state=None):
-    return dict(do="remove", label=label, keys=list(keys), exclude=list(exclude), paths=paths, minutes=minutes, rot=rot, note=note, state=state)
+def remove(label, keys, paths, minutes=2, exclude=(), rot=None, note="", state=None, stay=False):
+    """stay: the parts are moved, not taken away. They stay in the scene at the end of the path that passed, for the rest of the
+    operation (the LW purge tube pulled 10 mm out, which the left liner then has to clear; 2026-12-05)."""
+    return dict(do="remove", label=label, keys=list(keys), exclude=list(exclude), paths=paths, minutes=minutes, rot=rot, note=note, state=state,
+                stay=stay)
 
 
 PINCH_HAND = (46.0, 25.0, 60.0)     # fingers pinching a tab, a key or a clamp's wing nut (width x thickness x length)
@@ -134,7 +137,8 @@ def purge_withdraw():
               (FRONT, (-0.5, -0.85, 0), (0, -0.7, 0.7), UP), skip=PURGE_TUBE, hand=PINCH_HAND),
         remove(f"Withdraw the LW purge tube: the knob pulled {PURGE_STROKE:.0f} mm to the left (-x); the tube slides in the fitting's O-ring seal, "
                "its valve, rod and knob with it, its sleeve out along the stop bracket's slot; the tube's end is then 4.9 mm inside the wall, clear "
-               "of the left liner's hole", PURGE_TUBE, [[(0, 0, 0), (-PURGE_STROKE, 0, 0)]], minutes=1),
+               "of the left liner's hole (the tube stays in the scene there for the left liner's check)", PURGE_TUBE,
+               [[(0, 0, 0), (-PURGE_STROKE, 0, 0)]], minutes=1, stay=True),
     ]
 
 

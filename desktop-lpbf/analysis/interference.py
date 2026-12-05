@@ -163,9 +163,10 @@ JOINTS = [
     ("LW cover-slide clip", "Lift-out wall liner, left", "clip on the liner"),
     ("LW cover-slide clip", "LW cover slide", "clip holds the slide"),
     ("LW purge fitting", "Process chamber body", "fitting in the wall's SAE-4 port"),
-    ("LW purge tube", "LW purge fitting", "tube through the bored-through fitting"),
-    ("LW purge tube", "LW purge needle valve", "tube in the valve's compression port"),
-    ("LW purge tube", "Process chamber body", "tube through the wall's 4 mm passage"),
+    # "LW purge tube (" is the tube alone: its key sleeve and pull rod ("LW purge tube's ...") have joints of their own below
+    ("LW purge tube (", "LW purge fitting", "tube through the bored-through fitting"),
+    ("LW purge tube (", "LW purge needle valve", "tube in the valve's compression port"),
+    ("LW purge tube (", "Process chamber body", "tube through the wall's 4 mm passage"),
     # the straight purge tube (decisions.md item 16, 2026-12-05)
     ("LW purge tube's key sleeve", "LW purge tube (", "sleeve silver-brazed on the riser"),
     ("LW purge tube's pull rod", "LW purge needle valve", "rod brazed to the valve's body"),
@@ -469,6 +470,7 @@ def main():
     stem = "interference" if out == OUT else f"interference-{module}-{reservoir or M.MP.MODULES[module]['reservoir']}"
     if os.environ.get("LPBF_MONITORING", "") not in ("", "0"):      # with the monitoring parts: its own file; the default stays as it was
         out, stem = OUT / "monitoring" / "mech", f"interference-monitoring-{module}-{reservoir or M.MP.MODULES[module]['reservoir']}"
+    stem += os.environ.get("INTERFERENCE_TAG", "")          # e.g. -item16: a re-run that keeps the committed full run as it was
     out.mkdir(parents=True, exist_ok=True)
     (out / f"{stem}.json").write_text(json.dumps(rep, indent=1))
     write_md(rep, out / f"{stem}.md")

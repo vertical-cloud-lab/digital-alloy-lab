@@ -25,10 +25,11 @@ decisions.md item 16 asked for two fixes to the monitoring hardware (`LPBF_MONIT
   - M3.6: fingers on the knob, from the front (pass);
   - M3.7: pull the knob 10 mm to the left. The tube, valve, rod and knob move together, and the tube's end ends up 4.9 mm inside
     the wall, 5.0 mm behind the liner's outer face. **Pass**: the tightest gap, 0.06 mm, is the sleeve in its slot (0.05 mm a side
-    by design);
+    by design). The tube stays in the check there, pulled out, for the rest of M3: the checker's `remove(..., stay=True)` moves
+    parts and leaves them in place instead of setting them aside;
   - M3.12 (a note): the liners go back in, then the knob is pushed back to the stop. That way in is M3.7's path reversed, which M3.7
     checked with the left liner in place.
-  The default catalogue doesn't have these steps, so its results don't change.
+  The default catalogue doesn't have these steps, and nothing in it uses `stay`, so its results don't change.
 - **Then the left liner came out as far as the dropped door, and stopped there.** The cover-slide clip hung 2 mm below the liner's
   bottom edge. Once the tube no longer stopped the liner at 2 mm, its edge met the door's top 146 mm along the way out. The clip
   now stops 0.5 mm above the liner's edge (the slide's own bottom is 1 mm above it), and **M3.8 passes at 0.36 mm**, the same as
@@ -42,9 +43,10 @@ decisions.md item 16 asked for two fixes to the monitoring hardware (`LPBF_MONIT
   then out the front under the camera's bracket (z −20) and the door drive (z −35.5), over the gas hoses (z −97). **M8.4 passes**
   (tightest 0.3 mm, the ball screw at the start, as on the default model). `operations.py` tries this path after the six
   documented ones, so the default model's answer is unchanged. It adds no step.
-- **Still failing with T5 fitted, not in item 16:** M8.1 (no hand reaches the servo past the camera, its wedge and the hood duct),
-  and M8.2–M8.3 (the servo, its standoff and bracket can't get past the hood, its duct or the guard). So with T5 fitted, a
-  feedthrough change still means taking the side camera off first, even though the feedthrough itself has a way out.
+- **Still failing, not in item 16:** M8.1–M8.3, the hand to the recoater servo, then the servo, its standoff and bracket off.
+  They fail on the default model too, on the front-left optics post, the bridge and the guard (fix 8 below, still open). With T5
+  fitted, its camera, wedge, hood and duct are met first. The checker takes a part out of the scene even when its step fails, so
+  M8.4 is checked with the servo and standoff already gone, on both models.
 - **Not checked:** the sliding seal's friction (the knob's pull force), and whether the liner's Ø5 hole lines up with the tube
   each time the liner goes back in (0.9 mm radial clearance against the liner's clips and slotted screw hole).
 
@@ -477,6 +479,9 @@ A2.62. (The round-5 pictures of A1.20, A2.2, A2.7, A2.10 and A2.12 are gone: tho
 OMP_NUM_THREADS=1 /tmp/capmem 4 xvfb-run -a -s "-screen 0 1280x960x24" \
     /tmp/venv/bin/python desktop-lpbf/analysis/ops/run_ops.py desktop-lpbf/cad M50 --tag=-r6    # ~16 min checks + pictures on 4e95878 (shared runner)
 OPS_CACHE=/tmp/<you>/ops /tmp/venv/bin/python desktop-lpbf/analysis/ops/run_ops.py desktop-lpbf/cad L75 --no-png --only=S1,S2,S3,U1,U2,U4,M3,M8 --tag=-r6
+# item 16 (2026-12-05), with the monitoring hardware on: about 1.5 min on M50, 3 min on S25 or L75
+LPBF_MONITORING=1 OMP_NUM_THREADS=1 /tmp/venv/bin/python desktop-lpbf/analysis/ops/run_ops.py desktop-lpbf/cad M50 --no-png --only=M3,M8 --tag=-monitoring-item16
+LPBF_MONITORING=1 OMP_NUM_THREADS=1 /tmp/venv/bin/python desktop-lpbf/analysis/ops/run_ops.py desktop-lpbf/cad S25 --no-png --only=S1,S2,S3,U1,U2,U4,M3,M8 --tag=-monitoring-item16   # or L75
 ```
 
 `--only=U4,M3` runs some operations. `--no-png` skips the pictures. `--tag=-x` writes `results-<module>-x.*`. A changed model is tessellated again (~2-5 min); `OPS_CACHE` sets where (default `/tmp/ops-work/cache`).
