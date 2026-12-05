@@ -71,11 +71,11 @@ pair, in six static states and eight sweeps each.
 | Interlock logic | `analysis/electrical/interlock_logic.py` | P1–P8: 0 violations in 49 cases | same |
 | Monitoring's mechanical checks | `analysis/monitoring/mech/mech_monitoring.py` | | same numbers. The output files are left as committed: their header would also re-date the CalculiX bridge-mode run, which was not repeated |
 | Monitoring's BOM | `analysis/monitoring/fab/build_bom.py` | | same file, byte for byte |
-| Hand operations, M50 | `analysis/ops/run_ops.py` | round 6 (2026-11-25, `results-M50-r6.md`): 98 pass, 1 warn, 24 fail; 99 / 1 / 23 once A2.36 was fixed and A2 re-run the same day | 99 pass, 1 warn, 23 fail: the same, step for step, as round 6 after its A2.36 fix. `results-M50.md` had been left at an older run (83 pass, 2 warn, 38 fail); it and the S25 and L75 files now hold today's runs |
+| Hand operations, M50 | `analysis/ops/run_ops.py` | round 6 (2026-11-25, `results-M50-r6.md`): 98 pass, 1 warn, 24 fail; 99 / 1 / 23 once A2.36 was fixed and A2 re-run the same day | 99 pass, 1 warn, 23 fail: the same, step for step, as round 6 after its A2.36 fix. `results-M50.md` had been left at an older run (83 pass, 2 warn, 38 fail); it and the S25 and L75 files now hold today's runs. With the monitoring hardware on: §3a |
 | Hand operations, S25 and L75 | the same, on round 6's selection of 8 operations | 20 pass, 3 fail each | same, step for step: 20 pass, 3 fail each (M8.1 to M8.3) |
 | Optics BOM | `analysis/optics/optics_bom.py` | | same |
 | MuJoCo | `analysis/mujoco_check.py` | the committed report was from 2026-11-21, on the 224-part model: 107 bodies, 5,693 convex pieces. Every contact a designed joint or a decomposition artefact. Gravity held the unlatched door shut up to 11.0°; past that it reached 1.71 m/s at its free edge and 13.4 N·m at the stop. On the tray in transit nothing slid or tilted up to 2 m/s² (1.4 mm in the combined case) | 123 bodies, 6,005 pieces, 61 min ([`mujoco.md`](../../mujoco.md)). Contacts: the same verdict. Tray transit: the same picture (0.004 mm at most up to 2 m/s²; 1.3 mm in the combined case). **The door result has changed: gravity no longer holds the unlatched door shut** (0° against 11°). The door with what it now carries is 2.30 kg (was 1.46), and released from closed it reaches 1.89 m/s at its free edge and 25.8 N·m at the stop. The piston axis needs 9.0 N peak and 6.9 N to hold (5.1 and 4.1). All of this comes from the model's changes since 11-21 (rounds 4 to 10), not from the merge, which moved only the PB2 box. See the note under the table |
-| Robot operations (the arm on its mobile base: doors, plate, drawer, reservoir, blade, module, jar, vacuum, liners) | `analysis/robot/ops.py` | round 6's 18 jobs on the merged model of 2026-11-25 (`ops_r6b.json`): all pass. The four S25 and L75 plate jobs were last run on 2026-11-21 | 22 jobs, all pass ([`ops_fold.md`](../../robot/ops_fold.md)). Round 6's 18: the same verdicts, and the same frame counts and closest clearances in 16 of them (opening the chamber door now has 6.2 mm at its closest, was 2.5; the left liner's path is 3 frames longer). The PB2 box is the nearest part in none, before or after. The four S25 and L75 plate jobs pass with 0.2 to 1.3 mm at their closest (0.6 to 1.0 mm on 2026-11-21, before rounds 4 to 6 changed the modules) |
+| Robot operations (the arm on its mobile base: doors, plate, drawer, reservoir, blade, module, jar, vacuum, liners) | `analysis/robot/ops.py` | round 6's 18 jobs on the merged model of 2026-11-25 (`ops_r6b.json`): all pass. The four S25 and L75 plate jobs were last run on 2026-11-21 | 22 jobs, all pass ([`ops_fold.md`](../../robot/ops_fold.md)). Round 6's 18: the same verdicts, and the same frame counts and closest clearances in 16 of them (opening the chamber door now has 6.2 mm at its closest, was 2.5; the left liner's path is 3 frames longer). The PB2 box is the nearest part in none, before or after. The four S25 and L75 plate jobs pass with 0.2 to 1.3 mm at their closest (0.6 to 1.0 mm on 2026-11-21, before rounds 4 to 6 changed the modules). With the monitoring hardware on: §3a |
 | The automation parts' interference (handles, actuators, grip fins, tags) | `analysis/robot/automation_check.py M50` | the committed report was of an earlier model with 11 automation parts: 0 interferences | 12 automation parts, 0 interferences in five states and four sweeps ([`automation_interference.md`](../../robot/automation_interference.md)) |
 | Door seal (CalculiX, 10 load cases) | `analysis/seals/door_seal_fea.py` | round 6's 8 cases: the lowest squeeze is 15.2 to 23.9 %, by case | the same within meshing: the lowest squeeze agrees to 0.003 percentage points in every case, and no load, squeeze or safety factor moves by more than 1.5 %. The mesh is 76,223 nodes (76,165 to 76,609 in the committed cases). The run also gives two cases the committed table lacks, D1780 and F1200 ([`door-seal-fea-rerun.md`](door-seal-fea-rerun.md)). The committed files are left, because [`seals.md`](../../../../seals.md) quotes them |
 | Hot-swap joints (CalculiX: plate lugs, block ledge, kinematic seat, screws) | `analysis/hotswap/hotswap_fea.py` | | the same within meshing. The largest change in a stress is 1.7 % (L75 block ledge: 45.8 to 46.6 MPa, its margin on yield 2.25 to 2.21). The plate lugs are 42.9 MPa on M50 (43.0) and 107.1 MPa on L75 (107.1). The committed files are left |
@@ -94,9 +94,12 @@ was on 2026-11-21, before rounds 4 to 10.
 ## 3a. The operations with the monitoring hardware on
 
 Nobody had run the operations with PR 281's hardware fitted. PR 281 checked its own parts in place, and this branch checked the
-operations on the default model. Both kinds were run here on M50 with `LPBF_MONITORING=1`: the hand operations
-([`results-M50-monitoring.md`](../../ops/results-M50-monitoring.md)) and the robot's 14 M50 jobs
-([`ops_fold_monitoring.md`](../../robot/ops_fold_monitoring.md)).
+operations on the default model. Both kinds were run here with `LPBF_MONITORING=1`, on all three modules. M50 got every hand
+operation ([`results-M50-monitoring.md`](../../ops/results-M50-monitoring.md)) and the robot's 14 M50 jobs
+([`ops_fold_monitoring.md`](../../robot/ops_fold_monitoring.md)). S25 and L75 got round 6's eight hand operations
+([`results-S25-monitoring.md`](../../ops/results-S25-monitoring.md), [`results-L75-monitoring.md`](../../ops/results-L75-monitoring.md))
+and the robot's four plate, module and jar jobs ([`ops_fold_monitoring_S25_L75.md`](../../robot/ops_fold_monitoring_S25_L75.md)),
+as the default model did.
 
 **Two fixes came first; neither changes a default-model result.**
 - **Parts that ride along.** Some monitoring parts are fixed to a part an operation takes out, and now leave with it: the cover
@@ -113,12 +116,15 @@ operations on the default model. Both kinds were run here on M50 with `LPBF_MONI
   No part of the default model needs a stand-in hull, and all 171 of its steps re-run identical. The two models' meshes had
   also shared one cache file, whose key now includes the part list.
 
-| Run on M50 | Hand operations (123 checked steps) | The robot's 14 jobs |
+| Run | Hand operations | The robot's jobs |
 |---|---|---|
-| Default model | 99 pass, 1 warn, 23 fail | 14 pass |
-| Monitoring hardware on | 97 pass, 1 warn, 25 fail | 13 pass; the left liner fails |
+| M50, default model | 99 pass, 1 warn, 23 fail (123 checked steps) | 14 pass |
+| M50, monitoring hardware on | 97 pass, 1 warn, 25 fail | 13 pass; the left liner fails |
+| S25 and L75 each, default model | 20 pass, 3 fail (23 checked steps) | 4 pass |
+| S25 and L75 each, monitoring hardware on | 18 pass, 5 fail: M3.6 and M8.4, as on M50 | 4 pass, the same as on the default model in every frame and closest clearance |
 
-What differs, step by step (the robot's jobs that differ are in the last row):
+What differs, step by step. The table is M50's; S25 and L75 differ in the same steps of their selection. Three steps that pass
+report 0.02 to 0.04 mm more room to the chamber body (M3.7 and M3.8, and A2.18 on M50). The robot's job that differs is in the last row:
 
 | Step | Default model | Monitoring on | What it means |
 |---|---|---|---|
@@ -167,9 +173,11 @@ cd desktop-lpbf
 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --tag _fold
 python analysis/robot/automation_check.py M50
 
-# §3a: the operations with the monitoring hardware on (M50; hand about 5 min, robot about 8 min; the robot's cell cache in a file of its own)
+# §3a: the operations with the monitoring hardware on (hand about 5 min on M50 and 2 on S25 or L75; robot about 8 min on M50, 6 on S25 and L75)
 LPBF_MONITORING=1 OMP_NUM_THREADS=1 python analysis/ops/run_ops.py cad M50 --no-png --tag=-monitoring
-LPBF_MONITORING=1 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm_mon.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --modules M50 --tag _fold_monitoring
+LPBF_MONITORING=1 OMP_NUM_THREADS=1 python analysis/ops/run_ops.py cad S25 --no-png --only=S1,S2,S3,U1,U2,U4,M3,M8 --tag=-monitoring   # or L75
+LPBF_MONITORING=1 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --modules M50 --tag _fold_monitoring
+LPBF_MONITORING=1 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs plate_drawbar,plate_bayonet,module_swap,overflow_jar --modules S25,L75 --tag _fold_monitoring_S25_L75
 
 # the CFD case from two versions of the model, to see whether the solver's input changed (seconds; no solve)
 python analysis/cfd/make_case.py --res coarse --iters 1500 --out /tmp/cfd/a --cad-dir cad

@@ -33,8 +33,8 @@ declare -A STEP=(
   [thermal_laser]="OMP_NUM_THREADS=1 $PY $A/thermal_laser.py"
   [mujoco]="OMP_NUM_THREADS=1 $PY $A/mujoco_check.py"
   [ops_M50]="OMP_NUM_THREADS=1 $X $PY $A/ops/run_ops.py $D/cad M50"
-  [ops_S25]="OMP_NUM_THREADS=1 $PY $A/ops/run_ops.py $D/cad S25 --no-png --only=S1,S2,S3,U1,U4"
-  [ops_L75]="OMP_NUM_THREADS=1 $PY $A/ops/run_ops.py $D/cad L75 --no-png --only=S1,S2,S3,U1,U4"
+  [ops_S25]="OMP_NUM_THREADS=1 $PY $A/ops/run_ops.py $D/cad S25 --no-png --only=S1,S2,S3,U1,U2,U4,M3,M8"
+  [ops_L75]="OMP_NUM_THREADS=1 $PY $A/ops/run_ops.py $D/cad L75 --no-png --only=S1,S2,S3,U1,U2,U4,M3,M8"
   [cfd_coarse]="mkdir -p /tmp/cfd && $PY $A/cfd/make_case.py --res coarse --iters 1500 --out /tmp/cfd/coarse --cad-dir $D/cad && $A/cfd/run_case.sh /tmp/cfd/coarse"
   [dem_baseline]="OMP_NUM_THREADS=1 $PY $A/powder/dem_spread.py run --gap 100 --speed 50 --coh low"
 )
