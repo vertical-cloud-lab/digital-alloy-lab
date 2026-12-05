@@ -121,6 +121,12 @@ jobs:
       # or edit). Same token as byu-vcl's. Full control is in the youtube-admin
       # environment, reachable only through @claude-youtube (claude-youtube.yml).
       YOUTUBE_UPLOAD_TOKEN_PICKLE_B64: ${{ secrets.YOUTUBE_UPLOAD_TOKEN_PICKLE_B64 }}
+      # MongoDB Atlas (org "Vertical Cloud Lab @ BYU", project byu-vcl, cluster
+      # alloy), for the atomizer inventory (atomizer-inventory/README.md, #309).
+      # Its own database user, with readWrite on the digital-alloy-lab database
+      # only, so runs here can't touch byu-vcl's digital-wetlab data.
+      MONGODB_URI: ${{ secrets.MONGODB_URI }}
+      MONGODB_DATABASE: ${{ secrets.MONGODB_DATABASE }}
       # Allow long-blocking foreground commands (e.g., Edison polling)
       BASH_DEFAULT_TIMEOUT_MS: "900000" # 15 min default per Bash call
       BASH_MAX_TIMEOUT_MS: "3600000" # 60 min ceiling per Bash call
