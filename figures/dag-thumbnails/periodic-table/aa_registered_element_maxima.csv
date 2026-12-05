@@ -1,0 +1,33 @@
+element,kind,max_wt_pct,alloy,record,limit_as_printed,n_alloys_with_range_or_min
+Sb,impurity_only,0.15,381.0,Pink 2025,0.15 Sb,0
+K,impurity_only,0.08,2A05.51,Purple 2022 Table 1,K 0.08,0
+Ga,impurity_only,0.05,2038,Teal 2018,0.05,0
+Na,impurity_only,0.005,4020,Teal 2018,0.005 Na,0
+P,impurity_only,0.005,4020,Teal 2018,0.005 P,0
+Si,intentional,26,4062,Teal addendum 2025-09-29,23.0-26.0,425
+Ce,intentional,13.5,8A03.50,Purple 2022 Table 1,Ce 12.5-13.5,15
+Zn,intentional,12,7034,Teal 2018,11.0-12.0,156
+Mg,intentional,10.6,520.0,Pink 2025,9.5-10.6,696
+Fe,intentional,9.3,8019,Teal 2018,7.3-9.3,119
+Cu,intentional,9,240.0,Pink 2025,7.0-9.0,441
+Sn,intentional,7,850.0,Pink 2025,5.5-7.0,30
+Mn,intentional,4.5,8A81.50,Purple 2022 Table 1,3.0-4.5,351
+Li,intentional,4.2,8024,Teal 2018,3.4-4.2,38
+Ti,intentional,3.9,2A05.50,Purple 2022 Table 1,3.0-3.9,108
+Ni,intentional,3.5,8A81.50,Purple 2022 Table 1,2.0-3.5,49
+Zr,intentional,2.8,7A77.50,Purple 2022 Table 1,0.50-2.8,136
+La,intentional,2.5,8A55.50,Purple 2022 Table 1,La 1.6-2.5,1
+Pb,intentional,2,2005,Teal 2018,1.0-2.0,15
+Bi,intentional,2,4026,Teal 2018,1.0-2.0,37
+Co,intentional,1.9,7090,Teal 2018,1.0-1.9 Co,2
+B,intentional,1.55,2A05.50,Purple 2022 Table 1,B 1.25-1.55,6
+Ag,intentional,1,201.0,Pink 2025,0.40-1.0,36
+V,intentional,0.8,8022,Teal 2018,0.40-0.8,17
+Cr,intentional,0.6,712.0,Pink 2025,0.40-0.6,127
+Sc,intentional,0.5,5A53.50,Purple 2022 Table 1,Sc 0.25-0.50,7
+O,intentional,0.5,6113,Teal 2018,0.05-0.50 O,8
+Be,intentional,0.3,358.0,Pink 2025,0.10-0.30,11
+Cd,intentional,0.2,2021,Teal 2018,0.05-0.20 Cd,1
+Ca,intentional,0.15,5A53.50,Purple 2022 Table 1,Ca 0.005-0.15,1
+Sr,intentional,0.1,B360.1,Pink 2025,0.06-0.10 Sr,6
+In,intentional,0.03,701.0,Pink 2025,0.01-0.03 In,3

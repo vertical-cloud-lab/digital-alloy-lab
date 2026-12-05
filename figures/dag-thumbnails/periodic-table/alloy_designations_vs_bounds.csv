@@ -1,0 +1,44 @@
+alloy,element,nominal_wt_pct,registered_min_wt_pct,registered_max_wt_pct,flaime_bound,inside_flaime,issue146_bound,inside_issue146,source
+6061,Si,0.6,0.4,0.8,0-12,True,0-12.6,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+6061,Cu,0.28,0.15,0.4,0-4,True,0-6,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+6061,Mg,1.0,0.8,1.2,0-5,True,0-6,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+6061,Cr,0.2,0.04,0.35,0-3,True,0-2,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+6061,Al,97.92,,,>= 85,True,>= 80,True,balance: 100 - sum of nominal additions
+7075,Zn,5.6,5.1,6.1,0-8,True,0-7,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+7075,Mg,2.5,2.1,2.9,0-5,True,0-6,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+7075,Cu,1.6,1.2,2.0,0-4,True,0-6,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+7075,Cr,0.23,0.18,0.28,0-3,True,0-2,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+7075,Al,90.07,,,>= 85,True,>= 80,True,balance: 100 - sum of nominal additions
+2024,Cu,4.4,3.8,4.9,0-4,False,0-6,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+2024,Mg,1.5,1.2,1.8,0-5,True,0-6,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+2024,Mn,0.6,0.3,0.9,0-5,True,0-5,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+2024,Al,93.5,,,>= 85,True,>= 80,True,balance: 100 - sum of nominal additions
+2618,Si,0.18,0.1,0.25,0-12,True,0-12.6,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+2618,Cu,2.3,1.9,2.7,0-4,True,0-6,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+2618,Mg,1.6,1.3,1.8,0-5,True,0-6,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+2618,Fe,1.1,0.9,1.3,0-0.5,False,0-2,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+2618,Ni,1.0,0.9,1.2,0-0.5,False,0-5,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+2618,Ti,0.07,0.04,0.1,0-0.5,True,0-0.5,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+2618,Al,93.75,,,>= 85,True,>= 80,True,balance: 100 - sum of nominal additions
+4047,Si,12.0,11.0,13.0,0-12,True,0-12.6,True,"Aluminum Association, International Alloy Designations and Chemical Composition Limits for Wrought Aluminum and Wrought Aluminum Alloys (Teal Sheets); nominal as listed in AA Aluminum Standards and Data"
+4047,Al,88.0,,,>= 85,True,>= 80,True,balance: 100 - sum of nominal additions
+AlSi10Mg,Si,10.0,9.0,11.0,0-12,True,0-12.6,True,"EN 1706, EN AC-43000 (also ASTM F3318 for L-PBF); nominal = range midpoint"
+AlSi10Mg,Mg,0.33,0.2,0.45,0-5,True,0-6,True,"EN 1706, EN AC-43000 (also ASTM F3318 for L-PBF); nominal = range midpoint"
+AlSi10Mg,Al,89.67,,,>= 85,True,>= 80,True,balance: 100 - sum of nominal additions
+F357.0,Si,7.0,6.5,7.5,0-12,True,0-12.6,True,Aluminum Association casting registration (Pink Sheets) / ASTM B108; nominal from SAE AMS 4289 (7.0Si-0.55Mg-0.12Ti)
+F357.0,Mg,0.55,0.4,0.7,0-5,True,0-6,True,Aluminum Association casting registration (Pink Sheets) / ASTM B108; nominal from SAE AMS 4289 (7.0Si-0.55Mg-0.12Ti)
+F357.0,Ti,0.12,0.04,0.2,0-0.5,True,0-0.5,True,Aluminum Association casting registration (Pink Sheets) / ASTM B108; nominal from SAE AMS 4289 (7.0Si-0.55Mg-0.12Ti)
+F357.0,Al,92.33,,,>= 85,True,>= 80,True,balance: 100 - sum of nominal additions
+Scalmalloy,Mg,4.7,4.5,4.9,0-5,True,0-6,True,"APWORKS alloy, no AA registration; powder spec from the Nikon SLM Solutions Scalmalloy data sheet; nominal = range midpoint"
+Scalmalloy,Sc,0.76,0.68,0.84,0-0.8,True,0-0.8,True,"APWORKS alloy, no AA registration; powder spec from the Nikon SLM Solutions Scalmalloy data sheet; nominal = range midpoint"
+Scalmalloy,Mn,0.45,0.2,0.7,0-5,True,0-5,True,"APWORKS alloy, no AA registration; powder spec from the Nikon SLM Solutions Scalmalloy data sheet; nominal = range midpoint"
+Scalmalloy,Zr,0.3,0.2,0.4,0-1,True,0-2,True,"APWORKS alloy, no AA registration; powder spec from the Nikon SLM Solutions Scalmalloy data sheet; nominal = range midpoint"
+Scalmalloy,Al,93.79,,,>= 85,True,>= 80,True,balance: 100 - sum of nominal additions
+Al-10Ce,Ce,10.0,,,0-6,False,0-12,True,"Laser powder bed fusion of Al-10 wt% Ce alloys, J. Mater. Sci. 55, 14611 (2020), doi:10.1007/s10853-020-05037-z"
+Al-10Ce,Al,90.0,,,>= 85,True,>= 80,True,balance: 100 - sum of nominal additions
+Al-11Ce-7Mg,Ce,11.0,,,0-6,False,0-12,True,"Microstructure and properties of additively manufactured Al-Ce-Mg alloys, Sci. Rep. 11, 6953 (2021), doi:10.1038/s41598-021-86370-4"
+Al-11Ce-7Mg,Mg,7.0,,,0-5,False,0-6,False,"Microstructure and properties of additively manufactured Al-Ce-Mg alloys, Sci. Rep. 11, 6953 (2021), doi:10.1038/s41598-021-86370-4"
+Al-11Ce-7Mg,Al,82.0,,,>= 85,False,>= 80,True,balance: 100 - sum of nominal additions
+Al-10Ce-8Mn,Ce,10.0,,,0-6,False,0-12,True,"Microstructure and properties of a high temperature Al-Ce-Mn alloy produced by additive manufacturing, Acta Mater. 196, 595 (2020), doi:10.1016/j.actamat.2020.07.014"
+Al-10Ce-8Mn,Mn,8.0,,,0-5,False,0-5,False,"Microstructure and properties of a high temperature Al-Ce-Mn alloy produced by additive manufacturing, Acta Mater. 196, 595 (2020), doi:10.1016/j.actamat.2020.07.014"
+Al-10Ce-8Mn,Al,82.0,,,>= 85,False,>= 80,True,balance: 100 - sum of nominal additions
