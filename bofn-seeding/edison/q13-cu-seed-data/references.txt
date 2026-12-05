@@ -1,0 +1,91 @@
+1. (gorsse2023datasetofmechanical pages 3-6): Stephane Gorsse, Mohamed Gouné, Wei-Chih LIN, and Lionel Girard. Dataset of mechanical properties and electrical conductivity of copper-based alloys. Scientific Data, Jul 2023. URL: https://doi.org/10.1038/s41597-023-02411-9, doi:10.1038/s41597-023-02411-9. This article has 70 citations and is from a peer-reviewed journal.
+
+2. (gorsse2023datasetofmechanical pages 1-3): Stephane Gorsse, Mohamed Gouné, Wei-Chih LIN, and Lionel Girard. Dataset of mechanical properties and electrical conductivity of copper-based alloys. Scientific Data, Jul 2023. URL: https://doi.org/10.1038/s41597-023-02411-9, doi:10.1038/s41597-023-02411-9. This article has 70 citations and is from a peer-reviewed journal.
+
+3. (gorsse2023datasetofmechanical pages 7-8): Stephane Gorsse, Mohamed Gouné, Wei-Chih LIN, and Lionel Girard. Dataset of mechanical properties and electrical conductivity of copper-based alloys. Scientific Data, Jul 2023. URL: https://doi.org/10.1038/s41597-023-02411-9, doi:10.1038/s41597-023-02411-9. This article has 70 citations and is from a peer-reviewed journal.
+
+4. (gorsse2023datasetofmechanical pages 6-7): Stephane Gorsse, Mohamed Gouné, Wei-Chih LIN, and Lionel Girard. Dataset of mechanical properties and electrical conductivity of copper-based alloys. Scientific Data, Jul 2023. URL: https://doi.org/10.1038/s41597-023-02411-9, doi:10.1038/s41597-023-02411-9. This article has 70 citations and is from a peer-reviewed journal.
+
+5. (kolev2026machinelearningdrivencomparative pages 2-4): Mihail Kolev. Machine learning-driven comparative analysis and optimization of cu-ni-si and cu low alloys: from data-driven interpretation to inverse design. Alloys, 5:9, Apr 2026. URL: https://doi.org/10.3390/alloys5020009, doi:10.3390/alloys5020009. This article has 1 citations.
+
+6. (kolev2026machinelearningdrivencomparative pages 1-2): Mihail Kolev. Machine learning-driven comparative analysis and optimization of cu-ni-si and cu low alloys: from data-driven interpretation to inverse design. Alloys, 5:9, Apr 2026. URL: https://doi.org/10.3390/alloys5020009, doi:10.3390/alloys5020009. This article has 1 citations.
+
+7. (kolev2026machinelearningdrivencomparative pages 25-26): Mihail Kolev. Machine learning-driven comparative analysis and optimization of cu-ni-si and cu low alloys: from data-driven interpretation to inverse design. Alloys, 5:9, Apr 2026. URL: https://doi.org/10.3390/alloys5020009, doi:10.3390/alloys5020009. This article has 1 citations.
+
+8. (ellis2005grcop84ahightemperature pages 26-28): DL Ellis. Grcop-84: a high-temperature copper alloy for high-heat-flux applications. Unknown journal, 2005.
+
+9. (ellis2005grcop84ahightemperature pages 14-18): DL Ellis. Grcop-84: a high-temperature copper alloy for high-heat-flux applications. Unknown journal, 2005.
+
+10. (ellis2005grcop84ahightemperature pages 1-6): DL Ellis. Grcop-84: a high-temperature copper alloy for high-heat-flux applications. Unknown journal, 2005.
+
+11. (cooper2018threedimensionalprintinggrcop42 pages 1-10): KG Cooper, JL Lydon, MD LeCorre, and ZC Jones. Three-dimensional printing grcop-42. Unknown journal, 2018.
+
+12. (cooper2018threedimensionalprintinggrcop42 pages 18-20): KG Cooper, JL Lydon, MD LeCorre, and ZC Jones. Three-dimensional printing grcop-42. Unknown journal, 2018.
+
+13. (gradl2019grcop42developmentand pages 25-26): Paul R. Gradl, Christopher S. Protz, Kenneth Cooper, David Ellis, Laura J. Evans, and Chance Garcia. Grcop-42 development and hot-fire testing using additive manufacturing powder bed fusion for channel-cooled combustion chambers. AIAA Propulsion and Energy 2019 Forum, Aug 2019. URL: https://doi.org/10.2514/6.2019-4228, doi:10.2514/6.2019-4228. This article has 220 citations.
+
+14. (kolev2025deeplearningdriveninsights pages 12-13): Mihail Kolev, Juliana Javorova, Tatiana Simeonova, Yasen Hadjitodorov, and Boyko Krastev. Deep learning-driven insights into hardness and electrical conductivity of low-alloyed copper alloys. Alloys, 4:22, Oct 2025. URL: https://doi.org/10.3390/alloys4040022, doi:10.3390/alloys4040022. This article has 2 citations.
+
+15. (ellis2005grcop84ahightemperature pages 22-26): DL Ellis. Grcop-84: a high-temperature copper alloy for high-heat-flux applications. Unknown journal, 2005.
+
+16. (saremi2026designingnickelaluminum pages 29-31): Marzieh Saremi, Ayda Shahriari, Parisa Moazzen, Tobias Maiwald-Immer, Alan Lloyd, and Mohsen Mohammadi. Designing nickel aluminum bronzes with enhanced properties via heated platform laser powder bed fusion. Virtual and Physical Prototyping, Jul 2026. URL: https://doi.org/10.1080/17452759.2026.2688627, doi:10.1080/17452759.2026.2688627. This article has 1 citations and is from a peer-reviewed journal.
+
+17. (saremi2026designingnickelaluminum pages 1-3): Marzieh Saremi, Ayda Shahriari, Parisa Moazzen, Tobias Maiwald-Immer, Alan Lloyd, and Mohsen Mohammadi. Designing nickel aluminum bronzes with enhanced properties via heated platform laser powder bed fusion. Virtual and Physical Prototyping, Jul 2026. URL: https://doi.org/10.1080/17452759.2026.2688627, doi:10.1080/17452759.2026.2688627. This article has 1 citations and is from a peer-reviewed journal.
+
+18. (saremi2026designingnickelaluminum pages 21-24): Marzieh Saremi, Ayda Shahriari, Parisa Moazzen, Tobias Maiwald-Immer, Alan Lloyd, and Mohsen Mohammadi. Designing nickel aluminum bronzes with enhanced properties via heated platform laser powder bed fusion. Virtual and Physical Prototyping, Jul 2026. URL: https://doi.org/10.1080/17452759.2026.2688627, doi:10.1080/17452759.2026.2688627. This article has 1 citations and is from a peer-reviewed journal.
+
+19. (nemani2024advancementsinadditive pages 71-74): Alireza Vahedi Nemani, Mahya Ghaffari, Kazem Sabet Bokati, Nima Valizade, Elham Afshari, and Ali Nasiri. Advancements in additive manufacturing for copper-based alloys and composites: a comprehensive review. Journal of Manufacturing and Materials Processing, 8:54, Mar 2024. URL: https://doi.org/10.3390/jmmp8020054, doi:10.3390/jmmp8020054. This article has 109 citations.
+
+20. (saremi2026designingnickelaluminum pages 33-34): Marzieh Saremi, Ayda Shahriari, Parisa Moazzen, Tobias Maiwald-Immer, Alan Lloyd, and Mohsen Mohammadi. Designing nickel aluminum bronzes with enhanced properties via heated platform laser powder bed fusion. Virtual and Physical Prototyping, Jul 2026. URL: https://doi.org/10.1080/17452759.2026.2688627, doi:10.1080/17452759.2026.2688627. This article has 1 citations and is from a peer-reviewed journal.
+
+21. (doyle2022additivemanufacturingof pages 53-58): RP Doyle. Additive manufacturing of fecrcocuni high entropy alloy via laser powder bed fusion and nickel aluminum bronze via laser directed energy deposition. Unknown journal, 2022.
+
+22. (doyle2022additivemanufacturingof pages 43-47): RP Doyle. Additive manufacturing of fecrcocuni high entropy alloy via laser powder bed fusion and nickel aluminum bronze via laser directed energy deposition. Unknown journal, 2022.
+
+23. (ding2016fabricatingsuperiornial pages 9-12): Donghong Ding, Zengxi Pan, Stephen Van Duin, Huijun Li, and Chen Shen. Fabricating superior nial bronze components through wire arc additive manufacturing. Materials, 9:652, Aug 2016. URL: https://doi.org/10.3390/ma9080652, doi:10.3390/ma9080652. This article has 284 citations.
+
+24. (ding2016fabricatingsuperiornial pages 1-3): Donghong Ding, Zengxi Pan, Stephen Van Duin, Huijun Li, and Chen Shen. Fabricating superior nial bronze components through wire arc additive manufacturing. Materials, 9:652, Aug 2016. URL: https://doi.org/10.3390/ma9080652, doi:10.3390/ma9080652. This article has 284 citations.
+
+25. (dharmendra2019microstructuralevolutionand pages 1-2): C. Dharmendra, A. Hadadzadeh, B.S. Amirkhiz, G.D. Janaki Ram, and M. Mohammadi. Microstructural evolution and mechanical behavior of nickel aluminum bronze cu-9al-4fe-4ni-1mn fabricated through wire-arc additive manufacturing. Additive manufacturing, 30:100872, Dec 2019. URL: https://doi.org/10.1016/j.addma.2019.100872, doi:10.1016/j.addma.2019.100872. This article has 194 citations and is from a highest quality peer-reviewed journal.
+
+26. (cai2025microstructureandmechanical pages 1-3): Xiaoyu Cai, Baiyu Song, Bolun Dong, Sanbao Lin, and Yuxuan Zhu. Microstructure and mechanical properties of s217 nickel aluminum bronze alloy fabricated by wire arc additive manufacturing. Virtual and Physical Prototyping, Jan 2025. URL: https://doi.org/10.1080/17452759.2024.2447546, doi:10.1080/17452759.2024.2447546. This article has 17 citations and is from a peer-reviewed journal.
+
+27. (tagimalek2026effectofforced pages 42-47): Hadi Tagimalek and Ali Farzadi. Effect of forced cooling environment during wire-arc additive manufacturing process using metal powder cored wire of nickel aluminum bronze alloy and post-process heat treatment. Journal of Alloys and Metallurgical Systems, 16:100298, Dec 2026. URL: https://doi.org/10.1016/j.jalmes.2026.100298, doi:10.1016/j.jalmes.2026.100298. This article has 0 citations.
+
+28. (camilleri2025coldsprayas pages 10-12): Steven Camilleri, Tien Tran, Andrew Duguid, and Kannoorpatti Narayanan Krishnan. Cold spray as a powder metallurgy process for production of nickel aluminium bronze. PLOS One, 20:e0319333, Mar 2025. URL: https://doi.org/10.1371/journal.pone.0319333, doi:10.1371/journal.pone.0319333. This article has 3 citations and is from a peer-reviewed journal.
+
+29. (camilleri2025coldsprayas pages 3-6): Steven Camilleri, Tien Tran, Andrew Duguid, and Kannoorpatti Narayanan Krishnan. Cold spray as a powder metallurgy process for production of nickel aluminium bronze. PLOS One, 20:e0319333, Mar 2025. URL: https://doi.org/10.1371/journal.pone.0319333, doi:10.1371/journal.pone.0319333. This article has 3 citations and is from a peer-reviewed journal.
+
+30. (kim2021effectoffiller pages 8-10): Jae Won Kim, Jae-Deuk Kim, Joo-Yong Cheon, and Changwook Ji. Effect of filler metal type on microstructure and mechanical properties of fabricated nial bronze alloy using wire arc additive manufacturing system. Metals, 11:513, Mar 2021. URL: https://doi.org/10.3390/met11030513, doi:10.3390/met11030513. This article has 18 citations.
+
+31. (camilleri2025coldsprayas pages 2-3): Steven Camilleri, Tien Tran, Andrew Duguid, and Kannoorpatti Narayanan Krishnan. Cold spray as a powder metallurgy process for production of nickel aluminium bronze. PLOS One, 20:e0319333, Mar 2025. URL: https://doi.org/10.1371/journal.pone.0319333, doi:10.1371/journal.pone.0319333. This article has 3 citations and is from a peer-reviewed journal.
+
+32. (muller2023usingultrasonicatomization pages 3-6): Vinzenz Müller, Janek Maria Fasselt, Tobias Kruse, Christian Klötzer, Rafael Kleba-Ehrhardt, Tomasz Choma, Max Biegler, and Michael Rethmeier. Using ultrasonic atomization to recycle aluminium bronze chips for additive laser directed energy deposition. IOP Conference Series: Materials Science and Engineering, 1296:012036, Dec 2023. URL: https://doi.org/10.1088/1757-899x/1296/1/012036, doi:10.1088/1757-899x/1296/1/012036. This article has 9 citations.
+
+33. (uhlmann2024acomparativeevaluation pages 2-4): Eckart Uhlmann, Julian Polte, Janek Maria Fasselt, Vinzenz Müller, Christian Klötzer-Freese, Rafael Kleba-Ehrhardt, Max Biegler, and Michael Rethmeier. A comparative evaluation of powder characteristics of recycled material from bronze grinding chips for additive manufacturing. Jul 2024. URL: https://doi.org/10.3390/ma17143396, doi:10.3390/ma17143396. This article has 12 citations.
+
+34. (deng2018studyonthe pages 1-3): Chengyang Deng, Jinwu Kang, Tao Feng, Yunlong Feng, Xiang Wang, and Pengyue Wu. Study on the selective laser melting of cusn10 powder. Materials, 11:614, Apr 2018. URL: https://doi.org/10.3390/ma11040614, doi:10.3390/ma11040614. This article has 75 citations.
+
+35. (deng2018studyonthe pages 3-6): Chengyang Deng, Jinwu Kang, Tao Feng, Yunlong Feng, Xiang Wang, and Pengyue Wu. Study on the selective laser melting of cusn10 powder. Materials, 11:614, Apr 2018. URL: https://doi.org/10.3390/ma11040614, doi:10.3390/ma11040614. This article has 75 citations.
+
+36. (emminghaus2019additivemanufacturingof pages 8-10): N Emminghaus, C Hoff, J Hermsdorf, and S Kaierle. Additive manufacturing of cusn10 powder via selective laser melting. Unknown journal, 2019.
+
+37. (mao2018processingoptimisationmechanical pages 1-4): Zhongfa Mao, David Z. Zhang, Junjie Jiang, Guang Fu, and Peng Zhang. Processing optimisation, mechanical properties and microstructural evolution during selective laser melting of cu-15sn high-tin bronze. Materials Science and Engineering A-structural Materials Properties Microstructure and Processing, 721:125-134, Apr 2018. URL: https://doi.org/10.1016/j.msea.2018.02.051, doi:10.1016/j.msea.2018.02.051. This article has 194 citations.
+
+38. (song2024microstructuresandcorrosion pages 14-17): Jie Song, Xavier A. Jimenez, Albert C. To, and Yao Fu. Microstructures and corrosion properties of wire arc additive manufactured copper–nickel alloys. Materials, 17:876, Feb 2024. URL: https://doi.org/10.3390/ma17040876, doi:10.3390/ma17040876. This article has 11 citations.
+
+39. (song2024microstructuresandcorrosion pages 1-2): Jie Song, Xavier A. Jimenez, Albert C. To, and Yao Fu. Microstructures and corrosion properties of wire arc additive manufactured copper–nickel alloys. Materials, 17:876, Feb 2024. URL: https://doi.org/10.3390/ma17040876, doi:10.3390/ma17040876. This article has 11 citations.
+
+40. (adeeko2026processingstructurepropertiesofwirearc pages 20-26): OO Adeeko. Processing/structure/properties of wire-arc additively manufactured 70cu-30ni alloy. Unknown journal, 2026.
+
+41. (adeeko2026processingstructurepropertiesofwirearc pages 31-36): OO Adeeko. Processing/structure/properties of wire-arc additively manufactured 70cu-30ni alloy. Unknown journal, 2026.
+
+42. (qian2025microstructuralinvestigationof pages 12-13): Wen Qian, Maxwyll McConnell, Jazmin Ley, Luke Schwaninger, Xin Chen, Bai Cui, and Joseph A. Turner. Microstructural investigation of graphene reinforced nickel aluminum bronze prepared via laser powder bed fusion. Journal of Laser Applications, Jul 2025. URL: https://doi.org/10.2351/7.0001743, doi:10.2351/7.0001743. This article has 1 citations and is from a peer-reviewed journal.
+
+43. (muller2023usingultrasonicatomization pages 12-12): Vinzenz Müller, Janek Maria Fasselt, Tobias Kruse, Christian Klötzer, Rafael Kleba-Ehrhardt, Tomasz Choma, Max Biegler, and Michael Rethmeier. Using ultrasonic atomization to recycle aluminium bronze chips for additive laser directed energy deposition. IOP Conference Series: Materials Science and Engineering, 1296:012036, Dec 2023. URL: https://doi.org/10.1088/1757-899x/1296/1/012036, doi:10.1088/1757-899x/1296/1/012036. This article has 9 citations.
+
+44. (nemani2024advancementsinadditive pages 28-31): Alireza Vahedi Nemani, Mahya Ghaffari, Kazem Sabet Bokati, Nima Valizade, Elham Afshari, and Ali Nasiri. Advancements in additive manufacturing for copper-based alloys and composites: a comprehensive review. Journal of Manufacturing and Materials Processing, 8:54, Mar 2024. URL: https://doi.org/10.3390/jmmp8020054, doi:10.3390/jmmp8020054. This article has 109 citations.
+
+45. (adeeko2026processingstructurepropertiesofwirearc pages 26-31): OO Adeeko. Processing/structure/properties of wire-arc additively manufactured 70cu-30ni alloy. Unknown journal, 2026.
+
+46. (nemani2024advancementsinadditive pages 37-41): Alireza Vahedi Nemani, Mahya Ghaffari, Kazem Sabet Bokati, Nima Valizade, Elham Afshari, and Ali Nasiri. Advancements in additive manufacturing for copper-based alloys and composites: a comprehensive review. Journal of Manufacturing and Materials Processing, 8:54, Mar 2024. URL: https://doi.org/10.3390/jmmp8020054, doi:10.3390/jmmp8020054. This article has 109 citations.
