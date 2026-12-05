@@ -1,0 +1,175 @@
+{
+ "module": "M50",
+ "cad": "desktop-lpbf/cad",
+ "ops": [
+  {
+   "id": "M3",
+   "kind": "maintenance",
+   "name": "Liners out, chamber cleaned (alloy change)",
+   "where": "tray at the access opening",
+   "interval": "each alloy change (~1 h on an Aconity MINI, pain-points)",
+   "air": true,
+   "minutes": 69,
+   "steps": [
+    {
+     "id": "M3.1",
+     "op": "M3",
+     "step": "Passivate condensate (slow air bleed, liner thermocouple watched) before vacuuming (pain-points P35)",
+     "do": "note",
+     "minutes": 30,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "M3.2",
+     "op": "M3",
+     "step": "Right side liner with its pull tab: 4 mm in off the wall, 21 mm forward (the ball screw leaves its slot), in to x 105, down 6 mm, out through the door",
+     "do": "remove",
+     "minutes": 2,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (-4, 0, 0) -> (-4, -21, 0) -> (-35, -21, 0) -> (-35, -21, -6) -> (-35, -541, -6); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.3",
+     "op": "M3",
+     "step": "Back liner, upper right: 3 mm off the wall, forward over the ball screw, left 25 mm, out through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (-25, -40, 0) -> (-25, -560, 0); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.4",
+     "op": "M3",
+     "step": "Back liner, lower right: forward under the ball screw, left 25 mm, out through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (-25, -40, 0) -> (-25, -560, 0); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.5",
+     "op": "M3",
+     "step": "Recoater to the right end of its stroke (x +100), so the carriage block is clear of the left pieces",
+     "do": "note",
+     "minutes": 1,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "M3.6",
+     "op": "M3",
+     "step": "Left side liner with its pull tab (mirror of the right)",
+     "do": "remove",
+     "minutes": 2,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (4, 0, 0) -> (4, -21, 0) -> (35, -21, 0) -> (35, -21, -6) -> (35, -541, -6); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.7",
+     "op": "M3",
+     "step": "Back liner, upper left: forward over the ball screw to y 54 (behind the dose chute), right 50 mm, out through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (50, -40, 0) -> (50, -560, 0); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.8",
+     "op": "M3",
+     "step": "Back liner, lower left: forward under the ball screw, right 26 mm, out under the dose chute and through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (26, -40, 0) -> (26, -560, 0); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.9",
+     "op": "M3",
+     "step": "HEPA-vacuum the chamber, swab the coves, wipe the window side of the cover slide",
+     "do": "note",
+     "minutes": 30,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    }
+   ]
+  },
+  {
+   "id": "M8",
+   "kind": "maintenance",
+   "name": "Recoater shaft feedthrough (Ferrotec magnetic-fluid unit) and servo",
+   "where": "tray at the access opening",
+   "interval": "on leak-up rise or feedthrough wear",
+   "air": true,
+   "minutes": 81,
+   "steps": [
+    {
+     "id": "M8.1",
+     "op": "M8",
+     "step": "Hand to the recoater servo, left of the chamber",
+     "do": "reach",
+     "minutes": 1,
+     "note": "",
+     "status": "FAIL",
+     "detail": "blocked: from the front: forearm: Optics bridge posts, forearm: Laser guard panels; from above: forearm: Optics bridge, forearm: Laser guard panels"
+    },
+    {
+     "id": "M8.2",
+     "op": "M8",
+     "step": "Servo off its standoff",
+     "do": "remove",
+     "minutes": 5,
+     "note": "",
+     "status": "FAIL",
+     "detail": "(-25, 0, 0) -> (-25, -520, 0) blocked by Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end after 193.0 mm; also tried (-25, 0, 0) -> (-25, 0, 520): Optics bridge (6061, 25 mm) at 145.0 mm; (-25, 0, 0) -> (495, 0, 0): Recoater motor standoff at 51.0 mm; (-25, 0, 0) -> (-545, 0, 0): Laser guard panels (1.5 mm aluminium) at 79.0 mm"
+    },
+    {
+     "id": "M8.3",
+     "op": "M8",
+     "step": "Motor standoff and bracket",
+     "do": "remove",
+     "minutes": 5,
+     "note": "",
+     "status": "FAIL",
+     "detail": "(-10, 0, 0) -> (-10, -520, 0) blocked by Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end after 178.0 mm; also tried (-10, 0, 0) -> (-10, 0, 520): Optics bridge (6061, 25 mm) at 152.0 mm; (-10, 0, 0) -> (510, 0, 0): Process chamber body (6061-T6 through-fr at 98.0 mm; (-10, 0, 0) -> (-530, 0, 0): Guard frame (20 mm T-slot) at 54.0 mm"
+    },
+    {
+     "id": "M8.4",
+     "op": "M8",
+     "step": "Feedthrough unit and coupling off the left wall",
+     "do": "remove",
+     "minutes": 10,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.3,
+     "detail": "free along (-45, 0, 0) -> (-45, -520, 0); tightest gap 0.3 mm to Recoater ball screw (M12, 10 mm lead)"
+    },
+    {
+     "id": "M8.5",
+     "op": "M8",
+     "step": "New packing; refit; leak check",
+     "do": "note",
+     "minutes": 60,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    }
+   ]
+  }
+ ]
+}

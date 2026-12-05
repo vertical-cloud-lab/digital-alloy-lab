@@ -1061,7 +1061,13 @@ def job_liner(cell: Cell, arm_x=0.0, side="right", yaw=0.0, **kw):
     liner = cell.name(f"Lift-out wall liner, {side}")
     # with the monitoring hardware (PR 281) the left liner carries the LW cover slide in a clip folded onto it: they leave with it.
     # Neither name is in the default model (2026-12-05)
-    riders = cell.names("LW cover slide") + cell.names("LW cover-slide clip") if side == "left" else []
+    riders = cell.names("LW cover slide") + cell.names("LW cover-slide clip") + cell.names("LW purge channel") if side == "left" else []
+    # decisions.md item 16 (2026-12-05): the LW purge tube runs straight through the left liner's Ø5 hole. A person pulls it 10 mm
+    # out by its knob first (operations.md M3.6-M3.7), so this job starts with the tube, its valve, rod and knob in that pose
+    if side == "left":
+        for nm in cell.names("LW purge tube") + cell.names("LW purge needle valve"):
+            j.ov[nm] = C.Tm(None, (-10.0, 0.0, 0.0))
+        j.sc.set_state(j.state, j.ov)
     held = [tab, liner] + riders
     al = allow_of(*held, cell.name("Process chamber body"))
     T = A.LINER_TAB

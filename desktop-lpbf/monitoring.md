@@ -401,7 +401,8 @@ the LSO.
   item 3). At (−60, −80) its camera blocked the reservoirs' way out. The camera passes up through a ~55 × 60 mm cut-out in the
   optics bridge (first mode −0.1 %, CalculiX), and PB2 moves 12 mm to +x to clear it (mechanics.md §3).
 - **Purge the LW slide.** 1–3 L/min of argon cuts its condensate 13–45×. Keep camera slides at or above the gas temperature
-  (thermophoresis).
+  (thermophoresis). Since 2026-12-05 a straight tube feeds a sheet channel on the slide's clip that ends in the CFD's slot, and a
+  person pulls the tube 10 mm out from outside before the left liner comes out (decisions.md item 16; mechanics.md §0 item 6).
 - **Light the side camera with pulsed 850 nm LEDs.** The guard's viewing panel is transparent at 808–850 nm, so an 808 nm diode
   laser would take the machine out of Class 1. Round 3 drew the light: an M850D3 imaged onto the plate from BW (§9.1).
 - **Every camera needs OD ≥ 8 at 1070 nm.** The layer camera has OD 5.1: add a FESH1000 before filming during lasing.

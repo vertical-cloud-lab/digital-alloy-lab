@@ -56,6 +56,7 @@ def main(argv):
         else:
             base = list(ALL)
         placed, removed = [], set()
+        sc.offsets = {}                                      # parts moved and left there (remove(..., stay=True)), this operation only
         op_rows = []
         for k, st in enumerate(op["steps"]):
             sid = f"{op['id']}.{k + 1}"
@@ -241,7 +242,14 @@ def main(argv):
                                  + (f"; also tried {others}" if others else ""))
                         renders.append(dict(kind="path", sid=sid, mov=mov, at=res["at"], blocker=res["blocker"], state=state, present=pres, pre=pre,
                                             title=f"{sid} {st['label'][:60]}: blocked by {sc.short(res['blocker'])}"))
-                    removed.update(mov)
+                    if st.get("stay"):
+                        if ok:                               # moved along its path and left at its end, still in the scene
+                            Toff = np.eye(4)
+                            Toff[:3, 3] = np.asarray(path[-1], float)
+                            for i in mov:
+                                sc.offsets[i] = Toff @ sc.offsets.get(i, np.eye(4))
+                    else:
+                        removed.update(mov)
                 elif st["do"] == "reach":
                     pres = present_now()
                     skip = set(objs_for(st["skip"]))
@@ -283,6 +291,7 @@ def main(argv):
         rows.append(dict(id=op["id"], kind=op["kind"], name=op["name"], where=op["where"], interval=op["interval"], air=op["air"],
                          minutes=round(sum(s.get("minutes", 0) for s in op["steps"]), 1), steps=op_rows))
         (OUT / f"results-{module}{tag}.json").write_text(json.dumps(dict(module=module, cad=str(cad), ops=rows), indent=1, default=str))
+    sc.offsets = {}
     write_md(rows, module, OUT / f"results-{module}{tag}.md", time.time() - t0)
     print(f"[{time.time() - t0:6.1f} s] checks done; {len(renders)} failing cases to draw", flush=True)
     if png and renders:

@@ -206,7 +206,10 @@ class Scene:
 
     # --- posing
     def pose(self, i, state):
-        return loc_matrix(self.M.part_location(self.parts[self.objs[i]["part"]], state))
+        M = loc_matrix(self.M.part_location(self.parts[self.objs[i]["part"]], state))
+        # parts an operation moved and left in place (run_ops, remove(..., stay=True)): the LW purge tube pulled out (2026-12-05)
+        off = getattr(self, "offsets", None)
+        return off[i] @ M if off and i in off else M
 
     def manifold(self, i):
         o = self.objs[i]

@@ -20,6 +20,7 @@ step (rough, for a trained person; not measured).
 from __future__ import annotations
 
 import math
+import os
 
 import module_params as MP
 
@@ -48,8 +49,11 @@ def screws(label, joint, minutes, torque=False, pn=None, note=""):
     return dict(do="screws", label=label, joint=joint, torque=torque, pn=pn, minutes=minutes, note=note)
 
 
-def remove(label, keys, paths, minutes=2, exclude=(), rot=None, note="", state=None):
-    return dict(do="remove", label=label, keys=list(keys), exclude=list(exclude), paths=paths, minutes=minutes, rot=rot, note=note, state=state)
+def remove(label, keys, paths, minutes=2, exclude=(), rot=None, note="", state=None, stay=False):
+    """stay: the parts are moved, not taken away. They stay in the scene at the end of the path that passed, for the rest of the
+    operation (the LW purge tube pulled 10 mm out, which the left liner then has to clear; 2026-12-05)."""
+    return dict(do="remove", label=label, keys=list(keys), exclude=list(exclude), paths=paths, minutes=minutes, rot=rot, note=note, state=state,
+                stay=stay)
 
 
 PINCH_HAND = (46.0, 25.0, 60.0)     # fingers pinching a tab, a key or a clamp's wing nut (width x thickness x length)
@@ -109,11 +113,47 @@ MODULE_BODY = ["Build module", "Spigot O-ring", "bottom flange: gland plate", "g
 # Monitoring parts (PR 281; build(monitoring=True) or LPBF_MONITORING=1) that are fixed to a part an operation takes out, and so
 # leave with it. None of these names is in the default model, where these keys match nothing (2026-12-05).
 RIDERS = {
-    "left liner": ["LW cover slide", "LW cover-slide clip"],                      # the clip is folded onto the left liner
+    "left liner": ["LW cover slide", "LW cover-slide clip", "LW purge channel"],  # the clip is folded onto the left liner, the channel onto it
     "lid": ["LP adapter", "LP window", "LP cover slide", "LP camera filters", "LP camera lens", "LP camera (monochrome",
             "G-10 thermal break ring under the LP"],                                # the steep camera's boss is screwed to the lid
     "stack": ["AE waveguide", "AE cartridge", "AE spring", "AE sensor in the cartridge", "AE coaxial feedthrough"],   # in the rod end
 }
+
+# The LW purge tube (decisions.md item 16, 2026-12-05; cad/monitoring_parts.py PURGE): straight through the left wall and the left
+# liner's Ø5 hole, so it pins the liner until it is pulled out. A person pulls it 10 mm out from outside before the left liner comes
+# out and pushes it back to its stop after the liners are back in. The tube's key sleeve matches "LW purge tube"; the valve rides on
+# the tube's riser. Monitoring model only: the steps are not in the default catalogue, so its results stay as they were.
+PURGE_TUBE = ["LW purge tube", "LW purge needle valve"]
+PURGE_STROKE = 10.0
+
+
+def monitoring_on():
+    return os.environ.get("LPBF_MONITORING", "") not in ("", "0")
+
+
+def purge_withdraw():
+    return [
+        reach("Fingers on the LW purge tube's knob, in front of the chamber's left side", (-187.2, -140.0, 123.95),
+              (FRONT, (-0.5, -0.85, 0), (0, -0.7, 0.7), UP), skip=PURGE_TUBE, hand=PINCH_HAND),
+        remove(f"Withdraw the LW purge tube: the knob pulled {PURGE_STROKE:.0f} mm to the left (-x); the tube slides in the fitting's O-ring seal, "
+               "its valve, rod and knob with it, its sleeve out along the stop bracket's slot; the tube's end is then 4.9 mm inside the wall, clear "
+               "of the left liner's hole (the tube stays in the scene there for the left liner's check)", PURGE_TUBE,
+               [[(0, 0, 0), (-PURGE_STROKE, 0, 0)]], minutes=1, stay=True),
+    ]
+
+
+def purge_reinsert(withdraw_step):
+    return [note("Liners back in (A2's ways in: these ways out, reversed); then the LW purge tube pushed back in by its knob until its "
+                 f"sleeve stops in the slot's closed end. The way in is {withdraw_step}'s path reversed, which {withdraw_step} checked with the "
+                 "left liner in place", 3)]
+
+
+# The recoater feedthrough's way out with T5's side camera fitted (decisions.md item 16, 2026-12-05): 45 mm out sideways as the
+# documented way (clear of the spacer ring that stays on the wall), down 106 mm behind the camera, then out the front under the
+# camera's bracket (z -20) and the door drive (z -35.5) and over the gas hoses (z -97). The hood is not all that blocks the documented way: with it gone,
+# the camera body itself stops the same move 6 mm later, and the duct over both stops the way up. Tried after the documented
+# paths, so the default model's answer is unchanged.
+FEEDTHROUGH_UNDER_CAMERA = [(0, 0, 0), (-45, 0, 0), (-45, 0, -106), (-45, -560, -106)]
 
 LID_SET = ["Chamber lid", "Window flange", "fused-silica window", "Window O-ring", "Window retaining ring", "Field-stop", "Cover-slide drawer",
            "Cover slide (", "Drawer O-ring", "Drawer latches", "Drawer latch wing head", "Drawer latch receptacles", "Drawer-closed sensor", "Gas knife", "Dose chute",
@@ -126,6 +166,7 @@ LID_SET = ["Chamber lid", "Window flange", "fused-silica window", "Window O-ring
 def catalogue(module="M50"):
     m = MP.MODULES[module]
     res = m["reservoir"]
+    mon = monitoring_on()
     ops = []
 
     # ============================== A. assembly ==============================
@@ -375,6 +416,7 @@ def catalogue(module="M50"):
         remove("Back liner, lower right: forward under the ball screw, left 25 mm, out through the door", ["Lift-out wall liner, back lower right"],
                [LINER_PATHS["back lower right"]], minutes=1, state={"recoater": 0.0}),
         note("Recoater to the right end of its stroke (x +100), so the carriage block is clear of the left pieces", 1),
+        *(purge_withdraw() if mon else []),          # the LW purge tube runs through the left liner's hole (monitoring model only)
         remove("Left side liner with its pull tab (mirror of the right)", ["Lift-out wall liner, left", "Liner pull tab, left"] + RIDERS["left liner"],
                [LINER_PATHS["left"]], minutes=2, state={"recoater": 206.0}),
         remove("Back liner, upper left: forward over the ball screw to y 54 (behind the dose chute), right 50 mm, out through the door",
@@ -384,6 +426,7 @@ def catalogue(module="M50"):
                ["Lift-out wall liner, back lower left"], [LINER_PATHS["back lower left"]], minutes=1,
                state={"recoater": 206.0}),
         note("HEPA-vacuum the chamber, swab the coves, wipe the window side of the cover slide", 30),
+        *(purge_reinsert("M3.7") if mon else []),
     ]))
     ops.append(dict(id="M4", kind="maintenance", name="Lid off (lid O-ring, chute, gas knife, inside of the window)", where="tray at the access opening",
                     interval="lid O-ring: on damage or when the leak-up rate rises; not routine", state=OPEN, present="all", air=True, steps=[
@@ -431,8 +474,8 @@ def catalogue(module="M50"):
         remove("Motor standoff and bracket", ["Recoater motor standoff", "Recoater motor bracket"], axis_paths(520.0, first=(-10, 0, 0)), minutes=5),
         # 45 mm out sideways (was 30): the coupling (x -157..-143 in the wall bore) then clears the left draw latch, which since 2026-11-23
         # rides on the door bracket at x -177.75..-146 in front of the chamber
-        remove("Feedthrough unit and coupling off the left wall", ["Recoater fixed bearing", "Recoater shaft coupling"], axis_paths(520.0, first=(-45, 0, 0)),
-               minutes=10),
+        remove("Feedthrough unit and coupling off the left wall", ["Recoater fixed bearing", "Recoater shaft coupling"],
+               axis_paths(520.0, first=(-45, 0, 0)) + [FEEDTHROUGH_UNDER_CAMERA], minutes=10),
         note("New packing; refit; leak check", 60),
     ]))
     ops.append(dict(id="M9", kind="maintenance", name="Dosing roller feedthrough (Ferrotec magnetic-fluid unit) and stepper", where="tray at the access opening",

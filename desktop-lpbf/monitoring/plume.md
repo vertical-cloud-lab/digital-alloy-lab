@@ -863,7 +863,8 @@ deposited; no Al count was found) and a splat 2.75 d across for molten droplets 
 - The LW slide is already the cleanest camera window, so the purge matters most for 7075, for keyhole-mode parameters, and
   if the slide runs colder than the gas.
 - Machining the slot into the LW adapter costs little when the adapter is made (monitoring.md §0 item 1), and it can stay
-  shut.
+  shut. (Since 2026-12-05 the slot is a 0.5 mm sheet channel folded onto the slide's clip, fed by a straight tube through the
+  wall: mechanics.md §0 item 6, [`purge_jet.md`](../analysis/out/monitoring/purge/purge_jet.md).)
 - **Warming the slide does the same job by another route** (§4.3): a slide a few K above the gas repels condensate by
   thermophoresis. A purge and a warm slide together leave only spatter, which barely reaches the LW (§1.3).
 

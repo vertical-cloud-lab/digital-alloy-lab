@@ -4,8 +4,9 @@ monitoring_spec.py says where each port, window and instrument goes; this file d
   * LW, left-wall viewport: the bore, window seat, clamp-ring holes and purge port exactly as the fabrication worker programmed
     them in setup C (analysis/monitoring/fab/frame_features.py, imported here, so the model and the CAM share one geometry); the
     Ø40 x 4 window flat on the wall between two FKM flat gaskets, the clamp ring, the cover slide and its clip on the left liner
-    (with the liner's hole), the argon purge (SAE-4 bored-through fitting, 1/8 in. 316 tube through the wall, flattened tip over
-    the slide, needle valve outside), and the Chronos 2.1-HD with lens and filters on a tilt block and a T-slot post;
+    (with the liner's hole), the argon purge (SAE-4 bored-through fitting, a straight 1/8 in. 316 tube through the wall with a
+    slit nozzle over the slide, pulled out from outside before the left liner comes out, a stop bracket that sets its depth and
+    clocking, the needle valve riding on it outside), and the Chronos 2.1-HD with lens and filters on a tilt block and a T-slot post;
   * BW, back-wall light window: the obround slot, rectangular seat, clamp holes and the light bracket's two tapped holes
     (frame_features again), the window, its gaskets and clamp frame, the lower back liner's left piece shortened, and the 850 nm
     LED light outside on the sight line (an M850D3 imaged onto the plate by an ACL25416U-B in an SM1L05, on a finned heat sink,
@@ -51,6 +52,14 @@ import frame_features as FF  # noqa: E402
 
 TAG = ("monitoring",)
 REPORT: dict = {}          # what apply() decided (bores, cut-outs, positions); render and the note read it
+# the LW purge tube (decisions.md item 16, 2026-12-05; _lw draws it): straight, withdrawn `stroke` mm from outside before the left
+# liner comes out (operations.py M3), so the liner's first 4 mm move and its slide along the wall find no tube in its Ø5 hole.
+# x positions in mm; the tip and slit are measured from the clip's chamber-side face
+PURGE = dict(od=3.175, wall=0.71, tip_in_front_of_clip=2.5, stroke=10.0,
+             # the channel on the clip that turns the tube's flow into the slot plume.md's CFD modelled (1.5 x 22 mm at the opening's top)
+             channel=dict(t=0.5, depth=1.5, width=23.0, plenum_depth=4.0, plenum_z=(64.0, 79.0), exit_above_opening=1.0), bend_r=6.35, slot_end_x=-184.0, slot_w=6.45, sleeve_od=6.35, sleeve_z=(92.0, 100.0), fork_z=(95.0, 98.0),
+             fork_x=(-206.0, None), valve_z=(106.45, 141.45), knob_y=-132.0)
+PURGE_PARTS = ("LW purge tube", "LW purge needle valve")     # the parts that move when the tube is withdrawn (its sleeve, rod and knob too)
 
 
 def _unit(v):
@@ -145,32 +154,106 @@ def _lw(parts, add, h):
         cyl(sl["d"] / 2, (x_lin_in, ps[1], ps[2]), "x", sl_t), C["glass"], 5, (160, 0, 0), mat="fused_silica", bom="M0-02", opacity=0.5, tags=TAG)
     lh = info["liner_hole"]
     xc_clip = x_lin_in + sl_t
-    clip = box(xc_clip, xc_clip + 0.5, ps[1] - 18, ps[1] + 18, ps[2] - 18, ps[2] + 18).cut(cyl(lh["d"] / 2, (xc_clip - 1, ps[1], ps[2]), "x", 3))
-    clip = fuse([clip, box(x_lin_in, xc_clip + 0.5, ps[1] - 18, ps[1] - 16.5, ps[2] - 18, ps[2] + 18),
-                 box(x_lin_in, xc_clip + 0.5, ps[1] + 16.5, ps[1] + 18, ps[2] - 18, ps[2] + 18)])
+    # 2026-12-05 (item 16): the clip stops 0.5 mm above the liner's bottom edge. It hung 2 mm below it, and once the purge tube no
+    # longer pinned the liner, M3 found that edge hitting the dropped chamber door's top on the liner's way out (the slide's own
+    # bottom is 1 mm above the liner's edge, so the clip still covers it)
+    z_lo = max(ps[2] - 18, _find(parts, "Lift-out wall liner, left")[0].shape.BoundingBox().zmin + 0.5)
+    clip = box(xc_clip, xc_clip + 0.5, ps[1] - 18, ps[1] + 18, z_lo, ps[2] + 18).cut(cyl(lh["d"] / 2, (xc_clip - 1, ps[1], ps[2]), "x", 3))
+    clip = fuse([clip, box(x_lin_in, xc_clip + 0.5, ps[1] - 18, ps[1] - 16.5, z_lo, ps[2] + 18),
+                 box(x_lin_in, xc_clip + 0.5, ps[1] + 16.5, ps[1] + 18, z_lo, ps[2] + 18)])
     add("LW cover-slide clip (0.5 mm 316, folded sheet on the left liner; Ø%.0f opening)" % lh["d"], clip, C["ss"], 5, (160, 0, 0),
         mat="ss316l", bom="M0-15", tags=TAG)
     # the liner's holes: the sight line's and the purge tube's
     py, pz = info["purge_port"]["yz"]
     _cut(parts, "Lift-out wall liner, left", [cyl(lh["d"] / 2, (-FF.INNER["x"] - 1, lh["centre_yz"][0], lh["centre_yz"][1]), "x", 3),
                                               cyl(2.5, (-FF.INNER["x"] - 1, py, pz), "x", 3)])
-    # purge: SAE-4 x 1/8 in. bored-through fitting in the wall's port, 1/8 in. 316 tube through the Ø4 passage, bent down inside,
-    # its flattened tip 3 mm above the clip, blowing down across the slide; a needle valve on the tube outside
+    # purge (decisions.md item 16, 2026-12-05): a STRAIGHT 1/8 in. tube, withdrawn from outside before the left liner comes out.
+    # It runs along the wall's normal through the bored-through fitting in the SAE-4 port, the Ø4 passage and the liner's Ø5 hole,
+    # and its open end blows into the plenum of a sheet channel folded onto the slide's clip (it rides with the liner). The channel
+    # leads the gas down the clip's face to a 1.5 x 23 mm slot just above the opening, blowing down across the slide: the slot
+    # plume.md's CFD modelled (analysis/monitoring/plume/purge_jet.py compares it with the bent tube it replaces). Outside, the tube
+    # bends up to the needle valve, which rides with it on a slack supply line. The riser's sleeve runs in the slot of a fork on a
+    # bracket clamped to the fitting's hex: the slot's closed end is the depth stop, its walls keep the riser upright. A rod carries
+    # a knob out in front of the chamber; M3 pulls it PURGE["stroke"] mm out.
+    pg = PURGE
+    x_clip = xc_clip + 0.5                                           # the clip's chamber-side face
+    x_tip = x_clip + pg["tip_in_front_of_clip"]
+    ch = pg["channel"]
+    t_ch, w2 = ch["t"], ch["width"] / 2
+    yo, zo = lh["centre_yz"]
+    z_ex = zo + lh["d"] / 2 + ch["exit_above_opening"]               # the slot's exit, 1 mm above the opening's top
+    z_p0, z_p1 = ch["plenum_z"]
+    x_c, x_p = x_clip + ch["depth"], x_clip + ch["plenum_depth"]     # the channel's and the plenum's front walls (inner faces)
+    clip_top = ps[2] + 18
+    yy = (yo - w2 - t_ch, yo + w2 + t_ch)
+    chan = [box(xc_clip, x_clip, yy[0], yy[1], clip_top, z_p1 + t_ch).cut(cyl(1.8, (xc_clip - 1.0, py, pz), "x", 3.0)),   # back, over the clip
+            box(x_c, x_c + t_ch, yy[0], yy[1], z_ex, z_p0 + t_ch),                                                        # channel front
+            box(x_p, x_p + t_ch, yy[0], yy[1], z_p0, z_p1 + t_ch),                                                        # plenum front
+            box(x_c, x_p + t_ch, yy[0], yy[1], z_p0, z_p0 + t_ch),                                                        # plenum floor
+            box(x_clip, x_p + t_ch, yy[0], yy[1], z_p1, z_p1 + t_ch)]                                                     # plenum top
+    for y0_ in (yy[0], yy[1] - t_ch):
+        chan += [box(x_clip, x_c, y0_, y0_ + t_ch, z_ex, z_p0), box(x_clip, x_p, y0_, y0_ + t_ch, z_p0, z_p1)]        # sides
+    add(f"LW purge channel (0.5 mm 316, folded and spot-welded onto the slide's clip, rides with the left liner): a plenum round the "
+        f"tube's open end, then a {ch['depth']:.1f} x {ch['width']:.0f} mm channel down the clip's face to a slot {ch['exit_above_opening']:.0f} mm "
+        "above the opening, blowing down across the slide", fuse(chan), C["ss"], 5, (160, 0, 0), mat="ss316l", mass_kg=0.01, bom="M0-15",
+        tags=TAG)
+    x_r = pg["slot_end_x"] - pg["sleeve_od"] / 2 - 0.05              # the riser's axis, home (0.05 mm off the slot's closed end)
+    r_t = pg["od"] / 2
     fit = fuse([h.cq.Workplane("YZ").polygon(6, 16.5).extrude(-9.0).val().translate(V(x_out - 1.0, py, pz)),
-                cyl(5.5, (x_out, py, pz), "-x", 1.0), cyl(4.0, (x_out - 10.0, py, pz), "-x", 10.0)])
-    add("LW purge fitting (SAE-4 7/16-20 O-ring boss x 1/8 in. tube, 316, bored through; envelope)", fit, C["ss"], 5, (-200, 0, 0),
-        mat="ss316l", mass_kg=0.03, bom="M0-12", tags=TAG)
-    x_in_tube = x_lin_in + 2.4
-    tube_in = h.polyline_pipe([(x_out - 16.0, py, pz + 34.0), (x_out - 16.0, py, pz + 6.0), (x_out - 12.0, py, pz), (x_lin_in + 0.5, py, pz),
-                               (x_in_tube, py, pz - 4.0), (x_in_tube, py, ps[2] + 21.0)], 1.5875, 6)
-    tip = box(x_in_tube - 0.6, x_in_tube + 0.6, py - 3.0, py + 3.0, ps[2] + 18.5, ps[2] + 21.0)
-    add("LW purge tube (1/8 in. 316, through the wall's Ø4 passage; bent down inside, tip flattened to a 6 x 1 slot over the slide)",
-        comp([tube_in, tip]), C["ss"], 5, (-200, 0, 0), mat="ss316l", mass_kg=0.02, bom="M0-12", tags=TAG)
-    nv = fuse([box(x_out - 25.0, x_out - 7.0, py - 9.0, py + 9.0, pz + 34.0, pz + 69.0), cyl(5.0, (x_out - 25.0, py, pz + 51.5), "-x", 18.0)])
-    add("LW purge needle valve (1/8 in. tube, 316, metering; envelope); argon from the purge manifold (route not drawn)", nv, C["ss"], 5,
-        (-260, 0, 0), mat="misc", mass_kg=0.12, bom="M0-08", tags=TAG)
+                cyl(5.5, (x_out, py, pz), "-x", 1.0), cyl(6.35, (x_out - 10.0, py, pz), "-x", 12.0)])
+    fit = fit.cut(cyl(1.8, (x_out + 1.0, py, pz), "-x", 25.0))     # bored through: Ø3.6 for the Ø3.175 tube
+    add("LW purge fitting (SAE-4 7/16-20 O-ring boss x 1/8 in. tube, 316, bored through with an O-ring sliding seal: an Ultra-Torr-type "
+        "nut left snug, or two O-rings in the bore; the tube slides without undoing it; envelope, part not confirmed)", fit, C["ss"], 5,
+        (-200, 0, 0), mat="ss316l", mass_kg=0.04, bom="M0-12", tags=TAG)
+    # the tube: straight from the tip out past the nut, a 90 deg bend (R 6.35) up to the riser, the riser up into the valve
+    xb, Rb = x_r + pg["bend_r"], pg["bend_r"]                       # the bend starts at xb heading -x and ends at x_r heading +z
+    arc = [(xb - Rb * math.sin(math.radians(a)), py, pz + Rb - Rb * math.cos(math.radians(a))) for a in range(0, 91, 15)]
+    pts = [(x_tip, py, pz)] + arc + [(x_r, py, pg["valve_z"][0])]
+    rod = []
+    for a_, b_ in zip(pts[:-1], pts[1:]):
+        L_ = math.dist(a_, b_)
+        if L_ > 1e-6:
+            rod.append(cq.Solid.makeCylinder(r_t, L_, V(*a_), V(*(np.subtract(b_, a_) / L_))))
+    rod += [cq.Solid.makeSphere(r_t, V(*p), angleDegrees1=-90, angleDegrees2=90) for p in pts[1:-1]]
+    tube = fuse(rod)
+    sleeve = cyl(pg["sleeve_od"] / 2, (x_r, py, pg["sleeve_z"][0]), "z", pg["sleeve_z"][1] - pg["sleeve_z"][0])
+    add("LW purge tube (1/8 in. x 0.028 in. 316, straight through the fitting, the wall's Ø4 passage, the liner's Ø5 hole and the "
+        f"channel's back; its open end {x_tip - x_clip:.1f} mm in front of the clip, in the channel's plenum; bent up outside to the valve; "
+        f"withdrawn {pg['stroke']:.0f} mm before the left liner comes out)", tube, C["ss"], 5, (-200, 0, 0), mat="ss316l", mass_kg=0.02,
+        bom="M0-12", tags=TAG)
+    add("LW purge tube's key sleeve (1/4 in. 316 tube, 8 mm, silver-brazed on the riser; runs in the stop bracket's slot)", sleeve, C["ss"], 5,
+        (-200, 0, 0), mat="ss316l", mass_kg=0.002, bom="M0-12", tags=TAG)
+    # the stop bracket: a split collar on the fitting's hex (outboard of the window clamp ring), an arm up, a fork over the tube
+    y0, z0 = py, pz
+    col = h.tube(12.0, 8.3, (x_out - 10.0 + 0.1, y0, z0), "x", 2.7)
+    arm = box(x_out - 9.9, x_out - 7.2, y0 - 4.0, y0 + 4.0, z0 + 11.0, pg["fork_z"][1])
+    fork = box(pg["fork_x"][0], x_out - 7.2, y0 - 9.0, y0 + 9.0, pg["fork_z"][0], pg["fork_z"][1])
+    fork = fork.cut(box(pg["fork_x"][0] - 1.0, pg["slot_end_x"], y0 - pg["slot_w"] / 2, y0 + pg["slot_w"] / 2, pg["fork_z"][0] - 1.0,
+                        pg["fork_z"][1] + 1.0))
+    add("LW purge stop bracket (316, made: a split collar clamped on the fitting's hex with an M3 pinch screw, clocked at fit-up, an arm, "
+        f"and a fork whose {pg['slot_w']:.2f} mm slot keys the tube's sleeve; the slot's closed end is the depth stop)",
+        fuse([col, arm, fork]), C["ss"], 5, (-200, 0, 60), mat="ss316l", mass_kg=0.03, bom="M0-12", tags=TAG)
+    # the pull rod and knob: the valve sits in a 58 mm gap between the chamber and the side camera's hood, too narrow for a forearm
+    # (M3's first check, 2026-12-05), so a rod from the valve's front face carries a knob out in front of the chamber's left side
+    zm = sum(pg["valve_z"]) / 2
+    y_k = pg["knob_y"]
+    rod_k = fuse([cyl(3.0, (x_r, py - 9.0, zm), "-y", (py - 9.0) - y_k), cyl(8.0, (x_r, y_k, zm), "-y", 20.0)])
+    add(f"LW purge tube's pull rod and knob (Ø6 316 rod brazed to the valve's body, Ø16 x 20 knob at y {y_k:.0f}; pulled {pg['stroke']:.0f} mm "
+        "toward -x to withdraw the tube, pushed back to its stop)", rod_k, C["ss"], 5, (-200, -60, 0), mat="ss316l", mass_kg=0.03,
+        bom="M0-12", tags=TAG)
+    nv = fuse([box(x_r - 9.0, x_r + 9.0, py - 9.0, py + 9.0, pg["valve_z"][0], pg["valve_z"][1]),
+               cyl(5.0, (x_r, py, pg["valve_z"][1]), "z", 18.0)])
+    add("LW purge needle valve (1/8 in. tube, 316, metering; envelope), on the tube's riser: it rides with the tube; argon from the purge "
+        "manifold on a slack PFA line (route not drawn)", nv, C["ss"], 5, (-260, 0, 0), mat="misc", mass_kg=0.12, bom="M0-08", tags=TAG)
     REPORT["LW"] = dict(bore_d=info["bore"]["d"], seat=info["seat"], clamp_ring=cr, purge=info["purge_port"], liner_hole=lh,
-                        slide_centre=ps.round(2).tolist(), window_tilt_deg=info["sight_vs_wall_normal_deg"])
+                        slide_centre=ps.round(2).tolist(), window_tilt_deg=info["sight_vs_wall_normal_deg"],
+                        purge_tube=dict(axis_yz=[round(py, 2), round(pz, 2)], tip_x=round(x_tip, 2),
+                                        channel=dict(exit_z=round(z_ex, 2), x=[round(x_clip, 2), round(x_c, 2)], y=[round(yo - w2, 2),
+                                                     round(yo + w2, 2)], plenum_z=[z_p0, z_p1], plenum_x=[round(x_clip, 2), round(x_p, 2)]),
+                                        clip_face_x=round(x_clip, 2), slide_face_x=round(xc_clip, 2), riser_x=round(x_r, 2),
+                                        stroke=pg["stroke"], tip_withdrawn_x=round(x_tip - pg["stroke"], 2),
+                                        liner_outer_x=round(-FF.INNER["x"] + FF.LINER["gap"], 2), clip_top_z=round(ps[2] + 18, 2),
+                                        opening=dict(centre_yz=lh["centre_yz"], d=lh["d"])))
     _chronos(parts, add, h, c, d, x_out - 6.35)
 
 
