@@ -378,8 +378,8 @@ def repair(n_scale=1.0, stills=False):
         "acorns": [f"acorn nut {i}" for i in range(4)],
     }
     panel = Panel("Repair the stock cup: parts", ["R1", "R2", "R3", "R5", "R6"], links,
-                  "Glass and seals: the spares kit first (training video 9, 36:58). Sizes to check before buying "
-                  "are listed in BOM.md.")
+                  "Glass and seals: the spares kit first (training video 9, 36:58), then AMAZEMET. Measure before "
+                  "buying these (repair.md); links in BOM.md.")
     frames, chapters = [], []
 
     def frame(view, active=(), done=(), note=""):
@@ -1010,7 +1010,6 @@ def dim(d, a, b, label, col=(0.10, 0.35, 0.80), off=(0, 0), end_ticks=True):
 
 def guide():
     """cad/img/measure_guide.png: where the dimensions still needed are, on the cone joint and the stock cup."""
-    import cadquery as cq
     kf = P.JOINT
     # ---- left: the cone's outlet, the KF clamp and centring ring, and the pot's way out (B')
     st = Stage()

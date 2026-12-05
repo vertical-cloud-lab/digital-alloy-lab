@@ -40,8 +40,9 @@ The room under the cone and the cone's flange were measured on 2026-12-04 (`dims
 The parts list is `BOM.md`, and alternatives are in `bom/README.md`.
 - **Bar and tube:** 2-1/2 in of 4 in 316 bar for the adapter (B'1), and the 12 in lengths of 3 in tube (B3) and
   2-3/4 in tube (B5). One length of B5 makes two liners.
-- **Sanitary parts:** the 3 in ferrule, clamp, gaskets and caps (B13, B24–B27) are standard 3-A / ASME BPE items.
-  They weren't priced here. One ferrule is enough: the adapter has its own tri-clamp flange.
+- **Sanitary parts:** the 3 in ferrule, clamp, gaskets and caps (B13, B24–B27) are standard 3-A / ASME BPE items,
+  priced in `BOM.md` on 2026-12-05. One ferrule is enough: the adapter has its own tri-clamp flange.
+- **Animation:** [`cad/img/make_bprime.gif`](cad/img/make_bprime.gif) shows these steps with each part's price.
 
 ## 2. Machine
 

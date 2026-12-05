@@ -1,4 +1,4 @@
-# Collection cup: catalogue parts, prices and vendor dimensions (2026-11-27)
+# Collection cup: catalogue parts, prices and vendor dimensions (2026-11-27, 2026-12-05)
 
 Public catalogue prices for the lab-built collection cup (options A, B and C in `../params.py`), fetched
 2026-11-27 between 17:45 and 18:13 UTC. Prices are USD for one unit as listed, before shipping, tax and
@@ -7,13 +7,56 @@ cut-to-length fees. Nothing was ordered or quoted and no vendor account was used
 
 | File | What it is |
 |---|---|
-| `vendor-lookups.csv` | 175 lookups, one row per vendor part: item, option, vendor, part number, material, key dimensions (mm), price, quantity break, stock or lead time, URL, fetch time, notes |
+| `vendor-lookups.csv` | 311 lookups (175 on 2026-11-27, 136 on 2026-12-05), one row per vendor part: item, option, vendor, part number, material, key dimensions (mm), price, quantity break, stock or lead time, URL, fetch time, notes |
 | `vendor_dims.json` | Vendor dimensions the CAD needs, keyed by part number, from the vendors' tables, drawings and free STEP files (measured with CadQuery). `_vs_params` compares them with `params.py` |
 | `fetch_*.py` | Re-run the lookups (see the end of this file) |
-| `make_bom.py` → [`../BOM.md`](../BOM.md), `bom_A.csv`, `bom_Bprime.csv` | **The build's BOM.** It uses the picks below plus what the design added after these lookups: the turned end cap (1.5 in of bar instead of 1 in), a spare centring ring, a KF-50 blank and clamp to test the assembled cup, and 2-1/2 in of 4 in bar for the turned adapter in place of B's KF stub and reducer (B is no longer offered: it doesn't hold 816 g in the 240 mm Gage measured). That brings B' to $508 |
+| `make_bom.py` → [`../BOM.md`](../BOM.md), `bom_A.csv`, `bom_Bprime.csv` | **The build's BOM.** It uses the picks below plus what the design added after these lookups: the turned end cap (1.5 in of bar instead of 1 in), a spare centring ring, a KF-50 blank and clamp to test the assembled cup, and 2-1/2 in of 4 in bar for the turned adapter in place of B's KF stub and reducer (B is no longer offered: it doesn't hold 816 g in the 240 mm Gage measured). That brought B' to $508 on 2026-11-27 |
+| `bom_lines.py` → `make_bom.py` → [`../BOM.md`](../BOM.md), `bom_Bprime.csv`, `bom_repair.csv`, `bom_A.csv`, `parts_links.csv` | Since 2026-12-05 the lines live in `bom_lines.py` and every B' line is priced ($1,228.15); `bom_repair.csv` is the stock cup's repair. `parts_links.csv` (one row per line: short name, part numbers, price, link) feeds the parts panels of `../cad/howto_anim.py` |
 
 The per-option totals below are the first pass (before the end cap and the extra lines) and are kept as the
 record of the lookups.
+
+## 2026-12-05: the rest of B', and the parts to repair the stock cup
+
+Fetched 2026-12-05 06:11–07:07 UTC, every page through the room-camera Pi's network (an SSH SOCKS tunnel from
+the runner, exit on BYU's network), with headless Chrome, at most two pages at a time, without logins, carts
+or forms. 136 rows in `vendor-lookups.csv` (`option(s)` `B'` or `repair`), each with its notes: the pick,
+alternatives, rejects and why. It was a Saturday, so McMaster's "Delivers Monday" is 2026-12-07.
+
+**All 14 B' lines priced on 2026-11-27 are unchanged.** B5 and B15 now show stock ("Delivers Monday").
+
+**B' lines priced for the first time** ($720.57 together; B' is now $1,228.15):
+
+| Line | Pick | USD | Alternatives and flags |
+|---|---|---:|---|
+| B24 weld ferrule | McMaster 50485K215, 316/316L, 1/2 in long | 17.53 | BuyFittingsOnline BF614WMP-3 $15.02 ($40 minimum order); McMaster 4322K215 $12.38 is 304 |
+| B25 clamp | McMaster 4322K155, wing nut, 350 psi @ 72 F | 20.03 | bolted 4322K714 $38.56 (1,000 psi); Dernord DER020 $13.99 and Brewers $15.00 publish no rating |
+| B26 gaskets x3 | McMaster 43315K57, PTFE, -73 to 260 C | 12.93 | FKM 5044K57 $6.36 (-26 to 204 C; its 74.2 ID is 1.3 mm over the bore); EPDM (149 C) not preferred, Buna-N (93 C) rejected |
+| B27 end cap | McMaster 4322K224, 304 | 16.90 | 316 version 50485K224 $20.64 |
+| B13 hydro cap | Brewers TC30F12 (3 in TC x 1/2 FNPT) + McMaster 4464K642 bushing to 1/4 FNPT | 34.97 | USA Lab HR-3TO12FNPT + bushing $54.92. No one-piece 3 in cap with a 1/4 port showed a price (USA Lab SH14 showed only a range; Zoro returned empty pages through the tunnel) |
+| B12 worm clamps | McMaster 54225K216 (47–67 mm, neck) + 54225K217 (62–82 mm, rim), all 302 stainless, 5/16 in band | 25.16 | the band is 7.9 mm, a little under the 8–9 mm asked for; only this Mil. Spec. family reaches 76 mm in all-stainless |
+| B18 fixture bar | Speedy p-2378, 6061-T6511 3 x 4-1/2 in, 5 in | ~76.00 | estimate (base rate x 5 in). Nobody stocks 2-1/2 x 4-1/2; face 76.2 down to 60. Firm price: McMaster 8975K277, 2-1/2 x 5 in, 6 in, $129.44 (mill the sides to 114.3) |
+| B14b test rig | gauge Winters PFQ802 0–30 psi (SupplyHouse) $25.42; relief valve for water McMaster 9763K711 $211.14; ball valve 4912K32 $8.18; tees 4429K251 x2 $20.20; close nipples 4568K131 x3 $8.13; hose adapter 70815T41 $16.93 | 290.00 | the relief valve is most of it: Control Devices PR25-000 (PartsSource) is $15.19, 0–20 psi, but listed for air; or use a hand pump and the gauge alone. McMaster's "relief valves for water" table didn't load, so a cheaper one may be there |
+| B15b meter box | Auber Mbox16 (order "With 1/16DIN Precut") $28.15; McMaster 1333N73 C14 inlet with fuse holder $5.05; Auber TCFEMALE mini jacks x2 $20.98 | 54.18 | the Mbox16 is aluminium: earth it through the inlet. Check its panel is 2.5 mm for the snap-in inlet. Fuse, cord and wire not priced. Auber Cbox16 $22.32 (room not checked) |
+| B22 restraint | McMaster 8891T72 eye bolt (316, 500 lb) + 30345T259 lanyard (18 in) | 37.19 | every McMaster wire-rope lanyard is rated 20 lb and "not for lifting": keep the slack short so it only catches |
+| B23 chill ring | Speedy p-2905, C110 copper 1/2 x 6 in, 4-1/2 in | ~135.68 | estimate (base rate x 4.5 in). Strap clamps not priced (McMaster's clamp pages loaded without tables): bridge straps ~6 x 25 x 120 mm on four M6 x ~75 screws from shop stock |
+
+On both Speedy flat bars a 12 in piece costs 1.5x the per-inch base rate (on round bar it costs less), and Speedy
+shows a custom length's price only in the cart, so B18 and B23 may cost up to ~1.5x the estimate.
+
+**Repairing the stock cup** (generic parts $260.33; the spares kit and AMAZEMET come first, and every pick
+depends on the measurements in `../repair.md`):
+
+| Line | Pick | USD | Alternatives and flags |
+|---|---|---:|---|
+| R1 glass | MTI HQT100, fused quartz 100 OD x 92 ID x 300, one end closed, 17 in stock: two ~110 mm pieces after cutting | 189.98 | borosilicate: Wale Apparatus BH-400C (101.6 x 6.4 wall, case of three 5 ft tubes) $290, or BM-400C $276 (ID 92.0). McMaster has nothing between 88.9 and 108 OD (1176K29, 108 x 127 long, $82.73, fits only if the grooves take it). MSE Supplies sells Hilgenberg 100 x 5 only as 9 m ($1,318.95). Cutting and grinding: no vendor publishes a price (Wale: quote). Quartz takes thermal shock far better, but the FEA shows it does not keep the seals cooler |
+| R2 glass seals | McMaster 8525T41, silicone sheet 1/16 in, 12 x 12 in, -62 to 232 C: cut two rings | 17.58 | 1/8 in sheet 8525T43 $28.17 if the old seal is ~3 mm; FKM sheet 86075K22 $23.41 (204 C; don't laser-cut FKM); if the plates have O-ring glands: AS568-342 in silicone (Global O-Ring S70342 $2.57) or FKM (BV75342 $7.27); metric 92 x 5 at Tameson |
+| R3 valve seat | Glacier Tanks BTFY-SEAL-ECON-250-FKM-SEAT, 2.5 in, 20 in stock | 34.29 | the same seat in EPDM $5.95 or silicone $6.93 (cheap test fits); McMaster/Cipriani 2840N44 EPDM $35.42 or 2840N34 FKM $103.85; G.W. Kent 90-25B $19.45 (fits Kent valves only); Wayland WBFV-ST-E-25 $16.13. No vendor publishes seat dimensions except Brewers (2 in) |
+| R5 centring ring | MDC 710003, stainless + FKM | 18.48 | McMaster 4518K65 $22.64; Lesker QF50-200-SRV $20.55 |
+| R4 (fallback, not in the total) | G.W. Kent 91-25, 2-1/2 in butt-weld valve, 304L | 94.00 | if the valve has clamp ends: Glacier BTH-G250-EPDM $74.84 (adds ~23–30 mm to the stack); McMaster 47065K118 $312.26; Dixon shows prices only after a distributor login |
+
+Not found anywhere with a price: a 100 mm borosilicate tube cut to ~110 mm with ground ends, and any butterfly-valve
+seat with published dimensions at 2.5 in.
 
 ## Totals
 
@@ -263,12 +306,15 @@ These match `params.py`: the 15° taper, the 2 in x 0.065 in KF tube and nipple 
   - 2-3/4 in x 0.049 in 304 tube isn't stocked.
   - 2 in thick 316L plate wasn't looked up; the bar is cheaper for the spacer.
 - Glass:
-  - A 100 x 5 mm fused-quartz tube needs a custom quote, and cutting and grinding charges aren't published.
-  - Borosilicate 100 x 5.0 has no public price.
+  - A 100 x 5 mm fused-quartz tube needs a custom quote, and cutting and grinding charges aren't published
+    (2026-12-05: MTI's 100 x 4, HQT100, is $189.98).
+  - Borosilicate 100 x 5.0 has no public price for a short piece (2026-12-05: only as 9 m from MSE Supplies;
+    Wale sells 101.6 x 6.4 in 5 ft tubes).
 - Thermocouples and clamps:
   - No band-type pipe-clamp thermocouple rated to 500 °C with a public price; washer probes under a
     clamp instead.
-  - The all-stainless worm-drive clamps (stainless screws) didn't load on McMaster's page.
+  - The all-stainless worm-drive clamps (stainless screws) didn't load on McMaster's page (found on
+    2026-12-05: 54225K216 and 54225K217, line B12).
   - Omega, Inkbird and Red Lion 2-channel meters weren't priced.
 - Pages that didn't help:
   - Glacier Stainless's domain doesn't resolve, and qsiquartz.com redirects to a site with no catalogue.

@@ -21,8 +21,11 @@ bar, and a welded pot.**
 - **B is no longer offered.** PR #302's welded upper part (KF stub + 102 mm reducer) leaves only a 67 mm-deep pot
   in 210 mm: 816 g would reach 10 mm above its gasket, and at 400 g its gasket already reaches 169 °C (B': 65 °C).
 - **Monitoring:** two clamp-on thermocouples feed a 2-channel alarm: top 85 °C, bottom 150 °C.
-- **Cost:** about $508 in priced catalogue parts, plus standard sanitary fittings, four lathe parts (the adapter
-  from 4 in bar, 59 min) and a milled welding fixture.
+- **Cost:** $1,228 for every line in [`BOM.md`](BOM.md), all priced on 2026-12-05: $457 for bar, tube,
+  sanitary and KF parts, $192 for the thermocouple alarm, $542 for welding and testing (fixture bar, copper chill
+  ring, hydro-test rig) and $37 for the lanyard. The rig's $211 relief valve is the largest single line; `BOM.md`
+  gives a cheaper one. The work is four lathe parts (the adapter from 4 in bar, 59 min) and a milled welding
+  fixture.
 
 **Before ordering, check two things.** First, the size and width of the KF clamp on the machine. The photos show
 a side port on the cone's neck, its underside 12.4 ± 3 mm above the sealing face. The clamp fits under it today,
@@ -37,9 +40,29 @@ so reuse it. Second, find a lathe that holds 4 in bar, or a shop to turn the ada
 | Shot it takes before its hottest seal reaches 150 / 200 °C | the seat burns at once; the glass cracks if shot reaches it (S cases) | **over 816 g**, the largest case run | about 120 / 220 g | under 400 g: bottom glass seal 264 °C at 400 g |
 | Under the cone (240 mm) | in use | 26 mm above the floor | 63 mm above the floor | the stock cup's height |
 | Usable volume above the puck | — | 460 cm³ in the liner | 159 cm³ | about 600 cm³ (estimate) |
-| Catalogue cost (priced lines) | — | **$508** + sanitary fittings | $198 | about $520 |
+| Catalogue cost | repair: spares kit or AMAZEMET first; generic parts $260 ([`repair.md`](repair.md)) | **$1,228**, all lines ($457 for bar, tube, sanitary and KF parts) | $198 | about $520 |
 | Build | — | 4 lathe parts (one from 4 in bar), 2 TIG welds, 1 milled fixture, hydro and leak tests | order and assemble | turn a spacer and sleeve, cut the quartz; valve removal not checked |
 | Edison's ranking | — | best long-term (welded metal) | fastest interim | not recommended |
+
+## Animations: making B′, and repairing the stock cup (2026-12-05)
+
+Both animations put each step's parts beside the 3D view: catalogue part number, price, and a tick once the part
+is in. The links are in [`BOM.md`](BOM.md); every B′ and repair price was read on 2026-12-05 through a lab Pi's
+network (McMaster and some other vendors block datacenter addresses). Full-size MP4s sit next to the GIFs.
+`cad/howto_anim.py` renders both in about a minute.
+
+**Making B′** ($1,228.15, every line priced): order, machine, weld the pot, test, fit it out, install under the
+cone, and take the pot off after a run.
+
+![making B': order, machine, weld, test, fit out, install, pot off](cad/img/make_bprime.gif)
+
+**Repairing the stock cup** ([`repair.md`](repair.md)): what burned and cracked on Nov 13 (with Gage's Nov 17
+photos), taking it apart, a new valve seat, new glass seals and glass, the splash plate turned 180°, and the cup
+back on the cone for a leak test. Every part is in the spares kit or from AMAZEMET first; generic parts are
+$260.33 once the measurements in `repair.md` confirm they fit. The repaired cup is the same design that failed,
+so it needs the shields, the splash plate the right way round and the stop rules.
+
+![repairing the stock cup: damage, take apart, valve seat, seals and glass, reinstall](cad/img/repair_stock.gif)
 
 ## How B' got here
 
@@ -85,12 +108,9 @@ The design changed five times during the analyses, and each change is recorded i
 | CAD against vendor STEP models | McMaster's KF-50 stubs and 139.7 mm nipple are within 1 % by volume. The A&N stub and Duniway nipple had no STEP model to check | `cad/vendor_check.py`, [`vendor_check.md`](cad/out/vendor_check.md) |
 | Edison final design check | agrees with the ledge-free design and the alarms. Asked for: no sharp welded floor corner (done); a hydro proof instead of a 1.5× pneumatic one (in the procedure); rate-of-rise targets of about 0.04 / 0.004 mbar/min; low heat input with chills; a safety lanyard; logging the thermocouples, ideally with rate-of-rise logic and a latched trip; and the vendor's written rating for the KF joint with the over-pressure ring | `edison/literature_high_final_design_check.md` |
 
-![order, machine, weld the pot, test, fit out the pot, install, a bad run, remove the pot](cad/img/build_b.gif)
-
-The animation runs from the bar and catalogue parts (with running cost) through machining, welding the pot in the
-fixture, the hydro test and fitting out the pot. The adapter goes on the cone once with the KF clamp off; the pot
-then goes on with its tri-clamp. It ends with a bad run coloured from the FEA, and the pot coming off while the
-adapter stays.
+[`cad/img/build_b.gif`](cad/img/build_b.gif) (`cad/build_gif.py`) is the animation that goes with these checks:
+the collision sweep of the adapter and the pot against the cone and its side port, and a bad run coloured from the
+thermal FEA. The step-by-step build with every part's price is in the animations section above.
 
 ## Build it
 
@@ -100,7 +120,9 @@ adapter stays.
   - thermocouple alarms (top 85 °C, bottom 150 °C) and a safety lanyard;
   - install, run limits, and pot removal.
 - [`checklist.md`](checklist.md): one printable page for the person at the atomizer.
-- [`BOM.md`](BOM.md): every line linked to its catalogue page (prices 2026-11-27); alternatives in
+- [`repair.md`](repair.md): repairing AMAZEMET's glass cup instead: what to replace, what to measure, the steps.
+- [`cad/img/measure_guide.png`](cad/img/measure_guide.png): where the dimensions still needed are (M1-M8).
+- [`BOM.md`](BOM.md): every line linked to its catalogue page (prices checked 2026-12-05); alternatives in
   [`bom/README.md`](bom/README.md).
 - [`cad/drawings/collection_cup_drawings.pdf`](cad/drawings/collection_cup_drawings.pdf): B' assembled over the
   measured floor (sheet 1), the pot's turned parts (2), the weld fixture (3), A (4) and the adapter (5).
@@ -127,9 +149,15 @@ runs and small copper charges only, always with the shields. It fits the measure
 
 ## Still open
 
-- **(measure)** The size stamped on the existing KF clamp, and its width. Reuse that clamp: the cone's side port
-  sits 12.4 ± 3 mm above the sealing face, and a KF clamp reaches half its width, less 2 mm, above it (11.2 mm
-  for McMaster's 26.4 mm clamp).
+- **(measure)** The size stamped on the existing KF clamp, and its width (M1 in
+  [`measure_guide.png`](cad/img/measure_guide.png)). Reuse that clamp: the cone's side port sits 12.4 ± 3 mm above
+  the sealing face, and a KF clamp reaches half its width, less 2 mm, above it (11.2 mm for McMaster's 26.4 mm
+  clamp).
+- **(measure)** The bore of the centring ring at the cone joint (M2). A photo fit (low confidence) read about 44 mm, a
+  reduced-bore ring; standard KF-50 rings are 49.4-50. A bore under the cone's 48.88 mm leaves a ledge facing up at
+  the O-ring, where held shot does the most damage, so if it is under 48.88, fit the new standard ring (B8).
+- **(check)** Room to slide the pot out (M3): about 160 mm clear toward the operator, from 26 to 236 mm above the
+  floor. The cooling-water hoses loop down to the floor near the cone; the collision sweep modelled only the cone.
 - **What the side port is for.** It is closed in the photos. A fitting on it must stay clear of the KF clamp.
 - **B' needs a machinist's check before cutting.**
   - Its tri-clamp flange (6.0 mm land, 20° back, Ø80 start) uses unsourced standard sizes, and its gasket
@@ -144,8 +172,6 @@ runs and small copper charges only, always with the shields. It fits the measure
   30–70 °C some 20–40 minutes after the pour. Set the alarm from the traces if they differ.
 - The 1.5 mm gap between the liner and the pot's wall is shadowed by the adapter's 50 mm bore, so falling shot
   can only reach it by bouncing. If powder does collect there, it comes out when the liner is lifted.
-- The sanitary parts (ferrule, clamp, gaskets, caps) aren't priced yet. Their sizes are the ASME BPE / 3-A
-  standard ones drawn here.
 - The centring-ring recess depth. McMaster's approximate STEP says 2.6 mm, but that would leave too thin a face
   gap for the 3.81 mm over-pressure ring. 2.0 mm (at most 2.09 mm by the ring) is used.
 - The stock cup's height (234 mm) is a photo estimate. In the model it leaves 4 mm to the floor, less than the
@@ -159,9 +185,10 @@ runs and small copper charges only, always with the shields. It fits the measure
 |---|---|
 | `params.py` | every size, load and property; the source of each interface number |
 | `dims/` | interface sizes: calipers and tape on the machine (2026-12-04), photos and training/teardown video frames |
-| `bom/` | 175 catalogue lookups, vendor dimensions from drawings and STEP files, `make_bom.py` |
+| `bom/` | catalogue lookups (2026-11-27, and 2026-12-05 through a lab Pi), vendor dimensions from drawings and STEP files, `bom_lines.py` + `make_bom.py` → `BOM.md` and `parts_links.csv` |
 | `edison/` | design review, precedent search and a final design check (Edison Scientific), with full trajectories; AMAZEMET and national-lab staff names redacted |
-| `cad/` | CadQuery model (`parts.py`), checks (`build.py`), renders, drawings, build GIF, vendor check |
+| `cad/` | CadQuery model (`parts.py`), checks (`build.py`), renders, drawings, build GIF and collision sweep (`build_gif.py`), the step-by-step animations and measuring guide (`howto_anim.py`), vendor check |
+| `repair.md` | repairing AMAZEMET's glass cup: what to replace, what to measure, the steps |
 | `cam/` | lathe and mill CAM with their simulations |
 | `analysis/` | CalculiX thermal and structural FEA, hand calculations, energy audit, verification |
 | `run_all.sh` | re-runs everything in order (about an hour on 4 cores) |

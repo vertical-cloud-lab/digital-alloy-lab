@@ -20,6 +20,8 @@ $PY analysis/structural.py                      # the pot: pressure / vacuum / h
 $PY analysis/handcalcs.py                       # closed-form checks and hot clearances
 xvfb-run -a -s "-screen 0 2400x1600x24" $PY cad/render.py lineup b a c
 xvfb-run -a -s "-screen 0 1920x1080x24" $PY cad/build_gif.py     # collision sweep + animation (~5 min)
-$PY bom/make_bom.py                             # BOM.md from the catalogue lookups
+$PY bom/make_bom.py                             # BOM.md and parts_links.csv from the catalogue lookups
+xvfb-run -a -s "-screen 0 1920x1080x24" $PY cad/howto_anim.py both     # step-by-step animations (~1 min)
+xvfb-run -a -s "-screen 0 1920x1080x24" $PY cad/howto_anim.py guide    # where to measure (seconds)
 if [ -d "${VENDOR_STEP_DIR:-/tmp/bomwork}" ]; then $PY cad/vendor_check.py; fi   # needs the vendors' STEP files
 echo "done"

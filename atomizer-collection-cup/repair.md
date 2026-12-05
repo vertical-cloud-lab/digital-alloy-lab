@@ -1,9 +1,10 @@
 # Repairing the stock glass cup (#269)
 
 The Nov 13 run burned three EPDM seals in AMAZEMET's glass cup and cracked its borosilicate tube. The steel parts
-(KF flange, reducer, valve body, plates, tie rods, guard, splash plate) can be reused. This page lists the steps
-in [`cad/img/repair_stock.gif`](cad/img/repair_stock.gif) (full size: `repair_stock.mp4`). Parts, links and prices
-are in [`BOM.md`](BOM.md), section "Repair the stock cup".
+(KF flange, reducer, valve body, plates, tie rods, guard, splash plate) can be reused. This page lists the steps in
+[`cad/img/repair_stock.gif`](cad/img/repair_stock.gif) (full size: `repair_stock.mp4`). Parts, links and prices are
+in [`BOM.md`](BOM.md), section "Repairing the stock glass cup" ($260.33 in generic parts, once the measurements
+below match).
 
 The repaired cup is the same design that failed on Nov 13: its valve seat and glass seals still sit where hot
 metal lands. Use it with the shields in, the splash plate the right way round, and the plate stop rule from the
