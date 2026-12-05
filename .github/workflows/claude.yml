@@ -88,9 +88,10 @@ jobs:
       # in through the browser. See the Onshape section of CLAUDE.md.
       ONSHAPE_USERNAME: ${{ secrets.ONSHAPE_USERNAME }}
       ONSHAPE_PASSWORD: ${{ secrets.ONSHAPE_PASSWORD }}
-      # Fine-grained PAT, Contents read/write on vertical-cloud-lab/CubOS only, for
-      # pushing branches to the lab's fork of Ursa-Laboratories/CubOS (see CLAUDE.md).
-      CUBOS_FORK_PAT: ${{ secrets.CUBOS_FORK_PAT }}
+      # SSH deploy key with write access to vertical-cloud-lab/CubOS only (the lab's
+      # fork of Ursa-Laboratories/CubOS): git push over SSH, no API. Same key as
+      # byu-vcl's. See "Contributing to CubOS" in CLAUDE.md.
+      CUBOS_FORK_DEPLOY_KEY: ${{ secrets.CUBOS_FORK_DEPLOY_KEY }}
       # The lab Pis on the tailnet, named for what each one watches:
       # PANEL_CAM_* (tag:rpi-5-3ray) and HMI_CAM_* (tag:rpi-5-6ktj) point at the
       # atomizer's control panel and HMI; ROOM_CAM_* (tag:rpi-zero2w-ex3f) is the
