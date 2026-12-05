@@ -191,8 +191,9 @@ class RealLikeConstraints:
       superheat rule, for ``optimize_acqf`` (``callable(x) >= 0`` is feasible).
     * The sparsity rule and minimum dose are combinatorial and are not in
       either list. ``is_feasible`` checks them, ``sample`` respects them, and
-      ``fixed_features_for`` fixes the unused additions to 0 for a continuous
-      optimizer working inside one candidate's element set.
+      for a continuous optimizer working inside one candidate's element set,
+      ``fixed_features_for`` pins the unused additions at 0 and ``bounds_for``
+      keeps the used ones at or above their minimum dose.
     """
 
     def __init__(self, spec: Optional[ConstraintSpec] = None, dtype: torch.dtype = torch.double) -> None:
@@ -281,6 +282,18 @@ class RealLikeConstraints:
         """``{index: 0.0}`` for the additions ``x`` does not use, for
         ``optimize_acqf(..., fixed_features=...)`` inside its element set."""
         return {i: 0.0 for i in range(10) if float(x[..., i]) <= 0.0}
+
+    def bounds_for(self, x: Tensor) -> Tensor:
+        """``2 x 20`` bounds for ``optimize_acqf`` inside ``x``'s element set:
+        each addition ``x`` uses runs from its minimum dose to 1, the unused
+        ones are pinned at 0 (pass ``fixed_features_for(x)`` too), and the
+        process settings keep ``[-5, 5]``."""
+        b = torch.empty(2, 20, dtype=self.dtype)
+        used = x[..., :10].reshape(10) > 0
+        b[0, :10] = torch.where(used, self.floors, torch.zeros_like(self.floors))
+        b[1, :10] = used.to(self.dtype)
+        b[0, 10:], b[1, 10:] = -5.0, 5.0
+        return b
 
     def is_feasible(self, X: Tensor, run_index: Optional[int] = None, tol: float = 1e-8) -> Tensor:
         """All constraints at once, ``...`` booleans. ``run_index`` applies the
@@ -494,6 +507,15 @@ class RealisticCampaign:
     """The synthetic network with real-problem constraints, noise, failures,
     literature pseudo-data and seed designs (see module doc).
 
+    ``ruggedness`` scales the cosine frequencies of nodes 3 to 5
+    (``TunableFiveNodeNetwork``). The default, 0.1, is the calibrated value:
+    at 1 (the #265 function as published) a few percent of composition
+    scatter moves objective 2 by more than the whole improvement range, so
+    replicates disagree by 1.2 to 3.6 times the room to improve; at 0.1 they
+    disagree by 0.04 to 0.12 of it, about what tensile replicates show
+    (``validate_synthetic.py``, README). Pass ``ruggedness=1.0`` for the
+    original function.
+
     Example::
 
         camp = RealisticCampaign(seed=0)
@@ -514,7 +536,7 @@ class RealisticCampaign:
         failures: Optional[FailureSpec] = None,
         literature: Optional[LiteratureSpec] = None,
         negate: bool = False,
-        ruggedness: float = 1.0,
+        ruggedness: float = 0.1,
         n_reference: int = 2**14,
         dtype: torch.dtype = torch.double,
     ) -> None:
@@ -723,7 +745,7 @@ class RealisticCampaign:
         g = torch.Generator().manual_seed(40_000 + self.seed)
         names = list(FAMILIES)
         fam = names[:2] * 3 + [names[int(i)] for i in torch.randint(len(names), (n - 6,), generator=g)]
-        rows = []
+        rows, kept = [], []
         for k, name in enumerate(fam):
             x_comp = family_x(name, self.dtype)
             used = x_comp > 0
@@ -736,8 +758,9 @@ class RealisticCampaign:
                 continue
             f2 = self.problem.evaluate(pool)[:, 7]
             rows.append(pool[f2.argmin()])  # each paper reports its own best process
+            kept.append(name)
         X = torch.stack(rows)
-        fam = fam[: len(rows)]
+        fam = kept
         Y0 = self.problem.evaluate(X)
         Y = Y0 + self.discrepancy(X)
         sd = (lit.noise_mult * self.measurement_sd).expand(len(X), 8).clone()
@@ -822,11 +845,14 @@ class RealisticCampaign:
         """
         lit = lit if lit is not None else self.literature_data()
         planned: List[Tuple[Tensor, str]] = []
-        for k in range(min(recipe.get("baseline", 0), 2)):
+        nb = min(recipe.get("baseline", 0), 2)
+        for k in range(nb):
             planned.append((self.baselines[k], "baseline"))
         na = recipe.get("literature", 0)
         if na:
-            picks = self.agent_picks(lit, na, run_index=None)
+            # skip families whose feedstock won't arrive before the last seed run
+            last = nb + na + recipe.get("space_filling", 0) + recipe.get("sobol", 0) - 1
+            picks = self.agent_picks(lit, na, run_index=last)
             planned += [(x, "literature") for x in picks]
         existing = torch.stack([x for x, _ in planned]) if planned else None
         ns = recipe.get("space_filling", 0)
