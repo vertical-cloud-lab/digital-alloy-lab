@@ -45,14 +45,29 @@ name says "envelope".
    - **The force:** with the stop force shimmed at assembly, its domed tip presses on the plate at 13.3–16.8 N.
    - **The lead** leaves through a Microdot weld-in in the rod end's cap.
    - **The loss:** 1–8 dB, against 26–52 dB through the stack to the rod end.
+6. **2026-12-05 (decisions.md item 16): the LW purge tube is straight and comes out from outside.** The bent tube ran through
+   the left liner's Ø5 hole and pinned the liner (operations.md M3).
+   - **What is drawn:** a straight 1/8 in. 316 tube through a bored-through SAE-4 fitting with an O-ring sliding seal. Its open
+     end blows into the plenum of a 0.5 mm sheet channel folded onto the slide's clip. The channel rides with the liner and ends
+     in a 1.5 × 23 mm slot 1 mm above the opening, blowing down across the slide.
+   - **It is the CFD's purge.** That slot is the one plume.md modelled (1.5 × 22 mm, at the recess's top). The jet estimate
+     ([`purge_jet.md`](../analysis/out/monitoring/purge/purge_jet.md)) puts it within ~10 % of the CFD's slot at the slide's
+     centre: 0.31 against 0.33 m/s, and 42 % against 44 % of its own gas, at 1 L/min. The bent tube's flattened tip, 4.8 mm over
+     the opening, covered about half its width, and its gas was 21 % of the sheet at the slide's centre. A slit fan on the straight
+     tube, 25 mm over the opening, would have covered all of it but arrived as 4–7 % of its own gas, so it was not drawn.
+   - **Depth and stop:** the riser's sleeve runs in a slotted fork on a bracket clamped on the fitting's hex. The slot's closed
+     end is the depth stop. The tube's end then sits 2.5 mm in front of the clip, in the middle of the 4 mm deep plenum.
+   - **How it comes out:** a person pulls a knob in front of the chamber 10 mm to the left; the valve rides on the tube. The tube's
+     end is then 5.0 mm behind the liner's outer face. M3.6–M3.8 pass on M50, S25 and L75 (operations.md).
+   - **The slide's clip** now stops 0.5 mm above the liner's bottom edge. It hung 2 mm below it and met the dropped door.
 
 ## 1. What is drawn
 
 | Group | Parts | Where | Drawn from | BOM |
 |---|---|---|---|---|
 | LW port | bore Ø31, seat Ø40.2 × 5.5, 4 × M4 at 60°, SAE-4 purge port and Ø4 passage (cut in the frame); window, 1.0 mm FKM gasket and flat ring (0.75 mm squeezed), clamp ring with a flat | left wall, bore centre (y −18.97, z 34.15) | `frame_features.lw_features()` | M0-01, M0-06, M0-13 |
-| LW slide | Ø30 × 1.5 slide, held by a 0.5 mm 316 clip on the left liner; a Ø27 hole in the liner for the sight line and a Ø5 hole for the purge tube | liner's inner face, on the sight line | frame_features' liner hole | M0-02, M0-15 |
-| LW purge | SAE-4 × 1/8 in. bored-through fitting; 1/8 in. 316 tube through the wall, bent down inside to a flattened tip 3 mm over the clip; needle valve outside, above the camera's line | (y −18.97, z 72.45) on the wall | fabrication.md §3 (bought, not made) | M0-08, M0-12 |
+| LW slide | Ø30 × 1.5 slide, held by a 0.5 mm 316 clip on the left liner (its lower edge 0.5 mm above the liner's since 2026-12-05); a Ø27 hole in the liner for the sight line and a Ø5 hole for the purge tube | liner's inner face, on the sight line | frame_features' liner hole | M0-02, M0-15 |
+| LW purge (since 2026-12-05, decisions.md item 16) | SAE-4 × 1/8 in. bored-through fitting with an O-ring sliding seal; a straight 1/8 in. 316 tube through the wall and the liner's Ø5 hole, its open end in the plenum of a 0.5 mm sheet channel folded onto the slide's clip, which ends in a 1.5 × 23 mm slot 1 mm above the opening; outside, the tube bends up to the needle valve, which rides on it; a stop bracket on the fitting's hex (slotted fork: depth stop), a pull rod and knob in front of the chamber. Pulled 10 mm out before the left liner comes out (operations.md M3) | (y −18.97, z 72.45) on the wall | fabrication.md §3 (bought, not made); the bracket, sleeve, rod and knob made from stock | M0-08, M0-12, M0-15 |
 | Side camera | Chronos 2.1-HD (155 × 96 × 67.3), Kowa LM50JC10M (envelope Ø32 × 50), FBH850-10 + FESH1000 in a holder | on the LW sight line, lens front 15 mm off the clamp ring | monitoring_spec `SIDE_CAMERA` | M7-01 to M7-04 |
 | Side camera bracket | 5/8 in. (15.9 mm) × 80 mm 6061 plate reaching 184 mm from the wall, on an angle root bolted to the floor plate's left edge, notched round the through-beam's fibre head; a fixed 13° wedge under the camera's middle | plate at z −15.9…0, y −78…2 | Checks §3 | M7-08 |
 | BW port | obround slot 51.2 × 20.5, seat 58 × 27 × 4.5, 3 × M4 (cut in the frame); 57.7 × 26.7 × 3 fused-silica window, gaskets, clamp frame trimmed clear of the inlet plenum and the recoater sensor clamp; the lower back liner's left piece starts at x −90.8 | back wall, (−125, 111, 29.5) | `frame_features.bw_features()` | M0-03, M0-06, M0-14 |

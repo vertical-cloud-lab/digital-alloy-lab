@@ -385,7 +385,7 @@ mechanics.md Checks §5 (f1 128 Hz, −0.1 %).
 | LW window clamp ring, 6061, Ø58 x 6.35 with a flat, ID 31, 4 x Ø4.5 on Ø49.5 | new | 4.6 | $302 | $10.26 (quoted) | outsource (laser-cut plate) |
 | LP blanking cap over the lid's face O-ring until the steep camera is bought, 6061 1/4 in., Ø40.8 with 4 lugs, 4 x Ø4.5 on Ø48 | new | 2.3 | $147 | $7.43 (quoted) | outsource (laser-cut plate) |
 | LW blanking disc in place of the window until the camera is bought (Ø40 x 4, 6061) | new | 3.2 | $207 | - | buy instead: fit the Ø40 x 4 window from the start: it costs about what the blank does |
-| LW purge nozzle inside the chamber | new | 4.6 | $299 | $79.18 (analogue) | buy instead: 1/8 in. 316 tube through a bored-through SAE-4 x 1/8 in. tube fitting, bent and flattened at the tip (estimate $40-70) |
+| LW purge nozzle inside the chamber | new | 4.6 | $299 | $79.18 (analogue) | buy instead: a straight 1/8 in. 316 tube through a bored-through SAE-4 x 1/8 in. fitting with an O-ring sliding seal, its tip welded shut and slit as the nozzle, pulled out from outside before the left liner comes out (decisions.md item 16, 2026-12-05; estimate $40-70, not re-priced) |
 | LW cover-slide holder (Ø30 x 1 slide) on the left liner | new | 2.2 | $142 | $22.85 (analogue) | outsource (sheet clip with the liner) |
 | LW camera bracket (flat 6061 plate under a ball head or tilt mount; the camera's line is set by the head) | new | 2.4 | $153 | $27.12 (analogue) | outsource (laser-cut plate) |
 | BW window clamp frame, 6061 3/16 in., 72.9 x 61.9 trimmed to the wall and the plenum's flange, 3 x Ø4.5 | new | 2.3 | $148 | $9.28 (quoted) | outsource (laser-cut plate) |
@@ -402,7 +402,8 @@ mechanics.md Checks §5 (f1 128 Hz, −0.1 %).
   The BW clamp frame is quoted with the outline the model trims it to (72.9 × 61.9 mm), no longer a stand-in.
 - **Bought instead of made:**
   - the LW blank: fit the window from day one; a turned blank costs more (3.2 h) than the window ($141);
-  - the purge nozzle: a 1/8 in. 316 tube through a bored-through SAE-4 tube fitting, bent and flattened at the tip;
+  - the purge nozzle: a straight 1/8 in. 316 tube through a bored-through SAE-4 fitting with an O-ring sliding seal, its tip welded
+    shut and a slit sawn across its underside (since 2026-12-05: the bent tube pinned the left liner, decisions.md item 16);
   - the LP window's retaining ring: a Thorlabs SM1 ring or a laser-cut ring.
 - **The LP boss** is the one machined part to send out: SendCutSend CNC priced the layer camera's boss at $379.48 (2 for
   $219.48 each). Made here it is 7.1 h with a sine plate on the rotary. Its flange needs the four lugs of §3.1.

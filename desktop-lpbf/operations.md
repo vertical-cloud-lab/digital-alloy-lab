@@ -5,6 +5,49 @@ Written 2026-11-20 for [PR #266](https://github.com/vertical-cloud-lab/digital-a
 This note covers what a person does. Automated operations (the build loop, robot plate and reservoir handling) are
 covered separately. Nothing has been built or tried on a mock-up.
 
+## Item 16 (2026-12-05): the LW purge tube comes out first; the feedthrough leaves under the side camera
+
+decisions.md item 16 asked for two fixes to the monitoring hardware (`LPBF_MONITORING=1`). Both now pass on M50, S25 and L75
+([`results-M50-monitoring-item16.md`](analysis/out/ops/results-M50-monitoring-item16.md),
+[`results-S25-monitoring-item16.md`](analysis/out/ops/results-S25-monitoring-item16.md),
+[`results-L75-monitoring-item16.md`](analysis/out/ops/results-L75-monitoring-item16.md); the fold's full runs,
+`results-*-monitoring.md`, are kept as they were).
+- **The LW purge tube pinned the left liner (M3.6 failed after 2 mm).** It is now a straight 1/8 in. tube along the wall's normal,
+  through a bored-through fitting with an O-ring sliding seal, the wall's Ø4 passage and the liner's Ø5 hole
+  (`cad/monitoring_parts.py`, `PURGE`). Its open end sits 2.5 mm in front of the clip, in the plenum of a 0.5 mm sheet channel
+  folded onto the slide's clip. The channel rides with the liner and leads the gas down the clip's face to a 1.5 × 23 mm slot
+  1 mm above the opening. That is the slot plume.md's CFD modelled, so the purge is the one it found cuts the condensate 13–45×
+  ([`purge_jet.md`](analysis/out/monitoring/purge/purge_jet.md)). Outside, the tube bends up to the needle valve, which rides on
+  it. A sleeve on the riser runs in the slot of a stop bracket clamped on the fitting's hex: the slot's closed end sets the depth,
+  and its walls keep the riser upright. The valve sits in a 58 mm gap between the chamber and the camera's hood, too narrow for
+  the 90 × 65 mm forearm, so a Ø6 rod carries a knob out in front of the chamber's left side (y −132 to −152, z 124).
+- **Two new steps before the left liner, and one after (monitoring model only):**
+  - M3.6: fingers on the knob, from the front (pass);
+  - M3.7: pull the knob 10 mm to the left. The tube, valve, rod and knob move together, and the tube's end ends up 4.9 mm inside
+    the wall, 5.0 mm behind the liner's outer face. **Pass**: the tightest gap, 0.06 mm, is the sleeve in its slot (0.05 mm a side
+    by design);
+  - M3.12 (a note): the liners go back in, then the knob is pushed back to the stop. That way in is M3.7's path reversed, which M3.7
+    checked with the left liner in place.
+  The default catalogue doesn't have these steps, so its results don't change.
+- **Then the left liner came out as far as the dropped door, and stopped there.** The cover-slide clip hung 2 mm below the liner's
+  bottom edge. Once the tube no longer stopped the liner at 2 mm, its edge met the door's top 146 mm along the way out. The clip
+  now stops 0.5 mm above the liner's edge (the slide's own bottom is 1 mm above it), and **M3.8 passes at 0.36 mm**, the same as
+  the right liner.
+- **A person does M3.6–M3.7, not the robot.** M3 needs a person anyway: the four back liner pieces have no robot tab, and the
+  passivation, vacuuming and swabbing are hand work (robot-ops.md). Pulling the knob takes a minute and the hand check passes. The
+  robot's `liner_left` job now starts with the tube pulled out (robot-ops.md). A robot job for the knob was not tried.
+- **M8.4 (the recoater feedthrough with T5's side camera fitted).** The hood is not all that blocks the documented way. With the
+  hood gone, the camera body stops the same move 6 mm later, and the hood's duct stops the way up. So no change to the hood clears
+  that way, and none was made. The feedthrough has another way out: 45 mm out sideways as before, down 106 mm behind the camera,
+  then out the front under the camera's bracket (z −20) and the door drive (z −35.5), over the gas hoses (z −97). **M8.4 passes**
+  (tightest 0.3 mm, the ball screw at the start, as on the default model). `operations.py` tries this path after the six
+  documented ones, so the default model's answer is unchanged. It adds no step.
+- **Still failing with T5 fitted, not in item 16:** M8.1 (no hand reaches the servo past the camera, its wedge and the hood duct),
+  and M8.2–M8.3 (the servo, its standoff and bracket can't get past the hood, its duct or the guard). So with T5 fitted, a
+  feedthrough change still means taking the side camera off first, even though the feedthrough itself has a way out.
+- **Not checked:** the sliding seal's friction (the knob's pull force), and whether the liner's Ø5 hole lines up with the tube
+  each time the liner goes back in (0.9 mm radial clearance against the liner's clips and slotted screw hole).
+
 ## Round 6 (2026-11-25)
 
 **All of M50 on the merged round-6 model: 98 pass / 1 warn / 24 fail** (round 5: 90 / 2 / 34;

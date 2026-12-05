@@ -166,6 +166,11 @@ JOINTS = [
     ("LW purge tube", "LW purge fitting", "tube through the bored-through fitting"),
     ("LW purge tube", "LW purge needle valve", "tube in the valve's compression port"),
     ("LW purge tube", "Process chamber body", "tube through the wall's 4 mm passage"),
+    # the straight purge tube (decisions.md item 16, 2026-12-05)
+    ("LW purge tube's key sleeve", "LW purge tube (", "sleeve silver-brazed on the riser"),
+    ("LW purge tube's pull rod", "LW purge needle valve", "rod brazed to the valve's body"),
+    ("LW purge stop bracket", "LW purge fitting", "collar clamped on the fitting's hex"),
+    ("LW purge channel", "LW cover-slide clip", "channel spot-welded onto the clip"),
     ("Side camera filters", "Side camera lens", "filter holder on the lens's filter thread"),
     ("Side camera lens", "Side high-speed camera", "lens in the camera's C-mount"),
     ("Side camera wedge", "Side high-speed camera", "camera screwed to its wedge"),

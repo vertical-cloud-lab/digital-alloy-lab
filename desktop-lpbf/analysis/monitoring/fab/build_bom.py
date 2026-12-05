@@ -68,9 +68,14 @@ SEL = [
     ("M0-09", "0", "purge", "Push-to-connect elbow, 1/4 in. tube x 1/8 NPT", ("p1", "O2-a"), 2, "add", "not drawn", "", []),
     ("M0-10", "0", "purge", "Push-to-connect tee, 1/4 in. tube (off the argon line)", ("p1", "O2-e"), 1, "add", "not drawn", "", []),
     ("M0-11", "0", "purge", "Polyurethane tube 1/4 in. OD, per ft", ("p1", "O2-c"), 10, "add", "not drawn", "", []),
-    ("M0-12", "0", "purge", "SAE-4 (7/16-20) x 1/8 in. tube fitting, bored through, 316, with a 1/8 in. 316 tube bent and flattened as the nozzle",
-     ("est", 40.0, 70.0, "estimate (Swagelok-class; not fetched)", "SS-200-1-4ST class, bored through", "Swagelok distributor"), 1,
-     "add (replaces a machined nozzle)", "not drawn", "the frame's SAE-4 purge port and its Ø4 passage are programmed (cam_monitoring.json)", []),
+    ("M0-12", "0", "purge", "SAE-4 (7/16-20) x 1/8 in. tube fitting, 316, bored through with an O-ring sliding seal (an Ultra-Torr-type nut "
+     "left snug, or two O-rings in the bore); a straight 1/8 in. x 0.028 in. 316 tube whose open end blows into the channel on the slide's "
+     "clip (M0-15), bent up outside to the valve; made from 316 stock: a stop bracket (collar on the fitting's hex, slotted fork), a "
+     "1/4 in. key sleeve, a Ø6 pull rod and knob (decisions.md item 16, 2026-12-05)",
+     ("est", 40.0, 70.0, "estimate (Swagelok-class; not fetched); not re-priced on 2026-12-05 for the O-ring sliding seal or the made "
+      "bracket, sleeve, rod and knob", "Ultra-Torr-type SAE-4 x 1/8 in., bored through (part not confirmed)", "Swagelok distributor"), 1,
+     "add (replaces a machined nozzle)", "not drawn", "the frame's SAE-4 purge port and its Ø4 passage are programmed (cam_monitoring.json); "
+     "the tube is pulled 10 mm out from outside before the left liner comes out (operations.md M3)", []),
     ("M0-13", "0", "custom (outsourced)", "LW window clamp ring, 6061 1/4 in. plate, Ø58 with a flat toward the through-beam's fibre head, "
      "ID 31, 4 x Ø4.5 on Ø49.5",
      ("custom", 10.26, "SendCutSend instant quote (2 = $8.20, 10 = $6.95 each; arrives Tue, Dec 1)", SCSQ, "2026-11-27T09:12Z"), 1,
@@ -81,7 +86,8 @@ SEL = [
      ("custom", 9.28, "SendCutSend instant quote (2 = $7.42, 10 = $5.84 each; arrives Tue, Dec 1)", SCSQ, "2026-11-27T09:13Z"), 1,
      "outsource", "drawn (cad/monitoring_parts.py)", "the outline the model trims it to; its third screw at the seat's lower +x corner "
      "(frame_features.bw_hole3: 3.35 mm of metal round the hole)", []),
-    ("M0-15", "0", "custom (outsourced)", "Cover-slide holders (LW on the left liner; LP), 316 sheet clips",
+    ("M0-15", "0", "custom (outsourced)", "Cover-slide holders (LW on the left liner, with the purge channel folded onto it since "
+     "2026-12-05; LP), 316 sheet clips",
      ("custom", 22.85, "analogue: OSH Cut, a 316 liner, $22.85"), 2, "outsource with the liners", "not drawn", "", []),
     ("M0-17", "0", "coax safety (now)", "Beam trap on cube 1's far port, 30 mm cage, 5 W CW (the DMSP1000 passes 0.3-0.6 W of the "
      "forward beam)", ("tl", "BTC30"), 1, "add now", "not drawn",
