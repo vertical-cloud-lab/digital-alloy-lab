@@ -323,6 +323,14 @@ def test_front_with_the_sc_floor(camp):
     assert camp.max_hv() == pytest.approx(full - (2 / 3) * floor**1.5)
 
 
+def test_burden_constraint(camp):
+    idx, coef, rhs = camp.burden_constraint()
+    X = camp.constraints.sample(500, seed=17)
+    ok = (X[:, idx] * coef).sum(-1) >= rhs
+    assert torch.equal(ok, X[:, 0] <= 0.825)
+    assert camp.single_objective_optimum(0.825) == pytest.approx(1 - math.sqrt(0.825))
+
+
 def test_pareto_set_breaks_the_sparsity_rule(camp):
     """The base problem's Pareto set uses all ten additions, so the sparsity
     rule moves the optimum (the README's 'what changes' note)."""

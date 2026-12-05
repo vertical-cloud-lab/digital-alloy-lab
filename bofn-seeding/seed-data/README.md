@@ -104,7 +104,7 @@ synthetic benchmark's defaults.
 | Yield and tensile strength, AlSi10Mg | 3–14 MPa (CV 1–5 %) | 8–23 MPa (CV 3–5 %) | 10–20 %; one lab's own atomized powder gave 13 % higher yield strength than commercial powder at the same settings (Marinucci et al. 2022, [10.3390/ma15217565](https://doi.org/10.3390/ma15217565)) |
 | Strength, Scalmalloy | 3–7 MPa (CV 1–2 %) | not reported | as-built means across papers: 244–309 MPa yield, 315–438 MPa UTS |
 | Elongation | CV 10–40 % | CV 15–40 % | about the same as within a lab (NIST round robin on IN625, Brown et al. 2016, [10.1007/s11665-016-2169-2](https://doi.org/10.1007/s11665-016-2169-2)) |
-| Relative density, Archimedes | 0.03–0.15 points when dense | 0.15–0.30 points | CT reads 0.9–1.2 % lower than Archimedes, so record the method |
+| Relative density, Archimedes | 0.03–0.15 points when dense | 0.15–0.30 points | CT and Archimedes differ systematically by 0.9–1.2 %, so record the method |
 | Vickers hardness | 1–6 HV | 6–18 HV | 10–30 HV, mostly process and heat treatment |
 | Powder D50 | laser diffraction within 1 % | 2–5 % for routine gas-atomized batches | atomizing conditions move it by up to 42 % |
 | Mg and Zn in the part | ICP ±0.03–0.04 wt% | LPBF loses 6–19 % of the Mg and 14–27 % of the Zn | depends on gas, machine and energy input |
@@ -164,8 +164,9 @@ space changes.
 [`benchmarks/eifn_synthetic/realistic.py`](../../benchmarks/eifn_synthetic/realistic.py) builds
 the same choices into the #265 test, so seeding recipes can be compared before real data arrive.
 Its literature pseudo-data cluster on six alloy families, report most nodes only sometimes (the
-powder in 10 % of rows), carry a systematic offset (published strength looks better by half the
-room for improvement) plus a smooth discrepancy field, and scatter twice as much as the lab.
+powder in 10 % of rows), carry a systematic offset (published strength looks better by 0.2 of the
+room for improvement, about 55 MPa) plus a smooth discrepancy field, and scatter twice as much as
+the lab.
 `initial_design` builds seed sets from baselines, agent picks from that pseudo-literature,
 space-filling and Sobol points, in run order, respecting late feedstock. See the
 [benchmark's README](../../benchmarks/eifn_synthetic/README.md#the-campaign-layer).
@@ -178,5 +179,5 @@ space-filling and Sobol points, in run order, respecting late feedstock. See the
   couldn't read.
 - **Check q14's numbers against the papers** before they become priors. Its between-lab ratio
   comes from an IN625 round robin, since no Al one was found.
-- **Decide whether this becomes a written review.** The meeting thought one could be "just as
-  relevant" as the campaign itself, given how hard the data are to find.
+- **Decide whether this becomes a written review.** From the meeting: "We could write a
+  literature review ourselves, and that would probably be just as relevant."

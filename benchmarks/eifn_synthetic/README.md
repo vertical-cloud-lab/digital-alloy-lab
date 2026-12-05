@@ -383,11 +383,23 @@ Three things don't match the real problem, and should be kept in mind when readi
   (Dec 4, point 3), assumes that a few inputs matter. This test therefore can't show
   SAASBO's advantage on a sparse problem, and may understate it. A relevance weight on each
   input inside the sums would fix that; it isn't done here.
-- **The process can always make up for the composition.** In the network, every composition can
-  reach the front with the right process settings. Real alloys have composition-set ceilings.
-- **Raw objective 2 is hard to learn from 25 points even when smooth** (R² below 0 at every `a`),
-  while nodes 2a and 2b are learnable (0.79 and 0.99). That is the case for modelling the network
-  node by node, as EIFN does, and it is also how the real problem looks.
+- **The process can always make up for the composition.** At `a = 0.1`, each of the three
+  element sets tried reaches the front with the right process settings
+  ([`optimum_check.json`](validation/optimum_check.json)). Real alloys have composition-set
+  ceilings.
+- **Most nodes can't be learned from 25 points.** Held-out R² at 25 Sobol points is below 0 for
+  node 3, node 4b and objective 2 at every `a`; only nodes 2a and 2b (0.79 and 0.99) and the Sc
+  pass-through are learned. That follows from the first point: ten or more inputs matter at once.
+  Real density is learned well from one paper's 25 rows (0.92). Node 1 stands for CALPHAD, which
+  is computed for any candidate, so an optimizer can take it as known instead of learning it.
+
+### A single-objective version
+
+For a single-objective optimizer (SAASBO first, as planned at the Dec 4 meeting), minimize
+objective 2 subject to objective 1 below the Scalmalloy-like burden: `camp.burden_constraint()`
+is that limit as one more linear constraint on x1, and `camp.single_objective_optimum(0.825)`
+(0.092) is the best value, which the optimum check reaches at `a = 0.1`. A SAAS GP models one
+output, so a function network needs one per scalar node output, in a `ModelListGP`.
 
 ### What the constraints change in the optimum
 
@@ -395,8 +407,8 @@ The minimum dose cuts the open interval `0 < f1 < 0.125` (0.1 wt% Sc) out of the
 `max_hv()` is the full front's `120 + 2/3` minus `(2/3) 0.125^1.5`. `single_objective_optimum(f)`
 is the best objective 2 with at most burden `f`; at the Scalmalloy-like burden (0.825) it is
 0.092. `validation/optimum_check.json` shows the front is still reached at `a = 0.1` with three
-different element sets; at `a = 1` local search doesn't find it, so the published optimum may not
-be reachable there under these constraints.
+different element sets; at `a = 1` local search doesn't find it, so the known front may not be
+reachable there under these constraints.
 
 ## Choices made where the issue left room
 
@@ -422,7 +434,7 @@ be reachable there under these constraints.
 ## Tests
 
 ```bash
-python -m pytest benchmarks/eifn_synthetic -q   # 61 tests, ~90 s
+python -m pytest benchmarks/eifn_synthetic -q   # 62 tests, ~90 s
 ```
 
 The tests of the network itself cover:

@@ -923,6 +923,14 @@ class RealisticCampaign:
 
     # ------------------------------------------------------------- optima
 
+    def burden_constraint(self, f1_max: Optional[float] = None) -> Tuple[Tensor, Tensor, float]:
+        """Objective 1 at most ``f1_max`` (default: the Scalmalloy-like burden),
+        as a linear constraint on x1 in ``optimize_acqf``'s format. With it the
+        problem has one objective, objective 2, whose best value is
+        ``single_objective_optimum(f1_max)``."""
+        f1_max = self.target["objective 1 below"] if f1_max is None else float(f1_max)
+        return (torch.tensor([0]), torch.tensor([-1.0], dtype=self.dtype), -f1_max)
+
     def single_objective_optimum(self, f1_max: float) -> float:
         """Best objective 2 with objective 1 at most ``f1_max`` (minimization),
         when the realistic constraints still let node 4's f2 reach 0: the front
