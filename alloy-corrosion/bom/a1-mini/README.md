@@ -1,17 +1,18 @@
-# Printing the corrosion setup on the A1 mini, in PLA
+# Printing the corrosion setup on the A1 mini, in PETG
 
-> **Out of date for the deck parts since 2026-11-09.** The deck parts now have deck-key pockets
-> ([`../deck-keys.md`](../deck-keys.md)), and the tray is 2 mm taller. These plates were sliced before
-> that, so print the tray (plate 2) and the cup block, tube rack, tip waste and tip rack (plate 3) from
-> the [H2D plate](../h2d/README.md), or re-slice here:
-> - `make_plates.py` already knows the keys (`deck_key`, P19);
-> - the cup block's base is now 43 mm deep, so plate 3's layout needs a new spot for it.
+> **Re-sliced 2026-12-01, in PETG,** for Ben on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7298976198),
+> with the current deck parts: the deck-key pockets ([`../deck-keys.md`](../deck-keys.md)), the tray 2 mm
+> taller and 15 mm deeper, the cup block's base 59 mm deep, and the tip waste cup centred on its key.
+> Plates 2 and 3 were laid out again, and three of plate 3's vial caps moved to plate 4. These plates
+> had been out of date for the deck parts since 2026-11-09.
 >
-> The lids, caps, carriers, shims, strips and bench cell haven't changed.
+> **The deck keys (P19) aren't on these plates.** They need three walls each, which only the H2D script
+> sets. Print them from the [H2D plate](../h2d/README.md)'s project, or from the STLs at 20 % infill with
+> three walls, latch end down.
 
 On [#180](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/180) (2026-11-06) Ben asked
-for every printed part of this setup on the A1 mini's build plate, in PLA, split into batches if
-they don't all fit. They don't fit on one plate:
+for every printed part of this setup on the A1 mini's build plate, in PLA (PETG since 2026-12-01),
+split into batches if they don't all fit. They don't fit on one plate:
 - before any spacing, the parts' footprints add up to 1.4 of the A1 mini's 180 × 180 mm beds
   (1.7 with the vial holder);
 - the 9-position vial holder is 297 mm long, more than the bed's 255 mm diagonal.
@@ -23,16 +24,16 @@ grams are Bambu Studio's estimates.
 
 ![The five plates, seen from above](plates.png)
 
-| Plate | On it | Time | PLA | Magnet pause | When to print |
+| Plate | On it | Time | PETG | Magnet pause | When to print |
 | --- | --- | --- | --- | --- | --- |
-| [1 Fit check](plate1-fit-check.gcode.3mf) | 1 well lid (P03), 1 electrode cap (P01), 1 carrier (P02), both fit strips (P12) | 0.9 h | 19 g | 0.6 h in: 2 magnets | first |
-| [2 Cell parts](plate2-cell.gcode.3mf) | 4 more P03 lids, the 008 and 010 lids (P04, P05), the second cap, 2 more carriers, 8 shims (P07), the coupon tray (P06) | 3.0 h | 82 g | 1.8 h in: 12 magnets | once plate 1's cap slides over its lid |
-| [3 Deck parts](plate3-deck.gcode.3mf) | cup block (P08), tube rack (P10), tip rack (P11), tip waste cup (P09), 8 vial caps (P13) | 5.8 h | 207 g | 5.2 h in: 6 magnets | once plate 1's fit strips have picked the rack holes |
-| [4 Bench cell](plate4-bench-cell.gcode.3mf) | body (P15), clamp plate (P16), cover (P17) | 4.7 h | 109 g | none | any time |
-| [5 Optional](plate5-vial-holder-optional.gcode.3mf) | the 9-position vial holder (P14), cut in two | 2.3 h | 76 g | none | only if the deck has no holder yet |
-| **Plates 1–4** | every part the BOM asks for | **14.3 h** | **417 g** | **20 magnets** | |
+| [1 Fit check](plate1-fit-check.gcode.3mf) | 1 well lid (P03), 1 electrode cap (P01), 1 carrier (P02), both fit strips (P12) | 0.9 h | 18 g | 0.6 h in: 2 magnets | first |
+| [2 Cell parts](plate2-cell.gcode.3mf) | 4 more P03 lids, the 008 and 010 lids (P04, P05), the second cap, 2 more carriers, 8 shims (P07), the coupon tray (P06) | 3.4 h | 92 g | 2.0 h in: 12 magnets | once plate 1's cap slides over its lid |
+| [3 Deck parts](plate3-deck.gcode.3mf) | cup block (P08), tube rack (P10), tip rack (P11), tip waste cup (P09), 5 vial caps (P13) | 6.1 h | 202 g | 5.45 h in: 6 magnets | once plate 1's fit strips have picked the rack holes |
+| [4 Bench cell and vial caps](plate4-bench-cell.gcode.3mf) | body (P15), clamp plate (P16), cover (P17), 3 vial caps (P13) | 5.7 h | 118 g | none | any time |
+| [5 Optional](plate5-vial-holder-optional.gcode.3mf) | the 9-position vial holder (P14), cut in two | 2.4 h | 74 g | none | only if the deck has no holder yet |
+| **Plates 1–4** | every part the BOM asks for, but the deck keys | **16.1 h** | **430 g** | **20 magnets** | |
 
-All five plates together take 16.6 h and 494 g, so one 1 kg spool is enough. Plates 1 and 2
+All five plates together take 18.4 h and 505 g, so one 1 kg spool is enough. Plates 1 and 2
 together give the BOM's quantities: 5 + 1 + 1 lids, 2 caps and 3 carriers. The fallback O-ring
 cap (P18) isn't on any plate, since the BOM's quantity for it is 0.
 
@@ -46,11 +47,12 @@ Each plate comes as two files:
 
 They were sliced in Bambu Studio 02.09.01.70 with these settings:
 - printer: A1 mini, 0.4 mm nozzle;
-- plate: textured PEI, at 65 °C;
-- filament: the *Bambu PLA Basic* profile, at 220 °C;
+- plate: textured PEI, at 70 °C (PETG; it was 65 °C for PLA);
+- filament: the *Bambu PETG HF* profile, at 240 °C (PLA until 2026-12-01);
 - process: *0.20mm Standard @BBL A1M*.
 
-If you use a different plate or PLA, open the project, pick yours, and slice again. The sliced
+If you use a different plate or PETG, open the project, pick yours, and slice again. For a PETG with
+no profile of its own, *Generic PETG @BBL A1M* is the cautious choice. The sliced
 files carry no preview picture, because the slicer ran without a display.
 
 **The pauses.** The printer stops by itself (Bambu's `M400 U1`) just before the layer that
@@ -65,7 +67,8 @@ At the pause:
 1. Drop a 4 × 2 mm magnet (B08) into each pocket, **same pole up in every part**.
 2. Make sure each magnet sits fully down, and fix it with a small drop of cyanoacrylate so the
    nozzle can't pull it out.
-3. Press *Resume*.
+3. Wipe off any PETG that has oozed from the nozzle while it waited.
+4. Press *Resume*.
 
 The plate-3 pause comes near the end, so time that print for when someone is there.
 
@@ -97,17 +100,19 @@ the pin holes, the steel slugs, the heat-set inserts, and the pads.
 
 ## What differs from the BOM
 
-1. **PLA, not PETG.** The BOM asks for PETG wherever a part touches the liquid. These plates are
-   all PLA, as asked. With PLA:
-   - **Keep the parts cool.** PLA softens at about 55–60 °C, so no hot water, dishwasher or
-     drying oven. Rinse in DI water at room temperature.
-   - **Watch the fits.** PLA takes up water slowly. After the cell parts have soaked for weeks,
-     check the cap's fit on the boss and the lids' counterbores, and reprint any that have
-     changed.
-   - **Use a plain PLA:** white, black or natural.
+1. **PETG, as the BOM asks, since 2026-12-01** (PLA before, as first asked). Ben said the lab will
+   print it all in PETG. With PETG:
+   - **Use the textured PEI plate,** at the profile's 70 °C. PETG can bond to smooth PEI hard enough
+     to tear it.
+   - **Check the lids' magnets** after the print against a loose one from the bag: they sit a few
+     millimetres over a 70 °C bed for the rest of plates 1 and 2, and N52 is the grade most
+     sensitive to heat ([`../h2d/README.md`](../h2d/README.md#petg-and-the-other-print-choices)).
+   - **Watch the fits.** After the cell parts have soaked for weeks, check the cap's fit on the
+     boss and the lids' counterbores, and reprint any that have changed.
+   - **Use a plain PETG:** white, black or natural.
      - Not blue or green: their pigment is usually copper phthalocyanine, and copper is what
        the ICP-MS measures.
-     - Not metallic or silk-effect PLA.
+     - Not metallic or silk-effect filament.
      - The PTFE blank on S4 shows whether a lid adds metal to the wells, but it is simpler not
        to add any.
 2. **100 % infill only where the BOM asks for it:**
@@ -139,7 +144,7 @@ the pin holes, the steel slugs, the heat-set inserts, and the pads.
 
 ## Before you start
 
-- A 1 kg spool of plain PLA. Plates 1–4 use 417 g.
+- A 1 kg spool of plain PETG. Plates 1–4 use 430 g.
 - 20 magnets, 4 × 2 mm (B08): 2 for plate 1, 12 for plate 2, 6 for plate 3. Also cyanoacrylate.
 - For assembly afterwards: the steel slugs (B10), the heat-set inserts (B13), the pins and the
   foil, all in [`../README.md` §2](../README.md#2-what-to-buy).
@@ -152,8 +157,7 @@ the pin holes, the steel slugs, the heat-set inserts, and the pads.
 2. Turns each part to its print orientation (the *on the bed* column of
    [`plates.json`](plates.json)) and places it on its plate.
 3. Checks the layout:
-   - every part is at least 5 mm inside the bed edge and at least 5 mm from its neighbours (the
-     closest pair is 6 mm);
+   - every part is at least 5 mm inside the bed edge and at least 5 mm from its neighbours;
    - in the meshes, the magnet pockets close exactly at the pause heights.
 4. Writes the project for each plate:
    - 100 % infill and scarf seams set per part;

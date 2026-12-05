@@ -1,0 +1,1059 @@
+{
+ "made": "2026-12-02, by onshape_import.py and checked by onshape_check.py, signed in to the lab's shared Onshape account through the browser rig (root CLAUDE.md); asked for by Ben on PR 264",
+ "folder": {
+  "path": "Vertical Cloud Lab > vcl-shared > CubXL > corrosion setup",
+  "url": "https://cad.onshape.com/documents?nodeId=226ec787c161201bff865f30&resourceType=folder",
+  "owner": "Vertical Cloud Lab"
+ },
+ "units": "mm; volumes in mm3; bounding boxes [x0, y0, z0, x1, y1, z1]; instance positions: moved by at_mm after turning about z",
+ "documents": {
+  "Electrode cap": {
+   "url": "https://cad.onshape.com/documents/bd2489fc953aaaae02a086fe/w/f25ad5ffc3bc97bb21cb9838",
+   "key": "cap",
+   "part_studios": {
+    "P01 Electrode cap": {
+     "url": "https://cad.onshape.com/documents/bd2489fc953aaaae02a086fe/w/f25ad5ffc3bc97bb21cb9838/e/496c4d0a612ef8c3d27604eb",
+     "from": "copper/cad/electrode_cap.step",
+     "part": "Electrode cap",
+     "part_number": "P01",
+     "body": "solid",
+     "volume_mm3": 6708.0,
+     "stl_volume_mm3": 6690.9,
+     "volume_diff_pct": 0.256,
+     "bbox_mm": [
+      -14.0,
+      -14.0,
+      -0.07,
+      14.0,
+      14.0,
+      15.37
+     ],
+     "bbox_max_diff_from_stl_mm": 0.067
+    },
+    "P02 Electrode carrier": {
+     "url": "https://cad.onshape.com/documents/bd2489fc953aaaae02a086fe/w/f25ad5ffc3bc97bb21cb9838/e/7e345755d40a21b281f397f9",
+     "from": "copper/cad/electrode_carrier.step",
+     "part": "Electrode carrier",
+     "part_number": "P02",
+     "body": "solid",
+     "volume_mm3": 136.4,
+     "stl_volume_mm3": 136.1,
+     "volume_diff_pct": 0.237,
+     "bbox_mm": [
+      -3.8,
+      -3.8,
+      -3.8,
+      3.8,
+      3.8,
+      7.3
+     ],
+     "bbox_max_diff_from_stl_mm": 0.007
+    },
+    "P18 Electrode cap, O-ring (fallback)": {
+     "url": "https://cad.onshape.com/documents/bd2489fc953aaaae02a086fe/w/f25ad5ffc3bc97bb21cb9838/e/ea14476016aca1526e823a95",
+     "from": "copper/cad/electrode_cap_oring.step",
+     "part": "Electrode cap, O-ring (fallback)",
+     "part_number": "P18",
+     "body": "solid",
+     "volume_mm3": 6499.2,
+     "stl_volume_mm3": 6465.3,
+     "volume_diff_pct": 0.525,
+     "bbox_mm": [
+      -14.0,
+      -14.0,
+      0.0,
+      14.0,
+      14.0,
+      15.37
+     ],
+     "bbox_max_diff_from_stl_mm": 0.027
+    },
+    "Electrode cap for the bent reference": {
+     "url": "https://cad.onshape.com/documents/bd2489fc953aaaae02a086fe/w/f25ad5ffc3bc97bb21cb9838/e/33fc792d59baf1156dc5267f",
+     "from": "copper/cad/electrode_cap_bent90.step",
+     "part": "Electrode cap for the bent reference",
+     "part_number": "P01-bent",
+     "body": "solid",
+     "volume_mm3": 6664.3,
+     "stl_volume_mm3": 6647.2,
+     "volume_diff_pct": 0.258,
+     "bbox_mm": [
+      -14.0,
+      -14.0,
+      -0.07,
+      14.0,
+      14.0,
+      15.37
+     ],
+     "bbox_max_diff_from_stl_mm": 0.067
+    }
+   },
+   "assemblies": {
+    "Electrode cap assembly": {
+     "url": "https://cad.onshape.com/documents/bd2489fc953aaaae02a086fe/w/f25ad5ffc3bc97bb21cb9838/e/ffa3d44fdfddac1b9d35949c",
+     "instances": [
+      {
+       "part_studio": "P01 Electrode cap",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": true
+      },
+      {
+       "part_studio": "P02 Electrode carrier",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": false
+      }
+     ],
+     "found": {
+      "instances": 2,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
+      "transforms_match_plan": true,
+      "bbox_mm": [
+       -14.0,
+       -14.0,
+       -3.8,
+       14.0,
+       14.0,
+       15.37
+      ],
+      "bbox_max_diff_from_stls_mm": 0.027
+     }
+    },
+    "Electrode cap assembly, bent reference": {
+     "url": "https://cad.onshape.com/documents/bd2489fc953aaaae02a086fe/w/f25ad5ffc3bc97bb21cb9838/e/73fb7fcdb3923903da8e5ee1",
+     "instances": [
+      {
+       "part_studio": "Electrode cap for the bent reference",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": true
+      },
+      {
+       "part_studio": "P02 Electrode carrier",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": false
+      }
+     ],
+     "found": {
+      "instances": 2,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
+      "transforms_match_plan": true,
+      "bbox_mm": [
+       -14.0,
+       -14.0,
+       -3.8,
+       14.0,
+       14.0,
+       15.37
+      ],
+      "bbox_max_diff_from_stls_mm": 0.027
+     }
+    }
+   }
+  },
+  "Coupon tray": {
+   "url": "https://cad.onshape.com/documents/0ab4379bcd9e8e2a33beb0a6/w/0726016b82efe1b4e4f40521",
+   "key": "tray",
+   "part_studios": {
+    "P06 Coupon tray": {
+     "url": "https://cad.onshape.com/documents/0ab4379bcd9e8e2a33beb0a6/w/0726016b82efe1b4e4f40521/e/eead4bb8a204776efd0aa004",
+     "from": "copper/cad/coupon_tray.step",
+     "part": "Coupon tray",
+     "part_number": "P06",
+     "body": "solid",
+     "volume_mm3": 109957.8,
+     "stl_volume_mm3": 109961.7,
+     "volume_diff_pct": -0.004,
+     "bbox_mm": [
+      170.0,
+      220.0,
+      0.0,
+      275.0,
+      275.0,
+      21.5
+     ],
+     "bbox_max_diff_from_stl_mm": 0.0
+    },
+    "P03 Well lid v2, AS568-006": {
+     "url": "https://cad.onshape.com/documents/0ab4379bcd9e8e2a33beb0a6/w/0726016b82efe1b4e4f40521/e/3142674d3c260a43de955655",
+     "from": "bom/cad/well_lid_v2_006.step",
+     "part": "Well lid v2, AS568-006",
+     "part_number": "P03",
+     "body": "solid",
+     "volume_mm3": 5018.8,
+     "stl_volume_mm3": 5018.9,
+     "volume_diff_pct": -0.001,
+     "bbox_mm": [
+      -12.0,
+      -17.5,
+      0.0,
+      12.0,
+      17.5,
+      10.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.0
+    },
+    "P04 Well lid v2, AS568-008": {
+     "url": "https://cad.onshape.com/documents/0ab4379bcd9e8e2a33beb0a6/w/0726016b82efe1b4e4f40521/e/947f13361300f7e264b54072",
+     "from": "bom/cad/well_lid_v2_008.step",
+     "part": "Well lid v2, AS568-008",
+     "part_number": "P04",
+     "body": "solid",
+     "volume_mm3": 4987.9,
+     "stl_volume_mm3": 4988.0,
+     "volume_diff_pct": -0.003,
+     "bbox_mm": [
+      -12.0,
+      -17.5,
+      0.0,
+      12.0,
+      17.5,
+      10.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.0
+    },
+    "P05 Well lid v2, AS568-010": {
+     "url": "https://cad.onshape.com/documents/0ab4379bcd9e8e2a33beb0a6/w/0726016b82efe1b4e4f40521/e/8ce0e9ba5e9104bd4d42323c",
+     "from": "bom/cad/well_lid_v2_010.step",
+     "part": "Well lid v2, AS568-010",
+     "part_number": "P05",
+     "body": "solid",
+     "volume_mm3": 4945.9,
+     "stl_volume_mm3": 4946.1,
+     "volume_diff_pct": -0.005,
+     "bbox_mm": [
+      -12.0,
+      -17.5,
+      0.0,
+      12.0,
+      17.5,
+      10.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.0
+    },
+    "P07 Shim 1 mm": {
+     "url": "https://cad.onshape.com/documents/0ab4379bcd9e8e2a33beb0a6/w/0726016b82efe1b4e4f40521/e/61c359f1092d9b1b276be4e3",
+     "from": "copper/cad/shim_1mm.step",
+     "part": "Shim 1 mm",
+     "part_number": "P07-1",
+     "body": "solid",
+     "volume_mm3": 409.1,
+     "stl_volume_mm3": 409.1,
+     "volume_diff_pct": -0.004,
+     "bbox_mm": [
+      -10.2,
+      -10.2,
+      0.0,
+      10.2,
+      10.2,
+      1.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.0
+    },
+    "P07 Shim 3 mm": {
+     "url": "https://cad.onshape.com/documents/0ab4379bcd9e8e2a33beb0a6/w/0726016b82efe1b4e4f40521/e/e83006d25dee9088f8da724e",
+     "from": "copper/cad/shim_3mm.step",
+     "part": "Shim 3 mm",
+     "part_number": "P07-3",
+     "body": "solid",
+     "volume_mm3": 1227.3,
+     "stl_volume_mm3": 1227.3,
+     "volume_diff_pct": -0.004,
+     "bbox_mm": [
+      -10.2,
+      -10.2,
+      0.0,
+      10.2,
+      10.2,
+      3.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.0
+    },
+    "P19 Deck key, clip-in": {
+     "url": "https://cad.onshape.com/documents/0ab4379bcd9e8e2a33beb0a6/w/0726016b82efe1b4e4f40521/e/5f286bc208c55d3f6e953cc3",
+     "from": "bom/cad/deck_clip_key.step",
+     "part": "Deck key, clip-in",
+     "part_number": "P19",
+     "body": "solid",
+     "volume_mm3": 2938.5,
+     "stl_volume_mm3": 2938.1,
+     "volume_diff_pct": 0.015,
+     "bbox_mm": [
+      -5.75,
+      -12.4,
+      -0.0,
+      5.75,
+      12.4,
+      17.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.004
+    }
+   },
+   "assemblies": {
+    "Coupon tray assembly": {
+     "url": "https://cad.onshape.com/documents/0ab4379bcd9e8e2a33beb0a6/w/0726016b82efe1b4e4f40521/e/750968d01d0ab0518e53d499",
+     "instances": [
+      {
+       "part_studio": "P06 Coupon tray",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": true
+      },
+      {
+       "part_studio": "P03 Well lid v2, AS568-006",
+       "at_mm": [
+        185.0,
+        240.0,
+        22.0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P03 Well lid v2, AS568-006",
+       "at_mm": [
+        210.0,
+        240.0,
+        22.0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P03 Well lid v2, AS568-006",
+       "at_mm": [
+        235.0,
+        240.0,
+        22.0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P03 Well lid v2, AS568-006",
+       "at_mm": [
+        260.0,
+        240.0,
+        22.0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        187.5,
+        225.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 180.0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        262.5,
+        225.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 180.0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        187.5,
+        270.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 0.0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        262.5,
+        270.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 0.0,
+       "fixed": false
+      }
+     ],
+     "found": {
+      "instances": 9,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
+      "transforms_match_plan": true,
+      "bbox_mm": [
+       170.0,
+       212.6,
+       -15.0,
+       275.0,
+       282.4,
+       32.0
+      ],
+      "bbox_max_diff_from_stls_mm": 0.004
+     }
+    }
+   }
+  },
+  "Cup block": {
+   "url": "https://cad.onshape.com/documents/d341a42efe49d561a7890af9/w/1a069c63cd5c04e0dc1f04ae",
+   "key": "cup",
+   "part_studios": {
+    "P08 Cup block": {
+     "url": "https://cad.onshape.com/documents/d341a42efe49d561a7890af9/w/1a069c63cd5c04e0dc1f04ae/e/f081ccc2599443616623a700",
+     "from": "bom/cad/cup_block_3.step",
+     "part": "Cup block",
+     "part_number": "P08",
+     "body": "solid",
+     "volume_mm3": 79679.6,
+     "stl_volume_mm3": 79521.4,
+     "volume_diff_pct": 0.199,
+     "bbox_mm": [
+      14.0,
+      216.0,
+      0.0,
+      106.0,
+      275.0,
+      49.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.0
+    },
+    "P19 Deck key, clip-in": {
+     "url": "https://cad.onshape.com/documents/d341a42efe49d561a7890af9/w/1a069c63cd5c04e0dc1f04ae/e/0f686b8ef66bfd3d2a1107de",
+     "from": "bom/cad/deck_clip_key.step",
+     "part": "Deck key, clip-in",
+     "part_number": "P19",
+     "body": "solid",
+     "volume_mm3": 2938.5,
+     "stl_volume_mm3": 2938.1,
+     "volume_diff_pct": 0.015,
+     "bbox_mm": [
+      -5.75,
+      -12.4,
+      -0.0,
+      5.75,
+      12.4,
+      17.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.004
+    }
+   },
+   "assemblies": {
+    "Cup block assembly": {
+     "url": "https://cad.onshape.com/documents/d341a42efe49d561a7890af9/w/1a069c63cd5c04e0dc1f04ae/e/80572c4cb05cb12c9cbe36c2",
+     "instances": [
+      {
+       "part_studio": "P08 Cup block",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": true
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        37.5,
+        225.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 0.0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        87.5,
+        225.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 0.0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        37.5,
+        270.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 0.0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        87.5,
+        270.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 0.0,
+       "fixed": false
+      }
+     ],
+     "found": {
+      "instances": 5,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
+      "transforms_match_plan": true,
+      "bbox_mm": [
+       14.0,
+       212.6,
+       -15.0,
+       106.0,
+       282.4,
+       49.0
+      ],
+      "bbox_max_diff_from_stls_mm": 0.004
+     }
+    }
+   }
+  },
+  "Tube rack": {
+   "url": "https://cad.onshape.com/documents/d1f0ddbac4a15cb7b7ef528e/w/2fc3d124db1ee61d6ba7ad35",
+   "key": "tube",
+   "part_studios": {
+    "P10 Tube rack 2 x 8": {
+     "url": "https://cad.onshape.com/documents/d1f0ddbac4a15cb7b7ef528e/w/2fc3d124db1ee61d6ba7ad35/e/a717776f8407c6e4c9b0f2c1",
+     "from": "bom/cad/tube_rack_2x8.step",
+     "part": "Tube rack 2 x 8",
+     "part_number": "P10",
+     "body": "solid",
+     "volume_mm3": 21547.5,
+     "stl_volume_mm3": 21554.3,
+     "volume_diff_pct": -0.031,
+     "bbox_mm": [
+      170.0,
+      28.0,
+      0.0,
+      266.0,
+      62.0,
+      30.04
+     ],
+     "bbox_max_diff_from_stl_mm": 0.04
+    },
+    "P12 Fit strip, tubes": {
+     "url": "https://cad.onshape.com/documents/d1f0ddbac4a15cb7b7ef528e/w/2fc3d124db1ee61d6ba7ad35/e/c193369e64169287bd753300",
+     "from": "bom/cad/fit_strip_tube.step",
+     "part": "Fit strip, tubes",
+     "part_number": "P12-tube",
+     "body": "solid",
+     "volume_mm3": 2216.4,
+     "stl_volume_mm3": 2218.9,
+     "volume_diff_pct": -0.111,
+     "bbox_mm": [
+      0.0,
+      0.0,
+      0.0,
+      76.0,
+      14.0,
+      3.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.0
+    },
+    "P19 Deck key, clip-in": {
+     "url": "https://cad.onshape.com/documents/d1f0ddbac4a15cb7b7ef528e/w/2fc3d124db1ee61d6ba7ad35/e/24fcd3c32608c9dcda779e2e",
+     "from": "bom/cad/deck_clip_key.step",
+     "part": "Deck key, clip-in",
+     "part_number": "P19",
+     "body": "solid",
+     "volume_mm3": 2938.5,
+     "stl_volume_mm3": 2938.1,
+     "volume_diff_pct": 0.015,
+     "bbox_mm": [
+      -5.75,
+      -12.4,
+      -0.0,
+      5.75,
+      12.4,
+      17.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.004
+    }
+   },
+   "assemblies": {
+    "Tube rack assembly": {
+     "url": "https://cad.onshape.com/documents/d1f0ddbac4a15cb7b7ef528e/w/2fc3d124db1ee61d6ba7ad35/e/71c7d0478f5bd220426875e1",
+     "instances": [
+      {
+       "part_studio": "P10 Tube rack 2 x 8",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": true
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        187.5,
+        45.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 0.0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        237.5,
+        45.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 0.0,
+       "fixed": false
+      }
+     ],
+     "found": {
+      "instances": 3,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
+      "transforms_match_plan": true,
+      "bbox_mm": [
+       170.0,
+       28.0,
+       -15.0,
+       266.0,
+       62.0,
+       30.04
+      ],
+      "bbox_max_diff_from_stls_mm": 0.04
+     }
+    }
+   }
+  },
+  "Tip waste cup": {
+   "url": "https://cad.onshape.com/documents/b12c5c3cf0cedb2a46d15586/w/c2e206e27b566cef130bdc72",
+   "key": "waste",
+   "part_studios": {
+    "P09 Tip waste cup": {
+     "url": "https://cad.onshape.com/documents/b12c5c3cf0cedb2a46d15586/w/c2e206e27b566cef130bdc72/e/b297ccfe0f7be761162db9d4",
+     "from": "bom/cad/tip_waste_cup.step",
+     "part": "Tip waste cup",
+     "part_number": "P09",
+     "body": "solid",
+     "volume_mm3": 11362.4,
+     "stl_volume_mm3": 11333.5,
+     "volume_diff_pct": 0.255,
+     "bbox_mm": [
+      365.5,
+      113.0,
+      0.0,
+      409.5,
+      157.0,
+      50.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.042
+    },
+    "P19 Deck key, clip-in": {
+     "url": "https://cad.onshape.com/documents/b12c5c3cf0cedb2a46d15586/w/c2e206e27b566cef130bdc72/e/88b7fd985906407760d5f172",
+     "from": "bom/cad/deck_clip_key.step",
+     "part": "Deck key, clip-in",
+     "part_number": "P19",
+     "body": "solid",
+     "volume_mm3": 2938.5,
+     "stl_volume_mm3": 2938.1,
+     "volume_diff_pct": 0.015,
+     "bbox_mm": [
+      -5.75,
+      -12.4,
+      -0.0,
+      5.75,
+      12.4,
+      17.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.004
+    }
+   },
+   "assemblies": {
+    "Tip waste cup assembly": {
+     "url": "https://cad.onshape.com/documents/b12c5c3cf0cedb2a46d15586/w/c2e206e27b566cef130bdc72/e/de88472076e2315cea1cc9c2",
+     "instances": [
+      {
+       "part_studio": "P09 Tip waste cup",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": true
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        387.5,
+        135.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 180.0,
+       "fixed": false
+      }
+     ],
+     "found": {
+      "instances": 2,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
+      "transforms_match_plan": true,
+      "bbox_mm": [
+       365.5,
+       113.0,
+       -15.0,
+       409.5,
+       157.0,
+       50.0
+      ],
+      "bbox_max_diff_from_stls_mm": 0.042
+     }
+    }
+   }
+  },
+  "Tip rack 2 x 15": {
+   "url": "https://cad.onshape.com/documents/9bf19d7402129154089e77f3/w/f5cdc7608016f7fa27f2820c",
+   "key": "tiprack",
+   "part_studios": {
+    "P11 Tip rack 2 x 15": {
+     "url": "https://cad.onshape.com/documents/9bf19d7402129154089e77f3/w/f5cdc7608016f7fa27f2820c/e/d005ca175296e7109b2d1fef",
+     "from": "bom/cad/tip_rack_2x15.step",
+     "part": "Tip rack 2 x 15",
+     "part_number": "P11",
+     "body": "solid",
+     "volume_mm3": 51238.0,
+     "stl_volume_mm3": 51242.5,
+     "volume_diff_pct": -0.009,
+     "bbox_mm": [
+      252.5,
+      79.5,
+      0.0,
+      272.5,
+      217.5,
+      64.7
+     ],
+     "bbox_max_diff_from_stl_mm": 0.0
+    },
+    "P12 Fit strip, tips": {
+     "url": "https://cad.onshape.com/documents/9bf19d7402129154089e77f3/w/f5cdc7608016f7fa27f2820c/e/7ecf1adc8c5ac0d732dbb0f2",
+     "from": "bom/cad/fit_strip_tip.step",
+     "part": "Fit strip, tips",
+     "part_number": "P12-tip",
+     "body": "solid",
+     "volume_mm3": 2284.4,
+     "stl_volume_mm3": 2285.3,
+     "volume_diff_pct": -0.042,
+     "bbox_mm": [
+      0.0,
+      0.0,
+      0.0,
+      63.5,
+      14.0,
+      3.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.0
+    },
+    "P19 Deck key, clip-in": {
+     "url": "https://cad.onshape.com/documents/9bf19d7402129154089e77f3/w/f5cdc7608016f7fa27f2820c/e/0171588081e775569faf2ca7",
+     "from": "bom/cad/deck_clip_key.step",
+     "part": "Deck key, clip-in",
+     "part_number": "P19",
+     "body": "solid",
+     "volume_mm3": 2938.5,
+     "stl_volume_mm3": 2938.1,
+     "volume_diff_pct": 0.015,
+     "bbox_mm": [
+      -5.75,
+      -12.4,
+      -0.0,
+      5.75,
+      12.4,
+      17.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.004
+    }
+   },
+   "assemblies": {
+    "Tip rack 2 x 15 assembly": {
+     "url": "https://cad.onshape.com/documents/9bf19d7402129154089e77f3/w/f5cdc7608016f7fa27f2820c/e/f1c0a63ded380b9d85e60e8b",
+     "instances": [
+      {
+       "part_studio": "P11 Tip rack 2 x 15",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": true
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        262.5,
+        90.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 0.0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P19 Deck key, clip-in",
+       "at_mm": [
+        262.5,
+        180.0,
+        -15.0
+       ],
+       "turned_about_z_deg": 0.0,
+       "fixed": false
+      }
+     ],
+     "found": {
+      "instances": 3,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
+      "transforms_match_plan": true,
+      "bbox_mm": [
+       252.5,
+       77.6,
+       -15.0,
+       272.5,
+       217.5,
+       64.7
+      ],
+      "bbox_max_diff_from_stls_mm": 0.004
+     }
+    }
+   }
+  },
+  "Bench cell": {
+   "url": "https://cad.onshape.com/documents/f76f6ea1c478fe643a264496/w/0aa548fcc70d19d96f4a6b71",
+   "key": "bench",
+   "part_studios": {
+    "P15 Bench cell body": {
+     "url": "https://cad.onshape.com/documents/f76f6ea1c478fe643a264496/w/0aa548fcc70d19d96f4a6b71/e/b08ce956b59ba53f2feb9205",
+     "from": "bom/cad/bench_cell_body.step",
+     "part": "Bench cell body",
+     "part_number": "P15",
+     "body": "solid",
+     "volume_mm3": 74056.7,
+     "stl_volume_mm3": 73875.1,
+     "volume_diff_pct": 0.246,
+     "bbox_mm": [
+      -33.0,
+      -33.0,
+      0.0,
+      33.0,
+      33.0,
+      90.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.063
+    },
+    "P16 Bench cell clamp": {
+     "url": "https://cad.onshape.com/documents/f76f6ea1c478fe643a264496/w/0aa548fcc70d19d96f4a6b71/e/a4d4c79984d04b388e28a9df",
+     "from": "bom/cad/bench_cell_clamp.step",
+     "part": "Bench cell clamp",
+     "part_number": "P16",
+     "body": "solid",
+     "volume_mm3": 13282.1,
+     "stl_volume_mm3": 13284.3,
+     "volume_diff_pct": -0.017,
+     "bbox_mm": [
+      -23.0,
+      -23.0,
+      -8.0,
+      23.0,
+      23.0,
+      0.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.0
+    },
+    "P17 Bench cell cover": {
+     "url": "https://cad.onshape.com/documents/f76f6ea1c478fe643a264496/w/0aa548fcc70d19d96f4a6b71/e/9a6dd8484ec450583ddcfae6",
+     "from": "bom/cad/bench_cell_cover.step",
+     "part": "Bench cell cover",
+     "part_number": "P17",
+     "body": "solid",
+     "volume_mm3": 12405.8,
+     "stl_volume_mm3": 12374.4,
+     "volume_diff_pct": 0.253,
+     "bbox_mm": [
+      -35.0,
+      -35.0,
+      86.0,
+      35.0,
+      35.0,
+      93.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.066
+    }
+   },
+   "assemblies": {
+    "Bench cell assembly": {
+     "url": "https://cad.onshape.com/documents/f76f6ea1c478fe643a264496/w/0aa548fcc70d19d96f4a6b71/e/c3359f4f600779163c4746b5",
+     "instances": [
+      {
+       "part_studio": "P15 Bench cell body",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": true
+      },
+      {
+       "part_studio": "P16 Bench cell clamp",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": false
+      },
+      {
+       "part_studio": "P17 Bench cell cover",
+       "at_mm": [
+        0,
+        0,
+        0
+       ],
+       "turned_about_z_deg": 0,
+       "fixed": false
+      }
+     ],
+     "found": {
+      "instances": 3,
+      "fixed": 1,
+      "fixed_is_base": true,
+      "mate_features": [
+       "mateGroup"
+      ],
+      "transforms_match_plan": true,
+      "bbox_mm": [
+       -35.0,
+       -35.0,
+       -8.0,
+       35.0,
+       35.0,
+       93.0
+      ],
+      "bbox_max_diff_from_stls_mm": 0.066
+     }
+    }
+   }
+  },
+  "Deck keys": {
+   "url": "https://cad.onshape.com/documents/793f71bafe8aa2234876a4d8/w/8bccea658b268dbddb31e75a",
+   "key": "keys",
+   "part_studios": {
+    "P19 Deck key, clip-in": {
+     "url": "https://cad.onshape.com/documents/793f71bafe8aa2234876a4d8/w/8bccea658b268dbddb31e75a/e/a6634ef2f1cdca4bf4ca2097",
+     "from": "bom/cad/deck_clip_key.step",
+     "part": "Deck key, clip-in",
+     "part_number": "P19",
+     "body": "solid",
+     "volume_mm3": 2938.5,
+     "stl_volume_mm3": 2938.1,
+     "volume_diff_pct": 0.015,
+     "bbox_mm": [
+      -5.75,
+      -12.4,
+      -0.0,
+      5.75,
+      12.4,
+      17.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.004
+    },
+    "P19 Deck key, line to line": {
+     "url": "https://cad.onshape.com/documents/793f71bafe8aa2234876a4d8/w/8bccea658b268dbddb31e75a/e/e1a5b7cb057cfb5f49bb7819",
+     "from": "bom/cad/deck_clip_key_0.00.step",
+     "part": "Deck key, line to line",
+     "part_number": "P19-0.00",
+     "body": "solid",
+     "volume_mm3": 2936.6,
+     "stl_volume_mm3": 2936.2,
+     "volume_diff_pct": 0.015,
+     "bbox_mm": [
+      -5.75,
+      -12.4,
+      -0.0,
+      5.75,
+      12.4,
+      17.0
+     ],
+     "bbox_max_diff_from_stl_mm": 0.004
+    }
+   },
+   "assemblies": {}
+  }
+ },
+ "summary": {
+  "documents": 8,
+  "part_studios": 26,
+  "assemblies": 8,
+  "all_solid": true,
+  "volume_diff_pct_range": [
+   -0.111,
+   0.525
+  ],
+  "bbox_max_diff_mm": 0.067,
+  "assembly_instances": 29,
+  "every_assembly_complete_and_placed": true,
+  "every_assembly_has_its_base_fixed_and_one_group": true,
+  "assembly_bbox_max_diff_mm": 0.066,
+  "bench_cell_clamp": "came in as a surface on the first import; re-imported with join adjacent surfaces, it is a solid of 13,282 mm3 (build_parts.json: 13.28 cm3). Every import now uses that option",
+  "fixing": "the first pass fixed every part, and Onshape flagged each with 'More than one part is fixed'; each assembly now has its base part fixed and one Group mate holding all its parts where they were"
+ }
+}

@@ -1352,14 +1352,15 @@ class Deck(Shot):
         plan.append(("holder", [("holder", holder, COL["pla2"])] + vials, "9-position holder: DI water and 1 M HNO₃ only", "onhand"))
         st = PL.stir_module()
         stir = []
-        for nm, y in zip(ds.STIR_NAMES, ds.STIR_Y):
+        old = ds.OLD_ONDECK  # the video (9 Nov) draws the on-deck modules of 2026-11-06, not the under-deck ones
+        for nm, y in zip(old["names"], old["y"]):
             col = {"A": COL["asw"], "B": "#ece2b4", "C": "#e6d58a", "D": "#cfe0c8"}[nm]
-            x = ds.STIR_X
+            x = old["x"]
             stir += [(f"s{nm}b", st["base"].translate((x, y, 0), inplace=False), "#3a3a3a"), (f"s{nm}f", st["fan"].translate((x, y, 0), inplace=False), "#555555"),
                      (f"s{nm}h", st["holder"].translate((x, y, 0), inplace=False), "#3a3a3a"),
-                     (f"s{nm}g", vv["glass"].translate((x, y, ds.STIR_RIM - 57), inplace=False), COL["glass"]),
-                     (f"s{nm}l", vv["liquid"].translate((x, y, ds.STIR_RIM - 57), inplace=False), col),
-                     (f"s{nm}c", sh.vial_cap_mesh.translate((x, y, ds.STIR_RIM + 15 - 0.5), inplace=False), "#e3e1da")]
+                     (f"s{nm}g", vv["glass"].translate((x, y, old["rim"] - 57), inplace=False), COL["glass"]),
+                     (f"s{nm}l", vv["liquid"].translate((x, y, old["rim"] - 57), inplace=False), col),
+                     (f"s{nm}c", sh.vial_cap_mesh.translate((x, y, old["rim"] + 15 - 0.5), inplace=False), "#e3e1da")]
         plan.append(("stirrers", stir, "Four stir modules at x 76: ASW, ASW + 0.1 and + 10 mg/L S, spare", "onhand"))
         ez = PL.ezstat_box()
         ezm = [("ez", ez["body"].translate((-60, 300, 0), inplace=False), "#2f4a6b"), ("ezf", ez["face"].translate((-60, 300, 0), inplace=False), "#1b2b3e")]

@@ -1,0 +1,971 @@
+{
+ "made_by": "make_h2d_reprint.py",
+ "request": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394126961",
+ "printer": "Bambu Lab H2D 0.2 nozzle",
+ "process": "0.10mm Standard @BBL H2D 0.2 nozzle",
+ "filament": "Bambu PETG Basic @BBL H2D 0.2 nozzle",
+ "support_settings": {
+  "enable_support": "1",
+  "support_type": "tree(auto)",
+  "support_threshold_angle": "30",
+  "support_on_build_plate_only": "0",
+  "support_top_z_distance": "0.2",
+  "support_bottom_z_distance": "0.2"
+ },
+ "plate_name": "Corrosion reprint, 0.2 mm nozzle, supports",
+ "pieces": 13,
+ "min_gap_mm": 6.0,
+ "closest_pair": [
+  "P03_lid_006_1",
+  "P03_lid_006_2"
+ ],
+ "layout_extent_mm": [
+  57.5,
+  22.5,
+  267.0,
+  130.0
+ ],
+ "footprint_area_cm2": 130.2,
+ "pauses": [
+  {
+   "pocket_top_z": 5.6,
+   "pause_before_layer_z": 5.7,
+   "parts": [
+    "lid_006",
+    "lid_008",
+    "lid_010"
+   ],
+   "pockets": 14,
+   "insert": "fourteen 4 x 2 mm magnets, two per lid, same pole up"
+  }
+ ],
+ "key_pockets_on_plate": 4,
+ "slice": {
+  "slicer_version": "02.09.01.70",
+  "time_s": 96091,
+  "time_h": 26.69,
+  "filament_g": 97.48,
+  "pause_count": 1,
+  "filament_m": 32.42,
+  "bed_type": "Textured PEI Plate",
+  "bed_temp_C": 70,
+  "nozzle_temp_C": 250,
+  "filament_map_mode": "Manual",
+  "nozzle": "left",
+  "pauses": [
+   {
+    "before_layer_z": 5.7,
+    "progress_pct": 53,
+    "elapsed_h": 14.31,
+    "remaining_h": 12.38
+   }
+  ],
+  "extrusion_xy_extent_mm": [
+   57.6,
+   22.6,
+   266.9,
+   132.6
+  ],
+  "magnet_pockets": [
+   {
+    "part": "P03_lid_006_1",
+    "pocket_xy": [
+     69.85,
+     31.08
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P03_lid_006_1",
+    "pocket_xy": [
+     80.15,
+     48.92
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P03_lid_006_2",
+    "pocket_xy": [
+     110.15,
+     48.92
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P03_lid_006_2",
+    "pocket_xy": [
+     99.85,
+     31.08
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P03_lid_006_3",
+    "pocket_xy": [
+     129.85,
+     31.08
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P03_lid_006_3",
+    "pocket_xy": [
+     140.15,
+     48.92
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P03_lid_006_4",
+    "pocket_xy": [
+     159.85,
+     31.08
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P03_lid_006_4",
+    "pocket_xy": [
+     170.15,
+     48.92
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P03_lid_006_5",
+    "pocket_xy": [
+     189.85,
+     31.08
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P03_lid_006_5",
+    "pocket_xy": [
+     200.15,
+     48.92
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P04_lid_008_1",
+    "pocket_xy": [
+     230.15,
+     48.92
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P04_lid_008_1",
+    "pocket_xy": [
+     219.85,
+     31.08
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P05_lid_010_1",
+    "pocket_xy": [
+     249.85,
+     31.08
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   },
+   {
+    "part": "P05_lid_010_1",
+    "pocket_xy": [
+     260.15,
+     48.92
+    ],
+    "nearest_extrusion_mm_at_z_5.6": 2.16,
+    "nearest_extrusion_mm_at_z_5.7": 0.0
+   }
+  ],
+  "key_pockets": [
+   {
+    "part": "P06_tray_1",
+    "pocket_xy": [
+     75.0,
+     80.0
+    ],
+    "pocket_print_z": [
+     0.0,
+     2.1
+    ],
+    "nearest_extrusion_mm_at_z_1.0": 2.75,
+    "nearest_extrusion_mm_at_z_2.3": 0.0
+   },
+   {
+    "part": "P06_tray_1",
+    "pocket_xy": [
+     150.0,
+     80.0
+    ],
+    "pocket_print_z": [
+     0.0,
+     2.1
+    ],
+    "nearest_extrusion_mm_at_z_1.0": 2.75,
+    "nearest_extrusion_mm_at_z_2.3": 0.0
+   },
+   {
+    "part": "P06_tray_1",
+    "pocket_xy": [
+     75.0,
+     125.0
+    ],
+    "pocket_print_z": [
+     0.0,
+     2.1
+    ],
+    "nearest_extrusion_mm_at_z_1.0": 2.75,
+    "nearest_extrusion_mm_at_z_2.3": 0.0
+   },
+   {
+    "part": "P06_tray_1",
+    "pocket_xy": [
+     150.0,
+     125.0
+    ],
+    "pocket_print_z": [
+     0.0,
+     2.1
+    ],
+    "nearest_extrusion_mm_at_z_1.0": 2.75,
+    "nearest_extrusion_mm_at_z_2.3": 0.0
+   }
+  ],
+  "key_fit": {
+   "method": "outer-wall toolpaths, arcs as 0.2 mm chords, offset by half their line width; A corner to opposite flat, B across two corners; medians over the layers listed",
+   "keys": {},
+   "pockets": [
+    {
+     "part": "P06_tray_1",
+     "pocket_xy": [
+      75.0,
+      80.0
+     ],
+     "layers": 19,
+     "A_mm": 6.85,
+     "B_mm": 7.564,
+     "first_layer_A_B_mm": [
+      7.151,
+      7.864
+     ],
+     "press_each_side_mm": {
+      "clip_key": {
+       "A": 0.047,
+       "B": 0.05
+      },
+      "clip_key_000": {
+       "A": -0.003,
+       "B": 0.001
+      }
+     }
+    },
+    {
+     "part": "P06_tray_1",
+     "pocket_xy": [
+      150.0,
+      80.0
+     ],
+     "layers": 19,
+     "A_mm": 6.85,
+     "B_mm": 7.564,
+     "first_layer_A_B_mm": [
+      7.151,
+      7.864
+     ],
+     "press_each_side_mm": {
+      "clip_key": {
+       "A": 0.047,
+       "B": 0.05
+      },
+      "clip_key_000": {
+       "A": -0.003,
+       "B": 0.001
+      }
+     }
+    },
+    {
+     "part": "P06_tray_1",
+     "pocket_xy": [
+      75.0,
+      125.0
+     ],
+     "layers": 19,
+     "A_mm": 6.845,
+     "B_mm": 7.564,
+     "first_layer_A_B_mm": [
+      7.151,
+      7.864
+     ],
+     "press_each_side_mm": {
+      "clip_key": {
+       "A": 0.05,
+       "B": 0.05
+      },
+      "clip_key_000": {
+       "A": -0.0,
+       "B": 0.001
+      }
+     }
+    },
+    {
+     "part": "P06_tray_1",
+     "pocket_xy": [
+      150.0,
+      125.0
+     ],
+     "layers": 19,
+     "A_mm": 6.845,
+     "B_mm": 7.564,
+     "first_layer_A_B_mm": [
+      7.151,
+      7.864
+     ],
+     "press_each_side_mm": {
+      "clip_key": {
+       "A": 0.05,
+       "B": 0.05
+      },
+      "clip_key_000": {
+       "A": -0.0,
+       "B": 0.001
+      }
+     }
+    }
+   ],
+   "keys_printed_2026_12_01": {
+    "clip_key": {
+     "keys": 12,
+     "nub_A_mm": 6.944,
+     "nub_B_mm": 7.665
+    },
+    "clip_key_000": {
+     "keys": 2,
+     "nub_A_mm": 6.844,
+     "nub_B_mm": 7.566
+    }
+   }
+  },
+  "nozzle_mm": [
+   0.2,
+   0.2
+  ],
+  "layer_height_mm": 0.1,
+  "support": {
+   "enable_support": "1",
+   "support_type": "tree(auto)",
+   "support_threshold_angle": "30",
+   "support_on_build_plate_only": "0",
+   "support_top_z_distance": "0.2",
+   "support_bottom_z_distance": "0.2"
+  },
+  "support_blocker_triangles": {
+   "P03_lid_006_4": 98,
+   "P03_lid_006_3": 98,
+   "P03_lid_006_2": 98,
+   "P03_lid_006_1": 98,
+   "P05_lid_010_1": 98,
+   "P06_tray_1": 172,
+   "P03_lid_006_5": 98,
+   "P04_lid_008_1": 98
+  },
+  "empty_pockets": [
+   {
+    "part": "P03_lid_006_1",
+    "pocket": "magnet",
+    "xy": [
+     69.85,
+     31.08
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P03_lid_006_1",
+    "pocket": "magnet",
+    "xy": [
+     80.15,
+     48.92
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P03_lid_006_2",
+    "pocket": "magnet",
+    "xy": [
+     110.15,
+     48.92
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P03_lid_006_2",
+    "pocket": "magnet",
+    "xy": [
+     99.85,
+     31.08
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P03_lid_006_3",
+    "pocket": "magnet",
+    "xy": [
+     129.85,
+     31.08
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P03_lid_006_3",
+    "pocket": "magnet",
+    "xy": [
+     140.15,
+     48.92
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P03_lid_006_4",
+    "pocket": "magnet",
+    "xy": [
+     159.85,
+     31.08
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P03_lid_006_4",
+    "pocket": "magnet",
+    "xy": [
+     170.15,
+     48.92
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P03_lid_006_5",
+    "pocket": "magnet",
+    "xy": [
+     189.85,
+     31.08
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P03_lid_006_5",
+    "pocket": "magnet",
+    "xy": [
+     200.15,
+     48.92
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P04_lid_008_1",
+    "pocket": "magnet",
+    "xy": [
+     230.15,
+     48.92
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P04_lid_008_1",
+    "pocket": "magnet",
+    "xy": [
+     219.85,
+     31.08
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P05_lid_010_1",
+    "pocket": "magnet",
+    "xy": [
+     249.85,
+     31.08
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P05_lid_010_1",
+    "pocket": "magnet",
+    "xy": [
+     260.15,
+     48.92
+    ],
+    "z": [
+     3.5,
+     5.6
+    ],
+    "layers": 21,
+    "nearest_extrusion_mm": 2.14
+   },
+   {
+    "part": "P06_tray_1",
+    "pocket": "deck key",
+    "xy": [
+     75.0,
+     80.0
+    ],
+    "z": [
+     0.0,
+     2.1
+    ],
+    "layers": 20,
+    "nearest_extrusion_mm": 2.75
+   },
+   {
+    "part": "P06_tray_1",
+    "pocket": "deck key",
+    "xy": [
+     150.0,
+     80.0
+    ],
+    "z": [
+     0.0,
+     2.1
+    ],
+    "layers": 20,
+    "nearest_extrusion_mm": 2.75
+   },
+   {
+    "part": "P06_tray_1",
+    "pocket": "deck key",
+    "xy": [
+     75.0,
+     125.0
+    ],
+    "z": [
+     0.0,
+     2.1
+    ],
+    "layers": 20,
+    "nearest_extrusion_mm": 2.75
+   },
+   {
+    "part": "P06_tray_1",
+    "pocket": "deck key",
+    "xy": [
+     150.0,
+     125.0
+    ],
+    "z": [
+     0.0,
+     2.1
+    ],
+    "layers": 20,
+    "nearest_extrusion_mm": 2.75
+   }
+  ],
+  "supports_by_part": {
+   "P06_tray_1": {
+    "toolpath_m": 28.2,
+    "z_mm": [
+     0.1,
+     4.8
+    ],
+    "plan_area_cm2": 8.0
+   },
+   "P02_carrier_3": {
+    "toolpath_m": 2.35,
+    "z_mm": [
+     0.1,
+     2.8
+    ],
+    "plan_area_cm2": 0.8
+   },
+   "P02_carrier_2": {
+    "toolpath_m": 2.35,
+    "z_mm": [
+     0.1,
+     2.8
+    ],
+    "plan_area_cm2": 0.8
+   },
+   "P02_carrier_1": {
+    "toolpath_m": 2.35,
+    "z_mm": [
+     0.1,
+     2.8
+    ],
+    "plan_area_cm2": 0.8
+   },
+   "P01_cap_1": {
+    "toolpath_m": 7.81,
+    "z_mm": [
+     0.1,
+     7.1
+    ],
+    "plan_area_cm2": 1.8
+   },
+   "P01_cap_2": {
+    "toolpath_m": 7.81,
+    "z_mm": [
+     0.1,
+     7.1
+    ],
+    "plan_area_cm2": 1.8
+   },
+   "P05_lid_010_1": {
+    "toolpath_m": 1.06,
+    "z_mm": [
+     0.1,
+     1.2
+    ],
+    "plan_area_cm2": 0.5
+   },
+   "P04_lid_008_1": {
+    "toolpath_m": 0.81,
+    "z_mm": [
+     0.1,
+     1.2
+    ],
+    "plan_area_cm2": 0.4
+   },
+   "P03_lid_006_5": {
+    "toolpath_m": 0.6,
+    "z_mm": [
+     0.1,
+     1.2
+    ],
+    "plan_area_cm2": 0.3
+   },
+   "P03_lid_006_4": {
+    "toolpath_m": 0.6,
+    "z_mm": [
+     0.1,
+     1.2
+    ],
+    "plan_area_cm2": 0.3
+   },
+   "P03_lid_006_3": {
+    "toolpath_m": 0.6,
+    "z_mm": [
+     0.1,
+     1.2
+    ],
+    "plan_area_cm2": 0.3
+   },
+   "P03_lid_006_2": {
+    "toolpath_m": 0.59,
+    "z_mm": [
+     0.1,
+     1.2
+    ],
+    "plan_area_cm2": 0.3
+   },
+   "P03_lid_006_1": {
+    "toolpath_m": 0.59,
+    "z_mm": [
+     0.1,
+     1.2
+    ],
+    "plan_area_cm2": 0.3
+   }
+  },
+  "tube_holes": []
+ },
+ "parts": [
+  {
+   "bom": "P03",
+   "part": "Well lid v2, AS568-006",
+   "qty": 5,
+   "infill": "100%",
+   "on_the_bed": "bottom face down; two magnets at the pause",
+   "volume_cm3": 25.09
+  },
+  {
+   "bom": "P04",
+   "part": "Well lid v2, AS568-008",
+   "qty": 1,
+   "infill": "100%",
+   "on_the_bed": "bottom face down; two magnets at the pause",
+   "volume_cm3": 4.99
+  },
+  {
+   "bom": "P05",
+   "part": "Well lid v2, AS568-010",
+   "qty": 1,
+   "infill": "100%",
+   "on_the_bed": "bottom face down; two magnets at the pause",
+   "volume_cm3": 4.95
+  },
+  {
+   "bom": "P06",
+   "part": "Coupon tray",
+   "qty": 1,
+   "infill": "15% (profile)",
+   "on_the_bed": "pockets up",
+   "volume_cm3": 109.96
+  },
+  {
+   "bom": "P01",
+   "part": "Electrode cap",
+   "qty": 2,
+   "infill": "100%",
+   "on_the_bed": "skirt down",
+   "volume_cm3": 13.38
+  },
+  {
+   "bom": "P02",
+   "part": "Electrode carrier",
+   "qty": 3,
+   "infill": "100%",
+   "on_the_bed": "turned over: plug on the bed, legs up",
+   "volume_cm3": 0.41
+  }
+ ],
+ "placements": [
+  {
+   "name": "P03_lid_006_1",
+   "centre_xy": [
+    75,
+    40
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    24.0,
+    35.0
+   ],
+   "height_mm": 10.0
+  },
+  {
+   "name": "P03_lid_006_2",
+   "centre_xy": [
+    105,
+    40
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    24.0,
+    35.0
+   ],
+   "height_mm": 10.0
+  },
+  {
+   "name": "P03_lid_006_3",
+   "centre_xy": [
+    135,
+    40
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    24.0,
+    35.0
+   ],
+   "height_mm": 10.0
+  },
+  {
+   "name": "P03_lid_006_4",
+   "centre_xy": [
+    165,
+    40
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    24.0,
+    35.0
+   ],
+   "height_mm": 10.0
+  },
+  {
+   "name": "P03_lid_006_5",
+   "centre_xy": [
+    195,
+    40
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    24.0,
+    35.0
+   ],
+   "height_mm": 10.0
+  },
+  {
+   "name": "P04_lid_008_1",
+   "centre_xy": [
+    225,
+    40
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    24.0,
+    35.0
+   ],
+   "height_mm": 10.0
+  },
+  {
+   "name": "P05_lid_010_1",
+   "centre_xy": [
+    255,
+    40
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    24.0,
+    35.0
+   ],
+   "height_mm": 10.0
+  },
+  {
+   "name": "P06_tray_1",
+   "centre_xy": [
+    110,
+    102.5
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    105.0,
+    55.0
+   ],
+   "height_mm": 21.5
+  },
+  {
+   "name": "P01_cap_1",
+   "centre_xy": [
+    205,
+    90
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    27.97,
+    27.99
+   ],
+   "height_mm": 15.37
+  },
+  {
+   "name": "P01_cap_2",
+   "centre_xy": [
+    240,
+    90
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    27.97,
+    27.99
+   ],
+   "height_mm": 15.37
+  },
+  {
+   "name": "P02_carrier_1",
+   "centre_xy": [
+    200,
+    125
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    7.59,
+    7.6
+   ],
+   "height_mm": 11.1
+  },
+  {
+   "name": "P02_carrier_2",
+   "centre_xy": [
+    215,
+    125
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    7.59,
+    7.6
+   ],
+   "height_mm": 11.1
+  },
+  {
+   "name": "P02_carrier_3",
+   "centre_xy": [
+    230,
+    125
+   ],
+   "rot_z": 0,
+   "footprint_mm": [
+    7.59,
+    7.6
+   ],
+   "height_mm": 11.1
+  }
+ ]
+}

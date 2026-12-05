@@ -1,0 +1,76 @@
+{
+ "total_s": 335.2,
+ "fps": 30,
+ "chapters": [
+  {
+   "chapter": "title",
+   "start_s": 0.0,
+   "frames": 210
+  },
+  {
+   "chapter": "1  the whole setup",
+   "start_s": 7.0,
+   "frames": 810
+  },
+  {
+   "chapter": "2  what one spot does",
+   "start_s": 34.0,
+   "frames": 420
+  },
+  {
+   "chapter": "3  the printed parts",
+   "start_s": 48.0,
+   "frames": 570
+  },
+  {
+   "chapter": "4  a well lid",
+   "start_s": 67.0,
+   "frames": 465
+  },
+  {
+   "chapter": "5  the electrode cap",
+   "start_s": 82.5,
+   "frames": 930
+  },
+  {
+   "chapter": "6  the coupon tray",
+   "start_s": 113.5,
+   "frames": 990
+  },
+  {
+   "chapter": "7  the deck keys",
+   "start_s": 146.5,
+   "frames": 510
+  },
+  {
+   "chapter": "8  the stir modules",
+   "start_s": 163.5,
+   "frames": 600
+  },
+  {
+   "chapter": "9  setting up the deck",
+   "start_s": 183.5,
+   "frames": 1140
+  },
+  {
+   "chapter": "10  wiring the EZstat-Pro",
+   "start_s": 221.5,
+   "frames": 450
+  },
+  {
+   "chapter": "11  one spot, step by step",
+   "start_s": 236.5,
+   "frames": 1940
+  },
+  {
+   "chapter": "12  the bench cell",
+   "start_s": 301.2,
+   "frames": 480
+  },
+  {
+   "chapter": "13  what's next",
+   "start_s": 317.2,
+   "frames": 540
+  }
+ ]
+}

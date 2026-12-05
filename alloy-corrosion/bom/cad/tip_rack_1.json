@@ -407,6 +407,14 @@
      [
       262.5,
       225.0
+     ],
+     [
+      187.5,
+      270.0
+     ],
+     [
+      262.5,
+      270.0
      ]
     ],
     "pockets_land_at": [
@@ -417,6 +425,14 @@
      [
       262.45,
       223.13
+     ],
+     [
+      187.45,
+      268.13
+     ],
+     [
+      262.45,
+      268.13
      ]
     ]
    },
@@ -429,6 +445,14 @@
      [
       87.5,
       225.0
+     ],
+     [
+      37.5,
+      270.0
+     ],
+     [
+      87.5,
+      270.0
      ]
     ],
     "pockets_land_at": [
@@ -439,6 +463,14 @@
      [
       87.45,
       223.13
+     ],
+     [
+      37.45,
+      268.13
+     ],
+     [
+      87.45,
+      268.13
      ]
     ]
    },
@@ -554,25 +586,25 @@
      54.0
     ],
     "tip_waste": [
-     385.0,
-     150.0
+     387.5,
+     135.0
     ],
     "stirred_vials": {
      "A": [
-      76.0,
-      45.0
+      75.0,
+      22.5
      ],
      "B": [
-      76.0,
-      90.0
+      75.0,
+      67.5
      ],
      "C": [
-      76.0,
-      135.0
+      75.0,
+      112.5
      ],
      "D": [
-      76.0,
-      180.0
+      75.0,
+      157.5
      ]
     },
     "tip_rack_2": {
@@ -635,25 +667,25 @@
      52.13
     ],
     "tip_waste": [
-     384.95,
-     148.13
+     387.45,
+     133.13
     ],
     "stirred_vials": {
      "A": [
       74.95,
-      43.13
+      20.63
      ],
      "B": [
       74.95,
-      88.13
+      65.63
      ],
      "C": [
       74.95,
-      133.13
+      110.63
      ],
      "D": [
       74.95,
-      178.13
+      155.63
      ]
     },
     "tip_rack_2": {
@@ -693,23 +725,18 @@
     }
    },
    "rigid_head_problems": [],
-   "staged_fills": {
-    "fills": 24,
-    "fills_passing": 24,
-    "worst_tip": {
-     "closest_mm": 32.1,
-     "move": "pick up tip",
-     "capped_vial": "A"
-    },
-    "worst_carried_cap": {
-     "closest_mm": 34.0,
-     "move": "dispense S1 #1",
-     "capped_vial": "A"
+   "stirrer_checks": {
+    "problems": 0,
+    "slots": [],
+    "footprints": [],
+    "low_head": [],
+    "travel": {
+     "tip_end_at_travel_z": 87.0,
+     "over_a_stirred_cap_mm": 34.0,
+     "over_a_holder_cap_mm": 16.0,
+     "over_the_old_on_deck_cap_mm": 4.4,
+     "note": "model heights. The old on-deck module's 4.4 mm proved too little on 2026-11-05 (the tip didn't clear its cap), hence that deck's staging move. A stirred cap now sits 18 mm below the holder's."
     }
-   },
-   "unstaged_fills": {
-    "fills": 24,
-    "fills_passing": 3
    }
   }
  }

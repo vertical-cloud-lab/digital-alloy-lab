@@ -22,24 +22,35 @@ HERE = Path(__file__).resolve().parent
 BOM = HERE.parent / "bom" / "bom.csv"
 
 # Corrosion rows to order now, and why some aren't.
-ORDER = ["B01", "B02", "B03", "B04", "B06", "B07", "B08", "B09", "B10", "B11", "B12", "B14", "B15", "B16",
-         "B17", "B19", "B20", "B21", "B22", "B26", "B29", "B36", "B38", "B39", "B40", "B41", "B43", "B44",
-         "B45", "B46", "B47"]
+ORDER = ["B01", "B02", "B03", "B04", "B06", "B07", "B08", "B10", "B11", "B12", "B14", "B15", "B16",
+         "B17", "B19", "B20", "B21", "B22", "B26", "B30", "B36", "B38", "B39", "B40", "B41", "B43", "B44",
+         "B45", "B46"]
 COVERED = {  # the stirrer order (ME 13518) already brought the same part
-    "B13": "same insert as the stirrer BOM's item 11 (100 from ME order 13518): the cell takes 12, three more stirrers 12",
+    "B13": "same insert as the stirrer BOM's item 11 (100 from ME order 13518): the cell takes 12, three more under-deck stirrers 18",
     "B18": "JST-XH 4-pin pairs come with the stirrer BOM's item 9 (10 pairs, ME order 13518): the tray takes 2, three more stirrers 3",
 }
-CHECK_STOCK = {"B34": "filament: about 0.42 kg of PLA for the corrosion plates (bom/a1-mini) and 0.1 kg of PETG for the stirrer parts"}
+ON_HAND = {  # the lab already has these (Ben on #264, 2026-11-16 and 2026-11-17)
+    "B09": "steel discs: the capper's own; the electrode cap's 25.4 x 0.5 mm recess is the vial cap's",
+    "B31": "polishing pad for the 1 um diamond: the lab's Mark V MCR12 micro rayon cloths, 12 in PSA",
+    "B33": "polishing pad for the final polish: the same Mark V MCR12 cloths, with the lab's 0.1 um diamond (6 cloths for copper's three alloys)",
+    "B47": "#46 drill: BYU's Prototyping lab",
+    "B48": "7 mm or 1/4 in end mill for facing the lid's counterbore ceiling: BYU's Prototyping lab",
+}
+CHECK_STOCK = {"B34": "filament: PETG since 2026-12-01, 381 g for the H2D plate (430 g on the A1 mini plates), plus one more under-deck stirrer set"}
 LEFT_OUT = {
     "B23": "potentiostat: the EZstat-Pro is set up", "B24": "potentiostat box", "B25": "potentiostat",
     "B27": "potentiostat", "B28": "potentiostat adapter", "B35": "tips: enough on hand for a few tests",
-    "B05": "fallback O-ring cap only", "B30": "optional polish", "B31": "optional polish", "B32": "optional polish",
-    "B33": "optional polish", "B37": "aluminium only: add it if the aluminium shakedown runs too",
-    "B42": "only if the ICP lab won't dilute into its own tubes", "B48": "optional: only if the lid's bridged ceiling is rough",
+    "B05": "fallback O-ring cap only",
+    "B29": "0.1 um diamond film: optional; copper's polish ends on the lab's 0.1 um diamond on a Mark V cloth (copper/protocol.md section 1)",
+    "B32": "colloidal silica: optional (Ben, 2026-11-17); copper's polish ends on the lab's 0.1 um diamond instead (copper/protocol.md section 1)",
+    "B37": "aluminium only: add it if the aluminium shakedown runs too",
+    "B42": "only if the ICP lab won't dilute into its own tubes",
 }
 
-# Stirrer rows: four compact stirrers need these beyond ME order 13518 (byu-vcl#269 README,
+# Stirrer rows: four stirrers need these beyond ME order 13518 (byu-vcl#269 README,
 # "Four stirrers on one Uno"). One stirrer is built; 13518 had two fans and one 10 ft cable.
+# Since 2026-12-01 the stirrers are byu-vcl#348's under-deck modules: each takes 2 x M3 x 16 and 2 x M3 x 12,
+# and 13518's screw kit has 15 of each length, so the second kit (ST3, $9.99) is off the list. Count the kit first.
 STIR = [
     {"id": "ST1", "item": "Fan, Orion OD4010-12HSS, 40 x 40 x 10.5 mm, 12 V, 2-wire", "qty": 3, "unit": 7.43,
      "vendor": "Amazon", "part": "B00JJ402HY", "url": "https://www.amazon.com/dp/B00JJ402HY",
@@ -47,9 +58,6 @@ STIR = [
     {"id": "ST2", "item": "Cable, 22 AWG, 4 conductors, stranded, 10 ft", "qty": 1, "unit": 7.99,
      "vendor": "Amazon", "part": "B0BVQ7ZNCQ", "url": "https://www.amazon.com/dp/B0BVQ7ZNCQ",
      "notes": "about 1.5 m per stirrer; with what is left of 13518's pack this covers B, C and D. Buy two if the route is longer"},
-    {"id": "ST3", "item": "Socket head screw kit, M3, 304 stainless, 6-30 mm, 540 pcs", "qty": 1, "unit": 9.99,
-     "vendor": "Amazon", "part": "B0D4L6QRZB", "url": "https://www.amazon.com/dp/B0D4L6QRZB",
-     "notes": "four stirrers take 16 x M3 x 20 and the first kit has 15; stainless, because the magnets catch on steel"},
     {"id": "ST4", "item": "Capacitor kit, 1206 chip, 16 values (100 nF for the Hall sensor)", "qty": 1, "unit": 6.99,
      "vendor": "Amazon", "part": "B06XDHC93D", "url": "https://www.amazon.com/dp/B06XDHC93D",
      "notes": "only if the stirrer BOM's item 13 hasn't been ordered: it came after ME order 13518"},
@@ -86,18 +94,20 @@ def main():
         by_vendor[r["vendor"]] += r["price_usd"]
     quotes = [f'{r["id"]} {r["item"][:50]}' for r in out if r["price_usd"] is None]
     totals = {
-        "price_seen": "2026-10-19 (stirrer item 13: 2026-10-29); before shipping and tax",
+        "price_seen": "2026-10-19 (stirrer item 13: 2026-10-29; B36, B39 and B41: 2026-11-16, from Ben; B19: quoted 2026-11-19); before shipping and tax",
         "rows": len(out),
         "priced_rows": len(priced),
         "unpriced_or_quote": quotes,
         "corrosion_usd": round(sum(r["price_usd"] for r in priced if r["for"] == "corrosion"), 2),
-        "of_which_B19_reference_placeholder_usd": 261.0,
+        "of_which_B19_reference_quoted_usd": 235.0,
+        "B19_shipping_usd_not_counted": 15.0,
         "stirrers_usd": round(sum(r["price_usd"] for r in priced if r["for"] == "stirrers"), 2),
         "stirrers_without_ST4_usd": round(sum(r["price_usd"] for r in priced if r["for"] == "stirrers" and r["id"] != "ST4"), 2),
         "total_usd": round(sum(r["price_usd"] for r in priced), 2),
         "by_vendor_usd": {k: round(v, 2) for k, v in sorted(by_vendor.items(), key=lambda kv: -kv[1])},
         "optional_stirrer_usd": round(sum(s["qty"] * s["unit"] for s in STIR_OPTIONAL), 2),
         "covered_by_stirrer_order": COVERED,
+        "on_hand": ON_HAND,
         "check_stock": CHECK_STOCK,
         "left_out": LEFT_OUT,
     }

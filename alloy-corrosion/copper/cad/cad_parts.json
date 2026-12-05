@@ -414,7 +414,7 @@
    170.0,
    220.0,
    275.0,
-   260.0
+   275.0
   ],
   "tray_top": 21.5,
   "face_z": 22.0,
@@ -579,7 +579,7 @@
   },
   "coupon_tray": {
    "frame": "D",
-   "what": "printed tray, 105 x 40 x 21.5 mm, four stations, two deck-key pockets underneath",
+   "what": "printed tray, 105 x 55 x 21.5 mm, four stations, four deck-key pockets underneath",
    "step": "coupon_tray.step",
    "stl": "coupon_tray.stl"
   },
