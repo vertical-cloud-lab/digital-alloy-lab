@@ -427,7 +427,7 @@
    "where": "bench, then the VLM tray",
    "interval": "once",
    "air": false,
-   "minutes": 647,
+   "minutes": 667,
    "steps": [
     {
      "id": "A2.1",
@@ -2339,6 +2339,16 @@
     {
      "id": "A2.57",
      "op": "A2",
+     "step": "Door balance, slid on along the hinge axis from each end: cranks screwed and doweled to the door's end faces, the right shaft and the left arbor, springs (fixed ends in the right housing and the left seat), covers, the right housing on the chamber's right side face, its facings, disc springs and lock nut; then set the friction to 1.1 N m (6.6-13.7 N to start the door at its handle) and check the door stays put at 10, 45 and 90 deg",
+     "do": "place",
+     "minutes": 20,
+     "note": "each side's parts are one compound in the model (left and right together), so there is no path check",
+     "status": "-",
+     "detail": "placed by hand or welded on; no path check"
+    },
+    {
+     "id": "A2.58",
+     "op": "A2",
      "step": "Optics bridge posts on the base plate",
      "do": "place",
      "minutes": 4,
@@ -2348,7 +2358,7 @@
      "clearance": 0.3
     },
     {
-     "id": "A2.58",
+     "id": "A2.59",
      "op": "A2",
      "step": "Optics-post base screws, 2 x M6 up into each post from under the base plate",
      "do": "screws",
@@ -2457,7 +2467,7 @@
      ]
     },
     {
-     "id": "A2.59",
+     "id": "A2.60",
      "op": "A2",
      "step": "Optics bridge onto the posts",
      "do": "place",
@@ -2468,7 +2478,7 @@
      "clearance": 0.3
     },
     {
-     "id": "A2.60",
+     "id": "A2.61",
      "op": "A2",
      "step": "Optics-bridge screws, 2 x M6 x 35 down into each post",
      "do": "screws",
@@ -2561,7 +2571,7 @@
      ]
     },
     {
-     "id": "A2.61",
+     "id": "A2.62",
      "op": "A2",
      "step": "f-theta adapter ring under the bridge, galvo riser and galvo on the bridge (checked as one group along y)",
      "do": "place",
@@ -2572,7 +2582,7 @@
      "clearance": 1.15
     },
     {
-     "id": "A2.62",
+     "id": "A2.63",
      "op": "A2",
      "step": "f-theta lens threaded up into its adapter ring from under the bridge",
      "do": "place",
@@ -2583,7 +2593,7 @@
      "clearance": null
     },
     {
-     "id": "A2.63",
+     "id": "A2.64",
      "op": "A2",
      "step": "Beam tube, shutter, collimator, fiber",
      "do": "place",
@@ -2594,7 +2604,7 @@
      "clearance": 0.0
     },
     {
-     "id": "A2.64",
+     "id": "A2.65",
      "op": "A2",
      "step": "Laser guard: frame, panels, door rail, sliding door, lock",
      "do": "place",
@@ -2605,7 +2615,7 @@
      "clearance": null
     },
     {
-     "id": "A2.65",
+     "id": "A2.66",
      "op": "A2",
      "step": "Rack frame, units, panels, operator panel",
      "do": "place",
@@ -2615,7 +2625,7 @@
      "detail": "placed by hand or welded on; no path check"
     },
     {
-     "id": "A2.66",
+     "id": "A2.67",
      "op": "A2",
      "step": "Gas module base and units",
      "do": "place",
@@ -2625,7 +2635,7 @@
      "detail": "placed by hand or welded on; no path check"
     },
     {
-     "id": "A2.67",
+     "id": "A2.68",
      "op": "A2",
      "step": "Vacuum valve, hoses, argon and O2 lines",
      "do": "place",
@@ -2635,7 +2645,7 @@
      "detail": "placed by hand or welded on; no path check"
     },
     {
-     "id": "A2.68",
+     "id": "A2.69",
      "op": "A2",
      "step": "Tray dock and umbilicals",
      "do": "place",
@@ -2645,7 +2655,7 @@
      "detail": "placed by hand or welded on; no path check"
     },
     {
-     "id": "A2.69",
+     "id": "A2.70",
      "op": "A2",
      "step": "Leak check: rate of rise from <= 1 mbar and O2 drift over 1 h at +20 mbar argon (pain-points P27)",
      "do": "note",

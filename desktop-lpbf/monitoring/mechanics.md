@@ -60,7 +60,7 @@ name says "envelope".
    - **How it comes out:** a person pulls a knob in front of the chamber 10 mm to the left; the valve rides on the tube. The tube's
      end is then 5.0 mm behind the liner's outer face. M3.6–M3.8 pass on M50, S25 and L75 (operations.md), with the pulled tube
      left in the left liner's check; pulled only 0.5 mm, the liner fails on it. The robot's left liner passes on M50 (robot-ops.md).
-   - **The slide's clip** now stops 0.5 mm above the liner's bottom edge. It hung 2 mm below it and met the dropped door.
+   - **The slide's clip** now stops 0.5 mm above the liner's bottom edge. It hung 2 mm below it and met the open door (95°).
    - **Interference** (M50, 349 parts: the channel, the stop bracket, the sleeve and the rod and knob are new): 0 in the six
      states and the eight sweeps, and every sweep's tightest gap as before
      ([`interference-monitoring-M50-M-item16.md`](../analysis/out/monitoring/mech/interference-monitoring-M50-M-item16.md);

@@ -12,6 +12,16 @@ decisions.md item 16 asked for two fixes to the monitoring hardware (`LPBF_MONIT
 [`results-S25-monitoring-item16.md`](analysis/out/ops/results-S25-monitoring-item16.md),
 [`results-L75-monitoring-item16.md`](analysis/out/ops/results-L75-monitoring-item16.md); the fold's full runs,
 `results-*-monitoring.md`, are kept as they were).
+
+**On the merged model, with item 11's door balance as well** (re-run 2026-12-05, 23:10–23:30 UTC): the three runs above give the
+same result in every step as before the merge. The whole M50 catalogue gives the fold's result in every step, with and without
+the monitoring hardware: 99 pass, 1 warn, 23 fail without it
+([`results-M50-items11-16.md`](analysis/out/ops/results-M50-items11-16.md), against the fold's
+[`results-M50.md`](analysis/out/ops/results-M50.md)), and 101 pass, 1 warn, 23 fail with it
+([`results-M50-monitoring-item16-full.md`](analysis/out/ops/results-M50-monitoring-item16-full.md)). Item 11 adds one assembly
+step, A2.57: the door balance slid onto the hinge axis from each end and its friction set to 1.1 N·m (6.6–13.7 N to start the
+door at its handle). It has no path check, because each of its parts is drawn as one piece for both ends of the axis. None of the
+balance's parts is in any other step's blockers or tightest gaps.
 - **The LW purge tube pinned the left liner (M3.6 failed after 2 mm).** It is now a straight 1/8 in. tube along the wall's normal,
   through a bored-through fitting with an O-ring sliding seal, the wall's Ø4 passage and the liner's Ø5 hole
   (`cad/monitoring_parts.py`, `PURGE`). Its open end sits 2.5 mm in front of the clip, in the plenum of a 0.5 mm sheet channel
@@ -30,7 +40,7 @@ decisions.md item 16 asked for two fixes to the monitoring hardware (`LPBF_MONIT
   - M3.12 (a note): the liners go back in, then the knob is pushed back to the stop. That way in is M3.7's path reversed, which M3.7
     checked with the left liner in place.
   The default catalogue doesn't have these steps, and nothing in it uses `stay`, so its results don't change.
-- **Then the left liner came out as far as the dropped door, and stopped there.** The cover-slide clip hung 2 mm below the liner's
+- **Then the left liner came out as far as the open door, and stopped there.** The cover-slide clip hung 2 mm below the liner's
   bottom edge. Once the tube no longer stopped the liner at 2 mm, its edge met the door's top 146 mm along the way out. The clip
   now stops 0.5 mm above the liner's edge (the slide's own bottom is 1 mm above it), and **M3.8 passes at 0.36 mm**, the same as
   the right liner.

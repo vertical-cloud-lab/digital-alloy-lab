@@ -414,5 +414,118 @@
     }
    }
   }
- ]
+ ],
+ "chamber_flow": {
+  "source": "analysis/out/monitoring/plume/particles.json",
+  "cases": [
+   {
+    "case": "p200",
+    "lw_purge_lpm": 0.0,
+    "bed_lpm": 200.0,
+    "upper_lpm": 40.0,
+    "iterations": 800.0,
+    "z1": 2.195,
+    "z3": 2.95,
+    "z3_min": 2.597,
+    "z3_max": 3.326,
+    "z10": 2.336,
+    "under_laser_slide": 0.455,
+    "at_lw_slide": 0.015,
+    "z1_vs_off_pct": 0.0,
+    "z3_vs_off_pct": 0.0,
+    "z10_vs_off_pct": 0.0,
+    "under_laser_slide_vs_off_pct": 0.0
+   },
+   {
+    "case": "p200_lw1",
+    "lw_purge_lpm": 1.0,
+    "bed_lpm": 200.0,
+    "upper_lpm": 40.0,
+    "iterations": 200.0,
+    "z1": 2.188,
+    "z3": 2.943,
+    "z3_min": 2.596,
+    "z3_max": 3.324,
+    "z10": 2.334,
+    "under_laser_slide": 0.474,
+    "at_lw_slide": 0.216,
+    "z1_vs_off_pct": -0.32,
+    "z3_vs_off_pct": -0.24,
+    "z10_vs_off_pct": -0.09,
+    "under_laser_slide_vs_off_pct": 4.18
+   },
+   {
+    "case": "p200_lw3",
+    "lw_purge_lpm": 3.0,
+    "bed_lpm": 200.0,
+    "upper_lpm": 40.0,
+    "iterations": 400.0,
+    "z1": 2.194,
+    "z3": 2.948,
+    "z3_min": 2.602,
+    "z3_max": 3.328,
+    "z10": 2.324,
+    "under_laser_slide": 0.361,
+    "at_lw_slide": 0.819,
+    "z1_vs_off_pct": -0.05,
+    "z3_vs_off_pct": -0.07,
+    "z10_vs_off_pct": -0.51,
+    "under_laser_slide_vs_off_pct": -20.66
+   }
+  ],
+  "momentum": [
+   {
+    "Q_lpm": 1.0,
+    "nozzle": "bent tube, flattened tip (old)",
+    "U0": 20.15,
+    "momentum_flux_mN": 0.544
+   },
+   {
+    "Q_lpm": 1.0,
+    "nozzle": "straight tube, slit fan (not drawn)",
+    "U0": 60.46,
+    "momentum_flux_mN": 1.6324
+   },
+   {
+    "Q_lpm": 1.0,
+    "nozzle": "straight tube into the clip's channel (drawn)",
+    "U0": 0.48,
+    "momentum_flux_mN": 0.013
+   },
+   {
+    "Q_lpm": 1.0,
+    "nozzle": "CFD's slot (plume.md 1.2)",
+    "U0": 0.51,
+    "momentum_flux_mN": 0.0138
+   },
+   {
+    "Q_lpm": 3.0,
+    "nozzle": "bent tube, flattened tip (old)",
+    "U0": 60.46,
+    "momentum_flux_mN": 4.8973
+   },
+   {
+    "Q_lpm": 3.0,
+    "nozzle": "straight tube, slit fan (not drawn)",
+    "U0": 181.37,
+    "momentum_flux_mN": 14.691
+   },
+   {
+    "Q_lpm": 3.0,
+    "nozzle": "straight tube into the clip's channel (drawn)",
+    "U0": 1.45,
+    "momentum_flux_mN": 0.1174
+   },
+   {
+    "Q_lpm": 3.0,
+    "nozzle": "CFD's slot (plume.md 1.2)",
+    "U0": 1.52,
+    "momentum_flux_mN": 0.1231
+   }
+  ],
+  "share_of_chamber_flow_pct": [
+   0.42,
+   1.25
+  ]
+ }
 }

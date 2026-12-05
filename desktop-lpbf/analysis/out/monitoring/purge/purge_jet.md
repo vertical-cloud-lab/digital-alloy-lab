@@ -39,3 +39,18 @@ Nozzles:
 - **CFD's slot (plume.md 1.2)**: 1.5 x 22 mm slot in the recess's top face, next to the slide, blowing down across it
 
 CFD reference: plume.md 1.2: gas 1 mm off the slide 0.22 m/s at 1 L/min, 0.82 m/s at 3 L/min; condensate in front of the slide 13x lower at 1 L/min, 45x at 3 L/min.
+
+## Against the chamber's gas flow (gas-flow.md)
+
+The aim is unchanged: like the bent tube, the drawn channel blows down across the slide, parallel to its face. Where it blows from is now the slot plume.md's CFD modelled, and that CFD ran it inside gas-flow.md's recommended layout (200 + 40 L/min, screens in both slots), with the purge off and on (`analysis/out/monitoring/plume/particles.json`; read here, not re-computed):
+
+| CFD case | LW purge | Over the Ø75 plate at 1 / 3 / 10 mm (m/s) | At 3 mm, min–max | Under the laser's slide, z 121 (m/s) | At the LW slide (m/s) |
+|---|---:|---|---|---:|---:|
+| `p200` (800 iterations) | 0 L/min | 2.195 / 2.95 / 2.336 (+0.0 / +0.0 / +0.0 %) | 2.597–3.326 | 0.455 (+0 %) | 0.015 |
+| `p200_lw1` (200 iterations) | 1 L/min | 2.188 / 2.943 / 2.334 (-0.3 / -0.2 / -0.1 %) | 2.596–3.324 | 0.474 (+4 %) | 0.216 |
+| `p200_lw3` (400 iterations) | 3 L/min | 2.194 / 2.948 / 2.324 (-0.1 / -0.1 / -0.5 %) | 2.602–3.328 | 0.361 (-21 %) | 0.819 |
+
+- **Over the plate, which is what gas-flow.md is about, the purge changes nothing:** within 0.5 % at 1, 3 and 10 mm, inside the 0.5 % the probe over the plate held over each case's last iterations (plume.md §1.1).
+- **Under the laser's cover slide** the slow region moves +4 % at 1 L/min and -21 % at 3 L/min: not monotonic in the purge, so it is the upper vortex wandering (gas-flow.md: ±25 % over a run's last iterations, §0.7; read it as ±20 % between re-runs, §8), not the purge.
+- **The flow is 0.42–1.25 % of the chamber's 240 L/min**, taken from the loop after its HEPA filter (plume.md §4.5), so the blower (G4) and the outlet are sized as they were.
+- **Momentum at the exit:** the drawn channel puts out 0.013 and 0.117 mN at 1 and 3 L/min, the CFD's slot 0.0138 and 0.123 mN; the bent tube's flattened tip put out 0.544 and 4.9 mN, 42x the channel's. So the change, if anything, disturbs the chamber less.

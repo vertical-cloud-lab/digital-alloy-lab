@@ -5,6 +5,12 @@ on 2026-12-05 (`e9f284c`, `0564a2c`). PR 270 touches no model or analysis file. 
 the CAD model, part by part, and what each re-run check gave before and after. Every table beside it is generated; the commands
 are at the end.
 
+**Later the same day, items 11 and 16 were decided and drawn** ([`decisions.md`](../../../../decisions.md)): the door's balance
+springs and friction pack, and the left-wall purge tube withdrawn from outside. The side camera's hood is unchanged: the recoater
+feedthrough now leaves under the camera. The door finding (§3) and the two failing monitoring-hardware steps (§3a) are fixed
+there. The tables below are the fold's own results and are left as they were. With the monitoring hardware on, two steps now come
+before the left liner (the tube pulled out), so the step §3a calls M3.6 is M3.8.
+
 ## 1. What moved
 
 The model was recorded before the merge and after it, one row per part: name, bounding box, centre, volume, mass, material and
