@@ -1,6 +1,6 @@
 # Atomizer SOP
 
-**AMAZEMET rePowder ultrasonic atomizer, 154 CB** · Revision 2026-12-04 ·
+**AMAZEMET rePowder ultrasonic atomizer, 154 CB** · Revision 2026-12-05 ·
 Printable copy: [`atomizer-sop.pdf`](atomizer-sop.pdf)
 
 ## How to use this SOP
@@ -46,11 +46,11 @@ Printable copy: [`atomizer-sop.pdf`](atomizer-sop.pdf)
 *Figure 2. Furnace keypad (`KEYPAD`). The five blank keys under the screen do what the screen
 shows above them: Temp −, Temp +, Prog −, Prog +, Prog. Setup.*
 
-![Figure 3. Touchscreen main page (SCREEN), with close-ups of its left half (A) and right half (B).](img/fig3-touchscreen-main.jpg)
+![Figure 3. Touchscreen main page (SCREEN), with close-ups of its left half (A) and right half (B).](img/fig3-touchscreen-main.png)
 
 *Figure 3. Touchscreen, main page (`SCREEN`). A: chamber buttons. B: ultrasonics and readings.*
 
-![Figure 4. Touchscreen, Advanced Ultrasonics page.](img/fig4-touchscreen-ultrasonics.jpg)
+![Figure 4. Touchscreen, Advanced Ultrasonics page.](img/fig4-touchscreen-ultrasonics.png)
 
 *Figure 4. Touchscreen, Advanced Ultrasonics page. Use it to check the amplitude and the scan.*
 
@@ -218,7 +218,7 @@ chamber's 150 mbar), Graining Pressure 0.19 bar and Turbo 1.5 bar.
 29. `SCREEN`: press **Ultrasonic Scan**. Scanned Freq. should read 39,500–40,500 Hz (just above
     40 kHz; about 39,600 Hz with the 1.5:1 booster).
 30. `SCREEN`: set the amplitude slider to **90 %**. Check the number on the Advanced Ultrasonics
-    page (Figure 4) and write it down.
+    page (Figure 4; the waveform key on the right edge opens it, Figure 3B) and write it down.
 31. `SCREEN`: turn on **Ultrasonic Start**. Frequency and Power must stop reading 0. The plate must be
     vibrating before any metal comes out.
 32. `KEYPAD`: turn on **Graining Pressure**, then press **Sealing Rod** (lifts the rod). The melt

@@ -3,7 +3,11 @@
 The nine photos were posted by Gage in issue #251. Usage:
 
     python SOP/tools/annotate_photos.py --download /tmp/sop-photos   # fetch the originals once
-    python SOP/tools/annotate_photos.py /tmp/sop-photos               # write SOP/img/fig*.jpg
+    python SOP/tools/annotate_photos.py /tmp/sop-photos               # write SOP/img/fig*
+    python SOP/tools/annotate_photos.py --screens                     # only Figures 3 and 4
+
+Figures 3 and 4 (the touchscreen) use the clean redraws from draw_screens.py instead of the
+photos, which have glare and reflections. Run draw_screens.py first if the drawings changed.
 
 Each label sits in a white margin beside the photo, with an arrow to the part it names. All
 coordinates below are pixels in the original photo.
@@ -14,6 +18,8 @@ import os
 import urllib.request
 
 from PIL import Image, ImageDraw, ImageFont
+
+from draw_screens import unit_to_px
 
 PHOTOS = {
     "img1": "https://github.com/user-attachments/assets/5508435d-f307-4b92-abfc-fd1b78a6bdae",  # argon regulator
@@ -167,7 +173,10 @@ def save(im, name, width=1800):
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
     path = os.path.join(OUT_DIR, name)
-    im.save(path, quality=84, optimize=True, progressive=True)
+    if name.endswith(".png"):  # line art: PNG keeps the edges sharp
+        im.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(path, optimize=True)
+    else:
+        im.save(path, quality=84, optimize=True, progressive=True)
     print(name, im.size, os.path.getsize(path) // 1024, "KB")
 
 
@@ -179,15 +188,76 @@ K = {
     "gstop": (475, 2060, 632, 2210), "gstart": (682, 2060, 830, 2210), "vac": (1068, 2048, 1230, 2205),
 }
 
-# Buttons of the main touchscreen page in photo img9
-S = {
-    "gaswash": (797, 1062, 1023, 1135), "vpump": (497, 1165, 723, 1240), "vvalve": (797, 1165, 1023, 1240),
-    "pgas": (497, 1267, 725, 1340), "vent": (797, 1267, 1021, 1340), "tcool": (797, 1367, 1021, 1440),
-    "pc": (507, 1562, 727, 1633), "scan": (1095, 1062, 1315, 1135), "ustart": (1385, 1070, 1602, 1138),
-    "sfreq": (1105, 965, 1307, 1030), "status": (1130, 755, 1590, 830), "slider": (1098, 838, 1588, 905),
-    "reads": (1090, 1158, 1600, 1295), "chp": (1700, 880, 2125, 915), "temp": (1700, 930, 2125, 965),
-    "o2": (1700, 978, 2125, 1013),
-}
+SCREENS = os.path.join(OUT_DIR, "screen-%s.png")
+U = unit_to_px  # screen units of draw_screens.py (content area 1600 x 880) to pixels in its PNGs
+
+
+def UB(x0, y0, x1, y1):
+    return U(x0, y0) + U(x1, y1)
+
+
+def build_screens():
+    """Figures 3 and 4 from the redrawn touchscreen."""
+    main = SCREENS % "main"
+    # Figure 3: the whole main page, then close-ups of its left part (A) and right part (B)
+    A = (45, 337, 545, 858)
+    Bc = (575, 50, 1600, 560)
+    over = panel(main, margins=(0, 0, 0, 0), fsize=70, boxes=[(UB(*A), RED), (UB(*Bc), RED)],
+                 tags=[U(A[0] + 6, A[1] + 6) + ("A",), U(Bc[0] + 6, Bc[1] + 6) + ("B",)])
+    y = lambda v: U(0, v)[1]
+    x = lambda v: U(v, 0)[0]
+    pa = panel(main, crop=UB(*A), scale=1.0, margins=(760, 760, 0, 0), fsize=52, callouts=[
+        dict(side="L", pos=y(440), title="VACUUM PUMP", text="Chamber pump", tips=[U(62, 462)],
+             boxes=[UB(62, 430, 264, 494)]),
+        dict(side="L", pos=y(600), title="PROTECTIVE GAS", text="Argon into the chamber", tips=[U(62, 551)],
+             boxes=[UB(62, 519, 264, 583)]),
+        dict(side="L", pos=y(790), title="PRESSURE CONTROL", text="Holds the chamber at the set-point above it (150 mbar)",
+             tips=[U(72, 811)], boxes=[UB(72, 783, 264, 840)]),
+        dict(side="R", pos=y(373), title="GAS WASH", text="Not used. Use the keypad's Gas Wash", tips=[U(528, 373)],
+             boxes=[UB(328, 341, 528, 405)], grey=True),
+        dict(side="R", pos=y(475), title="VACUUM VALVE", text="Opens the chamber to the pump", tips=[U(528, 462)],
+             boxes=[UB(328, 430, 528, 494)]),
+        dict(side="R", pos=y(580), title="VENT VALVE", text="Lets air in to open the chamber", tips=[U(528, 551)],
+             boxes=[UB(328, 519, 528, 583)]),
+        dict(side="R", pos=y(685), title="TRANSDUCER COOLING", text="Air to the transducer", tips=[U(528, 639)],
+             boxes=[UB(328, 607, 528, 671)]),
+        dict(side="R", pos=y(800), title="CHAMBER PREPARE", text="Not used in this SOP", tips=[U(526, 811)],
+             boxes=[UB(330, 783, 526, 840)], grey=True),
+    ])
+    pb = panel(main, crop=UB(*Bc), scale=1.0, margins=(760, 760, 0, 330), fsize=52, callouts=[
+        dict(side="L", pos=y(95), title="STATUS LIGHTS", text="Ready, Working, Scan OK, Error", tips=[U(588, 95)],
+             boxes=[UB(588, 60, 1054, 129)]),
+        dict(side="L", pos=y(200), title="AMPLITUDE SLIDER", text="Set 90 % before Ultrasonic Start",
+             tips=[U(594, 190)], boxes=[UB(588, 138, 1054, 220)]),
+        dict(side="L", pos=y(300), title="SCANNED FREQUENCY", text="Result of the scan, Hz", tips=[U(598, 284)],
+             boxes=[UB(598, 261, 778, 307)]),
+        dict(side="L", pos=y(400), title="ULTRASONIC SCAN", text="Tests the stack", tips=[U(590, 373)],
+             boxes=[UB(590, 341, 785, 405)]),
+        dict(side="L", pos=y(505), title="LIVE READINGS", text="Amplitude, frequency and power while vibrating",
+             tips=[U(584, 497)], boxes=[UB(584, 428, 1032, 556)]),
+        dict(side="R", pos=y(150), title="CHAMBER PRESSURE", tips=[U(1492, 197)], boxes=[UB(1134, 176, 1492, 214)]),
+        dict(side="R", pos=y(270), title="INDUTHERM TEMP.", text="Furnace temperature", tips=[U(1492, 240)],
+             boxes=[UB(1134, 219, 1492, 257)]),
+        dict(side="R", pos=y(400), title="OXYGEN ACCURATE", text="O₂ in ppm. Read it at 150 mbar, not under vacuum",
+             tips=[U(1492, 284)], boxes=[UB(1134, 262, 1492, 300)]),
+        dict(side="R", pos=y(530), title="ADVANCED ULTRASONICS", text="This key opens the page in Figure 4",
+             tips=[U(1594, 480)], boxes=[UB(1508, 437, 1594, 523)]),
+        dict(side="B", pos=x(943), w=1150, title="ULTRASONIC START",
+             text="Starts the vibration. Press again to stop", tips=[U(943, 408)], boxes=[UB(848, 345, 1039, 406)]),
+    ])
+    save(stack([over, pa, pb], 2400, gap=70), "fig3-touchscreen-main.png", width=2400)
+
+    # Figure 4: Advanced Ultrasonics page
+    save(panel(SCREENS % "ultrasonics", margins=(760, 0, 300, 0), fsize=60, callouts=[
+        dict(side="T", pos=x(425), title="ULTRASONIC START", text="Same as on the main page", tips=[U(425, 54)],
+             boxes=[UB(330, 54, 521, 120)]),
+        dict(side="L", pos=y(228), title="AMPLITUDE SET [%]", text="Check it reads 90", tips=[U(331, 204)],
+             boxes=[UB(331, 159, 521, 208)]),
+        dict(side="L", pos=y(450), title="SCAN PLOT", text="One clear peak, 39,500 to 40,500 Hz", tips=[U(76, 440)],
+             boxes=[UB(76, 246, 1039, 633)]),
+        dict(side="T", pos=x(821), w=1300, title="STATUS LIGHTS", text="Ready, Working, Scan OK, Error",
+             tips=[U(821, 60)], boxes=[UB(588, 60, 1054, 129)]),
+    ]), "fig4-touchscreen-ultrasonics.png", width=2400)
 
 
 def build(src):
@@ -233,57 +303,7 @@ def build(src):
              boxes=[k["vac"]]),
     ]), "fig2-furnace-keypad.jpg")
 
-    # Figure 3: main touchscreen page, an overview and two close-ups
-    s = S
-    A = (470, 930, 1040, 1660)
-    Bc = (1080, 700, 2150, 1560)
-    over = panel(p("img9"), crop=(280, 600, 2420, 1760), margins=(0, 0, 0, 0), fsize=70,
-                 boxes=[(A, RED), (Bc, RED)], tags=[(A[0] - 10, A[1] - 10, "A"), (Bc[0] - 10, Bc[1] - 10, "B")])
-    pa = panel(p("img9"), crop=A, scale=2.0, margins=(760, 760, 0, 0), fsize=52, callouts=[
-        dict(side="L", pos=1130, title="VACUUM PUMP", text="Chamber pump", tips=[(492, 1202)], boxes=[s["vpump"]]),
-        dict(side="L", pos=1320, title="PROTECTIVE GAS", text="Argon into the chamber", tips=[(492, 1304)],
-             boxes=[s["pgas"]]),
-        dict(side="L", pos=1560, title="PRESSURE CONTROL", text="Holds the chamber at 150 mbar", tips=[(502, 1598)],
-             boxes=[s["pc"]]),
-        dict(side="R", pos=990, title="GAS WASH", text="Not used. Use the keypad's Gas Wash", tips=[(1028, 1098)],
-             boxes=[s["gaswash"]], grey=True),
-        dict(side="R", pos=1180, title="VACUUM VALVE", text="Opens the chamber to the pump", tips=[(1028, 1202)],
-             boxes=[s["vvalve"]]),
-        dict(side="R", pos=1370, title="VENT VALVE", text="Lets air in to open the chamber", tips=[(1026, 1304)],
-             boxes=[s["vent"]]),
-        dict(side="R", pos=1560, title="TRANSDUCER COOLING", text="Air to the transducer", tips=[(1026, 1404)],
-             boxes=[s["tcool"]]),
-    ])
-    pb = panel(p("img9"), crop=Bc, scale=1.6, margins=(760, 760, 0, 0), fsize=52, callouts=[
-        dict(side="L", pos=760, title="STATUS LIGHTS", text="Ready, Working, Scan OK, Error", tips=[(1125, 792)],
-             boxes=[s["status"]]),
-        dict(side="L", pos=930, title="AMPLITUDE SLIDER", text="Set 90 % before Ultrasonic Start", tips=[(1093, 872)],
-             boxes=[s["slider"]]),
-        dict(side="L", pos=1110, title="SCANNED FREQUENCY", text="Result of the scan, Hz", tips=[(1100, 997)],
-             boxes=[s["sfreq"]]),
-        dict(side="L", pos=1300, title="ULTRASONIC SCAN", text="Tests the stack", tips=[(1090, 1110)],
-             boxes=[s["scan"]]),
-        dict(side="R", pos=760, title="CHAMBER PRESSURE", tips=[(2130, 897)], boxes=[s["chp"]]),
-        dict(side="R", pos=900, title="INDUTHERM TEMP.", text="Furnace temperature", tips=[(2130, 947)],
-             boxes=[s["temp"]]),
-        dict(side="R", pos=1080, title="OXYGEN ACCURATE", text="O₂ in ppm. Read it at 150 mbar, not under vacuum",
-             tips=[(2130, 996)], boxes=[s["o2"]]),
-        dict(side="R", pos=1250, title="ULTRASONIC START", text="Starts the vibration. Press again to stop",
-             tips=[(1607, 1104)], boxes=[s["ustart"]]),
-        dict(side="R", pos=1440, title="LIVE READINGS", text="Amplitude, frequency and power while vibrating",
-             tips=[(1605, 1262)], boxes=[s["reads"]]),
-    ])
-    save(stack([over, pa, pb], 2400, gap=60), "fig3-touchscreen-main.jpg")
-
-    # Figure 4: Advanced Ultrasonics page
-    save(panel(p("img7"), crop=(250, 380, 2460, 1840), margins=(760, 0, 0, 0), fsize=60, callouts=[
-        dict(side="L", pos=760, title="ULTRASONIC START", text="Same as on the main page", tips=[(690, 708)],
-             boxes=[(695, 665, 945, 750)]),
-        dict(side="L", pos=1000, title="AMPLITUDE SET [%]", text="Check it reads 90", tips=[(690, 862)],
-             boxes=[(695, 800, 940, 865)]),
-        dict(side="L", pos=1260, title="SCAN PLOT", text="One clear peak, 39,500 to 40,500 Hz", tips=[(335, 1200)]),
-        dict(side="L", pos=520, title="STATUS LIGHTS", tips=[(1030, 660)], boxes=[(1035, 665, 1635, 755)]),
-    ]), "fig4-touchscreen-ultrasonics.jpg")
+    build_screens()
 
     # Figure 5: argon cylinder and regulator
     save(panel(p("img1"), margins=(760, 760, 0, 0), callouts=[
@@ -342,9 +362,13 @@ def download(dest):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("src", help="folder holding img1.jpg ... img9.jpg")
+    ap.add_argument("src", nargs="?", help="folder holding img1.jpg ... img9.jpg")
     ap.add_argument("--download", action="store_true", help="fetch the originals into src first")
+    ap.add_argument("--screens", action="store_true", help="only rebuild Figures 3 and 4 (no photos needed)")
     a = ap.parse_args()
-    if a.download:
-        download(a.src)
-    build(a.src)
+    if a.screens:
+        build_screens()
+    else:
+        if a.download:
+            download(a.src)
+        build(a.src)
