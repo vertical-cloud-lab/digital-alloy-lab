@@ -250,7 +250,7 @@ def test_literature_data(camp):
 def test_literature_is_optimistic_on_strength(camp):
     X = camp.constraints.sample(2000, seed=14)
     d = camp.discrepancy(X)[:, 7]
-    assert float(d.mean()) < -0.2 * camp.improvement_room
+    assert float(d.mean()) < -0.1 * camp.improvement_room
 
 
 def test_initial_design_roles_and_feasibility(camp):

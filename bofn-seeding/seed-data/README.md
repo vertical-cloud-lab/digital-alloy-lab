@@ -10,8 +10,8 @@ and the Cu campaign, and writes down the rule.
 
 The survey comes from two Edison Scientific literature tasks run on Dec 5,
 [q12 (Al)](../edison/q12-al-seed-data/answer.md) and [q13 (Cu)](../edison/q13-cu-seed-data/answer.md),
-plus the datasets already in this repo. A third task, [q14](../edison/q14-noise-and-lab-offsets/),
-asks how noisy the measurements are and how far one lab falls from published values. **Edison's
+plus the datasets already in this repo. A third, [q14](../edison/q14-noise-and-lab-offsets/answer.md),
+says how noisy the measurements are and how far a new lab falls from published values. **Edison's
 numbers have not been checked against the papers.** Check a value against its source before it
 goes into a prior. One citation is already wrong: q12 credits a review to "Martucci et al.
 (2023)" while citing pages of Aversa et al. (2019).
@@ -31,10 +31,12 @@ goes into a prior. One citation is already wrong: q12 credits a review to "Martu
   runs either way.
 - **Published values don't transfer as they are.** In the Barrionuevo AlSi10Mg rows, papers that
   printed at the same energy density disagree on density by 4.2 % (SD), seven times the median
-  0.58 % between replicates within a paper. A GP trained on 25 rows pooled across papers predicts held-out
-  rows with R² 0.20; trained on 25 rows of one paper, 0.92
-  ([`real_lpbf.json`](../../benchmarks/eifn_synthetic/validation/real_lpbf.json)). Our results
-  will differ from the papers', so the literature enters the model with its own source term.
+  0.58 % between replicates within a paper. A GP trained on 25 rows pooled across papers predicts
+  held-out rows with R² 0.20; trained on 25 rows of one paper, 0.92
+  ([`real_lpbf.json`](../../benchmarks/eifn_synthetic/validation/real_lpbf.json)). For strength,
+  q14 puts a new lab 10–20 % from the published values, in either direction, and between-lab
+  scatter at up to four times the within-lab variance. Our results will differ from the papers',
+  so the literature enters the model with its own source term.
 - **The published campaigns we found started from CALPHAD, not from literature data.** They used
   10 to 50 calculated or space-filling points for the surrogate and 5 to 12 experiments before the
   optimizer took over (q12 §6).
@@ -91,6 +93,29 @@ Essentially absent for Cu (q13 §6): composition sweeps of atomization yield, PS
 from a powder batch to its print window; quantitative κ, β′ and retained-β fractions against print
 settings; long-term seawater corrosion against microstructure. No vendor offers a qualified LPBF or
 DED datasheet for NAB or cupronickel.
+
+## How noisy the seed data are
+
+From q14, for LPBF Al unless noted. These set the per-source noise in rule 4 below and the
+synthetic benchmark's defaults.
+
+| Quantity | Within a build | Build to build | New lab vs the literature |
+|---|---|---|---|
+| Yield and tensile strength, AlSi10Mg | 3–14 MPa (CV 1–5 %) | 8–23 MPa (CV 3–5 %) | 10–20 %; one lab's own atomized powder gave 13 % higher yield strength than commercial powder at the same settings (Marinucci et al. 2022, [10.3390/ma15217565](https://doi.org/10.3390/ma15217565)) |
+| Strength, Scalmalloy | 3–7 MPa (CV 1–2 %) | not reported | as-built means across papers: 244–309 MPa yield, 315–438 MPa UTS |
+| Elongation | CV 10–40 % | CV 15–40 % | about the same as within a lab (NIST round robin on IN625, Brown et al. 2016, [10.1007/s11665-016-2169-2](https://doi.org/10.1007/s11665-016-2169-2)) |
+| Relative density, Archimedes | 0.03–0.15 points when dense | 0.15–0.30 points | CT reads 0.9–1.2 % lower than Archimedes, so record the method |
+| Vickers hardness | 1–6 HV | 6–18 HV | 10–30 HV, mostly process and heat treatment |
+| Powder D50 | laser diffraction within 1 % | 2–5 % for routine gas-atomized batches | atomizing conditions move it by up to 42 % |
+| Mg and Zn in the part | ICP ±0.03–0.04 wt% | LPBF loses 6–19 % of the Mg and 14–27 % of the Zn | depends on gas, machine and energy input |
+| CALPHAD liquidus | | 1.6–1.7 K mean error for Al–Si–Cu casting alloys | depends on the database |
+| Melt-pool width | | Eagar–Tsai within 10 %; Rosenthal 20 % (depth off by 100 % or more) | |
+| Scheil (Kou) cracking index | | ranks alloys; no numerical error, since the units differ from crack length | use as a rank, not a value |
+
+Two consequences for seeding. Strength is repeatable enough within a build that the lab's own
+replicate (rule 6) measures its noise in one run, while elongation needs several specimens.
+And since the between-lab gap is larger than the scatter, a literature value is a starting guess
+with its own offset, never a replacement for running the baseline.
 
 ## How we choose seed data
 
@@ -151,7 +176,7 @@ space-filling and Sobol points, in run order, respecting late feedstock. See the
   and check each value against the paper.
 - **Pull the NAB LPBF numbers** from Barr 2022, Han 2024 and 2025, and Rayner 2024, which Edison
   couldn't read.
-- **Fold in q14** (measurement noise and lab-to-lab offsets) once it returns, for rule 4's noise
-  levels and the benchmark's defaults.
+- **Check q14's numbers against the papers** before they become priors. Its between-lab ratio
+  comes from an IN625 round robin, since no Al one was found.
 - **Decide whether this becomes a written review.** The meeting thought one could be "just as
   relevant" as the campaign itself, given how hard the data are to find.

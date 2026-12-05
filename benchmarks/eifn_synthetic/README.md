@@ -266,9 +266,11 @@ are unchanged at every `a`, and `a = 1` is the original network exactly.
 To pick `a`, `validate_synthetic.py` runs the two baselines 400 times each with the campaign's
 composition and process scatter, and compares the spread of objective 2 with the room for
 improvement (the AlSi10Mg-like baseline's value minus the best value at the Scalmalloy-like
-burden). For the real campaign, tensile scatter is about 10–15 MPa against about 280 MPa
-between as-built AlSi10Mg and the best LPBF Al alloys, about 0.04–0.05 of the room; remaking the
-powder for every run adds composition and powder variation on top of that.
+burden). For the real campaign, tensile scatter is 3–14 MPa within a build and 8–23 MPa from
+build to build (Edison [q14](../../bofn-seeding/edison/q14-noise-and-lab-offsets/answer.md)),
+against about 280 MPa between as-built AlSi10Mg and the best LPBF Al alloys: 0.01–0.05 and
+0.03–0.08 of the room. Remaking the powder for every run adds composition and powder variation on
+top of that.
 
 | `a` | AlSi10Mg-like f2 | Scalmalloy-like f2 | Room | Replicate SD / room: run-to-run (with measurement) | Feasible designs meeting the target | Inputs carrying 90 % of objective 2's variance |
 |---|---|---|---|---|---|---|
@@ -315,11 +317,11 @@ across feasible designs.
 
 | Kind | Default | Basis |
 |---|---|---|
-| Realized vs charged composition | Recovery mean ± SD: Mg 0.88 ± 0.05, Zn 0.80 ± 0.07, Zr and Ti 0.85 ± 0.10, the rest 0.95–0.98 | Mg and Zn evaporate; Zr and Ti master alloys dissolve incompletely. Edison q14 asks for numbers |
-| Composition as measured | 5 % of the amount | EDS or ICP |
-| Run-to-run, passed downstream | Powder (node 2) 0.20, print (node 3) 0.10, microstructure (node 4b) 0.05 | A coarse powder is the powder that gets printed |
-| Measurement of what is reported | Node 2: 0.20, node 3: 0.15, node 4b: 0.15 | Density replicates in the Barrionuevo AlSi10Mg rows: median 0.17 of the spread |
-| Objective 2 | SD `sqrt((0.05 room)^2 + (0.05 f2)^2)` | Tensile scatter, plus more for weak alloys |
+| Realized vs charged composition | Recovery mean ± SD: Mg 0.88 ± 0.05, Zn 0.80 ± 0.07, Zr and Ti 0.85 ± 0.10, the rest 0.95–0.98 | Mg and Zn evaporate: LPBF alone loses 6–19 % of the Mg and 14–27 % of the Zn (q14). Zr and Ti master alloys dissolve incompletely (a guess) |
+| Composition as measured | 5 % of the amount | ICP: about ±0.03 wt% for Mg and Zn (q14), 5 % at 0.6 wt% |
+| Run-to-run, passed downstream | Powder (node 2) 0.20, print (node 3) 0.10, microstructure (node 4b) 0.05 | A coarse powder is the powder that gets printed. Routine gas-atomized batches vary 2–5 % in D50 (q14); a small ultrasonic atomizer with remade feedstock varies more (a guess) |
+| Measurement of what is reported | Node 2: 0.05, node 3: 0.15, node 4b: 0.15 | Laser diffraction repeats D50 within 1 % (q14). Density replicates in the Barrionuevo AlSi10Mg rows: median 0.17 of the spread |
+| Objective 2 | SD `sqrt((0.05 room)^2 + (0.05 f2)^2)` | Tensile scatter (above), plus more for weak alloys |
 
 `NoiseSpec.none()` turns all of it off; a test checks that a noise-free, failure-free run returns
 the network's values exactly.
@@ -343,9 +345,13 @@ real one does (see [`bofn-seeding/seed-data/`](../../bofn-seeding/seed-data/)):
 
 - rows cluster on six alloy families (AlSi10Mg-like, Scalmalloy-like, Al–Mn–Cr–Zr, Al–Fe–Mg–Zr,
   Al–Mg–Si–Ti, 7xxx+Zr), each paper at its own best process setting;
-- a systematic offset (published strength looks better by half the room for improvement) plus a
-  smooth discrepancy field, so the gap is not the same everywhere;
-- twice the lab's scatter, as between labs;
+- a systematic offset plus a smooth discrepancy field, so the gap is not the same everywhere.
+  Published strength looks better by 0.2 of the room (about 55 MPa, inside q14's 10–20 % between
+  a new lab and the literature), with a field of SD 0.15 of the room. For the print node the
+  field's SD is a whole spread, because in the Barrionuevo AlSi10Mg rows papers printing at the
+  same energy density disagree by 1.2 spreads;
+- twice the lab's scatter (four times the variance, the between-lab ratio of the NIST round
+  robin in q14);
 - gaps: the powder is reported in 10 % of rows, the print in 60 %, microstructure in 40 %,
   strength in 80 %. The baselines are always reported.
 
@@ -358,12 +364,12 @@ set that the #275 plan asks for.
 
 ### What the validation found
 
-`python benchmarks/eifn_synthetic/validate_synthetic.py` (about 11 minutes; `--quick` about 2)
+`python -m benchmarks.eifn_synthetic.validate_synthetic` (about 11 minutes; `--quick` about 2)
 writes [`validation/`](validation/).
 
 | Check | What is known for the real problem | Synthetic, `a = 1` | Synthetic, `a = 0.1` |
 |---|---|---|---|
-| Replicate SD / room for improvement | Tensile about 0.04–0.05 | 1.2–1.5 | 0.06–0.09 (0.10–0.11 measured) |
+| Replicate SD / room for improvement | Tensile 0.01–0.05 within a build, 0.03–0.08 build to build | 1.2–1.5 | 0.06–0.09 (0.10–0.11 measured) |
 | Held-out GP R² at 25 points | Density from print settings: 0.92 within one paper, 0.20 pooled across papers | Objective 2: −0.6 | Objective 2: −0.3 |
 | How many inputs matter | Density: power, speed and hatch (ARD lengthscales 0.15–0.24), layer thickness barely (0.76) | 18 of 20 for 90 % of objective 2's variance | 11 of 20 |
 | Front reachable under the campaign's constraints | — | Not found by local search (gaps 0.2–5.7 at every f1) | Yes: exactly for f1 ≥ 0.125, within 0.0015 at f1 = 0 |

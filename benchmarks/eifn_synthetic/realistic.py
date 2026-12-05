@@ -387,25 +387,32 @@ class NoiseSpec:
     ``sqrt(a^2 + (r * |f2|)^2)``, where ``a`` is ``objective2_abs_frac`` of the
     room for improvement (the AlSi10Mg-like baseline's value minus the best
     value at the Scalmalloy-like burden) and ``r`` is ``objective2_rel_sd``.
-    That compares with tensile scatter of about 10-15 MPa against roughly
-    280 MPa between as-built AlSi10Mg and the best LPBF Al alloys, and lets
-    weak, defect-ridden alloys scatter more. Defaults and their sources are in
-    the README ("Noise"); ``validate_synthetic.py`` checks them.
+    That compares with tensile scatter of about 3-14 MPa within a build and
+    8-23 MPa from build to build (CV 3-5 %, Edison q14) against roughly 280 MPa
+    between as-built AlSi10Mg and the best LPBF Al alloys, and lets weak,
+    defect-ridden alloys scatter more. Defaults and their sources are in the
+    README ("Noise"); ``validate_synthetic.py`` checks them.
     """
 
-    #: measurement error on what is reported (does not propagate)
-    #: (node 4a and objective 1 are the measured Sc, so they take the composition
-    #: measurement below; objective 2 takes ``objective2_gap_frac``)
-    measurement_nsr: Tuple[float, ...] = (0.0, 0.20, 0.20, 0.15, 0.0, 0.15, 0.0, 0.0)
+    #: measurement error on what is reported (does not propagate). The powder
+    #: is measured precisely (laser diffraction D50 CV < 1 %, q14); its
+    #: variation is in ``process_nsr``. Node 4a and objective 1 are the measured
+    #: Sc, so they take the composition measurement below; objective 2 takes
+    #: ``objective2_abs_frac`` and ``objective2_rel_sd``.
+    measurement_nsr: Tuple[float, ...] = (0.0, 0.05, 0.05, 0.15, 0.0, 0.15, 0.0, 0.0)
     #: objective 2: absolute SD as a fraction of the room for improvement, and relative SD
     objective2_abs_frac: float = 0.05
     objective2_rel_sd: float = 0.05
-    #: intrinsic run-to-run variation, passed on to the next node
+    #: intrinsic run-to-run variation, passed on to the next node (a small
+    #: ultrasonic atomizer, remade feedstock every run: larger than the 2-5 %
+    #: CV of routine gas-atomized batches in q14)
     process_nsr: Tuple[float, ...] = (0.0, 0.20, 0.20, 0.10, 0.0, 0.05, 0.0, 0.0)
-    #: realized / charged amount of each addition: mean and SD (``ELEMENTS`` order)
+    #: realized / charged amount of each addition: mean and SD (``ELEMENTS`` order).
+    #: LPBF alone loses 6-19 % of the Mg and 14-27 % of the Zn (q14)
     recovery_mean: Tuple[float, ...] = (0.97, 0.85, 0.88, 0.95, 0.97, 0.95, 0.85, 0.98, 0.80, 0.95)
     recovery_sd: Tuple[float, ...] = (0.03, 0.10, 0.05, 0.05, 0.03, 0.05, 0.10, 0.03, 0.07, 0.05)
-    #: SD of the composition measurement (EDS or ICP), as a fraction of the amount
+    #: SD of the composition measurement, as a fraction of the amount (ICP is
+    #: about +-0.03 wt% for Mg and Zn, q14: 5 % at 0.6 wt%)
     composition_rel_sd: float = 0.05
 
     @classmethod
@@ -445,16 +452,27 @@ class FailureSpec:
 
 @dataclass
 class LiteratureSpec:
-    """How the published record differs from the lab's own results."""
+    """How the published record differs from the lab's own results.
+
+    Objective 2's offset and field are in units of the room for improvement
+    (about 280 MPa), the rest in units of each output's spread. Strength:
+    published values look 0.2 of the room (about 55 MPa, 10-20 % of the
+    strength) better than the lab will get, with a smooth field of SD 0.15 on
+    top; Edison q14 puts lab-vs-literature offsets at 10-20 % for strength,
+    in either direction (one lab's own powder came out 13 % stronger). Print
+    (density): the field's SD is 1.0 spread, because in the Barrionuevo
+    AlSi10Mg rows papers printing at the same energy density disagree by
+    1.2 spreads (4.2 % density), seven times their replicates.
+    """
 
     n_rows: int = 40
-    #: systematic offset per output, as a multiple of its spread. Objective 2's
-    #: is negative: published alloys look stronger than the lab will make them.
-    offset: Tuple[float, ...] = (0.0, 0.3, -0.2, -0.3, 0.0, -0.2, 0.0, -0.5)
-    #: SD of a smooth discrepancy field per output, as a multiple of its spread
-    field_sd: Tuple[float, ...] = (0.0, 0.3, 0.3, 0.3, 0.0, 0.3, 0.0, 0.3)
+    #: systematic offset per output (published minus lab)
+    offset: Tuple[float, ...] = (0.0, 0.3, -0.2, -0.3, 0.0, -0.2, 0.0, -0.2)
+    #: SD of a smooth discrepancy field per output
+    field_sd: Tuple[float, ...] = (0.0, 0.3, 0.3, 1.0, 0.0, 0.3, 0.0, 0.15)
     field_lengthscale: float = 0.3  # in the unit cube of the feasible inputs
-    #: published scatter relative to the lab's measurement noise (between labs)
+    #: published scatter relative to the lab's measurement noise: 2x the SD is
+    #: 4x the variance, the NIST round robin's between-lab ratio (q14)
     noise_mult: float = 2.0
     #: chance that a paper reports each node group (node 1 is always computable)
     report_prob: Tuple[float, ...] = (1.0, 0.10, 0.60, 0.40, 0.80)

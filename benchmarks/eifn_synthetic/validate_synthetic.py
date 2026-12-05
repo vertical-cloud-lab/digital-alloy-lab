@@ -3,7 +3,7 @@ r"""
 Check the 5-node synthetic network against what is known about the real
 campaign (issue #265; asked for on #275 after the Dec 4 meeting).
 
-    python -m benchmarks.eifn_synthetic.validate_synthetic            # about 15 min on 4 cores
+    python -m benchmarks.eifn_synthetic.validate_synthetic            # about 11 min on 4 cores
     python -m benchmarks.eifn_synthetic.validate_synthetic --quick    # a smoke run
 
 Writes ``benchmarks/eifn_synthetic/validation/``:

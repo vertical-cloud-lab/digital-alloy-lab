@@ -1,0 +1,75 @@
+1. (marinucci2022evaluationofa pages 8-10): Fabrizio Marinucci, Alberta Aversa, Diego Manfredi, Mariangela Lombardi, and Paolo Fino. Evaluation of a laboratory-scale gas-atomized alsi10mg powder and a commercial-grade counterpart for laser powder bed fusion processing. Materials, 15:7565, Oct 2022. URL: https://doi.org/10.3390/ma15217565, doi:10.3390/ma15217565. This article has 10 citations.
+
+2. (krasniqi2024comprehensivestudyon pages 17-19): Mergim Krasniqi and Frank Löffler. Comprehensive study on statistical methods for optimization of process parameters and material properties of alsi10mg in laser powder bed fusion. Discover Mechanical Engineering, Nov 2024. URL: https://doi.org/10.1007/s44245-024-00073-4, doi:10.1007/s44245-024-00073-4. This article has 19 citations and is from a peer-reviewed journal.
+
+3. (krasniqi2024comprehensivestudyon pages 25-27): Mergim Krasniqi and Frank Löffler. Comprehensive study on statistical methods for optimization of process parameters and material properties of alsi10mg in laser powder bed fusion. Discover Mechanical Engineering, Nov 2024. URL: https://doi.org/10.1007/s44245-024-00073-4, doi:10.1007/s44245-024-00073-4. This article has 19 citations and is from a peer-reviewed journal.
+
+4. (krasniqi2024comprehensivestudyon pages 27-29): Mergim Krasniqi and Frank Löffler. Comprehensive study on statistical methods for optimization of process parameters and material properties of alsi10mg in laser powder bed fusion. Discover Mechanical Engineering, Nov 2024. URL: https://doi.org/10.1007/s44245-024-00073-4, doi:10.1007/s44245-024-00073-4. This article has 19 citations and is from a peer-reviewed journal.
+
+5. (brown2016interlaboratorystudyfor pages 1-2): Christopher U. Brown, Gregor Jacob, Mark Stoudt, Shawn Moylan, John Slotwinski, and Alkan Donmez. Interlaboratory study for nickel alloy 625 made by laser powder bed fusion to quantify mechanical property variability. Journal of Materials Engineering and Performance, 25:3390-3397, Jun 2016. URL: https://doi.org/10.1007/s11665-016-2169-2, doi:10.1007/s11665-016-2169-2. This article has 91 citations and is from a peer-reviewed journal.
+
+6. (brown2016interlaboratorystudyfor pages 6-7): Christopher U. Brown, Gregor Jacob, Mark Stoudt, Shawn Moylan, John Slotwinski, and Alkan Donmez. Interlaboratory study for nickel alloy 625 made by laser powder bed fusion to quantify mechanical property variability. Journal of Materials Engineering and Performance, 25:3390-3397, Jun 2016. URL: https://doi.org/10.1007/s11665-016-2169-2, doi:10.1007/s11665-016-2169-2. This article has 91 citations and is from a peer-reviewed journal.
+
+7. (ahuja2016aroundrobin pages 8-11): Bhrigu Ahuja, Adam Schaub, Daniel Junker, Michael Karg, Felix Tenner, Raoul Plettke, Marion Merklein, and Michael Schmidt. A round robin study for laser beam melting in metal powder bed. South African Journal of Industrial Engineering, Aug 2016. URL: https://doi.org/10.7166/27-2-1201, doi:10.7166/27-2-1201. This article has 35 citations and is from a peer-reviewed journal.
+
+8. (shakil2023insightsintolaser pages 14-15): Shawkat Imam Shakil, Leandro González-Rovira, Leticia Cabrera-Correa, Juan de Dios López-Castro, Miguel Castillo-Rodríguez, F. Javier Botana, and Meysam Haghshenas. Insights into laser powder bed fused scalmalloy®: investigating the correlation between micromechanical and macroscale properties. Journal of Materials Research and Technology, 25:4409-4424, Jul 2023. URL: https://doi.org/10.1016/j.jmrt.2023.06.228, doi:10.1016/j.jmrt.2023.06.228. This article has 42 citations and is from a peer-reviewed journal.
+
+9. (cerri2024mainheattreatments pages 5-7): Emanuela Cerri, Lorenzo Curti, and Emanuele Ghio. Main heat treatments currently applied on laser powder bed-fused scalmalloy®: a review. Crystals, 15:25, Dec 2024. URL: https://doi.org/10.3390/cryst15010025, doi:10.3390/cryst15010025. This article has 19 citations.
+
+10. (cerri2024mainheattreatments pages 16-18): Emanuela Cerri, Lorenzo Curti, and Emanuele Ghio. Main heat treatments currently applied on laser powder bed-fused scalmalloy®: a review. Crystals, 15:25, Dec 2024. URL: https://doi.org/10.3390/cryst15010025, doi:10.3390/cryst15010025. This article has 19 citations.
+
+11. (knoop2020atailoredalsimg pages 5-8): Daniel Knoop, Andreas Lutz, Bernhard Mais, and Axel von Hehl. A tailored alsimg alloy for laser powder bed fusion. Metals, 10:514, Apr 2020. URL: https://doi.org/10.3390/met10040514, doi:10.3390/met10040514. This article has 54 citations.
+
+12. (marinucci2022evaluationofa pages 6-8): Fabrizio Marinucci, Alberta Aversa, Diego Manfredi, Mariangela Lombardi, and Paolo Fino. Evaluation of a laboratory-scale gas-atomized alsi10mg powder and a commercial-grade counterpart for laser powder bed fusion processing. Materials, 15:7565, Oct 2022. URL: https://doi.org/10.3390/ma15217565, doi:10.3390/ma15217565. This article has 10 citations.
+
+13. (slotwinski2014porositymeasurementsand pages 7-9): John A. Slotwinski, Edward J. Garboczi, and Keith M. Hebenstreit. Porosity measurements and analysis for metal additive manufacturing process control. Journal of Research of the National Institute of Standards and Technology, 119:494, Oct 2014. URL: https://doi.org/10.6028/jres.119.019, doi:10.6028/jres.119.019. This article has 580 citations and is from a peer-reviewed journal.
+
+14. (afonso2017qualitycontrolin pages 65-70): JTFG Afonso. Quality control in additive manufacturing-capacity assessment of non-touching methods. Unknown journal, 2017.
+
+15. (rodas2025analysisofporosity pages 12-14): Edwin G. Castro Rodas, Juan C. Buitrago Diaz, Carolina Ortega-Portilla, Arturo Gómez-Ortega, Jeferson Fernando Piamba, Daniel Salazar, and Manuel G. Forero. Analysis of porosity in aluminum alloy (alsi10mg) using tomographic image processing. Journal of Manufacturing and Materials Processing, 9:374, Nov 2025. URL: https://doi.org/10.3390/jmmp9110374, doi:10.3390/jmmp9110374. This article has 6 citations.
+
+16. (kloppers2024accuratedeterminationof pages 6-8): Cornelius Petrus Kloppers and Deon de Beer. Accurate determination of the relative density of slm additively manufactured parts. South African Journal of Industrial Engineering, Jan 2024. URL: https://doi.org/10.7166/35-4-3040, doi:10.7166/35-4-3040. This article has 0 citations and is from a peer-reviewed journal.
+
+17. (slotwinski2014porositymeasurementsand pages 9-11): John A. Slotwinski, Edward J. Garboczi, and Keith M. Hebenstreit. Porosity measurements and analysis for metal additive manufacturing process control. Journal of Research of the National Institute of Standards and Technology, 119:494, Oct 2014. URL: https://doi.org/10.6028/jres.119.019, doi:10.6028/jres.119.019. This article has 580 citations and is from a peer-reviewed journal.
+
+18. (plessis2018standardmethodfor pages 3-7): Anton du Plessis, Philip Sperling, Andre Beerlink, Lerato Tshabalala, Shaik Hoosain, Ntombi Mathe, and Stephan G. le Roux. Standard method for microct-based additive manufacturing quality control 2: density measurement. MethodsX, 5:1117-1123, Sep 2018. URL: https://doi.org/10.1016/j.mex.2018.09.006, doi:10.1016/j.mex.2018.09.006. This article has 51 citations.
+
+19. (alamri2025predictionofporosity pages 13-14): Fatma Alamri, I. Barsoum, Shrinivas Bojanampati, and Maher Maalouf. Prediction of porosity, hardness and surface roughness in additive manufactured alsi10mg samples. PLOS One, Mar 2025. URL: https://doi.org/10.1371/journal.pone.0316600, doi:10.1371/journal.pone.0316600. This article has 35 citations and is from a peer-reviewed journal.
+
+20. (slotwinski2014characterizationofmetal pages 6-8): J. A. Slotwinski, E. J. Garboczi, P. E. Stutzman, C. F. Ferraris, S. S. Watson, and M. A. Peltz. Characterization of metal powders used for additive manufacturing. Journal of Research of the National Institute of Standards and Technology, 119:460, Oct 2014. URL: https://doi.org/10.6028/jres.119.018, doi:10.6028/jres.119.018. This article has 711 citations and is from a peer-reviewed journal.
+
+21. (stella2026processabilityofrecycled pages 55-60): E Rossetto Stella. Processability of recycled aluminum alloy powders: a study of secondary alsi10mg and alsi9cu3 powders. Unknown journal, 2026.
+
+22. (stella2026processabilityofrecycled pages 60-65): E Rossetto Stella. Processability of recycled aluminum alloy powders: a study of secondary alsi10mg and alsi9cu3 powders. Unknown journal, 2026.
+
+23. (badea2026adaptivepowderbehavior pages 3-4): Daniel Onuț Badea. Adaptive powder behavior model for dispersion and recovery in metal additive manufacturing. Powders, 5:8, Mar 2026. URL: https://doi.org/10.3390/powders5010008, doi:10.3390/powders5010008. This article has 2 citations.
+
+24. (baehr2024influenceofargon pages 4-6): Siegfried Baehr, Graham Matheson, Thomas Ammann, Peter Mayr, and Michael F. Zaeh. Influence of argon, helium, and their mixtures on the powder bed fusion of an al–cu–li–ti alloy using a laser beam: evaporation, microstructure, and mechanical properties. Advances in Industrial and Manufacturing Engineering, 8:100142, May 2024. URL: https://doi.org/10.1016/j.aime.2024.100142, doi:10.1016/j.aime.2024.100142. This article has 5 citations and is from a peer-reviewed journal.
+
+25. (stella2026processabilityofrecycled pages 78-81): E Rossetto Stella. Processability of recycled aluminum alloy powders: a study of secondary alsi10mg and alsi9cu3 powders. Unknown journal, 2026.
+
+26. (roosz2026calculationofliquidus pages 6-8): András Roósz, Gergely Kőrösy, Ádám Végh, and Tamás Mende. Calculation of liquidus temperature of practical al–si–cu alloys using the estphad method. International Journal of Metalcasting, Jun 2026. URL: https://doi.org/10.1007/s40962-026-02039-6, doi:10.1007/s40962-026-02039-6. This article has 0 citations and is from a peer-reviewed journal.
+
+27. (djurdjevic2013calculationofliquidus pages 6-7): Mile B. Djurdjević, Srećko Manasijević, Zoran Odanović, and Natalija Dolić. Calculation of liquidus temperature for aluminum and magnesium alloys applying method of equivalency. Advances in Materials Science and Engineering, 2013:1-8, Oct 2013. URL: https://doi.org/10.1155/2013/170527, doi:10.1155/2013/170527. This article has 45 citations.
+
+28. (roosz2026calculationofliquidus pages 3-6): András Roósz, Gergely Kőrösy, Ádám Végh, and Tamás Mende. Calculation of liquidus temperature of practical al–si–cu alloys using the estphad method. International Journal of Metalcasting, Jun 2026. URL: https://doi.org/10.1007/s40962-026-02039-6, doi:10.1007/s40962-026-02039-6. This article has 0 citations and is from a peer-reviewed journal.
+
+29. (rangaswamy2024investigatingmeltpool pages 8-8): Sampreet Rangaswamy, Declan Bourke, Medad C. C. Monu, Paul Healy, Hengfeng Gu, Inam Ul Ahad, and Dermot Brabazon. Investigating melt pool dimensions in laser powder bed fusion of nitinol: an analytical approach. Advanced Engineering Materials, Nov 2024. URL: https://doi.org/10.1002/adem.202401636, doi:10.1002/adem.202401636. This article has 17 citations and is from a peer-reviewed journal.
+
+30. (rangaswamy2024investigatingmeltpool pages 7-8): Sampreet Rangaswamy, Declan Bourke, Medad C. C. Monu, Paul Healy, Hengfeng Gu, Inam Ul Ahad, and Dermot Brabazon. Investigating melt pool dimensions in laser powder bed fusion of nitinol: an analytical approach. Advanced Engineering Materials, Nov 2024. URL: https://doi.org/10.1002/adem.202401636, doi:10.1002/adem.202401636. This article has 17 citations and is from a peer-reviewed journal.
+
+31. (rangaswamy2026multiscalemultiphysicsand pages 101-104): S Rangaswamy. Multiscale, multiphysics, and data-driven modelling of the laser powder bed fusion processing of nitinol shape memory alloy. Unknown journal, 2026.
+
+32. (kou2021predictingsusceptibilityto pages 8-10): Sindo Kou. Predicting susceptibility to solidification cracking and liquation cracking by calphad. Metals, 11:1442, Sep 2021. URL: https://doi.org/10.3390/met11091442, doi:10.3390/met11091442. This article has 58 citations.
+
+33. (zhang2021predictionofcracking pages 2-3): Fan Zhang, Songmao Liang, Chuan Zhang, Shuanglin Chen, Duchao Lv, Weisheng Cao, and Sindo Kou. Prediction of cracking susceptibility of commercial aluminum alloys during solidification. Metals, 11:1479, Sep 2021. URL: https://doi.org/10.3390/met11091479, doi:10.3390/met11091479. This article has 31 citations.
+
+34. (zhang2021predictionofcracking pages 3-5): Fan Zhang, Songmao Liang, Chuan Zhang, Shuanglin Chen, Duchao Lv, Weisheng Cao, and Sindo Kou. Prediction of cracking susceptibility of commercial aluminum alloys during solidification. Metals, 11:1479, Sep 2021. URL: https://doi.org/10.3390/met11091479, doi:10.3390/met11091479. This article has 31 citations.
+
+35. (kou2015asimpleindex pages 1-2): S Kou. A simple index for predicting the susceptibility to solidification cracking. Unknown journal, 2015.
+
+36. (venturi2023additivemanufacturingin pages 6-8): Federico Venturi and Robert Taylor. Additive manufacturing in the context of repeatability and reliability. Journal of Materials Engineering and Performance, 32:6589-6609, Feb 2023. URL: https://doi.org/10.1007/s11665-023-07897-3, doi:10.1007/s11665-023-07897-3. This article has 91 citations and is from a peer-reviewed journal.
+
+37. (djurdjevic2013calculationofliquidus pages 4-6): Mile B. Djurdjević, Srećko Manasijević, Zoran Odanović, and Natalija Dolić. Calculation of liquidus temperature for aluminum and magnesium alloys applying method of equivalency. Advances in Materials Science and Engineering, 2013:1-8, Oct 2013. URL: https://doi.org/10.1155/2013/170527, doi:10.1155/2013/170527. This article has 45 citations.
+
+38. (zhang2021predictionofcracking pages 5-7): Fan Zhang, Songmao Liang, Chuan Zhang, Shuanglin Chen, Duchao Lv, Weisheng Cao, and Sindo Kou. Prediction of cracking susceptibility of commercial aluminum alloys during solidification. Metals, 11:1479, Sep 2021. URL: https://doi.org/10.3390/met11091479, doi:10.3390/met11091479. This article has 31 citations.
