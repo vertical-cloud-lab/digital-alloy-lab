@@ -34,6 +34,19 @@ in what they do with a failed run, named for the Ax behaviour each mimics:
                     transient fault (per-stage rates from the ledger, Beta(1, 9) prior), divided by
                     the expected cost of a chain that stops at its first blocking failure.
 
+Added for the Dec 4 follow-up (issue #274, `pending/README.md`), with pending points sampled jointly
+with each candidate the way BoTorch's MC acquisition functions treat `X_pending`, instead of the
+kriging believer above:
+
+    pend_node       the Dec 4 lean: every completed stage is fit; a run stopped by an input-labelled
+                    failure goes on that stage's list of abandoned runs and stays pending, with no
+                    data, for good; no failure model and no penalty. Transient faults: data kept,
+                    nothing pending (as in keep and viab_node).
+    viab_node_pend  viab_node plus the same pending lists (the pending runs are gated by the
+                    viability models too, as a constrained BoTorch acquisition would gate them).
+    partial_joint   partial with joint pending instead of the kriging believer: how much the Nov 26
+                    emulation of Ax >= 1.2.4 depended on the believer.
+
 `run(..., reuse=False)` is a full-pipeline policy: every decision is a new design taken through every
 stage, scored by the same network EI on the same pool (the source `eifn` also has a local refinement
 step, which this leaves out).
@@ -59,8 +72,11 @@ from failmodel import Q_MIN, FailureModel
 
 torch.set_default_dtype(torch.double)
 
-STRATEGIES = ("drop", "abandon", "partial", "keep", "impute", "impute_extreme", "viab_x", "viab_x_partial", "viab_node", "viab_node_ec")
-NODE_LEVEL = ("viab_node", "viab_node_ec")
+STRATEGIES = ("drop", "abandon", "partial", "keep", "impute", "impute_extreme", "viab_x", "viab_x_partial", "viab_node", "viab_node_ec",
+              "pend_node", "viab_node_pend", "partial_joint")
+NODE_LEVEL = ("viab_node", "viab_node_ec", "viab_node_pend")
+JOINT_PENDING = ("pend_node", "viab_node_pend", "partial_joint")  # X_pending sampled jointly, not a kriging believer
+LS_NODES = {"al": ("q", "rho", "U"), "cu": ("q", "rho_m", "U", "m")}  # length scales logged each iteration
 VIABLE_BOUND = 0.8  # AddExecutionViability's feasibility threshold
 MIN_ZEROS = 3  # its trigger: at least this many abandoned (input-labelled) runs
 ETA = 1e-3  # BoTorch's default temperature for the sigmoid on outcome constraints
@@ -394,7 +410,10 @@ class DataView:
             missing = [n for n in net.ORDER if n not in calphad_nodes and n not in observed]
             if strategy == "abandon":
                 self.pending.append((t["x"], [n for n in net.ORDER if n not in calphad_nodes]))
-            elif strategy == "partial":
+            elif strategy in ("partial", "partial_joint"):
+                self.pending.append((t["x"], missing))
+            elif strategy in ("pend_node", "viab_node_pend") and blk["label"] == "input":
+                # the Dec 4 lists: the run is abandoned at the stage that failed; its stages up to there are fit
                 self.pending.append((t["x"], missing))
             elif strategy == "viab_x" and blk["label"] == "input":
                 self.pending.append((t["x"], [n for n in net.ORDER if n not in calphad_nodes]))
@@ -460,7 +479,13 @@ class Model:
         self.view = DataView(fl, strategy)
         self.network = net.BA.Network(self.view)
         self.n_pending = len(self.view.pending)
-        if self.view.pending:
+        self.joint = None  # (pending designs [p, D], {node: missing mask [p]}) for joint X_pending
+        self.eps_p = None
+        if self.view.pending and strategy in JOINT_PENDING:
+            Xp = torch.stack([x for x, _ in self.view.pending])
+            miss = {n: torch.tensor([n in nodes for _, nodes in self.view.pending]) for n in net.ORDER}
+            self.joint = (Xp, miss)
+        elif self.view.pending:
             self._condition_pending()
         self.vx = fit_viability(*self.view.vx) if strategy in ("viab_x", "viab_x_partial") else None
         self.vnode = {}
@@ -514,6 +539,90 @@ def node_samples(fl: FailLab, network, x, eps):
     return vals, obj
 
 
+def _rbf(A, B):
+    """RBF kernel between scaled inputs A [..., a, d] and B [..., b, d] (batched)."""
+    d2 = (A * A).sum(-1, keepdim=True) - 2 * A @ B.transpose(-1, -2) + (B * B).sum(-1).unsqueeze(-2)
+    return torch.exp(-0.5 * d2.clamp_min(0))
+
+
+def _objective(fl: FailLab, network, x, vals):
+    BA = fl.BA
+    if fl.cu:
+        return vals["U"] * BA.sig((vals["m"] - network.m_ref) / BA.GATE_SCALE) - BA.LAMBDA * BA.burden(x).unsqueeze(-1)
+    return vals["U"] - BA.LAMBDA * BA.burden(x).unsqueeze(-1)
+
+
+def joint_node_samples(fl: FailLab, network, x, eps, Xp, miss, eps_p):
+    """Network samples at candidates x [m, D], drawn jointly with the pending runs Xp [p, D].
+
+    BoTorch's MC acquisition functions append X_pending to every candidate batch and sample the
+    joint posterior. Here, node by node: the pending runs that lack the node are sampled jointly
+    with each other (their own base samples eps_p), and each candidate's sample is then drawn from
+    its conditional given theirs. Nodes a pending run has data for are sampled marginally (their
+    posterior is their data). Within a node this is exact; across nodes each Monte Carlo sample
+    carries its own parent values, as in the vendored sampler. With no pending run missing a node,
+    the candidates' samples equal the vendored ones (same base samples).
+    Returns (vals_c, obj_c [m, S], vals_p, obj_p [p, S]).
+    """
+    BA, net = fl.BA, fl.net
+    S = eps[net.ORDER[0]].shape[-1]
+    vals_c, vals_p = {}, {}
+    xe, xpe = x.unsqueeze(-2), Xp.unsqueeze(-2)
+    for n in net.ORDER:
+        dims, parents = net.SPEC[n]
+        if parents:
+            ic, ip = BA.node_input(n, xe, vals_c), BA.node_input(n, xpe, vals_p)
+        else:
+            ic, ip = x[..., dims].unsqueeze(-2), Xp[..., dims].unsqueeze(-2)
+        gp = network.gp[n]
+        k = miss[n]
+        if not bool(k.any()):
+            vals_c[n] = network._sample(n, ic, eps[n])
+            vals_p[n] = network._sample(n, ip, eps_p[n])
+            continue
+        ic = ic.expand(ic.shape[0], S, ic.shape[-1])
+        ip = ip.expand(ip.shape[0], S, ip.shape[-1])
+        mc, vc, Vc = gp.post_std(ic, return_V=True)  # [m, S], [m, S], [m, S, N]
+        mp, vp, Vp = gp.post_std(ip, return_V=True)  # [p, S], ...
+        sp = mp + vp.sqrt() * eps_p[n]
+        idx = k.nonzero().squeeze(-1)
+        Zk = (ip[idx] / gp.ls).transpose(0, 1)  # [S, k, d]
+        Vk = Vp[idx].transpose(0, 1)  # [S, k, N]
+        Kpp = _rbf(Zk, Zk) - Vk @ Vk.transpose(-1, -2)  # pending joint posterior covariance per sample
+        eye = torch.eye(Kpp.shape[-1])
+        for jitter in (1e-6, 1e-5, 1e-4, 1e-3):
+            L, info = torch.linalg.cholesky_ex(Kpp + (gp.noise + jitter) * eye)
+            if not bool(info.any()):
+                break
+        mk = mp[idx].transpose(0, 1)  # [S, k]
+        fk = mk + (L @ eps_p[n][idx].transpose(0, 1).unsqueeze(-1)).squeeze(-1)  # [S, k]
+        Zc = (ic / gp.ls).transpose(0, 1)  # [S, m, d]
+        Kcp = _rbf(Zc, Zk) - Vc.transpose(0, 1) @ Vk.transpose(-1, -2)  # [S, m, k]
+        W = torch.cholesky_solve(Kcp.transpose(-1, -2), L).transpose(-1, -2)  # Kcp Kpp^-1, [S, m, k]
+        cm = mc + (W * (fk - mk).unsqueeze(-2)).sum(-1).transpose(0, 1)
+        cv = (vc - (W * Kcp).sum(-1).transpose(0, 1)).clamp_min(1e-12)
+        vals_c[n] = (cm + cv.sqrt() * eps[n]) * gp.ys + gp.ym
+        sp = sp.clone()
+        sp[idx] = fk.transpose(0, 1)
+        vals_p[n] = sp * gp.ys + gp.ym
+    return vals_c, _objective(fl, network, x, vals_c), vals_p, _objective(fl, network, Xp, vals_p)
+
+
+def _pending_gate(fl: FailLab, model: Model, Xp, vals_p):
+    """Viability gates on the pending runs (viab_node_pend): the stage that stopped each run is
+    gated by its viability model, as a constrained acquisition would gate a pending point."""
+    net = fl.net
+    w = torch.ones_like(next(iter(vals_p.values())))
+    xpe = Xp.unsqueeze(-2)
+    for st, gp in model.vnode.items():
+        if st not in GATED[net.family]["reuse"]:  # only the print / Mines stage stops a pending run here
+            continue
+        z = fl.BA.node_input(GATE_NODE[net.family][st], xpe, vals_p)
+        v = gp.sample(z, model.eps_p["_v" + st])
+        w = w * torch.sigmoid((v - VIABLE_BOUND) / ETA)
+    return w
+
+
 def gated_ei(fl: FailLab, model: Model, P, is_new, eps, best, it, chunk=8192, want_gates=False):
     """Network EI with the strategy's viability gates; is_new [m] marks new-design chains.
     With want_gates, also return each gated stage's mean gate per candidate (its P(viable))."""
@@ -524,7 +633,11 @@ def gated_ei(fl: FailLab, model: Model, P, is_new, eps, best, it, chunk=8192, wa
         x = P[i0 : i0 + chunk]
         nw = is_new[i0 : i0 + chunk]
         e = {n: v[i0 : i0 + chunk] for n, v in eps.items()}
-        vals, obj = node_samples(fl, model.network, x, e)
+        if model.joint is not None:
+            Xp, miss = model.joint
+            vals, obj, vals_p, obj_p = joint_node_samples(fl, model.network, x, e, Xp, miss, model.eps_p)
+        else:
+            vals, obj = node_samples(fl, model.network, x, e)
         w = torch.ones_like(obj)
         if model.vx is not None:
             v = model.vx.sample(x.unsqueeze(-2), e["_vx"])
@@ -546,7 +659,14 @@ def gated_ei(fl: FailLab, model: Model, P, is_new, eps, best, it, chunk=8192, wa
                 if st in GATED[net.family]["new"] or st in GATED[net.family]["reuse"]:
                     w = w * gate
                     gmean.setdefault(st, []).append(gate.mean(-1))
-        out.append(((obj - best).clamp_min(0) * w).mean(-1))
+        if model.joint is not None:
+            # q-batch EI with the pending runs appended: the candidate is credited only with
+            # improvement beyond the best pending sample (BoTorch's X_pending), per Monte Carlo sample
+            wp = _pending_gate(fl, model, Xp, vals_p) if model.vnode else torch.ones_like(obj_p)
+            ip = ((obj_p - best).clamp_min(0) * wp).max(0).values  # [S]
+            out.append(((obj - best).clamp_min(0) * w - ip).clamp_min(0).mean(-1))
+        else:
+            out.append(((obj - best).clamp_min(0) * w).mean(-1))
     if want_gates:
         return torch.cat(out), {st: torch.cat(v) for st, v in gmean.items()}
     return torch.cat(out)
@@ -645,6 +765,12 @@ def run(net, strategy: str, scenario: str, kappa: float, seed: int, budget: floa
         eps["_vx"] = torch.randn(P.shape[0], S_MC, generator=gv)
         for st in ("A", "L", "U", "M"):
             eps["_v" + st] = torch.randn(P.shape[0], S_MC, generator=gv)
+        if model.joint is not None:
+            gp_ = torch.Generator().manual_seed(700_000 + 1000 * seed + it)
+            npend = model.joint[0].shape[0]
+            model.eps_p = {n: torch.randn(npend, S_MC, generator=gp_) for n in net.ORDER}
+            for st in ("A", "L", "U", "M"):
+                model.eps_p["_v" + st] = torch.randn(npend, S_MC, generator=gp_)
         if strategy == "viab_node_ec":
             ei, gates = gated_ei(fl, model, P, is_new, eps, best, it, want_gates=True)
             reuse_cost = {i: lab.mines_cost(i) for i in range(len(d.lots))} if fl.cu else {}
@@ -663,6 +789,8 @@ def run(net, strategy: str, scenario: str, kappa: float, seed: int, budget: floa
         curve.append(dict(spent=d.spent, best=max(v for _, v in d.full), action=t["kind"], complete=t["complete"],
                           fail=None if blk is None else f"{blk['stage']}:{blk['kind']}:{blk['label']}" + (":pre" if blk["precondition"] else ""),
                           ei=float(ei[j]), pend=model.n_pending))
+        if strategy in JOINT_PENDING or strategy in ("keep", "viab_node", "partial"):
+            curve[-1]["ls"] = {n: [round(float(v), 5) for v in model.network.gp[n].ls] for n in LS_NODES[net.family]}
         if verbose:
             c = curve[-1]
             print(f"it {it:3d} {c['action']:5s} {str(c['fail']):22s} spent {d.spent:8.0f} best {c['best']:.3f} pend {model.n_pending} {time.time() - t0:.0f}s", flush=True)
@@ -698,5 +826,9 @@ def summarize(net, fl, truth, strategy, scenario, kappa, eta, seed, budget, curv
         "input_failures": len(inp), "repeat_input_failures": repeats,
         "iters_with_viability_active": n_viab_active,
         "final_best": curve[-1]["best"], "best_x": [round(float(v), 4) for v in best_x],
+        # every failed stage attempt with its node input, for the pending analysis (pending/)
+        "failed_rows": [dict(trial=r["trial"], stage=r["stage"], kind=r["kind"], label=r["label"], pre=r["precondition"],
+                             z=None if r["z"] is None else [round(float(v), 5) for v in r["z"]])
+                        for r in fl.rows if r["status"] == "FAILED"],
         "gp_fits": dict(fl.BA.FIT_LOG),
     }

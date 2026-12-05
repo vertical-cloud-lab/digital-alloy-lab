@@ -1,0 +1,8 @@
+# Dec 4 follow-up (issue #274): the per-stage pending lists, sampled jointly as X_pending.
+# One "net kappa scenario seeds strategy..." per line, run in order by run_sweep.py --plan; matched to the Nov 26 seeds.
+al 1 mixed 0-19 pend_node viab_node_pend partial_joint
+al 1 edge 0-15 pend_node viab_node_pend partial_joint
+cu-toy 1 mixed 0-15 pend_node viab_node_pend partial_joint
+al 0 mixed 0-15 pend_node viab_node_pend partial_joint
+cu-phys 1 mixed 0-11 pend_node viab_node_pend partial_joint
+al 1 mislabel 0-19 pend_node viab_node_pend

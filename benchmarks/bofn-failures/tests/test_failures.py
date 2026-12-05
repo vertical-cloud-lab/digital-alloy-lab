@@ -159,3 +159,73 @@ def test_strategy_rules():
     assert o["viab_x_partial"]["pending"] == ni and o["viab_x_partial"]["vx_zeros"] == ni
     assert o["viab_node"]["blocked_obs_kept"] == o["viab_node"]["blocked_obs"] and o["viab_node"]["pending"] == 0
     assert o["viab_node"]["vnode_zeros"] == o["viab_node"]["n_input_rows"]
+    # the Dec 4 follow-up (pending/): one abandoned list per stage, sampled jointly as X_pending
+    assert o["pend_node"]["blocked_obs_kept"] == o["pend_node"]["blocked_obs"] and o["pend_node"]["pending"] == ni
+    assert o["pend_node"]["vnode_zeros"] == {}
+    assert o["viab_node_pend"]["blocked_obs_kept"] == o["viab_node_pend"]["blocked_obs"] and o["viab_node_pend"]["pending"] == ni
+    assert o["viab_node_pend"]["vnode_zeros"] == o["viab_node_pend"]["n_input_rows"]
+    assert o["partial_joint"]["blocked_obs_kept"] == o["partial_joint"]["blocked_obs"] and o["partial_joint"]["pending"] == nb
+
+
+JOINT = """
+import json, sys, warnings
+warnings.filterwarnings("ignore")
+import torch
+torch.set_num_threads(1)
+sys.path.insert(0, ".")
+from netload import load
+import policy as PO
+net = load({name!r})
+BA, POL = net.BA, net.POL
+truth = net.truth(1.0)
+torch.manual_seed(0)
+d, lab = POL.initial_data(truth, 0)
+fl = PO.FailLab(net, truth, d, lab, PO.FailureModel(net.family, "mixed", 0, 1.0))
+g = torch.Generator().manual_seed(5)
+for k in range(30):
+    x = net.feasible(torch.rand(64, net.D, generator=g))[0]
+    if k % 3 == 2 and d.lots:
+        fl.run_reuse(x, int(torch.randint(len(d.lots), (1,), generator=g)))
+    else:
+        fl.run_new(x)
+model = PO.Model(fl, "pend_node")
+Xp, miss = model.joint
+S = 4096
+gen = torch.Generator().manual_seed(1)
+eps_p = {{n: torch.randn(Xp.shape[0], S, generator=gen) for n in net.ORDER}}
+cand = torch.cat([Xp[:1], net.feasible(torch.rand(256, net.D, generator=gen))[:8]])
+eps = {{n: torch.randn(cand.shape[0], S, generator=gen) for n in net.ORDER}}
+# 1. nothing missing: the joint sampler is the vendored sampler
+none = {{n: torch.zeros_like(m) for n, m in miss.items()}}
+vc, oc, _, _ = PO.joint_node_samples(fl, model.network, cand, eps, Xp, none, eps_p)
+_, ref = PO.node_samples(fl, model.network, cand, eps)
+same = float((oc - ref).abs().max())
+# 2. a candidate equal to a pending run gets that run's samples, so no gain over it
+vc, oc, vp, op = PO.joint_node_samples(fl, model.network, cand, eps, Xp, miss, eps_p)
+dup = float((oc[0] - op[0]).abs().max())
+# 3. one node, empirical covariance between a candidate and a pending input against the GP posterior
+n0 = [n for n in net.ORDER if bool(miss[n].any())][0]
+gp = model.network.gp[n0]
+j = int(miss[n0].nonzero()[0])
+zp = BA.node_input(n0, Xp[j:j+1].unsqueeze(-2), {{p: vp[p][j:j+1, :1] for p in net.SPEC[n0][1]}})[0, 0] if net.SPEC[n0][1] else Xp[j, net.SPEC[n0][0]]
+zc = zp + 0.3 * gp.ls * torch.randn(zp.shape, generator=gen)
+mp_, vp_, Vp_ = gp.post_std(zp[None], return_V=True)
+mc_, vc_, Vc_ = gp.post_std(zc[None], return_V=True)
+cov = float(gp.cov_std(zc[None], Vc_, zp[None], Vp_)[0, 0])
+rho = cov / float((vc_ * vp_).sqrt())
+print(json.dumps(dict(same=same, dup=dup, n_pending=int(Xp.shape[0]), rho=rho, node=n0)))
+"""
+
+
+def test_joint_pending_al():
+    o = _py(JOINT.format(name="al"))
+    assert o["n_pending"] >= 1
+    assert o["same"] < 1e-12  # with nothing missing, exactly the vendored samples
+    assert o["dup"] < 5e-3  # a candidate on top of a pending run moves with it: zero gain
+
+
+def test_joint_pending_cu():
+    o = _py(JOINT.format(name="cu-toy"))
+    assert o["n_pending"] >= 1
+    assert o["same"] < 1e-12
+    assert o["dup"] < 5e-3
