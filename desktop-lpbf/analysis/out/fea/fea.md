@@ -4,17 +4,17 @@ Peak stresses at sharp re-entrant edges of the CAD (pocket floors, box-cut slots
 
 | Case | Material | Load | Max σ_vM (MPa), where | Max displacement | Criterion | Result |
 |---|---|---|---|---|---|---|
-| 1 Chamber: frame + floor plate (bonded across the floor joint), open top, full vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm net + lid 5.9 kN + door 2.4 kN + module/plenum/funnel 1.2 kN under the floor | 53.9 at (107, -95, 99); 99.5 %: 22.5 | 208.2 µm; door land Δy 194.0 µm, lid land Δz 83.1 µm; floor-joint σz -12.69..0.31 MPa | SF ≥ 2 yield, Goodman ≥ 2 | SF 5.1 yield, 2.0 vs welded HAZ (110 MPa), Goodman 2.7: pass |
-| 1b Chamber: frame + floor plate + lid bonded, full vacuum, as built in lpbf_low.py | 6061-T6 aluminium | as 1, lid included | 28.8 at (60, 95, 8); 99.5 %: 9.6 | 62.4 µm at (2, -5, -2); door land Δy 4.3 µm; window seat 48.7 µm | SF ≥ 2 yield, Goodman ≥ 2 | SF 9.6 yield, 3.8 vs HAZ, Goodman 5.1: pass |
-| 1b′ Same body at +20 mbar (argon working pressure) | 6061-T6 aluminium | the vacuum loads reversed × 0.002/0.1013 | 0.57 at (60, 95, 8) | 1.23 µm; door land Δy 0.08 µm | SF ≥ 2 | SF 486: pass |
-| 2 Lid, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm on top + window/dose/camera loads | 47.3 at (-45, -107, 120) | 68.0 µm; window seat sag 67.6 µm, tilt 156 µrad; camera port 35.6 µm | SF ≥ 2; sag ≪ ±3.7 mm Rayleigh range | SF 6: pass |
-| 3 Door, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm inside the O-ring | 7.2 at (2, -112, 1) | 5.3 µm | SF ≥ 2; latches at +50 mbar | SF 38; latch load 60 N each vs 3.6 kN rating: pass |
-| 4 Recoater block + arm + blade holder (first layout) | 6061-T6 | 10 N up + 10 N drag; 50 N hit | spread 13.1; hit 75.1 at (-112, 33, 14) | blade |uz| 28.1 µm (tip 28.1), |ux| 23.5 µm; over the plate Δuz 15.7 µm; hit |uz| 1 µm | < 5 µm spreading, no yield in a hit | FAIL (hit SF 3.7) |
-| 4 Recoater block + arm + blade holder (as built in lpbf_low.py) | 6061-T6 | 10 N up + 10 N drag; 50 N hit | spread 2.1; hit 11.4 at (-97, 53, 33) | blade |uz| 5.1 µm (tip 4.9), |ux| 2.9 µm; over the plate Δuz 2.4 µm; hit |uz| 0 µm | < 5 µm spreading, no yield in a hit | FAIL (hit SF 24.1) |
-| 5 Z lift arm, as built in lpbf_low.py | 6061-T6 | 50 N down + 10 N side | 2.8 at (24, 55, -153) | rod (0.1, 0.5, -5.5) µm | plate tilt < 10 µm over Ø50 | tilt 7.0 µm: pass |
+| 1 Chamber: frame + floor plate (bonded across the floor joint), open top, full vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm net + lid 5.9 kN + door 2.4 kN + module/plenum/funnel 1.2 kN under the floor | 54.4 at (-107, -95, 99); 99.5 %: 22.5 | 208.2 µm; door land Δy 194.0 µm, lid land Δz 83.0 µm; floor-joint σz -11.38..0.42 MPa | SF ≥ 2 yield, Goodman ≥ 2 | SF 5.1 yield, 2.0 vs welded HAZ (110 MPa), Goodman 2.7: pass |
+| 1b Chamber: frame + floor plate + lid bonded, full vacuum, as built in lpbf_low.py | 6061-T6 aluminium | as 1, lid included | 27.6 at (60, 95, 8); 99.5 %: 9.7 | 62.4 µm at (0, -4, -2); door land Δy 4.3 µm; window seat 48.7 µm | SF ≥ 2 yield, Goodman ≥ 2 | SF 10.0 yield, 4.0 vs HAZ, Goodman 5.3: pass |
+| 1b′ Same body at +20 mbar (argon working pressure) | 6061-T6 aluminium | the vacuum loads reversed × 0.002/0.1013 | 0.54 at (60, 95, 8) | 1.23 µm; door land Δy 0.08 µm | SF ≥ 2 | SF 507: pass |
+| 2 Lid, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm on top + window/dose/camera loads | 50.5 at (-17, 107, 120) | 68.4 µm; window seat sag 68.0 µm, tilt 157 µrad; camera port 34.4 µm | SF ≥ 2; sag ≪ ±3.7 mm Rayleigh range | SF 5: pass |
+| 3 Door, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm inside the O-ring | 10.0 at (-47, -126, 64) | 5.2 µm | SF ≥ 2; latches at +50 mbar | SF 28; latch load 60 N each vs 3.6 kN rating: pass |
+| 4 Recoater block + arm + blade holder (first layout) | 6061-T6 | 10 N up + 10 N drag; 50 N hit | spread 13.0; hit 75.5 at (-112, 33, 14) | blade |uz| 28.2 µm (tip 28.2), |ux| 23.5 µm; over the plate Δuz 15.7 µm; hit |uz| 0 µm | < 5 µm spreading, no yield in a hit | FAIL (hit SF 3.7) |
+| 4 Recoater block + arm + blade holder (as built in lpbf_low.py) | 6061-T6 | 10 N up + 10 N drag; 50 N hit | spread 2.1; hit 11.7 at (-97, 53, 33) | blade |uz| 5.1 µm (tip 5.1), |ux| 3.0 µm; over the plate Δuz 2.4 µm; hit |uz| 0 µm | < 5 µm spreading, no yield in a hit | FAIL (hit SF 23.6) |
+| 5 Z lift arm, as built in lpbf_low.py | 6061-T6 | 50 N down + 10 N side | 2.9 at (-24, 55, -141) | rod (0.1, 0.5, -5.5) µm | plate tilt < 10 µm over Ø50 | tilt 7.0 µm: pass |
 | 6 Optics bridge + posts (first layout: 15 mm plate, 40x40x4 posts) | 6061-T6 | gravity + 6.9 kg of optics | 2.1 | lens bore sag 15.7 µm; f1–f6 = 74, 80, 130, 146, 314, 414 Hz | f1 > 100 Hz | FAIL |
-| 6 Optics bridge + posts (as built in lpbf_low.py) | 6061-T6 | gravity + 6.9 kg of optics | 1.1 | lens bore sag 5.0 µm; f1–f6 = 128, 141, 226, 240, 487, 536 Hz | f1 > 100 Hz | pass |
-| 7 Window Ø50.8 × 8 | UV fused silica | 1 atm, simply supported Ø48 | max principal 1.18 (Roark 1.08) | 0.74 µm | SF ≥ 6 vs 52.4 MPa | SF 45 (formula 46); 2.4 mm would do at SF 4, 2.9 mm at SF 6: pass |
+| 6 Optics bridge + posts (as built in lpbf_low.py) | 6061-T6 | gravity + 6.9 kg of optics | 1.3 | lens bore sag 4.9 µm; f1–f6 = 128, 141, 226, 241, 487, 537 Hz | f1 > 100 Hz | pass |
+| 7 Window Ø50.8 × 8 | UV fused silica | 1 atm, simply supported Ø48 | max principal 1.15 (Roark 1.08) | 0.74 µm | SF ≥ 6 vs 52.4 MPa | SF 46 (formula 46); 2.4 mm would do at SF 4, 2.9 mm at SF 6: pass |
 
 ## 1f Floor-plate bolted joint (Shigley) and floor gland (Parker), as built in lpbf_low.py
 
@@ -36,16 +36,16 @@ Since 2026-11-22 every case records when it ran, on which commit of the model, i
 
 | Case | Run (UTC) | Model commit | Nodes | Solver |
 |---|---|---|---|---|
-| 1 | 2026-11-23 22:27 | 0dbb5a3 | 138,021 | ITERATIVE CHOLESKY |
-| 1b | 2026-11-23 22:53 | 0dbb5a3 | 280,819 | ITERATIVE CHOLESKY |
-| 2 | 2026-11-22 06:16 | 9f45d80 | 265,140 | ITERATIVE CHOLESKY |
-| 3 | before 2026-11-22 (not recorded) | – | 39,920 | SPOOLES |
-| 4 (as built in lpbf_low.py) | 2026-11-22 06:45 | 9f45d80 | 300,172 | ITERATIVE CHOLESKY |
-| 4 (first layout) | 2026-11-22 06:33 | 9f45d80 | 114,961 | ITERATIVE CHOLESKY |
-| 5 | before 2026-11-22 (not recorded) | – | 16,985 | SPOOLES |
-| 6 (as built in lpbf_low.py) | 2026-11-23 23:08 | ca392b5+dirty | 133,809, hmax 10 mm | SPOOLES (gravity), SPOOLES (modes) |
-| 6 (first layout: 15 mm plate, 40x40x4 posts) | 2026-11-23 23:03 | ca392b5 | 64,271, hmax 10 mm | SPOOLES (gravity), SPOOLES (modes) |
-| 7 | before 2026-11-22 (not recorded) | – | 16,253 | SPOOLES |
+| 1 | 2026-12-05 19:43 | f02d983 | 137,772 | ITERATIVE CHOLESKY |
+| 1b | 2026-12-05 19:54 | f02d983 | 273,951 | ITERATIVE CHOLESKY |
+| 2 | 2026-12-05 19:38 | ee39b8f | 261,847 | ITERATIVE CHOLESKY |
+| 3 | 2026-12-05 19:32 | ee39b8f | 68,688 | ITERATIVE CHOLESKY |
+| 4 (as built in lpbf_low.py) | 2026-12-05 20:39 | 1b2f3ae | 312,613 | ITERATIVE CHOLESKY |
+| 4 (first layout) | 2026-12-05 20:27 | f02d983 | 114,733 | ITERATIVE CHOLESKY |
+| 5 | 2026-12-05 19:26 | ee39b8f | 16,716 | SPOOLES |
+| 6 (as built in lpbf_low.py) | 2026-12-05 19:40 | f02d983 | 150,270, hmax 10 mm | SPOOLES (gravity), SPOOLES (modes) |
+| 6 (first layout: 15 mm plate, 40x40x4 posts) | 2026-12-05 19:39 | f02d983 | 64,319, hmax 10 mm | SPOOLES (gravity), SPOOLES (modes) |
+| 7 | 2026-12-05 19:26 | ee39b8f | 16,118 | SPOOLES |
 
 ### Checks of the solver and mesh settings
 
@@ -63,15 +63,15 @@ Since 2026-11-22 every case records when it ran, on which commit of the model, i
 - Case 1b: 284,108 → 280,819 nodes; peak 28.0 → 28.8 MPa, still at the inlet slot's round end (back wall, x 60, z 8), 99.5th percentile 9.6 → 9.6 MPa, largest displacement 63 → 62 µm, door land Δy 4.3 µm in both, window seat 49 µm in both; floor joint σz mean -0.82 → -0.86 MPa, most tension +0.20 → +0.25 MPa; SF yield 9.9 → 9.6, Goodman 5.3 → 5.1, HAZ 3.9 → 3.8. At +20 mbar: peak 0.55 → 0.57 MPa, joint tension +0.17 → +0.18 MPa. Peaks, displacements and safety factors moved by 3 % or less (re-meshing alone moves a peak about that much; see the checks above); the joint's local tension, though up by a quarter, stays far below the 8.3 MPa of screw preload on the lands. The chamber's structure conclusions stand. 1b's run record names 0dbb5a3 although HEAD had moved to b09e506 by the end of the run: the commits between touch nothing in cad/.
 
 Mode shapes (case 6): direction of the galvo's centre of mass in each mode, and where the largest motion is.
-- first layout: 15 mm plate, 40x40x4 posts, mode 1: 74 Hz; galvo translates along [-1.0, 0.02, -0.07] at 0.95 of the peak motion (tilt x 100 mm: 0.06); peak at [-116.0, -170.0, 236.0]
+- first layout: 15 mm plate, 40x40x4 posts, mode 1: 74 Hz; galvo translates along [1.0, -0.02, 0.07] at 0.95 of the peak motion (tilt x 100 mm: 0.06); peak at [-116.0, -170.0, 236.0]
 - first layout: 15 mm plate, 40x40x4 posts, mode 2: 80 Hz; galvo translates along [0.01, 1.0, 0.01] at 0.99 of the peak motion (tilt x 100 mm: 0.02); peak at [215.0, 170.0, 236.0]
 - first layout: 15 mm plate, 40x40x4 posts, mode 3: 130 Hz; galvo translates along [0.0, 0.07, 1.0] at 0.59 of the peak motion (tilt x 100 mm: 0.32); peak at [-64.0, -170.0, 236.0]
 - first layout: 15 mm plate, 40x40x4 posts, mode 4: 146 Hz; galvo translates along [0.13, 0.91, -0.39] at 0.27 of the peak motion (tilt x 100 mm: 0.08); peak at [-345.0, -170.0, 236.0]
-- first layout: 15 mm plate, 40x40x4 posts, mode 5: 314 Hz; galvo translates along [0.12, 0.24, -0.96] at 0.30 of the peak motion (tilt x 100 mm: 0.47); peak at [-64.0, -170.0, 221.0]
+- first layout: 15 mm plate, 40x40x4 posts, mode 5: 314 Hz; galvo translates along [-0.12, -0.24, 0.96] at 0.30 of the peak motion (tilt x 100 mm: 0.47); peak at [-64.0, -170.0, 221.0]
 - first layout: 15 mm plate, 40x40x4 posts, mode 6: 414 Hz; galvo translates along [-0.06, -0.88, -0.46] at 0.07 of the peak motion (tilt x 100 mm: 0.32); peak at [-116.0, -170.0, 221.0]
-- as built in lpbf_low.py, mode 1: 128 Hz; galvo translates along [-1.0, 0.0, -0.1] at 0.92 of the peak motion (tilt x 100 mm: 0.07); peak at [-118.0, -190.0, 236.0]
-- as built in lpbf_low.py, mode 2: 141 Hz; galvo translates along [0.02, -1.0, 0.0] at 0.97 of the peak motion (tilt x 100 mm: 0.03); peak at [-62.0, -190.0, 236.0]
-- as built in lpbf_low.py, mode 3: 226 Hz; galvo translates along [-0.07, -0.55, -0.83] at 0.43 of the peak motion (tilt x 100 mm: 0.20); peak at [245.0, -190.0, 236.0]
-- as built in lpbf_low.py, mode 4: 240 Hz; galvo translates along [-0.04, 0.18, -0.98] at 0.62 of the peak motion (tilt x 100 mm: 0.31); peak at [-62.0, -190.0, 211.0]
-- as built in lpbf_low.py, mode 5: 487 Hz; galvo translates along [0.39, -0.02, -0.92] at 0.26 of the peak motion (tilt x 100 mm: 0.38); peak at [-62.0, -190.0, 211.0]
-- as built in lpbf_low.py, mode 6: 536 Hz; galvo translates along [0.9, -0.42, 0.12] at 0.24 of the peak motion (tilt x 100 mm: 0.26); peak at [-360.0, -190.0, 236.0]
+- as built in lpbf_low.py, mode 1: 128 Hz; galvo translates along [1.0, -0.0, 0.09] at 0.91 of the peak motion (tilt x 100 mm: 0.07); peak at [-118.0, -190.0, 236.0]
+- as built in lpbf_low.py, mode 2: 141 Hz; galvo translates along [-0.02, 1.0, -0.0] at 0.97 of the peak motion (tilt x 100 mm: 0.02); peak at [-62.0, -190.0, 236.0]
+- as built in lpbf_low.py, mode 3: 226 Hz; galvo translates along [-0.03, -0.59, -0.8] at 0.41 of the peak motion (tilt x 100 mm: 0.19); peak at [245.0, -190.0, 236.0]
+- as built in lpbf_low.py, mode 4: 241 Hz; galvo translates along [-0.05, 0.19, -0.98] at 0.60 of the peak motion (tilt x 100 mm: 0.31); peak at [-62.0, -190.0, 211.0]
+- as built in lpbf_low.py, mode 5: 487 Hz; galvo translates along [-0.4, 0.01, 0.92] at 0.24 of the peak motion (tilt x 100 mm: 0.38); peak at [-62.0, -190.0, 211.0]
+- as built in lpbf_low.py, mode 6: 537 Hz; galvo translates along [0.91, -0.42, 0.06] at 0.22 of the peak motion (tilt x 100 mm: 0.26); peak at [-360.0, -190.0, 236.0]

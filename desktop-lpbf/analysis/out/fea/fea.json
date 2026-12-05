@@ -3,97 +3,115 @@
   "case": "7 laser window, \u00d850.8 x 8 mm UV fused silica",
   "material": "UV fused silica",
   "load": "0.1013 MPa, simply supported on \u00d848 (unclamped, O-ring)",
-  "nodes": 16253,
-  "elements": 9749,
-  "s1_max": 1.1762971245665215,
+  "nodes": 16118,
+  "elements": 9646,
+  "s1_max": 1.1499365433025832,
   "s1_max_at": [
-   -8.784595419598569,
-   23.811687819841755,
+   3.97343541202206,
+   -25.087283851116467,
    0.0
   ],
   "roark_ss": 1.080631125,
-  "sf_fea": 44.54656812946812,
+  "sf_fea": 45.56773180675585,
   "sf_formula": 45.96869260081696,
   "t_required_mm": {
    "4": 2.359874495304313,
    "6": 2.8902441852517717
   },
-  "u_max_um": 0.7357879338238368,
+  "u_max_um": 0.7357165570161351,
   "criterion": "SF >= 4-6 against the 52.4 MPa abraded modulus of rupture (Corning 7980)",
-  "pass": true
+  "pass": true,
+  "run": {
+   "utc": "2026-12-05 19:26",
+   "commit": "ee39b8f",
+   "nodes": 16118,
+   "solver": "SPOOLES"
+  }
  },
  "5": {
   "case": "5 Z lift arm",
   "material": "6061-T6 aluminium",
   "load": "50 N down + 10 N in x at the rod bore; carriage face (y = 56) fixed",
-  "nodes": 16985,
-  "elements": 9969,
-  "vm_max": 2.8170537970975564,
+  "nodes": 16716,
+  "elements": 9744,
+  "vm_max": 2.8756746624484055,
   "vm_max_at": [
-   24.307307317745614,
-   54.928538874187495,
-   -153.0
+   -24.23258583553749,
+   55.02978686775263,
+   -141.0
   ],
   "u_rod_um": [
-   0.09119192307692309,
-   0.5413434461538461,
-   -5.5290515384615375
+   0.09141873076923075,
+   0.5407366,
+   -5.527876923076923
   ],
-  "u_max": 0.008455514511384685,
-  "tilt_urad": 140.527779176441,
-  "plate_tilt_um_over_50mm": 7.02638895882205,
-  "sf_yield": 97.97469976766722,
+  "u_max": 0.00845414562344871,
+  "tilt_urad": 140.5046186846352,
+  "plate_tilt_um_over_50mm": 7.025230934231761,
+  "sf_yield": 95.97747742611753,
   "criterion": "plate tilt < 10 um across \u00d850 (arm only; the carriage, rail and actuator add their own compliance)",
   "pass": true,
-  "png": "c5_zarm_vm.png"
+  "png": "c5_zarm_vm.png",
+  "run": {
+   "utc": "2026-12-05 19:26",
+   "commit": "ee39b8f",
+   "nodes": 16716,
+   "solver": "SPOOLES"
+  }
  },
  "3": {
   "case": "3 door, vacuum",
   "material": "6061-T6 aluminium",
   "load": "2445 N over the area inside the O-ring; y fixed on the land outside the groove",
-  "nodes": 39920,
-  "elements": 23081,
-  "vm_max": 7.175530372646244,
+  "nodes": 68688,
+  "elements": 40784,
+  "vm_max": 9.95817845337104,
   "vm_max_at": [
-   2.473306490954466,
-   -112.32,
-   0.8500000000000014
+   -46.5267154841672,
+   -126.0,
+   64.36217121018356
   ],
-  "u_max": 0.005270787672308672,
-  "sf_yield": 38.464055709684736,
+  "u_max": 0.005219081174740633,
+  "sf_yield": 27.7159122315757,
   "overpressure_50mbar_total_N": 120.63999999999999,
   "overpressure_per_latch_N": 60.31999999999999,
   "latch_rating_N": 3558.4000000000005,
   "sf_latch": 58.992042440318315,
   "criterion": "SF >= 2 on yield; at +50 mbar each of the 2 toggle latches (McMaster 1807A61, 800 lb) carries half the door load",
   "pass": true,
-  "png": "c3_door_vm.png"
+  "png": "c3_door_vm.png",
+  "run": {
+   "utc": "2026-12-05 19:32",
+   "commit": "ee39b8f",
+   "nodes": 68688,
+   "solver": "ITERATIVE CHOLESKY"
+  }
  },
  "2": {
   "case": "2 lid, vacuum",
   "material": "6061-T6 aluminium",
   "load": "0.1013 MPa on the top face; window 250 N, dose slot and camera port carried round their flanges; z fixed on the outer sealing land, 4 bolt points pinned in-plane",
-  "nodes": 265140,
-  "elements": 164615,
-  "vm_max": 47.28030472828195,
+  "nodes": 261847,
+  "elements": 162429,
+  "vm_max": 50.487665263756256,
   "vm_max_at": [
-   -44.565784930203606,
-   -107.4875,
+   -17.434215069796398,
+   107.48750000000001,
    120.0
   ],
-  "vm_p995": 15.696003745635373,
-  "u_max": 0.06804774603259986,
-  "window_seat_uz": -0.067628,
-  "window_seat_tilt_urad": 155.7935177768185,
-  "camera_port_uz": -0.0355585,
-  "sf_yield": 5.8375258278507545,
+  "vm_p995": 15.907171059621254,
+  "u_max": 0.06838505666423027,
+  "window_seat_uz": -0.0679727,
+  "window_seat_tilt_urad": 157.0750729837864,
+  "camera_port_uz": -0.0344402,
+  "sf_yield": 5.4666817837214,
   "criterion": "window seat sag << Rayleigh range (\u00b13.7 mm) and seat tilt negligible; SF >= 2 on yield",
   "pass": true,
   "png": "c2_lid_vm.png",
   "run": {
-   "utc": "2026-11-22 06:16",
-   "commit": "9f45d80",
-   "nodes": 265140,
+   "utc": "2026-12-05 19:38",
+   "commit": "ee39b8f",
+   "nodes": 261847,
    "solver": "ITERATIVE CHOLESKY"
   }
  },
@@ -104,82 +122,82 @@
   "variants": [
    {
     "variant": "first layout",
-    "nodes": 114961,
-    "elements": 74428,
+    "nodes": 114733,
+    "elements": 74257,
     "spread": {
-     "vm_max": 13.068857615319713,
+     "vm_max": 13.036903623268833,
      "vm_max_at": [
       -110.74569857102847,
       33.0,
       14.588451605609905
      ],
-     "uz_max_um": 28.1477,
-     "ux_max_um": 23.5233,
-     "uz_range_over_plate_um": 15.7447,
-     "uz_tip_um": 28.1477,
-     "uz_root_um": -0.894278,
-     "sf_yield": 21.1189078742785,
+     "uz_max_um": 28.150399999999998,
+     "ux_max_um": 23.542,
+     "uz_range_over_plate_um": 15.747010000000003,
+     "uz_tip_um": 28.150399999999998,
+     "uz_root_um": -0.894252,
+     "sf_yield": 21.170671194299786,
      "png": "c4a_recoater_vm.png"
     },
     "hit": {
-     "vm_max": 75.14260158791416,
+     "vm_max": 75.45769697499388,
      "vm_max_at": [
       -111.5,
       33.0,
       14.0
      ],
-     "uz_max_um": 0.638889,
-     "ux_max_um": 262.755,
-     "uz_range_over_plate_um": 0.8471710000000001,
-     "uz_tip_um": -0.638889,
-     "uz_root_um": -0.156406,
-     "sf_yield": 3.6730162939206976
+     "uz_max_um": 0.385784,
+     "ux_max_um": 262.721,
+     "uz_range_over_plate_um": 0.712793,
+     "uz_tip_um": 0.153509,
+     "uz_root_um": -0.177692,
+     "sf_yield": 3.6576785545345274
     },
     "run": {
-     "utc": "2026-11-22 06:33",
-     "commit": "9f45d80",
-     "nodes": 114961,
+     "utc": "2026-12-05 20:27",
+     "commit": "f02d983",
+     "nodes": 114733,
      "solver": "ITERATIVE CHOLESKY"
     },
     "pass": false
    },
    {
     "variant": "as built in lpbf_low.py",
-    "nodes": 300172,
-    "elements": 206414,
+    "nodes": 312613,
+    "elements": 214588,
     "spread": {
-     "vm_max": 2.1178511635143296,
+     "vm_max": 2.104102698061813,
      "vm_max_at": [
-      -113.5,
-      53.0,
-      33.86602540378444
+      -113.86950259529945,
+      52.621078691661175,
+      33.795255102011396
      ],
-     "uz_max_um": 5.070189999999999,
-     "ux_max_um": 2.9279599999999997,
-     "uz_range_over_plate_um": 2.38063,
-     "uz_tip_um": 4.895359999999999,
-     "uz_root_um": -0.0984471,
-     "sf_yield": 130.32077265619074,
+     "uz_max_um": 5.138850000000001,
+     "ux_max_um": 2.99855,
+     "uz_range_over_plate_um": 2.4158900000000005,
+     "uz_tip_um": 5.138850000000001,
+     "uz_root_um": -0.050384399999999996,
+     "sf_yield": 131.17230459056796,
      "png": "c4b_recoater_vm.png"
     },
     "hit": {
-     "vm_max": 11.436702399221202,
+     "vm_max": 11.685220104446707,
      "vm_max_at": [
-      -97.20474489798858,
-      52.62107869166122,
-      32.86950259529941
+      -97.20474489798846,
+      52.62107869166152,
+      32.869502595299124
      ],
-     "uz_max_um": 0.163982,
-     "ux_max_um": 33.6248,
-     "uz_range_over_plate_um": 0.18742509999999998,
-     "uz_tip_um": -0.163982,
-     "uz_root_um": -0.0143244,
-     "sf_yield": 24.132830458086815
+     "uz_max_um": 0.156889,
+     "ux_max_um": 34.205,
+     "uz_range_over_plate_um": 0.1825209,
+     "uz_tip_um": 0.135574,
+     "uz_root_um": 0.00651652,
+     "sf_yield": 23.61958076382067
     },
     "run": {
-     "utc": "2026-11-22 06:45",
-     "commit": "9f45d80",
-     "nodes": 300172,
+     "utc": "2026-12-05 20:39",
+     "commit": "1b2f3ae",
+     "nodes": 312613,
      "solver": "ITERATIVE CHOLESKY"
     },
     "pass": false
@@ -194,32 +212,33 @@
   "variants": [
    {
     "variant": "first layout: 15 mm plate, 40x40x4 posts",
-    "nodes": 64271,
-    "elements": 31797,
+    "nodes": 64319,
+    "elements": 31823,
+    "optics_kg": 6.9,
     "gravity": {
-     "lens_bore_sag_um": -15.69667695652174,
-     "u_max_um": 22.347102938117168,
-     "vm_max": 2.0854646234501315
+     "lens_bore_sag_um": -15.69493652173913,
+     "u_max_um": 22.341743015749888,
+     "vm_max": 2.085596241577454
     },
     "png": "c6a_bridge_mode1.png",
     "modes": [
      {
-      "f_hz": 73.65614,
+      "f_hz": 73.65645,
       "galvo_dir": [
-       -1.0,
-       0.02,
-       -0.07
+       1.0,
+       -0.02,
+       0.07
       ],
       "max_at": [
        -116.0,
        -170.0,
        236.0
       ],
-      "galvo_rel": 0.951402679976194,
-      "galvo_tilt_rel": 0.06440027118955537
+      "galvo_rel": 0.9514764008236635,
+      "galvo_tilt_rel": 0.06441587726172181
      },
      {
-      "f_hz": 79.50394,
+      "f_hz": 79.50589,
       "galvo_dir": [
        0.01,
        1.0,
@@ -230,11 +249,11 @@
        170.0,
        236.0
       ],
-      "galvo_rel": 0.9851807793653156,
-      "galvo_tilt_rel": 0.02095413310073335
+      "galvo_rel": 0.9851991062904525,
+      "galvo_tilt_rel": 0.020970183794177113
      },
      {
-      "f_hz": 130.0535,
+      "f_hz": 130.0582,
       "galvo_dir": [
        0.0,
        0.07,
@@ -245,11 +264,11 @@
        -170.0,
        236.0
       ],
-      "galvo_rel": 0.590559733973062,
-      "galvo_tilt_rel": 0.3202029302415927
+      "galvo_rel": 0.5906134573899541,
+      "galvo_tilt_rel": 0.3202366488358506
      },
      {
-      "f_hz": 145.8655,
+      "f_hz": 145.8685,
       "galvo_dir": [
        0.13,
        0.91,
@@ -260,26 +279,26 @@
        -170.0,
        236.0
       ],
-      "galvo_rel": 0.2676319589644302,
-      "galvo_tilt_rel": 0.08232312697946645
+      "galvo_rel": 0.2676765309850096,
+      "galvo_tilt_rel": 0.08239980681839412
      },
      {
-      "f_hz": 314.4177,
+      "f_hz": 314.4277,
       "galvo_dir": [
-       0.12,
-       0.24,
-       -0.96
+       -0.12,
+       -0.24,
+       0.96
       ],
       "max_at": [
        -64.0,
        -170.0,
        221.0
       ],
-      "galvo_rel": 0.30461087096114725,
-      "galvo_tilt_rel": 0.47014685329135725
+      "galvo_rel": 0.304554814993029,
+      "galvo_tilt_rel": 0.47013173308483136
      },
      {
-      "f_hz": 413.9573,
+      "f_hz": 413.9182,
       "galvo_dir": [
        -0.06,
        -0.88,
@@ -290,14 +309,14 @@
        -170.0,
        221.0
       ],
-      "galvo_rel": 0.07320531312430256,
-      "galvo_tilt_rel": 0.32065666116228586
+      "galvo_rel": 0.0732335357946828,
+      "galvo_tilt_rel": 0.3204974299841242
      }
     ],
     "run": {
-     "utc": "2026-11-23 23:03",
-     "commit": "ca392b5",
-     "nodes": 64271,
+     "utc": "2026-12-05 19:39",
+     "commit": "f02d983",
+     "nodes": 64319,
      "solver": "SPOOLES (gravity), SPOOLES (modes)",
      "mesh": {
       "hmax": 10.0,
@@ -305,70 +324,70 @@
       "per_circle": 6.0
      }
     },
-    "pass": false,
-    "optics_kg": 6.9
+    "pass": false
    },
    {
     "variant": "as built in lpbf_low.py",
-    "nodes": 133809,
-    "elements": 74247,
+    "nodes": 150270,
+    "elements": 84342,
+    "optics_kg": 6.9,
     "gravity": {
-     "lens_bore_sag_um": -4.989864572649573,
-     "u_max_um": 7.078072843725543,
-     "vm_max": 1.0857004302740283
+     "lens_bore_sag_um": -4.9335077599999995,
+     "u_max_um": 7.0402005416815365,
+     "vm_max": 1.3218986801672812
     },
     "png": "c6b_bridge_mode1.png",
     "modes": [
      {
-      "f_hz": 128.2472,
+      "f_hz": 128.2725,
       "galvo_dir": [
-       -1.0,
-       0.0,
-       -0.1
+       1.0,
+       -0.0,
+       0.09
       ],
       "max_at": [
        -118.0,
        -190.0,
        236.0
       ],
-      "galvo_rel": 0.9162220154504799,
-      "galvo_tilt_rel": 0.07011121770375334
+      "galvo_rel": 0.9149114065839256,
+      "galvo_tilt_rel": 0.0709110644558497
      },
      {
-      "f_hz": 140.7439,
+      "f_hz": 140.7604,
       "galvo_dir": [
-       0.02,
-       -1.0,
-       0.0
+       -0.02,
+       1.0,
+       -0.0
       ],
       "max_at": [
        -62.0,
        -190.0,
        236.0
       ],
-      "galvo_rel": 0.9731664766159327,
-      "galvo_tilt_rel": 0.025145526122101854
+      "galvo_rel": 0.9722464527439175,
+      "galvo_tilt_rel": 0.024999978595256045
      },
      {
-      "f_hz": 225.5957,
+      "f_hz": 225.6709,
       "galvo_dir": [
-       -0.07,
-       -0.55,
-       -0.83
+       -0.03,
+       -0.59,
+       -0.8
       ],
       "max_at": [
        245.0,
        -190.0,
        236.0
       ],
-      "galvo_rel": 0.42550224293520106,
-      "galvo_tilt_rel": 0.19885913722716428
+      "galvo_rel": 0.4109562041866416,
+      "galvo_tilt_rel": 0.19230694430313092
      },
      {
-      "f_hz": 240.2532,
+      "f_hz": 240.7973,
       "galvo_dir": [
-       -0.04,
-       0.18,
+       -0.05,
+       0.19,
        -0.98
       ],
       "max_at": [
@@ -376,44 +395,44 @@
        -190.0,
        211.0
       ],
-      "galvo_rel": 0.6186499389963884,
-      "galvo_tilt_rel": 0.3136526549515045
+      "galvo_rel": 0.6048162478306355,
+      "galvo_tilt_rel": 0.3122274672510774
      },
      {
-      "f_hz": 486.8887,
+      "f_hz": 487.3888,
       "galvo_dir": [
-       0.39,
-       -0.02,
-       -0.92
+       -0.4,
+       0.01,
+       0.92
       ],
       "max_at": [
        -62.0,
        -190.0,
        211.0
       ],
-      "galvo_rel": 0.25796180904634,
-      "galvo_tilt_rel": 0.380271674692781
+      "galvo_rel": 0.23658655062668738,
+      "galvo_tilt_rel": 0.3829218585195553
      },
      {
-      "f_hz": 536.4119,
+      "f_hz": 537.0502,
       "galvo_dir": [
-       0.9,
+       0.91,
        -0.42,
-       0.12
+       0.06
       ],
       "max_at": [
        -360.0,
        -190.0,
        236.0
       ],
-      "galvo_rel": 0.2372473293118588,
-      "galvo_tilt_rel": 0.26060630708276755
+      "galvo_rel": 0.22269352010806148,
+      "galvo_tilt_rel": 0.2589852380377414
      }
     ],
     "run": {
-     "utc": "2026-11-23 23:08",
-     "commit": "ca392b5+dirty",
-     "nodes": 133809,
+     "utc": "2026-12-05 19:40",
+     "commit": "f02d983",
+     "nodes": 150270,
      "solver": "SPOOLES (gravity), SPOOLES (modes)",
      "mesh": {
       "hmax": 10.0,
@@ -421,8 +440,7 @@
       "per_circle": 6.0
      }
     },
-    "pass": true,
-    "optics_kg": 6.9
+    "pass": true
    }
   ],
   "criterion": "first mode > 100 Hz (60 Hz minimum) so building and VLM vibration don't excite the galvo"
@@ -431,41 +449,41 @@
   "case": "1 chamber: frame + floor plate (bonded across the floor joint), open top, full vacuum",
   "material": "6061-T6 aluminium",
   "load": "-0.1013 MPa on 1416 cm2 of wetted faces; lid 5907 N on the top land; door 2445 N on its land; module 733 N, outlet plenum 185 N and funnel 257 N up on the floor plate round their openings; 4 leg pads under the floor plate fixed",
-  "nodes": 138021,
-  "elements": 80636,
-  "vm_max": 53.875655006718944,
+  "nodes": 137772,
+  "elements": 80422,
+  "vm_max": 54.44452205491476,
   "vm_max_at": [
-   106.75,
+   -106.74999999999999,
    -95.0,
-   99.12916512459884
+   99.12916512459886
   ],
-  "vm_p995": 22.49126958427568,
-  "u_max": 0.20816383437699057,
+  "vm_p995": 22.482421159210087,
+  "u_max": 0.20817067174065226,
   "u_max_at": [
    4.263256414560601e-13,
    -95.0,
    120.0
   ],
-  "door_land_uy_range": 0.1939951,
-  "door_land_u_max": 0.191881,
-  "lid_land_uz_range": 0.08305003,
+  "door_land_uy_range": 0.19399221,
+  "door_land_u_max": 0.191873,
+  "lid_land_uz_range": 0.08304961,
   "floor_joint_sz": {
-   "n": 419,
-   "mean": -0.8831371249642004,
-   "min": -12.6911,
-   "max": 0.310093
+   "n": 427,
+   "mean": -0.8262877717798595,
+   "min": -11.3824,
+   "max": 0.420082
   },
-  "sf_yield": 5.122907553802909,
-  "sf_haz": 2.04173851782,
-  "sf_fatigue_goodman": 2.731906866178477,
-  "sf_yield_p995": 12.271428207545911,
+  "sf_yield": 5.069380528708034,
+  "sf_haz": 2.020405283180738,
+  "sf_fatigue_goodman": 2.703362363696826,
+  "sf_yield_p995": 12.276257883681474,
   "criterion": "SF >= 2 on yield at the peak; seal faces move << the O-rings' squeeze; Goodman SF >= 2 for vacuum cycles",
   "pass": true,
   "png": "c1_chamber_vm.png",
   "run": {
-   "utc": "2026-11-23 22:27",
-   "commit": "0dbb5a3",
-   "nodes": 138021,
+   "utc": "2026-12-05 19:43",
+   "commit": "f02d983",
+   "nodes": 137772,
    "solver": "ITERATIVE CHOLESKY"
   }
  },
@@ -473,65 +491,65 @@
   "case": "1b chamber: frame + floor plate + lid bonded, full vacuum and +20 mbar",
   "material": "6061-T6 aluminium",
   "load": "vacuum: suction inside incl. the lid underside, door on its land, window/dose/camera covers round their flanges, module/plenum/funnel loads under the floor; +20 mbar: the same loads reversed and scaled by 0.002/0.101325 (linear); 4 leg pads fixed",
-  "nodes": 280819,
-  "elements": 162669,
-  "vm_max": 28.761521877959776,
+  "nodes": 273951,
+  "elements": 158705,
+  "vm_max": 27.556892823360343,
   "vm_max_at": [
    60.0,
    95.0,
    8.0
   ],
-  "vm_p995": 9.64665810597239,
-  "u_max": 0.06239583447726884,
+  "vm_p995": 9.683152161995835,
+  "u_max": 0.06237245438235357,
   "u_max_at": [
-   1.793000237060511,
-   -4.561370388153904,
+   0.42144677105612516,
+   -4.427585142507823,
    -2.0
   ],
-  "door_land_uy_range": 0.0042755499999999995,
-  "window_seat_uz": -0.0487161,
+  "door_land_uy_range": 0.00427808,
+  "window_seat_uz": -0.0486639,
   "floor_joint_sz": {
-   "n": 417,
-   "mean": -0.864001997908873,
-   "min": -9.06365,
-   "max": 0.252846
+   "n": 415,
+   "mean": -0.8024265238289158,
+   "min": -8.98085,
+   "max": 0.244604
   },
-  "sf_yield": 9.596154235896028,
-  "sf_haz": 3.8245542244513158,
-  "sf_fatigue_goodman": 5.117367309603538,
+  "sf_yield": 10.015642974306274,
+  "sf_haz": 3.991741765122066,
+  "sf_fatigue_goodman": 5.341069211836145,
   "plus20mbar": {
-   "vm_max": 0.5677224555303189,
+   "vm_max": 0.5439265794763498,
    "vm_max_at": [
     60.0,
     95.0,
     8.0
    ],
-   "vm_p995": 0.1904114313446323,
-   "u_max": 0.0012315983127231575,
+   "vm_p995": 0.19113134460700998,
+   "u_max": 0.0012311506842418237,
    "u_max_at": [
-    1.793000237060511,
-    -4.561370388153904,
+    0.42144677105612516,
+    -4.427585142507823,
     -2.0
    ],
-   "door_land_uy_range": 8.439170000000001e-05,
-   "window_seat_uz": 0.000961572,
+   "door_land_uy_range": 8.44501e-05,
+   "window_seat_uz": 0.000960529,
    "floor_joint_sz": {
-    "n": 417,
-    "mean": 0.017054077158752998,
-    "min": -0.0049886,
-    "max": 0.178904
+    "n": 415,
+    "mean": 0.015838520953493977,
+    "min": -0.00482385,
+    "max": 0.177268
    },
-   "sf_yield": 486.1530441704721,
-   "sf_haz": 193.75664803895629,
-   "sf_fatigue_goodman": 259.2521581610367
+   "sf_yield": 507.42142490207283,
+   "sf_haz": 202.23317659140585,
+   "sf_fatigue_goodman": 270.59400548951834
   },
   "criterion": "as case 1",
   "pass": true,
   "png": "c1b_chamber_lid_vm.png",
   "run": {
-   "utc": "2026-11-23 22:53",
-   "commit": "0dbb5a3",
-   "nodes": 280819,
+   "utc": "2026-12-05 19:54",
+   "commit": "f02d983",
+   "nodes": 273951,
    "solver": "ITERATIVE CHOLESKY"
   }
  },

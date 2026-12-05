@@ -709,7 +709,13 @@ def recoater_body(parts, variant):
         arm = part(parts, "Recoater arm").shape
         hold = part(parts, "Blade holder").shape
     hb = hold.BoundingBox()
-    body = blk.fuse(arm).fuse(hold).clean()
+    fused = blk.fuse(arm).fuse(hold)
+    body = fused.clean()
+    if not body.isValid():
+        # 2026-12-05: clean() (OpenCascade's UnifySameDomain) left the as-built body invalid, with a zero-area face that neither of
+        # gmsh's 3D meshers can close; the fused body as it is was valid (44 faces against 39, 0.015 % more volume) and meshes
+        print("  note: clean() left the recoater body invalid; meshing the fused body as it is")
+        body = fused
     sols = body.Solids()
     if len(sols) > 1:
         print(f"  note: recoater body has {len(sols)} solids (volumes {[round(x.Volume()) for x in sols]}); meshing them conformally")

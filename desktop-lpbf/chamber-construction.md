@@ -208,8 +208,11 @@ So the joint never opens in service, even with the stiffest O-ring and a regulat
 
 [`analysis/fea/fea.py`](analysis/fea/fea.py) cases 1, 1b and 1f; results in [`analysis/out/fea/fea.md`](analysis/out/fea/fea.md).
 Both chamber cases use 6061-T6 (yield 276 MPa), quadratic tetrahedra and the four leg pads under the floor plate fixed.
-Cases 1 and 1b were last run on 2026-11-23, on the model at 0dbb5a3, under the 4.5 GB memory cap (ccx's ITERATIVE CHOLESKY; 2.0 GB peak).
-Against the run before, every peak, displacement and safety factor moved by 3 % or less.
+The table below is the run of 2026-11-23, on the model at 0dbb5a3, under the 4.5 GB memory cap (ccx's ITERATIVE CHOLESKY; 2.0 GB
+peak). Against the run before it, every peak, displacement and safety factor moved by 3 % or less.
+Both cases were run again on 2026-12-05, after PR 281 was merged, and gave the same within meshing: 54.4 MPa at the mirror-image
+corner of the door opening (SF 5.1 as before), and 27.6 MPa with the lid (SF 10.0, was 9.6). [`fea.md`](analysis/out/fea/fea.md)
+holds that run.
 Loads: suction on every wetted face; the lid (case 1) and the door carried on their lands; and the module, outlet plenum and
 funnel, which close the port and the two slots from below, pushing up on the floor plate round their openings.
 
