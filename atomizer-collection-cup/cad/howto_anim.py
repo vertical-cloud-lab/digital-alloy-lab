@@ -144,7 +144,7 @@ class Stage:
         for act in self.a.values():
             act.SetVisibility(False)
 
-    def show(self, key, offset=(0, 0, 0), rotz=0.0, about=(0.0, 0.0), opacity=None, color=None):
+    def show(self, key, offset=(0, 0, 0), rotz=0.0, about=(0.0, 0.0), opacity=None, color=None, mat=None):
         act = self.a.get(key)
         if act is None:
             return
@@ -152,7 +152,7 @@ class Stage:
             act.SetVisibility(False)
             return
         act.SetVisibility(True)
-        act.user_matrix = tmat(offset, rotz, about)
+        act.user_matrix = tmat(offset, rotz, about) if mat is None else mat
         b = self.base[key]
         act.prop.opacity = b["opacity"] if opacity is None else opacity * b["opacity"]
         act.prop.color = b["color"] if color is None else color
@@ -222,8 +222,9 @@ def header(img, chapter, title, sub, foot=""):
 class Panel:
     """The parts list on the right: one row per line, ticked once fitted; the current step's lines highlighted."""
 
-    def __init__(self, title, lines, links, total_note=""):
+    def __init__(self, title, lines, links, total_note="", compact=False):
         self.title, self.lines, self.links, self.total_note = title, lines, links, total_note
+        self.compact = compact
 
     def draw(self, active=(), done=(), note=""):
         im = Image.new("RGB", (WP, H), (246, 246, 243))
@@ -243,18 +244,21 @@ class Panel:
                 total += float(ext)
             except (TypeError, ValueError):
                 unpriced += 1
+            rh = 23 if self.compact else 38
             if lid in active:
-                d.rectangle([4, y - 3, WP - 4, y + 36], fill=(255, 238, 190))
+                d.rectangle([4, y - 3, WP - 4, y + rh - 2], fill=(255, 238, 190))
             tick = lid in done
             d.rectangle([12, y + 2, 24, y + 14], outline=(90, 90, 90), width=1,
                         fill=(70, 150, 80) if tick else None)
-            nm = textwrap.shorten(f"{name}" + (f" x{qty}" if qty not in ("", "1") else ""), 40, placeholder="...")
+            nm = textwrap.shorten(f"{name}" + (f" x{qty}" if qty not in ("", "1") else ""), 44 if self.compact else 40,
+                                  placeholder="...")
             d.text((32, y), nm, font=font(13, "bold" if lid in active else "sans"), fill=(25, 25, 25))
             price = money(ext) or r.get("status", "")
             pw = d.textlength(price, font=font(13))
             d.text((WP - 12 - pw, y), price, font=font(13), fill=(25, 25, 25))
-            d.text((32, y + 17), textwrap.shorten(src, 50, placeholder="..."), font=font(11), fill=(95, 95, 95))
-            y += 38
+            if not self.compact:
+                d.text((32, y + 17), textwrap.shorten(src, 50, placeholder="..."), font=font(11), fill=(95, 95, 95))
+            y += rh
         d.line([(12, y), (WP - 12, y)], fill=(150, 150, 150), width=1)
         d.text((14, y + 6), "Total, priced lines", font=font(14, "bold"), fill=(20, 20, 20))
         tw = d.textlength(money(total), font=font(14, "bold"))
@@ -430,13 +434,13 @@ def repair(n_scale=1.0, stills=False):
         labels = []
         if t > 0.08:
             labels.append(((ro * math.cos(a_ch), ro * math.sin(a_ch), z["glass_top"] - 22 + lift),
-                           "Glass tube: cracked,\na piece out of the top rim", BAD, (230, -40)))
+                           "Glass tube: cracked,\na piece out of the top rim", BAD, (230, 70)))
         if sec and t > 0.5:
             labels.append(((-(s_["valve_bore"] / 2 - 0.5), 0, (z["valve_top"] + z["valve_bot"]) / 2 + lift),
                            "Valve seat (EPDM), right under\nthe inlet: burnt to a white crust", BAD, (-120, -150)))
         if sec and t > 0.62:
             labels.append(((ro - rw / 2, 0, z["glass_top"] + 1 + lift), "Top glass seal (EPDM):\nburnt",
-                           BAD, (250, -10)))
+                           BAD, (250, -75)))
         if sec and t > 0.74:
             labels.append(((-(ro - rw / 2), 0, z["glass_bot"] - 1 + lift), "Bottom glass seal (EPDM):\nburnt",
                            BAD, (-200, 60)))
@@ -629,8 +633,8 @@ def repair(n_scale=1.0, stills=False):
         sub = ("AMAZEMET's shields in the cone's mouth: one for aluminium, more for copper alloys" if t < 0.2 else
                "New KF-50 centring ring on the cone's flange" if t < 0.32 else
                "Lift the cup and clamp at the same time (two people); clamp finger-tight" if t < 0.72 else
-               "Rate-of-rise: pump down, valve the pump off, log 5 min. Tight: about 1 mbar/min; the Nov 13 leak "
-               "would be 25-30. Then soap the joints at +150 mbar")
+               "Rate-of-rise: pump down, valve the pump off, log 5 min against the baseline (a Nov 13-size leak "
+               "climbs 25-30 mbar/min); then soap the joints at +150 mbar")
         labels = []
         if 0.2 < t < 0.4:
             r = links.get("R5", {})
@@ -649,22 +653,354 @@ def repair(n_scale=1.0, stills=False):
     return frames, chapters
 
 
+# ------------------------------------------------------------------------------------------- make B'
+MAKE_LINES = ["B'1", "B3", "B4", "B5", "B6", "B24", "B25", "B26", "B27", "B13", "B7", "B8", "B9", "B10", "B11",
+              "B12", "B14", "B15", "B16", "B17", "B18", "B14b", "B15b", "B22", "B23"]
+
+
+def rot_y(deg, offset=(0, 0, 0)):
+    c, s_ = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    m = np.eye(4)
+    m[:3, :3] = [[c, 0, s_], [0, 1, 0], [-s_, 0, c]]
+    m[:3, 3] = offset
+    return m
+
+
+def make(n_scale=1.0, stills=False):
+    import build_gif as BG
+    import mill_cam as MC
+    from thermal_report import ALARM
+    links = load_links()
+    pt, z = BG.b_parts()
+    kf = P.JOINT
+    st = Stage()
+    bench(st, centre=(250, 0), size=(1250, 560))
+    cols = {"puck": HOT, "liner": (0.70, 0.72, 0.76), "band_top": DARK, "band_bot": DARK, "tc_top": PT.BRASS_TC,
+            "tc_bot": PT.BRASS_TC, "gasket3": (0.96, 0.96, 0.94), "oring": PT.FKM, "ring": DARK, "opr": DARK,
+            "w2b": HOT, "w3": HOT, "fixture": (0.80, 0.82, 0.86), "fixture_stock": (0.80, 0.82, 0.86),
+            "cap3": DARK, "shield": (0.90, 0.90, 0.92)}
+    M = {}
+    for k, shape in pt.items():
+        m = mesh(shape)
+        if m is None:
+            continue
+        M[k] = m
+        st.add(k, m, cols.get(k, STEEL if not k.startswith("stock_") else (0.66, 0.68, 0.72)))
+        st.add(k + "|sec", half(m), cols.get(k, STEEL if not k.startswith("stock_") else (0.66, 0.68, 0.72)))
+    # the parts with no model in b_parts(): KF blank and its clamp, the meter
+    import cadquery as cq
+    extra = {"kf_blank": (PT.kf_blank(kf, 0.0), STEEL), "kf_clamp_b": (PT.kf_clamp(kf, 0.0), STEEL),
+             "meter": (cq.Workplane("XY").box(48, 100, 48).val().translate((0, 0, 24)), (0.15, 0.15, 0.17))}
+    for k, (shape, c) in extra.items():
+        M[k] = mesh(shape)
+        st.add(k, M[k], c)
+    for i, (n, s_, c, m_) in enumerate(PT.cone_section()):
+        st.add(f"cone {i}", mesh(s_), c)
+        st.add(f"cone {i}|sec", half(mesh(s_)), c)
+    for od in (0, 30, 60, 90, 110):
+        m = mesh(PT.kf_clamp(kf, 0.0, open_deg=od))
+        st.add(f"kf clamp {od}", m, STEEL)
+        st.add(f"kf clamp {od}|sec", half(m), STEEL)
+    floor = pv.Plane(center=(0, -200, P.Z_FLOOR), direction=(0, 0, 1), i_size=560, j_size=400)
+    st.add("floor", floor, (0.80, 0.81, 0.83))
+
+    panel = Panel("Make B': parts and prices", MAKE_LINES, links,
+                  "Exact links: BOM.md and bom/parts_links.csv. Prices before shipping and tax.", compact=True)
+    frames, chapters = [], []
+
+    def frame(view, active=(), done=()):
+        frames.append(compose(view, panel.draw(active, done)))
+
+    def hold(n):
+        frames.extend([frames[-1]] * n)
+
+    def mark(title):
+        chapters.append((len(frames), title))
+
+    def on_bench(k, x, y, dz=0.0):
+        b = M[k].bounds
+        return (x - (b[0] + b[1]) / 2, y - (b[2] + b[3]) / 2, -b[4] + dz)
+
+    LYING = {"stock_tube", "stock_liner"}
+
+    def place(k, x, y, dz=0.0):
+        """Show k on the bench at (x, y); 12 in tube stock lies flat along x."""
+        if k in LYING:
+            b = M[k].bounds                                     # standing: z from 0 to L, radius r
+            r = (b[1] - b[0]) / 2
+            L = b[5] - b[4]
+            st.show(k, mat=rot_y(90, (x - L / 2, y, r + dz)))
+            return (x, y, 2 * r + dz)
+        off = on_bench(k, x, y, dz)
+        st.show(k, off)
+        b = M[k].bounds
+        return ((b[0] + b[1]) / 2 + off[0], (b[2] + b[3]) / 2 + off[1], b[5] + off[2])
+
+    def src(lid):
+        r = links.get(lid, {})
+        t = " ".join(x for x in (r.get("vendor", ""), r.get("part_number", "")) if x)
+        pr = money(r.get("ext_usd", ""))
+        return (t + ("  " + pr if pr else "")).strip()
+
+    # ---- 1. order
+    mark("1 Order")
+    order = [("stock_tube", "B3", "3 in x 0.065 316 tube, 12 in", 40, 190),
+             ("stock_liner", "B5", "2-3/4 in 304 tube, 12 in", 400, 190),
+             ("stock_bar_adapter", "B'1", "4 in 316 bar, 2-1/2 in long", -60, 40),
+             ("stock_bar_disc", "B4", "3-1/4 in 316 bar, 1-1/2 in", 90, 40),
+             ("stock_bar_puck", "B6", "3 in 304 bar, 1-1/2 in", 230, 40),
+             ("fixture_stock", "B18", "6061 flat bar (weld fixture)", 420, 40),
+             ("stock_ferrule", "B24", "3 in weld ferrule, 316L", -60, -110),
+             ("clamp3", "B25", "3 in tri-clamp", 60, -110),
+             ("gasket3", "B26", "3 in PTFE gaskets", 170, -110),
+             ("cap3", "B27", "3 in end cap", 280, -110),
+             ("opr", "B7", "KF-50 over-pressure ring", 390, -110),
+             ("ring", "B8", "KF-50 centring ring", 390, -110),
+             ("tc_top", "B11", "Type K thermocouples x2", 500, -110),
+             ("meter", "B14", "2-channel alarm meter", 600, -110)]
+    per = max(int(3 * n_scale), 2)
+    shown = []
+    for idx, (k, lid, label, x, y) in enumerate(order):
+        for f in range(per):
+            t = (f + 1) / per
+            st.hide_all()
+            st.show("bench")
+            for k2, lid2, _, x2, y2 in shown:
+                place(k2, x2, y2)
+                if k2 == "ring":
+                    st.show("oring", on_bench("ring", x2, y2))
+            anchor = place(k, x, y, 90 * (1 - ease(t)))
+            if k == "ring":
+                st.show("oring", on_bench("ring", x, y, 90 * (1 - ease(t))))
+            dx = 150 if x < 300 else -150
+            labels = [(anchor, f"{label}\n{src(lid)}", NEW, (dx, -100 if y > 0 else -80))]
+            img = st.shot([(250 + 600, -1500, 950), (250, 40, 40), (0, 0, 1)], parallel=330, labels=labels)
+            header(img, 1, "Order: bar, tube and catalogue parts",
+                   "Every line links to its catalogue page in BOM.md; prices checked through the lab's network on "
+                   "2026-12-05")
+            frame(img, active=(lid,), done=tuple(s_[1] for s_ in shown))
+        shown.append((k, lid, label, x, y))
+    rest = [l for l in MAKE_LINES if l not in {s_[1] for s_ in shown}]
+    img = st.shot([(250 + 600, -1500, 950), (250, 40, 40), (0, 0, 1)], parallel=330)
+    header(img, 1, "Order: bar, tube and catalogue parts",
+           "Plus the small parts: KF blank and clamp for the soap test, band clamps, buzzer, TIG rod, Snoop, the test "
+           "rig, wiring, lanyard")
+    for _ in range(max(int(6 * n_scale), 3)):
+        frame(img, active=tuple(rest), done=tuple(s_[1] for s_ in shown))
+    hold(4)
+    if stills:
+        Image.fromarray(frames[-1]).save("/tmp/anim/make_1.png")
+    done_all = tuple(MAKE_LINES)
+
+    # ---- 2. machine
+    mark("2 Machine")
+    lb = M["liner"].bounds
+    pairs = [("stock_bar_adapter", "upper", -60, "lathe: the adapter\n(4 in bar, 59 min)"),
+             ("stock_tube", "tube", 70, "saw + face: pot tube\n%.1f mm" % (z["z_tt"] - z["z_cap"])),
+             ("stock_bar_disc", "disc", 190, "lathe: end cap,\nR6 inside corner"),
+             ("stock_bar_puck", "puck", 300, "lathe: catch puck"),
+             ("stock_liner", "liner", 410, "saw + face: liner\n%.1f mm" % (lb[5] - lb[4])),
+             ("fixture_stock", "fixture", 560, "mill: V-block\nweld fixture")]
+    n2 = int(26 * n_scale)
+    for f in range(n2):
+        t = f / max(n2 - 1, 1)
+        st.hide_all()
+        st.show("bench")
+        labels = []
+        for a_, b_, x, lab in pairs:
+            if t < 0.55:
+                st.show(a_, on_bench(a_, x, 0), opacity=1.0 - 0.85 * seg(t, 0.0, 0.55))
+            st.show(b_, on_bench(b_, x, 0), opacity=seg(t, 0.25, 0.65))
+            bb = M[b_].bounds
+            o = on_bench(b_, x, 0)
+            if t > 0.6:
+                labels.append((((bb[0] + bb[1]) / 2 + o[0], (bb[2] + bb[3]) / 2 + o[1] - 30, bb[4] + o[2] + 5), lab,
+                               (0.15, 0.35, 0.75), (0, 95)))
+        img = st.shot([(250 + 500, -1400, 700), (250, 0, 40), (0, 0, 1)], parallel=300, labels=labels)
+        header(img, 2, "Machine: four lathe parts and one milled fixture",
+               "Programs in cam/gcode/, each checked by a stock-removal simulation (lathe) or CAMotics (mill)")
+        frame(img, done=done_all)
+    hold(5)
+    if stills:
+        Image.fromarray(frames[-1]).save("/tmp/anim/make_2.png")
+
+    # ---- 3. weld the pot: ferrule + tube in the V-block (W2b), then the end cap (W3)
+    mark("3 Weld the pot")
+    ax_h = MC.axis_height()
+    ref = z["z_tt"] - 2.0
+    n3 = int(28 * n_scale)
+    for f in range(n3):
+        t = f / max(n3 - 1, 1)
+        st.hide_all()
+        st.show("fixture")
+        lift_ = 120 * (1 - seg(t, 0.0, 0.35))
+        for k in ("ferB", "tube"):
+            st.show(k, mat=rot_y(-90, (ref, 0, ax_h + lift_)))
+        if t > 0.45:
+            st.show("w2b", mat=rot_y(-90, (ref, 0, ax_h)), opacity=seg(t, 0.45, 0.75))
+        labels = []
+        if t > 0.5:
+            bb = M["w2b"].bounds
+            labels.append(((-2.0, -40, ax_h + 25), "W2b: TIG, argon back-purge,\ncopper chill ring on the flange",
+                           HOT, (-150, -120)))
+        img = st.shot([(-420, -760, 520), (110, 0, 0), (0, 0, 1)], labels=labels)
+        header(img, 3, "Weld the pot: ferrule + tube in the V-block",
+               "Tack three times, then weld; ER316L rod (B16)")
+        frame(img, done=done_all)
+    n3b = int(16 * n_scale)
+    for f in range(n3b):
+        t = f / max(n3b - 1, 1)
+        st.hide_all()
+        for k in ("ferB", "tube", "w2b"):
+            st.show(k + "|sec")
+        st.show("disc|sec", (0, 0, -80 * (1 - seg(t, 0.0, 0.5))))
+        if t > 0.55:
+            st.show("w3|sec", opacity=seg(t, 0.55, 0.85))
+        img = st.shot([(260, -900, -80), (0, 0, -140), (0, 0, 1)], parallel=165)
+        header(img, 3, "Weld the pot: the end cap on (W3)",
+               "Section view. W3 sits 20 mm up the cap, clear of the R6 inside corner; the adapter has no welds")
+        frame(img, done=done_all)
+    hold(4)
+    if stills:
+        Image.fromarray(frames[-1]).save("/tmp/anim/make_3.png")
+
+    # ---- 4. tests
+    mark("4 Test")
+    n4 = int(14 * n_scale)
+    for f in range(n4):
+        t = f / max(n4 - 1, 1)
+        st.hide_all()
+        st.show("pot|sec")
+        st.show("gasket3|sec")
+        st.show("cap3|sec", (0, 0, 60 * (1 - seg(t, 0.0, 0.5))))
+        if t > 0.55:
+            st.show("clamp3|sec")
+        img = st.shot([(260, -900, -80), (0, 0, -120), (0, 0, 1)], parallel=165)
+        header(img, 4, "Test the pot: hydro proof at 1.2 bar, then soap at +0.3 bar",
+               "Cap with a 1/4 NPT port (B13) on the tri-clamp, gauge, relief valve and ball valve (B14b). The "
+               "assembled cup gets a soap test with a KF blank on top (B9, B10)")
+        frame(img, active=("B13", "B14b", "B9", "B10"), done=done_all)
+    hold(3)
+
+    # ---- 5. fit out
+    mark("5 Fit out the pot")
+    n5 = int(18 * n_scale)
+    for f in range(n5):
+        t = f / max(n5 - 1, 1)
+        st.hide_all()
+        st.show("pot|sec")
+        st.show("puck|sec", (0, 0, 300 * (1 - seg(t, 0.0, 0.35))))
+        st.show("liner|sec", (0, 0, 320 * (1 - seg(t, 0.3, 0.65))))
+        if t > 0.65:
+            st.show("band_bot", opacity=seg(t, 0.65, 0.9))
+            st.show("tc_bot", opacity=seg(t, 0.65, 0.9))
+        img = st.shot([(260, -900, -80), (0, 0, -140), (0, 0, 1)], parallel=170)
+        header(img, 5, "Fit out the pot: catch puck, liner, bottom thermocouple",
+               f"The puck and liner pass the pot's 72.9 mm opening. Alarms: top {ALARM['TC_TOP']:.0f} C, bottom "
+               f"{ALARM['TC_BOTTOM']:.0f} C, on the 2-channel meter and buzzer")
+        frame(img, active=("B6", "B5", "B11", "B12", "B14", "B15"), done=done_all)
+    hold(3)
+    if stills:
+        Image.fromarray(frames[-1]).save("/tmp/anim/make_5.png")
+
+    # ---- 6. install
+    mark("6 Install under the cone")
+    up_keys = ["upper", "band_top", "tc_top"]
+    cup_keys = ["pot", "puck", "liner", "band_bot", "tc_bot"]
+    z_shield = kf.ring_thk / 2 + P.CONE_OUTLET_LEN + P.CONE_H - 4.0
+    n_cone = len(PT.cone_section())
+    cam6 = [(420, -1100, 90), (0, -60, -60), (0, 0, 1)]
+    n6 = int(40 * n_scale)
+    for f in range(n6):
+        t = f / max(n6 - 1, 1)
+        st.hide_all()
+        for i in range(n_cone):
+            st.show(f"cone {i}|sec")
+        st.show("shield|sec", (0, 0, z_shield + 200 * (1 - seg(t, 0.0, 0.2))))
+        for k in up_keys:
+            st.show(k + "|sec", (0, 0, -40 * (1 - seg(t, 0.2, 0.4))))
+        if t > 0.4:
+            for k in ("ring", "oring", "opr"):
+                st.show(k + "|sec")
+        od = 110 if t < 0.5 else 110 * (1 - seg(t, 0.5, 0.6))
+        od = min((0, 30, 60, 90, 110), key=lambda v: abs(v - od))
+        st.show(f"kf clamp {od}|sec", (170 * (1 - seg(t, 0.42, 0.5)), 0, 0))
+        if t > 0.6:
+            for k in cup_keys:
+                st.show(k + "|sec", (0, 0, -60 * (1 - seg(t, 0.62, 0.86))))
+        if t > 0.88:
+            st.show("gasket3|sec")
+            st.show("clamp3|sec")
+        st.show("floor")
+        sub = ("AMAZEMET's shields in the cone's mouth (always; more than one for copper alloys)" if t < 0.2 else
+               "Once: KF clamp off, lift the adapter on, centring ring + over-pressure ring, clamp finger-tight"
+               if t < 0.6 else "Every run: the pot goes on with a PTFE gasket and the 3 in tri-clamp; plug in its "
+               "thermocouple")
+        img = st.shot(cam6, parallel=275)
+        header(img, 6, "Install under the cone (240 mm to the floor)", sub)
+        frame(img, active=("B7", "B8") if 0.2 < t < 0.6 else ("B25", "B26") if t > 0.6 else (), done=done_all)
+    hold(6)
+    if stills:
+        Image.fromarray(frames[-1]).save("/tmp/anim/make_6.png")
+
+    # ---- 7. after a run: the pot off, the adapter stays
+    mark("7 After a run")
+    n7 = int(26 * n_scale)
+    for f in range(n7):
+        t = f / max(n7 - 1, 1)
+        st.hide_all()
+        for i in range(n_cone):
+            st.show(f"cone {i}|sec")
+        for k in up_keys + ["ring", "oring", "opr"]:
+            st.show(k + "|sec")
+        st.show("kf clamp 0|sec")
+        if t < 0.15:
+            st.show("clamp3|sec", opacity=1 - seg(t, 0.0, 0.15))
+        s_ = 260 * seg(t, 0.3, 0.7)
+        off = (0, -s_, -BG.POT_DROP * seg(t, 0.15, 0.3))
+        for k in cup_keys + ["gasket3"]:
+            st.show(k + "|sec", off)
+        if t > 0.75:
+            st.show("cap3|sec", (off[0], off[1], off[2] + 60 * (1 - seg(t, 0.75, 0.95))))
+        st.show("floor")
+        sub = ("Open the tri-clamp, lower the pot 5 mm and slide it out; the adapter stays on the cone" if t < 0.75
+               else "Cap the pot to carry it under argon; let it cool below 60 C before opening")
+        img = st.shot(cam6, parallel=275)
+        header(img, 7, "After each run: the pot comes off", sub)
+        frame(img, active=("B27",) if t > 0.75 else (), done=done_all)
+    hold(12)
+    if stills:
+        Image.fromarray(frames[-1]).save("/tmp/anim/make_7.png")
+    st.pl.close()
+    return frames, chapters
+
+
 # ------------------------------------------------------------------------------------------- output
 def save(frames, name, gif_scale=0.75, dt=0.11):
+    """GIF (scaled, one shared 160-colour palette, no dithering, so Pillow only stores what changes between frames)
+    and a full-size MP4."""
     IMG.mkdir(exist_ok=True)
     small = []
     for f in frames:
         im = Image.fromarray(f)
         if gif_scale != 1.0:
             im = im.resize((int(im.width * gif_scale), int(im.height * gif_scale)), Image.LANCZOS)
-        small.append(np.asarray(im))
-    imageio.mimsave(IMG / f"{name}.gif", small, duration=dt, loop=0)
+        small.append(im)
+    # palette from a strip of frames across the whole animation
+    picks = small[:: max(len(small) // 12, 1)]
+    strip = Image.new("RGB", (picks[0].width, picks[0].height * len(picks)))
+    for i, im in enumerate(picks):
+        strip.paste(im, (0, i * picks[0].height))
+    pal = strip.quantize(colors=160, method=Image.Quantize.MEDIANCUT)
+    q = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in small]
+    q[0].save(IMG / f"{name}.gif", save_all=True, append_images=q[1:], duration=int(dt * 1000), loop=0,
+              optimize=False, disposal=1)
     try:
         imageio.mimsave(IMG / f"{name}.mp4", frames, fps=round(1 / dt), codec="libx264", quality=7,
                         macro_block_size=8)
     except Exception as ex:  # noqa: BLE001
         print("mp4 skipped:", ex)
-    print(name, len(frames), "frames", flush=True)
+    print(name, len(frames), "frames", f"{(IMG / f'{name}.gif').stat().st_size / 1e6:.1f} MB gif", flush=True)
 
 
 def main(argv):
