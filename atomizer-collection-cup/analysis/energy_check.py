@@ -1,6 +1,6 @@
 """Energy audit of a thermal case: does the pile hold the heat it should, and does what it loses show up in the cup?
 
-    python analysis/energy_check.py B_816       # writes analysis/out/energy_<case>.json
+    python analysis/energy_check.py B_816_adapter       # writes analysis/out/energy_<case>.json
 
 For each saved time: the heat content above 25 C of every region, E = sum over elements of rho * V * int_25^T cp dT
 (V = 2 pi r_centroid * area, T = the element's mean nodal temperature, cp(T) the same tables thermal.py gives
@@ -137,4 +137,4 @@ def main(case):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "B_816")
+    main(sys.argv[1] if len(sys.argv) > 1 else "B_816_adapter")
