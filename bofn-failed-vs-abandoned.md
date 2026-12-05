@@ -13,6 +13,14 @@ Line links below point at those commits.
 
 ## Summary
 
+- **Update, 2026-12-05: abandoned runs as pending points**
+  ([`benchmarks/bofn-failures/pending/`](benchmarks/bofn-failures/pending/README.md)). The Dec 4 meeting leaned
+  toward keeping each stage's abandoned runs as pending points with no data, instead of a made-up penalty. Sampled
+  jointly with each candidate, as BoTorch does, a pending point leaves a soft bubble about one length scale wide. In
+  the benchmark, the per-stage lists cut repeats and beat recording the status alone, but they still end 12 points
+  behind node-level viability, pooled over the four cells, and on top of it they make no measurable difference. So:
+  keep the lists, as the 0-labels of a viability node per stage, and use `X_pending` for runs in flight. A
+  random-number control also shows that the Nov 26 edge cell does not separate the failure models after all.
 - **Update, 2026-11-26: the benchmark on the lab's own networks**
   ([`benchmarks/bofn-failures/`](benchmarks/bofn-failures/README.md)). On the aluminum LPBF and copper
   DED networks (four cells, 1,000+ campaigns of $100k), the four ways Ax can record a failed run

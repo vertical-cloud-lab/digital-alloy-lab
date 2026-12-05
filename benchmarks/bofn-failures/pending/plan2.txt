@@ -1,6 +1,7 @@
-# Dec 4 follow-up, second batch: pending only until the stage's viability model is on, and a random-number control.
-al 1 mixed 0-19 viab_node_pend3 viab_node_mc
+# Dec 4 follow-up, second batch: a random-number control (viab_node on other Monte Carlo base samples, in the three
+# aluminum cells), and abandoned runs pending only until the stage's viability model is on.
+al 1 mixed 0-19 viab_node_mc viab_node_pend3
+al 0 mixed 0-15 viab_node_mc viab_node_pend3
+al 1 edge 0-15 viab_node_mc viab_node_pend3
 cu-toy 1 mixed 0-15 viab_node_pend3
-al 1 edge 0-15 viab_node_pend3
-al 0 mixed 0-15 viab_node_pend3
 cu-phys 1 mixed 0-11 viab_node_pend3

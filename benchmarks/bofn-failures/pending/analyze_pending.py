@@ -200,7 +200,7 @@ def spacing_table(runs, rerun):
                 sp += spacing(r, fam, same_powder=True)
             if ds:
                 ds = np.array(ds)
-                res[strat] = dict(n=int(ds.size), median=float(np.median(ds)), share_same_powder=float(np.mean(sp)),
+                res[strat] = dict(n=int(ds.size), runs=len(src), median=float(np.median(ds)), share_same_powder=float(np.mean(sp)),
                                   share_lt_r50=float((ds < R50).mean()),
                                   share_r50_r90=float(((ds >= R50) & (ds < R90)).mean()), share_ge_r90=float((ds >= R90).mean()),
                                   share_lt_0_1=float((ds < 0.1).mean()), values=ds.round(4).tolist())
@@ -233,6 +233,24 @@ def write_tables(tabs, cons, pool, lst, spc, chk):
          "failures, repeats (an input-caused failure within 0.1 of an earlier one in scaled x) and spend on failed "
          "stages per campaign. **Bold**: the strategies added for the Dec 4 question. The other rows are the Nov 26 runs "
          "(same seeds, same failure draws).", ""]
+    keys = [k for k in CELLS if k in tabs]
+    short = {("al-k1", "mixed"): "Al κ=1", ("al-k0", "mixed"): "Al κ=0", ("cu-toy-k1", "mixed"): "Cu, hand-written",
+             ("cu-phys-k1", "mixed"): "Cu, physics", ("al-k1", "edge"): "Al κ=1, edge", ("al-k1", "mislabel"): "Al κ=1, mislabelled"}
+    L += ["## Across cells", "", "Best alloy at $100k, % of the optimum, mean ± SE (seeds).", "",
+          "| Strategy | " + " | ".join(short[k] for k in keys) + " |", "|---|" + "---|" * len(keys)]
+    for st in STRATS:
+        cells_ = [f"{tabs[k][st]['pct']:.1f} ± {tabs[k][st]['se']:.1f} ({tabs[k][st]['n']})" if st in tabs[k] else "" for k in keys]
+        if any(cells_):
+            L.append(f"| {'**' + LABEL[st] + '**' if st in NEW else LABEL[st]} | " + " | ".join(cells_) + " |")
+    L += ["", "Input-caused failures per campaign (of them, repeats: within 0.1 of an earlier one in scaled x).", "",
+          "| Strategy | " + " | ".join(short[k] for k in keys) + " |", "|---|" + "---|" * len(keys)]
+    for st in STRATS:
+        if st == "nofail":
+            continue
+        cells_ = [f"{tabs[k][st]['input_failures']:.1f} ({tabs[k][st]['repeats']:.1f})" if st in tabs[k] else "" for k in keys]
+        if any(cells_):
+            L.append(f"| {'**' + LABEL[st] + '**' if st in NEW else LABEL[st]} | " + " | ".join(cells_) + " |")
+    L.append("")
     for key in CELLS:
         t = tabs.get(key)
         if not t:
@@ -293,12 +311,16 @@ def plot_results(tabs):
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
 
     keys = [k for k in CELLS if k in tabs]
-    fig, axes = plt.subplots(1, len(keys), figsize=(3.1 * len(keys) + 2.6, 4.9), sharey=True)
-    axes = np.atleast_1d(axes)
+    ncol = 3
+    nrow = math.ceil(len(keys) / ncol)
+    fig, axes = plt.subplots(nrow, ncol, figsize=(13.2, 4.6 * nrow + 0.5), sharex=True)
+    axes = np.atleast_2d(axes)
     ys = {st: i for i, st in enumerate(reversed(STRATS))}
-    for ax, key in zip(axes, keys):
+    for i, key in enumerate(keys):
+        ax = axes[i // ncol, i % ncol]
         t = tabs[key]
         for st in STRATS:
             if st not in t:
@@ -306,32 +328,37 @@ def plot_results(tabs):
             r = t[st]
             c = COLOR[FAMILY[st]]
             new = st in NEW
-            ax.errorbar(r["pct"], ys[st], xerr=r["se"], fmt="o" if new else "o", ms=8 if new else 6,
+            ax.errorbar(r["pct"], ys[st], xerr=r["se"], fmt="o", ms=8 if new else 6,
                         mfc=c if new else "white", mec=c, mew=2, ecolor=c, elinewidth=2 if new else 1.2, capsize=0, zorder=3)
         if "viab_node" in t:
             ax.axvline(t["viab_node"]["pct"], color=COLOR["viab"], lw=0.8, ls=":", zorder=1)
-        ax.set_title(CELL_NAME[key], fontsize=9)
+        ax.set_title(CELL_NAME[key], fontsize=9.5)
         ax.grid(axis="x", alpha=0.3)
         ax.set_xlim(0, 100)
-        ax.set_xlabel("% of optimum at $100k")
-        for s in ("top", "right"):
-            ax.spines[s].set_visible(False)
-    axes[0].set_yticks([ys[st] for st in STRATS])
-    labels = [LABEL[st] for st in STRATS]
-    axes[0].set_yticklabels(labels, fontsize=8)
-    for tl, st in zip(axes[0].get_yticklabels(), STRATS):
-        if st in NEW:
-            tl.set_fontweight("bold")
-    from matplotlib.lines import Line2D
-
+        ax.set_ylim(-0.6, len(STRATS) - 0.4)
+        ax.set_yticks([ys[st] for st in STRATS])
+        if i % ncol == 0:
+            ax.set_yticklabels([LABEL[st] for st in STRATS], fontsize=8.5)
+            for tl, st in zip(ax.get_yticklabels(), STRATS):
+                if st in NEW:
+                    tl.set_fontweight("bold")
+        else:
+            ax.set_yticklabels([])
+        if i // ncol == nrow - 1 and i % ncol == ncol // 2:
+            ax.set_xlabel("best alloy at $100k, % of the optimum (mean ± SE)")
+        for s_ in ("top", "right"):
+            ax.spines[s_].set_visible(False)
+    for j in range(len(keys), nrow * ncol):
+        axes[j // ncol, j % ncol].set_visible(False)
     handles = [Line2D([], [], marker="o", ls="", mfc=COLOR["none"], mec=COLOR["none"], ms=7, label="no failure model"),
                Line2D([], [], marker="o", ls="", mfc=COLOR["impute"], mec=COLOR["impute"], ms=7, label="imputation"),
                Line2D([], [], marker="o", ls="", mfc=COLOR["viab"], mec=COLOR["viab"], ms=7, label="viability model"),
                Line2D([], [], marker="o", ls="", mfc=COLOR["ref"], mec=COLOR["ref"], ms=7, label="no failures"),
                Line2D([], [], marker="o", ls="", mfc="white", mec="#444444", mew=2, ms=6, label="Nov 26 runs (open)"),
-               Line2D([], [], marker="o", ls="", mfc="#444444", mec="#444444", ms=8, label="added Dec 5 (filled, bold)")]
-    fig.legend(handles=handles, loc="lower center", ncol=6, fontsize=8, frameon=False)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+               Line2D([], [], marker="o", ls="", mfc="#444444", mec="#444444", ms=8, label="added Dec 5 (filled, bold)"),
+               Line2D([], [], color=COLOR["viab"], lw=0.8, ls=":", label="viab_node's mean")]
+    fig.legend(handles=handles, loc="lower center", ncol=7, fontsize=8.5, frameon=False)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
     out = ROOT / "figures" / "pending_results.png"
     fig.savefig(out, dpi=150)
     plt.close(fig)
@@ -344,36 +371,58 @@ def plot_spacing(spc):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    show = [("keep", "keep: nothing pending", "#8c8c8c"), ("pend_node", "pend_node: Dec 4 lists, joint X_pending", "#f47230"),
-            ("viab_node", "viab_node: node-level viability", "#257de0")]
-    keys = [k for k in spc if spc[k]]
-    if not keys:
+    key = "al-k1/mixed"
+    res = spc.get(key, {})
+    if not res:
         return
-    fig, axes = plt.subplots(1, len(keys), figsize=(4.6 * len(keys), 4.0), sharey=True)
-    axes = np.atleast_1d(axes)
-    for ax, k in zip(axes, keys):
-        for st, lab, c in show:
-            r = spc[k].get(st)
-            if not r:
-                continue
-            v = np.sort(np.array(r["values"]))
-            v = np.clip(v, 1e-3, None)
-            ax.step(v, np.arange(1, v.size + 1) / v.size, where="post", color=c, lw=2, label=f"{lab} (n={v.size})")
-        ax.axvspan(1e-3, R50, color="#f47230", alpha=0.07, lw=0)
-        ax.axvline(R50, color="#444444", lw=0.8, ls="--")
-        ax.axvline(R90, color="#444444", lw=0.8, ls=":")
-        ax.text(R50, 1.02, "bubble at half\nstrength", fontsize=7, ha="center", va="bottom")
-        ax.text(R90, 1.02, "90 %\nrecovered", fontsize=7, ha="center", va="bottom")
-        ax.set_xscale("log")
-        ax.set_xlim(1e-2, 30)
-        ax.set_ylim(0, 1.15)
-        ax.set_title(k, fontsize=9, pad=24)
-        ax.set_xlabel("distance to the nearest earlier failure,\nin the failing node's length scales")
-        ax.grid(alpha=0.3)
-        for s in ("top", "right"):
-            ax.spines[s].set_visible(False)
-    axes[0].set_ylabel("share of input-caused failures (cumulative)")
-    axes[0].legend(fontsize=7, loc="lower right")
+    show = [("keep", "keep: nothing pending", "#8c8c8c"), ("pend_node", "pend_node: the Dec 4 lists", "#f47230"),
+            ("viab_node", "viab_node: node-level viability", "#257de0")]
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(12.4, 4.3), gridspec_kw=dict(width_ratios=[1.0, 1.15]))
+    for st, lab, c in show:
+        r = res.get(st)
+        if not r:
+            continue
+        v = np.clip(np.sort(np.array(r["values"])), 1e-2, None)
+        ax.step(v, np.arange(1, v.size + 1) / v.size, where="post", color=c, lw=2, label=f"{lab} ({r['runs']} campaigns)")
+    ax.axvline(R50, color="#444444", lw=0.8, ls="--")
+    ax.axvline(R90, color="#444444", lw=0.8, ls=":")
+    ax.text(R50 * 0.93, 0.03, "half strength", rotation=90, fontsize=7.5, ha="right", va="bottom", color="#444444")
+    ax.text(R90 * 1.07, 0.03, "90 % faded", rotation=90, fontsize=7.5, ha="left", va="bottom", color="#444444")
+    ax.set_xscale("log")
+    ax.set_xlim(1e-2, 20)
+    ax.set_ylim(0, 1.02)
+    ax.set_xlabel("distance to the nearest earlier print failure,\nin the print node's length scales")
+    ax.set_ylabel("share of print failures (cumulative)")
+    ax.set_title("where the next failure lands (Al, κ=1)", fontsize=10)
+    ax.grid(alpha=0.3)
+    ax.legend(fontsize=7.5, loc="upper left")
+    for s_ in ("top", "right"):
+        ax.spines[s_].set_visible(False)
+    # per-campaign failures by how close they came to an earlier one
+    order = [("keep", "keep"), ("pend_node", "pend_node"), ("partial_joint", "partial_joint"), ("viab_node_pend", "viab_node_pend"),
+             ("viab_node", "viab_node")]
+    order = [(st, lab) for st, lab in order if st in res]
+    classes = [("< 0.1 ℓ: a repeat", lambda d: d < 0.1), (f"0.1 ℓ to {R50} ℓ: inside the bubble", lambda d: (d >= 0.1) & (d < R50)),
+               (f"{R50} to {R90} ℓ: its rim", lambda d: (d >= R50) & (d < R90)), (f"≥ {R90} ℓ: outside", lambda d: d >= R90)]
+    shades = ["#3f2a7a", "#6a51a3", "#9e9ac8", "#dadaeb"]  # one hue, dark = closest
+    yy = np.arange(len(order))[::-1]
+    for (st, lab), y in zip(order, yy):
+        d = np.array(res[st]["values"])
+        left = 0.0
+        for (cl, f), c in zip(classes, shades):
+            w = float(f(d).sum()) / res[st]["runs"]
+            bx.barh(y, w, left=left, color=c, height=0.62, edgecolor="white", linewidth=1.5,
+                    label=cl if y == yy[0] else None)
+            left += w
+        bx.text(left + 0.15, y, f"{left:.1f}", va="center", fontsize=8, color="#191919")
+    bx.set_yticks(yy)
+    bx.set_yticklabels([lab for _, lab in order], fontsize=8.5)
+    bx.set_xlabel("print failures per campaign after the first, by distance to the nearest earlier one")
+    bx.set_title("how many, and how close (Al, κ=1)", fontsize=10)
+    bx.grid(axis="x", alpha=0.3)
+    bx.legend(fontsize=7.5, loc="lower right", frameon=True)
+    for s_ in ("top", "right"):
+        bx.spines[s_].set_visible(False)
     fig.tight_layout()
     out = ROOT / "figures" / "pending_spacing.png"
     fig.savefig(out, dpi=150)

@@ -10,6 +10,8 @@ which they set the bar (their best sampled improvement), and, for viab_node_pend
 viability model gates them off.
 
     python pending/bubble_network.py --seeds 0-7      # writes pending/bubble_network.json, figures/pending_bubble_network.png
+    python pending/bubble_network.py --scenario edge --strategies viab_node_pend --seeds 0-5
+                                                      # writes pending/bubble_network_edge.json (no figure)
 """
 
 from __future__ import annotations
@@ -83,34 +85,42 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="0-7")
     ap.add_argument("--strategies", nargs="+", default=["pend_node", "viab_node_pend"])
+    ap.add_argument("--scenario", default="mixed", help="failure scenario of the aluminum (kappa = 1) cell")
     ap.add_argument("--plot-only", action="store_true", help="redo the summary and figure from bubble_network.json")
     a = ap.parse_args()
+    global OUT
+    OUT = HERE / ("bubble_network.json" if a.scenario == "mixed" else f"bubble_network_{a.scenario}.json")
     if a.plot_only:
-        summarize(json.loads((HERE / "bubble_network.json").read_text()))
+        summarize(json.loads(OUT.read_text()), figure=a.scenario == "mixed")
         return
     lo, hi = (int(v) for v in a.seeds.split("-"))
     finals = {}
     for strategy in a.strategies:
         for SEED in range(lo, hi + 1):
-            r = PO.run(net, strategy, "mixed", 1.0, SEED)
-            ref = ROOT / "results" / "al-k1" / "mixed" / f"{strategy}_s{SEED}.json"
+            r = PO.run(net, strategy, a.scenario, 1.0, SEED)
+            ref = ROOT / "results" / "al-k1" / a.scenario / f"{strategy}_s{SEED}.json"
             same = None
             if ref.exists():
                 same = abs(json.loads(ref.read_text())["final_best"] - r["final_best"]) < 1e-12
             finals[f"{strategy}_s{SEED}"] = dict(final_best=r["final_best"], same_as_results=same)
             print(strategy, SEED, round(r["final_best"], 4), "same as results/:", same, flush=True)
-    out = dict(every=EVERY, finals=finals, records=RECORDS)
-    (HERE / "bubble_network.json").write_text(json.dumps(out))
-    summarize(out)
+    out = dict(scenario=a.scenario, every=EVERY, finals=finals, records=RECORDS)
+    summarize(out, figure=a.scenario == "mixed")
 
 
-def summarize(out):
+OUT = HERE / "bubble_network.json"
+
+
+def summarize(out, figure=True):
     recs = out["records"]
+    for r in recs:  # 4 decimals is plenty for a ratio and a distance, and keeps the file small
+        r["ratio"] = [round(v, 4) for v in r["ratio"]]
+        r["dist"] = [round(v, 4) if np.isfinite(v) else None for v in r["dist"]]
     bins = [0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, np.inf]
     res = {}
     for strategy in sorted({r["strategy"] for r in recs}):
         R = [r for r in recs if r["strategy"] == strategy]
-        d = np.concatenate([np.array(r["dist"]) for r in R])
+        d = np.concatenate([np.array([np.inf if v is None else v for v in r["dist"]]) for r in R])
         q = np.concatenate([np.array(r["ratio"]) for r in R])
         prof = []
         for b0, b1 in zip(bins[:-1], bins[1:]):
@@ -120,16 +130,25 @@ def summarize(out):
                                  q25=float(np.percentile(q[m], 25)), q75=float(np.percentile(q[m], 75))))
         by_np = []
         for r in R:
-            far = np.array(r["ratio"])[np.array(r["dist"]) >= 3.0]
+            far = np.array(r["ratio"])[np.array([np.inf if v is None else v for v in r["dist"]]) >= 3.0]
             by_np.append(dict(n_pending=r["n_pending"], far_median=float(np.median(far)) if far.size else None,
                               same_choice=r["same_choice"], gate_mean=r["gate_mean"], pend_bar_share=r["pend_bar_share"]))
+        off = [r for r in R if r["gate_mean"] is None]
+        on = [r for r in R if r["gate_mean"] is not None]
         res[strategy] = dict(profile=prof, by_iteration=by_np,
-                             same_choice_share=float(np.mean([r["same_choice"] for r in R])))
+                             same_choice_share=float(np.mean([r["same_choice"] for r in R])),
+                             # viab_node_pend: before and after the print's viability model switches on
+                             model_off=dict(scored=len(off), changed=int(sum(not r["same_choice"] for r in off))),
+                             model_on=dict(scored=len(on), changed=int(sum(not r["same_choice"] for r in on)),
+                                           max_gate=max((r["gate_mean"] for r in on), default=None),
+                                           mean_bar_share=float(np.mean([r["pend_bar_share"] for r in on])) if on else None))
     out["summary"] = res
-    (HERE / "bubble_network.json").write_text(json.dumps(out))
-    plot(out)
+    OUT.write_text(json.dumps(out))
+    if figure:
+        plot(out)
     for s, v in res.items():
-        print(s, "choice unchanged in", round(100 * v["same_choice_share"]), "% of scored iterations")
+        print(s, "choice unchanged in", round(100 * v["same_choice_share"]), "% of scored iterations;",
+              "viability model off:", v["model_off"], "on:", v["model_on"])
         for p in v["profile"]:
             print(f"  d in [{p['lo']}, {p['hi']}): n={p['n']:6d} median ratio {p['median']:.3f} (IQR {p['q25']:.2f}-{p['q75']:.2f})")
 
@@ -152,6 +171,8 @@ def plot(out):
         ax.fill_between(x, [q["q25"] for q in p], [q["q75"] for q in p], color=color.get(s, "#666"), alpha=0.15, lw=0)
     ax.axvline(0.78, color="#444444", lw=0.8, ls="--")
     ax.axvline(1.85, color="#444444", lw=0.8, ls=":")
+    ax.text(0.80, 0.30, "BoTorch bubble,\nhalf strength\n(0.78 ℓ)", fontsize=7, color="#444444", ha="left")
+    ax.text(1.88, 0.30, "90 % faded\n(1.85 ℓ)", fontsize=7, color="#444444", ha="left")
     ax.set_xlabel("candidate's distance to the nearest pending run,\nin the print node's length scales")
     ax.set_ylabel("candidate's value with the pending list / without")
     ax.set_title("the bubble in the aluminum campaigns (median, IQR)", fontsize=10)
@@ -168,6 +189,9 @@ def plot(out):
         changed = [1 - np.mean([q["same_choice"] for q in b if lo <= q["n_pending"] < hi]) if any(lo <= q["n_pending"] < hi for q in b) else np.nan
                    for lo, hi in bins]
         ax.bar(xs + (k - 0.5) * 0.36, changed, width=0.34, color=color.get(s, "#666"), label=f"{label.get(s, s)}: decision changed")
+        for xi, c in zip(xs + (k - 0.5) * 0.36, changed):
+            if np.isfinite(c) and c < 0.005:
+                ax.text(xi, 0.01, "0", ha="center", va="bottom", fontsize=8, color="#444444")
         if s == "pend_node":
             bar = [np.mean([q["pend_bar_share"] for q in b if lo <= q["n_pending"] < hi]) if any(lo <= q["n_pending"] < hi for q in b) else np.nan
                    for lo, hi in bins]

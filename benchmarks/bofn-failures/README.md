@@ -12,6 +12,10 @@ trial status, checked against Ax's code and threads (`survey/ax.md`) and BoTorch
 **Everything here is synthetic.** The networks are hand-built or physics-informed simulators, not
 data, and the failure layer (`failmodel.py`) is an assumption, sourced below.
 
+**Dec 5 follow-up** ([`pending/`](pending/README.md)): the Dec 4 meeting's proposal (abandoned runs kept
+as per-stage lists of pending points, with no data and no penalty), the "soft bubble" a pending point
+leaves, a random-number control, and what to build into the BOFN code.
+
 ## Bottom line
 
 Four cells (aluminum at `kappa` = 1 and 0, copper with its hand-written and physics truths), 64 matched
@@ -92,6 +96,9 @@ failures switched off. Every number is in [`tables.md`](tables.md).*
    repeated failures per campaign. This is the case of the Nov 20 toy, where the optimum sat on a
    failure boundary, and the case where a model of the failing stage's own inputs, which knows the
    crack term from CALPHAD's `f` and `g`, has the most to offer.
+   *Correction, Dec 5 ([`pending/`](pending/README.md#a-correction-to-nov-26)): rerun on other Monte Carlo
+   base samples, node-level viability ends at 78 % in this cell, level with the other failure models,
+   so this gap is within random-number drift and the edge cell does not separate the failure models.*
 
 **Where node-level handling doesn't win.** On the copper physics truth, imputing the worst value
 (90 %), failure-priced node-level viability (90 %) and Ax's viability on x (86 %) all finish ahead of
