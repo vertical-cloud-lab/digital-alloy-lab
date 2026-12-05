@@ -11,13 +11,14 @@
   "Blade-cartridge grip fin (6061, 4 mm, on the holder's front end)",
   "Liner pull tab, left (316L, 2 mm hanger: a web from the left side liner in to a grip plate 44 mm off it, inside the door opening's width; spot-welded)",
   "Liner pull tab, right (316L, 2 mm hanger: a web from the right side liner in to a grip plate 44 mm off it, inside the door opening's width; spot-welded)",
-  "AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+  "AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)",
+  "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)"
  ],
  "states": [
   {
    "state": "closed, parked, piston up",
    "pose": {},
-   "pairs_checked": 54,
+   "pairs_checked": 69,
    "interferences": []
   },
   {
@@ -27,7 +28,7 @@
     "gdoor": 515.0,
     "piston": 8.0
    },
-   "pairs_checked": 52,
+   "pairs_checked": 67,
    "interferences": []
   },
   {
@@ -38,7 +39,7 @@
     "cartridge": -125.0,
     "drawer": -120.0
    },
-   "pairs_checked": 48,
+   "pairs_checked": 63,
    "interferences": []
   },
   {
@@ -47,7 +48,7 @@
     "recoater": 206.0,
     "piston": -42.0
    },
-   "pairs_checked": 54,
+   "pairs_checked": 69,
    "interferences": []
   },
   {
@@ -57,7 +58,7 @@
     "module": 40.0,
     "gdoor": 515.0
    },
-   "pairs_checked": 54,
+   "pairs_checked": 69,
    "interferences": []
   }
  ],
@@ -109,6 +110,13 @@
   },
   {
    "group": "door",
+   "at": 71.25,
+   "moving": "Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)",
+   "other": "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
+   "gap_mm": 7.0
+  },
+  {
+   "group": "door",
    "at": 7.92,
    "moving": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
    "other": "Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
@@ -124,7 +132,7 @@
   {
    "group": "door",
    "at": 43.54,
-   "moving": "Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set >= 0.4 kN)",
+   "moving": "Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)",
    "other": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (~1.8 N m at 0.5 MPa, stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm). Passive alternative: McMaster 6597K124 one-way damper, same envelope",
    "gap_mm": 10.552
   },
@@ -132,14 +140,14 @@
    "group": "door",
    "at": 0.0,
    "moving": "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
-   "other": "Door hinge knuckles on the chamber (304 SS)",
+   "other": "Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)",
    "gap_mm": 12.1
   },
   {
    "group": "door",
    "at": 0.0,
    "moving": "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 12.1
   },
   {
@@ -148,13 +156,6 @@
    "moving": "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
    "other": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
    "gap_mm": 13.0
-  },
-  {
-   "group": "door",
-   "at": 0.0,
-   "moving": "Draw-latch actuators: 2 x \u00d820 compact air cylinders (SMC CJ2/CQ2 class, 157 N at 0.5 MPa) that throw the latch levers",
-   "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
-   "gap_mm": 14.0
   },
   {
    "group": "drawer",
@@ -287,7 +288,7 @@
    "at": 17.17,
    "moving": "Blade-cartridge grip fin (6061, 4 mm, on the holder's front end)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
-   "gap_mm": 100.661
+   "gap_mm": 99.046
   },
   {
    "group": "recoater",
@@ -297,5 +298,5 @@
    "gap_mm": 207.239
   }
  ],
- "runtime_s": 640.6
+ "runtime_s": 123.5
 }

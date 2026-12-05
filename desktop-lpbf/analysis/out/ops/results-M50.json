@@ -9,7 +9,7 @@
    "where": "bench",
    "interval": "once per module",
    "air": false,
-   "minutes": 59,
+   "minutes": 58,
    "steps": [
     {
      "id": "A1.1",
@@ -45,7 +45,7 @@
     {
      "id": "A1.4",
      "op": "A1",
-     "step": "Thermocouples and the thermal cutoff from below",
+     "step": "Thermocouples from below (no thermal cutoff since 2026-11-23)",
      "do": "place",
      "minutes": 4,
      "note": "",
@@ -164,7 +164,7 @@
     {
      "id": "A1.12",
      "op": "A1",
-     "step": "Rod with its end cap (welded by the shop on the bare rod), top end up through the gland plate's rings into the head's socket",
+     "step": "Rod with its rod-end block and the block's seven weld-in feedthroughs (all welded by the shop on the bare rod), top end up through the gland plate's rings into the head's socket",
      "do": "place",
      "minutes": 3,
      "note": "the rod's top end on the PEEK bullet through the rings",
@@ -208,13 +208,12 @@
     {
      "id": "A1.14",
      "op": "A1",
-     "step": "Hermetic connector with its O-ring into the rod end's side boss",
-     "do": "place",
-     "minutes": 3,
+     "step": "Rod-end feedthroughs: nothing to fit here. The 3 x FA11631 + 3 x FA11632 type K and FA10443 power weld-ins are welded into the block by the shop and came in with the rod; their air-side plugs (SMPW-K, power) go on at a module swap. How the heater and thermocouple leads in the rod join the weld-ins' vacuum-side ends inside the welded block is not drawn (electrical.md 13.3)",
+     "do": "note",
+     "minutes": 2,
      "note": "",
-     "status": "PASS",
-     "detail": "documented path clear (gap 0.0 mm to Rod end M50: end cap with a side boss fo)",
-     "clearance": 0.0
+     "status": "-",
+     "detail": ""
     },
     {
      "id": "A1.15",
@@ -224,8 +223,8 @@
      "minutes": 1,
      "note": "",
      "status": "PASS",
-     "detail": "documented path clear (gap 0.3 mm to Rod end M50: end cap with a side boss fo)",
-     "clearance": 0.3
+     "detail": "documented path clear (gap 0.12 mm to Rod end M50: 316L feedthrough block, rod)",
+     "clearance": 0.12
     },
     {
      "id": "A1.16",
@@ -395,15 +394,15 @@
      "note": "",
      "status": "PASS",
      "detail": "2 screws; 2 reachable with: torque screwdriver + 3 mm bit",
-     "clearance": 4.24,
+     "clearance": 2.01,
      "per_screw": [
       {
        "screw": "Handle screws M50, M4 x 10 316 #1",
        "withdraw_ok": true,
        "tool": "torque screwdriver + 3 mm bit (Wera 7441 class, 190 mm long)",
        "arc": 360.0,
-       "clearance": 4.24,
-       "clear_with": "tool: Module M50 handle",
+       "clearance": 2.01,
+       "clear_with": "tool: Rod end M50 feedthroughs, welded in",
        "torque_ok": true,
        "torque_blocked_by": []
       },
@@ -412,8 +411,8 @@
        "withdraw_ok": true,
        "tool": "torque screwdriver + 3 mm bit (Wera 7441 class, 190 mm long)",
        "arc": 360.0,
-       "clearance": 4.24,
-       "clear_with": "tool: Module M50 handle",
+       "clearance": 2.01,
+       "clear_with": "tool: Rod end M50 feedthroughs, welded in",
        "torque_ok": true,
        "torque_blocked_by": []
       }
@@ -428,7 +427,7 @@
    "where": "bench, then the VLM tray",
    "interval": "once",
    "air": false,
-   "minutes": 636,
+   "minutes": 647,
    "steps": [
     {
      "id": "A2.1",
@@ -443,13 +442,13 @@
     {
      "id": "A2.2",
      "op": "A2",
-     "step": "Chamber legs onto the base plate",
+     "step": "Chamber legs onto the base plate, from above",
      "do": "place",
      "minutes": 3,
      "note": "",
-     "status": "FAIL",
-     "detail": "documented path (0, 0, -120) blocked by Base plate, process module (MIC-6, 15 mm) after 0.0 mm; free straight directions: +x, -x, +y, -y, +z",
-     "clearance": null
+     "status": "PASS",
+     "detail": "documented path clear (gap 0.3 mm to Base plate, process module (MIC-6, 15 mm)",
+     "clearance": 0.3
     },
     {
      "id": "A2.3",
@@ -671,7 +670,7 @@
      "note": "",
      "status": "WARN",
      "detail": "18 screws; 18 reachable with: hex key 3 mm, long arm in, hex key 3 mm, short arm in; torque screwdriver fits 0/18; torque driver blocked by tool: Base plate, process module, hand: Base plate, process module",
-     "clearance": 0.5,
+     "clearance": 1.4,
      "per_screw": [
       {
        "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #1",
@@ -741,13 +740,14 @@
        "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #6",
        "withdraw_ok": true,
        "tool": "hex key 3 mm, long arm in (ISO 2936 standard 66 x 23)",
-       "arc": 360.0,
+       "arc": 255.0,
        "clearance": 2.29,
        "clear_with": "tool: Chamber floor plate",
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Base plate, process module",
-        "hand: Base plate, process module"
+        "hand: Base plate, process module",
+        "hand: Chamber legs"
        ]
       },
       {
@@ -782,7 +782,7 @@
        "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #9",
        "withdraw_ok": true,
        "tool": "hex key 3 mm, long arm in (ISO 2936 standard 66 x 23)",
-       "arc": 300.0,
+       "arc": 360.0,
        "clearance": 2.29,
        "clear_with": "tool: Chamber floor plate",
        "torque_ok": false,
@@ -796,9 +796,9 @@
        "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #10",
        "withdraw_ok": true,
        "tool": "hex key 3 mm, long arm in (ISO 2936 standard 66 x 23)",
-       "arc": 60.0,
-       "clearance": 1.66,
-       "clear_with": "hand: Chamber legs",
+       "arc": 210.0,
+       "clearance": 2.29,
+       "clear_with": "tool: Chamber floor plate",
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Base plate, process module",
@@ -864,13 +864,14 @@
        "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #15",
        "withdraw_ok": true,
        "tool": "hex key 3 mm, long arm in (ISO 2936 standard 66 x 23)",
-       "arc": 360.0,
+       "arc": 60.0,
        "clearance": 2.29,
        "clear_with": "tool: Chamber floor plate",
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Base plate, process module",
-        "hand: Base plate, process module"
+        "tool: Chamber legs",
+        "tool: Base-plate-to-leg screws, M6 x 25 316 #6"
        ]
       },
       {
@@ -889,29 +890,28 @@
       {
        "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #17",
        "withdraw_ok": true,
-       "tool": "hex key 3 mm, short arm in (ISO 2936 66 x 23)",
-       "arc": 195.0,
-       "clearance": 0.5,
-       "clear_with": "hand: Chamber floor plate",
+       "tool": "hex key 3 mm, long arm in (ISO 2936 standard 66 x 23)",
+       "arc": 360.0,
+       "clearance": 2.29,
+       "clear_with": "tool: Chamber floor plate",
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Base plate, process module",
-        "tool: Chamber legs",
         "hand: Base plate, process module"
        ]
       },
       {
        "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #18",
        "withdraw_ok": true,
-       "tool": "hex key 3 mm, short arm in (ISO 2936 66 x 23)",
-       "arc": 105.0,
+       "tool": "hex key 3 mm, long arm in (ISO 2936 standard 66 x 23)",
+       "arc": 225.0,
        "clearance": 2.29,
        "clear_with": "tool: Chamber floor plate",
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Base plate, process module",
         "tool: Chamber legs",
-        "tool: Base-plate-to-leg screws, M6 x 25 316 #6"
+        "hand: Base plate, process module"
        ]
       }
      ]
@@ -930,13 +930,13 @@
     {
      "id": "A2.10",
      "op": "A2",
-     "step": "Outlet plenum and its O-ring under the floor",
+     "step": "Outlet plenum and its O-ring under the floor, in from the front",
      "do": "place",
      "minutes": 5,
      "note": "",
-     "status": "FAIL",
-     "detail": "documented path (0, 0, -180) blocked by Base plate, process module (MIC-6, 15 mm) after 70.0 mm; free straight directions: +x, -y",
-     "clearance": null
+     "status": "PASS",
+     "detail": "documented path clear (gap 0.5 mm to Chamber floor plate (6061-T6, 20 mm, bol)",
+     "clearance": 0.5
     },
     {
      "id": "A2.11",
@@ -1036,13 +1036,13 @@
     {
      "id": "A2.12",
      "op": "A2",
-     "step": "Overflow funnel block, its O-ring, KF-40 port",
+     "step": "Overflow funnel block, its O-ring, KF-40 port, in from the right",
      "do": "place",
      "minutes": 4,
      "note": "",
-     "status": "FAIL",
-     "detail": "documented path (0, 0, -200) blocked by Base plate, process module (MIC-6, 15 mm) after 78.0 mm; free straight directions: none; free two-leg path: 10 mm -x, then +y",
-     "clearance": null
+     "status": "PASS",
+     "detail": "documented path clear (gap 1.65 mm to Chamber legs (6061, 30 x 30; the right-h)",
+     "clearance": 1.65
     },
     {
      "id": "A2.13",
@@ -1052,14 +1052,14 @@
      "minutes": 3,
      "note": "",
      "status": "FAIL",
-     "detail": "4 screws; 3 reachable with: hex key 3 mm, long arm in; torque driver blocked by tool: VLM tray 2450 x 864 mm, tool: Base plate, process module; e.g. Overflow-funnel screws, M4 x 12 316, counterbored #4: short-arm key free arc 0 deg, blocked by hand: Overflow funnel block, hand: Chamber legs",
-     "clearance": 2.29,
+     "detail": "4 screws; 3 reachable with: hex key 3 mm, long arm in; torque driver blocked by tool: VLM tray 2450 x 864 mm, tool: Base plate, process module; e.g. Overflow-funnel screws, M4 x 12 316, counterbored #3: short-arm key free arc 30 deg, blocked by hand: Overflow funnel block, hand: Overflow port",
+     "clearance": 1.32,
      "per_screw": [
       {
        "screw": "Overflow-funnel screws, M4 x 12 316, counterbored #1",
        "withdraw_ok": true,
        "tool": "hex key 3 mm, long arm in (ISO 2936 standard 66 x 23)",
-       "arc": 240.0,
+       "arc": 360.0,
        "clearance": 2.29,
        "clear_with": "tool: Overflow funnel block",
        "torque_ok": false,
@@ -1073,7 +1073,7 @@
        "screw": "Overflow-funnel screws, M4 x 12 316, counterbored #2",
        "withdraw_ok": true,
        "tool": "hex key 3 mm, long arm in (ISO 2936 standard 66 x 23)",
-       "arc": 240.0,
+       "arc": 360.0,
        "clearance": 2.29,
        "clear_with": "tool: Overflow funnel block",
        "torque_ok": false,
@@ -1086,20 +1086,6 @@
       {
        "screw": "Overflow-funnel screws, M4 x 12 316, counterbored #3",
        "withdraw_ok": true,
-       "tool": "hex key 3 mm, long arm in (ISO 2936 standard 66 x 23)",
-       "arc": 240.0,
-       "clearance": 2.29,
-       "clear_with": "tool: Overflow funnel block",
-       "torque_ok": false,
-       "torque_blocked_by": [
-        "tool: VLM tray 2450 x 864 mm",
-        "tool: Base plate, process module",
-        "hand: VLM tray 2450 x 864 mm"
-       ]
-      },
-      {
-       "screw": "Overflow-funnel screws, M4 x 12 316, counterbored #4",
-       "withdraw_ok": true,
        "tool": null,
        "arc": null,
        "clearance": null,
@@ -1108,7 +1094,21 @@
        "torque_blocked_by": [
         "tool: VLM tray 2450 x 864 mm",
         "tool: Base plate, process module",
-        "tool: Chamber legs"
+        "tool: Overflow port"
+       ]
+      },
+      {
+       "screw": "Overflow-funnel screws, M4 x 12 316, counterbored #4",
+       "withdraw_ok": true,
+       "tool": "hex key 3 mm, long arm in (ISO 2936 long 93 x 23)",
+       "arc": 285.0,
+       "clearance": 1.32,
+       "clear_with": "tool: Overflow port",
+       "torque_ok": false,
+       "torque_blocked_by": [
+        "tool: VLM tray 2450 x 864 mm",
+        "tool: Base plate, process module",
+        "tool: Overflow port"
        ]
       }
      ]
@@ -1121,8 +1121,8 @@
      "minutes": 4,
      "note": "",
      "status": "PASS",
-     "detail": "documented path clear (gap 0.52 mm to Chamber floor plate (6061-T6, 20 mm, bol)",
-     "clearance": 0.52
+     "detail": "documented path clear (gap 6.0 mm to Chamber legs (6061, 30 x 30; the right-h); documented path clear (gap 0.82 mm to Chamber floor plate (6061-T6, 20 mm, bol)",
+     "clearance": 0.82
     },
     {
      "id": "A2.15",
@@ -1131,34 +1131,36 @@
      "do": "screws",
      "minutes": 2,
      "note": "",
-     "status": "FAIL",
-     "detail": "2 screws; 0 reachable with: ball-end key 3 mm, tilted up to 25 deg; torque driver blocked by tool: Overflow-jar present sensor, hand: Base plate, process module; withdrawal: Overflow-jar present sensor; e.g. Jar-sensor bracket screws, M4 x 10 316, into the right-hand leg #2: short-arm key free arc 0 deg, blocked by tool: Overflow-jar present sensor, hand: Base plate, process module",
-     "clearance": 0.31,
+     "status": "PASS",
+     "detail": "2 screws; 2 reachable with: ball-end key 3 mm, tilted up to 25 deg; torque driver blocked by tool: Chamber legs, tool: Overflow-jar present sensor",
+     "clearance": 1.84,
      "per_screw": [
       {
-       "screw": "Jar-sensor bracket screws, M4 x 10 316, into the right-hand leg #1",
-       "withdraw_ok": false,
+       "screw": "Jar-sensor bracket screws, M4 x 10 316, into the front-right leg #1",
+       "withdraw_ok": true,
        "tool": "ball-end key 3 mm, tilted up to 25 deg (Bondhus 10956, 98 x 19)",
-       "arc": 360.0,
-       "clearance": 0.31,
-       "clear_with": "tool: Overflow-jar present sensor",
+       "arc": 225.0,
+       "clearance": 1.84,
+       "clear_with": "tool: Overflow-jar sensor bracket",
        "torque_ok": false,
        "torque_blocked_by": [
+        "tool: Chamber legs",
         "tool: Overflow-jar present sensor",
         "hand: Base plate, process module"
        ]
       },
       {
-       "screw": "Jar-sensor bracket screws, M4 x 10 316, into the right-hand leg #2",
-       "withdraw_ok": false,
-       "tool": null,
-       "arc": null,
-       "clearance": null,
-       "clear_with": null,
+       "screw": "Jar-sensor bracket screws, M4 x 10 316, into the front-right leg #2",
+       "withdraw_ok": true,
+       "tool": "ball-end key 3 mm, tilted up to 25 deg (Bondhus 10956, 98 x 19)",
+       "arc": 360.0,
+       "clearance": 1.84,
+       "clear_with": "tool: Overflow-jar sensor bracket",
        "torque_ok": false,
        "torque_blocked_by": [
+        "tool: Chamber legs",
         "tool: Overflow-jar present sensor",
-        "hand: Base plate, process module"
+        "hand: Chamber legs"
        ]
       }
      ]
@@ -1171,7 +1173,7 @@
      "minutes": 2,
      "note": "",
      "status": "PASS",
-     "detail": "documented path clear (gap 0.3 mm to Overflow port (KF-40, weld stub to 42 mm)",
+     "detail": "documented path clear (gap 0.3 mm to Overflow port (KF-40, weld stub to 40 mm)",
      "clearance": 0.3
     },
     {
@@ -1187,13 +1189,13 @@
     {
      "id": "A2.18",
      "op": "A2",
-     "step": "Wall liners into the open chamber",
+     "step": "Wall liners (six pieces) and their pull tabs in through the door opening, M3's ways out reversed: the back halves first, then each side liner (in 6 mm low through the opening, up 6 mm, out to 4 mm from its wall, 21 mm back, onto the wall)",
      "do": "place",
      "minutes": 3,
      "note": "",
      "status": "PASS",
-     "detail": "documented path clear (gap 0.06 mm to Process chamber body (6061-T6 through-fr)",
-     "clearance": 0.06
+     "detail": "documented path clear (gap 0.36 mm to Process chamber body (6061-T6 through-fr); documented path clear (gap 0.36 mm to Process chamber body (6061-T6 through-fr); documented path clear (gap 0.36 mm to Process chamber body (6061-T6 through-fr); documented path clear (gap 0.36 mm to Process chamber body (6061-T6 through-fr); documented path clear (gap 0.36 mm to Process chamber body (6061-T6 through-fr); documented path clear (gap 0.36 mm to Process chamber body (6061-T6 through-fr)",
+     "clearance": 0.36
     },
     {
      "id": "A2.19",
@@ -1203,8 +1205,8 @@
      "minutes": 3,
      "note": "",
      "status": "PASS",
-     "detail": "documented path clear (gap 0.4 mm to Lift-out wall liners (0.5 mm 316L, back )",
-     "clearance": 0.4
+     "detail": "documented path clear (gap 6.0 mm to Process chamber body (6061-T6 through-fr)",
+     "clearance": 6.0
     },
     {
      "id": "A2.20",
@@ -1236,7 +1238,7 @@
      "note": "",
      "status": "PASS",
      "detail": "7 screws; 7 reachable with: T-handle key 3 mm, torque screwdriver + 3 mm bit; torque driver blocked by tool: Inlet plenum port",
-     "clearance": 1.12,
+     "clearance": 2.0,
      "per_screw": [
       {
        "screw": "Inlet-plenum screws, M4 x 16 316 #1",
@@ -1303,8 +1305,8 @@
        "withdraw_ok": true,
        "tool": "T-handle key 3 mm (Wera 454 class: 100 mm shaft, 77 mm bar)",
        "arc": 360.0,
-       "clearance": 1.12,
-       "clear_with": "tool: Inlet plenum port",
+       "clearance": 2.0,
+       "clear_with": "tool: Cross-flow inlet plenum + nozzle",
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Inlet plenum port"
@@ -1402,21 +1404,21 @@
        "screw": "Recoater rail screws, M4 x 16 316, into M4 holes tapped through the back wall #1",
        "withdraw_ok": true,
        "tool": "hex key 3 mm, long arm in (ISO 2936 standard 66 x 23)",
-       "arc": 225.0,
+       "arc": 240.0,
        "clearance": 2.04,
        "clear_with": "tool: Recoater guide rail",
        "torque_ok": false,
        "torque_blocked_by": [
         "hand: Lid screw helical inserts, M5 x 7.5 18-8, in the chamber bod",
         "tool: Process chamber body",
-        "hand: Process chamber body"
+        "tool: Liner pull tab, left"
        ]
       },
       {
        "screw": "Recoater rail screws, M4 x 16 316, into M4 holes tapped through the back wall #2",
        "withdraw_ok": true,
        "tool": "T-handle key 3 mm (Wera 454 class: 100 mm shaft, 77 mm bar)",
-       "arc": 360.0,
+       "arc": 75.0,
        "clearance": 1.74,
        "clear_with": "tool: Recoater guide rail",
        "torque_ok": false,
@@ -1443,9 +1445,9 @@
       {
        "screw": "Recoater rail screws, M4 x 16 316, into M4 holes tapped through the back wall #4",
        "withdraw_ok": true,
-       "tool": "T-handle key 3 mm (Wera 454 class: 100 mm shaft, 77 mm bar)",
+       "tool": "hex key 3 mm, long arm in (ISO 2936 standard 66 x 23)",
        "arc": 360.0,
-       "clearance": 1.74,
+       "clearance": 2.04,
        "clear_with": "tool: Recoater guide rail",
        "torque_ok": false,
        "torque_blocked_by": [
@@ -1512,24 +1514,24 @@
     {
      "id": "A2.28",
      "op": "A2",
-     "step": "Carriage on the rail (slid on from the rail's end)",
+     "step": "Carriage onto the rail: down from above, then 30 mm back onto it",
      "do": "place",
      "minutes": 3,
      "note": "",
-     "status": "FAIL",
-     "detail": "documented path (0, 0, 220) blocked by Recoater guide rail (15 mm, 260 mm) after 2.0 mm; free straight directions: none; free two-leg path: 30 mm +x, then -y",
-     "clearance": null
+     "status": "PASS",
+     "detail": "documented path clear (gap 0.3 mm to Recoater guide rail (15 mm, 260 mm))",
+     "clearance": 0.3
     },
     {
      "id": "A2.29",
      "op": "A2",
-     "step": "Ball screw (animation: dropped in from above)",
+     "step": "Ball screw in along x through the left wall's bore (the animation drops it in from above)",
      "do": "place",
      "minutes": 4,
      "note": "it passes through \u00d818 bores in both side walls",
-     "status": "FAIL",
-     "detail": "documented path (0, 0, 220) blocked by Process chamber body (6061-T6 through-frame from 5 after 4.0 mm; free straight directions: +x, -x",
-     "clearance": null
+     "status": "PASS",
+     "detail": "documented path clear (gap 2.99 mm to Process chamber body (6061-T6 through-fr)",
+     "clearance": 2.99
     },
     {
      "id": "A2.30",
@@ -1608,13 +1610,13 @@
     {
      "id": "A2.33",
      "op": "A2",
-     "step": "Blade holder and blade",
+     "step": "Blade holder and blade (recoater at mid-stroke): down from the open top, then 10 mm back into the arm's pocket",
      "do": "place",
      "minutes": 2,
      "note": "",
-     "status": "FAIL",
-     "detail": "documented path (0, 0, 220) blocked by Recoater carriage block (6061) after 0.0 mm; free straight directions: none; free two-leg path: 10 mm -y, then +z",
-     "clearance": null
+     "status": "PASS",
+     "detail": "documented path clear (gap 0.05 mm to Chamber floor plate (6061-T6, 20 mm, bol)",
+     "clearance": 0.05
     },
     {
      "id": "A2.34",
@@ -1665,7 +1667,7 @@
      "minutes": 6,
      "note": "",
      "status": "FAIL",
-     "detail": "documented path (0, 120, 0) blocked by Base plate, process module (MIC-6, 15 mm) after 6.0 mm; free straight directions: none; no two-leg path (10/30 mm then an axis) found",
+     "detail": "documented path (0, 120, 0) blocked by Base plate, process module (MIC-6, 15 mm) after 8.0 mm; free straight directions: none; no two-leg path (10/30 mm then an axis) found",
      "clearance": null
     },
     {
@@ -1676,14 +1678,14 @@
      "minutes": 5,
      "note": "",
      "status": "PASS",
-     "detail": "4 screws; 4 reachable with: hex key 4 mm, long arm in, hex key 4 mm, short arm in; torque driver blocked by tool: VLM tray 2450 x 864 mm, tool: Base plate, process module",
+     "detail": "4 screws; 4 reachable with: hex key 4 mm, long arm in; torque driver blocked by tool: VLM tray 2450 x 864 mm, tool: Z actuator body",
      "clearance": 2.72,
      "per_screw": [
       {
        "screw": "Z-flange screws, M5 x 12 316, counterbored #1",
        "withdraw_ok": true,
-       "tool": "hex key 4 mm, short arm in (ISO 2936 74 x 29)",
-       "arc": 225.0,
+       "tool": "hex key 4 mm, long arm in (ISO 2936 long 104 x 29)",
+       "arc": 75.0,
        "clearance": 2.72,
        "clear_with": "tool: Z mounting flange",
        "torque_ok": false,
@@ -1696,8 +1698,8 @@
       {
        "screw": "Z-flange screws, M5 x 12 316, counterbored #2",
        "withdraw_ok": true,
-       "tool": "hex key 4 mm, long arm in (ISO 2936 standard 74 x 29)",
-       "arc": 90.0,
+       "tool": "hex key 4 mm, long arm in (ISO 2936 long 104 x 29)",
+       "arc": 165.0,
        "clearance": 2.72,
        "clear_with": "tool: Z mounting flange",
        "torque_ok": false,
@@ -1710,8 +1712,8 @@
       {
        "screw": "Z-flange screws, M5 x 12 316, counterbored #3",
        "withdraw_ok": true,
-       "tool": "hex key 4 mm, short arm in (ISO 2936 74 x 29)",
-       "arc": 165.0,
+       "tool": "hex key 4 mm, long arm in (ISO 2936 long 104 x 29)",
+       "arc": 180.0,
        "clearance": 2.72,
        "clear_with": "tool: Z mounting flange",
        "torque_ok": false,
@@ -1724,21 +1726,31 @@
       {
        "screw": "Z-flange screws, M5 x 12 316, counterbored #4",
        "withdraw_ok": true,
-       "tool": "hex key 4 mm, short arm in (ISO 2936 74 x 29)",
-       "arc": 150.0,
+       "tool": "hex key 4 mm, long arm in (ISO 2936 long 104 x 29)",
+       "arc": 180.0,
        "clearance": 2.72,
        "clear_with": "tool: Z mounting flange",
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: VLM tray 2450 x 864 mm",
-        "tool: Base plate, process module",
-        "tool: Z bracket + fold-back belt housing"
+        "tool: Z actuator body",
+        "tool: Z carriage"
        ]
       }
      ]
     },
     {
      "id": "A2.37",
+     "op": "A2",
+     "step": "Zero-point modules on their plates, posts on studs into the floor; release valve, fittings and air line",
+     "do": "place",
+     "minutes": 12,
+     "note": "",
+     "status": "-",
+     "detail": "placed by hand or welded on; no path check"
+    },
+    {
+     "id": "A2.38",
      "op": "A2",
      "step": "Build module M50 in along its swap path (Z arm released)",
      "do": "module",
@@ -1749,48 +1761,17 @@
      "detail": "swap path clear; tightest gap 0.1 mm to Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)"
     },
     {
-     "id": "A2.38",
+     "id": "A2.39",
      "op": "A2",
-     "step": "Two captive M6 screws pull the module flange up to the floor",
-     "do": "screws",
-     "minutes": 2,
+     "step": "Release air off: the two zero-point modules pull the module flange up to the floor (round 6; the captive M6 are gone)",
+     "do": "note",
+     "minutes": 1,
      "note": "",
-     "status": "WARN",
-     "detail": "2 screws; 2 reachable with: hex key 5 mm, long arm in; torque screwdriver fits 0/2; torque driver blocked by tool: VLM tray 2450 x 864 mm, tool: Base plate, process module",
-     "clearance": 2.06,
-     "per_screw": [
-      {
-       "screw": "Captive M6 panel screws on the module flange #1",
-       "withdraw_ok": true,
-       "tool": "hex key 5 mm, long arm in (ISO 2936 standard 85 x 33)",
-       "arc": 225.0,
-       "clearance": 6.22,
-       "clear_with": "tool: Build module M50",
-       "torque_ok": false,
-       "torque_blocked_by": [
-        "tool: VLM tray 2450 x 864 mm",
-        "tool: Base plate, process module",
-        "hand: VLM tray 2450 x 864 mm"
-       ]
-      },
-      {
-       "screw": "Captive M6 panel screws on the module flange #2",
-       "withdraw_ok": true,
-       "tool": "hex key 5 mm, long arm in (ISO 2936 long 120 x 33)",
-       "arc": 60.0,
-       "clearance": 2.06,
-       "clear_with": "hand: Base plate, process module",
-       "torque_ok": false,
-       "torque_blocked_by": [
-        "tool: VLM tray 2450 x 864 mm",
-        "tool: Overflow jar",
-        "tool: Overflow clamp"
-       ]
-      }
-     ]
+     "status": "-",
+     "detail": ""
     },
     {
-     "id": "A2.39",
+     "id": "A2.40",
      "op": "A2",
      "step": "Gas knife and dose chute (hung under the lid line)",
      "do": "place",
@@ -1801,7 +1782,7 @@
      "clearance": 3.0
     },
     {
-     "id": "A2.40",
+     "id": "A2.41",
      "op": "A2",
      "step": "Lid O-ring cord into the body's gland",
      "do": "place",
@@ -1811,7 +1792,7 @@
      "detail": "placed by hand or welded on; no path check"
     },
     {
-     "id": "A2.41",
+     "id": "A2.42",
      "op": "A2",
      "step": "Lid with its inserts",
      "do": "place",
@@ -1822,7 +1803,7 @@
      "clearance": 0.3
     },
     {
-     "id": "A2.42",
+     "id": "A2.43",
      "op": "A2",
      "step": "Twenty M5 lid screws, star pattern",
      "do": "screws",
@@ -2035,7 +2016,7 @@
      ]
     },
     {
-     "id": "A2.43",
+     "id": "A2.44",
      "op": "A2",
      "step": "Field stop, window flange and its O-ring",
      "do": "place",
@@ -2046,7 +2027,7 @@
      "clearance": 0.1
     },
     {
-     "id": "A2.44",
+     "id": "A2.45",
      "op": "A2",
      "step": "Six counterbored M4 window-flange screws",
      "do": "screws",
@@ -2119,7 +2100,7 @@
      ]
     },
     {
-     "id": "A2.45",
+     "id": "A2.46",
      "op": "A2",
      "step": "Window O-rings, fused-silica window, clamp ring, retaining ring",
      "do": "place",
@@ -2130,7 +2111,7 @@
      "clearance": 0.2
     },
     {
-     "id": "A2.46",
+     "id": "A2.47",
      "op": "A2",
      "step": "Six M3 retaining-ring screws (clamp the fused silica evenly)",
      "do": "screws",
@@ -2203,7 +2184,7 @@
      ]
     },
     {
-     "id": "A2.47",
+     "id": "A2.48",
      "op": "A2",
      "step": "Cover-slide drawer into the lid's front edge",
      "do": "place",
@@ -2214,7 +2195,7 @@
      "clearance": 0.3
     },
     {
-     "id": "A2.48",
+     "id": "A2.49",
      "op": "A2",
      "step": "Drawer-closed sensor",
      "do": "place",
@@ -2225,7 +2206,7 @@
      "clearance": 1.32
     },
     {
-     "id": "A2.49",
+     "id": "A2.50",
      "op": "A2",
      "step": "Metering base, dock rails, load cell, NFC, stepper, seal housing, side port, docked sensor",
      "do": "place",
@@ -2236,7 +2217,7 @@
      "clearance": 0.3
     },
     {
-     "id": "A2.50",
+     "id": "A2.51",
      "op": "A2",
      "step": "Four M4 metering-base screws",
      "do": "screws",
@@ -2301,7 +2282,7 @@
      ]
     },
     {
-     "id": "A2.51",
+     "id": "A2.52",
      "op": "A2",
      "step": "Reservoir M onto the dovetail",
      "do": "place",
@@ -2312,7 +2293,7 @@
      "clearance": 1.1
     },
     {
-     "id": "A2.52",
+     "id": "A2.53",
      "op": "A2",
      "step": "Camera viewport, window and camera, pressure transducer, relief valve",
      "do": "place",
@@ -2323,9 +2304,9 @@
      "clearance": 0.05
     },
     {
-     "id": "A2.53",
+     "id": "A2.54",
      "op": "A2",
-     "step": "Hinge knuckles on the chamber front, draw latches on its side faces",
+     "step": "Hinge knuckles on the chamber front, draw-latch strikes on its side faces",
      "do": "place",
      "minutes": 10,
      "note": "",
@@ -2334,9 +2315,9 @@
      "clearance": 0.3
     },
     {
-     "id": "A2.54",
+     "id": "A2.55",
      "op": "A2",
-     "step": "Door (with its O-ring, leaves, strikes, handle), knuckles lined up",
+     "step": "Door (with its O-ring, leaves, latch brackets and latches, handle), knuckles lined up",
      "do": "place",
      "minutes": 8,
      "note": "hinge and latch screws are not drawn",
@@ -2345,7 +2326,7 @@
      "clearance": 0.01
     },
     {
-     "id": "A2.55",
+     "id": "A2.56",
      "op": "A2",
      "step": "Hinge pins slid in along x",
      "do": "place",
@@ -2356,7 +2337,7 @@
      "clearance": 0.1
     },
     {
-     "id": "A2.56",
+     "id": "A2.57",
      "op": "A2",
      "step": "Optics bridge posts on the base plate",
      "do": "place",
@@ -2367,7 +2348,7 @@
      "clearance": 0.3
     },
     {
-     "id": "A2.57",
+     "id": "A2.58",
      "op": "A2",
      "step": "Optics-post base screws, 2 x M6 up into each post from under the base plate",
      "do": "screws",
@@ -2476,7 +2457,7 @@
      ]
     },
     {
-     "id": "A2.58",
+     "id": "A2.59",
      "op": "A2",
      "step": "Optics bridge onto the posts",
      "do": "place",
@@ -2487,7 +2468,7 @@
      "clearance": 0.3
     },
     {
-     "id": "A2.59",
+     "id": "A2.60",
      "op": "A2",
      "step": "Optics-bridge screws, 2 x M6 x 35 down into each post",
      "do": "screws",
@@ -2580,29 +2561,29 @@
      ]
     },
     {
-     "id": "A2.60",
+     "id": "A2.61",
      "op": "A2",
-     "step": "f-theta adapter ring under the bridge, galvo riser and galvo on the bridge",
+     "step": "f-theta adapter ring under the bridge, galvo riser and galvo on the bridge (checked as one group along y)",
      "do": "place",
      "minutes": 6,
      "note": "",
-     "status": "FAIL",
-     "detail": "documented path (0, 0, 280) blocked by Optics bridge (6061, 25 mm) after 0.0 mm; free straight directions: +y, -y",
-     "clearance": null
+     "status": "PASS",
+     "detail": "documented path clear (gap 1.15 mm to Optics bridge (6061, 25 mm))",
+     "clearance": 1.15
     },
     {
-     "id": "A2.61",
+     "id": "A2.62",
      "op": "A2",
      "step": "f-theta lens threaded up into its adapter ring from under the bridge",
      "do": "place",
      "minutes": 3,
      "note": "",
      "status": "FAIL",
-     "detail": "documented path (0, 0, -60) blocked by Window retaining ring (spigot bottoms metal-to-met after 20.0 mm; free straight directions: none; no two-leg path (10/30 mm then an axis) found",
+     "detail": "documented path (0, 0, -60) blocked by Window retaining-ring screws, M3 x 10 316 #1 after 22.0 mm; free straight directions: none; no two-leg path (10/30 mm then an axis) found",
      "clearance": null
     },
     {
-     "id": "A2.62",
+     "id": "A2.63",
      "op": "A2",
      "step": "Beam tube, shutter, collimator, fiber",
      "do": "place",
@@ -2613,7 +2594,7 @@
      "clearance": 0.0
     },
     {
-     "id": "A2.63",
+     "id": "A2.64",
      "op": "A2",
      "step": "Laser guard: frame, panels, door rail, sliding door, lock",
      "do": "place",
@@ -2624,7 +2605,7 @@
      "clearance": null
     },
     {
-     "id": "A2.64",
+     "id": "A2.65",
      "op": "A2",
      "step": "Rack frame, units, panels, operator panel",
      "do": "place",
@@ -2634,7 +2615,7 @@
      "detail": "placed by hand or welded on; no path check"
     },
     {
-     "id": "A2.65",
+     "id": "A2.66",
      "op": "A2",
      "step": "Gas module base and units",
      "do": "place",
@@ -2644,7 +2625,7 @@
      "detail": "placed by hand or welded on; no path check"
     },
     {
-     "id": "A2.66",
+     "id": "A2.67",
      "op": "A2",
      "step": "Vacuum valve, hoses, argon and O2 lines",
      "do": "place",
@@ -2654,7 +2635,7 @@
      "detail": "placed by hand or welded on; no path check"
     },
     {
-     "id": "A2.67",
+     "id": "A2.68",
      "op": "A2",
      "step": "Tray dock and umbilicals",
      "do": "place",
@@ -2664,7 +2645,7 @@
      "detail": "placed by hand or welded on; no path check"
     },
     {
-     "id": "A2.68",
+     "id": "A2.69",
      "op": "A2",
      "step": "Leak check: rate of rise from <= 1 mbar and O2 drift over 1 h at +20 mbar argon (pain-points P27)",
      "do": "note",
@@ -2687,12 +2668,12 @@
     {
      "id": "U1.1",
      "op": "U1",
-     "step": "Hand on the reservoir's lid handle (z = 258)",
+     "step": "Hand on the reservoir's pull tab (the lid handle carried forward to y -100, z 248..258, in front of the beam tube)",
      "do": "reach",
      "minutes": 1,
      "note": "",
-     "status": "FAIL",
-     "detail": "blocked: from the front: hand: Enclosed beam tube"
+     "status": "PASS",
+     "detail": "hand + forearm clear from the front"
     },
     {
      "id": "U1.2",
@@ -2749,12 +2730,12 @@
     {
      "id": "U2.2",
      "op": "U2",
-     "step": "Close the door and the right draw latch (on the chamber's right side face)",
+     "step": "Close the door and the right draw latch (on the door's right bracket, lever at its front end)",
      "do": "reach",
      "minutes": 1,
      "note": "",
-     "status": "FAIL",
-     "detail": "blocked: from the front: hand: Optics bridge posts, forearm: Optics bridge posts; from (-0.5, -0.85, 0): hand: Optics bridge posts; from (0, -0.7, 0.7): hand: Optics bridge posts, forearm: Optics bridge posts"
+     "status": "PASS",
+     "detail": "hand + forearm clear from (-0.5, -0.85, 0)"
     },
     {
      "id": "U2.3",
@@ -2882,7 +2863,7 @@
     {
      "id": "U4.5",
      "op": "U4",
-     "step": "Fingers on the overflow jar's toggle-clamp lever under the floor (lever end at y -76, z -84)",
+     "step": "Fingers on the overflow jar's toggle-clamp lever under the floor (lever end at y -122, z -82)",
      "do": "reach",
      "minutes": 1,
      "note": "",
@@ -2892,12 +2873,12 @@
     {
      "id": "U4.6",
      "op": "U4",
-     "step": "KF-40 toggle clamp opened (one push on the lever) and taken off forward",
+     "step": "KF-40 toggle clamp opened (one push on the lever) and taken off by hand",
      "do": "remove",
      "minutes": 1,
      "note": "",
-     "status": "FAIL",
-     "detail": "(0, -520, 0) blocked by Overflow jar (KF-40 flange on a 2 in. 316L cup, 45 mm, ~68 c after 0.0 mm"
+     "status": "-",
+     "detail": "by hand; no path check"
     },
     {
      "id": "U4.7",
@@ -2908,7 +2889,7 @@
      "note": "",
      "status": "PASS",
      "clearance": 0.3,
-     "detail": "free along (0, 0, -8) -> (0, -520, -8); tightest gap 0.3 mm to Overflow port (KF-40, weld stub to 42 mm)"
+     "detail": "free along (0, 0, -8) -> (0, -520, -8); tightest gap 0.3 mm to Overflow port (KF-40, weld stub to 40 mm)"
     },
     {
      "id": "U4.8",
@@ -3064,7 +3045,7 @@
    "where": "tray at the access opening",
    "interval": "each alloy change (~1 h on an Aconity MINI, pain-points)",
    "air": true,
-   "minutes": 63,
+   "minutes": 69,
    "steps": [
     {
      "id": "M3.1",
@@ -3079,15 +3060,81 @@
     {
      "id": "M3.2",
      "op": "M3",
-     "step": "Back liner (one piece) toward the door",
+     "step": "Right side liner with its pull tab: 4 mm in off the wall, 21 mm forward (the ball screw leaves its slot), in to x 105, down 6 mm, out through the door",
      "do": "remove",
-     "minutes": 3,
-     "note": "the three liners are one part in the model; checked as one sheet set",
-     "status": "FAIL",
-     "detail": "(0, -3, 0) -> (0, -523, 0) blocked by Process chamber body (6061-T6 through-frame from 5.5 in. pla after 1.5 mm; also tried (0, -3, 0) -> (0, -3, 520): Process chamber body (6061-T6 through-fr at 1.5 mm; (0, -3, 0) -> (520, -3, 0): Process chamber body (6061-T6 through-fr at 1.5 mm; (0, -3, 0) -> (-520, -3, 0): Process chamber body (6061-T6 through-fr at 1.5 mm"
+     "minutes": 2,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (-4, 0, 0) -> (-4, -21, 0) -> (-35, -21, 0) -> (-35, -21, -6) -> (-35, -541, -6); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
     },
     {
      "id": "M3.3",
+     "op": "M3",
+     "step": "Back liner, upper right: 3 mm off the wall, forward over the ball screw, left 25 mm, out through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (-25, -40, 0) -> (-25, -560, 0); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.4",
+     "op": "M3",
+     "step": "Back liner, lower right: forward under the ball screw, left 25 mm, out through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (-25, -40, 0) -> (-25, -560, 0); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.5",
+     "op": "M3",
+     "step": "Recoater to the right end of its stroke (x +100), so the carriage block is clear of the left pieces",
+     "do": "note",
+     "minutes": 1,
+     "note": "",
+     "status": "-",
+     "detail": ""
+    },
+    {
+     "id": "M3.6",
+     "op": "M3",
+     "step": "Left side liner with its pull tab (mirror of the right)",
+     "do": "remove",
+     "minutes": 2,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (4, 0, 0) -> (4, -21, 0) -> (35, -21, 0) -> (35, -21, -6) -> (35, -541, -6); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.7",
+     "op": "M3",
+     "step": "Back liner, upper left: forward over the ball screw to y 54 (behind the dose chute), right 50 mm, out through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (50, -40, 0) -> (50, -560, 0); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.8",
+     "op": "M3",
+     "step": "Back liner, lower left: forward under the ball screw, right 26 mm, out under the dose chute and through the door",
+     "do": "remove",
+     "minutes": 1,
+     "note": "",
+     "status": "PASS",
+     "clearance": 0.36,
+     "detail": "free along (0, -3, 0) -> (0, -40, 0) -> (26, -40, 0) -> (26, -560, 0); tightest gap 0.36 mm to Process chamber body (6061-T6 through-frame from 5"
+    },
+    {
+     "id": "M3.9",
      "op": "M3",
      "step": "HEPA-vacuum the chamber, swab the coves, wipe the window side of the cover slide",
      "do": "note",
@@ -3162,6 +3209,7 @@
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
+        "tool: Fold mirror",
         "hand: Optics bridge"
        ]
       },
@@ -3170,8 +3218,8 @@
        "withdraw_ok": true,
        "tool": "T-handle key 4 mm (Wera 454 class: 100 mm shaft, 77 mm bar)",
        "arc": 360.0,
-       "clearance": 5.22,
-       "clear_with": "tool: Chamber lid",
+       "clearance": 1.89,
+       "clear_with": "hand: Optics bridge",
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
@@ -3188,7 +3236,8 @@
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
-        "hand: Optics bridge"
+        "hand: Optics bridge",
+        "hand: Fold mirror"
        ]
       },
       {
@@ -3215,6 +3264,7 @@
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
+        "tool: PB2 process-module box",
         "hand: Optics bridge"
        ]
       },
@@ -3242,6 +3292,7 @@
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
+        "tool: PB2 process-module box",
         "hand: Optics bridge"
        ]
       },
@@ -3269,6 +3320,7 @@
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
+        "tool: PB2 process-module box",
         "hand: Optics bridge"
        ]
       },
@@ -3296,6 +3348,7 @@
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
+        "tool: PB2 process-module box",
         "hand: Optics bridge"
        ]
       },
@@ -3323,6 +3376,7 @@
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
+        "tool: PB2 process-module box",
         "hand: Optics bridge"
        ]
       },
@@ -3349,6 +3403,7 @@
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
+        "tool: PB2 process-module box",
         "hand: Optics bridge"
        ]
       },
@@ -3362,8 +3417,8 @@
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
-        "tool: Enclosed beam tube",
-        "tool: Safety shutter + beam dump"
+        "tool: Enclosed beam tubes",
+        "tool: Coaxial-monitoring dichroic"
        ]
       },
       {
@@ -3376,8 +3431,8 @@
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
-        "hand: Optics bridge",
-        "hand: Safety shutter + beam dump"
+        "tool: Safety shutter + beam dump",
+        "hand: Optics bridge"
        ]
       },
       {
@@ -3397,13 +3452,14 @@
        "screw": "Lid screws, M5 x 25 316 socket head #20",
        "withdraw_ok": true,
        "tool": "hex key 4 mm, short arm in (ISO 2936 74 x 29)",
-       "arc": 150.0,
+       "arc": 135.0,
        "clearance": 5.22,
        "clear_with": "tool: Chamber lid",
        "torque_ok": false,
        "torque_blocked_by": [
         "tool: Optics bridge",
-        "hand: Optics bridge"
+        "hand: Optics bridge",
+        "hand: PB2 process-module box"
        ]
       }
      ]
@@ -3416,7 +3472,7 @@
      "minutes": 5,
      "note": "",
      "status": "FAIL",
-     "detail": "(0, 0, 5) -> (0, -520, 5) blocked by Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball v after 31.0 mm; also tried (0, 0, 15) -> (0, -520, 15): Optics bridge (6061, 25 mm) at 9.4 mm; (0, 0, 19) -> (0, -520, 19): Optics bridge (6061, 25 mm) at 9.5 mm"
+     "detail": "(0, 0, 5) -> (0, -520, 5) blocked by Optics bridge (6061, 25 mm) after 1.7 mm; also tried (0, 0, 15) -> (0, -520, 15): Optics bridge (6061, 25 mm) at 1.9 mm; (0, 0, 19) -> (0, -520, 19): Optics bridge (6061, 25 mm) at 1.9 mm"
     },
     {
      "id": "M4.5",
@@ -3447,7 +3503,7 @@
      "minutes": 6,
      "note": "",
      "status": "FAIL",
-     "detail": "6 screws; 0 reachable with: nothing; torque screwdriver fits 0/6; torque driver blocked by tool: f-theta lens, f = 160 mm, tool: 2-axis galvo scan head; e.g. Window retaining-ring screws, M3 x 10 316 #1: short-arm key free arc 0 deg, blocked by tool: f-theta lens, f = 160 mm, hand: f-theta lens, f = 160 mm",
+     "detail": "6 screws; 0 reachable with: nothing; torque screwdriver fits 0/6; torque driver blocked by tool: f-theta lens, f = 160 mm, tool: 2-axis galvo scan head; e.g. Window retaining-ring screws, M3 x 10 316 #1: short-arm key free arc 0 deg, blocked by hand: f-theta lens, f = 160 mm, hand: f-theta focus shims",
      "clearance": null,
      "per_screw": [
       {
@@ -3539,7 +3595,7 @@
     {
      "id": "M5.2",
      "op": "M5",
-     "step": "Retaining ring up and out",
+     "step": "Retaining ring and the upper FKM clamp ring up and out",
      "do": "remove",
      "minutes": 2,
      "note": "",
@@ -3554,8 +3610,9 @@
      "do": "remove",
      "minutes": 2,
      "note": "",
-     "status": "FAIL",
-     "detail": "(0, 0, 12) -> (0, -520, 12) blocked by Window clamp ring, upper (FKM 75A sheet, 1.0 mm, squeezed to after 0.0 mm; also tried (0, 0, 18) -> (0, -520, 18): Window clamp ring, upper (FKM 75A sheet, at 0.0 mm"
+     "status": "PASS",
+     "clearance": 0.2,
+     "detail": "free along (0, 0, 12) -> (0, -520, 12); tightest gap 0.2 mm to Window flange (6061, two FKM O-ring grooves)"
     },
     {
      "id": "M5.4",
@@ -3585,8 +3642,9 @@
      "do": "remove",
      "minutes": 2,
      "note": "",
-     "status": "FAIL",
-     "detail": "(0, 0, -60) -> (0, -520, -60) blocked by Window retaining ring (spigot bottoms metal-to-metal: squeez after 20.0 mm; also tried (0, 0, -19): Window retaining-ring screws, M3 x 10 31 at 19.0 mm"
+     "status": "PASS",
+     "clearance": 0.25,
+     "detail": "free along (0, 0, -19); tightest gap 0.25 mm to f-theta focus shims (85.5 x 105 rings cut from McM (first try (0, 0, -60) -> (0, -520, -60) blocked by Window retaining-ring screws, M3 x 10 31)"
     },
     {
      "id": "M6.2",
@@ -3695,7 +3753,7 @@
     {
      "id": "M7.2",
      "op": "M7",
-     "step": "Gland plate, heater stack, rod and its welded end down out of the bore together (the gland plate rides on the rod)",
+     "step": "Gland plate, heater stack, rod and its welded rod-end block down out of the bore together (the gland plate rides on the rod)",
      "do": "remove",
      "minutes": 4,
      "note": "",
@@ -3706,7 +3764,7 @@
     {
      "id": "M7.3",
      "op": "M7",
-     "step": "On the bench: the two rod set screws out of the head, the rod (with its welded end, connector and striker) pulled down out of the head's socket and through the gland plate; the two 2-114s then come out of their grooves. The rod's top end is a plain \u00d815.875 tube end in the gland's \u00d815.93 throat",
+     "step": "On the bench: the two rod set screws out of the head, the rod (with its welded rod-end block, the block's weld-in feedthroughs and the striker) pulled down out of the head's socket and through the gland plate; the two 2-114s then come out of their grooves. The rod's top end is a plain \u00d815.875 tube end in the gland's \u00d815.93 throat",
      "do": "note",
      "minutes": 15,
      "note": "",
@@ -3716,7 +3774,7 @@
     {
      "id": "M7.4",
      "op": "M7",
-     "step": "Heaters and thermocouples slide down out of the block once the head is off (3 stack screws); their leads run down the rod to the hermetic connector in the rod end",
+     "step": "Heaters and thermocouples slide down out of the block once the head is off (3 stack screws); their leads run down the rod to the weld-in feedthroughs in the rod-end block (how they join inside the welded block is not drawn: electrical.md 13.3)",
      "do": "note",
      "minutes": 60,
      "note": "",
@@ -3742,7 +3800,7 @@
      "minutes": 1,
      "note": "",
      "status": "FAIL",
-     "detail": "blocked: from the front: forearm: Optics bridge posts, forearm: Laser guard panels; from above: forearm: Optics bridge, forearm: Collimator"
+     "detail": "blocked: from the front: forearm: Optics bridge posts, forearm: Laser guard panels; from above: forearm: Optics bridge, forearm: Laser guard panels"
     },
     {
      "id": "M8.2",
@@ -3752,7 +3810,7 @@
      "minutes": 5,
      "note": "",
      "status": "FAIL",
-     "detail": "(-25, 0, 0) -> (-25, -520, 0) blocked by Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end after 193.0 mm; also tried (-25, 0, 0) -> (-25, 0, 520): Optics bridge (6061, 25 mm) at 141.0 mm; (-25, 0, 0) -> (495, 0, 0): Recoater motor standoff at 51.0 mm; (-25, 0, 0) -> (-545, 0, 0): Laser guard panels (1.5 mm aluminium) at 79.0 mm"
+     "detail": "(-25, 0, 0) -> (-25, -520, 0) blocked by Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end after 193.0 mm; also tried (-25, 0, 0) -> (-25, 0, 520): Optics bridge (6061, 25 mm) at 145.0 mm; (-25, 0, 0) -> (495, 0, 0): Recoater motor standoff at 51.0 mm; (-25, 0, 0) -> (-545, 0, 0): Laser guard panels (1.5 mm aluminium) at 79.0 mm"
     },
     {
      "id": "M8.3",
@@ -3762,7 +3820,7 @@
      "minutes": 5,
      "note": "",
      "status": "FAIL",
-     "detail": "(-10, 0, 0) -> (-10, -520, 0) blocked by Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end after 178.0 mm; also tried (-10, 0, 0) -> (-10, 0, 520): Optics bridge (6061, 25 mm) at 148.0 mm; (-10, 0, 0) -> (510, 0, 0): Process chamber body (6061-T6 through-fr at 98.0 mm; (-10, 0, 0) -> (-530, 0, 0): Guard frame (20 mm T-slot) at 54.0 mm"
+     "detail": "(-10, 0, 0) -> (-10, -520, 0) blocked by Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end after 178.0 mm; also tried (-10, 0, 0) -> (-10, 0, 520): Optics bridge (6061, 25 mm) at 152.0 mm; (-10, 0, 0) -> (510, 0, 0): Process chamber body (6061-T6 through-fr at 98.0 mm; (-10, 0, 0) -> (-530, 0, 0): Guard frame (20 mm T-slot) at 54.0 mm"
     },
     {
      "id": "M8.4",
@@ -3771,8 +3829,9 @@
      "do": "remove",
      "minutes": 10,
      "note": "",
-     "status": "FAIL",
-     "detail": "(-30, 0, 0) -> (-30, -520, 0) blocked by Draw latches on the chamber's side faces (2 x McMaster 1807A after 126.0 mm; also tried (-30, 0, 0) -> (-30, 0, 520): Optics bridge (6061, 25 mm) at 172.0 mm; (-30, 0, 0) -> (490, 0, 0): Recoater ball screw (M12, 10 mm lead) at 62.0 mm; (-30, 0, 0) -> (-550, 0, 0): Laser guard panels (1.5 mm aluminium) at 190.0 mm"
+     "status": "PASS",
+     "clearance": 0.3,
+     "detail": "free along (-45, 0, 0) -> (-45, -520, 0); tightest gap 0.3 mm to Recoater ball screw (M12, 10 mm lead)"
     },
     {
      "id": "M8.5",
@@ -3834,7 +3893,7 @@
      "minutes": 1,
      "note": "",
      "status": "FAIL",
-     "detail": "blocked: from the front: hand: O2 sample line, hand: Draw-latch actuators; from above: hand: Vacuum port, hand: Vacuum isolation valve; from the right: forearm: Dry scroll pump, forearm: Sealed cyclone + HEPA housing; from (0, -0.7, 0.7): hand: Vacuum port adapter plate, hand: Draw latches on the chamber's side faces; from (0.5, -0.85, 0): hand: O2 sample line, forearm: Draw latches on the chamber's side faces"
+     "detail": "blocked: from the front: hand: O2 sample line, forearm: Chamber legs; from above: hand: Vacuum port, hand: Vacuum isolation valve; from the right: forearm: Dry scroll pump, forearm: Sealed cyclone + HEPA housing; from (0, -0.7, 0.7): hand: Vacuum isolation valve, hand: O2 sample line; from (0.5, -0.85, 0): hand: O2 sample line, forearm: Optics bridge posts"
     },
     {
      "id": "M10.2",
@@ -3844,7 +3903,7 @@
      "minutes": 1,
      "note": "",
      "status": "FAIL",
-     "detail": "blocked: from the front: hand: Draw-latch actuators, forearm: Chamber legs; from above: forearm: Process chamber body, forearm: Chamber lid; from the left: forearm: Fiber laser source, 500 W single-mode, IPG YLR-500-U3-SM-AC, forearm: Rack side panels; from (0, -0.7, 0.7): hand: Draw latches on the chamber's side faces, hand: Draw-latch actuators; from (-0.5, -0.85, 0): forearm: Draw latches on the chamber's side faces, forearm: Optics bridge posts"
+     "detail": "blocked: from the front: forearm: Chamber legs, forearm: Process chamber body; from above: forearm: Process chamber body, forearm: Chamber lid; from the left: forearm: Fiber laser source, 500 W single-mode, IPG YLR-500-U3-SM-AC, forearm: Rack side panels; from (0, -0.7, 0.7): forearm: Process chamber body, forearm: Chamber lid; from (-0.5, -0.85, 0): forearm: Optics bridge posts, forearm: Laser guard panels"
     },
     {
      "id": "M10.3",
@@ -3854,17 +3913,17 @@
      "minutes": 1,
      "note": "",
      "status": "FAIL",
-     "detail": "blocked: from the front: hand: Build module M50, hand: Cross-flow outlet plenum under the floor; from below: forearm: VLM tray 2450 x 864 mm, forearm: Base plate, process module"
+     "detail": "blocked: from the front: hand: Build module M50, hand: Zero-point posts; from below: hand: Zero-point clamping modules, hand: Zero-point module plates"
     },
     {
      "id": "M10.4",
      "op": "M10",
-     "step": "Overflow-jar sensor (its M12 nuts, in front of the bracket)",
+     "step": "Overflow-jar sensor (its M12 nuts, right of the bracket on the front-right leg)",
      "do": "reach",
      "minutes": 1,
      "note": "",
      "status": "FAIL",
-     "detail": "blocked: from the front: forearm: Optics bridge posts, forearm: Guard frame; from the right: forearm: Sealed cyclone + HEPA housing, forearm: Filter outlet"
+     "detail": "blocked: from the front: hand: Chamber legs, hand: Overflow-jar sensor bracket; from the right: forearm: Sealed cyclone + HEPA housing, forearm: Sealed side-channel blower"
     }
    ]
   },
@@ -3921,7 +3980,7 @@
     {
      "id": "M12.2",
      "op": "M12",
-     "step": "Hands to the housing's top clamp",
+     "step": "Hand to the lid's right bail clip (x +60 from the housing's axis)",
      "do": "reach",
      "minutes": 1,
      "note": "",
@@ -3931,18 +3990,17 @@
     {
      "id": "M12.3",
      "op": "M12",
-     "step": "Inlet hose end off the housing top",
-     "do": "remove",
+     "step": "The inlet is on the housing's side boss, so its hose stays on: open both bail clips and lift the lid",
+     "do": "note",
      "minutes": 2,
      "note": "",
-     "status": "PASS",
-     "clearance": 0.3,
-     "detail": "free along (0, 0, 60); tightest gap 0.3 mm to Sealed cyclone + HEPA housing (316L, valves off fo"
+     "status": "-",
+     "detail": ""
     },
     {
      "id": "M12.4",
      "op": "M12",
-     "step": "Element out straight up: a \u00d8110 x 230 mm column above the housing must be free",
+     "step": "Element out straight up: a \u00d8110 x 230 mm column above the can must be free",
      "do": "clear",
      "minutes": 10,
      "note": "",
@@ -4000,7 +4058,7 @@
    "where": "tray at the access opening",
    "interval": "between campaigns",
    "air": true,
-   "minutes": 29,
+   "minutes": 27,
    "steps": [
     {
      "id": "S2.1",
@@ -4015,43 +4073,12 @@
     {
      "id": "S2.2",
      "op": "S2",
-     "step": "Two captive M6 screws, from under the chamber",
-     "do": "screws",
-     "minutes": 3,
+     "step": "Release air on: both zero-point modules open (6 bar); round 6, the captive M6 are gone",
+     "do": "note",
+     "minutes": 1,
      "note": "",
-     "status": "PASS",
-     "detail": "2 screws; 2 reachable with: hex key 5 mm, long arm in; torque driver blocked by tool: VLM tray 2450 x 864 mm, tool: Base plate, process module",
-     "clearance": 3.79,
-     "per_screw": [
-      {
-       "screw": "Captive M6 panel screws on the module flange #1",
-       "withdraw_ok": true,
-       "tool": "hex key 5 mm, long arm in (ISO 2936 standard 85 x 33)",
-       "arc": 60.0,
-       "clearance": 5.1,
-       "clear_with": "hand: Module M50 bottom flange",
-       "torque_ok": false,
-       "torque_blocked_by": [
-        "tool: VLM tray 2450 x 864 mm",
-        "tool: Base plate, process module",
-        "hand: VLM tray 2450 x 864 mm"
-       ]
-      },
-      {
-       "screw": "Captive M6 panel screws on the module flange #2",
-       "withdraw_ok": true,
-       "tool": "hex key 5 mm, long arm in (ISO 2936 long 120 x 33)",
-       "arc": 105.0,
-       "clearance": 3.79,
-       "clear_with": "tool: Overflow clamp",
-       "torque_ok": false,
-       "torque_blocked_by": [
-        "tool: VLM tray 2450 x 864 mm",
-        "tool: Overflow jar",
-        "tool: Overflow clamp"
-       ]
-      }
-     ]
+     "status": "-",
+     "detail": ""
     },
     {
      "id": "S2.3",
@@ -4077,7 +4104,7 @@
     {
      "id": "S2.5",
      "op": "S2",
-     "step": "New module in (reverse path); captive screws at half torque (hot-swap.md); Z arm up; purge",
+     "step": "New module in (reverse path) onto the dowels; release air off, the zero-point modules pull it home (hot-swap.md 3.2a); Z arm up; purge",
      "do": "note",
      "minutes": 20,
      "note": "",

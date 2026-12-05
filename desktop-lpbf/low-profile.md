@@ -163,6 +163,14 @@ All are fixed. **The current model has 0 interferences in every state and along 
 
 ### 4.2 MuJoCo
 
+> **2026-12-05:** re-run on today's model (276 parts; [`analysis/out/mujoco.md`](analysis/out/mujoco.md)). The numbers below are the
+> first low-profile model's. Contacts and tray transit give the same picture. **Item 3 no longer holds: gravity does not
+> hold the unlatched door shut any more** (0°, was 9.75° here and 11.0° on 2026-11-21). The door with what it now carries is
+> 2.30 kg, and released from closed it reaches 1.89 m/s at its free edge and 25.8 N·m at the stop. So the damper or gas
+> strut item 3 asks for matters more than it did, unless the door's rotary actuator ([`robot-ops.md`](robot-ops.md)) is
+> shown to hold it unpowered. Not from the merge: see
+> [`analysis/out/audit/fold-2026-12-05/README.md`](analysis/out/audit/fold-2026-12-05/README.md) §3.
+
 `analysis/mujoco_check.py` splits every moving part, and every fixed part near its path, into convex pieces with CoACD:
 946 geoms in 49 bodies. It loads them into MuJoCo 4.0.1 with a joint for each motion group.
 

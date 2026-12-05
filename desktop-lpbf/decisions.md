@@ -128,6 +128,10 @@ Each blocks a drawing or an order.
 11. **The door: keep the fixed, shimmed hinge, or redesign the latches to pull inside the bearing** ([`seals.md`](seals.md)).
     With the hinge holding the bottom edge and the latches at about 0.75 kN, the squeeze is 23.6–25.8 % (17.3 % at the worst
     tolerance). **Pick: keep the hinge.** It works in the model; the cost is shimming the knuckles at assembly.
+    **New on 2026-12-05, from the MuJoCo re-run:** gravity no longer holds the unlatched door shut (it did up to 11° on
+    2026-11-21, when the door was 1.46 kg). Released from closed, the door, now 2.30 kg with what it carries, reaches 1.89 m/s
+    at its free edge. Nothing here says what holds it once the latches release: show that the door's rotary actuator does, powered and
+    unpowered, or add the damper [`low-profile.md`](low-profile.md) §4.2 asks for. That is the next run's work.
 12. **A gland plate with no screw in front of the rod end** ([`assembly.md`](assembly.md)). The six M4 sit on an arc behind the
     rod end so a torque screwdriver reaches them. They give an estimated 11–16 kN of preload against at most 0.3 kN from the
     O-ring, and vacuum closes the joint. **Pick: accept it**, and check the squeeze on the first module with a feeler gauge.
