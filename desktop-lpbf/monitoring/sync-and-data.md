@@ -431,8 +431,13 @@ heartbeat stops.
 | 4: hazard | glow on the photodiodes after the laser is off (possible fire), with the O₂ and pressure already in the safety chain | a request bit to the PLC over Modbus. The PLC may drop its own process permissive (S-12), which opens the laser loop through the safety controller and needs a manual reset | PLC scan + ≤ 500 ms (the laser loop's response, electrical-io.csv L-02) |
 
 A stop (severity 3) ends the list and turns the laser signals off. The galvo stays powered and the laser loop stays closed. The
-supervisor then aborts the build, or skips to the next layer: resuming mid-layer is not sensible. Nothing in this table can set a
-permissive, reset the safety controller, or open the guard.
+supervisor then aborts the build, or holds until a person aborts it or releases the next layer: resuming mid-layer is not
+sensible. Nothing in this table can set a permissive, reset the safety controller, or open the guard.
+
+**Monitoring is open-loop (2026-12-05).** Nothing in this table changes the laser's power, the scan path or a machine setting
+during a build, and after a hold or a stop a person decides what happens next. Until today this section let the supervisor skip
+to the next layer by itself after a stop. With coaxial sensors on the machine, that would be a step toward the closed-loop
+control that export control ECCN 2B910 names ([README §3.8](../README.md#38-in-situ-monitoring-is-open-loop-and-why)).
 
 ## 5. Not done, or open
 

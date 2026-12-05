@@ -437,6 +437,26 @@ Sizing comes from `budgets.py`, assuming AlSi10Mg, 30 µm layers, a 1.8 dose fac
 
 - **Asphyxiation.** Argon purge and vent volumes are small, but vent the pump exhaust outside the room. Keep an O₂-deficiency monitor in the room (McMaster 18995T81, $459), plus an overpressure relief on the chamber.
 
+### 3.8 In-situ monitoring is open-loop, and why
+
+**The monitoring watches and records. Nothing it measures changes the laser, the scan path or the machine's settings while a build runs.** That is a design rule, set on 2026-12-05 for an export-control reason ([issue #305](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/305)). This is not legal advice: BYU's export-control office decides how the machine is classified.
+
+- **The control.** ECCN 2B910 of the US Export Administration Regulations, new on 2024-09-06, covers additive manufacturing equipment for metal parts that has *all* of these (the interim final rule, [89 FR 72926](https://www.govinfo.gov/content/pkg/FR-2024-09-06/html/2024-19633.htm), read 2026-12-05; eCFR, which carries later amendments, would not load from the runner):
+  - (a) a laser, electron-beam or electric-arc source;
+  - (b) a controlled atmosphere of inert gas, or vacuum at or below 100 Pa;
+  - (c) in-process monitoring in a "co-axial" or "paraxial" configuration: an imaging camera with its peak response between 380 and 14,000 nm, a pyrometer for temperatures above 1,000 °C, or a radiometer or spectrometer with its peak response between 380 and 3,000 nm;
+  - (d) "a closed loop control system designed to modify the consolidation source parameters, build path, or equipment settings during the build cycle in response to feedback from 'in-process monitoring' equipment".
+
+  It is a national-security and regional-stability control with a worldwide licence requirement (a licence exception covers a short list of countries). 2D910 and 2E910 control the software and the technology for developing or producing such equipment.
+- **This machine has (a), (b) and (c).** It has a fibre laser, argon after a pump-down, and a coaxial photodiode behind the dichroic (BOM line T2). Line T4 adds a second photodiode for two-colour pyrometry and a coaxial camera on the same branch ([`monitoring.md`](monitoring.md) §9). Only (d) is missing, so adding closed-loop control is what would make the built machine controlled hardware.
+- **What open-loop means here:**
+  1. **The recipe is fixed before the build starts**: power, speed, hatch, layer thickness, scan order, plate temperature and gas settings. The supervisor does not change any of them during the build in response to the photodiodes or the coaxial camera.
+  2. **A monitor may log, flag, ask for a hold at the next layer, or ask for a stop** ([`monitoring/sync-and-data.md`](monitoring/sync-and-data.md) §4.3). After a hold or a stop a person decides what happens next. The supervisor does not carry on by itself.
+  3. **The autonomous loop runs between builds.** The data from one build choose the recipe of the next. Paragraph (d) is about changes "during the build cycle".
+  4. **Loops that use other sensors stay**: plate temperature from its thermocouples, oxygen make-up from the trace analyzer, powder dose from the load cell. The rule's notes count a sensor as co-axial or paraxial only if its field of view moves with the beam. The layer camera, the side camera and the acoustic sensor are fixed to the chamber or the module, so a hold called from a layer image is not (d)'s feedback either.
+- **What would cross the line.** Any of these, done automatically inside one build from the coaxial signals: trimming power or speed along a track or from layer to layer; re-melting or skipping a region the coaxial camera flags; setting later coupons' parameters from earlier coupons on the same plate.
+- **What it would mean.** The lab's export-control review ([`export-control-review.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/4ed1a56b584eddc4511f72184fbd8af15515f456/export-control-review.md), written for issue #305 and not yet merged) reads it this way: a machine with closed-loop control would likely be 2B910; it could still be built and run in Provo, but shipping it anywhere would need a licence. Its control software and build technology would fall under 2D910 and 2E910. Those are excluded from the deemed-export licence requirement, except for people whose most recent citizenship or permanent residency is in a Country Group D:1 or D:5 country ([15 CFR 742.4(a)(5)(ii)](https://www.ecfr.gov/current/title-15/section-742.4)). So ask BYU's export-control office before adding any loop of that kind, and ask it to confirm this reading of the open-loop design too.
+
 ## 4. Design requirements and how the concept meets them
 
 | Requirement (issue #260) | Target | Design response |

@@ -295,6 +295,10 @@ Before choosing, measure each path's loss on the bench with pencil-lead breaks (
 and at 200 °C. Seleznev's gas-pump noise needed waveform-based filtering, so record a baseline with the blower and pump running and the laser off.
 
 ## 6. Laser safety and window care
+- **Open-loop by design (2026-12-05).** The monitoring records, flags and can ask for a hold or a stop. It never changes the
+  laser, the scan path or a setting during a build: with the coaxial photodiodes and camera on the machine, a closed loop on
+  their signals would make it controlled hardware under ECCN 2B910. The rule, what it allows and what would cross the line
+  are in [README §3.8](README.md#38-in-situ-monitoring-is-open-loop-and-why).
 - Every camera sits inside the Class 1 guard. Every viewport passes scattered 1070 nm light, so every camera needs ≥ OD 4–6 at
   1070 nm in front of its sensor (a notch plus a short-pass, as the photodiode has), for the sensor's sake. Never fit an eyepiece
   to a viewport.
