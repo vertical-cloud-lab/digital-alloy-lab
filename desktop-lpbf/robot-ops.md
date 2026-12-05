@@ -4,7 +4,8 @@
 > ([`ops_item16_purge.md`](analysis/out/robot/ops_item16_purge.md)). The fold's run failed it in all 7 MiR positions: the left-wall
 > purge tube ran through the liner's Ø5 hole, so the liner couldn't make its first 4 mm move off the wall. The tube is now straight
 > and is pulled 10 mm out from outside first ([`operations.md`](operations.md), "Item 16").
-> - **A person pulls it, not the robot** (hand steps M3.6–M3.7, about a minute, by a knob in front of the chamber's left side).
+> - **A person pulls it, not the robot** (hand steps M3.6–M3.7, about a minute, by a knob in front of the chamber's left side),
+>   and pushes it back to its stop once the liners are back in (M3.12).
 >   Operation M3 needs a person anyway: the four back liner pieces have no robot tab, and the passivation and cleaning are hand
 >   work. A robot job for the knob was not tried.
 > - **What the job does now:** `job_liner` starts with the tube, its valve, rod and knob 10 mm out, and the liner carries the slide,
