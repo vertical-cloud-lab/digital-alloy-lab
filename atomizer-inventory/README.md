@@ -112,24 +112,22 @@ current numbers to paste into a tab, joined to the photos by id.
 
 ## Setup
 
-Until all of these are done, `inventory.py` can't reach the database from an `@claude` run:
+All four steps were done on 2026-12-04 and 2026-12-05. They're kept here for redoing the setup on
+another cluster or after a password change:
 
 1. **A database user for this repo.** In Atlas (project `byu-vcl`, cluster `alloy`, the same
-   cluster as byu-vcl's supplies list), add a user whose only privilege is `readWrite` on the
-   `digital-alloy-lab` database. byu-vcl's user can write only to `digital-wetlab`.
-   A quicker option is to reuse byu-vcl's secrets, which puts the inventory in `digital-wetlab`.
-   The cost is that this repo's runs could then write to byu-vcl's sensor data and supplies list.
+   cluster as byu-vcl's supplies list), the user `digital-alloy-lab` has one privilege:
+   `readWrite` on the `digital-alloy-lab` database, limited to cluster `alloy`. Its writes to
+   byu-vcl's `digital-wetlab` are refused (tested 2026-12-04).
 2. **Two repo secrets:** `MONGODB_URI`, the user's `mongodb+srv://` string with the password
    filled in, and `MONGODB_DATABASE` (`digital-alloy-lab`).
-3. **Pass them to `@claude` runs.** Add them to the job `env:` in `.github/workflows/claude.yml`.
-   The Claude app can't edit workflow files, so a person has to do this:
-   ```yaml
-         # MongoDB Atlas: the atomizer inventory (atomizer-inventory/README.md).
-         MONGODB_URI: ${{ secrets.MONGODB_URI }}
-         MONGODB_DATABASE: ${{ secrets.MONGODB_DATABASE }}
-   ```
-4. **Seed it:** comment `@claude seed the atomizer inventory` on the PR. That runs `ping` and
-   `seed`, then `check`, and posts the tables.
+3. **Passed to `@claude` runs** in the job `env:` of `.github/workflows/claude.yml`
+   ([#328](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/328)). The Claude app
+   can't edit workflow files, so a person has to change those lines.
+4. **Seeded** on 2026-12-05 from [`seed-2026-12-04.json`](seed-2026-12-04.json): 119 items in
+   batch `4979e5b9eee7`, and `check` passed
+   ([PR 327](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/327#issuecomment-7432274738)).
+   `seed` refuses a collection that already has items, so the file can't be loaded twice.
 
 **Keep the cluster awake.** Atlas pauses a free cluster after 30 days without a connection, and a
 paused cluster fails with `The DNS query name does not exist`. Only someone with access to the
