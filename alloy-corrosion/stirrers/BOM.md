@@ -55,7 +55,7 @@ The polishing pads (B31, B33) are off too: the lab's Mark V MCR12 cloths do thei
 | **Fisher Scientific** | | | | **147.84** |
 | B36 | 0.5 mL PP tubes with Safe-Lock caps, **Eppendorf Quality, colorless, 500** (Eppendorf 022363611) | 1 | [05-402-18](https://www.fishersci.com/shop/products/snap-cap-microcentrifuge-safe-lock-tubes/p-194501) | 147.84 (Ben, 2026-11-16) |
 | **Government Scientific Source** | | | | **135.00** |
-| B38 | ASTM D1141 substitute ocean water **without** heavy metals, 4 L (Ricca 8363-1) | 1 | [8363-1](https://www.govsci.com/product-detail/Ricca--Chemical/8363-1/EA) | 135.00 |
+| B38 | ASTM D1141 substitute ocean water **without** heavy metals, 4 L (Ricca 8363-1) | 1 | [8363-1](https://www.govsci.com/product-detail/Ricca--Chemical/8363-1/EA) | 135.00. Needs an approved account, 2–3 weeks. The same bottle: [Thomas](https://www.thomassci.com/p/synthetic-sea-water-astm-d1141) $182, instant account; [Zoro](https://www.zoro.com/ricca-chemical-synthetic-sea-water-astm-d1141-substitut-r8363000-4a/i/G303562516/) $102.99 shipped (2026-12-05) |
 | **BYU Chem Stores** | | | | **119.66** |
 | B41 | Nitric acid, TraceMetal grade, 500 mL | 1 | Chem Stores ([the grade: Fisher A509P500](https://www.fishersci.com/shop/products/nitric-acid-tracemetal-grade-fisher-chemical-3/A509P500)) | 119.66 (Ben, 2026-11-16) |
 | **AquaPhoenix Scientific** | | | | **92.43** |

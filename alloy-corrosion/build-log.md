@@ -76,7 +76,7 @@ came to $157 on 2026-11-13, not the $23.96 its pages list.
 | B41 | Trace-metal nitric acid, 500 mL | **From BYU Chem Stores**, $119.66 (Ben, 2026-11-16), against $193 shipped as hazmat |
 | B39 | Sodium sulfide nonahydrate | **Sigma's 100 g, $78.10.** Chem Stores' 500 g is $102.82, and 100 g is plenty. Not needed until the sulfide nights: the first experiment is in plain seawater |
 | B36 | 0.5 mL Safe-Lock tubes | **Fisher's 500, Eppendorf Quality, colorless (05-402-18), $147.84** (Ben, 2026-11-16). The PCR clean ($193) and Forensic DNA Grade ($188) bags certify DNA, not metals (log, below). Chem Stores' 100 ($43.86) last about 11 nights at 9 a night, and the R1–R3 calibration alone takes about 12. If a tube isn't Eppendorf's, try it in the tube fit strip |
-| B38 | Substitute ocean water | Not quoted by Chem Stores yet; $135 for 4 L from Government Scientific Source |
+| B38 | Substitute ocean water | **Government Scientific (Ricca 8363-1, 4 L, $135) needs an approved account,** which the ME office is setting up, and quotes 2–3 weeks. Thomas Scientific sells the same bottle at $182 with an instant account, and Zoro lists it at $102.99 (log, 2026-12-05). Sterling to choose. Not quoted by Chem Stores |
 | B30 | 1 µm diamond suspension ($35), PACE | Copper's 1 µm step, on the lab's Mark V cloths. **Still needed** (log, 2026-11-17): the lab's 1 µm alumina leaves Al, and its 0.1 µm diamond is too fine to follow the SiC papers. The lab's 0.1 µm diamond is copper's last step now, so the colloidal silica (B32, $29) and the 0.1 µm film (B29, $265) are no longer needed |
 | B34 | Filament | **In use:** the H2D's white Bambu PETG Basic, AMS slot A3 (2026-12-01). The plate takes **372 g** |
 
@@ -193,6 +193,75 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-05: the seawater (B38): Thomas Scientific's is the same Ricca bottle
+
+[Ben reported](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7444318947)
+that Government Scientific needs the buyer to have an approved account, which the ME office is
+working on, and quotes 2–3 weeks. Thomas Scientific needs an account too, but opens one at once,
+and charges $182 for 4 L against $135. He asked whether Thomas's product would work, and for other
+sources.
+
+**It would work: it is the same product.** Thomas's "Synthetic Sea Water, ASTM D1141" is item
+C998Y82, Ricca Chemical's 8363-1 in a 4 L bottle, the part Government Scientific sells
+(Thomas's page blocks the runner, so this is from search results). What Ricca's own documents say
+about 8363:
+
+- **The salts are D1141's, and none of its heavy-metal stock.** Ricca's product specification
+  (v1.3) lists NaCl, MgCl₂·6H₂O, Na₂SO₄, CaCl₂·2H₂O, KCl, NaHCO₃, KBr, SrCl₂·6H₂O, H₃BO₃ and NaF,
+  all ACS grade apart from the strontium chloride, plus NaOH for the pH. There's no barium,
+  manganese, copper, zinc, lead or silver, the metals of D1141's stock No. 3. The safety data
+  sheet's weights (NaCl 2.39 %, MgCl₂·6H₂O 1.08 %, Na₂SO₄ 0.40 %, CaCl₂·2H₂O 0.15 %, density 1.03)
+  come to 24.6, 11.1, 4.1 and 1.5 g/L, D1141's 24.53, 11.1, 4.09 and 1.54.
+- **pH 8.200–8.250 at 25 °C,** measured against NIST buffers. D1141 asks for 8.2. pH and
+  appearance are the only tests, so metals aren't certified: the nightly stock blank
+  ([`copper/protocol.md` §6](copper/protocol.md#6-icp-ms-the-sample-and-its-blanks)) still
+  measures what the water brings.
+- **12 months unopened,** stored at 15–30 °C. Check the expiry when it comes.
+- **Not regulated for shipping** by DOT or IATA, so no hazmat charge.
+
+**Order 8363-1 (R8363000-4A), not a variant.** Ricca also makes D1141 water without bicarbonate
+(R8363500), and Fisher Canada lists one without magnesium and boron. The bicarbonate and borate
+are seawater's pH buffer, and the well simulation counts on them
+([`copper/sim_well_hf.md`](copper/sim_well_hf.md)). The D1141 water *with* heavy metals adds
+about 10 µg/L of Cu ([`copper/protocol.md` §3](copper/protocol.md#3-electrolyte)).
+
+**Other sources** (prices seen 2026-12-05):
+
+| Source | What | Size | Price | Account, lead time |
+| --- | --- | --- | --- | --- |
+| Government Scientific Source | Ricca 8363-1 | 4 L | $135 | approved account; 2–3 weeks |
+| [Thomas Scientific](https://www.thomassci.com/p/synthetic-sea-water-astm-d1141) C998Y82 | Ricca 8363-1 | 4 L | $182 (Ben) | business account, opened at once; ship date not seen from here |
+| [Zoro](https://www.zoro.com/ricca-chemical-synthetic-sea-water-astm-d1141-substitut-r8363000-4a/i/G303562516/) | Ricca R8363000-4A, the same part | 4 L | $102.99, free shipping, by a search result (the page blocks the runner) | ship date not seen |
+| [CP Lab Safety](https://www.cplabsafety.com/synthetic-seawater-4-liter/rcc-r8363000-4a) | Ricca R8363000-4A | 4 L | $136.61, free shipping over $50 | 1–3 weeks; ships only to a lab or industrial address |
+| [Ricca](https://www.riccachemical.com/products/compendial-reagents/epa-reagents/8363-(-r8363000-)) | 8363-1 | 4 L | $140.84 list | buying direct not checked |
+| VWR | Ricca RC8363-1 | 4 L | $176, by a search result | |
+| Fisher, through Chem Stores | Ricca 8363-1 | 4 L | not seen: Fisher's site blocks the runner | ask Chem Stores |
+| [Lake Products](https://lakeproductscompanyshop.com/artificial-seawater-astm-d1141-98-1-gallon/), ready-made | its own D1141-98, formula a; "does not include any heavy metals" | 1 gal (3.7 L) | $99, plus shipping | online shop; pH and shelf life not stated |
+| [Lake Products](https://lakeproductscompanyshop.com/sea-salt-astm-d1141-98-17oz-bottle/), dry salt | D1141-98 sea salt, 41.953 g/L | 17 oz, about 11 L | $93, plus shipping | mix it, take it to pH 8.2, filter; lasts 3 years dry |
+
+- **The cheapest bottle that is certainly the same is Zoro's,** if its price holds at checkout.
+- **Lake Products' ready-made water** would also do. It is another maker's D1141 water, also
+  without heavy metals, but its page gives no pH range or shelf life. Nothing has run in Ricca's
+  yet, so changing maker now costs nothing.
+- **Lake's dry salt** is the cheapest per litre, but it means mixing, a pH adjustment and filtering
+  (protocol §3 warns that an overshoot precipitates Ca and Mg). Its salts are USP and commercial
+  grade, with a little insoluble residue. Better kept for later, larger volumes.
+- **Not these:** aquarium salts, which aren't made to D1141 and vary by brand and batch; and making
+  it from reagents, which takes ten ACS salts for 4 L.
+
+**How far 4 L goes.** Protocol §5 runs 8 bench-cell runs of 200 mL per alloy, in the same batch
+as that alloy's wells, plus about 0.1 L on the deck. So 4 L covers C71500 and C95800, and C70600
+needs a second bottle. Lake's 3.7 L just covers the same.
+
+**Is it urgent?** The seawater is first needed for the calibration, which also needs the C71500
+and C95800 bars (B43, B45). Neither is ordered yet, and the C95800 is sold by quote. So a 2–3 week
+lead time only delays the first run if the bars come sooner, but an account approval of unknown
+length might.
+
+Changed: B38's row in `bom/bom.csv` (Thomas as the alternative link, and the note),
+`bom/README.md`, `stirrers/BOM.md`, and `stirrers/order-list.csv` from `order_list.py`. B38
+stays at Government Scientific's $135 until the vendor changes, so no totals moved.
 
 ### 2026-12-05: a cheaper source for the sulfide kit (B40)?
 
