@@ -7,7 +7,7 @@
   {
    "state": "closed, parked, piston up",
    "pose": {},
-   "pairs_checked": 1884,
+   "pairs_checked": 1883,
    "interferences": []
   },
   {
@@ -16,7 +16,7 @@
     "recoater": 206.0,
     "piston": -42.0
    },
-   "pairs_checked": 1832,
+   "pairs_checked": 1831,
    "interferences": []
   },
   {
@@ -26,7 +26,7 @@
     "gdoor": 515.0,
     "piston": 8.0
    },
-   "pairs_checked": 1886,
+   "pairs_checked": 1885,
    "interferences": []
   },
   {
@@ -37,7 +37,7 @@
     "cartridge": -125.0,
     "drawer": -120.0
    },
-   "pairs_checked": 1853,
+   "pairs_checked": 1852,
    "interferences": []
   },
   {
@@ -47,7 +47,7 @@
     "module": 40.0,
     "gdoor": 515.0
    },
-   "pairs_checked": 1794,
+   "pairs_checked": 1793,
    "interferences": []
   },
   {
@@ -56,7 +56,7 @@
     "_calibration": 1.0,
     "door": 95.0
    },
-   "pairs_checked": 1896,
+   "pairs_checked": 1895,
    "interferences": []
   }
  ],
@@ -10549,16 +10549,6 @@
    "why": "tube fitting into the manifold"
   },
   {
-   "a": "Collimator (IPG affixed, 2.5 mm beam: 96 \u00b5m at f = 160; housing drawn as the 5 mm unit, 128 mm + 78 mm strain relief) on V-mount",
-   "b": "Process fiber (armoured, \u2265 100 mm bend radius)",
-   "why": "fiber connector (QBH) in the collimator"
-  },
-  {
-   "a": "Fiber laser source, 500 W single-mode, IPG YLR-500-U3-SM-AC (4U)",
-   "b": "Process fiber (armoured, \u2265 100 mm bend radius)",
-   "why": "fiber leaves the laser's front panel"
-  },
-  {
    "a": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "b": "Guard frame (20 mm T-slot)",
    "why": "line passes the guard through a bulkhead fitting"
@@ -10582,11 +10572,6 @@
    "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "b": "Argon line (1/4 in. 316L)",
    "why": "tube fitting into the argon port"
-  },
-  {
-   "a": "Process fiber (armoured, \u2265 100 mm bend radius)",
-   "b": "Laser guard panels (1.5 mm aluminium)",
-   "why": "fiber through a guarded bulkhead in the guard's side panel"
   },
   {
    "a": "Recoater carriage block (6061)",
@@ -10634,5 +10619,5 @@
    "why": "tube in the valve's push-in port"
   }
  ],
- "runtime_s": 1289.2
+ "runtime_s": 359.3
 }

@@ -7,7 +7,7 @@
   {
    "state": "closed, parked, piston up",
    "pose": {},
-   "pairs_checked": 2319,
+   "pairs_checked": 2320,
    "interferences": []
   },
   {
@@ -16,7 +16,7 @@
     "recoater": 206.0,
     "piston": -42.0
    },
-   "pairs_checked": 2256,
+   "pairs_checked": 2257,
    "interferences": []
   },
   {
@@ -26,7 +26,7 @@
     "gdoor": 515.0,
     "piston": 8.0
    },
-   "pairs_checked": 2329,
+   "pairs_checked": 2330,
    "interferences": []
   },
   {
@@ -37,7 +37,7 @@
     "cartridge": -125.0,
     "drawer": -120.0
    },
-   "pairs_checked": 2287,
+   "pairs_checked": 2288,
    "interferences": []
   },
   {
@@ -47,7 +47,7 @@
     "module": 40.0,
     "gdoor": 515.0
    },
-   "pairs_checked": 2225,
+   "pairs_checked": 2226,
    "interferences": []
   },
   {
@@ -56,7 +56,7 @@
     "_calibration": 1.0,
     "door": 95.0
    },
-   "pairs_checked": 2331,
+   "pairs_checked": 2332,
    "interferences": []
   }
  ],
@@ -5341,7 +5341,7 @@
    "group": "door",
    "at": 79.17,
    "moving": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 5.985
   },
   {
@@ -5467,7 +5467,7 @@
    "group": "door",
    "at": 0.0,
    "moving": "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 12.1
   },
   {
@@ -5670,7 +5670,7 @@
    "group": "door",
    "at": 3.96,
    "moving": "Door O-ring (FKM 75A 1.78 mm cord, vulcanized splice, in a half-dovetail groove)",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 21.394
   },
   {
@@ -5810,7 +5810,7 @@
    "group": "door",
    "at": 27.71,
    "moving": "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 48.231
   },
   {
@@ -5831,7 +5831,7 @@
    "group": "door",
    "at": 27.71,
    "moving": "Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 53.476
   },
   {
@@ -8435,7 +8435,7 @@
    "group": "module",
    "at": 276.0,
    "moving": "Build module M50: spigot, flange, honed 316L cylinder (\u00d850.8 bore, 3 mm wall) and bottom collar, one TIG-welded body",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 21.07
   },
   {
@@ -8533,7 +8533,7 @@
    "group": "module",
    "at": 276.0,
    "moving": "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 24.519
   },
   {
@@ -9275,7 +9275,7 @@
    "group": "module",
    "at": 276.0,
    "moving": "Spigot O-ring (FKM 75A 2-238, radial seal in the floor port; groove root \u00d890.5 x 4.8)",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 41.053
   },
   {
@@ -9296,7 +9296,7 @@
    "group": "module",
    "at": 0.0,
    "moving": "Module M50 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 41.356
   },
   {
@@ -9576,7 +9576,7 @@
    "group": "module",
    "at": 224.25,
    "moving": "Build plate M50 (\u00d850.5 x 10, 6061-T6; bayonet spigot, gripper groove)",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 50.693
   },
   {
@@ -9590,7 +9590,7 @@
    "group": "module",
    "at": 224.25,
    "moving": "Plate rim wiper M50 (carbon-filled PTFE split ring; keeps powder out of the hot gap)",
-   "other": "Hinge pins (\u00d85, 316)",
+   "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 50.833
   },
   {
@@ -12017,11 +12017,6 @@
    "why": "split clamp on the heat sink's collar"
   },
   {
-   "a": "Collimator (IPG affixed, 2.5 mm beam: 96 \u00b5m at f = 160; housing drawn as the 5 mm unit, 128 mm + 78 mm strain relief) on V-mount",
-   "b": "Process fiber (armoured, \u2265 100 mm bend radius)",
-   "why": "fiber connector (QBH) in the collimator"
-  },
-  {
    "a": "DIN-rail drawer: 24 V supply, safety relay, ClearCore, Pi 5 (4U: the safety controller stands 129 mm off its rail)",
    "b": "Digitizer PicoScope 4444 (190 x 170 x 40 mm) on the 4U drawer's floor",
    "why": "digitizer on the drawer's floor (the drawer is drawn as an envelope)"
@@ -12030,11 +12025,6 @@
    "a": "DIN-rail drawer: 24 V supply, safety relay, ClearCore, Pi 5 (4U: the safety controller stands 129 mm off its rail)",
    "b": "Sync breakout box (bought enclosure, BNC bulkheads, isolator boards) in the 4U drawer",
    "why": "box on the drawer's floor (the drawer is drawn as an envelope)"
-  },
-  {
-   "a": "Fiber laser source, 500 W single-mode, IPG YLR-500-U3-SM-AC (4U)",
-   "b": "Process fiber (armoured, \u2265 100 mm bend radius)",
-   "why": "fiber leaves the laser's front panel"
   },
   {
    "a": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
@@ -12087,11 +12077,6 @@
    "why": "window in its seat"
   },
   {
-   "a": "Process fiber (armoured, \u2265 100 mm bend radius)",
-   "b": "Laser guard panels (1.5 mm aluminium)",
-   "why": "fiber through a guarded bulkhead in the guard's side panel"
-  },
-  {
    "a": "Recoater carriage block (6061)",
    "b": "Recoater position magnet (NdFeB \u00d812 x 3, bonded into a pocket in the carriage block's back face)",
    "why": "magnet bonded into a pocket in the block's back face"
@@ -12137,5 +12122,5 @@
    "why": "tube in the valve's push-in port"
   }
  ],
- "runtime_s": 343.1
+ "runtime_s": 440.7
 }
