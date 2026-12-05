@@ -70,7 +70,7 @@ Stretch is the ring's ID onto the groove's inner wall (face), the groove root (r
 | Lid | 3.53 mm, 955 mm long, 25 % | 4006 N (4.19 N/mm) | 2.14e+03–9.20e+03 N | 20 × M5: ≥ 48 kN; vacuum 5907 N |
 | Door, before (3.53 mm cord) | 3.53 mm, 662 mm long, 25 % | 2778 N (4.19 N/mm) | 1.48e+03–6.38e+03 N | vacuum 2445 N |
 | Door, now (1.78 mm cord) at 25 % | 1.78 mm, 662 mm long, 25 % | 1401 N (2.11 N/mm) | 882–2.44e+03 N | vacuum 2445 N seats it; at +20 mbar each 1807A61 needs **725 N** of preload (rated 3558 N) if the door were rigid |
-| Door, CalculiX (door_seal_fea.md) | the door bends between its two latches | case D750: 0.75 kN per latch, squeeze 16.1-22.4 %; case D1200: 1.20 kN per latch, squeeze 15.2-22.0 %; case E750: 0.75 kN per latch, squeeze 23.6-25.8 %; case E1200: 1.20 kN per latch, squeeze 23.5-25.8 % | – | the latch preload to set is in door_seal_fea.md |
+| Door, CalculiX (door_seal_fea.md) | the door bends between its two latches | case D750: 0.75 kN per latch, squeeze 16.1-22.4 %; case D1200: 1.20 kN per latch, squeeze 15.2-22.0 %; case D1780: 1.78 kN per latch, squeeze 14.0-21.5 %; case E750: 0.75 kN per latch, squeeze 23.6-25.8 %; case E1200: 1.20 kN per latch, squeeze 23.5-25.8 % | – | the latch preload to set is in door_seal_fea.md |
 | Door, now, at 15 % | 1.78 mm, 662 mm long, 15 % | 609 N (0.92 N/mm) | – | each latch needs 328 N at +20 mbar |
 | Drawer (2-033 in a half-dovetail) | 1.78 mm, 169 mm long, 25 % | 358 N (2.11 N/mm) | 225–622 N | each of 2 quarter-turn latches needs 180 N; the drawn envelope has no rating yet |
 | Reservoir on the dock (2-040) | 1.78 mm, 240 mm long, 25 % | 508 N (2.11 N/mm) | 320–884 N | 2 deg ramps, mu 0.15: push home 94 N, pull out 58 N, self-locking |

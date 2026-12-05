@@ -8,7 +8,7 @@ Peak stresses at sharp re-entrant edges of the CAD (pocket floors, box-cut slots
 | 1b Chamber: frame + floor plate + lid bonded, full vacuum, as built in lpbf_low.py | 6061-T6 aluminium | as 1, lid included | 27.6 at (60, 95, 8); 99.5 %: 9.7 | 62.4 µm at (0, -4, -2); door land Δy 4.3 µm; window seat 48.7 µm | SF ≥ 2 yield, Goodman ≥ 2 | SF 10.0 yield, 4.0 vs HAZ, Goodman 5.3: pass |
 | 1b′ Same body at +20 mbar (argon working pressure) | 6061-T6 aluminium | the vacuum loads reversed × 0.002/0.1013 | 0.54 at (60, 95, 8) | 1.23 µm; door land Δy 0.08 µm | SF ≥ 2 | SF 507: pass |
 | 2 Lid, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm on top + window/dose/camera loads | 50.5 at (-17, 107, 120) | 68.4 µm; window seat sag 68.0 µm, tilt 157 µrad; camera port 34.4 µm | SF ≥ 2; sag ≪ ±3.7 mm Rayleigh range | SF 5: pass |
-| 3 Door, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm inside the O-ring | 10.0 at (-47, -126, 64) | 5.2 µm | SF ≥ 2; latches at +50 mbar | SF 28; latch load 60 N each vs 3.6 kN rating: pass |
+| 3 Door, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm inside the O-ring | 9.9 at (-47, -126, 64) | 5.2 µm | SF ≥ 2; latches at +50 mbar | SF 28; latch load 60 N each vs 3.6 kN rating: pass |
 | 4 Recoater block + arm + blade holder (first layout) | 6061-T6 | 10 N up + 10 N drag; 50 N hit | spread 13.0; hit 75.5 at (-112, 33, 14) | blade |uz| 28.2 µm (tip 28.2), |ux| 23.5 µm; over the plate Δuz 15.7 µm; hit |uz| 0 µm | < 5 µm spreading, no yield in a hit | FAIL (hit SF 3.7) |
 | 4 Recoater block + arm + blade holder (as built in lpbf_low.py) | 6061-T6 | 10 N up + 10 N drag; 50 N hit | spread 2.1; hit 11.7 at (-97, 53, 33) | blade |uz| 5.1 µm (tip 5.1), |ux| 3.0 µm; over the plate Δuz 2.4 µm; hit |uz| 0 µm | < 5 µm spreading, no yield in a hit | FAIL (hit SF 23.6) |
 | 5 Z lift arm, as built in lpbf_low.py | 6061-T6 | 50 N down + 10 N side | 2.9 at (-24, 55, -141) | rod (0.1, 0.5, -5.5) µm | plate tilt < 10 µm over Ø50 | tilt 7.0 µm: pass |
@@ -39,7 +39,7 @@ Since 2026-11-22 every case records when it ran, on which commit of the model, i
 | 1 | 2026-12-05 19:43 | f02d983 | 137,772 | ITERATIVE CHOLESKY |
 | 1b | 2026-12-05 19:54 | f02d983 | 273,951 | ITERATIVE CHOLESKY |
 | 2 | 2026-12-05 19:38 | ee39b8f | 261,847 | ITERATIVE CHOLESKY |
-| 3 | 2026-12-05 19:32 | ee39b8f | 68,688 | ITERATIVE CHOLESKY |
+| 3 | 2026-12-05 22:25 | 9a2ae0e | 68,958 | ITERATIVE CHOLESKY |
 | 4 (as built in lpbf_low.py) | 2026-12-05 20:39 | 1b2f3ae | 312,613 | ITERATIVE CHOLESKY |
 | 4 (first layout) | 2026-12-05 20:27 | f02d983 | 114,733 | ITERATIVE CHOLESKY |
 | 5 | 2026-12-05 19:26 | ee39b8f | 16,716 | SPOOLES |

@@ -63,16 +63,16 @@
   "case": "3 door, vacuum",
   "material": "6061-T6 aluminium",
   "load": "2445 N over the area inside the O-ring; y fixed on the land outside the groove",
-  "nodes": 68688,
-  "elements": 40784,
-  "vm_max": 9.95817845337104,
+  "nodes": 68958,
+  "elements": 40992,
+  "vm_max": 9.907994958513434,
   "vm_max_at": [
    -46.5267154841672,
    -126.0,
    64.36217121018356
   ],
-  "u_max": 0.005219081174740633,
-  "sf_yield": 27.7159122315757,
+  "u_max": 0.005225142903773115,
+  "sf_yield": 27.856291929463215,
   "overpressure_50mbar_total_N": 120.63999999999999,
   "overpressure_per_latch_N": 60.31999999999999,
   "latch_rating_N": 3558.4000000000005,
@@ -81,9 +81,9 @@
   "pass": true,
   "png": "c3_door_vm.png",
   "run": {
-   "utc": "2026-12-05 19:32",
-   "commit": "ee39b8f",
-   "nodes": 68688,
+   "utc": "2026-12-05 22:25",
+   "commit": "9a2ae0e",
+   "nodes": 68958,
    "solver": "ITERATIVE CHOLESKY"
   }
  },
