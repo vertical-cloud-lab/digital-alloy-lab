@@ -7,15 +7,16 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-05: re-run with PR 281's monitoring merged
 
-**Today's total (2026-12-05): $87,290 – $174,507** in 66 lines. One line, T5 (monitoring steps 7–8), is an option at
+**Today's total (2026-12-05): $87,370 – $174,707** in 66 lines. One line, T5 (monitoring steps 7–8), is an option at
 qty 0 and is outside the total. The tables under "Counts by status" are generated from today's model and today's
 `bom.csv`. The "Short answer" further down is the audit as it ended on 2026-11-22 and was not rewritten.
 
 - **How the total got here.** $70,478 – $154,119 on 2026-11-22 (62 lines). $76,339 – $161,155 on 2026-11-25, after
   round 6's zero-point clamps (64 lines). $85,843 – $174,142 with PR 281's lines: T4, the monitoring steps 0–6, at
-  $9,881 – $13,365, and T2 down by $377.52 (the notch filter out, a beam trap in). $87,290 – $174,507 today, after three
+  $9,881 – $13,365, and T2 down by $377.52 (the notch filter out, a beam trap in). $87,290 – $174,507 after three
   corrections: L4 counts the shutter and the dump, M6 hands its lens and second light to T4, and FX follows the
-  regenerated fastener list (README §6).
+  regenerated fastener list (README §6). $87,370 – $174,707 today, with the door's balance springs and friction pack on G1
+  (+$80–200, estimates; decisions.md item 11).
 - **One BOM.** [`analysis/audit/bom_reconcile.py`](analysis/audit/bom_reconcile.py) checks the four lists that roll up
   into `bom.csv` (fasteners, monitoring, electrical, optics) against their lines, and every note that quotes the
   total. Its report is [`analysis/out/audit/bom-reconcile.md`](analysis/out/audit/bom-reconcile.md).

@@ -70,139 +70,167 @@
   "galling": "316 screws in 18-8 helical inserts gall; the lid and window screws sit outside the seal, so use anti-seize there, or silver-plated / Nitronic 60 screws",
   "door_A": {
    "label": "hinges float in their slots (z only), latch hooks held on their pull lines at the 25 % position, cord stiffness",
-   "latch_each_N": 383.1129,
+   "latch_each_N": 383.0887,
    "latch_rating_N": 3558.4000000000005,
-   "latch_sf": 9.288123683645214,
-   "hinge_each_N": 6.389455e-12,
-   "hinge_pin_shear_MPa": 1.6270613550611616e-13,
-   "squeeze_lost_um": 163.41300000000004,
+   "latch_sf": 9.288710421372388,
+   "hinge_each_N": 1.863385e-10,
+   "hinge_pin_shear_MPa": 4.745070938132662e-12,
+   "squeeze_lost_um": 163.42200000000003,
    "squeeze_pct": [
-    15.81949438202247,
-    20.885061797752808
+    15.818988764044944,
+    20.884359550561797
    ],
-   "sf_yield": 10.249336829286632
+   "sf_yield": 10.259055558549418
   },
   "door_B": {
    "label": "as A, with the hinge pins at the ends of their slots (y and z held)",
-   "latch_each_N": 30.12533,
+   "latch_each_N": 29.98131,
    "latch_rating_N": 3558.4000000000005,
-   "latch_sf": 118.11986789854254,
-   "hinge_each_N": 650.6195,
-   "hinge_pin_shear_MPa": 16.567889519516385,
-   "squeeze_lost_um": 39.39520000000002,
+   "latch_sf": 118.68727550597357,
+   "hinge_each_N": 650.5335,
+   "hinge_pin_shear_MPa": 16.565699547499438,
+   "squeeze_lost_um": 39.447999999999986,
    "squeeze_pct": [
-    22.786786516853933,
-    25.067741011235956
+    22.7838202247191,
+    25.068093258426966
    ],
-   "sf_yield": 12.88955372004329
+   "sf_yield": 12.952482772738577
   },
   "door_C": {
    "label": "round-5 boundary conditions: door alone, the brackets' feet's footprints held in y, hinges y and z, no cord stiffness",
-   "latch_each_N": 208.2646,
+   "latch_each_N": 208.14535,
    "latch_rating_N": 3558.4000000000005,
-   "latch_sf": 17.085956998933092,
-   "hinge_each_N": 515.582,
-   "hinge_pin_shear_MPa": 13.129187819072893,
-   "squeeze_lost_um": 34.51650000000001,
+   "latch_sf": 17.095745833380377,
+   "hinge_each_N": 515.701,
+   "hinge_pin_shear_MPa": 13.132218129189363,
+   "squeeze_lost_um": 34.56809999999999,
    "squeeze_pct": [
-    23.060870786516855,
-    25.027509775280897
+    23.05797191011236,
+    25.027666966292134
    ],
-   "sf_yield": 15.039487426013038
+   "sf_yield": 14.604344947845737
   },
   "door_D750": {
    "label": "design: each latch preloaded to 0.75 kN (21 % of its rating), hinges floating, the door's land in contact with the chamber's front face where pulled onto it, cord stiffness",
    "latch_each_N": 750.0,
    "latch_rating_N": 3558.4000000000005,
    "latch_sf": 4.744533333333334,
-   "hinge_each_N": 1.200662e-10,
-   "hinge_pin_shear_MPa": 3.05746067652162e-12,
-   "squeeze_lost_um": 158.35800000000012,
+   "hinge_each_N": 8.6853e-11,
+   "hinge_pin_shear_MPa": 2.2116934835776616e-12,
+   "squeeze_lost_um": 158.395,
    "squeeze_pct": [
-    16.10348314606741,
-    22.394112359550558
+    16.10140449438202,
+    22.392848314606738
    ],
-   "sf_yield": 8.2181042571914
+   "sf_yield": 8.247983874470583
   },
   "door_D1200": {
    "label": "design: each latch preloaded to 1.20 kN (34 % of its rating), hinges floating, the door's land in contact with the chamber's front face where pulled onto it, cord stiffness",
    "latch_each_N": 1200.0,
    "latch_rating_N": 3558.4000000000005,
    "latch_sf": 2.9653333333333336,
-   "hinge_each_N": 1.3210305e-10,
-   "hinge_pin_shear_MPa": 3.3639765448025286e-12,
-   "squeeze_lost_um": 174.39500000000007,
+   "hinge_each_N": 1.1635235e-10,
+   "hinge_pin_shear_MPa": 2.962888262857326e-12,
+   "squeeze_lost_um": 174.40200000000002,
    "squeeze_pct": [
-    15.202528089887634,
-    22.022567415730336
+    15.202134831460674,
+    22.02010674157303
    ],
-   "sf_yield": 5.4006994943603335
+   "sf_yield": 5.392860040375829
+  },
+  "door_D1780": {
+   "label": "design: each latch preloaded to 1.78 kN (50 % of its rating), hinges floating, the door's land in contact with the chamber's front face where pulled onto it, cord stiffness",
+   "latch_each_N": 1780.0,
+   "latch_rating_N": 3558.4000000000005,
+   "latch_sf": 1.9991011235955058,
+   "hinge_each_N": 3.8144035e-11,
+   "hinge_pin_shear_MPa": 9.713298751552422e-13,
+   "squeeze_lost_um": 195.16800000000003,
+   "squeeze_pct": [
+    14.035505617977526,
+    21.539679775280895
+   ],
+   "sf_yield": 3.650743529439017
   },
   "door_E750": {
    "label": "as D at 0.75 kN, but the hinge pins hold the door's bottom edge where its land touches (no float: the hinge set at assembly and locked)",
    "latch_each_N": 750.0,
    "latch_rating_N": 3558.4000000000005,
    "latch_sf": 4.744533333333334,
-   "hinge_each_N": 1118.4615,
-   "hinge_pin_shear_MPa": 28.48138822127614,
-   "squeeze_lost_um": 25.428100000000065,
+   "hinge_each_N": 1117.9295,
+   "hinge_pin_shear_MPa": 28.46784095252016,
+   "squeeze_lost_um": 25.405800000000088,
    "squeeze_pct": [
-    23.571455056179772,
-    25.843128349999994
+    23.572707865168535,
+    25.843131671910108
    ],
-   "sf_yield": 7.992939119217633
+   "sf_yield": 7.958161972022069
   },
   "door_E1200": {
    "label": "as D at 1.20 kN, but the hinge pins hold the door's bottom edge where its land touches (no float: the hinge set at assembly and locked)",
    "latch_each_N": 1200.0,
    "latch_rating_N": 3558.4000000000005,
    "latch_sf": 2.9653333333333336,
-   "hinge_each_N": 1287.408,
-   "hinge_pin_shear_MPa": 32.78357551616812,
-   "squeeze_lost_um": 27.303600000000095,
+   "hinge_each_N": 1287.5775,
+   "hinge_pin_shear_MPa": 32.787891798224784,
+   "squeeze_lost_um": 27.307300000000033,
    "squeeze_pct": [
-    23.466089887640447,
-    25.843296455056176
+    23.465882022471906,
+    25.843282825842696
    ],
-   "sf_yield": 5.214789708686436
+   "sf_yield": 5.132645737387388
   },
   "door_F750": {
    "label": "as E at 0.75 kN, with a 12 x 20 mm rib along the door's top edge on its front face (x \u00b1112)",
    "latch_each_N": 750.0,
    "latch_rating_N": 3558.4000000000005,
    "latch_sf": 4.744533333333334,
-   "hinge_each_N": 1063.9265,
-   "hinge_pin_shear_MPa": 27.0926658498335,
-   "squeeze_lost_um": 19.96710000000007,
+   "hinge_each_N": 1063.6575,
+   "hinge_pin_shear_MPa": 27.085815821082825,
+   "squeeze_lost_um": 19.972400000000057,
    "squeeze_pct": [
-    23.87825280898876,
-    25.84294361966292
+    23.877955056179772,
+    25.843024915168535
    ],
-   "sf_yield": 8.052439568876109
+   "sf_yield": 8.01162333867527
+  },
+  "door_F1200": {
+   "label": "as E at 1.20 kN, with a 12 x 20 mm rib along the door's top edge on its front face (x \u00b1112)",
+   "latch_each_N": 1200.0,
+   "latch_rating_N": 3558.4000000000005,
+   "latch_sf": 2.9653333333333336,
+   "hinge_each_N": 1234.293,
+   "hinge_pin_shear_MPa": 31.43101314779596,
+   "squeeze_lost_um": 22.113500000000062,
+   "squeeze_pct": [
+    23.757668539325838,
+    25.84323211067415
+   ],
+   "sf_yield": 5.1843626161132965
   },
   "latch_bracket": {
-   "latch_load_N": 1200.0,
+   "latch_load_N": 1780.0,
    "pull_line_x": 158.0,
    "plate_mid_x": 143.0,
    "plate_t": 6.0,
    "plate_h": 66.0,
    "e_plate_mm": 15.0,
-   "plate_sigma_MPa": 48.484848484848484,
-   "plate_sf": 5.6925,
+   "plate_sigma_MPa": 71.91919191919192,
+   "plate_sf": 3.837640449438202,
    "foot_x": [
     128.0,
     146.0
    ],
    "screw_x": 137.0,
-   "screw_tension_N": 1600.0,
-   "edge_compression_N": 2800.0,
+   "screw_tension_N": 2373.3333333333335,
+   "edge_compression_N": 4153.333333333334,
    "screw_preload_N": 3594.374999999999,
    "screw_torque_Nm": 3.5943749999999994,
-   "screw_sep_factor": 5.990624999999999,
-   "screw_load_factor": 10.783125000000005,
-   "ear_moment_Nmm": 40800.0,
-   "ear_sigma_MPa": 30.22222222222222,
-   "ear_sf": 9.132352941176471,
+   "screw_sep_factor": 4.038623595505617,
+   "screw_load_factor": 7.269522471910115,
+   "ear_moment_Nmm": 60520.0,
+   "ear_sigma_MPa": 44.82962962962963,
+   "ear_sf": 6.1566424322538005,
    "note": "brackets' screws not drawn: 2 x M5 A4-70 into the ear assumed (6061, >= 8 mm engagement or a helical insert)"
   }
  },

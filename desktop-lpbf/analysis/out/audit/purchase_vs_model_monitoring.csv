@@ -18,7 +18,7 @@ bom.csv line,bom.csv,M3,,Z stage (less servo): integrated actuator under the flo
 bom.csv line,bom.csv,M4,,"Metering base, roller drive and overflow",8,M4,
 bom.csv line,bom.csv,M5,,Recoater blade cartridges,4,M5,
 bom.csv line,bom.csv,M6,,Layer camera + lighting,4,M6,
-bom.csv line,bom.csv,G1,,"Process chamber: through-frame, floor plate, lid, door and their small parts",23,G1,
+bom.csv line,bom.csv,G1,,"Process chamber: through-frame, floor plate, lid, door and their small parts",31,G1,
 bom.csv line,bom.csv,G2,,Vacuum pump,2,G2,
 bom.csv line,bom.csv,G3,,Argon supply,1,G3,
 bom.csv line,bom.csv,G4,,Recirculation blower,1,G4,
@@ -43,7 +43,7 @@ bom.csv line,bom.csv,P1,,Glovebox,0,P1,
 bom.csv line,bom.csv,T1,,Laser power sensor (calibration head on the plate),0,T1,
 bom.csv line,bom.csv,T2,,Melt-pool photodiode and its optics,3,T2,
 bom.csv line,bom.csv,T3,,Calibration tools,0,T3,
-bom.csv line,bom.csv,T4,,"In-situ monitoring, steps 0-6 (monitoring.md §9)",45,T4,
+bom.csv line,bom.csv,T4,,"In-situ monitoring, steps 0-6 (monitoring.md §9)",49,T4,
 bom.csv line,bom.csv,T5,,"In-situ monitoring, steps 7-8 (option, not in the total)",24,T5,
 bom.csv line,bom.csv,H1,,"Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring",6,H1,
 bom.csv line,bom.csv,H2,,"Heater power, switching, independent limit and the plate < 50 C channel",0,H2,
@@ -168,6 +168,7 @@ purchase row,robot-tooling.csv,RT9,UR12e,wrist force/torque sensing,0,,robot cel
 purchase row,robot-tooling.csv,RT10,9120-011M 9120-011T,tool changer (not used),0,,robot cell
 purchase row,robot-tooling.csv,RT11,am-5750,camera calibration target,0,,robot cell
 purchase row,robot-tooling.csv,RA1,automation.py,guard-door handle,0,,robot cell
+purchase row,robot-tooling.csv,RA2b,6597K124,door damper (passive alternative to RA2),0,,robot cell
 purchase row,robot-tooling.csv,RA3,CDQ2B20 SMC CDQ2B20 class,draw-latch actuators,0,A3,robot cell
 purchase row,robot-tooling.csv,RA3b,8051,door clamp (catalogue alternative to RA3),0,A3,robot cell
 purchase row,robot-tooling.csv,RA3c,D-M9B,clamp-closed sensors,0,A3,robot cell

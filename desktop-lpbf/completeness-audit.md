@@ -7,15 +7,16 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-05: re-run with PR 281's monitoring merged
 
-**Today's total (2026-12-05): $87,290 – $174,507** in 66 lines. One line, T5 (monitoring steps 7–8), is an option at
+**Today's total (2026-12-05): $87,370 – $174,707** in 66 lines. One line, T5 (monitoring steps 7–8), is an option at
 qty 0 and is outside the total. The tables under "Counts by status" are generated from today's model and today's
 `bom.csv`. The "Short answer" further down is the audit as it ended on 2026-11-22 and was not rewritten.
 
 - **How the total got here.** $70,478 – $154,119 on 2026-11-22 (62 lines). $76,339 – $161,155 on 2026-11-25, after
   round 6's zero-point clamps (64 lines). $85,843 – $174,142 with PR 281's lines: T4, the monitoring steps 0–6, at
-  $9,881 – $13,365, and T2 down by $377.52 (the notch filter out, a beam trap in). $87,290 – $174,507 today, after three
+  $9,881 – $13,365, and T2 down by $377.52 (the notch filter out, a beam trap in). $87,290 – $174,507 after three
   corrections: L4 counts the shutter and the dump, M6 hands its lens and second light to T4, and FX follows the
-  regenerated fastener list (README §6).
+  regenerated fastener list (README §6). $87,370 – $174,707 today, with the door's balance springs and friction pack on G1
+  (+$80–200, estimates; decisions.md item 11).
 - **One BOM.** [`analysis/audit/bom_reconcile.py`](analysis/audit/bom_reconcile.py) checks the four lists that roll up
   into `bom.csv` (fasteners, monitoring, electrical, optics) against their lines, and every note that quotes the
   total. Its report is [`analysis/out/audit/bom-reconcile.md`](analysis/out/audit/bom-reconcile.md).
@@ -212,14 +213,14 @@ Every item is counted once, in one bom.csv line:
 |---|---|---|---|
 | real part priced | 87 | 125 | 125 |
 | real part unpriced | 2 | 3 | 3 |
-| generic | 7 | 50 | 50 |
-| custom | 26 | 82 | 82 |
+| generic | 7 | 55 | 55 |
+| custom | 26 | 85 | 85 |
 | missing from BOM | 71 | 2 | 2 |
 | inconsistent | 29 | 9 | 9 |
 | excluded | 1 | 1 | 1 |
-| **total** | 223 | 272 | 272 |
+| **total** | 223 | 280 | 280 |
 
-Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $87,290 - $174,507. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
+Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $87,370 - $174,707. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
 
 
 ## BOM lines this audit changed (generated from [`analysis/out/audit/bom_before.csv`](analysis/out/audit/bom_before.csv), the BOM at the start)
@@ -241,7 +242,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | M4 | Metering base, roller drive and overflow | 282 – 682 | 776 – 1,851 | McMaster 6627T91 NEMA 17 stepper; Ferrotec SSL-005-NN feedthrough (5 mm shaft; drawn); 5-to-5 mm coupling; custom metering base and roller; overflow jar from... |
 | M5 | Recoater blade cartridges | 127 – 527 | 275 – 675 | McMaster 2634T15 HSS flat stock (hard blade, the model's default) + 1187N14 3 mm silicone cord (compliant); custom quick-swap holders, each located in the ar... |
 | M6 | Layer camera + lighting | 100 – 300 | 254 – 314 | Raspberry Pi HQ camera (Adafruit 4561, $55) + Thorlabs FESH0950 short-pass filter ($169.26) behind a plain window + 2.2 deg Scheimpflug wedge (in-house) + th... |
-| G1 | Process chamber: through-frame, floor plate, lid, door and their small parts | 2,435 – 6,435 | 1,323 – 1,623 | Midwest Steel & Aluminum 6061-T651 plate 5-1/2 in. cut to 9.5 x 15 in. (frame blank; McMaster stops at 4 in.), McMaster 89155K165 1 in. plate (floor), 89155K... |
+| G1 | Process chamber: through-frame, floor plate, lid, door and their small parts | 2,435 – 6,435 | 1,403 – 1,823 | Midwest Steel & Aluminum 6061-T651 plate 5-1/2 in. cut to 9.5 x 15 in. (frame blank; McMaster stops at 4 in.), McMaster 89155K165 1 in. plate (floor), 89155K... |
 | G2 | Vacuum pump | 2,079 – 5,491 | 5,470 – 7,469 | Edwards nXDS6i dry scroll (A73501983; 0.02 mbar, 6.2 m3/h pumping speed (6.8 displacement), 26.2 kg) + McMaster 3394N12 KF-25 inlet filter + 2 x 3497N23 KF-2... |
 | G7 | Valves / fittings / gauges | 3,281 – 3,781 | 3,890 – 4,190 | McMaster: 3861N11 0-15 psia + 5539N26 0-10 inH2O transmitters, 2 x 8077K237 24 V NC solenoids, 4123K45 KF-25 ball valve, 7833K76 needle valve, KF-25/40 alumi... |
 | G8 | Chamber, module and port seals | 16 – 16 | 231 – 291 | McMaster 96515K127 0.139 in. cord (10 ft), 96515K123 0.070 in. cord (3 ft), 16 packs of 9464K AS568 rings and 5267T786 port rings (seal-parts.csv), 9262N11 s... |
@@ -280,7 +281,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | E5 | Optional: milliohm meter, UPS network card, LED-bar feedthrough | new line | 0 – 1,571 | FLIR Extech 380580 milliohm meter, Eaton NETWORK-M3 card, SST FA11643 LED-bar feedthrough |
 | X1 | Machining and fabrication of the custom parts not costed elsewhere | new line | 7,708 – 20,770 | BYU ME Prototyping Lab (Haas VF-4 + HRT210) or a job shop |
 
-BOM total: $39,440 – $112,978 before, $87,290 – $174,507 now.
+BOM total: $39,440 – $112,978 before, $87,370 – $174,707 now.
 
 
 ## Every model part (generated; also in [`analysis/out/audit/model_vs_bom.csv`](analysis/out/audit/model_vs_bom.csv))
@@ -319,6 +320,11 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | generic | Recoater position magnet (NdFeB Ø12 x 3, bonded into a pocket in the carriage block's back f... | bought | E3 | – |  |
 | generic | Z home and lower-limit sensors (2 x AutomationDirect KSE-AP-3F inductive M8, PNP NO, 3 mm fl... | bought | E3 | – |  |
 | generic | Z sensor flag (2 mm steel tab on the carriage's -x side) | bought | E3 | – |  |
+| generic | Door balance shaft, right (303 SS: Ø23 arbor in the spring, Ø12 through the housing, M12 x 1... | bought | G1 | – |  |
+| generic | Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay off the coi... | bought | G1 | – |  |
+| generic | Door balance springs (2 x torsion spring, 302 SS wire Ø2.5, mean Ø30, 7.75 turns, axial ends... | bought | G1 | – |  |
+| generic | Door friction facings (2 x slip-clutch facing, Ø22 x Ø12.2 x 1.4, keyed to the housing, one ... | bought | G1 | – |  |
+| generic | Door friction pack: steel washer, 2 disc springs (Ø25 x Ø12.2) and an M12 x 1 lock nut on th... | bought | G1 | – |  |
 | generic | Drawer latch receptacles in the lid (2 x quarter-turn latch) | bought | G1 | – | seals.md: no catalogue quarter-turn latch fits the 20 mm plate |
 | generic | Drawer latches: 2 x quarter-turn latch studs (envelope) | bought | G1 | – | seals.md: no catalogue quarter-turn latch fits the 20 mm plate |
 | generic | Blower inlet (KF-25) | bought | G7 | – | adapters to the filter's 1/2 NPSC ports / the blower not chosen |
@@ -360,7 +366,7 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | real part priced | Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm) | bought | A1 | E32-T61-S |  |
 | real part priced | Reservoir-docked sensor (inductive M12, at the back of the dock) | bought | A1 | PAM-AP-1H |  |
 | real part priced | Cover slide (Ø50 x 2 mm fused silica, 1064 nm V-coat, Edmund 36-299; consumable) | bought | A2 | 36-299 | Edmund 36-299, Ø50 x 2 mm (optics-bom.csv O12) |
-| real part priced | Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (~1.8 N m at... | bought | A3 | 6597K124 CDRQ2BS20-180 |  |
+| real part priced | Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at ... | bought | A3 | CDRQ2BS20-180 |  |
 | real part priced | Draw-latch actuators: 2 x Ø20 compact air cylinders (SMC CJ2/CQ2 class, 157 N at 0.5 MPa) th... | bought | A3 | CDQ2B20-15DZ-F7PS |  |
 | real part priced | Pot magnet (NdFeB in a steel cup, Ø25 x 7, 44 lbf, holds the rod's striker) | bought | B2 | 5679K95 | heat.md: swap the NdFeB cup for SmCo |
 | real part priced | Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: Ø88 x 20, 0.5 kN p... | bought | B3 | 1460874 SCHUNK 1460874 | SCHUNK NSE-HT mini 88-20 V1 (round 6, B3) |
@@ -440,7 +446,7 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | custom | AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-regist... | custom (machined) | A3 | – |  |
 | custom | Blade-cartridge grip fin (6061, 4 mm, on the holder's front end) | custom (machined) | A3 | – |  |
 | custom | Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face) | custom (machined) | A3 | – |  |
-| custom | Door drive shaft and disc (Ø6 D-shaft keyed into a 6061 disc screwed to the door's left edge) | custom (machined) | A3 | – |  |
+| custom | Door drive shaft (Ø6 D-shaft keyed into the left balance crank's hub) | custom (machined) | A3 | – | not in machining/hours.csv |
 | custom | Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg) | custom (machined) | A3 | – | not in machining/hours.csv |
 | custom | Drawer latch wing head, right (26 mm wing on the quarter-turn stud: the robot turns it 90 deg) | custom (machined) | A3 | – | not in machining/hours.csv |
 | custom | Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061) | custom (machined) | A3 | – |  |
@@ -478,6 +484,9 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | custom | Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove) | custom (machined) | G1 | – |  |
 | custom | Cross-flow inlet plenum + nozzle (316L, bolted flange) | custom (sheet) | G1 | – | model tag G4 (blower), which does not cost them |
 | custom | Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange) | custom (sheet) | G1 | – | model tag G4 (blower), which does not cost them |
+| custom | Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring... | custom (machined) | G1 | – | not in machining/hours.csv |
+| custom | Door balance housing, right (6061; the spring's fixed end in it, flanged onto the chamber's ... | custom (machined) | G1 | – | not in machining/hours.csv |
+| custom | Door balance spring seat, left (6061, 2.8 mm plate screwed to the door drive's face; the lef... | custom (machined) | G1 | – | not in machining/hours.csv |
 | custom | Door handle | custom (machined) | G1 | – |  |
 | custom | Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's ... | custom (machined) | G1 | – | two 6061 brackets that carry the latches on the door (2026-11-23) |
 | custom | Gas knife (cover-slide purge, 316L) | custom (sheet) | G1 | – |  |
@@ -537,7 +546,7 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | M4 | Metering base, roller drive and overflow | 8 |  |
 | M5 | Recoater blade cartridges | 4 |  |
 | M6 | Layer camera + lighting | 4 |  |
-| G1 | Process chamber: through-frame, floor plate, lid, door and their small parts | 23 |  |
+| G1 | Process chamber: through-frame, floor plate, lid, door and their small parts | 31 |  |
 | G2 | Vacuum pump | 2 |  |
 | G3 | Argon supply | 1 |  |
 | G4 | Recirculation blower | 1 |  |
@@ -596,12 +605,12 @@ Most of these are expected: stock for the custom parts (a plate or bar has no pa
 | electrical-bom.csv | 97 | alternative (qty 0) 18; other 62; stale: line C5's notes retire it 7; stale: line S2's notes retire it 3; stock for custom parts 7 |
 | fasteners.csv | 3 | other 3 |
 | mcmaster-parts.csv | 42 | alternative (qty 0) 4; alternative in line G2 1; other 4; stale: line C6 no longer cites mcmaster-parts.csv 4; stale: line G1 no longer cites mcmaster-parts.csv 3; stale: line G7's notes retire it 1; stale: line G8's notes retire it 1; stale: line M1's notes retire it 2; stale: line M3 no longer cites mcmaster-parts.csv 6; stale: line M4's notes retire it 3; stale: line S4 no longer cites mcmaster-parts.csv 2; stale: line S9's notes retire it 6; stock for custom parts 5 |
-| monitoring-bom.csv | 137 | alternative (qty 0) 3; other 110; stock for custom parts 24 |
+| monitoring-bom.csv | 137 | alternative (qty 0) 3; other 111; stock for custom parts 23 |
 | optics-bom.csv | 37 | alternative (qty 0) 16; other 17; stock for custom parts 4 |
 | options-mcmaster.csv | 19 | alternative in line A2 1; other 7; stale: line H1 no longer cites options-mcmaster.csv 5; stock for custom parts 6 |
 | options-vendors.csv | 23 | alternative (qty 0) 6; stale: line A1 no longer cites options-vendors.csv 3; stale: line A2 no longer cites options-vendors.csv 3; stale: line H1 no longer cites options-vendors.csv 8; stale: line H2 no longer cites options-vendors.csv 3 |
 | plate-materials.csv | 11 | plate-material options (study) 11 |
-| robot-tooling.csv | 30 | robot cell 30 |
+| robot-tooling.csv | 31 | robot cell 31 |
 | safety-parts.csv | 28 | room safety, PPE or option 28 |
 | seal-parts.csv | 16 | alternative (qty 0) 2; other 6; stock for custom parts 8 |
 | vendor-lookups.csv | 29 | other 29 |

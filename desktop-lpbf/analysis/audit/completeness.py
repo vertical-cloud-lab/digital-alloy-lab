@@ -165,7 +165,7 @@ MAP = [
     (r"^Pump exhaust to the dock", "D1", r"exhaust", "generic", [], ""),
     (r"^Leveling mounts", "F3", r"5537T983", "bought", ["5537T983"], ""),
     (r"^Base plate, (process|gas) module", "F4", r"MIC-6", "custom", [], ""),
-    (r"^Guard-door handle for the robot|^Door drive bracket|^Door drive shaft and disc|^Drawer latch wing head|^Blade-cartridge grip fin|^AprilTag plates|^Liner pull tab",
+    (r"^Guard-door handle for the robot|^Door drive bracket|^Door drive shaft|^Drawer latch wing head|^Blade-cartridge grip fin|^AprilTag plates|^Liner pull tab",
      "A3", r"guard-door handle|wing heads|AprilTag", "custom", [], ""),
     (r"^Door drive: pneumatic rotary actuator", "A3", r"CDRQ2|CRQ2", "bought", ["CDRQ2BS20-180"], ""),
     (r"^Draw-latch actuators", "A3", r"CDQ2|CQ2", "bought", ["CDQ2B20-15DZ-F7PS"], ""),

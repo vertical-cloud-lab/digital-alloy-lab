@@ -1156,6 +1156,62 @@
   "tags": []
  },
  {
+  "part": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
+  "bom": "G1",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Door balance shaft, right (303 SS: Ø23 arbor in the spring, Ø12 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
+  "bom": "G1",
+  "mcm": "",
+  "mat": "ss304",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Door balance springs (2 x torsion spring, 302 SS wire Ø2.5, mean Ø30, 7.75 turns, axial ends; 0.48 N m/rad each, wound 12.3 deg at shut; drawn as their envelope)",
+  "bom": "G1",
+  "mcm": "",
+  "mat": "ss304",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay off the coils)",
+  "bom": "G1",
+  "mcm": "",
+  "mat": "ss304",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Door balance housing, right (6061; the spring's fixed end in it, flanged onto the chamber's right side face with 2 x M5)",
+  "bom": "G1",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Door friction facings (2 x slip-clutch facing, Ø22 x Ø12.2 x 1.4, keyed to the housing, one on each face; friction about 0.25-0.4 on steel)",
+  "bom": "G1",
+  "mcm": "",
+  "mat": "misc",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Door friction pack: steel washer, 2 disc springs (Ø25 x Ø12.2) and an M12 x 1 lock nut on the right shaft, set to 1.1 N m at assembly",
+  "bom": "G1",
+  "mcm": "",
+  "mat": "steel",
+  "module": "process",
+  "tags": []
+ },
+ {
   "part": "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)",
   "bom": "G1",
   "mcm": "",
@@ -2143,10 +2199,20 @@
   ]
  },
  {
-  "part": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (~1.8 N m at 0.5 MPa, stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm). Passive alternative: McMaster 6597K124 one-way damper, same envelope",
+  "part": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)",
   "bom": "RA2",
   "mcm": "",
   "mat": "misc",
+  "module": "process",
+  "tags": [
+   "automation"
+  ]
+ },
+ {
+  "part": "Door balance spring seat, left (6061, 2.8 mm plate screwed to the door drive's face; the left spring's fixed end and its cover in it)",
+  "bom": "G1",
+  "mcm": "",
+  "mat": "al6061",
   "module": "process",
   "tags": [
    "automation"
@@ -2163,10 +2229,10 @@
   ]
  },
  {
-  "part": "Door drive shaft and disc (Ø6 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
+  "part": "Door drive shaft (Ø6 D-shaft keyed into the left balance crank's hub)",
   "bom": "RA2",
   "mcm": "",
-  "mat": "al6061",
+  "mat": "steel",
   "module": "process",
   "tags": [
    "automation"
@@ -2507,7 +2573,17 @@
   ]
  },
  {
-  "part": "LW purge fitting (SAE-4 7/16-20 O-ring boss x 1/8 in. tube, 316, bored through; envelope)",
+  "part": "LW purge channel (0.5 mm 316, folded and spot-welded onto the slide's clip, rides with the left liner): a plenum round the tube's open end, then a 1.5 x 23 mm channel down the clip's face to a slot 1 mm above the opening, blowing down across the slide",
+  "bom": "M0-15",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "monitoring"
+  ]
+ },
+ {
+  "part": "LW purge fitting (SAE-4 7/16-20 O-ring boss x 1/8 in. tube, 316, bored through with an O-ring sliding seal: an Ultra-Torr-type nut left snug, or two O-rings in the bore; the tube slides without undoing it; envelope, part not confirmed)",
   "bom": "M0-12",
   "mcm": "",
   "mat": "ss316l",
@@ -2517,7 +2593,7 @@
   ]
  },
  {
-  "part": "LW purge tube (1/8 in. 316, through the wall's Ø4 passage; bent down inside, tip flattened to a 6 x 1 slot over the slide)",
+  "part": "LW purge tube (1/8 in. x 0.028 in. 316, straight through the fitting, the wall's Ø4 passage, the liner's Ø5 hole and the channel's back; its open end 2.5 mm in front of the clip, in the channel's plenum; bent up outside to the valve; withdrawn 10 mm before the left liner comes out)",
   "bom": "M0-12",
   "mcm": "",
   "mat": "ss316l",
@@ -2527,7 +2603,37 @@
   ]
  },
  {
-  "part": "LW purge needle valve (1/8 in. tube, 316, metering; envelope); argon from the purge manifold (route not drawn)",
+  "part": "LW purge tube's key sleeve (1/4 in. 316 tube, 8 mm, silver-brazed on the riser; runs in the stop bracket's slot)",
+  "bom": "M0-12",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "monitoring"
+  ]
+ },
+ {
+  "part": "LW purge stop bracket (316, made: a split collar clamped on the fitting's hex with an M3 pinch screw, clocked at fit-up, an arm, and a fork whose 6.45 mm slot keys the tube's sleeve; the slot's closed end is the depth stop)",
+  "bom": "M0-12",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "monitoring"
+  ]
+ },
+ {
+  "part": "LW purge tube's pull rod and knob (Ø6 316 rod brazed to the valve's body, Ø16 x 20 knob at y -132; pulled 10 mm toward -x to withdraw the tube, pushed back to its stop)",
+  "bom": "M0-12",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "monitoring"
+  ]
+ },
+ {
+  "part": "LW purge needle valve (1/8 in. tube, 316, metering; envelope), on the tube's riser: it rides with the tube; argon from the purge manifold on a slack PFA line (route not drawn)",
   "bom": "M0-08",
   "mcm": "",
   "mat": "misc",

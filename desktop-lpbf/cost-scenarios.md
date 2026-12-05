@@ -6,18 +6,18 @@ lower-quality, equivalents from other sources. This note was first written on 20
 $39,440–112,978. On 2026-12-05 it was recomputed on today's 66-line BOM, after every used listing was read again
 (17:50 to 18:45 UTC; eBay through a lab Pi on the BYU network). Nothing was bought and no seller was contacted.
 
-**BOM total today (2026-12-05): $87,290 – $174,507** ([`bom.csv`](bom.csv), 66 lines). The low end takes the cheapest
+**BOM total today (2026-12-05): $87,370 – $174,707** ([`bom.csv`](bom.csv), 66 lines; the door balance of decisions.md item 11, decided later the same day, added $80–200 to G1). The low end takes the cheapest
 listed option on every line and the high end the premium one. [`cost/cost_scenarios.py`](cost/cost_scenarios.py)
 recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/used-options.csv) (39 listings) and
 [`cost/cheaper-equivalents.csv`](cost/cheaper-equivalents.csv) (128 rows).
 
 ## Short answer
 
-- **At the design's spec, the machine is $124.5k all new and $81.0k–86.7k with used majors.** The difference, $38–44k,
+- **At the design's spec, the machine is $124.6k all new and $81.1k–86.8k with used majors.** The difference, $38–44k,
   is almost all the CW optics chain (laser, collimator, scan head, lens, scan card): $42.3k new and $5.8k–11.5k used.
-  With cheaper catalogue parts as well it is $77.7k–83.4k.
-- **Across the BOM's whole range, used parts take $87,290–174,507 to $78,563–130,361.** Cheaper same-spec catalogue
-  parts take it to $83,785–168,947. Both together: **$75,260–125,002**.
+  With cheaper catalogue parts as well it is $77.8k–83.4k.
+- **Across the BOM's whole range, used parts take $87,370–174,707 to $78,643–130,561.** Cheaper same-spec catalogue
+  parts take it to $83,865–169,147. Both together: **$75,340–125,202**.
 - **All 13 used picks are still listed after 16 days.** Seven of the 63 listings changed price, all of them down, three
   of them picks: the dry scroll pump ($1,149.99 to $1,000), a lens ($599.99 to $539.99) and a dew-point transmitter
   ($1,100 to $800). One listing sold, one is out of stock, two pages are gone and one would not load; none of those is
@@ -37,14 +37,14 @@ recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/use
 
 | Scenario | Low (USD) | High (USD) | vs baseline low | vs baseline high |
 |---|---:|---:|---:|---:|
-| Baseline, all new (bom.csv) | 87,290 | 174,507 | +0 | +0 |
-| Used majors | 78,563 | 130,361 | -8,727 | -44,145 |
-| Cheaper same-spec equivalents | 83,785 | 168,947 | -3,504 | -5,560 |
-| Both (used majors + cheaper equivalents) | 75,260 | 125,002 | -12,030 | -49,504 |
-| Engraver testbed first, phase 0 (baseline prices, CW chain deferred) | 89,690 | 134,652 | +2,400 | -39,855 |
-| Engraver testbed first, then the CW chain (baseline prices) | 94,790 | 182,007 | +7,500 | +7,500 |
-| Engraver testbed first, phase 0 (both prices, CW chain deferred) | 79,372 | 118,251 | -7,918 | -56,255 |
-| Engraver testbed first, then the CW chain (both prices) | 82,760 | 132,502 | -4,530 | -42,004 |
+| Baseline, all new (bom.csv) | 87,370 | 174,707 | +0 | +0 |
+| Used majors | 78,643 | 130,561 | -8,727 | -44,145 |
+| Cheaper same-spec equivalents | 83,865 | 169,147 | -3,504 | -5,560 |
+| Both (used majors + cheaper equivalents) | 75,340 | 125,202 | -12,030 | -49,504 |
+| Engraver testbed first, phase 0 (baseline prices, CW chain deferred) | 89,770 | 134,852 | +2,400 | -39,855 |
+| Engraver testbed first, then the CW chain (baseline prices) | 94,870 | 182,207 | +7,500 | +7,500 |
+| Engraver testbed first, phase 0 (both prices, CW chain deferred) | 79,452 | 118,451 | -7,918 | -56,255 |
+| Engraver testbed first, then the CW chain (both prices) | 82,840 | 132,702 | -4,530 | -42,004 |
 
 How the script combines them: each row of the two CSVs names the BOM component it replaces and what that component
 adds to the line's low and high totals. For each component and each end, the scenario takes the cheaper of the BOM's
@@ -53,10 +53,10 @@ the $60 open-source scan controller). The like-for-like comparison is the at-spe
 
 | Build (CW chain at spec, cheapest listed option on every other line) | CW chain (USD) | Machine total (USD) |
 |---|---:|---:|
-| All new (IPG quote, SCANLAB placeholders) | 42,321 | 124,511 |
-| All new chain + cheaper equivalents elsewhere | 42,321 | 121,006 |
-| Used CW chain + other used majors | 5,830–11,495 | 81,005–86,671 |
-| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 77,701–83,367 |
+| All new (IPG quote, SCANLAB placeholders) | 42,321 | 124,591 |
+| All new chain + cheaper equivalents elsewhere | 42,321 | 121,086 |
+| Used CW chain + other used majors | 5,830–11,495 | 81,085–86,751 |
+| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 77,781–83,447 |
 
 | CW chain line | New at spec (as drawn) | Used low pick | Used high pick |
 |---|---:|---:|---:|

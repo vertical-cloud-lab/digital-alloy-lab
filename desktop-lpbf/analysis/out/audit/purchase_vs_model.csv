@@ -18,7 +18,7 @@ bom.csv line,bom.csv,M3,,Z stage (less servo): integrated actuator under the flo
 bom.csv line,bom.csv,M4,,"Metering base, roller drive and overflow",8,M4,
 bom.csv line,bom.csv,M5,,Recoater blade cartridges,4,M5,
 bom.csv line,bom.csv,M6,,Layer camera + lighting,4,M6,
-bom.csv line,bom.csv,G1,,"Process chamber: through-frame, floor plate, lid, door and their small parts",23,G1,
+bom.csv line,bom.csv,G1,,"Process chamber: through-frame, floor plate, lid, door and their small parts",31,G1,
 bom.csv line,bom.csv,G2,,Vacuum pump,2,G2,
 bom.csv line,bom.csv,G3,,Argon supply,1,G3,
 bom.csv line,bom.csv,G4,,Recirculation blower,1,G4,
@@ -168,6 +168,7 @@ purchase row,robot-tooling.csv,RT9,UR12e,wrist force/torque sensing,0,,robot cel
 purchase row,robot-tooling.csv,RT10,9120-011M 9120-011T,tool changer (not used),0,,robot cell
 purchase row,robot-tooling.csv,RT11,am-5750,camera calibration target,0,,robot cell
 purchase row,robot-tooling.csv,RA1,automation.py,guard-door handle,0,,robot cell
+purchase row,robot-tooling.csv,RA2b,6597K124,door damper (passive alternative to RA2),0,,robot cell
 purchase row,robot-tooling.csv,RA3,CDQ2B20 SMC CDQ2B20 class,draw-latch actuators,0,A3,robot cell
 purchase row,robot-tooling.csv,RA3b,8051,door clamp (catalogue alternative to RA3),0,A3,robot cell
 purchase row,robot-tooling.csv,RA3c,D-M9B,clamp-closed sensors,0,A3,robot cell
@@ -471,10 +472,10 @@ purchase row,monitoring-bom.csv,M0-08,7833K75,"Needle valve for the LW slide pur
 purchase row,monitoring-bom.csv,M0-09,5779K652,"Push-to-connect elbow, 1/4 in. tube x 1/8 NPT",0,monitoring-bom.csv:M0-09,stock for custom parts
 purchase row,monitoring-bom.csv,M0-10,51495K134,"Push-to-connect tee, 1/4 in. tube (off the argon line)",0,monitoring-bom.csv:M0-10,stock for custom parts
 purchase row,monitoring-bom.csv,M0-11,5648K74,"Polyurethane tube 1/4 in. OD, per ft",0,monitoring-bom.csv:M0-11,stock for custom parts
-purchase row,monitoring-bom.csv,M0-12,"SS-200-1-4ST SS-200-1-4ST class, bored through","SAE-4 (7/16-20) x 1/8 in. tube fitting, bored through, 316, with a 1/8 in. 316 tube bent and flattened as the ",0,monitoring-bom.csv:M0-12,stock for custom parts
+purchase row,monitoring-bom.csv,M0-12,SAE-4 part not confirmed,"SAE-4 (7/16-20) x 1/8 in. tube fitting, 316, bored through with an O-ring sliding seal (an Ultra-Torr-type nut",0,G7,stock for custom parts
 purchase row,monitoring-bom.csv,M0-13,custom flat_parts_dxf.py,"LW window clamp ring, 6061 1/4 in. plate, Ø58 with a flat toward the through-beam's fibre head, ID 31, 4 x Ø4.",0,L3,stock for custom parts
 purchase row,monitoring-bom.csv,M0-14,custom flat_parts_dxf.py,"BW window clamp frame, 6061 3/16 in. plate, 72.9 x 61.9 mm as trimmed to the back wall and clear of the inlet ",0,L3,stock for custom parts
-purchase row,monitoring-bom.csv,M0-15,custom hours_monitoring.csv,"Cover-slide holders (LW on the left liner; LP), 316 sheet clips",0,L3,stock for custom parts
+purchase row,monitoring-bom.csv,M0-15,custom hours_monitoring.csv,"Cover-slide holders (LW on the left liner, with the purge channel folded onto it since 2026-12-05; LP), 316 sh",0,L3,
 purchase row,monitoring-bom.csv,M0-17,BTC30,"Beam trap on cube 1's far port, 30 mm cage, 5 W CW (the DMSP1000 passes 0.3-0.6 W of the forward beam)",0,T2,
 purchase row,monitoring-bom.csv,M0-16,M4 x 12 A4 SHCS,"M4 x 12 socket-head screws, A4 stainless, for the clamp ring and frame (7)",0,monitoring-bom.csv:M0-16,
 purchase row,monitoring-bom.csv,M0-C1,AFB1224SH,"Guard exhaust fans, 120 x 120 x 25 mm, 24 V, 3400 rpm (Delta AFB1224SH: 192 m3/h free air, 107 Pa, 46.5 dB(A),",0,monitoring-bom.csv:M0-C1,

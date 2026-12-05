@@ -1,11 +1,11 @@
 {
  "modules": {
   "process": {
-   "mass_kg": 94.8,
+   "mass_kg": 95.1,
    "com_mm": [
-    -22.0,
-    -1.3,
-    60.2
+    -21.8,
+    -1.8,
+    59.9
    ],
    "foot": [
     -370.0,
@@ -13,9 +13,9 @@
     -265.0,
     215.0
    ],
-   "com_height_above_tray_mm": 272.2,
-   "min_lever_mm": 186.3,
-   "tip_accel_g": 0.68
+   "com_height_above_tray_mm": 271.9,
+   "min_lever_mm": 186.8,
+   "tip_accel_g": 0.69
   },
   "gas": {
    "mass_kg": 58.5,
@@ -60,18 +60,18 @@
    ]
   }
  },
- "total_kg": 290.8,
+ "total_kg": 291.1,
  "tray_limits_kg": {
   "Kardex Shuttle XP 500, 2450 mm tray (strong tray)": 490.0,
   "Modula MC50D": 500.0
  },
  "by_material": {
   "mixed (vendor unit; mass from datasheet or estimate)": 141.5,
-  "6061-T6 aluminium": 60.6,
+  "6061-T6 aluminium": 60.7,
   "bearing / alloy steel": 45.5,
   "MIC-6 cast tooling plate": 24.7,
   "316L stainless": 9.6,
-  "304 stainless": 4.2,
+  "304 stainless": 4.5,
   "brass": 3.2,
   "laser-safety polycarbonate": 1.4,
   "AlSi10Mg powder (~50 % packing)": 0.1,
@@ -852,7 +852,7 @@
    ]
   },
   {
-   "part": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (~1.8 N m at 0.5 MPa, stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm). Passive alternative: McMaster 6597K124 one-way damper, same envelope",
+   "part": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)",
    "module": "process",
    "material": "mixed (vendor unit; mass from datasheet or estimate)",
    "mass_kg": 0.3,
@@ -1101,6 +1101,18 @@
     -1.121836944636035e-16,
     -69.2212965255213,
     127.70638572237053
+   ]
+  },
+  {
+   "part": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.177,
+   "basis": "304 stainless x volume",
+   "com": [
+    23.16696634328146,
+    -132.00000000000003,
+    -12.000000000000002
    ]
   },
   {
@@ -1596,6 +1608,18 @@
    ]
   },
   {
+   "part": "Door balance springs (2 x torsion spring, 302 SS wire \u00d82.5, mean \u00d830, 7.75 turns, axial ends; 0.48 N m/rad each, wound 12.3 deg at shut; drawn as their envelope)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.06,
+   "basis": "catalogue/estimate",
+   "com": [
+    1.0293374400216963e-14,
+    -132.00000000000003,
+    -12.000000000000025
+   ]
+  },
+  {
    "part": "Draw-latch strikes on the chamber's side faces (1807A61 strike plates)",
    "module": "process",
    "material": "304 stainless",
@@ -1848,6 +1872,18 @@
    ]
   },
   {
+   "part": "Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay off the coils)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.045,
+   "basis": "304 stainless x volume",
+   "com": [
+    2.530081300812992,
+    -131.99999999999997,
+    -12.000000000000023
+   ]
+  },
+  {
    "part": "Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rings both sides)",
    "module": "process",
    "material": "6061-T6 aluminium",
@@ -1968,6 +2004,18 @@
    ]
   },
   {
+   "part": "Door balance housing, right (6061; the spring's fixed end in it, flanged onto the chamber's right side face with 2 x M5)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.031,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    159.80108882113873,
+    -122.49480796748698,
+    -10.602177642277502
+   ]
+  },
+  {
    "part": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
    "module": "process",
    "material": "316L stainless",
@@ -2049,6 +2097,18 @@
     -90.00000000000001,
     114.5,
     164.0
+   ]
+  },
+  {
+   "part": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.023,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    2.4774169505025023,
+    -123.33865922580027,
+    2.2635462136215065
    ]
   },
   {
@@ -2316,6 +2376,18 @@
    ]
   },
   {
+   "part": "Door friction pack: steel washer, 2 disc springs (\u00d825 x \u00d812.2) and an M12 x 1 lock nut on the right shaft, set to 1.1 N m at assembly",
+   "module": "process",
+   "material": "bearing / alloy steel",
+   "mass_kg": 0.015,
+   "basis": "catalogue/estimate",
+   "com": [
+    170.955891998251,
+    -132.00000000000006,
+    -12.000000000000002
+   ]
+  },
+  {
    "part": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
    "module": "process",
    "material": "304 stainless",
@@ -2568,6 +2640,18 @@
    ]
   },
   {
+   "part": "Door balance spring seat, left (6061, 2.8 mm plate screwed to the door drive's face; the left spring's fixed end and its cover in it)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.009,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -156.59999999999994,
+    -131.99999999999997,
+    -12.0
+   ]
+  },
+  {
    "part": "Radiation shields M50 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "module": "process",
    "material": "316L stainless",
@@ -2613,6 +2697,18 @@
     98.74999999994752,
     -13.500000001080332,
     -23.760687085284484
+   ]
+  },
+  {
+   "part": "Door drive shaft (\u00d86 D-shaft keyed into the left balance crank's hub)",
+   "module": "process",
+   "material": "bearing / alloy steel",
+   "mass_kg": 0.008,
+   "basis": "bearing / alloy steel x volume",
+   "com": [
+    -140.99999999999997,
+    -131.99999999999997,
+    -11.999999999999998
    ]
   },
   {
@@ -2772,18 +2868,6 @@
    ]
   },
   {
-   "part": "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.004,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    -134.85773672055424,
-    -132.0,
-    -12.000000000000002
-   ]
-  },
-  {
    "part": "Camera window (\u00d81 in. x 3 mm fused silica; FESH0950 short-pass filter behind it in the lens)",
    "module": "process",
    "material": "UV fused silica",
@@ -2925,6 +3009,18 @@
     -8.344232348127059e-15,
     -111.66,
     54.00000000000001
+   ]
+  },
+  {
+   "part": "Door friction facings (2 x slip-clutch facing, \u00d822 x \u00d812.2 x 1.4, keyed to the housing, one on each face; friction about 0.25-0.4 on steel)",
+   "module": "process",
+   "material": "mixed (vendor unit; mass from datasheet or estimate)",
+   "mass_kg": 0.002,
+   "basis": "catalogue/estimate",
+   "com": [
+    160.5,
+    -132.0000000000001,
+    -12.0
    ]
   },
   {

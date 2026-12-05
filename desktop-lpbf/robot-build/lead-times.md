@@ -2,8 +2,8 @@
 
 > **2026-12-05:** `bom.csv` has 66 lines and totals $87,290–174,507 since PR 281's monitoring lines were merged; this note's
 > dollar tables are on the 64-line BOM of 2026-11-25 ($76,339–161,155). The lead times stand. The used listings were read
-> again on 2026-12-05 and [`../cost-scenarios.md`](../cost-scenarios.md) has today's totals: at spec, $124.5k all new and
-> $81.0k–86.7k with used majors. Items 1 to 4 of §6 (stale totals, stale bases, 25 cheaper rows, the at-spec rule) are fixed in
+> again on 2026-12-05 and [`../cost-scenarios.md`](../cost-scenarios.md) has today's totals: at spec, $124.6k all new and
+> $81.1k–86.8k with used majors. Items 1 to 4 of §6 (stale totals, stale bases, 25 cheaper rows, the at-spec rule) are fixed in
 > `cost/` and in that note. [`hud.json`](hud.json) and its two CSVs are left as they were, because they are the published
 > video's numbers. `python desktop-lpbf/analysis/robotbuild_data/build_hud.py` rebuilds them and runs on today's BOM (it now
 > knows lines T4 and T5), but it still takes its used prices from the 2026-11-25 re-check and uses the old at-spec rule, so
