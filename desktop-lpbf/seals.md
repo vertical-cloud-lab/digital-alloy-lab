@@ -14,6 +14,20 @@ The machine has to hold two quite different states:
 - **+5 to +20 mbar of argon** for hours during a build. Here bulk leaks run outward, but O₂ and water still come in by
   permeation and back-diffusion. A closure that only the atmosphere was holding shut now has only its latches.
 
+## 2026-12-05: the door's balance springs and friction pack (decisions.md item 11)
+
+The door now carries a torsion spring at each end of its hinge axis and a friction pack at the right end, so that it stays where
+it is left once unlatched ([`decisions.md`](decisions.md) item 11; [`door_hold.md`](analysis/out/door/door_hold.md)). For the
+seal, nothing changes:
+- **The fixed, shimmed hinge stays** (the item's other half, settled by this): the cranks, springs and friction pack sit on the
+  hinge axis, which a floating hinge would move. The latches stay as drawn, set to about 0.75 kN.
+- **The springs push the shut door onto its cord with 0.09 N·m** (0.20 N·m of spring preload against gravity's 0.12 N·m
+  opening): 1.4 N at the seal's centroid, against the latches' 1.5 kN. The friction pack only resists motion, so it adds nothing
+  to a door at rest. Neither the door plate, its O-ring, the latches, their brackets nor the hinges changed, so the door-seal FEA
+  and the gland check give the same squeeze as round 6 (re-run on 2026-12-05: below and §0).
+- **The latches no longer hold the door against gravity.** A latch thrown open, by hand or by its cylinder, leaves the door shut
+  on the friction pack until something turns it.
+
 ## Round 6 (2026-11-25): the door with its latches on the door, and the rod end's weld-ins
 
 **The door** (§0 item 2; [`door_seal_fea.md`](analysis/out/seals/door_seal_fea.md)). Round 5 moved the draw latches onto

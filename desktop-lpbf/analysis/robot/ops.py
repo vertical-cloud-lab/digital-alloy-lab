@@ -310,7 +310,7 @@ class Job:
         self._step(label, t0, n0, True, extra=dict(gap_mm=round(gap, 2)))
 
     def machine(self, label, secs, state_fn=None, n=10, allow=None):
-        """The robot holds still while the machine moves (a damper lowering the door, the latch cylinders, a release). It keeps the
+        """The robot holds still while the machine moves (the door drive, the latch cylinders, a release). It keeps the
         previous frame's allowances (a part still in the fingers stays allowed)."""
         n0, t0 = len(self.frames), time.time()
         if allow is None:
@@ -587,12 +587,17 @@ def job_guard_door_close(cell: Cell, arm_x=300.0, yaw=0.0):
 
 
 DOOR_OPEN = 95.0
-DOOR_TIP = 11.6          # the door's centre of mass passes over the hinge here: past it the door falls open, short of it, shut
+# Since 2026-12-05 (decisions.md item 11) two torsion springs balance the door and a friction pack holds it (lpbf_low.DOOR_BALANCE,
+# analysis/door/door_hold.py): it stays wherever it is let go, latched or not, air on or off. Moving it takes 6-14 N at the handle
+# (1.1 N m of friction, +/-0.25 N m left over from the springs and gravity). Until then gravity opened it from shut and the open job
+# let a damper lower it; nothing in a job now waits for the door to fall or to settle.
+DOOR_PULL_DEG = 20.0     # how far the robot pulls the door by its handle; the drive takes it the rest of the way
 
 
-def job_chamber_door_open(cell: Cell, damper=True, arm_x=0.0, **kw):
-    """Latch cylinders throw the draw latches open; the robot pulls the handle 20 deg (past the balance point), lets go and backs
-    off up and away; the damper lowers the door to 95 deg."""
+def job_chamber_door_open(cell: Cell, arm_x=0.0, a1=DOOR_PULL_DEG, **kw):
+    """Latch cylinders throw the draw latches open; the robot pulls the handle along the door's arc against the friction pack
+    (15 N along the path), lets go (the door stays where it is) and backs off up and away; the door drive takes it the rest of the
+    way to 95 deg. With a1 = 95 the robot opens it all the way by itself."""
     M = cell.M
     j = Job(cell, "chamber_door_open", arm_x=arm_x, state0={"gdoor": GT})
     hname = cell.name("Door handle")
@@ -600,27 +605,30 @@ def job_chamber_door_open(cell: Cell, damper=True, arm_x=0.0, **kw):
     al = allow_of(hname, *door)
     hcen = np.array([0.0, -152.0, 95.0])                 # the handle bar's centre (Ø12 along x)
     R0 = R_of((0, 1, 0), (0, 0, 1))                      # approach +y, fingers close along z on the bar
-    j.machine("draw-latch cylinders throw both latches open", 1.5)
+    j.machine("draw-latch cylinders throw both latches open (the door stays shut: springs and friction hold it)", 1.5)
     j.goto(T_of(R0, hcen + (0, -90, 0)), "to the door handle", close=j.arm.close_for_gap(40.0))
     j.line(T_of(R0, hcen), "in round the bar", allow=al)
     j.grip(12.3, "close on the bar", allow=al)
-    a1 = 20.0
     Td = door_T(a1, M)
-    j.line(Td @ T_of(R0, hcen), f"pull the door to {a1:.0f} deg (balance {DOOR_TIP} deg)", allow=al, step_deg=1.0,
+    j.line(Td @ T_of(R0, hcen), f"pull the door to {a1:.0f} deg against its friction pack", allow=al, step_deg=1.0,
            state_fn=lambda s: ({"door": a1 * s}, None), force=tuple(Td[:3, :3] @ np.array([0, -15.0, 0])))
-    j.grip(40.0, "let go", allow=al)
+    j.grip(40.0, f"let go: the door stays at {a1:.0f} deg", allow=al)
     Tr = Td @ T_of(R0, hcen)
     Tr1 = C.Tm(Tr[:3, :3], Tr[:3, 3] - 70.0 * Tr[:3, 2])
-    j.line(Tr1, "straight off the bar (faster than the damped door follows)", allow=al, fine=False)
+    j.line(Tr1, "straight off the bar", allow=al, fine=False)
     j.line(C.Tm(Tr[:3, :3], Tr1[:3, 3] + np.array([0, -40.0, 90.0])), "up and away from the door's arc", allow=al, fine=False)
-    secs = 3.0 if damper else 0.45
-    j.machine(f"the door lowers itself to {DOOR_OPEN:.0f} deg on the damper", secs, n=15,
-              state_fn=lambda s: ({"door": a1 + (DOOR_OPEN - a1) * s}, None))
+    if a1 < DOOR_OPEN - 0.5:
+        j.machine(f"the door drive opens it the rest of the way ({a1:.0f} -> {DOOR_OPEN:.0f} deg; flow controls set a 2 s stroke)",
+                  2.0 * (DOOR_OPEN - a1) / DOOR_OPEN, n=15, state_fn=lambda s: ({"door": a1 + (DOOR_OPEN - a1) * s}, None))
     return j
 
 
 def job_chamber_door_close(cell: Cell, arm_x=0.0, a_end_=8.0, tilt=20.0, **kw):
-    """Take the door's lift lug from the front (with the door hanging open it sticks out level from the free edge), lift the door on
+    """Kept as the record of the robot's own door close (door_close_attempt.json): it failed in all 16 combinations and the lug it
+    took was dropped from the model, so it no longer runs. Since 2026-12-05 the door does not settle shut by its weight either (springs
+    and friction hold it where it is let go), so a close by the arm would have to carry it all the way to shut. The door drive closes
+    it (job_chamber_door_powered).
+    Take the door's lift lug from the front (with the door hanging open it sticks out level from the free edge), lift the door on
     it past its balance point to ~8 deg, let go: the door settles onto its seal by its own weight; the latch cylinders pull it home."""
     M = cell.M
     j = Job(cell, "chamber_door_close", arm_x=arm_x, state0={"gdoor": GT, "door": DOOR_OPEN})
@@ -658,8 +666,9 @@ def job_chamber_door_close(cell: Cell, arm_x=0.0, a_end_=8.0, tilt=20.0, **kw):
 
 
 def job_chamber_door_powered(cell: Cell, arm_x=0.0, **kw):
-    """The fix for closing: the door's rotary actuator lifts it from 95 deg to shut in 2 s while the robot waits at its stow pose over
-    the MiR (the movers check sees the door's sweep against everything, the parked arm included); then the latch cylinders."""
+    """The fix for closing: the door's rotary actuator lifts it from 95 deg to shut in 2 s, against the friction pack (it needs at most
+    1.5 N m; 2.2 N m at 0.6 MPa), while the robot waits at its stow pose over the MiR (the movers check sees the door's sweep against
+    everything, the parked arm included); then the latch cylinders."""
     j = Job(cell, "chamber_door_powered", arm_x=arm_x, state0={"gdoor": GT, "door": DOOR_OPEN})
     j.machine("the door actuator closes the door (95 -> 0 deg)", 2.0, n=24, state_fn=lambda s: ({"door": DOOR_OPEN * (1 - s)}, None))
     j.machine("latch cylinders throw both latches shut", 1.5)

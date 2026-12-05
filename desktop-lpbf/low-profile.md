@@ -170,6 +170,12 @@ All are fixed. **The current model has 0 interferences in every state and along 
 > strut item 3 asks for matters more than it did, unless the door's rotary actuator ([`robot-ops.md`](robot-ops.md)) is
 > shown to hold it unpowered. Not from the merge: see
 > [`analysis/out/audit/fold-2026-12-05/README.md`](analysis/out/audit/fold-2026-12-05/README.md) §3.
+>
+> **Fixed later on 2026-12-05 ([`decisions.md`](decisions.md) item 11):** the actuator can't hold it (it is pneumatic), and a
+> damper would only slow a falling door. A torsion spring at each end of the hinge axis now cancels gravity to within ±0.24 N·m
+> over 0–95°, and a friction pack set to 1.1 N·m holds the door wherever it is left, latched or not, with the air and power on or
+> off. Released at every 5° it moves at most 0.1° (0.34° with one spring broken). Design, the five other ways compared, the
+> springs' stresses, the pinch forces and the MuJoCo runs: [`analysis/out/door/door_hold.md`](analysis/out/door/door_hold.md).
 
 `analysis/mujoco_check.py` splits every moving part, and every fixed part near its path, into convex pieces with CoACD:
 946 geoms in 49 bodies. It loads them into MuJoCo 4.0.1 with a joint for each motion group.
@@ -259,6 +265,7 @@ From `analysis/mass_budget.py`: **263 kg in total**, about half the 490–500 kg
    - The 15 mm plate on 40 × 40 × 4 posts had its first mode at 79 Hz, against a 100 Hz target. In that mode the galvo sways in X, so floor and VLM vibration would move the beam.
    - A 25 mm plate on 60 × 60 × 5 posts, as built, reaches 133 Hz with 4.3 µm of sag. The cartridge slot leaves the plate's two front corners as free tongues that carry the peak motion. A bolt-in key across the slot, removed only for a cartridge swap, would stiffen them further.
 3. **The drop-down door slams (needs a damper).** It is self-closing up to 9.75°. Past that it free-falls and hits the open stop at 1.7 m/s at its edge (§4.2).
+   Fixed on 2026-12-05 with balance springs and a friction pack, not a damper (§4.2's note; [`decisions.md`](decisions.md) item 11).
 4. **Chamber under vacuum.**
    - The highest stresses are at the corners of the door opening and around the window bore.
    - With the lid bolted on, the peak is 9.1 MPa, a safety factor of 30 on 6061-T6. The worst case (lid off, chamber evacuated) is 42.9 MPa: a safety factor of 6.4, or 2.6 against a welded heat-affected zone.

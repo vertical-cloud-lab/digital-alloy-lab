@@ -239,6 +239,19 @@ FERRO_S = dict(body_d=16.0, body_l=35.0, nose_d=8.0, nose_l=8.0, shaft_d=5.0, ai
 
 # door draw latches (section 8): ear tip, latch bracket x span (foot) and length forward of the door, strike y span on the side faces
 LATCH_POS = dict(ear_x=146.0, bracket_x=(128.0, 146.0), bracket_len=82.0, strike_y=(-100.0, -72.0))
+# door balance (section 8; decisions.md item 11, decided 2026-12-05; analysis/door/door_hold.py): a torsion spring at each end of the
+# hinge axis and a friction pack at the right end. Spring: 302 SS (ASTM A313) wire, mean coil diameter, body turns, axial ends; the
+# preload is the wind-up at shut (set by where the fixed end's hole is clocked); the friction is set at assembly with the pack's nut.
+# x spans are for the right end (the left one is the mirror image): crank on the door's end face, spring, fixed seat or housing.
+DOOR_BALANCE = dict(wire_d=2.5, coil_D=30.0, body_turns=7.75, E_MPa=193e3, n_springs=2, preload_deg=12.3, friction_Nm=1.1,
+                    x_crank=(124.0, 130.0), x_spring=(131.0, 155.0), x_housing=(156.0, 165.0), arbor_r=11.5, shaft_r=6.0,
+                    cover_r=(17.5, 18.5), washer_r=(6.1, 11.0))
+
+
+def door_spring_rate(db=None):
+    """One spring's rate in N m/rad (Shigley eq. 10-51: k' = d^4 E / (10.8 D Na) per turn; axial ends add no active length)."""
+    db = db or DOOR_BALANCE
+    return db["wire_d"] ** 4 * db["E_MPa"] / (10.8 * db["coil_D"] * db["body_turns"]) / (2 * math.pi) / 1000.0
 # reservoir pull tab (section 7): the lid's handle fin (y -30..30, z 248..258) carried forward to y -100
 RES_TAB = dict(y=(-100.0, -30.0), z=(248.0, 258.0))
 # lift-out wall liners (section 5): sheet thickness, side-liner y span is set in build(); z bands; back split at x = +/-0.5
@@ -1201,6 +1214,58 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     # (analysis/assembly/tooling.pin_pusher), and harder than the 304 knuckles (316 on 304 galls)
     add("Hinge pins (Ø5, 17-4 PH)", comp([cyl(2.5, (x - 12.0, hy, hz), "x", 44) for x in hx]), C["steel"], 8, (0, -240, 0), mat="ss174ph", bom="G1",
         section=True)
+    # Door balance (decisions.md item 11, decided 2026-12-05; analysis/door/door_hold.py). With the latches, their brackets and
+    # actuators on it (2026-11-23) the door is 2.30 kg and its centre of mass is 5.2 mm in front of the hinge line when shut, so once
+    # unlatched gravity opens it: 0.12 N m at 0 deg, 1.57 N m at most (near 86 deg); released from shut it reached 1.89 m/s at the
+    # free edge (fold of 2026-12-05). A torsion spring at each end of the hinge axis cancels gravity to within about +/-0.25 N m over
+    # 0-95 deg, and a friction pack at the right end (1.1 N m, set at assembly) holds the door wherever it is left: latched or not,
+    # air and power on or off, and still with one spring broken. Nothing has to be switched or released for it to hold, so there is
+    # no state in which the door swings free. The door drive (cad/automation.py) and a hand or the robot on the handle (about 12 N)
+    # move it against the friction. Each end: a 6 mm 6061 crank screwed to the door's end face (after the hinge pins are in: the pins
+    # go in from the outer sides along this axis) carries an arbor inside the spring; the spring's axial ends sit in a hole in the
+    # crank and one in the fixed seat (right: the housing; left: a plate on the door drive's face); a 1 mm cover tube on the fixed
+    # side keeps fingers off the coils. Right end: a Ø12 shaft from the crank runs through the housing, flanged onto the chamber's
+    # right side face; a friction facing on each face of the housing, preloaded by two disc springs and a lock nut.
+    DB = DOOR_BALANCE
+    xc0, xc1 = DB["x_crank"]
+    xs0, xs1 = DB["x_spring"]
+    xh0, xh1 = DB["x_housing"]
+    ra, rs = DB["arbor_r"], DB["shaft_r"]
+    rw0, rw1 = DB["washer_r"]
+    ro_s, ri_s = DB["coil_D"] / 2 + DB["wire_d"] / 2, DB["coil_D"] / 2 - DB["wire_d"] / 2
+    # crank: the door's own section over z -6..26 on its end face (0.5 mm short of the chamber's front face), a web down to the axis
+    # and a Ø18 hub round it (every point of the web and hub is within 15 mm of the axis, inside the 21 mm to the chamber's front
+    # face, so it sweeps clear of the chamber)
+    crank_r = fuse([box(xc0, xc1, dy0, dy1 - 0.5, -6.0, 26.0), box(xc0, xc1, hy, dy0 + 4.0, hz, -2.0), cyl(9.0, (xc0, hy, hz), "x", xc1 - xc0)])
+    arbor_r = cyl(ra, (xc1, hy, hz), "x", xs1 - 0.6 - xc1)                               # x 130..154.4
+    shaft_r = cyl(rs, (xc1, hy, hz), "x", 176.5 - xc1)                                   # Ø12, through the housing to the nut
+    add("Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
+        comp([crank_r, crank_r.mirror("YZ").cut(cyl(3.0, (-xc1 - 1.0, hy, hz), "x", 8.0))]), C["alu"], 8, (0, -240, 0), group="door", mat="al6061", bom="G1",
+        section=True)
+    arbor_l = cyl(ra, (-xs1 + 0.6, hy, hz), "x", xs1 - 0.6 - xc1).cut(cyl(3.0, (-xs1, hy, hz), "x", xs1 - xc1 + 1.0))
+    add("Door balance shaft, right (303 SS: Ø23 arbor in the spring, Ø12 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
+        comp([fuse([arbor_r, shaft_r]), arbor_l]), C["ss"], 8, (0, -240, 0), group="door", mat="ss304", bom="G1", section=True)
+    spr = [tube(ro_s, ri_s, (xs0, hy, hz), "x", xs1 - xs0), tube(ro_s, ri_s, (-xs1, hy, hz), "x", xs1 - xs0)]
+    add(f"Door balance springs (2 x torsion spring, 302 SS wire Ø{DB['wire_d']:g}, mean Ø{DB['coil_D']:g}, {DB['body_turns']:g} turns, axial ends; "
+        f"{door_spring_rate():.2f} N m/rad each, wound {DB['preload_deg']:g} deg at shut; drawn as their envelope)", comp(spr), C["steel"], 8, (0, -240, 0),
+        mat="ss304", mass_kg=2 * 0.030, bom="G1", section=True)
+    rc0, rc1 = DB["cover_r"]
+    covers = [tube(rc1, rc0, (xs0, hy, hz), "x", xh0 - xs0), tube(rc1, rc0, (-xh0 + 0.8, hy, hz), "x", xh0 - 0.8 - xs0)]
+    add("Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay off the coils)", comp(covers), C["ss"], 8, (0, -240, 0),
+        mat="ss304", bom="G1", section=True)
+    # right housing: a block round the axis (y -148..-116, z -28..4) with a flange behind it on the chamber's right side face, under the
+    # right strike (z <= 4); bore Ø12.2 for the shaft (a flanged bronze bushing in it, not drawn)
+    hsg = fuse([box(xh0, xh1, hy - 16.0, hy + 16.0, hz - 16.0, hz + 16.0), box(xh0, xh0 + 4.0, hy + 16.0, -80.0, -18.0, 4.0)])
+    hsg = hsg.cut(cyl(rs + 0.1, (xh0 - 1.0, hy, hz), "x", xh1 - xh0 + 2.0))
+    add("Door balance housing, right (6061; the spring's fixed end in it, flanged onto the chamber's right side face with 2 x M5)", hsg, C["alu_dark"], 8,
+        (120, -240, 0), mat="al6061", bom="G1", section=True)
+    fw = [tube(rw1, rw0, (xh0 - 1.5, hy, hz), "x", 1.4), tube(rw1, rw0, (xh1 + 0.1, hy, hz), "x", 1.4)]
+    add("Door friction facings (2 x slip-clutch facing, Ø22 x Ø12.2 x 1.4, keyed to the housing, one on each face; friction about 0.25-0.4 on steel)", comp(fw),
+        C["brass"], 8, (120, -240, 0), mat="misc", mass_kg=0.002, bom="G1", section=True)
+    pack = comp([tube(rw1, rw0, (xh1 + 1.6, hy, hz), "x", 1.0), tube(12.5, rw0 + 0.1, (xh1 + 2.7, hy, hz), "x", 3.0),
+                 tube(10.5, rs, (xh1 + 5.8, hy, hz), "x", 5.2)])
+    add("Door friction pack: steel washer, 2 disc springs (Ø25 x Ø12.2) and an M12 x 1 lock nut on the right shaft, set to 1.1 N m at assembly",
+        pack, C["steel"], 8, (120, -240, 0), group="door", mat="steel", mass_kg=0.015, bom="G1", section=True)
     # draw latches (McMaster 1807A61, 800 lb, adjustable grip), mirrored onto the door (operations.md U2.2, 2026-11-23): each latch sits on a
     # bracket bolted to the front face of a door ear and points forward, so its lever is in front of the door at y -207, ahead of the
     # front-right optics post (x 180..240, y -185..-125) that hid the right latch when it was on the chamber's side face. The strike moved

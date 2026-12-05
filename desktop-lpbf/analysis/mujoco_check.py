@@ -7,8 +7,9 @@
    (interference.py), which is the authority on interference.
 2. Dynamics. Each axis is driven through a realistic move by a stiff position servo under gravity; the peak
    actuator force or torque is reported (servo and screw sizing).
-3. Door drop. The 15 mm drop-down door is released at the closed position and falls onto its 95 degree stop:
-   peak hinge-stop torque and impact speed, to size a damper.
+3. Door release. The 15 mm drop-down door is let go with no actuator: once with nothing holding it (how the 2026-12-05 fold
+   found it: it falls onto its 95 degree stop) and at every 5 degrees from 0 to 95 as drawn, with the two balance springs and
+   the friction pack (lpbf_low.DOOR_BALANCE, decisions.md item 11; analysis/door/door_hold.py has the design and its fault cases).
 4. VLM transit. The three modules (masses and centres of mass from mass_budget.py) stand on rubber feet on a
    tray that is accelerated vertically and horizontally; foot lift-off and sliding are checked.
 
@@ -129,7 +130,12 @@ def build_mjcf(parts, groups):
         m = M.MOTION[g]
         lo, hi = (math.radians(m["lo"]), math.radians(m["hi"])) if g == "door" else (m["lo"] / 1000, m["hi"] / 1000)
         gg = "".join(x for i, p in enumerate(parts) if p.group == g for x in geoms.get(i, []))
-        bodies.append(f'<body name="{g}"><joint name="j_{g}" {jdef[g]} range="{lo:.5f} {hi:.5f}" limited="true" damping="0.5" armature="0.001"/>{gg}</body>')
+        extra = ""
+        if g == "door":      # the balance springs (closing torque k (q + preload)) and the friction pack, as drawn (lpbf_low section 8)
+            db = M.DOOR_BALANCE
+            extra = (f' stiffness="{db["n_springs"] * M.door_spring_rate(db):.4f}" springref="{-math.radians(db["preload_deg"]):.5f}"'
+                     f' frictionloss="{db["friction_Nm"]:.3f}"')
+        bodies.append(f'<body name="{g}"><joint name="j_{g}" {jdef[g]} range="{lo:.5f} {hi:.5f}" limited="true" damping="0.5" armature="0.001"{extra}/>{gg}</body>')
         kp = 2.0e5 if g != "door" else 2.0e2
         acts.append(f'<position name="a_{g}" joint="j_{g}" kp="{kp}" kv="{2 * math.sqrt(kp) * 0.5:.1f}" ctrllimited="false"/>')
     xml = f"""<mujoco model="desktop_lpbf_low">
@@ -223,35 +229,59 @@ def dynamics(model, data, groups):
 
 
 def door_drop(model, data):
-    """Release the door at 0 deg with no actuator: it swings onto the 95 deg limit."""
-    mujoco.mj_resetData(model, data)
+    """Let the door go with no actuator. First with nothing holding it (springs and friction off, as the 2026-12-05 fold found it):
+    it falls onto its 95 deg stop. Then as drawn, with the balance springs and the friction pack at the bottom of its set band
+    (DOOR_BALANCE friction_Nm - 0.15), released at every 5 deg from 0 to 95: how far it moves and how fast."""
     jid = model.joint("j_door").id
-    model.actuator_gainprm[model.actuator("a_door").id, 0] = 0.0
-    model.actuator_biasprm[model.actuator("a_door").id, :3] = 0.0
-    # angle at which gravity stops holding the door shut (CoM passes over the hinge axis)
+    dof, qadr = model.jnt_dofadr[jid], model.jnt_qposadr[jid]
+    aid = model.actuator("a_door").id
+    model.actuator_gainprm[aid, 0] = 0.0
+    model.actuator_biasprm[aid, :3] = 0.0
+    k_drawn, f_drawn = float(model.jnt_stiffness[jid]), float(model.dof_frictionloss[dof])
+    model.dof_damping[dof] = 0.0
+    # angle at which gravity alone stops holding the door shut (its centre of mass passes over the hinge axis)
+    model.jnt_stiffness[jid] = 0.0
     tip = None
     for deg in np.arange(0.0, 60.0, 0.25):
         mujoco.mj_resetData(model, data)
-        data.qpos[model.jnt_qposadr[jid]] = math.radians(deg)
+        data.qpos[qadr] = math.radians(deg)
         mujoco.mj_forward(model, data)
-        if -data.qfrc_bias[model.jnt_dofadr[jid]] > 0:
+        if -data.qfrc_bias[dof] > 0:
             tip = float(deg)
             break
-    mujoco.mj_resetData(model, data)
-    data.qpos[model.jnt_qposadr[jid]] = math.radians((tip or 0.0) + 1.0)
-    peak_w, peak_lim, t_hit = 0.0, 0.0, None
-    model.dof_damping[model.jnt_dofadr[jid]] = 0.0
-    for k in range(int(2.0 / model.opt.timestep)):
-        mujoco.mj_step(model, data)
-        w = abs(data.qvel[model.jnt_dofadr[jid]])
-        peak_w = max(peak_w, w)
-        lim = abs(data.qfrc_constraint[model.jnt_dofadr[jid]])
-        if lim > peak_lim:
-            peak_lim, t_hit = lim, k * model.opt.timestep
+
+    def run(start_deg, k, f, t_end=2.0):
+        model.jnt_stiffness[jid] = k
+        model.dof_frictionloss[dof] = f
+        mujoco.mj_resetData(model, data)
+        data.qpos[qadr] = math.radians(start_deg)
+        peak_w, peak_lim, t_hit, qmin, qmax = 0.0, 0.0, None, start_deg, start_deg
+        for k_ in range(int(t_end / model.opt.timestep)):
+            mujoco.mj_step(model, data)
+            peak_w = max(peak_w, abs(data.qvel[dof]))
+            q = math.degrees(data.qpos[qadr])
+            qmin, qmax = min(qmin, q), max(qmax, q)
+            lim = 0.0
+            for e in range(data.nefc):
+                if data.efc_type[e] == mujoco.mjtConstraint.mjCNSTR_LIMIT_JOINT and data.efc_id[e] == jid:
+                    lim = abs(float(data.efc_force[e]))
+            if lim > peak_lim:
+                peak_lim, t_hit = lim, k_ * model.opt.timestep
+        return dict(start_deg=start_deg, end_deg=round(math.degrees(data.qpos[qadr]), 2), moved_deg=round(max(qmax - start_deg, start_deg - qmin), 2),
+                    peak_speed_rad_s=round(peak_w, 3), tip_speed_m_s=round(peak_w * 0.128, 3), peak_stop_torque_Nm=round(peak_lim, 1),
+                    t_s=round(t_hit or 0, 3))
+
+    free = run((tip or 0.0) + 1.0, 0.0, 0.0)
+    f_low = max(f_drawn - 0.15, 0.0)
+    held = [run(float(a), k_drawn, f_low) for a in np.arange(0.0, 95.01, 5.0)]
     body = model.body("door")
-    return dict(self_closing_until_deg=tip, door_mass_kg=round(float(model.body_subtreemass[body.id]), 3), peak_speed_rad_s=round(peak_w, 2),
-                tip_speed_m_s=round(peak_w * 0.125, 2), peak_stop_torque_Nm=round(peak_lim, 1), t_s=round(t_hit or 0, 3),
-                note="contacts off, hinge friction and damping zero (worst case); MuJoCo's soft joint limit stands in for a hard stop, so the stop torque depends on its stiffness")
+    model.jnt_stiffness[jid], model.dof_frictionloss[dof] = k_drawn, f_drawn
+    return dict(self_closing_until_deg=tip, door_mass_kg=round(float(model.body_subtreemass[body.id]), 3), peak_speed_rad_s=free["peak_speed_rad_s"],
+                tip_speed_m_s=round(free["peak_speed_rad_s"] * 0.128, 2), peak_stop_torque_Nm=free["peak_stop_torque_Nm"], t_s=free["t_s"],
+                balance=dict(springs_Nm_per_rad=round(k_drawn, 4), preload_deg=M.DOOR_BALANCE["preload_deg"], friction_Nm=round(f_low, 3),
+                             releases=held, max_moved_deg=max(r["moved_deg"] for r in held), max_tip_speed_m_s=max(r["tip_speed_m_s"] for r in held)),
+                note="contacts off, hinge damping zero; MuJoCo's soft joint limit stands in for the hard stop and the seal, so the stop torque "
+                     "depends on its stiffness; the free edge is 128 mm from the hinge axis")
 
 
 def transit(mass_rows, accel=((0, 0, 3.0), (0, 0, -3.0), (2.0, 0, 0), (0, 2.0, 0), (2.0, 2.0, -3.0), (4.0, 0, 0), (0, 4.0, 0), (0, 6.0, 0)), mu=0.5):
@@ -355,10 +385,14 @@ def write_md(r):
     for g, d in r["dynamics"].items():
         L.append(f"| {g} | {d['moving_mass_kg']} | {d['move']} | {d['peak']} {d['unit']} | {d['hold_at_end']} {d['unit']} |")
     d = r["door_drop"]
-    L += ["", "## 3. Door released at the closed position", "",
-          f"Gravity holds the unlatched door shut until it is pulled past {d['self_closing_until_deg']}° (its centre of mass is behind the hinge). Released just past that, the "
+    b = d["balance"]
+    L += ["", "## 3. Door let go with no actuator", "",
+          f"With nothing holding it, gravity opens the unlatched door from {d['self_closing_until_deg']}° on: released there, the "
           f"door ({d['door_mass_kg']} kg) reaches a peak angular speed {d['peak_speed_rad_s']} rad/s (free edge {d['tip_speed_m_s']} m/s); "
-          f"peak stop torque {d['peak_stop_torque_Nm']} N·m at t = {d['t_s']} s. {d['note']}.", "",
+          f"peak stop torque {d['peak_stop_torque_Nm']} N·m at t = {d['t_s']} s. As drawn (decisions.md item 11), two balance springs "
+          f"({b['springs_Nm_per_rad']} N·m/rad together, wound {b['preload_deg']}° at shut) and the friction pack (taken at the bottom of its "
+          f"set band, {b['friction_Nm']} N·m) hold it: released at every 5° from 0 to 95° it moves at most {b['max_moved_deg']}° and its free edge "
+          f"at most {b['max_tip_speed_m_s']} m/s. {d['note']}.", "",
           "## 4. VLM tray transit (assumed accelerations; no Kardex/Modula figure was available)", "",
           "Each case: a smooth (sin²) 0.3 s acceleration pulse with the peak shown, a matching braking pulse, then 0.3 s still; rubber feet, friction 0.5.", "",
           "| Tray acceleration (m/s²) | Module | Slide (mm) | Tilt (°) | Min. feet in contact |", "|---|---|---|---|---|"]

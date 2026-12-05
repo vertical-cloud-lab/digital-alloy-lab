@@ -267,6 +267,14 @@ def catalogue(module="M50"):
                                                                                    "Door handle"], path=[(0, 0, 0), (0, -200, 0)], minutes=8,
               note="hinge and latch screws are not drawn"),
         place("Hinge pins slid in along x", ["Hinge pins"], path=[(0, 0, 0), (-160, 0, 0)], minutes=2),
+        # decisions.md item 11 (2026-12-05): the door's balance goes on after the pins, which go in from the outer sides along the axis
+        place("Door balance, slid on along the hinge axis from each end: cranks screwed and doweled to the door's end faces, the right shaft "
+              "and the left arbor, springs (fixed ends in the right housing and the left seat), covers, the right housing on the chamber's "
+              "right side face, its facings, disc springs and lock nut; then set the friction to 1.1 N m (6.6-13.7 N to start the door "
+              "at its handle) and check the door stays put at 10, 45 and 90 deg",
+              ["Door balance cranks", "Door balance shaft", "Door balance springs", "Door balance spring covers", "Door balance housing",
+               "Door friction facings", "Door friction pack"], path=None, minutes=20,
+              note="each side's parts are one compound in the model (left and right together), so there is no path check"),
         place("Optics bridge posts on the base plate", ["Optics bridge posts"], minutes=4),
         screws("Optics-post base screws, 2 x M6 up into each post from under the base plate", "bridge_base", 8),
         place("Optics bridge onto the posts", ["Optics bridge ("], minutes=3),

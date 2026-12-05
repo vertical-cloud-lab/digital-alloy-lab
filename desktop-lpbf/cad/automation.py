@@ -9,10 +9,11 @@ the liners' screw slots, the overflow path) are not drawn here: robot-ops.md lis
 
 Drawn here (every part tagged "automation"):
   1. a bar handle on the sliding laser-guard door (it had none);
-  2. a drive on the chamber door's hinge axis, keyed to a disc on the door: a small pneumatic rotary actuator that opens the door
-     to 95 deg and closes it, at a speed its flow controls set (the robot can pull the door open, but no arm path lifts it shut
-     from 95 deg past the guard's frame: analysis/robot/ops.py). A one-way damper in the same place is the passive alternative,
-     if a person closes the door;
+  2. a drive on the chamber door's hinge axis, keyed into the left crank of the door's balance (lpbf_low section 8): a small
+     pneumatic rotary actuator that opens the door to 95 deg and closes it, at a speed its flow controls set (the robot can pull
+     the door open, but no arm path lifts it shut from 95 deg past the guard's frame: analysis/robot/ops.py). Since 2026-12-05
+     the balance's springs and friction pack hold the door wherever it stops (decisions.md item 11), so the drive only moves it;
+     the one-way damper that was the passive alternative is dropped;
   3. a compact air cylinder above each draw latch that throws the latch's lever, so the over-centre draw latches (3.56 kN
      rated, set to >= 0.4 kN) close and open without a hand; since 2026-11-23 the latches and their cylinders ride on brackets
      on the door's ears (lpbf_low section 8), so they move with the door;
@@ -49,22 +50,28 @@ def add_features(add, M, module):
     add("Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)", comp(so + [bar]), C["anod"], 12, (0, -260, 0),
         group="gdoor", mat="al6061", bom="RA1", tags=tag)
 
-    # ---------------------------------------------------------------- 2. door damper
+    # ---------------------------------------------------------------- 2. door drive
     hy, hz = M.DOOR_HINGE
-    # a rotary actuator (or the McMaster 6597K124 one-way damper, 2.0 +/- 0.4 N m, 47 x 47 x 42 mm; the door's gravity torque peaks
-    # at 0.94 N m) outboard of the chamber's left side face, coaxial with the hinge; a Ø6 shaft runs in from it to a disc screwed to the door's
-    # left edge (shaft and disc turn with the door about their own axis, so they sweep nothing). Its bracket is a 4 mm plate behind it,
-    # flanged onto the chamber's left side face, below the left latch actuator (z <= 4)
+    # a pneumatic rotary actuator outboard of the chamber's left side face, coaxial with the hinge; a Ø6 shaft runs in from it, through
+    # the left balance spring's arbor, into the hub of the left balance crank on the door's end face (lpbf_low section 8). Shaft and crank
+    # hub turn with the door about their own axis, so they sweep nothing. Its bracket is a 4 mm plate behind it, flanged onto the
+    # chamber's left side face, below the left latch actuator (z <= 4). Since 2026-12-05 (decisions.md item 11) the door is balanced by
+    # two torsion springs and held by a 1.1 N m friction pack (analysis/door/door_hold.py), so the drive does not hold the door: it moves
+    # it against the friction (at most about 1.4 N m needed, so 0.6 MPa at the actuator; 1.8 N m at 0.5 MPa, 2.2 at 0.6).
+    # The one-way damper it replaced (McMaster 6597K124) would only slow a falling door.
     dmp = box(-200.0, -158.0, hy - 23.5, hy + 23.5, hz - 23.5, hz + 23.5)
-    add("Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (~1.8 N m at 0.5 MPa, stroke set to 95 deg, "
-        "meter-out flow controls; envelope 47 x 47 x 42 mm). Passive alternative: McMaster 6597K124 one-way damper, same envelope",
+    add("Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, "
+        "meter-out flow controls; envelope 47 x 47 x 42 mm)",
         dmp, C["black"], 8, (-120, -240, 0), mat="misc", mass_kg=0.3, bom="RA2", tags=tag)
+    seat = box(-158.0, -155.2, hy - 18.0, hy + 18.0, hz - 18.0, hz + 18.0).cut(cyl(4.0, (-159.0, hy, hz), "x", 5.0))
+    add("Door balance spring seat, left (6061, 2.8 mm plate screwed to the door drive's face; the left spring's fixed end and its cover in it)", seat,
+        C["alu_dark"], 8, (-120, -240, 0), mat="al6061", bom="G1", tags=tag)
     bracket = fuse([box(-200.0, -156.0, hy + 23.5, hy + 27.5, -32.0, 4.0), box(-160.0, -156.0, hy + 27.5, -80.0, -18.0, 4.0)])
     add("Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)", bracket, C["alu_dark"], 8, (-120, -240, 0), mat="al6061",
         bom="RA2", tags=tag)
-    disc = fuse([cyl(8.0, (-128.0, hy, hz), "x", 3.9), cyl(3.0, (-158.0, hy, hz), "x", 30.0)])
-    add("Door drive shaft and disc (Ø6 D-shaft keyed into a 6061 disc screwed to the door's left edge)", disc, C["alu"], 8, (0, -240, 0),
-        group="door", mat="al6061", bom="RA2", tags=tag)
+    shaft = cyl(3.0, (-158.0, hy, hz), "x", 34.0)
+    add("Door drive shaft (Ø6 D-shaft keyed into the left balance crank's hub)", shaft, C["steel"], 8, (0, -240, 0),
+        group="door", mat="steel", bom="RA2", tags=tag)
 
     # ---------------------------------------------------------------- 3. latch actuators
     # since 2026-11-23 the latches sit on brackets on the door's ears, pointing forward (lpbf_low section 8: the right one was behind the

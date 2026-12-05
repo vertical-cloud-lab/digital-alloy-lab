@@ -53,7 +53,8 @@ outputs, `analysis/robot/robot_ops.py` and `analysis/out/robot/robot_ops_*.json`
 | [`analysis/robot/eoat.py`](analysis/robot/eoat.py) | the robot's tools: plate fingers, straight caps, vacuum wand with grip fin |
 | [`cad/automation.py`](cad/automation.py) | the machine's robot features, added to `lpbf_low.build()` by one hook line |
 | [`analysis/robot/automation_check.py`](analysis/robot/automation_check.py) | interference sweep of those features ([`automation_interference.md`](analysis/out/robot/automation_interference.md)) |
-| [`analysis/robot/door_mj.py`](analysis/robot/door_mj.py) | the chamber door's own motion in MuJoCo ([`door_mj.json`](analysis/out/robot/door_mj.json)) |
+| [`analysis/robot/door_mj.py`](analysis/robot/door_mj.py) | the chamber door's own motion in MuJoCo ([`door_mj.json`](analysis/out/robot/door_mj.json)): what the robot's door jobs rely on |
+| [`analysis/door/door_hold.py`](analysis/door/door_hold.py) | what holds the door (decisions.md item 11): the springs and friction pack, six ways compared, faults, pinch ([`door_hold.md`](analysis/out/door/door_hold.md)) |
 | [`analysis/out/robot/ops.md`](analysis/out/robot/ops.md), [`ops.json`](analysis/out/robot/ops.json) | results of the final run, every step of every job |
 | [`robot-tooling.csv`](robot-tooling.csv) | robot-side tools and machine-side parts, with prices and sources |
 
@@ -403,7 +404,7 @@ handle to the guard's panels (6.0 mm at 494 mm of travel).
 | Feature | Why | Product |
 |---|---|---|
 | Guard-door handle: Ø12 × 130 bar on two Ø10 standoffs at the door's left end | the door had nothing to hold | ours |
-| Door drive: rotary actuator on the hinge axis, with its bracket and a drive disc keyed to the door | no arm path lifts the door shut from 95° (below); the actuator opens and closes it, its flow controls set the speed | SMC CRQ2 size 20 class (~1.8 N·m at 0.5 MPa), stroke set to 95°; envelope 47 × 47 × 42 mm. Passive alternative in the same place: McMaster 6597K124 one-way damper (2.0 N·m, $71.70) if a person closes the door |
+| Door drive: rotary actuator on the hinge axis, with its bracket and a shaft keyed into the left balance crank (the disc keyed to the door until 2026-12-05) | no arm path lifts the door shut from 95° (below); the actuator opens and closes it, its flow controls set the speed. Since 2026-12-05 it turns the door against the balance's friction pack, which holds the door wherever it stops ([`decisions.md`](decisions.md) item 11) | SMC CRQ2 size 20 class (1.8 N·m at 0.5 MPa), supplied at 0.6 MPa (2.2 N·m against at most 1.5 N·m needed: [`door_hold.md`](analysis/out/door/door_hold.md)), stroke set to 95°; envelope 47 × 47 × 42 mm. The one-way damper that was the passive alternative (McMaster 6597K124) is dropped: it only slowed a falling door |
 | Draw-latch actuators: a Ø20 compact cylinder above each 1807A61 draw latch, on the latch's bracket on the door (since 2026-11-23) | throw the over-centre latches, so the 1.4 kN squeeze never goes through the arm; the latches still hold with the air off | SMC CQ2/CJ2 20 mm class, 157 N at 0.5 MPa; D-M9B switch ($37.10) for latch-closed. Catalogue alternative: DESTACO 8051 pull-action pneumatic latch (holds 2,669 N; $429.99, search snippet) |
 | Wing heads on the drawer's two quarter-turn studs | the fingers drive the wing and the wrist turns it 90°: about 0.34 N·m for the 179 N each cam pulls, 26 N at the wing's end | ours; the quarter-turn latch itself is still an envelope (seals.md: no catalogue part fits) |
 | Blade-cartridge grip fin, 4 mm, on the holder's front end | the lips of the plate fingers take it | ours |
@@ -440,7 +441,7 @@ random poses; `max_force()` uses it. Numbers from before the fix (the earlier no
 | Job | Force the job needs | Arm can push there (to its first joint limit) | Peak torque | MiR250 tips at (factor) | Notes |
 |---|---|---|---|---|---|
 | Guard door | 30 N along the rail (assumed: lock released, rollers) | 217 N | 27.8 % | 741 N about -x (24.72×) |  |
-| Chamber door open | ~15 N on the handle to 20°, then the drive | 407 N | 27.8 % | 476 N about +y (31.7×) |  |
+| Chamber door open | ~15 N on the handle to 20°, then the drive (since 2026-12-05 the friction pack needs 6.6–13.7 N there) | 407 N | 27.8 % | 476 N about +y (31.7×) |  |
 | Drawer | 20 N O-ring breakaway; 0.34 N·m per wing (26 N at its end) | 622 N | 21.3 % | 467 N about +y (23.33×) | wrist 3 limit 56 N·m |
 | Reservoir | 40 N over three detents | 339 N | 32.7 % | 401 N about +y (10.04×) | grip ≥ 67 N on the 8 mm fin at μ 0.3 (2F-85: 20–235 N) |
 | Blade cartridge | 40 N over two ball plungers | 354 N | 25.1 % | 495 N about +y (12.36×) | as the reservoir |
@@ -451,11 +452,19 @@ The plate needs ~5 N to lift once the drawbar's release cylinder holds the balls
 
 ## The chamber door in MuJoCo (`door_mj.py`)
 
-The door group weighs 1.455 kg with its centre of mass 12 mm behind the hinge line, so it balances at **10.8°**: short of that it
-falls shut, past it it falls open; gravity's torque peaks at 0.94 N·m. Released at 20°:
-- **no damper:** it reaches its 95° stop in 0.27 s, the handle at 1.56 m/s (the earlier note's 1.7 m/s);
-- **with the McMaster 6597K124 damper** (2.0 N·m, taken as linear at 20 rpm: 0.955 N·m·s/rad, an assumption): 2.49 s, 0.11 m/s;
-- **closing**, released at 8°: it falls onto its cord in 0.19 s at 0.21 m/s at the handle.
+**Since 2026-12-05** ([`decisions.md`](decisions.md) item 11; [`door_hold.md`](analysis/out/door/door_hold.md)): the door group is
+2.51 kg with its centre of mass 4.7 mm in front of the hinge line, so with nothing holding it gravity opens it from shut (up to
+1.57 N·m, near 86°; 2.0 m/s at the free edge by 95°). Two torsion springs on the hinge axis (0.956 N·m/rad together, wound 12.3° at
+shut) cancel gravity to ±0.24 N·m, and a friction pack set to 1.1 N·m holds the door wherever it stops. `door_mj.py` now runs what
+the robot's door jobs rely on, friction at the bottom of its band (0.95 N·m) where the door must hold and at the top (1.25) where
+the drive must move it:
+- **let go at 20°** (`chamber_door_open`): it moves 0.04° and stays;
+- **the drive opens it from shut and closes it from 95°** in 2.05 s each, at the flow controls' speed, needing 1.0–1.5 N·m mid-stroke
+  of the 2.16 N·m the CRQ2 size 20 gives at 0.6 MPa (`chamber_door_powered`);
+- **the air lost at 50° while closing:** the door stops at 49.9°.
+
+Until 2026-12-05 the door (then 1.455 kg, centre of mass 12 mm behind the hinge line) balanced at 10.8°, fell open past it, and this
+script sized the McMaster 6597K124 one-way damper for the fall (2.49 s to 95° from 20°, 0.11 m/s at the handle). The damper is dropped.
 
 ## Registration and capture windows
 
