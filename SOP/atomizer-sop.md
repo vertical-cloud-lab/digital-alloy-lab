@@ -12,7 +12,8 @@ Printable copy: [`atomizer-sop.pdf`](atomizer-sop.pdf)
     - `SCREEN` is the touchscreen (Figures 3 and 4).
     - **Vacuum Pump** and **Gas Wash** are on both. Press the one the step names.
 - Most buttons are on/off switches: press once for on, again for off. A keypad key's light is on
-  while the key is on.
+  while the key is on. **Turn on** and **turn off** mean: check the button first and press it only
+  if it isn't already in that state. **Press** means press it once.
 - Pressures are as the screens show them, relative to the room. About −850 mbar is as low as the
   chamber goes here; 150 mbar is the working over-pressure.
 - If the machine does something this SOP doesn't cover and it isn't in
@@ -77,13 +78,41 @@ shows above them: Temp −, Temp +, Prog −, Prog +, Prog. Setup.*
 
 *Figure 6. Heat exchanger.*
 
-## 4. Configure the Ultrasonic Tower
+## 4. Load the Furnace
+
+Do this before the ultrasonic stack goes in: the graphite nut under the crucible is reached
+through the chamber door.
+
+1. Nozzle: look for light through the bore and lift any globs off the outlet with tweezers. If it
+   is closed, drill it out by hand. Graphite 0.5 mm is standard; use 0.7 mm for Al-Si-Mg or alloys
+   that clog.
+2. Crucible: boron-nitride coated, a thin coat sprayed the night before, dry.
+3. Rebuild: nozzle in its holder, white side up; crucible snug but never forced (graphite cracks);
+   graphite seal, bottom insulation, crucible into the coil, graphite nut on from below. Line the
+   crucible's thermocouple hole up with the thermocouple at the back right.
+4. Line the side insulation's hole up with the thermocouple port, and bend the thermocouple close
+   to the crucible (Figure 7). Push the top insulation ring in so its rim doesn't catch the silica
+   insulation.
+5. Sealing rod: the tip must be clean and smooth. Stand it on the nozzle, swing the arm down and
+   put the safety pin in. If the rod is up, press `KEYPAD` **Sealing Rod** to lower it onto the
+   nozzle.
+6. Splash disc in the collection cup's top flange; cup clamped on with its valve open
+   (Figure 9); catch bowl in the chamber (Figure 8).
+7. Charge: clean it with IPA and weigh it. At most 20 mm across; 250–300 g for Al.
+8. Clean the furnace seal and the surface it touches with IPA. Close the lid and adjust the latch
+   until nothing hisses.
+
+![Figure 7. Furnace with the lid open.](img/fig7-furnace-top.jpg)
+
+*Figure 7. Furnace with the lid open.*
+
+## 5. Configure the Ultrasonic Tower
 
 Pick the booster to suit the plate:
 
 | Booster | Plate | Powder | Scan reads |
 | --- | --- | --- | --- |
-| 1:1.5 (amplifying) | Carbon fibre (the only booster it works on; it cracks metal plates) | Coarsest, easiest | about 40,100 Hz |
+| 1:1.5 (amplifying) | Carbon fibre. Carbon fibre works only on this booster, and this booster cracks metal plates | Coarsest, easiest | about 40,100 Hz |
 | 1:1 | Metal (Mo) | Middle | 40,000–40,200 Hz |
 | 1.5:1 (reverse) | Mo only (carbon fibre drips and doesn't atomize) | Finest | about 39,600 Hz |
 
@@ -102,67 +131,41 @@ Pick the booster to suit the plate:
 7. `SCREEN`: turn on **Transducer Cooling**, then press **Ultrasonic Scan**. You need one peak
    between **39,500 and 40,500 Hz** (table above). If not, take the stack apart, clean it and
    re-torque.
-8. Put the protective plate inside the atomizer.
+8. Put the splash plate (protective plate) inside the atomizer.
 9. Put the seal over the lower sonotrode and onto the housing flange. Insert the lower sonotrode
    into the atomizer and hand-tighten the seal clamp.
 10. Hand-twist the double-threaded connector all the way into the lower sonotrode.
 11. Slide the plate onto the connector. Check for flat, gap-free contact with the lower sonotrode.
 12. Hand-twist on the upper sonotrode.
 13. Torque the upper sonotrode to the lower one at **50 N·m** (two 17 mm wrenches).
-14. Turn the plate perpendicular to the door it is mounted on (Figure 7).
+14. Turn the plate perpendicular to the door it is mounted on (Figure 8).
 15. Set the height with the Mo gauge plate so the plate sits between the Sharpie lines on the upper
     sonotrode. Write down the setting.
-16. Scan again, then wet-test with a few drops of IPA: the whole plate should atomize. If only half
-    of it does, the plate is cracked: replace it.
+16. Scan again. Then wet-test: put a few drops of IPA on the plate, turn on `SCREEN`
+    **Ultrasonic Start**, and watch. The whole plate should atomize; if only half of it does, the
+    plate is cracked: replace it. Turn off **Ultrasonic Start**.
 17. With the door open, check that the stream will land high on the plate and centred, clear of the
     upper sonotrode. For copper on a W-coated plate, aim at the tip.
 18. `SCREEN`: turn off **Transducer Cooling**. Wipe the seals with IPA and close the door.
 
-![Figure 7. Atomizing chamber, door open.](img/fig7-atomizing-chamber.jpg)
+![Figure 8. Atomizing chamber, door open.](img/fig8-atomizing-chamber.jpg)
 
-*Figure 7. Atomizing chamber with the door open.*
-
-## 5. Load the Furnace
-
-If the furnace needs rebuilding, do it before the ultrasonic stack goes in: the graphite nut under
-the crucible is reached through the chamber door.
-
-1. Nozzle: look for light through the bore and lift any globs off the outlet with tweezers. If it
-   is closed, drill it out by hand. Graphite 0.5 mm is standard; use 0.7 mm for Al-Si-Mg or alloys
-   that clog.
-2. Crucible: boron-nitride coated, a thin coat sprayed the night before, dry.
-3. Rebuild: nozzle in its holder, white side up; crucible snug but never forced (graphite cracks);
-   graphite seal, bottom insulation, crucible into the coil, graphite nut on from below. Line the
-   crucible's thermocouple hole up with the thermocouple at the back right.
-4. Line the side insulation's hole up with the thermocouple port, and bend the thermocouple close
-   to the crucible (Figure 8). Push the top insulation ring in so its rim doesn't catch the silica
-   insulation.
-5. Sealing rod: the tip must be clean and smooth. Stand it on the nozzle, swing the arm down, put
-   the safety pin in, and press `KEYPAD` **Sealing Rod** so the rod is down.
-6. Splash disc in the container's top flange; collection cup clamped on with its valve open
-   (Figure 9); catch bowl in the chamber (Figure 7).
-7. Charge: clean it with IPA and weigh it. At most 20 mm across; 250–300 g for Al.
-8. Clean the furnace seal and the surface it touches with IPA. Close the lid and adjust the latch
-   until nothing hisses.
-
-![Figure 8. Furnace with the lid open.](img/fig8-furnace-top.jpg)
-
-*Figure 8. Furnace with the lid open.*
+*Figure 8. Atomizing chamber with the door open.*
 
 ## 6. Atomizer Trial
 
 Start with the material loaded, the ultrasonic tower in, and the chamber and furnace closed.
-`KEYPAD` **Prog. Setup** (fifth blank key): check Melting Pressure is just below 150 mbar,
-Graining Pressure 0.19 bar and Turbo 1.5 bar.
+`KEYPAD` **Prog. Setup** (fifth blank key): check Melting Pressure is just below 0.15 bar (the
+chamber's 150 mbar), Graining Pressure 0.19 bar and Turbo 1.5 bar.
 
 ### Cold purge
 
 1. `KEYPAD`: check that the green light on **Generator Stop** is on. If it isn't, flip the red
    rocker switch down, then up (Figure 1).
 2. `SCREEN`: turn on **Pressure Control**.
-3. `KEYPAD`: press **Vacuum Pump**.
+3. `KEYPAD`: turn on **Vacuum Pump**.
 4. `KEYPAD`: press **Gas Wash**. The furnace runs 5 purge cycles. Wait for it to finish.
-5. `KEYPAD`: press **Melting Pressure**.
+5. `KEYPAD`: turn on **Melting Pressure**.
 6. `SCREEN`: turn off **Pressure Control**.
 7. `SCREEN`: turn on **Vacuum Pump** and **Vacuum Valve**. Wait until Chamber Pressure stops
    falling, at about −850 mbar.
@@ -171,8 +174,8 @@ Graining Pressure 0.19 bar and Turbo 1.5 bar.
 9. `SCREEN`: turn on **Vacuum Pump** and **Vacuum Valve** again. Wait for about −850 mbar.
 10. `SCREEN`: turn off **Vacuum Valve** and **Vacuum Pump**. Turn on **Pressure Control** and wait
     for 150 mbar.
-11. Heat exchanger: turn the red switch ON (Figure 6). Open the chilled-water valves to about
-    **30°**. Wait until the `KEYPAD` warning "Cooling water flow low" goes away.
+11. Heat exchanger: turn the red switch ON (Figure 6). Open the chilled-water valves further, from
+    20° to about **30°**. Wait until the `KEYPAD` warning "Cooling water flow low" goes away.
 12. Put on hearing protection.
 
 ### 250 °C wash
@@ -180,9 +183,9 @@ Graining Pressure 0.19 bar and Turbo 1.5 bar.
 13. `KEYPAD`: set the setpoint to **250 °C** with **Temp −** (Figure 2). Do this before Generator
     Start: the setpoint keeps the last run's value.
 14. `KEYPAD`: press **Generator Start**. Heating begins. Wait for 250 °C.
-15. `KEYPAD`: if the **Melting Pressure** light is on, press it to turn it off. Press
-    **Vacuum Pump**, then **Gas Wash**. Leave the chamber's Pressure Control on.
-16. When the Gas Wash finishes: `KEYPAD` press **Melting Pressure**.
+15. `KEYPAD`: turn off **Melting Pressure**. Turn on **Vacuum Pump**, then press **Gas Wash**.
+    Leave the chamber's Pressure Control on.
+16. When the Gas Wash finishes: `KEYPAD` turn on **Melting Pressure**.
 17. `SCREEN`: turn off **Pressure Control**. Turn on **Vacuum Pump** and **Vacuum Valve**. Wait
     for about −850 mbar.
 18. `SCREEN`: turn off **Vacuum Valve** and **Vacuum Pump**. Turn on **Pressure Control** and wait
@@ -191,9 +194,9 @@ Graining Pressure 0.19 bar and Turbo 1.5 bar.
 ### 500 °C wash
 
 19. `KEYPAD`: set **500 °C** (**Temp +**). Wait for it.
-20. `KEYPAD`: if the **Melting Pressure** light is on, press it to turn it off. Press
-    **Vacuum Pump**, then **Gas Wash**.
-21. When the Gas Wash finishes: `KEYPAD` press **Melting Pressure**.
+20. `KEYPAD`: turn off **Melting Pressure**. Turn on **Vacuum Pump**, then press **Gas Wash**.
+    Leave the chamber's Pressure Control on.
+21. When the Gas Wash finishes: `KEYPAD` turn on **Melting Pressure**.
 22. `SCREEN`: turn off **Pressure Control**. Turn on **Vacuum Pump** and **Vacuum Valve**. Wait
     for about −850 mbar.
 23. `SCREEN`: turn off **Vacuum Valve** and **Vacuum Pump**. Turn on **Pressure Control** and wait
@@ -204,8 +207,8 @@ Graining Pressure 0.19 bar and Turbo 1.5 bar.
 ### Melt
 
 25. `KEYPAD`: set **840 °C**. (Copper: see [Copper Alloys](#9-copper-alloys-nab-630-bronze).)
-26. When the rods start to sink, lower the setpoint to **800 °C**. Signs of melting: the
-    temperature dips and the generator beeps faster.
+26. When the rods start to sink, lower the setpoint to **800 °C** (Al only; copper stays at
+    1300 °C). Signs of melting: the temperature dips and the generator beeps faster.
 27. Once it is all molten, hold **2 minutes** to mix. No longer: the melt only oxidizes. Don't
     change the furnace pressures once the metal is liquid.
 
@@ -216,10 +219,10 @@ Graining Pressure 0.19 bar and Turbo 1.5 bar.
     40 kHz; about 39,600 Hz with the 1.5:1 booster).
 30. `SCREEN`: set the amplitude slider to **90 %**. Check the number on the Advanced Ultrasonics
     page (Figure 4) and write it down.
-31. `SCREEN`: press **Ultrasonic Start**. Frequency and Power must stop reading 0. The plate must be
+31. `SCREEN`: turn on **Ultrasonic Start**. Frequency and Power must stop reading 0. The plate must be
     vibrating before any metal comes out.
-32. `KEYPAD`: press **Graining Pressure**, then **Sealing Rod**. The melt pours and starts to
-    atomize.
+32. `KEYPAD`: turn on **Graining Pressure**, then press **Sealing Rod** (lifts the rod). The melt
+    pours and starts to atomize.
 33. Watch the plate for the whole pour; check it is catching the stream. Use `KEYPAD`
     **Turbo Press.** in short presses (1.5 bar while held) to:
     1. push more metal onto the plate to start atomizing (on carbon fibre, hold it from the start
@@ -233,8 +236,9 @@ Graining Pressure 0.19 bar and Turbo 1.5 bar.
 ### End of run
 
 36. When the crucible is empty, give one last **Turbo Press.** to clear the nozzle. Then quickly:
-    `KEYPAD` **Sealing Rod**, **Melting Pressure**, **Generator Stop**; `SCREEN`
-    **Ultrasonic Start** (turns the vibration off).
+    `KEYPAD` press **Sealing Rod** (lowers the rod), turn on **Melting Pressure** (back from
+    graining to melting pressure), press **Generator Stop**; `SCREEN` turn off
+    **Ultrasonic Start**.
 37. `SCREEN`: once the vibration has stopped, turn off **Transducer Cooling**.
 38. `KEYPAD`: set the setpoint to **250 °C**, ready for the next run. Heating is already off.
 39. Write the [run log](#10-run-log) now. The machine keeps none.
@@ -242,15 +246,17 @@ Graining Pressure 0.19 bar and Turbo 1.5 bar.
 ## 7. Cool Down and Shut Down
 
 1. Wait until the furnace is at about **400 °C**. Above 500 °C graphite degrades fast in air.
-2. `KEYPAD`: turn off **Melting Pressure**.
+2. `KEYPAD`: turn off **Melting Pressure**, and **Graining Pressure** if its light is on.
 3. Put on the respirator.
 4. `SCREEN`: turn off **Pressure Control**, then press **Vent Valve**. Open the chamber, and the
    furnace lid for faster cooling. Don't touch the graphite nut under the furnace.
 5. Write down the argon cylinder pressure and close the cylinder valve (Figure 5). A cylinder left
    open leaks empty.
-6. At about **100 °C**: heat exchanger OFF (Figure 6), close the chilled water, close the
-   compressed air, main switch OFF (Figure 1). The `SCREEN` won't leave the program above 80 °C.
-7. Close the furnace lid against dust.
+6. At about **100 °C**: heat exchanger OFF (Figure 6), close the chilled water and the compressed
+   air.
+7. Below **80 °C** (the program won't close above that): close the program on the `SCREEN`, then
+   turn the main switch OFF (Figure 1).
+8. Close the furnace lid against dust.
 
 ## 8. Powder Collection and Cleaning
 
@@ -292,7 +298,7 @@ What changes from the Al procedure:
 1. Use the copper set: its own crucible, nozzle and sealing rod. Keep copper and Al residues apart
    (Al with copper oxide is a thermite pair).
 2. Fit a new hBN 0.5 mm nozzle and a new W-coated carbon-fibre plate for every run; 1:1.5 booster,
-   amplitude 90.
+   amplitude 90 %.
 3. BN-coat the crucible in light passes in the fume hood, dry it overnight, and cure it empty under
    argon before the run. A fresh, uncured coat smokes at 500 °C.
 4. Melt at **1300 °C**, the hard maximum. Hold 2 minutes after the reading is back at 1300 °C.
@@ -326,9 +332,9 @@ Post one entry per run in
 | "Pressure crucible" warning | Normal (sensor calibration). If the furnace can't reach −0.85 bar or the lid hisses, check the sealing rod, the seals and the latch. |
 | Chamber won't pump down | Usually the collection cup's flange or valve: wipe with IPA and re-clamp. |
 | "Cooling water flow low" | Heat exchanger on; chilled-water valves open. |
-| "Water too cold" | Close the chilled-water valve a little. |
+| "Water too cold" | Close the chilled-water valves a little. |
 | Ultrasonics won't start; "no air pressure" | Compressed air on; `SCREEN` **Transducer Cooling** on. |
-| Scan off range or with two peaks | Run a short burst of vibration, then scan again. If it is still off, take the stack apart, clean the threads and re-torque. |
+| Scan off range or with two peaks | Run a short burst of vibration (`SCREEN` **Ultrasonic Start** on, then off), then scan again. If it is still off, take the stack apart, clean the threads and re-torque. |
 | Melt pours but nothing atomizes; Frequency and Power read 0 | **Ultrasonic Start** wasn't pressed. Vibration must be on before the sealing rod lifts. |
 | Stream lands on the upper sonotrode | Pull the stack back. Next time, check where the stream lands with the door open. |
 | Steady drips onto a carbon-fibre plate, no powder | The 1.5:1 booster doesn't work with carbon fibre: use a Mo plate or the 1:1.5 booster. |

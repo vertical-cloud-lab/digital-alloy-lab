@@ -302,7 +302,7 @@ def build(src):
              tips=[(1600, 1043)]),
     ]), "fig6-heat-exchanger.jpg")
 
-    # Figure 7: atomizing chamber, door open
+    # Figure 8: atomizing chamber, door open
     save(panel(p("img2"), margins=(760, 760, 0, 0), callouts=[
         dict(side="L", pos=900, title="DOOR (HATCH)", text="Carries the ultrasonic stack", tips=[(330, 1000)]),
         dict(side="R", pos=640, title="UPPER SONOTRODE", tips=[(1300, 760)]),
@@ -310,9 +310,9 @@ def build(src):
              tips=[(1290, 1250)]),
         dict(side="R", pos=1500, title="CHAMBER SEAL", text="Wipe with IPA before closing", tips=[(1712, 1350)]),
         dict(side="R", pos=1900, title="CATCH BOWL", tips=[(1500, 1640)]),
-    ]), "fig7-atomizing-chamber.jpg")
+    ]), "fig8-atomizing-chamber.jpg")
 
-    # Figure 8: furnace, lid open
+    # Figure 7: furnace, lid open
     save(panel(p("img6"), margins=(760, 760, 0, 0), callouts=[
         dict(side="L", pos=1350, title="SEALING ROD", text="Stands on the nozzle in the crucible", tips=[(940, 1580)]),
         dict(side="L", pos=1950, title="INSULATION", tips=[(300, 1950)]),
@@ -320,7 +320,7 @@ def build(src):
         dict(side="R", pos=900, title="SAFETY PIN", tips=[(1590, 1000)]),
         dict(side="R", pos=1300, title="THERMOCOUPLE", text="Close to the crucible", tips=[(1360, 1190)]),
         dict(side="R", pos=1850, title="FURNACE SEAL", text="Wipe it and its mating surface with IPA", tips=[(1800, 1850)]),
-    ]), "fig8-furnace-top.jpg")
+    ]), "fig7-furnace-top.jpg")
 
     # Figure 9: collection cup
     save(panel(p("img8"), margins=(0, 760, 0, 0), callouts=[

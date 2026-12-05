@@ -54,8 +54,8 @@ strong { font-weight: 800; }
 .tag.kp { background: #111; color: white; }
 .tag.sc { background: white; color: #111; }
 code { font: 9pt "DejaVu Sans Mono", monospace; }
-table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9.5pt; }
-th, td { border: 1px solid #999; padding: 3pt 5pt; text-align: left; vertical-align: top; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9pt; line-height: 1.25; }
+th, td { border: 1px solid #999; padding: 2.2pt 4pt; text-align: left; vertical-align: top; }
 th { background: #e8ecf6; }
 tr { break-inside: avoid; }
 figure { margin: 6pt 0 10pt; text-align: center; break-inside: avoid; }
@@ -66,7 +66,7 @@ a { color: inherit; text-decoration: none; }
 """
 
 # Sections that start on a new page when printed
-NEWPAGE = ["2. The controls", "3. Start Up", "4. Configure", "5. Load", "6. Atomizer Trial", "7. Cool Down",
+NEWPAGE = ["2. The controls", "3. Start Up", "4. Load", "5. Configure", "6. Atomizer Trial", "7. Cool Down",
            "8. Powder", "9. Copper", "11. Troubleshooting"]
 
 
