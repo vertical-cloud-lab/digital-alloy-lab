@@ -59,7 +59,7 @@ The polishing pads (B31, B33) are off too: the lab's Mark V MCR12 cloths do thei
 | **BYU Chem Stores** | | | | **119.66** |
 | B41 | Nitric acid, TraceMetal grade, 500 mL | 1 | Chem Stores ([the grade: Fisher A509P500](https://www.fishersci.com/shop/products/nitric-acid-tracemetal-grade-fisher-chemical-3/A509P500)) | 119.66 (Ben, 2026-11-16) |
 | **AquaPhoenix Scientific** | | | | **92.43** |
-| B40 | CHEMets sulfide kit K-9510 (methylene blue, 0–1 and 1–10 mg/L, 30 tests) | 1 | [K-9510](https://catalog.aquaphoenixsci.com/products/testing-supplies/test-kits/k-9510-sulfide-total-soluble) | 92.43 |
+| B40 | CHEMets sulfide kit K-9510 (methylene blue, 0–1 and 1–10 mg/L, 30 tests) | 1 | [K-9510](https://catalog.aquaphoenixsci.com/products/testing-supplies/test-kits/k-9510-sulfide-total-soluble) | 92.43, plus hazmat shipping. [Selectum](https://selectumllc.com/i/chemetrics-k-9510): $108.93 shipped, if it will ship it (2026-12-05) |
 | **Sigma-Aldrich** | | | | **78.10** |
 | B39 | Sodium sulfide nonahydrate, ACS ≥ 98 %, 100 g | 1 | [208043-100G](https://www.sigmaaldrich.com/US/en/product/sigald/208043) | 78.10 (Ben, 2026-11-16) |
 | **The O-Ring Store** | | | | **52.00** |

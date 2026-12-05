@@ -53,7 +53,7 @@ copied to [`build-photos/`](build-photos/); tick a row when its parcel comes.
 | 13669 | 17 | B14 | M3 × 8 socket head screws, 18-8 | McMaster-Carr | 1 pack | |
 | 13669 | 18 | B46 | PTFE rod, 3/4 in | McMaster-Carr | 1 | |
 | 13669 | 19 | B12 | Brass rod, 1/16 in × 12 in, 3-pack | Ace Hardware | 1 | |
-| 13669 | 20 | B40 | CHEMets sulfide kit K-9510 | AquaPhoenix Scientific | 1 | |
+| 13669 | 20 | B40 | CHEMets sulfide kit K-9510 | AquaPhoenix Scientific | 1 | AquaPhoenix's shipping is high (Ben, 2026-12-05): the kit ships as hazmat. Selectum's K-9510 is the same kit, $108.93 with free shipping, if Selectum will ship it (log, 2026-12-05) |
 | 13688 | 21 | B08 | Magnets, 4 × 2 mm N52, 250 | totalElement | 1 | not in the photos. Here too if the H2D print's 20 magnets came from it: Ben, please confirm |
 | 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | shipped (Ben, 2026-12-03) |
 
@@ -193,6 +193,51 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-05: a cheaper source for the sulfide kit (B40)?
+
+[Ben found](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7444174847)
+that AquaPhoenix charges a lot to ship the CHEMets kit, and asked whether either of two Selectum
+listings with free shipping would do.
+
+| | AquaPhoenix K-9510 (ME order 13669) | [Selectum K-9510](https://selectumllc.com/i/chemetrics-k-9510) | [Selectum K-9520A](https://selectumllc.com/i/chemetrics-k-9520a) |
+| --- | --- | --- | --- |
+| Range | 0–1 and 1–10 ppm S, detection limit 0.05 ppm | the same kit | 25–250 ppm S, detection limit 25 ppm |
+| In the box | 30 tests: ampoules, both comparators, activator, 25 mL cup | the same | 30 tests: ampoules, one flat comparator, cup, 1.0 mL syringe, activator |
+| The 10 mg/L stock | reads, on the top step of the 1–10 comparator | reads | below its lowest reading |
+| The 0.1 mg/L stock | reads, on the first step of the 0–1 comparator | reads | 250 times below its lowest reading |
+| Price | $92.43, plus hazmat shipping | $108.93, free ground shipping | $88.95, under Selectum's $100 minimum for CHEMetrics |
+
+- **Selectum's K-9510 is the kit we ordered,** with the same part number and contents. It costs
+  less delivered whenever AquaPhoenix's shipping is over $16.50.
+- **K-9520A can't check our stocks.** It is CHEMetrics' high-range sulfide kit, and its scale
+  starts at 25 ppm. Our two stocks are 10 and 0.1 mg/L
+  ([`copper/protocol.md` §3](copper/protocol.md#3-electrolyte)). The 1 and 0.01 mg/L wells are mixed from those
+  stocks on the deck and never tested.
+- **Why the shipping is high:** the kit's activator is mostly hydrochloric acid, with ferric
+  chloride. Its safety data sheet (A-9500, v10.2, 2020-12-16; the 2025 instructions call it
+  S-9500) classes it as UN 1760, a corrosive liquid (class 8). CHEMetrics ships it in excepted quantities, or ships the whole kit as UN 3316,
+  a chemical kit (class 9). AquaPhoenix marks both kits hazardous.
+- **The catch with Selectum:** its
+  [shipping policy](https://selectumllc.com/help-section/shipping-policy) says "We don't ship
+  hazardous materials. Orders containing restricted items will be canceled and refunded. Any
+  carrier charges for special handling are the customer's responsibility."
+  - It also says some items are drop-shipped by the manufacturer, which would get round that, but
+    the K-9510 page doesn't say whether this one is.
+  - The policy promises to ask first if freight comes to much more than checkout said. So the worst
+    case is a delay and a refund, or a charge to agree to.
+  - Opened chemicals can't be returned, and other returns cost up to 30 %.
+- **So ask Selectum before ordering** (*Send Request* on its K-9510 page): will it ship K-9510 to
+  Provo free by ground, with no hazmat or special-handling charge, and what is the lot's expiry
+  date? If yes, order there. If not, keep AquaPhoenix.
+- **There's no hurry.** The calibration runs in plain seawater, so the kit isn't needed until the
+  first sulfide night. The reagents age, so buying later also means a fresher lot.
+- **Handling:** the activator is a strong acid. Wear gloves and eye protection, as its safety data
+  sheet says.
+
+Changed: B40's row in `bom/bom.csv` (Selectum as the alternative link, and the note),
+`bom/README.md`, `stirrers/BOM.md`, and `stirrers/order-list.csv` from `order_list.py`. B40
+stays at AquaPhoenix's $92.43 until the vendor changes, so no totals moved.
 
 ### 2026-12-03: a walkthrough video of the whole setup
 
