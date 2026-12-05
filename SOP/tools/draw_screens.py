@@ -74,8 +74,8 @@ def button(x0, y0, x1, y1, label, grey=False, size=19):
     return "".join(out)
 
 
-def field(x0, y0, x1, y1, value, size=22, stroke=WHITE, fill="#050607", anchor="middle"):
-    out = [rect(x0, y0, x1, y1, fill=fill, stroke=stroke, sw=2 if stroke != "none" else 0)]
+def field(x0, y0, x1, y1, value, size=22, stroke=WHITE, fill="#050607", anchor="middle", r=0, sw=2):
+    out = [rect(x0, y0, x1, y1, fill=fill, stroke=stroke, sw=sw if stroke != "none" else 0, r=r)]
     x = (x0 + x1) / 2 if anchor == "middle" else x0 + 8
     out.append(text(x, (y0 + y1) / 2 + size * 0.36, value, size=size, anchor=anchor))
     return "".join(out)
@@ -111,7 +111,7 @@ def status_and_slider(ready_lit=False):
     for i in range(n + 1):
         x = x0 + (x1 - x0) * i / n
         major = i % 6 == 0
-        out.append(line(x, 150 if major else 154, x, 166 if major else 163, sw=2 if major else 1.6))
+        out.append(line(x, 150, x, 166 if major else 160, sw=2 if major else 1.6))
         if major:
             out.append(text(x, 146, ["50", "62", "75", "88", "100"][i // 6], size=10, anchor="middle"))
     out.append(line(636, 191, x1, 191, sw=3.2))
@@ -122,13 +122,13 @@ def status_and_slider(ready_lit=False):
 # ---- Sidebar icons, each centred on (cx, cy) ----
 
 def icon_furnace(cx, cy):
-    dots = "".join('<circle cx="%.1f" cy="%.1f" r="1.4" fill="%s"/>' % (x, y, WHITE)
-                   for x in (cx - 17.5, cx + 17.5) for y in range(int(cy - 44), int(cy - 16), 6))
-    wave = " ".join("%.1f,%.1f" % (cx - 28 + i * 1.0, cy + 28 - 7 * abs(math.sin(i * math.pi / 14)))
+    dots = "".join('<circle cx="%.1f" cy="%.1f" r="1.3" fill="%s"/>' % (x, cy - 45 + 5.6 * i, WHITE)
+                   for x in (cx - 17.5, cx + 17.5) for i in range(6))
+    wave = " ".join("%.1f,%.1f" % (cx - 28 + i * 1.0, cy + 24 - 4.5 * math.sin(i * 2 * math.pi / 14 - math.pi / 2))
                     for i in range(57))
-    return ('<path d="M%.1f,%.1f V%.1f H%.1f V%.1f M%.1f,%.1f V%.1f H%.1f V%.1f" fill="none" stroke="%s" '
-            'stroke-width="2"/>' % (cx - 22, cy - 50, cy - 8, cx + 22, cy - 50, cx - 13, cy - 50, cy - 16, cx + 13,
-                                    cy - 50, WHITE)
+    return ('<path d="M%.1f,%.1f V%.1f H%.1f V%.1f H%.1f V%.1f H%.1f V%.1f Z" fill="none" stroke="%s" '
+            'stroke-width="2" stroke-linejoin="round"/>' % (cx - 22, cy - 50, cy - 8, cx + 22, cy - 50, cx + 13,
+                                                              cy - 16, cx - 13, cy - 50, WHITE)
             + dots
             + rect(cx - 10, cy - 38, cx + 10, cy - 19, fill="#bfe4f0")
             + "".join(line(cx - 6, y, cx + 5, y, stroke="#3b6b7a", sw=1.4) for y in (cy - 33, cy - 28.5, cy - 24))
@@ -142,17 +142,22 @@ def icon_back(cx, cy):
                 cx - 20, cy - 11, cx + 19, cy + 17, cx - 14, cx - 20, cy - 11, cx - 20, cy - 11, WHITE))
 
 
-def icon_gear(cx, cy, r=21, sw=2.2):
+def icon_gear(cx, cy, r=21, sw=2.2, teeth=8, plain=False):
     pts = []
-    teeth = 9
     for i in range(teeth * 4):
         a = 2 * math.pi * i / (teeth * 4)
         rr = r if i % 4 in (0, 1) else r * 0.76
         pts.append("%.2f,%.2f" % (cx + rr * math.cos(a), cy + rr * math.sin(a)))
-    return ('<polygon points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linejoin="round"/>'
-            '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="none" stroke="%s" stroke-width="%s"/>'
-            '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (
-                " ".join(pts), WHITE, sw, cx, cy, r * 0.42, WHITE, sw, cx, cy, r * 0.14, WHITE))
+    gear = '<polygon points="%s" fill="none" stroke="%s" stroke-width="%s" stroke-linejoin="round"/>' % (
+        " ".join(pts), WHITE, sw)
+    rr = r * 0.42
+    if plain:
+        return gear + '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="none" stroke="%s" stroke-width="%s"/>' % (
+            cx, cy, rr, WHITE, sw)
+    # The side key's ring is open from 9 to 12 o'clock and has a dot in the middle
+    return (gear + '<path d="M%.1f,%.1f A%.1f,%.1f 0 1 1 %.1f,%.1f" fill="none" stroke="%s" stroke-width="%s"/>'
+            % (cx, cy - rr, rr, rr, cx - rr, cy, WHITE, sw)
+            + '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s"/>' % (cx, cy, r * 0.14, WHITE))
 
 
 def icon_messages(cx, cy):
@@ -166,7 +171,7 @@ def icon_messages(cx, cy):
 
 def icon_wave(cx, cy, s=1.0):
     x0, y0 = cx - 25 * s, cy + 22 * s
-    pts = " ".join("%.1f,%.1f" % (cx - 19 * s + i * 0.5 * s, cy - 1 * s - 17 * s * math.cos(i * 0.5 * 2 * math.pi / 9))
+    pts = " ".join("%.1f,%.1f" % (cx - 19 * s + i * 0.5 * s, cy - 1 * s - 17 * s * math.cos(i * 3.5 * 2 * math.pi / 80))
                    for i in range(81))
     return ('<path d="M%.1f,%.1f V%.1f M%.1f,%.1f H%.1f" fill="none" stroke="%s" stroke-width="2"/>'
             '<path d="M%.1f,%.1f l-3.5,6 h7 Z M%.1f,%.1f l-6,-3.5 v7 Z" fill="%s"/>'
@@ -175,19 +180,18 @@ def icon_wave(cx, cy, s=1.0):
 
 
 def icon_user(cx, cy):
-    return ('<circle cx="%.1f" cy="%.1f" r="10.5" fill="none" stroke="%s" stroke-width="2.2"/>'
-            '<path d="M%.1f,%.1f C%.1f,%.1f %.1f,%.1f %.1f,%.1f C%.1f,%.1f %.1f,%.1f %.1f,%.1f Z" fill="none" '
-            'stroke="%s" stroke-width="2.2" stroke-linejoin="round"/>' % (
-                cx, cy - 10, WHITE, cx - 21, cy + 21, cx - 21, cy + 6, cx - 12, cy + 2, cx, cy + 2,
-                cx + 12, cy + 2, cx + 21, cy + 6, cx + 21, cy + 21, WHITE))
+    return ('<path d="M%.1f,%.1f V%.1f Q%.1f,%.1f %.1f,%.1f A10.5,10.5 0 1 1 %.1f,%.1f Q%.1f,%.1f %.1f,%.1f V%.1f Z" '
+            'fill="none" stroke="%s" stroke-width="2.2" stroke-linejoin="round"/>' % (
+                cx - 20, cy + 21, cy + 11, cx - 20, cy + 2, cx - 6, cy - 1.4, cx + 6, cy - 1.4, cx + 20, cy + 2,
+                cx + 20, cy + 11, cy + 21, WHITE))
 
 
 def icon_save(cx, cy):
     return ('<path d="M%.1f,%.1f H%.1f L%.1f,%.1f V%.1f H%.1f Z" fill="none" stroke="%s" stroke-width="2.2" '
             'stroke-linejoin="round"/>' % (cx - 18, cy - 21, cx + 11, cx + 18, cy - 14, cy + 21, cx - 18, WHITE)
             + rect(cx - 10, cy - 21, cx + 8, cy - 9, stroke=WHITE, sw=2)
-            + rect(cx - 12, cy + 1, cx + 12, cy + 16, fill=WHITE)
-            + "".join(line(cx - 8, y, cx + 8, y, stroke=BLACK, sw=1.6) for y in (cy + 5.5, cy + 9, cy + 12.5)))
+            + rect(cx - 12, cy + 1, cx + 12, cy + 16, stroke=WHITE, sw=2)
+            + "".join(line(cx - 8, y, cx + 8, y, sw=1.6) for y in (cy + 5.5, cy + 9, cy + 12.5)))
 
 
 def sidebar(icons):
@@ -233,10 +237,11 @@ def main_page():
           text(428, 775, "PRESSURE [mbar]", anchor="middle"),
           button(330, 783, 526, 840, "CHAMBER\nPREPARE", size=18)]
     # Centre: ultrasonics
+    b.append(rect(578, 52, 1062, 562, stroke=GROUP, sw=1.6, r=3))
     b.append(status_and_slider())
     b += [rect(588, 252, 787, 410, fill=CARD), field(598, 261, 778, 307, "0 [Hz]", size=21, stroke="none", fill="#2e3237"),
           text(688, 334, "SCANNED FREQ.", anchor="middle"), button(590, 341, 785, 405, "ULTRASONIC\nSCAN"),
-          rect(845, 252, 1042, 410, fill=CARD), field(851, 262, 1036, 309, "40 [kHz]", size=34, anchor="start"),
+          rect(845, 252, 1042, 410, fill=CARD), field(851, 262, 1036, 309, "40 [kHz]", size=34, anchor="start", r=5, sw=1.6),
           dropdown(1021, 286), text(943, 336, "SET FREQUENCY", anchor="middle"),
           button(848, 345, 1039, 406, "ULTRASONIC\nSTART", grey=True)]
     for i, (lab, val) in enumerate([("AMPLITUDE REAL", "0 [%]"), ("FREQUENCY", "0 [Hz]"), ("POWER", "0 [W]")]):
@@ -258,8 +263,9 @@ def ultrasonics_page():
           rect(46, 84, 254, 120, stroke=WHITE, sw=2),
           text(98, 109, "OFF", size=20, anchor="middle", fill="#4d5357"),
           text(202, 109, "ON", size=20, anchor="middle", fill="#cfd3d6"),
-          field(52, 143, 290, 196, "40 [kHz]", size=38, stroke="#5a6066", fill="#1a1d20", anchor="start"),
+          field(52, 143, 290, 196, "40 [kHz]", size=38, stroke="#5a6066", fill="#1a1d20", anchor="start", r=5, sw=1.4),
           dropdown(274, 171),
+          rect(322, 46, 529, 216, fill=CARD),
           button(330, 54, 521, 120, "ULTRASONIC\nSTART", grey=True),
           text(426, 150, "AMPLITUDE SET [%]", anchor="middle"),
           field(331, 159, 521, 208, "0[%]", size=24)]
@@ -276,20 +282,21 @@ def ultrasonics_page():
         b.append(line(x, py0, x, py1 + 8, stroke="#e6e9ec", sw=1.6))
         b.append(text(x, py1 + 27, "00:59:%02d" % (38 + 2 * i), size=17, anchor="middle"))
     b += [line(123, py0, 123, py1, stroke="#d8392e", sw=2.2), line(172, py0, 172, py1, stroke="#2f73ee", sw=2.6),
-          rect(px0, py0, px1, py1, stroke=WHITE, sw=2.2)]
+          rect(px0, py0, px1, py1, stroke=WHITE, sw=2.2),
+          line(px0, py1, px0, py1 + 34, sw=2.2), line(px1, py1, px1, py1 + 34, sw=2.2)]
     labels = []
     for i, (pw, fq) in enumerate(zip(["400", "300", "200", "100", "0"], ["41500", "35625", "29750", "23875", "18000"])):
         y = rows[i]
-        labels.append(text(0, 0, pw, size=17, anchor="middle", extra='transform="translate(118,%.1f) rotate(-90)"' % y))
-        labels.append(text(0, 0, fq, size=17, anchor="middle", extra='transform="translate(167,%.1f) rotate(-90)"' % y))
+        labels.append(text(0, 0, pw, size=17, anchor="middle", extra='transform="translate(118,%.1f) rotate(-90)"' % (y - 4)))
+        labels.append(text(0, 0, fq, size=17, anchor="middle", extra='transform="translate(167,%.1f) rotate(-90)"' % (y - 4)))
     b.append('<g clip-path="url(#plot)">%s</g>' % "".join(labels))
     b += [text(0, 0, "Power", size=17, anchor="middle", extra='transform="translate(97,456) rotate(-90)"'),
           line(91, 404, 91, 428, stroke="#d8392e", sw=2),
           text(0, 0, "Frequency", size=17, anchor="middle", extra='transform="translate(147,452) rotate(-90)"'),
           line(141, 389, 141, 412, stroke="#2f73ee", sw=2.2),
           text(180, 271, "12/05/2026", size=19, fill="#ff4133")]
-    b += [rect(916, 264, 974, 299, fill="#25292d", stroke="#8b9197", sw=1.5, r=4), icon_gear(945, 281.5, r=11, sw=1.6),
-          rect(981, 264, 1036, 299, fill="#25292d", stroke="#8b9197", sw=1.5, r=4),
+    b += [rect(916, 264, 974, 299, stroke="#8b9197", sw=1.5, r=4), icon_gear(945, 281.5, r=11, sw=1.5, teeth=12, plain=True),
+          rect(981, 264, 1036, 299, stroke="#8b9197", sw=1.5, r=4),
           '<circle cx="999" cy="289" r="5" fill="none" stroke="%s" stroke-width="1.5"/>' % WHITE,
           '<circle cx="1018" cy="274" r="5" fill="none" stroke="%s" stroke-width="1.5"/>' % WHITE,
           '<path d="M997,291 L1020,272 M997,291 l1,-7 M997,291 l7,-1 M1020,272 l-1,7 M1020,272 l-7,1" stroke="%s" '
