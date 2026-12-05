@@ -1,0 +1,51 @@
+{
+  "source": "database-samples/lpbf_barrionuevo_dataset.xlsx (Barrionuevo et al.), AlSi10Mg rows",
+  "rows": 353,
+  "papers": 15,
+  "printers": 12,
+  "RD_sd": 5.393011949328659,
+  "RD_robust_spread": 3.484062268346926,
+  "replicate_groups": 17,
+  "replicate_rows": 40,
+  "replicate_sd_pooled": 1.6949334132532505,
+  "replicate_sd_median": 0.5758761440911754,
+  "replicate_nsr_median": 0.16528870603808407,
+  "same_parameters_any_method_sd_pooled": 6.521270826181488,
+  "same_parameters_any_method_sd_median": 0.5707807845202032,
+  "between_paper_sd_same_VED_bin": 4.191724535037172,
+  "between_paper_bins": 14,
+  "gp_r2_all_papers": {
+    "9": {
+      "median": -0.04337205780501541,
+      "mean": -0.22604729442551813
+    },
+    "25": {
+      "median": 0.19592881399108136,
+      "mean": 0.08732732357935316
+    },
+    "42": {
+      "median": 0.2595667765215716,
+      "mean": 0.2171412539766829
+    }
+  },
+  "one_paper": {
+    "doi": "https://doi.org/10.1007/s11665-017-3044-5",
+    "rows": 75,
+    "gp_r2": {
+      "9": {
+        "median": 0.6438510121186906,
+        "mean": 0.5446262911510882
+      },
+      "25": {
+        "median": 0.9223077884340389,
+        "mean": 0.9248408618782845
+      }
+    }
+  },
+  "gp_lengthscales_all_rows": {
+    "log P": 0.18322981536704536,
+    "log v": 0.14686173117841345,
+    "log h": 0.23568476201849986,
+    "log t": 0.7550063786417921
+  }
+}

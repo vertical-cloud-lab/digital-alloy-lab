@@ -1,0 +1,18 @@
+{
+  "1.0": {
+    "ABANDONED@atomize": 0.124,
+    "ABANDONED@print": 0.21425,
+    "COMPLETED": 0.51475,
+    "FAILED@atomize": 0.0985,
+    "FAILED@print": 0.03875,
+    "FAILED@test": 0.00975
+  },
+  "0.1": {
+    "ABANDONED@atomize": 0.1275,
+    "ABANDONED@print": 0.1565,
+    "COMPLETED": 0.56625,
+    "FAILED@atomize": 0.09725,
+    "FAILED@print": 0.04075,
+    "FAILED@test": 0.01175
+  }
+}

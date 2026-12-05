@@ -6,15 +6,20 @@ follow-up on #275).
 The 5-node network's nodes 3 to 5 (Rastrigin, ZDT4, ZDT4) have cosine terms
 that oscillate 10 to 20 times across each input's range: Rastrigin's term is
 ``x^2 + 10 (1 - cos(2 pi x))`` and ZDT4's is ``x^2 + 10 (1 - cos(4 pi x))``.
-Through the chain, objective 2 changes by about 2 when an input moves by
-0.01 of its range, so a few percent of composition scatter, which is normal
-for a real melt, changes a replicate's objective by 65 to 300 percent
+Through the chain, moving every input by 1 % of its range changes objective 2
+by about 7 (median over feasible designs), as much as its interquartile range
+(7 to 20), so neighbouring designs are nearly unrelated. With the few percent
+of composition and process scatter a real melt has, replicates of one design
+disagree by 1.2 to 1.5 times the whole room for improvement
 (``validate_synthetic.py``). Real process-property maps are far smoother.
 
 ``TunableFiveNodeNetwork(ruggedness=a)`` multiplies the cosines' frequencies
 by ``a``: ``x^2 + 10 (1 - cos(2 pi a x))`` and ``x^2 + 10 (1 - cos(4 pi a x))``.
 
 * ``a = 1`` is ``FiveNodeMOFunctionNetwork`` exactly (the tests check it).
+* ``a = 0.1`` is what ``RealisticCampaign`` uses: the same 1 % move changes
+  objective 2 by about 0.3, and replicates disagree by 0.06 to 0.11 of the
+  room for improvement. It keeps a few broad local optima.
 * ``a = 0`` leaves only the quadratic bowls.
 * Everything else is unchanged: the chain, the inputs, the BoTorch constraints,
   the per-node layout, ``evaluate(X, idx)``, the reference point. The min-max

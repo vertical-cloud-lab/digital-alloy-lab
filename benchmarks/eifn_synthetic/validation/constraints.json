@@ -1,0 +1,24 @@
+{
+  "base feasible box, uniform": 32768,
+  "total solute <= 15.0 wt%": 0.265106201171875,
+  "Sc + Zr <= 1.5 wt%": 0.943817138671875,
+  "Mn + Cr <= 7.0 wt%": 0.96673583984375,
+  "Mg + Zn <= 10.0 wt%": 0.8873291015625,
+  "VED >= 40.0 J/mm3": 0.8011474609375,
+  "VED <= 120.0 J/mm3": 0.6087646484375,
+  "sieve gap >= 15.0 um": 0.826171875,
+  "melt >= liquidus + 50 C": 0.591461181640625,
+  "at most 4 additions (uniform box uses all 10)": 0.0,
+  "all of them": 0.0,
+  "campaign sampler: feasible share": 1.0,
+  "campaign sampler: additions per alloy": {
+    "1": 485,
+    "2": 508,
+    "3": 497,
+    "4": 510
+  },
+  "campaign sampler: VED range J/mm3": [
+    40.05220626215755,
+    119.87959347697061
+  ]
+}

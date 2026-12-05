@@ -509,12 +509,12 @@ class RealisticCampaign:
 
     ``ruggedness`` scales the cosine frequencies of nodes 3 to 5
     (``TunableFiveNodeNetwork``). The default, 0.1, is the calibrated value:
-    at 1 (the #265 function as published) a few percent of composition
-    scatter moves objective 2 by more than the whole improvement range, so
-    replicates disagree by 1.2 to 3.6 times the room to improve; at 0.1 they
-    disagree by 0.04 to 0.12 of it, about what tensile replicates show
-    (``validate_synthetic.py``, README). Pass ``ruggedness=1.0`` for the
-    original function.
+    at 1 (the #265 function as published) a few percent of composition and
+    process scatter moves objective 2 by more than the whole improvement
+    range, so replicates of the baselines disagree by 1.2 to 1.5 times the
+    room to improve; at 0.1 they disagree by 0.06 to 0.09 of it, or 0.10 to
+    0.11 with measurement error (``validate_synthetic.py``, README). Pass
+    ``ruggedness=1.0`` for the original function.
 
     Example::
 

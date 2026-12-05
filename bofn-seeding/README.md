@@ -1,5 +1,10 @@
 # Seeding the BOFN campaign: which experiments come first (#275)
 
+> **Update, Dec 5:** [`seed-data/`](seed-data/) surveys what seed data exist for the Al and Cu
+> campaigns and writes down the rule for choosing them, as asked at the Dec 4 meeting. The
+> synthetic test in [`benchmarks/eifn_synthetic/`](../benchmarks/eifn_synthetic/#the-campaign-layer)
+> now builds in the seeding recipes, literature pseudo-data, noise and failures.
+
 > **Update, Nov 26:** the concrete first six experiments, three optional ones, and their recipes
 > are in [`first-six/`](first-six/). That folder replaces the seed table below: S1 and S2 are now
 > the measured compositions from the papers, and the space-filling seed has become a hand-picked
@@ -513,6 +518,12 @@ python bofn-seeding/budget_split_sim.py --reps 30 --workers 4   # about 8 min on
 | q1: rubber-duck the 3 + 3 + 3 plan | `LITERATURE_HIGH` | `2d0326f1-fc13-4a90-bcd0-6f92d885d5c8` | [`edison/q1-seeding-strategy/`](edison/q1-seeding-strategy/) |
 | q2: seed alloys, datasets, cheap models | `LITERATURE_HIGH` | `33e883b7-532f-4792-b4b6-ee0f24ea776f` | [`edison/q2-seed-alloys-and-data/`](edison/q2-seed-alloys-and-data/) |
 | q3: critique of the first draft, with the scripts rerun | `ANALYSIS` | `53ab490c-74b7-4648-996a-f554d5087675` | [`edison/q3-plan-critique/`](edison/q3-plan-critique/) |
+| q4–q9: recipes, patents, ultrasonic atomization, heated plate, SAASBO with few points, precedent | see [`first-six/`](first-six/) | in each folder's `_task_id.json` | [`edison/`](edison/) |
+| q10: critique of the first six | `ANALYSIS` | `c6766417-ba6a-4ecb-ac03-bb86dc5bf1f9` | [`edison/q10-first-six-critique/`](edison/q10-first-six-critique/) |
+| q11: source of the Al–Mg–Si–Ti seed | `LITERATURE` | `b7f06fcb-d131-49a4-97e8-b3aa66cfe0f2` | [`edison/q11-al-mg-si-ti-source/`](edison/q11-al-mg-si-ti-source/) |
+| q12: seed data for the Al campaign | `LITERATURE_HIGH` | `2094a552-a397-47e0-b120-e638fce6c309` | [`edison/q12-al-seed-data/`](edison/q12-al-seed-data/) |
+| q13: seed data for the Cu campaign | `LITERATURE_HIGH` | `66d0dcdd-5810-46f5-97a4-0360f76ef12a` | [`edison/q13-cu-seed-data/`](edison/q13-cu-seed-data/) |
+| q14: measurement noise and lab-to-lab offsets | `LITERATURE_HIGH` | `53f1924b-b547-4c7b-9344-f853c51ca0de` | [`edison/q14-noise-and-lab-offsets/`](edison/q14-noise-and-lab-offsets/) |
 
 Edison's numbers are as it reported them from the cited papers. I haven't checked them against the
 papers, so check a value against its source before it goes into a prior. q3 caught one wrong

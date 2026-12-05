@@ -222,6 +222,176 @@ Noise at 10% of each output's spread leaves R² where it is without noise. Even 
 inputs don't let a default `SingleTaskGP` learn nodes 1 and 3, node 4's second output or
 objective 2 (R² near 0).
 
+## The campaign layer
+
+The Dec 4 meeting asked for this test to be validated and made as realistic as possible: with
+constraints like the real problem's (the existing ones are "not exactly the types of ones we
+have"), with noise ("I don't think this one is very noisy"), with the initialization built in, and
+with the lab's results differing from published ones. [`realistic.py`](realistic.py) adds all of
+that around the network without changing `FiveNodeMOFunctionNetwork`, and
+[`validate_synthetic.py`](validate_synthetic.py) checks it against what is known about the real
+problem. [`tunable_network.py`](tunable_network.py) adds the one change to the function itself, a
+ruggedness knob.
+
+```python
+from benchmarks.eifn_synthetic.realistic import RealisticCampaign, ConstraintSpec
+
+camp = RealisticCampaign(seed=0)                     # ruggedness 0.1, the calibrated value
+lit = camp.literature_data()                          # published pseudo-data: offset, scattered, gappy
+X0, roles = camp.initial_design({"baseline": 2, "literature": 3, "space_filling": 1}, lit=lit)
+rec = camp.run(X0)                                    # noisy, partial; rec.status has FAILED / ABANDONED
+train_X, train_Y = camp.node_training_data(rec.X_measured, rec.Y)   # per node, missing rows dropped
+camp.target                                           # beat AlSi10Mg-like with less Sc than Scalmalloy-like
+camp.max_hv(), camp.single_objective_optimum(0.825)   # optima under the campaign's constraints
+
+# the Dec 2026 situation: Zr arrives after 3 runs, Fe after 9
+late = RealisticCampaign(seed=0, constraints=ConstraintSpec.with_feedstock_delays())
+```
+
+The 20 inputs get physical roles. x1..x10 are ten alloying additions, each as a fraction of its
+cap in the [PR #72](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/72) design box,
+in the order Sc, Zr, Mg, Si, Mn, Cr, Ti, Fe, Zn, Er. Since x1 is Sc, objective 1 (`f1 = x1`) plays
+the critical-mineral burden. x11..x20 are ten process settings: melt temperature, laser power,
+speed, hatch, layer, plate temperature, atomizer amplitude, ageing temperature and the two sieve
+cuts, each mapped from `[-5, 5]` onto its physical range (log-linear for the four LPBF settings).
+
+### Ruggedness
+
+Nodes 3 to 5 have cosine terms that oscillate 10 to 20 times across each input's range. Moving
+every input by 1 % of its range changes objective 2 by about 7, as much as its interquartile range
+over feasible designs (7 to 20). `TunableFiveNodeNetwork(ruggedness=a)` multiplies those
+frequencies by `a`. The chain, the scalings' guarantees and the Pareto front `f2 = 1 - sqrt(f1)`
+are unchanged at every `a`, and `a = 1` is the original network exactly.
+
+To pick `a`, `validate_synthetic.py` runs the two baselines 400 times each with the campaign's
+composition and process scatter, and compares the spread of objective 2 with the room for
+improvement (the AlSi10Mg-like baseline's value minus the best value at the Scalmalloy-like
+burden). For the real campaign, tensile scatter is about 10–15 MPa against about 280 MPa
+between as-built AlSi10Mg and the best LPBF Al alloys, about 0.04–0.05 of the room; remaking the
+powder for every run adds composition and powder variation on top of that.
+
+| `a` | AlSi10Mg-like f2 | Scalmalloy-like f2 | Room | Replicate SD / room: run-to-run (with measurement) | Feasible designs meeting the target | Inputs carrying 90 % of objective 2's variance |
+|---|---|---|---|---|---|---|
+| 1 | 5.02 | 3.30 | 4.93 | 1.45 and 1.20 (1.48, 1.22) | 13 % | 18 |
+| 0.3 | 4.04 | 2.16 | 3.94 | 0.30 and 0.09 (0.32, 0.11) | 13 % | 17 |
+| 0.2 | 6.54 | 4.91 | 6.45 | 0.21 and 0.06 (0.23, 0.08) | 14 % | 16 |
+| **0.1** | **1.05** | **0.12** | **0.96** | **0.06 and 0.09 (0.10, 0.11)** | **14 %** | **11** |
+| 0.05 | 1.80 | 0.96 | 1.71 | 0.06 and 0.07 (0.10, 0.09) | 11 % | 9 |
+| 0 | 2.25 | 1.35 | 2.16 | 0.04 and 0.04 (0.09, 0.07) | 11 % | 10 |
+
+At `a = 1`, two runs of the same recipe disagree by more than the whole room, so no optimizer
+can tell a better alloy from a lucky one. From `a = 0.1` down the scatter is in the realistic
+range. `RealisticCampaign` uses 0.1, which keeps a few broad local optima; pass
+`ruggedness=1.0` for the original function. At 0.1 the Scalmalloy-like baseline is close to the
+front at its own burden (0.12 against 0.09), so beating it outright is rare (0.1 % of feasible
+designs), as it is for real; the target is the one in #255: beat AlSi10Mg with less Sc than
+Scalmalloy (14 % of feasible designs).
+
+### Constraints like the real problem's
+
+| Real problem | Here | How an optimizer gets it |
+|---|---|---|
+| Element caps from PR #72, Al ≥ 85 wt% (total solute ≤ 15), Sc + Zr ≤ 1.5, Mn + Cr ≤ 7, Mg + Zn ≤ 10 wt% (Mg + Si ≤ 6 optional, since it excludes AlSi10Mg) | linear in x1..x10 | `constraints.inequality_constraints` |
+| LPBF energy density 40–120 J/mm³ | linear in the log-mapped x12..x15 | same list |
+| Sieve cuts at least 15 µm apart | linear in x19, x20 | same list |
+| Melt at least 50 °C above the liquidus (Zr, Ti, Cr, Mn and Sc raise it steeply; COST 507 tables from [`first-six`](../../bofn-seeding/first-six/results/calphad/)) | nonlinear, known | `constraints.nonlinear_inequality_constraints` |
+| At most four additions, each at least 0.1 wt% if used | combinatorial | `sample` and `is_feasible`; inside one element set, `fixed_features_for(x)` and `bounds_for(x)` |
+| Zr and Fe not on the shelf yet | by run index | `ConstraintSpec.with_feedstock_delays()`, `available_mask(run_index)` |
+| A melt that makes no usable powder; cubes that crack | unknown until run | ABANDONED (below) |
+| A clogged nozzle, a recoater crash, a bad grip | random | FAILED (below) |
+
+All linear constraints use `optimize_acqf`'s `(indices, coefficients, rhs)` format, raw or with
+`get_inequality_constraints(normalized=True)` for the unit cube. On uniform draws from the base
+problem's feasible box, the solute cap passes 27 % of points, the energy-density window 41 %, the
+superheat rule 59 % and the four-addition rule none (uniform draws use all ten), so random designs
+are never feasible; `constraints.sample` gives feasible ones directly, with 1 to 4 additions in
+equal shares ([`validation/constraints.json`](validation/constraints.json)). A test runs
+`optimize_acqf` with all of these at once and checks the result.
+
+### Noise
+
+Levels are noise-to-signal ratios: the noise SD over the output's robust spread (IQR / 1.349)
+across feasible designs.
+
+| Kind | Default | Basis |
+|---|---|---|
+| Realized vs charged composition | Recovery mean ± SD: Mg 0.88 ± 0.05, Zn 0.80 ± 0.07, Zr and Ti 0.85 ± 0.10, the rest 0.95–0.98 | Mg and Zn evaporate; Zr and Ti master alloys dissolve incompletely. Edison q14 asks for numbers |
+| Composition as measured | 5 % of the amount | EDS or ICP |
+| Run-to-run, passed downstream | Powder (node 2) 0.20, print (node 3) 0.10, microstructure (node 4b) 0.05 | A coarse powder is the powder that gets printed |
+| Measurement of what is reported | Node 2: 0.20, node 3: 0.15, node 4b: 0.15 | Density replicates in the Barrionuevo AlSi10Mg rows: median 0.17 of the spread |
+| Objective 2 | SD `sqrt((0.05 room)^2 + (0.05 f2)^2)` | Tensile scatter, plus more for weak alloys |
+
+`NoiseSpec.none()` turns all of it off; a test checks that a noise-free, failure-free run returns
+the network's values exactly.
+
+### Failed and abandoned runs (#274)
+
+Each run goes through atomize → print → test. FAILED means something mechanical went wrong, at
+10 %, 5 % and 2 % per stage regardless of the inputs: that stage and everything after it are
+lost, and the same inputs can be run again. ABANDONED means the inputs don't work: at atomize when
+node 2a is above its 85th percentile over feasible designs (no usable powder), and at print when
+node 3 is above its 75th (the cubes crack). The stage's own outputs are still reported and nothing
+downstream is, so `node_training_data` keeps the upstream rows for the upstream nodes. At `a = 0.1`
+that gives 57 % completed, 28 % abandoned and 15 % failed
+([`validation/failures.json`](validation/failures.json)). Each run's cost counts only the stages
+it reached.
+
+### Initialization and the literature
+
+`literature_data()` makes a published record that differs from the lab's function the way the
+real one does (see [`bofn-seeding/seed-data/`](../../bofn-seeding/seed-data/)):
+
+- rows cluster on six alloy families (AlSi10Mg-like, Scalmalloy-like, Al–Mn–Cr–Zr, Al–Fe–Mg–Zr,
+  Al–Mg–Si–Ti, 7xxx+Zr), each paper at its own best process setting;
+- a systematic offset (published strength looks better by half the room for improvement) plus a
+  smooth discrepancy field, so the gap is not the same everywhere;
+- twice the lab's scatter, as between labs;
+- gaps: the powder is reported in 10 % of rows, the print in 60 %, microstructure in 40 %,
+  strength in 80 %. The baselines are always reported.
+
+`initial_design(recipe)` turns a recipe into seed runs, in run order: `baseline` (AlSi10Mg-like,
+then Scalmalloy-like, each at its 10th-percentile process setting, so there is room to improve on
+both), `literature` (the best published alloys that meet the burden target, one per family, as an
+agent would pick them), `space_filling` (maximin around the others) and `sobol`. A seed that needs
+feedstock not yet on the shelf moves later. The same recipe on every policy gives the common seed
+set that the #275 plan asks for.
+
+### What the validation found
+
+`python benchmarks/eifn_synthetic/validate_synthetic.py` (about 11 minutes; `--quick` about 2)
+writes [`validation/`](validation/).
+
+| Check | What is known for the real problem | Synthetic, `a = 1` | Synthetic, `a = 0.1` |
+|---|---|---|---|
+| Replicate SD / room for improvement | Tensile about 0.04–0.05 | 1.2–1.5 | 0.06–0.09 (0.10–0.11 measured) |
+| Held-out GP R² at 25 points | Density from print settings: 0.92 within one paper, 0.20 pooled across papers | Objective 2: −0.6 | Objective 2: −0.3 |
+| How many inputs matter | Density: power, speed and hatch (ARD lengthscales 0.15–0.24), layer thickness barely (0.76) | 18 of 20 for 90 % of objective 2's variance | 11 of 20 |
+| Front reachable under the campaign's constraints | — | Not found by local search (gaps 0.2–5.7 at every f1) | Yes: exactly for f1 ≥ 0.125, within 0.0015 at f1 = 0 |
+| Run outcomes | — | 51 % completed | 57 % completed |
+
+Three things don't match the real problem, and should be kept in mind when reading results:
+
+- **Every input matters about equally.** Rastrigin and ZDT4 are sums over all their inputs, so
+  9 to 18 inputs share each node's variance (Sobol total-effect indices), while real print
+  density depends on three settings. SAASBO, which is being implemented for the function network
+  (Dec 4, point 3), assumes that a few inputs matter. This test therefore can't show
+  SAASBO's advantage on a sparse problem, and may understate it. A relevance weight on each
+  input inside the sums would fix that; it isn't done here.
+- **The process can always make up for the composition.** In the network, every composition can
+  reach the front with the right process settings. Real alloys have composition-set ceilings.
+- **Raw objective 2 is hard to learn from 25 points even when smooth** (R² below 0 at every `a`),
+  while nodes 2a and 2b are learnable (0.79 and 0.99). That is the case for modelling the network
+  node by node, as EIFN does, and it is also how the real problem looks.
+
+### What the constraints change in the optimum
+
+The minimum dose cuts the open interval `0 < f1 < 0.125` (0.1 wt% Sc) out of the front, so
+`max_hv()` is the full front's `120 + 2/3` minus `(2/3) 0.125^1.5`. `single_objective_optimum(f)`
+is the best objective 2 with at most burden `f`; at the Scalmalloy-like burden (0.825) it is
+0.092. `validation/optimum_check.json` shows the front is still reached at `a = 0.1` with three
+different element sets; at `a = 1` local search doesn't find it, so the published optimum may not
+be reachable there under these constraints.
+
 ## Choices made where the issue left room
 
 - **Multi-objective nodes.** Nodes 2, 4 and 5 are 2-output test functions. Each output is one
@@ -246,10 +416,10 @@ objective 2 (R² near 0).
 ## Tests
 
 ```bash
-python -m pytest benchmarks/eifn_synthetic -q   # 26 tests, ~30 s
+python -m pytest benchmarks/eifn_synthetic -q   # 61 tests, ~90 s
 ```
 
-The tests cover:
+The tests of the network itself cover:
 
 - the scaling constants, recomputed from scratch;
 - every node's outputs within the next node's domain;
@@ -263,7 +433,16 @@ The tests cover:
   `train_Y`, agreement with `construct_obs_set`, noisy outputs reaching the children, and a GP fit on
   each node.
 
-The last test needed a one-line fix in `benchmarks/partial_kgfn/gp_network.py`.
+[`test_tunable_network.py`](test_tunable_network.py) checks that ruggedness 1 is the original
+network, that outputs stay in the next node's domain and `gen_pareto_set` stays on the front at
+every ruggedness, and that low ruggedness is smoother. [`test_realistic.py`](test_realistic.py)
+covers the campaign layer: the sampler and each constraint rule, raw and normalized constraints,
+`optimize_acqf` with the linear and nonlinear constraints and fixed features, the feedstock
+schedule, noise-free runs equal to the network, reproducibility, composition losses, the missing
+outputs for each status, literature pseudo-data, seed designs (with late feedstock), per-node
+training data with missing rows, and the optima under the Sc floor.
+
+The training-data test needed a one-line fix in `benchmarks/partial_kgfn/gp_network.py`.
 `MultivariateNormalNetwork.rsample` expanded the inputs with sizes of 1 instead of -1, so any MC
 acquisition function that drew more than one sample from a network with a non-root node failed.
 
