@@ -224,6 +224,33 @@ def test_joint_pending_al():
     assert o["dup"] < 5e-3  # a candidate on top of a pending run moves with it: zero gain
 
 
+CORR = JOINT.split("# 1. nothing missing")[0] + """
+# the print node: a candidate = a pending run's design at a nearby laser setting (same powder), so both
+# rho inputs are pinned by data; the sampled correlation must match the GP's posterior correlation
+j = int(miss["rho"].nonzero()[0])
+xc = Xp[j].clone()
+xc[net.IPV] = (xc[net.IPV] + 0.04).clamp(0, 1)
+eps2 = {{n: torch.randn(1, S, generator=gen) for n in net.ORDER}}
+vc, oc, vp, op = PO.joint_node_samples(fl, model.network, xc[None], eps2, Xp, miss, eps_p)
+emp = float(torch.corrcoef(torch.stack([vc["rho"][0], vp["rho"][j]]))[0, 1])
+gp = model.network.gp["rho"]
+par = net.SPEC["rho"][1]
+zc = BA.node_input("rho", xc[None].unsqueeze(-2), {{p: vc[p][:, :1] for p in par}})[0]
+zp = BA.node_input("rho", Xp[j:j+1].unsqueeze(-2), {{p: vp[p][j:j+1, :1] for p in par}})[0]
+mc_, vc_, Vc_ = gp.post_std(zc, return_V=True)
+mp_, vp_, Vp_ = gp.post_std(zp, return_V=True)
+ana = float(gp.cov_std(zc, Vc_, zp, Vp_)[0, 0] / (vc_ * vp_).sqrt()[0])
+spread = float(torch.stack([vc[p][0].std() for p in par]).max())
+print(json.dumps(dict(emp=emp, ana=ana, spread=spread)))
+"""
+
+
+def test_joint_pending_correlation_al():
+    o = _py(CORR.format(name="al"))
+    assert o["spread"] < 1e-2  # the candidate's print inputs are pinned by data
+    assert abs(o["emp"] - o["ana"]) < 0.05, o  # 4096 samples: the joint draw has the GP's posterior correlation
+
+
 def test_joint_pending_cu():
     o = _py(JOINT.format(name="cu-toy"))
     assert o["n_pending"] >= 1
