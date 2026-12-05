@@ -1,0 +1,6 @@
+# Dec 4 follow-up, second batch: pending only until the stage's viability model is on, and a random-number control.
+al 1 mixed 0-19 viab_node_pend3 viab_node_mc
+cu-toy 1 mixed 0-15 viab_node_pend3 viab_node_mc
+al 1 edge 0-15 viab_node_pend3
+al 0 mixed 0-15 viab_node_pend3
+cu-phys 1 mixed 0-11 viab_node_pend3

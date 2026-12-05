@@ -46,6 +46,11 @@ kriging believer above:
                     viability models too, as a constrained BoTorch acquisition would gate them).
     partial_joint   partial with joint pending instead of the kriging believer: how much the Nov 26
                     emulation of Ax >= 1.2.4 depended on the believer.
+    viab_node_pend3 viab_node, with a stage's abandoned runs pending only until that stage's viability
+                    model switches on (3 input-labelled failures there), as in `ledger.pending_designs(
+                    abandoned_until_labels=3)`.
+    viab_node_mc    viab_node with other Monte Carlo base samples (same failure draws): a control for how far
+                    two runs of the same strategy drift apart on random numbers alone.
 
 `run(..., reuse=False)` is a full-pipeline policy: every decision is a new design taken through every
 stage, scored by the same network EI on the same pool (the source `eifn` also has a local refinement
@@ -73,9 +78,10 @@ from failmodel import Q_MIN, FailureModel
 torch.set_default_dtype(torch.double)
 
 STRATEGIES = ("drop", "abandon", "partial", "keep", "impute", "impute_extreme", "viab_x", "viab_x_partial", "viab_node", "viab_node_ec",
-              "pend_node", "viab_node_pend", "partial_joint")
-NODE_LEVEL = ("viab_node", "viab_node_ec", "viab_node_pend")
-JOINT_PENDING = ("pend_node", "viab_node_pend", "partial_joint")  # X_pending sampled jointly, not a kriging believer
+              "pend_node", "viab_node_pend", "partial_joint", "viab_node_pend3", "viab_node_mc")
+NODE_LEVEL = ("viab_node", "viab_node_ec", "viab_node_pend", "viab_node_pend3", "viab_node_mc")
+MC_OFFSET = {"viab_node_mc": 7919}  # base-sample seed offset (0 for every other strategy)
+JOINT_PENDING = ("pend_node", "viab_node_pend", "partial_joint", "viab_node_pend3")  # X_pending sampled jointly, not a kriging believer
 LS_NODES = {"al": ("q", "rho", "U"), "cu": ("q", "rho_m", "U", "m")}  # length scales logged each iteration
 VIABLE_BOUND = 0.8  # AddExecutionViability's feasibility threshold
 MIN_ZEROS = 3  # its trigger: at least this many abandoned (input-labelled) runs
@@ -395,6 +401,10 @@ class DataView:
         self.pending = []  # (design x, nodes pending)
         self.vx = ([], [])  # viability over x: (designs, labels)
         stage_nodes = {r_stage: n for r_stage, n in GATE_NODE[net.family].items()}
+        zeros_at = {}  # input-labelled failures per stage: its viability model is on from MIN_ZEROS
+        for r in fl.rows:
+            if r["status"] == "FAILED" and r["label"] == "input":
+                zeros_at[r["stage"]] = zeros_at.get(r["stage"], 0) + 1
         for t in fl.trials:
             rows = [fl.rows[i] for i in t["rows"]]
             blk = t["blocked"]
@@ -415,6 +425,8 @@ class DataView:
             elif strategy in ("pend_node", "viab_node_pend") and blk["label"] == "input":
                 # the Dec 4 lists: the run is abandoned at the stage that failed; its stages up to there are fit
                 self.pending.append((t["x"], missing))
+            elif strategy == "viab_node_pend3" and blk["label"] == "input" and zeros_at.get(blk["stage"], 0) < MIN_ZEROS:
+                self.pending.append((t["x"], missing))  # pending only until the stage's viability model is on
             elif strategy == "viab_x" and blk["label"] == "input":
                 self.pending.append((t["x"], [n for n in net.ORDER if n not in calphad_nodes]))
             elif strategy == "viab_x_partial" and blk["label"] == "input":
@@ -623,11 +635,13 @@ def _pending_gate(fl: FailLab, model: Model, Xp, vals_p):
     return w
 
 
-def gated_ei(fl: FailLab, model: Model, P, is_new, eps, best, it, chunk=8192, want_gates=False):
+def gated_ei(fl: FailLab, model: Model, P, is_new, eps, best, it, chunk=8192, want_gates=False, want_both=False):
     """Network EI with the strategy's viability gates; is_new [m] marks new-design chains.
-    With want_gates, also return each gated stage's mean gate per candidate (its P(viable))."""
+    With want_gates, also return each gated stage's mean gate per candidate (its P(viable)).
+    With want_both (joint-pending strategies), also return the same candidates' EI without the pending
+    runs, from the same Monte Carlo samples (used by pending/bubble_network.py)."""
     BA, net = fl.BA, fl.net
-    out = []
+    out, out0 = [], []
     gmean = {}
     for i0 in range(0, P.shape[0], chunk):
         x = P[i0 : i0 + chunk]
@@ -665,10 +679,13 @@ def gated_ei(fl: FailLab, model: Model, P, is_new, eps, best, it, chunk=8192, wa
             wp = _pending_gate(fl, model, Xp, vals_p) if model.vnode else torch.ones_like(obj_p)
             ip = ((obj_p - best).clamp_min(0) * wp).max(0).values  # [S]
             out.append(((obj - best).clamp_min(0) * w - ip).clamp_min(0).mean(-1))
+            out0.append(((obj - best).clamp_min(0) * w).mean(-1))
         else:
             out.append(((obj - best).clamp_min(0) * w).mean(-1))
     if want_gates:
         return torch.cat(out), {st: torch.cat(v) for st, v in gmean.items()}
+    if want_both:
+        return torch.cat(out), torch.cat(out0) if out0 else torch.cat(out)
     return torch.cat(out)
 
 
@@ -760,8 +777,9 @@ def run(net, strategy: str, scenario: str, kappa: float, seed: int, budget: floa
             lots += [i] * 64
         P, cost = torch.cat(pools), torch.cat(costs)
         is_new = torch.tensor([l < 0 for l in lots])
-        eps = POL.eps_for(P.shape[0], S_MC, it)
-        gv = torch.Generator().manual_seed(900_000 + 1000 * seed + it)
+        mc = MC_OFFSET.get(strategy, 0)
+        eps = POL.eps_for(P.shape[0], S_MC, it + mc)
+        gv = torch.Generator().manual_seed(900_000 + 1000 * seed + it + mc)
         eps["_vx"] = torch.randn(P.shape[0], S_MC, generator=gv)
         for st in ("A", "L", "U", "M"):
             eps["_v" + st] = torch.randn(P.shape[0], S_MC, generator=gv)

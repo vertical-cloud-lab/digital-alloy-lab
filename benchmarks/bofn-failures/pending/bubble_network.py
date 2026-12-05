@@ -2,8 +2,8 @@
 
 Replays `pend_node` (and `viab_node_pend`) campaigns on the aluminum network (the campaigns are
 deterministic, so the replay is the same run as in results/) and, every few iterations, scores the
-whole candidate pool twice: with the pending runs sampled jointly (what the strategy uses) and with
-no pending runs. For each candidate it records the ratio of the two values and its distance to the
+whole candidate pool twice from the same Monte Carlo samples: with the pending runs' sampled bar
+(what the strategy uses) and without it. For each candidate it records the ratio of the two values and its distance to the
 nearest pending run in the print node's input space (P, v, f, g, q; posterior means), in the print
 node's fitted length scales. It also records the pending runs' share of the Monte Carlo samples in
 which they set the bar (their best sampled improvement), and, for viab_node_pend, how often the
@@ -43,11 +43,9 @@ def _diag(fl, model, P, is_new, eps, best, it):
     if model.joint is None or it % EVERY:
         return
     with torch.no_grad():
-        g_with = _orig(fl, model, P, is_new, eps, best, it)
-        joint, model.joint = model.joint, None
-        g_without = _orig(fl, model, P, is_new, eps, best, it)
-        model.joint = joint
-        Xp, miss = joint
+        # the same Monte Carlo samples with and without the pending runs' bar, so the ratio is the pending effect alone
+        g_with, g_without = _orig(fl, model, P, is_new, eps, best, it, want_both=True)
+        Xp, miss = model.joint
         # distance to the nearest pending run in the print node's input space, in its length scales
         vals_c, inps_c = model._mean_path(P)
         vals_p, inps_p = model._mean_path(Xp)
@@ -65,15 +63,15 @@ def _diag(fl, model, P, is_new, eps, best, it):
         ratio=(g_with[ok] / g_without[ok]).tolist(), dist=dist[ok].tolist(), new=is_new[ok].tolist(),
         chosen_with=int(g_with.argmax()), chosen_without=int(g_without.argmax()),
         same_choice=bool(int(g_with.argmax()) == int(g_without.argmax())),
-        pend_bar_mean=float(ip.mean()), pend_bar_share=float((ip > 0).double().mean()),
+        pend_bar_mean=float(ip.mean()), pend_bar_share=float((ip > 1e-6).double().mean()),
         gate_mean=float(wp.mean()) if model.vnode else None,
         ls_rho=[round(float(v), 4) for v in gp.ls],
     ))
 
 
-def patched(fl, model, P, is_new, eps, best, it, chunk=8192, want_gates=False):
+def patched(fl, model, P, is_new, eps, best, it, chunk=8192, want_gates=False, want_both=False):
     _diag(fl, model, P, is_new, eps, best, it)
-    return _orig(fl, model, P, is_new, eps, best, it, chunk=chunk, want_gates=want_gates)
+    return _orig(fl, model, P, is_new, eps, best, it, chunk=chunk, want_gates=want_gates, want_both=want_both)
 
 
 PO.gated_ei = patched
@@ -85,7 +83,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="0-7")
     ap.add_argument("--strategies", nargs="+", default=["pend_node", "viab_node_pend"])
+    ap.add_argument("--plot-only", action="store_true", help="redo the summary and figure from bubble_network.json")
     a = ap.parse_args()
+    if a.plot_only:
+        summarize(json.loads((HERE / "bubble_network.json").read_text()))
+        return
     lo, hi = (int(v) for v in a.seeds.split("-"))
     finals = {}
     for strategy in a.strategies:
@@ -159,15 +161,25 @@ def plot(out):
     for s_ in ("top", "right"):
         ax.spines[s_].set_visible(False)
     ax = axes[1]
-    for s, v in res.items():
-        b = [q for q in v["by_iteration"] if q["far_median"] is not None]
-        ax.plot([q["n_pending"] for q in b], [q["far_median"] for q in b], "o", color=color.get(s, "#666"), ms=5, alpha=0.7, label=label.get(s, s))
+    bins = [(0, 5), (5, 10), (10, 15), (15, 40)]
+    xs = np.arange(len(bins))
+    for k, (s, v) in enumerate(res.items()):
+        b = v["by_iteration"]
+        changed = [1 - np.mean([q["same_choice"] for q in b if lo <= q["n_pending"] < hi]) if any(lo <= q["n_pending"] < hi for q in b) else np.nan
+                   for lo, hi in bins]
+        ax.bar(xs + (k - 0.5) * 0.36, changed, width=0.34, color=color.get(s, "#666"), label=f"{label.get(s, s)}: decision changed")
+        if s == "pend_node":
+            bar = [np.mean([q["pend_bar_share"] for q in b if lo <= q["n_pending"] < hi]) if any(lo <= q["n_pending"] < hi for q in b) else np.nan
+                   for lo, hi in bins]
+            ax.plot(xs, bar, "o-", color="#191919", lw=2, ms=6, label="pend_node: samples where a pending run sets the bar")
+    ax.set_xticks(xs)
+    ax.set_xticklabels([f"{lo}-{hi - 1}" if hi < 40 else f"{lo}+" for lo, hi in bins])
     ax.set_xlabel("runs on the pending list")
-    ax.set_ylabel("median value ratio, candidates ≥ 3 length scales away")
-    ax.set_title("far from every pending run: the raised bar", fontsize=10)
+    ax.set_ylabel("share")
+    ax.set_title("pile-up: the list sets the bar as it grows", fontsize=10)
     ax.set_ylim(0, 1.05)
-    ax.grid(alpha=0.3)
-    ax.legend(fontsize=8, loc="lower left")
+    ax.grid(axis="y", alpha=0.3)
+    ax.legend(fontsize=7.5, loc="upper left")
     for s_ in ("top", "right"):
         ax.spines[s_].set_visible(False)
     fig.tight_layout()

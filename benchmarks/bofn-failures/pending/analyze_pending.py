@@ -156,9 +156,11 @@ def ls_table(runs, rerun):
     return out
 
 
-def spacing(r, fam):
+def spacing(r, fam, same_powder=False):
     """For each input-labelled, non-precondition failure of the gated stage after the first: the distance
-    to the nearest earlier one in that node's input space, in the length scales fitted when it was chosen."""
+    to the nearest earlier one in that node's input space, in the length scales fitted when it was chosen.
+    With same_powder, instead: 1 if an earlier failure used the same powder (identical non-process inputs,
+    i.e. a reprint of a lot that already failed), else 0."""
     st_, node, _ = GATE_NODE[fam]
     rows = [f for f in r.get("failed_rows", []) if f["stage"] == st_ and f["label"] == "input" and not f["pre"] and f["z"]]
     out = []
@@ -166,9 +168,13 @@ def spacing(r, fam):
         it = rows[k]["trial"] + 1
         if it >= len(r["curve"]) or "ls" not in r["curve"][it]:
             continue
-        ls = np.array(r["curve"][it]["ls"][node])
         zk = np.array(rows[k]["z"])
         prev = np.array([f["z"] for f in rows[:k]])
+        if same_powder:  # the powder's inputs: CALPHAD outputs and q (aluminum f, g, q; copper f, g, h, q)
+            hi = 5 if fam == "al" else 6
+            out.append(float(np.any(np.all(np.abs(prev[:, 2:hi] - zk[2:hi]) < 1e-6, axis=-1))))
+            continue
+        ls = np.array(r["curve"][it]["ls"][node])
         d = np.sqrt((((prev - zk) / ls) ** 2).sum(-1)).min()
         out.append(float(d))
     return out
@@ -181,12 +187,14 @@ def spacing_table(runs, rerun):
         res = {}
         for strat in ("keep", "pend_node", "viab_node", "viab_node_pend", "partial_joint"):
             src = rerun[cell][scen].get(strat) or runs[cell][scen].get(strat, {})
-            ds = []
+            ds, sp = [], []
             for r in src.values():
                 ds += spacing(r, fam)
+                sp += spacing(r, fam, same_powder=True)
             if ds:
                 ds = np.array(ds)
-                res[strat] = dict(n=int(ds.size), median=float(np.median(ds)), share_lt_r50=float((ds < R50).mean()),
+                res[strat] = dict(n=int(ds.size), median=float(np.median(ds)), share_same_powder=float(np.mean(sp)),
+                                  share_lt_r50=float((ds < R50).mean()),
                                   share_r50_r90=float(((ds >= R50) & (ds < R90)).mean()), share_ge_r90=float((ds >= R90).mean()),
                                   share_lt_0_1=float((ds < 0.1).mean()), values=ds.round(4).tolist())
         out[f"{cell}/{scen}"] = res
@@ -259,11 +267,11 @@ def write_tables(tabs, cons, pool, lst, spc, chk):
               "For each input-caused failure of the print (Al) or Mines session (Cu) after the first: the distance to the nearest "
               "earlier one in that node's input space, in the length scales fitted when it was chosen. "
               f"Inside {R50} ℓ the pending bubble is above half strength; beyond {R90} ℓ it has faded to under 10 %.", "",
-              "| Cell | Strategy | failures | median distance (ℓ) | < 0.1 ℓ | < r50 | r50 to r90 | ≥ r90 |", "|---|---|---|---|---|---|---|---|"]
+              "| Cell | Strategy | failures | median distance (ℓ) | < 0.1 ℓ | < r50 | r50 to r90 | ≥ r90 | reprint of a powder that already failed |", "|---|---|---|---|---|---|---|---|---|"]
         for k, res in spc.items():
             for st, r in res.items():
                 L.append(f"| {k} | {st} | {r['n']} | {r['median']:.2f} | {100 * r['share_lt_0_1']:.0f} % | {100 * r['share_lt_r50']:.0f} % | "
-                         f"{100 * r['share_r50_r90']:.0f} % | {100 * r['share_ge_r90']:.0f} % |")
+                         f"{100 * r['share_r50_r90']:.0f} % | {100 * r['share_ge_r90']:.0f} % | {100 * r['share_same_powder']:.0f} % |")
         L.append("")
     if chk:
         L += ["## Check: Nov 26 strategies re-run with the edited `policy.py`", "", "| run set | seeds | identical spend curves | max |Δ final best| |", "|---|---|---|---|"]

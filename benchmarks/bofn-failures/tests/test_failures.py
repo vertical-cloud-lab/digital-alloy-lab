@@ -165,6 +165,9 @@ def test_strategy_rules():
     assert o["viab_node_pend"]["blocked_obs_kept"] == o["viab_node_pend"]["blocked_obs"] and o["viab_node_pend"]["pending"] == ni
     assert o["viab_node_pend"]["vnode_zeros"] == o["viab_node_pend"]["n_input_rows"]
     assert o["partial_joint"]["blocked_obs_kept"] == o["partial_joint"]["blocked_obs"] and o["partial_joint"]["pending"] == nb
+    # pending only while the stage's viability model is off; here it is on (3+ zeros at the print), so nothing is pending
+    assert o["viab_node_pend3"]["n_input_rows"]["L"] >= 3 and o["viab_node_pend3"]["pending"] == 0
+    assert o["viab_node_pend3"]["vnode_zeros"] == o["viab_node_pend3"]["n_input_rows"]
 
 
 JOINT = """
