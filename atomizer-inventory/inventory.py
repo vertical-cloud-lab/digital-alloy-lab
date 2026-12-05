@@ -533,7 +533,8 @@ def cmd_set(db, args):
         die("in_use can't be more than qty; `count` the item if qty is wrong")
     batch = secrets.token_hex(6)
     db[LOG].insert_one(entry(meta, batch, "set", args.id, {}, {},
-                             before={f: before.get(f) for f in [*sets, *adds]}, set=sets, added=adds))
+                             before={f: before.get(f) for f in [*sets, *adds]}, set=sets, added=adds,
+                             note=args.note))
     print(f"updated {args.id}: " + ", ".join([*sets, *(f + "+=" for f in adds)]) + f" (batch `{batch}`)")
 
 
@@ -653,8 +654,8 @@ def summary(e):
     if a == "set":
         parts = [f"{f}: {cell(e['before'].get(f)) or '—'} → {cell(v) or '—'}" for f, v in e.get("set", {}).items()]
         parts += [f"{f} += {cell(v)}" for f, v in e.get("added", {}).items()]
-        return "; ".join(parts)
-    verb = {"use": "used", "receive": "received", "count": "counted", "install": "put into use",
+        return "; ".join(parts) + (f". {cell(e['note'])}" if e.get("note") else "")
+    verb ={"use": "used", "receive": "received", "count": "counted", "install": "put into use",
             "undo": f"undid entry {str(e.get('undoes', ''))[-8:]}"}.get(a, a)
     parts = []
     if "qty_after" in e:
