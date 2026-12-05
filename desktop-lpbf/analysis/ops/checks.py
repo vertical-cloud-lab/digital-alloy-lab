@@ -111,6 +111,9 @@ def tess(shape, tol=CHORD):
 
 
 def to_manifold(V, F):
+    """(manifold, hull): hull is True when the mesh doesn't close into a manifold and its convex hull stands in. A hull
+    over-states every overlap, so path_check confirms each of its contacts exactly (the guard panels with the monitoring
+    hardware's cut-outs, 2026-12-05: their hull is 100 times their volume)."""
     tm = trimesh.Trimesh(V, F, process=True)
     tm.merge_vertices(digits_vertex=4)
     tm.remove_unreferenced_vertices()
@@ -118,8 +121,8 @@ def to_manifold(V, F):
         tm.invert()
     m = mf.Manifold(mf.Mesh(vert_properties=np.asarray(tm.vertices, np.float32), tri_verts=np.asarray(tm.faces, np.uint32)))
     if m.status() != mf.Error.NoError or m.is_empty():
-        m = mf.Manifold.hull_points(np.asarray(tm.vertices, np.float32))
-    return m
+        return mf.Manifold.hull_points(np.asarray(tm.vertices, np.float32)), True
+    return m, False
 
 
 # ------------------------------------------------------------------------------------------------ the scene
@@ -154,11 +157,14 @@ class Scene:
             else:
                 objs.append(dict(name=p.name, part=i, item=None, key=None, pn=p.mcm, shape=p.shape, kind="part"))
         self.objs = objs
-        # cache tessellations by the cad sources' hash + module + reservoir
+        # cache tessellations by the cad sources' hash + module + reservoir + the list of objects. The list is in the key
+        # because build() returns another one with LPBF_MONITORING=1 from the same sources: without it, a default run after a
+        # monitoring run (or the reverse) loaded the other model's meshes and paired them with the wrong objects (2026-12-05)
         h = hashlib.sha256()
         for f in sorted(pathlib.Path(cad).glob("*.py")):
             h.update(f.read_bytes())
         h.update(f"{module}-{reservoir}-{CHORD}-nocal".encode())
+        h.update("\n".join(o["name"] for o in objs).encode())
         CACHE.mkdir(parents=True, exist_ok=True)
         cf = CACHE / f"mesh-{h.hexdigest()[:16]}.pkl"
         if cf.exists():
@@ -205,8 +211,13 @@ class Scene:
     def manifold(self, i):
         o = self.objs[i]
         if o["man"] is None and o["V"] is not None:
-            o["man"] = to_manifold(o["V"], o["F"])
+            o["man"], o["hull"] = to_manifold(o["V"], o["F"])
         return o["man"]
+
+    def is_hull(self, i):
+        """True if object i's overlap solid is its convex hull (see to_manifold)."""
+        self.manifold(i)
+        return bool(self.objs[i].get("hull"))
 
     def exact_volume(self, i, Mi, j, Mj):
         """OpenCascade exact shared volume of objects i and j at the given 4x4 poses."""
@@ -303,9 +314,13 @@ def path_check(sc: Scene, state, present, moving, path, ds=2.0, start_skip=0.3, 
                 if vol <= VOL_TOL:
                     continue
                 key = (i, j)
-                if key in cleared and vol <= 3.0 * cleared[key] + VOL_TOL:
+                # with a convex hull standing in for either object, the overlap volume says nothing about the contact: confirm
+                # every touching sample exactly, and don't let an earlier clear one pass the rest (on 2026-12-05 that let the
+                # roller coupling of M9.2 through the back guard panel with the monitoring hardware on)
+                hull = sc.is_hull(i) or sc.is_hull(j)
+                if not hull and key in cleared and vol <= 3.0 * cleared[key] + VOL_TOL:
                     continue
-                ve = sc.exact_volume(i, Mi, j, w.M[j]) if (exact and n_exact < max_exact) else vol
+                ve = sc.exact_volume(i, Mi, j, w.M[j]) if (exact and (hull or n_exact < max_exact)) else vol
                 n_exact += 1
                 if ve == ve and ve <= VOL_TOL:
                     cleared[key] = vol

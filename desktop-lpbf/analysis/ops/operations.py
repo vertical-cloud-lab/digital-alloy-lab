@@ -106,6 +106,15 @@ STACK = ["Heater block", "Cartridge heaters", "Type K thermocouples", "Macor sta
          "Heater-block helical inserts", "Disc springs under", "Rod set screws"]
 MODULE_BODY = ["Build module", "Spigot O-ring", "bottom flange: gland plate", "gland-plate O-ring", "handle (6061", "Gland-plate screws",
                "Handle screws", "Captive M6", "Captive-screw retainers"]
+# Monitoring parts (PR 281; build(monitoring=True) or LPBF_MONITORING=1) that are fixed to a part an operation takes out, and so
+# leave with it. None of these names is in the default model, where these keys match nothing (2026-12-05).
+RIDERS = {
+    "left liner": ["LW cover slide", "LW cover-slide clip"],                      # the clip is folded onto the left liner
+    "lid": ["LP adapter", "LP window", "LP cover slide", "LP camera filters", "LP camera lens", "LP camera (monochrome",
+            "G-10 thermal break ring under the LP"],                                # the steep camera's boss is screwed to the lid
+    "stack": ["AE waveguide", "AE cartridge", "AE spring", "AE sensor in the cartridge", "AE coaxial feedthrough"],   # in the rod end
+}
+
 LID_SET = ["Chamber lid", "Window flange", "fused-silica window", "Window O-ring", "Window retaining ring", "Field-stop", "Cover-slide drawer",
            "Cover slide (", "Drawer O-ring", "Drawer latches", "Drawer latch wing head", "Drawer latch receptacles", "Drawer-closed sensor", "Gas knife", "Dose chute",
            "Metering base", "Metering-base O-ring", "Metering-base dock-face", "NFC reader", "Dovetail rails", "Roller shaft:", "Roller feedthrough",
@@ -358,7 +367,7 @@ def catalogue(module="M50"):
         remove("Back liner, lower right: forward under the ball screw, left 25 mm, out through the door", ["Lift-out wall liner, back lower right"],
                [LINER_PATHS["back lower right"]], minutes=1, state={"recoater": 0.0}),
         note("Recoater to the right end of its stroke (x +100), so the carriage block is clear of the left pieces", 1),
-        remove("Left side liner with its pull tab (mirror of the right)", ["Lift-out wall liner, left", "Liner pull tab, left"],
+        remove("Left side liner with its pull tab (mirror of the right)", ["Lift-out wall liner, left", "Liner pull tab, left"] + RIDERS["left liner"],
                [LINER_PATHS["left"]], minutes=2, state={"recoater": 206.0}),
         remove("Back liner, upper left: forward over the ball screw to y 54 (behind the dose chute), right 50 mm, out through the door",
                ["Lift-out wall liner, back upper left"], [LINER_PATHS["back upper left"]], minutes=1,
@@ -375,7 +384,7 @@ def catalogue(module="M50"):
                [[(0, 0, 0), tuple(100.0 * c for c in CAM_UP), tuple(100.0 * c + d for c, d in zip(CAM_UP, (0, -520, 0)))],
                 [(0, 0, 0), tuple(140.0 * c for c in CAM_UP), tuple(140.0 * c + d for c, d in zip(CAM_UP, (0, -520, 0)))]]),
         screws("Twenty M5 lid screws, with the optics bridge 67 mm above the heads", "lid", 15),
-        remove("Lid with everything on it: up as far as the lens allows, then out the front", LID_SET,
+        remove("Lid with everything on it: up as far as the lens allows, then out the front", LID_SET + RIDERS["lid"],
                [lift_then(5, FRONT), lift_then(15, FRONT), lift_then(19, FRONT)], minutes=5),
         note("Clean the gland, new FKM cord, refit; leak check 1 h", 90),
     ]))
@@ -400,7 +409,7 @@ def catalogue(module="M50"):
         screws("Six M4 gland-plate screws from below", f"gland_{module}", 4),
         remove("Gland plate, heater stack, rod and its welded rod-end block down out of the bore together (the gland plate rides on the rod)",
                ["bottom flange: gland plate", "gland-plate O-ring", "Rod O-rings", "handle (6061", "Handle screws"] + STACK +
-               ["Rod end", "Striker disc", "Striker screws"], [[(0, 0, 0), (0, 0, -260)]], minutes=4),
+               ["Rod end", "Striker disc", "Striker screws"] + RIDERS["stack"], [[(0, 0, 0), (0, 0, -260)]], minutes=4),
         note("On the bench: the two rod set screws out of the head, the rod (with its welded rod-end block, the block's weld-in feedthroughs and the "
              "striker) pulled down out of the head's socket and through the gland plate; the two 2-114s then come out of their grooves. The rod's top "
              "end is a plain Ø15.875 tube end in the gland's Ø15.93 throat", 15),
