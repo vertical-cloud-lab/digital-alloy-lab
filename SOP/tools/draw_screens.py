@@ -10,6 +10,7 @@ from the photos and squared up. Units: the screen's content area is 1600 x 880.
 Needs Google Chrome or Chromium to render the PNGs.
 """
 
+import math
 import os
 import shutil
 import subprocess
@@ -123,7 +124,7 @@ def status_and_slider(ready_lit=False):
 def icon_furnace(cx, cy):
     dots = "".join('<circle cx="%.1f" cy="%.1f" r="1.4" fill="%s"/>' % (x, y, WHITE)
                    for x in (cx - 17.5, cx + 17.5) for y in range(int(cy - 44), int(cy - 16), 6))
-    wave = " ".join("%.1f,%.1f" % (cx - 28 + i * 1.0, cy + 28 - 7 * abs(__import__("math").sin(i * 3.14159 / 14)))
+    wave = " ".join("%.1f,%.1f" % (cx - 28 + i * 1.0, cy + 28 - 7 * abs(math.sin(i * math.pi / 14)))
                     for i in range(57))
     return ('<path d="M%.1f,%.1f V%.1f H%.1f V%.1f M%.1f,%.1f V%.1f H%.1f V%.1f" fill="none" stroke="%s" '
             'stroke-width="2"/>' % (cx - 22, cy - 50, cy - 8, cx + 22, cy - 50, cx - 13, cy - 50, cy - 16, cx + 13,
@@ -142,7 +143,6 @@ def icon_back(cx, cy):
 
 
 def icon_gear(cx, cy, r=21, sw=2.2):
-    import math
     pts = []
     teeth = 9
     for i in range(teeth * 4):
@@ -165,7 +165,6 @@ def icon_messages(cx, cy):
 
 
 def icon_wave(cx, cy, s=1.0):
-    import math
     x0, y0 = cx - 25 * s, cy + 22 * s
     pts = " ".join("%.1f,%.1f" % (cx - 19 * s + i * 0.5 * s, cy - 1 * s - 17 * s * math.cos(i * 0.5 * 2 * math.pi / 9))
                    for i in range(81))

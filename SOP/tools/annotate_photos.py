@@ -19,6 +19,8 @@ import urllib.request
 
 from PIL import Image, ImageDraw, ImageFont
 
+from draw_screens import unit_to_px
+
 PHOTOS = {
     "img1": "https://github.com/user-attachments/assets/5508435d-f307-4b92-abfc-fd1b78a6bdae",  # argon regulator
     "img2": "https://github.com/user-attachments/assets/f7b068fc-49ed-4a2b-881a-a7d619cb298d",  # open chamber
@@ -187,11 +189,7 @@ K = {
 }
 
 SCREENS = os.path.join(OUT_DIR, "screen-%s.png")
-
-
-def U(x, y):
-    """Screen units of draw_screens.py (content area 1600 x 880) to pixels in its PNGs."""
-    return ((x + 48) * 2, (y + 48) * 2)
+U = unit_to_px  # screen units of draw_screens.py (content area 1600 x 880) to pixels in its PNGs
 
 
 def UB(x0, y0, x1, y1):
