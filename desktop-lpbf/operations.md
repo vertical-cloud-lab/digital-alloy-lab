@@ -47,8 +47,13 @@ decisions.md item 16 asked for two fixes to the monitoring hardware (`LPBF_MONIT
   They fail on the default model too, on the front-left optics post, the bridge and the guard (fix 8 below, still open). With T5
   fitted, its camera, wedge, hood and duct are met first. The checker takes a part out of the scene even when its step fails, so
   M8.4 is checked with the servo and standoff already gone, on both models.
-- **Not checked:** the sliding seal's friction (the knob's pull force), and whether the liner's Ø5 hole lines up with the tube
-  each time the liner goes back in (0.9 mm radial clearance against the liner's clips and slotted screw hole).
+- **The whole M50 catalogue with the monitoring hardware on:** 101 pass, 1 warn, 23 fail (the fold's run: 97, 1, 25;
+  [`results-M50-monitoring-item16-full.md`](analysis/out/ops/results-M50-monitoring-item16-full.md)). Only the steps above
+  changed; the other 169 give the same result and the same tightest gap, so the knob and rod in front of the chamber's left side
+  block nothing else. A control run with the tube pulled only 0.5 mm fails M3.8 on the tube, so the check does see it.
+- **Not checked:** the sliding seal's friction (the knob's pull force), whether the liner's Ø5 hole lines up with the tube
+  each time the liner goes back in (0.9 mm radial clearance against the liner's clips and slotted screw hole), and the supply
+  hose to the valve, which has to flex 10 mm and isn't drawn.
 
 ## Round 6 (2026-11-25)
 
@@ -482,6 +487,7 @@ OPS_CACHE=/tmp/<you>/ops /tmp/venv/bin/python desktop-lpbf/analysis/ops/run_ops.
 # item 16 (2026-12-05), with the monitoring hardware on: about 1.5 min on M50, 3 min on S25 or L75
 LPBF_MONITORING=1 OMP_NUM_THREADS=1 /tmp/venv/bin/python desktop-lpbf/analysis/ops/run_ops.py desktop-lpbf/cad M50 --no-png --only=M3,M8 --tag=-monitoring-item16
 LPBF_MONITORING=1 OMP_NUM_THREADS=1 /tmp/venv/bin/python desktop-lpbf/analysis/ops/run_ops.py desktop-lpbf/cad S25 --no-png --only=S1,S2,S3,U1,U2,U4,M3,M8 --tag=-monitoring-item16   # or L75
+LPBF_MONITORING=1 OMP_NUM_THREADS=1 /tmp/venv/bin/python desktop-lpbf/analysis/ops/run_ops.py desktop-lpbf/cad M50 --no-png --tag=-monitoring-item16-full   # every operation, about 4.5 min
 ```
 
 `--only=U4,M3` runs some operations. `--no-png` skips the pictures. `--tag=-x` writes `results-<module>-x.*`. A changed model is tessellated again (~2-5 min); `OPS_CACHE` sets where (default `/tmp/ops-work/cache`).

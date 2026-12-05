@@ -12,7 +12,10 @@
 > - **Result on M50:** pass from x −450, 0 bad frames out of 422, 1.6 mm closest (the liner over the open chamber door), 33.6 %
 >   elbow, 24.6 s robot time, 0.087 kg held. Without the monitoring hardware the job gives the same frames, clearance and time
 >   (0.073 kg held; [`ops_item16_default.md`](analysis/out/robot/ops_item16_default.md), the same as the fold's `ops_fold.md`).
-> - **Not re-run:** the robot's other 13 jobs. None of them touches the purge parts or the left liner.
+> - **All 14 M50 jobs with the monitoring hardware on pass** ([`ops_item16_monitoring.md`](analysis/out/robot/ops_item16_monitoring.md)).
+>   Twelve give the same frames and closest clearance as the fold's run. The cover-slide drawer's planned path changed again: 1.8 mm
+>   at its closest (the fold's run with the monitoring hardware: 0.6 mm; without it: 1.8 mm). The knob and rod in front of the
+>   chamber's left side are in none of the jobs' closest pairs.
 
 > **Update 2026-11-25 (round 6): the liner, reservoir and blade-cartridge jobs have run, and all four pass on M50** (section "Round 6"
 > below, [`ops_r6.md`](analysis/out/robot/ops_r6.md)). On the first run only the reservoir passed.

@@ -58,8 +58,14 @@ name says "envelope".
    - **Depth and stop:** the riser's sleeve runs in a slotted fork on a bracket clamped on the fitting's hex. The slot's closed
      end is the depth stop. The tube's end then sits 2.5 mm in front of the clip, in the middle of the 4 mm deep plenum.
    - **How it comes out:** a person pulls a knob in front of the chamber 10 mm to the left; the valve rides on the tube. The tube's
-     end is then 5.0 mm behind the liner's outer face. M3.6–M3.8 pass on M50, S25 and L75 (operations.md).
+     end is then 5.0 mm behind the liner's outer face. M3.6–M3.8 pass on M50, S25 and L75 (operations.md), with the pulled tube
+     left in the left liner's check; pulled only 0.5 mm, the liner fails on it. The robot's left liner passes on M50 (robot-ops.md).
    - **The slide's clip** now stops 0.5 mm above the liner's bottom edge. It hung 2 mm below it and met the dropped door.
+   - **Interference** (M50, 349 parts: the channel, the stop bracket, the sleeve and the rod and knob are new): 0 in the six
+     states and the eight sweeps, and every sweep's tightest gap as before
+     ([`interference-monitoring-M50-M-item16.md`](../analysis/out/monitoring/mech/interference-monitoring-M50-M-item16.md);
+     S25 and L75 not re-run). The only new designed contact is the sleeve on the tube. The supply hose to the valve has to flex
+     10 mm when the tube is pulled; it isn't drawn.
 
 ## 1. What is drawn
 
@@ -127,7 +133,9 @@ Static clearances, nearest non-monitoring part (FCL distance on 0.2 mm meshes):
 |---|---|---:|
 | LP adapter boss | window flange | 1.9 |
 | LP camera housing | optics bridge (edge of the cut-out); PB2 | 4.0; 5.5 |
-| LW purge needle valve | lid and frame | 7.0 |
+| LW purge needle valve (since 2026-12-05: on the tube's riser; the rows below from the ops checker's meshes) | lid and chamber body | 22.2 |
+| LW purge stop bracket; pull rod and knob | chamber body; draw-latch actuators | 7.2; 25.5 |
+| LW purge channel (on the slide's clip, inside) | left liner; chamber body | 1.5; 2.1 |
 | BW LED | chamber body; recoater sensor post | 13.2; 17.3 |
 | Photodiode B | process fibre; guard side panel | 14.1; 21.7 |
 | Coaxial cube 2 | safety shutter | 13.1 |
