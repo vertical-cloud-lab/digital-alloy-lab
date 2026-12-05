@@ -11,13 +11,17 @@ comment, is public, and comment edit histories are public too. Never commit or p
 - names of individual staff at partner companies (Valimet, Thermo-Calc, AMAZEMET and others) or at
   national labs; use their role ("Valimet's technical manager"). Companies and institutions may be
   named, and so may academic collaborators and agency program officers;
-- partner business specifics: quotes and rates, licence prices, IP or licence terms, subaward and
+- partner business specifics: quotes and rates, license prices, IP or license terms, subaward and
   cost-share amounts for a named partner;
 - credentials, tokens, TOTP codes, or private share links (Box, Tactiq, ChatGPT, Slack);
 - third-party publisher PDFs (link the DOI instead).
 
 A proposal that needs private files (the real budget, letters, disclosures) keeps them in its own
 private repo, cloned into the proposal's `private/` folder, which `.gitignore` excludes.
+
+## Spelling
+
+Use US spelling in everything you write: comments, commits, docs, figure labels, captions, narration and on-screen text. For example color, aluminum, neighbor, center, gray, modeling, license, and -ize endings (optimize, organize). Leave quotations, proper names and existing identifiers (file names, variables, API fields) as they are.
 
 ## Edison Scientific
 
