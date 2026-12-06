@@ -47,7 +47,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "analysis" / "machining"))
 
 import cadquery as cq  # noqa: E402
-from OCP.BRepAdaptor import BRepAdaptor_Curve  # noqa: E402
+from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface  # noqa: E402
 from OCP.BRepClass3d import BRepClass3d_SolidClassifier  # noqa: E402
 from OCP.BRepMesh import BRepMesh_IncrementalMesh  # noqa: E402
 from OCP.GCPnts import GCPnts_QuasiUniformDeflection  # noqa: E402
@@ -116,6 +116,28 @@ VACUUM_SIDE = ("Process chamber body", "Chamber floor plate", "Chamber lid", "Ch
                "Liner pull tab", "LW cover-slide clip", "LW purge channel", "Cross-flow", "Gas knife", "Dose chute", "Reservoir",
                "Overflow bin (", "Build module", "bottom flange", "Rod end", "Hollow piston rod", "Vacuum port adapter", "Dovetail rails",
                "Radiation shields", "AE waveguide", "AE cartridge")
+
+
+US_SPELLING = [("aluminium", "aluminum"), ("anodised", "anodized"), ("anodising", "anodizing"), ("anodise", "anodize"), ("armoured", "armored"),
+               ("colour", "color"), ("grey", "gray"), ("centre", "center"), ("levelling", "leveling"), ("fibre", "fiber"), ("metre", "meter"),
+               ("litre", "liter"), ("modelled", "modeled"), ("labelled", "labeled"), ("travelling", "traveling"), ("neighbour", "neighbor"),
+               ("behaviour", "behavior"), ("organis", "organiz"), ("optimis", "optimiz"), ("minimis", "minimiz"), ("recognis", "recogniz")]
+
+
+def us(text):
+    """US spelling for text quoted from the model's part names (the names themselves stay as they are: other scripts look parts up
+    by them); identifiers with an underscore are left alone."""
+    def fix(m):
+        w = m.group(0)
+        if "_" in w:
+            return w
+        for a, b in US_SPELLING:
+            if a in w.lower():
+                i = w.lower().index(a)
+                rep = b if not w[i].isupper() else b[0].upper() + b[1:]
+                w = w[:i] + rep + w[i + len(a):]
+        return w
+    return re.sub(r"[A-Za-z_]+", fix, text)
 
 
 def made_kind(p, kind):
@@ -199,7 +221,7 @@ def principal_frame(solid):
             v = np.array([n.x, n.y, n.z])
             planes.append((v / np.linalg.norm(v), f.Area()))
         elif t == "CYLINDER":
-            d = f._geomAdaptor().Cylinder().Axis().Direction()
+            d = BRepAdaptor_Surface(f.wrapped).Cylinder().Axis().Direction()
             cyls.append((np.array([d.X(), d.Y(), d.Z()]), f.Area()))
 
     def cluster(items):
@@ -298,7 +320,7 @@ CRIT = [  # (part-name key, feature, requirement, source): every row is read fro
     ("Build module", "Spigot", "Ø95.80 +/-0.02 (suggested); 2-238 groove root Ø90.5 x 4.8; spigot and groove concentric to the bore within "
      "about 0.05 (suggested: one setup after welding)", "machining.md"),
     ("bottom flange", "Rod glands", "2 x 2-114 grooves Ø20.0 in a Ø15.93 throat (2.04 deep, about 3.6 wide)", "machining.md, seals.md section 8"),
-    ("Hollow piston rod", "Rod", "polished and seamless where it runs in the rod glands", "machining.md"),
+    ("Hollow piston rod", "Rod", "seamless; polished to Ra <= 0.2 um where it runs in the rod glands", "machining.md; the model's part name"),
     ("Build plate", "Bayonet ramps", "0.4 mm rise over 40 deg; the disc springs work at <= 0.10 mm, so hold the ramp height to about +/-0.02 "
      "(suggested)", "machining.md, hot-swap.md (ii)"),
     ("Overflow bin (", "Face groove for the 2-047 ring", "1.32 deep x 2.60 wide, +/-0.05; Ra <= 0.8 um on the sealing face, 1.6 um on the flanks; "
@@ -398,8 +420,7 @@ def cylinders(solid):
     for f in solid.Faces():
         if f.geomType() != "CYLINDER":
             continue
-        surf = f._geomAdaptor()
-        cyl = surf.Cylinder()
+        cyl = BRepAdaptor_Surface(f.wrapped).Cylinder()
         ax = cyl.Axis()
         loc, d = ax.Location(), ax.Direction()
         r = cyl.Radius()
@@ -777,7 +798,7 @@ def draw_pdf_sheet(fig, info, number, title, sheet_no, n_sheets, rows_feats, row
     LW_V, LW_H, LW_D = 0.55, 0.3, 0.22
 
     def T(x, y, s, size=2.2, **kw):
-        ax.text(x, y, s, fontsize=size * k, family="DejaVu Sans", **kw)
+        ax.text(x, y, us(s), fontsize=size * k, family="DejaVu Sans", **kw)
 
     ax.add_patch(mpatches.Rectangle((BORDER, BORDER), SHEET_W - 2 * BORDER, SHEET_H - 2 * BORDER, fill=False, lw=0.9))
     ax.plot([COL_X, COL_X], [BORDER, SHEET_H - BORDER], color="k", lw=0.5)
@@ -965,6 +986,9 @@ def part_notes(info, p_name):
     if "Build module" in p_name and "M" in info.get("module", ""):
         n.append("Weld (ER316L, argon back purge) before finishing the bore, spigot and groove in one setup; hone the bore to H7 "
                  "(machining.md, welding and honing).")
+    if "envelope" in p_name.lower() and not info.get("fixnote"):
+        n.append("The model draws this part as an envelope (its name says so): the sheet gives its size and where it meets other parts, "
+                 "not its detail. Detail it, or take the bought part's own drawing, before making it.")
     if info["exact"] is False:
         n.append("Views from the meshed hidden-line algorithm (a part with many faces): lines are polygonal to about 0.002 x size.")
     n.append("Holes are drawn in the model at their thread's nominal diameter (tapped) or the insert's installed diameter (STI): "
@@ -973,6 +997,51 @@ def part_notes(info, p_name):
 
 
 # -------------------------------------------------------------------------------------------------- DXF
+def fit_circle(pts):
+    """Least-squares circle through 2-D points: (cx, cy, r, max residual)."""
+    P = np.asarray(pts, float)
+    A = np.c_[2 * P, np.ones(len(P))]
+    b = (P ** 2).sum(axis=1)
+    (cx, cy, c), *_ = np.linalg.lstsq(A, b, rcond=None)
+    r = math.sqrt(max(c + cx * cx + cy * cy, 0.0))
+    res = np.abs(np.hypot(P[:, 0] - cx, P[:, 1] - cy) - r)
+    return cx, cy, r, float(res.max())
+
+
+def rdp(pts, eps):
+    """Ramer-Douglas-Peucker simplification."""
+    if len(pts) < 3:
+        return list(pts)
+    P = np.asarray(pts, float)
+    a, b = P[0], P[-1]
+    ab = b - a
+    n = np.hypot(*ab)
+    D = P - a
+    d = np.abs(ab[0] * D[:, 1] - ab[1] * D[:, 0]) / n if n > 1e-12 else np.hypot(D[:, 0], D[:, 1])
+    i = int(np.argmax(d))
+    if d[i] > eps:
+        return rdp(pts[:i + 1], eps)[:-1] + rdp(pts[i:], eps)
+    return [tuple(a), tuple(b)]
+
+
+def add_curve(msp, pts, layer, ox, oy):
+    """A projected curve as a CIRCLE or ARC when it is one (HLR hands many circles back as splines), else a simplified polyline."""
+    q = [(ox + a, oy + b) for a, b in pts]
+    if len(q) >= 5:
+        cx, cy, r, res = fit_circle(q)
+        if r < 5000 and res < 0.003:
+            if math.dist(q[0], q[-1]) < 1e-4:
+                msp.add_circle((cx, cy), r, dxfattribs={"layer": layer})
+                return
+            ang = [math.degrees(math.atan2(y - cy, x - cx)) % 360.0 for x, y in q]
+            a0, a1, am = ang[0], ang[-1], ang[len(ang) // 2]
+            if not ((am - a0) % 360.0 < (a1 - a0) % 360.0):
+                a0, a1 = a1, a0
+            msp.add_arc((cx, cy), r, a0, a1, dxfattribs={"layer": layer})
+            return
+    msp.add_lwpolyline(rdp(q, 0.003), dxfattribs={"layer": layer})
+
+
 def write_dxf(path, info, number, title, rows_feats, rows_crit, notes, commit):
     import ezdxf
     doc = ezdxf.new("R2018", setup=True)
@@ -1005,7 +1074,7 @@ def write_dxf(path, info, number, title, rows_feats, rows_crit, notes, commit):
                             a0_, a1_ = a1_, a0_
                         msp.add_arc((o[0] + cx - u0, o[1] + cy - v0), r, a0_, a1_, dxfattribs={"layer": layer})
                 else:
-                    msp.add_lwpolyline([(o[0] + a - u0, o[1] + b - v0) for a, b in data], dxfattribs={"layer": layer})
+                    add_curve(msp, data, layer, o[0] - u0, o[1] - v0)
         msp.add_text(name.upper(), height=max(2.5, 0.02 * max(dx, dz)), dxfattribs={"layer": "TEXT"}).set_placement((o[0], o[1] - 0.12 * gap - 3))
     lo = info["lo"]
     th = max(1.8, 0.012 * max(dx, dy, dz))
@@ -1032,7 +1101,7 @@ def write_dxf(path, info, number, title, rows_feats, rows_crit, notes, commit):
             f"Material: {info['mat']}. Finish: {info['finish']}. Qty {info['count']} {info['note']}. Mass {info['mass'] * 1000:.1f} g each.",
             "Units mm. Third-angle projection. Views at 1:1. General tolerance ISO 2768-mK unless stated (suggested default).", "", "FEATURES"] + rows_feats + \
         ["", "TOLERANCES AND FINISHES"] + [f"{a}: {b} [{c}]" for a, b, c in rows_crit] + ["", "NOTES"] + notes
-    mt = msp.add_mtext("\\P".join(b.replace("Ø", "%%c") for b in body), dxfattribs={"layer": "TEXT", "char_height": th})
+    mt = msp.add_mtext("\\P".join(us(b).replace("Ø", "%%c") for b in body), dxfattribs={"layer": "TEXT", "char_height": th})
     mt.set_location((tx, dz + dy + gap))
     mt.dxf.width = max(160.0, 0.8 * (dx + dy))
     doc.saveas(path)
