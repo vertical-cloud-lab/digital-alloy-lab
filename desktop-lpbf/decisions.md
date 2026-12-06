@@ -150,8 +150,9 @@ Each blocks a drawing or an order.
      robot checks.
    - **What it costs:** a full bin is 85 mm deep at its front end, the deepest powder bed in the vacuum, so the soft-pump
      start goes back from 16 s to 24 s and three purge cycles take about 12 minutes instead of 11
-     ([`seals.md`](seals.md) §6). The chamber's vacuum FEA still has the funnel's load and the 104 mm slot and was not re-run
-     ([`powder-recovery.md`](powder-recovery.md) §7 has a beam estimate and the three changes the case needs).
+     ([`seals.md`](seals.md) §6). The chamber's vacuum FEA, re-run with the bin's 502 N on its land round the 144 mm slot, still
+     passes: 54.1 MPa open-top (yield safety factor 5.1, as with the funnel) and 30.3 MPa with the lid (9.1, was 10.0), the floor
+     joint closed ([`powder-recovery.md`](powder-recovery.md) §7).
    - **Still open:** a leak check of the cam-clamped face seal on the bench; a cap for the bin on its way to the glovebox (in
      line P2); the bristle material; and how the bed's own unfused powder leaves (with the module, or raised in
      steps and brushed into the bin: [`powder-recovery.md`](powder-recovery.md) §6), which is ten times what is on the floor.

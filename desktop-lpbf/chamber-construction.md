@@ -211,10 +211,12 @@ Both chamber cases use 6061-T6 (yield 276 MPa), quadratic tetrahedra and the fou
 The table below is the run of 2026-11-23, on the model at 0dbb5a3, under the 4.5 GB memory cap (ccx's ITERATIVE CHOLESKY; 2.0 GB
 peak). Against the run before it, every peak, displacement and safety factor moved by 3 % or less.
 Both cases were run again on 2026-12-05, after PR 281 was merged, and gave the same within meshing: 54.4 MPa at the mirror-image
-corner of the door opening (SF 5.1 as before), and 27.6 MPa with the lid (SF 10.0, was 9.6). [`fea.md`](analysis/out/fea/fea.md)
-holds that run.
+corner of the door opening (SF 5.1 as before), and 27.6 MPa with the lid (SF 10.0, was 9.6). On 2026-12-06 the funnel's load
+was replaced by the overflow bin's ([`powder-recovery.md`](powder-recovery.md)): 502 N inside its ring, on a land round the 144 mm
+slot that comes within 9 mm of the back wall. Open top: 54.1 MPa, SF 5.1. With the lid: 30.3 MPa at the back wall's foot, SF 9.1.
+The floor joint stays closed in both. [`fea.md`](analysis/out/fea/fea.md) holds that run.
 Loads: suction on every wetted face; the lid (case 1) and the door carried on their lands; and the module, outlet plenum and
-funnel, which close the port and the two slots from below, pushing up on the floor plate round their openings.
+overflow bin (the funnel until 2026-12-06), which close the port and the two slots from below, pushing up on the floor plate round their openings.
 
 | Case | Mesh | Peak σ_vM | 99.5 % | Largest displacement | Seal faces | Safety factors |
 |---|---|---|---|---|---|---|

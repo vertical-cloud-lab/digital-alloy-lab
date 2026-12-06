@@ -24,6 +24,15 @@ Model: `cad/lpbf_low.py` (`BIN`, `BRUSH`; the brush cartridge is drawn with `LPB
 [`analysis/out/powder/recovery.md`](analysis/out/powder/recovery.md) and
 [`analysis/out/mech/overflow_bin.md`](analysis/out/mech/overflow_bin.md).
 
+![The overflow bin clamped under the chamber floor](cad/img/recovery/bin-clamped.png)
+
+![The bin released and part-way out](cad/img/recovery/bin-out.png)
+
+![The brush cartridge in the recoater arm](cad/img/recovery/brush-cartridge.png)
+
+Stills from [`cad/render_recovery.py`](cad/render_recovery.py) on the model of `20705c9`. The bin views leave out the legs, the
+optics bridge's posts and the guard, which stand in front of the bin from any view low enough to see under the floor.
+
 ## 2. Four ways to collect the leftover powder
 
 ### What is on the floor after the last layer
@@ -289,6 +298,8 @@ with the brush cartridge), with the checkers as they stand at the end of the run
 | Overlaps in combined states, `analysis/mech/bin_states.py`: a crank part-way round with the chamber door open, the left crank with the right one released, the released bin with the door at eight angles, the module along its way out | M50 (292 parts, 140 states) | **0 overlaps that are not designed contacts** in 2,476 pairs intersected exactly; the six designed contacts met are the cranks and the lobes on their shafts, the E-clips in their grooves and the fin's stub on the bin (`mech/bin_states-M50.md`) |
 | Robot, `analysis/robot/ops.py` (UR12e and 2F-85 on the MiR250; every frame checked for collision against the model) | the whole job list on M50, with the bin and module jobs on S25 and L75, with and without the monitoring hardware; the brush cartridge's and the vacuum's jobs with the brush fitted | **All pass.** Without the monitoring hardware the 22 jobs (M50's 14; the plate, module and bin jobs on S25 and L75), with it 18 (M50's 14; the module and bin jobs on S25 and L75); every job that existed before gives the figures it gave at `6e97f5f`. The bin: 626 frames, 34.9 s, 1.0 mm, elbow 50.5 %, 70 N at each grip. The brush cartridge: 393 frames, 22.9 s, 2.0 mm, with and without the monitoring hardware. The vacuum with its front band: 686 frames, 39.3 s, 3.0 mm, with the blade or the brush cartridge fitted (`robot/ops_recovery*.md`) |
 | By hand, `analysis/ops/run_ops.py` (a hand, a forearm and the tool; reach and removal path) | M50's whole catalog, with and without the monitoring hardware; S25 and L75 over the ten operations the bin, the brush or the door touch; M50 with the brush cartridge fitted | M50: 105 pass / 1 warn / 22 fail (99 / 1 / 23 on `6e97f5f`), and 107 / 1 / 22 with the monitoring hardware (101 / 1 / 23). No step that existed before changed its result; the bin's new steps pass (A2.12–A2.20, U4.7–U4.12); the fail that went is the funnel's four screws; M10.4, the bin sensor's nuts, fails as the jar sensor's did. S25 and L75: 75 / 1 / 13 each, step for step the same as M50 over those ten operations; with the monitoring hardware 15 / 0 / 3 each over U4, M3 and M8 (13 / 0 / 3), the three being M8.1–M8.3. With the brush cartridge: 14 / 0 / 0 over M2b, U4 and M3, after M2b's first run failed and its reach and path were corrected (`ops/results-*-recovery*.md`; [`operations.md`](operations.md)) |
+| The chamber at vacuum, CalculiX (`analysis/fea/fea.py` cases 1, 1b and 1f), with the bin's load in place of the funnel's: 502 N inside its 2-047 ring (49.5 cm²) on its flange's land round the 144 mm slot, and the outlet plenum's land ending at x 80 | the frame and floor plate, open top (137,463 nodes) and with the lid (273,951) | **Pass.** Open top: 54.1 MPa at the door opening's corner (54.4 with the funnel), yield safety factor 5.1, 2.0 against a welded HAZ, Goodman 2.7. With the lid: 30.3 MPa (27.6), now at the back wall's foot (x 60, y 95, z 8), where the bin's land comes within 9 mm of the wall; yield safety factor 9.1 (10.0), Goodman 4.9; +20 mbar 0.6 MPa. The floor joint stays closed: σz −13.4 to +0.27 MPa open-top and −8.6 to +0.16 MPa with the lid, against 8.3 MPa of screw preload on the land (case 1f, unchanged: separation factor 4.1 or more) ([`fea.md`](analysis/out/fea/fea.md)) |
+| Gas-flow CFD input, `analysis/cfd/make_case.py` on `6e97f5f`'s model and on this one | coarse and fine meshes | **byte for byte the same (14 files each):** the plenum's right end was cut back outside its cavity, and the overflow slot is not in the CFD's domain (a wall there, as before), so the committed solutions stand and were not re-solved |
 | Hand calculation, `analysis/mech/overflow_bin.py` | the funnel's hold-back, the bin's volume, the ring's load, the cam, the cranks' side load on the shafts, sliding out | section 3 (`mech/overflow_bin.md`); nothing measured |
 | Carry-over, `analysis/powder/recovery_compare.py` | four tools, M50 and L75, each with a low and a high case | section 2 (`powder/recovery.md`); estimates |
 | Seals, `analysis/seals/seals.py` | the bin's gland among the model's glands | the 2-047's gland: 26 % squeeze with the flange on the floor (19–31 % over the tolerances), 0.3 % stretch; its fill at the worst tolerance, warm, is 96 % (the funnel's gland: 94 %), above the 90 % margin like the model's fifteen other 1.78 mm face glands ([`seals.md`](seals.md), "(c) Gland fill": a 2.6 mm groove brings them to about 86 %, and is not applied to this one either). Permeation through all 27 glands: 2.21 ppm O₂/h (2.18). **A full bin is now the deepest powder bed in the vacuum**, 85 mm at its front end: an unthrottled pump-down would push on it with 0.90 × its weight, so the soft-pump start has to hold V/S ≥ 24 s (it was 16 s, set by the L reservoir, while the jar was 47 mm): 1.4 min to 1 mbar instead of 1.1, three purge cycles in about 12 min instead of 11 (`seals/seals.md`, `seals/vacuum_purge.md`; [`seals.md`](seals.md) §6) |
@@ -317,17 +328,6 @@ the 104 mm slot ended level with it.
 
 **Not re-run, and what each needs:**
 
-- **The chamber's vacuum FEA** (`analysis/fea/fea.py`, cases 1 and 1b) still pushes the funnel's 257 N up on a land round a
-  104 mm slot. The bin's ring encloses 49.5 cm², so it brings 502 N, on a land round a 144 mm slot, and the outlet plenum's
-  land ends at x 80, not 84. A beam estimate of the 42 mm of floor between the module's port and the slot (20 mm thick, built
-  in at both ends of the slot, carrying the vacuum on its top, its share of the module's load and the ring's line load, about
-  8 N/mm in all) gives 5 MPa and 0.005 mm at 144 mm, twice what the same estimate gives at 104 mm; the case's governing stress
-  is 54 MPa at the door opening. That is an estimate, not the case. Before the floor is machined, in `fea.py`'s case 1 change
-  the outlet land's `c[:, 0] <= 84` to 80, pick the land under the bin's flange (x 82 to 121, y −74 to 86, less the slot at x 90 to 110,
-  y −66 to 78) in place of the funnel's, and set `overflow=P_ATM * 4950`; then run `fea.py 1 1b` (it needs CalculiX, which this run did not
-  install).
-- **The gas-flow CFD** (`analysis/cfd/`): its case types the plenums in, and the outlet plenum is 4 mm shorter at its right end
-  (it now ends 18 mm past its slot's end, was 22). The overflow slot is 40 mm longer under the cross-flow.
 - **MuJoCo** (`analysis/mujoco_check.py`) skips the two new motion kinds (`path` already, and `ry`), so it says nothing about the
   bin or the cranks.
 - **The assembly sequence and the machining, shop, outsourcing and robot-build lists** still name the funnel block, the port
@@ -353,7 +353,6 @@ the 104 mm slot ended level with it.
 | The bin sensor's M12 nuts (M10.4) | fail the hand check as the jar sensor's did; the bracket needs an open slot or a clip mount |
 | The bin's O-ring groove is 2.3 mm wide, like the other face glands: 96 % fill at the worst tolerance, warm | cut it 2.6 mm wide ([`seals.md`](seals.md), "(c) Gland fill"); the flange is 6 mm wide, so check the lands that leaves either side of the groove |
 | A full bin sets the soft-pump start (V/S ≥ 24 s; the L reservoir alone needs 16 s) | keep the start at the 25 s `vacuum-and-purge.md` already uses, or empty the bin before powder stands more than 56 mm deep at its front end |
-| The chamber's vacuum FEA has the funnel's load and the 104 mm slot | section 7: three changes in `fea.py`'s case 1, then cases 1 and 1b |
 | The bed's unfused powder: out with the module, or raised in steps and brushed into the bin | section 6; `requirements-later.md` §4 |
 
 ## 9. For byu-vcl's videos
