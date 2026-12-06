@@ -66,7 +66,12 @@ fold's result in every step: 20 pass, 0 warn, 3 fail on each
   [`results-M50-monitoring-item16-full.md`](analysis/out/ops/results-M50-monitoring-item16-full.md)). Only the steps above
   changed; the other 169 give the same result and the same tightest gap, so the knob and rod in front of the chamber's left side
   block nothing else. A control run with the tube pulled only 0.5 mm fails M3.8 on the tube, so the check does see it.
-- **Not checked:** the sliding seal's friction (the knob's pull force), whether the liner's Ø5 hole lines up with the tube
+- **The knob's pull force, checked 2026-12-06: the pull as drawn fails**
+  ([`purge_pull.md`](analysis/out/monitoring/mech/purge_pull.md)). M3.6–M3.7 pass as paths, but the knob is 113–133 mm in front
+  of the tube's axis and 52 mm above it: the 1/8 in. tube yields at a 4.1–4.7 N pull, less than the 1.7–10.8 N its O-ring seal
+  needs to keep sliding and the 5–32 N it needs to break free after standing. A lever on a fixed pivot, sized there, has to
+  replace the rod.
+- **Not checked:** whether the liner's Ø5 hole lines up with the tube
   each time the liner goes back in (0.9 mm radial clearance against the liner's clips and slotted screw hole), and the supply
   hose to the valve, which has to flex 10 mm and isn't drawn.
 

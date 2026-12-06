@@ -244,8 +244,12 @@ Each blocks a drawing or an order.
       part was found that is bored through for 1/8 in. tube with an SAE-4 thread (Swagelok's bored-through SAE connector is for
       1/4 in. tube, Ultra-Torr connectors are NPT, and 1/8 in. SAE connectors are SAE-2, 5/16-24), so pick the fitting before
       the port is cut, and cut the port to suit it. M0-12 and M0-15 are not re-priced. The valve's supply hose has to flex 10 mm,
-      and isn't drawn; the sliding seal's friction and whether the liner's hole meets the tube each time it goes back are not
-      checked. **The servo in front of the feedthrough still can't come off (M8.1–M8.3, fix 8 in operations.md), on either
+      and isn't drawn; whether the liner's hole meets the tube each time it goes back is not checked. **The pull, checked after it
+      was drawn (2026-12-06), does not work as drawn** ([`purge_pull.md`](analysis/out/monitoring/mech/purge_pull.md)): the knob
+      is 113–133 mm in front of the tube's axis and 52 mm above it, so the 1/8 in. tube yields at a 4.1–4.7 N pull, while its
+      O-ring seal needs 1.7–10.8 N to keep sliding and 5–32 N to break free after standing (Parker's friction method); pulled
+      that far off its 38 mm guide, even a stiff tube would jam. A lever on a pin fixed to the stop bracket, sized there (11 N at
+      the knob, the tube at a safety factor of 1.5), has to replace the rod before anything is made. **The servo in front of the feedthrough still can't come off (M8.1–M8.3, fix 8 in operations.md), on either
       model.** With T5 fitted it is boxed in: the hood in front, its duct above, the guard to the left, its bracket below and an
       optics bridge post behind; no two-leg way out was found. Whatever fixes the servo for the default model has to work with
       T5's hood too, or take the hood off as a step.
