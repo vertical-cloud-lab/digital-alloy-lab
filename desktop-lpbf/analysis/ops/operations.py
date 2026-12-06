@@ -438,24 +438,33 @@ def catalogue(module="M50"):
         note("Lift the slide out of its pocket, clean (IPA, lens tissue) or replace; check the drawer O-ring", 5),
         note("Drawer back in (reverse path); purge before the next build", 1),
     ]))
-    ops.append(dict(id="M2", kind="maintenance", name="Recoater blade: swap", where="tray at the access opening", interval="each alloy (hot-swap.md)",
-                    state=OPEN_DOOR, present="all", air=True, steps=[
-        reach("Hand with a key through the door to the blade screws (recoater parked)", (-50.0, -30.0, 50.0), (FRONT, (0.5, -0.85, 0)),
-              skip=["Blade screws"], hand=PINCH_HAND),
-        screws("Two M3 blade screws, heads toward +x, 14 mm above the floor", "blade", 3),
-        remove("Blade off the holder (+x 5 mm), up 10 mm over the sill, out through the door", ["HSS recoater blade"],
-               [[(0, 0, 0), (5, 0, 0), (5, 0, 10), (5, -520, 10)]], minutes=1),
-        note("New blade against the holder's datum; set the 50 um gap with a feeler gauge", 10),
-    ]))
+    # M2 is the blade's swap on its holder: with LPBF_BRUSH=1 the model has the brush cartridge in the arm and no blade, so the catalog
+    # then has M2b in its place (the brush strips are changed at the bench, with the cartridge out)
+    if not brush_on():
+        ops.append(dict(id="M2", kind="maintenance", name="Recoater blade: swap", where="tray at the access opening", interval="each alloy (hot-swap.md)",
+                        state=OPEN_DOOR, present="all", air=True, steps=[
+            reach("Hand with a key through the door to the blade screws (recoater parked)", (-50.0, -30.0, 50.0), (FRONT, (0.5, -0.85, 0)),
+                  skip=["Blade screws"], hand=PINCH_HAND),
+            screws("Two M3 blade screws, heads toward +x, 14 mm above the floor", "blade", 3),
+            remove("Blade off the holder (+x 5 mm), up 10 mm over the sill, out through the door", ["HSS recoater blade"],
+                   [[(0, 0, 0), (5, 0, 0), (5, 0, 10), (5, -520, 10)]], minutes=1),
+            note("New blade against the holder's datum; set the 50 um gap with a feeler gauge", 10),
+        ]))
     if brush_on():
         # the brush cartridge (LPBF_BRUSH=1; lpbf_low.BRUSH, powder-recovery.md): out by hand as the robot takes it (ops.py job_blade)
         ops.append(dict(id="M2b", kind="maintenance", name="Brush cartridge: out of the recoater arm after the brush pass", where="tray at the access opening",
                         interval="each alloy change (powder-recovery.md)", state=dict(OPEN_DOOR, recoater=106.0), present="all", air=True, steps=[
-            reach("Fingers on the cartridge's grip fin (recoater at mid-stroke)", (0.0, -63.0, 26.0), (FRONT, (0, -0.7, 0.7)),
+            # the fin is x -2..2, y -73..-53, z 18..34 with the recoater at mid-stroke; the fingertips 15 mm onto it. Level, the forearm
+            # (65 mm tall) lies on the open door, so the reach comes in 15 to 20 degrees above level, over the door (first hand run, 2026-12-06)
+            reach("Fingers on the cartridge's grip fin (recoater at mid-stroke), the forearm 15 to 20 deg above level, over the open door",
+                  (0.0, -58.0, 26.0), ((0, -0.94, 0.342), (0, -0.966, 0.259), FRONT),
                   skip=["Blade-cartridge grip fin", "Brush holder", "Recoater brush"], hand=PINCH_HAND, state={"recoater": 106.0}),
+            # the two ball plungers in the pocket's side walls are the cartridge's detent: their balls give way as it is pulled (40 N),
+            # so they are not obstacles to it (as in the robot's job, where they are soft parts for the held cartridge)
             remove("Brush cartridge: 27 mm out of the arm's pocket (the strips' back ends out from under the arm), up 12 mm over the sill, out "
                    "through the door", ["Brush holder", "Recoater brush strips", "Recoater brush bristles", "Brush-strip screws", "Blade-cartridge grip fin"],
-                   [[(0, 0, 0), (0, -27, 0), (0, -27, 12), (0, -547, 12)]], minutes=1, state={"recoater": 106.0}),
+                   [[(0, 0, 0), (0, -27, 0), (0, -27, 12), (0, -547, 12)]], minutes=1, state={"recoater": 106.0},
+                   ignore=["Blade-cartridge ball plungers"]),
             note("The blade cartridge for the next alloy goes in the same way back (10 mm into the pocket, onto the two dowels)", 1),
         ]))
     ops.append(dict(id="M3", kind="maintenance", name="Liners out, chamber cleaned (alloy change)", where="tray at the access opening",

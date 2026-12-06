@@ -1063,17 +1063,26 @@ def job_vacuum(cell: Cell, arm_x=0.0, **kw):
         return C.Tm(Rw, np.asarray(tip_world, float) - Rw @ tip)
     # x >= -60: the dose chute hangs 37 mm over the floor at x -96..-84 (|y| <= 50), so the strip under it (the recoater's park and
     # dose zone) is out of the level wand's reach
-    # y <= 50: the recoater's ball screw is at y 72, z 40. The front band: x +/-85 (the Ø38 wand in the 220 mm door opening)
+    # y <= 50: the recoater's ball screw is at y 72, z 40. The front band: x +/-85 (the Ø38 wand in the 220 mm door opening). The
+    # liners' pull tabs hang at x +/-93.4..95.4, y -88..-58, z 70..98: raised 30 mm the wand's tube (z 54..92) meets them beyond
+    # |x| 74, at the floor (z 24..62) it passes 8 mm under them. So the front lane goes down and comes up at |x| 70 and runs out
+    # to +/-85 at the floor (first run of the lane, 2026-12-06: straight in at x 85 it hit the right tab)
     lanes = [(-80.0, (85.0, -85.0)), (-55.0, (-60.0, 70.0)), (0.0, (70.0, -60.0)), (50.0, (-60.0, 70.0))]
+    x_tab = 70.0
     z = 3.0                                              # the nozzle's mouth 3 mm over the floor
-    j.goto(T_for((lanes[0][1][0], -260.0, z + 40)), "to the door with the wand", close=j.arm.close_for_gap(30.3))
+    j.goto(T_for((max(-x_tab, min(x_tab, lanes[0][1][0])), -260.0, z + 40)), "to the door with the wand", close=j.arm.close_for_gap(30.3))
     for ly, (x0, x1) in lanes:
         yaw0 = yaw1 = 0.0
-        j.line(T_for((x0, ly, z + 30), yaw0), f"in to the lane y = {ly:.0f}", fine=False, step_mm=5.0)
-        j.line(T_for((x0, ly, z), yaw0), "down to 3 mm over the floor", step_mm=2.0)
+        xa, xb = (max(-x_tab, min(x_tab, x_)) for x_ in (x0, x1))      # where the raised wand may stand
+        j.line(T_for((xa, ly, z + 30), yaw0), f"in to the lane y = {ly:.0f}", fine=False, step_mm=5.0)
+        j.line(T_for((xa, ly, z), yaw0), "down to 3 mm over the floor", step_mm=2.0)
+        if xa != x0:
+            j.line(T_for((x0, ly, z), yaw0), "out to the lane's end, under the liner's pull tab", step_mm=3.0)
         j.line(T_for((x1, ly, z), yaw1), f"sweep the lane y = {ly:.0f}", step_mm=4.0)
-        j.line(T_for((x1, ly, z + 30), yaw1), "up", step_mm=3.0)
-    x_last = lanes[-1][1][1]
+        if xb != x1:
+            j.line(T_for((xb, ly, z), yaw1), "back from under the liner's pull tab", step_mm=3.0)
+        j.line(T_for((xb, ly, z + 30), yaw1), "up", step_mm=3.0)
+    x_last = max(-x_tab, min(x_tab, lanes[-1][1][1]))
     j.line(T_for((x_last, -200.0, z + 30)), "straight back out through the door", fine=False, step_mm=5.0)
     j.line(T_for((0.0, -300.0, 60.0)), "clear of the machine", fine=False, step_mm=5.0)
     return j
