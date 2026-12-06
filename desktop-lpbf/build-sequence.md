@@ -11,18 +11,23 @@ with the M50 module and reservoir M) into [`cad/img/sequence/`](cad/img/sequence
   from the 4K chapter files with ffmpeg's palettegen and paletteuse);
 - [`build.mp4`](cad/img/sequence/build.mp4): **version 5** (2026-12-06, the next section), the whole run in one video at
   1920 × 1080 (4 min 10 s, 27.2 MB), a copy of the 4K render. Download it to play it: GitHub plays videos inline only
-  when they are uploaded as comment attachments. Version 5 is not on YouTube yet. Earlier versions are on the lab's channel:
-  version 4 (2026-11-30, 4K, for a talk) at [youtu.be/X_4BOucR8GU](https://youtu.be/X_4BOucR8GU), with a 1080p copy in
+  when they are uploaded as comment attachments. **The 4K render is on the lab's YouTube channel at
+  [youtu.be/O9lfApf5Cu4](https://youtu.be/O9lfApf5Cu4)** (version 5, uploaded 2026-12-06, public, subscribers not
+  notified, 11 chapters). Earlier versions, with their privacy as read on 2026-12-06:
+  version 4 (2026-11-30, 4K, for a talk, public) at [youtu.be/X_4BOucR8GU](https://youtu.be/X_4BOucR8GU), with a 1080p copy in
   [`build-v4-1080p.mp4`](cad/img/sequence/build-v4-1080p.mp4) (19.3 MB) as an offline backup; version 3.1 (b621d4f: version
   3 with the MakeHuman person in the kit and tray chapters, 880 × 540) at [youtu.be/lZLwp2oRw0w](https://youtu.be/lZLwp2oRw0w)
   (2026-11-27, unlisted); version 3 (a979f31, 11 chapters) at [youtu.be/54KqThbeVOg](https://youtu.be/54KqThbeVOg)
-  (2026-11-25, public); 2f9ae4a at [youtu.be/13vLrdFv0to](https://youtu.be/13vLrdFv0to) (version 2, 2026-11-22), and
-  59df6d6, re-rendered with the real fasteners, at [youtu.be/ZGwjNoBWEmw](https://youtu.be/ZGwjNoBWEmw) (2026-11-19);
+  (2026-11-25, public); 2f9ae4a at [youtu.be/13vLrdFv0to](https://youtu.be/13vLrdFv0to) (version 2, 2026-11-22, public), and
+  59df6d6, re-rendered with the real fasteners, at [youtu.be/ZGwjNoBWEmw](https://youtu.be/ZGwjNoBWEmw) (version 1, 2026-11-19, public);
 - [`build-sheet.png`](cad/img/sequence/build-sheet.png): three key frames from each chapter (version 5).
 
 **Version 5, 2026-12-06: the monitoring hardware, the overflow bin, the door balance, and two new chapters (between
-alloys; the powder step, proposed).** Rendered at 4K from the same build story as version 4, on the model as of e4f2088
-(the bin's 2.6 mm groove) built with the monitoring hardware, in answer to the request for a version 5 (#260). The 4K file
+alloys; the powder step, proposed): [youtu.be/O9lfApf5Cu4](https://youtu.be/O9lfApf5Cu4)** (public, subscribers not
+notified; versions 1 to 4 left as they are). Rendered at 4K from the same build story as version 4, on the model as of e4f2088
+(the bin's 2.6 mm groove) built with the monitoring hardware, in answer to
+[the request for a version 5](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7453471265)
+([reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7453477419)). The 4K file
 is 3840 × 2160 at 18 frames/s: 4 min 10 s, 4,508 frames, 177.8 MB (H.264, CRF 14). It isn't committed, since GitHub
 refuses files over 100 MB; the committed [`build.mp4`](cad/img/sequence/build.mp4) is its 1920 × 1080 copy (27.2 MB, CRF
 21) and the chapter GIFs are cut from the 4K chapter files. Contact sheet, one frame every 5 s:
@@ -110,9 +115,8 @@ it has been built.
 ```
 
 - **Not done:**
-  - **Not on YouTube yet.**
-  - **No narration.** [`decisions.md`](decisions.md) item 21 picks narration for version 5; this version has captions
-    only.
+  - **No narration.** [`decisions.md`](decisions.md) item 21, still open, recommends adding it in version 5. The open
+    decisions are Sterling's, so this version has captions only.
   - **The kit chapter** wasn't re-rendered after the check: in its overview the "Frames" label sits against "Seals and
     fasteners" and the rack units hide part of "Electronics, heaters and sensors"; its stock caption still leaves out the
     17-4 PH bar (the bin's shafts, lobes and cranks) and the 416 rod.
