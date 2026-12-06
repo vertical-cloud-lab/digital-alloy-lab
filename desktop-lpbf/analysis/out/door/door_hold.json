@@ -1,0 +1,1934 @@
+{
+ "date": "2026-12-05",
+ "balance": {
+  "wire_d": 2.5,
+  "coil_D": 30.0,
+  "body_turns": 7.75,
+  "E_MPa": 193000.0,
+  "n_springs": 2,
+  "preload_deg": 12.3,
+  "friction_Nm": 1.1,
+  "x_crank": [
+   124.0,
+   130.0
+  ],
+  "x_spring": [
+   131.0,
+   155.0
+  ],
+  "x_housing": [
+   156.0,
+   165.0
+  ],
+  "arbor_r": 11.5,
+  "shaft_r": 6.0,
+  "cover_r": [
+   17.5,
+   18.5
+  ],
+  "washer_r": [
+   6.1,
+   11.0
+  ]
+ },
+ "door": {
+  "default": {
+   "monitoring": false,
+   "n_parts": 11,
+   "mass_kg": 2.51364,
+   "cog_mm": [
+    2.255984410883771,
+    -136.68535364885972,
+    51.62156672166336
+   ],
+   "hinge_mm": [
+    -132.0,
+    -12.0
+   ],
+   "com_in_front_of_hinge_mm": 4.68535,
+   "com_above_hinge_mm": 63.62157,
+   "r_cg_m": 0.06379,
+   "beta_deg": 4.21189,
+   "I_hinge": 0.01488,
+   "T_max_Nm": 1.57308,
+   "parts": [
+    {
+     "part": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
+     "kg": 1.2622,
+     "com_mm": [
+      0.0,
+      -118.5,
+      54.0
+     ]
+    },
+    {
+     "part": "Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS,",
+     "kg": 0.5,
+     "com_mm": [
+      0.0,
+      -167.0,
+      54.0
+     ]
+    },
+    {
+     "part": "Draw-latch actuators: 2 x \u00d820 compact air cylinders (SMC CJ2/CQ2 class, 157 N at 0.5 MPa) ",
+     "kg": 0.24,
+     "com_mm": [
+      0.0,
+      -153.2,
+      88.0
+     ]
+    },
+    {
+     "part": "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear'",
+     "kg": 0.1893,
+     "com_mm": [
+      0.0,
+      -164.2,
+      66.0
+     ]
+    },
+    {
+     "part": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x",
+     "kg": 0.176,
+     "com_mm": [
+      23.2,
+      -132.0,
+      -12.0
+     ]
+    },
+    {
+     "part": "Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom e",
+     "kg": 0.0648,
+     "com_mm": [
+      0.0,
+      -129.5,
+      0.9
+     ]
+    },
+    {
+     "part": "Door handle",
+     "kg": 0.0329,
+     "com_mm": [
+      0.0,
+      -147.7,
+      95.0
+     ]
+    },
+    {
+     "part": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spri",
+     "kg": 0.0235,
+     "com_mm": [
+      2.5,
+      -123.3,
+      2.3
+     ]
+    },
+    {
+     "part": "Door friction pack: steel washer, 2 disc springs (\u00d825 x \u00d812.2) and an M12 x 1 lock nut on ",
+     "kg": 0.015,
+     "com_mm": [
+      171.0,
+      -132.0,
+      -12.0
+     ]
+    },
+    {
+     "part": "Door drive shaft (\u00d86 D-shaft keyed into the left balance crank's hub)",
+     "kg": 0.0075,
+     "com_mm": [
+      -141.0,
+      -132.0,
+      -12.0
+     ]
+    },
+    {
+     "part": "Door O-ring (FKM 75A 1.78 mm cord, vulcanized splice, in a half-dovetail groove)",
+     "kg": 0.0024,
+     "com_mm": [
+      0.0,
+      -111.7,
+      54.0
+     ]
+    }
+   ]
+  },
+  "monitoring": {
+   "monitoring": true,
+   "n_parts": 11,
+   "mass_kg": 2.51364,
+   "cog_mm": [
+    2.255984410883771,
+    -136.68535364885972,
+    51.62156672166336
+   ],
+   "hinge_mm": [
+    -132.0,
+    -12.0
+   ],
+   "com_in_front_of_hinge_mm": 4.68535,
+   "com_above_hinge_mm": 63.62157,
+   "r_cg_m": 0.06379,
+   "beta_deg": 4.21189,
+   "I_hinge": 0.01488,
+   "T_max_Nm": 1.57308,
+   "parts": [
+    {
+     "part": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
+     "kg": 1.2622,
+     "com_mm": [
+      0.0,
+      -118.5,
+      54.0
+     ]
+    },
+    {
+     "part": "Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS,",
+     "kg": 0.5,
+     "com_mm": [
+      0.0,
+      -167.0,
+      54.0
+     ]
+    },
+    {
+     "part": "Draw-latch actuators: 2 x \u00d820 compact air cylinders (SMC CJ2/CQ2 class, 157 N at 0.5 MPa) ",
+     "kg": 0.24,
+     "com_mm": [
+      0.0,
+      -153.2,
+      88.0
+     ]
+    },
+    {
+     "part": "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear'",
+     "kg": 0.1893,
+     "com_mm": [
+      0.0,
+      -164.2,
+      66.0
+     ]
+    },
+    {
+     "part": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x",
+     "kg": 0.176,
+     "com_mm": [
+      23.2,
+      -132.0,
+      -12.0
+     ]
+    },
+    {
+     "part": "Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom e",
+     "kg": 0.0648,
+     "com_mm": [
+      0.0,
+      -129.5,
+      0.9
+     ]
+    },
+    {
+     "part": "Door handle",
+     "kg": 0.0329,
+     "com_mm": [
+      0.0,
+      -147.7,
+      95.0
+     ]
+    },
+    {
+     "part": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spri",
+     "kg": 0.0235,
+     "com_mm": [
+      2.5,
+      -123.3,
+      2.3
+     ]
+    },
+    {
+     "part": "Door friction pack: steel washer, 2 disc springs (\u00d825 x \u00d812.2) and an M12 x 1 lock nut on ",
+     "kg": 0.015,
+     "com_mm": [
+      171.0,
+      -132.0,
+      -12.0
+     ]
+    },
+    {
+     "part": "Door drive shaft (\u00d86 D-shaft keyed into the left balance crank's hub)",
+     "kg": 0.0075,
+     "com_mm": [
+      -141.0,
+      -132.0,
+      -12.0
+     ]
+    },
+    {
+     "part": "Door O-ring (FKM 75A 1.78 mm cord, vulcanized splice, in a half-dovetail groove)",
+     "kg": 0.0024,
+     "com_mm": [
+      0.0,
+      -111.7,
+      54.0
+     ]
+    }
+   ]
+  }
+ },
+ "radii_mm": {
+  "free_edge": 127.7,
+  "latch_line": 69.3,
+  "lower_door_z10": 30.4,
+  "handle": 108.9
+ },
+ "gravity_Nm": {
+  "0": 0.116,
+  "5": 0.252,
+  "10": 0.386,
+  "15": 0.518,
+  "20": 0.645,
+  "25": 0.768,
+  "30": 0.884,
+  "35": 0.994,
+  "40": 1.097,
+  "45": 1.191,
+  "50": 1.276,
+  "55": 1.351,
+  "60": 1.416,
+  "65": 1.471,
+  "70": 1.514,
+  "75": 1.545,
+  "80": 1.565,
+  "85": 1.573,
+  "90": 1.569,
+  "95": 1.553
+ },
+ "gravity_summary": {
+  "opening_at_shut_Nm": 0.116,
+  "max_Nm": 1.573,
+  "max_at_deg": 85.8,
+  "balance_deg": -4.2,
+  "monitoring_opening_at_shut_Nm": 0.116,
+  "monitoring_max_Nm": 1.573
+ },
+ "preload": {
+  "minimax_deg": 12.31,
+  "drawn_deg": 12.3,
+  "monitoring_minimax_deg": 12.31
+ },
+ "spring": {
+  "wire_d_mm": 2.5,
+  "coil_D_mm": 30.0,
+  "OD_mm": 32.5,
+  "ID_mm": 27.5,
+  "index_C": 12.0,
+  "Ki": 1.0663,
+  "body_turns": 7.75,
+  "rate_Nm_per_rad": 0.4778,
+  "rate_Nmm_per_deg": 8.34,
+  "wound_at_shut_deg": 12.3,
+  "wound_at_open_deg": 107.3,
+  "M_shut_Nm": 0.103,
+  "M_open_Nm": 0.895,
+  "stress_shut_MPa": 71.0,
+  "stress_open_MPa": 622.0,
+  "Sut_MPa": 1633.0,
+  "static_allow_MPa": 996.0,
+  "fatigue_allow_1e6_MPa": 817.0,
+  "n_static": 1.6,
+  "n_fatigue_1e6": 1.31,
+  "ID_wound_mm": 26.39,
+  "arbor_d_mm": 23.0,
+  "arbor_to_ID_wound": 0.872,
+  "body_length_free_mm": 21.88,
+  "body_length_wound_mm": 22.62,
+  "space_mm": 24.0,
+  "wire_length_mm": 742.0,
+  "mass_g": 28.9
+ },
+ "residual": {
+  "default": {
+   "both": {
+    "springs": 2,
+    "max_closing_Nm": 0.237,
+    "at_deg": 95.0,
+    "max_opening_Nm": 0.237,
+    "at_deg_open": 48.4,
+    "max_abs_Nm": 0.237,
+    "at_shut_Nm": 0.09,
+    "at_open_Nm": 0.237,
+    "curve": [
+     [
+      0.0,
+      0.0896
+     ],
+     [
+      5.0,
+      0.0367
+     ],
+     [
+      10.0,
+      -0.0142
+     ],
+     [
+      15.0,
+      -0.0623
+     ],
+     [
+      20.0,
+      -0.1064
+     ],
+     [
+      25.0,
+      -0.1456
+     ],
+     [
+      30.0,
+      -0.1789
+     ],
+     [
+      35.0,
+      -0.2055
+     ],
+     [
+      40.0,
+      -0.2246
+     ],
+     [
+      45.0,
+      -0.2353
+     ],
+     [
+      50.0,
+      -0.2369
+     ],
+     [
+      55.0,
+      -0.2288
+     ],
+     [
+      60.0,
+      -0.2104
+     ],
+     [
+      65.0,
+      -0.1813
+     ],
+     [
+      70.0,
+      -0.141
+     ],
+     [
+      75.0,
+      -0.0891
+     ],
+     [
+      80.0,
+      -0.0255
+     ],
+     [
+      85.0,
+      0.05
+     ],
+     [
+      90.0,
+      0.1375
+     ],
+     [
+      95.0,
+      0.237
+     ]
+    ]
+   },
+   "one_broken": {
+    "springs": 1,
+    "max_closing_Nm": -0.013,
+    "at_deg": 0.0,
+    "max_opening_Nm": 0.828,
+    "at_deg_open": 68.1,
+    "max_abs_Nm": 0.828,
+    "at_shut_Nm": -0.013,
+    "at_open_Nm": -0.658,
+    "curve": [
+     [
+      0.0,
+      -0.013
+     ],
+     [
+      5.0,
+      -0.1075
+     ],
+     [
+      10.0,
+      -0.2002
+     ],
+     [
+      15.0,
+      -0.29
+     ],
+     [
+      20.0,
+      -0.3758
+     ],
+     [
+      25.0,
+      -0.4566
+     ],
+     [
+      30.0,
+      -0.5317
+     ],
+     [
+      35.0,
+      -0.6
+     ],
+     [
+      40.0,
+      -0.6607
+     ],
+     [
+      45.0,
+      -0.7131
+     ],
+     [
+      50.0,
+      -0.7565
+     ],
+     [
+      55.0,
+      -0.7901
+     ],
+     [
+      60.0,
+      -0.8134
+     ],
+     [
+      65.0,
+      -0.826
+     ],
+     [
+      70.0,
+      -0.8274
+     ],
+     [
+      75.0,
+      -0.8172
+     ],
+     [
+      80.0,
+      -0.7953
+     ],
+     [
+      85.0,
+      -0.7614
+     ],
+     [
+      90.0,
+      -0.7156
+     ],
+     [
+      95.0,
+      -0.6579
+     ]
+    ]
+   },
+   "none": {
+    "springs": 0,
+    "max_closing_Nm": -0.116,
+    "at_deg": 0.0,
+    "max_opening_Nm": 1.573,
+    "at_deg_open": 85.8,
+    "max_abs_Nm": 1.573,
+    "at_shut_Nm": -0.116,
+    "at_open_Nm": -1.553,
+    "curve": [
+     [
+      0.0,
+      -0.1155
+     ],
+     [
+      5.0,
+      -0.2518
+     ],
+     [
+      10.0,
+      -0.3862
+     ],
+     [
+      15.0,
+      -0.5176
+     ],
+     [
+      20.0,
+      -0.6451
+     ],
+     [
+      25.0,
+      -0.7677
+     ],
+     [
+      30.0,
+      -0.8845
+     ],
+     [
+      35.0,
+      -0.9945
+     ],
+     [
+      40.0,
+      -1.0969
+     ],
+     [
+      45.0,
+      -1.191
+     ],
+     [
+      50.0,
+      -1.2761
+     ],
+     [
+      55.0,
+      -1.3514
+     ],
+     [
+      60.0,
+      -1.4164
+     ],
+     [
+      65.0,
+      -1.4707
+     ],
+     [
+      70.0,
+      -1.5137
+     ],
+     [
+      75.0,
+      -1.5453
+     ],
+     [
+      80.0,
+      -1.5651
+     ],
+     [
+      85.0,
+      -1.5729
+     ],
+     [
+      90.0,
+      -1.5688
+     ],
+     [
+      95.0,
+      -1.5528
+     ]
+    ]
+   }
+  },
+  "monitoring": {
+   "both": {
+    "springs": 2,
+    "max_closing_Nm": 0.237,
+    "at_deg": 95.0,
+    "max_opening_Nm": 0.237,
+    "at_deg_open": 48.4,
+    "max_abs_Nm": 0.237,
+    "at_shut_Nm": 0.09,
+    "at_open_Nm": 0.237,
+    "curve": [
+     [
+      0.0,
+      0.0896
+     ],
+     [
+      5.0,
+      0.0367
+     ],
+     [
+      10.0,
+      -0.0142
+     ],
+     [
+      15.0,
+      -0.0623
+     ],
+     [
+      20.0,
+      -0.1064
+     ],
+     [
+      25.0,
+      -0.1456
+     ],
+     [
+      30.0,
+      -0.1789
+     ],
+     [
+      35.0,
+      -0.2055
+     ],
+     [
+      40.0,
+      -0.2246
+     ],
+     [
+      45.0,
+      -0.2353
+     ],
+     [
+      50.0,
+      -0.2369
+     ],
+     [
+      55.0,
+      -0.2288
+     ],
+     [
+      60.0,
+      -0.2104
+     ],
+     [
+      65.0,
+      -0.1813
+     ],
+     [
+      70.0,
+      -0.141
+     ],
+     [
+      75.0,
+      -0.0891
+     ],
+     [
+      80.0,
+      -0.0255
+     ],
+     [
+      85.0,
+      0.05
+     ],
+     [
+      90.0,
+      0.1375
+     ],
+     [
+      95.0,
+      0.237
+     ]
+    ]
+   },
+   "one_broken": {
+    "springs": 1,
+    "max_closing_Nm": -0.013,
+    "at_deg": 0.0,
+    "max_opening_Nm": 0.828,
+    "at_deg_open": 68.1,
+    "max_abs_Nm": 0.828,
+    "at_shut_Nm": -0.013,
+    "at_open_Nm": -0.658,
+    "curve": [
+     [
+      0.0,
+      -0.013
+     ],
+     [
+      5.0,
+      -0.1075
+     ],
+     [
+      10.0,
+      -0.2002
+     ],
+     [
+      15.0,
+      -0.29
+     ],
+     [
+      20.0,
+      -0.3758
+     ],
+     [
+      25.0,
+      -0.4566
+     ],
+     [
+      30.0,
+      -0.5317
+     ],
+     [
+      35.0,
+      -0.6
+     ],
+     [
+      40.0,
+      -0.6607
+     ],
+     [
+      45.0,
+      -0.7131
+     ],
+     [
+      50.0,
+      -0.7565
+     ],
+     [
+      55.0,
+      -0.7901
+     ],
+     [
+      60.0,
+      -0.8134
+     ],
+     [
+      65.0,
+      -0.826
+     ],
+     [
+      70.0,
+      -0.8274
+     ],
+     [
+      75.0,
+      -0.8172
+     ],
+     [
+      80.0,
+      -0.7953
+     ],
+     [
+      85.0,
+      -0.7614
+     ],
+     [
+      90.0,
+      -0.7156
+     ],
+     [
+      95.0,
+      -0.6579
+     ]
+    ]
+   },
+   "none": {
+    "springs": 0,
+    "max_closing_Nm": -0.116,
+    "at_deg": 0.0,
+    "max_opening_Nm": 1.573,
+    "at_deg_open": 85.8,
+    "max_abs_Nm": 1.573,
+    "at_shut_Nm": -0.116,
+    "at_open_Nm": -1.553,
+    "curve": [
+     [
+      0.0,
+      -0.1155
+     ],
+     [
+      5.0,
+      -0.2518
+     ],
+     [
+      10.0,
+      -0.3862
+     ],
+     [
+      15.0,
+      -0.5176
+     ],
+     [
+      20.0,
+      -0.6451
+     ],
+     [
+      25.0,
+      -0.7677
+     ],
+     [
+      30.0,
+      -0.8845
+     ],
+     [
+      35.0,
+      -0.9945
+     ],
+     [
+      40.0,
+      -1.0969
+     ],
+     [
+      45.0,
+      -1.191
+     ],
+     [
+      50.0,
+      -1.2761
+     ],
+     [
+      55.0,
+      -1.3514
+     ],
+     [
+      60.0,
+      -1.4164
+     ],
+     [
+      65.0,
+      -1.4707
+     ],
+     [
+      70.0,
+      -1.5137
+     ],
+     [
+      75.0,
+      -1.5453
+     ],
+     [
+      80.0,
+      -1.5651
+     ],
+     [
+      85.0,
+      -1.5729
+     ],
+     [
+      90.0,
+      -1.5688
+     ],
+     [
+      95.0,
+      -1.5528
+     ]
+    ]
+   }
+  }
+ },
+ "friction": {
+  "set_Nm": 1.1,
+  "band_Nm": [
+   0.95,
+   1.25
+  ],
+  "two_faces_mean_radius_mm": 8.55,
+  "preload_N_for_mu": {
+   "0.25": 257.0,
+   "0.4": 161.0
+  },
+  "margin_both_springs": 4.01,
+  "margin_one_spring_broken": 1.15,
+  "both_broken_holds_to_deg": 32.9,
+  "energy_per_stroke_J": 1.82
+ },
+ "drive": {
+  "product": "SMC CRQ2 size 20 (cad/automation.py)",
+  "torque_at_0_5_MPa_Nm": 1.8,
+  "supply_MPa": 0.6,
+  "torque_Nm": 2.16,
+  "needed_Nm": 1.487,
+  "margin": 1.45,
+  "margin_at_0_5_MPa": 1.21
+ },
+ "handle": {
+  "force_to_move_N": [
+   6.6,
+   13.7
+  ],
+  "nominal_N": 10.1,
+  "robot_job_force_N": 15.0,
+  "note": "the robot's chamber_door_open job pulls with 15 N along the handle's path"
+ },
+ "pinch": {
+  "drive_closing_stall_torque_Nm": 1.447,
+  "drive_force_N": {
+   "free_edge": 11.3,
+   "latch_line": 20.9,
+   "lower_door_z10": 47.6
+  },
+  "drive_kinetic_energy_mJ": 5.11,
+  "drive_edge_speed_m_s": 0.106,
+  "friction_lost_springs_only_force_N": {
+   "free_edge": 1.86,
+   "lower_door_z10": 7.79
+  },
+  "by_hand_or_robot": "the door moves only while pushed, and stops when let go: the force on a caught finger is whatever the person or robot applies, less the 1.1 N m of friction",
+  "coils": "each spring is inside a 1 mm cover tube on the fixed side; the crank's face turns 1 mm from the cover's end",
+  "latches": "the latch cylinders throw the over-centre latches only with the door shut (drive end switch); they draw it the last few millimetres onto its cord"
+ },
+ "mujoco_release": {
+  "as the fold found it (no springs, no friction)": {
+   "stiffness_Nm_per_rad": 0.0,
+   "preload_deg": 0.0,
+   "friction_Nm": 0.0,
+   "damping_Nms_per_rad": 0.0,
+   "rows": [
+    {
+     "start": 0.0,
+     "end": 95.0,
+     "moved_deg": 95.55,
+     "peak_edge_m_s": 1.997,
+     "stop_or_seal_torque_Nm": 221.91
+    },
+    {
+     "start": 5.0,
+     "end": 95.0,
+     "moved_deg": 90.62,
+     "peak_edge_m_s": 1.99,
+     "stop_or_seal_torque_Nm": 240.58
+    },
+    {
+     "start": 10.0,
+     "end": 95.0,
+     "moved_deg": 85.59,
+     "peak_edge_m_s": 1.974,
+     "stop_or_seal_torque_Nm": 236.72
+    },
+    {
+     "start": 15.0,
+     "end": 95.0,
+     "moved_deg": 80.55,
+     "peak_edge_m_s": 1.951,
+     "stop_or_seal_torque_Nm": 225.95
+    },
+    {
+     "start": 20.0,
+     "end": 95.0,
+     "moved_deg": 75.54,
+     "peak_edge_m_s": 1.922,
+     "stop_or_seal_torque_Nm": 217.1
+    },
+    {
+     "start": 25.0,
+     "end": 95.0,
+     "moved_deg": 70.55,
+     "peak_edge_m_s": 1.887,
+     "stop_or_seal_torque_Nm": 224.46
+    },
+    {
+     "start": 30.0,
+     "end": 95.0,
+     "moved_deg": 65.58,
+     "peak_edge_m_s": 1.846,
+     "stop_or_seal_torque_Nm": 223.6
+    },
+    {
+     "start": 35.0,
+     "end": 95.0,
+     "moved_deg": 60.52,
+     "peak_edge_m_s": 1.796,
+     "stop_or_seal_torque_Nm": 213.08
+    },
+    {
+     "start": 40.0,
+     "end": 95.0,
+     "moved_deg": 55.58,
+     "peak_edge_m_s": 1.741,
+     "stop_or_seal_torque_Nm": 213.46
+    },
+    {
+     "start": 45.0,
+     "end": 95.0,
+     "moved_deg": 50.5,
+     "peak_edge_m_s": 1.675,
+     "stop_or_seal_torque_Nm": 200.8
+    },
+    {
+     "start": 50.0,
+     "end": 95.0,
+     "moved_deg": 45.47,
+     "peak_edge_m_s": 1.603,
+     "stop_or_seal_torque_Nm": 190.43
+    },
+    {
+     "start": 55.0,
+     "end": 95.0,
+     "moved_deg": 40.49,
+     "peak_edge_m_s": 1.523,
+     "stop_or_seal_torque_Nm": 185.93
+    },
+    {
+     "start": 60.0,
+     "end": 95.0,
+     "moved_deg": 35.48,
+     "peak_edge_m_s": 1.434,
+     "stop_or_seal_torque_Nm": 176.24
+    },
+    {
+     "start": 65.0,
+     "end": 95.0,
+     "moved_deg": 30.43,
+     "peak_edge_m_s": 1.334,
+     "stop_or_seal_torque_Nm": 163.11
+    },
+    {
+     "start": 70.0,
+     "end": 95.0,
+     "moved_deg": 25.38,
+     "peak_edge_m_s": 1.222,
+     "stop_or_seal_torque_Nm": 148.38
+    },
+    {
+     "start": 75.0,
+     "end": 95.0,
+     "moved_deg": 20.37,
+     "peak_edge_m_s": 1.096,
+     "stop_or_seal_torque_Nm": 135.46
+    },
+    {
+     "start": 80.0,
+     "end": 95.0,
+     "moved_deg": 15.27,
+     "peak_edge_m_s": 0.948,
+     "stop_or_seal_torque_Nm": 106.93
+    },
+    {
+     "start": 85.0,
+     "end": 95.0,
+     "moved_deg": 10.22,
+     "peak_edge_m_s": 0.773,
+     "stop_or_seal_torque_Nm": 87.34
+    },
+    {
+     "start": 90.0,
+     "end": 95.0,
+     "moved_deg": 5.18,
+     "peak_edge_m_s": 0.548,
+     "stop_or_seal_torque_Nm": 68.04
+    },
+    {
+     "start": 95.0,
+     "end": 95.0,
+     "moved_deg": 0.0,
+     "peak_edge_m_s": 0.003,
+     "stop_or_seal_torque_Nm": 1.7
+    }
+   ],
+   "max_moved_deg": 95.55,
+   "max_edge_m_s": 1.997,
+   "max_stop_torque_Nm": 240.58
+  },
+  "a catch at shut and the one-way damper (option 2; past the catch)": {
+   "stiffness_Nm_per_rad": 0.0,
+   "preload_deg": 0.0,
+   "friction_Nm": 0.0,
+   "damping_Nms_per_rad": 0.955,
+   "rows": [
+    {
+     "start": 0.0,
+     "end": 95.0,
+     "moved_deg": 95.06,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.34
+    },
+    {
+     "start": 5.0,
+     "end": 95.0,
+     "moved_deg": 90.07,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.67
+    },
+    {
+     "start": 10.0,
+     "end": 95.0,
+     "moved_deg": 85.06,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.52
+    },
+    {
+     "start": 15.0,
+     "end": 95.0,
+     "moved_deg": 80.07,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 24.18
+    },
+    {
+     "start": 20.0,
+     "end": 95.0,
+     "moved_deg": 75.07,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 24.17
+    },
+    {
+     "start": 25.0,
+     "end": 95.0,
+     "moved_deg": 70.06,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.16
+    },
+    {
+     "start": 30.0,
+     "end": 95.0,
+     "moved_deg": 65.07,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 24.22
+    },
+    {
+     "start": 35.0,
+     "end": 95.0,
+     "moved_deg": 60.07,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.79
+    },
+    {
+     "start": 40.0,
+     "end": 95.0,
+     "moved_deg": 55.07,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.84
+    },
+    {
+     "start": 45.0,
+     "end": 95.0,
+     "moved_deg": 50.06,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.19
+    },
+    {
+     "start": 50.0,
+     "end": 95.0,
+     "moved_deg": 45.06,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.17
+    },
+    {
+     "start": 55.0,
+     "end": 95.0,
+     "moved_deg": 40.07,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.74
+    },
+    {
+     "start": 60.0,
+     "end": 95.0,
+     "moved_deg": 35.06,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.13
+    },
+    {
+     "start": 65.0,
+     "end": 95.0,
+     "moved_deg": 30.07,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.58
+    },
+    {
+     "start": 70.0,
+     "end": 95.0,
+     "moved_deg": 25.07,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.94
+    },
+    {
+     "start": 75.0,
+     "end": 95.0,
+     "moved_deg": 20.07,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.65
+    },
+    {
+     "start": 80.0,
+     "end": 95.0,
+     "moved_deg": 15.06,
+     "peak_edge_m_s": 0.21,
+     "stop_or_seal_torque_Nm": 23.24
+    },
+    {
+     "start": 85.0,
+     "end": 95.0,
+     "moved_deg": 10.07,
+     "peak_edge_m_s": 0.209,
+     "stop_or_seal_torque_Nm": 24.31
+    },
+    {
+     "start": 90.0,
+     "end": 95.0,
+     "moved_deg": 5.07,
+     "peak_edge_m_s": 0.206,
+     "stop_or_seal_torque_Nm": 23.66
+    },
+    {
+     "start": 95.0,
+     "end": 95.0,
+     "moved_deg": 0.0,
+     "peak_edge_m_s": 0.003,
+     "stop_or_seal_torque_Nm": 1.68
+    }
+   ],
+   "max_moved_deg": 95.06,
+   "max_edge_m_s": 0.21,
+   "max_stop_torque_Nm": 24.31
+  },
+  "springs alone (option 3)": {
+   "stiffness_Nm_per_rad": 0.9557,
+   "preload_deg": 12.3,
+   "friction_Nm": 0.0,
+   "damping_Nms_per_rad": 0.0,
+   "rows": [
+    {
+     "start": 0.0,
+     "end": -0.0,
+     "moved_deg": 0.0,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.1
+    },
+    {
+     "start": 5.0,
+     "end": -0.0,
+     "moved_deg": 5.03,
+     "peak_edge_m_s": 0.11,
+     "stop_or_seal_torque_Nm": 12.28
+    },
+    {
+     "start": 10.0,
+     "end": 85.57,
+     "moved_deg": 85.21,
+     "peak_edge_m_s": 0.661,
+     "stop_or_seal_torque_Nm": 75.04
+    },
+    {
+     "start": 15.0,
+     "end": 92.73,
+     "moved_deg": 80.17,
+     "peak_edge_m_s": 0.655,
+     "stop_or_seal_torque_Nm": 68.05
+    },
+    {
+     "start": 20.0,
+     "end": 85.07,
+     "moved_deg": 75.18,
+     "peak_edge_m_s": 0.643,
+     "stop_or_seal_torque_Nm": 67.7
+    },
+    {
+     "start": 25.0,
+     "end": 79.67,
+     "moved_deg": 70.17,
+     "peak_edge_m_s": 0.623,
+     "stop_or_seal_torque_Nm": 65.12
+    },
+    {
+     "start": 30.0,
+     "end": 75.43,
+     "moved_deg": 65.18,
+     "peak_edge_m_s": 0.598,
+     "stop_or_seal_torque_Nm": 66.06
+    },
+    {
+     "start": 35.0,
+     "end": 73.63,
+     "moved_deg": 60.16,
+     "peak_edge_m_s": 0.566,
+     "stop_or_seal_torque_Nm": 60.12
+    },
+    {
+     "start": 40.0,
+     "end": 72.75,
+     "moved_deg": 55.14,
+     "peak_edge_m_s": 0.529,
+     "stop_or_seal_torque_Nm": 52.78
+    },
+    {
+     "start": 45.0,
+     "end": 72.13,
+     "moved_deg": 50.12,
+     "peak_edge_m_s": 0.485,
+     "stop_or_seal_torque_Nm": 47.42
+    },
+    {
+     "start": 50.0,
+     "end": 72.06,
+     "moved_deg": 45.11,
+     "peak_edge_m_s": 0.436,
+     "stop_or_seal_torque_Nm": 40.76
+    },
+    {
+     "start": 55.0,
+     "end": 72.24,
+     "moved_deg": 40.1,
+     "peak_edge_m_s": 0.381,
+     "stop_or_seal_torque_Nm": 34.28
+    },
+    {
+     "start": 60.0,
+     "end": 73.72,
+     "moved_deg": 35.07,
+     "peak_edge_m_s": 0.321,
+     "stop_or_seal_torque_Nm": 24.75
+    },
+    {
+     "start": 65.0,
+     "end": 78.9,
+     "moved_deg": 30.03,
+     "peak_edge_m_s": 0.255,
+     "stop_or_seal_torque_Nm": 10.43
+    },
+    {
+     "start": 70.0,
+     "end": 81.4,
+     "moved_deg": 22.21,
+     "peak_edge_m_s": 0.185,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 75.0,
+     "end": 80.18,
+     "moved_deg": 13.09,
+     "peak_edge_m_s": 0.11,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 80.0,
+     "end": 81.22,
+     "moved_deg": 3.52,
+     "peak_edge_m_s": 0.03,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 85.0,
+     "end": 82.57,
+     "moved_deg": 6.56,
+     "peak_edge_m_s": 0.055,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 90.0,
+     "end": 81.6,
+     "moved_deg": 17.25,
+     "peak_edge_m_s": 0.144,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 95.0,
+     "end": 74.58,
+     "moved_deg": 28.7,
+     "peak_edge_m_s": 0.238,
+     "stop_or_seal_torque_Nm": 0.0
+    }
+   ],
+   "max_moved_deg": 85.21,
+   "max_edge_m_s": 0.661,
+   "max_stop_torque_Nm": 75.04
+  },
+  "as drawn: two springs and the friction pack": {
+   "stiffness_Nm_per_rad": 0.9557,
+   "preload_deg": 12.3,
+   "friction_Nm": 0.9500000000000001,
+   "damping_Nms_per_rad": 0.0,
+   "rows": [
+    {
+     "start": 0.0,
+     "end": -0.0,
+     "moved_deg": 0.0,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.09
+    },
+    {
+     "start": 5.0,
+     "end": 4.99,
+     "moved_deg": 0.01,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 10.0,
+     "end": 10.01,
+     "moved_deg": 0.01,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 15.0,
+     "end": 15.03,
+     "moved_deg": 0.03,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 20.0,
+     "end": 20.04,
+     "moved_deg": 0.04,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 25.0,
+     "end": 25.06,
+     "moved_deg": 0.06,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 30.0,
+     "end": 30.07,
+     "moved_deg": 0.07,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 35.0,
+     "end": 35.08,
+     "moved_deg": 0.08,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 40.0,
+     "end": 40.09,
+     "moved_deg": 0.09,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 45.0,
+     "end": 45.1,
+     "moved_deg": 0.1,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 50.0,
+     "end": 50.1,
+     "moved_deg": 0.1,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 55.0,
+     "end": 55.09,
+     "moved_deg": 0.09,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 60.0,
+     "end": 60.09,
+     "moved_deg": 0.09,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 65.0,
+     "end": 65.07,
+     "moved_deg": 0.07,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 70.0,
+     "end": 70.06,
+     "moved_deg": 0.06,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 75.0,
+     "end": 75.04,
+     "moved_deg": 0.04,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 80.0,
+     "end": 80.01,
+     "moved_deg": 0.01,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 85.0,
+     "end": 84.98,
+     "moved_deg": 0.02,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 90.0,
+     "end": 89.94,
+     "moved_deg": 0.06,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 95.0,
+     "end": 94.9,
+     "moved_deg": 0.1,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    }
+   ],
+   "max_moved_deg": 0.1,
+   "max_edge_m_s": 0.0,
+   "max_stop_torque_Nm": 0.09
+  },
+  "as drawn, one spring broken": {
+   "stiffness_Nm_per_rad": 0.4778,
+   "preload_deg": 12.3,
+   "friction_Nm": 0.9500000000000001,
+   "damping_Nms_per_rad": 0.0,
+   "rows": [
+    {
+     "start": 0.0,
+     "end": 0.01,
+     "moved_deg": 0.01,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 5.0,
+     "end": 5.04,
+     "moved_deg": 0.04,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 10.0,
+     "end": 10.08,
+     "moved_deg": 0.08,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 15.0,
+     "end": 15.12,
+     "moved_deg": 0.12,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 20.0,
+     "end": 20.15,
+     "moved_deg": 0.15,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 25.0,
+     "end": 25.19,
+     "moved_deg": 0.19,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 30.0,
+     "end": 30.22,
+     "moved_deg": 0.22,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 35.0,
+     "end": 35.24,
+     "moved_deg": 0.24,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 40.0,
+     "end": 40.27,
+     "moved_deg": 0.27,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 45.0,
+     "end": 45.29,
+     "moved_deg": 0.29,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 50.0,
+     "end": 50.31,
+     "moved_deg": 0.31,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 55.0,
+     "end": 55.32,
+     "moved_deg": 0.32,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 60.0,
+     "end": 60.33,
+     "moved_deg": 0.33,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 65.0,
+     "end": 65.34,
+     "moved_deg": 0.34,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 70.0,
+     "end": 70.34,
+     "moved_deg": 0.34,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 75.0,
+     "end": 75.33,
+     "moved_deg": 0.33,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 80.0,
+     "end": 80.32,
+     "moved_deg": 0.32,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 85.0,
+     "end": 85.31,
+     "moved_deg": 0.31,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 90.0,
+     "end": 90.29,
+     "moved_deg": 0.29,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 95.0,
+     "end": 95.0,
+     "moved_deg": 0.0,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.66
+    }
+   ],
+   "max_moved_deg": 0.34,
+   "max_edge_m_s": 0.0,
+   "max_stop_torque_Nm": 0.66
+  },
+  "as drawn, both springs broken (friction only)": {
+   "stiffness_Nm_per_rad": 0.0,
+   "preload_deg": 0.0,
+   "friction_Nm": 0.9500000000000001,
+   "damping_Nms_per_rad": 0.0,
+   "rows": [
+    {
+     "start": 0.0,
+     "end": 0.05,
+     "moved_deg": 0.05,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 5.0,
+     "end": 5.1,
+     "moved_deg": 0.1,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 10.0,
+     "end": 10.16,
+     "moved_deg": 0.16,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 15.0,
+     "end": 15.21,
+     "moved_deg": 0.21,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 20.0,
+     "end": 20.26,
+     "moved_deg": 0.26,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 25.0,
+     "end": 25.31,
+     "moved_deg": 0.31,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 30.0,
+     "end": 30.36,
+     "moved_deg": 0.36,
+     "peak_edge_m_s": 0.0,
+     "stop_or_seal_torque_Nm": 0.0
+    },
+    {
+     "start": 35.0,
+     "end": 95.0,
+     "moved_deg": 60.29,
+     "peak_edge_m_s": 1.021,
+     "stop_or_seal_torque_Nm": 116.19
+    },
+    {
+     "start": 40.0,
+     "end": 95.0,
+     "moved_deg": 55.33,
+     "peak_edge_m_s": 1.013,
+     "stop_or_seal_torque_Nm": 124.32
+    },
+    {
+     "start": 45.0,
+     "end": 95.0,
+     "moved_deg": 50.29,
+     "peak_edge_m_s": 0.994,
+     "stop_or_seal_torque_Nm": 114.94
+    },
+    {
+     "start": 50.0,
+     "end": 95.0,
+     "moved_deg": 45.28,
+     "peak_edge_m_s": 0.966,
+     "stop_or_seal_torque_Nm": 111.23
+    },
+    {
+     "start": 55.0,
+     "end": 95.0,
+     "moved_deg": 40.26,
+     "peak_edge_m_s": 0.929,
+     "stop_or_seal_torque_Nm": 104.66
+    },
+    {
+     "start": 60.0,
+     "end": 95.0,
+     "moved_deg": 35.27,
+     "peak_edge_m_s": 0.884,
+     "stop_or_seal_torque_Nm": 107.35
+    },
+    {
+     "start": 65.0,
+     "end": 95.0,
+     "moved_deg": 30.25,
+     "peak_edge_m_s": 0.828,
+     "stop_or_seal_torque_Nm": 98.93
+    },
+    {
+     "start": 70.0,
+     "end": 95.0,
+     "moved_deg": 25.23,
+     "peak_edge_m_s": 0.763,
+     "stop_or_seal_torque_Nm": 90.62
+    },
+    {
+     "start": 75.0,
+     "end": 95.0,
+     "moved_deg": 20.23,
+     "peak_edge_m_s": 0.687,
+     "stop_or_seal_torque_Nm": 85.11
+    },
+    {
+     "start": 80.0,
+     "end": 95.0,
+     "moved_deg": 15.17,
+     "peak_edge_m_s": 0.595,
+     "stop_or_seal_torque_Nm": 68.8
+    },
+    {
+     "start": 85.0,
+     "end": 95.0,
+     "moved_deg": 10.15,
+     "peak_edge_m_s": 0.486,
+     "stop_or_seal_torque_Nm": 58.03
+    },
+    {
+     "start": 90.0,
+     "end": 95.0,
+     "moved_deg": 5.1,
+     "peak_edge_m_s": 0.342,
+     "stop_or_seal_torque_Nm": 39.33
+    },
+    {
+     "start": 95.0,
+     "end": 95.0,
+     "moved_deg": 0.0,
+     "peak_edge_m_s": 0.001,
+     "stop_or_seal_torque_Nm": 1.61
+    }
+   ],
+   "max_moved_deg": 60.29,
+   "max_edge_m_s": 1.021,
+   "max_stop_torque_Nm": 124.32
+  }
+ },
+ "mujoco_drive": [
+  {
+   "direction": "close 95 -> 0",
+   "air_lost_at_deg": null,
+   "done_in_s": 2.06,
+   "end_deg": -0.0,
+   "peak_drive_torque_Nm": 2.16,
+   "drive_torque_mid_stroke_Nm": [
+    1.2,
+    1.487
+   ],
+   "drive_limit_Nm": 2.16,
+   "peak_edge_speed_m_s": 0.106
+  },
+  {
+   "direction": "open 0 -> 95",
+   "air_lost_at_deg": null,
+   "done_in_s": 2.05,
+   "end_deg": 94.94,
+   "peak_drive_torque_Nm": 2.16,
+   "drive_torque_mid_stroke_Nm": [
+    1.013,
+    1.3
+   ],
+   "drive_limit_Nm": 2.16,
+   "peak_edge_speed_m_s": 0.106
+  },
+  {
+   "direction": "close 95 -> 0",
+   "air_lost_at_deg": 50.0,
+   "done_in_s": null,
+   "end_deg": 49.89,
+   "peak_drive_torque_Nm": 2.16,
+   "drive_torque_mid_stroke_Nm": [
+    0.9,
+    1.187
+   ],
+   "drive_limit_Nm": 2.16,
+   "peak_edge_speed_m_s": 0.106
+  },
+  {
+   "direction": "open 0 -> 95",
+   "air_lost_at_deg": 50.0,
+   "done_in_s": null,
+   "end_deg": 50.51,
+   "peak_drive_torque_Nm": 2.16,
+   "drive_torque_mid_stroke_Nm": [
+    0.713,
+    0.936
+   ],
+   "drive_limit_Nm": 2.16,
+   "peak_edge_speed_m_s": 0.106
+  },
+  {
+   "direction": "close 95 -> 0",
+   "air_lost_at_deg": null,
+   "done_in_s": 2.06,
+   "end_deg": -0.0,
+   "peak_drive_torque_Nm": 1.8,
+   "drive_torque_mid_stroke_Nm": [
+    1.2,
+    1.487
+   ],
+   "drive_limit_Nm": 1.8,
+   "peak_edge_speed_m_s": 0.106
+  }
+ ],
+ "runtime_s": 63.7
+}

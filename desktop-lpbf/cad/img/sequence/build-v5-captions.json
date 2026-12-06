@@ -1,0 +1,1255 @@
+{
+ "fps": 18,
+ "frames": 4508,
+ "seconds": 250.44,
+ "runs": [
+  {
+   "t": 0.0,
+   "s": 0.44,
+   "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
+   "sub": "Stock to machine: 6061-T6 and MIC-6 plate and bar, 316 bar, tube and plate, Macor rod"
+  },
+  {
+   "t": 0.44,
+   "s": 0.44,
+   "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
+   "sub": "Sheet to cut, bend and TIG-weld: 304 / 316L sheet and shim, 5052 guard panels"
+  },
+  {
+   "t": 0.89,
+   "s": 0.44,
+   "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
+   "sub": "Motion: rails, ball screws, servos, stepper, Z actuator, magnet, hinges, latches"
+  },
+  {
+   "t": 1.33,
+   "s": 0.44,
+   "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
+   "sub": "Vacuum and gas: KF fittings, clamps, valves, hoses, pump, blower, filter, O2 / dew point, argon"
+  },
+  {
+   "t": 1.78,
+   "s": 0.44,
+   "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
+   "sub": "Laser and optics: 500 W fiber laser, galvo, f-theta lens, collimator, shutter, windows, fiber"
+  },
+  {
+   "t": 2.22,
+   "s": 0.44,
+   "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
+   "sub": "Electronics, heaters and sensors: UPS, PC, DIN drawer, cartridges, thermocouples, sensors, camera"
+  },
+  {
+   "t": 2.67,
+   "s": 0.44,
+   "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
+   "sub": "Seals and fasteners: FKM O-rings and cord, felt and PTFE seals, and the McMaster screws, inserts and pins, by part number"
+  },
+  {
+   "t": 3.11,
+   "s": 0.44,
+   "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
+   "sub": "Frames: 12U rack, T-slot guard frame, leveling mounts"
+  },
+  {
+   "t": 3.56,
+   "s": 3.11,
+   "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
+   "sub": "Gray blocks and bars are stock for the custom parts; everything else arrives finished"
+  },
+  {
+   "t": 6.67,
+   "s": 1.94,
+   "title": "1  What arrives: stock to machine",
+   "sub": "6061-T6 and MIC-6 plate and bar, 316 bar, tube and plate, Macor rod"
+  },
+  {
+   "t": 8.61,
+   "s": 1.56,
+   "title": "1  What arrives: sheet to cut, bend and TIG-weld",
+   "sub": "304 / 316L sheet and shim, 5052 guard panels"
+  },
+  {
+   "t": 10.17,
+   "s": 1.56,
+   "title": "1  What arrives: motion",
+   "sub": "rails, ball screws, servos, stepper, Z actuator, magnet, hinges, latches"
+  },
+  {
+   "t": 11.72,
+   "s": 1.56,
+   "title": "1  What arrives: vacuum and gas",
+   "sub": "KF fittings, clamps, valves, hoses, pump, blower, filter, O2 / dew point, argon"
+  },
+  {
+   "t": 13.28,
+   "s": 1.56,
+   "title": "1  What arrives: laser and optics",
+   "sub": "500 W fiber laser, galvo, f-theta lens, collimator, shutter, windows, fiber"
+  },
+  {
+   "t": 14.83,
+   "s": 1.56,
+   "title": "1  What arrives: electronics, heaters and sensors",
+   "sub": "UPS, PC, DIN drawer, cartridges, thermocouples, sensors, camera"
+  },
+  {
+   "t": 16.39,
+   "s": 1.56,
+   "title": "1  What arrives: seals and fasteners",
+   "sub": "FKM O-rings and cord, felt and PTFE seals, and the McMaster screws, inserts and pins, by part number"
+  },
+  {
+   "t": 17.94,
+   "s": 2.28,
+   "title": "1  What arrives: frames",
+   "sub": "12U rack, T-slot guard frame, leveling mounts"
+  },
+  {
+   "t": 20.22,
+   "s": 1.11,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "Frame blank: 12.5 x 9.0 x 5.50 in. 6061-T651, saw-cut (27.4 kg; no clamping tabs: edge clamps hold its ends); a 12 oz can for scale"
+  },
+  {
+   "t": 21.33,
+   "s": 0.33,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S0, waterjet: a \u00d812 start hole, then the core cut out of the 12.5 x 9 x 5.5 in. blank in one piece"
+  },
+  {
+   "t": 21.67,
+   "s": 0.89,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S0, waterjet: a \u00d812 start hole, then the core cut out of the 12.5 x 9 x 5.5 in. blank in one piece | FR-02: core out as one 274 x 184 slug (3 mm left on every inside face): waterjet from a \u00d812 start hole, or trepanned from both sides with the 3/4 in. end mill, or a contour bandsaw"
+  },
+  {
+   "t": 22.56,
+   "s": 1.11,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "The core lifts out as one 274 x 184 x 140 mm slug (~19 kg of 6061): reusable stock, not chips"
+  },
+  {
+   "t": 23.67,
+   "s": 0.33,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S1, VF-4, bottom up: four riser blocks, four low-profile edge clamps on the x ends (no tabs); face, lower half of the profile, opening, rebate, floor-screw and dowel holes"
+  },
+  {
+   "t": 24.0,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S1, VF-4, bottom up: four riser blocks, four low-profile edge clamps on the x ends (no tabs); face, lower half of the profile, opening, rebate, floor-screw and dowel holes | FR-01: face top and bottom to 123.9 mm; outer profile 312 x 222 with R8 corners (half from each side) (this side)"
+  },
+  {
+   "t": 24.44,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S1, VF-4, bottom up: four riser blocks, four low-profile edge clamps on the x ends (no tabs); face, lower half of the profile, opening, rebate, floor-screw and dowel holes | FR-04: finish the opening from the bottom up to mid-height (same tool)"
+  },
+  {
+   "t": 24.89,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S1, VF-4, bottom up: four riser blocks, four low-profile edge clamps on the x ends (no tabs); face, lower half of the profile, opening, rebate, floor-screw and dowel holes | FR-05: rebate 8 x 3.9 round the bottom of the opening, for the floor plate's pad"
+  },
+  {
+   "t": 25.33,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S1, VF-4, bottom up: four riser blocks, four low-profile edge clamps on the x ends (no tabs); face, lower half of the profile, opening, rebate, floor-screw and dowel holes | 18 tapped M4 holes in the skirt for the floor screws"
+  },
+  {
+   "t": 25.78,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S1, VF-4, bottom up: four riser blocks, four low-profile edge clamps on the x ends (no tabs); face, lower half of the profile, opening, rebate, floor-screw and dowel holes | \u00d86 dowel holes"
+  },
+  {
+   "t": 26.22,
+   "s": 0.33,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S2, VF-4, top up: the frame pulled down onto the 312 x 222 dummy-floor plate by its own 18 floor screws; face, profile, opening, lid gland and inserts"
+  },
+  {
+   "t": 26.56,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S2, VF-4, top up: the frame pulled down onto the 312 x 222 dummy-floor plate by its own 18 floor screws; face, profile, opening, lid gland and inserts | FR-01: face top and bottom to 123.9 mm; outer profile 312 x 222 with R8 corners (half from each side) (this side)"
+  },
+  {
+   "t": 27.0,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S2, VF-4, top up: the frame pulled down onto the 312 x 222 dummy-floor plate by its own 18 floor screws; face, profile, opening, lid gland and inserts | FR-03: finish the opening from the top, 280 x 190 with R10 corners, down to mid-height (3/4 in. end mill, 63 mm stick-out)"
+  },
+  {
+   "t": 27.44,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S2, VF-4, top up: the frame pulled down onto the 312 x 222 dummy-floor plate by its own 18 floor screws; face, profile, opening, lid gland and inserts | FR-06: lid O-ring face gland in the top face (4.6 x 2.65, 1/8 in. end mill)"
+  },
+  {
+   "t": 27.89,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S2, VF-4, top up: the frame pulled down onto the 312 x 222 dummy-floor plate by its own 18 floor screws; face, profile, opening, lid gland and inserts | drill and STI-tap the 20 lid-screw holes for M5 helical inserts"
+  },
+  {
+   "t": 28.33,
+   "s": 0.33,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | A axis to 0 deg"
+  },
+  {
+   "t": 28.67,
+   "s": 1.11,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | FR-07: door opening 220 x 92 through the front wall, R6.5 corners"
+  },
+  {
+   "t": 29.78,
+   "s": 0.89,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | A axis to 90 deg"
+  },
+  {
+   "t": 30.67,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | FR-10: recoater screw bores \u00d818 through both side walls (this wall)"
+  },
+  {
+   "t": 31.22,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | FR-13: through-beam: M6 x 0.75 tapped through each side wall, \u00d810.8 x 1.32 O-ring counterbore outside (this wall)"
+  },
+  {
+   "t": 31.78,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | left-wall monitoring port: the \u00d831 viewport bore and the \u00d840 window's seat"
+  },
+  {
+   "t": 32.33,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | 4 tapped M4 holes for the window's clamp ring; the SAE-4 (7/16-20) purge port and its \u00d84 passage"
+  },
+  {
+   "t": 32.89,
+   "s": 0.89,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | A axis to 180 deg"
+  },
+  {
+   "t": 33.78,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | FR-08: cross-flow inlet slot 120 x 8 through the back wall, round ends"
+  },
+  {
+   "t": 34.33,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | FR-09: argon inlet: SAE-4 O-ring-boss port in the back wall"
+  },
+  {
+   "t": 34.89,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | 7 inlet-plenum insert holes round the slot"
+  },
+  {
+   "t": 35.44,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | 2 \u00d83 dowel-pin holes for the inlet plenum"
+  },
+  {
+   "t": 36.0,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | 4 recoater-rail holes tapped through the back wall from outside (plugged later)"
+  },
+  {
+   "t": 36.56,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | back-wall light window: the obround slot through the wall and the window's seat"
+  },
+  {
+   "t": 37.11,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | 5 tapped M4 holes for the window's clamp frame and the LED bracket"
+  },
+  {
+   "t": 37.67,
+   "s": 0.89,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | A axis to 270 deg"
+  },
+  {
+   "t": 38.56,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | FR-10: recoater screw bores \u00d818 through both side walls (this wall)"
+  },
+  {
+   "t": 39.11,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | FR-11: vacuum port bore \u00d825.4 through the right wall (KF-25 adapter plate)"
+  },
+  {
+   "t": 39.67,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | FR-12: O2 sample: SAE-4 port in the right wall"
+  },
+  {
+   "t": 40.22,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | FR-13: through-beam: M6 x 0.75 tapped through each side wall, \u00d810.8 x 1.32 O-ring counterbore outside (this wall)"
+  },
+  {
+   "t": 40.78,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | KF-25 adapter insert holes"
+  },
+  {
+   "t": 41.33,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | 2 \u00d83 dowel-pin holes for the KF-25 adapter"
+  },
+  {
+   "t": 41.89,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | bearing-cap insert holes"
+  },
+  {
+   "t": 42.44,
+   "s": 0.56,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, four walls (A0 front, A90 left, A180 back, A270 right) (A 215.9 mm above the table on a 63.5 mm riser; the plate 312 x 222) | 2 \u00d83 dowel-pin holes for the bearing cap"
+  },
+  {
+   "t": 43.0,
+   "s": 1.33,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "Frame done: 4.18 kg (the core slug is reusable stock)"
+  },
+  {
+   "t": 44.33,
+   "s": 0.67,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "Floor plate blank: 12.5 x 9.0 x 1.00 in. 6061-T651, saw-cut (5.0 kg; no clamping tabs: edge clamps hold its ends); a 12 oz can for scale"
+  },
+  {
+   "t": 45.0,
+   "s": 0.33,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S1, VF-4, top up: 12.5 x 9 x 1 in. blank on parallels, four edge clamps on the x ends; face, the 4 mm pad, the outline to z -12, O-ring gland, \u00d896 H7 port, slots"
+  },
+  {
+   "t": 45.33,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S1, VF-4, top up: 12.5 x 9 x 1 in. blank on parallels, four edge clamps on the x ends; face, the 4 mm pad, the outline to z -12, O-ring gland, \u00d896 H7 port, slots | FP-01: square the blank: profile 312 x 222 with R8 corners; face both sides to 20 mm (this side)"
+  },
+  {
+   "t": 45.78,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S1, VF-4, top up: 12.5 x 9 x 1 in. blank on parallels, four edge clamps on the x ends; face, the 4 mm pad, the outline to z -12, O-ring gland, \u00d896 H7 port, slots | FP-02: step the edge band down 4 mm, leaving the 4 mm pad that fits inside the frame's skirt"
+  },
+  {
+   "t": 46.22,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S1, VF-4, top up: 12.5 x 9 x 1 in. blank on parallels, four edge clamps on the x ends; face, the 4 mm pad, the outline to z -12, O-ring gland, \u00d896 H7 port, slots | FP-03: floor O-ring face gland in the pad's top face (4.6 x 2.65, 1.5 mm outside the walls)"
+  },
+  {
+   "t": 46.67,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S1, VF-4, top up: 12.5 x 9 x 1 in. blank on parallels, four edge clamps on the x ends; face, the 4 mm pad, the outline to z -12, O-ring gland, \u00d896 H7 port, slots | FP-04: module port \u00d896 H7 (every module's spigot), 20 deg x 2.5 mm lead-in chamfer on its lower edge"
+  },
+  {
+   "t": 47.11,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S1, VF-4, top up: 12.5 x 9 x 1 in. blank on parallels, four edge clamps on the x ends; face, the 4 mm pad, the outline to z -12, O-ring gland, \u00d896 H7 port, slots | FP-05: cross-flow outlet slot 124 x 8 near the door, round ends"
+  },
+  {
+   "t": 47.56,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S1, VF-4, top up: 12.5 x 9 x 1 in. blank on parallels, four edge clamps on the x ends; face, the 4 mm pad, the outline to z -12, O-ring gland, \u00d896 H7 port, slots | FP-06: overflow slot 20 x 144, R4 corners (the brush cartridge's length; was 20 x 104)"
+  },
+  {
+   "t": 48.0,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S1, VF-4, top up: 12.5 x 9 x 1 in. blank on parallels, four edge clamps on the x ends; face, the 4 mm pad, the outline to z -12, O-ring gland, \u00d896 H7 port, slots | \u00d86 dowel holes"
+  },
+  {
+   "t": 48.44,
+   "s": 0.33,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S2, VF-4, bottom up: on the dummy-floor plate, two pins and an expanding clamp in the port; face to 20 mm, the rest of the profile with the U-notches, every under-floor hole"
+  },
+  {
+   "t": 48.78,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S2, VF-4, bottom up: on the dummy-floor plate, two pins and an expanding clamp in the port; face to 20 mm, the rest of the profile with the U-notches, every under-floor hole | FP-01: square the blank: profile 312 x 222 with R8 corners; face both sides to 20 mm (this side)"
+  },
+  {
+   "t": 49.22,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S2, VF-4, bottom up: on the dummy-floor plate, two pins and an expanding clamp in the port; face to 20 mm, the rest of the profile with the U-notches, every under-floor hole | 18 tapped M4 holes in the skirt for the floor screws"
+  },
+  {
+   "t": 49.67,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S2, VF-4, bottom up: on the dummy-floor plate, two pins and an expanding clamp in the port; face to 20 mm, the rest of the profile with the U-notches, every under-floor hole | FP-07: module thumb-screw pre-holes and the dowel / diamond-pin holes, from below"
+  },
+  {
+   "t": 50.11,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S2, VF-4, bottom up: on the dummy-floor plate, two pins and an expanding clamp in the port; face to 20 mm, the rest of the profile with the U-notches, every under-floor hole | module-screw inserts and dowel holes"
+  },
+  {
+   "t": 50.56,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S2, VF-4, bottom up: on the dummy-floor plate, two pins and an expanding clamp in the port; face to 20 mm, the rest of the profile with the U-notches, every under-floor hole | outlet-plenum insert holes"
+  },
+  {
+   "t": 51.0,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S2, VF-4, bottom up: on the dummy-floor plate, two pins and an expanding clamp in the port; face to 20 mm, the rest of the profile with the U-notches, every under-floor hole | insert holes for the overflow bin's four cam brackets"
+  },
+  {
+   "t": 51.44,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S2, VF-4, bottom up: on the dummy-floor plate, two pins and an expanding clamp in the port; face to 20 mm, the rest of the profile with the U-notches, every under-floor hole | Z-flange insert holes"
+  },
+  {
+   "t": 51.89,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S2, VF-4, bottom up: on the dummy-floor plate, two pins and an expanding clamp in the port; face to 20 mm, the rest of the profile with the U-notches, every under-floor hole | leg insert holes"
+  },
+  {
+   "t": 52.33,
+   "s": 0.44,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "P-S2, VF-4, bottom up: on the dummy-floor plate, two pins and an expanding clamp in the port; face to 20 mm, the rest of the profile with the U-notches, every under-floor hole | drill, tap and insert the remaining holes"
+  },
+  {
+   "t": 52.78,
+   "s": 1.0,
+   "title": "2  Machining the chamber: a through-frame from 5.5 in. plate and a 20 mm floor plate (spindle always vertical)",
+   "sub": "Floor plate done: 2.96 kg"
+  },
+  {
+   "t": 53.78,
+   "s": 0.67,
+   "title": "2  Machining: the M50 build module's spigot, flange and cylinder (316L)",
+   "sub": "Stock: 4 in. 316 bar (McMaster 9260K5), 1/2 in. 316 plate, 2-1/4 x 1/4 in. 316 tube (11119N55)"
+  },
+  {
+   "t": 54.44,
+   "s": 0.67,
+   "title": "2  Machining: the M50 build module's spigot, flange and cylinder (316L)",
+   "sub": "Lathe: turn the spigot from the bar: \u00d895.8 OD with its O-ring groove, \u00d850.8 bore (rough), faces"
+  },
+  {
+   "t": 55.11,
+   "s": 0.56,
+   "title": "2  Machining: the M50 build module's spigot, flange and cylinder (316L)",
+   "sub": "Waterjet the \u00d8100 flange with its two screw tabs and dowel lugs; ream the dowel holes"
+  },
+  {
+   "t": 55.67,
+   "s": 0.67,
+   "title": "2  Machining: the M50 build module's spigot, flange and cylinder (316L)",
+   "sub": "Lathe: bore the tube from 1.75 to ~50.5 mm and turn the OD to 56.8 mm (3 mm wall)"
+  },
+  {
+   "t": 56.33,
+   "s": 0.56,
+   "title": "2  Machining: the M50 build module's spigot, flange and cylinder (316L)",
+   "sub": "Waterjet the bottom collar ring; drill and tap its six M4 holes for the gland plate"
+  },
+  {
+   "t": 56.89,
+   "s": 0.89,
+   "title": "2  Machining: the M50 build module's spigot, flange and cylinder (316L)",
+   "sub": "Stack on a fixture: spigot, flange, tube and collar on one mandrel so the bores line up"
+  },
+  {
+   "t": 57.78,
+   "s": 1.78,
+   "title": "2  Machining: the M50 build module's spigot, flange and cylinder (316L)",
+   "sub": "TIG-weld the flange and the bottom collar to the tube and the spigot to the flange (316L filler); stress-relieve; face the collar and tube end"
+  },
+  {
+   "t": 59.56,
+   "s": 1.33,
+   "title": "2  Machining: the M50 build module's spigot, flange and cylinder (316L)",
+   "sub": "Hone the bore after welding: \u00d850.80 H7, Ra <= 0.4 \u00b5m, so the plate keeps its 0.15 mm gap"
+  },
+  {
+   "t": 60.89,
+   "s": 0.44,
+   "title": "2  Machining: heater block, build plate and piston head (6061-T6 from 2-1/4 in. bar)",
+   "sub": "Lathe: face and turn heater block to size"
+  },
+  {
+   "t": 61.33,
+   "s": 0.44,
+   "title": "2  Machining: heater block, build plate and piston head (6061-T6 from 2-1/4 in. bar)",
+   "sub": "Lathe: face and turn build plate to size"
+  },
+  {
+   "t": 61.78,
+   "s": 0.44,
+   "title": "2  Machining: heater block, build plate and piston head (6061-T6 from 2-1/4 in. bar)",
+   "sub": "Lathe: face and turn piston head to size"
+  },
+  {
+   "t": 62.22,
+   "s": 0.56,
+   "title": "2  Machining: heater block, build plate and piston head (6061-T6 from 2-1/4 in. bar)",
+   "sub": "Mill: drill 3 cartridge bores \u00d86.1 and 3 thermocouple holes from below; bayonet socket from the top"
+  },
+  {
+   "t": 62.78,
+   "s": 0.56,
+   "title": "2  Machining: heater block, build plate and piston head (6061-T6 from 2-1/4 in. bar)",
+   "sub": "Mill: bayonet spigot and lugs underneath, rim groove for the gripper and the PTFE wiper"
+  },
+  {
+   "t": 63.33,
+   "s": 1.11,
+   "title": "2  Machining: heater block, build plate and piston head (6061-T6 from 2-1/4 in. bar)",
+   "sub": "Mill: bore-seal groove, rod socket, lead pockets under the heaters"
+  },
+  {
+   "t": 64.44,
+   "s": 3.56,
+   "title": "2  Machining: the other custom parts (CNC mill and lathe), and the sheet parts (laser-cut, bent, TIG-welded)",
+   "sub": "Base plates (MIC-6), legs, lid, door and its balance parts, optics bridge and posts, Z parts, recoater parts and the brush cartridge, the overflow bin and its cam parts, window stack, dosing parts, reservoir, liners, plenums, guard panels, the monitoring brackets, clamps and light traps"
+  },
+  {
+   "t": 68.0,
+   "s": 0.89,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Heater block (6061-T6) with its bayonet socket"
+  },
+  {
+   "t": 68.89,
+   "s": 0.67,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Three M3 helical inserts (McMaster 91732A647) into the block's underside"
+  },
+  {
+   "t": 69.56,
+   "s": 1.11,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "3 x 50 W, 24 V cartridge heaters (McMaster 3714N36) slide up into their \u00d86.1 bores"
+  },
+  {
+   "t": 70.67,
+   "s": 1.11,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Type K thermocouples (control, edge, limit; McMaster 3871K606); the limit one trips the latching limit controller"
+  },
+  {
+   "t": 71.78,
+   "s": 1.11,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Thermal break: three Macor standoffs, each three rings cut from 8489K75 rod, with the two polished 316 shields between them"
+  },
+  {
+   "t": 72.89,
+   "s": 1.11,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Piston head: the cool side of the break"
+  },
+  {
+   "t": 74.0,
+   "s": 0.67,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "A disc spring in each slotted counterbore of the head"
+  },
+  {
+   "t": 74.67,
+   "s": 1.67,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "M3 x 25 316 screws up through the head's radial slots, the Macor rings and shields, into the block's inserts"
+  },
+  {
+   "t": 76.33,
+   "s": 0.89,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Bore seal: aramid felt and a carbon-filled PTFE scraper, stretched into its groove"
+  },
+  {
+   "t": 77.22,
+   "s": 0.89,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Hollow 316 piston rod; the heater and thermocouple leads run down inside it"
+  },
+  {
+   "t": 78.11,
+   "s": 1.0,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Two M4 cup-point set screws (316) hold the rod in the head's socket"
+  },
+  {
+   "t": 79.11,
+   "s": 0.67,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "PTFE rim wiper snapped onto the plate"
+  },
+  {
+   "t": 79.78,
+   "s": 1.56,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Build plate onto the bayonet (graphite foil between), turned 60\u00b0 to lock"
+  },
+  {
+   "t": 81.33,
+   "s": 1.11,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Welded and honed module body: spigot, flange, \u00d850.8 cylinder and the bottom collar"
+  },
+  {
+   "t": 82.44,
+   "s": 0.89,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Gland plate with its double FKM rod gland (2-114) and a 1.78 mm FKM face O-ring, up against the collar"
+  },
+  {
+   "t": 83.33,
+   "s": 1.67,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Six M4 x 16 316 screws into the welded collar: the plate comes off to change the rod seals or clean out powder"
+  },
+  {
+   "t": 85.0,
+   "s": 1.44,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Handle under the gland plate, with an I-section grip block in front for the robot's gripper"
+  },
+  {
+   "t": 86.44,
+   "s": 0.89,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "FKM 2-238 O-ring into the spigot's groove"
+  },
+  {
+   "t": 87.33,
+   "s": 1.78,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "The heater stack goes into the bore from the top; the rod passes down through the gland"
+  },
+  {
+   "t": 89.11,
+   "s": 1.11,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Rod end: a 316L block welded to the rod, seven Solid Sealing weld-in feedthroughs on its front face (3 x FA11631 + 3 x FA11632 type K, 1 x FA10443 4-pin power); the 416 striker disc for the Z stage's pot magnet"
+  },
+  {
+   "t": 90.22,
+   "s": 1.0,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Three M3 x 10 316 flat-head screws hold the striker, flush with the magnet face"
+  },
+  {
+   "t": 91.22,
+   "s": 1.11,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Zero-point arms under the flange's two ears, each with a clamping pin (SCHUNK SPC mini 20 class) for the clamps under the floor"
+  },
+  {
+   "t": 92.33,
+   "s": 1.11,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Monitoring: the acoustic-emission path: a \u00d83 316 waveguide up the hollow rod to the plate's spigot, a spring-loaded cartridge with a PICO sensor in the rod end, and a Microdot weld-in feedthrough for its cable"
+  },
+  {
+   "t": 93.44,
+   "s": 4.67,
+   "title": "3  Assembly: the heated M50 build module",
+   "sub": "Done: the module leaves and returns as one unit; S25 and L75 modules are built the same way"
+  },
+  {
+   "t": 98.11,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "MIC-6 base plate on four leveling mounts (McMaster 5537T983); their M8 stems thread up into the plate"
+  },
+  {
+   "t": 99.22,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "Chamber legs (6061: three 30 x 30, and an 18 x 36 one at the front right beside the overflow bin's lane; each with a bore up its middle)"
+  },
+  {
+   "t": 100.11,
+   "s": 2.0,
+   "title": "4  Assembly: the process module",
+   "sub": "Two M6 x 25 316 screws up through the base plate into each leg"
+  },
+  {
+   "t": 102.11,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Floor plate (20 mm 6061) with its helical inserts and two pressed \u00d86 dowels, onto the legs"
+  },
+  {
+   "t": 103.22,
+   "s": 1.22,
+   "title": "4  Assembly: the process module",
+   "sub": "One M6 x 25 up each leg's bore into the floor plate, through the access holes in the base plate"
+  },
+  {
+   "t": 104.44,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "Floor O-ring: 3.53 mm FKM cord with a vulcanized splice, pressed into the pad's 4.6 x 2.65 mm face gland"
+  },
+  {
+   "t": 105.33,
+   "s": 1.33,
+   "title": "4  Assembly: the process module",
+   "sub": "Through-frame lowered over the floor plate's 4 mm pad onto the two dowels"
+  },
+  {
+   "t": 106.67,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "The chamber is 312 x 222 x 140 mm outside (a soda can stands on the base plate)"
+  },
+  {
+   "t": 107.56,
+   "s": 2.22,
+   "title": "4  Assembly: the process module",
+   "sub": "18 M4 x 16 316 screws up through U-notches in the floor plate into the frame's skirt (~1.1 N m), metal to metal"
+  },
+  {
+   "t": 109.78,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Under the floor: the cross-flow outlet plenum, dowel pins and the module-present sensor"
+  },
+  {
+   "t": 110.89,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "Overflow bin (powder-recovery.md): four 6061 cam brackets under the floor, each shimmed once so the clamped bin's flange meets the floor"
+  },
+  {
+   "t": 111.78,
+   "s": 2.0,
+   "title": "4  Assembly: the process module",
+   "sub": "Two counterbored M4 x 12 316 screws up through each bracket into M4 x 6 helical inserts in the floor"
+  },
+  {
+   "t": 113.78,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "On the front-right leg: the right shaft's front support (a C-shaped \u00d85 bore) and the bin-present sensor on its bracket"
+  },
+  {
+   "t": 114.67,
+   "s": 1.33,
+   "title": "4  Assembly: the process module",
+   "sub": "M4 screws from the front into the leg"
+  },
+  {
+   "t": 116.0,
+   "s": 1.33,
+   "title": "4  Assembly: the process module",
+   "sub": "Two \u00d85 17-4 PH cam shafts slide in from the front through the brackets' bores, each with two eccentric lobes and a crank with an acetal grip at its front end; E-rings behind the back ends are the bin's stop"
+  },
+  {
+   "t": 117.33,
+   "s": 1.78,
+   "title": "4  Assembly: the process module",
+   "sub": "The overflow bin (welded 316L, ~260 cm\u00b3, FKM 2-047 face O-ring) slides in over the two shafts to its stop, with its grip block in front for the robot"
+  },
+  {
+   "t": 119.11,
+   "s": 1.56,
+   "title": "4  Assembly: the process module",
+   "sub": "Each crank turned half a turn: the lobes lift the bin 3 mm and press its O-ring onto the floor round the slot"
+  },
+  {
+   "t": 120.67,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "Monitoring: the acoustic-emission preamplifier (40 dB) on the process base plate, under the chamber's front left"
+  },
+  {
+   "t": 121.56,
+   "s": 1.33,
+   "title": "4  Assembly: the process module",
+   "sub": "Two SCHUNK NSE-HT mini 88-20 zero-point clamps under the floor, each on a plate and two posts; a 3/2 valve on the base plate opens them with 6 bar"
+  },
+  {
+   "t": 122.89,
+   "s": 1.33,
+   "title": "4  Assembly: the process module",
+   "sub": "Lift-out 316L wall liners, LED bar, through-beam fibers; inlet plenum and KF-25 ports welded on"
+  },
+  {
+   "t": 124.22,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "Monitoring, left wall: a \u00d830 fused-silica cover slide in a clip on the left liner, with a purge channel folded onto the clip"
+  },
+  {
+   "t": 125.11,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "The left wall's viewport from outside: an \u00d840 x 4 mm fused-silica window on FKM gaskets, under a 6061 clamp ring (4 x M4)"
+  },
+  {
+   "t": 126.0,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Purge tube: 1/8 in. 316, straight through an SAE-4 fitting with a sliding O-ring seal into the liner's \u00d85 hole, a needle valve on its riser; a lever with its knob at the front draws it 10 mm out"
+  },
+  {
+   "t": 127.11,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Monitoring, back wall: a fused-silica light window in a clamp frame, and an 850 nm LED with an asphere and a heat sink on a bracket above it"
+  },
+  {
+   "t": 128.22,
+   "s": 2.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Recoater: 15 mm guide rail on the back wall (McMaster 6709K33)"
+  },
+  {
+   "t": 130.33,
+   "s": 1.56,
+   "title": "4  Assembly: the process module",
+   "sub": "Carriage, M12 ball screw (4566N101) through the side-wall bores and its bearings, ball nut, ClearPath servo"
+  },
+  {
+   "t": 131.89,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "Quick-swap blade holder and the HSS blade"
+  },
+  {
+   "t": 132.78,
+   "s": 0.78,
+   "title": "4  Assembly: the process module",
+   "sub": "Blade: two M3 x 8 316 screws into the holder, heads 11-17 mm up, above the powder heap"
+  },
+  {
+   "t": 133.56,
+   "s": 1.56,
+   "title": "4  Assembly: the process module",
+   "sub": "Folded Z stage hung from the chamber floor: actuator, 2:1 belt fold, servo, lift arm with the pot magnet"
+  },
+  {
+   "t": 135.11,
+   "s": 1.22,
+   "title": "4  Assembly: the process module",
+   "sub": "Z flange: four counterbored M5 x 12 316 screws into the floor's inserts"
+  },
+  {
+   "t": 136.33,
+   "s": 2.44,
+   "title": "4  Assembly: the process module",
+   "sub": "The M50 module goes in along its swap path: in under the chamber, up into the \u00d896 floor port; its two clamping pins go up into the open zero-point clamps"
+  },
+  {
+   "t": 138.78,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "Air off: the zero-point clamps' springs lock both pins and hold the module up (2 x 0.5 kN; the dowels locate it); the Z arm rises and its magnet takes the striker"
+  },
+  {
+   "t": 139.67,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Gas knife and dose chute; the FKM cord pressed into the lid gland"
+  },
+  {
+   "t": 140.78,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Lid (6061-T6, 16 mm), with its helical inserts, onto the O-ring"
+  },
+  {
+   "t": 141.89,
+   "s": 2.67,
+   "title": "4  Assembly: the process module",
+   "sub": "Twenty M5 x 25 316 screws into M5 helical inserts, tightened in a star pattern"
+  },
+  {
+   "t": 144.56,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "Field stop and window flange"
+  },
+  {
+   "t": 145.44,
+   "s": 1.67,
+   "title": "4  Assembly: the process module",
+   "sub": "Six counterbored M4 x 16 316 screws into M4 x 4 inserts (the drawer slot is 5 mm under the lid top)"
+  },
+  {
+   "t": 147.11,
+   "s": 2.78,
+   "title": "4  Assembly: the process module",
+   "sub": "FKM O-ring, \u00d82 in. fused-silica window, retaining ring"
+  },
+  {
+   "t": 149.89,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Cover-slide drawer slides into the lid's front edge (fused-silica slide, FKM seal)"
+  },
+  {
+   "t": 151.0,
+   "s": 2.56,
+   "title": "4  Assembly: the process module",
+   "sub": "Dosing: metering base with its fluted roller and stepper, dovetail dock on a load cell, NFC reader"
+  },
+  {
+   "t": 153.56,
+   "s": 1.33,
+   "title": "4  Assembly: the process module",
+   "sub": "Reservoir M (97 cm\u00b3) slides in on the dovetail; the dock's cam opens its shutter"
+  },
+  {
+   "t": 154.89,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Layer camera on its viewport, pressure transducer, relief valve"
+  },
+  {
+   "t": 156.0,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Monitoring, on the lid: a camera looking down at the plate through its own fused-silica window and cover slide in a boss on the lid, its filters on a G-10 ring"
+  },
+  {
+   "t": 157.11,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "Hinge knuckles on the chamber front, latch strikes on its sides"
+  },
+  {
+   "t": 158.0,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Door balance: a torsion spring at each end of the hinge axis under a cover, the right one's fixed end in a housing with the friction facings; the pneumatic door drive and its bracket on the left"
+  },
+  {
+   "t": 159.11,
+   "s": 1.78,
+   "title": "4  Assembly: the process module",
+   "sub": "Drop-down door on its hinges (FKM face seal): the springs balance it, the friction pack on the right holds it wherever it is left; two draw latches close it"
+  },
+  {
+   "t": 160.89,
+   "s": 2.89,
+   "title": "4  Assembly: the process module",
+   "sub": "Optics bridge posts (60 x 60 x 5 square tube, end caps welded in) on the base plate"
+  },
+  {
+   "t": 163.78,
+   "s": 3.11,
+   "title": "4  Assembly: the process module",
+   "sub": "Optics bridge (6061, 25 mm): first mode 128 Hz in the FEA, with the vendors' optics masses"
+  },
+  {
+   "t": 166.89,
+   "s": 1.11,
+   "title": "4  Assembly: the process module",
+   "sub": "2-axis galvo scan head on its riser plate on the bridge; the f-theta adapter ring and focus shims under the bridge"
+  },
+  {
+   "t": 168.0,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "PB2, the process module's electronics box on the bridge (Pi 5, NFC and load-cell boards, sensor amplifier, M12 junction), with a 40 mm vent fan; the lid camera's own Raspberry Pi 5 beside it"
+  },
+  {
+   "t": 168.89,
+   "s": 1.33,
+   "title": "4  Assembly: the process module",
+   "sub": "f = 160 mm f-theta lens threads up into the galvo through the bridge"
+  },
+  {
+   "t": 170.22,
+   "s": 0.89,
+   "title": "4  Assembly: the process module",
+   "sub": "The water-cooled 500 W power head on its stand on the plate, for the laser's power calibration"
+  },
+  {
+   "t": 171.11,
+   "s": 1.33,
+   "title": "4  Assembly: the process module",
+   "sub": "Beam tube, safety shutter and beam dump, collimator (QBH) on its V-mount, armored process fiber"
+  },
+  {
+   "t": 172.44,
+   "s": 1.33,
+   "title": "4  Assembly: the process module",
+   "sub": "Monitoring, on the bridge: the coaxial cage after the scan head's dichroic cube: two more cubes, a camera arm, photodiode arms at 700 and 900 nm, cage rods and a beam trap"
+  },
+  {
+   "t": 173.78,
+   "s": 1.33,
+   "title": "4  Assembly: the process module",
+   "sub": "Monitoring: the side high-speed camera (Chronos 2.1-HD) on a 6061 bracket with a fixed 13\u00b0 wedge, over a G-10 thermal break, looking in through the left-wall viewport"
+  },
+  {
+   "t": 175.11,
+   "s": 1.56,
+   "title": "4  Assembly: the process module",
+   "sub": "Class 1 laser guard: T-slot frame, 1.5 mm aluminum panels, sliding door with an OD 7+ window, guard lock"
+  },
+  {
+   "t": 176.67,
+   "s": 1.33,
+   "title": "4  Assembly: the process module",
+   "sub": "Monitoring, on the guard: chevron light traps over its air inlet and exhaust, a foam filter, two exhaust fans in a plenum, and a hood with a fan over the side camera"
+  },
+  {
+   "t": 178.0,
+   "s": 2.22,
+   "title": "4  Assembly: the process module",
+   "sub": "The guard's cable bulkhead: isolated BNC, RJ45 and M12 feedthroughs and a split cable entry behind a light shroud"
+  },
+  {
+   "t": 180.22,
+   "s": 1.11,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "The finished process module stands on the VLM tray (2450 x 864 mm)"
+  },
+  {
+   "t": 181.33,
+   "s": 0.89,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "12U 19 in. rack on the left of the tray"
+  },
+  {
+   "t": 182.22,
+   "s": 0.78,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "Rack: UPS; cage-nut screws not drawn"
+  },
+  {
+   "t": 183.0,
+   "s": 0.78,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "Rack: Fiber laser source, 500 W single-mode, IPG YLR-500-U3-SM-AC (as quoted: 4U, air-cooled); cage-nut screws not drawn"
+  },
+  {
+   "t": 183.78,
+   "s": 0.78,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "Rack: Scan + laser controller PC; cage-nut screws not drawn"
+  },
+  {
+   "t": 184.56,
+   "s": 0.78,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "Rack: DIN-rail drawer: 24 V supply, safety relay, ClearCore, Pi 5; cage-nut screws not drawn"
+  },
+  {
+   "t": 185.33,
+   "s": 0.89,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "Monitoring: a PicoScope 4444 digitizer and the sync breakout box on the 4U drawer's floor (the drawer drawn see-through)"
+  },
+  {
+   "t": 186.22,
+   "s": 0.89,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "Vented side panels; operator panel with E-stop, key switch, emission lamp and reset"
+  },
+  {
+   "t": 187.11,
+   "s": 0.89,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "Gas and vacuum module: MIC-6 base on McMaster 5537T983 leveling mounts (units' own screws not drawn)"
+  },
+  {
+   "t": 188.0,
+   "s": 1.78,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "Dry scroll pump, sealed blower, cyclone + HEPA housing, O2 / dew-point box, argon manifold and regulator"
+  },
+  {
+   "t": 189.78,
+   "s": 1.56,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "KF-25 bellows for the gas loop and vacuum, vacuum valve, 1/4 in. argon and 1/8 in. O2 sample lines"
+  },
+  {
+   "t": 191.33,
+   "s": 1.33,
+   "title": "5  Assembly: rack and gas modules, hoses and the tray dock",
+   "sub": "Tray dock (power, Ethernet, argon, water, exhaust) and umbilicals"
+  },
+  {
+   "t": 192.67,
+   "s": 9.11,
+   "title": "The desktop LPBF on its VLM tray: 580 mm tall, three modules side by side",
+   "sub": "From stock and parts to a finished machine"
+  },
+  {
+   "t": 201.78,
+   "s": 4.0,
+   "title": "6  Between alloys: clean-out (lid, optics, bridge posts and guard not drawn)",
+   "sub": "After the last build of an alloy: the chamber door, opened part way, stays where it is left. A torsion spring at each end of the hinge axis balances it; the friction pack at the right end holds it"
+  },
+  {
+   "t": 205.78,
+   "s": 1.78,
+   "title": "6  Between alloys: clean-out (lid, optics, bridge posts and guard not drawn)",
+   "sub": "The blade cartridge slides 27 mm forward off its two dowels and ball plungers, over the sill and out through the door"
+  },
+  {
+   "t": 207.56,
+   "s": 1.78,
+   "title": "6  Between alloys: clean-out (lid, optics, bridge posts and guard not drawn)",
+   "sub": "The alloy's brush cartridge goes in its place: the same holder blank, a strip brush on each long face"
+  },
+  {
+   "t": 209.33,
+   "s": 1.11,
+   "title": "6  Between alloys: clean-out (lid, optics, bridge posts and guard not drawn)",
+   "sub": "Door shut"
+  },
+  {
+   "t": 210.44,
+   "s": 2.67,
+   "title": "6  Between alloys: clean-out (lid, optics, bridge posts and guard not drawn)",
+   "sub": "One stroke, door shut: the brushes sweep the floor, the strip under the dose chute and the park pocket into the overflow slot (estimated carry-over into the next alloy 2.7-106 mg; nothing measured)"
+  },
+  {
+   "t": 213.11,
+   "s": 1.78,
+   "title": "6  Between alloys: clean-out (lid, optics, bridge posts and guard not drawn)",
+   "sub": "The robot turns each crank half a turn, the right one first: the lobes drop 3 mm and the bin comes down off its O-ring"
+  },
+  {
+   "t": 214.89,
+   "s": 2.0,
+   "title": "6  Between alloys: clean-out (lid, optics, bridge posts and guard not drawn)",
+   "sub": "By its grip block the bin slides out to the front over the two shafts, to be capped for the glovebox (chapter 7); the brush cartridge goes back to the alloy's kit"
+  },
+  {
+   "t": 216.89,
+   "s": 0.89,
+   "title": "6  Between alloys: clean-out (lid, optics, bridge posts and guard not drawn)",
+   "sub": "Door open again: the left liner is next"
+  },
+  {
+   "t": 217.78,
+   "s": 1.56,
+   "title": "6  Between alloys: clean-out (lid, optics, bridge posts and guard not drawn)",
+   "sub": "First a person turns the purge lever: its knob moves 29 mm to the right and draws the purge tube 10 mm back out of the liner's \u00d85 hole"
+  },
+  {
+   "t": 219.33,
+   "s": 3.56,
+   "title": "6  Between alloys: clean-out (lid, optics, bridge posts and guard not drawn)",
+   "sub": "The left liner leaves through the door with its cover slide, clip and purge channel: 4 mm off the wall, 21 mm forward, in, down 6 mm and out (the robot's liner job, or a person)"
+  },
+  {
+   "t": 222.89,
+   "s": 2.67,
+   "title": "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)",
+   "sub": "A person at a glovebox under argon (BOM line P1); simple shapes, nothing here designed or tried yet (modules.md 3.1)"
+  },
+  {
+   "t": 225.56,
+   "s": 2.44,
+   "title": "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)",
+   "sub": "The atomizer's capped 3 in. tri-clamp pot (316L, PR 331) comes off the tower below 60 \u00b0C and goes in through the glovebox's airlock"
+  },
+  {
+   "t": 228.0,
+   "s": 2.89,
+   "title": "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)",
+   "sub": "In the box: cap off, the pot emptied onto the alloy's pan; the catch puck and liner are tapped out and go back to the atomizer with the pot"
+  },
+  {
+   "t": 230.89,
+   "s": 2.89,
+   "title": "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)",
+   "sub": "Sieved by hand, 50-100 g a load, lid on: scalp (No. 60), 63 \u00b5m, the lower cut and the pan; each fraction weighed"
+  },
+  {
+   "t": 233.78,
+   "s": 1.78,
+   "title": "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)",
+   "sub": "Oversize and shot into the alloy's oversize jar (back to the atomizer's charge), fines into its fines jar"
+  },
+  {
+   "t": 235.56,
+   "s": 2.44,
+   "title": "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)",
+   "sub": "Reservoir on the stand (the dock's dovetail) on the balance, lid off, the alloy's funnel in: filled by mass to 80 % of its volume, 41 / 104 / 251 g for S / M / L; lid on"
+  },
+  {
+   "t": 238.0,
+   "s": 2.0,
+   "title": "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)",
+   "sub": "The rest of the in-size powder into the surplus jar; the reservoir's NFC tag written with a USB reader: alloy, lot, tare, net mass, date"
+  },
+  {
+   "t": 240.0,
+   "s": 1.78,
+   "title": "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)",
+   "sub": "Lid on, shutter shut, into the transfer can"
+  },
+  {
+   "t": 241.78,
+   "s": 2.0,
+   "title": "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)",
+   "sub": "Out through the airlock; at the printer the can is opened and the reservoir slides onto the dock within two minutes, where the reader checks its tag and the load cell its mass"
+  },
+  {
+   "t": 243.78,
+   "s": 3.33,
+   "title": "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)",
+   "sub": "The way back: after the brush pass the bin is capped, comes in through the airlock and is emptied through the same stack; in-size powder goes back to the same alloy, logged as reused once more"
+  },
+  {
+   "t": 247.11,
+   "s": 3.33,
+   "title": "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)",
+   "sub": "One kit per alloy in a labeled tote: its reservoirs, overflow bin and ring, brush cartridge, funnel, scoop, pans and jars (BOM line P2, an estimate); the pot, sieve stack, balance and stand are shared"
+  }
+ ]
+}
