@@ -133,8 +133,11 @@ def build_mjcf(parts, groups):
         extra = ""
         if g == "door":      # the balance springs (closing torque k (q + preload)) and the friction pack, as drawn (lpbf_low section 8)
             db = M.DOOR_BALANCE
+            # MuJoCo's dry friction is a soft constraint: with its default time constant (0.02 s) a joint held below its friction still
+            # creeps under a steady load (1.8 deg in 2 s at a quarter of the friction, run of 2026-12-05). 0.001 s is the shortest the
+            # 0.5 ms step allows (2 steps); door_hold.py uses 0.0005 s with a 0.2 ms step
             extra = (f' stiffness="{db["n_springs"] * M.door_spring_rate(db):.4f}" springref="{-math.radians(db["preload_deg"]):.5f}"'
-                     f' frictionloss="{db["friction_Nm"]:.3f}"')
+                     f' frictionloss="{db["friction_Nm"]:.3f}" solreffriction="0.001 1"')
         bodies.append(f'<body name="{g}"><joint name="j_{g}" {jdef[g]} range="{lo:.5f} {hi:.5f}" limited="true" damping="0.5" armature="0.001"{extra}/>{gg}</body>')
         kp = 2.0e5 if g != "door" else 2.0e2
         acts.append(f'<position name="a_{g}" joint="j_{g}" kp="{kp}" kv="{2 * math.sqrt(kp) * 0.5:.1f}" ctrllimited="false"/>')
@@ -281,7 +284,8 @@ def door_drop(model, data):
                 balance=dict(springs_Nm_per_rad=round(k_drawn, 4), preload_deg=M.DOOR_BALANCE["preload_deg"], friction_Nm=round(f_low, 3),
                              releases=held, max_moved_deg=max(r["moved_deg"] for r in held), max_tip_speed_m_s=max(r["tip_speed_m_s"] for r in held)),
                 note="contacts off, hinge damping zero; MuJoCo's soft joint limit stands in for the hard stop and the seal, so the stop torque "
-                     "depends on its stiffness; the free edge is 128 mm from the hinge axis")
+                     "depends on its stiffness; the friction pack is the joint's dry friction with a 1 ms time constant (MuJoCo's soft "
+                     "friction creeps under a steady load below it, faster the softer it is); the free edge is 128 mm from the hinge axis")
 
 
 def transit(mass_rows, accel=((0, 0, 3.0), (0, 0, -3.0), (2.0, 0, 0), (0, 2.0, 0), (2.0, 2.0, -3.0), (4.0, 0, 0), (0, 4.0, 0), (0, 6.0, 0)), mu=0.5):
@@ -384,6 +388,10 @@ def write_md(r):
           "| Axis | Moving mass (kg) | Move | Peak | Holding at end |", "|---|---|---|---|---|"]
     for g, d in r["dynamics"].items():
         L.append(f"| {g} | {d['moving_mass_kg']} | {d['move']} | {d['peak']} {d['unit']} | {d['hold_at_end']} {d['unit']} |")
+    if "door" in r["dynamics"]:
+        L += ["", "The door's peak includes its friction pack (1.1 N·m) and balance springs. Its holding torque at the end is shared between the "
+              "servo and the pack's dry friction in whatever split the move left (statically indeterminate): the door needs none to stay "
+              "where it is (section 3)."]
     d = r["door_drop"]
     b = d["balance"]
     L += ["", "## 3. Door let go with no actuator", "",
