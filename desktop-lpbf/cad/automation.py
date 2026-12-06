@@ -24,7 +24,8 @@ Drawn here (every part tagged "automation"):
      stands 44 mm in from the sheet, inside the door opening's width (add_liner_tabs);
   7. two AprilTag (tag36h11) plates on the laser guard's front-left post, for the wrist camera's re-registration after each
      MiR250 docking and VLM move (byu-vcl PR 318 docks at AprilTag targets with the same D405 camera);
-  8. a grip fin on the overflow jar (round 6): an I-section level with the module's grip block, 100 mm to its right.
+  8. a grip fin on the overflow bin (2026-12-06; on the jar in round 6): the module's I-section, 96 mm to its right, 52 mm further
+     back (under the chamber's front edge) and 2 mm lower.
 """
 from __future__ import annotations
 
@@ -118,23 +119,22 @@ def add_features(add, M, module):
     add("AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)", comp(tags_), C["white"], 12,
         (0, -200, 0), mat="al6061", mass_kg=0.02, bom="RA7", tags=tag)
 
-    # ---------------------------------------------------------------- 8. overflow-jar grip fin (round 6, 2026-11-25)
-    # robot-ops.md round 5: the gripper could not reach the cup at z -102 (wrist camera vs the guard frame, forearm vs the guard door's
-    # handle, reach), but it does reach the module's grip block at z ~ -47. So the jar gets the same I-section, level with the module's
-    # (y -156..-126) and 100 mm to its right: web 40 x 30 (z -60..-30) between 56 mm flanges (z -65..-60 and -30..-25), on a riser that
-    # comes up beside the toggle clamp's side links (x 117-125, y -104..-96) from a tab welded to the cup's front-right at z -125..-115.
-    # Kept clear of: the module's right-hand zero-point arm on the module's path (x <= 114, 3 mm), the front-right leg (x >= 128, 3 mm),
-    # the module flange's right tab on the module's path (x <= 64, 8 mm), the door hinge knuckles (z >= -20, 5 mm). Named "Overflow jar
-    # ..." so it leaves with the jar (operations.md U4); a hand reaches the clamp lever under its bottom flange.
-    J = M.JAR
-    jx, jy, cr = J["x"], J["y"], J["cup_r"]
-    tab = box(108.0, 125.0, -104.0, -70.0, -125.0, -115.0).cut(cyl(cr, (jx, jy, -130.0), "z", 20.0))
-    riser = box(117.0, 125.0, -104.0, -96.0, -125.0, -56.0)
-    arm = box(117.0, 125.0, -126.0, -96.0, -64.0, -56.0)
-    web = box(80.0, 120.0, -156.0, -126.0, -60.0, -30.0)
-    fl_ = [box(72.0, 128.0, -156.0, -126.0, z0, z0 + 5.0) for z0 in (-65.0, -30.0)]
-    add("Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
-        fuse([tab, riser, arm, web] + fl_), C["anod"], 4, (0, 0, -260), mat="al6061", bom="M4", tags=tag)
+    # ---------------------------------------------------------------- 8. overflow-bin grip fin (2026-12-06; the jar's fin until then)
+    # The bin (lpbf_low.BIN) leaves to the front on its two cam shafts, so its grip block is the module's I-section again (MODULE_GRIP:
+    # a 40 mm web between 56 mm flanges, 30 mm deep), on a stub from the bin's front wall. Unlike the module's and the jar's it is
+    # under the chamber's front edge (y -104..-74, z -112..-72): out at y -156..-126 it would stand in front of the cam shafts' two
+    # L-handles (x 81 and 122, y -124..-119, z -70.5..-30.5) and in the path of the module's right-hand zero-point pin (lpbf_low.BIN).
+    # Dropped 3 mm, its top passes 4.5 mm under the handles. The door balance's right crank (z >= -21) and the hinge knuckles
+    # (z >= -20) are 50 mm above it. Named "Overflow bin ..." and in the bin's motion group, so it leaves with the bin.
+    G = M.BIN["grip"]
+    xcb = G["xc"]
+    yb0 = M.BIN["y0"] - M.BIN["wall"]                                      # the bin's front wall, outside
+    (zw0, zw1), (za0, za1), ft = G["z_web"], G["z_arm"], G["flange_t"]
+    arm = box(xcb - G["arm_w"] / 2, xcb + G["arm_w"] / 2, G["y1"] - 0.01, yb0 + 0.01, za0, za1)
+    web = box(xcb - G["web_w"] / 2, xcb + G["web_w"] / 2, G["y0"], G["y1"], zw0, zw1)
+    fl_ = [box(xcb - G["flange_w"] / 2, xcb + G["flange_w"] / 2, G["y0"], G["y1"], z0, z0 + ft) for z0 in (zw0 - ft, zw1)]
+    add(f"Overflow bin grip fin (6061: a 20 x 12 stub from the bin's front wall to an I-section grip block at y {G['y0']:.0f} to {G['y1']:.0f}, "
+        f"z {zw0 - ft:.0f} to {zw1 + ft:.0f}, for the 2F-85)", fuse([arm, web] + fl_), C["anod"], 4, (0, 0, -260), group="bin", mat="al6061", bom="M4", tags=tag)
 
 # hanger pull tab of each side liner (2026-11-25, round 6): the grip plate's inner face |x| and its y and z spans; the web's y and z
 # spans (it runs from the liner in to the grip plate); the foot welded to the liner; sheet thickness

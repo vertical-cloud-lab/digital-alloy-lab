@@ -419,10 +419,19 @@ def add_joints(h, parts, add, module="M50"):
     xc = P["x_park"]
     items = [((xc + 10.5, y, 14.0), (-1.0, 0.0, 0.0)) for y in (-30.0, 30.0)]
     pn3 = find("shcs", 3, 8)
-    cut_parts(parts, "HSS recoater blade", [hole(p, n, -0.01, 1.51, CLEAR[3]) for p, n in items])
-    cut_parts(parts, "Blade holder", [hole(p, n, 1.49, 9.0, 3.0) for p, n in items])
-    add_fasteners(h, add, "blade", "Blade screws, M3 x 8 316 (heads 11-17 mm above the plate, over the powder heap)", pn3, items, 6, "M5",
-                  group="recoater", explode=(0, 0, 220))
+    brush = getattr(h, "BRUSH_ON", False)                       # the brush cartridge is in the pocket (lpbf_low.build(brush=True))
+    hold = "Brush holder" if brush else "Blade holder"
+    if brush:
+        items = items + [((xc - 10.5, y, 14.0), (1.0, 0.0, 0.0)) for y in (-30.0, 30.0)]      # the back strip's tab, from the -x face
+        cut_parts(parts, "Recoater brush strips", [hole(p, n, -0.01, 1.51, CLEAR[3]) for p, n in items])
+        cut_parts(parts, hold, [hole(p, n, 1.49, 8.0, 3.0) for p, n in items])
+        add_fasteners(h, add, "blade", "Brush-strip screws, M3 x 8 316 (two through each strip's tab into the holder)", pn3, items, 6, "M5",
+                      group="recoater", explode=(0, 0, 220))
+    else:
+        cut_parts(parts, "HSS recoater blade", [hole(p, n, -0.01, 1.51, CLEAR[3]) for p, n in items])
+        cut_parts(parts, hold, [hole(p, n, 1.49, 9.0, 3.0) for p, n in items])
+        add_fasteners(h, add, "blade", "Blade screws, M3 x 8 316 (heads 11-17 mm above the plate, over the powder heap)", pn3, items, 6, "M5",
+                      group="recoater", explode=(0, 0, 220))
 
     # ---------------- 7b. blade cartridge in the arm's pocket: 2 x Ø3 dowels and 2 ball plungers, no screws (robot-ops.md patch 5) ----------------
     # The cartridge (holder + blade + grip fin) slides 8 mm into the arm's pocket from the front (the holder's back end, y 53..61). Two
@@ -435,7 +444,7 @@ def add_joints(h, parts, add, module="M50"):
     dw3 = find("dowel", 3, 10)
     ditems = [((xc + s * 4.5, yb_c + 5.5, zc_), (0.0, -1.0, 0.0)) for s in (-1, 1)]
     cut_parts(parts, "Recoater arm", [hole(p, n, -0.01, 5.5 + 0.01, 3.0) for p, n in ditems])
-    cut_parts(parts, "Blade holder", [hole(p, n, 5.49, 10.6, 3.0) for p, n in ditems])
+    cut_parts(parts, hold, [hole(p, n, 5.49, 10.6, 3.0) for p, n in ditems])
     add_fasteners(h, add, "blade_cartridge", "Blade-cartridge dowels, Ø3 x 10 316 (pressed into the arm's pocket, slip fit in the holder's back face)", dw3,
                   ditems, 6, "M5", group="recoater", explode=(0, 0, 220))
     pl = "85015A47"
@@ -445,7 +454,7 @@ def add_joints(h, parts, add, module="M50"):
     pitems = [((xc + s * (9.0 + xr), yp, zc_), (-s, 0.0, 0.0)) for s in (-1, 1)]
     cut_parts(parts, "Recoater arm", [hole(p, n, -3.5, xr + 0.01, c_pl["d"]) for p, n in pitems])          # M6 tapped through the pocket wall
     rb = c_pl["ball_d"] / 2
-    cut_parts(parts, "Blade holder", [cq.Solid.makeSphere(rb + 0.05, V(xc + s * (9.0 - 0.8 + rb), yp, zc_), angleDegrees1=-90, angleDegrees2=90)
+    cut_parts(parts, hold, [cq.Solid.makeSphere(rb + 0.05, V(xc + s * (9.0 - 0.8 + rb), yp, zc_), angleDegrees1=-90, angleDegrees2=90)
                                       for s in (-1, 1)])                       # full sphere (makeSphere's default is a hemisphere)
     add_fasteners(h, add, "blade_cartridge", "Blade-cartridge ball plungers, M6 x 1 18-8 with 440C ball, in the arm's pocket walls (detents in the holder's sides)",
                   pl, pitems, 6, "M5", group="recoater", explode=(0, 0, 220))
@@ -505,14 +514,21 @@ def add_joints(h, parts, add, module="M50"):
     add_fasteners(h, add, "plenum_out", "Outlet-plenum helical inserts, M4 x 6 18-8, in the floor", ins4, [((p[0], p[1], zf), Z) for p, n in items], 5, "G4", explode=(0, 0, -40))
     JOINT_NOTES["plenum_out"] = "316L plenum under the 6061 floor plate: bolted over an FKM face O-ring; counterbored so the heads stay clear of the module's path."
 
-    _KEY[0] = "funnel"
-    ox = (P["ovf_x0"] + P["ovf_x1"]) / 2
-    jx_, jy_ = h.JAR["x"], h.JAR["y"]          # round 6: the outlet moved to the slot's front end, so the front pair moved forward
-    items = [((x, y, zf - 6.0), Z) for x, y in ((ox - 17.0, 40.0), (ox + 17.0, 40.0), (jx_ - 15.0, -67.0), (jx_ + 22.0, -67.0))]
-    cut_parts(parts, "Overflow funnel block", [hole(p, n, -16.01, 0.0, CBORE[4][0]) for p, n in items] + [hole(p, n, -0.01, 6.01, CLEAR[4]) for p, n in items])
+    # ---------------- overflow bin: its four cam brackets, 2 x M4 x 12 each up into M4 x 6 inserts in the floor (2026-12-06; was the funnel block's 4) ----------------
+    _KEY[0] = "bin_brackets"
+    B_ = h.BIN
+    xr0 = B_["x0"] - B_["wall"] - B_["rail_w"]                  # the rails' outer edges
+    xr1 = B_["x1"] + B_["wall"] + B_["rail_w"]
+    items = [((x, (y0 + y1) / 2 + dy, zf - 6.0), Z) for x in (xr0 - 6.5, xr1 + 6.5) for y0, y1 in B_["brackets_y"] for dy in (-5.0, 5.0)]
+    zbot = B_["shaft_z"] - 7.5                                  # the brackets' underside
+    cb = (zf - 6.0) - zbot                                      # counterbore from the underside up to 6 mm under the floor
+    cut_parts(parts, "Overflow bin cam brackets", [hole(p, n, -cb - 0.01, 0.0, CBORE[4][0]) for p, n in items] + [hole(p, n, -0.01, 6.01, CLEAR[4]) for p, n in items])
     cut_parts(parts, "Chamber floor plate", [hole(p, n, 6.0, 12.0, insert_od(ins4)) for p, n in items] + [hole(p, n, 11.99, 13.5, 4.0) for p, n in items])
-    add_fasteners(h, add, "funnel", "Overflow-funnel screws, M4 x 12 316, counterbored", pn412, items, 4, "M4", explode=(0, 0, -200))
-    add_fasteners(h, add, "funnel", "Overflow-funnel helical inserts, M4 x 6 18-8, in the floor", ins4, [((p[0], p[1], zf), Z) for p, n in items], 4, "M4", explode=(0, 0, -40))
+    add_fasteners(h, add, "bin_brackets", "Overflow-bin bracket screws, M4 x 12 316, counterbored", pn412, items, 4, "M4", explode=(0, 0, -200))
+    add_fasteners(h, add, "bin_brackets", "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor", ins4, [((p[0], p[1], zf), Z) for p, n in items], 4, "M4", explode=(0, 0, -40))
+    JOINT_NOTES["bin_brackets"] = ("Four 6061 brackets under the 6061 floor plate, set once: each is shimmed at assembly so the clamped bin's flange stops "
+                                   "0.05-0.15 mm short of the floor (feeler gauge), which squeezes its 1.78 mm ring 17-23 %. The bin itself has no screws: "
+                                   "two cam shafts lift it (powder-recovery.md).")
 
     _KEY[0] = "vac_port"
     pn520 = find("shcs", 5, 20)
@@ -587,14 +603,14 @@ def add_joints(h, parts, add, module="M50"):
     add_fasteners(h, add, "legs", "Leg helical inserts, M6 x 9 18-8, in the floor", ins69, top_ins, 3, "G1", explode=(0, 0, -40))
     add_fasteners(h, add, "legs_base", "Base-plate-to-leg screws, M6 x 25 316", pn625, bots, 3, "G1", explode=(0, 0, -150))
 
-    # ---------------- 11b. overflow-jar sensor bracket: 2 x M4 x 10 into tapped holes in the right-hand leg's front face (2026-11-23) ----------------
+    # ---------------- 11b. overflow-bin sensor bracket (the jar's until 2026-12-06): 2 x M4 x 10 into tapped holes in the front-right leg's back face ----------------
     _KEY[0] = "jar_sensor"
     pn410 = find("shcs", 4, 10)
     yl_ = h.LEG_BOXES[2][3] + 6.0                   # round 6: the bracket's foot on the front-right leg's back face (y -75), right of its arm
-    items = [((h.LEG_BOXES[2][0] + 12.0, yl_, h.JAR["z_sens"] + dz), (0.0, -1.0, 0.0)) for dz in (-7.0, 7.0)]
-    cut_parts(parts, "Overflow-jar sensor bracket", [hole(p, n, -0.01, 6.01, CLEAR[4]) for p, n in items])
+    items = [((h.LEG_BOXES[2][0] + 12.0, yl_, h.BIN["sensor"][1] + dz), (0.0, -1.0, 0.0)) for dz in (-7.0, 7.0)]
+    cut_parts(parts, "Overflow-bin sensor bracket", [hole(p, n, -0.01, 6.01, CLEAR[4]) for p, n in items])
     cut_parts(parts, "Chamber legs", [hole(p, n, 5.99, 12.0, 4.0) for p, n in items])
-    add_fasteners(h, add, "jar_sensor", "Jar-sensor bracket screws, M4 x 10 316, into the front-right leg", pn410, items, 4, "A1", explode=(120, 0, 0))
+    add_fasteners(h, add, "jar_sensor", "Bin-sensor bracket screws, M4 x 10 316, into the front-right leg", pn410, items, 4, "A1", explode=(120, 0, 0))
     # ---------------- 11c. zero-point posts: an M6 x 9 insert in the floor for each post's stud (round 6, hot-swap.md §3.2a) ----------------
     _KEY[0] = "zp_posts"
     zp = [((x, y, zf), Z) for side in ("right", "left") for x, y in h.NSE["posts"][side]]

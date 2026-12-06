@@ -174,6 +174,32 @@ STEPS = {
     13: "Tray dock (power, Ethernet, argon, chilled water, exhaust) and umbilicals",
 }
 
+# Overflow bin (decisions.md items 9 and 10, decided 2026-12-06; powder-recovery.md). The funnel block, its KF-40 port, the jar and
+# its toggle clamp are gone: the slot (x 90-110, now y -66..78, the brush cartridge's length) opens straight into a 316L bin sealed
+# to the floor's underside by a face O-ring in its own flange, so no sloped surface is shared between alloys and nothing has to
+# drain. Inside x 88-115, y -68..80: 52 mm deep over the right-hand zero-point module's plate (top z -79), 85 mm deep in front of
+# it (y <= -8). A rail on each long wall stands on two eccentric lobes (Ø8, 1.5 mm off center) on a Ø5 shaft that runs along y
+# under it, in line with the rail. Each shaft's front end is bent into a 20 mm L-handle: handle up = lobes up, bin clamped on its
+# O-ring (the handle then stands in the rail's lane, so a clamped bin cannot be pulled and a bin cannot be pushed in on raised
+# lobes); handle turned half a turn, down = lobes down, the bin 3 mm lower with its rails lying on the two shafts, which are its
+# slides to the front. A collar on each shaft's back end is the rails' stop. A wing head, as on the cover-slide drawer, cannot be
+# used here: whatever stands above the shafts is in the rails' way.
+# The outlet plenum's right end is cut back to x 80 (was 84) so the bin's flange (x >= 82) passes it.
+# The grip block is under the chamber's front edge (y -104..-74), not out at y -156..-126 with the module's: out there it would
+# stand in the path of the module's right-hand zero-point pin, which rises to z -91 at y -160..-140 on the module's way out, and
+# in front of the two handles. Its center is 5.5 mm left of the bin's, so the gripper's right finger clears the front-right leg.
+BIN = dict(x0=88.0, x1=115.0, y0=-68.0, y1=80.0, depth=52.0, depth_front=85.0, y_step=-8.0, wall=1.5, flange_t=5.0, flange_w=6.0,
+           rail_z=(-45.0, -41.0), rail_w=9.0, lift=3.0, shaft_d=5.0, lobe_d=8.0, ecc=1.5, shaft_x=(81.0, 122.0), shaft_y=(-124.0, 80.0),
+           collar=(78.5, 80.0, 9.0), handle_l=20.0, lobes_y=((-66.0, -58.0), (69.0, 77.0)), brackets_y=((-56.0, -38.0), (52.0, 68.0)),
+           grip=dict(xc=96.0, y0=-104.0, y1=-74.0, web_w=40.0, z_web=(-107.0, -77.0), flange_w=56.0, flange_t=5.0, arm_w=20.0, z_arm=(-98.0, -86.0)),
+           sensor=(-30.0, -43.0))
+BIN["shaft_z"] = BIN["rail_z"][0] - BIN["lift"] - BIN["shaft_d"] / 2          # -50.5: the shafts' tops are the dropped rails' underside
+BIN_PATH = [(0.0, 0.0, 0.0), (0.0, 0.0, -BIN["lift"]), (0.0, -260.0, -BIN["lift"])]
+# Brush cartridge (LPBF_BRUSH=1 or build(brush=True); powder-recovery.md): the blade holder's blank with a strip brush on each long
+# face, y -66..78. The front strip's bristle face starts at x -97 (the blade's place), the back strip's at x -115, so one stroke
+# sweeps the dose strip under the chute and the holder's park pocket into the slot.
+BRUSH = dict(y0=-66.0, y1=78.0, chan_w=5.0, chan_z=(7.0, 11.0), bristle_w=4.0, tab_y=52.0, tab_z=18.0)
+
 # Motion groups: kind, axis/hinge, range. analysis/ sweeps every group through its range.
 # drop out of the port, slide forward under the outlet plenum, rise under the door hinges, then over the guard sill
 # (since the seals were drawn the gland plate and the rod end are 14 mm deeper: the module rises at y -158 (was -170) so the L75
@@ -190,8 +216,15 @@ MOTION = {
     "zstage": dict(kind="tz", lo=MP.ZSTAGE_RELEASE, hi=0.0, note="Z arm drops away from the rod end (magnet breaks away), piston held by its collar"),
     "module": dict(kind="path", path=MODULE_PATH, lo=0.0, hi=None, base_state={"zstage": MP.ZSTAGE_RELEASE, "gdoor": 515.0},
                    note="build module drops 22 mm out of the floor port, slides forward under the chamber, lifts over the guard sill and out"),
+    # a round lobe turned half a turn about its shaft is the same lobe 2 x 1.5 mm lower, and a straight handle turned half a turn is the
+    # same rod its own length lower: both groups are exact at their two ends (the turn itself is checked in powder-recovery.md)
+    "bincam": dict(kind="tz", lo=-BIN["lift"], hi=0.0, note="overflow bin's four cam lobes: both shafts turned half a turn drop the lobes' tops 3 mm"),
+    "binhandle": dict(kind="tz", lo=-BIN["handle_l"], hi=0.0, note="the two cam shafts' L-handles: up with the bin clamped, down (half a turn) with it released"),
+    "bin": dict(kind="path", path=BIN_PATH, lo=0.0, hi=None, base_state={"bincam": -BIN["lift"], "binhandle": -BIN["handle_l"], "gdoor": 515.0},
+                note="overflow bin drops 3 mm off its O-ring with the lobes turned down, then slides out to the front on the two shafts"),
 }
 MOTION["module"]["hi"] = sum(math.dist(a, b) for a, b in zip(MODULE_PATH[:-1], MODULE_PATH[1:]))
+MOTION["bin"]["hi"] = sum(math.dist(a, b) for a, b in zip(BIN_PATH[:-1], BIN_PATH[1:]))
 # chamber legs (x0, x1, y0, y1) under the floor plate: front-left, back-left, front-right, back-right. Round 6 (2026-11-25, hot-swap.md
 # §3.2a): the right-hand zero-point module hangs where round 5's right-side leg stood (x 128-156, y 26-56), so
 #  - the front-right leg is back at the front-right corner, 18 x 36 at x 138-156, y -111..-75: the jar's lane (x <= 125.75) passes
@@ -205,7 +238,7 @@ LEG_BOXES = [(-P["cx"] + 6, -P["cx"] + 36, -P["cy"] + 6, -P["cy"] + 36), (-P["cx
 # the toggle clamp's ring (r 35.5, now reaching x 58.5) passes 2.5 mm under the module flange's tabs (x <= 64, z -70 when dropped) on
 # the module's path, which is why the captive M6 heads under the tabs had to go (joints.py), and its hinge sits 2 mm in front of the
 # zero-point module's plate (y -4) and 0.5 mm above the module (z -89)
-JAR = dict(x=94.0, y=-46.0, zj=-82.0, cup_r=31.75, cup_t=1.65, z_bot=-129.0)
+# (the round overflow jar those lines placed, at (94, -46) on a KF-40 joint at z -82, was replaced by the bin on 2026-12-06: BIN above)
 # Zero-point clamps (hot-swap.md §3.2a): two SCHUNK NSE-HT mini 88-20 V1 (ID 1460874, Ø88 x 20) hang from the floor on a 6061 plate and
 # two posts each, pin face down at z -109; the module's two arms carry the clamping pins up into them. right: behind the jar; left: in
 # front of the left-hand axis, behind the outlet plenum's KF-25 port. The pair's mid-point is (-1, 7), 7 mm from the module's axis.
@@ -215,6 +248,7 @@ NSE = dict(d=88.0, h=20.0, z0=-109.0, plate_t=10.0, pin_d=20.0, pin_in=14.0, arm
            right=(100.0, 40.0), left=(-102.0, -26.0),
            posts={"right": [(64.0, 40.0), (136.0, 40.0)], "left": [(-80.0, -45.0), (-138.0, -28.0)]}, post_w=16.0)
 DOOR_HINGE = None   # (y, z) of the door hinge axis (parallel to X); set in build()
+BRUSH_ON = False    # True while build() draws the brush cartridge instead of the blade cartridge (joints.py, automation.py read it)
 _RES = None         # the docked reservoir's screw positions (joints.py)
 GLANDS: dict = {}   # every O-ring gland drawn by build(): analysis/seals/seals.py checks each one (Parker squeeze, fill, stretch)
 
@@ -543,11 +577,16 @@ CHAMBER_OPS: dict = {}          # "frame" / "floor": dict(blank=solid, ops=[(op 
 # --------------------------------------------------------------------------------------------
 # The machine
 # --------------------------------------------------------------------------------------------
-def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monitoring=None):
+def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monitoring=None, brush=None):
     """The machine with one build module (S25, M50 or L75) and one reservoir (S, M or L; default: the module's).
     monitoring=True adds the in-situ monitoring hardware (cad/monitoring_parts.py, monitoring/mechanics.md); None reads
-    LPBF_MONITORING from the environment (1 = on), so scripts that call build() unchanged can include it."""
-    global DOOR_HINGE, _RES
+    LPBF_MONITORING from the environment (1 = on), so scripts that call build() unchanged can include it.
+    brush=True fits the brush cartridge in the recoater arm's pocket in place of the blade cartridge (BRUSH above; powder-recovery.md);
+    None reads LPBF_BRUSH from the environment the same way."""
+    global DOOR_HINGE, _RES, BRUSH_ON
+    if brush is None:
+        brush = os.environ.get("LPBF_BRUSH", "") not in ("", "0")
+    BRUSH_ON = bool(brush)
     GLANDS.clear()
     parts: list[Part] = []
     F = MP.FACE_1P78
@@ -652,74 +691,73 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
 
     # ===================== 4. Heated build module, overflow =====================
     ML.add_build_module(sys.modules[__name__], add, module, 4)
-    ox = (P["ovf_x0"] + P["ovf_x1"]) / 2
-    # 316L under the 6061 floor plate: bolted (4 x M4, joints.py) over an FKM face O-ring round the overflow slot, never welded.
-    # Its pocket has the floor slot's R4 corners (machining.md: no sharp internal corners; a 1/4 in. ball or bull-nose end mill cuts both).
-    jx, jy, zj = JAR["x"], JAR["y"], JAR["zj"]
-    # Round 6 (2026-11-25): the outlet is at the slot's front end (JAR), so the block reaches forward to y -73 (2 mm behind the outlet
-    # plenum) with a 3 mm wall left of the outlet (x 72), and its pocket floor slopes from 2 mm deep at the slot's back end down to the
-    # outlet (13 deg: all the 22 mm block allows; fine Al powder needs 55-60 deg, so it will not drain the slot's back by gravity
-    # alone: hot-swap.md §3.2a lists the options). It was a flat 11 mm pocket over a central outlet.
-    fun = fuse([box(ox - 22, ox + 22, -73, 59, zf - 22, zf), box(jx - 22, ox - 22 + 0.01, -73, -20, zf - 22, zf)])
-    ys0, ys1 = -52.0, 52.0
-    yo = jy + 19.0                                                          # outlet's back edge, y -27
-    pocket = (cq.Workplane("YZ").polyline([(ys0, zf + 1), (ys1, zf + 1), (ys1, zf - 2), (yo, zf - 20), (ys0, zf - 20)]).close()
-              .extrude(P["ovf_x1"] - P["ovf_x0"]).edges("|Z").fillet(4.0).val().translate(V(P["ovf_x0"], 0, 0)))
-    fun = fun.cut(pocket).cut(cyl(19.0, (jx, jy, zf - 23), "z", 13))
-    hi_f = fit_loop(((P["ovf_x1"] - P["ovf_x0"]) / 2 + 1.5, 53.5), 1.5, 2.5, 0.0)[0]
-    fun = fun.cut(ring_loop("z", (ox, 0, 0), hi_f, 2.3, (zf - 1.32, zf + 0.01), 1.5))
-    add("Overflow funnel block (316L, bolted, FKM face O-ring)", fun, C["ss"], 4, (0, 0, -200), mat="ss316l", bom="M4", section=True)
-    pk = MP.pick_ring(loop_perimeter(hi_f, 1.5))
-    add(f"Overflow funnel O-ring (FKM 75A {pk[0]}, face seal under the floor)", ring_loop("z", (ox, 0, 0), hi_f, 2.0, (zf - 1.32, zf), 1.5), C["black"], 4, (0, 0, -200), mat="fkm", bom="M4")
-    GLANDS["overflow_funnel"] = dict(kind="face", ring=pk[0], cs=1.78, depth=1.32, width=2.3, inner_perimeter=loop_perimeter(hi_f, 1.5), groove_mat="ss", T=50.0,
-                                     closure="overflow funnel block (316L) under the floor")
-    # The jar's way out (2026-11-23, robot-ops.md patch request 6, operations.md U4.5/U4.7): the toggle clamp's ring and side links pass
-    # under the module flange's tabs on the module's path (3 mm since round 6); the jar's cup ends at z -129 (-137 when dropped 8 mm off
-    # the centring ring) so it slides straight out to the front over the guard's bottom front rail (top z -140); the outlet plenum's KF-25
-    # port sits at the plenum's left end and the right-hand leg at the front-right corner (x >= 128), so nothing stands in its lane
-    # (x 62.25 to 125.75 since round 6) between the jar and the guard door.
-    stub = (zf - 22) - zj                                                   # 36 mm (was 42): the joint is 6 mm higher (JAR)
-    add(f"Overflow port (KF-40, weld stub to {stub:.0f} mm)", place(VP.kf_weld_stub(40, stub), (jx, jy, zj), (1, 0, 0), (0, 0, -1)), C["ss"], 4, (0, 0, -220),
-        mat="ss304", bom="G7", mcm="KF40_WELD", section=True)
-    # jar: a KF-40 flange (11 mm stub) welded into the top of a 316L tube cup with a welded bottom. The flange's own Ø38.1 neck runs 11 mm
-    # down before the cup widens, so the toggle clamp's lower lip (to 9.5 mm under the joint, r >= 22.5) wraps the flange's back taper
-    # clear of the cup. Round 6: a 2.5 in. x 0.065 in. cup (round 5: 2 in., ~65 cm3), down to z -129 as before (dropped 8 mm it still
-    # passes 3 mm over the guard's bottom front rail, and the right-hand zero-point pin passes 6 mm under it on the module's path):
-    # ~104 cm3 with the neck, so L75's ~70 cm3 of overflow per 15 mm of build fills it in ~22 mm of build
-    cr, ct, zb_ = JAR["cup_r"], JAR["cup_t"], JAR["z_bot"]
-    jar = fuse([place(VP.kf_weld_stub(40, 11), (jx, jy, zj), (1, 0, 0), (0, 0, 1)), tube(cr, 16.94, (jx, jy, zj - 12.5), "z", 1.5),
-                tube(cr, cr - ct, (jx, jy, zb_ + 2.0), "z", (zj - 12.5) - (zb_ + 2.0)), cyl(cr, (jx, jy, zb_), "z", 2.0)])
-    JAR["vol_cm3"] = round((math.pi * 16.94 ** 2 * 12.5 + math.pi * (cr - ct) ** 2 * ((zj - 12.5) - (zb_ + 2.0))) / 1000.0, 0)
-    add(f"Overflow jar (KF-40 flange on a 2.5 in. 316L cup, {zj - zb_:.0f} mm, ~{JAR['vol_cm3']:.0f} cm3, welded bottom)", jar, C["ss"], 4, (0, 0, -260),
-        mat="ss304", bom="M4", mcm="KF40_NIPPLE", section=True)
-
-    def kf40_toggle_clamp():
-        """MKS 100318805 toggle clamp, NW40 (Series 31, aluminium, $23.34; mks.com/p/100318805, read 2026-11-23): A 123.7 (4.87 in.) from
-        the hinge to the lever's end, B 83.6 (3.29 in.) across the toggle's side links, C 19.05 (0.75 in.) thick. The ring's section is
-        assumed to be the McMaster KF-40 clamp's (OD 71, lips on the flanges' 15 deg tapers); hinge boss to +x 40 and the side links' and
-        lever's sections are assumed. Local frame as kf_wing_clamp: joint plane z = 0, hinge toward +x, lever toward -x."""
-        k = VP.KF_REAL[40]
-        A, B, Cc = 123.7, 83.6, 19.05
-        hh, ro, rl = Cc / 2, 35.5, 22.5
-        rr, zr = k["fo"] / 2 + 0.4, k["rim"] + 0.1
-        zl = zr + (rr - rl) / 3.73
-        ring = VP._revolve([(rr, -zr), (rl, -zl), (rl, -hh), (ro, -hh), (ro, hh), (rl, hh), (rl, zl), (rr, zr)])
-        hinge = box(ro - 4.0, 40.0, -7.0, 7.0, -6.5, 6.5)
-        links = box(-44.0, -30.0, -B / 2, B / 2, -5.0, 5.0).cut(cyl(rr, (0, 0, -6), "z", 12))
-        lever = box(-(A - 40.0), -ro + 4.0, -8.0, 8.0, -4.0, 4.0)
-        return fuse([ring, hinge, links, lever])
-    add("Overflow clamp (KF-40 toggle, MKS 100318805; lever to the front)", place(kf40_toggle_clamp(), (jx, jy, zj), (0, 1, 0), (0, 0, 1)),
-        C["alu_dark"], 4, (0, 0, -260), mat="al6061", bom="G7", mcm="KF40_TOGGLE", section=True)
-    # inductive M12, 2 mm from the cup's right side at z -110; since round 6 its 6 mm bracket bolts to the front-right leg's back face (2 x M4,
-    # joints.py), so the sensor sits beside the jar's lane (x <= 125.75), clear of the fin's riser (x <= 125) and the leg (x >= 128)
-    zs_ = JAR["z_sens"] = -110.0
-    xs0 = jx + cr + 2.0
-    add("Overflow-jar present sensor (inductive M12, PNP)", cyl(6.0, (xs0, jy, zs_), "x", 30.0), C["blue"], 4, (120, 0, 0), mat="misc", mass_kg=0.02, bom="A1")
+    # Overflow bin (BIN above; decisions.md items 9 and 10; powder-recovery.md). Clamped position drawn: flange on the floor's underside.
+    B = BIN
+    bx0, bx1, by0, by1, bw = B["x0"], B["x1"], B["y0"], B["y1"], B["wall"]
+    zb_back, zb_front = zf - B["depth"], zf - B["depth_front"]            # inside bottoms: -72 over the zero-point plate, -97 in front of it
+    shell = fuse([box(bx0 - bw, bx1 + bw, by0 - bw, by1 + bw, zb_back - bw, zf),
+                  box(bx0 - bw, bx1 + bw, by0 - bw, B["y_step"], zb_front - bw, zf)])
+    cavity = fuse([box(bx0, bx1, by0, by1, zb_back, zf + 1.0), box(bx0, bx1, by0, B["y_step"] - bw, zb_front, zf + 1.0)])
+    fw = B["flange_w"]
+    flange = box(bx0 - fw, bx1 + fw, by0 - fw, by1 + fw, zf - B["flange_t"], zf)
+    # the two rails are Nitronic 60 (UNS S21800) flat, 9 x 4, welded to the 316L walls: the lobes' line contact (380-490 MPa,
+    # analysis/mech/overflow_bin.py) is above annealed 316L's yield, and 316L sliding on the 303 shafts would gall
+    rz0, rz1 = B["rail_z"]
+    rails = [box(bx0 - bw - B["rail_w"], bx0 - bw, by0 - bw, by1 - 2.0, rz0, rz1), box(bx1 + bw, bx1 + bw + B["rail_w"], by0 - bw, by1 - 2.0, rz0, rz1)]
+    binb = fuse([shell, flange] + rails).cut(cavity)
+    hi_b = ((bx1 - bx0) / 2 + 1.5, (by1 - by0) / 2 + 1.5)                 # groove's inner wall 1.5 mm outside the mouth
+    c_b = ((bx0 + bx1) / 2, (by0 + by1) / 2, 0.0)
+    binb = binb.cut(ring_loop("z", c_b, hi_b, F["width"], (zf - F["depth"], zf + 0.01), 1.5))
+    B["vol_cm3"] = round(((bx1 - bx0) * (by1 - by0) * B["depth"] + (bx1 - bx0) * (B["y_step"] - bw - by0) * (B["depth_front"] - B["depth"])) / 1000.0, 0)
+    add(f"Overflow bin (316L, 1.5 mm, welded: {bx1 - bx0:.0f} x {by1 - by0:.0f} mm mouth under the slot, {B['depth']:.0f} mm deep, {B['depth_front']:.0f} mm in front; "
+        f"~{B['vol_cm3']:.0f} cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)", binb, C["ss"], 4, (0, 0, -260), group="bin", mat="ss316l", bom="M4", section=True)
+    pk = MP.pick_ring(loop_perimeter(hi_b, 1.5))
+    add(f"Overflow bin O-ring (FKM 75A {pk[0]}, face seal on the floor's underside)", ring_loop("z", c_b, hi_b, F["width"] - 0.3, (zf - F["depth"], zf), 1.5),
+        C["black"], 4, (0, 0, -260), group="bin", mat="fkm", bom="M4")
+    GLANDS["overflow_bin"] = dict(kind="face", ring=pk[0], cs=1.78, depth=F["depth"], width=F["width"], inner_perimeter=loop_perimeter(hi_b, 1.5), groove_mat="ss",
+                                  T=50.0, closure="overflow bin (316L) on the floor's underside (6061), lifted by four cam lobes")
+    # two cam shafts (303 SS, Ø5) along y under the rails, each in two open-topped bores (the dropped rail passes 1.5 mm over the
+    # brackets' feet and lies on the shafts), with a Ø9 collar behind the rail's back end (the bin's stop). The lobes sit just
+    # outside the brackets, so they also locate the shaft along y
+    zs_c, rs_c = B["shaft_z"], B["shaft_d"] / 2
+    sy0, sy1 = B["shaft_y"]
+    cy0_, cy1_, cd_ = B["collar"]
+    shafts = []
+    for sx in B["shaft_x"]:
+        shafts += [cyl(rs_c, (sx, sy0, zs_c), "y", sy1 - sy0), cyl(cd_ / 2, (sx, cy0_, zs_c), "y", cy1_ - cy0_)]
+    add(f"Overflow bin cam shafts (2 x 303 SS, Ø5 x {sy1 - sy0:.0f}, a Ø{cd_:.0f} stop collar at the back end; the dropped bin's rails slide on them)",
+        comp(shafts), C["ss"], 4, (0, -120, -200), mat="ss304", bom="M4")
+    # the L-handles: the shafts' front ends bent up 20 mm, drawn clamped (up). Their own group: a half turn puts the same rod 20 mm
+    # lower. One part each, so a robot job can turn them one after the other (analysis/robot/ops.py job_overflow)
+    for side, sx in zip(("left", "right"), B["shaft_x"]):
+        add(f"Overflow bin cam handle, {side} (the {side} shaft's front end, bent into a {B['handle_l']:.0f} mm L-handle; up = clamped, half a turn down = released)",
+            cyl(rs_c, (sx, sy0 + rs_c, zs_c), "z", B["handle_l"]), C["red"] if "red" in C else C["ss"], 4, (0, -120, -200), group="binhandle", mat="ss304", bom="M4")
+    lobes = [cyl(B["lobe_d"] / 2, (sx, ly0, zs_c + B["ecc"]), "y", ly1 - ly0) for sx in B["shaft_x"] for ly0, ly1 in B["lobes_y"]]
+    add("Overflow bin cam lobes (4 x 17-4 PH, Ø8 x 8, 1.5 mm off center, pinned to the shafts; drawn clamped, lobes up)", comp(lobes), C["steel"], 4,
+        (0, -120, -200), group="bincam", mat="steel", bom="M4")
+    brs = []
+    for k, sx in enumerate(B["shaft_x"]):
+        sgn = -1.0 if k == 0 else 1.0                                      # the leg stands outside the rail
+        xr_ = (bx0 - bw - B["rail_w"]) if k == 0 else (bx1 + bw + B["rail_w"])
+        xl0, xl1 = sorted((xr_ + sgn * 2.0, xr_ + sgn * 11.0))            # leg 9 mm wide, 2 mm outside the rail
+        xw_ = (bx0 - bw) if k == 0 else (bx1 + bw)                         # the bin's wall on this side
+        xf0, xf1 = sorted((xr_ + sgn * 11.0, xw_ + sgn * 1.0))            # foot under the shaft, its inner end 1 mm off the bin's wall (side guide)
+        for by_0, by_1 in B["brackets_y"]:
+            b_ = fuse([box(xl0, xl1, by_0, by_1, zs_c - 7.5, zf), box(xf0, xf1, by_0, by_1, zs_c - 7.5, zs_c + 1.0)])
+            brs.append(b_.cut(cyl(rs_c + 0.05, (sx, by_0 - 1.0, zs_c), "y", by_1 - by_0 + 2.0)))
+    add("Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with an open-topped Ø5 bore under each shaft; shimmed at assembly)", comp(brs),
+        C["alu"], 4, (0, 0, -200), mat="al6061", bom="M4")
+    # inductive M12, 2 mm from the right-hand rail's edge, between the two right-hand brackets: it sees the rail whether the bin is
+    # clamped or dropped (present, not sealed; the pump-down's leak rate says sealed). Its 6 mm bracket is still on the front-right
+    # leg's back face (2 x M4, joints.py), with a 45 mm arm back to the sensor
+    ys_, zs_ = B["sensor"]
+    xs0 = bx1 + bw + B["rail_w"] + 2.0
+    add("Overflow-bin present sensor (inductive M12, PNP)", cyl(6.0, (xs0, ys_, zs_), "x", 30.0), C["blue"], 4, (120, 0, 0), mat="misc", mass_kg=0.02, bom="A1")
     yl = LEG_BOXES[2][3]                                                     # the front-right leg's back face, y -75
     lx0_ = LEG_BOXES[2][0]
-    sb = fuse([box(lx0_, P["cx"], yl, yl + 6.0, zs_ - 12.0, zs_ + 12.0), box(lx0_, lx0_ + 6.0, yl + 6.0, jy + 6.0, zs_ - 8.0, zs_ + 8.0)]).cut(
-        cyl(6.0, (lx0_ - 10.0, jy, zs_), "x", 30.0))
-    add("Overflow-jar sensor bracket (6061, 6 mm, on the front-right leg)", sb, C["alu"], 4, (120, 0, 0), mat="al6061", bom="A1")
+    sb = fuse([box(lx0_, P["cx"], yl, yl + 6.0, zs_ - 12.0, zs_ + 12.0), box(lx0_, lx0_ + 6.0, yl + 6.0, ys_ + 6.0, zs_ - 8.0, zs_ + 8.0)]).cut(
+        cyl(6.0, (lx0_ - 10.0, ys_, zs_), "x", 30.0))
+    add("Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)", sb, C["alu"], 4, (120, 0, 0), mat="al6061", bom="A1")
 
     # Zero-point clamps (round 6, 2026-11-25; hot-swap.md §3.2a): two SCHUNK NSE-HT mini 88-20 V1 hang pin-face-down under a 10 mm 6061 plate
     # each, on two 16 x 16 posts up to M6 inserts in the floor; the module's arms (modules_low.zp_arms) carry the clamping pins up into them.
@@ -843,7 +881,8 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
          fuse([cyl(P["port_d"] / 2, (0, 0, -fl - 1), "z", fl + 2),
                cq.Solid.makeCone(P["port_d"] / 2 + 2.5 * math.tan(math.radians(20.0)) + 0.36, P["port_d"] / 2, 2.5 + 1.0, V(0, 0, -fl - 1.0), V(0, 0, 1))])),
         ("FP-05", "cross-flow outlet slot 124 x 8 near the door, round ends", rbox(-MP.OUTLET_HALF, MP.OUTLET_HALF, MP.OUTLET_Y[0], MP.OUTLET_Y[1], -fl - 1, 1, FR["slot_r"])),
-        ("FP-06", "overflow slot 20 x 104, R4 corners", rbox(P["ovf_x0"], P["ovf_x1"], -52, 52, -fl - 1, 1, 4.0)),
+        ("FP-06", f"overflow slot 20 x {MP.OVF_Y[1] - MP.OVF_Y[0]:.0f}, R4 corners (the brush cartridge's length; was 20 x 104)",
+         rbox(P["ovf_x0"], P["ovf_x1"], MP.OVF_Y[0], MP.OVF_Y[1], -fl - 1, 1, 4.0)),
         ("FP-07", "module thumb-screw pre-holes and the dowel / diamond-pin holes, from below", fuse(pre)),
     ]
     flp = fp_outer.cut(*[t for _, _, t in pops[1:]])
@@ -880,7 +919,8 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     # its hose stood in the overflow jar's only lane to the front (robot-ops.md patch request 6). The hose now runs back under the left
     # side and behind the chamber (section 11). Mirror of the old boot; the flow now leaves at the left end (gas-flow.md, analysis/cfd)
     xb_o = -86.0
-    plo = fuse([rbox(-75, 84, y0o - 11, y1o + 11, zf - 16, zf, 3), rbox(xb_o - 14, xb_o + 14, y0o - 12, y1o + 8, zf - 45, zf, 4)])
+    # right end at x 80 (was 84) since 2026-12-06: the overflow bin's flange (x >= 82) slides past it; 2.2 mm of flange stay outside the groove
+    plo = fuse([rbox(-75, 80, y0o - 11, y1o + 11, zf - 16, zf, 3), rbox(xb_o - 14, xb_o + 14, y0o - 12, y1o + 8, zf - 45, zf, 4)])
     plo = plo.cut(fuse([box(-63, 72, y0o - 1, y1o + 1, zf - 13, zf + 1), box(xb_o - 10, xb_o + 10, y0o - 8, y1o + 4, zf - 41, zf - 3),
                         box(xb_o + 6, xb_o + 26, y0o - 1, y1o + 1, zf - 13, zf - 3)]))
     plo = plo.cut(cyl(12.7, (xb_o, (y0o + y1o) / 2, zf - 46), "z", 6))
@@ -962,10 +1002,33 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     # stiffened after FEA (analysis/out/fea): a 12 x 8 arm and 14 x 11 holder let the blade deflect 17 um under a 10 N
     # spreading load; a 40 x 14 web and an 18 x 19 holder bring it to 3.4 um (< 5 um, 1/6 of a 30 um layer)
     add("Recoater arm (6061, 40 x 14 web)", box(xc - 20, xc + 20, iy - 42, iy - 28, 14, 25).cut(holder).cut(bl), C["alu"], 6, (0, 0, 220), group="recoater", mat="al6061", bom="M5")
-    add("Blade holder (6061, 18 x 31, quick-swap)", holder, C["anod"], 6, (0, 0, 220), group="recoater", mat="al6061", bom="M5")
+    if brush:
+        # Brush cartridge (powder-recovery.md): the same holder blank in the same pocket (two dowels, two ball plungers, the grip fin),
+        # with a strip brush on each long face instead of the blade. Each strip is a 5 x 4 mm stainless channel with a 1.5 mm
+        # mounting tab up to z 18 over the blade's length (2 x M3, the blade's own holes on the front face) and static-dissipative
+        # bristles trimmed 1 mm longer than drawn, so they bear on the floor. Channel tops at z 11 pass 3 mm under the arm
+        # (z 14); the strips run y -66..78, so a 27 mm pull brings the back ends out from under the arm before the lift over the sill.
+        Bq = BRUSH
+        cz0, cz1 = Bq["chan_z"]
+        strips, tufts = [], []
+        for sgn in (1.0, -1.0):
+            xa, xb_ = sorted((xc + sgn * 9.0, xc + sgn * (9.0 + Bq["chan_w"])))
+            xt0, xt1 = sorted((xc + sgn * 9.0, xc + sgn * 10.5))
+            strips += [box(xa, xb_, Bq["y0"], Bq["y1"], cz0, cz1), box(xt0, xt1, -Bq["tab_y"], Bq["tab_y"], cz1 - 0.01, Bq["tab_z"])]
+            xm = xc + sgn * (9.0 + Bq["chan_w"] / 2)
+            tufts.append(box(xm - Bq["bristle_w"] / 2, xm + Bq["bristle_w"] / 2, Bq["y0"], Bq["y1"], P["blade_gap"], cz0))
+        add("Brush holder (6061, 18 x 31, quick-swap: the blade holder's blank, M3 holes in both long faces)", holder, C["anod"], 6, (0, 0, 220),
+            group="recoater", mat="al6061", bom="M5")
+        add(f"Recoater brush strips (2 x 304 SS channel 5 x 4 with a 1.5 mm mounting tab, {Bq['y1'] - Bq['y0']:.0f} mm long, one on each face of the holder)",
+            comp(strips), C["ss"], 6, (0, 0, 220), group="recoater", mat="ss304", bom="M5")
+        add("Recoater brush bristles (2 rows, static-dissipative, 4 mm thick; drawn 0.05 mm above the floor, trimmed 1 mm longer)", comp(tufts), C["black"], 6,
+            (0, 0, 220), group="recoater", mat="misc", mass_kg=0.004, bom="M5")
+    else:
+        add("Blade holder (6061, 18 x 31, quick-swap)", holder, C["anod"], 6, (0, 0, 220), group="recoater", mat="al6061", bom="M5")
     # default blade: HSS, 1.5 mm, wide (rounded) nose; EOS's standard blade for AlSi10Mg. Compliant FKM or silicone
     # cords and a carbon brush are the swap-in options (silicone only where Si pickup does not matter).
-    add("HSS recoater blade (1.5 mm, wide nose)", bl, C["steel"], 6, (0, 0, 220), group="recoater", mat="steel", bom="M5", mcm="9011K104")
+    if not brush:
+        add("HSS recoater blade (1.5 mm, wide nose)", bl, C["steel"], 6, (0, 0, 220), group="recoater", mat="steel", bom="M5", mcm="9011K104")
     # left: a magnetic-fluid rotary feedthrough (its own bearings take the screw's axial load) flange-mounted on the wall over an FKM
     # face O-ring, instead of a bearing + PTFE V-ring (a V-ring is a dirt excluder, not a vacuum seal: seals.md item 8)
     FT = FERRO

@@ -136,6 +136,17 @@ def monitoring_on():
     return os.environ.get("LPBF_MONITORING", "") not in ("", "0")
 
 
+def brush_on():
+    return os.environ.get("LPBF_BRUSH", "") not in ("", "0")
+
+
+# The overflow bin (decisions.md items 9 and 10, 2026-12-06; lpbf_low.BIN): its parts, and the state with both cam handles turned
+# half a turn down (the lobes 3 mm lower), in which the bin slides on the two shafts
+BIN_SET = ["Overflow bin (", "Overflow bin O-ring", "Overflow bin grip fin"]
+BIN_RELEASED = {"bincam": -3.0, "binhandle": -20.0}
+BIN_OUT = [[(0, 0, 0), (0, 0, -3), (0, -520, -3)]]
+
+
 def purge_withdraw():
     return [
         reach("Fingers on the LW purge lever's knob, in front of the chamber's left side", PURGE_KNOB,
@@ -227,7 +238,7 @@ def catalogue(module="M50"):
         # the chamber is a through-frame on a bolted floor plate (chamber-construction.md): floor plate, its cord, frame, floor screws
         place("Floor plate with its helical inserts and two pressed dowels onto the legs",
               ["Chamber floor plate", "Helical inserts for the module screws", "Z-flange helical inserts", "Leg helical inserts",
-               "Outlet-plenum helical inserts", "Overflow-funnel helical inserts", "Floor-plate dowels", "Zero-point post helical inserts"], minutes=5),
+               "Outlet-plenum helical inserts", "Overflow-bin bracket helical inserts", "Floor-plate dowels", "Zero-point post helical inserts"], minutes=5),
         screws("Leg-to-floor screws, one M6 up each leg's Ø11 bore through the base plate into the floor plate", "legs", 8),
         place("Floor O-ring: 3.53 mm FKM cord, a vulcanized loop, pressed into the pad's face gland", ["Floor O-ring"], minutes=4),
         place("Through-frame lowered over the floor plate's pad onto the two dowels, with its lid-screw inserts",
@@ -237,15 +248,18 @@ def catalogue(module="M50"):
         place("Outlet plenum and its O-ring under the floor, in from the front", ["outlet plenum", "Outlet plenum O-ring", "Outlet plenum port"],
               path=[(0, 0, 0), (0, -520, 0)], minutes=5),
         screws("Six M4 outlet-plenum screws up into the floor", "plenum_out", 4),
-        place("Overflow funnel block, its O-ring, KF-40 port, in from the right", ["Overflow funnel", "Overflow port"], path=[(0, 0, 0), (520, 0, 0)],
-              minutes=4),
-        screws("Four M4 overflow-funnel screws up into the floor", "funnel", 3),
-        place("Overflow-jar and module-present sensors, the jar sensor's bracket on the right-hand leg", ["Overflow-jar present", "Overflow-jar sensor bracket",
-              "Module-present sensor"], minutes=4, per_part=True),     # each along its own line (they moved together into the funnel)
-        screws("Two M4 screws, jar-sensor bracket into the right-hand leg", "jar_sensor", 2),
-        place("Overflow jar in from the front and up onto its port (2026-11-23: its lane to the front is clear)", ["Overflow jar"],
-              path=[(0, 0, 0), (0, 0, -8), (0, -520, -8)], minutes=2),
-        place("KF-40 toggle clamp (MKS 100318805), lever to the front", ["Overflow clamp"], path=None, minutes=1),
+        # 2026-12-06: the overflow bin on two cam shafts (lpbf_low.BIN) in place of the funnel block, its port, the jar and its clamp
+        place("Overflow bin's four cam brackets: in from the front 45 mm low, up under the floor", ["Overflow bin cam brackets"],
+              path=[(0, 0, 0), (0, 0, -45), (0, -520, -45)], minutes=4),
+        screws("Eight M4 bracket screws up into the floor; each bracket shimmed until the clamped bin's flange is 0.05-0.15 mm short of the floor",
+               "bin_brackets", 8),
+        place("Two cam shafts with their lobes pinned on and their handles up: in from the front 7 mm high, down into the brackets' open bores",
+              ["Overflow bin cam shafts", "Overflow bin cam lobes", "Overflow bin cam handle"], path=[(0, 0, 0), (0, 0, 7), (0, -520, 7)], minutes=3),
+        place("Overflow-bin and module-present sensors, the bin sensor's bracket on the right-hand leg", ["Overflow-bin present", "Overflow-bin sensor bracket",
+              "Module-present sensor"], minutes=4, per_part=True),     # each along its own line
+        screws("Two M4 screws, bin-sensor bracket into the right-hand leg", "jar_sensor", 2),
+        dict(place("Overflow bin with its O-ring and grip fin: in from the front on the two shafts (handles down), up 3 mm as both handles "
+                   "are turned up", BIN_SET, path=BIN_OUT[0], minutes=2), state=dict(BIN_RELEASED)),
         # 2026-11-25: the same ways in as M3's ways out, through the door opening (A2 until round 5 tried the animation's lines from above)
         place("Wall liners (six pieces) and their pull tabs in through the door opening, M3's ways out reversed: the back halves first, then each "
               "side liner (in 6 mm low through the opening, up 6 mm, out to 4 mm from its wall, 21 mm back, onto the wall)",
@@ -374,20 +388,29 @@ def catalogue(module="M50"):
         note("Per layer: roller doses, blade spreads, camera checks, laser exposes, piston drops 30 um (robot/automation agent covers this)", 0),
         note("A 15 mm build is 500 layers; ~1.5 h for small cubes on a comparable machine (pain-points)", 90),
     ]))
-    ops.append(dict(id="U4", kind="use", name="Finish a build: cool down, raise the plate, take it out, empty the overflow, return powder",
+    ops.append(dict(id="U4", kind="use", name="Finish a build: brush the floor into the bin, cool down, raise the plate, take it out, swap the overflow bin, return powder",
                     where="tray at the access opening", interval="each build", state=dict(OPEN_DOOR, piston=MP.Z_P_MAX), present="all", air=True, steps=[
         note("Cool the plate to < 50 C (door interlock, module_params.T_DOOR_OPEN): ~50 min for Ø50 (preheat-and-plates.md)", 50),
+        note("Brush pass, when the alloy changes (powder-recovery.md): with the brush cartridge in the arm in place of the blade (M2b), the bed "
+             "still flush and the gas loop on, six strokes sweep the floor from x -115 to the slot into the bin", 3),
         note("Vent to air through the filter; passivation per the cleaning SOP (pain-points P35)", 10),
         reach("Hand through the chamber door to the plate (plate top at z = +8 mm; hand centre 37 mm above it)", (0.0, 0.0, 45.0), (FRONT,),
               skip=["Build plate", "Plate rim wiper"], minutes=1),
         remove("Plate: turned 60 deg off its bayonet, lifted 20 mm (spigot and lugs over the 8 mm door sill), out through the door",
                ["Build plate", "Plate rim wiper"], [[(0, 0, 0), (0, 0, 20), (0, -520, 20)]], rot=60.0, minutes=2),
-        # round 6 (2026-11-25): the jar's joint is at (94, -46, -82) (lpbf_low.JAR); the lever's end is at y -122, under the jar's grip fin
-        reach("Fingers on the overflow jar's toggle-clamp lever under the floor (lever end at y -122, z -82)", (94.0, -122.0, -82.0), ((0, -1, 0), (0.6, -0.8, 0)),
-              skip=["Overflow clamp", "Overflow jar"], minutes=1, hand=PINCH_HAND),
-        remove("KF-40 toggle clamp opened (one push on the lever) and taken off by hand", ["Overflow clamp"], [], minutes=1),
-        remove("Overflow jar: drop 8 mm off the centring ring, straight out to the front", ["Overflow jar"],
-               axis_paths(520.0, first=(0, 0, -8)), minutes=2),
+        # 2026-12-06: the bin on two cam shafts (lpbf_low.BIN). Each shaft's L-handle stands 13 mm in front of the floor's front edge
+        # (x 81 and 122, y -124..-119, z -50.5..-30.5); the grip block is under the front edge (x 68..124, y -104..-74, z -112..-72)
+        reach("Fingers on the left cam handle, under the floor's front edge", (81.0, -121.5, -40.5), ((0, -1, 0), (-0.6, -0.8, 0), (0, -0.7, -0.7)),
+              skip=["Overflow bin cam handle", "Overflow bin cam shafts"], minutes=1, hand=PINCH_HAND),
+        reach("Fingers on the right cam handle", (122.0, -121.5, -40.5), ((0, -1, 0), (0.6, -0.8, 0), (0, -0.7, -0.7)),
+              skip=["Overflow bin cam handle", "Overflow bin cam shafts"], minutes=0, hand=PINCH_HAND),
+        note("Both handles turned half a turn, up to down (0.4 N m each, 26 N at the handle; analysis/out/mech/overflow_bin.md): the lobes "
+             "drop and the bin settles 3 mm off its O-ring onto the two shafts", 0.5),
+        reach("Hand on the bin's grip block, under the floor's front edge", (96.0, -104.0, -92.0), ((0, -1, 0), (0, -0.7, -0.7), (0.5, -0.85, 0)),
+              skip=BIN_SET + ["Overflow bin cam handle"], minutes=0, hand=PINCH_HAND, state=dict(BIN_RELEASED)),
+        remove("Overflow bin: 3 mm down off its O-ring with both handles turned down, straight out to the front on the two shafts", BIN_SET,
+               BIN_OUT, minutes=1, state=dict(BIN_RELEASED)),
+        note("A clean bin for the next alloy in the same way back until its rails stop on the shafts' collars; both handles up", 1),
         note("Sieve (63 um) and return powder in the glovebox; log mass", 20),
     ]))
 
@@ -410,6 +433,17 @@ def catalogue(module="M50"):
                [[(0, 0, 0), (5, 0, 0), (5, 0, 10), (5, -520, 10)]], minutes=1),
         note("New blade against the holder's datum; set the 50 um gap with a feeler gauge", 10),
     ]))
+    if brush_on():
+        # the brush cartridge (LPBF_BRUSH=1; lpbf_low.BRUSH, powder-recovery.md): out by hand as the robot takes it (ops.py job_blade)
+        ops.append(dict(id="M2b", kind="maintenance", name="Brush cartridge: out of the recoater arm after the brush pass", where="tray at the access opening",
+                        interval="each alloy change (powder-recovery.md)", state=dict(OPEN_DOOR, recoater=106.0), present="all", air=True, steps=[
+            reach("Fingers on the cartridge's grip fin (recoater at mid-stroke)", (0.0, -63.0, 26.0), (FRONT, (0, -0.7, 0.7)),
+                  skip=["Blade-cartridge grip fin", "Brush holder", "Recoater brush"], hand=PINCH_HAND, state={"recoater": 106.0}),
+            remove("Brush cartridge: 27 mm out of the arm's pocket (the strips' back ends out from under the arm), up 12 mm over the sill, out "
+                   "through the door", ["Brush holder", "Recoater brush strips", "Recoater brush bristles", "Brush-strip screws", "Blade-cartridge grip fin"],
+                   [[(0, 0, 0), (0, -27, 0), (0, -27, 12), (0, -547, 12)]], minutes=1, state={"recoater": 106.0}),
+            note("The blade cartridge for the next alloy goes in the same way back (10 mm into the pocket, onto the two dowels)", 1),
+        ]))
     ops.append(dict(id="M3", kind="maintenance", name="Liners out, chamber cleaned (alloy change)", where="tray at the access opening",
                     interval="each alloy change (~1 h on an Aconity MINI, pain-points)", state=dict(OPEN_DOOR, recoater=0.0), present="all", air=True, steps=[
         note("Passivate condensate (slow air bleed, liner thermocouple watched) before vacuuming (pain-points P35)", 30),
@@ -432,7 +466,8 @@ def catalogue(module="M50"):
         remove("Back liner, lower left: forward under the ball screw, right 26 mm, out under the dose chute and through the door",
                ["Lift-out wall liner, back lower left"], [LINER_PATHS["back lower left"]], minutes=1,
                state={"recoater": 206.0}),
-        note("HEPA-vacuum the chamber, swab the coves, wipe the window side of the cover slide", 30),
+        note("HEPA-vacuum what the brush pass does not reach (powder-recovery.md: the band along the front wall, the strips beside the "
+             "side walls, the pocket behind the parked recoater, the port's rim), swab the coves, wipe the window side of the cover slide", 30),
         *(purge_reinsert("M3.7") if mon else []),
     ]))
     ops.append(dict(id="M4", kind="maintenance", name="Lid off (lid O-ring, chute, gas knife, inside of the window)", where="tray at the access opening",
@@ -497,8 +532,8 @@ def catalogue(module="M50"):
         reach("Left through-beam head", (-180.0, 0.0, 5.0), (FRONT, UP, (-1, 0, 0), (0, -0.7, 0.7), (-0.5, -0.85, 0)), skip=["Plate-height through-beam"],
               hand=PINCH_HAND),
         reach("Module-present sensor under the floor", (-55.0, -25.0, -40.0), (FRONT, (0, 0, -1)), skip=["Module-present sensor"], hand=PINCH_HAND),
-        reach("Overflow-jar sensor (its M12 nuts, right of the bracket on the front-right leg)", (152.0, -46.0, -110.0), (FRONT, (1, 0, 0)), skip=["Overflow-jar present"],
-              hand=PINCH_HAND),
+        reach("Overflow-bin sensor (its M12 nuts, either side of the bracket's arm behind the front-right leg)", (152.0, -30.0, -43.0),
+              ((1, 0, 0), (0.7, -0.7, 0), FRONT, (0, 0, -1)), skip=["Overflow-bin present"], hand=PINCH_HAND),
     ]))
     ops.append(dict(id="M11", kind="maintenance", name="Lubricate the recoater rail carriage and ball nut (vacuum grease)", where="tray at the access opening",
                     interval="rule of thumb: every 6 months or ~100 km of travel (~500 builds at 0.2 m per stroke); vendor manual not checked",

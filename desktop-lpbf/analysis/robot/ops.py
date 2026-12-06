@@ -815,24 +815,38 @@ def job_reservoir(cell: Cell, arm_x=-90.0, roll=0.0, **kw):
     return j
 
 
-def job_blade(cell: Cell, arm_x=0.0, **kw):
+def job_blade(cell: Cell, arm_x=0.0, brush=False, **kw):
     """Drive the recoater to the middle, take the blade cartridge (holder + blade) by its fin with the plate fingers, pull it 10 mm
-    out of the arm's pocket (two ball plungers, 40 N), lift 12 mm over the sill and out through the door."""
+    out of the arm's pocket (two ball plungers, 40 N), lift 12 mm over the sill and out through the door.
+    brush=True (2026-12-06, powder-recovery.md): the brush cartridge, on a model built with LPBF_BRUSH=1. Same pocket, dowels,
+    plungers and fin; its strips run back to y 78, under the arm, so it is pulled 27 mm before the lift (their back ends then
+    stand at y 51, in front of the arm's face at y 53, and their front ends 2 mm short of the front wall), its bristles sliding
+    on the floor."""
     caps = E.plate_finger_spec()
     off = 106.0
-    j = Job(cell, "blade_cartridge", arm_x=arm_x, caps=caps, state0={"gdoor": GT, "door": DOOR_OPEN, "recoater": off, "piston": -2.0})
-    holder = cell.name("Blade holder")
-    blade = cell.name("HSS recoater blade")
+    has_brush = bool(cell.names("Brush holder"))
+    if brush != has_brush:
+        raise Fail("the brush cartridge is drawn only with LPBF_BRUSH=1 (and the blade cartridge only without it)")
+    j = Job(cell, "brush_cartridge" if brush else "blade_cartridge", arm_x=arm_x, caps=caps,
+            state0={"gdoor": GT, "door": DOOR_OPEN, "recoater": off, "piston": -2.0})
     fin = cell.name("Blade-cartridge grip fin")
-    held = [holder, blade, fin] + cell.names("Blade screws")
+    if brush:
+        holder = cell.name("Brush holder")
+        held = [holder, fin] + cell.names("Recoater brush strips") + cell.names("Recoater brush bristles") + cell.names("Brush-strip screws")
+        pull = 27.0
+    else:
+        holder = cell.name("Blade holder")
+        blade = cell.name("HSS recoater blade")
+        held = [holder, blade, fin] + cell.names("Blade screws")
+        pull = 10.0
     al = allow_of(*held, cell.name("Recoater arm"))
     R = R_of((0, 1, 0), (1, 0, 0))
     p = np.array([0.0, -71.0, 22.0])                      # lips on the fin (x -2..2 with the recoater at +106, y -73..-53, z 18..34)
     j.goto(T_of(R, p + (0, -230, 0)), "to the door", close=j.arm.close_for_gap(12.0),
-           then=[(T_of(R, p), al, None), (T_of(R, p + (0, -300, 12)), al, j.arm.close_for_gap(4.1))])
+           then=[(T_of(R, p), al, None), (T_of(R, p + (0, -290 - pull, 12)), al, j.arm.close_for_gap(4.1))])
     j.line(T_of(R, p), "in over the sill, blades either side of the fin", allow=al, step_mm=3.0)
     j.grip(4.1, "close on the fin", allow=al)
-    j.attach(held, "blade cartridge")
+    j.attach(held, "brush cartridge" if brush else "blade cartridge")
     # 2026-11-23: the cartridge sits on two Ø3 dowels in the pocket's back wall and two M6 ball plungers in its side walls (joints.py
     # blade_cartridge); the holder slides off the dowels along their axis and the balls ride out of their 0.8 mm dimples.
     # 2026-11-25 (round 6): the plungers are soft parts for the held cartridge, as the seals a part slides over are. Each Ø3.5 ball stands
@@ -841,9 +855,11 @@ def job_blade(cell: Cell, arm_x=0.0, **kw):
     # translation frees a part pinched from both sides, so the sampled depth read 3.0 mm on three frames of the pull.
     alh = al | allow_of(cell.name("Recoater arm"), cell.name("Recoater carriage block"), *cell.names("Chamber floor plate"),
                         *cell.names("Build module"), *cell.names("Process chamber body"), *cell.names("Blade-cartridge dowels"),
-                        kind="held") | frozenset(("soft", n) for n in cell.names("Blade-cartridge ball plungers"))
-    j.line(j.moved((0, -10.0, 0)), "pull 10 mm out of the arm's pocket (40 N over the plungers, off the dowels)", allow=alh, step_mm=1.0, force=(0, -40.0, 0))
-    j.line(j.moved((0, 0, 12.0)), "lift 12 mm (the blade's edge over the sill)", allow=alh, step_mm=1.0)
+                        *cell.names("Build plate"), kind="held") | frozenset(("soft", n) for n in cell.names("Blade-cartridge ball plungers"))
+    what = "the strips' back ends out from under the arm, the bristles sliding on the floor" if brush else "off the dowels"
+    j.line(j.moved((0, -pull, 0)), f"pull {pull:.0f} mm out of the arm's pocket (40 N over the plungers, {what})", allow=alh, step_mm=1.0,
+           force=(0, -40.0, 0))
+    j.line(j.moved((0, 0, 12.0)), "lift 12 mm (the bristles over the sill)" if brush else "lift 12 mm (the blade's edge over the sill)", allow=alh, step_mm=1.0)
     j.line(j.moved((0, -290.0, 0)), "out through the door", allow=al, step_mm=3.0)
     j.line(j.moved((0, -30.0, 88.0)), "up clear (to the MiR's tool rack)", allow=al, fine=False)
     return j
@@ -921,77 +937,80 @@ def grip_block(cell: Cell, name, depth=30.0):
     return np.array([(x0 + x1) / 2, yf + depth / 2, zc]), x1 - x0, (z0, z1)
 
 
-def job_overflow(cell: Cell, skip_note="", arm_x=100.0, lift=60.0, roll=0.0, tilt=0.0, **kw):
-    """The overflow jar. Round 6 (2026-11-25): the jar has a grip fin (cad/automation.py, "Overflow jar grip fin": an I-section grip block
-    level with the module's, y -156..-126, z -65..-25, 100 mm to its right), so the gripper takes the fin's web level from the front, as
-    the module job takes the module's grip block, instead of reaching under the chamber for the cup. The toggle clamp comes off first (a
-    machine step, not simulated); the robot lowers the jar 8 mm off the centring ring, slides it straight out until its cup is 10 mm in
-    front of the door's hinge knuckles, lifts it `lift` mm, carries it out over the guard sill and up to the MiR's rack. Without a fin
-    (the round-5 model) it runs the round-5 job, which grips the cup itself (_job_overflow_cup)."""
-    fins = cell.names("Overflow jar", "grip fin")
-    if not fins:
-        return _job_overflow_cup(cell, skip_note=skip_note, arm_x=arm_x, lift=lift)
-    fin = fins[0]
-    jar = [n for n in cell.names("Overflow jar") if n not in fins]
-    held = jar + [fin]
-    j = Job(cell, "overflow_jar", arm_x=arm_x, state0={"gdoor": GT})
-    clamp = cell.names("Overflow clamp")
-    j.machine("toggle clamp off (lever pushed, clamp lifted off forward; not simulated)", 4.0,
-              state_fn=lambda s: (None, {n: C.Tm(None, (0.0, 0.0, -3000.0)) for n in clamp}), n=2)
-    j.sc.set_state(j.state, j.ov)                         # the planner sees the clamp gone too
+def job_overflow(cell: Cell, arm_x=100.0, lift=60.0, roll=0.0, tilt=0.0, **kw):
+    """The overflow bin (2026-12-06, lpbf_low.BIN; the jar and its toggle clamp until then). The bin hangs under the floor on two
+    cam shafts. The robot turns each shaft's L-handle half a turn, from up to down, with its pads either side of the handle and
+    its wrist on the shaft's axis (as it turns the cover-slide drawer's wing heads); the lobes drop and the bin settles 3 mm onto
+    the shafts. It then takes the bin's grip block (under the chamber's front edge, y -104..-74) level from the front, slides the
+    bin straight out on the shafts until its back end is 10 mm in front of the door's hinge knuckles, lifts it `lift` mm, carries
+    it out over the guard sill and up to the MiR's rack. The chamber door stays shut. A clean bin goes in the same way back,
+    and the handles are turned up again."""
+    M = cell.M
+    B = M.BIN
+    fin = cell.name("Overflow bin grip fin")
+    held = cell.group_names("bin")
+    shafts, lobes = cell.names("Overflow bin cam shafts"), cell.names("Overflow bin cam lobes")
+    j = Job(cell, "overflow_bin", arm_x=arm_x, state0={"gdoor": GT})
+    Rw = R_of((0, 1, 0), (1, 0, 0))                       # approach +y, the pads close along x across the upright Ø5 handle
+    yh, zs = B["shaft_y"][0] - 2.0, B["shaft_z"]          # TCP 4.5 mm in front of the handle's axis: the pads' tips stop short of the grip block
+    turned = {}
+    for side, sx, sgn in (("left", B["shaft_x"][0], -1.0), ("right", B["shaft_x"][1], 1.0)):
+        nm = cell.name(f"Overflow bin cam handle, {side}")
+        alw = allow_of(nm, *shafts)
+        pq = np.array([sx, yh, zs])
+
+        def Rot(deg, pq=pq):
+            return C.Tm(None, pq) @ C.Tm(C.rot((0, 1, 0), deg)) @ C.Tm(None, -pq)
+        j.goto(T_of(Rw, pq + (0, -80, 0)), f"to the {side} cam handle, under the floor's front edge", close=j.arm.close_for_gap(16.0),
+               then=[(T_of(Rw, pq), alw, None), (Rot(sgn * 90.0) @ T_of(Rw, pq), alw, j.arm.close_for_gap(5.3))])
+        j.line(T_of(Rw, pq), "round the handle", allow=alw)
+        j.grip(5.3, "close across the handle", allow=alw)
+        for k in (1, 2):                                   # half a turn outward, in two quarter turns (a 180 deg slerp has no direction)
+            def stw(s, nm=nm, k=k, Rot=Rot, sgn=sgn, turned=turned):
+                ov = dict(turned)
+                ov[nm] = Rot(sgn * 90.0 * (k - 1 + s))
+                return None, ov
+            j.line(Rot(sgn * 90.0 * k) @ T_of(Rw, pq), f"turn it {'a quarter turn outward' if k == 1 else 'on down (lobes down: 0.4 N m, overflow_bin.md)'}",
+                   allow=alw, step_deg=3.0, state_fn=stw)
+        turned[nm] = Rot(sgn * 180.0)
+        j.grip(16.0, "let go", allow=alw)
+        j.line(Rot(sgn * 180.0) @ T_of(Rw, pq + (0, -80, 0)), "back off", allow=alw, fine=False)
+    # the lobes are down: the bin settles 3 mm onto the two shafts (each turn really lowers its own side; drawn as one move)
+    j.machine("the bin settles 3 mm off its O-ring onto the two shafts", 1.0,
+              state_fn=lambda s: ({"bincam": -B["lift"] * s, "bin": B["lift"] * s}, None), n=3, allow=frozenset())
+    j.sc.set_state(j.state, j.ov)
     pg, web, (zb0, zb1) = grip_block(cell, fin)
     a = np.array([0.0, math.cos(math.radians(tilt)), -math.sin(math.radians(tilt))])
     R = R_of(a, (1, 0, 0)) @ C.rot((0, 0, 1), roll)
     al = allow_of(*held)
     j.note = f"grip block web {web:.1f} mm at ({pg[0]:.1f}, {pg[1]:.1f}, {pg[2]:.1f}), z {zb0:.0f}..{zb1:.0f}"
-    j.goto(T_of(R, pg - a * 90), "to the jar's grip fin, in front of the door", close=j.arm.close_for_gap(web + 20.0),
+    # open only 10 mm wider than the web: the right finger passes 4 mm inside the front-right leg
+    j.goto(T_of(R, pg - a * 110), "to the bin's grip block, under the chamber's front edge", close=j.arm.close_for_gap(web + 10.0),
            then=[(T_of(R, pg), al, None)])
-    j.line(T_of(R, pg), "in level round the fin's web", allow=al)
+    j.line(T_of(R, pg), "in level round the block's web, under the two handles", allow=al)
     j.grip(web + 0.3, f"close on the {web:.0f} mm web, between the flanges", allow=al)
-    j.attach(held, "overflow jar + grip fin")
-    fixtures = allow_of(*cell.names("Overflow port"), *cell.names("Overflow-jar present"), kind="held")
-    j.line(j.moved((0, 0, -8.0)), "lower 8 mm off the centring ring", allow=al | fixtures, step_mm=1.0, force=(0, 0, -10.0))
-    jb = cell.sc.machine[jar[0]][0].box()
+    j.attach(held, "overflow bin + grip fin")
+    # the bin's own fixtures while it slides: the shafts and lobes its rails lie on, the turned-down handles the rails pass over
+    fixtures = allow_of(*shafts, *lobes, *cell.names("Overflow bin cam handle"), *cell.names("Overflow-bin present"), kind="held")
+    bb = np.array([cell.sc.machine[n][0].box() for n in held])
+    y_back = float(bb[:, 1, 1].max())
     kn = cell.sc.machine[cell.name("Door hinge knuckles")][0].box()
-    L = float(jb[1][1] - kn[0][1] + 10.0)
-    j.line(j.moved((0, -L, 0)), f"straight out {L:.0f} mm, under the floor's front edge and the hinge knuckles", allow=al, step_mm=3.0)
-    j.line(j.moved((0, 0, lift)), f"lift {lift:.0f} mm, the cup in front of the hinge knuckles", allow=al, step_mm=3.0)
-    out = float(jb[1][1] - L - (-265.0)) + 30.0           # until the cup's back edge is 30 mm in front of the guard's front face
+    L = float(y_back - kn[0][1] + 10.0)
+    j.line(j.moved((0, -L, 0)), f"straight out {L:.0f} mm on the two shafts, under the floor's front edge and the hinge knuckles", allow=al | fixtures,
+           step_mm=3.0, force=(0, -3.0, 0))
+    j.line(j.moved((0, 0, lift)), f"lift {lift:.0f} mm, the bin in front of the hinge knuckles", allow=al, step_mm=3.0)
+    out = float(y_back - L - (-265.0)) + 30.0             # until the bin's back end is 30 mm in front of the guard's front face
     j.line(j.moved((0, -out, 0)), f"out {out:.0f} mm over the guard sill", allow=al, step_mm=3.0)
-    j.line(j.moved((0, -60.0, 60.0)), "up and out (to the MiR's jar rack)", allow=al, fine=False)
-    return j
-
-
-def _job_overflow_cup(cell: Cell, skip_note="", arm_x=100.0, lift=60.0, **kw):
-    """The overflow jar (2026-11-23: joint at z -84, a 2 in. cup 45 mm long, the outlet port moved to the plenum's left end and the
-    front-right leg to the side, so the jar has a straight lane to the front). The MKS toggle clamp comes off first: one push on its
-    lever and the clamp lifts off forward (a machine step here, not simulated). The gripper comes in level from the front, closes on the
-    cup with its pads 10 mm above the jar sensor, lowers the jar 8 mm off the centring ring, slides it out under the outlet plenum and
-    the floor's front edge, lifts it `lift` mm once it is past the door's hinge knuckles, and carries it out over the guard sill."""
-    j = Job(cell, "overflow_jar", arm_x=arm_x, state0={"gdoor": GT})
-    jar = cell.name("Overflow jar")
-    clamp = cell.names("Overflow clamp")
-    j.machine("toggle clamp off (lever pushed, clamp lifted off forward; not simulated)", 4.0,
-              state_fn=lambda s: (None, {n: C.Tm(None, (0.0, 0.0, -3000.0)) for n in clamp}), n=2)
-    j.sc.set_state(j.state, j.ov)                         # the planner sees the clamp gone too
-    al = allow_of(jar)
-    R = R_of((0, 1, 0), (1, 0, 0))
-    p = np.array([100.0, 0.0, -102.0])                  # pads at z -113 to -91, on the Ø50.8 cup (z -127 to -96.5) and its neck; the sensor is at -127 to -115
-    j.goto(T_of(R, p + (0, -260, 0)), "to the jar under the chamber", close=j.arm.close_for_gap(62.0), then=[(T_of(R, p), al, None)])
-    j.line(T_of(R, p), "in level to the jar", allow=al, step_mm=3.0)
-    j.grip(50.8, "close on the 2 in. cup", allow=al)
-    j.attach([jar], "overflow jar")
-    j.line(T_of(R, p + (0, 0, -8)), "lower 8 mm off the centring ring", allow=al | allow_of(*cell.names("Overflow port"), *cell.names("Overflow-jar present"), kind="held"),
-           step_mm=1.0, force=(0, 0, 0))
-    j.line(T_of(R, p + (0, -160, -8)), "straight out to the front, under the plenum and the floor's front edge", allow=al, step_mm=3.0)
-    j.line(T_of(R, p + (0, -160, -8 + lift)), f"lift {lift:.0f} mm, clear of the hinge knuckles", allow=al, step_mm=3.0)
-    j.line(T_of(R, p + (0, -330, -8 + lift)), "out over the guard sill", allow=al, step_mm=3.0)
+    j.line(j.moved((0, -60.0, 60.0)), "up and out (to the MiR's bin rack)", allow=al, fine=False)
     return j
 
 
 def job_vacuum(cell: Cell, arm_x=0.0, **kw):
-    """Chamber cleaning with the ATEX vacuum's wand: in through the open door, the crevice tool 3 mm over the floor in three lanes
-    across the chamber, out again (byu-vcl PR 318's atom_vacuum: the arm stays outside, only the wand goes in)."""
+    """Chamber cleaning with the ATEX vacuum's wand: in through the open door, the crevice tool 3 mm over the floor in four lanes
+    across the chamber, out again (byu-vcl PR 318's atom_vacuum: the arm stays outside, only the wand goes in). Since 2026-12-06
+    the first lane is the band along the front wall (y -80), which the recoater's brush cartridge does not sweep (its strips end
+    at y -66; powder-recovery.md); the other three are the lanes the job had, for the plate-exchange spill and a floor with no
+    brush pass."""
     M = cell.M
     j = Job(cell, "vacuum_clean", arm_x=arm_x, wand=False, state0={"gdoor": GT, "door": DOOR_OPEN, "piston": 0.0})
     (v, f), tip = E.wand_mesh()
@@ -1029,7 +1048,8 @@ def job_vacuum(cell: Cell, arm_x=0.0, **kw):
         return C.Tm(Rw, np.asarray(tip_world, float) - Rw @ tip)
     # x >= -60: the dose chute hangs 37 mm over the floor at x -96..-84 (|y| <= 50), so the strip under it (the recoater's park and
     # dose zone) is out of the level wand's reach
-    lanes = [(-55.0, (-60.0, 70.0)), (0.0, (70.0, -60.0)), (50.0, (-60.0, 70.0))]     # y <= 50: the recoater's ball screw is at y 72, z 40
+    # y <= 50: the recoater's ball screw is at y 72, z 40. The front band: x +/-85 (the Ø38 wand in the 220 mm door opening)
+    lanes = [(-80.0, (85.0, -85.0)), (-55.0, (-60.0, 70.0)), (0.0, (70.0, -60.0)), (50.0, (-60.0, 70.0))]
     z = 3.0                                              # the nozzle's mouth 3 mm over the floor
     j.goto(T_for((lanes[0][1][0], -260.0, z + 40)), "to the door with the wand", close=j.arm.close_for_gap(30.3))
     for ly, (x0, x1) in lanes:
@@ -1122,18 +1142,16 @@ VARIANTS = {
     "guard_door": [dict(arm_x=450.0), dict(arm_x=300.0), dict(arm_x=300.0, yaw=-30.0), dict(arm_x=-450.0), dict(arm_x=150.0, yaw=-40.0)],
     "guard_door_close": [dict(arm_x=450.0), dict(arm_x=300.0), dict(arm_x=300.0, yaw=-30.0), dict(arm_x=-450.0), dict(arm_x=150.0, yaw=-40.0)],
 }
-for _k in ("chamber_door_open", "drawer", "plate_drawbar", "plate_bayonet", "reservoir", "blade_cartridge",
-           "module_swap", "overflow_jar", "vacuum_clean", "liner_right", "liner_left"):
+for _k in ("chamber_door_open", "drawer", "plate_drawbar", "plate_bayonet", "reservoir", "blade_cartridge", "brush_cartridge",
+           "module_swap", "overflow_bin", "vacuum_clean", "liner_right", "liner_left"):
     VARIANTS[_k] = [dict(v) for v in _SIDES]
 VARIANTS["reservoir"] = [dict(arm_x=x, roll=0.0) for x in (-390.0, 210.0, -540.0, 360.0, -240.0, -90.0)]
 VARIANTS["module_swap"] = [dict(arm_x=x, roll=r) for r in (0.0, 180.0) for x in (300.0, -300.0, 450.0, -450.0, 150.0, -150.0)]
 VARIANTS["chamber_door_close"] = [dict(arm_x=x, tilt=t) for t in (-45.0, -30.0, -60.0, 20.0) for x in (-450.0, -300.0, 0.0, 300.0)]
 VARIANTS["plate_bayonet"] = [dict(arm_x=x) for x in (450.0, -450.0, 300.0, -300.0, 600.0)]
 VARIANTS["plate_drawbar"] = [dict(arm_x=x) for x in (450.0, -450.0, 300.0, -300.0, 600.0)]
-# round 5 tried the cup grasp at x 300, 450, 100, -300, 550, -450 (all fail); the grip fin (round 6) is level with the module's grip
-# block and 100 mm to its right, and the module passes from x +300, so the fin job starts at x +400
-VARIANTS["overflow_jar"] = [dict(arm_x=x, roll=r) for r in (0.0, 180.0) for x in (400.0, 300.0, 450.0, 350.0, 500.0, 200.0)]
-VARIANTS_R5 = {"overflow_jar": [dict(arm_x=x) for x in (300.0, 450.0, 100.0, -300.0, 550.0, -450.0)]}
+# the bin's grip block is 96 mm right of the module's and 52 mm further back; the handles are at x 81 and 122
+VARIANTS["overflow_bin"] = [dict(arm_x=x, roll=r) for r in (0.0, 180.0) for x in (400.0, 300.0, 450.0, 350.0, 500.0, 200.0, 100.0)]
 
 JOBS = {
     "guard_door": job_guard_door,
@@ -1146,8 +1164,9 @@ JOBS = {
     "drawer": job_drawer,
     "reservoir": job_reservoir,
     "blade_cartridge": job_blade,
+    "brush_cartridge": lambda c, **kw: job_blade(c, brush=True, **kw),
     "module_swap": job_module,
-    "overflow_jar": job_overflow,
+    "overflow_bin": job_overflow,
     "vacuum_clean": job_vacuum,
     "liner_right": lambda c, **kw: job_liner(c, side="right", **kw),
     "liner_left": lambda c, **kw: job_liner(c, side="left", **kw),
@@ -1225,7 +1244,7 @@ def render(job: Job, gif_path, png_path=None, size=(480, 360), max_frames=60, st
 
 
 # ------------------------------------------------------------------------------------------------ main
-FOR_MODULES = {"plate_drawbar", "plate_bayonet", "module_swap", "overflow_jar"}     # the jar: the module's arms and pins differ per module
+FOR_MODULES = {"plate_drawbar", "plate_bayonet", "module_swap", "overflow_bin"}     # the bin: the module's arms and pins differ per module
 
 
 def run_job(cell, name, render_dir=None):
@@ -1301,7 +1320,9 @@ def run_variant(cell, name, variant, render_dir=None):
 LABEL = {"guard_door": "Guard door open (515 mm)", "guard_door_close": "Guard door close", "chamber_door_open": "Chamber door open",
          "chamber_door_close": "Chamber door close by the robot", "chamber_door_powered": "Chamber door close by its actuator", "plate_drawbar": "Plate out, drawbar", "plate_bayonet": "Plate out, bayonet",
          "drawer": "Cover-slide drawer out (whole drawer)", "reservoir": "Reservoir off the dock and out", "blade_cartridge": "Blade cartridge out",
-         "module_swap": "Build module out", "overflow_jar": "Overflow jar out (toggle clamp off, drop 8, straight out)", "vacuum_clean": "Chamber vacuum (3 lanes)",
+         "brush_cartridge": "Brush cartridge out (27 mm pull)",
+         "module_swap": "Build module out", "overflow_bin": "Overflow bin out (two cam handles half a turn, slide out on the shafts)",
+         "vacuum_clean": "Chamber vacuum (front band + 3 lanes)",
          "liner_right": "Right side liner (slotted, own part)", "liner_left": "Left side liner (slotted, own part)"}
 
 
@@ -1334,7 +1355,9 @@ def write_md(results, path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jobs", default=",".join(j for j in JOBS if j not in ("chamber_door_close",)))
+    # the brush cartridge is drawn in place of the blade cartridge with LPBF_BRUSH=1, so each model has one of the two jobs
+    _skip = ("chamber_door_close", "blade_cartridge" if os.environ.get("LPBF_BRUSH", "") not in ("", "0") else "brush_cartridge")
+    ap.add_argument("--jobs", default=",".join(j for j in JOBS if j not in _skip))
     ap.add_argument("--modules", default="M50,S25,L75")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--tag", default="")

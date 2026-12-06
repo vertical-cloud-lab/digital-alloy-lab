@@ -1,0 +1,222 @@
+{
+ "funnel": [
+  {
+   "repose_deg": 30.0,
+   "pocket_cm3": 10.5,
+   "with_slot_cm3": 21.3,
+   "pocket_g": 14.0,
+   "with_slot_g": 28.0
+  },
+  {
+   "repose_deg": 40.0,
+   "pocket_cm3": 12.6,
+   "with_slot_cm3": 29.9,
+   "pocket_g": 17.0,
+   "with_slot_g": 40.0
+  },
+  {
+   "repose_deg": 45.0,
+   "pocket_cm3": 13.4,
+   "with_slot_cm3": 33.0,
+   "pocket_g": 18.0,
+   "with_slot_g": 44.0
+  }
+ ],
+ "volume": {
+  "geometric_cm3": 260.0,
+  "usable_cm3": 221.0,
+  "usable_share": 0.85,
+  "jar_cm3": 104.0,
+  "rows": [
+   {
+    "module": "S25",
+    "bore_mm": 25.4,
+    "reservoir": "S",
+    "reservoir_cm3": 38.0,
+    "build_mm_per_reservoir": 41.4,
+    "overflow_cm3_per_15mm": 6.1,
+    "overflow_cm3_one_reservoir": 16.0,
+    "overflow_g_one_reservoir": 22.0,
+    "bin_fill": 0.07,
+    "build_mm_to_fill_bin": 545.0,
+    "build_mm_to_fill_jar": 257.0
+   },
+   {
+    "module": "M50",
+    "bore_mm": 50.8,
+    "reservoir": "M",
+    "reservoir_cm3": 97.0,
+    "build_mm_per_reservoir": 26.5,
+    "overflow_cm3_per_15mm": 24.3,
+    "overflow_cm3_one_reservoir": 43.0,
+    "overflow_g_one_reservoir": 57.0,
+    "bin_fill": 0.19,
+    "build_mm_to_fill_bin": 136.0,
+    "build_mm_to_fill_jar": 64.0
+   },
+   {
+    "module": "L75",
+    "bore_mm": 76.2,
+    "reservoir": "L",
+    "reservoir_cm3": 233.0,
+    "build_mm_per_reservoir": 28.4,
+    "overflow_cm3_per_15mm": 54.7,
+    "overflow_cm3_one_reservoir": 103.0,
+    "overflow_g_one_reservoir": 139.0,
+    "bin_fill": 0.47,
+    "build_mm_to_fill_bin": 61.0,
+    "build_mm_to_fill_jar": 29.0
+   }
+  ]
+ },
+ "seal": {
+  "ring": "2-047",
+  "path_mm": 367.0,
+  "cases": [
+   {
+    "gap_mm": 0.05,
+    "squeeze_pct": 23.0,
+    "shore": 70.0,
+    "N_per_mm": 1.43,
+    "total_N": 525.0
+   },
+   {
+    "gap_mm": 0.05,
+    "squeeze_pct": 23.0,
+    "shore": 75.0,
+    "N_per_mm": 1.83,
+    "total_N": 670.0
+   },
+   {
+    "gap_mm": 0.05,
+    "squeeze_pct": 23.0,
+    "shore": 80.0,
+    "N_per_mm": 2.42,
+    "total_N": 889.0
+   },
+   {
+    "gap_mm": 0.1,
+    "squeeze_pct": 20.2,
+    "shore": 70.0,
+    "N_per_mm": 1.15,
+    "total_N": 422.0
+   },
+   {
+    "gap_mm": 0.1,
+    "squeeze_pct": 20.2,
+    "shore": 75.0,
+    "N_per_mm": 1.47,
+    "total_N": 539.0
+   },
+   {
+    "gap_mm": 0.1,
+    "squeeze_pct": 20.2,
+    "shore": 80.0,
+    "N_per_mm": 1.95,
+    "total_N": 715.0
+   },
+   {
+    "gap_mm": 0.15,
+    "squeeze_pct": 17.4,
+    "shore": 70.0,
+    "N_per_mm": 0.91,
+    "total_N": 332.0
+   },
+   {
+    "gap_mm": 0.15,
+    "squeeze_pct": 17.4,
+    "shore": 75.0,
+    "N_per_mm": 1.16,
+    "total_N": 425.0
+   },
+   {
+    "gap_mm": 0.15,
+    "squeeze_pct": 17.4,
+    "shore": 80.0,
+    "N_per_mm": 1.54,
+    "total_N": 563.0
+   }
+  ],
+  "nominal_N": 539.0,
+  "range_N": [
+   332.0,
+   889.0
+  ],
+  "area_inside_ring_cm2": 49.5,
+  "atmosphere_helps_N": 502.0,
+  "overpressure_20mbar_N": 9.9
+ },
+ "mass": {
+  "bin_kg": 0.49,
+  "grip_fin_kg": 0.15,
+  "powder_full_kg": 0.3,
+  "total_full_kg": 0.93
+ },
+ "cam": {
+  "ecc_mm": 1.5,
+  "lobe_d_mm": 8.0,
+  "shaft_d_mm": 5.0,
+  "lift_mm": 3.0,
+  "handle_arm_mm": 15.0,
+  "cases": [
+   {
+    "case": "lowest",
+    "seal_N": 332.0,
+    "per_lobe_N": 85.0,
+    "peak_torque_Nm": 0.14,
+    "at_deg": 168.5,
+    "handle_force_N": 9.0,
+    "friction_torque_at_top_Nm": 0.11,
+    "self_holding_within_deg_of_top": 26.0,
+    "shaft_torsion_MPa": 6.0,
+    "shaft_bending_MPa": 42.0,
+    "hertz_MPa": 301.0
+   },
+   {
+    "case": "nominal",
+    "seal_N": 539.0,
+    "per_lobe_N": 137.0,
+    "peak_torque_Nm": 0.39,
+    "at_deg": 171.3,
+    "handle_force_N": 26.0,
+    "friction_torque_at_top_Nm": 0.36,
+    "self_holding_within_deg_of_top": 60.0,
+    "shaft_torsion_MPa": 16.0,
+    "shaft_bending_MPa": 67.0,
+    "hertz_MPa": 382.0
+   },
+   {
+    "case": "highest",
+    "seal_N": 889.0,
+    "per_lobe_N": 225.0,
+    "peak_torque_Nm": 0.92,
+    "at_deg": 172.8,
+    "handle_force_N": 61.0,
+    "friction_torque_at_top_Nm": 0.88,
+    "self_holding_within_deg_of_top": 90.0,
+    "shaft_torsion_MPa": 37.0,
+    "shaft_bending_MPa": 110.0,
+    "hertz_MPa": 489.0
+   }
+  ],
+  "yield_MPa": {
+   "shaft_303": 240,
+   "lobe_17_4PH_H900": 1170,
+   "rail_nitronic60": 345,
+   "rail_if_316L": 170
+  }
+ },
+ "slide": {
+  "y_cm_empty": -21.0,
+  "y_cm_full": -15.0,
+  "shaft_front_end_y": -124.0,
+  "travel_before_tipping_empty_mm": 103.0,
+  "travel_before_tipping_full_mm": 109.0,
+  "rail_back_end_leaves_shafts_at_mm": 202.0,
+  "slide_force_full_N": [
+   0.9,
+   1.8,
+   2.7
+  ]
+ }
+}

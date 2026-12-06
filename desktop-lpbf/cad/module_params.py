@@ -94,6 +94,7 @@ RAD_SHIELDS = 2                              # 0.1 mm polished 316 shields in th
 DOSE_HALF = 50.0        # dose line / blade half-length (y): plate radius 38.1 + ~12 mm
 X_DOSE, X_PARK, X_END = -90.0, -106.0, 100.0
 OVF_X0, OVF_X1 = 90.0, 110.0
+OVF_Y = (-66.0, 78.0)   # the overflow slot along y since 2026-12-06 (was -52..52): the brush cartridge's length (lpbf_low.BRUSH)
 INLET_HALF = 60.0       # cross-flow inlet slot half-width (x), 120 x 8 mm
 OUTLET_HALF = 62.0      # outlet floor slot half-length (x)
 OUTLET_Y = (-94.0, -86.0)
