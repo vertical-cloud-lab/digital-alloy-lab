@@ -13,42 +13,42 @@
 {
 "category": "stock",
 "x0": 2630.0,
-"x1": 6751.957249402505
+"x1": 6691.159995462553
 },
 {
 "category": "sheet",
-"x0": 6851.957249402505,
-"x1": 7675.912774215031
+"x0": 6791.159995462553,
+"x1": 7650.435946081202
 },
 {
 "category": "motion",
-"x0": 7775.912774215031,
-"x1": 8723.212774215031
+"x0": 7750.435946081202,
+"x1": 8697.735946081202
 },
 {
 "category": "gas",
-"x0": 8823.212774215031,
-"x1": 10026.392774215032
+"x0": 8797.735946081202,
+"x1": 9724.515946081203
 },
 {
 "category": "optics",
-"x0": 10126.392774215032,
-"x1": 10831.392774215032
+"x0": 9824.515946081203,
+"x1": 10529.515946081203
 },
 {
 "category": "elec",
-"x0": 10931.392774215032,
-"x1": 11671.392774215032
+"x0": 10629.515946081203,
+"x1": 11650.317840464024
 },
 {
 "category": "seal",
-"x0": 11771.392774215032,
-"x1": 13098.392774215032
+"x0": 11750.317840464024,
+"x1": 13241.767549182465
 },
 {
 "category": "frame",
-"x0": 13088.392774215032,
-"x1": 13153.392774215032
+"x0": 13231.767549182465,
+"x1": 13296.767549182465
 }
 ],
 "pallets": [
@@ -60,7 +60,7 @@
 "y1": 2050.0,
 "top": 144.0,
 "items": [
-"P182"
+"P196"
 ]
 },
 {
@@ -72,9 +72,9 @@
 "top": 144.0,
 "items": [
 "P010",
-"P256",
-"P259",
-"P165"
+"P272",
+"P275",
+"P179"
 ]
 },
 {
@@ -87,17 +87,17 @@
 "items": [
 "P005",
 "P007",
-"P192",
-"P273",
-"P258",
-"P171",
-"P162",
-"P164",
-"P167",
-"P168",
-"P257#1",
-"P257#2",
+"P206",
+"P289",
 "P274",
+"P185",
+"P176",
+"P178",
+"P181",
+"P182",
+"P273#1",
+"P273#2",
+"P290",
 "P004#1"
 ]
 },
@@ -111,18 +111,18 @@
 "items": [
 "P003",
 "P008",
-"P169",
-"P170",
-"P187",
+"P183",
+"P184",
+"P201",
 "P004#2",
 "P004#3",
 "P004#4",
-"P188",
-"P189",
-"P190",
-"P191",
-"P275#1",
-"P275#2"
+"P202",
+"P203",
+"P204",
+"P205",
+"P291#1",
+"P291#2"
 ]
 },
 {
@@ -135,7 +135,7 @@
 "items": [
 "P009",
 "P006",
-"P166",
+"P180",
 "F54"
 ]
 },
@@ -147,11 +147,11 @@
 "y1": 2050.0,
 "top": 144.0,
 "items": [
-"P181",
-"P194",
 "P195",
-"P196",
-"P163"
+"P208",
+"P209",
+"P210",
+"P177"
 ]
 },
 {
@@ -162,8 +162,8 @@
 "y1": 2050.0,
 "top": 144.0,
 "items": [
-"P161",
-"P185"
+"P175",
+"P199"
 ]
 },
 {
@@ -174,7 +174,7 @@
 "y1": 2050.0,
 "top": 144.0,
 "items": [
-"P193"
+"P207"
 ]
 },
 {
@@ -185,7 +185,7 @@
 "y1": 2050.0,
 "top": 144.0,
 "items": [
-"P183"
+"P197"
 ]
 }
 ],
@@ -1247,72 +1247,18 @@
 "label": "Left zero-point arm with its clamping pi"
 },
 {
-"key": "C00",
-"step": "C00",
-"name": "Overflow funnel: its 2-042 in the block's groove, the block (KF-40 stub welded on) and its",
-"part_indices": [
-40,
-41,
-42
-],
-"solids": null,
-"category": "stock",
-"T": [
-[
-1.0,
-0.0,
-0.0,
-2563.72
-],
-[
-0.0,
-1.0,
-0.0,
-358.22
-],
-[
-0.0,
-0.0,
-1.0,
-942.0
-],
-[
-0.0,
-0.0,
-0.0,
-1.0
-]
-],
-"bbox": [
-2630.28,
-2685.72,
-284.78,
-417.22,
-860.0,
-922.0
-],
-"support": "table",
-"side": "B",
-"actor": "person",
-"tool": "hand",
-"mass_kg": 0.859,
-"two_arm": false,
-"heavy": false,
-"label": "Overflow funnel: its 2-042 in the block'"
-},
-{
 "key": "C00a",
 "step": "C00a",
-"name": "Floor plate (inserts, the two frame dowels and the overflow funnel already on) onto Fixtur",
+"name": "Floor plate (inserts and the two frame dowels already in) onto Fixture P, gland face up, b",
 "part_indices": [
-54,
-200,
-201,
-225,
-227,
-236,
-238,
-241
+61,
+214,
+215,
+239,
+241,
+250,
+252,
+256
 ],
 "solids": null,
 "category": "stock",
@@ -1354,21 +1300,21 @@
 "side": "A",
 "actor": "A",
 "tool": "vacuum",
-"mass_kg": 3.034,
+"mass_kg": 2.991,
 "two_arm": false,
 "heavy": false,
-"label": "Floor plate (inserts, the two frame dowe"
+"label": "Floor plate (inserts and the two frame d"
 },
 {
 "key": "C00c",
 "step": "C00c",
 "name": "Frame lowered onto the floor plate's dowels, one arm on each side wall",
 "part_indices": [
-53,
-198,
-222,
-229,
-232
+60,
+212,
+236,
+243,
+246
 ],
 "solids": null,
 "category": "stock",
@@ -1414,6 +1360,58 @@
 "two_arm": true,
 "heavy": false,
 "label": "Frame lowered onto the floor plate's dow"
+},
+{
+"key": "C05b#1",
+"step": "C05b",
+"name": "Overflow bin cam brackets",
+"part_indices": [
+50
+],
+"solids": null,
+"category": "stock",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+3794.46
+],
+[
+0.0,
+-1.0,
+0.0,
+-349.0
+],
+[
+0.0,
+0.0,
+-1.0,
+885.0
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+3860.96,
+3930.96,
+-417.0,
+-293.0,
+905.0,
+944.0
+],
+"support": "riser",
+"side": "A",
+"actor": "A",
+"tool": "gripper",
+"mass_kg": 0.041,
+"two_arm": false,
+"heavy": false,
+"label": "Overflow bin cam brackets"
 },
 {
 "key": "C12",
@@ -1472,11 +1470,11 @@
 "step": "C09b",
 "name": "Zero-point posts",
 "part_indices": [
-49
+56
 ],
 "solids": [
 [
-49,
+56,
 0
 ]
 ],
@@ -1529,11 +1527,11 @@
 "step": "C09b",
 "name": "Zero-point posts",
 "part_indices": [
-49
+56
 ],
 "solids": [
 [
-49,
+56,
 1
 ]
 ],
@@ -1549,7 +1547,7 @@
 0.0,
 -1.0,
 0.0,
--349.0
+-169.0
 ],
 [
 0.0,
@@ -1567,8 +1565,8 @@
 "bbox": [
 3879.48,
 3895.48,
--397.0,
--381.0,
+-217.0,
+-201.0,
 872.0,
 931.0
 ],
@@ -1586,11 +1584,11 @@
 "step": "C09b",
 "name": "Zero-point posts",
 "part_indices": [
-49
+56
 ],
 "solids": [
 [
-49,
+56,
 2
 ]
 ],
@@ -1600,70 +1598,13 @@
 1.0,
 0.0,
 0.0,
-3967.48
+4335.48
 ],
 [
 0.0,
 -1.0,
 0.0,
--322.0
-],
-[
-0.0,
-0.0,
--1.0,
-852.0
-],
-[
-0.0,
-0.0,
-0.0,
-1.0
-]
-],
-"bbox": [
-3879.48,
-3895.48,
--285.0,
--269.0,
-872.0,
-931.0
-],
-"support": "nest",
-"side": "A",
-"actor": "A",
-"tool": "gripper",
-"mass_kg": 0.041,
-"two_arm": false,
-"heavy": false,
-"label": "Zero-point posts"
-},
-{
-"key": "C09b#4",
-"step": "C09b",
-"name": "Zero-point posts",
-"part_indices": [
-49
-],
-"solids": [
-[
-49,
-3
-]
-],
-"category": "stock",
-"T": [
-[
-1.0,
-0.0,
-0.0,
-4393.48
-],
-[
-0.0,
--1.0,
-0.0,
--417.0
+-434.0
 ],
 [
 0.0,
@@ -1696,15 +1637,72 @@
 "label": "Zero-point posts"
 },
 {
+"key": "C09b#4",
+"step": "C09b",
+"name": "Zero-point posts",
+"part_indices": [
+56
+],
+"solids": [
+[
+56,
+3
+]
+],
+"category": "stock",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+4393.48
+],
+[
+0.0,
+-1.0,
+0.0,
+-305.0
+],
+[
+0.0,
+0.0,
+-1.0,
+852.0
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+4247.48,
+4263.48,
+-285.0,
+-269.0,
+872.0,
+931.0
+],
+"support": "nest",
+"side": "A",
+"actor": "A",
+"tool": "gripper",
+"mass_kg": 0.041,
+"two_arm": false,
+"heavy": false,
+"label": "Zero-point posts"
+},
+{
 "key": "C09c#1",
 "step": "C09c",
 "name": "Zero-point module plates",
 "part_indices": [
-48
+55
 ],
 "solids": [
 [
-48,
+55,
 0
 ]
 ],
@@ -1720,7 +1718,7 @@
 0.0,
 -1.0,
 0.0,
--221.0
+-109.0
 ],
 [
 0.0,
@@ -1738,8 +1736,8 @@
 "bbox": [
 4228.96,
 4324.96,
--305.0,
--217.0,
+-193.0,
+-105.0,
 860.0,
 870.0
 ],
@@ -1757,11 +1755,11 @@
 "step": "C09c",
 "name": "Zero-point module plates",
 "part_indices": [
-48
+55
 ],
 "solids": [
 [
-48,
+55,
 1
 ]
 ],
@@ -1771,13 +1769,13 @@
 1.0,
 0.0,
 0.0,
-4378.96
+4530.96
 ],
 [
 0.0,
 -1.0,
 0.0,
--143.0
+-399.0
 ],
 [
 0.0,
@@ -1793,10 +1791,10 @@
 ]
 ],
 "bbox": [
-4228.96,
-4320.96,
--161.0,
--73.0,
+4380.96,
+4472.96,
+-417.0,
+-329.0,
 860.0,
 870.0
 ],
@@ -1834,7 +1832,7 @@
 0.0,
 -1.0,
 0.0,
--472.0
+-328.0
 ],
 [
 0.0,
@@ -1852,8 +1850,8 @@
 "bbox": [
 4398.83,
 4428.83,
--397.0,
--367.0,
+-253.0,
+-223.0,
 872.0,
 1012.0
 ],
@@ -1891,7 +1889,7 @@
 0.0,
 -1.0,
 0.0,
--166.0
+-22.0
 ],
 [
 0.0,
@@ -1909,8 +1907,8 @@
 "bbox": [
 4398.83,
 4428.83,
--271.0,
--241.0,
+-127.0,
+-97.0,
 872.0,
 1012.0
 ],
@@ -1942,13 +1940,13 @@
 1.0,
 0.0,
 0.0,
-4263.66
+4411.66
 ],
 [
 0.0,
 -1.0,
 0.0,
--220.0
+-472.0
 ],
 [
 0.0,
@@ -1964,10 +1962,10 @@
 ]
 ],
 "bbox": [
-4401.66,
-4419.66,
--145.0,
--109.0,
+4549.66,
+4567.66,
+-397.0,
+-361.0,
 872.0,
 1012.0
 ],
@@ -1999,13 +1997,13 @@
 1.0,
 0.0,
 0.0,
-4394.58
+4420.83
 ],
 [
 0.0,
 -1.0,
 0.0,
--286.0
+-154.0
 ],
 [
 0.0,
@@ -2021,10 +2019,10 @@
 ]
 ],
 "bbox": [
-4520.58,
-4550.58,
--397.0,
--367.0,
+4546.83,
+4576.83,
+-265.0,
+-235.0,
 872.0,
 1012.0
 ],
@@ -2036,6 +2034,58 @@
 "two_arm": false,
 "heavy": false,
 "label": "Chamber legs"
+},
+{
+"key": "C15c",
+"step": "C15c",
+"name": "Overflow bin shaft front support",
+"part_indices": [
+51
+],
+"solids": null,
+"category": "stock",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+2515.5
+],
+[
+0.0,
+-0.0,
+1.0,
+450.0
+],
+[
+0.0,
+-1.0,
+-0.0,
+794.0
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+2633.0,
+2671.5,
+391.0,
+417.0,
+905.0,
+911.0
+],
+"support": "riser",
+"side": "B",
+"actor": "B",
+"tool": "gripper",
+"mass_kg": 0.012,
+"two_arm": false,
+"heavy": false,
+"label": "Overflow bin shaft front support"
 },
 {
 "key": "F01",
@@ -2051,7 +2101,7 @@
 1.0,
 0.0,
 0.0,
-5044.46
+5070.71
 ],
 [
 0.0,
@@ -2073,8 +2123,8 @@
 ]
 ],
 "bbox": [
-4624.46,
-5354.46,
+4650.71,
+5380.71,
 -240.0,
 240.0,
 905.0,
@@ -2094,10 +2144,10 @@
 "step": "F22",
 "name": "Feedthrough spacer, its two 2-024 O-rings, the Ferrotec unit and the coupling on the left ",
 "part_indices": [
-84,
-85,
-86,
-87
+91,
+92,
+93,
+94
 ],
 "solids": null,
 "category": "stock",
@@ -2106,7 +2156,7 @@
 0.0,
 0.0,
 1.0,
-4630.46
+4656.71
 ],
 [
 0.0,
@@ -2128,8 +2178,8 @@
 ]
 ],
 "bbox": [
-4644.46,
-4696.46,
+4670.71,
+4722.71,
 -397.0,
 -345.0,
 872.0,
@@ -2149,8 +2199,8 @@
 "step": "F23",
 "name": "Blind bearing cap and its 2-019 O-ring onto the right wall's two dowels (it hangs there; r",
 "part_indices": [
-88,
-89
+95,
+96
 ],
 "solids": null,
 "category": "stock",
@@ -2159,13 +2209,13 @@
 0.0,
 0.0,
 -1.0,
-4561.93
+4588.18
 ],
 [
 0.0,
 1.0,
 0.0,
--343.78
+-211.78
 ],
 [
 1.0,
@@ -2181,10 +2231,10 @@
 ]
 ],
 "bbox": [
-4501.93,
-4541.93,
--291.77,
--251.77,
+4528.18,
+4568.18,
+-159.78,
+-119.78,
 905.0,
 919.0
 ],
@@ -2202,7 +2252,7 @@
 "step": "F25",
 "name": "Recoater motor standoff",
 "part_indices": [
-90
+97
 ],
 "solids": null,
 "category": "stock",
@@ -2211,13 +2261,13 @@
 0.0,
 0.0,
 1.0,
-4491.46
+5425.46
 ],
 [
 0.0,
 1.0,
 0.0,
--239.8
+-460.25
 ],
 [
 -1.0,
@@ -2233,10 +2283,10 @@
 ]
 ],
 "bbox": [
-4501.46,
-4561.46,
--197.8,
--137.8,
+5435.46,
+5495.46,
+-418.25,
+-358.25,
 905.0,
 930.0
 ],
@@ -2254,7 +2304,7 @@
 "step": "F25b",
 "name": "Recoater motor bracket",
 "part_indices": [
-92
+99
 ],
 "solids": null,
 "category": "stock",
@@ -2263,13 +2313,13 @@
 1.0,
 0.0,
 0.0,
-5777.46
+5803.71
 ],
 [
 0.0,
 1.0,
 0.0,
--440.25
+-326.75
 ],
 [
 0.0,
@@ -2285,10 +2335,10 @@
 ]
 ],
 "bbox": [
-5430.46,
-5520.46,
--398.25,
--338.25,
+5456.71,
+5546.71,
+-284.75,
+-224.75,
 872.0,
 1042.4
 ],
@@ -2304,10 +2354,10 @@
 {
 "key": "F26",
 "step": "F26",
-"name": "Blade holder and blade, in through the door opening and up under the recoater arm",
+"name": "Blade cartridge (holder, grip fin, blade and its two screws) off the bench nest and into t",
 "part_indices": [
-82,
-83
+89,
+90
 ],
 "solids": null,
 "category": "stock",
@@ -2316,13 +2366,13 @@
 1.0,
 0.0,
 0.0,
-5545.41
+5571.66
 ],
 [
 0.0,
 0.0,
 1.0,
--245.05
+-131.55
 ],
 [
 0.0,
@@ -2338,31 +2388,31 @@
 ]
 ],
 "bbox": [
-5430.41,
-5449.91,
--245.0,
--211.05,
+5456.66,
+5476.16,
+-131.5,
+-97.55,
 872.0,
 986.0
 ],
 "support": "nest",
 "side": "A",
 "actor": "A",
-"tool": "gripper",
+"tool": "gripper+plate",
 "mass_kg": 0.192,
 "two_arm": false,
 "heavy": false,
-"label": "Blade holder and blade, in through the d"
+"label": "Blade cartridge (holder, grip fin, blade"
 },
 {
 "key": "F30",
 "step": "F30",
 "name": "Lid (inserts in) onto the cord, by the vacuum gripper",
 "part_indices": [
-93,
-105,
-217,
-220
+100,
+112,
+231,
+234
 ],
 "solids": null,
 "category": "stock",
@@ -2371,7 +2421,7 @@
 1.0,
 0.0,
 0.0,
-5752.46
+5778.71
 ],
 [
 0.0,
@@ -2393,8 +2443,8 @@
 ]
 ],
 "bbox": [
-5596.46,
-5908.46,
+5622.71,
+5934.71,
 -417.0,
 -195.0,
 860.0,
@@ -2414,7 +2464,7 @@
 "step": "F33",
 "name": "Field-stop aperture, M50 insert",
 "part_indices": [
-100
+107
 ],
 "solids": null,
 "category": "stock",
@@ -2423,13 +2473,13 @@
 1.0,
 0.0,
 0.0,
-4529.87
+5649.87
 ],
 [
 0.0,
 1.0,
 0.0,
--55.89
+-111.84
 ],
 [
 0.0,
@@ -2445,10 +2495,10 @@
 ]
 ],
 "bbox": [
-4501.97,
-4557.77,
--83.79,
--27.99,
+5621.97,
+5677.77,
+-139.74,
+-83.94,
 905.0,
 910.0
 ],
@@ -2466,7 +2516,7 @@
 "step": "F33b",
 "name": "Window flange",
 "part_indices": [
-94
+101
 ],
 "solids": null,
 "category": "stock",
@@ -2475,13 +2525,13 @@
 1.0,
 0.0,
 0.0,
-5459.84
+6040.09
 ],
 [
 0.0,
 1.0,
 0.0,
--87.16
+-367.61
 ],
 [
 0.0,
@@ -2497,10 +2547,10 @@
 ]
 ],
 "bbox": [
-5409.84,
-5509.84,
--137.16,
--37.16,
+5990.09,
+6090.09,
+-417.61,
+-317.61,
 860.0,
 882.0
 ],
@@ -2518,7 +2568,7 @@
 "step": "F37b",
 "name": "Window retaining ring",
 "part_indices": [
-99
+106
 ],
 "solids": null,
 "category": "stock",
@@ -2527,13 +2577,13 @@
 1.0,
 0.0,
 0.0,
-5645.84
+6040.09
 ],
 [
 0.0,
 1.0,
 0.0,
--89.61
+-212.84
 ],
 [
 0.0,
@@ -2549,10 +2599,10 @@
 ]
 ],
 "bbox": [
-5595.84,
-5695.84,
--139.61,
--39.61,
+5990.09,
+6090.09,
+-262.84,
+-162.84,
 860.0,
 866.25
 ],
@@ -2570,10 +2620,10 @@
 "step": "F39",
 "name": "Cover-slide drawer (2-033 in its half-dovetail, put in on the bench) into the lid's front ",
 "part_indices": [
-101,
-102,
-103,
-104
+108,
+109,
+110,
+111
 ],
 "solids": null,
 "category": "stock",
@@ -2582,13 +2632,13 @@
 1.0,
 0.0,
 0.0,
-6048.46
+6074.71
 ],
 [
 0.0,
 0.0,
 1.0,
--514.3
+-204.75
 ],
 [
 0.0,
@@ -2604,10 +2654,10 @@
 ]
 ],
 "bbox": [
-5984.46,
-6112.46,
--396.3,
--378.3,
+6010.71,
+6138.71,
+-86.75,
+-68.75,
 872.0,
 1036.5
 ],
@@ -2625,7 +2675,7 @@
 "step": "F43",
 "name": "Metering base",
 "part_indices": [
-109
+116
 ],
 "solids": null,
 "category": "stock",
@@ -2634,13 +2684,13 @@
 1.0,
 0.0,
 0.0,
-6070.51
+6320.76
 ],
 [
 0.0,
 1.0,
 0.0,
--229.6
+-345.0
 ],
 [
 0.0,
@@ -2656,10 +2706,10 @@
 ]
 ],
 "bbox": [
-5963.51,
-5997.51,
--301.6,
--157.6,
+6213.76,
+6247.76,
+-417.0,
+-273.0,
 905.0,
 949.0
 ],
@@ -2677,7 +2727,7 @@
 "step": "F48",
 "name": "Camera viewport adapter + boss",
 "part_indices": [
-127
+134
 ],
 "solids": null,
 "category": "stock",
@@ -2686,13 +2736,13 @@
 1.0,
 0.0,
 0.0,
-5921.46
+6171.71
 ],
 [
 0.0,
 1.0,
 0.0,
--24.6
+-140.0
 ],
 [
 0.0,
@@ -2708,10 +2758,10 @@
 ]
 ],
 "bbox": [
-5964.46,
-6032.41,
--101.6,
--37.6,
+6214.71,
+6282.66,
+-217.0,
+-153.0,
 905.0,
 949.42
 ],
@@ -2729,7 +2779,7 @@
 "step": "F48c",
 "name": "Camera window retaining ring",
 "part_indices": [
-132
+139
 ],
 "solids": null,
 "category": "stock",
@@ -2738,13 +2788,13 @@
 0.88,
 0.07,
 -0.46,
-6208.72
+4549.22
 ],
 [
 0.07,
 0.96,
 0.28,
--396.71
+-44.26
 ],
 [
 0.46,
@@ -2760,10 +2810,10 @@
 ]
 ],
 "bbox": [
-6189.48,
-6228.25,
--416.22,
--377.24,
+4529.98,
+4568.75,
+-63.77,
+-24.79,
 905.0,
 945.38
 ],
@@ -2781,12 +2831,12 @@
 "step": "F51",
 "name": "Door (cord rolled into its half-dovetail on the bench) brought in, knuckles in line",
 "part_indices": [
-136,
-137,
-138,
-141,
-142,
-144
+143,
+144,
+145,
+155,
+156,
+158
 ],
 "solids": null,
 "category": "stock",
@@ -2795,13 +2845,13 @@
 1.0,
 0.0,
 0.0,
-6363.21
+6513.41
 ],
 [
 0.0,
 0.0,
 1.0,
--305.46
+-402.0
 ],
 [
 0.0,
@@ -2817,10 +2867,10 @@
 ]
 ],
 "bbox": [
-6185.46,
-6540.96,
--323.46,
--191.46,
+6335.66,
+6691.16,
+-420.0,
+-288.0,
 860.0,
 957.0
 ],
@@ -2838,11 +2888,11 @@
 "step": "F03",
 "name": "Optics bridge posts",
 "part_indices": [
-146
+160
 ],
 "solids": [
 [
-146,
+160,
 0
 ]
 ],
@@ -2895,11 +2945,11 @@
 "step": "F03",
 "name": "Optics bridge posts",
 "part_indices": [
-146
+160
 ],
 "solids": [
 [
-146,
+160,
 1
 ]
 ],
@@ -2952,11 +3002,11 @@
 "step": "F03",
 "name": "Optics bridge posts",
 "part_indices": [
-146
+160
 ],
 "solids": [
 [
-146,
+160,
 2
 ]
 ],
@@ -3009,11 +3059,11 @@
 "step": "F03",
 "name": "Optics bridge posts",
 "part_indices": [
-146
+160
 ],
 "solids": [
 [
-146,
+160,
 3
 ]
 ],
@@ -3066,7 +3116,7 @@
 "step": "F54",
 "name": "Optics bridge",
 "part_indices": [
-145
+159
 ],
 "solids": null,
 "category": "stock",
@@ -3118,7 +3168,7 @@
 "step": "F56",
 "name": "Galvo riser plate",
 "part_indices": [
-151
+165
 ],
 "solids": null,
 "category": "stock",
@@ -3127,13 +3177,13 @@
 1.0,
 0.0,
 0.0,
-6651.11
+6395.81
 ],
 [
 0.0,
 1.0,
 0.0,
--345.25
+-163.25
 ],
 [
 0.0,
@@ -3149,10 +3199,10 @@
 ]
 ],
 "bbox": [
-6593.96,
-6748.96,
--417.0,
--287.0,
+6338.66,
+6493.66,
+-235.0,
+-105.0,
 860.0,
 865.0
 ],
@@ -3170,11 +3220,11 @@
 "step": "F57",
 "name": "Enclosed beam tubes",
 "part_indices": [
-152
+166
 ],
 "solids": [
 [
-152,
+166,
 0
 ]
 ],
@@ -3227,11 +3277,11 @@
 "step": "F57",
 "name": "Enclosed beam tubes",
 "part_indices": [
-152
+166
 ],
 "solids": [
 [
-152,
+166,
 1
 ]
 ],
@@ -3284,11 +3334,11 @@
 "step": "F57",
 "name": "Enclosed beam tubes",
 "part_indices": [
-152
+166
 ],
 "solids": [
 [
-152,
+166,
 2
 ]
 ],
@@ -3389,11 +3439,125 @@
 "label": "Base plate, gas module"
 },
 {
-"key": "P244",
+"key": "P148#1",
 "step": "",
-"name": "Guard-door handle for the robot",
+"name": "Door balance cranks",
 "part_indices": [
-244
+148
+],
+"solids": [
+[
+148,
+0
+]
+],
+"category": "stock",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+2527.76
+],
+[
+0.0,
+1.0,
+0.0,
+426.5
+],
+[
+0.0,
+0.0,
+1.0,
+893.0
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+2651.76,
+2657.76,
+285.5,
+315.0,
+872.0,
+919.0
+],
+"support": "nest",
+"side": "B",
+"actor": "",
+"tool": "",
+"mass_kg": 0.012,
+"two_arm": false,
+"heavy": false,
+"label": "Door balance cranks"
+},
+{
+"key": "P148#2",
+"step": "",
+"name": "Door balance cranks",
+"part_indices": [
+148
+],
+"solids": [
+[
+148,
+1
+]
+],
+"category": "stock",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+2781.76
+],
+[
+0.0,
+1.0,
+0.0,
+301.0
+],
+[
+0.0,
+0.0,
+1.0,
+893.0
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+2651.76,
+2657.76,
+160.0,
+189.5,
+872.0,
+919.0
+],
+"support": "nest",
+"side": "B",
+"actor": "",
+"tool": "",
+"mass_kg": 0.012,
+"two_arm": false,
+"heavy": false,
+"label": "Door balance cranks"
+},
+{
+"key": "P152",
+"step": "",
+"name": "Door balance housing, right",
+"part_indices": [
+152
 ],
 "solids": null,
 "category": "stock",
@@ -3402,13 +3566,65 @@
 1.0,
 0.0,
 0.0,
-2969.94
+2602.55
 ],
 [
 0.0,
 1.0,
 0.0,
-481.5
+477.0
+],
+[
+0.0,
+0.0,
+1.0,
+900.0
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+2758.55,
+2767.55,
+329.0,
+397.0,
+872.0,
+904.0
+],
+"support": "nest",
+"side": "B",
+"actor": "",
+"tool": "",
+"mass_kg": 0.031,
+"two_arm": false,
+"heavy": false,
+"label": "Door balance housing, right"
+},
+{
+"key": "P259",
+"step": "",
+"name": "Guard-door handle for the robot",
+"part_indices": [
+259
+],
+"solids": null,
+"category": "stock",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+3076.64
+],
+[
+0.0,
+1.0,
+0.0,
+505.5
 ],
 [
 0.0,
@@ -3424,10 +3640,10 @@
 ]
 ],
 "bbox": [
-2651.94,
-2663.94,
-157.0,
-209.0,
+2758.64,
+2770.64,
+181.0,
+233.0,
 872.0,
 1002.0
 ],
@@ -3441,11 +3657,63 @@
 "label": "Guard-door handle for the robot"
 },
 {
-"key": "P246",
+"key": "P261",
+"step": "",
+"name": "Door balance spring seat, left",
+"part_indices": [
+261
+],
+"solids": null,
+"category": "stock",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+2918.48
+],
+[
+0.0,
+1.0,
+0.0,
+197.0
+],
+[
+0.0,
+0.0,
+1.0,
+893.0
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+2760.47,
+2763.28,
+47.0,
+83.0,
+863.0,
+899.0
+],
+"support": "tray",
+"side": "B",
+"actor": "",
+"tool": "",
+"mass_kg": 0.009,
+"two_arm": false,
+"heavy": false,
+"label": "Door balance spring seat, left"
+},
+{
+"key": "P262",
 "step": "",
 "name": "Door drive bracket",
 "part_indices": [
-246
+262
 ],
 "solids": null,
 "category": "stock",
@@ -3460,7 +3728,7 @@
 0.0,
 1.0,
 0.0,
-162.38
+165.38
 ],
 [
 0.0,
@@ -3478,8 +3746,8 @@
 "bbox": [
 2633.0,
 2677.0,
-53.88,
-82.38,
+56.88,
+85.38,
 860.0,
 896.0
 ],
@@ -3493,63 +3761,11 @@
 "label": "Door drive bracket"
 },
 {
-"key": "P247",
-"step": "",
-"name": "Door drive shaft and disc",
-"part_indices": [
-247
-],
-"solids": null,
-"category": "stock",
-"T": [
-[
-1.0,
-0.0,
-0.0,
-3133.1
-],
-[
-0.0,
-1.0,
-0.0,
-208.48
-],
-[
-0.0,
-0.0,
-1.0,
-883.0
-],
-[
-0.0,
-0.0,
-0.0,
-1.0
-]
-],
-"bbox": [
-2975.1,
-3009.0,
-68.47,
-84.47,
-863.0,
-879.0
-],
-"support": "tray",
-"side": "B",
-"actor": "",
-"tool": "",
-"mass_kg": 0.004,
-"two_arm": false,
-"heavy": false,
-"label": "Door drive shaft and disc"
-},
-{
-"key": "P251",
+"key": "P267",
 "step": "",
 "name": "Blade-cartridge grip fin",
 "part_indices": [
-251
+267
 ],
 "solids": null,
 "category": "stock",
@@ -3558,7 +3774,7 @@
 1.0,
 0.0,
 0.0,
-2867.88
+2974.58
 ],
 [
 0.0,
@@ -3580,8 +3796,8 @@
 ]
 ],
 "bbox": [
-2759.88,
-2763.88,
+2866.57,
+2870.57,
 375.0,
 395.0,
 863.0,
@@ -3597,11 +3813,11 @@
 "label": "Blade-cartridge grip fin"
 },
 {
-"key": "P254",
+"key": "P270",
 "step": "",
 "name": "AprilTag plates",
 "part_indices": [
-254
+270
 ],
 "solids": null,
 "category": "stock",
@@ -3610,7 +3826,7 @@
 1.0,
 0.0,
 0.0,
-3576.82
+3401.1
 ],
 [
 0.0,
@@ -3632,8 +3848,8 @@
 ]
 ],
 "bbox": [
-3148.82,
-3204.82,
+2973.1,
+3029.1,
 83.82,
 85.82,
 872.0,
@@ -3649,15 +3865,15 @@
 "label": "AprilTag plates"
 },
 {
-"key": "P257#1",
+"key": "P273#1",
 "step": "",
 "name": "PB1 stand",
 "part_indices": [
-257
+273
 ],
 "solids": [
 [
-257,
+273,
 0
 ]
 ],
@@ -3706,15 +3922,15 @@
 "label": "PB1 stand"
 },
 {
-"key": "P257#2",
+"key": "P273#2",
 "step": "",
 "name": "PB1 stand",
 "part_indices": [
-257
+273
 ],
 "solids": [
 [
-257,
+273,
 1
 ]
 ],
@@ -3763,11 +3979,11 @@
 "label": "PB1 stand"
 },
 {
-"key": "P263",
+"key": "P279",
 "step": "",
 "name": "Z sensor bracket",
 "part_indices": [
-263
+279
 ],
 "solids": null,
 "category": "stock",
@@ -3776,13 +3992,13 @@
 1.0,
 0.0,
 0.0,
-3376.02
+3192.02
 ],
 [
 0.0,
 1.0,
 0.0,
-303.0
+-9.0
 ],
 [
 0.0,
@@ -3798,10 +4014,10 @@
 ]
 ],
 "bbox": [
-3332.02,
-3353.02,
-360.0,
-397.0,
+3148.02,
+3169.02,
+48.0,
+85.0,
 872.0,
 955.0
 ],
@@ -3815,15 +4031,15 @@
 "label": "Z sensor bracket"
 },
 {
-"key": "P267#1",
+"key": "P283#1",
 "step": "",
 "name": "Recoater sensor clamps",
 "part_indices": [
-267
+283
 ],
 "solids": [
 [
-267,
+283,
 0
 ]
 ],
@@ -3839,7 +4055,7 @@
 0.0,
 1.0,
 0.0,
-111.0
+244.0
 ],
 [
 0.0,
@@ -3857,8 +4073,8 @@
 "bbox": [
 3334.52,
 3354.52,
-223.0,
-262.0,
+356.0,
+395.0,
 863.0,
 887.0
 ],
@@ -3872,15 +4088,15 @@
 "label": "Recoater sensor clamps"
 },
 {
-"key": "P267#2",
+"key": "P283#2",
 "step": "",
 "name": "Recoater sensor clamps",
 "part_indices": [
-267
+283
 ],
 "solids": [
 [
-267,
+283,
 1
 ]
 ],
@@ -3896,7 +4112,7 @@
 0.0,
 1.0,
 0.0,
--28.0
+105.0
 ],
 [
 0.0,
@@ -3914,8 +4130,8 @@
 "bbox": [
 3334.52,
 3354.52,
-84.0,
-123.0,
+217.0,
+256.0,
 863.0,
 887.0
 ],
@@ -3947,7 +4163,7 @@
 -1.0,
 0.0,
 0.0,
-6876.06
+6815.26
 ],
 [
 0.0,
@@ -3969,8 +4185,8 @@
 ]
 ],
 "bbox": [
-6851.96,
-6900.16,
+6791.16,
+6839.36,
 -420.0,
 -371.8,
 860.0,
@@ -4004,7 +4220,7 @@
 -1.0,
 0.0,
 0.0,
-6876.06
+6815.26
 ],
 [
 0.0,
@@ -4026,8 +4242,8 @@
 ]
 ],
 "bbox": [
-6851.96,
-6900.16,
+6791.16,
+6839.36,
 -321.8,
 -273.6,
 860.0,
@@ -4047,8 +4263,8 @@
 "step": "C04",
 "name": "Outlet plenum with its O-ring and KF-25 port onto the floor",
 "part_indices": [
-60,
-62
+67,
+69
 ],
 "solids": null,
 "category": "sheet",
@@ -4057,13 +4273,13 @@
 1.0,
 0.0,
 0.0,
-7034.0
+6972.66
 ],
 [
 0.0,
 -1.0,
 0.0,
--268.15
+-268.02
 ],
 [
 0.0,
@@ -4079,10 +4295,10 @@
 ]
 ],
 "bbox": [
-6928.06,
-7118.0,
--198.09,
--158.21,
+6866.72,
+7052.66,
+-197.96,
+-158.08,
 872.0,
 943.0
 ],
@@ -4090,18 +4306,18 @@
 "side": "A",
 "actor": "A",
 "tool": "gripper",
-"mass_kg": 0.596,
+"mass_kg": 0.581,
 "two_arm": false,
 "heavy": false,
 "label": "Outlet plenum with its O-ring and KF-25 "
 },
 {
-"key": "F14",
-"step": "F14",
-"name": "Inlet plenum with its O-ring and KF-25 port onto the back wall's two dowels by arm B (it h",
+"key": "C05e",
+"step": "C05e",
+"name": "Overflow bin (O-ring in, grip fin on) in from the chamber's front under the brackets' feet",
 "part_indices": [
-57,
-59
+40,
+271
 ],
 "solids": null,
 "category": "sheet",
@@ -4110,13 +4326,66 @@
 1.0,
 0.0,
 0.0,
-6993.57
+6880.65
+],
+[
+0.0,
+-0.0,
+1.0,
+420.0
+],
+[
+0.0,
+-1.0,
+-0.0,
+958.0
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+6953.65,
+7006.15,
+312.0,
+400.0,
+872.0,
+1062.0
+],
+"support": "nest",
+"side": "B",
+"actor": "B",
+"tool": "gripper",
+"mass_kg": 0.574,
+"two_arm": false,
+"heavy": false,
+"label": "Overflow bin (O-ring in, grip fin on) in"
+},
+{
+"key": "F14",
+"step": "F14",
+"name": "Inlet plenum with its O-ring and KF-25 port onto the back wall's two dowels by arm B (it h",
+"part_indices": [
+64,
+66
+],
+"solids": null,
+"category": "sheet",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+6932.77
 ],
 [
 0.0,
 0.0,
 -1.0,
-411.06
+233.06
 ],
 [
 0.0,
@@ -4132,10 +4401,10 @@
 ]
 ],
 "bbox": [
-6915.57,
-7071.57,
-371.06,
-420.0,
+6854.77,
+7010.77,
+193.06,
+242.0,
 860.0,
 912.0
 ],
@@ -4153,7 +4422,7 @@
 "step": "F28",
 "name": "Gas knife",
 "part_indices": [
-107
+114
 ],
 "solids": null,
 "category": "sheet",
@@ -4162,13 +4431,13 @@
 1.0,
 0.0,
 0.0,
-6898.26
+6837.46
 ],
 [
 0.0,
 1.0,
 0.0,
--39.35
+-39.1
 ],
 [
 0.0,
@@ -4184,10 +4453,10 @@
 ]
 ],
 "bbox": [
-6866.26,
-6930.26,
--81.35,
--75.35,
+6805.46,
+6869.46,
+-81.1,
+-75.1,
 905.0,
 911.0
 ],
@@ -4205,7 +4474,7 @@
 "step": "F28",
 "name": "Dose chute",
 "part_indices": [
-108
+115
 ],
 "solids": null,
 "category": "sheet",
@@ -4214,7 +4483,7 @@
 1.0,
 0.0,
 0.0,
-7550.01
+7524.54
 ],
 [
 0.0,
@@ -4236,8 +4505,8 @@
 ]
 ],
 "bbox": [
-7454.01,
-7466.01,
+7428.54,
+7440.54,
 -400.0,
 -300.0,
 872.0,
@@ -4257,13 +4526,13 @@
 "step": "F46",
 "name": "Reservoir M slid onto the dovetail dock (about 94 N to seat on the dock O-ring)",
 "part_indices": [
-120,
-121,
-122,
-123,
-124,
-125,
-234
+127,
+128,
+129,
+130,
+131,
+132,
+248
 ],
 "solids": null,
 "category": "sheet",
@@ -4272,7 +4541,7 @@
 1.0,
 0.0,
 0.0,
-7489.47
+7464.0
 ],
 [
 0.0,
@@ -4294,8 +4563,8 @@
 ]
 ],
 "bbox": [
-7384.47,
-7414.47,
+7359.0,
+7389.0,
 -210.0,
 -53.8,
 872.0,
@@ -4363,11 +4632,11 @@
 "label": "Rack side panels"
 },
 {
-"key": "P182",
+"key": "P196",
 "step": "",
 "name": "Laser guard panels",
 "part_indices": [
-182
+196
 ],
 "solids": null,
 "category": "sheet",
@@ -4415,11 +4684,11 @@
 "label": "Laser guard panels"
 },
 {
-"key": "P183",
+"key": "P197",
 "step": "",
 "name": "Sliding guard door",
 "part_indices": [
-183
+197
 ],
 "solids": null,
 "category": "sheet",
@@ -4467,11 +4736,11 @@
 "label": "Sliding guard door"
 },
 {
-"key": "P187",
+"key": "P201",
 "step": "",
 "name": "Operator panel box",
 "part_indices": [
-187
+201
 ],
 "solids": null,
 "category": "sheet",
@@ -4519,11 +4788,11 @@
 "label": "Operator panel box"
 },
 {
-"key": "P193",
+"key": "P207",
 "step": "",
 "name": "Umbilical duct along the back edge",
 "part_indices": [
-193
+207
 ],
 "solids": null,
 "category": "sheet",
@@ -4575,11 +4844,11 @@
 "step": "C09f",
 "name": "Door hinge knuckles on the chamber",
 "part_indices": [
-139
+146
 ],
 "solids": [
 [
-139,
+146,
 0
 ]
 ],
@@ -4589,7 +4858,7 @@
 1.0,
 0.0,
 0.0,
-7887.91
+7862.44
 ],
 [
 0.0,
@@ -4611,8 +4880,8 @@
 ]
 ],
 "bbox": [
-7775.91,
-7787.41,
+7750.44,
+7761.94,
 406.0,
 420.0,
 905.0,
@@ -4632,11 +4901,11 @@
 "step": "C09f",
 "name": "Door hinge knuckles on the chamber",
 "part_indices": [
-139
+146
 ],
 "solids": [
 [
-139,
+146,
 1
 ]
 ],
@@ -4646,7 +4915,7 @@
 1.0,
 0.0,
 0.0,
-7855.41
+7829.94
 ],
 [
 0.0,
@@ -4668,8 +4937,8 @@
 ]
 ],
 "bbox": [
-7775.91,
-7787.41,
+7750.44,
+7761.94,
 342.0,
 356.0,
 905.0,
@@ -4689,11 +4958,11 @@
 "step": "C09f",
 "name": "Door hinge knuckles on the chamber",
 "part_indices": [
-139
+146
 ],
 "solids": [
 [
-139,
+146,
 2
 ]
 ],
@@ -4703,7 +4972,7 @@
 1.0,
 0.0,
 0.0,
-7707.91
+7682.44
 ],
 [
 0.0,
@@ -4725,8 +4994,8 @@
 ]
 ],
 "bbox": [
-7775.91,
-7787.41,
+7750.44,
+7761.94,
 278.0,
 292.0,
 905.0,
@@ -4746,11 +5015,11 @@
 "step": "C09f",
 "name": "Door hinge knuckles on the chamber",
 "part_indices": [
-139
+146
 ],
 "solids": [
 [
-139,
+146,
 3
 ]
 ],
@@ -4760,7 +5029,7 @@
 1.0,
 0.0,
 0.0,
-7675.41
+7649.94
 ],
 [
 0.0,
@@ -4782,8 +5051,8 @@
 ]
 ],
 "bbox": [
-7775.91,
-7787.41,
+7750.44,
+7761.94,
 214.0,
 228.0,
 905.0,
@@ -4817,7 +5086,7 @@
 1.0,
 0.0,
 0.0,
-7848.21
+7822.74
 ],
 [
 0.0,
@@ -4839,8 +5108,8 @@
 ]
 ],
 "bbox": [
-7795.91,
-7878.21,
+7770.44,
+7852.74,
 -400.0,
 -218.0,
 872.0,
@@ -4860,7 +5129,7 @@
 "step": "F10a",
 "name": "Lift-out wall liner, back lower left",
 "part_indices": [
-71
+78
 ],
 "solids": null,
 "category": "motion",
@@ -4869,7 +5138,7 @@
 1.0,
 0.0,
 0.0,
-7906.41
+7880.94
 ],
 [
 0.0,
@@ -4891,8 +5160,8 @@
 ]
 ],
 "bbox": [
-7775.91,
-7905.91,
+7750.44,
+7880.44,
 -148.0,
 -132.0,
 860.0,
@@ -4912,7 +5181,7 @@
 "step": "F10b",
 "name": "Lift-out wall liner, back upper left",
 "part_indices": [
-69
+76
 ],
 "solids": null,
 "category": "motion",
@@ -4921,7 +5190,7 @@
 1.0,
 0.0,
 0.0,
-7906.41
+7880.94
 ],
 [
 0.0,
@@ -4943,8 +5212,8 @@
 ]
 ],
 "bbox": [
-7775.91,
-7905.91,
+7750.44,
+7880.44,
 -82.0,
 -58.0,
 860.0,
@@ -4964,7 +5233,7 @@
 "step": "F10d",
 "name": "Lift-out wall liner, back lower right",
 "part_indices": [
-72
+79
 ],
 "solids": null,
 "category": "motion",
@@ -4973,7 +5242,7 @@
 1.0,
 0.0,
 0.0,
-7955.41
+7929.94
 ],
 [
 0.0,
@@ -4995,8 +5264,8 @@
 ]
 ],
 "bbox": [
-7955.91,
-8085.91,
+7930.44,
+8060.44,
 -420.0,
 -404.0,
 860.0,
@@ -5016,7 +5285,7 @@
 "step": "F10e",
 "name": "Lift-out wall liner, back upper right",
 "part_indices": [
-70
+77
 ],
 "solids": null,
 "category": "motion",
@@ -5025,7 +5294,7 @@
 1.0,
 0.0,
 0.0,
-7955.41
+7929.94
 ],
 [
 0.0,
@@ -5047,8 +5316,8 @@
 ]
 ],
 "bbox": [
-7955.91,
-8085.91,
+7930.44,
+8060.44,
 -354.0,
 -330.0,
 860.0,
@@ -5068,11 +5337,11 @@
 "step": "F18",
 "name": "Recoater rail with its carriage, carriage block, ball nut and arm (bought and pre-assemble",
 "part_indices": [
-76,
-77,
-78,
-80,
-81
+83,
+84,
+85,
+87,
+88
 ],
 "solids": null,
 "category": "motion",
@@ -5081,7 +5350,7 @@
 1.0,
 0.0,
 0.0,
-8110.21
+8084.74
 ],
 [
 0.0,
@@ -5103,8 +5372,8 @@
 ]
 ],
 "bbox": [
-7975.91,
-8240.21,
+7950.44,
+8214.74,
 353.6,
 395.6,
 872.0,
@@ -5124,7 +5393,7 @@
 "step": "F21",
 "name": "Recoater ball screw",
 "part_indices": [
-79
+86
 ],
 "solids": null,
 "category": "motion",
@@ -5133,7 +5402,7 @@
 0.0,
 0.0,
 -1.0,
-8021.91
+7996.44
 ],
 [
 0.0,
@@ -5155,8 +5424,8 @@
 ]
 ],
 "bbox": [
-7975.91,
-7987.91,
+7950.44,
+7962.44,
 -260.0,
 -248.0,
 872.0,
@@ -5176,7 +5445,7 @@
 "step": "F25c",
 "name": "Recoater servo",
 "part_indices": [
-91
+98
 ],
 "solids": null,
 "category": "motion",
@@ -5185,7 +5454,7 @@
 0.0,
 0.0,
 1.0,
-7965.46
+7939.99
 ],
 [
 0.0,
@@ -5207,8 +5476,8 @@
 ]
 ],
 "bbox": [
-7975.91,
-8057.76,
+7950.44,
+8032.29,
 -158.0,
 -98.9,
 872.0,
@@ -5228,7 +5497,7 @@
 "step": "F45c",
 "name": "Dosing stepper",
 "part_indices": [
-117
+124
 ],
 "solids": null,
 "category": "motion",
@@ -5237,7 +5506,7 @@
 1.0,
 0.0,
 0.0,
-7907.06
+7881.59
 ],
 [
 0.0,
@@ -5259,8 +5528,8 @@
 ]
 ],
 "bbox": [
-7795.91,
-7838.21,
+7770.44,
+7812.74,
 100.89,
 144.0,
 872.0,
@@ -5280,7 +5549,7 @@
 "step": "F45d",
 "name": "Load cell",
 "part_indices": [
-126
+133
 ],
 "solids": null,
 "category": "motion",
@@ -5289,7 +5558,7 @@
 1.0,
 0.0,
 0.0,
-8403.21
+8377.74
 ],
 [
 0.0,
@@ -5311,8 +5580,8 @@
 ]
 ],
 "bbox": [
-8330.21,
-8343.21,
+8304.74,
+8317.74,
 -400.0,
 -388.0,
 872.0,
@@ -5332,7 +5601,7 @@
 "step": "F45d",
 "name": "Reservoir-docked sensor",
 "part_indices": [
-119
+126
 ],
 "solids": null,
 "category": "motion",
@@ -5341,7 +5610,7 @@
 1.0,
 0.0,
 0.0,
-8406.21
+8380.74
 ],
 [
 0.0,
@@ -5363,8 +5632,8 @@
 ]
 ],
 "bbox": [
-8310.21,
-8322.21,
+8284.74,
+8296.74,
 -318.0,
 -288.0,
 905.0,
@@ -5384,7 +5653,7 @@
 "step": "F45e",
 "name": "NFC reader antenna",
 "part_indices": [
-112
+119
 ],
 "solids": null,
 "category": "motion",
@@ -5393,7 +5662,7 @@
 0.0,
 0.0,
 1.0,
-8151.71
+8126.24
 ],
 [
 0.0,
@@ -5415,8 +5684,8 @@
 ]
 ],
 "bbox": [
-8310.21,
-8328.21,
+8284.74,
+8302.74,
 -238.0,
 -219.0,
 905.0,
@@ -5436,7 +5705,7 @@
 "step": "F45f",
 "name": "Side reservoir port",
 "part_indices": [
-118
+125
 ],
 "solids": null,
 "category": "motion",
@@ -5445,7 +5714,7 @@
 0.0,
 0.0,
 1.0,
-8161.21
+8135.74
 ],
 [
 0.0,
@@ -5467,8 +5736,8 @@
 ]
 ],
 "bbox": [
-8310.21,
-8340.21,
+8284.74,
+8314.74,
 -169.0,
 -139.0,
 905.0,
@@ -5488,7 +5757,7 @@
 "step": "F50",
 "name": "Draw-latch strikes on the chamber's side faces",
 "part_indices": [
-143
+157
 ],
 "solids": null,
 "category": "motion",
@@ -5497,7 +5766,7 @@
 1.0,
 0.0,
 0.0,
-8469.21
+8443.74
 ],
 [
 0.0,
@@ -5519,8 +5788,8 @@
 ]
 ],
 "bbox": [
-8310.21,
-8628.21,
+8284.74,
+8602.74,
 -89.0,
 -61.0,
 905.0,
@@ -5540,11 +5809,11 @@
 "step": "F52",
 "name": "Hinge pins",
 "part_indices": [
-140
+147
 ],
 "solids": [
 [
-140,
+147,
 0
 ]
 ],
@@ -5554,7 +5823,7 @@
 0.0,
 0.0,
 1.0,
-8712.71
+8687.24
 ],
 [
 0.0,
@@ -5576,8 +5845,8 @@
 ]
 ],
 "bbox": [
-8698.21,
-8703.21,
+8672.74,
+8677.74,
 -400.0,
 -395.0,
 872.0,
@@ -5597,11 +5866,11 @@
 "step": "F52b",
 "name": "Hinge pins",
 "part_indices": [
-140
+147
 ],
 "solids": [
 [
-140,
+147,
 1
 ]
 ],
@@ -5611,7 +5880,7 @@
 0.0,
 0.0,
 -1.0,
-8688.71
+8663.24
 ],
 [
 0.0,
@@ -5633,8 +5902,8 @@
 ]
 ],
 "bbox": [
-8698.21,
-8703.21,
+8672.74,
+8677.74,
 -305.0,
 -300.0,
 872.0,
@@ -5650,11 +5919,11 @@
 "label": "Hinge pins"
 },
 {
-"key": "P245",
+"key": "P260",
 "step": "",
 "name": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class",
 "part_indices": [
-245
+260
 ],
 "solids": null,
 "category": "motion",
@@ -5663,7 +5932,7 @@
 1.0,
 0.0,
 0.0,
-8155.91
+8130.44
 ],
 [
 0.0,
@@ -5685,8 +5954,8 @@
 ]
 ],
 "bbox": [
-7955.91,
-7997.91,
+7930.44,
+7972.44,
 232.2,
 279.2,
 860.0,
@@ -5702,15 +5971,15 @@
 "label": "Door drive: pneumatic rotary actuator on"
 },
 {
-"key": "P248#1",
+"key": "P264#1",
 "step": "",
 "name": "Draw-latch actuators: 2 x \u00d820 compact air cylinders",
 "part_indices": [
-248
+264
 ],
 "solids": [
 [
-248,
+264,
 0
 ]
 ],
@@ -5720,7 +5989,7 @@
 1.0,
 0.0,
 0.0,
-8121.91
+8096.44
 ],
 [
 0.0,
@@ -5742,8 +6011,8 @@
 ]
 ],
 "bbox": [
-7955.91,
-7975.91,
+7930.44,
+7950.44,
 126.2,
 182.2,
 860.0,
@@ -5759,15 +6028,15 @@
 "label": "Draw-latch actuators: 2 x \u00d820 compact ai"
 },
 {
-"key": "P248#2",
+"key": "P264#2",
 "step": "",
 "name": "Draw-latch actuators: 2 x \u00d820 compact air cylinders",
 "part_indices": [
-248
+264
 ],
 "solids": [
 [
-248,
+264,
 1
 ]
 ],
@@ -5777,7 +6046,7 @@
 1.0,
 0.0,
 0.0,
-7809.91
+7784.44
 ],
 [
 0.0,
@@ -5799,8 +6068,8 @@
 ]
 ],
 "bbox": [
-7955.91,
-7975.91,
+7930.44,
+7950.44,
 20.2,
 76.2,
 860.0,
@@ -5816,11 +6085,11 @@
 "label": "Draw-latch actuators: 2 x \u00d820 compact ai"
 },
 {
-"key": "P249",
+"key": "P265",
 "step": "",
 "name": "Drawer latch wing head, left",
 "part_indices": [
-249
+265
 ],
 "solids": null,
 "category": "motion",
@@ -5829,7 +6098,7 @@
 1.0,
 0.0,
 0.0,
-8396.21
+8370.74
 ],
 [
 0.0,
@@ -5851,8 +6120,8 @@
 ]
 ],
 "bbox": [
-8332.21,
-8358.21,
+8306.74,
+8332.74,
 389.0,
 398.0,
 863.0,
@@ -5868,11 +6137,11 @@
 "label": "Drawer latch wing head, left"
 },
 {
-"key": "P250",
+"key": "P266",
 "step": "",
 "name": "Drawer latch wing head, right",
 "part_indices": [
-250
+266
 ],
 "solids": null,
 "category": "motion",
@@ -5881,7 +6150,7 @@
 1.0,
 0.0,
 0.0,
-8294.21
+8268.74
 ],
 [
 0.0,
@@ -5903,8 +6172,8 @@
 ]
 ],
 "bbox": [
-8332.21,
-8358.21,
+8306.74,
+8332.74,
 286.0,
 295.0,
 863.0,
@@ -5920,11 +6189,11 @@
 "label": "Drawer latch wing head, right"
 },
 {
-"key": "P262",
+"key": "P278",
 "step": "",
 "name": "Z sensor flag",
 "part_indices": [
-262
+278
 ],
 "solids": null,
 "category": "motion",
@@ -5933,7 +6202,7 @@
 1.0,
 0.0,
 0.0,
-8363.21
+8337.74
 ],
 [
 0.0,
@@ -5955,8 +6224,8 @@
 ]
 ],
 "bbox": [
-8332.21,
-8342.21,
+8306.74,
+8316.74,
 185.5,
 192.0,
 863.0,
@@ -5972,11 +6241,11 @@
 "label": "Z sensor flag"
 },
 {
-"key": "P265",
+"key": "P281",
 "step": "",
 "name": "Recoater position magnet",
 "part_indices": [
-265
+281
 ],
 "solids": null,
 "category": "motion",
@@ -5985,7 +6254,7 @@
 1.0,
 0.0,
 0.0,
-8444.21
+8418.74
 ],
 [
 0.0,
@@ -6007,8 +6276,8 @@
 ]
 ],
 "bbox": [
-8332.21,
-8344.21,
+8306.74,
+8318.74,
 88.5,
 91.5,
 863.0,
@@ -6028,7 +6297,7 @@
 "step": "F02b",
 "name": "Zero-point release valve",
 "part_indices": [
-50
+57
 ],
 "solids": null,
 "category": "gas",
@@ -6037,7 +6306,7 @@
 1.0,
 0.0,
 0.0,
-8959.21
+8933.74
 ],
 [
 0.0,
@@ -6059,8 +6328,8 @@
 ]
 ],
 "bbox": [
-8843.21,
-8863.21,
+8817.74,
+8837.74,
 -400.0,
 -356.0,
 872.0,
@@ -6080,7 +6349,7 @@
 "step": "F06b",
 "name": "Zero-point release-air line",
 "part_indices": [
-52
+59
 ],
 "solids": null,
 "category": "gas",
@@ -6089,7 +6358,7 @@
 1.0,
 0.0,
 0.0,
-8885.21
+8859.74
 ],
 [
 0.0,
@@ -6111,8 +6380,8 @@
 ]
 ],
 "bbox": [
-8823.21,
-8947.21,
+8797.74,
+8921.74,
 296.0,
 420.0,
 860.0,
@@ -6128,12 +6397,12 @@
 "label": "Zero-point release-air line"
 },
 {
-"key": "F07",
-"step": "F07",
-"name": "Overflow jar in from the front along its lane and up 8 mm onto its KF-40 port, held by its",
+"key": "F10c",
+"step": "F10c",
+"name": "Wall liner, left, in through the door opening and onto its wall, held by its hanger tab (p",
 "part_indices": [
-43,
-255
+74,
+268
 ],
 "solids": null,
 "category": "gas",
@@ -6142,19 +6411,19 @@
 1.0,
 0.0,
 0.0,
-8780.96
+8957.64
 ],
 [
 0.0,
 0.0,
 1.0,
--136.0
+-282.0
 ],
 [
 0.0,
 -1.0,
 0.0,
-857.75
+957.5
 ],
 [
 0.0,
@@ -6164,28 +6433,29 @@
 ]
 ],
 "bbox": [
-8843.21,
-8908.96,
--265.0,
--161.0,
+8817.74,
+8864.24,
+-266.0,
+-178.0,
 872.0,
-1013.75
+1045.5
 ],
 "support": "nest",
 "side": "A",
 "actor": "A",
-"tool": "gripper",
-"mass_kg": 0.384,
+"tool": "gripper+plate",
+"mass_kg": 0.073,
 "two_arm": false,
 "heavy": false,
-"label": "Overflow jar in from the front along its"
+"label": "Wall liner, left, in through the door op"
 },
 {
-"key": "F08",
-"step": "F08",
-"name": "Overflow clamp",
+"key": "F10f",
+"step": "F10f",
+"name": "Wall liner, right, in through the door opening and onto its wall, held by its hanger tab (",
 "part_indices": [
-44
+75,
+269
 ],
 "solids": null,
 "category": "gas",
@@ -6194,60 +6464,7 @@
 1.0,
 0.0,
 0.0,
-8771.01
-],
-[
-0.0,
-1.0,
-0.0,
-252.0
-],
-[
-0.0,
-0.0,
-1.0,
-951.52
-],
-[
-0.0,
-0.0,
-0.0,
-1.0
-]
-],
-"bbox": [
-8823.21,
-8906.81,
-122.3,
-246.0,
-860.0,
-879.05
-],
-"support": "table",
-"side": "B",
-"actor": "person",
-"tool": "hand",
-"mass_kg": 0.148,
-"two_arm": false,
-"heavy": false,
-"label": "Overflow clamp"
-},
-{
-"key": "F10c",
-"step": "F10c",
-"name": "Wall liner, left, in through the door opening and onto its wall, held by its hanger tab (p",
-"part_indices": [
-67,
-252
-],
-"solids": null,
-"category": "gas",
-"T": [
-[
-1.0,
-0.0,
-0.0,
-9157.11
+8898.34
 ],
 [
 0.0,
@@ -6269,63 +6486,10 @@
 ]
 ],
 "bbox": [
-9017.21,
-9063.71,
+8991.74,
+9038.24,
 -400.0,
 -312.0,
-872.0,
-1045.5
-],
-"support": "nest",
-"side": "A",
-"actor": "A",
-"tool": "gripper+plate",
-"mass_kg": 0.073,
-"two_arm": false,
-"heavy": false,
-"label": "Wall liner, left, in through the door op"
-},
-{
-"key": "F10f",
-"step": "F10f",
-"name": "Wall liner, right, in through the door opening and onto its wall, held by its hanger tab (",
-"part_indices": [
-68,
-253
-],
-"solids": null,
-"category": "gas",
-"T": [
-[
-1.0,
-0.0,
-0.0,
-8923.81
-],
-[
-0.0,
-0.0,
-1.0,
--238.0
-],
-[
-0.0,
--1.0,
-0.0,
-957.5
-],
-[
-0.0,
-0.0,
-0.0,
-1.0
-]
-],
-"bbox": [
-9017.21,
-9063.71,
--222.0,
--134.0,
 872.0,
 1045.5
 ],
@@ -6343,9 +6507,9 @@
 "step": "F16",
 "name": "Vacuum-port adapter (KF-25 stub welded in) with its 2-024 O-ring onto the right wall's two",
 "part_indices": [
-63,
-64,
-65
+70,
+71,
+72
 ],
 "solids": null,
 "category": "gas",
@@ -6354,13 +6518,13 @@
 0.0,
 0.0,
 -1.0,
-8921.21
+8895.74
 ],
 [
 0.0,
 1.0,
 0.0,
--62.0
+-80.0
 ],
 [
 1.0,
@@ -6376,10 +6540,10 @@
 ]
 ],
 "bbox": [
-8823.21,
-8879.21,
--90.0,
--34.0,
+8797.74,
+8853.74,
+-108.0,
+-52.0,
 905.0,
 923.0
 ],
@@ -6397,7 +6561,7 @@
 "step": "F57",
 "name": "Fold mirror",
 "part_indices": [
-154
+168
 ],
 "solids": null,
 "category": "gas",
@@ -6406,13 +6570,13 @@
 1.0,
 0.0,
 0.0,
-9329.66
+9167.69
 ],
 [
 0.0,
 1.0,
 0.0,
--473.8
+-295.8
 ],
 [
 0.0,
@@ -6428,10 +6592,10 @@
 ]
 ],
 "bbox": [
-9153.71,
-9195.61,
--400.0,
--358.1,
+8991.74,
+9033.64,
+-222.0,
+-180.1,
 872.0,
 927.95
 ],
@@ -6445,11 +6609,11 @@
 "label": "Fold mirror"
 },
 {
-"key": "P161",
+"key": "P175",
 "step": "",
 "name": "Dry scroll pump",
 "part_indices": [
-161
+175
 ],
 "solids": null,
 "category": "gas",
@@ -6497,11 +6661,11 @@
 "label": "Dry scroll pump"
 },
 {
-"key": "P162",
+"key": "P176",
 "step": "",
 "name": "Pump inlet",
 "part_indices": [
-162
+176
 ],
 "solids": null,
 "category": "gas",
@@ -6549,11 +6713,11 @@
 "label": "Pump inlet"
 },
 {
-"key": "P163",
+"key": "P177",
 "step": "",
 "name": "Sealed cyclone + HEPA housing",
 "part_indices": [
-163
+177
 ],
 "solids": null,
 "category": "gas",
@@ -6601,11 +6765,11 @@
 "label": "Sealed cyclone + HEPA housing"
 },
 {
-"key": "P164",
+"key": "P178",
 "step": "",
 "name": "Filter inlet",
 "part_indices": [
-164
+178
 ],
 "solids": null,
 "category": "gas",
@@ -6653,11 +6817,11 @@
 "label": "Filter inlet"
 },
 {
-"key": "P165",
+"key": "P179",
 "step": "",
 "name": "Filter outlet",
 "part_indices": [
-165
+179
 ],
 "solids": null,
 "category": "gas",
@@ -6705,11 +6869,11 @@
 "label": "Filter outlet"
 },
 {
-"key": "P166",
+"key": "P180",
 "step": "",
 "name": "Sealed side-channel blower",
 "part_indices": [
-166
+180
 ],
 "solids": null,
 "category": "gas",
@@ -6757,11 +6921,11 @@
 "label": "Sealed side-channel blower"
 },
 {
-"key": "P167",
+"key": "P181",
 "step": "",
 "name": "Blower inlet",
 "part_indices": [
-167
+181
 ],
 "solids": null,
 "category": "gas",
@@ -6809,11 +6973,11 @@
 "label": "Blower inlet"
 },
 {
-"key": "P168",
+"key": "P182",
 "step": "",
 "name": "Blower outlet",
 "part_indices": [
-168
+182
 ],
 "solids": null,
 "category": "gas",
@@ -6861,11 +7025,11 @@
 "label": "Blower outlet"
 },
 {
-"key": "P169",
+"key": "P183",
 "step": "",
 "name": "Trace O2 analyzer + dew-point transmitter",
 "part_indices": [
-169
+183
 ],
 "solids": null,
 "category": "gas",
@@ -6913,11 +7077,11 @@
 "label": "Trace O2 analyzer + dew-point transmitte"
 },
 {
-"key": "P170",
+"key": "P184",
 "step": "",
 "name": "Argon solenoid manifold",
 "part_indices": [
-170
+184
 ],
 "solids": null,
 "category": "gas",
@@ -6965,11 +7129,11 @@
 "label": "Argon solenoid manifold"
 },
 {
-"key": "P171",
+"key": "P185",
 "step": "",
 "name": "Argon pressure regulator + flowmeter",
 "part_indices": [
-171
+185
 ],
 "solids": null,
 "category": "gas",
@@ -7017,11 +7181,11 @@
 "label": "Argon pressure regulator + flowmeter"
 },
 {
-"key": "P172",
+"key": "P186",
 "step": "",
 "name": "Vacuum line Pirani tee",
 "part_indices": [
-172
+186
 ],
 "solids": null,
 "category": "gas",
@@ -7030,13 +7194,13 @@
 1.0,
 0.0,
 0.0,
-8855.51
+8519.54
 ],
 [
 0.0,
 1.0,
 0.0,
-380.06
+206.06
 ],
 [
 0.0,
@@ -7052,10 +7216,10 @@
 ]
 ],
 "bbox": [
-9153.71,
-9229.91,
-360.12,
-400.0,
+8817.74,
+8893.94,
+186.12,
+226.0,
 872.0,
 930.04
 ],
@@ -7069,11 +7233,11 @@
 "label": "Vacuum line Pirani tee"
 },
 {
-"key": "P173",
+"key": "P187",
 "step": "",
 "name": "Vacuum line Pirani reducer",
 "part_indices": [
-173
+187
 ],
 "solids": null,
 "category": "gas",
@@ -7082,13 +7246,13 @@
 1.0,
 0.0,
 0.0,
-8506.91
+8481.44
 ],
 [
 0.0,
 1.0,
 0.0,
-52.3
+96.12
 ],
 [
 0.0,
@@ -7104,10 +7268,10 @@
 ]
 ],
 "bbox": [
-8823.21,
-8863.21,
-32.3,
-72.3,
+8797.74,
+8837.74,
+76.12,
+116.12,
 860.0,
 891.0
 ],
@@ -7121,11 +7285,11 @@
 "label": "Vacuum line Pirani reducer"
 },
 {
-"key": "P174",
+"key": "P188",
 "step": "",
 "name": "Pirani transmitter Vacuum Research 902377 on the vacuum line",
 "part_indices": [
-174
+188
 ],
 "solids": null,
 "category": "gas",
@@ -7134,7 +7298,7 @@
 1.0,
 0.0,
 0.0,
-8698.41
+8672.94
 ],
 [
 0.0,
@@ -7156,8 +7320,8 @@
 ]
 ],
 "bbox": [
-9017.21,
-9052.21,
+8991.74,
+9026.74,
 365.0,
 400.0,
 872.0,
@@ -7173,11 +7337,11 @@
 "label": "Pirani transmitter Vacuum Research 90237"
 },
 {
-"key": "P175",
+"key": "P189",
 "step": "",
 "name": "Vacuum line Pirani tee clamp",
 "part_indices": [
-175
+189
 ],
 "solids": null,
 "category": "gas",
@@ -7186,7 +7350,7 @@
 1.0,
 0.0,
 0.0,
-8727.51
+8702.04
 ],
 [
 0.0,
@@ -7208,8 +7372,8 @@
 ]
 ],
 "bbox": [
-9017.21,
-9034.21,
+8991.74,
+9008.74,
 211.32,
 275.0,
 872.0,
@@ -7225,11 +7389,11 @@
 "label": "Vacuum line Pirani tee clamp"
 },
 {
-"key": "P176",
+"key": "P190",
 "step": "",
 "name": "Vacuum line Pirani tee clamp",
 "part_indices": [
-176
+190
 ],
 "solids": null,
 "category": "gas",
@@ -7238,13 +7402,13 @@
 1.0,
 0.0,
 0.0,
-8651.31
+8762.34
 ],
 [
 0.0,
 1.0,
 0.0,
-93.73
+-363.91
 ],
 [
 0.0,
@@ -7260,15 +7424,15 @@
 ]
 ],
 "bbox": [
-9017.21,
-9034.21,
-57.64,
-121.32,
+9128.24,
+9145.24,
+-400.0,
+-336.32,
 872.0,
 949.15
 ],
 "support": "nest",
-"side": "B",
+"side": "A",
 "actor": "",
 "tool": "",
 "mass_kg": 0.05,
@@ -7277,11 +7441,11 @@
 "label": "Vacuum line Pirani tee clamp"
 },
 {
-"key": "P177",
+"key": "P191",
 "step": "",
 "name": "Vacuum isolation valve",
 "part_indices": [
-177
+191
 ],
 "solids": null,
 "category": "gas",
@@ -7290,13 +7454,13 @@
 1.0,
 0.0,
 0.0,
-9055.79
+9030.32
 ],
 [
 0.0,
 1.0,
 0.0,
--232.01
+370.69
 ],
 [
 0.0,
@@ -7312,15 +7476,15 @@
 ]
 ],
 "bbox": [
-9153.71,
-9353.99,
--268.1,
--202.7,
+9128.24,
+9328.52,
+334.6,
+400.0,
 872.0,
 996.19
 ],
 "support": "nest",
-"side": "A",
+"side": "B",
 "actor": "",
 "tool": "",
 "mass_kg": 1.775,
@@ -7329,11 +7493,11 @@
 "label": "Vacuum isolation valve"
 },
 {
-"key": "P178",
+"key": "P192",
 "step": "",
 "name": "Gas-loop + vacuum hoses",
 "part_indices": [
-178
+192
 ],
 "solids": null,
 "category": "gas",
@@ -7342,13 +7506,13 @@
 1.0,
 0.0,
 0.0,
-9586.99
+9561.52
 ],
 [
 0.0,
 1.0,
 0.0,
-257.0
+-257.0
 ],
 [
 0.0,
@@ -7364,15 +7528,15 @@
 ]
 ],
 "bbox": [
-9423.99,
-9749.99,
-94.0,
-420.0,
+9398.52,
+9724.52,
+-420.0,
+-94.0,
 860.0,
 971.8
 ],
 "support": "table",
-"side": "B",
+"side": "A",
 "actor": "",
 "tool": "",
 "mass_kg": 3.0,
@@ -7381,11 +7545,11 @@
 "label": "Gas-loop + vacuum hoses"
 },
 {
-"key": "P179",
+"key": "P193",
 "step": "",
 "name": "Argon line",
 "part_indices": [
-179
+193
 ],
 "solids": null,
 "category": "gas",
@@ -7394,13 +7558,13 @@
 1.0,
 0.0,
 0.0,
-9537.19
+9221.44
 ],
 [
 0.0,
 1.0,
 0.0,
--306.8
+151.4
 ],
 [
 0.0,
@@ -7416,15 +7580,15 @@
 ]
 ],
 "bbox": [
-9423.99,
-9650.39,
--420.0,
--193.6,
+9108.24,
+9334.64,
+38.2,
+264.6,
 860.0,
 887.52
 ],
 "support": "table",
-"side": "A",
+"side": "B",
 "actor": "",
 "tool": "",
 "mass_kg": 0.223,
@@ -7433,11 +7597,11 @@
 "label": "Argon line"
 },
 {
-"key": "P180",
+"key": "P194",
 "step": "",
 "name": "O2 sample line",
 "part_indices": [
-180
+194
 ],
 "solids": null,
 "category": "gas",
@@ -7446,13 +7610,13 @@
 1.0,
 0.0,
 0.0,
-9913.19
+9511.72
 ],
 [
 0.0,
 1.0,
 0.0,
--306.8
+306.8
 ],
 [
 0.0,
@@ -7468,15 +7632,15 @@
 ]
 ],
 "bbox": [
-9799.99,
-10026.39,
--420.0,
--193.6,
+9398.52,
+9624.92,
+193.6,
+420.0,
 860.0,
 887.52
 ],
 "support": "table",
-"side": "A",
+"side": "B",
 "actor": "",
 "tool": "",
 "mass_kg": 0.101,
@@ -7485,11 +7649,11 @@
 "label": "O2 sample line"
 },
 {
-"key": "P194",
+"key": "P208",
 "step": "",
 "name": "Chilled-water supply + return to the laser",
 "part_indices": [
-194
+208
 ],
 "solids": null,
 "category": "gas",
@@ -7537,11 +7701,11 @@
 "label": "Chilled-water supply + return to the las"
 },
 {
-"key": "P195",
+"key": "P209",
 "step": "",
 "name": "Argon supply from the dock",
 "part_indices": [
-195
+209
 ],
 "solids": null,
 "category": "gas",
@@ -7589,11 +7753,11 @@
 "label": "Argon supply from the dock"
 },
 {
-"key": "P196",
+"key": "P210",
 "step": "",
 "name": "Pump exhaust to the dock",
 "part_indices": [
-196
+210
 ],
 "solids": null,
 "category": "gas",
@@ -7641,11 +7805,11 @@
 "label": "Pump exhaust to the dock"
 },
 {
-"key": "P259",
+"key": "P275",
 "step": "",
 "name": "PB1 filter fan Fandis FF12D24UN",
 "part_indices": [
-259
+275
 ],
 "solids": null,
 "category": "gas",
@@ -7693,11 +7857,11 @@
 "label": "PB1 filter fan Fandis FF12D24UN"
 },
 {
-"key": "P273",
+"key": "P289",
 "step": "",
 "name": "E-stop enclosure, front of the gas module's O2 box",
 "part_indices": [
-273
+289
 ],
 "solids": null,
 "category": "gas",
@@ -7745,11 +7909,11 @@
 "label": "E-stop enclosure, front of the gas modul"
 },
 {
-"key": "P274",
+"key": "P290",
 "step": "",
 "name": "E-stops IDEC XW1E-BV402M-R, front of the gas module's O2 box",
 "part_indices": [
-274
+290
 ],
 "solids": null,
 "category": "gas",
@@ -7801,7 +7965,7 @@
 "step": "F36",
 "name": "\u00d82 in. fused-silica window, 9.53 mm, AR 1064",
 "part_indices": [
-95
+102
 ],
 "solids": null,
 "category": "optics",
@@ -7810,7 +7974,7 @@
 1.0,
 0.0,
 0.0,
-10151.79
+9849.92
 ],
 [
 0.0,
@@ -7832,8 +7996,8 @@
 ]
 ],
 "bbox": [
-10126.39,
-10177.19,
+9824.52,
+9875.32,
 -420.0,
 -369.2,
 905.0,
@@ -7853,7 +8017,7 @@
 "step": "F48b",
 "name": "Camera window",
 "part_indices": [
-129
+136
 ],
 "solids": null,
 "category": "optics",
@@ -7862,7 +8026,7 @@
 0.88,
 0.07,
 -0.46,
-10163.45
+9861.58
 ],
 [
 0.07,
@@ -7884,8 +8048,8 @@
 ]
 ],
 "bbox": [
-10148.39,
-10178.8,
+9846.52,
+9876.92,
 -297.2,
 -266.83,
 863.0,
@@ -7905,9 +8069,9 @@
 "step": "F53",
 "name": "f-theta lens threaded into its adapter ring over its 3 mm shim stack, under the bridge (on",
 "part_indices": [
-147,
-148,
-149
+161,
+162,
+163
 ],
 "solids": null,
 "category": "optics",
@@ -7916,7 +8080,7 @@
 1.0,
 0.0,
 0.0,
-10184.39
+9882.52
 ],
 [
 0.0,
@@ -7938,8 +8102,8 @@
 ]
 ],
 "bbox": [
-10129.39,
-10239.39,
+9827.52,
+9937.52,
 307.0,
 417.0,
 860.0,
@@ -7959,7 +8123,7 @@
 "step": "F56b",
 "name": "2-axis galvo scan head",
 "part_indices": [
-150
+164
 ],
 "solids": null,
 "category": "optics",
@@ -7968,7 +8132,7 @@
 1.0,
 0.0,
 0.0,
-10183.54
+9881.67
 ],
 [
 0.0,
@@ -7990,8 +8154,8 @@
 ]
 ],
 "bbox": [
-10126.39,
-10281.39,
+9824.52,
+9979.52,
 -194.83,
 -64.83,
 860.0,
@@ -8011,7 +8175,7 @@
 "step": "F57",
 "name": "Coaxial-monitoring dichroic",
 "part_indices": [
-153
+167
 ],
 "solids": null,
 "category": "optics",
@@ -8020,7 +8184,7 @@
 1.0,
 0.0,
 0.0,
-10527.34
+10225.47
 ],
 [
 0.0,
@@ -8042,8 +8206,8 @@
 ]
 ],
 "bbox": [
-10351.39,
-10393.29,
+10049.52,
+10091.42,
 -400.0,
 -358.1,
 872.0,
@@ -8063,7 +8227,7 @@
 "step": "F57",
 "name": "Safety shutter + beam dump",
 "part_indices": [
-155
+169
 ],
 "solids": null,
 "category": "optics",
@@ -8072,7 +8236,7 @@
 1.0,
 0.0,
 0.0,
-10518.39
+10216.52
 ],
 [
 0.0,
@@ -8094,8 +8258,8 @@
 ]
 ],
 "bbox": [
-10331.39,
-10395.39,
+10029.52,
+10093.52,
 -288.1,
 -228.1,
 860.0,
@@ -8115,7 +8279,7 @@
 "step": "F57",
 "name": "Collimator",
 "part_indices": [
-157
+171
 ],
 "solids": null,
 "category": "optics",
@@ -8124,7 +8288,7 @@
 1.0,
 0.0,
 0.0,
-10718.34
+10416.47
 ],
 [
 0.0,
@@ -8146,8 +8310,8 @@
 ]
 ],
 "bbox": [
-10331.39,
-10537.39,
+10029.52,
+10235.52,
 -178.1,
 -138.1,
 860.0,
@@ -8167,7 +8331,7 @@
 "step": "F58",
 "name": "Process fiber",
 "part_indices": [
-158
+172
 ],
 "solids": null,
 "category": "optics",
@@ -8176,7 +8340,7 @@
 1.0,
 0.0,
 0.0,
-10445.39
+10143.52
 ],
 [
 0.0,
@@ -8198,8 +8362,8 @@
 ]
 ],
 "bbox": [
-10331.39,
-10559.39,
+10029.52,
+10257.52,
 192.0,
 420.0,
 860.0,
@@ -8267,11 +8431,11 @@
 "label": "Fiber laser source, 500 W single-mode, I"
 },
 {
-"key": "P184",
+"key": "P198",
 "step": "",
 "name": "OD 7+ viewing window",
 "part_indices": [
-184
+198
 ],
 "solids": null,
 "category": "optics",
@@ -8280,7 +8444,7 @@
 1.0,
 0.0,
 0.0,
-10651.39
+10349.52
 ],
 [
 0.0,
@@ -8302,8 +8466,8 @@
 ]
 ],
 "bbox": [
-10351.39,
-10811.39,
+10049.52,
+10509.52,
 120.0,
 122.0,
 872.0,
@@ -8332,7 +8496,7 @@
 -1.0,
 0.0,
 0.0,
-10947.09
+10645.22
 ],
 [
 0.0,
@@ -8354,8 +8518,8 @@
 ]
 ],
 "bbox": [
-10931.39,
-10956.44,
+10629.52,
+10654.57,
 -420.0,
 -392.0,
 905.0,
@@ -8384,7 +8548,7 @@
 -1.0,
 0.0,
 0.0,
-10935.4
+10633.52
 ],
 [
 0.0,
@@ -8406,8 +8570,8 @@
 ]
 ],
 "bbox": [
-10931.39,
-10935.91,
+10629.52,
+10634.03,
 -342.0,
 -313.84,
 905.0,
@@ -8427,7 +8591,7 @@
 "step": "C09",
 "name": "Module-present sensor",
 "part_indices": [
-75
+82
 ],
 "solids": null,
 "category": "elec",
@@ -8436,7 +8600,7 @@
 1.0,
 0.0,
 0.0,
-11010.97
+10709.09
 ],
 [
 0.0,
@@ -8458,8 +8622,8 @@
 ]
 ],
 "bbox": [
-10931.39,
-10963.69,
+10629.52,
+10661.81,
 -263.84,
 -242.3,
 905.0,
@@ -8479,11 +8643,11 @@
 "step": "C09d",
 "name": "Zero-point clamping modules",
 "part_indices": [
-47
+54
 ],
 "solids": [
 [
-47,
+54,
 0
 ]
 ],
@@ -8493,7 +8657,7 @@
 1.0,
 0.0,
 0.0,
-10875.39
+10573.52
 ],
 [
 0.0,
@@ -8515,8 +8679,8 @@
 ]
 ],
 "bbox": [
-10931.39,
-11019.39,
+10629.52,
+10717.52,
 -192.3,
 -104.3,
 860.0,
@@ -8536,11 +8700,11 @@
 "step": "C09d",
 "name": "Zero-point clamping modules",
 "part_indices": [
-47
+54
 ],
 "solids": [
 [
-47,
+54,
 1
 ]
 ],
@@ -8550,7 +8714,7 @@
 1.0,
 0.0,
 0.0,
-11215.39
+10913.52
 ],
 [
 0.0,
@@ -8572,8 +8736,8 @@
 ]
 ],
 "bbox": [
-11069.39,
-11157.39,
+10767.52,
+10855.52,
 -420.0,
 -332.0,
 860.0,
@@ -8593,7 +8757,7 @@
 "step": "C09e",
 "name": "Zero-point push-in fittings",
 "part_indices": [
-51
+58
 ],
 "solids": null,
 "category": "elec",
@@ -8602,7 +8766,7 @@
 1.0,
 0.0,
 0.0,
-11175.89
+10874.02
 ],
 [
 0.0,
@@ -8624,8 +8788,8 @@
 ]
 ],
 "bbox": [
-11069.39,
-11280.39,
+10767.52,
+10978.52,
 342.0,
 420.0,
 860.0,
@@ -8643,10 +8807,10 @@
 {
 "key": "C15b",
 "step": "C15b",
-"name": "Overflow-jar sensor on its bracket, and the bracket's two M4 x 10, onto the front-right le",
+"name": "Overflow-bin sensor on its bracket, and the bracket's two M4 x 10, onto the front-right le",
 "part_indices": [
-45,
-46
+52,
+53
 ],
 "solids": null,
 "category": "elec",
@@ -8655,19 +8819,19 @@
 1.0,
 0.0,
 0.0,
-10825.64
+10502.02
 ],
 [
 0.0,
 1.0,
 0.0,
-435.0
+441.0
 ],
 [
 0.0,
 0.0,
 1.0,
-985.0
+915.0
 ],
 [
 0.0,
@@ -8677,28 +8841,35 @@
 ]
 ],
 "bbox": [
-10953.39,
-10983.39,
-360.0,
-395.0,
-863.0,
-887.0
+10629.52,
+10659.52,
+366.0,
+417.0,
+860.0,
+884.0
 ],
-"support": "tray",
+"support": "table",
 "side": "B",
 "actor": "person",
 "tool": "hand",
-"mass_kg": 0.032,
+"mass_kg": 0.036,
 "two_arm": false,
 "heavy": false,
-"label": "Overflow-jar sensor on its bracket, and "
+"label": "Overflow-bin sensor on its bracket, and "
 },
 {
-"key": "F11",
-"step": "F11",
-"name": "Layer-light LED bar",
+"key": "C15e",
+"step": "C15e",
+"name": "Two cam shafts (cranks welded on, grips pushed on at the bench) in from the chamber's fron",
 "part_indices": [
-66
+42,
+43,
+44,
+45,
+46,
+47,
+48,
+49
 ],
 "solids": null,
 "category": "elec",
@@ -8707,7 +8878,59 @@
 1.0,
 0.0,
 0.0,
-10943.39
+10553.52
+],
+[
+0.0,
+1.0,
+0.0,
+233.0
+],
+[
+0.0,
+0.0,
+1.0,
+916.15
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+10629.52,
+10680.52,
+65.0,
+313.0,
+860.0,
+871.15
+],
+"support": "table",
+"side": "B",
+"actor": "person",
+"tool": "hand",
+"mass_kg": 0.098,
+"two_arm": false,
+"heavy": false,
+"label": "Two cam shafts (cranks welded on, grips "
+},
+{
+"key": "F11",
+"step": "F11",
+"name": "Layer-light LED bar",
+"part_indices": [
+73
+],
+"solids": null,
+"category": "elec",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+10641.52
 ],
 [
 0.0,
@@ -8729,8 +8952,8 @@
 ]
 ],
 "bbox": [
-11069.39,
-11077.39,
+10767.52,
+10775.52,
 -282.0,
 -192.0,
 860.0,
@@ -8750,8 +8973,8 @@
 "step": "F12",
 "name": "Through-beam fibre heads with their 2-010 O-rings, threaded into the side walls from outsi",
 "part_indices": [
-73,
-74
+80,
+81
 ],
 "solids": null,
 "category": "elec",
@@ -8760,13 +8983,13 @@
 1.0,
 0.0,
 0.0,
-11247.39
+10945.52
 ],
 [
 0.0,
 1.0,
 0.0,
-285.5
+-135.5
 ],
 [
 0.0,
@@ -8782,15 +9005,15 @@
 ]
 ],
 "bbox": [
-11069.39,
-11425.39,
-279.0,
-292.0,
+10767.52,
+11123.52,
+-142.0,
+-129.0,
 860.0,
 873.0
 ],
 "support": "table",
-"side": "B",
+"side": "A",
 "actor": "person",
 "tool": "hand",
 "mass_kg": 0.03,
@@ -8803,7 +9026,7 @@
 "step": "F41",
 "name": "Drawer-closed sensor",
 "part_indices": [
-106
+113
 ],
 "solids": null,
 "category": "elec",
@@ -8812,7 +9035,7 @@
 1.0,
 0.0,
 0.0,
-10865.39
+10563.52
 ],
 [
 0.0,
@@ -8834,8 +9057,8 @@
 ]
 ],
 "bbox": [
-10931.39,
-10961.39,
+10629.52,
+10659.52,
 -54.3,
 -42.3,
 905.0,
@@ -8855,7 +9078,7 @@
 "step": "F45b",
 "name": "Roller drive coupling",
 "part_indices": [
-116
+123
 ],
 "solids": null,
 "category": "elec",
@@ -8864,13 +9087,13 @@
 1.0,
 0.0,
 0.0,
-11027.39
+10863.52
 ],
 [
 0.0,
 0.0,
 -1.0,
-443.0
+450.0
 ],
 [
 0.0,
@@ -8886,10 +9109,10 @@
 ]
 ],
 "bbox": [
-10931.39,
-10943.39,
-273.0,
-285.0,
+10767.52,
+10779.52,
+280.0,
+292.0,
 905.0,
 938.0
 ],
@@ -8907,7 +9130,7 @@
 "step": "F48c",
 "name": "Layer camera",
 "part_indices": [
-133
+140
 ],
 "solids": null,
 "category": "elec",
@@ -8916,13 +9139,13 @@
 0.88,
 0.07,
 -0.46,
-11127.48
+11231.6
 ],
 [
 0.07,
 0.96,
 0.28,
--89.05
+-367.05
 ],
 [
 0.46,
@@ -8938,10 +9161,10 @@
 ]
 ],
 "bbox": [
-11089.39,
-11168.19,
--122.0,
--57.82,
+11193.52,
+11272.32,
+-400.0,
+-335.82,
 872.0,
 960.58
 ],
@@ -8959,7 +9182,7 @@
 "step": "F57",
 "name": "Coaxial photodiode chain",
 "part_indices": [
-156
+170
 ],
 "solids": null,
 "category": "elec",
@@ -8968,13 +9191,13 @@
 1.0,
 0.0,
 0.0,
-11728.74
+11426.87
 ],
 [
 0.0,
 1.0,
 0.0,
--359.2
+-205.02
 ],
 [
 0.0,
@@ -8990,10 +9213,10 @@
 ]
 ],
 "bbox": [
-11475.39,
-11552.79,
--420.0,
--348.9,
+11173.52,
+11250.92,
+-265.82,
+-194.72,
 860.0,
 920.4
 ],
@@ -9163,11 +9386,353 @@
 "label": "DIN-rail drawer: 24 V supply, safety rel"
 },
 {
-"key": "P186",
+"key": "P149#1",
 "step": "",
-"name": "Guard-locking door switch",
+"name": "Door balance shaft, right",
 "part_indices": [
-186
+149
+],
+"solids": [
+[
+149,
+0
+]
+],
+"category": "elec",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+10637.52
+],
+[
+0.0,
+1.0,
+0.0,
+350.5
+],
+[
+0.0,
+0.0,
+1.0,
+883.5
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+10767.52,
+10814.02,
+207.0,
+230.0,
+860.0,
+883.0
+],
+"support": "table",
+"side": "B",
+"actor": "",
+"tool": "",
+"mass_kg": 0.088,
+"two_arm": false,
+"heavy": false,
+"label": "Door balance shaft, right"
+},
+{
+"key": "P149#2",
+"step": "",
+"name": "Door balance shaft, right",
+"part_indices": [
+149
+],
+"solids": [
+[
+149,
+1
+]
+],
+"category": "elec",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+10943.92
+],
+[
+0.0,
+1.0,
+0.0,
+255.5
+],
+[
+0.0,
+0.0,
+1.0,
+886.5
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+10789.52,
+10813.92,
+112.0,
+135.0,
+863.0,
+886.0
+],
+"support": "tray",
+"side": "B",
+"actor": "",
+"tool": "",
+"mass_kg": 0.088,
+"two_arm": false,
+"heavy": false,
+"label": "Door balance shaft, right"
+},
+{
+"key": "P150#1",
+"step": "",
+"name": "Door balance springs",
+"part_indices": [
+150
+],
+"solids": [
+[
+150,
+0
+]
+],
+"category": "elec",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+11064.52
+],
+[
+0.0,
+1.0,
+0.0,
+513.75
+],
+[
+0.0,
+0.0,
+1.0,
+891.25
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+11195.52,
+11219.52,
+365.5,
+398.0,
+863.0,
+895.5
+],
+"support": "tray",
+"side": "B",
+"actor": "",
+"tool": "",
+"mass_kg": 0.03,
+"two_arm": false,
+"heavy": false,
+"label": "Door balance springs"
+},
+{
+"key": "P150#2",
+"step": "",
+"name": "Door balance springs",
+"part_indices": [
+150
+],
+"solids": [
+[
+150,
+1
+]
+],
+"category": "elec",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+11350.52
+],
+[
+0.0,
+1.0,
+0.0,
+387.25
+],
+[
+0.0,
+0.0,
+1.0,
+891.25
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+11195.52,
+11219.52,
+239.0,
+271.5,
+863.0,
+895.5
+],
+"support": "tray",
+"side": "B",
+"actor": "",
+"tool": "",
+"mass_kg": 0.03,
+"two_arm": false,
+"heavy": false,
+"label": "Door balance springs"
+},
+{
+"key": "P151#1",
+"step": "",
+"name": "Door balance spring covers",
+"part_indices": [
+151
+],
+"solids": [
+[
+151,
+0
+]
+],
+"category": "elec",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+11064.52
+],
+[
+0.0,
+1.0,
+0.0,
+258.5
+],
+[
+0.0,
+0.0,
+1.0,
+893.5
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+11195.52,
+11220.52,
+108.0,
+145.0,
+863.0,
+900.0
+],
+"support": "tray",
+"side": "B",
+"actor": "",
+"tool": "",
+"mass_kg": 0.022,
+"two_arm": false,
+"heavy": false,
+"label": "Door balance spring covers"
+},
+{
+"key": "P151#2",
+"step": "",
+"name": "Door balance spring covers",
+"part_indices": [
+151
+],
+"solids": [
+[
+151,
+1
+]
+],
+"category": "elec",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+11350.72
+],
+[
+0.0,
+1.0,
+0.0,
+27.78
+],
+[
+0.0,
+0.0,
+1.0,
+893.5
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+11195.52,
+11219.72,
+-122.72,
+-85.72,
+863.0,
+900.0
+],
+"support": "tray",
+"side": "A",
+"actor": "",
+"tool": "",
+"mass_kg": 0.022,
+"two_arm": false,
+"heavy": false,
+"label": "Door balance spring covers"
+},
+{
+"key": "P153",
+"step": "",
+"name": "Door friction facings",
+"part_indices": [
+153
 ],
 "solids": null,
 "category": "elec",
@@ -9176,13 +9741,117 @@
 1.0,
 0.0,
 0.0,
-10770.39
+11209.82
 ],
 [
 0.0,
 1.0,
 0.0,
-482.5
+519.0
+],
+[
+0.0,
+0.0,
+1.0,
+886.0
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+11364.32,
+11376.32,
+376.0,
+398.0,
+863.0,
+885.0
+],
+"support": "tray",
+"side": "B",
+"actor": "",
+"tool": "",
+"mass_kg": 0.002,
+"two_arm": false,
+"heavy": false,
+"label": "Door friction facings"
+},
+{
+"key": "P154",
+"step": "",
+"name": "Door friction pack: steel washer, 2 disc springs",
+"part_indices": [
+154
+],
+"solids": null,
+"category": "elec",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+11197.72
+],
+[
+0.0,
+1.0,
+0.0,
+-253.5
+],
+[
+0.0,
+0.0,
+1.0,
+887.5
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+11364.32,
+11373.72,
+-398.0,
+-373.0,
+863.0,
+888.0
+],
+"support": "tray",
+"side": "A",
+"actor": "",
+"tool": "",
+"mass_kg": 0.015,
+"two_arm": false,
+"heavy": false,
+"label": "Door friction pack: steel washer, 2 disc"
+},
+{
+"key": "P200",
+"step": "",
+"name": "Guard-locking door switch",
+"part_indices": [
+200
+],
+"solids": null,
+"category": "elec",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+11181.32
+],
+[
+0.0,
+1.0,
+0.0,
+563.5
 ],
 [
 0.0,
@@ -9198,10 +9867,10 @@
 ]
 ],
 "bbox": [
-10951.39,
-10970.39,
-186.0,
-203.0,
+11362.32,
+11381.32,
+267.0,
+284.0,
 872.0,
 962.0
 ],
@@ -9215,11 +9884,11 @@
 "label": "Guard-locking door switch"
 },
 {
-"key": "P188",
+"key": "P202",
 "step": "",
 "name": "E-stop",
 "part_indices": [
-188
+202
 ],
 "solids": null,
 "category": "elec",
@@ -9267,11 +9936,11 @@
 "label": "E-stop"
 },
 {
-"key": "P189",
+"key": "P203",
 "step": "",
 "name": "Key switch",
 "part_indices": [
-189
+203
 ],
 "solids": null,
 "category": "elec",
@@ -9319,11 +9988,11 @@
 "label": "Key switch"
 },
 {
-"key": "P190",
+"key": "P204",
 "step": "",
 "name": "Emission indicator",
 "part_indices": [
-190
+204
 ],
 "solids": null,
 "category": "elec",
@@ -9371,11 +10040,11 @@
 "label": "Emission indicator"
 },
 {
-"key": "P191",
+"key": "P205",
 "step": "",
 "name": "Reset button",
 "part_indices": [
-191
+205
 ],
 "solids": null,
 "category": "elec",
@@ -9423,11 +10092,11 @@
 "label": "Reset button"
 },
 {
-"key": "P192",
+"key": "P206",
 "step": "",
 "name": "Tray dock",
 "part_indices": [
-192
+206
 ],
 "solids": null,
 "category": "elec",
@@ -9475,11 +10144,63 @@
 "label": "Tray dock"
 },
 {
-"key": "P256",
+"key": "P263",
+"step": "",
+"name": "Door drive shaft",
+"part_indices": [
+263
+],
+"solids": null,
+"category": "elec",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+10947.52
+],
+[
+0.0,
+1.0,
+0.0,
+78.0
+],
+[
+0.0,
+0.0,
+1.0,
+878.0
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+10789.52,
+10823.52,
+-57.0,
+-51.0,
+863.0,
+869.0
+],
+"support": "tray",
+"side": "A",
+"actor": "",
+"tool": "",
+"mass_kg": 0.008,
+"two_arm": false,
+"heavy": false,
+"label": "Door drive shaft"
+},
+{
+"key": "P272",
 "step": "",
 "name": "Power box PB1: main disconnect Q0, branch breakers Q1-Q4, KM0-KM2, K1/K2, SSR and the DC supplies",
 "part_indices": [
-256
+272
 ],
 "solids": null,
 "category": "elec",
@@ -9527,11 +10248,11 @@
 "label": "Power box PB1: main disconnect Q0, branc"
 },
 {
-"key": "P258",
+"key": "P274",
 "step": "",
 "name": "PB1 disconnect handle Q0",
 "part_indices": [
-258
+274
 ],
 "solids": null,
 "category": "elec",
@@ -9579,11 +10300,11 @@
 "label": "PB1 disconnect handle Q0"
 },
 {
-"key": "P260",
+"key": "P276",
 "step": "",
 "name": "PB2 process-module box: Raspberry Pi 5, PN532 NFC, NAU7802 load-cell ADC, DDR-30G-5, E3NX amplifier, M12 junction",
 "part_indices": [
-260
+276
 ],
 "solids": null,
 "category": "elec",
@@ -9592,13 +10313,13 @@
 1.0,
 0.0,
 0.0,
-11123.39
+11384.32
 ],
 [
 0.0,
 1.0,
 0.0,
-64.0
+32.0
 ],
 [
 0.0,
@@ -9614,10 +10335,10 @@
 ]
 ],
 "bbox": [
-11069.39,
-11257.39,
-139.0,
-229.0,
+11342.32,
+11530.32,
+107.0,
+197.0,
 860.0,
 920.5
 ],
@@ -9631,11 +10352,11 @@
 "label": "PB2 process-module box: Raspberry Pi 5, "
 },
 {
-"key": "P264",
+"key": "P280",
 "step": "",
 "name": "Z home and lower-limit sensors",
 "part_indices": [
-264
+280
 ],
 "solids": null,
 "category": "elec",
@@ -9644,13 +10365,13 @@
 1.0,
 0.0,
 0.0,
-11567.39
+11434.32
 ],
 [
 0.0,
 1.0,
 0.0,
--336.9
+-339.0
 ],
 [
 0.0,
@@ -9666,10 +10387,10 @@
 ]
 ],
 "bbox": [
-11495.39,
-11535.39,
--278.9,
--268.9,
+11362.32,
+11402.32,
+-281.0,
+-271.0,
 872.0,
 949.0
 ],
@@ -9683,15 +10404,15 @@
 "label": "Z home and lower-limit sensors"
 },
 {
-"key": "P266#1",
+"key": "P282#1",
 "step": "",
 "name": "Recoater sensor posts",
 "part_indices": [
-266
+282
 ],
 "solids": [
 [
-266,
+282,
 0
 ]
 ],
@@ -9701,13 +10422,13 @@
 1.0,
 0.0,
 0.0,
-11615.39
+11482.32
 ],
 [
 0.0,
 1.0,
 0.0,
--309.9
+-312.0
 ],
 [
 0.0,
@@ -9723,10 +10444,10 @@
 ]
 ],
 "bbox": [
-11495.39,
-11515.39,
--178.9,
--158.9,
+11362.32,
+11382.32,
+-181.0,
+-161.0,
 872.0,
 1082.0
 ],
@@ -9740,15 +10461,15 @@
 "label": "Recoater sensor posts"
 },
 {
-"key": "P266#2",
+"key": "P282#2",
 "step": "",
 "name": "Recoater sensor posts",
 "part_indices": [
-266
+282
 ],
 "solids": [
 [
-266,
+282,
 1
 ]
 ],
@@ -9758,13 +10479,13 @@
 1.0,
 0.0,
 0.0,
-10851.39
+11500.32
 ],
 [
 0.0,
 1.0,
 0.0,
--55.0
+249.0
 ],
 [
 0.0,
@@ -9780,10 +10501,10 @@
 ]
 ],
 "bbox": [
-10951.39,
-10971.39,
-76.0,
-96.0,
+11600.32,
+11620.32,
+380.0,
+400.0,
 872.0,
 1082.0
 ],
@@ -9797,15 +10518,15 @@
 "label": "Recoater sensor posts"
 },
 {
-"key": "P268#1",
+"key": "P284#1",
 "step": "",
 "name": "Recoater home and over-travel sensors",
 "part_indices": [
-268
+284
 ],
 "solids": [
 [
-268,
+284,
 0
 ]
 ],
@@ -9815,13 +10536,13 @@
 1.0,
 0.0,
 0.0,
-11592.39
+11459.32
 ],
 [
 0.0,
 1.0,
 0.0,
--200.4
+-202.5
 ],
 [
 0.0,
@@ -9837,10 +10558,10 @@
 ]
 ],
 "bbox": [
-11475.39,
-11489.39,
--88.9,
--26.9,
+11342.32,
+11356.32,
+-91.0,
+-29.0,
 860.0,
 874.0
 ],
@@ -9854,15 +10575,15 @@
 "label": "Recoater home and over-travel sensors"
 },
 {
-"key": "P268#2",
+"key": "P284#2",
 "step": "",
 "name": "Recoater home and over-travel sensors",
 "part_indices": [
-268
+284
 ],
 "solids": [
 [
-268,
+284,
 1
 ]
 ],
@@ -9872,13 +10593,13 @@
 1.0,
 0.0,
 0.0,
-10966.39
+11477.32
 ],
 [
 0.0,
 1.0,
 0.0,
--84.5
+-531.5
 ],
 [
 0.0,
@@ -9894,15 +10615,15 @@
 ]
 ],
 "bbox": [
-11069.39,
-11083.39,
-27.0,
-89.0,
+11580.32,
+11594.32,
+-420.0,
+-358.0,
 860.0,
 874.0
 ],
 "support": "table",
-"side": "B",
+"side": "A",
 "actor": "",
 "tool": "",
 "mass_kg": 0.03,
@@ -9911,11 +10632,11 @@
 "label": "Recoater home and over-travel sensors"
 },
 {
-"key": "P270",
+"key": "P286",
 "step": "",
 "name": "Guard-position switch IDEC HS6B-12B05",
 "part_indices": [
-270
+286
 ],
 "solids": null,
 "category": "elec",
@@ -9924,13 +10645,13 @@
 1.0,
 0.0,
 0.0,
-11444.39
+11419.32
 ],
 [
 0.0,
 1.0,
 0.0,
--103.5
+569.5
 ],
 [
 0.0,
@@ -9946,15 +10667,15 @@
 ]
 ],
 "bbox": [
-11625.39,
-11644.39,
--400.0,
--383.0,
+11600.32,
+11619.32,
+273.0,
+290.0,
 872.0,
 936.0
 ],
 "support": "nest",
-"side": "A",
+"side": "B",
 "actor": "",
 "tool": "",
 "mass_kg": 0.15,
@@ -9963,11 +10684,11 @@
 "label": "Guard-position switch IDEC HS6B-12B05"
 },
 {
-"key": "P271",
+"key": "P287",
 "step": "",
 "name": "E-stop enclosure, guard right side, near the front",
 "part_indices": [
-271
+287
 ],
 "solids": null,
 "category": "elec",
@@ -9976,13 +10697,13 @@
 1.0,
 0.0,
 0.0,
-11163.89
+11268.82
 ],
 [
 0.0,
 1.0,
 0.0,
-600.0
+-58.0
 ],
 [
 0.0,
@@ -9998,15 +10719,15 @@
 ]
 ],
 "bbox": [
-11475.39,
-11545.39,
-350.0,
-420.0,
+11580.32,
+11650.32,
+-308.0,
+-238.0,
 860.0,
 930.0
 ],
 "support": "table",
-"side": "B",
+"side": "A",
 "actor": "",
 "tool": "",
 "mass_kg": 0.2,
@@ -10015,11 +10736,11 @@
 "label": "E-stop enclosure, guard right side, near"
 },
 {
-"key": "P272",
+"key": "P288",
 "step": "",
 "name": "E-stops IDEC XW1E-BV402M-R, guard right side, near the front",
 "part_indices": [
-272
+288
 ],
 "solids": null,
 "category": "elec",
@@ -10028,13 +10749,13 @@
 1.0,
 0.0,
 0.0,
-11243.89
+11218.82
 ],
 [
 0.0,
 1.0,
 0.0,
--58.0
+378.0
 ],
 [
 0.0,
@@ -10050,15 +10771,15 @@
 ]
 ],
 "bbox": [
-11625.39,
-11651.39,
--293.0,
--253.0,
+11600.32,
+11626.32,
+143.0,
+183.0,
 872.0,
 912.0
 ],
 "support": "nest",
-"side": "A",
+"side": "B",
 "actor": "",
 "tool": "",
 "mass_kg": 0.05,
@@ -10067,15 +10788,15 @@
 "label": "E-stops IDEC XW1E-BV402M-R, guard right "
 },
 {
-"key": "P275#1",
+"key": "P291#1",
 "step": "",
 "name": "Dock PE contacts",
 "part_indices": [
-275
+291
 ],
 "solids": [
 [
-275,
+291,
 0
 ]
 ],
@@ -10124,15 +10845,15 @@
 "label": "Dock PE contacts"
 },
 {
-"key": "P275#2",
+"key": "P291#2",
 "step": "",
 "name": "Dock PE contacts",
 "part_indices": [
-275
+291
 ],
 "solids": [
 [
-275,
+291,
 1
 ]
 ],
@@ -10185,7 +10906,7 @@
 "step": "M07",
 "name": "Disc springs under the stack screws M50",
 "part_indices": [
-205
+219
 ],
 "solids": null,
 "category": "seal",
@@ -10194,7 +10915,7 @@
 -1.0,
 0.0,
 0.0,
-11805.6
+11784.53
 ],
 [
 0.0,
@@ -10216,8 +10937,8 @@
 ]
 ],
 "bbox": [
-11793.39,
-11826.82,
+11772.32,
+11805.74,
 -398.0,
 -360.4,
 863.0,
@@ -10246,7 +10967,7 @@
 1.0,
 0.0,
 0.0,
-11796.79
+11775.72
 ],
 [
 0.0,
@@ -10268,8 +10989,8 @@
 ]
 ],
 "bbox": [
-11771.39,
-11822.19,
+11750.32,
+11801.12,
 369.2,
 420.0,
 860.0,
@@ -10298,7 +11019,7 @@
 1.0,
 0.0,
 0.0,
-11823.04
+11801.97
 ],
 [
 0.0,
@@ -10320,8 +11041,8 @@
 ]
 ],
 "bbox": [
-11793.39,
-11852.69,
+11772.32,
+11831.62,
 237.9,
 297.2,
 863.0,
@@ -10350,7 +11071,7 @@
 1.0,
 0.0,
 0.0,
-11803.39
+11782.32
 ],
 [
 0.0,
@@ -10372,8 +11093,8 @@
 ]
 ],
 "bbox": [
-11793.39,
-11813.39,
+11772.32,
+11792.32,
 -266.4,
 -246.4,
 863.0,
@@ -10402,7 +11123,7 @@
 1.0,
 0.0,
 0.0,
-11841.39
+11820.32
 ],
 [
 0.0,
@@ -10424,8 +11145,8 @@
 ]
 ],
 "bbox": [
-11793.39,
-11889.39,
+11772.32,
+11868.32,
 -152.4,
 -56.4,
 863.0,
@@ -10445,7 +11166,7 @@
 "step": "C00b",
 "name": "Floor O-ring",
 "part_indices": [
-55
+62
 ],
 "solids": null,
 "category": "seal",
@@ -10454,7 +11175,7 @@
 1.0,
 0.0,
 0.0,
-12128.89
+12107.82
 ],
 [
 0.0,
@@ -10476,8 +11197,8 @@
 ]
 ],
 "bbox": [
-11983.39,
-12274.39,
+11962.32,
+12253.32,
 -398.0,
 -197.0,
 863.0,
@@ -10497,7 +11218,7 @@
 "step": "C02",
 "name": "Locating dowel",
 "part_indices": [
-202
+216
 ],
 "solids": null,
 "category": "seal",
@@ -10506,7 +11227,7 @@
 1.0,
 0.0,
 0.0,
-12349.39
+12328.32
 ],
 [
 0.0,
@@ -10528,8 +11249,8 @@
 ]
 ],
 "bbox": [
-12346.39,
-12352.39,
+12325.32,
+12331.32,
 -420.0,
 -306.0,
 905.0,
@@ -10549,7 +11270,7 @@
 "step": "C03",
 "name": "Outlet plenum O-ring",
 "part_indices": [
-61
+68
 ],
 "solids": null,
 "category": "seal",
@@ -10558,7 +11279,7 @@
 1.0,
 0.0,
 0.0,
-12051.12
+12030.04
 ],
 [
 0.0,
@@ -10580,8 +11301,8 @@
 ]
 ],
 "bbox": [
-11983.39,
-12127.84,
+11962.32,
+12106.77,
 381.0,
 398.0,
 863.0,
@@ -10597,11 +11318,11 @@
 "label": "Outlet plenum O-ring"
 },
 {
-"key": "F13",
-"step": "F13",
-"name": "Inlet plenum O-ring",
+"key": "C05d",
+"step": "C05d",
+"name": "Overflow bin O-ring",
 "part_indices": [
-58
+41
 ],
 "solids": null,
 "category": "seal",
@@ -10610,13 +11331,65 @@
 1.0,
 0.0,
 0.0,
-12048.87
+11878.12
+],
+[
+0.0,
+1.0,
+0.0,
+203.2
+],
+[
+0.0,
+0.0,
+1.0,
+884.32
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+11962.32,
+11996.92,
+131.4,
+287.0,
+863.0,
+864.32
+],
+"support": "tray",
+"side": "B",
+"actor": "B",
+"tool": "gripper+caps",
+"mass_kg": 0.002,
+"two_arm": false,
+"heavy": false,
+"label": "Overflow bin O-ring"
+},
+{
+"key": "F13",
+"step": "F13",
+"name": "Inlet plenum O-ring",
+"part_indices": [
+65
+],
+"solids": null,
+"category": "seal",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+12412.79
 ],
 [
 0.0,
 0.0,
 -1.0,
-285.0
+396.0
 ],
 [
 0.0,
@@ -10632,10 +11405,10 @@
 ]
 ],
 "bbox": [
-11983.39,
-12114.34,
-256.5,
-287.0,
+12347.32,
+12478.27,
+367.5,
+398.0,
 863.0,
 864.32
 ],
@@ -10653,7 +11426,7 @@
 "step": "F29",
 "name": "Lid O-ring",
 "part_indices": [
-56
+63
 ],
 "solids": null,
 "category": "seal",
@@ -10662,7 +11435,7 @@
 1.0,
 0.0,
 0.0,
-12571.39
+12719.27
 ],
 [
 0.0,
@@ -10684,8 +11457,8 @@
 ]
 ],
 "bbox": [
-12424.39,
-12718.39,
+12572.27,
+12866.27,
 -398.0,
 -194.0,
 863.0,
@@ -10705,7 +11478,7 @@
 "step": "F32",
 "name": "Window-flange O-ring",
 "part_indices": [
-98
+105
 ],
 "solids": null,
 "category": "seal",
@@ -10714,7 +11487,7 @@
 1.0,
 0.0,
 0.0,
-11826.19
+11805.12
 ],
 [
 0.0,
@@ -10736,8 +11509,8 @@
 ]
 ],
 "bbox": [
-11793.39,
-11858.99,
+11772.32,
+11837.92,
 78.3,
 143.9,
 863.0,
@@ -10757,7 +11530,7 @@
 "step": "F35",
 "name": "Window O-ring, lower",
 "part_indices": [
-96
+103
 ],
 "solids": null,
 "category": "seal",
@@ -10766,13 +11539,13 @@
 1.0,
 0.0,
 0.0,
-12007.84
+12371.77
 ],
 [
 0.0,
 1.0,
 0.0,
-138.05
+249.05
 ],
 [
 0.0,
@@ -10788,10 +11561,10 @@
 ]
 ],
 "bbox": [
-11983.39,
-12032.29,
-113.6,
-162.5,
+12347.32,
+12396.22,
+224.6,
+273.5,
 863.0,
 864.32
 ],
@@ -10809,7 +11582,7 @@
 "step": "F37",
 "name": "Window clamp ring, upper",
 "part_indices": [
-97
+104
 ],
 "solids": null,
 "category": "seal",
@@ -10818,7 +11591,7 @@
 1.0,
 0.0,
 0.0,
-11986.69
+11965.62
 ],
 [
 0.0,
@@ -10840,8 +11613,8 @@
 ]
 ],
 "bbox": [
-11961.39,
-12011.99,
+11940.32,
+11990.92,
 -125.0,
 -74.4,
 905.0,
@@ -10861,7 +11634,7 @@
 "step": "F42",
 "name": "Metering-base O-ring on the lid",
 "part_indices": [
-110
+117
 ],
 "solids": null,
 "category": "seal",
@@ -10870,7 +11643,7 @@
 1.0,
 0.0,
 0.0,
-12523.89
+12671.77
 ],
 [
 0.0,
@@ -10892,8 +11665,8 @@
 ]
 ],
 "bbox": [
-12424.39,
-12443.39,
+12572.27,
+12591.27,
 291.15,
 398.0,
 863.0,
@@ -10913,7 +11686,7 @@
 "step": "F42b",
 "name": "Metering-base dock-face O-ring",
 "part_indices": [
-111
+118
 ],
 "solids": null,
 "category": "seal",
@@ -10922,7 +11695,7 @@
 1.0,
 0.0,
 0.0,
-12523.89
+12671.77
 ],
 [
 0.0,
@@ -10944,8 +11717,8 @@
 ]
 ],
 "bbox": [
-12424.39,
-12443.39,
+12572.27,
+12591.27,
 90.3,
 197.15,
 863.0,
@@ -10965,8 +11738,8 @@
 "step": "F45",
 "name": "Roller feedthrough (M8 x 1 nose over its 2-012) into the metering base along its axis (arm",
 "part_indices": [
-114,
-115
+121,
+122
 ],
 "solids": null,
 "category": "seal",
@@ -10975,13 +11748,13 @@
 1.0,
 0.0,
 0.0,
-12908.39
+12443.32
 ],
 [
 0.0,
 0.0,
 -1.0,
-556.0
+288.6
 ],
 [
 0.0,
@@ -10997,10 +11770,10 @@
 ]
 ],
 "bbox": [
-12810.39,
-12826.39,
-384.0,
-400.0,
+12345.32,
+12361.32,
+116.6,
+132.6,
 872.0,
 937.5
 ],
@@ -11018,7 +11791,7 @@
 "step": "F45d",
 "name": "Dovetail rails for the reservoirs",
 "part_indices": [
-113
+120
 ],
 "solids": null,
 "category": "seal",
@@ -11027,13 +11800,13 @@
 1.0,
 0.0,
 0.0,
-12899.39
+12434.32
 ],
 [
 0.0,
 1.0,
 0.0,
--358.0
+-194.0
 ],
 [
 0.0,
@@ -11049,10 +11822,10 @@
 ]
 ],
 "bbox": [
-12790.39,
-12828.39,
--420.0,
--296.0,
+12325.32,
+12363.32,
+-256.0,
+-132.0,
 905.0,
 911.0
 ],
@@ -11070,7 +11843,7 @@
 "step": "F47",
 "name": "Camera adapter O-ring",
 "part_indices": [
-128
+135
 ],
 "solids": null,
 "category": "seal",
@@ -11079,13 +11852,13 @@
 1.0,
 0.0,
 0.0,
-12760.39
+12908.27
 ],
 [
 0.0,
 1.0,
 0.0,
-314.0
+420.0
 ],
 [
 0.0,
@@ -11101,10 +11874,10 @@
 ]
 ],
 "bbox": [
-12812.39,
-12858.39,
-246.0,
-292.0,
+12960.27,
+13006.27,
+352.0,
+398.0,
 863.0,
 864.32
 ],
@@ -11122,7 +11895,7 @@
 "step": "F48b",
 "name": "Camera window gasket, under the window",
 "part_indices": [
-130
+137
 ],
 "solids": null,
 "category": "seal",
@@ -11131,7 +11904,7 @@
 0.88,
 0.07,
 -0.46,
-12438.42
+12586.3
 ],
 [
 0.07,
@@ -11153,8 +11926,8 @@
 ]
 ],
 "bbox": [
-12424.39,
-12452.74,
+12572.27,
+12600.61,
 -100.0,
 -71.06,
 863.0,
@@ -11174,7 +11947,7 @@
 "step": "F48b",
 "name": "Camera window flat ring",
 "part_indices": [
-131
+138
 ],
 "solids": null,
 "category": "seal",
@@ -11183,13 +11956,13 @@
 0.88,
 0.07,
 -0.46,
-12826.42
+12974.3
 ],
 [
 0.07,
 0.96,
 0.28,
--209.51
+-383.51
 ],
 [
 0.46,
@@ -11205,10 +11978,10 @@
 ]
 ],
 "bbox": [
-12812.39,
-12840.74,
--224.0,
--195.06,
+12960.27,
+12988.61,
+-398.0,
+-369.06,
 863.0,
 892.3
 ],
@@ -11226,7 +11999,7 @@
 "step": "F49",
 "name": "Pressure transducer",
 "part_indices": [
-134
+141
 ],
 "solids": null,
 "category": "seal",
@@ -11235,13 +12008,13 @@
 1.0,
 0.0,
 0.0,
-12723.89
+12871.77
 ],
 [
 0.0,
 1.0,
 0.0,
--138.56
+-312.56
 ],
 [
 0.0,
@@ -11257,10 +12030,10 @@
 ]
 ],
 "bbox": [
-12810.39,
-12837.39,
--103.06,
--74.06,
+12958.27,
+12985.27,
+-277.06,
+-248.06,
 872.0,
 954.85
 ],
@@ -11278,7 +12051,7 @@
 "step": "F49",
 "name": "Overpressure relief valve",
 "part_indices": [
-135
+142
 ],
 "solids": null,
 "category": "seal",
@@ -11287,13 +12060,13 @@
 1.0,
 0.0,
 0.0,
-12919.39
+12314.32
 ],
 [
 0.0,
 1.0,
 0.0,
--461.0
+-123.0
 ],
 [
 0.0,
@@ -11309,10 +12082,10 @@
 ]
 ],
 "bbox": [
-12950.39,
-12968.39,
--400.0,
--382.0,
+12345.32,
+12363.32,
+-62.0,
+-44.0,
 872.0,
 919.0
 ],
@@ -11326,15 +12099,15 @@
 "label": "Overpressure relief valve"
 },
 {
-"key": "P212#1",
+"key": "P226#1",
 "step": "",
 "name": "Rail-hole bonded seal washers",
 "part_indices": [
-212
+226
 ],
 "solids": [
 [
-212,
+226,
 0
 ]
 ],
@@ -11344,13 +12117,13 @@
 1.0,
 0.0,
 0.0,
-12927.14
+13075.02
 ],
 [
 0.0,
 1.0,
 0.0,
-39.5
+145.5
 ],
 [
 0.0,
@@ -11366,10 +12139,10 @@
 ]
 ],
 "bbox": [
-12812.39,
-12821.89,
-150.5,
-152.0,
+12960.27,
+12969.77,
+256.5,
+258.0,
 863.0,
 872.5
 ],
@@ -11383,15 +12156,15 @@
 "label": "Rail-hole bonded seal washers"
 },
 {
-"key": "P212#2",
+"key": "P226#2",
 "step": "",
 "name": "Rail-hole bonded seal washers",
 "part_indices": [
-212
+226
 ],
 "solids": [
 [
-212,
+226,
 1
 ]
 ],
@@ -11401,13 +12174,13 @@
 1.0,
 0.0,
 0.0,
-12867.14
+13015.02
 ],
 [
 0.0,
 1.0,
 0.0,
--56.0
+50.0
 ],
 [
 0.0,
@@ -11423,10 +12196,10 @@
 ]
 ],
 "bbox": [
-12812.39,
-12821.89,
-55.0,
-56.5,
+12960.27,
+12969.77,
+161.0,
+162.5,
 863.0,
 872.5
 ],
@@ -11440,15 +12213,15 @@
 "label": "Rail-hole bonded seal washers"
 },
 {
-"key": "P212#3",
+"key": "P226#3",
 "step": "",
 "name": "Rail-hole bonded seal washers",
 "part_indices": [
-212
+226
 ],
 "solids": [
 [
-212,
+226,
 2
 ]
 ],
@@ -11458,7 +12231,64 @@
 1.0,
 0.0,
 0.0,
-12947.14
+12955.02
+],
+[
+0.0,
+1.0,
+0.0,
+-45.5
+],
+[
+0.0,
+0.0,
+1.0,
+785.75
+],
+[
+0.0,
+0.0,
+0.0,
+1.0
+]
+],
+"bbox": [
+12960.27,
+12969.77,
+65.5,
+67.0,
+863.0,
+872.5
+],
+"support": "tray",
+"side": "B",
+"actor": "",
+"tool": "",
+"mass_kg": 0.0,
+"two_arm": false,
+"heavy": false,
+"label": "Rail-hole bonded seal washers"
+},
+{
+"key": "P226#4",
+"step": "",
+"name": "Rail-hole bonded seal washers",
+"part_indices": [
+226
+],
+"solids": [
+[
+226,
+3
+]
+],
+"category": "seal",
+"T": [
+[
+1.0,
+0.0,
+0.0,
+13035.02
 ],
 [
 0.0,
@@ -11480,67 +12310,10 @@
 ]
 ],
 "bbox": [
-12952.39,
-12961.89,
+13100.27,
+13109.77,
 396.5,
 398.0,
-863.0,
-872.5
-],
-"support": "tray",
-"side": "B",
-"actor": "",
-"tool": "",
-"mass_kg": 0.0,
-"two_arm": false,
-"heavy": false,
-"label": "Rail-hole bonded seal washers"
-},
-{
-"key": "P212#4",
-"step": "",
-"name": "Rail-hole bonded seal washers",
-"part_indices": [
-212
-],
-"solids": [
-[
-212,
-3
-]
-],
-"category": "seal",
-"T": [
-[
-1.0,
-0.0,
-0.0,
-12887.14
-],
-[
-0.0,
-1.0,
-0.0,
-190.0
-],
-[
-0.0,
-0.0,
-1.0,
-785.75
-],
-[
-0.0,
-0.0,
-0.0,
-1.0
-]
-],
-"bbox": [
-12952.39,
-12961.89,
-301.0,
-302.5,
 863.0,
 872.5
 ],
@@ -11572,7 +12345,7 @@
 1.0,
 0.0,
 0.0,
-13510.89
+13654.27
 ],
 [
 0.0,
@@ -11594,8 +12367,8 @@
 ]
 ],
 "bbox": [
-13108.39,
-13133.39,
+13251.77,
+13276.77,
 -400.0,
 -375.0,
 872.0,
@@ -11629,7 +12402,7 @@
 1.0,
 0.0,
 0.0,
-13510.89
+13654.27
 ],
 [
 0.0,
@@ -11651,8 +12424,8 @@
 ]
 ],
 "bbox": [
-13108.39,
-13133.39,
+13251.77,
+13276.77,
 375.0,
 400.0,
 872.0,
@@ -11686,7 +12459,7 @@
 1.0,
 0.0,
 0.0,
-12840.89
+12984.27
 ],
 [
 0.0,
@@ -11708,8 +12481,8 @@
 ]
 ],
 "bbox": [
-13108.39,
-13133.39,
+13251.77,
+13276.77,
 -285.0,
 -260.0,
 872.0,
@@ -11743,7 +12516,7 @@
 1.0,
 0.0,
 0.0,
-12840.89
+12984.27
 ],
 [
 0.0,
@@ -11765,8 +12538,8 @@
 ]
 ],
 "bbox": [
-13108.39,
-13133.39,
+13251.77,
+13276.77,
 260.0,
 285.0,
 872.0,
@@ -12062,11 +12835,11 @@
 "label": "19 in. rack frame"
 },
 {
-"key": "P181",
+"key": "P195",
 "step": "",
 "name": "Guard frame",
 "part_indices": [
-181
+195
 ],
 "solids": null,
 "category": "frame",
@@ -12114,11 +12887,11 @@
 "label": "Guard frame"
 },
 {
-"key": "P185",
+"key": "P199",
 "step": "",
 "name": "Guard door rail",
 "part_indices": [
-185
+199
 ],
 "solids": null,
 "category": "frame",
@@ -12170,7 +12943,7 @@
 "step": "",
 "name": "85015A47: 2 x Blade-cartridge ball plungers, M6 x 1 18-8 with 44",
 "part_indices": [
-215
+229
 ],
 "solids": null,
 "category": "seal",
@@ -12179,7 +12952,7 @@
 1.0,
 0.0,
 0.0,
-13038.39
+13181.77
 ],
 [
 0.0,
@@ -12201,8 +12974,8 @@
 ]
 ],
 "bbox": [
-13038.392774215032,
-13098.392774215032,
+13181.767549182465,
+13241.767549182465,
 -420.0,
 -360.0,
 860.0,
@@ -12222,9 +12995,9 @@
 "step": "",
 "name": "92290A144: 10 x Rail-hole plug screws, M4 x 10 316, on bonded seal",
 "part_indices": [
-211,
-240,
-261
+225,
+254,
+277
 ],
 "solids": null,
 "category": "seal",
@@ -12233,7 +13006,7 @@
 1.0,
 0.0,
 0.0,
-13038.39
+13181.77
 ],
 [
 0.0,
@@ -12255,8 +13028,8 @@
 ]
 ],
 "bbox": [
-13038.392774215032,
-13098.392774215032,
+13181.767549182465,
+13241.767549182465,
 -340.0,
 -280.0,
 860.0,
@@ -12272,11 +13045,11 @@
 "label": "92290A144 x10"
 },
 {
-"key": "BIN-92290A148",
+"key": "BIN-92290A252",
 "step": "",
-"name": "92290A148: 4 x Overflow-funnel screws, M4 x 12 316, counterbored",
+"name": "92290A252: 2 x Recoater sensor posts to the base plate, M5 x 25 i",
 "part_indices": [
-226
+285
 ],
 "solids": null,
 "category": "seal",
@@ -12285,7 +13058,7 @@
 1.0,
 0.0,
 0.0,
-13038.39
+13181.77
 ],
 [
 0.0,
@@ -12307,12 +13080,12 @@
 ]
 ],
 "bbox": [
-13038.392774215032,
-13098.392774215032,
+13181.767549182465,
+13241.767549182465,
 -260.0,
 -200.0,
 860.0,
-890.0
+900.0000001
 ],
 "support": "bin",
 "side": "A",
@@ -12321,14 +13094,17 @@
 "mass_kg": 0.0,
 "two_arm": false,
 "heavy": false,
-"label": "92290A148 x4"
+"label": "92290A252 x2"
 },
 {
-"key": "BIN-92290A252",
+"key": "BIN-93600A304",
 "step": "",
-"name": "92290A252: 2 x Recoater sensor posts to the base plate, M5 x 25 i",
+"name": "93600A304: 8 x Blade-cartridge dowels, \u00d83 x 10 316",
 "part_indices": [
-269
+228,
+237,
+244,
+247
 ],
 "solids": null,
 "category": "seal",
@@ -12337,7 +13113,7 @@
 1.0,
 0.0,
 0.0,
-13038.39
+13181.77
 ],
 [
 0.0,
@@ -12359,65 +13135,10 @@
 ]
 ],
 "bbox": [
-13038.392774215032,
-13098.392774215032,
+13181.767549182465,
+13241.767549182465,
 -180.0,
 -120.0,
-860.0,
-900.0000001
-],
-"support": "bin",
-"side": "A",
-"actor": "",
-"tool": "screw presenter",
-"mass_kg": 0.0,
-"two_arm": false,
-"heavy": false,
-"label": "92290A252 x2"
-},
-{
-"key": "BIN-93600A304",
-"step": "",
-"name": "93600A304: 8 x Blade-cartridge dowels, \u00d83 x 10 316",
-"part_indices": [
-214,
-223,
-230,
-233
-],
-"solids": null,
-"category": "seal",
-"T": [
-[
-1.0,
-0.0,
-0.0,
-13038.39
-],
-[
-0.0,
-1.0,
-0.0,
--100.0
-],
-[
-0.0,
-0.0,
-1.0,
-860.0
-],
-[
-0.0,
-0.0,
-0.0,
-1.0
-]
-],
-"bbox": [
-13038.392774215032,
-13098.392774215032,
--100.0,
--40.0,
 860.0,
 890.0
 ],

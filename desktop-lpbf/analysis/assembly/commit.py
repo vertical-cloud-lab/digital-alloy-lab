@@ -17,7 +17,9 @@ import mir_route as MR
 from cell import Tm, inv  # noqa: F401
 
 # estimated minutes for the steps a person does (or a machine), for the time line; not measured
-PERSON_MIN = {"M09": 3.0, "C00": 6.0, "C09e": 3.0, "C15b": 4.0, "F02": 0.0, "F06b": 5.0, "F08": 1.0, "F12": 6.0, "F49": 6.0,
+# (2026-12-06: C00, the funnel on the bench, and F08, the jar's clamp, are gone; C15e threads the bin's shafts and lobes, 10 min as
+# operations.py A2's 4 + 6; F07 shims the bin's four brackets, an estimate)
+PERSON_MIN = {"M09": 3.0, "C09e": 3.0, "C15b": 4.0, "C15e": 10.0, "F02": 0.0, "F06b": 5.0, "F07": 10.0, "F12": 6.0, "F49": 6.0,
               "F53": 10.0, "F57b": 90.0, "F58": 8.0, "F59": 60.0, "T01": 15.0, "T02": 45.0, "T03": 45.0, "T04": 40.0, "T05": 20.0}
 MACHINE_S = {"C11": 3.0, "T06": 1800.0}
 STAGED = ("F01", "F54", "C00c")        # two-arm parts: a person stages them at the station on a cart (see dual())
@@ -184,13 +186,15 @@ def place(run, st, idx, actor, tool, best, body, off, G, T_obj, close, state, ro
         G_rel = inv(T_obj) @ G
         # after run 10 (2026-11-26): plan the pick with the part as it lies on the table: only the objects in this slot, and
         # none of the extras fitted at the station. In run 10 M13's held body carried its PEEK rod bullet (a tool fitted at the
-        # station) 20 mm into the table top, and C00a's the overflow funnel that a person fits on the bench in C00 (62 mm)
+        # station) 20 mm into the table top, and C00a's the overflow funnel that a person fitted on the bench in C00 (62 mm; the
+        # funnel and C00 are gone since 2026-12-06)
         on_slot = [i for i in idx if tbl.on.get(i) is slot]
         bench = [i for i in idx if tbl.on.get(i) is not None and tbl.on.get(i) is not slot
                  and tbl.on[i].get("step") in tbl.KT.NOTE_KEYS]          # fitted in a person's bench step (kit_table.NOTE_KEYS)
         if bench:
             # round 9 (for run 15): the part carries pieces a person fitted on the bench in an earlier step (C00a's floor plate
-            # with the overflow funnel, C00). Picking it from the table drew those pieces, which lie in their own slot, under it
+            # with the overflow funnel, C00, until 2026-12-06). Picking it from the table drew those pieces, which lie in their
+            # own slot, under it
             # and through the table top (round 9's frame audit, chapter 41 frames 277-280): it comes from the bench, staged
             fetch_res = "person"
         body_t = run.held_body(on_slot, f"held:{st['id']}:table", state, None) if on_slot and hasattr(run, "held_body") else body

@@ -256,11 +256,13 @@ def _items(parts):
 # a person's (or a bench) step's parts get their own slot at that step, so they are not folded into a later robot step
 NOTE_KEYS = {
     "M09": ["Bore seal"],
-    "C00": ["Overflow funnel block", "Overflow funnel O-ring", "Overflow port"],
+    # 2026-12-06: C00 (the overflow funnel block, its O-ring and KF-40 port) and F08 (the jar's KF-40 clamp) are gone with them;
+    # C15e is the person threading the bin's cam shafts (cranks and grips on) with their lobes and E-clips
     "C09e": ["Zero-point push-in fittings"],
-    "C15b": ["Overflow-jar present sensor", "Overflow-jar sensor bracket"],
+    "C15b": ["Overflow-bin present sensor", "Overflow-bin sensor bracket"],
+    "C15e": ["Overflow bin cam shafts", "Overflow bin cam crank", "Overflow bin crank grip", "Overflow bin cam lobes",
+             "Overflow bin shaft retaining rings"],
     "F06b": ["Zero-point release-air line"],
-    "F08": ["Overflow clamp"],
     "F12": ["Plate-height through-beam", "Fibre-head O-rings"],
     "F49": ["Pressure transducer", "Overpressure relief valve"],
     "F53": ["f-theta lens", "f-theta focus shims", "f-theta adapter ring"],

@@ -407,7 +407,8 @@ def fixture_P(z_top):
     screws go up through U-notches, overhang the column by 36-81 mm so the nutrunner and the wrist hang free under them."""
     zf = -20.0 - z_top
     # round 6 (run 7): the column stops at x 60 (was 120), so the overflow funnel, bolted to the plate on the bench, and its KF-40
-    # stub (x 66.5-122) hang beside it
+    # stub (x 66.5-122) hung beside it. The funnel is gone since 2026-12-06 (the bin goes on upside down, sequence.py C05b-C05e);
+    # the column is left as runs 7-15 checked it
     col = _box(-120.0, 60.0, -75.0, 75.0, zf + 30.0, -20.0)
     foot = _box(-220.0, 220.0, -160.0, 160.0, zf, zf + 30.0)
     return _fuse(col, foot)

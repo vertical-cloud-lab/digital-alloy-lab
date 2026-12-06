@@ -1843,7 +1843,7 @@ def do_seal(run, st, row):
         idx = run.resolve(st["keys"])
         path = [tuple(map(float, p)) for p in st["path"]]
         # the ring goes into a loose part on a nest; the sweep is against that part only, in the machine frame
-        parent = {"gland_plate_M50": "bottom flange: gland plate", "outlet_plenum": "outlet plenum", "overflow_funnel": "Overflow funnel block",
+        parent = {"gland_plate_M50": "bottom flange: gland plate", "outlet_plenum": "outlet plenum", "overflow_bin": "Overflow bin (",
                   "inlet_plenum": "inlet plenum", "window_flange": "Window flange", "window_lower": "Window flange", "metering_base": "Metering base",
                   "camera_adapter": "Camera viewport"}.get(st["ring"])
         par = run.sc.find(parent, fasteners=False) if parent else []

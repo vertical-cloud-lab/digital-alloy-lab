@@ -1,0 +1,50 @@
+{
+ "note": "round7_summary.py results_run15.json results_run16.json (2026-12-06). Run 16 was not recorded, so it planned no table picks (fetch) and no presenter trips, and has no real-time estimate; the zeros below mean not run.",
+ "before": {
+  "file": "results_run15.json",
+  "checked": 112,
+  "passed": 108,
+  "screws_ok": 128,
+  "screws": 129
+ },
+ "after": {
+  "file": "results_run16.json",
+  "checked": 116,
+  "passed": 112,
+  "screws_ok": 137,
+  "screws": 139
+ },
+ "fetch": {
+  "steps": 0,
+  "passed": 0,
+  "person": 0,
+  "failed": []
+ },
+ "presenter": {
+  "planned": 0,
+  "driven": 0
+ },
+ "still_failing": [
+  {
+   "id": "F18",
+   "label": "Recoater rail with its carriage, carriage block, ball nut and arm (bought and pre-assemble",
+   "why": "released 24 mm short and pushed home with the closed fingers; held-part screws: d thro: screwdriver: A/upper_arm hits Fixture B (open stand); also no way with nutrunner, nutrunne; screws after the sli"
+  },
+  {
+   "id": "F18s",
+   "label": "Recoater rail with its carriage, carriage block, b: screws of rail the carriage covered, d",
+   "why": "d thro: screwdriver: A/tool/screwdriver hits Process chamber body (6061-T6 through-frame from 5.5 "
+  },
+  {
+   "id": "F35",
+   "label": "Window O-ring (2-031) into the flange's seat groove",
+   "why": "B/gr/left_finger_tip hits Window flange (6061, two FKM O-ring grooves) (3.0 mm deep); pushed home instead, but no clear way to close the fingers behind it (backing off: B/cap/left_finger_tip hits Wind"
+  },
+  {
+   "id": "F39",
+   "label": "Cover-slide drawer (2-033 in its half-dovetail, put in on the bench) into the lid's front ",
+   "why": "arm A: A/gr/left_finger_tip hits Lid screws, M5 x 25 316 socket head #9; pushed home instead, but no clear way to close the fingers behind it (backing off: A/gr/left_finger_tip hits released part (3.0"
+  }
+ ],
+ "fixed": []
+}

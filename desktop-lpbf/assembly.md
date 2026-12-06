@@ -28,6 +28,76 @@ Nothing here has been built or tried on hardware. The numbers come from the mode
 - the chamber change of [chamber-construction.md](chamber-construction.md): a through-frame and a bolted floor plate with a second 3.53 mm cord;
 - for run 2, two items from this note's patch list: the lid gland's R13 corners and the floor port's lead-in.
 
+## Round 11 (2026-12-06): run 16, the overflow bin in place of the funnel block and the jar
+
+e4f2088's model has no overflow funnel block, KF-40 port, jar or jar clamp (decisions.md items 9 and 10,
+[powder-recovery.md](powder-recovery.md)). A 316L bin hangs under the floor plate's overflow slot instead. Four cam lobes
+on two shafts clamp its flange, with a 2-047 face ring, against the floor. The shafts run in four brackets under the floor
+and a front support plate on the front-right leg.
+
+**The sequence** ([`sequence.py`](analysis/assembly/sequence.py)):
+
+| Step | Runs 7-15 | Run 16 |
+|---|---|---|
+| C00 | A person bolts the funnel block (2-042, KF-40 stub, four M4) to the floor plate on the bench | Gone. C00a takes the bare plate |
+| C05b | | Arm A puts the four cam brackets on the floor, one at a time |
+| C05c | | Arm A drives their eight counterbored M4 x 12 (2.2 N m) |
+| C05d | | Arm B lays the 2-047 in the bin's flange groove with the ring caps, the bin on a nest. A PFPE film holds the ring upside down |
+| C05e | | Arm B brings the bin in by its grip block, as the tending robot holds it, along its service path reversed: in from the chamber's front under the brackets' feet, 3 mm off its seat, then onto the floor. Its weight holds it there until the shafts go in |
+| C15b | A person fits the jar's sensor and bracket to the front-right leg on the bench | The same, for the bin's sensor |
+| C15c, C15d | | Arm B puts the right shaft's front support plate on the front-right leg's front face, then drives its two M4 x 12 |
+| C15e | | A person threads the two shafts (cranks welded on, grips on) through the support and the brackets, with the four lobes, their M3 set screws and the E-clips: 10 min (operations.py A2) |
+| F07 | Arm A brings the jar in from the front and up onto its KF-40 port | A person shims the four brackets with a feeler gauge, 0.05-0.15 mm between the bin's flange and the floor: 10 min, an estimate |
+| F08 | A person closes the KF-40 toggle clamp | Gone |
+
+Upside down, the chamber's front faces the back, so arm B does the bin and the support plate. The other code changes:
+- `run_assembly.py`'s ring step knows the bin as the 2-047's part (`do_seal`).
+- `commit.py`'s person minutes: C00 (6) and F08 (1) out, C15e (10) and F07 (10) in, so 13 min more. All are estimates.
+- `kit_table.py`'s bench-step parts: C00 and F08 out, C15e in. On e4f2088's model the long table has 241 slots (228 in round
+  10's `kit_slots.json`, 2026-11-27), none of them the funnel's or the jar's.
+- `report.py`: `ASM_RESULTS` names the results file its tables come from.
+
+**Run 16** (2026-12-06, e4f2088's model with the changes above). Only the planner ran, and nothing was recorded. It ran as
+two processes, `--only=M,T` (164 s) and `--only=C,F` (1,828 s), joined in sequence order in
+[`results_run16.json`](analysis/out/assembly/results_run16.json); report.py's [`steps.md`](analysis/out/assembly/steps.md),
+`sequence.json` and `push.json`, and the step table below, are from it.
+
+| | Run 15 (2026-11-27) | Run 16 |
+|---|---:|---:|
+| Checked steps passed | 108 of 112 | **112 of 116** |
+| Screws driven | 128 of 129 | **137 of 139** |
+| Chapter 3, the module (M) | 26 of 26; 16 of 16 screws | 26 of 26; 16 of 16 screws, step for step as run 15 |
+| Chapter 4a, the chamber upside down (C) | 20 of 20; 32 of 32 screws | **25 of 25; 42 of 42 screws** |
+| Chapter 4b on (F) | 62 of 66; 80 of 81 screws | 61 of 65 (F07 is a person's step now); 79 of 81 screws |
+
+- **Every one of the bin's robot steps passes:**
+
+  | Step | Result |
+  |---|---|
+  | C05b, the four brackets (arm A) | 0.3 mm to the floor plate on the way in; arm and held bracket 23.6 mm from the outlet plenum |
+  | C05c, their eight M4 | 8 of 8, by the nutrunner. The screwdriver can't reach the heads at the bottom of the 33 mm counterbores (it hits the bracket), and the nutrunner touches the bracket: 0.0 mm, inside the 1.5 mm the planner allows against the parts a screw seats on. [machining.md](machining.md) has the same counterbores leaving 0.5 mm walls, and no wall at the leg's ends |
+  | C05d, the 2-047 into the bin on its nest (arm B) | the ring's sweep clears the bin by 1.68 mm; as for every ring laid in on a nest, the arm is not checked |
+  | C05e, the bin on its service path (arm B) | 1.0 mm past the brackets' feet; the held bin 1.0 mm from them |
+  | C15c, the front support plate (arm B) | 0.3 mm to leg #3 on the way in; released 18 mm short and pushed home with the closed fingers; arm 20.4 mm clear |
+  | C15d, its two M4 (arm B) | 2 of 2, 2.2 mm clear |
+
+- **The same four steps fail as in run 15, for the same reasons:** F18 and F18s (the recoater rail's screws), F35 (the
+  window's lower O-ring) and F39 (the drawer). No step that passed in run 15 fails.
+- **One screw fewer at F18.** Of the three rail screws arm A drives while arm B holds the rail, #4 found no approach this
+  time (arm A's upper arm meets Fixture B's open stand). Run 15's 3 of 3 came from its splice, F18 re-planned on run 15's
+  own recording. Here arm A starts F18 from another pose, because F07 is no longer its step, and the planner seeds its IK
+  from the current pose. That may be the difference: the bin, under the floor's front, is not what the arm meets. F18 was
+  not re-planned. #1 is the person's, as before.
+- **Not done in run 16:** no recording, so no table picks (run 15: 62 of 78 planned), no MiR drive check (196 of 196), no
+  `rec_check.py` and no frame audit. The robot-build video's chapters 40 and 41 still show run 15, with the funnel and the
+  jar.
+- **The seals** ([`seals_forces.py`](analysis/assembly/seals_forces.py), re-run): the bin's 2-047 sits at +0.3 % installed
+  stretch and +1.2 % while it is fitted (the funnel's 2-042: +2.0 and +3.2 %). Nothing else in the seal or force tables
+  changed. [`round11_run16.json`](analysis/out/assembly/round11_run16.json) has run 15 against run 16 (`round7_summary.py`).
+- **To re-run:** `OMP_NUM_THREADS=1 ASM_TAG=_run16 /tmp/venv/bin/python desktop-lpbf/analysis/assembly/run_assembly.py
+  --only=C,F` (and `--only=M,T`), then join the two results files in sequence order and run `ASM_RESULTS=results_run16.json
+  /tmp/venv/bin/python desktop-lpbf/analysis/assembly/report.py`.
+
 ## Round 10 (2026-11-27): run 15, the five failing steps, and the planner checking what the video draws
 
 **Run 15** plans and records chapters 40 and 41 in one process (5,723 s), with round 9's two run-15 changes (grips drawn from
@@ -991,7 +1061,11 @@ The robot sequence ([`sequence.py`](analysis/assembly/sequence.py)) keeps the an
    - **Into the trunnion (run 2).** Both arms carry the 7.4 kg chamber upright into the trunnion's jaws. The trunnion turns it upside down, with both arms parked.
    - **Under-floor work, all from above.** The parts go on in this order:
      - the module's dowel and diamond pin;
-     - the outlet plenum and the overflow funnel, each with its face ring held by a PFPE film, and their M4;
+     - the outlet plenum, its face ring held by a PFPE film, and its six M4;
+     - **2026-12-06, the overflow bin** (in place of round 6's funnel block, bolted to the plate on the bench, C00): its four
+       cam brackets one at a time and their eight counterbored M4; the bin's 2-047 into its flange groove on a nest, held by a
+       PFPE film; then the bin, held by its grip block, in from the chamber's front under the brackets' feet and onto the
+       floor, where its weight holds it until the cam shafts go in;
      - the module-present sensor;
      - **round 6, the zero-point clamps** ([hot-swap.md](hot-swap.md) §3.2a):
        - the four posts, turned into the floor's M6 inserts by their studs;
@@ -1002,7 +1076,11 @@ The robot sequence ([`sequence.py`](analysis/assembly/sequence.py)) keeps the an
        pins enter the open modules; then the air is vented and the springs lock them, 2 × 0.5 kN. Until round 5 two captive M6,
        driven on a 130 mm extension, pulled the spigot seal home; they are gone, so the arm pushes it home (132 N running);
      - the Z flange alone and its four M5, then the actuator, belt fold and servo on it (round 6: the servo folded to the back);
-     - the four legs, each with one M6 down its Ø11 bore on a 150 mm extension.
+     - the four legs, each with one M6 down its Ø11 bore on a 150 mm extension. The front-right leg already carries the bin
+       sensor's bracket, fitted on the bench;
+     - 2026-12-06: the right cam shaft's front support plate on the front-right leg's front face and its two M4 (arm B);
+       then a person threads the two cam shafts through it and the brackets, with the four lobes, their set screws and the
+       E-clips.
 4. **Base plate on Fixture B.** Both arms carry the 12 kg base plate onto Fixture B's two columns. Round 6: the zero-point
    release valve goes on it here, because once the chamber is on it stands under the floor.
 5. **Back upright, and across (run 2).**
@@ -1011,8 +1089,8 @@ The robot sequence ([`sequence.py`](analysis/assembly/sequence.py)) keeps the an
    - The eight base-plate-to-leg M6 then go in from below.
    - Round 6: a person routes the release-air line from the valve to both modules, in place of the temporary one.
 6. **Everything else goes on upright, from above or the side.** Run 2's changes are marked "run 2".
-   - The jar. Round 6: it comes in from the front along its lane and up onto its port, held by its grip fin's web, as the
-     tending robot holds it; then its sensor and bracket on the front-right leg, and the bracket's two M4.
+   - 2026-12-06: a person shims the bin's four brackets with a feeler gauge (F07). Until then the jar came in here from the
+     front onto its KF-40 port, held by its grip fin's web, and a person closed its clamp (F07-F08).
    - The LED bar before the liners, with the nozzle (run 2).
    - The liners.
    - The inlet plenum, held by A while B drives its M4 into the back wall.
@@ -1036,7 +1114,8 @@ The robot sequence ([`sequence.py`](analysis/assembly/sequence.py)) keeps the an
    - the helical inserts;
    - lead and fibre routing;
    - the bore seal (felt);
-   - the KF-40 toggle clamp on the jar (round 5: it was a wing-nut clamp);
+   - the overflow bin's cam shafts, lobes and E-clips (C15e) and the shims under its brackets (F07) (2026-12-06; until then
+     the KF-40 toggle clamp on the jar, F08);
    - the rod end's weld-ins (the machine shop, round 6);
    - the zero-point modules' push-in elbows and release-air line (round 6);
    - the SAE-4 threaded ports;
@@ -1047,9 +1126,7 @@ The robot sequence ([`sequence.py`](analysis/assembly/sequence.py)) keeps the an
 
 ## Step table
 
-Run 5 (round 6, 2026-11-25), on the merged round-6 model: every row is from one run, `run_assembly.py` with no `--only`. Generated by `report.py` (`analysis/out/assembly/steps.md`).
-
-Runs 5-7 (round 6, 2026-11-25), on the merged round-6 model: run 5 ran every chapter; runs 6 and 7 re-ran chapter 4a and the changed chapter-4b steps (F01-F05b, F07, F10a-F10f, F11, F50), and the latest run's rows replace the earlier ones (each row of `results.json` keeps a `run` tag). Generated by `report.py` (`analysis/out/assembly/steps.md`).
+Run 16 (round 11, 2026-12-06), on e4f2088's model: two processes, `run_assembly.py --only=M,T` and `--only=C,F` (the planner only, nothing recorded), joined in sequence order in [`results_run16.json`](analysis/out/assembly/results_run16.json). Generated by `report.py` with `ASM_RESULTS=results_run16.json` ([`analysis/out/assembly/steps.md`](analysis/out/assembly/steps.md)). Until 2026-12-06 this table was runs 5-7's (round 6, 2026-11-25); runs 9-15 are in their own results files and the rounds above.
 
 Generated by `report.py` from `run_assembly.py`. Sweep: the part along its insertion path against what is already in its sub-assembly (FCL on 0.1 mm meshes, OpenCascade booleans to confirm a block); gap = smallest clearance on the way. Arm: IK at every 3 mm of the path on one branch, FCL each frame for both arms, tools, D405, changer and held part, the approach planned (RRT-Connect), 1.5 mm depth limit at the seat (byu-vcl PR 318). Clearance = smallest distance from the tool, wrist, forearm and held part to anything they are not meant to touch.
 
@@ -1074,7 +1151,8 @@ Generated by `report.py` from `run_assembly.py`. Sweep: the part along its inser
 | M17 | Spigot O-ring (2-238) over the mandrel into the spigot groove (before the stack: the mandrel reaches into the  | gripper | A (holds: B) | PASS | 0.05 | PASS |  |  |  |
 | M18 | Module body turned upside down (wrist roll) onto its spigot nest, the tube's open end up |  | A | - |  | PASS |  |  |  |
 | M19 | Heater stack, rod and gland plate lowered into the bore from the tube's open end (body upside down); the gland | gripper | A | PASS | 0.20 | PASS |  |  |  |
-| M20 | Six M4 x 20 gland-plate screws on the arc behind the rod end's block (round 6, joints.py) | screwdriver | A | PASS |  | PASS | 1.0 | 2.2 N m | 6/6 screws;  |
+| M19h | Heater stack, rod and gland plate lowered into the bore from: first 2 screws of gland_M50 driven by arm B whil | nutrunner_angle | B (holds: A) | PASS |  | PASS |  | 2.2 N m | 2/2 screws;  collar : screwdriver: B/upper_arm hits Module nest, upright; also no way with nutrunner, nutrunner_angle |
+| M20 | Six M4 x 20 gland-plate screws on the arc behind the rod end's block (round 6, joints.py) | screwdriver | A | PASS |  | PASS | 1.0 | 2.2 N m | 4/4 screws;  |
 | M21 | Handle lowered in front of the rod end's sleeves, then slid 15 mm back onto the gland plate (module upside dow | gripper | A | PASS | 2.43 | PASS | 7.7 |  |  |
 | M22 | Two M4 handle screws | screwdriver | A | PASS |  | PASS | 0.8 | 2.2 N m | 2/2 screws;  |
 | M23 | Striker disc onto the rod end | gripper | A | PASS | 0.12 | PASS |  |  | released 24 mm short and pushed home with the closed fingers |
@@ -1085,107 +1163,125 @@ Generated by `report.py` from `run_assembly.py`. Sweep: the part along its inser
 | M28 | Module turned upside down again (wrist roll) onto its spigot nest, ready for the chamber (C10) |  | A | - |  | PASS |  |  |  |
 | M29 | Right zero-point arm with its clamping pin (SPC mini 20 class, screwed in on the bench) onto the flange's ear  | gripper | A | PASS | 0.30 | PASS | 15.6 |  |  |
 | M30 | Left zero-point arm with its clamping pin onto the flange's ear at 135 deg | gripper | A | PASS | 0.30 | PASS | 14.8 |  |  |
-| C00 | Overflow funnel: its 2-042 in the block's groove, the block (KF-40 stub welded on) and its four M4 x 12 onto t |  | person (bench) | - |  | - |  |  | operations.md A2.13: with the plate on the bench, face down, all four screws are open from above; on the machine two sit under the KF-40 stub's flange (run 6: 2 of 4). Not checked here: the bench is not modelled. |
-| C00a | Floor plate (inserts, the two frame dowels and the overflow funnel already on) onto Fixture P, gland face up,  | vacuum | A | PASS |  | PASS |  |  |  |
+| C00a | Floor plate (inserts and the two frame dowels already in) onto Fixture P, gland face up, by the vacuum gripper | vacuum | A | PASS |  | PASS |  |  |  |
 | C00b | Floor O-ring cord (3.53 mm, vulcanized splice) rolled into the floor plate's pad gland | roller | A (holds: B) | - |  | PASS | 1.1 |  |  |
 | C00c | Frame lowered onto the floor plate's dowels, one arm on each side wall |  |  | - |  | PASS |  | 4.3 kg, 2.1 kg per arm | 4.3 kg;  |
-| C00d | Eighteen M4 x 16 floor-plate screws up through the U-notches into the frame's skirt, from under the plate's ed | nutrunner_angle | A | PASS |  | PART | 2.2 | 1.1 N m | 17/18 screws; in the: approach: no path in 500 iterations |
-| C01 | Chamber (frame + floor plate, 7.4 kg) carried upright by both arms from Fixture P into the trunnion's jaws |  |  | - |  | PASS | 0.0 | 8.25 kg, 4.1 kg per arm | 8.25 kg;  |
+| C00d | Eighteen M4 x 16 floor-plate screws up through the U-notches into the frame's skirt, from under the plate's ed | nutrunner_angle | A | PASS |  | PASS | 2.1 | 1.1 N m | 18/18 screws;  |
+| C01 | Chamber (frame + floor plate, 7.4 kg) carried upright by both arms from Fixture P into the trunnion's jaws |  |  | - |  | PASS | 0.0 | 7.35 kg, 3.7 kg per arm | 7.35 kg;  |
 | C01b | The trunnion turns the chamber upside down (180 deg about x), both arms parked |  |  | - |  | PASS |  |  |  |
-| C02 | Locating dowel and diamond pin into the floor | gripper | A | PASS | 0.05 | PASS | 37.7 | needs 1644 N; arm can push 149 N | TOO MUCH FORCE for the arm: NO: 16x the F/T range; a UR pushing this hard is past its force limit. Arbor press by a person, or a slip fit (g6) with ;  |
+| C01c | The floor-plate screws left from C00d, from above with the chamber upside down in the trunnion | screwdriver | A | - |  | - |  | 1.1 N m | all screws of this joint were already driven (with the part held) |
+| C02 | Locating dowel and diamond pin into the floor | gripper | A | PASS | 0.05 | PASS |  | needs 1644 N; arm can push 149 N | TOO MUCH FORCE for the arm: NO: 16x the F/T range; a UR pushing this hard is past its force limit. Arbor press by a person, or a slip fit (g6) with ;  |
 | C03 | Outlet-plenum O-ring (2-044) into the plenum's flange groove, plenum on a nest, PFPE film | gripper+caps | B | PASS | 1.68 | - |  |  |  |
-| C04 | Outlet plenum with its O-ring and KF-25 port onto the floor | gripper | A | PASS | 1.68 | PASS | 2.0 |  |  |
-| C05 | Six M4 x 12 outlet-plenum screws (60 mm bit extension: two sit beside the KF-25 port) | screwdriver | A | PASS |  | PASS | 2.2 | 2.2 N m | 6/6 screws;  |
+| C04 | Outlet plenum with its O-ring and KF-25 port onto the floor | gripper | A | PASS | 1.68 | PASS |  |  |  |
+| C04h | Outlet plenum with its O-ring and KF-25 port onto the floor: first 2 screws of plenum_out driven by arm B whil | screwdriver | B (holds: A) | PASS |  | PASS |  | 2.2 N m | 2/2 screws; bored #1: screwdriver: B/forearm hits Trunnion jaws; also no way with nutrunner, nutrunner_angle |
+| C05 | Six M4 x 12 outlet-plenum screws (60 mm bit extension: two sit beside the KF-25 port) | nutrunner/screwdriver | A | PASS |  | PASS | 2.2 | 2.2 N m | 4/4 screws;  |
+| C05b | Four overflow-bin cam brackets onto the floor, one at a time (the shims are set upright, F07) | gripper | A | PASS | 0.30 | PASS | 23.6 |  |  |
+| C05c | Eight counterbored M4 x 12 bin-bracket screws into the floor's inserts | nutrunner | A | PASS |  | PASS | 0.0 | 2.2 N m | 8/8 screws;  |
+| C05d | Bin O-ring (FKM 2-047) into the bin's flange groove, bin on a nest, PFPE film to hold it upside down | gripper+caps | B | PASS | 1.68 | - |  |  |  |
+| C05e | Overflow bin (O-ring in, grip fin on) in from the chamber's front under the brackets' feet, 3 mm off its seat, | gripper | B | PASS | 1.00 | PASS | 1.0 |  |  |
 | C09 | Module-present sensor | gripper | A | PASS | 0.82 | PASS | 0.5 |  | released 30 mm short and pushed home with the closed fingers |
 | C09f | Door hinge knuckles onto the frame's front face, one at a time (shimmed at assembly; screws not drawn) | gripper | B | PASS | 0.30 | PASS | 14.6 |  | released 9 mm short and pushed home with the closed fingers; released 9 mm short and pushed home with the closed fingers; released 9 mm short and pushed home with the closed fingers; released 9 mm short and pushed home with the closed fingers |
 | C12 | Z mounting flange alone onto the floor (the actuator goes on after the module, its screws now) | gripper | A | PASS | 0.30 | PASS | 2.9 |  | released 30 mm short and pushed home with the closed fingers |
 | C13 | Four counterbored M5 x 12 Z-flange screws | screwdriver | A | PASS |  | PASS | 2.6 | 4.2 N m | 4/4 screws;  |
-| C09b | Four zero-point posts turned into the floor's M6 inserts by their studs | gripper | A | PASS | 0.30 | PASS | 3.5 |  |  |
+| C09b | Four zero-point posts turned into the floor's M6 inserts by their studs | gripper | A | PASS | 0.30 | PASS | 0.6 |  | released 6 mm short and pushed home with the closed fingers; released 6 mm short and pushed home with the closed fingers |
 | C09c | Two zero-point module plates (10 mm 6061) onto the posts; their screws into the posts' ends are not drawn | vacuum | A | PASS | 0.30 | PASS | 2.1 |  |  |
-| C09d | Two SCHUNK NSE-HT mini 88-20 zero-point modules (Ø88, 1.0 kg) onto the plates, pin face up: the vacuum gripper | vacuum | A | PASS | 0.30 | PASS | 7.2 |  |  |
+| C09d | Two SCHUNK NSE-HT mini 88-20 zero-point modules (Ø88, 1.0 kg) onto the plates, pin face up: the vacuum gripper | vacuum | A | PASS | 0.30 | PASS | 4.1 |  |  |
 | C09e | M5 push-in elbows into the modules' release ports, and a temporary Ø4 release-air line from the cell's supply |  | person | - |  | - |  |  | Small threaded fittings with a tube to follow. The modules have to be open (6 bar) for the clamping pins to enter in C10. |
 | C10 | Build module (upside down) into the Ø96 floor port along its swap path, held by its handle's grip block; dowel | gripper | B | PASS | 0.05 | PASS | 2.2 | needs 109 N (peak 328); arm can push 132 N | peak beyond the arm: robot starts it on the lead-in chamfer (<= 50 N in force mode) and pushes it home in force mode; the two zero-point modu;  |
 | C11 | Release air off: the zero-point modules' springs lock both clamping pins (2 x 0.5 kN); no screws |  | machine | - |  | - |  |  | The cell vents the temporary line. 1 kN holds 4.6x the worst separating load (hot-swap.md 3.2a). The spigot ring is already home: arm B pushed the module in at C10 (132 N running). The captive M6 are gone; the floor keeps their inserts for a hand fallback. |
 | C13b | Z actuator, belt fold, servo, carriage, arm and magnet (pre-assembled) onto the flange | gripper | A | PASS | 0.30 | PASS | 8.9 |  |  |
-| C14 | Four legs onto the floor, one at a time | gripper | A | PASS | 0.30 | PASS | 4.6 |  |  |
+| C14 | Four legs onto the floor, one at a time | gripper | A | PASS | 0.30 | PASS | 3.0 |  |  |
 | C15 | One M6 x 25 down each leg's Ø11 bore (160 mm bit extension) | nutrunner | A | PASS |  | PASS | 1.0 | 7.4 N m | 4/4 screws;  |
-| C15b | Overflow-jar sensor on its bracket, and the bracket's two M4 x 10, onto the front-right leg on the bench befor |  | person (bench) | - |  | - |  |  | A leg on a nest is open on every side; on the machine its back face is hemmed in by the frame, the other legs, the Z servo and (upright) the base plate. Not checked here: the bench nest is not modelled. |
-| F01 | Process base plate onto Fixture B (both arms, one at each end) |  |  | - |  | PASS | 0.0 | 11.79 kg, 5.9 kg per arm | 11.79 kg;  |
+| C15b | Overflow-bin sensor on its bracket, and the bracket's two M4 x 10, onto the front-right leg on the bench befor |  | person (bench) | - |  | - |  |  | A leg on a nest is open on every side; on the machine its back face is hemmed in by the frame, the other legs, the Z servo and (upright) the base plate. Not checked here: the bench nest is not modelled. |
+| C15c | Bin-shaft front support plate onto the front-right leg's front face, from the chamber's front | gripper | B | PASS | 0.30 | PASS | 20.4 |  | released 18 mm short and pushed home with the closed fingers |
+| C15d | Two M4 x 12 support-plate screws into the leg, from the chamber's front | screwdriver | B | PASS |  | PASS | 2.2 | 2.2 N m | 2/2 screws;  |
+| C15e | Two cam shafts (cranks welded on, grips pushed on at the bench) in from the chamber's front along their axes,  |  | person | - |  | - |  |  | Four loose lobes have to be held in line between the brackets while a 5 mm shaft is threaded through them and three C-shaped bores, by feel; the set screws and E-clips are small parts. operations.py A2 times it at 6 min by hand. |
+| F01 | Process base plate (11.8 kg) onto Fixture B: the hoist lifts, both arms guide |  |  | - |  | PASS | 0.0 | 11.79 kg, 5.9 kg per arm | 11.79 kg;  |
 | F02 | Levelling mounts |  | person | - |  | - |  |  | They thread in when the finished process module goes onto the tray (chapter 5); until then Fixture B carries the plate on its ends. |
 | F02b | Zero-point release valve (3/2 NC, 24 V, on its sub-base) onto the base plate; its screws are not drawn | gripper | A | PASS | 0.30 | PASS |  |  |  |
 | F05 | The trunnion turns the chamber assembly (module, Z stage, legs) back upright |  |  | - |  | PASS |  |  |  |
-| F05b | Chamber assembly (with the module, zero-point clamps, Z stage and legs) carried upright by both arms, each hol |  |  | - |  | PASS | 117.6 | 19.62 kg, 9.8 kg per arm | 19.62 kg;  |
-| F06 | Eight M6 x 25 base-plate-to-leg screws, from under the plate | nutrunner_angle | A | PASS |  | PART | 3.0 | 7.4 N m | 7/8 screws; 316 #1: approach: no clear way in to the hole's mouth (A/upper_arm hits Base plate, process module |
+| F05b | Chamber assembly (19.6 kg, with the module, zero-point clamps, Z stage and legs) from the trunnion onto the ba |  |  | - |  | PASS | 117.6 | 19.35 kg, 9.7 kg per arm | 19.35 kg;  |
+| F06 | Eight M6 x 25 base-plate-to-leg screws, from under the plate | nutrunner_angle | A | PASS |  | PASS | 3.0 | 7.4 N m | 8/8 screws;  |
 | F06b | Release-air line: Ø4 tube from the valve through a union Y to both zero-point modules' push-in elbows (in plac |  | person | - |  | - |  |  | Tube routing (deformable), as the hoses in chapter 5. The modules stay locked while the line is swapped: their springs hold. |
-| F07 | Overflow jar in from the front along its lane and up 8 mm onto its KF-40 port, held by its grip fin | gripper | A | PASS | 0.30 | PASS | 15.0 |  |  |
-| F08 | KF-40 toggle clamp (MKS 100318805) round the jar's flange, lever to the front |  | person | - |  | - |  |  | Its hinged ring has to be held open round both flanges before one push on the lever locks it; nothing on the 2F-85 holds the ring open. An air-released KF clamp would let the robot do it (hot-swap.md). |
+| F07 | Bin brackets shimmed: both cranks pointing in (clamped), a feeler gauge between the bin's flange and the floor |  | person | - |  | - |  |  | A feel-and-measure adjustment, set once (joints.py bin_brackets: it sets the 2-047's squeeze at 17-23 %). The robot's tending job (analysis/robot/ops.py job_overflow) then turns the cranks and changes the bin. |
 | F11 | LED bar (small-part vacuum nozzle on its top face) | nozzle | A | PASS | 6.00 | PASS | 6.0 |  |  |
-| F10a | Wall liner, back lower left, in through the door opening and onto its wall | gripper | A | PASS | 0.36 | FAIL | 0.6 |  | arm A: A/gr/right_finger hits Module M50 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles) at 354 mm along the insertion |
-| F10b | Wall liner, back upper left, in through the door opening and onto its wall | gripper | A | PASS | 0.36 | FAIL | 2.6 |  | arm A: A/gr/left_finger hits Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it) at 381 mm along the insertion |
+| F10a | Wall liner, back lower left, in through the door opening and onto its wall (liner wand: two Ø15 suction cups o | wand | A | PASS | 0.36 | PASS | 0.1 |  |  |
+| F10b | Wall liner, back upper left, in through the door opening and onto its wall (liner wand: two Ø15 suction cups o | wand | A | PASS | 0.36 | PASS | 0.1 |  |  |
 | F10c | Wall liner, left, in through the door opening and onto its wall, held by its hanger tab (plate fingers) | gripper+plate | A | PASS | 0.36 | PASS | 0.1 |  |  |
-| F10d | Wall liner, back lower right, in through the door opening and onto its wall | gripper | A | PASS | 0.36 | FAIL | 0.8 |  | arm A: A/gr/right_finger hits Module M50 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles) at 354 mm along the insertion |
-| F10e | Wall liner, back upper right, in through the door opening and onto its wall | gripper | A | PASS | 0.36 | FAIL | 2.6 |  | arm A: A/gr/left_finger hits Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it) at 381 mm along the insertion |
+| F10d | Wall liner, back lower right, in through the door opening and onto its wall (liner wand: two Ø15 suction cups  | wand | A | PASS | 0.36 | PASS | 0.1 |  |  |
+| F10e | Wall liner, back upper right, in through the door opening and onto its wall (liner wand: two Ø15 suction cups  | wand | A | PASS | 0.36 | PASS | 0.1 |  |  |
 | F10f | Wall liner, right, in through the door opening and onto its wall, held by its hanger tab (plate fingers) | gripper+plate | A | PASS | 0.36 | PASS | 0.1 |  |  |
 | F12 | Through-beam fibre heads with their 2-010 O-rings, threaded into the side walls from outside |  | person | - |  | - |  |  | Threading an M6 head with a fibre attached means winding the fibre with it; the ring itself is a pick-and-place. |
 | F13 | Inlet-plenum O-ring (2-044) into the plenum's flange groove, PFPE film | gripper+caps | B | PASS | 1.68 | - |  |  |  |
-| F14 | Inlet plenum with its O-ring and KF-25 port onto the back wall, held there by arm A | gripper | A | PASS | 1.68 | FAIL |  |  | arm A: no IK at the start pose at 0 mm along the insertion; held-part screws: 316 #7: screwdriver: B/tool/screwdriver hits Inlet plenum port (KF-25); also no way with nutrunner |
-| F14h | Inlet plenum with its O-ring and KF-25 port onto the back wa: screws of plenum_in driven while arm A holds it | nutrunner_angle/screwdriver | B (holds: A) | PASS |  | PART | 0.8 | 2.2 N m | 6/7 screws; 316 #7: screwdriver: B/tool/screwdriver hits Inlet plenum port (KF-25); also no way with nutrunner |
-| F15 | Nine M4 x 16 inlet-plenum screws into the back wall | screwdriver | B | - |  | - |  | 2.2 N m | all screws of this joint were already driven (with the part held) |
-| F16 | Vacuum-port adapter (KF-25 stub welded in) with its 2-024 O-ring onto the right wall | gripper | A | PASS | 0.30 | FAIL |  |  | released 12 mm short and pushed home with the closed fingers; held-part screws: 316 #1: screwdriver: B/tool/screwdriver hits A/wrist1; also no way with nutrunner, nutrunner_angle; 316 #2: screwdriver: B/tool/screwdriver hits A/wri |
-| F16h | Vacuum-port adapter (KF-25 stub welded in) with its 2-024 O-: screws of vac_port driven while arm A holds it | nutrunner_angle | B (holds: A) | PASS |  | FAIL |  | 4.2 N m | 0/4 screws; 316 #1: screwdriver: B/tool/screwdriver hits A/wrist1; also no way with nutrunner, nutrunner_angle; 316 #2: screwdriver: B/tool/screwdriver hits A/wrist2; also no way with nutrunner, nutrunner_angle; 316 #3: screwdriver: B/tool/screwdriver hits A/w |
-| F17 | Four M5 x 20 vacuum-port screws | screwdriver | A | - |  | - |  | 4.2 N m | all screws of this joint were already driven (with the part held) |
-| F18 | Recoater rail with its carriage, carriage block, ball nut and arm (bought and pre-assembled on the rail) onto  | gripper | A | PASS | 2.40 | FAIL |  |  | released 24 mm short and pushed home with the closed fingers; held-part screws: d thro: screwdriver: B/upper_arm hits Base plate, process module (MIC-6, 15 mm); also no way with  |
-| F18h | Recoater rail with its carriage, carriage block, ball nut an: screws of rail driven while arm A holds it | nutrunner_angle | B (holds: A) | PASS |  | PART | 1.9 | 2.2 N m | 3/4 screws; d thro: screwdriver: B/upper_arm hits Base plate, process module (MIC-6, 15 mm); also no way with  |
-| F19 | Five M4 x 16 rail screws, driven from inside the chamber toward the back wall | screwdriver | A | - |  | - |  | 2.2 N m | all screws of this joint were already driven (with the part held) |
+| F14 | Inlet plenum with its O-ring and KF-25 port onto the back wall's two dowels by arm B (it hangs there on its ow | gripper | B | PASS | 1.68 | PASS | 14.7 |  |  |
+| F15 | Nine M4 x 16 inlet-plenum screws into the back wall (100 mm bit extension: runs 9-10 met the KF-25 port on one | screwdriver | B | PASS |  | PASS | 0.8 | 2.2 N m | 7/7 screws;  |
+| F16 | Vacuum-port adapter (KF-25 stub welded in) with its 2-024 O-ring onto the right wall's two dowels (it hangs th | gripper | A | PASS | 0.30 | PASS |  |  | released 12 mm short and pushed home with the closed fingers |
+| F17 | Four M5 x 20 vacuum-port screws | screwdriver | A | PASS |  | PASS | 2.6 | 4.2 N m | 4/4 screws;  |
+| F18 | Recoater rail with its carriage, carriage block, ball nut and arm (bought and pre-assembled on the rail) onto  | gripper | B | PASS | 2.40 | FAIL |  |  | released 24 mm short and pushed home with the closed fingers; held-part screws: d thro: screwdriver: A/upper_arm hits Fixture B (open stand); also no way with nutrunner, nutrunne; screws after the slide: d thro: screwdriver: A/tool/screwdriver hits Process cha |
+| F18h | Recoater rail with its carriage, carriage block, ball nut an: screws of rail driven while arm B holds it | nutrunner_angle | A (holds: B) | PASS |  | PART | 0.5 | 2.2 N m | 2/3 screws; d thro: screwdriver: A/upper_arm hits Fixture B (open stand); also no way with nutrunner, nutrunne |
+| F18s | Recoater rail with its carriage, carriage block, b: screws of rail the carriage covered, driven after arm B pu | nutrunner_angle | A | PASS |  | FAIL |  | 2.2 N m | 0/1 screws; d thro: screwdriver: A/tool/screwdriver hits Process chamber body (6061-T6 through-frame from 5.5  |
+| F19 | Five M4 x 16 rail screws, driven from inside the chamber toward the back wall (30 mm bit extension) | screwdriver | A | - |  | - |  | 2.2 N m | all screws of this joint were already driven (with the part held) |
 | F21 | Ball screw in through the right wall's bore and turned through the ball nut (30 turns at 10 mm lead) into the  | gripper | A | PASS | 1.00 | PASS | 3.0 |  | released 33 mm short and pushed home with the closed fingers |
 | F22 | Feedthrough spacer, its two 2-024 O-rings, the Ferrotec unit and the coupling on the left wall | gripper | A | PASS | 0.30 | PASS |  |  |  |
-| F23 | Blind bearing cap and its 2-019 O-ring on the right wall | gripper | A | PASS | 0.30 | FAIL | 22.1 |  | released 15 mm short and pushed home with the closed fingers; held-part screws: 316 #1: screwdriver: B/tool/screwdriver hits A/wrist2; also no way with nutrunner, nutrunner_angle; 316 #2: screwdriver: B/tool/screwdriver hits A/wri |
-| F23h | Blind bearing cap and its 2-019 O-ring on the right wall: screws of bearing_cap driven while arm A holds it | nutrunner_angle | B (holds: A) | PASS |  | FAIL |  | 2.2 N m | 0/4 screws; 316 #1: screwdriver: B/tool/screwdriver hits A/wrist2; also no way with nutrunner, nutrunner_angle; 316 #2: screwdriver: B/tool/screwdriver hits A/wrist2; also no way with nutrunner, nutrunner_angle; 316 #3: screwdriver: B/tool/screwdriver hits A/w |
-| F24 | Four M4 x 20 bearing-cap screws | screwdriver | A | - |  | - |  | 2.2 N m | all screws of this joint were already driven (with the part held) |
-| F25 | Motor standoff, bracket and recoater servo | gripper | A | PASS | 0.05 | FAIL | 0.0 |  | arm A: held:F25:Recoater motor bracket hits Trunnion stands at 0 mm along the insertion |
-| F26 | Blade holder and blade, in through the door opening and up under the recoater arm | gripper | A | FAIL | 0.05 | FAIL | 1.3 |  | sweep: Blade holder blocked by Process chamber body (6061-T6 through-frame from 5 after 43.0 mm; arm A: held:F26:Blade holder hits Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it) at 90 mm along t |
-| F27 | Two M3 x 8 blade screws | nutrunner_angle | A | PASS |  | FAIL |  | 1.1 N m | 0/2 screws; 316 #1: screwdriver: A/tool/screwdriver hits Build module M50: spigot, flange, honed 316L cylinder; 316 #2: screwdriver: A/upper_arm hits Fixture B (open stand); also no way with nutrunner_angle |
-| F28 | Gas knife and dose chute | gripper | A | PASS | 3.00 | PASS | 3.0 |  |  |
+| F23 | Blind bearing cap and its 2-019 O-ring onto the right wall's two dowels (it hangs there; round 7) | gripper | A | PASS | 0.30 | PASS | 22.1 |  | released 15 mm short and pushed home with the closed fingers |
+| F24 | Four M4 x 20 bearing-cap screws | screwdriver | A | PASS |  | PASS | 2.2 | 2.2 N m | 4/4 screws;  |
+| F25 | Motor standoff onto the left wall's feedthrough | gripper | A | PASS | 19.42 | PASS | 18.0 |  |  |
+| F25b | Motor bracket lowered onto the base plate from above | gripper | A | PASS |  | PASS |  |  |  |
+| F25c | Recoater servo onto the bracket, its shaft into the coupling along +x | gripper | A | PASS | 0.05 | PASS | 0.0 |  |  |
+| F26a | Blade holder and blade (the grip fin fitted to the holder by the shop) onto the two-pin bench nest, on its sid | gripper | A | PASS |  | PASS |  |  |  |
+| F27 | Two M3 x 8 blade screws straight down into the holder on the bench nest | screwdriver | A | PASS |  | PASS | 1.5 | 1.1 N m | 2/2 screws;  |
+| F26 | Blade cartridge (holder, grip fin, blade and its two screws) off the bench nest and into the recoater arm's po | gripper+plate | A | PASS | 0.05 | PASS | 4.0 |  |  |
+| F28 | Gas knife and dose chute | gripper | A | PASS | 3.00 | PASS | 8.0 |  |  |
 | F29 | Lid O-ring cord (3.53 mm) rolled into the body's top gland: arm A rolls, arm B feeds the cord | roller | A (holds: B) | - |  | PASS | 0.9 |  |  |
 | F30 | Lid (inserts in) onto the cord, by the vacuum gripper | vacuum | A | PASS | 0.30 | PASS |  |  |  |
-| F31 | Twenty M5 x 25 lid screws, star pattern | screwdriver | A | PASS |  | PASS | 2.6 | 4.2 N m | 20/20 screws;  |
+| F30h | Lid (inserts in) onto the cord, by the vacuum gripper: first 2 screws of lid driven by arm B while arm A holds | screwdriver | B (holds: A) | PASS |  | PASS |  | 4.2 N m | 2/2 screws; 1 of 20 screws under the holding arm's vacuum gripper (100 x 100 mm body) |
+| F31 | Twenty M5 x 25 lid screws, star pattern | screwdriver | A | PASS |  | PASS | 2.6 | 4.2 N m | 18/18 screws;  |
 | F32 | Window-flange O-ring (2-036) into the flange's lower groove, PFPE film | gripper+caps | B | PASS | 1.68 | - |  |  |  |
 | F33 | Field stop | gripper | A | PASS | 0.10 | PASS | 0.1 |  | released 27 mm short and pushed home with the closed fingers |
 | F33b | Window flange with its O-ring (Ø100: the vacuum gripper) | vacuum | A | PASS | 0.30 | PASS |  |  |  |
 | F34 | Six counterbored M4 x 16 window-flange screws (torque-controlled) | screwdriver | A | PASS |  | PASS | 2.2 | 2.2 N m | 6/6 screws;  |
-| F35 | Window O-ring (2-031) into the flange's seat groove | gripper+caps | B | PASS | 1.15 | PASS |  |  |  |
+| F35 | Window O-ring (2-031) into the flange's seat groove | gripper+caps | B | PASS | 1.15 | FAIL |  |  | B/gr/left_finger_tip hits Window flange (6061, two FKM O-ring grooves) (3.0 mm deep); pushed home instead, but no clear way to close the fingers behind it (backing off: B/cap/left_finger_tip hits Window flange (6061, two FKM O-ring grooves) (3.0 mm deep)) at 3 |
 | F36 | Ø2 in. fused-silica window onto its O-ring | gripper | A | PASS | 0.20 | PASS |  |  | released 27 mm short and pushed home with the closed fingers |
 | F37 | FKM flat ring | gripper | A | PASS | 0.30 | PASS | 0.3 |  | released 24 mm short and pushed home with the closed fingers |
 | F37b | Window retaining ring (Ø100: the vacuum gripper) | vacuum | A | PASS | 0.20 | PASS |  |  |  |
 | F38 | Six M3 x 10 retaining-ring screws (torque-controlled: clamp the silica evenly) | screwdriver | A | PASS |  | PASS | 1.5 | 0.8 N m | 6/6 screws;  |
-| F39 | Cover-slide drawer (2-033 in its half-dovetail, put in on the bench) into the lid's front edge | gripper | A | PASS | 0.30 | PASS |  | needs 50 N (peak 358); arm can push 1500 N | released 6 mm short and pushed home with the closed fingers |
+| F39 | Cover-slide drawer (2-033 in its half-dovetail, put in on the bench) into the lid's front edge | gripper | A | PASS | 0.30 | FAIL |  | needs 50 N (peak 358); arm can push 1500 N | arm A: A/gr/left_finger_tip hits Lid screws, M5 x 25 316 socket head #9; pushed home instead, but no clear way to close the fingers behind it (backing off: A/gr/left_finger_tip hits released part (3.0 mm deep)) at 198 mm along the insertion |
 | F40 | Quarter-turn drawer latches |  | robot (custom bit) | - |  | - |  |  | Two quarter-turn studs, turned with a slotted bit on the screwdriver; the latch hardware is an envelope in the model (seals.md: no catalogue latch fits). |
 | F41 | Drawer-closed sensor | gripper | A | PASS | 1.32 | PASS | 1.0 |  | released 18 mm short and pushed home with the closed fingers |
 | F42 | Metering-base O-ring (2-040) on its lid side (groove faces down when fitted: PFPE film) | gripper+caps | B | PASS | 1.68 | - |  |  |  |
 | F42b | Metering-base dock-face O-ring (2-040), groove up | gripper+caps | B | PASS | 1.68 | - |  |  |  |
 | F43 | Metering base alone (feedthrough, coupling and stepper not yet on) onto the lid | gripper | A | PASS | 0.30 | PASS | 23.2 |  |  |
 | F44 | Four M4 x 16 metering-base screws (before the roller feedthrough covers two of them) | nutrunner | A | PASS |  | PASS | 0.0 | 2.2 N m | 4/4 screws;  |
-| F45 | Roller feedthrough (threaded M8 x 1 over its 2-012), coupling, stepper, dock rails, load cell, NFC, side port, | gripper | A | FAIL | 0.30 | FAIL | 0.2 |  | sweep: Roller shaft blocked by Metering base (6061, fluted roller over a 100 mm d after 0.0 mm; arm A: no IK at the start pose at 0 mm along the insertion; sweep: Roller feedthrough O-ring blocked by Metering base (6061, fluted roller over a 100 mm d after 0.0 |
+| F45 | Roller feedthrough (M8 x 1 nose over its 2-012) into the metering base along its axis (arm B) | gripper | B | PASS | 0.02 | PASS | 12.2 |  |  |
+| F45b | Roller drive coupling onto the feedthrough's shaft (arm B) | gripper | B | PASS | 3.00 | PASS |  |  |  |
+| F45c | Dosing stepper, its shaft into the coupling (arm B) | gripper | B | PASS | 3.00 | PASS |  |  |  |
+| F45d | Load cell, then the dock rails on it and the docked sensor, from just above | gripper | A | PASS | 0.30 | PASS | 2.0 |  | released 36 mm short and pushed home with the closed fingers; released 18 mm short and pushed home with the closed fingers |
+| F45e | NFC reader antenna into its pocket in the metering base's side face, from the side | gripper | A | PASS | 0.30 | PASS | 15.5 |  | released 24 mm short and pushed home with the closed fingers |
+| F45f | Side reservoir port's blanked KF-16 stub onto the metering base's side face, from the side | gripper | A | PASS | 0.30 | PASS | 0.2 |  | released 39 mm short and pushed home with the closed fingers |
 | F46 | Reservoir M slid onto the dovetail dock (about 94 N to seat on the dock O-ring) | gripper | A | PASS | 1.10 | PASS |  | needs 94 N; arm can push 191 N |  |
 | F47 | Camera adapter O-ring (2-022), PFPE film | gripper+caps | B | PASS | 1.68 | - |  |  |  |
 | F48 | Camera viewport adapter with its 2-030 | gripper | A | PASS | 0.30 | PASS | 5.7 |  |  |
-| F48b | Camera window gasket (1 mm FKM flat ring), window, flat ring, retaining ring, in that order, then the camera | gripper | A | FAIL | 0.04 | FAIL | 0.1 |  | sweep: Camera window gasket, under the window blocked by Camera viewport adapter + boss (6061; Ø30 bore on  after 1.0 mm; arm A: A/gr/right_finger_tip hits Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM se |
-| F49 | Pressure transducer and relief valve (SAE-4 O-ring-boss ports) |  | person | - |  | - |  |  | Threaded ports need a wrench on a hex and a set torque; a 2F-85 can only spin a plain body. |
-| F50 | The two draw-latch strikes on the chamber's side faces (the hinge knuckles went on in C09f) | gripper | A | PASS | 0.26 | PASS |  |  |  |
+| F48b | Camera window gasket (1 mm FKM flat ring), window and flat ring into the counterbore along the line of sight ( | ringpad | A | PASS | 0.10 | PASS | 4.8 |  |  |
+| F48c | Camera window retaining ring, then the camera, along the line of sight | gripper | A | PASS | 0.30 | PASS |  |  | released 21 mm short and pushed home with the closed fingers |
+| F49 | Pressure transducer and relief valve into their SAE-4 ports from above (threads started by wrist rotation) | gripper | A | PASS | 0.05 | PASS | 19.5 |  |  |
+| F50 | The two draw-latch strikes on the chamber's side faces (the hinge knuckles went on in C09f) | gripper | A | PASS | 0.26 | PASS | 49.5 |  | released 9 mm short and pushed home with the closed fingers |
 | F51 | Door (cord rolled into its half-dovetail on the bench) brought in, knuckles in line | gripper | A | PASS | 0.01 | PASS | 0.0 | needs 725 N |  |
-| F52 | Hinge pins slid in along x | gripper | A | PASS | 0.10 | FAIL |  |  | arm A: A/upper_arm hits A cabinet at 0 mm along the insertion |
-| F03 | Optics posts (moved here: they blocked the side-wall parts and the right latch) onto the base plate, one at a  | gripper | B | PASS | 0.30 | FAIL | 2.2 |  | held-part screws: 316 #3: approach: no path in 500 iterations; 316 #4: approach: no path in 500 iterations; held-part screws: 316 #7: approach: no clear way in to the hole's mouth (no IK (out of reach or joint limit)); 316 #8: approach: no clear way in to the  |
+| F51b | The door's two draw latches closed over their strikes: they hold the door on its cord, knuckles in line |  | robot A | - |  | - |  |  | A toggle lever each, pushed over centre by the closed fingers (about 30 N each, estimate); the latches are envelopes in the model, so the push is not planned |
+| F52 | Left hinge pin slid in from the left along the hinge axis by the pin pusher (a magnet holds its end) | pinrod | A | PASS | 0.10 | PASS | 0.1 |  |  |
+| F52b | Right hinge pin slid in from the right along the hinge axis by the pin pusher | pinrod | A | PASS | 0.10 | PASS | 0.1 |  |  |
+| F03 | Optics posts (moved here: they blocked the side-wall parts and the right latch) onto the base plate, one at a  | gripper | B | PASS | 0.30 | PASS | 2.2 |  |  |
 | F03h | Optics posts (moved here: they blocked the side-wall parts a: screws of bridge_base driven while arm B holds i | nutrunner_angle | A (holds: B) | PASS |  | PASS | 3.0 | 7.4 N m | 2/2 screws;  |
-| F03h | Optics posts (moved here: they blocked the side-wall parts a: screws of bridge_base driven while arm B holds i | nutrunner_angle | A (holds: B) | PASS |  | FAIL |  | 7.4 N m | 0/2 screws; 316 #3: approach: no path in 500 iterations; 316 #4: approach: no path in 500 iterations |
+| F03h | Optics posts (moved here: they blocked the side-wall parts a: screws of bridge_base driven while arm A holds i | nutrunner_angle | B (holds: A) | PASS |  | PASS | 3.0 | 7.4 N m | 2/2 screws;  |
 | F03h | Optics posts (moved here: they blocked the side-wall parts a: screws of bridge_base driven while arm B holds i | nutrunner_angle | A (holds: B) | PASS |  | PASS | 3.0 | 7.4 N m | 2/2 screws;  |
-| F03h | Optics posts (moved here: they blocked the side-wall parts a: screws of bridge_base driven while arm B holds i | nutrunner_angle | A (holds: B) | PASS |  | FAIL |  | 7.4 N m | 0/2 screws; 316 #7: approach: no clear way in to the hole's mouth (no IK (out of reach or joint limit)); 316 #8: approach: no clear way in to the hole's mouth (no IK (out of reach or joint limit)) |
+| F03h | Optics posts (moved here: they blocked the side-wall parts a: screws of bridge_base driven while arm A holds i | nutrunner_angle | B (holds: A) | PASS |  | PASS | 1.2 | 7.4 N m | 2/2 screws;  |
 | F04 | Two M6 x 25 up into each post's bottom cap, from under the plate | screwdriver | A | - |  | - |  | 7.4 N m | all screws of this joint were already driven (with the part held) |
 | F53 | f-theta lens threaded into its adapter ring over its 3 mm shim stack, under the bridge (on the bench, bridge u |  | person | - |  | - |  |  | The Ø90 lens is wider than the 2F-85's 85 mm stroke and threads M85 x 1; a strap wrench by hand (operations.md: lens and ring fitted to the bridge on the bench). |
-| F54 | Optics bridge (13.3 kg, lens and ring under it) onto the four posts, one arm at each end |  |  | - |  | FAIL |  | 14.32 kg, 7.2 kg per arm | 14.32 kg; no collision-free pair of arm poses at the start of the carry |
+| F54 | Optics bridge (13.3 kg, lens and ring under it) onto the four posts: the hoist takes its weight, arm A guides  | gripper | A | PASS | 0.30 | PASS | 13.8 |  | released 15 mm short and pushed home with the closed fingers |
 | F55 | Eight M6 x 35 bridge screws down into the posts | nutrunner | A | PASS |  | PASS | 3.0 | 7.4 N m | 8/8 screws;  |
 | F56 | Galvo riser plate (155 x 130: the vacuum gripper) | vacuum | A | PASS | 0.30 | PASS | 21.2 |  |  |
-| F56b | basiCube 20 scan head on the riser (3.75 kg: the vacuum gripper on its top) | vacuum | A | PASS | 0.30 | FAIL |  |  | arm A: no IK at the start pose at 0 mm along the insertion |
-| F57 | Beam tubes, dichroic and fold-mirror cubes, shutter, photodiode chain and collimator | gripper | A | PASS | 0.00 | FAIL |  |  | arm A: part 107 mm across at the grasp: wider than the 2F-85's 85 mm stroke; arm A: no IK at the start pose at 0 mm along the insertion; arm A: no IK at the start pose at 0 mm along the insertion; arm A: no IK at the start pose at 0 mm along the insertion; arm |
+| F56b | basiCube 20 scan head on the riser (3.75 kg: the vacuum gripper on its top) | vacuum | A | PASS | 0.30 | PASS |  |  |  |
+| F57 | Beam tubes, dichroic and fold-mirror cubes, shutter, photodiode chain and collimator, each slid along the beam | gripper | A | PASS | 0.30 | PASS | 1.0 |  | Enclosed beam tubes #1: released 15 mm short and pushed home with the closed fingers |
+| F57b | Beam alignment and scan-field calibration (alignment laser, power head, test marks) |  | person | - |  | - |  |  | Optics alignment and calibration need judgment and instruments (Edison r7 review); the robot only placed the parts. |
 | F58 | Process fiber routed to the collimator |  | person | - |  | - |  |  | Armoured fiber, >= 100 mm bend radius: cable routing stays manual. |
 | F59 | Class 1 laser guard: T-slot frame, panels, door rail, sliding door, guard lock, operator panel |  | person | - |  | - |  |  | T-slot nuts and 1.5 mm panels up to 730 mm wide; its hardware is not drawn (joints.NOT_DRAWN). |
 | T01 | Process module (84 kg) off Fixture B onto the VLM tray; levelling mounts threaded in |  | person + hoist | - |  | - |  |  | 84 kg is 3.4 times two UR12e payloads; a hoist or lift table. |
@@ -1197,7 +1293,7 @@ Generated by `report.py` from `run_assembly.py`. Sweep: the part along its inser
 
 ## Seals: every O-ring and cord
 
-Every gland comes from `lpbf_low.GLANDS` after `build()`, plus the lid cord. `seals_forces.py` computes the numbers and writes them to [`out/assembly/seals_forces.json`](analysis/out/assembly/seals_forces.json).
+Every gland comes from `lpbf_low.GLANDS` after `build()`, plus the lid cord. `seals_forces.py` computes the numbers and writes them to [`out/assembly/seals_forces.json`](analysis/out/assembly/seals_forces.json). Re-run on e4f2088's model (2026-12-06): the overflow bin's 2-047 replaces the funnel block's 2-042 (+2.0 % installed, +3.2 % while fitting), and nothing else changed.
 
 | Gland | Ring | Installed stretch | Most stretch while fitting | How the cell fits it | Lead-in it needs |
 |---|---|---|---|---|---|
@@ -1205,7 +1301,7 @@ Every gland comes from `lpbf_low.GLANDS` after `build()`, plus the lid cord. `se
 | spigot | 2-238 | +2.3 % | +9.3 % | stretched over the acetal spigot mandrel (cone + 0.45 mm sleeve) and pushed off into the groove by the pusher | floor port's lower edge: 20 deg x 2.5 mm, now in the model (FP-04), = Trelleborg's minimum for 3.53 mm; the spigot's top edge is covered by the mandrel's sleeve |
 | gland_plate_M50 | 2-034 | +1.5 % | +3.4 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
 | rod_M50 x 2 | 2-114 | +2.2 % on the rod; OD -3.8 % in the groove | folded: ~34 % bending strain at a 2.5 mm fold | folded into the slotted loader tube (kidney fold), pushed through the Ø15.93 throat and released into the groove, the deeper groove first; then the rod enters on the PEEK bullet | rod end: the bullet's 15 deg nose (>= 3.0 mm at 15 deg); the throat's edges rounded R0.2-0.4 and polished |
-| overflow_funnel | 2-042 | +2.0 % | +3.2 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
+| overflow_bin | 2-047 | +0.3 % | +1.2 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
 | floor | 3.53 mm cord (vulcanized splice) | cord (no stretch); a moulded 2-277 would be +1.73 % (+1.16 to +2.31 % over tolerance) | corners R11.5: 13 % bending strain (Parker: R >= 10.6) | floor plate face up on Fixture P: cord laid in by arm B, rolled home by arm A's 3.2 mm wheel; nothing above the plate yet, so the roller has the whole gland to itself | none (axial face seal) |
 | inlet_plenum | 2-044 | +2.0 % | +3.1 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
 | outlet_plenum | 2-044 | +2.0 % | +3.1 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
@@ -1254,7 +1350,7 @@ The reservoir plate's leading edge slides across the dock's 2-040. It should get
 
 **Lubricant.** A film of Krytox LVP, wiped on with a lint-free swab.
 - It is a PFPE grease: 1 × 10⁻¹³ Torr at 20 °C, rated -15 to 300 °C, and Chemours lists Viton A as compatible ([data sheet](https://cdn.shopify.com/s/files/1/0270/6758/0483/files/Krytox_LVP.pdf), 22:36 UTC). A 2 oz tube is listed at $90-220.
-- The film also holds a face ring in a groove that faces down when the part goes on: the gland plate, the outlet and inlet plenums, the funnel block, the window flange, the metering base's lid side and the camera adapter.
+- The film also holds a face ring in a groove that faces down when the part goes on: the gland plate, the outlet and inlet plenums, the overflow bin, the window flange, the metering base's lid side and the camera adapter.
   - That is common practice, but it is the step where a ring falls out unseen.
   - So the D405 looks at each of these grooves just before the part goes on, and the force check below catches a ring pinched under the flange.
 
@@ -1344,7 +1440,7 @@ The reservoir plate's leading edge slides across the dock's 2-040. It should get
 5. **Rod gland: open grooves instead of a throat** (`cad/modules_low.py`, gland plate). This is optional, but it removes the riskiest seal step (M12; M18 in runs 1-2).
    - Split the 14 mm gland plate at the first groove. A 5 mm 316L retainer ring then forms each groove's outer side, held by the same six M4.
    - Each 2-114 then drops into an open, stepped bore instead of being folded through a Ø15.93 throat.
-6. **KF-40 clamp on the overflow jar: over-centre lever clamp** (`cad/lpbf_low.py`, "Overflow clamp").
+6. **MOOT since 2026-12-06** (the jar and its clamp are gone, decisions.md items 9 and 10). **KF-40 clamp on the overflow jar: over-centre lever clamp** (`cad/lpbf_low.py`, "Overflow clamp").
    - A hinged wing-nut clamp needs two hands (F08: a person). A lever-type KF-40 clamp can be closed by one 2F-85 pushing its lever.
 7. **Door: robot-closable clamps, and a 2.62 mm cord** (`cad/lpbf_low.py`, door).
    - **Clamps:** the two 1807A61 draw latches need 725 N each to set (seals.md); a person does F51 today. seals.md (b)'s pneumatic over-centre clamps (DE-STA-CO 802-U class, 890 N) would let the robot or the controller close the door.
@@ -1375,12 +1471,12 @@ The reservoir plate's leading edge slides across the dock's 2-040. It should get
 12. **The check doesn't test the fingers against the part they hold** (`run_assembly.py`). C10's grasp had the fingers inside the
     bore in runs 1-3, and it passed; it was found by reading the grasp. A check would need contact depth, because the pads touch
     the part by design.
-13. **The jar's KF-40 toggle clamp is still a person's step** (F08). An air-released KF clamp, or a bayonet jar, would let the
+13. **MOOT since 2026-12-06** (the jar and its clamp are gone). **The jar's KF-40 toggle clamp is still a person's step** (F08). An air-released KF clamp, or a bayonet jar, would let the
     robot do it ([hot-swap.md](hot-swap.md)).
 
 **Which remaining failures depend on these patches:**
 - C02 (dowels: the arm can push 149 N, the press needs 1.6 kN) needs 4.
-- F08 (KF-40 clamp, a person) needs 6.
+- F08 (KF-40 clamp, a person) needed 6. It is gone since 2026-12-06.
 - F51 (door latches, a person) needs 7.
 - F14, F16 and F23 need 9. In F14 arm A can't reach behind the back wall to hold the inlet plenum while B screws it. In F16 and F23 arm B's driver meets arm A's holding wrist at the vacuum port and the bearing cap. Pins remove the holding.
 - F45 (roller feedthrough) is threaded. The straight sweep can't show a screw motion; a person or a spinning wrist does it.

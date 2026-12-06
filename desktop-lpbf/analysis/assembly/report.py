@@ -1,7 +1,8 @@
 """Tables and the replay file from run_assembly.py's results (issue #260, PR #266).
 
     /tmp/venv/bin/python desktop-lpbf/analysis/assembly/report.py
-Reads analysis/out/assembly/results.json (+ results_M.json if chapter 3 was re-run on its own), seals_forces.json and
+Reads analysis/out/assembly/results.json (ASM_RESULTS names another file there, e.g. results_run16.json; + results_M.json if
+chapter 3 was re-run on its own), seals_forces.json and
 /tmp/asm/frames.pkl (ASM_DIR overrides /tmp/asm); writes steps.md (the step table), sequence.json (for render_build.py: parts, insertion waypoints
 ending at the identity, tool, arm, clearance, pass/fail, seal method) and push.json (largest push at the force steps'
 poses, with link masses loading only the joints upstream of them, as shop_checks.joint_torques).
@@ -24,13 +25,15 @@ sys.path.insert(0, str(HERE))
 
 
 PARTIAL = ("results_M.json", "results_M_C.json")     # run_assembly.py --only=M / --only=M,C: re-runs of chapter 3 (and 4a)
+# the full run's results (2026-12-06: runs since 9 keep their own results_runN.json, so ASM_RESULTS points the tables at one)
+RESULTS = os.environ.get("ASM_RESULTS", "results.json")
 
 
 def load_rows():
     """results.json's rows, with the chapters of a partial re-run (PARTIAL) replacing theirs; each row keeps a 'run' tag."""
-    rows = json.loads((OUT / "results.json").read_text())["rows"]
+    rows = json.loads((OUT / RESULTS).read_text())["rows"]
     for r in rows:
-        r.setdefault("run", "results.json")
+        r.setdefault("run", RESULTS)
     for name in PARTIAL:
         pm = OUT / name
         if not pm.exists():
@@ -125,7 +128,7 @@ def sequence_json(rows, dual=None):
             elif k == "@posts":
                 out += [n for n in names if n.startswith("Optics bridge posts")]
             elif k == "@chamberset":
-                out.append("(everything in the chamber sub-assembly: chamber body, inserts, outlet plenum, funnel, module, Z stage, legs and their screws)")
+                out.append("(everything in the chamber sub-assembly: chamber body, inserts, outlet plenum, overflow bin and its brackets, module, Z stage, legs and their screws)")
             else:
                 out += [n for n in names if k in n and not any(x in n for x in exclude) and (screws or "x McMaster" not in n or "insert" in n.lower())]
         seen, res = set(), []

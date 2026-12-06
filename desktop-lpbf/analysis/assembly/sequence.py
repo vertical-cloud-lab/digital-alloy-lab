@@ -13,8 +13,8 @@ re-ordered so that every screw is driven from above or from the side and nothing
     striker. The rod end is a 316L block with seven weld-in feedthroughs, welded to the rod by the shop, so nothing is
     fitted to it here (round 6: the hermetic connector and the thermal cutoff are gone from the model, electrical.md
     section 13). It is turned upright for the plate, then turned over again for the chamber;
-  * the chamber is worked upside down on Fixture C (outlet plenum, overflow funnel, module, Z stage and legs all go on
-    from above), then both arms turn it over by two legs onto the base plate, which waits on Fixture B, an open stand
+  * the chamber is worked upside down on Fixture C (outlet plenum, the overflow bin's brackets and the bin itself, module,
+    Z stage and legs all go on from above; gravity holds the bin's flange on the floor until its cam shafts go in), then both arms turn it over by two legs onto the base plate, which waits on Fixture B, an open stand
     the arms reach under (posts' and legs' base screws from below);
   * everything else goes on the upright chamber from above or the side.
 
@@ -174,18 +174,14 @@ def steps(module="M50"):
     # lowered onto it (two dowels locate it), the 18 floor screws driven up from under the plate's edge, then both arms turn the
     # chamber over onto Fixture C for the under-floor work.
     fp_ins = ["Chamber floor plate", "Helical inserts for the module screws", "Z-flange helical inserts", "Leg helical inserts",
-              "Outlet-plenum helical", "Overflow-funnel helical", "Floor-plate dowels", "Zero-point post helical"]
+              "Outlet-plenum helical", "Overflow-bin bracket helical", "Floor-plate dowels", "Zero-point post helical"]
     fr_ins = ["Process chamber body", "Lid screw helical inserts", "Recoater rail helical inserts", "Inlet-plenum helical",
               "Vacuum-port adapter helical", "Bearing-cap helical"]
-    # round 6 (run 7): the overflow funnel is bolted to the floor plate on the bench first, as the hand op does (operations.md A2.13):
-    # upside down in chapter 4a (C06-C08 until run 6) two of its four M4 sit under the KF-40 stub's flange, where no driver reaches
-    # them. Fixture P's column is cut back to x <= 60 so the funnel and its stub hang beside it.
-    a(N("C00", "Overflow funnel: its 2-042 in the block's groove, the block (KF-40 stub welded on) and its four M4 x 12 onto the floor "
-        "plate's underside, on the bench before C00a", "person (bench)",
-        "operations.md A2.13: with the plate on the bench, face down, all four screws are open from above; on the machine two sit under "
-        "the KF-40 stub's flange (run 6: 2 of 4). Not checked here: the bench is not modelled."))
-    a(P("C00a", "Floor plate (inserts, the two frame dowels and the overflow funnel already on) onto Fixture P, gland face up, by the "
-        "vacuum gripper", fp_ins + ["Overflow funnel block", "Overflow funnel O-ring", "Overflow port"],
+    # 2026-12-06: the overflow funnel block, its KF-40 port, the jar and the jar's toggle clamp are gone (decisions.md items 9 and
+    # 10; powder-recovery.md). Round 6's C00 (the funnel bolted to the plate on the bench) and F07-F08 (the jar and its clamp) are
+    # replaced by the bin's steps C05b-C05e and C15c-C15e, upside down on Fixture C, and F07 upright. Fixture P's column stays cut
+    # back to x <= 60 (it was for the funnel's KF-40 stub), as runs 7-15 checked it.
+    a(P("C00a", "Floor plate (inserts and the two frame dowels already in) onto Fixture P, gland face up, by the vacuum gripper", fp_ins,
         "chamber", "chamber_up_P", [(0, 0, 0), (0, 0, 150)], tool="vacuum", grasp=dict(point=(-105.0, 5.0, 0.0), z=DN, x=(1.0, 0.0, 0.0))))
     a(dict(do="seal", id="C00b", label="Floor O-ring cord (3.53 mm, vulcanized splice) rolled into the floor plate's pad gland",
            keys=["Floor O-ring"], grp="chamber", phase="chamber_up_P", method="roller", ring="floor", tool="roller", actor="A", holder="B"))
@@ -196,7 +192,8 @@ def steps(module="M50"):
         "floor", "chamber", "chamber_up_P", torque_Nm=1.1, later_ok=True))
     a(dict(do="dual", id="C01", label="Chamber (frame + floor plate, 7.4 kg) carried upright by both arms from Fixture P into the trunnion's jaws",
            keys=["@chamberset"], grp="chamber", phase="chamber_up_T", frm="chamber_up_P", whole=True, path=[(0, 0, 0), (0, 0, 120)],
-           docks="PT", grip_gap=16.0, lift=230.0,      # run 7: 230 (was 150): the funnel's KF-40 stub now hangs 62 mm under the plate
+           docks="PT", grip_gap=16.0, lift=230.0,      # run 7: 230 (was 150) for the funnel's KF-40 stub, 62 mm under the plate; gone
+                                                       # since 2026-12-06, the lift is kept as runs 7-15 checked it
            grasps={"A": dict(point=(-148.0, 60.0, 108.0), z=DN, x=(1.0, 0.0, 0.0)), "B": dict(point=(148.0, 60.0, 108.0), z=DN, x=(1.0, 0.0, 0.0))}))
     a(dict(do="rotate", id="C01b", label="The trunnion turns the chamber upside down (180 deg about x), both arms parked", grp="chamber",
            frm="chamber_up_T", to="chamber_inv"))
@@ -212,9 +209,26 @@ def steps(module="M50"):
     a(P("C04", "Outlet plenum with its O-ring and KF-25 port onto the floor", ["outlet plenum", "Outlet plenum O-ring", "Outlet plenum port"],
         "chamber", "chamber_inv", [(0, 0, 0), (0, 0, -180)], merge="plenum_out", hold_first=dict(joint="plenum_out", k=2)))
     # round 6 (run 6): two of these sit beside the plenum's KF-25 port (moved to its left end in round 5); a 60 mm bit extension keeps
-    # the driver's body above the port. (The funnel, C06-C08 until run 6, now goes on with the floor plate: C00.)
+    # the driver's body above the port. (The funnel, C06-C08 until run 6 and C00 in runs 7-15, is gone since 2026-12-06.)
     a(S("C05", "Six M4 x 12 outlet-plenum screws (60 mm bit extension: two sit beside the KF-25 port)", "plenum_out", "chamber",
         "chamber_inv", torque_Nm=2.2, long_bit=60.0))
+    # 2026-12-06: the overflow bin (lpbf_low.BIN, joints.py bin_brackets; operations.py A2 does the same upright, by hand). Upside
+    # down the floor's underside faces up, so the four cam brackets drop straight onto it before anything else is under the floor
+    # nearby (the zero-point posts, the Z flange and the legs come later), and the bin's flange rests on its O-ring by its own
+    # weight until the cam shafts go in (C15e). The bin comes in on its service path (lpbf_low.BIN_PATH, reversed: from the front,
+    # 3 mm off its seat, under the brackets' feet, then onto the floor), held by its grip block as the tending robot holds it
+    # (analysis/robot/ops.py job_overflow); upside down the chamber's front faces the back, so arm B. The lobes are drawn clamped
+    # under the rails and are not in the cell yet, so the sweep does not meet them.
+    a(P("C05b", "Four overflow-bin cam brackets onto the floor, one at a time (the shims are set upright, F07)", ["Overflow bin cam brackets"],
+        "chamber", "chamber_inv", [(0, 0, 0), (0, 0, -120)], per_solid=True))
+    a(S("C05c", "Eight counterbored M4 x 12 bin-bracket screws into the floor's inserts", "bin_brackets", "chamber", "chamber_inv", torque_Nm=2.2))
+    a(dict(do="seal", id="C05d", label="Bin O-ring (FKM 2-047) into the bin's flange groove, bin on a nest, PFPE film to hold it upside down",
+           keys=["Overflow bin O-ring"], grp="bin", phase="chamber_inv", method="ring", ring="overflow_bin", tool="gripper+caps",
+           actor="B", path=[(0, 0, 0), (0, 0, 60)]))
+    a(P("C05e", "Overflow bin (O-ring in, grip fin on) in from the chamber's front under the brackets' feet, 3 mm off its seat, then onto "
+        "the floor's underside, held by its grip block", ["Overflow bin (", "Overflow bin O-ring", "Overflow bin grip fin"], "chamber",
+        "chamber_inv", [(0, 0, 0), (0, 0, -3), (0, -260, -3)], merge="bin", actor="B",
+        grasp=dict(point=(88.0, -89.0, -88.0), z=(0.0, 1.0, 0.0), x=(1.0, 0.0, 0.0), width=24.0)))
     a(P("C09", "Module-present sensor", ["Module-present sensor"], "chamber", "chamber_inv", "explode", note="its bracket screws are not drawn"))
     # round 6 (run 6): the door's hinge knuckles go on here, before the module, one at a time: upright (F50 in run 5) a fingertip met
     # the module handle's grip block, which stands in front of them. Upside down, the chamber's front faces the back: arm B.
@@ -259,13 +273,25 @@ def steps(module="M50"):
         [(0, 0, 0), (0, 0, -150)], grasp=dict(point=(0.0, 80.0, -170.0), z=UP, x=(1.0, 0.0, 0.0)), note="its screws to the flange are not drawn"))
     a(P("C14", "Four legs onto the floor, one at a time", ["@legs"], "chamber", "chamber_inv", [(0, 0, 0), (0, 0, -120)], per_solid=True))
     a(S("C15", "One M6 x 25 down each leg's Ø11 bore (160 mm bit extension)", "legs", "chamber", "chamber_inv", torque_Nm=7.4, long_bit=165.0))
-    # round 6 (run 6): the jar sensor's bracket bolts to the front-right leg's back face. Upright (F09, F09b in run 5) arm A could not
-    # reach it from the front, and the bracket's M4 were hemmed in by the base plate; upside down (run 6's first pass) arm A's forearm
-    # met the frame and its wrist the legs and the Z servo. So it is fitted to the leg before the leg goes on (C14): a sub-assembly on
-    # the bench, which this check does not model
-    a(N("C15b", "Overflow-jar sensor on its bracket, and the bracket's two M4 x 10, onto the front-right leg on the bench before C14",
+    # round 6 (run 6): the jar sensor's bracket (the bin sensor's since 2026-12-06) bolts to the front-right leg's back face. Upright
+    # (F09, F09b in run 5) arm A could not reach it from the front, and the bracket's M4 were hemmed in by the base plate; upside down
+    # (run 6's first pass) arm A's forearm met the frame and its wrist the legs and the Z servo. So it is fitted to the leg before the
+    # leg goes on (C14): a sub-assembly on the bench, which this check does not model
+    a(N("C15b", "Overflow-bin sensor on its bracket, and the bracket's two M4 x 10, onto the front-right leg on the bench before C14",
         "person (bench)", "A leg on a nest is open on every side; on the machine its back face is hemmed in by the frame, the other legs, "
         "the Z servo and (upright) the base plate. Not checked here: the bench nest is not modelled."))
+    # 2026-12-06: the right cam shaft's front support goes on the front-right leg's front face (the chamber's front faces the back
+    # upside down: arm B), then a person threads the two shafts through it and the brackets with the lobes on (operations.py A2)
+    a(P("C15c", "Bin-shaft front support plate onto the front-right leg's front face, from the chamber's front", ["Overflow bin shaft front support"],
+        "chamber", "chamber_inv", [(0, 0, 0), (0, -120, 0)], actor="B"))
+    a(S("C15d", "Two M4 x 12 support-plate screws into the leg, from the chamber's front", "bin_front_support", "chamber", "chamber_inv",
+        actor="B", torque_Nm=2.2))
+    a(N("C15e", "Two cam shafts (cranks welded on, grips pushed on at the bench) in from the chamber's front along their axes, through the "
+        "support plate's and the brackets' C-shaped bores, the four lobes threaded on between the brackets as they go (M3 set screws on "
+        "their flats, high sides toward the rails with the cranks pointing in, so the bin is clamped); an E-clip in each shaft's groove "
+        "behind the back lobe", "person",
+        "Four loose lobes have to be held in line between the brackets while a 5 mm shaft is threaded through them and three C-shaped "
+        "bores, by feel; the set screws and E-clips are small parts. operations.py A2 times it at 6 min by hand."))
     # =========================================================== chapter 4b: base plate and posts on Fixture B
     a(dict(do="dual", id="F01", label="Process base plate (11.8 kg) onto Fixture B: the hoist lifts, both arms guide", keys=["Base plate, process"],
            grp="machine", phase="upright", path=[(0, 0, 0), (0, 0, 150)], lift_aid="hoist: a person runs a small chain hoist on a jib with a lifting bar; the two arms only guide the part along the checked path (Edison r7 review: no standard or precedent for two arms on separate MiR250s sharing a load over ~10 kg)",
@@ -292,16 +318,12 @@ def steps(module="M50"):
     a(N("F06b", "Release-air line: Ø4 tube from the valve through a union Y to both zero-point modules' push-in elbows (in place of the "
         "temporary line); the valve's supply comes from the rack's air prep in chapter 5", "person",
         "Tube routing (deformable), as the hoses in chapter 5. The modules stay locked while the line is swapped: their springs hold."))
-    # round 6 (the merged layout): the jar sits at the overflow slot's front end, (94, -46), its KF-40 joint at z -82, and has a grip
-    # fin: an I-section level with the module's grip block and 100 mm to its right (automation.py section 8). It comes in from the
-    # front along its lane and up 8 mm onto the centring ring (operations.md U4.7 reversed); arm A holds the fin's 40 mm web from the
-    # front, as the tending robot does.
-    a(P("F07", "Overflow jar in from the front along its lane and up 8 mm onto its KF-40 port, held by its grip fin", ["Overflow jar"],
-        "machine", "upright", [(0, 0, 0), (0, 0, -8), (0, -260, -8)], actor="A",
-        grasp=dict(point=(100.0, -141.0, -45.0), z=(0.0, 1.0, 0.0), x=(1.0, 0.0, 0.0), width=40.0)))
-    a(N("F08", "KF-40 toggle clamp (MKS 100318805) round the jar's flange, lever to the front", "person",
-        "Its hinged ring has to be held open round both flanges before one push on the lever locks it; nothing on the 2F-85 holds "
-        "the ring open. An air-released KF clamp would let the robot do it (hot-swap.md)."))
+    # 2026-12-06: the jar (F07) and its KF-40 toggle clamp (F08) are gone; the bin went on upside down (C05b-C05e, C15c-C15e). Upright,
+    # its weight is on the clamped lobes for the first time, so the brackets' shims are set now
+    a(N("F07", "Bin brackets shimmed: both cranks pointing in (clamped), a feeler gauge between the bin's flange and the floor at each "
+        "bracket reads 0.05-0.15 mm; where it doesn't, that bracket's two M4 are slackened and its shims changed", "person",
+        "A feel-and-measure adjustment, set once (joints.py bin_brackets: it sets the 2-047's squeeze at 17-23 %). The robot's "
+        "tending job (analysis/robot/ops.py job_overflow) then turns the cranks and changes the bin."))
     a(P("F11", "LED bar (small-part vacuum nozzle on its top face)", ["Layer-light"], "machine", "upright", "explode", tool="nozzle"))
     # round 6 (run 6): the six liner pieces go in through the door opening along operations.md M3's ways out, reversed (the hand op A2
     # does the same): the back halves first, then each side liner (in 6 mm low through the opening, up 6 mm, out to 4 mm from its

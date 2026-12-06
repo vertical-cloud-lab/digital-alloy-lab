@@ -77,16 +77,16 @@
     "chamfer_needed": "rod end: the bullet's 15 deg nose (>= 3.0 mm at 15 deg); the throat's edges rounded R0.2-0.4 and polished"
    },
    {
-    "gland": "overflow_funnel",
-    "ring": "2-042",
+    "gland": "overflow_bin",
+    "ring": "2-047",
     "n": 1,
     "cs": 1.78,
-    "ring_id": 82.27,
+    "ring_id": 114.02,
     "kind": "face",
-    "closure": "overflow funnel block (316L) under the floor",
+    "closure": "overflow bin (316L) on the floor's underside (6061), lifted by four cam lobes",
     "dovetail": false,
-    "installed_stretch_pct": 2.0,
-    "install_stretch_pct": 3.2,
+    "installed_stretch_pct": 0.3,
+    "install_stretch_pct": 1.2,
     "method": "2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed",
     "chamfer_needed": "none (axial face seal)"
    },
