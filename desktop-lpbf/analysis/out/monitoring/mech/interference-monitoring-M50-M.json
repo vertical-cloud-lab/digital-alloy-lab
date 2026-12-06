@@ -9638,7 +9638,7 @@
    "at": 0.0,
    "moving": "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
    "other": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
-   "gap_mm": 35.732
+   "gap_mm": 35.441
   },
   {
    "group": "module",
@@ -13271,7 +13271,7 @@
    "at": 157.5,
    "moving": "Overflow bin cam crank, left (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the left shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
-   "gap_mm": 140.679
+   "gap_mm": 140.529
   },
   {
    "group": "bincrankl",
@@ -13362,7 +13362,7 @@
    "at": 21.92,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)",
-   "gap_mm": 4.5
+   "gap_mm": 4.2
   },
   {
    "group": "bin",
@@ -13390,7 +13390,7 @@
    "at": 76.71,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
-   "gap_mm": 5.852
+   "gap_mm": 5.571
   },
   {
    "group": "bin",
@@ -13408,6 +13408,13 @@
   },
   {
    "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
+   "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
+   "gap_mm": 7.246
+  },
+  {
+   "group": "bin",
    "at": 10.96,
    "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
    "other": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
@@ -13415,17 +13422,10 @@
   },
   {
    "group": "bin",
-   "at": 0.0,
-   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
-   "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
-   "gap_mm": 7.546
-  },
-  {
-   "group": "bin",
    "at": 21.92,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Outlet plenum O-ring (FKM 75A 2-044, face seal under the floor)",
-   "gap_mm": 7.955
+   "gap_mm": 7.662
   },
   {
    "group": "bin",
@@ -13467,7 +13467,7 @@
    "at": 0.0,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
-   "gap_mm": 9.0
+   "gap_mm": 8.7
   },
   {
    "group": "bin",
@@ -13481,7 +13481,14 @@
    "at": 0.0,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
-   "gap_mm": 9.5
+   "gap_mm": 9.2
+  },
+  {
+   "group": "bin",
+   "at": 10.96,
+   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
+   "other": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
+   "gap_mm": 9.897
   },
   {
    "group": "bin",
@@ -13499,17 +13506,17 @@
   },
   {
    "group": "bin",
-   "at": 10.96,
-   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
-   "other": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
-   "gap_mm": 10.191
-  },
-  {
-   "group": "bin",
    "at": 0.0,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
-   "gap_mm": 11.046
+   "gap_mm": 10.746
+  },
+  {
+   "group": "bin",
+   "at": 65.75,
+   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
+   "other": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
+   "gap_mm": 11.2
   },
   {
    "group": "bin",
@@ -13522,28 +13529,21 @@
    "group": "bin",
    "at": 65.75,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
-   "other": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
-   "gap_mm": 11.5
-  },
-  {
-   "group": "bin",
-   "at": 0.0,
-   "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
-   "other": "Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)",
-   "gap_mm": 12.5
-  },
-  {
-   "group": "bin",
-   "at": 65.75,
-   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Door balance springs (2 x torsion spring, 302 SS wire \u00d82.5, mean \u00d830, 7.75 turns, axial ends; 0.48 N m/rad each, wound 12.3 deg at shut; drawn as their envelope)",
-   "gap_mm": 12.5
+   "gap_mm": 12.2
   },
   {
    "group": "bin",
    "at": 54.79,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay off the coils)",
+   "gap_mm": 12.2
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
+   "other": "Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)",
    "gap_mm": 12.5
   },
   {
@@ -13558,14 +13558,14 @@
    "at": 54.79,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped \u00d85 bore under the right shaft)",
-   "gap_mm": 13.242
+   "gap_mm": 13.017
   },
   {
    "group": "bin",
    "at": 0.0,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
-   "gap_mm": 13.855
+   "gap_mm": 13.555
   },
   {
    "group": "bin",
@@ -13586,7 +13586,7 @@
    "at": 10.96,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Overflow-bin present sensor (inductive M12, PNP)",
-   "gap_mm": 15.549
+   "gap_mm": 15.378
   },
   {
    "group": "bin",
@@ -13649,14 +13649,14 @@
    "at": 0.0,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
-   "gap_mm": 23.382
+   "gap_mm": 23.082
   },
   {
    "group": "bin",
    "at": 0.0,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
-   "gap_mm": 24.031
+   "gap_mm": 23.732
   },
   {
    "group": "bin",
@@ -13705,7 +13705,14 @@
    "at": 0.0,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
-   "gap_mm": 34.76
+   "gap_mm": 34.466
+  },
+  {
+   "group": "bin",
+   "at": 10.96,
+   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
+   "other": "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
+   "gap_mm": 34.828
   },
   {
    "group": "bin",
@@ -13713,13 +13720,6 @@
    "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
    "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "gap_mm": 35.0
-  },
-  {
-   "group": "bin",
-   "at": 10.96,
-   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
-   "other": "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
-   "gap_mm": 35.124
   },
   {
    "group": "bin",
@@ -13754,14 +13754,14 @@
    "at": 65.75,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
-   "gap_mm": 61.5
+   "gap_mm": 61.2
   },
   {
    "group": "bin",
    "at": 208.21,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Laser guard panels (1.5 mm aluminium)",
-   "gap_mm": 61.5
+   "gap_mm": 61.2
   },
   {
    "group": "bin",
@@ -13810,7 +13810,7 @@
    "at": 0.0,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
-   "gap_mm": 100.72
+   "gap_mm": 100.445
   },
   {
    "group": "bin",
@@ -13831,7 +13831,7 @@
    "at": 0.0,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Argon line (1/4 in. 316L)",
-   "gap_mm": 117.82
+   "gap_mm": 117.777
   },
   {
    "group": "bin",
@@ -13908,11 +13908,6 @@
    "a": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
    "b": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
    "why": "fin's stub welded to the bin's front wall"
-  },
-  {
-   "a": "Overflow bin cam crank, left (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the left shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
-   "b": "Overflow bin crank grip, left (acetal, \u00d88 x 14, turns on the crank's pin; kept by a push-on ring)",
-   "why": "the grip turns on the crank's pin"
   },
   {
    "a": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
@@ -14010,5 +14005,5 @@
    "why": "tube in the valve's push-in port"
   }
  ],
- "runtime_s": 316.3
+ "runtime_s": 176.8
 }

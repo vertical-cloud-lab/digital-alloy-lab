@@ -176,7 +176,7 @@ video's chapter 60 also shows round 7's figures, as published: this re-run wrote
   - Ask JLCCNC for the frame's manual quote as a second source.
   - Keep the printed aluminium body as a fallback for when the VF-4 queue, not the money, is the constraint.
 
-![Where the hours go, by group and activity (the 2026-12-06 re-run: 317.9 h, 65 parts)](img/route-hours.png)
+![Where the hours go, by group and activity (the 2026-12-06 second pass: 331.0 h, 68 parts)](img/route-hours.png)
 
 ## 1. Where the 287.3 h go
 
