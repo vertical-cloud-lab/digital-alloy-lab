@@ -1,8 +1,8 @@
 {
  "model": {
   "bodies": 133,
-  "geoms": 6625,
-  "meshes": 6625
+  "geoms": 6607,
+  "meshes": 6607
  },
  "sweep": {
   "recoater": [
@@ -73,7 +73,7 @@
    {
     "other": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
     "at": 90.0,
-    "depth_mm": 2.62,
+    "depth_mm": 2.5,
     "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
    }
   ]
@@ -562,5 +562,5 @@
    }
   }
  ],
- "runtime_s": 2165.5
+ "runtime_s": 434.5
 }
