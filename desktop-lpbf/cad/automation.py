@@ -121,7 +121,7 @@ def add_features(add, M, module):
 
     # ---------------------------------------------------------------- 8. overflow-bin grip fin (2026-12-06; the jar's fin until then)
     # The bin (lpbf_low.BIN) leaves to the front on its two cam shafts, so its grip block is an I-section like the module's
-    # (MODULE_GRIP), smaller: a 30 mm web between 46 mm flanges, 30 mm deep, on a stub from the bin's front wall. Unlike the
+    # (MODULE_GRIP), smaller: a 24 mm web between 30 mm flanges, 30 mm deep, on a stub from the bin's front wall. Unlike the
     # module's and the jar's it is under the chamber's front edge (y -104..-74, z -108..-68): out at y -156..-126 it would stand in
     # front of the cam shafts' cranks and in the path of the module's right-hand zero-point pin (lpbf_low.BIN, which also says
     # why its web is 30 mm, why it is left of the bin's center and why it is as high as the outlet plenum allows). The cranks

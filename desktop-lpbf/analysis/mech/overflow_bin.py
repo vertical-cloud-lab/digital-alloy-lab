@@ -4,7 +4,8 @@
 2. The bin's volume against what a build sends to it (requirements_budgets.py's dose model), per module and reservoir.
 3. The face seal's closing force (Lindley, as analysis/seals/seals.py) over the shim band, and what each of the four lobes carries.
 4. The torque to turn a cam shaft through its half turn (cam rise against the seal's load, friction at the lobes and the bores), the
-   force at the L-handle, the holding margin at top dead center, and the stresses in the shaft and lobes.
+   force at the crank's grip, the holding margin at top dead center, the stresses in the shaft and lobes, and what the crank's side
+   load does to each shaft's front end.
 5. Where the bin's weight sits on the shafts while it slides out (when it would tip).
 
 Run:  /tmp/venv/bin/python desktop-lpbf/analysis/mech/overflow_bin.py
@@ -37,8 +38,9 @@ FILL_USABLE = 0.85                        # share of the bin's volume a 20 mm sl
 SHIM_GAP = (0.05, 0.10, 0.15)             # clamped flange stops this far short of the floor (joints.py: shimmed at assembly), mm
 SHORE = (70.0, 75.0, 80.0)                # FKM 75 +/- 5 Shore A (Parker's tolerance)
 MU_LOBE = (0.10, 0.20, 0.30)              # 17-4 PH lobe on the 316L rail, dry to lightly greased
-MU_BORE = (0.10, 0.20, 0.30)              # 303 shaft in the 6061 bracket's bore
-HANDLE_ARM = 0.015                        # m, a fingertip or the gripper's pad bears 15 mm from the shaft's axis on the 20 mm handle
+MU_BORE = (0.10, 0.20, 0.30)              # 17-4 PH shaft in the 6061 bracket's bore
+E_SHAFT = 197e9                           # Pa, 17-4 PH H1025
+YIELD_SHAFT = 1000.0                      # MPa, 17-4 PH H1025 (0.2 % proof, minimum)
 RHO = dict(ss=8.0, al=2.70)               # g/cm3
 
 
@@ -119,6 +121,14 @@ def main():
 
     # ---- 4. the cam ----
     e, r_l, r_s = B["ecc"] / 1000.0, B["lobe_d"] / 2000.0, B["shaft_d"] / 2000.0
+    HANDLE_ARM = B["crank"]["r"] / 1000.0                                       # the grip's center is 15 mm from the shaft's axis
+    K = B["crank"]
+    # from each shaft's front support to the middle of its grip: the right shaft's support is the plate on the front-right leg
+    # (its front face 6 mm in front of the leg's), the left shaft's is its front bracket (the front lobe is on that overhang)
+    grip_mid = lambda y_end: y_end - K["pin_l"] + 0.5 + K["grip_l"] / 2
+    LEG_FRONT_Y = L.LEG_BOXES[2][2]                                             # the front-right leg's front face
+    OVERHANG = dict(right=round((LEG_FRONT_Y - B["front_plate"]["t"]) - grip_mid(B["shaft_y_right"]), 1),
+                    left=round(B["brackets_y"][0][0] - grip_mid(B["shaft_y"][0]), 1))
     cam = []
     for label, F, mu_l, mu_b, gap in (("lowest", F_lo, MU_LOBE[0], MU_BORE[0], SHIM_GAP[2]), ("nominal", F_nom, MU_LOBE[1], MU_BORE[1], SHIM_GAP[1]),
                                       ("highest", F_hi, MU_LOBE[2], MU_BORE[2], SHIM_GAP[0])):
@@ -135,22 +145,34 @@ def main():
                 worst = (k / 10.0, T)
         Fsh_top = (F + W_full) / 2.0
         T_fric_top = Fsh_top * (mu_l * r_l + mu_b * r_s)
-        # the handle holds itself at the top while the cam's restoring torque is below the friction torque: angle either side of the top
+        # the crank holds itself at the top while the cam's restoring torque is below the friction torque: angle either side of the top
         hold = math.degrees(math.asin(min(1.0, (mu_l * r_l + mu_b * r_s) / e)))
         tau = 16 * worst[1] / (math.pi * (2 * r_s) ** 3) / 1e6                  # shaft torsion, MPa
         # each lobe stands 2 mm in front of (or 1 mm behind) its bracket: the shaft bends over that overhang plus half the lobe
         arm_b = (2.0 + (B["lobes_y"][0][1] - B["lobes_y"][0][0]) / 2) / 1000.0
         sig_b = 32 * (Fsh_top / 2) * arm_b / (math.pi * (2 * r_s) ** 3) / 1e6
-        # line contact, lobe (R 4) on the flat rail, 8 mm long: Hertz, steel on steel
+        # line contact, lobe (R 5) on the flat rail, 8 mm long: Hertz, steel on steel
         Fl = Fsh_top / 2
         E_star = 1 / (2 * (1 - 0.3 ** 2) / 195e9)
         p0 = math.sqrt(Fl * E_star / (math.pi * r_l * 0.008)) / 1e6
-        cam.append(dict(case=label, seal_N=F, per_lobe_N=round(Fl, 0), peak_torque_Nm=round(worst[1], 2), at_deg=worst[0],
-                        handle_force_N=round(worst[1] / HANDLE_ARM, 0), friction_torque_at_top_Nm=round(T_fric_top, 2),
+        # the crank: the force at its grip is a side load on the shaft's front end, which overhangs its front support
+        F_grip = worst[1] / HANDLE_ARM
+        ends = {}
+        for side, L_mm in OVERHANG.items():
+            Lo = L_mm / 1000.0
+            d = 2 * r_s
+            sig = 32 * F_grip * Lo / (math.pi * d ** 3) / 1e6
+            vm = math.sqrt(sig ** 2 + 3 * tau ** 2)
+            defl = F_grip * Lo ** 3 / (3 * E_SHAFT * math.pi * d ** 4 / 64) * 1000.0
+            ends[side] = dict(overhang_mm=L_mm, bending_MPa=round(sig, 0), von_mises_MPa=round(vm, 0), safety=round(YIELD_SHAFT / vm, 1),
+                              deflection_mm=round(defl, 2))
+        cam.append(dict(case=label, seal_N=F, per_lobe_N=round(Fl, 0), peak_torque_Nm=round(worst[1], 2), at_deg=worst[0], front_end=ends,
+                        handle_force_N=round(F_grip, 0), friction_torque_at_top_Nm=round(T_fric_top, 2),
                         self_holding_within_deg_of_top=round(hold, 0), shaft_torsion_MPa=round(tau, 0), shaft_bending_MPa=round(sig_b, 0),
                         hertz_MPa=round(p0, 0)))
     R["cam"] = dict(ecc_mm=B["ecc"], lobe_d_mm=B["lobe_d"], shaft_d_mm=B["shaft_d"], lift_mm=B["lift"], handle_arm_mm=HANDLE_ARM * 1000, cases=cam,
-                    yield_MPa=dict(shaft_303=240, lobe_17_4PH_H900=1170, rail_nitronic60=345, rail_if_316L=170))
+                    lobe_wall_mm=round((r_l - r_s - e) * 1000.0, 2), overhang_mm=OVERHANG,
+                    yield_MPa=dict(shaft_17_4PH_H1025=YIELD_SHAFT, lobe_17_4PH_H1025=YIELD_SHAFT, rail_nitronic60=345, rail_if_316L=170))
 
     # ---- 5. sliding out on the shafts ----
     # center of mass along y of the empty and the full bin (drawn solids; powder at the cavity's centroid)
@@ -164,8 +186,13 @@ def main():
     y_pow = (v_back * (B["y0"] + B["y1"]) / 2 + v_front * (B["y0"] + B["y_step"] - B["wall"]) / 2) / (v_back + v_front)
     y_empty = (m_bin * y_bin + m_fin * y_fin) / (m_bin + m_fin)
     y_full = (m_bin * y_bin + m_fin * y_fin + m_full * y_pow) / (m_bin + m_fin + m_full)
-    y_front_end = B["shaft_y"][0]                                               # the shafts' front ends
+    # released, the rails lie on the four lobes' low sides (1 mm above the shafts). The back lobes are left behind after a few
+    # millimeters; the bin then rests on the front lobes and, behind them, on the shafts, until its center of mass passes the
+    # front lobes' front edge
+    y_front_end = B["lobes_y"][0][0]
     R["slide"] = dict(y_cm_empty=round(y_empty, 0), y_cm_full=round(y_full, 0), shaft_front_end_y=y_front_end,
+                      shafts_end_y=[B["shaft_y"][0], B["shaft_y_right"]],
+                      back_lobes_left_at_mm=round((B["y1"] - 2.0) - B["lobes_y"][1][0], 0),
                       travel_before_tipping_empty_mm=round(y_empty - y_front_end, 0), travel_before_tipping_full_mm=round(y_full - y_front_end, 0),
                       rail_back_end_leaves_shafts_at_mm=round((B["y1"] - 2.0) - y_front_end, 0),
                       slide_force_full_N=[round(mu * W_full, 1) for mu in MU_LOBE])
@@ -216,30 +243,47 @@ def write_md(R):
           "## 4. The cam", "",
           f"Lobes Ø{c['lobe_d_mm']:.0f}, {c['ecc_mm']} mm off center, on Ø{c['shaft_d_mm']:.0f} shafts: half a turn lifts the rails {c['lift_mm']:.0f} mm. The ring is "
           "touched only over the last part of the turn, where the cam's lever arm is already short.", "",
-          "| Case | Seal load | Per lobe | Peak torque per shaft | At | Force at the handle (15 mm arm) | Friction torque at the top | Holds itself within | Shaft torsion | Shaft bending | Lobe on rail (Hertz) |",
+          "| Case | Seal load | Per lobe | Peak torque per shaft | At | Force at the crank's grip (15 mm arm) | Friction torque at the top | Holds itself within | Shaft torsion | Shaft bending at a lobe | Lobe on rail (Hertz) |",
           "|---|---|---|---|---|---|---|---|---|---|---|"]
     for k in c["cases"]:
         T.append(f"| {k['case']} | {k['seal_N']:.0f} N | {k['per_lobe_N']:.0f} N | {k['peak_torque_Nm']} N·m | {k['at_deg']:.0f}° | {k['handle_force_N']:.0f} N | "
                  f"{k['friction_torque_at_top_Nm']} N·m | ±{k['self_holding_within_deg_of_top']:.0f}° | {k['shaft_torsion_MPa']:.0f} MPa | {k['shaft_bending_MPa']:.0f} MPa | "
                  f"{k['hertz_MPa']:.0f} MPa |")
     T += ["", f"Cases: lowest = softest ring, least squeeze, friction {MU_LOBE[0]}; highest = hardest ring, most squeeze, friction {MU_LOBE[2]}. "
-          f"Yield: 303 shaft {c['yield_MPa']['shaft_303']} MPa, 17-4 PH H900 lobe {c['yield_MPa']['lobe_17_4PH_H900']} MPa, Nitronic 60 rail "
+          f"Yield: 17-4 PH H1025 shafts and lobes {c['yield_MPa']['shaft_17_4PH_H1025']:.0f} MPa, Nitronic 60 rail "
           f"{c['yield_MPa']['rail_nitronic60']} MPa (annealed 316L: {c['yield_MPa']['rail_if_316L']} MPa). A line contact first yields below the surface at a peak "
           f"pressure of about 1.67 x yield (Tresca): {1.67 * c['yield_MPa']['rail_nitronic60']:.0f} MPa for Nitronic 60, {1.67 * c['yield_MPa']['rail_if_316L']:.0f} MPa for "
           f"annealed 316L. The lobes press on the rails with {lo['hertz_MPa']:.0f} to {hi['hertz_MPa']:.0f} MPa ({nom['hertz_MPa']:.0f} nominal), so rails of the bin's "
-          "own 316L would dent; the model's rails are Nitronic 60 flats welded on, which also do not gall on the 303 shafts they slide on.", "",
+          "own 316L would dent; the model's rails are Nitronic 60 flats welded on, which also do not gall on the lobes and shafts they slide on. "
+          f"A Ø{c['lobe_d_mm']:.0f} lobe leaves a {c['lobe_wall_mm']} mm wall on its thin side (the first drawing's Ø8 left none).", "",
+          "### The crank's side load", "",
+          f"The force at a crank's grip is a side load on its shaft's front end. The right shaft overhangs the plate on the front-right leg by "
+          f"{c['overhang_mm']['right']} mm (to the middle of the grip), the left shaft overhangs its front bracket by {c['overhang_mm']['left']} mm. "
+          "Bending at the support, with the torsion (von Mises), and the grip's deflection as a cantilever:", "",
+          "| Case | Force at the grip | Right: stress | Right: safety on yield | Right: deflection | Left: stress | Left: safety on yield | Left: deflection |",
+          "|---|---|---|---|---|---|---|---|"]
+    for k in c["cases"]:
+        r_, l_ = k["front_end"]["right"], k["front_end"]["left"]
+        T.append(f"| {k['case']} | {k['handle_force_N']:.0f} N | {r_['von_mises_MPa']:.0f} MPa | {r_['safety']} | {r_['deflection_mm']} mm | "
+                 f"{l_['von_mises_MPa']:.0f} MPa | {l_['safety']} | {l_['deflection_mm']} mm |")
+    T += ["", "A 303 shaft (yield 240 MPa), as first drawn with L-handles, would not carry the highest case on the left; hence 17-4 PH H1025, "
+          "which also takes the weld of the crank's arm (aged after welding). The deflections are what the gripper has to follow: its path is "
+          "a circle about the shaft's nominal axis, so it needs that much compliance or force control (`robot-ops.md`).", "",
           "## 5. Sliding out", "",
-          f"Released, the rails lie on the two shafts. The bin's center of mass is at y {sl['y_cm_empty']:.0f} empty and y {sl['y_cm_full']:.0f} full; the shafts "
-          f"end at y {sl['shaft_front_end_y']:.0f}. So the bin rests on the shafts by itself for the first {sl['travel_before_tipping_empty_mm']:.0f} mm (empty) to "
-          f"{sl['travel_before_tipping_full_mm']:.0f} mm (full) of its travel; beyond that whoever holds the grip block carries it, and the rails' back ends leave the "
-          f"shafts at {sl['rail_back_end_leaves_shafts_at_mm']:.0f} mm. Sliding a full bin takes {sl['slide_force_full_N'][0]} to {sl['slide_force_full_N'][2]} N.", "",
+          f"Released, the rails lie on the four lobes' low sides, 1 mm above the shafts. The rails' back ends leave the back lobes after "
+          f"{sl['back_lobes_left_at_mm']:.0f} mm and drop that 1 mm onto the shafts. The bin's center of mass is at y {sl['y_cm_empty']:.0f} empty and "
+          f"y {sl['y_cm_full']:.0f} full, and the front lobes' front edge is at y {sl['shaft_front_end_y']:.0f}: the bin rests there by itself for the first "
+          f"{sl['travel_before_tipping_empty_mm']:.0f} mm (empty) to {sl['travel_before_tipping_full_mm']:.0f} mm (full) of its travel. Beyond that whoever holds the "
+          f"grip block carries it (the shafts, which run on to y {sl['shafts_end_y'][0]:.0f} and y {sl['shafts_end_y'][1]:.0f}, are 1 mm under the rails), and the "
+          f"rails' back ends pass the front lobes at {sl['rail_back_end_leaves_shafts_at_mm']:.0f} mm. Sliding a full bin takes {sl['slide_force_full_N'][0]} to "
+          f"{sl['slide_force_full_N'][2]} N.", "",
           f"Mass: bin {R['mass']['bin_kg']} kg, grip fin {R['mass']['grip_fin_kg']} kg, powder when full {R['mass']['powder_full_kg']} kg: {R['mass']['total_full_kg']} kg.", "",
           "## 6. What replaces each assumption", "",
           "| Assumption | Value used | Bench check |", "|---|---|---|",
           f"| Angle of repose | {REPOSE_DEG[0]:.0f}–{REPOSE_DEG[2]:.0f}° | funnel or fixed-base cone test on the lot (ISO 4490 / ASTM B213 flow, ISO 4324 repose) |",
           f"| Usable share of the bin | {100 * FILL_USABLE:.0f} % | fill a printed bin through a 20 × 144 slot and weigh it |",
           f"| Ring load | Lindley, {SHORE[0]:.0f}–{SHORE[2]:.0f} Shore A | load cell under one lobe while clamping |",
-          f"| Friction at the lobes and bores | {MU_LOBE[0]}–{MU_LOBE[2]} | torque wrench on a handle, bin clamped and released ten times |",
+          f"| Friction at the lobes and bores | {MU_LOBE[0]}–{MU_LOBE[2]} | torque wrench on a crank, bin clamped and released ten times |",
           "| The ring seals at 17–23 % squeeze after a powdery land is wiped | – | helium or pressure-rise leak test of the clamped bin after ten dirty cycles |"]
     (OUT / "overflow_bin.md").write_text("\n".join(T) + "\n")
 

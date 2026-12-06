@@ -40,21 +40,33 @@ Nominal 539 N, range 332 to 889 N, shared by four lobes. With the chamber pumped
 
 ## 4. The cam
 
-Lobes Ø8, 1.5 mm off center, on Ø5 shafts: half a turn lifts the rails 3 mm. The ring is touched only over the last part of the turn, where the cam's lever arm is already short.
+Lobes Ø10, 1.5 mm off center, on Ø5 shafts: half a turn lifts the rails 3 mm. The ring is touched only over the last part of the turn, where the cam's lever arm is already short.
 
-| Case | Seal load | Per lobe | Peak torque per shaft | At | Force at the handle (15 mm arm) | Friction torque at the top | Holds itself within | Shaft torsion | Shaft bending | Lobe on rail (Hertz) |
+| Case | Seal load | Per lobe | Peak torque per shaft | At | Force at the crank's grip (15 mm arm) | Friction torque at the top | Holds itself within | Shaft torsion | Shaft bending at a lobe | Lobe on rail (Hertz) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| lowest | 332 N | 85 N | 0.14 N·m | 168° | 9 N | 0.11 N·m | ±26° | 6 MPa | 42 MPa | 301 MPa |
-| nominal | 539 N | 137 N | 0.39 N·m | 171° | 26 N | 0.36 N·m | ±60° | 16 MPa | 67 MPa | 382 MPa |
-| highest | 889 N | 225 N | 0.92 N·m | 173° | 61 N | 0.88 N·m | ±90° | 37 MPa | 110 MPa | 489 MPa |
+| lowest | 332 N | 85 N | 0.15 N·m | 169° | 10 N | 0.13 N·m | ±30° | 6 MPa | 42 MPa | 270 MPa |
+| nominal | 539 N | 137 N | 0.44 N·m | 172° | 29 N | 0.41 N·m | ±90° | 18 MPa | 67 MPa | 342 MPa |
+| highest | 889 N | 224 N | 1.05 N·m | 174° | 70 N | 1.01 N·m | ±90° | 43 MPa | 110 MPa | 437 MPa |
 
-Cases: lowest = softest ring, least squeeze, friction 0.1; highest = hardest ring, most squeeze, friction 0.3. Yield: 303 shaft 240 MPa, 17-4 PH H900 lobe 1170 MPa, Nitronic 60 rail 345 MPa (annealed 316L: 170 MPa). A line contact first yields below the surface at a peak pressure of about 1.67 x yield (Tresca): 576 MPa for Nitronic 60, 284 MPa for annealed 316L. The lobes press on the rails with 301 to 489 MPa (382 nominal), so rails of the bin's own 316L would dent; the model's rails are Nitronic 60 flats welded on, which also do not gall on the 303 shafts they slide on.
+Cases: lowest = softest ring, least squeeze, friction 0.1; highest = hardest ring, most squeeze, friction 0.3. Yield: 17-4 PH H1025 shafts and lobes 1000 MPa, Nitronic 60 rail 345 MPa (annealed 316L: 170 MPa). A line contact first yields below the surface at a peak pressure of about 1.67 x yield (Tresca): 576 MPa for Nitronic 60, 284 MPa for annealed 316L. The lobes press on the rails with 270 to 437 MPa (342 nominal), so rails of the bin's own 316L would dent; the model's rails are Nitronic 60 flats welded on, which also do not gall on the lobes and shafts they slide on. A Ø10 lobe leaves a 1.0 mm wall on its thin side (the first drawing's Ø8 left none).
+
+### The crank's side load
+
+The force at a crank's grip is a side load on its shaft's front end. The right shaft overhangs the plate on the front-right leg by 43.5 mm (to the middle of the grip), the left shaft overhangs its front bracket by 65.0 mm. Bending at the support, with the torsion (von Mises), and the grip's deflection as a cantilever:
+
+| Case | Force at the grip | Right: stress | Right: safety on yield | Right: deflection | Left: stress | Left: safety on yield | Left: deflection |
+|---|---|---|---|---|---|---|---|
+| lowest | 10 N | 38 MPa | 26.3 | 0.05 mm | 56 MPa | 18.0 | 0.16 mm |
+| nominal | 29 N | 109 MPa | 9.2 | 0.13 mm | 159 MPa | 6.3 | 0.44 mm |
+| highest | 70 N | 259 MPa | 3.9 | 0.32 mm | 378 MPa | 2.6 | 1.06 mm |
+
+A 303 shaft (yield 240 MPa), as first drawn with L-handles, would not carry the highest case on the left; hence 17-4 PH H1025, which also takes the weld of the crank's arm (aged after welding). The deflections are what the gripper has to follow: its path is a circle about the shaft's nominal axis, so it needs that much compliance or force control (`robot-ops.md`).
 
 ## 5. Sliding out
 
-Released, the rails lie on the two shafts. The bin's center of mass is at y -21 empty and y -15 full; the shafts end at y -124. So the bin rests on the shafts by itself for the first 103 mm (empty) to 109 mm (full) of its travel; beyond that whoever holds the grip block carries it, and the rails' back ends leave the shafts at 202 mm. Sliding a full bin takes 0.9 to 2.7 N.
+Released, the rails lie on the four lobes' low sides, 1 mm above the shafts. The rails' back ends leave the back lobes after 9 mm and drop that 1 mm onto the shafts. The bin's center of mass is at y -17 empty and y -12 full, and the front lobes' front edge is at y -66: the bin rests there by itself for the first 49 mm (empty) to 54 mm (full) of its travel. Beyond that whoever holds the grip block carries it (the shafts, which run on to y -113 and y -152, are 1 mm under the rails), and the rails' back ends pass the front lobes at 144 mm. Sliding a full bin takes 0.9 to 2.6 N.
 
-Mass: bin 0.49 kg, grip fin 0.15 kg, powder when full 0.3 kg: 0.93 kg.
+Mass: bin 0.49 kg, grip fin 0.11 kg, powder when full 0.3 kg: 0.9 kg.
 
 ## 6. What replaces each assumption
 
@@ -63,5 +75,5 @@ Mass: bin 0.49 kg, grip fin 0.15 kg, powder when full 0.3 kg: 0.93 kg.
 | Angle of repose | 30–45° | funnel or fixed-base cone test on the lot (ISO 4490 / ASTM B213 flow, ISO 4324 repose) |
 | Usable share of the bin | 85 % | fill a printed bin through a 20 × 144 slot and weigh it |
 | Ring load | Lindley, 70–80 Shore A | load cell under one lobe while clamping |
-| Friction at the lobes and bores | 0.1–0.3 | torque wrench on a handle, bin clamped and released ten times |
+| Friction at the lobes and bores | 0.1–0.3 | torque wrench on a crank, bin clamped and released ten times |
 | The ring seals at 17–23 % squeeze after a powdery land is wiped | – | helium or pressure-rise leak test of the clamped bin after ten dirty cycles |

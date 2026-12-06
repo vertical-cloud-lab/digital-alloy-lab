@@ -203,15 +203,17 @@ STEPS = {
 # The outlet plenum's right end is cut back to x 80 (was 84) so the bin's flange (x >= 82) passes it.
 # The grip block is under the chamber's front edge (y -104..-74), not out at y -156..-126 with the module's: out there it would
 # stand in the path of the module's right-hand zero-point pin, which rises to z -91 at y -160..-140 on the module's way out, and
-# in front of the two cranks. Three things the robot's audit set (2026-12-06): its web is 30 mm (the module's is 40) and its
-# center is 17.5 mm left of the bin's, so the gripper's right fingertip, 31 mm thick behind its pad, passes 5 mm inside the
-# front-right leg; its center is at z -88, as high as the outlet plenum above it allows (3 mm), so the arm's last wrist joint,
-# which is over the guard sill while the gripper is on the block, clears the sill by 4 mm.
+# in front of the two cranks. What the robot's audit and the interference check set (2026-12-06): its web is 24 mm between
+# 30 mm flanges (the module's is 40 between 56) and its center is 13.5 mm left of the bin's, so the gripper's right fingertip,
+# 31 mm thick behind its pad, passes 4 mm inside the front-right leg, and its left edge (x 73) is 9 mm from the build module's
+# flange, which passes at x 64 on the module's way out (a 46 mm block at x 61..107 met it); its center is at z -88, as high as
+# the outlet plenum above it allows (3 mm), so the arm's last wrist joint, which is over the guard sill while the gripper is
+# on the block, clears the sill by 4 mm.
 BIN = dict(x0=88.0, x1=115.0, y0=-68.0, y1=80.0, depth=52.0, depth_front=85.0, y_step=-8.0, wall=1.5, flange_t=5.0, flange_w=6.0,
            rail_z=(-45.0, -41.0), rail_w=9.0, lift=3.0, shaft_d=5.0, lobe_d=10.0, ecc=1.5, shaft_x=(81.0, 122.0), shaft_y=(-113.0, 80.0),
            shaft_y_right=-152.5, crank=dict(r=15.0, pin_l=15.5, grip_d=8.0, grip_l=14.0), front_plate=dict(t=6.0, z_top=-33.0),
            collar=(78.5, 79.2, 9.3), lobes_y=((-66.0, -58.0), (69.0, 77.0)), brackets_y=((-56.0, -38.0), (52.0, 68.0)),
-           grip=dict(xc=84.0, y0=-104.0, y1=-74.0, web_w=30.0, z_web=(-103.0, -73.0), flange_w=46.0, flange_t=5.0, arm_x=(87.0, 99.0), z_arm=(-94.0, -82.0)),
+           grip=dict(xc=88.0, y0=-104.0, y1=-74.0, web_w=24.0, z_web=(-103.0, -73.0), flange_w=30.0, flange_t=5.0, arm_x=(87.0, 99.0), z_arm=(-94.0, -82.0)),
            sensor=(-30.0, -43.0))
 BIN["shaft_z"] = BIN["rail_z"][0] - BIN["lift"] - (BIN["lobe_d"] / 2 - BIN["ecc"])   # -51.5: the lobes' low sides are the dropped rails' underside
 BIN_PATH = [(0.0, 0.0, 0.0), (0.0, 0.0, -BIN["lift"]), (0.0, -260.0, -BIN["lift"])]

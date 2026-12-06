@@ -148,13 +148,13 @@
  },
  "mass": {
   "bin_kg": 0.49,
-  "grip_fin_kg": 0.15,
+  "grip_fin_kg": 0.11,
   "powder_full_kg": 0.3,
-  "total_full_kg": 0.93
+  "total_full_kg": 0.9
  },
  "cam": {
   "ecc_mm": 1.5,
-  "lobe_d_mm": 8.0,
+  "lobe_d_mm": 10.0,
   "shaft_d_mm": 5.0,
   "lift_mm": 3.0,
   "handle_arm_mm": 15.0,
@@ -163,60 +163,118 @@
     "case": "lowest",
     "seal_N": 332.0,
     "per_lobe_N": 85.0,
-    "peak_torque_Nm": 0.14,
-    "at_deg": 168.5,
-    "handle_force_N": 9.0,
-    "friction_torque_at_top_Nm": 0.11,
-    "self_holding_within_deg_of_top": 26.0,
+    "peak_torque_Nm": 0.15,
+    "at_deg": 169.3,
+    "front_end": {
+     "right": {
+      "overhang_mm": 43.5,
+      "bending_MPa": 36.0,
+      "von_mises_MPa": 38.0,
+      "safety": 26.3,
+      "deflection_mm": 0.05
+     },
+     "left": {
+      "overhang_mm": 65.0,
+      "bending_MPa": 54.0,
+      "von_mises_MPa": 56.0,
+      "safety": 18.0,
+      "deflection_mm": 0.16
+     }
+    },
+    "handle_force_N": 10.0,
+    "friction_torque_at_top_Nm": 0.13,
+    "self_holding_within_deg_of_top": 30.0,
     "shaft_torsion_MPa": 6.0,
     "shaft_bending_MPa": 42.0,
-    "hertz_MPa": 301.0
+    "hertz_MPa": 270.0
    },
    {
     "case": "nominal",
     "seal_N": 539.0,
     "per_lobe_N": 137.0,
-    "peak_torque_Nm": 0.39,
-    "at_deg": 171.3,
-    "handle_force_N": 26.0,
-    "friction_torque_at_top_Nm": 0.36,
-    "self_holding_within_deg_of_top": 60.0,
-    "shaft_torsion_MPa": 16.0,
+    "peak_torque_Nm": 0.44,
+    "at_deg": 172.2,
+    "front_end": {
+     "right": {
+      "overhang_mm": 43.5,
+      "bending_MPa": 104.0,
+      "von_mises_MPa": 109.0,
+      "safety": 9.2,
+      "deflection_mm": 0.13
+     },
+     "left": {
+      "overhang_mm": 65.0,
+      "bending_MPa": 155.0,
+      "von_mises_MPa": 159.0,
+      "safety": 6.3,
+      "deflection_mm": 0.44
+     }
+    },
+    "handle_force_N": 29.0,
+    "friction_torque_at_top_Nm": 0.41,
+    "self_holding_within_deg_of_top": 90.0,
+    "shaft_torsion_MPa": 18.0,
     "shaft_bending_MPa": 67.0,
-    "hertz_MPa": 382.0
+    "hertz_MPa": 342.0
    },
    {
     "case": "highest",
     "seal_N": 889.0,
-    "per_lobe_N": 225.0,
-    "peak_torque_Nm": 0.92,
-    "at_deg": 172.8,
-    "handle_force_N": 61.0,
-    "friction_torque_at_top_Nm": 0.88,
+    "per_lobe_N": 224.0,
+    "peak_torque_Nm": 1.05,
+    "at_deg": 173.6,
+    "front_end": {
+     "right": {
+      "overhang_mm": 43.5,
+      "bending_MPa": 248.0,
+      "von_mises_MPa": 259.0,
+      "safety": 3.9,
+      "deflection_mm": 0.32
+     },
+     "left": {
+      "overhang_mm": 65.0,
+      "bending_MPa": 370.0,
+      "von_mises_MPa": 378.0,
+      "safety": 2.6,
+      "deflection_mm": 1.06
+     }
+    },
+    "handle_force_N": 70.0,
+    "friction_torque_at_top_Nm": 1.01,
     "self_holding_within_deg_of_top": 90.0,
-    "shaft_torsion_MPa": 37.0,
+    "shaft_torsion_MPa": 43.0,
     "shaft_bending_MPa": 110.0,
-    "hertz_MPa": 489.0
+    "hertz_MPa": 437.0
    }
   ],
+  "lobe_wall_mm": 1.0,
+  "overhang_mm": {
+   "right": 43.5,
+   "left": 65.0
+  },
   "yield_MPa": {
-   "shaft_303": 240,
-   "lobe_17_4PH_H900": 1170,
+   "shaft_17_4PH_H1025": 1000.0,
+   "lobe_17_4PH_H1025": 1000.0,
    "rail_nitronic60": 345,
    "rail_if_316L": 170
   }
  },
  "slide": {
-  "y_cm_empty": -21.0,
-  "y_cm_full": -15.0,
-  "shaft_front_end_y": -124.0,
-  "travel_before_tipping_empty_mm": 103.0,
-  "travel_before_tipping_full_mm": 109.0,
-  "rail_back_end_leaves_shafts_at_mm": 202.0,
+  "y_cm_empty": -17.0,
+  "y_cm_full": -12.0,
+  "shaft_front_end_y": -66.0,
+  "shafts_end_y": [
+   -113.0,
+   -152.5
+  ],
+  "back_lobes_left_at_mm": 9.0,
+  "travel_before_tipping_empty_mm": 49.0,
+  "travel_before_tipping_full_mm": 54.0,
+  "rail_back_end_leaves_shafts_at_mm": 144.0,
   "slide_force_full_N": [
    0.9,
    1.8,
-   2.7
+   2.6
   ]
  }
 }

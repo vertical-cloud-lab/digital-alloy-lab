@@ -409,7 +409,7 @@ def catalogue(module="M50"):
                ["Build plate", "Plate rim wiper"], [[(0, 0, 0), (0, 0, 20), (0, -520, 20)]], rot=60.0, minutes=2),
         # 2026-12-06: the bin on two cam shafts (lpbf_low.BIN), a crank on each. The right crank's grip is in front of the door balance
         # (x 103..111, y -167.5..-153.5, z -51.5 while it points in); the left crank's is 39.5 mm behind it, just in front of the floor's
-        # front edge (x 92..100, y -128..-114). The grip block is under the front edge (x 61..107, y -104..-74, z -108..-68). Door shut
+        # front edge (x 92..100, y -128..-114). The grip block is under the front edge (x 73..103, y -104..-74, z -108..-68). Door shut
         # for all of it. The right crank is turned first: pointing in, it is beside the left one, where the fingers have to be
         note("Shut the chamber door (its drive, or by hand: 6.6-13.7 N at the handle): fully open it lies over the two cranks", 0.5),
         reach("Fingers on the right shaft's crank grip, in front of the door balance", (107.0, -160.5, -51.5), ((0, -1, 0), (0.6, -0.8, 0), (0, -0.7, -0.7)),
@@ -420,7 +420,7 @@ def catalogue(module="M50"):
               minutes=0, hand=PINCH_HAND, state=dict(DOOR_SHUT, bincrank=-180.0)),
         note("Left crank carried half a turn, in - down - out (0.4 N m): the left-hand lobes drop and the bin settles 3 mm off its O-ring "
              "onto the lobes' low sides", 0.25),
-        reach("Hand on the bin's grip block, under the floor's front edge", (84.0, -104.0, -88.0), ((0, -1, 0), (0, -0.7, -0.7), (0.5, -0.85, 0)),
+        reach("Hand on the bin's grip block, under the floor's front edge", (88.0, -104.0, -88.0), ((0, -1, 0), (0, -0.7, -0.7), (0.5, -0.85, 0)),
               skip=BIN_SET, minutes=0, hand=PINCH_HAND, state=dict(BIN_RELEASED, **DOOR_SHUT)),
         remove("Overflow bin: 3 mm down off its O-ring with both shafts turned, straight out to the front over the two shafts", BIN_SET,
                BIN_OUT, minutes=1, state=dict(BIN_RELEASED, **DOOR_SHUT)),

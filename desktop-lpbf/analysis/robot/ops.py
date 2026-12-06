@@ -963,6 +963,7 @@ def job_overflow(cell: Cell, arm_x=-200.0, lift=60.0, roll=0.0, tilt=0.0, yaw=0.
     # in front of the crank's arm; round the half circle in 15 degree chords, the wrist's orientation fixed
     K = B["crank"]
     zs = B["shaft_z"]
+    F_CRANK = 70.0        # N at the grip, along the crank's path: 1.05 N m on a 15 mm arm, the highest case in analysis/out/mech/overflow_bin.md
     cranks = []
     for side, xs_, ye_, sg_, grp_ in (("right", B["shaft_x"][1], B["shaft_y_right"], -1.0, "bincrank"), ("left", B["shaft_x"][0], B["shaft_y"][0], 1.0, "bincrankl")):
         crank, kgrip = cell.name(f"Overflow bin cam crank, {side}"), cell.name(f"Overflow bin crank grip, {side}")
@@ -982,10 +983,10 @@ def job_overflow(cell: Cell, arm_x=-200.0, lift=60.0, roll=0.0, tilt=0.0, yaw=0.
         j.grip(K["grip_d"] + 0.2, "close on the grip", allow=alk)
         for k in range(1, 13):
             a0_, a1_ = 15.0 * (k - 1), 15.0 * k
-            j.line(T_of(Rz, pk(a1_)), f"carry the {side} crank half a turn, in - down - out (0.4 N m, overflow_bin.md)" if k == 1 else f"{side} crank: half a turn",
+            j.line(T_of(Rz, pk(a1_)), f"carry the {side} crank half a turn, in - down - out (70 N at the grip, the highest case in overflow_bin.md)" if k == 1 else f"{side} crank: half a turn",
                    allow=alk, step_mm=1.0,
                    state_fn=lambda s, a0_=a0_, a1_=a1_, grp_=grp_, sg_=sg_: ({grp_: sg_ * (a0_ + (a1_ - a0_) * s)}, None),
-                   force=(-sg_ * 26.0 * math.sin(math.radians(a1_)), 0.0, -26.0 * math.cos(math.radians(a1_))))
+                   force=(-sg_ * F_CRANK * math.sin(math.radians(a1_)), 0.0, -F_CRANK * math.cos(math.radians(a1_))))
         j.grip(K["grip_d"] + 10.0, "let go", allow=alk)
         j.line(T_of(Rz, pk(180.0) - 60.0 * av), "back off", allow=alk, fine=False)
     # the lobes are down: the bin settles 3 mm off its O-ring onto the lobes' low sides (each turn really lowers its own side; drawn as one move)
@@ -997,7 +998,7 @@ def job_overflow(cell: Cell, arm_x=-200.0, lift=60.0, roll=0.0, tilt=0.0, yaw=0.
     R = R_of(a, (1, 0, 0)) @ C.rot((0, 0, 1), roll)
     al = allow_of(*held)
     j.note = f"grip block web {web:.1f} mm at ({pg[0]:.1f}, {pg[1]:.1f}, {pg[2]:.1f}), z {zb0:.0f}..{zb1:.0f}"
-    # open only 6 mm wider than the web: the right fingertip passes 5 mm inside the front-right leg
+    # open only 6 mm wider than the web: the right fingertip passes 4 mm inside the front-right leg
     j.goto(T_of(R, pg - a * 110), "to the bin's grip block, under the chamber's front edge", close=j.arm.close_for_gap(web + 6.0),
            then=[(T_of(R, pg), al, None)])
     j.line(T_of(R, pg), "in level round the block's web, under the two cranks", allow=al)
