@@ -972,7 +972,7 @@
     "-y"
    ],
    "unreachable_pct": 0.28,
-   "n_faces": 13,
+   "n_faces": 34,
    "holes": [
     {
      "d": 6.6,
@@ -999,7 +999,8 @@
      "web": null,
      "kind": "clearance",
      "size": "M6",
-     "ld": 2.3
+     "ld": 2.3,
+     "piece": 0
     },
     {
      "d": 6.0,
@@ -1026,7 +1027,8 @@
      "web": 3.5,
      "kind": "tapped",
      "size": "M6",
-     "ld": 2.0
+     "ld": 2.0,
+     "piece": 0
     },
     {
      "d": 6.0,
@@ -1053,7 +1055,8 @@
      "web": 3.5,
      "kind": "tapped",
      "size": "M6",
-     "ld": 2.0
+     "ld": 2.0,
+     "piece": 0
     },
     {
      "d": 11.0,
@@ -1080,20 +1083,246 @@
      "web": 3.52,
      "kind": "cbore",
      "size": "M6",
-     "ld": 11.4
+     "ld": 11.4,
+     "piece": 0
+    },
+    {
+     "d": 4.0,
+     "depth": 8.0,
+     "axis": "y",
+     "blind": true,
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "foot": [
+      147.0,
+      0.0,
+      -55.0
+     ],
+     "s0": -111.0,
+     "s1": -103.0,
+     "at": [
+      147.0,
+      -107.0,
+      -55.0
+     ],
+     "web": 4.5,
+     "kind": "tapped",
+     "size": "M4",
+     "ld": 2.0,
+     "piece": 1
+    },
+    {
+     "d": 4.0,
+     "depth": 8.0,
+     "axis": "y",
+     "blind": true,
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "foot": [
+      147.0,
+      0.0,
+      -42.0
+     ],
+     "s0": -111.0,
+     "s1": -103.0,
+     "at": [
+      147.0,
+      -107.0,
+      -42.0
+     ],
+     "web": 4.5,
+     "kind": "tapped",
+     "size": "M4",
+     "ld": 2.0,
+     "piece": 1
+    },
+    {
+     "d": 6.6,
+     "depth": 15.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      147.0,
+      -93.0,
+      0.0
+     ],
+     "s0": -35.0,
+     "s1": -20.0,
+     "at": [
+      147.0,
+      -93.0,
+      -27.5
+     ],
+     "web": 5.7,
+     "kind": "clearance",
+     "size": "M6",
+     "ld": 2.3,
+     "piece": 1
+    },
+    {
+     "d": 4.0,
+     "depth": 6.0,
+     "axis": "y",
+     "blind": true,
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "foot": [
+      150.0,
+      0.0,
+      -50.0
+     ],
+     "s0": -81.0,
+     "s1": -75.0,
+     "at": [
+      150.0,
+      -78.0,
+      -50.0
+     ],
+     "web": 4.0,
+     "kind": "tapped",
+     "size": "M4",
+     "ld": 1.5,
+     "piece": 1
+    },
+    {
+     "d": 4.0,
+     "depth": 6.0,
+     "axis": "y",
+     "blind": true,
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "foot": [
+      150.0,
+      0.0,
+      -36.0
+     ],
+     "s0": -81.0,
+     "s1": -75.0,
+     "at": [
+      150.0,
+      -78.0,
+      -36.0
+     ],
+     "web": 4.0,
+     "kind": "tapped",
+     "size": "M4",
+     "ld": 1.5,
+     "piece": 1
+    },
+    {
+     "d": 6.0,
+     "depth": 12.0,
+     "axis": "z",
+     "blind": true,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      147.0,
+      -105.0,
+      0.0
+     ],
+     "s0": -160.0,
+     "s1": -148.0,
+     "at": [
+      147.0,
+      -105.0,
+      -154.0
+     ],
+     "web": 3.0,
+     "kind": "tapped",
+     "size": "M6",
+     "ld": 2.0,
+     "piece": 1
+    },
+    {
+     "d": 11.0,
+     "depth": 125.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      147.0,
+      -93.0,
+      0.0
+     ],
+     "s0": -160.0,
+     "s1": -35.0,
+     "at": [
+      147.0,
+      -93.0,
+      -97.5
+     ],
+     "web": 3.5,
+     "kind": "cbore",
+     "size": "M6",
+     "ld": 11.4,
+     "piece": 1
+    },
+    {
+     "d": 6.0,
+     "depth": 12.0,
+     "axis": "z",
+     "blind": true,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      147.0,
+      -81.0,
+      0.0
+     ],
+     "s0": -160.0,
+     "s1": -148.0,
+     "at": [
+      147.0,
+      -81.0,
+      -154.0
+     ],
+     "web": 3.0,
+     "kind": "tapped",
+     "size": "M6",
+     "ld": 2.0,
+     "piece": 1
     }
    ],
    "hole_counts": {
-    "clearance M6": 1,
-    "tapped M6": 2,
-    "cbore M6": 1
+    "clearance M6": 2,
+    "tapped M6": 4,
+    "cbore M6": 2,
+    "tapped M4": 4
    },
    "min_corner_r": null,
    "worst_corner": null,
    "sharp_concave_mm": {},
    "coves": [],
    "angled_faces": 0,
-   "min_web_mm": 3.5,
+   "min_web_mm": 3.0,
    "thin_webs": [],
    "sharp_at": [],
    "partial": [],
@@ -1123,7 +1352,36 @@
      "web": 3.52,
      "kind": "cbore",
      "size": "M6",
-     "ld": 11.4
+     "ld": 11.4,
+     "piece": 0
+    },
+    {
+     "d": 11.0,
+     "depth": 125.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      147.0,
+      -93.0,
+      0.0
+     ],
+     "s0": -160.0,
+     "s1": -35.0,
+     "at": [
+      147.0,
+      -93.0,
+      -97.5
+     ],
+     "web": 3.5,
+     "kind": "cbore",
+     "size": "M6",
+     "ld": 11.4,
+     "piece": 1
     }
    ],
    "time_min": {
@@ -1132,7 +1390,51 @@
     "holes": 2.0,
     "setup": 40.0
    },
-   "time_total_min": 75.0
+   "time_total_min": 76.0,
+   "stock_pieces": "3 x 1.25 in. plate, 36 x 146 mm + 1 x 1 in. plate, 42 x 146 mm",
+   "pieces": [
+    {
+     "copies": 3,
+     "mat": "al6061",
+     "bbox_mm": [
+      140.0,
+      30.0,
+      30.0
+     ],
+     "volume_cm3": 112.93,
+     "stock": "1.25 in. plate, 36 x 146 mm",
+     "n_holes": 4,
+     "hole_counts": {
+      "cbore M6": 1,
+      "clearance M6": 1,
+      "tapped M6": 2
+     },
+     "min_corner_r": null,
+     "min_web_mm": 3.5,
+     "time_min_each": 8.1
+    },
+    {
+     "copies": 1,
+     "mat": "al6061",
+     "bbox_mm": [
+      140.0,
+      36.0,
+      18.0
+     ],
+     "volume_cm3": 77.3,
+     "stock": "1 in. plate, 42 x 146 mm",
+     "n_holes": 8,
+     "hole_counts": {
+      "cbore M6": 1,
+      "clearance M6": 1,
+      "tapped M4": 4,
+      "tapped M6": 2
+     },
+     "min_corner_r": null,
+     "min_web_mm": 3.0,
+     "time_min_each": 11.8
+    }
+   ]
   },
   {
    "slug": "z_mounting_flange_bolted_under_the_floor",
@@ -2546,7 +2848,7 @@
     "-y"
    ],
    "unreachable_pct": 0.35,
-   "n_faces": 14,
+   "n_faces": 27,
    "holes": [
     {
      "d": 8.0,
@@ -2573,11 +2875,40 @@
      "web": null,
      "kind": "tapped",
      "size": "M8",
-     "ld": 1.0
+     "ld": 1.0,
+     "piece": 0
+    },
+    {
+     "d": 8.0,
+     "depth": 8.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      100.0,
+      40.0,
+      0.0
+     ],
+     "s0": -117.0,
+     "s1": -109.0,
+     "at": [
+      100.0,
+      40.0,
+      -113.0
+     ],
+     "web": 10.0,
+     "kind": "tapped",
+     "size": "M8",
+     "ld": 1.0,
+     "piece": 1
     }
    ],
    "hole_counts": {
-    "tapped M8": 1
+    "tapped M8": 2
    },
    "min_corner_r": 53.5,
    "worst_corner": {
@@ -2587,12 +2918,12 @@
     "span_deg": 23.0
    },
    "sharp_concave_mm": {
-    "other": 20.0,
+    "other": 38.1,
     "z": 16.0
    },
    "coves": [],
-   "angled_faces": 8,
-   "min_web_mm": null,
+   "angled_faces": 12,
+   "min_web_mm": 10.0,
    "thin_webs": [],
    "sharp_at": [
     {
@@ -2639,6 +2970,24 @@
       44.9,
       -113.0
      ]
+    },
+    {
+     "axis": "other",
+     "L": 11.0,
+     "at": [
+      46.3,
+      42.7,
+      -109.0
+     ]
+    },
+    {
+     "axis": "other",
+     "L": 7.1,
+     "at": [
+      47.1,
+      49.2,
+      -109.0
+     ]
     }
    ],
    "partial": [
@@ -2651,12 +3000,51 @@
    ],
    "deep_holes": [],
    "time_min": {
-    "rough": 50.0,
+    "rough": 34.0,
     "finish": 1.0,
     "holes": 1.0,
     "setup": 40.0
    },
-   "time_total_min": 143.0
+   "time_total_min": 111.0,
+   "stock_pieces": "1 x 3.5 in. plate, 93 x 100 mm + 1 x 1.5 in. plate, 90 x 93 mm",
+   "pieces": [
+    {
+     "copies": 1,
+     "mat": "al6061",
+     "bbox_mm": [
+      93.7,
+      87.0,
+      82.1
+     ],
+     "volume_cm3": 34.77,
+     "stock": "3.5 in. plate, 93 x 100 mm",
+     "n_holes": 1,
+     "hole_counts": {
+      "tapped M8": 1
+     },
+     "min_corner_r": 53.5,
+     "min_web_mm": null,
+     "time_min_each": 51.4
+    },
+    {
+     "copies": 1,
+     "mat": "al6061",
+     "bbox_mm": [
+      87.0,
+      84.1,
+      32.9
+     ],
+     "volume_cm3": 29.48,
+     "stock": "1.5 in. plate, 90 x 93 mm",
+     "n_holes": 1,
+     "hole_counts": {
+      "tapped M8": 1
+     },
+     "min_corner_r": null,
+     "min_web_mm": 10.0,
+     "time_min_each": 20.0
+    }
+   ]
   },
   {
    "slug": "build_plate_m50_50_5_x_10_6061_t6_bayonet_spigot_gripper_gro",
@@ -3478,7 +3866,7 @@
     "-z"
    ],
    "unreachable_pct": 37.04,
-   "n_faces": 4,
+   "n_faces": 8,
    "holes": [
     {
      "d": 3.4,
@@ -3505,11 +3893,40 @@
      "web": null,
      "kind": "clearance",
      "size": "M3",
-     "ld": 0.7
+     "ld": 0.7,
+     "piece": 0
+    },
+    {
+     "d": 3.4,
+     "depth": 2.37,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      9.0,
+      15.588,
+      0.0
+     ],
+     "s0": -29.183,
+     "s1": -26.817,
+     "at": [
+      9.0,
+      15.6,
+      -28.0
+     ],
+     "web": null,
+     "kind": "clearance",
+     "size": "M3",
+     "ld": 0.7,
+     "piece": 1
     }
    ],
    "hole_counts": {
-    "clearance M3": 1
+    "clearance M3": 2
    },
    "min_corner_r": null,
    "worst_corner": null,
@@ -3527,7 +3944,46 @@
     "holes": 0.0,
     "setup": 40.0
    },
-   "time_total_min": 41.0
+   "time_total_min": 41.0,
+   "stock_pieces": "6 x \u00d80.5 in. bar x 9 mm + 3 x \u00d80.5 in. bar x 8 mm",
+   "pieces": [
+    {
+     "copies": 6,
+     "mat": "macor",
+     "bbox_mm": [
+      8.0,
+      8.0,
+      2.5
+     ],
+     "volume_cm3": 0.1,
+     "stock": "\u00d80.5 in. bar x 9 mm",
+     "n_holes": 1,
+     "hole_counts": {
+      "clearance M3": 1
+     },
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 1.4
+    },
+    {
+     "copies": 3,
+     "mat": "macor",
+     "bbox_mm": [
+      8.0,
+      8.0,
+      2.4
+     ],
+     "volume_cm3": 0.1,
+     "stock": "\u00d80.5 in. bar x 8 mm",
+     "n_holes": 1,
+     "hole_counts": {
+      "clearance M3": 1
+     },
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 1.4
+    }
+   ]
   },
   {
    "slug": "piston_head_m50_6061_t6_cool_side_of_the_break_tier_b_316l_w",
@@ -5029,7 +5485,7 @@
     "+z"
    ],
    "unreachable_pct": 0.0,
-   "n_faces": 3,
+   "n_faces": 6,
    "holes": [],
    "hole_counts": {},
    "min_corner_r": null,
@@ -5045,10 +5501,45 @@
    "time_min": {
     "rough": 0.0,
     "finish": 2.0,
-    "holes": 0,
+    "holes": 0.0,
     "setup": 40.0
    },
-   "time_total_min": 44.0
+   "time_total_min": 43.0,
+   "stock_pieces": "1 x \u00d85 mm ground 17-4 PH rod x 239 mm + 1 x \u00d85 mm ground 17-4 PH rod x 199 mm",
+   "pieces": [
+    {
+     "copies": 1,
+     "mat": "ss304",
+     "bbox_mm": [
+      232.5,
+      5.0,
+      5.0
+     ],
+     "volume_cm3": 4.57,
+     "stock": "\u00d85 mm ground 17-4 PH rod x 239 mm",
+     "n_holes": 0,
+     "hole_counts": {},
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 1.9
+    },
+    {
+     "copies": 1,
+     "mat": "ss304",
+     "bbox_mm": [
+      193.0,
+      5.0,
+      5.0
+     ],
+     "volume_cm3": 3.79,
+     "stock": "\u00d85 mm ground 17-4 PH rod x 199 mm",
+     "n_holes": 0,
+     "hole_counts": {},
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 1.6
+    }
+   ]
   },
   {
    "slug": "overflow_bin_cam_crank_left_17_4_ph_5_a_15_mm_arm_and_a_16_m",
@@ -5061,16 +5552,16 @@
     17.5,
     5.0
    ],
-   "volume_cm3": 0.2,
+   "volume_cm3": 0.7,
    "machine": "saw, then TIG-welded to its shaft",
    "stock": "\u00d85 mm ground 17-4 PH rod x 39 mm",
    "stock_cm3": 0.8,
-   "removed_pct": 76.0,
+   "removed_pct": 14.0,
    "setups": [
-    "+x",
-    "+z"
+    "-y",
+    "-x"
    ],
-   "unreachable_pct": 0.0,
+   "unreachable_pct": 0.09,
    "n_faces": 6,
    "holes": [],
    "hole_counts": {},
@@ -5093,6 +5584,79 @@
    "time_total_min": 40.0
   },
   {
+   "slug": "overflow_bin_crank_grip_left_acetal_8_x_14_turns_on_the_cran",
+   "name": "Overflow bin crank grip, left (acetal, \u00d88 x 14, turns on the crank's pin; kept by a push-on ring)",
+   "mat": "misc",
+   "n_pieces": 1,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    14.0,
+    8.0,
+    8.0
+   ],
+   "volume_cm3": 0.4,
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d80.5 in. acetal bar x 20 mm",
+   "stock_cm3": 2.5,
+   "removed_pct": 84.0,
+   "setups": [
+    "+y",
+    "+z"
+   ],
+   "unreachable_pct": 9.69,
+   "n_faces": 4,
+   "holes": [
+    {
+     "d": 5.2,
+     "depth": 14.0,
+     "axis": "y",
+     "blind": false,
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "foot": [
+      96.0,
+      0.0,
+      -51.5
+     ],
+     "s0": -128.0,
+     "s1": -114.0,
+     "at": [
+      96.0,
+      -121.0,
+      -51.5
+     ],
+     "web": null,
+     "kind": "drilled",
+     "size": "\u00d85.2",
+     "ld": 2.7
+    }
+   ],
+   "hole_counts": {
+    "drilled \u00d85.2": 1
+   },
+   "min_corner_r": null,
+   "worst_corner": null,
+   "sharp_concave_mm": {},
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": null,
+   "thin_webs": [],
+   "sharp_at": [],
+   "partial": [],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 0.0,
+    "finish": 0.0,
+    "holes": 0.0,
+    "setup": 40.0
+   },
+   "time_total_min": 41.0,
+   "mat_cut": "acetal"
+  },
+  {
    "slug": "overflow_bin_cam_crank_right_17_4_ph_5_a_15_mm_arm_and_a_16_",
    "name": "Overflow bin cam crank, right (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the right shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
    "mat": "ss304",
@@ -5113,7 +5677,7 @@
     "+x"
    ],
    "unreachable_pct": 0.09,
-   "n_faces": 5,
+   "n_faces": 6,
    "holes": [],
    "hole_counts": {},
    "min_corner_r": null,
@@ -5133,6 +5697,79 @@
     "setup": 40.0
    },
    "time_total_min": 40.0
+  },
+  {
+   "slug": "overflow_bin_crank_grip_right_acetal_8_x_14_turns_on_the_cra",
+   "name": "Overflow bin crank grip, right (acetal, \u00d88 x 14, turns on the crank's pin; kept by a push-on ring)",
+   "mat": "misc",
+   "n_pieces": 1,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    14.0,
+    8.0,
+    8.0
+   ],
+   "volume_cm3": 0.4,
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d80.5 in. acetal bar x 20 mm",
+   "stock_cm3": 2.5,
+   "removed_pct": 84.0,
+   "setups": [
+    "+y",
+    "+z"
+   ],
+   "unreachable_pct": 9.69,
+   "n_faces": 4,
+   "holes": [
+    {
+     "d": 5.2,
+     "depth": 14.0,
+     "axis": "y",
+     "blind": false,
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "foot": [
+      107.0,
+      0.0,
+      -51.5
+     ],
+     "s0": -167.5,
+     "s1": -153.5,
+     "at": [
+      107.0,
+      -160.5,
+      -51.5
+     ],
+     "web": null,
+     "kind": "drilled",
+     "size": "\u00d85.2",
+     "ld": 2.7
+    }
+   ],
+   "hole_counts": {
+    "drilled \u00d85.2": 1
+   },
+   "min_corner_r": null,
+   "worst_corner": null,
+   "sharp_concave_mm": {},
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": null,
+   "thin_webs": [],
+   "sharp_at": [],
+   "partial": [],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 0.0,
+    "finish": 0.0,
+    "holes": 0.0,
+    "setup": 40.0
+   },
+   "time_total_min": 41.0,
+   "mat_cut": "acetal"
   },
   {
    "slug": "overflow_bin_cam_lobes_front_2_x_17_4_ph_10_x_8_1_5_mm_off_c",
@@ -5239,7 +5876,7 @@
     "+z"
    ],
    "unreachable_pct": 2.66,
-   "n_faces": 18,
+   "n_faces": 36,
    "holes": [
     {
      "d": 8.0,
@@ -5266,7 +5903,8 @@
      "web": 0.5,
      "kind": "cbore",
      "size": "M4",
-     "ld": 4.1
+     "ld": 4.1,
+     "piece": 0
     },
     {
      "d": 8.0,
@@ -5293,7 +5931,8 @@
      "web": 0.5,
      "kind": "cbore",
      "size": "M4",
-     "ld": 4.1
+     "ld": 4.1,
+     "piece": 0
     },
     {
      "d": 4.5,
@@ -5320,7 +5959,8 @@
      "web": 1.75,
      "kind": "clearance",
      "size": "M4",
-     "ld": 1.3
+     "ld": 1.3,
+     "piece": 0
     },
     {
      "d": 4.5,
@@ -5347,22 +5987,79 @@
      "web": 1.75,
      "kind": "clearance",
      "size": "M4",
-     "ld": 1.3
+     "ld": 1.3,
+     "piece": 0
+    },
+    {
+     "d": 4.5,
+     "depth": 6.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      71.0,
+      55.0,
+      0.0
+     ],
+     "s0": -26.0,
+     "s1": -20.0,
+     "at": [
+      71.0,
+      55.0,
+      -23.0
+     ],
+     "web": 0.75,
+     "kind": "clearance",
+     "size": "M4",
+     "ld": 1.3,
+     "piece": 1
+    },
+    {
+     "d": 4.5,
+     "depth": 6.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      71.0,
+      65.0,
+      0.0
+     ],
+     "s0": -26.0,
+     "s1": -20.0,
+     "at": [
+      71.0,
+      65.0,
+      -23.0
+     ],
+     "web": 0.75,
+     "kind": "clearance",
+     "size": "M4",
+     "ld": 1.3,
+     "piece": 1
     }
    ],
    "hole_counts": {
     "cbore M4": 2,
-    "clearance M4": 2
+    "clearance M4": 4
    },
    "min_corner_r": 2.55,
    "worst_corner": {
-    "r": 2.55,
-    "height": 18.0,
-    "axis": "y",
-    "span_deg": 226.0
+    "r": 4.0,
+    "height": 33.0,
+    "axis": "z",
+    "span_deg": 277.0
    },
    "sharp_concave_mm": {
-    "y": 18.0
+    "y": 34.0
    },
    "coves": [],
    "angled_faces": 0,
@@ -5377,7 +6074,8 @@
       -52.0,
       -42.5
      ],
-     "web": 0.5
+     "web": 0.5,
+     "piece": 0
     },
     {
      "d": 8.0,
@@ -5388,7 +6086,32 @@
       -42.0,
       -42.5
      ],
-     "web": 0.5
+     "web": 0.5,
+     "piece": 0
+    },
+    {
+     "d": 4.5,
+     "kind": "clearance",
+     "size": "M4",
+     "at": [
+      71.0,
+      55.0,
+      -23.0
+     ],
+     "web": 0.75,
+     "piece": 1
+    },
+    {
+     "d": 4.5,
+     "kind": "clearance",
+     "size": "M4",
+     "at": [
+      71.0,
+      65.0,
+      -23.0
+     ],
+     "web": 0.75,
+     "piece": 1
     }
    ],
    "sharp_at": [
@@ -5400,6 +6123,15 @@
       -47.0,
       -50.5
      ]
+    },
+    {
+     "axis": "y",
+     "L": 16.0,
+     "at": [
+      75.5,
+      60.0,
+      -50.5
+     ]
     }
    ],
    "partial": [
@@ -5408,16 +6140,74 @@
      "height": 18.0,
      "axis": "y",
      "span_deg": 226.0
+    },
+    {
+     "r": 4.0,
+     "height": 33.0,
+     "axis": "z",
+     "span_deg": 277.0
+    },
+    {
+     "r": 2.55,
+     "height": 16.0,
+     "axis": "y",
+     "span_deg": 226.0
+    },
+    {
+     "r": 4.0,
+     "height": 33.0,
+     "axis": "z",
+     "span_deg": 277.0
     }
    ],
    "deep_holes": [],
    "time_min": {
-    "rough": 2.0,
+    "rough": 1.0,
     "finish": 1.0,
     "holes": 1.0,
     "setup": 40.0
    },
-   "time_total_min": 53.0
+   "time_total_min": 51.0,
+   "stock_pieces": "2 x 1 in. plate, 25 x 45 mm + 2 x 0.75 in. plate, 25 x 45 mm",
+   "pieces": [
+    {
+     "copies": 2,
+     "mat": "al6061",
+     "bbox_mm": [
+      39.0,
+      19.0,
+      18.0
+     ],
+     "volume_cm3": 4.07,
+     "stock": "1 in. plate, 25 x 45 mm",
+     "n_holes": 4,
+     "hole_counts": {
+      "cbore M4": 2,
+      "clearance M4": 2
+     },
+     "min_corner_r": 2.55,
+     "min_web_mm": 0.5,
+     "time_min_each": 3.3
+    },
+    {
+     "copies": 2,
+     "mat": "al6061",
+     "bbox_mm": [
+      39.0,
+      19.0,
+      16.0
+     ],
+     "volume_cm3": 3.46,
+     "stock": "0.75 in. plate, 25 x 45 mm",
+     "n_holes": 2,
+     "hole_counts": {
+      "clearance M4": 2
+     },
+     "min_corner_r": 2.55,
+     "min_web_mm": 0.75,
+     "time_min_each": 2.2
+    }
+   ]
   },
   {
    "slug": "overflow_bin_shaft_front_support_6061_6_mm_plate_on_the_fron",
@@ -5722,7 +6512,7 @@
     "+y"
    ],
    "unreachable_pct": 0.0,
-   "n_faces": 11,
+   "n_faces": 20,
    "holes": [],
    "hole_counts": {},
    "min_corner_r": null,
@@ -5738,10 +6528,45 @@
    "time_min": {
     "rough": 0.0,
     "finish": 2.0,
-    "holes": 0,
+    "holes": 0.0,
     "setup": 40.0
    },
-   "time_total_min": 44.0
+   "time_total_min": 44.0,
+   "stock_pieces": "1 x tube, cut to length + 1 x tube, cut to length",
+   "pieces": [
+    {
+     "copies": 1,
+     "mat": "al6061",
+     "bbox_mm": [
+      96.0,
+      88.0,
+      10.0
+     ],
+     "volume_cm3": 63.01,
+     "stock": "tube, cut to length",
+     "n_holes": 0,
+     "hole_counts": {},
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 1.9
+    },
+    {
+     "copies": 1,
+     "mat": "al6061",
+     "bbox_mm": [
+      92.0,
+      88.0,
+      10.0
+     ],
+     "volume_cm3": 61.97,
+     "stock": "tube, cut to length",
+     "n_holes": 0,
+     "hole_counts": {},
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 1.9
+    }
+   ]
   },
   {
    "slug": "zero_point_posts_4_x_6061_16_x_16_m6_studs_into_floor_insert",
@@ -18082,17 +18907,48 @@
     "-x"
    ],
    "unreachable_pct": 0.16,
-   "n_faces": 11,
-   "holes": [],
-   "hole_counts": {},
+   "n_faces": 23,
+   "holes": [
+    {
+     "d": 6.0,
+     "depth": 6.0,
+     "axis": "x",
+     "blind": false,
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "foot": [
+      0.0,
+      -132.0,
+      -12.0
+     ],
+     "s0": -130.0,
+     "s1": -124.0,
+     "at": [
+      -127.0,
+      -132.0,
+      -12.0
+     ],
+     "web": 6.0,
+     "kind": "tapped",
+     "size": "M6",
+     "ld": 1.0,
+     "piece": 1
+    }
+   ],
+   "hole_counts": {
+    "tapped M6": 1
+   },
    "min_corner_r": null,
    "worst_corner": null,
    "sharp_concave_mm": {
-    "x": 12.0
+    "x": 24.0
    },
    "coves": [],
    "angled_faces": 0,
-   "min_web_mm": null,
+   "min_web_mm": 6.0,
    "thin_webs": [],
    "sharp_at": [
     {
@@ -18112,6 +18968,24 @@
       -122.0,
       -6.0
      ]
+    },
+    {
+     "axis": "x",
+     "L": 6.0,
+     "at": [
+      -127.0,
+      -126.0,
+      -2.0
+     ]
+    },
+    {
+     "axis": "x",
+     "L": 6.0,
+     "at": [
+      -127.0,
+      -122.0,
+      -6.0
+     ]
     }
    ],
    "partial": [],
@@ -18119,10 +18993,159 @@
    "time_min": {
     "rough": 1.0,
     "finish": 0.0,
-    "holes": 0,
+    "holes": 0.0,
     "setup": 40.0
    },
-   "time_total_min": 42.0
+   "time_total_min": 43.0,
+   "stock_pieces": "1 x 0.375 in. plate, 36 x 53 mm + 1 x 0.375 in. plate, 36 x 53 mm",
+   "pieces": [
+    {
+     "copies": 1,
+     "mat": "al6061",
+     "bbox_mm": [
+      47.0,
+      29.5,
+      6.0
+     ],
+     "volume_cm3": 4.43,
+     "stock": "0.375 in. plate, 36 x 53 mm",
+     "n_holes": 0,
+     "hole_counts": {},
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 1.1
+    },
+    {
+     "copies": 1,
+     "mat": "al6061",
+     "bbox_mm": [
+      47.0,
+      29.5,
+      6.0
+     ],
+     "volume_cm3": 4.26,
+     "stock": "0.375 in. plate, 36 x 53 mm",
+     "n_holes": 1,
+     "hole_counts": {
+      "tapped M6": 1
+     },
+     "min_corner_r": null,
+     "min_web_mm": 6.0,
+     "time_min_each": 1.8
+    }
+   ]
+  },
+  {
+   "slug": "door_balance_shaft_right_303_ss_23_arbor_in_the_spring_12_th",
+   "name": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
+   "mat": "ss304",
+   "n_pieces": 2,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    46.5,
+    23.0,
+    23.0
+   ],
+   "volume_cm3": 11.0,
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d81.125 in. 303 stainless bar x 53 mm",
+   "stock_cm3": 33.7,
+   "removed_pct": 67.0,
+   "setups": [
+    "+x",
+    "+z",
+    "-x"
+   ],
+   "unreachable_pct": 0.48,
+   "n_faces": 9,
+   "holes": [
+    {
+     "d": 6.0,
+     "depth": 24.4,
+     "axis": "x",
+     "blind": false,
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "foot": [
+      0.0,
+      -132.0,
+      -12.0
+     ],
+     "s0": -154.4,
+     "s1": -130.0,
+     "at": [
+      -142.2,
+      -132.0,
+      -12.0
+     ],
+     "web": null,
+     "kind": "tapped",
+     "size": "M6",
+     "ld": 4.1,
+     "piece": 1
+    }
+   ],
+   "hole_counts": {
+    "tapped M6": 1
+   },
+   "min_corner_r": null,
+   "worst_corner": null,
+   "sharp_concave_mm": {},
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": null,
+   "thin_webs": [],
+   "sharp_at": [],
+   "partial": [],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 4.0,
+    "finish": 1.0,
+    "holes": 0.0,
+    "setup": 60.0
+   },
+   "time_total_min": 70.0,
+   "mat_cut": "ss303 + al6061",
+   "stock_pieces": "1 x \u00d81.125 in. 303 stainless bar x 53 mm + 1 x \u00d81.125 in. 6061 bar x 30 mm",
+   "pieces": [
+    {
+     "copies": 1,
+     "mat": "ss303",
+     "bbox_mm": [
+      46.5,
+      23.0,
+      23.0
+     ],
+     "volume_cm3": 12.64,
+     "stock": "\u00d81.125 in. 303 stainless bar x 53 mm",
+     "n_holes": 0,
+     "hole_counts": {},
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 8.7
+    },
+    {
+     "copies": 1,
+     "mat": "al6061",
+     "bbox_mm": [
+      24.4,
+      23.0,
+      23.0
+     ],
+     "volume_cm3": 9.45,
+     "stock": "\u00d81.125 in. 6061 bar x 30 mm",
+     "n_holes": 1,
+     "hole_counts": {
+      "tapped M6": 1
+     },
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 1.6
+    }
+   ]
   },
   {
    "slug": "door_balance_housing_right_6061_the_spring_s_fixed_end_in_it",
@@ -18312,7 +19335,7 @@
     "+x"
    ],
    "unreachable_pct": 11.84,
-   "n_faces": 3,
+   "n_faces": 6,
    "holes": [],
    "hole_counts": {},
    "min_corner_r": null,
@@ -18326,12 +19349,47 @@
    "partial": [],
    "deep_holes": [],
    "time_min": {
-    "rough": 1.0,
+    "rough": 0.0,
     "finish": 0.0,
-    "holes": 0,
+    "holes": 0.0,
     "setup": 40.0
    },
-   "time_total_min": 45.0
+   "time_total_min": 42.0,
+   "stock_pieces": "1 x 0.625 in. plate, 18 x 78 mm + 2 x 0.5 in. plate, 16 x 32 mm",
+   "pieces": [
+    {
+     "copies": 1,
+     "mat": "al6061",
+     "bbox_mm": [
+      72.0,
+      12.0,
+      12.0
+     ],
+     "volume_cm3": 8.14,
+     "stock": "0.625 in. plate, 18 x 78 mm",
+     "n_holes": 0,
+     "hole_counts": {},
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 1.3
+    },
+    {
+     "copies": 2,
+     "mat": "al6061",
+     "bbox_mm": [
+      26.0,
+      10.0,
+      10.0
+     ],
+     "volume_cm3": 2.04,
+     "stock": "0.5 in. plate, 16 x 32 mm",
+     "n_holes": 0,
+     "hole_counts": {},
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 0.4
+    }
+   ]
   },
   {
    "slug": "optics_bridge_6061_25_mm",
@@ -19211,7 +20269,7 @@
     "+y"
    ],
    "unreachable_pct": 0.0,
-   "n_faces": 4,
+   "n_faces": 8,
    "holes": [
     {
      "d": 14.0,
@@ -19238,11 +20296,40 @@
      "web": null,
      "kind": "bored",
      "size": "\u00d814",
-     "ld": 5.5
+     "ld": 5.5,
+     "piece": 0
+    },
+    {
+     "d": 14.0,
+     "depth": 9.05,
+     "axis": "y",
+     "blind": false,
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "foot": [
+      -155.0,
+      0.0,
+      271.11
+     ],
+     "s0": -4.3,
+     "s1": 4.75,
+     "at": [
+      -155.0,
+      0.2,
+      271.1
+     ],
+     "web": null,
+     "kind": "bored",
+     "size": "\u00d814",
+     "ld": 0.6,
+     "piece": 1
     }
    ],
    "hole_counts": {
-    "bored \u00d814": 1
+    "bored \u00d814": 2
    },
    "min_corner_r": null,
    "worst_corner": null,
@@ -19279,16 +20366,56 @@
      "web": null,
      "kind": "bored",
      "size": "\u00d814",
-     "ld": 5.5
+     "ld": 5.5,
+     "piece": 0
     }
    ],
    "time_min": {
-    "rough": 3.0,
-    "finish": 1.0,
+    "rough": 1.0,
+    "finish": 0.0,
     "holes": 0.0,
     "setup": 40.0
    },
-   "time_total_min": 53.0
+   "time_total_min": 46.0,
+   "stock_pieces": "1 x 1 in. plate, 24 x 83 mm + 2 x 0.5 in. plate, 24 x 24 mm",
+   "pieces": [
+    {
+     "copies": 1,
+     "mat": "al6061",
+     "bbox_mm": [
+      76.9,
+      18.0,
+      18.0
+     ],
+     "volume_cm3": 7.73,
+     "stock": "1 in. plate, 24 x 83 mm",
+     "n_holes": 1,
+     "hole_counts": {
+      "bored \u00d814": 1
+     },
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 4.0
+    },
+    {
+     "copies": 2,
+     "mat": "al6061",
+     "bbox_mm": [
+      18.0,
+      18.0,
+      9.1
+     ],
+     "volume_cm3": 0.91,
+     "stock": "0.5 in. plate, 24 x 24 mm",
+     "n_holes": 1,
+     "hole_counts": {
+      "bored \u00d814": 1
+     },
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 0.8
+    }
+   ]
   },
   {
    "slug": "guard_door_handle_for_the_robot_12_x_130_bar_on_two_10_stand",
@@ -19311,7 +20438,7 @@
     "+z"
    ],
    "unreachable_pct": 1.8,
-   "n_faces": 3,
+   "n_faces": 6,
    "holes": [],
    "hole_counts": {},
    "min_corner_r": null,
@@ -19325,12 +20452,47 @@
    "partial": [],
    "deep_holes": [],
    "time_min": {
-    "rough": 2.0,
-    "finish": 1.0,
-    "holes": 0,
+    "rough": 1.0,
+    "finish": 0.0,
+    "holes": 0.0,
     "setup": 40.0
    },
-   "time_total_min": 48.0
+   "time_total_min": 43.0,
+   "stock_pieces": "1 x 0.625 in. plate, 18 x 136 mm + 2 x 0.5 in. plate, 16 x 46 mm",
+   "pieces": [
+    {
+     "copies": 1,
+     "mat": "al6061",
+     "bbox_mm": [
+      130.0,
+      12.0,
+      12.0
+     ],
+     "volume_cm3": 14.7,
+     "stock": "0.625 in. plate, 18 x 136 mm",
+     "n_holes": 0,
+     "hole_counts": {},
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 2.2
+    },
+    {
+     "copies": 2,
+     "mat": "al6061",
+     "bbox_mm": [
+      40.0,
+      10.0,
+      10.0
+     ],
+     "volume_cm3": 3.14,
+     "stock": "0.5 in. plate, 16 x 46 mm",
+     "n_holes": 0,
+     "hole_counts": {},
+     "min_corner_r": null,
+     "min_web_mm": null,
+     "time_min_each": 0.6
+    }
+   ]
   },
   {
    "slug": "door_balance_spring_seat_left_6061_2_8_mm_plate_screwed_to_t",

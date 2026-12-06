@@ -1,6 +1,6 @@
 {
  "units": "mm, minutes; model frame of cad/lpbf_low.py (origin at the floor's top centre, +y to the back)",
- "generated_utc": "2026-12-06T07:59Z",
+ "generated_utc": "2026-12-06T10:07Z",
  "how_to_animate": "Start from CHAMBER_OPS[part]['blank']; in each setup turn the part by rotation_model_to_machine (rows are machine x, y, z in model coordinates; for the 4th-axis setup use index[A]), and for each op cut, in order, the solids it lists: 'FR-xx'/'FP-xx' are lpbf_low.CHAMBER_OPS[...]['ops'] entries, 'J:<key>' the tools in joints.CUTS['Process chamber body' / 'Chamber floor plate'] with that key. The spindle stays vertical (machine +z). FR-01 / FP-01 is the outside trim and both faces, shared between the two flat setups (bottom face and lower half of the profile first, then the rest).",
  "machines": {
   "mill": {
@@ -2655,11 +2655,11 @@
    "stock": "\u00d85 mm ground 17-4 PH rod x 39 mm",
    "pitch": 0.25,
    "three_axis": [
-    "+x",
-    "+z"
+    "-y",
+    "-x"
    ],
    "n3": 2,
-   "unreachable_pct": 0.0,
+   "unreachable_pct": 0.09,
    "four_axis": {
     "x": {
      "setups": 1,
@@ -2670,7 +2670,7 @@
       "-y"
      ],
      "extra_3axis": [],
-     "swing_mm": 10.1
+     "swing_mm": 10.4
     },
     "y": {
      "setups": 1,
@@ -2701,7 +2701,71 @@
    "fits_hrt210": true,
    "mass_ok": true,
    "special": "",
-   "summary": "3-axis: 2 setups (+x, +z); 4th axis along y: 1 (one clamping for +z, -z, +x, -x)",
+   "summary": "3-axis: 2 setups (-y, -x); 4th axis along y: 1 (one clamping for +z, -z, +x, -x)",
+   "n4_used": 1
+  },
+  "overflow_bin_crank_grip_left_acetal_8_x_14_turns_on_the_cran": {
+   "name": "Overflow bin crank grip, left (acetal, \u00d88 x 14, turns on the crank's pin; kept by a push-on ring)",
+   "mat": "misc",
+   "mass_kg": 0.0,
+   "bbox_mm": [
+    8.0,
+    14.0,
+    8.0
+   ],
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d80.5 in. acetal bar x 20 mm",
+   "pitch": 0.25,
+   "three_axis": [
+    "+y",
+    "+z"
+   ],
+   "n3": 2,
+   "unreachable_pct": 9.69,
+   "four_axis": {
+    "x": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 7.9
+    },
+    "y": {
+     "setups": 2,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [
+      "+y"
+     ],
+     "swing_mm": 4.0
+    },
+    "z": {
+     "setups": 1,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 7.9
+    }
+   },
+   "best_axis": "x",
+   "n4": 1,
+   "swing_mm": 7.9,
+   "fits_hrt210": true,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 2 setups (+y, +z); 4th axis along x: 1 (one clamping for +z, -z, +y, -y)",
    "n4_used": 1
   },
   "overflow_bin_cam_crank_right_17_4_ph_5_a_15_mm_arm_and_a_16_": {
@@ -2764,6 +2828,70 @@
    "mass_ok": true,
    "special": "",
    "summary": "3-axis: 2 setups (-y, +x); 4th axis along y: 1 (one clamping for +z, -z, +x, -x)",
+   "n4_used": 1
+  },
+  "overflow_bin_crank_grip_right_acetal_8_x_14_turns_on_the_cra": {
+   "name": "Overflow bin crank grip, right (acetal, \u00d88 x 14, turns on the crank's pin; kept by a push-on ring)",
+   "mat": "misc",
+   "mass_kg": 0.0,
+   "bbox_mm": [
+    8.0,
+    14.0,
+    8.0
+   ],
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d80.5 in. acetal bar x 20 mm",
+   "pitch": 0.25,
+   "three_axis": [
+    "+y",
+    "+z"
+   ],
+   "n3": 2,
+   "unreachable_pct": 9.69,
+   "four_axis": {
+    "x": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 7.9
+    },
+    "y": {
+     "setups": 2,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [
+      "+y"
+     ],
+     "swing_mm": 4.0
+    },
+    "z": {
+     "setups": 1,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 7.9
+    }
+   },
+   "best_axis": "x",
+   "n4": 1,
+   "swing_mm": 7.9,
+   "fits_hrt210": true,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 2 setups (+y, +z); 4th axis along x: 1 (one clamping for +z, -z, +y, -y)",
    "n4_used": 1
   },
   "overflow_bin_cam_lobes_front_2_x_17_4_ph_10_x_8_1_5_mm_off_c": {
@@ -4579,6 +4707,71 @@
    "summary": "3-axis: 2 setups (+z, -x); 4th axis along z: 1 (one clamping for +x, -x, +y, -y)",
    "n4_used": 1
   },
+  "door_balance_shaft_right_303_ss_23_arbor_in_the_spring_12_th": {
+   "name": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
+   "mat": "ss304",
+   "mass_kg": 0.06,
+   "bbox_mm": [
+    330.9,
+    23.0,
+    23.0
+   ],
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d81.125 in. 303 stainless bar x 53 mm",
+   "pitch": 0.6,
+   "three_axis": [
+    "+x",
+    "+z",
+    "-x"
+   ],
+   "n3": 3,
+   "unreachable_pct": 0.48,
+   "four_axis": {
+    "x": {
+     "setups": 2,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [
+      "-x"
+     ],
+     "swing_mm": 11.5
+    },
+    "y": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 165.3
+    },
+    "z": {
+     "setups": 1,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 165.3
+    }
+   },
+   "best_axis": "y",
+   "n4": 1,
+   "swing_mm": 165.3,
+   "fits_hrt210": false,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 3 setups (+x, +z, -x); 4th axis along y: 1 (one clamping for +z, -z, +x, -x)",
+   "n4_used": 3
+  },
   "door_balance_housing_right_6061_the_spring_s_fixed_end_in_it": {
    "name": "Door balance housing, right (6061; the spring's fixed end in it, flanged onto the chamber's right side face with 2 x M5)",
    "mat": "al6061",
@@ -5657,9 +5850,9 @@
   }
  },
  "totals": {
-  "parts": 65,
-  "setups_3axis": 155,
-  "setups_with_4th_axis": 75,
+  "parts": 68,
+  "setups_3axis": 162,
+  "setups_with_4th_axis": 80,
   "parts_where_the_rotary_saves_setups": {
    "chamber_legs_6061_30_x_30_the_right_hand_one_28_x_30_at_the_": [
     2,
@@ -5729,7 +5922,15 @@
     2,
     1
    ],
+   "overflow_bin_crank_grip_left_acetal_8_x_14_turns_on_the_cran": [
+    2,
+    1
+   ],
    "overflow_bin_cam_crank_right_17_4_ph_5_a_15_mm_arm_and_a_16_": [
+    2,
+    1
+   ],
+   "overflow_bin_crank_grip_right_acetal_8_x_14_turns_on_the_cra": [
     2,
     1
    ],

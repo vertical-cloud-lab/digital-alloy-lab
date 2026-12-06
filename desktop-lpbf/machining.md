@@ -83,8 +83,9 @@ didn't change):
   - The front pair's legs are 18 mm long (Y, `BIN["brackets_y"]` -56 to -38). Their counterbores, 4 mm from each end (Y 4
     and Y 14 in cad/drawings.py's feature table), are tangent to the leg's front and back faces, so the wall there is zero.
   - The back pair's legs are 16 mm long (Y 52 to 68). Their counterbores, 3 mm from each end, break 1 mm through the front
-    and back faces, open over a 5.3 mm chord for the full 33 mm. `dfm.py` measures only the first of the four solids, so it
-    reports neither, and a drawing of one bracket x 4 would be wrong for the back pair.
+    and back faces, open over a 5.3 mm chord for the full 33 mm. `dfm.py` measured only the largest of the four solids, so
+    it reported neither; since the second pass below it measures both pairs. A drawing of one bracket x 4 would be wrong
+    for the back pair.
   - A wider leg alone doesn't fix this. A plain Ø4.5 hole, with the screw head on the foot, does.
   - Assembly run 16 also found the counterbores tight for the drivers: the screwdriver can't reach the heads, and the
     nutrunner touches the bracket ([assembly.md](assembly.md), round 11).
@@ -93,8 +94,59 @@ didn't change):
 - **Not drawn yet:** the lobes' radial M3 set-screw holes; the shafts' E-clip grooves and set-screw flats; the crank grips'
   ring grooves.
 - **Door balance's left spring seat:** an M8 thread in a 2.8 mm plate is about two threads.
-- **The brush cartridge's holder** (two per machine, BOM M5) is not among the 65. The inventory builds the default model,
-  which has the blade holder; the brush holder is the same blank plus four M3 holes.
+- **The brush cartridge's holder** (two per machine, BOM M5) is not among the 65 (68 since the second pass). The
+  inventory builds the default model, which has the blade holder; the brush holder is the same blank plus four M3 holes.
+
+**Second pass, later on 2026-12-06: three more turned parts, and `dfm.py` on every piece of a part.**
+
+| Script | Change |
+|---|---|
+| `inventory.py` | `kind()` counts each crank's grip (acetal, Ø8 x 14 with a Ø5.2 bore, drawn as mat `misc`) and the door balance shaft (a 303 shaft and arbor, plus its 6061 left arbor, drawn as `ss304`) as machined, as `cad/render_build.py` and the `EXTRA` list in `cad/drawings.py` already did. |
+| `dfm.py` | Every distinct piece of a part drawn as several is measured once and timed once per copy (copies agree in volume, area, sizes and face count). Until now it measured the largest piece and took the rest for copies of it. 303 is timed at the table's stainless rates and acetal at its 6061 rates: both are estimates, not sourced. The three new parts are sized from round bar along their own axis. |
+| `hours.py` | `LATHE` adds the grips and the door balance shaft. A part drawn as several pieces is set up by its largest piece: the 300 mm fixture-plate rule reads `dfm.json`'s `bbox_mm`, not the span of the pieces where they sit in the machine. |
+| `route_calcs.py` | `STAINLESS` adds the door balance shaft. |
+
+**Re-run, in this section's order:** `inventory.py`, `cam_sim.py --only sweep`, `dfm.py`, `setup_plan.py`,
+`per_setup.py`, `hours.py`, then `route_calcs.py` ([manufacturing-route.md](robot-build/manufacturing-route.md)).
+
+- **Inventory:** 68 machined parts, up from 65. Of the other parts only the left crank changed, to 655.4 mm³ (was 184.1),
+  now that 813dbb8 makes it a valid solid.
+- **Sweep:** the new parts and the left crank changed. The left crank still takes two setups, now -y and -x (were +x and
+  +z).
+- **`dfm.py`:** I ran the old and the new script on the same inputs, and 55 of the 68 rows are identical. The other 13 are
+  the 11 parts whose pieces differ (the door balance shaft among them) and the two acetal grips.
+- **`per_setup.py`** (the five detailed parts) came out the same.
+
+| | Before (65 parts) | Second pass (68 parts) |
+|---|---|---|
+| Hours, 4th axis / 3-axis | 317.9 / 334.3 | **331.0 / 346.4** |
+| CAM / setups (4th / 3-axis) / cutting / deburr and inspect | 150.0 / 110.6 / 127.0 / 32.5 / 24.5 | 158.8 / 114.8 / 130.2 / 31.9 / 25.2 |
+| Setups, 3-axis / with a 4th axis (setup_plan) | 155 / 75 | 162 / 80 |
+| Chamber body, frame + floor (h) | 25.7 | 25.7 |
+
+- **The three added parts come to 14.9 h.**
+  - Each grip is 4.5 h: CAM 2.7, setups 1.5, cutting 0.02, deburr 0.25.
+  - The door balance shaft is 5.9 h: 3.3, 2.2, 0.17 and 0.25. The sweep gives it three setups (both ends and the side).
+    `setup_plan.py` finds no 4th-axis saving because it swings the two pieces where they sit, 331 mm end to end (165 mm on
+    the HRT210); held one piece at a time, one rotary setup would do, 0.75 h less. On a lathe it is two operations.
+- **Measuring piece by piece, with the setup rule, takes 1.8 h off six parts:**
+  - the legs, 4.6 to 4.2 h: vise setups, and the right-hand leg's eight holes counted;
+  - the AprilTag plates, 4.0 to 3.5 h: vise setups;
+  - the zero-point arms, 5.2 to 4.6 h: the smaller arm had been timed as the larger;
+  - the cam brackets 3.8 to 3.7 h, the enclosed beam tubes 3.7 to 3.6 h, the guard-door handle 3.6 to 3.5 h.
+  - The cam shafts, Macor rings, door balance cranks and door handle change by 0.05 h or less.
+- **What measuring every piece finds:**
+  - **Cam brackets.** The back pair has two holes each, its Ø4.5 clearances, with 0.75 mm webs. Its Ø8 counterbores read
+    as open corners (r 4 mm, 33 mm tall, 277° of the circle), which is the breakout above. The front pair reads as before.
+  - **Chamber legs.** The right-hand leg (18 x 36 x 140 mm, cut from 1 in. plate) has eight holes. Four of them are the
+    tapped M4 for the bin sensor's bracket and the shaft's front support, which `dfm.py` had never seen. Its thinnest web
+    is 3.0 mm (3.5 mm on the other three legs).
+  - **Door balance cranks and shaft.** The left crank's Ø6 hole for the spring's end and the left arbor's Ø6 bore are
+    counted now. `dfm.py` calls both "tapped M6", because Ø6 is a nominal size, but both are plain holes: 0.3 min of
+    tapping each that isn't there.
+  - The shaft's 303 piece has no holes drawn. Its M12 x 1 end thread is not modeled.
+- **The two grips are the same part,** but `hours.py` costs CAM per part row, so their 2.7 h of CAM is counted twice, as for
+  the left and right cranks. An acetal spacer of that size from a catalog may do (not checked), which would save 9.0 h.
 
 **Not re-run:** `cam_sim.py --only detailed` (the 3-axis reach images of the five detailed parts; the floor's still shows
 the 20 x 104 slot), `residual_report.py`, `toolpaths.py`, `chamber_reach.py`. The taps, reamers and STI taps are still not

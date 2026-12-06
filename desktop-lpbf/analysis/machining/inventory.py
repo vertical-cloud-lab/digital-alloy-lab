@@ -41,6 +41,11 @@ def kind(p):
     # 1.5 mm off center with a radial M3 hole). The model draws them as mat "ss304" / "steel", which would make them "bought"
     if any(k in n for k in ("Overflow bin cam shafts", "Overflow bin cam crank", "Overflow bin cam lobes")):
         return "stock"
+    # 2026-12-06, second pass: two more turned parts the model's mat would make "bought", as cad/render_build.py and cad/drawings.py
+    # (its EXTRA list) already count them: each crank's grip (acetal, Ø8 x 14 with a Ø5.2 bore; mat "misc") and the door
+    # balance shaft (303 stainless, Ø23 arbor and Ø12 shaft with an M12 x 1 end, plus its 6061 left arbor; mat "ss304")
+    if any(k in n for k in ("Overflow bin crank grip", "Door balance shaft")):
+        return "stock"
     if p.mat in ("al6061", "mic6", "macor") and not p.mcm.startswith(("KF", "9572", "TSLOT", "SHEET")):
         return "stock"
     if p.mat == "ss316l" and p.mcm.startswith("FA"):  # Solid Sealing's weld-in feedthroughs (FA11631 ...): bought (2026-11-25)

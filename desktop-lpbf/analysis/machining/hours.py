@@ -5,8 +5,9 @@ There is no credible published rule for CAM hours (the search for one found none
   CAM = 0.5 h + 0.6 h per setup + 0.015 h per hole (+ 1 h for a lathe-and-mill part, + 8 h for the old block's deep pocket:
         long-tool strategies, rest machining of the R5 corners and coves, holder checks at 120 mm).
 Setups: the count from setup_plan.json (3-axis, or with a 4th axis where it swings inside an HRT210 and saves a setup), at
-  0.75 h each for parts that fit a vise and 1.25 h for parts over 300 mm (fixture plate, toe clamps, probing); the first rotary
-  setup 1.5 h. Modern Machine Shop's survey median is 68-90 min per setup (last good part to first good part).
+  0.75 h each for parts that fit a vise and 1.25 h for parts over 300 mm (fixture plate, toe clamps, probing; a part drawn
+  as several pieces goes by its largest piece); the first rotary setup 1.5 h. Modern Machine Shop's survey median is 68-90
+  min per setup (last good part to first good part).
 Run: dfm.py's conservative model (16 cm3/min roughing in 6061, 3 in 316L; 40 / 10 cm2/min finishing; per-hole times) for every
   part, and for the chamber also setup_plan.py's vendor-feed model (Helical / Haas data, 60 % efficiency).
 Deburr and inspect: 0.25 h a part, 1 h for a part with a sealing face.
@@ -33,7 +34,8 @@ SEAL = ("process_chamber", "chamber_floor", "chamber_lid", "chamber_door", "wind
         "camera_viewport", "metering_base", "overflow_bin_316l", "recoater_feedthrough_spacer", "recoater_floating_bearing")
 LATHE = ("build_plate", "heater_block", "piston_head", "window_flange", "window_retaining", "field_stop", "rod_end", "striker", "bottom_flange",
          "macor", "recoater_floating_bearing", "recoater_motor_standoff", "build_module", "f_theta_adapter", "camera_window_retaining",
-         "overflow_bin_cam_shafts", "overflow_bin_cam_lobes")      # 2026-12-06: the bin's shafts (groove, flats) and lobes (off-center bore)
+         "overflow_bin_cam_shafts", "overflow_bin_cam_lobes",      # 2026-12-06: the bin's shafts (groove, flats) and lobes (off-center bore)
+         "overflow_bin_crank_grip", "door_balance_shaft")          # 2nd pass: the cranks' acetal grips; the door balance's 303 shaft and 6061 arbor
 # the block chamber body before the redesign (machining.md and its dfm.json): 6 setups, 47 holes, 930 min by the dfm model
 OLD_BODY = dict(setups=6, holes=47, run_min=930.0, run_min_vendor=(210, 300), large=True, deep_pocket=True)   # vendor feeds: chamber-construction.md
 OLD_TOTAL = dict(parts=37, run_h=63.0)
@@ -82,7 +84,9 @@ def main():
     for slug, p in plan["parts"].items():
         d = dfm.get(slug, {})
         n_holes = len(d.get("holes", []))
-        large = max(p["bbox_mm"]) > 300
+        # 2026-12-06, second pass: a part drawn as several pieces is held one piece at a time, so its largest piece decides (dfm.json's
+        # bbox_mm); setup_plan.json's bbox_mm spans the pieces where they sit in the machine (the four legs: 306 mm)
+        large = max(d.get("bbox_mm") or p["bbox_mm"]) > 300
         lathe = any(k in slug for k in LATHE)
         n3, n4 = p["n3"], p.get("n4_used", p["n3"])
         seal = any(slug.startswith(k) for k in SEAL)

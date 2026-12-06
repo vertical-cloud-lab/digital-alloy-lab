@@ -7,7 +7,8 @@ tables are in robot-build/manufacturing-route.md; this script makes every number
 
 Inputs (all in the repo):
   analysis/out/machining/hours.csv          per-part CAM, setup, run, deburr + inspect hours (hours.py; round 6: 57 parts;
-                                            2026-12-06: 65 parts, with the overflow bin's and the door balance's)
+                                            2026-12-06: 65 parts, with the overflow bin's and the door balance's;
+                                            later that day 68, with the cranks' two grips and the door balance shaft)
   analysis/out/machining/setup_plan.json    machine per part (VMC, or lathe + VMC)
   analysis/out/outsourcing/should_cost.csv  stock $ and the US outside prices of 2026-11-22 (SendCutSend etc. and estimates)
   robot-build/route-quotes.csv              the live quotes of 2026-11-25 (JLC3DP, JLCCNC; quotes_csv.py)
@@ -101,7 +102,8 @@ SEAL = ("process_chamber", "chamber_floor", "chamber_lid", "chamber_door", "wind
         "module_m50_bottom", "camera_viewport", "metering_base", "overflow_bin_316l", "recoater_feedthrough", "recoater_floating")
 # (2026-12-06: the overflow bin, which seals, is a welded sheet part with no row in hours.csv; its machined cam parts seal nothing)
 STAINLESS = ("build_module_m50", "module_m50_bottom_flange", "rod_end", "hollow_piston_rod", "striker",
-             "overflow_bin_cam_shafts", "overflow_bin_cam_crank", "overflow_bin_cam_lobes")      # 17-4 PH since 2026-12-06
+             "overflow_bin_cam_shafts", "overflow_bin_cam_crank", "overflow_bin_cam_lobes",      # 17-4 PH since 2026-12-06
+             "door_balance_shaft")          # 303 since 2026-12-06 (its 6061 left arbor rides along, so the uplift errs high for that piece)
 # the hybrid: what stays at BYU (seal faces, and the module parts that will change in thermal testing), what becomes a
 # catalogue part (machining.md lever 1, outsourcing.md "buy instead"), and the rest goes out
 MAKE = ("process_chamber_body", "chamber_floor_plate", "chamber_lid", "chamber_door", "cover_slide_drawer", "build_module_m50",

@@ -6,12 +6,13 @@ others build chambers like this; should the chamber be printed (LPBF or DED) and
 more standard parts help. The numbers come from [`route_calcs.py`](../analysis/route/route_calcs.py). Nothing here has been
 ordered, built or quoted by a person; the live quotes are instant web prices read on 2026-11-25.
 
-## Update, 2026-12-06: 65 parts and 317.9 h, with the overflow bin and the door balance
+## Update, 2026-12-06: 65 parts and 317.9 h, with the overflow bin and the door balance (second pass: 68 parts and 331.0 h)
 
 `hours.py` was re-run on e4f2088's model ([machining.md](../machining.md), 2026-12-06), and then `route_calcs.py`. The
-CSVs, the two figures and [`route-summary.json`](route-summary.json) are this re-run's. The text below this section still
-gives round 7's figures (57 parts, 287.3 h). The robot-build video's chapter 60 also shows round 7's figures, as
-published: this re-run wrote its copy for the video to `$ROUTE_TMPJSON`, not to `/tmp/robotbuild/data/route.json`.
+CSVs, the two figures and [`route-summary.json`](route-summary.json) were this re-run's and are now the second pass's
+(the last item below). The text below this section still gives round 7's figures (57 parts, 287.3 h). The robot-build
+video's chapter 60 also shows round 7's figures, as published: this re-run wrote its copy for the video to
+`$ROUTE_TMPJSON`, not to `/tmp/robotbuild/data/route.json`.
 
 - **What changed in the parts.**
   - Gone: the overflow funnel block (5.1 h, one of the five outsourced seal parts), the jar's grip fin and sensor bracket,
@@ -69,6 +70,46 @@ published: this re-run wrote its copy for the video to `$ROUTE_TMPJSON`, not to 
 
   §6's step 3 now reads 41 parts and four seal faces: the funnel block's seal face went with it, and the bin's flange face
   is cut by the shop that welds it.
+- **Second pass, later on 2026-12-06: 68 parts and 331.0 h.** `hours.py` was re-run again ([machining.md](../machining.md),
+  its second pass). The cranks' two acetal grips and the door balance shaft (303, with its 6061 left arbor) now count as machined.
+  `dfm.py` measures every piece of a part drawn as several, and a part's largest piece now decides whether it needs a
+  fixture plate. `route_calcs.py` gives the door balance shaft the stainless uplift. The CSVs, the two figures and
+  `route-summary.json` are now this pass's, and its copy for the video went to `$ROUTE_TMPJSON` again.
+
+  | | 2026-12-06 (65 parts) | Second pass (68 parts) |
+  |---|---:|---:|
+  | Total, 4th axis where it saves a setup | 317.9 | **331.0** |
+  | CAM / setups / cutting / deburr + inspect | 150.0 / 110.6 / 32.5 / 24.5 | 158.8 / 114.8 / 31.9 / 25.2 |
+  | Frame + floor plate | 25.2 (7.9 %) | 25.2 (7.6 %) |
+  | The shell (+ lid and door) | 36.6 (11.5 %) | 36.6 (11.1 %) |
+  | Chamber fittings | 59.1 (18.6 %) | 65.0 (19.6 %): the door balance shaft, 5.9 h |
+  | Powder dosing and overflow | 48.8 (15.4 %) | 57.7 (17.4 %): the two grips, 4.5 h each |
+  | Build module / optics / Z stage and legs / base, guard and aids | 74.3 / 26.5 / 18.9 / 27.5 | 73.7 / 26.4 / 18.5 / 26.9: measured piece by piece, and set up by the largest piece |
+  | Parts of 4 h or less | 30 parts, 107.5 h | 30 parts, 106.7 h |
+  | With robot-shop.md's smaller allowances | 130.1 | 134.0 |
+  | The shell + the chamber fittings (§1) | 95.7 h (30.1 %) | 101.6 h (30.7 %) |
+  | The shell + the module body (§1) | 43.8 h (13.8 %) | 43.8 h (13.2 %) |
+
+  | Route | BYU hours | All-in cost | Weeks |
+  |---|---:|---:|---:|
+  | All in house, one machinist | 321.9 to **335.0** | $30.7k to **$31.6k** | 8.5-12 to **8.9-12** |
+  | All in house, two machinists | 321.9 to 335.0 | $30.7k to $31.6k | 7-12 (unchanged) |
+  | All in house, shop shared at 20 h a week | 321.9 to 335.0 | $30.7k to $31.6k | 16.5-16.9 to **17.2-17.6** |
+  | All outsourced to JLCCNC | 75.8 to 78.0 | $11.9k to **$12.3k** | 7.5-12.7 (unchanged) |
+  | All outsourced at US prices | 75.8 to 78.0 | $35.2k to **$36.1k** | 7.5-12.7 (unchanged) |
+  | **Hybrid (JLCCNC), recommended** | 138.2 to **140.4** | $20.4k to **$20.8k** | 7-12 (unchanged) |
+  | Hybrid at US prices | 138.2 to 140.4 | $29.0k to $29.9k | 7-12 (unchanged) |
+
+  - The hybrid sends 44 parts out (was 41), so their drawings take 28.0 h (was 26.5), and §6's step 3 now reads 44 parts.
+    JLCCNC comes to $3,147 for them (was $2,869), US prices to $12,779 (was $11,980).
+  - The three new parts have no JLCCNC quote either. That makes 15 estimated prices, $1,064.90 together (was 12 and
+    $786.84). The door balance shaft's $205.29 includes the stainless uplift, which also lands on its 6061 arbor.
+  - Each grip costs 4.5 h, CAM 2.7 h of it, for an 8 x 14 mm acetal sleeve, and its US price by outsourcing.md's fit is
+    $257. The two grips are the same part, but `hours.py` costs CAM per part row, so it counts that CAM twice, as it does
+    for the left and right cranks. A catalog spacer of that size may do (not checked).
+  - The 15 catalog swaps (§5) save 62.4 h (was 63.5), 19 % of the total. The legs, posts and rails, the AprilTag plates,
+    the enclosed beam tubes and the guard-door handle each cost a little less to make now.
+  - The answer stands. Printing the chamber in aluminum against machining it is still $3,767 against $3,916.
 
 ## The answer
 
@@ -503,8 +544,8 @@ Each option is priced for one chamber body (frame + floor, or its equivalent). T
    bore in a 316L weldment. It sets the date in three routes.
 2. **Shorten the loop if the quote is long.** Either bore and roller-burnish here, if the boring holds H7 (Elliott tools,
    $148-476, outsourcing.md), or move the flange weld away from the bore so a pre-honed tube needs no re-honing.
-3. **Drawings for the 41 outsourced parts** (33 in round 7; 2026-12-06 adds the overflow bin's and the door balance's).
-   About 27 h. Call out threads, inserts and the four seal faces (camera boss, feedthrough spacer, bearing housing, metering
+3. **Drawings for the 44 outsourced parts** (33 in round 7; 2026-12-06 adds the overflow bin's and the door balance's, the
+   second pass the cranks' grips and the door balance shaft). About 28 h. Call out threads, inserts and the four seal faces (camera boss, feedthrough spacer, bearing housing, metering
    base) at Ra 0.8 µm. The funnel block's seal face went with it, and the bin's flange face is cut by the shop that welds it.
 4. **Check BYU's purchasing.**
    - Can a Chinese instant-quote vendor be paid on a PO?

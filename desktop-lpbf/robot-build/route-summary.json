@@ -2,45 +2,45 @@
  "generated_by": "desktop-lpbf/analysis/route/route_calcs.py",
  "note": "manufacturing-route.md (round 7); estimates labelled there",
  "hours": {
-  "total_4th": 317.9,
-  "cam": 150.0,
-  "setups": 110.6,
-  "cutting": 32.5,
-  "deburr_inspect": 24.5,
-  "parts": 65,
+  "total_4th": 331.0,
+  "cam": 158.8,
+  "setups": 114.8,
+  "cutting": 31.9,
+  "deburr_inspect": 25.2,
+  "parts": 68,
   "chamber": {
    "frame_floor_h": 25.2,
-   "frame_floor_pct": 7.9,
+   "frame_floor_pct": 7.6,
    "shell_h": 36.6,
-   "shell_pct": 11.5,
+   "shell_pct": 11.1,
    "module_body_h": 7.2,
    "shell_plus_module_body_h": 43.8,
-   "shell_plus_module_body_pct": 13.8,
+   "shell_plus_module_body_pct": 13.2,
    "cutting_h_frame_floor": 7.62
   },
   "split": {
-   "one_off_cam": 150.0,
-   "per_batch_setups": 110.6,
-   "per_machine_run_deburr": 57.0,
-   "one_off_cam_pct": 47.2,
-   "per_batch_setups_pct": 34.8,
-   "per_machine_run_deburr_pct": 17.9
+   "one_off_cam": 158.8,
+   "per_batch_setups": 114.8,
+   "per_machine_run_deburr": 57.1,
+   "one_off_cam_pct": 48.0,
+   "per_batch_setups_pct": 34.7,
+   "per_machine_run_deburr_pct": 17.3
   },
-  "fixed_overhead_h": 285.1,
+  "fixed_overhead_h": 298.9,
   "small_parts": {
    "n": 30,
-   "h": 107.5,
-   "cutting_h": 3.0
+   "h": 106.7,
+   "cutting_h": 2.73
   },
-  "second_machine_later_h": 167.6,
-  "two_machines_together_h": 374.9,
+  "second_machine_later_h": 171.9,
+  "two_machines_together_h": 388.1,
   "low_allowances": {
-   "cam": 47.4,
-   "setup": 25.7,
-   "run": 32.5,
-   "deburr": 24.5,
-   "setups": 77,
-   "total": 130.1
+   "cam": 49.6,
+   "setup": 27.3,
+   "run": 31.9,
+   "deburr": 25.2,
+   "setups": 82,
+   "total": 134.0
   },
   "top10": [
    {
@@ -138,88 +138,88 @@
    {
     "group": "Chamber shell",
     "h": 36.6,
-    "pct": 11.5
+    "pct": 11.1
    },
    {
     "group": "Chamber fittings",
-    "h": 59.1,
-    "pct": 18.6
+    "h": 65.0,
+    "pct": 19.6
    },
    {
     "group": "Build module",
-    "h": 74.3,
-    "pct": 23.4
+    "h": 73.7,
+    "pct": 22.3
    },
    {
     "group": "Recoater",
     "h": 26.2,
-    "pct": 8.2
+    "pct": 7.9
    },
    {
     "group": "Powder dosing",
-    "h": 48.8,
-    "pct": 15.4
+    "h": 57.7,
+    "pct": 17.4
    },
    {
     "group": "Optics",
-    "h": 26.5,
-    "pct": 8.3
+    "h": 26.4,
+    "pct": 8.0
    },
    {
     "group": "Z stage, legs",
-    "h": 18.9,
-    "pct": 5.9
+    "h": 18.5,
+    "pct": 5.6
    },
    {
     "group": "Base, guard, aids",
-    "h": 27.5,
-    "pct": 8.7
+    "h": 26.9,
+    "pct": 8.1
    }
   ]
  },
  "routes": {
   "a1": {
    "label": "All in house, one machinist (full-time)",
-   "labour_h": 321.9,
-   "labour_usd": 20924,
+   "labour_h": 335.0,
+   "labour_usd": 21775,
    "outside_usd": 400,
-   "materials_usd": 9410,
+   "materials_usd": 9455,
    "equipment_usd": null,
    "total_usd_at_65": [
-    30734,
-    30734
+    31630,
+    31630
    ],
    "total_usd_at_95": [
-    40390,
-    40390
+    41680,
+    41680
    ],
-   "total_usd_labour_free": 9810,
+   "total_usd_labour_free": 9855,
    "calendar_days_to_leak_test": [
-    60,
+    62,
     84
    ],
    "weeks_to_leak_test": [
-    8.5,
+    8.9,
     12.0
    ],
    "critical": "machining"
   },
   "a2": {
    "label": "All in house, two machinists (one programs, one runs)",
-   "labour_h": 321.9,
-   "labour_usd": 20924,
+   "labour_h": 335.0,
+   "labour_usd": 21775,
    "outside_usd": 400,
-   "materials_usd": 9410,
+   "materials_usd": 9455,
    "equipment_usd": null,
    "total_usd_at_65": [
-    30734,
-    30734
+    31630,
+    31630
    ],
    "total_usd_at_95": [
-    40390,
-    40390
+    41680,
+    41680
    ],
-   "total_usd_labour_free": 9810,
+   "total_usd_labour_free": 9855,
    "calendar_days_to_leak_test": [
     49,
     84
@@ -232,46 +232,46 @@
   },
   "a3": {
    "label": "All in house, shop shared: 20 h a week",
-   "labour_h": 321.9,
-   "labour_usd": 20924,
+   "labour_h": 335.0,
+   "labour_usd": 21775,
    "outside_usd": 400,
-   "materials_usd": 9410,
+   "materials_usd": 9455,
    "equipment_usd": null,
    "total_usd_at_65": [
-    30734,
-    30734
+    31630,
+    31630
    ],
    "total_usd_at_95": [
-    40390,
-    40390
+    41680,
+    41680
    ],
-   "total_usd_labour_free": 9810,
+   "total_usd_labour_free": 9855,
    "calendar_days_to_leak_test": [
-    115,
-    118
+    120,
+    123
    ],
    "weeks_to_leak_test": [
-    16.5,
-    16.9
+    17.2,
+    17.6
    ],
    "critical": "machining"
   },
   "b_cn": {
    "label": "All outsourced: JLCCNC (China) + a US specialist for the module",
-   "labour_h": 75.8,
-   "labour_usd": 4924,
-   "outside_usd": 6992,
+   "labour_h": 78.0,
+   "labour_usd": 5070,
+   "outside_usd": 7270,
    "materials_usd": 0,
    "equipment_usd": null,
    "total_usd_at_65": [
-    11919,
-    11919
+    12340,
+    12340
    ],
    "total_usd_at_95": [
-    14193,
-    14193
+    14680,
+    14680
    ],
-   "total_usd_labour_free": 6992,
+   "total_usd_labour_free": 7270,
    "calendar_days_to_leak_test": [
     52,
     89
@@ -284,20 +284,20 @@
   },
   "b_us": {
    "label": "All outsourced: US instant quotes + job shops",
-   "labour_h": 75.8,
-   "labour_usd": 4924,
-   "outside_usd": 30237,
+   "labour_h": 78.0,
+   "labour_usd": 5070,
+   "outside_usd": 31027,
    "materials_usd": 0,
    "equipment_usd": null,
    "total_usd_at_65": [
-    35164,
-    35164
+    36097,
+    36097
    ],
    "total_usd_at_95": [
-    37438,
-    37438
+    38437,
+    38437
    ],
-   "total_usd_labour_free": 30237,
+   "total_usd_labour_free": 31027,
    "calendar_days_to_leak_test": [
     52,
     89
@@ -310,20 +310,20 @@
   },
   "c_cn": {
    "label": "Hybrid: make the seal and module parts, buy 12 catalogue swaps, outsource the rest to JLCCNC",
-   "labour_h": 138.2,
-   "labour_usd": 8980,
-   "outside_usd": 5064,
+   "labour_h": 140.4,
+   "labour_usd": 9126,
+   "outside_usd": 5342,
    "materials_usd": 6377,
    "equipment_usd": null,
    "total_usd_at_65": [
-    20424,
-    20424
+    20845,
+    20845
    ],
    "total_usd_at_95": [
-    24570,
-    24570
+    25057,
+    25057
    ],
-   "total_usd_labour_free": 11441,
+   "total_usd_labour_free": 11719,
    "calendar_days_to_leak_test": [
     49,
     84
@@ -336,20 +336,20 @@
   },
   "c_us": {
    "label": "Hybrid with US instant quotes (SendCutSend etc.)",
-   "labour_h": 138.2,
-   "labour_usd": 8980,
-   "outside_usd": 13615,
+   "labour_h": 140.4,
+   "labour_usd": 9126,
+   "outside_usd": 14414,
    "materials_usd": 6377,
    "equipment_usd": null,
    "total_usd_at_65": [
-    28975,
-    28975
+    29917,
+    29917
    ],
    "total_usd_at_95": [
-    33121,
-    33121
+    34129,
+    34129
    ],
-   "total_usd_labour_free": 19992,
+   "total_usd_labour_free": 20791,
    "calendar_days_to_leak_test": [
     49,
     84
@@ -371,17 +371,17 @@
     185250.0
    ],
    "outside_usd": 400,
-   "materials_usd": 9410,
+   "materials_usd": 9455,
    "equipment_usd": 329339,
    "total_usd_at_65": [
-    432099,
-    524399
+    432144,
+    524444
    ],
    "total_usd_at_95": [
-    474999,
-    609899
+    475044,
+    609944
    ],
-   "total_usd_labour_free": 339149,
+   "total_usd_labour_free": 339194,
    "calendar_days_to_leak_test": [
     154,
     297
@@ -395,9 +395,9 @@
  },
  "chamber_share": {
   "frame_floor_h": 25.2,
-  "frame_floor_pct": 7.9,
+  "frame_floor_pct": 7.6,
   "shell_h": 36.6,
-  "shell_pct": 11.5
+  "shell_pct": 11.1
  },
  "chamber_options": [
   {
@@ -457,7 +457,7 @@
  ],
  "standard_parts": {
   "swaps": 15,
-  "hours_saved": 63.5
+  "hours_saved": 62.4
  },
  "quotes": {
   "jlc3dp_frame_316l": 2833.47,
@@ -483,48 +483,48 @@
   ]
  },
  "video": {
-  "headline": "318 h = CAM 150 + setups 111 + cutting 32 + deburr/inspect 24; the chamber's frame + floor are 25 h (8 %)",
-  "chamber_line": "Chamber shell 37 h (12 %); printing it saves 11-17 h",
+  "headline": "331 h = CAM 159 + setups 115 + cutting 32 + deburr/inspect 25; the chamber's frame + floor are 25 h (8 %)",
+  "chamber_line": "Chamber shell 37 h (11 %); printing it saves 11-17 h",
   "routes": [
    {
     "route": "All at BYU, 1 machinist",
-    "byu_hours": "322",
-    "cost_usd": "$30.7k",
-    "weeks_to_leak_test": "8-12",
+    "byu_hours": "335",
+    "cost_usd": "$31.6k",
+    "weeks_to_leak_test": "9-12",
     "set_by": "machining"
    },
    {
     "route": "All at BYU, 2 machinists",
-    "byu_hours": "322",
-    "cost_usd": "$30.7k",
+    "byu_hours": "335",
+    "cost_usd": "$31.6k",
     "weeks_to_leak_test": "7-12",
     "set_by": "honing loop"
    },
    {
     "route": "All at BYU, shop shared 20 h/wk",
-    "byu_hours": "322",
-    "cost_usd": "$30.7k",
-    "weeks_to_leak_test": "16-17",
+    "byu_hours": "335",
+    "cost_usd": "$31.6k",
+    "weeks_to_leak_test": "17-18",
     "set_by": "machining"
    },
    {
     "route": "All outsourced (JLCCNC)",
-    "byu_hours": "76",
-    "cost_usd": "$11.9k",
+    "byu_hours": "78",
+    "cost_usd": "$12.3k",
     "weeks_to_leak_test": "8-13",
     "set_by": "the module weldment"
    },
    {
     "route": "All outsourced (US shops)",
-    "byu_hours": "76",
-    "cost_usd": "$35.2k",
+    "byu_hours": "78",
+    "cost_usd": "$36.1k",
     "weeks_to_leak_test": "8-13",
     "set_by": "the module weldment"
    },
    {
     "route": "Hybrid (recommended)",
-    "byu_hours": "138",
-    "cost_usd": "$20.4k",
+    "byu_hours": "140",
+    "cost_usd": "$20.8k",
     "weeks_to_leak_test": "7-12",
     "set_by": "honing loop"
    },
@@ -577,22 +577,22 @@
   "note": "labour at BYU's $65/h; weeks from the PO to the first leak test, daytime only; estimates labelled in desktop-lpbf/robot-build/manufacturing-route.md"
  },
  "extras": {
-  "stock_usd": 5691,
+  "stock_usd": 5736,
   "tooling_usd": 3718.7,
-  "drawings_all_h": 50.5,
-  "receive_all_h": 25.25,
-  "drawings_out_h": 26.5,
-  "receive_out_h": 13.25,
+  "drawings_all_h": 52.0,
+  "receive_all_h": 26.0,
+  "drawings_out_h": 28.0,
+  "receive_out_h": 14.0,
   "buy_adapt_h": 8.0,
   "buy_usd": 1235.0,
   "n_make": 12,
   "n_buy": 12,
-  "n_out": 41,
+  "n_out": 44,
   "n_seal_out": 4,
-  "cn_all_parts_usd": 6245,
-  "us_all_parts_usd": 30237,
-  "cn_out_usd": 2869,
-  "us_out_usd": 11980,
+  "cn_all_parts_usd": 6523,
+  "us_all_parts_usd": 31027,
+  "cn_out_usd": 3147,
+  "us_out_usd": 12779,
   "make_list": [
    "Build module M50: spigot, flange, honed 316L cylinder (\u00d850.8",
    "Module M50 bottom flange: gland plate (316L, bolted to the w",
@@ -632,7 +632,9 @@
    "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange",
    "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one",
    "Overflow bin cam crank, left (17-4 PH, \u00d85: a 15 mm arm and a",
+   "Overflow bin crank grip, left (acetal, \u00d88 x 14, turns on the",
    "Overflow bin cam crank, right (17-4 PH, \u00d85: a 15 mm arm and ",
+   "Overflow bin crank grip, right (acetal, \u00d88 x 14, turns on th",
    "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm ",
    "Overflow bin cam lobes, back (2 x 17-4 PH, \u00d810 x 8, 1.5 mm o",
    "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the fl",
@@ -650,6 +652,7 @@
    "Reservoir M pull tab (6061, 8 mm fin, the lid's handle carri",
    "Camera viewport adapter + boss (6061; \u00d830 bore on the line o",
    "Door balance cranks (2 x 6061, 6 mm, screwed to the door's e",
+   "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, ",
    "Door balance housing, right (6061; the spring's fixed end in",
    "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate",
    "Optics bridge (6061, 25 mm)",

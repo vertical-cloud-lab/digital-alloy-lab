@@ -12,6 +12,10 @@ Reads the B-reps written by inventory.py and, per part, measures with OCP (OpenC
   angled faces planar faces whose normal is not along X, Y or Z
   time         rough machining time from the removed volume (MRR), finished area, holes and setups (setups and
                unreachable skin come from cam_sim.py's sweep)
+A part drawn as a compound of several pieces is measured piece by piece: every distinct piece (distinct(): copies agree in
+volume, area, sizes and face count) once, its holes listed once and its time counted once per copy; "stock_pieces" and
+"pieces" in dfm.json break such a part down, and its other stock fields stay the largest piece's (since the second pass
+of 2026-12-06; before, only the largest piece was measured and the rest assumed copies).
 Writes desktop-lpbf/analysis/out/machining/dfm.json and dfm.md.
 
 Run:  /tmp/capmem 3 /tmp/venv/bin/python desktop-lpbf/analysis/machining/dfm.py [--parts /tmp/mach-work/parts]
@@ -60,7 +64,17 @@ ROUND_IN = [x / 8 for x in range(2, 33)] + [4.25, 4.5, 4.75, 5.0, 5.5, 6.0, 7.0,
 # roughing metal-removal rate (cm3/min) and finishing rate (cm2/min) on a 3-axis VMC with shop-standard tooling; rough
 # planning numbers (assumptions, not measured): 6061 ~1 in3/min with a 1/2 in. 3-flute, 316L ~0.2 in3/min
 MRR = {"al6061": (16.0, 40.0), "mic6": (16.0, 40.0), "ss316l": (3.0, 10.0), "steel": (3.0, 10.0), "macor": (1.0, 5.0),
-       "ss304": (3.0, 10.0)}   # ss304: the overflow bin's 17-4 PH shafts and cranks (the model's mat), as the other stainless
+       "ss304": (3.0, 10.0),   # ss304: the overflow bin's 17-4 PH shafts and cranks (the model's mat), as the other stainless
+       # 2026-12-06, second pass: 303 at this table's stainless rates and acetal at its 6061 rates. Neither figure is sourced: both are
+       # estimates (303 is the free-machining grade, so its time here errs long)
+       "ss303": (3.0, 10.0), "acetal": (16.0, 40.0)}
+# (second pass) what a part's distinct pieces are cut from, largest piece first, where the model's mat stands in for another material:
+# each crank's grip is acetal (mat "misc"); the door balance shaft is a 303 shaft-and-arbor plus a 6061 left arbor (mat "ss304")
+PIECE_MAT = {"overflow_bin_crank_grip": ("acetal",), "door_balance_shaft": ("ss303", "al6061")}
+MAT_NAME = {"acetal": "acetal", "ss303": "303 stainless", "al6061": "6061"}
+# (second pass) turned along their own axis, which is y for the grips and x for the door balance shaft (the round rule below takes the
+# diameter across x and y): the two closest of a piece's three sizes are its diameter
+OWN_AXIS = ("overflow_bin_crank_grip", "door_balance_shaft")
 # 2026-12-06: the overflow bin's cam shafts and lobes are turned, and its cranks cut, from 17-4 PH round bar along their own axis
 # (y for the shafts and lobes; each crank is two pieces of the shafts' Ø5 rod, welded together and to its shaft). The round-part
 # rule below takes the diameter across x and y, which for a part along y would give its length
@@ -127,6 +141,51 @@ def next_size(x_mm, sizes_in):
         if s * INCH >= x_mm:
             return s
     return None
+
+
+def volume(s):
+    g = GProp_GProps()
+    BRepGProp.VolumeProperties_s(s, g)
+    return g.Mass()
+
+
+def box_of(s):
+    bb = Bnd_Box()
+    BRepBndLib.Add_s(s, bb)
+    x0, y0, z0, x1, y1, z1 = bb.Get()
+    return [x0, x1, y0, y1, z0, z1]
+
+
+def distinct(sols):
+    """A compound's different pieces, largest first: [[solid, copies], ...]. Two solids are copies when their volume, area,
+    sorted bounding-box sizes and face count agree, so a moved, turned or mirrored copy counts as the same piece. Each piece is
+    its group's largest solid, so a compound of identical pieces is measured on the same solid as before (2026-12-06, second pass:
+    until then only the largest solid was measured, and the back pair of the overflow bin's cam brackets, 16 mm long against
+    the front pair's 18, never was)."""
+    sig = []
+    for s in sols:
+        b = box_of(s)
+        fs = faces(s)
+        sig.append((volume(s), sum(area(f) for f in fs), sorted([b[1] - b[0], b[3] - b[2], b[5] - b[4]]), len(fs)))
+    groups = []
+    for i in sorted(range(len(sols)), key=lambda i: -sig[i][0]):      # stable: of equal volumes the first, as max() takes
+        v, a, d, n = sig[i]
+        for g in groups:
+            v2, a2, d2, n2 = sig[g[2]]
+            if n == n2 and abs(v - v2) <= 1e-4 * v2 + 0.5 and abs(a - a2) <= 1e-4 * a2 + 0.5 and all(abs(x - y) <= 0.05 for x, y in zip(d, d2)):
+                g[1] += 1
+                break
+        else:
+            groups.append([sols[i], 1, i])
+    return [[g[0], g[1]] for g in groups]
+
+
+def piece_mat(p, i):
+    """the material piece i (largest first) is cut from: PIECE_MAT's where the model's mat stands in, else the part's mat"""
+    for k, mats in PIECE_MAT.items():
+        if p["slug"].startswith(k):
+            return mats[min(i, len(mats) - 1)]
+    return p["mat"]
 
 
 def analyse(solid):
@@ -297,6 +356,69 @@ def classify_hole(h, pns):
     return "bored" if d > 10 else "drilled", f"Ø{d:g}"
 
 
+def classify_all(raw, pns):
+    """dfm's kinds for one piece's holes (analyse()["holes"]): counterbores and the screw-tip extensions drawn below helical
+    inserts are told apart by their coaxial partners"""
+    holes = []
+    for h in raw:
+        k, size = classify_hole(h, pns)
+        h.update(kind=k, size=size, ld=round(h["depth"] / h["d"], 1))
+        holes.append(h)
+
+    def coax(h1, h2):
+        return all(abs(a - b) < 0.02 for a, b in zip(h1["dir"], h2["dir"])) and all(abs(a - b) < 0.05 for a, b in zip(h1["foot"], h2["foot"]))
+    for h in holes:
+        if h["kind"] in ("tapped", "cbore", "drilled", "clearance"):
+            partners = [o for o in holes if o is not h and coax(h, o) and min(abs(o["s0"] - h["s1"]), abs(o["s1"] - h["s0"])) < 0.05]
+            if any(o["kind"] == "sti" for o in partners) and h["kind"] == "tapped":
+                h["kind"], h["size"] = "sti-tip", h["size"]          # screw-tip extension drawn below a helical insert
+            elif any(o["d"] < h["d"] and o["kind"] in ("clearance", "drilled") for o in partners) and match(h["d"], CBORE, 0.02):
+                h["kind"], h["size"] = "cbore", match(h["d"], CBORE, 0.02)
+    for h in holes:
+        if h["kind"] == "sti":
+            tip = [o for o in holes if o["kind"] == "sti-tip" and coax(h, o)]
+            h["tip_depth"] = round(sum(o["depth"] for o in tip), 2)
+    return holes
+
+
+def stock_for(p, dims, b, mat):
+    """(stock, stock volume in mm3 or None, turned?) for one piece of part p: dims its sorted sizes, b its bounding box"""
+    slug = p["slug"]
+    is_round = any(slug.startswith(k) or k in slug for k in ROUND_KEYS) or slug.startswith(BIN_TURNED[:2]) or slug.startswith(OWN_AXIS)
+    if slug.startswith(BIN_TURNED):
+        if slug.startswith(("overflow_bin_cam_shafts", "overflow_bin_cam_crank")):
+            L = (dims[2] if "cam_shafts" in slug else dims[1] + dims[2] - 5.0) + 6.0      # the crank: its arm and its pin
+            stock, sv = f"Ø5 mm ground 17-4 PH rod x {L:.0f} mm", math.pi * 2.5 ** 2 * L
+        else:
+            D = next_size(dims[1] + 3.0, ROUND_IN)
+            L = dims[0] + 6.0
+            stock, sv = f"Ø{D:g} in. 17-4 PH bar x {L:.0f} mm", math.pi * (D * INCH / 2) ** 2 * L
+    elif slug.startswith(OWN_AXIS):
+        lo, mid, hi = dims
+        d_mm, l_mm = (mid, hi) if mid - lo <= hi - mid else (hi, lo)
+        D = next_size(d_mm + 3.0, ROUND_IN)
+        L = l_mm + 6.0
+        stock, sv = f"Ø{D:g} in. {MAT_NAME.get(mat, mat)} bar x {L:.0f} mm", math.pi * (D * INCH / 2) ** 2 * L
+    elif "posts" in slug or "hollow_piston_rod" in slug:
+        stock, sv = "tube, cut to length", None
+    elif "process_chamber_body" in slug:
+        # through-frame (lpbf_low.FRAME): 13 x 9.5 x 5.5 in. blank; the 274 x 184 (R7) core leaves as one slug (waterjet or
+        # bandsaw, FR-02), not as chips, so the stock the mill sees is the blank minus the slug
+        slug_v = (274.0 * 184.0 - (4 - math.pi) * 7.0 ** 2) * 5.5 * INCH
+        stock, sv = "13 x 9.5 x 5.5 in. blank (5-1/2 in. plate); the 274 x 184 core out as one slug first", 13.0 * 9.5 * 5.5 * INCH ** 3 - slug_v
+    elif is_round:
+        D = next_size(max(b[1] - b[0], b[3] - b[2]) + 3.0, ROUND_IN)
+        L = (b[5] - b[4]) + 6.0
+        stock, sv = (f"Ø{D:g} in. bar x {L:.0f} mm", math.pi * (D * INCH / 2) ** 2 * L) if D else ("over Ø8 in.: plate, waterjet blank", None)
+        if "build_module" in slug:
+            stock, sv = "weldment: Ø4 in. bar (spigot) + 3/4 in. plate (flange) + 2-1/2 in. tube (cylinder) + collar ring", None
+    else:
+        t = next_size(dims[0] + 1.5, PLATE_IN)
+        stock = f"{t:g} in. plate, {dims[1] + 6:.0f} x {dims[2] + 6:.0f} mm" if t else "over 6 in.: block"
+        sv = (t * INCH) * (dims[1] + 6) * (dims[2] + 6) if t else None
+    return stock, sv, is_round
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--parts", default="/tmp/mach-work/parts")
@@ -315,95 +437,93 @@ def main():
         svol = [(lambda g: (BRepGProp.VolumeProperties_s(s_, g), g.Mass())[1])(GProp_GProps()) for s_ in sols]
         fragments = sum(1 for v_ in svol if v_ < 0.02 * max(svol))
         sols = [s_ for s_, v_ in zip(sols, svol) if v_ >= 0.02 * max(svol)]
-        s0 = max(sols, key=lambda s: (lambda g: (BRepGProp.VolumeProperties_s(s, g), g.Mass())[1])(GProp_GProps()))
-        A = analyse(s0)
         pns = sorted({pn for c in p["cuts"] for pn in c["pns"]})
-        b = p["bbox"]
-        if len(sols) > 1:       # compound of identical pieces: size one piece
-            bb = Bnd_Box()
-            BRepBndLib.Add_s(s0, bb)
-            x0, y0, z0, x1, y1, z1 = bb.Get()
-            b = [x0, x1, y0, y1, z0, z1]
-        dims = sorted([b[1] - b[0], b[3] - b[2], b[5] - b[4]])
-        is_round = any(p["slug"].startswith(k) or k in p["slug"] for k in ROUND_KEYS) or p["slug"].startswith(BIN_TURNED[:2])
-        if p["slug"].startswith(BIN_TURNED):
-            if p["slug"].startswith(("overflow_bin_cam_shafts", "overflow_bin_cam_crank")):
-                L = (dims[2] if "cam_shafts" in p["slug"] else dims[1] + dims[2] - 5.0) + 6.0      # the crank: its arm and its pin
-                stock, sv = f"Ø5 mm ground 17-4 PH rod x {L:.0f} mm", math.pi * 2.5 ** 2 * L
-            else:
-                D = next_size(dims[1] + 3.0, ROUND_IN)
-                L = dims[0] + 6.0
-                stock, sv = f"Ø{D:g} in. 17-4 PH bar x {L:.0f} mm", math.pi * (D * INCH / 2) ** 2 * L
-        elif "posts" in p["slug"] or "hollow_piston_rod" in p["slug"]:
-            stock, sv = "tube, cut to length", None
-        elif "process_chamber_body" in p["slug"]:
-            # through-frame (lpbf_low.FRAME): 13 x 9.5 x 5.5 in. blank; the 274 x 184 (R7) core leaves as one slug (waterjet or
-            # bandsaw, FR-02), not as chips, so the stock the mill sees is the blank minus the slug
-            slug_v = (274.0 * 184.0 - (4 - math.pi) * 7.0 ** 2) * 5.5 * INCH
-            stock, sv = "13 x 9.5 x 5.5 in. blank (5-1/2 in. plate); the 274 x 184 core out as one slug first", 13.0 * 9.5 * 5.5 * INCH ** 3 - slug_v
-        elif is_round:
-            D = next_size(max(b[1] - b[0], b[3] - b[2]) + 3.0, ROUND_IN)
-            L = (b[5] - b[4]) + 6.0
-            stock, sv = (f"Ø{D:g} in. bar x {L:.0f} mm", math.pi * (D * INCH / 2) ** 2 * L) if D else ("over Ø8 in.: plate, waterjet blank", None)
-            if "build_module" in p["slug"]:
-                stock, sv = "weldment: Ø4 in. bar (spigot) + 3/4 in. plate (flange) + 2-1/2 in. tube (cylinder) + collar ring", None
-        else:
-            t = next_size(dims[0] + 1.5, PLATE_IN)
-            stock = f"{t:g} in. plate, {dims[1] + 6:.0f} x {dims[2] + 6:.0f} mm" if t else "over 6 in.: block"
-            sv = (t * INCH) * (dims[1] + 6) * (dims[2] + 6) if t else None
-        vol = p["volume_mm3"] / len(sols)
-        removed = (sv - vol) if sv else None
-        holes = []
-        for h in A["holes"]:
-            k, size = classify_hole(h, pns)
-            h.update(kind=k, size=size, ld=round(h["depth"] / h["d"], 1))
-            holes.append(h)
-        def coax(h1, h2):
-            return all(abs(a - b) < 0.02 for a, b in zip(h1["dir"], h2["dir"])) and all(abs(a - b) < 0.05 for a, b in zip(h1["foot"], h2["foot"]))
-        for h in holes:
-            if h["kind"] in ("tapped", "cbore", "drilled", "clearance"):
-                partners = [o for o in holes if o is not h and coax(h, o) and min(abs(o["s0"] - h["s1"]), abs(o["s1"] - h["s0"])) < 0.05]
-                if any(o["kind"] == "sti" for o in partners) and h["kind"] == "tapped":
-                    h["kind"], h["size"] = "sti-tip", h["size"]          # screw-tip extension drawn below a helical insert
-                elif any(o["d"] < h["d"] and o["kind"] in ("clearance", "drilled") for o in partners) and match(h["d"], CBORE, 0.02):
-                    h["kind"], h["size"] = "cbore", match(h["d"], CBORE, 0.02)
-        for h in holes:
-            if h["kind"] == "sti":
-                tip = [o for o in holes if o["kind"] == "sti-tip" and coax(h, o)]
-                h["tip_depth"] = round(sum(o["depth"] for o in tip), 2)
+        sw = sweep.get(p["slug"], {})
+        nset = len(sw.get("setups", [])) or 2
+        # 2026-12-06, second pass: every distinct piece of a compound is measured and timed, not only the largest
+        pieces = []
+        for gi, (s_, copies) in enumerate(distinct(sols)):
+            A = analyse(s_)
+            b = box_of(s_) if len(sols) > 1 else p["bbox"]
+            dims = sorted([b[1] - b[0], b[3] - b[2], b[5] - b[4]])
+            mat = piece_mat(p, gi)
+            stock, sv, is_round = stock_for(p, dims, b, mat)
+            pieces.append(dict(copies=copies, A=A, dims=dims, mat=mat, stock=stock, sv=sv, is_round=is_round, vol=volume(s_),
+                               holes=classify_all(A["holes"], pns)))
+        one = len(pieces) == 1
+        n_pieces = len(sols)
+        if one:
+            pieces[0]["vol"] = p["volume_mm3"] / n_pieces
+        for gi, q in enumerate(pieces):
+            removed = (q["sv"] - q["vol"]) if q["sv"] else None
+            mrr, fin = MRR.get(q["mat"], (10.0, 20.0))
+            q["t"] = ((removed / 1000.0 / mrr) if removed else 0.0, 0.5 * q["A"]["area"] / 100.0 / fin,
+                      sum(0.3 + (0.3 if h["kind"] == "tapped" else 0) + (2.0 if h["kind"] == "sti" else 0) + (0.5 if h["kind"] == "dowel" else 0)
+                          for h in q["holes"]))
+            if not one:
+                for h in q["holes"]:
+                    h["piece"] = gi
+        q0 = pieces[0]
+        holes = [h for q in pieces for h in q["holes"]]          # each distinct piece's holes once, as CAM programs them
         counts = defaultdict(int)
         for h in holes:
             counts[f"{h['kind']} {h['size']}"] += 1
-        conc = [c for c in A["partial"] if c["axis"]]
+        partial = [c for q in pieces for c in q["A"]["partial"]]
+        conc = [c for c in partial if c["axis"]]
         min_r = min([c["r"] for c in conc], default=None)
         worst = max(conc, key=lambda c: c["height"] / max(2 * c["r"], 0.1), default=None)
-        sw = sweep.get(p["slug"], {})
-        nset = len(sw.get("setups", [])) or 2
-        mat = p["mat"]
-        mrr, fin = MRR.get(mat, (10.0, 20.0))
-        t_rough = (removed / 1000.0 / mrr) if removed else 0.0
-        t_fin = 0.5 * A["area"] / 100.0 / fin
-        t_holes = sum(0.3 + (0.3 if h["kind"] == "tapped" else 0) + (2.0 if h["kind"] == "sti" else 0) + (0.5 if h["kind"] == "dowel" else 0)
-                      for h in holes)
+        if one:
+            sharp = q0["A"]["sharp"]
+            stock, sv, vol = q0["stock"], q0["sv"], q0["vol"]
+        else:
+            sharp = defaultdict(float)
+            for q in pieces:
+                for k, v in q["A"]["sharp"].items():
+                    sharp[k] += v
+            sharp = {k: round(v, 1) for k, v in sharp.items()}
+            # the stock fields stay the largest piece's and the volume the average, as before (analysis/shop/ parses "stock" and
+            # checks the heaviest blank against the arm); "stock_pieces" and "pieces" give every piece
+            stock, sv = q0["stock"], q0["sv"]
+            vol = p["volume_mm3"] / n_pieces
+        removed = (sv - vol) if sv else None
         t_setup = 20.0 * nset * (2.0 if "process_chamber_body" in p["slug"] else 1.0)
-        n_pieces = len(sols) if "macor" not in p["slug"] else 1
-        sti_short = [h for h in holes if h["kind"] == "sti" and h["blind"]]
-        row = dict(slug=p["slug"], name=p["name"], mat=mat, n_pieces=len(sols), loose_fragments=fragments, bbox_mm=[round(x, 1) for x in dims[::-1]], volume_cm3=round(vol / 1000, 1),
+        # every piece is timed, except that the Macor rings are timed as one piece, as before
+        mult = [q["copies"] for q in pieces] if "macor" not in p["slug"] else [1] + [0] * (len(pieces) - 1)
+        t_parts = sum((q["t"][0] + q["t"][1] + q["t"][2]) * m for q, m in zip(pieces, mult))
+        if one:
+            t_rough, t_fin, t_holes = q0["t"]
+        else:   # per piece, averaged, so that n_pieces times each gives every piece's (analysis/shop/timeline.py multiplies)
+            t_rough, t_fin, t_holes = (sum(q["t"][j] * q["copies"] for q in pieces) / n_pieces for j in range(3))
+        row = dict(slug=p["slug"], name=p["name"], mat=p["mat"], n_pieces=n_pieces, loose_fragments=fragments, bbox_mm=[round(x, 1) for x in q0["dims"][::-1]], volume_cm3=round(vol / 1000, 1),
                    machine=("saw, then TIG-welded to its shaft" if p["slug"].startswith("overflow_bin_cam_crank") else
-                            "CNC lathe + VMC" if is_round else "3-axis VMC"), stock=stock, stock_cm3=round(sv / 1000, 1) if sv else None,
+                            "CNC lathe + VMC" if q0["is_round"] else "3-axis VMC"), stock=stock, stock_cm3=round(sv / 1000, 1) if sv else None,
                    removed_pct=round(100 * removed / sv, 0) if sv else None, setups=sw.get("setups"), unreachable_pct=round(100 * sw.get("unreachable_frac", 0), 2),
-                   n_faces=A["n_faces"], holes=holes, hole_counts=dict(counts), min_corner_r=min_r,
-                   worst_corner=worst, sharp_concave_mm=A["sharp"], coves=sorted({c["r"] for c in A["coves"]}), angled_faces=len(A["angled"]),
+                   n_faces=sum(q["A"]["n_faces"] for q in pieces), holes=holes, hole_counts=dict(counts), min_corner_r=min_r,
+                   worst_corner=worst, sharp_concave_mm=sharp, coves=sorted({c["r"] for q in pieces for c in q["A"]["coves"]}),
+                   angled_faces=sum(len(q["A"]["angled"]) for q in pieces),
                    min_web_mm=min([h["web"] for h in holes if h.get("web") is not None], default=None),
-                   thin_webs=[dict(d=h["d"], kind=h["kind"], size=h["size"], at=h["at"], web=h["web"]) for h in holes if h.get("web") is not None and h["web"] < 1.5],
-                   sharp_at=A["sharp_at"][:60], partial=A["partial"],
+                   thin_webs=[dict(d=h["d"], kind=h["kind"], size=h["size"], at=h["at"], web=h["web"], **({"piece": h["piece"]} if "piece" in h else {}))
+                              for h in holes if h.get("web") is not None and h["web"] < 1.5],
+                   sharp_at=[s for q in pieces for s in q["A"]["sharp_at"]][:60], partial=partial,
                    deep_holes=[h for h in holes if h["ld"] > 5], time_min=dict(rough=round(t_rough, 0), finish=round(t_fin, 0), holes=round(t_holes, 0), setup=round(t_setup, 0)),
-                   time_total_min=round((t_rough + t_fin + t_holes) * n_pieces + t_setup, 0))
+                   time_total_min=round(t_parts + t_setup, 0))
+        mats = list(dict.fromkeys(q["mat"] for q in pieces))
+        if mats != [p["mat"]]:
+            row["mat_cut"] = " + ".join(mats)                     # what the rates above were taken for (PIECE_MAT)
+        if not one:
+            row["stock_pieces"] = " + ".join(f"{q['copies']} x {q['stock']}" for q in pieces)
+            row["pieces"] = [dict(copies=q["copies"], mat=q["mat"], bbox_mm=[round(x, 1) for x in q["dims"][::-1]], volume_cm3=round(q["vol"] / 1000, 2),
+                                  stock=q["stock"], n_holes=len(q["holes"]),
+                                  hole_counts=dict(sorted({f"{h['kind']} {h['size']}": sum(1 for o in q["holes"] if (o["kind"], o["size"]) == (h["kind"], h["size"]))
+                                                           for h in q["holes"]}.items())),
+                                  min_corner_r=min([c["r"] for c in q["A"]["partial"] if c["axis"]], default=None),
+                                  min_web_mm=min([h["web"] for h in q["holes"] if h.get("web") is not None], default=None),
+                                  time_min_each=round(sum(q["t"]), 1)) for q in pieces]
         rows.append(row)
-        print(f"{p['slug'][:44]:44s} {stock[:34]:34s} holes {dict(counts)} minR {min_r} sharp {A['sharp']} web {row['min_web_mm']} t {row['time_total_min']}", flush=True)
+        print(f"{p['slug'][:44]:44s} {stock[:34]:34s} holes {dict(counts)} minR {min_r} sharp {sharp} web {row['min_web_mm']} t {row['time_total_min']}"
+              + ("" if one else f"  ({len(pieces)} distinct pieces: {', '.join(str(q['copies']) for q in pieces)})"), flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "dfm.json").write_text(json.dumps(dict(parts=rows), indent=1))
-
 
 if __name__ == "__main__":
     main()

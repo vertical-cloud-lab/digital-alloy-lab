@@ -2152,12 +2152,67 @@
   },
   "overflow_bin_cam_crank_left_17_4_ph_5_a_15_mm_arm_and_a_16_m": {
    "setups": [
-    "+x",
+    "-y",
+    "-x"
+   ],
+   "skin_vox": 8678,
+   "unreachable_frac": 0.0009,
+   "unreachable": [],
+   "pitch": 0.25
+  },
+  "overflow_bin_crank_grip_left_acetal_8_x_14_turns_on_the_cran": {
+   "setups": [
+    "+y",
     "+z"
    ],
-   "skin_vox": 3874,
-   "unreachable_frac": 0.0,
-   "unreachable": [],
+   "skin_vox": 9248,
+   "unreachable_frac": 0.0969,
+   "unreachable": [
+    {
+     "volume_mm3": 3.5,
+     "bbox": [
+      93.8,
+      94.8,
+      -128.0,
+      -114.0,
+      -53.8,
+      -52.8
+     ]
+    },
+    {
+     "volume_mm3": 3.5,
+     "bbox": [
+      93.8,
+      94.8,
+      -128.0,
+      -114.0,
+      -50.2,
+      -49.2
+     ]
+    },
+    {
+     "volume_mm3": 3.5,
+     "bbox": [
+      97.2,
+      98.2,
+      -128.0,
+      -114.0,
+      -53.8,
+      -52.8
+     ]
+    },
+    {
+     "volume_mm3": 3.5,
+     "bbox": [
+      97.2,
+      98.2,
+      -128.0,
+      -114.0,
+      -50.2,
+      -49.2
+     ]
+    }
+   ],
    "pitch": 0.25
   },
   "overflow_bin_cam_crank_right_17_4_ph_5_a_15_mm_arm_and_a_16_": {
@@ -2168,6 +2223,61 @@
    "skin_vox": 8678,
    "unreachable_frac": 0.0009,
    "unreachable": [],
+   "pitch": 0.25
+  },
+  "overflow_bin_crank_grip_right_acetal_8_x_14_turns_on_the_cra": {
+   "setups": [
+    "+y",
+    "+z"
+   ],
+   "skin_vox": 9248,
+   "unreachable_frac": 0.0969,
+   "unreachable": [
+    {
+     "volume_mm3": 3.5,
+     "bbox": [
+      104.8,
+      105.8,
+      -167.5,
+      -153.5,
+      -53.8,
+      -52.8
+     ]
+    },
+    {
+     "volume_mm3": 3.5,
+     "bbox": [
+      104.8,
+      105.8,
+      -167.5,
+      -153.5,
+      -50.2,
+      -49.2
+     ]
+    },
+    {
+     "volume_mm3": 3.5,
+     "bbox": [
+      108.2,
+      109.2,
+      -167.5,
+      -153.5,
+      -53.8,
+      -52.8
+     ]
+    },
+    {
+     "volume_mm3": 3.5,
+     "bbox": [
+      108.2,
+      109.2,
+      -167.5,
+      -153.5,
+      -50.2,
+      -49.2
+     ]
+    }
+   ],
    "pitch": 0.25
   },
   "overflow_bin_cam_lobes_front_2_x_17_4_ph_10_x_8_1_5_mm_off_c": {
@@ -3465,6 +3575,40 @@
       -129.4,
       -14.2,
       -13.6
+     ]
+    }
+   ],
+   "pitch": 0.6
+  },
+  "door_balance_shaft_right_303_ss_23_arbor_in_the_spring_12_th": {
+   "setups": [
+    "+x",
+    "+z",
+    "-x"
+   ],
+   "skin_vox": 16530,
+   "unreachable_frac": 0.0048,
+   "unreachable": [
+    {
+     "volume_mm3": 8.6,
+     "bbox": [
+      -154.2,
+      -130.2,
+      -134.3,
+      -133.7,
+      -10.1,
+      -9.5
+     ]
+    },
+    {
+     "volume_mm3": 8.6,
+     "bbox": [
+      -154.2,
+      -130.2,
+      -130.1,
+      -129.5,
+      -14.3,
+      -13.7
      ]
     }
    ],
