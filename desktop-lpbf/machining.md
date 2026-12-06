@@ -92,6 +92,11 @@ didn't change):
 the 20 x 104 slot), `residual_report.py`, `toolpaths.py`, `chamber_reach.py`. The taps, reamers and STI taps are still not
 programmed.
 
+**The older sections below are kept as written** and still name the funnel block. Round 6's drill table gives the floor's
+M4 STI holes as "outlet plenum 6, funnel 4", which are now outlet plenum 6 and bin brackets 8. The 37-part review's DFM
+table and design-change list give the funnel block's sharp internal edges and match its radius to the overflow slot's.
+Where they differ, this section is current.
+
 ## Round 6 (2026-11-25): setup C programmed, CAMotics and the holder check on the final programs, hours re-run
 
 Sterling asked on 2026-11-25 for everything round 5 left undone. For machining that was three things:
