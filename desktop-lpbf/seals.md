@@ -208,13 +208,14 @@ From [`seals.md` (results)](analysis/out/seals/seals.md):
   - HEPA housing 2.3 L;
   - hoses 1.5 L;
   - plenums and blower 1.1 L.
-- **Permeation through every FKM seal adds 2.21 ppm O₂/h and 19.9 ppm H₂O/h**, using Parker's leak-rate approximation, Arrhenius-scaled to
-  each seal's temperature, with Sturm's measured Viton permeabilities. 47.2 sccm of Ar 5.0 make-up flow holds 10 ppm O₂ against it, about
-  2.8 L/h. (Re-run 2026-12-06: the overflow bin's 2-047, 367 mm long, in place of the funnel's 2-042: 2.18 → 2.21 ppm O₂/h and 46.5 → 47.2 sccm,
-  still 27 glands. Re-run 2026-11-25. The rod end's 2-014 left with the connector: 2.20 → 2.18 ppm O₂/h on the merged round-6 model, 27 glands, was 28. The 1.7 ppm and 35 sccm
+- **Permeation through every FKM seal adds 2.17 ppm O₂/h and 19.5 ppm H₂O/h**, using Parker's leak-rate approximation, Arrhenius-scaled to
+  each seal's temperature, with Sturm's measured Viton permeabilities. 46.3 sccm of Ar 5.0 make-up flow holds 10 ppm O₂ against it, about
+  2.8 L/h. (Re-run 2026-12-06, later: `seals.py` no longer counts the overflow's two KF-40 centering rings, which went with the funnel block and
+  the jar; the model has no other KF-40 joint: 2.21 → 2.17 ppm O₂/h and 47.2 → 46.3 sccm. Re-run 2026-12-06: the overflow bin's 2-047, 367 mm
+  long, in place of the funnel's 2-042: 2.18 → 2.21 ppm O₂/h and 46.5 → 47.2 sccm, still 27 glands. Re-run 2026-11-25. The rod end's 2-014 left with the connector: 2.20 → 2.18 ppm O₂/h on the merged round-6 model, 27 glands, was 28. The 1.7 ppm and 35 sccm
   this line gave until now were from 2026-11-20; the results file has said 2.20 ppm and 46.8 sccm since the 2026-11-21 re-run.)
 - **Wall outgassing is as large as the water's permeation** (unbaked 6061 and FKM after ~1 h, O'Hanlon): ~19 ppm H₂O/h, falling roughly
-  as 1/t. ~59 sccm of make-up holds a −40 °C dew point against outgassing and permeation together.
+  as 1/t. ~58 sccm of make-up holds a −40 °C dew point against outgassing and permeation together (59 before the KF-40 rings were dropped).
 - **The powder can swamp all of that.** 150 g holding 50–300 ppm water by mass carries 8–45 mg, which is 830–5,000 ppmv in the loop if a 200 °C plate drives it off.
   - So dry the powder (vacuum oven) and load it dry.
   - Fit the dew-point sensor (BOM line G9).

@@ -499,7 +499,9 @@ def main():
         if v["kind"] == "rod":
             n = 1                           # in tandem: the outer ring carries the gradient
         oring_set.append((f"{k} ({v['ring']})", d_id, v["cs"], 0.25 if v["kind"] == "face" else 0.20, n))
-    oring_set.append(("KF-25 (7) + KF-40 (2) + KF-16 (1) centering rings", None, None, None, 0))
+    # KF-40 (2) dropped 2026-12-06: those were the overflow's KF-40 joints, gone with the funnel block and the jar (the bin's
+    # 2-047 is in glands_model); the model has no other KF-40 joint
+    oring_set.append(("KF-25 (7) + KF-16 (1) centering rings", None, None, None, 0))
     T_of = lambda name: next((v for k, v in T_seal.items() if name.startswith(k)), next((v["T"] for k, v in g["glands_model"].items() if name.startswith(k)), 45.0))
     perm = []
     p_o2 = 0.2095 * 1.013            # bar, O2 partial pressure difference (inside ~0)
@@ -507,8 +509,8 @@ def main():
     for name, d_id, cs, sq, n in oring_set:
         if d_id is None:
             # KF: Al centering ring with an FKM ring, ID ~ 26 / 41 / 18 mm, squeeze set by the ring (~25 %)
-            L_o2 = sum(m * parker_leak(f_perm(F_O2_26, 26, 35, EA_HE), d, p_o2, 0.25) for d, m in ((26.0, 7), (41.0, 2), (18.0, 1)))
-            L_h2o = sum(m * parker_leak(f_perm(F_H2O_STURM, 25, 35, EA_HE), d, p_h2o, 0.25) for d, m in ((26.0, 7), (41.0, 2), (18.0, 1)))
+            L_o2 = sum(m * parker_leak(f_perm(F_O2_26, 26, 35, EA_HE), d, p_o2, 0.25) for d, m in ((26.0, 7), (18.0, 1)))
+            L_h2o = sum(m * parker_leak(f_perm(F_H2O_STURM, 25, 35, EA_HE), d, p_h2o, 0.25) for d, m in ((26.0, 7), (18.0, 1)))
             perm.append(dict(seal=name, T_C=35, O2_sccs=L_o2, H2O_sccs=L_h2o))
             continue
         T = T_of(name.split(" ")[0])

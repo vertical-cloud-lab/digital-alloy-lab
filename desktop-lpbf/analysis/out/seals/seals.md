@@ -105,15 +105,15 @@ Arrhenius temperature scaling with E_a = 37 kJ/mol (Parker's He pair; the N₂ p
 | camera_adapter (2-030) | 45 | 1.07e-07 | 9.63e-07 |
 | SAE-4 port O-rings (4 x 3-904) | 45 | 8.97e-08 | 8.08e-07 |
 | door (cord) | 45 | 5.26e-07 | 4.73e-06 |
-| KF-25 (7) + KF-40 (2) + KF-16 (1) centering rings | 35 | 4.49e-07 | 4.05e-06 |
-| **Total** | | **7.08e-06** | **6.38e-05** |
+| KF-25 (7) + KF-16 (1) centering rings | 35 | 3.19e-07 | 2.87e-06 |
+| **Total** | | **6.95e-06** | **6.26e-05** |
 
 Gas envelope 11.3 L (chamber 6.4, hoses 1.5, filter housing 2.3, plenums and blower 1.1).
-Permeation alone adds **2.21 ppm O₂/h** and 19.89 ppm H₂O/h with no make-up flow.
+Permeation alone adds **2.17 ppm O₂/h** and 19.53 ppm H₂O/h with no make-up flow.
 Outgassing of 4605 cm² of bare Al and 18 cm² of exposed FKM after ~1 h: 3.68e-05 + 2.34e-05 mbar·L/s, **19 ppm H₂O/h**, falling roughly as 1/t.
 150 g of powder holding 150 ppm (new, Karl Fischer [11]) to 300 ppm water by mass carries 22–45 mg: **2474–4948 ppmv** in the loop if a 200 °C plate drives it off.
 
-Make-up argon to hold the targets at steady state: 47.2 sccm for 10 ppm O₂ against permeation; 59 sccm for a −40 °C dew point against wall and seal outgassing.
+Make-up argon to hold the targets at steady state: 46.3 sccm for 10 ppm O₂ against permeation; 58 sccm for a −40 °C dew point against wall and seal outgassing.
 
 Other leak sources (air at 1 atm, mbar·L/s; vendor-typical ranges):
 

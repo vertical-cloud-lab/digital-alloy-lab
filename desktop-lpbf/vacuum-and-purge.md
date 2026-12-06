@@ -15,8 +15,9 @@ models, and their inputs (permeability, outgassing, powder moisture) are uncerta
 1. **The frame + floor plate makes the chamber a little leakier on paper, and riskier only when the floor comes off.**
    - **It adds one seal:** a 947 mm FKM face O-ring under the walls, plus 4 bonded washers on the rail-hole plugs. The
      block had neither.
-   - **Air that gets in by permeation rises 26 %.** During a build, O₂ goes from 1.76 to 2.21 ppm/h with no make-up gas,
-     and the argon make-up that holds 10 ppm O₂ goes from 37 to 47 sccm. That's about 0.6 L of argon more per hour.
+   - **Air that gets in by permeation rises 23 %.** During a build, O₂ goes from 1.76 to 2.17 ppm/h with no make-up gas,
+     and the argon make-up that holds 10 ppm O₂ goes from 37 to 46 sccm. That's about 0.6 L of argon more per hour.
+     (Re-run 2026-12-06: it was 26 %, 2.21 ppm/h and 47 sccm while `seals.py` still counted the overflow's two KF-40 rings.)
    - **A well-made static O-ring joint doesn't leak.** The real risk is a defect left when the floor is put back on. A
      20 µm channel across the seal land, about one fine powder grain, lets in 8 × 10⁻³ mbar·L/s at vacuum, 80 times the
      whole machine's leak budget. This seal sits at the bottom of the chamber, where powder collects.
