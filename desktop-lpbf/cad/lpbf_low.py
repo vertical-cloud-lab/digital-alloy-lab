@@ -765,7 +765,8 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     K = B["crank"]
     for side, sx_, ye_, sg_, grp_ in (("left", sxl, sy0, 1.0, "bincrankl"), ("right", sxr, sy0r, -1.0, "bincrank")):
         xk = sx_ + sg_ * K["r"]
-        crank = fuse([cyl(rs_c, (min(xk, sx_), ye_ + rs_c, zs_c), "x", K["r"]), cyl(rs_c, (xk, ye_ - K["pin_l"], zs_c), "y", K["pin_l"] + 2 * rs_c)])
+        # a plain fuse: fuse()'s clean() (UnifySameDomain) left the left crank an invalid solid of 184 mm3 (the right one is 655)
+        crank = cyl(rs_c, (min(xk, sx_), ye_ + rs_c, zs_c), "x", K["r"]).fuse(cyl(rs_c, (xk, ye_ - K["pin_l"], zs_c), "y", K["pin_l"] + 2 * rs_c))
         add(f"Overflow bin cam crank, {side} (17-4 PH, Ø5: a {K['r']:.0f} mm arm and a {K['pin_l']:.0f} mm pin welded to the {side} shaft's front end; arm in = clamped, "
             "half a turn through the bottom to arm out = released)", crank, C["red"] if "red" in C else C["ss"], 4, (0, -120, -200), group=grp_, mat="ss304", bom="M4")
         yg0 = ye_ - K["pin_l"] + 0.5
