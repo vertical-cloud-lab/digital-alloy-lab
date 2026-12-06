@@ -334,6 +334,15 @@ the 104 mm slot ended level with it.
   `setup_plan.py`), `analysis/route/route_calcs.py`, `cad/render_build.py`'s storyboard, `cad/render_machining.py`,
   `cad/robotbuild/kit_table.py`, `cad/vendor_parts.py`, `cad/oem/contact_check.py`, and the notes they write (`assembly.md`,
   `build-sequence.md`, `machining.md`, `robot-build/`). The first tall model, `cad/lpbf_model.py`, keeps its jar.
+  - **Done since (2026-12-06):** the assembly (`sequence.py`, `run_assembly.py`: run 16, with the bin's steps planned but
+    not recorded, [assembly.md](assembly.md) round 11); the machining chain (`inventory.py`, `dfm.py`, `setup_plan.py`,
+    `hours.py`: 68 parts and 331.0 h, [machining.md](machining.md)); `route_calcs.py`
+    ([robot-build/manufacturing-route.md](robot-build/manufacturing-route.md)); `render_build.py`'s storyboard,
+    `render_machining.py` and `build-sequence.md` (build animation version 5); `kit_table.py`, re-run on version 5's
+    renderer; `vendor_parts.py` and `contact_check.py`; and the notes they write.
+  - **Still open:** the robot-build video's own data (`robot-build/hud.json`, `times.csv`), which is still the published
+    video's; a recorded assembly run with the bin; and the shop and outsourcing lists (`analysis/shop/`,
+    `analysis/outsourcing/`, `outsourcing.md`).
 
 ## 8. Open, and the bench checks that replace the estimates
 

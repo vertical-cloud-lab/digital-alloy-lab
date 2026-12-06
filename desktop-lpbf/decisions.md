@@ -50,7 +50,7 @@ safety reviews.
 | What it is | a purge box: used IPG 400 W laser, used hurrySCAN 25, RTC4, f = 254 mm lens, two stock stages, one Ø40 mm heated plate | three build modules on a VLM tray, pumped and purged, robot-served, with the monitoring ports |
 | Cost | $30.6k–49.8k with its monitoring set | $88.3k–177.9k all new across the BOM's range; at spec, $125.5k all new and $82.0k–87.6k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
 | First result | first coupons 3.5 to 11 weeks after the orders, set by how the shop is staffed | assembled at 10–11.5 weeks with the laser chain used and the parts split between BYU's shop and vendors; 13–16 weeks with a new laser; commissioning follows |
-| Shop hours | 81–166 | 287 |
+| Shop hours | 81–166 | 331 |
 | Oxygen | 100–1,000 ppm (flow purge, no vacuum) | about 1–2 ppm in theory, a few to tens of ppm at the sensor |
 | What it leaves open | builds taller than 15 mm, plates other than Ø40, vacuum, the robot | nothing in scope, but nothing is learned on powder until it is assembled |
 
@@ -58,7 +58,7 @@ safety reviews.
 (the laser chain, heater control, O₂ analyzer, safety parts, monitoring set) or becomes its phase 0 spreading rig. FT-1 on real
 powder answers questions this design still carries: whether a moving hopper feeds our aluminium powders, the dose factor, the
 plate's temperature under dense scanning and which spot size works. The cost of choosing it is shop time: 81–166 h that this
-machine's 287 h then wait behind, unless this machine's plates and sheet parts go out to vendors meanwhile
+machine's 331 h then wait behind, unless this machine's plates and sheet parts go out to vendors meanwhile
 ([`outsourcing.md`](outsourcing.md)). Money points the same way: the kickoff conversation put the budget at about $50,000
 ([issue 277](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/277#issuecomment-7123432962)), which FT-1 fits and
 this machine does not, even with used parts.
