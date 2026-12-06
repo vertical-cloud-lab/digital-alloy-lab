@@ -2,25 +2,25 @@
  "permeation": {
   "block": {
    "design": "solid block (no floor joint, rail inserts blind in the wall)",
-   "O2_sccs": 5.5736734821407945e-06,
-   "N2_sccs": 2.847110350642536e-06,
-   "H2O_sccs": 5.020547087851929e-05,
-   "O2_ppm_per_h_build": 1.7389681837547362,
-   "H2O_ppm_per_h_build": 15.66394529351524,
-   "makeup_sccm_for_10ppm_O2": 37.157823214271964,
-   "vacuum_hold_gas_mbarLs": 5.9403052586227385e-05,
-   "rate_of_rise_mbar_per_min": 0.00031498975387417305
+   "O2_sccs": 5.668908254227445e-06,
+   "N2_sccs": 2.895757603880062e-06,
+   "H2O_sccs": 5.106330845941439e-05,
+   "O2_ppm_per_h_build": 1.7686811260676412,
+   "H2O_ppm_per_h_build": 15.93158785721862,
+   "makeup_sccm_for_10ppm_O2": 37.79272169484963,
+   "vacuum_hold_gas_mbarLs": 6.0418044977229064e-05,
+   "rate_of_rise_mbar_per_min": 0.0003203718376140902
   },
   "frame": {
    "design": "frame + floor plate (as drawn)",
-   "O2_sccs": 7.01753581529711e-06,
-   "N2_sccs": 3.5846554197615283e-06,
-   "H2O_sccs": 6.321121808494297e-05,
-   "O2_ppm_per_h_build": 2.189448583642877,
-   "H2O_ppm_per_h_build": 19.72169655404315,
-   "makeup_sccm_for_10ppm_O2": 46.78357210198073,
-   "vacuum_hold_gas_mbarLs": 7.479143699349163e-05,
-   "rate_of_rise_mbar_per_min": 0.00039658797494083163
+   "O2_sccs": 7.11277058738376e-06,
+   "N2_sccs": 3.633302672999054e-06,
+   "H2O_sccs": 6.406905566583807e-05,
+   "O2_ppm_per_h_build": 2.219161525955782,
+   "H2O_ppm_per_h_build": 19.98933911774653,
+   "makeup_sccm_for_10ppm_O2": 47.4184705825584,
+   "vacuum_hold_gas_mbarLs": 7.58064293844933e-05,
+   "rate_of_rise_mbar_per_min": 0.0004019700586807487
   },
   "floor_joint": {
    "design": "the floor joint alone (947 mm cord at 60 C + 4 bonded washers)",
@@ -37,7 +37,7 @@
   "floor_T_C": 60.0,
   "floor_share_at_40C": 0.42467314938004663,
   "washers_O2_sccs": 3.534920185940684e-08,
-  "frame_over_block_O2": 1.2590503978718433
+  "frame_over_block_O2": 1.2546984830949754
  },
  "defects": [
   {
@@ -126,11 +126,11 @@
    "0.05": 0.5965482586521088
   },
   "pump_down_s": {
-   "to_100_mbar_s": 36.471761801352926,
-   "to_10_mbar_s": 51.67749141883662,
-   "to_1_mbar_s": 67.5687721806309,
-   "to_0.1_mbar_s": 89.48641458412254,
-   "to_0.05_mbar_s": 100.64194435632592
+   "to_100_mbar_s": 55.35892416276784,
+   "to_10_mbar_s": 70.56465378025159,
+   "to_1_mbar_s": 86.45593454204587,
+   "to_0.1_mbar_s": 108.37357694553741,
+   "to_0.05_mbar_s": 119.52910671774092
   },
   "base_pressure": [
    {
@@ -203,9 +203,9 @@
     ]
    }
   },
-  "one_cycle_s": 215.26136560216096,
-  "three_cycles_min": 10.76306828010805,
-  "note": "soft pump at V/S = 16 s to 100 mbar (seals.py), then full speed; 2 min hold; back-fill at 25 L/min"
+  "one_cycle_s": 234.14852796357593,
+  "three_cycles_min": 11.707426398178796,
+  "note": "soft pump at V/S = 24 s to 100 mbar (seals.py), then full speed; 2 min hold; back-fill at 25 L/min"
  },
  "water": {
   "hold_10_min": {

@@ -72,9 +72,10 @@ def bom_corpus(lines, line):
             text += " " + r["part number"]
     if line == "FX":
         text += " " + " ".join(r["part_number"] for r in csv.DictReader(open(lpbf / "fasteners.csv")))
-    if line == "G7":  # G7's McMaster subtotal is its mcmaster-parts.csv rows, less the 4277T52 and the 4518K73 it replaced
+    if line == "G7":  # G7's McMaster subtotal is its mcmaster-parts.csv rows, less the 4277T52 and the 4518K73 it replaced, and
+        # since 2026-12-06 less the overflow's KF-40 weld port and centering ring (5786N25, 4518K64: the bin has no KF-40 joint)
         text += " " + " ".join(r["part_number"] for r in csv.DictReader(open(lpbf / "mcmaster-parts.csv"))
-                               if r["bom_line"].startswith("G7") and r["part_number"] not in ("4277T52", "4518K73"))
+                               if r["bom_line"].startswith("G7") and r["part_number"] not in ("4277T52", "4518K73", "5786N25", "4518K64"))
     # P1's low end is its alternative, McMaster 4083N11 ($1,693.76); H1 writes 3869K34 as "3869K35/34"
     return text + {"H1": " 3869K34", "P1": " 4083N11"}.get(line, "")
 

@@ -5,11 +5,13 @@ decision in one place: round 6's seven, the README's four, new or used laser, an
 1–13. Items 14–22 are decisions that came with the PRs folded in today, or that this fold surfaced. Each item gives the choice,
 what waits on it, and what I would pick. The picks are mine: nothing here has been built, quoted by a shop, or reviewed by BYU's
 Laser Safety Officer, EHS or export-control office. Sterling decided item 11 and the design half of item 16 on 2026-12-05; both
-are drawn and checked, and each entry says what was drawn. Everything else is still open.
+are drawn and checked, and each entry says what was drawn. Items 9 and 10 were decided in the powder-recovery run of 2026-12-06,
+which Sterling asked to decide the overflow and its clamp; they are drawn and checked, and stand unless he overrules them. The
+same run wrote out item 17's step, which waits for his yes. Everything else is still open.
 
-**BOM total: $87,370 – $174,707** (66 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
-the high end the premium one). At the design's spec it is $124.6k all new, $81.1k–86.8k with the laser chain and the other large
-items bought used, and $77.8k–83.4k with cheaper same-spec catalogue parts as well ([`cost-scenarios.md`](cost-scenarios.md), on
+**BOM total: $88,256 – $177,860** (67 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
+the high end the premium one). At the design's spec it is $125.5k all new, $82.0k–87.6k with the laser chain and the other large
+items bought used, and $78.7k–84.3k with cheaper same-spec catalog parts as well ([`cost-scenarios.md`](cost-scenarios.md), on
 listings re-read on 2026-12-05).
 
 | # | Decision | Waits on it | My pick |
@@ -22,15 +24,15 @@ listings re-read on 2026-12-05).
 | 6 | Which week is go/no-go? | whether to finish a build or buy a commercial unit | set it when item 1 is decided |
 | 7 | The layer camera's light outside the chamber, behind a new back-wall window | a port in the frame, so before the frame is machined | yes |
 | 8 | The upper inlet slot: its own feed, and a larger blower | the blower's order (G4) and the lid's drawing | yes: keep the slot and size the blower for 240 L/min |
-| 9 | How the funnel drains the slot's back end | the funnel block's machining | decide in the next run, with the brush |
-| 10 | The jar's toggle clamp: a lever the gripper can push, or a powered clamp | whether the robot can empty the jar alone | decide in the next run, with item 9 |
+| 9 | How the overflow drains the slot's back end | the parts under the slot | **decided 2026-12-06:** no funnel; a bin the length of the slot, sealed to the floor's underside, drawn ([`powder-recovery.md`](powder-recovery.md) §3) |
+| 10 | The overflow's clamp, which the robot could not open | whether the robot can empty the overflow alone | **decided 2026-12-06:** two cam shafts with a crank each in place of the toggle clamp, drawn; the robot's bin job passes |
 | 11 | The door: keep the fixed, shimmed hinge, or redesign the latches | the door and frame drawings | **decided 2026-12-05:** keep the hinge; the door gets balance springs and a friction pack, drawn |
 | 12 | A gland plate with no screw in front of the rod end | the gland plates' drawings | accept it |
 | 13 | S25's handle: fit it before the rod, or change it | S25's assembly order | fit it before the rod |
 | 14 | Monitoring stays open-loop | what the control software may ever do; whether the machine is export-controlled | confirm, and ask BYU's export-control office before the coaxial sensors are ordered |
 | 15 | Line L4 now buys a shutter and a beam dump | $1,500 at the low end | keep both |
 | 16 | Cut the monitoring ports when the frame is machined, and buy steps 0–6 | two ports in the frame and one in the lid; $9,881–13,365 | cut the ports; buy the steps in order. **The purge tube and the feedthrough's way out under the side camera decided 2026-12-05, drawn;** the ports and steps still open |
-| 17 | Who moves powder from the atomizer's pot to a reservoir, and where | the first build with our own powder | a person in the glovebox for now; define it in the next run |
+| 17 | Who moves powder from the atomizer's pot to a reservoir, and where | the first build with our own powder | a person in the glovebox for now. **The step is written out (2026-12-06,** [`modules.md`](modules.md) §3.1**):** twelve steps, one kit per alloy, BOM line P2; four checks before anything is bought |
 | 18 | The LPBF sieve cut: 15–63 µm (this folder) or 20–63 µm (PR 175) | the sieve order and every spreading number | 20–63 µm, and re-run the spreading numbers on it |
 | 19 | Merge PR 331 (the collection cup) and close PR 302 | the cup's parts order | merge 331, close 302 |
 | 20 | The fast track's own ten decisions | PR 294 | answer them there |
@@ -46,7 +48,7 @@ safety reviews.
 | | Fast track, FT-1 (PR 294) | This machine (PR 266) |
 |---|---|---|
 | What it is | a purge box: used IPG 400 W laser, used hurrySCAN 25, RTC4, f = 254 mm lens, two stock stages, one Ø40 mm heated plate | three build modules on a VLM tray, pumped and purged, robot-served, with the monitoring ports |
-| Cost | $30.6k–49.8k with its monitoring set | $87.4k–174.7k all new across the BOM's range; at spec, $124.6k all new and $81.1k–86.8k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
+| Cost | $30.6k–49.8k with its monitoring set | $88.3k–177.9k all new across the BOM's range; at spec, $125.5k all new and $82.0k–87.6k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
 | First result | first coupons 3.5 to 11 weeks after the orders, set by how the shop is staffed | assembled at 10–11.5 weeks with the laser chain used and the parts split between BYU's shop and vendors; 13–16 weeks with a new laser; commissioning follows |
 | Shop hours | 81–166 | 287 |
 | Oxygen | 100–1,000 ppm (flow purge, no vacuum) | about 1–2 ppm in theory, a few to tens of ppm at the sensor |
@@ -124,8 +126,62 @@ Each blocks a drawing or an order.
    pocket slopes 13°, and fine aluminium powder needs 55–60°. The options are a vibrator, an argon pulse, or a bin the length of
    the slot. **Pick: decide it in the next run**, which compares brush-based powder recovery and redraws the overflow; a brush
    that sweeps the slot may make this moot. Until then the funnel block is not machined.
+   **Decided on 2026-12-06 (Sterling: decide the overflow with the brush; `hot-swap.md` lists a slot-length bin as an option
+   "before the funnel block is machined").** [`powder-recovery.md`](powder-recovery.md) §3 compares the funnel as drawn, a
+   vibrator on it, an argon pulse and a bin. **Picked and drawn: a bin the length of the slot, and no funnel.** The funnel's
+   pocket holds back about 17 g of each alloy (14–18 g for a repose angle of 30–45°,
+   [`overflow_bin.md`](analysis/out/mech/overflow_bin.md)); a vibrator or a pulse moves that powder without removing the surface
+   it sits on, and the bin has no fixed surface below the floor plate.
+   - **Drawn** (`cad/lpbf_low.py`, `BIN`): the slot is 20 × 144 mm (y −66 to 78; it was 20 × 104). A 316L bin with a 27 × 148 mm
+     mouth, 52 mm deep over the right-hand zero-point module and 85 mm deep in front of it, holds 260 cm³ (221 usable; the jar
+     held 104). A 2-047 FKM face O-ring in the bin's own flange seals it to the floor's underside. The funnel block, its KF-40
+     port, the jar and the toggle clamp are gone.
+   - **What it gives:** the bin fills after 136 mm of build on M50, 61 mm on L75 and 545 mm on S25 at a dose factor of 1.8 (the
+     jar: 64, 29 and 257 mm). The fixed surface the overflow passes is the slot's own walls, 66 cm², against 105 cm² and a
+     pocket with the funnel; what the next alloy can pick up from it is estimated at 2–98 mg, against 53–535 mg from the
+     pocket and 3–158 mg from the funnel's walls ([`recovery.md`](analysis/out/powder/recovery.md); estimates, not measured).
+     One bin per alloy, like the reservoirs.
+   - **With it, the recovery itself:** a brush cartridge on the recoater, one per alloy, in the blade cartridge's pocket
+     (`LPBF_BRUSH=1`). Of the four ways compared it leaves the least for the next alloy, and it is the only one that sweeps the
+     strip under the dose chute ([`powder-recovery.md`](powder-recovery.md) §2).
+   - **Checked:** exact interference is 0 in six states and twelve sweeps in all eight runs: M50, S25 and L75, each with and without the
+     monitoring hardware, and M50 with the brush cartridge, with and without it. The build module passes 2.7 mm from the bin's
+     cam brackets and 9 mm from its grip block on its way out. The tray carries 290.4 kg (291.1). Item 10 has the hand and
+     robot checks.
+   - **What it costs:** a full bin is 85 mm deep at its front end, the deepest powder bed in the vacuum, so the soft-pump
+     start goes back from 16 s to 24 s and three purge cycles take about 12 minutes instead of 11
+     ([`seals.md`](seals.md) §6). The chamber's vacuum FEA still has the funnel's load and the 104 mm slot and was not re-run
+     ([`powder-recovery.md`](powder-recovery.md) §7 has a beam estimate and the three changes the case needs).
+   - **Still open:** a leak check of the cam-clamped face seal on the bench; a cap for the bin on its way to the glovebox (in
+     line P2); the bristle material; and how the bed's own unfused powder leaves (with the module, or raised in
+     steps and brushed into the bin: [`powder-recovery.md`](powder-recovery.md) §6), which is ten times what is on the floor.
 10. **The jar's toggle clamp.** The robot removes the jar but can't open its clamp. A lever the gripper can push, or a powered
     clamp, makes the jar fully robot-tended. **Pick: with item 9**, because the overflow is redrawn there.
+    **Decided on 2026-12-06, with item 9. Picked and drawn: two cam shafts under the bin, a crank on each.** The bin's two
+    Nitronic 60 rails stand on four eccentric lobes (Ø10, 1.5 mm off center) on two Ø5 17-4 PH shafts; half a turn of each
+    shaft lifts the bin 3 mm onto its O-ring, and released the rails lie on the lobes' low sides and the bin slides out to the
+    front over them. Nothing is taken off and put down, which is what the toggle clamp needed.
+    - **Drawn:** the shafts in C-shaped bores of four 6061 brackets under the floor and of a 6 mm plate on the front-right leg's
+      front face; E-style retaining rings as the bin's stop; on each shaft's front end a crank (15 mm arm) with a revolving
+      acetal grip, which the gripper carries round a half circle without turning its wrist; a grip block under the chamber's
+      front edge.
+    - **Sized by hand** ([`overflow_bin.md`](analysis/out/mech/overflow_bin.md)): the seal needs 332–889 N (539 nominal), which
+      is 0.15–1.05 N·m per shaft (0.44) and 10–70 N at a crank's grip (29); the lobes' line contact on the rails is 270–437 MPa
+      (hence Nitronic 60); the cranks' side load leaves the shafts' front ends at a safety factor of 2.6 or more.
+    - **Checked:** the robot's bin job passes on M50, S25 and L75, with and without the monitoring hardware, with 70 N applied at
+      each crank's grip: 626 frames, none in collision, 34.9 s, the sliding bin 1.0 mm from its brackets, the elbow at 50.5 % of
+      its torque limit ([`robot-ops.md`](robot-ops.md)). The module swap still passes on all three beside it (0.5 mm, as before).
+      By hand the steps pass on M50, S25 and L75 (U4.7–U4.12, and A2.12–A2.20 for the assembly;
+      [`operations.md`](operations.md)). @@STATES10@@
+      The first two drawings did not pass: the robot could not turn L-handles on the shafts' axes, and a wider grip block
+      clipped the build module ([`powder-recovery.md`](powder-recovery.md) §3 has the table).
+    - **What it asks of the cell:** the chamber door is shut for the bin's steps (fully open it lies over the cranks; the door
+      stays wherever it is left, so the job shuts it first); the right crank is released first and clamped last; the cart stands
+      left of the opening for this job.
+    - **Still open:** nothing but friction holds the cranks clamped (self-holding within ±30° of top at the lowest friction
+      assumed, ±90° nominal), so a detent is worth drawing; the bin's sensor sees the rail clamped and released alike, so it
+      cannot tell the two apart; the left grip moves up to 1 mm under 70 N; and the bin sensor's nuts can't be reached with
+      everything in place (M10.4), as the jar sensor's could not.
 11. **The door: keep the fixed, shimmed hinge, or redesign the latches to pull inside the bearing** ([`seals.md`](seals.md)).
     With the hinge holding the bottom edge and the latches at about 0.75 kN, the squeeze is 23.6–25.8 % (17.3 % at the worst
     tolerance). **Pick: keep the hinge.** It works in the model; the cost is shimming the knuckles at assembly.
@@ -266,6 +322,14 @@ Each blocks a drawing or an order.
     the sieve, the drying, the funnel, the balance and the lot record. Of what the step needs, the BOM has only the glovebox.
     **Pick: a person in the glovebox for the first builds**, with the step written out and its small parts priced in the next
     run.
+    **Written out on 2026-12-06** ([`modules.md`](modules.md) §3.1): twelve steps from the capped pot to the docked reservoir
+    and back from the overflow bin, with the gas and the record at each; one kit per alloy (reservoirs, bin, brush cartridge,
+    funnel, scoop, pans, jars); the step's mass balance; and the ten questions of 2026-12-05 answered. Its small parts are BOM
+    line P2, $510–1,820 for two alloys (estimates, no quotes). **Four checks come before anything is bought:** whether the
+    glovebox's airlock passes the capped pot (about 125 × 190 mm), the L reservoir and the bin; EHS on opening fresh aluminum
+    fines and on the bin traveling capped but in air; a drying oven that can be backfilled with argon; and the atomizer's
+    yield in the sieve cut. The lower cut is item 18 and is not decided here. Sterling's yes or no on "a person, in the
+    glovebox, and nowhere else" is what this item still waits for.
 18. **The sieve cut.** [PR 175](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/175)'s stack cuts 20–63 µm; the
     spreading, dosing and process notes here assume 15–63 µm (D50 36 µm, assumed, not measured). **Pick: 20–63 µm**, since it
     is the stack the lab is buying, and re-run the spreading numbers on the measured distribution when there is one.

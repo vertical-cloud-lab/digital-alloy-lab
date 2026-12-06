@@ -1,5 +1,36 @@
 # Robot tending: every job planned and audited the byu-vcl PR 318 way
 
+> **Update 2026-12-06 (decisions.md items 9 and 10, [`powder-recovery.md`](powder-recovery.md)): the overflow is a bin on two
+> cranks, the recoater carries a brush cartridge between alloys, and the vacuum has a fourth lane.** The funnel, the jar and
+> the toggle clamp are gone, and with them the job `overflow_jar` and the one step no job could do, taking that clamp off.
+> **`overflow_bin` works the whole clamp.** With the chamber door shut and the guard door open, the gripper takes the right
+> shaft's crank by its revolving grip (Ø8 × 14) between the tips of its pads and carries it half a circle, in, down and out, in
+> twelve 15° chords, without turning its wrist. It does the same at the left crank. The bin settles 3 mm onto the lobes' low
+> sides; the gripper takes the grip block under the chamber's front edge (a 24 mm web between 30 mm flanges) and slides the bin
+> 234 mm straight out over the two shafts, lifts it 60 mm and carries it out over the guard sill. The job applies 70 N at each
+> grip, the top of the hand calculation's 10–70 N ([`overflow_bin.md`](analysis/out/mech/overflow_bin.md)). It passes on M50, S25 and L75, with and without the monitoring hardware: 626 frames, none in collision, 34.9 s, tightest 1.0 mm (the bin to its cam brackets), elbow at 50.5 % of its torque limit, MiR tip factor 1.96 ([`ops_recovery.md`](analysis/out/robot/ops_recovery.md), [`ops_recovery_monitoring.md`](analysis/out/robot/ops_recovery_monitoring.md) and their `_S25_L75` files).
+> **What the first runs changed** ([`powder-recovery.md`](powder-recovery.md) §3 has the table): L-handles turned on the
+> shafts' axes could not be worked, because the fingers reach 66 mm either side of the tool's axis and the guard's opening edge
+> and an optics post are 58 mm from the right shaft, and no posture of the arm was clear at the left one, hence the cranks; the
+> right crank is released first and clamped last, because while it points in it stands where the fingertips round the left
+> grip have to be; the chamber door is shut for all of it, because fully open it lies over the cranks (the door stays wherever
+> it is left, so the job starts from a shut door: `chamber_door_powered` before it if the door is open); the cart stands left
+> of the opening (MiR x −200), because from the right the forearm's wrist end is where the open guard door's handle is; and the
+> grip block is narrow (x 73 to 103), because a wider one clipped the build module's flange on the module's way out, which
+> the exact-interference run caught after the robot's own run had passed.
+> **`brush_cartridge`** (model built with `LPBF_BRUSH=1`) is the blade cartridge's job with the brush cartridge in the pocket:
+> the same grip fin, a 27 mm pull where the blade cartridge needs 10, because the strips run back under the arm. It passes with and without the monitoring hardware: 393 frames, none in collision, 22.9 s, tightest 2.0 mm (the cartridge to the recoater's ball nut), 0.24 kg ([`ops_recovery_brush.md`](analysis/out/robot/ops_recovery_brush.md), [`ops_recovery_brush_monitoring.md`](analysis/out/robot/ops_recovery_brush_monitoring.md)).
+> **`vacuum_clean` has a first lane along the front wall** (y −80, x ±85), the band the brush's strips do not cover; the three
+> lanes it had stay for a run without a brush pass. Its first run failed: going in at x 85 with the wand raised 30 mm, the
+> tube met the right liner's pull tab (x 93 to 95, z 70 to 98). The lane now goes down and comes up at |x| 70 and runs out to
+> ±85 at the floor, 8 mm under the tabs. It passes with the blade cartridge and with the brush cartridge fitted, with and without the monitoring hardware: 686 frames, none in collision, 39.3 s (31.2 s with the three lanes alone), 3.0 mm from the wand to the floor plate, elbow at 35.4 %.
+> **The strip under the dose chute, which this note records as the one the vacuum misses, is closed by the brush**, which
+> parks behind it and sweeps it on every stroke; the wand still cannot reach it.
+> **The other jobs** give the figures they gave at `6e97f5f` ([`ops_items11_16.md`](analysis/out/robot/ops_items11_16.md), [`ops_items11_16_monitoring.md`](analysis/out/robot/ops_items11_16_monitoring.md)), clearance, torque and time alike: **all 22 jobs pass without the monitoring hardware, and the 18 run with it** (M50's 14, and the module and bin jobs on S25 and L75). The S25 and L75 plate jobs were not re-run with the monitoring hardware: they pass without it, nothing of the monitoring hardware moved, and at `6e97f5f` they passed with it.
+> **Not simulated:** a clean bin going back in (the reverse of the job, left crank first), the brush pass itself (the
+> recoater's own motion, which the interference sweep of the recoater covers with the brush fitted), a full bin's powder (the
+> job carries the empty bin and fin, 0.58 kg; 221 cm³ of AlSi10Mg adds 0.30 kg), and a cap on the bin.
+>
 > **Update 2026-12-05 (decisions.md item 11): the chamber door stays where it is let go.** Two torsion springs on its hinge axis
 > and a friction pack hold it at every angle, latched or not, air on or off ([`door_hold.md`](analysis/out/door/door_hold.md)).
 > The door jobs no longer wait for it to fall: `chamber_door_open` pulls the handle to 20° against the friction (6.6–13.7 N; the
@@ -213,6 +244,8 @@ Not in the table:
   A real program would keep 5–10 mm away from the switch, the floor and the thermal cutoff.
 - **The vacuum misses one strip**: the strip under the dose chute (x < −60 mm, |y| ≤ 50 mm) is out of the level wand's reach. That
   is the recoater's park and dose zone, where powder collects, so it needs a narrower nozzle or a person with the same wand.
+  **Closed on 2026-12-06 by the recoater's brush cartridge, not by the vacuum** ([`powder-recovery.md`](powder-recovery.md) §5):
+  the cartridge parks behind the dose strip and sweeps it into the overflow on every stroke of the brush pass.
 
 ## Round 4 (2026-11-22): the build module swap
 

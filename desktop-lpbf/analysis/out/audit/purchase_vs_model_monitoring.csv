@@ -15,7 +15,7 @@ bom.csv line,bom.csv,C6,,"4U control drawer, PB2 box and DIN hardware",2,C6,
 bom.csv line,bom.csv,M1,,Recoater axis (less servo),12,M1,
 bom.csv line,bom.csv,M2,,Servo motors,2,M2,
 bom.csv line,bom.csv,M3,,Z stage (less servo): integrated actuator under the floor,5,M3,
-bom.csv line,bom.csv,M4,,"Metering base, roller drive and overflow",8,M4,
+bom.csv line,bom.csv,M4,,"Metering base, roller drive and overflow",18,M4,
 bom.csv line,bom.csv,M5,,Recoater blade cartridges,4,M5,
 bom.csv line,bom.csv,M6,,Layer camera + lighting,4,M6,
 bom.csv line,bom.csv,G1,,"Process chamber: through-frame, floor plate, lid, door and their small parts",31,G1,
@@ -24,8 +24,8 @@ bom.csv line,bom.csv,G3,,Argon supply,1,G3,
 bom.csv line,bom.csv,G4,,Recirculation blower,1,G4,
 bom.csv line,bom.csv,G5,,Filter train,1,G5,
 bom.csv line,bom.csv,G6,,O2 analyzer,1,G6,
-bom.csv line,bom.csv,G7,,Valves / fittings / gauges,20,G7,
-bom.csv line,bom.csv,G8,,"Chamber, module and port seals",24,G8,
+bom.csv line,bom.csv,G7,,Valves / fittings / gauges,18,G7,
+bom.csv line,bom.csv,G8,,"Chamber, module and port seals",23,G8,
 bom.csv line,bom.csv,G9,,Dew-point / moisture sensor,0,G9,
 bom.csv line,bom.csv,S1,,Safety controller and final elements,0,S1,
 bom.csv line,bom.csv,S2,,Guard lock and guard-position switch,2,S2,
@@ -40,6 +40,7 @@ bom.csv line,bom.csv,F3,,Levelling mounts (process and gas modules),2,F3,
 bom.csv line,bom.csv,F4,,Module base plates (process and gas),2,F4,
 bom.csv line,bom.csv,F5,,"Optics bridge, posts and beam-path mounts",7,F5,
 bom.csv line,bom.csv,P1,,Glovebox,0,P1,
+bom.csv line,bom.csv,P2,,"Powder transfer kit: atomizer pot to reservoir, and back from the overflow bin",0,P2,
 bom.csv line,bom.csv,T1,,Laser power sensor (calibration head on the plate),0,T1,
 bom.csv line,bom.csv,T2,,Melt-pool photodiode and its optics,3,T2,
 bom.csv line,bom.csv,T3,,Calibration tools,0,T3,
@@ -58,7 +59,7 @@ bom.csv line,bom.csv,A2,,Cleaning and consumables,7,A2,
 bom.csv line,bom.csv,A3,,"Pneumatic door drive and latch actuators, valves and air prep; robot handles and tags",11,A3,
 bom.csv line,bom.csv,D1,,Tray dock (tray half) and umbilicals,6,D1,
 bom.csv line,bom.csv,D2,,"UPS (2U, in the rack)",1,D2,
-bom.csv line,bom.csv,FX,,"Screws, helical inserts, dowels, set screws, retainers and disc springs",45,FX,
+bom.csv line,bom.csv,FX,,"Screws, helical inserts, dowels, set screws, retainers and disc springs",46,FX,
 bom.csv line,bom.csv,E1,,"Power box PB1: main disconnect, branch protection, contactors",4,E1,
 bom.csv line,bom.csv,E2,,Ethernet switch,0,E2,
 bom.csv line,bom.csv,E3,,Axis home sensors and chamber-at-ambient switch,6,E3,
@@ -98,6 +99,7 @@ purchase row,mcmaster-parts.csv,G7,5539N26,"Differential Pressure Transmitter fo
 purchase row,mcmaster-parts.csv,G7,4277T52,"Compact Nylon Pressure-Relief Valve for Air, 1/4 NPT Male",0,G7,stale: line G7's notes retire it
 purchase row,mcmaster-parts.csv,G7,7833K76,"High-Pressure Precision Flow-Adjustment Valve, Metal-to-Metal Seat, Brass Body, 1/4 NPT Female x Female",0,G7,
 purchase row,mcmaster-parts.csv,G7,5182K111,"Yor-Lok Fitting for Stainless Steel Tubing, Straight Adapter for 1/4"" Tube OD x 1/4 NPT Male",0,G7,stock for custom parts
+purchase row,mcmaster-parts.csv,G7,5786N25,"Quick-Clamp High-Vacuum Fitting for 1-1/2"" OD Aluminum Tube x Butt-Weld Tube, 3/4"" Long",0,G7,stock for custom parts
 purchase row,mcmaster-parts.csv,G7,4518K63,"Fluoroelastomer Rubber O-Ring for 1"" Tube OD Quick-Clamp High-Vacuum Fitting",0,G7,stock for custom parts
 purchase row,mcmaster-parts.csv,G7,4518K73,"Wing Nut Clamp for 1-1/2"" Tube OD Quick-Clamp High-Vacuum Fitting",0,G7,stock for custom parts
 purchase row,mcmaster-parts.csv,G7,4518K64,"Fluoroelastomer Rubber O-Ring for 1.5"" Tube OD Quick-Clamp High-Vacuum Fitting",0,G7,stock for custom parts
@@ -113,19 +115,21 @@ purchase row,fasteners.csv,row16,92290A854,"316 Stainless Steel Socket Head Scre
 purchase row,seal-parts.csv,row4,2-110 9464K977,Rod glands S25 (2),0,G8,stock for custom parts
 purchase row,seal-parts.csv,row7,2-041 9464K836,Gland-plate face seal L75,0,G8,stock for custom parts
 purchase row,seal-parts.csv,row8,2-014,Hermetic-connector face seal on each rod end (3 modules),0,G8,stock for custom parts
-purchase row,seal-parts.csv,row16,2-022 9464K492,Camera adapter to lid; reservoir S lid,0,G8,
-purchase row,seal-parts.csv,row18,2-017 9464K457,Camera window seat,0,G8,
-purchase row,seal-parts.csv,row21,2-904 5267T786,"SAE J1926 -4 port O-rings (argon in, O2 sample, transducer, relief valve)",0,G8,
-purchase row,seal-parts.csv,row24,5174A35,"Door: robot alternative, pneumatic hold-down clamp (not drawn; same side faces)",0,G8,
-purchase row,seal-parts.csv,row25,802-U,"Door: robot alternative, pneumatic clamp (not drawn)",0,G8,
-purchase row,seal-parts.csv,row26,8EA-109-1,Door: clamp-closed sensor for the 802-U,0,G8,
-purchase row,seal-parts.csv,row27,5210N21,Drawer latch candidate (does not fit the drawn 20 mm plate: needs a 22 mm hole),0,G8,stock for custom parts
-purchase row,seal-parts.csv,row30,FD-F1-0250-LC FD-F1-KF25-0250-LC Ideal Vacuum P107199 P107199 spec sheet model F,Rotary feedthrough with a published price (alternative),0,G8,alternative (qty 0)
-purchase row,seal-parts.csv,row31,9C-K16 PN 100011,"Rod-end hermetic feedthrough meeting the spec (9 pins, KF-16): not drawn, needs a KF-16 port on the rod end",0,G8,stock for custom parts
-purchase row,seal-parts.csv,row32,A0408-2-QF Ideal Vacuum P108063 P108063,Rod-end type K thermocouple feedthrough (KF-16): not drawn,0,G8,stock for custom parts
-purchase row,seal-parts.csv,row33,HGG.1B.310.CLLPV,Rod-end connector drawn (LEMO 1B envelope): fails the spec,0,G8,alternative (qty 0)
-purchase row,seal-parts.csv,row34,5182K862,"Argon-in and O2-sample fittings, 1/4 in. tube x 7/16-20 SAE O-ring boss, 316",0,G8,stock for custom parts
-purchase row,seal-parts.csv,row36,,"Window and camera-window flat clamp rings, FKM sheet 1.0 mm",0,G8,stock for custom parts
+purchase row,seal-parts.csv,row9,2-042 9464K849,Reservoir L lid (until 2026-12-06 also the overflow funnel block),0,G8,
+purchase row,seal-parts.csv,row17,2-022 9464K492,Camera adapter to lid; reservoir S lid,0,G8,
+purchase row,seal-parts.csv,row19,2-017 9464K457,Camera window seat,0,G8,
+purchase row,seal-parts.csv,row22,2-904 5267T786,"SAE J1926 -4 port O-rings (argon in, O2 sample, transducer, relief valve)",0,G8,
+purchase row,seal-parts.csv,row25,5174A35,"Door: robot alternative, pneumatic hold-down clamp (not drawn; same side faces)",0,G8,
+purchase row,seal-parts.csv,row26,802-U,"Door: robot alternative, pneumatic clamp (not drawn)",0,G8,
+purchase row,seal-parts.csv,row27,8EA-109-1,Door: clamp-closed sensor for the 802-U,0,G8,
+purchase row,seal-parts.csv,row28,5210N21,Drawer latch candidate (does not fit the drawn 20 mm plate: needs a 22 mm hole),0,G8,stock for custom parts
+purchase row,seal-parts.csv,row31,FD-F1-0250-LC FD-F1-KF25-0250-LC Ideal Vacuum P107199 P107199 spec sheet model F,Rotary feedthrough with a published price (alternative),0,G8,alternative (qty 0)
+purchase row,seal-parts.csv,row32,9C-K16 PN 100011,"Rod-end hermetic feedthrough meeting the spec (9 pins, KF-16): not drawn, needs a KF-16 port on the rod end",0,G8,stock for custom parts
+purchase row,seal-parts.csv,row33,A0408-2-QF Ideal Vacuum P108063 P108063,Rod-end type K thermocouple feedthrough (KF-16): not drawn,0,G8,stock for custom parts
+purchase row,seal-parts.csv,row34,HGG.1B.310.CLLPV,Rod-end connector drawn (LEMO 1B envelope): fails the spec,0,G8,alternative (qty 0)
+purchase row,seal-parts.csv,row35,5182K862,"Argon-in and O2-sample fittings, 1/4 in. tube x 7/16-20 SAE O-ring boss, 316",0,G8,stock for custom parts
+purchase row,seal-parts.csv,row37,,"Window and camera-window flat clamp rings, FKM sheet 1.0 mm",0,G8,stock for custom parts
+purchase row,vendor-parts.csv,row8,5786N25,,0,G7,
 purchase row,vendor-parts.csv,row10,4518K73,,0,G7,
 purchase row,vendor-parts.csv,row14,4396K21,,0,G2,
 purchase row,safety-parts.csv,SP1,0-25 % O2 2 relays 4-20 mA LED Macurco OX-6,Fixed O2 monitor for the lab room (breathing height and near the argon cylinder),0,C5,"room safety, PPE or option"
@@ -150,7 +154,7 @@ purchase row,safety-parts.csv,SP23,5572N116,Combustible-metal-dust vacuum (BOM p
 purchase row,safety-parts.csv,SP24,Div 1 Dynabrade 61496 pneumatic immersion vac,Alternative combustible-metal vacuum (water immersion),0,A2,"room safety, PPE or option"
 purchase row,safety-parts.csv,SP25,,"Grounding and bonding kit (static ground wire with clamps; bond the chamber, reservoirs, hoses, vacuum, pails)",0,,"room safety, PPE or option"
 purchase row,safety-parts.csv,SP26,1-ohm,Ground-continuity tester,0,,"room safety, PPE or option"
-purchase row,safety-parts.csv,SP27,bag-out bags dry sand nitrile over butyl gloves non-sparking scoop,Filter-change bag-out kit,0,,"room safety, PPE or option"
+purchase row,safety-parts.csv,SP27,bag-out bags dry sand nitrile over butyl gloves non-sparking scoop,Filter-change bag-out kit,0,P2,"room safety, PPE or option"
 purchase row,safety-parts.csv,SP28,3M 2091 P100 filters 3M 6800 medium,Full-facepiece respirator,0,,"room safety, PPE or option"
 purchase row,safety-parts.csv,SP29,Nomex-class coveralls heat-resistant gloves for 200 C parts,Flame-resistant coveralls and gloves,0,,"room safety, PPE or option"
 purchase row,safety-parts.csv,SP31,CN708 DwyerOmega CN708 latching limit,Heater limit controller (BOM part),0,H2,"room safety, PPE or option"
@@ -180,9 +184,10 @@ purchase row,robot-tooling.csv,RA6,automation.py add_liner_tabs,liner pull tabs,
 purchase row,robot-tooling.csv,RA7,automation.py,AprilTag plates,0,,robot cell
 purchase row,robot-tooling.csv,RA8,49517 receiver 49607 shank,build-plate drawbar ball lock,0,,robot cell
 purchase row,robot-tooling.csv,RA9,CDQ2B40-10DCMZ,drawbar release cylinder,0,,robot cell
+purchase row,robot-tooling.csv,RA11,BIN lpbf_low.py,overflow bin cam cranks,0,,robot cell
 purchase row,robot-tooling.csv,RA12,SS5Y3-45FD-05U-N7,valve manifold,0,A3,robot cell
 purchase row,robot-tooling.csv,RA13,modules_low.py MODULE_GRIP,module grip block,0,,robot cell
-purchase row,robot-tooling.csv,RA14,automation.py section 8,overflow-jar grip fin,0,,robot cell
+purchase row,robot-tooling.csv,RA14,automation.py section 8,overflow-bin grip fin,0,,robot cell
 purchase row,robot-tooling.csv,RT32,shop_clips.NUT_RUNNER,nut runner held by a fin,0,,robot cell
 purchase row,robot-tooling.csv,RT33,plan.Arm3FGLong shop_plan.Arm3FGLong,3FG15 long fingertips,0,,robot cell
 purchase row,robot-tooling.csv,RT34,deck blocks shop_clips,deck blocks and V-blocks,0,,robot cell
@@ -237,7 +242,7 @@ purchase row,options-mcmaster.csv,B2,91065A610,Retainers for M6 x 1 mm Thread Si
 purchase row,options-mcmaster.csv,B2,6435K35,"Clamping Shaft Collar for 5/8"" Diameter, 303 Stainless Steel",0,B2,
 purchase row,options-mcmaster.csv,R1,8983K56,"Multipurpose 304 Stainless Steel Sheet, 0.036"" Thick, 12"" x 24""",0,R1,stock for custom parts
 purchase row,options-mcmaster.csv,R1,8969T3,"316 Stainless Steel Corrosion-Resistant Compression Springs, 1"" Long, 0.25"" OD, 0.192"" ID",0,R1,
-purchase row,options-mcmaster.csv,A2,4123K47,"On/Off Valve with Ultra-High-Vacuum Fittings, Valve Trade Number 40, for 1-1/2"" Tube OD",0,A2,alternative in line A2
+purchase row,options-mcmaster.csv,A2,4123K47,"On/Off Valve with Ultra-High-Vacuum Fittings, Valve Trade Number 40, for 1-1/2"" Tube OD",0,A2,stock for custom parts
 purchase row,options-mcmaster.csv,A2,5572N116,"Vacuum System for Powered Sanders, Air-Powered, Wall-Mount, 1-1/2 Gallon Capacity",0,A2,
 purchase row,options-vendors.csv,H1,P-IH5-0069-24V,"Industrial Heater (50W 24V), Bare Leads",0,H1,stale: line H1 no longer cites options-vendors.csv
 purchase row,options-vendors.csv,H1,24V option Standard Heater Cartridge 40W,Standard Heater Cartridge 40W,0,H1,stale: line H1 no longer cites options-vendors.csv
@@ -302,6 +307,7 @@ purchase row,vendor-lookups.csv,row33,SDR-480-24,"Mean Well AC/DC DIN rail suppl
 purchase row,vendor-lookups.csv,row34,OXY-FLEX-0-H,"SST Sensing zirconia oxygen sensor, 4-20 mA output",0,G6,
 purchase row,vendor-lookups.csv,row35,3263 Adafruit,MAX31856 universal thermocouple amplifier breakout,0,M6,
 purchase row,vendor-lookups.csv,row36,QS20XY-Y1,"Dual-Axis, Ø20 mm Beam Galvo System, Mirrors Coated for 1064 nm (Power Supply & Cables Sold Separately)",0,L5,
+purchase row,vendor-lookups.csv,row38,100318805,"Toggle Flange Clamp, NW40 Size ISO-KF Vacuum Flange, Aluminum (Series 31)",0,G7,
 purchase row,audit-prices.csv,G1,6061-T651,"6061 T651 Aluminum Plate, 5-1/2 in., width 9.5 in., length 15 in.",0,G1,stock for custom parts
 purchase row,audit-prices.csv,G1,89155K165,"Oversized multipurpose 6061 aluminium sheet, 1 in. thick, 12 x 24 in.",0,G1,stock for custom parts
 purchase row,audit-prices.csv,G1,89155K155,"Oversized Multipurpose 6061 Aluminum Sheet, 3/4"" Thick, 12"" x 24""",0,G1,stock for custom parts
@@ -312,6 +318,7 @@ purchase row,audit-prices.csv,G7,none found,316 adapter 7/16-20 SAE-4 male x 1/4
 purchase row,audit-prices.csv,G7,5182K862,"Yor-Lok straight adapter, 1/4 in. tube x 7/16-20 UNF male (SAE -04), 316",0,G7,stock for custom parts
 purchase row,audit-prices.csv,G8,9262N11,O-ring splicing jig,0,G8,
 purchase row,audit-prices.csv,G9,DMT143,Vaisala DMT143 Miniature Dew Point Transmitter for OEM Applications,0,G9,
+purchase row,audit-prices.csv,M4,4518K42,"Quick-Clamp High-Vacuum Fitting for Stainless Steel Tubing, for 1-1/2"" Tube x Butt-Weld, 1-9/16"" Long",0,M4,stock for custom parts
 purchase row,audit-prices.csv,M4,5786N32,"Quick-Clamp High-Vacuum Fitting, Cap for 1-1/2"" OD Aluminum Tube",0,M4,stock for custom parts
 purchase row,audit-prices.csv,M6,4562,16mm 10MP Telephoto Lens for Raspberry Pi HQ Camera,0,,alternative (qty 0)
 purchase row,audit-prices.csv,S9,7648K62,"Steel Electronics Cabinet, 19-1/2"" x 21"" x 24-1/2""",0,,alternative (qty 0)

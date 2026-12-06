@@ -1,7 +1,7 @@
 {
  "geometry": {
   "lid_path": 955.1902574037721,
-  "jar_depth_mm": 47.0,
+  "bin_depth_mm": 85.0,
   "glands_model": {
    "spigot": {
     "kind": "radial",
@@ -44,18 +44,18 @@
     "ring_id": 15.54,
     "path": 112.70463644753383
    },
-   "overflow_funnel": {
+   "overflow_bin": {
     "kind": "face",
-    "ring": "2-042",
+    "ring": "2-047",
     "cs": 1.78,
     "depth": 1.32,
     "width": 2.3,
-    "inner_perimeter": 263.6280041630489,
+    "inner_perimeter": 359.4247779607694,
     "groove_mat": "ss",
     "T": 50.0,
-    "closure": "overflow funnel block (316L) under the floor",
-    "ring_id": 82.27,
-    "path": 270.8536672663054
+    "closure": "overflow bin (316L) on the floor's underside (6061), lifted by four cam lobes",
+    "ring_id": 114.02,
+    "path": 366.6504410640259
    },
    "floor": {
     "kind": "face",
@@ -416,7 +416,7 @@
   "slot_w": 8.0,
   "rod_od": 15.875,
   "area_walls_cm2": 2192.0,
-  "n_parts": 284
+  "n_parts": 292
  },
  "sources": {
   "1": "Parker O-Ring Handbook ORD 5700: Design Chart 4-3 (face glands), Design Table 4-2 (static radial glands), \u00a73.11 vacuum sealing and Table 3-20 (finish), \u00a73.12.1 leak-rate approximation and Fig. 3-11 (Q), Table 3-24 (permeability), Figs. 2-4..2-6 (compression load). https://nfc.arizona.edu/sites/default/files/2022-02/parker_o-ring_handbook.pdf",
@@ -521,7 +521,7 @@
    "held_by": "4 x M5",
    "status": "OK",
    "in_model": "plate, groove, ring, screws",
-   "note": "other KF stubs are welded to 316L parts (plenums, funnel) or machined in 6061 (side reservoir port)"
+   "note": "other KF stubs are welded to 316L parts (plenums) or machined in 6061 (side reservoir port)"
   },
   {
    "key": "plenums",
@@ -532,12 +532,12 @@
    "note": "never welded (dissimilar metals)"
   },
   {
-   "key": "funnel",
-   "seal": "Overflow funnel block (316L) under the floor: 2-042 FKM face O-ring",
-   "held_by": "4 x M4 (counterbored)",
-   "status": "OK",
-   "in_model": "groove, ring, screws",
-   "note": ""
+   "key": "overflow_bin",
+   "seal": "Overflow bin (316L) on the floor's underside: 2-047 FKM face O-ring in the bin's own flange",
+   "held_by": "four eccentric lobes on two cam shafts (3 mm lift)",
+   "status": "CHECK",
+   "in_model": "groove, ring, lobes, shafts, cranks, brackets",
+   "note": "seal load and cam torque by hand calculation (analysis/out/mech/overflow_bin.md: 332-889 N, 0.15-1.05 N m per shaft); the brackets are shimmed at assembly; no detent holds the cranks and no sensor tells clamped from released; leak-check on the bench"
   },
   {
    "key": "threaded_ports",
@@ -729,23 +729,23 @@
    "parker": null,
    "verdict": "OK"
   },
-  "overflow_funnel": {
+  "overflow_bin": {
    "cs": 1.78,
    "depth": 1.32,
    "width": 2.3,
-   "stretch_pct": 2.0000000000000018,
-   "squeeze_nom": 25.199411568704335,
-   "squeeze_min": 18.872121144649217,
-   "squeeze_max": 31.004209286507468,
-   "fill_nom": 80.56120394521261,
-   "fill_max_cold": 93.1249155431072,
-   "fill_max_hot": 94.2503821183956,
+   "stretch_pct": 0.3406947591008125,
+   "squeeze_nom": 25.733897720363757,
+   "squeeze_min": 19.477713515431798,
+   "squeeze_max": 31.477001134088773,
+   "fill_nom": 81.72495946171274,
+   "fill_max_cold": 94.41442695425543,
+   "fill_max_hot": 95.55547799459528,
    "T_service": 50.0,
    "kind": "face",
-   "ring": "2-042",
-   "closure": "overflow funnel block (316L) under the floor",
-   "path": 270.8536672663054,
-   "stretch_signed_pct": 2.0000000000000018,
+   "ring": "2-047",
+   "closure": "overflow bin (316L) on the floor's underside (6061), lifted by four cam lobes",
+   "path": 366.6504410640259,
+   "stretch_signed_pct": 0.3406947591008125,
    "dovetail": false,
    "parker": {
     "depth": [
@@ -1712,10 +1712,10 @@
     "H2O_sccs": 5.805302971915448e-06
    },
    {
-    "seal": "overflow_funnel (2-042)",
+    "seal": "overflow_bin (2-047)",
     "T_C": 50.0,
-    "O2_sccs": 2.637054474595628e-07,
-    "H2O_sccs": 2.3753555362293734e-06
+    "O2_sccs": 3.5894021954621323e-07,
+    "H2O_sccs": 3.23319311712446e-06
    },
    {
     "seal": "floor (cord)",
@@ -1826,8 +1826,8 @@
     "H2O_sccs": 4.0475792413329724e-06
    }
   ],
-  "total_O2_sccs": 6.982186613437703e-06,
-  "total_H2O_sccs": 6.289280629957055e-05,
+  "total_O2_sccs": 7.077421385524353e-06,
+  "total_H2O_sccs": 6.375064388046565e-05,
   "Ea_He_kJ": 37.1421382251633,
   "Ea_N2_kJ": 58.29112969138964
  },
@@ -1883,8 +1883,8 @@
  },
  "budget": {
   "V_L": 11.315235214277493,
-  "O2_permeation_ppm_per_h": 2.178419746458281,
-  "H2O_permeation_ppm_per_h": 19.622353102032662,
+  "O2_permeation_ppm_per_h": 2.2081326887711863,
+  "H2O_permeation_ppm_per_h": 19.88999566573604,
   "area_al_cm2": 4605.28,
   "area_fkm_cm2": 17.5267326447668,
   "q_al_mbarLs": 3.6833029439999996e-05,
@@ -1900,10 +1900,10 @@
   ]
  },
  "makeup": {
-  "O2_in_sccm": 0.0004189311968062622,
-  "H2O_in_sccm": 0.007338108070378326,
-  "f_for_O2_10ppm_sccm": 46.54791075625136,
-  "f_for_H2O_minus40C_sccm": 58.238952939510526
+  "O2_in_sccm": 0.0004246452831314612,
+  "H2O_in_sccm": 0.007389578325232032,
+  "f_for_O2_10ppm_sccm": 47.18280923682903,
+  "f_for_H2O_minus40C_sccm": 58.64744702565105
  },
  "purge": {
   "S_pump_Ls": 1.4158499999999998,
@@ -1951,13 +1951,13 @@
     "weight_Pa": 523.854,
     "tau_needed_s_for_0p3": 11.249608133080667
    },
-   "overflow jar (47 mm, full to its joint)": {
-    "h_mm": 47.0,
-    "dp_over_weight_at_atm": 0.4961279587138886,
-    "dp_over_weight_at_10mbar": 0.1621974828195455,
-    "dp_Pa": 305.38087342882386,
-    "weight_Pa": 615.52845,
-    "tau_needed_s_for_0p3": 13.218289556369784
+   "overflow bin (85 mm at its front end, full to its mouth)": {
+    "h_mm": 85.0,
+    "dp_over_weight_at_atm": 0.8972526912910751,
+    "dp_over_weight_at_10mbar": 0.29333587318428445,
+    "dp_Pa": 998.8124991051391,
+    "weight_Pa": 1113.18975,
+    "tau_needed_s_for_0p3": 23.905417282796424
    },
    "reservoir M (40 mm)": {
     "h_mm": 40.0,
@@ -1971,13 +1971,13 @@
   "u_mf_mm_s": 2.799864978666667
  },
  "soft_pump": {
-  "bed": "reservoir L (56 mm of powder)",
-  "tau_needed_s": 15.749451386312936,
-  "S_soft_Ls": 0.7184526582374164,
-  "q_std_L_min": 43.10715949424499,
-  "Cv": 0.22251949183028885,
-  "t_to_100mbar_s": 36.46787544688871,
-  "t_total_to_1mbar_s": 74.09622806630753,
+  "bed": "overflow bin (85 mm at its front end, full to its mouth)",
+  "tau_needed_s": 23.905417282796424,
+  "S_soft_Ls": 0.47333351601523904,
+  "q_std_L_min": 28.400010960914344,
+  "Cv": 0.14660107697054323,
+  "t_to_100mbar_s": 55.35302523188466,
+  "t_total_to_1mbar_s": 92.98137785130348,
   "note": "metering valve with Cv >= this in parallel with the KF-25 valve; open the main valve below ~100 mbar. Back-fill through the same limit (the flowmeter-regulator 78595A5 set <= 25 L/min) and a sintered diffuser"
  },
  "reservoir_open_path": {

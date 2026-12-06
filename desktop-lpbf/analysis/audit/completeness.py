@@ -78,11 +78,14 @@ MAP = [
     (r"^Macor standoff rings", "H1", r"8489K75", "custom", ["8489K75"], "cut from 8489K75 rod"),
     (r"^Radiation shields M50", "H1", r"2317K275|shim", "custom", ["2317K275"], ""),
     (r"^Striker disc M50", "B2", r"striker|416", "custom", ["89095K23"], ""),
-    (r"^Overflow funnel block", "M4", r"overflow", "custom", [], ""),
-    (r"^Overflow port \(KF-40", "G7", r"5786N25|weld", "bought", ["5786N25"], "KF-40 weld stub cut to 42 mm (round 5)"),
-    (r"^Overflow jar \(KF-40", "M4", r"cup|half nipple", "custom", ["4518K42"], "KF-40 flange (4518K42 half nipple cut to 6 mm) welded into a 316L cup (rounds 5-6)"),
+    # the overflow bin and its cam shafts (2026-12-06, powder-recovery.md) replace the funnel block, the KF-40 port, the jar and its clamp
+    (r"^Overflow bin \(316L", "M4", r"overflow bin", "custom", [], "welded from 1.5 mm 316L sheet with a machined flange and Nitronic 60 rails; one per alloy"),
+    (r"^Overflow bin O-ring \(FKM 75A 2-047", "M4", r"2-047", "generic", [], "AS568-047 FKM 75A: no part number chosen"),
+    (r"^Overflow bin (cam shafts|cam crank|cam lobes)", "M4", r"cam shafts", "custom", [], "17-4 PH H1025: turned, the cranks welded on"),
+    (r"^Overflow bin crank grip", "M4", r"acetal grips", "custom", [], "acetal, turned"),
+    (r"^Overflow bin shaft retaining rings", "M4", r"retaining rings", "generic", [], "E-style rings (DIN 6799) for a Ø5 shaft: no part number chosen"),
+    (r"^Overflow bin (cam brackets|shaft front support)", "M4", r"overflow bin", "custom", [], "6061 shop parts; X1 carries their hours under the old funnel block's 5.0 h"),
     (r"^Zero-point clamping modules", "B3", r"[Zz]ero-point", "bought", ["1460874"], "SCHUNK NSE-HT mini 88-20 V1 (round 6, B3)"),
-    (r"^Overflow clamp \(KF-40", "G7", r"100318805|toggle|KF-40", "bought", ["100318805"], "MKS 100318805 KF-40 toggle clamp (round 5)"),
     (r"present sensor \(inductive M12|^Drawer-closed sensor|^Reservoir-docked sensor", "A1", r"PAM-AP-1H", "bought", ["PAM-AP-1H"], ""),
     (r"^Process chamber body", "G1", r"through-frame|5-1/2 in\.|5\.5 in\.", "custom", [], ""),
     (r"^Chamber floor plate", "G1", r"floor plate", "custom", [], ""),
@@ -255,14 +258,15 @@ def kind_of(tag):
     if "fastener" in tags:
         return "fastener"
     sheet_keys = ("inlet plenum +", "outlet plenum under", "liners", "Dose chute", "Gas knife", "Reservoir M (", "Reservoir M shutter",
-                  "Radiation shields", "Laser guard panels", "Sliding guard door", "Rack side panels", "Umbilical duct", "Operator panel box")
+                  "Radiation shields", "Laser guard panels", "Sliding guard door", "Rack side panels", "Umbilical duct", "Operator panel box",
+                  "Overflow bin (316L")
     if any(k in n for k in sheet_keys):
         return "sheet"
     if mat in ("al6061", "mic6", "macor") and not mcm.startswith(("KF", "9572", "TSLOT", "SHEET")):
         return "stock"
     if "feedthroughs, welded in" in n:
         return "bought"                    # the rod end's Solid Sealing weld-ins (316L sleeves, but bought parts)
-    if mat == "ss316l" and any(k in n for k in ("Build module", "bottom flange", "Rod end", "Hollow piston rod", "Overflow funnel")):
+    if mat == "ss316l" and any(k in n for k in ("Build module", "bottom flange", "Rod end", "Hollow piston rod")):
         return "stock"
     if "Striker" in n:
         return "stock"

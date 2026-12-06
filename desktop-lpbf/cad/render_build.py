@@ -538,12 +538,12 @@ def kind(p):
         return "fastener"
     sheet_keys = ("inlet plenum +", "outlet plenum under", "liners", "Dose chute", "Gas knife", "Reservoir M (", "Reservoir M shutter",
                   "Radiation shields", "Laser guard panels", "Sliding guard door", "Rack side panels", "Umbilical duct",
-                  "Operator panel box")
+                  "Operator panel box", "Overflow bin (316L")
     if any(k in n for k in sheet_keys):
         return "sheet"
     if p.mat in ("al6061", "mic6", "macor") and not p.mcm.startswith(("KF", "9572", "TSLOT", "SHEET")):
         return "stock"
-    if p.mat == "ss316l" and any(k in n for k in ("Build module", "bottom flange", "Rod end", "Hollow piston rod", "Overflow funnel")):
+    if p.mat == "ss316l" and any(k in n for k in ("Build module", "bottom flange", "Rod end", "Hollow piston rod")):
         return "stock"
     if "Striker" in n:
         return "stock"

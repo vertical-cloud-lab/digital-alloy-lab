@@ -48,7 +48,7 @@ gland plate, window, Z flange, legs and optics posts. It is also the build modul
 | **Heater stack** (not swapped, but heat-cycled) | – | M3 316 screws through Macor rings | Keep, with a light 302 disc spring so the block slides in its slots; Ti-6Al-4V screws are better if they can be sourced (§4) |
 | **Reservoir** on the dock | each alloy | dovetail, 3 ball plungers, cam-opened shutter | Already fastener-free: 40 N detent hold against 2 N in transit |
 | **Recoater blade** in its holder | each alloy | 2 × M3 316 | A Ø6 ball-lock pin (push-button, ~20× the 50 N strike), or two dowels and two magnets as a crash fuse |
-| **Overflow jar**, **cover-slide drawer** | each build | KF-40 toggle clamp (MKS 100318805, round 5); since round 6 the jar has a robot grip fin; drawer with an O-ring and pull tab | Fine for a person. A robot still can't open the toggle clamp: an air-released KF clamp or a bayonet jar (not analysed) |
+| **Overflow jar**, **cover-slide drawer** | each build | KF-40 toggle clamp (MKS 100318805, round 5); since round 6 the jar has a robot grip fin; drawer with an O-ring and pull tab | Fine for a person. A robot still can't open the toggle clamp: an air-released KF clamp or a bayonet jar (not analyzed). **Since 2026-12-06 there is no jar and no clamp:** the overflow is a bin the length of the slot on two cam shafts, each with a crank the gripper carries half a turn ([`powder-recovery.md`](powder-recovery.md) §3) |
 
 ## 1. What LPBF machines and automation use
 
@@ -393,6 +393,15 @@ Options, none drawn:
 
 Decide before the funnel block is machined.
 
+**Decided 2026-12-06: option 3, a bin the length of the slot** ([`powder-recovery.md`](powder-recovery.md) §3; decisions.md items 9
+and 10). It does not take the right-hand zero-point module's place after all: the bin is 52 mm deep where it passes over that
+module and 85 mm deep in front of it, and the module stays where round 6 put it. The funnel block, the KF-40 port, the jar, its
+fin and the toggle clamp are gone. The slot is 20 × 144 mm and the bin holds 260 cm³ (221 usable): 136 mm of build on M50 and
+61 mm on L75 at a dose factor of 1.8, so the L75 limit above (22 mm) no longer applies. A 2-047 face O-ring in the bin's flange
+seals it to the floor's underside; two cam shafts lift it 3 mm onto the ring, and a hand or the gripper turns each by a crank,
+half a turn. The robot's bin job passes on S25, M50 and L75 ([`robot-ops.md`](robot-ops.md)). Options 1 and 2 move the powder
+that the pocket holds back (about 17 g) without removing the pocket; the bin has no fixed surface below the floor plate.
+
 ### 3.3 Reservoir, blade, jar and drawer
 
 - **Reservoir:** three 85015A47 ball plungers in 90° detents hold 40 N along the slide, against 2 N for 1 kg at
@@ -403,7 +412,8 @@ Decide before the funnel block is machined.
   - **Two dowels and two Ø10 NdFeB discs** in the holder: tool-free, but they hold only ~0.5× a 50 N strike. The blade knocks
     off in a crash, which also makes it a fuse.
 - **Overflow jar and cover-slide drawer:** a person empties the jar and changes the slide. A robot cell would need a lever KF
-  clamp or a bayonet jar. Not analysed.
+  clamp or a bayonet jar. Not analyzed. (2026-12-06: the jar is now a bin on two cam shafts with cranks, which the robot works;
+  [`powder-recovery.md`](powder-recovery.md) §3 has the analysis.)
 
 ## 4. The heater-stack screws
 
@@ -517,6 +527,8 @@ two zero-point modules, §3.2a; the bayonet, blade screws and dovetail are uncha
    and L75, robot-ops.md). The clamps are not drawn: a pair fits under the floor only once the overflow jar moves (§3.2a).
    **Status 2026-11-25 (round 6): drawn** (§3.2a): two SCHUNK NSE-HT mini 88-20 V1, SPC-HT mini 20 pins on arms, release air; the
    captive M6 removed. Left: the funnel's drainage, the pins' dimensions from SCHUNK's drawing, and the robot job re-run.
+   (2026-12-06: the funnel is gone, replaced by a slot-length bin, so its drainage is closed; the module swap was re-run with the
+   bin in place and passes on all three modules.)
 4. **Blade:** a ball-lock-pin cartridge.
 5. **Quotes:** none of the vendor parts above is quoted. The SCHUNK NSE-M mini 90 (manual) lists at $1,430 at one reseller, so
    expect ~$1–2k per powered module.

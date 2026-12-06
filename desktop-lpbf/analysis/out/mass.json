@@ -1,11 +1,11 @@
 {
  "modules": {
   "process": {
-   "mass_kg": 95.1,
+   "mass_kg": 94.4,
    "com_mm": [
-    -21.8,
-    -1.8,
-    59.9
+    -22.7,
+    -1.4,
+    60.8
    ],
    "foot": [
     -370.0,
@@ -13,9 +13,9 @@
     -265.0,
     215.0
    ],
-   "com_height_above_tray_mm": 271.9,
-   "min_lever_mm": 186.8,
-   "tip_accel_g": 0.69
+   "com_height_above_tray_mm": 272.8,
+   "min_lever_mm": 186.4,
+   "tip_accel_g": 0.68
   },
   "gas": {
    "mass_kg": 58.5,
@@ -60,18 +60,18 @@
    ]
   }
  },
- "total_kg": 291.1,
+ "total_kg": 290.4,
  "tray_limits_kg": {
   "Kardex Shuttle XP 500, 2450 mm tray (strong tray)": 490.0,
   "Modula MC50D": 500.0
  },
  "by_material": {
   "mixed (vendor unit; mass from datasheet or estimate)": 141.5,
-  "6061-T6 aluminium": 60.7,
-  "bearing / alloy steel": 45.5,
+  "6061-T6 aluminium": 60.4,
+  "bearing / alloy steel": 45.6,
   "MIC-6 cast tooling plate": 24.7,
-  "316L stainless": 9.6,
-  "304 stainless": 4.5,
+  "316L stainless": 9.3,
+  "304 stainless": 4.3,
   "brass": 3.2,
   "laser-safety polycarbonate": 1.4,
   "AlSi10Mg powder (~50 % packing)": 0.1,
@@ -324,18 +324,6 @@
    ]
   },
   {
-   "part": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 3.005,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    -3.7598554408150253,
-    1.6883238108483145,
-    -10.265372630212843
-   ]
-  },
-  {
    "part": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "module": "process",
    "material": "316L stainless",
@@ -345,6 +333,18 @@
     312.88206254578506,
     58.69702583843589,
     23.717201475454026
+   ]
+  },
+  {
+   "part": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 2.961,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -5.325927575722086,
+    1.3873224051016813,
+    -10.266249678682549
    ]
   },
   {
@@ -519,12 +519,12 @@
    "part": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 1.124,
+   "mass_kg": 1.123,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    -7.629512393229993,
-    8.723793769080315,
-    -89.02755920466991
+    -7.704233052536125,
+    8.779714259509419,
+    -89.07142508104099
    ]
   },
   {
@@ -549,18 +549,6 @@
     -2.6323315438691182e-15,
     -2.426917814264544e-15,
     206.36197871515742
-   ]
-  },
-  {
-   "part": "Overflow funnel block (316L, bolted, FKM face O-ring)",
-   "module": "process",
-   "material": "316L stainless",
-   "mass_kg": 0.751,
-   "basis": "316L stainless x volume",
-   "com": [
-    99.02943642542148,
-    -3.914411453441819,
-    -31.381611401751314
    ]
   },
   {
@@ -651,12 +639,12 @@
    "part": "Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)",
    "module": "process",
    "material": "316L stainless",
-   "mass_kg": 0.551,
+   "mass_kg": 0.536,
    "basis": "316L stainless x volume",
    "com": [
-    -15.179291000311625,
-    -90.54290682738622,
-    -31.517338010444742
+    -17.959269171098676,
+    -90.55845820181437,
+    -31.61809091615842
    ]
   },
   {
@@ -717,6 +705,18 @@
     -70.00000000000001,
     -270.5,
     103.05500000000002
+   ]
+  },
+  {
+   "part": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.49,
+   "basis": "316L stainless x volume",
+   "com": [
+    101.49999999999991,
+    -0.6903404689638413,
+    -53.18263356926017
    ]
   },
   {
@@ -1020,18 +1020,6 @@
    ]
   },
   {
-   "part": "Overflow jar (KF-40 flange on a 2.5 in. 316L cup, 47 mm, ~104 cm3, welded bottom)",
-   "module": "process",
-   "material": "304 stainless",
-   "mass_kg": 0.213,
-   "basis": "304 stainless x volume",
-   "com": [
-    93.99999999999996,
-    -45.999999999999986,
-    -106.60849802520525
-   ]
-  },
-  {
    "part": "Pirani transmitter Vacuum Research 902377 on the vacuum line (NW-16, 0-10 V; envelope \u00d835 x 76 mm + connector, assumed)",
    "module": "process",
    "material": "mixed (vendor unit; mass from datasheet or estimate)",
@@ -1125,18 +1113,6 @@
     -7.76233477892151,
     32.6565374697732,
     -92.4617667527421
-   ]
-  },
-  {
-   "part": "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.172,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    103.18418620558711,
-    -133.2643964823649,
-    -54.35634859660156
    ]
   },
   {
@@ -1248,18 +1224,6 @@
    ]
   },
   {
-   "part": "Overflow clamp (KF-40 toggle, MKS 100318805; lever to the front)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.148,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    94.0,
-    -58.38069429155105,
-    -82.0
-   ]
-  },
-  {
    "part": "Recoater ball nut (flange on the +x face)",
    "module": "process",
    "material": "bearing / alloy steel",
@@ -1329,18 +1293,6 @@
     77.81433108101062,
     -46.68859864887159,
     148.3828602965333
-   ]
-  },
-  {
-   "part": "Overflow port (KF-40, weld stub to 40 mm)",
-   "module": "process",
-   "material": "304 stainless",
-   "mass_kg": 0.107,
-   "basis": "304 stainless x volume",
-   "com": [
-    94.00000000000001,
-    -45.99999999999999,
-    -67.03968109764517
    ]
   },
   {
@@ -1440,6 +1392,18 @@
    ]
   },
   {
+   "part": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.084,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    88.10391226210773,
+    -88.64139878346619,
+    -88.0
+   ]
+  },
+  {
    "part": "Reservoir M powder",
    "module": "process",
    "material": "AlSi10Mg powder (~50 % packing)",
@@ -1533,6 +1497,18 @@
     -0.0014014578747626775,
     -0.009298134641748394,
     -17.11967854806411
+   ]
+  },
+  {
+   "part": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.067,
+   "basis": "304 stainless x volume",
+   "com": [
+    103.40305522914217,
+    -27.29171562867215,
+    -51.5
    ]
   },
   {
@@ -1944,6 +1920,18 @@
    ]
   },
   {
+   "part": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.041,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    101.49999999999991,
+    2.2210442341749896,
+    -42.77966519980732
+   ]
+  },
+  {
    "part": "Z home and lower-limit sensors (2 x AutomationDirect KSE-AP-3F inductive M8, PNP NO, 3 mm flush, 40 mm long; 1 mm to the flag)",
    "module": "process",
    "material": "mixed (vendor unit; mass from datasheet or estimate)",
@@ -2148,15 +2136,15 @@
    ]
   },
   {
-   "part": "Overflow-jar present sensor (inductive M12, PNP)",
+   "part": "Overflow-bin present sensor (inductive M12, PNP)",
    "module": "process",
    "material": "mixed (vendor unit; mass from datasheet or estimate)",
    "mass_kg": 0.02,
    "basis": "catalogue/estimate",
    "com": [
-    142.75000000000003,
-    -46.00000000000001,
-    -110.00000000000001
+    142.5,
+    -30.0,
+    -43.00000000000001
    ]
   },
   {
@@ -2328,6 +2316,18 @@
    ]
   },
   {
+   "part": "Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.016,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    143.28948070437121,
+    -58.485957236654315,
+    -42.99999999999997
+   ]
+  },
+  {
    "part": "Gland-plate screws M50, M4 x 20 316, into the welded collar (6 x McMaster 92290A168)",
    "module": "process",
    "material": "316L stainless",
@@ -2349,6 +2349,18 @@
     -1.1428571430405863,
     113.00802151152972,
     22.142857142810577
+   ]
+  },
+  {
+   "part": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.016,
+   "basis": "catalogue/estimate",
+   "com": [
+    101.49999999993354,
+    6.499999998914495,
+    -23.760687085284466
    ]
   },
   {
@@ -2460,15 +2472,15 @@
    ]
   },
   {
-   "part": "Overflow-jar sensor bracket (6061, 6 mm, on the front-right leg)",
+   "part": "Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped \u00d85 bore under the right shaft)",
    "module": "process",
    "material": "6061-T6 aluminium",
    "mass_kg": 0.012,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    144.06981849165274,
-    -65.10410014151037,
-    -109.99999999999997
+    140.09170322565095,
+    -114.00000000000001,
+    -46.848979564852044
    ]
   },
   {
@@ -2517,6 +2529,30 @@
     164.19074124171829,
     71.99999999998798,
     40.00000000003518
+   ]
+  },
+  {
+   "part": "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+   "module": "process",
+   "material": "bearing / alloy steel",
+   "mass_kg": 0.01,
+   "basis": "bearing / alloy steel x volume",
+   "com": [
+    101.5,
+    -62.00000000000001,
+    -50.00000000000001
+   ]
+  },
+  {
+   "part": "Overflow bin cam lobes, back (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+   "module": "process",
+   "material": "bearing / alloy steel",
+   "mass_kg": 0.01,
+   "basis": "bearing / alloy steel x volume",
+   "com": [
+    101.5,
+    73.0,
+    -50.00000000000001
    ]
   },
   {
@@ -2688,18 +2724,6 @@
    ]
   },
   {
-   "part": "Overflow-funnel screws, M4 x 12 316, counterbored (4 x McMaster 92290A148)",
-   "module": "process",
-   "material": "316L stainless",
-   "mass_kg": 0.008,
-   "basis": "catalogue/estimate",
-   "com": [
-    98.74999999994752,
-    -13.500000001080332,
-    -23.760687085284484
-   ]
-  },
-  {
    "part": "Door drive shaft (\u00d86 D-shaft keyed into the left balance crank's hub)",
    "module": "process",
    "material": "bearing / alloy steel",
@@ -2769,6 +2793,18 @@
     8.092367958678394e-11,
     -2.209897682839219e-11,
     160.99771784955615
+   ]
+  },
+  {
+   "part": "Overflow bin cam crank, right (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the right shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.005,
+   "basis": "304 stainless x volume",
+   "com": [
+    110.3002716613941,
+    -154.75988117064497,
+    -51.499999999999496
    ]
   },
   {
@@ -2856,15 +2892,27 @@
    ]
   },
   {
-   "part": "Jar-sensor bracket screws, M4 x 10 316, into the front-right leg (2 x McMaster 92290A144)",
+   "part": "Bin-sensor bracket screws, M4 x 10 316, into the front-right leg (2 x McMaster 92290A144)",
    "module": "process",
    "material": "316L stainless",
    "mass_kg": 0.004,
    "basis": "catalogue/estimate",
    "com": [
-    149.99999999999253,
-    -70.39896008484962,
-    -110.0000000000201
+    149.99999999999255,
+    -70.39896008484958,
+    -43.000000000019995
+   ]
+  },
+  {
+   "part": "Bin-shaft front support screws, M4 x 12 316, into the front-right leg (2 x McMaster 92290A148)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.004,
+   "basis": "catalogue/estimate",
+   "com": [
+    146.99999999999298,
+    -114.7606870852847,
+    -48.499999999984404
    ]
   },
   {
@@ -2913,6 +2961,18 @@
     -1.666666666666688,
     -90.00000000000001,
     -16.999999999999996
+   ]
+  },
+  {
+   "part": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.003,
+   "basis": "catalogue/estimate",
+   "com": [
+    101.49999999999991,
+    6.500000000000014,
+    -17.0
    ]
   },
   {
@@ -2973,6 +3033,42 @@
     3.8855693911620425e-15,
     3.7301466155155605e-16,
     -28.0
+   ]
+  },
+  {
+   "part": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
+   "module": "process",
+   "material": "FKM (Viton) 75A",
+   "mass_kg": 0.002,
+   "basis": "FKM (Viton) 75A x volume",
+   "com": [
+    101.50000000000004,
+    6.0000000000000275,
+    -20.66000000000001
+   ]
+  },
+  {
+   "part": "Overflow bin crank grip, left (acetal, \u00d88 x 14, turns on the crank's pin; kept by a push-on ring)",
+   "module": "process",
+   "material": "mixed (vendor unit; mass from datasheet or estimate)",
+   "mass_kg": 0.002,
+   "basis": "catalogue/estimate",
+   "com": [
+    96.00000000000003,
+    -120.99999999999997,
+    -51.49999999999999
+   ]
+  },
+  {
+   "part": "Overflow bin crank grip, right (acetal, \u00d88 x 14, turns on the crank's pin; kept by a push-on ring)",
+   "module": "process",
+   "material": "mixed (vendor unit; mass from datasheet or estimate)",
+   "mass_kg": 0.002,
+   "basis": "catalogue/estimate",
+   "com": [
+    107.0,
+    -160.50000000000003,
+    -51.49999999999999
    ]
   },
   {
@@ -3084,18 +3180,6 @@
    ]
   },
   {
-   "part": "Overflow-funnel helical inserts, M4 x 6 18-8, in the floor (4 x McMaster 91732A656)",
-   "module": "process",
-   "material": "304 stainless",
-   "mass_kg": 0.002,
-   "basis": "catalogue/estimate",
-   "com": [
-    98.75000000000006,
-    -13.500000000000021,
-    -17.00000000000001
-   ]
-  },
-  {
    "part": "Bearing-cap helical inserts, M4 x 6 18-8, in the right wall (4 x McMaster 91732A656)",
    "module": "process",
    "material": "304 stainless",
@@ -3168,15 +3252,27 @@
    ]
   },
   {
-   "part": "Overflow funnel O-ring (FKM 75A 2-042, face seal under the floor)",
+   "part": "Overflow bin shaft retaining rings (2 x E-style, DIN 6799-4, behind the rails' back ends: the bin's stop)",
    "module": "process",
-   "material": "FKM (Viton) 75A",
+   "material": "bearing / alloy steel",
    "mass_kg": 0.001,
-   "basis": "FKM (Viton) 75A x volume",
+   "basis": "bearing / alloy steel x volume",
    "com": [
-    99.99999999999994,
-    -4.106685694935473e-15,
-    -20.65999999999997
+    101.5,
+    78.85,
+    -51.49999999999999
+   ]
+  },
+  {
+   "part": "Overflow bin cam crank, left (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the left shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.001,
+   "basis": "304 stainless x volume",
+   "com": [
+    83.39680156363553,
+    -109.13090467599342,
+    -51.043000170011766
    ]
   },
   {

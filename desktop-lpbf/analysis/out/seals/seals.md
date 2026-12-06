@@ -16,9 +16,9 @@ Model: `cad/lpbf_low.build('M50', 'M')`. All forces in N, leaks in std cc/s (scc
 | Metering-roller shaft: Ferrotec SSL-005-NN magnetic-fluid feedthrough, M8 x 1 nose, 2-012 FKM shoulder O-ring | its nut | feedthrough envelope, coupling, stepper moved back | **OK** | price not published; split of the 65.5 mm length assumed |
 | Recoater screw, left wall: Ferrotec SFL-006-NN magnetic-fluid feedthrough on a 9 mm spacer ring (2 x 2-024) | its flange screws | feedthrough, spacer, 2 rings, clamp coupling in the wall bore, motor moved out | **OK** | price not published; bearing load rating to be checked against the screw's axial load |
 | Recoater screw, right wall: blind bearing cap with a 2-020 FKM face O-ring | 4 x M4 | cap, groove, ring, screws | **OK** |  |
-| KF-25 vacuum port: stub welded into a 304 adapter plate, 2-024 FKM face O-ring on the 6061 wall | 4 x M5 | plate, groove, ring, screws | **OK** | other KF stubs are welded to 316L parts (plenums, funnel) or machined in 6061 (side reservoir port) |
+| KF-25 vacuum port: stub welded into a 304 adapter plate, 2-024 FKM face O-ring on the 6061 wall | 4 x M5 | plate, groove, ring, screws | **OK** | other KF stubs are welded to 316L parts (plenums) or machined in 6061 (side reservoir port) |
 | Inlet (back wall) and outlet (under the floor) plenums, 316L on 6061: 2-044 FKM face O-rings | 9 x M4 and 6 x M4 (counterbored) | bolting flanges, grooves, rings, screws | **OK** | never welded (dissimilar metals) |
-| Overflow funnel block (316L) under the floor: 2-042 FKM face O-ring | 4 x M4 (counterbored) | groove, ring, screws | **OK** |  |
+| Overflow bin (316L) on the floor's underside: 2-047 FKM face O-ring in the bin's own flange | four eccentric lobes on two cam shafts (3 mm lift) | groove, ring, lobes, shafts, cranks, brackets | **CHECK** | seal load and cam torque by hand calculation (analysis/out/mech/overflow_bin.md: 332-889 N, 0.15-1.05 N m per shaft); the brackets are shimmed at assembly; no detent holds the cranks and no sensor tells clamped from released; leak-check on the bench |
 | Argon in, O2 sample, pressure transducer, relief valve: SAE J1926 -4 (7/16-20) O-ring-boss ports, AS568-904 FKM | straight thread | ports (thread, 12 deg O-ring chamfer, Ø4 drilling); stems of the transducer and valve | **OK** | fittings McMaster 5182K862; transducer and relief valve must be ordered with SAE-4 male ends (not confirmed) |
 | Through-beam fibre heads: M6 threaded heads into tapped holes, 2-010 FKM face O-rings | thread | tapped holes, grooves, rings, heads | **CHECK** | a fibre head with an M6 body and a sealing flange is not yet chosen |
 | Camera: adapter to lid 2-022, Ø1 in. window on 2-017 + 1 mm FKM flat ring under a screwed retaining ring | screws (not drawn) | both grooves, rings, window, retaining ring; boss moved onto the line of sight | **OK** | the old Ø22 bore broke through the boss wall: fixed |
@@ -39,7 +39,7 @@ Stretch is the ring's ID onto the groove's inner wall (face), the groove root (r
 | spigot | module spigot in the floor port | 2-238 (9464K365) | 3.53 | 2.75 × 4.80 | 2.3 % | 21 (17–25) | 73 / 79 / 81 at 60 °C | OK |
 | gland_plate_M50 | gland plate on the welded collar (M50) | 2-034 (9464K791) | 1.78 | 1.30 × 2.60 | 1.5 % | 26 (20–32) | 73 / 84 / 85 at 60 °C | **squeeze > 32 % at tolerance** |
 | rod_M50 | hollow rod through the gland plate (M50) | 2-114 (9464K982) | 2.62 | 2.06 × 3.60 | 2.2 % | 21 (16–25) | 71 / 78 / 82 at 110 °C | OK |
-| overflow_funnel | overflow funnel block (316L) under the floor | 2-042 (9464K849) | 1.78 | 1.32 × 2.30 | 2.0 % | 25 (19–31) | 81 / 93 / 94 at 50 °C | **fill > 90 % at worst tolerance, warm** |
+| overflow_bin | overflow bin (316L) on the floor's underside (6061), lifted by four cam lobes | 2-047 (not confirmed) | 1.78 | 1.32 × 2.30 | 0.3 % | 26 (19–31) | 82 / 94 / 96 at 50 °C | **fill > 90 % at worst tolerance, warm** |
 | floor | chamber floor plate on the frame (18 x M4) | cord | 3.53 | 2.65 × 4.60 | 0.0 % | 25 (21–28) | 80 / 88 / 89 at 60 °C | OK |
 | inlet_plenum | inlet plenum (316L) on the back wall (6061) | 2-044 (9464K865) | 1.78 | 1.32 × 2.30 | 2.0 % | 25 (19–31) | 81 / 93 / 94 at 45 °C | **fill > 90 % at worst tolerance, warm** |
 | outlet_plenum | outlet plenum (316L) under the floor (6061) | 2-044 (9464K865) | 1.78 | 1.32 × 2.30 | 2.0 % | 25 (19–31) | 81 / 93 / 94 at 45 °C | **fill > 90 % at worst tolerance, warm** |
@@ -87,7 +87,7 @@ Arrhenius temperature scaling with E_a = 37 kJ/mol (Parker's He pair; the N₂ p
 | spigot (2-238) | 56 | 4.52e-07 | 4.07e-06 |
 | gland_plate_M50 (2-034) | 60 | 2.62e-07 | 2.36e-06 |
 | rod_M50 (2-114) | 117 | 6.44e-07 | 5.81e-06 |
-| overflow_funnel (2-042) | 50 | 2.64e-07 | 2.38e-06 |
+| overflow_bin (2-047) | 50 | 3.59e-07 | 3.23e-06 |
 | floor (cord) | 60 | 1.41e-06 | 1.27e-05 |
 | inlet_plenum (2-044) | 45 | 2.45e-07 | 2.20e-06 |
 | outlet_plenum (2-044) | 45 | 2.45e-07 | 2.20e-06 |
@@ -106,14 +106,14 @@ Arrhenius temperature scaling with E_a = 37 kJ/mol (Parker's He pair; the N₂ p
 | SAE-4 port O-rings (4 x 3-904) | 45 | 8.97e-08 | 8.08e-07 |
 | door (cord) | 45 | 5.26e-07 | 4.73e-06 |
 | KF-25 (7) + KF-40 (2) + KF-16 (1) centering rings | 35 | 4.49e-07 | 4.05e-06 |
-| **Total** | | **6.98e-06** | **6.29e-05** |
+| **Total** | | **7.08e-06** | **6.38e-05** |
 
 Gas envelope 11.3 L (chamber 6.4, hoses 1.5, filter housing 2.3, plenums and blower 1.1).
-Permeation alone adds **2.18 ppm O₂/h** and 19.62 ppm H₂O/h with no make-up flow.
+Permeation alone adds **2.21 ppm O₂/h** and 19.89 ppm H₂O/h with no make-up flow.
 Outgassing of 4605 cm² of bare Al and 18 cm² of exposed FKM after ~1 h: 3.68e-05 + 2.34e-05 mbar·L/s, **19 ppm H₂O/h**, falling roughly as 1/t.
 150 g of powder holding 150 ppm (new, Karl Fischer [11]) to 300 ppm water by mass carries 22–45 mg: **2474–4948 ppmv** in the loop if a 200 °C plate drives it off.
 
-Make-up argon to hold the targets at steady state: 46.5 sccm for 10 ppm O₂ against permeation; 58 sccm for a −40 °C dew point against wall and seal outgassing.
+Make-up argon to hold the targets at steady state: 47.2 sccm for 10 ppm O₂ against permeation; 59 sccm for a −40 °C dew point against wall and seal outgassing.
 
 Other leak sources (air at 1 atm, mbar·L/s; vendor-typical ranges):
 
@@ -142,10 +142,10 @@ Pump 4396K21: 1.42 L/s displacement; through two KF-25 bellows S_eff = 1.42 L/s 
 |---|---|---|---|---|
 | reservoir L (56 mm of powder) | 56 | 0.59 | 0.19 | 16 |
 | build cylinder, end of build (40 mm) | 40 | 0.42 | 0.14 | 11 |
-| overflow jar (47 mm, full to its joint) | 47 | 0.50 | 0.16 | 13 |
+| overflow bin (85 mm at its front end, full to its mouth) | 85 | 0.90 | 0.29 | 24 |
 | reservoir M (40 mm) | 40 | 0.42 | 0.14 | 11 |
 
-**Soft pump:** the deepest bed (reservoir L (56 mm of powder)) needs τ ≥ 16 s, i.e. ≤ 0.72 L/s (43 std L/min) until ~100 mbar: a metering valve of Cv ≥ 0.22 beside the main valve. Pump-down then takes ~1.2 min to 1 mbar. metering valve with Cv >= this in parallel with the KF-25 valve; open the main valve below ~100 mbar. Back-fill through the same limit (the flowmeter-regulator 78595A5 set <= 25 L/min) and a sintered diffuser.
+**Soft pump:** the deepest bed (overflow bin (85 mm at its front end, full to its mouth)) needs τ ≥ 24 s, i.e. ≤ 0.47 L/s (28 std L/min) until ~100 mbar: a metering valve of Cv ≥ 0.15 beside the main valve. Pump-down then takes ~1.5 min to 1 mbar. metering valve with Cv >= this in parallel with the KF-25 valve; open the main valve below ~100 mbar. Back-fill through the same limit (the flowmeter-regulator 78595A5 set <= 25 L/min) and a sintered diffuser.
 
 
 Reservoir before the dock seal and lid seal were drawn (open to the room through the powder column): at +20 mbar, **299 sccm of argon leaves through the powder** at 8.9 mm/s superficial velocity, against a minimum fluidization velocity of 2.8 mm/s. Pumping down, room air comes in at ~9431 sccm.

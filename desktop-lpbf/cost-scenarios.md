@@ -1,23 +1,25 @@
-# What the machine costs with used parts, and with cheaper same-spec parts (recomputed 2026-12-05)
+# What the machine costs with used parts, and with cheaper same-spec parts (recomputed 2026-12-05; totals again on 2026-12-06)
 
 For [issue #260](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260) and PR 266. Sterling asked what the
 machine costs if we buy used parts, and if we swap McMaster and similar catalogue parts for cheaper, not
 lower-quality, equivalents from other sources. This note was first written on 2026-11-20, on a 40-line BOM of
 $39,440–112,978. On 2026-12-05 it was recomputed on today's 66-line BOM, after every used listing was read again
-(17:50 to 18:45 UTC; eBay through a lab Pi on the BYU network). Nothing was bought and no seller was contacted.
+(17:50 to 18:45 UTC; eBay through a lab Pi on the BYU network). On 2026-12-06 the totals were recomputed on the 67-line BOM that
+the powder recovery work left ([`powder-recovery.md`](powder-recovery.md)); no listing was read again that day. Nothing was bought
+and no seller was contacted.
 
-**BOM total today (2026-12-05): $87,370 – $174,707** ([`bom.csv`](bom.csv), 66 lines; the door balance of decisions.md item 11, decided later the same day, added $80–200 to G1). The low end takes the cheapest
+**BOM total today (2026-12-06): $88,256 – $177,860** ([`bom.csv`](bom.csv), 67 lines; it was $87,370 – $174,707 in 66 lines on 2026-12-05. The overflow bin on its cam shafts, two brush cartridges and the powder transfer kit added $886–3,153, all estimates with no used or cheaper option listed here). The low end takes the cheapest
 listed option on every line and the high end the premium one. [`cost/cost_scenarios.py`](cost/cost_scenarios.py)
 recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/used-options.csv) (39 listings) and
 [`cost/cheaper-equivalents.csv`](cost/cheaper-equivalents.csv) (128 rows).
 
 ## Short answer
 
-- **At the design's spec, the machine is $124.6k all new and $81.1k–86.8k with used majors.** The difference, $38–44k,
+- **At the design's spec, the machine is $125.5k all new and $82.0k–87.6k with used majors.** The difference, $38–44k,
   is almost all the CW optics chain (laser, collimator, scan head, lens, scan card): $42.3k new and $5.8k–11.5k used.
-  With cheaper catalogue parts as well it is $77.8k–83.4k.
-- **Across the BOM's whole range, used parts take $87,370–174,707 to $78,643–130,561.** Cheaper same-spec catalogue
-  parts take it to $83,865–169,147. Both together: **$75,340–125,202**.
+  With cheaper catalog parts as well it is $78.7k–84.3k.
+- **Across the BOM's whole range, used parts take $88,256–177,860 to $79,530–133,715.** Cheaper same-spec catalog
+  parts take it to $84,757–172,305. Both together: **$76,232–128,361**.
 - **All 13 used picks are still listed after 16 days.** Seven of the 63 listings changed price, all of them down, three
   of them picks: the dry scroll pump ($1,149.99 to $1,000), a lens ($599.99 to $539.99) and a dew-point transmitter
   ($1,100 to $800). One listing sold, one is out of stock, two pages are gone and one would not load; none of those is
@@ -26,25 +28,25 @@ recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/use
   with 30-day returns and the seller paying return shipping, against IPG's ~$23k quote and 10–12 weeks.
 - **Two things to settle before buying the used chain as picked** (§1.3): both used lenses are f = 254 mm and the model
   now draws f = 160 mm; and the scan card has to match the scan head's interface (SL2-100 or XY2-100).
-- **The used saving at the high end barely moved while the BOM grew by $61k:** $41.1k on 11-20, $44.1k today. The lines
+- **The used saving at the high end barely moved while the BOM grew by $65k:** $41.1k on 11-20, $44.1k today. The lines
   added since (electrical, machining, zero-point clamps, the tray dock, the monitoring hardware) have no used option
   here. At the low end it grew from $2.8k to $8.7k, because the BOM's low end now names at-spec parts on four lines
   that have used listings (pump, dew point, power sensor, lens).
 - **Cheaper same-spec catalogue parts save $3.5k at the low end and $5.6k at the high end,** down from $5.3k and
-  $7.7k. 25 of the swaps counted on 11-20 no longer apply, because the BOM has since replaced the part they stood in
+  $7.7k. 27 of the swaps counted on 11-20 no longer apply, because the BOM has since replaced the part they stood in
   for (§2).
 - **Engraver testbed first: it still adds $7,500 whichever way the CW chain is bought** (§3).
 
 | Scenario | Low (USD) | High (USD) | vs baseline low | vs baseline high |
 |---|---:|---:|---:|---:|
-| Baseline, all new (bom.csv) | 87,370 | 174,707 | +0 | +0 |
-| Used majors | 78,643 | 130,561 | -8,727 | -44,145 |
-| Cheaper same-spec equivalents | 83,865 | 169,147 | -3,504 | -5,560 |
-| Both (used majors + cheaper equivalents) | 75,340 | 125,202 | -12,030 | -49,504 |
-| Engraver testbed first, phase 0 (baseline prices, CW chain deferred) | 89,770 | 134,852 | +2,400 | -39,855 |
-| Engraver testbed first, then the CW chain (baseline prices) | 94,870 | 182,207 | +7,500 | +7,500 |
-| Engraver testbed first, phase 0 (both prices, CW chain deferred) | 79,452 | 118,451 | -7,918 | -56,255 |
-| Engraver testbed first, then the CW chain (both prices) | 82,840 | 132,702 | -4,530 | -42,004 |
+| Baseline, all new (bom.csv) | 88,256 | 177,860 | +0 | +0 |
+| Used majors | 79,530 | 133,715 | -8,727 | -44,145 |
+| Cheaper same-spec equivalents | 84,757 | 172,305 | -3,499 | -5,555 |
+| Both (used majors + cheaper equivalents) | 76,232 | 128,361 | -12,025 | -49,499 |
+| Engraver testbed first, phase 0 (baseline prices, CW chain deferred) | 90,656 | 138,005 | +2,400 | -39,855 |
+| Engraver testbed first, then the CW chain (baseline prices) | 95,756 | 185,360 | +7,500 | +7,500 |
+| Engraver testbed first, phase 0 (both prices, CW chain deferred) | 80,343 | 121,610 | -7,913 | -56,250 |
+| Engraver testbed first, then the CW chain (both prices) | 83,732 | 135,861 | -4,525 | -41,999 |
 
 How the script combines them: each row of the two CSVs names the BOM component it replaces and what that component
 adds to the line's low and high totals. For each component and each end, the scenario takes the cheaper of the BOM's
@@ -53,10 +55,10 @@ the $60 open-source scan controller). The like-for-like comparison is the at-spe
 
 | Build (CW chain at spec, cheapest listed option on every other line) | CW chain (USD) | Machine total (USD) |
 |---|---:|---:|
-| All new (IPG quote, SCANLAB placeholders) | 42,321 | 124,591 |
-| All new chain + cheaper equivalents elsewhere | 42,321 | 121,086 |
-| Used CW chain + other used majors | 5,830–11,495 | 81,085–86,751 |
-| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 77,781–83,447 |
+| All new (IPG quote, SCANLAB placeholders) | 42,321 | 125,477 |
+| All new chain + cheaper equivalents elsewhere | 42,321 | 121,978 |
+| Used CW chain + other used majors | 5,830–11,495 | 81,971–87,637 |
+| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 78,673–84,339 |
 
 | CW chain line | New at spec (as drawn) | Used low pick | Used high pick |
 |---|---:|---:|---:|
@@ -229,9 +231,10 @@ showed its price and the spec is `yes` or `close`: 79 of the 128 rows.
 
 **What changed on 2026-12-05:**
 
-- **25 of the 79 counted rows are left out,** because the part they replace is no longer named in its BOM line. The
+- **27 of the 79 counted rows are left out,** because the part they replace is no longer named in its BOM line. The
   script now looks for each row's replaced part number in today's `bom.csv` and its side lists (`--dropped` lists the
-  25, with what each saved when it was read). The BOM has moved on in two ways:
+  27, with what each saved when it was read). Two of them went on 2026-12-06 with the overflow jar's KF-40 port: G7's
+  clamp and centering ring, whose MKS alternatives had saved $5.36. The BOM has moved on in two ways:
   - it took the suggestion: G9 is the Vaisala DMT143 the row proposed, the G7 Pirani estimate is a real $455 gauge,
     and C6's DIN rail is the AutomationDirect one;
   - it names a different part: S2 is an IDEC HS5L guard lock (not the Omron D4JL), S1 a Banner XS26-2 safety
@@ -239,15 +242,15 @@ showed its price and the spec is `yes` or `close`: 79 of the 128 rows.
     (not the McMaster ball screw and rails), G2 a dry scroll pump (not the 4396K21 rotary vane), and C4, C6 and L7
     have new parts.
 
-  Nine of the 25 saved nothing when they were read, because the alternative cost more than the part. G6's two rows
+  Nine of the 27 saved nothing when they were read, because the alternative cost more than the part. G6's two rows
   are among them: the BOM still has that analyzer, but names it by model and not by a part number the script can
   match, and the new ppm analyzers found cost more than it does.
 - **The 10 biggest alternatives were read again** (13 rows; `fetched_utc` is today's on those). Eight are unchanged.
   OnlineMetals' 0.063 in. 5052 sheet rose from $42.69 to $46.00, and the Robinair pump fell from $281.55 to $279.10
-  (its row is one of the 25). The other counted rows keep their 11-20 prices.
+  (its row is one of the 27). The other counted rows keep their 11-20 prices.
 - **S9 takes 7 sheets now, not 9.**
 
-54 rows on 52 components still count. They save $3,504 at the low end and $5,560 at the high end:
+52 rows on 50 components still count. They save $3,499 at the low end and $5,555 at the high end:
 
 | Line | Replaces | Alternative (vendor: part) | Now (USD) | Alt (USD) | Saving | Same spec? |
 |---|---|---|---:|---:|---:|---|

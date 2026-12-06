@@ -6,7 +6,7 @@ read back from the .frd. Units: mm, N, MPa, tonne (density 2.7e-9 t/mm3 for 6061
 
 Cases
   1 chamber (frame + floor plate, bonded on the O-ring lands) at full vacuum (interior suction + lid and door loads on their lands,
-    module / plenum / funnel loads under the floor); 1b the same with the lid, at full vacuum and at +20 mbar
+    module / plenum / overflow-bin loads under the floor); 1b the same with the lid, at full vacuum and at +20 mbar
   1f floor-plate bolted joint (Shigley: preload, joint constant, separation) and the floor O-ring gland (Parker)
   2 lid at vacuum (top-face pressure + covered openings carried round their flanges), on its sealing land
   3 drop-down door at vacuum, on its O-ring land; latch load at +50 mbar (analytic)
@@ -400,7 +400,7 @@ def chamber_loads(m, with_lid, scale=1.0):
     """Face sets and *DLOAD lines for the chamber (frame + floor plate, optionally + lid) at full vacuum, times `scale`
     (scale = -0.002 / P_ATM gives +20 mbar: every load is a pressure, so the linear model just reverses and shrinks).
     Vacuum: suction on the wetted faces; the lid (open-top case) and the door carried on their lands; the build module, the outlet
-    plenum and the overflow funnel close the port and the two slots from below, so their vacuum loads push up on the floor plate's
+    plenum and the overflow bin close the port and the two slots from below, so their vacuum loads push up on the floor plate's
     underside round each opening (the module's flange round the port; the flanges round the slots)."""
     ix, iy, cx, cy, fl, lz0, lz1 = P["ix"], P["iy"], P["cx"], P["cy"], P["floor"], P["lid_z0"], P["lid_z1"]
     e = E_TOL
@@ -413,10 +413,16 @@ def chamber_loads(m, with_lid, scale=1.0):
     r_c = lambda c, x, y: np.hypot(c[:, 0] - x, c[:, 1] - y)
     f_port = faces_on(m, bottom, lambda c: (r_c(c, 0, 0) >= P["port_d"] / 2) & (r_c(c, 0, 0) <= P["port_d"] / 2 + 14))
     y0o, y1o = M.MP.OUTLET_Y
-    f_out = faces_on(m, bottom, lambda c: (c[:, 0] >= -75) & (c[:, 0] <= 84) & (c[:, 1] >= y0o - 11) & (c[:, 1] <= y1o + 11)
+    f_out = faces_on(m, bottom, lambda c: (c[:, 0] >= -75) & (c[:, 0] <= 80) & (c[:, 1] >= y0o - 11) & (c[:, 1] <= y1o + 11)
                      & ~((np.abs(c[:, 0]) <= M.MP.OUTLET_HALF) & (c[:, 1] >= y0o) & (c[:, 1] <= y1o)))
-    f_ovf = faces_on(m, bottom, lambda c: (np.abs(c[:, 0] - 100) <= 22) & (np.abs(c[:, 1]) <= 59) & ~((c[:, 0] >= P["ovf_x0"]) & (c[:, 0] <= P["ovf_x1"]) & (np.abs(c[:, 1]) <= 52)))
-    F = dict(port=P_ATM * math.pi / 4 * P["port_d"] ** 2, outlet=P_ATM * 140.4 * 13.0, overflow=P_ATM * 23.0 * 110.1, door=P_ATM * a_door)
+    # since 2026-12-06 the slot's closure is the overflow bin (powder-recovery.md): its flange bears on the floor's underside round the
+    # slot (the mouth plus the 6 mm flange each side), and the atmosphere pushes it up over the area inside its 2-047 ring (49.5 cm2,
+    # analysis/out/mech/overflow_bin.md). Until then: a funnel block on a land of x 78..122, |y| <= 59, 23.0 x 110.1 mm2 inside its ring
+    B, (y0s, y1s) = M.BIN, M.MP.OVF_Y
+    fw = B["flange_w"]
+    f_ovf = faces_on(m, bottom, lambda c: (c[:, 0] >= B["x0"] - fw) & (c[:, 0] <= B["x1"] + fw) & (c[:, 1] >= B["y0"] - fw) & (c[:, 1] <= B["y1"] + fw)
+                     & ~((c[:, 0] >= P["ovf_x0"]) & (c[:, 0] <= P["ovf_x1"]) & (c[:, 1] >= y0s) & (c[:, 1] <= y1s)))
+    F = dict(port=P_ATM * math.pi / 4 * P["port_d"] ** 2, outlet=P_ATM * 140.4 * 13.0, overflow=P_ATM * 4950.0, door=P_ATM * a_door)
     loads = ("*DLOAD\n" + dload_lines(f_in, -P_ATM * scale) + dload_lines(f_door, scale * F["door"] / f_door["area"].sum())
              + dload_lines(f_port, scale * F["port"] / f_port["area"].sum()) + dload_lines(f_out, scale * F["outlet"] / f_out["area"].sum())
              + dload_lines(f_ovf, scale * F["overflow"] / f_ovf["area"].sum()))
@@ -486,7 +492,7 @@ def case1(parts, R):
     sa = sm = vmax / 2
     r = dict(case="1 chamber: frame + floor plate (bonded across the floor joint), open top, full vacuum", material=AL["label"],
              load=(f"-{P_ATM:.4f} MPa on {ex['f_in']['area'].sum() / 100:.0f} cm2 of wetted faces; lid {F['lid']:.0f} N on the top land; door {F['door']:.0f} N "
-                   f"on its land; module {F['port']:.0f} N, outlet plenum {F['outlet']:.0f} N and funnel {F['overflow']:.0f} N up on the floor plate round their openings; "
+                   f"on its land; module {F['port']:.0f} N, outlet plenum {F['outlet']:.0f} N and overflow bin {F['overflow']:.0f} N up on the floor plate round their openings; "
                    "4 leg pads under the floor plate fixed"),
              nodes=len(m["ntags"]), elements=len(m["tets"]), vm_max=vmax, vm_max_at=m["xyz"][i].tolist(), vm_p995=p995,
              u_max=float(np.linalg.norm(U, axis=1).max()), u_max_at=m["xyz"][int(np.argmax(np.linalg.norm(U, axis=1)))].tolist(),
@@ -530,7 +536,7 @@ def case1b(parts, R):
         print(f"  case 1b {tag}: vm max {vmax:.2f} MPa at {loc_text(m['xyz'][i])}, p99.5 {p995:.2f}, u max {out[tag]['u_max'] * 1000:.2f} um; joint sz {out[tag]['floor_joint_sz']}")
     v = out["vacuum"]
     r = dict(case="1b chamber: frame + floor plate + lid bonded, full vacuum and +20 mbar", material=AL["label"],
-             load="vacuum: suction inside incl. the lid underside, door on its land, window/dose/camera covers round their flanges, module/plenum/funnel loads under the floor; "
+             load="vacuum: suction inside incl. the lid underside, door on its land, window/dose/camera covers round their flanges, module/plenum/overflow-bin loads under the floor; "
                   "+20 mbar: the same loads reversed and scaled by 0.002/0.101325 (linear); 4 leg pads fixed",
              nodes=len(m["ntags"]), elements=len(m["tets"]), **v, plus20mbar=out["plus20mbar"])
     r["criterion"] = "as case 1"
@@ -954,7 +960,7 @@ def write_md(R):
     if "1" in R:
         r = R["1"]
         jz = r.get("floor_joint_sz") or {}
-        L.append(f"| 1 Chamber: frame + floor plate (bonded across the floor joint), open top, full vacuum, {BUILT} | {r['material']} | 1 atm net + lid {P_ATM * 2 * (P['ix'] + 3 + P.get('gland_w', 4.0) / 2) * 2 * (P['iy'] + 3 + P.get('gland_w', 4.0) / 2) / 1000:.1f} kN + door {P_ATM * 232 * 104 / 1000:.1f} kN + module/plenum/funnel 1.2 kN under the floor | "
+        L.append(f"| 1 Chamber: frame + floor plate (bonded across the floor joint), open top, full vacuum, {BUILT} | {r['material']} | 1 atm net + lid {P_ATM * 2 * (P['ix'] + 3 + P.get('gland_w', 4.0) / 2) * 2 * (P['iy'] + 3 + P.get('gland_w', 4.0) / 2) / 1000:.1f} kN + door {P_ATM * 232 * 104 / 1000:.1f} kN + module/plenum/overflow bin 1.4 kN under the floor | "
                  f"{r['vm_max']:.1f} at {loc_text(r['vm_max_at'])}; 99.5 %: {r['vm_p995']:.1f} | {r['u_max'] * 1000:.1f} µm; door land Δy {r['door_land_uy_range'] * 1000:.1f} µm, lid land Δz {r['lid_land_uz_range'] * 1000:.1f} µm; floor-joint σz {jz.get('min', 0):.2f}..{jz.get('max', 0):.2f} MPa | "
                  f"SF ≥ 2 yield, Goodman ≥ 2 | SF {r['sf_yield']:.1f} yield, {r['sf_haz']:.1f} vs welded HAZ (110 MPa), Goodman {r['sf_fatigue_goodman']:.1f}: {'pass' if r['pass'] else 'FAIL'} |")
     if "1b" in R:

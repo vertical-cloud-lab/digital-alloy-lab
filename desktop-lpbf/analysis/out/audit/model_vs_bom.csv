@@ -9,7 +9,7 @@ part,module,material,mass_kg,kind,model_bom_tag,model_mcm,part_numbers,bom_line,
 Scan + laser controller PC (2U),rack,mixed (vendor unit; mass from datasheet or estimate),8.0,bought,C1,,,,,,missing from BOM,C1 is the RTC6 card; no 2U PC is chosen; model tag C1 does not cover it
 "DIN-rail drawer: 24 V supply, safety relay, ClearCore, Pi 5 (4U: the safety controller stands 129 mm off its rail)",rack,mixed (vendor unit; mass from datasheet or estimate),9.0,bought,C3,,,C6,,,generic,"contents in C3, C4, S1, C2"
 Rack side panels (vented),rack,6061-T6 aluminium,3.628,custom (sheet),S9,,,S9,,,custom,vented sheet panels
-"Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",process,6061-T6 aluminium,1.124,custom (machined),G1,,,G1,,,custom,
+"Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",process,6061-T6 aluminium,1.123,custom (machined),G1,,,G1,,,custom,
 Z mounting flange (bolted under the floor),process,6061-T6 aluminium,0.115,custom (machined),M3,,,M3,,,custom,
 "Z actuator body (KR-class U-rail, 2 mm lead, 100 mm stroke class)",process,bearing / alloy steel,1.4,bought,M3,ACT_Z,KR2602A-0110-0-01A0,M3,audit-prices.csv:M3,883.0,real part priced,the carriage is part of the actuator
 Z bracket + fold-back belt housing (2:1),process,6061-T6 aluminium,1.132,custom (machined),M3,,,M3,,,custom,
@@ -38,13 +38,20 @@ Bore seal M50 (aramid felt + carbon-filled PTFE scraper),process,aramid felt,0.0
 "Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front",process,316L stainless,0.234,custom (machined),H1,,,B1,,,custom,
 "Rod end M50 feedthroughs, welded in (3 x Solid Sealing FA11631 Chromel + 3 x FA11632 Alumel single-lead type K, Ø6.27 x 38 sleeves; 1 x FA10443 4-pin 16 A Cu, Ø12.62 x 24 sleeve)",process,316L stainless,0.06,bought,H1,FA11631/FA11632/FA10443,FA10443 FA11631 FA11631/FA11632/FA10443 FA11632,H1,electrical-bom.csv:E6-01 electrical-bom.csv:E6-02 electrical-bom.csv:E6-03,44.0,inconsistent,3 x FA11631 + 3 x FA11632 single-lead type K and 1 x FA10443 4-pin power per module: electrical-bom.csv E6-01..03; bom.csv H1's spec still says 'potted cable exit'; its candidate column and the model have the weld-in rod end (electrical.md 13.3)
 "Striker disc M50 (416 stainless, on the pot magnet)",process,bearing / alloy steel,0.018,custom (machined),B2,,89095K23,B2,options-mcmaster.csv:B2,17.35,custom,
-"Overflow funnel block (316L, bolted, FKM face O-ring)",process,316L stainless,0.751,custom (machined),M4,,,M4,,,custom,
-"Overflow funnel O-ring (FKM 75A 2-042, face seal under the floor)",process,FKM (Viton) 75A,0.001,bought,M4,,2-042,G8,seal-parts.csv:row9,10.26,real part priced,
-"Overflow port (KF-40, weld stub to 40 mm)",process,304 stainless,0.107,bought,G7,KF40_WELD,5786N25,G7,mcmaster-parts.csv:G7 vendor-parts.csv:row8,17.31,real part priced,KF-40 weld stub cut to 42 mm (round 5)
-"Overflow jar (KF-40 flange on a 2.5 in. 316L cup, 47 mm, ~104 cm3, welded bottom)",process,304 stainless,0.213,custom (machined),M4,KF40_NIPPLE,4518K42,M4,audit-prices.csv:M4,32.77,custom,KF-40 flange (4518K42 half nipple cut to 6 mm) welded into a 316L cup (rounds 5-6); not in machining/hours.csv
-"Overflow clamp (KF-40 toggle, MKS 100318805; lever to the front)",process,6061-T6 aluminium,0.148,bought,G7,KF40_TOGGLE,100318805,G7,robot-tooling.csv:RA11 vendor-lookups.csv:row38,23.34,real part priced,MKS 100318805 KF-40 toggle clamp (round 5)
-"Overflow-jar present sensor (inductive M12, PNP)",process,mixed (vendor unit; mass from datasheet or estimate),0.02,bought,A1,,PAM-AP-1H,A1,options-vendors.csv:A1,12.5,real part priced,
-"Overflow-jar sensor bracket (6061, 6 mm, on the front-right leg)",process,6061-T6 aluminium,0.012,custom (machined),A1,,,A1,,,custom,
+"Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",process,316L stainless,0.49,custom (sheet),M4,,,M4,,,custom,welded from 1.5 mm 316L sheet with a machined flange and Nitronic 60 rails; one per alloy
+"Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",process,FKM (Viton) 75A,0.002,bought,M4,,2-047,M4,seal-parts.csv:row10,,generic,AS568-047 FKM 75A: no part number chosen
+"Overflow bin cam shafts (2 x 17-4 PH H1025, Ø5: the left one 193 long, the right one 232; the dropped bin slides out over them)",process,304 stainless,0.067,custom (machined),M4,,,M4,,,custom,"17-4 PH H1025: turned, the cranks welded on; not in machining/hours.csv"
+"Overflow bin shaft retaining rings (2 x E-style, DIN 6799-4, behind the rails' back ends: the bin's stop)",process,bearing / alloy steel,0.001,bought,M4,,,M4,,,generic,E-style rings (DIN 6799) for a Ø5 shaft: no part number chosen
+"Overflow bin cam crank, left (17-4 PH, Ø5: a 15 mm arm and a 16 mm pin welded to the left shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",process,304 stainless,0.001,custom (machined),M4,,,M4,,,custom,"17-4 PH H1025: turned, the cranks welded on; not in machining/hours.csv"
+"Overflow bin crank grip, left (acetal, Ø8 x 14, turns on the crank's pin; kept by a push-on ring)",process,mixed (vendor unit; mass from datasheet or estimate),0.002,custom (machined),M4,,,M4,,,custom,"acetal, turned; not in machining/hours.csv"
+"Overflow bin cam crank, right (17-4 PH, Ø5: a 15 mm arm and a 16 mm pin welded to the right shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",process,304 stainless,0.005,custom (machined),M4,,,M4,,,custom,"17-4 PH H1025: turned, the cranks welded on; not in machining/hours.csv"
+"Overflow bin crank grip, right (acetal, Ø8 x 14, turns on the crank's pin; kept by a push-on ring)",process,mixed (vendor unit; mass from datasheet or estimate),0.002,custom (machined),M4,,,M4,,,custom,"acetal, turned; not in machining/hours.csv"
+"Overflow bin cam lobes, front (2 x 17-4 PH, Ø10 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",process,bearing / alloy steel,0.01,custom (machined),M4,,,M4,,,custom,"17-4 PH H1025: turned, the cranks welded on; not in machining/hours.csv"
+"Overflow bin cam lobes, back (2 x 17-4 PH, Ø10 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",process,bearing / alloy steel,0.01,custom (machined),M4,,,M4,,,custom,"17-4 PH H1025: turned, the cranks welded on; not in machining/hours.csv"
+"Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)",process,6061-T6 aluminium,0.041,custom (machined),M4,,,M4,,,custom,6061 shop parts; X1 carries their hours under the old funnel block's 5.0 h; not in machining/hours.csv
+"Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped Ø5 bore under the right shaft)",process,6061-T6 aluminium,0.012,custom (machined),M4,,,M4,,,custom,6061 shop parts; X1 carries their hours under the old funnel block's 5.0 h; not in machining/hours.csv
+"Overflow-bin present sensor (inductive M12, PNP)",process,mixed (vendor unit; mass from datasheet or estimate),0.02,bought,A1,,PAM-AP-1H,A1,options-vendors.csv:A1,12.5,real part priced,
+"Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)",process,6061-T6 aluminium,0.016,custom (machined),A1,,,A1,,,custom,not in machining/hours.csv
 "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: Ø88 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",process,bearing / alloy steel,2.0,bought,B3,SCHUNK 1460874,1460874 SCHUNK 1460874,B3,robot-tooling.csv:RA10,2680.0,real part priced,"SCHUNK NSE-HT mini 88-20 V1 (round 6, B3)"
 "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",process,6061-T6 aluminium,0.337,custom (machined),B3,,,B3,,,custom,
 "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",process,6061-T6 aluminium,0.163,custom (machined),B3,,,B3,,,custom,
@@ -52,14 +59,14 @@ Bore seal M50 (aramid felt + carbon-filled PTFE scraper),process,aramid felt,0.0
 Zero-point push-in fittings (2 x M5 elbow on the modules' release ports),process,mixed (vendor unit; mass from datasheet or estimate),0.02,bought,B4,,,B4,,,generic,
 "Zero-point release-air line (Ø4 tube, valve to a union Y to each module)",process,mixed (vendor unit; mass from datasheet or estimate),0.03,bought,B4,,,B4,,,generic,
 "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",process,6061-T6 aluminium,4.273,custom (machined),G1,PLATE_CHAMBER,,G1,,,custom,
-"Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",process,6061-T6 aluminium,3.005,custom (machined),G1,PLATE_CHAMBER,,G1,,,custom,
+"Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",process,6061-T6 aluminium,2.961,custom (machined),G1,PLATE_CHAMBER,,G1,,,custom,
 "Floor O-ring (FKM 75A, 3.53 mm cord, vulcanized splice, 25 % squeeze; face seal in the floor plate's pad)",process,FKM (Viton) 75A,0.017,bought,G8,ORING_CORD,96515K127,G8,audit-prices.csv:G8 vendor-lookups.csv:row37,2.64,real part priced,
 "Lid O-ring (FKM 75A, 3.53 mm cord, 25 % squeeze)",process,FKM (Viton) 75A,0.017,bought,G8,ORING_CORD,96515K127,G8,audit-prices.csv:G8 vendor-lookups.csv:row37,2.64,real part priced,
 "Cross-flow inlet plenum + nozzle (316L, bolted flange)",process,316L stainless,0.599,custom (sheet),G4,,,G1,,,custom,"model tag G4 (blower), which does not cost them"
-"Inlet plenum O-ring (FKM 75A 2-044, face seal on the back wall)",process,FKM (Viton) 75A,0.002,bought,G8,,2-044,G8,seal-parts.csv:row10,11.19,real part priced,
+"Inlet plenum O-ring (FKM 75A 2-044, face seal on the back wall)",process,FKM (Viton) 75A,0.002,bought,G8,,2-044,G8,seal-parts.csv:row11,11.19,real part priced,
 Inlet plenum port (KF-25),process,304 stainless,0.046,bought,G7,KF25_WELD,5786N23,G7,mcmaster-parts.csv:G7 vendor-parts.csv:row7,13.65,real part priced,
-"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)",process,316L stainless,0.551,custom (sheet),G4,,,G1,,,custom,"model tag G4 (blower), which does not cost them"
-"Outlet plenum O-ring (FKM 75A 2-044, face seal under the floor)",process,FKM (Viton) 75A,0.002,bought,G8,,2-044,G8,seal-parts.csv:row10,11.19,real part priced,
+"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)",process,316L stainless,0.536,custom (sheet),G4,,,G1,,,custom,"model tag G4 (blower), which does not cost them"
+"Outlet plenum O-ring (FKM 75A 2-044, face seal under the floor)",process,FKM (Viton) 75A,0.002,bought,G8,,2-044,G8,seal-parts.csv:row11,11.19,real part priced,
 Outlet plenum port (KF-25),process,304 stainless,0.046,bought,G7,KF25_WELD,5786N23,G7,mcmaster-parts.csv:G7 vendor-parts.csv:row7,13.65,real part priced,
 "Vacuum port (KF-25, stub welded into the adapter plate)",process,304 stainless,0.03,bought,G7,KF25_WELD,5786N23,G7,mcmaster-parts.csv:G7 vendor-parts.csv:row7,13.65,real part priced,
 "Vacuum port adapter plate (304, 8 mm, FKM face O-ring)",process,304 stainless,0.167,custom (machined),G7,,,G1,,,custom,machined 304; not in analysis/out/machining/hours.csv
@@ -72,7 +79,7 @@ Vacuum port adapter O-ring (FKM 75A 2-024),process,FKM (Viton) 75A,0.001,bought,
 "Lift-out wall liner, back lower left (0.5 mm 316L, behind the ball screw, spring clips)",process,316L stainless,0.008,custom (machined),A2,,2317K278,A2,options-mcmaster.csv:A2,36.88,custom,not in machining/hours.csv
 "Lift-out wall liner, back lower right (0.5 mm 316L, behind the ball screw, spring clips)",process,316L stainless,0.008,custom (machined),A2,,2317K278,A2,options-mcmaster.csv:A2,36.88,custom,not in machining/hours.csv
 "Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm)",process,mixed (vendor unit; mass from datasheet or estimate),0.03,bought,A1,,E32-T61-S,A1,options-vendors.csv:A1,547.09,real part priced,
-"Fibre-head O-rings (2 x FKM 75A 2-010, face seals)",process,FKM (Viton) 75A,0.0,bought,A1,,2-010,G8,seal-parts.csv:row20,6.05,real part priced,
+"Fibre-head O-rings (2 x FKM 75A 2-010, face seals)",process,FKM (Viton) 75A,0.0,bought,A1,,2-010,G8,seal-parts.csv:row21,6.05,real part priced,
 "Module-present sensor (inductive M12, under the floor, sees the module flange)",process,mixed (vendor unit; mass from datasheet or estimate),0.02,bought,A1,,PAM-AP-1H,A1,options-vendors.csv:A1,12.5,real part priced,
 "Recoater guide rail (15 mm, 260 mm)",process,bearing / alloy steel,0.413,bought,M1,6709K33,6709K33,M1,mcmaster-parts.csv:M1 mcmaster-parts.csv:M3 vendor-parts.csv:row4,86.8,real part priced,
 Recoater carriage (15 mm rail),process,bearing / alloy steel,0.249,bought,M1,6709K12,6709K12,M1,mcmaster-parts.csv:M1 mcmaster-parts.csv:M3 vendor-parts.csv:row3,144.71,real part priced,
@@ -83,37 +90,37 @@ Recoater ball nut (flange on the +x face),process,bearing / alloy steel,0.147,bo
 "Blade holder (6061, 18 x 31, quick-swap)",process,6061-T6 aluminium,0.17,custom (machined),M5,,,M5,,,custom,
 "HSS recoater blade (1.5 mm, wide nose)",process,bearing / alloy steel,0.022,bought,M5,9011K104,2634T15 9011K104,M5,audit-prices.csv:M5 mcmaster-parts.csv:M5,169.16,inconsistent,"cut from M2 HSS sheet; the model's part-number tag is still 9011K104, the 18-8 shim, though the part is named HSS"
 "Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rings both sides)",process,6061-T6 aluminium,0.044,custom (machined),M1,,,M1,,,custom,
-Recoater fixed bearing: magnetic-fluid rotary feedthrough Ferrotec SFL-006-NN on the left wall (Ferrotec SFL-006-NN; FKM face O-ring),process,mixed (vendor unit; mass from datasheet or estimate),0.45,bought,M1,Ferrotec SFL-006-NN,SFL-006-NN,M1,seal-parts.csv:row28,,real part unpriced,
+Recoater fixed bearing: magnetic-fluid rotary feedthrough Ferrotec SFL-006-NN on the left wall (Ferrotec SFL-006-NN; FKM face O-ring),process,mixed (vendor unit; mass from datasheet or estimate),0.45,bought,M1,Ferrotec SFL-006-NN,SFL-006-NN,M1,seal-parts.csv:row29,,real part unpriced,
 "Recoater feedthrough O-rings (2 x FKM 75A 2-024, spacer to wall and to flange)",process,FKM (Viton) 75A,0.001,bought,M1,,2-024,G8,seal-parts.csv:row5,11.21,real part priced,
 "Recoater shaft coupling (clamp type, 6 to 8 mm, in the wall bore)",process,bearing / alloy steel,0.013,bought,M1,,,M1,,,generic,
 "Recoater floating bearing housing (blind cap, FKM face O-ring)",process,6061-T6 aluminium,0.043,custom (machined),M1,,,M1,,,custom,
-Recoater bearing-cap O-ring (FKM 75A 2-019),process,FKM (Viton) 75A,0.0,bought,M1,,2-019,G8,seal-parts.csv:row17,8.23,real part priced,
+Recoater bearing-cap O-ring (FKM 75A 2-019),process,FKM (Viton) 75A,0.0,bought,M1,,2-019,G8,seal-parts.csv:row18,8.23,real part priced,
 Recoater motor standoff,process,6061-T6 aluminium,0.048,custom (machined),M1,,,M1,,,custom,
 "Recoater servo (ClearPath-SD, NEMA 23)",process,mixed (vendor unit; mass from datasheet or estimate),0.6,bought,M2,,CPM-SDSK-2311S-RLN,M2,vendor-parts.csv:row2,293.0,real part priced,
 Recoater motor bracket,process,6061-T6 aluminium,2.484,custom (machined),M1,,,M1,,,custom,
 "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",process,6061-T6 aluminium,2.635,custom (machined),G1,PLATE_CHAMBER,,G1,,,custom,
 "Window flange (6061, two FKM O-ring grooves)",process,6061-T6 aluminium,0.348,custom (machined),L7,,,G1,,,custom,
 "Ø2 in. fused-silica window, 9.53 mm, AR 1064 (Edmund 38-990)",process,UV fused silica,0.043,bought,L7,,38-990,L7,optics-bom.csv:O11,295.0,real part priced,"Edmund 38-990, Ø50.8 x 9.53 mm (optics-bom.csv O11)"
-"Window O-ring, lower (FKM 75A 2-031, under the window)",process,FKM (Viton) 75A,0.001,bought,G8,,2-031,G8,seal-parts.csv:row13,10.33,real part priced,
+"Window O-ring, lower (FKM 75A 2-031, under the window)",process,FKM (Viton) 75A,0.001,bought,G8,,2-031,G8,seal-parts.csv:row14,10.33,real part priced,
 "Window clamp ring, upper (FKM 75A sheet, 1.0 mm, squeezed to 0.75)",process,FKM (Viton) 75A,0.001,bought,G8,,,G8,,,generic,FKM sheet: part number not confirmed (seal-parts.csv)
-"Window-flange O-ring (FKM 75A 2-036, face seal on the lid)",process,FKM (Viton) 75A,0.001,bought,G8,,2-036,G8,seal-parts.csv:row14,5.9,real part priced,
+"Window-flange O-ring (FKM 75A 2-036, face seal on the lid)",process,FKM (Viton) 75A,0.001,bought,G8,,2-036,G8,seal-parts.csv:row15,5.9,real part priced,
 Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry),process,6061-T6 aluminium,0.086,custom (machined),L7,,,G1,,,custom,
 "Field-stop aperture, M50 insert (Ø41, passive beam limit; swapped with the module)",process,6061-T6 aluminium,0.015,custom (machined),L7,,,F5,,,custom,
 "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",process,6061-T6 aluminium,0.178,custom (machined),A2,,,G1,,,custom,
 "Cover slide (Ø50 x 2 mm fused silica, 1064 nm V-coat, Edmund 36-299; consumable)",process,UV fused silica,0.009,bought,A2,,36-299,A2,optics-bom.csv:O12,103.0,real part priced,"Edmund 36-299, Ø50 x 2 mm (optics-bom.csv O12)"
-"Drawer O-ring (FKM 75A 2-033 in a half-dovetail groove, seals on the lid's front face)",process,FKM (Viton) 75A,0.001,bought,A2,,2-033,G8,seal-parts.csv:row12,11.78,real part priced,
+"Drawer O-ring (FKM 75A 2-033 in a half-dovetail groove, seals on the lid's front face)",process,FKM (Viton) 75A,0.001,bought,A2,,2-033,G8,seal-parts.csv:row13,11.78,real part priced,
 Drawer latches: 2 x quarter-turn latch studs (envelope),process,304 stainless,0.02,bought,A2,,,G1,,,generic,seals.md: no catalogue quarter-turn latch fits the 20 mm plate
 Drawer latch receptacles in the lid (2 x quarter-turn latch),process,304 stainless,0.01,bought,A2,,,G1,,,generic,seals.md: no catalogue quarter-turn latch fits the 20 mm plate
 "Drawer-closed sensor (inductive M12, on the lid's front face, sees the plate's end)",process,mixed (vendor unit; mass from datasheet or estimate),0.02,bought,A1,,PAM-AP-1H,A1,options-vendors.csv:A1,12.5,real part priced,
 "Gas knife (cover-slide purge, 316L)",process,316L stainless,0.018,custom (sheet),L7,,,G1,,,custom,
 Dose chute (316L),process,316L stainless,0.217,custom (sheet),M4,,,M4,,,custom,
 "Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)",process,6061-T6 aluminium,0.471,custom (machined),M4,,,M4,,,custom,
-"Metering-base O-ring on the lid (FKM 75A 2-040, round the dose slot)",process,FKM (Viton) 75A,0.001,bought,M4,,2-040,G8,seal-parts.csv:row11,7.56,real part priced,
-"Metering-base dock-face O-ring (FKM 75A 2-040, seals the reservoir's base plate)",process,FKM (Viton) 75A,0.001,bought,M4,,2-040,G8,seal-parts.csv:row11,7.56,real part priced,
+"Metering-base O-ring on the lid (FKM 75A 2-040, round the dose slot)",process,FKM (Viton) 75A,0.001,bought,M4,,2-040,G8,seal-parts.csv:row12,7.56,real part priced,
+"Metering-base dock-face O-ring (FKM 75A 2-040, seals the reservoir's base plate)",process,FKM (Viton) 75A,0.001,bought,M4,,2-040,G8,seal-parts.csv:row12,7.56,real part priced,
 "NFC reader antenna (in the dock's side face, reads the tag on the reservoir plate's edge)",process,mixed (vendor unit; mass from datasheet or estimate),0.01,bought,A1,,364,A1,options-vendors.csv:A1,39.95,real part priced,
 Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring),process,316L stainless,0.055,custom (machined),M4,,,R1,,,custom,machined 316L; not in hours.csv
-Roller shaft: magnetic-fluid rotary feedthrough Ferrotec SSL-005-NN in the metering base (M8 x 1 nose; FKM face O-ring),process,mixed (vendor unit; mass from datasheet or estimate),0.06,bought,M4,Ferrotec SSL-005-NN,SSL-005-NN,M4,seal-parts.csv:row29,,real part unpriced,
-"Roller feedthrough O-ring (FKM 75A 2-012, under the housing's shoulder)",process,FKM (Viton) 75A,0.0,bought,M4,,2-012,G8,seal-parts.csv:row19,,real part unpriced,
+Roller shaft: magnetic-fluid rotary feedthrough Ferrotec SSL-005-NN in the metering base (M8 x 1 nose; FKM face O-ring),process,mixed (vendor unit; mass from datasheet or estimate),0.06,bought,M4,Ferrotec SSL-005-NN,SSL-005-NN,M4,seal-parts.csv:row30,,real part unpriced,
+"Roller feedthrough O-ring (FKM 75A 2-012, under the housing's shoulder)",process,FKM (Viton) 75A,0.0,bought,M4,,2-012,G8,seal-parts.csv:row20,,real part unpriced,
 Roller drive coupling (5 mm to 5 mm),process,bearing / alloy steel,0.024,bought,M4,,,M4,,,generic,
 Dosing stepper (NEMA 17),process,mixed (vendor unit; mass from datasheet or estimate),0.32,bought,M4,6627T91,6627T91,M4,mcmaster-parts.csv:M4 vendor-parts.csv:row6,81.74,real part priced,
 "Side reservoir port (KF-16 flange machined in the 6061 base, blanked; reserved for a >= 500 cm3 reservoir beside the chamber with an auger)",process,304 stainless,0.031,bought,R1,,,R1,,,generic,KF-16 blank: no part number
@@ -122,11 +129,11 @@ Dosing stepper (NEMA 17),process,mixed (vendor unit; mass from datasheet or esti
 "Reservoir M shutter (shown open, as docked; in a slot closed at both ends, springs shut when the reservoir slides out)",process,304 stainless,0.021,custom (sheet),R1,,,R1,,,custom,
 Reservoir M powder,process,AlSi10Mg powder (~50 % packing),0.08,excluded,R1,,,,,,excluded,"powder feedstock, not a machine part; model tag R1 does not cover it"
 Reservoir M lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame),process,6061-T6 aluminium,0.032,custom (machined),R1,,,R1,,,custom,
-Reservoir M lid O-ring (FKM 75A 2-030),process,FKM (Viton) 75A,0.001,bought,R1,,2-030,G8,seal-parts.csv:row15,9.02,real part priced,
+Reservoir M lid O-ring (FKM 75A 2-030),process,FKM (Viton) 75A,0.001,bought,R1,,2-030,G8,seal-parts.csv:row16,9.02,real part priced,
 "Reservoir M pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)",process,6061-T6 aluminium,0.014,custom (machined),R1,,,R1,,,custom,"6061 fin, extends the lid handle (2026-11-23)"
 "Load cell (single-point, 2 kg, carries the dock rails: reservoir inventory)",process,bearing / alloy steel,0.054,bought,M4,LOADCELL_SP,ALLUE3,A1,options-vendors.csv:A1,122.0,inconsistent,model label 2 kg; A1 lists a 3 kg Laumas ALLUE3
 "Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)",process,6061-T6 aluminium,0.113,custom (machined),M6,,,G1,,,custom,
-"Camera adapter O-ring (FKM 75A 2-030, face seal on the lid)",process,FKM (Viton) 75A,0.001,bought,M6,,2-030,G8,seal-parts.csv:row15,9.02,real part priced,
+"Camera adapter O-ring (FKM 75A 2-030, face seal on the lid)",process,FKM (Viton) 75A,0.001,bought,M6,,2-030,G8,seal-parts.csv:row16,9.02,real part priced,
 Camera window (Ø1 in. x 3 mm fused silica; FESH0950 short-pass filter behind it in the lens),process,UV fused silica,0.003,bought,M6,,FESH0900 FESH0950,M6,optics-bom.csv:O21,169.26,generic,no BOM line has a Ø1 in. window with a 1070 nm blocking coating (optics-bom.csv O21 proposes a plain window + a Thorlabs short-pass filter)
 "Camera window gasket, under the window (FKM 75A sheet, 1.0 mm, squeezed to 0.75; ID 21)",process,FKM (Viton) 75A,0.0,bought,M6,,,M6,,,generic,
 "Camera window flat ring (FKM 75A sheet, 1.0 mm, squeezed to 0.75)",process,FKM (Viton) 75A,0.0,bought,M6,,,G8,,,generic,FKM sheet: part number not confirmed (seal-parts.csv)
@@ -135,7 +142,7 @@ Layer camera (Pi HQ + C-mount lens),process,mixed (vendor unit; mass from datash
 Pressure transducer (7/16-20 SAE-4 O-ring-boss port; McMaster 3861N11 on an SAE-4 x 1/4 NPT adapter),process,316L stainless,0.17,bought,G7,TRANSDUCER,3861N11,G7,mcmaster-parts.csv:G7 vendor-parts.csv:row12,358.05,real part priced,
 "Overpressure relief valve (316 SS, FKM seat, +34 mbar; SAE-4 O-ring-boss port)",process,316L stainless,0.079,bought,G7,RELIEF,,G7,,,generic,
 "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",process,6061-T6 aluminium,1.262,custom (machined),G1,PLATE_CHAMBER,,G1,,,custom,
-"Door O-ring (FKM 75A 1.78 mm cord, vulcanized splice, in a half-dovetail groove)",process,FKM (Viton) 75A,0.002,bought,G8,ORING_CORD,96515K123,G8,seal-parts.csv:row22,1.4,real part priced,
+"Door O-ring (FKM 75A 1.78 mm cord, vulcanized splice, in a half-dovetail groove)",process,FKM (Viton) 75A,0.002,bought,G8,ORING_CORD,96515K123,G8,seal-parts.csv:row23,1.4,real part priced,
 "Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)",process,304 stainless,0.065,custom (machined),G1,1151A87,1151A87,G1,mcmaster-parts.csv:G1,16.83,inconsistent,not in machining/hours.csv; model labels the hinge McMaster 1151A87 but draws custom 304 knuckles; the real 1151A87 is a 3 x 3 in. two-leaf lift-off hinge (real-parts.md)
 "Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)",process,304 stainless,0.085,custom (machined),G1,1151A87,1151A87,G1,mcmaster-parts.csv:G1,16.83,inconsistent,not in machining/hours.csv; model labels the hinge McMaster 1151A87 but draws custom 304 knuckles; the real 1151A87 is a 3 x 3 in. two-leaf lift-off hinge (real-parts.md)
 "Hinge pins (Ø5, 17-4 PH)",process,"17-4 PH stainless, H1025 (magnetic)",0.013,custom (machined),G1,,,G1,,,custom,not in machining/hours.csv
@@ -147,8 +154,8 @@ Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay
 "Door friction facings (2 x slip-clutch facing, Ø22 x Ø12.2 x 1.4, keyed to the housing, one on each face; friction about 0.25-0.4 on steel)",process,mixed (vendor unit; mass from datasheet or estimate),0.002,bought,G1,,,G1,,,generic,
 "Door friction pack: steel washer, 2 disc springs (Ø25 x Ø12.2) and an M12 x 1 lock nut on the right shaft, set to 1.1 N m at assembly",process,bearing / alloy steel,0.015,bought,G1,,,G1,,,generic,
 "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)",process,6061-T6 aluminium,0.189,custom (machined),G1,,,G1,,,custom,two 6061 brackets that carry the latches on the door (2026-11-23)
-"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)",process,304 stainless,0.5,bought,G1,1807A61,1807A61,G1,audit-prices.csv:G1 mcmaster-parts.csv:G1 seal-parts.csv:row23,51.77,real part priced,
-Draw-latch strikes on the chamber's side faces (1807A61 strike plates),process,304 stainless,0.06,bought,G1,1807A61,1807A61,G1,audit-prices.csv:G1 mcmaster-parts.csv:G1 seal-parts.csv:row23,51.77,real part priced,
+"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)",process,304 stainless,0.5,bought,G1,1807A61,1807A61,G1,audit-prices.csv:G1 mcmaster-parts.csv:G1 seal-parts.csv:row24,51.77,real part priced,
+Draw-latch strikes on the chamber's side faces (1807A61 strike plates),process,304 stainless,0.06,bought,G1,1807A61,1807A61,G1,audit-prices.csv:G1 mcmaster-parts.csv:G1 seal-parts.csv:row24,51.77,real part priced,
 Door handle,process,6061-T6 aluminium,0.033,custom (machined),G1,,,G1,,,custom,
 "Optics bridge (6061, 25 mm)",process,6061-T6 aluminium,13.317,custom (machined),F5,,,F5,,,custom,
 "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",process,6061-T6 aluminium,4.937,custom (machined),F5,,,F5,,,custom,
@@ -217,7 +224,7 @@ Disc springs under the stack screws M50 (3 x McMaster 9713K54),process,304 stain
 "Rail-hole bonded seal washers (4 x M4, 316 ring + FKM lip, Dowty type; seal the through-tapped rail holes)",process,FKM (Viton) 75A,0.001,bought,M1,,,G8,,,generic,Dowty-type M4 washer: no part number chosen
 "Blade screws, M3 x 8 316 (heads 11-17 mm above the plate, over the powder heap) (2 x McMaster 92290A113)",process,316L stainless,0.002,fastener,M5,92290A113,92290A113,FX,fasteners.csv:row17,14.3,real part priced,
 "Blade-cartridge dowels, Ø3 x 10 316 (pressed into the arm's pocket, slip fit in the holder's back face) (2 x McMaster 93600A304)",process,316L stainless,0.001,fastener,M5,93600A304,93600A304,M5,fasteners.csv:row3 robot-tooling.csv:RA5b,7.17,real part priced,
-"Blade-cartridge ball plungers, M6 x 1 18-8 with 440C ball, in the arm's pocket walls (detents in the holder's sides) (2 x McMaster 85015A47)",process,304 stainless,0.006,fastener,M5,85015A47,85015A47,M5,fasteners.csv:row13 options-mcmaster.csv:R1 robot-tooling.csv:RA5b seal-parts.csv:row35,7.17,real part priced,
+"Blade-cartridge ball plungers, M6 x 1 18-8 with 440C ball, in the arm's pocket walls (detents in the holder's sides) (2 x McMaster 85015A47)",process,304 stainless,0.006,fastener,M5,85015A47,85015A47,M5,fasteners.csv:row13 options-mcmaster.csv:R1 robot-tooling.csv:RA5b seal-parts.csv:row36,7.17,real part priced,
 "Window-flange screws, M4 x 16 316 (6 x McMaster 92290A154)",process,316L stainless,0.014,fastener,L7,92290A154,92290A154,FX,fasteners.csv:row22,19.02,real part priced,
 "Window-flange helical inserts, M4 x 4 18-8, in the lid (6 x McMaster 91732A649)",process,304 stainless,0.002,fastener,L7,91732A649,91732A649,FX,fasteners.csv:row8,3.56,real part priced,
 "Window retaining-ring screws, M3 x 10 316 (6 x McMaster 92290A115)",process,316L stainless,0.006,fastener,L7,92290A115,92290A115,FX,fasteners.csv:row18,14.84,real part priced,
@@ -228,8 +235,8 @@ Disc springs under the stack screws M50 (3 x McMaster 9713K54),process,304 stain
 "Inlet-plenum locating dowels, Ø3 x 10 316 (pressed 5 mm into the wall, slip fit in the flange) (2 x McMaster 93600A304)",process,316L stainless,0.001,fastener,G4,93600A304,93600A304,FX,fasteners.csv:row3 robot-tooling.csv:RA5b,9.64,real part priced,
 "Outlet-plenum screws, M4 x 12 316, counterbored (6 x McMaster 92290A148)",process,316L stainless,0.012,fastener,G4,92290A148,92290A148,FX,fasteners.csv:row21,18.62,real part priced,
 "Outlet-plenum helical inserts, M4 x 6 18-8, in the floor (6 x McMaster 91732A656)",process,304 stainless,0.003,fastener,G4,91732A656,91732A656,FX,fasteners.csv:row9,3.68,real part priced,
-"Overflow-funnel screws, M4 x 12 316, counterbored (4 x McMaster 92290A148)",process,316L stainless,0.008,fastener,M4,92290A148,92290A148,FX,fasteners.csv:row21,18.62,real part priced,
-"Overflow-funnel helical inserts, M4 x 6 18-8, in the floor (4 x McMaster 91732A656)",process,304 stainless,0.002,fastener,M4,91732A656,91732A656,FX,fasteners.csv:row9,3.68,real part priced,
+"Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",process,316L stainless,0.016,fastener,M4,92290A148,92290A148,FX,fasteners.csv:row21,18.62,real part priced,
+"Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",process,304 stainless,0.003,fastener,M4,91732A656,91732A656,FX,fasteners.csv:row9,3.68,real part priced,
 "Vacuum-port adapter screws, M5 x 20 316 (4 x McMaster 92290A242)",process,316L stainless,0.018,fastener,G7,92290A242,92290A242,FX,fasteners.csv:row25,14.3,real part priced,
 "Vacuum-port adapter helical inserts, M5 x 7.5 18-8, in the right wall (4 x McMaster 91732A261)",process,304 stainless,0.003,fastener,G7,91732A261,91732A261,FX,fasteners.csv:row10,3.82,real part priced,
 "Vacuum-port adapter locating dowels, Ø3 x 10 316 (pressed 5 mm into the wall, slip fit in the flange) (2 x McMaster 93600A304)",process,316L stainless,0.001,fastener,G7,93600A304,93600A304,FX,fasteners.csv:row3 robot-tooling.csv:RA5b,9.64,real part priced,
@@ -242,7 +249,8 @@ Disc springs under the stack screws M50 (3 x McMaster 9713K54),process,304 stain
 "Leg-to-floor screws, M6 x 25 316, up each leg's Ø11 bore (4 x McMaster 92290A330)",process,316L stainless,0.031,fastener,G1,92290A330,92290A330,FX,fasteners.csv:row27,17.54,real part priced,
 "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",process,304 stainless,0.005,fastener,G1,91732A262,91732A262,FX,fasteners.csv:row11,6.71,real part priced,
 "Base-plate-to-leg screws, M6 x 25 316 (8 x McMaster 92290A330)",process,316L stainless,0.061,fastener,G1,92290A330,92290A330,FX,fasteners.csv:row27,17.54,real part priced,
-"Jar-sensor bracket screws, M4 x 10 316, into the front-right leg (2 x McMaster 92290A144)",process,316L stainless,0.004,fastener,A1,92290A144,92290A144,FX,fasteners.csv:row20,17.81,real part priced,
+"Bin-sensor bracket screws, M4 x 10 316, into the front-right leg (2 x McMaster 92290A144)",process,316L stainless,0.004,fastener,A1,92290A144,92290A144,FX,fasteners.csv:row20,17.81,real part priced,
+"Bin-shaft front support screws, M4 x 12 316, into the front-right leg (2 x McMaster 92290A148)",process,316L stainless,0.004,fastener,M4,92290A148,92290A148,FX,fasteners.csv:row21,18.62,real part priced,
 "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",process,304 stainless,0.005,fastener,B3,91732A262,91732A262,FX,fasteners.csv:row11,6.71,real part priced,
 "Optics-bridge screws, M6 x 35 316 (8 x McMaster 92290A334)",process,316L stainless,0.079,fastener,F5,92290A334,92290A334,FX,fasteners.csv:row28,9.75,real part priced,
 "Optics-post base screws, M6 x 25 316 (8 x McMaster 92290A330)",process,316L stainless,0.061,fastener,F5,92290A330,92290A330,FX,fasteners.csv:row27,17.54,real part priced,
@@ -258,7 +266,7 @@ Door drive shaft (Ø6 D-shaft keyed into the left balance crank's hub),process,b
 "Liner pull tab, left (316L, 2 mm hanger: a web from the left side liner in to a grip plate 44 mm off it, inside the door opening's width; spot-welded)",process,316L stainless,0.02,custom (machined),RA6,,,A3,,,custom,not in machining/hours.csv
 "Liner pull tab, right (316L, 2 mm hanger: a web from the right side liner in to a grip plate 44 mm off it, inside the door opening's width; spot-welded)",process,316L stainless,0.02,custom (machined),RA6,,,A3,,,custom,not in machining/hours.csv
 "AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)",process,6061-T6 aluminium,0.02,custom (machined),RA7,,,A3,,,custom,
-"Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",process,6061-T6 aluminium,0.172,custom (machined),M4,,,M4,,,custom,
+"Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",process,6061-T6 aluminium,0.084,custom (machined),M4,,,M4,,,custom,not in machining/hours.csv
 "Power box PB1: main disconnect Q0, branch breakers Q1-Q4, KM0-KM2, K1/K2, SSR and the DC supplies (16 x 12 x 6 in steel NEMA 12 wall-mount enclosure, McMaster 7812K class (envelope from the nominal size))",tray,bearing / alloy steel,16.0,bought,E1,,,E1,,,generic,
 "PB1 stand (2 x 30 x 15 mm 6061 rails, bolted to the tray)",tray,6061-T6 aluminium,0.322,custom (machined),E1,,,E1,,,custom,
 "PB1 disconnect handle Q0 (Socomec 147E1111, red/yellow, padlockable in OFF; 22013003 UL 98 switch inside)",tray,mixed (vendor unit; mass from datasheet or estimate),0.3,bought,E1,,,E1,,,generic,

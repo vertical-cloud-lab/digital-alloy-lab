@@ -44,7 +44,7 @@ H-11,Plate < 50 C relay Omron K8DT-TH1CD on the edge TC (2nd channel for the doo
 H-12,"Module fan under the chamber floor (24 V, tach)",not drawn (heat.md recommends),no,H3,DC fan + tach,"24 V, ~0.1-0.3 A",PLC,"s4.3 (on), s1.12 (tach alarm)",M8 / leads,PUR 3c,-,heat.md: fixes the magnet and rod gland temperatures
 H-13,"Module present (inductive M12 PNP, PAM-AP-1H)",Module-present sensor (under the floor),yes,A1,PNP,24 V,PLC,s1.13,M12 A 4-pin,PUR 2 m,-,in the PLC permissive (beam must not fall through an empty port)
 P-01,Plate-up fibre through-beam Omron E32-T61-S + E3NX-FA41,Plate-height through-beam (side walls),yes,A1,PNP from the amplifier,24 V,PLC,s1.14,amplifier in PB2,glass fibres 2 m,"optical, through M6 heads with O-rings: leak along the fibre not checked",
-P-02,Overflow jar present (PAM-AP-1H),Overflow-jar present sensor,yes,A1,PNP,24 V,PLC,s1.15,M12,PUR,-,
+P-02,Overflow bin present (PAM-AP-1H),Overflow-bin present sensor,yes,A1,PNP,24 V,PLC,s1.15,M12,PUR,-,
 P-03,Cover-slide drawer closed (PAM-AP-1H),Drawer-closed sensor (lid front),yes,A1,PNP,24 V,PLC,s1.16,M12,PUR,-,in the PLC permissive: no lasing without the slide
 P-04,Reservoir docked (PAM-AP-1H),Reservoir-docked sensor,yes,A1,PNP,24 V,PLC,s2.1,M12,PUR,-,
 P-05,NFC reader PN532 (Adafruit 364) + antenna in the dock face,NFC reader antenna (lid),yes,A1,I2C/SPI,3.3-5 V,PI,I2C1,JST / Qwiic,< 0.5 m (I2C): the board sits in PB2 on the guard frame,-,cannot run from the rack: I2C/SPI over 1.5 m is unreliable

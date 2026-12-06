@@ -142,6 +142,12 @@ Powder at 30 µm layers, 1.8 dose factor, AlSi10Mg, as in `requirements_budgets.
   - **The jar has a robot grip fin:** an I-section level with the module's grip block, 100 mm right of it.
   - **Caveat:** the funnel's pocket now slopes only 13° to that outlet, so the slot's back end won't drain by gravity alone
     ([`hot-swap.md`](hot-swap.md) §3.2a lists the options).
+  - **2026-12-06 ([`powder-recovery.md`](powder-recovery.md)): the funnel, the port, the jar and its clamp are gone.** The slot is
+    20 × 144 mm (y −66 to 78), the length of the recoater's brush cartridge, and opens straight into a 316L bin (260 cm³, 221 cm³
+    usable) sealed to the floor's underside by a 2-047 face O-ring in its own flange. The bin stands on four eccentric lobes on two
+    shafts; half a turn of the crank on each shaft's front end drops it 3 mm, and it slides out to the front over the shafts. Its
+    grip block is under the chamber's front edge. A 15 mm build sends 24 cm³ (Ø50) or 55 cm³ (Ø75) to it, so it holds 136 mm of
+    Ø50 build or 61 mm of Ø75 build; the jar held 64 and 29 mm. Nothing below the floor plate is shared between alloys.
 - **Z stage.** It hangs lower: the heated stack plus the rod's travel (−42 to +8 mm) put the arm 181 mm below the powder plane at
   the bottom of a build. The process module's base plate gets a window for the arm, actuator and folded servo, and a slot to the
   front edge for the module's rod end. **Round 6 (2026-11-25):** the servo folds to the back of the actuator.
@@ -185,15 +191,17 @@ The interference sweep runs this whole path (400 mm) for every module; it is cle
   PN532 reader in the dock face (Adafruit 364, $39.95). An industrial alternative is the ifm DTI410 head (price on quote).
 - **Weighing:** a 3 kg single-point load cell under the dock rails (Laumas ALLUE3, AutomationDirect, $122) on a NAU7802 24-bit ADC
   (SparkFun SEN-15242, $5.95), for inventory and a short-feed alarm. It cannot resolve one 0.04–0.33 g dose; as in requirements-later.md
-  §3, dose mass is calibrated against roller turns for each powder, and the overflow jar is weighed after each build to close the
+  §3, dose mass is calibrated against roller turns for each powder, and the overflow bin is weighed after each build to close the
   mass balance.
 - **≥ 500 cm³:** a blanked KF-16 port on the metering base's side is kept for a reservoir beside the chamber with an auger. Not modelled
   further. Under the beam tube there is no height for a taller reservoir.
 
-### 3.1 Gap for the next run: from the atomizer's collection pot to a reservoir (2026-12-05)
+### 3.1 From the atomizer's collection pot to a reservoir, and back from the bin (defined 2026-12-06)
 
-Nothing in this folder says how powder gets from the atomizer into a reservoir. Each end is drawn, and the steps between them are
-not. This section records the gap and designs nothing.
+Until 2026-12-05 nothing in this folder said how powder gets from the atomizer into a reservoir; that day's review listed ten
+questions. This section answers them as one step list ([`decisions.md`](decisions.md) item 17). It is a procedure and a parts
+list, not a tested one: nothing here has been tried, the prices are estimates without quotes, and four checks at the end have to
+be made before the parts are bought. The first two blocks are the facts the step starts from, as recorded on 2026-12-05.
 
 **The atomizer's end** ([PR 331](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/331) at `9455fd0`, not merged:
 [`atomizer-collection-cup/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/9455fd0/atomizer-collection-cup/README.md)):
@@ -211,40 +219,69 @@ not. This section records the gap and designs nothing.
 - Filling is one line in each of three places: operation U1's "Fill it in the glovebox (or under argon in a hood): ~80 g per 15 mm
   build; weigh, close, NFC tag" (15 min; a note, not a checked step), the README's "Cartridges are filled in the glovebox, or by the
   automated powder line" (§3.3) and its "Sieve, load and unload in an inert glovebox" (§4).
-- Of the things this step needs, [`bom.csv`](bom.csv) has only the glovebox (line P1). It has no sieves, balance, funnel, oven or
-  transfer containers.
+- Of the things this step needs, [`bom.csv`](bom.csv) had only the glovebox (line P1) until 2026-12-06; line P2 is now the transfer
+  kit below. The sieve stack is the lab's own order (PR 175) and is not counted twice.
 - The spreading and process notes assume powder sieved to 15–63 µm and dried ([`powder-spreading.md`](powder-spreading.md)), and
   [`vacuum-and-purge.md`](vacuum-and-purge.md) says water in the powder matters more to aluminium prints than the pump does.
 
-**What is not written down.** The next run (D2, step 5) should answer these as one step list that names the container, the gas and
-the record at each hand-off:
+**Who and where.** A person, in the glovebox, for the first builds. The pot, its clamp and its cap are hand parts, and "the
+automated powder line" (README §3.3) stays undefined; what a robot would need is the last row of the table of answers.
 
-1. **Where the pot is opened, and in what gas.** The three texts disagree: the glovebox, "under argon in a hood" (U1) or "the bench
-   under argon" (PR 331). Whether fresh aluminium fines may be opened outside the glovebox at all is a question for EHS
-   ([`safety.md`](safety.md)). Does the capped pot, with its clamp, pass the glovebox's airlock? The airlock's size is not recorded here.
-2. **Getting the powder out of the pot.** The puck and liner are loose and lift out. Is the powder poured from the pot or carried in
-   the liner? Where do the puck and liner go between runs?
-3. **Sieving.** Which stack, where, and by whom. The lab's sieve order
-   ([PR 175](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/175), open) is a 3 in stack with a No. 60 scalp and a
-   20–63 µm cut. This folder assumes 15–63 µm, so one of the two has to change. Where do the oversize and the fines go?
-4. **Drying.** `powder-spreading.md` wants the powder dried (vacuum, about 200 °C, 2 h). Before sieving, after it, or in the
-   reservoir? A reservoir carries FKM O-rings, springs and an NFC tag, and nobody has checked what temperature it can take.
-5. **Filling.** From a 72.9 mm pot or a sieve pan into a 16 × 22 mm opening (S): a funnel per alloy (the lab's rule,
-   [`low-profile.md`](low-profile.md) §3), bonded and grounded, and something to hold the reservoir upright, since it stands on a
-   dovetail plate and a shutter. None of these is drawn or listed. The model draws a reservoir 80 % full; the fill level is not specified.
-6. **Weighing and the record.** Which balance, and where. The dock's reader reads the tag; nothing says who writes it, or with
-   what. The lot has to come from the atomizer run, and nothing defines that run's identifier or where the sieve yield and the fill
-   mass are logged. The mass balance of this step (pot in = oversize + fines + reservoir fills + what stays on the tools) is not
-   closed anywhere. [`requirements-later.md`](requirements-later.md) §3 closes it only from the reservoir onward.
-7. **Matching the amounts.** One pot of in-size powder would fill 12 S, 4.8 M or 2.0 L reservoirs. What a run yields in the cut
-   for aluminium is not recorded here (PR 331's design case is the 13 November bronze run, which made shot). So nobody can yet say
-   how many atomizer runs feed one build (about 80 g per 15 mm of height on M50), or where the surplus is kept and in what.
-8. **Cross-contamination.** Liners, funnels and sieves are kept per alloy. The pot, its cap, the balance pan and the glovebox floor
-   are shared. What is cleaned between alloys, and how is it checked?
-9. **By hand or by robot.** "The automated powder line" (README §3.3) is not defined in this folder. The reservoir's handle sits at
-   one height for a gripper; the pot, its clamp and its cap are hand parts. Is this step a person's for now?
-10. **The way back.** After a build the overflow is sieved and returns to a reservoir (operation U4): the same undefined station.
-    D2 redesigns the overflow, so the two should be defined together.
+**One kit per alloy**, kept together in a labeled tote: its reservoirs, its overflow bin with the bin's O-ring, its brush
+cartridge, a funnel, a scoop, two pans and its jars (in-size surplus, oversize, fines). Shared between alloys: the pot with its
+puck and liner (they belong to the atomizer), the sieve stack until a second one is bought, the balance pan, the reservoir stand
+and the glovebox floor.
+
+| # | Step | Powder is in | Gas | Record (one line per run in the powder log) |
+|---|---|---|---|---|
+| 1 | The atomizer run ends. When the pot's bottom thermocouple reads below 60 °C (PR 331's procedure, §8) the pot comes off the tri-clamp and its plain 3 in cap goes on, at the tower | the capped pot | the tower's argon | run id (the atomizer log's date and run number), alloy, operator; pot gross mass on the atomizer bench's balance (pot, puck, liner and cap have a tare) |
+| 2 | The capped pot goes through the glovebox's airlock | the capped pot | argon | time in |
+| 3 | In the box: cap off, the pot emptied onto the alloy's pan. Puck and liner are picked out, tapped over the pan and set aside; they go back to the atomizer with the pot | the alloy's pan | glovebox argon | – |
+| 4 | Sieve by hand, 50 to 100 g per load, lid on: scalp (No. 60), 63 µm, the lower cut, pan | the stack | glovebox argon | mass of each fraction |
+| 5 | Oversize and shot into the alloy's "oversize" jar (back to the atomizer's charge); fines into its "fines" jar (kept under argon; their disposal is EHS's) | two jars | glovebox argon | – |
+| 6 | Reservoir on the stand (the dock's dovetail, bonded to the box's ground), lid off (two M3), the alloy's funnel in the opening. Filled by mass to 80 % of its volume: 41 g (S), 104 g (M) or 251 g (L) of AlSi10Mg. Lid on | the reservoir | glovebox argon | reservoir id, tare, net mass |
+| 7 | What is left of the in-size fraction into the alloy's surplus jar | the surplus jar | glovebox argon | surplus mass; lot = run id |
+| 8 | The reservoir's tag is written (alloy, lot, tare, net, date) with a USB reader at the box. The reservoir, lid on and shutter shut, goes into the transfer can and out through the airlock | the reservoir in its can | argon in the can | tag contents = the log's line |
+| 9 | At the printer the can is opened and the reservoir slides onto the dock (operation U1) within two minutes. The dock's reader checks the tag against the job; the dock's load cell checks the net mass (to its inventory resolution, not a dose's). The chamber's vacuum-argon cycles (U2) then also purge the reservoir, whose shutter the dock has opened | the docked reservoir | air for up to two minutes behind a shut shutter, then the chamber's argon | dock: tag, mass |
+| 10 | **The way back.** After the build and the brush pass (operation U4) the bin comes off its two cranks, gets its cap, and goes through the airlock; the brush cartridge goes to the kit as it is | the capped bin | air above the powder until the airlock is purged | bin gross less its tare = overflow of that build |
+| 11 | In the box the bin is emptied through the same stack: the scalp takes spatter. In-size powder goes back into the same alloy's reservoir or surplus jar, logged as reused once more (lot `run id-R1`, `-R2`, …). The bin and its ring are wiped and go back to the kit | reservoir or surplus jar | glovebox argon | reused mass, reuse count, oversize mass |
+| 12 | The build module's bed, if it leaves in its cylinder with the module (`requirements-later.md` §4, route 2; `powder-recovery.md` §6), is broken out in the box and joins step 11 | – | glovebox argon | bed powder mass |
+
+**Mass balance of the step.** Pot net = oversize + fines + reservoir fills + surplus + what stays on the tools, all on the box's
+balance (0.01 g). From the reservoir onward `requirements-later.md` §3 and `powder-recovery.md` §6 close it: dosed = bed + bin +
+floor.
+
+**The ten questions of 2026-12-05, answered.**
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | Where the pot is opened, and in what gas | in the glovebox, in argon, and nowhere else; U1's "under argon in a hood" and PR 331's "bench under argon" are not used for fresh fines. Check 1 below: the airlock has to pass the capped pot |
+| 2 | Getting the powder out | poured onto a pan; the puck and liner are picked out there and return with the pot |
+| 3 | Sieving | the lab's 3 in stack (PR 175), by hand in the box. The lower cut (15 or 20 µm) is decisions.md item 18 and is not decided here; the step is the same for either |
+| 4 | Drying | powder that has only seen argon (tower, capped pot, box) is not dried. Powder that has seen air (bought powder, a pot opened on a bench) is dried in a pan before step 4, never in a reservoir: a reservoir carries FKM rings, springs and an NFC tag that nobody has rated for 200 °C. The oven is check 3 below |
+| 5 | Filling | a funnel per alloy into the opening under the lid, the reservoir on a stand with the dock's dovetail, both bonded to ground; filled by mass to 80 % |
+| 6 | Weighing and the record | the balance in the box; one line per run in the powder log, keyed by the atomizer's run id, which is the lot; the tag is written at step 8 with a USB reader, and the dock reads it back |
+| 7 | Matching the amounts | one pot of in-size powder is 12 S, 4.8 M or 2.0 L reservoirs; what an aluminum run yields in the cut is still not recorded (check 4), so the surplus jar is sized for a whole pot |
+| 8 | Cross-contamination | per alloy: reservoirs, bin, brush cartridge, funnel, scoop, pans, jars. Shared and cleaned between alloys: the stack (until there are two), the balance pan, the stand, the box floor, wiped and then checked with a white wipe. The pot, puck and liner are the atomizer's and follow its rules |
+| 9 | By hand or by robot | by hand. For a robot the reservoir already has its handle and the bin its grip block; the pot, clamp, cap, sieve stack and funnel do not, and none is drawn |
+| 10 | The way back | steps 10 to 12: the same station, the same stack, the same log |
+
+**Small parts (BOM line P2, estimates, no quotes), for two alloys:** a 0.01 g balance for the box ($150–600); two funnels
+($40–120); a reservoir stand with the dock's dovetail ($50–150); four pans ($40–120); two conductive, non-sparking scoops
+($20–60); twelve jars ($60–300); a transfer can for a filled reservoir ($30–150); a USB NFC reader ($30–60); two bin caps
+($40–120); bonding leads and clamps ($20–60); totes and labels ($30–80). Together $510–1,820.
+
+**Four checks before anything is bought.**
+
+1. **The airlock.** The capped pot with its clamp is about 125 mm across and 190 mm tall (standard 3 in tri-clamp sizes and PR 331's
+   136 mm of tube; its drawing has the exact figures); the L reservoir and the bin (190 × 53 × 88 mm with its rails and grip
+   block) have to pass too. The airlock of the glovebox on line P1 is not recorded in this folder.
+2. **EHS** ([`safety.md`](safety.md)): opening fresh aluminum fines, the fines jar and its disposal, and the bin traveling
+   capped but in air from the printer to the box.
+3. **Drying.** Whether the lab has a vacuum oven that can be backfilled with argon and opened below 50 °C. Without one, only
+   powder that has stayed in argon is used.
+4. **Yield.** What an aluminum run gives in the cut, so the number of runs per build (about 80 g per 15 mm on Ø50) and the size of
+   the surplus jar are known.
 
 ## 4. Automation-friendliness
 
@@ -254,6 +291,8 @@ the record at each hand-off:
 
 **Taking the plate out (route 1 of requirements-later.md §4):**
 1. At the end of a build, the recoater sweeps loose powder into the overflow. Wait for the plate to cool below 50 °C (§1: 15–40 min).
+   When the alloy changes, the brush cartridge then takes the blade cartridge's place and sweeps the floor into the bin
+   ([`powder-recovery.md`](powder-recovery.md)).
 2. Vent to atmosphere; the guard lock releases only now. The guard door slides open and the chamber door drops down.
 3. The piston rises 8 mm above the floor (the axis now runs −42 to +8 mm). A heat-resistant through-beam across the bore at z = +5 mm
    confirms the plate is up: Omron E32-T61-S fibres (rated 350 °C, $547.09) and an E3NX-FA41 amplifier ($353.03).
@@ -270,7 +309,9 @@ the record at each hand-off:
   $105 each at 6–25); an AR-coated 1 mm version is $315 (Edmund 11-742).
 - **Vacuum.** McMaster sells one vacuum rated for metal dust: 5572N116 ($3,189.78; NEC Class II Div 1 and 2, Groups E, F, G; NFPA 484).
   It is a dry HEPA unit and needs 35 scfm of compressed air. A wet immersion separator is the safer choice for Al condensate
-  (Ruwac MX200 series, recommended for aluminium; price on quote). Never compressed air (low-profile.md §3).
+  (Ruwac MX200 series, recommended for aluminum; price on quote). Never compressed air (low-profile.md §3). Since 2026-12-06 the
+  recoater's brush cartridge collects what is in its reach, and the vacuum is for the band along the front wall, the spill at plate
+  exchange, the door's sill and seal land, and by hand at service the back band and the two ends (`powder-recovery.md` §5).
 
 **Sensors that confirm every step**, so a supervisor, CubOS or a robot can drive the sequence and refuse a step that hasn't been confirmed:
 
@@ -279,7 +320,7 @@ the record at each hand-off:
 | plate up at the exchange height | fibre through-beam across the bore | Omron E32-T61-S + E3NX-FA41 |
 | plate temperature (control, edge, limit) | 3 type K per module | McMaster 3871K606 → MAX31856 (C5) and CN708 |
 | module seated | inductive, under the floor, sees the module flange | AutomationDirect PAM-AP-1H (M12, PNP), $12.50 |
-| overflow jar present | inductive beside the jar | PAM-AP-1H |
+| overflow bin present | inductive beside the bin's right-hand rail (it sees the rail clamped and released: `powder-recovery.md` §8) | PAM-AP-1H |
 | cover-slide drawer closed | inductive on the lid's front face | PAM-AP-1H |
 | reservoir docked | inductive at the back of the dock | PAM-AP-1H |
 | reservoir identity and fill | NFC tag + reader; load cell | NTAG213 + PN532; Laumas ALLUE3 + NAU7802 |
@@ -299,6 +340,18 @@ the record at each hand-off:
   - **M50 and L75:** 0 interferences in 6 static states (incl. calibration) and 8 sweeps.
   - **Tightest new gaps on the module's path:** arms to the jar's toggle clamp 2.36 mm; flange tabs over its ring 2.48 mm.
   - **S25:** not run before the merge ([`hot-swap.md`](hot-swap.md) §3.2a).
+- **Powder recovery (2026-12-06): the overflow bin on two cranks and the brush cartridge** ([`powder-recovery.md`](powder-recovery.md) §7):
+  292 parts on M50, 365 with the monitoring hardware, one more with the brush cartridge (`LPBF_BRUSH=1`).
+  - **Interference:** 0 in 6 states and 12 sweeps on M50, S25 and L75, each with and without the monitoring hardware, and on M50
+    with the brush cartridge. Four sweeps are new: the cam lobes, each crank's half turn, the bin's way out.
+  - **Tightest new gaps:** the module's path 2.69 mm from the bin's cam brackets and 9.0 mm from its grip block; the sliding bin
+    1.0 mm from its brackets and 2.0 mm from the outlet plenum; the left crank 4.0 mm from the bin's grip fin.
+  - **Robot and hand:** @@M5_ROB@@
+  - **Mass:** 290.4 kg on the tray (291.1 before), process module 94.4 kg, tips at 0.68 g.
+  - **Seals:** a full bin, 85 mm deep at its front end, is the deepest powder bed in the vacuum: the soft-pump start is V/S ≥ 24 s
+    (16 s with the 47 mm jar), 1.4 min to 1 mbar ([`seals.md`](seals.md) §6).
+  - **Not re-run:** the chamber's vacuum FEA (the funnel's load, the 104 mm slot), the gas-flow CFD (the outlet plenum is 4 mm
+    shorter at its right end), MuJoCo (it skips the bin's and the cranks' motion kinds).
 - **MuJoCo** ([`mujoco.md`](analysis/out/mujoco.md)): the Z-arm sweep touches nothing, and the drawer's only contact is its own slot in the lid (convex pieces fill the slot). The piston carries 0.34 kg and needs
   4.2 N peak; the Z arm 3.7 N. MuJoCo moves each group on its own joint, so in the piston sweep the arm does not follow the rod and
   the contact it reports at −42 mm is not real; the exact check, which moves them together, is clear.
@@ -325,8 +378,13 @@ About $8,400 in parts, before machining and before Tier B. [`bom.csv`](bom.csv) 
 
 ## 7. Open items
 
-- **From the atomizer's collection pot to a reservoir: not defined** (2026-12-05). §3.1 lists what each end has and the ten
-  questions between them, for the next run.
+- **From the atomizer's collection pot to a reservoir: defined on 2026-12-06** (§3.1, [`decisions.md`](decisions.md) item 17), as
+  a hand procedure in the glovebox with a kit per alloy (BOM line P2, estimates). Open: Sterling's yes, and the four checks at the
+  end of §3.1 (the glovebox's airlock against the capped pot, EHS, drying, and what an aluminum run yields in the cut). Nothing in
+  it has been tried.
+- **The overflow bin and the brush cartridge** (2026-12-06, [`powder-recovery.md`](powder-recovery.md) §8): every carry-over figure
+  is an estimate until the tracer run; the bristle material, a cap for the bin, a detent and a clamped/released sensor for the
+  cranks, and where the bed's unfused powder goes are open.
 - **Heaters.** McMaster's 24 V cartridge (3714N36) lists no temperature rating and has PTFE in its lead insulation; Slice
   Engineering's 50 W lists 250 °C. The blocks run at 204–221 °C, so prefer a 400 °C-rated cartridge (E3D lists one, priced in GBP)
   or Tier B's 120 V cartridges.

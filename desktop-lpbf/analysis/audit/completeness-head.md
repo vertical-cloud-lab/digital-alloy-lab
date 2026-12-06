@@ -5,9 +5,31 @@ question: "Have you been thorough in terms of both mechanical and electrical com
 This note covers the mechanical and whole-machine side. The electrical design and the optics audit are separate notes.
 Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
+## 2026-12-06: the overflow bin and the brush cartridge
+
+**Today's total (2026-12-06): $88,256 – $177,860** in 67 lines. One line, T5 (monitoring steps 7–8), is an option at
+qty 0 and is outside the total. The tables under "Counts by status" are generated from today's model and today's
+`bom.csv`.
+
+- **How the total got here** from $87,370 – $174,707 in 66 lines on 2026-12-05
+  ([`powder-recovery.md`](powder-recovery.md)): M4 +$274–931 (the overflow bin for two alloys, its two cam shafts with
+  lobes and cranks, four brackets and a front support in; the jar's fetched parts and its tube out); M5 +$160–460 (a
+  brush cartridge for each of two alloys); G7 −$58 (the KF-40 clamp, its centering ring and the toggle clamp); and a new line, P2, the powder
+  transfer kit of `modules.md` §3.1, at $510–1,820. Everything added is an estimate without a quote. FX follows the
+  regenerated fastener list: 27 part numbers, 295 pieces, still $316.31.
+- **Counts.** The default model has 288 audited parts (it had 280): 123 priced, 3 unpriced, 57 generic, 93 custom,
+  2 missing and 9 inconsistent, and 1 excluded. Eleven parts went (the funnel block, its O-ring, the port, the jar, the
+  toggle clamp, the jar's grip fin, its sensor and bracket under their old names, and three fastener groups) and nineteen
+  came (the bin, its O-ring, two shafts' worth of lobes, cranks, grips and retaining rings, four brackets, the front
+  support, the grip fin, the sensor and its bracket under their new names, and four fastener groups). Every new part maps
+  to a line: M4, A1 or FX. The 2 missing and the 9 inconsistent are the same parts as on 2026-12-05. With the monitoring
+  hardware on: 361 parts (353), 163 priced, 5 unpriced, 69 generic, 112 custom, 2 missing, 9 inconsistent, 1 excluded.
+- **Not in the audit:** the brush cartridge is drawn only with `LPBF_BRUSH=1`, and the audit's model is the default one,
+  with the blade cartridge. Its holder, strips, bristles and four M3 screws are in M5's estimate.
+
 ## 2026-12-05: re-run with PR 281's monitoring merged
 
-**Today's total (2026-12-05): $87,370 – $174,707** in 66 lines. One line, T5 (monitoring steps 7–8), is an option at
+**Total on 2026-12-05: $87,370 – $174,707** in 66 lines. One line, T5 (monitoring steps 7–8), is an option at
 qty 0 and is outside the total. The tables under "Counts by status" are generated from today's model and today's
 `bom.csv`. The "Short answer" further down is the audit as it ended on 2026-11-22 and was not rewritten.
 

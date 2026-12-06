@@ -182,6 +182,26 @@ The build-module choice in §2 keeps route 2 open, and route 1 needs nothing ext
 - a cover-slide cassette that can be changed without lifting the lid;
 - at the end of a build, the recoater sweeps leftover powder into the overflow.
 
+**Update, 2026-12-06: the last bullet is now a designed step, and the vacuum's part is smaller**
+([`powder-recovery.md`](powder-recovery.md)).
+
+- **Between alloys the recoater carries a brush cartridge** in place of its blade cartridge, one cartridge per alloy, and sweeps
+  the floor into the overflow before the plate comes out. Its two strips are 144 mm long, the length of the overflow slot, and
+  reach from behind the recoater's park to the slot: 59 % of the floor and an estimated 90 to 92 % of the powder on it (M50).
+- **The strip under the dose chute is closed.** The vacuum's wand cannot reach it under the parked recoater
+  ([`robot-ops.md`](robot-ops.md)); the brush parks behind it and sweeps it on every stroke.
+- **The overflow is a bin the length of the slot**, one per alloy, with no funnel under the floor: nothing fixed below the floor
+  plate holds powder back. The robot takes it out by two cranks and a grip block.
+- **What the vacuum is still for:** the band along the front wall (y −95 to −66), which the brush's strips do not cover and
+  where a carried plate drips (it is the vacuum job's first lane); the spill at a plate exchange; the door sill and the door's
+  seal land; and spills outside the chamber. By hand at service, with the same vacuum: the band along the back wall, the pocket
+  behind the parked recoater, and the strip right of the slot. It is no longer what cleans the blade's lane.
+- **Not designed: the bed's own unfused powder,** about ten times what is on the floor. It either leaves in its cylinder with the
+  module (route 2 above) or is raised in steps and brushed into the bin, which has the room; neither is drawn or checked
+  ([`powder-recovery.md`](powder-recovery.md) §6).
+- **Weighing the overflow** (§3) is the bin on a balance after each build: bin gross less its tare. With the brush pass the
+  floor's leftover is under 1 g, so dosed = bed + bin + floor closes to about a gram.
+
 **Sensors that confirm every step:**
 
 - plate present and seated: camera, plus an inductive or contact sensor;

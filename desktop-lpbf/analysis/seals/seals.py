@@ -150,8 +150,8 @@ def model_geometry():
     g = {}
     # lid O-ring: drawn 2.65 tall x 3.7 wide (squeezed section); door: 2.8 x 3.2; spigot: 2.6 x 3.0; drawer 1.6 x 1.8
     g["lid_path"] = ring_path(find("Lid O-ring"), 2.65 * 3.7)
-    if hasattr(L, "JAR"):                 # the overflow jar's depth below its KF-40 joint (cup bottom to joint), mm
-        g["jar_depth_mm"] = L.JAR["zj"] - L.JAR["z_bot"]
+    if hasattr(L, "BIN"):                 # the overflow bin's deepest bed: its front end, bottom to mouth, mm (2026-12-06; it was the jar's cup)
+        g["bin_depth_mm"] = L.BIN["depth_front"]
     # every other gland the model draws is registered in lpbf_low.GLANDS by build(); centre-line length of a loop = its inner
     # wall's perimeter + pi x groove width (offsetting a closed convex curve by w/2 adds pi w)
     GL = {k: dict(v) for k, v in L.GLANDS.items()}
@@ -349,10 +349,13 @@ def main():
              status="OK", in_model="feedthrough, spacer, 2 rings, clamp coupling in the wall bore, motor moved out", note="price not published; bearing load rating to be checked against the screw's axial load"),
         dict(key="recoater_right", seal="Recoater screw, right wall: blind bearing cap with a 2-020 FKM face O-ring", held_by="4 x M4", status="OK", in_model="cap, groove, ring, screws", note=""),
         dict(key="vac_port", seal="KF-25 vacuum port: stub welded into a 304 adapter plate, 2-024 FKM face O-ring on the 6061 wall", held_by="4 x M5", status="OK",
-             in_model="plate, groove, ring, screws", note="other KF stubs are welded to 316L parts (plenums, funnel) or machined in 6061 (side reservoir port)"),
+             in_model="plate, groove, ring, screws", note="other KF stubs are welded to 316L parts (plenums) or machined in 6061 (side reservoir port)"),
         dict(key="plenums", seal="Inlet (back wall) and outlet (under the floor) plenums, 316L on 6061: 2-044 FKM face O-rings", held_by="9 x M4 and 6 x M4 (counterbored)",
              status="OK", in_model="bolting flanges, grooves, rings, screws", note="never welded (dissimilar metals)"),
-        dict(key="funnel", seal="Overflow funnel block (316L) under the floor: 2-042 FKM face O-ring", held_by="4 x M4 (counterbored)", status="OK", in_model="groove, ring, screws", note=""),
+        dict(key="overflow_bin", seal="Overflow bin (316L) on the floor's underside: 2-047 FKM face O-ring in the bin's own flange", held_by="four eccentric lobes on two cam shafts (3 mm lift)",
+             status="CHECK", in_model="groove, ring, lobes, shafts, cranks, brackets",
+             note="seal load and cam torque by hand calculation (analysis/out/mech/overflow_bin.md: 332-889 N, 0.15-1.05 N m per shaft); the brackets are shimmed at assembly; "
+                  "no detent holds the cranks and no sensor tells clamped from released; leak-check on the bench"),
         dict(key="threaded_ports", seal="Argon in, O2 sample, pressure transducer, relief valve: SAE J1926 -4 (7/16-20) O-ring-boss ports, AS568-904 FKM",
              held_by="straight thread", status="OK", in_model="ports (thread, 12 deg O-ring chamfer, Ø4 drilling); stems of the transducer and valve",
              note="fittings McMaster 5182K862; transducer and relief valve must be ordered with SAE-4 male ends (not confirmed)"),
@@ -594,11 +597,11 @@ def main():
                       t_to_1mbar_s=t, tau_at_atm_s=tau_hi, cycles=cyc)
 
     # ---------------- powder beds during pump-down ----------------
-    # the overflow jar full to its KF-40 joint: since 2026-11-25 read from the model (lpbf_low.JAR); it was a 90 mm half nipple
-    # until round 5, and that 90 mm stayed here until round 6
-    hj = g.get("jar_depth_mm", 90.0) / 1000.0
+    # the overflow bin full to its mouth, at its deeper front end: since 2026-12-06 read from the model (lpbf_low.BIN); until then
+    # this was the overflow jar (47 mm below its KF-40 joint since round 6, a 90 mm half nipple before)
+    hj = g.get("bin_depth_mm", 85.0) / 1000.0
     beds = {"reservoir L (56 mm of powder)": 0.056, "build cylinder, end of build (40 mm)": 0.040,
-            f"overflow jar ({1000 * hj:.0f} mm, full to its joint)": hj, "reservoir M (40 mm)": 0.040}
+            f"overflow bin ({1000 * hj:.0f} mm at its front end, full to its mouth)": hj, "reservoir M (40 mm)": 0.040}
     lift = {}
     for name, h in beds.items():
         r_atm, dp, w = bed_lift_ratio(h, tau_hi, ATM)
@@ -606,7 +609,7 @@ def main():
         lift[name] = dict(h_mm=1000 * h, dp_over_weight_at_atm=r_atm, dp_over_weight_at_10mbar=r_10, dp_Pa=dp, weight_Pa=w,
                           tau_needed_s_for_0p3=tau_min_for(h, 0.3))
     R["powder_lift"] = dict(tau_s=tau_hi, k_m2=k_kozeny(), beds=lift, u_mf_mm_s=1000 * u_mf())
-    # soft pump: the slowest bed (the deepest: the L reservoir or the jar) needs tau >= tau_needed; a metering valve beside the main valve
+    # soft pump: the slowest bed (the deepest: the L reservoir or the overflow bin) needs tau >= tau_needed; a metering valve beside the main valve
     # limits the flow until ~100 mbar. Choked air flow through a valve of flow coefficient Cv (Swagelok gas sizing):
     # q [std L/min] = 6950 Cv P1 [bar] * 0.471 * sqrt(1 / (Gg T1)), Gg = 1, T1 = 293 K
     bed_need = max(lift, key=lambda n: lift[n]["tau_needed_s_for_0p3"])
@@ -741,7 +744,7 @@ def write_md(R):
     for n, v in pl["beds"].items():
         L.append(f"| {n} | {v['h_mm']:.0f} | {v['dp_over_weight_at_atm']:.2f} | {v['dp_over_weight_at_10mbar']:.2f} | {v['tau_needed_s_for_0p3']:.0f} |")
     sp = R["soft_pump"]
-    L += ["", f"**Soft pump:** the deepest bed ({sp.get('bed', 'overflow jar')}) needs τ ≥ {sp['tau_needed_s']:.0f} s, i.e. ≤ {sp['S_soft_Ls']:.2f} L/s ({sp['q_std_L_min']:.0f} std L/min) "
+    L += ["", f"**Soft pump:** the deepest bed ({sp.get('bed', 'overflow bin')}) needs τ ≥ {sp['tau_needed_s']:.0f} s, i.e. ≤ {sp['S_soft_Ls']:.2f} L/s ({sp['q_std_L_min']:.0f} std L/min) "
           f"until ~100 mbar: a metering valve of Cv ≥ {sp['Cv']:.2f} beside the main valve. Pump-down then takes ~{sp['t_total_to_1mbar_s'] / 60:.1f} min to 1 mbar. {sp['note']}.", ""]
     ro = R["reservoir_open_path"]
     L += ["", f"Reservoir before the dock seal and lid seal were drawn (open to the room through the powder column): at +20 mbar, **{ro['argon_out_at_20mbar_sccm']:.0f} sccm of argon leaves through the powder** "

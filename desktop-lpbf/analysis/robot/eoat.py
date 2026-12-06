@@ -149,7 +149,7 @@ def wand_mesh(s=WAND):
 # What the cell uses on the robot side. Prices and sources: robot-tooling.csv (written by ops.py from VENDOR below).
 TOOLS = {
     "stock pads": "Robotiq 2F-85 as delivered: guard-door handle, chamber-door handle and face push, drawer tab and wing heads, "
-                  "module handle, overflow jar",
+                  "module handle, overflow bin (its two crank grips and its grip block)",
     "plate fingers": "PLATE_FINGERS caps: build plate (S25, M50, L75), blade cartridge fin, reservoir handle fin, liner tabs",
     "wand": "WAND: chamber floor and wall cleaning with the ATEX vacuum",
 }

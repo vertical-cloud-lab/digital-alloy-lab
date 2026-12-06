@@ -32,9 +32,9 @@ models, and their inputs (permeability, outgassing, powder moisture) are uncerta
    [below](#the-atmosphere-cycle).
 3. **It's a roughing pump, with no turbo.** BOM line G2 is an Edwards nXDS6i dry scroll: oil-free, 6.2 m³/h peak pumping
    speed, 0.02 mbar ultimate.
-   - **Speed:** with a throttled start, it pumps the 11.3 L gas envelope to 1 mbar in about 1.1 min. One cycle takes about
-     3.6 min, and three take about 11 (1.5, 4 and 12 min until round 6, when the soft-pump check started reading the jar's
-     real depth from the model: [`analysis/out/seals/vacuum_purge.md`](analysis/out/seals/vacuum_purge.md)).
+   - **Speed:** with a throttled start, it pumps the 11.3 L gas envelope to 1 mbar in about 1.4 min. One cycle takes about
+     3.9 min, and three take about 12 (since 2026-12-06, when the 85 mm overflow bin took the soft-pump start to V/S ≥ 24 s; with
+     the 47 mm jar of round 6 they were 1.1, 3.6 and 11 min at 16 s, and with the first 90 mm jar 1.5, 4 and 12 min at 25 s: [`analysis/out/seals/vacuum_purge.md`](analysis/out/seals/vacuum_purge.md)).
    - **Three cycles reach the argon's own impurity:** 1.2–2.2 ppm O₂ in theory, with Ar 5.0 at 1–2 ppm.
    - **Why no turbo:** it would get there in one cycle instead of two, but no lower. It needs this pump as its backing pump
      anyway, and fine powder in a turbo wrecks it.
@@ -199,7 +199,7 @@ of the plan ([README](README.md) §5).
 | Base pressure here | ≈ 0.02 mbar after 5 min (the pump's ultimate, not the walls' outgassing) | 10⁻⁴–10⁻⁵ mbar after an hour or more, limited by the unbaked Al and FKM giving off water and by the KF-25 hose (~0.6 L/s in molecular flow) unless the turbo sits on the chamber |
 | O₂ after one cycle | 204 ppm at 1 mbar; 11 ppm if held at 0.05 mbar | 1.2–2.2 ppm |
 | O₂ after three cycles | **1.2–2.2 ppm** | **1.2–2.2 ppm**: the argon's own impurity sets both |
-| Time | ~3.6 min per cycle, ~11 min for three (round 6) | one cycle instead of two or three: a few minutes faster, if the turbo stays spinning behind a gate valve |
+| Time | ~3.9 min per cycle, ~12 min for three (2026-12-06, with the overflow bin's 24 s soft-pump start; 3.6 and 11 min in round 6) | one cycle instead of two or three: a few minutes faster, if the turbo stays spinning behind a gate valve |
 | Water | the walls give up water at a rate that falls as ~1/t; time and temperature set it, not the pump | the same; a turbo lowers the pressure, but the walls dry no faster unless they are heated |
 | Powder | an inlet filter (McMaster 3394N12) and the soft-pump start protect the scroll | fine Al powder wrecks a turbo's blades: it needs a filter, a gate valve and a slow start, and still risks a crash |
 | Cost | in the BOM | +$5–10k (turbo, controller, gate valve), not priced here |
@@ -268,7 +268,7 @@ when the build starts, and how much O₂ and water creep in over the hours of a 
 
 | Risk | Guard |
 |---|---|
-| Pumping down too fast lifts or fluidises the powder in the bed, reservoir and overflow jar (Δp up to 0.95 × the bed's weight in the 90 mm jar) | soft-pump start at V/S ≥ 25 s to 100 mbar ([`seals.md`](seals.md) §6) |
+| Pumping down too fast lifts or fluidizes the powder in the bed, reservoir and overflow bin (Δp up to 0.90 × the bed's weight in a full bin, 85 mm deep at its front end; 0.95 in the first 90 mm jar) | soft-pump start at V/S ≥ 25 s to 100 mbar ([`seals.md`](seals.md) §6: the bin needs 24 s) |
 | The back-fill inrush blows the bed | the same flow limit and a sintered diffuser |
 | Powder drawn into the pump | KF-25 inlet filter (McMaster 3394N12) on the scroll |
 | Powder on a seal when the chamber is closed | wipe and check the lid, door and drawer seals each build; the floor seal procedure above |

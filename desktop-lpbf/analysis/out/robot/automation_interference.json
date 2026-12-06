@@ -13,13 +13,13 @@
   "Liner pull tab, left (316L, 2 mm hanger: a web from the left side liner in to a grip plate 44 mm off it, inside the door opening's width; spot-welded)",
   "Liner pull tab, right (316L, 2 mm hanger: a web from the right side liner in to a grip plate 44 mm off it, inside the door opening's width; spot-welded)",
   "AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)",
-  "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)"
+  "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)"
  ],
  "states": [
   {
    "state": "closed, parked, piston up",
    "pose": {},
-   "pairs_checked": 79,
+   "pairs_checked": 72,
    "interferences": []
   },
   {
@@ -29,7 +29,7 @@
     "gdoor": 515.0,
     "piston": 8.0
    },
-   "pairs_checked": 77,
+   "pairs_checked": 70,
    "interferences": []
   },
   {
@@ -40,7 +40,7 @@
     "cartridge": -125.0,
     "drawer": -120.0
    },
-   "pairs_checked": 73,
+   "pairs_checked": 66,
    "interferences": []
   },
   {
@@ -49,7 +49,7 @@
     "recoater": 206.0,
     "piston": -42.0
    },
-   "pairs_checked": 79,
+   "pairs_checked": 72,
    "interferences": []
   },
   {
@@ -59,11 +59,20 @@
     "module": 40.0,
     "gdoor": 515.0
    },
-   "pairs_checked": 79,
+   "pairs_checked": 72,
    "interferences": []
   }
  ],
  "sweeps": [
+  {
+   "group": "bin",
+   "range": [
+    0.0,
+    263.0
+   ],
+   "steps": 25,
+   "interferences": []
+  },
   {
    "group": "door",
    "range": [
@@ -103,6 +112,62 @@
  ],
  "clearances": [
   {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "other": "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+   "gap_mm": 12.811
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "other": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
+   "gap_mm": 14.003
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "other": "Overflow bin cam crank, left (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the left shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
+   "gap_mm": 15.235
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "other": "Overflow bin crank grip, left (acetal, \u00d88 x 14, turns on the crank's pin; kept by a push-on ring)",
+   "gap_mm": 17.142
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "other": "Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped \u00d85 bore under the right shaft)",
+   "gap_mm": 18.446
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "other": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
+   "gap_mm": 20.125
+  },
+  {
+   "group": "bin",
+   "at": 153.42,
+   "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "other": "Guard frame (20 mm T-slot)",
+   "gap_mm": 29.0
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "other": "Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)",
+   "gap_mm": 32.0
+  },
+  {
    "group": "door",
    "at": 0.0,
    "moving": "Door drive shaft (\u00d86 D-shaft keyed into the left balance crank's hub)",
@@ -125,13 +190,6 @@
   },
   {
    "group": "door",
-   "at": 71.25,
-   "moving": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
-   "other": "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
-   "gap_mm": 2.5
-  },
-  {
-   "group": "door",
    "at": 0.0,
    "moving": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
    "other": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)",
@@ -139,24 +197,31 @@
   },
   {
    "group": "door",
-   "at": 0.0,
-   "moving": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
-   "other": "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
-   "gap_mm": 4.0
-  },
-  {
-   "group": "door",
-   "at": 71.25,
-   "moving": "Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)",
-   "other": "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
-   "gap_mm": 7.0
+   "at": 7.92,
+   "moving": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
+   "other": "Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
+   "gap_mm": 10.308
   },
   {
    "group": "door",
    "at": 7.92,
    "moving": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
-   "other": "Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
+   "other": "Drawer latch wing head, right (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
    "gap_mm": 10.308
+  },
+  {
+   "group": "door",
+   "at": 43.54,
+   "moving": "Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)",
+   "other": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)",
+   "gap_mm": 10.552
+  },
+  {
+   "group": "door",
+   "at": 71.25,
+   "moving": "Door drive shaft (\u00d86 D-shaft keyed into the left balance crank's hub)",
+   "other": "Door balance springs (2 x torsion spring, 302 SS wire \u00d82.5, mean \u00d830, 7.75 turns, axial ends; 0.48 N m/rad each, wound 12.3 deg at shut; drawn as their envelope)",
+   "gap_mm": 10.733
   },
   {
    "group": "drawer",
@@ -299,5 +364,5 @@
    "gap_mm": 207.239
   }
  ],
- "runtime_s": 145.8
+ "runtime_s": 138.6
 }

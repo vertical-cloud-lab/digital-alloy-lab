@@ -5,6 +5,55 @@ Written 2026-11-20 for [PR #266](https://github.com/vertical-cloud-lab/digital-a
 This note covers what a person does. Automated operations (the build loop, robot plate and reservoir handling) are
 covered separately. Nothing has been built or tried on a mock-up.
 
+## Powder recovery (2026-12-06): a brush pass, and the overflow bin on two cranks
+
+[`powder-recovery.md`](powder-recovery.md) replaces the overflow funnel, its KF-40 port, the jar and the jar's toggle clamp with
+a bin the length of the overflow slot on two cam shafts, and gives the recoater a brush cartridge for the pass between alloys
+(drawn with `LPBF_BRUSH=1`). The catalog ([`analysis/ops/operations.py`](analysis/ops/operations.py)) follows it:
+
+| Op | What changed |
+|---|---|
+| A2 | A2.12–A2.20 take the place of the funnel block, port, jar and clamp (were A2.12–A2.17): the four cam brackets in from the front and up under the floor, with eight M4 screws and a shim under each; the right shaft's front support plate onto the front-right leg's front face with two M4 screws from the front; the two cam shafts, each with its crank and grip, in from the front through the C-shaped bores; the four lobes and the two E-clips (a note: no path is checked for them); the bin's sensor and its bracket; the bin |
+| U4 | U4.2 is the brush pass (a note: it is the recoater's own motion). U4.6 shuts the chamber door. U4.7–U4.8 the right crank, half a turn. U4.9–U4.10 the left crank. U4.11–U4.12 the grip block, and the bin 3 mm down and straight out over the shafts. U4.13 a clean bin back, the left crank turned first and the right one last |
+| M2b | New, and only with the brush cartridge fitted: the cartridge out of the recoater arm by hand, as the robot takes it (fingers on its grip fin, 27 mm out of the pocket, up 12 mm, out through the door). With the brush fitted the model has no blade, so M2 (the blade's two screws) is left out of that catalog |
+| M3 | M3.9 is "vacuum what the brush pass does not reach": the band along the front wall, the strips beside the side walls, the pocket behind the parked recoater, the port's rim |
+| M10 | M10.4 is the bin's sensor |
+
+**Results on the final model.** Every step that existed before gives the same result as on the model before this change, on every
+run below.
+
+| Run | Pass / warn / fail | Before | What moved |
+|---|---|---|---|
+| M50, whole catalog ([`results-M50-recovery.md`](analysis/out/ops/results-M50-recovery.md)) | 105 / 1 / 22 | 99 / 1 / 23 ([`results-M50-items11-16.md`](analysis/out/ops/results-M50-items11-16.md)) | the new A2 and U4 steps pass (A2.12–A2.20 except the note, U4.7, U4.9, U4.11, U4.12); the fail that went is the funnel's four screws up into the floor (old A2.13), which the bin's eight bracket screws replace and a hex key reaches; M10.4 fails as the jar sensor's nuts did |
+| M50 with the monitoring hardware, whole catalog ([`results-M50-recovery-monitoring.md`](analysis/out/ops/results-M50-recovery-monitoring.md)) | 107 / 1 / 22 | 101 / 1 / 23 ([`results-M50-monitoring-item16-full.md`](analysis/out/ops/results-M50-monitoring-item16-full.md)) | the same steps as without it. The purge lever and tube (M3.6–M3.7) and the left liner (M3.8) pass; the recoater servo's removal (M8.1–M8.3) fails as before |
+| M50 with the brush cartridge: M2b, U4, M3 ([`results-M50-recovery-brush.md`](analysis/out/ops/results-M50-recovery-brush.md)) | 14 / 0 / 0 | new | M2b.1 (fingers on the cartridge's fin, the forearm 15 to 20° above level over the open door) and M2b.2 (27 mm out of the pocket, 12 mm up, out through the door; 0.05 mm over the module's top, where the bristles are drawn) pass; U4 and M3 give what they give with the blade cartridge. The first run of M2b failed both steps and was corrected (below) |
+| S25 and L75: A2, S1–S3, U1, U2, U4, M3, M8, M10 ([`results-S25-recovery.md`](analysis/out/ops/results-S25-recovery.md), [`results-L75-recovery.md`](analysis/out/ops/results-L75-recovery.md)) | 75 / 1 / 13 on each | 20 / 0 / 3 on each over U1, U2, U4, M3, M8 and S1–S3 ([`results-S25-items11-16.md`](analysis/out/ops/results-S25-items11-16.md), [`results-L75-items11-16.md`](analysis/out/ops/results-L75-items11-16.md)); A2 and M10 had not been run on these two | step for step the same as M50's results over these ten operations; in the eight that were run before, the new U4 steps pass and nothing else moved (22 / 0 / 3) |
+| S25 and L75 with the monitoring hardware: U4, M3, M8 ([`results-S25-recovery-monitoring.md`](analysis/out/ops/results-S25-recovery-monitoring.md), [`results-L75-recovery-monitoring.md`](analysis/out/ops/results-L75-recovery-monitoring.md)) | 15 / 0 / 3 on each | 13 / 0 / 3 on each ([`results-S25-monitoring-item16.md`](analysis/out/ops/results-S25-monitoring-item16.md), [`results-L75-monitoring-item16.md`](analysis/out/ops/results-L75-monitoring-item16.md)) | the new U4 steps pass; M3.6–M3.8 pass; the three fails are M8.1–M8.3, as before and as on M50 |
+
+- **The door.** It stays wherever it is left (decisions.md item 11), so no step assumes it falls open or shut. The plate comes
+  out with it open (U4.4–U4.5); U4.6 then shuts it, by its drive or by hand (6.6–13.7 N at the handle), because fully open it
+  lies over the two cranks. Nothing touches there (`analysis/mech/bin_states.py` turns both cranks through their half turns with the door at 30, 60 and 95°: 0 overlaps); it is the
+  hand's way to the grips that the open door covers. U4.7, U4.9 and U4.11 are checked with the door shut.
+- **The order of the cranks.** The right one is released first and clamped last: while it points in, it stands beside the left
+  crank's grip, where the fingers have to be. U4.9 is checked with the right crank already pointing out.
+- **Half a turn, in – down – out.** Each crank is carried through the bottom of its circle, so the two shafts turn in opposite
+  directions. It takes 0.15–1.05 N·m per shaft (0.44 nominal), 10–70 N at the grip
+  ([`overflow_bin.md`](analysis/out/mech/overflow_bin.md)). The catalog does not check the turn itself; the exact-overlap
+  sweeps of both cranks do (`interference.py`, groups `bincrank` and `bincrankl`).
+- **The bin's bracket screws (A2.13)** are reached with a 3 mm hex key, long arm in; a torque driver does not fit between the
+  floor and the tray, as for the outlet plenum's screws (A2.11).
+- **The bin sensor's nuts (M10.4)** can't be reached with everything in place, as the jar sensor's could not: the bracket needs
+  an open slot or a clip mount. Not changed here.
+- **With the monitoring hardware** the left liner is still M3.8, after the purge lever and tube (M3.6–M3.7), and the vacuum note
+  comes after the liners.
+- **The brush cartridge's own steps (M2b) failed their first run and were corrected.** The reach to the fin came in level, onto
+  the open door, and from 45° above it met the frame; it now comes in 15 to 20° above level with the fingertips 15 mm onto the
+  fin. The path check counted the pocket's ball plungers, which the cartridge rides over as it leaves (they are its detent), so
+  the step now ignores them. The blade's own swap (M2: two M3 screws) is not in the catalog while the brush is fitted, because
+  the recoater then carries no blade.
+- **Times** (the catalog's rough figures). U4 is 90 minutes with the cool-down (was 87: the brush pass is three more); A2 is
+  686 minutes (was 667), for the brackets' shimming and the shafts.
+
 ## Item 16 (2026-12-05): the LW purge tube comes out first; the feedthrough leaves under the side camera
 
 decisions.md item 16 asked for two fixes to the monitoring hardware (`LPBF_MONITORING=1`). Both now pass on M50, S25 and L75

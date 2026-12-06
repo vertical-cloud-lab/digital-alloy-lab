@@ -348,7 +348,7 @@
   ]
  },
  {
-  "part": "Overflow funnel block (316L, bolted, FKM face O-ring)",
+  "part": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
   "bom": "M4",
   "mcm": "",
   "mat": "ss316l",
@@ -356,7 +356,7 @@
   "tags": []
  },
  {
-  "part": "Overflow funnel O-ring (FKM 75A 2-042, face seal under the floor)",
+  "part": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
   "bom": "M4",
   "mcm": "",
   "mat": "fkm",
@@ -364,31 +364,87 @@
   "tags": []
  },
  {
-  "part": "Overflow port (KF-40, weld stub to 40 mm)",
-  "bom": "G7",
-  "mcm": "KF40_WELD",
-  "mat": "ss304",
-  "module": "process",
-  "tags": []
- },
- {
-  "part": "Overflow jar (KF-40 flange on a 2.5 in. 316L cup, 47 mm, ~104 cm3, welded bottom)",
+  "part": "Overflow bin cam shafts (2 x 17-4 PH H1025, Ø5: the left one 193 long, the right one 232; the dropped bin slides out over them)",
   "bom": "M4",
-  "mcm": "KF40_NIPPLE",
+  "mcm": "",
   "mat": "ss304",
   "module": "process",
   "tags": []
  },
  {
-  "part": "Overflow clamp (KF-40 toggle, MKS 100318805; lever to the front)",
-  "bom": "G7",
-  "mcm": "KF40_TOGGLE",
+  "part": "Overflow bin shaft retaining rings (2 x E-style, DIN 6799-4, behind the rails' back ends: the bin's stop)",
+  "bom": "M4",
+  "mcm": "",
+  "mat": "steel",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Overflow bin cam crank, left (17-4 PH, Ø5: a 15 mm arm and a 16 mm pin welded to the left shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
+  "bom": "M4",
+  "mcm": "",
+  "mat": "ss304",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Overflow bin crank grip, left (acetal, Ø8 x 14, turns on the crank's pin; kept by a push-on ring)",
+  "bom": "M4",
+  "mcm": "",
+  "mat": "misc",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Overflow bin cam crank, right (17-4 PH, Ø5: a 15 mm arm and a 16 mm pin welded to the right shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
+  "bom": "M4",
+  "mcm": "",
+  "mat": "ss304",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Overflow bin crank grip, right (acetal, Ø8 x 14, turns on the crank's pin; kept by a push-on ring)",
+  "bom": "M4",
+  "mcm": "",
+  "mat": "misc",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Overflow bin cam lobes, front (2 x 17-4 PH, Ø10 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+  "bom": "M4",
+  "mcm": "",
+  "mat": "steel",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Overflow bin cam lobes, back (2 x 17-4 PH, Ø10 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+  "bom": "M4",
+  "mcm": "",
+  "mat": "steel",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)",
+  "bom": "M4",
+  "mcm": "",
   "mat": "al6061",
   "module": "process",
   "tags": []
  },
  {
-  "part": "Overflow-jar present sensor (inductive M12, PNP)",
+  "part": "Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped Ø5 bore under the right shaft)",
+  "bom": "M4",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Overflow-bin present sensor (inductive M12, PNP)",
   "bom": "A1",
   "mcm": "",
   "mat": "misc",
@@ -396,7 +452,7 @@
   "tags": []
  },
  {
-  "part": "Overflow-jar sensor bracket (6061, 6 mm, on the front-right leg)",
+  "part": "Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)",
   "bom": "A1",
   "mcm": "",
   "mat": "al6061",
@@ -1999,25 +2055,25 @@
   ]
  },
  {
-  "part": "Overflow-funnel screws, M4 x 12 316, counterbored (4 x McMaster 92290A148)",
+  "part": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
   "bom": "M4",
   "mcm": "92290A148",
   "mat": "ss316l",
   "module": "process",
   "tags": [
    "fastener",
-   "funnel"
+   "bin_brackets"
   ]
  },
  {
-  "part": "Overflow-funnel helical inserts, M4 x 6 18-8, in the floor (4 x McMaster 91732A656)",
+  "part": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
   "bom": "M4",
   "mcm": "91732A656",
   "mat": "ss304",
   "module": "process",
   "tags": [
    "fastener",
-   "funnel"
+   "bin_brackets"
   ]
  },
  {
@@ -2153,7 +2209,7 @@
   ]
  },
  {
-  "part": "Jar-sensor bracket screws, M4 x 10 316, into the front-right leg (2 x McMaster 92290A144)",
+  "part": "Bin-sensor bracket screws, M4 x 10 316, into the front-right leg (2 x McMaster 92290A144)",
   "bom": "A1",
   "mcm": "92290A144",
   "mat": "ss316l",
@@ -2161,6 +2217,17 @@
   "tags": [
    "fastener",
    "jar_sensor"
+  ]
+ },
+ {
+  "part": "Bin-shaft front support screws, M4 x 12 316, into the front-right leg (2 x McMaster 92290A148)",
+  "bom": "M4",
+  "mcm": "92290A148",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "fastener",
+   "bin_front_support"
   ]
  },
  {
@@ -2317,7 +2384,7 @@
   ]
  },
  {
-  "part": "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
+  "part": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
   "bom": "M4",
   "mcm": "",
   "mat": "al6061",

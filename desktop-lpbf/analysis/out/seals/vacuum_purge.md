@@ -8,11 +8,11 @@ Gas envelope 11.3 L; build at +20 mbar of argon. sccs = std cc/s.
 
 | Design | O₂ (sccs) | N₂ (sccs) | H₂O (sccs) | O₂ during a build (ppm/h) | H₂O during a build (ppm/h) | Ar make-up for 10 ppm O₂ (sccm) | Rate of rise at vacuum (mbar/min) |
 |---|---|---|---|---|---|---|---|
-| solid block (no floor joint, rail inserts blind in the wall) | 5.57e-06 | 2.85e-06 | 5.02e-05 | 1.74 | 15.7 | 37.2 | 3.15e-04 |
-| frame + floor plate (as drawn) | 7.02e-06 | 3.58e-06 | 6.32e-05 | 2.19 | 19.7 | 46.8 | 3.97e-04 |
+| solid block (no floor joint, rail inserts blind in the wall) | 5.67e-06 | 2.90e-06 | 5.11e-05 | 1.77 | 15.9 | 37.8 | 3.20e-04 |
+| frame + floor plate (as drawn) | 7.11e-06 | 3.63e-06 | 6.41e-05 | 2.22 | 20.0 | 47.4 | 4.02e-04 |
 | the floor joint alone (947 mm cord at 60 C + 4 bonded washers) | 1.44e-06 | 7.38e-07 | 1.30e-05 | 0.45 | 4.1 | 9.6 | 8.16e-05 |
 
-The frame lets in 26 % more O₂ by permeation than the block did. The floor cord is taken at 60 °C; at 40 °C its share would be 0.42× that. N₂/O₂ = 0.51 through FKM (Parker). The 4 bonded washers add 3.53e-08 sccs of O₂.
+The frame lets in 25 % more O₂ by permeation than the block did. The floor cord is taken at 60 °C; at 40 °C its share would be 0.42× that. N₂/O₂ = 0.51 through FKM (Parker). The 4 bonded washers add 3.53e-08 sccs of O₂.
 
 ## 2. Real leaks: one defect channel across a 2 mm seal land
 
@@ -24,7 +24,7 @@ The frame lets in 26 % more O₂ by permeation than the block did. The floor cor
 | 20 | 7.97e-03 | 0.04 | 0.02 | 0.63 | 63.1 | 1.97e-32 |
 | 45 | 0.20 | 1.08 | 0.39 | 3.19 | 319.4 | 2.49e-142 |
 
-For comparison, permeation through every seal brings in 7.02e-06 sccs of O₂ during a build.
+For comparison, permeation through every seal brings in 7.11e-06 sccs of O₂ during a build.
 
 The leak budget in `seals.md` is 1e-4 mbar·L/s in all, a rise of 5e-4 mbar/min; the acceptance test passes under 1e-3 mbar/min.
 
@@ -39,7 +39,7 @@ The leak budget in `seals.md` is 1e-4 mbar·L/s in all, a rise of 5e-4 mbar/min;
 
 Listed 6.2 m³/h peak pumping speed (1.72 L/s), ultimate 0.02 mbar; two KF-25 bellows (1.2 m). Effective speed at the chamber (L/s): 800 mbar 1.72, 100 mbar 1.72, 10 mbar 1.70, 1 mbar 1.53, 0.1 mbar 0.85, 0.05 mbar 0.60.
 
-Pump-down from 1013 mbar with the soft-pump start (V/S = 16 s to 100 mbar), against the walls' outgassing 5 min after closing: 100 mbar: 0.6 min, 10 mbar: 0.9 min, 1 mbar: 1.1 min, 0.1 mbar: 1.5 min, 0.05 mbar: 1.7 min.
+Pump-down from 1013 mbar with the soft-pump start (V/S = 24 s to 100 mbar), against the walls' outgassing 5 min after closing: 100 mbar: 0.9 min, 10 mbar: 1.2 min, 1 mbar: 1.4 min, 0.1 mbar: 1.8 min, 0.05 mbar: 2.0 min.
 
 | Minutes after closing | Wall + seal outgassing (mbar·L/s) | Base pressure (mbar) |
 |---|---|---|
@@ -47,7 +47,7 @@ Pump-down from 1013 mbar with the soft-pump start (V/S = 16 s to 100 mbar), agai
 | 15 | 2.41e-04 | 0.020 |
 | 60 | 6.02e-05 | 0.020 |
 
-O₂ after each cycle (pump to the base pressure, 2 min hold with a 1e-4 mbar·L/s leak, back-fill to +20 mbar). One cycle takes ~3.6 min, three ~11 min.
+O₂ after each cycle (pump to the base pressure, 2 min hold with a 1e-4 mbar·L/s leak, back-fill to +20 mbar). One cycle takes ~3.9 min, three ~12 min.
 
 | Base pressure | Ar 5.0 at 1 ppm O₂: cycles 1 / 2 / 3 (ppm) | at 2 ppm O₂ (ppm) |
 |---|---|---|
