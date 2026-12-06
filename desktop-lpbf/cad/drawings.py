@@ -18,12 +18,14 @@ and the S25 and L75 modules' own parts.
 
 The drawings are generated, not checked: no machinist or engineer has reviewed them. Every sheet says so.
 
-Run (from the repo root; about 15-25 min for the whole set):
+Run (from the repo root; about 12 min for the whole set with the assembly sheets, on the runner with other jobs going):
     xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/venv/bin/python desktop-lpbf/cad/drawings.py [--only=KEY,KEY] [--no-assembly]
         [--no-parts] [--out=DIR]
   --only: draw only the parts whose name contains one of the keys (comma-separated); --priority: only the PRIORITY parts.
+  Both number from DLP-001 and write to /tmp/dlp-drawings-subset unless --out is given.
 Writes desktop-lpbf/drawings/: pdf/<number>-<slug>.pdf, dxf/<number>-<slug>.dxf (views at 1:1, ordinate dimensions,
-tables), drawing-set.pdf (every sheet), index.csv and README.md.
+tables), drawing-set.pdf (every sheet, the assembly sheets first), index.csv and index.json; then the assembly sheets
+(cad/drawings_assembly.py) unless --no-assembly. drawings/README.md is written by hand.
 """
 from __future__ import annotations
 
@@ -62,6 +64,7 @@ from OCP.TopoDS import TopoDS  # noqa: E402
 import fasteners as FS  # noqa: E402
 import joints as J  # noqa: E402
 import lpbf_low as M  # noqa: E402
+import module_params as MP  # noqa: E402
 
 OUT = REPO / "desktop-lpbf" / "drawings"
 SHEET_W, SHEET_H = 431.8, 279.4                   # ANSI B landscape, mm
@@ -195,8 +198,8 @@ FIX = {  # name key -> (function(rep) -> solid, note): features the drawing adds
     "LW purge fitting": (None, "The model draws this as the envelope of a bought SAE-4 (7/16-20 O-ring boss) x 1/8 in. tube fitting in 316, which "
                          "is not chosen yet. The shop work is the modification: bore the chosen fitting through for the tube and fit the O-ring "
                          "sliding seal (purge_pull.md). Check the fitting's own drawing before boring."),
-    "Overflow bin cam shafts": (None, "The flats for the lobes' M3 set screws are not in the model (depth and position to be decided with the "
-                                "lobes' set-screw holes)."),
+    "Overflow bin cam shafts": (None, "The E-clip grooves and the flats for the lobes' M3 set screws are not in the model (sizes and "
+                                "positions to be decided with the lobes' set-screw holes; machining.md, 2026-12-06)."),
 }
 
 
@@ -291,6 +294,30 @@ def signature(solid):
 
 
 # -------------------------------------------------------------------------------------------------- tolerances the analyses need
+ALL_GLANDS: dict = {}   # every module build's GLANDS: build() clears GLANDS, so after the L75 build it holds only the L75's
+MOD_RE = re.compile(r"\b(S25|M50|L75)\b")
+
+
+def h7_upper(d):
+    """ISO 286-2 H7 upper deviation (mm) for a bore of diameter d, 18 to 80 mm."""
+    return 0.021 if d <= 30 else 0.025 if d <= 50 else 0.030
+
+
+def module_row(lab, f, r, src):
+    """A build module's bore and rod-gland rows for its own size (machining.md gives the M50's)."""
+    if f == "Bore":
+        m = MP.MODULES[lab]
+        r = (f"Ø{m['bore']:.2f} H7 (+{h7_upper(m['bore']):.3f}/0), Ra <= 0.4 um, honed after welding; the plate keeps a "
+             f"{m['plate_clear']:.2f} mm cold gap")
+        src = "machining.md" if lab == "M50" else "machining.md gives the M50's Ø50.80; this module's bore and gap from module_params.MODULES, H7 from ISO 286-2"
+    elif f == "Rod glands":
+        g = MP.ROD_GLAND[lab]
+        r = (f"2 x {g['ring']} grooves Ø{g['groove_d']:.2f} in a Ø{g['throat_d']:.2f} throat "
+             f"({(g['groove_d'] - g['throat_d']) / 2:.2f} deep, {g['width']:.1f} wide)")
+        src = "module_params.ROD_GLAND; machining.md, seals.md section 8"
+    return f, r, src
+
+
 GLAND_PART = {  # GLANDS key -> the part the groove is cut in
     "spigot": "Build module", "gland_plate": "bottom flange", "rod_": "bottom flange", "overflow_bin": "Overflow bin (",
     "floor": "Chamber floor plate", "inlet_plenum": "Cross-flow inlet plenum", "outlet_plenum": "Cross-flow outlet plenum",
@@ -323,8 +350,8 @@ CRIT = [  # (part-name key, feature, requirement, source): every row is read fro
     ("Hollow piston rod", "Rod", "seamless; polished to Ra <= 0.2 um where it runs in the rod glands", "machining.md; the model's part name"),
     ("Build plate", "Bayonet ramps", "0.4 mm rise over 40 deg; the disc springs work at <= 0.10 mm, so hold the ramp height to about +/-0.02 "
      "(suggested)", "machining.md, hot-swap.md (ii)"),
-    ("Overflow bin (", "Face groove for the 2-047 ring", "1.32 deep x 2.60 wide, +/-0.05; Ra <= 0.8 um on the sealing face, 1.6 um on the flanks; "
-     "lands 1.5 inside the groove (over the wall) and 1.9 outside it", "seals.md, powder-recovery.md section 8"),
+    ("Overflow bin (", "Lands round the 2-047's groove", "1.5 mm inside the groove (over the wall) and 1.9 mm outside it, on the 6 mm "
+     "flange (the groove itself is the O-ring row below)", "seals.md, powder-recovery.md section 8"),
     ("Overflow bin (", "Rails", "Nitronic 60 (UNS S21800) flat 9 x 4, welded to the long walls; the lobes bear on them in line contact at "
      "380-490 MPa", "lpbf_low.py, analysis/mech/overflow_bin.py"),
     ("Overflow bin cam lobes", "Bore", "Ø5 bore 1.5 off the Ø10 OD's axis (3.0 mm lift); the clamped height sets the bin's O-ring squeeze "
@@ -332,6 +359,12 @@ CRIT = [  # (part-name key, feature, requirement, source): every row is read fro
     ("Overflow bin cam shafts", "Shafts", "Ø5, 17-4 PH H1025", "lpbf_low.BIN"),
     ("Overflow bin cam brackets", "C-shaped bores", "Ø5.10 (as modeled) on the shafts' axes; the foot wraps 1 mm above the shaft's center so "
      "the shaft goes in along its axis and cannot lift out; shimmed at assembly", "lpbf_low.py"),
+    ("Overflow bin cam brackets", "DFM", "each Ø8 x 33 mm counterbore leaves 0.5 mm walls at the leg's sides (X). In Y, the front pair's "
+     "18 mm legs leave no wall (the counterbores are tangent to the front and back faces) and the back pair's 16 mm legs are broken "
+     "through 1 mm on both faces, open over a 5.3 mm chord for the full depth. Change the leg or the screw before cutting: a wider leg "
+     "alone does not fix it; a plain Ø4.5 hole with the screw head on the foot does",
+     "machining.md (2026-12-06), joints.py bin_brackets, lpbf_low.BIN['brackets_y']"),
+    ("Overflow bin grip fin", "DFM", "inside corners are drawn sharp: give them the cutter's radius", "dfm.py, machining.md (2026-12-06)"),
     ("Overflow bin shaft front support", "C-shaped bore", "Ø5.10 (as modeled), on the right shaft's axis with the brackets' bores", "lpbf_low.py"),
     ("Overflow bin cam crank", "Arm and pin", "15 mm arm and a pin for the acetal grip, welded to the shaft's front end", "lpbf_low.BIN"),
     ("Overflow bin crank grip", "Bore", "Ø5.2 on the crank's Ø5 pin (turns freely); kept by a push-on ring", "lpbf_low.py"),
@@ -487,14 +520,14 @@ def planar_positions(solid, axis, keep=10):
         else:
             pos[k] = a
     ranked = sorted(pos.items(), key=lambda t: -t[1])
-    out = {round(lo[axis], 2), round(hi[axis], 2)}
+    out = [round(lo[axis], 2), round(hi[axis], 2)]                # the two ends first, then the largest faces
     span = hi[axis] - lo[axis]
     for x, a in ranked:
         if len(out) >= keep:
             break
         if all(abs(x - q) > max(0.4, 0.012 * span) for q in out):
-            out.add(round(x, 2))
-    return sorted(out)
+            out.append(round(x, 2))
+    return out
 
 
 # -------------------------------------------------------------------------------------------------- hole specs from the joints
@@ -669,12 +702,26 @@ def analyze(p, kind, rep0, count, note, module_tag, specs, also=()):
         thru = False
         mouth = a1
         if g["hole"]:
-            eps = 0.3
-            out0 = not classify_point(rep, a0 - eps * u)
-            out1 = not classify_point(rep, a1 + eps * u)
+            # an end is open when the space just past it is empty out to near the hole's own radius (four probes, three must be
+            # empty): a counterbore's inner end opens onto its smaller hole's step, which is solid at that radius, so the
+            # counterbore is not THRU and its mouth is the outer end
+            p1 = np.cross(u, [1.0, 0.0, 0.0])
+            if np.linalg.norm(p1) < 0.1:
+                p1 = np.cross(u, [0.0, 1.0, 0.0])
+            p1 = p1 / np.linalg.norm(p1)
+            p2 = np.cross(u, p1)
+            rr = 0.85 * g["r"]
+
+            def open_end(pt):
+                return sum(not classify_point(rep, pt + rr * q) for q in (p1, -p1, p2, -p2)) >= 3
+
+            out0 = open_end(a0 - 0.3 * u)
+            out1 = open_end(a1 + 0.3 * u)
             thru = out0 and out1
-            mouth = a1 if out1 else a0
+            mouth = a1 if (out1 or not out0) else a0
         spec = hole_spec(g, specs, R.T @ mid) if g["hole"] else ""
+        if spec.startswith("counterbore"):                  # the depth the model cuts, which can exceed the catalog's
+            spec = re.sub(r"x [0-9.]+ deep", f"x {L:.2f} deep as modeled", spec)
         feats.append(dict(type=typ, d=2 * g["r"], u=u, a0=a0, a1=a1, mouth=mouth, L=L, thru=thru, spec=spec))
     # the drilled run-out below a helical insert's STI thread is drawn as a thread-size hole: say what it is
     sti = [f for f in feats if f["spec"].startswith("STI")]
@@ -703,15 +750,27 @@ def analyze(p, kind, rep0, count, note, module_tag, specs, also=()):
     vol = rep.Volume()
     n_sol = max(1, len(p.shape.Solids() or [p.shape]))
     mass = (p.mass_kg / n_sol) if (p.mass_kg and not item_material(p.name, rep0) and not fix) else vol * rho / 1e6
-    return dict(name=p.name, kind=kind, lo=lo, hi=hi, size=size, views=views, exact=exact, feats=feats,
-                pos=[planar_positions(rep, k) for k in range(3)], count=count, note=note, mat=mat, rho=rho, mass=mass,
+    valid = bool(rep0.isValid())
+    if not valid:
+        print(f"  WARNING: OpenCascade reports {p.name[:60]!r}'s solid as not valid", flush=True)
+    return dict(name=p.name, kind=kind, lo=lo, hi=hi, size=size, views=views, exact=exact, feats=feats, valid=valid,
+                pos_rank=[planar_positions(rep, k) for k in range(3)], count=count, note=note, mat=mat, rho=rho, mass=mass,
                 bom=p.bom, finish=finish_text(p, kind), module=module_tag, mcm=p.mcm, rotated=not np.allclose(R, np.eye(3)),
                 fixnote=fix[1] if fix else "", also=list(also))
 
 
 def crit_rows(name):
     rows = [(f, r, s) for k, f, r, s in CRIT if k in name]
-    for gk, g in M.GLANDS.items():
+    lab = (MOD_RE.search(name) or [None, None])[1]
+    if lab:
+        rows = [module_row(lab, *row) for row in rows]
+    for gk, g in (ALL_GLANDS or M.GLANDS).items():
+        mk = re.search(r"_(S25|M50|L75)$", gk)
+        if mk and mk.group(1) != lab:
+            continue                       # another module's gland plate or rod gland
+        mk = re.match(r"reservoir_lid_([SML])$", gk)
+        if mk and f"Reservoir {mk.group(1)} " not in name:
+            continue                       # another reservoir's lid
         part = next((v for k, v in GLAND_PART.items() if gk.startswith(k)), None)
         if part and part in name and g.get("depth") and not any(f"{g['width']:.2f} +/-0.05 wide" in r[1] for r in rows):
             dt = "half-dovetail " if g.get("dovetail") else ""
@@ -829,33 +888,31 @@ def draw_pdf_sheet(fig, info, number, title, sheet_no, n_sheets, rows_feats, row
             X, Y, N = view_axes(view)
             u0, v0, u1, v1 = view_lo(info, view)
             ox, oy = L[view]
-            vals = info["pos"][axis3]
-            last = -1e9
-            for i, val in enumerate(vals):
-                rel = val - lo[axis3]
+            span_sheet = s * (info["hi"][axis3] - info["lo"][axis3])
+            n_max = max(2, int((span_sheet + 5.2) / 2.6) + 1)          # what fits along the view, with a label's overflow each side
+            vals = sorted(info["pos_rank"][axis3][:n_max])
+            true = []
+            for val in vals:
                 pnt = lo.copy()
                 pnt[axis3] = val
+                true.append(ox + s * ((pnt @ X) - u0) if along == "u" else oy + s * ((pnt @ Y) - v0))
+            start = ox if along == "u" else oy
+            lab = spread(true, 2.6, start - 1.0)          # labels 2.6 mm apart, each crowd centered on its features
+            for val, t, q in zip(vals, true, lab):
+                rel = val - lo[axis3]
                 if along == "u":
-                    xs = ox + s * ((pnt @ X) - u0)
-                    y_edge = oy - 1.0
                     ytxt = oy - 4.0
-                    xt = max(xs, last + 2.6)
-                    ax.plot([xs, xs, xt], [y_edge, ytxt + 1.2, ytxt + 0.4], color="k", lw=LW_D)
-                    T(xt, ytxt, fmt(rel), 1.9, rotation=90, ha="center", va="top")
-                    last = xt
+                    ax.plot([t, t, q], [oy - 1.0, ytxt + 1.2, ytxt + 0.4], color="k", lw=LW_D)
+                    T(q, ytxt, fmt(rel), 1.9, rotation=90, ha="center", va="top")
                 else:
-                    ys = oy + s * ((pnt @ Y) - v0)
-                    x_edge = ox - 1.0
                     xtxt = ox - 4.0
-                    yt = max(ys, last + 2.6)
-                    ax.plot([x_edge, xtxt + 1.2, xtxt + 0.4], [ys, ys, yt], color="k", lw=LW_D)
-                    T(xtxt, yt, fmt(rel), 1.9, ha="right", va="center")
-                    last = yt
-            # axis label
+                    ax.plot([ox - 1.0, xtxt + 1.2, xtxt + 0.4], [t, t, q], color="k", lw=LW_D)
+                    T(xtxt, q, fmt(rel), 1.9, ha="right", va="center")
+            # axis label, clear of the labels
             if along == "u":
-                T(ox - 3.0, oy - 4.0, "XYZ"[axis3], 2.0, ha="right", va="top", weight="bold")
+                T(min(ox, lab[0] if lab else ox) - 3.0, oy - 4.0, "XYZ"[axis3], 2.0, ha="right", va="top", weight="bold")
             else:
-                T(ox - 4.0, oy + s * (v1 - v0) + 5.5, "XYZ"[axis3], 2.0, ha="right", va="bottom", weight="bold")
+                T(ox - 4.0, max(oy + s * (v1 - v0), lab[-1] if lab else oy) + 3.0, "XYZ"[axis3], 2.0, ha="right", va="bottom", weight="bold")
 
         ordinates("front", 0, "u", "bottom")
         ordinates("front", 2, "v", "left")
@@ -940,6 +997,31 @@ def draw_pdf_sheet(fig, info, number, title, sheet_no, n_sheets, rows_feats, row
     return s, L
 
 
+def spread(vals, gap, lo_limit=None):
+    """Positions for labels at least `gap` apart, each crowd centered on its true positions, none below lo_limit."""
+    groups = [[v] for v in sorted(vals)]
+
+    def start(g):
+        return sum(g) / len(g) - (len(g) - 1) * gap / 2
+
+    merged = True
+    while merged:
+        merged, out = False, []
+        for g in groups:
+            if out and start(out[-1]) + len(out[-1]) * gap > start(g) + 1e-9:
+                out[-1] = out[-1] + g
+                merged = True
+            else:
+                out.append(g)
+        groups = out
+    pos = [start(g) + i * gap for g in groups for i in range(len(g))]
+    if lo_limit is not None and pos and pos[0] < lo_limit:
+        pos = [q + (lo_limit - pos[0]) for q in pos]
+        for i in range(1, len(pos)):                     # shifting up may close gaps above: re-space
+            pos[i] = max(pos[i], pos[i - 1] + gap)
+    return pos
+
+
 def feature_rows(info):
     rows, radii = [], {}
     lo = info["lo"]
@@ -983,12 +1065,15 @@ def part_notes(info, p_name):
                  "setup. Rails: Nitronic 60 flat 9 x 4, welded to the long walls, parallel to the flange face.")
     if "Process chamber body" in p_name:
         n.append("Through-frame from 5-1/2 in. 6061 plate (as named in the model); machine it in the setups machining.md gives.")
-    if "Build module" in p_name and "M" in info.get("module", ""):
+    if "Build module" in p_name:
         n.append("Weld (ER316L, argon back purge) before finishing the bore, spigot and groove in one setup; hone the bore to H7 "
                  "(machining.md, welding and honing).")
     if "envelope" in p_name.lower() and not info.get("fixnote"):
         n.append("The model draws this part as an envelope (its name says so): the sheet gives its size and where it meets other parts, "
                  "not its detail. Detail it, or take the bought part's own drawing, before making it.")
+    if info.get("valid") is False:
+        n.append("OpenCascade reports the model's solid for this part as not valid: its mass and hidden lines may be wrong. "
+                 "Check the model before cutting.")
     if info["exact"] is False:
         n.append("Views from the meshed hidden-line algorithm (a part with many faces): lines are polygonal to about 0.002 x size.")
     n.append("Holes are drawn in the model at their thread's nominal diameter (tapped) or the insert's installed diameter (STI): "
@@ -1082,7 +1167,7 @@ def write_dxf(path, info, number, title, rows_feats, rows_crit, notes, commit):
         X, Y, N = view_axes(view)
         u0, v0, _, _ = view_lo(info, view)
         o = origins[view]
-        for val in info["pos"][axis3]:
+        for val in sorted(info["pos_rank"][axis3]):
             pnt = lo.copy()
             pnt[axis3] = val
             try:
@@ -1148,6 +1233,7 @@ def collect(only=None):
         if mod not in mods:
             continue
         parts = M.build(include_tray=False, module=mod, fasteners=True, monitoring=True, brush=brush)
+        ALL_GLANDS.update(M.GLANDS)
         for p in parts:
             k = made_kind(p, inv_kind(p))
             if not k:
@@ -1178,7 +1264,12 @@ def main(argv):
             only = [s for s in a.split("=", 1)[1].split(",") if s]
     if "--priority" in argv:
         only = list(PRIORITY)
-    out = pathlib.Path(next((a.split("=", 1)[1] for a in argv if a.startswith("--out=")), OUT))
+    # a subset (--only, --priority) numbers its sheets from DLP-001 and writes its own index and set, so it goes to /tmp
+    # unless --out says otherwise: written into drawings/ it would mix with the full set's sheets and replace its index
+    default_out = OUT if only is None else pathlib.Path("/tmp/dlp-drawings-subset")
+    out = pathlib.Path(next((a.split("=", 1)[1] for a in argv if a.startswith("--out=")), default_out))
+    if out != OUT:
+        print(f"writing to {out}", flush=True)
     (out / "pdf").mkdir(parents=True, exist_ok=True)
     (out / "dxf").mkdir(parents=True, exist_ok=True)
     if "--no-parts" not in argv and not any(a.startswith("--only=") for a in argv):
@@ -1271,7 +1362,7 @@ def main(argv):
                               hand=note, material=info["mat"], finish=info["finish"], bom=p.bom, mass_g=round(info["mass"] * 1000, 1),
                               size_mm="x".join(f"{v:.1f}" for v in info["hi"] - info["lo"]), features=len(rows_f),
                               sheets=len(pages), scale=scale_label(sc), pdf=f"pdf/{fname}.pdf", dxf=f"dxf/{fname}.dxf",
-                              views="exact" if info["exact"] else "meshed"))
+                              views="exact" if info["exact"] else "meshed", solid_valid=info["valid"]))
             print(f"{number} {title[:60]:60s} {len(rows_f):3d} rows {len(pages)} sh {scale_label(sc):>6s} {time.time() - t1:5.1f} s",
                   flush=True)
         set_pdf.close()

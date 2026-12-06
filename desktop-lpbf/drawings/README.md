@@ -1,14 +1,17 @@
 # Shop drawings (generated, not checked)
 
 One sheet per made part of the low-profile desktop LPBF, generated from the CadQuery model by
-[`cad/drawings.py`](../cad/drawings.py) (issue #260, PR #266). **No machinist or engineer has checked them.** Every sheet
+[`cad/drawings.py`](../cad/drawings.py), plus assembly sheets with balloons from
+[`cad/drawings_assembly.py`](../cad/drawings_assembly.py) (issue #260, PR #266). There are 163 part sheets: the M50 machine with
+the monitoring hardware and the brush cartridge has 132, and the S25 and L75 modules' and reservoirs' own parts add 13 and 18. **No machinist or engineer has checked them.** Every sheet
 says so in red in its title block. Check each dimension against the model before you cut anything.
 
 | File | What it is |
 |---|---|
 | `pdf/DLP-nnn-<part>.pdf` | One part per file: ANSI B (17 x 11 in.), third-angle projection, millimeters |
 | `dxf/DLP-nnn-<part>.dxf` | The same part's views at 1:1 on layers `VISIBLE`, `HIDDEN`, `DIM` (ordinate dimensions), `TEXT` (the tables and notes) |
-| `drawing-set.pdf` | Every sheet in one file, in drawing-number order |
+| `assembly/A1-...pdf` to `A6-...pdf` | Assembly sheets: shaded views of the machine (front left, the chamber open, from below, back right, and the S25 and L75 modules from below), with balloons on the parts that view shows: every made part with at least 60 pixels showing in the render, then bought parts with at least 900, up to 92 balloons a sheet. A blue balloon is a made part and carries its drawing number; a gray balloon is a bought part, listed with its BOM line and vendor part number. Fasteners are left out ([`fasteners.md`](../fasteners.md) lists them). `assembly/balloons.csv` lists every balloon |
+| `drawing-set.pdf` | Every sheet in one file: the assembly sheets first, then the parts in drawing-number order |
 | `index.csv`, `index.json` | One row per drawing: part name, other parts drawn by the same sheet, module, process, quantity, material, finish, BOM line, mass, size, scale, number of feature rows |
 
 ## What a sheet shows
@@ -38,6 +41,11 @@ says so in red in its title block. Check each dimension against the model before
   yet, so its sheet describes the bore-through modification.
 - The general tolerance (ISO 2768-mK), edge breaks and the default Ra 3.2 µm in the title block are the generator's suggested
   defaults. No analysis sets them.
+- `machining.md` gives the build module's bore fit for the M50 only (Ø50.80 H7, Ra ≤ 0.4 µm, honed). The S25 and L75 sheets
+  apply the same fit at their own bores (Ø25.40 and Ø76.20, with H7's limits from ISO 286-2) and the plate gaps from
+  `module_params.py`, and they say so. Each module's gland plate and rod glands come from its own entries in the model.
+- If OpenCascade reports a part's solid as not valid, its sheet says so, because its mass and hidden lines may be wrong.
+  None did on the run that made these sheets. The left bin crank did before 813dbb8, when its sheet gave 1.4 g for a 5.1 g part.
 - The ordinate dimensions cover flat faces only. Cylindrical features are located in the feature table. A curved or sloped
   face that is neither is shown in the views but not dimensioned. Read it from the DXF or the STEP file.
 - Welded and sheet parts are drawn as finished, with no flat patterns or weld symbols.
@@ -52,6 +60,10 @@ xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/venv/bin/python desktop-lpbf/cad/dr
 xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/venv/bin/python desktop-lpbf/cad/drawings.py "--only=Overflow bin,Brush holder"
 ```
 
-`DWG_MODULES=M50` builds only the M50 machine, which is quicker when the parts you want are not in the S25 or L75 modules.
+`--priority` and `--only` number their sheets from DLP-001 and write their own index, so they write to `/tmp/dlp-drawings-subset` unless `--out=DIR` says otherwise. Only a full run replaces this folder.
+
+The full run took 12 minutes on the runner beside two 4K video renders: about 6 for the part sheets and 6 for the assembly sheets. The assembly sheets alone took 3 minutes with less else running. They render each view twice
+(shaded, then with every part a flat color of its own, so that each balloon's leader ends on a pixel where its part is the
+one in front). `DWG_MODULES=M50` builds only the M50 machine, which is quicker when the parts you want are not in the S25 or L75 modules.
 Drawing numbers follow the order the generator draws in (the priority parts first, then by BOM line), so they can change
 when parts are added to the model. Refer to a part by its name as well as its number.

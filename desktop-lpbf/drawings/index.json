@@ -1,5 +1,5 @@
 {
- "commit": "753c902",
+ "commit": "8ac6eef",
  "date": "2026-12-06",
  "sheets": [
   {
@@ -21,7 +21,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-001-overflow-bin.pdf",
    "dxf": "dxf/DLP-001-overflow-bin.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-002",
@@ -42,7 +43,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-002-overflow-bin-cam-brackets-left-front.pdf",
    "dxf": "dxf/DLP-002-overflow-bin-cam-brackets-left-front.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-003",
@@ -63,7 +65,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-003-overflow-bin-cam-brackets-left-back.pdf",
    "dxf": "dxf/DLP-003-overflow-bin-cam-brackets-left-back.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-004",
@@ -84,7 +87,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-004-overflow-bin-cam-brackets-right-front.pdf",
    "dxf": "dxf/DLP-004-overflow-bin-cam-brackets-right-front.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-005",
@@ -105,7 +109,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-005-overflow-bin-cam-brackets-right-back.pdf",
    "dxf": "dxf/DLP-005-overflow-bin-cam-brackets-right-back.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-006",
@@ -126,7 +131,8 @@
    "scale": "4:1",
    "pdf": "pdf/DLP-006-overflow-bin-shaft-front-support.pdf",
    "dxf": "dxf/DLP-006-overflow-bin-shaft-front-support.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-007",
@@ -147,7 +153,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-007-overflow-bin-cam-shafts-left.pdf",
    "dxf": "dxf/DLP-007-overflow-bin-cam-shafts-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-008",
@@ -168,7 +175,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-008-overflow-bin-cam-shafts-right.pdf",
    "dxf": "dxf/DLP-008-overflow-bin-cam-shafts-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-009",
@@ -189,7 +197,8 @@
    "scale": "10:1",
    "pdf": "pdf/DLP-009-overflow-bin-cam-lobes-back.pdf",
    "dxf": "dxf/DLP-009-overflow-bin-cam-lobes-back.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-010",
@@ -203,14 +212,15 @@
    "material": "17-4 PH stainless steel, H1025 (AMS 5643 bar; heat treat per AMS 2759/3)",
    "finish": "H1025 (as named in the model) after rough machining; passivate, ASTM A967 (suggested)",
    "bom": "M4",
-   "mass_g": 1.4,
+   "mass_g": 5.1,
    "size_mm": "17.5x20.5x5.0",
    "features": 2,
    "sheets": 1,
    "scale": "5:1",
    "pdf": "pdf/DLP-010-overflow-bin-cam-crank-left.pdf",
    "dxf": "dxf/DLP-010-overflow-bin-cam-crank-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-011",
@@ -231,7 +241,8 @@
    "scale": "5:1",
    "pdf": "pdf/DLP-011-overflow-bin-cam-crank-right.pdf",
    "dxf": "dxf/DLP-011-overflow-bin-cam-crank-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-012",
@@ -252,7 +263,8 @@
    "scale": "5:1",
    "pdf": "pdf/DLP-012-overflow-bin-crank-grip-left.pdf",
    "dxf": "dxf/DLP-012-overflow-bin-crank-grip-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-013",
@@ -273,7 +285,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-013-overflow-bin-grip-fin.pdf",
    "dxf": "dxf/DLP-013-overflow-bin-grip-fin.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-014",
@@ -294,7 +307,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-014-overflow-bin-sensor-bracket.pdf",
    "dxf": "dxf/DLP-014-overflow-bin-sensor-bracket.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-015",
@@ -315,7 +329,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-015-brush-holder.pdf",
    "dxf": "dxf/DLP-015-brush-holder.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-016",
@@ -336,7 +351,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-016-door-balance-cranks-right.pdf",
    "dxf": "dxf/DLP-016-door-balance-cranks-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-017",
@@ -357,7 +373,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-017-door-balance-cranks-left.pdf",
    "dxf": "dxf/DLP-017-door-balance-cranks-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-018",
@@ -378,7 +395,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-018-door-balance-housing-right.pdf",
    "dxf": "dxf/DLP-018-door-balance-housing-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-019",
@@ -399,7 +417,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-019-door-balance-spring-seat-left.pdf",
    "dxf": "dxf/DLP-019-door-balance-spring-seat-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-020",
@@ -420,7 +439,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-020-door-balance-shaft-right.pdf",
    "dxf": "dxf/DLP-020-door-balance-shaft-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-021",
@@ -441,7 +461,8 @@
    "scale": "4:1",
    "pdf": "pdf/DLP-021-door-balance-shaft-left.pdf",
    "dxf": "dxf/DLP-021-door-balance-shaft-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-022",
@@ -462,7 +483,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-022-door-balance-spring-covers-right.pdf",
    "dxf": "dxf/DLP-022-door-balance-spring-covers-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-023",
@@ -483,7 +505,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-023-door-balance-spring-covers-left.pdf",
    "dxf": "dxf/DLP-023-door-balance-spring-covers-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-024",
@@ -504,7 +527,8 @@
    "scale": "5:1",
    "pdf": "pdf/DLP-024-lw-purge-fitting.pdf",
    "dxf": "dxf/DLP-024-lw-purge-fitting.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-025",
@@ -525,7 +549,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-025-lw-purge-stop-bracket.pdf",
    "dxf": "dxf/DLP-025-lw-purge-stop-bracket.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-026",
@@ -546,7 +571,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-026-lw-purge-lever.pdf",
    "dxf": "dxf/DLP-026-lw-purge-lever.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-027",
@@ -567,7 +593,8 @@
    "scale": "5:1",
    "pdf": "pdf/DLP-027-lw-purge-tube-s-key-sleeve.pdf",
    "dxf": "dxf/DLP-027-lw-purge-tube-s-key-sleeve.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-028",
@@ -588,7 +615,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-028-lw-purge-tube.pdf",
    "dxf": "dxf/DLP-028-lw-purge-tube.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-029",
@@ -609,7 +637,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-029-lw-purge-channel.pdf",
    "dxf": "dxf/DLP-029-lw-purge-channel.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-030",
@@ -630,7 +659,8 @@
    "scale": "1:2.5",
    "pdf": "pdf/DLP-030-process-chamber-body.pdf",
    "dxf": "dxf/DLP-030-process-chamber-body.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-031",
@@ -651,7 +681,8 @@
    "scale": "1:2.5",
    "pdf": "pdf/DLP-031-chamber-floor-plate.pdf",
    "dxf": "dxf/DLP-031-chamber-floor-plate.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-032",
@@ -667,12 +698,13 @@
    "bom": "G1",
    "mass_g": 2611.1,
    "size_mm": "312.0x222.0x16.0",
-   "features": 14,
+   "features": 15,
    "sheets": 1,
    "scale": "1:2.5",
    "pdf": "pdf/DLP-032-chamber-lid.pdf",
    "dxf": "dxf/DLP-032-chamber-lid.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-033",
@@ -693,7 +725,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-033-chamber-door.pdf",
    "dxf": "dxf/DLP-033-chamber-door.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-034",
@@ -714,7 +747,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-034-cover-slide-drawer.pdf",
    "dxf": "dxf/DLP-034-cover-slide-drawer.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-035",
@@ -735,7 +769,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-035-lift-out-wall-liner-back-lower-left.pdf",
    "dxf": "dxf/DLP-035-lift-out-wall-liner-back-lower-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-036",
@@ -756,7 +791,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-036-lift-out-wall-liner-back-lower-right.pdf",
    "dxf": "dxf/DLP-036-lift-out-wall-liner-back-lower-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-037",
@@ -777,7 +813,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-037-lift-out-wall-liner-back-upper-left.pdf",
    "dxf": "dxf/DLP-037-lift-out-wall-liner-back-upper-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-038",
@@ -798,7 +835,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-038-lift-out-wall-liner-left.pdf",
    "dxf": "dxf/DLP-038-lift-out-wall-liner-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-039",
@@ -819,7 +857,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-039-lift-out-wall-liner-right.pdf",
    "dxf": "dxf/DLP-039-lift-out-wall-liner-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-040",
@@ -840,7 +879,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-040-build-module-l75-spigot-flange-honed-316l-cylind.pdf",
    "dxf": "dxf/DLP-040-build-module-l75-spigot-flange-honed-316l-cylind.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-041",
@@ -861,7 +901,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-041-build-module-m50-spigot-flange-honed-316l-cylind.pdf",
    "dxf": "dxf/DLP-041-build-module-m50-spigot-flange-honed-316l-cylind.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-042",
@@ -882,7 +923,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-042-build-module-s25-spigot-flange-honed-316l-cylind.pdf",
    "dxf": "dxf/DLP-042-build-module-s25-spigot-flange-honed-316l-cylind.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-043",
@@ -903,7 +945,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-043-build-plate-l75.pdf",
    "dxf": "dxf/DLP-043-build-plate-l75.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-044",
@@ -924,7 +967,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-044-build-plate-m50.pdf",
    "dxf": "dxf/DLP-044-build-plate-m50.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-045",
@@ -945,7 +989,8 @@
    "scale": "4:1",
    "pdf": "pdf/DLP-045-build-plate-s25.pdf",
    "dxf": "dxf/DLP-045-build-plate-s25.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-046",
@@ -966,7 +1011,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-046-hollow-piston-rod-l75.pdf",
    "dxf": "dxf/DLP-046-hollow-piston-rod-l75.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-047",
@@ -987,7 +1033,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-047-hollow-piston-rod-s25.pdf",
    "dxf": "dxf/DLP-047-hollow-piston-rod-s25.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-048",
@@ -1008,7 +1055,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-048-module-l75-bottom-flange-gland-plate.pdf",
    "dxf": "dxf/DLP-048-module-l75-bottom-flange-gland-plate.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-049",
@@ -1029,7 +1077,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-049-module-l75-handle.pdf",
    "dxf": "dxf/DLP-049-module-l75-handle.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-050",
@@ -1050,7 +1099,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-050-module-m50-bottom-flange-gland-plate.pdf",
    "dxf": "dxf/DLP-050-module-m50-bottom-flange-gland-plate.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-051",
@@ -1071,7 +1121,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-051-module-m50-handle.pdf",
    "dxf": "dxf/DLP-051-module-m50-handle.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-052",
@@ -1092,7 +1143,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-052-module-s25-bottom-flange-gland-plate.pdf",
    "dxf": "dxf/DLP-052-module-s25-bottom-flange-gland-plate.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-053",
@@ -1113,7 +1165,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-053-module-s25-handle.pdf",
    "dxf": "dxf/DLP-053-module-s25-handle.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-054",
@@ -1134,7 +1187,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-054-piston-head-l75.pdf",
    "dxf": "dxf/DLP-054-piston-head-l75.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-055",
@@ -1155,7 +1209,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-055-piston-head-m50.pdf",
    "dxf": "dxf/DLP-055-piston-head-m50.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-056",
@@ -1176,7 +1231,8 @@
    "scale": "4:1",
    "pdf": "pdf/DLP-056-piston-head-s25.pdf",
    "dxf": "dxf/DLP-056-piston-head-s25.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-057",
@@ -1197,7 +1253,8 @@
    "scale": "4:1",
    "pdf": "pdf/DLP-057-striker-disc-l75.pdf",
    "dxf": "dxf/DLP-057-striker-disc-l75.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-058",
@@ -1218,7 +1275,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-058-zero-point-arms-l75-right.pdf",
    "dxf": "dxf/DLP-058-zero-point-arms-l75-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-059",
@@ -1239,7 +1297,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-059-zero-point-arms-l75-left.pdf",
    "dxf": "dxf/DLP-059-zero-point-arms-l75-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-060",
@@ -1260,7 +1319,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-060-zero-point-module-plates-right.pdf",
    "dxf": "dxf/DLP-060-zero-point-module-plates-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-061",
@@ -1281,7 +1341,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-061-zero-point-module-plates-left.pdf",
    "dxf": "dxf/DLP-061-zero-point-module-plates-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-062",
@@ -1302,7 +1363,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-062-zero-point-posts.pdf",
    "dxf": "dxf/DLP-062-zero-point-posts.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-063",
@@ -1323,7 +1385,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-063-pb1-stand.pdf",
    "dxf": "dxf/DLP-063-pb1-stand.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-064",
@@ -1344,7 +1407,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-064-recoater-sensor-clamps.pdf",
    "dxf": "dxf/DLP-064-recoater-sensor-clamps.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-065",
@@ -1365,7 +1429,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-065-z-sensor-bracket.pdf",
    "dxf": "dxf/DLP-065-z-sensor-bracket.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-066",
@@ -1386,7 +1451,8 @@
    "scale": "10:1",
    "pdf": "pdf/DLP-066-z-sensor-flag.pdf",
    "dxf": "dxf/DLP-066-z-sensor-flag.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-067",
@@ -1407,7 +1473,8 @@
    "scale": "1:6",
    "pdf": "pdf/DLP-067-base-plate-gas-module.pdf",
    "dxf": "dxf/DLP-067-base-plate-gas-module.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-068",
@@ -1428,7 +1495,8 @@
    "scale": "1:6",
    "pdf": "pdf/DLP-068-base-plate-process-module.pdf",
    "dxf": "dxf/DLP-068-base-plate-process-module.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-069",
@@ -1449,7 +1517,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-069-enclosed-beam-tubes-right-front.pdf",
    "dxf": "dxf/DLP-069-enclosed-beam-tubes-right-front.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-070",
@@ -1470,7 +1539,8 @@
    "scale": "5:1",
    "pdf": "pdf/DLP-070-enclosed-beam-tubes-left-front.pdf",
    "dxf": "dxf/DLP-070-enclosed-beam-tubes-left-front.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-071",
@@ -1491,7 +1561,8 @@
    "scale": "5:1",
    "pdf": "pdf/DLP-071-enclosed-beam-tubes-left-back.pdf",
    "dxf": "dxf/DLP-071-enclosed-beam-tubes-left-back.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-072",
@@ -1512,7 +1583,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-072-galvo-riser-plate.pdf",
    "dxf": "dxf/DLP-072-galvo-riser-plate.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-073",
@@ -1533,7 +1605,8 @@
    "scale": "1:5",
    "pdf": "pdf/DLP-073-optics-bridge.pdf",
    "dxf": "dxf/DLP-073-optics-bridge.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-074",
@@ -1554,7 +1627,8 @@
    "scale": "1:2.5",
    "pdf": "pdf/DLP-074-optics-bridge-posts.pdf",
    "dxf": "dxf/DLP-074-optics-bridge-posts.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-075",
@@ -1575,7 +1649,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-075-f-theta-adapter-ring.pdf",
    "dxf": "dxf/DLP-075-f-theta-adapter-ring.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-076",
@@ -1596,7 +1671,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-076-chamber-legs-left.pdf",
    "dxf": "dxf/DLP-076-chamber-legs-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-077",
@@ -1617,7 +1693,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-077-chamber-legs-right.pdf",
    "dxf": "dxf/DLP-077-chamber-legs-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-078",
@@ -1638,7 +1715,8 @@
    "scale": "5:1",
    "pdf": "pdf/DLP-078-door-handle-left.pdf",
    "dxf": "dxf/DLP-078-door-handle-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-079",
@@ -1659,7 +1737,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-079-door-handle-right.pdf",
    "dxf": "dxf/DLP-079-door-handle-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-080",
@@ -1680,7 +1759,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-080-draw-latch-brackets-on-the-door-s-ears.pdf",
    "dxf": "dxf/DLP-080-draw-latch-brackets-on-the-door-s-ears.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-081",
@@ -1701,7 +1781,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-081-cross-flow-inlet-plenum-nozzle.pdf",
    "dxf": "dxf/DLP-081-cross-flow-inlet-plenum-nozzle.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-082",
@@ -1722,7 +1803,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-082-cross-flow-outlet-plenum-under-the-floor.pdf",
    "dxf": "dxf/DLP-082-cross-flow-outlet-plenum-under-the-floor.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-083",
@@ -1743,7 +1825,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-083-vacuum-port-adapter-plate.pdf",
    "dxf": "dxf/DLP-083-vacuum-port-adapter-plate.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-084",
@@ -1764,7 +1847,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-084-heater-block-l75.pdf",
    "dxf": "dxf/DLP-084-heater-block-l75.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-085",
@@ -1785,7 +1869,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-085-heater-block-m50.pdf",
    "dxf": "dxf/DLP-085-heater-block-m50.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-086",
@@ -1806,7 +1891,8 @@
    "scale": "4:1",
    "pdf": "pdf/DLP-086-heater-block-s25.pdf",
    "dxf": "dxf/DLP-086-heater-block-s25.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-087",
@@ -1827,7 +1913,8 @@
    "scale": "10:1",
    "pdf": "pdf/DLP-087-macor-standoff-rings-l75-lower.pdf",
    "dxf": "dxf/DLP-087-macor-standoff-rings-l75-lower.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-088",
@@ -1848,7 +1935,8 @@
    "scale": "10:1",
    "pdf": "pdf/DLP-088-macor-standoff-rings-l75-upper.pdf",
    "dxf": "dxf/DLP-088-macor-standoff-rings-l75-upper.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-089",
@@ -1869,7 +1957,8 @@
    "scale": "10:1",
    "pdf": "pdf/DLP-089-macor-standoff-rings-s25-lower.pdf",
    "dxf": "dxf/DLP-089-macor-standoff-rings-s25-lower.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-090",
@@ -1890,7 +1979,8 @@
    "scale": "10:1",
    "pdf": "pdf/DLP-090-macor-standoff-rings-s25-upper.pdf",
    "dxf": "dxf/DLP-090-macor-standoff-rings-s25-upper.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-091",
@@ -1911,7 +2001,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-091-radiation-shields-l75.pdf",
    "dxf": "dxf/DLP-091-radiation-shields-l75.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-092",
@@ -1932,7 +2023,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-092-radiation-shields-m50.pdf",
    "dxf": "dxf/DLP-092-radiation-shields-m50.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-093",
@@ -1953,7 +2045,8 @@
    "scale": "4:1",
    "pdf": "pdf/DLP-093-radiation-shields-s25.pdf",
    "dxf": "dxf/DLP-093-radiation-shields-s25.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-094",
@@ -1974,7 +2067,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-094-rod-end-l75-316l-feedthrough-block-rod-welded-in.pdf",
    "dxf": "dxf/DLP-094-rod-end-l75-316l-feedthrough-block-rod-welded-in.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-095",
@@ -1995,7 +2089,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-095-rod-end-s25-316l-feedthrough-block-rod-welded-in.pdf",
    "dxf": "dxf/DLP-095-rod-end-s25-316l-feedthrough-block-rod-welded-in.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-096",
@@ -2016,7 +2111,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-096-field-stop-aperture-m50-insert.pdf",
    "dxf": "dxf/DLP-096-field-stop-aperture-m50-insert.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-097",
@@ -2037,7 +2133,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-097-gas-knife.pdf",
    "dxf": "dxf/DLP-097-gas-knife.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-098",
@@ -2058,7 +2155,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-098-window-flange.pdf",
    "dxf": "dxf/DLP-098-window-flange.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-099",
@@ -2079,7 +2177,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-099-window-retaining-ring.pdf",
    "dxf": "dxf/DLP-099-window-retaining-ring.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-100",
@@ -2100,7 +2199,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-100-lw-window-clamp-ring.pdf",
    "dxf": "dxf/DLP-100-lw-window-clamp-ring.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-101",
@@ -2121,7 +2221,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-101-bw-window-clamp-frame.pdf",
    "dxf": "dxf/DLP-101-bw-window-clamp-frame.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-102",
@@ -2142,7 +2243,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-102-lw-cover-slide-clip.pdf",
    "dxf": "dxf/DLP-102-lw-cover-slide-clip.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-103",
@@ -2163,7 +2265,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-103-guard-bulkhead-plate.pdf",
    "dxf": "dxf/DLP-103-guard-bulkhead-plate.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-104",
@@ -2184,7 +2287,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-104-guard-bulkhead-cable-entry-light-shroud.pdf",
    "dxf": "dxf/DLP-104-guard-bulkhead-cable-entry-light-shroud.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-105",
@@ -2205,7 +2309,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-105-guard-exhaust-light-trap-23-chevron-blades-right.pdf",
    "dxf": "dxf/DLP-105-guard-exhaust-light-trap-23-chevron-blades-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-106",
@@ -2226,7 +2331,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-106-guard-exhaust-light-trap-23-chevron-blades-left-.pdf",
    "dxf": "dxf/DLP-106-guard-exhaust-light-trap-23-chevron-blades-left-.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-107",
@@ -2247,7 +2353,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-107-guard-exhaust-light-trap-23-chevron-blades-right.pdf",
    "dxf": "dxf/DLP-107-guard-exhaust-light-trap-23-chevron-blades-right.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-108",
@@ -2268,7 +2375,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-108-guard-inlet-light-trap-32-chevron-blades-right-l.pdf",
    "dxf": "dxf/DLP-108-guard-inlet-light-trap-32-chevron-blades-right-l.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-109",
@@ -2289,7 +2397,8 @@
    "scale": "1:2",
    "pdf": "pdf/DLP-109-guard-inlet-light-trap-32-chevron-blades-left-up.pdf",
    "dxf": "dxf/DLP-109-guard-inlet-light-trap-32-chevron-blades-left-up.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-110",
@@ -2310,7 +2419,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-110-guard-inlet-light-trap-32-chevron-blades-right-l.pdf",
    "dxf": "dxf/DLP-110-guard-inlet-light-trap-32-chevron-blades-right-l.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-111",
@@ -2331,7 +2441,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-111-guard-exhaust-plenum-outside-the-back-panel.pdf",
    "dxf": "dxf/DLP-111-guard-exhaust-plenum-outside-the-back-panel.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-112",
@@ -2352,7 +2463,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-112-recoater-carriage-block.pdf",
    "dxf": "dxf/DLP-112-recoater-carriage-block.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-113",
@@ -2368,12 +2480,13 @@
    "bom": "M1",
    "mass_g": 43.8,
    "size_mm": "9.0x52.0x52.0",
-   "features": 5,
+   "features": 6,
    "sheets": 1,
    "scale": "1.5:1",
    "pdf": "pdf/DLP-113-recoater-feedthrough-spacer-ring.pdf",
    "dxf": "dxf/DLP-113-recoater-feedthrough-spacer-ring.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-114",
@@ -2394,7 +2507,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-114-recoater-floating-bearing-housing.pdf",
    "dxf": "dxf/DLP-114-recoater-floating-bearing-housing.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-115",
@@ -2415,7 +2529,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-115-recoater-motor-bracket.pdf",
    "dxf": "dxf/DLP-115-recoater-motor-bracket.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-116",
@@ -2436,7 +2551,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-116-recoater-motor-standoff.pdf",
    "dxf": "dxf/DLP-116-recoater-motor-standoff.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-117",
@@ -2457,7 +2573,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-117-z-bracket-fold-back-belt-housing.pdf",
    "dxf": "dxf/DLP-117-z-bracket-fold-back-belt-housing.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-118",
@@ -2478,7 +2595,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-118-z-lift-arm.pdf",
    "dxf": "dxf/DLP-118-z-lift-arm.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-119",
@@ -2499,7 +2617,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-119-z-mounting-flange.pdf",
    "dxf": "dxf/DLP-119-z-mounting-flange.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-120",
@@ -2520,7 +2639,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-120-dose-chute.pdf",
    "dxf": "dxf/DLP-120-dose-chute.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-121",
@@ -2541,7 +2661,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-121-dovetail-rails-for-the-reservoirs.pdf",
    "dxf": "dxf/DLP-121-dovetail-rails-for-the-reservoirs.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-122",
@@ -2562,7 +2683,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-122-metering-base.pdf",
    "dxf": "dxf/DLP-122-metering-base.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-123",
@@ -2583,7 +2705,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-123-ae-waveguide-l75.pdf",
    "dxf": "dxf/DLP-123-ae-waveguide-l75.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-124",
@@ -2604,7 +2727,8 @@
    "scale": "5:1",
    "pdf": "pdf/DLP-124-ae-cartridge-l75.pdf",
    "dxf": "dxf/DLP-124-ae-cartridge-l75.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-125",
@@ -2625,7 +2749,8 @@
    "scale": "4:1",
    "pdf": "pdf/DLP-125-recoater-arm.pdf",
    "dxf": "dxf/DLP-125-recoater-arm.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-126",
@@ -2646,7 +2771,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-126-camera-viewport-adapter-boss.pdf",
    "dxf": "dxf/DLP-126-camera-viewport-adapter-boss.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-127",
@@ -2667,7 +2793,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-127-camera-window-retaining-ring.pdf",
    "dxf": "dxf/DLP-127-camera-window-retaining-ring.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-128",
@@ -2688,7 +2815,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-128-bw-led-heat-sink.pdf",
    "dxf": "dxf/DLP-128-bw-led-heat-sink.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-129",
@@ -2709,7 +2837,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-129-bw-led-bracket.pdf",
    "dxf": "dxf/DLP-129-bw-led-bracket.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-130",
@@ -2730,7 +2859,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-130-bw-led-clamp.pdf",
    "dxf": "dxf/DLP-130-bw-led-clamp.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-131",
@@ -2751,7 +2881,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-131-side-camera-bracket.pdf",
    "dxf": "dxf/DLP-131-side-camera-bracket.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-132",
@@ -2772,7 +2903,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-132-side-camera-wedge.pdf",
    "dxf": "dxf/DLP-132-side-camera-wedge.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-133",
@@ -2793,7 +2925,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-133-lp-adapter-boss.pdf",
    "dxf": "dxf/DLP-133-lp-adapter-boss.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-134",
@@ -2814,7 +2947,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-134-lp-window-retaining-ring.pdf",
    "dxf": "dxf/DLP-134-lp-window-retaining-ring.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-135",
@@ -2835,7 +2969,8 @@
    "scale": "1:2",
    "pdf": "pdf/DLP-135-hood-duct-plenum-behind-the-inlet-trap-s-right-h.pdf",
    "dxf": "dxf/DLP-135-hood-duct-plenum-behind-the-inlet-trap-s-right-h.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-136",
@@ -2856,7 +2991,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-136-hood-duct-plenum-behind-the-inlet-trap-s-right-h.pdf",
    "dxf": "dxf/DLP-136-hood-duct-plenum-behind-the-inlet-trap-s-right-h.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-137",
@@ -2877,7 +3013,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-137-hood-duct-plenum-behind-the-inlet-trap-s-right-h.pdf",
    "dxf": "dxf/DLP-137-hood-duct-plenum-behind-the-inlet-trap-s-right-h.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-138",
@@ -2898,7 +3035,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-138-side-camera-hood-right-front-upper.pdf",
    "dxf": "dxf/DLP-138-side-camera-hood-right-front-upper.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-139",
@@ -2919,7 +3057,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-139-side-camera-hood-left-back-upper.pdf",
    "dxf": "dxf/DLP-139-side-camera-hood-left-back-upper.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-140",
@@ -2940,7 +3079,8 @@
    "scale": "1:1.5",
    "pdf": "pdf/DLP-140-side-camera-hood-right-back-lower.pdf",
    "dxf": "dxf/DLP-140-side-camera-hood-right-back-lower.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-141",
@@ -2961,7 +3101,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-141-reservoir-l-lid-with-robot-handle.pdf",
    "dxf": "dxf/DLP-141-reservoir-l-lid-with-robot-handle.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-142",
@@ -2982,7 +3123,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-142-reservoir-l-pull-tab.pdf",
    "dxf": "dxf/DLP-142-reservoir-l-pull-tab.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-143",
@@ -3003,7 +3145,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-143-reservoir-m.pdf",
    "dxf": "dxf/DLP-143-reservoir-m.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-144",
@@ -3024,7 +3167,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-144-reservoir-m-lid-with-robot-handle.pdf",
    "dxf": "dxf/DLP-144-reservoir-m-lid-with-robot-handle.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-145",
@@ -3045,7 +3189,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-145-reservoir-m-pull-tab.pdf",
    "dxf": "dxf/DLP-145-reservoir-m-pull-tab.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-146",
@@ -3066,7 +3211,8 @@
    "scale": "1.5:1",
    "pdf": "pdf/DLP-146-reservoir-m-shutter.pdf",
    "dxf": "dxf/DLP-146-reservoir-m-shutter.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-147",
@@ -3087,7 +3233,8 @@
    "scale": "2:1",
    "pdf": "pdf/DLP-147-reservoir-s-lid-with-robot-handle.pdf",
    "dxf": "dxf/DLP-147-reservoir-s-lid-with-robot-handle.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-148",
@@ -3108,7 +3255,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-148-reservoir-s-pull-tab.pdf",
    "dxf": "dxf/DLP-148-reservoir-s-pull-tab.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-149",
@@ -3129,7 +3277,8 @@
    "scale": "4:1",
    "pdf": "pdf/DLP-149-guard-door-handle-for-the-robot-lower.pdf",
    "dxf": "dxf/DLP-149-guard-door-handle-for-the-robot-lower.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-150",
@@ -3150,7 +3299,8 @@
    "scale": "1:1",
    "pdf": "pdf/DLP-150-guard-door-handle-for-the-robot-upper.pdf",
    "dxf": "dxf/DLP-150-guard-door-handle-for-the-robot-upper.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-151",
@@ -3171,7 +3321,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-151-door-drive-bracket.pdf",
    "dxf": "dxf/DLP-151-door-drive-bracket.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-152",
@@ -3192,7 +3343,8 @@
    "scale": "5:1",
    "pdf": "pdf/DLP-152-drawer-latch-wing-head-left.pdf",
    "dxf": "dxf/DLP-152-drawer-latch-wing-head-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-153",
@@ -3213,7 +3365,8 @@
    "scale": "5:1",
    "pdf": "pdf/DLP-153-blade-cartridge-grip-fin.pdf",
    "dxf": "dxf/DLP-153-blade-cartridge-grip-fin.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-154",
@@ -3234,7 +3387,8 @@
    "scale": "2.5:1",
    "pdf": "pdf/DLP-154-liner-pull-tab-left.pdf",
    "dxf": "dxf/DLP-154-liner-pull-tab-left.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-155",
@@ -3255,7 +3409,8 @@
    "scale": "3:1",
    "pdf": "pdf/DLP-155-apriltag-plates.pdf",
    "dxf": "dxf/DLP-155-apriltag-plates.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-156",
@@ -3276,7 +3431,8 @@
    "scale": "1:2",
    "pdf": "pdf/DLP-156-operator-panel-box.pdf",
    "dxf": "dxf/DLP-156-operator-panel-box.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-157",
@@ -3297,7 +3453,8 @@
    "scale": "1:5",
    "pdf": "pdf/DLP-157-laser-guard-panels-left-back-lower-a.pdf",
    "dxf": "dxf/DLP-157-laser-guard-panels-left-back-lower-a.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-158",
@@ -3318,7 +3475,8 @@
    "scale": "1:5",
    "pdf": "pdf/DLP-158-laser-guard-panels-right-back-lower-b.pdf",
    "dxf": "dxf/DLP-158-laser-guard-panels-right-back-lower-b.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-159",
@@ -3339,7 +3497,8 @@
    "scale": "1:4",
    "pdf": "pdf/DLP-159-laser-guard-panels-right-back-lower-c.pdf",
    "dxf": "dxf/DLP-159-laser-guard-panels-right-back-lower-c.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-160",
@@ -3360,7 +3519,8 @@
    "scale": "1:6",
    "pdf": "pdf/DLP-160-laser-guard-panels-right-back-upper-d.pdf",
    "dxf": "dxf/DLP-160-laser-guard-panels-right-back-upper-d.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-161",
@@ -3381,7 +3541,8 @@
    "scale": "1:3",
    "pdf": "pdf/DLP-161-laser-guard-panels-left-front-lower-e.pdf",
    "dxf": "dxf/DLP-161-laser-guard-panels-left-front-lower-e.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-162",
@@ -3402,7 +3563,8 @@
    "scale": "1:3",
    "pdf": "pdf/DLP-162-laser-guard-panels-right-front-lower-f.pdf",
    "dxf": "dxf/DLP-162-laser-guard-panels-right-front-lower-f.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   },
   {
    "number": "DLP-163",
@@ -3423,7 +3585,8 @@
    "scale": "1:2.5",
    "pdf": "pdf/DLP-163-sliding-guard-door.pdf",
    "dxf": "dxf/DLP-163-sliding-guard-door.dxf",
-   "views": "exact"
+   "views": "exact",
+   "solid_valid": true
   }
  ]
 }
