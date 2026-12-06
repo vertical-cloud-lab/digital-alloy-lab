@@ -597,17 +597,17 @@ PERSON_MIN = {
     "C15e": (10, "two bin cam shafts in from the chamber's front, the four lobes set-screwed on as they go, E-clips"),
     "F06b": (10, "release-air tube routed from the valve to both zero-point modules"),
     "F07": (10, "bin brackets shimmed: a feeler gauge under the bin's flange at each bracket, 0.05-0.15 mm"),
-    "F12": (10, "through-beam fibre heads threaded into the side walls"),
+    "F12": (10, "through-beam fiber heads threaded into the side walls"),
     "F49": (10, "pressure transducer and relief valve into their SAE-4 ports, with a wrench"),
     "F53": (10, "f-theta lens threaded into its ring over the shim stack (strap wrench)"),
-    "F58": (15, "armoured process fiber routed to the collimator"),
+    "F58": (15, "armored process fiber routed to the collimator"),
     "F59": (180, "Class 1 laser guard: T-slot frame, panels, door rail, sliding door, guard lock, operator panel"),
-    "T01": (30, "process module (84 kg) onto the VLM tray with a hoist; levelling mounts"),
+    "T01": (30, "process module (84 kg) onto the VLM tray with a hoist; leveling mounts"),
     "T02": (60, "rack units: UPS 23 kg, laser 40 kg, PC, DIN drawer (lift)"),
     "T03": (60, "gas module: pump 26 kg, blower, filter, O2 box, argon manifold (lift)"),
     "T04": (60, "KF bellows, vacuum valve, argon and O2 lines, release air"),
     "T05": (45, "tray dock and umbilicals"),
-    "F02": (0, "levelling mounts go on in T01"),
+    "F02": (0, "leveling mounts go on in T01"),
 }
 FAIL_MIN = 5.0          # a failed robot step done by a person instead (estimate), per step; screws: 1 min each
 PARTS_PER_TRIP = 4      # parts a MiR brings from the long table per trip, in a tote (estimate)
