@@ -39,7 +39,7 @@ Stretch is the ring's ID onto the groove's inner wall (face), the groove root (r
 | spigot | module spigot in the floor port | 2-238 (9464K365) | 3.53 | 2.75 × 4.80 | 2.3 % | 21 (17–25) | 73 / 79 / 81 at 60 °C | OK |
 | gland_plate_M50 | gland plate on the welded collar (M50) | 2-034 (9464K791) | 1.78 | 1.30 × 2.60 | 1.5 % | 26 (20–32) | 73 / 84 / 85 at 60 °C | **squeeze > 32 % at tolerance** |
 | rod_M50 | hollow rod through the gland plate (M50) | 2-114 (9464K982) | 2.62 | 2.06 × 3.60 | 2.2 % | 21 (16–25) | 71 / 78 / 82 at 110 °C | OK |
-| overflow_bin | overflow bin (316L) on the floor's underside (6061), lifted by four cam lobes | 2-047 (not confirmed) | 1.78 | 1.32 × 2.30 | 0.3 % | 26 (19–31) | 82 / 94 / 96 at 50 °C | **fill > 90 % at worst tolerance, warm** |
+| overflow_bin | overflow bin (316L) on the floor's underside (6061), lifted by four cam lobes | 2-047 (not confirmed) | 1.78 | 1.32 × 2.60 | 0.3 % | 26 (19–31) | 72 / 83 / 84 at 50 °C | OK |
 | floor | chamber floor plate on the frame (18 x M4) | cord | 3.53 | 2.65 × 4.60 | 0.0 % | 25 (21–28) | 80 / 88 / 89 at 60 °C | OK |
 | inlet_plenum | inlet plenum (316L) on the back wall (6061) | 2-044 (9464K865) | 1.78 | 1.32 × 2.30 | 2.0 % | 25 (19–31) | 81 / 93 / 94 at 45 °C | **fill > 90 % at worst tolerance, warm** |
 | outlet_plenum | outlet plenum (316L) under the floor (6061) | 2-044 (9464K865) | 1.78 | 1.32 × 2.30 | 2.0 % | 25 (19–31) | 81 / 93 / 94 at 45 °C | **fill > 90 % at worst tolerance, warm** |
@@ -87,7 +87,7 @@ Arrhenius temperature scaling with E_a = 37 kJ/mol (Parker's He pair; the N₂ p
 | spigot (2-238) | 56 | 4.52e-07 | 4.07e-06 |
 | gland_plate_M50 (2-034) | 60 | 2.62e-07 | 2.36e-06 |
 | rod_M50 (2-114) | 117 | 6.44e-07 | 5.81e-06 |
-| overflow_bin (2-047) | 50 | 3.59e-07 | 3.23e-06 |
+| overflow_bin (2-047) | 50 | 3.60e-07 | 3.24e-06 |
 | floor (cord) | 60 | 1.41e-06 | 1.27e-05 |
 | inlet_plenum (2-044) | 45 | 2.45e-07 | 2.20e-06 |
 | outlet_plenum (2-044) | 45 | 2.45e-07 | 2.20e-06 |

@@ -355,7 +355,7 @@ the 104 mm slot ended level with it.
 | The robot follows a crank whose shaft bends up to 1 mm | force control or 1 mm of compliance at the grip; the job's path is a circle about the nominal axis |
 | The cart's position for the bin job is left of the opening | from the right the forearm meets the open guard door's handle; moving that handle up the door would free the right side, and was not tried |
 | The bin sensor's M12 nuts (M10.4) | fail the hand check as the jar sensor's did; the bracket needs an open slot or a clip mount |
-| The bin's O-ring groove is 2.3 mm wide, like the other face glands: 96 % fill at the worst tolerance, warm | cut it 2.6 mm wide ([`seals.md`](seals.md), "(c) Gland fill"); the flange is 6 mm wide, so check the lands that leaves either side of the groove |
+| ~~The bin's O-ring groove is 2.3 mm wide, like the other face glands: 96 % fill at the worst tolerance, warm~~ | **Done 2026-12-06:** cut 2.6 mm wide (`BIN["groove_w"]` in `cad/lpbf_low.py`). `seals.py` re-run: fill 72 % nominal, 83 % cold and 84 % warm at the worst tolerance (was 82 / 94 / 96), verdict OK; squeeze unchanged (26 %, 19–31 %). Lands on the 6 mm flange: 1.5 mm inside the groove (over the bin's wall) and 1.9 mm outside it (was 2.2) |
 | A full bin sets the soft-pump start (V/S ≥ 24 s; the L reservoir alone needs 16 s) | keep the start at the 25 s `vacuum-and-purge.md` already uses, or empty the bin before powder stands more than 56 mm deep at its front end |
 | The bed's unfused powder: out with the module, or raised in steps and brushed into the bin | section 6; `requirements-later.md` §4 |
 

@@ -49,13 +49,13 @@
     "ring": "2-047",
     "cs": 1.78,
     "depth": 1.32,
-    "width": 2.3,
+    "width": 2.6,
     "inner_perimeter": 359.4247779607694,
     "groove_mat": "ss",
     "T": 50.0,
     "closure": "overflow bin (316L) on the floor's underside (6061), lifted by four cam lobes",
     "ring_id": 114.02,
-    "path": 366.6504410640259
+    "path": 367.5929188601029
    },
    "floor": {
     "kind": "face",
@@ -732,19 +732,19 @@
   "overflow_bin": {
    "cs": 1.78,
    "depth": 1.32,
-   "width": 2.3,
+   "width": 2.6,
    "stretch_pct": 0.3406947591008125,
    "squeeze_nom": 25.733897720363757,
    "squeeze_min": 19.477713515431798,
    "squeeze_max": 31.477001134088773,
-   "fill_nom": 81.72495946171274,
-   "fill_max_cold": 94.41442695425543,
-   "fill_max_hot": 95.55547799459528,
+   "fill_nom": 72.29515644689972,
+   "fill_max_cold": 83.30684731257831,
+   "fill_max_hot": 84.31365705405463,
    "T_service": 50.0,
    "kind": "face",
    "ring": "2-047",
    "closure": "overflow bin (316L) on the floor's underside (6061), lifted by four cam lobes",
-   "path": 366.6504410640259,
+   "path": 367.5929188601029,
    "stretch_signed_pct": 0.3406947591008125,
    "dovetail": false,
    "parker": {
@@ -765,7 +765,7 @@
      32
     ]
    },
-   "verdict": "fill > 90 % at worst tolerance, warm"
+   "verdict": "OK"
   },
   "floor": {
    "cs": 3.53,
@@ -1714,8 +1714,8 @@
    {
     "seal": "overflow_bin (2-047)",
     "T_C": 50.0,
-    "O2_sccs": 3.5894021954621323e-07,
-    "H2O_sccs": 3.23319311712446e-06
+    "O2_sccs": 3.598771681985305e-07,
+    "H2O_sccs": 3.2416327841464536e-06
    },
    {
     "seal": "floor (cord)",
@@ -1826,8 +1826,8 @@
     "H2O_sccs": 4.0475792413329724e-06
    }
   ],
-  "total_O2_sccs": 7.077421385524353e-06,
-  "total_H2O_sccs": 6.375064388046565e-05,
+  "total_O2_sccs": 7.0783583341766704e-06,
+  "total_H2O_sccs": 6.375908354748764e-05,
   "Ea_He_kJ": 37.1421382251633,
   "Ea_N2_kJ": 58.29112969138964
  },
@@ -1883,8 +1883,8 @@
  },
  "budget": {
   "V_L": 11.315235214277493,
-  "O2_permeation_ppm_per_h": 2.2081326887711863,
-  "H2O_permeation_ppm_per_h": 19.88999566573604,
+  "O2_permeation_ppm_per_h": 2.2084250137345003,
+  "H2O_permeation_ppm_per_h": 19.892628814678073,
   "area_al_cm2": 4605.28,
   "area_fkm_cm2": 17.5267326447668,
   "q_al_mbarLs": 3.6833029439999996e-05,
@@ -1900,17 +1900,17 @@
   ]
  },
  "makeup": {
-  "O2_in_sccm": 0.0004246452831314612,
-  "H2O_in_sccm": 0.007389578325232032,
-  "f_for_O2_10ppm_sccm": 47.18280923682903,
-  "f_for_H2O_minus40C_sccm": 58.64744702565105
+  "O2_in_sccm": 0.00042470150005060025,
+  "H2O_in_sccm": 0.007390084705253351,
+  "f_for_O2_10ppm_sccm": 47.18905556117781,
+  "f_for_H2O_minus40C_sccm": 58.651465914709135
  },
  "purge": {
   "S_pump_Ls": 1.4158499999999998,
   "S_eff_at_800mbar_Ls": 1.415665903743135,
   "S_eff_at_10mbar_Ls": 1.4012697266261072,
   "S_eff_at_1mbar_Ls": 1.2822350255492507,
-  "t_to_1mbar_s": 56.140815557510365,
+  "t_to_1mbar_s": 56.14081555751036,
   "tau_at_atm_s": 7.9928711882931545,
   "cycles": [
    {

@@ -214,7 +214,10 @@ BIN = dict(x0=88.0, x1=115.0, y0=-68.0, y1=80.0, depth=52.0, depth_front=85.0, y
            shaft_y_right=-152.5, crank=dict(r=15.0, pin_l=15.5, grip_d=8.0, grip_l=14.0), front_plate=dict(t=6.0, z_top=-33.0),
            collar=(78.5, 79.2, 9.3), lobes_y=((-66.0, -58.0), (69.0, 77.0)), brackets_y=((-56.0, -38.0), (52.0, 68.0)),
            grip=dict(xc=88.0, y0=-104.0, y1=-74.0, web_w=24.0, z_web=(-103.0, -73.0), flange_w=30.0, flange_t=5.0, arm_x=(87.0, 99.0), z_arm=(-94.0, -82.0)),
-           sensor=(-30.0, -43.0))
+           sensor=(-30.0, -43.0), groove_w=2.6)
+# groove_w: the bin's face groove is 2.6 mm wide, not the other face glands' 2.3 (2026-12-06, seals.md "(c) Gland fill": at 2.3 the
+# 2-047 filled to 96 % at the worst tolerance, warm; at 2.6 the land between the groove and the flange's outer edge is 1.9 mm and the
+# one over the bin's wall stays 1.5 mm)
 BIN["shaft_z"] = BIN["rail_z"][0] - BIN["lift"] - (BIN["lobe_d"] / 2 - BIN["ecc"])   # -51.5: the lobes' low sides are the dropped rails' underside
 BIN_PATH = [(0.0, 0.0, 0.0), (0.0, 0.0, -BIN["lift"]), (0.0, -260.0, -BIN["lift"])]
 # the bin released: both shafts turned half a turn (lobes down, both cranks pointing out)
@@ -734,14 +737,15 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     binb = fuse([shell, flange] + rails).cut(cavity)
     hi_b = ((bx1 - bx0) / 2 + 1.5, (by1 - by0) / 2 + 1.5)                 # groove's inner wall 1.5 mm outside the mouth
     c_b = ((bx0 + bx1) / 2, (by0 + by1) / 2, 0.0)
-    binb = binb.cut(ring_loop("z", c_b, hi_b, F["width"], (zf - F["depth"], zf + 0.01), 1.5))
+    gw_b = B["groove_w"]
+    binb = binb.cut(ring_loop("z", c_b, hi_b, gw_b, (zf - F["depth"], zf + 0.01), 1.5))
     B["vol_cm3"] = round(((bx1 - bx0) * (by1 - by0) * B["depth"] + (bx1 - bx0) * (B["y_step"] - bw - by0) * (B["depth_front"] - B["depth"])) / 1000.0, 0)
     add(f"Overflow bin (316L, 1.5 mm, welded: {bx1 - bx0:.0f} x {by1 - by0:.0f} mm mouth under the slot, {B['depth']:.0f} mm deep, {B['depth_front']:.0f} mm in front; "
         f"~{B['vol_cm3']:.0f} cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)", binb, C["ss"], 4, (0, 0, -260), group="bin", mat="ss316l", bom="M4", section=True)
     pk = MP.pick_ring(loop_perimeter(hi_b, 1.5))
-    add(f"Overflow bin O-ring (FKM 75A {pk[0]}, face seal on the floor's underside)", ring_loop("z", c_b, hi_b, F["width"] - 0.3, (zf - F["depth"], zf), 1.5),
+    add(f"Overflow bin O-ring (FKM 75A {pk[0]}, face seal on the floor's underside)", ring_loop("z", c_b, hi_b, gw_b - 0.3, (zf - F["depth"], zf), 1.5),
         C["black"], 4, (0, 0, -260), group="bin", mat="fkm", bom="M4")
-    GLANDS["overflow_bin"] = dict(kind="face", ring=pk[0], cs=1.78, depth=F["depth"], width=F["width"], inner_perimeter=loop_perimeter(hi_b, 1.5), groove_mat="ss",
+    GLANDS["overflow_bin"] = dict(kind="face", ring=pk[0], cs=1.78, depth=F["depth"], width=gw_b, inner_perimeter=loop_perimeter(hi_b, 1.5), groove_mat="ss",
                                   T=50.0, closure="overflow bin (316L) on the floor's underside (6061), lifted by four cam lobes")
     # two cam shafts (17-4 PH H1025, Ø5) along y under the rails. Each runs in C-shaped bores in its brackets' feet (the foot
     # wraps 1 mm above the shaft's center, so the shaft goes in from the front along its axis and cannot lift out; the dropped
