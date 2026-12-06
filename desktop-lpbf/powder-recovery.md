@@ -328,8 +328,12 @@ the 104 mm slot ended level with it.
 
 **Not re-run, and what each needs:**
 
-- **MuJoCo** (`analysis/mujoco_check.py`) skips the two new motion kinds (`path` already, and `ry`), so it says nothing about the
-  bin or the cranks.
+- **MuJoCo** (`analysis/mujoco_check.py`) could not run on this model: the lobes' group (`bincam`, kind `tz`) had no joint in
+  it. It now gives the lobes a slide joint and the two cranks hinges about their shafts, sweeps them with the other axes, and
+  leaves their effort to the hand calculation (the bin, which loads them, moves on a path and stays with `interference.py`). A full
+  run was started and did not finish in the session: with the convex-decomposition cache (`/tmp/mj`) empty it decomposed 159 parts
+  in 33 minutes. Resume with `python analysis/mujoco_check.py`; it writes `analysis/out/mujoco.md`, whose results are
+  still those of `928eea4`, before the bin.
 - **The assembly sequence and the machining, shop, outsourcing and robot-build lists** still name the funnel block, the port
   and the jar: `analysis/assembly/` (`run_assembly.py`, `sequence.py`), `analysis/machining/` (`inventory.py`, `hours.py`,
   `setup_plan.py`), `analysis/route/route_calcs.py`, `cad/render_build.py`'s storyboard, `cad/render_machining.py`,

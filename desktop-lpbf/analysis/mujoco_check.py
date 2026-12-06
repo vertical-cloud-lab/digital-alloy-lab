@@ -39,6 +39,13 @@ from interference import is_joint  # noqa: E402
 OUT = HERE / "out"
 CACHE = pathlib.Path("/tmp/mj")
 PAD = 25.0              # mm around a group's swept box: fixed parts inside it are loaded as obstacles
+
+
+def angular(g):
+    """True for the groups that turn (the door, kind rx; the overflow bin's cranks, kind ry): MOTION gives them in degrees."""
+    return M.MOTION[g]["kind"] in ("rx", "ry")
+
+
 SKIP_STATIC = ("Laser guard panels", "Guard frame", "hoses", "line", "fiber", "Chilled", "supply", "exhaust", "duct", "VLM tray", "Base plate", "Leveling")
 
 
@@ -124,11 +131,16 @@ def build_mjcf(parts, groups):
     hy, hz = M.DOOR_HINGE
     jdef = {"recoater": 'type="slide" axis="1 0 0"', "piston": 'type="slide" axis="0 0 1"', "gdoor": 'type="slide" axis="1 0 0"',
             "cartridge": 'type="slide" axis="0 1 0"', "door": f'type="hinge" axis="1 0 0" pos="0 {hy / 1000:.4f} {hz / 1000:.4f}"',
-            "drawer": 'type="slide" axis="0 1 0"', "zstage": 'type="slide" axis="0 0 1"'}
+            "drawer": 'type="slide" axis="0 1 0"', "zstage": 'type="slide" axis="0 0 1"',
+            "bincam": 'type="slide" axis="0 0 1"'}          # the overflow bin's lobes (a half turn drawn as 3 mm down, lpbf_low)
+    for g in groups:                                          # the bin's cranks turn about lines along y (kind "ry")
+        if M.MOTION[g]["kind"] == "ry":
+            ax_, az_ = M.MOTION[g]["axis"]
+            jdef[g] = f'type="hinge" axis="0 1 0" pos="{ax_ / 1000:.4f} 0 {az_ / 1000:.4f}"'
     acts = []
     for g in groups:
         m = M.MOTION[g]
-        lo, hi = (math.radians(m["lo"]), math.radians(m["hi"])) if g == "door" else (m["lo"] / 1000, m["hi"] / 1000)
+        lo, hi = (math.radians(m["lo"]), math.radians(m["hi"])) if angular(g) else (m["lo"] / 1000, m["hi"] / 1000)
         gg = "".join(x for i, p in enumerate(parts) if p.group == g for x in geoms.get(i, []))
         extra = ""
         if g == "door":      # the balance springs (closing torque k (q + preload)) and the friction pack, as drawn (lpbf_low section 8)
@@ -139,7 +151,7 @@ def build_mjcf(parts, groups):
             extra = (f' stiffness="{db["n_springs"] * M.door_spring_rate(db):.4f}" springref="{-math.radians(db["preload_deg"]):.5f}"'
                      f' frictionloss="{db["friction_Nm"]:.3f}" solreffriction="0.001 1"')
         bodies.append(f'<body name="{g}"><joint name="j_{g}" {jdef[g]} range="{lo:.5f} {hi:.5f}" limited="true" damping="0.5" armature="0.001"{extra}/>{gg}</body>')
-        kp = 2.0e5 if g != "door" else 2.0e2
+        kp = 2.0e2 if angular(g) else 2.0e5
         acts.append(f'<position name="a_{g}" joint="j_{g}" kp="{kp}" kv="{2 * math.sqrt(kp) * 0.5:.1f}" ctrllimited="false"/>')
     xml = f"""<mujoco model="desktop_lpbf_low">
   <compiler angle="radian" boundmass="1e-4" boundinertia="1e-9"/>
@@ -189,7 +201,7 @@ def sweep(model, data, names, groups, exact):
                 verdict = "designed joint (e.g. rod in its seal bore); exact check clear"
             else:
                 verdict = "convex-decomposition artefact; exact B-rep check clear"
-            rows.append(dict(other=other, at=round(v * (180 / math.pi if g == "door" else 1000), 2), depth_mm=round(pen, 2), verdict=verdict))
+            rows.append(dict(other=other, at=round(v * (180 / math.pi if angular(g) else 1000), 2), depth_mm=round(pen, 2), verdict=verdict))
         res[g] = rows
         print(f"  sweep {g}: {len(rows)} contacting parts", flush=True)
     return res
@@ -207,7 +219,9 @@ def dynamics(model, data, groups):
     moves = {"recoater": (0.0, (M.MOTION["recoater"]["hi"]) / 1000, 2.0), "piston": (0.0, -0.040, 2.0), "gdoor": (0.0, 0.47, 2.0),
              "cartridge": (0.0, -0.125, 2.0), "door": (0.0, math.radians(95), 3.0), "drawer": (0.0, -0.120, 2.0), "zstage": (0.0, -0.045, 2.0)}
     out = {}
-    for g in groups:
+    # the bin's lobes and cranks are swept for collision only: the bin is not in this model (its path is interference.py's), so
+    # MuJoCo has no load for them; their effort is overflow_bin.py's hand calculation (0.15-1.05 N m per shaft)
+    for g in [g for g in groups if g in moves]:
         a0, a1, T = moves[g]
         mujoco.mj_resetData(model, data)
         aid = model.actuator(f"a_{g}").id
@@ -345,8 +359,9 @@ def main():
     CACHE.mkdir(exist_ok=True)
     parts = M.build()
     M.build.__globals__["_LAST"] = parts
-    # the module's and the bin's removal paths and the bin's cranks (kind "ry") are checked by interference.py
-    groups = [g for g in M.MOTION if M.MOTION[g]["kind"] not in ("path", "ry")]
+    # the module's and the bin's removal paths (kind "path") are checked by interference.py; the bin's lobes and its two cranks
+    # (kind "ry", hinges about their shafts) are swept here as well
+    groups = [g for g in M.MOTION if M.MOTION[g]["kind"] != "path"]
     xml, names = build_mjcf(parts, groups)
     (CACHE / "desktop_lpbf_low.xml").write_text(xml)
     model = mujoco.MjModel.from_xml_string(xml)
@@ -385,7 +400,9 @@ def write_md(r):
             L.append(f"| {g} | none | | | |")
         for x in rows:
             L.append(f"| {g} | {x['other']} | {x['at']} | {x['depth_mm']} | {x['verdict']} |")
-    L += ["", "## 2. Actuator effort over a realistic move (gravity + inertia, stiff position servo)", "",
+    L += ["", "The overflow bin's lobes (`bincam`, a half turn drawn as 3 mm down) and its two cranks (`bincrank`, `bincrankl`, hinges about their "
+          "shafts) are swept here; the bin itself and the build module move on paths, which `interference.py` checks.",
+          "", "## 2. Actuator effort over a realistic move (gravity + inertia, stiff position servo)", "",
           "| Axis | Moving mass (kg) | Move | Peak | Holding at end |", "|---|---|---|---|---|"]
     for g, d in r["dynamics"].items():
         L.append(f"| {g} | {d['moving_mass_kg']} | {d['move']} | {d['peak']} {d['unit']} | {d['hold_at_end']} {d['unit']} |")
