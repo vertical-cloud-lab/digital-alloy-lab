@@ -6,7 +6,8 @@ how others build chambers like this, whether to print the chamber, and whether s
 tables are in robot-build/manufacturing-route.md; this script makes every number in them.
 
 Inputs (all in the repo):
-  analysis/out/machining/hours.csv          per-part CAM, setup, run, deburr + inspect hours (hours.py, round 6, 57 parts)
+  analysis/out/machining/hours.csv          per-part CAM, setup, run, deburr + inspect hours (hours.py; round 6: 57 parts;
+                                            2026-12-06: 65 parts, with the overflow bin's and the door balance's)
   analysis/out/machining/setup_plan.json    machine per part (VMC, or lathe + VMC)
   analysis/out/outsourcing/should_cost.csv  stock $ and the US outside prices of 2026-11-22 (SendCutSend etc. and estimates)
   robot-build/route-quotes.csv              the live quotes of 2026-11-25 (JLC3DP, JLCCNC; quotes_csv.py)
@@ -19,7 +20,8 @@ Outputs:
   robot-build/route-standard-parts.csv      catalogue swaps, hours saved and what each costs the design
   robot-build/img/route-hours.png           hours by group and activity
   robot-build/img/route-gantt.png           schedules, PO to the first leak test
-  /tmp/robotbuild/data/route.json           summary for the video's chapter 60 (and robot-build/route-summary.json, a copy)
+  /tmp/robotbuild/data/route.json           summary for the video's chapter 60 (and robot-build/route-summary.json, a copy);
+                                            $ROUTE_TMPJSON moves it (2026-12-06: so a re-run leaves a video being drawn alone)
 
 Calendar model (stated assumptions, not measurements):
   - daytime only: 8 h a working day, 5 working days a week; calendar days = working days x 7/5. Holidays are not modelled:
@@ -43,7 +45,9 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import pathlib
+import statistics
 
 import matplotlib
 
@@ -55,7 +59,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]          # desktop-lpbf/
 OUTM = ROOT / "analysis" / "out" / "machining"
 RB = ROOT / "robot-build"
 IMG = RB / "img"
-TMPJSON = pathlib.Path("/tmp/robotbuild/data/route.json")
+TMPJSON = pathlib.Path(os.environ.get("ROUTE_TMPJSON", "/tmp/robotbuild/data/route.json"))
 
 RATE, RATE_NONACAD, RATE_OFF = 65.0, 85.0, 95.0
 HD, WK = 8.0, 5.0                                            # hours per working day, working days per week
@@ -70,7 +74,8 @@ HONE_USD = 400.0                                             # should_cost.py's 
 MODULE_SPECIALIST = (600.0, 1200.0, 1800.0)                  # Edison r5 planning range for a specialist-finished module body
 FRAME_US = (4000.0, 7000.0, 10000.0)                         # Edison r5 turnkey frame range (US job shop)
 FRAME_CN = (400.0, 800.0, 1500.0)                            # ESTIMATE: JLCCNC gives the frame a manual quote only
-SS_UPLIFT = 123.46 / 32.98                                   # JLCCNC 304 vs 6061 for the overflow block (2026-11-22)
+SS_UPLIFT = 123.46 / 32.98                                   # JLCCNC 304 vs 6061 for the overflow block (2026-11-22; the block
+                                                             # is gone since 2026-12-06, the ratio stands for the 17-4 PH parts)
 JLCCNC_SHIP = 746.51                                         # all 64 pieces, UPS DDP, 2026-11-25
 WELD_H = 4.0                                                 # module weldment 3 h (outsourcing.md) + rod into rod end 1 h
 
@@ -78,11 +83,11 @@ GROUPS = [
     ("Chamber shell: frame, floor plate, lid, door", ("process_chamber_body", "chamber_floor_plate", "chamber_lid", "chamber_door")),
     ("Chamber fittings: drawer, windows, ports, feedthroughs, door hardware",
      ("cover_slide_drawer", "window_flange", "window_retaining", "camera_viewport", "camera_window_retaining", "recoater_feedthrough",
-      "recoater_floating_bearing", "overflow_funnel", "draw_latch", "door_handle", "door_drive")),
+      "recoater_floating_bearing", "draw_latch", "door_handle", "door_drive", "door_balance")),       # 2026-12-06: funnel out, door balance in
     ("Build module M50 and its clamps", ("build_module_m50", "module_m50", "piston_head", "build_plate", "heater_block", "rod_end",
                                          "hollow_piston_rod", "macor", "striker", "zero_point", "field_stop")),
     ("Recoater", ("recoater_motor", "recoater_carriage", "recoater_arm", "blade_holder", "blade_cartridge", "recoater_sensor")),
-    ("Powder dosing and overflow", ("metering_base", "reservoir_m", "overflow_jar")),
+    ("Powder dosing and overflow", ("metering_base", "reservoir_m", "overflow_bin")),    # 2026-12-06: the bin's cam parts, brackets, grip fin
     ("Optics bridge and beam path", ("optics_bridge", "galvo_riser", "f_theta", "enclosed_beam")),
     ("Z stage and legs", ("z_mounting", "z_bracket", "z_lift", "z_sensor", "chamber_legs")),
     ("Base plates, stands, guard and robot aids", ("base_plate", "pb1_stand", "apriltag", "guard_door_handle")),
@@ -93,8 +98,10 @@ SHORT = {"Chamber shell: frame, floor plate, lid, door": "Chamber shell",
          "Powder dosing and overflow": "Powder dosing", "Optics bridge and beam path": "Optics",
          "Z stage and legs": "Z stage, legs", "Base plates, stands, guard and robot aids": "Base, guard, aids"}
 SEAL = ("process_chamber", "chamber_floor", "chamber_lid", "chamber_door", "window_flange", "cover_slide_drawer", "build_module",
-        "module_m50_bottom", "camera_viewport", "metering_base", "overflow_funnel", "recoater_feedthrough", "recoater_floating")
-STAINLESS = ("build_module_m50", "module_m50_bottom_flange", "rod_end", "overflow_funnel", "hollow_piston_rod", "striker")
+        "module_m50_bottom", "camera_viewport", "metering_base", "overflow_bin_316l", "recoater_feedthrough", "recoater_floating")
+# (2026-12-06: the overflow bin, which seals, is a welded sheet part with no row in hours.csv; its machined cam parts seal nothing)
+STAINLESS = ("build_module_m50", "module_m50_bottom_flange", "rod_end", "hollow_piston_rod", "striker",
+             "overflow_bin_cam_shafts", "overflow_bin_cam_crank", "overflow_bin_cam_lobes")      # 17-4 PH since 2026-12-06
 # the hybrid: what stays at BYU (seal faces, and the module parts that will change in thermal testing), what becomes a
 # catalogue part (machining.md lever 1, outsourcing.md "buy instead"), and the rest goes out
 MAKE = ("process_chamber_body", "chamber_floor_plate", "chamber_lid", "chamber_door", "cover_slide_drawer", "build_module_m50",
@@ -154,8 +161,22 @@ def read_parts():
                          mat=r["mat"], setups=int(r["setups_4th_axis"]), **h, total=tot, total_3axis=float(r["total_h_3axis"]),
                          seal=slug.startswith(SEAL), us_usd=round(us, 2), cn_usd=round(cn, 2) if cn is not None else None,
                          stock_usd=round(stock, 2), should_cost_h=in_h,
-                         one_off=h["cam"], per_batch=h["setup"], per_machine=round(h["run"] + h["deburr"], 2)))
+                         one_off=h["cam"], per_batch=h["setup"], per_machine=round(h["run"] + h["deburr"], 2), cn_estimated=False))
+    # 2026-12-06: parts added after the JLCCNC quotes of 2026-11-25 (the overflow bin's and the door balance's) have no quote, which
+    # cn_price() used to refuse. They get the median JLCCNC / US-outside ratio of the quoted parts times their US price (itself
+    # outsourcing.md's fit where they have no should-cost row): an ESTIMATE, flagged in route-hours-by-part.csv
+    pairs = [r["cn_usd"] / r["us_usd"] for r in rows if r["cn_usd"] and r["us_usd"] and not r["slug"].startswith(
+        ("process_chamber_body", "build_module_m50", "base_plate_process"))]
+    ratio = statistics.median(pairs) if pairs else None
+    for r in rows:
+        if r["cn_usd"] is None and ratio and not r["slug"].startswith(("process_chamber_body", "build_module_m50", "base_plate_process")):
+            r["cn_usd"] = round(r["us_usd"] * ratio * (SS_UPLIFT if r["slug"].startswith(STAINLESS) else 1.0), 2)
+            r["cn_estimated"] = True
+    CN_RATIO[0] = ratio
     return rows
+
+
+CN_RATIO = [None]
 
 
 def hours_tables(rows):
@@ -201,11 +222,13 @@ def hours_tables(rows):
 
 
 def reconcile():
-    """The repo's other counts of the same work, and why they differ (numbers copied from the notes, with their dates)."""
+    """The repo's other counts of the same work, and why they differ (numbers copied from the notes, with their dates; the
+    first row from hours.json as it is now)."""
+    t = json.loads((OUTM / "hours.json").read_text())["totals"]
     return [
-        dict(source="hours.csv (machining.md round 6, phase 2; 2026-11-25)", parts=57, hours="287.3 (4th axis) / 302.3 (3-axis)",
-             cam=132.1, setups="98.6 / 113.6", cutting=33.2, other="deburr + inspect 23.2",
-             why="this note's basis"),
+        dict(source="hours.csv (hours.py as committed)", parts=t["parts"], hours=f"{t['total_h_4th']} (4th axis) / {t['total_h_3axis']} (3-axis)",
+             cam=t["cam_h"], setups=f"{t['setup_h_4th']} / {t['setup_h_3axis']}", cutting=t["run_h"], other=f"deburr + inspect {t['deburr_inspect_h']}",
+             why="this note's basis (round 6, 2026-11-25: 57 parts, 287.3 / 302.3 h)"),
         dict(source="machining.md 48-part table (2026-11-20)", parts=48, hours="250 / 264", cam=116, setups="85 / 99", cutting=28,
              other="deburr + inspect 21",
              why="nine fewer parts: zero-point posts, plates and arms, the overflow jar's grip fin, draw-latch brackets, sensor brackets "
@@ -428,7 +451,9 @@ def chamber_options(rows):
              body_cost_usd=f"{round(stock + body_h * RATE):,} at BYU (stock ${stock:,.0f} + {body_h} h x $65); outside: floor $83.68 "
                            f"(JLCCNC), frame manual quote (estimate $400-1,500), US job shop $4,000-10,000 (Edison r5)",
              lead_time="3-4 days on the VF-4 inside the shop queue; JLCCNC 6-7 days + 2-4 days UPS",
-             in_house_h=f"{body_h} (frame 16.2 + floor 8.7); CAM for both is already programmed and simulated (machining.md round 6)",
+             in_house_h=f"{body_h} (frame {sum(r['total'] for r in body if r['slug'].startswith('process_chamber_body')):g} + floor "
+                        f"{sum(r['total'] for r in body if r['slug'].startswith('chamber_floor_plate')):g}); CAM for both is already "
+                        "programmed and simulated (machining.md round 6; re-posted and re-simulated 2026-12-06)",
              vacuum_o2="designed for it: 1 mbar holds, rate of rise < 1e-3 mbar/min; 1-2 ppm O2 in theory after 3 cycles "
                        "(vacuum-and-purge.md)",
              design_changes="none", risk="low: programs checked in CAMotics and for holder collisions; one more face seal (the floor O-ring)",
@@ -531,8 +556,8 @@ def standard_parts(rows):
          "suit extrusion", "swap"),
         ("Optics bridge posts (welded 60 x 60 tube)", "80/20 1515-class extrusion posts with end plates",
          ("optics_bridge_posts",), 2.0, "stiffness of the bridge support to be re-checked (the beam path is aligned to it)", "consider"),
-        ("Draw-latch brackets, door drive bracket, shaft and disc", "toggle latches with their own keepers; a catalogue D-bore hub",
-         ("draw_latch", "door_drive"), 1.0, "latch force and the door seal's squeeze must be re-checked", "consider"),
+        ("Draw-latch brackets, door drive bracket", "toggle latches with their own keepers",   # 2026-12-06: the door drive's shaft
+         ("draw_latch", "door_drive"), 1.0, "latch force and the door seal's squeeze must be re-checked", "consider"),  # and disc (and the D-bore hub that was to replace them) are gone
         ("AprilTag plates", "printed tags on stock aluminium sheet, bonded", ("apriltag",), 0.3, "none", "swap"),
         ("Base plates (MIC-6)", "MIC-6 cut to size by the supplier + a waterjet profile; drill here", ("base_plate",), None,
          "none (outsourcing.md's hybrid)", "swap"),
@@ -587,7 +612,7 @@ def fig_hours(H, path):
     ax.tick_params(axis="y", length=0)
     T = H["totals"]
     ax.set_title(f"Where the {T['total']:.1f} h go: CAM {T['cam']:.0f} h, setups {T['setup']:.0f} h, cutting {T['run']:.0f} h, "
-                 f"deburr + inspect {T['deburr']:.0f} h (57 parts)", fontsize=10.5, color=TXT, loc="left")
+                 f"deburr + inspect {T['deburr']:.0f} h ({sum(g['parts'] for g in H['groups'])} parts)", fontsize=10.5, color=TXT, loc="left")
     ax.legend(loc="lower right", fontsize=8.5, frameon=False, ncol=2)
     fig.tight_layout()
     fig.savefig(path)
@@ -718,6 +743,7 @@ def main():
                                                     deburr_inspect_h=r["deburr"], total_h=r["total"], total_h_3axis=r["total_3axis"],
                                                     one_off_h=r["one_off"], per_batch_h=r["per_batch"], per_machine_h=r["per_machine"],
                                                     seal_part=r["seal"], us_outside_usd=r["us_usd"], jlccnc_usd=r["cn_usd"],
+                                                    jlccnc_estimated=r["cn_estimated"],
                                                     stock_usd=r["stock_usd"]) for r in sorted(rows, key=lambda r: -r["total"])])
     write_csv(RB / "route-hours-by-group.csv", H["groups"])
     route_rows = []

@@ -11,6 +11,7 @@ import sys
 
 CHANGED_R5 = ["Fiber laser source", "UPS (Eaton", "Recoater servo (ClearPath", "Z servo (ClearPath", "Dosing stepper (NEMA 17)",
               "Recoater carriage", "Overflow clamp (KF-40)", "Vacuum isolation valve", "Chamber door (", "DIN-rail drawer"]
+# (the KF-40 clamp is gone since 2026-12-06 with the overflow jar; kept so that r5 still runs on older trees, where it is found)
 # round 6 (2026-11-25): the nXDS6i, the 5169K72 filter train, the transmitter on its SAE-4 adapter, the KF stubs and the hose and
 # exhaust runs that moved with them, and the rack units whose fronts changed
 CHANGED_R6 = ["Dry scroll pump", "Pump inlet (KF-25)", "Sealed cyclone + HEPA housing", "Filter inlet (KF-25)", "Filter outlet (KF-25)",

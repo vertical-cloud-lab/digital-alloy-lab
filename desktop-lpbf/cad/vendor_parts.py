@@ -764,11 +764,9 @@ def swaps(M):
                                    ("Outlet plenum port (KF-25)", (86, (MP.OUTLET_Y[0] + MP.OUTLET_Y[1]) / 2, zf - 45 - 26), (1, 0, 0), (0, 0, 1), 26),
                                    ("Vacuum port (KF-25", (cx + 18, 0, 70), (0, 1, 0), (1, 0, 0), 10)]:
         add([nm], M.place(kf_weld_stub(25, stub), p0, xd_, nrm), f"place(VP.kf_weld_stub(25, {stub}), {p0}, {xd_}, {nrm})", "McMaster 5786N23 profile + 1 in. x 0.065 in. tube")
-    ox = (P["ovf_x0"] + P["ovf_x1"]) / 2
-    add(["Overflow port (KF-40)"], M.place(kf_weld_stub(40, 16), (ox, 0, zf - 22 - 16), (1, 0, 0), (0, 0, -1)),
-        "place(VP.kf_weld_stub(40, 16), (ox, 0, zf - 22 - 16), (1, 0, 0), (0, 0, -1))", "5786N25 takes 1.5 in. tube (38.1 OD), not 41.3")
-    add(["Overflow clamp (KF-40)"], M.place(kf_wing_clamp(40), (ox, 0, zf - 22 - 16), (1, 0, 0), (0, 0, 1)),
-        "place(VP.kf_wing_clamp(40), (ox, 0, zf - 22 - 16), (1, 0, 0), (0, 0, 1))", "wing nut reaches 53.5 mm from the axis (+x)")
+    # 2026-12-06: the overflow funnel's KF-40 port (McMaster 5786N25) and the jar's KF-40 clamp (4518K73) are gone with the funnel
+    # and the jar (decisions.md items 9 and 10): the overflow bin seals to the floor with its own face O-ring, so nothing here
+    # replaces them (kf_weld_stub(40, ...) and kf_wing_clamp(40) stay, unused)
     add(["Sealed cyclone + HEPA housing"], mcm_5169K72().translate(V(470, -40, g0 + 20)),
         "filt = VP.mcm_5169K72().translate(V(470, -40, g0 + 20)) (keep the 20 mm stand; inlet is now the side boss, outlet the bottom)",
         "Ø95 x 92 instead of Ø116 x 254; ports are 1/2 NPSC, so the two KF-25 filter ports move to NPT adapters")
@@ -799,10 +797,8 @@ GENERIC = [
     ("Scan + laser controller PC", "env", "no PC chosen (BOM C1 is a SCANLAB RTC6 card, quote)"),
     ("DIN-rail drawer", "env", "contents chosen (C3, C4, S1) but no drawer/enclosure: BOM C6 is a McMaster 7812K14 wall box"),
     ("Rack side panels", "env", "sheet, no part number"),
-    ("Overflow port (KF-40)", "done", "McMaster 5786N25"),
-    ("Overflow jar", "env", "KF-40 half nipple: no part number in the BOM"),
-    ("Overflow clamp", "done", "McMaster 4518K73"),
-    ("Overflow-jar present sensor", "env", "AutomationDirect PAM-AP-1H (M12 x 45): not drawn yet"),
+    # 2026-12-06: the funnel's KF-40 port, the jar and its clamp are gone; the bin and its cam parts are lab-made ("design")
+    ("Overflow-bin present sensor", "env", "AutomationDirect PAM-AP-1H (M12 x 45): drawn as a Ø12 x 30 cylinder (the jar's sensor until 2026-12-06)"),
     ("Inlet plenum port", "done", "McMaster 5786N23"),
     ("Outlet plenum port", "done", "McMaster 5786N23"),
     ("Vacuum port (KF-25", "done", "McMaster 5786N23"),

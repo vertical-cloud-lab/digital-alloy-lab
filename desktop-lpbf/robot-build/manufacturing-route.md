@@ -6,6 +6,70 @@ others build chambers like this; should the chamber be printed (LPBF or DED) and
 more standard parts help. The numbers come from [`route_calcs.py`](../analysis/route/route_calcs.py). Nothing here has been
 ordered, built or quoted by a person; the live quotes are instant web prices read on 2026-11-25.
 
+## Update, 2026-12-06: 65 parts and 317.9 h, with the overflow bin and the door balance
+
+`hours.py` was re-run on e4f2088's model ([machining.md](../machining.md), 2026-12-06), and then `route_calcs.py`. The
+CSVs, the two figures and [`route-summary.json`](route-summary.json) are this re-run's. The text below this section still
+gives round 7's figures (57 parts, 287.3 h). The robot-build video's chapter 60 also shows round 7's figures, as
+published: this re-run wrote its copy for the video to `$ROUTE_TMPJSON`, not to `/tmp/robotbuild/data/route.json`.
+
+- **What changed in the parts.**
+  - Gone: the overflow funnel block (5.1 h, one of the five outsourced seal parts), the jar's grip fin and sensor bracket,
+    and the door drive's shaft and disc. Together 16.2 h.
+  - Added: the overflow bin's nine machined parts (36.0 h) and the door balance's three (10.5 h). The door balance's parts
+    had never been costed.
+  - The bin itself is a welded 316L sheet part, bought finished with its O-ring groove cut (BOM M4), so it has no hours here.
+  - The floor plate gained 0.3 h (the longer slot, eight bracket inserts in place of four).
+- **Hours** (estimates, as before):
+
+  | | Round 7 (57 parts) | 2026-12-06 (65 parts) |
+  |---|---:|---:|
+  | Total, 4th axis where it saves a setup | 287.3 | **317.9** |
+  | CAM / setups / cutting / deburr + inspect | 132.1 / 98.6 / 33.2 / 23.2 | 150.0 / 110.6 / 32.5 / 24.5 |
+  | Frame + floor plate | 24.9 (8.7 %) | 25.2 (7.9 %): frame 16.2, floor 9.0 |
+  | The shell (+ lid and door) | 36.3 (12.6 %) | 36.6 (11.5 %) |
+  | Powder dosing and overflow | 20.4 (7.1 %) | 48.8 (15.4 %): the bin's parts |
+  | Chamber fittings | 57.2 (19.9 %) | 59.1 (18.6 %): the funnel block and the door drive's shaft and disc out, the door balance in |
+  | Parts of 4 h or less | 25 parts, 89.7 h | 30 parts, 107.5 h |
+  | With robot-shop.md's smaller allowances | 121.0 | 130.1 |
+
+- **Routes** (labor at $65/h; weeks from the PO to the first leak test, daytime only):
+
+  | Route | BYU hours | All-in cost | Weeks |
+  |---|---:|---:|---:|
+  | All in house, one machinist | 291.3 to **321.9** | $28.7k to **$30.7k** | 7.8-12 to **8.5-12** |
+  | All in house, two machinists | 291.3 to 321.9 | $28.7k to $30.7k | 7-12 (unchanged) |
+  | All in house, shop shared at 20 h a week | 291.3 to 321.9 | $28.7k to $30.7k | 15.0-15.4 to **16.5-16.9** |
+  | All outsourced to JLCCNC | 72.0 to 75.8 | $11.1k to **$11.9k** | 7.4-12.6 to 7.5-12.7 |
+  | All outsourced at US prices | 72.0 to 75.8 | $33.2k to **$35.2k** | 7.4-12.6 to 7.5-12.7 |
+  | **Hybrid (JLCCNC), recommended** | 134.1 to **138.2** | $19.6k to **$20.4k** | 7-12 (unchanged) |
+  | Hybrid at US prices | 134.1 to 138.2 | $27.0k to $29.0k | 7-12 (unchanged) |
+
+  - The hybrid still makes the same 12 seal and module parts at BYU and buys the same 12 catalog parts.
+  - It sends 41 parts out (was 33), so their drawings take 26.5 h (was 24.0).
+  - JLCCNC comes to $2,869 for those parts (was $2,334), US prices to $11,980 (was $10,237).
+- **The 12 new parts have no JLCCNC quote**, so `cn_price()` raised on them. Each is now priced at its US price times the
+  median JLCCNC / US ratio of the quoted parts (0.144), and the 17-4 PH parts also by the 304-over-6061 ratio JLCCNC
+  quoted for the funnel block on 2026-11-22 (`SS_UPLIFT`).
+  They come to $786.84 together, an ESTIMATE flagged `jlccnc_estimated` in
+  [`route-hours-by-part.csv`](route-hours-by-part.csv).
+- **The answer stands.** The chamber is still a small share of the hours, the hybrid is still the recommendation, and the
+  honing loop still sets its date. Printed aluminum against machining at $65/h is now $3,767 against $3,916.
+- **The 15 catalog swaps** (§5) still save 63.5 h, now 20 % of the total (22 % in round 7). The "consider" row for the
+  draw-latch and door drive brackets saves 5.3 h (was 7.8), because the door drive's shaft and disc it also covered are gone.
+- **§1's chamber table on this re-run** (§1 itself keeps round 7's):
+
+  | | Round 7 | 2026-12-06 |
+  |---|---:|---:|
+  | Frame + floor plate | 16.2 + 8.7 = 24.9 h (8.7 %) | 16.2 + 9.0 = 25.2 h (7.9 %) |
+  | + lid and door: the shell | 36.3 h (12.6 %) | 36.6 h (11.5 %) |
+  | + the module body (7.2 h) | 43.5 h (15.1 %) | 43.8 h (13.8 %) |
+  | The shell + the chamber fittings | 93.5 h (32.5 %), with the funnel block | 95.7 h (30.1 %), with the door balance |
+  | Frame and floor cutting, dfm.py's rates | 7.4 h | 7.6 h |
+
+  §6's step 3 now reads 41 parts and four seal faces: the funnel block's seal face went with it, and the bin's flange face
+  is cut by the shop that welds it.
+
 ## The answer
 
 - **The 287.3 h is not the chamber.**
@@ -71,7 +135,7 @@ ordered, built or quoted by a person; the live quotes are instant web prices rea
   - Ask JLCCNC for the frame's manual quote as a second source.
   - Keep the printed aluminium body as a fallback for when the VF-4 queue, not the money, is the constraint.
 
-![Where the 287.3 h go, by group and activity](img/route-hours.png)
+![Where the hours go, by group and activity (the 2026-12-06 re-run: 317.9 h, 65 parts)](img/route-hours.png)
 
 ## 1. Where the 287.3 h go
 
@@ -439,8 +503,9 @@ Each option is priced for one chamber body (frame + floor, or its equivalent). T
    bore in a 316L weldment. It sets the date in three routes.
 2. **Shorten the loop if the quote is long.** Either bore and roller-burnish here, if the boring holds H7 (Elliott tools,
    $148-476, outsourcing.md), or move the flange weld away from the bore so a pre-honed tube needs no re-honing.
-3. **Drawings for the 33 outsourced parts.** About 24 h. Call out threads, inserts and the five seal faces (camera boss,
-   feedthrough spacer, bearing housing, overflow funnel, metering base) at Ra 0.8 µm.
+3. **Drawings for the 41 outsourced parts** (33 in round 7; 2026-12-06 adds the overflow bin's and the door balance's).
+   About 27 h. Call out threads, inserts and the four seal faces (camera boss, feedthrough spacer, bearing housing, metering
+   base) at Ra 0.8 µm. The funnel block's seal face went with it, and the bin's flange face is cut by the shop that welds it.
 4. **Check BYU's purchasing.**
    - Can a Chinese instant-quote vendor be paid on a PO?
    - Confirm the parts' export classification (JLC's upload pages warn against export-controlled items).
