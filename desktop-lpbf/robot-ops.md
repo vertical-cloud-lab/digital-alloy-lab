@@ -26,7 +26,7 @@
 > ±85 at the floor, 8 mm under the tabs. It passes with the blade cartridge and with the brush cartridge fitted, with and without the monitoring hardware: 686 frames, none in collision, 39.3 s (31.2 s with the three lanes alone), 3.0 mm from the wand to the floor plate, elbow at 35.4 %.
 > **The strip under the dose chute, which this note records as the one the vacuum misses, is closed by the brush**, which
 > parks behind it and sweeps it on every stroke; the wand still cannot reach it.
-> **The other jobs** give the figures they gave at `6e97f5f` ([`ops_items11_16.md`](analysis/out/robot/ops_items11_16.md), [`ops_items11_16_monitoring.md`](analysis/out/robot/ops_items11_16_monitoring.md)), clearance, torque and time alike: **all 22 jobs pass without the monitoring hardware, and the 18 run with it** (M50's 14, and the module and bin jobs on S25 and L75). The S25 and L75 plate jobs were not re-run with the monitoring hardware: they pass without it, nothing of the monitoring hardware moved, and at `6e97f5f` they passed with it.
+> **The other jobs** give the figures they gave at `6e97f5f` ([`ops_items11_16.md`](analysis/out/robot/ops_items11_16.md), [`ops_items11_16_monitoring.md`](analysis/out/robot/ops_items11_16_monitoring.md)), clearance, torque and time alike: **all 22 jobs pass, with and without the monitoring hardware** (M50's 14, and the plate, module and bin jobs on S25 and L75). The S25 and L75 plate jobs with the monitoring hardware ran last ([`ops_recovery_plate_monitoring_S25_L75.md`](analysis/out/robot/ops_recovery_plate_monitoring_S25_L75.md)), and every figure they give, down to the variant each tried first, is the one they gave at `6e97f5f`.
 > **Not simulated:** a clean bin going back in (the reverse of the job, left crank first), the brush pass itself (the
 > recoater's own motion, which the interference sweep of the recoater covers with the brush fitted), a full bin's powder (the
 > job carries the empty bin and fin, 0.58 kg; 221 cm³ of AlSi10Mg adds 0.30 kg), and a cap on the bin.
@@ -656,6 +656,14 @@ UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP
 LPBF_MONITORING=1 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs liner_left --modules M50 --tag _item16_purge
 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --tag _items11_16
 LPBF_MONITORING=1 UR_ARM_CACHE=/tmp/robot/ur_arm_cache CELL_ACM_CACHE=/tmp/robot/cell_acm.json OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --tag _items11_16_monitoring
+# powder recovery (2026-12-06, powder-recovery.md): all 22 jobs (about 13 min); with the monitoring hardware M50's 14 (8 min), then
+# the bin, module and plate jobs on S25 and L75 (4 to 5 min each); the brush cartridge and the vacuum with the brush fitted (2 min)
+OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --tag _recovery
+LPBF_MONITORING=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --modules M50 --tag _recovery_monitoring
+LPBF_MONITORING=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs overflow_bin,module_swap --modules S25,L75 --tag _recovery_monitoring_S25_L75
+LPBF_MONITORING=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs plate_drawbar,plate_bayonet --modules S25,L75 --tag _recovery_plate_monitoring_S25_L75
+LPBF_BRUSH=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs brush_cartridge,vacuum_clean --modules M50 --tag _recovery_brush
+LPBF_BRUSH=1 LPBF_MONITORING=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs brush_cartridge --modules M50 --tag _recovery_brush_monitoring
 ```
 The round-6 runs on the merged model were made in one long-lived Python process that keeps the cell between jobs (it calls the same
 `ops.run_variant`, `ops.run_job`, `ops.audit` and `ops.render`), so `ops_r6b.json` lists the jobs in the order they ran.
