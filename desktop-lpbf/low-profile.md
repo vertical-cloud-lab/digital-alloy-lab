@@ -176,6 +176,8 @@ All are fixed. **The current model has 0 interferences in every state and along 
 > over 0–95°, and a friction pack set to 1.1 N·m holds the door wherever it is left, latched or not, with the air and power on or
 > off. Released at every 5° it moves at most 0.1° (0.34° with one spring broken). Design, the five other ways compared, the
 > springs' stresses, the pinch forces and the MuJoCo runs: [`analysis/out/door/door_hold.md`](analysis/out/door/door_hold.md).
+> The full check, re-run on the merged model that night ([`analysis/out/mujoco.md`](analysis/out/mujoco.md), 284 parts), gives
+> the same: at most 0.09°, and 1.93 m/s at the free edge with nothing holding the door.
 
 `analysis/mujoco_check.py` splits every moving part, and every fixed part near its path, into convex pieces with CoACD:
 946 geoms in 49 bodies. It loads them into MuJoCo 4.0.1 with a joint for each motion group.

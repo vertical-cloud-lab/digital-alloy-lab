@@ -22,6 +22,10 @@ the monitoring hardware: 99 pass, 1 warn, 23 fail without it
 step, A2.57: the door balance slid onto the hinge axis from each end and its friction set to 1.1 N·m (6.6–13.7 N to start the
 door at its handle). It has no path check, because each of its parts is drawn as one piece for both ends of the axis. None of the
 balance's parts is in any other step's blockers or tightest gaps.
+S25 and L75 without the monitoring hardware (S1–S3, U1, U2, U4, M3 and M8, re-run 2026-12-06 00:07–00:14 UTC) also give the
+fold's result in every step: 20 pass, 0 warn, 3 fail on each
+([`results-S25-items11-16.md`](analysis/out/ops/results-S25-items11-16.md),
+[`results-L75-items11-16.md`](analysis/out/ops/results-L75-items11-16.md), against `results-S25.md` and `results-L75.md`).
 - **The LW purge tube pinned the left liner (M3.6 failed after 2 mm).** It is now a straight 1/8 in. tube along the wall's normal,
   through a bored-through fitting with an O-ring sliding seal, the wall's Ø4 passage and the liner's Ø5 hole
   (`cad/monitoring_parts.py`, `PURGE`). Its open end sits 2.5 mm in front of the clip, in the plenum of a 0.5 mm sheet channel

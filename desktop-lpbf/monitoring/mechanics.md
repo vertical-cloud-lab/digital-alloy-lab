@@ -61,10 +61,13 @@ name says "envelope".
      end is then 5.0 mm behind the liner's outer face. M3.6–M3.8 pass on M50, S25 and L75 (operations.md), with the pulled tube
      left in the left liner's check; pulled only 0.5 mm, the liner fails on it. The robot's left liner passes on M50 (robot-ops.md).
    - **The slide's clip** now stops 0.5 mm above the liner's bottom edge. It hung 2 mm below it and met the open door (95°).
-   - **Interference** (M50, 349 parts: the channel, the stop bracket, the sleeve and the rod and knob are new): 0 in the six
-     states and the eight sweeps, and every sweep's tightest gap as before
-     ([`interference-monitoring-M50-M-item16.md`](../analysis/out/monitoring/mech/interference-monitoring-M50-M-item16.md);
-     S25 and L75 not re-run). The only new designed contact is the sleeve on the tube. The supply hose to the valve has to flex
+   - **Interference** (the channel, the stop bracket, the sleeve and the rod and knob are new; re-run on the merged model with
+     item 11's door balance, 357 parts on M50, 2026-12-06 00:07–00:23 UTC): 0 in the six states and the eight sweeps on M50,
+     S25 and L75, and every sweep's tightest gap as before
+     ([`M50`](../analysis/out/monitoring/mech/interference-monitoring-M50-M.md),
+     [`S25`](../analysis/out/monitoring/mech/interference-monitoring-S25-S.md),
+     [`L75`](../analysis/out/monitoring/mech/interference-monitoring-L75-L.md)). The only new designed contact is the sleeve on the
+     tube; the bent tube's contact with its fitting is gone. The supply hose to the valve has to flex
      10 mm when the tube is pulled; it isn't drawn.
 
 ## 1. What is drawn

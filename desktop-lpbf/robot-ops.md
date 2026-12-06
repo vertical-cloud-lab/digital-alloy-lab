@@ -11,7 +11,9 @@
 > already out: below). `door_mj.py` now runs what the jobs rely on (section "The chamber door in MuJoCo").
 > **All 22 jobs pass on the merged model** (items 11 and 16; [`ops_items11_16.md`](analysis/out/robot/ops_items11_16.md)). 21 give
 > the fold's frames, bad frames, closest clearance, torque and time; `chamber_door_open` takes 13.6 s against 15.0, since it no
-> longer waits for the door to fall. The balance's parts are in no job's closest pair.
+> longer waits for the door to fall. The balance's parts are in no job's closest pair. The robot features' interference check
+> ([`automation_interference.md`](analysis/out/robot/automation_interference.md), 13 parts with the left spring seat on the door drive) is
+> clear in its five states and four sweeps; the balance's shaft passes 2.5 mm from the overflow jar's grip fin.
 
 > **Update 2026-12-05 (decisions.md item 16): with the monitoring hardware on, the left liner job passes again**
 > ([`ops_item16_purge.md`](analysis/out/robot/ops_item16_purge.md)). The fold's run failed it in all 7 MiR positions: the left-wall

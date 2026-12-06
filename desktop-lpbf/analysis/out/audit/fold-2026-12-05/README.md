@@ -8,8 +8,10 @@ are at the end.
 **Later the same day, items 11 and 16 were decided and drawn** ([`decisions.md`](../../../../decisions.md)): the door's balance
 springs and friction pack, and the left-wall purge tube withdrawn from outside. The side camera's hood is unchanged: the recoater
 feedthrough now leaves under the camera. The door finding (§3) and the two failing monitoring-hardware steps (§3a) are fixed
-there. The tables below are the fold's own results and are left as they were. With the monitoring hardware on, two steps now come
-before the left liner (the tube pulled out), so the step §3a calls M3.6 is M3.8.
+there. The tables below are the fold's own results and are left as they were, but some reports they link to now hold the runs on
+the model with items 11 and 16 (MuJoCo, the robot features' interference check, and the exact interference with and without the
+monitoring hardware). With the monitoring hardware on, two steps now come before the left liner (the tube pulled out), so the
+step §3a calls M3.6 is M3.8.
 
 ## 1. What moved
 

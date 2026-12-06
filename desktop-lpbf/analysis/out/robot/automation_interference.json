@@ -2,9 +2,10 @@
  "module": "M50",
  "automation_parts": [
   "Guard-door handle for the robot (\u00d812 x 130 bar on two \u00d810 standoffs, 6061)",
-  "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (~1.8 N m at 0.5 MPa, stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm). Passive alternative: McMaster 6597K124 one-way damper, same envelope",
+  "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)",
+  "Door balance spring seat, left (6061, 2.8 mm plate screwed to the door drive's face; the left spring's fixed end and its cover in it)",
   "Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)",
-  "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
+  "Door drive shaft (\u00d86 D-shaft keyed into the left balance crank's hub)",
   "Draw-latch actuators: 2 x \u00d820 compact air cylinders (SMC CJ2/CQ2 class, 157 N at 0.5 MPa) that throw the latch levers",
   "Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
   "Drawer latch wing head, right (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
@@ -18,7 +19,7 @@
   {
    "state": "closed, parked, piston up",
    "pose": {},
-   "pairs_checked": 69,
+   "pairs_checked": 79,
    "interferences": []
   },
   {
@@ -28,7 +29,7 @@
     "gdoor": 515.0,
     "piston": 8.0
    },
-   "pairs_checked": 67,
+   "pairs_checked": 77,
    "interferences": []
   },
   {
@@ -39,7 +40,7 @@
     "cartridge": -125.0,
     "drawer": -120.0
    },
-   "pairs_checked": 63,
+   "pairs_checked": 73,
    "interferences": []
   },
   {
@@ -48,7 +49,7 @@
     "recoater": 206.0,
     "piston": -42.0
    },
-   "pairs_checked": 69,
+   "pairs_checked": 79,
    "interferences": []
   },
   {
@@ -58,7 +59,7 @@
     "module": 40.0,
     "gdoor": 515.0
    },
-   "pairs_checked": 69,
+   "pairs_checked": 79,
    "interferences": []
   }
  ],
@@ -104,9 +105,44 @@
   {
    "group": "door",
    "at": 0.0,
-   "moving": "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
-   "other": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (~1.8 N m at 0.5 MPa, stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm). Passive alternative: McMaster 6597K124 one-way damper, same envelope",
+   "moving": "Door drive shaft (\u00d86 D-shaft keyed into the left balance crank's hub)",
+   "other": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)",
    "gap_mm": 0.0
+  },
+  {
+   "group": "door",
+   "at": 0.0,
+   "moving": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
+   "other": "Door balance spring seat, left (6061, 2.8 mm plate screwed to the door drive's face; the left spring's fixed end and its cover in it)",
+   "gap_mm": 0.8
+  },
+  {
+   "group": "door",
+   "at": 71.25,
+   "moving": "Door drive shaft (\u00d86 D-shaft keyed into the left balance crank's hub)",
+   "other": "Door balance spring seat, left (6061, 2.8 mm plate screwed to the door drive's face; the left spring's fixed end and its cover in it)",
+   "gap_mm": 0.995
+  },
+  {
+   "group": "door",
+   "at": 71.25,
+   "moving": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
+   "other": "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
+   "gap_mm": 2.5
+  },
+  {
+   "group": "door",
+   "at": 0.0,
+   "moving": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
+   "other": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)",
+   "gap_mm": 3.6
+  },
+  {
+   "group": "door",
+   "at": 0.0,
+   "moving": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
+   "other": "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
+   "gap_mm": 4.0
   },
   {
    "group": "door",
@@ -121,41 +157,6 @@
    "moving": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
    "other": "Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
    "gap_mm": 10.308
-  },
-  {
-   "group": "door",
-   "at": 7.92,
-   "moving": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
-   "other": "Drawer latch wing head, right (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
-   "gap_mm": 10.308
-  },
-  {
-   "group": "door",
-   "at": 43.54,
-   "moving": "Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)",
-   "other": "Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (~1.8 N m at 0.5 MPa, stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm). Passive alternative: McMaster 6597K124 one-way damper, same envelope",
-   "gap_mm": 10.552
-  },
-  {
-   "group": "door",
-   "at": 0.0,
-   "moving": "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
-   "other": "Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)",
-   "gap_mm": 12.1
-  },
-  {
-   "group": "door",
-   "at": 0.0,
-   "moving": "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
-   "other": "Hinge pins (\u00d85, 17-4 PH)",
-   "gap_mm": 12.1
-  },
-  {
-   "group": "door",
-   "at": 87.08,
-   "moving": "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
-   "other": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
-   "gap_mm": 13.0
   },
   {
    "group": "drawer",
@@ -298,5 +299,5 @@
    "gap_mm": 207.239
   }
  ],
- "runtime_s": 123.5
+ "runtime_s": 145.8
 }

@@ -3,12 +3,13 @@
 For [PR #266](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266) (issue #260). Sterling asked for every open
 decision in one place: round 6's seven, the README's four, new or used laser, and which machine is built first. Those are items
 1–13. Items 14–22 are decisions that came with the PRs folded in today, or that this fold surfaced. Each item gives the choice,
-what waits on it, and what I would pick. The picks are mine: nothing here has been decided, built, quoted by a shop, or reviewed
-by BYU's Laser Safety Officer, EHS or export-control office.
+what waits on it, and what I would pick. The picks are mine: nothing here has been built, quoted by a shop, or reviewed by BYU's
+Laser Safety Officer, EHS or export-control office. Sterling decided item 11 and the design half of item 16 on 2026-12-05; both
+are drawn and checked, and each entry says what was drawn. Everything else is still open.
 
-**BOM total: $87,290 – $174,507** (66 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
-the high end the premium one). At the design's spec it is $124.5k all new, $81.0k–86.7k with the laser chain and the other large
-items bought used, and $77.7k–83.4k with cheaper same-spec catalogue parts as well ([`cost-scenarios.md`](cost-scenarios.md), on
+**BOM total: $87,370 – $174,707** (66 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
+the high end the premium one). At the design's spec it is $124.6k all new, $81.1k–86.8k with the laser chain and the other large
+items bought used, and $77.8k–83.4k with cheaper same-spec catalogue parts as well ([`cost-scenarios.md`](cost-scenarios.md), on
 listings re-read on 2026-12-05).
 
 | # | Decision | Waits on it | My pick |
@@ -23,12 +24,12 @@ listings re-read on 2026-12-05).
 | 8 | The upper inlet slot: its own feed, and a larger blower | the blower's order (G4) and the lid's drawing | yes: keep the slot and size the blower for 240 L/min |
 | 9 | How the funnel drains the slot's back end | the funnel block's machining | decide in the next run, with the brush |
 | 10 | The jar's toggle clamp: a lever the gripper can push, or a powered clamp | whether the robot can empty the jar alone | decide in the next run, with item 9 |
-| 11 | The door: keep the fixed, shimmed hinge, or redesign the latches | the door and frame drawings | keep the hinge |
+| 11 | The door: keep the fixed, shimmed hinge, or redesign the latches | the door and frame drawings | **decided 2026-12-05:** keep the hinge; the door gets balance springs and a friction pack, drawn |
 | 12 | A gland plate with no screw in front of the rod end | the gland plates' drawings | accept it |
 | 13 | S25's handle: fit it before the rod, or change it | S25's assembly order | fit it before the rod |
 | 14 | Monitoring stays open-loop | what the control software may ever do; whether the machine is export-controlled | confirm, and ask BYU's export-control office before the coaxial sensors are ordered |
 | 15 | Line L4 now buys a shutter and a beam dump | $1,500 at the low end | keep both |
-| 16 | Cut the monitoring ports when the frame is machined, and buy steps 0–6 | two ports in the frame and one in the lid; $9,881–13,365 | cut the ports; buy the steps in order |
+| 16 | Cut the monitoring ports when the frame is machined, and buy steps 0–6 | two ports in the frame and one in the lid; $9,881–13,365 | cut the ports; buy the steps in order. **The purge tube and the feedthrough's way out under the side camera decided 2026-12-05, drawn;** the ports and steps still open |
 | 17 | Who moves powder from the atomizer's pot to a reservoir, and where | the first build with our own powder | a person in the glovebox for now; define it in the next run |
 | 18 | The LPBF sieve cut: 15–63 µm (this folder) or 20–63 µm (PR 175) | the sieve order and every spreading number | 20–63 µm, and re-run the spreading numbers on it |
 | 19 | Merge PR 331 (the collection cup) and close PR 302 | the cup's parts order | merge 331, close 302 |
@@ -45,7 +46,7 @@ safety reviews.
 | | Fast track, FT-1 (PR 294) | This machine (PR 266) |
 |---|---|---|
 | What it is | a purge box: used IPG 400 W laser, used hurrySCAN 25, RTC4, f = 254 mm lens, two stock stages, one Ø40 mm heated plate | three build modules on a VLM tray, pumped and purged, robot-served, with the monitoring ports |
-| Cost | $30.6k–49.8k with its monitoring set | $87.3k–174.5k all new across the BOM's range; at spec, $124.5k all new and $81.0k–86.7k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
+| Cost | $30.6k–49.8k with its monitoring set | $87.4k–174.7k all new across the BOM's range; at spec, $124.6k all new and $81.1k–86.8k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
 | First result | first coupons 3.5 to 11 weeks after the orders, set by how the shop is staffed | assembled at 10–11.5 weeks with the laser chain used and the parts split between BYU's shop and vendors; 13–16 weeks with a new laser; commissioning follows |
 | Shop hours | 81–166 | 287 |
 | Oxygen | 100–1,000 ppm (flow purge, no vacuum) | about 1–2 ppm in theory, a few to tens of ppm at the sensor |
@@ -132,6 +133,43 @@ Each blocks a drawing or an order.
     2026-11-21, when the door was 1.46 kg). Released from closed, the door, now 2.30 kg with what it carries, reaches 1.89 m/s
     at its free edge. Nothing here says what holds it once the latches release: show that the door's rotary actuator does, powered and
     unpowered, or add the damper [`low-profile.md`](low-profile.md) §4.2 asks for. That is the next run's work.
+    **Decided on 2026-12-05 (Sterling: the door must never swing free, latched or not, powered or not; compare at least three
+    ways, pick one and draw it).** The rotary actuator can't hold it (it is pneumatic), and a damper only slows a falling door.
+    [`analysis/door/door_hold.py`](analysis/door/door_hold.py) compares six ways ([`door_hold.md`](analysis/out/door/door_hold.md)
+    §2): a power-off brake on the drive, a catch at shut with the one-way damper, springs alone, springs with friction, taking
+    mass off, and a self-locking drive. **Picked and drawn: a torsion spring at each end of the hinge axis and a friction pack.**
+    It is the only one that holds at every angle in every state without anything being switched: the brake must be released
+    whenever the door moves, the worm drive takes hand operation away, a catch holds only at shut, and springs alone or less
+    mass leave the door moving by itself.
+    - **Drawn** (`cad/lpbf_low.py` §8, `DOOR_BALANCE`; `cad/automation.py`): 6061 cranks screwed and doweled to the door's end
+      faces; two springs (302 SS wire Ø2.5, mean Ø30, 7.75 turns, axial ends, 0.478 N·m/rad each, wound 12.3° at shut) on
+      arbors, each in a 1 mm cover tube; at the right end a 303 shaft through a 6061 housing flanged onto the chamber's right
+      side face, with a slip-clutch facing on each face, two disc springs and a lock nut, set to 1.1 N·m at assembly; at the left
+      the spring's seat on the door drive, whose shaft now keys into the left crank.
+    - **What it gives:** the door, now 2.51 kg, is balanced to ±0.24 N·m over 0–95° and held by 0.95–1.25 N·m of friction: 4×
+      margin, 1.15× with one spring broken. Let go at every 5° in MuJoCo it moves at most 0.1° (0.34° with a spring broken; with
+      both broken, friction alone holds it to 33°). The one fault it doesn't ride through is the friction pack losing its preload
+      entirely: the springs alone then let the door swing at up to 0.66 m/s at its edge, a third of the fold's 2.0 m/s. Its nut
+      is a lock nut with a tab washer, its disc springs take up the facings' wear, and the force to start the door is checked at
+      each service. The springs are at 622 MPa at 95°, a safety factor of 1.6 static and 1.3 in
+      fatigue at 10⁶ cycles. The drive, now supplied at 0.6 MPa (2.2 N·m against at most 1.5 N·m needed), opens or closes the door
+      in 2 s, and stops it where it is if the air is lost. A person or the robot moves it with 7–14 N at the handle.
+    - **The hinge-or-latches question, settled with it:** keep the fixed, shimmed hinge, since the springs and friction pack sit on
+      its axis. The latches stay as drawn; they now only squeeze the seal (23.6–25.8 %, unchanged: [`seals.md`](seals.md)).
+    - **Checked:** the door's FEA (9.9 MPa, SF 28) and the door-seal FEA (the squeeze as before); exact interference on M50 (0 in
+      every state and sweep); the robot's door jobs (the door stays where the robot lets go at 20°; the drive does the rest, since
+      the arm can't pull the door further by its handle from any of its positions); every M50 hand operation, with and without the
+      monitoring hardware (the fold's results in every step, plus the balance's own assembly step, A2.57). Pinch: the drive closing
+      on a finger stalls at 11 N at the free edge and 48 N in the hinge-side gap, so it closes only with nobody at the door (the
+      guard door's interlock, or the robot's cell); the coils are covered. **On the merged model** (with item 16): the full MuJoCo
+      check lets the door go at every 5° and it moves at most 0.09° (with nothing holding it, 1.93 m/s at its free edge), and its
+      sweep meets only the balance's own housing and facings round the turning shaft (the convex decomposition fills the bore; the
+      exact check is clear); the robot's 22 jobs all pass, with and without the monitoring hardware; S25's and L75's hand operations
+      (S1–S3, U1, U2, U4, M3, M8) give the fold's result in every step; exact interference is clear on M50, S25 and L75, with and
+      without the monitoring hardware, in the six states and the eight sweeps, and so is the robot features' check
+      (`automation_check.py`). The closest new gap is the balance's shaft, 2.5 mm from the overflow jar's grip fin.
+    - **Still to do:** the springs and facings are estimates until a spring maker and a supplier quote them (BOM G1, +$80–200);
+      set the friction at assembly and check it at each service (6.6–13.7 N to start the door at its handle).
 12. **A gland plate with no screw in front of the rod end** ([`assembly.md`](assembly.md)). The six M4 sit on an arc behind the
     rod end so a torque screwdriver reaches them. They give an estimated 11–16 kN of preload against at most 0.3 kN from the
     O-ring, and vacuum closes the joint. **Pick: accept it**, and check the squeeze on the first module with a feeler gauge.
@@ -168,6 +206,49 @@ Each blocks a drawing or an order.
       Not drawn: that is the next run's work.
     - **With T5's side camera fitted, its hood blocks the recoater shaft's feedthrough** on its way off the left wall (M8.4).
       Taking the camera and hood off first isn't in the operation list. This matters only if T5 is bought.
+    **Decided on 2026-12-05 (Sterling: a straight tube withdrawn from outside, sealed at the wall with a positive stop; the
+    shaft must come out with the side camera fitted, preferably with no added step). The ports and steps 0–6 stay open.**
+    - **The purge tube, drawn** (`cad/monitoring_parts.py`, `PURGE`, in `_lw`): a straight 1/8 in. 316 tube along the wall's
+      normal, through a bored-through SAE-4 fitting with an O-ring sliding seal, the wall's Ø4 passage and the liner's Ø5 hole.
+      Its open end blows into the plenum of a 0.5 mm sheet channel spot-welded onto the slide's clip, which ends in a 1.5 × 23 mm
+      slot 1 mm above the opening, blowing down across the slide. Outside, the tube bends up to the needle valve, which rides on
+      it. **The stop:** a sleeve on the riser runs in the slotted fork of a bracket clamped on the fitting's hex; the slot's closed
+      end sets the depth and its sides keep the riser upright, so the tube goes back to the same depth and aim each time. A Ø6 rod
+      carries a knob out in front of the chamber's left side, since the valve sits in a 58 mm gap the forearm can't reach. The
+      slide's clip now stops 0.5 mm above the liner's bottom edge (it hung 2 mm below it and met the open door).
+    - **The purge still does its job there** ([`purge_jet.md`](analysis/out/monitoring/purge/purge_jet.md), a plane-jet
+      estimate): the channel's slot is the one plume.md's CFD modelled, and its sheet at the slide matches that slot's within
+      about 10 % (0.31 against 0.33 m/s and 42 against 44 % of its own gas at 1 L/min; 1.22 against 1.32 m/s at 3 L/min), so
+      the CFD's 13–45× cut in condensate carries over. The bent tube's tip covered about half the opening. **Against
+      gas-flow.md:** the aim is the same (down across the slide), and the CFD that ran this slot inside gas-flow.md's
+      recommended layout found the flow over the plate unchanged within 0.5 % with the purge on; it is 0.4–1.25 % of the
+      chamber's 240 L/min, and its exit momentum is 1/42 of the bent tube's.
+    - **The steps** (`analysis/ops/operations.py`, [`operations.md`](operations.md) "Item 16"; monitoring model only): M3.6, a hand
+      on the knob; M3.7, the knob pulled 10 mm out (the tube's end is then 4.9 mm inside the wall, clear of the liner's hole);
+      M3.8, the left liner out; and after the liners are back in, M3.12, the knob pushed back to its stop. **A person does them,
+      not the robot:** M3 needs a person anyway (the four back liner pieces have no robot tab, and the passivation and cleaning are
+      hand work), and it is a minute's work. The robot's `liner_left` starts with the tube pulled out ([`robot-ops.md`](robot-ops.md)).
+    - **The side camera's hood: no change, and no added step.** No reshaped hood clears the documented way: with the hood gone,
+      the camera body itself stops the feedthrough 6 mm later, and the hood's duct stops the way up. The feedthrough has another
+      way off: 45 mm out sideways as before, down 106 mm behind the camera, then out the front under the camera's bracket and the
+      door drive and over the gas hoses (`FEEDTHROUGH_UNDER_CAMERA`, tried after the documented paths).
+    - **Checked on the merged model (with item 11's door):** with the monitoring hardware on, M3 and M8 pass their new and changed
+      steps on M50, S25 and L75 (M3.6–M3.8 at 0.06–0.36 mm, M8.4 at 0.3 mm) and give every other step as before; the whole M50
+      catalogue gives the fold's result in every other step (101 pass, 1 warn, 23 fail; [`operations.md`](operations.md) "Item 16");
+      the robot's 22 jobs all pass, the left liner from x −450 with 1.6 mm closest and 33.6 % elbow; exact interference is clear on
+      M50, S25 and L75 in the six states and the eight sweeps, with every sweep's tightest gap as before, and the only new designed
+      contact is the key sleeve brazed on the tube's riser
+      ([`interference-monitoring-M50-M.md`](analysis/out/monitoring/mech/interference-monitoring-M50-M.md)). Without the monitoring
+      hardware nothing changed.
+    - **Still open:** cutting the ports and buying steps 0–6 (this item's pick above). The fitting is an envelope: no catalogue
+      part was found that is bored through for 1/8 in. tube with an SAE-4 thread (Swagelok's bored-through SAE connector is for
+      1/4 in. tube, Ultra-Torr connectors are NPT, and 1/8 in. SAE connectors are SAE-2, 5/16-24), so pick the fitting before
+      the port is cut, and cut the port to suit it. M0-12 and M0-15 are not re-priced. The valve's supply hose has to flex 10 mm,
+      and isn't drawn; the sliding seal's friction and whether the liner's hole meets the tube each time it goes back are not
+      checked. **The servo in front of the feedthrough still can't come off (M8.1–M8.3, fix 8 in operations.md), on either
+      model.** With T5 fitted it is boxed in: the hood in front, its duct above, the guard to the left, its bracket below and an
+      optics bridge post behind; no two-leg way out was found. Whatever fixes the servo for the default model has to work with
+      T5's hood too, or take the hood off as a step.
 17. **From the atomizer's pot to a reservoir** ([`modules.md`](modules.md) §3.1). Nothing defines it: the container, the gas,
     the sieve, the drying, the funnel, the balance and the lot record. Of what the step needs, the BOM has only the glovebox.
     **Pick: a person in the glovebox for the first builds**, with the step written out and its small parts priced in the next

@@ -1,6 +1,6 @@
 # Interference check of the robot-tending features (M50)
 
-`analysis/robot/automation_check.py`, 123.5 s: interference.py's mesh + exact booleans for every pair that involves one of the 12 automation parts, in five states and through the sweeps of door, drawer, gdoor, recoater.
+`analysis/robot/automation_check.py`, 145.8 s: interference.py's mesh + exact booleans for every pair that involves one of the 13 automation parts, in five states and through the sweeps of door, drawer, gdoor, recoater.
 
 | State or sweep | Interferences |
 |---|---|
@@ -18,14 +18,14 @@ Tightest gaps of the moving automation parts:
 
 | Group | At | Moving | Other | Gap (mm) |
 |---|---|---|---|---|
-| door | 0.0 | Door drive shaft and disc (Ø6 D-shaft keyed into a 6061 disc | Door drive: pneumatic rotary actuator on the hinge axis, SMC | 0.0 |
+| door | 0.0 | Door drive shaft (Ø6 D-shaft keyed into the left balance cra | Door drive: pneumatic rotary actuator on the hinge axis, SMC | 0.0 |
+| door | 0.0 | Door balance shaft, right (303 SS: Ø23 arbor in the spring,  | Door balance spring seat, left (6061, 2.8 mm plate screwed t | 0.8 |
+| door | 71.25 | Door drive shaft (Ø6 D-shaft keyed into the left balance cra | Door balance spring seat, left (6061, 2.8 mm plate screwed t | 0.995 |
+| door | 71.25 | Door balance shaft, right (303 SS: Ø23 arbor in the spring,  | Overflow jar grip fin (6061: tab on the cup, riser at x 117- | 2.5 |
+| door | 0.0 | Door balance shaft, right (303 SS: Ø23 arbor in the spring,  | Door drive: pneumatic rotary actuator on the hinge axis, SMC | 3.6 |
+| door | 0.0 | Door balance cranks (2 x 6061, 6 mm, screwed to the door's e | Overflow jar grip fin (6061: tab on the cup, riser at x 117- | 4.0 |
 | door | 71.25 | Door hinge leaves + knuckles (304 SS, round pin holes: the h | Overflow jar grip fin (6061: tab on the cup, riser at x 117- | 7.0 |
 | door | 7.92 | Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal | Drawer latch wing head, left (26 mm wing on the quarter-turn | 10.308 |
-| door | 7.92 | Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal | Drawer latch wing head, right (26 mm wing on the quarter-tur | 10.308 |
-| door | 43.54 | Draw latches on the door's latch brackets, pointing forward  | Door drive: pneumatic rotary actuator on the hinge axis, SMC | 10.552 |
-| door | 0.0 | Door drive shaft and disc (Ø6 D-shaft keyed into a 6061 disc | Door hinge knuckles on the chamber (304 SS, shimmed at assem | 12.1 |
-| door | 0.0 | Door drive shaft and disc (Ø6 D-shaft keyed into a 6061 disc | Hinge pins (Ø5, 17-4 PH) | 12.1 |
-| door | 87.08 | Door drive shaft and disc (Ø6 D-shaft keyed into a 6061 disc | Chamber floor plate (6061-T6, 20 mm, bolted under the frame; | 13.0 |
 | drawer | 0.0 | Drawer latch wing head, right (26 mm wing on the quarter-tur | Drawer-closed sensor (inductive M12, on the lid's front face | 2.0 |
 | drawer | 0.0 | Drawer latch wing head, left (26 mm wing on the quarter-turn | Chamber lid (6061-T6, 16 mm, cover-slide drawer slot) | 11.5 |
 | drawer | 0.0 | Drawer latch wing head, left (26 mm wing on the quarter-turn | Drawer latch receptacles in the lid (2 x quarter-turn latch) | 11.5 |
