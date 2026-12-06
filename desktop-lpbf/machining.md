@@ -78,8 +78,16 @@ that e4f2088 cut. The last CAM post was on 4599d9f's model. I compared the parts
 **DFM on the new parts** (for the drawings; the parts are drawn in `cad/lpbf_low.py` and `cad/joints.py`, which this pass
 didn't change):
 
-- **Cam brackets: 0.5 mm walls.** Each leg is 9 mm wide round an Ø8 x 33 mm counterbore (joints.py `bin_brackets`, M4's
-  `CBORE`). A wider leg (12 mm leaves 2 mm) or a plain Ø4.5 hole with the screw head on the foot would fix it.
+- **Cam brackets: 0.5 mm walls in X, none in Y.** Each leg is 9 mm wide (X), with two Ø8 x 33 mm counterbores 5 mm
+  either side of its middle (joints.py `bin_brackets`, M4's `CBORE`). They leave 0.5 mm walls in X.
+  - The front pair's legs are 18 mm long (Y, `BIN["brackets_y"]` -56 to -38). Their counterbores, 4 mm from each end (Y 4
+    and Y 14 in cad/drawings.py's feature table), are tangent to the leg's front and back faces, so the wall there is zero.
+  - The back pair's legs are 16 mm long (Y 52 to 68). Their counterbores, 3 mm from each end, break 1 mm through the front
+    and back faces, open over a 5.3 mm chord for the full 33 mm. `dfm.py` measures only the first of the four solids, so it
+    reports neither, and a drawing of one bracket x 4 would be wrong for the back pair.
+  - A wider leg alone doesn't fix this. A plain Ø4.5 hole, with the screw head on the foot, does.
+  - Assembly run 16 also found the counterbores tight for the drivers: the screwdriver can't reach the heads, and the
+    nutrunner touches the bracket ([assembly.md](assembly.md), round 11).
 - **Grip fin: sharp inside corners.** The I-section is drawn with sharp concave edges (120 mm along y). The drawing needs
   the end mill's radius.
 - **Not drawn yet:** the lobes' radial M3 set-screw holes; the shafts' E-clip grooves and set-screw flats; the crank grips'
