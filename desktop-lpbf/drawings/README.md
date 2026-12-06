@@ -23,13 +23,17 @@ says so in red in its title block. Check each dimension against the model before
 - **Feature table:** every hole, bore and boss, with its diameter, axis, depth or "THRU", its position from the datum corner,
   and its specification where a joint in `cad/joints.py` cuts it: tapped (with the tap drill), STI thread for a helical insert
   (with the insert's part number), clearance, counterbore, reamed H7 for a dowel, or an SAE J1926-1 O-ring boss port.
-  Identical features share one F-number, which labels them on the views. Corner radii are listed in one line.
+  A hole takes the specs of the fasteners `joints.py` places on its axis, whichever joint `joints.CUTS` files its cut under.
+  The model's own code gives the thread of a few holes it cuts outside `joints.py`, and `MODEL_HOLES` in `drawings.py` carries
+  them: the fiber heads' M6 x 0.75, the M4 holes for the monitoring hardware in the chamber body and the lid, and the leveling
+  mounts' M8. Identical features share one F-number, which labels them on the views. Corner radii are listed in one line.
 - **Tolerances and finishes the analyses need:** read from the analysis or note named in brackets after each row (the seal
   checks in `analysis/out/seals/seals.md`, the tolerance table in `machining.md`, the door-seal FEA, `hot-swap.md` and so on).
   A row the source calls "suggested" says so. Every O-ring groove the model registers in `GLANDS` gets its depth and width at
   +/-0.05 mm and the surface finishes from Parker's handbook, as `seals.py` checks them.
-- **Material, finish, quantity per machine, BOM line and mass** in the title block. Copies of a part that are the same solid
-  are one drawing with their quantity; a mirror-image copy is counted and noted as opposite hand.
+- **Material, finish, quantity per machine, BOM line and mass** in the title block. The mass is the drawn solid's volume times the
+  material's density. Copies of a part that are the same solid are one drawing with their quantity; a mirror-image copy is
+  counted and noted as opposite hand.
 
 ## Known limits
 
@@ -41,6 +45,18 @@ says so in red in its title block. Check each dimension against the model before
   D-shaft (`cad/automation.py`), but the model cuts both bores round, so DLP-017 and DLP-021 give a plain Ø6 THRU with no
   flat. Size the D-flat from the drive's shaft before cutting. The purge tube's fitting is the envelope of a bought fitting that is not chosen
   yet, so its sheet describes the bore-through modification.
+- The model drills no holes in the chamber door (DLP-033): the door balance cranks', latch brackets', handle's and hinge's
+  fixings sit against it undrilled. The purge stop bracket's collar (DLP-025) has no split or pinch screw, and its Ø4 pin
+  and washer are fused to it. The right door balance shaft's M12 x 1 end thread (DLP-020) is not modeled. Each sheet says so
+  in a note or a row. The brush holder's two ball-plunger detents are spherical, so they are a row of their own, not in
+  the feature table.
+- A hole with no specification in its feature table is one for which neither `joints.py` nor the model's own code says what goes in it:
+  158 rows on 81 sheets (184 on 85 before 2026-12-06's second check). Most are bores, O-ring counterbores and clearance holes. Find out what fits each one before cutting it.
+- Where the model's material is a stand-in, the sheet gives the real one: the laser guard panels and the sliding guard door
+  are 6061 in the model, and their sheets give the 0.063 in. 5052-H32 sheet that BOM line S9 buys. The panels are modeled
+  1.5 mm thick and the door as a 4 mm envelope, and their sheets say so.
+- The overflow bin's grip fin is 6061, and the model joins it to the 316L bin with no fastener. Its sheet says that 6061
+  can't be welded to 316L, so how it is fixed has to be decided first.
 - The general tolerance (ISO 2768-mK), edge breaks and the default Ra 3.2 µm in the title block are the generator's suggested
   defaults. No analysis sets them.
 - `machining.md` gives the build module's bore fit for the M50 only (Ø50.80 H7, Ra ≤ 0.4 µm, honed). The S25 and L75 sheets
@@ -64,7 +80,7 @@ xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/venv/bin/python desktop-lpbf/cad/dr
 
 `--priority` and `--only` number their sheets from DLP-001 and write their own index, so they write to `/tmp/dlp-drawings-subset` unless `--out=DIR` says otherwise. Only a full run replaces this folder.
 
-The full run took 12 minutes on the runner beside two 4K video renders: about 6 for the part sheets and 6 for the assembly sheets. The assembly sheets alone took 3 minutes with less else running. They render each view twice
+The full run took 12 minutes on the runner beside two 4K video renders: about 6 for the part sheets and 6 for the assembly sheets. The assembly sheets alone took 3 minutes with less else running, and the whole run 5 minutes 15 seconds with no other heavy job (2026-12-06). They render each view twice
 (shaded, then with every part a flat color of its own, so that each balloon's leader ends on a pixel where its part is the
 one in front). `DWG_MODULES=M50` builds only the M50 machine, which is quicker when the parts you want are not in the S25 or L75 modules.
 Drawing numbers follow the order the generator draws in (the priority parts first, then by BOM line), so they can change

@@ -116,7 +116,7 @@ VACUUM_SIDE = ("Process chamber body", "Chamber floor plate", "Chamber lid", "Ch
                "Window flange", "Window retaining", "Field-stop", "Recoater arm", "Brush holder", "Blade", "Recoater carriage block",
                "Recoater feedthrough spacer", "Recoater floating bearing", "Build plate", "Heater block", "Piston head", "Macor",
                "Camera viewport", "Camera window", "LP adapter", "LP window", "LW window clamp", "BW window clamp", "Lift-out wall liner",
-               "Liner pull tab", "LW cover-slide clip", "LW purge channel", "Cross-flow", "Gas knife", "Dose chute", "Reservoir",
+               "Liner pull tab", "LW cover-slide clip", "LW purge channel", "LW purge fitting", "LW purge tube (", "Cross-flow", "Gas knife", "Dose chute", "Reservoir",
                "Overflow bin (", "Build module", "bottom flange", "Rod end", "Hollow piston rod", "Vacuum port adapter", "Dovetail rails",
                "Radiation shields", "AE waveguide", "AE cartridge")
 
@@ -154,17 +154,40 @@ def made_kind(p, kind):
     return None
 
 
+MAT_FROM_BOM = [  # the model's material is a stand-in and the part's BOM line buys the real one: (name key, material, density)
+    ("Laser guard panels", "5052-H32 aluminum sheet (BOM S9 buys 0.063 in., McMaster 88895K51)", 2.68),
+    ("Sliding guard door", "5052-H32 aluminum sheet (BOM S9 buys 0.063 in., McMaster 88895K51)", 2.68),
+]
+SHEET_NOTES = {  # name key: a note where the model's thickness differs from the stock the BOM buys
+    "Laser guard panels": "The model draws the panels 1.5 mm thick; BOM S9 buys 0.063 in. (1.6 mm) 5052-H32 sheet. Cut them from that.",
+    "Sliding guard door": "The model draws the door 4 mm thick, as an envelope, while BOM S9 buys 0.063 in. (1.6 mm) 5052-H32 sheet: a formed "
+                          "edge or a stiffener makes up the rest. Detail it before cutting.",
+}
+
+
+MODEL_GAPS = {  # name key: what the model leaves out of this part, where a sheet drawn from it would mislead
+    "Chamber door": "The model drills no holes in the door. The door balance cranks' 2 x M4 in each end face, the latch brackets' screws "
+                    "in the ears' front faces, and the handle's and hinge's fixings sit against it undrilled (seals.md: the brackets' "
+                    "screws are not drawn). Size and place them from the mating parts before cutting.",
+    "LW purge stop bracket": "The model draws the collar as a closed ring (Ø24 x Ø16.6 x 2.7 mm) with no split, lug or pinch-screw hole, "
+                             "and fuses the Ø4 pin and its 1 mm washer (F3, F4) to the plate. Make the pin and washer separate, with a "
+                             "Ø4 press-fit hole in the 3 mm plate, and detail the split collar, long enough for its M3 pinch screw, "
+                             "before cutting.",
+    "Brush holder": "The model has one; machining.md gives two per machine, and BOM line M5 has one brush cartridge per alloy.",
+}
+
+
 def material_text(p):
-    for key, txt, rho in MAT_FROM_NAME:
+    for key, txt, rho in MAT_FROM_NAME + MAT_FROM_BOM:
         if key in p.name:
             return txt, rho
     t, rho = MATERIAL.get(p.mat, (p.mat, 7.8))
     return t, rho
 
 
-def finish_text(p, kind):
+def finish_text(p, kind, mat=None):
     n = p.name
-    mat, _ = material_text(p)
+    mat = mat or material_text(p)[0]
     vac = any(k in n for k in VACUUM_SIDE)
     if "black anodi" in n.lower():
         return "Black anodize, Type II (as named in the model)"
@@ -341,6 +364,8 @@ CRIT = [  # (part-name key, feature, requirement, source): every row is read fro
     ("Chamber floor plate", "Underside land round the overflow slot (the bin's O-ring)", "Ra <= 0.8 um (a sealing face)", "machining.md, seals.md"),
     ("Chamber door", "Half-dovetail groove", "1.32 deep x 2.3 wide (Parker: depth 1.27-1.37), +/-0.05; Ra <= 0.8 um on the sealing face, "
      "1.6 um on the flanks; a dovetail O-ring cutter", "machining.md"),
+    ("Chamber door", "Half-dovetail form", "2.30 wide at the bottom and 1.71 at the face: the outer wall undercut 24 deg (a 66 deg wall), the "
+     "inner wall square. The ordinates locate the square wall", "seals.md, module_params.DOVETAIL_DEG"),
     ("Cover-slide drawer", "Half-dovetail groove", "1.32 deep x 2.3 wide (Parker: depth 1.27-1.37), +/-0.05; Ra <= 0.8 um on the sealing face, "
      "1.6 um on the flanks; a dovetail O-ring cutter", "machining.md"),
     ("Build module", "Bore", "Ø50.80 H7 (+0.030/0), Ra <= 0.4 um, honed after welding; the plate keeps a 0.15 mm cold gap", "machining.md"),
@@ -357,6 +382,12 @@ CRIT = [  # (part-name key, feature, requirement, source): every row is read fro
     ("Overflow bin cam lobes", "Bore", "Ø5 bore 1.5 off the Ø10 OD's axis (3.0 mm lift); the clamped height sets the bin's O-ring squeeze "
      "(26 %, 19-31 % over the tolerances in seals.py)", "lpbf_low.BIN, seals.md"),
     ("Overflow bin cam shafts", "Shafts", "Ø5, 17-4 PH H1025", "lpbf_low.BIN"),
+    ("Brush holder", "Ball-plunger detents", "2 x SR1.8 x 0.85 deep, one in each side face on the arm's ball plungers' axis (the views show "
+     "them as arcs; the feature table lists cylinders only)", "joints.py blade_cartridge; hot-swap.md 3.3"),
+    ("Brush holder", "Dowel holes (F2)", "a slip fit on the dowels pressed into the arm. H7 on an m6 pin can be 0.008 mm tight, so ream "
+     "them F7 (+0.006/+0.016) instead (suggested)", "joints.py blade_cartridge note: pressed in the arm, slip in the holder"),
+    ("Door balance shaft", "M12 x 1 end thread (right shaft)", "not modeled: the lock nut of the friction pack runs on the shaft's end, "
+     "with the disc springs and washer inboard of it. Thread the outer 10 mm (suggested)", "lpbf_low.py friction pack, machining.md"),
     ("Overflow bin cam brackets", "C-shaped bores", "Ø5.10 (as modeled) on the shafts' axes; the foot wraps 1 mm above the shaft's center so "
      "the shaft goes in along its axis and cannot lift out; shimmed at assembly", "lpbf_low.py"),
     ("Overflow bin cam brackets", "DFM", "each Ø8 x 33 mm counterbore leaves 0.5 mm walls at the leg's sides (X). In Y, the front pair's "
@@ -510,23 +541,22 @@ def planar_positions(solid, axis, keep=10):
             continue
         c = f.Center()
         items.append(([c.x, c.y, c.z][axis], f.Area()))
-    pos = {}
-    for x, a in items:
-        k = round(x / 0.05) * 0.05
+    pos = {}            # faces within 0.2 mm are one position: the largest face's own, unrounded (labels are read from the datum)
+    for x, a in sorted(items, key=lambda t: -t[1]):
         for q in list(pos):
-            if abs(q - k) < 0.2:
+            if abs(q - x) < 0.2:
                 pos[q] += a
                 break
         else:
-            pos[k] = a
+            pos[x] = a
     ranked = sorted(pos.items(), key=lambda t: -t[1])
-    out = [round(lo[axis], 2), round(hi[axis], 2)]                # the two ends first, then the largest faces
+    out = [float(lo[axis]), float(hi[axis])]                      # the two ends first, then the largest faces
     span = hi[axis] - lo[axis]
     for x, a in ranked:
         if len(out) >= keep:
             break
         if all(abs(x - q) > max(0.4, 0.012 * span) for q in out):
-            out.append(round(x, 2))
+            out.append(float(x))
     return out
 
 
@@ -535,39 +565,96 @@ STI_DRILL = {2.5: 2.65, 3.0: 3.2, 4.0: 4.2, 5.0: 5.2, 6.0: 6.3, 8.0: 8.4}
 TAP_DRILL = {2.5: 2.05, 3.0: 2.5, 4.0: 3.3, 5.0: 4.2, 6.0: 5.0, 8.0: 6.8, 12.0: 10.2}
 
 
+def pn_cands(pns):
+    """[(drawn diameter, spec)] for the holes these fasteners (McMaster numbers in fasteners.CATALOG) need"""
+    cands = []
+    for pn in pns:
+        c = FS.CATALOG.get(pn or "", {})
+        if not c:
+            continue
+        d, P = float(c.get("d", 0)), float(c.get("P", 0) or 0)
+        kind = c["kind"]
+        if kind == "insert":
+            cands.append((float(c.get("od_installed", d + 1.3 * P)),
+                          f"STI tap M{d:g}x{P:g} for helical insert {pn} (drill Ø{STI_DRILL.get(d, d + 0.2):g}); insert length {c.get('L')}"))
+        elif kind == "dowel":
+            cands.append((d, f"Ø{d:g} H7 reamed for m6 dowel {pn}"))
+        elif kind in ("shcs", "fhcs", "set", "captive", "plunger"):
+            cands.append((d, f"M{d:g}x{P:g}-6H tapped (drill Ø{TAP_DRILL.get(d, d - P):g})"))
+            if d in J.CLEAR:
+                cands.append((J.CLEAR[d], f"Ø{J.CLEAR[d]:g} clearance for M{d:g} (ISO 273 medium)"))
+            if d in J.CBORE and kind == "shcs":
+                cb = J.CBORE[d]
+                cands.append((cb[0], f"counterbore Ø{cb[0]:g} x {cb[1]:g} deep for M{d:g} socket head"))
+            if kind == "captive" and c.get("shank_d"):
+                cands.append((float(c["shank_d"]) + 0.4, f"clearance for the captive M{d:g} screw's reduced shank"))
+    return cands
+
+
+def fastener_axes():
+    """(points, unit axes, McMaster numbers) of every fastener joints.py placed in the current build"""
+    pts, axs, pns = [], [], []
+    for reg in J.REGISTRY.values():
+        for pn, items in [(reg.get("pn"), reg.get("items", []))] + list(reg.get("extra", [])):
+            for P, n in items:
+                v = np.array(n, float)
+                pts.append(np.array(P, float))
+                axs.append(v / np.linalg.norm(v))
+                pns.append(pn)
+    return np.array(pts, float).reshape(-1, 3), np.array(axs, float).reshape(-1, 3), pns
+
+
+def tool_axis(tool):
+    for f in tool.Faces():
+        if f.geomType() == "CYLINDER":
+            d = BRepAdaptor_Surface(f.wrapped).Cylinder().Axis().Direction()
+            return np.array([d.X(), d.Y(), d.Z()])
+    return None
+
+
 def joint_specs(name):
-    """[(tool bbox lo, hi, [(diameter, spec)])] for the joint holes cut into the part with this name (joints.CUTS)."""
+    """[(tool bbox lo, hi, [(diameter, spec)])] for the joint holes cut into the part with this name (joints.CUTS).
+    cut_parts() files each cut under the joint key in force when it cuts, and some joints cut before add_fasteners() sets their
+    key, so their holes would be filed under the joint before. Each hole also takes the specs of the fasteners joints.py placed
+    on its axis (within 80 mm of its center), whichever key it is filed under."""
     out = []
+    pts, axs, pnl = fastener_axes()
     for prefix, lst in J.CUTS.items():
         if not name.startswith(prefix):
             continue
         for key, tool in lst:
             reg = J.REGISTRY.get(key, {})
             pns = [reg.get("pn")] + [pn for pn, _ in reg.get("extra", [])]
-            cands = []
-            for pn in pns:
-                c = FS.CATALOG.get(pn or "", {})
-                if not c:
-                    continue
-                d, P = float(c.get("d", 0)), float(c.get("P", 0) or 0)
-                kind = c["kind"]
-                if kind == "insert":
-                    cands.append((float(c.get("od_installed", d + 1.3 * P)),
-                                  f"STI tap M{d:g}x{P:g} for helical insert {pn} (drill Ø{STI_DRILL.get(d, d + 0.2):g}); insert length {c.get('L')}"))
-                elif kind == "dowel":
-                    cands.append((d, f"Ø{d:g} H7 reamed for m6 dowel {pn}"))
-                elif kind in ("shcs", "fhcs", "set", "captive", "plunger"):
-                    cands.append((d, f"M{d:g}x{P:g}-6H tapped (drill Ø{TAP_DRILL.get(d, d - P):g})"))
-                    if d in J.CLEAR:
-                        cands.append((J.CLEAR[d], f"Ø{J.CLEAR[d]:g} clearance for M{d:g} (ISO 273 medium)"))
-                    if d in J.CBORE and kind == "shcs":
-                        cb = J.CBORE[d]
-                        cands.append((cb[0], f"counterbore Ø{cb[0]:g} x {cb[1]:g} deep for M{d:g} socket head"))
-                    if kind == "captive" and c.get("shank_d"):
-                        cands.append((float(c["shank_d"]) + 0.4, f"clearance for the captive M{d:g} screw's reduced shank"))
             tb = tool.BoundingBox()
-            out.append((np.array([tb.xmin, tb.ymin, tb.zmin]) - 0.6, np.array([tb.xmax, tb.ymax, tb.zmax]) + 0.6, cands))
+            ctr = np.array([(tb.xmin + tb.xmax) / 2, (tb.ymin + tb.ymax) / 2, (tb.zmin + tb.zmax) / 2])
+            ta = tool_axis(tool)
+            if len(pnl) and ta is not None:
+                rel = ctr - pts
+                off = np.linalg.norm(np.cross(rel, axs), axis=1)
+                along = np.abs(np.einsum("ij,ij->i", rel, axs))
+                par = np.abs(axs @ ta)
+                pns += [pnl[i] for i in np.nonzero((off < 0.05) & (along < 80.0) & (par > 0.999))[0] if pnl[i] not in pns]
+            out.append((np.array([tb.xmin, tb.ymin, tb.zmin]) - 0.6, np.array([tb.xmax, tb.ymax, tb.zmax]) + 0.6, pn_cands(pns)))
     return out
+
+
+MODEL_HOLES = [  # holes the model cuts outside joints.py whose thread its own code gives: (part-name prefix, drawn Ø, drawn depth or "thru", spec)
+    ("Process chamber body", 6.00, "thru", "M6x0.75-6H tapped THRU (drill Ø5.25) for the threaded fiber head; its 2-010 face O-ring sits in the "
+     "Ø10.80 counterbore [lpbf_low.py, frame op FR-13]"),
+    ("Process chamber body", 4.00, 10.0, "M4x0.7-6H tapped 8 deep (drill Ø3.3 x 10): the LW clamp ring's, BW clamp frame's and BW light "
+     "bracket's screws [frame_features.py]"),
+    ("Chamber lid", 3.30, 8.0, "M4x0.7-6H tapped, drawn at the Ø3.3 tap drill: the LP adapter boss's 4 x M4 [monitoring_parts.lp_adapter_holes]"),
+    ("Base plate", 8.00, "thru", "M8x1.25-6H tapped THRU (drill Ø6.8): the leveling mount's M8 stem threads up through the plate (McMaster "
+     "5537T983) [the model's part name]"),
+]
+
+
+def model_hole_spec(name, f):
+    for key, d, depth, spec in MODEL_HOLES:
+        if name.startswith(key) and abs(f["d"] - d) < 0.03 and \
+                (f["thru"] if depth == "thru" else (not f["thru"] and abs(f["L"] - depth) < 0.05)):
+            return spec
+    return ""
 
 
 def hole_spec(feat, specs, mid):
@@ -734,6 +821,9 @@ def analyze(p, kind, rep0, count, note, module_tag, specs, also=()):
                             np.linalg.norm(f["a1"] - g["a1"])) < 0.1:
                 f["spec"] = "drill run-out beyond the insert's thread: drill the STI tap drill on to this depth"
                 break
+    for f in feats:
+        if f["type"] == "hole" and not f["spec"]:
+            f["spec"] = model_hole_spec(p.name, f)
     # identical features (same type, size, axis, depth and spec) share one F-number; radii (partial arcs) are listed apart
     feats.sort(key=lambda f: (-(f["type"] == "hole"), -f["d"], round(f["mouth"][2], 1), round(f["mouth"][0], 1), round(f["mouth"][1], 1)))
     groups = {}
@@ -748,14 +838,13 @@ def analyze(p, kind, rep0, count, note, module_tag, specs, also=()):
             f["grp"] = k + 1
     mat, rho = item_material(p.name, rep0) or material_text(p)
     vol = rep.Volume()
-    n_sol = max(1, len(p.shape.Solids() or [p.shape]))
-    mass = (p.mass_kg / n_sol) if (p.mass_kg and not item_material(p.name, rep0) and not fix) else vol * rho / 1e6
+    mass = vol * rho / 1e6        # the drawn solid's (the model's mass_kg is a placeholder for many made parts)
     valid = bool(rep0.isValid())
     if not valid:
         print(f"  WARNING: OpenCascade reports {p.name[:60]!r}'s solid as not valid", flush=True)
     return dict(name=p.name, kind=kind, lo=lo, hi=hi, size=size, views=views, exact=exact, feats=feats, valid=valid,
                 pos_rank=[planar_positions(rep, k) for k in range(3)], count=count, note=note, mat=mat, rho=rho, mass=mass,
-                bom=p.bom, finish=finish_text(p, kind), module=module_tag, mcm=p.mcm, rotated=not np.allclose(R, np.eye(3)),
+                bom=p.bom, finish=finish_text(p, kind, mat), module=module_tag, mcm=p.mcm, rotated=not np.allclose(R, np.eye(3)),
                 fixnote=fix[1] if fix else "", also=list(also))
 
 
@@ -1065,6 +1154,11 @@ def part_notes(info, p_name):
                  "setup. Rails: Nitronic 60 flat 9 x 4, welded to the long walls, parallel to the flange face.")
     if "Process chamber body" in p_name:
         n.append("Through-frame from 5-1/2 in. 6061 plate (as named in the model); machine it in the setups machining.md gives.")
+    n += [v for k, v in SHEET_NOTES.items() if k in p_name]
+    n += [v for k, v in MODEL_GAPS.items() if k in p_name]
+    if "Overflow bin grip fin" in p_name:
+        n.append("The model joins the fin to the bin's 316L front wall with no fastener, and 6061 cannot be welded to 316L. Decide how it "
+                 "is fixed (screws into the wall, or the fin made in 316L and welded on) before cutting.")
     if "Build module" in p_name:
         n.append("Weld (ER316L, argon back purge) before finishing the bore, spigot and groove in one setup; hone the bore to H7 "
                  "(machining.md, welding and honing).")
@@ -1333,7 +1427,8 @@ def main(argv):
                 base = re.sub(r",\s*(left|right|front|back)$", "", base)
             title = base + ("" if it["ng"] == 1 else f", {it['lab']}")
             rows_f = feature_rows(info)
-            rows_c = crit_rows(p.name)
+            rows_c = [r for r in crit_rows(p.name)          # the door balance shaft's two pieces: the thread is the 303 shaft's
+                      if not (r[0].startswith("M12 x 1 end thread") and "303" not in info["mat"])]
             notes = part_notes(info, p.name)
             # how many feature lines fit beside the views: about 120 lines of 1.65 mm text, less what the other tables take
             cap_lines = max(20, 112 - 2 * len(rows_c) - 3 * len(notes))
