@@ -13,7 +13,7 @@ Nothing here has been built, quoted or reviewed by BYU's LSO or EHS.
 |---|---|
 | [`cad/lpbf_low.py`](cad/lpbf_low.py) | parametric CadQuery model of the low layout (118 parts, each with its material and motion group) |
 | [`cad/render_low.py`](cad/render_low.py) | renders the stills and GIFs in [`cad/img/low/`](cad/img/low/) |
-| [`cad/out/desktop-lpbf-low.step`](cad/out/desktop-lpbf-low.step) | STEP export of the low model (7.8 MB; opens in Onshape, SolidWorks, FreeCAD) |
+| [`cad/out/desktop-lpbf-low.step`](cad/out/desktop-lpbf-low.step) | STEP export of the low model (46 MB; opens in Onshape, SolidWorks, FreeCAD). Last written 2026-12-06 from `build()`'s default: the M50 module, 292 parts, without the monitoring hardware or the brush cartridge |
 | [`analysis/interference.py`](analysis/interference.py) | exact interference and clearance sweeps, written to [`analysis/out/interference.md`](analysis/out/interference.md) |
 | [`analysis/mujoco_check.py`](analysis/mujoco_check.py) | MuJoCo joint sweeps, actuator loads, door drop and tray transit, written to [`analysis/out/mujoco.md`](analysis/out/mujoco.md) |
 | [`analysis/fea/fea.py`](analysis/fea/fea.py) | CalculiX FEA of the chamber, lid, door, recoater, Z arm, optics bridge and window, written to [`analysis/out/fea/fea.md`](analysis/out/fea/fea.md) |

@@ -9,6 +9,11 @@
 > knows lines T4 and T5), but it still takes its used prices from the 2026-11-25 re-check and uses the old at-spec rule, so
 > its totals differ from `cost-scenarios.md`'s by $150–450 (used majors) and about $2.0k (at spec, all new). Bring it in line
 > before the next video.
+>
+> **2026-12-06:** the machining review now has 68 parts and 331.0 h with a 4th axis (346.4 h on a 3-axis), with the
+> overflow bin in place of the funnel block and with the crank grips and the door balance shaft counted
+> ([`../machining.md`](../machining.md), its 2026-12-06 section). This note's machining figures are round 7's: 57 parts
+> and 287.3 h.
 
 For [issue #260](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260) and PR 266, round 7. Sterling asked
 on 2026-11-25 for three things in the video. He wanted the running cost by category, with the expensive items called out

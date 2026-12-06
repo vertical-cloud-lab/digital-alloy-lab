@@ -37,7 +37,9 @@ says so in red in its title block. Check each dimension against the model before
   insert's installed diameter. Cut them to the feature table's specification, not the drawn size. Threads are not drawn.
 - The model leaves some features out, and the sheets say so where it matters: the overflow bin's cam lobes are modeled as
   plain cylinders (their sheet adds the Ø5 bore, 1.5 mm off center, from `lpbf_low.BIN`), and the lobes' set-screw holes and
-  the shafts' flats are not modeled at all. The purge tube's fitting is the envelope of a bought fitting that is not chosen
+  the shafts' flats are not modeled at all. The left door balance crank's hub and the left arbor take the door drive's Ø6
+  D-shaft (`cad/automation.py`), but the model cuts both bores round, so DLP-017 and DLP-021 give a plain Ø6 THRU with no
+  flat. Size the D-flat from the drive's shaft before cutting. The purge tube's fitting is the envelope of a bought fitting that is not chosen
   yet, so its sheet describes the bore-through modification.
 - The general tolerance (ISO 2768-mK), edge breaks and the default Ra 3.2 µm in the title block are the generator's suggested
   defaults. No analysis sets them.
@@ -47,7 +49,7 @@ says so in red in its title block. Check each dimension against the model before
 - If OpenCascade reports a part's solid as not valid, its sheet says so, because its mass and hidden lines may be wrong.
   None did on the run that made these sheets. The left bin crank did before 813dbb8, when its sheet gave 1.4 g for a 5.1 g part.
 - The ordinate dimensions cover flat faces only. Cylindrical features are located in the feature table. A curved or sloped
-  face that is neither is shown in the views but not dimensioned. Read it from the DXF, or from a STEP that `python desktop-lpbf/cad/lpbf_low.py` writes. The committed `cad/out/desktop-lpbf-low.step` dates from 2026-11-25 and predates the bin, the monitoring hardware and the door balance.
+  face that is neither is shown in the views but not dimensioned. Read it from the DXF, or from the STEP. The committed `cad/out/desktop-lpbf-low.step` was written on 2026-12-06 from `build()`'s default model (M50, 292 parts), which has the bin and the door balance but not the monitoring hardware or the brush cartridge; `python desktop-lpbf/cad/lpbf_low.py` writes it again.
 - Welded and sheet parts are drawn as finished, with no flat patterns or weld symbols.
 
 ## Regenerating
