@@ -47,7 +47,7 @@ says so in red in its title block. Check each dimension against the model before
 - If OpenCascade reports a part's solid as not valid, its sheet says so, because its mass and hidden lines may be wrong.
   None did on the run that made these sheets. The left bin crank did before 813dbb8, when its sheet gave 1.4 g for a 5.1 g part.
 - The ordinate dimensions cover flat faces only. Cylindrical features are located in the feature table. A curved or sloped
-  face that is neither is shown in the views but not dimensioned. Read it from the DXF or the STEP file.
+  face that is neither is shown in the views but not dimensioned. Read it from the DXF, or from a STEP that `python desktop-lpbf/cad/lpbf_low.py` writes. The committed `cad/out/desktop-lpbf-low.step` dates from 2026-11-25 and predates the bin, the monitoring hardware and the door balance.
 - Welded and sheet parts are drawn as finished, with no flat patterns or weld symbols.
 
 ## Regenerating
