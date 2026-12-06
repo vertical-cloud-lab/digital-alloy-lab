@@ -120,20 +120,21 @@ def add_features(add, M, module):
         (0, -200, 0), mat="al6061", mass_kg=0.02, bom="RA7", tags=tag)
 
     # ---------------------------------------------------------------- 8. overflow-bin grip fin (2026-12-06; the jar's fin until then)
-    # The bin (lpbf_low.BIN) leaves to the front on its two cam shafts, so its grip block is the module's I-section again (MODULE_GRIP:
-    # a 40 mm web between 56 mm flanges, 30 mm deep), on a stub from the bin's front wall. Unlike the module's and the jar's it is
-    # under the chamber's front edge (y -104..-74, z -112..-72): out at y -156..-126 it would stand in front of the cam shafts' two
-    # L-handles (x 81 and 122, y -124..-119, z -70.5..-30.5) and in the path of the module's right-hand zero-point pin (lpbf_low.BIN).
-    # Dropped 3 mm, its top passes 4.5 mm under the handles. The door balance's right crank (z >= -21) and the hinge knuckles
-    # (z >= -20) are 50 mm above it. Named "Overflow bin ..." and in the bin's motion group, so it leaves with the bin.
+    # The bin (lpbf_low.BIN) leaves to the front on its two cam shafts, so its grip block is an I-section like the module's
+    # (MODULE_GRIP), smaller: a 30 mm web between 46 mm flanges, 30 mm deep, on a stub from the bin's front wall. Unlike the
+    # module's and the jar's it is under the chamber's front edge (y -104..-74, z -108..-68): out at y -156..-126 it would stand in
+    # front of the cam shafts' cranks and in the path of the module's right-hand zero-point pin (lpbf_low.BIN, which also says
+    # why its web is 30 mm, why it is left of the bin's center and why it is as high as the outlet plenum allows). The cranks
+    # sweep down to z -70.5 at y -168..-108, in front of it. Named "Overflow bin ..." and in the bin's motion group, so it leaves
+    # with the bin.
     G = M.BIN["grip"]
     xcb = G["xc"]
     yb0 = M.BIN["y0"] - M.BIN["wall"]                                      # the bin's front wall, outside
     (zw0, zw1), (za0, za1), ft = G["z_web"], G["z_arm"], G["flange_t"]
-    arm = box(xcb - G["arm_w"] / 2, xcb + G["arm_w"] / 2, G["y1"] - 0.01, yb0 + 0.01, za0, za1)
+    arm = box(G["arm_x"][0], G["arm_x"][1], G["y1"] - 0.01, yb0 + 0.01, za0, za1)
     web = box(xcb - G["web_w"] / 2, xcb + G["web_w"] / 2, G["y0"], G["y1"], zw0, zw1)
     fl_ = [box(xcb - G["flange_w"] / 2, xcb + G["flange_w"] / 2, G["y0"], G["y1"], z0, z0 + ft) for z0 in (zw0 - ft, zw1)]
-    add(f"Overflow bin grip fin (6061: a 20 x 12 stub from the bin's front wall to an I-section grip block at y {G['y0']:.0f} to {G['y1']:.0f}, "
+    add(f"Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y {G['y0']:.0f} to {G['y1']:.0f}, "
         f"z {zw0 - ft:.0f} to {zw1 + ft:.0f}, for the 2F-85)", fuse([arm, web] + fl_), C["anod"], 4, (0, 0, -260), group="bin", mat="al6061", bom="M4", tags=tag)
 
 # hanger pull tab of each side liner (2026-11-25, round 6): the grip plate's inner face |x| and its y and z spans; the web's y and z

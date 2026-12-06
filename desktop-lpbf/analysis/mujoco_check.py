@@ -345,7 +345,8 @@ def main():
     CACHE.mkdir(exist_ok=True)
     parts = M.build()
     M.build.__globals__["_LAST"] = parts
-    groups = [g for g in M.MOTION if M.MOTION[g]["kind"] != "path"]   # the module's removal path is checked by interference.py
+    # the module's and the bin's removal paths and the bin's cranks (kind "ry") are checked by interference.py
+    groups = [g for g in M.MOTION if M.MOTION[g]["kind"] not in ("path", "ry")]
     xml, names = build_mjcf(parts, groups)
     (CACHE / "desktop_lpbf_low.xml").write_text(xml)
     model = mujoco.MjModel.from_xml_string(xml)

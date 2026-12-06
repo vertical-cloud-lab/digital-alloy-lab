@@ -178,23 +178,45 @@ STEPS = {
 # its toggle clamp are gone: the slot (x 90-110, now y -66..78, the brush cartridge's length) opens straight into a 316L bin sealed
 # to the floor's underside by a face O-ring in its own flange, so no sloped surface is shared between alloys and nothing has to
 # drain. Inside x 88-115, y -68..80: 52 mm deep over the right-hand zero-point module's plate (top z -79), 85 mm deep in front of
-# it (y <= -8). A rail on each long wall stands on two eccentric lobes (Ø8, 1.5 mm off center) on a Ø5 shaft that runs along y
-# under it, in line with the rail. Each shaft's front end is bent into a 20 mm L-handle: handle up = lobes up, bin clamped on its
-# O-ring (the handle then stands in the rail's lane, so a clamped bin cannot be pulled and a bin cannot be pushed in on raised
-# lobes); handle turned half a turn, down = lobes down, the bin 3 mm lower with its rails lying on the two shafts, which are its
-# slides to the front. A collar on each shaft's back end is the rails' stop. A wing head, as on the cover-slide drawer, cannot be
-# used here: whatever stands above the shafts is in the rails' way.
+# it (y <= -8). A rail on each long wall stands on two eccentric lobes (Ø10, 1.5 mm off center, 1 mm of wall at the thin side) on
+# a Ø5 shaft that runs along y under it, in line with the rail. Half a turn of a shaft drops its lobes' tops 3 mm: the bin comes
+# off its O-ring and its rails lie on the lobes' low sides, 1 mm above the shafts, and slide out to the front over them. An E-clip
+# on each shaft's back end is the rails' stop. Whatever stands above the shafts is in the rails' way, so neither shaft has a
+# wing head (as the cover-slide drawer has), and the two shafts cannot be linked: the bin hangs between them, and a chamber leg
+# stands behind the right-hand one.
+# Each shaft ends in a crank at the front: a 15 mm arm and a 15.5 mm pin with a revolving grip. Arm pointing in (toward the bin's
+# lane) = clamped, half a turn through the bottom to pointing out = released, so the two shafts turn in opposite directions and
+# the released arms lie under the rails' lanes. The robot holds a grip with the tips of its pads, pads one above the other, and
+# moves it round the half circle without turning its wrist. What the robot's checks ruled out (analysis/robot/ops.py,
+# job_overflow, 2026-12-06): an L-handle turned with the wrist on the shaft's axis. On the right shaft the gripper's fingers
+# reach 66 mm either side of the tool's axis and the guard's opening edge and the front-right optics post are 58 mm away; on
+# the left shaft no posture of the arm is clear from the cart position the bin has to be carried out from.
+#  - Right shaft: runs to y -152.5, its grip at y -168..-153.5: in front of the door balance (its spring cover ends at
+#    y -150.5), and behind the fully open door's right latch bracket (y -244..-171, down to z -97), which a longer pin would
+#    meet when the crank points out. A 6 mm plate on the front-right leg's front face is this shaft's front support, 43 mm
+#    behind the grip's middle (a third bracket under the floor there cannot be screwed on: the leg is 6 mm from its screws,
+#    analysis/ops A2).
+#  - Left shaft: ends at y -113, 2 mm in front of the floor's front edge and 7 mm in front of the outlet plenum, its grip at
+#    y -128.5..-114.5, under the door's hinge knuckles (27 mm above the grip). Its crank is 39.5 mm behind the right one: the
+#    fingertips round the right grip (y -210..-153) end in front of it. The fingertips round the left grip do pass the right
+#    crank, so the right crank is released first and clamped last.
 # The outlet plenum's right end is cut back to x 80 (was 84) so the bin's flange (x >= 82) passes it.
 # The grip block is under the chamber's front edge (y -104..-74), not out at y -156..-126 with the module's: out there it would
 # stand in the path of the module's right-hand zero-point pin, which rises to z -91 at y -160..-140 on the module's way out, and
-# in front of the two handles. Its center is 5.5 mm left of the bin's, so the gripper's right finger clears the front-right leg.
+# in front of the two cranks. Three things the robot's audit set (2026-12-06): its web is 30 mm (the module's is 40) and its
+# center is 17.5 mm left of the bin's, so the gripper's right fingertip, 31 mm thick behind its pad, passes 5 mm inside the
+# front-right leg; its center is at z -88, as high as the outlet plenum above it allows (3 mm), so the arm's last wrist joint,
+# which is over the guard sill while the gripper is on the block, clears the sill by 4 mm.
 BIN = dict(x0=88.0, x1=115.0, y0=-68.0, y1=80.0, depth=52.0, depth_front=85.0, y_step=-8.0, wall=1.5, flange_t=5.0, flange_w=6.0,
-           rail_z=(-45.0, -41.0), rail_w=9.0, lift=3.0, shaft_d=5.0, lobe_d=8.0, ecc=1.5, shaft_x=(81.0, 122.0), shaft_y=(-124.0, 80.0),
-           collar=(78.5, 80.0, 9.0), handle_l=20.0, lobes_y=((-66.0, -58.0), (69.0, 77.0)), brackets_y=((-56.0, -38.0), (52.0, 68.0)),
-           grip=dict(xc=96.0, y0=-104.0, y1=-74.0, web_w=40.0, z_web=(-107.0, -77.0), flange_w=56.0, flange_t=5.0, arm_w=20.0, z_arm=(-98.0, -86.0)),
+           rail_z=(-45.0, -41.0), rail_w=9.0, lift=3.0, shaft_d=5.0, lobe_d=10.0, ecc=1.5, shaft_x=(81.0, 122.0), shaft_y=(-113.0, 80.0),
+           shaft_y_right=-152.5, crank=dict(r=15.0, pin_l=15.5, grip_d=8.0, grip_l=14.0), front_plate=dict(t=6.0, z_top=-33.0),
+           collar=(78.5, 79.2, 9.3), lobes_y=((-66.0, -58.0), (69.0, 77.0)), brackets_y=((-56.0, -38.0), (52.0, 68.0)),
+           grip=dict(xc=84.0, y0=-104.0, y1=-74.0, web_w=30.0, z_web=(-103.0, -73.0), flange_w=46.0, flange_t=5.0, arm_x=(87.0, 99.0), z_arm=(-94.0, -82.0)),
            sensor=(-30.0, -43.0))
-BIN["shaft_z"] = BIN["rail_z"][0] - BIN["lift"] - BIN["shaft_d"] / 2          # -50.5: the shafts' tops are the dropped rails' underside
+BIN["shaft_z"] = BIN["rail_z"][0] - BIN["lift"] - (BIN["lobe_d"] / 2 - BIN["ecc"])   # -51.5: the lobes' low sides are the dropped rails' underside
 BIN_PATH = [(0.0, 0.0, 0.0), (0.0, 0.0, -BIN["lift"]), (0.0, -260.0, -BIN["lift"])]
+# the bin released: both shafts turned half a turn (lobes down, both cranks pointing out)
+BIN_RELEASED = {"bincam": -BIN["lift"], "bincrank": -180.0, "bincrankl": 180.0}
 # Brush cartridge (LPBF_BRUSH=1 or build(brush=True); powder-recovery.md): the blade holder's blank with a strip brush on each long
 # face, y -66..78. The front strip's bristle face starts at x -97 (the blade's place), the back strip's at x -115, so one stroke
 # sweeps the dose strip under the chute and the holder's park pocket into the slot.
@@ -216,12 +238,15 @@ MOTION = {
     "zstage": dict(kind="tz", lo=MP.ZSTAGE_RELEASE, hi=0.0, note="Z arm drops away from the rod end (magnet breaks away), piston held by its collar"),
     "module": dict(kind="path", path=MODULE_PATH, lo=0.0, hi=None, base_state={"zstage": MP.ZSTAGE_RELEASE, "gdoor": 515.0},
                    note="build module drops 22 mm out of the floor port, slides forward under the chamber, lifts over the guard sill and out"),
-    # a round lobe turned half a turn about its shaft is the same lobe 2 x 1.5 mm lower, and a straight handle turned half a turn is the
-    # same rod its own length lower: both groups are exact at their two ends (the turn itself is checked in powder-recovery.md)
+    # a round lobe turned half a turn about its shaft is the same lobe 2 x 1.5 mm lower: the group is exact at its two ends. The
+    # cranks are turned about their shafts (kind "ry")
     "bincam": dict(kind="tz", lo=-BIN["lift"], hi=0.0, note="overflow bin's four cam lobes: both shafts turned half a turn drop the lobes' tops 3 mm"),
-    "binhandle": dict(kind="tz", lo=-BIN["handle_l"], hi=0.0, note="the two cam shafts' L-handles: up with the bin clamped, down (half a turn) with it released"),
-    "bin": dict(kind="path", path=BIN_PATH, lo=0.0, hi=None, base_state={"bincam": -BIN["lift"], "binhandle": -BIN["handle_l"], "gdoor": 515.0},
-                note="overflow bin drops 3 mm off its O-ring with the lobes turned down, then slides out to the front on the two shafts"),
+    "bincrank": dict(kind="ry", axis=(BIN["shaft_x"][1], BIN["shaft_z"]), lo=-180.0, hi=0.0,
+                     note="the right cam shaft's crank: arm pointing in with the bin clamped, half a turn through the bottom to pointing out with it released"),
+    "bincrankl": dict(kind="ry", axis=(BIN["shaft_x"][0], BIN["shaft_z"]), lo=0.0, hi=180.0,
+                      note="the left cam shaft's crank, the right one's mirror image: arm pointing in with the bin clamped, half a turn through the bottom to pointing out"),
+    "bin": dict(kind="path", path=BIN_PATH, lo=0.0, hi=None, base_state=dict(BIN_RELEASED, gdoor=515.0),
+                note="overflow bin drops 3 mm off its O-ring with the lobes turned down, then slides out to the front over the two shafts"),
 }
 MOTION["module"]["hi"] = sum(math.dist(a, b) for a, b in zip(MODULE_PATH[:-1], MODULE_PATH[1:]))
 MOTION["bin"]["hi"] = sum(math.dist(a, b) for a, b in zip(BIN_PATH[:-1], BIN_PATH[1:]))
@@ -716,25 +741,34 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
         C["black"], 4, (0, 0, -260), group="bin", mat="fkm", bom="M4")
     GLANDS["overflow_bin"] = dict(kind="face", ring=pk[0], cs=1.78, depth=F["depth"], width=F["width"], inner_perimeter=loop_perimeter(hi_b, 1.5), groove_mat="ss",
                                   T=50.0, closure="overflow bin (316L) on the floor's underside (6061), lifted by four cam lobes")
-    # two cam shafts (303 SS, Ø5) along y under the rails, each in two open-topped bores (the dropped rail passes 1.5 mm over the
-    # brackets' feet and lies on the shafts), with a Ø9 collar behind the rail's back end (the bin's stop). The lobes sit just
-    # outside the brackets, so they also locate the shaft along y
+    # two cam shafts (17-4 PH H1025, Ø5) along y under the rails. Each runs in C-shaped bores in its brackets' feet (the foot
+    # wraps 1 mm above the shaft's center, so the shaft goes in from the front along its axis and cannot lift out; the dropped
+    # rail passes 2.5 mm over the feet). The lobes are threaded on between the brackets as the shaft goes in, each fixed by an
+    # M3 set screw on a flat; an E-clip behind the back lobe is the rail's stop
     zs_c, rs_c = B["shaft_z"], B["shaft_d"] / 2
     sy0, sy1 = B["shaft_y"]
+    sy0r = B["shaft_y_right"]
     cy0_, cy1_, cd_ = B["collar"]
-    shafts = []
-    for sx in B["shaft_x"]:
-        shafts += [cyl(rs_c, (sx, sy0, zs_c), "y", sy1 - sy0), cyl(cd_ / 2, (sx, cy0_, zs_c), "y", cy1_ - cy0_)]
-    add(f"Overflow bin cam shafts (2 x 303 SS, Ø5 x {sy1 - sy0:.0f}, a Ø{cd_:.0f} stop collar at the back end; the dropped bin's rails slide on them)",
-        comp(shafts), C["ss"], 4, (0, -120, -200), mat="ss304", bom="M4")
-    # the L-handles: the shafts' front ends bent up 20 mm, drawn clamped (up). Their own group: a half turn puts the same rod 20 mm
-    # lower. One part each, so a robot job can turn them one after the other (analysis/robot/ops.py job_overflow)
-    for side, sx in zip(("left", "right"), B["shaft_x"]):
-        add(f"Overflow bin cam handle, {side} (the {side} shaft's front end, bent into a {B['handle_l']:.0f} mm L-handle; up = clamped, half a turn down = released)",
-            cyl(rs_c, (sx, sy0 + rs_c, zs_c), "z", B["handle_l"]), C["red"] if "red" in C else C["ss"], 4, (0, -120, -200), group="binhandle", mat="ss304", bom="M4")
-    lobes = [cyl(B["lobe_d"] / 2, (sx, ly0, zs_c + B["ecc"]), "y", ly1 - ly0) for sx in B["shaft_x"] for ly0, ly1 in B["lobes_y"]]
-    add("Overflow bin cam lobes (4 x 17-4 PH, Ø8 x 8, 1.5 mm off center, pinned to the shafts; drawn clamped, lobes up)", comp(lobes), C["steel"], 4,
-        (0, -120, -200), group="bincam", mat="steel", bom="M4")
+    sxl, sxr = B["shaft_x"]
+    add(f"Overflow bin cam shafts (2 x 17-4 PH H1025, Ø5: the left one {sy1 - sy0:.0f} long, the right one {sy1 - sy0r:.0f}; the dropped bin slides out over them)",
+        comp([cyl(rs_c, (sxl, sy0, zs_c), "y", sy1 - sy0), cyl(rs_c, (sxr, sy0r, zs_c), "y", sy1 - sy0r)]), C["ss"], 4, (0, -120, -200), mat="ss304", bom="M4")
+    add("Overflow bin shaft retaining rings (2 x E-style, DIN 6799-4, behind the rails' back ends: the bin's stop)",
+        comp([cyl(cd_ / 2, (sx, cy0_, zs_c), "y", cy1_ - cy0_) for sx in B["shaft_x"]]), C["steel"], 4, (0, -120, -200), mat="steel", bom="M4")
+    # a crank on each shaft's front end, drawn clamped (arm pointing in, toward the bin's lane): a 15 mm arm and a pin forward
+    # from it, with a revolving grip. Each is turned about its own shaft (groups bincrankl and bincrank, kind ry)
+    K = B["crank"]
+    for side, sx_, ye_, sg_, grp_ in (("left", sxl, sy0, 1.0, "bincrankl"), ("right", sxr, sy0r, -1.0, "bincrank")):
+        xk = sx_ + sg_ * K["r"]
+        crank = fuse([cyl(rs_c, (min(xk, sx_), ye_ + rs_c, zs_c), "x", K["r"]), cyl(rs_c, (xk, ye_ - K["pin_l"], zs_c), "y", K["pin_l"] + 2 * rs_c)])
+        add(f"Overflow bin cam crank, {side} (17-4 PH, Ø5: a {K['r']:.0f} mm arm and a {K['pin_l']:.0f} mm pin welded to the {side} shaft's front end; arm in = clamped, "
+            "half a turn through the bottom to arm out = released)", crank, C["red"] if "red" in C else C["ss"], 4, (0, -120, -200), group=grp_, mat="ss304", bom="M4")
+        yg0 = ye_ - K["pin_l"] + 0.5
+        add(f"Overflow bin crank grip, {side} (acetal, Ø{K['grip_d']:.0f} x {K['grip_l']:.0f}, turns on the crank's pin; kept by a push-on ring)",
+            cyl(K["grip_d"] / 2, (xk, yg0, zs_c), "y", K["grip_l"]).cut(cyl(rs_c + 0.1, (xk, yg0 - 1.0, zs_c), "y", K["grip_l"] + 2.0)), C["black"], 4, (0, -120, -200),
+            group=grp_, mat="misc", mass_kg=0.002, bom="M4")
+    for tag_, (ly0, ly1) in zip(("front", "back"), B["lobes_y"]):
+        add(f"Overflow bin cam lobes, {tag_} (2 x 17-4 PH, Ø{B['lobe_d']:.0f} x {ly1 - ly0:.0f}, {B['ecc']} mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+            comp([cyl(B["lobe_d"] / 2, (sx, ly0, zs_c + B["ecc"]), "y", ly1 - ly0) for sx in B["shaft_x"]]), C["steel"], 4, (0, -120, -200), group="bincam", mat="steel", bom="M4")
     brs = []
     for k, sx in enumerate(B["shaft_x"]):
         sgn = -1.0 if k == 0 else 1.0                                      # the leg stands outside the rail
@@ -745,8 +779,18 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
         for by_0, by_1 in B["brackets_y"]:
             b_ = fuse([box(xl0, xl1, by_0, by_1, zs_c - 7.5, zf), box(xf0, xf1, by_0, by_1, zs_c - 7.5, zs_c + 1.0)])
             brs.append(b_.cut(cyl(rs_c + 0.05, (sx, by_0 - 1.0, zs_c), "y", by_1 - by_0 + 2.0)))
-    add("Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with an open-topped Ø5 bore under each shaft; shimmed at assembly)", comp(brs),
+    add(f"Overflow bin cam brackets ({len(brs)} x 6061: a 9 mm leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)", comp(brs),
         C["alu"], 4, (0, 0, -200), mat="al6061", bom="M4")
+    # the right shaft's front support: a plate on the front-right leg's front face (2 x M4 from the front, joints.py). Its low bar
+    # runs in under the shaft with the same C-shaped bore and the same top as the brackets' feet; its upright stays right of the
+    # rail's lane and under the door balance's spring cover (z -30.5)
+    FP_ = B["front_plate"]
+    lgx0, lgx1, lgy0 = LEG_BOXES[2][0], LEG_BOXES[2][1], LEG_BOXES[2][2]
+    xw_r = bx1 + bw
+    fp = fuse([box(xw_r + 1.0, lgx1, lgy0 - FP_["t"], lgy0, zs_c - 7.5, zs_c + 1.0), box(xw_r + B["rail_w"] + 3.0, lgx1, lgy0 - FP_["t"], lgy0, zs_c - 7.5, FP_["z_top"])])
+    fp = fp.cut(cyl(rs_c + 0.05, (sxr, lgy0 - FP_["t"] - 1.0, zs_c), "y", FP_["t"] + 2.0))
+    add(f"Overflow bin shaft front support (6061, {FP_['t']:.0f} mm plate on the front-right leg's front face; a C-shaped Ø5 bore under the right shaft)", fp,
+        C["alu"], 4, (0, -120, 0), mat="al6061", bom="M4")
     # inductive M12, 2 mm from the right-hand rail's edge, between the two right-hand brackets: it sees the rail whether the bin is
     # clamped or dropped (present, not sealed; the pump-down's leak rate says sealed). Its 6 mm bracket is still on the front-right
     # leg's back face (2 x M4, joints.py), with a 45 mm arm back to the sensor
@@ -1598,6 +1642,9 @@ def group_location(group, value):
         return cq.Location(V(0, value, 0))
     if m["kind"] == "tz":
         return cq.Location(V(0, 0, value))
+    if m["kind"] == "ry":                                  # about a line along y through (x, z) = m["axis"]
+        ax_, az_ = m["axis"]
+        return cq.Location(V(ax_, 0, az_)) * cq.Location(V(0, 0, 0), V(0, 1, 0), value) * cq.Location(V(-ax_, 0, -az_))
     if m["kind"] == "rx":
         hy, hz = DOOR_HINGE
         # door drops toward -y: positive angle rotates the top edge forward (about +X by -angle)

@@ -140,10 +140,12 @@ def brush_on():
     return os.environ.get("LPBF_BRUSH", "") not in ("", "0")
 
 
-# The overflow bin (decisions.md items 9 and 10, 2026-12-06; lpbf_low.BIN): its parts, and the state with both cam handles turned
-# half a turn down (the lobes 3 mm lower), in which the bin slides on the two shafts
+# The overflow bin (decisions.md items 9 and 10, 2026-12-06; lpbf_low.BIN): its parts, and the state with both cam shafts turned
+# half a turn (the lobes 3 mm lower, both cranks pointing out), in which the bin slides out over the two shafts. The chamber
+# door is shut for the bin's steps: fully open, it lies over the cranks.
 BIN_SET = ["Overflow bin (", "Overflow bin O-ring", "Overflow bin grip fin"]
-BIN_RELEASED = {"bincam": -3.0, "binhandle": -20.0}
+BIN_RELEASED = {"bincam": -3.0, "bincrank": -180.0, "bincrankl": 180.0}
+DOOR_SHUT = {"door": 0.0}
 BIN_OUT = [[(0, 0, 0), (0, 0, -3), (0, -520, -3)]]
 
 
@@ -250,16 +252,23 @@ def catalogue(module="M50"):
         screws("Six M4 outlet-plenum screws up into the floor", "plenum_out", 4),
         # 2026-12-06: the overflow bin on two cam shafts (lpbf_low.BIN) in place of the funnel block, its port, the jar and its clamp
         place("Overflow bin's four cam brackets: in from the front 45 mm low, up under the floor", ["Overflow bin cam brackets"],
-              path=[(0, 0, 0), (0, 0, -45), (0, -520, -45)], minutes=4),
+              path=[(0, 0, 0), (0, 0, -45), (0, -520, -45)], minutes=5),
         screws("Eight M4 bracket screws up into the floor; each bracket shimmed until the clamped bin's flange is 0.05-0.15 mm short of the floor",
                "bin_brackets", 8),
-        place("Two cam shafts with their lobes pinned on and their handles up: in from the front 7 mm high, down into the brackets' open bores",
-              ["Overflow bin cam shafts", "Overflow bin cam lobes", "Overflow bin cam handle"], path=[(0, 0, 0), (0, 0, 7), (0, -520, 7)], minutes=3),
+        place("Right cam shaft's front support plate onto the front-right leg's front face, from the front", ["Overflow bin shaft front support"],
+              path=[(0, 0, 0), (0, -520, 0)], minutes=2),
+        screws("Two M4 screws from the front, support plate into the leg", "bin_front_support", 2),
+        place("Two cam shafts, each with its crank and grip: in from the front along their axes, through the C-shaped bores of the brackets "
+              "and of the support plate", ["Overflow bin cam shafts", "Overflow bin cam crank", "Overflow bin crank grip"],
+              path=[(0, 0, 0), (0, -520, 0)], minutes=4),
+        note("Four lobes threaded onto the shafts between the brackets as the shafts go in, each set with its high side up while its shaft's "
+             "crank points in (M3 set screw on a flat); an E-clip in each shaft's groove behind the back lobe", 6,
+             "small parts fitted by hand from below; no path check"),
         place("Overflow-bin and module-present sensors, the bin sensor's bracket on the right-hand leg", ["Overflow-bin present", "Overflow-bin sensor bracket",
               "Module-present sensor"], minutes=4, per_part=True),     # each along its own line
         screws("Two M4 screws, bin-sensor bracket into the right-hand leg", "jar_sensor", 2),
-        dict(place("Overflow bin with its O-ring and grip fin: in from the front on the two shafts (handles down), up 3 mm as both handles "
-                   "are turned up", BIN_SET, path=BIN_OUT[0], minutes=2), state=dict(BIN_RELEASED)),
+        dict(place("Overflow bin with its O-ring and grip fin: in from the front over the two shafts (cranks out), up 3 mm as both "
+                   "shafts are turned back", BIN_SET, path=BIN_OUT[0], minutes=2), state=dict(BIN_RELEASED)),
         # 2026-11-25: the same ways in as M3's ways out, through the door opening (A2 until round 5 tried the animation's lines from above)
         place("Wall liners (six pieces) and their pull tabs in through the door opening, M3's ways out reversed: the back halves first, then each "
               "side liner (in 6 mm low through the opening, up 6 mm, out to 4 mm from its wall, 21 mm back, onto the wall)",
@@ -398,19 +407,24 @@ def catalogue(module="M50"):
               skip=["Build plate", "Plate rim wiper"], minutes=1),
         remove("Plate: turned 60 deg off its bayonet, lifted 20 mm (spigot and lugs over the 8 mm door sill), out through the door",
                ["Build plate", "Plate rim wiper"], [[(0, 0, 0), (0, 0, 20), (0, -520, 20)]], rot=60.0, minutes=2),
-        # 2026-12-06: the bin on two cam shafts (lpbf_low.BIN). Each shaft's L-handle stands 13 mm in front of the floor's front edge
-        # (x 81 and 122, y -124..-119, z -50.5..-30.5); the grip block is under the front edge (x 68..124, y -104..-74, z -112..-72)
-        reach("Fingers on the left cam handle, under the floor's front edge", (81.0, -121.5, -40.5), ((0, -1, 0), (-0.6, -0.8, 0), (0, -0.7, -0.7)),
-              skip=["Overflow bin cam handle", "Overflow bin cam shafts"], minutes=1, hand=PINCH_HAND),
-        reach("Fingers on the right cam handle", (122.0, -121.5, -40.5), ((0, -1, 0), (0.6, -0.8, 0), (0, -0.7, -0.7)),
-              skip=["Overflow bin cam handle", "Overflow bin cam shafts"], minutes=0, hand=PINCH_HAND),
-        note("Both handles turned half a turn, up to down (0.4 N m each, 26 N at the handle; analysis/out/mech/overflow_bin.md): the lobes "
-             "drop and the bin settles 3 mm off its O-ring onto the two shafts", 0.5),
-        reach("Hand on the bin's grip block, under the floor's front edge", (96.0, -104.0, -92.0), ((0, -1, 0), (0, -0.7, -0.7), (0.5, -0.85, 0)),
-              skip=BIN_SET + ["Overflow bin cam handle"], minutes=0, hand=PINCH_HAND, state=dict(BIN_RELEASED)),
-        remove("Overflow bin: 3 mm down off its O-ring with both handles turned down, straight out to the front on the two shafts", BIN_SET,
-               BIN_OUT, minutes=1, state=dict(BIN_RELEASED)),
-        note("A clean bin for the next alloy in the same way back until its rails stop on the shafts' collars; both handles up", 1),
+        # 2026-12-06: the bin on two cam shafts (lpbf_low.BIN), a crank on each. The right crank's grip is in front of the door balance
+        # (x 103..111, y -167.5..-153.5, z -51.5 while it points in); the left crank's is 39.5 mm behind it, just in front of the floor's
+        # front edge (x 92..100, y -128..-114). The grip block is under the front edge (x 61..107, y -104..-74, z -108..-68). Door shut
+        # for all of it. The right crank is turned first: pointing in, it is beside the left one, where the fingers have to be
+        note("Shut the chamber door (its drive, or by hand: 6.6-13.7 N at the handle): fully open it lies over the two cranks", 0.5),
+        reach("Fingers on the right shaft's crank grip, in front of the door balance", (107.0, -160.5, -51.5), ((0, -1, 0), (0.6, -0.8, 0), (0, -0.7, -0.7)),
+              skip=["Overflow bin cam crank, right", "Overflow bin crank grip, right", "Overflow bin cam shafts"], minutes=1, hand=PINCH_HAND, state=dict(DOOR_SHUT)),
+        note("Right crank carried half a turn, in - down - out (0.4 N m: analysis/out/mech/overflow_bin.md): the right-hand lobes drop", 0.25),
+        reach("Fingers on the left shaft's crank grip, under the floor's front edge (the right crank pointing out)", (96.0, -121.5, -51.5),
+              ((0, -1, 0), (-0.6, -0.8, 0), (0, -0.7, -0.7)), skip=["Overflow bin cam crank, left", "Overflow bin crank grip, left", "Overflow bin cam shafts"],
+              minutes=0, hand=PINCH_HAND, state=dict(DOOR_SHUT, bincrank=-180.0)),
+        note("Left crank carried half a turn, in - down - out (0.4 N m): the left-hand lobes drop and the bin settles 3 mm off its O-ring "
+             "onto the lobes' low sides", 0.25),
+        reach("Hand on the bin's grip block, under the floor's front edge", (84.0, -104.0, -88.0), ((0, -1, 0), (0, -0.7, -0.7), (0.5, -0.85, 0)),
+              skip=BIN_SET, minutes=0, hand=PINCH_HAND, state=dict(BIN_RELEASED, **DOOR_SHUT)),
+        remove("Overflow bin: 3 mm down off its O-ring with both shafts turned, straight out to the front over the two shafts", BIN_SET,
+               BIN_OUT, minutes=1, state=dict(BIN_RELEASED, **DOOR_SHUT)),
+        note("A clean bin for the next alloy in the same way back until its rails stop on the shafts' E-clips; the left crank turned back first, then the right", 1),
         note("Sieve (63 um) and return powder in the glovebox; log mass", 20),
     ]))
 

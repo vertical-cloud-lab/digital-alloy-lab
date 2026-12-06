@@ -937,46 +937,59 @@ def grip_block(cell: Cell, name, depth=30.0):
     return np.array([(x0 + x1) / 2, yf + depth / 2, zc]), x1 - x0, (z0, z1)
 
 
-def job_overflow(cell: Cell, arm_x=100.0, lift=60.0, roll=0.0, tilt=0.0, **kw):
+def job_overflow(cell: Cell, arm_x=-200.0, lift=60.0, roll=0.0, tilt=0.0, yaw=0.0, **kw):
     """The overflow bin (2026-12-06, lpbf_low.BIN; the jar and its toggle clamp until then). The bin hangs under the floor on two
-    cam shafts. The robot turns each shaft's L-handle half a turn, from up to down, with its pads either side of the handle and
-    its wrist on the shaft's axis (as it turns the cover-slide drawer's wing heads); the lobes drop and the bin settles 3 mm onto
-    the shafts. It then takes the bin's grip block (under the chamber's front edge, y -104..-74) level from the front, slides the
-    bin straight out on the shafts until its back end is 10 mm in front of the door's hinge knuckles, lifts it `lift` mm, carries
-    it out over the guard sill and up to the MiR's rack. The chamber door stays shut. A clean bin goes in the same way back,
-    and the handles are turned up again."""
+    cam shafts, each with a crank and a revolving grip on its front end. The robot takes a grip between the tips of its pads,
+    pads one above the other, and carries it round the half circle (arm pointing in, down, out) without turning its wrist: the
+    right crank first, because while it points in it is beside the left one, where the fingertips have to be. (Two L-handles
+    turned with the wrist on the shaft's axis were drawn first. On the right the fingers reach 66 mm either side of the tool's
+    axis and the guard's opening edge and the front-right optics post are 58 mm from the shaft; on the left every posture of
+    the arm met the guard door's handle, the VLM's tray or its skin from the cart position the bin is carried out from.) The
+    lobes drop and the bin settles 3 mm. The robot then takes the bin's grip block (under the chamber's front edge,
+    y -104..-74) level from the front, slides the bin straight out over the shafts until its back end is 10 mm in front of the
+    door's hinge knuckles, lifts it `lift` mm, carries it out over the guard sill and up to the MiR's rack. The chamber door is
+    shut for all of it (state0; if it was left open, chamber_door_powered shuts it first). A clean bin goes in the same way
+    back; to clamp it the left crank is turned first and the right one last. The cart stands left of the opening (arm_x < 0):
+    from the right the forearm's wrist end is where the open guard door's handle is (x 197..209, y -324..-272, z 40..170) once
+    the gripper is as deep as the left crank or the grip block. `yaw` brings the tool to the left crank from the front-left
+    (the pads stay level, so the grip still lies between them); from the left of the opening it is not needed."""
     M = cell.M
     B = M.BIN
     fin = cell.name("Overflow bin grip fin")
     held = cell.group_names("bin")
     shafts, lobes = cell.names("Overflow bin cam shafts"), cell.names("Overflow bin cam lobes")
-    j = Job(cell, "overflow_bin", arm_x=arm_x, state0={"gdoor": GT})
-    Rw = R_of((0, 1, 0), (1, 0, 0))                       # approach +y, the pads close along x across the upright Ø5 handle
-    yh, zs = B["shaft_y"][0] - 2.0, B["shaft_z"]          # TCP 4.5 mm in front of the handle's axis: the pads' tips stop short of the grip block
-    turned = {}
-    for side, sx, sgn in (("left", B["shaft_x"][0], -1.0), ("right", B["shaft_x"][1], 1.0)):
-        nm = cell.name(f"Overflow bin cam handle, {side}")
-        alw = allow_of(nm, *shafts)
-        pq = np.array([sx, yh, zs])
+    j = Job(cell, "overflow_bin", arm_x=arm_x, state0={"gdoor": GT, "door": 0.0})
+    # each crank: the grip between the pads' tips, pads one above the other (28 mm wide in x), the fingertips' front ends 0.5 mm
+    # in front of the crank's arm; round the half circle in 15 degree chords, the wrist's orientation fixed
+    K = B["crank"]
+    zs = B["shaft_z"]
+    cranks = []
+    for side, xs_, ye_, sg_, grp_ in (("right", B["shaft_x"][1], B["shaft_y_right"], -1.0, "bincrank"), ("left", B["shaft_x"][0], B["shaft_y"][0], 1.0, "bincrankl")):
+        crank, kgrip = cell.name(f"Overflow bin cam crank, {side}"), cell.name(f"Overflow bin crank grip, {side}")
+        cranks += [crank, kgrip]
+        alk = allow_of(crank, kgrip, *shafts)
+        yt = ye_ - 0.5 - 19.1
+        psi = math.radians(yaw if side == "left" else 0.0)
+        av = np.array([math.sin(psi), math.cos(psi), 0.0])    # the tool's approach direction
+        Rz = R_of(tuple(av), (0, 0, 1))
 
-        def Rot(deg, pq=pq):
-            return C.Tm(None, pq) @ C.Tm(C.rot((0, 1, 0), deg)) @ C.Tm(None, -pq)
-        j.goto(T_of(Rw, pq + (0, -80, 0)), f"to the {side} cam handle, under the floor's front edge", close=j.arm.close_for_gap(16.0),
-               then=[(T_of(Rw, pq), alw, None), (Rot(sgn * 90.0) @ T_of(Rw, pq), alw, j.arm.close_for_gap(5.3))])
-        j.line(T_of(Rw, pq), "round the handle", allow=alw)
-        j.grip(5.3, "close across the handle", allow=alw)
-        for k in (1, 2):                                   # half a turn outward, in two quarter turns (a 180 deg slerp has no direction)
-            def stw(s, nm=nm, k=k, Rot=Rot, sgn=sgn, turned=turned):
-                ov = dict(turned)
-                ov[nm] = Rot(sgn * 90.0 * (k - 1 + s))
-                return None, ov
-            j.line(Rot(sgn * 90.0 * k) @ T_of(Rw, pq), f"turn it {'a quarter turn outward' if k == 1 else 'on down (lobes down: 0.4 N m, overflow_bin.md)'}",
-                   allow=alw, step_deg=3.0, state_fn=stw)
-        turned[nm] = Rot(sgn * 180.0)
-        j.grip(16.0, "let go", allow=alw)
-        j.line(Rot(sgn * 180.0) @ T_of(Rw, pq + (0, -80, 0)), "back off", allow=alw, fine=False)
-    # the lobes are down: the bin settles 3 mm onto the two shafts (each turn really lowers its own side; drawn as one move)
-    j.machine("the bin settles 3 mm off its O-ring onto the two shafts", 1.0,
+        def pk(deg, xs_=xs_, yt=yt, sg_=sg_):             # the grip's center with the crank deg from "in", going down first
+            return np.array([xs_ + sg_ * K["r"] * math.cos(math.radians(deg)), yt, zs - K["r"] * math.sin(math.radians(deg))])
+        where = "in front of the door balance" if side == "right" else "under the floor's front edge, the right crank pointing out"
+        j.goto(T_of(Rz, pk(0.0) - 60.0 * av), f"to the {side} shaft's crank, {where}", close=j.arm.close_for_gap(K["grip_d"] + 10.0),
+               then=[(T_of(Rz, pk(0.0)), alk, None)])     # the lookahead cannot turn the crank, so it stops at the grip
+        j.line(T_of(Rz, pk(0.0)), f"round the {side} crank's grip", allow=alk)
+        j.grip(K["grip_d"] + 0.2, "close on the grip", allow=alk)
+        for k in range(1, 13):
+            a0_, a1_ = 15.0 * (k - 1), 15.0 * k
+            j.line(T_of(Rz, pk(a1_)), f"carry the {side} crank half a turn, in - down - out (0.4 N m, overflow_bin.md)" if k == 1 else f"{side} crank: half a turn",
+                   allow=alk, step_mm=1.0,
+                   state_fn=lambda s, a0_=a0_, a1_=a1_, grp_=grp_, sg_=sg_: ({grp_: sg_ * (a0_ + (a1_ - a0_) * s)}, None),
+                   force=(-sg_ * 26.0 * math.sin(math.radians(a1_)), 0.0, -26.0 * math.cos(math.radians(a1_))))
+        j.grip(K["grip_d"] + 10.0, "let go", allow=alk)
+        j.line(T_of(Rz, pk(180.0) - 60.0 * av), "back off", allow=alk, fine=False)
+    # the lobes are down: the bin settles 3 mm off its O-ring onto the lobes' low sides (each turn really lowers its own side; drawn as one move)
+    j.machine("the bin settles 3 mm off its O-ring onto the lobes' low sides", 1.0,
               state_fn=lambda s: ({"bincam": -B["lift"] * s, "bin": B["lift"] * s}, None), n=3, allow=frozenset())
     j.sc.set_state(j.state, j.ov)
     pg, web, (zb0, zb1) = grip_block(cell, fin)
@@ -984,19 +997,20 @@ def job_overflow(cell: Cell, arm_x=100.0, lift=60.0, roll=0.0, tilt=0.0, **kw):
     R = R_of(a, (1, 0, 0)) @ C.rot((0, 0, 1), roll)
     al = allow_of(*held)
     j.note = f"grip block web {web:.1f} mm at ({pg[0]:.1f}, {pg[1]:.1f}, {pg[2]:.1f}), z {zb0:.0f}..{zb1:.0f}"
-    # open only 10 mm wider than the web: the right finger passes 4 mm inside the front-right leg
-    j.goto(T_of(R, pg - a * 110), "to the bin's grip block, under the chamber's front edge", close=j.arm.close_for_gap(web + 10.0),
+    # open only 6 mm wider than the web: the right fingertip passes 5 mm inside the front-right leg
+    j.goto(T_of(R, pg - a * 110), "to the bin's grip block, under the chamber's front edge", close=j.arm.close_for_gap(web + 6.0),
            then=[(T_of(R, pg), al, None)])
-    j.line(T_of(R, pg), "in level round the block's web, under the two handles", allow=al)
+    j.line(T_of(R, pg), "in level round the block's web, under the two cranks", allow=al)
     j.grip(web + 0.3, f"close on the {web:.0f} mm web, between the flanges", allow=al)
     j.attach(held, "overflow bin + grip fin")
-    # the bin's own fixtures while it slides: the shafts and lobes its rails lie on, the turned-down handles the rails pass over
-    fixtures = allow_of(*shafts, *lobes, *cell.names("Overflow bin cam handle"), *cell.names("Overflow-bin present"), kind="held")
+    # the bin's own fixtures while it slides: the shafts and lobes its rails lie on, the turned-out cranks the rails pass over
+    fixtures = allow_of(*shafts, *lobes, *cranks, *cell.names("Overflow bin shaft retaining"),
+                        *cell.names("Overflow-bin present"), kind="held")
     bb = np.array([cell.sc.machine[n][0].box() for n in held])
     y_back = float(bb[:, 1, 1].max())
     kn = cell.sc.machine[cell.name("Door hinge knuckles")][0].box()
     L = float(y_back - kn[0][1] + 10.0)
-    j.line(j.moved((0, -L, 0)), f"straight out {L:.0f} mm on the two shafts, under the floor's front edge and the hinge knuckles", allow=al | fixtures,
+    j.line(j.moved((0, -L, 0)), f"straight out {L:.0f} mm over the two shafts, under the floor's front edge and the hinge knuckles", allow=al | fixtures,
            step_mm=3.0, force=(0, -3.0, 0))
     j.line(j.moved((0, 0, lift)), f"lift {lift:.0f} mm, the bin in front of the hinge knuckles", allow=al, step_mm=3.0)
     out = float(y_back - L - (-265.0)) + 30.0             # until the bin's back end is 30 mm in front of the guard's front face
@@ -1151,7 +1165,9 @@ VARIANTS["chamber_door_close"] = [dict(arm_x=x, tilt=t) for t in (-45.0, -30.0, 
 VARIANTS["plate_bayonet"] = [dict(arm_x=x) for x in (450.0, -450.0, 300.0, -300.0, 600.0)]
 VARIANTS["plate_drawbar"] = [dict(arm_x=x) for x in (450.0, -450.0, 300.0, -300.0, 600.0)]
 # the bin's grip block is 96 mm right of the module's and 52 mm further back; the handles are at x 81 and 122
-VARIANTS["overflow_bin"] = [dict(arm_x=x, roll=r) for r in (0.0, 180.0) for x in (400.0, 300.0, 450.0, 350.0, 500.0, 200.0, 100.0)]
+# the cart left of the opening: from the right (arm_x 300 to 450) the forearm's wrist end is where the open guard door's handle is
+# while the gripper is on the bin's grip block (2026-12-06)
+VARIANTS["overflow_bin"] = [dict(arm_x=x, roll=r) for r in (0.0, 180.0) for x in (-200.0, -300.0, -150.0, -250.0, -400.0, 400.0, 300.0)]
 
 JOBS = {
     "guard_door": job_guard_door,
@@ -1321,7 +1337,7 @@ LABEL = {"guard_door": "Guard door open (515 mm)", "guard_door_close": "Guard do
          "chamber_door_close": "Chamber door close by the robot", "chamber_door_powered": "Chamber door close by its actuator", "plate_drawbar": "Plate out, drawbar", "plate_bayonet": "Plate out, bayonet",
          "drawer": "Cover-slide drawer out (whole drawer)", "reservoir": "Reservoir off the dock and out", "blade_cartridge": "Blade cartridge out",
          "brush_cartridge": "Brush cartridge out (27 mm pull)",
-         "module_swap": "Build module out", "overflow_bin": "Overflow bin out (two cam handles half a turn, slide out on the shafts)",
+         "module_swap": "Build module out", "overflow_bin": "Overflow bin out (the right crank and the left crank half a turn each, slide out over the shafts)",
          "vacuum_clean": "Chamber vacuum (front band + 3 lanes)",
          "liner_right": "Right side liner (slotted, own part)", "liner_left": "Left side liner (slotted, own part)"}
 

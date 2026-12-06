@@ -611,6 +611,16 @@ def add_joints(h, parts, add, module="M50"):
     cut_parts(parts, "Overflow-bin sensor bracket", [hole(p, n, -0.01, 6.01, CLEAR[4]) for p, n in items])
     cut_parts(parts, "Chamber legs", [hole(p, n, 5.99, 12.0, 4.0) for p, n in items])
     add_fasteners(h, add, "jar_sensor", "Bin-sensor bracket screws, M4 x 10 316, into the front-right leg", pn410, items, 4, "A1", explode=(120, 0, 0))
+    # the right cam shaft's front support: 2 x M4 x 12 from the front into the front-right leg's front face (6 mm of thread; the
+    # leg's Ø11 bore starts 12.5 mm behind that face)
+    _KEY[0] = "bin_front_support"
+    yf_ = h.LEG_BOXES[2][2] - B_["front_plate"]["t"]
+    items = [((h.LEG_BOXES[2][0] + 9.0, yf_, B_["shaft_z"] + dz), (0.0, 1.0, 0.0)) for dz in (-3.5, 9.5)]
+    cut_parts(parts, "Overflow bin shaft front support", [hole(p, n, -0.01, 6.01, CLEAR[4]) for p, n in items])
+    cut_parts(parts, "Chamber legs", [hole(p, n, 5.99, 14.0, 4.0) for p, n in items])
+    add_fasteners(h, add, "bin_front_support", "Bin-shaft front support screws, M4 x 12 316, into the front-right leg", pn412, items, 4, "M4", explode=(0, -120, 0))
+    JOINT_NOTES["bin_front_support"] = ("A 6 mm 6061 plate on the front-right leg's front face, two M4 from the front: it carries the side load of the right "
+                                        "cam shaft's crank 43 mm behind the grip (powder-recovery.md).")
     # ---------------- 11c. zero-point posts: an M6 x 9 insert in the floor for each post's stud (round 6, hot-swap.md §3.2a) ----------------
     _KEY[0] = "zp_posts"
     zp = [((x, y, zf), Z) for side in ("right", "left") for x, y in h.NSE["posts"][side]]
