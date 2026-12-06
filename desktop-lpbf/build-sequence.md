@@ -13,7 +13,7 @@ with the M50 module and reservoir M) into [`cad/img/sequence/`](cad/img/sequence
   fixed; the next two sections), the whole run in one video at 1920 × 1080 (4 min 10 s, 27.1 MB), a copy of the 4K render. Download it to play it: GitHub plays videos inline only
   when they are uploaded as comment attachments. **The 4K render is on the lab's YouTube channel at
   [youtu.be/O9lfApf5Cu4](https://youtu.be/O9lfApf5Cu4)** (version 5, uploaded 2026-12-06, public, subscribers not
-  notified, 11 chapters); version 5.1 went up the same day, unlisted (a fix to
+  notified, 11 chapters); version 5.1 is at [youtu.be/S6jE4YJtS8E](https://youtu.be/S6jE4YJtS8E) (the same day, unlisted: a fix to
   chapter 1). Earlier versions, with their privacy as read on 2026-12-06:
   version 4 (2026-11-30, 4K, for a talk, public) at [youtu.be/X_4BOucR8GU](https://youtu.be/X_4BOucR8GU), with a 1080p copy in
   [`build-v4-1080p.mp4`](cad/img/sequence/build-v4-1080p.mp4) (19.3 MB) as an offline backup; version 3.1 (b621d4f: version
@@ -23,8 +23,8 @@ with the M50 module and reservoir M) into [`cad/img/sequence/`](cad/img/sequence
   59df6d6, re-rendered with the real fasteners, at [youtu.be/ZGwjNoBWEmw](https://youtu.be/ZGwjNoBWEmw) (version 1, 2026-11-19, public);
 - [`build-sheet.png`](cad/img/sequence/build-sheet.png): three key frames from each chapter (version 5.1).
 
-**Version 5.1, 2026-12-06: chapter 1's labels and stock caption fixed**
-(on YouTube unlisted, as a partial change; version 5 stays public). In version 5's overview of what arrives, "Frames" sat on "Seals
+**Version 5.1, 2026-12-06: chapter 1's labels and stock caption fixed: [youtu.be/S6jE4YJtS8E](https://youtu.be/S6jE4YJtS8E)**
+(unlisted, as a partial change, subscribers not notified; version 5 stays public). In version 5's overview of what arrives, "Frames" sat on "Seals
 and fasteners", "Laser and optics" ran into the electronics label, and the rack units at the front of the electronics zone
 hid part of both. [`render_build.py`](cad/render_build.py) now places each zone's label from a table (`KIT_LABEL_AT`):
 
