@@ -587,14 +587,16 @@ def shop_timeline():
 ASM = dict(place_s=30.0, insert_mm_s=10.0, screw_s=15.0, screw_setup_s=20.0, tool_change_s=15.0, seal_s=90.0, flip_s=30.0,
            dual_s=60.0, rotate_s=20.0, machine_s=10.0)
 # person steps (minutes, estimate): by step id; failed robot steps fall back to a person at these minutes
+# (2026-12-06: C00, the funnel on the bench, and F08, the jar's KF-40 clamp, are gone with them; C15b is the bin's sensor;
+# C15e and F07 are new, at commit.PERSON_MIN's 10 min each)
 PERSON_MIN = {
     "M09": (10, "felt strip and split PTFE scraper wrapped into the head's groove"),
-    "C00": (10, "overflow funnel on the bench: O-ring, block and four M4 screws"),
     "C02": (5, "dowel and diamond pin pressed in with an arbor press (1,644 N; the arm pushes 149 N)"),
     "C09e": (5, "M5 push-in elbows and a temporary release-air line"),
-    "C15b": (5, "overflow-jar sensor and its bracket on the bench"),
+    "C15b": (5, "overflow-bin sensor on its bracket, onto the front-right leg on the bench"),
+    "C15e": (10, "two bin cam shafts in from the chamber's front, the four lobes set-screwed on as they go, E-clips"),
     "F06b": (10, "release-air tube routed from the valve to both zero-point modules"),
-    "F08": (1, "KF-40 toggle clamp round the jar's flange"),
+    "F07": (10, "bin brackets shimmed: a feeler gauge under the bin's flange at each bracket, 0.05-0.15 mm"),
     "F12": (10, "through-beam fibre heads threaded into the side walls"),
     "F49": (10, "pressure transducer and relief valve into their SAE-4 ports, with a wrench"),
     "F53": (10, "f-theta lens threaded into its ring over the shim stack (strap wrench)"),

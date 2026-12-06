@@ -228,7 +228,7 @@ def reconcile():
     return [
         dict(source="hours.csv (hours.py as committed)", parts=t["parts"], hours=f"{t['total_h_4th']} (4th axis) / {t['total_h_3axis']} (3-axis)",
              cam=t["cam_h"], setups=f"{t['setup_h_4th']} / {t['setup_h_3axis']}", cutting=t["run_h"], other=f"deburr + inspect {t['deburr_inspect_h']}",
-             why="this note's basis (round 6, 2026-11-25: 57 parts, 287.3 / 302.3 h)"),
+             why="this note's basis: hours.json as it is now (round 6's, 2026-11-25, was 57 parts, 287.3 / 302.3 h)"),
         dict(source="machining.md 48-part table (2026-11-20)", parts=48, hours="250 / 264", cam=116, setups="85 / 99", cutting=28,
              other="deburr + inspect 21",
              why="nine fewer parts: zero-point posts, plates and arms, the overflow jar's grip fin, draw-latch brackets, sensor brackets "
