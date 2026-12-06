@@ -9,18 +9,36 @@ with the M50 module and reservoir M) into [`cad/img/sequence/`](cad/img/sequence
 
 - one GIF per chapter (the long ones split into parts of ≤ 200 frames, 720 px wide, 9 frames/s; since version 5 cut
   from the 4K chapter files with ffmpeg's palettegen and paletteuse);
-- [`build.mp4`](cad/img/sequence/build.mp4): **version 5** (2026-12-06, the next section), the whole run in one video at
-  1920 × 1080 (4 min 10 s, 27.2 MB), a copy of the 4K render. Download it to play it: GitHub plays videos inline only
+- [`build.mp4`](cad/img/sequence/build.mp4): **version 5.1** (2026-12-06: version 5 with chapter 1's labels and stock caption
+  fixed; the next two sections), the whole run in one video at 1920 × 1080 (4 min 10 s, 27.1 MB), a copy of the 4K render. Download it to play it: GitHub plays videos inline only
   when they are uploaded as comment attachments. **The 4K render is on the lab's YouTube channel at
   [youtu.be/O9lfApf5Cu4](https://youtu.be/O9lfApf5Cu4)** (version 5, uploaded 2026-12-06, public, subscribers not
-  notified, 11 chapters). Earlier versions, with their privacy as read on 2026-12-06:
+  notified, 11 chapters); version 5.1 went up the same day, unlisted (a fix to
+  chapter 1). Earlier versions, with their privacy as read on 2026-12-06:
   version 4 (2026-11-30, 4K, for a talk, public) at [youtu.be/X_4BOucR8GU](https://youtu.be/X_4BOucR8GU), with a 1080p copy in
   [`build-v4-1080p.mp4`](cad/img/sequence/build-v4-1080p.mp4) (19.3 MB) as an offline backup; version 3.1 (b621d4f: version
   3 with the MakeHuman person in the kit and tray chapters, 880 × 540) at [youtu.be/lZLwp2oRw0w](https://youtu.be/lZLwp2oRw0w)
   (2026-11-27, unlisted); version 3 (a979f31, 11 chapters) at [youtu.be/54KqThbeVOg](https://youtu.be/54KqThbeVOg)
   (2026-11-25, public); 2f9ae4a at [youtu.be/13vLrdFv0to](https://youtu.be/13vLrdFv0to) (version 2, 2026-11-22, public), and
   59df6d6, re-rendered with the real fasteners, at [youtu.be/ZGwjNoBWEmw](https://youtu.be/ZGwjNoBWEmw) (version 1, 2026-11-19, public);
-- [`build-sheet.png`](cad/img/sequence/build-sheet.png): three key frames from each chapter (version 5).
+- [`build-sheet.png`](cad/img/sequence/build-sheet.png): three key frames from each chapter (version 5.1).
+
+**Version 5.1, 2026-12-06: chapter 1's labels and stock caption fixed**
+(on YouTube unlisted, as a partial change; version 5 stays public). In version 5's overview of what arrives, "Frames" sat on "Seals
+and fasteners", "Laser and optics" ran into the electronics label, and the rack units at the front of the electronics zone
+hid part of both. [`render_build.py`](cad/render_build.py) now places each zone's label from a table (`KIT_LABEL_AT`):
+
+- the vacuum and gas label goes behind its zone;
+- "Laser and optics" takes two lines that end before the rack, and the electronics label sits a line lower, below it;
+- the stock label starts past the steel rule's "0 10 cm", and the motion, frame and seal labels stand clear of their parts;
+- the rows of zones are 760 mm apart (260 before), and the frames come before the seals.
+
+The stock caption now lists every stock material: 6061-T6 and MIC-6 plate and bar; 316L bar, tube and plate; 17-4 PH, 303
+and 416 bar; Macor and acetal rod. Only the kit chapter was rendered again (6.6 min at 4K); the other chapter files are
+version 5's, joined with `--concat-only` and made into the committed files with `--post`. The chapter times are
+unchanged. The labels were placed from 1080p stills of the overview before the 4K render. The committed `build.mp4` (27.1 MB,
+CRF 21), `1-kit.gif`, `build-sheet.png`, `build-v5-sheet.jpg` and `build-v5-captions.json` are now 5.1's; the other 13 GIFs
+came out byte for byte the same.
 
 **Version 5, 2026-12-06: the monitoring hardware, the overflow bin, the door balance, and two new chapters (between
 alloys; the powder step, proposed): [youtu.be/O9lfApf5Cu4](https://youtu.be/O9lfApf5Cu4)** (public, subscribers not
@@ -29,8 +47,8 @@ notified; versions 1 to 4 left as they are). Rendered at 4K from the same build 
 [the request for a version 5](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7453471265)
 ([reply](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7453477419)). The 4K file
 is 3840 × 2160 at 18 frames/s: 4 min 10 s, 4,508 frames, 177.8 MB (H.264, CRF 14). It isn't committed, since GitHub
-refuses files over 100 MB; the committed [`build.mp4`](cad/img/sequence/build.mp4) is its 1920 × 1080 copy (27.2 MB, CRF
-21) and the chapter GIFs are cut from the 4K chapter files. Contact sheet, one frame every 5 s:
+refuses files over 100 MB; the committed [`build.mp4`](cad/img/sequence/build.mp4) was its 1920 × 1080 copy (27.2 MB, CRF
+21) until version 5.1, and the chapter GIFs are cut from the 4K chapter files. Contact sheet, one frame every 5 s:
 [`build-v5-sheet.jpg`](cad/img/sequence/build-v5-sheet.jpg); caption log:
 [`build-v5-captions.json`](cad/img/sequence/build-v5-captions.json). Like every version, it is a design study: nothing in
 it has been built.
@@ -117,9 +135,8 @@ it has been built.
 - **Not done:**
   - **No narration.** [`decisions.md`](decisions.md) item 21, still open, recommends adding it in version 5. The open
     decisions are Sterling's, so this version has captions only.
-  - **The kit chapter** wasn't re-rendered after the check: in its overview the "Frames" label sits against "Seals and
-    fasteners" and the rack units hide part of "Electronics, heaters and sensors"; its stock caption still leaves out the
-    17-4 PH bar (the bin's shafts, lobes and cranks) and the 416 rod.
+  - **The kit chapter's labels and stock caption** were left as they were in version 5. They are fixed in version 5.1
+    (above).
   - **The robot isn't drawn** in chapter 6: the cartridges, cranks and bin move on their own, and the captions say who
     turns the cranks, the lever and the liner.
   - **Chapter 7's glovebox, airlock, sieve stack, jars, balance, funnel and can** are boxes and cylinders sized from
@@ -266,7 +283,7 @@ like 5-axis work, and the assembly ignored space and collisions. The scale wasn'
 
 | Chapter | GIF | What it shows |
 |---|---|---|
-| 1. What arrives | [`1-kit.gif`](cad/img/sequence/1-kit.gif) | Every part laid out by kind, then a closer look at each kind: stock for the 80 machined parts (6061-T6 and MIC-6 plate and bar, 316 and 17-4 PH bar, tube and plate, Macor rod, 416 rod), sheet for the 30 cut, bent and welded parts, the 206 bought parts (motion, vacuum and gas, laser and optics, electronics, heaters, sensors and cameras, seals, frames) and the 49 McMaster fastener lines. Since version 5 this includes the monitoring hardware and the brush cartridge. Hoses, lines and the fiber are shown as coils |
+| 1. What arrives | [`1-kit.gif`](cad/img/sequence/1-kit.gif) | Every part laid out by kind, then a closer look at each kind: stock for the 80 machined parts (6061-T6 and MIC-6 plate and bar; 316L bar, tube and plate; 17-4 PH, 303 and 416 bar; Macor and acetal rod), sheet for the 30 cut, bent and welded parts, the 206 bought parts (motion, vacuum and gas, laser and optics, electronics, heaters, sensors and cameras, seals, frames) and the 49 McMaster fastener lines. Since version 5 this includes the monitoring hardware and the brush cartridge. Hoses, lines and the fiber are shown as coils |
 | 2. Machining | [`2-machining-a.gif`](cad/img/sequence/2-machining-a.gif), [`-b`](cad/img/sequence/2-machining-b.gif), [`-c`](cad/img/sequence/2-machining-c.gif) | The chamber's through-frame from a 12.5 × 9 × 5.5 in. 6061-T651 blank: the core waterjetted out as one slug, bottom-up and top-up setups on the VF-4, then the four walls on an HRT210 4th axis (door opening; Ø18 bores and through-beams; inlet slot, argon port, plenum and rail holes; KF-25 bore, vacuum and bearing-cap inserts, O₂ port; since version 5 the left wall's monitoring port and the back wall's light window). The floor plate from 1 in. plate in two setups (since version 5 with the overflow bin's bracket insert holes). The M50 module body: spigot turned from 4 in. 316 bar, flange and bottom collar waterjet-cut from 1/2 in. 316 plate, cylinder bored from 2-1/4 × 1/4 in. 316 tube, stacked, TIG-welded and honed to Ø50.80 H7. Heater block, build plate and piston head turned from 2-1/4 in. 6061 bar, then drilled and milled. Then every other machined and sheet part as one batch |
 | 3. Build module | [`3-module-a.gif`](cad/img/sequence/3-module-a.gif), [`-b`](cad/img/sequence/3-module-b.gif) | Heater block; 3 cartridge heaters and 3 thermocouples slide in from below (no thermal cutoff since 2026-11-23); three M3 helical inserts in the block; Macor standoff rings with the radiation shields between them; piston head; disc springs; M3 × 25 screws up through the head's slotted counterbores into the block; bore seal stretched into its groove; hollow rod and its two set screws; PTFE rim wiper; the plate dropped onto its bayonet and turned 60° to lock; the welded body; the gland plate and its face O-ring bolted to the welded collar (6 × M4) and the handle under it, with its grip block for the robot; the spigot O-ring; the whole stack lowered into the bore from the top, with the rod passing down through the gland; the rod end (a 316L block with seven weld-in feedthroughs), the striker on three flat-head screws, and the zero-point arms with their clamping pins under the flange's ears (round 6); since version 5 the monitoring AE path (waveguide up the rod, spring-loaded cartridge with the PICO sensor, feedthrough) |
 | 4. Process module | [`4-process-a.gif`](cad/img/sequence/4-process-a.gif), [`-b`](cad/img/sequence/4-process-b.gif), [`-c`](cad/img/sequence/4-process-c.gif), [`-d`](cad/img/sequence/4-process-d.gif) | Base plate on four 5537T983 leveling mounts (their M8 stems thread into it); legs (2 × M6 each from below); the floor plate with its inserts and dowels, one M6 up each leg's bore, its O-ring cord, the frame over its pad onto the dowels, 18 M4 floor screws from below; the outlet plenum, dowel pins and the module-present sensor; the overflow bin (version 5): four cam brackets on 8 × M4 into the floor's inserts, the right shaft's front support and the bin-present sensor on the front-right leg, the two cam shafts with their lobes and cranks slid in, the bin in over them and the cranks' half turn that clamps it; the AE preamplifier; the two zero-point clamps on their plates and posts, with the release valve and air line; liners, LED bar, inlet plenum and ports, then the monitoring parts on the left wall (cover slide, clip and purge channel; viewport window and clamp ring; the purge tube with its fitting, stop bracket, lever and needle valve) and on the back wall (light window and the 850 nm LED); recoater rail on 5 × M4 × 16, carriage, ball screw, feedthrough, bearings, sensors and servo, blade holder and blade (2 × M3 × 8); the Z stage under the floor (4 counterbored M5 × 12) with its sensors; the M50 module brought in along its swap path and up into the floor port, its pins into the open zero-point clamps, which lock when the air goes off, then the Z arm rises so its magnet takes the striker; gas knife, dose chute, lid O-ring; the lid and its 20 M5 screws in a star pattern; window flange (6 × M4), O-ring, window and ring (6 × M3); cover-slide drawer and its latches; dosing base (4 × M4), the reservoir sliding in on its dovetail; camera and gauges, then the monitoring lid camera in its boss; hinge knuckles and latch strikes, the door balance (springs, covers, the right housing and friction facings, the door drive's bracket and spring seat), the door brought in open and swung shut; optics posts and bridge; galvo on its riser plate, PB2 and the lid camera's Raspberry Pi on the bridge, the f-theta lens threaded up into the galvo, the calibration power head on the plate; beam tube, shutter, collimator, fiber, the coaxial dichroic and fold mirror, then the monitoring coaxial cage and the side high-speed camera; the laser guard; the guard's light traps, filter, fans and camera hood, and its cable bulkhead |

@@ -7,7 +7,7 @@
    "t": 0.0,
    "s": 0.44,
    "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
-   "sub": "Stock to machine: 6061-T6 and MIC-6 plate and bar, 316 bar, tube and plate, Macor rod"
+   "sub": "Stock to machine: 6061-T6 and MIC-6 plate and bar; 316L bar, tube and plate; 17-4 PH, 303 and 416 bar; Macor and acetal rod"
   },
   {
    "t": 0.44,
@@ -43,13 +43,13 @@
    "t": 2.67,
    "s": 0.44,
    "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
-   "sub": "Seals and fasteners: FKM O-rings and cord, felt and PTFE seals, and the McMaster screws, inserts and pins, by part number"
+   "sub": "Frames: 12U rack, T-slot guard frame, leveling mounts"
   },
   {
    "t": 3.11,
    "s": 0.44,
    "title": "1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
-   "sub": "Frames: 12U rack, T-slot guard frame, leveling mounts"
+   "sub": "Seals and fasteners: FKM O-rings and cord, felt and PTFE seals, and the McMaster screws, inserts and pins, by part number"
   },
   {
    "t": 3.56,
@@ -61,7 +61,7 @@
    "t": 6.67,
    "s": 1.94,
    "title": "1  What arrives: stock to machine",
-   "sub": "6061-T6 and MIC-6 plate and bar, 316 bar, tube and plate, Macor rod"
+   "sub": "6061-T6 and MIC-6 plate and bar; 316L bar, tube and plate; 17-4 PH, 303 and 416 bar; Macor and acetal rod"
   },
   {
    "t": 8.61,
@@ -96,14 +96,14 @@
   {
    "t": 16.39,
    "s": 1.56,
-   "title": "1  What arrives: seals and fasteners",
-   "sub": "FKM O-rings and cord, felt and PTFE seals, and the McMaster screws, inserts and pins, by part number"
+   "title": "1  What arrives: frames",
+   "sub": "12U rack, T-slot guard frame, leveling mounts"
   },
   {
    "t": 17.94,
    "s": 2.28,
-   "title": "1  What arrives: frames",
-   "sub": "12U rack, T-slot guard frame, leveling mounts"
+   "title": "1  What arrives: seals and fasteners",
+   "sub": "FKM O-rings and cord, felt and PTFE seals, and the McMaster screws, inserts and pins, by part number"
   },
   {
    "t": 20.22,

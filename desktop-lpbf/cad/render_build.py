@@ -753,15 +753,26 @@ def machine_op(st, key, before, after, axis, tool, frames, color, caption, sub, 
 
 # ------------------------------------------------------------------ chapter 1: what arrives
 CATS = [
-    ("stock", "Stock to machine: 6061-T6 and MIC-6 plate and bar, 316 bar, tube and plate, Macor rod"),
+    ("stock", "Stock to machine: 6061-T6 and MIC-6 plate and bar; 316L bar, tube and plate; 17-4 PH, 303 and 416 bar; Macor and acetal rod"),
     ("sheet", "Sheet to cut, bend and TIG-weld: 304 / 316L sheet and shim, 5052 guard panels"),
     ("motion", "Motion: rails, ball screws, servos, stepper, Z actuator, magnet, hinges, latches"),
     ("gas", "Vacuum and gas: KF fittings, clamps, valves, hoses, pump, blower, filter, O2 / dew point, argon"),
     ("optics", "Laser and optics: 500 W fiber laser, galvo, f-theta lens, collimator, shutter, windows, fiber"),
     ("elec", "Electronics, heaters and sensors: UPS, PC, DIN drawer, cartridges, thermocouples, sensors, camera"),
-    ("seal", "Seals and fasteners: FKM O-rings and cord, felt and PTFE seals, and the McMaster screws, inserts and pins, by part number"),
     ("frame", "Frames: {rack_u}U rack, T-slot guard frame, leveling mounts"),     # main() fills in the model's rack height
+    ("seal", "Seals and fasteners: FKM O-rings and cord, felt and PTFE seals, and the McMaster screws, inserts and pins, by part number"),
 ]
+# where each zone's label sits on the floor (mm: x from the zone's left edge, y toward the back from its front edge, or from its
+# back edge for "back"). Labels are wider than the narrow zones and the rows run downhill to the right in the overview: in
+# version 5 "Frames" sat on "Seals and fasteners", "Laser and optics" ran into the electronics label, and the rack units at the
+# front of the electronics zone hid both. So the vacuum and gas label goes behind its zone, the optics' takes two lines that
+# end before the rack, the electronics' sits a line lower, below the rack, the frames', motion's and seals' stand clear of their
+# parts, and the stock's starts past the steel rule's "0 10 cm".
+KIT_LABEL_AT = {"stock": (700.0, -110.0, "front"), "motion": (0.0, -400.0, "front"), "gas": (0.0, 140.0, "back"),
+                "optics": (-120.0, -110.0, "front"), "elec": (0.0, -330.0, "front"), "seal": (0.0, -250.0, "front"),
+                "frame": (0.0, -400.0, "front")}
+KIT_FLOOR_LABEL = {"optics": "Laser and\noptics"}
+KIT_ROW_GAP = 760.0          # between rows of zones (version 5: 260, no room for labels in front of a row)
 
 
 def rack_units(parts):
@@ -867,7 +878,7 @@ def kit_layout(st, z0=0.0):
     rowh = 0.0
     for z in zones:
         if X > 0 and X + z["w"] > 5600.0:
-            X, Y = 0.0, Y + rowh + 260.0
+            X, Y = 0.0, Y + rowh + KIT_ROW_GAP
             rowh = 0.0
         z["at"] = (X, Y)
         X += z["w"] + 260.0
@@ -886,7 +897,8 @@ def kit_layout(st, z0=0.0):
             it["off"] = d
             if it["what"] == "part":
                 offs[it["i"]] = T(d)
-        labels.append(((zx, zy - 60.0, z0 + 5.0), z["title"].split(":")[0]))
+        lx, ly, edge = KIT_LABEL_AT.get(z["c"], (0.0, -110.0, "front"))
+        labels.append(((zx + lx, zy + ly + (z["h"] if edge == "back" else 0.0), z0 + 5.0), KIT_FLOOR_LABEL.get(z["c"], z["title"].split(":")[0])))
         z["centre"] = (zx + z["w"] / 2, zy + z["h"] / 2, z0)
     return zones, offs, labels, (total_w, total_h)
 
