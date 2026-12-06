@@ -19,13 +19,14 @@
 > ([`ops_item16_purge.md`](analysis/out/robot/ops_item16_purge.md)). The fold's run failed it in all 7 MiR positions: the left-wall
 > purge tube ran through the liner's Ø5 hole, so the liner couldn't make its first 4 mm move off the wall. The tube is now straight
 > and is pulled 10 mm out from outside first ([`operations.md`](operations.md), "Item 16").
-> - **A person pulls it, not the robot** (hand steps M3.6–M3.7, about a minute, by a knob in front of the chamber's left side),
->   and pushes it back to its stop once the liners are back in (M3.12).
+> - **A person pulls it, not the robot** (hand steps M3.6–M3.7, about a minute, by a lever whose knob is in front of the chamber's
+>   left side; until 2026-12-06 a rod brazed to the valve, which would have bent the tube, `purge_pull.md`), and pushes it back to
+>   its stop once the liners are back in (M3.12).
 >   Operation M3 needs a person anyway: the four back liner pieces have no robot tab, and the passivation and cleaning are hand
 >   work. A robot job for the knob was not tried.
-> - **What the job does now:** `job_liner` starts with the tube, its valve, rod and knob 10 mm out, and the liner carries the slide,
->   its clip and the purge channel on the clip.
-> - **Result on M50** (re-run on the merged model, with item 11's door balance: the same): pass from x −450, 0 bad frames out of
+> - **What the job does now:** `job_liner` starts with the tube and its valve 10 mm out and the lever turned to match (its knob
+>   29 mm to the right), and the liner carries the slide, its clip and the purge channel on the clip.
+> - **Result on M50** (re-run on the merged model, with item 11's door balance, and again with the lever: the same each time): pass from x −450, 0 bad frames out of
 >   422, 1.6 mm closest (the liner over the open chamber door), 33.6 % elbow, 24.6 s robot time, 0.087 kg held. Without the
 >   monitoring hardware the job gives the same frames, clearance and time (0.073 kg held; [`ops_items11_16.md`](analysis/out/robot/ops_items11_16.md),
 >   the same as the fold's `ops_fold.md`).
@@ -33,7 +34,8 @@
 >   Against the fold's runs with the monitoring hardware, three changed: the left liner now passes; the cover-slide drawer's planned
 >   path changed again, 1.8 mm at its closest (the fold's: 0.6 mm; without the monitoring hardware: 1.8 mm); and `chamber_door_open`
 >   takes 13.6 s against 15.0 (item 11). The other 19 give the same frames, clearance, torque and time. The knob and rod in front
->   of the chamber's left side, and the door balance, are in none of the jobs' closest pairs.
+>   of the chamber's left side, and the door balance, are in none of the jobs' closest pairs. **Re-run with the lever that replaced
+>   the rod (2026-12-06):** all 22 pass with the same frames, clearance, torque and time, and the lever is in no job's closest pair.
 
 > **Update 2026-11-25 (round 6): the liner, reservoir and blade-cartridge jobs have run, and all four pass on M50** (section "Round 6"
 > below, [`ops_r6.md`](analysis/out/robot/ops_r6.md)). On the first run only the reservoir passed.
@@ -194,8 +196,8 @@ Not in the table:
   and out through the door, with the recoater at the other end of its stroke. The same path passes as hand operation M3 (tightest
   0.36 mm). Round 6 ran them: they failed on the round-5 tab and pass on the hanger tab (section "Round 6"). **With the monitoring
   hardware fitted (2026-12-05, decisions.md item 16), the left liner has a step before and after it:** a person withdraws the LW
-  purge tube 10 mm by its knob before `liner_left` starts (hand steps M3.6–M3.7), and pushes it back to its stop once the liners
-  are back in (M3.12). `job_liner` starts with the tube out; the robot doesn't touch the knob. The reservoir job grips
+  purge tube 10 mm by its lever's knob before `liner_left` starts (hand steps M3.6–M3.7), and pushes it back to its stop once the
+  liners are back in (M3.12). `job_liner` starts with the tube out and the lever turned; the robot doesn't touch the knob. The reservoir job grips
   the pull tab at y −84, and the blade job lets the holder slide off its two dowels and plungers; both pass (round 6).
 - **The build module's force column** gives the removal (106 N down: the spigot O-ring's 132 N less the module's 26 N) and the
   insertion (158 N up). Since round 4 the job passes, and both forces are over the 100 N force mode (round 4, still open).

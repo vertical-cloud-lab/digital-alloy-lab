@@ -161,16 +161,24 @@
  ],
  "lever": {
   "a_mm": 31.0,
+  "a_end_mm": 31.4,
   "b_mm": 90.0,
   "h_mm": 12.0,
   "knob_travel_mm": 29.0,
   "sweep_deg": 18.6,
-  "knob_force_N": 11.1,
-  "pivot_load_N": 43.4,
+  "knob_force_N": 11.3,
+  "pivot_load_N": 43.6,
   "tube_sigma_MPa": 136.0,
   "tube_SF": 1.51,
   "friction_gain_dry": 1.34,
-  "fork_y_slip_mm": 0.41
+  "fork_y_slip_mm": 0.41,
+  "long_arm_MPa": 20.0,
+  "short_arm_MPa": 10.0,
+  "tine_MPa": 23.0,
+  "pin_MPa": 28.0
  },
- "verdict": "fails: the tube yields at a smaller pull than the seal needs"
+ "verdict": {
+  "rod_2026_12_05": "fails: the tube yields at a smaller pull than the seal needs",
+  "lever_2026_12_06": "passes"
+ }
 }

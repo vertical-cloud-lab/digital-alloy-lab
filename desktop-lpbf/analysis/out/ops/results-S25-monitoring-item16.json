@@ -283,7 +283,7 @@
     {
      "id": "M3.6",
      "op": "M3",
-     "step": "Fingers on the LW purge tube's knob, in front of the chamber's left side",
+     "step": "Fingers on the LW purge lever's knob, in front of the chamber's left side",
      "do": "reach",
      "minutes": 1,
      "note": "",
@@ -293,7 +293,7 @@
     {
      "id": "M3.7",
      "op": "M3",
-     "step": "Withdraw the LW purge tube: the knob pulled 10 mm to the left (-x); the tube slides in the fitting's O-ring seal, its valve, rod and knob with it, its sleeve out along the stop bracket's slot; the tube's end is then 4.9 mm inside the wall, clear of the left liner's hole (the tube stays in the scene there for the left liner's check)",
+     "step": "Withdraw the LW purge tube: the lever's knob pushed 29 mm to the right, so the lever turns 18 deg on its pin and its fork draws the tube 10 mm to the left (-x); the tube slides in the fitting's O-ring seal, its valve with it, its sleeve out along the stop bracket's slot; the tube's end is then 4.9 mm inside the wall, clear of the left liner's hole (the tube stays in the scene there for the left liner's check). The lever is not an obstacle here, since its fork moves with the sleeve; its own swing is checked by a sweep (decisions.md item 16)",
      "do": "remove",
      "minutes": 1,
      "note": "",
@@ -347,7 +347,7 @@
     {
      "id": "M3.12",
      "op": "M3",
-     "step": "Liners back in (A2's ways in: these ways out, reversed); then the LW purge tube pushed back in by its knob until its sleeve stops in the slot's closed end. The way in is M3.7's path reversed, which M3.7 checked with the left liner in place",
+     "step": "Liners back in (A2's ways in: these ways out, reversed); then the LW purge lever's knob pulled back to the left until the tube's sleeve stops in the slot's closed end. The way in is M3.7's path reversed, which M3.7 checked with the left liner in place",
      "do": "note",
      "minutes": 3,
      "note": "",

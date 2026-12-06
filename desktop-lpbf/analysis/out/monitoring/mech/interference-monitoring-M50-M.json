@@ -7,7 +7,7 @@
   {
    "state": "closed, parked, piston up",
    "pose": {},
-   "pairs_checked": 2416,
+   "pairs_checked": 2420,
    "interferences": []
   },
   {
@@ -16,7 +16,7 @@
     "recoater": 206.0,
     "piston": -42.0
    },
-   "pairs_checked": 2353,
+   "pairs_checked": 2357,
    "interferences": []
   },
   {
@@ -26,7 +26,7 @@
     "gdoor": 515.0,
     "piston": 8.0
    },
-   "pairs_checked": 2430,
+   "pairs_checked": 2434,
    "interferences": []
   },
   {
@@ -37,7 +37,7 @@
     "cartridge": -125.0,
     "drawer": -120.0
    },
-   "pairs_checked": 2388,
+   "pairs_checked": 2392,
    "interferences": []
   },
   {
@@ -47,7 +47,7 @@
     "module": 40.0,
     "gdoor": 515.0
    },
-   "pairs_checked": 2320,
+   "pairs_checked": 2324,
    "interferences": []
   },
   {
@@ -56,7 +56,7 @@
     "_calibration": 1.0,
     "door": 95.0
    },
-   "pairs_checked": 2432,
+   "pairs_checked": 2436,
    "interferences": []
   }
  ],
@@ -6004,6 +6004,13 @@
   },
   {
    "group": "door",
+   "at": 0.0,
+   "moving": "Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)",
+   "other": "LW purge lever (316, made: 3 mm plate, 31 mm from its pin to a fork on the tube's key sleeve, 90 mm to a \u00d816 x 20 knob in front of the chamber's left side; the knob moves 29 mm to the right to pull the tube 10 mm out, and back to its stop)",
+   "gap_mm": 22.581
+  },
+  {
+   "group": "door",
    "at": 95.0,
    "moving": "Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)",
    "other": "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
@@ -6134,6 +6141,13 @@
    "moving": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
    "other": "Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)",
    "gap_mm": 32.098
+  },
+  {
+   "group": "door",
+   "at": 3.96,
+   "moving": "Draw-latch actuators: 2 x \u00d820 compact air cylinders (SMC CJ2/CQ2 class, 157 N at 0.5 MPa) that throw the latch levers",
+   "other": "LW purge lever (316, made: 3 mm plate, 31 mm from its pin to a fork on the tube's key sleeve, 90 mm to a \u00d816 x 20 knob in front of the chamber's left side; the knob moves 29 mm to the right to pull the tube 10 mm out, and back to its stop)",
+   "gap_mm": 32.562
   },
   {
    "group": "door",
@@ -12871,7 +12885,7 @@
   },
   {
    "a": "LW purge tube (1/8 in. x 0.028 in. 316, straight through the fitting, the wall's \u00d84 passage, the liner's \u00d85 hole and the channel's back; its open end 2.5 mm in front of the clip, in the channel's plenum; bent up outside to the valve; withdrawn 10 mm before the left liner comes out)",
-   "b": "LW purge tube's key sleeve (1/4 in. 316 tube, 8 mm, silver-brazed on the riser; runs in the stop bracket's slot)",
+   "b": "LW purge tube's key sleeve (1/4 in. 316 tube, 20 mm, silver-brazed on the riser just above the bend; runs in the stop bracket's slot, and the lever's fork bears on it)",
    "why": "sleeve silver-brazed on the riser"
   },
   {
@@ -12955,5 +12969,5 @@
    "why": "tube in the valve's push-in port"
   }
  ],
- "runtime_s": 316.3
+ "runtime_s": 306.1
 }

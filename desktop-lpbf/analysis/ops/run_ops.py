@@ -214,6 +214,9 @@ def main(argv):
                     if op.get("present") == "module":
                         mov = [i for i in mov if i in MODULE_SET]
                     pres = present_now()
+                    if st.get("ignore"):                     # parts that move with these in their own way (the LW purge lever)
+                        ign = set(objs_for(st["ignore"]))
+                        pres = [i for i in pres if i not in ign]
                     pre = None
                     if st.get("rot"):
                         pre = CK.rot((0, 0, 1), st["rot"])

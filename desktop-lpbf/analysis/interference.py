@@ -163,13 +163,13 @@ JOINTS = [
     ("LW cover-slide clip", "Lift-out wall liner, left", "clip on the liner"),
     ("LW cover-slide clip", "LW cover slide", "clip holds the slide"),
     ("LW purge fitting", "Process chamber body", "fitting in the wall's SAE-4 port"),
-    # "LW purge tube (" is the tube alone: its key sleeve and pull rod ("LW purge tube's ...") have joints of their own below
+    # "LW purge tube (" is the tube alone: its key sleeve ("LW purge tube's ...") has a joint of its own below; the lever (2026-12-06)
+    # touches nothing (0.05 mm on the sleeve, 0.1 mm on its pin)
     ("LW purge tube (", "LW purge fitting", "tube through the bored-through fitting"),
     ("LW purge tube (", "LW purge needle valve", "tube in the valve's compression port"),
     ("LW purge tube (", "Process chamber body", "tube through the wall's 4 mm passage"),
     # the straight purge tube (decisions.md item 16, 2026-12-05)
     ("LW purge tube's key sleeve", "LW purge tube (", "sleeve silver-brazed on the riser"),
-    ("LW purge tube's pull rod", "LW purge needle valve", "rod brazed to the valve's body"),
     ("LW purge stop bracket", "LW purge fitting", "collar clamped on the fitting's hex"),
     ("LW purge channel", "LW cover-slide clip", "channel spot-welded onto the clip"),
     ("Side camera filters", "Side camera lens", "filter holder on the lens's filter thread"),

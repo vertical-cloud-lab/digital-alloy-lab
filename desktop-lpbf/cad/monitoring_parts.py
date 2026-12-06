@@ -58,9 +58,12 @@ REPORT: dict = {}          # what apply() decided (bores, cut-outs, positions); 
 # x positions in mm; the tube's open end is measured from the clip's chamber-side face
 PURGE = dict(od=3.175, wall=0.71, tip_in_front_of_clip=2.5, stroke=10.0,
              # the channel on the clip that turns the tube's flow into a slot within a millimetre of plume.md's CFD one (1.5 x 22 mm there)
-             channel=dict(t=0.5, depth=1.5, width=23.0, plenum_depth=4.0, plenum_z=(64.0, 79.0), exit_above_opening=1.0), bend_r=6.35, slot_end_x=-184.0, slot_w=6.45, sleeve_od=6.35, sleeve_z=(92.0, 100.0), fork_z=(95.0, 98.0),
-             fork_x=(-206.0, None), valve_z=(106.45, 141.45), knob_y=-132.0)
-PURGE_PARTS = ("LW purge tube", "LW purge needle valve")     # the parts that move when the tube is withdrawn (its sleeve, rod and knob too)
+             channel=dict(t=0.5, depth=1.5, width=23.0, plenum_depth=4.0, plenum_z=(64.0, 79.0), exit_above_opening=1.0), bend_r=6.35, slot_end_x=-184.0, slot_w=6.45, sleeve_od=6.35, sleeve_z=(80.0, 100.0), fork_z=(95.0, 98.0),
+             fork_x=(-206.0, None), valve_z=(106.45, 141.45),
+             # the lever (2026-12-06, analysis/monitoring/mech/purge_pull.py): pin to the sleeve a, pin to the knob b, the fork's
+             # bearing on the sleeve h above the tube's axis; 3 mm 316 plate, 10 mm wide (14 at the fork), Ø16 x 20 knob on top
+             lever=dict(a=31.0, b=90.0, h=12.0, t=3.0, w=10.0, w_tip=14.0, knob_d=16.0, knob_h=20.0, pin_d=4.0))
+PURGE_PARTS = ("LW purge tube", "LW purge needle valve")     # the parts that slide when the tube is withdrawn (its sleeve too); the lever turns
 
 
 def _unit(v):
@@ -175,8 +178,8 @@ def _lw(parts, add, h):
     # millimetre, the 1.5 x 22 mm slot plume.md's CFD modelled (analysis/monitoring/plume/purge_jet.py compares them, and the bent
     # tube it replaces). Outside, the tube
     # bends up to the needle valve, which rides with it on a slack supply line. The riser's sleeve runs in the slot of a fork on a
-    # bracket clamped to the fitting's hex: the slot's closed end is the depth stop, its walls keep the riser upright. A rod carries
-    # a knob out in front of the chamber; M3 pulls it PURGE["stroke"] mm out.
+    # bracket clamped to the fitting's hex: the slot's closed end is the depth stop, its walls keep the riser upright. A lever on a pin
+    # in that bracket carries a knob out in front of the chamber and draws the tube PURGE["stroke"] mm out (M3).
     pg = PURGE
     x_clip = xc_clip + 0.5                                           # the clip's chamber-side face
     x_tip = x_clip + pg["tip_in_front_of_clip"]
@@ -223,26 +226,48 @@ def _lw(parts, add, h):
         f"channel's back; its open end {x_tip - x_clip:.1f} mm in front of the clip, in the channel's plenum; bent up outside to the valve; "
         f"withdrawn {pg['stroke']:.0f} mm before the left liner comes out)", tube, C["ss"], 5, (-200, 0, 0), mat="ss316l", mass_kg=0.02,
         bom="M0-12", tags=TAG)
-    add("LW purge tube's key sleeve (1/4 in. 316 tube, 8 mm, silver-brazed on the riser; runs in the stop bracket's slot)", sleeve, C["ss"], 5,
+    add("LW purge tube's key sleeve (1/4 in. 316 tube, 20 mm, silver-brazed on the riser just above the bend; runs in the stop bracket's "
+        "slot, and the lever's fork bears on it)", sleeve, C["ss"], 5,
         (-200, 0, 0), mat="ss316l", mass_kg=0.002, bom="M0-12", tags=TAG)
-    # the stop bracket: a split collar on the fitting's hex (outboard of the window clamp ring), an arm up, a fork over the tube
+    # the stop bracket: a split collar on the fitting's hex (outboard of the window clamp ring), an arm up, a fork over the tube, and
+    # (2026-12-06) a plate forward from the arm carrying the lever's pin
+    lv = pg["lever"]
     y0, z0 = py, pz
+    x_p, y_p, z_l = x_r - pg["stroke"] / 2, py - lv["a"], pz + lv["h"]       # the pin (at mid-stroke), the lever's mid-plane
+    zb, zt = z_l - lv["t"] / 2, z_l + lv["t"] / 2                            # the lever's bottom and top faces
     col = h.tube(12.0, 8.3, (x_out - 10.0 + 0.1, y0, z0), "x", 2.7)
     arm = box(x_out - 9.9, x_out - 7.2, y0 - 4.0, y0 + 4.0, z0 + 11.0, pg["fork_z"][1])
     fork = box(pg["fork_x"][0], x_out - 7.2, y0 - 9.0, y0 + 9.0, pg["fork_z"][0], pg["fork_z"][1])
     fork = fork.cut(box(pg["fork_x"][0] - 1.0, pg["slot_end_x"], y0 - pg["slot_w"] / 2, y0 + pg["slot_w"] / 2, pg["fork_z"][0] - 1.0,
                         pg["fork_z"][1] + 1.0))
+    # the pin plate: 1 mm over the lever, its back edge 1.8 mm in front of the sleeve's path, a tab back to the arm's front face
+    plate = fuse([box(x_p - 5.0, x_out - 7.2, y_p - 5.0, y0 - 5.0, zt + 1.0, zt + 4.0),
+                  box(x_out - 9.9, x_out - 7.2, y0 - 5.5, y0 - 3.5, zt + 1.0, zt + 4.0)])
+    pin = fuse([cyl(lv["pin_d"] / 2, (x_p, y_p, zb - 2.0), "z", (zt + 1.0) - (zb - 2.0)),          # Ø4 316 pin, pressed in the plate
+                cyl(lv["pin_d"] / 2 + 1.5, (x_p, y_p, zb - 2.0), "z", 1.0)])                      # its retaining washer, 1 mm under the lever
     add("LW purge stop bracket (316, made: a split collar clamped on the fitting's hex with an M3 pinch screw, clocked at fit-up, an arm, "
-        f"and a fork whose {pg['slot_w']:.2f} mm slot keys the tube's sleeve; the slot's closed end is the depth stop)",
-        fuse([col, arm, fork]), C["ss"], 5, (-200, 0, 60), mat="ss316l", mass_kg=0.03, bom="M0-12", tags=TAG)
-    # the pull rod and knob: the valve sits in a 58 mm gap between the chamber and the side camera's hood, too narrow for a forearm
-    # (M3's first check, 2026-12-05), so a rod from the valve's front face carries a knob out in front of the chamber's left side
-    zm = sum(pg["valve_z"]) / 2
-    y_k = pg["knob_y"]
-    rod_k = fuse([cyl(3.0, (x_r, py - 9.0, zm), "-y", (py - 9.0) - y_k), cyl(8.0, (x_r, y_k, zm), "-y", 20.0)])
-    add(f"LW purge tube's pull rod and knob (Ø6 316 rod brazed to the valve's body, Ø16 x 20 knob at y {y_k:.0f}; pulled {pg['stroke']:.0f} mm "
-        "toward -x to withdraw the tube, pushed back to its stop)", rod_k, C["ss"], 5, (-200, -60, 0), mat="ss316l", mass_kg=0.03,
+        f"a fork whose {pg['slot_w']:.2f} mm slot keys the tube's sleeve (the slot's closed end is the depth stop), and a plate carrying the "
+        f"lever's Ø{lv['pin_d']:.0f} pin)", fuse([col, arm, fork, plate, pin]), C["ss"], 5, (-200, 0, 60), mat="ss316l", mass_kg=0.04,
         bom="M0-12", tags=TAG)
+    # the lever (2026-12-06; analysis/monitoring/mech/purge_pull.py). The valve sits in a 58 mm gap between the chamber and the side
+    # camera's hood, too narrow for a forearm, so the knob is out in front of the chamber's left side. Until 2026-12-06 a rod brazed to
+    # the valve carried it, 113-133 mm off the tube's axis, and the 1/8 in. tube would have yielded before its seal slid. Now the knob
+    # is on a lever that turns on a pin fixed to the stop bracket: its forked tip bears on the key sleeve h above the tube's axis, so the
+    # tube takes only the seal's force there and the pin takes the rest. Drawn at home (tube in); it swings 2 x asin(stroke / 2 / a).
+    th = math.atan2(x_r - x_p, py - y_p)                                     # pin -> sleeve, from +y toward +x
+    r_s = math.hypot(x_r - x_p, py - y_p)                                     # pin to the sleeve's axis at home (a at mid-stroke)
+    so = pg["sleeve_od"] + 0.10                                               # the fork's slot: 0.05 mm a side on the sleeve
+    loc = fuse([box(-lv["w"] / 2, lv["w"] / 2, -lv["b"] - lv["knob_d"] / 2, 0.0, zb, zt),              # long arm (local +y: to the sleeve)
+                box(-lv["w_tip"] / 2, lv["w_tip"] / 2, -lv["w"] / 2, lv["a"] + 7.0, zb, zt),            # short arm, wider at the fork
+                cyl(lv["knob_d"] / 2, (0.0, -lv["b"], zt), "z", lv["knob_h"])])                         # the knob, upright on its end
+    loc = loc.cut(box(-so / 2, so / 2, lv["a"] - pg["sleeve_od"] / 2 - 0.6, lv["a"] + 8.0, zb - 1.0, zt + 1.0))   # the fork
+    loc = loc.cut(cyl(lv["pin_d"] / 2 + 0.1, (0.0, 0.0, zb - 1.0), "z", lv["t"] + 2.0))                     # the pin's hole
+    lever = loc.rotate(V(0, 0, 0), V(0, 0, 1), -math.degrees(th)).translate(V(x_p, y_p, 0.0))
+    k_xy = (x_p - lv["b"] * math.sin(th), y_p - lv["b"] * math.cos(th))
+    add(f"LW purge lever (316, made: {lv['t']:.0f} mm plate, {lv['a']:.0f} mm from its pin to a fork on the tube's key sleeve, {lv['b']:.0f} mm to "
+        f"a Ø{lv['knob_d']:.0f} x {lv['knob_h']:.0f} knob in front of the chamber's left side; the knob moves "
+        f"{pg['stroke'] * lv['b'] / lv['a']:.0f} mm to the right to pull the tube {pg['stroke']:.0f} mm out, and back to its stop)", lever, C["ss"], 5,
+        (-200, -60, 0), mat="ss316l", mass_kg=0.03, bom="M0-12", tags=TAG)
     nv = fuse([box(x_r - 9.0, x_r + 9.0, py - 9.0, py + 9.0, pg["valve_z"][0], pg["valve_z"][1]),
                cyl(5.0, (x_r, py, pg["valve_z"][1]), "z", 18.0)])
     add("LW purge needle valve (1/8 in. tube, 316, metering; envelope), on the tube's riser: it rides with the tube; argon from the purge "
@@ -254,6 +279,7 @@ def _lw(parts, add, h):
                                                      round(yo + w2, 2)], plenum_z=[z_p0, z_p1], plenum_x=[round(x_clip, 2), round(x_p, 2)]),
                                         clip_face_x=round(x_clip, 2), slide_face_x=round(xc_clip, 2), riser_x=round(x_r, 2),
                                         stroke=pg["stroke"], tip_withdrawn_x=round(x_tip - pg["stroke"], 2),
+                                        lever=dict(pin=[round(x_p, 2), round(y_p, 2), round(z_l, 2)], home_deg=round(math.degrees(th), 2), pin_to_sleeve=round(r_s, 2), knob_home=[round(k_xy[0], 2), round(k_xy[1], 2), round(zt + lv['knob_h'] / 2, 2)]),
                                         liner_outer_x=round(-FF.INNER["x"] + FF.LINER["gap"], 2), clip_top_z=round(ps[2] + 18, 2),
                                         opening=dict(centre_yz=lh["centre_yz"], d=lh["d"])))
     _chronos(parts, add, h, c, d, x_out - 6.35)

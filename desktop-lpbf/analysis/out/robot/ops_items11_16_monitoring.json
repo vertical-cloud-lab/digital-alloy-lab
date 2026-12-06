@@ -117,8 +117,8 @@
     },
     "tip_frame": 114
    },
-   "plan_s": 5.5,
-   "audit_s": 8.7,
+   "plan_s": 5.4,
+   "audit_s": 8.2,
    "note": "",
    "variants_tried": [
     {
@@ -244,8 +244,8 @@
     },
     "tip_frame": 243
    },
-   "plan_s": 15.5,
-   "audit_s": 8.3,
+   "plan_s": 15.7,
+   "audit_s": 8.4,
    "note": "",
    "variants_tried": [
     {
@@ -384,8 +384,8 @@
     },
     "tip_frame": 207
    },
-   "plan_s": 11.9,
-   "audit_s": 11.7,
+   "plan_s": 13.4,
+   "audit_s": 12.7,
    "note": "",
    "variants_tried": [
     {
@@ -459,7 +459,7 @@
     "tip_frame": 0
    },
    "plan_s": 0.0,
-   "audit_s": 3.2,
+   "audit_s": 3.1,
    "note": "",
    "variants_tried": [
     {
@@ -600,8 +600,8 @@
     },
     "tip_frame": 198
    },
-   "plan_s": 8.3,
-   "audit_s": 13.5,
+   "plan_s": 8.2,
+   "audit_s": 13.7,
    "note": "",
    "variants_tried": [
     {
@@ -798,8 +798,8 @@
     },
     "tip_frame": 237
    },
-   "plan_s": 11.1,
-   "audit_s": 17.9,
+   "plan_s": 12.9,
+   "audit_s": 18.5,
    "note": "",
    "variants_tried": [
     {
@@ -1064,8 +1064,8 @@
     },
     "tip_frame": 315
    },
-   "plan_s": 11.3,
-   "audit_s": 21.5,
+   "plan_s": 12.2,
+   "audit_s": 21.8,
    "note": "",
    "variants_tried": [
     {
@@ -1193,7 +1193,7 @@
     },
     "tip_frame": 93
    },
-   "plan_s": 14.2,
+   "plan_s": 14.3,
    "audit_s": 8.3,
    "note": "",
    "variants_tried": [
@@ -1331,8 +1331,8 @@
     },
     "tip_frame": 198
    },
-   "plan_s": 12.4,
-   "audit_s": 9.9,
+   "plan_s": 12.5,
+   "audit_s": 10.6,
    "note": "",
    "variants_tried": [
     {
@@ -1525,8 +1525,8 @@
     },
     "tip_frame": 228
    },
-   "plan_s": 25.3,
-   "audit_s": 13.0,
+   "plan_s": 25.0,
+   "audit_s": 12.9,
    "note": "",
    "variants_tried": [
     {
@@ -1680,8 +1680,8 @@
     },
     "tip_frame": 177
    },
-   "plan_s": 21.7,
-   "audit_s": 8.9,
+   "plan_s": 22.4,
+   "audit_s": 9.0,
    "note": "grip block web 40.0 mm at (100.0, -141.0, -45.0), z -65..-25",
    "variants_tried": [
     {
@@ -1934,8 +1934,8 @@
     },
     "tip_frame": 528
    },
-   "plan_s": 28.3,
-   "audit_s": 15.6,
+   "plan_s": 29.4,
+   "audit_s": 16.1,
    "note": "",
    "variants_tried": [
     {
@@ -2090,7 +2090,7 @@
     "tip_frame": 195
    },
    "plan_s": 10.8,
-   "audit_s": 9.9,
+   "audit_s": 9.8,
    "note": "",
    "variants_tried": [
     {
@@ -2244,8 +2244,8 @@
     },
     "tip_frame": 237
    },
-   "plan_s": 15.3,
-   "audit_s": 10.9,
+   "plan_s": 15.0,
+   "audit_s": 13.2,
    "note": "",
    "variants_tried": [
     {
@@ -2389,7 +2389,7 @@
     "tip_frame": 204
    },
    "plan_s": 8.2,
-   "audit_s": 13.5,
+   "audit_s": 13.4,
    "note": "",
    "variants_tried": [
     {
@@ -2586,8 +2586,8 @@
     },
     "tip_frame": 210
    },
-   "plan_s": 10.5,
-   "audit_s": 17.6,
+   "plan_s": 10.3,
+   "audit_s": 17.4,
    "note": "",
    "variants_tried": [
     {
@@ -2788,8 +2788,8 @@
     },
     "tip_frame": 228
    },
-   "plan_s": 25.1,
-   "audit_s": 12.5,
+   "plan_s": 30.7,
+   "audit_s": 12.3,
    "note": "",
    "variants_tried": [
     {
@@ -2944,7 +2944,7 @@
     "tip_frame": 177
    },
    "plan_s": 21.6,
-   "audit_s": 9.2,
+   "audit_s": 8.7,
    "note": "grip block web 40.0 mm at (100.0, -141.0, -45.0), z -65..-25",
    "variants_tried": [
     {
@@ -3088,8 +3088,8 @@
     },
     "tip_frame": 186
    },
-   "plan_s": 8.1,
-   "audit_s": 14.0,
+   "plan_s": 8.0,
+   "audit_s": 13.8,
    "note": "",
    "variants_tried": [
     {
@@ -3286,8 +3286,8 @@
     },
     "tip_frame": 249
    },
-   "plan_s": 15.2,
-   "audit_s": 18.8,
+   "plan_s": 14.8,
+   "audit_s": 18.3,
    "note": "",
    "variants_tried": [
     {
@@ -3488,8 +3488,8 @@
     },
     "tip_frame": 228
    },
-   "plan_s": 25.3,
-   "audit_s": 13.1,
+   "plan_s": 24.8,
+   "audit_s": 12.8,
    "note": "",
    "variants_tried": [
     {
@@ -3643,8 +3643,8 @@
     },
     "tip_frame": 177
    },
-   "plan_s": 22.1,
-   "audit_s": 8.9,
+   "plan_s": 21.6,
+   "audit_s": 8.8,
    "note": "grip block web 40.0 mm at (100.0, -141.0, -45.0), z -65..-25",
    "variants_tried": [
     {
@@ -3659,5 +3659,5 @@
    ]
   }
  ],
- "runtime_s": 800.7
+ "runtime_s": 829.1
 }

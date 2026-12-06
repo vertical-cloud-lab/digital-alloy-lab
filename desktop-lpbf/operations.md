@@ -14,7 +14,9 @@ decisions.md item 16 asked for two fixes to the monitoring hardware (`LPBF_MONIT
 `results-*-monitoring.md`, are kept as they were).
 
 **On the merged model, with item 11's door balance as well** (re-run 2026-12-05, 23:10–23:30 UTC): the three runs above give the
-same result in every step as before the merge. The whole M50 catalogue gives the fold's result in every step, with and without
+same result in every step as before the merge. **With the lever that replaced the knob's rod** (2026-12-06, 00:59–01:10 UTC;
+the three files above and the full run below now hold these runs) every step gives the same result and the same tightest gap
+as before; only M3.6, M3.7 and M3.12 read differently. The whole M50 catalogue gives the fold's result in every step, with and without
 the monitoring hardware: 99 pass, 1 warn, 23 fail without it
 ([`results-M50-items11-16.md`](analysis/out/ops/results-M50-items11-16.md), against the fold's
 [`results-M50.md`](analysis/out/ops/results-M50.md)), and 101 pass, 1 warn, 23 fail with it
@@ -35,23 +37,28 @@ fold's result in every step: 20 pass, 0 warn, 3 fail on each
   ([`purge_jet.md`](analysis/out/monitoring/purge/purge_jet.md)). Outside, the tube bends up to the needle valve, which rides on
   it. A sleeve on the riser runs in the slot of a stop bracket clamped on the fitting's hex: the slot's closed end sets the depth,
   and its walls keep the riser upright. The valve sits in a 58 mm gap between the chamber and the camera's hood, too narrow for
-  the 90 × 65 mm forearm, so a Ø6 rod carries a knob out in front of the chamber's left side (y −132 to −152, z 124).
+  the 90 × 65 mm forearm, so a lever turning on a Ø4 pin in the stop bracket carries a knob out in front of the chamber's left
+  side (x −207, y −139, z 86–106 with the tube in), and its forked tip bears on the sleeve 12 mm above the tube's axis. Until
+  2026-12-06 a Ø6 rod brazed to the valve carried the knob; the pull-force check below rejected it.
 - **Two new steps before the left liner, and one after (monitoring model only):**
-  - M3.6: fingers on the knob, from the front (pass);
-  - M3.7: pull the knob 10 mm to the left. The tube, valve, rod and knob move together, and the tube's end ends up 4.9 mm inside
-    the wall, 5.0 mm behind the liner's outer face. **Pass**: the tightest gap, 0.06 mm, is the sleeve in its slot (0.05 mm a side
-    by design). The tube stays in the check there, pulled out, for the rest of M3: the checker's `remove(..., stay=True)` moves
-    parts and leaves them in place instead of setting them aside;
-  - M3.12 (a note): the liners go back in, then the knob is pushed back to the stop. That way in is M3.7's path reversed, which M3.7
-    checked with the left liner in place.
+  - M3.6: fingers on the lever's knob, from the front (pass);
+  - M3.7: push the knob 29 mm to the right. The lever turns 18° on its pin and its fork draws the tube 10 mm to the left; the tube
+    and valve move together, and the tube's end ends up 4.9 mm inside the wall, 5.0 mm behind the liner's outer face. **Pass**:
+    the tightest gap, 0.06 mm, is the sleeve in its slot (0.05 mm a side by design). The tube stays in the check there, pulled
+    out, for the rest of M3: the checker's `remove(..., stay=True)` moves parts and leaves them in place instead of setting them
+    aside. The lever isn't an obstacle in this step (`remove(..., ignore=...)`, since its fork moves with the sleeve); its own
+    swing was checked by a sweep (decisions.md item 16);
+  - M3.12 (a note): the liners go back in, then the knob is pulled back until the sleeve stops. That way in is M3.7's path
+    reversed, which M3.7 checked with the left liner in place.
   The default catalogue doesn't have these steps, and nothing in it uses `stay`, so its results don't change.
 - **Then the left liner came out as far as the open door, and stopped there.** The cover-slide clip hung 2 mm below the liner's
   bottom edge. Once the tube no longer stopped the liner at 2 mm, its edge met the door's top 146 mm along the way out. The clip
   now stops 0.5 mm above the liner's edge (the slide's own bottom is 1 mm above it), and **M3.8 passes at 0.36 mm**, the same as
   the right liner.
 - **A person does M3.6–M3.7, not the robot.** M3 needs a person anyway: the four back liner pieces have no robot tab, and the
-  passivation, vacuuming and swabbing are hand work (robot-ops.md). Pulling the knob takes a minute and the hand check passes. The
-  robot's `liner_left` job now starts with the tube pulled out (robot-ops.md). A robot job for the knob was not tried.
+  passivation, vacuuming and swabbing are hand work (robot-ops.md). Moving the knob takes a minute and the hand check passes. The
+  robot's `liner_left` job now starts with the tube pulled out and the lever turned (robot-ops.md). A robot job for the knob was
+  not tried.
 - **M8.4 (the recoater feedthrough with T5's side camera fitted).** The hood is not all that blocks the documented way. With the
   hood gone, the camera body stops the same move 6 mm later, and the hood's duct stops the way up. So no change to the hood clears
   that way, and none was made. The feedthrough has another way out: 45 mm out sideways as before, down 106 mm behind the camera,
@@ -65,12 +72,12 @@ fold's result in every step: 20 pass, 0 warn, 3 fail on each
 - **The whole M50 catalogue with the monitoring hardware on:** 101 pass, 1 warn, 23 fail (the fold's run: 97, 1, 25;
   [`results-M50-monitoring-item16-full.md`](analysis/out/ops/results-M50-monitoring-item16-full.md)). Only the steps above
   changed; the other 169 give the same result and the same tightest gap, so the knob and rod in front of the chamber's left side
-  block nothing else. A control run with the tube pulled only 0.5 mm fails M3.8 on the tube, so the check does see it.
-- **The knob's pull force, checked 2026-12-06: the pull as drawn fails**
-  ([`purge_pull.md`](analysis/out/monitoring/mech/purge_pull.md)). M3.6–M3.7 pass as paths, but the knob is 113–133 mm in front
-  of the tube's axis and 52 mm above it: the 1/8 in. tube yields at a 4.1–4.7 N pull, less than the 1.7–10.8 N its O-ring seal
-  needs to keep sliding and the 5–32 N it needs to break free after standing. A lever on a fixed pivot, sized there, has to
-  replace the rod.
+  block nothing else, and nor does the lever that replaced them (re-run 2026-12-06: 101, 1, 23, every step as before). A control run with the tube pulled only 0.5 mm fails M3.8 on the tube, so the check does see it.
+- **The knob's pull force, checked 2026-12-06: the rod as first drawn failed, so the knob is now on a lever**
+  ([`purge_pull.md`](analysis/out/monitoring/mech/purge_pull.md)). M3.6–M3.7 had passed as paths, but the rod's knob was
+  113–133 mm in front of the tube's axis and 52 mm above it: the 1/8 in. tube would have yielded at a 4.1–4.7 N pull, less than
+  the 1.7–10.8 N its O-ring seal needs to keep sliding and the 5–32 N it needs to break free after standing. With the lever the
+  knob takes 11 N at the highest break-out and the tube is at a safety factor of 1.5. M3 and M8 were re-run with it (below).
 - **Not checked:** whether the liner's Ø5 hole lines up with the tube
   each time the liner goes back in (0.9 mm radial clearance against the liner's clips and slotted screw hole), and the supply
   hose to the valve, which has to flex 10 mm and isn't drawn.

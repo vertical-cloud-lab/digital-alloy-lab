@@ -213,9 +213,9 @@ Each blocks a drawing or an order.
       Its open end blows into the plenum of a 0.5 mm sheet channel spot-welded onto the slide's clip, which ends in a 1.5 × 23 mm
       slot 1 mm above the opening, blowing down across the slide. Outside, the tube bends up to the needle valve, which rides on
       it. **The stop:** a sleeve on the riser runs in the slotted fork of a bracket clamped on the fitting's hex; the slot's closed
-      end sets the depth and its sides keep the riser upright, so the tube goes back to the same depth and aim each time. A Ø6 rod
-      carries a knob out in front of the chamber's left side, since the valve sits in a 58 mm gap the forearm can't reach. The
-      slide's clip now stops 0.5 mm above the liner's bottom edge (it hung 2 mm below it and met the open door).
+      end sets the depth and its sides keep the riser upright, so the tube goes back to the same depth and aim each time. The valve
+      sits in a 58 mm gap the forearm can't reach, so a lever turning on a pin in the same bracket carries a knob out in front of
+      the chamber's left side, and its forked tip draws the sleeve (the pull, below). The slide's clip now stops 0.5 mm above the liner's bottom edge (it hung 2 mm below it and met the open door).
     - **The purge still does its job there** ([`purge_jet.md`](analysis/out/monitoring/purge/purge_jet.md), a plane-jet
       estimate): the channel's 1.5 × 23 mm slot is within a millimetre of the one plume.md's CFD modelled, and its sheet at the slide matches that slot's within
       about 10 % (0.31 against 0.33 m/s and 42 against 44 % of its own gas at 1 L/min; 1.22 against 1.32 m/s at 3 L/min), so
@@ -223,9 +223,20 @@ Each blocks a drawing or an order.
       gas-flow.md:** the aim is the same (down across the slide), and the CFD that ran this slot inside gas-flow.md's
       recommended layout found the flow over the plate unchanged within 0.5 % with the purge on; it is 0.4–1.25 % of the
       chamber's 240 L/min, and its exit momentum is 1/42 of the bent tube's.
+    - **The pull: a lever, since 2026-12-06** ([`purge_pull.md`](analysis/out/monitoring/mech/purge_pull.md)). As first drawn,
+      a Ø6 rod brazed to the valve carried the knob 113–133 mm in front of the tube's axis and 52 mm above it, so the 1/8 in. tube
+      would have yielded at a 4.1–4.7 N pull, while its O-ring seal needs 1.7–10.8 N to keep sliding and 5–32 N to break free
+      after standing (Parker's friction method); pulled that far off its 38 mm guide, even a stiff tube would jam. The hand check
+      had passed it, because it checks paths, not forces. Now the knob is on a 3 mm 316 lever turning on a Ø4 pin in a plate on
+      the stop bracket: 31 mm from the pin to a fork that bears on the key sleeve (now 20 mm long, just above the bend) 12 mm above
+      the tube's axis, and 90 mm to the knob. At the seal's highest break-out the knob takes 11 N and moves 29 mm, the tube is at
+      a safety factor of 1.5, and the guide doesn't jam even dry. Swept through its 18° with the tube, the lever touches nothing:
+      0.05 mm on the sleeve and 0.1 mm on its pin by design, 7.6 mm from the side camera's hood; with the tube out its knob is
+      3.9 mm from the door's left draw-latch actuator, at any door angle (M3 has the door open, so the actuator is away then).
     - **The steps** (`analysis/ops/operations.py`, [`operations.md`](operations.md) "Item 16"; monitoring model only): M3.6, a hand
-      on the knob; M3.7, the knob pulled 10 mm out (the tube's end is then 4.9 mm inside the wall, clear of the liner's hole);
-      M3.8, the left liner out; and after the liners are back in, M3.12, the knob pushed back to its stop. **A person does them,
+      on the lever's knob; M3.7, the knob pushed 29 mm to the right, which draws the tube 10 mm out (the tube's end is then 4.9 mm
+      inside the wall, clear of the liner's hole); M3.8, the left liner out; and after the liners are back in, M3.12, the knob
+      pulled back until the sleeve stops. **A person does them,
       not the robot:** M3 needs a person anyway (the four back liner pieces have no robot tab, and the passivation and cleaning are
       hand work), and it is a minute's work. The robot's `liner_left` starts with the tube pulled out ([`robot-ops.md`](robot-ops.md)).
     - **The side camera's hood: no change, and no added step.** No reshaped hood clears the documented way: with the hood gone,
@@ -238,18 +249,16 @@ Each blocks a drawing or an order.
       the robot's 22 jobs all pass, the left liner from x −450 with 1.6 mm closest and 33.6 % elbow; exact interference is clear on
       M50, S25 and L75 in the six states and the eight sweeps, with every sweep's tightest gap as before, and the only new designed
       contact is the key sleeve brazed on the tube's riser
-      ([`interference-monitoring-M50-M.md`](analysis/out/monitoring/mech/interference-monitoring-M50-M.md)). Without the monitoring
-      hardware nothing changed.
+      ([`interference-monitoring-M50-M.md`](analysis/out/monitoring/mech/interference-monitoring-M50-M.md)). **All of it was re-run
+      with the lever (2026-12-06) and gives the same:** M3 and M8 on the three modules, the whole M50 catalogue, the robot's 22
+      jobs (the lever in none of their closest pairs) and the interference on the three modules, with the lever as a part and no
+      new designed contact. Without the monitoring hardware nothing changed.
     - **Still open:** cutting the ports and buying steps 0–6 (this item's pick above). The fitting is an envelope: no catalogue
       part was found that is bored through for 1/8 in. tube with an SAE-4 thread (Swagelok's bored-through SAE connector is for
       1/4 in. tube, Ultra-Torr connectors are NPT, and 1/8 in. SAE connectors are SAE-2, 5/16-24), so pick the fitting before
       the port is cut, and cut the port to suit it. M0-12 and M0-15 are not re-priced. The valve's supply hose has to flex 10 mm,
-      and isn't drawn; whether the liner's hole meets the tube each time it goes back is not checked. **The pull, checked after it
-      was drawn (2026-12-06), does not work as drawn** ([`purge_pull.md`](analysis/out/monitoring/mech/purge_pull.md)): the knob
-      is 113–133 mm in front of the tube's axis and 52 mm above it, so the 1/8 in. tube yields at a 4.1–4.7 N pull, while its
-      O-ring seal needs 1.7–10.8 N to keep sliding and 5–32 N to break free after standing (Parker's friction method); pulled
-      that far off its 38 mm guide, even a stiff tube would jam. A lever on a pin fixed to the stop bracket, sized there (11 N at
-      the knob, the tube at a safety factor of 1.5), has to replace the rod before anything is made. **The servo in front of the feedthrough still can't come off (M8.1–M8.3, fix 8 in operations.md), on either
+      and isn't drawn; whether the liner's hole meets the tube each time it goes back is not checked, and neither is the seal's
+      friction on a real part (the pull's numbers are Parker's method, for a lubricated ring). **The servo in front of the feedthrough still can't come off (M8.1–M8.3, fix 8 in operations.md), on either
       model.** With T5 fitted it is boxed in: the hood in front, its duct above, the guard to the left, its bracket below and an
       optics bridge post behind; no two-leg way out was found. Whatever fixes the servo for the default model has to work with
       T5's hood too, or take the hood off as a step.

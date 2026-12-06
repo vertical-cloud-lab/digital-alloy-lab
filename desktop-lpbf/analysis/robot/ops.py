@@ -1044,6 +1044,27 @@ def job_vacuum(cell: Cell, arm_x=0.0, **kw):
     return j
 
 
+def _purge_lever_out():
+    """The LW purge lever's pose with the tube pulled out, as a transform from its drawn (home) pose: a turn about its pin's vertical
+    axis (monitoring_parts.PURGE["lever"], 2026-12-06). None if the model has no lever."""
+    try:
+        import monitoring_parts as MPM
+        import frame_features as FF
+    except ImportError:
+        return None
+    pg = MPM.PURGE
+    lv = pg.get("lever")
+    if not lv:
+        return None
+    py = FF.lw_features(None)[1]["purge_port"]["yz"][0]
+    x_r = pg["slot_end_x"] - pg["sleeve_od"] / 2 - 0.05                 # the riser at home, as monitoring_parts._lw
+    xp, yp = x_r - pg["stroke"] / 2, py - lv["a"]
+    d = math.atan2(x_r - pg["stroke"] - xp, py - yp) - math.atan2(x_r - xp, py - yp)
+    c_, s_ = math.cos(-d), math.sin(-d)
+    Rz = np.array([[c_, -s_, 0.0], [s_, c_, 0.0], [0.0, 0.0, 1.0]])
+    return C.Tm(Rz, tuple(np.array([xp, yp, 0.0]) - Rz @ np.array([xp, yp, 0.0])))
+
+
 def job_liner(cell: Cell, arm_x=0.0, side="right", yaw=0.0, **kw):
     """A side liner (2026-11-23: its own part, the ball-screw hole slotted open to the back edge, 15 mm shorter at the front, 88 mm tall)
     with the recoater at the other end of its stroke: lips on the liner's pull tab, 4 mm in off the wall, slide 21 mm forward (the screw
@@ -1063,10 +1084,15 @@ def job_liner(cell: Cell, arm_x=0.0, side="right", yaw=0.0, **kw):
     # Neither name is in the default model (2026-12-05)
     riders = cell.names("LW cover slide") + cell.names("LW cover-slide clip") + cell.names("LW purge channel") if side == "left" else []
     # decisions.md item 16 (2026-12-05): the LW purge tube runs straight through the left liner's Ø5 hole. A person pulls it 10 mm
-    # out by its knob first (operations.md M3.6-M3.7), so this job starts with the tube, its valve, rod and knob in that pose
+    # out by its lever first (operations.md M3.6-M3.7), so this job starts with the tube and its valve in that pose
     if side == "left":
         for nm in cell.names("LW purge tube") + cell.names("LW purge needle valve"):
             j.ov[nm] = C.Tm(None, (-10.0, 0.0, 0.0))
+        # and the lever that pulled it (2026-12-06) turned on its pin to match: its knob 29 mm to the right
+        lever_out = _purge_lever_out() if cell.names("LW purge lever") else None
+        if lever_out is not None:
+            for nm in cell.names("LW purge lever"):
+                j.ov[nm] = lever_out
         j.sc.set_state(j.state, j.ov)
     held = [tab, liner] + riders
     al = allow_of(*held, cell.name("Process chamber body"))

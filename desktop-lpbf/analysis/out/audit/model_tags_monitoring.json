@@ -2603,7 +2603,7 @@
   ]
  },
  {
-  "part": "LW purge tube's key sleeve (1/4 in. 316 tube, 8 mm, silver-brazed on the riser; runs in the stop bracket's slot)",
+  "part": "LW purge tube's key sleeve (1/4 in. 316 tube, 20 mm, silver-brazed on the riser just above the bend; runs in the stop bracket's slot, and the lever's fork bears on it)",
   "bom": "M0-12",
   "mcm": "",
   "mat": "ss316l",
@@ -2613,7 +2613,7 @@
   ]
  },
  {
-  "part": "LW purge stop bracket (316, made: a split collar clamped on the fitting's hex with an M3 pinch screw, clocked at fit-up, an arm, and a fork whose 6.45 mm slot keys the tube's sleeve; the slot's closed end is the depth stop)",
+  "part": "LW purge stop bracket (316, made: a split collar clamped on the fitting's hex with an M3 pinch screw, clocked at fit-up, an arm, a fork whose 6.45 mm slot keys the tube's sleeve (the slot's closed end is the depth stop), and a plate carrying the lever's Ø4 pin)",
   "bom": "M0-12",
   "mcm": "",
   "mat": "ss316l",
@@ -2623,7 +2623,7 @@
   ]
  },
  {
-  "part": "LW purge tube's pull rod and knob (Ø6 316 rod brazed to the valve's body, Ø16 x 20 knob at y -132; pulled 10 mm toward -x to withdraw the tube, pushed back to its stop)",
+  "part": "LW purge lever (316, made: 3 mm plate, 31 mm from its pin to a fork on the tube's key sleeve, 90 mm to a Ø16 x 20 knob in front of the chamber's left side; the knob moves 29 mm to the right to pull the tube 10 mm out, and back to its stop)",
   "bom": "M0-12",
   "mcm": "",
   "mat": "ss316l",

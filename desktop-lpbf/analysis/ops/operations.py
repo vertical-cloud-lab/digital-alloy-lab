@@ -49,11 +49,13 @@ def screws(label, joint, minutes, torque=False, pn=None, note=""):
     return dict(do="screws", label=label, joint=joint, torque=torque, pn=pn, minutes=minutes, note=note)
 
 
-def remove(label, keys, paths, minutes=2, exclude=(), rot=None, note="", state=None, stay=False):
+def remove(label, keys, paths, minutes=2, exclude=(), rot=None, note="", state=None, stay=False, ignore=()):
     """stay: the parts are moved, not taken away. They stay in the scene at the end of the path that passed, for the rest of the
-    operation (the LW purge tube pulled 10 mm out, which the left liner then has to clear; 2026-12-05)."""
+    operation (the LW purge tube pulled 10 mm out, which the left liner then has to clear; 2026-12-05).
+    ignore: parts left out of this step's obstacles because they move with the parts in their own way (the LW purge lever, whose
+    fork draws the tube's sleeve while the lever turns on its pin; its swing is checked by its own sweep; 2026-12-06)."""
     return dict(do="remove", label=label, keys=list(keys), exclude=list(exclude), paths=paths, minutes=minutes, rot=rot, note=note, state=state,
-                stay=stay)
+                stay=stay, ignore=list(ignore))
 
 
 PINCH_HAND = (46.0, 25.0, 60.0)     # fingers pinching a tab, a key or a clamp's wing nut (width x thickness x length)
@@ -125,6 +127,9 @@ RIDERS = {
 # the tube's riser. Monitoring model only: the steps are not in the default catalogue, so its results stay as they were.
 PURGE_TUBE = ["LW purge tube", "LW purge needle valve"]
 PURGE_STROKE = 10.0
+# the lever that pulls it (2026-12-06; monitoring_parts.PURGE["lever"]): its knob in front of the chamber's left side, at home
+PURGE_LEVER = ["LW purge lever"]
+PURGE_KNOB = (-206.56, -138.82, 95.95)
 
 
 def monitoring_on():
@@ -133,19 +138,21 @@ def monitoring_on():
 
 def purge_withdraw():
     return [
-        reach("Fingers on the LW purge tube's knob, in front of the chamber's left side", (-187.2, -140.0, 123.95),
-              (FRONT, (-0.5, -0.85, 0), (0, -0.7, 0.7), UP), skip=PURGE_TUBE, hand=PINCH_HAND),
-        remove(f"Withdraw the LW purge tube: the knob pulled {PURGE_STROKE:.0f} mm to the left (-x); the tube slides in the fitting's O-ring seal, "
-               "its valve, rod and knob with it, its sleeve out along the stop bracket's slot; the tube's end is then 4.9 mm inside the wall, clear "
-               "of the left liner's hole (the tube stays in the scene there for the left liner's check)", PURGE_TUBE,
-               [[(0, 0, 0), (-PURGE_STROKE, 0, 0)]], minutes=1, stay=True),
+        reach("Fingers on the LW purge lever's knob, in front of the chamber's left side", PURGE_KNOB,
+              (FRONT, (-0.5, -0.85, 0), (0, -0.7, 0.7), UP), skip=PURGE_TUBE + PURGE_LEVER, hand=PINCH_HAND),
+        remove(f"Withdraw the LW purge tube: the lever's knob pushed 29 mm to the right, so the lever turns 18 deg on its pin and its fork "
+               f"draws the tube {PURGE_STROKE:.0f} mm to the left (-x); the tube slides in the fitting's O-ring seal, its valve with it, its "
+               "sleeve out along the stop bracket's slot; the tube's end is then 4.9 mm inside the wall, clear of the left liner's hole (the "
+               "tube stays in the scene there for the left liner's check). The lever is not an obstacle here, since its fork moves with "
+               "the sleeve; its own swing is checked by a sweep (decisions.md item 16)", PURGE_TUBE,
+               [[(0, 0, 0), (-PURGE_STROKE, 0, 0)]], minutes=1, stay=True, ignore=PURGE_LEVER),
     ]
 
 
 def purge_reinsert(withdraw_step):
-    return [note("Liners back in (A2's ways in: these ways out, reversed); then the LW purge tube pushed back in by its knob until its "
-                 f"sleeve stops in the slot's closed end. The way in is {withdraw_step}'s path reversed, which {withdraw_step} checked with the "
-                 "left liner in place", 3)]
+    return [note("Liners back in (A2's ways in: these ways out, reversed); then the LW purge lever's knob pulled back to the left until "
+                 f"the tube's sleeve stops in the slot's closed end. The way in is {withdraw_step}'s path reversed, which {withdraw_step} "
+                 "checked with the left liner in place", 3)]
 
 
 # The recoater feedthrough's way out with T5's side camera fitted (decisions.md item 16, 2026-12-05): 45 mm out sideways as the

@@ -1,9 +1,9 @@
 """Can a person pull the LW purge tube out by its knob? (decisions.md item 16; checked 2026-12-06.)
 
 The straight 1/8 in. purge tube slides 10 mm through an O-ring sliding seal in its fitting (cad/monitoring_parts.py: PURGE and
-_lw). It is pulled by a knob on a Ø6 rod brazed to the needle valve, and the valve rides on the tube's riser, so the pull reaches
-the tube through the riser. This script compares the force the seal needs with the force the drawn tube can carry from the knob,
-and sizes a lever on a fixed pivot that would carry it instead.
+_lw). As first drawn (2026-12-05) it was pulled by a knob on a Ø6 rod brazed to the needle valve, and the valve rides on the tube's
+riser, so the pull reached the tube through the riser. This script compares the force the seal needs with the force the tube can
+carry from that knob, and checks the lever on a fixed pin that replaced the rod on 2026-12-06 (PURGE["lever"]).
 
 Run: /tmp/venv/bin/python desktop-lpbf/analysis/monitoring/mech/purge_pull.py
 Writes desktop-lpbf/analysis/out/monitoring/mech/purge_pull.{json,md}.
@@ -23,8 +23,10 @@ Method (hand calculation, no FEA):
   * Binding: the tube is guided only by the fitting's Ø3.6 bore and the wall's Ø4 passage, L_g long together. A rigid body pulled
     a distance e from its guide jams once the guide's friction coefficient reaches L_g / (2 e), the drawer rule. The 1/8 in. tube
     is far from rigid, so it bends first; the rule says that a stiffer tube alone would not cure it.
-  * The lever: a pin fixed on the stop bracket, a short arm whose fork bears on the key sleeve h above the tube's axis, and a long
-    arm out to a knob in front of the chamber. The tube then takes only the seal's force, at h; the pivot takes the rest.
+  * The lever (drawn): a pin fixed on the stop bracket, a short arm whose fork bears on the key sleeve h above the tube's axis, and
+    a long arm out to a knob in front of the chamber. The tube then takes only the seal's force, at h; the pin takes the rest. Its
+    arms are read from PURGE["lever"]; the pin-to-sleeve distance runs from a at mid-stroke to sqrt(a^2 + (stroke/2)^2) at the ends,
+    so the knob's force is taken at the larger.
 """
 from __future__ import annotations
 
@@ -46,6 +48,7 @@ LR_2006_IN = 0.39                      # Table 5-4: 2-006, rod groove, rubbing l
 BREAKOUT = 3.0                         # section 5.11.1: break-out up to 3 x running
 SY_316, SHEAR = 205.0, 0.577           # MPa, ASTM A269 annealed minimum; von Mises shear yield ratio
 MU = (0.1, 0.2, 0.4)                   # 316 on 316 in the fitting's bore: greased to dry (dry 316 on 316 also galls)
+ROD_KNOB_Y = -132.0                    # the first-drawn knob's back face (PURGE["knob_y"] until 2026-12-06); Ø16 x 20 forward from it
 
 
 def fc(shore, squeeze_pct):
@@ -77,7 +80,7 @@ def main():
     L_g = fit_len + (x_in - x_out)                                    # guide length: the fitting's bore plus the wall's passage
     x_r = pg["slot_end_x"] - pg["sleeve_od"] / 2 - 0.05               # the riser's axis (as _lw)
     z_knob = sum(pg["valve_z"]) / 2                                   # the rod's axis: the valve's mid-height
-    y_knob = (pg["knob_y"], pg["knob_y"] - 20.0)                      # the knob's two faces (Ø16 x 20 from knob_y forward)
+    y_knob = (ROD_KNOB_Y, ROD_KNOB_Y - 20.0)                          # the first-drawn knob's two faces
     sec = tube_section(pg["od"], pg["wall"])
     M_y = SY_316 * sec["Z_mm3"]                                       # bending moment at first yield (N mm)
     T_y = SHEAR * SY_316 * sec["Zp_mm3"]                              # torque at first yield (N mm)
@@ -105,22 +108,32 @@ def main():
     P_yield_max = max(min(k["P_bend_yield_N"], k["P_torsion_yield_N"]) for k in knob)
     stress_at = [dict(P_N=P, sigma_MPa=round(P * knob[0]["e_mm"] / sec["Z_mm3"], 0)) for P in (run_lo, run_hi, brk_hi)]
 
-    # 3. the lever that would replace the rod (pivot on the stop bracket, in front of the riser)
-    a, b = 31.0, 90.0                                                 # pivot to the sleeve, pivot to the knob (mm)
-    h = 12.0                                                          # the fork's bearing on the sleeve above the tube's axis (mm)
+    # 3. the lever that replaced the rod (pin on the stop bracket, in front of the riser; PURGE["lever"])
+    lv = pg["lever"]
+    a, b, h = lv["a"], lv["b"], lv["h"]                               # pin to the sleeve (mid-stroke), pin to the knob, the fork's height
+    a_end = math.hypot(a, pg["stroke"] / 2)                           # pin to the sleeve at either end of the stroke
     F = brk_hi                                                        # the most the seal asks for
-    lever = dict(a_mm=a, b_mm=b, h_mm=h, knob_travel_mm=round(pg["stroke"] * b / a, 1), sweep_deg=round(math.degrees(2 * math.asin(pg["stroke"] / 2 / a)), 1),
-                 knob_force_N=round(F * a / b, 1), pivot_load_N=round(F * (1 + a / b), 1),
+    lever = dict(a_mm=a, a_end_mm=round(a_end, 2), b_mm=b, h_mm=h, knob_travel_mm=round(pg["stroke"] * b / a, 1),
+                 sweep_deg=round(math.degrees(2 * math.asin(pg["stroke"] / 2 / a)), 1),
+                 knob_force_N=round(F * a_end / b, 1), pivot_load_N=round(F * (1 + a_end / b), 1),
                  tube_sigma_MPa=round(F * h / sec["Z_mm3"], 0), tube_SF=round(M_y / (F * h), 2),
                  friction_gain_dry=round(1 / (1 - 2 * max(MU) * h / L_g), 2),
                  fork_y_slip_mm=round(a * (1 - math.cos(math.asin(pg["stroke"] / 2 / a))), 2))
+    # the lever's own parts at that force: the long arm at the pin (in-plane bending, w wide), the short arm at the pin (w_tip wide),
+    # one fork tine taking all of it 5 mm out, the pin as a 4 mm cantilever under its plate
+    tine_w = (lv["w_tip"] - (pg["sleeve_od"] + 0.10)) / 2
+    lever.update(long_arm_MPa=round(F * a_end / b * b / (lv["t"] * lv["w"] ** 2 / 6), 0),
+                 short_arm_MPa=round(F * a_end / (lv["t"] * lv["w_tip"] ** 2 / 6), 0),
+                 tine_MPa=round(F * 5.0 / (lv["t"] * tine_w ** 2 / 6), 0),
+                 pin_MPa=round(lever["pivot_load_N"] * 4.0 / (math.pi * lv["pin_d"] ** 3 / 32), 0))
 
     res = dict(tube=dict(od_mm=pg["od"], wall_mm=pg["wall"], **{k: round(v, 3) for k, v in sec.items()}, M_yield_Nmm=round(M_y, 0),
                          T_yield_Nmm=round(T_y, 0)),
                axis_yz=[ty, tz], knob_centre_z=z_knob, riser_x=round(x_r, 2), guide_length_mm=L_g,
                seal=seal, seal_running_N=[run_lo, run_hi], seal_breakout_N=[brk_lo, brk_hi],
                knob=knob, P_yield_N=[round(P_yield, 2), round(P_yield_max, 2)], stress_at_seal_forces=stress_at, lever=lever,
-               verdict=("fails: the tube yields at a smaller pull than the seal needs" if P_yield_max < run_hi else "passes"))
+               verdict=dict(rod_2026_12_05=("fails: the tube yields at a smaller pull than the seal needs" if P_yield_max < run_hi else "passes"),
+                            lever_2026_12_06=("passes" if lever["tube_SF"] > 1.0 and lever["friction_gain_dry"] < 2.0 else "fails")))
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "purge_pull.json").write_text(json.dumps(res, indent=1))
 
@@ -128,14 +141,17 @@ def main():
     L = ["# Pulling the LW purge tube out by its knob (decisions.md item 16)", "",
          "Generated by `analysis/monitoring/mech/purge_pull.py` on the drawn geometry (`cad/monitoring_parts.py`, `PURGE`). "
          "A hand calculation; the method and its sources are in the script's docstring.", "",
-         f"**Verdict: the drawn pull does not work.** The knob is {k0['e_y_mm']:.0f}–{k1['e_y_mm']:.0f} mm in front of the tube's axis and "
-         f"{k0['e_z_mm']:.0f} mm above it, so pulling it bends the 1/8 in. tube where it leaves the fitting, and twists the riser. The tube "
-         f"yields at a pull of {P_yield:.1f}–{P_yield_max:.1f} N at the knob. The O-ring seal needs {run_lo:.1f}–{run_hi:.1f} N to keep "
+         f"**Verdict: the rod as first drawn (2026-12-05) did not work; the lever that replaced it (2026-12-06) does.** The rod's knob "
+         f"was {k0['e_y_mm']:.0f}–{k1['e_y_mm']:.0f} mm in front of the tube's axis and "
+         f"{k0['e_z_mm']:.0f} mm above it, so pulling it bent the 1/8 in. tube where it leaves the fitting, and twisted the riser. The tube "
+         f"yields at a pull of {P_yield:.1f}–{P_yield_max:.1f} N at that knob. The O-ring seal needs {run_lo:.1f}–{run_hi:.1f} N to keep "
          f"sliding (one or two rings) and {brk_lo:.0f}–{brk_hi:.0f} N to break free after standing, so only one lightly squeezed ring that is "
          "already moving stays under the yield pull. A stiffer tube alone would not cure "
          f"it: pulled that far off its {L_g:.0f} mm guide, the tube jams once the guide's friction coefficient reaches "
          f"{min(k['mu_jam'] for k in knob):.2f}–{max(k['mu_jam'] for k in knob):.2f}, and 316 sliding in a 316 bore is 0.1 greased to "
-         "0.4 or more dry. The hand check's M3.6–M3.7 pass is a path check only; it carries no force.", "",
+         "0.4 or more dry. The hand check's M3.6–M3.7 pass was a path check only; it carries no force. "
+         f"**The lever** (section 3) puts {lever['knob_force_N']:.0f} N on its knob at the seal's highest break-out, the tube at a safety "
+         f"factor of {lever['tube_SF']:.1f}, and doesn't jam even dry.", "",
          "## 1. The seal (Parker ORD 5700, section 5.11)", "",
          "| Shore A | Squeeze | f_c (lb/in) | One ring, running (N) | Two rings, running (N) | Two rings, break-out ×3 (N) |",
          "|---:|---:|---:|---:|---:|---:|"]
@@ -144,7 +160,7 @@ def main():
     L += ["", f"FKM 75A sits between the 70 and 80 lines. Rubbing length {LR_2006_IN} in. (2-006 on a 1/8 in. rod, Table 5-4). "
           f"The band used below: one ring at 70 Shore A and 15 % ({run_lo:.1f} N) to two rings at 80 Shore A and 25 % ({run_hi:.1f} N) "
           f"running, and three times the upper end to break free ({brk_hi:.0f} N).", "",
-          "## 2. The knob as drawn", "",
+          "## 2. The rod and knob as first drawn (2026-12-05)", "",
           f"Tube: Ø{pg['od']} × {pg['wall']} mm 316, Z = {sec['Z_mm3']:.2f} mm³, first yield at {M_y:.0f} N·mm in bending and "
           f"{T_y:.0f} N·mm in torsion. Tube axis y {ty}, z {tz}; the knob's rod at z {z_knob:.2f}; guide length {L_g:.0f} mm "
           f"(the fitting's bore {fit_len:.0f} mm and the wall's passage {x_in - x_out:.0f} mm).", "",
@@ -156,22 +172,24 @@ def main():
     L += ["", "Elastic bending stress at the fitting's mouth at the seal's forces (grip at the back face): " +
           ", ".join(f"{s['sigma_MPa']:,.0f} MPa at {s['P_N']:.1f} N" for s in stress_at) + f", against {SY_316:.0f} MPa yield: "
           "past the first, the tube bends for good instead of sliding.", "",
-          "## 3. A lever that would carry it (sized here, not drawn)", "",
-          f"A pin fixed on the stop bracket in front of the riser; a short arm of {a:.0f} mm whose fork bears on the key sleeve "
-          f"{h:.0f} mm above the tube's axis (the sleeve moved down to just above the bend); a long arm of {b:.0f} mm out to a knob in front "
-          "of the chamber, about where the knob is now. The pivot carries the offset, so the tube takes only the seal's force, near its "
-          "axis.", "",
+          "## 3. The lever (drawn 2026-12-06)", "",
+          f"A Ø{lv['pin_d']:.0f} pin fixed in a plate on the stop bracket, in front of the riser; a {lv['t']:.0f} mm 316 lever whose short arm "
+          f"({a:.0f} mm at mid-stroke, {a_end:.1f} mm at the ends) has a fork bearing on the key sleeve {h:.0f} mm above the tube's axis (the "
+          f"sleeve, now 20 mm long, runs down to just above the bend), and whose long arm of {b:.0f} mm carries a Ø{lv['knob_d']:.0f} × "
+          f"{lv['knob_h']:.0f} knob in front of the chamber's left side. The pin carries the offset, so the tube takes only the seal's force, "
+          "near its axis.", "",
           "| | |", "|---|---|",
           f"| Knob travel for the {pg['stroke']:.0f} mm stroke | {lever['knob_travel_mm']:.0f} mm, sideways, the opposite way to the tube ({lever['sweep_deg']:.0f}° of swing) |",
           f"| Knob force at the seal's highest break-out ({F:.0f} N) | {lever['knob_force_N']:.0f} N |",
           f"| Pivot load | {lever['pivot_load_N']:.0f} N |",
           f"| Tube bending at the fork's height | {lever['tube_sigma_MPa']:.0f} MPa, safety factor {lever['tube_SF']:.1f} on yield |",
           f"| Seal force multiplied by the guide's friction, dry (μ {max(MU)}) | ×{lever['friction_gain_dry']:.2f}: no jam |",
-          f"| The fork's slip along the sleeve over the swing | {lever['fork_y_slip_mm']:.1f} mm |", "",
-          "The depth stop stays the key sleeve against the slot's closed end, and the slot still keeps the riser upright. The pin, both "
-          "arms and the knob's 29 mm sweep have to fit the 58 mm gap between the chamber and the side camera's hood and the space in "
-          "front of it; that is not checked here. Drawing it means a new knob path for M3.6–M3.7, a sweep of the lever against the "
-          "hood and the camera, and new BOM text (M0-12).", ""]
+          f"| The fork's slip along the sleeve over the swing | {lever['fork_y_slip_mm']:.1f} mm |",
+          f"| The lever's own parts at that force | long arm {lever['long_arm_MPa']:.0f} MPa, short arm {lever['short_arm_MPa']:.0f} MPa, "
+          f"one fork tine taking it all {lever['tine_MPa']:.0f} MPa, the pin {lever['pin_MPa']:.0f} MPa |", "",
+          "The depth stop stays the key sleeve against the slot's closed end, and the slot still keeps the riser upright. The lever's "
+          "swing against everything else in the model, the hand operations, the robot's jobs and the exact interference are reported "
+          "where those checks are (decisions.md item 16).", ""]
     (OUT / "purge_pull.md").write_text("\n".join(L))
     print(res["verdict"], "| P_yield", res["P_yield_N"], "| seal", res["seal_running_N"], brk_hi, "| lever", lever)
 
