@@ -1,8 +1,8 @@
 {
  "model": {
-  "bodies": 128,
-  "geoms": 6223,
-  "meshes": 6223
+  "bodies": 133,
+  "geoms": 6625,
+  "meshes": 6625
  },
  "sweep": {
   "recoater": [
@@ -52,7 +52,31 @@
     "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
    }
   ],
-  "zstage": []
+  "zstage": [],
+  "bincam": [
+   {
+    "other": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
+    "at": -1.63,
+    "depth_mm": 7.35,
+    "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
+   }
+  ],
+  "bincrank": [
+   {
+    "other": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
+    "at": -90.0,
+    "depth_mm": 2.5,
+    "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
+   }
+  ],
+  "bincrankl": [
+   {
+    "other": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
+    "at": 90.0,
+    "depth_mm": 2.62,
+    "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
+   }
+  ]
  },
  "dynamics": {
   "recoater": {
@@ -312,11 +336,11 @@
  },
  "mass_by_module": {
   "process": {
-   "mass_kg": 95.1,
+   "mass_kg": 94.4,
    "com_mm": [
-    -21.8,
-    -1.8,
-    59.9
+    -22.7,
+    -1.4,
+    60.8
    ]
   },
   "gas": {
@@ -454,9 +478,9 @@
      "min_feet_in_contact": 1
     },
     "process": {
-     "slide_mm": 1.304,
+     "slide_mm": 1.287,
      "tilt_deg": 0.001,
-     "min_feet_in_contact": 1
+     "min_feet_in_contact": 0
     },
     "gas": {
      "slide_mm": 1.057,
@@ -526,7 +550,7 @@
      "min_feet_in_contact": 0
     },
     "process": {
-     "slide_mm": 0.453,
+     "slide_mm": 0.881,
      "tilt_deg": 0.001,
      "min_feet_in_contact": 0
     },
@@ -538,5 +562,5 @@
    }
   }
  ],
- "runtime_s": 451.3
+ "runtime_s": 2165.5
 }
