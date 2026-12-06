@@ -42,7 +42,7 @@ CFD reference: plume.md 1.2: gas 1 mm off the slide 0.22 m/s at 1 L/min, 0.82 m/
 
 ## Against the chamber's gas flow (gas-flow.md)
 
-The aim is unchanged: like the bent tube, the drawn channel blows down across the slide, parallel to its face. Where it blows from is now the slot plume.md's CFD modelled, and that CFD ran it inside gas-flow.md's recommended layout (200 + 40 L/min, screens in both slots), with the purge off and on (`analysis/out/monitoring/plume/particles.json`; read here, not re-computed):
+The aim is unchanged: like the bent tube, the drawn channel blows down across the slide, parallel to its face. Where it blows from is now, within a millimetre, the slot plume.md's CFD modelled (1.5 x 22 mm there, 1.5 x 23 mm drawn), and that CFD ran it inside gas-flow.md's recommended layout (200 + 40 L/min, screens in both slots), with the purge off and on (`analysis/out/monitoring/plume/particles.json`; read here, not re-computed):
 
 | CFD case | LW purge | Over the Ø75 plate at 1 / 3 / 10 mm (m/s) | At 3 mm, min–max | Under the laser's slide, z 121 (m/s) | At the LW slide (m/s) |
 |---|---:|---|---|---:|---:|

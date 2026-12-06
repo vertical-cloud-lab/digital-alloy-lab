@@ -177,7 +177,8 @@ def main():
     m = {(x["Q_lpm"], x["nozzle"]): x["momentum_flux_mN"] for x in flow["momentum"]}
     L += ["## Against the chamber's gas flow (gas-flow.md)", "",
           "The aim is unchanged: like the bent tube, the drawn channel blows down across the slide, parallel to its face. Where it "
-          "blows from is now the slot plume.md's CFD modelled, and that CFD ran it inside gas-flow.md's recommended layout "
+          "blows from is now, within a millimetre, the slot plume.md's CFD modelled (1.5 x 22 mm there, 1.5 x 23 mm drawn), and that "
+          "CFD ran it inside gas-flow.md's recommended layout "
           f"({c0['bed_lpm']:g} + {c0['upper_lpm']:g} L/min, screens in both slots), with the purge off and on "
           f"(`{flow['source']}`; read here, not re-computed):", "",
           "| CFD case | LW purge | Over the Ø75 plate at 1 / 3 / 10 mm (m/s) | At 3 mm, min–max | Under the laser's slide, z 121 (m/s) | At the LW slide (m/s) |",

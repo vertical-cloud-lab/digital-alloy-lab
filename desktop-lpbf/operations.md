@@ -30,7 +30,8 @@ fold's result in every step: 20 pass, 0 warn, 3 fail on each
   through a bored-through fitting with an O-ring sliding seal, the wall's Ø4 passage and the liner's Ø5 hole
   (`cad/monitoring_parts.py`, `PURGE`). Its open end sits 2.5 mm in front of the clip, in the plenum of a 0.5 mm sheet channel
   folded onto the slide's clip. The channel rides with the liner and leads the gas down the clip's face to a 1.5 × 23 mm slot
-  1 mm above the opening. That is the slot plume.md's CFD modelled, so the purge is the one it found cuts the condensate 13–45×
+  1 mm above the opening. That is, within a millimetre, the slot plume.md's CFD modelled (1.5 × 22 mm there), and the jet
+  estimate puts the flow at the slide within ~10 % of it, so the purge is the one that CFD found cuts the condensate 13–45×
   ([`purge_jet.md`](analysis/out/monitoring/purge/purge_jet.md)). Outside, the tube bends up to the needle valve, which rides on
   it. A sleeve on the riser runs in the slot of a stop bracket clamped on the fitting's hex: the slot's closed end sets the depth,
   and its walls keep the riser upright. The valve sits in a 58 mm gap between the chamber and the camera's hood, too narrow for

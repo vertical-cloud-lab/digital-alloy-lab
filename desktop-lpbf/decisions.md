@@ -217,7 +217,7 @@ Each blocks a drawing or an order.
       carries a knob out in front of the chamber's left side, since the valve sits in a 58 mm gap the forearm can't reach. The
       slide's clip now stops 0.5 mm above the liner's bottom edge (it hung 2 mm below it and met the open door).
     - **The purge still does its job there** ([`purge_jet.md`](analysis/out/monitoring/purge/purge_jet.md), a plane-jet
-      estimate): the channel's slot is the one plume.md's CFD modelled, and its sheet at the slide matches that slot's within
+      estimate): the channel's 1.5 × 23 mm slot is within a millimetre of the one plume.md's CFD modelled, and its sheet at the slide matches that slot's within
       about 10 % (0.31 against 0.33 m/s and 42 against 44 % of its own gas at 1 L/min; 1.22 against 1.32 m/s at 3 L/min), so
       the CFD's 13–45× cut in condensate carries over. The bent tube's tip covered about half the opening. **Against
       gas-flow.md:** the aim is the same (down across the slide), and the CFD that ran this slot inside gas-flow.md's

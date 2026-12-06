@@ -4,9 +4,10 @@ monitoring_spec.py says where each port, window and instrument goes; this file d
   * LW, left-wall viewport: the bore, window seat, clamp-ring holes and purge port exactly as the fabrication worker programmed
     them in setup C (analysis/monitoring/fab/frame_features.py, imported here, so the model and the CAM share one geometry); the
     Ø40 x 4 window flat on the wall between two FKM flat gaskets, the clamp ring, the cover slide and its clip on the left liner
-    (with the liner's hole), the argon purge (SAE-4 bored-through fitting, a straight 1/8 in. 316 tube through the wall with a
-    slit nozzle over the slide, pulled out from outside before the left liner comes out, a stop bracket that sets its depth and
-    clocking, the needle valve riding on it outside), and the Chronos 2.1-HD with lens and filters on a tilt block and a T-slot post;
+    (with the liner's hole), the argon purge (SAE-4 bored-through fitting, a straight 1/8 in. 316 tube through the wall whose
+    open end blows into a sheet channel on the slide's clip, pulled out from outside before the left liner comes out, a stop
+    bracket that sets its depth and clocking, the needle valve riding on it outside), and the Chronos 2.1-HD with lens and
+    filters on a tilt block and a T-slot post;
   * BW, back-wall light window: the obround slot, rectangular seat, clamp holes and the light bracket's two tapped holes
     (frame_features again), the window, its gaskets and clamp frame, the lower back liner's left piece shortened, and the 850 nm
     LED light outside on the sight line (an M850D3 imaged onto the plate by an ACL25416U-B in an SM1L05, on a finned heat sink,
@@ -54,9 +55,9 @@ TAG = ("monitoring",)
 REPORT: dict = {}          # what apply() decided (bores, cut-outs, positions); render and the note read it
 # the LW purge tube (decisions.md item 16, 2026-12-05; _lw draws it): straight, withdrawn `stroke` mm from outside before the left
 # liner comes out (operations.py M3), so the liner's first 4 mm move and its slide along the wall find no tube in its Ø5 hole.
-# x positions in mm; the tip and slit are measured from the clip's chamber-side face
+# x positions in mm; the tube's open end is measured from the clip's chamber-side face
 PURGE = dict(od=3.175, wall=0.71, tip_in_front_of_clip=2.5, stroke=10.0,
-             # the channel on the clip that turns the tube's flow into the slot plume.md's CFD modelled (1.5 x 22 mm at the opening's top)
+             # the channel on the clip that turns the tube's flow into a slot within a millimetre of plume.md's CFD one (1.5 x 22 mm there)
              channel=dict(t=0.5, depth=1.5, width=23.0, plenum_depth=4.0, plenum_z=(64.0, 79.0), exit_above_opening=1.0), bend_r=6.35, slot_end_x=-184.0, slot_w=6.45, sleeve_od=6.35, sleeve_z=(92.0, 100.0), fork_z=(95.0, 98.0),
              fork_x=(-206.0, None), valve_z=(106.45, 141.45), knob_y=-132.0)
 PURGE_PARTS = ("LW purge tube", "LW purge needle valve")     # the parts that move when the tube is withdrawn (its sleeve, rod and knob too)
@@ -170,8 +171,9 @@ def _lw(parts, add, h):
     # purge (decisions.md item 16, 2026-12-05): a STRAIGHT 1/8 in. tube, withdrawn from outside before the left liner comes out.
     # It runs along the wall's normal through the bored-through fitting in the SAE-4 port, the Ø4 passage and the liner's Ø5 hole,
     # and its open end blows into the plenum of a sheet channel folded onto the slide's clip (it rides with the liner). The channel
-    # leads the gas down the clip's face to a 1.5 x 23 mm slot just above the opening, blowing down across the slide: the slot
-    # plume.md's CFD modelled (analysis/monitoring/plume/purge_jet.py compares it with the bent tube it replaces). Outside, the tube
+    # leads the gas down the clip's face to a 1.5 x 23 mm slot just above the opening, blowing down across the slide: within a
+    # millimetre, the 1.5 x 22 mm slot plume.md's CFD modelled (analysis/monitoring/plume/purge_jet.py compares them, and the bent
+    # tube it replaces). Outside, the tube
     # bends up to the needle valve, which rides with it on a slack supply line. The riser's sleeve runs in the slot of a fork on a
     # bracket clamped to the fitting's hex: the slot's closed end is the depth stop, its walls keep the riser upright. A rod carries
     # a knob out in front of the chamber; M3 pulls it PURGE["stroke"] mm out.
