@@ -5,334 +5,6 @@
   "tool_shapes": "cylindrical (flat end) for end mills, face mill and drills; drills cut a flat-bottomed hole to the programmed Z"
  },
  "setups": {
-  "floor_A": {
-   "part": "floor",
-   "rotation_model_to_setup": [
-    [
-     1,
-     0,
-     0
-    ],
-    [
-     0,
-     1,
-     0
-    ],
-    [
-     0,
-     0,
-     1
-    ]
-   ],
-   "a_deg": null,
-   "moves": 1743,
-   "camotics_runs": [
-    {
-     "z0": -22.7,
-     "z1": 2.7,
-     "stl": "/tmp/machining/p3/sim/floor_A/floor_A_s0.stl",
-     "seconds": 38.9,
-     "log_tail": [
-      "Computing surface bounded by ((-159.25,-114.75,-1023.25), (159.25,114.75,-996.75)) at 0.5 grid resolution",
-      "Time: 22.60 secs Triangles: 1535392 Triangles/sec: 67948.43",
-      "Reducing mesh",
-      "Time: 14.25 secs Triangles: 29759 Reduction: 98.06%"
-     ],
-     "not_implemented": [],
-     "errors": []
-    }
-   ],
-   "removed_cm3": 426.63,
-   "gouge_cm3_raw": 0.965,
-   "rapids_through_stock": [],
-   "n_rapids_through_stock": 0,
-   "time": {
-    "camotics_min": 51.18,
-    "camotics_feed_min": 50.89,
-    "camotics_rapid_min": 0.29,
-    "with_vf4_rapids_min": 51.0,
-    "freecad_job_cycle_time": "00:58:55",
-    "freecad_sum_of_ops_min": 58.92,
-    "recount_min": 51.03
-   },
-   "ops": [
-    {
-     "label": "Face top to z 0",
-     "tool": 1,
-     "camotics_min": 1.67,
-     "camotics_vf4_rapids_min": 1.66,
-     "freecad_cycle_time": "00:01:49",
-     "recount_min": 1.67
-    },
-    {
-     "label": "Step the 4 mm band round the pad, adaptive outside the pad",
-     "tool": 2,
-     "camotics_min": 3.89,
-     "camotics_vf4_rapids_min": 3.87,
-     "freecad_cycle_time": "00:04:00",
-     "recount_min": 3.87
-    },
-    {
-     "label": "Outside 312x222 R8, adaptive, z -4 to -12",
-     "tool": 2,
-     "camotics_min": 0.98,
-     "camotics_vf4_rapids_min": 0.95,
-     "freecad_cycle_time": "00:01:18",
-     "recount_min": 0.95
-    },
-    {
-     "label": "Floor O-ring groove 4.6 x 2.65",
-     "tool": 4,
-     "camotics_min": 35.1,
-     "camotics_vf4_rapids_min": 35.06,
-     "freecad_cycle_time": "00:36:43",
-     "recount_min": 35.08
-    },
-    {
-     "label": "Port 96 mm through: helical trepan, slug drops",
-     "tool": 2,
-     "camotics_min": 5.3,
-     "camotics_vf4_rapids_min": 5.29,
-     "freecad_cycle_time": "00:09:35",
-     "recount_min": 5.3
-    },
-    {
-     "label": "Slots 124x8 and 20x104 through, profile",
-     "tool": 9,
-     "camotics_min": 4.11,
-     "camotics_vf4_rapids_min": 4.09,
-     "freecad_cycle_time": "00:04:22",
-     "recount_min": 4.1
-    },
-    {
-     "label": "Drill 2 x 5.8 mm for the floor_dowels holes, ream after, z -14.50..-4.00, setup",
-     "tool": 14,
-     "camotics_min": 0.12,
-     "camotics_vf4_rapids_min": 0.08,
-     "freecad_cycle_time": "00:01:08",
-     "recount_min": 0.08
-    }
-   ],
-   "drills": [
-    {
-     "label": "Drill 2 x 5.8 mm for the floor_dowels holes, ream after, z -14.50..-4.00, setup",
-     "drill_mm": 5.8,
-     "model_floor_z": -14.5,
-     "tip_z": -14.5,
-     "full_diameter_to_z": -12.758,
-     "full_diameter_short_by_mm": 1.74
-    }
-   ],
-   "pieces_free_after_setup_cm3": [
-    59.17,
-    14.33
-   ],
-   "comments_with_nested_parentheses": 0
-  },
-  "floor_B": {
-   "part": "floor",
-   "rotation_model_to_setup": [
-    [
-     1,
-     0,
-     0
-    ],
-    [
-     0,
-     -1,
-     0
-    ],
-    [
-     0,
-     0,
-     -1
-    ]
-   ],
-   "a_deg": null,
-   "moves": 19221,
-   "camotics_runs": [
-    {
-     "z0": -2.7,
-     "z1": 22.7,
-     "stl": "/tmp/machining/p3/sim/floor_B/floor_B_s0.stl",
-     "seconds": 35.8,
-     "log_tail": [
-      "Computing surface bounded by ((-159.25,-114.75,-1003.25), (159.25,114.75,-976.75)) at 0.5 grid resolution",
-      "Time: 18.31 secs Triangles: 1449944 Triangles/sec: 79174.54",
-      "Reducing mesh",
-      "Time: 14.61 secs Triangles: 25846 Reduction: 98.22%"
-     ],
-     "not_implemented": [],
-     "errors": []
-    }
-   ],
-   "removed_cm3": 206.92,
-   "gouge_cm3_raw": 0.046,
-   "rapids_through_stock": [],
-   "n_rapids_through_stock": 0,
-   "time": {
-    "camotics_min": 17.93,
-    "camotics_feed_min": 16.98,
-    "camotics_rapid_min": 0.95,
-    "with_vf4_rapids_min": 17.36,
-    "freecad_job_cycle_time": "00:26:21",
-    "freecad_sum_of_ops_min": 26.35,
-    "recount_min": 17.36
-   },
-   "ops": [
-    {
-     "label": "Face bottom to 20 mm thick",
-     "tool": 1,
-     "camotics_min": 1.78,
-     "camotics_vf4_rapids_min": 1.77,
-     "freecad_cycle_time": "00:01:57",
-     "recount_min": 1.77
-    },
-    {
-     "label": "Outside below z -12 and the 18 U-notches 8 wide x 8 deep, adaptive outside the outline",
-     "tool": 9,
-     "camotics_min": 14.42,
-     "camotics_vf4_rapids_min": 14.27,
-     "freecad_cycle_time": "00:17:01",
-     "recount_min": 14.26
-    },
-    {
-     "label": "Drill 6 x 4.2 mm for the plenum_out holes, STI tap after, z 12.50..20.00, setup",
-     "tool": 7,
-     "camotics_min": 0.2,
-     "camotics_vf4_rapids_min": 0.15,
-     "freecad_cycle_time": "00:00:39",
-     "recount_min": 0.15
-    },
-    {
-     "label": "Drill 4 x 4.2 mm for the funnel holes, STI tap after, z 12.50..20.00, setup",
-     "tool": 7,
-     "camotics_min": 0.14,
-     "camotics_vf4_rapids_min": 0.11,
-     "freecad_cycle_time": "00:00:37",
-     "recount_min": 0.1
-    },
-    {
-     "label": "Drill 4 x 5.3 mm for the zmount holes, STI tap after, z 11.00..20.00, setup",
-     "tool": 12,
-     "camotics_min": 0.14,
-     "camotics_vf4_rapids_min": 0.11,
-     "freecad_cycle_time": "00:00:31",
-     "recount_min": 0.11
-    },
-    {
-     "label": "Drill 4 x 6.3 mm for the legs holes, STI tap after, z 9.00..20.00, setup",
-     "tool": 13,
-     "camotics_min": 0.21,
-     "camotics_vf4_rapids_min": 0.15,
-     "freecad_cycle_time": "00:01:42",
-     "recount_min": 0.15
-    },
-    {
-     "label": "Drill 4 x 6.3 mm for the zp_posts holes, STI tap after, z 9.50..20.00, setup",
-     "tool": 13,
-     "camotics_min": 0.18,
-     "camotics_vf4_rapids_min": 0.13,
-     "freecad_cycle_time": "00:00:58",
-     "recount_min": 0.13
-    },
-    {
-     "label": "Drill 2 x 6.3 mm for the module_flange holes, STI tap after, z 6.50..20.00, setup",
-     "tool": 13,
-     "camotics_min": 0.1,
-     "camotics_vf4_rapids_min": 0.08,
-     "freecad_cycle_time": "00:00:26",
-     "recount_min": 0.08
-    },
-    {
-     "label": "Drill 2 x 5.8 mm step z -20.00..-10.00, model, dowel or diamond-pin holes, ream 6 H7 after",
-     "tool": 14,
-     "camotics_min": 0.08,
-     "camotics_vf4_rapids_min": 0.06,
-     "freecad_cycle_time": "00:00:24",
-     "recount_min": 0.06
-    },
-    {
-     "label": "Drill 18 x 4.2 mm step z -12.00..-4.00, model, through",
-     "tool": 7,
-     "camotics_min": 0.67,
-     "camotics_vf4_rapids_min": 0.53,
-     "freecad_cycle_time": "00:02:06",
-     "recount_min": 0.53
-    }
-   ],
-   "drills": [
-    {
-     "label": "Drill 6 x 4.2 mm for the plenum_out holes, STI tap after, z 12.50..20.00, setup",
-     "drill_mm": 4.2,
-     "model_floor_z": 12.5,
-     "tip_z": 12.5,
-     "full_diameter_to_z": 13.762,
-     "full_diameter_short_by_mm": 1.26
-    },
-    {
-     "label": "Drill 4 x 4.2 mm for the funnel holes, STI tap after, z 12.50..20.00, setup",
-     "drill_mm": 4.2,
-     "model_floor_z": 12.5,
-     "tip_z": 12.5,
-     "full_diameter_to_z": 13.762,
-     "full_diameter_short_by_mm": 1.26
-    },
-    {
-     "label": "Drill 4 x 5.3 mm for the zmount holes, STI tap after, z 11.00..20.00, setup",
-     "drill_mm": 5.3,
-     "model_floor_z": 11.0,
-     "tip_z": 11.0,
-     "full_diameter_to_z": 12.592,
-     "full_diameter_short_by_mm": 1.59
-    },
-    {
-     "label": "Drill 4 x 6.3 mm for the legs holes, STI tap after, z 9.00..20.00, setup",
-     "drill_mm": 6.3,
-     "model_floor_z": 9.0,
-     "tip_z": 9.0,
-     "full_diameter_to_z": 10.893,
-     "full_diameter_short_by_mm": 1.89
-    },
-    {
-     "label": "Drill 4 x 6.3 mm for the zp_posts holes, STI tap after, z 9.50..20.00, setup",
-     "drill_mm": 6.3,
-     "model_floor_z": 9.5,
-     "tip_z": 9.5,
-     "full_diameter_to_z": 11.393,
-     "full_diameter_short_by_mm": 1.89
-    },
-    {
-     "label": "Drill 2 x 6.3 mm for the module_flange holes, STI tap after, z 6.50..20.00, setup",
-     "drill_mm": 6.3,
-     "model_floor_z": 6.5,
-     "tip_z": 6.5,
-     "full_diameter_to_z": 8.393,
-     "full_diameter_short_by_mm": 1.89
-    },
-    {
-     "label": "Drill 2 x 5.8 mm step z -20.00..-10.00, model, dowel or diamond-pin holes, ream 6 H7 after",
-     "drill_mm": 5.8,
-     "model_floor_z": 10.0,
-     "tip_z": 10.0,
-     "full_diameter_to_z": 11.742,
-     "full_diameter_short_by_mm": 1.74
-    },
-    {
-     "label": "Drill 18 x 4.2 mm step z -12.00..-4.00, model, through",
-     "drill_mm": 4.2,
-     "model_floor_z": 4.0,
-     "tip_z": 2.763,
-     "full_diameter_to_z": 4.025,
-     "full_diameter_short_by_mm": 0.02
-    }
-   ],
-   "pieces_free_after_setup_cm3": [
-    52.6,
-    12.74
-   ],
-   "comments_with_nested_parentheses": 0
-  },
   "frame_B": {
    "part": "frame",
    "rotation_model_to_setup": [
@@ -353,7 +25,7 @@
     ]
    ],
    "a_deg": null,
-   "moves": 724,
+   "moves": 786,
    "camotics_runs": [
     {
      "z0": -121.55,
@@ -364,13 +36,13 @@
     {
      "z0": -89.5,
      "z1": -57.5,
-     "stl": "/tmp/machining/cam-sim2/frame_B/frame_B_s1.stl",
-     "seconds": 45.2,
+     "stl": "/tmp/cam-sim/frame_B/frame_B_s1.stl",
+     "seconds": 18.6,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-1090), (159.25,114.75,-1057)) at 0.5 grid resolution",
-      "Time: 25.53 secs Triangles: 1472328 Triangles/sec: 57669.44",
+      "Time: 8.49 secs Triangles: 1472328 Triangles/sec: 173484.31",
       "Reducing mesh",
-      "Time: 17.28 secs Triangles: 5463 Reduction: 99.63%"
+      "Time: 8.36 secs Triangles: 5461 Reduction: 99.63%"
      ],
      "not_implemented": [],
      "errors": []
@@ -378,13 +50,13 @@
     {
      "z0": -57.5,
      "z1": -25.5,
-     "stl": "/tmp/machining/cam-sim2/frame_B/frame_B_s2.stl",
-     "seconds": 49.4,
+     "stl": "/tmp/cam-sim/frame_B/frame_B_s2.stl",
+     "seconds": 19.7,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-1058), (159.25,114.75,-1025)) at 0.5 grid resolution",
-      "Time: 30.87 secs Triangles: 1575468 Triangles/sec: 51043.62",
+      "Time: 10.91 secs Triangles: 1575468 Triangles/sec: 144393.17",
       "Reducing mesh",
-      "Time: 16.07 secs Triangles: 11014 Reduction: 99.30%"
+      "Time: 7.09 secs Triangles: 11014 Reduction: 99.30%"
      ],
      "not_implemented": [],
      "errors": []
@@ -392,13 +64,13 @@
     {
      "z0": -25.5,
      "z1": 5.45,
-     "stl": "/tmp/machining/cam-sim2/frame_B/frame_B_s3.stl",
-     "seconds": 52.9,
+     "stl": "/tmp/cam-sim/frame_B/frame_B_s3.stl",
+     "seconds": 20.7,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-1026.03), (159.25,114.75,-994.025)) at 0.5 grid resolution",
-      "Time: 34.02 secs Triangles: 1517820 Triangles/sec: 44620.24",
+      "Time: 12.11 secs Triangles: 1517820 Triangles/sec: 125356.09",
       "Reducing mesh",
-      "Time: 16.34 secs Triangles: 23875 Reduction: 98.43%"
+      "Time: 6.82 secs Triangles: 23875 Reduction: 98.43%"
      ],
      "not_implemented": [],
      "errors": []
@@ -409,13 +81,13 @@
    "rapids_through_stock": [],
    "n_rapids_through_stock": 0,
    "time": {
-    "camotics_min": 7.37,
-    "camotics_feed_min": 6.75,
-    "camotics_rapid_min": 0.61,
-    "with_vf4_rapids_min": 6.99,
-    "freecad_job_cycle_time": "00:11:27",
-    "freecad_sum_of_ops_min": 11.45,
-    "recount_min": 7.0
+    "camotics_min": 7.28,
+    "camotics_feed_min": 6.64,
+    "camotics_rapid_min": 0.64,
+    "with_vf4_rapids_min": 6.89,
+    "freecad_job_cycle_time": "00:11:24",
+    "freecad_sum_of_ops_min": 11.4,
+    "recount_min": 6.9
    },
    "ops": [
     {
@@ -429,10 +101,10 @@
     {
      "label": "Outside 312x222 R8, adaptive, bottom up to mid-height",
      "tool": 2,
-     "camotics_min": 2.3,
-     "camotics_vf4_rapids_min": 2.14,
-     "freecad_cycle_time": "00:03:28",
-     "recount_min": 2.14
+     "camotics_min": 2.22,
+     "camotics_vf4_rapids_min": 2.04,
+     "freecad_cycle_time": "00:03:25",
+     "recount_min": 2.03
     },
     {
      "label": "Rebate 8 x 3.9 round the bottom of the opening",
@@ -527,13 +199,13 @@
     {
      "z0": 27.0,
      "z1": 59.0,
-     "stl": "/tmp/machining/cam-sim2/frame_A/frame_A_s1.stl",
-     "seconds": 47.6,
+     "stl": "/tmp/cam-sim/frame_A/frame_A_s1.stl",
+     "seconds": 19.6,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-973.5), (159.25,114.75,-940.5)) at 0.5 grid resolution",
-      "Time: 26.17 secs Triangles: 1479164 Triangles/sec: 56510.60",
+      "Time: 8.84 secs Triangles: 1479164 Triangles/sec: 167245.76",
       "Reducing mesh",
-      "Time: 18.87 secs Triangles: 7608 Reduction: 99.49%"
+      "Time: 8.80 secs Triangles: 7608 Reduction: 99.49%"
      ],
      "not_implemented": [],
      "errors": []
@@ -541,13 +213,13 @@
     {
      "z0": 59.0,
      "z1": 91.0,
-     "stl": "/tmp/machining/cam-sim2/frame_A/frame_A_s2.stl",
-     "seconds": 48.6,
+     "stl": "/tmp/cam-sim/frame_A/frame_A_s2.stl",
+     "seconds": 22.8,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-941.5), (159.25,114.75,-908.5)) at 0.5 grid resolution",
-      "Time: 30.23 secs Triangles: 1576180 Triangles/sec: 52140.07",
+      "Time: 11.73 secs Triangles: 1576180 Triangles/sec: 134368.21",
       "Reducing mesh",
-      "Time: 16.12 secs Triangles: 11223 Reduction: 99.29%"
+      "Time: 9.01 secs Triangles: 11223 Reduction: 99.29%"
      ],
      "not_implemented": [],
      "errors": []
@@ -555,13 +227,13 @@
     {
      "z0": 91.0,
      "z1": 121.55,
-     "stl": "/tmp/machining/cam-sim2/frame_A/frame_A_s3.stl",
-     "seconds": 51.3,
+     "stl": "/tmp/cam-sim/frame_A/frame_A_s3.stl",
+     "seconds": 22.9,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-909.475), (159.25,114.75,-877.975)) at 0.5 grid resolution",
-      "Time: 31.39 secs Triangles: 1572360 Triangles/sec: 50089.83",
+      "Time: 12.03 secs Triangles: 1572360 Triangles/sec: 130715.72",
       "Reducing mesh",
-      "Time: 17.36 secs Triangles: 26653 Reduction: 98.30%"
+      "Time: 8.85 secs Triangles: 26653 Reduction: 98.30%"
      ],
      "not_implemented": [],
      "errors": []
@@ -704,13 +376,13 @@
     {
      "z0": 78.0,
      "z1": 110.0,
-     "stl": "/tmp/machining/cam-sim2/frame_C0/frame_C0_s6.stl",
-     "seconds": 55.9,
+     "stl": "/tmp/cam-sim/frame_C0/frame_C0_s6.stl",
+     "seconds": 24.7,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-159.25,-922.5), (122.05,159.25,-889.5)) at 0.5 grid resolution",
-      "Time: 44.45 secs Triangles: 961656 Triangles/sec: 21632.51",
+      "Time: 17.98 secs Triangles: 961656 Triangles/sec: 53499.56",
       "Reducing mesh",
-      "Time: 8.90 secs Triangles: 2055 Reduction: 99.79%"
+      "Time: 5.05 secs Triangles: 2055 Reduction: 99.79%"
      ],
      "not_implemented": [],
      "errors": []
@@ -718,13 +390,13 @@
     {
      "z0": 110.0,
      "z1": 114.3,
-     "stl": "/tmp/machining/cam-sim2/frame_C0/frame_C0_s7.stl",
-     "seconds": 17.6,
+     "stl": "/tmp/cam-sim/frame_C0/frame_C0_s7.stl",
+     "seconds": 7.4,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-159.25,-890.6), (122.05,159.25,-885.1)) at 0.5 grid resolution",
-      "Time: 12.45 secs Triangles: 372460 Triangles/sec: 29925.51",
+      "Time: 5.22 secs Triangles: 372460 Triangles/sec: 71288.39",
       "Reducing mesh",
-      "Time: 3.35 secs Triangles: 1534 Reduction: 99.59%"
+      "Time: 1.43 secs Triangles: 1534 Reduction: 99.59%"
      ],
      "not_implemented": [],
      "errors": []
@@ -836,13 +508,13 @@
     {
      "z0": 129.5,
      "z1": 158.75,
-     "stl": "/tmp/machining/cam-sim2/frame_C90/frame_C90_s9.stl",
-     "seconds": 17.8,
+     "stl": "/tmp/cam-sim/frame_C90/frame_C90_s9.stl",
+     "seconds": 8.2,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-114.75,-871.125), (122.05,114.75,-840.625)) at 0.5 grid resolution",
-      "Time: 9.19 secs Triangles: 646924 Triangles/sec: 70367.59",
+      "Time: 3.29 secs Triangles: 646924 Triangles/sec: 196431.51",
       "Reducing mesh",
-      "Time: 7.10 secs Triangles: 3452 Reduction: 99.47%"
+      "Time: 3.92 secs Triangles: 3452 Reduction: 99.47%"
      ],
      "not_implemented": [],
      "errors": []
@@ -961,13 +633,13 @@
     {
      "z0": 78.0,
      "z1": 110.0,
-     "stl": "/tmp/machining/cam-sim2/frame_C180/frame_C180_s6.stl",
-     "seconds": 25.0,
+     "stl": "/tmp/cam-sim/frame_C180/frame_C180_s6.stl",
+     "seconds": 12.6,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-159.25,-922.5), (122.05,159.25,-889.5)) at 0.5 grid resolution",
-      "Time: 12.99 secs Triangles: 936512 Triangles/sec: 72107.37",
+      "Time: 5.58 secs Triangles: 936424 Triangles/sec: 167702.63",
       "Reducing mesh",
-      "Time: 10.19 secs Triangles: 5332 Reduction: 99.43%"
+      "Time: 4.22 secs Triangles: 5314 Reduction: 99.43%"
      ],
      "not_implemented": [],
      "errors": []
@@ -975,13 +647,13 @@
     {
      "z0": 110.0,
      "z1": 114.3,
-     "stl": "/tmp/machining/cam-sim2/frame_C180/frame_C180_s7.stl",
-     "seconds": 11.6,
+     "stl": "/tmp/cam-sim/frame_C180/frame_C180_s7.stl",
+     "seconds": 5.1,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-159.25,-890.6), (122.05,159.25,-885.1)) at 0.5 grid resolution",
-      "Time: 3.25 secs Triangles: 674736 Triangles/sec: 207377.15",
+      "Time: 1.33 secs Triangles: 674740 Triangles/sec: 507186.41",
       "Reducing mesh",
-      "Time: 7.18 secs Triangles: 5550 Reduction: 99.18%"
+      "Time: 3.22 secs Triangles: 5560 Reduction: 99.18%"
      ],
      "not_implemented": [],
      "errors": []
@@ -996,8 +668,8 @@
     "camotics_feed_min": 2.1,
     "camotics_rapid_min": 0.31,
     "with_vf4_rapids_min": 2.22,
-    "freecad_job_cycle_time": "00:05:59",
-    "freecad_sum_of_ops_min": 5.98,
+    "freecad_job_cycle_time": "00:05:58",
+    "freecad_sum_of_ops_min": 5.97,
     "recount_min": 2.24
    },
    "ops": [
@@ -1038,7 +710,7 @@
      "tool": 7,
      "camotics_min": 0.32,
      "camotics_vf4_rapids_min": 0.25,
-     "freecad_cycle_time": "00:00:54",
+     "freecad_cycle_time": "00:00:53",
      "recount_min": 0.24
     },
     {
@@ -1166,13 +838,13 @@
     {
      "z0": 129.5,
      "z1": 158.75,
-     "stl": "/tmp/machining/cam-sim2/frame_C270/frame_C270_s9.stl",
-     "seconds": 19.9,
+     "stl": "/tmp/cam-sim/frame_C270/frame_C270_s9.stl",
+     "seconds": 9.0,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-114.75,-871.125), (122.05,114.75,-840.625)) at 0.5 grid resolution",
-      "Time: 11.57 secs Triangles: 685944 Triangles/sec: 59277.86",
+      "Time: 4.68 secs Triangles: 685944 Triangles/sec: 146512.88",
       "Reducing mesh",
-      "Time: 7.01 secs Triangles: 9948 Reduction: 98.55%"
+      "Time: 3.33 secs Triangles: 9948 Reduction: 98.55%"
      ],
      "not_implemented": [],
      "errors": []
@@ -1309,247 +981,337 @@
    ],
    "pieces_free_after_setup_cm3": [],
    "comments_with_nested_parentheses": 0
+  },
+  "floor_A": {
+   "part": "floor",
+   "rotation_model_to_setup": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "a_deg": null,
+   "moves": 1743,
+   "camotics_runs": [
+    {
+     "z0": -22.7,
+     "z1": 2.7,
+     "stl": "/tmp/cam-sim/floor_A/floor_A_s0.stl",
+     "seconds": 21.9,
+     "log_tail": [
+      "Computing surface bounded by ((-159.25,-114.75,-1023.25), (159.25,114.75,-996.75)) at 0.5 grid resolution",
+      "Time: 12.94 secs Triangles: 1555872 Triangles/sec: 120267.90",
+      "Reducing mesh",
+      "Time: 7.38 secs Triangles: 27818 Reduction: 98.21%"
+     ],
+     "not_implemented": [],
+     "errors": []
+    }
+   ],
+   "removed_cm3": 438.33,
+   "gouge_cm3_raw": 0.965,
+   "rapids_through_stock": [],
+   "n_rapids_through_stock": 0,
+   "time": {
+    "camotics_min": 51.87,
+    "camotics_feed_min": 51.58,
+    "camotics_rapid_min": 0.29,
+    "with_vf4_rapids_min": 51.69,
+    "freecad_job_cycle_time": "00:59:36",
+    "freecad_sum_of_ops_min": 59.6,
+    "recount_min": 51.73
+   },
+   "ops": [
+    {
+     "label": "Face top to z 0",
+     "tool": 1,
+     "camotics_min": 1.67,
+     "camotics_vf4_rapids_min": 1.66,
+     "freecad_cycle_time": "00:01:49",
+     "recount_min": 1.67
+    },
+    {
+     "label": "Step the 4 mm band round the pad, adaptive outside the pad",
+     "tool": 2,
+     "camotics_min": 3.89,
+     "camotics_vf4_rapids_min": 3.87,
+     "freecad_cycle_time": "00:04:00",
+     "recount_min": 3.87
+    },
+    {
+     "label": "Outside 312x222 R8, adaptive, z -4 to -12",
+     "tool": 2,
+     "camotics_min": 0.98,
+     "camotics_vf4_rapids_min": 0.95,
+     "freecad_cycle_time": "00:01:18",
+     "recount_min": 0.95
+    },
+    {
+     "label": "Floor O-ring groove 4.6 x 2.65",
+     "tool": 4,
+     "camotics_min": 35.1,
+     "camotics_vf4_rapids_min": 35.06,
+     "freecad_cycle_time": "00:36:43",
+     "recount_min": 35.08
+    },
+    {
+     "label": "Port 96 mm through: helical trepan, slug drops",
+     "tool": 2,
+     "camotics_min": 5.3,
+     "camotics_vf4_rapids_min": 5.29,
+     "freecad_cycle_time": "00:09:35",
+     "recount_min": 5.3
+    },
+    {
+     "label": "Slots 124x8 and 20x144 through, profile",
+     "tool": 9,
+     "camotics_min": 4.8,
+     "camotics_vf4_rapids_min": 4.78,
+     "freecad_cycle_time": "00:05:03",
+     "recount_min": 4.79
+    },
+    {
+     "label": "Drill 2 x 5.8 mm for the floor_dowels holes, ream after, z -14.50..-4.00, setup",
+     "tool": 14,
+     "camotics_min": 0.12,
+     "camotics_vf4_rapids_min": 0.08,
+     "freecad_cycle_time": "00:01:08",
+     "recount_min": 0.08
+    }
+   ],
+   "drills": [
+    {
+     "label": "Drill 2 x 5.8 mm for the floor_dowels holes, ream after, z -14.50..-4.00, setup",
+     "drill_mm": 5.8,
+     "model_floor_z": -14.5,
+     "tip_z": -14.5,
+     "full_diameter_to_z": -12.758,
+     "full_diameter_short_by_mm": 1.74
+    }
+   ],
+   "pieces_free_after_setup_cm3": [
+    59.17,
+    20.63
+   ],
+   "comments_with_nested_parentheses": 0
+  },
+  "floor_B": {
+   "part": "floor",
+   "rotation_model_to_setup": [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   "a_deg": null,
+   "moves": 19289,
+   "camotics_runs": [
+    {
+     "z0": -2.7,
+     "z1": 22.7,
+     "stl": "/tmp/cam-sim/floor_B/floor_B_s0.stl",
+     "seconds": 20.8,
+     "log_tail": [
+      "Computing surface bounded by ((-159.25,-114.75,-1003.25), (159.25,114.75,-976.75)) at 0.5 grid resolution",
+      "Time: 10.12 secs Triangles: 1453724 Triangles/sec: 143613.14",
+      "Reducing mesh",
+      "Time: 8.66 secs Triangles: 26982 Reduction: 98.14%"
+     ],
+     "not_implemented": [],
+     "errors": []
+    }
+   ],
+   "removed_cm3": 206.01,
+   "gouge_cm3_raw": 0.046,
+   "rapids_through_stock": [],
+   "n_rapids_through_stock": 0,
+   "time": {
+    "camotics_min": 18.09,
+    "camotics_feed_min": 17.12,
+    "camotics_rapid_min": 0.97,
+    "with_vf4_rapids_min": 17.5,
+    "freecad_job_cycle_time": "00:26:37",
+    "freecad_sum_of_ops_min": 26.62,
+    "recount_min": 17.51
+   },
+   "ops": [
+    {
+     "label": "Face bottom to 20 mm thick",
+     "tool": 1,
+     "camotics_min": 1.78,
+     "camotics_vf4_rapids_min": 1.77,
+     "freecad_cycle_time": "00:01:57",
+     "recount_min": 1.77
+    },
+    {
+     "label": "Outside below z -12 and the 18 U-notches 8 wide x 8 deep, adaptive outside the outline",
+     "tool": 9,
+     "camotics_min": 14.49,
+     "camotics_vf4_rapids_min": 14.32,
+     "freecad_cycle_time": "00:17:08",
+     "recount_min": 14.32
+    },
+    {
+     "label": "Drill 6 x 4.2 mm for the plenum_out holes, STI tap after, z 12.50..20.00, setup",
+     "tool": 7,
+     "camotics_min": 0.2,
+     "camotics_vf4_rapids_min": 0.15,
+     "freecad_cycle_time": "00:00:39",
+     "recount_min": 0.15
+    },
+    {
+     "label": "Drill 8 x 4.2 mm for the bin_brackets holes, STI tap after, z 12.50..20.00, setup",
+     "tool": 7,
+     "camotics_min": 0.25,
+     "camotics_vf4_rapids_min": 0.2,
+     "freecad_cycle_time": "00:00:46",
+     "recount_min": 0.19
+    },
+    {
+     "label": "Drill 4 x 5.3 mm for the zmount holes, STI tap after, z 11.00..20.00, setup",
+     "tool": 12,
+     "camotics_min": 0.13,
+     "camotics_vf4_rapids_min": 0.11,
+     "freecad_cycle_time": "00:00:31",
+     "recount_min": 0.1
+    },
+    {
+     "label": "Drill 4 x 6.3 mm for the legs holes, STI tap after, z 9.00..20.00, setup",
+     "tool": 13,
+     "camotics_min": 0.21,
+     "camotics_vf4_rapids_min": 0.15,
+     "freecad_cycle_time": "00:01:42",
+     "recount_min": 0.15
+    },
+    {
+     "label": "Drill 4 x 6.3 mm for the zp_posts holes, STI tap after, z 9.50..20.00, setup",
+     "tool": 13,
+     "camotics_min": 0.18,
+     "camotics_vf4_rapids_min": 0.13,
+     "freecad_cycle_time": "00:00:58",
+     "recount_min": 0.13
+    },
+    {
+     "label": "Drill 2 x 6.3 mm for the module_flange holes, STI tap after, z 6.50..20.00, setup",
+     "tool": 13,
+     "camotics_min": 0.1,
+     "camotics_vf4_rapids_min": 0.08,
+     "freecad_cycle_time": "00:00:26",
+     "recount_min": 0.08
+    },
+    {
+     "label": "Drill 2 x 5.8 mm step z -20.00..-10.00, model, dowel or diamond-pin holes, ream 6 H7 after",
+     "tool": 14,
+     "camotics_min": 0.08,
+     "camotics_vf4_rapids_min": 0.06,
+     "freecad_cycle_time": "00:00:24",
+     "recount_min": 0.06
+    },
+    {
+     "label": "Drill 18 x 4.2 mm step z -12.00..-4.00, model, through",
+     "tool": 7,
+     "camotics_min": 0.67,
+     "camotics_vf4_rapids_min": 0.53,
+     "freecad_cycle_time": "00:02:06",
+     "recount_min": 0.53
+    }
+   ],
+   "drills": [
+    {
+     "label": "Drill 6 x 4.2 mm for the plenum_out holes, STI tap after, z 12.50..20.00, setup",
+     "drill_mm": 4.2,
+     "model_floor_z": 12.5,
+     "tip_z": 12.5,
+     "full_diameter_to_z": 13.762,
+     "full_diameter_short_by_mm": 1.26
+    },
+    {
+     "label": "Drill 8 x 4.2 mm for the bin_brackets holes, STI tap after, z 12.50..20.00, setup",
+     "drill_mm": 4.2,
+     "model_floor_z": 12.5,
+     "tip_z": 12.5,
+     "full_diameter_to_z": 13.762,
+     "full_diameter_short_by_mm": 1.26
+    },
+    {
+     "label": "Drill 4 x 5.3 mm for the zmount holes, STI tap after, z 11.00..20.00, setup",
+     "drill_mm": 5.3,
+     "model_floor_z": 11.0,
+     "tip_z": 11.0,
+     "full_diameter_to_z": 12.592,
+     "full_diameter_short_by_mm": 1.59
+    },
+    {
+     "label": "Drill 4 x 6.3 mm for the legs holes, STI tap after, z 9.00..20.00, setup",
+     "drill_mm": 6.3,
+     "model_floor_z": 9.0,
+     "tip_z": 9.0,
+     "full_diameter_to_z": 10.893,
+     "full_diameter_short_by_mm": 1.89
+    },
+    {
+     "label": "Drill 4 x 6.3 mm for the zp_posts holes, STI tap after, z 9.50..20.00, setup",
+     "drill_mm": 6.3,
+     "model_floor_z": 9.5,
+     "tip_z": 9.5,
+     "full_diameter_to_z": 11.393,
+     "full_diameter_short_by_mm": 1.89
+    },
+    {
+     "label": "Drill 2 x 6.3 mm for the module_flange holes, STI tap after, z 6.50..20.00, setup",
+     "drill_mm": 6.3,
+     "model_floor_z": 6.5,
+     "tip_z": 6.5,
+     "full_diameter_to_z": 8.393,
+     "full_diameter_short_by_mm": 1.89
+    },
+    {
+     "label": "Drill 2 x 5.8 mm step z -20.00..-10.00, model, dowel or diamond-pin holes, ream 6 H7 after",
+     "drill_mm": 5.8,
+     "model_floor_z": 10.0,
+     "tip_z": 10.0,
+     "full_diameter_to_z": 11.742,
+     "full_diameter_short_by_mm": 1.74
+    },
+    {
+     "label": "Drill 18 x 4.2 mm step z -12.00..-4.00, model, through",
+     "drill_mm": 4.2,
+     "model_floor_z": 4.0,
+     "tip_z": 2.763,
+     "full_diameter_to_z": 4.025,
+     "full_diameter_short_by_mm": 0.02
+    }
+   ],
+   "pieces_free_after_setup_cm3": [
+    52.6,
+    18.34
+   ],
+   "comments_with_nested_parentheses": 0
   }
  },
  "parts": {
-  "floor": {
-   "target_cm3": 1114.12,
-   "simulated_cm3": 1115.94,
-   "stock_cm3": 1814.83,
-   "gouge_all_cm3": 1.011,
-   "leftover_all_cm3": 2.822,
-   "gouge_deeper_than_min_cm3": 0.0,
-   "leftover_deeper_than_min_cm3": 0.001,
-   "min_depth_mm": 1.0,
-   "n_gouge_regions": 0,
-   "n_leftover_regions": 8,
-   "max_gouge_depth_mm": 0.5,
-   "max_leftover_mm": 1.0,
-   "loose_pieces": [
-    {
-     "volume_cm3": 52.6,
-     "bbox": [
-      [
-       -29.0,
-       29.0
-      ],
-      [
-       -29.0,
-       29.0
-      ],
-      [
-       -20.0,
-       0.0
-      ]
-     ]
-    },
-    {
-     "volume_cm3": 12.74,
-     "bbox": [
-      [
-       96.5,
-       103.5
-      ],
-      [
-       -45.5,
-       45.5
-      ],
-      [
-       -20.0,
-       0.0
-      ]
-     ]
-    }
-   ],
-   "n_loose_pieces": 2,
-   "gouges": [],
-   "leftovers": [
-    {
-     "volume_mm3": 0.1,
-     "max_depth_mm": 1.0,
-     "deepest_at": [
-      -47.75,
-      -5.25,
-      -19.75
-     ],
-     "bbox": [
-      [
-       -48.0,
-       -47.5
-      ],
-      [
-       -5.5,
-       -5.0
-      ],
-      [
-       -20.0,
-       -19.5
-      ]
-     ]
-    },
-    {
-     "volume_mm3": 0.1,
-     "max_depth_mm": 1.0,
-     "deepest_at": [
-      -47.75,
-      5.25,
-      -19.75
-     ],
-     "bbox": [
-      [
-       -48.0,
-       -47.5
-      ],
-      [
-       5.0,
-       5.5
-      ],
-      [
-       -20.0,
-       -19.5
-      ]
-     ]
-    },
-    {
-     "volume_mm3": 0.1,
-     "max_depth_mm": 1.0,
-     "deepest_at": [
-      -5.25,
-      -47.75,
-      -19.75
-     ],
-     "bbox": [
-      [
-       -5.5,
-       -5.0
-      ],
-      [
-       -48.0,
-       -47.5
-      ],
-      [
-       -20.0,
-       -19.5
-      ]
-     ]
-    },
-    {
-     "volume_mm3": 0.1,
-     "max_depth_mm": 1.0,
-     "deepest_at": [
-      -5.25,
-      47.75,
-      -19.75
-     ],
-     "bbox": [
-      [
-       -5.5,
-       -5.0
-      ],
-      [
-       47.5,
-       48.0
-      ],
-      [
-       -20.0,
-       -19.5
-      ]
-     ]
-    },
-    {
-     "volume_mm3": 0.1,
-     "max_depth_mm": 1.0,
-     "deepest_at": [
-      5.25,
-      -47.75,
-      -19.75
-     ],
-     "bbox": [
-      [
-       5.0,
-       5.5
-      ],
-      [
-       -48.0,
-       -47.5
-      ],
-      [
-       -20.0,
-       -19.5
-      ]
-     ]
-    },
-    {
-     "volume_mm3": 0.1,
-     "max_depth_mm": 1.0,
-     "deepest_at": [
-      5.25,
-      47.75,
-      -19.75
-     ],
-     "bbox": [
-      [
-       5.0,
-       5.5
-      ],
-      [
-       47.5,
-       48.0
-      ],
-      [
-       -20.0,
-       -19.5
-      ]
-     ]
-    },
-    {
-     "volume_mm3": 0.1,
-     "max_depth_mm": 1.0,
-     "deepest_at": [
-      47.75,
-      -5.25,
-      -19.75
-     ],
-     "bbox": [
-      [
-       47.5,
-       48.0
-      ],
-      [
-       -5.5,
-       -5.0
-      ],
-      [
-       -20.0,
-       -19.5
-      ]
-     ]
-    },
-    {
-     "volume_mm3": 0.1,
-     "max_depth_mm": 1.0,
-     "deepest_at": [
-      47.75,
-      5.25,
-      -19.75
-     ],
-     "bbox": [
-      [
-       47.5,
-       48.0
-      ],
-      [
-       5.0,
-       5.5
-      ],
-      [
-       -20.0,
-       -19.5
-      ]
-     ]
-    }
-   ]
-  },
   "frame": {
    "target_cm3": 1584.09,
    "simulated_cm3": 1589.98,
@@ -2139,6 +1901,244 @@
       [
        13.0,
        13.5
+      ]
+     ]
+    }
+   ]
+  },
+  "floor": {
+   "target_cm3": 1097.59,
+   "simulated_cm3": 1099.55,
+   "stock_cm3": 1814.83,
+   "gouge_all_cm3": 1.011,
+   "leftover_all_cm3": 2.966,
+   "gouge_deeper_than_min_cm3": 0.0,
+   "leftover_deeper_than_min_cm3": 0.001,
+   "min_depth_mm": 1.0,
+   "n_gouge_regions": 0,
+   "n_leftover_regions": 8,
+   "max_gouge_depth_mm": 0.5,
+   "max_leftover_mm": 1.0,
+   "loose_pieces": [
+    {
+     "volume_cm3": 52.6,
+     "bbox": [
+      [
+       -29.0,
+       29.0
+      ],
+      [
+       -29.0,
+       29.0
+      ],
+      [
+       -20.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "volume_cm3": 18.34,
+     "bbox": [
+      [
+       96.5,
+       103.5
+      ],
+      [
+       -59.5,
+       71.5
+      ],
+      [
+       -20.0,
+       0.0
+      ]
+     ]
+    }
+   ],
+   "n_loose_pieces": 2,
+   "gouges": [],
+   "leftovers": [
+    {
+     "volume_mm3": 0.1,
+     "max_depth_mm": 1.0,
+     "deepest_at": [
+      -47.75,
+      -5.25,
+      -19.75
+     ],
+     "bbox": [
+      [
+       -48.0,
+       -47.5
+      ],
+      [
+       -5.5,
+       -5.0
+      ],
+      [
+       -20.0,
+       -19.5
+      ]
+     ]
+    },
+    {
+     "volume_mm3": 0.1,
+     "max_depth_mm": 1.0,
+     "deepest_at": [
+      -47.75,
+      5.25,
+      -19.75
+     ],
+     "bbox": [
+      [
+       -48.0,
+       -47.5
+      ],
+      [
+       5.0,
+       5.5
+      ],
+      [
+       -20.0,
+       -19.5
+      ]
+     ]
+    },
+    {
+     "volume_mm3": 0.1,
+     "max_depth_mm": 1.0,
+     "deepest_at": [
+      -5.25,
+      -47.75,
+      -19.75
+     ],
+     "bbox": [
+      [
+       -5.5,
+       -5.0
+      ],
+      [
+       -48.0,
+       -47.5
+      ],
+      [
+       -20.0,
+       -19.5
+      ]
+     ]
+    },
+    {
+     "volume_mm3": 0.1,
+     "max_depth_mm": 1.0,
+     "deepest_at": [
+      -5.25,
+      47.75,
+      -19.75
+     ],
+     "bbox": [
+      [
+       -5.5,
+       -5.0
+      ],
+      [
+       47.5,
+       48.0
+      ],
+      [
+       -20.0,
+       -19.5
+      ]
+     ]
+    },
+    {
+     "volume_mm3": 0.1,
+     "max_depth_mm": 1.0,
+     "deepest_at": [
+      5.25,
+      -47.75,
+      -19.75
+     ],
+     "bbox": [
+      [
+       5.0,
+       5.5
+      ],
+      [
+       -48.0,
+       -47.5
+      ],
+      [
+       -20.0,
+       -19.5
+      ]
+     ]
+    },
+    {
+     "volume_mm3": 0.1,
+     "max_depth_mm": 1.0,
+     "deepest_at": [
+      5.25,
+      47.75,
+      -19.75
+     ],
+     "bbox": [
+      [
+       5.0,
+       5.5
+      ],
+      [
+       47.5,
+       48.0
+      ],
+      [
+       -20.0,
+       -19.5
+      ]
+     ]
+    },
+    {
+     "volume_mm3": 0.1,
+     "max_depth_mm": 1.0,
+     "deepest_at": [
+      47.75,
+      -5.25,
+      -19.75
+     ],
+     "bbox": [
+      [
+       47.5,
+       48.0
+      ],
+      [
+       -5.5,
+       -5.0
+      ],
+      [
+       -20.0,
+       -19.5
+      ]
+     ]
+    },
+    {
+     "volume_mm3": 0.1,
+     "max_depth_mm": 1.0,
+     "deepest_at": [
+      47.75,
+      5.25,
+      -19.75
+     ],
+     "bbox": [
+      [
+       47.5,
+       48.0
+      ],
+      [
+       5.0,
+       5.5
+      ],
+      [
+       -20.0,
+       -19.5
       ]
      ]
     }

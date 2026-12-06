@@ -29,15 +29,15 @@
   }
  },
  "chamber_floor_plate": {
-  "waste_cm3": 925.1,
+  "waste_cm3": 941.6,
   "setups": {
    "+z": {
-    "removable_cm3": 747.0,
+    "removable_cm3": 765.2,
     "only_this_setup_cm3": 18.62
    },
    "-z": {
-    "removable_cm3": 713.8,
-    "only_this_setup_cm3": 13.52
+    "removable_cm3": 732.5,
+    "only_this_setup_cm3": 14.04
    },
    "+x": {
     "removable_cm3": 546.8,

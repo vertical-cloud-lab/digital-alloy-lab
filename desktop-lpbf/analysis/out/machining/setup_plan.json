@@ -1,6 +1,6 @@
 {
  "units": "mm, minutes; model frame of cad/lpbf_low.py (origin at the floor's top centre, +y to the back)",
- "generated_utc": "2026-11-25T03:51Z",
+ "generated_utc": "2026-12-06T07:59Z",
  "how_to_animate": "Start from CHAMBER_OPS[part]['blank']; in each setup turn the part by rotation_model_to_machine (rows are machine x, y, z in model coordinates; for the 4th-axis setup use index[A]), and for each op cut, in order, the solids it lists: 'FR-xx'/'FP-xx' are lpbf_low.CHAMBER_OPS[...]['ops'] entries, 'J:<key>' the tools in joints.CUTS['Process chamber body' / 'Chamber floor plate'] with that key. The spindle stays vertical (machine +z). FR-01 / FP-01 is the outside trim and both faces, shared between the two flat setups (bottom face and lower half of the profile first, then the rest).",
  "machines": {
   "mill": {
@@ -508,8 +508,8 @@
      "gcode": [
       "gcode/frame_B.ngc"
      ],
-     "recount_min": 7.0,
-     "camotics_min": 7.37,
+     "recount_min": 6.9,
+     "camotics_min": 7.28,
      "tool_changes": 6,
      "rapids_through_stock": 0,
      "ops": {
@@ -522,7 +522,7 @@
        {
         "label": "Outside 312x222 R8, adaptive, bottom up to mid-height",
         "tool": "T2",
-        "minutes": 2.14
+        "minutes": 2.03
        },
        {
         "label": "Rebate 8 x 3.9 round the bottom of the opening",
@@ -1034,14 +1034,14 @@
   },
   "model_volumes_cm3": {
    "blank_cm3": 2335.2,
-   "part_cm3": 1113.1,
+   "part_cm3": 1096.6,
    "op_cm3": {
     "FP-01": 950.98,
     "FP-02": 35.02,
     "FP-03": 11.54,
     "FP-04": 145.11,
     "FP-05": 19.58,
-    "FP-06": 41.33,
+    "FP-06": 57.33,
     "FP-07": 1.24
    },
    "joint_holes": {
@@ -1049,7 +1049,7 @@
     "floor_dowels": 2,
     "module_flange": 4,
     "plenum_out": 12,
-    "funnel": 8,
+    "bin_brackets": 16,
     "zmount": 8,
     "legs": 8,
     "zp_posts": 8
@@ -1060,7 +1060,7 @@
     "FP-03": "floor O-ring face gland in the pad's top face (4.6 x 2.65, 1.5 mm outside the walls)",
     "FP-04": "module port \u00d896 H7 (every module's spigot), 20 deg x 2.5 mm lead-in chamfer on its lower edge",
     "FP-05": "cross-flow outlet slot 124 x 8 near the door, round ends",
-    "FP-06": "overflow slot 20 x 104, R4 corners",
+    "FP-06": "overflow slot 20 x 144, R4 corners (the brush cartridge's length; was 20 x 104)",
     "FP-07": "module thumb-screw pre-holes and the dowel / diamond-pin holes, from below"
    },
    "name": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)"
@@ -1212,7 +1212,7 @@
      },
      {
       "id": "P-S1-5",
-      "feature": "outlet slot 124 x 8 and overflow slot 20 x 104 through",
+      "feature": "outlet slot 124 x 8 and overflow slot 20 x 144 through (20 x 104 before 2026-12-06)",
       "cuts": [
        "FP-05",
        "FP-06"
@@ -1224,8 +1224,8 @@
        "stick_out_mm": 25.0,
        "holder": "CT40 ER20"
       },
-      "strategy": "1/4 in. end mill round each slot's outline, 0.5 mm past the blank (programmed): the 20 x 104 slot's 7 x 91 core drops, so hold it",
-      "minutes": 5.3
+      "strategy": "1/4 in. end mill round each slot's outline, 0.5 mm past the blank (programmed): the 20 x 144 slot's 7 x 131 core drops, so hold it",
+      "minutes": 5.9
      },
      {
       "id": "P-S1-6",
@@ -1252,8 +1252,8 @@
      "gcode": [
       "gcode/floor_A.ngc"
      ],
-     "recount_min": 51.03,
-     "camotics_min": 51.18,
+     "recount_min": 51.73,
+     "camotics_min": 51.87,
      "tool_changes": 6,
      "rapids_through_stock": 0,
      "ops": {
@@ -1284,9 +1284,9 @@
         "minutes": 5.3
        },
        {
-        "label": "Slots 124x8 and 20x104 through, profile",
+        "label": "Slots 124x8 and 20x144 through, profile",
         "tool": "T5",
-        "minutes": 4.1
+        "minutes": 4.79
        },
        {
         "label": "Drill 2 x 5.8 mm for the floor_dowels holes, ream after, z -14.50..-4.00, setup",
@@ -1357,12 +1357,12 @@
      },
      {
       "id": "P-S2-4",
-      "feature": "module-screw M6 STI and dowel / diamond-pin holes; outlet-plenum, funnel and Z-flange inserts (M4/M5 STI); leg inserts (M6 STI)",
+      "feature": "module-screw M6 STI and dowel / diamond-pin holes; outlet-plenum, overflow-bin bracket and Z-flange inserts (M4/M5 STI); leg inserts (M6 STI)",
       "cuts": [
        "FP-07",
        "J:module_flange",
        "J:plenum_out",
-       "J:funnel",
+       "J:bin_brackets",
        "J:zmount",
        "J:legs"
       ],
@@ -1374,7 +1374,7 @@
        "holder": "CT40 ER20"
       },
       "strategy": "spot T6; STI drills T8/T9/6.3 mm; STI taps",
-      "minutes": 5.9
+      "minutes": 6.8
      },
      {
       "id": "P-S2-5",
@@ -1400,8 +1400,8 @@
      "gcode": [
       "gcode/floor_B.ngc"
      ],
-     "recount_min": 17.36,
-     "camotics_min": 17.93,
+     "recount_min": 17.51,
+     "camotics_min": 18.09,
      "tool_changes": 7,
      "rapids_through_stock": 0,
      "ops": {
@@ -1414,7 +1414,7 @@
        {
         "label": "Outside below z -12 and the 18 U-notches 8 wide x 8 deep, adaptive outside the outline",
         "tool": "T5",
-        "minutes": 14.26
+        "minutes": 14.32
        },
        {
         "label": "Drill 6 x 4.2 mm for the plenum_out holes, STI tap after, z 12.50..20.00, setup",
@@ -1422,14 +1422,14 @@
         "minutes": 0.15
        },
        {
-        "label": "Drill 4 x 4.2 mm for the funnel holes, STI tap after, z 12.50..20.00, setup",
+        "label": "Drill 8 x 4.2 mm for the bin_brackets holes, STI tap after, z 12.50..20.00, setup",
         "tool": "T8",
-        "minutes": 0.1
+        "minutes": 0.19
        },
        {
         "label": "Drill 4 x 5.3 mm for the zmount holes, STI tap after, z 11.00..20.00, setup",
         "tool": "T9",
-        "minutes": 0.11
+        "minutes": 0.1
        },
        {
         "label": "Drill 4 x 6.3 mm for the legs holes, STI tap after, z 9.00..20.00, setup",
@@ -1462,7 +1462,7 @@
     }
    }
   ],
-  "run_minutes_on_mill": 53
+  "run_minutes_on_mill": 54
  },
  "parts": {
   "base_plate_process_module_mic_6_15_mm": {
@@ -1605,10 +1605,10 @@
    "pitch": 0.6,
    "three_axis": [
     "-z",
-    "+z"
+    "-y"
    ],
    "n3": 2,
-   "unreachable_pct": 0.22,
+   "unreachable_pct": 0.28,
    "four_axis": {
     "x": {
      "setups": 1,
@@ -1652,7 +1652,7 @@
    "fits_hrt210": true,
    "mass_ok": true,
    "special": "",
-   "summary": "3-axis: 2 setups (-z, +z); 4th axis along x: 1 (one clamping for +z, -z, +y, -y)",
+   "summary": "3-axis: 2 setups (-z, -y); 4th axis along x: 1 (one clamping for +z, -z, +y, -y)",
    "n4_used": 1
   },
   "z_mounting_flange_bolted_under_the_floor": {
@@ -2580,24 +2580,24 @@
    "summary": "3-axis: 2 setups (+x, -z); 4th axis along x: 1 (one clamping for +z, -z, +y, -y)",
    "n4_used": 1
   },
-  "overflow_funnel_block_316l_bolted_fkm_face_o_ring": {
-   "name": "Overflow funnel block (316L, bolted, FKM face O-ring)",
-   "mat": "ss316l",
-   "mass_kg": 0.75,
+  "overflow_bin_cam_shafts_2_x_17_4_ph_h1025_5_the_left_one_193": {
+   "name": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
+   "mat": "ss304",
+   "mass_kg": 0.02,
    "bbox_mm": [
-    50.0,
-    132.0,
-    22.0
+    46.0,
+    232.5,
+    5.0
    ],
-   "machine": "3-axis VMC",
-   "stock": "1 in. plate, 56 x 138 mm",
-   "pitch": 0.4,
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d85 mm ground 17-4 PH rod x 239 mm",
+   "pitch": 0.6,
    "three_axis": [
-    "-z",
+    "+y",
     "+z"
    ],
    "n3": 2,
-   "unreachable_pct": 4.73,
+   "unreachable_pct": 0.0,
    "four_axis": {
     "x": {
      "setups": 1,
@@ -2608,7 +2608,7 @@
       "-y"
      ],
      "extra_3axis": [],
-     "swing_mm": 66.7
+     "swing_mm": 115.9
     },
     "y": {
      "setups": 1,
@@ -2619,10 +2619,320 @@
       "-x"
      ],
      "extra_3axis": [],
-     "swing_mm": 27.0
+     "swing_mm": 22.5
     },
     "z": {
-     "setups": 3,
+     "setups": 1,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 118.0
+    }
+   },
+   "best_axis": "y",
+   "n4": 1,
+   "swing_mm": 22.5,
+   "fits_hrt210": true,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 2 setups (+y, +z); 4th axis along y: 1 (one clamping for +z, -z, +x, -x)",
+   "n4_used": 1
+  },
+  "overflow_bin_cam_crank_left_17_4_ph_5_a_15_mm_arm_and_a_16_m": {
+   "name": "Overflow bin cam crank, left (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the left shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
+   "mat": "ss304",
+   "mass_kg": 0.0,
+   "bbox_mm": [
+    17.5,
+    20.5,
+    5.0
+   ],
+   "machine": "saw, then TIG-welded to its shaft",
+   "stock": "\u00d85 mm ground 17-4 PH rod x 39 mm",
+   "pitch": 0.25,
+   "three_axis": [
+    "+x",
+    "+z"
+   ],
+   "n3": 2,
+   "unreachable_pct": 0.0,
+   "four_axis": {
+    "x": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 10.1
+    },
+    "y": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 8.9
+    },
+    "z": {
+     "setups": 1,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 13.3
+    }
+   },
+   "best_axis": "y",
+   "n4": 1,
+   "swing_mm": 8.9,
+   "fits_hrt210": true,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 2 setups (+x, +z); 4th axis along y: 1 (one clamping for +z, -z, +x, -x)",
+   "n4_used": 1
+  },
+  "overflow_bin_cam_crank_right_17_4_ph_5_a_15_mm_arm_and_a_16_": {
+   "name": "Overflow bin cam crank, right (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the right shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
+   "mat": "ss304",
+   "mass_kg": 0.0,
+   "bbox_mm": [
+    17.5,
+    20.5,
+    5.0
+   ],
+   "machine": "saw, then TIG-welded to its shaft",
+   "stock": "\u00d85 mm ground 17-4 PH rod x 39 mm",
+   "pitch": 0.25,
+   "three_axis": [
+    "-y",
+    "+x"
+   ],
+   "n3": 2,
+   "unreachable_pct": 0.09,
+   "four_axis": {
+    "x": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 10.4
+    },
+    "y": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 8.9
+    },
+    "z": {
+     "setups": 1,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 13.3
+    }
+   },
+   "best_axis": "y",
+   "n4": 1,
+   "swing_mm": 8.9,
+   "fits_hrt210": true,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 2 setups (-y, +x); 4th axis along y: 1 (one clamping for +z, -z, +x, -x)",
+   "n4_used": 1
+  },
+  "overflow_bin_cam_lobes_front_2_x_17_4_ph_10_x_8_1_5_mm_off_c": {
+   "name": "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+   "mat": "steel",
+   "mass_kg": 0.01,
+   "bbox_mm": [
+    51.0,
+    8.0,
+    10.0
+   ],
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d80.625 in. 17-4 PH bar x 14 mm",
+   "pitch": 0.25,
+   "three_axis": [
+    "+y",
+    "+z"
+   ],
+   "n3": 2,
+   "unreachable_pct": 0.0,
+   "four_axis": {
+    "x": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 6.2
+    },
+    "y": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 25.4
+    },
+    "z": {
+     "setups": 1,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 25.7
+    }
+   },
+   "best_axis": "x",
+   "n4": 1,
+   "swing_mm": 6.2,
+   "fits_hrt210": true,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 2 setups (+y, +z); 4th axis along x: 1 (one clamping for +z, -z, +y, -y)",
+   "n4_used": 1
+  },
+  "overflow_bin_cam_lobes_back_2_x_17_4_ph_10_x_8_1_5_mm_off_ce": {
+   "name": "Overflow bin cam lobes, back (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+   "mat": "steel",
+   "mass_kg": 0.01,
+   "bbox_mm": [
+    51.0,
+    8.0,
+    10.0
+   ],
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d80.625 in. 17-4 PH bar x 14 mm",
+   "pitch": 0.25,
+   "three_axis": [
+    "+y",
+    "+z"
+   ],
+   "n3": 2,
+   "unreachable_pct": 0.0,
+   "four_axis": {
+    "x": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 6.2
+    },
+    "y": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 25.4
+    },
+    "z": {
+     "setups": 1,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 25.7
+    }
+   },
+   "best_axis": "x",
+   "n4": 1,
+   "swing_mm": 6.2,
+   "fits_hrt210": true,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 2 setups (+y, +z); 4th axis along x: 1 (one clamping for +z, -z, +y, -y)",
+   "n4_used": 1
+  },
+  "overflow_bin_cam_brackets_4_x_6061_a_9_mm_leg_under_the_floo": {
+   "name": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
+   "mat": "al6061",
+   "mass_kg": 0.04,
+   "bbox_mm": [
+    70.0,
+    124.0,
+    39.0
+   ],
+   "machine": "3-axis VMC",
+   "stock": "1 in. plate, 25 x 45 mm",
+   "pitch": 0.4,
+   "three_axis": [
+    "-z",
+    "+z"
+   ],
+   "n3": 2,
+   "unreachable_pct": 2.66,
+   "four_axis": {
+    "x": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 64.8
+    },
+    "y": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 39.9
+    },
+    "z": {
+     "setups": 2,
      "rotary_faces": [
       "+x",
       "-x",
@@ -2630,39 +2940,105 @@
       "-y"
      ],
      "extra_3axis": [
-      "+z",
       "-z"
      ],
-     "swing_mm": 70.3
+     "swing_mm": 70.9
     }
    },
    "best_axis": "y",
    "n4": 1,
-   "swing_mm": 27.0,
+   "swing_mm": 39.9,
    "fits_hrt210": true,
    "mass_ok": true,
    "special": "",
    "summary": "3-axis: 2 setups (-z, +z); 4th axis along y: 1 (one clamping for +z, -z, +x, -x)",
    "n4_used": 1
   },
-  "overflow_jar_sensor_bracket_6061_6_mm_on_the_front_right_leg": {
-   "name": "Overflow-jar sensor bracket (6061, 6 mm, on the front-right leg)",
+  "overflow_bin_shaft_front_support_6061_6_mm_plate_on_the_fron": {
+   "name": "Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped \u00d85 bore under the right shaft)",
    "mat": "al6061",
    "mass_kg": 0.01,
    "bbox_mm": [
+    38.5,
+    6.0,
+    26.0
+   ],
+   "machine": "3-axis VMC",
+   "stock": "0.375 in. plate, 32 x 44 mm",
+   "pitch": 0.25,
+   "three_axis": [
+    "-x",
+    "+y",
+    "+z"
+   ],
+   "n3": 3,
+   "unreachable_pct": 2.06,
+   "four_axis": {
+    "x": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 13.2
+    },
+    "y": {
+     "setups": 2,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [
+      "+y"
+     ],
+     "swing_mm": 23.1
+    },
+    "z": {
+     "setups": 2,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [
+      "+z"
+     ],
+     "swing_mm": 19.3
+    }
+   },
+   "best_axis": "x",
+   "n4": 1,
+   "swing_mm": 13.2,
+   "fits_hrt210": true,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 3 setups (-x, +y, +z); 4th axis along x: 1 (one clamping for +z, -z, +y, -y)",
+   "n4_used": 1
+  },
+  "overflow_bin_sensor_bracket_6061_6_mm_on_the_front_right_leg": {
+   "name": "Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)",
+   "mat": "al6061",
+   "mass_kg": 0.02,
+   "bbox_mm": [
     18.0,
-    35.0,
+    51.0,
     24.0
    ],
    "machine": "3-axis VMC",
-   "stock": "1 in. plate, 30 x 41 mm",
+   "stock": "1 in. plate, 30 x 57 mm",
    "pitch": 0.25,
    "three_axis": [
     "+y",
     "+x"
    ],
    "n3": 2,
-   "unreachable_pct": 1.8,
+   "unreachable_pct": 1.43,
    "four_axis": {
     "x": {
      "setups": 2,
@@ -2675,7 +3051,7 @@
      "extra_3axis": [
       "+x"
      ],
-     "swing_mm": 21.0
+     "swing_mm": 28.0
     },
     "y": {
      "setups": 2,
@@ -2699,12 +3075,12 @@
       "-y"
      ],
      "extra_3axis": [],
-     "swing_mm": 19.5
+     "swing_mm": 26.9
     }
    },
    "best_axis": "z",
    "n4": 1,
-   "swing_mm": 19.5,
+   "swing_mm": 26.9,
    "fits_hrt210": true,
    "mass_ok": true,
    "special": "",
@@ -2911,7 +3287,7 @@
   "chamber_floor_plate_6061_t6_20_mm_bolted_under_the_frame_flo": {
    "name": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
    "mat": "al6061",
-   "mass_kg": 3.01,
+   "mass_kg": 2.96,
    "bbox_mm": [
     312.0,
     222.0,
@@ -2926,7 +3302,7 @@
     "-z"
    ],
    "n3": 3,
-   "unreachable_pct": 0.3,
+   "unreachable_pct": 0.33,
    "four_axis": {
     "x": {
      "setups": 1,
@@ -4139,6 +4515,134 @@
    "summary": "3-axis: 2 setups (+x, -x); 4th axis along x: 1 (one clamping for +z, -z, +y, -y)",
    "n4_used": 1
   },
+  "door_balance_cranks_2_x_6061_6_mm_screwed_to_the_door_s_end_": {
+   "name": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
+   "mat": "al6061",
+   "mass_kg": 0.02,
+   "bbox_mm": [
+    260.0,
+    29.5,
+    47.0
+   ],
+   "machine": "3-axis VMC",
+   "stock": "0.375 in. plate, 36 x 53 mm",
+   "pitch": 0.6,
+   "three_axis": [
+    "+z",
+    "-x"
+   ],
+   "n3": 2,
+   "unreachable_pct": 0.16,
+   "four_axis": {
+    "x": {
+     "setups": 2,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [
+      "-x"
+     ],
+     "swing_mm": 27.4
+    },
+    "y": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 131.8
+    },
+    "z": {
+     "setups": 1,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 130.5
+    }
+   },
+   "best_axis": "z",
+   "n4": 1,
+   "swing_mm": 130.5,
+   "fits_hrt210": true,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 2 setups (+z, -x); 4th axis along z: 1 (one clamping for +x, -x, +y, -y)",
+   "n4_used": 1
+  },
+  "door_balance_housing_right_6061_the_spring_s_fixed_end_in_it": {
+   "name": "Door balance housing, right (6061; the spring's fixed end in it, flanged onto the chamber's right side face with 2 x M5)",
+   "mat": "al6061",
+   "mass_kg": 0.03,
+   "bbox_mm": [
+    9.0,
+    68.0,
+    32.0
+   ],
+   "machine": "3-axis VMC",
+   "stock": "0.5 in. plate, 38 x 74 mm",
+   "pitch": 0.4,
+   "three_axis": [
+    "+y",
+    "+x"
+   ],
+   "n3": 2,
+   "unreachable_pct": 0.0,
+   "four_axis": {
+    "x": {
+     "setups": 2,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [
+      "+x"
+     ],
+     "swing_mm": 37.3
+    },
+    "y": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 16.4
+    },
+    "z": {
+     "setups": 1,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 34.1
+    }
+   },
+   "best_axis": "y",
+   "n4": 1,
+   "swing_mm": 16.4,
+   "fits_hrt210": true,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 2 setups (+y, +x); 4th axis along y: 1 (one clamping for +z, -z, +x, -x)",
+   "n4_used": 1
+  },
   "draw_latch_brackets_on_the_door_s_ears_2_x_6061_6_mm_plate_o": {
    "name": "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)",
    "mat": "al6061",
@@ -4645,6 +5149,70 @@
    "summary": "3-axis: 2 setups (+y, +z); 4th axis along z: 1 (one clamping for +x, -x, +y, -y)",
    "n4_used": 1
   },
+  "door_balance_spring_seat_left_6061_2_8_mm_plate_screwed_to_t": {
+   "name": "Door balance spring seat, left (6061, 2.8 mm plate screwed to the door drive's face; the left spring's fixed end and its cover in it)",
+   "mat": "al6061",
+   "mass_kg": 0.01,
+   "bbox_mm": [
+    2.8,
+    36.0,
+    36.0
+   ],
+   "machine": "3-axis VMC",
+   "stock": "0.25 in. plate, 42 x 42 mm",
+   "pitch": 0.25,
+   "three_axis": [
+    "+z",
+    "+x"
+   ],
+   "n3": 2,
+   "unreachable_pct": 0.0,
+   "four_axis": {
+    "x": {
+     "setups": 2,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [
+      "+x"
+     ],
+     "swing_mm": 25.3
+    },
+    "y": {
+     "setups": 1,
+     "rotary_faces": [
+      "+z",
+      "-z",
+      "+x",
+      "-x"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 17.9
+    },
+    "z": {
+     "setups": 1,
+     "rotary_faces": [
+      "+x",
+      "-x",
+      "+y",
+      "-y"
+     ],
+     "extra_3axis": [],
+     "swing_mm": 17.9
+    }
+   },
+   "best_axis": "y",
+   "n4": 1,
+   "swing_mm": 17.9,
+   "fits_hrt210": true,
+   "mass_ok": true,
+   "special": "",
+   "summary": "3-axis: 2 setups (+z, +x); 4th axis along y: 1 (one clamping for +z, -z, +x, -x)",
+   "n4_used": 1
+  },
   "door_drive_bracket_6061_4_mm_flanged_onto_the_chamber_s_left": {
    "name": "Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)",
    "mat": "al6061",
@@ -4705,70 +5273,6 @@
    "mass_ok": true,
    "special": "",
    "summary": "3-axis: 2 setups (-z, -x); 4th axis along x: 1 (one clamping for +z, -z, +y, -y)",
-   "n4_used": 1
-  },
-  "door_drive_shaft_and_disc_6_d_shaft_keyed_into_a_6061_disc_s": {
-   "name": "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
-   "mat": "al6061",
-   "mass_kg": 0.0,
-   "bbox_mm": [
-    33.9,
-    16.0,
-    16.0
-   ],
-   "machine": "3-axis VMC",
-   "stock": "0.75 in. plate, 22 x 40 mm",
-   "pitch": 0.25,
-   "three_axis": [
-    "-x",
-    "+z"
-   ],
-   "n3": 2,
-   "unreachable_pct": 0.0,
-   "four_axis": {
-    "x": {
-     "setups": 2,
-     "rotary_faces": [
-      "+z",
-      "-z",
-      "+y",
-      "-y"
-     ],
-     "extra_3axis": [
-      "-x"
-     ],
-     "swing_mm": 8.0
-    },
-    "y": {
-     "setups": 1,
-     "rotary_faces": [
-      "+z",
-      "-z",
-      "+x",
-      "-x"
-     ],
-     "extra_3axis": [],
-     "swing_mm": 18.7
-    },
-    "z": {
-     "setups": 1,
-     "rotary_faces": [
-      "+x",
-      "-x",
-      "+y",
-      "-y"
-     ],
-     "extra_3axis": [],
-     "swing_mm": 18.7
-    }
-   },
-   "best_axis": "y",
-   "n4": 1,
-   "swing_mm": 18.7,
-   "fits_hrt210": true,
-   "mass_ok": true,
-   "special": "",
-   "summary": "3-axis: 2 setups (-x, +z); 4th axis along y: 1 (one clamping for +z, -z, +x, -x)",
    "n4_used": 1
   },
   "blade_cartridge_grip_fin_6061_4_mm_on_the_holder_s_front_end": {
@@ -4895,35 +5399,39 @@
    "summary": "3-axis: 2 setups (+x, +z); 4th axis along z: 1 (one clamping for +x, -x, +y, -y)",
    "n4_used": 1
   },
-  "overflow_jar_grip_fin_6061_tab_on_the_cup_riser_at_x_117_125": {
-   "name": "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
+  "overflow_bin_grip_fin_6061_a_12_x_12_stub_from_the_bin_s_fro": {
+   "name": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
    "mat": "al6061",
-   "mass_kg": 0.17,
+   "mass_kg": 0.08,
    "bbox_mm": [
-    56.0,
-    86.0,
-    100.0
+    30.0,
+    34.5,
+    40.0
    ],
    "machine": "3-axis VMC",
-   "stock": "2.5 in. plate, 92 x 106 mm",
-   "pitch": 0.4,
+   "stock": "1.25 in. plate, 41 x 46 mm",
+   "pitch": 0.25,
    "three_axis": [
-    "-x",
-    "+x"
+    "+y",
+    "+x",
+    "-x"
    ],
-   "n3": 2,
+   "n3": 3,
    "unreachable_pct": 0.0,
    "four_axis": {
     "x": {
-     "setups": 1,
+     "setups": 3,
      "rotary_faces": [
       "+z",
       "-z",
       "+y",
       "-y"
      ],
-     "extra_3axis": [],
-     "swing_mm": 65.7
+     "extra_3axis": [
+      "+x",
+      "-x"
+     ],
+     "swing_mm": 26.2
     },
     "y": {
      "setups": 1,
@@ -4934,7 +5442,7 @@
       "-x"
      ],
      "extra_3axis": [],
-     "swing_mm": 57.0
+     "swing_mm": 24.8
     },
     "z": {
      "setups": 1,
@@ -4945,16 +5453,16 @@
       "-y"
      ],
      "extra_3axis": [],
-     "swing_mm": 51.0
+     "swing_mm": 22.7
     }
    },
    "best_axis": "z",
    "n4": 1,
-   "swing_mm": 51.0,
+   "swing_mm": 22.7,
    "fits_hrt210": true,
    "mass_ok": true,
    "special": "",
-   "summary": "3-axis: 2 setups (-x, +x); 4th axis along z: 1 (one clamping for +x, -x, +y, -y)",
+   "summary": "3-axis: 3 setups (+y, +x, -x); 4th axis along z: 1 (one clamping for +x, -x, +y, -y)",
    "n4_used": 1
   },
   "pb1_stand_2_x_30_x_15_mm_6061_rails_bolted_to_the_tray": {
@@ -5149,9 +5657,9 @@
   }
  },
  "totals": {
-  "parts": 57,
-  "setups_3axis": 137,
-  "setups_with_4th_axis": 67,
+  "parts": 65,
+  "setups_3axis": 155,
+  "setups_with_4th_axis": 75,
   "parts_where_the_rotary_saves_setups": {
    "chamber_legs_6061_30_x_30_the_right_hand_one_28_x_30_at_the_": [
     2,
@@ -5213,11 +5721,35 @@
     2,
     1
    ],
-   "overflow_funnel_block_316l_bolted_fkm_face_o_ring": [
+   "overflow_bin_cam_shafts_2_x_17_4_ph_h1025_5_the_left_one_193": [
     2,
     1
    ],
-   "overflow_jar_sensor_bracket_6061_6_mm_on_the_front_right_leg": [
+   "overflow_bin_cam_crank_left_17_4_ph_5_a_15_mm_arm_and_a_16_m": [
+    2,
+    1
+   ],
+   "overflow_bin_cam_crank_right_17_4_ph_5_a_15_mm_arm_and_a_16_": [
+    2,
+    1
+   ],
+   "overflow_bin_cam_lobes_front_2_x_17_4_ph_10_x_8_1_5_mm_off_c": [
+    2,
+    1
+   ],
+   "overflow_bin_cam_lobes_back_2_x_17_4_ph_10_x_8_1_5_mm_off_ce": [
+    2,
+    1
+   ],
+   "overflow_bin_cam_brackets_4_x_6061_a_9_mm_leg_under_the_floo": [
+    2,
+    1
+   ],
+   "overflow_bin_shaft_front_support_6061_6_mm_plate_on_the_fron": [
+    3,
+    1
+   ],
+   "overflow_bin_sensor_bracket_6061_6_mm_on_the_front_right_leg": [
     2,
     1
    ],
@@ -5309,6 +5841,14 @@
     2,
     1
    ],
+   "door_balance_cranks_2_x_6061_6_mm_screwed_to_the_door_s_end_": [
+    2,
+    1
+   ],
+   "door_balance_housing_right_6061_the_spring_s_fixed_end_in_it": [
+    2,
+    1
+   ],
    "draw_latch_brackets_on_the_door_s_ears_2_x_6061_6_mm_plate_o": [
     2,
     1
@@ -5333,11 +5873,11 @@
     2,
     1
    ],
-   "door_drive_bracket_6061_4_mm_flanged_onto_the_chamber_s_left": [
+   "door_balance_spring_seat_left_6061_2_8_mm_plate_screwed_to_t": [
     2,
     1
    ],
-   "door_drive_shaft_and_disc_6_d_shaft_keyed_into_a_6061_disc_s": [
+   "door_drive_bracket_6061_4_mm_flanged_onto_the_chamber_s_left": [
     2,
     1
    ],
@@ -5349,8 +5889,8 @@
     2,
     1
    ],
-   "overflow_jar_grip_fin_6061_tab_on_the_cup_riser_at_x_117_125": [
-    2,
+   "overflow_bin_grip_fin_6061_a_12_x_12_stub_from_the_bin_s_fro": [
+    3,
     1
    ],
    "pb1_stand_2_x_30_x_15_mm_6061_rails_bolted_to_the_tray": [

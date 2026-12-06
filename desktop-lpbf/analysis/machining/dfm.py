@@ -59,7 +59,12 @@ PLATE_IN = [0.25, 0.375, 0.5, 0.625, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0, 
 ROUND_IN = [x / 8 for x in range(2, 33)] + [4.25, 4.5, 4.75, 5.0, 5.5, 6.0, 7.0, 8.0]
 # roughing metal-removal rate (cm3/min) and finishing rate (cm2/min) on a 3-axis VMC with shop-standard tooling; rough
 # planning numbers (assumptions, not measured): 6061 ~1 in3/min with a 1/2 in. 3-flute, 316L ~0.2 in3/min
-MRR = {"al6061": (16.0, 40.0), "mic6": (16.0, 40.0), "ss316l": (3.0, 10.0), "steel": (3.0, 10.0), "macor": (1.0, 5.0)}
+MRR = {"al6061": (16.0, 40.0), "mic6": (16.0, 40.0), "ss316l": (3.0, 10.0), "steel": (3.0, 10.0), "macor": (1.0, 5.0),
+       "ss304": (3.0, 10.0)}   # ss304: the overflow bin's 17-4 PH shafts and cranks (the model's mat), as the other stainless
+# 2026-12-06: the overflow bin's cam shafts and lobes are turned, and its cranks cut, from 17-4 PH round bar along their own axis
+# (y for the shafts and lobes; each crank is two pieces of the shafts' Ø5 rod, welded together and to its shaft). The round-part
+# rule below takes the diameter across x and y, which for a part along y would give its length
+BIN_TURNED = ("overflow_bin_cam_shafts", "overflow_bin_cam_lobes", "overflow_bin_cam_crank")
 
 
 def load(p):
@@ -320,8 +325,16 @@ def main():
             x0, y0, z0, x1, y1, z1 = bb.Get()
             b = [x0, x1, y0, y1, z0, z1]
         dims = sorted([b[1] - b[0], b[3] - b[2], b[5] - b[4]])
-        is_round = any(p["slug"].startswith(k) or k in p["slug"] for k in ROUND_KEYS)
-        if "posts" in p["slug"] or "hollow_piston_rod" in p["slug"]:
+        is_round = any(p["slug"].startswith(k) or k in p["slug"] for k in ROUND_KEYS) or p["slug"].startswith(BIN_TURNED[:2])
+        if p["slug"].startswith(BIN_TURNED):
+            if p["slug"].startswith(("overflow_bin_cam_shafts", "overflow_bin_cam_crank")):
+                L = (dims[2] if "cam_shafts" in p["slug"] else dims[1] + dims[2] - 5.0) + 6.0      # the crank: its arm and its pin
+                stock, sv = f"Ø5 mm ground 17-4 PH rod x {L:.0f} mm", math.pi * 2.5 ** 2 * L
+            else:
+                D = next_size(dims[1] + 3.0, ROUND_IN)
+                L = dims[0] + 6.0
+                stock, sv = f"Ø{D:g} in. 17-4 PH bar x {L:.0f} mm", math.pi * (D * INCH / 2) ** 2 * L
+        elif "posts" in p["slug"] or "hollow_piston_rod" in p["slug"]:
             stock, sv = "tube, cut to length", None
         elif "process_chamber_body" in p["slug"]:
             # through-frame (lpbf_low.FRAME): 13 x 9.5 x 5.5 in. blank; the 274 x 184 (R7) core leaves as one slug (waterjet or
@@ -376,7 +389,8 @@ def main():
         n_pieces = len(sols) if "macor" not in p["slug"] else 1
         sti_short = [h for h in holes if h["kind"] == "sti" and h["blind"]]
         row = dict(slug=p["slug"], name=p["name"], mat=mat, n_pieces=len(sols), loose_fragments=fragments, bbox_mm=[round(x, 1) for x in dims[::-1]], volume_cm3=round(vol / 1000, 1),
-                   machine="CNC lathe + VMC" if is_round else "3-axis VMC", stock=stock, stock_cm3=round(sv / 1000, 1) if sv else None,
+                   machine=("saw, then TIG-welded to its shaft" if p["slug"].startswith("overflow_bin_cam_crank") else
+                            "CNC lathe + VMC" if is_round else "3-axis VMC"), stock=stock, stock_cm3=round(sv / 1000, 1) if sv else None,
                    removed_pct=round(100 * removed / sv, 0) if sv else None, setups=sw.get("setups"), unreachable_pct=round(100 * sw.get("unreachable_frac", 0), 2),
                    n_faces=A["n_faces"], holes=holes, hole_counts=dict(counts), min_corner_r=min_r,
                    worst_corner=worst, sharp_concave_mm=A["sharp"], coves=sorted({c["r"] for c in A["coves"]}), angled_faces=len(A["angled"]),

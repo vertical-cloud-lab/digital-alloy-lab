@@ -28,16 +28,24 @@ def kind(p):
         return "context"
     if "fastener" in p.tags:
         return "fastener"
+    # 2026-12-06: "Overflow bin (" (the 316L bin: 1.5 mm sheet folded and welded to a 5 mm flange, its face groove cut after
+    # welding) replaces the funnel block. A weldment like the plenums, bought finished with its groove cut (the BOM's M4 line),
+    # so it is not costed in hours.py
     sheet_keys = ("inlet plenum +", "outlet plenum under", "liners", "Dose chute", "Gas knife", "Reservoir M (", "Reservoir M shutter",
                   "Radiation shields", "Laser guard panels", "Sliding guard door", "Rack side panels", "Umbilical duct",
-                  "Operator panel box")
+                  "Operator panel box", "Overflow bin (")
     if any(k in n for k in sheet_keys):
         return "sheet"
+    # 2026-12-06: the bin's cam shafts, cranks and lobes are turned from 17-4 PH bar (the shafts: cut to length, an E-clip groove
+    # and two set-screw flats; the cranks: an arm and a pin cut from Ø5 bar and welded to the shaft; the lobes: Ø10 discs bored
+    # 1.5 mm off center with a radial M3 hole). The model draws them as mat "ss304" / "steel", which would make them "bought"
+    if any(k in n for k in ("Overflow bin cam shafts", "Overflow bin cam crank", "Overflow bin cam lobes")):
+        return "stock"
     if p.mat in ("al6061", "mic6", "macor") and not p.mcm.startswith(("KF", "9572", "TSLOT", "SHEET")):
         return "stock"
     if p.mat == "ss316l" and p.mcm.startswith("FA"):  # Solid Sealing's weld-in feedthroughs (FA11631 ...): bought (2026-11-25)
         return "bought"
-    if p.mat == "ss316l" and any(k in n for k in ("Build module", "bottom flange", "Rod end", "Hollow piston rod", "Overflow funnel")):
+    if p.mat == "ss316l" and any(k in n for k in ("Build module", "bottom flange", "Rod end", "Hollow piston rod")):
         return "stock"
     if "Striker" in n:
         return "stock"

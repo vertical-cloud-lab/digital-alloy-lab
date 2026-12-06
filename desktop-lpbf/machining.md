@@ -5,6 +5,93 @@ design-for-machining (DFM) rules. It covers what BYU's shops list, what a 3-axis
 cannot reach, and the tools to buy. Nothing here has been quoted by a shop. A BYU machinist reviewed the build animation;
 the first section answers him.
 
+## 2026-12-06: the overflow bin in place of the funnel block, and the chain re-run on e4f2088's model
+
+The overflow funnel block, its KF-40 port, the jar and the jar's clamp are gone (decisions.md items 9 and 10,
+[powder-recovery.md](powder-recovery.md)). A 316L bin on two cam shafts takes their place, with the 2.6 mm O-ring groove
+that e4f2088 cut. The last CAM post was on 4599d9f's model. I compared the parts with boolean differences of the solids:
+
+- **Floor plate.** The overflow slot is 20 x 144 (was 20 x 104). The bin brackets' eight M4 STI inserts replace the
+  funnel's four. The plate is 1096.6 cm³ (was 1113.1).
+- **Frame.** One hole moved: the inlet plenum's seventh M4 STI insert on the back wall, at z 34, from x 0 to x -8 (robot-build
+  round 10, 1f83a2d). The volume and area are the same, and the boolean difference is 183 mm³ each way.
+- **Door and lid.** Unchanged.
+
+**Script changes.**
+
+| Script | Change |
+|---|---|
+| `inventory.py` | `kind()`: the bin is a welded sheet part, like the plenums. It is bought finished with its groove cut (BOM M4), so `hours.py` doesn't cost it. Its shafts, cranks and lobes count as machined: they are 17-4 PH, which the model draws as `ss304` or `steel`, so `kind()` called them bought. |
+| `dfm.py` | Those three parts are sized from round bar along their own axis (y). The round-part rule takes the diameter across x and y, which for these parts is their length. Stainless removal rates now cover `ss304`. |
+| `setup_plan.py` | P-S1-5 cuts the 20 x 144 slot. P-S2-4 drills `J:bin_brackets` (eight inserts) in place of `J:funnel` (four), so 14 M4 STI holes in all. |
+| `hours.py` | `SEAL` has `overflow_bin_316l` in place of `overflow_funnel`. `LATHE` adds the shafts (groove and flats) and the lobes (off-center bore). |
+| `freecad_cam.py` | Labels only: the slot op says 20 x 144. |
+
+**Re-run, in this section's order** (`FREECAD_CAM_PARTS` unset, so both parts were re-posted):
+
+- **Inventory.** 65 machined parts, up from 57.
+  - Added (12): the bin's cam shafts, left and right cranks, front and back lobes, four cam brackets, the right shaft's
+    front support, the sensor bracket and the grip fin; and the door balance's cranks, right housing and left spring seat.
+    The door balance's parts were never costed before.
+  - Removed (4): the funnel block, the jar's grip fin, the jar's sensor bracket and the door drive's shaft and disc.
+- **G-code.**
+  - Frame: only `frame_C180.ngc` changed, where the moved hole's G83 is now at Y-8, so `frame_C_haas.nc` changed with it.
+    The other five frame programs are byte-identical apart from the time stamp, and the committed copies are kept.
+  - Floor A: the slot op runs 4.09 to 4.78 min.
+  - Floor B: the bin brackets' 8 holes replace the funnel's 4, and the adaptive was re-posted.
+  - Recount: frame 63.12 min (was 63.22), floor 69.24 min (was 68.39).
+
+| CAMotics | Before (4599d9f) | After (e4f2088) |
+|---|---|---|
+| Rapids through stock, all 8 setups | 0 | **0** |
+| Frame: model / simulated (cm³), gouge > 1 mm, leftover > 1 mm | 1584.09 / 1589.98, none, 0.017 cm³ | the same |
+| Frame time, CAMotics (min; B / A / C0 / C90 / C180 / C270) | 7.37 / 41.90 / 11.11 / 0.36 / 2.41 / 1.58 | 7.28 / 41.90 / 11.11 / 0.36 / 2.41 / 1.58 |
+| Floor: model / simulated (cm³) | 1114.12 / 1115.94 | 1097.59 / 1099.55 |
+| Floor: gouge > 1 mm, leftover > 1 mm | none, 0.001 cm³ | **none, 0.001 cm³** |
+| Floor time, CAMotics (A / B, min) | 51.18 / 17.93 | 51.87 / 18.09 |
+| Loose pieces | port slug 52.6 cm³, slot core 12.7 cm³ | port slug 52.6 cm³, **slot core 18.3 cm³** (7 x 131 mm: hold it) |
+
+- **Holder, spindle, fixture and travel check:** 0 collisions in all 8 setups, as before. The tightest tool to a fixture is
+  still 2.76 mm (T7, the 4.2 mm drill, to floor B's fixture plate). The stock model against CAMotics differs by
+  0.89 / 0.04 cm³ on the floor and 0.45 / 0.03 cm³ on the frame (unchanged).
+- **`cam_sim.py --only sweep`** (the 1/8 in. reach that gives `dfm.py` its setup counts) now covers all 65 parts. Its last
+  run predated rounds 5-6, so 29 parts were missing from it and dfm gave them 2 setups by default.
+- **`dfm.py`, `setup_plan.py`, `per_setup.py`, `hours.py`:**
+
+| | Before (57 parts) | After (65 parts) |
+|---|---|---|
+| Hours, 4th axis / 3-axis | 287.3 / 302.3 | **317.9 / 334.3** |
+| CAM / setups (4th / 3-axis) / cutting / deburr and inspect | 132.1 / 98.6 / 113.6 / 33.2 / 23.2 | 150.0 / 110.6 / 127.0 / 32.5 / 24.5 |
+| Setups, 3-axis / with a 4th axis (setup_plan) | 137 / 67 | 155 / 75 |
+| Floor plate (h; vendor-feed minutes on the mill) | 8.7; 53 | 9.0; 54 (P-S1-5 5.3 to 5.9 min, P-S2-4 5.9 to 6.8) |
+| Chamber body, frame + floor (h) | 25.4 | 25.7 |
+| Programmed run time, frame / floor (min) | 65.1 / 69.3 | 65.0 / 70.1 |
+
+- The 12 added parts come to 46.5 h. The bin's parts are 36.0 h: shafts and each lobe set 4.5 h each, each crank 3.5 h,
+  brackets 3.8 h, front support 4.1 h, grip fin 4.1 h, sensor bracket 3.5 h. The door balance's three parts are 3.5 h
+  each.
+- The four removed parts were 16.2 h. The floor plate adds 0.3 h.
+- All of these are `hours.py`'s estimates.
+- The cranks are two pieces of Ø5 rod welded to the shaft. The hours give them a machined part's CAM and setup time,
+  which stands in for the weld fixture. The weld itself is not costed.
+
+**DFM on the new parts** (for the drawings; the parts are drawn in `cad/lpbf_low.py` and `cad/joints.py`, which this pass
+didn't change):
+
+- **Cam brackets: 0.5 mm walls.** Each leg is 9 mm wide round an Ø8 x 33 mm counterbore (joints.py `bin_brackets`, M4's
+  `CBORE`). A wider leg (12 mm leaves 2 mm) or a plain Ø4.5 hole with the screw head on the foot would fix it.
+- **Grip fin: sharp inside corners.** The I-section is drawn with sharp concave edges (120 mm along y). The drawing needs
+  the end mill's radius.
+- **Not drawn yet:** the lobes' radial M3 set-screw holes; the shafts' E-clip grooves and set-screw flats; the crank grips'
+  ring grooves.
+- **Door balance's left spring seat:** an M8 thread in a 2.8 mm plate is about two threads.
+- **The brush cartridge's holder** (two per machine, BOM M5) is not among the 65. The inventory builds the default model,
+  which has the blade holder; the brush holder is the same blank plus four M3 holes.
+
+**Not re-run:** `cam_sim.py --only detailed` (the 3-axis reach images of the five detailed parts; the floor's still shows
+the 20 x 104 slot), `residual_report.py`, `toolpaths.py`, `chamber_reach.py`. The taps, reamers and STI taps are still not
+programmed.
+
 ## Round 6 (2026-11-25): setup C programmed, CAMotics and the holder check on the final programs, hours re-run
 
 Sterling asked on 2026-11-25 for everything round 5 left undone. For machining that was three things:

@@ -256,7 +256,7 @@ SETUPS = [
         # a 2.2 mm web held them until setup B, whose fixture needs the port open for its centre stud
         ("Port 96 mm through: helical trepan (slug drops)", "helix", 2, 0.002,
          dict(face="port", start=0.0, final=-23.2, step=1.5)),
-        ("Slots 124x8 and 20x104 through, profile", "profile_holes", 9, None,
+        ("Slots 124x8 and 20x144 through, profile", "profile_holes", 9, None,
          dict(face="top_inner", start=0.0, final=-23.2, step=3.0, extra=0.0)),
         # added after the CAMotics check: the blind holes that open on the top side were drilled from below in B
         ("Drill the blind holes that open on top", "drill_top", None, None, dict()),
@@ -1044,7 +1044,7 @@ def summarise(version, results):
             "Face ops: BoundaryShape Boundbox with ClearEdges (the face's bounding box plus the tool radius) and "
             "ZigZagAngle 0, so the turns run along the x edges and the outer passes along the y edges.",
             "Floor port trepan and slots: final depth z -23.2, 0.5 mm past the blank, so the slugs drop in A.",
-            "Slots 124 x 8 and 20 x 104 both on a 1/4 in. end mill (T9): T3 1/2 in. does not fit an 8 mm slot.",
+            "Slots 124 x 8 and 20 x 144 (20 x 104 before 2026-12-06) both on a 1/4 in. end mill (T9): T3 1/2 in. does not fit an 8 mm slot.",
             "Drills: largest of 3.3/4.2/5.0/6.0 mm that fits each hole step; taps, reamers, insert tools, "
             "chamfers and deburring are not costed. Tool changes are counted, not timed. Floor holes: those "
             "that open on top (and not on the bottom) are drilled in setup A, the rest from below in B; the "

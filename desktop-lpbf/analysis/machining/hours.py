@@ -26,10 +26,14 @@ import json
 import pathlib
 
 OUT = pathlib.Path(__file__).resolve().parents[3] / "desktop-lpbf" / "analysis" / "out" / "machining"
+# 2026-12-06: the overflow bin (its flange's face groove holds the 2-047 ring) replaces the funnel block. The bin is a welded sheet
+# part (inventory.py kind "sheet", priced finished like the plenums), so it has no row here; its cam shafts, cranks, lobes,
+# brackets and grip fin seal nothing, hence the full prefix
 SEAL = ("process_chamber", "chamber_floor", "chamber_lid", "chamber_door", "window_flange", "cover_slide_drawer", "build_module", "bottom_flange",
-        "camera_viewport", "metering_base", "overflow_funnel", "recoater_feedthrough_spacer", "recoater_floating_bearing")
+        "camera_viewport", "metering_base", "overflow_bin_316l", "recoater_feedthrough_spacer", "recoater_floating_bearing")
 LATHE = ("build_plate", "heater_block", "piston_head", "window_flange", "window_retaining", "field_stop", "rod_end", "striker", "bottom_flange",
-         "macor", "recoater_floating_bearing", "recoater_motor_standoff", "build_module", "f_theta_adapter", "camera_window_retaining")
+         "macor", "recoater_floating_bearing", "recoater_motor_standoff", "build_module", "f_theta_adapter", "camera_window_retaining",
+         "overflow_bin_cam_shafts", "overflow_bin_cam_lobes")      # 2026-12-06: the bin's shafts (groove, flats) and lobes (off-center bore)
 # the block chamber body before the redesign (machining.md and its dfm.json): 6 setups, 47 holes, 930 min by the dfm model
 OLD_BODY = dict(setups=6, holes=47, run_min=930.0, run_min_vendor=(210, 300), large=True, deep_pocket=True)   # vendor feeds: chamber-construction.md
 OLD_TOTAL = dict(parts=37, run_h=63.0)

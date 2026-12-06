@@ -1,6 +1,6 @@
 {
  "tool": "FreeCAD 1.0.2 (39319 (Git)), CAM workbench, run headless with freecadcmd",
- "post": "linuxcnc (FreeCAD's Path/Post/scripts/linuxcnc_post.py, --precision 3), mm, G-code in /tmp/machining/p3/cam/gcode",
+ "post": "linuxcnc (FreeCAD's Path/Post/scripts/linuxcnc_post.py, --precision 3), mm, G-code in /tmp/chamber-cam/gcode",
  "machine": "Haas VF-4 (CT40, 8100 rpm, 22.4 kW), 3-axis; setup C 3+1 on an HRT210 (A); rapids 25.4 m/min for the recount (A index moves not timed)",
  "material": "6061-T6",
  "tools": {
@@ -151,7 +151,7 @@
   "Floor setup B stock = 312 x 222 outline box (outside already cut in A, down to z -20.5) so the Adaptive only cuts the U-notches (and four corner slivers); the 2.2 mm web under z -20.5 is faced off.",
   "Face ops: BoundaryShape Boundbox with ClearEdges (the face's bounding box plus the tool radius) and ZigZagAngle 0, so the turns run along the x edges and the outer passes along the y edges.",
   "Floor port trepan and slots: final depth z -23.2, 0.5 mm past the blank, so the slugs drop in A.",
-  "Slots 124 x 8 and 20 x 104 both on a 1/4 in. end mill (T9): T3 1/2 in. does not fit an 8 mm slot.",
+  "Slots 124 x 8 and 20 x 144 (20 x 104 before 2026-12-06) both on a 1/4 in. end mill (T9): T3 1/2 in. does not fit an 8 mm slot.",
   "Drills: largest of 3.3/4.2/5.0/6.0 mm that fits each hole step; taps, reamers, insert tools, chamfers and deburring are not costed. Tool changes are counted, not timed. Floor holes: those that open on top (and not on the bottom) are drilled in setup A, the rest from below in B; the step nearest the entry face first. Steps whose far end opens at full diameter (through) get ExtraOffset = Drill Tip; blind steps stop with the drill tip at the model's flat floor, so their full diameter ends 0.3 x D short.",
   "Setup C (F-S3, since 2026-11-25): the four walls on an HRT210, one FreeCAD job per A index in the machine frame at that index (A along machine X, work zero on the A axis), joined into one Haas program with the A moves (gcode/frame_C_haas.nc). A0 front: the door opening, T3 adaptive through the 16 mm wall. A90 left and A270 right: the 18 mm recoater bores and the 25.4 mm KF-25 bore helix-milled with T3; the through-beam's 10.8 mm counterbore and the SAE-4 O2 port (to its 9.92 mm tap drill) with T9; the holes drilled with their tap or STI drill (TAP_DRILL). A180 back: the 120 x 8 inlet slot profiled with T9, the argon SAE-4 port, the plenum inserts, pins and rail holes. Taps, STI taps, reamers and the SAE port tool are not programmed."
  ],
@@ -167,33 +167,25 @@
   "how": "CAMotics 1.2.0 camsim in Docker on ubuntu:18.04 (camotics.Dockerfile), 0.50 mm; setups chained in the part frame",
   "install_error": "camotics_1.2.0_amd64.deb links libv8.so.3.14.5 and libssl.so.1.1/libcrypto.so.1.1, which Ubuntu 26.04 lacks; the .deb also needs libqt5websockets5 undeclared",
   "parts": {
-   "floor": {
-    "gouge_deeper_than_min_cm3": 0.0,
-    "leftover_deeper_than_min_cm3": 0.001,
-    "max_gouge_depth_mm": 0.5,
-    "max_leftover_mm": 1.0,
-    "n_loose_pieces": 2
-   },
    "frame": {
     "gouge_deeper_than_min_cm3": 0.0,
     "leftover_deeper_than_min_cm3": 0.017,
     "max_gouge_depth_mm": 0.5,
     "max_leftover_mm": 1.22,
     "n_loose_pieces": 0
+   },
+   "floor": {
+    "gouge_deeper_than_min_cm3": 0.0,
+    "leftover_deeper_than_min_cm3": 0.001,
+    "max_gouge_depth_mm": 0.5,
+    "max_leftover_mm": 1.0,
+    "n_loose_pieces": 2
    }
   },
   "setups": {
-   "floor_A": {
-    "rapids_through_stock": 0,
-    "camotics_min": 51.18
-   },
-   "floor_B": {
-    "rapids_through_stock": 0,
-    "camotics_min": 17.93
-   },
    "frame_B": {
     "rapids_through_stock": 0,
-    "camotics_min": 7.37
+    "camotics_min": 7.28
    },
    "frame_A": {
     "rapids_through_stock": 0,
@@ -214,6 +206,14 @@
    "frame_C270": {
     "rapids_through_stock": 0,
     "camotics_min": 1.58
+   },
+   "floor_A": {
+    "rapids_through_stock": 0,
+    "camotics_min": 51.87
+   },
+   "floor_B": {
+    "rapids_through_stock": 0,
+    "camotics_min": 18.09
    }
   }
  },
@@ -249,8 +249,8 @@
       -22.7,
       2.7
      ],
-     "gcode": "/tmp/machining/p3/cam/gcode/floor_A.ngc",
-     "freecad_job_cycle_time": "00:58:55",
+     "gcode": "/tmp/chamber-cam/gcode/floor_A.ngc",
+     "freecad_job_cycle_time": "00:59:36",
      "ops": [
       {
        "op": "Face",
@@ -263,7 +263,7 @@
        "chip_load_in": 0.004,
        "mm_per_rev": null,
        "faces": [
-        "Face237"
+        "Face245"
        ],
        "start_depth": 2.7,
        "final_depth": 0.0,
@@ -294,7 +294,7 @@
        "chip_load_in": 0.005,
        "mm_per_rev": null,
        "faces": [
-        "Face237"
+        "Face245"
        ],
        "start_depth": 0.0,
        "final_depth": -4.0,
@@ -356,7 +356,7 @@
        "chip_load_in": 0.0008,
        "mm_per_rev": null,
        "faces": [
-        "Face287"
+        "Face299"
        ],
        "start_depth": 0.0,
        "final_depth": -2.65,
@@ -387,7 +387,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face208"
+        "Face212"
        ],
        "start_depth": 0.0,
        "final_depth": -23.2,
@@ -409,7 +409,7 @@
       },
       {
        "op": "Profile",
-       "label": "Slots 124x8 and 20x104 through, profile",
+       "label": "Slots 124x8 and 20x144 through, profile",
        "kind": "profile_holes",
        "tool": 9,
        "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
@@ -418,24 +418,24 @@
        "chip_load_in": 0.0015,
        "mm_per_rev": null,
        "faces": [
-        "Face202"
+        "Face206"
        ],
        "start_depth": 0.0,
        "final_depth": -23.2,
        "step_down": 3.0,
-       "freecad_cycle_time": "00:04:22",
+       "freecad_cycle_time": "00:05:03",
        "commands": 156,
        "feed_move_bbox": [
         -58.82,
-        106.83,
+        106.82,
         -90.82,
-        48.83,
+        74.83,
         -23.2,
         -3.0
        ],
-       "path_feed_mm": 3725.8,
-       "path_rapid_mm": 211.1,
-       "cut_time_min": 4.09,
+       "path_feed_mm": 4365.8,
+       "path_rapid_mm": 201.4,
+       "cut_time_min": 4.78,
        "rapid_time_min": 0.01
       },
       {
@@ -449,8 +449,8 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face124",
-        "Face151"
+        "Face128",
+        "Face155"
        ],
        "start_depth": -4.0,
        "final_depth": -14.5,
@@ -469,20 +469,20 @@
         -14.5
        ],
        "path_feed_mm": 26.0,
-       "path_rapid_mm": 723.9,
+       "path_rapid_mm": 721.1,
        "cut_time_min": 0.05,
        "rapid_time_min": 0.03
       }
      ],
      "totals": {
-      "path_feed_mm": 30585.3,
-      "path_rapid_mm": 2884.5,
-      "cut_time_min": 50.92,
+      "path_feed_mm": 31225.3,
+      "path_rapid_mm": 2872.0,
+      "cut_time_min": 51.61,
       "rapid_time_min": 0.11,
-      "total_min": 51.03,
-      "total_hms": "0:51:02",
+      "total_min": 51.73,
+      "total_hms": "0:51:43",
       "tool_changes": 6,
-      "freecad_sum_of_op_cycle_times_min": 58.92
+      "freecad_sum_of_op_cycle_times_min": 59.6
      }
     },
     {
@@ -514,8 +514,8 @@
       -22.7,
       2.7
      ],
-     "gcode": "/tmp/machining/p3/cam/gcode/floor_B.ngc",
-     "freecad_job_cycle_time": "00:26:21",
+     "gcode": "/tmp/chamber-cam/gcode/floor_B.ngc",
+     "freecad_job_cycle_time": "00:26:37",
      "ops": [
       {
        "op": "Face001",
@@ -564,8 +564,8 @@
        "start_depth": 20.0,
        "final_depth": 12.0,
        "step_down": 4.0,
-       "freecad_cycle_time": "00:17:01",
-       "commands": 20294,
+       "freecad_cycle_time": "00:17:08",
+       "commands": 20314,
        "feed_move_bbox": [
         -160.99,
         160.99,
@@ -574,9 +574,9 @@
         12.0,
         16.0
        ],
-       "path_feed_mm": 13029.3,
-       "path_rapid_mm": 2630.3,
-       "cut_time_min": 14.16,
+       "path_feed_mm": 13055.6,
+       "path_rapid_mm": 2661.1,
+       "cut_time_min": 14.22,
        "rapid_time_min": 0.1
       },
       {
@@ -613,7 +613,7 @@
       },
       {
        "op": "Drill002",
-       "label": "Drill 4 x 4.2 mm for the funnel holes, STI tap after, z 12.50..20.00, setup",
+       "label": "Drill 8 x 4.2 mm for the bin_brackets holes, STI tap after, z 12.50..20.00, setup",
        "kind": "drill",
        "tool": 7,
        "tool_name": "4.2 mm carbide drill",
@@ -621,32 +621,27 @@
        "feed_mm_min": 500.0,
        "chip_load_in": null,
        "mm_per_rev": 0.1,
-       "faces": [
-        "Face262",
-        "Face263",
-        "Face269",
-        "Face270"
-       ],
+       "faces": "8 faces",
        "start_depth": 20.0,
        "final_depth": 12.5,
        "step_down": null,
-       "holes": 4,
+       "holes": 8,
        "through": false,
-       "joint": "funnel",
-       "freecad_cycle_time": "00:00:37",
-       "commands": 15,
+       "joint": "bin_brackets",
+       "freecad_cycle_time": "00:00:46",
+       "commands": 23,
        "feed_move_bbox": [
-        79.0,
-        117.0,
-        -40.0,
-        67.0,
+        71.0,
+        132.0,
+        -65.0,
+        52.0,
         12.5,
         12.5
        ],
-       "path_feed_mm": 41.0,
-       "path_rapid_mm": 603.6,
-       "cut_time_min": 0.08,
-       "rapid_time_min": 0.02
+       "path_feed_mm": 82.1,
+       "path_rapid_mm": 857.1,
+       "cut_time_min": 0.16,
+       "rapid_time_min": 0.03
       },
       {
        "op": "Drill003",
@@ -659,10 +654,10 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face266",
-        "Face267",
-        "Face272",
-        "Face273"
+        "Face276",
+        "Face277",
+        "Face280",
+        "Face283"
        ],
        "start_depth": 20.0,
        "final_depth": 11.0,
@@ -681,9 +676,9 @@
         11.0
        ],
        "path_feed_mm": 46.0,
-       "path_rapid_mm": 464.6,
+       "path_rapid_mm": 358.9,
        "cut_time_min": 0.09,
-       "rapid_time_min": 0.02
+       "rapid_time_min": 0.01
       },
       {
        "op": "Drill004",
@@ -696,10 +691,10 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face243",
-        "Face261",
-        "Face265",
-        "Face274"
+        "Face251",
+        "Face270",
+        "Face275",
+        "Face286"
        ],
        "start_depth": 20.0,
        "final_depth": 9.0,
@@ -733,10 +728,10 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face256",
-        "Face257",
-        "Face268",
-        "Face271"
+        "Face264",
+        "Face265",
+        "Face278",
+        "Face279"
        ],
        "start_depth": 20.0,
        "final_depth": 9.5,
@@ -770,8 +765,8 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face258",
-        "Face264"
+        "Face266",
+        "Face273"
        ],
        "start_depth": 20.0,
        "final_depth": 6.5,
@@ -806,7 +801,7 @@
        "mm_per_rev": 0.1,
        "faces": [
         "Face90",
-        "Face111"
+        "Face105"
        ],
        "start_depth": 20.0,
        "final_depth": 10.0,
@@ -861,20 +856,20 @@
       }
      ],
      "totals": {
-      "path_feed_mm": 15703.0,
-      "path_rapid_mm": 9545.6,
-      "cut_time_min": 16.98,
+      "path_feed_mm": 15770.4,
+      "path_rapid_mm": 9724.3,
+      "cut_time_min": 17.12,
       "rapid_time_min": 0.38,
-      "total_min": 17.36,
-      "total_hms": "0:17:21",
+      "total_min": 17.51,
+      "total_hms": "0:17:30",
       "tool_changes": 7,
-      "freecad_sum_of_op_cycle_times_min": 26.35
+      "freecad_sum_of_op_cycle_times_min": 26.62
      }
     }
    ],
-   "total_min": 68.39,
-   "freecad_total_min": 85.27,
-   "total_hms": "1:08:23"
+   "total_min": 69.24,
+   "freecad_total_min": 86.22,
+   "total_hms": "1:09:14"
   },
   "frame": {
    "setups": [
@@ -907,8 +902,8 @@
       -5.45,
       121.55
      ],
-     "gcode": "/tmp/machining/chamber-cam2/gcode/frame_B.ngc",
-     "freecad_job_cycle_time": "00:11:27",
+     "gcode": "/tmp/chamber-cam/gcode/frame_B.ngc",
+     "freecad_job_cycle_time": "00:11:24",
      "ops": [
       {
        "op": "Face",
@@ -957,8 +952,8 @@
        "start_depth": 3.9,
        "final_depth": -58.0,
        "step_down": 31.0,
-       "freecad_cycle_time": "00:03:28",
-       "commands": 364,
+       "freecad_cycle_time": "00:03:25",
+       "commands": 422,
        "feed_move_bbox": [
         -166.03,
         165.59,
@@ -967,9 +962,9 @@
         -58.0,
         -27.1
        ],
-       "path_feed_mm": 3739.4,
-       "path_rapid_mm": 2676.1,
-       "cut_time_min": 2.03,
+       "path_feed_mm": 3634.3,
+       "path_rapid_mm": 2903.3,
+       "cut_time_min": 1.92,
        "rapid_time_min": 0.11
       },
       {
@@ -1128,14 +1123,14 @@
       }
      ],
      "totals": {
-      "path_feed_mm": 10655.7,
-      "path_rapid_mm": 6157.3,
-      "cut_time_min": 6.75,
-      "rapid_time_min": 0.24,
-      "total_min": 7.0,
-      "total_hms": "0:06:59",
+      "path_feed_mm": 10550.6,
+      "path_rapid_mm": 6384.5,
+      "cut_time_min": 6.64,
+      "rapid_time_min": 0.25,
+      "total_min": 6.9,
+      "total_hms": "0:06:53",
       "tool_changes": 6,
-      "freecad_sum_of_op_cycle_times_min": 11.45
+      "freecad_sum_of_op_cycle_times_min": 11.4
      }
     },
     {
@@ -1167,7 +1162,7 @@
       -5.45,
       121.55
      ],
-     "gcode": "/tmp/machining/chamber-cam2/gcode/frame_A.ngc",
+     "gcode": "/tmp/chamber-cam/gcode/frame_A.ngc",
      "freecad_job_cycle_time": "00:47:17",
      "ops": [
       {
@@ -1397,7 +1392,7 @@
       312.0,
       222.0
      ],
-     "gcode": "/tmp/machining/chamber-cam2/gcode/frame_C0.ngc",
+     "gcode": "/tmp/chamber-cam/gcode/frame_C0.ngc",
      "freecad_job_cycle_time": "00:15:51",
      "ops": [
       {
@@ -1430,7 +1425,7 @@
        "rapid_time_min": 0.38
       }
      ],
-     "haas_program": "/tmp/machining/chamber-cam2/gcode/frame_C_haas.nc",
+     "haas_program": "/tmp/chamber-cam/gcode/frame_C_haas.nc",
      "totals": {
       "path_feed_mm": 17416.1,
       "path_rapid_mm": 9756.7,
@@ -1473,7 +1468,7 @@
       222.0,
       312.0
      ],
-     "gcode": "/tmp/machining/chamber-cam2/gcode/frame_C90.ngc",
+     "gcode": "/tmp/chamber-cam/gcode/frame_C90.ngc",
      "freecad_job_cycle_time": "00:01:35",
      "ops": [
       {
@@ -1577,7 +1572,7 @@
        "rapid_time_min": 0.01
       }
      ],
-     "haas_program": "/tmp/machining/chamber-cam2/gcode/frame_C_haas.nc",
+     "haas_program": "/tmp/chamber-cam/gcode/frame_C_haas.nc",
      "totals": {
       "path_feed_mm": 361.4,
       "path_rapid_mm": 572.8,
@@ -1620,8 +1615,8 @@
       312.0,
       222.0
      ],
-     "gcode": "/tmp/machining/chamber-cam2/gcode/frame_C180.ngc",
-     "freecad_job_cycle_time": "00:05:59",
+     "gcode": "/tmp/chamber-cam/gcode/frame_C180.ngc",
+     "freecad_job_cycle_time": "00:05:58",
      "ops": [
       {
        "op": "Profile005",
@@ -1698,8 +1693,8 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face83",
         "Face84",
+        "Face85",
         "Face98",
         "Face99"
        ],
@@ -1735,7 +1730,7 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face223"
+        "Face224"
        ],
        "start_depth": 99.5,
        "final_depth": 95.0,
@@ -1775,7 +1770,7 @@
        "holes": 7,
        "wall": "back",
        "through": false,
-       "freecad_cycle_time": "00:00:54",
+       "freecad_cycle_time": "00:00:53",
        "commands": 21,
        "feed_move_bbox": [
         4.5,
@@ -1786,7 +1781,7 @@
         99.5
        ],
        "path_feed_mm": 101.6,
-       "path_rapid_mm": 1142.5,
+       "path_rapid_mm": 1141.3,
        "cut_time_min": 0.2,
        "rapid_time_min": 0.04
       },
@@ -1826,16 +1821,16 @@
        "rapid_time_min": 0.02
       }
      ],
-     "haas_program": "/tmp/machining/chamber-cam2/gcode/frame_C_haas.nc",
+     "haas_program": "/tmp/chamber-cam/gcode/frame_C_haas.nc",
      "totals": {
       "path_feed_mm": 1767.2,
-      "path_rapid_mm": 3216.8,
+      "path_rapid_mm": 3215.6,
       "cut_time_min": 2.11,
       "rapid_time_min": 0.13,
       "total_min": 2.24,
       "total_hms": "0:02:14",
       "tool_changes": 4,
-      "freecad_sum_of_op_cycle_times_min": 5.98
+      "freecad_sum_of_op_cycle_times_min": 5.97
      }
     },
     {
@@ -1869,7 +1864,7 @@
       222.0,
       312.0
      ],
-     "gcode": "/tmp/machining/chamber-cam2/gcode/frame_C270.ngc",
+     "gcode": "/tmp/chamber-cam/gcode/frame_C270.ngc",
      "freecad_job_cycle_time": "00:06:13",
      "ops": [
       {
@@ -2184,7 +2179,7 @@
        "rapid_time_min": 0.02
       }
      ],
-     "haas_program": "/tmp/machining/chamber-cam2/gcode/frame_C_haas.nc",
+     "haas_program": "/tmp/chamber-cam/gcode/frame_C_haas.nc",
      "totals": {
       "path_feed_mm": 1363.9,
       "path_rapid_mm": 2508.6,
@@ -2197,9 +2192,9 @@
      }
     }
    ],
-   "total_min": 63.22,
-   "freecad_total_min": 88.36,
-   "total_hms": "1:03:13"
+   "total_min": 63.12,
+   "freecad_total_min": 88.3,
+   "total_hms": "1:03:07"
   }
  }
 }

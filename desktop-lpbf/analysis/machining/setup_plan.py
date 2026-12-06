@@ -436,9 +436,9 @@ def main():
                   op("P-S1-4", "module port Ø96 H7 through", ["FP-04"], "T2", t_mill(pv["op_cm3"]["FP-04"], "T2")[0] + 4.0,
                      "helical trepan through with T2 at radius 48 - D/2, 0.5 mm past the blank, so the slug drops here (programmed); finish to H7 with a "
                      "probed bore check (or bore with a boring head)"),
-                  op("P-S1-5", "outlet slot 124 x 8 and overflow slot 20 x 104 through", ["FP-05", "FP-06"], "T5",
+                  op("P-S1-5", "outlet slot 124 x 8 and overflow slot 20 x 144 through (20 x 104 before 2026-12-06)", ["FP-05", "FP-06"], "T5",
                      t_mill(pv["op_cm3"]["FP-05"] + pv["op_cm3"]["FP-06"], "T5", "slot")[0] + 3.0,
-                     "1/4 in. end mill round each slot's outline, 0.5 mm past the blank (programmed): the 20 x 104 slot's 7 x 91 core drops, so hold it"),
+                     "1/4 in. end mill round each slot's outline, 0.5 mm past the blank (programmed): the 20 x 144 slot's 7 x 131 core drops, so hold it"),
                   op("P-S1-6", "2 dowel holes Ø6 H7 x 10.5 in the band; 18 clearance holes Ø4.5 through the band", ["J:floor_dowels", "J:floor"], "T13",
                      t_holes(2, 10.5, ["drill", "ream"]) + t_holes(18, 16, ["spot", "drill"]), "")]),
         dict(id="P-S2", name="bottom up: face to thickness, outer profile, U-notches, blind holes for every under-floor mount", machine="VF-4, 3-axis",
@@ -450,9 +450,11 @@ def main():
                   op("P-S2-2", "outer profile 312 x 222 R8 below z -12, the ring of blank outside it, and the 18 U-notches 8 wide x 8 deep, in one adaptive",
                      ["FP-01", "J:floor"], "T5", t_mill(ring8_cm3, "T5")[0] + 18 * 0.4 + 3.0,
                      "1/4 in. end mill adaptive outside the outline, 4 mm steps (programmed: 14.2 min in the G-code)"),
-                  op("P-S2-4", "module-screw M6 STI and dowel / diamond-pin holes; outlet-plenum, funnel and Z-flange inserts (M4/M5 STI); leg inserts (M6 STI)",
-                     ["FP-07", "J:module_flange", "J:plenum_out", "J:funnel", "J:zmount", "J:legs"], "T8",
-                     t_holes(2, 13.5, ["spot", "drill", "tap"]) + t_holes(10, 7.5, ["spot", "drill", "tap"]) + t_holes(4, 9, ["spot", "drill", "tap"]) + t_holes(4, 11, ["spot", "drill", "tap"]),
+                  # 2026-12-06: the overflow bin's 8 bracket inserts (M4 STI, 7.5 deep, joints.py's bin_brackets) replace the funnel's 4
+                  op("P-S2-4", "module-screw M6 STI and dowel / diamond-pin holes; outlet-plenum, overflow-bin bracket and Z-flange inserts (M4/M5 STI); "
+                     "leg inserts (M6 STI)",
+                     ["FP-07", "J:module_flange", "J:plenum_out", "J:bin_brackets", "J:zmount", "J:legs"], "T8",
+                     t_holes(2, 13.5, ["spot", "drill", "tap"]) + t_holes(14, 7.5, ["spot", "drill", "tap"]) + t_holes(4, 9, ["spot", "drill", "tap"]) + t_holes(4, 11, ["spot", "drill", "tap"]),
                      "spot T6; STI drills T8/T9/6.3 mm; STI taps")]),
     ]
     # joints the floor has that no op above lists (e.g. holes added to the model since this plan was written): one more op

@@ -20,7 +20,7 @@
     "-y",
     "+z"
    ],
-   "unreachable_pct": 0.15,
+   "unreachable_pct": 0.17,
    "n_faces": 49,
    "holes": [
     {
@@ -962,13 +962,16 @@
     30.0,
     30.0
    ],
-   "volume_cm3": 104.1,
+   "volume_cm3": 104.0,
    "machine": "3-axis VMC",
    "stock": "1.25 in. plate, 36 x 146 mm",
    "stock_cm3": 166.9,
    "removed_pct": 38.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "-z",
+    "-y"
+   ],
+   "unreachable_pct": 0.28,
    "n_faces": 13,
    "holes": [
     {
@@ -1151,7 +1154,7 @@
     "+x",
     "-z"
    ],
-   "unreachable_pct": 0.34,
+   "unreachable_pct": 0.49,
    "n_faces": 18,
    "holes": [
     {
@@ -1436,7 +1439,7 @@
     "-z",
     "+z"
    ],
-   "unreachable_pct": 0.04,
+   "unreachable_pct": 0.01,
    "n_faces": 10,
    "holes": [
     {
@@ -1610,7 +1613,7 @@
     "+y",
     "-z"
    ],
-   "unreachable_pct": 0.6,
+   "unreachable_pct": 0.64,
    "n_faces": 55,
    "holes": [
     {
@@ -1956,7 +1959,7 @@
     "-z",
     "+z"
    ],
-   "unreachable_pct": 10.42,
+   "unreachable_pct": 10.64,
    "n_faces": 28,
    "holes": [
     {
@@ -2298,8 +2301,12 @@
    "stock": "2.5 in. plate, 91 x 134 mm",
    "stock_cm3": 772.0,
    "removed_pct": 88.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "+x",
+    "-x",
+    "+z"
+   ],
+   "unreachable_pct": 0.14,
    "n_faces": 31,
    "holes": [
     {
@@ -2514,9 +2521,9 @@
     "rough": 42.0,
     "finish": 3.0,
     "holes": 1.0,
-    "setup": 40.0
+    "setup": 60.0
    },
-   "time_total_min": 86.0
+   "time_total_min": 106.0
   },
   {
    "slug": "zero_point_arms_m50_2_x_6061_12_x_16_hanger_under_a_flange_e",
@@ -2534,8 +2541,11 @@
    "stock": "3.5 in. plate, 93 x 100 mm",
    "stock_cm3": 824.6,
    "removed_pct": 96.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "+z",
+    "-y"
+   ],
+   "unreachable_pct": 0.35,
    "n_faces": 14,
    "holes": [
     {
@@ -2714,7 +2724,7 @@
     "-z",
     "+z"
    ],
-   "unreachable_pct": 7.78,
+   "unreachable_pct": 7.29,
    "n_faces": 69,
    "holes": [
     {
@@ -3543,7 +3553,7 @@
     "-x",
     "+x"
    ],
-   "unreachable_pct": 8.77,
+   "unreachable_pct": 8.44,
    "n_faces": 49,
    "holes": [
     {
@@ -4102,8 +4112,12 @@
    "stock": "\u00d83.375 in. bar x 29 mm",
    "stock_cm3": 167.4,
    "removed_pct": 83.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "-y",
+    "-z",
+    "+z"
+   ],
+   "unreachable_pct": 8.66,
    "n_faces": 67,
    "holes": [
     {
@@ -4748,9 +4762,9 @@
     "rough": 46.0,
     "finish": 7.0,
     "holes": 5.0,
-    "setup": 40.0
+    "setup": 60.0
    },
-   "time_total_min": 98.0
+   "time_total_min": 118.0
   },
   {
    "slug": "striker_disc_m50_416_stainless_on_the_pot_magnet",
@@ -4995,29 +5009,293 @@
    "time_total_min": 44.0
   },
   {
-   "slug": "overflow_funnel_block_316l_bolted_fkm_face_o_ring",
-   "name": "Overflow funnel block (316L, bolted, FKM face O-ring)",
-   "mat": "ss316l",
+   "slug": "overflow_bin_cam_shafts_2_x_17_4_ph_h1025_5_the_left_one_193",
+   "name": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
+   "mat": "ss304",
+   "n_pieces": 2,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    232.5,
+    5.0,
+    5.0
+   ],
+   "volume_cm3": 4.2,
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d85 mm ground 17-4 PH rod x 239 mm",
+   "stock_cm3": 4.7,
+   "removed_pct": 11.0,
+   "setups": [
+    "+y",
+    "+z"
+   ],
+   "unreachable_pct": 0.0,
+   "n_faces": 3,
+   "holes": [],
+   "hole_counts": {},
+   "min_corner_r": null,
+   "worst_corner": null,
+   "sharp_concave_mm": {},
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": null,
+   "thin_webs": [],
+   "sharp_at": [],
+   "partial": [],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 0.0,
+    "finish": 2.0,
+    "holes": 0,
+    "setup": 40.0
+   },
+   "time_total_min": 44.0
+  },
+  {
+   "slug": "overflow_bin_cam_crank_left_17_4_ph_5_a_15_mm_arm_and_a_16_m",
+   "name": "Overflow bin cam crank, left (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the left shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
+   "mat": "ss304",
    "n_pieces": 1,
    "loose_fragments": 0,
    "bbox_mm": [
-    132.0,
-    50.0,
-    22.0
+    20.5,
+    17.5,
+    5.0
    ],
-   "volume_cm3": 94.0,
+   "volume_cm3": 0.2,
+   "machine": "saw, then TIG-welded to its shaft",
+   "stock": "\u00d85 mm ground 17-4 PH rod x 39 mm",
+   "stock_cm3": 0.8,
+   "removed_pct": 76.0,
+   "setups": [
+    "+x",
+    "+z"
+   ],
+   "unreachable_pct": 0.0,
+   "n_faces": 6,
+   "holes": [],
+   "hole_counts": {},
+   "min_corner_r": null,
+   "worst_corner": null,
+   "sharp_concave_mm": {},
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": null,
+   "thin_webs": [],
+   "sharp_at": [],
+   "partial": [],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 0.0,
+    "finish": 0.0,
+    "holes": 0,
+    "setup": 40.0
+   },
+   "time_total_min": 40.0
+  },
+  {
+   "slug": "overflow_bin_cam_crank_right_17_4_ph_5_a_15_mm_arm_and_a_16_",
+   "name": "Overflow bin cam crank, right (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the right shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
+   "mat": "ss304",
+   "n_pieces": 1,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    20.5,
+    17.5,
+    5.0
+   ],
+   "volume_cm3": 0.7,
+   "machine": "saw, then TIG-welded to its shaft",
+   "stock": "\u00d85 mm ground 17-4 PH rod x 39 mm",
+   "stock_cm3": 0.8,
+   "removed_pct": 14.0,
+   "setups": [
+    "-y",
+    "+x"
+   ],
+   "unreachable_pct": 0.09,
+   "n_faces": 5,
+   "holes": [],
+   "hole_counts": {},
+   "min_corner_r": null,
+   "worst_corner": null,
+   "sharp_concave_mm": {},
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": null,
+   "thin_webs": [],
+   "sharp_at": [],
+   "partial": [],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 0.0,
+    "finish": 0.0,
+    "holes": 0,
+    "setup": 40.0
+   },
+   "time_total_min": 40.0
+  },
+  {
+   "slug": "overflow_bin_cam_lobes_front_2_x_17_4_ph_10_x_8_1_5_mm_off_c",
+   "name": "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+   "mat": "steel",
+   "n_pieces": 2,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    10.0,
+    10.0,
+    8.0
+   ],
+   "volume_cm3": 0.6,
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d80.625 in. 17-4 PH bar x 14 mm",
+   "stock_cm3": 2.8,
+   "removed_pct": 77.0,
+   "setups": [
+    "+y",
+    "+z"
+   ],
+   "unreachable_pct": 0.0,
+   "n_faces": 3,
+   "holes": [],
+   "hole_counts": {},
+   "min_corner_r": null,
+   "worst_corner": null,
+   "sharp_concave_mm": {},
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": null,
+   "thin_webs": [],
+   "sharp_at": [],
+   "partial": [],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 1.0,
+    "finish": 0.0,
+    "holes": 0,
+    "setup": 40.0
+   },
+   "time_total_min": 42.0
+  },
+  {
+   "slug": "overflow_bin_cam_lobes_back_2_x_17_4_ph_10_x_8_1_5_mm_off_ce",
+   "name": "Overflow bin cam lobes, back (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+   "mat": "steel",
+   "n_pieces": 2,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    10.0,
+    10.0,
+    8.0
+   ],
+   "volume_cm3": 0.6,
+   "machine": "CNC lathe + VMC",
+   "stock": "\u00d80.625 in. 17-4 PH bar x 14 mm",
+   "stock_cm3": 2.8,
+   "removed_pct": 77.0,
+   "setups": [
+    "+y",
+    "+z"
+   ],
+   "unreachable_pct": 0.0,
+   "n_faces": 3,
+   "holes": [],
+   "hole_counts": {},
+   "min_corner_r": null,
+   "worst_corner": null,
+   "sharp_concave_mm": {},
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": null,
+   "thin_webs": [],
+   "sharp_at": [],
+   "partial": [],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 1.0,
+    "finish": 0.0,
+    "holes": 0,
+    "setup": 40.0
+   },
+   "time_total_min": 42.0
+  },
+  {
+   "slug": "overflow_bin_cam_brackets_4_x_6061_a_9_mm_leg_under_the_floo",
+   "name": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
+   "mat": "al6061",
+   "n_pieces": 4,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    39.0,
+    19.0,
+    18.0
+   ],
+   "volume_cm3": 3.8,
    "machine": "3-axis VMC",
-   "stock": "1 in. plate, 56 x 138 mm",
-   "stock_cm3": 196.3,
-   "removed_pct": 52.0,
+   "stock": "1 in. plate, 25 x 45 mm",
+   "stock_cm3": 28.6,
+   "removed_pct": 87.0,
    "setups": [
     "-z",
     "+z"
    ],
-   "unreachable_pct": 6.11,
-   "n_faces": 51,
+   "unreachable_pct": 2.66,
+   "n_faces": 18,
    "holes": [
     {
+     "d": 8.0,
+     "depth": 33.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      71.0,
+      -52.0,
+      0.0
+     ],
+     "s0": -59.0,
+     "s1": -26.0,
+     "at": [
+      71.0,
+      -52.0,
+      -42.5
+     ],
+     "web": 0.5,
+     "kind": "cbore",
+     "size": "M4",
+     "ld": 4.1
+    },
+    {
+     "d": 8.0,
+     "depth": 33.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      71.0,
+      -42.0,
+      0.0
+     ],
+     "s0": -59.0,
+     "s1": -26.0,
+     "at": [
+      71.0,
+      -42.0,
+      -42.5
+     ],
+     "web": 0.5,
+     "kind": "cbore",
+     "size": "M4",
+     "ld": 4.1
+    },
+    {
      "d": 4.5,
      "depth": 6.0,
      "axis": "z",
@@ -5028,18 +5306,18 @@
       1.0
      ],
      "foot": [
-      79.0,
-      -67.0,
+      71.0,
+      -52.0,
       0.0
      ],
      "s0": -26.0,
      "s1": -20.0,
      "at": [
-      79.0,
-      -67.0,
+      71.0,
+      -52.0,
       -23.0
      ],
-     "web": 3.75,
+     "web": 1.75,
      "kind": "clearance",
      "size": "M4",
      "ld": 1.3
@@ -5055,486 +5333,237 @@
       1.0
      ],
      "foot": [
-      116.0,
-      -67.0,
+      71.0,
+      -42.0,
       0.0
      ],
      "s0": -26.0,
      "s1": -20.0,
      "at": [
-      116.0,
-      -67.0,
+      71.0,
+      -42.0,
       -23.0
      ],
-     "web": 3.75,
+     "web": 1.75,
      "kind": "clearance",
      "size": "M4",
      "ld": 1.3
-    },
-    {
-     "d": 4.5,
-     "depth": 6.0,
-     "axis": "z",
-     "blind": false,
-     "dir": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "foot": [
-      83.0,
-      40.0,
-      0.0
-     ],
-     "s0": -26.0,
-     "s1": -20.0,
-     "at": [
-      83.0,
-      40.0,
-      -23.0
-     ],
-     "web": 0.95,
-     "kind": "clearance",
-     "size": "M4",
-     "ld": 1.3
-    },
-    {
-     "d": 4.5,
-     "depth": 6.0,
-     "axis": "z",
-     "blind": false,
-     "dir": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "foot": [
-      117.0,
-      40.0,
-      0.0
-     ],
-     "s0": -26.0,
-     "s1": -20.0,
-     "at": [
-      117.0,
-      40.0,
-      -23.0
-     ],
-     "web": 0.95,
-     "kind": "clearance",
-     "size": "M4",
-     "ld": 1.3
-    },
-    {
-     "d": 8.0,
-     "depth": 16.0,
-     "axis": "z",
-     "blind": false,
-     "dir": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "foot": [
-      79.0,
-      -67.0,
-      0.0
-     ],
-     "s0": -42.0,
-     "s1": -26.0,
-     "at": [
-      79.0,
-      -67.0,
-      -34.0
-     ],
-     "web": 2.0,
-     "kind": "cbore",
-     "size": "M4",
-     "ld": 2.0
-    },
-    {
-     "d": 38.0,
-     "depth": 12.0,
-     "axis": "z",
-     "blind": false,
-     "dir": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "foot": [
-      94.0,
-      -46.0,
-      0.0
-     ],
-     "s0": -42.0,
-     "s1": -30.0,
-     "at": [
-      94.0,
-      -46.0,
-      -36.0
-     ],
-     "web": 0.0,
-     "kind": "bored",
-     "size": "\u00d838",
-     "ld": 0.3
-    },
-    {
-     "d": 8.0,
-     "depth": 16.0,
-     "axis": "z",
-     "blind": false,
-     "dir": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "foot": [
-      116.0,
-      -67.0,
-      0.0
-     ],
-     "s0": -42.0,
-     "s1": -26.0,
-     "at": [
-      116.0,
-      -67.0,
-      -34.0
-     ],
-     "web": 2.0,
-     "kind": "cbore",
-     "size": "M4",
-     "ld": 2.0
-    },
-    {
-     "d": 8.0,
-     "depth": 16.0,
-     "axis": "z",
-     "blind": false,
-     "dir": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "foot": [
-      83.0,
-      40.0,
-      0.0
-     ],
-     "s0": -42.0,
-     "s1": -26.0,
-     "at": [
-      83.0,
-      40.0,
-      -34.0
-     ],
-     "web": 1.0,
-     "kind": "cbore",
-     "size": "M4",
-     "ld": 2.0
-    },
-    {
-     "d": 8.0,
-     "depth": 16.0,
-     "axis": "z",
-     "blind": false,
-     "dir": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "foot": [
-      117.0,
-      40.0,
-      0.0
-     ],
-     "s0": -42.0,
-     "s1": -26.0,
-     "at": [
-      117.0,
-      40.0,
-      -34.0
-     ],
-     "web": 1.0,
-     "kind": "cbore",
-     "size": "M4",
-     "ld": 2.0
     }
    ],
    "hole_counts": {
-    "clearance M4": 4,
-    "cbore M4": 4,
-    "bored \u00d838": 1
+    "cbore M4": 2,
+    "clearance M4": 2
    },
-   "min_corner_r": 3.8,
+   "min_corner_r": 2.55,
    "worst_corner": {
-    "r": 4.0,
-    "height": 10.0,
-    "axis": "z",
-    "span_deg": 90.0
+    "r": 2.55,
+    "height": 18.0,
+    "axis": "y",
+    "span_deg": 226.0
    },
    "sharp_concave_mm": {
-    "z": 22.0,
-    "y": 437.6,
-    "x": 80.0,
-    "other": 153.8
+    "y": 18.0
    },
    "coves": [],
-   "angled_faces": 1,
-   "min_web_mm": 0.0,
+   "angled_faces": 0,
+   "min_web_mm": 0.5,
    "thin_webs": [
     {
-     "d": 4.5,
-     "kind": "clearance",
+     "d": 8.0,
+     "kind": "cbore",
      "size": "M4",
      "at": [
-      83.0,
-      40.0,
-      -23.0
+      71.0,
+      -52.0,
+      -42.5
      ],
-     "web": 0.95
-    },
-    {
-     "d": 4.5,
-     "kind": "clearance",
-     "size": "M4",
-     "at": [
-      117.0,
-      40.0,
-      -23.0
-     ],
-     "web": 0.95
-    },
-    {
-     "d": 38.0,
-     "kind": "bored",
-     "size": "\u00d838",
-     "at": [
-      94.0,
-      -46.0,
-      -36.0
-     ],
-     "web": 0.0
+     "web": 0.5
     },
     {
      "d": 8.0,
      "kind": "cbore",
      "size": "M4",
      "at": [
-      83.0,
-      40.0,
-      -34.0
+      71.0,
+      -42.0,
+      -42.5
      ],
-     "web": 1.0
-    },
-    {
-     "d": 8.0,
-     "kind": "cbore",
-     "size": "M4",
-     "at": [
-      117.0,
-      40.0,
-      -34.0
-     ],
-     "web": 1.0
+     "web": 0.5
     }
    ],
    "sharp_at": [
     {
-     "axis": "z",
-     "L": 22.0,
-     "at": [
-      78.0,
-      -20.0,
-      -31.0
-     ]
-    },
-    {
      "axis": "y",
-     "L": 107.1,
+     "L": 18.0,
      "at": [
-      86.2,
-      0.0,
-      -21.3
-     ]
-    },
-    {
-     "axis": "x",
-     "L": 20.0,
-     "at": [
-      100.0,
-      -57.4,
-      -21.3
-     ]
-    },
-    {
-     "axis": "x",
-     "L": 20.0,
-     "at": [
-      100.0,
-      57.4,
-      -21.3
-     ]
-    },
-    {
-     "axis": "y",
-     "L": 107.1,
-     "at": [
-      113.8,
-      0.0,
-      -21.3
-     ]
-    },
-    {
-     "axis": "x",
-     "L": 20.0,
-     "at": [
-      100.0,
-      -55.1,
-      -21.3
-     ]
-    },
-    {
-     "axis": "y",
-     "L": 107.1,
-     "at": [
-      111.5,
-      0.0,
-      -21.3
-     ]
-    },
-    {
-     "axis": "x",
-     "L": 20.0,
-     "at": [
-      100.0,
-      55.1,
-      -21.3
-     ]
-    },
-    {
-     "axis": "y",
-     "L": 107.1,
-     "at": [
-      88.5,
-      0.0,
-      -21.3
-     ]
-    },
-    {
-     "axis": "y",
-     "L": 8.8,
-     "at": [
-      110.0,
-      -31.4,
-      -40.0
-     ]
-    },
-    {
-     "axis": "other",
-     "L": 76.9,
-     "at": [
-      110.0,
-      10.5,
-      -31.5
-     ]
-    },
-    {
-     "axis": "y",
-     "L": 0.4,
-     "at": [
-      90.0,
-      -27.2,
-      -40.0
-     ]
-    },
-    {
-     "axis": "other",
-     "L": 76.9,
-     "at": [
-      90.0,
-      10.5,
-      -31.5
+      75.5,
+      -47.0,
+      -50.5
      ]
     }
    ],
    "partial": [
     {
-     "r": 3.8,
-     "height": 1.32,
-     "axis": "z",
-     "span_deg": 90.0
-    },
-    {
-     "r": 3.8,
-     "height": 1.32,
-     "axis": "z",
-     "span_deg": 90.0
-    },
-    {
-     "r": 3.8,
-     "height": 1.32,
-     "axis": "z",
-     "span_deg": 90.0
-    },
-    {
-     "r": 3.8,
-     "height": 1.32,
-     "axis": "z",
-     "span_deg": 90.0
-    },
-    {
-     "r": 4.0,
-     "height": 10.0,
-     "axis": "z",
-     "span_deg": 90.0
-    },
-    {
-     "r": 4.0,
-     "height": 10.0,
-     "axis": "z",
-     "span_deg": 90.0
-    },
-    {
-     "r": 4.0,
-     "height": 2.91,
-     "axis": "z",
-     "span_deg": 90.0
-    },
-    {
-     "r": 4.0,
-     "height": 2.91,
-     "axis": "z",
-     "span_deg": 90.0
+     "r": 2.55,
+     "height": 18.0,
+     "axis": "y",
+     "span_deg": 226.0
     }
    ],
    "deep_holes": [],
    "time_min": {
-    "rough": 34.0,
-    "finish": 13.0,
-    "holes": 3.0,
+    "rough": 2.0,
+    "finish": 1.0,
+    "holes": 1.0,
     "setup": 40.0
    },
-   "time_total_min": 90.0
+   "time_total_min": 53.0
   },
   {
-   "slug": "overflow_jar_sensor_bracket_6061_6_mm_on_the_front_right_leg",
-   "name": "Overflow-jar sensor bracket (6061, 6 mm, on the front-right leg)",
+   "slug": "overflow_bin_shaft_front_support_6061_6_mm_plate_on_the_fron",
+   "name": "Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped \u00d85 bore under the right shaft)",
    "mat": "al6061",
    "n_pieces": 1,
    "loose_fragments": 0,
    "bbox_mm": [
-    35.0,
+    38.5,
+    26.0,
+    6.0
+   ],
+   "volume_cm3": 4.6,
+   "machine": "3-axis VMC",
+   "stock": "0.375 in. plate, 32 x 44 mm",
+   "stock_cm3": 13.6,
+   "removed_pct": 66.0,
+   "setups": [
+    "-x",
+    "+y",
+    "+z"
+   ],
+   "unreachable_pct": 2.06,
+   "n_faces": 12,
+   "holes": [
+    {
+     "d": 4.5,
+     "depth": 6.0,
+     "axis": "y",
+     "blind": false,
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "foot": [
+      147.0,
+      0.0,
+      -55.0
+     ],
+     "s0": -117.0,
+     "s1": -111.0,
+     "at": [
+      147.0,
+      -114.0,
+      -55.0
+     ],
+     "web": 1.75,
+     "kind": "clearance",
+     "size": "M4",
+     "ld": 1.3
+    },
+    {
+     "d": 4.5,
+     "depth": 6.0,
+     "axis": "y",
+     "blind": false,
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "foot": [
+      147.0,
+      0.0,
+      -42.0
+     ],
+     "s0": -117.0,
+     "s1": -111.0,
+     "at": [
+      147.0,
+      -114.0,
+      -42.0
+     ],
+     "web": 6.75,
+     "kind": "clearance",
+     "size": "M4",
+     "ld": 1.3
+    }
+   ],
+   "hole_counts": {
+    "clearance M4": 2
+   },
+   "min_corner_r": 2.55,
+   "worst_corner": {
+    "r": 2.55,
+    "height": 6.0,
+    "axis": "y",
+    "span_deg": 226.0
+   },
+   "sharp_concave_mm": {
+    "y": 6.0
+   },
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": 1.75,
+   "thin_webs": [],
+   "sharp_at": [
+    {
+     "axis": "y",
+     "L": 6.0,
+     "at": [
+      128.5,
+      -114.0,
+      -50.5
+     ]
+    }
+   ],
+   "partial": [
+    {
+     "r": 2.55,
+     "height": 6.0,
+     "axis": "y",
+     "span_deg": 226.0
+    }
+   ],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 1.0,
+    "finish": 0.0,
+    "holes": 1.0,
+    "setup": 60.0
+   },
+   "time_total_min": 61.0
+  },
+  {
+   "slug": "overflow_bin_sensor_bracket_6061_6_mm_on_the_front_right_leg",
+   "name": "Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)",
+   "mat": "al6061",
+   "n_pieces": 1,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    51.0,
     24.0,
     18.0
    ],
-   "volume_cm3": 4.5,
+   "volume_cm3": 6.0,
    "machine": "3-axis VMC",
-   "stock": "1 in. plate, 30 x 41 mm",
-   "stock_cm3": 31.2,
+   "stock": "1 in. plate, 30 x 57 mm",
+   "stock_cm3": 43.4,
    "removed_pct": 86.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "+y",
+    "+x"
+   ],
+   "unreachable_pct": 1.43,
    "n_faces": 15,
    "holes": [
     {
@@ -5549,15 +5578,15 @@
      ],
      "foot": [
       0.0,
-      -46.0,
-      -110.0
+      -30.0,
+      -43.0
      ],
      "s0": 138.0,
      "s1": 144.0,
      "at": [
       141.0,
-      -46.0,
-      -110.0
+      -30.0,
+      -43.0
      ],
      "web": 2.0,
      "kind": "bored",
@@ -5577,14 +5606,14 @@
      "foot": [
       150.0,
       0.0,
-      -117.0
+      -50.0
      ],
      "s0": -75.0,
      "s1": -69.0,
      "at": [
       150.0,
       -72.0,
-      -117.0
+      -50.0
      ],
      "web": 2.75,
      "kind": "clearance",
@@ -5604,14 +5633,14 @@
      "foot": [
       150.0,
       0.0,
-      -103.0
+      -36.0
      ],
      "s0": -75.0,
      "s1": -69.0,
      "at": [
       150.0,
       -72.0,
-      -103.0
+      -36.0
      ],
      "web": 2.75,
      "kind": "clearance",
@@ -5640,7 +5669,7 @@
      "at": [
       141.0,
       -69.0,
-      -102.0
+      -35.0
      ]
     },
     {
@@ -5649,7 +5678,7 @@
      "at": [
       141.0,
       -69.0,
-      -118.0
+      -51.0
      ]
     },
     {
@@ -5658,7 +5687,7 @@
      "at": [
       144.0,
       -69.0,
-      -110.0
+      -43.0
      ]
     }
    ],
@@ -5670,7 +5699,7 @@
     "holes": 1.0,
     "setup": 40.0
    },
-   "time_total_min": 43.0
+   "time_total_min": 44.0
   },
   {
    "slug": "zero_point_module_plates_2_x_6061_10_mm_each_on_two_posts",
@@ -5688,8 +5717,11 @@
    "stock": "tube, cut to length",
    "stock_cm3": null,
    "removed_pct": null,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "-y",
+    "+y"
+   ],
+   "unreachable_pct": 0.0,
    "n_faces": 11,
    "holes": [],
    "hole_counts": {},
@@ -5727,8 +5759,11 @@
    "stock": "tube, cut to length",
    "stock_cm3": null,
    "removed_pct": null,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "+z",
+    "-z"
+   ],
+   "unreachable_pct": 0.0,
    "n_faces": 6,
    "holes": [],
    "hole_counts": {},
@@ -5773,7 +5808,7 @@
     "+x",
     "+y"
    ],
-   "unreachable_pct": 0.36,
+   "unreachable_pct": 0.45,
    "n_faces": 274,
    "holes": [
     {
@@ -7042,60 +7077,6 @@
      "tip_depth": 5.5
     },
     {
-     "d": 4.0,
-     "depth": 16.0,
-     "axis": "y",
-     "blind": false,
-     "dir": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "foot": [
-      -110.0,
-      0.0,
-      82.0
-     ],
-     "s0": 95.0,
-     "s1": 111.0,
-     "at": [
-      -110.0,
-      103.0,
-      82.0
-     ],
-     "web": null,
-     "kind": "tapped",
-     "size": "M4",
-     "ld": 4.0
-    },
-    {
-     "d": 4.0,
-     "depth": 16.0,
-     "axis": "y",
-     "blind": false,
-     "dir": [
-      0.0,
-      1.0,
-      0.0
-     ],
-     "foot": [
-      -50.0,
-      0.0,
-      82.0
-     ],
-     "s0": 95.0,
-     "s1": 111.0,
-     "at": [
-      -50.0,
-      103.0,
-      82.0
-     ],
-     "web": null,
-     "kind": "tapped",
-     "size": "M4",
-     "ld": 4.0
-    },
-    {
      "d": 4.909,
      "depth": 6.0,
      "axis": "y",
@@ -7106,14 +7087,14 @@
       -0.0
      ],
      "foot": [
-      0.0,
+      -8.0,
       0.0,
       34.0
      ],
      "s0": 105.0,
      "s1": 111.0,
      "at": [
-      0.0,
+      -8.0,
       108.0,
       34.0
      ],
@@ -7122,6 +7103,60 @@
      "size": "M4",
      "ld": 1.2,
      "tip_depth": 5.5
+    },
+    {
+     "d": 4.0,
+     "depth": 16.0,
+     "axis": "y",
+     "blind": false,
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "foot": [
+      -110.0,
+      0.0,
+      82.0
+     ],
+     "s0": 95.0,
+     "s1": 111.0,
+     "at": [
+      -110.0,
+      103.0,
+      82.0
+     ],
+     "web": null,
+     "kind": "tapped",
+     "size": "M4",
+     "ld": 4.0
+    },
+    {
+     "d": 4.0,
+     "depth": 16.0,
+     "axis": "y",
+     "blind": false,
+     "dir": [
+      0.0,
+      1.0,
+      0.0
+     ],
+     "foot": [
+      -50.0,
+      0.0,
+      82.0
+     ],
+     "s0": 95.0,
+     "s1": 111.0,
+     "at": [
+      -50.0,
+      103.0,
+      82.0
+     ],
+     "web": null,
+     "kind": "tapped",
+     "size": "M4",
+     "ld": 4.0
     },
     {
      "d": 4.909,
@@ -8351,6 +8386,33 @@
     },
     {
      "d": 4.0,
+     "depth": 5.5,
+     "axis": "y",
+     "blind": true,
+     "dir": [
+      -0.0,
+      1.0,
+      -0.0
+     ],
+     "foot": [
+      -8.0,
+      0.0,
+      34.0
+     ],
+     "s0": 99.5,
+     "s1": 105.0,
+     "at": [
+      -8.0,
+      102.2,
+      34.0
+     ],
+     "web": 4.5,
+     "kind": "sti-tip",
+     "size": "M4",
+     "ld": 1.4
+    },
+    {
+     "d": 4.0,
      "depth": 4.5,
      "axis": "y",
      "blind": false,
@@ -8375,33 +8437,6 @@
      "kind": "tapped",
      "size": "M4",
      "ld": 1.1
-    },
-    {
-     "d": 4.0,
-     "depth": 5.5,
-     "axis": "y",
-     "blind": true,
-     "dir": [
-      -0.0,
-      1.0,
-      -0.0
-     ],
-     "foot": [
-      0.0,
-      0.0,
-      34.0
-     ],
-     "s0": 99.5,
-     "s1": 105.0,
-     "at": [
-      0.0,
-      102.2,
-      34.0
-     ],
-     "web": 4.5,
-     "kind": "sti-tip",
-     "size": "M4",
-     "ld": 1.4
     },
     {
      "d": 4.0,
@@ -9311,7 +9346,7 @@
     222.0,
     20.0
    ],
-   "volume_cm3": 1113.1,
+   "volume_cm3": 1096.6,
    "machine": "3-axis VMC",
    "stock": "1 in. plate, 228 x 318 mm",
    "stock_cm3": 1841.6,
@@ -9321,8 +9356,8 @@
     "+z",
     "-z"
    ],
-   "unreachable_pct": 0.29,
-   "n_faces": 307,
+   "unreachable_pct": 0.33,
+   "n_faces": 323,
    "holes": [
     {
      "d": 7.299,
@@ -9632,6 +9667,34 @@
      "tip_depth": 1.5
     },
     {
+     "d": 4.909,
+     "depth": 6.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      71.0,
+      -52.0,
+      0.0
+     ],
+     "s0": -20.0,
+     "s1": -14.0,
+     "at": [
+      71.0,
+      -52.0,
+      -17.0
+     ],
+     "web": 1.57,
+     "kind": "sti",
+     "size": "M4",
+     "ld": 1.2,
+     "tip_depth": 1.5
+    },
+    {
      "d": 7.299,
      "depth": 9.0,
      "axis": "z",
@@ -9670,15 +9733,15 @@
       1.0
      ],
      "foot": [
-      79.0,
-      -67.0,
+      132.0,
+      -52.0,
       0.0
      ],
      "s0": -20.0,
      "s1": -14.0,
      "at": [
-      79.0,
-      -67.0,
+      132.0,
+      -52.0,
       -17.0
      ],
      "web": 1.57,
@@ -9698,15 +9761,15 @@
       1.0
      ],
      "foot": [
-      116.0,
-      -67.0,
+      71.0,
+      -42.0,
       0.0
      ],
      "s0": -20.0,
      "s1": -14.0,
      "at": [
-      116.0,
-      -67.0,
+      71.0,
+      -42.0,
       -17.0
      ],
      "web": 1.57,
@@ -9742,6 +9805,34 @@
      "size": "M6",
      "ld": 1.6,
      "tip_depth": 0
+    },
+    {
+     "d": 4.909,
+     "depth": 6.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      132.0,
+      -42.0,
+      0.0
+     ],
+     "s0": -20.0,
+     "s1": -14.0,
+     "at": [
+      132.0,
+      -42.0,
+      -17.0
+     ],
+     "web": 1.57,
+     "kind": "sti",
+     "size": "M4",
+     "ld": 1.2,
+     "tip_depth": 1.5
     },
     {
      "d": 7.299,
@@ -9883,62 +9974,6 @@
      "tip_depth": 0
     },
     {
-     "d": 4.909,
-     "depth": 6.0,
-     "axis": "z",
-     "blind": false,
-     "dir": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "foot": [
-      83.0,
-      40.0,
-      0.0
-     ],
-     "s0": -20.0,
-     "s1": -14.0,
-     "at": [
-      83.0,
-      40.0,
-      -17.0
-     ],
-     "web": 1.57,
-     "kind": "sti",
-     "size": "M4",
-     "ld": 1.2,
-     "tip_depth": 1.5
-    },
-    {
-     "d": 4.909,
-     "depth": 6.0,
-     "axis": "z",
-     "blind": false,
-     "dir": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "foot": [
-      117.0,
-      40.0,
-      0.0
-     ],
-     "s0": -20.0,
-     "s1": -14.0,
-     "at": [
-      117.0,
-      40.0,
-      -17.0
-     ],
-     "web": 1.57,
-     "kind": "sti",
-     "size": "M4",
-     "ld": 1.2,
-     "tip_depth": 1.5
-    },
-    {
      "d": 7.299,
      "depth": 9.0,
      "axis": "z",
@@ -9995,6 +10030,62 @@
      "tip_depth": 1.5
     },
     {
+     "d": 4.909,
+     "depth": 6.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      71.0,
+      55.0,
+      0.0
+     ],
+     "s0": -20.0,
+     "s1": -14.0,
+     "at": [
+      71.0,
+      55.0,
+      -17.0
+     ],
+     "web": 1.57,
+     "kind": "sti",
+     "size": "M4",
+     "ld": 1.2,
+     "tip_depth": 1.5
+    },
+    {
+     "d": 4.909,
+     "depth": 6.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      71.0,
+      65.0,
+      0.0
+     ],
+     "s0": -20.0,
+     "s1": -14.0,
+     "at": [
+      71.0,
+      65.0,
+      -17.0
+     ],
+     "web": 1.57,
+     "kind": "sti",
+     "size": "M4",
+     "ld": 1.2,
+     "tip_depth": 1.5
+    },
+    {
      "d": 6.039,
      "depth": 7.5,
      "axis": "z",
@@ -10019,6 +10110,62 @@
      "web": 1.59,
      "kind": "sti",
      "size": "M5",
+     "ld": 1.2,
+     "tip_depth": 1.5
+    },
+    {
+     "d": 4.909,
+     "depth": 6.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      132.0,
+      55.0,
+      0.0
+     ],
+     "s0": -20.0,
+     "s1": -14.0,
+     "at": [
+      132.0,
+      55.0,
+      -17.0
+     ],
+     "web": 1.57,
+     "kind": "sti",
+     "size": "M4",
+     "ld": 1.2,
+     "tip_depth": 1.5
+    },
+    {
+     "d": 4.909,
+     "depth": 6.0,
+     "axis": "z",
+     "blind": false,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      132.0,
+      65.0,
+      0.0
+     ],
+     "s0": -20.0,
+     "s1": -14.0,
+     "at": [
+      132.0,
+      65.0,
+      -17.0
+     ],
+     "web": 1.57,
+     "kind": "sti",
+     "size": "M4",
      "ld": 1.2,
      "tip_depth": 1.5
     },
@@ -10888,6 +11035,33 @@
      "ld": 0.4
     },
     {
+     "d": 4.0,
+     "depth": 1.5,
+     "axis": "z",
+     "blind": true,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      71.0,
+      -52.0,
+      0.0
+     ],
+     "s0": -14.0,
+     "s1": -12.5,
+     "at": [
+      71.0,
+      -52.0,
+      -13.2
+     ],
+     "web": 5.55,
+     "kind": "sti-tip",
+     "size": "M4",
+     "ld": 0.4
+    },
+    {
      "d": 6.0,
      "depth": 2.0,
      "axis": "z",
@@ -10925,18 +11099,18 @@
       1.0
      ],
      "foot": [
-      79.0,
-      -67.0,
+      132.0,
+      -52.0,
       0.0
      ],
      "s0": -14.0,
      "s1": -12.5,
      "at": [
-      79.0,
-      -67.0,
+      132.0,
+      -52.0,
       -13.2
      ],
-     "web": 6.02,
+     "web": 5.55,
      "kind": "sti-tip",
      "size": "M4",
      "ld": 0.4
@@ -10952,18 +11126,18 @@
       1.0
      ],
      "foot": [
-      116.0,
-      -67.0,
+      71.0,
+      -42.0,
       0.0
      ],
      "s0": -14.0,
      "s1": -12.5,
      "at": [
-      116.0,
-      -67.0,
+      71.0,
+      -42.0,
       -13.2
      ],
-     "web": 6.02,
+     "web": 5.55,
      "kind": "sti-tip",
      "size": "M4",
      "ld": 0.4
@@ -10994,6 +11168,33 @@
      "kind": "dowel",
      "size": "\u00d86 H7",
      "ld": 0.2
+    },
+    {
+     "d": 4.0,
+     "depth": 1.5,
+     "axis": "z",
+     "blind": true,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      132.0,
+      -42.0,
+      0.0
+     ],
+     "s0": -14.0,
+     "s1": -12.5,
+     "at": [
+      132.0,
+      -42.0,
+      -13.2
+     ],
+     "web": 5.55,
+     "kind": "sti-tip",
+     "size": "M4",
+     "ld": 0.4
     },
     {
      "d": 6.0,
@@ -11104,60 +11305,6 @@
      "ld": 0.2
     },
     {
-     "d": 4.0,
-     "depth": 1.5,
-     "axis": "z",
-     "blind": true,
-     "dir": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "foot": [
-      83.0,
-      40.0,
-      0.0
-     ],
-     "s0": -14.0,
-     "s1": -12.5,
-     "at": [
-      83.0,
-      40.0,
-      -13.2
-     ],
-     "web": 5.0,
-     "kind": "sti-tip",
-     "size": "M4",
-     "ld": 0.4
-    },
-    {
-     "d": 4.0,
-     "depth": 1.5,
-     "axis": "z",
-     "blind": true,
-     "dir": [
-      0.0,
-      0.0,
-      1.0
-     ],
-     "foot": [
-      117.0,
-      40.0,
-      0.0
-     ],
-     "s0": -14.0,
-     "s1": -12.5,
-     "at": [
-      117.0,
-      40.0,
-      -13.2
-     ],
-     "web": 5.0,
-     "kind": "sti-tip",
-     "size": "M4",
-     "ld": 0.4
-    },
-    {
      "d": 6.0,
      "depth": 1.5,
      "axis": "z",
@@ -11212,6 +11359,60 @@
      "ld": 0.3
     },
     {
+     "d": 4.0,
+     "depth": 1.5,
+     "axis": "z",
+     "blind": true,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      71.0,
+      55.0,
+      0.0
+     ],
+     "s0": -14.0,
+     "s1": -12.5,
+     "at": [
+      71.0,
+      55.0,
+      -13.2
+     ],
+     "web": 5.55,
+     "kind": "sti-tip",
+     "size": "M4",
+     "ld": 0.4
+    },
+    {
+     "d": 4.0,
+     "depth": 1.5,
+     "axis": "z",
+     "blind": true,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      71.0,
+      65.0,
+      0.0
+     ],
+     "s0": -14.0,
+     "s1": -12.5,
+     "at": [
+      71.0,
+      65.0,
+      -13.2
+     ],
+     "web": 5.55,
+     "kind": "sti-tip",
+     "size": "M4",
+     "ld": 0.4
+    },
+    {
      "d": 5.0,
      "depth": 1.5,
      "axis": "z",
@@ -11237,6 +11438,60 @@
      "kind": "sti-tip",
      "size": "M5",
      "ld": 0.3
+    },
+    {
+     "d": 4.0,
+     "depth": 1.5,
+     "axis": "z",
+     "blind": true,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      132.0,
+      55.0,
+      0.0
+     ],
+     "s0": -14.0,
+     "s1": -12.5,
+     "at": [
+      132.0,
+      55.0,
+      -13.2
+     ],
+     "web": 5.55,
+     "kind": "sti-tip",
+     "size": "M4",
+     "ld": 0.4
+    },
+    {
+     "d": 4.0,
+     "depth": 1.5,
+     "axis": "z",
+     "blind": true,
+     "dir": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "foot": [
+      132.0,
+      65.0,
+      0.0
+     ],
+     "s0": -14.0,
+     "s1": -12.5,
+     "at": [
+      132.0,
+      65.0,
+      -13.2
+     ],
+     "web": 5.55,
+     "kind": "sti-tip",
+     "size": "M4",
+     "ld": 0.4
     },
     {
      "d": 6.0,
@@ -11268,12 +11523,12 @@
    ],
    "hole_counts": {
     "sti M6": 10,
-    "sti M4": 10,
+    "sti M4": 14,
     "dowel \u00d86 H7": 14,
     "sti M5": 4,
     "clearance M4": 18,
     "bored \u00d896": 1,
-    "sti-tip M4": 10,
+    "sti-tip M4": 14,
     "sti-tip M5": 4
    },
    "min_corner_r": 3.9,
@@ -11909,12 +12164,12 @@
    ],
    "deep_holes": [],
    "time_min": {
-    "rough": 46.0,
+    "rough": 47.0,
     "finish": 21.0,
-    "holes": 76.0,
+    "holes": 87.0,
     "setup": 60.0
    },
-   "time_total_min": 203.0
+   "time_total_min": 214.0
   },
   {
    "slug": "recoater_carriage_block_6061",
@@ -12075,10 +12330,10 @@
    "stock_cm3": 11.7,
    "removed_pct": 67.0,
    "setups": [
-    "-y",
-    "+z"
+    "+x",
+    "-y"
    ],
-   "unreachable_pct": 0.0,
+   "unreachable_pct": 3.9,
    "n_faces": 16,
    "holes": [
     {
@@ -12285,10 +12540,10 @@
    "stock_cm3": 112.6,
    "removed_pct": 44.0,
    "setups": [
-    "+y",
+    "-y",
     "+x"
    ],
-   "unreachable_pct": 0.0,
+   "unreachable_pct": 0.82,
    "n_faces": 21,
    "holes": [
     {
@@ -12543,7 +12798,7 @@
     "-x",
     "+z"
    ],
-   "unreachable_pct": 11.78,
+   "unreachable_pct": 13.65,
    "n_faces": 17,
    "holes": [
     {
@@ -12977,7 +13232,7 @@
     "-y",
     "+z"
    ],
-   "unreachable_pct": 0.51,
+   "unreachable_pct": 1.0,
    "n_faces": 96,
    "holes": [
     {
@@ -14779,7 +15034,7 @@
     "+z",
     "-z"
    ],
-   "unreachable_pct": 7.86,
+   "unreachable_pct": 7.84,
    "n_faces": 44,
    "holes": [
     {
@@ -15667,8 +15922,11 @@
    "stock": "\u00d82.375 in. bar x 11 mm",
    "stock_cm3": 31.4,
    "removed_pct": 82.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "-x",
+    "+z"
+   ],
+   "unreachable_pct": 0.0,
    "n_faces": 4,
    "holes": [
     {
@@ -15742,7 +16000,7 @@
     "-y",
     "-z"
    ],
-   "unreachable_pct": 2.04,
+   "unreachable_pct": 1.99,
    "n_faces": 51,
    "holes": [
     {
@@ -16946,8 +17204,11 @@
    "stock": "0.375 in. plate, 16 x 76 mm",
    "stock_cm3": 11.6,
    "removed_pct": 55.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "+y",
+    "+z"
+   ],
+   "unreachable_pct": 0.0,
    "n_faces": 8,
    "holes": [],
    "hole_counts": {},
@@ -16997,8 +17258,14 @@
    "stock": "2 in. plate, 70 x 74 mm",
    "stock_cm3": 263.0,
    "removed_pct": 84.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "-x",
+    "+x",
+    "-z",
+    "+z",
+    "-y"
+   ],
+   "unreachable_pct": 15.75,
    "n_faces": 16,
    "holes": [
     {
@@ -17130,9 +17397,9 @@
     "rough": 14.0,
     "finish": 2.0,
     "holes": 1.0,
-    "setup": 40.0
+    "setup": 100.0
    },
-   "time_total_min": 57.0
+   "time_total_min": 117.0
   },
   {
    "slug": "camera_window_retaining_ring_bottoms_metal_to_metal_on_the_b",
@@ -17151,8 +17418,8 @@
    "stock_cm3": 30.1,
    "removed_pct": 95.0,
    "setups": [
-    "-z",
-    "+z"
+    "+z",
+    "-z"
    ],
    "unreachable_pct": 0.0,
    "n_faces": 4,
@@ -17226,7 +17493,7 @@
     "+x",
     "-x"
    ],
-   "unreachable_pct": 4.02,
+   "unreachable_pct": 4.12,
    "n_faces": 267,
    "holes": [],
    "hole_counts": {},
@@ -17795,6 +18062,163 @@
    "time_total_min": 65.0
   },
   {
+   "slug": "door_balance_cranks_2_x_6061_6_mm_screwed_to_the_door_s_end_",
+   "name": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
+   "mat": "al6061",
+   "n_pieces": 2,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    47.0,
+    29.5,
+    6.0
+   ],
+   "volume_cm3": 4.3,
+   "machine": "3-axis VMC",
+   "stock": "0.375 in. plate, 36 x 53 mm",
+   "stock_cm3": 17.9,
+   "removed_pct": 76.0,
+   "setups": [
+    "+z",
+    "-x"
+   ],
+   "unreachable_pct": 0.16,
+   "n_faces": 11,
+   "holes": [],
+   "hole_counts": {},
+   "min_corner_r": null,
+   "worst_corner": null,
+   "sharp_concave_mm": {
+    "x": 12.0
+   },
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": null,
+   "thin_webs": [],
+   "sharp_at": [
+    {
+     "axis": "x",
+     "L": 6.0,
+     "at": [
+      127.0,
+      -126.0,
+      -2.0
+     ]
+    },
+    {
+     "axis": "x",
+     "L": 6.0,
+     "at": [
+      127.0,
+      -122.0,
+      -6.0
+     ]
+    }
+   ],
+   "partial": [],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 1.0,
+    "finish": 0.0,
+    "holes": 0,
+    "setup": 40.0
+   },
+   "time_total_min": 42.0
+  },
+  {
+   "slug": "door_balance_housing_right_6061_the_spring_s_fixed_end_in_it",
+   "name": "Door balance housing, right (6061; the spring's fixed end in it, flanged onto the chamber's right side face with 2 x M5)",
+   "mat": "al6061",
+   "n_pieces": 1,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    68.0,
+    32.0,
+    9.0
+   ],
+   "volume_cm3": 11.3,
+   "machine": "3-axis VMC",
+   "stock": "0.5 in. plate, 38 x 74 mm",
+   "stock_cm3": 35.7,
+   "removed_pct": 68.0,
+   "setups": [
+    "+y",
+    "+x"
+   ],
+   "unreachable_pct": 0.0,
+   "n_faces": 10,
+   "holes": [
+    {
+     "d": 12.2,
+     "depth": 9.0,
+     "axis": "x",
+     "blind": false,
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "foot": [
+      0.0,
+      -132.0,
+      -12.0
+     ],
+     "s0": 156.0,
+     "s1": 165.0,
+     "at": [
+      160.5,
+      -132.0,
+      -12.0
+     ],
+     "web": null,
+     "kind": "bored",
+     "size": "\u00d812.2",
+     "ld": 0.7
+    }
+   ],
+   "hole_counts": {
+    "bored \u00d812.2": 1
+   },
+   "min_corner_r": null,
+   "worst_corner": null,
+   "sharp_concave_mm": {
+    "z": 22.0,
+    "x": 4.0
+   },
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": null,
+   "thin_webs": [],
+   "sharp_at": [
+    {
+     "axis": "z",
+     "L": 22.0,
+     "at": [
+      160.0,
+      -116.0,
+      -7.0
+     ]
+    },
+    {
+     "axis": "x",
+     "L": 4.0,
+     "at": [
+      158.0,
+      -116.0,
+      -18.0
+     ]
+    }
+   ],
+   "partial": [],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 2.0,
+    "finish": 1.0,
+    "holes": 0.0,
+    "setup": 40.0
+   },
+   "time_total_min": 42.0
+  },
+  {
    "slug": "draw_latch_brackets_on_the_door_s_ears_2_x_6061_6_mm_plate_o",
    "name": "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)",
    "mat": "al6061",
@@ -17810,8 +18234,11 @@
    "stock": "1 in. plate, 72 x 88 mm",
    "stock_cm3": 160.9,
    "removed_pct": 78.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "+z",
+    "-y"
+   ],
+   "unreachable_pct": 0.0,
    "n_faces": 10,
    "holes": [],
    "hole_counts": {},
@@ -17926,7 +18353,7 @@
     "-y",
     "+z"
    ],
-   "unreachable_pct": 0.13,
+   "unreachable_pct": 0.15,
    "n_faces": 28,
    "holes": [
     {
@@ -18156,68 +18583,14 @@
       1.0
      ],
      "foot": [
-      -47.0,
+      -35.0,
       105.0,
       0.0
      ],
      "s0": 224.11,
      "s1": 236.11,
      "at": [
-      -47.0,
-      105.0,
-      230.1
-     ],
-     "web": null,
-     "kind": "tapped",
-     "size": "M4",
-     "ld": 3.0
-    },
-    {
-     "d": 4.0,
-     "depth": 12.0,
-     "axis": "z",
-     "blind": true,
-     "dir": [
-      -0.0,
-      -0.0,
-      1.0
-     ],
-     "foot": [
-      -47.0,
-      135.0,
-      0.0
-     ],
-     "s0": 224.11,
-     "s1": 236.11,
-     "at": [
-      -47.0,
-      135.0,
-      230.1
-     ],
-     "web": null,
-     "kind": "tapped",
-     "size": "M4",
-     "ld": 3.0
-    },
-    {
-     "d": 4.0,
-     "depth": 12.0,
-     "axis": "z",
-     "blind": true,
-     "dir": [
-      -0.0,
-      -0.0,
-      1.0
-     ],
-     "foot": [
-      127.0,
-      105.0,
-      0.0
-     ],
-     "s0": 224.11,
-     "s1": 236.11,
-     "at": [
-      127.0,
+      -35.0,
       105.0,
       230.1
      ],
@@ -18237,14 +18610,68 @@
       1.0
      ],
      "foot": [
-      127.0,
+      -35.0,
       135.0,
       0.0
      ],
      "s0": 224.11,
      "s1": 236.11,
      "at": [
-      127.0,
+      -35.0,
+      135.0,
+      230.1
+     ],
+     "web": null,
+     "kind": "tapped",
+     "size": "M4",
+     "ld": 3.0
+    },
+    {
+     "d": 4.0,
+     "depth": 12.0,
+     "axis": "z",
+     "blind": true,
+     "dir": [
+      -0.0,
+      -0.0,
+      1.0
+     ],
+     "foot": [
+      139.0,
+      105.0,
+      0.0
+     ],
+     "s0": 224.11,
+     "s1": 236.11,
+     "at": [
+      139.0,
+      105.0,
+      230.1
+     ],
+     "web": null,
+     "kind": "tapped",
+     "size": "M4",
+     "ld": 3.0
+    },
+    {
+     "d": 4.0,
+     "depth": 12.0,
+     "axis": "z",
+     "blind": true,
+     "dir": [
+      -0.0,
+      -0.0,
+      1.0
+     ],
+     "foot": [
+      139.0,
+      135.0,
+      0.0
+     ],
+     "s0": 224.11,
+     "s1": 236.11,
+     "at": [
+      139.0,
       135.0,
       230.1
      ],
@@ -18373,7 +18800,7 @@
     "+z",
     "-z"
    ],
-   "unreachable_pct": 42.57,
+   "unreachable_pct": 42.58,
    "n_faces": 16,
    "holes": [
     {
@@ -18635,8 +19062,11 @@
    "stock": "0.625 in. plate, 116 x 116 mm",
    "stock_cm3": 213.6,
    "removed_pct": 77.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "-z",
+    "+z"
+   ],
+   "unreachable_pct": 1.95,
    "n_faces": 4,
    "holes": [
     {
@@ -18704,8 +19134,11 @@
    "stock": "0.375 in. plate, 136 x 161 mm",
    "stock_cm3": 208.6,
    "removed_pct": 58.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "+x",
+    "+z"
+   ],
+   "unreachable_pct": 0.0,
    "n_faces": 7,
    "holes": [
     {
@@ -18773,8 +19206,11 @@
    "stock": "1 in. plate, 24 x 83 mm",
    "stock_cm3": 50.5,
    "removed_pct": 94.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "+x",
+    "+y"
+   ],
+   "unreachable_pct": 0.0,
    "n_faces": 4,
    "holes": [
     {
@@ -18897,6 +19333,78 @@
    "time_total_min": 48.0
   },
   {
+   "slug": "door_balance_spring_seat_left_6061_2_8_mm_plate_screwed_to_t",
+   "name": "Door balance spring seat, left (6061, 2.8 mm plate screwed to the door drive's face; the left spring's fixed end and its cover in it)",
+   "mat": "al6061",
+   "n_pieces": 1,
+   "loose_fragments": 0,
+   "bbox_mm": [
+    36.0,
+    36.0,
+    2.8
+   ],
+   "volume_cm3": 3.5,
+   "machine": "3-axis VMC",
+   "stock": "0.25 in. plate, 42 x 42 mm",
+   "stock_cm3": 11.2,
+   "removed_pct": 69.0,
+   "setups": [
+    "+z",
+    "+x"
+   ],
+   "unreachable_pct": 0.0,
+   "n_faces": 7,
+   "holes": [
+    {
+     "d": 8.0,
+     "depth": 2.8,
+     "axis": "x",
+     "blind": false,
+     "dir": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "foot": [
+      0.0,
+      -132.0,
+      -12.0
+     ],
+     "s0": -158.0,
+     "s1": -155.2,
+     "at": [
+      -156.6,
+      -132.0,
+      -12.0
+     ],
+     "web": null,
+     "kind": "tapped",
+     "size": "M8",
+     "ld": 0.3
+    }
+   ],
+   "hole_counts": {
+    "tapped M8": 1
+   },
+   "min_corner_r": null,
+   "worst_corner": null,
+   "sharp_concave_mm": {},
+   "coves": [],
+   "angled_faces": 0,
+   "min_web_mm": null,
+   "thin_webs": [],
+   "sharp_at": [],
+   "partial": [],
+   "deep_holes": [],
+   "time_min": {
+    "rough": 0.0,
+    "finish": 0.0,
+    "holes": 1.0,
+    "setup": 40.0
+   },
+   "time_total_min": 41.0
+  },
+  {
    "slug": "door_drive_bracket_6061_4_mm_flanged_onto_the_chamber_s_left",
    "name": "Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)",
    "mat": "al6061",
@@ -18912,8 +19420,11 @@
    "stock": "1.25 in. plate, 42 x 50 mm",
    "stock_cm3": 66.7,
    "removed_pct": 87.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "-z",
+    "-x"
+   ],
+   "unreachable_pct": 0.0,
    "n_faces": 9,
    "holes": [],
    "hole_counts": {},
@@ -18958,45 +19469,6 @@
    "time_total_min": 44.0
   },
   {
-   "slug": "door_drive_shaft_and_disc_6_d_shaft_keyed_into_a_6061_disc_s",
-   "name": "Door drive shaft and disc (\u00d86 D-shaft keyed into a 6061 disc screwed to the door's left edge)",
-   "mat": "al6061",
-   "n_pieces": 1,
-   "loose_fragments": 0,
-   "bbox_mm": [
-    33.9,
-    16.0,
-    16.0
-   ],
-   "volume_cm3": 1.6,
-   "machine": "3-axis VMC",
-   "stock": "0.75 in. plate, 22 x 40 mm",
-   "stock_cm3": 16.7,
-   "removed_pct": 90.0,
-   "setups": null,
-   "unreachable_pct": 0,
-   "n_faces": 5,
-   "holes": [],
-   "hole_counts": {},
-   "min_corner_r": null,
-   "worst_corner": null,
-   "sharp_concave_mm": {},
-   "coves": [],
-   "angled_faces": 0,
-   "min_web_mm": null,
-   "thin_webs": [],
-   "sharp_at": [],
-   "partial": [],
-   "deep_holes": [],
-   "time_min": {
-    "rough": 1.0,
-    "finish": 0.0,
-    "holes": 0,
-    "setup": 40.0
-   },
-   "time_total_min": 41.0
-  },
-  {
    "slug": "blade_cartridge_grip_fin_6061_4_mm_on_the_holder_s_front_end",
    "name": "Blade-cartridge grip fin (6061, 4 mm, on the holder's front end)",
    "mat": "al6061",
@@ -19013,8 +19485,8 @@
    "stock_cm3": 3.6,
    "removed_pct": 65.0,
    "setups": [
-    "+z",
-    "-z"
+    "+y",
+    "+z"
    ],
    "unreachable_pct": 0.0,
    "n_faces": 6,
@@ -19081,37 +19553,36 @@
    "time_total_min": 44.0
   },
   {
-   "slug": "overflow_jar_grip_fin_6061_tab_on_the_cup_riser_at_x_117_125",
-   "name": "Overflow jar grip fin (6061: tab on the cup, riser at x 117-125, I-section grip block at y -156 to -126, z -65 to -25, for the 2F-85)",
+   "slug": "overflow_bin_grip_fin_6061_a_12_x_12_stub_from_the_bin_s_fro",
+   "name": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
    "mat": "al6061",
    "n_pieces": 1,
    "loose_fragments": 0,
    "bbox_mm": [
-    100.0,
-    86.0,
-    56.0
+    40.0,
+    34.5,
+    30.0
    ],
-   "volume_cm3": 63.6,
+   "volume_cm3": 31.2,
    "machine": "3-axis VMC",
-   "stock": "2.5 in. plate, 92 x 106 mm",
-   "stock_cm3": 619.3,
-   "removed_pct": 90.0,
-   "setups": null,
-   "unreachable_pct": 0,
-   "n_faces": 26,
+   "stock": "1.25 in. plate, 41 x 46 mm",
+   "stock_cm3": 59.2,
+   "removed_pct": 47.0,
+   "setups": [
+    "+y",
+    "+x",
+    "-x"
+   ],
+   "unreachable_pct": 0.0,
+   "n_faces": 19,
    "holes": [],
    "hole_counts": {},
-   "min_corner_r": 31.75,
-   "worst_corner": {
-    "r": 31.75,
-    "height": 10.0,
-    "axis": "z",
-    "span_deg": 15.0
-   },
+   "min_corner_r": null,
+   "worst_corner": null,
    "sharp_concave_mm": {
-    "y": 128.0,
-    "x": 32.0,
-    "z": 16.0
+    "x": 24.0,
+    "z": 24.0,
+    "y": 120.0
    },
    "coves": [],
    "angled_faces": 0,
@@ -19119,139 +19590,87 @@
    "thin_webs": [],
    "sharp_at": [
     {
-     "axis": "y",
-     "L": 30.0,
-     "at": [
-      80.0,
-      -141.0,
-      -30.0
-     ]
-    },
-    {
-     "axis": "y",
-     "L": 30.0,
-     "at": [
-      80.0,
-      -141.0,
-      -60.0
-     ]
-    },
-    {
-     "axis": "y",
-     "L": 30.0,
-     "at": [
-      120.0,
-      -141.0,
-      -60.0
-     ]
-    },
-    {
      "axis": "x",
-     "L": 5.0,
+     "L": 12.0,
      "at": [
-      122.5,
-      -126.0,
-      -60.0
+      93.0,
+      -74.0,
+      -94.0
      ]
     },
     {
      "axis": "z",
-     "L": 4.0,
+     "L": 12.0,
      "at": [
-      120.0,
-      -126.0,
-      -58.0
+      99.0,
+      -74.0,
+      -88.0
      ]
     },
     {
      "axis": "x",
-     "L": 3.0,
+     "L": 12.0,
      "at": [
-      118.5,
-      -126.0,
-      -56.0
-     ]
-    },
-    {
-     "axis": "x",
-     "L": 8.0,
-     "at": [
-      121.0,
-      -96.0,
-      -115.0
-     ]
-    },
-    {
-     "axis": "y",
-     "L": 8.0,
-     "at": [
-      117.0,
-      -100.0,
-      -115.0
-     ]
-    },
-    {
-     "axis": "x",
-     "L": 8.0,
-     "at": [
-      121.0,
-      -104.0,
-      -64.0
-     ]
-    },
-    {
-     "axis": "x",
-     "L": 8.0,
-     "at": [
-      121.0,
-      -126.0,
-      -64.0
+      93.0,
+      -74.0,
+      -82.0
      ]
     },
     {
      "axis": "z",
-     "L": 8.0,
+     "L": 12.0,
      "at": [
-      117.0,
-      -126.0,
-      -60.0
-     ]
-    },
-    {
-     "axis": "z",
-     "L": 4.0,
-     "at": [
-      125.0,
-      -126.0,
-      -62.0
+      87.0,
+      -74.0,
+      -88.0
      ]
     },
     {
      "axis": "y",
      "L": 30.0,
      "at": [
-      120.0,
-      -141.0,
-      -30.0
+      76.0,
+      -89.0,
+      -73.0
+     ]
+    },
+    {
+     "axis": "y",
+     "L": 30.0,
+     "at": [
+      100.0,
+      -89.0,
+      -73.0
+     ]
+    },
+    {
+     "axis": "y",
+     "L": 30.0,
+     "at": [
+      76.0,
+      -89.0,
+      -103.0
+     ]
+    },
+    {
+     "axis": "y",
+     "L": 30.0,
+     "at": [
+      100.0,
+      -89.0,
+      -103.0
      ]
     }
    ],
-   "partial": [
-    {
-     "r": 31.75,
-     "height": 10.0,
-     "axis": "z",
-     "span_deg": 15.0
-    }
-   ],
+   "partial": [],
    "deep_holes": [],
    "time_min": {
-    "rough": 35.0,
-    "finish": 2.0,
+    "rough": 2.0,
+    "finish": 1.0,
     "holes": 0,
-    "setup": 40.0
+    "setup": 60.0
    },
-   "time_total_min": 77.0
+   "time_total_min": 63.0
   },
   {
    "slug": "pb1_stand_2_x_30_x_15_mm_6061_rails_bolted_to_the_tray",
@@ -19269,8 +19688,11 @@
    "stock": "0.75 in. plate, 36 x 138 mm",
    "stock_cm3": 94.9,
    "removed_pct": 37.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "+x",
+    "+z"
+   ],
+   "unreachable_pct": 0.0,
    "n_faces": 6,
    "holes": [],
    "hole_counts": {},
@@ -19308,8 +19730,11 @@
    "stock": "1 in. plate, 43 x 89 mm",
    "stock_cm3": 97.2,
    "removed_pct": 88.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "-z",
+    "-x"
+   ],
+   "unreachable_pct": 0.67,
    "n_faces": 24,
    "holes": [
     {
@@ -19516,8 +19941,11 @@
    "stock": "1 in. plate, 30 x 45 mm",
    "stock_cm3": 34.3,
    "removed_pct": 58.0,
-   "setups": null,
-   "unreachable_pct": 0,
+   "setups": [
+    "+y",
+    "+z"
+   ],
+   "unreachable_pct": 0.0,
    "n_faces": 7,
    "holes": [
     {
