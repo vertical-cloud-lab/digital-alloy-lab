@@ -27,6 +27,13 @@ The cuts are the model's own: lpbf_low.CHAMBER_OPS keeps each part's saw-cut bla
 operation removes, in order (op ids FR-xx and FP-xx), and joints.CUTS the drilled and tapped holes. The last state is
 checked against the model's part by volume. The setups (orientation, fixture, index angles) follow
 analysis/out/machining/setup_plan.json when it has an "animation" entry, otherwise DEFAULT_PLAN below.
+
+Version 5 (2026-12-06): the frame carries the monitoring ports (render_build.py builds the model with monitoring=True).
+monitoring_parts.py cuts them straight into the frame from analysis/monitoring/fab/frame_features.py, not through
+CHAMBER_OPS, so op keys MON:LW:mill / MON:LW:drill (the left wall's viewport bore and window seat; its four clamp-ring
+holes and the SAE-4 purge port) run at A90 and MON:BW:mill / MON:BW:drill (the back wall's obround slot and window seat;
+the clamp-frame and light-bracket holes) at A180. The floor plate's funnel holes became the overflow bin's four cam
+brackets' insert holes (J:bin_brackets). The volume check still compares the last state with the model's part.
 """
 from __future__ import annotations
 
@@ -67,8 +74,8 @@ DEFAULT_PLAN = {
              title="F-S2, VF-4, top up: the frame pulled down onto the 312 x 222 dummy-floor plate by its own 18 floor "
                    "screws; face, profile, opening, lid gland and inserts"),
         dict(on="rotary", fc="frame_C0", rots=[("y", 90), ("x", -90)],
-             index=[(0, ["FR-07"]), (90, ["FR-10-", "FR-13-"]),
-                    (180, ["FR-08", "FR-09", "J:plenum_in", "J:plenum_in_pins", "J:rail"]),
+             index=[(0, ["FR-07"]), (90, ["FR-10-", "FR-13-", "MON:LW:mill", "MON:LW:drill"]),
+                    (180, ["FR-08", "FR-09", "J:plenum_in", "J:plenum_in_pins", "J:rail", "MON:BW:mill", "MON:BW:drill"]),
                     (270, ["FR-10+", "FR-11", "FR-12", "FR-13+", "J:vac_port", "J:vac_port_pins", "J:bearing_cap",
                            "J:bearing_cap_pins", "J:*"])],
              title="F-S3, VF-4 + HRT210: the dummy-floor plate on the platter, the frame's bottom on it; one clamping, "
@@ -79,7 +86,7 @@ DEFAULT_PLAN = {
              title="P-S1, VF-4, top up: 12.5 x 9 x 1 in. blank on parallels, four edge clamps on the x ends; face, the 4 mm "
                    "pad, the outline to z -12, O-ring gland, Ø96 H7 port, slots"),
         dict(on="table", fc="floor_B", rots=[("x", 180)],
-             ops=["FP-01<", "J:floor", "FP-07", "J:module_flange", "J:plenum_out", "J:funnel", "J:zmount", "J:legs", "J:*"],
+             ops=["FP-01<", "J:floor", "FP-07", "J:module_flange", "J:plenum_out", "J:bin_brackets", "J:zmount", "J:legs", "J:*"],
              title="P-S2, VF-4, bottom up: on the dummy-floor plate, two pins and an expanding clamp in the port; face to "
                    "20 mm, the rest of the profile with the U-notches, every under-floor hole"),
     ],
@@ -149,11 +156,33 @@ def cam_blank(part, blank):
     return blank.intersect(cq.Solid.makeBox(L, W, 2 * big, cq.Vector(-L / 2, -W / 2, -big)))
 
 
+_MON = {}      # wall -> [(label, solid)] of frame_features' cuts (version 5: the monitoring ports)
+
+
+def mon_cuts(wall):
+    """frame_features' cuts for the LW or BW port, exactly as monitoring_parts.apply() makes them into the frame."""
+    if wall not in _MON:
+        import monitoring_parts as MON
+        _MON[wall] = MON.FF.lw_features(None)[0] if wall == "LW" else MON.FF.bw_features(None, 0.0)[0]
+    return _MON[wall]
+
+
+def _mon_mill(label):
+    return any(k in label for k in (" bore", " seat", " slot"))
+
+
 def op_tools(RB, part, key):
     """The removed solid for an op key: 'FR-07' (CHAMBER_OPS), 'FR-10+' (its +x half), 'J:lid' (joints.CUTS of that joint on this
-    part), 'J:*+x' / 'J:*-x' (every remaining joint cut whose centre is on that side), 'J:*' (every remaining joint cut)."""
+    part), 'J:*+x' / 'J:*-x' (every remaining joint cut whose center is on that side), 'J:*' (every remaining joint cut),
+    'MON:LW:mill' / 'MON:LW:drill' (the monitoring port's bore and seat, or its tapped holes; only when the model has the
+    monitoring hardware)."""
     M, J = RB.M, RB.J
     name = {"frame": "Process chamber body", "floor": "Chamber floor plate"}[part]
+    if key.startswith("MON:"):
+        _, wall, how = key.split(":")
+        if part != "frame" or not getattr(RB, "MONITORING", False):
+            return [], None
+        return [s for lab, s in mon_cuts(wall) if _mon_mill(lab) == (how == "mill")], None
     if key.startswith("J:"):
         k = key[2:]
         cuts = [(kk, t) for kk, t in J.CUTS.get(name, [])]
@@ -179,7 +208,15 @@ def op_tools(RB, part, key):
     return [], None
 
 
+MON_LABELS = {"MON:LW:mill": "left-wall monitoring port: the Ø31 viewport bore and the Ø40 window's seat",
+              "MON:LW:drill": "4 tapped M4 holes for the window's clamp ring; the SAE-4 (7/16-20) purge port and its Ø4 passage",
+              "MON:BW:mill": "back-wall light window: the obround slot through the wall and the window's seat",
+              "MON:BW:drill": "5 tapped M4 holes for the window's clamp frame and the LED bracket"}
+
+
 def op_label(RB, part, key):
+    if key.startswith("MON:"):
+        return MON_LABELS.get(key, key)
     if key.startswith("J:"):
         return {"lid": "drill and STI-tap the 20 lid-screw holes for M5 helical inserts", "floor": "18 tapped M4 holes in the skirt for the floor screws",
                 "floor_dowels": "Ø6 dowel holes", "rail": "4 recoater-rail holes tapped through the back wall from outside (plugged later)",
@@ -187,7 +224,7 @@ def op_label(RB, part, key):
                 "vac_port": "KF-25 adapter insert holes", "vac_port_pins": "2 Ø3 dowel-pin holes for the KF-25 adapter",
                 "bearing_cap": "bearing-cap insert holes", "bearing_cap_pins": "2 Ø3 dowel-pin holes for the bearing cap",
                 "module_flange": "module-screw inserts and dowel holes", "plenum_out": "outlet-plenum insert holes",
-                "funnel": "overflow-funnel insert holes", "zmount": "Z-flange insert holes", "legs": "leg insert holes",
+                "bin_brackets": "insert holes for the overflow bin's four cam brackets", "zmount": "Z-flange insert holes", "legs": "leg insert holes",
                 "zp_posts": "M6 insert holes for the zero-point clamp posts"}.get(key[2:], "drill, tap and insert the remaining holes")
     oid = key.rstrip("+-<>")
     for o, label, solid in RB.M.CHAMBER_OPS[part]["ops"]:
@@ -448,7 +485,7 @@ def _rotary_setup(st, RB, part, su, state, used_j, cap):
             bm, am = about_a(xform(state, R0, lift), ang, centre), about_a(xform(after, R0, lift), ang, centre)
             st.move("ch-part", np.eye(4))
             st.move("fx-turn", V.rot_about_x(ang, centre))
-            RB.machine_op(st, "ch-part", bm, am, "-z", "drill" if key.startswith("J:") else "mill",
+            RB.machine_op(st, "ch-part", bm, am, "-z", "drill" if key.startswith("J:") or key.endswith(":drill") else "mill",
                           nf(OP_FRAMES["rotary_first" if first_op else "rotary"]), STOCK_COL, cap,
                           title + " | " + op_label(RB, part, key), cam)
             first_op = False

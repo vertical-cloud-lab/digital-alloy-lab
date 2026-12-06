@@ -13,6 +13,7 @@ Chapters, each written as its own GIF, plus one MP4 of the whole run:
                screws), the build module in along its swap path and its thumb screws, the lid on its O-ring with 20 M5
                screws in a star pattern, window stack, dosing and reservoir, door, optics bridge and scan head, guard
   5-tray       rack units in and screwed, the gas and vacuum module, hoses and lines, the tray dock; a closing orbit
+  6-alloys, 7-powder: version 5, below
 
 What is drawn here and not in lpbf_low.py: stock blanks (part bounding box plus a machining allowance, rounded up to a
 stock size), cutting tools, weld beads and most screws. The model has no fasteners except the lid screws, so the
@@ -26,6 +27,8 @@ Version 4 (2026-11-30, for a talk): 4K frames streamed straight to H.264, one fi
   xvfb-run -a -s "-screen 0 3840x2160x24" python desktop-lpbf/cad/render_build.py machining --res=3840x2160 --stream=/tmp/v4
   (one process per chapter or group of chapters can run side by side), then
   python desktop-lpbf/cad/render_build.py --stream=/tmp/v4 --concat-only     ->  /tmp/v4/build.mp4 and /tmp/v4/build.json
+  python desktop-lpbf/cad/render_build.py --stream=/tmp/v5 --post            ->  (version 5) img/sequence/build.mp4 at 1080p,
+                                                                                 the GIFs, build-sheet.png, build-v5-sheet.jpg
   --res=WxH: frame size (default 880x540; labels, edge lines and captions scale with the height).
   --stream=DIR: frames go through ffmpeg into DIR/<n>-<chapter>.mp4 at 18 frames/s (ordinary shots twice, so they keep
   version 3's 9 frames/s pacing; camera orbits and 4th-axis indexing are rendered at the full 18), with a caption log
@@ -35,6 +38,21 @@ text that ran off the right edge; the machining chapter holds one camera per set
 per operation and snapped back, and jumped between the 4th axis's index and cut views), the cutter follows a smooth
 serpentine instead of a new pseudo-random spot each frame, lathe work no longer spins 47 deg a frame, and the routine
 early operations run 2-4x faster; the people are posed with relaxed hands (render_scale.POSES["relaxed"]) and a softer face.
+
+Version 5 (2026-12-06): the model is built with the monitoring hardware (lpbf_low.build(monitoring=True)), so the frame's
+machining carries the left- and back-wall ports (render_machining's MON:* ops) and the process chapter fits the viewport,
+the purge tube with its lever, the back-wall light, the lid camera, the coaxial cage, the side camera and its hood, the
+guard's light traps, fans and bulkhead, and the AE path (module chapter) and digitizer (tray chapter). The overflow bin
+on its two cam shafts replaces version 4's funnel, KF-40 port, jar and toggle clamp, and the door's balance springs and
+friction pack go on before the door. The brush cartridge comes from a second build(brush=True) (its parts exist only
+there): it is in the kit and the machining batch, then stays off the machine (Stage.swap_in) until chapter 6. Two new
+chapters:
+  6-alloys     between alloys (powder-recovery.md): the door opened and left where it stops, the purge lever drawing
+               the tube back out of the left liner, the blade cartridge out and the brush cartridge in, one sweep of the
+               floor into the bin, the cranks' half turn and the bin sliding out
+  7-powder     the step from the atomizer's collection pot to a reservoir and back from the bin, in a glovebox (modules.md
+               3.1; proposed: decision 17 is open), drawn with simple shapes
+The finale lists any part that would only appear in the closing blanket show (it should list none).
 """
 from __future__ import annotations
 
@@ -54,6 +72,9 @@ from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+MONITORING = True       # version 5: the model with the monitoring hardware (render_machining's MON:* ops read this)
+BRUSH_KEYS = ("Brush holder", "Recoater brush strips", "Recoater brush bristles", "Brush-strip screws")
+BRUSH_REG = {}          # joints.REGISTRY["blade"] of the brush build: the brush strips' four screws
 import fasteners as FS  # noqa: E402
 import joints as J  # noqa: E402
 import lpbf_low as M  # noqa: E402
@@ -364,6 +385,8 @@ class Stage:
         self.title, self.sub = "", ""
         self.sink = None             # FrameSink in stream mode
         self.rep = 1                 # frames written per shot (2 in stream mode, 1 inside st.fine())
+        self.swap_in = set()         # version 5: the brush cartridge's parts, off the machine until chapter 6
+        self.swap_out = set()        # the blade cartridge it replaces there
 
     def find(self, *keys, exclude=()):
         return [i for i, p in enumerate(self.parts) if any(k in p.name for k in keys) and not any(x in p.name for x in exclude)]
@@ -538,9 +561,16 @@ def kind(p):
         return "fastener"
     sheet_keys = ("inlet plenum +", "outlet plenum under", "liners", "Dose chute", "Gas knife", "Reservoir M (", "Reservoir M shutter",
                   "Radiation shields", "Laser guard panels", "Sliding guard door", "Rack side panels", "Umbilical duct",
-                  "Operator panel box", "Overflow bin (316L")
+                  "Operator panel box", "Overflow bin (316L", "Lift-out wall liner", "Liner pull tab", "LW cover-slide clip",
+                  "LW purge channel", "light trap", "Hood duct", "Side camera hood", "Guard exhaust plenum", "Guard bulkhead plate",
+                  "light shroud")
     if any(k in n for k in sheet_keys):
         return "sheet"
+    if any(k in n for k in ("Thorlabs", "SM1-class")):        # bought optomechanics, even where drawn as 6061
+        return "bought"
+    if any(k in n for k in ("Overflow bin cam shafts", "Overflow bin cam crank", "Overflow bin cam lobes", "Overflow bin crank grip",
+                            "Door balance shaft", "LW purge stop bracket", "LW purge lever")):
+        return "stock"
     if p.mat in ("al6061", "mic6", "macor") and not p.mcm.startswith(("KF", "9572", "TSLOT", "SHEET")):
         return "stock"
     if p.mat == "ss316l" and any(k in n for k in ("Build module", "bottom flange", "Rod end", "Hollow piston rod")):
@@ -552,7 +582,8 @@ def kind(p):
 
 ROUND_KEYS = ("Build plate", "Heater block", "Piston head", "Window flange", "Window retaining", "Field-stop", "Hollow piston rod",
               "Rod end", "Striker", "bottom flange", "Macor", "Recoater floating bearing", "Recoater fixed bearing",
-              "Recoater motor standoff", "Roller shaft seal", "Hinge pins", "dowel")
+              "Recoater motor standoff", "Roller shaft seal", "Hinge pins", "dowel", "cam shafts", "cam lobes", "crank grip",
+              "Door balance shaft")
 
 
 def stock_blank(p):
@@ -729,7 +760,7 @@ CATS = [
     ("optics", "Laser and optics: 500 W fiber laser, galvo, f-theta lens, collimator, shutter, windows, fiber"),
     ("elec", "Electronics, heaters and sensors: UPS, PC, DIN drawer, cartridges, thermocouples, sensors, camera"),
     ("seal", "Seals and fasteners: FKM O-rings and cord, felt and PTFE seals, and the McMaster screws, inserts and pins, by part number"),
-    ("frame", "Frames: {rack_u}U rack, T-slot guard frame, levelling mounts"),     # main() fills in the model's rack height
+    ("frame", "Frames: {rack_u}U rack, T-slot guard frame, leveling mounts"),     # main() fills in the model's rack height
 ]
 
 
@@ -751,16 +782,21 @@ def kit_cat(p, k):
         return "sheet"
     if any(x in n for x in ("rack frame", "Guard frame", "Leveling", "Guard door rail")):
         return "frame"
+    if "purge fitting" in n:
+        return "gas"
     if p.mat == "fkm" or any(x in n for x in ("O-ring", "Bore seal", "wiper", "Locating dowel")):
         return "seal"
     if any(x in n for x in ("laser source", "galvo", "f-theta", "Collimator", "shutter", "window", "Cover slide", "fiber",
                             "OD 7+", "Enclosed beam")):
         return "optics"
     if "DIN-rail" not in n and any(x in n for x in ("rail", "carriage", "ball screw", "ball nut", "servo", "stepper", "Z actuator", "Pot magnet",
-                            "Hinge", "hinge", "latch", "Draw-latch", "Z carriage", "blade")):
+                            "Hinge", "hinge", "latch", "Draw-latch", "Z carriage", "blade", "Door balance", "Door friction",
+                            "Door drive", "crank grip", "retaining rings")):
         return "motion"
-    if any(x in n for x in ("KF", "Overflow jar", "pump", "blower", "HEPA", "O2", "Argon", "valve", "hoses", "line",
-                            "Pressure transducer", "relief", "Overflow clamp", "exhaust", "Chilled")):
+    if any(x in n for x in ("camera", "Camera")):
+        return "elec"
+    if any(x in n for x in ("KF", "pump", "blower", "HEPA", "O2", "Argon", "valve", "hoses", "line",
+                            "Pressure transducer", "relief", "exhaust", "Chilled", "purge tube")):
         return "gas"
     return "elec"
 
@@ -913,7 +949,7 @@ def chapter_kit(st):
         for f in range(n28):
             t = f / max(1, n28 - 1)
             st.caption("1  What arrives: stock, sheet and bought parts for one machine (M50 module)",
-                       "Grey blocks and bars are stock for the custom parts; everything else arrives finished")
+                       "Gray blocks and bars are stock for the custom parts; everything else arrives finished")
             st.cam(focal, dist * (1 - 0.25 * ease(t)), 8 + 20 * ease(t), 62 - 18 * ease(t))
             st.shot()
         # a closer look at each kind, one after another
@@ -926,7 +962,8 @@ def chapter_kit(st):
             for f in range(nz):
                 t = ease(min(1.0, (f + 1) / (0.45 * nz)))
                 zc = z if t > 0.6 or zi == 0 else zones[zi - 1]      # caption switches once the camera gets there
-                st.caption("1  What arrives: " + zc["title"].split(":")[0].lower(), zc["title"].split(": ", 1)[-1])
+                head = zc["title"].split(":")[0]
+                st.caption("1  What arrives: " + head[0].lower() + head[1:], zc["title"].split(": ", 1)[-1])
                 st.cam(prev + (c - prev) * t, prev_d + (dz - prev_d) * t, 18 + 6 * f / nz, 50)
                 st.shot()
             prev, prev_d = c, dz
@@ -1132,8 +1169,9 @@ def chapter_machining(st):
                 elif f < nb // 2:
                     for a in st.extra.get(f"b{i}", []):
                         a.prop.opacity = 1.0 - 0.6 * (f / (nb / 2))
-            st.caption(cap2, "Base plates (MIC-6), legs, lid, door, optics bridge and posts, Z parts, recoater parts, window "
-                             "stack, dosing parts, reservoir, liners, plenums, guard panels")
+            st.caption(cap2, "Base plates (MIC-6), legs, lid, door and its balance parts, optics bridge and posts, Z parts, recoater "
+                             "parts and the brush cartridge, the overflow bin and its cam parts, window stack, dosing parts, reservoir, "
+                             "liners, plenums, guard panels, the monitoring brackets, clamps and light traps")
             st.cam((0, 0, 0), 3900 - 500 * t, -10 + 20 * t, 50)
             st.shot()
         for f in range(nf(8) * kf):
@@ -1284,6 +1322,11 @@ def chapter_module(st):
     zpa = F("Zero-point arms M50", "Zero-point clamping pins M50")      # round 6: the module side of the two zero-point clamps
     fly(st, zpa, nf(10), (0, 0, -80), lambda t: cam(0.98, d=760, el=-14, fz=-80), cap,
         "Zero-point arms under the flange's two ears, each with a clamping pin (SCHUNK SPC mini 20 class) for the clamps under the floor")
+    ae = F("AE waveguide M50", "AE cartridge M50", "AE spring M50", "AE sensor in the cartridge M50", "AE coaxial feedthrough M50")
+    if ae:      # version 5: the monitoring hardware's acoustic-emission path (it rides with the piston)
+        fly(st, ae, nf(10), (0, 0, -120), lambda t: cam(0.99, d=520, el=-16, fz=-100), cap,
+            "Monitoring: the acoustic-emission path: a Ø3 316 waveguide up the hollow rod to the plate's spigot, a spring-loaded "
+            "cartridge with a PICO sensor in the rod end, and a Microdot weld-in feedthrough for its cable")
     st.caption(cap, "Done: the module leaves and returns as one unit; S25 and L75 modules are built the same way")
     mb = union_bbox([st.parts[i].shape for i in body + bfl + handle + plate + rod + rodend])
     RS.add_refs(st, "mod-scale", RS.soda_can((mb[1] + 95.0, (mb[2] + mb[3]) / 2 + 40.0, mb[4])))
@@ -1303,6 +1346,109 @@ def chapter_module(st):
     st.hidden.difference_update(i for i, p in enumerate(st.parts) if "fastener" in p.tags and p.group in ("module", "piston"))
 
 
+# ------------------------------------------------------------------ version 5: the overflow bin, the wall ports
+def drive_if(st, key, shoot, **kw):
+    """drive() for a joint that may not be in this model's joints.REGISTRY (skipped, with a note, if it isn't)."""
+    if key not in J.REGISTRY:
+        print(f"note: no joint {key!r} in joints.REGISTRY; its screws are not driven")
+        return None
+    return drive(st, key, shoot, **kw)
+
+
+def bin_state(st, state):
+    """st.mat for the overflow bin's moving groups (bin, bincam, bincrank, bincrankl) at state {group: value}."""
+    for i, p in enumerate(st.parts):
+        if p.group in ("bin", "bincam", "bincrank", "bincrankl"):
+            loc = M.part_location(p, state)
+            if loc is None:
+                st.mat.pop(i, None)
+            else:
+                st.mat[i] = R.loc_matrix(loc)
+
+
+def released(t):
+    """the bin's state t of the way from clamped (0) to released (1): both cranks a half turn, lobes and bin 3 mm down"""
+    rel = M.BIN_RELEASED
+    return {"bincam": rel["bincam"] * t, "bincrank": rel["bincrank"] * t, "bincrankl": rel["bincrankl"] * t,
+            "bin": M.BIN["lift"] * t}
+
+
+def chapter_bin_fit(st, cap, cam, ex):
+    """Process chapter, version 5: the overflow bin under the floor (powder-recovery.md section 8): brackets, the front support
+    and the sensor, the cam shafts with their lobes and cranks (released), the bin in over the shafts, the cranks' half turn."""
+    F = st.find
+    fb = (100.0, -45.0, -50.0)
+    brk = F("Overflow bin cam brackets")
+    fly(st, brk, nf(8), ex, lambda t: cam(t, 650, az=-24, el=6, f=fb), cap,
+        "Overflow bin (powder-recovery.md): four 6061 cam brackets under the floor, each shimmed once so the clamped bin's "
+        "flange meets the floor")
+    st.caption(cap, "Two counterbored M4 x 12 316 screws up through each bracket into M4 x 6 helical inserts in the floor")
+    drive_if(st, "bin_brackets", lambda: (cam(0.5, 600, az=-24, el=4, f=fb), st.shot()), frames=4, overlap=0.6)
+    fs = (140.0, -100.0, -45.0)
+    sup = F("Overflow bin shaft front support", "Overflow-bin sensor bracket", "Overflow-bin present sensor")
+    fly(st, sup, nf(8), ex, lambda t: cam(t, 480, az=24, el=4, f=fs), cap,
+        "On the front-right leg: the right shaft's front support (a C-shaped Ø5 bore) and the bin-present sensor on its bracket")
+    st.caption(cap, "M4 screws from the front into the leg")
+    drive_if(st, "bin_front_support", lambda: (cam(0.5, 450, az=26, el=4, f=fs), st.shot()), frames=4)
+    drive_if(st, "jar_sensor", lambda: (cam(0.6, 450, az=26, el=4, f=fs), st.shot()), frames=4)
+    cams = F("Overflow bin cam shafts", "Overflow bin shaft retaining rings", "Overflow bin cam lobes", "Overflow bin cam crank",
+             "Overflow bin crank grip")
+    rel = released(1.0)
+
+    def shaft_xf(i, t):
+        loc = M.part_location(st.parts[i], rel)
+        return T((0, -220.0 * (1 - t), 0)) @ (R.loc_matrix(loc) if loc is not None else np.eye(4))
+    fly(st, cams, nf(12), None, lambda t: cam(t, 700, az=-30, el=6, f=fb), cap,
+        "Two Ø5 17-4 PH cam shafts slide in from the front through the brackets' bores, each with two eccentric lobes and a crank "
+        "with an acetal grip at its front end; E-rings behind the back ends are the bin's stop", xf=shaft_xf)
+    binp = [i for i, p in enumerate(st.parts) if p.group == "bin"]
+    st.shown.update(binp)
+    hi, lift = M.MOTION["bin"]["hi"], M.BIN["lift"]
+    n = nf(16)
+    for f in range(n):
+        t = ease((f + 1) / n)
+        loc = R.loc_matrix(M.group_location("bin", hi - (hi - lift) * t))
+        for i in binp:
+            st.mat[i] = loc
+        st.caption(cap, "The overflow bin (welded 316L, ~260 cm³, FKM 2-047 face O-ring) slides in over the two shafts to its stop, "
+                        "with its grip block in front for the robot")
+        cam(t, 700, az=-30, el=6, f=fb)
+        st.shot()
+    n = nf(14)
+    for f in range(n):
+        bin_state(st, released(1.0 - ease((f + 1) / n)))
+        st.caption(cap, "Each crank turned half a turn: the lobes lift the bin 3 mm and press its O-ring onto the floor round the slot")
+        cam((f + 1) / n, 420, az=-14, el=8, f=(100.0, -135.0, -52.0))
+        st.shot()
+    for i in cams + binp:
+        st.mat.pop(i, None)
+    pre = F("AE preamplifier")
+    if pre:
+        fly(st, pre, nf(8), ex, lambda t: cam(t, 900, az=-40, el=-6, f=(-200.0, -200.0, -130.0)), cap,
+            "Monitoring: the acoustic-emission preamplifier (40 dB) on the process base plate, under the chamber's front left")
+
+
+def chapter_walls_monitoring(st, cap, cam, ex):
+    """Process chapter, version 5: the monitoring parts on the left and back walls (the ports machined in chapter 2)."""
+    F = st.find
+    lws = F("LW cover slide (", "LW cover-slide clip", "LW purge channel")
+    if not lws:
+        return
+    fly(st, lws, nf(8), ex, lambda t: cam(t, 650, az=-20, el=42, f=(-135.0, -18.0, 40.0)), cap,
+        "Monitoring, left wall: a Ø30 fused-silica cover slide in a clip on the left liner, with a purge channel folded onto the clip")
+    lwv = F("LW viewport gasket", "LW viewport window", "LW window clamp ring")
+    fly(st, lwv, nf(8), ex, lambda t: cam(t, 650, az=-75, el=14, f=(-160.0, -19.0, 34.0)), cap,
+        "The left wall's viewport from outside: an Ø40 x 4 mm fused-silica window on FKM gaskets, under a 6061 clamp ring (4 x M4)")
+    purge = F("LW purge fitting", "LW purge tube", "LW purge stop bracket", "LW purge lever", "LW purge needle valve")
+    fly(st, purge, nf(10), ex, lambda t: cam(t, 700, az=-62, el=24, f=(-185.0, -50.0, 80.0)), cap,
+        "Purge tube: 1/8 in. 316, straight through an SAE-4 fitting with a sliding O-ring seal into the liner's Ø5 hole, a needle "
+        "valve on its riser; a lever with its knob at the front draws it 10 mm out")
+    bw = F("BW window gasket", "BW light window", "BW window clamp frame", "BW LED")
+    fly(st, bw, nf(10), ex, lambda t: cam(t, 700, az=-150, el=20, f=(-135.0, 125.0, 40.0)), cap,
+        "Monitoring, back wall: a fused-silica light window in a clamp frame, and an 850 nm LED with an asphere and a heat sink "
+        "on a bracket above it")
+
+
 # ------------------------------------------------------------------ chapter 4: the process module
 def chapter_process(st):
     st.shown.clear()
@@ -1320,15 +1466,15 @@ def chapter_process(st):
 
     base, feet = F("Base plate, process"), F("Leveling mounts, process")
     fly(st, feet + base, nf(10), (0, 0, 250), lambda t: cam(t, 1900, el=30), cap,
-        "MIC-6 base plate on four levelling mounts (McMaster 5537T983); their M8 stems thread up into the plate")
+        "MIC-6 base plate on four leveling mounts (McMaster 5537T983); their M8 stems thread up into the plate")
     legs = F("Chamber legs")
-    fly(st, legs, nf(8), ex, lambda t: cam(0.6, 1800), cap, "Chamber legs (6061: three 30 x 30, and an 18 x 36 one at the front right beside the jar's lane; each with a bore up its middle)")
+    fly(st, legs, nf(8), ex, lambda t: cam(0.6, 1800), cap, "Chamber legs (6061: three 30 x 30, and an 18 x 36 one at the front right beside the overflow bin's lane; each with a bore up its middle)")
     st.caption(cap, "Two M6 x 25 316 screws up through the base plate into each leg")
     drive(st, "legs_base", lambda: (cam(0.6, 1500, el=-20), st.shot()), frames=4, overlap=0.6)
     # the chamber is a through-frame on a bolted floor plate (chamber-construction.md): floor plate first, then its O-ring cord,
     # then the frame over the plate's pad onto the dowels, then the 18 floor screws from below
     flr = F("Chamber floor plate") + F("Helical inserts for the module screws", "Z-flange helical inserts", "Leg helical inserts",
-                                      "Outlet-plenum helical inserts", "Overflow-funnel helical inserts", "Floor-plate dowels",
+                                      "Outlet-plenum helical inserts", "Overflow-bin bracket helical inserts", "Floor-plate dowels",
                                       "Zero-point post helical inserts")
     fly(st, flr, nf(10), ex, lambda t: cam(0.7, 1600), cap,
         "Floor plate (20 mm 6061) with its helical inserts and two pressed Ø6 dowels, onto the legs")
@@ -1351,34 +1497,41 @@ def chapter_process(st):
     st.caption(cap, "18 M4 x 16 316 screws up through U-notches in the floor plate into the frame's skirt (~1.1 N m), metal to metal")
     drive(st, "floor", lambda: (cam(0.75, 1300, el=-24), st.shot()), frames=3, overlap=0.75)
     RS.remove_dims(st, "proc-dims")
-    under = F("outlet plenum", "Outlet plenum port", "Overflow funnel", "Overflow port", "Overflow jar", "Overflow clamp",
-              "Overflow-jar present", "Overflow-jar sensor bracket", "Module-present sensor", "Locating dowel")
-    fly(st, under, nf(12), ex, lambda t: cam(t, 1300, az=-20, el=-14), cap,
-        "Under the floor: cross-flow outlet plenum, overflow funnel, the KF-40 jar at the slot's front end with its robot grip fin, "
-        "dowel pins, sensors")
+    under = F("outlet plenum", "Outlet plenum port", "Outlet plenum O-ring", "Module-present sensor", "Locating dowel")
+    fly(st, under, nf(10), ex, lambda t: cam(t, 1300, az=-20, el=-14), cap,
+        "Under the floor: the cross-flow outlet plenum, dowel pins and the module-present sensor")
+    # version 5: the overflow bin on two cam shafts (powder-recovery.md), in place of version 4's funnel, KF-40 port, jar and clamp
+    chapter_bin_fit(st, cap, cam, ex)
     # round 6 (hot-swap.md 3.2a): the two zero-point clamps that hold the module up, in place of its captive M6
     zp = F("Zero-point posts", "Zero-point module plates", "Zero-point clamping modules", "Zero-point push-in fittings",
            "Zero-point release valve", "Zero-point release-air line")
     fly(st, zp, nf(12), ex, lambda t: cam(t, 1200, az=-34, el=-12, f=(0, 0, -90)), cap,
         "Two SCHUNK NSE-HT mini 88-20 zero-point clamps under the floor, each on a plate and two posts; "
         "a 3/2 valve on the base plate opens them with 6 bar")
-    inside = F("Lift-out wall liner", "Layer-light", "Plate-height through-beam", "inlet plenum", "Inlet plenum port", "Vacuum port")
+    inside = F("Lift-out wall liner", "Layer-light", "Plate-height through-beam", "Fibre-head O-rings", "inlet plenum", "Inlet plenum port",
+               "Inlet plenum O-ring", "Inlet-plenum helical inserts", "Inlet-plenum locating dowels", "Vacuum port",
+               "Vacuum-port adapter helical inserts", "Vacuum-port adapter locating dowels", "Liner pull tab")
     fly(st, inside, nf(12), ex, lambda t: cam(t, 1300, az=-24, el=40), cap,
-        "Lift-out 316L wall liners, LED bar, through-beam fibres; inlet plenum and KF-25 ports welded on")
+        "Lift-out 316L wall liners, LED bar, through-beam fibers; inlet plenum and KF-25 ports welded on")
+    chapter_walls_monitoring(st, cap, cam, ex)
     # recoater
-    rail = F("Recoater guide rail")
+    rail = F("Recoater guide rail", "Rail-hole bonded seal washers")
     fly(st, rail, nf(8), ex, lambda t: cam(t, 900, az=-8, el=38), cap, "Recoater: 15 mm guide rail on the back wall (McMaster 6709K33)")
     drive(st, "rail", lambda: (cam(0.6, 800, az=-8, el=34), st.shot()), frames=5, overlap=0.6)
     rec = F("Recoater carriage (", "Recoater ball screw", "Recoater ball nut", "Recoater carriage block", "Recoater fixed bearing",
-            "Recoater floating bearing", "Recoater motor standoff", "Recoater servo", "Recoater motor bracket", "Recoater arm")
+            "Recoater floating bearing", "Recoater motor standoff", "Recoater servo", "Recoater motor bracket", "Recoater arm",
+            "Recoater feedthrough spacer ring", "Recoater feedthrough O-rings", "Recoater shaft coupling", "Recoater bearing-cap O-ring",
+            "Bearing-cap helical inserts", "Bearing-cap locating dowels", "Recoater position magnet", "Recoater sensor posts",
+            "Recoater sensor clamps", "Recoater home and over-travel sensors", "Blade-cartridge dowels", "Blade-cartridge ball plungers")
     fly(st, rec, nf(14), ex, lambda t: cam(t, 1000, az=-10, el=36), cap,
         "Carriage, M12 ball screw (4566N101) through the side-wall bores and its bearings, ball nut, ClearPath servo")
-    hold = F("Blade holder", "HSS recoater blade")
+    hold = F("Blade holder", "HSS recoater blade", "Blade-cartridge grip fin")
     fly(st, hold, nf(8), ex, lambda t: cam(t, 800, az=-30, el=36), cap, "Quick-swap blade holder and the HSS blade")
     st.caption(cap, "Blade: two M3 x 8 316 screws into the holder, heads 11-17 mm up, above the powder heap")
     drive(st, "blade", lambda: (cam(0.7, 600, az=30, el=24, f=(-100, 0, 20)), st.shot()), frames=5)
     # Z stage under the floor
-    zst = F("Z mounting flange", "Z actuator", "Z bracket", "Z servo", "Z carriage", "Z lift arm", "Pot magnet")
+    zst = F("Z mounting flange", "Z actuator", "Z bracket", "Z servo", "Z carriage", "Z lift arm", "Pot magnet", "Z sensor flag",
+            "Z sensor bracket", "Z home and lower-limit sensors")
     fly(st, zst, nf(14), ex, lambda t: cam(t, 1200, az=-40, el=-12, f=(0, 40, -90)), cap,
         "Folded Z stage hung from the chamber floor: actuator, 2:1 belt fold, servo, lift arm with the pot magnet")
     st.caption(cap, "Z flange: four counterbored M5 x 12 316 screws into the floor's inserts")
@@ -1420,18 +1573,20 @@ def chapter_process(st):
     fly(st, lid, nf(10), ex, lambda t: cam(t, 1200, az=-20, el=46), cap, "Lid (6061-T6, 16 mm), with its helical inserts, onto the O-ring")
     st.caption(cap, "Twenty M5 x 25 316 screws into M5 helical inserts, tightened in a star pattern")
     drive(st, "lid", lambda: (cam(0.5, 1000, az=-16, el=55), st.shot()), frames=5, overlap=0.8, star=True)
-    win = F("Field-stop", "Window flange")
+    win = F("Field-stop", "Window flange", "Window-flange O-ring")
     fly(st, win, nf(8), ex, lambda t: cam(t, 700, az=-20, el=48, f=(0, 0, 130)), cap, "Field stop and window flange")
     st.caption(cap, "Six counterbored M4 x 16 316 screws into M4 x 4 inserts (the drawer slot is 5 mm under the lid top)")
     drive(st, "window", lambda: (cam(0.5, 600, az=-20, el=50, f=(0, 0, 140)), st.shot()), frames=5, order=[0, 3, 1, 4, 2, 5])
-    win2 = F("Window O-ring", "Ø2 in. fused-silica window", "Window retaining ring")
+    win2 = F("Window O-ring", "Ø2 in. fused-silica window", "Window retaining ring", "Window clamp ring, upper")
     fly(st, win2, nf(10), ex, lambda t: cam(t, 700, az=-20, el=48, f=(0, 0, 130)), cap, "FKM O-ring, Ø2 in. fused-silica window, retaining ring")
     drive(st, "window_ring", lambda: (cam(0.6, 600, az=-20, el=50, f=(0, 0, 140)), st.shot()), frames=5, order=[0, 3, 1, 4, 2, 5])
-    drw = F("Cover-slide drawer", "Cover slide (", "Drawer O-ring", "Drawer-closed sensor")
+    drw = F("Cover-slide drawer", "Cover slide (", "Drawer O-ring", "Drawer-closed sensor", "Drawer latches", "Drawer latch receptacles",
+            "Drawer latch wing head")
     fly(st, drw, nf(10), ex, lambda t: cam(t, 800, az=-30, el=30, f=(0, -60, 120)), cap,
         "Cover-slide drawer slides into the lid's front edge (fused-silica slide, FKM seal)")
     dose = F("Metering base", "NFC reader", "Dovetail rails", "Roller shaft seal", "Dosing stepper", "Side reservoir port",
-             "Reservoir-docked sensor", "Load cell")
+             "Reservoir-docked sensor", "Load cell", "Roller shaft: magnetic-fluid", "Roller feedthrough O-ring", "Roller drive coupling", "Metering-base O-ring",
+             "Metering-base dock-face O-ring")
     fly(st, dose, nf(12), ex, lambda t: cam(t, 800, az=-40, el=40, f=(-90, 0, 170)), cap,
         "Dosing: metering base with its fluted roller and stepper, dovetail dock on a load cell, NFC reader")
     drive(st, "dose", lambda: (cam(0.6, 700, az=-40, el=44, f=(-90, 0, 170)), st.shot()), frames=5, order=[0, 3, 1, 2])
@@ -1441,11 +1596,24 @@ def chapter_process(st):
         xf=lambda i, t: T((0, -160 * (1 - t), 0)))
     for i in res:
         st.mat.pop(i, None)
-    top = F("Camera viewport", "Layer camera", "Pressure transducer", "Overpressure relief")
+    top = F("Camera viewport", "Layer camera", "Pressure transducer", "Overpressure relief", "Camera adapter O-ring", "Camera window")
     fly(st, top, nf(10), ex, lambda t: cam(t, 900, az=-10, el=40), cap, "Layer camera on its viewport, pressure transducer, relief valve")
+    # the lid camera's Pi stands on the optics bridge (monitoring_parts), so it goes on with PB2, after the bridge
+    lp = F("LP adapter boss", "LP adapter O-ring", "LP window", "LP cover slide", "LP camera", "G-10 thermal break ring",
+           exclude=("LP camera's Pi",))
+    if lp:
+        fly(st, lp, nf(10), ex, lambda t: cam(t, 650, az=-30, el=34, f=(-55, 80, 185)), cap,
+            "Monitoring, on the lid: a camera looking down at the plate through its own fused-silica window and cover slide in a "
+            "boss on the lid, its filters on a G-10 ring")
     # door: hinges, then the door swings shut from open
-    hk = F("Door hinge knuckles on the chamber", "Hinge pins", "Draw-latch keepers")
-    fly(st, hk, nf(8), ex, lambda t: cam(t, 1000, az=-12, el=12, f=(0, -100, 40)), cap, "Hinge knuckles and latch keepers on the chamber front")
+    hk = F("Door hinge knuckles on the chamber", "Hinge pins", "Draw-latch strikes")
+    fly(st, hk, nf(8), ex, lambda t: cam(t, 1000, az=-12, el=12, f=(0, -100, 40)), cap, "Hinge knuckles on the chamber front, latch strikes on its sides")
+    # version 5 (decisions.md item 11): the door's balance: a torsion spring at each end of the hinge axis, a friction pack at the right
+    bal = F("Door balance springs", "Door balance spring covers", "Door balance housing, right", "Door friction facings",
+            "Door balance spring seat, left", "Door drive bracket", "Door drive:")
+    fly(st, bal, nf(10), ex, lambda t: cam(t, 950, az=-30, el=14, f=(0, -120, 0)), cap,
+        "Door balance: a torsion spring at each end of the hinge axis under a cover, the right one's fixed end in a housing with the "
+        "friction facings; the pneumatic door drive and its bracket on the left")
     door = [i for i, p in enumerate(st.parts) if p.group == "door"]
     st.shown.update(door)
     nd = nf(16)
@@ -1455,7 +1623,8 @@ def chapter_process(st):
         m = R.loc_matrix(M.group_location("door", ang)) if ang > 0 else np.eye(4)
         for i in door:
             st.mat[i] = T((0, -200 * (1 - min(1.0, 2 * t)), 0)) @ m if t < 0.5 else m
-        st.caption(cap, "Drop-down door on its hinges (FKM face seal), closed with two 800 lb draw latches")
+        st.caption(cap, "Drop-down door on its hinges (FKM face seal): the springs balance it, the friction pack on the right holds it "
+                        "wherever it is left; two draw latches close it")
         cam(t, 1000, az=-12, el=12, f=(0, -100, 40))
         st.shot()
     for i in door:
@@ -1469,8 +1638,14 @@ def chapter_process(st):
     bridge = F("Optics bridge (")
     fly(st, bridge, nf(10), ex, lambda t: cam(t, 1700, az=-30, el=30, f=(-50, 0, 120)), cap, "Optics bridge (6061, 25 mm): first mode 128 Hz in the FEA, with the vendors' optics masses")
     drive(st, "bridge", lambda: (cam(0.5, 1500, az=-30, el=40, f=(-50, 0, 150)), st.shot()), frames=4, overlap=0.6)
-    galvo = F("2-axis galvo")
-    fly(st, galvo, nf(10), ex, lambda t: cam(t, 1100, az=-25, el=30, f=(-60, 0, 230)), cap, "2-axis galvo scan head on the bridge")
+    galvo = F("2-axis galvo", "Galvo riser plate", "f-theta adapter ring", "f-theta focus shims")
+    fly(st, galvo, nf(10), ex, lambda t: cam(t, 1100, az=-25, el=30, f=(-60, 0, 230)), cap,
+        "2-axis galvo scan head on its riser plate on the bridge; the f-theta adapter ring and focus shims under the bridge")
+    pb2 = F("PB2 process-module box", "PB2 vent fan", "LP camera's Pi")
+    if pb2:
+        fly(st, pb2, nf(8), ex, lambda t: cam(t, 1100, az=-30, el=32, f=(60, 110, 230)), cap,
+            "PB2, the process module's electronics box on the bridge (Pi 5, NFC and load-cell boards, sensor amplifier, M12 "
+            "junction), with a 40 mm vent fan; the lid camera's own Raspberry Pi 5 beside it")
     lens = F("f-theta lens")
 
     def lens_xf(i, t):
@@ -1479,13 +1654,38 @@ def chapter_process(st):
         "f = 160 mm f-theta lens threads up into the galvo through the bridge", xf=lens_xf)
     for i in lens:
         st.mat.pop(i, None)
-    beam = F("Enclosed beam tube", "Safety shutter", "Collimator", "Process fiber")
+    calib = F("Calibration power head", "Calibration stand for the power head")
+    if calib:
+        fly(st, calib, nf(8), ex, lambda t: cam(t, 800, az=-25, el=40, f=(0, 0, 60)), cap,
+            "The water-cooled 500 W power head on its stand on the plate, for the laser's power calibration")
+    beam = F("Enclosed beam tube", "Safety shutter", "Collimator", "Process fiber", "Coaxial-monitoring dichroic", "Fold mirror")
     fly(st, beam, nf(12), ex, lambda t: cam(t, 1300, az=-30, el=30, f=(-150, 0, 230)), cap,
-        "Beam tube, safety shutter and beam dump, collimator (QBH) on its V-mount, armoured process fiber")
+        "Beam tube, safety shutter and beam dump, collimator (QBH) on its V-mount, armored process fiber")
+    cox = F("Coaxial cube", "Coaxial lens tubes", "Coaxial camera", "Photodiode B", "Photodiode A", "Cage rods", "Beam trap on cube 1")
+    if cox:
+        fly(st, cox, nf(12), ex, lambda t: cam(t, 800, az=-35, el=30, f=(-270, -60, 265)), cap,
+            "Monitoring, on the bridge: the coaxial cage after the scan head's dichroic cube: two more cubes, a camera arm, photodiode "
+            "arms at 700 and 900 nm, cage rods and a beam trap")
+    scam = F("G-10 thermal break under", "Side camera bracket", "Side camera wedge", "Side high-speed camera", "Side camera lens",
+             "Side camera filters")
+    if scam:
+        fly(st, scam, nf(12), ex, lambda t: cam(t, 950, az=-55, el=18, f=(-250, -30, 40)), cap,
+            "Monitoring: the side high-speed camera (Chronos 2.1-HD) on a 6061 bracket with a fixed 13° wedge, over a G-10 thermal "
+            "break, looking in through the left-wall viewport")
     guard = F("Guard frame", "Laser guard panels", "Guard door rail", "Sliding guard door", "OD 7+", "Guard-locking", "Operator panel box",
-              "E-stop", "Key switch", "Emission indicator", "Reset button")
+              "E-stop", "Key switch", "Emission indicator", "Reset button", "Guard-door handle", "AprilTag plates", "Guard-position switch")
     fly(st, guard, nf(14), ex, lambda t: cam(t, 2200, az=-26, el=24, f=(0, 0, 80)), cap,
-        "Class 1 laser guard: T-slot frame, 1.5 mm aluminium panels, sliding door with an OD 7+ window, guard lock")
+        "Class 1 laser guard: T-slot frame, 1.5 mm aluminum panels, sliding door with an OD 7+ window, guard lock")
+    gmon = F("Guard inlet light trap", "Guard exhaust light trap", "Guard inlet filter", "Hood duct", "Side camera hood", "Hood fan",
+             "Guard exhaust plenum", "Guard exhaust fans")
+    if gmon:
+        fly(st, gmon, nf(12), ex, lambda t: cam(t, 2000, az=-150, el=26, f=(-60, 120, 120)), cap,
+            "Monitoring, on the guard: chevron light traps over its air inlet and exhaust, a foam filter, two exhaust fans in a "
+            "plenum, and a hood with a fan over the side camera")
+    bulk = F("Guard bulkhead")
+    if bulk:
+        fly(st, bulk, nf(10), ex, lambda t: cam(t, 1300, az=-150, el=24, f=(-310, 210, 290)), cap,
+            "The guard's cable bulkhead: isolated BNC, RJ45 and M12 feedthroughs and a split cable entry behind a light shroud")
     RS.remove_refs(st, "proc-can")
 
 
@@ -1495,7 +1695,7 @@ def chapter_tray(st):
     cap = "5  Assembly: rack and gas modules, hoses and the tray dock"
     if not st.shown:      # run on its own: the process module is already built
         st.hidden.clear()
-        st.shown.update(i for i, p in enumerate(st.parts) if p.step <= 9 or p.step == 12)
+        st.shown.update(i for i, p in enumerate(st.parts) if (p.step <= 9 or p.step == 12) and i not in st.swap_in)
         st.shown.difference_update(F("Rack side panels", "19 in. rack", "UPS", "Fiber laser source", "Scan + laser", "DIN-rail",
                                      "Operator panel", "E-stop", "Key switch", "Emission", "Reset"))
 
@@ -1516,12 +1716,21 @@ def chapter_tray(st):
         fly(st, [i], nf(7), ex, lambda t: cam(0.3, 2000, az=-26, el=16, f=(-700, -100, 40)), cap,
             "Rack: " + st.parts[i].name.split(" (")[0] + {"L1": " (as quoted: 4U, air-cooled)"}.get(st.parts[i].bom, "")
             + "; cage-nut screws not drawn")
+    dig = F("Digitizer PicoScope", "Sync breakout box")
+    if dig:
+        din = F("DIN-rail drawer")          # they sit inside the drawer: drawn see-through while they go in, then solid again
+        for i in din:
+            st.opac[i] = 0.22
+        fly(st, dig, nf(8), (0, -300, 0), lambda t: cam(0.35, 1700, az=-26, el=30, f=(-760, 150, 190)), cap,
+            "Monitoring: a PicoScope 4444 digitizer and the sync breakout box on the 4U drawer's floor (the drawer drawn see-through)")
+        for i in din:
+            st.opac.pop(i, None)
     rest = F("Rack side panels", "Operator panel", "E-stop", "Key switch", "Emission indicator", "Reset button")
     fly(st, [i for i in rest if i not in st.shown], nf(8), ex, lambda t: cam(t, 2200, az=-30, el=20, f=(-700, 0, 40)), cap,
         "Vented side panels; operator panel with E-stop, key switch, emission lamp and reset")
     gasb = F("Base plate, gas", "Leveling mounts, gas")
     fly(st, gasb, nf(8), ex, lambda t: cam(t, 2400, az=24, el=28, f=(700, 0, 0)), cap,
-        "Gas and vacuum module: MIC-6 base on McMaster 5537T983 levelling mounts (units' own screws not drawn)")
+        "Gas and vacuum module: MIC-6 base on McMaster 5537T983 leveling mounts (units' own screws not drawn)")
     gas = [i for i, p in enumerate(st.parts) if p.step == 10 and i not in gasb]
     fly(st, gas, nf(16), ex, lambda t: cam(t, 2400, az=24, el=28, f=(700, 0, 0)), cap,
         "Dry scroll pump, sealed blower, cyclone + HEPA housing, O2 / dew-point box, argon manifold and regulator")
@@ -1530,8 +1739,12 @@ def chapter_tray(st):
         "KF-25 bellows for the gas loop and vacuum, vacuum valve, 1/4 in. argon and 1/8 in. O2 sample lines")
     dock = [i for i, p in enumerate(st.parts) if p.step == 13]
     fly(st, dock, nf(12), ex, lambda t: cam(t, 3600, az=18, el=30), cap, "Tray dock (power, Ethernet, argon, water, exhaust) and umbilicals")
-    st.shown.update(i for i in range(len(st.parts)) if st.parts[i].step <= 13)
-    bb = M.envelope(st.parts)
+    late = [i for i in range(len(st.parts)) if st.parts[i].step <= 13 and i not in st.shown and i not in st.hidden
+            and i not in st.swap_in]
+    print(f"finale: {len(late)} parts appear only in the closing show" + "".join(f"\n  {i} step {st.parts[i].step}: {st.parts[i].name[:90]}"
+                                                                           for i in late))
+    st.shown.update(i for i in range(len(st.parts)) if st.parts[i].step <= 13 and i not in st.swap_in)
+    bb = M.envelope([p for i, p in enumerate(st.parts) if i not in st.swap_in])
     st.caption(f"The desktop LPBF on its VLM tray: {bb.zmax - M.Z_TRAY:.0f} mm tall, three modules side by side",
                "From stock and parts to a finished machine")
     ox, oy = M.TRAY["outer"][0] / 2, M.TRAY["outer"][1] / 2
@@ -1557,6 +1770,472 @@ def chapter_tray(st):
     RS.remove_refs(st, "tray-person")
     RS.remove_dims(st, "tray-dims")
     st.clear_extra("s-")
+
+
+# ------------------------------------------------------------------ chapter 6 (version 5): between alloys
+def finished_machine(st):
+    """The machine as chapter 5 leaves it, for the chapters after it (each may run on its own). From here on the model's own
+    fasteners are drawn (chapter 5 drops the screws drawn in the earlier chapters)."""
+    st.shown = set(i for i, p in enumerate(st.parts) if p.step <= 13 and i not in st.swap_in)
+    st.mat.clear()
+    st.opac.clear()
+    st.hidden = set(st.swap_in)
+
+
+def cutaway(st):
+    """Parts left out of chapter 6's views, so the chamber can be seen into: the lid and everything above it or set into it
+    (its screws, O-ring and cover-slide drawer: bottoms within 10 mm of the lid's underside), the optics bridge's posts, the
+    calibration power head, and the guard with what stands on it (step 12)."""
+    lid0 = M.P["lid_z0"]
+    posts = set(st.find("Optics bridge posts", "Optics-post base screws", "Calibration power head", "Calibration stand"))
+    out = [i for i in st.shown if st.parts[i].step == 12 or i in posts or bbox(st.parts[i].shape)[4] >= lid0 - 10.0]
+    st.shown.difference_update(out)
+    return out
+
+
+def path_at(pts, u):
+    """point a fraction u (0..1) of the way along a polyline, by length"""
+    pts = [np.asarray(p, float) for p in pts]
+    seg = [np.linalg.norm(b - a) for a, b in zip(pts[:-1], pts[1:])]
+    s = u * sum(seg)
+    for (a, b), d in zip(zip(pts[:-1], pts[1:]), seg):
+        if s <= d or d == seg[-1]:
+            return a + (b - a) * (min(s / d, 1.0) if d > 0 else 0.0)
+        s -= d
+    return pts[-1]
+
+
+def chapter_alloys(st):
+    """Between alloys (powder-recovery.md, operation U4, robot-ops.md): the door left where it stops, the blade cartridge out and
+    the alloy's brush cartridge in, one stroke into the bin, the cranks' half turn and the bin out, then the purge lever and the
+    left liner."""
+    finished_machine(st)
+    cutaway(st)
+    F = st.find
+    cap = "6  Between alloys: clean-out (lid, optics, bridge posts and guard not drawn)"
+    door = [i for i, p in enumerate(st.parts) if p.group == "door"]
+    rec = [i for i, p in enumerate(st.parts) if p.group == "recoater" and i not in st.swap_in]
+    fin = F("Blade-cartridge grip fin")
+    blade = sorted(st.swap_out) + fin
+    brush = sorted(st.swap_in) + fin
+    dmax = M.P["door_open_deg"]
+    z0 = bbox(st.parts[F("Chamber floor plate")[0]].shape)[5]
+
+    def door_at(a):
+        m = R.loc_matrix(M.group_location("door", a)) if a > 0 else np.eye(4)
+        for i in door:
+            st.mat[i] = m
+
+    def view(f, d, az, el):
+        st.cam(np.asarray(f, float), d, az, el)
+
+    # the door: part way, held, then fully open
+    fd = (0.0, -120.0, 30.0)
+    st.caption(cap, "After the last build of an alloy: the chamber door, opened part way, stays where it is left. A torsion spring at "
+                    "each end of the hinge axis balances it; the friction pack at the right end holds it")
+    with st.fine() as kf:
+        n = nf(14) * kf
+        for f in range(n):
+            door_at(0.45 * dmax * ease((f + 1) / n))
+            view(fd, 900, -24 + 6 * f / n, 16)
+            st.shot()
+        for f in range(nf(14) * kf):            # held: nothing moves but the camera
+            view(fd, 900, -18 + 4 * f / (nf(14) * kf), 16)
+            st.shot()
+        n = nf(8) * kf
+        for f in range(n):
+            door_at(dmax * (0.45 + 0.55 * ease((f + 1) / n)))
+            view(fd, 900, -14, 16)
+            st.shot()
+    # the cartridge swap: forward off the dowels, up over the sill, out through the door (robot-ops.md patch 5)
+    out_path = [(0, 0, 0), (0, -27.0, 0), (0, -27.0, 30.0), (0, -320.0, 30.0)]
+    fc = (-100.0, -70.0, 20.0)
+    with st.fine() as kf:
+        n = nf(16) * kf
+        for f in range(n):
+            v = path_at(out_path, ease((f + 1) / n))
+            for i in blade:
+                st.mat[i] = T(v)
+            st.caption(cap, "The blade cartridge slides 27 mm forward off its two dowels and ball plungers, over the sill and out "
+                            "through the door")
+            view(fc, 650, -22, 34)
+            st.shot()
+    for i in blade:
+        st.shown.discard(i)
+        st.mat.pop(i, None)
+    st.shown.update(brush)
+    st.hidden.difference_update(st.swap_in)
+    with st.fine() as kf:
+        n = nf(16) * kf
+        for f in range(n):
+            v = path_at(out_path, 1.0 - ease((f + 1) / n))
+            for i in brush:
+                st.mat[i] = T(v)
+            st.caption(cap, "The alloy's brush cartridge goes in its place: the same holder blank, a strip brush on each long face")
+            view(fc, 650, -22, 34)
+            st.shot()
+    for i in brush:
+        st.mat.pop(i, None)
+    with st.fine() as kf:
+        n = nf(10) * kf
+        for f in range(n):
+            door_at(dmax * (1 - ease((f + 1) / n)))
+            st.caption(cap, "Door shut")
+            view(fd, 900, -14, 22)
+            st.shot()
+    for i in door:
+        st.mat.pop(i, None)
+    # one stroke: the powder the blade left on the floor goes ahead of the brushes into the slot
+    xpark, hi = M.P["x_park"], M.MOTION["recoater"]["hi"]
+    ox0, oy0, oy1 = M.P["ovf_x0"], -60.0, 72.0
+    recb = rec + list(st.swap_in)
+    with st.fine() as kf:
+        n = nf(24) * kf
+        for f in range(n):
+            v = hi * ease((f + 1) / n)
+            m = R.loc_matrix(M.group_location("recoater", v))
+            for i in recb:
+                if i in st.shown:
+                    st.mat[i] = m
+            xb = xpark + 14.0 + v               # the front strip's bristle face
+            if xb < ox0:
+                st.add("al-film", pv.Box((xb + 6.0, ox0, oy0, oy1, z0, z0 + 1.0)), "#5d6268")
+                hp = min(8.0, 2.0 + 6.0 * v / max(1.0, ox0 - xpark))
+                st.add("al-heap", pv.Box((xb, xb + 6.0, oy0, oy1, z0, z0 + hp)), "#4f5459")
+            else:
+                st.remove("al-film")
+                st.remove("al-heap")
+            st.caption(cap, "One stroke, door shut: the brushes sweep the floor, the strip under the dose chute and the park pocket "
+                            "into the overflow slot (estimated carry-over into the next alloy 2.7-106 mg; nothing measured)")
+            view((0.0, 0.0, 0.0), 720, -12 + 6 * f / n, 66)
+            st.shot()
+    st.remove("al-film")
+    st.remove("al-heap")
+    # the bin: the cranks' half turn (right one first), the bin down off its O-ring and out to the front
+    fbin = (105.0, -110.0, -50.0)
+    with st.fine() as kf:
+        n = nf(16) * kf
+        for f in range(n):
+            u = (f + 1) / n
+            r = ease(min(1.0, u / 0.6))                 # the right crank first, then the left
+            l = ease(max(0.0, (u - 0.4) / 0.6))
+            rel = M.BIN_RELEASED
+            bin_state(st, {"bincrank": rel["bincrank"] * r, "bincrankl": rel["bincrankl"] * l,
+                           "bincam": rel["bincam"] * min(r, l), "bin": M.BIN["lift"] * min(r, l)})
+            st.caption(cap, "The robot turns each crank half a turn, the right one first: the lobes drop 3 mm and the bin comes down "
+                            "off its O-ring")
+            view((100.0, -135.0, -52.0), 420, -10 + 6 * u, 8)
+            st.shot()
+    binp = [i for i, p in enumerate(st.parts) if p.group == "bin"]
+    hib = M.MOTION["bin"]["hi"]
+    with st.fine() as kf:
+        n = nf(18) * kf
+        for f in range(n):
+            u = ease((f + 1) / n)
+            loc = R.loc_matrix(M.group_location("bin", M.BIN["lift"] + (hib - M.BIN["lift"]) * u))
+            for i in binp:
+                st.mat[i] = loc
+            st.caption(cap, "By its grip block the bin slides out to the front over the two shafts, to be capped for the glovebox "
+                            "(chapter 7); the brush cartridge goes back to the alloy's kit")
+            view((105.0, -150.0 - 70.0 * u, -55.0), 700, 26, 6)
+            st.shot()
+    # the purge lever, then the left liner (operations.md M3.6-M3.8)
+    try:
+        import monitoring_parts as MON
+        lv = MON.REPORT["LW"]["purge_tube"]["lever"]
+        pin = np.array(lv["pin"][:2] + [0.0], float)
+    except Exception as e:  # noqa: BLE001
+        print("note: no purge lever in this model:", e)
+        return
+    lever = F("LW purge lever")
+    tube = F("LW purge tube", "LW purge needle valve")
+    stroke = 10.0
+    sleeve = np.array(bbox(st.parts[F("LW purge tube's key sleeve")[0]].shape), float)
+    fork = np.array([(sleeve[0] + sleeve[1]) / 2, (sleeve[2] + sleeve[3]) / 2, 0.0])
+    swing = 2 * math.degrees(math.asin(stroke / 2 / max(1.0, np.linalg.norm((fork - pin)[:2]))))
+    sgn = 1.0 if (Rax((0, 0, 1), swing, pin)[:3, :3] @ (fork - pin))[0] < (fork - pin)[0] else -1.0
+    fp = (-195.0, -80.0, 100.0)
+    with st.fine() as kf:
+        n = nf(8) * kf
+        for f in range(n):
+            door_at(dmax * ease((f + 1) / n))
+            st.caption(cap, "Door open again: the left liner is next")
+            view(fp, 560, -22, 28)
+            st.shot()
+        n = nf(14) * kf
+        for f in range(n):
+            u = ease((f + 1) / n)
+            for i in lever:
+                st.mat[i] = Rax((0, 0, 1), sgn * swing * u, pin)
+            for i in tube:
+                st.mat[i] = T((-stroke * u, 0, 0))
+            st.caption(cap, "First a person turns the purge lever: its knob moves 29 mm to the right and draws the purge tube 10 mm "
+                            "back out of the liner's Ø5 hole")
+            view(fp, 450, -5, 55)
+            st.shot()
+    liner = F("Lift-out wall liner, left", "LW cover slide (", "LW cover-slide clip", "LW purge channel", "Liner pull tab, left")
+    lx = bbox(st.parts[F("Lift-out wall liner, left")[0]].shape)[1]
+    din = -105.0 - lx
+    lpath = [(0, 0, 0), (4.0, 0, 0), (4.0, -21.0, 0), (din, -21.0, 0), (din, -21.0, -6.0), (din, -330.0, -6.0)]
+    with st.fine() as kf:
+        n = nf(22) * kf
+        for f in range(n):
+            v = path_at(lpath, ease((f + 1) / n))
+            for i in liner:
+                st.mat[i] = T(v)
+            st.caption(cap, "The left liner leaves through the door with its cover slide, clip and purge channel: 4 mm off the wall, "
+                            "21 mm forward, in, down 6 mm and out (the robot's liner job, or a person)")
+            view((-110.0, -120.0, 50.0), 800, -22, 30)
+            st.shot()
+
+
+# ------------------------------------------------------------------ chapter 7 (version 5): the powder step, proposed
+GB = dict(x0=-600.0, x1=600.0, y0=-350.0, y1=350.0, z0=900.0, z1=1650.0)
+
+
+def _cyl(c, r, h, d=(0, 0, 1), res=48):
+    """cylinder with its base center at c, axis d"""
+    d = np.asarray(d, float) / np.linalg.norm(d)
+    return pv.Cylinder(center=np.asarray(c, float) + d * h / 2, direction=d, radius=r, height=h, resolution=res)
+
+
+def glovebox(st):
+    """The glovebox, its airlock and stand, drawn with boxes and cylinders (not designed here: BOM line P1)."""
+    x0, x1, y0, y1, z0, z1 = (GB[k] for k in ("x0", "x1", "y0", "y1", "z0", "z1"))
+    t = 5.0
+    body = [pv.Box((x0, x1, y1 - t, y1, z0, z1)), pv.Box((x0, x0 + t, y0, y1, z0, z1)), pv.Box((x1 - t, x1, y0, y1, z0, z1)),
+            pv.Box((x0, x1, y0, y1, z1 - t, z1)), pv.Box((x0, x1, y0, y1, z0 - 25, z0))]
+    frame = [pv.Box((x0, x1, y0, y0 + 30, z1 - 60, z1)), pv.Box((x0, x1, y0, y0 + 30, z0, z0 + 50)),
+             pv.Box((x0, x0 + 50, y0, y0 + 30, z0, z1)), pv.Box((x1 - 50, x1, y0, y0 + 30, z0, z1))]
+    legs = [pv.Box((x, x + 50, y, y + 50, 0, z0 - 25)) for x in (x0 + 30, x1 - 80) for y in (y0 + 30, y1 - 80)]
+    shelf = [pv.Box((x0 + 30, x1 - 30, y0 + 30, y1 - 30, 150, 175))]
+    lock = [_cyl((x1, 0, 1180), 190, 420, d=(1, 0, 0)), _cyl((x1 + 420, 0, 1180), 205, 14, d=(1, 0, 0)),
+            pv.Box((x1 + 434, x1 + 446, -60, 60, 1170, 1190)), pv.Box((x1 + 120, x1 + 300, -150, 150, 0, 1000))]
+    st.add_multi("pw-box", [(b, "#c9ced3") for b in body] + [(b, "#7a838b") for b in frame + legs + shelf]
+                 + [(b, "#b4bcc4") for b in lock])
+    st.add("pw-glass", pv.Box((x0 + 50, x1 - 50, y0 + 8, y0 + 14, z0 + 50, z1 - 60)), "#cfe3ee", opacity=0.14)
+    gl = []
+    for gx in (-260.0, 260.0):      # glove ports: a ring on the window and a short cuff (the gloves themselves are not drawn)
+        gl += [pv.Disc(center=(gx, y0 + 4, 1300), inner=100, outer=118, normal=(0, 1, 0), c_res=64),
+               pv.Tube(pointa=(gx, y0 + 14, 1300), pointb=(gx, y0 + 44, 1300), radius=101, n_sides=48).triangulate()]
+    st.add("pw-gloves", gl[0].merge(gl[1:]), "#3a4047", opacity=0.55)
+    st.add("pw-floor", pv.Plane(center=(0, 0, -1.0), direction=(0, 0, 1), i_size=4200, j_size=3000), "#e9edf1", ambient=0.5)
+
+
+def _mound(r, h):
+    return pv.Sphere(radius=1.0, theta_resolution=40, phi_resolution=20).scale([r, r, h], inplace=False)
+
+
+def chapter_powder(st):
+    """modules.md section 3.1 (decisions.md item 17, open): the atomizer's collection pot to a reservoir, and back from the bin,
+    in a glovebox; simple shapes, nothing designed or built."""
+    st.shown.clear()
+    st.mat.clear()
+    st.opac.clear()
+    F = st.find
+    cap = "7  Powder from the atomizer to a reservoir and back (proposed: decision 17 is open)"
+    zf = GB["z0"]
+    glovebox(st)
+    RS.add_refs(st, "pw-person", RS.person((-1050.0, -520.0, 0.0), facing=(0.45, -1.0, 0.0), pose="relaxed", colours=RS.SOFT_FACE))
+    steel, dark, pw = "#b9c0c7", "#3a3f45", "#5d6268"
+    # the things in the box (one kit per alloy, and what is shared)
+    st.add_multi("pw-pot", [(_cyl((0, 0, 0), 38, 150), steel), (_cyl((0, 0, 150), 62, 16), "#9aa3ab")])
+    st.add("pw-potcap", _cyl((0, 0, 166), 50, 9), "#9aa3ab")
+    pan_c = np.array([-330.0, 40.0, zf])
+    st.add_multi("pw-pan", [(_cyl(pan_c, 150, 30), "#9aa3ab")])
+    sv_c = np.array([-20.0, 130.0, zf])
+    rings = [(_cyl(sv_c + (0, 0, 52 * k), 101.5, 50), "#c9ced3" if k % 2 else "#b4bcc4") for k in range(4)]
+    rings += [(_cyl(sv_c + (0, 0, 52 * k - 2), 104, 4), dark) for k in range(1, 5)]
+    st.add_multi("pw-sieve", rings)
+    jars = []
+    for k, x in enumerate((230.0, 320.0, 410.0)):
+        c = np.array([x, 200.0, zf])
+        jars.append(c)
+        st.add(f"pw-jar{k}", _cyl(c, 36, 95), "#c7a869", opacity=0.55)
+        st.add(f"pw-lid{k}", _cyl(c + (0, 0, 95), 38, 12), dark)
+    bal_c = np.array([300.0, -80.0, zf])
+    st.add_multi("pw-bal", [(pv.Box((bal_c[0] - 130, bal_c[0] + 130, bal_c[1] - 130, bal_c[1] + 130, zf, zf + 45)), "#d9dde1"),
+                            (pv.Box((bal_c[0] - 60, bal_c[0] + 60, bal_c[1] - 132, bal_c[1] - 128, zf + 12, zf + 34)), "#2f5f8a"),
+                            (pv.Box((bal_c[0] - 70, bal_c[0] + 70, bal_c[1] - 50, bal_c[1] + 50, zf + 45, zf + 105)), "#6f777e")])
+    # the model's reservoir M, as drawn at the dock, moved onto the stand
+    res = [i for i, p in enumerate(st.parts) if p.group == "cartridge"]
+    rb = union_bbox([st.parts[i].shape for i in res])
+    r0 = np.array([(rb[0] + rb[1]) / 2, (rb[2] + rb[3]) / 2, rb[4]])
+    st.add_multi("pw-res", [(tess(st.parts[i].shape).translate(-r0, inplace=False), st.parts[i].color) for i in res])
+    res_at = bal_c + (0, 0, 105.0)
+    st.move("pw-res", T(res_at))
+    rh = rb[5] - rb[4]
+    funnel = pv.Cone(center=(0, 0, 40), direction=(0, 0, -1), height=80, radius=46, resolution=48).merge(_cyl((0, 0, -30), 7, 30))
+    st.add("pw-funnel", funnel, steel)
+    st.show_extra("pw-funnel", False)
+    nfc = np.array([500.0, -220.0, zf])
+    st.add("pw-nfc", pv.Box((-35, 35, -22, 22, 0, 12)), dark)
+    st.move("pw-nfc", T(nfc))
+    can_c = np.array([470.0, 60.0, zf])
+    st.add_multi("pw-can", [(_cyl((0, 0, 0), 80, 215), "#9aa3ab"), (_cyl((0, 0, 215), 84, 14), dark)])
+    st.move("pw-can", T(can_c))
+    # the overflow bin, as drawn, with a cap over its mouth
+    bins = F("Overflow bin (316L", "Overflow bin grip fin", "Overflow bin O-ring")
+    bb_ = union_bbox([st.parts[i].shape for i in bins])
+    b0 = np.array([(bb_[0] + bb_[1]) / 2, (bb_[2] + bb_[3]) / 2, bb_[4]])
+    st.add_multi("pw-bin", [(tess(st.parts[i].shape).translate(-b0, inplace=False), st.parts[i].color) for i in bins])
+    st.add("pw-bincap", pv.Box((-24, 24, -84, 84, bb_[5] - bb_[4], bb_[5] - bb_[4] + 3)), dark)
+    st.show_extra("pw-bin", False)
+    st.show_extra("pw-bincap", False)
+
+    def view(f, d, az, el):
+        st.cam(np.asarray(f, float), d, az, el)
+
+    wide = (0.0, 0.0, 1150.0)
+    st.caption(cap, "A person at a glovebox under argon (BOM line P1); simple shapes, nothing here designed or tried yet "
+                    "(modules.md 3.1)")
+    lock_out = np.array([GB["x1"] + 560.0, 0.0, 1080.0])
+    st.move("pw-pot", T(lock_out))
+    st.move("pw-potcap", T(lock_out))
+    with st.fine() as kf:
+        n = nf(24) * kf
+        for f in range(n):
+            u = ease((f + 1) / n)
+            view(wide, 3600 - 900 * u, -20 + 8 * u, 16)
+            st.shot()
+    # 1-2: the capped pot through the airlock
+    pot_path = [lock_out, (GB["x1"] + 200.0, 0, 1080.0), (GB["x1"] - 150.0, -100.0, 1080.0), (GB["x1"] - 150.0, -100.0, zf)]
+    with st.fine() as kf:
+        n = nf(22) * kf
+        for f in range(n):
+            st.move("pw-pot", T(path_at(pot_path, ease((f + 1) / n))))
+            st.move("pw-potcap", T(path_at(pot_path, ease((f + 1) / n))))
+            st.caption(cap, "The atomizer's capped 3 in. tri-clamp pot (316L, PR 331) comes off the tower below 60 °C and goes in "
+                            "through the glovebox's airlock")
+            view((300.0, 0.0, 1080.0), 2300, -8, 14)
+            st.shot()
+    # 3: emptied onto the alloy's pan
+    pour = pan_c + (60.0, -40.0, 120.0)
+    st.add("pw-heap", _mound(1.0, 1.0), pw)
+    st.show_extra("pw-heap", False)
+    with st.fine() as kf:
+        n = nf(26) * kf
+        for f in range(n):
+            u = (f + 1) / n
+            a = ease(min(1.0, u / 0.45))
+            tip = ease(max(0.0, min(1.0, (u - 0.45) / 0.3)))
+            p_ = np.array(pot_path[-1]) + (pour - np.array(pot_path[-1])) * a
+            st.move("pw-pot", T(p_) @ Rax((0, 1, 0), -115.0 * tip, (0, 0, 150)))
+            st.move("pw-potcap", T(np.array(pot_path[-1]) + (90.0, -60.0, 0.0) + (0, 0, -166.0)) if a > 0.05 else T(p_))
+            g = max(0.0, (u - 0.6) / 0.4)
+            if g > 0:
+                st.show_extra("pw-heap", True)
+                st.move("pw-heap", T(pan_c + (0, 0, 30)) @ np.diag([110 * g + 1, 110 * g + 1, 38 * g + 1, 1]))
+            st.caption(cap, "In the box: cap off, the pot emptied onto the alloy's pan; the catch puck and liner are tapped out "
+                            "and go back to the atomizer with the pot")
+            view((-150.0, 20.0, 1000.0), 1500, -10, 24)
+            st.shot()
+    st.move("pw-pot", T(np.array([GB["x0"] + 140.0, 220.0, zf])))
+    st.move("pw-potcap", T(np.array([GB["x0"] + 140.0, 220.0, zf])))
+    # 4: sieved by hand
+    with st.fine() as kf:
+        n = nf(26) * kf
+        for f in range(n):
+            u = (f + 1) / n
+            g = 1.0 - ease(min(1.0, u / 0.5))
+            st.move("pw-heap", T(pan_c + (0, 0, 30)) @ np.diag([110 * g + 1, 110 * g + 1, 38 * g + 1, 1]))
+            shake = 5.0 * math.sin(2 * math.pi * 6 * u) * (u > 0.3)
+            st.move("pw-sieve", T((shake, 0, 0)))
+            st.caption(cap, "Sieved by hand, 50-100 g a load, lid on: scalp (No. 60), 63 µm, the lower cut and the pan; each "
+                            "fraction weighed")
+            view((-150.0, 60.0, 1020.0), 1400, -6, 22)
+            st.shot()
+    st.show_extra("pw-heap", False)
+    st.move("pw-sieve", np.eye(4))
+    # 5: oversize and fines into jars
+    for k in (0, 1):
+        st.add(f"pw-fill{k}", _cyl(jars[k] + (0, 0, 2), 33, 1.0), pw)
+    with st.fine() as kf:
+        n = nf(16) * kf
+        for f in range(n):
+            u = ease((f + 1) / n)
+            for k, h in ((0, 30.0), (1, 18.0)):
+                st.move(f"pw-fill{k}", T(jars[k] + (0, 0, 2)) @ np.diag([1, 1, max(0.02, h * u), 1]) @ T(-(jars[k] + (0, 0, 2))))
+            st.caption(cap, "Oversize and shot into the alloy's oversize jar (back to the atomizer's charge), fines into its fines jar")
+            view((300.0, 160.0, 1000.0), 1000, 14, 14)
+            st.shot()
+    # 6: the reservoir filled by mass through the alloy's funnel
+    st.show_extra("pw-funnel", True)
+    with st.fine() as kf:
+        n = nf(22) * kf
+        for f in range(n):
+            u = ease(min(1.0, (f + 1) / (0.5 * n)))
+            st.move("pw-funnel", T(res_at + (0, 0, rh + 60 * (1 - u))))
+            if f > n // 2:
+                g = (f - n // 2) / (n - n // 2)
+                st.add("pw-stream", _cyl(res_at + (0, 0, rh - 2), 3.0, 30.0), pw)
+                st.add("pw-fheap", _mound(30 * (1 - g) + 1, 14 * (1 - g) + 1).translate(res_at + (0, 0, rh + 60), inplace=False), pw)
+            st.caption(cap, "Reservoir on the stand (the dock's dovetail) on the balance, lid off, the alloy's funnel in: filled by "
+                            "mass to 80 % of its volume, 41 / 104 / 251 g for S / M / L; lid on")
+            view(res_at + (0, 0, 60), 650, 12, 14)
+            st.shot()
+    st.remove("pw-stream")
+    st.remove("pw-fheap")
+    st.show_extra("pw-funnel", False)
+    # 7-8: surplus jar, the tag, the can, out
+    st.add("pw-fill2", _cyl(jars[2] + (0, 0, 2), 33, 1.0), pw)
+    with st.fine() as kf:
+        n = nf(18) * kf
+        for f in range(n):
+            u = ease((f + 1) / n)
+            st.move("pw-fill2", T(jars[2] + (0, 0, 2)) @ np.diag([1, 1, max(0.02, 40 * u), 1]) @ T(-(jars[2] + (0, 0, 2))))
+            st.move("pw-nfc", T(nfc + (res_at + (60.0, -20.0, 40.0) - nfc) * ease(min(1.0, u * 1.6))))
+            st.caption(cap, "The rest of the in-size powder into the surplus jar; the reservoir's NFC tag written with a USB reader: "
+                            "alloy, lot, tare, net mass, date")
+            view(res_at + (60, 40, 60), 800, 12, 14)
+            st.shot()
+    st.move("pw-nfc", T(nfc))
+    can_out = [res_at, res_at + (0, 0, 260.0), can_c + (0, 0, 260.0), can_c + (0, 0, 20.0)]
+    with st.fine() as kf:
+        n = nf(16) * kf
+        for f in range(n):
+            st.move("pw-res", T(path_at(can_out, ease((f + 1) / n))))
+            st.caption(cap, "Lid on, shutter shut, into the transfer can")
+            view((380.0, 0.0, 1050.0), 1300, -6, 22)
+            st.shot()
+    st.show_extra("pw-res", False)
+    lock_in = np.array([GB["x1"] + 200.0, 0.0, 1080.0])
+    with st.fine() as kf:
+        n = nf(18) * kf
+        for f in range(n):
+            p_ = path_at([can_c, can_c + (0, 0, 120.0), lock_in, lock_out], ease((f + 1) / n))
+            st.move("pw-can", T(p_))
+            st.caption(cap, "Out through the airlock; at the printer the can is opened and the reservoir slides onto the dock within "
+                            "two minutes, where the reader checks its tag and the load cell its mass")
+            view((420.0, 0.0, 1100.0), 2200, -8, 14)
+            st.shot()
+    st.show_extra("pw-can", False)
+    # 10-11: the way back
+    st.show_extra("pw-bin", True)
+    st.show_extra("pw-bincap", True)
+    bin_path = [lock_out, lock_in, (GB["x1"] - 160.0, 0.0, 1080.0), sv_c + (60.0, 0.0, 330.0)]
+    with st.fine() as kf:
+        n = nf(30) * kf
+        for f in range(n):
+            u = (f + 1) / n
+            p_ = path_at(bin_path, ease(min(1.0, u / 0.7)))
+            tip = ease(max(0.0, (u - 0.7) / 0.3))
+            st.move("pw-bin", T(p_) @ Rax((1, 0, 0), 120.0 * tip, (0, 0, 40.0)))
+            st.move("pw-bincap", T(p_))
+            st.show_extra("pw-bincap", u < 0.66)
+            st.caption(cap, "The way back: after the brush pass the bin is capped, comes in through the airlock and is emptied "
+                            "through the same stack; in-size powder goes back to the same alloy, logged as reused once more")
+            view((100.0, 80.0, 1150.0), 1250, -4, 12)
+            st.shot()
+    st.caption(cap, "One kit per alloy in a labeled tote: its reservoirs, overflow bin and ring, brush cartridge, funnel, scoop, "
+                    "pans and jars (BOM line P2, an estimate); the pot, sieve stack, balance and stand are shared")
+    with st.fine() as kf:
+        n = nf(20) * kf
+        for f in range(n):
+            view((-50.0, -150.0, 950.0), 3000 + 300 * ease((f + 1) / n), -10 - 4 * ease((f + 1) / n), 14)
+            st.shot()
+    RS.remove_refs(st, "pw-person")
+    st.clear_extra("pw-")
 
 
 # ------------------------------------------------------------------ output
@@ -1592,7 +2271,7 @@ def contact_sheet(chapters, path, per=3):
 
 # ------------------------------------------------------------------ main
 CHAPTERS = [("kit", chapter_kit), ("machining", chapter_machining), ("module", chapter_module), ("process", chapter_process),
-            ("tray", chapter_tray)]
+            ("tray", chapter_tray), ("alloys", chapter_alloys), ("powder", chapter_powder)]
 
 
 def concat_stream(d):
@@ -1616,17 +2295,94 @@ def concat_stream(d):
     print(f"wrote build.mp4: {n0} frames, {n0 / OUT_FPS:.1f} s, {(d / 'build.mp4').stat().st_size / 1e6:.1f} MB")
 
 
+def post_stream(d, sheet=True):
+    """Version 5: from the 4K chapter files in d (after --concat-only) write the committed files into OUT: build.mp4 at 1920 x 1080
+    (H.264, CRF 21, or up to 23 to stay under 50 MB), the chapter GIFs (720 px wide, 9 frames/s, <= 200 frames a part, ffmpeg palettegen/paletteuse; the old ones
+    are removed), build-sheet.png (three frames a chapter), build-v5-sheet.jpg (one frame every 5 s) and build-v5-captions.json."""
+    from PIL import ImageDraw, ImageFont
+    d = pathlib.Path(d)
+
+    def ff(*args):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *map(str, args)], check=True)
+
+    def frame_at(path, t, w, h):
+        tmp = d / "_frame.png"
+        ff("-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-vf", f"scale={w}:{h}:flags=lanczos", tmp)
+        return Image.open(tmp).convert("RGB")
+
+    for crf in (21, 22, 23):        # the committed copy stays under 50 MB
+        ff("-i", d / "build.mp4", "-vf", "scale=1920:1080:flags=lanczos", "-c:v", "libx264", "-preset", "medium", "-crf", str(crf),
+           "-tune", "animation", "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT / "build.mp4")
+        mb = (OUT / "build.mp4").stat().st_size / 1e6
+        print(f"wrote build.mp4 (1920 x 1080, CRF {crf}): {mb:.1f} MB")
+        if mb < 48.0:
+            break
+    for g in OUT.glob("[1-9]-*.gif"):
+        g.unlink()
+    for k, (name, _) in enumerate(CHAPTERS):
+        src = d / f"{k + 1}-{name}.mp4"
+        j = json.loads(src.with_suffix(".json").read_text())
+        n9 = math.ceil(j["frames"] / j["fps"] * 9)
+        parts = max(1, math.ceil(n9 / 200))
+        per = math.ceil(n9 / parts)
+        for p in range(parts):
+            out = OUT / f"{k + 1}-{name}{'' if parts == 1 else '-' + 'abcdefgh'[p]}.gif"
+            ff("-ss", f"{p * per / 9:.3f}", "-t", f"{per / 9:.3f}", "-i", src, "-vf",
+               f"fps=9,scale={GIF_W}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=160:stats_mode=diff[p];"
+               "[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle", "-loop", "0", out)
+            print(f"wrote {out.name}: {out.stat().st_size / 1e6:.2f} MB")
+    if not sheet:
+        return
+    tw, th = 480, 270
+    im = Image.new("RGB", (3 * tw, th * len(CHAPTERS)), "white")
+    for r, (name, _) in enumerate(CHAPTERS):
+        src = d / f"{r + 1}-{name}.mp4"
+        j = json.loads(src.with_suffix(".json").read_text())
+        dur = j["frames"] / j["fps"]
+        for c in range(3):
+            im.paste(frame_at(src, min(dur - 0.6, (c + 1) * dur / 3), tw, th), (tw * c, th * r))
+    im.save(OUT / "build-sheet.png", optimize=True)
+    print("wrote build-sheet.png", im.size)
+    j = json.loads((d / "build.json").read_text())
+    ts = [5.0 * k for k in range(int(j["seconds"] // 5) + 1)]
+    cols, tw, th, lab = 6, 640, 360, 30
+    im = Image.new("RGB", (cols * tw, math.ceil(len(ts) / cols) * (th + lab)), "white")
+    dr = ImageDraw.Draw(im)
+    font = ImageFont.truetype(FONTS[True][0], 22) if pathlib.Path(FONTS[True][0]).is_file() else ImageFont.load_default()
+    for k, t in enumerate(ts):
+        x, y = tw * (k % cols), (th + lab) * (k // cols)
+        im.paste(frame_at(d / "build.mp4", min(t, j["seconds"] - 0.1), tw, th), (x, y + lab))
+        dr.text((x + 8, y + 4), f"{int(t // 60)}:{int(t % 60):02d}", fill="#1d2733", font=font)
+    im.save(OUT / "build-v5-sheet.jpg", quality=82)
+    print("wrote build-v5-sheet.jpg", im.size)
+    shutil.copy(d / "build.json", OUT / "build-v5-captions.json")
+    print("wrote build-v5-captions.json")
+
+
 def main(argv):
     if STREAM and "--concat-only" in argv:
         concat_stream(STREAM)
         return
+    if STREAM and "--post" in argv:          # version 5: the committed 1080p copy, GIFs, sheets and caption log
+        post_stream(STREAM)
+        return
     want = [a for a in argv if not a.startswith("--")] or [c for c, _ in CHAPTERS]
     OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    parts = M.build(module="M50")
-    print(f"{len(parts)} parts in {time.time() - t0:.1f} s")
+    # version 5: the brush cartridge's parts exist only in build(brush=True). That build goes first, because joints.REGISTRY and
+    # joints.CUTS (the screws driven here and the holes render_machining re-cuts) are cleared by each build and must be the
+    # main model's. Its blade-key screws (the brush strips') are kept apart in BRUSH_REG.
+    bparts = M.build(module="M50", brush=True)
+    BRUSH_REG.update(J.REGISTRY.get("blade", {}))
+    brush = [p for p in bparts if p.name.startswith(BRUSH_KEYS)]
+    parts = M.build(module="M50", monitoring=True)
+    n_main = len(parts)
+    parts += brush
+    print(f"{n_main} parts (monitoring) + {len(brush)} of the brush cartridge in {time.time() - t0:.1f} s")
     CATS[:] = [(c, title.replace("{rack_u}", str(rack_units(parts)))) for c, title in CATS]
     st = Stage(parts)
+    st.swap_in = set(range(n_main, len(parts)))
+    st.swap_out = set(st.find("Blade holder", "HSS recoater blade", "Blade screws"))
     st.hidden.update(i for i, p in enumerate(parts) if "fastener" in p.tags
                      and FS.CATALOG[p.mcm]["kind"] in ("shcs", "fhcs", "set", "captive"))
     sheets = []
