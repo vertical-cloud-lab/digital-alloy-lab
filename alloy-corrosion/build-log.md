@@ -14,11 +14,12 @@ what happened, why, the fix, and which file changed. Put photos in `build-photos
 file, and keep people's faces and any screen showing a login out of them, since this repo is
 public. Or comment on the PR with `@claude`, the result and a photo, and ask for it to be logged.
 
-## Where things stand on 2026-12-03
+## Where things stand on 2026-12-07
 
 **Nothing has been assembled or tested yet.** The H2D plate has printed, and most of it came out
-well. The electrode caps, carriers, coupon tray, tube rack and "coupon tray lids (B03)" are to be
-reprinted with a 0.2 mm nozzle and supports (Ben, 2026-12-03). **6 of the 22 ordered lines have
+well. The electrode caps, carriers, coupon tray and all seven lids went back on with a 0.2 mm nozzle
+and supports on 2026-12-03. **The carrier's legs still printed badly, so P02 is redrawn as v2**
+(2026-12-07, log below): print it from [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/). **6 of the 22 ordered lines have
 arrived** (below). The stir modules are byu-vcl#348's under-deck ones since 2026-12-01
 ([`stirrers/README.md`](stirrers/README.md)).
 
@@ -97,6 +98,7 @@ and [the liquids](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/2
 | What | File | Status |
 | --- | --- | --- |
 | Every part the lab doesn't have, 42 pieces with 14 clip-in deck keys, **in Bambu PETG Basic**, 15.2 h, 372 g, left nozzle, 70 °C textured PEI, pauses at 4.9 h (14 magnets) and 12.7 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | **sent 2026-12-01 04:32 UTC, printing** ([`bom/h2d/print-2026-12-01/`](bom/h2d/print-2026-12-01/README.md)) |
+| P02 v2, the electrode carrier: four, left nozzle, no supports. 0.4 mm nozzle: 25 min; 0.2 mm nozzle: 37 min (log, 2026-12-07) | [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/) | **to print**: v1's legs printed badly |
 | Tip rack 2, if the deck's second rack isn't a copy of rack 1 | [`bom/cad/tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step) | not needed yet |
 
 The H2D plate was re-sliced for the left nozzle on 2026-11-17, with the clip-in deck keys on
@@ -127,6 +129,7 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | A lid's magnets after the print, on a steel disc, against a loose magnet from the bag | about the same pull. The PETG bed is 70 °C and the lids' magnets sit 3.6–5.6 mm above it for 10 h; N52 is the most heat-sensitive grade | |
 | A CPG-37 pin (B06) off its tape: does the black sleeve come off? Then its free height above the flange | the bare pin: Ø2.00 flange, 2.20 mm free (datasheet). The cap's Ø2.1 counterbore is for the bare pin, not the Ø2.30 housing the datasheet lists | |
 | Carrier into the cap | presses in and stays | |
+| P02 v2: its legs, and a coil wound on the 5.0 mm mandrel slid up between them | all three legs whole and straight to their tips; the coil slides in (Ø5.6 between the legs, coil OD about 5.5) and stops on the three 45° seats when its lead is pulled | |
 | Tube fit strip | the 8.2 mm hole holds a real 0.5 mL tube by its rim | |
 | O-ring in the lid's counterbore | loose (OD 6.46 mm in Ø7.30): set it on the coupon first | |
 | Brass rod (B12) in the lid's pin holes | 1.588 mm in 1.6 mm holes | |
@@ -193,6 +196,79 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-07: P02's legs print badly, so the carrier is redrawn (v2); SLA isn't needed
+
+[Ben reported](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498230635)
+that the printer has trouble with P02, the electrode carrier: "The prongs that the platinum wire wind around
+are too long and thin." He asked whether to redesign them or switch to SLA.
+
+**What was wrong with v1.** Its three legs were 0.5 × 0.8 mm posts, 7.5 mm long, joined to nothing but the
+flange. Printed upright, each was a post one extrusion line thick. In PETG, a 0.1 N side load at a leg's tip
+bends it 0.84 mm, so the nozzle can push it about while it prints.
+
+**v2** ([`copper/cad/carrier-v2.png`](copper/cad/carrier-v2.png),
+[`cad_cu_cell.py`](copper/cad/cad_cu_cell.py) `electrode_carrier()`) keeps every interface: the Ø5.95
+plug, the flange, the sleeve, the Ø2.05 reference bore, the 0.6 mm lead hole at +x, the coil where
+`sim_well.py` has it, and the legs' bottom 2.2 mm above the metal.
+- **Each leg is a 50° arc,** out to r 3.3 mm (v1's reached 3.25), so 0.7 mm inside the Ø8 bore.
+- **0.5 mm thick along the coil** (1.8 mm), **0.9 mm above it** (2.1 mm), and **merged into the sleeve** over
+  the top 3.2 mm. So 4.3 mm stands free, not 7.5.
+- **A 45° seat over the coil** holds its top turn at the drawn height, 4.0 mm above the metal, and centres
+  it. The coil no longer has to be tied on: the lead pulls it up onto the three seats.
+- **The legs are centred at 60°, 180° and 300°** (v1: 30°, 150°, 270°), so the lead at +x runs up the middle
+  of a 70° gap.
+
+| | v1 | v2 |
+| --- | --- | --- |
+| A leg's tip under a 0.1 N side load, toward the axis | 0.84 mm | 0.012 mm (68 times less) |
+| The same, sideways | 0.33 mm | 0.0014 mm (235 times less) |
+| Free length of a leg | 7.5 mm | 4.3 mm |
+| Thinnest wall | 0.5 mm, its whole length | 0.5 mm, for the 1.8 mm along the coil |
+| Plastic in each layer of the three free legs | 1.2 mm² | 4.0–6.7 mm² |
+| Gap to the bore wall | 0.75 mm | 0.7 mm |
+| PETG under the liquid, cap seated on 150 µL | 3.3 mm³ | 14.6 mm³ |
+| Top of the liquid, cap seated on 150 µL | 4.94 mm | 5.18 mm |
+| Mass | 0.17 g | 0.23 g |
+
+- **Checks** ([`carrier_check.py`](copper/cad/carrier_check.py) →
+  [`carrier_check.json`](copper/cad/carrier_check.json)):
+  - no overlap with the cap, the bent-reference cap, the v2 lid, the coil or the reference;
+  - 0.2 mm above the v2 lid's ledge, as v1;
+  - 0.05 mm of clearance round the coil along the legs;
+  - no new overhang when printed turned over. The flange's 0.8 mm overhang is the same as v1's.
+- **The simulations** (`sim_well.py`, `sim_well_hf.py`) never drew the legs. v2's extra plastic is outside the
+  coil and above it, out of the path from the coil to the throat, so they weren't rerun.
+- The cap's mass in `cad_check.json` goes from 13.46 to 13.51 g. The lift the electromagnet needs is
+  unchanged, 2.44 N.
+
+**Print it from [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/)** (`make_h2d_carrier.py`). Four carriers, the left
+nozzle, white PETG Basic, 100 % infill, no supports, turned over as before (plug on the bed, legs up):
+
+| Nozzle | File | Layers | Time | PETG |
+| --- | --- | --- | --- | --- |
+| 0.4 mm | [`h2d-carrier-v2-0.4.gcode.3mf`](bom/h2d/carrier-v2/h2d-carrier-v2-0.4.gcode.3mf) | 0.12 mm | 25 min | 0.86 g |
+| 0.2 mm | [`h2d-carrier-v2-0.2.gcode.3mf`](bom/h2d/carrier-v2/h2d-carrier-v2-0.2.gcode.3mf) | 0.10 mm | 37 min | 0.86 g |
+
+Read back from the G-code, all 12 legs print to their full height on both, and the toolpaths fill each
+leg's section at every height ([`sliced.png`](bom/h2d/carrier-v2/sliced.png)).
+
+**SLA isn't needed, and wouldn't be the better fix:**
+- A resin printer would print v1's legs, but they would still be 0.5 mm posts in use, and standard resins are
+  more brittle than PETG.
+- The carrier sits in every 150 µL sample and every rinse cup. Photopolymer parts leach leftover monomer and
+  photoinitiator into water. [Oskui et al. (2016)](https://doi.org/10.1021/acs.estlett.5b00249) found parts
+  from a Formlabs SLA printer far more toxic to zebrafish embryos than FDM parts, until treated with UV.
+  Organics that adsorb on copper inhibit its corrosion, so a new material in the well would need its own
+  blanks first. Every wetted printed part is PETG now.
+- The plug's press fit in the cap's socket was sized for FDM PETG.
+- If v2 still prints badly, try SLA then: post-cure the part fully, and soak one in ASW overnight as a leach
+  blank for ICP-MS before using it.
+
+**Not changed:** the full H2D plate (`h2d-corrosion-all`), the 0.2 mm reprint (`reprint-0.2`), the A1 mini
+plates, the Onshape document "Electrode cap", the walkthrough video and the build animation still have v1.
+The plates pick up v2 the next time they're sliced. A v1 carrier whose legs came out whole and straight still
+works, tied on as before.
 
 ### 2026-12-05: the seawater (B38): Thomas Scientific's is the same Ricca bottle
 

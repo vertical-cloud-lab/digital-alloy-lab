@@ -85,7 +85,7 @@ parts come to about 0.48 kg.
 | ID | Part | Qty | On the bed | Pause for magnets |
 | --- | --- | --- | --- | --- |
 | P01 | Electrode cap | 2 | skirt down | — |
-| P02 | Electrode carrier | 3 | flange down | — |
+| P02 | Electrode carrier, **v2** since 2026-12-07: print it from [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/), four in 25 min (0.4 mm nozzle) or 37 min (0.2 mm) | 3 | flange down (plug on the bed, legs up), no supports | — |
 | P03 | Well lid v2, AS568-006 | 5 | bottom face down; no seam on the boss, which guides the cap | at z 5.6: two 4 × 2 mm magnets, same pole up |
 | P06 | Coupon tray | 1 | the pocket floors must come out flat: they set the coupon face at deck z 22 | — |
 | P07 | Shims, 1 and 3 mm | 4 + 4 | | — |
@@ -121,9 +121,15 @@ substitutions:
 3. **Press two steel slugs** into the pockets in the skirt's underside, with a drop of
    cyanoacrylate: 3 mm drill rod (B10) cut to 2 mm, or any 3 mm steel pin. The lid's magnets
    pull on them to hold the cap down.
-4. **Wind the counter:** five turns of 0.25 mm Pt wire (B21) on a 5.0 mm mandrel. Tie the coil to
-   the carrier's three legs and take its lead up through the carrier's 0.6 mm hole. Press the
-   carrier into the cap.
+4. **Wind the counter:** five turns of 0.25 mm Pt wire (B21) on a 5.0 mm mandrel, spaced about
+   0.4 mm apart, with the lead leaving the top turn straight up. Slide the coil off the mandrel and up
+   between the carrier's three legs, threading the lead up through the carrier's 0.6 mm hole at +x
+   (it runs up the gap between two legs). Pull the lead until the top turn sits on the legs' three
+   45° seats: that puts the coil 2.4–4.0 mm above the metal, centred. Press the carrier into the cap
+   with the lead through the cap's own 0.6 mm hole, and keep it taut until it is soldered in step 6.
+   *Changed 2026-12-07:* this is the v2 carrier, whose legs are 50° arcs with a seat for the coil
+   ([`copper/cad/README.md`](copper/cad/README.md#the-electrode-carrier-v2-2026-12-07)). v1's
+   0.5 × 0.8 mm legs printed badly, and its coil had to be tied on.
    - **Anneal the wire before winding it.** Advent's wire is hard temper (its label says so,
      2026-12-03), and hard wire springs open off the mandrel. Draw the length to be wound slowly
      through the blue part of a clean gas flame until it glows red, holding it by a cool end,

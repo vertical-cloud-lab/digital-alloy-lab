@@ -7,6 +7,21 @@ pieces, laid out, checked and sliced by [`make_h2d_plate.py`](make_h2d_plate.py)
 2026-12-01 at 04:32 UTC,** in Bambu PETG Basic: see [`print-2026-12-01/`](print-2026-12-01/README.md).
 Times and grams are Bambu Studio's estimates.
 
+**The electrode carrier (P02) is redrawn, v2, 2026-12-07:** v1's legs, 0.5 × 0.8 mm posts 7.5 mm
+long, printed badly ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498230635)).
+Print v2 from [`carrier-v2/`](carrier-v2/) ([`make_h2d_carrier.py`](make_h2d_carrier.py)): four carriers on the
+left nozzle, white PETG Basic, 100 % infill, no supports, turned over as before.
+
+| Nozzle | File to print | Project | Layers | Time | PETG |
+| --- | --- | --- | --- | --- | --- |
+| 0.4 mm | [`h2d-carrier-v2-0.4.gcode.3mf`](carrier-v2/h2d-carrier-v2-0.4.gcode.3mf) | [`.3mf`](carrier-v2/h2d-carrier-v2-0.4.3mf) | 0.12 mm | 25 min | 0.86 g |
+| 0.2 mm | [`h2d-carrier-v2-0.2.gcode.3mf`](carrier-v2/h2d-carrier-v2-0.2.gcode.3mf) | [`.3mf`](carrier-v2/h2d-carrier-v2-0.2.3mf) | 0.10 mm | 37 min | 0.86 g |
+
+Read back from each G-code, all 12 legs print to their full height, and the toolpaths fill each leg's
+section ([`carrier-v2/sliced.png`](carrier-v2/sliced.png), [`carrier-v2/plate.json`](carrier-v2/plate.json)).
+The plate below and the 0.2 mm reprint still carry v1; they pick up v2 when next sliced. Why v2, and its
+checks: [`../../copper/cad/README.md`](../../copper/cad/README.md#the-electrode-carrier-v2-2026-12-07).
+
 **Re-sliced 2026-12-01 for Bambu PETG Basic,** in the `@claude-print` run that sent it
 ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7300408945)):
 - **The lab's white PETG is Bambu PETG Basic,** read from the spool's RFID tag in the H2D's AMS
@@ -202,7 +217,8 @@ fits afterwards, and reprint only a part that fails.
      *X-Y hole compensation* (for example 0.05 mm), and reprint them.
    - If it rattles, use a small negative value instead.
 3. **Carrier in cap.** The carrier's Ø5.95 plug should press into the cap's Ø6.0 socket and stay
-   there.
+   there. For v2, also slide a coil wound on the 5.0 mm mandrel up between the legs: it should stop on the
+   three 45° seats.
 4. **Tube strip.** Its holes run from smallest to largest, left to right as printed: 7.8 → 8.8 mm,
    in 0.2 mm steps. Mark the small end before taking it off. The tube rack's holes are 8.2 mm.
    - If a different hole holds a real 0.5 mL tube by its rim without play, set `TUBE["hole_d"]` in
