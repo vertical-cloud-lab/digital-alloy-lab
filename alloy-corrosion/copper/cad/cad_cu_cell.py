@@ -55,7 +55,12 @@ P = dict(
     socket_d=6.0, socket_h=3.0,  # electrode-carrier socket
     ref_d=2.0, ref_tip_w=3.0, ref_top_c=13.6,   # reference tip 3.0 above the metal (W)
     coil_r=2.625, coil_wire=0.25, coil_z_w=(2.4, 2.8, 3.2, 3.6, 4.0),
-    leg_r=(2.75, 3.25), leg_w=0.8, leg_bottom_w=2.2, leg_angles=(30.0, 150.0, 270.0),
+    # carrier legs, v2 since 2026-12-07 (Ben on #264: v1's 0.5 x 0.8 mm legs, 7.5 mm long, printed badly). Three 50 deg
+    # arcs out to r 3.3, as v1's 3.25 nearly: 0.7 mm inside the 8 mm bore. Inner radius by zone: merged into the
+    # sleeve above C z 0.5, 2.4 above the coil, 2.8 along it (the coil's OD is 5.5). A 45 deg cone between the last
+    # two is the coil's seat: it touches the top turn where coil_z_w puts it. Centred on 60/180/300 deg, so the
+    # coil's lead at 0 deg runs up the middle of a 70 deg gap.
+    leg_angles=(60.0, 180.0, 300.0), leg_half=25.0, leg_ro=3.3, leg_ri=(1.9, 2.4, 2.8), leg_bottom_w=2.2,
     pin_r=11.0, pin_angles=(0.0, 180.0), pin_barrel_d=1.02, pin_plunger_d=0.74,
     pin_protrude=1.0, pin_top_c=10.0,
     # O-ring variant
@@ -244,21 +249,61 @@ def cap_body(variant="clearance"):
     return body.clean(), floor, rim
 
 
-def electrode_carrier():
-    """C frame. Separate PETG part, printed flange-down: press-fits into the cap's socket,
-    holds the reference straight and carries the Pt coil on three legs."""
+def sector(a0, a1, z0, z1, R=10.0, n=24):
+    """A prism over z0..z1 whose plan is the pie slice from polar angle a0 to a1 (deg), radius R."""
+    pts = [(0.0, 0.0)] + [polar(R, a0 + (a1 - a0) * k / n) for k in range(n + 1)]
+    return cq.Workplane("XY").workplane(offset=z0).polyline(pts).close().extrude(z1 - z0).val()
+
+
+def carrier_core():
+    """C frame: the plug, flange and sleeve the two carrier versions share."""
     p = P
     z_fl0 = p["ceiling_z"] - 0.6
-    body = union(cyl(p["socket_d"] - 0.05, p["ceiling_z"] - 0.01, p["ceiling_z"] + p["socket_h"]),
-                 cyl(7.6, z_fl0, p["ceiling_z"]), cyl(4.0, 0.5, z_fl0 + 0.01))
-    zw = lambda z: z - p["lid_top"]  # W height to C height for the seated cap
-    z_leg0 = zw(p["leg_bottom_w"])
+    return union(cyl(p["socket_d"] - 0.05, p["ceiling_z"] - 0.01, p["ceiling_z"] + p["socket_h"]),
+                 cyl(7.6, z_fl0, p["ceiling_z"]), cyl(4.0, 0.5, z_fl0 + 0.01)), z_fl0
+
+
+def carrier_leg_profile():
+    """(r, z) outline of a v2 leg in C, bottom first: along the coil, the 45 deg seat, above the coil, merged into
+    the sleeve. The seat is the cone z_W = c - r that touches the top turn's wire at its drawn height."""
+    p = P
+    zw = lambda z: z - p["lid_top"]
+    r_root, r_mid, r_tip = p["leg_ri"]
+    z_fl0 = p["ceiling_z"] - 0.6
+    c = p["coil_r"] + p["coil_z_w"][-1] + p["coil_wire"] / 2 * math.sqrt(2)  # cone z_W = c - r, tangent to the wire
+    z_seat0, z_seat1 = zw(c - r_tip), zw(c - r_mid)
+    return [(r_tip, zw(p["leg_bottom_w"])), (p["leg_ro"], zw(p["leg_bottom_w"])), (p["leg_ro"], z_fl0 + 0.01),
+            (r_root, z_fl0 + 0.01), (r_root, 0.5), (r_mid, 0.5), (r_mid, z_seat1), (r_tip, z_seat0)]
+
+
+def electrode_carrier():
+    """C frame. Separate PETG part, printed flange-down (turned over, plug on the bed): press-fits into the cap's
+    socket, holds the reference straight and carries the Pt coil inside three legs.
+
+    v2, 2026-12-07. v1's legs (electrode_carrier_v1) were 0.5 x 0.8 mm posts standing 7.5 mm free of the sleeve,
+    and printed badly (Ben on #264). Here each leg is a 50 deg arc, 0.9 mm thick above the coil and 0.5 mm along it,
+    merged into the sleeve over its top 3.2 mm. The coil goes in from below and its lead pulls it up onto the
+    three 45 deg seats, which set its height and centre it, so it no longer has to be tied on."""
+    p = P
+    body, _ = carrier_core()
+    leg_rev = rev(carrier_leg_profile())
+    legs = [leg_rev.intersect(sector(a - p["leg_half"], a + p["leg_half"], -10, 10)) for a in p["leg_angles"]]
+    body = union(body, *legs)
+    body = body.cut(cyl(p["ref_d"] + 0.05, -10, 20))
+    body = body.cut(cyl(0.6, -10, 20, p["coil_r"], 0.0))
+    return body.clean()
+
+
+def electrode_carrier_v1():
+    """C frame. The carrier as drawn until 2026-12-07, for comparison: three 0.8 (tangential) x 0.5 (radial) mm legs
+    at r 2.75-3.25 and 30, 150, 270 deg, from the flange down to W z 2.2, standing clear of the sleeve."""
+    p = P
+    body, z_fl0 = carrier_core()
+    z_leg0 = p["leg_bottom_w"] - p["lid_top"]
     legs = []
-    for ang in p["leg_angles"]:
-        a = math.radians(ang)
-        leg = boxs(p["leg_r"][0], -p["leg_w"] / 2, z_leg0, p["leg_r"][1], p["leg_w"] / 2, z_fl0 + 0.01)
-        leg = leg.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), ang)
-        legs.append(leg)
+    for ang in (30.0, 150.0, 270.0):
+        leg = boxs(2.75, -0.4, z_leg0, 3.25, 0.4, z_fl0 + 0.01)
+        legs.append(leg.rotate(cq.Vector(0, 0, 0), cq.Vector(0, 0, 1), ang))
     body = union(body, *legs)
     body = body.cut(cyl(p["ref_d"] + 0.05, -10, 20))
     body = body.cut(cyl(0.6, -10, 20, p["coil_r"], 0.0))
@@ -400,7 +445,7 @@ def main():
         ("face_oring_006", f_oring, W, "AS568-006 FKM squeezed to 1.40 mm in the counterbore (assembly shape)", 0.005),
         ("electrode_cap", cap, Cs, "recommended: 0.12 mm clearance skirt, no O-ring; disc top (magnet contact) at C z 16.0", 0.02),
         ("electrode_cap_oring", cap_o, Cs, "alternative: AS568-016 radial seal in the skirt, 0.3 mm vent", 0.02),
-        ("electrode_carrier", carrier, Cs, "press-fits into the cap; reference guide and three coil legs", 0.01),
+        ("electrode_carrier", carrier, Cs, "v2 (2026-12-07): press-fits into the cap; reference guide; three 50 deg legs round the coil, with 45 deg seats for its top turn", 0.01),
         ("steel_disc", disc, Cs, "25.3 x 1.0 mm low-carbon steel on 0.13 mm 3M 468MP", 0.01),
         ("ag_agcl_ref", ref, Cs, "2.0 mm leak-free Ag/AgCl, tip at C z -3.0 (W z 3.0), top at C z 13.6", 0.005),
         ("pt_coil", coil, Cs, "0.25 mm Pt, five rings at W z 2.4-4.0, r 2.625, lead to the carrier", 0.01),

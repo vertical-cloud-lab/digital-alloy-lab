@@ -1,0 +1,211 @@
+{
+ "made_by": "make_h2d_carrier.py",
+ "request": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498230635",
+ "part": "P02 electrode carrier v2, ../../copper/cad/electrode_carrier.stl, turned over (plug on the bed)",
+ "pieces": 4,
+ "min_gap_mm": 12.4,
+ "infill": "100%",
+ "supports": "none",
+ "placements": [
+  {
+   "name": "P02_carrier_1",
+   "centre_xy": [
+    160,
+    150
+   ]
+  },
+  {
+   "name": "P02_carrier_2",
+   "centre_xy": [
+    180,
+    150
+   ]
+  },
+  {
+   "name": "P02_carrier_3",
+   "centre_xy": [
+    160,
+    170
+   ]
+  },
+  {
+   "name": "P02_carrier_4",
+   "centre_xy": [
+    180,
+    170
+   ]
+  }
+ ],
+ "slices": {
+  "0.4": {
+   "file": "h2d-carrier-v2-0.4.gcode.3mf",
+   "project": "h2d-carrier-v2-0.4.3mf",
+   "machine": "Bambu Lab H2D 0.4 nozzle",
+   "process": "0.12mm Fine @BBL H2D",
+   "filament": "Bambu PETG Basic @BBL H2D 0.4 nozzle",
+   "slicer_version": "02.09.01.70",
+   "time_min": 25.1,
+   "filament_g": 0.86,
+   "nozzle": "left",
+   "nozzle_mm": [
+    0.4,
+    0.4
+   ],
+   "layer_height_mm": 0.12,
+   "line_width_mm": {
+    "outer_wall_line_width": "0.42",
+    "inner_wall_line_width": "0.45"
+   },
+   "slow_down_min_layer_time_s": [
+    "12"
+   ],
+   "support": "0",
+   "bed": "Textured PEI Plate",
+   "nozzle_temp_C": 250,
+   "bed_temp_C": 70,
+   "legs": {
+    "P02_carrier_1": {
+     "legs_top_z": {
+      "60": 11.12,
+      "180": 11.12,
+      "300": 11.12
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "merged into the sleeve": 6.11,
+      "above the coil, 0.9 mm": 6.68,
+      "the seat": 5.5,
+      "along the coil, 0.5 mm": 4.75
+     }
+    },
+    "P02_carrier_2": {
+     "legs_top_z": {
+      "60": 11.12,
+      "180": 11.12,
+      "300": 11.12
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "merged into the sleeve": 6.11,
+      "above the coil, 0.9 mm": 6.68,
+      "the seat": 5.5,
+      "along the coil, 0.5 mm": 4.75
+     }
+    },
+    "P02_carrier_3": {
+     "legs_top_z": {
+      "60": 11.12,
+      "180": 11.12,
+      "300": 11.12
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "merged into the sleeve": 6.11,
+      "above the coil, 0.9 mm": 6.68,
+      "the seat": 5.5,
+      "along the coil, 0.5 mm": 4.75
+     }
+    },
+    "P02_carrier_4": {
+     "legs_top_z": {
+      "60": 11.12,
+      "180": 11.12,
+      "300": 11.12
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "merged into the sleeve": 6.11,
+      "above the coil, 0.9 mm": 6.68,
+      "the seat": 5.5,
+      "along the coil, 0.5 mm": 4.75
+     }
+    },
+    "plate_layer_time_s_in_the_free_legs": [
+     6.3,
+     8.7
+    ]
+   }
+  },
+  "0.2": {
+   "file": "h2d-carrier-v2-0.2.gcode.3mf",
+   "project": "h2d-carrier-v2-0.2.3mf",
+   "machine": "Bambu Lab H2D 0.2 nozzle",
+   "process": "0.10mm Standard @BBL H2D 0.2 nozzle",
+   "filament": "Bambu PETG Basic @BBL H2D 0.2 nozzle",
+   "slicer_version": "02.09.01.70",
+   "time_min": 36.6,
+   "filament_g": 0.86,
+   "nozzle": "left",
+   "nozzle_mm": [
+    0.2,
+    0.2
+   ],
+   "layer_height_mm": 0.1,
+   "line_width_mm": {
+    "outer_wall_line_width": "0.22",
+    "inner_wall_line_width": "0.22"
+   },
+   "slow_down_min_layer_time_s": [
+    "12"
+   ],
+   "support": "0",
+   "bed": "Textured PEI Plate",
+   "nozzle_temp_C": 250,
+   "bed_temp_C": 70,
+   "legs": {
+    "P02_carrier_1": {
+     "legs_top_z": {
+      "60": 11.1,
+      "180": 11.1,
+      "300": 11.1
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "merged into the sleeve": 12.98,
+      "above the coil, 0.9 mm": 11.81,
+      "the seat": 10.24,
+      "along the coil, 0.5 mm": 7.65
+     }
+    },
+    "P02_carrier_2": {
+     "legs_top_z": {
+      "60": 11.1,
+      "180": 11.1,
+      "300": 11.1
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "merged into the sleeve": 12.98,
+      "above the coil, 0.9 mm": 11.81,
+      "the seat": 10.24,
+      "along the coil, 0.5 mm": 7.65
+     }
+    },
+    "P02_carrier_3": {
+     "legs_top_z": {
+      "60": 11.1,
+      "180": 11.1,
+      "300": 11.1
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "merged into the sleeve": 12.98,
+      "above the coil, 0.9 mm": 11.81,
+      "the seat": 10.24,
+      "along the coil, 0.5 mm": 7.65
+     }
+    },
+    "P02_carrier_4": {
+     "legs_top_z": {
+      "60": 11.1,
+      "180": 11.1,
+      "300": 11.1
+     },
+     "extruded_mm_per_leg_per_layer": {
+      "merged into the sleeve": 12.98,
+      "above the coil, 0.9 mm": 11.81,
+      "the seat": 10.24,
+      "along the coil, 0.5 mm": 7.65
+     }
+    },
+    "plate_layer_time_s_in_the_free_legs": [
+     9.8,
+     12.4
+    ]
+   }
+  }
+ }
+}

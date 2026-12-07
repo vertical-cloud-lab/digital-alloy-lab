@@ -380,17 +380,19 @@
    3.6,
    4.0
   ],
-  "leg_r": [
-   2.75,
-   3.25
-  ],
-  "leg_w": 0.8,
-  "leg_bottom_w": 2.2,
   "leg_angles": [
-   30.0,
-   150.0,
-   270.0
+   60.0,
+   180.0,
+   300.0
   ],
+  "leg_half": 25.0,
+  "leg_ro": 3.3,
+  "leg_ri": [
+   1.9,
+   2.4,
+   2.8
+  ],
+  "leg_bottom_w": 2.2,
   "pin_r": 11.0,
   "pin_angles": [
    0.0,
@@ -497,7 +499,7 @@
   },
   "electrode_carrier": {
    "frame": "C",
-   "what": "press-fits into the cap; reference guide and three coil legs",
+   "what": "v2 (2026-12-07): press-fits into the cap; reference guide; three 50 deg legs round the coil, with 45 deg seats for its top turn",
    "step": "electrode_carrier.step",
    "stl": "electrode_carrier.stl",
    "section_stl": "electrode_carrier_section.stl"
