@@ -174,7 +174,7 @@ flange. [`carrier_check.py`](carrier_check.py) compares them with v2 and draws t
 - **A 45° seat** over the coil holds its top turn 4.0 mm above the metal, as drawn, and centres it.
   Push the coil up level onto them and draw its lead taut; it isn't tied on any more. The lead pulls
   at +x only, so a coil loose between the legs (0.05 mm a side) could tilt up to about 3° and drop
-  0.3 mm at −x; it still can't reach the metal, and tying its tail to the −x leg stops it.
+  about 0.25 mm at −x; it still can't reach the metal, and tying its tail to the −x leg stops it.
 - **The legs are centred on 60°, 180° and 300°,** so the lead at +x runs up the middle of a 70° gap.
 - **Stiffness:** one leg as a cantilever from the flange, 0.1 N at its tip, PETG at 2 GPa: 0.84 mm (v1)
   against 0.012 mm (v2) toward the axis, 0.33 against 0.0014 mm sideways.
