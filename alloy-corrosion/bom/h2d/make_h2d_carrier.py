@@ -235,7 +235,7 @@ def main():
     h2d.ITEMS_PLACED = items
     res = h2d.check(items)
     summary = {"made_by": "make_h2d_carrier.py",
-               "request": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498230635",
+               "request": "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498039895",
                "part": "P02 electrode carrier v2, ../../copper/cad/electrode_carrier.stl, turned over (plug on the bed)",
                "pieces": len(items), "min_gap_mm": res["min_gap_mm"], "infill": "100%", "supports": "none",
                "placements": [{"name": it["name"], "centre_xy": [it["x"], it["y"]]} for it in items], "slices": {}}

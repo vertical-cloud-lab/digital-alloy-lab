@@ -128,8 +128,8 @@ substitutions:
    45° seats: that puts the coil 2.4–4.0 mm above the metal, centred. Press the carrier into the cap
    with the lead through the cap's own 0.6 mm hole, and keep it taut until it is soldered in step 6.
    *Changed 2026-12-07:* this is the v2 carrier, whose legs are 50° arcs with a seat for the coil
-   ([`copper/cad/README.md`](copper/cad/README.md#the-electrode-carrier-v2-2026-12-07)). v1's
-   0.5 × 0.8 mm legs printed badly, and its coil had to be tied on.
+   ([`copper/cad/README.md`](copper/cad/README.md#the-electrode-carrier-v2-2026-12-07)). The printer
+   had trouble with v1's 0.5 × 0.8 mm legs, and its coil had to be tied on.
    - **Anneal the wire before winding it.** Advent's wire is hard temper (its label says so,
      2026-12-03), and hard wire springs open off the mandrel. Draw the length to be wound slowly
      through the blue part of a clean gas flame until it glows red, holding it by a cool end,

@@ -18,7 +18,7 @@ public. Or comment on the PR with `@claude`, the result and a photo, and ask for
 
 **Nothing has been assembled or tested yet.** The H2D plate has printed, and most of it came out
 well. The electrode caps, carriers, coupon tray and all seven lids went back on with a 0.2 mm nozzle
-and supports on 2026-12-03. **The carrier's legs still printed badly, so P02 is redrawn as v2**
+and supports on 2026-12-03. **The printer has trouble with the carrier's legs, so P02 is redrawn as v2**
 (2026-12-07, log below): print it from [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/). **6 of the 22 ordered lines have
 arrived** (below). The stir modules are byu-vcl#348's under-deck ones since 2026-12-01
 ([`stirrers/README.md`](stirrers/README.md)).
@@ -98,7 +98,7 @@ and [the liquids](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/2
 | What | File | Status |
 | --- | --- | --- |
 | Every part the lab doesn't have, 42 pieces with 14 clip-in deck keys, **in Bambu PETG Basic**, 15.2 h, 372 g, left nozzle, 70 °C textured PEI, pauses at 4.9 h (14 magnets) and 12.7 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | **sent 2026-12-01 04:32 UTC, printing** ([`bom/h2d/print-2026-12-01/`](bom/h2d/print-2026-12-01/README.md)) |
-| P02 v2, the electrode carrier: four, left nozzle, no supports. 0.4 mm nozzle: 25 min; 0.2 mm nozzle: 37 min (log, 2026-12-07) | [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/) | **to print**: v1's legs printed badly |
+| P02 v2, the electrode carrier: four, left nozzle, no supports. 0.4 mm nozzle: 25 min; 0.2 mm nozzle: 37 min (log, 2026-12-07) | [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/) | **to print**: the printer has trouble with v1's legs |
 | Tip rack 2, if the deck's second rack isn't a copy of rack 1 | [`bom/cad/tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step) | not needed yet |
 
 The H2D plate was re-sliced for the left nozzle on 2026-11-17, with the clip-in deck keys on
@@ -197,9 +197,9 @@ not rerun for the v2 lid's neck.
 
 ## Log
 
-### 2026-12-07: P02's legs print badly, so the carrier is redrawn (v2); SLA isn't needed
+### 2026-12-07: P02's legs are too thin to print well, so the carrier is redrawn (v2); SLA isn't needed
 
-[Ben reported](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498230635)
+[Ben reported](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498039895)
 that the printer has trouble with P02, the electrode carrier: "The prongs that the platinum wire wind around
 are too long and thin." He asked whether to redesign them or switch to SLA.
 

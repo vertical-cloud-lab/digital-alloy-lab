@@ -7,8 +7,8 @@ pieces, laid out, checked and sliced by [`make_h2d_plate.py`](make_h2d_plate.py)
 2026-12-01 at 04:32 UTC,** in Bambu PETG Basic: see [`print-2026-12-01/`](print-2026-12-01/README.md).
 Times and grams are Bambu Studio's estimates.
 
-**The electrode carrier (P02) is redrawn, v2, 2026-12-07:** v1's legs, 0.5 × 0.8 mm posts 7.5 mm
-long, printed badly ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498230635)).
+**The electrode carrier (P02) is redrawn, v2, 2026-12-07:** the printer has trouble with v1's legs,
+0.5 × 0.8 mm posts 7.5 mm long ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498039895)).
 Print v2 from [`carrier-v2/`](carrier-v2/) ([`make_h2d_carrier.py`](make_h2d_carrier.py)): four carriers on the
 left nozzle, white PETG Basic, 100 % infill, no supports, turned over as before.
 

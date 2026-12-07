@@ -55,7 +55,7 @@ P = dict(
     socket_d=6.0, socket_h=3.0,  # electrode-carrier socket
     ref_d=2.0, ref_tip_w=3.0, ref_top_c=13.6,   # reference tip 3.0 above the metal (W)
     coil_r=2.625, coil_wire=0.25, coil_z_w=(2.4, 2.8, 3.2, 3.6, 4.0),
-    # carrier legs, v2 since 2026-12-07 (Ben on #264: v1's 0.5 x 0.8 mm legs, 7.5 mm long, printed badly). Three 50 deg
+    # carrier legs, v2 since 2026-12-07 (Ben on #264: the printer has trouble with v1's 0.5 x 0.8 mm legs, 7.5 mm long). Three 50 deg
     # arcs out to r 3.3, as v1's 3.25 nearly: 0.7 mm inside the 8 mm bore. Inner radius by zone: merged into the
     # sleeve above C z 0.5, 2.4 above the coil, 2.8 along it (the coil's OD is 5.5). A 45 deg cone between the last
     # two is the coil's seat: it touches the top turn where coil_z_w puts it. Centred on 60/180/300 deg, so the
@@ -281,7 +281,7 @@ def electrode_carrier():
     socket, holds the reference straight and carries the Pt coil inside three legs.
 
     v2, 2026-12-07. v1's legs (electrode_carrier_v1) were 0.5 x 0.8 mm posts standing 7.5 mm free of the sleeve,
-    and printed badly (Ben on #264). Here each leg is a 50 deg arc, 0.9 mm thick above the coil and 0.5 mm along it,
+    and the printer has trouble with them (Ben on #264). Here each leg is a 50 deg arc, 0.9 mm thick above the coil and 0.5 mm along it,
     merged into the sleeve over its top 3.2 mm. The coil goes in from below and its lead pulls it up onto the
     three 45 deg seats, which set its height and centre it, so it no longer has to be tied on."""
     p = P

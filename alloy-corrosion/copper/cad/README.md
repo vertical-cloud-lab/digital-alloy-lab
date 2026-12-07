@@ -146,7 +146,7 @@ reference tip sits 3.0 mm above the metal. The cap weighs 13.5 g: 8.5 g of PETG 
   The boss's outside is the cap's guide: no seam on it.
 - **Cap: skirt down on the bed.** The ceiling bridges 16 mm. Press the two steel slugs (3 mm
   drill rod cut to 2 mm) into the skirt underside with a drop of cyanoacrylate.
-- **Carrier: turned over, plug on the bed** (the plates' "flange down"), so its legs print upright. Use v2 ([below](#the-electrode-carrier-v2-2026-12-07)); v1's legs were too thin to print well.
+- **Carrier: turned over, plug on the bed** (the plates' "flange down"), so its legs print upright. Use v2 ([below](#the-electrode-carrier-v2-2026-12-07)); the printer has trouble with v1's thin legs.
 - **Post-process:** ream the reference bore to 2.05 mm. Drill the 0.3 mm vent (O-ring cap only).
   Melt in the M3 inserts. Set the brass eyelets and lay the copper-foil pads over them.
 - **Assemble the cap:** wind five turns of 0.25 mm Pt on a 5.0 mm mandrel, with the lead leaving the
@@ -160,7 +160,7 @@ reference tip sits 3.0 mm above the metal. The cap weighs 13.5 g: 8.5 g of PETG 
 
 ## The electrode carrier, v2 (2026-12-07)
 
-Ben reported on [PR 264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498230635)
+Ben reported on [PR 264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7498039895)
 that the printer had trouble with the carrier's legs: too long and thin. v1's legs
 (`electrode_carrier_v1()`) were 0.5 × 0.8 mm posts standing 7.5 mm free of everything but the
 flange. [`carrier_check.py`](carrier_check.py) compares them with v2 and draws the figure.
