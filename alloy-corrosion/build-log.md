@@ -129,7 +129,7 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | A lid's magnets after the print, on a steel disc, against a loose magnet from the bag | about the same pull. The PETG bed is 70 °C and the lids' magnets sit 3.6–5.6 mm above it for 10 h; N52 is the most heat-sensitive grade | |
 | A CPG-37 pin (B06) off its tape: does the black sleeve come off? Then its free height above the flange | the bare pin: Ø2.00 flange, 2.20 mm free (datasheet). The cap's Ø2.1 counterbore is for the bare pin, not the Ø2.30 housing the datasheet lists | |
 | Carrier into the cap | presses in and stays | |
-| P02 v2: its legs, and a coil wound on the 5.0 mm mandrel slid up between them | all three legs whole and straight to their tips; the coil slides in (Ø5.6 between the legs, coil OD about 5.5) and stops on the three 45° seats when its lead is pulled | |
+| P02 v2: its legs, and a coil wound on the 5.0 mm mandrel slid up between them | all three legs whole and straight to their tips; the coil slides in (Ø5.6 between the legs, coil OD about 5.5), sits level on all three 45° seats when pushed up, and stays there with its lead taut | |
 | Tube fit strip | the 8.2 mm hole holds a real 0.5 mL tube by its rim | |
 | O-ring in the lid's counterbore | loose (OD 6.46 mm in Ø7.30): set it on the coupon first | |
 | Brass rod (B12) in the lid's pin holes | 1.588 mm in 1.6 mm holes | |
@@ -215,7 +215,8 @@ plug, the flange, the sleeve, the Ø2.05 reference bore, the 0.6 mm lead hole at
 - **0.5 mm thick along the coil** (1.8 mm), **0.9 mm above it** (2.1 mm), and **merged into the sleeve** over
   the top 3.2 mm. So 4.3 mm stands free, not 7.5.
 - **A 45° seat over the coil** holds its top turn at the drawn height, 4.0 mm above the metal, and centres
-  it. The coil no longer has to be tied on: the lead pulls it up onto the three seats.
+  it. Push the coil up level onto the three seats and draw its lead taut; it no longer has to be tied on.
+  The lead pulls at +x only, so check the −x side is still on its seat (build guide §2, step 4).
 - **The legs are centred at 60°, 180° and 300°** (v1: 30°, 150°, 270°), so the lead at +x runs up the middle
   of a 70° gap.
 

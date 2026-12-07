@@ -124,9 +124,12 @@ substitutions:
 4. **Wind the counter:** five turns of 0.25 mm Pt wire (B21) on a 5.0 mm mandrel, spaced about
    0.4 mm apart, with the lead leaving the top turn straight up. Slide the coil off the mandrel and up
    between the carrier's three legs, threading the lead up through the carrier's 0.6 mm hole at +x
-   (it runs up the gap between two legs). Pull the lead until the top turn sits on the legs' three
-   45° seats: that puts the coil 2.4–4.0 mm above the metal, centred. Press the carrier into the cap
-   with the lead through the cap's own 0.6 mm hole, and keep it taut until it is soldered in step 6.
+   (it runs up the gap between two legs). Push the coil up evenly until its top turn sits level on
+   all three 45° seats, and draw the lead taut: that puts the coil 2.4–4.0 mm above the metal,
+   centred. The lead pulls at +x only, so check the side opposite it (−x) is still on its seat; the
+   coil should be a snug slide between the legs (Ø5.6). If it won't stay level, tie its bottom tail
+   to the −x leg, as v1's coil was tied. Press the carrier into the cap with the lead through the
+   cap's own 0.6 mm hole, and keep it taut until it is soldered in step 6.
    *Changed 2026-12-07:* this is the v2 carrier, whose legs are 50° arcs with a seat for the coil
    ([`copper/cad/README.md`](copper/cad/README.md#the-electrode-carrier-v2-2026-12-07)). The printer
    had trouble with v1's 0.5 × 0.8 mm legs, and its coil had to be tied on.

@@ -151,7 +151,7 @@ reference tip sits 3.0 mm above the metal. The cap weighs 13.5 g: 8.5 g of PETG 
   Melt in the M3 inserts. Set the brass eyelets and lay the copper-foil pads over them.
 - **Assemble the cap:** wind five turns of 0.25 mm Pt on a 5.0 mm mandrel, with the lead leaving the
   top turn straight up. Slide the coil up between the carrier's legs, the lead through the carrier's 0.6 mm
-  hole, and pull the lead until the top turn sits on the three seats. Press in the carrier. Push
+  hole. Push the coil up level onto the three seats and draw the lead taut. Press in the carrier. Push
   in the reference to its 3.0 mm protrusion and seal its top with a dab of silicone. Solder the
   reference and coil leads to the pins' tops, routed in the floor grooves. Glue the steel disc
   on last.
@@ -172,7 +172,9 @@ flange. [`carrier_check.py`](carrier_check.py) compares them with v2 and draws t
 - **Each leg is a 50° arc** out to r 3.3, 0.7 mm inside the bore (v1: 0.75). It is 0.5 mm thick along
   the coil (1.8 mm), 0.9 mm above it (2.1 mm), and merged into the sleeve over the top 3.2 mm.
 - **A 45° seat** over the coil holds its top turn 4.0 mm above the metal, as drawn, and centres it.
-  The lead pulls the coil onto the seats, so it isn't tied on any more.
+  Push the coil up level onto them and draw its lead taut; it isn't tied on any more. The lead pulls
+  at +x only, so a coil loose between the legs (0.05 mm a side) could tilt up to about 3° and drop
+  0.3 mm at −x; it still can't reach the metal, and tying its tail to the −x leg stops it.
 - **The legs are centred on 60°, 180° and 300°,** so the lead at +x runs up the middle of a 70° gap.
 - **Stiffness:** one leg as a cantilever from the flange, 0.1 N at its tip, PETG at 2 GPa: 0.84 mm (v1)
   against 0.012 mm (v2) toward the axis, 0.33 against 0.0014 mm sideways.
