@@ -74,7 +74,7 @@ TALK_POSTERS = {"talk_title": 2, "talk_remote_dose": 935, "talk_vertical_lab": 1
 
 # YouTube thumbnails used as posters for click-to-play embeds: file -> (id, thumbnail name)
 THUMBS = {
-    "yt_mst2026": ("YmvaeqOQAU4", "maxresdefault"), "yt_mrs2025": ("6uJP2CKMbEM", "maxres3"),
+    "yt_mst2026": ("YmvaeqOQAU4", "maxresdefault"),
     "yt_campaign2y": ("Ty6njW-GF74", "maxres3"),
     "yt_stitch1": ("LpjXVa_TMXg", "maxresdefault"), "yt_stitch2": ("Nz2Y1O3ekfg", "maxresdefault"),
     "yt_vlm_nov": ("b3kamYpyCpo", "maxresdefault"), "yt_atom_auto": ("60cEq9odW8s", "maxresdefault"),

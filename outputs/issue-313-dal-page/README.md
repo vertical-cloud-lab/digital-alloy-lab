@@ -7,4 +7,4 @@ Files behind the project page in [`docs/`](../../docs/) (PR #316). The page itse
 
 Each reference on the page was checked against its DOI or link before it went in.
 
-- **`screenshots/desktop/`** (1280 px wide, 13 sections) **and `screenshots/phone/`** (390 px, 7 sections): the screenshots in the PR body. Sections taller than 2,600 px are cut at 2,400 px. `docs/static/SOURCES.md` lists where every image and clip on the page comes from.
+- **`screenshots/desktop/`** (1280 px wide, 14 sections) **and `screenshots/phone/`** (390 px, 8 sections): the screenshots in the PR body. Sections taller than 2,600 px are cut at 2,400 px. `docs/static/SOURCES.md` lists where every image and clip on the page comes from.
