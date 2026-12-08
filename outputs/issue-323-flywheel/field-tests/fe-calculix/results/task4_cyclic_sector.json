@@ -1,0 +1,115 @@
+{
+ "static_sector": {
+  "ok": true,
+  "runtime_s": 1.2063679695129395,
+  "dof": 23823,
+  "bore_hoop_midplane_MPa": 1203.0589624274744,
+  "bore_hoop_spread_over_theta_MPa": 5.285097213603973,
+  "rim_hoop_midplane_MPa": 278.803,
+  "bore_radial_midplane_MPa": 2.441912372525379,
+  "lame_bore_hoop_MPa": 1204.5505440237503,
+  "err_vs_lame_pct": -0.12382889233466626
+ },
+ "cyclic_modes_rest": {
+  "ok": true,
+  "runtime_s": 2.3059513568878174,
+  "dof": 2709,
+  "mesh_nr_nz_nc_per_sector": [
+   12,
+   3,
+   4
+  ],
+  "freq_Hz_by_nodal_diameter": {
+   "0": [
+    228.387,
+    240.124
+   ],
+   "1": [
+    188.444,
+    850.672
+   ],
+   "2": [
+    309.543,
+    1551.027
+   ],
+   "3": [
+    662.188,
+    2283.126
+   ],
+   "4": [
+    1107.023,
+    2965.959,
+    2965.994
+   ]
+  },
+  "dat_head": "\n                        S T E P       1\n\n\n     E I G E N V A L U E   O U T P U T\n\n  NODAL   MODE NO    EIGENVALUE                      FREQUENCY\n DIAMETER                                    REAL PART            IMAGINARY PART\n                                    (RAD/TIME)      (CYCLES/TIME)   (RAD/TIME)\n\n    0          1   0.2059224E+07   0.1434999E+04   0.2283873E+03   0.0000000E+00\n    0          2   0.2059224E+07   0.1434999E+04   0.2283873E+03   0.0000000E+00\n    0          3   0.2276307E+07   0.1508744E+04   0.2401240E+03   0.0000000E+00\n    0          4   0.2276307E+07   0.1508744E+04   0.2401240E+03   0.0000000E+00\n\n     P A R T I C I P A T I O N   F A C T O R S\n\nMODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION\n\n      1  -0.1615517E-04   0.1478003E-02   0.6258519E-14   0.3349240E-16  -0.3951869E-14   0.8995852E-03\n      2   0.1008346E+00  -0.9225147E+01   0.3471006E-11   0.2366854E-13  -0.2185861E-11  -0.5614878E+01\n      3  -0.3893500E-13   0.3620408E-11   0.8906303E+01   0.6091406E-01  -0.5581875E+01   0.2202792E-11\n      4  -0.2989557E-15  -0.4379217E-14   0.1054909E-02   0.7214982E-05  -0.6611466E-03  -0.2595473E-14\n\n     E F F E C T I V E   M O D A L   M A S S\n\nMODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION\n\n      1   0.2609895E-09   0.2184492E-05   0.3916906E-28   0.1121741E-32   0.1561727E-28   0.8092535E-06\n      2   0.1016762E-01   0.8510334E+02   0.120"
+ },
+ "cyclic_modes_w539": {
+  "ok": true,
+  "runtime_s": 2.222947359085083,
+  "dof": 2709,
+  "mesh_nr_nz_nc_per_sector": [
+   12,
+   3,
+   4
+  ],
+  "freq_Hz_by_nodal_diameter": {
+   "0": [
+    229.525,
+    250.257
+   ],
+   "1": [
+    208.548,
+    850.831
+   ],
+   "2": [
+    335.074,
+    1554.8
+   ],
+   "3": [
+    683.016,
+    2290.588
+   ],
+   "4": [
+    1125.809,
+    2976.064,
+    2976.065
+   ]
+  },
+  "dat_head": "\n                        S T E P       2\n\n\n     E I G E N V A L U E   O U T P U T\n\n  NODAL   MODE NO    EIGENVALUE                      FREQUENCY\n DIAMETER                                    REAL PART            IMAGINARY PART\n                                    (RAD/TIME)      (CYCLES/TIME)   (RAD/TIME)\n\n    0          1   0.2079791E+07   0.1442148E+04   0.2295250E+03   0.0000000E+00\n    0          2   0.2079791E+07   0.1442148E+04   0.2295250E+03   0.0000000E+00\n    0          3   0.2472482E+07   0.1572413E+04   0.2502573E+03   0.0000000E+00\n    0          4   0.2472482E+07   0.1572413E+04   0.2502573E+03   0.0000000E+00\n\n     P A R T I C I P A T I O N   F A C T O R S\n\nMODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION\n\n      1   0.1632439E-04  -0.1493484E-02  -0.4865962E-15  -0.7824734E-17   0.6438801E-15  -0.9089795E-03\n      2   0.1008379E+00  -0.9225451E+01  -0.2782379E-11  -0.1900575E-13   0.1729894E-11  -0.5614887E+01\n      3  -0.1486543E-16  -0.2023747E-14   0.1683798E-01   0.1150282E-03  -0.1054059E-01  -0.1181325E-14\n      4   0.4165331E-13  -0.2855438E-11   0.8920061E+01   0.6093716E-01  -0.5583969E+01  -0.1739184E-11\n\n     E F F E C T I V E   M O D A L   M A S S\n\nMODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION\n\n      1   0.2664857E-09   0.2230495E-05   0.2367758E-30   0.6122646E-34   0.4145816E-30   0.8262437E-06\n      2   0.1016829E-01   0.8510895E+02   0.774"
+ },
+ "cyclic_modes_rest_fine": {
+  "ok": true,
+  "runtime_s": 14.077995538711548,
+  "dof": 9639,
+  "mesh_nr_nz_nc_per_sector": [
+   20,
+   5,
+   6
+  ],
+  "freq_Hz_by_nodal_diameter": {
+   "0": [
+    228.387,
+    239.723
+   ],
+   "1": [
+    187.896,
+    850.534
+   ],
+   "2": [
+    309.425,
+    1550.983
+   ],
+   "3": [
+    662.145,
+    2283.117,
+    2283.128
+   ],
+   "4": [
+    1106.918,
+    2965.929
+   ]
+  },
+  "dat_head": "\n                        S T E P       1\n\n\n     E I G E N V A L U E   O U T P U T\n\n  NODAL   MODE NO    EIGENVALUE                      FREQUENCY\n DIAMETER                                    REAL PART            IMAGINARY PART\n                                    (RAD/TIME)      (CYCLES/TIME)   (RAD/TIME)\n\n    0          1   0.2059224E+07   0.1435000E+04   0.2283873E+03   0.0000000E+00\n    0          2   0.2059224E+07   0.1435000E+04   0.2283873E+03   0.0000000E+00\n    0          3   0.2268711E+07   0.1506224E+04   0.2397230E+03   0.0000000E+00\n    0          4   0.2268711E+07   0.1506224E+04   0.2397230E+03   0.0000000E+00\n\n     P A R T I C I P A T I O N   F A C T O R S\n\nMODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION\n\n      1   0.6713358E-01  -0.9224879E+01   0.3307421E-10   0.1502834E-12  -0.2075053E-10  -0.5614852E+01\n      2  -0.1205443E-05   0.1656408E-03   0.6325117E-14   0.5921411E-16  -0.4080078E-14   0.1008196E-03\n      3   0.2252710E-12  -0.3433119E-10  -0.8909504E+01  -0.4060340E-01   0.5582375E+01  -0.2084826E-10\n      4   0.2699823E-14  -0.4381106E-14  -0.4808452E-02  -0.2191362E-04   0.3012803E-02  -0.2195498E-14\n\n     E F F E C T I V E   M O D A L   M A S S\n\nMODE NO.   X-COMPONENT     Y-COMPONENT     Z-COMPONENT     X-ROTATION      Y-ROTATION      Z-ROTATION\n\n      1   0.4506917E-02   0.8509840E+02   0.1093904E-20   0.2258511E-25   0.4305843E-21   0.3152656E+02\n      2   0.1453092E-11   0.2743689E-07   0.400"
+ }
+}

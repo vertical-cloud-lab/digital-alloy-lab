@@ -1,0 +1,208 @@
+{
+ "source": "Agrawal et al. 2014, IMMI 3:8, doi:10.1186/2193-9772-3-8, Additional file 1 (40192_2013_16_MOESM1_ESM.xlsx)",
+ "n": 437,
+ "fatigue_MPa_min_median_max": [
+  225.0,
+  505.0,
+  1190.0
+ ],
+ "routes": {
+  "through-hardened + tempered": 378,
+  "carburized + hardened + tempered": 48,
+  "normalized (carbon steels)": 11
+ },
+ "inclusion_pct_area_mean_max": {
+  "dA": [
+   0.047180778032036616,
+   0.13
+  ],
+  "dB": [
+   0.0033913043478260873,
+   0.05
+  ],
+  "dC": [
+   0.0077116704805492,
+   0.058
+  ]
+ },
+ "fraction_rows_with_nonzero": {
+  "dA": 0.9519450800915332,
+  "dB": 0.21967963386727687,
+  "dC": 0.4988558352402746
+ },
+ "cv_10fold_x3": {
+  "GBM_all25": {
+   "R2": 0.9839901081115756,
+   "R2_sd": 0.0007047672374853925,
+   "MAE": 15.535526341285726,
+   "RMSE": 23.581609593235616,
+   "pearson_r": 0.9919704932040259
+  },
+  "RF_all25": {
+   "R2": 0.9803811519180651,
+   "R2_sd": 0.0007424792926239473,
+   "MAE": 18.17936811594203,
+   "RMSE": 26.10628998644114,
+   "pearson_r": 0.9901536884533226
+  },
+  "Ridge_all25": {
+   "R2": 0.9654690790369055,
+   "R2_sd": 0.001055312233744502,
+   "MAE": 24.62445690725005,
+   "RMSE": 34.636876404209495,
+   "pearson_r": 0.9826046745696589
+  },
+  "GBM_without_dA_dB_dC": {
+   "R2": 0.9840051697171427,
+   "R2_sd": 0.000667078753155351,
+   "MAE": 15.469832406500203,
+   "RMSE": 23.571083836619763,
+   "pearson_r": 0.9919767193567249
+  }
+ },
+ "permutation_importance_R2_drop_heldout": {
+  "Cr": 0.2424,
+  "TT": 0.1298,
+  "C": 0.0541,
+  "Ct": 0.0333,
+  "NT": 0.0295,
+  "Tt": 0.0289,
+  "CT": 0.0219,
+  "QmT": 0.0211,
+  "P": 0.0173,
+  "DT": 0.0168,
+  "Dt": 0.0124,
+  "Mo": 0.0069,
+  "dA": 0.0031,
+  "Si": 0.0026,
+  "TCr": 0.0018,
+  "S": 0.0018,
+  "RedRatio": 0.0018,
+  "Mn": 0.0014,
+  "Cu": 0.0013,
+  "Ni": 0.001,
+  "dC": 0.0006,
+  "THQCr": 0.0005,
+  "THT": 0.0005,
+  "THt": 0.0004,
+  "dB": 0.0004
+ },
+ "partial_dependence": {
+  "dA": {
+   "p5": 0.008,
+   "p95": 0.1,
+   "PD_at_p5": 550.9056854680824,
+   "PD_at_p95": 556.6817214461337,
+   "delta_MPa_p5_to_p95": 5.7760359780512545,
+   "PD_full_range_MPa": 10.184333606645282
+  },
+  "dB": {
+   "p5": 0.0,
+   "p95": 0.02,
+   "PD_at_p5": 553.829424228386,
+   "PD_at_p95": 549.7986156460707,
+   "delta_MPa_p5_to_p95": -4.030808582315217,
+   "PD_full_range_MPa": 5.878014803063934
+  },
+  "dC": {
+   "p5": 0.0,
+   "p95": 0.03,
+   "PD_at_p5": 551.6558991761202,
+   "PD_at_p95": 557.5352778707068,
+   "delta_MPa_p5_to_p95": 5.879378694586535,
+   "PD_full_range_MPa": 8.094337917395364
+  },
+  "TT": {
+   "p5": 160.0,
+   "p95": 650.0,
+   "PD_at_p5": 624.7254422620342,
+   "PD_at_p95": 502.63940187572217,
+   "delta_MPa_p5_to_p95": -122.08604038631205,
+   "PD_full_range_MPa": 132.33607314165738
+  }
+ },
+ "partial_dependence_hardened_TT_le_450C": {
+  "dA": {
+   "n": 57,
+   "p5": 0.008,
+   "p95": 0.08,
+   "delta_MPa_p5_to_p95": 30.50414864687332
+  },
+  "dB": {
+   "n": 57,
+   "p5": 0.0,
+   "p95": 0.01,
+   "delta_MPa_p5_to_p95": -1.6510022810552982
+  },
+  "dC": {
+   "n": 57,
+   "p5": 0.0,
+   "p95": 0.010399999999999993,
+   "delta_MPa_p5_to_p95": 3.0480620061556465
+  }
+ },
+ "inclusions_vs_residual_of_model_without_them": {
+  "coef_MPa_per_pct_area": {
+   "dA": 3.9,
+   "dB": -111.7,
+   "dC": 0.1
+  },
+  "R2_of_residual": 0.0014817337417774024
+ },
+ "inclusions_vs_residual_by_route": {
+  "carburized + hardened + tempered": {
+   "n": 48,
+   "coef": {
+    "dA": 73.2,
+    "dB": 749.2,
+    "dC": -457.6
+   },
+   "R2": 0.01064103973684194
+  },
+  "through-hardened + tempered": {
+   "n": 378,
+   "coef": {
+    "dA": 1.5,
+    "dB": -117.7,
+    "dC": -9.0
+   },
+   "R2": 0.00252831614640181
+  }
+ },
+ "fatigue_by_route_median_MPa": {
+  "carburized + hardened + tempered": 1018.0,
+  "normalized (carbon steels)": 241.0,
+  "through-hardened + tempered": 497.0
+ },
+ "murakami_sigma_w_MPa": {
+  "HV300": {
+   "sqrt_area_5um": 501.0,
+   "sqrt_area_10um": 446.4,
+   "sqrt_area_20um": 397.7,
+   "sqrt_area_50um": 341.4,
+   "sqrt_area_100um": 304.1
+  },
+  "HV400": {
+   "sqrt_area_5um": 620.3,
+   "sqrt_area_10um": 552.7,
+   "sqrt_area_20um": 492.4,
+   "sqrt_area_50um": 422.6,
+   "sqrt_area_100um": 376.5
+  },
+  "HV500": {
+   "sqrt_area_5um": 739.6,
+   "sqrt_area_10um": 658.9,
+   "sqrt_area_20um": 587.1,
+   "sqrt_area_50um": 503.9,
+   "sqrt_area_100um": 448.9
+  },
+  "HV600": {
+   "sqrt_area_5um": 858.9,
+   "sqrt_area_10um": 765.2,
+   "sqrt_area_20um": 681.7,
+   "sqrt_area_50um": 585.2,
+   "sqrt_area_100um": 521.3
+  }
+ },
+ "note": "No tensile strength or hardness in this file, so the fatigue/tensile ratio cannot be computed from it."
+}

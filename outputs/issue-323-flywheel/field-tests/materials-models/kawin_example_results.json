@@ -1,0 +1,8 @@
+{
+ "example": "kawin 01_Binary_Precipitation (Al3Zr, Al-0.4at%Zr, 450 C, 25 h)",
+ "solve_s": 92.3,
+ "time_final": 90000.0,
+ "Ravg_final": 4.367922633830866e-09,
+ "precipitateDensity_final": 3.950349728275518e+22,
+ "volFrac_final": 0.0154592092053627
+}

@@ -1,0 +1,187 @@
+{
+ "a_jeffcott": {
+  "hand_rad_s": {
+   "jeffcott_48EI_massless": 571.3432602377561,
+   "with_shaft_mass_rayleigh": 557.4159540109105,
+   "with_shaft_mass_and_shear": 534.54556459397
+  },
+  "ross_rad_s": {
+   "EB_massless_shaft": 571.2329005669355,
+   "EB_with_shaft_mass": 557.2971974060666,
+   "Timoshenko_with_shaft_mass": 534.5248867611132
+  },
+  "kappa": 0.88558352402746,
+  "k_48EI_N_per_m": 772831792.7830893,
+  "k_bend_plus_shear_N_per_m": 710715277.5272111,
+  "errors_pct": {
+   "ROSS EB massless vs 48EI/L^3 formula": -0.01931582614183025,
+   "ROSS EB with shaft mass vs Rayleigh": -0.021304844970670977,
+   "ROSS Timoshenko vs Rayleigh+shear": -0.003868301268661334,
+   "simple Jeffcott formula vs full ROSS model": 6.888055989261654
+  },
+  "mesh_convergence_rad_s(elements_per_side)": {
+   "2": 534.5269041285462,
+   "3": 534.5255292277299,
+   "5": 534.5248867611132,
+   "10": 534.5246285347255,
+   "20": 534.5245651792847
+  }
+ },
+ "b_rigid_rotor": {
+  "m": 2614.1192470520673,
+  "Ip": 758.8344267150201,
+  "Id": 404.4075357192657,
+  "Ip_over_Id": 1.8764102042890536,
+  "k": 20000000.0,
+  "a": 0.5,
+  "table": [
+   {
+    "shaft": "near-rigid shaft (E x 1e4)",
+    "speed_rad_s": 1.0,
+    "mode": "cylindrical",
+    "hand_rad_s": 123.69931603524564,
+    "ross_rad_s": 123.69899160343377,
+    "error_pct": -0.00026227453980842697
+   },
+   {
+    "shaft": "near-rigid shaft (E x 1e4)",
+    "speed_rad_s": 1.0,
+    "mode": "conical_fwd",
+    "hand_rad_s": 158.19090471365928,
+    "ross_rad_s": 158.190501391018,
+    "error_pct": -0.00025495943778430785
+   },
+   {
+    "shaft": "near-rigid shaft (E x 1e4)",
+    "speed_rad_s": 1.0,
+    "mode": "conical_bwd",
+    "hand_rad_s": 156.3144945093702,
+    "ross_rad_s": 156.31409033010902,
+    "error_pct": -0.00025856799936718744
+   },
+   {
+    "shaft": "near-rigid shaft (E x 1e4)",
+    "speed_rad_s": 269.44359148496017,
+    "mode": "cylindrical",
+    "hand_rad_s": 123.69931603524564,
+    "ross_rad_s": 123.69899070135122,
+    "error_pct": -0.00026300379407651064
+   },
+   {
+    "shaft": "near-rigid shaft (E x 1e4)",
+    "speed_rad_s": 269.44359148496017,
+    "mode": "conical_fwd",
+    "hand_rad_s": 550.5046390222325,
+    "ross_rad_s": 550.5045814293196,
+    "error_pct": -1.0461839694553277e-05
+   },
+   {
+    "shaft": "near-rigid shaft (E x 1e4)",
+    "speed_rad_s": 269.44359148496017,
+    "mode": "conical_bwd",
+    "hand_rad_s": 44.917934479562085,
+    "ross_rad_s": 44.917702464058415,
+    "error_pct": -0.0005165319963085224
+   },
+   {
+    "shaft": "near-rigid shaft (E x 1e4)",
+    "speed_rad_s": 538.8871829699203,
+    "mode": "cylindrical",
+    "hand_rad_s": 123.69931603524564,
+    "ross_rad_s": 123.69899707910957,
+    "error_pct": -0.00025784793828975694
+   },
+   {
+    "shaft": "near-rigid shaft (E x 1e4)",
+    "speed_rad_s": 538.8871829699203,
+    "mode": "conical_fwd",
+    "hand_rad_s": 1035.0632829827493,
+    "ross_rad_s": 1035.0631629784418,
+    "error_pct": -1.1593910198559598e-05
+   },
+   {
+    "shaft": "near-rigid shaft (E x 1e4)",
+    "speed_rad_s": 538.8871829699203,
+    "mode": "conical_bwd",
+    "hand_rad_s": 23.88987389740861,
+    "ross_rad_s": 23.889743663900315,
+    "error_pct": -0.0005451410453383154
+   },
+   {
+    "shaft": "real 4340 shaft",
+    "speed_rad_s": 1.0,
+    "mode": "cylindrical",
+    "hand_rad_s": 123.69931603524564,
+    "ross_rad_s": 120.58402522453605,
+    "error_pct": -2.5184381858845195
+   },
+   {
+    "shaft": "real 4340 shaft",
+    "speed_rad_s": 1.0,
+    "mode": "conical_fwd",
+    "hand_rad_s": 158.19090471365928,
+    "ross_rad_s": 154.29292263620164,
+    "error_pct": -2.4640999964652632
+   },
+   {
+    "shaft": "real 4340 shaft",
+    "speed_rad_s": 1.0,
+    "mode": "conical_bwd",
+    "hand_rad_s": 156.3144945093702,
+    "ross_rad_s": 152.4085106598483,
+    "error_pct": -2.4987982475852655
+   },
+   {
+    "shaft": "real 4340 shaft",
+    "speed_rad_s": 269.44359148496017,
+    "mode": "cylindrical",
+    "hand_rad_s": 123.69931603524564,
+    "ross_rad_s": 120.58402506204467,
+    "error_pct": -2.5184383172444758
+   },
+   {
+    "shaft": "real 4340 shaft",
+    "speed_rad_s": 269.44359148496017,
+    "mode": "conical_fwd",
+    "hand_rad_s": 550.5046390222325,
+    "ross_rad_s": 549.9493427946022,
+    "error_pct": -0.10087039931516717
+   },
+   {
+    "shaft": "real 4340 shaft",
+    "speed_rad_s": 269.44359148496017,
+    "mode": "conical_bwd",
+    "hand_rad_s": 44.917934479562085,
+    "ross_rad_s": 42.71661790665155,
+    "error_pct": -4.9007520012126715
+   },
+   {
+    "shaft": "real 4340 shaft",
+    "speed_rad_s": 538.8871829699203,
+    "mode": "cylindrical",
+    "hand_rad_s": 123.69931603524564,
+    "ross_rad_s": 120.58402457371525,
+    "error_pct": -2.5184387120157914
+   },
+   {
+    "shaft": "real 4340 shaft",
+    "speed_rad_s": 538.8871829699203,
+    "mode": "conical_fwd",
+    "hand_rad_s": 1035.0632829827493,
+    "ross_rad_s": 1033.813562162583,
+    "error_pct": -0.12073859064588577
+   },
+   {
+    "shaft": "real 4340 shaft",
+    "speed_rad_s": 538.8871829699203,
+    "mode": "conical_bwd",
+    "hand_rad_s": 23.88987389740861,
+    "ross_rad_s": 22.64978343424875,
+    "error_pct": -5.190862323029566
+   }
+  ],
+  "backward_conical_critical_hand_rad_s": 92.71819530489816,
+  "forward_conical_critical_hand": "none (Ip > Id)",
+  "cylindrical_critical_hand_rad_s": 123.69931603524564
+ }
+}
