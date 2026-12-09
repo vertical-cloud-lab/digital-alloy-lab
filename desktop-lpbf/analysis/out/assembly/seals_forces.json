@@ -114,6 +114,20 @@
     "corner_bend_strain_pct": 13.0
    },
    {
+    "gland": "plenum_up",
+    "ring": "2-039",
+    "n": 1,
+    "cs": 1.78,
+    "ring_id": 69.57,
+    "kind": "face",
+    "closure": "upper-slot plenum on the back wall (4 x M4)",
+    "dovetail": false,
+    "installed_stretch_pct": 2.0,
+    "install_stretch_pct": 3.4,
+    "method": "2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed",
+    "chamfer_needed": "none (axial face seal)"
+   },
+   {
     "gland": "inlet_plenum",
     "ring": "2-044",
     "n": 1,
@@ -352,6 +366,20 @@
      0.353
     ],
     "roller_force_N": 5.0
+   },
+   {
+    "gland": "lp_adapter",
+    "ring": "2-025",
+    "n": 1,
+    "cs": 1.78,
+    "ring_id": 29.87,
+    "kind": "face",
+    "closure": "LP blanking cap (or the adapter boss) on the lid",
+    "dovetail": false,
+    "installed_stretch_pct": 4.3,
+    "install_stretch_pct": 7.7,
+    "method": "2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed",
+    "chamfer_needed": "none (axial face seal)"
    }
   ],
   "lubricant": {

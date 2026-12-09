@@ -28,6 +28,63 @@ Nothing here has been built or tried on hardware. The numbers come from the mode
 - the chamber change of [chamber-construction.md](chamber-construction.md): a through-frame and a bolted floor plate with a second 3.53 mm cord;
 - for run 2, two items from this note's patch list: the lid gland's R13 corners and the floor port's lead-in.
 
+## Round 12 (2026-12-09): run 17, the design changes from Sterling's answers to decisions.md
+
+de783ac's model has the changes of [decisions.md](decisions.md#what-the-2026-12-09-changes-moved): the LW and BW ports'
+windows, clamps and the LW purge in the default model (item 16), the layer light outside behind the BW window with the
+in-chamber LED bar gone (item 7), the upper inlet slot's 316L plenum on two dowels and four M4, its riser stubs and its
+valve (item 8), the bin's cam brackets with plain holes and M4 x 50 screws up through their legs (item 23), and a lid with
+18 screws (the two at x ±20 sat over the slot).
+
+**The sequence** ([`sequence.py`](analysis/assembly/sequence.py)):
+
+| Step | Run 16 | Run 17 |
+|---|---|---|
+| C05c | Arm A drives the brackets' eight counterbored M4 x 12 with the nutrunner, which touches the bracket (0.0 mm) | Arm A drives eight M4 x 50 up through the legs, heads on the feet, with the screwdriver: 8 of 8, 2.2 mm clear |
+| F11 | Arm A puts the LED bar in with the small-part nozzle | A person: the LW and BW windows on their gaskets and rings, the LW clamp ring and the BW clamp frame, and the purge tube through its fitting (glass on 0.75 mm gaskets wants even, felt clamping; the fitting is threaded and clocked) |
+| F11b | | A person: the layer light on the back wall's outer face (bracket, heat sink, clamp, lens tube, lead) |
+| F15b | | Arm B lays the plenum's 2-039 in its flange groove with the ring caps, PFPE film: 1.68 mm |
+| F15c | | Arm B hangs the plenum, with its O-ring and riser stub, on the back wall's two dowels: 1.68 mm on the way in, the arm 26.7 mm clear; released 9 mm short and pushed home |
+| F15d | | Arm B drives its four M4 x 12: 4 of 4, 2.2 mm clear |
+| F15e | | A person: the valve in sideways between the two riser stubs, its face-seal nuts made up |
+| F31 | Twenty M5 x 25 lid screws | Eighteen |
+| F31b | | A person: the LP port's 2-025 into the lid's face groove and the blanking cap over it |
+
+**Run 17** (2026-12-09, 04:30–05:44 UTC): `run_assembly.py --only=C,F` (4,422 s), the planner only, nothing recorded;
+chapters M and T are run 16's, whose parts didn't change. Joined in sequence order in
+[`results_run17.json`](analysis/out/assembly/results_run17.json); report.py's [`steps.md`](analysis/out/assembly/steps.md)
+and `sequence.json` are from it, and [`round12_run17.json`](analysis/out/assembly/round12_run17.json) has run 16 against
+run 17 (`round7_summary.py`).
+
+| | Run 16 (2026-12-06) | Run 17 |
+|---|---:|---:|
+| Checked steps passed | 112 of 116 | **114 of 117** |
+| Screws driven | 137 of 139 | **140 of 141** |
+| Chapter 3, the module (M) | 26 of 26; 16 of 16 screws | as run 16 (not re-run) |
+| Chapter 4a, the chamber upside down (C) | 25 of 25; 42 of 42 screws | 25 of 25; 42 of 42 screws |
+| Chapter 4b on (F) | 61 of 65; 79 of 81 screws | **63 of 66; 82 of 83 screws** |
+| Steps a person does | 13 | 17 (F11, F11b, F15e and F31b are new) |
+
+- **Every new robot step passes** (C05c, F15b–F15d, above), and no step that passed in run 16 fails.
+- **F18s passes now**: arm A drives the rail screw the carriage covers with the angle nutrunner, 1.9 mm clear (in run 16
+  neither driver found a way: the screwdriver hit the frame). Nothing near that screw changed; the planner seeds its IK
+  from the arm's current pose, and arm A no longer places the LED bar before it. F18 (the rail's three screws while arm B holds it: 2 of 3, as in run 16), F35 (the
+  window's lower O-ring) and F39 (the drawer) fail as before, for the same reasons.
+- **Four more steps for a person.** The windows go on gaskets that want a felt, even clamp, and the purge's fitting is
+  threaded and clocked; the layer light is small parts and a lead outside the chamber; the valve's face-seal nuts are made
+  up between two fixed stubs; and the LP blank's screws, like the windows', are not drawn. `commit.py`'s person minutes and
+  `kit_table.py`'s bench parts don't have them yet.
+- **After the run started**, the layer light bracket's holes moved 3 mm up and the slot's outer step 0.5 mm out (05:00).
+  Neither is in a robot step's path in chapters C or F (the light is the person's F11b), and the plenum's face ring stays a
+  2-039; not re-run.
+- **Seals** (`seals_forces.py`, re-run at 05:45): the plenum's 2-039 sits at +2.0 % installed and +3.4 % while fitting, the
+  LP port's 2-025 at +4.3 % and +7.7 %, both under Parker's 5 % installed; no other gland changed.
+- **Not done in run 17:** no recording, so no table picks, MiR drive check, `rec_check.py` or frame audit; the robot-build
+  video's chapters still show run 15.
+- **To re-run:** `OMP_NUM_THREADS=1 ASM_TAG=_run17 /tmp/venv/bin/python desktop-lpbf/analysis/assembly/run_assembly.py
+  --only=C,F`, join it with run 16's M and T rows in sequence order (as `results_run17.json`'s `note` says), then
+  `ASM_RESULTS=results_run17.json /tmp/venv/bin/python desktop-lpbf/analysis/assembly/report.py`.
+
 ## Round 11 (2026-12-06): run 16, the overflow bin in place of the funnel block and the jar
 
 e4f2088's model has no overflow funnel block, KF-40 port, jar or jar clamp (decisions.md items 9 and 10,
@@ -1293,7 +1350,7 @@ Generated by `report.py` from `run_assembly.py`. Sweep: the part along its inser
 
 ## Seals: every O-ring and cord
 
-Every gland comes from `lpbf_low.GLANDS` after `build()`, plus the lid cord. `seals_forces.py` computes the numbers and writes them to [`out/assembly/seals_forces.json`](analysis/out/assembly/seals_forces.json). Re-run on e4f2088's model (2026-12-06): the overflow bin's 2-047 replaces the funnel block's 2-042 (+2.0 % installed, +3.2 % while fitting), and nothing else changed.
+Every gland comes from `lpbf_low.GLANDS` after `build()`, plus the lid cord. `seals_forces.py` computes the numbers and writes them to [`out/assembly/seals_forces.json`](analysis/out/assembly/seals_forces.json). Re-run on e4f2088's model (2026-12-06): the overflow bin's 2-047 replaces the funnel block's 2-042 (+2.0 % installed, +3.2 % while fitting), and nothing else changed. Re-run on the 2026-12-09 model: two new glands, the upper-slot plenum's 2-039 (+2.0 % installed, +3.4 % while fitting) and the LP port's 2-025 under its blanking cap (+4.3 %, +7.7 %); nothing else changed.
 
 | Gland | Ring | Installed stretch | Most stretch while fitting | How the cell fits it | Lead-in it needs |
 |---|---|---|---|---|---|
@@ -1305,6 +1362,7 @@ Every gland comes from `lpbf_low.GLANDS` after `build()`, plus the lid cord. `se
 | floor | 3.53 mm cord (vulcanized splice) | cord (no stretch); a moulded 2-277 would be +1.73 % (+1.16 to +2.31 % over tolerance) | corners R11.5: 13 % bending strain (Parker: R >= 10.6) | floor plate face up on Fixture P: cord laid in by arm B, rolled home by arm A's 3.2 mm wheel; nothing above the plate yet, so the roller has the whole gland to itself | none (axial face seal) |
 | inlet_plenum | 2-044 | +2.0 % | +3.1 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
 | outlet_plenum | 2-044 | +2.0 % | +3.1 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
+| plenum_up | 2-039 | +2.0 % | +3.4 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
 | vacuum_port | 2-024 | +2.5 % | +6.0 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
 | fibre_heads x 2 | 2-010 | +2.1 % | +18.6 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
 | recoater_feedthrough | 2-024 | +2.5 % | +6.0 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
@@ -1317,6 +1375,7 @@ Every gland comes from `lpbf_low.GLANDS` after `build()`, plus the lid cord. `se
 | roller_feedthrough | 2-012 | +2.7 % | +13.5 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
 | reservoir_lid_M | 2-030 | +2.0 % | +4.4 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
 | camera_adapter | 2-030 | +2.4 % | +4.9 % | 2F-85 pin caps open inside the ring, lay it in the groove; PFPE film if the groove faces down when closed | none (axial face seal) |
+| lp_adapter | 2-025 | +4.3 % | +7.7 % | a person lays it in the lid's face groove under the LP blanking cap (F31b) | none (axial face seal) |
 | sae4_ports x 4 | 3-904 | on the fitting | - | comes fitted on the transducer and relief valve; turned in with the part | SAE J1926 port's 12 deg chamfer (part of the port standard) |
 | door | cord |  | ; through a 1.71 mm lip: 3.8-7.7 % lateral squeeze, 0.116-0.353 N/mm | cord: vulcanized ring rolled into the half-dovetail (roller_n), arm B tensioning the free loop | none (axial face seal) |
 

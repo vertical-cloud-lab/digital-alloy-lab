@@ -1065,7 +1065,7 @@
    "why": "",
    "parts": [
     "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-    "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+    "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
     "Inlet-plenum helical inserts, M4 x 6 18-8, in the back wall (7 x McMaster 91732A656)",
     "Vacuum-port adapter helical inserts, M5 x 7.5 18-8, in the right wall (4 x McMaster 91732A261)",
     "Bearing-cap helical inserts, M4 x 6 18-8, in the right wall (4 x McMaster 91732A656)"
@@ -2367,7 +2367,7 @@
   },
   {
    "id": "C05c",
-   "label": "Eight counterbored M4 x 12 bin-bracket screws into the floor's inserts",
+   "label": "Eight M4 x 50 bin-bracket screws up through the brackets' legs into the floor's inserts, heads on the feet (decisions.md item 23)",
    "do": "screws",
    "arm": "A",
    "holder": null,
@@ -2378,78 +2378,78 @@
    },
    "min_gap_mm": null,
    "gap_with": null,
-   "arm_clearance_mm": 0.0,
-   "arm_clearance_with": "nutrunner to Overflow bin cam brackets (4 x 6061: a 9 mm leg un",
+   "arm_clearance_mm": 2.2,
+   "arm_clearance_with": "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un",
    "why": "",
    "joint": "bin_brackets",
    "pn": null,
    "driver": [
-    "nutrunner"
+    "screwdriver"
    ],
    "torque_Nm": 2.2,
    "per_screw": [
     {
-     "screw": "Overflow-bin bracket screws, M4 x 12 316, counterbored #1",
+     "screw": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot #1",
      "ok": true,
      "clearance": [
-      0.0,
-      "nutrunner to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      2.2,
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
      ]
     },
     {
-     "screw": "Overflow-bin bracket screws, M4 x 12 316, counterbored #2",
+     "screw": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot #2",
      "ok": true,
      "clearance": [
-      0.0,
-      "nutrunner to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      2.2,
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
      ]
     },
     {
-     "screw": "Overflow-bin bracket screws, M4 x 12 316, counterbored #3",
+     "screw": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot #3",
      "ok": true,
      "clearance": [
-      0.0,
-      "nutrunner to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      2.2,
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
      ]
     },
     {
-     "screw": "Overflow-bin bracket screws, M4 x 12 316, counterbored #4",
+     "screw": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot #4",
      "ok": true,
      "clearance": [
-      0.0,
-      "nutrunner to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      2.2,
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
      ]
     },
     {
-     "screw": "Overflow-bin bracket screws, M4 x 12 316, counterbored #5",
+     "screw": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot #5",
      "ok": true,
      "clearance": [
-      0.0,
-      "nutrunner to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      2.2,
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
      ]
     },
     {
-     "screw": "Overflow-bin bracket screws, M4 x 12 316, counterbored #6",
+     "screw": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot #6",
      "ok": true,
      "clearance": [
-      0.0,
-      "nutrunner to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      2.2,
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
      ]
     },
     {
-     "screw": "Overflow-bin bracket screws, M4 x 12 316, counterbored #7",
+     "screw": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot #7",
      "ok": true,
      "clearance": [
-      0.0,
-      "nutrunner to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      2.2,
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
      ]
     },
     {
-     "screw": "Overflow-bin bracket screws, M4 x 12 316, counterbored #8",
+     "screw": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot #8",
      "ok": true,
      "clearance": [
-      0.0,
-      "nutrunner to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      2.2,
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
      ]
     }
    ]
@@ -4227,38 +4227,6 @@
    "who": "person"
   },
   {
-   "id": "F11",
-   "label": "LED bar (small-part vacuum nozzle on its top face)",
-   "do": "place",
-   "arm": "A",
-   "holder": null,
-   "tool": "nozzle",
-   "status": {
-    "sweep": "PASS",
-    "arm": "PASS"
-   },
-   "min_gap_mm": 6.0,
-   "gap_with": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "arm_clearance_mm": 6.0,
-   "arm_clearance_with": "held:F11:Layer-light LED bar to Process chamber body (6061-T6 through-frame from 5",
-   "why": "",
-   "parts": [
-    "Layer-light LED bar (on the lid's underside, along the right wall)"
-   ],
-   "waypoints": [
-    [
-     0.0,
-     0.0,
-     300.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0
-    ]
-   ]
-  },
-  {
    "id": "F10a",
    "label": "Wall liner, back lower left, in through the door opening and onto its wall (liner wand: two \u00d815 suction cups on its face)",
    "do": "place",
@@ -4269,13 +4237,13 @@
     "sweep": "PASS",
     "arm": "PASS"
    },
-   "min_gap_mm": 0.36,
+   "min_gap_mm": 0.4,
    "gap_with": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "arm_clearance_mm": 0.1,
    "arm_clearance_with": "held:F10a:Lift-out wall liner, back lowe to Process chamber body (6061-T6 through-frame from 5",
    "why": "",
    "parts": [
-    "Lift-out wall liner, back lower left (0.5 mm 316L, behind the ball screw, spring clips)"
+    "Lift-out wall liner, back lower left (starts at x -90.8, clear of the BW opening; 0.5 mm 316L, behind the ball screw, spring clips)"
    ],
    "waypoints": [
     [
@@ -4316,7 +4284,7 @@
     "sweep": "PASS",
     "arm": "PASS"
    },
-   "min_gap_mm": 0.36,
+   "min_gap_mm": 0.38,
    "gap_with": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "arm_clearance_mm": 0.1,
    "arm_clearance_with": "held:F10b:Lift-out wall liner, back uppe to Process chamber body (6061-T6 through-frame from 5",
@@ -4553,6 +4521,42 @@
    ]
   },
   {
+   "id": "F11",
+   "label": "Ports: the LW and BW windows, each on its gasket and flat ring in its seat, the LW clamp ring and the BW clamp frame screwed over them; the LW purge fitting threaded into its SAE-4 port, its stop bracket clocked, the tube (sleeve and valve on it) slid in through the fitting, the wall and the left liner's hole, the lever on its pin",
+   "do": "note",
+   "arm": null,
+   "holder": null,
+   "tool": null,
+   "status": {
+    "sweep": "-",
+    "arm": "-"
+   },
+   "min_gap_mm": null,
+   "gap_with": null,
+   "arm_clearance_mm": null,
+   "arm_clearance_with": null,
+   "why": "Glass on 0.75 mm gaskets wants even, felt clamping, and the purge is threaded, clocked and slid through an O-ring seal; the windows' seven M4 screws are not drawn (decisions.md item 16, 2026-12-09)",
+   "who": "person"
+  },
+  {
+   "id": "F11b",
+   "label": "Layer light behind the BW window: its bracket on the back wall's outer face (2 x M4), the heat sink with its LED and tube clamped under the bracket's arm, its lead to the driver",
+   "do": "note",
+   "arm": null,
+   "holder": null,
+   "tool": null,
+   "status": {
+    "sweep": "-",
+    "arm": "-"
+   },
+   "min_gap_mm": null,
+   "gap_with": null,
+   "arm_clearance_mm": null,
+   "arm_clearance_with": null,
+   "why": "Small parts and a lead, outside the chamber (decisions.md item 7, 2026-12-09); its screws are not drawn",
+   "who": "person"
+  },
+  {
    "id": "F12",
    "label": "Through-beam fibre heads with their 2-010 O-rings, threaded into the side walls from outside",
    "do": "note",
@@ -4621,6 +4625,7 @@
    "why": "",
    "parts": [
     "Cross-flow inlet plenum + nozzle (316L, bolted flange)",
+    "Upper-slot riser, lower stub (1/2 in. x 0.035 in. 316 tube, welded into the inlet plenum's top, a face-seal gland on its end; comes with it)",
     "Inlet plenum O-ring (FKM 75A 2-044, face seal on the back wall)",
     "Inlet plenum port (KF-25)"
    ],
@@ -4717,6 +4722,148 @@
      ]
     }
    ]
+  },
+  {
+   "id": "F15b",
+   "label": "Upper-slot plenum O-ring into the plenum's flange groove, PFPE film",
+   "do": "seal",
+   "arm": "B",
+   "holder": null,
+   "tool": "gripper+caps",
+   "status": {
+    "sweep": "PASS",
+    "arm": "-"
+   },
+   "min_gap_mm": 1.68,
+   "gap_with": "Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)",
+   "arm_clearance_mm": null,
+   "arm_clearance_with": null,
+   "why": "",
+   "parts": [
+    "Upper-slot plenum O-ring (FKM 75A 2-039, face seal on the back wall)"
+   ],
+   "waypoints": [
+    [
+     0.0,
+     -60.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "seal_method": "ring placed into its groove by the 2F-85 with pin caps (internal 2-point grip), then rolled down"
+  },
+  {
+   "id": "F15c",
+   "label": "Upper-slot plenum with its O-ring and its riser stub onto the back wall's two dowels by arm B (it hangs there on its own)",
+   "do": "place",
+   "arm": "B",
+   "holder": null,
+   "tool": "gripper",
+   "status": {
+    "sweep": "PASS",
+    "arm": "PASS"
+   },
+   "min_gap_mm": 1.68,
+   "gap_with": "Upper-slot plenum O-ring (FKM 75A 2-039, face seal on the back wall)",
+   "arm_clearance_mm": 26.7,
+   "arm_clearance_with": "right_finger_tip to Upper-slot riser, lower stub (1/2 in. x 0.035 in. ",
+   "why": "released 9 mm short and pushed home with the closed fingers",
+   "parts": [
+    "Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)",
+    "Upper-slot plenum O-ring (FKM 75A 2-039, face seal on the back wall)",
+    "Upper-slot riser, upper stub (1/2 in. x 0.035 in. 316 tube, welded into the upper-slot plenum's floor, a face-seal gland on its end; comes with it)"
+   ],
+   "waypoints": [
+    [
+     0.0,
+     180.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "F15d",
+   "label": "Four M4 x 12 upper-slot plenum screws into the back wall",
+   "do": "screws",
+   "arm": "B",
+   "holder": null,
+   "tool": "screwdriver",
+   "status": {
+    "sweep": "PASS",
+    "arm": "PASS"
+   },
+   "min_gap_mm": null,
+   "gap_with": null,
+   "arm_clearance_mm": 2.2,
+   "arm_clearance_with": "screwdriver to Upper-slot plenum (316L, bolted flange; FKM face O",
+   "why": "",
+   "joint": "plenum_up",
+   "pn": null,
+   "driver": [
+    "screwdriver"
+   ],
+   "torque_Nm": 2.2,
+   "per_screw": [
+    {
+     "screw": "Upper-slot plenum screws, M4 x 12 316 #1",
+     "ok": true,
+     "clearance": [
+      2.2,
+      "screwdriver to Upper-slot plenum (316L, bolted flange; FKM face O"
+     ]
+    },
+    {
+     "screw": "Upper-slot plenum screws, M4 x 12 316 #2",
+     "ok": true,
+     "clearance": [
+      2.2,
+      "screwdriver to Upper-slot plenum (316L, bolted flange; FKM face O"
+     ]
+    },
+    {
+     "screw": "Upper-slot plenum screws, M4 x 12 316 #3",
+     "ok": true,
+     "clearance": [
+      2.2,
+      "screwdriver to Upper-slot plenum (316L, bolted flange; FKM face O"
+     ]
+    },
+    {
+     "screw": "Upper-slot plenum screws, M4 x 12 316 #4",
+     "ok": true,
+     "clearance": [
+      2.2,
+      "screwdriver to Upper-slot plenum (316L, bolted flange; FKM face O"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F15e",
+   "label": "Upper-slot throttling valve in sideways between the two riser stubs, its face-seal nuts made up; set and locked at commissioning",
+   "do": "note",
+   "arm": null,
+   "holder": null,
+   "tool": null,
+   "status": {
+    "sweep": "-",
+    "arm": "-"
+   },
+   "min_gap_mm": null,
+   "gap_with": null,
+   "arm_clearance_mm": null,
+   "arm_clearance_with": null,
+   "why": "Two face-seal nuts made up by hand between two fixed stubs (decisions.md item 8)",
+   "who": "person"
   },
   {
    "id": "F16",
@@ -4824,7 +4971,7 @@
    "gap_with": "Lift-out wall liner, back upper left (0.5 mm 316L, behind the ball screw, spring clips)",
    "arm_clearance_mm": null,
    "arm_clearance_with": null,
-   "why": "released 24 mm short and pushed home with the closed fingers; held-part screws: d thro: screwdriver: A/upper_arm hits Fixture B (open stand); also no way with nutrunner, nutrunne; screws after the slide: d thro: screwdriver: A/tool/screwdriver hits Process chamber body (6061-T6 through-frame from 5.5 ",
+   "why": "released 24 mm short and pushed home with the closed fingers; held-part screws: d thro: screwdriver: A/upper_arm hits Fixture B (open stand); also no way with nutrunner, nutrunne",
    "parts": [
     "Recoater guide rail (15 mm, 260 mm)",
     "Recoater carriage (15 mm rail)",
@@ -5317,7 +5464,7 @@
   },
   {
    "id": "F31",
-   "label": "Twenty M5 x 25 lid screws, star pattern",
+   "label": "Eighteen M5 x 25 lid screws, star pattern (twenty until the upper slot took the two at x +/-20 on the back edge)",
    "do": "screws",
    "arm": "A",
    "holder": null,
@@ -5403,6 +5550,14 @@
      ]
     },
     {
+     "screw": "Lid screws, M5 x 25 316 socket head #10",
+     "ok": true,
+     "clearance": [
+      2.6,
+      "screwdriver to Chamber lid (6061-T6, 16 mm, cover-slide drawer sl"
+     ]
+    },
+    {
      "screw": "Lid screws, M5 x 25 316 socket head #11",
      "ok": true,
      "clearance": [
@@ -5435,14 +5590,6 @@
      ]
     },
     {
-     "screw": "Lid screws, M5 x 25 316 socket head #15",
-     "ok": true,
-     "clearance": [
-      2.6,
-      "screwdriver to Chamber lid (6061-T6, 16 mm, cover-slide drawer sl"
-     ]
-    },
-    {
      "screw": "Lid screws, M5 x 25 316 socket head #16",
      "ok": true,
      "clearance": [
@@ -5465,24 +5612,26 @@
       2.6,
       "screwdriver to Chamber lid (6061-T6, 16 mm, cover-slide drawer sl"
      ]
-    },
-    {
-     "screw": "Lid screws, M5 x 25 316 socket head #19",
-     "ok": true,
-     "clearance": [
-      2.6,
-      "screwdriver to Chamber lid (6061-T6, 16 mm, cover-slide drawer sl"
-     ]
-    },
-    {
-     "screw": "Lid screws, M5 x 25 316 socket head #20",
-     "ok": true,
-     "clearance": [
-      2.6,
-      "screwdriver to Chamber lid (6061-T6, 16 mm, cover-slide drawer sl"
-     ]
     }
    ]
+  },
+  {
+   "id": "F31b",
+   "label": "LP port: its 2-025 into the lid's face groove and the blanking cap over it (4 x M4, not drawn)",
+   "do": "note",
+   "arm": null,
+   "holder": null,
+   "tool": null,
+   "status": {
+    "sweep": "-",
+    "arm": "-"
+   },
+   "min_gap_mm": null,
+   "gap_with": null,
+   "arm_clearance_mm": null,
+   "arm_clearance_with": null,
+   "why": "The steep camera's boss replaces the cap when step 5 is bought (decisions.md item 16, 2026-12-09)",
+   "who": "person"
   },
   {
    "id": "F32",
@@ -5872,7 +6021,7 @@
    "gap_with": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "arm_clearance_mm": null,
    "arm_clearance_with": null,
-   "why": "arm A: A/gr/left_finger_tip hits Lid screws, M5 x 25 316 socket head #9; pushed home instead, but no clear way to close the fingers behind it (backing off: A/gr/left_finger_tip hits released part (3.0 mm deep)) at 198 mm along the insertion",
+   "why": "arm A: A/gr/left_finger_tip hits Lid screws, M5 x 25 316 socket head #8; pushed home instead, but no clear way to close the fingers behind it (backing off: A/gr/left_finger_tip hits released part (3.0 mm deep)) at 198 mm along the insertion",
    "parts": [
     "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
     "Cover slide (\u00d850 x 2 mm fused silica, 1064 nm V-coat, Edmund 36-299; consumable)",
@@ -6296,7 +6445,7 @@
    "min_gap_mm": 0.3,
    "gap_with": "Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)",
    "arm_clearance_mm": 0.2,
-   "arm_clearance_with": "held:F45f:Side reservoir port to Lid screws, M5 x 25 316 socket head #18",
+   "arm_clearance_with": "held:F45f:Side reservoir port to Lid screws, M5 x 25 316 socket head #16",
    "why": "released 39 mm short and pushed home with the closed fingers",
    "parts": [
     "Side reservoir port (KF-16 flange machined in the 6061 base, blanked; reserved for a >= 500 cm3 reservoir beside the chamber with an auger)"
