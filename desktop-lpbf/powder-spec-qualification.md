@@ -1,4 +1,4 @@
-# Powder specification for the desktop LPBF: size distribution, the lower cut, and what each lot records
+# What qualification asks of our powder: the size distribution, the lower cut, and what each lot records
 
 For [issue #337](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/337), a deeper pass on item 4 of Sterling's
 2026-12-09 comment on [PR #266](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266) and on
@@ -6,6 +6,15 @@ For [issue #337](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/
 themselves where they are public, an Edison literature review ([`edison/powder-spec-psd/`](edison/powder-spec-psd/answer.md))
 and a manual search. Nothing here has been bought, measured on our aluminum powder, or reviewed by BYU EHS; prices are
 public list prices read on 2026-12-09 or marked estimates, and totals are rounded to the nearest $500.
+
+D5's first pass on PR #266 wrote its own [`powder-spec.md`](powder-spec.md) at the same time (`fafdc9d`). This file is the
+deeper pass that issue #337 asked for, kept under its own name so as not to edit D5's. The two give the same answer,
+cut and limits. This one adds:
+- the standards and suppliers, each with its read status;
+- the dust hazard;
+- the lot record, with checks on each run and their cost.
+
+D5's re-runs the spreading numbers on 20–63 µm. §10 lists where they differ.
 
 ## 1. The answer
 
@@ -18,27 +27,33 @@ public list prices read on 2026-12-09 or marked estimates, and totals are rounde
   process is approved, "changes are prohibited without formal reevaluation and approval". Reused powder must still meet
   the original specification, and virgin powder may not be added to bring it back.
 - **The defense and aerospace documents we could read say the same in general terms.** These are NAVSEA's 2018 AM letter,
-  the Air Force's AM bulletin EZ-SB-19-01, the America Makes/NIAR operational-qualification guidance (AFRL-2025-1254) and
-  NCAMP-DRAM's LPBF specifications. The size distribution goes into the approved powder specification and is then frozen:
+  the Air Force's AM bulletin EZ-SB-19-01, the America Makes/NIAR operational-qualification guidance (AFRL-2025-1254),
+  NCAMP-DRAM's LPBF specifications, the FAA's AC 33.15-3 for engine parts ("particle size distribution (including size
+  limits)") and ESA's ECSS-Q-ST-70-80C. The size distribution goes into the approved powder specification and is then
+  frozen:
   - powder bought to a different specification means a full requalification of the machine;
   - a new vendor to the same specification means a partial one;
   - a new heat needs only verification.
-- **None of them sets the number or the method.** No standard read here says 20 µm rather than 15 µm, or says the fines
-  must be taken out by a classifier rather than avoided by the atomizer. SAE's size-class document AMS7025 and its
-  aluminum powder specifications (AMS7018 for AlSi10Mg, AMS7033 for the A20X-type alloy) may carry numbers. They are
-  paywalled and were not seen. §2 lists what was read in full and what only as a scope page.
+- **Only SAE's AlSi10Mg powder specification names a cut, and none of them gives its tolerance or method.** AMS7018's
+  scope lists Class A as "20-63 μm, maximum oxygen concentration of 0.10% (1,000 ppm)". It sits beside Classes B
+  (15–53 µm), C (10–90 µm) and D (20–90 µm). How much of a Class A lot may lie outside 20–63 µm, and how that is measured,
+  is in AMS7018's paywalled body and in SAE's size-class document AMS7025. Neither was seen. No document read says the
+  fines must be taken out by a classifier rather than avoided by the atomizer. §2 lists what was read in full and what
+  only as a scope page.
 - **In industry the fines come out where the powder is made,** in the gas atomizer's cyclones and air classifiers (§5).
   Supplier datasheets name only sieving. NASA Glenn's 2023 short course on feedstock calls removing fines with a
   635-mesh (20 µm) sieve "borderline impossible" and says air-based separation does it better.
 
 **What our specification says** (§7 gives it row by row, in NASA-STD-6030 Table 9's order):
 
-- **Cut: 20–63 µm.** The decided cut stands. It is the commonest aluminum LPBF cut (§3) and suits 30–60 µm layers, and
-  nothing found argues for another.
+- **Cut: 20–63 µm.** The decided cut stands. It is AMS7018's Class A and the commonest aluminum LPBF cut (§3). It suits
+  30–60 µm layers, and nothing found argues for another.
+- **Limits: at most 5 wt % above 63 µm and at most 5 vol % below 20 µm.** Höganäs publishes these for its 20–63 µm grade,
+  and D5's first pass chose the same. Oxygen is at most 0.10 %, as in AMS7018 Class A.
 - **How each limit is checked.** The 63 µm top is a sieve (No. 230) and is checked by sieve analysis. The 20 µm bottom
-  is a laser-diffraction limit on each lot, because sieve analysis (ASTM B214, ISO 4497) stops at 45 µm.
-- **The limits are provisional** until three lots have been measured (§7, row d). They are then frozen, as NASA-STD-6030
-  Table 18 asks of design data from 3 to 5 lots.
+  is checked by laser diffraction on every run and lot, because sieve analysis (ASTM B214, ISO 4497) stops at 45 µm.
+- **The limits are provisional** until three lots have been measured (§7, row d). Then D10, D50 and D90 windows are set
+  from those lots and frozen, as NASA-STD-6030 Table 18 asks of design data from 3 to 5 lots.
 
 **How our atomizer's powder gets its lower cut.** It doesn't need a fines-removal step, so the cut is a measurement, not a
 sieve:
@@ -64,10 +79,15 @@ sieve:
 
 **What each lot is checked for, and the cost** (§8):
 
-- **In the lab:** the mass of every fraction, Hall or Carney flow, apparent and tap density, and the powder's exposure
-  history.
-- **Sent out:** laser-diffraction size, O and H by inert-gas fusion, and chemistry by ICP-OES, plus SEM at BYU's
-  microscopy facility. Qualification lots add N and the full certificate.
+- **Each atomizer run, before it is blended:** the mass of every fraction in the lab, plus laser-diffraction size and
+  O and H by inert-gas fusion, sent out. These use about 5 g.
+- **Each lot:**
+  - in the lab: Hall or Carney flow, and apparent and tap density, none of which uses up powder;
+  - sent out: chemistry by ICP-OES;
+  - SEM at BYU's microscopy facility;
+  - the exposure history.
+
+  Qualification lots add N and the full certificate.
 - **Cost:** about **$500 a lot** when lots go out in batches, and **$1,000** for a lot sent alone (order minimums).
   The lab's own flow and density kit is about **$5,000** once (range $4,000–6,000). Laser diffraction in-house (about
   $15,000 used) pays for itself only after roughly 40–150 lots.
@@ -146,7 +166,12 @@ document quotes them. Read status is in the table of §2.4 and in the sources li
 - **SAE aluminum powder specifications** exist for AlSi10Mg (**AMS7018**, 2020), the A20X-type 4.6Cu-3.4Ti-1.4B-0.75Ag-0.27Mg
   (**AMS7033**, 2021), 7.0Si-0.55Mg-0.12Ti (**AMS7020**, 2021, the F357 family) and Aheadd CP1 (**AMS7074**, 2025), with
   **AMS7030** (2024) for AlSi10Mg LPBF parts. No SAE specification for an Al-Mg-Sc-Zr (Scalmalloy-type) powder was found.
-  Their size clauses were not seen.
+  Their size clauses were not seen, except AMS7018's classes, which its scope (in Standard Norge's catalog) lists:
+  - Class A "20-63 μm, maximum oxygen concentration of 0.10% (1,000 ppm)";
+  - Class B 15–53 µm and Class C 10–90 µm, both at 0.15 % oxygen;
+  - Class D 20–90 µm at 0.10 %.
+
+  A class's tolerance and its method are in the body.
 - **SAE AMS7003 / AMS7003A** (the LPBF process) asks for a powder-management process control document (§3.1.6, per the
   OQ guidance) and a moisture and contamination control plan (§3.1.7). The guidance lists what goes in it: incoming
   inspection, storage "Environmental control/monitoring (humidity, temperature)", "Labeling (lot, powder type, uses)", a
@@ -203,8 +228,24 @@ document quotes them. Read status is in the table of §2.4 and in the sources li
     "Air-based techniques (e.g. cyclone separation) can remove fines more efficiently";
   - "Specification of fines (d10) is based on weight/volume";
   - the share of an atomizer's output in the LPBF range "is proprietary, but often <50%".
-- **Not covered:** the FAA, MMPDS (only its 2026 highlights, which have no powder bed aluminum), CMH-17 (polymers), and
-  Airbus's and Boeing's internal specifications (not public).
+- **The FAA.** AC 33.15-3 (2023), on powder bed fusion for aircraft engine parts; §8.1 read in full. "The key
+  characteristics of the powder, such as powder chemistry, particle shape, particle size distribution (including size
+  limits), cleanliness, and powder flow characteristics should be identified and defined in the feedstock specification
+  along with acceptance testing requirements. The feedstock specification should also identify the powder production
+  method." Reused powder must still conform to the feedstock specification. The applicant sets the reuse limits ("number
+  of build cycles, number of build hours, hours in the machine, and powder oxygen level") and shows that parts still meet
+  their requirements at the limit.
+- **ESA.** ECSS-Q-ST-70-80C (2021), on metal powder bed fusion for space; clause 13 read in full.
+  - Every powder is tested for chemistry (light elements included), size distribution, apparent and tapped density, and
+    flow.
+  - The procurement specification sets limits on each of these, and the certificate gives the measured values.
+  - Its notes name the methods: B214 or ISO 4497, B822 or ISO 13320, and ISO 13322 for size; ASTM E3061 for aluminum
+    chemistry. They also warn that aluminum powders pick up moisture, which can be measured by Karl Fischer titration or
+    thermogravimetry.
+  - Powder lots may not be mixed for its class 1.1, 1.2 and 2 parts, though batches within a lot may.
+  - Recycled powder is allowed once it has been validated.
+- **Not covered:** MMPDS (only its 2026 highlights, which have no powder bed aluminum), CMH-17 (polymers), and Airbus's
+  and Boeing's internal specifications (not public).
 
 ### 2.4 Summary
 
@@ -215,7 +256,8 @@ document quotes them. Read status is in the table of §2.4 and in the sources li
 | NASA-STD-6033 (2021, revalidated 2026) | no size limits | follows 6030 | – | traceability, storage and handling, one lot in a machine of ≤ 0.05 m³, one material per machine, cleanout | **full** (§4.3) |
 | SAE AMS7002 / 7002A | not seen | left to the alloy's AMS powder specification | not seen | per the OQ guidance: chemistry, production method, size, morphology, lot definition; optional moisture, flow, densities, porosity | scope page + secondary |
 | SAE AMS7025 (size classes) | possibly (undersize per class); not seen | size classes | not seen | – | scope page |
-| SAE AMS7018, 7033, 7020, 7074 (aluminum powders) | not seen | not seen | not seen | not seen | scope pages |
+| SAE AMS7018 (AlSi10Mg powder) | the classes are size ranges; their tolerance not seen | Class A 20–63 µm with O ≤ 0.10 %; B 15–53, C 10–90, D 20–90 µm | not seen | not seen | scope (Standard Norge) |
+| SAE AMS7033, 7020, 7074 (other aluminum powders) | not seen | not seen | not seen | not seen | scope pages |
 | SAE AMS7003 / 7003A, AMS7031, AMS7032, ARP7044 | no | powder-management PCD; reused powder meets the virgin specification; a different powder specification means a full OQ | – | incoming inspection, storage humidity and temperature, labels, lot control, reuse count and definition of a use, sieve inspection | scope pages + secondary |
 | ASTM F3049 | no (guide) | points to methods | B214, B822 and others | – | scope page |
 | ISO/ASTM 52907 (= F3382) | not seen (§4.4) | §4.4 | ISO 13320, 4497, 13322 | traceability, sampling, chemistry, densities, morphology, flow, contamination, packaging and storage, used powder, example certificate | partial (official preview) |
@@ -225,6 +267,8 @@ document quotes them. Read status is in the table of §2.4 and in the sources li
 | NAVSEA 2018 letter, NAVSUP 2025 | no | in the TDP; process control documents fixed after qualification | – | chemistry, size distribution, morphology, rheology; approved reuse | full |
 | USAF EZ-SB-19-01 | no | specification, acceptance testing and reuse limits approved by the procuring agency | – | source and lot, reuse | full |
 | NCAMP-DRAM ND-ME 001 / 004, appendix | no | in the powder specification; process fixed after approval | – | powder lot traceability, number of lots, reuse number; OQ at maximum reuse | full |
+| FAA AC 33.15-3 (2023, engine parts) | "size limits" required; no number | feedstock specification, with acceptance tests and the production method | – | chemistry, shape, cleanliness, flow; reuse limits by cycles, hours or oxygen | full (§8.1) |
+| ESA ECSS-Q-ST-70-80C (2021) | limits required; no number | procurement specification; measured values on the certificate | B214 / ISO 4497, B822 / ISO 13320, ISO 13322 | chemistry with light elements, apparent and tapped density, flow; moisture advised; no mixing of lots for class 1.1–2 parts | full (clause 13) |
 | America Makes/NIAR OQ guidance (AFRL-2025-1254) | no | in the powder specification; a different specification means a full OQ | – | as AMS7002 / 7003 above | full |
 | NASA Glenn short course (2023) | practice: fines limited through d10 | mesh cut or d values | ASTM B822 | – | full |
 
@@ -266,7 +310,7 @@ sub-20-µm particles improves operational safety".
 
 What the sheets show:
 
-- **20–63 µm is the default** for aluminum, which is why decisions.md item 18 chose it.
+- **20–63 µm is the default** for aluminum, and AMS7018's Class A, which is why decisions.md item 18 chose it.
 - **Only two publish a percentage limit on fines.** Carpenter allows ≤ 10 vol % below 20 µm by laser diffraction, and
   Höganäs max 5 % under size by sieve. ECKART and Gränges bound the fines through a D10 window instead (23–30 and
   26–32 µm). PR 175 found that commercial AlSi10Mg that prints well has about 10 % of its mass below 18–27 µm.
@@ -304,8 +348,8 @@ reason:
   - O = (6 / ρd) × t × ρ_oxide × 48/102, taking ρ = 2.67 g/cm³ for the alloy and 3.05 g/cm³ for the film;
   - a 10 µm sphere then carries about 3.6 times the oxide of a 36 µm one (about 970 against 270 ppm O for a 3 nm film).
 
-  But in the log-normal powder that [`powder-spreading.md`](powder-spreading.md) assumes (D50 36 µm, σ_ln 0.36, sieved
-  15–63 µm), the particles below 20 µm are only 4.7 % of the mass and 8.7 % of the surface. Removing them lowers the bulk
+  But in the log-normal powder that [`powder-spreading.md`](powder-spreading.md) assumed before the cut was decided (D50
+  36 µm, σ_ln 0.36, sieved 15–63 µm), the particles below 20 µm are only 4.7 % of the mass and 8.7 % of the surface. Removing them lowers the bulk
   oxygen by only about 4 % (293 to 281 ppm at a 3 nm film). Oxygen picked up in the machine matters more than the fines'
   own film; that pickup comes from spatter with 50–125 nm oxide scales and from condensate.
 - **Spatter and entrainment.** Light particles are the first to be lifted by the gas flow and the vapor jet. This widens
@@ -442,29 +486,34 @@ aluminum alloy have been measured. Then they are frozen as revision A (6030 Tabl
 |---|---|---|
 | a. Producer's quality system | Ours: the lab's written procedures (this file, [`modules.md`](modules.md) §3.1 and the atomizer's run sheet) stand in for AS9100. A program that buys parts from us would have to accept them, as 6030 allows "an equivalent" its cognizant engineering organization (CEO) approves. Bought: a supplier under AS9100 or ISO 9001, with its certificate | the procedures' revision, on the lot record |
 | b. Method of manufacture | Ours: ultrasonic atomization (AMAZEMET rePOWDER) in argon; plate metal and frequency, power, melt route, superheat and charge recorded. Then sieved in the glovebox's argon through No. 60 (250 µm) and No. 230 (63 µm), **with no step for the fines**. Changing any of these (another plate frequency, adding a fines step, another sieve) is a new revision of the specification. Bought: gas atomization and the supplier's classification, as its certificate states | run log; certificate |
-| c. Chemistry | The alloy's composition limits: F3318 / AMS7018 for AlSi10Mg; for our own alloys, the target and tolerance set when the alloy is chosen. Pickups such as Fe and the plate's metal reported. **O ≤ 0.10 wt %** in virgin powder (P). **H reported for every lot**, no limit yet. N for qualification lots | ICP-OES; O, N and H by inert-gas fusion. ASTM E2792 covers H in aluminum alloys, not powders; the roadmap's gap PM14 |
-| **d. Size** | **Top: ≤ 10 wt % above 63 µm. Bottom: ≤ 10 vol % below 20 µm.** D10, D50, D90 and the % below 10 µm reported for every lot. After three lots, windows for D10, D50 and D90 are set from them and frozen (P). For our powder, **> 2 vol % below 20 µm or > 5 wt % above 63 µm opens an investigation of the run**, even though the lot may still pass. For one alloy volume and mass fractions are equal, so a volume limit meets 6030's "weight percent" | top by sieve analysis, ASTM B214, on a No. 230 sieve. The rest by laser diffraction, ASTM B822 / ISO 13320, dry, with the instrument, dispersion pressure and optical model fixed and recorded. Samples split per ASTM B215 / ISO 3954 |
+| c. Chemistry | The alloy's composition limits: F3318 / AMS7018 for AlSi10Mg; for our own alloys, the target and tolerance set when the alloy is chosen. Pickups such as Fe and the plate's metal reported. **O ≤ 0.10 wt %** in virgin powder (AMS7018 Class A). **H reported for every run**, no limit yet. N for qualification lots | ICP-OES (ASTM E3061 is the aluminum method, as ECSS notes); O, N and H by inert-gas fusion. ASTM E2792 covers H in aluminum alloys, not powders; the roadmap's gap PM14 |
+| **d. Size** | **Top: ≤ 5 wt % above 63 µm. Bottom: ≤ 5 vol % below 20 µm.** D10, D50, D90 and the % below 10 µm reported for every run and lot. After three lots, windows for D10, D50 and D90 are set from them and frozen (P). For our powder, **> 2 vol % below 20 µm or > 2 wt % above 63 µm opens an investigation of the run**, even though it still passes. Bought powder: the supplier's limits, which may be looser (Carpenter's 20–63 µm grade allows 10 % each side). For one alloy, volume and mass fractions are equal, so a volume limit meets 6030's "weight percent" | top by sieve analysis, ASTM B214, on a No. 230 sieve. The rest by laser diffraction, ASTM B822 / ISO 13320, dry, with the instrument, dispersion pressure and optical model fixed and recorded. Samples split per ASTM B215 / ISO 3954 |
 | e. Morphology | Spherical. Satellites, agglomerates, splats, flakes and hollow particles graded qualitatively against the lab's reference images; a lot graded worse than the references is held. Circularity by image analysis is optional (ECKART specifies ≥ 0.94, ISO 13322-2) | SEM at about 100× and 500×, three fields; ASTM F1877 terms |
 | f. Heats and blending | Each atomizer run meets this specification by itself before runs are blended into a lot. Blending is in argon, with its proportions recorded (NASA-STD-6033 [EFCR-9]) | lot record |
 | g. No additions | Nothing is added to a lot to adjust its size or chemistry. No fines or coarse powder go back in, and no virgin powder goes into a reused lot to bring it back into specification | lot record |
-| h. Cleanliness and moisture | Ours: the pot is opened only in the glovebox and the powder sees only argon. Any air exposure is logged, and that powder is dried before use (modules.md §3.1). No foreign particles in the SEM fields. A carry-over check after each change of alloy (NASA-STD-6033 [EFCR-8]; [`powder-recovery.md`](powder-recovery.md)). No supplier publishes a moisture limit, so H stands in for one | exposure log; SEM; H |
+| h. Cleanliness and moisture | Ours: the pot is opened only in the glovebox and the powder sees only argon. Any air exposure is logged, and that powder is dried before use (modules.md §3.1). No foreign particles in the SEM fields. A carry-over check after each change of alloy (NASA-STD-6033 [EFCR-8]; [`powder-recovery.md`](powder-recovery.md)). No supplier publishes a moisture limit, so H stands in for one. A lot that has seen air can also be measured by Karl Fischer titration or thermogravimetry (ECSS-Q-ST-70-80C's note) | exposure log; SEM; H |
 | i. Packaging and storage | Sealed, conductive containers under argon, labeled with lot id, alloy, date and reuse count; the reservoir's NFC tag carries the lot id. Storage and handling per §6 and NASA-STD-6033 [EFCR-4] | labels; storage log |
 | j. Flow and spreading | **Carney ≤ 25 s/50 g** (P); Hall recorded if the powder flows through it. **Apparent density ≥ 1.30 g/cm³** (P). Tap density and Hausner ratio reported; above 1.25 flags a cohesive lot. **Spreading:** one full layer at the qualified thickness on the machine, with no streaks or bare patches (P) | ASTM B964, B213; B212 or B417; B527; the spreading check of [`powder-spreading.md`](powder-spreading.md) |
 | k. Certificate | The signed lot record (§8), answering every row, kept for the life of any part made from the lot (NASA-STD-6033 [EFCR-3]) | lot record |
 
 **Where the numbers come from:**
 
-- **10 vol % below 20 µm** is Carpenter's published limit. It is the only one found that gives both a percentage and a
-  method that can see the fines (laser diffraction). It is loose enough that a bought gas-atomized lot can meet the same
-  limit, which keeps the two specifications comparable. Höganäs's 5 % is tighter but is checked by sieve, which cannot see
-  below 45 µm reliably.
+- **5 % on each side** is Höganäs's published limit for its 20–63 µm grade, and what D5's first pass chose.
+  - Carpenter allows 10 % on each side. It checks the fines by laser diffraction, the only published fines limit found
+    whose method can see them.
+  - Our powder is expected near 0.05 % below 20 µm, so either cap passes it, and the tighter one says more about the
+    powder the process was qualified on.
+  - Höganäs checks its fines by sieve, which cannot see below 45 µm reliably. So ours takes Höganäs's number and
+    Carpenter's method.
+  - If AMS7018 or AMS7025 gives a class tolerance once read, the caps follow it.
 - **The frozen D10/D50/D90 windows are what keep a qualified process inside what it was tested on.** Our powder is
-  expected near 0.05 % below 20 µm, so its 10 % limit will never be tested, and NASA-STD-6030 qualifies a process on the
-  lots it actually ran. ECKART's and Gränges' D10 windows (23–30 and 26–32 µm) are the published form of the same idea.
+  expected near 0.05 % below 20 µm, so even a 5 % cap will never be tested. NASA-STD-6030 qualifies a process on the lots
+  it actually ran. ECKART's and Gränges' D10 windows (23–30 and 26–32 µm) are the published form of the same idea.
 - **The 2 % alert** puts a number on PR 175's trigger, which was to revisit the cut if more than a few percent by volume
   is below 20 µm. Past it, the plate, the frequency or the melt delivery has changed, so the run is examined before more
   like it are made.
-- **0.10 % O** is Carpenter's limit and Valimet's for Scalmalloy; Renishaw's 0.20 % is the loosest found. Powder that
+- **0.10 % O** is AMS7018 Class A's limit, and Carpenter's, and Valimet's for Scalmalloy; Renishaw's 0.20 % is the
+  loosest found. AMS7018 allows 0.15 % only in its finer Classes B and C, which fits fines carrying more oxide per gram. Powder that
   sees only argon should be well below it, so the limit catches air exposure.
 - **Carney ≤ 25 s/50 g and AD ≥ 1.30 g/cm³** are ECKART's limits; Höganäs's typical values are 19 s and 1.35 g/cm³.
   Ultrasonically atomized powder is rounder and coarser, so it should flow through the Hall funnel as well.
@@ -517,13 +566,20 @@ transfer step, a person or the robot of item 17, writes these fields.
 
 **Two levels of checking:**
 
-- **Every lot**, including development lots for single tracks, cubes and test bars:
-  - in the lab: fraction masses, Hall or Carney flow, apparent and tap density, exposure log;
-  - sent out: laser-diffraction size, and O and H;
-  - at BYU: SEM.
+- **Every run and every lot**, including development lots for single tracks, cubes and test bars:
+  - **each run, before it is blended:** fraction masses, plus laser-diffraction size and O and H, sent out.
+    NASA-STD-6030 lets a lot hold several heats only when each one meets the specification on its own;
+  - **each lot:** in the lab, Hall or Carney flow, apparent and tap density, and the exposure log; at BYU, SEM.
 
   This is PR 175's minimum ("the PSD by laser diffraction or calibrated image analysis; one flow measurement; apparent
   and tap density; oxygen"), plus H, which matters for aluminum (the roadmap's gap PM14).
+- **Sample mass** (estimate):
+  - the destructive checks take about 5 g a run: laser diffraction 2–3 g, inert-gas fusion 1–2 g, ICP-OES under 1 g;
+  - flow and density take about 50 g each but use nothing up. Done in the glovebox, that powder goes back to the lot.
+
+  A 100 g charge at 17 % gives only 17 g in the cut. So small runs are better blended into lots of several runs, each
+  run checked for size, O and H, than tested whole. D5's first pass tests flow, density and SEM only on the first lot of
+  each alloy, for the same reason.
 - **Qualification lots** add three things: full chemistry by ICP-OES with N; a retained sample; and a signed lot record
   that answers every row of §7. The reuse protocol also asks for one study per alloy and process: size, O, H and flow on
   powder at the reuse limit.
@@ -541,9 +597,10 @@ transfer step, a person or the robot of item 17, writes these fields.
 | Tap density tester | $400–2,000 basic | search snippets |
 | Used laser diffraction analyzer | one 2019 Mastersizer 3000 listed at €10,127; estimate $15,000 with a dry unit | snippet |
 
-- **Per lot: about $500** when several lots go out together: laser diffraction about $100, O and H $150–300, ICP-OES
-  about $100–150, SEM about $30–60. **About $1,000** for a lot sent on its own, because of order minimums. Shipping
-  aluminum powder (a dangerous good) is extra.
+- **Per lot of one run: about $500** when several lots go out together: laser diffraction about $100, O and H $150–300, ICP-OES
+  about $100–150, SEM about $30–60. **About $1,000** for a lot sent on its own, because of order minimums. Each further
+  run blended into a lot adds its own size, O and H checks, $250–400. Shipping aluminum powder (a dangerous good) is
+  extra.
 - **Once:** the flow and density kit, about **$5,000** (range $4,000–6,000).
 - **Laser diffraction in-house** (about $15,000 used) pays for itself only after roughly 40–150 lots at $100–385 a
   measurement, so outsource it until runs are routine.
@@ -595,24 +652,48 @@ is compared with. It would also need the spreading numbers re-run for coarser po
 
 ## 10. What this changes elsewhere, and what is not done
 
-**What this changes in other files.** These files are being edited in D5's pass on PR #266, so they are not edited
-here. They are listed for that pass or the next one:
+**Where this file and D5's [`powder-spec.md`](powder-spec.md) differ** (as of `fafdc9d`):
 
-- **[`modules.md`](modules.md) §3.1.** Step 4 sieves through "scalp (No. 60), 63 µm, the lower cut, pan", and step 5
-  keeps a "fines" jar. Our atomizer's powder needs neither the lower-cut sieve nor the fines jar:
-  - the stack is No. 60 and No. 230 over the pan, and the pan holds the product;
-  - the 20 µm limit becomes a laser-diffraction check on a riffled sample;
-  - the mass balance drops "fines".
+- **The same:** the answer, the cut, the 5 % caps, laser diffraction for the fines, O ≤ 0.10 %, and the reuse rules
+  (sieve at 63 µm after each build, no virgin top-up, 10 builds or 30 days).
+- **Checks:**
+  - D5 measures size and oxygen on every lot, and flow, densities and SEM on the first lot of each alloy.
+  - This file adds H. It checks size, O and H on every run before runs are blended, which is 6030's rule for heats in a
+    lot. It also checks flow and density on every lot, in the glovebox, so that the powder goes back (§8).
+- **A lot that fails the fines cap:**
+  - D5 cuts it on a 20 µm sonic sifter in the glovebox (GilSonic GA-8, about $9,000) or sends it out.
+  - This file uses it for development builds, and buys an ultrasonic sieve (about $8,500) only if failures become
+    routine.
 
-  The decided step 3 names "the lab's 3 in stack (PR 175)". PR 175's sieve order says the stack bought was 8 in: No. 60,
-  No. 230 and a pan, with No. 325, No. 100 and No. 140 on order. Check 4 (the yield) is §9's measurement.
-- **[`decisions.md`](decisions.md) item 18** already links this file, and its decision (20–63 µm) stands.
-- **[`powder-spreading.md`](powder-spreading.md)** assumes a gas-atomized-like log-normal powder sieved 15–63 µm
-  (D50 36 µm, 4.7 % of the mass below 20 µm). Our powder is expected to be coarser, with almost no fines (D10 near
-  30–45 µm). That lowers its Bond numbers and raises the thinnest layer it can spread. Re-run it with the first lot's
-  measured size distribution.
+  Either way, a cut lot has a different method of manufacture (row b).
+- **The reuse limit:** this file adds MSFC's 500 h of machine operation.
+- **Cost:**
+  - D5 prices the size distribution at Utah's lab (about $1,000 a year at a lot a month) and leaves oxygen unpriced.
+  - §8 here prices size, O and H, ICP-OES and SEM at about $500 a lot.
+- **Sources:**
+  - D5 found AMS7018's classes, the FAA's AC 33.15-3 and ESA's ECSS-Q-ST-70-80C. They are in §2 here, checked against
+    the documents.
+  - This file adds NASA-STD-6033's machine rules, NCAMP-DRAM, NAVSEA and NAVSUP, the Air Force bulletin, the AMSC
+    roadmap, fifteen suppliers and machine makers, and the NFPA 660 dust rules.
+
+**What this changes in other files.** These files are D5's, so they are not edited here. They are listed for D5's pass
+or the next one:
+
+- **[`modules.md`](modules.md) §3.1.** As of `fafdc9d`, D5's powder station already sieves through a No. 60 scalp over a
+  No. 230 screen (F5). It keeps a 20 µm sonic sifter only for a lot that fails (F10), and sends about 3 g of each lot out
+  for size and oxygen (step 10). That matches this file. What this file would add:
+  - H with the oxygen;
+  - the size, O and H check on each run before runs are blended;
+  - flow and density on each lot.
+
+  The yield check is §9's measurement.
+- **[`decisions.md`](decisions.md) item 18** links `powder-spec.md` (D5's file). Its decision (20–63 µm) stands.
+- **[`powder-spreading.md`](powder-spreading.md)** assumes a gas-atomized-like log-normal powder (D50 36 µm). D5's first
+  pass re-ran its numbers on the 20–63 µm cut (D5's `powder-spec.md` §5). Our powder is expected to be coarser, with
+  almost no fines (D10 near 30–45 µm). That lowers its Bond numbers and raises the thinnest layer it can spread. Re-run it
+  with the first lot's measured size distribution.
 - **[`bom.csv`](bom.csv)** has no line for the lot checks: the flow and density kit (about $5,000) and outside testing
-  (about $500 a lot).
+  (about $500 a lot). D5's file treats them as the lab's costs, not the printer's, so they belong in the lab's budget.
 - **[`safety.md`](safety.md) and BYU EHS:**
   - the dust hazard analysis (NFPA 660 Chapter 7) and the 5 lb notification;
   - a listed wet vacuum, a Class D extinguisher, and conductive, bonded containers;
@@ -621,11 +702,12 @@ here. They are listed for that pass or the next one:
 **Not done:**
 
 - **Not read**, because they are paywalled or were not found:
-  - the size clauses of SAE AMS7025, AMS7018, AMS7033, AMS7020 and AMS7074;
+  - the bodies of SAE AMS7025 and AMS7018 (a class's tolerance and method), and the size clauses of AMS7033, AMS7020 and
+    AMS7074;
   - the feedstock clauses of ASTM F3318, F3001 and F3055, and ISO/ASTM 52907 §4.4;
   - AWS D20.1, and NAVSEA's S9074-A2-GIB-010/AM-PBF;
   - the published text of NFPA 660;
-  - the FAA's guidance, and Airbus's and Boeing's specifications.
+  - Airbus's and Boeing's specifications.
 
   Any of them could hold a number. If a sponsor names SAE, AMS7025 and AMS7018 are the ones to buy or borrow from a
   library first.
@@ -660,7 +742,8 @@ claim was taken from Edison's answer or from another document that quotes it, an
 - SAE AMS7003A: scope. https://saemobilus.sae.org/standards/ams7003a-laser-powder-bed-fusion-process
 - SAE AMS7031: scope. https://saemobilus.sae.org/content/AMS7031 ; ARP7044: scope. https://saemobilus.sae.org/content/arp7044 ;
   AMS7032: scope. https://saemobilus.sae.org/content/AMS7032
-- SAE AMS7018: scope. https://saemobilus.sae.org/content/ams7018/ ; AMS7033: scope. https://saemobilus.sae.org/content/AMS7033 ;
+- SAE AMS7018: scope, with its classes (Standard Norge's catalog). https://online.standard.no/nb/sae-ams7018-2 ;
+  https://saemobilus.sae.org/content/ams7018/ ; AMS7033: scope. https://saemobilus.sae.org/content/AMS7033 ;
   AMS7020: scope. https://saemobilus.sae.org/content/AMS7020 ; AMS7074: scope. https://saemobilus.sae.org/content/AMS7074 ;
   AMS7030: title and date only.
 - ASTM F3049: scope. https://store.astm.org/f3049-14r21.html
@@ -668,7 +751,8 @@ claim was taken from Edison's answer or from another document that quotes it, an
 - ASTM B214: scope. https://store.astm.org/b0214-22.html ; ISO 4497: scope. https://committee.iso.org/standard/77183.html
 - ASTM F3318, F3001, F3055: abstracts. https://store.astm.org/f3318-18.html , https://store.astm.org/f3001-14r21.html ,
   https://store.astm.org/f3055-14ar21.html
-- ASTM E2792 (H in aluminum alloys by inert-gas fusion): scope. https://store.astm.org/e2792-21.html
+- ASTM E2792 (H in aluminum alloys by inert-gas fusion): scope. https://store.astm.org/e2792-21.html ; ASTM E3061
+  (aluminum by ICP atomic emission): named in ECSS-Q-ST-70-80C, not opened.
 - ISO/ASTM 52907:2019 (ASTM F3382): partial (official preview: foreword, introduction, clauses 1–2, contents).
   https://normy.normoff.gov.sk/norma/130840/nahlad ; https://committee.iso.org/standard/73565.html
 - ISO/ASTM 52928:2024: abstract. https://committee.iso.org/standard/78527.html
@@ -684,6 +768,10 @@ claim was taken from Edison's answer or from another document that quotes it, an
 - NAVSUP WSS AM source-approval brochure, Rev 1 (April 2025): full.
   https://www.navsup.navy.mil/Portals/65/BUSINESS%20OPPORTUNITIES/Documents/AM%20SAR%20Brochure_APR2025_REV1.pdf
 - USAF structures bulletin EZ-SB-19-01: full. https://www.daytonaero.com/_files/ugd/742fa6_f655412ea39b4ab89e7fa86686e6e8f6.pdf
+- FAA AC 33.15-3, *Powder Bed Fusion Additive Manufacturing Process for Aircraft Engine Parts* (2023-06-23): full (§8.1).
+  https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_33.15-3.pdf
+- ESA ECSS-Q-ST-70-80C (2021-07-30): full (clause 13, powders).
+  https://ecss.nl/wp-content/uploads/2021/08/ECSS-Q-ST-70-80C(30July2021).pdf
 - America Makes and ANSI AMSC roadmap v3 (July 2023): partial (§2.2.1).
   https://share.ansi.org/Shared%20Documents/Standards%20Activities/AMSC/AMSC_Roadmap_July_2023.pdf
 
@@ -754,6 +842,8 @@ claim was taken from Edison's answer or from another document that quotes it, an
 - [PR 175](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/175): `docs/sieve-order.md` and
   `outputs/pr-175-lower-cut/` (the lower cut, the NAB rescaling, prices); [PR 226](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/226)
   (the NAB lot's size distribution).
+- D5's first pass, [`powder-spec.md`](powder-spec.md) (`fafdc9d` on PR #266), which pointed to AMS7018's classes, the
+  FAA's AC and ESA's ECSS standard.
 - [`modules.md`](modules.md) §3.1, [`powder-spreading.md`](powder-spreading.md), [`decisions.md`](decisions.md),
   [`powder-recovery.md`](powder-recovery.md), [`safety.md`](safety.md).
 - Edison literature task `d94c2e3c` (LITERATURE_HIGH, 2026-12-09): [`edison/powder-spec-psd/`](edison/powder-spec-psd/answer.md),
