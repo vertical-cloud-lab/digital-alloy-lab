@@ -41,7 +41,6 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
   - **What it gives:** two bars a build, laid flat. That takes 101 g of powder and about 2 h.
   - **What it can keep unchanged:**
     - the recoater: its dose line at x −90 and overflow at x +90 already span a 112 mm plate;
-    - the M reservoir;
     - the scan head and lens: the bar ends need 0.33 rad of the galvo's ±0.35 rad;
     - the gas: today's 200 + 40 L/min holds both blanks at 2.6–3.2 m/s, 3 mm above the powder, 100 % of their area at
       2.5 m/s or more (§6).
@@ -52,6 +51,8 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
       coupling;
     - **the lid stack**, opened from Ø36–56 to about Ø80–85 (a Ø4 in. window, a bigger cover slide, a slot-shaped field
       stop);
+    - **the M reservoir's outlet,** shortened from 70 to about 45 mm by an insert. Through 70 mm, half the dose line would
+      lie beside the 34 mm plate, and two bars would need more powder than the M is filled with (§3.2);
     - the zero-point clamps under the floor, which the module's body reaches.
   - **Cost and time:** about **$6,000–10,000**, 55–80 shop hours, and 4–6 weeks.
 - **Full machine: C, a 110 mm stroke, is how to get Z-direction bars later.**
@@ -422,11 +423,19 @@ apart, 3 mm from the edges.
     - the cover slide's clear aperture from Ø42.5 to 80 × 24. That is a Ø3.5–4 in. slide, or a rectangular one about
       90 × 35 mm, in a wider drawer, with the gas knife across the slide lengthened to match.
   - **The layer camera** has to see a 112 mm plate, so check it in `analysis/optics/layer_camera.py`.
-- **Recoater and reservoirs: no change.**
+- **Recoater: no change. Reservoir: the M, with its outlet shortened to about 45 mm.**
   - **Travel:** the dose line at x −90 and the overflow at x 90–110 are 34 mm beyond each end of the plate.
   - **Blade:** the 104 mm blade spans the plate's 34 mm width.
-  - **Reservoir:** two bars dose 75 cm³ (6.9 cm³ for each mm of build), which the M reservoir's 97 cm³ covers, through its
-    70 mm slot.
+  - **Reservoir:** the dose line is as long as the reservoir's outlet slot ([`modules.md`](modules.md) §3), and the M's is
+    70 mm, twice the plate's width. The powder beside the plate goes to the overflow.
+    - **By the repo's rule** (1.8 × the bed volume), two bars dose 101 g (75 cm³, 6.9 cm³ for each mm of build). The M is
+      filled to 80 % of its 97 cm³, 104 g ([`modules.md`](modules.md) §3.1), so that leaves 3 g.
+    - **Scaled by the dose line instead,** from how the 1.8 factor sits on the round plates (Ø50 under 70 mm, Ø75 under
+      95 mm), a 70 mm line takes about 120–130 g for the same build: more than the M holds. A 45 mm line, as the S
+      reservoir's, takes about 75–85 g.
+    - **So B gets an insert** that blocks the ends of the M's slot down to about 45 mm, or a fourth reservoir like the M
+      with the S's outlet. The L reservoir with the same insert would hold two to three builds. Bars 3 mm thick need 8 mm
+      of build and about a quarter less powder.
 - **Gas: no change for the bars** (§6).
   - **Today's flow:** 200 + 40 L/min through the 120 mm slot holds both blanks at 2.61–3.21 m/s, 3 mm above the powder,
     **100 % of their area at 2.5 m/s or more**. The whole rectangle is at 97 %: its downstream corners are at 2.1 m/s.
@@ -551,8 +560,9 @@ apart, 3 mm from the edges.
 | Wire EDM of the rectangular bore, outside | 500 | 1,200 | 4–7 h at $65–180/h ([`outsourcing.md`](outsourcing.md)) |
 | Heaters (6 × 50 W), thermocouples, cutoff, Macor, shields, seals, wiper | 500 | 900 | the module heater stacks are $1,250–1,425 each in BOM H1 |
 | Clamp plates and arms re-made, if the CAD check needs it | 100 | 300 | material only |
-| **Parts** | **2,400** | **4,800** | |
-| Shop: module body finish, plate, heater block, head | 20 h | 30 h | |
+| Insert that shortens the M reservoir's outlet to 45 mm | 20 | 50 | 304 stock, made with the module's parts |
+| **Parts** | **2,420** | **4,850** | |
+| Shop: module body finish, plate, heater block, head, the reservoir insert | 20 h | 30 h | |
 | Shop: floor port and its Ø96 insert | 15 h | 25 h | |
 | Shop: lid stack (flange, ring, drawer, slot stop) and the lid's bore | 12 h | 15 h | |
 | Shop: clamp plates and arms | 8 h | 10 h | |
