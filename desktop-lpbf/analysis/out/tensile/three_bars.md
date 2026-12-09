@@ -1,6 +1,6 @@
 # Three sub-size E8 bars a build: layouts, powder, time, optics and the smallest loads
 
-Written by `analysis/tensile/three_bars.py` (issue #338, 2026-12-09). Blanks 104 × 13 × 8 mm (flat, XY), 104 × 8 × 13 (on edge, XZ) or 13 × 8 × 104 (upright, ZX); 3 mm from the plate's edge; three-bar layouts 3 mm apart (two-bar layouts 2 mm). Powder: 2.41 g dosed per cm³ of bed. Smallest load = dosed + 0.5 mm of levelling doses + the heel left in the dosing path (estimated from the CAD). Time: the full machine at 1.1 m/s and 182 µm hatch, FT-1 at 1.25 m/s and 100 µm with no heat dwell, 30 µm layers, 8 s recoat.
+Written by `analysis/tensile/three_bars.py` (issue #338, 2026-12-09). Blanks 104 × 13 × 8 mm (flat, XY), 104 × 8 × 13 (on edge, XZ) or 13 × 8 × 104 (upright, ZX); 3 mm from the plate's edge; three-bar layouts 3 mm apart (two-bar layouts 2 mm). Powder: 2.41 g dosed per cm³ of bed. Smallest load = dosed + 0.5 mm of leveling doses + the heel left in the dosing path (estimated from the CAD). Time: the full machine at 1.1 m/s and 182 µm hatch, FT-1 at 1.25 m/s and 100 µm with no heat dwell, 30 µm layers, 8 s recoat.
 
 ## Layouts
 
@@ -49,7 +49,7 @@ FT-1 (f = 254.4, galvo 1 ±0.26 rad on x, galvo 2 ±0.40 on y, LINOS field 157 �
 
 ## The small plates: the smallest powder load for a build of density cubes
 
-A 10 mm build, plus 0.5 mm of levelling doses and the dosing path's heel.
+A 10 mm build, plus 0.5 mm of leveling doses and the dosing path's heel.
 
 | Plate | g per mm of build | Dosed, 10 mm | Heel (est.) | Smallest load | Reservoir or hopper | Its 80 % fill | Build one fill covers |
 |---|---|---|---|---|---|---|---|

@@ -17,7 +17,7 @@ and the CFD shows the gas indifferent to it between 2 and 5 mm (three_bars_cfd.m
 from the nozzle), its center 8.5 mm behind the Ø40's.
 
 The smallest powder load = the powder dosed for the build (the repo's 1.8 x the bed volume at 50 % packing, 2.41 g per cm3
-of bed) + 0.5 mm of levelling doses before the first layer + the heel that stays in the dosing path when the last dose has
+of bed) + 0.5 mm of leveling doses before the first layer + the heel that stays in the dosing path when the last dose has
 gone (estimated from the CAD's dimensions: see HEEL). Density cubes: a 10 mm build.
 
 Run: /tmp/venv/bin/python desktop-lpbf/analysis/tensile/three_bars.py
@@ -50,7 +50,7 @@ from matplotlib.patches import Circle, FancyBboxPatch, Rectangle  # noqa: E402
 
 G_MM = PL.G_PER_CM3_BED / 10.0          # g dosed per cm2 of plate per mm of build
 BULK = 2.68 * 0.50                      # g/cm3, loose powder in a hopper (the repo's 50 % packing)
-LEVEL_MM = 0.5                          # levelling doses before the first layer
+LEVEL_MM = 0.5                          # leveling doses before the first layer
 CUBES_MM = 10.0                         # a build of density cubes
 GAP3 = 3.0                              # gap between blanks in the three-bar layouts
 
@@ -157,7 +157,7 @@ def build(L):
     layers = L["height"] / PL.LAYER
     dosed = a * L["height"] * G_MM
     heel = heel_of(L)
-    out = dict(n=len(L["bars"]), area_cm2=a, g_per_mm=a * G_MM, dosed_g=dosed, levelling_g=a * LEVEL_MM * G_MM, heel_g=heel,
+    out = dict(n=len(L["bars"]), area_cm2=a, g_per_mm=a * G_MM, dosed_g=dosed, leveling_g=a * LEVEL_MM * G_MM, heel_g=heel,
                min_load_g=None if heel is None else dosed + a * LEVEL_MM * G_MM + heel,
                hopper_cm3=(dosed + a * LEVEL_MM * G_MM + (heel or 0.0)) / BULK,
                scan_mm2_layer=area_scan, scan_s_layer=area_scan / (v * h), layer_s=t_layer, layers=layers,
@@ -206,7 +206,7 @@ def small_plate(name, s):
     dose = a * CUBES_MM * G_MM
     lev = a * LEVEL_MM * G_MM
     fill = RES[kind]["fill80_g"] if kind in RES else None
-    return dict(machine=s["machine"], d=s["d"], area_cm2=a, g_per_mm=a * G_MM, cubes_mm=CUBES_MM, dosed_g=dose, levelling_g=lev,
+    return dict(machine=s["machine"], d=s["d"], area_cm2=a, g_per_mm=a * G_MM, cubes_mm=CUBES_MM, dosed_g=dose, leveling_g=lev,
                 heel_g=heel, min_load_g=dose + lev + heel, reservoir=kind, reservoir_fill80_g=fill,
                 max_build_mm_one_fill=None if fill is None else (fill - heel - lev) / (a * G_MM))
 
@@ -214,7 +214,7 @@ def small_plate(name, s):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     res = dict(assumptions=dict(gap_three_bars_mm=GAP3, edge_mm=PL.MARGIN, g_per_cm3_bed=PL.G_PER_CM3_BED, bulk_g_cm3=BULK,
-                                levelling_mm=LEVEL_MM, density_cube_build_mm=CUBES_MM, layer_mm=PL.LAYER, recoat_s=PL.RECOAT_S,
+                                leveling_mm=LEVEL_MM, density_cube_build_mm=CUBES_MM, layer_mm=PL.LAYER, recoat_s=PL.RECOAT_S,
                                 process=PL.PROC, reservoirs=RES),
                layouts={}, small_plates={})
     for name, L in LAYOUTS.items():
@@ -227,7 +227,7 @@ def main():
          "Written by `analysis/tensile/three_bars.py` (issue #338, 2026-12-09). Blanks 104 × 13 × 8 mm (flat, XY), 104 × 8 × 13 "
          f"(on edge, XZ) or 13 × 8 × 104 (upright, ZX); {PL.MARGIN:g} mm from the plate's edge; three-bar layouts {GAP3:g} mm apart "
          f"(two-bar layouts 2 mm). Powder: {PL.G_PER_CM3_BED:.2f} g dosed per cm³ of bed. Smallest load = dosed + {LEVEL_MM:g} mm of "
-         "levelling doses + the heel left in the dosing path (estimated from the CAD). Time: the full machine at 1.1 m/s and 182 µm "
+         "leveling doses + the heel left in the dosing path (estimated from the CAD). Time: the full machine at 1.1 m/s and 182 µm "
          "hatch, FT-1 at 1.25 m/s and 100 µm with no heat dwell, 30 µm layers, 8 s recoat.", "",
          "## Layouts", "",
          "| Layout | Bars | Plate | Build height | Dosed | Smallest load (heel) | Hopper or reservoir it needs | Build time | Laser on, share of each layer |",
@@ -278,7 +278,7 @@ def main():
                  f"{c['farthest_from_lens_axis_mm']:.0f} | " + " | ".join(cells)
                  + f" | {w['footprint'][0]:.0f} × {w['footprint'][1]:.0f}; y {w['own_center'][1]:+.1f} |")
     T += ["", "## The small plates: the smallest powder load for a build of density cubes", "",
-          f"A {CUBES_MM:g} mm build, plus {LEVEL_MM:g} mm of levelling doses and the dosing path's heel.", "",
+          f"A {CUBES_MM:g} mm build, plus {LEVEL_MM:g} mm of leveling doses and the dosing path's heel.", "",
           "| Plate | g per mm of build | Dosed, 10 mm | Heel (est.) | Smallest load | Reservoir or hopper | Its 80 % fill | Build one fill covers |",
           "|---|---|---|---|---|---|---|---|"]
     for n, s in res["small_plates"].items():

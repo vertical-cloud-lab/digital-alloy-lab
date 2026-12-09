@@ -1107,7 +1107,7 @@ move the machines off standard parts. This section answers for three machines: F
 
 **The smallest powder load** is what a build needs in the hopper or reservoir before it starts. It adds up three things:
 - the powder dosed (the repo's 1.8 × the bed volume);
-- 0.5 mm of levelling doses before the first layer;
+- 0.5 mm of leveling doses before the first layer;
 - the heel, the powder left in the dosing path after the last dose, estimated from the CAD.
 
 ![Three-bar layouts on each machine](analysis/out/tensile/three_bars.png)
@@ -1336,7 +1336,7 @@ even-draw run:
     the gas over the M50 is today's. As §3.3 says for the L75, `thermal_module.py` has to be re-run for the losses at
     the deep end of a 110 mm stroke;
   - **piston and seals:** the M50's own, in the longer bore;
-  - **the smallest load:** about 520 g (517 g dosed plus 2 g of levelling), plus whatever heel the auger leaves;
+  - **the smallest load:** about 520 g (517 g dosed plus 2 g of leveling), plus whatever heel the auger leaves;
   - **the family:** the longer actuator serves every module, so the 40 mm-stroke S25, M50 and L75 and B's module run
     on it unchanged.
 - **Cost and schedule.** About **$5,000–10,000** (C on the L75: $5,500–10,500), since the side reservoir is smaller.
@@ -1380,7 +1380,7 @@ gaps:
   - **A Ø25 sleeve** in the Ø40 well, with its own plate and an insert that shortens the hopper's outlet to about 30
     mm, would give FT-1 a smaller load. It is new: PR 294 has only the Ø40.
 
-**Their smallest loads,** for a 10 mm build of density cubes. Each adds 0.5 mm of levelling doses and the dosing path's
+**Their smallest loads,** for a 10 mm build of density cubes. Each adds 0.5 mm of leveling doses and the dosing path's
 heel (est.):
 
 | Plate | Per mm of build | Smallest load | Fed from | Its 80 % fill | Build one fill covers |
