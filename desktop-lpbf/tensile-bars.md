@@ -13,6 +13,7 @@ The numbers come from four sources, all re-runnable:
 | [`analysis/tensile/optics_reach.py`](analysis/tensile/optics_reach.py) | scan angles and the clear diameter each opening in the lid or window stack needs, on both machines | [`optics_reach.md`](analysis/out/tensile/optics_reach.md) |
 | [`analysis/tensile/cfd_cases.py`](analysis/tensile/cfd_cases.py), [`cfd_post.py`](analysis/tensile/cfd_post.py) | the full machine's cross-flow re-run in OpenFOAM for a 112 × 34 plate and a Ø120 plate | [`cfd.md`](analysis/out/tensile/cfd.md), [`cfd_planes.png`](analysis/out/tensile/cfd_planes.png) |
 | [`analysis/tensile/ft1_cfd/`](analysis/tensile/ft1_cfd/) | FT-1's own purge-box CFD case (PR 294) with the plate and nozzle lengthened | [`ft1_cfd.md`](analysis/out/tensile/ft1_cfd.md) |
+| [`analysis/tensile/sections.py`](analysis/tensile/sections.py) | side sections of option B on both machines: openings drawn and needed, the beam's envelope | [`sections.png`](analysis/out/tensile/sections.png) |
 
 Costs are rounded to the nearest $500, with shop hours at $65/h, the BYU Prototype Manufacturing Lab's academic labor
 rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates built up from the BOM's own prices
@@ -33,8 +34,9 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
   - **Full machine:** the largest plate is the L75 (Ø75.8). The lid stack passes only r 22–34 mm of that plate
     ([`optics.md`](optics.md)), and the stroke is 40 mm.
   - **FT-1:** the plate is Ø40 and the stroke 15 mm.
-  - **Small rounds:** E8M's are shorter, but none fits upright in either stroke. Flat, a Ø4 mm round (a 58 mm blank)
-    fits FT-1's plate nowhere, and the full machine's L75 only where the lid stack reaches (§2).
+  - **Small rounds:** E8M's are shorter, but none fits upright in either stroke. Laid flat, three Ø4 mm rounds (58 mm
+    blanks) fit on the L75, but they reach past the r 22–34 mm that today's lid stack passes. None fits on FT-1's Ø40
+    (§2).
 - **Full machine: B, a 112 × 34 mm rectangular module in today's chamber.**
   - **What it gives:** two bars a build, laid flat. That takes 101 g of powder and about 2 h.
   - **What it can keep unchanged:**
@@ -74,8 +76,8 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
   - **What changes:**
     - the recoat stage, an X-LSM150B in place of the X-LSM100B;
     - the nozzle and exhaust, widened;
-    - the window stack, which clips the scanned beam by 10–22 mm today: a Ø4 in. window, a bigger cover-slide holder
-      and a Ø80 beam tube.
+    - the window stack, which as drawn would clip the beam over a long plate by 10–22 mm: it needs a Ø4 in. window, a
+      bigger cover-slide holder and a Ø80 beam tube.
   - **Cost:** about **$7,500–10,500**. It can follow FT-1's first coupons by 2–4 weeks, which is months before the full
     machine runs. FT-1 is the machine that is built first ([`decisions.md`](decisions.md) item 1).
 - **What I recommend:**
@@ -189,16 +191,16 @@ The fourth option in the issue, FT-1's plate and stages enlarged, is FT-1's own 
 - **Piston and seals.**
   - **Bore:** a Ø120 honed bore in a 5 in. 316 tube.
   - **Bore seal:** a Ø120 felt and PTFE seal.
-  - **Port seal:** the floor port grows to about Ø130–140. The spigot O-ring's friction rises from 132 N to about 180–195 N,
-    which is more than the 167 N the robot can push in the pull-out pose.
+  - **Port seal:** the floor port grows to about Ø130–140. The spigot O-ring's friction rises from 132 N to about 180–195 N
+    (est.), which is more than the 167 N the robot can push in the pull-out pose.
   - **Plate mount:** a drawbar, because L75's bayonet lugs already yield ([`hot-swap.md`](hot-swap.md)).
 - **Oxygen and pump-down.** The chamber's 6.4 L grows to about 7.9 L, so each pump cycle takes about 13–23 % longer:
   roughly 4.5 min instead of 3.9 min.
 - **Powder and time.** Three bars a build: 298 g and 2.9 h.
 - **What breaks.**
   - **Robot:**
-    - the plate fingers need a 116–126 mm opening, against the 2F-85's 77 mm, so a 2F-140 is needed;
-    - the zero-point clamps have to move out to 114–119 mm from the axis (they are at 105–108 mm now);
+    - the plate fingers need a 116–126 mm opening, against the 2F-85's 77 mm (est.), so a 2F-140 is needed;
+    - the zero-point clamps have to move out to 114–119 mm from the axis (est.; they are at 105–108 mm now);
     - the module overlaps the Z flange and the actuator;
     - the swap path, the clamps' arms, the process section's layout on the VLM tray and its mass all change.
   - **Re-checks:** every check in §9 has to be re-run.
@@ -251,6 +253,12 @@ apart, 3 mm from the edges.
   - **Heaters:** 6 × 50 W, which the 24 V, 350 W supply just carries.
   - **Uniformity:** the plate's ends will run cooler than its middle. `thermal_module.py` is axisymmetric and can't say
     by how much, so B needs a 3D thermal model.
+
+    A hand estimate puts it at a few kelvin:
+    - each end face (34 × 24 mm of plate and block) loses about 12 W at the edge flux that 100 W over the whole
+      perimeter implies;
+    - carrying that 12 W about 20 mm through 6061 (167 W/m·K) costs about 2 K.
+    - So with heaters spread along the block, the ends run roughly 1–3 K under the middle.
   - **Laser heat:** two bars are a dense layout (71 % of the plate). At [`heat.md`](heat.md)'s process set they put
     about 104 W into the plate, the same as a dense L75 build. A flat bar's 11 mm all sit at the start of the stroke,
     where heat.md finds dense L75 builds at **214–221 °C whatever the cooling**. So plan on its third control change: a
@@ -656,7 +664,18 @@ tube's heights, z 175–285, are my estimate.)
 
 ## 8. Sketches
 
+**Top views** ([`plates.py`](analysis/tensile/plates.py)): every candidate plate with the bar blanks it holds, the
+scan's per-axis reach about the lens axis, the radius the full machine's lid stack passes, and FT-1's 15 mm keep-off round
+its lens axis.
+
 ![Candidate plates with the bars laid out](analysis/out/tensile/plates.png)
+
+**Side sections of option B** ([`sections.py`](analysis/tensile/sections.py)): the plate and its two blanks at the end of
+a build, each opening of the lid or window stack as drawn today (shaded) against the edge B needs (orange), and the
+scanned beam to the blanks' far ends at the two ends of the k range. On both machines the beam to a 104 mm blank passes
+outside every opening above about z 120 mm. Nothing at the plate or in the scan head is the limit.
+
+![Side sections of option B on the full machine and on FT-1](analysis/out/tensile/sections.png)
 
 ## 9. What breaks or needs re-checking
 
