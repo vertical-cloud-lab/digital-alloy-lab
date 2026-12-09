@@ -71,6 +71,20 @@ def test_recoater_parks_inside_travel():
     assert abs(v.stage_x(5.0) - 50.8) < 1e-9                                  # CAD: the X-LSM100B's mid-travel at x 5.0
 
 
+def test_t3_bed_runs(rig):
+    """FT-1T3's bed (2026-12-09): 86 L/min while lasing, 4 + 4 heaters and the FE's heat capacities; a short simulated
+    build heats up, runs its layers inside the dwell band and finishes."""
+    from ftctl.config import Config
+    cfg = Config().for_bed("t3")
+    assert cfg.gas.build_flow_Lpm == 86.0 and cfg.thermal.plate_heater_W == 200.0
+    assert (cfg.motion.park_left_x, cfg.motion.park_right_x) == (-64.0, 76.5)
+    assert Config().for_bed("d40").thermal == Config().thermal
+    r = rig(cfg)
+    s = r.run(5)
+    assert s["result"] == "complete", s["fault"]
+    assert s["layers_done"] == 5
+
+
 def test_cli_simulate(tmp_path, capsys):
     from ftctl.__main__ import main
     rc = main(["simulate", "--layers", "20", "--out", str(tmp_path), "--no-vent"])

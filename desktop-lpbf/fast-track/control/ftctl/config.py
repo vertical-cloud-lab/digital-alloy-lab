@@ -33,6 +33,14 @@ class Gas:
     open_o2_ppm: float = 195_000.0      # lid may open at >= 19.5 % O2 (NIST AMMT practice, study 3.7)
     room_alarm_pct: float = 19.5        # Macurco OX-6 low alarm (OSHA oxygen-deficient atmosphere)
 
+    def for_bed(self, bed: str) -> "Gas":
+        """The defaults are the Ø40 bed's (and the Ø25's, which shares its nozzle). FT-1T3's bed (2026-12-09) runs its
+        120 x 4 mm slot nozzle at 86 L/min while lasing (PR 339 §10.2; fast_track.py gas_line()) in 23.6 L of gas
+        (cad/out/checks.md with FT-1T3's parts)."""
+        if bed == "t3":
+            return replace(self, box_volume_L=23.6, build_flow_Lpm=86.0)
+        return replace(self)
+
 
 @dataclass
 class Thermal:
@@ -68,6 +76,21 @@ class Thermal:
     open_plate_C: float = 60.0          # vent only below this, so hot fresh condensate meets air slowly (estimate)
     pid_plate: tuple = (0.06, 150.0)    # (Kp per K, Ti s) for the simulated controllers; the real ones autotune
     pid_block: tuple = (0.10, 400.0)
+
+    def for_bed(self, bed: str) -> "Thermal":
+        """The defaults are the Ø40 bed's. FT-1T3's (2026-12-09), from its thermal FE (analysis/out/fea/thermal_t3.md),
+        with the insulating spacers under the nozzle and collector:
+        - plate stack 404 J/K (heater plate and substrate), block 581 J/K (the spacers decouple the nozzle and
+          collector's 231 J/K);
+        - 4 + 4 x 50 W cartridges;
+        - held at 200 C with the fan and the argon on: plate 30.8 W, block 75.2 W, over 165 K to the 35 C box air;
+        - plate to block ~2.0 W/K (the FE's laser sweep; the Ø40's 0.83).
+        The FE's dwell rule is +10 K on the cycle mean of the blanks (5.5-10.9 h for the bars' 11 mm); the plate TC
+        band here stays the supervisor's rule."""
+        if bed == "t3":
+            return replace(self, plate_JK=404.0, block_JK=581.0, plate_heater_W=200.0, block_heater_W=200.0,
+                           plate_loss_WK=30.8 / 165.0, block_loss_WK=75.2 / 165.0, plate_block_WK=2.0)
+        return replace(self)
 
 
 @dataclass
@@ -187,6 +210,11 @@ class Config:
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), indent=1, default=str)
+
+    def for_bed(self, bed: str) -> "Config":
+        """FT-1 with one of its beds ('t3', 'd40', 'd25'): the gas, the heat and the hopper's parks."""
+        return replace(self, gas=self.gas.for_bed(bed), thermal=self.thermal.for_bed(bed),
+                       motion=self.motion.for_bed(bed))
 
 
 def perfect_mixing_minutes(gas: Gas, target_ppm: float, flow_Lpm: float | None = None) -> float:
