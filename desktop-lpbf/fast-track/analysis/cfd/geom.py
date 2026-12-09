@@ -270,39 +270,15 @@ def t3_solids(state="FT-1", hx=None):
     ox0, ox1 = T3["ovf_x"]
     blk = blk.cut(box(cx + ox0, cx + ox1, cy - T3["ovf_y"], cy + T3["ovf_y"], blk_z0 + 1.0, zb + 1.0))
     S.append(("block", blk))
-    # slot nozzle and exhaust collector (MK-27) from t3_gas(), cut one feature at a time: build() cuts them with one
-    # compound of overlapping tools (bore, plenum, holes), which leaves each as two solids with the cavities' faces
-    # inside, so the CFD can't take them as drawn (2026-12-09, CAD fe33e78). The feed fitting's boss (Ø14 x 8 in front
-    # of the body, as build() draws it) carries the bore to y -60, where the 3/8 in. tube meets it: the inlet.
-    n = nz_
-    noz = box(n["x"][0], n["x"][1], n["y"][0], n["y"][1], zb + n["z"][0], zb + n["z"][1])
-    f = n["feed"]
-    boss_l, boss_r = 8.0, 7.0
-    noz = noz.fuse(cyl(boss_r, (f["x"], f["y"][0] - boss_l, zb + f["z"]), "y", boss_l))
-    sl_ = n["slot"]
-    noz = noz.cut(box(sl_["x"][0], sl_["x"][1], sl_["y"][0], sl_["y"][1] + 1.0, zb + sl_["z"][0], zb + sl_["z"][1]))
-    pl = n["plenum"]
-    noz = noz.cut(cyl(pl["r"], (pl["x"][0], pl["y"], zb + pl["z"]), "x", pl["x"][1] - pl["x"][0]))
-    h = n["holes"]
-    for x in h["x"]:
-        noz = noz.cut(cyl(h["r"], (x, h["y"][0], zb + h["z"]), "y", h["y"][1] - h["y"][0]))
-    noz = noz.cut(cyl(f["r"], (f["x"], f["y"][0] - boss_l - 1.0, zb + f["z"]), "y", f["y"][1] - f["y"][0] + boss_l + 1.0))
+    # slot nozzle and exhaust collector (MK-27) as build() draws them (CAD 262e1da+: 6061 bodies on 2 mm PEEK base
+    # plates, each cut one tool at a time), each fused with its base plate, and the deflector pin (MK-27f) with the
+    # nozzle. The feed bore runs through the feed boss (a 14 x 8 tab) to y -60, where the 3/8 in. tube meets it: the
+    # inlet. The porous strip (MK-27e) stays gas: make_case.py makes its cellZone a porous zone (strip_porosity()).
+    noz = pick("Slot nozzle").fuse(pick("PEEK base plate under the slot nozzle"))
+    if any(nm.startswith("Deflector pin") for nm in parts):
+        noz = noz.fuse(pick("Deflector pin"))
     S.append(("nozzle", noz))
-    c = co_
-    col = box(c["x"][0], c["x"][1], c["y"][0], c["y"][1], zb + c["z"][0], zb + c["z"][1])
-    for pt in c["ports"]:
-        xa, xe = math.copysign(T3["col_x"], pt["x"][1]), pt["x"][1]
-        col = col.fuse(cyl(pt["boss_r"], (min(xa, xe), pt["y"], zb + pt["z"]), "x", abs(xe - xa)))
-    o = c["opening"]
-    col = col.cut(box(o["x"][0], o["x"][1], o["y"][0] - 1.0, o["y"][1], zb + o["z"][0], zb + o["z"][1]))
-    mf = c["manifold"]
-    col = col.cut(box(mf["x"][0], mf["x"][1], mf["y"][0], mf["y"][1], zb + mf["z"][0], zb + mf["z"][1]))
-    h = c["holes"]
-    for x in h["x"]:
-        col = col.cut(cyl(h["r"], (x, h["y"][0], zb + h["z"]), "y", h["y"][1] - h["y"][0]))
-    for pt in c["ports"]:                                   # from 1 mm inside the manifold to the boss's end
-        x0, x1 = sorted((pt["x"][0] - math.copysign(1.0, pt["x"][1]), pt["x"][1]))
-        col = col.cut(cyl(pt["r"], (x0, pt["y"], zb + pt["z"]), "x", x1 - x0))
+    col = pick("Exhaust collector").fuse(pick("PEEK base plate under the exhaust collector"))
     S.append(("collector", col))
     # the feed tube, the exhaust branches, the tee and the main as drawn
     S.append(("pipes", pick("Argon feed tube to the nozzle")))
@@ -352,9 +328,10 @@ def t3_solids(state="FT-1", hx=None):
     cw, chh = T3["col"]
     bl = [(cx + b[0], cx + b[1], cy + b[2], cy + b[3]) for b in T3["blanks"]]
     pw_, pd_ = T3["plate"]
-    y_in = f["y"][0] - boss_l                         # the feed bore's front end: the fitting boss's face
+    f = nz_["feed"]
+    y_in = f["y"][0] - 8.0                            # the feed bore's front end: the feed boss's face (8 long)
     pL, pR = sorted(co_["ports"], key=lambda p: p["x"][1])
-    meta = dict(state=state, bed="t3", model="FT-1T3 as ft_model.build(bed='t3') draws it (CAD fe33e78+)",
+    meta = dict(state=state, bed="t3", model="FT-1T3 as ft_model.build(bed='t3') draws it (CAD 262e1da+: MK-27 on PEEK bases, strip and pin)",
                 hx=hx, zb=zb, lpm=T3["lpm"],
                 slot=dict(w=sw, h=sh, z0=nz_["slot"]["z"][0], chan=T3["noz_chan"], y_exit=G["y_exit"],
                           y_inlet=nz_["slot"]["y"][0], x=nz_["slot"]["x"]),

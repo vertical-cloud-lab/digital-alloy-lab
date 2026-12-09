@@ -254,6 +254,13 @@ mergeTolerance 1e-6;
     actions = "\n".join(f"    {{ name {k}Faces; type faceSet; action new; source boxToFace; box ({b[0] * m:.6g} {b[2] * m:.6g} {b[4] * m:.6g}) ({b[1] * m:.6g} {b[3] * m:.6g} {b[5] * m:.6g}); }}\n"
                         f"    {{ name {k}Faces; type faceSet; action subset; source patchToFace; patch walls; }}"
                         for k, b in P.items())
+    st = (g.get("gas") or {}).get("noz", {}).get("strip") if g.get("bed") == "t3" else None
+    if st:                              # MK-27e: the porous strip, a cellZone over the slot channel's section
+        zb_ = g["zb"]
+        bx = (st["x"][0] - 0.5, st["y"][0], zb_ + st["z"][0] - 0.5, st["x"][1] + 0.5, st["y"][1], zb_ + st["z"][1] + 0.5)
+        actions += ("\n    { name stripCells; type cellSet; action new; source boxToCell; box "
+                    f"({bx[0] * m:.6g} {bx[1] * m:.6g} {bx[2] * m:.6g}) ({bx[3] * m:.6g} {bx[4] * m:.6g} {bx[5] * m:.6g}); }}\n"
+                    "    { name strip; type cellZoneSet; action new; source setToCellZone; set stripCells; }")
     files["system/topoSetDict"] = hdr("dictionary", "topoSetDict", "system") + f"actions\n(\n{actions}\n);\n"
     cp = "\n".join(f"    {{ name {k}; patchInfo {{ type patch; }} constructFrom set; set {k}Faces; }}" for k in P)
     files["system/createPatchDict"] = hdr("dictionary", "createPatchDict", "system") + f"pointSync false;\npatches\n(\n{cp}\n);\n"
@@ -286,6 +293,75 @@ def base_patches(g):
     return ("inlet",) if g.get("bed") == "t3" else ("inlet", "outlet")
 
 
+def strip_porosity(g):
+    """MK-27e, the porous strip (t3_gas()['noz']['strip']): a stack of plain-weave screens (T3 noz_strip_mesh: count,
+    mesh per inch, wire mm) as a Darcy-Forchheimer zone over the strip's depth. Armour & Cannon (1968), 'Fluid flow
+    through woven screens', AIChE J. 14, 415-420, doi:10.1002/aic.690140315, fitted to their woven-screen data:
+    f = 8.61/Re + 0.52, with f = (dp/L) eps^2 / (rho U^2 a) and Re = rho U / (mu a), U the approach velocity,
+    a = 4 (1 - eps) / d_w the wires' surface per volume and eps = 1 - pi M d_w / 4 for a square plain weave
+    L = 2 d_w thick. So dp/L = mu d U + rho f U^2 / 2 with d = 8.61 a^2 / eps^2 and f = 1.04 a / eps^2 through the
+    screens, scaled here by the screens' total thickness over the zone's depth (OpenFOAM's DarcyForchheimer d, f).
+    The meshed zone is a whole number of cells deep: `post_t3.py stripfit <case>` scales d and f to it before the
+    solve. Returns (d 1/m2, f 1/m, notes) or None."""
+    st = (g.get("gas") or {}).get("noz", {}).get("strip") if g.get("bed") == "t3" else None
+    if not st:
+        return None
+    n_s, mesh, dw = st["screens"]
+    M_, dw_m = mesh / 0.0254, dw * 1e-3
+    eps = 1.0 - math.pi * M_ * dw_m / 4.0
+    a_ = 4.0 * (1.0 - eps) / dw_m
+    d_s, f_s = 8.61 * a_ ** 2 / eps ** 2, 1.04 * a_ / eps ** 2
+    depth = (st["y"][1] - st["y"][0]) * 1e-3
+    frac = n_s * 2.0 * dw_m / depth
+    sw, sh = g["slot"]["w"], g["slot"]["h"]
+    u = g["lpm"] / 60000.0 / (sw * sh * 1e-6)                          # the channel's mean speed
+    dp = (MU * d_s * u + 0.5 * RHO * f_s * u * u) * n_s * 2.0 * dw_m
+    open_area = (1.0 - M_ * dw_m) ** 2
+    k_ = 1.5 * (0.05 * u) ** 2                                         # held in the strip: 5 % intensity,
+    om = math.sqrt(k_) / (0.09 ** 0.25 * 0.5e-3)                       # 0.5 mm scale (about the mesh's opening)
+    return d_s * frac, f_s * frac, dict(screens=n_s, mesh_per_in=mesh, wire_mm=dw, porosity=eps, open_area=open_area,
+                                        a_per_m=a_, d_per_screen=d_s, f_per_screen=f_s, zone_depth_mm=depth * 1e3,
+                                        thickness_frac=frac, u_mean=u, dp_Pa_at_u_mean=dp, k=k_, omega=om)
+
+
+def strip_fvoptions(a, g):
+    """constant/fvOptions for MK-27e: the screens' resistance (strip_porosity) and, with k-omega SST, k and omega held
+    in the strip at the screens' own small-scale turbulence (5 %, 0.5 mm): woven screens strip the incoming
+    turbulence (Groth & Johansson 1988, doi:10.1017/S0022112088003209), which a porous zone alone does not do in RANS."""
+    sp = strip_porosity(g)
+    if not sp:
+        return None, None
+    d_, f_, nt = sp
+    txt = hdr("dictionary", "fvOptions") + f"""porousStrip
+{{
+    type            explicitPorositySource;
+    explicitPorositySourceCoeffs
+    {{
+        selectionMode   cellZone;
+        cellZone        strip;
+        type            DarcyForchheimer;
+        DarcyForchheimerCoeffs
+        {{
+            d   ({d_:.6g} {d_:.6g} {d_:.6g});
+            f   ({f_:.6g} {f_:.6g} {f_:.6g});
+            coordinateSystem {{ origin (0 0 0); rotation {{ type axes; e1 (1 0 0); e2 (0 1 0); }} }}
+        }}
+    }}
+}}
+"""
+    if a.model == "sst":
+        txt += f"""
+stripTurbulence
+{{
+    type            scalarFixedValueConstraint;
+    selectionMode   cellZone;
+    cellZone        strip;
+    fieldValues     {{ k {nt['k']:.6g}; omega {nt['omega']:.6g}; }}
+}}
+"""
+    return txt, dict(nt, d=d_, f=f_)
+
+
 def t3_probes(g):
     """FT-1T3 probe points (mm) and labels: over the blanks, the box, the nozzle's plenum and channel, the collector."""
     G, zb = g["gas"], g["zb"]
@@ -301,7 +377,8 @@ def t3_probes(g):
     sx, sy = g["slide_c"]
     pts += [((sx, sy, g["z_slide"] - 2.0), "under slide"), ((e[0] + 60.0, e[3] - 60.0, zb + 60.0), "box back left"),
             ((e[1] - 40.0, e[2] + 40.0, zb + 40.0), "box front right")]
-    pts += [((x, pl["y"], zb + pl["z"]), f"plenum x{x:+g}") for x in (0.0, -30.0, 30.0, -58.0, 58.0)]
+    x_p = (n["pin"]["r"] + 2.0) if n.get("pin") else 0.0                # off the deflector pin (MK-27f)
+    pts += [((x, pl["y"], zb + pl["z"]), f"plenum x{x:+g}") for x in (x_p, -30.0, 30.0, -58.0, 58.0)]
     pts += [((x, n["slot"]["y"][0] + 6.5, zb + 4.0), f"slot channel x{x:+g}") for x in (0.0, -50.0, 50.0)]
     pts += [((0.0, yc, zb + 5.0), "collector channel x+0")]
     pts += [((x, ym, zm), f"manifold x{x:+g}") for x in (0.0, -40.0, 40.0, -64.0, 64.0)]
@@ -386,6 +463,12 @@ def steady_files(a, g):
     files, ins, out, closed = u_p_files(a, g)
     files.update(turb_files(a, ins, out, closed, g))
     files["constant/transportProperties"] = hdr("dictionary", "transportProperties") + f"transportModel Newtonian;\nnu {NU:.6g};\n"
+    fvo, strip_meta = strip_fvoptions(a, g)
+    if fvo:
+        files["constant/fvOptions"] = fvo
+        a.strip_meta = strip_meta
+    if g.get("bed") == "t3":   # run_case.sh mapfrom on a changed geometry (other patches): map the cells only
+        files["system/mapFieldsDict"] = hdr("dictionary", "mapFieldsDict") + "patchMap ( );\ncuttingPatches ( );\n"
     zb = g["zb"]
     probes = " ".join(f"(0 0 {(zb + z) * 1e-3:.6g})" for z in (1, 3, 5)) + \
         f" (0 -0.015 {(zb + 3) * 1e-3:.6g}) (0 0.015 {(zb + 3) * 1e-3:.6g}) {slide_pt(g)}"
@@ -1027,6 +1110,8 @@ def build(a):
     (out / "case.foam").write_text("")
     meta = dict(kind=a.kind, model=a.model, res=a.res, transient=a.transient, avg_from=a.avg_from, geom=g, ports=ports(g), rho=RHO, mu=MU, nu=NU,
                 nozzle_lpm=a.nozzle_lpm, purge_lpm=a.purge_lpm if a.kind != "cross" else 0.0, **mesh_meta, **fm)
+    if getattr(a, "strip_meta", None):
+        meta["strip"] = a.strip_meta                                    # MK-27e's porous zone (strip_porosity)
     (out / "case_meta.json").write_text(json.dumps(meta, indent=1, default=float))
     print(f"{out}: {a.kind} {a.model} {a.res}; background {mesh_meta['background_cells']} cells of {mesh_meta['background_h_mm']} mm; "
           f"in {fm['inlets']} L/min, out {fm['outlet']}")
