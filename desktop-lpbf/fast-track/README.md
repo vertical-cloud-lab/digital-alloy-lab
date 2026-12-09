@@ -595,6 +595,11 @@ well block 20 K below the plate, or 2.1–4.2 h with the block at setpoint ([`co
 
 ### 3.4 Gas: flow purge and a once-through cross-flow
 
+**FT-1T3 (2026-12-09):** the three-bar bed runs 86 L/min through a 120 mm slot nozzle with a screen pack and a
+deflector pin, and out through a two-port collector. In the CFD, 89–91 % of the blanks are at 2.5 m/s or more and
+the bed shear is at most 0.155 Pa. A build takes about 15 std m³ of argon, so two cylinders go on a manifold
+([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). The purge table and the CFD below are the Ø40's.
+
 | O₂ target | Volume changes (perfect mixing) | Ideal time at 20 L/min | Expected (2–5× for dead space and porous powder) | Argon |
 |---|---:|---:|---:|---:|
 | 1000 ppm | 5.3 | 6.3 min | 13–31 min | 0.25–0.63 m³ |
@@ -649,6 +654,11 @@ well block 20 K below the plate, or 2.1–4.2 h with the block at setpoint ([`co
   away.
 
 ### 3.5 Heat
+
+**FT-1T3 (2026-12-09):** the three-bar bed holds 200 °C on 108.5 W with the argon on. Its nozzle and collector
+sit on 2 mm PEEK base plates. Its 4 + 4 cartridges need a Mean Well HRP-600-24, and the dwell sets the build time:
+5.5–10.9 h for 11 mm bars, or 4.1–6.2 h with the block 20 K under the plate
+([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). The table below is the Ø40's.
 
 | | Value |
 |---|---|
