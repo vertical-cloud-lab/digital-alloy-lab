@@ -1,11 +1,11 @@
 {
  "modules": {
   "process": {
-   "mass_kg": 103.2,
+   "mass_kg": 103.4,
    "com_mm": [
-    -28.9,
+    -28.8,
     1.6,
-    16.5
+    15.2
    ],
    "foot": [
     -370.0,
@@ -13,7 +13,7 @@
     -265.0,
     215.0
    ],
-   "com_height_above_tray_mm": 368.5,
+   "com_height_above_tray_mm": 367.2,
    "min_lever_mm": 183.4,
    "tip_accel_g": 0.5
   },
@@ -60,21 +60,21 @@
    ]
   }
  },
- "total_kg": 299.2,
+ "total_kg": 299.4,
  "tray_limits_kg": {
   "Kardex Shuttle XP 500, 2450 mm tray (strong tray)": 490.0,
   "Modula MC50D": 500.0
  },
  "by_material": {
   "mixed (vendor unit; mass from datasheet or estimate)": 141.9,
-  "6061-T6 aluminium": 67.1,
+  "6061-T6 aluminium": 67.2,
   "bearing / alloy steel": 46.3,
   "MIC-6 cast tooling plate": 24.7,
   "316L stainless": 9.9,
   "304 stainless": 4.3,
   "brass": 3.2,
   "laser-safety polycarbonate": 1.5,
-  "UV fused silica": 0.1,
+  "UV fused silica": 0.2,
   "AlSi10Mg powder (~50 % packing)": 0.1,
   "FKM (Viton) 75A": 0.1,
   "17-4 PH stainless, H1025 (magnetic)": 0.0,
@@ -404,7 +404,7 @@
    "com": [
     -0.999999999999995,
     6.999999999999998,
-    -110.88851285438717
+    -154.88851285438713
    ]
   },
   {
@@ -546,9 +546,9 @@
    "mass_kg": 0.8,
    "basis": "catalogue/estimate",
    "com": [
-    -5.534645810186351e-15,
-    -2.4217013040542923e-15,
-    204.9519787151574
+    -2.6323315438691182e-15,
+    -2.426917814264544e-15,
+    205.8819787151574
    ]
   },
   {
@@ -800,7 +800,7 @@
    "com": [
     1.9606618027023046,
     10.399489128288605,
-    -96.0
+    -139.99999999999997
    ]
   },
   {
@@ -849,6 +849,18 @@
     -90.00041085492636,
     156.40099399100652,
     163.88810023372886
+   ]
+  },
+  {
+   "part": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.318,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -4.499999999999989,
+    12.249999999999984,
+    -77.50000000000001
    ]
   },
   {
@@ -1032,15 +1044,15 @@
    ]
   },
   {
-   "part": "Window flange (6061, \u00d8107 with six screw lugs, \u00d885 bore, two FKM O-ring grooves)",
+   "part": "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 0.218,
+   "mass_kg": 0.232,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    2.7649444599830018,
-    -0.7485255287098662,
-    145.365808986208
+    -6.3158470007878,
+    35.91919923714943,
+    -125.77767373857911
    ]
   },
   {
@@ -1104,15 +1116,15 @@
    ]
   },
   {
-   "part": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "part": "Window flange (6061, \u00d8107 with six screw lugs, \u00d885 bore, two FKM O-ring grooves)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 0.196,
+   "mass_kg": 0.199,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    -4.499999999999994,
-    12.250000000000004,
-    -55.5
+    3.0315757761404303,
+    -0.8207079359103959,
+    145.00312654725766
    ]
   },
   {
@@ -1137,18 +1149,6 @@
     5.312129674968506e-14,
     -164.1909650924025,
     66.03901437371663
-   ]
-  },
-  {
-   "part": "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.186,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    -7.376318267229804,
-    33.52722668907473,
-    -99.88039461961412
    ]
   },
   {
@@ -1296,6 +1296,18 @@
    ]
   },
   {
+   "part": "\u00d8100 x 8 mm fused-silica window, YAG-BBAR coat (500-1100 nm), 90 mm clear (Edmund #29-631)",
+   "module": "process",
+   "material": "UV fused silica",
+   "mass_kg": 0.138,
+   "basis": "UV fused silica x volume",
+   "com": [
+    1.1580046200244058e-15,
+    9.923642612086515e-16,
+    152.00000000000003
+   ]
+  },
+  {
    "part": "f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)",
    "module": "process",
    "material": "6061-T6 aluminium",
@@ -1401,30 +1413,6 @@
     -444.99999999999994,
     -337.0,
     -102.00000000000001
-   ]
-  },
-  {
-   "part": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 4.24 mm nominal stack: 0-6 mm: lens 4.24 mm up to 1.76 mm down)",
-   "module": "process",
-   "material": "304 stainless",
-   "mass_kg": 0.099,
-   "basis": "304 stainless x volume",
-   "com": [
-    4.117208598649105e-14,
-    6.405701946674581e-15,
-    195.98999999999998
-   ]
-  },
-  {
-   "part": "\u00d8100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606)",
-   "module": "process",
-   "material": "UV fused silica",
-   "mass_kg": 0.086,
-   "basis": "UV fused silica x volume",
-   "com": [
-    2.223368870446859e-15,
-    5.131742402120395e-16,
-    153.5
    ]
   },
   {
@@ -1536,6 +1524,18 @@
    ]
   },
   {
+   "part": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 3.31 mm nominal stack: 0-6 mm: lens 3.31 mm up to 2.69 mm down)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.077,
+   "basis": "304 stainless x volume",
+   "com": [
+    0.0,
+    4.995996419300001e-15,
+    196.45499999999998
+   ]
+  },
+  {
    "part": "Recoater sensor clamps (6061, split clamp on each post)",
    "module": "process",
    "material": "6061-T6 aluminium",
@@ -1556,7 +1556,7 @@
    "com": [
     -1.0000000000000422,
     6.99999999999999,
-    -114.92146596858639
+    -158.9214659685864
    ]
   },
   {
@@ -2154,9 +2154,9 @@
    "mass_kg": 0.03,
    "basis": "catalogue/estimate",
    "com": [
-    -26.449248303439308,
-    127.51114032577514,
-    -128.5790229564502
+    -28.329323355288903,
+    125.96078123595298,
+    -138.46742734286713
    ]
   },
   {
@@ -2382,9 +2382,9 @@
    "mass_kg": 0.02,
    "basis": "catalogue/estimate",
    "com": [
-    -0.9999999999999789,
-    56.99999999999999,
-    -111.00000000000003
+    -0.9999999999999891,
+    56.99999999999998,
+    -154.99999999999997
    ]
   },
   {
@@ -3680,7 +3680,7 @@
    "com": [
     -7.595465171352564e-14,
     2.340166984110587e-15,
-    150.34000000000015
+    147.3400000000001
    ]
   },
   {

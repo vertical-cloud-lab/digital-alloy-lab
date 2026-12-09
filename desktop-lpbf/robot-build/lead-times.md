@@ -46,7 +46,10 @@ How the numbers were read:
 - **As chosen in `bom.csv`, two cheap switches would set the schedule first.**
   - The IDEC HS6B-12B05 guard-position switch in S2 ($123) is "not kept in stock" at Digi-Key, with a 27-week
     manufacturer lead time.
-  - The Omron K8DT-TH1CD in H2 ($240) is out of stock until 03-Mar-2027, with a 19-week lead time.
+  - The Omron K8DT-TH1CD in H2 ($240) is out of stock until 03-Mar-2027, with a 19-week lead time. **Since D8
+    (2026-12-09)** H2 buys an AutomationDirect SOLO SL4824-RR-D instead (in stock; the K8DT is made in China,
+    [`../decisions.md`](../decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3), so only
+    S2's switch is left to swap. The weeks and dollars on this page were not re-run.
 
   Bought as chosen, the parts take **29–30 weeks**. Swap both for stocked parts before ordering:
   [`modules.md`](../modules.md) already names the 67F bimetal thermostat ($8.33) in place of the K8DT. The weeks below
