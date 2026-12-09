@@ -747,7 +747,8 @@ The same three options:
      FT-1V's cube;
    - keep the box door's window bore oversize-ready.
 2. **Full machine: B now, yes or no.** If yes, the next run:
-   - draws the rectangular port and its Ø96 insert, the short module and the lid stack (§3.2);
+   - draws the rectangular port and its Ø96 insert, the short module, the lid stack and the M reservoir's outlet insert
+     (§3.2);
    - re-runs `interference.py`, the thermal model (3D) and the drawings.
 3. **Which specimen the tester accepts.** Decision 4 says to settle this with whoever tests, before a module is machined.
    The sub-size flat bar (§1.1) is what this study sizes. A Ø4 or Ø6 round (§1.2) changes the answer for upright bars only.
