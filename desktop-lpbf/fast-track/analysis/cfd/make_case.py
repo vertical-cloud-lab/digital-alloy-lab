@@ -1005,6 +1005,8 @@ def build(a):
     shutil.copy(pathlib.Path(a.geom) / "ft.stl", out / "constant/triSurface/ft.stl")
     if a.bed and a.bed != g.get("bed", "d40"):
         raise SystemExit(f"--bed {a.bed}, but {a.geom} was drawn for bed {g.get('bed', 'd40')} (geom.py --bed)")
+    if a.nozzle_lpm is None:            # FT-1T3: T3["lpm"] (86 L/min, PR 339 §6.2); the Ø40 bed: 27 L/min
+        a.nozzle_lpm = float(g["lpm"]) if g.get("bed") == "t3" else 27.0
     files, mesh_meta = mesh_files(g, a.res, a.profile)
     if a.kind in ("cross", "purge"):
         f2, fm = steady_files(a, g)
@@ -1039,7 +1041,7 @@ if __name__ == "__main__":
     ap.add_argument("--model", choices=("laminar", "sst"), default="laminar")
     ap.add_argument("--res", choices=tuple(RES), default="medium", help="background size factor 1.6 / 1.0 / 0.8 / 0.64")
     ap.add_argument("--bed", choices=("t3", "d40"), default=None, help="check the geometry's bed (geom.py --bed)")
-    ap.add_argument("--nozzle-lpm", type=float, default=27.0)
+    ap.add_argument("--nozzle-lpm", type=float, default=None, help="default: 27, or T3['lpm'] (86) for --bed t3 geometry")
     ap.add_argument("--purge-lpm", type=float, default=15.0)
     ap.add_argument("--inlet", choices=("none",) + PORTS[:2], default="none", help="purge port used as an inlet")
     ap.add_argument("--outlet", choices=("outlet",) + PORTS[2:], default="outlet", help="the exhaust: the collector's port or a vent")
