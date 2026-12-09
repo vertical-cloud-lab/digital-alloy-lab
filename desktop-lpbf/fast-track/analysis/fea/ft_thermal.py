@@ -2037,25 +2037,27 @@ def t3_row(m, T, Q, Pm, tc0):
                 stages=sm["stages"])
 
 
-def case_t3_laser(R, absorb=(0.3, 0.6), n_layers=None):
+def case_t3_laser(R, absorb=(0.3, 0.6), n_layers=None, as_drawn=False):
     """The three bars' laser heat on the bare T3 substrate (pz 0), the gas on (fan box air): heaters hold the substrate
     top center and the block TC at 200 °C with no laser; then steady at mean absorbed powers (plate loop on its TC, block
     on its TC), and layer transients from the 200 °C state with no dwell (39.9 s layers) and with the dwell that holds
-    the blanks' mean within +10 K (from the sweep)."""
+    the blanks' mean within +10 K (from the sweep). as_drawn: MK-27 as drawn (6061 on 2 mm PEEK base plates), written
+    to laser['t3_pz0_asdrawn']; else the first-drawn 304 stand-ins with bare joints, laser['t3_pz0']."""
     R.setdefault("laser", {})
     t00 = time.time()
-    m = Model("FT-1", 0.0, "fan", scale=MESH_T, gas=True)
+    key = "t3_pz0_asdrawn" if as_drawn else "t3_pz0"
+    m = model_mount(None, "FT-1", 0.0, "fan", scale=MESH_T, gas=True, as_drawn=as_drawn)
     zt = m.geo["zt"]
     cx, cy = M.T3["c"]
     m.lvecs = [rect_vector(m, zt, ["substrate"], (cx + b[0], cx + b[1], cy + b[2], cy + b[3])) for b in T3_BARS]
     m.lvec = sum(m.lvecs) / 3.0
     m._pr = probes(m)
     out = dict(nodes=m.N, mesh_scale=MESH_T, E_layer_J=E3_LAYER, t_on_s=T3_ON, period_nodwell_s=T3_LAYER,
-               heat_cap_JK={b["name"]: round(b["heat_cap_JK"], 1) for b in m.B})
+               heat_cap_JK={b["name"]: round(b["heat_cap_JK"], 1) for b in m.B}, mk27_as_drawn=as_drawn, run=stamp())
     T0, Q0 = m.steady()
     tc0 = m.at(T0, "tc_plate")
     out["base"] = dict(tc_plate0=round(tc0, 2), **t3_row(m, T0, Q0, 0.0, tc0))
-    print(f"  base: Q {Q0}, plate TC {tc0:.2f} ({time.time() - t00:.0f} s)")
+    print(f"  base: Q {Q0}, plate TC {tc0:.2f} ({time.time() - t00:.0f} s)", flush=True)
     sweep, T = [], T0
     for Pm in (10.0, 20.0, 30.0, 45.0, 62.6, 90.0, 125.2):
         T, Q = m.steady(setp=(tc0, SET_TC), laser_W=Pm, laser_vec=m.lvec, T0=T, sensor_plate="tc_plate")
@@ -2064,7 +2066,7 @@ def case_t3_laser(R, absorb=(0.3, 0.6), n_layers=None):
         print(f"  steady {Pm:6.1f} W: Q {row['Q']}, center {row['sub_top']}, blanks {row['blanks_min']}-{row['blanks_mean']}-{row['blanks_max']}, "
               f"TC {row['tc_plate']}, block TC {row['tc_block']}, dcx {row['d_clearance_x_um']} um ({time.time() - t00:.0f} s)")
     out["sweep"] = sweep
-    R["laser"]["t3_pz0"] = out
+    R["laser"][key] = out
     save_json(R)
     qmax = dict(BED_SPEC["t3"]["q_max"])
     ctrl = controllers(m, tc0, SET_TC, qmax)
@@ -2102,7 +2104,7 @@ def case_t3_laser(R, absorb=(0.3, 0.6), n_layers=None):
         print(f"  {tag}: P {res['P_abs_mean_W']} W, blanks cycle mean {res['blanks_mean_cycle_last']}, last 2 layers mean "
               f"{res['blanks_mean_last2']}, max {res['blanks_max_last2']}, center {res['center_last2']}, TC {res['tc_plate_last2']}, "
               f"block TC max {res['tc_block_max']}, dcx min {res['clearance_x_min_um']} um ({res['runtime_s']:.0f} s)")
-        R["laser"]["t3_pz0"] = out
+        R["laser"][key] = out
         save_json(R)
         return T1
 
@@ -2119,7 +2121,7 @@ def case_t3_laser(R, absorb=(0.3, 0.6), n_layers=None):
         Ts, Qs = m.steady(setp=(tc0, SET_TC), laser_W=A * E3_LAYER / per, laser_vec=m.lvec, T0=T0, sensor_plate="tc_plate")
         run(A, per, f"dwell10_A{A:g}", Ts, Qs, max(8, nl // 2))
     out["runtime_s"] = round(time.time() - t00, 1)
-    R["laser"]["t3_pz0"] = out
+    R["laser"][key] = out
     save_json(R)
 
 
@@ -2196,16 +2198,44 @@ def case_bed_warmup(R, which):
 
 
 def derive_t3(R):
+    """_derive_t3 for MK-27 as first drawn (R['derived']) and, once its laser cases have run, as drawn
+    (R['derived_asdrawn'])."""
+    D = _derive_t3(R, "t3_pz0", "t3_block_minus20K_plate_off")
+    if D:
+        R["derived"] = D
+    Da = _derive_t3(R, "t3_pz0_asdrawn", "t3_block_minus20K_plate_off_asdrawn")
+    if Da:
+        R["derived_asdrawn"] = Da
+    return D
+
+
+def _derive_t3(R, lkey, skey):
     """Shortest layer period for the three bars that keeps a temperature within +band of 200 °C (or the plate TC within
     +band of its no-laser reading). As for the Ø40 (derive): the cycle mean is the steady value at the mean absorbed
     power (FE sweep, interpolated, heaters under control); a peak criterion adds half the swing within a layer from the
     FE transient at that period (the dwell runs). Criteria: the blanks' mean (the substrate's top face over the three
-    blanks), the blanks' hottest point, the top center, the plate TC. Build hours for the bars' 11 mm (367 layers)."""
-    L = R.get("laser", {}).get("t3_pz0")
+    blanks), the blanks' hottest point, the top center, the plate TC. Build hours for the bars' 11 mm (367 layers).
+    With no dwell, the block heater's power and the block TC at the mean absorbed power (the block heater's headroom)."""
+    L = R.get("laser", {}).get(lkey)
     if not L:
         return {}
     sw, base = L["sweep"], L["base"]
     Pv = np.array([0.0] + [r["P_abs_W"] for r in sw])
+    Qbv = np.array([base["Q"]["block"]] + [r["Q"]["block"] for r in sw])
+    Tbv = np.array([base["tc_block"]] + [r["tc_block"] for r in sw])
+    k_on = int(np.where(Qbv > 1e-6)[0][-1])       # the last sweep point with the block heater on; its switch-off lies
+    P_off = None                                  # past it, on the line through its last two powered points
+    if k_on < len(Pv) - 1:
+        P_off = float(Pv[k_on] - Qbv[k_on] * (Pv[k_on] - Pv[k_on - 1]) / (Qbv[k_on] - Qbv[k_on - 1]))
+
+    def block_at(P):
+        """The block heater's power and the block TC at a mean absorbed power P (linear between the sweep's points,
+        with the heater's switch-off at P_off, which is not a sweep point)."""
+        if P_off is None or P <= Pv[k_on]:
+            return float(np.interp(P, Pv, Qbv)), float(np.interp(P, Pv, Tbv))
+        if P <= P_off:
+            return float(np.interp(P, [Pv[k_on], P_off], [Qbv[k_on], 0.0])), SET_TC
+        return 0.0, float(np.interp(P, [P_off] + list(Pv[k_on + 1:]), [SET_TC] + list(Tbv[k_on + 1:])))
     tc0 = base["tc_plate0"]
     curves = {"blanks_mean": ("blanks_mean", SET_SUB), "blanks_max": ("blanks_max", SET_SUB), "center": ("sub_top", SET_SUB),
               "tc_plate": ("tc_plate", tc0)}
@@ -2231,7 +2261,9 @@ def derive_t3(R):
     for A in (0.3, 0.45, 0.6):
         Ea = A * E3_LAYER
         row = dict(A=A, E_abs_J=round(Ea), P_abs_nodwell_W=round(Ea / T3_LAYER, 1),
-                   excess_nodwell_blanks_mean_K=round(float(np.interp(Ea / T3_LAYER, Pv, ex_c["blanks_mean"])), 1))
+                   excess_nodwell_blanks_mean_K=round(float(np.interp(Ea / T3_LAYER, Pv, ex_c["blanks_mean"])), 1),
+                   block_heater_nodwell_W=round(block_at(Ea / T3_LAYER)[0], 1),
+                   tc_block_nodwell_C=round(block_at(Ea / T3_LAYER)[1], 2))
         swA = sw_by_A.get(0.3 if A < 0.45 else 0.6) if A != 0.45 else None
         for k in curves:
             for b in (5.0, 10.0, 20.0):
@@ -2250,8 +2282,9 @@ def derive_t3(R):
                                        build_11mm_h=round(n * per / 3600, 2) if per else None)
         D["by_absorptivity"].append(row)
     D["nodwell_build_11mm_h"] = round(n * T3_LAYER / 3600, 2)
+    D["block_heater_off_above_W"] = round(P_off, 1) if P_off is not None else None   # absorbed; None: on throughout
     # the lever: the block 20 K below the plate during the build and the plate heater off (case_t3_sens)
-    S = R.get("sens", {}).get("t3_block_minus20K_plate_off")
+    S = R.get("sens", {}).get(skey)
     if S:
         lev = dict(P_allowed_W={f"{b:g}K": S[f"P_blanks_mean_{b:g}K_W"] for b in (0.0, 5.0, 10.0, 20.0)}, by_absorptivity=[])
         for A in (0.3, 0.45, 0.6):
@@ -2259,12 +2292,12 @@ def derive_t3(R):
             row = dict(A=A)
             for b in (5.0, 10.0, 20.0):
                 Pa = S[f"P_blanks_mean_{b:g}K_W"]
-                per = max(Ea / Pa, T3_LAYER)
-                row[f"blanks_mean_{b:g}K"] = dict(P_W=Pa, period_s=round(per, 1), dwell_s=round(per - T3_LAYER, 1),
-                                                   build_11mm_h=round(n * per / 3600, 2))
+                per = max(Ea / Pa, T3_LAYER) if Pa else None
+                row[f"blanks_mean_{b:g}K"] = dict(P_W=Pa, period_s=round(per, 1) if per else None,
+                                                   dwell_s=round(per - T3_LAYER, 1) if per else None,
+                                                   build_11mm_h=round(n * per / 3600, 2) if per else None)
             lev["by_absorptivity"].append(row)
         D["block_minus20K_plate_off"] = lev
-    R["derived"] = D
     return D
 
 
@@ -2365,25 +2398,36 @@ def figures_t3(R):
         made.append("thermal-t3-warmup.png")
     # 3. laser: the blanks' mean over the layers, no dwell and with the +10 K dwell; shortest period by band
     L = R.get("laser", {}).get("t3_pz0")
-    D = R.get("derived", {})
+    La = R.get("laser", {}).get("t3_pz0_asdrawn") or {}       # MK-27 as drawn: dashed, in its first-drawn twin's color
+    D, Da = R.get("derived", {}), R.get("derived_asdrawn", {})
     if L:
+        from matplotlib.lines import Line2D
         fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0), constrained_layout=True, gridspec_kw=dict(width_ratios=[3, 2]))
-        i = 0
+        i, top = 0, SET_SUB + 12
         for tag, lab in (("nodwell_A0.3", "A 0.3, no dwell"), ("nodwell_A0.6", "A 0.6, no dwell"),
                          ("dwell10_A0.3", "A 0.3, +10 K dwell"), ("dwell10_A0.6", "A 0.6, +10 K dwell")):
             tr = L.get(tag)
             if not tr:
                 continue
-            t = np.array(tr["trace"]["t"]) / 60
-            a1.plot(t, tr["trace"]["blanks_mean"], color=COL[i], lw=1.0, label=f"{lab} ({tr['period_s']:.0f} s layers)")
+            ta = La.get(tag)
+            per = f"{tr['period_s']:.0f} s layers" + (f"; {ta['period_s']:.0f} s as drawn" if ta and f"{ta['period_s']:.0f}" != f"{tr['period_s']:.0f}" else "")
+            a1.plot(np.array(tr["trace"]["t"]) / 60, tr["trace"]["blanks_mean"], color=COL[i], lw=1.0, label=f"{lab} ({per})")
+            top = max(top, max(tr["trace"]["blanks_mean"]))
+            if ta:
+                a1.plot(np.array(ta["trace"]["t"]) / 60, ta["trace"]["blanks_mean"], color=COL[i], lw=1.0, ls="--")
+                top = max(top, max(ta["trace"]["blanks_mean"]))
             i += 1
-        a1.axhline(SET_SUB + 10, color=INK2, lw=0.8, ls="--")
+        a1.axhline(SET_SUB + 10, color=INK2, lw=0.8, ls=":")
         a1.text(1.005, SET_SUB + 10, "+10 K", transform=a1.get_yaxis_transform(), fontsize=7, color=INK2, va="center")
-        a1.set_ylim(198, 270)
+        a1.set_ylim(198, max(270.0, top + 4))
         a1.set_xlabel("time (min)")
         a1.set_ylabel("substrate top over the blanks, mean (°C)")
         a1.grid(color=GRID, lw=0.6)
-        a1.legend(fontsize=7, frameon=False, loc="upper left", ncol=2)
+        h, lb = a1.get_legend_handles_labels()
+        if La:
+            h += [Line2D([], [], color=INK2, lw=1.0), Line2D([], [], color=INK2, lw=1.0, ls="--")]
+            lb += ["solid: MK-27 as first drawn (304, bare)", "dashed: MK-27 as drawn (6061 on PEEK)"]
+        a1.legend(h, lb, fontsize=7, frameon=False, loc="upper left", ncol=2)
         a1.set_title("Three bars' laser heat, heaters under PI (FE)", loc="left", fontsize=10, color=INK)
         bands = (5.0, 10.0, 20.0)
         xs = np.arange(len(bands))
@@ -2391,6 +2435,10 @@ def figures_t3(R):
         for j, rr in enumerate(D.get("by_absorptivity", [])):
             v = [rr[f"blanks_mean_{b:g}K"]["period_s"] or 0 for b in bands]
             a2.bar(xs + (j - 1) * w, v, width=w - 0.03, color=COL[j], label=f"A = {rr['A']:g}")
+        for j, rr in enumerate(Da.get("by_absorptivity", [])):
+            v = [rr[f"blanks_mean_{b:g}K"]["period_s"] or 0 for b in bands]
+            a2.plot(xs + (j - 1) * w, v, ls="none", marker="o", ms=4, mfc="white", mec=INK, mew=1.0,
+                    label="MK-27 as drawn" if j == 0 else None)
         a2.axhline(T3_LAYER, color=INK2, lw=0.8, ls="--", label=f"no dwell ({T3_LAYER:g} s)")
         a2.set_xticks(xs, [f"+{b:g} K" for b in bands])
         a2.set_ylabel("shortest layer period (s)")
@@ -2403,12 +2451,13 @@ def figures_t3(R):
     return made
 
 
-def case_t3_sens(R):
+def case_t3_sens(R, as_drawn=False):
     """The Ø40's biggest dwell lever on the T3 (thermal.md, case 3): the block held 20 K below the plate during the
     build, the plate's own heater off, so the laser alone holds the plate. Steady sweep of the mean absorbed power with
     the block TC at 180 °C and the plate heater at 0 W; the band is then the power range that puts the blanks' mean
-    between 200 and 200 + band (below it the plate heater would come on). Same mesh as the laser case."""
-    m = Model("FT-1", 0.0, "fan", scale=MESH_T, gas=True)
+    between 200 and 200 + band (below it the plate heater would come on). Same mesh as the laser case. as_drawn: MK-27
+    as drawn, written to sens['t3_block_minus20K_plate_off_asdrawn']."""
+    m = model_mount(None, "FT-1", 0.0, "fan", scale=MESH_T, gas=True, as_drawn=as_drawn)
     zt = m.geo["zt"]
     cx, cy = M.T3["c"]
     m.lvecs = [rect_vector(m, zt, ["substrate"], (cx + b[0], cx + b[1], cy + b[2], cy + b[3])) for b in T3_BARS]
@@ -2428,7 +2477,8 @@ def case_t3_sens(R):
     ex = np.array([r["blanks_mean"] - SET_SUB for r in out["rows"]])
     for b in (0.0, 5.0, 10.0, 20.0):
         out[f"P_blanks_mean_{b:g}K_W"] = round(float(np.interp(b, ex, P)), 1) if ex[0] <= b <= ex[-1] else None
-    R.setdefault("sens", {})["t3_block_minus20K_plate_off"] = out
+    out["mk27_as_drawn"] = as_drawn
+    R.setdefault("sens", {})["t3_block_minus20K_plate_off" + ("_asdrawn" if as_drawn else "")] = out
     save_json(R)
 
 
@@ -2445,10 +2495,10 @@ def main():
             case_bed_steady(R, args[1:] or ([f"{BED}_pz0_fan", f"{BED}_pz0_still"] + (["t3_pz0_fan_gasoff"] if BED == "t3" else [])))
         elif args[0] == "warmup":
             case_bed_warmup(R, args[1:] or (["t3_8x50", "t3_7x50", "t3_6x50"] if BED == "t3" else ["d25_5x50"]))
-        elif args[0] == "laser":
-            case_t3_laser(R)
+        elif args[0] == "laser":                    # `laser asdrawn`: MK-27 as drawn
+            case_t3_laser(R, as_drawn="asdrawn" in args[1:])
         elif args[0] == "sens":
-            case_t3_sens(R)
+            case_t3_sens(R, as_drawn="asdrawn" in args[1:])
         elif args[0] == "post":
             derive_t3(R)
             print("  figures:", figures_t3(R))
