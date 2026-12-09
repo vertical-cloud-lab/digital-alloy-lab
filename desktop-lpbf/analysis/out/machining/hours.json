@@ -21,7 +21,7 @@
   "run_h_program": 2.43,
   "program_detail": {
    "frame": {
-    "cutting_min": 73.5,
+    "cutting_min": 73.4,
     "tool_changes": 30,
     "a_indexes": 5,
     "total_min": 75.8,

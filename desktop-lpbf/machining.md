@@ -158,6 +158,25 @@ the frame re-run on it below):
   70.2 programmed minutes; `hours.csv` and `hours.json` came out byte-identical. F-S3's recount is 25.04 min (was 25.03)
   and its CAMotics time 26.18 (was 26.17), and `per_setup.py` gives the frame 2546.9 cm³ of waste (was 2546.8).
 
+**The ribs across the upper slot** (later on 2026-12-09): with the slot as one 100 mm window, the wall over it failed the
+chamber FEA's worst case, so FR-14 now cuts it as three windows that leave two ribs at x ±17, 5 mm wide through the 4 mm
+exit and 4 mm through the step (`lpbf_low.UPPER_SLOT` ribs; [decisions.md](decisions.md#what-the-2026-12-09-changes-moved)).
+`freecad_cam.py` slots the outer step down each window's centerline (three `slot_line` ops) and profiles each window's exit
+(three ops, on `EDGE_LOOPS` `upper_exit_1` to `_3`). The same frame-only chain as above, in the same order:
+
+- **The frame** is 1539.1 cm³ (was 1538.1); FR-14 removes 8.17 cm³ (was 9.18). The floor plate came out of the inventory
+  byte-identical again.
+- **G-code:** `frame_C180.ngc` and `frame_C_haas.nc` changed; the other frame programs came out identical apart from the
+  time stamp. The frame's recount is 73.55 min (was 73.60), C180 10.21 (was 10.25).
+- **CAMotics:** 0 rapids through stock; model / simulated 1540.96 / 1547.53 cm³; no gouge deeper than 1 mm and 0.025 cm³
+  left deeper than 1 mm, as before; C180 10.61 min (was 10.64).
+- **Holder check:** 0 collisions in all 8 setups. T15's shank is still 0.58 mm from the stock, at the slot's outer ends
+  (the windows' ends at the ribs have the same 0.5 mm of step past the exit). The tightest tool to a fixture is still 2.76 mm.
+- **Hours and setups did not move:** `hours.csv` came out unchanged (359.1 / 377.3 h). F-S3-3 is 15.7 min (was 15.8),
+  F-S3's recount 25.00 min (was 25.04) and its CAMotics time 26.15 (was 26.18); the frame cuts for 73.4 min (was 73.5)
+  and `per_setup.py` gives it 2545.9 cm³ of waste (was 2546.9). `dfm.py` counts 354 faces (was 336); the step's square
+  floor edges, which a flat end mill leaves anyway, are now in three pieces.
+
 **Not re-run:** `cam_sim.py --only detailed` (the reach images of the five detailed parts), `residual_report.py`,
 `toolpaths.py`, `chamber_reach.py` and `route_calcs.py`. The taps, reamers, STI taps and SAE port tools are still not
 programmed.

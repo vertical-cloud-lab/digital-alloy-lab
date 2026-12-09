@@ -657,7 +657,7 @@
      }
     ]
    },
-   "seconds": 2.0
+   "seconds": 1.7
   },
   "frame_A": {
    "part": "frame",
@@ -924,7 +924,7 @@
      }
     ]
    },
-   "seconds": 2.3
+   "seconds": 1.3
   },
   "frame_C0": {
    "part": "frame",
@@ -1076,7 +1076,7 @@
      }
     ]
    },
-   "seconds": 21.8
+   "seconds": 15.0
   },
   "frame_C90": {
    "part": "frame",
@@ -1452,7 +1452,7 @@
      }
     ]
    },
-   "seconds": 2.4
+   "seconds": 2.2
   },
   "frame_C180": {
    "part": "frame",
@@ -1474,7 +1474,7 @@
     ]
    ],
    "a_deg": 180,
-   "moves": 5760,
+   "moves": 5866,
    "fixtures": [
     {
      "name": "dummy-floor plate",
@@ -1593,7 +1593,7 @@
      "gauge_length_mm": 93.5,
      "min_clearance_to_stock_mm": {
       "c": 0.5,
-      "line": 5742,
+      "line": 5892,
       "op": "Back wall: drill 4 x 3.3 mm for 4.000 mm, z 95.00..111.00, through",
       "part": "flutes",
       "at": [
@@ -1617,7 +1617,7 @@
       "flutes": {
        "stock": {
         "c": 0.5,
-        "line": 5742
+        "line": 5892
        }
       }
      },
@@ -1633,7 +1633,7 @@
      "gauge_length_mm": 93.5,
      "min_clearance_to_stock_mm": {
       "c": 0.5,
-      "line": 5800,
+      "line": 5950,
       "op": "Back wall: drill 4 x 4.2 mm for 4.908 mm, z 103.50..111.00",
       "part": "flutes",
       "at": [
@@ -1648,7 +1648,7 @@
      },
      "min_clearance_to_fixtures_mm": {
       "c": 6.65,
-      "line": 5772,
+      "line": 5922,
       "op": "Back wall: drill 7 x 4.2 mm for 4.908 mm, z 99.50..111.00",
       "part": "flutes",
       "what": "dummy-floor plate",
@@ -1666,11 +1666,11 @@
       "flutes": {
        "stock": {
         "c": 0.5,
-        "line": 5800
+        "line": 5950
        },
        "fixture": {
         "c": 6.65,
-        "line": 5772
+        "line": 5922
        }
       }
      },
@@ -1749,7 +1749,7 @@
      "gauge_length_mm": 88.5,
      "min_clearance_to_stock_mm": {
       "c": 0.5,
-      "line": 5846,
+      "line": 5996,
       "op": "Back wall: drill 4 x 2.9 mm for 3.000 mm, z 105.50..111.00",
       "part": "flutes",
       "at": [
@@ -1773,7 +1773,7 @@
       "flutes": {
        "stock": {
         "c": 0.5,
-        "line": 5846
+        "line": 5996
        }
       }
      },
@@ -1789,8 +1789,8 @@
      "gauge_length_mm": 85.5,
      "min_clearance_to_stock_mm": {
       "c": 0.58,
-      "line": 5600,
-      "op": "Upper inlet slot exit 100 x 4 through, profile",
+      "line": 5644,
+      "op": "Upper inlet slot exit 4 tall through, window 1 of 3, profile",
       "part": "shank",
       "at": [
        113.2,
@@ -1813,19 +1813,19 @@
       "shank": {
        "stock": {
         "c": 0.58,
-        "line": 5600
+        "line": 5644
        }
       },
       "holder 04-0006": {
        "stock": {
         "c": 5.5,
-        "line": 5629
+        "line": 5673
        }
       },
       "flutes": {
        "stock": {
         "c": 0.66,
-        "line": 5637
+        "line": 5787
        }
       }
      },
@@ -1892,7 +1892,7 @@
      }
     ]
    },
-   "seconds": 6.2
+   "seconds": 8.1
   },
   "frame_C270": {
    "part": "frame",
@@ -2730,7 +2730,7 @@
      }
     ]
    },
-   "seconds": 2.0
+   "seconds": 2.1
   },
   "floor_B": {
    "part": "floor",
@@ -3138,7 +3138,7 @@
      }
     ]
    },
-   "seconds": 10.7
+   "seconds": 11.1
   }
  },
  "stock_vs_model": {
@@ -3397,9 +3397,9 @@
  "stock_vs_camotics": {
   "frame": {
    "camotics_final": "$CAMOTICS_WORK/frame_voxels.npz",
-   "this_cm3": 1547.35,
-   "camotics_cm3": 1546.59,
-   "only_here_cm3": 0.8,
+   "this_cm3": 1548.27,
+   "camotics_cm3": 1547.53,
+   "only_here_cm3": 0.79,
    "only_in_camotics_cm3": 0.04
   },
   "floor": {

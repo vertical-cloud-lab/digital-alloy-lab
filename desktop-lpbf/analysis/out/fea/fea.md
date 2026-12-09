@@ -4,9 +4,9 @@ Peak stresses at sharp re-entrant edges of the CAD (pocket floors, box-cut slots
 
 | Case | Material | Load | Max σ_vM (MPa), where | Max displacement | Criterion | Result |
 |---|---|---|---|---|---|---|
-| 1 Chamber: frame + floor plate (bonded across the floor joint), open top, full vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm net + lid 5.9 kN + door 2.4 kN + module/plenum/overflow bin 1.4 kN under the floor | 54.1 at (-107, -95, 99); 99.5 %: 22.6 | 208.2 µm; door land Δy 194.5 µm, lid land Δz 83.3 µm; floor-joint σz -13.37..0.27 MPa | SF ≥ 2 yield, Goodman ≥ 2 | SF 5.1 yield, 2.0 vs welded HAZ (110 MPa), Goodman 2.7: pass |
-| 1b Chamber: frame + floor plate + lid bonded, full vacuum, as built in lpbf_low.py | 6061-T6 aluminium | as 1, lid included | 30.3 at (60, 95, 8); 99.5 %: 10.1 | 65.0 µm at (2, -5, -2); door land Δy 4.1 µm; window seat 48.8 µm | SF ≥ 2 yield, Goodman ≥ 2 | SF 9.1 yield, 3.6 vs HAZ, Goodman 4.9: pass |
-| 1b′ Same body at +20 mbar (argon working pressure) | 6061-T6 aluminium | the vacuum loads reversed × 0.002/0.1013 | 0.60 at (60, 95, 8) | 1.28 µm; door land Δy 0.08 µm | SF ≥ 2 | SF 462: pass |
+| 1 Chamber: frame + floor plate (bonded across the floor joint), open top, full vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm net + lid 5.9 kN + door 2.4 kN + module/plenum/overflow bin 1.4 kN under the floor | 54.4 at (-107, -95, 99); 99.5 %: 21.1 | 208.0 µm; door land Δy 194.3 µm, lid land Δz 82.7 µm; floor-joint σz -15.45..0.39 MPa | SF ≥ 2 yield, Goodman ≥ 2 | SF 5.1 yield, 2.0 vs welded HAZ (110 MPa), Goodman 2.7: pass |
+| 1b Chamber: frame + floor plate + lid bonded, full vacuum, as built in lpbf_low.py | 6061-T6 aluminium | as 1, lid included | 32.9 at (-14, 95, 113); 99.5 %: 12.7 | 64.8 µm at (3, -3, -4); door land Δy 4.1 µm; window seat 51.2 µm | SF ≥ 2 yield, Goodman ≥ 2 | SF 8.4 yield, 3.3 vs HAZ, Goodman 4.5: pass |
+| 1b′ Same body at +20 mbar (argon working pressure) | 6061-T6 aluminium | the vacuum loads reversed × 0.002/0.1013 | 0.65 at (-14, 95, 113) | 1.28 µm; door land Δy 0.08 µm | SF ≥ 2 | SF 426: pass |
 | 2 Lid, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm on top + window/dose/camera loads | 50.5 at (-17, 107, 120) | 68.4 µm; window seat sag 68.0 µm, tilt 157 µrad; camera port 34.4 µm | SF ≥ 2; sag ≪ ±3.7 mm Rayleigh range | SF 5: pass |
 | 3 Door, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm inside the O-ring | 9.9 at (-47, -126, 64) | 5.2 µm | SF ≥ 2; latches at +50 mbar | SF 28; latch load 60 N each vs 3.6 kN rating: pass |
 | 4 Recoater block + arm + blade holder (first layout) | 6061-T6 | 10 N up + 10 N drag; 50 N hit | spread 13.0; hit 75.5 at (-112, 33, 14) | blade |uz| 28.2 µm (tip 28.2), |ux| 23.5 µm; over the plate Δuz 15.7 µm; hit |uz| 0 µm | < 5 µm spreading, no yield in a hit | FAIL (hit SF 3.7) |
@@ -36,8 +36,8 @@ Since 2026-11-22 every case records when it ran, on which commit of the model, i
 
 | Case | Run (UTC) | Model commit | Nodes | Solver |
 |---|---|---|---|---|
-| 1 | 2026-12-06 06:06 | 854d85a | 137,463 | ITERATIVE CHOLESKY |
-| 1b | 2026-12-06 06:17 | 854d85a+dirty | 273,357 | ITERATIVE CHOLESKY |
+| 1 | 2026-12-09 06:01 | 651d489+dirty | 166,463 | ITERATIVE CHOLESKY |
+| 1b | 2026-12-09 06:21 | 33e9646+dirty | 291,224 | ITERATIVE CHOLESKY |
 | 2 | 2026-12-05 19:38 | ee39b8f | 261,847 | ITERATIVE CHOLESKY |
 | 3 | 2026-12-05 22:25 | 9a2ae0e | 68,958 | ITERATIVE CHOLESKY |
 | 4 (as built in lpbf_low.py) | 2026-12-05 20:39 | 1b2f3ae | 312,613 | ITERATIVE CHOLESKY |

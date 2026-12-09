@@ -213,7 +213,7 @@
    },
    "frame_C180": {
     "rapids_through_stock": 0,
-    "camotics_min": 10.64
+    "camotics_min": 10.61
    },
    "frame_C270": {
     "rapids_through_stock": 0,
@@ -337,7 +337,7 @@
        "chip_load_in": 0.003,
        "mm_per_rev": null,
        "faces": [
-        "Face184"
+        "Face192"
        ],
        "start_depth": 3.9,
        "final_depth": 0.0,
@@ -368,7 +368,7 @@
        "chip_load_in": 0.005,
        "mm_per_rev": null,
        "faces": [
-        "Face184"
+        "Face192"
        ],
        "start_depth": 0.0,
        "final_depth": -58.0,
@@ -399,7 +399,7 @@
        "chip_load_in": 0.005,
        "mm_per_rev": null,
        "faces": [
-        "Face184"
+        "Face192"
        ],
        "start_depth": 0.0,
        "final_depth": -58.0,
@@ -597,7 +597,7 @@
        "chip_load_in": 0.005,
        "mm_per_rev": null,
        "faces": [
-        "Face190"
+        "Face198"
        ],
        "start_depth": 120.0,
        "final_depth": 58.0,
@@ -628,7 +628,7 @@
        "chip_load_in": 0.005,
        "mm_per_rev": null,
        "faces": [
-        "Face190"
+        "Face198"
        ],
        "start_depth": 120.0,
        "final_depth": 58.0,
@@ -638,7 +638,7 @@
        "feed_move_bbox": [
         -130.48,
         130.48,
-        -85.47,
+        -85.48,
         85.48,
         58.0,
         89.0
@@ -659,7 +659,7 @@
        "chip_load_in": 0.0008,
        "mm_per_rev": null,
        "faces": [
-        "Face164"
+        "Face172"
        ],
        "start_depth": 120.0,
        "final_depth": 117.35,
@@ -907,7 +907,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face194"
+        "Face202"
        ],
        "start_depth": 150.5,
        "final_depth": 139.5,
@@ -1043,7 +1043,7 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face195"
+        "Face203"
        ],
        "start_depth": 144.5,
        "final_depth": 140.0,
@@ -1077,7 +1077,7 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face193"
+        "Face201"
        ],
        "start_depth": 154.68,
        "final_depth": 140.0,
@@ -1145,7 +1145,7 @@
       222.0
      ],
      "gcode": "/tmp/chamber-cam/gcode/frame_C180.ngc",
-     "freecad_job_cycle_time": "00:20:02",
+     "freecad_job_cycle_time": "00:25:00",
      "ops": [
       {
        "op": "Profile005",
@@ -1216,10 +1216,10 @@
        "chip_load_in": 0.003,
        "mm_per_rev": null,
        "faces": [
-        "Edge489",
-        "Edge490",
-        "Edge491",
-        "Edge492"
+        "Edge513",
+        "Edge514",
+        "Edge515",
+        "Edge516"
        ],
        "start_depth": 106.5,
        "final_depth": 94.5,
@@ -1241,7 +1241,7 @@
       },
       {
        "op": "Custom",
-       "label": "Upper inlet slot 100 x 6.35, outer 12 mm, slotted on its centerline",
+       "label": "Upper inlet slot 6.35 tall, outer 12 mm, window 1 of 3, slotted on its centerline",
        "kind": "slot_line",
        "tool": 9,
        "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
@@ -1253,24 +1253,82 @@
        "start_depth": 111.0,
        "final_depth": 99.0,
        "step_down": null,
-       "freecad_cycle_time": "00:01:25",
+       "freecad_cycle_time": "00:00:58",
        "commands": 15,
        "feed_move_bbox": [
         112.0,
         112.0,
         -47.33,
+        -22.18,
+        99.0,
+        108.0
+       ],
+       "path_feed_mm": 114.6,
+       "path_rapid_mm": 153.5,
+       "cut_time_min": 0.23,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Custom001",
+       "label": "Upper inlet slot 6.35 tall, outer 12 mm, window 2 of 3, slotted on its centerline",
+       "kind": "slot_line",
+       "tool": 9,
+       "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
+       "rpm": 8100,
+       "feed_mm_min": 617.2,
+       "chip_load_in": 0.001,
+       "mm_per_rev": null,
+       "faces": [],
+       "start_depth": 111.0,
+       "final_depth": 99.0,
+       "step_down": null,
+       "freecad_cycle_time": "00:00:57",
+       "commands": 15,
+       "feed_move_bbox": [
+        112.0,
+        112.0,
+        -11.82,
+        11.82,
+        99.0,
+        108.0
+       ],
+       "path_feed_mm": 108.6,
+       "path_rapid_mm": 83.5,
+       "cut_time_min": 0.22,
+       "rapid_time_min": 0.0
+      },
+      {
+       "op": "Custom002",
+       "label": "Upper inlet slot 6.35 tall, outer 12 mm, window 3 of 3, slotted on its centerline",
+       "kind": "slot_line",
+       "tool": 9,
+       "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
+       "rpm": 8100,
+       "feed_mm_min": 617.2,
+       "chip_load_in": 0.001,
+       "mm_per_rev": null,
+       "faces": [],
+       "start_depth": 111.0,
+       "final_depth": 99.0,
+       "step_down": null,
+       "freecad_cycle_time": "00:00:58",
+       "commands": 15,
+       "feed_move_bbox": [
+        112.0,
+        112.0,
+        22.18,
         47.33,
         99.0,
         108.0
        ],
-       "path_feed_mm": 392.6,
-       "path_rapid_mm": 153.5,
-       "cut_time_min": 0.68,
-       "rapid_time_min": 0.01
+       "path_feed_mm": 114.6,
+       "path_rapid_mm": 82.0,
+       "cut_time_min": 0.23,
+       "rapid_time_min": 0.0
       },
       {
        "op": "Profile006",
-       "label": "Upper inlet slot exit 100 x 4 through, profile",
+       "label": "Upper inlet slot exit 4 tall through, window 1 of 3, profile",
        "kind": "profile_edges",
        "tool": 15,
        "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill, 22 mm stick-out (added: the upper inlet slot's 4 mm exit)",
@@ -1279,28 +1337,96 @@
        "chip_load_in": 0.0006,
        "mm_per_rev": null,
        "faces": [
-        "Edge512",
-        "Edge513",
-        "Edge514",
-        "Edge515"
+        "Edge540",
+        "Edge541",
+        "Edge542",
+        "Edge543"
        ],
        "start_depth": 99.0,
        "final_depth": 94.5,
        "step_down": 1.0,
-       "freecad_cycle_time": "00:06:02",
+       "freecad_cycle_time": "00:03:11",
        "commands": 46,
        "feed_move_bbox": [
         111.59,
         112.41,
         -48.37,
+        -21.22,
+        94.5,
+        98.0
+       ],
+       "path_feed_mm": 313.3,
+       "path_rapid_mm": 78.9,
+       "cut_time_min": 1.41,
+       "rapid_time_min": 0.0
+      },
+      {
+       "op": "Profile007",
+       "label": "Upper inlet slot exit 4 tall through, window 2 of 3, profile",
+       "kind": "profile_edges",
+       "tool": 15,
+       "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill, 22 mm stick-out (added: the upper inlet slot's 4 mm exit)",
+       "rpm": 8100,
+       "feed_mm_min": 246.9,
+       "chip_load_in": 0.0006,
+       "mm_per_rev": null,
+       "faces": [
+        "Edge548",
+        "Edge549",
+        "Edge550",
+        "Edge551"
+       ],
+       "start_depth": 99.0,
+       "final_depth": 94.5,
+       "step_down": 1.0,
+       "freecad_cycle_time": "00:03:08",
+       "commands": 46,
+       "feed_move_bbox": [
+        111.59,
+        112.41,
+        -12.87,
+        12.78,
+        94.5,
+        98.0
+       ],
+       "path_feed_mm": 298.3,
+       "path_rapid_mm": 69.5,
+       "cut_time_min": 1.35,
+       "rapid_time_min": 0.0
+      },
+      {
+       "op": "Profile008",
+       "label": "Upper inlet slot exit 4 tall through, window 3 of 3, profile",
+       "kind": "profile_edges",
+       "tool": 15,
+       "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill, 22 mm stick-out (added: the upper inlet slot's 4 mm exit)",
+       "rpm": 8100,
+       "feed_mm_min": 246.9,
+       "chip_load_in": 0.0006,
+       "mm_per_rev": null,
+       "faces": [
+        "Edge552",
+        "Edge553",
+        "Edge554",
+        "Edge555"
+       ],
+       "start_depth": 99.0,
+       "final_depth": 94.5,
+       "step_down": 1.0,
+       "freecad_cycle_time": "00:03:13",
+       "commands": 46,
+       "feed_move_bbox": [
+        111.59,
+        112.41,
+        21.13,
         48.28,
         94.5,
         98.0
        ],
-       "path_feed_mm": 1008.3,
-       "path_rapid_mm": 131.1,
-       "cut_time_min": 4.23,
-       "rapid_time_min": 0.01
+       "path_feed_mm": 313.3,
+       "path_rapid_mm": 71.0,
+       "cut_time_min": 1.41,
+       "rapid_time_min": 0.0
       },
       {
        "op": "Helix005",
@@ -1313,7 +1439,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face221"
+        "Face231"
        ],
        "start_depth": 111.0,
        "final_depth": 99.5,
@@ -1380,8 +1506,8 @@
        "faces": [
         "Face106",
         "Face107",
-        "Face124",
-        "Face129"
+        "Face128",
+        "Face137"
        ],
        "start_depth": 111.0,
        "final_depth": 95.0,
@@ -1449,8 +1575,8 @@
        "faces": [
         "Face108",
         "Face110",
-        "Face130",
-        "Face132"
+        "Face138",
+        "Face140"
        ],
        "start_depth": 111.0,
        "final_depth": 103.5,
@@ -1484,7 +1610,7 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face277"
+        "Face295"
        ],
        "start_depth": 99.5,
        "final_depth": 95.0,
@@ -1520,8 +1646,8 @@
        "faces": [
         "Face101",
         "Face109",
-        "Face122",
-        "Face131"
+        "Face126",
+        "Face139"
        ],
        "start_depth": 111.0,
        "final_depth": 105.5,
@@ -1547,14 +1673,14 @@
      ],
      "haas_program": "/tmp/chamber-cam/gcode/frame_C_haas.nc",
      "totals": {
-      "path_feed_mm": 6065.3,
-      "path_rapid_mm": 6782.7,
-      "cut_time_min": 9.98,
-      "rapid_time_min": 0.27,
-      "total_min": 10.25,
-      "total_hms": "0:10:14",
+      "path_feed_mm": 5927.1,
+      "path_rapid_mm": 7036.5,
+      "cut_time_min": 9.93,
+      "rapid_time_min": 0.28,
+      "total_min": 10.21,
+      "total_hms": "0:10:12",
       "tool_changes": 8,
-      "freecad_sum_of_op_cycle_times_min": 20.03
+      "freecad_sum_of_op_cycle_times_min": 25.0
      }
     },
     {
@@ -1602,7 +1728,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face137"
+        "Face145"
        ],
        "start_depth": 156.0,
        "final_depth": 139.5,
@@ -1635,7 +1761,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face147"
+        "Face155"
        ],
        "start_depth": 156.0,
        "final_depth": 139.5,
@@ -1668,7 +1794,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face143"
+        "Face151"
        ],
        "start_depth": 156.0,
        "final_depth": 154.68,
@@ -1701,7 +1827,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face233"
+        "Face243"
        ],
        "start_depth": 156.0,
        "final_depth": 144.5,
@@ -1734,10 +1860,10 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face134",
-        "Face136",
-        "Face140",
-        "Face141"
+        "Face142",
+        "Face144",
+        "Face148",
+        "Face149"
        ],
        "start_depth": 156.0,
        "final_depth": 148.5,
@@ -1771,7 +1897,7 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face290"
+        "Face308"
        ],
        "start_depth": 144.5,
        "final_depth": 140.0,
@@ -1805,7 +1931,7 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face289"
+        "Face307"
        ],
        "start_depth": 154.68,
        "final_depth": 140.0,
@@ -1839,10 +1965,10 @@
        "chip_load_in": null,
        "mm_per_rev": 0.08,
        "faces": [
-        "Face135",
-        "Face138",
-        "Face144",
-        "Face148"
+        "Face143",
+        "Face146",
+        "Face152",
+        "Face156"
        ],
        "start_depth": 156.0,
        "final_depth": 150.5,
@@ -1876,10 +2002,10 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face139",
-        "Face142",
-        "Face146",
-        "Face149"
+        "Face147",
+        "Face150",
+        "Face154",
+        "Face157"
        ],
        "start_depth": 156.0,
        "final_depth": 143.5,
@@ -1916,9 +2042,9 @@
      }
     }
    ],
-   "total_min": 73.6,
-   "freecad_total_min": 107.53,
-   "total_hms": "1:13:36"
+   "total_min": 73.56,
+   "freecad_total_min": 112.5,
+   "total_hms": "1:13:33"
   },
   "floor": {
    "setups": [

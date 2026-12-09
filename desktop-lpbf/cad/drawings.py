@@ -14,7 +14,7 @@ drawing numbers.
 "Made" parts: every part inventory.py's kind() calls machined from stock or sheet-and-weld, plus the made parts it files
 as bought (the overflow bin and its cam parts, the purge tube's fitting, stop, lever and sleeve, the door balance's shaft and
 covers, the liners and tabs, ...: EXTRA below), for the M50 machine with the monitoring hardware and the brush cartridge,
-and the S25 and L75 modules' own parts.
+the S25 and L75 modules' own parts, and the parts only the default M50 has (the LP blanking cap, since 2026-12-09).
 
 The drawings are generated, not checked: no machinist or engineer has reviewed them. Every sheet says so.
 
@@ -1323,11 +1323,17 @@ def collect(only=None):
     picked = []          # (part, kind, module tag)
     seen = set()
     mods = os.environ.get("DWG_MODULES", "M50,S25,L75").split(",")
-    for mod, brush in (("M50", True), ("S25", False), ("L75", False)):
+    # the last pass is the default M50 (monitoring off): since 2026-12-09 it has made parts the monitoring build replaces,
+    # such as the LP blanking cap (the adapter boss takes its place there), and only those it adds (seen) get sheets
+    for mod, brush, mon in (("M50", True, True), ("S25", False, True), ("L75", False, True), ("M50", False, False)):
         if mod not in mods:
             continue
-        parts = M.build(include_tray=False, module=mod, fasteners=True, monitoring=True, brush=brush)
-        ALL_GLANDS.update(M.GLANDS)
+        parts = M.build(include_tray=False, module=mod, fasteners=True, monitoring=mon, brush=brush)
+        if mon:
+            ALL_GLANDS.update(M.GLANDS)
+        else:                                            # same glands as the M50 pass; keep those, add any new
+            for k_, v_ in M.GLANDS.items():
+                ALL_GLANDS.setdefault(k_, v_)
         for p in parts:
             k = made_kind(p, inv_kind(p))
             if not k:
