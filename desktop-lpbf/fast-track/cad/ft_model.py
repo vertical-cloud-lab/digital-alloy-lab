@@ -197,7 +197,11 @@ T3 = dict(
     hopper=(30.0, 57.0, 95.0), hopper_v=30.0,   # 30 (x) x 57 (y), top 95 above the bed, a 64 deg V below z 30: ~125 cm3,
                                              # the 164 g smallest load (~122 cm3, PR 339 §10.2) without a refill
     park=(-64.0, 76.5),                      # hopper centre: outlet 8 mm left of the plate; blade 1.5 mm into the slot
-    feed_od=9.525, exh_od=12.7, exh_main_od=19.05,   # 3/8 in. feed; 1/2 in. branches; 3/4 in. main exhaust (86 L/min)
+    feed_od=9.525, exh_od=12.7, exh_main_od=19.05,   # 3/8 in. feed; 1/2 in. branches; 3/4 in. main exhaust (86 L/min):
+                                             # thin-wall (1/2 x 0.035, 3/4 x 0.049 in.), a 1 in. bore outside and a
+                                             # HEPA housing with 3/4 NPT ports keep the box at +14.9 mbar lasing with
+                                             # the CB75 (as first drawn +19.6: no room for the relief under the door's
+                                             # +22; fast_track.py gas_line())
     lpm=86.0,                                # argon while lasing: 1.2 x FT-1's 0.6 L/min per mm of slot (PR 339 §6.2)
 )
 D25 = dict(plate_d=24.8, sleeve=(39.8, 25.0, 40.0), flange=(46.0, 4.0),   # Ø25 sleeve in the Ø40 well: a bottom flange
