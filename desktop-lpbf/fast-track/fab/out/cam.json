@@ -1126,7 +1126,7 @@
    "pid": "MK-02b",
    "setup": "MK-02b_A",
    "up": "-Z",
-   "label": "bottom up: face, window recess, the \u00d890 aperture to the flange's top (z 6)",
+   "label": "bottom up: face, window recess",
    "repeat": 1,
    "g0_links_to_g1": 0,
    "rotation": [
@@ -1177,24 +1177,13 @@
      "commands": 123,
      "cut_min": 3.0,
      "rapid_min": 0.01
-    },
-    {
-     "label": "aperture \u00d890 about the window's center, ft_model, from below through the flange, helix z 0.00 to -6.00",
-     "tool": 2,
-     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
-     "feed_mm_min": 1737.4,
-     "kind": "bore",
-     "freecad_cycle_time": "Cycletime Error",
-     "commands": 167,
-     "cut_min": 5.21,
-     "rapid_min": 0.02
     }
    ],
    "errors": [],
-   "tool_changes": 3,
-   "cut_min": 9.32,
-   "rapid_min": 0.03,
-   "total_min": 9.35,
+   "tool_changes": 2,
+   "cut_min": 4.11,
+   "rapid_min": 0.02,
+   "total_min": 4.13,
    "freecad_cycle_min": 4.57,
    "freecad_job_cycle": "00:04:34"
   },
@@ -1202,9 +1191,9 @@
    "pid": "MK-02b",
    "setup": "MK-02b_B",
    "up": "+Z",
-   "label": "top up: face the spigot top, cut round the spigot to 6.0, the spigot's bore, c'sinks, outline",
+   "label": "top up: face the spigot top, cut round the spigot to 6.0, the bore through, c'sinks, outline",
    "repeat": 1,
-   "g0_links_to_g1": 1097,
+   "g0_links_to_g1": 1133,
    "rotation": [
     [
      1,
@@ -1238,9 +1227,9 @@
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "face",
-     "freecad_cycle_time": "00:00:40",
-     "commands": 29,
-     "cut_min": 0.61,
+     "freecad_cycle_time": "00:00:45",
+     "commands": 31,
+     "cut_min": 0.69,
      "rapid_min": 0.0
     },
     {
@@ -1256,26 +1245,26 @@
      "rapid_min": 0.01
     },
     {
-     "label": "beam-tube spigot \u00d887 x 1.5 wall x 3 tall, centered on the tube, round it: down to the face, adaptive outside to z 6.00",
+     "label": "beam-tube spigot \u00d891 x 1.5 wall x 3 tall, centered on the tube, round it: down to the face, adaptive outside to z 6.00",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "boss",
      "safe_z": 13.85,
-     "freecad_cycle_time": "00:04:33",
-     "commands": 3592,
-     "cut_min": 4.1,
+     "freecad_cycle_time": "00:04:27",
+     "commands": 3503,
+     "cut_min": 3.94,
      "rapid_min": 0.0
     },
     {
-     "label": "the spigot's bore \u00d884 about the tube's center, through the spigot only, helix z 9.00 to 6.00",
+     "label": "bore \u00d888 about the tube's center, through the spigot and the flange, helix z 9.00 to -0.50",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "bore",
-     "freecad_cycle_time": "00:05:09",
-     "commands": 119,
-     "cut_min": 3.04,
+     "freecad_cycle_time": "00:13:51",
+     "commands": 231,
+     "cut_min": 7.64,
      "rapid_min": 0.02
     },
     {
@@ -1305,11 +1294,11 @@
    ],
    "errors": [],
    "tool_changes": 3,
-   "cut_min": 10.36,
+   "cut_min": 14.88,
    "rapid_min": 0.08,
-   "total_min": 10.44,
-   "freecad_cycle_min": 15.27,
-   "freecad_job_cycle": "00:15:16"
+   "total_min": 14.96,
+   "freecad_cycle_min": 23.95,
+   "freecad_job_cycle": "00:23:57"
   },
   {
    "pid": "MK-02c",

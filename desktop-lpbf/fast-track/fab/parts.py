@@ -707,59 +707,50 @@ def mk02_box():
                    "8 x M3 flat heads at r %.0f (ft_model's first M4 at r 55.5, whose 9.2 c'sink breaks the Ø120 rim, M3 at r 55 since 262e1da; see "
                    "MK-02b)" % STK_R]
     out.append(pc)
-    # --- retaining flange with the beam tube's spigot ---
+    # --- retaining flange with the beam tube's spigot (ft_model d82410f: everything that meets the tube is about its center) ---
     t = 6.0
-    sp_r, sp_h = W3["spigot"]
+    sp_r, sp_h = W3["spigot_lo"]                    # Ø91 x 3 spigot (1.5 wall) about the tube's center
+    fl_ir = W3["flange_ir"]                         # the flange bored Ø88 about the tube's center: Ø88 from the window up
     sx, sy = TXB - WX, TYB - WY                     # (0, -3.5): the tube's center from the window's
-    pc = Piece("MK-02b", "MK-02", "Window retaining flange Ø120 (box; beam-tube spigot Ø%.0f on top)" % (2 * sp_r),
-               material="6061-T651", qty=1, route="CNC mill", state="S2",
+    pc = Piece("MK-02b", "MK-02", "Window retaining flange Ø120 (box; Ø%.0f bore and Ø%.0f spigot about the beam tube)"
+               % (2 * fl_ir, 2 * sp_r), material="6061-T651", qty=1, route="CNC mill", state="S2",
                stock="1/2 in. 6061-T651 plate (12.7) faced to %.1f, 126 x 126" % (t + sp_h),
                stock_pn="McMaster 89155K135 (1/2 x 12 x 24 in.)", blank=blank_box(-63, 63, -63, 63, -1.85, t + sp_h + 1.85),
-               pos="part z 0 = flange underside = ring top (world z %.2f); the spigot at part (%.1f, %.1f) is the beam "
-                   "tube's center" % (L_BOX["roof_out"] + hr, sx, sy))
+               pos="part z 0 = flange underside = ring top (world z %.2f); the bore and the spigot are about part "
+                   "(%.1f, %.1f), the beam tube's center" % (L_BOX["roof_out"] + hr, sx, sy))
     sp = ring(sp_r, sp_r - 1.5, t - 0.01, t + sp_h, sx, sy)
-    ri_w = W3["ring_ir"]                            # the aperture: Ø90 about the window's center (ft_model, 262e1da)
     pc.solid = cyl(ro, 0, t).fuse(sp).clean()
-    pc.bore("aperture Ø%.0f about the window's center (ft_model), from below through the flange" % (2 * ri_w), ri_w,
-            0.0, 0.0, 0.0, t, axis="+z", tool=2)
-    pc.bore("the spigot's bore Ø%.0f about the tube's center, through the spigot only" % (2 * (sp_r - 1.5)), sp_r - 1.5,
-            sx, sy, t + sp_h, t, tool=2)
-    pc.pocket("window recess Ø%.1f x 0.7 (window's top gasket)" % (2 * rs), cyl(rs, -1, 0.7), (sx, sy - sp_r - 1.0, 0.7),
+    pc.bore("bore Ø%.0f about the tube's center, through the spigot and the flange" % (2 * fl_ir), fl_ir, sx, sy,
+            t + sp_h, 0, tool=2)
+    pc.pocket("window recess Ø%.1f x 0.7 (window's top gasket)" % (2 * rs), cyl(rs, -1, 0.7), (sx, sy - fl_ir - 1.0, 0.7),
               axis="+z", tool=3)
     pc.boss("beam-tube spigot Ø%.0f x 1.5 wall x %.0f tall, centered on the tube (round it: down to the face)"
             % (2 * sp_r, sp_h), (sx + sp_r - 0.75, sy, t + sp_h), t, tool=2)
     pc.hole("A", "csk", "M3", [(*polar(STK_R, 45 * k), t) for k in range(8)], through=True,
             note="M3 x 20 flat-head ISO 10642, flush (the tube's half-shells slide off over them)")
-    pc.setup("-Z", face=(2, 1.85), label="bottom up: face, window recess, the Ø%.0f aperture to the flange's top (z %.0f)"
-             % (2 * ri_w, t))
+    pc.setup("-Z", face=(2, 1.85), label="bottom up: face, window recess")
     pc.setup("+Z", face=(2, t + sp_h), outline=(2, -0.3), label="top up: face the spigot top, cut round the spigot "
-             "to 6.0, the spigot's bore, c'sinks, outline", hold="screwed down through holes A to a sacrificial plate")
-    need = M.beam_need_r("FT-1", L_BOX["roof_out"] + hr, (WX, WY))
-    # the spigot (r 42-43.5 about the tube's center, 3.5 mm off the window's) stands on the flange only where the flange
-    # is outside the Ø90 aperture: its inner edge over 64 deg of arc at -y, its outer edge over 133 deg
-    on_o = sum(1 for k in range(3600) if math.hypot(sx + sp_r * math.cos(k * math.pi / 1800),
-                                                    sy + sp_r * math.sin(k * math.pi / 1800)) > ri_w) / 10.0
-    on_i = sum(1 for k in range(3600) if math.hypot(sx + (sp_r - 1.5) * math.cos(k * math.pi / 1800),
-                                                    sy + (sp_r - 1.5) * math.sin(k * math.pi / 1800)) > ri_w) / 10.0
-    over = ri_w - (sp_r - abs(sy))                  # how far the aperture reaches past the spigot's outer edge (+y)
-    leak = ri_w - (W3["tube_or"] - abs(sy))         # and past the beam tube's outside (+y), at the flange's top
+             "to 6.0, the bore through, c'sinks, outline", hold="screwed down through holes A to a sacrificial plate")
+    need = M.beam_need_r("FT-1", L_BOX["roof_out"] + hr, (TXB, TYB))
+    rim = rs - 0.25 - (fl_ir + abs(sy))             # the window's seat left under the bore at -y
+    csk_r = 6.9 / 2                                 # M3 flat head's c'sink
+    to_sp = min(math.hypot(STK_R * math.cos(math.radians(45 * k)) - sx, STK_R * math.sin(math.radians(45 * k)) - sy)
+                for k in range(8)) - sp_r - csk_r
     pc.tol += ["recess depth 0.70 +0.05/0 (sets the gaskets' squeeze: 1.6 mm of FKM to 1.2)",
-               "spigot OD %.2f -0.10/0 (the tube's bore is 88.9 on 3-3/4 x 1/8 in. tube)" % (2 * sp_r)]
-    pc.changes += ["FT-1T3 (new): ft_model's Ø120 x 6 flange with the Ø%.0f x 1.5 spigot centered on the tube (%.1f mm "
-                   "off the window's center)" % (2 * sp_r, -sy),
-                   "aperture Ø%.0f about the window's center through the flange, as ft_model (the coordinator, "
-                   "2026-12-09: Ø84 about the tube's center left 0.09 mm to the beam at the worst galvo pivot, Ø90 "
-                   "about the window's 7.53, or 4.71 over the whole pivot range); beam_need_r here: r %.1f, %.1f mm "
-                   "margin. The spigot keeps its Ø%.0f bore about the tube's center, through its 3 mm only"
-                   % (2 * ri_w, need, ri_w - need, 2 * (sp_r - 1.5)),
-                   "CAD question: the aperture undercuts the spigot. The spigot stands on the flange over %.0f deg of "
-                   "its outer edge and %.0f deg of its inner edge (at -y); elsewhere its 1.5 x 3 mm ring bridges the "
-                   "aperture, which reaches %.1f mm past its outer edge at +y. And at +y the aperture reaches %.1f mm "
-                   "past the beam tube's outside (Ø%.0f), so the joint is open to the box there over about 90 deg"
-                   % (on_o, on_i, over, leak, 2 * W3["tube_or"]),
-                   "8 x M3 flat heads at r %.0f: ft_model's first M4 at r 55.5 need a 9.2 c'sink, 0.1 mm past the Ø120 "
-                   "rim; M3's 6.9 leaves 1.5 mm to the rim and 1.6 mm to the spigot's foot (ft_model has M3 at r 55 "
-                   "since 262e1da)" % STK_R]
+               "spigot OD %.2f -0.10/0 (the half-shells' counterbore is Ø%.0f); bore and spigot concentric within 0.05"
+               % (2 * sp_r, 2 * W3["tube_cb"][0])]
+    pc.changes += ["FT-1T3 (new): ft_model's Ø120 x 6 flange about the window's center",
+                   "d82410f (ft_model, answering this fab's question on 262e1da's Ø90 about the window's center, whose "
+                   "aperture undercut the spigot over 227 deg and ran 1.0 mm past the tube's outside at +y): bored "
+                   "Ø%.0f about the tube's center (%.1f mm off the window's), with a Ø%.0f x 1.5 wall x %.0f spigot "
+                   "about it, so the bore is Ø%.0f from the window up and the spigot sits on the flange all round. The "
+                   "bore and the spigot are cut in the one top setup, about the one center" % (2 * fl_ir, -sy, 2 * sp_r,
+                                                                                            sp_h, 2 * fl_ir),
+                   "the window keeps a %.1f mm seat under the bore at -y; beam_need_r about the tube's center at the "
+                   "flange: r %.1f, %.1f mm margin (ft_model: +2.09 mm to 2w at pivot 439)" % (rim, need, fl_ir - need),
+                   "8 x M3 flat heads at r %.0f about the window: ft_model's first M4 at r 55.5 needed a 9.2 c'sink, "
+                   "0.1 mm past the Ø120 rim; M3's 6.9 leaves 1.5 mm to the rim and %.1f mm to the spigot's foot "
+                   "(ft_model has M3 at r 55 since 262e1da)" % (STK_R, to_sp)]
     out.append(pc)
     # --- inner clamp ring (under the door) ---
     pc = Piece("MK-02c", "MK-02", "Inner clamp ring Ø120 (box)", material="6061-T651", qty=1, route="CNC mill",
@@ -1582,6 +1573,9 @@ def mk10_tube(which):
                stock=stock, stock_pn="6061 round tube (PN not read)", blank=blank_cyl(ro, -2.0, ln + 2.0),
                pos="part z 0 = bottom end on the window flange's spigot; the halves slide off along %s" % split)
     turned = ring(ro, ri, 0, ln)
+    if box_:                                        # ft_model d82410f: a counterbore over the flange's Ø91 spigot
+        cbr, cbd = W3["tube_cb"]
+        turned = turned.cut(cyl(cbr, -1.0, cbd))
     pc.pre = turned
     pc.solid = turned
     zm = ln / 2
@@ -1600,6 +1594,9 @@ def mk10_tube(which):
     kerf = box(-0.4, 0.4, -ro - 1, ro + 1, -1, ln + 1) if split == "x" else box(-ro - 1, ro + 1, -0.4, 0.4, -1, ln + 1)
     pc.cut(kerf)
     pc.lathe_op("saw, face both ends to %.1f +-0.2, deburr" % ln, 2 * face_min(2 * ro, 2 * ri) + 4.0)
+    if box_:
+        pc.lathe_op("bore the lower end Ø%.0f x %.1f deep for the flange's Ø%.0f spigot (boring bar)"
+                    % (2 * cbr, cbd, 2 * W3["spigot_lo"][0]), 10.0)
     pc.manual.append(("slit both seams with a 0.8 mm slitting saw (tube in a fixture), deburr", 25.0 if not box_ else 35.0))
     pc.manual.append(("bond a 0.5 mm light-baffle strip along the inside of one half's seams", 10.0))
     pc.setup("+" + sa.upper(), label="+%s seam up in V-blocks: 4 x M3 for its toggle clamp" % sa, hold="V-blocks")
@@ -1607,9 +1604,15 @@ def mk10_tube(which):
     pc.tol += ["length %.1f +-0.2; ends square within 0.1 (it butts on the flange and the collar)" % ln,
                "the halves match at the seams within 0.2 (light-tight with the baffle strip)"]
     if box_:
+        pc.tol += ["lower end's counterbore Ø%.1f +0.1/0 x %.1f +0.2/0, concentric with the bore within 0.1" % (2 * cbr, cbd)]
+    if box_:
         pc.changes += ["FT-1T3 (new): the box's center section for the Ø100 window stack: ft_model's Ø95 x Ø88, from "
-                       "3-3/4 x 1/8 in. tube as bought (ID 88.9: the Ø87 spigots sit in it with 0.95 mm a side, "
-                       "ft_model 0.5), %.1f long; it seats over the flange's and the collar's spigots" % ln,
+                       "3-3/4 x 1/8 in. tube as bought (ID 88.9: the collar's Ø87 spigot sits in it with 0.95 mm a "
+                       "side, ft_model 0.5), %.1f long" % ln,
+                       "d82410f (ft_model): the lower end counterbored Ø%.0f x %.1f over the flange's Ø%.0f x %.0f "
+                       "spigot (0.5 mm a side and 0.5 mm over its top); the wall there is %.2f mm on the 95.25 tube "
+                       "(ft_model 1.75 on Ø95). Turned before the tube is slit" % (2 * cbr, cbd, 2 * W3["spigot_lo"][0],
+                                                                                 W3["spigot_lo"][1], ro - cbr),
                        "split lengthwise in two half-shells held by 2 toggle clamps, as round 3's"]
     else:
         pc.changes += ["v2: the beam tube's center section, split lengthwise into two half-shells held by 2 toggle "
@@ -2677,9 +2680,9 @@ def mk28():
              hold="vise on the bar's z edges, on parallels")
     pc.setup("+X", face=(2, xw), label="wall face up: face to 4.00, 2 x M2", hold="vise on the outline")
     pc.setup("-Z", label="bottom edge up: cord slot", hold="vise on the 4 mm faces")
-    pc.changes += ["new (FT-1T3, ft_model MK-28): ft_model's clamp (x -19..-15, z 3-12) floats 9 mm from the V; here it "
+    pc.changes += ["new (FT-1T3, ft_model MK-28): ft_model's first clamp (x -19..-15, z 3-12) floated 9 mm from the V; here it "
                    "runs up wall A's outside to z %.0f and screws through the vertical wall with 2 x M2 at z %.0f, as "
-                   "MK-08c does on the Ø40 hopper" % (zc1, zcs),
+                   "MK-08c does on the Ø40 hopper (ft_model draws it so since d82410f)" % (zc1, zcs),
                    "the cord at x %.0f, z 1.5 (ft_model), in a 3.2 x 1.6 slot along the bottom edge" % xc_]
     out.append(pc)
     # ---- arm ----

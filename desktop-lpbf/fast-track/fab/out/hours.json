@@ -129,7 +129,7 @@
   {
    "pid": "MK-02b",
    "mk": "MK-02",
-   "name": "Window retaining flange \u00d8120 (box; beam-tube spigot \u00d887 on top)",
+   "name": "Window retaining flange \u00d8120 (box; \u00d888 bore and \u00d891 spigot about the beam tube)",
    "state": "S2",
    "qty": 1,
    "route": "CNC mill",
@@ -141,18 +141,18 @@
    "tapped": 0,
    "cam_h": 1.82,
    "setup_h": 1.5,
-   "program_min": 19.8,
-   "freecad_min": 19.8,
-   "machine_min": 20.2,
+   "program_min": 19.1,
+   "freecad_min": 28.5,
+   "machine_min": 19.4,
    "lathe_min": 0,
    "manual_min": 0,
-   "run_h": 0.34,
+   "run_h": 0.32,
    "deburr_h": 0.25,
-   "total_h": 3.91,
-   "low_h": 1.95,
-   "high_h": 5.41,
+   "total_h": 3.89,
+   "low_h": 1.94,
+   "high_h": 5.55,
    "split": "in house",
-   "byu_h_split": 3.91,
+   "byu_h_split": 3.89,
    "seal": false,
    "large": false,
    "outside": "",
@@ -1159,15 +1159,15 @@
    "program_min": 0.1,
    "freecad_min": 0.8,
    "machine_min": 1.9,
-   "lathe_min": 4.1,
+   "lathe_min": 14.1,
    "manual_min": 45.0,
-   "run_h": 0.85,
+   "run_h": 1.02,
    "deburr_h": 0.25,
-   "total_h": 6.42,
-   "low_h": 3.13,
-   "high_h": 9.34,
+   "total_h": 6.59,
+   "low_h": 3.3,
+   "high_h": 9.59,
    "split": "in house",
-   "byu_h_split": 6.42,
+   "byu_h_split": 6.59,
    "seal": false,
    "large": false,
    "outside": "",
@@ -2635,23 +2635,23 @@
    }
   },
   "S2": {
-   "h": 27.63,
-   "low": 14.76,
-   "high": 42.9,
-   "split": 24.37,
-   "prog": 106.7,
+   "h": 27.78,
+   "low": 14.92,
+   "high": 43.29,
+   "split": 24.52,
+   "prog": 106.0,
    "cam": 12.42,
    "n": 7,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0,
    "reviewed": {
     "machinist": [
-     18.38,
-     23.11
+     18.61,
+     23.6
     ],
     "student": [
-     22.31,
-     29.96
+     22.63,
+     30.7
     ]
    }
   },
@@ -2752,50 +2752,50 @@
    "outside_usd_high": 0.0
   },
   "S2": {
-   "h": 73.57,
-   "low": 34.17,
-   "high": 105.86,
-   "split": 54.68,
+   "h": 73.72,
+   "low": 34.33,
+   "high": 106.25,
+   "split": 54.83,
    "cam": 32.06,
    "n": 17,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-0": {
-   "h": 132.31,
-   "low": 65.8,
-   "high": 201.32,
-   "split": 113.42,
+   "h": 132.46,
+   "low": 65.96,
+   "high": 201.71,
+   "split": 113.57,
    "cam": 56.24,
    "n": 31,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-1": {
-   "h": 165.22,
-   "low": 81.16,
-   "high": 247.79,
-   "split": 141.09,
+   "h": 165.37,
+   "low": 81.32,
+   "high": 248.18,
+   "split": 141.24,
    "cam": 71.41,
    "n": 40,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-1T3": {
-   "h": 254.06,
-   "low": 124.32,
-   "high": 385.59,
-   "split": 229.93,
+   "h": 254.21,
+   "low": 124.48,
+   "high": 385.98,
+   "split": 230.08,
    "cam": 112.04,
    "n": 60,
    "outside_usd_low": 350.0,
    "outside_usd_high": 1250.0
   },
   "FT-1V": {
-   "h": 227.9,
-   "low": 113.48,
-   "high": 339.05,
-   "split": 198.42,
+   "h": 228.05,
+   "low": 113.64,
+   "high": 339.44,
+   "split": 198.57,
    "cam": 96.68,
    "n": 54,
    "outside_usd_low": 0.0,
@@ -2803,10 +2803,10 @@
   }
  },
  "total": {
-  "h": 316.74,
-  "low": 156.64,
-  "high": 476.85,
-  "split": 287.26,
+  "h": 316.89,
+  "low": 156.8,
+  "high": 477.24,
+  "split": 287.41,
   "cam": 137.31,
   "n": 74,
   "outside_usd_low": 350.0,
@@ -2884,10 +2884,10 @@
     "lathe_setups": 0
    },
    "S2": {
-    "machinist_low": 18.38,
-    "machinist_high": 23.11,
-    "student_low": 22.31,
-    "student_high": 29.96,
+    "machinist_low": 18.61,
+    "machinist_high": 23.6,
+    "student_low": 22.63,
+    "student_high": 30.7,
     "mill_setups": 12,
     "lathe_setups": 2
    },
@@ -2934,51 +2934,51 @@
     "lathe_setups": 0
    },
    "S2": {
-    "machinist_low": 45.79,
-    "machinist_high": 58.06,
-    "student_low": 54.88,
-    "student_high": 74.04,
+    "machinist_low": 46.02,
+    "machinist_high": 58.55,
+    "student_low": 55.2,
+    "student_high": 74.77,
     "mill_setups": 34,
     "lathe_setups": 2
    },
    "FT-0": {
-    "machinist_low": 86.35,
-    "machinist_high": 111.77,
-    "student_low": 105.08,
-    "student_high": 146.01,
+    "machinist_low": 86.58,
+    "machinist_high": 112.25,
+    "student_low": 105.4,
+    "student_high": 146.74,
     "mill_setups": 57,
     "lathe_setups": 15
    },
    "FT-1": {
-    "machinist_low": 106.99,
-    "machinist_high": 138.47,
-    "student_low": 129.05,
-    "student_high": 178.96,
+    "machinist_low": 107.23,
+    "machinist_high": 138.95,
+    "student_low": 129.37,
+    "student_high": 179.69,
     "mill_setups": 74,
     "lathe_setups": 15
    },
    "FT-1T3": {
-    "machinist_low": 164.21,
-    "machinist_high": 214.9,
-    "student_low": 198.91,
-    "student_high": 279.49,
+    "machinist_low": 164.44,
+    "machinist_high": 215.38,
+    "student_low": 199.23,
+    "student_high": 280.22,
     "mill_setups": 114,
     "lathe_setups": 27
    },
    "FT-1V": {
-    "machinist_low": 150.31,
-    "machinist_high": 196.77,
-    "student_low": 183.02,
-    "student_high": 257.79,
+    "machinist_low": 150.55,
+    "machinist_high": 197.25,
+    "student_low": 183.34,
+    "student_high": 258.52,
     "mill_setups": 98,
     "lathe_setups": 21
    }
   },
   "total": {
-   "machinist_low": 207.53,
-   "machinist_high": 273.2,
-   "student_low": 252.88,
-   "student_high": 358.32,
+   "machinist_low": 207.76,
+   "machinist_high": 273.69,
+   "student_low": 253.2,
+   "student_high": 359.06,
    "mill_setups": 138,
    "lathe_setups": 33
   },
@@ -3015,12 +3015,12 @@
    },
    "MK-02b": {
     "machinist": [
-     2.46,
-     3.09
+     2.45,
+     3.08
     ],
     "student": [
-     2.9,
-     3.84
+     2.89,
+     3.83
     ]
    },
    "MK-02c": {
@@ -3305,12 +3305,12 @@
    },
    "MK-10a": {
     "machinist": [
-     4.36,
-     6.19
+     4.61,
+     6.69
     ],
     "student": [
-     5.58,
-     8.67
+     5.92,
+     9.42
     ]
    },
    "MK-10b": {

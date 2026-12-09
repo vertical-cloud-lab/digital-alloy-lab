@@ -632,40 +632,40 @@
     {
      "setup": "MK-02b_A",
      "up": "-Z",
-     "segments": 3814,
-     "removed_cm3": 69.71,
-     "minutes_from_moves": 9.33,
-     "minutes_recount": 9.35,
+     "segments": 854,
+     "removed_cm3": 37.78,
+     "minutes_from_moves": 4.12,
+     "minutes_recount": 4.13,
      "minutes_freecad": 4.57,
-     "stamp_s": 2.7,
+     "stamp_s": 1.8,
      "rapid_moves_through_target": 0
     },
     {
      "setup": "MK-02b_B",
      "up": "+Z",
-     "segments": 8080,
-     "removed_cm3": 106.5,
-     "minutes_from_moves": 10.43,
-     "minutes_recount": 10.44,
-     "minutes_freecad": 15.27,
-     "stamp_s": 3.1,
+     "segments": 10633,
+     "removed_cm3": 136.96,
+     "minutes_from_moves": 14.93,
+     "minutes_recount": 14.96,
+     "minutes_freecad": 23.95,
+     "stamp_s": 3.5,
      "rapid_moves_through_target": 0
     }
    ],
    "start_cm3": 204.61,
-   "target_cm3": 28.27,
-   "expected_removal_cm3": 176.34,
-   "removed_cm3": 176.21,
-   "removed_pct_of_expected": 99.9,
-   "gouge_cm3": 0.015,
+   "target_cm3": 29.81,
+   "expected_removal_cm3": 174.8,
+   "removed_cm3": 174.74,
+   "removed_pct_of_expected": 100.0,
+   "gouge_cm3": 0.013,
    "gouge_deep_cm3": 0.0,
    "gouge_max_depth_mm": 0.28,
-   "left_cm3": 0.149,
+   "left_cm3": 0.079,
    "left_thick_cm3": 0.0,
    "left_max_thickness_mm": 0.56,
    "rapid_hits": [],
    "slugs_dropped_cm3": 0.0,
-   "seconds": 10.3
+   "seconds": 12.4
   },
   {
    "pid": "MK-02c",
@@ -1157,7 +1157,7 @@
      "minutes_from_moves": 0.07,
      "minutes_recount": 0.07,
      "minutes_freecad": 0.38,
-     "stamp_s": 1.9,
+     "stamp_s": 1.5,
      "rapid_moves_through_target": 0
     },
     {
@@ -1168,15 +1168,15 @@
      "minutes_from_moves": 0.07,
      "minutes_recount": 0.07,
      "minutes_freecad": 0.38,
-     "stamp_s": 2.0,
+     "stamp_s": 1.2,
      "rapid_moves_through_target": 0
     }
    ],
-   "start_cm3": 114.01,
-   "target_cm3": 113.92,
+   "start_cm3": 112.38,
+   "target_cm3": 112.29,
    "expected_removal_cm3": 0.15,
    "removed_cm3": 0.14,
-   "removed_pct_of_expected": 91.0,
+   "removed_pct_of_expected": 91.4,
    "gouge_cm3": 0.008,
    "gouge_deep_cm3": 0.0,
    "gouge_max_depth_mm": 0.47,
@@ -1185,7 +1185,7 @@
    "left_max_thickness_mm": 0.94,
    "rapid_hits": [],
    "slugs_dropped_cm3": 0.0,
-   "seconds": 15.8
+   "seconds": 9.4
   },
   {
    "pid": "MK-10d",

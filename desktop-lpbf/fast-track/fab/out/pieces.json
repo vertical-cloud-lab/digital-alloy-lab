@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09 17:54 UTC",
+ "made": "2026-12-09 18:17 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -1404,7 +1404,7 @@
   {
    "pid": "MK-02b",
    "mk": "MK-02",
-   "name": "Window retaining flange \u00d8120 (box; beam-tube spigot \u00d887 on top)",
+   "name": "Window retaining flange \u00d8120 (box; \u00d888 bore and \u00d891 spigot about the beam tube)",
    "material": "6061-T651",
    "qty": 1,
    "route": "CNC mill",
@@ -1423,7 +1423,7 @@
     ]
    },
    "seal": false,
-   "pos": "part z 0 = flange underside = ring top (world z 157.53); the spigot at part (0.0, -3.5) is the beam tube's center",
+   "pos": "part z 0 = flange underside = ring top (world z 157.53); the bore and the spigot are about part (0.0, -3.5), the beam tube's center",
    "bbox": [
     -60.0,
     60.0,
@@ -1432,34 +1432,20 @@
     0.0,
     9.0
    ],
-   "volume_cm3": 29.18,
+   "volume_cm3": 30.72,
    "features": [
     {
      "kind": "bore",
-     "name": "aperture \u00d890 about the window's center (ft_model), from below through the flange",
-     "axis": "+z",
-     "tool": 2,
-     "r": 45.0,
-     "xy": [
-      0.0,
-      0.0
-     ],
-     "z_top": 0.0,
-     "z_bot": 6.0,
-     "finish": null
-    },
-    {
-     "kind": "bore",
-     "name": "the spigot's bore \u00d884 about the tube's center, through the spigot only",
+     "name": "bore \u00d888 about the tube's center, through the spigot and the flange",
      "axis": "-z",
      "tool": 2,
-     "r": 42.0,
+     "r": 44.0,
      "xy": [
       0.0,
       -3.5
      ],
      "z_top": 9.0,
-     "z_bot": 6.0,
+     "z_bot": 0,
      "finish": null
     },
     {
@@ -1469,7 +1455,7 @@
      "tool": 3,
      "probe": [
       0.0,
-      -48.0,
+      -48.5,
       0.7
      ],
      "note": "",
@@ -1477,11 +1463,11 @@
     },
     {
      "kind": "boss",
-     "name": "beam-tube spigot \u00d887 x 1.5 wall x 3 tall, centered on the tube (round it: down to the face)",
+     "name": "beam-tube spigot \u00d891 x 1.5 wall x 3 tall, centered on the tube (round it: down to the face)",
      "axis": "-z",
      "tool": 2,
      "probe": [
-      42.75,
+      44.75,
       -3.5,
       9.0
      ],
@@ -1651,7 +1637,7 @@
       1.85
      ],
      "outline": null,
-     "label": "bottom up: face, window recess, the \u00d890 aperture to the flange's top (z 6)",
+     "label": "bottom up: face, window recess",
      "hold": "",
      "stock_note": "",
      "repeat": 1
@@ -1667,7 +1653,7 @@
       2,
       -0.3
      ],
-     "label": "top up: face the spigot top, cut round the spigot to 6.0, the spigot's bore, c'sinks, outline",
+     "label": "top up: face the spigot top, cut round the spigot to 6.0, the bore through, c'sinks, outline",
      "hold": "screwed down through holes A to a sacrificial plate",
      "stock_note": "",
      "repeat": 1
@@ -1677,14 +1663,14 @@
    "manual": [],
    "tol": [
     "recess depth 0.70 +0.05/0 (sets the gaskets' squeeze: 1.6 mm of FKM to 1.2)",
-    "spigot OD 87.00 -0.10/0 (the tube's bore is 88.9 on 3-3/4 x 1/8 in. tube)"
+    "spigot OD 91.00 -0.10/0 (the half-shells' counterbore is \u00d892); bore and spigot concentric within 0.05"
    ],
    "notes": [],
    "changes": [
-    "FT-1T3 (new): ft_model's \u00d8120 x 6 flange with the \u00d887 x 1.5 spigot centered on the tube (3.5 mm off the window's center)",
-    "aperture \u00d890 about the window's center through the flange, as ft_model (the coordinator, 2026-12-09: \u00d884 about the tube's center left 0.09 mm to the beam at the worst galvo pivot, \u00d890 about the window's 7.53, or 4.71 over the whole pivot range); beam_need_r here: r 37.5, 7.5 mm margin. The spigot keeps its \u00d884 bore about the tube's center, through its 3 mm only",
-    "CAD question: the aperture undercuts the spigot. The spigot stands on the flange over 133 deg of its outer edge and 64 deg of its inner edge (at -y); elsewhere its 1.5 x 3 mm ring bridges the aperture, which reaches 5.0 mm past its outer edge at +y. And at +y the aperture reaches 1.0 mm past the beam tube's outside (\u00d895), so the joint is open to the box there over about 90 deg",
-    "8 x M3 flat heads at r 55: ft_model's first M4 at r 55.5 need a 9.2 c'sink, 0.1 mm past the \u00d8120 rim; M3's 6.9 leaves 1.5 mm to the rim and 1.6 mm to the spigot's foot (ft_model has M3 at r 55 since 262e1da)"
+    "FT-1T3 (new): ft_model's \u00d8120 x 6 flange about the window's center",
+    "d82410f (ft_model, answering this fab's question on 262e1da's \u00d890 about the window's center, whose aperture undercut the spigot over 227 deg and ran 1.0 mm past the tube's outside at +y): bored \u00d888 about the tube's center (3.5 mm off the window's), with a \u00d891 x 1.5 wall x 3 spigot about it, so the bore is \u00d888 from the window up and the spigot sits on the flange all round. The bore and the spigot are cut in the one top setup, about the one center",
+    "the window keeps a 2.5 mm seat under the bore at -y; beam_need_r about the tube's center at the flange: r 38.8, 5.2 mm margin (ft_model: +2.09 mm to 2w at pivot 439)",
+    "8 x M3 flat heads at r 55 about the window: ft_model's first M4 at r 55.5 needed a 9.2 c'sink, 0.1 mm past the \u00d8120 rim; M3's 6.9 leaves 1.5 mm to the rim and 2.5 mm to the spigot's foot (ft_model has M3 at r 55 since 262e1da)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -21612,7 +21598,7 @@
     -0.0,
     124.57
    ],
-   "volume_cm3": 113.64,
+   "volume_cm3": 112.1,
    "features": [
     {
      "kind": "drill",
@@ -21769,6 +21755,10 @@
     [
      "saw, face both ends to 124.6 +-0.2, deburr",
      4.13
+    ],
+    [
+     "bore the lower end \u00d892 x 3.5 deep for the flange's \u00d891 spigot (boring bar)",
+     10.0
     ]
    ],
    "manual": [
@@ -21783,11 +21773,13 @@
    ],
    "tol": [
     "length 124.6 +-0.2; ends square within 0.1 (it butts on the flange and the collar)",
-    "the halves match at the seams within 0.2 (light-tight with the baffle strip)"
+    "the halves match at the seams within 0.2 (light-tight with the baffle strip)",
+    "lower end's counterbore \u00d892.0 +0.1/0 x 3.5 +0.2/0, concentric with the bore within 0.1"
    ],
    "notes": [],
    "changes": [
-    "FT-1T3 (new): the box's center section for the \u00d8100 window stack: ft_model's \u00d895 x \u00d888, from 3-3/4 x 1/8 in. tube as bought (ID 88.9: the \u00d887 spigots sit in it with 0.95 mm a side, ft_model 0.5), 124.6 long; it seats over the flange's and the collar's spigots",
+    "FT-1T3 (new): the box's center section for the \u00d8100 window stack: ft_model's \u00d895 x \u00d888, from 3-3/4 x 1/8 in. tube as bought (ID 88.9: the collar's \u00d887 spigot sits in it with 0.95 mm a side, ft_model 0.5), 124.6 long",
+    "d82410f (ft_model): the lower end counterbored \u00d892 x 3.5 over the flange's \u00d891 x 3 spigot (0.5 mm a side and 0.5 mm over its top); the wall there is 1.62 mm on the 95.25 tube (ft_model 1.75 on \u00d895). Turned before the tube is slit",
     "split lengthwise in two half-shells held by 2 toggle clamps, as round 3's"
    ],
    "finish": "black anodise inside (stray light) or as is",
@@ -21795,7 +21787,7 @@
    "buy": null,
    "outside": null,
    "n_holes": 8,
-   "start_volume_cm3": 114.4
+   "start_volume_cm3": 112.86
   },
   {
    "pid": "MK-10b",
@@ -29261,7 +29253,7 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "new (FT-1T3, ft_model MK-28): ft_model's clamp (x -19..-15, z 3-12) floats 9 mm from the V; here it runs up wall A's outside to z 42 and screws through the vertical wall with 2 x M2 at z 36, as MK-08c does on the \u00d840 hopper",
+    "new (FT-1T3, ft_model MK-28): ft_model's first clamp (x -19..-15, z 3-12) floated 9 mm from the V; here it runs up wall A's outside to z 42 and screws through the vertical wall with 2 x M2 at z 36, as MK-08c does on the \u00d840 hopper (ft_model draws it so since d82410f)",
     "the cord at x -17, z 1.5 (ft_model), in a 3.2 x 1.6 slot along the bottom edge"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
