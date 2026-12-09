@@ -129,7 +129,7 @@
   {
    "pid": "MK-02b",
    "mk": "MK-02",
-   "name": "Window retaining flange \u00d8120 (box; beam-tube spigot \u00d887 on top)",
+   "name": "Window retaining flange \u00d8120 (box; \u00d888 bore and \u00d891 spigot about the beam tube)",
    "state": "S2",
    "qty": 1,
    "route": "CNC mill",
@@ -141,18 +141,18 @@
    "tapped": 0,
    "cam_h": 1.82,
    "setup_h": 1.5,
-   "program_min": 19.8,
-   "freecad_min": 19.8,
-   "machine_min": 20.2,
+   "program_min": 19.1,
+   "freecad_min": 28.5,
+   "machine_min": 19.4,
    "lathe_min": 0,
    "manual_min": 0,
-   "run_h": 0.34,
+   "run_h": 0.32,
    "deburr_h": 0.25,
-   "total_h": 3.91,
-   "low_h": 1.95,
-   "high_h": 5.41,
+   "total_h": 3.89,
+   "low_h": 1.94,
+   "high_h": 5.55,
    "split": "in house",
-   "byu_h_split": 3.91,
+   "byu_h_split": 3.89,
    "seal": false,
    "large": false,
    "outside": "",
@@ -1159,15 +1159,15 @@
    "program_min": 0.1,
    "freecad_min": 0.8,
    "machine_min": 1.9,
-   "lathe_min": 4.1,
+   "lathe_min": 14.1,
    "manual_min": 45.0,
-   "run_h": 0.85,
+   "run_h": 1.02,
    "deburr_h": 0.25,
-   "total_h": 6.42,
-   "low_h": 3.13,
-   "high_h": 9.34,
+   "total_h": 6.59,
+   "low_h": 3.3,
+   "high_h": 9.59,
    "split": "in house",
-   "byu_h_split": 6.42,
+   "byu_h_split": 6.59,
    "seal": false,
    "large": false,
    "outside": "",
@@ -2132,22 +2132,22 @@
    "stock_pn": "6061 bar 1/2 x 1-1/2 in. (PN not read)",
    "mill_setups": 4,
    "lathe_setups": 0,
-   "holes": 36,
+   "holes": 37,
    "tapped": 2,
-   "cam_h": 3.44,
+   "cam_h": 3.46,
    "setup_h": 3.0,
-   "program_min": 12.5,
-   "freecad_min": 14.8,
-   "machine_min": 13.5,
+   "program_min": 18.9,
+   "freecad_min": 25.8,
+   "machine_min": 20.1,
    "lathe_min": 0,
    "manual_min": 0,
-   "run_h": 0.23,
+   "run_h": 0.33,
    "deburr_h": 0.25,
-   "total_h": 6.92,
-   "low_h": 2.51,
-   "high_h": 9.95,
+   "total_h": 7.04,
+   "low_h": 2.62,
+   "high_h": 10.15,
    "split": "in house",
-   "byu_h_split": 6.92,
+   "byu_h_split": 7.04,
    "seal": false,
    "large": false,
    "outside": "",
@@ -2206,18 +2206,18 @@
    "tapped": 0,
    "cam_h": 1.16,
    "setup_h": 0.75,
-   "program_min": 1.3,
-   "freecad_min": 1.9,
-   "machine_min": 1.4,
+   "program_min": 7.7,
+   "freecad_min": 12.7,
+   "machine_min": 7.9,
    "lathe_min": 0,
    "manual_min": 12.0,
-   "run_h": 0.22,
+   "run_h": 0.33,
    "deburr_h": 0.25,
-   "total_h": 2.38,
-   "low_h": 1.51,
-   "high_h": 3.24,
+   "total_h": 2.49,
+   "low_h": 1.62,
+   "high_h": 3.43,
    "split": "in house",
-   "byu_h_split": 2.38,
+   "byu_h_split": 2.49,
    "seal": false,
    "large": false,
    "outside": "",
@@ -2253,6 +2253,76 @@
    "high_h": 3.21,
    "split": "in house",
    "byu_h_split": 2.35,
+   "seal": false,
+   "large": false,
+   "outside": "",
+   "outside_usd_low": 0,
+   "outside_usd_high": 0,
+   "outside_days": "",
+   "outside_basis": ""
+  },
+  {
+   "pid": "MK-27e",
+   "mk": "MK-27",
+   "name": "T3 slot screen pack: 3 x 100 mesh 304 screens with 2 x 12 mesh spacers, 119.5 x 3.0 x 5.0",
+   "state": "FT-1T3",
+   "qty": 1,
+   "route": "hand: cut from bought wire cloth",
+   "stock": "100 x 100 mesh 304, 0.0045 in. (0.114) wire, a 12 x 12 in. sheet: Motion SKU 11743702, list $15.40 (read 2026-12-09; TWP 100X100S0045 lists it from $10); spacers: 12 x 12 mesh 304, 0.023 in. wire, a 12 x 12 in. sheet (TWP 12 mesh T304 .023, price not read)",
+   "stock_pn": "Motion 11743702 (100 mesh 304 .0045 wire, 12 x 12 in.); TWP 12 mesh T304 .023 wire",
+   "mill_setups": 0,
+   "lathe_setups": 0,
+   "holes": 0,
+   "tapped": 0,
+   "cam_h": 0.0,
+   "setup_h": 0.0,
+   "program_min": 0,
+   "freecad_min": 0,
+   "machine_min": 0.0,
+   "lathe_min": 0,
+   "manual_min": 35.0,
+   "run_h": 0.58,
+   "deburr_h": 0.25,
+   "total_h": 0.83,
+   "low_h": 0.83,
+   "high_h": 1.12,
+   "split": "in house",
+   "byu_h_split": 0.83,
+   "seal": false,
+   "large": false,
+   "outside": "",
+   "outside_usd_low": 0,
+   "outside_usd_high": 0,
+   "outside_days": "",
+   "outside_basis": ""
+  },
+  {
+   "pid": "MK-27f",
+   "mk": "MK-27",
+   "name": "Deflector pin, \u00d84 x 12 dowel (m6) in the plenum on the feed's axis",
+   "state": "FT-1T3",
+   "qty": 1,
+   "route": "buy",
+   "stock": "4 mm x 12 mm dowel pin, 416 stainless, 4.004-4.012 (m6), pack of 10: Zoro Select (zoro.com G0851855), $8.99 (read 2026-12-09)",
+   "stock_pn": "Zoro Select 416 SS dowel pin 4 x 12 mm, pk 10 (G0851855)",
+   "mill_setups": 0,
+   "lathe_setups": 0,
+   "holes": 0,
+   "tapped": 0,
+   "cam_h": 0.0,
+   "setup_h": 0.0,
+   "program_min": 0,
+   "freecad_min": 0,
+   "machine_min": 0.0,
+   "lathe_min": 0,
+   "manual_min": 0,
+   "run_h": 0.0,
+   "deburr_h": 0.1,
+   "total_h": 0.1,
+   "low_h": 0.0,
+   "high_h": 0.1,
+   "split": "in house",
+   "byu_h_split": 0.1,
    "seal": false,
    "large": false,
    "outside": "",
@@ -2635,23 +2705,23 @@
    }
   },
   "S2": {
-   "h": 27.63,
-   "low": 14.76,
-   "high": 42.9,
-   "split": 24.37,
-   "prog": 106.7,
+   "h": 27.78,
+   "low": 14.92,
+   "high": 43.29,
+   "split": 24.52,
+   "prog": 106.0,
    "cam": 12.42,
    "n": 7,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0,
    "reviewed": {
     "machinist": [
-     18.38,
-     23.11
+     18.61,
+     23.6
     ],
     "student": [
-     22.31,
-     29.96
+     22.63,
+     30.7
     ]
    }
   },
@@ -2698,23 +2768,23 @@
    }
   },
   "FT-1T3": {
-   "h": 88.84,
-   "low": 43.16,
-   "high": 137.8,
-   "split": 88.84,
-   "prog": 78.0,
-   "cam": 40.63,
-   "n": 20,
+   "h": 90.0,
+   "low": 44.21,
+   "high": 139.41,
+   "split": 90.0,
+   "prog": 90.8,
+   "cam": 40.65,
+   "n": 22,
    "outside_usd_low": 350.0,
    "outside_usd_high": 1250.0,
    "reviewed": {
     "machinist": [
-     57.22,
-     76.43
+     58.68,
+     78.79
     ],
     "student": [
-     69.86,
-     100.53
+     71.72,
+     103.89
     ]
    }
   },
@@ -2752,50 +2822,50 @@
    "outside_usd_high": 0.0
   },
   "S2": {
-   "h": 73.57,
-   "low": 34.17,
-   "high": 105.86,
-   "split": 54.68,
+   "h": 73.72,
+   "low": 34.33,
+   "high": 106.25,
+   "split": 54.83,
    "cam": 32.06,
    "n": 17,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-0": {
-   "h": 132.31,
-   "low": 65.8,
-   "high": 201.32,
-   "split": 113.42,
+   "h": 132.46,
+   "low": 65.96,
+   "high": 201.71,
+   "split": 113.57,
    "cam": 56.24,
    "n": 31,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-1": {
-   "h": 165.22,
-   "low": 81.16,
-   "high": 247.79,
-   "split": 141.09,
+   "h": 165.37,
+   "low": 81.32,
+   "high": 248.18,
+   "split": 141.24,
    "cam": 71.41,
    "n": 40,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-1T3": {
-   "h": 254.06,
-   "low": 124.32,
-   "high": 385.59,
-   "split": 229.93,
-   "cam": 112.04,
-   "n": 60,
+   "h": 255.37,
+   "low": 125.53,
+   "high": 387.59,
+   "split": 231.24,
+   "cam": 112.06,
+   "n": 62,
    "outside_usd_low": 350.0,
    "outside_usd_high": 1250.0
   },
   "FT-1V": {
-   "h": 227.9,
-   "low": 113.48,
-   "high": 339.05,
-   "split": 198.42,
+   "h": 228.05,
+   "low": 113.64,
+   "high": 339.44,
+   "split": 198.57,
    "cam": 96.68,
    "n": 54,
    "outside_usd_low": 0.0,
@@ -2803,12 +2873,12 @@
   }
  },
  "total": {
-  "h": 316.74,
-  "low": 156.64,
-  "high": 476.85,
-  "split": 287.26,
-  "cam": 137.31,
-  "n": 74,
+  "h": 318.05,
+  "low": 157.85,
+  "high": 478.85,
+  "split": 288.57,
+  "cam": 137.33,
+  "n": 76,
   "outside_usd_low": 350.0,
   "outside_usd_high": 1250.0
  },
@@ -2884,10 +2954,10 @@
     "lathe_setups": 0
    },
    "S2": {
-    "machinist_low": 18.38,
-    "machinist_high": 23.11,
-    "student_low": 22.31,
-    "student_high": 29.96,
+    "machinist_low": 18.61,
+    "machinist_high": 23.6,
+    "student_low": 22.63,
+    "student_high": 30.7,
     "mill_setups": 12,
     "lathe_setups": 2
    },
@@ -2908,10 +2978,10 @@
     "lathe_setups": 0
    },
    "FT-1T3": {
-    "machinist_low": 57.22,
-    "machinist_high": 76.43,
-    "student_low": 69.86,
-    "student_high": 100.53,
+    "machinist_low": 58.68,
+    "machinist_high": 78.79,
+    "student_low": 71.72,
+    "student_high": 103.89,
     "mill_setups": 40,
     "lathe_setups": 12
    },
@@ -2934,51 +3004,51 @@
     "lathe_setups": 0
    },
    "S2": {
-    "machinist_low": 45.79,
-    "machinist_high": 58.06,
-    "student_low": 54.88,
-    "student_high": 74.04,
+    "machinist_low": 46.02,
+    "machinist_high": 58.55,
+    "student_low": 55.2,
+    "student_high": 74.77,
     "mill_setups": 34,
     "lathe_setups": 2
    },
    "FT-0": {
-    "machinist_low": 86.35,
-    "machinist_high": 111.77,
-    "student_low": 105.08,
-    "student_high": 146.01,
+    "machinist_low": 86.58,
+    "machinist_high": 112.25,
+    "student_low": 105.4,
+    "student_high": 146.74,
     "mill_setups": 57,
     "lathe_setups": 15
    },
    "FT-1": {
-    "machinist_low": 106.99,
-    "machinist_high": 138.47,
-    "student_low": 129.05,
-    "student_high": 178.96,
+    "machinist_low": 107.23,
+    "machinist_high": 138.95,
+    "student_low": 129.37,
+    "student_high": 179.69,
     "mill_setups": 74,
     "lathe_setups": 15
    },
    "FT-1T3": {
-    "machinist_low": 164.21,
-    "machinist_high": 214.9,
-    "student_low": 198.91,
-    "student_high": 279.49,
+    "machinist_low": 165.9,
+    "machinist_high": 217.74,
+    "student_low": 201.09,
+    "student_high": 283.58,
     "mill_setups": 114,
     "lathe_setups": 27
    },
    "FT-1V": {
-    "machinist_low": 150.31,
-    "machinist_high": 196.77,
-    "student_low": 183.02,
-    "student_high": 257.79,
+    "machinist_low": 150.55,
+    "machinist_high": 197.25,
+    "student_low": 183.34,
+    "student_high": 258.52,
     "mill_setups": 98,
     "lathe_setups": 21
    }
   },
   "total": {
-   "machinist_low": 207.53,
-   "machinist_high": 273.2,
-   "student_low": 252.88,
-   "student_high": 358.32,
+   "machinist_low": 209.22,
+   "machinist_high": 276.04,
+   "student_low": 255.06,
+   "student_high": 362.41,
    "mill_setups": 138,
    "lathe_setups": 33
   },
@@ -3015,12 +3085,12 @@
    },
    "MK-02b": {
     "machinist": [
-     2.46,
-     3.09
+     2.45,
+     3.08
     ],
     "student": [
-     2.9,
-     3.84
+     2.89,
+     3.83
     ]
    },
    "MK-02c": {
@@ -3305,12 +3375,12 @@
    },
    "MK-10a": {
     "machinist": [
-     4.36,
-     6.19
+     4.61,
+     6.69
     ],
     "student": [
-     5.58,
-     8.67
+     5.92,
+     9.42
     ]
    },
    "MK-10b": {
@@ -3585,12 +3655,12 @@
    },
    "MK-27a": {
     "machinist": [
-     3.69,
-     5.16
+     3.81,
+     5.29
     ],
     "student": [
-     4.31,
-     6.41
+     4.43,
+     6.54
     ]
    },
    "MK-27c": {
@@ -3605,12 +3675,12 @@
    },
    "MK-27b": {
     "machinist": [
-     1.75,
-     2.23
+     1.87,
+     2.35
     ],
     "student": [
-     2.21,
-     3.03
+     2.32,
+     3.15
     ]
    },
    "MK-27d": {
@@ -3621,6 +3691,26 @@
     "student": [
      2.2,
      3.03
+    ]
+   },
+   "MK-27e": {
+    "machinist": [
+     1.12,
+     2.0
+    ],
+    "student": [
+     1.52,
+     3.0
+    ]
+   },
+   "MK-27f": {
+    "machinist": [
+     0.1,
+     0.1
+    ],
+    "student": [
+     0.1,
+     0.1
     ]
    },
    "MK-28a": {

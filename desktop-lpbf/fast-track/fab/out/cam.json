@@ -1126,7 +1126,7 @@
    "pid": "MK-02b",
    "setup": "MK-02b_A",
    "up": "-Z",
-   "label": "bottom up: face, window recess, the \u00d890 aperture to the flange's top (z 6)",
+   "label": "bottom up: face, window recess",
    "repeat": 1,
    "g0_links_to_g1": 0,
    "rotation": [
@@ -1177,24 +1177,13 @@
      "commands": 123,
      "cut_min": 3.0,
      "rapid_min": 0.01
-    },
-    {
-     "label": "aperture \u00d890 about the window's center, ft_model, from below through the flange, helix z 0.00 to -6.00",
-     "tool": 2,
-     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
-     "feed_mm_min": 1737.4,
-     "kind": "bore",
-     "freecad_cycle_time": "Cycletime Error",
-     "commands": 167,
-     "cut_min": 5.21,
-     "rapid_min": 0.02
     }
    ],
    "errors": [],
-   "tool_changes": 3,
-   "cut_min": 9.32,
-   "rapid_min": 0.03,
-   "total_min": 9.35,
+   "tool_changes": 2,
+   "cut_min": 4.11,
+   "rapid_min": 0.02,
+   "total_min": 4.13,
    "freecad_cycle_min": 4.57,
    "freecad_job_cycle": "00:04:34"
   },
@@ -1202,9 +1191,9 @@
    "pid": "MK-02b",
    "setup": "MK-02b_B",
    "up": "+Z",
-   "label": "top up: face the spigot top, cut round the spigot to 6.0, the spigot's bore, c'sinks, outline",
+   "label": "top up: face the spigot top, cut round the spigot to 6.0, the bore through, c'sinks, outline",
    "repeat": 1,
-   "g0_links_to_g1": 1097,
+   "g0_links_to_g1": 1133,
    "rotation": [
     [
      1,
@@ -1238,9 +1227,9 @@
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "face",
-     "freecad_cycle_time": "00:00:40",
-     "commands": 29,
-     "cut_min": 0.61,
+     "freecad_cycle_time": "00:00:45",
+     "commands": 31,
+     "cut_min": 0.69,
      "rapid_min": 0.0
     },
     {
@@ -1256,26 +1245,26 @@
      "rapid_min": 0.01
     },
     {
-     "label": "beam-tube spigot \u00d887 x 1.5 wall x 3 tall, centered on the tube, round it: down to the face, adaptive outside to z 6.00",
+     "label": "beam-tube spigot \u00d891 x 1.5 wall x 3 tall, centered on the tube, round it: down to the face, adaptive outside to z 6.00",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "boss",
      "safe_z": 13.85,
-     "freecad_cycle_time": "00:04:33",
-     "commands": 3592,
-     "cut_min": 4.1,
+     "freecad_cycle_time": "00:04:27",
+     "commands": 3503,
+     "cut_min": 3.94,
      "rapid_min": 0.0
     },
     {
-     "label": "the spigot's bore \u00d884 about the tube's center, through the spigot only, helix z 9.00 to 6.00",
+     "label": "bore \u00d888 about the tube's center, through the spigot and the flange, helix z 9.00 to -0.50",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "bore",
-     "freecad_cycle_time": "00:05:09",
-     "commands": 119,
-     "cut_min": 3.04,
+     "freecad_cycle_time": "00:13:51",
+     "commands": 231,
+     "cut_min": 7.64,
      "rapid_min": 0.02
     },
     {
@@ -1305,11 +1294,11 @@
    ],
    "errors": [],
    "tool_changes": 3,
-   "cut_min": 10.36,
+   "cut_min": 14.88,
    "rapid_min": 0.08,
-   "total_min": 10.44,
-   "freecad_cycle_min": 15.27,
-   "freecad_job_cycle": "00:15:16"
+   "total_min": 14.96,
+   "freecad_cycle_min": 23.95,
+   "freecad_job_cycle": "00:23:57"
   },
   {
    "pid": "MK-02c",
@@ -9232,9 +9221,9 @@
    "pid": "MK-27a",
    "setup": "MK-27a_A",
    "up": "+Z",
-   "label": "top up: face to 14, outline with the feed boss, c'bores D",
+   "label": "top up: face to 14, outline with the feed boss, c'bores D, pin hole F",
    "repeat": 1,
-   "g0_links_to_g1": 332,
+   "g0_links_to_g1": 326,
    "rotation": [
     [
      1,
@@ -9281,7 +9270,7 @@
      "kind": "outline",
      "safe_z": 17.35,
      "freecad_cycle_time": "00:02:47",
-     "commands": 1704,
+     "commands": 1708,
      "cut_min": 2.01,
      "rapid_min": 0.01
     },
@@ -9298,6 +9287,18 @@
      "rapid_min": 0.02
     },
     {
+     "label": "Drill 1 x 3.90 3.9, z 14.00 to 10.33",
+     "tool": 39,
+     "tool_name": "3.90 mm drill, jobber (43 mm flutes)",
+     "feed_mm_min": 793.8,
+     "kind": "drill",
+     "holes": 1,
+     "freecad_cycle_time": "00:00:05",
+     "commands": 9,
+     "cut_min": 0.01,
+     "rapid_min": 0.0
+    },
+    {
      "label": "C'bore 4.4 x 2.4 at -64.0 -30.5, helix",
      "tool": 4,
      "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
@@ -9306,7 +9307,7 @@
      "freecad_cycle_time": "00:00:27",
      "commands": 27,
      "cut_min": 0.09,
-     "rapid_min": 0.01
+     "rapid_min": 0.0
     },
     {
      "label": "C'bore 4.4 x 2.4 at 64.0 -30.5, helix",
@@ -9321,18 +9322,18 @@
     }
    ],
    "errors": [],
-   "tool_changes": 3,
-   "cut_min": 2.76,
+   "tool_changes": 4,
+   "cut_min": 2.77,
    "rapid_min": 0.05,
    "total_min": 2.81,
-   "freecad_cycle_min": 4.72,
-   "freecad_job_cycle": "00:04:43"
+   "freecad_cycle_min": 4.8,
+   "freecad_job_cycle": "00:04:48"
   },
   {
    "pid": "MK-27a",
    "setup": "MK-27a_B",
    "up": "-Z",
-   "label": "underside up: face to z 2, plenum, slot channel (raster), base-plate taps",
+   "label": "underside up: face to z 2, plenum, slot channel (raster), the screen pack's roof groove, base-plate taps",
    "repeat": 1,
    "g0_links_to_g1": 0,
    "rotation": [
@@ -9385,7 +9386,7 @@
      "rapid_min": 0.03
     },
     {
-     "label": "plenum 122 x 10 x 10, from below; ft_model a \u00d810 bore",
+     "label": "plenum 122 x 10 x 10, from below, as ft_model draws it",
      "tool": 3,
      "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes (long reach)",
      "feed_mm_min": 925.8,
@@ -9394,6 +9395,17 @@
      "commands": 84,
      "cut_min": 2.18,
      "rapid_min": 0.04
+    },
+    {
+     "label": "screen pack groove 3.1 x 0.5 deep in the channel's roof, across the slot, raster, 2 mm cutter",
+     "tool": 8,
+     "tool_name": "2.0 mm 2-flute carbide end mill for 304 stainless (MK-06 lead notches; ramp entry)",
+     "feed_mm_min": 76.2,
+     "kind": "custom_gcode",
+     "freecad_cycle_time": "00:10:55",
+     "commands": 21,
+     "cut_min": 6.42,
+     "rapid_min": 0.01
     },
     {
      "label": "Drill 2 x 1.60 M2, z -2.00 to -8.48",
@@ -9409,12 +9421,12 @@
     }
    ],
    "errors": [],
-   "tool_changes": 3,
-   "cut_min": 6.5,
-   "rapid_min": 0.08,
-   "total_min": 6.58,
-   "freecad_cycle_min": 9.23,
-   "freecad_job_cycle": "00:09:14"
+   "tool_changes": 4,
+   "cut_min": 12.91,
+   "rapid_min": 0.1,
+   "total_min": 13.02,
+   "freecad_cycle_min": 20.15,
+   "freecad_job_cycle": "00:20:09"
   },
   {
    "pid": "MK-27a",
@@ -9542,9 +9554,9 @@
    "pid": "MK-27b",
    "setup": "MK-27b_A",
    "up": "+Z",
-   "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, then the outline through; the faces as bought",
+   "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, the screen pack's groove, the outline through; the faces as bought",
    "repeat": 1,
-   "g0_links_to_g1": 92,
+   "g0_links_to_g1": 93,
    "rotation": [
     [
      1,
@@ -9579,10 +9591,21 @@
      "feed_mm_min": 1737.4,
      "kind": "outline",
      "safe_z": 5.0,
-     "freecad_cycle_time": "00:01:27",
-     "commands": 582,
+     "freecad_cycle_time": "00:01:28",
+     "commands": 581,
      "cut_min": 1.21,
      "rapid_min": 0.0
+    },
+    {
+     "label": "screen pack groove 3.1 x 0.5 deep across the slot, raster, 2 mm cutter",
+     "tool": 8,
+     "tool_name": "2.0 mm 2-flute carbide end mill for 304 stainless (MK-06 lead notches; ramp entry)",
+     "feed_mm_min": 76.2,
+     "kind": "custom_gcode",
+     "freecad_cycle_time": "00:10:46",
+     "commands": 19,
+     "cut_min": 6.42,
+     "rapid_min": 0.01
     },
     {
      "label": "Drill 4 x 2.40 M2, z 2.00 to -1.22",
@@ -9594,16 +9617,16 @@
      "freecad_cycle_time": "00:00:30",
      "commands": 15,
      "cut_min": 0.05,
-     "rapid_min": 0.02
+     "rapid_min": 0.01
     }
    ],
    "errors": [],
-   "tool_changes": 2,
-   "cut_min": 1.26,
-   "rapid_min": 0.02,
-   "total_min": 1.28,
-   "freecad_cycle_min": 1.95,
-   "freecad_job_cycle": "00:01:57"
+   "tool_changes": 3,
+   "cut_min": 7.68,
+   "rapid_min": 0.03,
+   "total_min": 7.71,
+   "freecad_cycle_min": 12.73,
+   "freecad_job_cycle": "00:12:44"
   },
   {
    "pid": "MK-27c",

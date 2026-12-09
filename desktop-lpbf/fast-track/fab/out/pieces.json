@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09 17:54 UTC",
+ "made": "2026-12-09 18:33 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -1404,7 +1404,7 @@
   {
    "pid": "MK-02b",
    "mk": "MK-02",
-   "name": "Window retaining flange \u00d8120 (box; beam-tube spigot \u00d887 on top)",
+   "name": "Window retaining flange \u00d8120 (box; \u00d888 bore and \u00d891 spigot about the beam tube)",
    "material": "6061-T651",
    "qty": 1,
    "route": "CNC mill",
@@ -1423,7 +1423,7 @@
     ]
    },
    "seal": false,
-   "pos": "part z 0 = flange underside = ring top (world z 157.53); the spigot at part (0.0, -3.5) is the beam tube's center",
+   "pos": "part z 0 = flange underside = ring top (world z 157.53); the bore and the spigot are about part (0.0, -3.5), the beam tube's center",
    "bbox": [
     -60.0,
     60.0,
@@ -1432,34 +1432,20 @@
     0.0,
     9.0
    ],
-   "volume_cm3": 29.18,
+   "volume_cm3": 30.72,
    "features": [
     {
      "kind": "bore",
-     "name": "aperture \u00d890 about the window's center (ft_model), from below through the flange",
-     "axis": "+z",
-     "tool": 2,
-     "r": 45.0,
-     "xy": [
-      0.0,
-      0.0
-     ],
-     "z_top": 0.0,
-     "z_bot": 6.0,
-     "finish": null
-    },
-    {
-     "kind": "bore",
-     "name": "the spigot's bore \u00d884 about the tube's center, through the spigot only",
+     "name": "bore \u00d888 about the tube's center, through the spigot and the flange",
      "axis": "-z",
      "tool": 2,
-     "r": 42.0,
+     "r": 44.0,
      "xy": [
       0.0,
       -3.5
      ],
      "z_top": 9.0,
-     "z_bot": 6.0,
+     "z_bot": 0,
      "finish": null
     },
     {
@@ -1469,7 +1455,7 @@
      "tool": 3,
      "probe": [
       0.0,
-      -48.0,
+      -48.5,
       0.7
      ],
      "note": "",
@@ -1477,11 +1463,11 @@
     },
     {
      "kind": "boss",
-     "name": "beam-tube spigot \u00d887 x 1.5 wall x 3 tall, centered on the tube (round it: down to the face)",
+     "name": "beam-tube spigot \u00d891 x 1.5 wall x 3 tall, centered on the tube (round it: down to the face)",
      "axis": "-z",
      "tool": 2,
      "probe": [
-      42.75,
+      44.75,
       -3.5,
       9.0
      ],
@@ -1651,7 +1637,7 @@
       1.85
      ],
      "outline": null,
-     "label": "bottom up: face, window recess, the \u00d890 aperture to the flange's top (z 6)",
+     "label": "bottom up: face, window recess",
      "hold": "",
      "stock_note": "",
      "repeat": 1
@@ -1667,7 +1653,7 @@
       2,
       -0.3
      ],
-     "label": "top up: face the spigot top, cut round the spigot to 6.0, the spigot's bore, c'sinks, outline",
+     "label": "top up: face the spigot top, cut round the spigot to 6.0, the bore through, c'sinks, outline",
      "hold": "screwed down through holes A to a sacrificial plate",
      "stock_note": "",
      "repeat": 1
@@ -1677,14 +1663,14 @@
    "manual": [],
    "tol": [
     "recess depth 0.70 +0.05/0 (sets the gaskets' squeeze: 1.6 mm of FKM to 1.2)",
-    "spigot OD 87.00 -0.10/0 (the tube's bore is 88.9 on 3-3/4 x 1/8 in. tube)"
+    "spigot OD 91.00 -0.10/0 (the half-shells' counterbore is \u00d892); bore and spigot concentric within 0.05"
    ],
    "notes": [],
    "changes": [
-    "FT-1T3 (new): ft_model's \u00d8120 x 6 flange with the \u00d887 x 1.5 spigot centered on the tube (3.5 mm off the window's center)",
-    "aperture \u00d890 about the window's center through the flange, as ft_model (the coordinator, 2026-12-09: \u00d884 about the tube's center left 0.09 mm to the beam at the worst galvo pivot, \u00d890 about the window's 7.53, or 4.71 over the whole pivot range); beam_need_r here: r 37.5, 7.5 mm margin. The spigot keeps its \u00d884 bore about the tube's center, through its 3 mm only",
-    "CAD question: the aperture undercuts the spigot. The spigot stands on the flange over 133 deg of its outer edge and 64 deg of its inner edge (at -y); elsewhere its 1.5 x 3 mm ring bridges the aperture, which reaches 5.0 mm past its outer edge at +y. And at +y the aperture reaches 1.0 mm past the beam tube's outside (\u00d895), so the joint is open to the box there over about 90 deg",
-    "8 x M3 flat heads at r 55: ft_model's first M4 at r 55.5 need a 9.2 c'sink, 0.1 mm past the \u00d8120 rim; M3's 6.9 leaves 1.5 mm to the rim and 1.6 mm to the spigot's foot (ft_model has M3 at r 55 since 262e1da)"
+    "FT-1T3 (new): ft_model's \u00d8120 x 6 flange about the window's center",
+    "d82410f (ft_model, answering this fab's question on 262e1da's \u00d890 about the window's center, whose aperture undercut the spigot over 227 deg and ran 1.0 mm past the tube's outside at +y): bored \u00d888 about the tube's center (3.5 mm off the window's), with a \u00d891 x 1.5 wall x 3 spigot about it, so the bore is \u00d888 from the window up and the spigot sits on the flange all round. The bore and the spigot are cut in the one top setup, about the one center",
+    "the window keeps a 2.5 mm seat under the bore at -y; beam_need_r about the tube's center at the flange: r 38.8, 5.2 mm margin (ft_model: +2.09 mm to 2w at pivot 439)",
+    "8 x M3 flat heads at r 55 about the window: ft_model's first M4 at r 55.5 needed a 9.2 c'sink, 0.1 mm past the \u00d8120 rim; M3's 6.9 leaves 1.5 mm to the rim and 2.5 mm to the spigot's foot (ft_model has M3 at r 55 since 262e1da)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -21612,7 +21598,7 @@
     -0.0,
     124.57
    ],
-   "volume_cm3": 113.64,
+   "volume_cm3": 112.1,
    "features": [
     {
      "kind": "drill",
@@ -21769,6 +21755,10 @@
     [
      "saw, face both ends to 124.6 +-0.2, deburr",
      4.13
+    ],
+    [
+     "bore the lower end \u00d892 x 3.5 deep for the flange's \u00d891 spigot (boring bar)",
+     10.0
     ]
    ],
    "manual": [
@@ -21783,11 +21773,13 @@
    ],
    "tol": [
     "length 124.6 +-0.2; ends square within 0.1 (it butts on the flange and the collar)",
-    "the halves match at the seams within 0.2 (light-tight with the baffle strip)"
+    "the halves match at the seams within 0.2 (light-tight with the baffle strip)",
+    "lower end's counterbore \u00d892.0 +0.1/0 x 3.5 +0.2/0, concentric with the bore within 0.1"
    ],
    "notes": [],
    "changes": [
-    "FT-1T3 (new): the box's center section for the \u00d8100 window stack: ft_model's \u00d895 x \u00d888, from 3-3/4 x 1/8 in. tube as bought (ID 88.9: the \u00d887 spigots sit in it with 0.95 mm a side, ft_model 0.5), 124.6 long; it seats over the flange's and the collar's spigots",
+    "FT-1T3 (new): the box's center section for the \u00d8100 window stack: ft_model's \u00d895 x \u00d888, from 3-3/4 x 1/8 in. tube as bought (ID 88.9: the collar's \u00d887 spigot sits in it with 0.95 mm a side, ft_model 0.5), 124.6 long",
+    "d82410f (ft_model): the lower end counterbored \u00d892 x 3.5 over the flange's \u00d891 x 3 spigot (0.5 mm a side and 0.5 mm over its top); the wall there is 1.62 mm on the 95.25 tube (ft_model 1.75 on \u00d895). Turned before the tube is slit",
     "split lengthwise in two half-shells held by 2 toggle clamps, as round 3's"
    ],
    "finish": "black anodise inside (stray light) or as is",
@@ -21795,7 +21787,7 @@
    "buy": null,
    "outside": null,
    "n_holes": 8,
-   "start_volume_cm3": 114.4
+   "start_volume_cm3": 112.86
   },
   {
    "pid": "MK-10b",
@@ -27236,7 +27228,7 @@
     2.0,
     14.0
    ],
-   "volume_cm3": 27.44,
+   "volume_cm3": 27.23,
    "features": [
     {
      "kind": "custom_gcode",
@@ -27357,11 +27349,11 @@
     },
     {
      "kind": "pocket",
-     "name": "plenum 122 x 10 x 10 (from below; ft_model a \u00d810 bore)",
+     "name": "plenum 122 x 10 x 10 (from below, as ft_model draws it)",
      "axis": "+z",
      "tool": 3,
      "probe": [
-      0.0,
+      10.0,
       -44.5,
       12.0
      ],
@@ -27633,6 +27625,50 @@
      "through": false,
      "size": "M2",
      "hole_kind": "tap"
+    },
+    {
+     "kind": "drill",
+     "hid": "F",
+     "axis": "-z",
+     "d": 3.9,
+     "tool": 39,
+     "pts": [
+      [
+       0.0,
+       -44.5,
+       14.0
+      ]
+     ],
+     "depth": 0.0,
+     "through": true,
+     "size": "3.9",
+     "hole_kind": "press"
+    },
+    {
+     "kind": "custom_gcode",
+     "name": "screen pack groove 3.1 x 0.5 deep in the channel's roof, across the slot (raster, 2 mm cutter)",
+     "axis": "+z",
+     "tool": 8,
+     "gcode": [
+      "G0 Z3.000",
+      "G0 X58.980 Y30.970",
+      "G0 Z-4.000",
+      "G0 X58.980 Y30.970",
+      "G1 Z-6.500 F38.1",
+      "G1 X-58.980 Y30.970 F76.2",
+      "G0 Z-4.000",
+      "G0 X58.980 Y31.770",
+      "G1 Z-6.500 F38.1",
+      "G1 X-58.980 Y31.770 F76.2",
+      "G0 Z-4.000",
+      "G0 X58.980 Y30.970",
+      "G1 Z-6.500 F38.1",
+      "G1 X-58.980 Y30.970 F76.2",
+      "G1 X-58.980 Y32.030 F76.2",
+      "G1 X58.980 Y32.030 F76.2",
+      "G1 X58.980 Y30.970 F76.2",
+      "G0 Z-1.000"
+     ]
     }
    ],
    "holes": [
@@ -27816,7 +27852,7 @@
      "n": 1,
      "kind": "plain",
      "size": "6.6",
-     "callout": "6.60 plain x 11.5 - feed bore to the plenum (ft_model \u00d87)",
+     "callout": "6.60 plain x 11.5 - feed bore to the plenum (\u00d86.6, T3 noz_feed)",
      "axis": "+y",
      "pts": [
       [
@@ -27865,6 +27901,21 @@
        2.0
       ]
      ]
+    },
+    {
+     "id": "F",
+     "n": 1,
+     "kind": "press",
+     "size": "3.9",
+     "callout": "3.90 press through - \u00d84 x 12 dowel pin (m6, MK-27f) through the top wall into the plenum on the feed's axis: drill 3.9, ream 4 H7, press the pin in from the top until it bottoms on the base plate (flush at the top)",
+     "axis": "-z",
+     "pts": [
+      [
+       0.0,
+       -44.5,
+       14.0
+      ]
+     ]
     }
    ],
    "setups": [
@@ -27879,7 +27930,7 @@
       2,
       1.7
      ],
-     "label": "top up: face to 14, outline with the feed boss, c'bores D",
+     "label": "top up: face to 14, outline with the feed boss, c'bores D, pin hole F",
      "hold": "vise on the bar's lower 3 mm",
      "stock_note": "",
      "repeat": 1
@@ -27892,7 +27943,7 @@
       -2.0
      ],
      "outline": null,
-     "label": "underside up: face to z 2, plenum, slot channel (raster), base-plate taps",
+     "label": "underside up: face to z 2, plenum, slot channel (raster), the screen pack's roof groove, base-plate taps",
      "hold": "vise on the outline A cut",
      "stock_note": "",
      "repeat": 1
@@ -27929,15 +27980,16 @@
     "new (FT-1T3, ft_model MK-27): 6061, machined, not 304 (ft_model draws 6061 since 262e1da): argon at <= 200 C (as round 3's MK-11), and 6061 lets the plenum, the channel and 30 \u00d81.5 holes be milled and drilled in four setups",
     "split at z 2 (the slot's floor): the body takes the channel and the plenum from below, a 2.0 mm PEEK base plate (MK-27b) closes them; RTV on the joint (ft_model draws this split since 262e1da)",
     "135 long (x +-67.5, 262e1da; 130 as first drawn), as the collector",
-    "plenum 10 x 10 rectangular from below (ft_model a \u00d810 bore, 122 long, which no drill reaches from one side), web 2.5 to the channel",
-    "feed boss as a flat-sided 14 x 8 tab, the feed 1 mm higher (z 8): a \u00d89.6 socket for the 3/8 in. tube needs a wall over the split",
-    "2 x M2 at x +-64.0 into the block, outboard of the slot's ends (x 60): the \u00d82.4 holes leave 2.8 mm to the slot, the c'bores 1.3 mm to the body's ends (on the 130 body they were 1.3 mm from the slot); ft_model has no screws. 2 x M2 from below at x +-64.25, beyond the plenum (x 61), hold the base plate"
+    "plenum 10 x 10 rectangular from below (first drawn as a \u00d810 bore, 122 long, which no drill reaches from one side; ft_model draws the 10 x 10 since 94e5d3f), web 2.5 to the channel",
+    "feed boss as a flat-sided 14 x 8 tab, the feed at z 8 (1 mm over the first drawing; ft_model's noz_feed since 94e5d3f): a \u00d89.6 socket for the 3/8 in. tube needs a wall over the split",
+    "2 x M2 at x +-64.0 into the block, outboard of the slot's ends (x 60): the \u00d82.4 holes leave 2.8 mm to the slot, the c'bores 1.3 mm to the body's ends (on the 130 body they were 1.3 mm from the slot); ft_model has no screws. 2 x M2 from below at x +-64.25, beyond the plenum (x 61), hold the base plate",
+    "the CFD's fix (analysis/out/cfd/ft1t3.md section 5): a \u00d84 dowel pin in the plenum on the feed's axis (hole F, MK-27f) and a strip of three 100 mesh 304 screens, 120 x 3 x 4, across the slot channel 4 mm after the web (MK-27e, bought, laid in from below before the base plate goes on)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
    "buy": null,
    "outside": null,
-   "n_holes": 36,
+   "n_holes": 37,
    "start_volume_cm3": 68.23
   },
   {
@@ -28603,8 +28655,32 @@
     0.0,
     2.0
    ],
-   "volume_cm3": 7.52,
+   "volume_cm3": 7.34,
    "features": [
+    {
+     "kind": "custom_gcode",
+     "name": "screen pack groove 3.1 x 0.5 deep across the slot (raster, 2 mm cutter)",
+     "axis": "-z",
+     "tool": 8,
+     "gcode": [
+      "G0 Z4.000",
+      "G0 X58.980 Y-32.030",
+      "G1 Z1.500 F38.1",
+      "G1 X-58.980 Y-32.030 F76.2",
+      "G0 Z4.000",
+      "G0 X58.980 Y-31.230",
+      "G1 Z1.500 F38.1",
+      "G1 X-58.980 Y-31.230 F76.2",
+      "G0 Z4.000",
+      "G0 X58.980 Y-32.030",
+      "G1 Z1.500 F38.1",
+      "G1 X-58.980 Y-32.030 F76.2",
+      "G1 X-58.980 Y-30.970 F76.2",
+      "G1 X58.980 Y-30.970 F76.2",
+      "G1 X58.980 Y-32.030 F76.2",
+      "G0 Z7.000"
+     ]
+    },
     {
      "kind": "drill",
      "hid": "A",
@@ -28680,7 +28756,7 @@
       2,
       -0.3
      ],
-     "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, then the outline through; the faces as bought",
+     "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, the screen pack's groove, the outline through; the faces as bought",
      "hold": "double-sided tape on a faced sacrificial plate, then screws through A",
      "stock_note": "",
      "repeat": 1
@@ -28797,7 +28873,7 @@
       2,
       -0.3
      ],
-     "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, then the outline through; the faces as bought",
+     "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, the outline through; the faces as bought",
      "hold": "double-sided tape on a faced sacrificial plate, then screws through A",
      "stock_note": "",
      "repeat": 1
@@ -28826,6 +28902,96 @@
    "outside": null,
    "n_holes": 2,
    "start_volume_cm3": 9.41
+  },
+  {
+   "pid": "MK-27e",
+   "mk": "MK-27",
+   "name": "T3 slot screen pack: 3 x 100 mesh 304 screens with 2 x 12 mesh spacers, 119.5 x 3.0 x 5.0",
+   "material": "304 woven wire cloth",
+   "qty": 1,
+   "route": "hand: cut from bought wire cloth",
+   "state": "FT-1T3",
+   "stock": "100 x 100 mesh 304, 0.0045 in. (0.114) wire, a 12 x 12 in. sheet: Motion SKU 11743702, list $15.40 (read 2026-12-09; TWP 100X100S0045 lists it from $10); spacers: 12 x 12 mesh 304, 0.023 in. wire, a 12 x 12 in. sheet (TWP 12 mesh T304 .023, price not read)",
+   "stock_pn": "Motion 11743702 (100 mesh 304 .0045 wire, 12 x 12 in.); TWP 12 mesh T304 .023 wire",
+   "blank": null,
+   "seal": false,
+   "pos": "part (x, y) = world (x, y); z above the powder plane: the pack stands z 1.5-6.5, 0.5 mm into a groove in the PEEK floor (MK-27b) and one in the nozzle's roof (MK-27a)",
+   "bbox": [
+    -59.75,
+    59.75,
+    -33.0,
+    -30.0,
+    1.5,
+    6.5
+   ],
+   "volume_cm3": 1.79,
+   "features": [],
+   "holes": [],
+   "setups": [],
+   "lathe": [],
+   "manual": [
+    [
+     "cut 3 strips of the 100 mesh and 2 of the 12 mesh, 119.5 x 5.0, along the weave (shear, or a knife on a plate); clip the corners 1 x 1 (the grooves' ends are R1); deburr",
+     25.0
+    ],
+    [
+     "stack fine / coarse / fine / coarse / fine, lay the pack in the roof groove with the body upside down, then the base plate",
+     10.0
+    ]
+   ],
+   "tol": [
+    "pack 3.0 thick (3 x 0.23 + 2 x 1.17): a light push fit in the 3.1 grooves",
+    "100 mesh: 0.0055 in. (0.14) openings, 30 % open; 12 mesh x 0.023 in.: 1.53 openings, 52 % open"
+   ],
+   "notes": [],
+   "changes": [
+    "new (the CFD's fix, ft_model noz_strip, 94e5d3f): 3 screens of 100 mesh 304 (0.114 wire) across the slot channel 4 mm after the web, y -33..-30",
+    "held at their spacing by two 12 mesh 304 spacers in one stack, which stands 0.5 mm into a 3.1 x 0.5 groove in the nozzle's roof (MK-27a, cut from below with the channel) and one in the PEEK base plate (MK-27b), both cut with the 2 mm end mill: no frame, no bonding, nothing to machine at 0.2 mm",
+    "the CAD needs no pocket for the flow: the pack fills the two 0.5 mm grooves. The CFD's porous strip should add the spacers' resistance (52 % open, 1.17 thick each)"
+   ],
+   "finish": "as cut; degreased",
+   "sheet": null,
+   "buy": null,
+   "outside": null,
+   "n_holes": 0
+  },
+  {
+   "pid": "MK-27f",
+   "mk": "MK-27",
+   "name": "Deflector pin, \u00d84 x 12 dowel (m6) in the plenum on the feed's axis",
+   "material": "416 stainless dowel pin, hardened",
+   "qty": 1,
+   "route": "buy",
+   "state": "FT-1T3",
+   "stock": "4 mm x 12 mm dowel pin, 416 stainless, 4.004-4.012 (m6), pack of 10: Zoro Select (zoro.com G0851855), $8.99 (read 2026-12-09)",
+   "stock_pn": "Zoro Select 416 SS dowel pin 4 x 12 mm, pk 10 (G0851855)",
+   "blank": null,
+   "seal": false,
+   "pos": "part (x, y) = world (x, y); z above the powder plane",
+   "bbox": [
+    -2.0,
+    2.0,
+    -46.5,
+    -42.5,
+    2.0,
+    14.0
+   ],
+   "volume_cm3": 0.15,
+   "features": [],
+   "holes": [],
+   "setups": [],
+   "lathe": [],
+   "manual": [],
+   "tol": [],
+   "notes": [],
+   "changes": [
+    "new (the CFD's fix, ft_model noz_pin, 94e5d3f): pressed into MK-27a's hole F (reamed 4 H7) from the top until it bottoms on the base plate, flush at the top"
+   ],
+   "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
+   "sheet": null,
+   "buy": "a stock m6 dowel pin",
+   "outside": null,
+   "n_holes": 0
   },
   {
    "pid": "MK-28a",
@@ -29261,7 +29427,7 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "new (FT-1T3, ft_model MK-28): ft_model's clamp (x -19..-15, z 3-12) floats 9 mm from the V; here it runs up wall A's outside to z 42 and screws through the vertical wall with 2 x M2 at z 36, as MK-08c does on the \u00d840 hopper",
+    "new (FT-1T3, ft_model MK-28): ft_model's first clamp (x -19..-15, z 3-12) floated 9 mm from the V; here it runs up wall A's outside to z 42 and screws through the vertical wall with 2 x M2 at z 36, as MK-08c does on the \u00d840 hopper (ft_model draws it so since d82410f)",
     "the cord at x -17, z 1.5 (ft_model), in a 3.2 x 1.6 slot along the bottom edge"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",

@@ -707,59 +707,50 @@ def mk02_box():
                    "8 x M3 flat heads at r %.0f (ft_model's first M4 at r 55.5, whose 9.2 c'sink breaks the Ø120 rim, M3 at r 55 since 262e1da; see "
                    "MK-02b)" % STK_R]
     out.append(pc)
-    # --- retaining flange with the beam tube's spigot ---
+    # --- retaining flange with the beam tube's spigot (ft_model d82410f: everything that meets the tube is about its center) ---
     t = 6.0
-    sp_r, sp_h = W3["spigot"]
+    sp_r, sp_h = W3["spigot_lo"]                    # Ø91 x 3 spigot (1.5 wall) about the tube's center
+    fl_ir = W3["flange_ir"]                         # the flange bored Ø88 about the tube's center: Ø88 from the window up
     sx, sy = TXB - WX, TYB - WY                     # (0, -3.5): the tube's center from the window's
-    pc = Piece("MK-02b", "MK-02", "Window retaining flange Ø120 (box; beam-tube spigot Ø%.0f on top)" % (2 * sp_r),
-               material="6061-T651", qty=1, route="CNC mill", state="S2",
+    pc = Piece("MK-02b", "MK-02", "Window retaining flange Ø120 (box; Ø%.0f bore and Ø%.0f spigot about the beam tube)"
+               % (2 * fl_ir, 2 * sp_r), material="6061-T651", qty=1, route="CNC mill", state="S2",
                stock="1/2 in. 6061-T651 plate (12.7) faced to %.1f, 126 x 126" % (t + sp_h),
                stock_pn="McMaster 89155K135 (1/2 x 12 x 24 in.)", blank=blank_box(-63, 63, -63, 63, -1.85, t + sp_h + 1.85),
-               pos="part z 0 = flange underside = ring top (world z %.2f); the spigot at part (%.1f, %.1f) is the beam "
-                   "tube's center" % (L_BOX["roof_out"] + hr, sx, sy))
+               pos="part z 0 = flange underside = ring top (world z %.2f); the bore and the spigot are about part "
+                   "(%.1f, %.1f), the beam tube's center" % (L_BOX["roof_out"] + hr, sx, sy))
     sp = ring(sp_r, sp_r - 1.5, t - 0.01, t + sp_h, sx, sy)
-    ri_w = W3["ring_ir"]                            # the aperture: Ø90 about the window's center (ft_model, 262e1da)
     pc.solid = cyl(ro, 0, t).fuse(sp).clean()
-    pc.bore("aperture Ø%.0f about the window's center (ft_model), from below through the flange" % (2 * ri_w), ri_w,
-            0.0, 0.0, 0.0, t, axis="+z", tool=2)
-    pc.bore("the spigot's bore Ø%.0f about the tube's center, through the spigot only" % (2 * (sp_r - 1.5)), sp_r - 1.5,
-            sx, sy, t + sp_h, t, tool=2)
-    pc.pocket("window recess Ø%.1f x 0.7 (window's top gasket)" % (2 * rs), cyl(rs, -1, 0.7), (sx, sy - sp_r - 1.0, 0.7),
+    pc.bore("bore Ø%.0f about the tube's center, through the spigot and the flange" % (2 * fl_ir), fl_ir, sx, sy,
+            t + sp_h, 0, tool=2)
+    pc.pocket("window recess Ø%.1f x 0.7 (window's top gasket)" % (2 * rs), cyl(rs, -1, 0.7), (sx, sy - fl_ir - 1.0, 0.7),
               axis="+z", tool=3)
     pc.boss("beam-tube spigot Ø%.0f x 1.5 wall x %.0f tall, centered on the tube (round it: down to the face)"
             % (2 * sp_r, sp_h), (sx + sp_r - 0.75, sy, t + sp_h), t, tool=2)
     pc.hole("A", "csk", "M3", [(*polar(STK_R, 45 * k), t) for k in range(8)], through=True,
             note="M3 x 20 flat-head ISO 10642, flush (the tube's half-shells slide off over them)")
-    pc.setup("-Z", face=(2, 1.85), label="bottom up: face, window recess, the Ø%.0f aperture to the flange's top (z %.0f)"
-             % (2 * ri_w, t))
+    pc.setup("-Z", face=(2, 1.85), label="bottom up: face, window recess")
     pc.setup("+Z", face=(2, t + sp_h), outline=(2, -0.3), label="top up: face the spigot top, cut round the spigot "
-             "to 6.0, the spigot's bore, c'sinks, outline", hold="screwed down through holes A to a sacrificial plate")
-    need = M.beam_need_r("FT-1", L_BOX["roof_out"] + hr, (WX, WY))
-    # the spigot (r 42-43.5 about the tube's center, 3.5 mm off the window's) stands on the flange only where the flange
-    # is outside the Ø90 aperture: its inner edge over 64 deg of arc at -y, its outer edge over 133 deg
-    on_o = sum(1 for k in range(3600) if math.hypot(sx + sp_r * math.cos(k * math.pi / 1800),
-                                                    sy + sp_r * math.sin(k * math.pi / 1800)) > ri_w) / 10.0
-    on_i = sum(1 for k in range(3600) if math.hypot(sx + (sp_r - 1.5) * math.cos(k * math.pi / 1800),
-                                                    sy + (sp_r - 1.5) * math.sin(k * math.pi / 1800)) > ri_w) / 10.0
-    over = ri_w - (sp_r - abs(sy))                  # how far the aperture reaches past the spigot's outer edge (+y)
-    leak = ri_w - (W3["tube_or"] - abs(sy))         # and past the beam tube's outside (+y), at the flange's top
+             "to 6.0, the bore through, c'sinks, outline", hold="screwed down through holes A to a sacrificial plate")
+    need = M.beam_need_r("FT-1", L_BOX["roof_out"] + hr, (TXB, TYB))
+    rim = rs - 0.25 - (fl_ir + abs(sy))             # the window's seat left under the bore at -y
+    csk_r = 6.9 / 2                                 # M3 flat head's c'sink
+    to_sp = min(math.hypot(STK_R * math.cos(math.radians(45 * k)) - sx, STK_R * math.sin(math.radians(45 * k)) - sy)
+                for k in range(8)) - sp_r - csk_r
     pc.tol += ["recess depth 0.70 +0.05/0 (sets the gaskets' squeeze: 1.6 mm of FKM to 1.2)",
-               "spigot OD %.2f -0.10/0 (the tube's bore is 88.9 on 3-3/4 x 1/8 in. tube)" % (2 * sp_r)]
-    pc.changes += ["FT-1T3 (new): ft_model's Ø120 x 6 flange with the Ø%.0f x 1.5 spigot centered on the tube (%.1f mm "
-                   "off the window's center)" % (2 * sp_r, -sy),
-                   "aperture Ø%.0f about the window's center through the flange, as ft_model (the coordinator, "
-                   "2026-12-09: Ø84 about the tube's center left 0.09 mm to the beam at the worst galvo pivot, Ø90 "
-                   "about the window's 7.53, or 4.71 over the whole pivot range); beam_need_r here: r %.1f, %.1f mm "
-                   "margin. The spigot keeps its Ø%.0f bore about the tube's center, through its 3 mm only"
-                   % (2 * ri_w, need, ri_w - need, 2 * (sp_r - 1.5)),
-                   "CAD question: the aperture undercuts the spigot. The spigot stands on the flange over %.0f deg of "
-                   "its outer edge and %.0f deg of its inner edge (at -y); elsewhere its 1.5 x 3 mm ring bridges the "
-                   "aperture, which reaches %.1f mm past its outer edge at +y. And at +y the aperture reaches %.1f mm "
-                   "past the beam tube's outside (Ø%.0f), so the joint is open to the box there over about 90 deg"
-                   % (on_o, on_i, over, leak, 2 * W3["tube_or"]),
-                   "8 x M3 flat heads at r %.0f: ft_model's first M4 at r 55.5 need a 9.2 c'sink, 0.1 mm past the Ø120 "
-                   "rim; M3's 6.9 leaves 1.5 mm to the rim and 1.6 mm to the spigot's foot (ft_model has M3 at r 55 "
-                   "since 262e1da)" % STK_R]
+               "spigot OD %.2f -0.10/0 (the half-shells' counterbore is Ø%.0f); bore and spigot concentric within 0.05"
+               % (2 * sp_r, 2 * W3["tube_cb"][0])]
+    pc.changes += ["FT-1T3 (new): ft_model's Ø120 x 6 flange about the window's center",
+                   "d82410f (ft_model, answering this fab's question on 262e1da's Ø90 about the window's center, whose "
+                   "aperture undercut the spigot over 227 deg and ran 1.0 mm past the tube's outside at +y): bored "
+                   "Ø%.0f about the tube's center (%.1f mm off the window's), with a Ø%.0f x 1.5 wall x %.0f spigot "
+                   "about it, so the bore is Ø%.0f from the window up and the spigot sits on the flange all round. The "
+                   "bore and the spigot are cut in the one top setup, about the one center" % (2 * fl_ir, -sy, 2 * sp_r,
+                                                                                            sp_h, 2 * fl_ir),
+                   "the window keeps a %.1f mm seat under the bore at -y; beam_need_r about the tube's center at the "
+                   "flange: r %.1f, %.1f mm margin (ft_model: +2.09 mm to 2w at pivot 439)" % (rim, need, fl_ir - need),
+                   "8 x M3 flat heads at r %.0f about the window: ft_model's first M4 at r 55.5 needed a 9.2 c'sink, "
+                   "0.1 mm past the Ø120 rim; M3's 6.9 leaves 1.5 mm to the rim and %.1f mm to the spigot's foot "
+                   "(ft_model has M3 at r 55 since 262e1da)" % (STK_R, to_sp)]
     out.append(pc)
     # --- inner clamp ring (under the door) ---
     pc = Piece("MK-02c", "MK-02", "Inner clamp ring Ø120 (box)", material="6061-T651", qty=1, route="CNC mill",
@@ -1582,6 +1573,9 @@ def mk10_tube(which):
                stock=stock, stock_pn="6061 round tube (PN not read)", blank=blank_cyl(ro, -2.0, ln + 2.0),
                pos="part z 0 = bottom end on the window flange's spigot; the halves slide off along %s" % split)
     turned = ring(ro, ri, 0, ln)
+    if box_:                                        # ft_model d82410f: a counterbore over the flange's Ø91 spigot
+        cbr, cbd = W3["tube_cb"]
+        turned = turned.cut(cyl(cbr, -1.0, cbd))
     pc.pre = turned
     pc.solid = turned
     zm = ln / 2
@@ -1600,6 +1594,9 @@ def mk10_tube(which):
     kerf = box(-0.4, 0.4, -ro - 1, ro + 1, -1, ln + 1) if split == "x" else box(-ro - 1, ro + 1, -0.4, 0.4, -1, ln + 1)
     pc.cut(kerf)
     pc.lathe_op("saw, face both ends to %.1f +-0.2, deburr" % ln, 2 * face_min(2 * ro, 2 * ri) + 4.0)
+    if box_:
+        pc.lathe_op("bore the lower end Ø%.0f x %.1f deep for the flange's Ø%.0f spigot (boring bar)"
+                    % (2 * cbr, cbd, 2 * W3["spigot_lo"][0]), 10.0)
     pc.manual.append(("slit both seams with a 0.8 mm slitting saw (tube in a fixture), deburr", 25.0 if not box_ else 35.0))
     pc.manual.append(("bond a 0.5 mm light-baffle strip along the inside of one half's seams", 10.0))
     pc.setup("+" + sa.upper(), label="+%s seam up in V-blocks: 4 x M3 for its toggle clamp" % sa, hold="V-blocks")
@@ -1607,9 +1604,15 @@ def mk10_tube(which):
     pc.tol += ["length %.1f +-0.2; ends square within 0.1 (it butts on the flange and the collar)" % ln,
                "the halves match at the seams within 0.2 (light-tight with the baffle strip)"]
     if box_:
+        pc.tol += ["lower end's counterbore Ø%.1f +0.1/0 x %.1f +0.2/0, concentric with the bore within 0.1" % (2 * cbr, cbd)]
+    if box_:
         pc.changes += ["FT-1T3 (new): the box's center section for the Ø100 window stack: ft_model's Ø95 x Ø88, from "
-                       "3-3/4 x 1/8 in. tube as bought (ID 88.9: the Ø87 spigots sit in it with 0.95 mm a side, "
-                       "ft_model 0.5), %.1f long; it seats over the flange's and the collar's spigots" % ln,
+                       "3-3/4 x 1/8 in. tube as bought (ID 88.9: the collar's Ø87 spigot sits in it with 0.95 mm a "
+                       "side, ft_model 0.5), %.1f long" % ln,
+                       "d82410f (ft_model): the lower end counterbored Ø%.0f x %.1f over the flange's Ø%.0f x %.0f "
+                       "spigot (0.5 mm a side and 0.5 mm over its top); the wall there is %.2f mm on the 95.25 tube "
+                       "(ft_model 1.75 on Ø95). Turned before the tube is slit" % (2 * cbr, cbd, 2 * W3["spigot_lo"][0],
+                                                                                 W3["spigot_lo"][1], ro - cbr),
                        "split lengthwise in two half-shells held by 2 toggle clamps, as round 3's"]
     else:
         pc.changes += ["v2: the beam tube's center section, split lengthwise into two half-shells held by 2 toggle "
@@ -2200,6 +2203,14 @@ def mk18():
 EDM_BORE_USD = (250.0, 900.0)      # parts.csv F1e: wire EDM of the T3 bore alone, outside (estimate, not a shop's price)
 EDM_LEAD_DAYS = (6, 16)             # fast_track.py's "T3 bore, wire EDM (outside)": working days, estimate
 PEEK_T = 2.0                        # MK-27b/d: metric 2.0 mm PEEK sheet (ft_model T3["base_t"])
+PACK_G = (0.05, 0.5)                # MK-27e's grooves: 0.05 mm a side over the pack's 3.0, 0.5 deep (roof and floor)
+CLOTH_SRC = ("100 x 100 mesh 304, 0.0045 in. (0.114) wire, a 12 x 12 in. sheet: Motion SKU 11743702, list $15.40 "
+             "(read 2026-12-09; TWP 100X100S0045 lists it from $10); spacers: 12 x 12 mesh 304, 0.023 in. wire, a 12 x "
+             "12 in. sheet (TWP 12 mesh T304 .023, price not read)")
+CLOTH_PN = "Motion 11743702 (100 mesh 304 .0045 wire, 12 x 12 in.); TWP 12 mesh T304 .023 wire"
+PIN_SRC = ("4 mm x 12 mm dowel pin, 416 stainless, 4.004-4.012 (m6), pack of 10: Zoro Select (zoro.com G0851855), "
+           "$8.99 (read 2026-12-09)")
+PIN_PN = "Zoro Select 416 SS dowel pin 4 x 12 mm, pk 10 (G0851855)"
 PEEK_SRC = ("one 2 x 150 x 150 mm virgin PEEK sheet makes both plates: BeePlastic web listing, $50.87 "
             "(read 2026-12-09, a listed price, not a quote)")
 PEEK_PN = ("BeePlastic 'PEEK Sheet - CNC Machinable, Heat & Chemical Resistant Plastic Board', 2x150x150mm "
@@ -2446,7 +2457,7 @@ def mk27():
     pl = n["plenum"]
     pc.pocket("plenum %.0f x 10 x 10 (from below, as ft_model draws it)" % (pl["x"][1] - pl["x"][0]),
               rbox(pl["x"][0], pl["x"][1], pl["y"] - pl["r"], pl["y"] + pl["r"], zs - 1, zs + 10.0, 3.3),
-              (0.0, pl["y"], zs + 10.0), axis="+z", tool=3)
+              (10.0, pl["y"], zs + 10.0), axis="+z", tool=3)     # probe clear of the pin's hole F at x 0
     ho = n["holes"]
     pc.hole("A", "plain", "1.5", [(x, ny1, ho["z"]) for x in ho["x"]], axis="-y", depth=round(ny1 - (pl["y"] + pl["r"]) + 1.0, 2),
             note="30 distributor holes Ø1.5 at 4 mm pitch, drilled from the exit face across the open channel "
@@ -2464,10 +2475,19 @@ def mk27():
             note="Ø%g x %g dowel pin (m6, MK-27f) through the top wall into the plenum on the feed's axis: drill %.1f, "
                  "ream %g H7, press the pin in from the top until it bottoms on the base plate (flush at the top)"
                  % (2 * pn["r"], pn["z"][1] - pn["z"][0], 2 * pn["r"] - 0.1, 2 * pn["r"]))
+    st = n["strip"]                                     # MK-27e: the screen pack across the channel
+    gy0, gy1 = st["y"][0] - PACK_G[0], st["y"][1] + PACK_G[0]
+    pc.cut(box(st["x"][0], st["x"][1], gy0, gy1, st["z"][1] - 0.01, st["z"][1] + PACK_G[1]))
+    g = raster_gcode(sbox(st["x"][0], -gy1, st["x"][1], -gy0), -st["z"][1], -(st["z"][1] + PACK_G[1]), 8, step=0.6,
+                     stepover=0.4)                      # starts below the face: go over its start clear of the part first
+    g = ["G0 Z%.3f" % (-zs + 5.0), next(ln for ln in g if ln.startswith("G0 X"))] + g
+    pc.features.append(dict(kind="custom_gcode", name="screen pack groove %.1f x %.1f deep in the channel's roof, "
+                            "across the slot (raster, 2 mm cutter)" % (gy1 - gy0, PACK_G[1]), axis="+z", tool=8,
+                            gcode=g))
     pc.setup("+Z", face=(2, zs + 12.0), outline=(2, zs - 0.3), label="top up: face to 14, outline with the feed boss, "
              "c'bores D, pin hole F", hold="vise on the bar's lower 3 mm")
-    pc.setup("-Z", face=(2, -zs), label="underside up: face to z 2, plenum, slot channel (raster), base-plate taps",
-             hold="vise on the outline A cut")
+    pc.setup("-Z", face=(2, -zs), label="underside up: face to z 2, plenum, slot channel (raster), the screen pack's "
+             "roof groove, base-plate taps", hold="vise on the outline A cut")
     pc.setup("+Y", label="exit face up: 30 distributor holes Ø1.5", hold="vise on the x ends")
     pc.setup("-Y", label="boss face up: feed socket and bore", hold="vise on the x ends")
     pc.tol += ["slot channel height 4.00 +-0.05 (with the base plate on), straight along x within 0.05",
@@ -2558,11 +2578,18 @@ def mk27():
                    blank=blank_box(x0_ - 6, x1_ + 6, y0_ - 6, y1_ + 6, 0.0, tp),
                    pos="part (x, y) = world (x, y); part z 0 = underside, on the block top")
         bp.solid = box(x0_, x1_, y0_, y1_, 0, tp)
+        if what == "nozzle":                          # the screen pack's floor groove (MK-27e)
+            bp.cut(box(st["x"][0], st["x"][1], gy0, gy1, tp - PACK_G[1], tp + 0.01))
+            bp.features.append(dict(kind="custom_gcode", name="screen pack groove %.1f x %.1f deep across the slot "
+                                    "(raster, 2 mm cutter)" % (gy1 - gy0, PACK_G[1]), axis="-z", tool=8,
+                                    gcode=raster_gcode(sbox(st["x"][0], gy0, st["x"][1], gy1), tp, tp - PACK_G[1], 8,
+                                                       step=0.6, stepover=0.4)))
         bp.hole("A", "clear", "M2", [(x, y, tp) for x, y in holes], through=True,
                 note="M2 screws: the %s's" % what + (" into the block, and the plate's own from below" if what == "nozzle"
                                                      else " into the block"))
         bp.setup("+Z", outline=(2, -0.3), label="on a sacrificial plate with double-sided tape (two screws through "
-                 "holes A once drilled): drill A, then the outline through; the faces as bought",
+                 "holes A once drilled): drill A, %sthe outline through; the faces as bought"
+                 % ("the screen pack's groove, " if what == "nozzle" else ""),
                  hold="double-sided tape on a faced sacrificial plate, then screws through A")
         bp.tol += ["thickness 2.00 +-0.05 as bought, not machined: the plate's top face is the floor of the %s's channel "
                    "(its %s height sits on it); measure the sheet before cutting" % (what, "slot" if what == "nozzle"
@@ -2580,6 +2607,41 @@ def mk27():
                            "manifold runs to 2 mm from the body's ends)"]
         bp.finish = "as cut; edges deburred"
         out.append(bp)
+    # ---- MK-27e: the screen pack (bought cloth, cut and stacked by hand) ----
+    nsc, mesh, wd = st["screens"]
+    pk = Piece("MK-27e", "MK-27", "T3 slot screen pack: %d x %.0f mesh 304 screens with 2 x 12 mesh spacers, 119.5 x 3.0 x "
+               "5.0" % (nsc, mesh), material="304 woven wire cloth", qty=1, route="hand: cut from bought wire cloth",
+               state="FT-1T3", stock=CLOTH_SRC, stock_pn=CLOTH_PN,
+               pos="part (x, y) = world (x, y); z above the powder plane: the pack stands z %.1f-%.1f, %.1f mm into a "
+                   "groove in the PEEK floor (MK-27b) and one in the nozzle's roof (MK-27a)"
+                   % (zs - PACK_G[1], st["z"][1] + PACK_G[1], PACK_G[1]))
+    pk.solid = box(-59.75, 59.75, st["y"][0], st["y"][1], zs - PACK_G[1], st["z"][1] + PACK_G[1])
+    pk.manual.append(("cut 3 strips of the 100 mesh and 2 of the 12 mesh, 119.5 x 5.0, along the weave (shear, or a "
+                      "knife on a plate); clip the corners 1 x 1 (the grooves' ends are R1); deburr", 25.0))
+    pk.manual.append(("stack fine / coarse / fine / coarse / fine, lay the pack in the roof groove with the body upside "
+                      "down, then the base plate", 10.0))
+    pk.tol += ["pack 3.0 thick (3 x 0.23 + 2 x 1.17): a light push fit in the %.1f grooves" % (gy1 - gy0),
+               "100 mesh: 0.0055 in. (0.14) openings, 30 % open; 12 mesh x 0.023 in.: 1.53 openings, 52 % open"]
+    pk.changes += ["new (the CFD's fix, ft_model noz_strip, 94e5d3f): %d screens of %.0f mesh 304 (%.3f wire) across the "
+                   "slot channel 4 mm after the web, y %.0f..%.0f" % (nsc, mesh, wd, st["y"][0], st["y"][1]),
+                   "held at their spacing by two 12 mesh 304 spacers in one stack, which stands %.1f mm into a %.1f "
+                   "x %.1f groove in the nozzle's roof (MK-27a, cut from below with the channel) and one in the PEEK "
+                   "base plate (MK-27b), both cut with the 2 mm end mill: no frame, no bonding, nothing to machine at "
+                   "0.2 mm" % (PACK_G[1], gy1 - gy0, PACK_G[1]),
+                   "the CAD needs no pocket for the flow: the pack fills the two 0.5 mm grooves. The CFD's porous strip "
+                   "should add the spacers' resistance (52 % open, 1.17 thick each)"]
+    pk.finish = "as cut; degreased"
+    out.append(pk)
+    # ---- MK-27f: the deflector pin (bought) ----
+    fp = Piece("MK-27f", "MK-27", "Deflector pin, Ø%g x %g dowel (m6) in the plenum on the feed's axis"
+               % (2 * pn["r"], pn["z"][1] - pn["z"][0]), material="416 stainless dowel pin, hardened", qty=1,
+               route="buy", state="FT-1T3", stock=PIN_SRC, stock_pn=PIN_PN,
+               pos="part (x, y) = world (x, y); z above the powder plane")
+    fp.solid = cyl(pn["r"], pn["z"][0], pn["z"][1], pn["x"], pn["y"])
+    fp.buy = "a stock m6 dowel pin"
+    fp.changes += ["new (the CFD's fix, ft_model noz_pin, 94e5d3f): pressed into MK-27a's hole F (reamed 4 H7) from the "
+                   "top until it bottoms on the base plate, flush at the top"]
+    out.append(fp)
     return out
 
 
@@ -2685,9 +2747,9 @@ def mk28():
              hold="vise on the bar's z edges, on parallels")
     pc.setup("+X", face=(2, xw), label="wall face up: face to 4.00, 2 x M2", hold="vise on the outline")
     pc.setup("-Z", label="bottom edge up: cord slot", hold="vise on the 4 mm faces")
-    pc.changes += ["new (FT-1T3, ft_model MK-28): ft_model's clamp (x -19..-15, z 3-12) floats 9 mm from the V; here it "
+    pc.changes += ["new (FT-1T3, ft_model MK-28): ft_model's first clamp (x -19..-15, z 3-12) floated 9 mm from the V; here it "
                    "runs up wall A's outside to z %.0f and screws through the vertical wall with 2 x M2 at z %.0f, as "
-                   "MK-08c does on the Ø40 hopper" % (zc1, zcs),
+                   "MK-08c does on the Ø40 hopper (ft_model draws it so since d82410f)" % (zc1, zcs),
                    "the cord at x %.0f, z 1.5 (ft_model), in a 3.2 x 1.6 slot along the bottom edge" % xc_]
     out.append(pc)
     # ---- arm ----
