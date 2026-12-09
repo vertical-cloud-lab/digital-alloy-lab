@@ -30,7 +30,7 @@ FT-1 purge-box LPBF (stages on one PO),S1 parts made,1,2,3.4,11.2,fab/out/hours.
 FT-1 purge-box LPBF (stages on one PO),S2 parts made,3.4,11.2,5.3,17.0,fab/out/hours.json: 15.5-29.1 shop h at 8-5 h a working day (estimate)
 FT-1 purge-box LPBF (stages on one PO),FT-0 parts made,5.3,17.0,9.2,28.6,fab/out/hours.json: 31.1-58.1 shop h at 8-5 h a working day (estimate)
 FT-1 purge-box LPBF (stages on one PO),FT-1 parts made,9.2,28.6,11.1,35.2,fab/out/hours.json: 15.4-32.9 shop h at 8-5 h a working day (estimate)
-FT-1 purge-box LPBF (stages on one PO),Zaber stages arrive (PO),0,0,11,20,BYU PO 10-14 days (capstone.byu.edu) + Zaber 'Lead Time: 1-5 Days' + transit
+FT-1 purge-box LPBF (stages on one PO),Zaber stages arrive (PO),0,0,11,20,BYU PO 10-14 days (capstone.byu.edu) + Zaber X-LSM150B-E03 and X-VSR20A-E01 'Lead Time: 1-5 Days' (read 2026-12-09; Zaber: possibly longer until 2027-01-04 over the holidays) + transit
 FT-1 purge-box LPBF (stages on one PO),enclosure arrives,0,0,3,8,"estimate: distributor stock, ground"
 FT-1 purge-box LPBF (stages on one PO),bench check of laser + scan head,5,15,7,19,estimate
 FT-1 purge-box LPBF (stages on one PO),assemble mechanism in the box,11.1,35.2,14.1,40.2,estimate
@@ -39,6 +39,11 @@ FT-1 purge-box LPBF (stages on one PO),interlock commissioning,14.1,40.2,15.1,42
 FT-1 purge-box LPBF (stages on one PO),FIRST TRACKS,15.1,43.2,16.1,45.2,milestone
 FT-1 purge-box LPBF (stages on one PO),"powder layers: dose, spread, pads",16.1,45.2,19.1,50.2,estimate
 FT-1 purge-box LPBF (stages on one PO),FIRST COUPONS,19.1,50.2,21.1,55.2,milestone
+FT-1 purge-box LPBF (stages on one PO),T3 pieces made,11.1,35.2,16.1,47.2,"parts.csv F2d: 40-60 shop h (PR 339 §4.1, estimate) after FT-1's pieces, at 8-5 h a working day"
+FT-1 purge-box LPBF (stages on one PO),"T3 bore, wire EDM (outside)",1,2,7,18,"estimate: the block's blank sawn and drilled for the wire (1 day), then a wire-EDM shop's 1-3 weeks (not quoted; parts.csv F1e)"
+FT-1 purge-box LPBF (stages on one PO),argon for 86 L/min,0,0,5,10,"parts.csv G1b-G3b: the Dwyer RMC-104's '1 to 2 Weeks' (Global Test Supply, 2026-12-09); the regulator, fittings, second cylinder and manifold: estimate (stock items)"
+FT-1 purge-box LPBF (stages on one PO),"T3 bed in, 86 L/min commissioning",21.1,55.2,22.1,58.2,"estimate: swap the bed, check the box's pressure against the exhaust budget (fast_track.py gas_line()), heat"
+FT-1 purge-box LPBF (stages on one PO),FIRST BARS,22.1,58.2,23.1,60.2,milestone: one 4.1 h build of three E8 blanks (PR 339 §10.2)
 FT-1 purge-box LPBF (stages on PCards),used optics chain arrives,0,0,3,8,eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)
 FT-1 purge-box LPBF (stages on PCards),McMaster stock and hardware,0,0,1,2,McMaster: most orders arrive same or next day
 FT-1 purge-box LPBF (stages on PCards),safety parts and eyewear,0,0,2,5,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"
@@ -52,7 +57,7 @@ FT-1 purge-box LPBF (stages on PCards),S1 parts made,1,2,3.4,11.2,fab/out/hours.
 FT-1 purge-box LPBF (stages on PCards),S2 parts made,3.4,11.2,5.3,17.0,fab/out/hours.json: 15.5-29.1 shop h at 8-5 h a working day (estimate)
 FT-1 purge-box LPBF (stages on PCards),FT-0 parts made,5.3,17.0,9.2,28.6,fab/out/hours.json: 31.1-58.1 shop h at 8-5 h a working day (estimate)
 FT-1 purge-box LPBF (stages on PCards),FT-1 parts made,9.2,28.6,11.1,35.2,fab/out/hours.json: 15.4-32.9 shop h at 8-5 h a working day (estimate)
-FT-1 purge-box LPBF (stages on PCards),stages arrive (PCard),0,0,3,10,Zaber X-LSM100B 'Lead Time: 1-5 Days' + transit; Thorlabs MTS50/M-Z8 + KDC101 'Available: Today'
+FT-1 purge-box LPBF (stages on PCards),stages arrive (PCard),0,0,3,10,Zaber X-LSM150B-E03 'Lead Time: 1-5 Days' (read 2026-12-09; possibly longer until 2027-01-04 over the holidays) + transit; Thorlabs MTS50/M-Z8 + KDC101 'Available: Today'
 FT-1 purge-box LPBF (stages on PCards),enclosure arrives,0,0,3,8,"estimate: distributor stock, ground"
 FT-1 purge-box LPBF (stages on PCards),bench check of laser + scan head,5,15,7,19,estimate
 FT-1 purge-box LPBF (stages on PCards),assemble mechanism in the box,11.1,35.2,14.1,40.2,estimate
@@ -61,6 +66,11 @@ FT-1 purge-box LPBF (stages on PCards),interlock commissioning,14.1,40.2,15.1,42
 FT-1 purge-box LPBF (stages on PCards),FIRST TRACKS,15.1,43.2,16.1,45.2,milestone
 FT-1 purge-box LPBF (stages on PCards),"powder layers: dose, spread, pads",16.1,45.2,19.1,50.2,estimate
 FT-1 purge-box LPBF (stages on PCards),FIRST COUPONS,19.1,50.2,21.1,55.2,milestone
+FT-1 purge-box LPBF (stages on PCards),T3 pieces made,11.1,35.2,16.1,47.2,"parts.csv F2d: 40-60 shop h (PR 339 §4.1, estimate) after FT-1's pieces, at 8-5 h a working day"
+FT-1 purge-box LPBF (stages on PCards),"T3 bore, wire EDM (outside)",1,2,7,18,"estimate: the block's blank sawn and drilled for the wire (1 day), then a wire-EDM shop's 1-3 weeks (not quoted; parts.csv F1e)"
+FT-1 purge-box LPBF (stages on PCards),argon for 86 L/min,0,0,5,10,"parts.csv G1b-G3b: the Dwyer RMC-104's '1 to 2 Weeks' (Global Test Supply, 2026-12-09); the regulator, fittings, second cylinder and manifold: estimate (stock items)"
+FT-1 purge-box LPBF (stages on PCards),"T3 bed in, 86 L/min commissioning",21.1,55.2,22.1,58.2,"estimate: swap the bed, check the box's pressure against the exhaust budget (fast_track.py gas_line()), heat"
+FT-1 purge-box LPBF (stages on PCards),FIRST BARS,22.1,58.2,23.1,60.2,milestone: one 4.1 h build of three E8 blanks (PR 339 §10.2)
 "FT-1V same, in a stock vacuum chamber",used optics chain arrives,0,0,3,8,eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)
 "FT-1V same, in a stock vacuum chamber",McMaster stock and hardware,0,0,1,2,McMaster: most orders arrive same or next day
 "FT-1V same, in a stock vacuum chamber",safety parts and eyewear,0,0,2,5,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"

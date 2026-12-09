@@ -515,7 +515,7 @@ def make_sim_machine(cfg: Config, clock, timing: dict, seed: int = 1) -> Machine
         laser=SimLaser(w),
         # X-VSR20A: 100 N continuous; load = hot O-ring drag ~20 N (estimate) + plate, disc and rod ~3 N
         piston=SimAxis(w, "piston", m.piston_travel_mm, 48.0, m.piston_accel, pos=8.0, thrust_N=100.0, load_N=23.0),
-        # X-LSM100B: 25 N continuous; load = blade and hopper drag ~5 N (estimate)
+        # X-LSM150B-E03 (FT-1V: X-LSM100B-E03): 25 N continuous; load = blade and hopper drag ~5 N (estimate)
         recoater=SimAxis(w, "recoater", m.recoater_travel_mm, 104.0, m.recoater_accel, pos=60.0, thrust_N=25.0,
                          load_N=5.0),
         plate=SimHeater(w, "plate", *th.pid_plate),

@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import math
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 
 
 @dataclass
@@ -79,19 +79,40 @@ class Motion:
     piston_min_mm: float = 0.3
     piston_step_speed: float = 5.0      # process/scan_program.py
     piston_accel: float = 200.0         # estimate (Zaber default class)
-    # Recoater: Zaber X-LSM100B-E03, 101.6 mm, 104 mm/s, 25 N (zaber.com, read 2026-11-27)
-    recoater_travel_mm: float = 101.6
-    recoater_offset_mm: float = 48.5    # stage position = machine X + this (estimate, puts the parks mid-travel)
-    park_left_x: float = -31.1          # hopper parks clear of the beam (cad/README.md, CAD v2 with the X-LSM100B)
-    park_right_x: float = 35.5
+    # Recoater: Zaber X-LSM150B-E03, 152.4 mm, 104 mm/s, 25 N (zaber.com, read 2026-12-09), in FT-1's first order since
+    # 2026-12-09 (PR 339 §5.3), so FT-1 can recoat the 112 mm T3 plate. FT-1V keeps the X-LSM100B-E03: x_lsm100b().
+    recoater_travel_mm: float = 152.4
+    recoater_offset_mm: float = 69.95   # stage position = machine X + this. The CAD (cad/ft_model.py RC150) carries the
+                                        # hopper on the carriage's center and puts mid-travel (76.2 mm) at x 6.25: 76.2 - 6.25
+    park_left_x: float = -64.0          # hopper parks clear of the beam, T3 plate (cad/ft_model.py T3["park"]): the stage
+    park_right_x: float = 76.5          # at 5.95 and 146.45 mm, 5.95 mm inside each end. Other beds: for_bed()
     spread_speed: float = 40.0          # forward stroke that lays the layer (process/scan_program.py; estimate)
-    return_speed: float = 104.0         # the X-LSM100B's maximum
+    return_speed: float = 104.0         # the X-LSM150B-E03's maximum (104 mm/s, as the X-LSM100B-E03)
     recoater_accel: float = 1000.0      # estimate
     settle_s: float = 0.10              # after the plate step (process/scan_program.py)
     move_timeout_margin_s: float = 5.0  # a move that takes this much longer than planned is a fault
 
     def stage_x(self, x_machine: float) -> float:
         return x_machine + self.recoater_offset_mm
+
+    def for_bed(self, bed: str) -> "Motion":
+        """The same stage with the hopper parks of a bed FT-1 carries (PARKS: 't3', 'd40', 'd25')."""
+        left, right = PARKS[bed]
+        return replace(self, park_left_x=left, park_right_x=right)
+
+    def x_lsm100b(self) -> "Motion":
+        """FT-1V: the X-LSM100B-E03 (101.6 mm) in the 245 mm cassette, with the Ø40 bed. The CAD puts its mid-travel
+        (50.8 mm) at x 5.0 (cad/ft_model.py P['rc_x0']), so the offset is 45.8 (round 2's estimate was 48.5)."""
+        return replace(self.for_bed("d40"), recoater_travel_mm=101.6, recoater_offset_mm=45.8)
+
+    def parks_in_travel(self) -> bool:
+        return all(0.0 <= self.stage_x(x) <= self.recoater_travel_mm for x in (self.park_left_x, self.park_right_x))
+
+
+# Hopper parks (machine x of the hopper's center) for each bed FT-1 carries (cad/ft_model.py, CAD of 2026-12-09): the T3
+# plate's (T3["park"]: the outlet 8 mm left of the plate, the blade 1.5 mm into the overflow slot) and the Ø40's (CAD
+# v2), which the Ø25 sleeve shares: it sits in the Ø40 well and uses the Ø40's hopper with an insert in its outlet.
+PARKS = {"t3": (-64.0, 76.5), "d40": (-31.1, 35.5), "d25": (-31.1, 35.5)}
 
 
 @dataclass
