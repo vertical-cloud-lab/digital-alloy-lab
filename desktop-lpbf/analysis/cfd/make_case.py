@@ -32,6 +32,7 @@ import argparse
 import importlib.util
 import json
 import math
+import os
 import pathlib
 import re
 import sys
@@ -55,7 +56,20 @@ def load_params(cad_dir: pathlib.Path):
     body = src[s + len("P = dict("):e]
     P = eval("dict(" + body + ")", {"MP": MP})   # the model's own parameter dict (numbers and MP refs only)
     P["_cav"] = model_cavities(src, MP, P)
+    P["_upper"] = upper_slot(src)
     return MP, P
+
+
+def upper_slot(src):
+    """lpbf_low.UPPER_SLOT's half-length and z range, read as text (2026-12-09, decisions.md item 8: the model draws the slot at
+    z 110-114; until then this file put it at iz - 6 to iz - 2, 114-118, where it would cut the lid's O-ring gland).
+    CFD_UPPER_Z="z0,z1" overrides the z range, to re-run the old position on the same code."""
+    s = src.index("UPPER_SLOT = dict(")
+    m = re.search(r"half=([0-9.]+), z=\(([0-9.]+), ([0-9.]+)\)", src[s:s + 200])
+    z = (float(m.group(2)), float(m.group(3)))
+    if os.environ.get("CFD_UPPER_Z"):
+        z = tuple(float(v) for v in os.environ["CFD_UPPER_Z"].split(","))
+    return float(m.group(1)), z
 
 
 def model_cavities(src, MP, P):
@@ -123,7 +137,8 @@ def geometry(MP, P, variant="baseline", floor_slot_w=0.0):
         fluid["outlet link"] = (lk[0], lk[1], oy0 - 1, -60.0, zf - 13, zf - 3)
         bx = (bt[0], bt[0] + 40.0) if bt[0] > 0 else (bt[1] - 40.0, bt[1])
         fluid["outlet boot"] = (bx[0], bx[1], oy0 - 8, -60.0, zf - 41, zf - 3)
-        fluid["upper slot"] = (-50.0, 50.0, iy, cy, iz - 6.0, iz - 2.0)
+        uh, uz = P["_upper"]                                          # the model's slot: x +/-50, z 110-114 (was 114-118)
+        fluid["upper slot"] = (-uh, uh, iy, cy, uz[0], uz[1])
         if floor_slot_w:
             # gas-flow.md §7 item 2: a wider floor slot (from the door side, y -94, toward the plate), still over the 35 mm channel
             fluid["outlet slot"] = (-oh, oh, oy0, oy0 + floor_slot_w, zf, 0.0)

@@ -132,7 +132,9 @@ on the model at commit 4b2232e. Nothing has been built or measured.
      - It needs its own feed from the loop, not drawn: a branch off the blower's outlet with a needle valve, and a
        plenum behind the back wall above the recoater rail.
      - Draw it at z 110–114 rather than the CFD's 114–118. At 114–118 it would cut the lid O-ring's gland, which sits in
-       the wall's top face at z 117.35–120, 3.3–7 mm outside the inner face. A 4 mm shift down wasn't re-run.
+       the wall's top face at z 117.35–120, 3.3–7 mm outside the inner face. The 4 mm shift down was run on 2026-12-09
+       (§0.8): the bed doesn't change, and 0.3–0.9 % of the risen condensate reaches the slide's recess (0.1–0.2 % at
+       114–118).
    - **Keep the slide purge (item 6) too, as a backup.** Without the upper slot it holds the recess to 2.1 % (16 %
      without it), for 10 L/min. It wasn't run together with the upper slot.
    - **Not tried:** an outlet for the upper flow at the door end (item 4's last bullet), or a lip at the door. Either
@@ -383,7 +385,7 @@ the fine mesh is slower, nearer the wall.*
 - **The KF-40 port's fit** (item 6): the 67 mm gap comes from the model's leg and the module's exit lane, not from an
   interference run.
 - **The upper slot:** run at 30 and 40 L/min, at z 114–118. It wasn't re-run at z 110–114, where it has to go to clear
-  the lid's O-ring gland, nor at lower flows with the purge.
+  the lid's O-ring gland, nor at lower flows with the purge. (z 110–114 at 200 + 40 L/min was run on 2026-12-09: §0.8.)
 - **The slide purge:** one flow (10 L/min), coarse mesh only, blowing evenly through the Ø46 opening.
 - **Not tried:** an outlet for the upper flow at the door end, a lip at the door, or a taller inlet slot (§7 items 2–4).
 - **The channel's left end:** extending it to x −72, as at the right end, should recover most of the drawn chamber's
@@ -391,6 +393,42 @@ the fine mesh is slower, nearer the wall.*
 - **Still as in §8:** isothermal; steady RANS; spatter launch assumed. The upper vortex wanders by ±25 % over the last
   1,000 iterations (the probe 5 mm under the ceiling: Ux −0.26 to −0.43 m/s), while the bed probes hold within ±3 %. So
   the slide's numbers are one snapshot of a slowly moving flow.
+
+### 0.8 The upper slot where it is drawn, z 110–114 (2026-12-09)
+
+[`decisions.md`](decisions.md) item 8 kept the upper slot, with its own feed, and the model draws it at z 110–114, 4 mm
+lower than this section ran it, clear of the lid O-ring's gland. `make_case.py` now reads the slot's length and height
+from `lpbf_low.UPPER_SLOT` (`CFD_UPPER_Z=114,118` puts it back). Rebuilt at the old height on today's code, the `fix`
+case at 200 + 40 L/min has 178,251 cells, the same mesh as round 6's `fix200`, so nothing else in the chamber has moved
+for the CFD since; at z 110–114 it has 178,407. One run: coarse mesh, 800 iterations, outlet left (`fix200_z110`,
+[`cfd_1209.json`](analysis/out/cfd/cfd_1209.json)).
+
+| | Slot at z 114–118 (round 6, `fix200`) | **Slot at z 110–114 (`fix200_z110`)** | No upper slot (round 6, `fix200_noup`) |
+|---|---|---|---|
+| Speed at 3 mm over Ø75: mean (min–max), CoV | 2.94 (2.60–3.32), 6 % | 2.95 (2.61–3.33), 6 % | 2.97 (2.64–3.30), 6 % |
+| Speed over Ø75 at 1 / 3 / 10 mm, mean (m/s) | 2.19 / 2.94 / 2.34 | 2.19 / 2.95 / 2.34 | 2.21 / 2.97 / 2.41 |
+| Pressure drop, inlet flange to outlet flange | 587 Pa | 587 Pa | 467 Pa |
+| Under the slide (z 121): mean speed, direction | 0.29 m/s toward the door | 0.20 m/s toward the door | 0.40 m/s toward the back wall |
+| Mean speed at z 117 / z 110 (m/s) | 0.93 / 0.60 | 0.76 / 0.88 | 0.73 / 0.31 |
+| Gas over the plate at z 30–120 mm flowing back toward the inlet | 9 % | 9 % | 64 % |
+| Condensate from 1–10 mm: near the window; into the slide recess | 4.3 %; 0.1 % (2 of 1,500) | 3.2 %; 0.3 % (4) | 10.9 %; 4.2 % |
+| Condensate from 10–30 mm: near the window; into the slide recess | 11.9 %; 0.2 % (3 of 1,500) | 12.2 %; 0.9 % (13) | 37.7 %; 16.3 % |
+| Spatter into the slide footprint, 100 / 150 µm | 2 / 9 % | 1 / 9 % | 2 / 10 % |
+
+- **The bed doesn't see the move.** The speeds over the plate, the bed shear and the pressure drop are the same to the
+  digits shown.
+- **The sweep under the slide is weaker but still runs toward the door.** The jet now leaves 6–10 mm under the lid
+  instead of 2–6 mm, so more of its speed is at z 110 and less at z 117–121: 0.20 m/s under the slide against 0.29.
+- **It still keeps the slide clean.** 0.3 % and 0.9 % of the risen condensate reach the recess, against 0.1 % and 0.2 %
+  at the old height and 4.2 % and 16.3 % without the slot. The counts are small (13 of 1,500 at most), and this region
+  wanders by about ±25 % over the iterations (§0.7), so the rise from the old height is a trend, not a measured factor.
+- **So the slot stays at z 110–114**, where the lid's gland puts it. The riser's valve sets its flow; a higher flow, the
+  fine mesh and the 140 + 30 L/min case were not re-run.
+
+![Mid-plane with the upper slot at z 110-114](analysis/out/cfd/midplane_fix200_z110_1209.png)
+
+*Mid-plane, x = 0, 200 + 40 L/min, the upper slot at z 110–114: its jet runs along the ceiling to the door, and the bed
+jet is as in round 6.*
 
 ## 1. Short answer
 
@@ -893,6 +931,17 @@ $P --figures-only --coarse $C/coarse --variant $C/fix140 --variant $C/fix200 --v
 $P --figures-only --fine $C/fine --coarse $C/coarse --compare-name none
 $P --figures-only --fine $C/fine_fix200 --coarse $C/fix200 --compare-name none --profiles-name profiles_mesh_check_fix200
 $P --figures-only --coarse $C/coarse --compare-name none --before desktop-lpbf/analysis/out/cfd/cfd.json   # cfd_summary.md
+```
+
+2026-12-09 (§0.8), the upper slot where the model draws it; `post.py` without `--merge` rewrites `cfd_summary.md` from its
+own json, so put that file back afterwards (`git checkout -- desktop-lpbf/analysis/out/cfd/cfd_summary.md`):
+
+```bash
+M=desktop-lpbf/analysis/cfd; D=desktop-lpbf/cad; PY=/tmp/venv/bin/python; C=/tmp/cfd-1209
+CFD_UPPER_Z=114,118 $PY $M/make_case.py --res coarse --variant fix --q-lpm 200 --upper-lpm 40 --iters 800 --out $C/fix200_z114 --cad-dir $D   # 178,251 cells, as round 6
+$PY $M/make_case.py --res coarse --variant fix --q-lpm 200 --upper-lpm 40 --iters 800 --out $C/fix200_z110 --cad-dir $D
+$M/run_case.sh $C/fix200_z110                                                        # about 6 min
+$PY $M/post.py --tag 1209 --variant $C/fix200_z110                                   # cfd_1209.json and the _1209 figures
 ```
 
 Docker image `opencfd/openfoam-run:2406` (OpenFOAM v2406), run with `--memory=3g --cpus=1.5` on 2026-11-20 and with
