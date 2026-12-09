@@ -36,6 +36,9 @@ with two ribs, so CFD_UPPER_Z and CFD_UPPER_RIBS put it back), one case at a tim
     /tmp/venv/bin/python desktop-lpbf/analysis/tensile/three_bars_cfd.py --suffix=_lid88_wide140 /tmp/cfd2/wide140
     /tmp/venv/bin/python desktop-lpbf/analysis/tensile/three_bars_cfd.py --suffix=_lid88_wide140_fine /tmp/cfd2/wide140_fine
     /tmp/venv/bin/python desktop-lpbf/analysis/tensile/b3_full_machine_cfd.py       # old against new: b3_full_machine_cfd.md
+The upper slot as the model draws it (z 110-114 with two ribs), on the same lid stack: make_case.py's defaults, so
+`unset CFD_UPPER_Z CFD_UPPER_RIBS` first, then `base` to /tmp/cfd3/drawn and /tmp/cfd3/drawn_fine as above, sampled with
+--suffix=_lid88_drawn and --suffix=_lid88_drawn_fine (the full commands are in b3_full_machine_cfd.py's docstring).
 """
 from __future__ import annotations
 
@@ -267,7 +270,9 @@ def main(paths, suffix=""):
         ax.set_ylim(-95, 95)
         ax.set_aspect("equal")
         s = res[name]["setup"]
-        ax.set_title(f"{name} ({s['inlet_slot_mm']:.0f} mm inlet slot, Ø{s['lid_bore']['eq_d_mm']:.0f} lid bore), {res[name]['mesh']} mesh: "
+        up = s["upper_slot"]
+        ups = (f"upper slot z {up[4]:g}–{up[5]:g}" + (f" with {len(s['upper_slot_ribs'])} ribs" if s["upper_slot_ribs"] else "") + ", ") if up else ""
+        ax.set_title(f"{name} ({s['inlet_slot_mm']:.0f} mm inlet slot, {ups}Ø{s['lid_bore']['eq_d_mm']:.0f} lid bore), {res[name]['mesh']} mesh: "
                      "horizontal speed 3 mm above the powder\nthree 104 × 13 blanks 3 mm apart on "
                      "112 × 51 (orange); 2.5 m/s contour (orange line); Ø75 dotted", fontsize=9)
         ax.set_xlabel("x (mm), recoat direction")

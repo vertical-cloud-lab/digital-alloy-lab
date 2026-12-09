@@ -16,7 +16,17 @@ Writes desktop-lpbf/analysis/out/cfd/cfd.json, cfd_summary.md and the PNGs. Ever
     --tag r6        writes cfd_r6.json and <figure>_<case>_r6.png, so the 2026-11-20 files stay as gas-flow.md cites them
     --merge         keeps the cases already in the json and adds or replaces the ones given (post-process one case at a time)
     --figures-only  only compare_variants<_tag>.png and the summary, for cases already in the json
-    --before F      puts the cases of an earlier json (F = cfd.json) next to the new ones in cfd_summary.md
+    --before F      puts the cases of an earlier json (F = cfd.json) next to the new ones in cfd_summary.md (only the cases
+                    post-processed in the same call, or kept by --merge)
+    --labels B,A    the column labels of the --before cases and of the new ones (default "2026-11-20,round 6")
+    --summary NAME  writes the table to analysis/out/cfd/NAME instead of cfd_summary.md (the round-6 table gas-flow.md cites)
+The default case on the lid stack of 2026-12-09 (rerun_all.sh's cfd_coarse step, then this), next to the same case on the old
+lid stack (cfd_fold.json, 2026-12-05, whose input differs from today's only in the recess and the knife):
+    /tmp/venv/bin/python desktop-lpbf/analysis/cfd/post.py --tag lid88 --coarse /tmp/cfd/coarse \
+        --before desktop-lpbf/analysis/out/cfd/cfd_fold.json --labels "2026-12-05,2026-12-09" --summary cfd_summary_lid88.md
+The recess under the cover slide (where spatter and condensate count as "slide recess", and its outline in the figures) and the
+gas knife's outline are read from each case's case_meta.json, i.e. from the boxes make_case.py meshed: +/-25 mm, z 120-126 for
+the cases before 2026-12-09 (Ø56 lid bore, Ø46 drawer opening), +/-39 mm, z 120-127 since (Ø88 and Ø88).
 """
 from __future__ import annotations
 
@@ -186,7 +196,7 @@ def plane_xy(cs, z, h=1.0):
 
 def plane_yz(cs, x0, h=1.0):
     y = np.arange(-110.5, 143, h)
-    z = np.arange(-32.5, 126, h * 0.5)
+    z = np.arange(-32.5, recess(cs)["z_slide"], h * 0.5)                  # up to the cover slide (z 126, or 127 since 2026-12-09)
     Y, Z = np.meshgrid(y, z)
     P = np.column_stack([np.full(Y.size, x0), Y.ravel(), Z.ravel()])
     u = cs.U(P)
@@ -205,6 +215,14 @@ def window_stats(cs):
         res[f"z{z:g}"] = dict(mean_speed=float(sp.mean()), max_speed=float(sp.max()), mean_uz=float(u[:, 2].mean()),
                               mean_uy=float(u[:, 1].mean()))
     return res
+
+
+def recess(cs):
+    """The recess under the cover slide as make_case.py meshed this case: the lid bore's square ('slide recess', from the lid's
+    underside up to the drawer slot's floor) and the drawer opening's ('slide opening', up to the slide's underside). Read from
+    the case rather than the model, so each case is sampled on the recess it was solved with."""
+    b, o = cs.meta["fluid"]["slide recess"], cs.meta["fluid"]["slide opening"]
+    return dict(x0=b[0], x1=b[1], y0=b[2], y1=b[3], z_lid=b[4], z_slide=o[5])
 
 
 def dose_stats(cs):
@@ -249,6 +267,7 @@ def recirculation(cs):
 def track_spatter(cs, n=600, seed=1):
     rng = np.random.default_rng(seed)
     sl = cs.meta["fluid"]["outlet slot"]
+    rc = recess(cs)
     res = {}
     lands = {}
     for d_um in (50, 100, 150):
@@ -294,9 +313,9 @@ def track_spatter(cs, n=600, seed=1):
                 ok = cs.is_fluid(pm[ia])
                 for i in ia[~ok]:
                     z = pm[i, 2]
-                    if z >= 119.0 and abs(pm[i, 0]) < 25 and abs(pm[i, 1]) < 25:
+                    if z >= rc["z_lid"] - 1.0 and rc["x0"] < pm[i, 0] < rc["x1"] and rc["y0"] < pm[i, 1] < rc["y1"]:
                         fate[i] = "slide recess"
-                    elif z >= 119.0:
+                    elif z >= rc["z_lid"] - 1.0:
                         fate[i] = "ceiling"
                     else:
                         fate[i] = "wall or part"
@@ -339,6 +358,7 @@ def track_condensate(cs, n=1500, t_end=12.0, dt=4e-3, seed=2, sc_t=0.7, zr=(1.0,
     diffusivity (nu + nut / Sc_t). Fates are first passages: out through the outlet slot, into the slide recess."""
     rng = np.random.default_rng(seed)
     sl = cs.meta["fluid"]["outlet slot"]
+    rc = recess(cs)
     r = 25.0 * np.sqrt(rng.random(n))
     th = 2 * np.pi * rng.random(n)
     pos = np.column_stack([r * np.cos(th), r * np.sin(th), rng.uniform(zr[0], zr[1], n)])  # mm
@@ -366,7 +386,7 @@ def track_condensate(cs, n=1500, t_end=12.0, dt=4e-3, seed=2, sc_t=0.7, zr=(1.0,
         pos[ia] = p
         x, y, z = p[:, 0], p[:, 1], p[:, 2]
         out = (z < -2.0) & (x > sl[0]) & (x < sl[1]) & (y > sl[2]) & (y < sl[3])
-        slide = (z > 120.0) & (np.abs(x) < 25) & (np.abs(y) < 25)
+        slide = (z > rc["z_lid"]) & (x > rc["x0"]) & (x < rc["x1"]) & (y > rc["y0"]) & (y < rc["y1"])
         near = (z > 105.0) & (np.hypot(x, y) < 30)
         near_window[ia[near]] = True
         above_60[ia[z > 60.0]] = True
@@ -414,9 +434,10 @@ def fig_planes(cs, tag, vmax=3.0):
         bx = bt[0] + 10.0 if bt[0] > 0 else bt[1] - 10.0
         ax.plot([bx], [-90], marker="v", color=AQUA, mec=INK, ms=7)
         ax.text(bx, -84, "outlet port\n(below)", ha="center", va="bottom", fontsize=6.5, color=INK)
-        if z > 110:
-            ax.add_patch(plt.Rectangle((-25, -25), 50, 50, fill=False, ec=ORANGE, lw=1.0))
-            ax.add_patch(plt.Rectangle((-32, -42), 64, 6, fc="#bbbbbb", ec=INK2, lw=0.5))
+        if z > 110:                                       # the slide recess above, and the gas knife body
+            rc, kn = recess(cs), cs.meta["solid"]["gas knife body"]
+            ax.add_patch(plt.Rectangle((rc["x0"], rc["y0"]), rc["x1"] - rc["x0"], rc["y1"] - rc["y0"], fill=False, ec=ORANGE, lw=1.0))
+            ax.add_patch(plt.Rectangle((kn[0], kn[2]), kn[1] - kn[0], kn[3] - kn[2], fc="#bbbbbb", ec=INK2, lw=0.5))
         ax.set_title(f"z = {z:g} mm above the powder: horizontal speed (m/s) and streamlines", fontsize=9, color=INK)
         ax.set_xlim(-141, 141)
         ax.set_ylim(-96, 96)
@@ -571,7 +592,7 @@ def fig_shear(c, tau, thr, tag):
     return fig
 
 
-def fig_particles(lands, paths):
+def fig_particles(lands, paths, rc):
     fig, axs = plt.subplots(1, 2, figsize=(12, 4.6), constrained_layout=True)
     for (d, (x, y)), col in zip(lands.items(), (BLUE, ORANGE, AQUA)):
         axs[0].scatter(x, y, s=4, color=col, alpha=0.6, label=f"{d} um")
@@ -587,7 +608,7 @@ def fig_particles(lands, paths):
         if len(pth) > 1:
             axs[1].plot(pth[:, 1], pth[:, 2], color=BLUE, lw=0.6, alpha=0.8)
     axs[1].add_patch(plt.Rectangle((-95, 0), 190, 120, fill=False, ec=INK2, lw=0.8))
-    axs[1].add_patch(plt.Rectangle((-25, 120), 50, 6, fill=False, ec=ORANGE, lw=1))
+    axs[1].add_patch(plt.Rectangle((rc["y0"], rc["z_lid"]), rc["y1"] - rc["y0"], rc["z_slide"] - rc["z_lid"], fill=False, ec=ORANGE, lw=1))
     axs[1].plot([-37.5, 37.5], [0, 0], color=INK, lw=2.5)
     axs[1].set_xlim(100, -100)
     axs[1].set_ylim(-25, 130)
@@ -598,13 +619,13 @@ def fig_particles(lands, paths):
     return fig
 
 
-def write_summary(res, before=None, path=None, src="cfd.json"):
+def write_summary(res, before=None, path=None, src="cfd.json", labels=("2026-11-20", "round 6"), before_src="cfd.json"):
     """cfd_summary.md: the key numbers of every case side by side (all from the json). With `before` (an earlier cfd.json),
     each of its cases sits next to the new case of the same name, so the table reads before -> after."""
     order = ("coarse", "coarse_right", "fix140", "fix200", "fix200_noup", "fix200_purge", "fix200_wide", "fine", "fine_fix200", "fine_noup")
     new = [k for k in order if k in res] + [k for k in res if k not in order and k != "threshold_shao_lu"]
     R, names = {}, []
-    tb, tn = ("2026-11-20", "round 6") if before else ("", "")
+    tb, tn = tuple(labels) if before else ("", "")
     for k in new:
         if before and k in before:
             R[f"{k}, {tb}"] = before[k]
@@ -629,8 +650,8 @@ def write_summary(res, before=None, path=None, src="cfd.json"):
         return lambda r: (f"{r['bed'][f'z{z}_d{d}']['mean']:.2f} ({r['bed'][f'z{z}_d{d}']['min']:.2f}-"
                           f"{r['bed'][f'z{z}_d{d}']['max']:.2f}), CoV {100 * r['bed'][f'z{z}_d{d}']['cov']:.0f} %")
     lines = ["# Chamber cross-flow CFD: key numbers per case", "",
-             f"Written by `analysis/cfd/post.py` from `{src}`" + (" and, for the 2026-11-20 columns, `cfd.json`" if before else "") + ". "
-             "Speeds in m/s (horizontal speed on discs centred on the plate), shear in Pa, pressures in Pa above the outlet flange. "
+             f"Written by `analysis/cfd/post.py` from `{src}`" + (f" and, for the {tb} columns, `{before_src}`" if before else "") + ". "
+             "Speeds in m/s (horizontal speed on discs centered on the plate), shear in Pa, pressures in Pa above the outlet flange. "
              "'fix' = screens in both slots, 35 mm outlet channel with a KF-40 boot, 100 x 4 mm upper slot under the lid (see "
              "gas-flow.md). The 2026-11-20 cases had the outlet boot and its port at the right end of the under-floor channel "
              "(x = +86); the round-5 model moved them to the left end (x = -86). Dose zone: the floor at x -96 to -60, |y| < 50 "
@@ -686,6 +707,8 @@ def main():
     ap.add_argument("--figures-only", action="store_true",
                     help="only the comparison figures and the summary, for cases already in cfd<_tag>.json (no metrics, no particles)")
     ap.add_argument("--before", help="an earlier cfd.json: its cases go into cfd_summary.md next to the new ones")
+    ap.add_argument("--labels", default="2026-11-20,round 6", help="column labels of the --before cases and the new ones")
+    ap.add_argument("--summary", default="cfd_summary.md", help="file name of the summary table under analysis/out/cfd")
     ap.add_argument("--compare-title", default=None)
     ap.add_argument("--compare-name", default="compare_variants", help="file name (without the tag and .png) of the comparison figure; none = skip it")
     ap.add_argument("--profiles-name", default="profiles_mesh_check", help="file name of the fine-against-coarse figure (--fine and --coarse given)")
@@ -739,7 +762,7 @@ def main():
         res[name]["spatter"] = sp
         res[name]["condensate"] = cd
         res[name]["condensate_released_10_30mm"] = cd2
-        fig_particles(lands, paths[:6] + paths2[:6]).savefig(OUT / f"particles_{name}{sfx}.png", dpi=110)
+        fig_particles(lands, paths[:6] + paths2[:6], recess(cs)).savefig(OUT / f"particles_{name}{sfx}.png", dpi=110)
         plt.close("all")
         print(name, json.dumps(sp, indent=1), json.dumps(cd, indent=1), json.dumps(cd2, indent=1))
         jpath.write_text(json.dumps(res, indent=1))
@@ -756,11 +779,13 @@ def main():
     before = None
     if a.before:
         before = json.loads(pathlib.Path(a.before).read_text())
+        before = {k: v for k, v in before.items() if k in res}      # a case with no new run to sit next to is left out
         for k, v in before.items():
             if k != "threshold_shao_lu":
                 v.setdefault("outlet_boot_x_mm", 86.0)
                 v.setdefault("floor_slot_mm", 8.0)
-    write_summary(res, before, src=jpath.name)
+    write_summary(res, before, path=OUT / a.summary, src=jpath.name, labels=a.labels.split(","),
+                  before_src=pathlib.Path(a.before).name if a.before else "cfd.json")
     print("wrote", OUT)
 
 

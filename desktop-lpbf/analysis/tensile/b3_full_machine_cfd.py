@@ -6,6 +6,8 @@ Design study only. Reads the JSON that three_bars_cfd.py wrote for each run and 
        the pressure drop of the 140 mm slot on that lid stack (B3 was not sampled on it)
   new  three_bars_cfd_lid88{,_fine}.json and three_bars_cfd_lid88_wide140{,_fine}.json: the same cases on the Ø88 lid bore and
        drawer opening and the knife at x -44..44, y -52..-46 (make_case.py reads them from the model)
+  drawn  three_bars_cfd_lid88_drawn{,_fine}.json: `base` on the new lid stack with the upper slot as the model draws it, z 110-114
+       with two ribs (make_case.py's defaults); every other run has it at z 114-118 as one window, as the runs of 2026-12-09 did
 B3 is three_bars_cfd.py's g = 3 layout: the 112 x 51 plate along x, centered, with three 104 x 13 blanks 3 mm apart and 3 mm
 from the plate's edges. Everything is 3 mm above the powder except the bed shear, which is on the floor. The commands that make
 the runs and the JSON are in three_bars_cfd.py's docstring.
@@ -47,6 +49,19 @@ cfd_cases.py as they were before this change (commit 340ec1b), on today's model:
         "wide140, fine, new=/tmp/cfd2/scatter/wide140_fine"
 which also writes b3_full_machine_cfd_scatter.json; the .md then gives the range over those solutions under the table. (On
 2026-12-09 the new fine copy was run as 200 and then 200 more iterations, restarting from its iteration 800.)
+
+The upper slot as drawn, on the new lid stack (make_case.py's defaults, so without the two variables), and its scatter, added to
+the JSON with --scatter-add (which keeps the runs already in it):
+    unset CFD_UPPER_Z CFD_UPPER_RIBS
+    /tmp/venv/bin/python desktop-lpbf/analysis/tensile/cfd_cases.py --case base --res coarse --iters 800 --out /tmp/cfd3/drawn
+    desktop-lpbf/analysis/cfd/run_case.sh /tmp/cfd3/drawn                                       # 186101 cells
+    /tmp/venv/bin/python desktop-lpbf/analysis/tensile/cfd_cases.py --case base --res fine --iters 600 --out /tmp/cfd3/drawn_fine
+    desktop-lpbf/analysis/cfd/run_case.sh /tmp/cfd3/drawn_fine map /tmp/cfd3/drawn              # 447737 cells
+    /tmp/venv/bin/python desktop-lpbf/analysis/tensile/three_bars_cfd.py --suffix=_lid88_drawn /tmp/cfd3/drawn
+    /tmp/venv/bin/python desktop-lpbf/analysis/tensile/three_bars_cfd.py --suffix=_lid88_drawn_fine /tmp/cfd3/drawn_fine
+    cont /tmp/cfd3/drawn /tmp/cfd3/scatter/drawn 200; cont /tmp/cfd3/drawn_fine /tmp/cfd3/scatter/drawn_fine 400
+    /tmp/venv/bin/python desktop-lpbf/analysis/tensile/b3_full_machine_cfd.py --scatter-add \
+        "base, coarse, new, slot as drawn=/tmp/cfd3/scatter/drawn" "base, fine, new, slot as drawn=/tmp/cfd3/scatter/drawn_fine"
 """
 from __future__ import annotations
 
@@ -63,6 +78,7 @@ OUT = HERE.parents[0] / "out" / "tensile"
 B3 = "gap 3 mm, shift +0 mm"
 TAU = 0.118                     # Pa: the top of the 63 um powder's pick-up band (Shao & Lu, gamma 5e-4 N/m; analysis/out/cfd/cfd_summary.md)
 
+DRAWN = "base, upper slot as drawn"      # z 110-114 with two ribs; every other run has it at z 114-118, one window
 RUNS = [  # label, mesh, lid stack, file, case
     ("base", "coarse", "old", "three_bars_cfd.json", "base"),
     ("base", "coarse", "new", "three_bars_cfd_lid88.json", "base"),
@@ -71,6 +87,8 @@ RUNS = [  # label, mesh, lid stack, file, case
     ("wide140", "coarse", "old", "cfd.json", "wide140"),
     ("wide140", "coarse", "new", "three_bars_cfd_lid88_wide140.json", "wide140"),
     ("wide140", "fine", "new", "three_bars_cfd_lid88_wide140_fine.json", "wide140"),
+    (DRAWN, "coarse", "new", "three_bars_cfd_lid88_drawn.json", "base"),
+    (DRAWN, "fine", "new", "three_bars_cfd_lid88_drawn_fine.json", "base"),
 ]
 STACK = {"old": "Ø56 bore, Ø46 opening, knife y -42..-36", "new": "Ø88 bore and opening, knife y -52..-46"}
 
@@ -135,10 +153,11 @@ def main():
          "Written by `analysis/tensile/b3_full_machine_cfd.py` (issue #338, PR #266) from the JSON of `three_bars_cfd.py`. B3 is the "
          "112 × 51 plate along x, centered, with three 104 × 13 blanks 3 mm apart and 3 mm from the plate's edges. Speeds are "
          "horizontal, 3 mm above the powder; bed shear is on the floor, against the top of the 63 µm powder's pick-up band, "
-         f"{TAU} Pa. Gas flows in −y, so the downstream blank is the one at −y. Every run is on the screened layout with the "
-         "upper slot at z 114–118 as one 100 mm window, as in the runs of 2026-12-09 (`CFD_UPPER_Z=114,118 CFD_UPPER_RIBS=0`; the "
-         "model now draws the slot at z 110–114 with two ribs). Old and new differ only in the recess under the cover slide and "
-         "the gas knife body. Coarse runs 800 iterations from rest; fine runs 600, started from the coarse solution.", ""]
+         f"{TAU} Pa. Gas flows in −y, so the downstream blank is the one at −y. Every run is on the screened layout. All but the "
+         "last two rows have the upper slot at z 114–118 as one 100 mm window, as in the runs of 2026-12-09 "
+         "(`CFD_UPPER_Z=114,118 CFD_UPPER_RIBS=0`); the last two, \"upper slot as drawn\", have it where the model draws it now, "
+         "z 110–114 with two 5 mm ribs. Old and new differ only in the recess under the cover slide and the gas knife body. "
+         "Coarse runs 800 iterations from rest; fine runs 600, started from the coarse solution.", ""]
     L += table(rows)
     L += [""]
     scf = OUT / "b3_full_machine_cfd_scatter.json"
@@ -149,14 +168,16 @@ def main():
                  f"puts the slowest point at {old['blanks']['min']:.2f} m/s, where the committed run had "
                  f"{get[('base', 'coarse', 'old')]['blanks']['min']:.2f}.") if old and not get[("base", "coarse", "old")]["missing"] else ""
         L += ["The scatter within one run: each run was continued past its end (200 more iterations on the coarse mesh and for "
-              "wide140, 400 for base on the fine mesh) and sampled every 20 iterations, the first solution being the run's own; the "
-              "old lid stack was re-run on both meshes for this (`b3_full_machine_cfd_scatter.json`). Ranges over those solutions "
+              "wide140, 400 for base on the fine mesh, with either upper slot) and sampled every 20 iterations, the first solution "
+              "being the run's own; the old lid stack was re-run on both meshes for this (`b3_full_machine_cfd_scatter.json`). "
+              "Ranges over those solutions "
               "(the under-slide column is the mean speed over a Ø40 disc on the beam axis, 1 mm into the recess)." + rerun, ""]
         L += scatter_rows(sc)
         L += [""]
     L += SENTENCES(get, sc)
+    L += DRAWN_SENTENCES(get, sc)
     L += ["", "Files: " + ", ".join(f"[`{r['file']}`]({r['file']})" for r in rows if not r["missing"]) + "; the 3 mm planes are "
-          "`three_bars_cfd_planes_lid88{,_fine,_wide140,_wide140_fine}.png`."]
+          "`three_bars_cfd_planes_lid88{,_fine,_wide140,_wide140_fine,_drawn,_drawn_fine}.png`."]
     (OUT / "b3_full_machine_cfd.md").write_text("\n".join(L) + "\n")
     print("wrote", OUT / "b3_full_machine_cfd.md")
 
@@ -233,6 +254,56 @@ def SENTENCES(get, sc):
     return ["What moved and why:", ""] + [f"- {s_}" for s_ in S]
 
 
+def DRAWN_SENTENCES(get, sc):
+    """The upper slot as drawn against the z 114-118 runs, both on the new lid stack. As SENTENCES: the numbers are read from
+    the JSON, the statements around them were written against the runs of 2026-12-09."""
+    zf, zc = get[("base", "fine", "new")], get[("base", "coarse", "new")]
+    df, dc = get[(DRAWN, "fine", "new")], get[(DRAWN, "coarse", "new")]
+    fz, fd = "base, fine, new", "base, fine, new, slot as drawn"
+    if any(r["missing"] for r in (zf, zc, df, dc)) or not sc or any(k not in sc for k in (fz, fd, "base, coarse, new, slot as drawn")):
+        return []
+
+    def vals(label, f):
+        return [f(s) for s in sc[label]["snapshots"]]
+
+    def rg(label, f, fmt="{:.2f}"):
+        v = vals(label, f)
+        lo, hi = fmt.format(min(v)), fmt.format(max(v))
+        return lo if lo == hi else f"{lo}–{hi}"
+
+    def mean(label, f, fmt="{:.2f}"):
+        v = vals(label, f)
+        return fmt.format(sum(v) / len(v))
+
+    slow = lambda s: s["blanks"]["min"]                    # noqa: E731
+    bmean = lambda s: s["blanks"]["mean"]                  # noqa: E731
+    tau = lambda s: s["shear_plate"]                       # noqa: E731
+    share_pl = lambda s: 100 * s["plate"]["frac_ge_2p5"]   # noqa: E731
+    share_dn = lambda s: 100 * s["down"]["frac_ge_2p5"]    # noqa: E731
+    d75 = lambda s: s["d75"]["mean"]                       # noqa: E731
+    dp = lambda s: s["dp"]                                 # noqa: E731
+    ax = lambda z: (lambda s: s["axis"][z]["mean_speed"])  # noqa: E731
+    fo, dcl, zcl = "base, fine, old", "base, coarse, new, slot as drawn", "base, coarse, new"
+    S = [
+        "The model draws the upper slot at z 110–114 with two 5 mm ribs; the other runs have it at z 114–118 as one window. So "
+        "the slot sits 4 mm lower, 6 mm under the lid instead of 2, and the same 40 L/min leaves through 90 mm of open window "
+        "instead of 100.",
+        "Over B3 that changes nothing beyond the scatter. On the fine mesh, over the solutions of each run (slot as drawn against "
+        f"z 114–118): the three blanks average {rg(fd, bmean)} m/s against {rg(fz, bmean)}; the slowest point is {rg(fd, slow)} "
+        f"against {rg(fz, slow)} (means {mean(fd, slow)} and {mean(fz, slow)}); the downstream blank reaches 2.5 m/s over "
+        f"{rg(fd, share_dn, '{:.1f}')} % against {rg(fz, share_dn, '{:.1f}')} %, and the plate over {rg(fd, share_pl, '{:.1f}')} % "
+        f"against {rg(fz, share_pl, '{:.1f}')} %; the plate's peak bed shear is {rg(fd, tau, '{:.3f}')} Pa against "
+        f"{rg(fz, tau, '{:.3f}')}; the Ø75 control averages {rg(fd, d75)} m/s against {rg(fz, d75)}; and the pressure drop is "
+        f"{rg(fd, dp, '{:.0f}')} Pa against {rg(fz, dp, '{:.0f}')}.",
+        "Above the bed jet the gas follows the slot. Over the beam axis on the fine mesh, at z 110, the lowered jet's own height, "
+        f"it moves at {rg(fd, ax('z110'))} m/s against {rg(fz, ax('z110'))}; 1 mm into the recess (z 121) it is slower, "
+        f"{rg(fd, ax('z121'))} against {rg(fz, ax('z121'))}, though still well above the {rg(fo, ax('z121'))} of the old lid stack with the z 114–118 slot; "
+        f"at z 117 the ranges overlap ({rg(fd, ax('z117'))} against {rg(fz, ax('z117'))}). On the coarse mesh the z 121 ranges "
+        f"overlap: {rg(dcl, ax('z121'))} against {rg(zcl, ax('z121'))}.",
+    ]
+    return ["", "The upper slot as drawn:", ""] + [f"- {s_}" for s_ in S]
+
+
 # ---------------------------------------------------------------------------------------------------------------- scatter
 def load_tb():
     spec = importlib.util.spec_from_file_location("three_bars_cfd", HERE / "three_bars_cfd.py")
@@ -301,8 +372,11 @@ def scatter_rows(sc):
 
 if __name__ == "__main__":
     # --scatter LABEL=DIR [LABEL=DIR ...]: sample the snapshots of continued runs into b3_full_machine_cfd_scatter.json first
+    # --scatter-add LABEL=DIR ...: the same, keeping the runs already in the JSON (a label given again is replaced)
     _a = sys.argv[1:]
-    if _a and _a[0] == "--scatter":
-        _res = scatter([tuple(x.split("=", 1)) for x in _a[1:]])
-        (OUT / "b3_full_machine_cfd_scatter.json").write_text(json.dumps(_res, indent=1))
+    if _a and _a[0] in ("--scatter", "--scatter-add"):
+        _f = OUT / "b3_full_machine_cfd_scatter.json"
+        _res = json.loads(_f.read_text()) if _a[0] == "--scatter-add" and _f.exists() else {}
+        _res.update(scatter([tuple(x.split("=", 1)) for x in _a[1:]]))
+        _f.write_text(json.dumps(_res, indent=1))
     main()

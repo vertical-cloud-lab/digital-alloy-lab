@@ -6,7 +6,9 @@ Extends analysis/cfd/make_case.py (imported, not edited) with what the monitorin
       BW  back-wall light window: Ø20 bore through the whole +y wall, window on the outer face               -> bwWindow
       LP  steep lid port: Ø20 bore in the lid, cover slide at the bottom of a --lp-depth recess               -> lpSlide
       LC  the layer camera's existing Ø30 bore through the lid (optics.md §8.5), window at the lid's top face  -> lcWindow
-    plus the laser cover slide as before (patch 'slide').
+    plus the laser cover slide as before (patch 'slide'): the top face of make_case.py's 'slide opening' box, so it follows the
+    lid stack make_case.py reads from the model (since 2026-12-09 a 78 x 78 mm square at z 127 for the Ø88 drawer opening; it
+    was 40 x 40 mm at z 126 for the Ø46 one).
   - an optional argon purge across the LW cover slide (--lw-purge-lpm, 1-5 L/min): a 1.5 mm slot along the top edge of the
     LW recess, next to the slide, blowing down across its face (patch 'lwPurge': an inlet when the purge runs, a wall when it is off).
   - the recoater in the lasing state: blade and carriage at the end of the stroke (x_end = +100), where monitoring_views.py
@@ -159,6 +161,7 @@ def build(args):
     up = fluid.get("upper slot")
     port = fluid["inlet port"]
     boot = fluid["outlet boot"]
+    so = fluid["slide opening"]                                      # the drawer's opening, up to the cover slide's underside
     eps = 1e-6
     for (i, j, k) in F:
         xc, yc, zc = 0.5 * (X[i] + X[i + 1]), 0.5 * (Y[j] + Y[j + 1]), 0.5 * (Z[k] + Z[k + 1])
@@ -170,7 +173,7 @@ def build(args):
             patches["outlet"].append((v(i, j, k), v(i, j + 1, k), v(i + 1, j + 1, k), v(i + 1, j, k)))
         if abs(Z[k]) < 1e-9 and not is_fluid(i, j, k - 1):
             patches["floor"].append((v(i, j, k), v(i, j + 1, k), v(i + 1, j + 1, k), v(i + 1, j, k)))
-        if abs(Z[k + 1] - (P["ch_z"] + 6.0)) < 1e-9 and abs(xc) < 25 and abs(yc) < 25 and not is_fluid(i, j, k + 1):
+        if abs(Z[k + 1] - so[5]) < 1e-9 and so[0] < xc < so[1] and so[2] < yc < so[3] and not is_fluid(i, j, k + 1):
             patches["slide"].append((v(i, j, k + 1), v(i + 1, j, k + 1), v(i + 1, j + 1, k + 1), v(i, j + 1, k + 1)))
         for key, d in vp.items():
             b = d["box"]
@@ -357,8 +360,7 @@ relaxationFactors
                 slot_v=q / ((2 * MP.INLET_HALF) * 8.0e-6), port_area_m2=a_port, outlet_boot_x_mm=P["_cav"]["xb_o"],
                 viewports={k: dict(box=d["box"], patch=d["patch"], face_axis=d["face_axis"], face_at=d["face_at"], area_mm2=d["area_mm2"])
                            for k, d in vp.items()},
-                laser_slide=dict(box=(-20.0, 20.0, -20.0, 20.0, P["ch_z"] + 5.0, P["ch_z"] + 6.0), patch="slide", face_axis=2,
-                                 face_at=P["ch_z"] + 6.0, area_mm2=1600.0),
+                laser_slide=dict(box=tuple(so), patch="slide", face_axis=2, face_at=so[5], area_mm2=(so[1] - so[0]) * (so[3] - so[2])),
                 lw_purge=dict(box=purge_box, patch=pname, area_mm2=purge_w * (lw[3] - lw[2])),
                 patches={k_: len(v_) for k_, v_ in patches.items()})
     (out / "case_meta.json").write_text(json.dumps(meta, indent=1))

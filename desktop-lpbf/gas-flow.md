@@ -10,6 +10,20 @@ This note answers it with OpenFOAM on the chamber of [`cad/lpbf_low.py`](cad/lpb
 > (x = −86). See [§0](#0-round-6-2026-11-25-re-run-with-the-outlet-at-the-left-end).** §1–§9 below are the 2026-11-20 runs,
 > with the boot at the right end (x = +86), and are kept as they were. Where §0 differs from them, §0 is the current answer.
 
+> **2026-12-09: the tensile-bar modules' lid stack** ([`decisions.md`](decisions.md) item 4). The lid's bore is Ø88 (was
+> Ø56) under a Ø100 cover slide, so the recess over the beam has 2.4 times the area. The default case, re-run on it
+> ([`cfd_summary_lid88.md`](analysis/out/cfd/cfd_summary_lid88.md)), with the scatter over 500 more iterations for both lid
+> stacks ([`default_scatter_lid88.md`](analysis/out/cfd/default_scatter_lid88.md)):
+> - **The bed, its shear and the pressure drop don't move.**
+> - **The gas under the slide runs about a third faster:** 0.61–0.66 m/s against 0.43–0.51, still toward the back wall.
+> - **About 1.6–1.9 times as many particles reach the recess.** 150 µm spatter: 15.7–16.7 % against 10.2–10.3 %.
+>   Condensate released 10–30 mm up: 7.1–9.1 % against 2.6–6.5 %. The share of 150 µm spatter that reaches the lid at all
+>   is the same (32–33 %): the wider recess catches what used to land on the lid round the Ø56 bore.
+>
+> B3 under the new lid stack, with the inlet slot 120 or 140 mm wide and the upper slot as drawn, is in
+> [`b3_full_machine_cfd.md`](analysis/out/tensile/b3_full_machine_cfd.md). `post.py` now reads the recess from each case's
+> `case_meta.json`, so a case is sampled on the recess it was solved with.
+
 | File | What it is |
 |---|---|
 | [`analysis/cfd/make_case.py`](analysis/cfd/make_case.py) | writes the OpenFOAM case from the model's dimensions: mesh, boundary conditions, solver settings; `--variant fix` adds the changes tried in §5; since round 6 it reads both plenums' cavities from the model, and `--outlet-end` mirrors the outlet boot |
