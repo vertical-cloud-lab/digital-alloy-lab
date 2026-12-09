@@ -49,7 +49,7 @@ LATHE_SETUPS = {"MK-03s": 2, "MK-04": 2, "MK-05": 2, "MK-06a": 2, "MK-06b": 2, "
                 "MK-02f": 2, "MK-20a": 2, "MK-20c": 2,
                 "MK-24s": 2, "MK-06c": 2, "MK-06d": 2, "MK-29a": 2, "MK-29b": 2, "MK-29c": 2}
 # outsourced split: sheet parts and flat plates go out; turned, sealing and precision pieces stay in
-OUT_SHEET = {"MK-08a", "MK-08b", "MK-12", "MK-12b", "MK-18b", "MK-17b", "MK-27b", "MK-27d", "MK-28a", "MK-28b"}
+OUT_SHEET = {"MK-08a", "MK-08b", "MK-12", "MK-12b", "MK-18b", "MK-17b", "MK-28a", "MK-28b"}   # MK-27b/d: PEEK, machined here
 OUT_PLATE = {"MK-01", "MK-01c", "MK-09a", "MK-09d", "MK-09f", "MK-15a", "MK-15b", "MK-02c", "MK-02d", "MK-02e",
              "MK-02i", "MK-02j"}
 # what BYU still does on an outsourced plate: (setups, minutes of machine time) for c'bores, c'sinks and taps
