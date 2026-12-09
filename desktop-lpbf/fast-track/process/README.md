@@ -21,6 +21,7 @@ sections after it are round 2's, on the round-1 (v1) geometry, and are labelled 
 | [`optics_v2.py`](optics_v2.py) → [`out/optics_v2.json`](out/optics_v2.json) | round 3: the optics re-checked on CAD v2, reading the geometry from `cad/ft_model.py` (clearance of every part, scan angles, back-reflection chain and ray cast, irradiance, thermal lens, ghosts, sight lines) |
 | [`rtc4_list.py`](rtc4_list.py) → [`out/rtc4_layer1.txt`](out/rtc4_layer1.txt), [`out/rtc4_rung1_bare_plate.txt`](out/rtc4_rung1_bare_plate.txt), [`out/rtc4_rung2_single_tracks.txt`](out/rtc4_rung2_single_tracks.txt), [`out/rtc4.json`](out/rtc4.json) | round 3: the rungs 1–3 and the first layer as RTC4 lists, in the order `control/ftctl/hw/rtc4.py` loads them |
 | [`build_time_v2.py`](build_time_v2.py) → [`out/build_times_v2.csv`](out/build_times_v2.csv), [`out/build_time_v2.json`](out/build_time_v2.json) | round 3: build times on CAD v2 (X-LSM100B between v2's parks) with the thermal FEA's dwell |
+| [`optics_t3.py`](optics_t3.py) → [`out/ft1t3-optics.md`](out/ft1t3-optics.md), [`out/ft1t3-optics.json`](out/ft1t3-optics.json), [`out/heat_input_t3.csv`](out/heat_input_t3.csv), [`img/ft1t3-field.png`](img/ft1t3-field.png) | FT-1T3: the Ø100 window stack's openings, focus shift and ghosts, three tensile bars' build time, heat input and RTC4 lists, the 8 mm layer camera ([§FT-1T3](#ft-1t3-2026-12-09-the-100-mm-window-stack-and-three-tensile-bars)) |
 
 ```bash
 python desktop-lpbf/fast-track/process/meltpool.py        # 42 s, 150 MB
@@ -32,6 +33,8 @@ python desktop-lpbf/fast-track/process/optics_v2.py       # 11 min, < 2 GB
 python desktop-lpbf/fast-track/process/optics_v2.py --sight
 python desktop-lpbf/fast-track/process/rtc4_list.py       # 10 s
 python desktop-lpbf/fast-track/process/build_time_v2.py   # 20 s
+# FT-1T3
+python desktop-lpbf/fast-track/process/optics_t3.py       # 2.5 min, < 1 GB
 ```
 
 ## Round 3 (2026-11-28): on CAD v2
@@ -320,6 +323,35 @@ Build time (h), absorptivity 0.3 / 0.45 / 0.6, spreading at 40 mm/s, 1000 mm/s²
     header. `set_delay_mode` is a control command (harmless where it is called). `save_and_restart_timer` /
     `get_time` and `set_trigger` exist on the RTC4, so `list_time()` and `trace()` could return data.
   - The hopper parks: v2's are −31.1 / 35.5.
+
+## FT-1T3 (2026-12-09): the 100 mm window stack and three tensile bars
+
+FT-1T3 builds three 104 × 13 mm blanks, 11 mm tall including their 3 mm bases, on the 112 × 51 mm T3 plate (PR 339),
+through a Ø100 window stack in the box. [`optics_t3.py`](optics_t3.py) reads `P['win_t3']` and `T3` from
+`cad/ft_model.py` and reuses the solvers above. The full write-up is [`out/ft1t3-optics.md`](out/ft1t3-optics.md).
+- **Field:** 0.204 / 0.240 rad on galvo 1 / 2 (limits 0.26 / 0.40). The LINOS's ±78.5 mm has 26.5 / 17.5 mm to spare.
+  The blanks' front edge sits exactly at the 16 mm keep-off from the lens axis.
+- **Two openings are too tight at k 0.58** (beam to 2w):
+  - the cover-slide holder's Ø88 lower lip has +0.26 mm. Open it to Ø92 at (0, −3.0): +2.89 mm;
+  - the beam tube's Ø84 lower spigot clips by 0.05 mm. Put the tube's ends in sockets so the Ø88 bore runs through,
+    and move the tube to y = −10: +3.5 mm.
+
+  `ft_model.beam_need_r` reports 3–5 mm more than this, because it counts w + 0.1 at one pivot.
+- **Focus:** 6.1 mm of glass shifts it 1.89 mm, not 3.27. The box's lens WD becomes 298.1 mm (FFL 346.7). FT-1V keeps
+  299.5.
+- **Back-reflection:** nothing from the blanks reaches the fiber core. An off-axis return is also tilted 2u against the
+  fiber's mode, which §1.5 left out for the faces: 10⁻²⁴ at 16 mm.
+  - The NIR II window's 4 W ghosts a face (at 400 W) focus 7–14 mm above the lens's exit, 12–40 kW/cm² on its nose.
+  - **Use a V-coated slide.** An uncoated one costs 6.6 % of the power and focuses 13.5 W ghosts inside the beam tube.
+- **Thermal lens of the Ø100 window, scanning at 400 W:** 0.05–0.25 mm (≤ 0.07 z_R). A sooted slide is still the risk:
+  2.0 mm at 2 %.
+- **Build:** 34.3 s of list and 5.6 s of X-LSM150B recoat (140.5 mm stroke) a layer. That is **4.06 h for 11 mm**
+  (5.1 h spreading at 10 mm/s) if the T3 bed can take 63–125 W absorbed (A 0.3–0.6) without a dwell. Heat input:
+  8.32 kJ and 209 W a layer, in [`out/heat_input_t3.csv`](out/heat_input_t3.csv).
+- **RTC4:** 805–5,809 commands a layer. 169 of 366 layers overflow one 4,000-command list, so use the 8,000-entry list
+  or alternate the two lists.
+- **Layer camera:** the 8 mm lens sees 160 × 120 mm (plate 67 × 46 % of the frame) at 39.5 × 49.2 µm/px. It needs a
+  1.7° Scheimpflug wedge, not MK-20c's 2.96°. The 12 mm lens does not fit the plate.
 
 ## Short answer (round 2, on the CAD v1 geometry)
 
