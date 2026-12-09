@@ -260,7 +260,7 @@ def t3_solids(state="FT-1", hx=None):
     # deck: the box deck, 298 mm along x (P['deck_box']), 245 along y; holes, counterbores and pockets filled
     dx0, dx1 = P["deck_box"]
     S.append(("deck", box(dx0, dx1, yc - P["deck"][1] / 2, yc + P["deck"][1] / 2, L["floor_top"] - 1.0, deck_top)))
-    # well block on its four standoffs, the rod on the Ø40's centre; the plate fills the bore at the start of a build;
+    # well block on its four standoffs, the rod on the Ø40's center; the plate fills the bore at the start of a build;
     # the overflow slot is a blind pocket
     for sx, sy in T3["so"]:
         S.append(("block", cyl(P["so_d"] / 2, (cx + sx, cy + sy, deck_top - 0.5), "z", P["so_l"] + 1.0)))
