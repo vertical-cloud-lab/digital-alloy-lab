@@ -6,7 +6,7 @@ progression of how we would move from one configuration to the next as parts bec
 redraws the bought parts that decide fit from the makers' STEP files and drawings, adds the monitoring parts and the
 PCard route's Thorlabs piston stage, and fixes what the other round-2 workers found. Round 3 (2026-11-28) re-runs
 everything on the g3 gantry, the frame the structural FEA passed and now the model's default, and adds two checks: the
-deck cassette through the cube's face, and taking the scan head off for service. Nothing has been bought or built.
+deck cassette through the cube's face, and taking the scan head off for service. FT-1T3 (2026-12-09, [below](#ft-1t3-2026-12-09-three-tensile-bars-a-build-on-ft-1)) makes FT-1's bed a 112 × 51 mm plate for three tensile bars, on an X-LSM150B, and adds a bed-swap check. Nothing has been bought or built.
 
 - **The model:** one parametric CadQuery model with five states, S1 → S2 → FT-0 → FT-1 → FT-1V, each built from the
   one before in the order the parts arrive.
@@ -21,7 +21,7 @@ It extends the study in [`../README.md`](../README.md).
 
 | File | What it is |
 |---|---|
-| [`ft_model.py`](ft_model.py) | the model: parameters with sources (`P`), `build(state, pz, hx, lid_open, piston, monitoring)`, the made parts (`MADE`, MK-01 to MK-23), the monitoring parts (`MON`, MON1 to MON9), the diff between states, STEP export |
+| [`ft_model.py`](ft_model.py) | the model: parameters with sources (`P`, and FT-1T3's `T3`, `D25`, `RC150`), `build(state, pz, hx, lid_open, piston, monitoring, bed)`, the made parts (`MADE`, MK-01 to MK-30; MK-23 dropped), the monitoring parts (`MON`, MON1 to MON9), the diff between states, STEP export |
 | [`ft_vendor.py`](ft_vendor.py) → [`out/vendor-verify.json`](out/vendor-verify.json) | the bought parts drawn to the makers' dimensions, with `measure` and `verify` modes against the vendors' STEP files |
 | [`vendor-cad-manifest.csv`](vendor-cad-manifest.csv) | where each vendor file came from (URL, sha256, date); the files themselves are not committed |
 | [`ft_checks.py`](ft_checks.py) → [`out/checks.md`](out/checks.md), [`out/checks.json`](out/checks.json) | all the checks above, by state; round 3: `gantry <name>` checks a gantry variant → [`out/checks-g4b.json`](out/checks-g4b.json), [`out/checks-g4.json`](out/checks-g4.json) ([g4b and g4](#g4b-and-g4-bracing-the-portals-round-3-not-the-default)) |
@@ -55,6 +55,72 @@ PyVista, python-fcl and trimesh.
 ![The five states](../img/cad-progression.png)
 
 ![Each state built up from the one before](../img/cad-progression.gif)
+
+## FT-1T3 (2026-12-09): three tensile bars a build on FT-1
+
+Sterling chose three sub-size ASTM E8 flat bars a build ([PR 339](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/339)'s
+`tensile-bars.md`, §5.3, §5.4 and §10). This round draws that bed, "FT-1T3", as FT-1's default, keeps the Ø40 as a
+hand swap, adds a Ø25 sleeve for small loads, and re-runs every check. `build("FT-1")` draws the T3 bed;
+`build("FT-1", bed="d40")` and `bed="d25"` draw the swaps. FT-0 and FT-1V are always Ø40. The parameters are in `T3`,
+`D25`, `RC150` and `P["win_t3"]`, and the made parts are MK-24 to MK-30 in `MADE`.
+
+![FT-1's bed: FT-1T3](../img/cad-ft-1-bed-t3.png)
+
+| | FT-1T3 (FT-1's default) | Round 3 (Ø40) |
+|---|---|---|
+| **Plate** | 112 × 51 mm R4.9 × 6 mm 6061 substrate (MK-26) on a 112 × 51 × 24 mm heater plate (MK-25), centered 8.5 mm behind the rod; three 104 × 13 mm bar blanks, 11 mm tall | Ø39.8 × 6 mm disc on a Ø39.8 × 24 mm heater plate |
+| **Hold-down** | two Ø4 dowels and four M3 screws **from below**: the bars cover the top | three M2 countersunk from the top |
+| **Heaters** | 4 × 50 W in the plate, 4 × 50 W in the block, two from each end face | 2 + 4 |
+| **Well block** | 132 × 91 × 40 mm 6061 (MK-24), 112.2 × 51.2 mm R5 bore by wire EDM, overflow slot 2 mm past the plate's +x end over its own cup (MK-30) | 80 × 80 × 40 mm, Ø40.00 bore |
+| **Rod** | stays on the Ø40's center (PR 339 §10.6), so it sits 8.5 mm in front of the T3 plate's center; the bore guides the plate | |
+| **Recoater** | Zaber X-LSM150B-E03 (152.4 mm), mid-travel at x 6.25, y 106; the hopper parks at x −64 (dose) and 76.5 (lasing), 140.5 mm of the travel, 6 mm spare each end | X-LSM100B (101.6 mm) |
+| **Hopper** | 30 × 57 × 95 mm hollow V, ~125 cm³ for the 164 g smallest load (~122 cm³), 57 mm cord blade (MK-28) | ~30 cm³, 46 mm blade |
+| **Gas** | slot nozzle 120 × 4 mm with a Ø10 plenum fed at its center and 30 × Ø1.5 distributor holes; collector 125 × 6 mm with a 25 × Ø3 baffle, a rear manifold and two Ø9.5 end ports (MK-27); ½ in. branches to a tee at x 88, then a ¾ in. main to a new ¾ in. bulkhead; 86 L/min | 45 × 4 mm slot, one hose |
+| **Window** | Edmund #29-606 (Ø100 × 5 mm fused silica, broadband NIR II) in a Ø120 ring; a Ø88 cover-slide holder for a Ø101.6 × 1.1 mm slide; beam tube Ø95 × Ø88. The thinner glass moves the focus 1.89 mm, so the lens's working distance in the box is 298.1 mm and the head sits 1.4 mm lower | Ø50.8 × 9.53 mm V-coat, Ø44 holder |
+| **Deck** | 298 × 245 × 10 mm on the box's four panel studs, nuts in counterbores, to carry the 290 mm stage and its controller (MK-23's clamps dropped) | 245 × 245 mm on MK-23 clamps |
+| **Camera** | port at (−95, −50); an 8 mm lens over the T3 plate: 160 × 120 mm field, 39.5 µm/px across, tilt 36.6°, Scheimpflug wedge 1.7°; the 16 mm lens stays for the Ø40 and Ø25 | 16 mm lens |
+| **Swaps** | **Ø40:** its own block, plate and rod, nozzle and collector (MK-11), cup (MK-16) and 46 mm hopper (MK-08). **Ø25:** a sleeve in the Ø40 well, flanged under the block (MK-29), a Ø24.8 plate with one cartridge, and a 30 mm insert in the Ø40 hopper's outlet, for 15 g loads | |
+| **FT-1V** | unchanged. The cube is 289.6 mm inside and can't take the 290 mm stage, so it keeps the X-LSM100B on its own 245 mm deck and the Ø50.8 window stack | |
+
+**The checks on FT-1T3** ([`out/checks.md`](out/checks.md)):
+
+- **Interference and the beam:** 0 clashes and 0 beam hits in all eight runs (S1, S2, FT-0, FT-1 with each of its
+  three beds, FT-1 with the Thorlabs piston, FT-1V).
+- **Apertures over the three blanks** (the beam's envelope at the CAD's pivot, and over the pivot's 296–439 mm
+  range): the window's clear aperture needs Ø72.7 of its Ø90 (8.7 mm a side to spare, 5.9 over the range); the
+  tightest are the cover-slide holder's Ø88, 3.4 mm (0.9 mm over the range), and the beam tube's lower spigot, Ø84,
+  4.6 mm (1.2 mm).
+- **Recoater and piston:** the T3 hopper over the X-LSM150B's whole travel and the plate over its stroke: no contact
+  (exact booleans and python-fcl). The first run found the Ø40's arm touching the Ø40 block's leads at the stage's
+  left travel end (x −70), past the Ø40's −31 park but where a homing move could go; the leads now run along x −95
+  (`P["lead_x"]`), 2.1 mm clear.
+- **Opening the box:** the door swings free to 25° with the camera on it (26° with it unclipped); the beam tube's
+  half-shells slide out with no contact.
+- **Swapping the bed by hand** (new, `bed_swap()`): each plate-and-rod lifts 104 mm straight out of its bore with no
+  contact. The T3 block, with its nozzle and collector, comes out (60 mm up, forward to the rim's lip, then up past the
+  rim) **only with the cover-slide holder off the door**: with it on, the collector hits the holder 176 mm up. The
+  Ø40 and Ø25 blocks come out with the holder on.
+- **The layer camera** sees all three blanks with the hopper at its lasing park; the −x raking light reaches all of
+  them, the −y one 67 %.
+- **Fit:** the deck leaves 52 mm to the box's walls along x and 28 mm along y; the X-LSM150B's base sits 4 mm inside
+  the deck at each end. At 400 W the beam is 3.0 mm across at the window, 5.7 kW/cm².
+- **Gas volume:** 23.6 L in the box with FT-1T3's parts (24.1 L in FT-0).
+
+**What the checks changed:** the first FT-1T3 interference run found four clashes, all fixed: counterbores under the
+deck for the studs' bases; the window ring cut from Ø140 to Ø120 to clear the door's latch; the tee moved to x 88,
+clear of the collector's boss; a flat on the Ø25 sleeve's flange, clear of the Ø40's overflow cup. Then the Ø40's
+leads above.
+
+**What FT-1T3 asks of the person running it:**
+
+- **Every build's bars come out with the plate-and-rod.** The substrate's screws are under the heater plate, so
+  unloading a build is step 4 of the FT-1 → FT-1V sequence below: unplug the pigtail at the rod-end block, loosen the
+  clamp, and lift the plate and rod 104 mm out of the bore (the check above), then unscrew the substrate on the
+  bench. The well block doesn't depend on this, so it can be cut now; a top-screwed substrate would need room the
+  three 104 mm blanks don't leave on a 112 mm plate.
+- **Take the cover-slide holder off before lifting the T3 block out.** The Ø40 and Ø25 swaps don't need it.
+- **Home the X-LSM150B at either end:** both beds' arms now clear everything over the full travel.
+
 
 ## Short answer
 
@@ -290,6 +356,11 @@ The video worker collision-checked assembly paths on round 1's model and found t
    | 9 | hopper and overflow cup emptied; the cassette carried in level through the door at mid-height of the opening and set down on the floor, M6 deck screws into the bottom plate | the deck lies in the bottom face's pocket, as big as the face opening: at least 245 mm plus clearance with sharp corners (see [the cassette section](#will-the-cassette-fit-through-the-cubes-face)) |
    | 10 | the long rod's plate assembly down through the bore, the gland and into the rod-end block; plug in, clamp | rod 105.6 mm (cube) |
    | 11 | window stack on the top plate, cover-slide drop tube, short half-shells; cross-beam and optics up 21.0 mm | |
+
+   **FT-1T3 changes steps 5 and 9:** the box keeps its 298 mm deck (on the panel studs) and the X-LSM150B, which
+   the cube can't take. FT-1V gets its own 245 mm deck with an X-LSM100B and its shield, and what moves across is
+   the Ø40 set (block, nozzle and collector, cup, hopper), its plate-and-rod and the gland. The bed-swap check in
+   [FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build-on-ft-1) covers lifting each block out.
 
    The pigtail's plug has to pass the gland's 12.9 mm bore (step 4): either screw terminals that are wired after the
    rod is through, as drawn, or a 6-pin circular plug of 12 mm or less (estimate: Lemo 0B or Binder 719 class, check
