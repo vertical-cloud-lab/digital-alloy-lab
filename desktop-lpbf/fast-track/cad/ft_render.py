@@ -119,7 +119,7 @@ def add_parts(pl, parts, colors=None, opac=None, clip=False, edges=True, hide=()
 
 
 def beam(pl, state, opacity=0.35):
-    cone = M.beam_cone(state, 0.0, M.P["lens_wd"])
+    cone = M.beam_cone(state, 0.0)
     m = tess(cone, 0.5)
     pl.add_mesh(m, color=(1.0, 0.12, 0.12), opacity=opacity, smooth_shading=True)
 

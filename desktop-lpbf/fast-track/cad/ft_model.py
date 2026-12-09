@@ -185,15 +185,16 @@ T3 = dict(
     col_holes=(25, 5.0, 3.0),                # manifold 9.5 deep x 12 tall; baffle: 25 holes Ø3 at 5 mm pitch at z 5
     col_port=(4.75, 8.0, 6.0),               # an end port at each end of the manifold: Ø9.5 bore, Ø16 boss 6 long
     hose_run_y=70.0,                         # both 1/2 in. exhaust branches meet at a tee behind the collector, at y 70
-    tee_x=84.0,                              # the tee, right of the collector; the 3/4 in. main runs from it to the wall
+    tee_x=88.0,                              # the tee, right of the collector's boss; the 3/4 in. main runs to the wall
     hopper=(30.0, 57.0, 95.0), hopper_v=30.0,   # 30 (x) x 57 (y), top 95 above the bed, a 64 deg V below z 30: ~125 cm3,
                                              # the 164 g smallest load (~122 cm3, PR 339 §10.2) without a refill
     park=(-64.0, 76.5),                      # hopper centre: outlet 8 mm left of the plate; blade 1.5 mm into the slot
     feed_od=9.525, exh_od=12.7, exh_main_od=19.05,   # 3/8 in. feed; 1/2 in. branches; 3/4 in. main exhaust (86 L/min)
     lpm=86.0,                                # argon while lasing: 1.2 x FT-1's 0.6 L/min per mm of slot (PR 339 §6.2)
 )
-D25 = dict(plate_d=24.8, sleeve=(39.8, 25.0, 40.0), flange=(50.0, 4.0),   # Ø25 sleeve in the Ø40 well: a bottom flange
-           screws_r=10.4,                    # under the block, 3 x M3 into it; the Ø24.8 substrate's 2 M2 screws at r 10.4
+D25 = dict(plate_d=24.8, sleeve=(39.8, 25.0, 40.0), flange=(46.0, 4.0),   # Ø25 sleeve in the Ø40 well: a bottom flange
+           flange_flat=21.0, flange_screws_r=21.5,   # under the block (a flat at x 21 clears the Ø40's overflow cup),
+           screws_r=10.4,                    # 3 x M3 at r 21.5 into it; the Ø24.8 substrate's 2 M2 screws at r 10.4
            insert_w=30.0)                    # the Ø40 hopper's outlet cut to 30 mm by an insert (PR 339 §10.6)
 RC150 = dict(stage="X-LSM150B-E03", travel=152.4, x0=6.25, y=106.0)   # FT-1's recoat stage, mid-travel at x 6.25; 24 mm
                                              # behind the X-LSM100B's y 82: the exhaust tee and hoses pass behind the
@@ -202,11 +203,15 @@ P["deck_box"] = (-177.0, 121.0)              # the box deck (S1..FT-1) along x: 
                                              # and reaches the box's four panel studs (nuts in counterbores: no MK-23 clamps)
 P["win_t3"] = dict(c=(0.0, -6.5), cs_c=(0.0, -4.5), tube_c=(0.0, -13.0),     # box: the stack for the T3 plate (S2 on)
                    window=(100.0, 5.0), ca=90.0,      # Edmund #29-606: Ø100 x 5 Corning 7980, NIR II coat, 90 mm clear
-                   ring_or=70.0, ring_ir=45.0, door_bore_r=47.0,
+                   ring_or=60.0, ring_ir=45.0, door_bore_r=47.0,   # ring Ø120: clear of the door's latch at the front
                    cs_id=88.0, cs_or=56.0, slide=(101.6, 1.1),   # holder Ø88 (needs Ø81-85 over the pivot's range);
                                                                  # Ø4 in. x 1.1 mm cover slide (est.)
                    tube_ir=44.0, tube_or=47.5, spigot=(43.5, 3.0))   # beam tube Ø88 bore; spigots Ø84 inside
-P["cam_xy_t3"] = (-95.0, -50.0)              # box camera port: out past the Ø140 window ring (12.5 mm clear)
+P["cam_xy_t3"] = (-95.0, -50.0)              # box camera port: out past the Ø120 window ring (22.5 mm clear)
+N_FS = 1.4496                                # fused silica at 1070 nm
+P["focus_shift_box"] = (P["win_t3"]["window"][1] + P["win_t3"]["slide"][1]) * (1 - 1 / N_FS)   # 1.89 mm (5 + 1.1 mm)
+P["lens_wd_box"] = 296.2 + P["focus_shift_box"]        # 298.09: the box's thinner window (the cube keeps 299.5: 9.53 + 1.0)
+P["lens_ffl_box"] = 344.8 + P["focus_shift_box"]       # 346.69
 P["cam_f_t3"] = 8.0                          # FT-1's lens for the 112 x 51 plate (16 mm for FT-0's Ø40)
 P["exh_port"] = (70.0, 7.5, 13.75)           # box right wall: the 3/4 in. exhaust bulkhead at y 70, z 7.5 (S2 on)
 BEDS = ("t3", "d40", "d25")
@@ -393,8 +398,9 @@ def levels(state):
         L["rim"] = L["floor_top"] + VEN.SAG["out"][2] - P["box_t"]  # body rim (the gasket lands here)
         L["roof_in"] = L["floor_top"] + VEN.SAG["usable"]         # the door's inner face (usable depth 8.30 in.)
         L["roof_out"] = L["roof_in"] + P["box_t"]
-    L["lens_bot"] = P["lens_wd"] + dz
-    L["lens_top"] = P["lens_ffl"] + dz                            # the lens's flange A = the head's bottom face
+    wd, ffl = (P["lens_wd"], P["lens_ffl"]) if cube else (P["lens_wd_box"], P["lens_ffl_box"])
+    L["lens_bot"] = wd + dz                                       # the box's Ø100 x 5 window shifts focus 1.4 mm less
+    L["lens_top"] = ffl + dz                                      # the lens's flange A = the head's bottom face
     L["head_bot"] = L["lens_top"]
     # the rod: at the top of the stroke the rod-end block stops gap_top under the gland (cassette frame -> world)
     gland_bot_c = L["gland_bot"] - dz
@@ -446,7 +452,7 @@ def beam_cone(state, z0=0.0, z1=None, bed=None):
     """The scanned-beam envelope from z0 to z1 above the powder plane: coaxial cone, or an oblique (lofted) one when
     the lens axis is offset; for the T3 plate a lofted rectangle (beam_rect)."""
     L = levels(state)
-    z1 = P["lens_wd"] if z1 is None else z1
+    z1 = (L["lens_bot"] - L["dz"]) if z1 is None else z1
     if field_rect(state, bed) is not None:
         ws = []
         for z in (z0, z1):
@@ -668,10 +674,12 @@ def _plate_d25(add, L, zbed, zb0, zt, hp_z0, tc_on):
     straight down the rod."""
     so, si, sh = D25["sleeve"]
     fr, ft = D25["flange"]
-    slv = tube(so / 2, si / 2, (0, 0, zb0), "z", sh).fuse(tube(fr / 2, si / 2, (0, 0, zb0 - ft), "z", ft))
+    fl = tube(fr / 2, si / 2, (0, 0, zb0 - ft), "z", ft).cut(box(D25["flange_flat"], fr, -fr, fr, zb0 - ft - 1, zb0 + 1))
+    slv = tube(so / 2, si / 2, (0, 0, zb0), "z", sh).fuse(fl)
+    rs = D25["flange_screws_r"]
     for k in range(3):
         a = math.radians(90 + 120 * k)
-        slv = slv.cut(cyl(1.7, (22.5 * math.cos(a), 22.5 * math.sin(a), zb0 - ft - 1), "z", ft + 2))
+        slv = slv.cut(cyl(1.7, (rs * math.cos(a), rs * math.sin(a), zb0 - ft - 1), "z", ft + 2))
     add("Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29)", slv, C["hot"], "MK-29", "cassette")
     pd = D25["plate_d"]
     sub = cyl(pd / 2, (0, 0, zt - P["sub_t"]), "z", P["sub_t"])
@@ -903,10 +911,12 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         deck = deck.cut(box(T3["ovf_x"][0] - 2, T3["ovf_x"][1] + 2, cy3 - T3["ovf_y"] - 2, cy3 + T3["ovf_y"] + 2,
                             deck_z0 - 1, deck_z1 + 1))                         # the T3 block's overflow cup
         sx_, sy_ = VEN.SAG["studs"][0] / 2, VEN.SAG["studs"][1] / 2
-        for a in (-1, 1):                                                      # the box's panel studs (#10): through
-            for b_ in (-1, 1):                                                 # holes, nuts in Ø16 x 6.5 counterbores
-                deck = deck.cut(cyl(2.8, (xc + a * sx_, yc + b_ * sy_, deck_z0 - 1), "z", P["deck_t"] + 2))
-                deck = deck.cut(cyl(8.0, (xc + a * sx_, yc + b_ * sy_, deck_z1 - 6.5), "z", 7.0))
+        for a in (-1, 1):                                                      # the box's panel studs (#10): Ø5.6
+            for b_ in (-1, 1):                                                 # through, Ø11 x 3.5 under (the stud's
+                xs_, ys_ = xc + a * sx_, yc + b_ * sy_                         # Ø10 base), Ø16 x 3.5 on top (nut)
+                deck = deck.cut(cyl(2.8, (xs_, ys_, deck_z0 - 1), "z", P["deck_t"] + 2))
+                deck = deck.cut(cyl(5.5, (xs_, ys_, deck_z0 - 1), "z", 4.5))
+                deck = deck.cut(cyl(8.0, (xs_, ys_, deck_z1 - 3.5), "z", 4.5))
         add("Deck plate, 298 x 245 (MK-01)", deck, C["alu"], "MK-01", "cassette")
     if state == "S1":
         st = box(-30, 30, -30, 30, deck_z0 + P["deck_t"], -3.0)
@@ -954,7 +964,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Panel studs (4, on the floor)", sag["studs"].translate(T), C["ss_dark"], "E1", "enclosure")
         # the deck on the panel studs: #10 nuts and washers in the deck's counterbores (no holes through the floor)
         sx_, sy_ = VEN.SAG["studs"][0] / 2, VEN.SAG["studs"][1] / 2
-        nuts = [cyl(4.5, (xc + a * sx_, yc + b_ * sy_, L["deck_top"] - 6.5), "z", 4.0) for a in (-1, 1) for b_ in (-1, 1)]
+        nuts = [cyl(4.5, (xc + a * sx_, yc + b_ * sy_, L["deck_top"] - 3.5), "z", 4.0) for a in (-1, 1) for b_ in (-1, 1)]
         add("Stud nuts and washers in the deck's counterbores (4)", comp(nuts), C["ss_dark"], "MK-01", "cassette")
         # window stack on the thin door: inner clamp ring under it
         W3 = P["win_t3"]
@@ -1056,7 +1066,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                 C["glass"], "L8", "enclosure", opacity=0.5)
             zf = z + hr
             fl_ = tube(ro, ri, (wx, wy, zf), "z", 6)
-            r_scr, n_scr = 58.0, 8
+            r_scr, n_scr = 55.5, 8
             tube_ro, tube_ri = W3["tube_or"], W3["tube_ir"]
             sl_d, sl_t = W3["slide"]
             cs_ri, cs_ro, sl_r = W3["cs_id"] / 2, W3["cs_or"], sl_d / 2

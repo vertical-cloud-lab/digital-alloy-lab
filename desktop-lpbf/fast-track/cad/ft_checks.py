@@ -77,10 +77,23 @@ JOINTS = [
     ("Exhaust hose", "Saginaw", "bulkhead fitting through the box wall"),
     ("Exhaust hose", "Exhaust collector", "hose on the collector's outlet"),
     ("Vibration motor", "Carriage bracket and arm", "motor clamped on the arm"),
-    ("Plate heaters", "Heater plate", "heaters in their holes"),
+    ("Plate heater", "Heater plate", "heaters in their holes"),
     ("Well-block heaters", "Well block", "heaters in their holes"),
     ("Fibreglass rope wiper", "Heater plate", "rope in its groove"),
     ("Fibreglass rope wiper", "Well block", "rope compressed against the bore: the wiper"),
+    ("Fiberglass rope wiper", "Heater plate", "rope in its groove"),
+    ("Fiberglass rope wiper", "Well block", "rope compressed against the bore: the wiper"),
+    ("Fiberglass rope wiper", "Ø25 sleeve", "rope compressed against the sleeve's bore: the wiper"),
+    ("Dowel pins", "Heater plate", "pins pressed in the heater plate"),
+    ("Dowel pins", "Substrate", "pins locate the substrate"),
+    ("Substrate screws", "Heater plate", "screw heads in their counterbores"),
+    ("Ø25 sleeve", "Well block", "sleeve in the Ø40 bore, flange under the block"),
+    ("Hopper outlet insert", "Hopper", "insert in the hopper"),
+    ("Exhaust branches", "Exhaust collector", "hoses on the collector's end ports"),
+    ("Exhaust branches", "Exhaust tee", "hoses in the tee"),
+    ("Exhaust main", "Exhaust tee", "main in the tee"),
+    ("Exhaust main", "Saginaw", "bulkhead fitting through the box wall"),
+    ("Stud nuts and washers", "Deck plate", "nuts in the deck's counterbores"),
     ("Piston rod", "Heater plate", "rod in its socket"),
     ("Piston rod", "Rod-end block", "rod in the clamp"),
     ("Piston rod", "FT-0 rod collar", "rod in the collar"),
@@ -110,7 +123,7 @@ JOINTS = [
     ("IP68 cable glands", "Recoater M8", "cable through the gland"),
     ("IP68 cable glands", "Well-block heater and TC leads", "leads through the gland"),
     ("IP68 cable glands", "Saginaw", "gland in the back wall"),
-    ("Recoater M8", "Zaber X-LSM100B", "plug on the stage's connector"),
+    ("Recoater M8", "Zaber X-LSM", "plug on the stage's connector"),
     ("Recoater M8", "KF-25 ports", "cable on the feedthrough"),
     ("Well-block heater and TC leads", "Well-block heaters", "leads from the heaters"),
     ("Well-block heater and TC leads", "Well block", "leads from the heaters"),
@@ -153,7 +166,7 @@ JOINTS = [
     ("MTS50 L-arm", "Rod-end block", "block on the arm"),
     ("MTS50 tower plate", "Thorlabs MTS50", "stage bolted on the tower"),
     ("MTS50 carriage", "Thorlabs MTS50", "the stage's own carriage"),
-    ("X-LSM carriage", "Zaber X-LSM100B", "the stage's own carriage"),
+    ("X-LSM carriage", "Zaber X-LSM", "the stage's own carriage"),
     ("Carriage bracket and arm", "X-LSM carriage", "bracket bolted on the carriage"),
     ("Head cables and hoses", "hurrySCAN", "plugs"),
 ]
@@ -200,8 +213,8 @@ def interference(parts):
 BEAM_OK = ("Window, ", "Cover slide", "LINOS", "Camera port window")
 
 
-def beam_check(state, parts):
-    cone = M.beam_cone(state, 0.0, P["lens_wd"])
+def beam_check(state, parts, bed=None):
+    cone = M.beam_cone(state, 0.0, None, bed)
     cbb = cone.BoundingBox()
     hits, near = [], []
     for p in parts:
@@ -221,37 +234,63 @@ def beam_check(state, parts):
     return hits, near
 
 
-def aperture_check(state):
-    """Clear radius left around the scanned-beam envelope at the window, the cover slide and the beam tube."""
+def aperture_check(state, bed=None):
+    """Clear radius left round the scanned-beam envelope (M.beam_need_r: the Ø40 cone, or for the T3 plate the lofted
+    rectangle over the three blanks) at each aperture of the window stack and the beam tube, at the CAD's pivot and at
+    the ends of the process worker's range (296-439 mm above the focus)."""
     L = M.levels(state)
     dz = L["dz"]
-    out = {}
     wx, wy = M.window_centre(state)
-    z_w0 = L["roof_out"] + 2 - dz
-    for name, z, (cx, cy), r_open in (
-            ("window (ring ledge / flange Ø44)", z_w0, (wx, wy), 22.0),
-            ("window top", z_w0 + P["window_t"], (wx, wy), 22.0),
-            ("cover slide holder (Ø44)", P["cs_z"], P["cs_c"], P["cs_id"] / 2),
-            ("beam tube lower spigot (Ø50)", L["roof_out"] + 16 - dz, M.tube_centre(state), P["tube_spigot"][0] - 1.5),
-            ("beam tube upper spigot (Ø50)", L["lens_bot"] - 10 - P["tube_spigot"][1] - dz, M.tube_centre(state),
-             P["tube_spigot"][0] - 1.5)):
-        bc = M.beam_centre(z)
-        need = math.hypot(bc[0] - cx, bc[1] - cy) + M.beam_radius(z)
-        out[name] = dict(height_above_bed_mm=round(z, 1), envelope_r_mm=round(M.beam_radius(z), 2),
-                         offset_mm=round(math.hypot(bc[0] - cx, bc[1] - cy), 2), opening_r_mm=r_open,
-                         margin_mm=round(r_open - need, 2))
+    csx, csy = M.cs_centre(state)
+    tx, ty = M.tube_centre(state)
+    z_w0 = L["roof_out"] + 2 - dz                                     # window's lower face, above the bed
+    if state == "FT-1V":
+        sp_in = P["tube_spigot"][0] - 1.5
+        rows = (("window ring ledge / flange (Ø44)", z_w0, (wx, wy), 22.0),
+                ("window top", z_w0 + P["window_t"], (wx, wy), 22.0),
+                ("cover slide holder (Ø44)", P["cs_z"], (csx, csy), P["cs_id"] / 2),
+                ("beam tube lower spigot (Ø50)", L["roof_out"] + 16 - dz, (tx, ty), sp_in),
+                ("beam tube upper spigot (Ø50)", L["lens_bot"] - 10 - P["tube_spigot"][1] - dz, (tx, ty), sp_in))
+    else:
+        W3 = P["win_t3"]
+        hr = W3["window"][1] + 2.5
+        sp_in = W3["spigot"][0] - 1.5
+        rows = (("door bore (Ø94)", L["roof_in"] - dz, (wx, wy), W3["door_bore_r"]),
+                ("inner clamp ring (Ø90)", L["roof_in"] - 6 - dz, (wx, wy), W3["ring_ir"]),
+                ("window ring ledge (Ø90)", z_w0, (wx, wy), W3["ring_ir"]),
+                ("window clear aperture (Ø90)", z_w0 + W3["window"][1], (wx, wy), W3["ca"] / 2),
+                ("window flange (Ø90)", L["roof_out"] + hr + 6 - dz, (wx, wy), W3["ring_ir"]),
+                ("cover slide holder (Ø88)", P["cs_z"] - 4.5, (csx, csy), W3["cs_id"] / 2),
+                ("cover slide holder top (Ø88)", L["roof_in"] - 6 - dz, (csx, csy), W3["cs_id"] / 2),
+                ("beam tube lower spigot (Ø84)", L["roof_out"] + hr + 6 - dz + W3["spigot"][1], (tx, ty), sp_in),
+                ("beam tube upper spigot (Ø84)", L["lens_bot"] - 10 - W3["spigot"][1] - dz, (tx, ty), sp_in),
+                ("lens collar floor ring (Ø88)", L["lens_bot"] - 10 - dz, (tx, ty), W3["tube_ir"]))
+    out = {}
+    piv0 = P["pivot"]
+    for name, z, c, r_open in rows:
+        need = {}
+        for lab, piv in (("cad", piv0), ("pivot_296", 296.0), ("pivot_439", 439.0)):
+            P["pivot"] = piv
+            try:
+                need[lab] = M.beam_need_r(state, z, c, bed)
+            finally:
+                P["pivot"] = piv0
+        out[name] = dict(height_above_bed_mm=round(z, 1), opening_r_mm=r_open, need_r_mm=round(need["cad"], 2),
+                         margin_mm=round(r_open - need["cad"], 2),
+                         margin_over_pivot_range_mm=round(r_open - max(need.values()), 2))
     return out
 
 
-def recoater_sweep(state, n=13):
+def recoater_sweep(state, n=13, bed=None):
     """Move the hopper over the stage's full travel (exact booleans at n positions): clashes and the smallest gaps."""
-    half = P["rc_travel"] / 2
-    statics = [p for p in M.build(state, hx=P["rc_x0"]) if p.group != "recoater"]
+    rc = M.rc_of(state)
+    half = rc["travel"] / 2
+    statics = [p for p in M.build(state, hx=rc["x0"], bed=bed) if p.group != "recoater"]
     gaps, clashes = {}, []
     sbbs = [s.shape.BoundingBox() for s in statics]
     for k in range(n):
-        hx = P["rc_x0"] - half + 2 * half * k / (n - 1)
-        movers = [p for p in M.build(state, hx=hx) if p.group == "recoater"]
+        hx = rc["x0"] - half + 2 * half * k / (n - 1)
+        movers = [p for p in M.build(state, hx=hx, bed=bed) if p.group == "recoater"]
         for m_ in movers:
             mbb = m_.shape.BoundingBox()
             for s, sbb in zip(statics, sbbs):
@@ -277,19 +316,32 @@ def recoater_sweep(state, n=13):
     return clashes, rows
 
 
-def travel_needed():
-    """Hopper centre positions at the two parks, from the (offset) beam envelope and the overflow slot."""
-    hl = P["hopper"][0]
+def travel_needed(state="FT-1V", bed=None):
+    """Hopper centre positions at the two parks and the stage travel they need. Ø40: both parks clear of the (offset)
+    beam envelope at the hopper's top, the right one also puts the blade 1.5 mm into the overflow slot. T3: the hopper
+    waits at the right park while lasing (clear of the scanned rectangle at its lowest point, z 2, and the blade 1.5 mm
+    into the slot); the left park starts the dose 8 mm left of the plate (the hopper overhangs the plate's end there,
+    with the laser off)."""
+    rc = M.rc_of(state)
+    lo, hi = rc["x0"] - rc["travel"] / 2, rc["x0"] + rc["travel"] / 2
     margin = 3.0
-    z_top = P["hopper"][2] + 13.0                      # vibrator top above the bed
-    r = M.beam_radius(z_top)
-    cx = M.beam_centre(z_top)[0]
-    left = cx - (r + margin + max(hl / 2, 5.0))
-    blade_x = lambda hx: hx - hl / 2 - 2.0             # noqa: E731  cord centre
-    right = max(cx + r + margin + hl / 2 + 4.0, P["ovf_x"][0] + 1.5 - blade_x(0.0))
-    lo, hi = P["rc_x0"] - P["rc_travel"] / 2, P["rc_x0"] + P["rc_travel"] / 2
-    return dict(beam_r_at_hopper_top_mm=round(r, 2), left_park=round(left, 1), right_park=round(right, 1),
-                travel_needed_mm=round(right - left, 1), stage_travel_mm=P["rc_travel"], travel_range=(round(lo, 1), round(hi, 1)),
+    if M.bed_of(state, bed) == "t3":
+        hl = M.T3["hopper"][0]
+        x0e, x1e, _, _ = M.beam_rect(state, 2.0, bed)
+        right = max(x1e + margin + hl / 2, M.T3["ovf_x"][0] + 1.5 + 2.0 + hl / 2)
+        left = M.T3["c"][0] - M.T3["plate"][0] / 2 - 8.0
+        r = None
+    else:
+        hl = P["hopper"][0]
+        z_top = P["hopper"][2] + 13.0                      # vibrator top above the bed
+        r = M.beam_radius(z_top)
+        cx = M.beam_centre(z_top)[0]
+        left = cx - (r + margin + max(hl / 2, 5.0))
+        blade_x = lambda hx: hx - hl / 2 - 2.0             # noqa: E731  cord centre
+        right = max(cx + r + margin + hl / 2 + 4.0, P["ovf_x"][0] + 1.5 - blade_x(0.0))
+    return dict(stage=rc["stage"], bed=M.bed_of(state, bed), beam_r_at_hopper_top_mm=r and round(r, 2),
+                left_park=round(left, 1), right_park=round(right, 1), travel_needed_mm=round(right - left, 1),
+                stage_travel_mm=rc["travel"], travel_range=(round(lo, 1), round(hi, 1)),
                 spare_left_mm=round(left - lo, 1), spare_right_mm=round(hi - right, 1))
 
 
@@ -311,7 +363,7 @@ def piston_checks(state, piston="zaber"):
                     clash.append(dict(mover=m_.name, part=s.name, volume_mm3=round(v, 1)))
         hp = by["Heater plate Ø39.8 x 28 (MK-04)" if "Heater plate Ø39.8 x 28 (MK-04)" in by else
                 [n for n in by if n.startswith("Heater plate")][0]].shape.BoundingBox()
-        deck = by["Deck plate (MK-01)"].shape.BoundingBox()
+        deck = [p for p in parts if p.name.startswith("Deck plate")][0].shape.BoundingBox()
         blk = by["Rod-end block: clamp, lead pocket, AE face (MK-15)"].shape.BoundingBox()
         gland = by["Rod gland plate, 2 O-rings (MK-07)"].shape.BoundingBox()
         res[f"pz={pz:+.0f}"] = dict(clashes=clash, plate_bottom_above_deck_mm=round(hp.zmin - deck.zmax, 2),
@@ -393,8 +445,9 @@ def fcl_sweep(statics, movers, poses, label, skip=lambda m, s: False):
 def mesh_sweeps(state):
     """Recoater over its full travel (2.5 mm steps), piston over its stroke (1 mm), with python-fcl."""
     out = {}
-    half = P["rc_travel"] / 2
-    ref = M.build(state, hx=P["rc_x0"], pz=0.0)
+    rc = M.rc_of(state)
+    half = rc["travel"] / 2
+    ref = M.build(state, hx=rc["x0"], pz=0.0)
     statics = [p for p in ref if p.group != "recoater"]
     movers = [p for p in ref if p.group == "recoater"]
     poses = [(dx, np.eye(3), np.array([dx, 0.0, 0.0])) for dx in np.arange(-half, half + 1e-6, 2.5)]
@@ -525,18 +578,27 @@ def _visible(mesh, pts, target):
     return 1.0 - blocked.mean(), blocked
 
 
-def sight_lines(state):
-    """Fraction of the plate (Ø38 sampled) the camera sees and each light reaches, with the hopper at both parks."""
+def _rect_points(x0, x1, y0, y1, nx=21, ny=9):
+    return [(x0 + (x1 - x0) * i / (nx - 1), y0 + (y1 - y0) * j / (ny - 1)) for i in range(nx) for j in range(ny)]
+
+
+def sight_lines(state, bed=None):
+    """Fraction of the plate the camera sees and each light reaches (Ø40: Ø38 sampled; T3: the blanks' 104 x 45
+    outline on a 21 x 9 grid), with the hopper at both parks (T3: at the right park only, where it waits while
+    lasing; its left park overhangs the plate's end)."""
     out = {}
     L = M.levels(state)
     zb = L["dz"]
-    tr = travel_needed()
-    cam = M.camera_geometry(state)
+    tr = travel_needed(state, bed)
+    cam = M.camera_geometry(state, bed)
     pupil = tuple(cam["W"][i] + 30.0 * cam["u"][i] for i in range(3))   # lens front ~30 mm along the axis
     lights = M.light_geometry(state)
-    pts = [(x, y, zb) for (x, y) in _plate_points()]
-    for park, hx in (("right park", P["hx_default"]), ("left park", tr["left_park"] - 2.0)):
-        parts = M.build(state, hx=hx)
+    t3 = M.bed_of(state, bed) == "t3"
+    pts = [(x, y, zb) for (x, y) in (_rect_points(*M.field_rect(state, bed)) if t3 else _plate_points())]
+    parks = (("right park", tr["right_park"]),) if t3 else (("right park", P["hx_default"]),
+                                                           ("left park", tr["left_park"] - 2.0))
+    for park, hx in parks:
+        parts = M.build(state, hx=hx, bed=bed)
         mesh = _scene_mesh(parts, ("Window, ", "Cover slide", "Camera port window", "Substrate", "Layer camera",
                                    "Raking light", "Light port ring", "Bench top"))
         f_cam, _ = _visible(mesh, pts, pupil)
@@ -549,14 +611,21 @@ def sight_lines(state):
     return out
 
 
-def camera_numbers(state):
-    c = M.camera_geometry(state)
+def camera_numbers(state, bed=None):
+    c = M.camera_geometry(state, bed)
     N, coc = 2.8, 2 * 1.55e-3                       # f/2.8, two pixels
     m = c["m"]
     dof = 2 * N * coc * (1 + m) / m ** 2
-    depth = 40.0 * math.sin(math.radians(c["tilt_deg"]))
+    span = 40.0
+    if M.bed_of(state, bed) == "t3":                # the blanks' outline seen along the camera's tilt direction
+        x0, x1, y0, y1 = M.field_rect(state, bed)
+        h = M._unit((c["u"][0], c["u"][1], 0.0))
+        proj = [x * h[0] + y * h[1] for x in (x0, x1) for y in (y0, y1)]
+        span = max(proj) - min(proj)
+    depth = span * math.sin(math.radians(c["tilt_deg"]))
     airy = 1.22 * 0.55e-3 * N / m * 1000             # Rayleigh radius at 550 nm, referred to the plate, um
-    return dict(lens_f_mm=c["f_mm"], tilt_deg=round(c["tilt_deg"], 1), distance_mm=round(c["dist_mm"], 1),
+    return dict(lens_f_mm=c["f_mm"], port_xy=[round(v, 1) for v in c["W"][:2]], tilt_deg=round(c["tilt_deg"], 1),
+                distance_mm=round(c["dist_mm"], 1),
                 um_per_px_across=round(c["um_px_across"], 1), um_per_px_along=round(c["um_px_along"], 1),
                 field_mm=[round(v, 1) for v in c["field_mm"]], scheimpflug_deg=round(c["scheimpflug_deg"], 2),
                 dof_mm_f2_8=round(dof, 2), plate_depth_range_mm=round(depth, 1), rayleigh_um_f2_8=round(airy, 1),
@@ -569,23 +638,32 @@ def camera_numbers(state):
 def fit_checks():
     L_box, L_cube = M.levels("FT-1"), M.levels("FT-1V")
     ext = VEN.x_lsm100_extent()
-    out = dict(deck_mm=P["deck"], box_inside_mm=[round(v, 1) for v in P["box_in"]],
+    ext150 = VEN.x_lsm_extent("X-LSM150B-E03")
+    xc, yc = P["deck_c"]
+    dx0, dx1 = P["deck_box"]
+    bx = P["box_in"][0]
+    x150 = M.RC150["x0"]
+    out = dict(deck_box_mm=(round(dx1 - dx0, 1), P["deck"][1]), deck_cube_mm=P["deck"],
+               box_inside_mm=[round(v, 1) for v in P["box_in"]],
                box_door_opening_mm_est=[round(v, 1) for v in VEN.saginaw_16el1208sslp()["opening"]],
-               deck_in_box_margins_mm=[round((P["box_in"][0] - P["deck"][0]) / 2, 1),
-                                       round((P["box_in"][1] - P["deck"][1]) / 2, 1)],
+               box_deck_to_walls_mm=[round(dx0 - (xc - bx / 2), 1), round((xc + bx / 2) - dx1, 1),
+                                     round((P["box_in"][1] - P["deck"][1]) / 2, 1)],
+               x_lsm150b_inside_box_deck_mm=[round(x150 + ext150[0] - dx0, 1), round(dx1 - (x150 + ext150[1]), 1)],
                cube_inside_mm=round(P["cube_in"], 1), cube_face_opening_mm_est=P["cube_open"],
                deck_through_opening_margin_mm=round(P["cube_open"] - max(P["deck"]), 1),
                cube_opening_needed_mm=round(max(P["deck"]) + 2.0, 1),
                lesker_bx1212s_inside_mm=304.8, deck_in_lesker_margin_mm=round((304.8 - max(P["deck"])) / 2, 1))
-    stages = {"X-LSM100B-E03 (used)": ext[1] - ext[0], "X-LSQ075B-E01 (rejected)": VEN.LSQ["X-LSQ075B-E01"][0],
+    stages = {"X-LSM150B-E03 (FT-1)": ext150[1] - ext150[0], "X-LSM100B-E03 (FT-1V)": ext[1] - ext[0],
+              "X-LSQ075B-E01 (rejected)": VEN.LSQ["X-LSQ075B-E01"][0],
               "X-LSQ150B-E01 (rejected)": VEN.LSQ["X-LSQ150B-E01"][0]}
     for k, v in stages.items():
         out[f"{k}_length_mm"] = round(v, 2)
-        out[f"{k}_fits_deck"] = v <= P["deck"][0]
+        out[f"{k}_fits_cube_deck"] = v <= P["deck"][0]
         out[f"{k}_fits_cube_inside"] = v <= P["cube_in"] - 2 * 5.0
     for name, st in (("box", "FT-1"), ("cube", "FT-1V")):
         parts = M.build(st)
         w = [p for p in parts if p.name.startswith("Window, ")][0].shape.BoundingBox()
+        out[f"window_{name}"] = [p.name for p in parts if p.name.startswith("Window, ")][0]
         L = M.levels(st)
         h = w.zmin - L["dz"]
         d = P["beam_d"] * h / P["efl"]
@@ -701,20 +779,28 @@ def main():
     only = sys.argv[1:]
     res = dict(gantry=P["gantry"], states={})
     gas = {}
-    runs = [(s, "zaber") for s in M.STATES] + [("FT-1", "thorlabs")]
-    for st, pist in runs:
-        key = st if pist == "zaber" else f"{st} (Thorlabs piston)"
-        parts = M.build(st, piston=pist)
+    runs = [(s, "zaber", None) for s in M.STATES] + [("FT-1", "thorlabs", None), ("FT-1", "zaber", "d40"),
+                                                     ("FT-1", "zaber", "d25")]
+    if only:
+        runs = [r for r in runs if r[0] in only]
+    for st, pist, bed in runs:
+        key = (st if bed is None else f"{st} (bed {bed})") if pist == "zaber" else f"{st} (Thorlabs piston)"
+        parts = M.build(st, piston=pist, bed=bed)
         clashes, contacts = interference(parts)
-        hits, near = beam_check(st, parts) if st != "S1" else ([], [])
+        hits, near = beam_check(st, parts, bed) if st != "S1" else ([], [])
         res["states"][key] = dict(n_parts=len(parts), clashes=clashes, contacts=contacts, beam_hits=hits,
                                   beam_nearest=near[:8])
-        if st in ("FT-0", "FT-1", "FT-1V") and pist == "zaber":
+        if st in ("FT-0", "FT-1", "FT-1V") and pist == "zaber" and bed is None:
             gas[st] = inside_volume(st, parts)
         print(f"{key}: {len(parts)} parts, {len(clashes)} clashes, {len(contacts)} designed contacts, "
               f"{len(hits)} beam hits ({time.time() - t0:.0f} s)", flush=True)
+    if only:
+        res["runtime_s"] = round(time.time() - t0)
+        (OUT / "checks-partial.json").write_text(json.dumps(res, indent=1, default=str))
+        return
     for st in ("S2", "FT-1", "FT-1V"):
         res["states"][st]["apertures"] = aperture_check(st)
+    res["states"]["FT-1 (bed d40)"]["apertures"] = aperture_check("FT-1", "d40")
     for st in ("FT-1", "FT-1V"):
         c, g = recoater_sweep(st)
         res["states"][st]["recoater_clashes"] = c
@@ -724,6 +810,13 @@ def main():
         res["states"][st]["sight"] = sight_lines(st)
         print(f"{st}: recoater sweep {len(c)} clashes; fcl {res['states'][st]['mesh']['recoater']['n_contacts']} / "
               f"{res['states'][st]['mesh']['piston']['n_contacts']} contacts ({time.time() - t0:.0f} s)", flush=True)
+    for bed in ("d40", "d25"):                  # the hand-swapped beds under the X-LSM150B: the sweep and the piston
+        k = f"FT-1 (bed {bed})"
+        c, g = recoater_sweep("FT-1", bed=bed)
+        res["states"][k]["recoater_clashes"] = c
+        res["states"][k]["recoater_gaps"] = g[:10]
+        res["states"][k]["sight"] = sight_lines("FT-1", bed) if bed == "d40" else {}
+        print(f"{k}: recoater sweep {len(c)} clashes ({time.time() - t0:.0f} s)", flush=True)
     res["states"]["FT-1 (Thorlabs piston)"]["piston"] = piston_checks("FT-1", "thorlabs")
     res["states"]["FT-0"]["sight"] = sight_lines("FT-0")
     res["tube_removal"] = {st: tube_removal(st) for st in ("FT-1", "FT-1V")}
@@ -733,8 +826,9 @@ def main():
     res["door"] = door_swing("FT-1")
     res["door_no_camera"] = door_swing("FT-1", camera=False)
     print("door swing", res["door"]["last_free_deg"], flush=True)
-    res["camera"] = {st: camera_numbers(st) for st in ("FT-0", "FT-1V")}
-    res["travel"] = travel_needed()
+    res["camera"] = {st: camera_numbers(st) for st in ("FT-0", "FT-1", "FT-1V")}
+    res["travel"] = {"FT-1": travel_needed("FT-1"), "FT-1 (bed d40)": travel_needed("FT-1", "d40"),
+                     "FT-1V": travel_needed("FT-1V")}
     res["fit"] = fit_checks()
     res["gas"] = gas
     res["purge"] = purge_table(gas)
@@ -767,18 +861,24 @@ def write_md(res):
                                                                           for h in r["beam_hits"]])]
     md += ["", "Designed contacts (FT-1):", "", md_table(res["states"]["FT-1"]["contacts"])]
     md += ["**Apertures round the scanned beam** (lens axis at (0, -30); envelope = chief rays from the mirrors, est. "
-           f"{P['pivot']:.1f} mm above the bed, to the Ø40 field, plus the beam's own half-width):", ""]
+           f"{P['pivot']:.1f} mm above the bed, to the field, plus the beam's own half-width; the field is the T3 "
+           "plate's three blanks (104 x 45 mm at (0, 8.5)) in the box states and the Ø40 in the cube and for the Ø40 "
+           "swapped into FT-1; the last column takes the worst of the CAD's pivot and the process worker's 296-439 mm):",
+           ""]
     rows = []
-    for st in ("S2", "FT-1", "FT-1V"):
+    for st in ("S2", "FT-1", "FT-1 (bed d40)", "FT-1V"):
         for k, v in res["states"][st]["apertures"].items():
             rows.append(dict(state=st, element=k, **v))
     md += [md_table(rows)]
     md += ["## 2. Recoater and piston travel", "", "Hopper parks and the travel it needs (cassette frame, mm):", "",
-           md_table([res["travel"]])]
+           md_table([dict(case=k, **v) for k, v in res["travel"].items()])]
+    for st in ("FT-1", "FT-1 (bed d40)", "FT-1 (bed d25)", "FT-1V"):
+        r = res["states"][st]
+        rc = M.rc_of(st.split(" (")[0])
+        md += [f"**{st}**: the {rc['stage']}'s hopper swept over its {rc['travel']} mm (exact booleans, 13 positions), "
+               f"{len(r['recoater_clashes'])} clashes. Smallest gaps:", "", md_table(r["recoater_gaps"][:6])]
     for st in ("FT-1", "FT-1V"):
         r = res["states"][st]
-        md += [f"**{st}**: recoater swept over its {P['rc_travel']} mm (exact booleans, 13 positions), "
-               f"{len(r['recoater_clashes'])} clashes. Smallest gaps:", "", md_table(r["recoater_gaps"][:6])]
         pc = r["piston"]
         md += [f"Piston ({st}): rod {pc['rod_length_mm']} mm; stroke {pc['stage_stroke_used_mm']} of "
                f"{pc['stage_travel_mm']} mm; 1 atm on the rod = {pc['atm_force_on_rod_N']} N.", ""]
@@ -814,10 +914,11 @@ def write_md(res):
     md += ["**Taking the box off the frame (FT-1 -> FT-1V)**, numbers from the model (plate at the top of its stroke):", "",
            md_table([dict(check=k, value=v) for k, v in res["removal"].items()])]
     md += ["## 4. Sight lines and the layer camera", "",
-           "Rays from 133 points on the plate (Ø38) to the camera's lens front and to each light's port; a ray is blocked if"
-           " it meets any part (windows, the camera and the lights themselves excluded).", ""]
+           "Rays from points on the plate (the Ø40: 133 points on Ø38; the T3 plate: 189 on the blanks' 104 x 45 mm "
+           "outline) to the camera's lens front and to each light's port; a ray is blocked if it meets any part "
+           "(windows, the camera and the lights themselves excluded).", ""]
     rows = []
-    for st in ("FT-0", "FT-1", "FT-1V"):
+    for st in ("FT-0", "FT-1", "FT-1 (bed d40)", "FT-1V"):
         for k, v in res["states"][st]["sight"].items():
             rows.append(dict(state=st, hopper=k, **v))
     md += [md_table(rows)]
