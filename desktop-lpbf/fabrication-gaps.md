@@ -58,22 +58,23 @@ Nobody was contacted.
 5. **Vacuum fabrication and leak testing.** The acceptance test exists (rate of rise, < 1e-3 mbar/min), but the gauge
    that can read it is not chosen, there is no helium leak detector, no acceptance number for any joint but the rod
    end, and nobody is named to weld the eight vacuum-boundary weldments. §5 gives the per-joint criteria, who could weld
-   and test, and the commissioning sequence. **About $2,000-3,000** (a capacitance gauge, a helium detector rented by
+   and test, and the commissioning sequence. **About $1,500-3,000** (a capacitance gauge, a helium detector rented by
    the day from LACO in Salt Lake City, helium and a spray gun), needed for the full machine's first leak test, 7-12
    weeks after its PO.
-6. **3D scanning.** The Bambu S1 (January) can record the used FT-1 parts that have no CAD (the laser, the hurrySCAN 25,
-   the LINOS lens, the box) before parts are designed around them, and check as-built parts and weldments to about
-   0.05-0.1 mm. It cannot check sealing faces (0.025 mm flatness), roughness, H7 bores or gland depths. **$0-2,500**
-   (the scanner is bought; it needs a Windows PC with an NVIDIA GPU).
+6. **3D scanning.** The Bambu S1 comes in January, after FT-1's first-week pieces that fit the used parts with no CAD
+   (the scan-head plate MK-09a by working day 4, the lens collar MK-10c by day 5), so measure those parts by hand as
+   they arrive and scan them later for the record. From January it checks as-built parts, weldments and printed blanks
+   to about 0.05-0.1 mm. It cannot check sealing faces (0.025 mm flatness), roughness, H7 bores or gland depths.
+   **$0-2,500** (the scanner is bought; it needs a Windows PC with an NVIDIA GPU).
 
 ## Ranked: what to do first
 
 | Rank | Do this | Why now | Cost | Who | By when |
 |---|---|---|---|---|---|
 | 1 | **Buy the bench set** (§1): scope with logic and generator, 2 HV differential probes, current probe, ±15 V bench supply, clamp meter | FT-1's arrival checks need it in week 1; the used laser's step response must be measured inside its 30-day return window | $7,000-8,000 | whoever places FT-1's day-0 order | FT-1 day 0 |
-| 2 | **Plan the scans of FT-1's used parts** (§6): the laser head, the hurrySCAN 25, the LINOS lens, the box's door and studs; confirm a Windows PC with an NVIDIA GPU | those parts have no CAD, and the pieces built around them (the scan-head flange plate MK-09a, state S1; the lens collar MK-10c, S2) are needed by FT-1's working days 4 and 5 | $0-2,500 | the person receiving FT-1's parts | when the S1 and the used parts arrive (January) |
+| 2 | **Measure FT-1's used parts as they arrive** (§6): the hurrySCAN 25's entrance face and bolt pattern, the LINOS lens's flange and thread, the laser head, the box's door return and studs, by hand against the drawings MK-09a and MK-10c are cut from; scan them when the S1 comes; confirm a Windows PC with an NVIDIA GPU | those parts have no CAD; MK-09a (scan-head flange plate, FT-1 state S1) and MK-10c (lens collar, state S2) are needed by FT-1's working days 4 and 5 ([plan](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/6b0224624a72948ff8afe2dd3e91acd4451666dc/desktop-lpbf/fast-track/fab/out/plan.md)), and the S1 comes in January | $0-2,500 | the person receiving FT-1's parts | on arrival, by hand; scans in January |
 | 3 | **Name the welder and the helium test for the vacuum weldments** (§5.2): ask LACO Technologies and BYU's PF Manufacturing Shop (108 CTB); settle the bin's grip fin | the module weldment is on the honing loop, the full machine's critical path; route_calcs' 2-5 day wait for a welder assumes one exists | quote needed | the full machine's lead | before the full machine's PO |
-| 4 | **Put the leak-test kit in the full machine's BOM** (§5.1): a capacitance gauge for the rate of rise, a helium detector rental for 2-3 days, helium and a spray gun | the BOM's 0-15 psia transmitter can't read the acceptance test, and the Pirani is an estimate | $2,000-3,000 | the full machine's lead | ordered with the full machine's PO; detector booked for its first leak test |
+| 4 | **Put the leak-test kit in the full machine's BOM** (§5.1): a capacitance gauge for the rate of rise, a helium detector rental for 2-3 days, helium and a spray gun | the BOM's 0-15 psia transmitter can't read the acceptance test, and the Pirani is an estimate | $1,500-3,000 | the full machine's lead | ordered with the full machine's PO; detector booked for its first leak test |
 | 5 | **Source the gasket sheet and the cutting method** (§4) | the FKM sheet for the 1.0 mm flat rings has no part number | about $500 | monitoring hardware | before phase 4 (monitoring) |
 | 6 | **Decide on a desktop CNC** (§3) | too late to speed FT-1's own pieces (FT-1 was chosen today); in time for half of FT-1T3's pieces, then the tensile bars and fixtures | $6,000-7,500 | Sterling | with FT-1's day-0 orders if it is to make FT-1T3's pieces; otherwise at FT-1T3's first bars |
 | 7 | **Design the closed-loop front-end board** (§2) | mode 3 is tried on FT-1 after its first coupons ([`closed-loop.md`](monitoring/closed-loop.md) §7) | about $2,000 | a student with circuit design, reviewed by someone who has laid out mixed-signal boards | start at FT-1's first coupons; done by phase 5 |
@@ -321,8 +322,10 @@ a side for clamps. It re-estimates the cutting from `dfm.json`'s removed volume 
   around working day 12-17, when one person in BYU's shop is most of the way to day 20.7: a few days saved at most
   (not modeled). Waiting for it is worse than starting without it, and a second person in BYU's shop (day 10.6) is the
   faster fix. FT-1T3's 22 pieces are different: they are made while FT-1 is commissioned (FT-1 README), after FT-1's
-  own pieces, and a Carvera can make 11 of them (50.2 of their expected 90 h). FT-1T3's first bars come 0.4-1.0 week
-  after FT-1's first coupons, so that is the most a Carvera could gain there (not modeled). FT-1's FreeCAD programs
+  own pieces, and a Carvera can make 11 of them (50.2 of their expected 90 h). PR 294's shop calendar has one person
+  finishing them on working day 39.7 at the expected hours and two people on day 20.1
+  ([`fab/out/plan.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/6b0224624a72948ff8afe2dd3e91acd4451666dc/desktop-lpbf/fast-track/fab/out/plan.md)), so they are where a mill cutting from week 3 or 4 still has work; how much it would
+  move FT-1T3's first bars was not modeled. FT-1's FreeCAD programs
   were written for a VMC's tool library; they need re-posting and smaller tools (the Carvera's collets stop at 1/4 in.
   or 6 mm).
 - **The tensile bars: the steady use.** Every FT-1T3 or B3 build gives three 104 × 13 × 8 mm AlSi10Mg blanks to
@@ -540,9 +543,9 @@ joints it added. Every step logs the pump-down to 1 mbar (expected about 1.4 min
 1. **Incoming weldments:** helium-test each weldment on the detector with blank flanges: the module body (after
    welding, and again after honing), the rod end, the KF stub plates, the plenums, the bin, the AE cartridge. Accept
    < 1e-9 mbar·L/s.
-2. **Sealing faces:** check flatness on a surface plate with the K12 test indicator
-   ([`tooling-bom.csv`](tooling-bom.csv)) and finish with a roughness comparator before assembly; reject scratches
-   across a sealing land.
+2. **Sealing faces:** check flatness with the K12 test indicator and finish with the K11 roughness comparator
+   ([`tooling-bom.csv`](tooling-bom.csv)) before assembly (the BOM has no surface plate; use a BYU shop's); reject
+   scratches across a sealing land.
 3. **The shell** (frame, floor plate, lid, door; blanks on every port): pump down; hold ≥ 1 h at ≤ 1 mbar; **rate of
    rise < 1e-3 mbar/min** over 10 min on the capacitance gauge. Then spray helium over every joint and over the frame's
    faces (plate porosity). Accept each elastomer joint < 1e-6.
@@ -567,7 +570,7 @@ O₂ held at a 2 L/min dwell against the CFD's 9-48 ppm estimate. FT-1V's cube, 
 machine's rate of rise.
 
 **Cost, item 5 together:** gauge $500-1,500, LACO's detector for 2-3 days or a week $600-900, helium and a gun about
-$600: **$2,000-3,000**, plus a welding and testing quote from LACO. **Time:** the helium tests about 2-3 days with a rented
+$600: $1,700-3,000, **about $1,500-3,000** to the nearest $500, plus a welding and testing quote from LACO. **Time:** the helium tests about 2-3 days with a rented
 detector; the sequence 1-2 weeks of phase 2. **Who:** the full machine's lead with one student; the welder for the
 weldments. **When:** the gauge with the full machine's PO; the detector booked for its first leak test, 7-12 weeks
 after the PO.
@@ -592,7 +595,7 @@ found. It needs a Windows PC with an NVIDIA GPU (at least an RTX 2060 6 GB; RTX 
 
 | Use | Good enough? | Why |
 |---|---|---|
-| **Envelopes and mounts of used parts before designing around them**: the laser module and its fiber head, the hurrySCAN 25 (aperture, mounting face, connectors), the LINOS lens's flange and thread envelope, the Saginaw box's door return and studs, the cube's face opening | **yes**, to about 0.05-0.1 mm | clearance holes (±0.2 mm) and envelopes; check the bolt circle with calipers too. Scan each on arrival, before MK-09a (scan-head plate) and MK-10c (lens collar) are cut in FT-1's first shop days |
+| **Envelopes and mounts of used parts before designing around them**: the laser module and its fiber head, the hurrySCAN 25 (aperture, mounting face, connectors), the LINOS lens's flange and thread envelope, the Saginaw box's door return and studs, the cube's face opening | **yes**, to about 0.05-0.1 mm | clearance holes (±0.2 mm) and envelopes; check the bolt circle with calipers too. Too late for FT-1's first pieces: MK-09a (scan-head plate) and MK-10c (lens collar) are cut by working days 4-5, before the S1 comes, so check their fits by hand on arrival and scan the parts afterward |
 | **As-built parts against CAD**: brackets, plates, the frame's outside, weldment distortion before machining, a plate's warp after a build | **yes**, as a color deviation map | 0.02 + 0.06 mm/m is 0.03-0.04 mm over a 300 mm frame; machined aluminum needs spray |
 | **Printed blanks and tensile-bar blanks**: warp, curl, recoater damage | **yes** | matte LPBF surfaces scan without spray |
 | **Sealing-face flatness** (0.025 mm over the 312 mm lid and frame) | **no** | the scanner's own error is larger than the tolerance; use a surface plate and a test indicator (K12) |
@@ -602,7 +605,8 @@ found. It needs a Windows PC with an NVIDIA GPU (at least an RTX 2060 6 GB; RTX 
 
 **Cost:** $0 for the scanner (bought); a PC if the lab has none with an NVIDIA GPU ($0-2,500; byu-vcl#285 costed
 one); scanning spray and markers (under $100). **Time:** 15-60 min a part to scan and 30-60 min to align and compare.
-**Who:** whoever receives the S1, and FT-1's builder for the used parts. **When:** January, as FT-1's used parts arrive.
+**Who:** whoever receives the S1, and FT-1's builder for the used parts. **When:** by hand as each used part arrives
+(FT-1's first week); scans from January.
 
 ## 7. Not covered
 
