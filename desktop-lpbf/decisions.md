@@ -54,14 +54,14 @@ since this run; [§ What the 2026-12-09 changes moved](#what-the-2026-12-09-chan
 | 1 | FT-1 (PR 294) is built first, with the used laser chain | PR 294's orders and its shop hours come first; README §5's phases 0 and 1 become FT-0 and FT-1, and the engraver route drops out (item 22). This machine's long-lead work keeps moving: its plates and sheet parts can go out to vendors meanwhile ([`outsourcing.md`](outsourcing.md)) | the go/no-go week (item 6) |
 | 2 | A used laser, tested inside its return window; IPG's quote kept open | the returnable YLR-400-SM listing ([`cost-scenarios.md`](cost-scenarios.md) §1) and its acceptance test: fire into a dump at 10–100 % on a power meter, read the status registers, inspect the fiber end, and ask IPG about back-reflection protection and stand-alone use, all inside 30 days. If it fails, return it and order from IPG | item 3 first: whether used equipment is allowed on the funds |
 | 4 | Ø50 first | the M50 module's parts first (cylinder, honed Ø50.8 bore, rod, heater stack) and its honing quote; the M reservoir; S25 and L75 later | which tensile specimen (if any), settled with whoever tests, before the module is machined |
-| 7 | The layer light outside, behind the back-wall (BW) window | the BW port in the frame's 4th-axis setup; the LED bar and its feedthrough come out of the chamber, so BOM E5's FA11643 feedthrough and M6's bar are not bought. **Drawn** | the light's own choice (below, in the changes section) |
-| 8 | The upper slot kept, with its own feed; the blower sized for 240 L/min | the blower's order (G4: 240 L/min at about 2.5–4 kPa, gas-tight; still no catalog part found); the upper slot through the back wall at z 110–114 and its plenum, in the frame's 4th-axis setup. **Drawn**: the slot (frame operation FR-14), its 316L plenum on four M4 screws and two dowels, a 1/2 in. riser from the inlet plenum's top at x −24 and a throttling valve with face-seal ends between the riser's two stubs, so it goes in sideways | a blower quote; a CFD re-run at z 110–114 (the CFD ran 114–118) |
+| 7 | The layer light outside, behind the back-wall (BW) window | the BW port in the frame's 4th-axis setup; the LED bar and its feedthrough come out of the chamber, so BOM E5's FA11643 feedthrough and M6's bar are not bought. **Drawn** | the LED, its diffuser and its driver, not chosen yet ([`monitoring-bom.csv`](monitoring-bom.csv) M3-02 prices them as an estimate; the heat sink, clamp and bracket are drawn) |
+| 8 | The upper slot kept, with its own feed; the blower sized for 240 L/min | the blower's order (G4: 240 L/min at about 2.5–4 kPa, gas-tight; still no catalog part found); the upper slot through the back wall at z 110–114 and its plenum, in the frame's 4th-axis setup. **Drawn**: the slot (frame operation FR-14; three windows with two ribs since the chamber FEA), its 316L plenum on four M4 screws and two dowels, a 1/2 in. riser from the inlet plenum's top at x −24 and a throttling valve with face-seal ends between the riser's two stubs, so it goes in sideways | a blower quote; the valve's choice. The CFD at z 110–114 and the chamber FEA are done, with two ribs across the slot (below) |
 | 12 | The gland plate with no screw in front of the rod end, accepted | the gland plates' drawings as they are | check the squeeze on the first module with a feeler gauge |
 | 13 | S25's handle fitted before the rod | S25's assembly order (operation A1). **Changed in `operations.py`** | – |
 | 14 | Monitoring stays open-loop, confirmed | the rule for the control software (README §3.8); the question to the export-control office ([`drafts/export-control-coaxial-sensors.md`](drafts/export-control-coaxial-sensors.md)) | send it before the coaxial sensors (T2, T4 steps 5–6) are ordered |
 | 15 | L4 buys both the shutter and the beam dump | L4 at $2,008–2,508 as it stands | a quote for a ≥ 500 W shutter (no catalog part found) |
 | 16 | Cut the ports with the frame; buy steps 0–6 in order; T5 stays out | the LW and BW ports in the frame's 4th-axis setup and the LP bore in the lid, and step 0's parts with the frame. **Drawn** in the default model: the ports, their windows and clamps, the LW purge tube and its lever, and a blank on the LP port | the purge fitting's part (an envelope today); steps 1–6 as each one's question comes up |
-| 17 | A robot moves the powder, not a person | the station in [`modules.md`](modules.md) §3.1, which replaces the twelve hand steps: an argon glovebox with a UR3e inside and a robot-operated heated antechamber, and the MiR250 with its UR12e outside, which carries the reservoirs and bins to and from the printer (those two jobs are the printer's, and pass). P2 stays as the hand fallback; the station is a new line, P3, at about $100,000–200,000 (an option, outside the printer's total) | its five checks (§3.1: the antechamber, EHS, drying, the yield per build, the arm in argon); the station's CAD cell and its robot jobs, which are not drawn yet |
+| 17 | A robot moves the powder, not a person | the station in [`modules.md`](modules.md) §3.1, which replaces the twelve hand steps: an argon glovebox with a UR3e inside and a robot-operated heated antechamber, and the MiR250 with its UR12e outside, which carries the reservoirs and bins to and from the printer (those two jobs are the printer's, and pass). P2 stays as the hand fallback; the station is a new line, P3, at about $100,000–200,000 (an option, outside the printer's total) | its five checks (§3.1: the antechamber, EHS, drying, the yield per build, the arm in argon); the UR3e's 26 grasps pass on a first layout (below), but the paths between them, the held parts against the fixtures and the UR12e at the antechamber wait for a CAD cell of the station and its jobs |
 | 18 | The sieve cut is 20–63 µm | the sieve stack (PR 175's, which cuts 20–63 µm); the spreading numbers re-run on it; a powder specification ([`powder-spec.md`](powder-spec.md)) | a measured PSD of our own powder |
 | 19 | Done: PR 331 merged into `main` (`e633e9f`), PR 302 closed | the collection cup's parts order (the atomizer's) | – |
 | 21 | Narration for the build animation | the script ([`build-sequence.md`](build-sequence.md#narration-script)); a later run records the voice and renders the video once, on this run's model | a voice and the render |
@@ -74,8 +74,94 @@ since this run; [§ What the 2026-12-09 changes moved](#what-the-2026-12-09-chan
 
 ### What the 2026-12-09 changes moved
 
-The model changes for items 7, 8, 13, 16 and 23 are being drawn and re-checked in the run that recorded these
-decisions; this section is filled in when the re-runs finish.
+**The model.** The default model (`cad/lpbf_low.py`, no flags) has 322 parts on M50, up from 292: 36 added, 6 removed, 7
+reshaped, the rest unchanged in shape and place (`analysis/audit/model_diff.py` on snapshots of 811d3c6 and of this run's
+model). With the monitoring instruments on it has 372 (was 365). What was added:
+
+- **Item 16:** the LW, BW and LP ports cut in the frame and the lid, with their windows, clamps, the LW purge (tube, fitting,
+  needle valve, stop bracket and lever) and the LP blank. The instruments behind them stay behind `monitoring=True`.
+- **Item 7:** the layer light behind the BW window: a white LED in the BW light's heat sink, split clamp and L bracket, with
+  an SM1 tube and a diffuser. The in-chamber LED bar and its feedthrough are gone.
+- **Item 8:** the upper slot (FR-14; later three windows with two ribs, below), its 316L plenum on four M4 screws and two dowels, the riser from the inlet plenum's top
+  with its throttling valve, and the blower relabeled for 240 L/min. The lid has 18 screws (the two at x ±20 sat over the
+  slot).
+- **Item 23:** the cam brackets with plain Ø4.5 holes and M4 × 50 screws up through each leg, heads on the foot (the
+  brackets gain 57 % in volume without their counterbores).
+- **Item 13:** S25's handle goes on before the rod (operation A1).
+
+**What the checks changed.** Seven things moved after the first drawing, each because a check found it:
+
+| What | First drawn | Now | Found by |
+|---|---|---|---|
+| The riser's x | 40 | 16, then −24 | exact interference (at x 40 it sat on an inlet-plenum screw's head); the hand run (A2.35: at x 16 the riser and its valve stood in the x 10 rail-hole plug screw's driver path) |
+| The valve's ends | compression | face-seal unions, the valve dropped in sideways | the hand run (A2.30): a compression end needs 20 mm of axial play, and two fixed stubs give none |
+| The BW window's corners | chamfered 2 mm | 3 mm | the hand run (A2.22): the window's corners stood 0.6 mm into the seat's R4 corners |
+| The layer light bracket's two M4 holes | z 69.25 | z 72.25 (the frame's tapped holes with them) | the machining re-run: an M4 socket head would have sat 1.15 mm into the bracket's arm; now it clears it by 1.9 mm |
+| The upper slot's outer step | ending at x ±50, with the exit | x ±50.5 | the machining re-run: the 1/8 in. end mill's shank passed 0.16 mm from the step's end walls |
+| The upper slot | one 100 mm window | three windows, leaving two ribs at x ±17, 5 mm wide through the 4 mm exit and 4 mm through the step | the chamber FEA (case 1, the lid's whole load on the top land): the ledge over the window took the frame's peak to 98.8 MPa, Goodman 1.5 against 2; with the ribs it is back to 54.4 MPa at the door opening's corner, where it was without the slot |
+| The station's layout (item 17) | the pot, grate and doser stacked | a grate over a transfer cup, poured into the doser by the arm | `analysis/robot/station_reach.py`: the stacked pot's top was out of the UR3e's reach |
+
+**The checks, in `machining.md`'s order.**
+
+- **Exact interference** (`analysis/interference.py`): on de783ac's model (riser at x −24, the valve and the window as now),
+  M50, S25 and L75, each with and without the monitoring hardware, and M50 with the brush cartridge, with and without: 6 static
+  states and 12 sweeps each, 0 interferences. On the model after two of the fixes below (the bracket's holes 3 mm higher and the slot's step 0.5 mm longer, after de783ac), M50 with and without the monitoring hardware, and with the brush cartridge with and without it: 0 again in every state and sweep. On the final model, with the slot's two ribs, M50 with and without the monitoring hardware: 0 again, 6 states and 12 sweeps each, and both results files differ only in their run times (the ribs are inside the back wall, where no part goes). S25 and L75 were not re-run on either; all three changes are in the frame, which the M50 runs cover.
+- **Hand operations** (`analysis/ops/run_ops.py`): M50 113 pass, 1 warn, 22 fail (was 105 / 1 / 22 at 811d3c6); with the
+  monitoring hardware 112 / 1 / 22 (was 107 / 1 / 22); the brush route 16 / 0 / 0 (was 14 / 0 / 0); S25 99 / 1 / 13 (was
+  75 / 1 / 13 on fewer steps). The fails are the same steps as at 811d3c6, renumbered by the new ones; the new steps (the LW purge fitting, the upper slot's
+  valve, the plug screws, the windows, the bin's cranks and grip) all pass. Re-run on the final model (the bracket's holes and the slot's step moved), M50 gives 113 / 1 / 22 again, step for step: the results file differs only in its run-time line.
+- **Assembly planner** (chapters C and F, the robots' build): run 17 on de783ac's model, chapters C and F (M and T are run 16's): 114 of 117 checked steps pass (112 of 116 in run 16) and 140 of 141 screws are driven (137 of 139). Every new robot step passes: the upper-slot plenum's O-ring, the plenum on its dowels and its four screws, and the cam brackets' M4 x 50 from below, now by the screwdriver 2.2 mm clear (the nutrunner touched the bracket in run 16). F18s passes now; F18, F35 and F39 fail as before. A person does four more steps: the port windows with the purge, the layer light, the valve and the LP port's blank ([`assembly.md`](assembly.md), round 12).
+- **Robot jobs** (`analysis/robot/ops.py`, the UR12e on the MiR250): 22 of 22 pass on M50, S25 and L75, and 14 of 14 on M50 with
+  the monitoring hardware. With the brush cartridge, its two jobs (the cartridge out, the chamber vacuum) pass as they did before (closest 2.0 and 3.0 mm). The riser and the BW window are behind the back wall, outside every job's path.
+- **Machining** ([`machining.md`](machining.md), 2026-12-09): 74 machined parts (was 68), 359.1 h with the 4th axis (was 331.0).
+  The back wall's program is rewritten so each feature has its own operation (one profile of every outline would have cut the
+  BW seat through the wall), with a new tool for the slot's 4 mm exit, a 1/8 in. long-length end mill (T15, now
+  `tooling-bom.csv` line A15). CAMotics: no rapid through stock, no gouge over 1 mm, in all eight setups. Holder check: no collision.
+  The frame re-run on the fixed model (the bracket holes, the slot's step): only the back wall's program changed, the
+  hours and setups did not move, T15's shank clears the stock by 0.58 mm (was 0.16), the holder check is still clear in
+  all eight setups, CAMotics shows no rapid through stock and no gouge, and the bracket's thinnest web is 3.15 mm (was
+  0.15).
+- **Gas-flow CFD** ([`gas-flow.md`](gas-flow.md) §0.8), item 8's other open check: the `fix` case at 200 + 40 L/min with the
+  upper slot where it is drawn, z 110–114 (the CFD had it at 114–118; the rest of its mesh is cell for cell round 6's). The
+  bed doesn't change (2.95 m/s at 3 mm over Ø75, CoV 6 %, 587 Pa). The sweep under the cover slide is weaker, 0.20 m/s
+  toward the door against 0.29, and still keeps it clean: 0.3 % and 0.9 % of the risen condensate reach its recess,
+  against 0.1 % and 0.2 % at the old height and 4.2 % and 16.3 % without the slot. Re-run with the two ribs (below): the
+  bed is the same (2.94 m/s, CoV 6 %, 586 Pa), the slide's sweep 0.22 m/s toward the door, 0.7 % and 1.2 % of the risen
+  condensate reach the recess (10 and 18 of 1,500), and the gas flowing back over the plate at z 30–120 goes from 9 % to
+  16 % (64 % with no slot). One coarse run each, so these are trends.
+- **Chamber FEA and the ledge over the upper slot** (`analysis/fea/fea.py` cases 1 and 1b; [`ledge_check.py`](analysis/fea/ledge_check.py)
+  reads the stresses in the wall above the slot back from the results). Over the slot the wall is 4.8–6 mm thick under the
+  lid's land and 2.2–3.35 mm under the O-ring's groove. With the slot as one 100 mm window, case 1, the check every frame change has
+  passed (the frame open at the top, full vacuum, the lid's whole load on the top land), failed: the frame's peak moved
+  from 54.1 MPa at the door opening's corner to 98.8 MPa at the slot's end, a yield factor of 2.8 but Goodman 1.5 against
+  2 (the ledge itself 91.3 MPa, [`ledge_check_no_ribs.json`](analysis/out/fea/ledge_check_no_ribs.json)). With the lid
+  bonded on (case 1b, the other bound) the ledge saw 21.4 MPa. A contact FEA would say where between the two the real lid
+  puts it; two ribs settle it either way, so the frame now cuts the slot as three windows, leaving ribs at x ±17, 5 mm
+  wide through the 4 mm exit and 4 mm through the step (`UPPER_SLOT` ribs and rib_w, operation FR-14). Re-run on that
+  model: case 1's peak is back at the door opening's corner, 54.4 MPa, yield 5.1, Goodman 2.7: pass, and the lid's land
+  sags 82.7 µm under the lid (174.6 µm with one window, 83.3 before the slot). The ledge sees 17.1 MPa in case 1 (6.7 MPa
+  in the web under the groove) and 21.2 MPa in case 1b (21.4 with one window: with the lid bonded on, the lid carries it
+  either way). Case 1b's peak, 32.9 MPa, is now at a window's end on the inner face (yield 8.4, Goodman 4.5: pass;
+  [`ledge_check.json`](analysis/out/fea/ledge_check.json), [`fea.md`](analysis/out/fea/fea.md)). The ribs take 40 of the slot's 400 mm² (the CFD above). The hand calculation
+  this replaces (`analysis/upper_slot_ledge.py`, about 257 MPa at the end radii if the ledge carried the lid's whole
+  share) treated the ledge as a 2D beam and overstated the 98.8 MPa about 2.6 times. Not run: a contact model of the lid
+  on its O-ring, which the ribs make unnecessary for the ledge.
+- **The machining chain for the ribs** ([`machining.md`](machining.md)): the frame-only chain again on the model with the ribs. Only the back wall's program changed (each window slotted and its exit profiled on its own); CAMotics shows no rapid through stock and no gouge over 1 mm; the holder check has no collision and T15's shank still clears the stock by 0.58 mm; hours and setups did not move (359.1 h); the frame is 1539.1 cm³ (was 1538.1).
+- **Drawings** ([`drawings/`](drawings/README.md)): regenerated on the final model, ribs and all: 165 part sheets (163 on 2026-12-06) and the six assembly sheets. New: the upper-slot plenum (a weldment, filed as bought until 76aa37e), and two made parts the set had missed because it drew only the M50 with the monitoring hardware and the brush cartridge: the LP blanking cap (the adapter boss takes its place there) and the recoater's blade holder (the brush cartridge's holder takes its place). `cad/drawings.py` now also builds the default M50 and draws what only it has. The BW LED's bracket, clamp and heat sink are the layer light's now; the LP window's retaining ring, an SM1-class threaded ring, is a bought part. Changed sheets: the frame (the ports, FR-14's three windows, the plenum's holes), the floor plate and the cam brackets (the M4 x 50 screws), the lid, and the inlet plenum (the riser's socket). The sheets' date was a constant left at 2026-12-06 (`TODAY` in `drawings.py` and `drawings_assembly.py`); it says 2026-12-09 now. No machinist or engineer has checked them.
+- **BOM:** $88,438 – $179,200 in 68 lines (was $88,256 – $177,860): G4 +$150–450 (the valve with face-seal ends), T4
+  −$263 / +$287 (the drawn layer light, $250–800 with its made parts, in place of the $513 bar), M6 −$20–60 and E5 −$108 at
+  the high end (the LED bar and its feedthrough out), FX +$11.17 (regenerated: 28 part numbers, 301 pieces), X1 +$304–760
+  (185.3 h, from the machining re-run), and P3 new at qty 0. `bom_reconcile.py`: everything agrees. The completeness audit
+  maps every new part to a line (318 parts in the default model, 368 with monitoring).
+
+**One thing the re-runs found that stays open.**
+
+- **The BW slot notches the back-left inside corner.** The obround through the back wall runs 0.94 mm past the left wall's
+  inner face, into the R10 corner. It has done so since PR 281 drew the port; the default model now has it. It is a small
+  pocket where powder can sit, behind the left liner. Moving the port 11 mm to the right would clear the corner, and would
+  move the light's line of sight with it, so it is left for whoever next touches the light (`monitoring/mechanics.md`).
+
+**Item 17's station, checked** (`analysis/robot/station_reach.py`, [report](analysis/out/robot/station_reach.md)): the UR3e reaches all 26 grasps of steps 4–15 in a first layout of the glovebox, with its links and gripper at least 5 mm from everything and every joint under 80 % of its torque maximum, nine of them with the grasp turned the way the part allows. The layout before it (the hopper under the grate, one reservoir nest) passed 16 of 25, which is why F3 is now a grate over a transfer cup and F7 has two nests. The heaviest load is the overflow bin coming off the tray, at 45 % of the elbow's maximum; the closest call is the bin held upside down over the drying pan, 7.1 mm. These are poses, not paths: the motions between them, the held parts against the fixtures and the UR12e at the antechamber are not checked yet ([`modules.md`](modules.md) §3.1).
 
 ## 1. Which machine is built first
 

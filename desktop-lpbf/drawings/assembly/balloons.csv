@@ -31,33 +31,33 @@ A1,76+,DLP-076 DLP-077,G1,,"Chamber legs (6061, 30 x 30; the right-hand one 28 x
 A1,78+,DLP-078 DLP-079,G1,,Door handle
 A1,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
 A1,82,DLP-082,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
-A1,94,DLP-094,H1,,"Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
-A1,98,DLP-098,L7,,"Window flange (6061, two FKM O-ring grooves)"
-A1,99,DLP-099,L7,,Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)
-A1,100,DLP-100,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
-A1,103,DLP-103,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
-A1,104,DLP-104,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
-A1,105+,DLP-105 DLP-106 DLP-107,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A1,111,DLP-111,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
-A1,118,DLP-118,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
-A1,122,DLP-122,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
-A1,126,DLP-126,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
-A1,131,DLP-131,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
-A1,135+,DLP-135 DLP-136 DLP-137,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A1,138+,DLP-138 DLP-139 DLP-140,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A1,143,DLP-143,R1,HOPPER,"Reservoir M (97 cm3, 304 SS wedge hopper, 70 mm outlet for the M50 module; same 30 x 112 mm dock plate for every size)"
-A1,144,DLP-144,R1,,Reservoir M lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
-A1,145,DLP-145,R1,,"Reservoir M pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)"
-A1,149+,DLP-149 DLP-150,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
-A1,151,DLP-151,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
-A1,152,DLP-152,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
-A1,155,DLP-155,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A1,95,DLP-095,H1,,"Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
+A1,99,DLP-099,L7,,"Window flange (6061, two FKM O-ring grooves)"
+A1,100,DLP-100,L7,,Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)
+A1,102,DLP-102,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
+A1,105,DLP-105,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
+A1,106,DLP-106,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
+A1,107+,DLP-107 DLP-108 DLP-109,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A1,113,DLP-113,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
+A1,120,DLP-120,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
+A1,127,DLP-127,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
+A1,132,DLP-132,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
+A1,134,DLP-134,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
+A1,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A1,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A1,145,DLP-145,R1,HOPPER,"Reservoir M (97 cm3, 304 SS wedge hopper, 70 mm outlet for the M50 module; same 30 x 112 mm dock plate for every size)"
+A1,146,DLP-146,R1,,Reservoir M lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
+A1,147,DLP-147,R1,,"Reservoir M pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)"
+A1,151+,DLP-151 DLP-152,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
+A1,153,DLP-153,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
+A1,154,DLP-154,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
+A1,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
 A1,B1,,C3,,"DIN-rail drawer: 24 V supply, safety relay, ClearCore, Pi 5 (4U: the safety controller stands 129 mm off its rail)"
 A1,B2,,E1,,"Power box PB1: main disconnect Q0, branch breakers Q1-Q4, KM0-KM2, K1/K2, SSR and the DC supplies (16 x 12 x 6 in steel NEMA 12 wall-mount enclosure, McMaster 7812K class (envelope from the nominal size))"
 A1,B3,,S9,,"19 in. rack frame (12U, 580 mm tall)"
 A1,B4,,S9,,Rack side panels (vented)
 A1,B5,,L1,,"Fiber laser source, 500 W single-mode, IPG YLR-500-U3-SM-AC (4U)"
-A1,B6,,G4,BLOWER,"Sealed side-channel blower (gas-tight, ~100 L/min)"
+A1,B6,,G4,BLOWER,"Sealed side-channel blower (gas-tight, 240 L/min at 2.5-4 kPa: the bed slot, the upper slot and the slide purge; not chosen: envelope)"
 A1,B7,,G2,PUMP,"Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)"
 A1,B8,,C1,,Scan + laser controller PC (2U)
 A1,B9,,C6,,"UPS (Eaton 5PX1500RTG2, 2U)"
@@ -118,26 +118,27 @@ A2,68,DLP-068,F4,,"Base plate, process module (MIC-6, 15 mm)"
 A2,76+,DLP-076 DLP-077,G1,,"Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)"
 A2,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
 A2,82,DLP-082,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
-A2,83,DLP-083,G7,,"Vacuum port adapter plate (304, 8 mm, FKM face O-ring)"
-A2,102,DLP-102,M0-15,,"LW cover-slide clip (0.5 mm 316, folded sheet on the left liner; Ø27 opening)"
-A2,105+,DLP-105 DLP-106 DLP-107,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A2,108+,DLP-108 DLP-109 DLP-110,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A2,111,DLP-111,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
-A2,112,DLP-112,M1,,Recoater carriage block (6061)
-A2,114,DLP-114,M1,,"Recoater floating bearing housing (blind cap, FKM face O-ring)"
-A2,115,DLP-115,M1,,Recoater motor bracket
-A2,116,DLP-116,M1,,Recoater motor standoff
-A2,120,DLP-120,M4,,Dose chute (316L)
-A2,128,DLP-128,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
-A2,129,DLP-129,M7-05d,,"BW LED bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)"
-A2,131,DLP-131,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
-A2,135+,DLP-135 DLP-136 DLP-137,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A2,138+,DLP-138 DLP-139 DLP-140,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A2,149+,DLP-149 DLP-150,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
-A2,151,DLP-151,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
-A2,153,DLP-153,RA5,,"Blade-cartridge grip fin (6061, 4 mm, on the holder's front end)"
-A2,154,DLP-154,RA6,,"Liner pull tab, left (316L, 2 mm hanger: a web from the left side liner in to a grip plate 44 mm off it, inside the door opening's width; spot-welded)"
-A2,155,DLP-155,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A2,83,DLP-083,G4,,"Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)"
+A2,84,DLP-084,G7,,"Vacuum port adapter plate (304, 8 mm, FKM face O-ring)"
+A2,104,DLP-104,M0-15,,"LW cover-slide clip (0.5 mm 316, folded sheet on the left liner; Ø27 opening)"
+A2,107+,DLP-107 DLP-108 DLP-109,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A2,110+,DLP-110 DLP-111 DLP-112,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A2,113,DLP-113,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
+A2,114,DLP-114,M1,,Recoater carriage block (6061)
+A2,116,DLP-116,M1,,"Recoater floating bearing housing (blind cap, FKM face O-ring)"
+A2,117,DLP-117,M1,,Recoater motor bracket
+A2,118,DLP-118,M1,,Recoater motor standoff
+A2,122,DLP-122,M7-05d,,"BW LED bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)"
+A2,124,DLP-124,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
+A2,125,DLP-125,M4,,Dose chute (316L)
+A2,134,DLP-134,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
+A2,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A2,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A2,151+,DLP-151 DLP-152,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
+A2,153,DLP-153,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
+A2,155,DLP-155,RA5,,"Blade-cartridge grip fin (6061, 4 mm, on the holder's front end)"
+A2,156,DLP-156,RA6,,"Liner pull tab, left (316L, 2 mm hanger: a web from the left side liner in to a grip plate 44 mm off it, inside the door opening's width; spot-welded)"
+A2,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
 A2,B13,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
 A2,B15,,M4-02,,"AE preamplifier (MISTRAS 2/4/6 class, 40 dB; envelope 110 x 60 x 30) on the process base plate"
 A2,B17,,G1,1807A61,"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)"
@@ -159,7 +160,7 @@ A2,B48,,M0-08,,"LW purge needle valve (1/8 in. tube, 316, metering; envelope), o
 A2,B49,,G7,,Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)
 A2,B50,,G1,1151A87,"Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)"
 A2,B51,,M1,Ferrotec SFL-006-NN,Recoater fixed bearing: magnetic-fluid rotary feedthrough Ferrotec SFL-006-NN on the left wall (Ferrotec SFL-006-NN; FKM face O-ring)
-A2,B52,,M6,,"Layer-light LED bar (on the lid's underside, along the right wall)"
+A2,B52,,M1,4566N101,"Recoater ball screw (M12, 10 mm lead)"
 A3,1,DLP-001,M4,,"Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)"
 A3,2+,DLP-002 DLP-003 DLP-004 DLP-005,M4,,"Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)"
 A3,6,DLP-006,M4,,"Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped Ø5 bore under the right shaft)"
@@ -195,28 +196,28 @@ A3,75,DLP-075,F5,,"f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bol
 A3,78+,DLP-078 DLP-079,G1,,Door handle
 A3,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
 A3,82,DLP-082,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
-A3,83,DLP-083,G7,,"Vacuum port adapter plate (304, 8 mm, FKM face O-ring)"
-A3,94,DLP-094,H1,,"Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
-A3,105+,DLP-105 DLP-106 DLP-107,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A3,108+,DLP-108 DLP-109 DLP-110,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A3,111,DLP-111,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
-A3,114,DLP-114,M1,,"Recoater floating bearing housing (blind cap, FKM face O-ring)"
-A3,115,DLP-115,M1,,Recoater motor bracket
-A3,116,DLP-116,M1,,Recoater motor standoff
-A3,117,DLP-117,M3,,Z bracket + fold-back belt housing (2:1)
-A3,118,DLP-118,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
-A3,121,DLP-121,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
-A3,122,DLP-122,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
-A3,126,DLP-126,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
-A3,127,DLP-127,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
-A3,131,DLP-131,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
-A3,135+,DLP-135 DLP-136 DLP-137,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A3,138+,DLP-138 DLP-139 DLP-140,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A3,143,DLP-143,R1,HOPPER,"Reservoir M (97 cm3, 304 SS wedge hopper, 70 mm outlet for the M50 module; same 30 x 112 mm dock plate for every size)"
-A3,149+,DLP-149 DLP-150,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
-A3,151,DLP-151,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
-A3,152,DLP-152,RA4,,"Drawer latch wing head, right (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
-A3,155,DLP-155,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A3,84,DLP-084,G7,,"Vacuum port adapter plate (304, 8 mm, FKM face O-ring)"
+A3,95,DLP-095,H1,,"Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
+A3,107+,DLP-107 DLP-108 DLP-109,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A3,110+,DLP-110 DLP-111 DLP-112,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A3,113,DLP-113,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
+A3,116,DLP-116,M1,,"Recoater floating bearing housing (blind cap, FKM face O-ring)"
+A3,117,DLP-117,M1,,Recoater motor bracket
+A3,118,DLP-118,M1,,Recoater motor standoff
+A3,119,DLP-119,M3,,Z bracket + fold-back belt housing (2:1)
+A3,120,DLP-120,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
+A3,126,DLP-126,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
+A3,127,DLP-127,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
+A3,132,DLP-132,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
+A3,133,DLP-133,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
+A3,134,DLP-134,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
+A3,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A3,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A3,145,DLP-145,R1,HOPPER,"Reservoir M (97 cm3, 304 SS wedge hopper, 70 mm outlet for the M50 module; same 30 x 112 mm dock plate for every size)"
+A3,151+,DLP-151 DLP-152,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
+A3,153,DLP-153,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
+A3,154,DLP-154,RA4,,"Drawer latch wing head, right (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
+A3,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
 A3,B11,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
 A3,B13,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
 A3,B15,,M4-02,,"AE preamplifier (MISTRAS 2/4/6 class, 40 dB; envelope 110 x 60 x 30) on the process base plate"
@@ -264,27 +265,28 @@ A4,74,DLP-074,F5,,"Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end 
 A4,76+,DLP-076 DLP-077,G1,,"Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)"
 A4,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
 A4,81,DLP-081,G4,,"Cross-flow inlet plenum + nozzle (316L, bolted flange)"
-A4,101,DLP-101,M0-14,,"BW window clamp frame (6061, 3/16 in. plate, 3 x M4; trimmed to the wall's flat face and bottom edge)"
-A4,103,DLP-103,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
-A4,104,DLP-104,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
-A4,105+,DLP-105 DLP-106 DLP-107,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A4,108+,DLP-108 DLP-109 DLP-110,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A4,111,DLP-111,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
-A4,115,DLP-115,M1,,Recoater motor bracket
-A4,116,DLP-116,M1,,Recoater motor standoff
-A4,117,DLP-117,M3,,Z bracket + fold-back belt housing (2:1)
-A4,118,DLP-118,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
-A4,128,DLP-128,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
-A4,129,DLP-129,M7-05d,,"BW LED bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)"
-A4,130,DLP-130,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
-A4,135+,DLP-135 DLP-136 DLP-137,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A4,138+,DLP-138 DLP-139 DLP-140,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A4,155,DLP-155,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A4,83,DLP-083,G4,,"Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)"
+A4,103,DLP-103,M0-14,,"BW window clamp frame (6061, 3/16 in. plate, 3 x M4; trimmed to the wall's flat face and bottom edge)"
+A4,105,DLP-105,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
+A4,106,DLP-106,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
+A4,107+,DLP-107 DLP-108 DLP-109,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A4,110+,DLP-110 DLP-111 DLP-112,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A4,113,DLP-113,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
+A4,117,DLP-117,M1,,Recoater motor bracket
+A4,118,DLP-118,M1,,Recoater motor standoff
+A4,119,DLP-119,M3,,Z bracket + fold-back belt housing (2:1)
+A4,120,DLP-120,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
+A4,122,DLP-122,M7-05d,,"BW LED bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)"
+A4,123,DLP-123,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
+A4,124,DLP-124,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
+A4,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A4,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A4,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
 A4,B1,,C3,,"DIN-rail drawer: 24 V supply, safety relay, ClearCore, Pi 5 (4U: the safety controller stands 129 mm off its rail)"
 A4,B3,,S9,,"19 in. rack frame (12U, 580 mm tall)"
 A4,B4,,S9,,Rack side panels (vented)
 A4,B5,,L1,,"Fiber laser source, 500 W single-mode, IPG YLR-500-U3-SM-AC (4U)"
-A4,B6,,G4,BLOWER,"Sealed side-channel blower (gas-tight, ~100 L/min)"
+A4,B6,,G4,BLOWER,"Sealed side-channel blower (gas-tight, 240 L/min at 2.5-4 kPa: the bed slot, the upper slot and the slide purge; not chosen: envelope)"
 A4,B7,,G2,PUMP,"Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)"
 A4,B8,,C1,,Scan + laser controller PC (2U)
 A4,B9,,C6,,"UPS (Eaton 5PX1500RTG2, 2U)"
@@ -359,30 +361,30 @@ A5,75,DLP-075,F5,,"f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bol
 A5,78+,DLP-078 DLP-079,G1,,Door handle
 A5,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
 A5,82,DLP-082,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
-A5,95,DLP-095,H1,,"Rod end S25: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
-A5,100,DLP-100,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
-A5,103,DLP-103,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
-A5,104,DLP-104,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
-A5,108+,DLP-108 DLP-109 DLP-110,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A5,113,DLP-113,M1,,"Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rings both sides)"
-A5,115,DLP-115,M1,,Recoater motor bracket
-A5,117,DLP-117,M3,,Z bracket + fold-back belt housing (2:1)
-A5,118,DLP-118,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
-A5,121,DLP-121,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
-A5,122,DLP-122,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
-A5,126,DLP-126,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
-A5,127,DLP-127,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
-A5,128,DLP-128,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
-A5,130,DLP-130,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
-A5,131,DLP-131,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
-A5,135+,DLP-135 DLP-136 DLP-137,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A5,138+,DLP-138 DLP-139 DLP-140,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A5,147,DLP-147,R1,,Reservoir S lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
-A5,148,DLP-148,R1,,"Reservoir S pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)"
-A5,149+,DLP-149 DLP-150,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
-A5,151,DLP-151,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
-A5,152,DLP-152,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
-A5,155,DLP-155,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A5,96,DLP-096,H1,,"Rod end S25: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
+A5,102,DLP-102,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
+A5,105,DLP-105,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
+A5,106,DLP-106,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
+A5,110+,DLP-110 DLP-111 DLP-112,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A5,115,DLP-115,M1,,"Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rings both sides)"
+A5,117,DLP-117,M1,,Recoater motor bracket
+A5,119,DLP-119,M3,,Z bracket + fold-back belt housing (2:1)
+A5,120,DLP-120,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
+A5,123,DLP-123,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
+A5,124,DLP-124,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
+A5,126,DLP-126,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
+A5,127,DLP-127,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
+A5,132,DLP-132,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
+A5,133,DLP-133,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
+A5,134,DLP-134,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
+A5,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A5,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A5,149,DLP-149,R1,,Reservoir S lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
+A5,150,DLP-150,R1,,"Reservoir S pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)"
+A5,151+,DLP-151 DLP-152,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
+A5,153,DLP-153,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
+A5,154,DLP-154,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
+A5,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
 A5,B11,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
 A5,B13,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
 A5,B15,,M4-02,,"AE preamplifier (MISTRAS 2/4/6 class, 40 dB; envelope 110 x 60 x 30) on the process base plate"
@@ -448,29 +450,29 @@ A6,75,DLP-075,F5,,"f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bol
 A6,78+,DLP-078 DLP-079,G1,,Door handle
 A6,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
 A6,82,DLP-082,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
-A6,94,DLP-094,H1,,"Rod end L75: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
-A6,100,DLP-100,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
-A6,103,DLP-103,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
-A6,104,DLP-104,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
-A6,108+,DLP-108 DLP-109 DLP-110,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A6,113,DLP-113,M1,,"Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rings both sides)"
-A6,115,DLP-115,M1,,Recoater motor bracket
-A6,117,DLP-117,M3,,Z bracket + fold-back belt housing (2:1)
-A6,118,DLP-118,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
-A6,121,DLP-121,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
-A6,122,DLP-122,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
-A6,126,DLP-126,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
-A6,127,DLP-127,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
-A6,128,DLP-128,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
-A6,130,DLP-130,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
-A6,131,DLP-131,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
-A6,135+,DLP-135 DLP-136 DLP-137,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A6,138+,DLP-138 DLP-139 DLP-140,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A6,141,DLP-141,R1,,Reservoir L lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
-A6,149+,DLP-149 DLP-150,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
-A6,151,DLP-151,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
-A6,152,DLP-152,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
-A6,155,DLP-155,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A6,95,DLP-095,H1,,"Rod end L75: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
+A6,102,DLP-102,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
+A6,105,DLP-105,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
+A6,106,DLP-106,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
+A6,110+,DLP-110 DLP-111 DLP-112,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A6,115,DLP-115,M1,,"Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rings both sides)"
+A6,117,DLP-117,M1,,Recoater motor bracket
+A6,119,DLP-119,M3,,Z bracket + fold-back belt housing (2:1)
+A6,120,DLP-120,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
+A6,123,DLP-123,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
+A6,124,DLP-124,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
+A6,126,DLP-126,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
+A6,127,DLP-127,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
+A6,132,DLP-132,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
+A6,133,DLP-133,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
+A6,134,DLP-134,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
+A6,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A6,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A6,143,DLP-143,R1,,Reservoir L lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
+A6,151+,DLP-151 DLP-152,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
+A6,153,DLP-153,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
+A6,154,DLP-154,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
+A6,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
 A6,B11,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
 A6,B13,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
 A6,B15,,M4-02,,"AE preamplifier (MISTRAS 2/4/6 class, 40 dB; envelope 110 x 60 x 30) on the process base plate"

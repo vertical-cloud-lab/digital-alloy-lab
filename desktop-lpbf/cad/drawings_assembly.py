@@ -37,7 +37,7 @@ from drawings import us  # noqa: E402
 
 SHEET_W, SHEET_H, BORDER, COL_X, TB_H = 431.8, 279.4, 8.0, 280.0, 50.0
 PX_MM = 8.0                                         # render resolution on the sheet
-TODAY = "2026-12-06"
+TODAY = "2026-12-09"                              # as cad/drawings.py
 MIN_PX_MADE, MIN_PX_BOUGHT = 60, 900                # visible pixels a part needs before it gets a balloon
 MAX_BALLOONS = 92
 

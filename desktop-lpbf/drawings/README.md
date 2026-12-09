@@ -2,8 +2,10 @@
 
 One sheet per made part of the low-profile desktop LPBF, generated from the CadQuery model by
 [`cad/drawings.py`](../cad/drawings.py), plus assembly sheets with balloons from
-[`cad/drawings_assembly.py`](../cad/drawings_assembly.py) (issue #260, PR #266). There are 163 part sheets: the M50 machine with
-the monitoring hardware and the brush cartridge has 132, and the S25 and L75 modules' and reservoirs' own parts add 13 and 18. **No machinist or engineer has checked them.** Every sheet
+[`cad/drawings_assembly.py`](../cad/drawings_assembly.py) (issue #260, PR #266). There are 165 part sheets (2026-12-09): the M50
+machine with the monitoring hardware and the brush cartridge has 132, the S25 and L75 modules' and reservoirs' own parts add 13
+and 18, and the default M50 adds the 2 made parts only it has: the blade holder (the brush cartridge takes its place in the
+first build) and the LP blanking cap (the LP adapter boss takes its place). Until 2026-12-09 those two had no sheet. **No machinist or engineer has checked them.** Every sheet
 says so in red in its title block. Check each dimension against the model before you cut anything.
 
 | File | What it is |

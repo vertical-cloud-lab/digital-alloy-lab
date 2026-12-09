@@ -71,7 +71,7 @@ SHEET_W, SHEET_H = 431.8, 279.4                   # ANSI B landscape, mm
 BORDER = 8.0
 COL_X = 280.0                                     # right column (tables, notes, title block) starts here
 TB_H = 66.0                                       # title block height
-TODAY = "2026-12-06"
+TODAY = "2026-12-09"                              # the date the set is generated: set it when re-running
 
 # -------------------------------------------------------------------------------------------------- what counts as made
 EXTRA = {  # name key -> process, for made parts that inventory.kind() files as bought
