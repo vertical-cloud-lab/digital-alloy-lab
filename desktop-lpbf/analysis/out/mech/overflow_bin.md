@@ -23,20 +23,22 @@ The bin holds 260 cm³ to the brim; 221 cm³ counted as usable (85 %: a 20 mm sl
 | S25 (Ø25.4) | S, 38 cm³ | 41.4 mm | 6.1 cm³ | 16 cm³ (22 g) | 7 % | 545 mm | 257 mm |
 | M50 (Ø50.8) | M, 97 cm³ | 26.5 mm | 24.3 cm³ | 43 cm³ (57 g) | 19 % | 136 mm | 64 mm |
 | L75 (Ø76.2) | L, 233 cm³ | 28.4 mm | 54.7 cm³ | 103 cm³ (139 g) | 47 % | 61 mm | 29 mm |
+| M50C (Ø50.8) | M, 97 cm³ | 26.5 mm | 24.3 cm³ | 43 cm³ (57 g) | 19 % | 136 mm | 64 mm |
+| B3 (112.52 × 51.4) | L, 233 cm³ | 22.4 mm | 69.1 cm³ | 92 cm³ (124 g) | 42 % | 48 mm | 23 mm |
 
-Dose model: `requirements_budgets.py` (30 µm layers, dose factor 1.8, 50 % packing in the bed and in the bin). A build is limited to the 40 mm stroke or to what one reservoir feeds, whichever is less.
+Dose model: `requirements_budgets.py` (30 µm layers, dose factor 1.8, 50 % packing in the bed and in the bin). A build is limited to the module's stroke (S25 40 mm, M50 40 mm, L75 40 mm, M50C 110 mm, B3 20 mm) or to what one reservoir feeds, whichever is less.
 
 ## 3. The face seal
 
-Ring 2-047 (1.78 mm FKM), 367 mm long on its center line. Lindley's load, as `analysis/seals/seals.py`:
+Ring 2-047 (1.78 mm FKM), 368 mm long on its center line. Lindley's load, as `analysis/seals/seals.py`:
 
 | Flange short of the floor | Squeeze | 70 Shore A | 75 Shore A | 80 Shore A |
 |---|---|---|---|---|
-| 0.05 mm | 23.0 % | 525 N (1.43 N/mm) | 670 N (1.83 N/mm) | 889 N (2.42 N/mm) |
-| 0.10 mm | 20.2 % | 422 N (1.15 N/mm) | 539 N (1.47 N/mm) | 715 N (1.95 N/mm) |
-| 0.15 mm | 17.4 % | 332 N (0.91 N/mm) | 425 N (1.16 N/mm) | 563 N (1.54 N/mm) |
+| 0.05 mm | 23.0 % | 526 N (1.43 N/mm) | 672 N (1.83 N/mm) | 891 N (2.42 N/mm) |
+| 0.10 mm | 20.2 % | 423 N (1.15 N/mm) | 540 N (1.47 N/mm) | 717 N (1.95 N/mm) |
+| 0.15 mm | 17.4 % | 333 N (0.91 N/mm) | 426 N (1.16 N/mm) | 564 N (1.54 N/mm) |
 
-Nominal 539 N, range 332 to 889 N, shared by four lobes. With the chamber pumped down the atmosphere pushes the bin up with 502 N over the 49.5 cm² inside the ring, about what the ring itself takes, so the lobes are then nearly unloaded; each 20 mbar of chamber overpressure pushes the bin down with 9.9 N, which the lobes carry on top of the ring's load.
+Nominal 540 N, range 333 to 891 N, shared by four lobes. With the chamber pumped down the atmosphere pushes the bin up with 507 N over the 50.1 cm² inside the ring, about what the ring itself takes, so the lobes are then nearly unloaded; each 20 mbar of chamber overpressure pushes the bin down with 10.0 N, which the lobes carry on top of the ring's load.
 
 ## 4. The cam
 
@@ -44,11 +46,11 @@ Lobes Ø10, 1.5 mm off center, on Ø5 shafts: half a turn lifts the rails 3 mm. 
 
 | Case | Seal load | Per lobe | Peak torque per shaft | At | Force at the crank's grip (15 mm arm) | Friction torque at the top | Holds itself within | Shaft torsion | Shaft bending at a lobe | Lobe on rail (Hertz) |
 |---|---|---|---|---|---|---|---|---|---|---|
-| lowest | 332 N | 85 N | 0.15 N·m | 169° | 10 N | 0.13 N·m | ±30° | 6 MPa | 42 MPa | 270 MPa |
-| nominal | 539 N | 137 N | 0.44 N·m | 172° | 29 N | 0.41 N·m | ±90° | 18 MPa | 67 MPa | 342 MPa |
-| highest | 889 N | 224 N | 1.05 N·m | 174° | 70 N | 1.01 N·m | ±90° | 43 MPa | 110 MPa | 437 MPa |
+| lowest | 333 N | 85 N | 0.15 N·m | 169° | 10 N | 0.13 N·m | ±30° | 6 MPa | 42 MPa | 270 MPa |
+| nominal | 540 N | 137 N | 0.44 N·m | 172° | 29 N | 0.41 N·m | ±90° | 18 MPa | 67 MPa | 342 MPa |
+| highest | 891 N | 225 N | 1.05 N·m | 174° | 70 N | 1.01 N·m | ±90° | 43 MPa | 110 MPa | 438 MPa |
 
-Cases: lowest = softest ring, least squeeze, friction 0.1; highest = hardest ring, most squeeze, friction 0.3. Yield: 17-4 PH H1025 shafts and lobes 1000 MPa, Nitronic 60 rail 345 MPa (annealed 316L: 170 MPa). A line contact first yields below the surface at a peak pressure of about 1.67 x yield (Tresca): 576 MPa for Nitronic 60, 284 MPa for annealed 316L. The lobes press on the rails with 270 to 437 MPa (342 nominal), so rails of the bin's own 316L would dent; the model's rails are Nitronic 60 flats welded on, which also do not gall on the lobes and shafts they slide on. A Ø10 lobe leaves a 1.0 mm wall on its thin side (the first drawing's Ø8 left none).
+Cases: lowest = softest ring, least squeeze, friction 0.1; highest = hardest ring, most squeeze, friction 0.3. Yield: 17-4 PH H1025 shafts and lobes 1000 MPa, Nitronic 60 rail 345 MPa (annealed 316L: 170 MPa). A line contact first yields below the surface at a peak pressure of about 1.67 x yield (Tresca): 576 MPa for Nitronic 60, 284 MPa for annealed 316L. The lobes press on the rails with 270 to 438 MPa (342 nominal), so rails of the bin's own 316L would dent; the model's rails are Nitronic 60 flats welded on, which also do not gall on the lobes and shafts they slide on. A Ø10 lobe leaves a 1.0 mm wall on its thin side (the first drawing's Ø8 left none).
 
 ### The crank's side load
 
@@ -56,17 +58,17 @@ The force at a crank's grip is a side load on its shaft's front end. The right s
 
 | Case | Force at the grip | Right: stress | Right: safety on yield | Right: deflection | Left: stress | Left: safety on yield | Left: deflection |
 |---|---|---|---|---|---|---|---|
-| lowest | 10 N | 38 MPa | 26.3 | 0.05 mm | 56 MPa | 18.0 | 0.16 mm |
-| nominal | 29 N | 109 MPa | 9.2 | 0.13 mm | 159 MPa | 6.3 | 0.44 mm |
+| lowest | 10 N | 38 MPa | 26.2 | 0.05 mm | 56 MPa | 18.0 | 0.16 mm |
+| nominal | 29 N | 109 MPa | 9.2 | 0.13 mm | 159 MPa | 6.3 | 0.45 mm |
 | highest | 70 N | 259 MPa | 3.9 | 0.32 mm | 378 MPa | 2.6 | 1.06 mm |
 
 A 303 shaft (yield 240 MPa), as first drawn with L-handles, would not carry the highest case on the left; hence 17-4 PH H1025, which also takes the weld of the crank's arm (aged after welding). The deflections are what the gripper has to follow: its path is a circle about the shaft's nominal axis, so it needs that much compliance or force control (`robot-ops.md`).
 
 ## 5. Sliding out
 
-Released, the rails lie on the four lobes' low sides, 1 mm above the shafts. The rails' back ends leave the back lobes after 9 mm and drop that 1 mm onto the shafts. The bin's center of mass is at y -17 empty and y -12 full, and the front lobes' front edge is at y -66: the bin rests there by itself for the first 49 mm (empty) to 54 mm (full) of its travel. Beyond that whoever holds the grip block carries it (the shafts, which run on to y -113 and y -152, are 1 mm under the rails), and the rails' back ends pass the front lobes at 144 mm. Sliding a full bin takes 0.9 to 2.6 N.
+Released, the rails lie on the four lobes' low sides, 1 mm above the shafts. The rails' back ends leave the back lobes after 9 mm and drop that 1 mm onto the shafts. The bin's center of mass is at y -14 empty and y -10 full, and the front lobes' front edge is at y -66: the bin rests there by itself for the first 52 mm (empty) to 56 mm (full) of its travel. Beyond that whoever holds the grip block carries it (the shafts, which run on to y -113 and y -152, are 1 mm under the rails), and the rails' back ends pass the front lobes at 144 mm. Sliding a full bin takes 0.9 to 2.6 N.
 
-Mass: bin 0.49 kg, grip fin 0.11 kg, powder when full 0.3 kg: 0.9 kg.
+Mass: bin 0.49 kg, grip fin 0.08 kg, powder when full 0.3 kg: 0.87 kg.
 
 ## 6. What replaces each assumption
 

@@ -31,6 +31,8 @@
    {
     "module": "S25",
     "bore_mm": 25.4,
+    "bore_label": "\u00d825.4",
+    "stroke_mm": 40.0,
     "reservoir": "S",
     "reservoir_cm3": 38.0,
     "build_mm_per_reservoir": 41.4,
@@ -44,6 +46,8 @@
    {
     "module": "M50",
     "bore_mm": 50.8,
+    "bore_label": "\u00d850.8",
+    "stroke_mm": 40.0,
     "reservoir": "M",
     "reservoir_cm3": 97.0,
     "build_mm_per_reservoir": 26.5,
@@ -57,6 +61,8 @@
    {
     "module": "L75",
     "bore_mm": 76.2,
+    "bore_label": "\u00d876.2",
+    "stroke_mm": 40.0,
     "reservoir": "L",
     "reservoir_cm3": 233.0,
     "build_mm_per_reservoir": 28.4,
@@ -66,91 +72,121 @@
     "bin_fill": 0.47,
     "build_mm_to_fill_bin": 61.0,
     "build_mm_to_fill_jar": 29.0
+   },
+   {
+    "module": "M50C",
+    "bore_mm": 50.8,
+    "bore_label": "\u00d850.8",
+    "stroke_mm": 110.0,
+    "reservoir": "M",
+    "reservoir_cm3": 97.0,
+    "build_mm_per_reservoir": 26.5,
+    "overflow_cm3_per_15mm": 24.3,
+    "overflow_cm3_one_reservoir": 43.0,
+    "overflow_g_one_reservoir": 57.0,
+    "bin_fill": 0.19,
+    "build_mm_to_fill_bin": 136.0,
+    "build_mm_to_fill_jar": 64.0
+   },
+   {
+    "module": "B3",
+    "bore_mm": 51.4,
+    "bore_label": "112.52 \u00d7 51.4",
+    "stroke_mm": 20.0,
+    "reservoir": "L",
+    "reservoir_cm3": 233.0,
+    "build_mm_per_reservoir": 22.4,
+    "overflow_cm3_per_15mm": 69.1,
+    "overflow_cm3_one_reservoir": 92.0,
+    "overflow_g_one_reservoir": 124.0,
+    "bin_fill": 0.42,
+    "build_mm_to_fill_bin": 48.0,
+    "build_mm_to_fill_jar": 23.0
    }
   ]
  },
  "seal": {
   "ring": "2-047",
-  "path_mm": 367.0,
+  "path_mm": 368.0,
   "cases": [
    {
     "gap_mm": 0.05,
     "squeeze_pct": 23.0,
     "shore": 70.0,
     "N_per_mm": 1.43,
-    "total_N": 525.0
+    "total_N": 526.0
    },
    {
     "gap_mm": 0.05,
     "squeeze_pct": 23.0,
     "shore": 75.0,
     "N_per_mm": 1.83,
-    "total_N": 670.0
+    "total_N": 672.0
    },
    {
     "gap_mm": 0.05,
     "squeeze_pct": 23.0,
     "shore": 80.0,
     "N_per_mm": 2.42,
-    "total_N": 889.0
+    "total_N": 891.0
    },
    {
     "gap_mm": 0.1,
     "squeeze_pct": 20.2,
     "shore": 70.0,
     "N_per_mm": 1.15,
-    "total_N": 422.0
+    "total_N": 423.0
    },
    {
     "gap_mm": 0.1,
     "squeeze_pct": 20.2,
     "shore": 75.0,
     "N_per_mm": 1.47,
-    "total_N": 539.0
+    "total_N": 540.0
    },
    {
     "gap_mm": 0.1,
     "squeeze_pct": 20.2,
     "shore": 80.0,
     "N_per_mm": 1.95,
-    "total_N": 715.0
+    "total_N": 717.0
    },
    {
     "gap_mm": 0.15,
     "squeeze_pct": 17.4,
     "shore": 70.0,
     "N_per_mm": 0.91,
-    "total_N": 332.0
+    "total_N": 333.0
    },
    {
     "gap_mm": 0.15,
     "squeeze_pct": 17.4,
     "shore": 75.0,
     "N_per_mm": 1.16,
-    "total_N": 425.0
+    "total_N": 426.0
    },
    {
     "gap_mm": 0.15,
     "squeeze_pct": 17.4,
     "shore": 80.0,
     "N_per_mm": 1.54,
-    "total_N": 563.0
+    "total_N": 564.0
    }
   ],
-  "nominal_N": 539.0,
+  "nominal_N": 540.0,
   "range_N": [
-   332.0,
-   889.0
+   333.0,
+   891.0
   ],
-  "area_inside_ring_cm2": 49.5,
-  "atmosphere_helps_N": 502.0,
-  "overpressure_20mbar_N": 9.9
+  "area_inside_ring_cm2": 50.1,
+  "atmosphere_helps_N": 507.0,
+  "overpressure_20mbar_N": 10.0
  },
  "mass": {
   "bin_kg": 0.49,
-  "grip_fin_kg": 0.11,
+  "grip_fin_kg": 0.08,
   "powder_full_kg": 0.3,
-  "total_full_kg": 0.9
+  "total_full_kg": 0.87
  },
  "cam": {
   "ecc_mm": 1.5,
@@ -161,21 +197,21 @@
   "cases": [
    {
     "case": "lowest",
-    "seal_N": 332.0,
+    "seal_N": 333.0,
     "per_lobe_N": 85.0,
     "peak_torque_Nm": 0.15,
     "at_deg": 169.3,
     "front_end": {
      "right": {
       "overhang_mm": 43.5,
-      "bending_MPa": 36.0,
+      "bending_MPa": 37.0,
       "von_mises_MPa": 38.0,
-      "safety": 26.3,
+      "safety": 26.2,
       "deflection_mm": 0.05
      },
      "left": {
       "overhang_mm": 65.0,
-      "bending_MPa": 54.0,
+      "bending_MPa": 55.0,
       "von_mises_MPa": 56.0,
       "safety": 18.0,
       "deflection_mm": 0.16
@@ -190,7 +226,7 @@
    },
    {
     "case": "nominal",
-    "seal_N": 539.0,
+    "seal_N": 540.0,
     "per_lobe_N": 137.0,
     "peak_torque_Nm": 0.44,
     "at_deg": 172.2,
@@ -204,10 +240,10 @@
      },
      "left": {
       "overhang_mm": 65.0,
-      "bending_MPa": 155.0,
+      "bending_MPa": 156.0,
       "von_mises_MPa": 159.0,
       "safety": 6.3,
-      "deflection_mm": 0.44
+      "deflection_mm": 0.45
      }
     },
     "handle_force_N": 29.0,
@@ -219,8 +255,8 @@
    },
    {
     "case": "highest",
-    "seal_N": 889.0,
-    "per_lobe_N": 224.0,
+    "seal_N": 891.0,
+    "per_lobe_N": 225.0,
     "peak_torque_Nm": 1.05,
     "at_deg": 173.6,
     "front_end": {
@@ -233,7 +269,7 @@
      },
      "left": {
       "overhang_mm": 65.0,
-      "bending_MPa": 370.0,
+      "bending_MPa": 371.0,
       "von_mises_MPa": 378.0,
       "safety": 2.6,
       "deflection_mm": 1.06
@@ -244,7 +280,7 @@
     "self_holding_within_deg_of_top": 90.0,
     "shaft_torsion_MPa": 43.0,
     "shaft_bending_MPa": 110.0,
-    "hertz_MPa": 437.0
+    "hertz_MPa": 438.0
    }
   ],
   "lobe_wall_mm": 1.0,
@@ -260,20 +296,20 @@
   }
  },
  "slide": {
-  "y_cm_empty": -17.0,
-  "y_cm_full": -12.0,
+  "y_cm_empty": -14.0,
+  "y_cm_full": -10.0,
   "shaft_front_end_y": -66.0,
   "shafts_end_y": [
    -113.0,
    -152.5
   ],
   "back_lobes_left_at_mm": 9.0,
-  "travel_before_tipping_empty_mm": 49.0,
-  "travel_before_tipping_full_mm": 54.0,
+  "travel_before_tipping_empty_mm": 52.0,
+  "travel_before_tipping_full_mm": 56.0,
   "rail_back_end_leaves_shafts_at_mm": 144.0,
   "slide_force_full_N": [
    0.9,
-   1.8,
+   1.7,
    2.6
   ]
  }

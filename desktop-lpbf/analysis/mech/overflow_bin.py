@@ -80,15 +80,21 @@ def main():
     v_use = FILL_USABLE * v_geo
     rows = []
     for key, m in MP.MODULES.items():
-        a = math.pi * (m["bore"] / 20.0) ** 2                                   # cm2
+        if m.get("shape") == "rect":                                            # B3: the rounded-rectangle bore (R5 corners)
+            bore_x, bore_y = m["bore_xy"]
+            a = (bore_x * bore_y - (4 - math.pi) * m["bore_r"] ** 2) / 100.0     # cm2
+            bore_label = f"{bore_x:g} × {bore_y:g}"
+        else:
+            a = math.pi * (m["bore"] / 20.0) ** 2                               # cm2
+            bore_label = f"Ø{m['bore']:g}"
         res = MP.RESERVOIRS[m["reservoir"]]
         res_cm3 = res["vol_cm3"] if "vol_cm3" in res else res.get("volume_cm3")
         per_mm_bed = a * 0.1                                                    # cm3 of bed per mm of build
         per_mm_over = per_mm_bed * (DOSE_FACTOR - 1.0)                          # cm3 to the overflow per mm of build (same packing)
         h_res = res_cm3 / (per_mm_bed * DOSE_FACTOR)                            # build height one reservoir feeds, mm
-        h_build = min(MP.BUILD_STROKE, h_res)
+        h_build = min(MP.stroke(key), h_res)                                    # the module's own stroke (M50C 110, B3 20)
         over = per_mm_over * h_build
-        rows.append(dict(module=key, bore_mm=m["bore"], reservoir=m["reservoir"], reservoir_cm3=round(res_cm3, 0), build_mm_per_reservoir=round(h_res, 1),
+        rows.append(dict(module=key, bore_mm=m["bore"], bore_label=bore_label, stroke_mm=MP.stroke(key), reservoir=m["reservoir"], reservoir_cm3=round(res_cm3, 0), build_mm_per_reservoir=round(h_res, 1),
                          overflow_cm3_per_15mm=round(per_mm_over * 15.0, 1), overflow_cm3_one_reservoir=round(over, 0),
                          overflow_g_one_reservoir=round(over * RHO_SOLID * PACK_BED, 0), bin_fill=round(over / v_use, 2),
                          build_mm_to_fill_bin=round(v_use / per_mm_over, 0), build_mm_to_fill_jar=round(104.0 / per_mm_over, 0)))
@@ -225,11 +231,12 @@ def write_md(R):
           "| Module | Reservoir | Build one reservoir feeds | Overflow per 15 mm | Overflow from one reservoir | Bin filled | Build that fills the bin | Build that filled the jar |",
           "|---|---|---|---|---|---|---|---|"]
     for r in v["rows"]:
-        T.append(f"| {r['module']} (Ø{r['bore_mm']}) | {r['reservoir']}, {r['reservoir_cm3']:.0f} cm³ | {r['build_mm_per_reservoir']} mm | {r['overflow_cm3_per_15mm']} cm³ | "
+        T.append(f"| {r['module']} ({r.get('bore_label', 'Ø' + str(r['bore_mm']))}) | {r['reservoir']}, {r['reservoir_cm3']:.0f} cm³ | {r['build_mm_per_reservoir']} mm | {r['overflow_cm3_per_15mm']} cm³ | "
                  f"{r['overflow_cm3_one_reservoir']:.0f} cm³ ({r['overflow_g_one_reservoir']:.0f} g) | {100 * r['bin_fill']:.0f} % | {r['build_mm_to_fill_bin']:.0f} mm | "
                  f"{r['build_mm_to_fill_jar']:.0f} mm |")
     T += ["", f"Dose model: `requirements_budgets.py` ({LAYER_UM:.0f} µm layers, dose factor {DOSE_FACTOR}, 50 % packing in the bed and in the bin). "
-          "A build is limited to the 40 mm stroke or to what one reservoir feeds, whichever is less.", "",
+          "A build is limited to the module's stroke (" + ", ".join(f"{r['module']} {r.get('stroke_mm', 40.0):.0f} mm" for r in v["rows"]) +
+          ") or to what one reservoir feeds, whichever is less.", "",
           "## 3. The face seal", "",
           f"Ring {s['ring']} (1.78 mm FKM), {s['path_mm']:.0f} mm long on its center line. Lindley's load, as `analysis/seals/seals.py`:", "",
           "| Flange short of the floor | Squeeze | 70 Shore A | 75 Shore A | 80 Shore A |", "|---|---|---|---|---|"]

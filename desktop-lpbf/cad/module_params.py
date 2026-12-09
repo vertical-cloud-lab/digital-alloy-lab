@@ -69,7 +69,7 @@ PORT_D = 96.0           # the round modules' spigot bore: in the port insert sin
 # The floor port since 2026-12-09 (tensile-bars.md §10.3): one convex rounded rectangle, 119 x 100 mm, that passes B3's module, with a
 # 6 mm rebate in the floor's underside (x +/-67.5, y +/-64.5). It was 124 mm across, with the rebate at x +/-70, until interference.py
 # found the rebate cutting into the inserts for the overflow bin's left brackets, and B3's flange running into those brackets' legs on its
-# way out; at 119 mm B3's plug keeps a 3.2 mm wall round its 112.4 mm bore. A 6061 insert fills it for S25, M50, M50C and L75: a plug flush with the
+# way out; at 119 mm B3's plug keeps a 3.1 mm wall round its 112.52 mm bore. A 6061 insert fills it for S25, M50, M50C and L75: a plug flush with the
 # floor's top, with the Ø96 spigot bore and its 2-238 seat as drawn before, on a 6 mm flange in the rebate. B3's own body carries the same
 # plug and flange, so it goes in with the insert out. Both seal on the rebate's ceiling with the floor's 3.53 mm FKM cord, in a groove in
 # the flange's top face, outside the round modules' dowels at y +/-54 (which now pass through the flange into the floor). Four M4
@@ -108,18 +108,21 @@ MODULES = {
     "M50C": dict(bore=50.8, wall=3.0, heaters=3, heater_w=50.0, heater_d=6.0, heater_l=22.0, stroke=LONG_STROKE, like="M50",
                  reservoir="M", blade_len=70.0, label="Ø50 module, 110 mm stroke (design C: three upright bars)"),
     # design B3 (tensile-bars.md §10.3): a 112 x 51 mm plate for three 104 x 13 x 8 mm blanks, 3 mm apart and 3 mm from the edges, in a
-    # 112.4 x 51.4 mm bore (R5 corners) cut by wire EDM in a 316L block with 6 mm walls; 20 mm stroke; six 50 W heaters; L75's rod.
+    # 112.52 x 51.4 mm bore (R5 corners) cut by wire EDM in a 316L block with 6 mm walls; 20 mm stroke; six 50 W heaters; L75's rod.
+    # The study had 112.4 x 51.4; the 3D thermal model (analysis/out/thermal/b3_3d.md §4) found the hot plate's ends closing that
+    # bore's 0.20 mm to -6 um at build start, so the bore is 0.12 mm longer: 0.26 mm a side along x cold, ~50 um hot, as the round modules.
     # "bore" is the bore's width (y), for scripts that read one number; shape "rect" tells the axisymmetric ones to skip it
     "B3": dict(bore=51.4, wall=6.0, heaters=6, heater_w=50.0, heater_d=6.0, heater_l=22.0, stroke=20.0, like="L75", shape="rect",
-               bore_xy=(112.4, 51.4), bore_r=5.0, plate_xy=(112.0, 51.0), reservoir="L", res_slot=70.0, blade_len=104.0,
+               bore_xy=(112.52, 51.4), bore_r=5.0, plate_xy=(112.0, 51.0), reservoir="L", res_slot=70.0, blade_len=104.0,
                label="112 x 51 mm module, 20 mm stroke (design B3: three flat bars)"),
 }
 CLEAR = {"A": dict(plate=0.10, block=0.30, t_max=200.0), "B": dict(plate=0.20, block=0.35, t_max=500.0)}
 # Tier A cold radial plate clearance per size. The thermal FEA (analysis/out/thermal) found that with 0.10 mm the hot
 # Al plate closes the gap in the cooler stainless spigot at the start of a build: +5 um on M50 and -36 um (seized) on
 # L75. Plate growth minus bore growth at 200 C is ~0.05 / 0.10 / 0.14 mm radial, so these leave ~0.05 mm hot.
-# B3: 0.20 mm a side, the study's 112.4 x 51.4 bore round a 112 x 51 plate; 6061 in 316L grows ~0.08 mm a side over 112 mm at 200 C,
-# so ~0.12 mm stays hot
+# B3: 0.20 mm a side across (y), 0.26 mm a side along (x): a 112.52 x 51.4 bore round a 112 x 51 plate. The 3D model (b3_3d.md §4)
+# has the 316L round the plate near 53 C at build start, not at the plate's 200 C, so the plate's 112 mm grows ~0.24 mm a side and
+# the bore ~0.03: the study's 0.20 mm along x closed to -6 um; 0.26 leaves ~50 um hot. Across, 0.20 leaves ~0.11 mm
 PLATE_CLEAR_A = {"S25": 0.10, "M50": 0.15, "L75": 0.20, "M50C": 0.15, "B3": 0.20}
 for k, m in MODULES.items():
     m.setdefault("stroke", BUILD_STROKE)
@@ -231,8 +234,8 @@ import math  # noqa: E402  (pick_ring uses it; module_params stays pure Python)
 # AS568 ring sits on the inner wall with 1.5-3.3 % stretch
 GLAND_PLATE_SEAL = {"S25": dict(ring="2-024", groove_id=28.72), "M50": dict(ring="2-034", groove_id=54.5), "L75": dict(ring="2-041", groove_id=78.4),
                     "M50C": dict(ring="2-034", groove_id=54.5),
-                    # B3: a rounded-rectangle face groove round the 112.4 x 51.4 bore, inner wall 1.5 mm outside it; FKM 1.78 mm cord
-                    "B3": dict(ring="cord", groove_xy=(115.4, 54.4), groove_r=6.5)}
+                    # B3: a rounded-rectangle face groove round the 112.52 x 51.4 bore, inner wall 1.5 mm outside it; FKM 1.78 mm cord
+                    "B3": dict(ring="cord", groove_xy=(115.52, 54.4), groove_r=6.5)}
 GLAND_PLATE_GROOVE = dict(width=2.6, depth=1.3)
 # rod gland: two Parker dynamic (reciprocating) rod glands in the gland plate; seamless polished 316 rod
 ROD_GLAND = {"M50": dict(ring="2-114", groove_d=20.0, throat_d=15.93, width=3.6), "L75": dict(ring="2-114", groove_d=20.0, throat_d=15.93, width=3.6),

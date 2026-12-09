@@ -2,9 +2,10 @@
 
 The module thermal FEA (thermal_module.py) sizes the heaters with the laser off. During a build, the beam's absorbed
 power reaches the plate through the part, and averaged over a layer cycle it is of the same size as the module's whole
-loss at 200 C (44-97 W). If it is larger, the heater controller switches off and the plate drifts above its set point,
-with nothing to take the heat away. This script answers, for each module (S25, M50, L75) at build start (z_p = 0) and
-build end (z_p = -40):
+loss at 200 C (30-98 W, build end to build start). If it is larger, the heater controller switches off and the plate
+drifts above its set point, with nothing to take the heat away. This script answers, for each round module (S25, M50,
+L75, M50C) at build start (z_p = 0) and build end (z_p = -stroke: -40, the M50C's deep end -110; B3 is rectangular and
+not in the axisymmetric model):
   - the time-averaged absorbed laser power for a sparse and a dense screening layout (from scan rate and recoat time);
   - with that power deposited in the plate (the part conducts it down: solid Al, k ~ 150 W/m K, against the powder's
     0.2), the plate temperature with the heater off, or the heater power still needed to hold 200 C;
@@ -19,9 +20,9 @@ absorptance 0.45 (conduction to transition mode; 0.6 in keyhole as the sensitivi
 skywriting; a recoat cycle of 8 s (206 mm stroke out and back at ~75 mm/s, plus dosing); sparse layout 25 % of the
 plate area, dense 70 %.
 
-Run:  OMP_NUM_THREADS=1 python desktop-lpbf/analysis/thermal_laser.py         (~11 min, one core)
+Run:  OMP_NUM_THREADS=1 python desktop-lpbf/analysis/thermal_laser.py         (~7 min, one core)
       python desktop-lpbf/analysis/thermal_laser.py report                     (tables and plot from the .json)
-      OMP_NUM_THREADS=1 python desktop-lpbf/analysis/thermal_laser.py jacket  (the cooling fix, ~6 min; needs the .json)
+      OMP_NUM_THREADS=1 python desktop-lpbf/analysis/thermal_laser.py jacket  (the cooling fix, ~8 min; needs the .json)
       -> desktop-lpbf/analysis/out/thermal/laser_heat.{md,json,png}
 """
 from __future__ import annotations
@@ -134,7 +135,7 @@ def main():
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     loads = {}
-    for key in MP.MODULES:
+    for key in MP.round_modules():
         loads[key] = {}
         for name, f in FILL.items():
             q, f_on, t_scan = absorbed_w(key, f)
@@ -142,8 +143,8 @@ def main():
             loads[key][name] = dict(Q_W=round(q, 1), Q_keyhole_W=round(qk, 1), beam_on=round(f_on, 3),
                                     t_scan_s=round(t_scan, 2))
     rows = []
-    for key in MP.MODULES:
-        for z_p in (0.0, -MP.BUILD_STROKE):
+    for key in MP.round_modules():
+        for z_p in (0.0, -MP.stroke(key)):
             for Q in Q_GRID:
                 r = case_at(key, z_p, Q)
                 rows.append(r)
@@ -167,7 +168,7 @@ def summarize(rows):
     is reached (interpolated over the heater-off runs)."""
     lim = TM.LIMITS
     summary = {}
-    for key in MP.MODULES:
+    for key in MP.round_modules():
         for pos in ("start", "end"):
             rr = [r for r in rows if r["key"] == key and r["pos"] == pos]
             on = [r for r in rr if not r["heater_off"]]
@@ -215,10 +216,14 @@ def report(data):
          "cycle. Time-averaged absorbed power (W), beam-on fraction in brackets:", "",
          "| Module | " + " | ".join(FILL) + " | Module loss at 200 °C, laser off (thermal.md, start / end) |",
          "|---|" + "---|" * len(FILL) + "---|"]
-    loss = {"S25": "44 / 30", "M50": "72 / 52", "L75": "97 / 71"}
+    tj = json.loads((OUT / "thermal.json").read_text())["steady"] if (OUT / "thermal.json").exists() else {}
+
+    def loss(key):              # thermal.md's laser-off heater power, start / end, read from thermal.json
+        a, b = tj.get(f"{key}_start_ch25_e0.5"), tj.get(f"{key}_end_ch25_e0.5")
+        return f"{a['P_heater_W']:.0f} / {b['P_heater_W']:.0f}" if a and b else "–"
     for key, d in data["laser_loads"].items():
         L.append(f"| {key} | " + " | ".join(f"{v['Q_W']:.0f} ({v['beam_on']:.0%}); keyhole {v['Q_keyhole_W']:.0f}"
-                                            for v in d.values()) + f" | {loss[key]} |")
+                                            for v in d.values()) + f" | {loss(key)} |")
     L += ["", "## What the module sees", "",
           "| Module, position | Laser (W) | Heater (W) | Plate centre (°C) | Block max (°C, TCO 240) | Bore seal (°C) | "
           "Spigot O-ring (°C) | Rod-gland O-rings (°C, FKM 200, 150 preferred) | Magnet face (°C, NdFeB 80) | "
@@ -238,7 +243,7 @@ def report(data):
           "Scanned share of the plate area per layer at which the time-averaged absorbed power equals the module's "
           "laser-off loss (the heater has just switched off), with the scan and recoat assumptions above:", "",
           "| Module | Build start, absorptance 0.45 | Build end, 0.45 | Build end, keyhole 0.6 |", "|---|---|---|---|"]
-    for key in MP.MODULES:
+    for key in MP.round_modules():
         s0, s1 = data["summary"][f"{key}_start"], data["summary"][f"{key}_end"]
         L.append(f"| {key} | {max_fill(key, s0['heater_off_from_W']):.0%} | {max_fill(key, s1['heater_off_from_W']):.0%} | "
                  f"{max_fill(key, s1['heater_off_from_W'], ABS_KEYHOLE):.0%} |")
@@ -253,11 +258,11 @@ def plot(data):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, axs = plt.subplots(1, 3, figsize=(13, 4.2), sharey=False)
-    colors = {"S25": "#4C78A8", "M50": "#F58518", "L75": "#54A24B"}
+    colors = {"S25": "#4C78A8", "M50": "#F58518", "L75": "#54A24B", "M50C": "#E45756"}
     for ax, (field, lab, limit) in zip(axs, (("T_plate_centre", "Plate centre (°C)", 200.0),
                                              ("T_gland_max", "Rod-gland O-rings (°C)", 150.0),
                                              ("T_rod_end", "Z-coupling magnet face (°C)", 80.0))):
-        for key in MP.MODULES:
+        for key in MP.round_modules():
             for pos, ls in (("start", "-"), ("end", "--")):
                 rr = [r for r in data["rows"] if r["key"] == key and r["pos"] == pos]
                 ax.plot([r["Q_laser_W"] for r in rr], [r[field] for r in rr], ls, color=colors[key], marker="o", ms=3,
@@ -290,9 +295,9 @@ def jacket():
     res = []
     for name, (h, Tj) in JACKETS.items():
         TM.H_UNDER, TM.T_ROOM = h, Tj
-        for key in MP.MODULES:
+        for key in MP.round_modules():
             q_dense = d["laser_loads"][key]["dense (70 % of the plate)"]["Q_W"]
-            for z_p in (0.0, -MP.BUILD_STROKE):
+            for z_p in (0.0, -MP.stroke(key)):
                 r0 = case_at(key, z_p, 0.0)
                 r1 = case_at(key, z_p, q_dense)
                 res.append(dict(jacket=name, h=h, T_coolant=Tj, key=key, pos=r0["pos"],

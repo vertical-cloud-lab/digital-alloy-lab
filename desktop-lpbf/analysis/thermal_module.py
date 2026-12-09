@@ -1,8 +1,14 @@
-"""Axisymmetric CalculiX heat-transfer model of the heated build modules S25, M50 and L75 (issue #260, PR #266).
+"""Axisymmetric CalculiX heat-transfer model of the heated build modules S25, M50, L75 and M50C (issue #260, PR #266).
 
 It answers: what heater power holds the plate top centre at the set point; what the bore seal, the spigot O-ring,
 the rod-gland O-rings and the Z-coupling magnet see; how much heat goes into the chamber floor; how long the plate
 takes to heat up, and to cool to the door-interlock temperature.
+
+Modules (2026-12-09): the round ones, module_params.round_modules(). Each has its own stroke (module_params.stroke(key):
+40 mm, the M50C 110 mm), so its tube bottom is at z_p_min(key) - STACK and its "end" cases put the plate at z_p = -stroke
+(the M50C's deep end, z_p = -110). Every module shares one rod length (module_params.ROD_L, 161 mm since 2026-12-09, was 91).
+A module missing from a per-module table here (SCREW) uses the entry of the module it is built like (MODULES[key]["like"]).
+B3 (shape "rect") can't be drawn axisymmetric and is skipped; analysis/thermal_bar.py models it in 3D.
 
 Model: an r-z half-section, axisymmetric about the module axis, z = 0 at the powder plane. Every part is a
 rectangle in r-z, so the mesh is a conformal structured grid of 8-node axisymmetric quads (CAX8) built here
@@ -24,7 +30,7 @@ Stefan-Boltzmann constant is 5.669e-11; density in kg/m3 is x1e-12; specific hea
 the reaction heat (RFL) of a CAX model for a 2-degree sector, so it is x180 for the whole ring (checked against
 the analytic annulus, film, radiation and body-flux cases in sanity()).
 
-Run:   python desktop-lpbf/analysis/thermal_module.py          all cases (24 min with 3 workers on the shared runner, 2026-11-23)
+Run:   python desktop-lpbf/analysis/thermal_module.py          all cases (17 min with 2 workers on the shared runner, 2026-12-09)
        python desktop-lpbf/analysis/thermal_module.py quick    M50 cases 1, 2 and the cool-down only
        python desktop-lpbf/analysis/thermal_module.py sanity   the unit and convention checks only
        python desktop-lpbf/analysis/thermal_module.py plates   plate-material sweep at build start -> plate_materials.md/.json
@@ -100,9 +106,15 @@ SLOT = 0.3                       # mm, radial slot half-length added to the head
 T_GAS_SCREW = 100.0              # C, argon in the head's clearance hole (the head runs 60-115 C)
 
 
+def like(key, table):
+    """A per-module table's entry for `key`, or for the module it is built like (module_params MODULES[key]["like"]:
+    the M50C is an M50 with a 110 mm stroke)."""
+    return table[key] if key in table else table[MP.MODULES[key]["like"]]
+
+
 def stack_screw_link(key, mat="316", G_end=None):
     """Conductance block -> head of one heater-stack screw (W/K) and its parts (K/W), with no lateral loss across the break."""
-    s, k = SCREW[key], SCREW_MATS[mat]["k"]
+    s, k = like(key, SCREW), SCREW_MATS[mat]["k"]
     kA = k * s["As"] * 1e-6                                              # W m/K
     R_ins = 2.0 / (H_THREAD * math.pi * s["d"] * 1e-3 * s["ins_L"] * 1e-3)
     R_brk = MP.BREAK_T * 1e-3 / kA
@@ -121,7 +133,7 @@ def stack_screw_link(key, mat="316", G_end=None):
 
 def screw_ring(key):
     """(r0, r1) of the 'scr' ring and the three bores' area (mm2) it stands for."""
-    m, s = MP.MODULES[key], SCREW[key]
+    m, s = MP.MODULES[key], like(key, SCREW)
     A = m["n_standoffs"] * math.pi * s["hole"] ** 2 / 4
     w = A / (2 * math.pi * m["standoff_r"])
     return (m["standoff_r"] - w / 2, m["standoff_r"] + w / 2), A
@@ -164,7 +176,7 @@ REGION_MAT = dict(plate="AL6061", cpb="C_PB", block="AL6061", heater="AL6061", g
                   spigot="SS316L", mflange="SS316L", tube="SS316L", oring="FKM", sgap_ar="ARGON", sgap_air="AIR",
                   cff="C_FF", floor="AL6061", botfl="SS316L", ggap="ARGON", goring="FKM", cake="POWDER")
 # the stack-screw ring's calibrated materials, one per module and screw material: SCR316_M50, SCRTI_M50, ...
-SCREW_LINKS = {key: {mat: stack_screw_link(key, mat) for mat in SCREW_MATS} for key in MP.MODULES}
+SCREW_LINKS = {key: {mat: stack_screw_link(key, mat) for mat in SCREW_MATS} for key in MP.round_modules()}
 for _key, _links in SCREW_LINKS.items():
     for _mat, _lk in _links.items():
         _lk["k_ring"] = _lk["G_three"] * MP.BREAK_T * 1e-3 / (screw_ring(_key)[1] * 1e-6)
@@ -203,7 +215,7 @@ def geometry(key, z_p, tier="A", gap_fill="ARGON", clear_plate=None, mat_over=No
     rg = rro + GLAND_CLR
     zF = -MP.FLOOR_T
     zFb = zF - MP.FLANGE_T
-    g["zBT"] = zBT = MP.Z_P_MIN - MP.STACK
+    g["zBT"] = zBT = MP.z_p_min(key) - MP.STACK       # the module's own tube bottom: its stroke + 2 mm below the plate's z_p 0
     zBB = zBT - MP.BOT_FLANGE_T
     g["zpb"] = zpb = z_p - MP.PLATE_T
     zbb = zpb - MP.BLOCK_T
@@ -848,7 +860,8 @@ def lumped():
 
 # ---------------------------------------------------------------- plots
 SURFACE, INK, INK2, MUTED = "#fcfcfb", "#0b0b0b", "#52514e", "#8a8984"
-SERIES = {"S25": "#2a78d6", "M50": "#eb6834", "L75": "#1baf7a"}     # categorical slots 1-3, fixed order
+SERIES = {"S25": "#2a78d6", "M50": "#eb6834", "L75": "#1baf7a", "M50C": "#f2a600"}   # categorical slots 1-4, fixed order
+                                                                                     # (slot 4 below 3:1 contrast: direct-labeled)
 
 
 def plot_map(case_name, res, path):
@@ -868,7 +881,9 @@ def plot_map(case_name, res, path):
     for e in range(len(mesh.I)):
         C[mesh.I[e], mesh.J[e]] = N @ mesh.elem_T(L, e)
     cm = LinearSegmentedColormap.from_list("heat1", ["#fdf1e7", "#f6b48f", "#eb6834", "#b8461b", "#6e2508"])
-    fig, ax = plt.subplots(figsize=(8.6, 6.4), dpi=150)
+    # the map runs from the coupling face to the chamber: taller with the 161 mm rod (and the M50C's deep end), so the
+    # figure grows with it (6.4 in. for the 160 mm the 91 mm rod gave)
+    fig, ax = plt.subplots(figsize=(8.6, max(6.4, 6.4 * (13 - (g["zre"] - 6)) / 160)), dpi=150)
     fig.patch.set_facecolor(SURFACE)
     ax.set_facecolor(SURFACE)
     vmin, vmax = c["T_ch"], math.ceil(np.nanmax(C) / 10) * 10
@@ -924,7 +939,11 @@ def plot_map(case_name, res, path):
     for sp in ax.spines.values():
         sp.set_color("#c9c8c3")
     lab = MP.MODULES[c["key"]]["label"]
-    ax.set_title(f"{c['key']} ({lab}), build start (z_p = 0): plate at {MP.T_SET_A:.0f} °C, chamber {c['T_ch']:.0f} °C, "
+    where = ("build start (z_p = 0)" if c["z_p"] == 0 else
+             f"{'deep end' if MP.stroke(c['key']) > MP.BUILD_STROKE else 'build end'} (z_p = −{-c['z_p']:.0f})")
+    head = f"{c['key']} ({lab}), {where}"
+    head += "\n" if len(head) > 48 else ": "            # a long module label gets its own line
+    ax.set_title(f"{head}plate at {MP.T_SET_A:.0f} °C, chamber {c['T_ch']:.0f} °C, "
                  f"powder ε {c['eps']}\nheater {res['P_heater_W']:.0f} W, {res['into_chamber_W']:.0f} W of it into the chamber"
                  f" (floor {res['sinks_W']['floor']:.0f} W)", fontsize=8.5, color=INK, loc="left")
     cb = fig.colorbar(pc, ax=ax, fraction=0.035, pad=0.02)
@@ -944,14 +963,15 @@ def plot_transients(tr, path):
     import matplotlib.pyplot as plt
     fig, axs = plt.subplots(1, 2, figsize=(10, 4.0), dpi=150)
     fig.patch.set_facecolor(SURFACE)
+    deep = [k for k in MP.round_modules() if MP.stroke(k) > MP.BUILD_STROKE]
     panels = [("heat", "Heat-up from 25 °C at the installed power (build start, z_p = 0)", MP.T_SET_A, "set point 200 °C"),
-              ("cool", "Cool-down, heaters off, from the build-end steady state (z_p = −40)", MP.T_DOOR_OPEN,
-               "door unlocks below 50 °C")]
+              ("cool", f"Cool-down, heaters off, from the build-end steady state\n(z_p = −{MP.BUILD_STROKE:.0f}"
+               + "".join(f"; {k} at its deep end, −{MP.stroke(k):.0f}" for k in deep) + ")", MP.T_DOOR_OPEN, "door unlocks below 50 °C")]
     for ax, (kind, title, ref, reflab) in zip(axs, panels):
         ax.set_facecolor(SURFACE)
         ax.axhline(ref, color=MUTED, lw=0.8, ls=(0, (4, 3)))
         xmax = 0
-        for n, key in enumerate(("S25", "M50", "L75")):
+        for n, key in enumerate(MP.round_modules()):
             r = tr.get(f"{kind}_{key}")
             if not r:
                 continue
@@ -963,7 +983,8 @@ def plot_transients(tr, path):
             if kind == "heat" and r["t_target_min"]:          # no controller in the model: stop at the set point
                 keep = t <= r["t_target_min"] + 1e-9
                 t, y = np.append(t[keep], r["t_target_min"]), np.append(y[keep], ref)
-            ax.plot(t, y, color=SERIES[key], lw=2, label=f"{key}" + (f", {r['spec']['P_w']:.0f} W" if kind == "heat" else ""))
+            ax.plot(t, y, color=SERIES[key], lw=2, ls=(0, (5, 2)) if key in deep else "-",      # the long-stroke variant dashed
+                    label=f"{key}" + (f", {r['spec']['P_w']:.0f} W" if kind == "heat" else ""))
             xmax = max(xmax, t[-1] * (2.5 if kind == "heat" and r["t_target_min"] else 1.0))
             tt = r["t_target_min"]
             if tt:
@@ -994,9 +1015,9 @@ def plot_transients(tr, path):
 # ---------------------------------------------------------------- cases
 def steady_cases(quick=False):
     cs = []
-    keys = ["M50"] if quick else ["S25", "M50", "L75"]
-    for key in keys:
-        for z_p, pos in ((0.0, "start"), (-MP.BUILD_STROKE, "end")):
+    keys = ["M50"] if quick else MP.round_modules()
+    for key in keys:                       # "end": the module's own deepest build position (M50C: z_p -110, the deep end)
+        for z_p, pos in ((0.0, "start"), (-MP.stroke(key), "end")):
             for T_ch in (25.0, 60.0):
                 for eps in ((EPS_POWDER, EPS_BARE) if z_p == 0 else (EPS_POWDER,)):
                     if quick and (T_ch != 25.0 or eps != EPS_POWDER):
@@ -1004,16 +1025,16 @@ def steady_cases(quick=False):
                     cs.append(dict(name=f"{key}_{pos}_ch{T_ch:.0f}_e{eps:g}", key=key, z_p=z_p, pos=pos, T_set=MP.T_SET_A,
                                    T_ch=T_ch, eps=eps, group="base"))
     for key in keys:                       # build-end fields on the transient mesh: initial state of the cool-downs
-        cs.append(dict(name=f"{key}_end_ch25_e0.5_h2", key=key, z_p=-MP.BUILD_STROKE, pos="end", T_set=MP.T_SET_A,
+        cs.append(dict(name=f"{key}_end_ch25_e0.5_h2", key=key, z_p=-MP.stroke(key), pos="end", T_set=MP.T_SET_A,
                        T_ch=25.0, eps=EPS_POWDER, h0=H0_TRANSIENT, group="transient_init"))
     if quick:
         return cs
     for key in keys:                       # heater-stack screws: Ti-6Al-4V, and none (solid Macor, as before 2026-11-23)
-        for z_p, pos in ((0.0, "start"), (-MP.BUILD_STROKE, "end")):
+        for z_p, pos in ((0.0, "start"), (-MP.stroke(key), "end")):
             for scr in ("TI", "none"):
                 cs.append(dict(name=f"{key}_{pos}_ch25_e0.5_scr{scr}", key=key, z_p=z_p, pos=pos, T_set=MP.T_SET_A, T_ch=25.0,
                                eps=EPS_POWDER, screws=scr, group="screws"))
-    for z_p, pos in ((0.0, "start"), (-MP.BUILD_STROKE, "end")):
+    for z_p, pos in ((0.0, "start"), (-MP.stroke("M50"), "end")):
         cs.append(dict(name=f"M50_{pos}_powdergaps", key="M50", z_p=z_p, pos=pos, T_set=MP.T_SET_A, T_ch=25.0,
                        eps=EPS_POWDER, gap="POWDER", group="powder_gaps"))
         cs.append(dict(name=f"M50_{pos}_tierB", key="M50", z_p=z_p, pos=pos, T_set=MP.CLEAR["B"]["t_max"], T_ch=25.0,
@@ -1037,9 +1058,9 @@ def suggested_power(steady, key):
 
 def transient_specs(quick=False):
     sp = []
-    keys = ["M50"] if quick else ["S25", "M50", "L75"]
+    keys = ["M50"] if quick else MP.round_modules()
     for key in keys:
-        sp.append(dict(name=f"cool_{key}", key=key, z_p=-MP.BUILD_STROKE, T_ch=25.0, eps=EPS_POWDER, P_w=0.0,
+        sp.append(dict(name=f"cool_{key}", key=key, z_p=-MP.stroke(key), T_ch=25.0, eps=EPS_POWDER, P_w=0.0,
                        T_init_from=f"{key}_end_ch25_e0.5_h2", t_end=6 * 3600.0, stop=MP.T_DOOR_OPEN))
         if not quick:
             m = MP.MODULES[key]
@@ -1063,7 +1084,7 @@ def heaters_sentence(SG, h):
     short = [k for k in SG if SG[k]["installed_W"] < SG[k]["suggested_W"] - 1e-6]
     never = [f"{k} levels at {h[k]['T_centre_end']:.0f} °C" for k in SG if h.get(k) and not h[k]["t_target_min"]]
     txt = ("The heaters now in `module_params.py` give " + ", ".join(
-        f"{k} {SG[k]['installed_W'] / SG[k]['worst_steady_W']:.1f}×" for k in ("S25", "M50", "L75") if k in SG) + " the worst steady power")
+        f"{k} {SG[k]['installed_W'] / SG[k]['worst_steady_W']:.1f}×" for k in MP.round_modules() if k in SG) + " the worst steady power")
     txt += (f"; below the 1.5× margin: {', '.join(short)} (fit {', '.join(str(SG[k]['n_suggested']) + ' × ' + format(SG[k]['heater_w'], '.0f') + ' W' for k in short)})."
             if short else ", so all meet the 1.5× margin.")
     if never:
@@ -1135,9 +1156,13 @@ def narrative(S, TR, SG, LU):
            f"5. **Seals and the magnet pass in Tier A with clean (argon) gaps.** Worst over the 200 °C cases: bore seal {seal:.0f} °C "
            f"(limit 204), spigot O-ring {orng:.0f} °C ({orng25:.0f} with a 25 °C chamber; prefer ≤ 150), rod-gland O-rings "
            f"{gland:.0f} °C (≤ 200), coupling face {mag:.0f} °C (≤ 80). Build end is the hot case for the seal, gland and magnet, because "
-           f"the head then sits 2 mm above the bottom flange. The magnet has {80 - mag:.0f} °C of margin, and loses it if powder fills the gaps (point 3). "
-           "A 3–5 mm G10 or PEEK washer under the striker, or an SH-grade (150 °C) magnet, restores it. The 10 W/m²K coupling face is "
-           "conservative: the 6061 Z arm under it is a better sink.",
+           f"the head then sits 2 mm above the bottom flange. The magnet has {80 - mag:.0f} °C of margin" +
+           (", and loses it if powder fills the gaps (point 3). A 3–5 mm G10 or PEEK washer under the striker, or an SH-grade (150 °C) "
+            "magnet, restores it." if pg1["T_rod_end"] > LIMITS["magnet"] - 10 else
+            f", and keeps {LIMITS['magnet'] - pg1['T_rod_end']:.0f} °C of it with powder in the gaps (point 3): since 2026-12-09 every "
+            f"module has the M50C's {MP.ROD_L:.0f} mm rod, so the coupling face hangs 70 mm further below the gland plate than it did "
+            "with the 91 mm rods.") +
+           " The 10 W/m²K coupling face is conservative: the 6061 Z arm under it is a better sink.",
            f"6. **Spigot fit ({MP.SPIGOT_FIT:.2f} mm radial cold).** The 316L spigot runs warmer than the 6061 port (it expands {ALPHA['SS'] * 1e6:.1f} against "
            f"{ALPHA['AL'] * 1e6:.1f} µm/m·K), and the hot fit falls to {spig:.0f} µm ({spig_case}). " +
            ("A 0.03 mm (H7/g6) fit closed to −23 µm in the first run, so the fit is now loose, the O-ring seals and two dowels locate the module on its flange."
@@ -1158,19 +1183,38 @@ def narrative(S, TR, SG, LU):
            f"build start, mostly through the floor. A 60 °C chamber cuts the M50 heater power by "
            f"{100 * (1 - g('M50_start_ch60_e0.5')['P_heater_W'] / m0['P_heater_W']):.0f} % but warms the spigot O-ring by "
            f"{g('M50_start_ch60_e0.5')['T_oring_max'] - m0['T_oring_max']:.0f} °C."]
+    for key in MP.round_modules():          # a module with a longer stroke (the M50C): its deep end against its parent's build end
+        par = MP.MODULES[key].get("like")
+        a, b = S.get(f"{key}_start_ch25_e0.5"), S.get(f"{key}_end_ch25_e0.5")
+        pe, cl, cp = S.get(f"{par}_end_ch25_e0.5"), TR.get(f"cool_{key}"), TR.get(f"cool_{par}")
+        if not (par and MP.stroke(key) > MP.BUILD_STROKE and a and b and pe):
+            continue
+        worst = SG.get(key, {})
+        out.append(
+            f"{len(out) - 1}. **{key}, {MP.stroke(key):.0f} mm stroke ([`deep_end.md`](deep_end.md)).** At build start it is the {par}: "
+            f"{a['P_heater_W']:.0f} W (installed {worst.get('installed_W', 0):.0f} W, {worst.get('installed_W', 0) / max(worst.get('worst_steady_W', 1), 1e-9):.1f}× "
+            f"the worst steady power). At the deep end (z_p −{MP.stroke(key):.0f}) the plate top is {MP.stroke(key) - MP.FLOOR_T - MP.FLANGE_T:.0f} mm "
+            f"below the module flange's underside and the heater needs {b['P_heater_W']:.0f} W ({par} at its {MP.BUILD_STROKE:.0f} mm end: {pe['P_heater_W']:.0f} W), "
+            f"only {b['into_chamber_W']:.0f} W of it into the chamber. The tube round the head runs hotter there than in the {par}: bore seal "
+            f"{b['T_seal_max']:.0f} °C ({vs_limit(b['T_seal_max'], LIMITS['seal'])} its {LIMITS['seal']:.0f}; {par} {pe['T_seal_max']:.0f}), rod-gland "
+            f"O-rings {b['T_gland_max']:.0f} °C ({vs_limit(b['T_gland_max'], LIMITS['oring_pref'])} the preferred {LIMITS['oring_pref']:.0f}; "
+            f"{par} {pe['T_gland_max']:.0f}), coupling face {b['T_rod_end']:.0f} °C ({par} {pe['T_rod_end']:.0f}). The spigot O-ring runs cooler "
+            f"({b['T_oring_max']:.0f} °C), since the heat stays below the floor."
+            + (f" It cools to 50 °C in {cl['t_target_min']:.0f} min ({par}: {cp['t_target_min']:.0f})." if cl and cp and cl.get("t_target_min")
+               and cp.get("t_target_min") else ""))
     return "\n".join(out)
 
 
 def screw_section(S, links):
     """Table: the heater-stack screws (316 as drawn, Ti-6Al-4V, none) and how their calibrated ring was set."""
-    if not links or not any(f"{k}_start_ch25_e0.5_scrTI" in S for k in MP.MODULES):
+    if not links or not any(f"{k}_start_ch25_e0.5_scrTI" in S for k in MP.round_modules()):
         return []
     L = ["", "## Heater-stack screws: 316 (as drawn), Ti-6Al-4V, or none (solid Macor posts, the model before 2026-11-23)", "",
          "Chamber 25 °C, powder on the plate (ε 0.5). Break = all the heat from the block into the head (argon and radiation, Macor, "
          "screws); the screws' and the Macor's shares are the heat through their own rings. Temperatures in °C.", "",
          "| Module, position | Screws | Heater (W) | Break (W) | of which screws / Macor (W) | Block max | Head mean | Bore seal | "
          "Rod-gland O-rings | Coupling face (magnet) |", "|---|---|---|---|---|---|---|---|---|---|"]
-    for key in ("S25", "M50", "L75"):
+    for key in MP.round_modules():
         for pos in ("start", "end"):
             for suf, sl in (("_scrnone", "none (solid Macor)"), ("", "316"), ("_scrTI", "Ti-6Al-4V")):
                 r = S.get(f"{key}_{pos}_ch25_e0.5{suf}")
@@ -1191,8 +1235,8 @@ def screw_section(S, links):
           "the three-screw conductance to the bounds in brackets.", "",
           "| Module | Screw | R insert / break / in the head (K/W, one screw) | Three screws (W/K) [bounds] | Ring k (W/m K) |",
           "|---|---|---|---|---|"]
-    for key in ("S25", "M50", "L75"):
-        s = SCREW[key]
+    for key in MP.round_modules():
+        s = like(key, SCREW)
         for mat, lk in links.get(key, {}).items():
             lo, hi = lk["G_three_bounds"]
             L.append(f"| {key} | M{s['d']:g} × {s['L']:.0f} {SCREW_MATS[mat]['label']} (k {lk['k']:g}) | {lk['R_insert']:.0f} / "
@@ -1221,9 +1265,12 @@ def write_report(data):
          f"(stack {data['params']['STACK']:.0f} mm: plate {data['params']['PLATE_T']:.0f}, heater block {data['params']['BLOCK_T']:.0f}, "
          f"break {data['params']['BREAK_T']:.0f}, head {data['params']['HEAD_T']:.0f}; rod {data['params']['ROD_L']:.0f} mm with its end hardware), "
          "meshes it with 8-node axisymmetric quads (CAX8) and solves it with ccx 2.21. For each steady case it finds, by a secant on "
-         "heater power, the power that holds the **plate top centre at 200 °C**. Inputs: radial argon plate and 0.30 mm block "
-         "gaps to the bore (cold radial plate clearance per size: " +
-         ", ".join(f"{k} {m['plate_clear']:.2f} mm" for k, m in MP.MODULES.items()) + f"); plate–block contact {H_PB:.0f} W/m²K; 8 mm argon break with smeared Macor posts (bored for the stack screws), the three "
+         "heater power, the power that holds the **plate top centre at 200 °C**. Modules: the round ones, S25, M50, L75 and the M50C "
+         "(the M50 with a 110 mm stroke; its build end, z_p −110, is the deep end). Each module's tube ends 2 mm below its deepest "
+         "build position, and every module has the same rod (the M50C's), so the 40 mm modules' rods hang 70 mm further below their "
+         "gland plates than the 91 mm rods did. B3 (rectangular) is not axisymmetric and is not in this model. Inputs: radial argon "
+         "plate and 0.30 mm block gaps to the bore (cold radial plate clearance per size: " +
+         ", ".join(f"{k} {MP.MODULES[k]['plate_clear']:.2f} mm" for k in MP.round_modules()) + f"); plate–block contact {H_PB:.0f} W/m²K; 8 mm argon break with smeared Macor posts (bored for the stack screws), the three "
          f"316 stack screws as a calibrated ring (section below), and radiation through 2 shields; hollow 316 rod {MP.ROD_OD:.2f} × {MP.ROD_ID:.2f} mm "
          f"(S25: {MP.ROD_S25[0]:.3f} × {MP.ROD_S25[1]:.3f} mm); "
          f"felt/PTFE bore seal on the head rim; {MP.SPIGOT_FIT:.2f} mm spigot fit plus an FKM O-ring; flange on the floor at 1500 W/m²K; floor edge "
@@ -1237,8 +1284,9 @@ def write_report(data):
          "| Module, position | Heater (W) | Plate edge (centre − edge) | Block max | Bore seal | Spigot O-ring | Rod-gland O-rings | "
          "Coupling face (magnet) | Floor / all into chamber (W) | Split top / gaps / break (%) | Hot clearance (µm) |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
-    for key in ("S25", "M50", "L75"):
-        for pos, lab in (("start", "build start (z_p 0)"), ("end", "build end (z_p −40)")):
+    for key in MP.round_modules():
+        deep = MP.stroke(key) > MP.BUILD_STROKE
+        for pos, lab in (("start", "build start (z_p 0)"), ("end", f"{'deep end' if deep else 'build end'} (z_p −{MP.stroke(key):.0f})")):
             nm = f"{key}_{pos}_ch25_e0.5"
             if nm in S:
                 L.append(row(nm, f"{key}, {lab}"))
@@ -1247,7 +1295,7 @@ def write_report(data):
           "| Module | Worst steady (W) | Installed now | ≥ 1.5 × worst, in whole heaters | Heat-up to 200 °C, installed | "
           "Heat-up, suggested | Block when the plate reaches 200 °C (installed) | Least plate clearance in that heat-up (µm) | "
           "Cool-down to 50 °C |", "|---|---|---|---|---|---|---|---|---|"]
-    for key in ("S25", "M50", "L75"):
+    for key in MP.round_modules():
         if key not in SG:
             continue
         sg, m = SG[key], MP.MODULES[key]
@@ -1262,24 +1310,29 @@ def write_report(data):
                  f"{f0(c['t_target_min']) + ' min' if c and c['t_target_min'] else '–'} |")
     L += screw_section(S, data.get("screw_links"))
     # sensitivities
+    keys = MP.round_modules()
+    cols = [(k, p) for k in keys for p in ("start", "end")]
+
+    def m50_cells(vals):          # a row run on M50 only: its values in the M50 columns, dashes elsewhere
+        return " | ".join(vals.get((k, p), "–") for k, p in cols)
     L += ["", "## Sensitivities (heater power in W for 200 °C at the plate top centre)", "",
-          "| Case | S25 start | S25 end | M50 start | M50 end | L75 start | L75 end |", "|---|---|---|---|---|---|---|"]
+          "| Case | " + " | ".join(f"{k} {p}" for k, p in cols) + " |", "|---|" + "---|" * len(cols)]
     for tag, lab in (("ch25_e0.5", "baseline: chamber 25 °C, powder ε 0.5"), ("ch60_e0.5", "chamber and floor edge at 60 °C"),
                      ("ch25_e0.1", "bare plate, ε 0.1 (start only)"), ("ch60_e0.1", "60 °C chamber, bare plate")):
         cells = []
-        for key in ("S25", "M50", "L75"):
-            for pos in ("start", "end"):
-                r = S.get(f"{key}_{pos}_{tag}")
-                cells.append(f"{r['P_heater_W']:.0f}" if r else "–")
+        for key, pos in cols:
+            r = S.get(f"{key}_{pos}_{tag}")
+            cells.append(f"{r['P_heater_W']:.0f}" if r else "–")
         L.append(f"| {lab} | " + " | ".join(cells) + " |")
     pg = [S.get(f"M50_{p}_powdergaps") for p in ("start", "end")]
     if all(pg):
-        L.append(f"| plate and block gaps full of powder (k 0.2), M50 | – | – | {pg[0]['P_heater_W']:.0f} | {pg[1]['P_heater_W']:.0f} | – | – |")
+        L.append("| plate and block gaps full of powder (k 0.2), M50 | "
+                 + m50_cells({("M50", "start"): f"{pg[0]['P_heater_W']:.0f}", ("M50", "end"): f"{pg[1]['P_heater_W']:.0f}"}) + " |")
     for cp in (0.10, 0.20):
         r = S.get(f"M50_start_clear{cp:.2f}")
         if r:
-            L.append(f"| plate radial gap {cp:.2f} mm instead of {MP.MODULES['M50']['plate_clear']:.2f} (M50) | – | – | "
-                     f"{r['P_heater_W']:.0f} | – | – | – |")
+            L.append(f"| plate radial gap {cp:.2f} mm instead of {MP.MODULES['M50']['plate_clear']:.2f} (M50) | "
+                     + m50_cells({("M50", "start"): f"{r['P_heater_W']:.0f}"}) + " |")
     # tier B
     tb = [(p, S.get(f"M50_{p}_tierB")) for p in ("start", "end")]
     if all(r for _, r in tb):
@@ -1692,15 +1745,22 @@ def main(argv):
         trans = _pool(run_transient, specs)
         data = dict(sanity=san, steady=steady, transient=trans, suggested=sugg, lumped=lumped(), mesh_h0=H0, screw_links=SCREW_LINKS,
                     params=dict(STACK=MP.STACK, PLATE_T=MP.PLATE_T, BLOCK_T=MP.BLOCK_T, BREAK_T=MP.BREAK_T,
-                                HEAD_T=MP.HEAD_T, ROD_L=MP.ROD_L, BOT_FLANGE_T=MP.BOT_FLANGE_T, Z_P_MIN=MP.Z_P_MIN),
+                                HEAD_T=MP.HEAD_T, ROD_L=MP.ROD_L, BOT_FLANGE_T=MP.BOT_FLANGE_T, Z_P_MIN=MP.Z_P_MIN,
+                                modules=MP.round_modules(), stroke={k: MP.stroke(k) for k in MP.round_modules()},
+                                z_p_min={k: MP.z_p_min(k) for k in MP.round_modules()},
+                                z_stop={k: MP.z_p_min(k) - MP.STACK for k in MP.round_modules()}),
                     wall_s=round(time.time() - t0, 1))
         (OUT / "thermal.json").write_text(json.dumps(data, indent=1, default=float))
         print(f"wrote {OUT / 'thermal.json'} in {time.time() - t0:.0f} s")
     data = json.loads((OUT / "thermal.json").read_text())
-    for key in ("S25", "M50", "L75"):
+    for key in MP.round_modules():
         nm = f"{key}_start_ch25_e0.5"
         if nm in data["steady"]:
             plot_map(nm, data["steady"][nm], OUT / f"thermal_map_{key}.png")
+    for key in MP.round_modules():          # a module whose stroke is longer than 40 mm: its deep end too
+        nm = f"{key}_end_ch25_e0.5"
+        if MP.stroke(key) > MP.BUILD_STROKE and nm in data["steady"]:
+            plot_map(nm, data["steady"][nm], OUT / f"thermal_map_{key}_end.png")
     plot_transients({k: v for k, v in data["transient"].items() if "error" not in v}, OUT / "thermal_transients.png")
     write_report(data)
     print(f"wrote {OUT / 'thermal.md'}")

@@ -355,7 +355,7 @@ def add_build_module(h, add, key, step=4):
     add_rod_end(h, add, key, lab, z, rod_od, rod_id, step, pg)
 
 
-# B3 (tensile-bars.md §10.3; built into the model 2026-12-09): three 104 x 13 x 8 mm E8 sub-size blanks on a 112 x 51 plate, in a 112.4 x
+# B3 (tensile-bars.md §10.3; built into the model 2026-12-09): three 104 x 13 x 8 mm E8 sub-size blanks on a 112 x 51 plate, in a 112.52 x
 # 51.4 bore with R5 corners cut by wire EDM through a 316L block. The block's top is milled to the port plug and its flange (port_plug), so
 # the module fills the 119 x 100 port with the insert out; four M4 countersunk screws from below hold it (joints.py), and it has no
 # zero-point arms: B3 is swapped by hand between campaigns (modules.md §2), and the zero-point clamps hang 12 mm lower than they did so
