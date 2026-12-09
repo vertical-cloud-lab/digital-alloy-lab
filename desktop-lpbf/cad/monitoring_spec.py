@@ -66,7 +66,10 @@ VIEWPORTS = {
         # condensate, under the upper slot's sweep). 62.1 deg. Checked on the model with every monitoring part drawn (mechanics.md §3,
         # analysis/out/monitoring/mech/sight_drawn.md): the bore runs on the line of sight (Ø24, as the layer camera's), because a bore
         # normal to the lid (Ø33 here) leaves no room for the adapter's face seal beside the window flange.
-        face="+z", centre=(-40.0, 60.0, 136.0),
+        # 2026-12-09: moved 4 mm further out on the same bearing, from (-40, 60) (60.8 deg, was 62.1), for the Ø100 window's Ø107 flange
+        # (B3, tensile-bars.md §10.3): its cap now clears the flange by 2.2 mm (it overlapped it by 1.3 mm), and its line of sight passes
+        # behind the cover-slide drawer's rounded back end
+        face="+z", centre=(-42.2, 63.3, 136.0),
         clear_d=20.0, seat="axis",                        # window square to the line of sight on the adapter boss (optics.md §0 item 10)
         window=dict(d=25.4, t=3.0, mat="UV fused silica"), slide=dict(d=25.0, t=1.0), purge=False, blank=True,
         candidates=[(-60.0, -80.0, 136.0), (-40.0, 60.0, 136.0), (-20.0, 80.0, 136.0), (80.0, 80.0, 136.0)],   # monitoring.md §3 lid rows

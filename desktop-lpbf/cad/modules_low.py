@@ -4,7 +4,7 @@ lpbf_low.build() calls these with `h` = the lpbf_low module (geometry helpers an
 number comes from module_params.py, which analysis/thermal_module.py also reads.
 
 Build module (one of S25, M50, L75, M50C or B3 in the machine at a time; since 2026-12-09 the round ones seal in a port insert,
-B3's body fills the 124 x 100 floor port itself, and every module shares one rod length, module_params.ROD_L):
+B3's body fills the 119 x 100 floor port itself, and every module shares one rod length, module_params.ROD_L):
   fixed in the floor port ('module' group): spigot + flange + honed 316L cylinder, radial FKM O-ring, bottom flange
       with the rod gland, a front handle, two captive M6 thumb screws.
   moving with the piston ('piston' group, tagged 'in_module' so it leaves with the module):
@@ -103,7 +103,7 @@ def zstage_span():
 
 def port_plug(h):
     """The port plug and its flange: the port insert's shape and the top of B3's body (module_params.PORT_RECT/PORT_REBATE/PORT_SEAL).
-    The plug fills the 124 x 100 port flush with the floor's top; the flange sits in the 6 mm rebate in the floor's underside, with the
+    The plug fills the 119 x 100 port flush with the floor's top; the flange sits in the 6 mm rebate in the floor's underside, with the
     3.53 mm face-seal groove in its top face and the two dowel holes (y +/-54) through it. The caller cuts the bore."""
     PR, RB, PS = MP.PORT_RECT, MP.PORT_REBATE, MP.PORT_SEAL
     zf = -MP.FLOOR_T
@@ -132,7 +132,7 @@ def add_port_seal(h, add, owner, step, **kw):
 
 def add_port_insert(h, add, step=4):
     """The 6061 port insert the round modules seal in: the plug and flange with today's Ø96 spigot bore and its 20 deg lead-in, and
-    the two M6 helical inserts (x +/-58) a person can screw a module up with (they were in the floor, which the 124 mm port now
+    the two M6 helical inserts (x +/-58) a person can screw a module up with (they were in the floor, which the 119 mm port now
     leaves no room for)."""
     zf = -MP.FLOOR_T
     pr = MP.PORT_D / 2
@@ -357,7 +357,7 @@ def add_build_module(h, add, key, step=4):
 
 # B3 (tensile-bars.md §10.3; built into the model 2026-12-09): three 104 x 13 x 8 mm E8 sub-size blanks on a 112 x 51 plate, in a 112.4 x
 # 51.4 bore with R5 corners cut by wire EDM through a 316L block. The block's top is milled to the port plug and its flange (port_plug), so
-# the module fills the 124 x 100 port with the insert out; four M4 countersunk screws from below hold it (joints.py), and it has no
+# the module fills the 119 x 100 port with the insert out; four M4 countersunk screws from below hold it (joints.py), and it has no
 # zero-point arms: B3 is swapped by hand between campaigns (modules.md §2), and the zero-point clamps hang 12 mm lower than they did so
 # its 20 mm-stroke body (bottom z -86) passes over their plates (top z -91). Under the flange the body has 10 mm walls (the study's 6 mm
 # is the minimum the bore needs; 10 carries the gland plate's face seal and its ten M4 screws). The plate can't turn in a rectangular
@@ -390,7 +390,7 @@ def add_bar_module(h, add, key, step=4):
     body = h.fuse([port_plug(h), h.rbox(-ox, ox, -oy, oy, z_stop, zf + 0.01, br + W)])
     body = body.cut(h.rbox(-bx, bx, -by, by, z_stop - 1.0, 1.0, br))
     add(f"Build module {lab}: port plug, flange and body, one 316L block ({m['bore_xy'][0]:.1f} x {m['bore_xy'][1]:.1f} bore with R{br:.0f} "
-        f"corners by wire EDM, {W:.0f} mm walls); fills the 124 x 100 port with the insert out", body, C["ss"], step, (0, -320, -60),
+        f"corners by wire EDM, {W:.0f} mm walls); fills the 119 x 100 port with the insert out", body, C["ss"], step, (0, -320, -60),
         mat="ss316l", bom="B1", section=True, **mg)
     add_port_seal(h, add, f"module {lab}", step, **mg)
     # gland plate: the body's outline, 14 mm, a 1.78 mm cord face seal round the bore and the two rod glands; ten M4 into the body (joints.py)

@@ -84,17 +84,21 @@ P["lid_z0"], P["lid_z1"] = P["ch_z"], P["ch_z"] + P["lid"]
 # analysis/optics/beam_path.py §C computes the same 3.58 mm and checks this value; the lens is raised by it so the focus lands
 # on the powder
 # Since 2026-12-09 (tensile-bars.md §10.3 and §10.7; decisions.md item 4) the lid stack passes B3's three bars, whose beam is 81 x 37 mm
-# at the lid's bottom (Ø88 round): window Edmund #29-606 (Ø100 x 5 mm, Corning 7980, NIR II broadband coat, 90 mm clear), a Ø4 in. x
-# 2 mm cover slide, and every opening round: lid bore Ø88 (was Ø56), drawer opening Ø88 (was Ø46), flange bore Ø85 (was Ø42),
-# retaining ring Ø80 (was Ø44). One stack serves every module; the field stop (below) stays a per-module insert
-P["win_t"], P["win_d"], P["slide_t"], P["slide_d"] = 5.0, 100.0, 2.0, 101.6
-P["lid_bore_d"], P["drawer_open_d"], P["win_flange_bore_d"], P["win_ring_d"], P["win_flange_od"] = 88.0, 88.0, 85.0, 80.0, 132.0
+# at the lid's bottom (Ø88 round): window Edmund #29-606 (Ø100 x 5 mm, Corning 7980, NIR II broadband coat, 90 mm clear), a Ø100 x
+# 2 mm cover slide (Edmund #29-621, NIR II, the nearest stock part), and every opening round: lid bore Ø88 (was Ø56), drawer opening Ø88
+# (was Ø46), flange bore Ø85 (was Ø42), retaining ring Ø80 (was Ø44). One stack serves every module; the field stop (below) stays a
+# per-module insert. The flange and the retaining ring are a Ø107 core with six screw lugs out to r 64, at the angles in win_lugs:
+# a Ø132 ring (the first draw) ran into the layer camera's adapter, the LP port's cap and the reservoir's load cell (interference.py)
+P["win_t"], P["win_d"], P["slide_t"], P["slide_d"] = 5.0, 100.0, 2.0, 100.0
+P["lid_bore_d"], P["drawer_open_d"], P["win_flange_bore_d"], P["win_ring_d"], P["win_flange_od"] = 88.0, 88.0, 85.0, 80.0, 128.0
+P["win_core_d"], P["win_lug_w"] = 107.0, 22.0
+P["win_lugs"] = (15.0, 50.0, 85.0, 205.0, 250.0, 295.0)   # deg: clear of the camera adapter (-52..-10), the LP cap (101..147), the load cell (174..186)
 # gas knife across the slide's underside: moved out to y -52..-46 and lengthened to x +/-44, outside the Ø88 bore (was x +/-32, y -42..-36)
 P["knife"] = (-44.0, 44.0, -52.0, -46.0)
 P["glass_t"] = P["win_t"] + P["slide_t"]
 P["focus_shift"] = round(P["glass_t"] * (1 - 1 / 1.44956), 2)     # 2.17 mm with 5 + 2 mm (3.58 with Edmund 38-990's 9.53 + 2)
 P["z_win0"] = P["lid_z1"] + 20.0 - P["win_t"]   # window bottom 151.0: its top stays at z 156 under the clamp ring
-P["z_slide0"] = P["lid_z0"] + 7.0               # slide bottom 127.0, on a 1.7 mm seat in the drawer (the Ø101.6 slide sits in a Ø102.0 pocket)
+P["z_slide0"] = P["lid_z0"] + 7.0               # slide bottom 127.0, on a 1.7 mm seat in the drawer (the Ø100 slide sits in a Ø100.4 pocket)
 # nominal ring-shim stack between the lens's shoulder and the adapter ring: the extra 0.17 mm of focus shift comes out of the stack
 # (3.00 -> 2.83 mm), so the lens rises 0.17 mm and the bridge, galvo and guard stay put; 0-6 mm of shims moves the lens 2.83 mm up
 # (no shims) to 3.17 mm down (6 mm) from nominal
@@ -227,7 +231,10 @@ BIN = dict(x0=88.0, x1=115.0, y0=-68.0, y1=80.0, depth=52.0, depth_front=85.0, y
            shaft_y_right=-152.5, crank=dict(r=15.0, pin_l=15.5, grip_d=8.0, grip_l=14.0), front_plate=dict(t=6.0, z_top=-33.0),
            collar=(78.5, 79.2, 9.3), lobes_y=((-66.0, -58.0), (69.0, 77.0)), brackets_y=((-56.0, -38.0), (52.0, 68.0)),
            grip=dict(xc=88.0, y0=-104.0, y1=-74.0, web_w=24.0, z_web=(-103.0, -73.0), flange_w=30.0, flange_t=5.0, arm_x=(87.0, 99.0), z_arm=(-94.0, -82.0)),
-           sensor=(-30.0, -43.0), groove_w=2.6)
+           sensor=(-30.0, -43.0), groove_w=2.6, leg=((1.5, 7.0), (2.0, 9.0)))
+# leg: the cam brackets' legs, (gap to the rail, width) on the left and the right. 2026-12-09: the left pair is 7 mm wide, 1.5 mm from the
+# rail (x 69..76; was 9 mm, 2 mm off, x 66.5..75.5), so B3's flange (x +/-67.3) clears them by 1.7 mm as it drops out of the port and
+# slides forward, and their M4 inserts (x 72.5) keep 2.5 mm of floor to the port's rebate (x +/-67.5)
 # groove_w: the bin's face groove is 2.6 mm wide, not the other face glands' 2.3 (2026-12-06, seals.md "(c) Gland fill": at 2.3 the
 # 2-047 filled to 96 % at the worst tolerance, warm; at 2.6 the land between the groove and the flange's outer edge is 1.9 mm and the
 # one over the bin's wall stays 1.5 mm)
@@ -784,7 +791,7 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
 
     # ===================== 4. Heated build module, overflow =====================
     ML.add_build_module(sys.modules[__name__], add, module, 4)
-    if MP.MODULES[module]["shape"] == "round":       # B3's own body fills the 124 x 100 port; the round modules seal in the insert
+    if MP.MODULES[module]["shape"] == "round":       # B3's own body fills the 119 x 100 port; the round modules seal in the insert
         ML.add_port_insert(sys.modules[__name__], add, 4)
     # Overflow bin (BIN above; decisions.md items 9 and 10; powder-recovery.md). Clamped position drawn: flange on the floor's underside.
     B = BIN
@@ -845,13 +852,14 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     for k, sx in enumerate(B["shaft_x"]):
         sgn = -1.0 if k == 0 else 1.0                                      # the leg stands outside the rail
         xr_ = (bx0 - bw - B["rail_w"]) if k == 0 else (bx1 + bw + B["rail_w"])
-        xl0, xl1 = sorted((xr_ + sgn * 2.0, xr_ + sgn * 11.0))            # leg 9 mm wide, 2 mm outside the rail
+        lg_gap, lg_w = B["leg"][k]                                         # left: 7 mm, 1.5 mm outside the rail; right: 9 mm, 2 mm outside
+        xl0, xl1 = sorted((xr_ + sgn * lg_gap, xr_ + sgn * (lg_gap + lg_w)))
         xw_ = (bx0 - bw) if k == 0 else (bx1 + bw)                         # the bin's wall on this side
-        xf0, xf1 = sorted((xr_ + sgn * 11.0, xw_ + sgn * 1.0))            # foot under the shaft, its inner end 1 mm off the bin's wall (side guide)
+        xf0, xf1 = sorted((xr_ + sgn * (lg_gap + lg_w), xw_ + sgn * 1.0))  # foot under the shaft, its inner end 1 mm off the bin's wall (side guide)
         for by_0, by_1 in B["brackets_y"]:
             b_ = fuse([box(xl0, xl1, by_0, by_1, zs_c - 7.5, zf), box(xf0, xf1, by_0, by_1, zs_c - 7.5, zs_c + 1.0)])
             brs.append(b_.cut(cyl(rs_c + 0.05, (sx, by_0 - 1.0, zs_c), "y", by_1 - by_0 + 2.0)))
-    add(f"Overflow bin cam brackets ({len(brs)} x 6061: a 9 mm leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)", comp(brs),
+    add(f"Overflow bin cam brackets ({len(brs)} x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)", comp(brs),
         C["alu"], 4, (0, 0, -200), mat="al6061", bom="M4")
     # the right shaft's front support: a plate on the front-right leg's front face (2 x M4 from the front, joints.py). Its low bar
     # runs in under the shaft with the same C-shaped bore and the same top as the brackets' feet; its upright stays right of the
@@ -1004,9 +1012,10 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
         ("FP-01", "square the blank: profile 312 x 222 with R8 corners; face both sides to 20 mm", fp_blank.cut(fp_outer)),
         ("FP-02", "step the edge band down 4 mm, leaving the 4 mm pad that fits inside the frame's skirt", band),
         ("FP-03", "floor O-ring face gland in the pad's top face (4.6 x 2.65, 1.5 mm outside the walls)", fl_gland),
-        # 2026-12-09 (tensile-bars.md §10.3): one 124 x 100 port with R12 corners that passes B3's module, and a 6 mm rebate under it for
+        # 2026-12-09 (tensile-bars.md §10.3): one 119 x 100 port with R12 corners that passes B3's module, and a 6 mm rebate under it for
         # the plug's flange (the port insert's, or B3's). The Ø96 bore and its 20 deg lead-in moved into the port insert (modules_low)
-        ("FP-04", "module port 124 x 100, R12 corners, through; 6 mm rebate 140 x 129, R20, in the underside (the port insert's or B3's flange)",
+        ("FP-04", f"module port {2 * PR_['x']:.0f} x {2 * PR_['y']:.0f}, R{PR_['r']:.0f} corners, through; 6 mm rebate {2 * RB_['x']:.0f} x {2 * RB_['y']:.0f}, "
+                  f"R{RB_['r']:.0f}, in the underside (the port insert's or B3's flange)",
          fuse([rbox(-PR_["x"], PR_["x"], -PR_["y"], PR_["y"], -fl - 1, 1.0, PR_["r"]),
                rbox(-RB_["x"], RB_["x"], -RB_["y"], RB_["y"], -fl - 1, zr_, RB_["r"])])),
         ("FP-05", "cross-flow outlet slot 124 x 8 near the door, round ends", rbox(-MP.OUTLET_HALF, MP.OUTLET_HALF, MP.OUTLET_Y[0], MP.OUTLET_Y[1], -fl - 1, 1, FR["slot_r"])),
@@ -1143,8 +1152,14 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     GLANDS["fibre_heads"] = dict(kind="face", ring="2-010", cs=1.78, depth=1.32, width=2.3, groove_id=6.2, groove_mat="al", T=45.0, n=2,
                                  closure="threaded fibre heads in the side walls")
     th = math.radians(200.0)
-    add("Module-present sensor (inductive M12, under the floor, sees the module flange)", cyl(6.0, (52.5 * math.cos(th), 52.5 * math.sin(th), zf - 6.5), (math.cos(th), math.sin(th), 0), 30.0),
-        C["blue"], 5, (0, 0, -120), mat="misc", mass_kg=0.02, bom="A1")
+    # 2026-12-09: the round modules' sensor stands where B3's body goes, so it rides on a bracket under the port insert and comes out with
+    # it; B3 has its own, fixed under the floor at x -68.7, 2.5 mm off its body's -x face (interference.py found the first one inside B3)
+    if MP.MODULES[module]["shape"] == "round":
+        add("Module-present sensor (inductive M12, on a bracket under the port insert, sees the module flange)",
+            cyl(6.0, (52.5 * math.cos(th), 52.5 * math.sin(th), zf - 6.5), (math.cos(th), math.sin(th), 0), 30.0),
+            C["blue"], 5, (0, 0, -120), mat="misc", mass_kg=0.02, bom="A1")
+    add("Module-present sensor, B3 (inductive M12, under the floor, sees B3's body; reads nothing with a round module in)",
+        cyl(6.0, (-68.7, 0.0, zf - 10.0), (-1.0, 0.0, 0.0), 30.0), C["blue"], 5, (-120, 0, 0), mat="misc", mass_kg=0.02, bom="A1")
 
     # ===================== 6. Recoater =====================
     # 260 mm (was 270): its ends stop at x +/-130, where the frame's R10 back corners begin; the carriage block stays on it over the full
@@ -1238,9 +1253,10 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     for (x, y) in [(100, 50), (40, 70)]:                     # pressure transducer, relief valve: SAE-4 O-ring-boss ports
         lid = sae_port(lid, (x, y, lz1), "-z", P["lid"])
     dz0, dz1 = lz0 + 5.0, lz0 + 11.0                       # cover-slide drawer slot through the lid's front edge
-    # 107 mm wide (was 72) for the Ø4 in. slide; the two front lid screws at x +/-42 went with it (joints.py)
-    dw_ = P["slide_d"] / 2 + 0.2 + 1.5                     # the drawer's half width: Ø102.0 pocket, 1.5 mm walls
-    lid = lid.cut(box(-dw_ - 0.5, dw_ + 0.5, -cy - 1, P["slide_d"] / 2 + 5.5, dz0, dz1))
+    # 104.4 mm wide (was 72) for the Ø100 slide; the two front lid screws at x +/-42 went with it (joints.py). Its back end is a half
+    # circle round the slide (was square to y 56.3), so the LP port's line of sight passes behind it
+    dw_ = P["slide_d"] / 2 + 0.2 + 1.5                     # the drawer's half width: Ø100.4 pocket, 1.5 mm walls
+    lid = lid.cut(fuse([box(-dw_ - 0.5, dw_ + 0.5, -cy - 1, 0.0, dz0, dz1), cyl(dw_ + 0.5, (0, 0, dz0), "z", dz1 - dz0)]))
     QT = QTURN
     x_qt = 70.0                                            # drawer latch receptacles: between the lid screws at x 60 and 100 (was 51)
     for sx in (-1, 1):
@@ -1250,15 +1266,23 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     # window (seals.md item 3): an O-ring sandwich. The window sits on a 2-031 FKM O-ring in a groove in the seat; a 1 mm FKM flat
     # ring on top; the retaining ring's spigot presses that ring to 0.75 mm when the ring bottoms metal-to-metal on the flange, so
     # the squeeze is set by the geometry, not the screw torque. A 2-036 FKM face O-ring seals the flange to the lid.
-    # 2026-12-09: Edmund #29-606, Ø100 x 5 mm (tensile-bars.md §10.7), in a Ø132 flange with a Ø85 bore; the window seat's O-ring is a
-    # 2-043 (groove inner wall Ø90.4, 2 % stretch, round the window's 90 mm clear aperture), the flange-to-lid one a 2-044 (Ø96.9)
+    # 2026-12-09: Edmund #29-606, Ø100 x 5 mm (tensile-bars.md §10.7), in a flange with a Ø85 bore; the window seat's O-ring is a
+    # 2-043 (groove inner wall Ø90.4, 2 % stretch, round the window's 90 mm clear aperture), the flange-to-lid one a 2-044 (Ø96.9).
+    # The flange and the ring are a Ø107 core (1.5 mm outside the 2-044's groove) with six lugs (22 mm wide, out to r 64) for the
+    # screws, at P["win_lugs"]: a full Ø132 ring met the layer camera's adapter, the LP cap and the load cell
     zs = P["z_win0"]                                       # window seat: 151.0 for the 5 mm window (146.47 for Edmund 38-990's 9.53 mm)
     rw, rf_o, rf_b = P["win_d"] / 2, P["win_flange_od"] / 2, P["win_flange_bore_d"] / 2
     r_wg, r_fg = 45.2, 48.43                               # groove inner walls: 2-043 and 2-044 at ~2 % stretch
-    wf = tube(rf_o, rf_b, (0, 0, lz1), "z", 22).cut(cyl(rw + 0.6, (0, 0, zs), "z", lz1 + 23.0 - zs))
+
+    def win_outline(z0, hgt):
+        """The flange's and the ring's outline: the Ø107 core and the six screw lugs, rounded at r 64."""
+        lugs = [box(0.0, rf_o + 1.0, -P["win_lug_w"] / 2, P["win_lug_w"] / 2, z0, z0 + hgt).rotate(V(0, 0, 0), V(0, 0, 1), a)
+                for a in P["win_lugs"]]
+        return fuse([cyl(P["win_core_d"] / 2, (0, 0, z0), "z", hgt)] + lugs).intersect(cyl(rf_o, (0, 0, z0 - 1), "z", hgt + 2))
+    wf = win_outline(lz1, 22).cut(cyl(rf_b, (0, 0, lz1 - 1), "z", 24)).cut(cyl(rw + 0.6, (0, 0, zs), "z", lz1 + 23.0 - zs))
     wf = wf.cut(tube(r_wg + F["width"], r_wg, (0, 0, zs - F["depth"]), "z", F["depth"] + 0.01))           # lower window O-ring groove (2-043)
     wf = wf.cut(tube(r_fg + F["width"], r_fg, (0, 0, lz1 - 0.01), "z", F["depth"] + 0.01))                # flange-to-lid face groove (2-044)
-    add("Window flange (6061, Ø132, Ø85 bore, two FKM O-ring grooves)", wf, C["anod"], 7, (0, 0, 360), mat="al6061", bom="L7", section=True)
+    add("Window flange (6061, Ø107 with six screw lugs, Ø85 bore, two FKM O-ring grooves)", wf, C["anod"], 7, (0, 0, 360), mat="al6061", bom="L7", section=True)
     add("Ø100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606)", cyl(rw, (0, 0, zs), "z", P["win_t"]), C["glass"], 7,
         (0, 0, 380), mat="fused_silica", bom="L7", opacity=0.45, section=True)
     add("Window O-ring, lower (FKM 75A 2-043, under the window)", tube(r_wg + F["width"] - 0.3, r_wg, (0, 0, zs - F["depth"]), "z", F["depth"]), C["black"], 7,
@@ -1269,7 +1293,7 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
         (0, 0, 350), mat="fkm", bom="G8", section=True)
     GLANDS["window_lower"] = dict(kind="face", ring="2-043", cs=1.78, depth=F["depth"], width=F["width"], groove_id=2 * r_wg, groove_mat="al", T=80.0, closure="window on its seat")
     GLANDS["window_flange"] = dict(kind="face", ring="2-044", cs=1.78, depth=F["depth"], width=F["width"], groove_id=2 * r_fg, groove_mat="al", T=60.0, closure="window flange on the lid")
-    rrb = fuse([tube(rf_o, P["win_ring_d"] / 2, (0, 0, lz1 + 22), "z", 5),
+    rrb = fuse([win_outline(lz1 + 22, 5).cut(cyl(P["win_ring_d"] / 2, (0, 0, lz1 + 21), "z", 7)),
                 tube(rw + 0.4, P["win_ring_d"] / 2, (0, 0, zs + P["win_t"] + 0.75), "z", lz1 + 22 - zs - P["win_t"] - 0.75)])
     add("Window retaining ring (Ø80 opening; spigot bottoms metal-to-metal: squeeze set by geometry)", rrb, C["anod"], 7, (0, 0, 400), mat="al6061", bom="L7", section=True)
     # field stop: a ring in the lid bore under the flange's lip (z 131-136), one per module: Ø36 (S25, L75), Ø41 (M50, M50C), B3's 80 x 37 slot
@@ -1289,8 +1313,10 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     # the Ø50.0 x 2 mm slide (Edmund 36-299) sits on a 1.7 mm seat in a Ø50.4 pocket (optics-bom O12; the pocket was Ø51.2, cut
     # through, so the drawn slide had nothing under it); the Ø46 opening under the seat is the "drawer opening" in beam_path.py
     zsl = P["z_slide0"]
-    # 2026-12-09: a Ø101.6 x 2 mm slide (Ø4 in.) in a Ø102.0 pocket on a 7 mm seat round the Ø88 drawer opening
-    drw = box(-dw_, dw_, -cy, P["slide_d"] / 2 + 5.0, dz0 + 0.3, dz1 - 0.3).cut(cyl(P["slide_d"] / 2 + 0.2, (0, 0, zsl), "z", dz1 - zsl + 1.0))
+    # 2026-12-09: a Ø100 x 2 mm slide (Edmund #29-621) in a Ø100.4 pocket on a 6 mm seat round the Ø88 drawer opening; the drawer's back
+    # end is a half circle, 1.5 mm round the pocket, as the slot's is
+    drw = fuse([box(-dw_, dw_, -cy, 0.0, dz0 + 0.3, dz1 - 0.3), cyl(dw_, (0, 0, dz0 + 0.3), "z", dz1 - dz0 - 0.6)])
+    drw = drw.cut(cyl(P["slide_d"] / 2 + 0.2, (0, 0, zsl), "z", dz1 - zsl + 1.0))
     drw = drw.cut(cyl(P["drawer_open_d"] / 2, (0, 0, dz0 - 1), "z", 8))
     # front plate x +/-80 (was 64) for the two quarter-turn latches at x +/-70; 1.78 mm FKM ring in a half-dovetail groove round the slot
     fp = rbox(-80, 80, -cy - 8, -cy, lz0 - 2, lz1, 3)                   # top at the lid's top: clears the front lid screws' heads
@@ -1301,7 +1327,7 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
         fp = fp.cut(cyl(QT["stud_d"] / 2 + 0.25, (sx * x_qt, -cy - 8.01, lz0 + 8.0), "y", 8.02))
     drw = fuse([drw, fp, box(-20, 20, -cy - 20, -cy - 8, dz0 + 1, dz1 - 1), box(-20, -14, -cy - 20, -cy - 8, lz0 + 1, lz1 - 1), box(14, 20, -cy - 20, -cy - 8, lz0 + 1, lz1 - 1)])
     add("Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)", drw, C["anod"], 7, (0, -200, 0), group="drawer", mat="al6061", bom="A2", section=True)
-    add("Cover slide (Ø101.6 x 2 mm fused silica, AR 1064; consumable; part not yet chosen)", cyl(P["slide_d"] / 2, (0, 0, zsl), "z", P["slide_t"]), C["glass"], 7, (0, -200, 0),
+    add("Cover slide (Ø100 x 2 mm fused silica, NIR II coat, Edmund #29-621; consumable)", cyl(P["slide_d"] / 2, (0, 0, zsl), "z", P["slide_t"]), C["glass"], 7, (0, -200, 0),
         group="drawer", mat="fused_silica", bom="A2", opacity=0.5, section=True)
     per = loop_perimeter((hd_w / 2, hd_h / 2), hd_r)
     pk = MP.pick_ring(per)
@@ -1704,7 +1730,8 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     }
     add("Gas-loop + vacuum hoses (KF-25 SS bellows)", comp([polyline_pipe(h, 13) for h in hoses.values()]), C["hose"], 11, (0, 0, -160), mat="ss316l", mass_kg=3.0, bom="G7", mcm="HOSE_KF25")
     add("Argon line (1/4 in. 316L)", polyline_pipe([(477, 215, g0 + 82), (477, 215, 140), (300, 100, 130), (150, 100, 105), (100, 100, 100), (100, cy + 0.0, 100)], 3.2), C["argon"], 11, (0, 200, 0), mat="ss316l", bom="G7", mcm="TUBE_SS")
-    add("O2 sample line (1/8 in. 316L)", polyline_pipe([(cx, -40, 18), (cx + 30, -40, 18), (300, -150, 75), (600, -205, 85), (790, -205, 85), (900, -160, 70), (900, -160, 50)], 2.0), C["ss"], 11, (0, -200, 0), mat="ss316l", bom="G6", mcm="TUBE_SS")
+    # 2026-12-09: in front of the outlet hose's drop to the filter (x 471, y -188), which the 140 mm rise carries down through z 85
+    add("O2 sample line (1/8 in. 316L)", polyline_pipe([(cx, -40, 18), (cx + 30, -40, 18), (300, -150, 75), (440, -212, 80), (600, -205, 85), (790, -205, 85), (900, -160, 70), (900, -160, 50)], 2.0), C["ss"], 11, (0, -200, 0), mat="ss316l", bom="G6", mcm="TUBE_SS")
 
     # ===================== 12. Laser guard =====================
     gx0, gx1, gy0, gy1 = -420.0, 310.0, -265.0, 215.0     # was -370 / 290: real collimator (206 mm) and KF-25 ball valve (124 mm)

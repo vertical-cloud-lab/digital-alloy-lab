@@ -66,15 +66,17 @@ MODULE_DROP = 40.0      # module drops 40 mm: spigot out of the floor port and u
 # ---- floor port (one port takes every module) ----
 FLOOR_T = 20.0
 PORT_D = 96.0           # the round modules' spigot bore: in the port insert since 2026-12-09 (was a through-hole in the floor)
-# The floor port since 2026-12-09 (tensile-bars.md §10.3): one convex rounded rectangle, 124 x 100 mm, that passes B3's module, with a
-# 6 mm rebate in the floor's underside (x +/-70, y +/-64.5). A 6061 insert fills it for S25, M50, M50C and L75: a plug flush with the
+# The floor port since 2026-12-09 (tensile-bars.md §10.3): one convex rounded rectangle, 119 x 100 mm, that passes B3's module, with a
+# 6 mm rebate in the floor's underside (x +/-67.5, y +/-64.5). It was 124 mm across, with the rebate at x +/-70, until interference.py
+# found the rebate cutting into the inserts for the overflow bin's left brackets, and B3's flange running into those brackets' legs on its
+# way out; at 119 mm B3's plug keeps a 3.2 mm wall round its 112.4 mm bore. A 6061 insert fills it for S25, M50, M50C and L75: a plug flush with the
 # floor's top, with the Ø96 spigot bore and its 2-238 seat as drawn before, on a 6 mm flange in the rebate. B3's own body carries the same
 # plug and flange, so it goes in with the insert out. Both seal on the rebate's ceiling with the floor's 3.53 mm FKM cord, in a groove in
 # the flange's top face, outside the round modules' dowels at y +/-54 (which now pass through the flange into the floor). Four M4
 # countersunk screws from below hold either one; under vacuum the flange bears on the rebate's ceiling
-PORT_RECT = dict(x=62.0, y=50.0, r=12.0, fit=0.10)           # half sizes of the 124 x 100 port, its corner radius, the plug's clearance
-PORT_REBATE = dict(x=70.0, y=64.5, r=20.0, depth=6.0, fit=0.20)
-PORT_SEAL = dict(cs=3.53, depth=2.65, width=4.6, x=63.5, y=58.0, r=14.0)   # groove inner wall (half sizes, radius) in the flange's top face
+PORT_RECT = dict(x=59.5, y=50.0, r=12.0, fit=0.10)           # half sizes of the 119 x 100 port (x was 62.0), its corner radius, the plug's clearance
+PORT_REBATE = dict(x=67.5, y=64.5, r=20.0, depth=6.0, fit=0.20)   # x was 70.0
+PORT_SEAL = dict(cs=3.53, depth=2.65, width=4.6, x=61.0, y=58.0, r=14.0)   # groove inner wall (half sizes, radius) in the flange's top face; x was 63.5
 PORT_SCREWS = [(-30.0, -54.0), (30.0, -54.0), (-30.0, 54.0), (30.0, 54.0)]  # M4 countersunk, from below, inside the seal (blind in the floor)
 SPIGOT_FIT = 0.10       # radial clearance spigot / port. The FEA found 0.03 mm (H7/g6) closing to -23 um hot with powder in
                         # the plate gap; the O-ring seals, and two dowels in the floor locate the module on its flange

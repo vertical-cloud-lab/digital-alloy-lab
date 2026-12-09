@@ -272,7 +272,7 @@ def add_joints(h, parts, add, module="M50"):
     # retainers are gone: their knurled heads hung 6 mm under the tabs, in the path of the overflow jar's toggle clamp (now at x 94) on the
     # module's way out, and a robot can't turn them. The tabs keep their Ø6.8 holes and the floor its two M6 inserts: a person can still
     # screw a module up with two plain M6 x 16 (hand fallback, e.g. with the release air off and a module's arms removed).
-    # 2026-12-09: the floor's two M6 inserts are gone: x +/-58 is inside the 124 x 100 port now, and in the port insert they would leave a
+    # 2026-12-09: the floor's two M6 inserts are gone: x +/-58 is inside the 119 x 100 port now, and in the port insert they would leave a
     # 0.25 mm wall. The zero-point clamps hold the round modules; B3 is held by the port screws (below)
     dw = find("dowel", 6, 20)
     zr = zf + MP.PORT_REBATE["depth"]               # the rebate's ceiling, z -14: the dowels press 8 mm into it, pass the plug flange's 6 mm
@@ -498,13 +498,15 @@ def add_joints(h, parts, add, module="M50"):
 
     # ---------------- 8. window: flange to lid (6 x M4 x 16, M4 x 4 inserts: the drawer slot is 5 mm under the lid top) ----------------
     ins44 = find("insert", 4, 4)
-    items = [((*polar(58.0, 60.0 * k), lz1 + 12.0), mZ) for k in range(6)]          # r 58 (was 40): the Ø132 flange round the Ø100 window
+    # r 58 (was 40), one in each of the flange's six lugs (lpbf_low P["win_lugs"]), 5 deg before the lug's centre line; the ring's screw
+    # is 5 deg after it (2026-12-09: the lugs replaced a Ø132 ring that ran into the camera adapter, the LP cap and the load cell)
+    items = [((*polar(58.0, a - 5.0), lz1 + 12.0), mZ) for a in P["win_lugs"]]
     cut_parts(parts, "Window flange", [hole(p, n, -10.01, 0.0, CBORE[4][0]) for p, n in items] + [hole(p, n, -0.01, 12.01, CLEAR[4]) for p, n in items])
     cut_parts(parts, "Chamber lid", [hole(p, n, 12.0, 16.0, insert_od(ins44)) for p, n in items] + [hole(p, n, 15.99, 16.5, 4.0) for p, n in items])
     add_fasteners(h, add, "window", "Window-flange screws, M4 x 16 316", pn4, items, 7, "L7", explode=(0, 0, 360))
     add_fasteners(h, add, "window", "Window-flange helical inserts, M4 x 4 18-8, in the lid", ins44,
                   [((p[0], p[1], lz1), mZ) for p, n in items], 7, "L7", explode=(0, 0, 300))
-    items = [((*polar(58.0, 30.0 + 60.0 * k), lz1 + 27.0), mZ) for k in range(6)]   # r 58 (was 32), between the flange screws
+    items = [((*polar(58.0, a + 5.0), lz1 + 27.0), mZ) for a in P["win_lugs"]]       # r 58 (was 32), beside the flange screws in each lug
     pn310 = find("shcs", 3, 10)
     cut_parts(parts, "Window retaining ring", [hole(p, n, -0.01, 5.01, CLEAR[3]) for p, n in items])
     cut_parts(parts, "Window flange", [hole(p, n, 4.99, 11.5, 3.0) for p, n in items])
@@ -574,7 +576,10 @@ def add_joints(h, parts, add, module="M50"):
     pn450 = find("shcs", 4, 50)
     assert 50.0 - lg >= 6.0, lg                                 # the screw reaches through the insert's full 6 mm
     # 8 mm apart (were 10 with the counterbores): the 16 mm back legs keep 1.75 mm of wall at each end, the 18 mm front ones 2.75
-    items = [((x, (y0 + y1) / 2 + dy, zbot), Z) for x in (xr0 - 6.5, xr1 + 6.5) for y0, y1 in B_["brackets_y"] for dy in (-4.0, 4.0)]
+    # each pair on its leg's centre line: x 72.5 on the left (the 7 mm leg, 2026-12-09: 2.5 mm of floor to the port's rebate), 132 on the right
+    x_l = xr0 - B_["leg"][0][0] - B_["leg"][0][1] / 2
+    x_r = xr1 + B_["leg"][1][0] + B_["leg"][1][1] / 2
+    items = [((x, (y0 + y1) / 2 + dy, zbot), Z) for x in (x_l, x_r) for y0, y1 in B_["brackets_y"] for dy in (-4.0, 4.0)]
     cut_parts(parts, "Overflow bin cam brackets", [hole(p, n, -0.01, lg + 0.01, CLEAR[4]) for p, n in items])
     cut_parts(parts, "Chamber floor plate", [hole(p, n, lg, lg + 6.0, insert_od(ins4)) for p, n in items] + [hole(p, n, lg + 5.99, 51.0, 4.0) for p, n in items])
     add_fasteners(h, add, "bin_brackets", "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot", pn450, items, 4, "M4",
@@ -624,7 +629,8 @@ def add_joints(h, parts, add, module="M50"):
     _KEY[0] = "zmount"
     # round 6: the flange is x -45..48 (the servo moved behind the actuator): the screw at (94, 102) moved to (40, 66), and the left pair
     # from x -33 to x -37 so their heads come down clear of the 60 mm wide bracket (A2.36)
-    items = [((x, y, zf - 4.5), Z) for x, y in ((-37.0, 70.0), (-37.0, 100.0), (40.0, 102.0), (40.0, 66.0))]
+    # 2026-12-09: (40, 66) -> (40, 70): its insert cut into the port's rebate (y +/-64.5); at 70 it keeps 2.5 mm of floor
+    items = [((x, y, zf - 4.5), Z) for x, y in ((-37.0, 70.0), (-37.0, 100.0), (40.0, 102.0), (40.0, 70.0))]
     pn512 = find("shcs", 5, 12)
     cut_parts(parts, "Z mounting flange", [hole(p, n, -5.51, 0.0, CBORE[5][0]) for p, n in items] + [hole(p, n, -0.01, 4.51, CLEAR[5]) for p, n in items])
     cut_parts(parts, "Chamber floor plate", [hole(p, n, 4.5, 12.0, insert_od(ins)) for p, n in items] + [hole(p, n, 11.99, 13.5, 5.0) for p, n in items])
