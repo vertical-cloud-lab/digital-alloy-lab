@@ -4,9 +4,10 @@ For [issue #344](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/
 [issue #554](https://github.com/vertical-cloud-lab/byu-vcl/issues/554) compared MIT's MAS.863 with everything the lab's
 24 repos have used or considered. Its write-up,
 [`docs/mit-htmaa/README.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/dac6b5fd0c6925a5e1cbf5edb96d49489caace7e/docs/mit-htmaa/README.md)
-(byu-vcl branch `claude/issue-554-20261209-1706` at dac6b5f), ends with seven skills the lab has not used yet. Six of them
-touch the desktop LPBF printer: no bench oscilloscope, no board made in-house, no CNC milling of our own parts, no
-laser or waterjet cut, no 3D scan, and (from its welding row) no vacuum weld or leak test. This file applies them to
+(byu-vcl branch `claude/issue-554-20261209-1706` at dac6b5f), ends with seven skills the lab has not used yet. Five of them,
+and the FPGA half of a sixth, touch the desktop LPBF printer: no bench oscilloscope, no board made in-house and no
+FPGA, no CNC milling of our own parts, no laser or waterjet cut, and no 3D scan. Its joining row (§3.8) adds one more:
+TIG welding was considered, never used, and the lab has no helium leak test on record. This file applies them to
 the full machine ([PR #266](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266), this branch's base) and
 to FT-1 ([PR #294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294), read at
 [6b02246](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/6b0224624a72948ff8afe2dd3e91acd4451666dc/desktop-lpbf/fast-track)).
@@ -103,7 +104,7 @@ Nobody was contacted.
   Both are wired into the machine and run by the supervisor's code.
 - **What the lab has** (byu-vcl's
   [`lab-supplies.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/9c49a13/docs/lab-supplies.md), Order 1,
-  ordered 2026-11-04): a Klein MM420 multimeter and a Hakko FX-888DX soldering station. The crosswalk's §5: "Not yet.
+  ordered 2026-11-04): a Klein MM420 multimeter and a Hakko FX-888DX soldering station. The crosswalk's §3.5: "Not yet.
   An oscilloscope".
 - **The vertical lab's sibling note** ([byu-vcl #555](https://github.com/vertical-cloud-lab/byu-vcl/issues/555), PR
   [#556](https://github.com/vertical-cloud-lab/byu-vcl/pull/556), open today) times its tray coupling with a Pico
@@ -178,7 +179,7 @@ On the full machine the same kit does the YLR-500-U3's step test on delivery (ph
 channels, the FPGA box's latency, watchdog and relay transfer (phase 5), and the PLC's thermocouple loop.
 
 **Who.** The person commissioning FT-1's controls, for about 5 working days in FT-1's first two weeks after the laser
-arrives. The lab has no scope work on record (crosswalk §5), so an hour with someone from ECEn's ELC, or a lab that
+arrives. The lab has no scope work on record (crosswalk §3.5), so an hour with someone from ECEn's ELC, or a lab that
 times lasers, would be worth it.
 
 **When.** Ordered on FT-1's day 0 with the laser. The pages read showed the recommended parts in stock (the SDS2354X
@@ -208,7 +209,7 @@ HD "Ships Tomorrow" at TEquipment); the SDS2204X HD's stock was not shown, and R
 - **Monitoring:** a sync breakout box (M1-07: 8 BNCs, an isolated 5 V DC-DC, hand-drilled, $40-90 estimate), Pololu
   5740 digital isolators ($2.95, M1-06), a Pico 2 with a buffer in PB2, and a DIN breakout in the drawer
   ([`monitoring/sync-and-data.md`](monitoring/sync-and-data.md)).
-- **The lab's record** (crosswalk §5 and §7): one PCB designed and ordered (the doser's, which worked on 2026-08-07, in
+- **The lab's record** (crosswalk §3.5 and §3.7): one PCB designed and ordered (the doser's, which worked on 2026-08-07, in
   KiCad then EasyEDA), perfboard for the stirrer, KiCad 9 through PCBSchemaGen, ngspice in LaMAGIC. No board milled, no
   surface-mount assembly, no FPGA.
 
@@ -231,7 +232,7 @@ HD "Ships Tomorrow" at TEquipment); the SDS2204X HD's stock was not shown, and R
    the Red Pitaya railed high, and the relay must drop on a missing heartbeat within the time the laser needs to see
    it (set against the 50-60 µs step).
 2. **A v0 on a milled board** at ECEn's Experiential Learning Center (CB 416), which charges by area and plates
-   through-holes only on request (crosswalk §7): single- or double-sided, through-hole parts, same week. It proves the
+   through-holes only on request (crosswalk §3.7): single- or double-sided, through-hole parts, same week. It proves the
    analog stages on the bench, wired to the Red Pitaya.
 3. **The v1 at JLCPCB:** 2-layer, about 100 × 80 mm, with JLCPCB's SMT assembly for the fine-pitch parts ($5 for ten
    bare boards; assembly $9.71 an order plus parts and $0.0016 a joint, per [`electrical.md`](electrical.md) §5), 1-2
@@ -357,7 +358,7 @@ is to make FT-1T3's pieces; otherwise at FT-1T3's first bars, for the bars.
 [`outsourcing-quotes.csv`](outsourcing-quotes.csv) quote the full machine's sheet parts at SendCutSend (and OSH Cut for
 the liners), 2026-11-22; [`analysis/out/outsourcing/should_cost.csv`](analysis/out/outsourcing/should_cost.csv) prices
 the rest; FT-1's [`fab/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/6b0224624a72948ff8afe2dd3e91acd4451666dc/desktop-lpbf/fast-track/fab/README.md)
-sends its bent and flat sheet to SendCutSend and mills its PEEK. The crosswalk ([§2](https://github.com/vertical-cloud-lab/byu-vcl/blob/dac6b5fd0c6925a5e1cbf5edb96d49489caace7e/docs/mit-htmaa/README.md#2-laser-waterjet-and-nc-knife-cutting)):
+sends its bent and flat sheet to SendCutSend and mills its PEEK. The crosswalk ([§3.2](https://github.com/vertical-cloud-lab/byu-vcl/blob/dac6b5fd0c6925a5e1cbf5edb96d49489caace7e/docs/mit-htmaa/README.md#2-laser-waterjet-and-nc-knife-cutting)):
 "No laser, waterjet, vinyl or plasma cut appears anywhere"; the HBLL makerspace laser (24 × 18 in. bed) and CTB 108's
 staff-run waterjet were considered and turned down for the OT-2 lid. That thread
 ([byu-vcl PR 234](https://github.com/vertical-cloud-lab/byu-vcl/pull/234#issuecomment-5843062048)) also found a laser
@@ -627,7 +628,8 @@ gen or Ryzen 7, 16 GB, an NVIDIA 2060 with 6 GB; Wi-Fi 6 or a cable), $0-2,500 (
 
 ## 7. Not covered
 
-- **Molding and casting** (the crosswalk's item 4) and **networking** (item 6) have no use on either machine.
+- **Molding and casting** (the crosswalk's gap 4) and the **BLE, LoRa and mesh networking** half of its gap 6 have no
+  use on either machine; gap 6's FPGA half is §2's closed-loop box.
 - **Nothing here was quoted.** LACO, BYU's shops, the ELC and the campus vacuum labs were not contacted; scope, probe,
   mill and detector prices are list prices or search snippets read on 2026-12-09.
 - **The desktop-CNC hours are estimates:** nobody has cut these parts on a 200 W spindle. The removal rates (1-3 cm³/min
