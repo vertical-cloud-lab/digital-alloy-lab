@@ -287,11 +287,12 @@ class Replay:
         tx = K.Cell._tx
         TT = Tm((K.STATIONS["T"], 0.0, TL.TRUNNION["h_axis"]))
         out.append(("Trunnion stands", tx(TL.mesh("trunnion_stands")[0], TT), "#c9a227"))
-        out.append(("Fixture B", tx(TL.mesh("fixture_B", K.Z_B)[0], Tm((K.STATIONS["B"], 0.0, K.Z_B + 175.0))), "#c9a227"))
+        out.append(("Fixture B", tx(TL.mesh("fixture_B", K.Z_B)[0], Tm((K.STATIONS["B"], 0.0, K.Z_B + 175.0 + K.C._MP.FRAME_RISE))),
+                    "#c9a227"))      # as cell2.Cell places it: the chamber where runs 1-17 had it, the plate 140 mm lower (2026-12-09)
         out.append(("Fixture P", tx(TL.mesh("fixture_P", K.Z_P)[0], Tm((K.STATIONS["P"], 0.0, K.Z_P + 20.0))), "#c9a227"))
         out.append(("Stack nest", tx(TL.mesh("nest_stack")[0], Tm((K.STATIONS["stack"], 0.0, b["top"] + 146.0))), "#c9a227"))
         out.append(("Module nest inv", tx(TL.mesh("nest_body_inv")[0], Tm((K.STATIONS["body_inv"], 0.0, b["top"] + 140.0))), "#c9a227"))
-        out.append(("Module nest up", tx(TL.mesh("nest_body_up")[0], Tm((K.STATIONS["body_up"], 0.0, b["top"] + 200.0))), "#c9a227"))
+        out.append(("Module nest up", tx(TL.mesh("nest_body_up")[0], Tm((K.STATIONS["body_up"], 0.0, b["top"] + K.NEST_UP_Z))), "#c9a227"))
         if hasattr(K, "T_blade_nest"):      # round 10 (W2, F26a-F27): the blade cartridge's two-pin bench nest
             out.append(("Blade nest", tx(TL.mesh("nest_blade")[0], K.T_blade_nest()), "#c9a227"))
         return out

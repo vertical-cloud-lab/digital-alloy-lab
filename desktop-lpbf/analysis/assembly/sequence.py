@@ -31,7 +31,18 @@ Step fields (run_assembly.py reads them):
 """
 from __future__ import annotations
 
+import pathlib
+import sys
+
+if str(pathlib.Path(__file__).resolve().parents[2] / "cad") not in sys.path:
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "cad"))
+import module_params as _MP  # noqa: E402  (pure Python, in cad/)
+
 UP, DN = (0.0, 0.0, 1.0), (0.0, 0.0, -1.0)
+# 2026-12-09 (run 19): the frame stands 140 mm taller and every module's rod is 161 mm (was 91), for the M50C's stroke
+# (tensile-bars.md §10.4). The grasps and the bit below that read machine z under the chamber follow them
+_RISE = _MP.FRAME_RISE
+_DROD = _MP.ROD_L - 91.0
 # round 10: where F18 leaves the recoater's carriage group (mm along +x from its park at x -106): the middle, the tending robot's
 # blade-cartridge position (analysis/robot/ops.py job_blade), so F26 puts the cartridge in by its fin as that job takes it out
 RECOATER_MID = 106.0
@@ -40,7 +51,7 @@ RECOATER_MID = 106.0
 # along y, where the front finger now sits inside the block; so arm A takes the block by its two end faces, fingers along x
 # (81 mm across, in the 2F-85's 85 mm stroke: 2 mm a side as it opens round it), at its mid-height and mid-depth. The pads
 # (22 mm along y) stay behind the sleeves, and the fingertips stop 7 mm short of the gland plate's underside at the seat.
-ROD_END_GRASP = dict(point=(0.0, -8.0, -132.0), z=UP, x=(1.0, 0.0, 0.0), width=81.0)
+ROD_END_GRASP = dict(point=(0.0, -8.0, -132.0 - _DROD), z=UP, x=(1.0, 0.0, 0.0), width=81.0)   # zc = -211 since the 161 mm rod
 
 
 def P(id, label, keys, grp, phase, path, tool="gripper", actor="A", **kw):
@@ -125,8 +136,10 @@ def steps(module="M50"):
         "body", "body_inv", [(0, 0, 0), (0, 0, -260)], merge="stack", moved=True,
         grasp=ROD_END_GRASP, hold_first=dict(joint=f"gland_{m}", k=2),
         note="the bore seal and the block enter the honed bore square, over the bore's bottom lead-in"))
-    a(S("M20", "Six M4 x 20 gland-plate screws on the arc behind the rod end's block (round 6, joints.py)", f"gland_{m}", "body", "body_inv",
-        torque_Nm=2.2))
+    # run 19 (2026-12-09): the rod is 161 mm (was 91), so its end stands 70 mm further out of the upside-down module; in run 19's first
+    # pass the driver met the rod end and the arm the bench, so the driver works on a 110 mm bit extension, above the rod end
+    a(S("M20", "Six M4 x 20 gland-plate screws on the arc behind the rod end's block (round 6, joints.py; 110 mm bit extension since the "
+        "161 mm rod)", f"gland_{m}", "body", "body_inv", torque_Nm=2.2, long_bit=110.0))
     # the round-4 handle runs from under the gland plate up the front of the tube and forward to the robot grip block; slid in
     # along y (runs 1-2) its start pose was out of arm A's reach, so run 3 lowered it from above. On the round-5 rod end that
     # drops its two side arms through the type K sleeves (run 4's first pass: blocked after 18 mm). Round 6: lowered 15 mm in
@@ -137,8 +150,11 @@ def steps(module="M50"):
     # riser across its 6 mm with one finger behind it (that finger met the power sleeve).
     a(P("M21", "Handle lowered in front of the rod end's sleeves, then slid 15 mm back onto the gland plate (module upside down; held by "
         "its riser's two ends from above)", ["handle (6061"], "body", "body_inv", [(0, 0, 0), (0, -15, 0), (0, -15, -40)],
-        grasp=dict(point=(0.0, -63.4, -88.0), z=UP, x=(1.0, 0.0, 0.0), width=48.0)))
-    a(S("M22", "Two M4 handle screws", f"handle_{m}", "body", "body_inv", torque_Nm=2.2))
+        # run 19 (2026-12-09): taken from above, the 2F-85's body now sits among the rod end's sleeves (the 161 mm rod puts the rod end
+        # 70 mm further out), so it takes the riser from the front, fingers across its 48 mm
+        grasp=dict(point=(0.0, -63.4, -88.0), z=(0.0, 1.0, 0.0), x=(1.0, 0.0, 0.0), width=48.0)))
+    a(S("M22", "Two M4 handle screws (110 mm bit extension, as M20, since the 161 mm rod)", f"handle_{m}", "body", "body_inv",
+        torque_Nm=2.2, long_bit=110.0))
     a(P("M23", "Striker disc onto the rod end", ["Striker disc"], "body", "body_inv", [(0, 0, 0), (0, 0, -60)]))
     a(S("M24", "Three M3 x 10 flat-head striker screws", f"striker_{m}", "body", "body_inv", torque_Nm=1.1))
     # round 6: the hermetic connector (a LEMO 1B on a 2-014 in a side boss) is gone. The rod end is a 316L block with seven Solid
@@ -203,6 +219,18 @@ def steps(module="M50"):
         "chamber_inv", torque_Nm=1.1))
     a(P("C02", "Locating dowel and diamond pin into the floor", ["Locating dowel"], "chamber", "chamber_inv", [(0, 0, 0), (0, 0, -60)],
         force="dowel"))
+    # run 19 (2026-12-09): the floor's port is 119 x 100 since the tensile-bar modules, and the round modules' Ø96 H7 bore and its lead-in
+    # are in a 6061 port insert that fills it (modules_low.add_port_insert; B3 takes its place for a campaign, by hand). Runs 17-18 had
+    # no step for it, so C10 put the module into the empty port. Upside down, the rebate faces up and the insert drops in from above
+    # with its cord in the flange's groove; four M4 flat-head screws go into the rebate's inserts (joints.py "port")
+    a(N("C02b", "Port cord (3.53 mm FKM, vulcanized loop) into the port insert's flange groove, the insert flange-up on the bench, "
+        "PFPE film to hold it when the flange faces down", "person (bench)",
+        "A cord loop into a groove on a loose part; the planner's roller follows only the floor's and the lid's glands (C00b, F29). "
+        "Not checked here: the bench is not modelled."))
+    a(P("C02c", "Port insert (6061, with its cord) into the floor's port and rebate from above: the vacuum gripper on its flange face",
+        ["Port insert (", "Port O-ring, port insert"], "chamber", "chamber_inv", [(0, 0, 0), (0, 0, -150)], tool="vacuum"))
+    a(S("C02d", "Four M4 x 10 flat-head port screws through the insert's flange into the rebate's inserts", "port", "chamber",
+        "chamber_inv", torque_Nm=2.2))
     a(dict(do="seal", id="C03", label="Outlet-plenum O-ring (2-044) into the plenum's flange groove, plenum on a nest, PFPE film",
            keys=["Outlet plenum O-ring"], grp="plenum_out", phase="chamber_inv", method="ring", ring="outlet_plenum", tool="gripper+caps",
            actor="B", path=[(0, 0, 0), (0, 0, 60)]))
@@ -273,7 +301,8 @@ def steps(module="M50"):
         ["Z actuator", "Z bracket", "Z servo", "Z carriage", "Z lift arm", "Pot magnet"], "chamber", "chamber_inv",
         [(0, 0, 0), (0, 0, -150)], grasp=dict(point=(0.0, 80.0, -170.0), z=UP, x=(1.0, 0.0, 0.0)), note="its screws to the flange are not drawn"))
     a(P("C14", "Four legs onto the floor, one at a time", ["@legs"], "chamber", "chamber_inv", [(0, 0, 0), (0, 0, -120)], per_solid=True))
-    a(S("C15", "One M6 x 25 down each leg's Ø11 bore (160 mm bit extension)", "legs", "chamber", "chamber_inv", torque_Nm=7.4, long_bit=165.0))
+    a(S("C15", "One M6 x 25 down each leg's Ø11 bore (300 mm bit extension: the legs are 140 mm longer since 2026-12-09; 160 mm before)",
+        "legs", "chamber", "chamber_inv", torque_Nm=7.4, long_bit=165.0 + _RISE))
     # round 6 (run 6): the jar sensor's bracket (the bin sensor's since 2026-12-06) bolts to the front-right leg's back face. Upright
     # (F09, F09b in run 5) arm A could not reach it from the front, and the bracket's M4 were hemmed in by the base plate; upside down
     # (run 6's first pass) arm A's forearm met the frame and its wrist the legs and the Z servo. So it is fitted to the leg before the
@@ -296,8 +325,8 @@ def steps(module="M50"):
     # =========================================================== chapter 4b: base plate and posts on Fixture B
     a(dict(do="dual", id="F01", label="Process base plate (11.8 kg) onto Fixture B: the hoist lifts, both arms guide", keys=["Base plate, process"],
            grp="machine", phase="upright", path=[(0, 0, 0), (0, 0, 150)], lift_aid="hoist: a person runs a small chain hoist on a jib with a lifting bar; the two arms only guide the part along the checked path (Edison r7 review: no standard or precedent for two arms on separate MiR250s sharing a load over ~10 kg)",
-           grasps={"A": dict(point=(-370.0, -265.0, -167.5), z=(0.0, 1.0, 0.0), x=(0.0, 0.0, 1.0)),
-                   "B": dict(point=(260.0, 215.0, -167.5), z=(0.0, -1.0, 0.0), x=(0.0, 0.0, 1.0))}))
+           grasps={"A": dict(point=(-370.0, -265.0, -167.5 - _RISE), z=(0.0, 1.0, 0.0), x=(0.0, 0.0, 1.0)),
+                   "B": dict(point=(260.0, 215.0, -167.5 - _RISE), z=(0.0, -1.0, 0.0), x=(0.0, 0.0, 1.0))}))
     a(N("F02", "Levelling mounts", "person", "They thread in when the finished process module goes onto the tray (chapter 5); "
         "until then Fixture B carries the plate on its ends."))
     # round 6 (the merged layout): the zero-point release valve stands on the base plate behind the left-hand module, under the floor
@@ -309,12 +338,14 @@ def steps(module="M50"):
            frm="chamber_inv", to="chamber_up_T", sign=-1.0))
     a(dict(do="dual", id="F05b", label="Chamber assembly (19.6 kg, with the module, zero-point clamps, Z stage and legs) from the trunnion "
            "onto the base plate: the hoist lifts, both arms guide it by two legs", keys=["@chamberset"], lift_aid="hoist: a person runs a small chain hoist on a jib with a lifting bar; the two arms only guide the part along the checked path (Edison r7 review: no standard or precedent for two arms on separate MiR250s sharing a load over ~10 kg)", grp="machine", phase="upright", frm="chamber_up_T", whole=True, merge="chamber",
-           path=[(0, 0, 0), (0, 0, 120)], docks="TB", grip_gap=30.0, lift=320.0,
+           path=[(0, 0, 0), (0, 0, 120)], docks="TB", grip_gap=30.0, lift=320.0 + _RISE,   # run 20: +140, the legs hit the stands
            # round 6: at z -95 arm B's inner finger on the back-right leg (x 126-156, y 81-111 since round 6) ran into the right
            # zero-point module (z -109 to -89); at -135 arm A's adapter met the base plate at the end of the carry (run 5). So A keeps
            # -95 (its front-left leg is clear of the left module), and B holds its leg's centre at -124: pads 2 mm under the module
+           # run 19 (2026-12-09): in run 18 the carried assembly met B's right fingertip at -124; the legs run 140 mm further down
+           # since the rise (to -300), so B takes its leg at -180, 58 mm under the zero-point modules and 109 mm over the plate
            grasps={"A": dict(point=(-135.0, -90.0, -95.0), z=(0.0, 1.0, 0.0), x=(1.0, 0.0, 0.0)),
-                   "B": dict(point=(141.0, 96.0, -124.0), z=(0.0, -1.0, 0.0), x=(1.0, 0.0, 0.0))}))
+                   "B": dict(point=(141.0, 96.0, -180.0), z=(0.0, -1.0, 0.0), x=(1.0, 0.0, 0.0))}))
     a(S("F06", "Eight M6 x 25 base-plate-to-leg screws, from under the plate", "legs_base", "machine", "upright", torque_Nm=7.4))
     a(N("F06b", "Release-air line: Ø4 tube from the valve through a union Y to both zero-point modules' push-in elbows (in place of the "
         "temporary line); the valve's supply comes from the rack's air prep in chapter 5", "person",
@@ -458,29 +489,41 @@ def steps(module="M50"):
                                                                          "Drawer latch receptacles"],
         "machine", "upright", [(0, 0, 0), (0, 0, 340)], tool="vacuum", grasp=dict(point=(105.0, 40.0, 136.0), z=DN, x=(1.0, 0.0, 0.0)),
         hold_first=dict(joint="lid", k=2)))
-    a(S("F31", "Eighteen M5 x 25 lid screws, star pattern (twenty until the upper slot took the two at x +/-20 on the back edge)", "lid",
+    a(S("F31", "Sixteen M5 x 25 lid screws, star pattern (eighteen until the Ø100 slide's drawer took the two at x +/-42 on the front "
+        "edge, 2026-12-09; twenty until the upper slot took the two at x +/-20 on the back edge)", "lid",
         "machine", "upright", torque_Nm=4.2))
-    a(N("F31b", "LP port: its 2-025 into the lid's face groove and the blanking cap over it (4 x M4, not drawn)", "person",
+    a(N("F31b", "LP port: its 2-026 into the lid's face groove and the blanking cap over it (4 x M4, not drawn)", "person",
         "The steep camera's boss replaces the cap when step 5 is bought (decisions.md item 16, 2026-12-09)"))
-    a(dict(do="seal", id="F32", label="Window-flange O-ring (2-036) into the flange's lower groove, PFPE film", keys=["Window-flange O-ring"],
+    a(dict(do="seal", id="F32", label="Window-flange O-ring (2-044) into the flange's lower groove, PFPE film", keys=["Window-flange O-ring"],
            grp="wflange", phase="upright", method="ring", ring="window_flange", tool="gripper+caps", actor="B", path=[(0, 0, 0), (0, 0, -60)]))
-    a(P("F33", "Field stop", ["Field-stop"], "machine", "upright", "explode"))
+    # run 19 (2026-12-09): the field stop fills the Ø88 lid bore (a 5 mm ring, Ø41 opening on M50, about 64 g), past the 2F-85's 85 mm
+    # stroke (run 18), so the small-part nozzle takes it by its face
+    a(P("F33", "Field stop (a Ø88 ring: the small-part nozzle on its face)", ["Field-stop"], "machine", "upright", "explode", tool="nozzle",
+        grasp=dict(point=(32.0, 0.0, 136.0), z=DN, x=(1.0, 0.0, 0.0))))
     a(P("F33b", "Window flange with its O-ring (Ø100: the vacuum gripper)", ["Window flange", "Window-flange O-ring"], "machine", "upright",
         "explode", merge="wflange", moved=True, tool="vacuum", grasp=dict(point=(0.0, 0.0, 158.0), z=DN, x=(1.0, 0.0, 0.0)),
         hold_first=dict(joint="window", k=2)))
     a(S("F34", "Six counterbored M4 x 16 window-flange screws (torque-controlled)", "window", "machine", "upright", torque_Nm=2.2))
-    a(dict(do="seal", id="F35", label="Window O-ring (2-031) into the flange's seat groove", keys=["Window O-ring"], grp="machine",
+    a(dict(do="seal", id="F35", label="Window O-ring (2-043) into the flange's seat groove", keys=["Window O-ring"], grp="machine",
            phase="upright", method="ring", ring="window_lower", tool="gripper+caps", actor="B", path=[(0, 0, 0), (0, 0, 60)]))
-    a(P("F36", "Ø2 in. fused-silica window onto its O-ring", ["fused-silica window"], "machine", "upright", "explode",
-        grasp=dict(point=(0.0, 0.0, 152.0), z=DN, x=(1.0, 0.0, 0.0))))
-    a(P("F37", "FKM flat ring", ["Window clamp ring"], "machine", "upright", "explode"))
+    # run 19 (2026-12-09): the Ø100 window sits 0.6 mm inside its counterbore, so no fingers fit round it (run 18: the fingertip met
+    # the flange); the ring pad's center plug holds it by its top face instead (86 g)
+    # run 20 (2026-12-09): from its explode offset (380 mm up) the ring pad's 100 mm stem put arm A's wrist out of reach (run 19: no IK
+    # at the start pose), so the window comes straight down its last 80 mm, as the scan head's does (F56b)
+    a(P("F36", "Ø100 x 5 mm fused-silica window onto its O-ring (the ring pad on its top face)", ["fused-silica window"], "machine",
+        "upright", [(0, 0, 0), (0, 0, 80)], tool="ringpad", grasp=dict(point=(0.0, 0.0, 156.0), z=DN, x=(1.0, 0.0, 0.0))))
+    # run 19 (2026-12-09): the window's flat ring is Ø99.8 x 94.4, 1 mm squeezed to 0.75: 100 mm across, past the 2F-85's stroke (run 18),
+    # and too narrow and limp for the nozzle or the ring pad. A person lays it, as the LW and BW windows' flat rings (F11)
+    a(N("F37", "FKM flat ring (Ø99.8 x 94.4, 1 mm) laid on the window", "person",
+        "100 mm across, 2.7 mm wide and limp: past the 2F-85's 85 mm stroke and too narrow for the nozzle's or the ring pad's cup; "
+        "as the LW and BW windows' flat rings (F11)"))
     a(P("F37b", "Window retaining ring (Ø100: the vacuum gripper)", ["Window retaining ring"], "machine", "upright", "explode", tool="vacuum",
         grasp=dict(point=(0.0, 0.0, 163.0), z=DN, x=(1.0, 0.0, 0.0)), hold_first=dict(joint="window_ring", k=2)))
     a(S("F38", "Six M3 x 10 retaining-ring screws (torque-controlled: clamp the silica evenly)", "window_ring", "machine", "upright",
         torque_Nm=0.8))
-    a(P("F39", "Cover-slide drawer (2-033 in its half-dovetail, put in on the bench) into the lid's front edge",
+    a(P("F39", "Cover-slide drawer (2-040 in its half-dovetail, put in on the bench) into the lid's front edge",
         ["Cover-slide drawer", "Cover slide (", "Drawer O-ring", "Drawer latches"], "machine", "upright", [(0, 0, 0), (0, -200, 0)],
-        bench_person=("the 2-033 pressed into the drawer's half-dovetail and inspected by a person on the bench (stretched under the "
+        bench_person=("the 2-040 pressed into the drawer's half-dovetail and inspected by a person on the bench (stretched under the "
                       "retaining lip: Edison r7 keeps this manual until validated)", 3.0),
         force="drawer", grasp=dict(point=(0.0, -126.0, 127.0), z=(0.0, 1.0, 0.0), x=(1.0, 0.0, 0.0))))
     a(N("F40", "Quarter-turn drawer latches", "robot (custom bit)", "Two quarter-turn studs, turned with a slotted bit on the "

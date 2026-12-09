@@ -35,7 +35,11 @@ ARM_Z = MIR["H"] + MIR["cab_h"] + MIR["plate"]   # 800: arm base above the floor
 ARM_OFF = 130.0                           # the arm sits 130 mm toward the work from the MiR's centre (cell.py)
 BENCH = dict(x0=-1550.0, x1=-750.0, y0=-400.0, y1=400.0, top=760.0, t=40.0)
 ARM_Y = 640.0                             # |y| of the arm bases: 240 mm off the bench edge, as PR 318 parks at the VLM face
-Z_B = 1000.0                              # Fixture B: underside of the process base plate above the floor (screws from below with the angle-head nutrunner)
+# Fixture B: underside of the process base plate above the floor (screws from below with the angle-head nutrunner). 860 since the
+# frame rose 140 mm (2026-12-09): the chamber stays at the height runs 1-17 checked (its powder plane 1175 mm over the floor) and the
+# plate comes down with the frame; run 18 kept 1000 and the stand's columns stood 140 mm up through the plate
+Z_B = 1000.0 - C._MP.FRAME_RISE
+NEST_UP_Z = 280.0                         # the upright module nest's frame over the bench top: 280 since the 161 mm rod (200 before)
 Z_P = 1000.0                              # Fixture P: underside of the chamber floor plate above the floor
 # run 2: the chamber turns over in a trunnion positioner (station T, on the floor) instead of in the two arms; Fixture C left
 STATIONS = dict(stack=-1400.0, body_inv=-1250.0, body_up=-1100.0, P=-350.0, T=350.0, B=1350.0)
@@ -312,7 +316,7 @@ class Cell:
         self.static["Trunnion jaws"] = Body("Trunnion jaws", v, f, kind="fixture", color="#d18a1f")
         self.static["Trunnion jaws"].place(TT)
         self.jaw_angle = 0.0
-        TB = Tm(p=(STATIONS["B"], 0.0, Z_B + 175.0))
+        TB = Tm(p=(STATIONS["B"], 0.0, Z_B + 175.0 + C._MP.FRAME_RISE))
         self.T_fix["B"] = TB
         self._add("Fixture B (open stand)", self._tx(TL.mesh("fixture_B", Z_B)[0], TB), "#c9a227", "fixture")
         TP = Tm(p=(STATIONS["P"], 0.0, Z_P + 20.0))
@@ -322,7 +326,9 @@ class Cell:
         self._add("Stack nest", self._tx(TL.mesh("nest_stack")[0], T), "#c9a227", "fixture")
         T = Tm(p=(STATIONS["body_inv"], 0.0, b["top"] + 140.0))
         self._add("Module nest, upside down", self._tx(TL.mesh("nest_body_inv")[0], T), "#c9a227", "fixture")
-        T = Tm(p=(STATIONS["body_up"], 0.0, b["top"] + 200.0))
+        # run 20 (2026-12-09): 80 mm higher (posts 230 mm, were 150) since the rod is 161 mm (was 91): on the old nest the upright
+        # module's rod end reached 10 mm into the bench top (run 19, M26)
+        T = Tm(p=(STATIONS["body_up"], 0.0, b["top"] + NEST_UP_Z))
         self._add("Module nest, upright", self._tx(TL.mesh("nest_body_up")[0], T), "#c9a227", "fixture")
         self._add("Blade nest", self._tx(TL.mesh("nest_blade")[0], T_blade_nest()), "#c9a227", "fixture")
 
@@ -341,7 +347,7 @@ class Cell:
         if phase == "body_inv":            # module on its spigot face (machine z = 0)
             return Tm(p=(STATIONS["body_inv"], 0.0, b["top"] + 140.0)) @ Ry(180.0)
         if phase == "body_up":             # module upright, flange underside (machine z = -30) on the nest's posts
-            return Tm(p=(STATIONS["body_up"], 0.0, b["top"] + 200.0))
+            return Tm(p=(STATIONS["body_up"], 0.0, b["top"] + NEST_UP_Z))
         if phase == "chamber_up_P":        # floor plate's underside (machine z = -20) on Fixture P's column
             return self.T_fix["P"]
         if phase == "chamber_up_T":        # chamber upright in the trunnion's jaws, machine z 50 on the turn axis

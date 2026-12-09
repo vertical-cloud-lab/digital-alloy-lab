@@ -80,7 +80,7 @@ TOOLS = [
     (("fixture_P", 1000.0), "Fixture P",
      "The floor plate's pedestal: the frame is lowered onto its dowels and screwed from below (C00a-C01)",
      "welded steel, about $150", ""),
-    (("fixture_B", 1000.0), "Fixture B",
+    (("fixture_B", 860.0), "Fixture B",          # the plate's underside 860 mm over the floor (cell2.Z_B; 1000 before the 140 mm rise)
      "Two columns under the base plate, open below so the arms reach the leg and post screws (F01-F59)",
      "welded steel, about $250", ""),
     (("nest_stack",), "Kitting nests",

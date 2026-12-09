@@ -31,6 +31,12 @@ import numpy as np
 
 V = cq.Vector
 HERE = pathlib.Path(__file__).resolve().parent
+if str(HERE.parents[1] / "cad") not in __import__("sys").path:
+    __import__("sys").path.insert(0, str(HERE.parents[1] / "cad"))
+import module_params as _MP  # noqa: E402  (pure Python, in cad/)
+# 2026-12-09: the frame stands _MP.FRAME_RISE (140 mm) taller for the M50C's stroke, so the process base plate's underside is at
+# machine z -175 - 140 = -315 and Fixture B's columns stop there (run 18 had them at -175, 140 mm up through the plate)
+_RISE = _MP.FRAME_RISE
 OUT = HERE.parent / "out" / "assembly" / "tooling"
 CACHE = pathlib.Path(os.environ.get("ASM_DIR", "/tmp/asm")) / "tool-mesh-cache"
 
@@ -271,11 +277,11 @@ def fixture_C():
 
 
 def fixture_B(z_top, x0=-420.0, x1=310.0, y0=-265.0, y1=215.0):
-    """Stand for the process base plate, machine frame with the floor at z_top below the plate's underside (z = -175): two
+    """Stand for the process base plate, machine frame with the floor at z_top below the plate's underside (z = -315; -175 before the 2026-12-09 rise): two
     120 x 200 columns under the plate (x -300..-180 and 200..300, y -100..100), clear of the legs' and posts' base screws and
     the Z actuator, on a floor plate. Nothing stands beside or above the plate, so the arms reach the chamber's side walls
     and the plate's whole underside (run 1 had end frames that blocked the right-wall screws: F16, F23, F52)."""
-    zb = -175.0
+    zb = -175.0 - _RISE                 # the plate's underside: -315 since the 140 mm rise (2026-12-09)
     zf = zb - z_top
     cols = [_box(xa, xb, -100.0, 100.0, zf + 20.0, zb) for xa, xb in ((-300.0, -180.0), (200.0, 300.0))]
     foot = _box(-340.0, 340.0, -160.0, 160.0, zf, zf + 20.0)
@@ -428,7 +434,7 @@ def nest_body_inv():
     return _cyl(65.0, -140.0, 0.0).cut(_cyl(26.5, -141.0, 0.1))
 
 
-def nest_body_up(depth=150.0):
+def nest_body_up(depth=230.0):       # 230 (was 150) since the 161 mm rod (2026-12-09): cell2 stands it 80 mm higher on the bench
     """Module upright, held under its flange (machine z = -30) on three 10 mm posts at r = 48, 20/90/160 deg (none in front,
     where the 2F-85 comes in for the turn-over): clear of
     the collar and gland plate (r 40.4), the gland screws' heads (r <= 38.4), the captive-screw tabs at x +-58..64, the
@@ -499,7 +505,7 @@ def export_steps():
     made = {}
     for name, fn in (("spigot_mandrel", spigot_mandrel), ("spigot_pusher", spigot_pusher), ("rod_bullet", rod_bullet),
                      ("ring_loader", ring_loader), ("roller_3p2", lambda: roller(3.2)[0]), ("roller_1p4", lambda: roller(1.4)[0]),
-                     ("fixture_C", fixture_C), ("fixture_P", lambda: fixture_P(1000.0)), ("fixture_B", lambda: fixture_B(1000.0)),
+                     ("fixture_C", fixture_C), ("fixture_P", lambda: fixture_P(1000.0)), ("fixture_B", lambda: fixture_B(1000.0 - _RISE)),
                      ("trunnion_stands", trunnion_stands), ("trunnion_jaws", trunnion_jaws), ("nozzle", lambda: nozzle()[0]), ("pin_pusher", lambda: pin_pusher()[0]), ("ring_pad", lambda: ring_pad()[0]), ("liner_wand", lambda: liner_wand()[0]),
                      ("nest_stack", nest_stack), ("nest_body_inv", nest_body_inv), ("nest_body_up", nest_body_up), ("nest_blade", nest_blade),
                      ("ring_caps_left", lambda: ring_caps()["left_finger_tip"]), ("ring_caps_right", lambda: ring_caps()["right_finger_tip"])):
