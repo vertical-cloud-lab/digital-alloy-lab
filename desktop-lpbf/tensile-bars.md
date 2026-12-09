@@ -11,7 +11,7 @@ The numbers come from four sources, all re-runnable:
 |---|---|---|
 | [`analysis/tensile/plates.py`](analysis/tensile/plates.py) | the specimens, their blanks, what fits on each candidate plate, powder and build time | [`plates.md`](analysis/out/tensile/plates.md), [`plates.png`](analysis/out/tensile/plates.png) |
 | [`analysis/tensile/optics_reach.py`](analysis/tensile/optics_reach.py) | scan angles and the clear diameter each opening in the lid or window stack needs, on both machines | [`optics_reach.md`](analysis/out/tensile/optics_reach.md) |
-| [`analysis/tensile/cfd_cases.py`](analysis/tensile/cfd_cases.py), [`cfd_post.py`](analysis/tensile/cfd_post.py) | the full machine's cross-flow re-run in OpenFOAM for a 112 × 34 plate and a Ø120 plate | [`cfd.md`](analysis/out/tensile/cfd.md), [`cfd_planes.png`](analysis/out/tensile/cfd_planes.png) |
+| [`analysis/tensile/cfd_cases.py`](analysis/tensile/cfd_cases.py), [`cfd_post.py`](analysis/tensile/cfd_post.py) | the full machine's cross-flow re-run in OpenFOAM for a 112 × 34 plate and a Ø120 plate | [`cfd.md`](analysis/out/tensile/cfd.md), [`cfd_planes.png`](analysis/out/tensile/cfd_planes.png); B on the fine mesh, [`cfd_fine.md`](analysis/out/tensile/cfd_fine.md) |
 | [`analysis/tensile/ft1_cfd/`](analysis/tensile/ft1_cfd/) | FT-1's own purge-box CFD case (PR 294) with the plate and nozzle lengthened | [`ft1_cfd.md`](analysis/out/tensile/ft1_cfd.md) |
 | [`analysis/tensile/sections.py`](analysis/tensile/sections.py) | side sections of option B on both machines: openings drawn and needed, the beam's envelope | [`sections.png`](analysis/out/tensile/sections.png) |
 
@@ -42,8 +42,8 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
   - **What it can keep unchanged:**
     - the recoater: its dose line at x −90 and overflow at x +90 already span a 112 mm plate;
     - the scan head and lens: the bar ends need 0.33 rad of the galvo's ±0.35 rad;
-    - the gas: today's 200 + 40 L/min holds both blanks at 2.6–3.2 m/s, 3 mm above the powder, 100 % of their area at
-      2.5 m/s or more (§6).
+    - the gas: today's 200 + 40 L/min holds both blanks at 2.5–3.2 m/s, 3 mm above the powder, 100 % of their area at
+      2.5 m/s or more, on the coarse mesh and the fine one (§6).
   - **What changes:**
     - **the floor port**, from Ø96 to a rounded rectangle of about 124 × 46 mm, with an insert that keeps the round modules
       as they are;
@@ -439,6 +439,8 @@ apart, 3 mm from the edges.
 - **Gas: no change for the bars** (§6).
   - **Today's flow:** 200 + 40 L/min through the 120 mm slot holds both blanks at 2.61–3.21 m/s, 3 mm above the powder,
     **100 % of their area at 2.5 m/s or more**. The whole rectangle is at 97 %: its downstream corners are at 2.1 m/s.
+  - **On the fine mesh** the blanks are still at 100 %, but their slowest point falls to 2.53 m/s, along the downstream
+    blank's far edge, so the margin is small (§6.1).
   - **For the whole plate:** a 140 mm slot at 233 + 47 L/min brings the rectangle to 100 % for 641 Pa (+9 %). Only a
     full-plate build needs it.
 - **Heater and uniformity.**
@@ -759,7 +761,8 @@ The same three options:
 - **Layout:** [`gas-flow.md`](gas-flow.md)'s screened layout with the upper slot (the "fix" layout): screened slots, the
   35 mm channel, the KF-40 boot and the upper slot over the plate.
 - **Solver:** OpenFOAM v2406, simpleFoam, k-ω SST, the coarse mesh (178,000–206,000 cells), 800 iterations, residuals
-  under 10⁻³.
+  under 10⁻³. The base case, which is B as it stands, was re-run on the fine mesh (442,611 cells, 600 iterations mapped
+  from the coarse solution, as gas-flow.md ran its fine cases), with residuals under 3 × 10⁻³.
 - **How the cases are made:** [`cfd_cases.py`](analysis/tensile/cfd_cases.py) loads `analysis/cfd/make_case.py`
   unchanged and widens or shifts its inlet cavity, channel, link and boot:
   - **wide140:** the slot 20 mm wider;
@@ -767,12 +770,17 @@ The same three options:
 
   In every case the flow scales with the slot's width, so the speed through the slot doesn't change.
 - **Check:** the base case reproduces gas-flow.md's fix200 exactly: 2.94 m/s mean over the L75, 3 mm up, and 587 Pa.
+  On the fine mesh it reproduces gas-flow.md's fine run of the same layout: 2.96 m/s (2.61–3.30, against 2.60–3.30)
+  and 608 Pa.
 
 | Case | Flow (L/min) | Region, 3 mm above the powder | Mean (min–max), m/s | Share at ≥ 2.5 m/s | 10 mm up, mean | Bed shear, mean / max (Pa) | Pressure drop |
 |---|---|---|---|---|---|---|---|
 | base: today's chamber, 120 mm slot | 200 + 40 | Ø75 (control) | 2.94 (2.60–3.31) | 100 % | 2.34 | 0.080 / 0.090 | 587 Pa |
 | | | 112 × 34 plate | 2.87 (2.08–3.22) | 97 % | 2.21 | 0.080 / 0.094 | |
 | | | **two 104 × 13 blanks on it** | **2.89 (2.61–3.21)** | **100 %** | 2.28 | 0.080 / 0.094 | |
+| base, fine mesh | 200 + 40 | Ø75 (control) | 2.96 (2.61–3.30) | 100 % | 2.36 | 0.079 / 0.101 | 608 Pa |
+| | | 112 × 34 plate | 2.88 (2.21–3.22) | 98 % | 2.24 | 0.078 / 0.111 | |
+| | | **two blanks** | **2.90 (2.53–3.21)** | **100 %** | 2.31 | 0.076 / 0.108 | |
 | wide140: 140 mm slot | 233 + 47 | 112 × 34 plate | 2.87 (2.49–3.34) | 100 % | 2.30 | 0.080 / 0.096 | 641 Pa |
 | | | two blanks | 2.89 (2.51–3.32) | 100 % | 2.30 | 0.080 / 0.096 | |
 | r120: chamber 44 mm deeper, 160 mm slot | 267 + 53 | Ø110 | 2.77 (2.24–3.49) | 76 % | 2.27 | 0.078 / 0.103 | 704 Pa |
@@ -789,6 +797,18 @@ The same three options:
     from 3.22 to 3.04 m/s.
   - **Shear:** bed shear is the same as over today's L75. Its 0.09 Pa maximum is inside the 63 µm pick-up band, as for
     the L75 ([`gas-flow.md`](gas-flow.md) §3.4).
+  - **On the fine mesh B still holds, with less margin** ([`cfd_fine.md`](analysis/out/tensile/cfd_fine.md),
+    [`cfd_planes_fine.png`](analysis/out/tensile/cfd_planes_fine.png)).
+    - **Speed:** the blanks stay at 100 % at ≥ 2.5 m/s, but their slowest point falls from 2.61 to 2.53 m/s. It lies
+      along the downstream blank's far edge (y −13.5, x −40 to +40), and 2.4 % of the blanks' area is under 2.6 m/s.
+      Today's L75 is at 2.61 m/s at its slowest on the same mesh.
+    - **Along the flow:** at x = 50 the speed falls from 3.03 m/s upstream to 2.79 m/s downstream.
+    - **Shear:** 0.108 Pa at most over the blanks and 0.111 Pa over the plate, still under the band's 0.118 Pa top.
+      The strip of loose powder just upstream of the plate sees 0.089 Pa on average and 0.125 Pa at most, against
+      0.100 and 0.131 on the strip in front of today's L75.
+    - **What it means:** the bed slot already runs at the 200 L/min top of the blower's range (BOM G4), so more margin
+      would take a faster slot or the plate set a few millimeters toward the inlet. The first builds' fume and spatter
+      on the downstream bar will say whether it's needed.
 - **A 140 mm slot covers the whole plate but stirs the chamber more.** The gas under the cover slide (z 121) speeds up
   from 0.32 to 0.50 m/s. gas-flow.md ties that to more of the plume passing under the window, so it's for full-plate
   builds only.
@@ -797,8 +817,8 @@ The same three options:
     downstream.
   - **What it would take:** a still wider jet, about 350 L/min or more, or a different slot. That is beyond this study.
   - **Pressure:** the drop rises to 704 Pa, 20 % over today's.
-- **Mesh:** all on the coarse mesh. gas-flow.md's fine-mesh runs moved the plate's mean by up to 0.2 m/s, so read
-  the shares to about ±5 %.
+- **Mesh:** on the fine mesh the base case's means move by 0.01–0.02 m/s and the blanks' slowest point by 0.08 m/s.
+  wide140 and r120 ran on the coarse mesh only, so read their shares to about ±5 %.
 
 ### 6.2 FT-1
 
@@ -967,8 +987,9 @@ than stated in it.
 
   The module's sheets are DLP-031, 040–062, 065–066, 081–082, 084–095 and 117–119, and DLP-001–014 for the bin.
   `rerun_all.sh` doesn't run the robot jobs, the planner, the renders or the drawings.
-- **The cross-flow CFD.** Re-run `analysis/cfd/` with B drawn, on the fine mesh. The coarse-mesh result here (§6) is for
-  a flat plate with the module's actual walls left out.
+- **The cross-flow CFD.** Re-run `analysis/cfd/` with B drawn. The results here (§6, coarse and fine mesh) are for a
+  flat plate with the module's actual walls left out, and with the upper slot at z 114–118 as gas-flow.md ran it; the
+  model now draws it at z 110–114 ([`decisions.md`](decisions.md) item 8).
 - **FT-1's own checks,** for FT-1T: `cad/ft_checks.py`, the purge and heat CFD (`analysis/cfd/`), `analysis/fea/ft_thermal.py`,
   `ft_struct.py` (the door with a bigger bore), `cad/ft_cassette.py` and `control/`'s field limits.
 - **Numbers in the repo that are stale or don't agree,** found on the way:
@@ -1058,8 +1079,9 @@ snippets, as §1 says.
   - the gas;
   - the heater, piston, seals, oxygen and pump-down;
   - powder per build, shop hours, cost and schedule.
-- **The gas, re-run (§6).** The full machine's cross-flow in OpenFOAM: for B at today's flow and with a 140 mm slot, and
-  for Ø120. FT-1's own purge case with a 112 × 34 plate, four runs. Both control cases reproduce the repo's results.
+- **The gas, re-run (§6).** The full machine's cross-flow in OpenFOAM: for B at today's flow (on the coarse and the fine
+  mesh) and with a 140 mm slot, and for Ø120. FT-1's own purge case with a 112 × 34 plate, four runs. The control cases
+  reproduce the repo's results.
 - **The optics, re-run (§7).** Scan angles and the clear apertures each opening needs, on both machines, and the lid
   stack's footprint for A and B. The re-implementation reproduces optics.md's reach for today's L75.
 - **Sketches (§8):** top views of every candidate plate, side sections of B on both machines, and the CFD planes.
@@ -1073,7 +1095,8 @@ snippets, as §1 says.
   untouched, as the issue asked. So there is no interference check, FEA, drawing or BOM change yet; §9 lists what to
   re-run once a later run draws them.
 - **The CFD is a first pass:**
-  - the full machine's runs are on the coarse mesh, over a flat plate, with the module's walls left out;
+  - the full machine's runs are over a flat plate, with the module's walls left out and the upper slot 4 mm higher than
+    the model now draws it; only B's base case ran on the fine mesh, where its margin is 0.03 m/s;
   - Ø120 wasn't tried above 320 L/min;
   - FT-1T's nozzle and collector manifolds aren't modeled; the runs assume they spread the gas evenly.
 - **Heat:** no 3D thermal model of B, since the module model is axisymmetric, and no thermal or dwell run for FT-1T.

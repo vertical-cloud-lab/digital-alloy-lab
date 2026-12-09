@@ -8,7 +8,11 @@ Speeds at 1, 3 and 10 mm above the powder, the share at >= 2.5 m/s, bed shear, t
 the cover slide, the return flow over the plate and the pressure drop flange to flange.
 
 Run: /tmp/venv/bin/python desktop-lpbf/analysis/tensile/cfd_post.py /tmp/cfd/base /tmp/cfd/wide140 /tmp/cfd/r120
-Writes analysis/out/tensile/cfd.json, cfd.md and cfd_planes.png.
+Writes analysis/out/tensile/cfd.json, cfd.md and cfd_planes.png. The fine-mesh check of the base case:
+    /tmp/venv/bin/python desktop-lpbf/analysis/tensile/cfd_cases.py --case base --res fine --iters 600 --out /tmp/cfd/base_fine
+    desktop-lpbf/analysis/cfd/run_case.sh /tmp/cfd/base_fine map /tmp/cfd/base
+    /tmp/venv/bin/python desktop-lpbf/analysis/tensile/cfd_post.py --suffix=_fine /tmp/cfd/base_fine
+which writes cfd_fine.json, cfd_fine.md and cfd_planes_fine.png.
 """
 from __future__ import annotations
 
@@ -115,7 +119,7 @@ def plane(cs, z, ch_y, h=1.0):
     return x, y, np.where(m, np.hypot(u[:, 0], u[:, 1]), np.nan).reshape(X.shape)
 
 
-def main(paths):
+def main(paths, suffix=""):
     OUT.mkdir(parents=True, exist_ok=True)
     res = {}
     cases = []
@@ -146,10 +150,11 @@ def main(paths):
         res[name] = rec
         cases.append((name, cs, ch_y))
         print(name, json.dumps({k: rec["regions"][k]["z3"] for k in rec["regions"]}, indent=0)[:900])
-    (OUT / "cfd.json").write_text(json.dumps(res, indent=1))
+    (OUT / f"cfd{suffix}.json").write_text(json.dumps(res, indent=1))
 
     # markdown
-    L = ["# Cross-flow over the tensile-bar plates (coarse mesh, screened layout with the upper slot)", "",
+    mesh = " and ".join(sorted({cs.meta.get("res", "coarse") for _, cs, _ in cases}))
+    L = [f"# Cross-flow over the tensile-bar plates ({mesh} mesh, screened layout with the upper slot)", "",
          "Written by `analysis/tensile/cfd_post.py` from the cases of `analysis/tensile/cfd_cases.py` (issue #338). "
          "Horizontal gas speed (m/s) sampled 1, 3 and 10 mm above the powder; bed shear on the floor (Pa).", ""]
     for name, rec in res.items():
@@ -163,7 +168,7 @@ def main(paths):
                      f"({r['z10']['min']:.2f}–{r['z10']['max']:.2f}) | {r['bed_shear']['mean']:.3f} / {r['bed_shear']['max']:.3f} |")
         extra = {k: v for k, v in rec.items() if k.startswith("along") or k.startswith("upstream") or k.startswith("return") or k.startswith("under") or k.startswith("pressure")}
         L += ["", "```", json.dumps(extra, indent=1), "```", ""]
-    (OUT / "cfd.md").write_text("\n".join(L) + "\n")
+    (OUT / f"cfd{suffix}.md").write_text("\n".join(L) + "\n")
 
     # figure: speed at 3 mm, one panel a case, with the plates and blanks drawn
     fig, axs = plt.subplots(1, len(cases), figsize=(5.2 * len(cases), 4.6), squeeze=False)
@@ -182,14 +187,18 @@ def main(paths):
             for yc in (-7.5, 7.5):
                 ax.add_patch(plt.Rectangle((-52, yc - 6.5), 104, 13, fill=False, ec="#eb6834", lw=1.2))
         rec = res[name]
-        ax.set_title(f"{name}: {rec['q_bed_lpm']:.0f} + {rec['q_upper_lpm']:.0f} L/min, 3 mm above the powder", fontsize=9)
+        ax.set_title(f"{name}, {cs.meta.get('res', 'coarse')} mesh\n{rec['q_bed_lpm']:.0f} + {rec['q_upper_lpm']:.0f} L/min, "
+                     "3 mm above the powder", fontsize=9)
         ax.set_aspect("equal")
         ax.set_xlabel("x (mm), recoat direction")
         ax.set_ylabel("y (mm); gas flows in -y")
     fig.colorbar(im, ax=axs[0].tolist(), label="horizontal speed (m/s)", shrink=0.8)
-    fig.savefig(OUT / "cfd_planes.png", dpi=130, bbox_inches="tight")
-    print("wrote", OUT / "cfd.json", OUT / "cfd.md", OUT / "cfd_planes.png")
+    fig.savefig(OUT / f"cfd_planes{suffix}.png", dpi=130, bbox_inches="tight")
+    print("wrote", OUT / f"cfd{suffix}.json", OUT / f"cfd{suffix}.md", OUT / f"cfd_planes{suffix}.png")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    # --suffix=_fine writes cfd_fine.json, cfd_fine.md and cfd_planes_fine.png, leaving the coarse results alone
+    _args = sys.argv[1:]
+    _suffix = next((a.split("=", 1)[1] for a in _args if a.startswith("--suffix=")), "")
+    main([a for a in _args if not a.startswith("--suffix=")], _suffix)
