@@ -122,12 +122,13 @@ the frame re-run on it below):
   above the arm's top face (z 66.85). `dfm.py` gave a 0.15 mm web, and an M4 socket head (Ø7) would have sat 1.15 mm
   into the arm. `frame_features.py`'s `BW_BRACKET` now puts both holes at z 72.25 (was 69.25), in the bracket and in the
   back wall's two tapped holes behind them. An ISO 4762 M4 head seated on the flange clears the arm by 1.9 mm, and
-  `dfm.py`'s thinnest web on the bracket is 3.15 mm. Still open: the flange's sharp inside corner along the arm
-  (24.5 mm) needs the cutter's radius.
+  `dfm.py`'s thinnest web on the bracket is 3.15 mm. The flange's sharp inside corner along the arm (24.5 mm) needs the
+  cutter's radius; since the drawings' re-run on 2026-12-09 its sheet says so.
 - **Upper slot under the lid gland.** The slot's outer step tops out at z 115.18, 2.2 mm under the lid O-ring groove's
   floor (z 117.35), where the groove (y ≈ 98-102.6) crosses the step (y 99-111). The 3.35 mm `lpbf_low.py`'s comment gave
   is true only of the 4 mm exit (z 114); the comment now gives both and points to decisions.md for the ledge over the
-  slot. The O-ring's squeeze on that 2.2 mm web over 100 mm is not checked here.
+  slot. The O-ring's squeeze on that 2.2 mm web over 100 mm is not checked here. The chamber FEA later found the wall
+  over the slot too weak in its worst case, so the slot now has two ribs (below, and decisions.md).
 - **The upper slot's two steps ended at the same x ±50. Fixed.** `lpbf_low.py`'s `UPPER_SLOT` has `step_extra` 0.5: the
   6.35 mm step now ends at x ±50.5 and the 4 mm exit still at ±50, and `freecad_cam.py`'s slot runs to ±47.325. T15's
   shank clears the stock by 0.58 mm (was 0.16).

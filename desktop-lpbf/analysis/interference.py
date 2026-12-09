@@ -305,7 +305,7 @@ def solids_of(shape):
     return list(shape.Solids()) or [shape]
 
 
-def to_manifold(shape):
+def to_manifold(shape, name=None):
     ms = []
     for s in solids_of(shape):
         vs, ts = s.tessellate(TOL, 0.2)
@@ -320,7 +320,10 @@ def to_manifold(shape):
             tm.invert()
         m = mf.Manifold(mf.Mesh(vert_properties=np.asarray(tm.vertices, dtype=np.float32), tri_verts=np.asarray(tm.faces, dtype=np.uint32)))
         if m.status() != mf.Error.NoError or m.is_empty():
-            # fall back to the convex hull for a mesh manifold3d will not accept (rare; reported)
+            # fall back to the convex hull for a mesh manifold3d will not accept (rare; reported). The hull over-flags pairs, which
+            # the exact boolean then clears, but it also lists every designed contact inside it: on 2026-12-09 the runs on de783ac's
+            # model meshed the chamber body this way (the upper slot's step ended tangent to its exit) and listed 16 extra joints
+            print(f"  convex-hull fallback for {name or 'a part'}: manifold3d status {m.status()}", flush=True)
             m = mf.Manifold.hull_points(np.asarray(tm.vertices, dtype=np.float32))
         ms.append(m)
     if not ms:
@@ -366,7 +369,7 @@ class Model:
         self.names = [p.name for p in self.parts]
         self.man, self.fcl, self.bad = [], [], []
         for p in self.parts:
-            m = to_manifold(p.shape)
+            m = to_manifold(p.shape, p.name)
             self.man.append(m)
             self.fcl.append(to_fcl(p.shape)[0])
         self.ctx = [("context" in p.tags) for p in self.parts]

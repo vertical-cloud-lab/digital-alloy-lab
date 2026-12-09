@@ -396,6 +396,8 @@ CRIT = [  # (part-name key, feature, requirement, source): every row is read fro
      "alone does not fix it; a plain Ø4.5 hole with the screw head on the foot does",
      "machining.md (2026-12-06), joints.py bin_brackets, lpbf_low.BIN['brackets_y']"),
     ("Overflow bin grip fin", "DFM", "inside corners are drawn sharp: give them the cutter's radius", "dfm.py, machining.md (2026-12-06)"),
+    ("Layer light bracket", "DFM", "the flange's inside corner along the arm (24.5 mm) is drawn sharp: give it the cutter's radius",
+     "dfm.py, machining.md (2026-12-09)"),
     ("Overflow bin shaft front support", "C-shaped bore", "Ø5.10 (as modeled), on the right shaft's axis with the brackets' bores", "lpbf_low.py"),
     ("Overflow bin cam crank", "Arm and pin", "15 mm arm and a pin for the acetal grip, welded to the shaft's front end", "lpbf_low.BIN"),
     ("Overflow bin crank grip", "Bore", "Ø5.2 on the crank's Ø5 pin (turns freely); kept by a push-on ring", "lpbf_low.py"),

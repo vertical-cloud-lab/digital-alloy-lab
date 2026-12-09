@@ -1,11 +1,11 @@
 {
  "modules": {
   "process": {
-   "mass_kg": 94.4,
+   "mass_kg": 95.5,
    "com_mm": [
-    -22.7,
-    -1.4,
-    60.8
+    -23.3,
+    -0.4,
+    60.9
    ],
    "foot": [
     -370.0,
@@ -13,8 +13,8 @@
     -265.0,
     215.0
    ],
-   "com_height_above_tray_mm": 272.8,
-   "min_lever_mm": 186.4,
+   "com_height_above_tray_mm": 272.9,
+   "min_lever_mm": 185.4,
    "tip_accel_g": 0.68
   },
   "gas": {
@@ -60,23 +60,23 @@
    ]
   }
  },
- "total_kg": 290.4,
+ "total_kg": 291.5,
  "tray_limits_kg": {
   "Kardex Shuttle XP 500, 2450 mm tray (strong tray)": 490.0,
   "Modula MC50D": 500.0
  },
  "by_material": {
-  "mixed (vendor unit; mass from datasheet or estimate)": 141.5,
-  "6061-T6 aluminium": 60.4,
+  "mixed (vendor unit; mass from datasheet or estimate)": 141.9,
+  "6061-T6 aluminium": 60.6,
   "bearing / alloy steel": 45.6,
   "MIC-6 cast tooling plate": 24.7,
-  "316L stainless": 9.3,
+  "316L stainless": 9.8,
   "304 stainless": 4.3,
   "brass": 3.2,
   "laser-safety polycarbonate": 1.4,
   "AlSi10Mg powder (~50 % packing)": 0.1,
-  "FKM (Viton) 75A": 0.1,
   "UV fused silica": 0.1,
+  "FKM (Viton) 75A": 0.1,
   "17-4 PH stainless, H1025 (magnetic)": 0.0,
   "Macor machinable glass-ceramic": 0.0,
   "PTFE": 0.0,
@@ -192,7 +192,7 @@
    ]
   },
   {
-   "part": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+   "part": "Sealed side-channel blower (gas-tight, 240 L/min at 2.5-4 kPa: the bed slot, the upper slot and the slide purge; not chosen: envelope)",
    "module": "gas",
    "material": "mixed (vendor unit; mass from datasheet or estimate)",
    "mass_kg": 9.0,
@@ -279,12 +279,12 @@
    "part": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 4.273,
+   "mass_kg": 4.156,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    -1.121263832643987,
-    19.479187813054978,
-    60.014012775769075
+    1.8540219030029088,
+    18.423192093886737,
+    60.37406792289708
    ]
   },
   {
@@ -339,24 +339,24 @@
    "part": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 2.961,
+   "mass_kg": 2.96,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    -5.325927575722086,
-    1.3873224051016813,
-    -10.266249678682549
+    -5.370015295099562,
+    1.3852123715153928,
+    -10.266256385025123
    ]
   },
   {
    "part": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 2.635,
+   "mass_kg": 2.613,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    0.7888504597344369,
-    2.992645834907843,
-    127.98978463134746
+    1.1385829264230332,
+    2.586570337845826,
+    127.98614804174798
    ]
   },
   {
@@ -627,12 +627,12 @@
    "part": "Cross-flow inlet plenum + nozzle (316L, bolted flange)",
    "module": "process",
    "material": "316L stainless",
-   "mass_kg": 0.599,
+   "mass_kg": 0.594,
    "basis": "316L stainless x volume",
    "com": [
-    0.010185821298215006,
-    126.82895203493219,
-    15.574426020384212
+    0.21808826252261118,
+    126.82747094312526,
+    15.471163348374219
    ]
   },
   {
@@ -711,12 +711,12 @@
    "part": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
    "module": "process",
    "material": "316L stainless",
-   "mass_kg": 0.49,
+   "mass_kg": 0.489,
    "basis": "316L stainless x volume",
    "com": [
-    101.49999999999991,
-    -0.6903404689638413,
-    -53.18263356926017
+    101.49999999999993,
+    -0.7065578059352505,
+    -53.26146819811602
    ]
   },
   {
@@ -789,6 +789,18 @@
     190.5,
     -288.0,
     291.11
+   ]
+  },
+  {
+   "part": "Upper-slot throttling valve (1/2 in. face-seal ends, 316, Cv >= 4, set and locked at commissioning; not chosen: envelope)",
+   "module": "process",
+   "material": "mixed (vendor unit; mass from datasheet or estimate)",
+   "mass_kg": 0.35,
+   "basis": "catalogue/estimate",
+   "com": [
+    -24.0,
+    128.6190282752438,
+    66.99999999999999
    ]
   },
   {
@@ -897,6 +909,18 @@
     1.8166455122120347e-15,
     -115.19127782106001,
     -54.39257784826052
+   ]
+  },
+  {
+   "part": "Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.255,
+   "basis": "316L stainless x volume",
+   "com": [
+    0.29641295915758525,
+    121.29783398485044,
+    109.1978835790885
    ]
   },
   {
@@ -1272,6 +1296,18 @@
    ]
   },
   {
+   "part": "LW purge needle valve (1/8 in. tube, 316, metering; envelope), on the tube's riser: it rides with the tube; argon from the purge manifold on a slack PFA line (route not drawn)",
+   "module": "process",
+   "material": "mixed (vendor unit; mass from datasheet or estimate)",
+   "mass_kg": 0.12,
+   "basis": "catalogue/estimate",
+   "com": [
+    -187.22500000000002,
+    -18.97,
+    126.88745684435222
+   ]
+  },
+  {
    "part": "Z mounting flange (bolted under the floor)",
    "module": "process",
    "material": "6061-T6 aluminium",
@@ -1293,18 +1329,6 @@
     77.81433108101062,
     -46.68859864887159,
     148.3828602965333
-   ]
-  },
-  {
-   "part": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
-   "module": "process",
-   "material": "316L stainless",
-   "mass_kg": 0.102,
-   "basis": "catalogue/estimate",
-   "com": [
-    -3.1847217816723585e-10,
-    5.53840346161006e-10,
-    128.43119768741767
    ]
   },
   {
@@ -1365,6 +1389,18 @@
     -444.99999999999994,
     -337.0,
     37.99999999999999
+   ]
+  },
+  {
+   "part": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.092,
+   "basis": "catalogue/estimate",
+   "com": [
+    -3.5162209516059727e-10,
+    -11.866666666134497,
+    128.43119768741744
    ]
   },
   {
@@ -1488,6 +1524,18 @@
    ]
   },
   {
+   "part": "Layer light heat sink (custom 6061, black anodised, \u00d836 x 40, SM1 internal thread, five fins; envelope of a lathe part)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.07,
+   "basis": "catalogue/estimate",
+   "com": [
+    -170.93682321144271,
+    151.83508281982833,
+    40.34615022850222
+   ]
+  },
+  {
    "part": "Heater block M50 (6061-T6, bayonet socket)",
    "module": "process",
    "material": "6061-T6 aluminium",
@@ -1533,6 +1581,18 @@
     -7.62170809173729e-15,
     -129.53771279008555,
     0.8586109851089029
+   ]
+  },
+  {
+   "part": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.064,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    101.49999999999997,
+    2.6927387936825617,
+    -42.678071131016345
    ]
   },
   {
@@ -1620,6 +1680,18 @@
    ]
   },
   {
+   "part": "Layer light bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.06,
+   "basis": "catalogue/estimate",
+   "com": [
+    -147.46865135785634,
+    130.46502401047323,
+    64.68993309676058
+   ]
+  },
+  {
    "part": "Guard-door handle for the robot (\u00d812 x 130 bar on two \u00d810 standoffs, 6061)",
    "module": "process",
    "material": "6061-T6 aluminium",
@@ -1671,24 +1743,12 @@
    "part": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
    "module": "process",
    "material": "316L stainless",
-   "mass_kg": 0.053,
+   "mass_kg": 0.051,
    "basis": "316L stainless x volume",
    "com": [
     -139.64999999999998,
-    5.042983185875671,
-    60.73569790261133
-   ]
-  },
-  {
-   "part": "Layer-light LED bar (on the lid's underside, along the right wall)",
-   "module": "process",
-   "material": "mixed (vendor unit; mass from datasheet or estimate)",
-   "mass_kg": 0.05,
-   "basis": "catalogue/estimate",
-   "com": [
-    130.0,
-    -7.771561172376097e-16,
-    116.0
+    6.118791200101726,
+    62.00784620826099
    ]
   },
   {
@@ -1860,6 +1920,18 @@
    ]
   },
   {
+   "part": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.045,
+   "basis": "catalogue/estimate",
+   "com": [
+    101.49999999998813,
+    6.500000000000024,
+    -38.80458549552495
+   ]
+  },
+  {
    "part": "Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rings both sides)",
    "module": "process",
    "material": "6061-T6 aluminium",
@@ -1920,18 +1992,6 @@
    ]
   },
   {
-   "part": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.041,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    101.49999999999991,
-    2.2210442341749896,
-    -42.77966519980732
-   ]
-  },
-  {
    "part": "Z home and lower-limit sensors (2 x AutomationDirect KSE-AP-3F inductive M8, PNP NO, 3 mm flush, 40 mm long; 1 mm to the flag)",
    "module": "process",
    "material": "mixed (vendor unit; mass from datasheet or estimate)",
@@ -1941,6 +2001,30 @@
     -53.849315068493155,
     63.00000000000002,
     -158.5
+   ]
+  },
+  {
+   "part": "LW purge fitting (SAE-4 7/16-20 O-ring boss x 1/8 in. tube, 316, bored through with an O-ring sliding seal: an Ultra-Torr-type nut left snug, or two O-rings in the bore; the tube slides without undoing it; envelope, part not confirmed)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.04,
+   "basis": "catalogue/estimate",
+   "com": [
+    -166.27904465912195,
+    -18.97,
+    72.45
+   ]
+  },
+  {
+   "part": "LW purge stop bracket (316, made: a split collar clamped on the fitting's hex with an M3 pinch screw, clocked at fit-up, an arm, a fork whose 6.45 mm slot keys the tube's sleeve (the slot's closed end is the depth stop), and a plate carrying the lever's \u00d84 pin)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.04,
+   "basis": "catalogue/estimate",
+   "com": [
+    -178.7713629523485,
+    -30.256229066079616,
+    89.23517061754357
    ]
   },
   {
@@ -2016,6 +2100,18 @@
    ]
   },
   {
+   "part": "LW window clamp ring (6061, 1/4 in. plate, \u00d858 x \u00d831, 4 x M4 on \u00d849.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.031,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -159.17500000000007,
+    -19.16214099848161,
+    34.44529798164768
+   ]
+  },
+  {
    "part": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
    "module": "process",
    "material": "mixed (vendor unit; mass from datasheet or estimate)",
@@ -2025,6 +2121,18 @@
     -25.227987585283223,
     127.07459004382687,
     -126.57184111209823
+   ]
+  },
+  {
+   "part": "Upper-slot riser, lower stub (1/2 in. x 0.035 in. 316 tube, welded into the inlet plenum's top, a face-seal gland on its end; comes with it)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.03,
+   "basis": "catalogue/estimate",
+   "com": [
+    -23.999999999999993,
+    126.99999999999999,
+    44.343781523922715
    ]
   },
   {
@@ -2052,6 +2160,42 @@
    ]
   },
   {
+   "part": "LW purge lever (316, made: 3 mm plate, 31 mm from its pin to a fork on the tube's key sleeve, 90 mm to a \u00d816 x 20 knob in front of the chamber's left side; the knob moves 29 mm to the right to pull the tube 10 mm out, and back to its stop)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.03,
+   "basis": "catalogue/estimate",
+   "com": [
+    -201.40911160590932,
+    -106.91149195663733,
+    89.97686197366784
+   ]
+  },
+  {
+   "part": "Layer light clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.03,
+   "basis": "catalogue/estimate",
+   "com": [
+    -160.30330862689607,
+    142.34933806068284,
+    37.93860133219599
+   ]
+  },
+  {
+   "part": "BW window clamp frame (6061, 3/16 in. plate, 3 x M4; trimmed to the wall's flat face and bottom edge)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.028,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -112.69221629381688,
+    113.38000000000007,
+    26.401490579888193
+   ]
+  },
+  {
    "part": "Pot magnet (NdFeB in a steel cup, \u00d825 x 7, 44 lbf, holds the rod's striker)",
    "module": "process",
    "material": "bearing / alloy steel",
@@ -2064,6 +2208,18 @@
    ]
   },
   {
+   "part": "LP blanking cap (6061 1/4 in. plate: the adapter boss's \u00d840.8 outline with four lugs for 4 x M4, flat on the lid's face O-ring until the steep camera is bought)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.027,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -40.0,
+    59.99999999999998,
+    139.17499999999998
+   ]
+  },
+  {
    "part": "Enclosed beam tubes (6061, \u00d818 x 2: dichroic to galvo, fold leg)",
    "module": "process",
    "material": "6061-T6 aluminium",
@@ -2073,6 +2229,18 @@
     -106.91726315789472,
     -13.818421052631626,
     271.11
+   ]
+  },
+  {
+   "part": "Upper-slot riser, upper stub (1/2 in. x 0.035 in. 316 tube, welded into the upper-slot plenum's floor, a face-seal gland on its end; comes with it)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.025,
+   "basis": "catalogue/estimate",
+   "com": [
+    -24.000000000000004,
+    126.99999999999999,
+    87.94998128668671
    ]
   },
   {
@@ -2256,6 +2424,18 @@
    ]
   },
   {
+   "part": "LW purge tube (1/8 in. x 0.028 in. 316, straight through the fitting, the wall's \u00d84 passage, the liner's \u00d85 hole and the channel's back; its open end 2.5 mm in front of the clip, in the channel's plenum; bent up outside to the valve; withdrawn 10 mm before the left liner comes out)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.02,
+   "basis": "catalogue/estimate",
+   "com": [
+    -170.81529469171227,
+    -18.970000000018285,
+    79.3949734976749
+   ]
+  },
+  {
    "part": "Striker disc M50 (416 stainless, on the pot magnet)",
    "module": "process",
    "material": "bearing / alloy steel",
@@ -2352,18 +2532,6 @@
    ]
   },
   {
-   "part": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
-   "module": "process",
-   "material": "316L stainless",
-   "mass_kg": 0.016,
-   "basis": "catalogue/estimate",
-   "com": [
-    101.49999999993354,
-    6.499999998914495,
-    -23.760687085284466
-   ]
-  },
-  {
    "part": "Cartridge heaters M50 (3 x 50 W, 24 V, \u00d86 x 22)",
    "module": "process",
    "material": "bearing / alloy steel",
@@ -2400,18 +2568,6 @@
    ]
   },
   {
-   "part": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
-   "module": "process",
-   "material": "304 stainless",
-   "mass_kg": 0.015,
-   "basis": "catalogue/estimate",
-   "com": [
-    5.384727609923875e-14,
-    2.456781972027768e-14,
-    116.2499999999999
-   ]
-  },
-  {
    "part": "Reservoir M pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)",
    "module": "process",
    "material": "6061-T6 aluminium",
@@ -2421,6 +2577,18 @@
     -90.0,
     -67.1693493150685,
     253.15445205479455
+   ]
+  },
+  {
+   "part": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.014,
+   "basis": "catalogue/estimate",
+   "com": [
+    5.983030677693196e-14,
+    -11.866666666666708,
+    116.24999999999991
    ]
   },
   {
@@ -2520,6 +2688,18 @@
    ]
   },
   {
+   "part": "Layer light lens tube (Thorlabs SM1L05, \u00d830.5 x 16.5, with an SM1RR ring holding the diffuser; bore past the thread an envelope)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.012,
+   "basis": "catalogue/estimate",
+   "com": [
+    -152.1006512682835,
+    135.06537832623562,
+    35.895753699314895
+   ]
+  },
+  {
    "part": "Bearing-cap screws, M4 x 20 316 (4 x McMaster 92290A168)",
    "module": "process",
    "material": "316L stainless",
@@ -2529,6 +2709,18 @@
     164.19074124171829,
     71.99999999998798,
     40.00000000003518
+   ]
+  },
+  {
+   "part": "LW viewport window (Edmund 36-983, \u00d840 x 4 mm UV fused silica, NIR I AR; flat on the wall's outer face)",
+   "module": "process",
+   "material": "UV fused silica",
+   "mass_kg": 0.011,
+   "basis": "UV fused silica x volume",
+   "com": [
+    -153.25000000000003,
+    -18.97,
+    34.150000000000006
    ]
   },
   {
@@ -2616,6 +2808,30 @@
    ]
   },
   {
+   "part": "LW purge channel (0.5 mm 316, folded and spot-welded onto the slide's clip, rides with the left liner): a plenum round the tube's open end, then a 1.5 x 23 mm channel down the clip's face to a slot 1 mm above the opening, blowing down across the slide",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.01,
+   "basis": "catalogue/estimate",
+   "com": [
+    -135.87442189249813,
+    -17.89398173616528,
+    64.92758719705603
+   ]
+  },
+  {
+   "part": "BW light window (57.7 x 26.7 x 3 mm UV fused silica, corners chamfered 3 mm to clear the seat's R4; flat on the back wall)",
+   "module": "process",
+   "material": "UV fused silica",
+   "mass_kg": 0.01,
+   "basis": "UV fused silica x volume",
+   "com": [
+    -115.01674806053636,
+    108.75000000000003,
+    27.14025957619464
+   ]
+  },
+  {
    "part": "Cover slide (\u00d850 x 2 mm fused silica, 1064 nm V-coat, Edmund 36-299; consumable)",
    "module": "process",
    "material": "UV fused silica",
@@ -2700,18 +2916,6 @@
    ]
   },
   {
-   "part": "Lift-out wall liner, back lower left (0.5 mm 316L, behind the ball screw, spring clips)",
-   "module": "process",
-   "material": "316L stainless",
-   "mass_kg": 0.008,
-   "basis": "316L stainless x volume",
-   "com": [
-    -65.5,
-    94.65000000000002,
-    24.000000000000004
-   ]
-  },
-  {
    "part": "Lift-out wall liner, back lower right (0.5 mm 316L, behind the ball screw, spring clips)",
    "module": "process",
    "material": "316L stainless",
@@ -2721,6 +2925,18 @@
     65.5,
     94.65000000000002,
     24.000000000000004
+   ]
+  },
+  {
+   "part": "Upper-slot plenum screws, M4 x 12 316 (4 x McMaster 92290A148)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.008,
+   "basis": "catalogue/estimate",
+   "com": [
+    -3.020719468265165e-10,
+    114.7606870852845,
+    108.99999999998674
    ]
   },
   {
@@ -2772,6 +2988,18 @@
    ]
   },
   {
+   "part": "Lift-out wall liner, back lower left (starts at x -90.8, clear of the BW opening; 0.5 mm 316L, behind the ball screw, spring clips)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.006,
+   "basis": "316L stainless x volume",
+   "com": [
+    -45.65,
+    94.65,
+    24.0
+   ]
+  },
+  {
    "part": "Blade-cartridge ball plungers, M6 x 1 18-8 with 440C ball, in the arm's pocket walls (detents in the holder's sides) (2 x McMaster 85015A47)",
    "module": "process",
    "material": "304 stainless",
@@ -2796,13 +3024,25 @@
    ]
   },
   {
+   "part": "Overflow bin cam crank, left (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the left shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.005,
+   "basis": "304 stainless x volume",
+   "com": [
+    92.69972833860575,
+    -115.2598811706455,
+    -51.4999999999997
+   ]
+  },
+  {
    "part": "Overflow bin cam crank, right (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the right shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
    "module": "process",
    "material": "304 stainless",
    "mass_kg": 0.005,
    "basis": "304 stainless x volume",
    "com": [
-    110.3002716613941,
+    110.30027166139413,
     -154.75988117064497,
     -51.499999999999496
    ]
@@ -2916,6 +3156,18 @@
    ]
   },
   {
+   "part": "LW cover-slide clip (0.5 mm 316, folded sheet on the left liner; \u00d827 opening)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.004,
+   "basis": "316L stainless x volume",
+   "com": [
+    -137.97250162995223,
+    -17.77564102564102,
+    34.01489001056682
+   ]
+  },
+  {
    "part": "Camera window (\u00d81 in. x 3 mm fused silica; FESH0950 short-pass filter behind it in the lens)",
    "module": "process",
    "material": "UV fused silica",
@@ -2970,9 +3222,9 @@
    "mass_kg": 0.003,
    "basis": "catalogue/estimate",
    "com": [
-    101.49999999999991,
-    6.500000000000014,
-    -17.0
+    101.49999999999993,
+    6.50000000000002,
+    -17.000000000000004
    ]
   },
   {
@@ -3024,6 +3276,18 @@
    ]
   },
   {
+   "part": "Layer light diffuser (\u00d825.4 x 2 mm, about 40 deg, behind the tube's front ring; not chosen: envelope)",
+   "module": "process",
+   "material": "mixed (vendor unit; mass from datasheet or estimate)",
+   "mass_kg": 0.003,
+   "basis": "catalogue/estimate",
+   "com": [
+    -148.93254822901645,
+    132.25210282736663,
+    35.14808138204789
+   ]
+  },
+  {
    "part": "Macor standoff rings M50 (3 standoffs x 3 rings, \u00d88, cut from 8489K75 rod; thermal break)",
    "module": "process",
    "material": "Macor machinable glass-ceramic",
@@ -3042,9 +3306,9 @@
    "mass_kg": 0.002,
    "basis": "FKM (Viton) 75A x volume",
    "com": [
-    101.50000000000004,
-    6.0000000000000275,
-    -20.66000000000001
+    101.5000000000001,
+    6.000000000000007,
+    -20.66000000000002
    ]
   },
   {
@@ -3180,6 +3444,18 @@
    ]
   },
   {
+   "part": "Upper-slot plenum helical inserts, M4 x 6 18-8, in the back wall (4 x McMaster 91732A656)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.002,
+   "basis": "catalogue/estimate",
+   "com": [
+    -5.6601744093550366e-14,
+    108.00000000000001,
+    109.00000000000004
+   ]
+  },
+  {
    "part": "Bearing-cap helical inserts, M4 x 6 18-8, in the right wall (4 x McMaster 91732A656)",
    "module": "process",
    "material": "304 stainless",
@@ -3201,6 +3477,42 @@
     -90.00000000000612,
     -5.433388548957486e-11,
     248.83349253968848
+   ]
+  },
+  {
+   "part": "LW cover slide (\u00d830 x 1.5 mm fused silica, laser-head protective glass; consumable)",
+   "module": "process",
+   "material": "UV fused silica",
+   "mass_kg": 0.002,
+   "basis": "UV fused silica x volume",
+   "com": [
+    -138.65,
+    -17.77564102564103,
+    31.99615384615385
+   ]
+  },
+  {
+   "part": "LW purge tube's key sleeve (1/4 in. 316 tube, 20 mm, silver-brazed on the riser just above the bend; runs in the stop bracket's slot, and the lever's fork bears on it)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.002,
+   "basis": "catalogue/estimate",
+   "com": [
+    -187.22500000000005,
+    -18.97,
+    90.00000000000001
+   ]
+  },
+  {
+   "part": "Layer light LED (white, 24 V driver, on a \u00d822 x 1.6 metal-core board like the M850D3's; not chosen: envelope)",
+   "module": "process",
+   "material": "mixed (vendor unit; mass from datasheet or estimate)",
+   "mass_kg": 0.002,
+   "basis": "catalogue/estimate",
+   "com": [
+    -159.13067666462703,
+    141.30804087818876,
+    37.554839692851985
    ]
   },
   {
@@ -3264,15 +3576,15 @@
    ]
   },
   {
-   "part": "Overflow bin cam crank, left (17-4 PH, \u00d85: a 15 mm arm and a 16 mm pin welded to the left shaft's front end; arm in = clamped, half a turn through the bottom to arm out = released)",
+   "part": "Upper-slot plenum O-ring (FKM 75A 2-039, face seal on the back wall)",
    "module": "process",
-   "material": "304 stainless",
+   "material": "FKM (Viton) 75A",
    "mass_kg": 0.001,
-   "basis": "304 stainless x volume",
+   "basis": "FKM (Viton) 75A x volume",
    "com": [
-    83.39680156363553,
-    -109.13090467599342,
-    -51.043000170011766
+    4.508940141420094e-15,
+    111.66000000000004,
+    112.00000000000007
    ]
   },
   {
@@ -3444,6 +3756,18 @@
    ]
   },
   {
+   "part": "Upper-slot plenum locating dowels, \u00d83 x 10 316 (pressed 5 mm into the wall, slip fit in the flange) (2 x McMaster 93600A304)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.001,
+   "basis": "catalogue/estimate",
+   "com": [
+    -5.252031716361316e-14,
+    111.00000000000001,
+    109.00000000000003
+   ]
+  },
+  {
    "part": "Vacuum-port adapter locating dowels, \u00d83 x 10 316 (pressed 5 mm into the wall, slip fit in the flange) (2 x McMaster 93600A304)",
    "module": "process",
    "material": "316L stainless",
@@ -3465,6 +3789,42 @@
     156.0,
     71.99999999999999,
     40.000000000000014
+   ]
+  },
+  {
+   "part": "LW viewport gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75; ID = the \u00d831 bore)",
+   "module": "process",
+   "material": "FKM (Viton) 75A",
+   "mass_kg": 0.001,
+   "basis": "FKM (Viton) 75A x volume",
+   "com": [
+    -153.24999999999994,
+    -18.97,
+    34.14999999999996
+   ]
+  },
+  {
+   "part": "BW window gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75)",
+   "module": "process",
+   "material": "FKM (Viton) 75A",
+   "mass_kg": 0.001,
+   "basis": "FKM (Viton) 75A x volume",
+   "com": [
+    -113.10576768783318,
+    108.74999999999999,
+    26.689164209304824
+   ]
+  },
+  {
+   "part": "LP adapter O-ring (FKM 75A 2-025, in the lid's face groove)",
+   "module": "process",
+   "material": "FKM (Viton) 75A",
+   "mass_kg": 0.001,
+   "basis": "FKM (Viton) 75A x volume",
+   "com": [
+    -40.00000000000003,
+    60.000000000000014,
+    135.33999999999997
    ]
   },
   {
