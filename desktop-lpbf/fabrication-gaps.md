@@ -99,11 +99,12 @@ Nobody was contacted.
 - **The recorders.** The full machine's monitoring digitizer is a PicoScope 4444 (4 differential channels, 20 MHz,
   12-14 bit; [`monitoring-bom.csv`](monitoring-bom.csv) M1-01), all four channels taken by photodiodes A and B, the
   AE sensor and LASERON. FT-1's is a PicoScope 4824A (8 single-ended channels, 20 MHz, $2,999;
-  [PR 294 comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7215694931)).
+  [PR 294 comment](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294#issuecomment-7237106058)).
   Both are wired into the machine and run by the supervisor's code.
-- **What the lab owns** (byu-vcl's
-  [`lab-supplies.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/9c49a13/docs/lab-supplies.md)): a Klein MM420
-  multimeter and a Hakko FX-888DX soldering station. The crosswalk's §5: "Not yet. An oscilloscope".
+- **What the lab has** (byu-vcl's
+  [`lab-supplies.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/9c49a13/docs/lab-supplies.md), Order 1,
+  ordered 2026-11-04): a Klein MM420 multimeter and a Hakko FX-888DX soldering station. The crosswalk's §5: "Not yet.
+  An oscilloscope".
 - **The vertical lab's sibling note** ([byu-vcl #555](https://github.com/vertical-cloud-lab/byu-vcl/issues/555), PR
   [#556](https://github.com/vertical-cloud-lab/byu-vcl/pull/556), open today) times its tray coupling with a Pico
   logger and says "a bench scope (about $500) would help" bring up its dock controller. The set below covers that work
@@ -590,7 +591,8 @@ after the PO.
 ## 6. 3D scanning
 
 **Already decided.** byu-vcl's Bambu Lab S1 ($1,699) has been on an ME order since 2026-11-26
-([byu-vcl#285](https://github.com/vertical-cloud-lab/byu-vcl/issues/285#issuecomment-6216274439)); Sterling expects it
+([byu-vcl#285](https://github.com/vertical-cloud-lab/byu-vcl/issues/285#issuecomment-7201652805)), approved on 11-28
+([comment](https://github.com/vertical-cloud-lab/byu-vcl/issues/285#issuecomment-7237151711)); Sterling expects it
 in January ([byu-vcl PR 441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7277590163)). Bambu's
 store gives "Ship around December 21, 2026" for new orders. The vertical lab's sibling note (byu-vcl #555) plans the
 same S1 for its rooms, its as-built dock and the lab's own instruments, so the two plans share one scanner and one PC. Nothing
