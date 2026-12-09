@@ -3,7 +3,7 @@
 | MK-01 | Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs) | S1 | 1 | CNC mill | 2 / 0 | 27 (15) | 16.4 | 2.10 | 2.50 | 0.34 | 0.25 | 1.9 | **5.2** | 6.8 |
 | MK-01c | Cube deck plate 245 x 245 (FT-1V: X-LSM100B, Ø40 only) | FT-1V | 1 | CNC mill | 2 / 0 | 23 (15) | 10.9 | 2.04 | 2.50 | 0.24 | 0.25 | 1.9 | **5.0** | 6.6 |
 | MK-02a | Window ring Ø120, Ø100.5 seat (box) | S2 | 1 | CNC mill | 2 / 0 | 8 (0) | 17.5 | 1.82 | 1.50 | 0.30 | 1.00 | 2.7 | **4.6** | 10.3 |
-| MK-02b | Window retaining flange Ø120 (box; beam-tube spigot Ø87 on top) | S2 | 1 | CNC mill | 2 / 0 | 8 (0) | 18.8 | 1.82 | 1.50 | 0.32 | 0.25 | 1.9 | **3.9** | 5.5 |
+| MK-02b | Window retaining flange Ø120 (box; beam-tube spigot Ø87 on top) | S2 | 1 | CNC mill | 2 / 0 | 8 (0) | 19.8 | 1.82 | 1.50 | 0.34 | 0.25 | 1.9 | **3.9** | 5.4 |
 | MK-02c | Inner clamp ring Ø120 (box) | S2 | 1 | CNC mill | 1 / 0 | 12 (12) | 9.6 | 1.28 | 0.75 | 0.20 | 0.25 | 1.5 | **2.5** | 3.3 |
 | MK-02d | Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2) | S2 | 1 | CNC mill | 1 / 0 | 4 (0) | 17.2 | 1.16 | 0.75 | 0.29 | 0.25 | 1.6 | **2.5** | 3.5 |
 | MK-02e | Cover-slide holder cover Ø120 (box, 10.8 tall) | S2 | 1 | CNC mill | 1 / 0 | 4 (0) | 12.9 | 1.16 | 0.75 | 0.22 | 0.25 | 1.5 | **2.4** | 3.3 |
@@ -56,14 +56,14 @@
 | MK-21c | Light-port bores in the cube's left plate and door (2 Ideal Vacuum E2 plates) | FT-1V | 2 | tilted setup on the mill | 0 / 0 | 0 (0) | 0.0 | 0.00 | 0.00 | 2.33 | 1.05 | 3.4 | **3.4** | 4.5 |
 | MK-22a | Coaxial branch plate: SM1 bore and 30 mm cage on the mirror block's back face | S1 | 1 | CNC mill | 2 / 0 | 8 (0) | 6.6 | 1.82 | 1.50 | 0.12 | 0.25 | 1.7 | **3.7** | 5.2 |
 | MK-22b | Collimator clamp block, hung under the front cross-beam | S1 | 1 | CNC mill + saw slit | 4 / 0 | 3 (0) | 14.7 | 2.94 | 3.00 | 0.42 | 0.25 | 2.7 | **6.6** | 9.8 |
-| MK-24 | T3 well block 132 x 91 x 40 (bore and overflow slot by wire EDM) | FT-1T3 | 1 | CNC mill + wire EDM (outside service, estimate) | 4 / 0 | 15 (8) | 6.3 | 3.12 | 3.00 | 0.89 | 0.25 | 3.2 | **7.3** | 10.7 |
+| MK-24 | T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM) | FT-1T3 | 1 | CNC mill + wire EDM (outside service, estimate) | 4 / 0 | 15 (8) | 6.1 | 3.12 | 3.00 | 0.89 | 0.25 | 3.2 | **7.3** | 10.7 |
 | MK-24s | Macor standoffs for the T3 block (4) | FT-1T3 | 4 | lathe (carbide, slow) or diamond saw + drill | 0 / 2 | 0 (0) | 0.0 | 0.25 | 1.00 | 0.53 | 0.40 | 2.3 | **2.2** | 3.5 |
 | MK-25 | T3 heater plate 112 x 51 x 24 | FT-1T3 | 1 | CNC mill | 3 / 0 | 12 (1) | 14.6 | 2.48 | 2.25 | 0.61 | 0.25 | 2.6 | **5.6** | 13.6 |
 | MK-26 | T3 substrates 112 x 51 x 6 (4) | FT-1T3 | 4 | CNC mill | 2 / 0 | 6 (4) | 5.9 | 1.79 | 1.50 | 0.17 | 0.40 | 1.9 | **3.9** | 5.4 |
-| MK-27a | T3 slot nozzle body 130 x 28 (120 x 4 slot, plenum, 30-hole distributor) | FT-1T3 | 1 | CNC mill | 4 / 0 | 36 (2) | 12.4 | 3.44 | 3.00 | 0.22 | 0.25 | 2.5 | **6.9** | 9.9 |
+| MK-27a | T3 slot nozzle body 135 x 28 (120 x 4 slot, plenum, 30-hole distributor) | FT-1T3 | 1 | CNC mill | 4 / 0 | 36 (2) | 12.5 | 3.44 | 3.00 | 0.23 | 0.25 | 2.5 | **6.9** | 9.9 |
 | MK-27c | T3 exhaust collector body 135 x 20 (125 x 6 opening, baffle, rear manifold, end ports) | FT-1T3 | 1 | CNC mill | 5 / 0 | 29 (0) | 8.6 | 3.94 | 3.75 | 0.15 | 0.25 | 2.8 | **8.1** | 11.9 |
-| MK-27b | Base plate for the T3 nozzle, 0.080 in. 6061 (130 x 28) | FT-1T3 | 1 | sheet: laser-cut (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.20 | 0.25 | 0.9 | **0.9** | 1.1 |
-| MK-27d | Base plate for the T3 collector, 0.080 in. 6061 (135 x 20) | FT-1T3 | 1 | sheet: laser-cut (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.20 | 0.25 | 0.9 | **0.9** | 1.1 |
+| MK-27b | Base plate for the T3 nozzle, 2.0 mm PEEK (135 x 28) | FT-1T3 | 1 | CNC mill | 1 / 0 | 4 (0) | 1.3 | 1.16 | 0.75 | 0.22 | 0.25 | 1.5 | **2.4** | 3.2 |
+| MK-27d | Base plate for the T3 collector, 2.0 mm PEEK (135 x 20) | FT-1T3 | 1 | CNC mill | 1 / 0 | 2 (0) | 1.2 | 1.13 | 0.75 | 0.22 | 0.25 | 1.5 | **2.4** | 3.2 |
 | MK-28a | T3 hopper wall A (with both end walls) | FT-1T3 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.58 | 0.25 | 1.3 | **1.3** | 1.6 |
 | MK-28b | T3 hopper wall B (with rivet flanges) | FT-1T3 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.08 | 0.25 | 0.8 | **0.8** | 0.9 |
 | MK-28c | T3 cord clamp (4 x 57 x 40.5, screwed to wall A above the V) | FT-1T3 | 1 | CNC mill | 3 / 0 | 2 (2) | 4.3 | 2.33 | 2.25 | 0.08 | 0.25 | 2.0 | **4.9** | 7.2 |
@@ -78,12 +78,12 @@
 | State | Pieces | Low / expected / high h | Cumulative low / expected / high h | Study | Cumulative at $65/h, low / expected / high | Outsourced split, BYU h (cumulative) |
 |---|---:|---|---|---|---|---:|
 | S1 | 10 | 19.4 / 45.9 / 63.0 | 19.4 / **45.9** / 63.0 | - | $1,260 / 2,990 / 4,090 | 30.3 (30.3) |
-| S2 | 7 | 14.8 / 27.6 / 43.0 | 34.2 / **73.5** / 106.0 | - | $2,220 / 4,780 / 6,890 | 24.4 (54.7) |
-| FT-0 | 14 | 31.6 / 58.7 / 95.5 | 65.8 / **132.3** / 201.4 | 10-15 h | $4,280 / 8,600 / 13,090 | 58.7 (113.4) |
-| FT-1 | 9 | 15.4 / 32.9 / 46.5 | 81.2 / **165.2** / 247.9 | 25-40 h | $5,270 / 10,740 / 16,110 | 27.7 (141.1) |
-| FT-1T3 (after FT-1) | 20 | 42.0 / 86.0 / 133.4 | 123.2 / **251.2** / 381.4 | 40-60 h | $8,010 / 16,330 / 24,790 | 86.0 (227.1) |
-| FT-1V (after FT-1) | 14 | 32.3 / 62.7 / 91.3 | 113.5 / **227.9** / 339.2 | 30-48 h | $7,380 / 14,810 / 22,050 | 57.3 (198.4) |
-| every piece | 74 | | 155.5 / **313.9** / 472.6 | | $10,110 / 20,400 / 30,720 | 284.4 |
+| S2 | 7 | 14.8 / 27.6 / 42.9 | 34.2 / **73.6** / 105.9 | - | $2,220 / 4,780 / 6,880 | 24.4 (54.7) |
+| FT-0 | 14 | 31.6 / 58.7 / 95.5 | 65.8 / **132.3** / 201.3 | 10-15 h | $4,280 / 8,600 / 13,090 | 58.7 (113.4) |
+| FT-1 | 9 | 15.4 / 32.9 / 46.5 | 81.2 / **165.2** / 247.8 | 25-40 h | $5,280 / 10,740 / 16,110 | 27.7 (141.1) |
+| FT-1T3 (after FT-1) | 20 | 43.2 / 88.8 / 137.8 | 124.3 / **254.1** / 385.6 | 40-60 h | $8,080 / 16,510 / 25,060 | 88.8 (229.9) |
+| FT-1V (after FT-1) | 14 | 32.3 / 62.7 / 91.3 | 113.5 / **227.9** / 339.0 | 30-48 h | $7,380 / 14,810 / 22,040 | 57.3 (198.4) |
+| every piece | 74 | | 156.6 / **316.7** / 476.8 | | $10,180 / 20,590 / 31,000 | 287.3 |
 
 FT-1T3 and FT-1V each build on FT-1, so their cumulative figures do not include each other. Outside work (not in the hours): MK-24: wire EDM, outside: the 112.2 x 51.2 R5 bore (318 mm of path) and the 5 x 57 overflow slot (124 mm) through 40 mm of 6061, rough and two skims, $350-1,250, 6-16 working days (estimate, no shop asked: wire time from PR 339 §4.1 (FT-1T's 112.2 x 34.2 bore, 3-5 h) scaled by the cut length (x 1.56, same 40 mm); cost parts.csv F1e's $250-900 for the bore scaled by the cut area (x 1.39 with the slot); lead time fast_track.py's 6-16 working days).
 
@@ -92,9 +92,9 @@ Round 3, the reviewed case (review-r3.md section 4 per piece; programs fixed and
 | State | Mill / lathe setups (cumulative) | Machinist, cumulative h | Machinist and student, cumulative h | The set's low / expected / high, cumulative h |
 |---|---|---|---|---|
 | S1 | 22 / 0 | 27.4-35.0 | 32.6-44.1 | 19.4 / 45.9 / 63.0 |
-| S2 | 34 / 2 | 45.8-58.0 | 54.9-74.0 | 34.2 / 73.5 / 106.0 |
-| FT-0 | 57 / 15 | 86.3-111.7 | 105.1-146.0 | 65.8 / 132.3 / 201.4 |
-| FT-1 | 74 / 15 | 107.0-138.4 | 129.0-178.9 | 81.2 / 165.2 / 247.9 |
-| FT-1T3 | 112 / 27 | 162.6-212.3 | 196.4-275.3 | 123.2 / 251.2 / 381.4 |
-| FT-1V | 98 / 21 | 150.3-196.8 | 183.0-257.8 | 113.5 / 227.9 / 339.2 |
-| FT-1T3 alone | 38 / 12 | 55.6-73.9 | 67.4-96.4 | 42.0 / 86.0 / 133.4 |
+| S2 | 34 / 2 | 45.8-58.1 | 54.9-74.0 | 34.2 / 73.6 / 105.9 |
+| FT-0 | 57 / 15 | 86.3-111.8 | 105.1-146.0 | 65.8 / 132.3 / 201.3 |
+| FT-1 | 74 / 15 | 107.0-138.5 | 129.0-179.0 | 81.2 / 165.2 / 247.8 |
+| FT-1T3 | 114 / 27 | 164.2-214.9 | 198.9-279.5 | 124.3 / 254.1 / 385.6 |
+| FT-1V | 98 / 21 | 150.3-196.8 | 183.0-257.8 | 113.5 / 227.9 / 339.0 |
+| FT-1T3 alone | 40 / 12 | 57.2-76.4 | 69.9-100.5 | 43.2 / 88.8 / 137.8 |

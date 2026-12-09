@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09 16:59 UTC",
+ "made": "2026-12-09 17:54 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -684,7 +684,7 @@
    ],
    "notes": [],
    "changes": [
-    "FT-1T3: the box's deck is its own piece, 306 x 245 (ft_model 298 x 245, x -177..121): 4 mm longer each end, because the panel studs' \u00d816 nut c'bores sit 6.1 mm from ft_model's ends and would break out by 1.9 mm (and the \u00d811 c'bores from below leave 0.6 mm); fab x -181..125",
+    "FT-1T3: the box's deck is its own piece, 306 x 245 (ft_model as first drawn 298 x 245, x -177..121): 4 mm longer each end, because the panel studs' \u00d816 nut c'bores sit 6.1 mm from those ends and would break out by 1.9 mm (and the \u00d811 c'bores from below leave 0.6 mm); fab x -181..125, which ft_model has drawn since 262e1da",
     "on the box's four #10 panel studs: 5.5 through, 11 x 4.5 c'bore from below for the stud's base, 16 x 3.5 from above for the nut; no MK-23 clamps, no screws through the floor",
     "X-LSM150B base taps (8 of its 20 slots, Zaber's STEP) in place of the X-LSM100B's; the shield foot's 3 taps at y 75 under the X-LSM150B shield",
     "both blocks' standoff patterns (\u00d840: +-33; T3: (+-48, -31.5 / 48.5)) and both overflow cut-outs joined into one opening, R4 corners",
@@ -1392,7 +1392,7 @@
    "changes": [
     "FT-1T3 (new): ft_model's \u00d8120 ring with a \u00d8100 seat, 7.5 tall, \u00d890 aperture (the beam needs r 37.2 about the window center at the door: 7.8 mm margin)",
     "seals: 0.8 mm FKM flat gaskets under the window and under the flange's 0.7 recess, and one under the ring on the door (bought, knife-cut): the box is a purge box; the cube's stack keeps its glands",
-    "8 x M3 flat heads at r 55 (ft_model: M4 at r 55.5, whose 9.2 c'sink breaks the \u00d8120 rim; see MK-02b)"
+    "8 x M3 flat heads at r 55 (ft_model's first M4 at r 55.5, whose 9.2 c'sink breaks the \u00d8120 rim, M3 at r 55 since 262e1da; see MK-02b)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -1432,11 +1432,25 @@
     0.0,
     9.0
    ],
-   "volume_cm3": 33.53,
+   "volume_cm3": 29.18,
    "features": [
     {
      "kind": "bore",
-     "name": "aperture \u00d884 about the tube's center (the spigot's bore), through",
+     "name": "aperture \u00d890 about the window's center (ft_model), from below through the flange",
+     "axis": "+z",
+     "tool": 2,
+     "r": 45.0,
+     "xy": [
+      0.0,
+      0.0
+     ],
+     "z_top": 0.0,
+     "z_bot": 6.0,
+     "finish": null
+    },
+    {
+     "kind": "bore",
+     "name": "the spigot's bore \u00d884 about the tube's center, through the spigot only",
      "axis": "-z",
      "tool": 2,
      "r": 42.0,
@@ -1445,7 +1459,7 @@
       -3.5
      ],
      "z_top": 9.0,
-     "z_bot": 0,
+     "z_bot": 6.0,
      "finish": null
     },
     {
@@ -1637,7 +1651,7 @@
       1.85
      ],
      "outline": null,
-     "label": "bottom up: face, window recess",
+     "label": "bottom up: face, window recess, the \u00d890 aperture to the flange's top (z 6)",
      "hold": "",
      "stock_note": "",
      "repeat": 1
@@ -1653,7 +1667,7 @@
       2,
       -0.3
      ],
-     "label": "top up: face the spigot top, cut round the spigot to 6.0, aperture through, c'sinks, outline",
+     "label": "top up: face the spigot top, cut round the spigot to 6.0, the spigot's bore, c'sinks, outline",
      "hold": "screwed down through holes A to a sacrificial plate",
      "stock_note": "",
      "repeat": 1
@@ -1668,8 +1682,9 @@
    "notes": [],
    "changes": [
     "FT-1T3 (new): ft_model's \u00d8120 x 6 flange with the \u00d887 x 1.5 spigot centered on the tube (3.5 mm off the window's center)",
-    "aperture \u00d884 about the tube's center, flush with the spigot's bore, not ft_model's \u00d890 about the window's: that bore undercuts the spigot, whose +y wall would stand over the hole. The beam needs r 38.8 about the tube's center at the flange: 3.2 mm margin",
-    "8 x M3 flat heads at r 55: ft_model's M4 at r 55.5 need a 9.2 c'sink, 0.1 mm past the \u00d8120 rim; M3's 6.9 leaves 1.5 mm to the rim and 1.6 mm to the spigot's foot"
+    "aperture \u00d890 about the window's center through the flange, as ft_model (the coordinator, 2026-12-09: \u00d884 about the tube's center left 0.09 mm to the beam at the worst galvo pivot, \u00d890 about the window's 7.53, or 4.71 over the whole pivot range); beam_need_r here: r 37.5, 7.5 mm margin. The spigot keeps its \u00d884 bore about the tube's center, through its 3 mm only",
+    "CAD question: the aperture undercuts the spigot. The spigot stands on the flange over 133 deg of its outer edge and 64 deg of its inner edge (at -y); elsewhere its 1.5 x 3 mm ring bridges the aperture, which reaches 5.0 mm past its outer edge at +y. And at +y the aperture reaches 1.0 mm past the beam tube's outside (\u00d895), so the joint is open to the box there over about 90 deg",
+    "8 x M3 flat heads at r 55: ft_model's first M4 at r 55.5 need a 9.2 c'sink, 0.1 mm past the \u00d8120 rim; M3's 6.9 leaves 1.5 mm to the rim and 1.6 mm to the spigot's foot (ft_model has M3 at r 55 since 262e1da)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -10682,7 +10697,7 @@
    "notes": [],
    "changes": [
     "FT-1T3 (new): split at the slide plane as round 2's holder: a base with an open 1.3 mm pocket and a plain cover, \u00d892 opening (ft_model)",
-    "\u00d8120, not ft_model's \u00d8112: outside the \u00d8102.2 pocket ft_model's ring is 4.9 mm wide, too narrow for a screw; the 4 x M4 sit at r 55.5 (2.2 mm to the pocket, 2.3 mm to the rim) at 155/195/235/265 deg about the holder's center, 3.5 mm behind the window's (1d1b944): there the clamp ring's taps keep 1.3 mm or more to its \u00d8120 rim and 5.8 mm or more to the stack's M3"
+    "\u00d8120, not ft_model's first \u00d8112 (\u00d8120 since 262e1da): outside the \u00d8102.2 pocket ft_model's ring is 4.9 mm wide, too narrow for a screw; the 4 x M4 sit at r 55.5 (2.2 mm to the pocket, 2.3 mm to the rim) at 155/195/235/265 deg about the holder's center, 3.5 mm behind the window's (1d1b944): there the clamp ring's taps keep 1.3 mm or more to its \u00d8120 rim and 5.8 mm or more to the stack's M3"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -22210,7 +22225,7 @@
    "notes": [],
    "changes": [
     "FT-1T3 (new): the box's collar for the \u00d888 tube: spigot \u00d887 x 1.5 wall x 3, 20 mm off the lens axis (ft_model)",
-    "the floor and the spigot bored \u00d880, not ft_model's \u00d888, which leaves the spigot hanging in air (round 3 found the same on the \u00d854), nor the spigot's \u00d884: with the tube at y -10 (1d1b944) its center is 20 mm off the lens axis, and a \u00d884 bore reaches r 62.0, past the lens bore's floor (r 60.6): the floor would lose its closed outline under the lens. The beam needs r 26.8 there",
+    "the floor and the spigot bored \u00d880, not ft_model's first \u00d888 (\u00d880 since 262e1da), which leaves the spigot hanging in air (round 3 found the same on the \u00d854), nor the spigot's \u00d884: with the tube at y -10 (1d1b944) its center is 20 mm off the lens axis, and a \u00d884 bore reaches r 62.0, past the lens bore's floor (r 60.6): the floor would lose its closed outline under the lens. The beam needs r 26.8 there",
     "as round 3: bore 121.2 for the LINOS lens, OD 136, 34 tall on a 6 mm floor, two nylon-tip M4 set screws"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
@@ -25838,18 +25853,18 @@
   {
    "pid": "MK-24",
    "mk": "MK-24",
-   "name": "T3 well block 132 x 91 x 40 (bore and overflow slot by wire EDM)",
+   "name": "T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM)",
    "material": "6061-T6511",
    "qty": 1,
    "route": "CNC mill + wire EDM (outside service, estimate)",
    "state": "FT-1T3",
-   "stock": "6061 bar 1-3/4 x 4 in. (44.45 x 101.6) sawn 138 long",
+   "stock": "6061 bar 1-3/4 x 4 in. (44.45 x 101.6) sawn 140 long",
    "stock_pn": "6061 rectangular bar 1-3/4 x 4 in. (PN not read)",
    "blank": {
     "type": "box",
     "box": [
-     -69.0,
-     69.0,
+     -70.0,
+     70.0,
      -42.3,
      59.3,
      -2.2,
@@ -25859,14 +25874,14 @@
    "seal": false,
    "pos": "part (x, y) = world (x, y); part z 0 = block underside (world z -40, box); bore center at (0.0, 8.5)",
    "bbox": [
-    -66.0,
-    66.0,
+    -68.0,
+    68.0,
     -37.0,
     54.0,
     0.0,
     40.0
    ],
-   "volume_cm3": 237.39,
+   "volume_cm3": 251.95,
    "features": [
     {
      "kind": "drill",
@@ -25912,12 +25927,12 @@
      "tool": 36,
      "pts": [
       [
-       -66.0,
+       -68.0,
        -27.049999999999997,
        20.0
       ],
       [
-       -66.0,
+       -68.0,
        44.05,
        20.0
       ]
@@ -25935,12 +25950,12 @@
      "tool": 36,
      "pts": [
       [
-       66.0,
+       68.0,
        -27.049999999999997,
        20.0
       ],
       [
-       66.0,
+       68.0,
        44.05,
        20.0
       ]
@@ -25958,7 +25973,7 @@
      "tool": 21,
      "pts": [
       [
-       -66.0,
+       -68.0,
        8.5,
        32.0
       ]
@@ -26009,12 +26024,12 @@
      "tool": 20,
      "pts": [
       [
-       -62.5,
+       -64.0,
        -30.5,
        40.0
       ],
       [
-       62.5,
+       64.0,
        -30.5,
        40.0
       ]
@@ -26032,12 +26047,12 @@
      "tool": 20,
      "pts": [
       [
-       -64.25,
+       -64.5,
        44.5,
        40.0
       ],
       [
-       64.25,
+       64.5,
        44.5,
        40.0
       ]
@@ -26088,12 +26103,12 @@
      "axis": "+x",
      "pts": [
       [
-       -66.0,
+       -68.0,
        -27.05,
        20.0
       ],
       [
-       -66.0,
+       -68.0,
        44.05,
        20.0
       ]
@@ -26108,12 +26123,12 @@
      "axis": "-x",
      "pts": [
       [
-       66.0,
+       68.0,
        -27.05,
        20.0
       ],
       [
-       66.0,
+       68.0,
        44.05,
        20.0
       ]
@@ -26128,7 +26143,7 @@
      "axis": "+x",
      "pts": [
       [
-       -66.0,
+       -68.0,
        8.5,
        32.0
       ]
@@ -26173,12 +26188,12 @@
      "axis": "-z",
      "pts": [
       [
-       -62.5,
+       -64.0,
        -30.5,
        40.0
       ],
       [
-       62.5,
+       64.0,
        -30.5,
        40.0
       ]
@@ -26189,16 +26204,16 @@
      "n": 2,
      "kind": "tap",
      "size": "M2",
-     "callout": "M2 x 4 deep thread, tap drill 1.60 x 6.0 - exhaust collector MK-27c (0.95 mm from the block's end face: see the changes)",
+     "callout": "M2 x 4 deep thread, tap drill 1.60 x 6.0 - exhaust collector MK-27c (2.7 mm from the block's end face)",
      "axis": "-z",
      "pts": [
       [
-       -64.25,
+       -64.5,
        44.5,
        40.0
       ],
       [
-       64.25,
+       64.5,
        44.5,
        40.0
       ]
@@ -26273,10 +26288,10 @@
    ],
    "notes": [],
    "changes": [
-    "new (FT-1T3, ft_model MK-24): 132 x 91 x 40 6061, the 112.2 x 51.2 R5 bore 8.5 mm behind the \u00d840's center, four \u00d86.1 x 21 heater holes from the end faces, a TC hole from -x, the overflow slot at +x",
+    "new (FT-1T3, ft_model MK-24): 136 x 91 x 40 6061 (262e1da; 132 as first drawn), the 112.2 x 51.2 R5 bore 8.5 mm behind the \u00d840's center, four \u00d86.1 x 21 heater holes from the end faces, a TC hole from -x, the overflow slot at +x",
     "route: the bore and the 5 x 57 overflow slot by wire EDM, outside (PR 339 \u00a710.2's route), from two start holes drilled here. Milling them would need a 40 mm deep R5 pocket (a 3/8 in. cutter at 4.2 x D, or 1/4 in. from both faces with a step at mid-height) and a 5 mm slot 40 deep beside a 1.9 mm wall, for which this shop has no cutter. The EDM is about 4.7-7.8 h of wire time, $350-1250 (parts.csv F1e covers the bore; the slot adds 39 % of cut), 6-16 working days out: estimates",
-    "TC hole \u00d82.0 x 8 (ft_model \u00d81.6, a press fit on the 1/16 in. sheath)",
-    "added: 4 x M3 for the standoffs, 2 x M2 for the nozzle at (+-62.5, -30.5), 2 x M2 for the collector at (+-64.25, 44.5). The collector's leave 0.95 mm to the block's end faces: ft_model's collector has no land over the block (see MK-27c)",
+    "TC hole \u00d82.0 x 8 (ft_model's first \u00d81.6 was a press fit on the 1/16 in. sheath; \u00d82 since 262e1da)",
+    "added: 4 x M3 for the standoffs, 2 x M2 for the nozzle at (+-64.0, -30.5), outboard of the slot's ends, 2 x M2 for the collector at (+-64.5, 44.5). On the 132 block the collector's were 0.95 mm from its ends; at 136 (262e1da) they have 2.7 mm",
     "the overflow slot (5 wide) is 1.9 mm from the bore's end: fine for EDM, too thin to mill"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
@@ -26299,7 +26314,7 @@
     "basis": "estimate, no shop asked: wire time from PR 339 \u00a74.1 (FT-1T's 112.2 x 34.2 bore, 3-5 h) scaled by the cut length (x 1.56, same 40 mm); cost parts.csv F1e's $250-900 for the bore scaled by the cut area (x 1.39 with the slot); lead time fast_track.py's 6-16 working days"
    },
    "n_holes": 15,
-   "start_volume_cm3": 623.22
+   "start_volume_cm3": 632.26
   },
   {
    "pid": "MK-24s",
@@ -27193,18 +27208,18 @@
   {
    "pid": "MK-27a",
    "mk": "MK-27",
-   "name": "T3 slot nozzle body 130 x 28 (120 x 4 slot, plenum, 30-hole distributor)",
+   "name": "T3 slot nozzle body 135 x 28 (120 x 4 slot, plenum, 30-hole distributor)",
    "material": "6061-T6511",
    "qty": 1,
    "route": "CNC mill",
    "state": "FT-1T3",
-   "stock": "6061 bar 1/2 x 1-1/2 in. (12.7 x 38.1) sawn 136 long",
+   "stock": "6061 bar 1/2 x 1-1/2 in. (12.7 x 38.1) sawn 141 long",
    "stock_pn": "6061 bar 1/2 x 1-1/2 in. (PN not read)",
    "blank": {
     "type": "box",
     "box": [
-     -68.0,
-     68.0,
+     -70.5,
+     70.5,
      -61.6,
      -23.5,
      1.65,
@@ -27214,14 +27229,14 @@
    "seal": false,
    "pos": "part (x, y) = world (x, y); part z = height above the powder plane; the body's underside at z 2 on its base plate",
    "bbox": [
-    -65.0,
-    65.0,
+    -67.5,
+    67.5,
     -60.0,
     -24.0,
     2.0,
     14.0
    ],
-   "volume_cm3": 25.76,
+   "volume_cm3": 27.44,
    "features": [
     {
      "kind": "custom_gcode",
@@ -27560,12 +27575,12 @@
      "tool": 24,
      "pts": [
       [
-       -62.5,
+       -64.0,
        -30.5,
        14.0
       ],
       [
-       62.5,
+       64.0,
        -30.5,
        14.0
       ]
@@ -27584,12 +27599,12 @@
      "tool": 4,
      "pts": [
       [
-       -62.5,
+       -64.0,
        -30.5,
        14.0
       ],
       [
-       62.5,
+       64.0,
        -30.5,
        14.0
       ]
@@ -27604,12 +27619,12 @@
      "tool": 20,
      "pts": [
       [
-       -63.0,
+       -64.25,
        -45.0,
        2.0
       ],
       [
-       63.0,
+       64.25,
        -45.0,
        2.0
       ]
@@ -27820,12 +27835,12 @@
      "axis": "-z",
      "pts": [
       [
-       -62.5,
+       -64.0,
        -30.5,
        14.0
       ],
       [
-       62.5,
+       64.0,
        -30.5,
        14.0
       ]
@@ -27840,12 +27855,12 @@
      "axis": "+z",
      "pts": [
       [
-       -63.0,
+       -64.25,
        -45.0,
        2.0
       ],
       [
-       63.0,
+       64.25,
        -45.0,
        2.0
       ]
@@ -27911,18 +27926,19 @@
    ],
    "notes": [],
    "changes": [
-    "new (FT-1T3, ft_model MK-27): 6061, machined, not 304: argon at <= 200 C (as round 3's MK-11), and 6061 lets the plenum, the channel and 30 \u00d81.5 holes be milled and drilled in four setups",
-    "split at z 2 (the slot's floor): the body takes the channel and the plenum from below, a 2 mm base plate (MK-27b) closes them; RTV on the joint",
+    "new (FT-1T3, ft_model MK-27): 6061, machined, not 304 (ft_model draws 6061 since 262e1da): argon at <= 200 C (as round 3's MK-11), and 6061 lets the plenum, the channel and 30 \u00d81.5 holes be milled and drilled in four setups",
+    "split at z 2 (the slot's floor): the body takes the channel and the plenum from below, a 2.0 mm PEEK base plate (MK-27b) closes them; RTV on the joint (ft_model draws this split since 262e1da)",
+    "135 long (x +-67.5, 262e1da; 130 as first drawn), as the collector",
     "plenum 10 x 10 rectangular from below (ft_model a \u00d810 bore, 122 long, which no drill reaches from one side), web 2.5 to the channel",
     "feed boss as a flat-sided 14 x 8 tab, the feed 1 mm higher (z 8): a \u00d89.6 socket for the 3/8 in. tube needs a wall over the split",
-    "2 x M2 at x +-62.5 into the block (1.3 mm outside the slot's ends): ft_model has no screws; 2 x M2 from below hold the base plate"
+    "2 x M2 at x +-64.0 into the block, outboard of the slot's ends (x 60): the \u00d82.4 holes leave 2.8 mm to the slot, the c'bores 1.3 mm to the body's ends (on the 130 body they were 1.3 mm from the slot); ft_model has no screws. 2 x M2 from below at x +-64.25, beyond the plenum (x 61), hold the base plate"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
    "buy": null,
    "outside": null,
    "n_holes": 36,
-   "start_volume_cm3": 65.81
+   "start_volume_cm3": 68.23
   },
   {
    "pid": "MK-27c",
@@ -28251,12 +28267,12 @@
      "tool": 24,
      "pts": [
       [
-       -64.25,
+       -64.5,
        44.5,
        15.0
       ],
       [
-       64.25,
+       64.5,
        44.5,
        15.0
       ]
@@ -28275,12 +28291,12 @@
      "tool": 4,
      "pts": [
       [
-       -64.25,
+       -64.5,
        44.5,
        15.0
       ],
       [
-       64.25,
+       64.5,
        44.5,
        15.0
       ]
@@ -28429,7 +28445,7 @@
      "n": 1,
      "kind": "plain",
      "size": "9.6",
-     "callout": "9.60 plain x 9.0 - +x port into the manifold (ft_model \u00d89.5 at z 7.5)",
+     "callout": "9.60 plain x 9.0 - +x port into the manifold (ft_model \u00d89.5 at z 8.5)",
      "axis": "-x",
      "pts": [
       [
@@ -28459,16 +28475,16 @@
      "n": 2,
      "kind": "cbore",
      "size": "M2",
-     "callout": "2.4 through, c'bore 4.4 x 2.4 (M2 SHCS) - M2 x 16 SHCS through the base plate into the block's taps: 0.55 mm from the opening",
+     "callout": "2.4 through, c'bore 4.4 x 2.4 (M2 SHCS) - M2 x 16 SHCS through the base plate into the block's taps: 0.8 mm from the opening",
      "axis": "-z",
      "pts": [
       [
-       -64.25,
+       -64.5,
        44.5,
        15.0
       ],
       [
-       64.25,
+       64.5,
        44.5,
        15.0
       ]
@@ -28544,9 +28560,9 @@
    ],
    "notes": [],
    "changes": [
-    "new (FT-1T3, ft_model MK-27): 6061, machined, split at z 2 like the nozzle, with a 2 mm base plate (MK-27d); the manifold's floor is the base plate, so it is 11.5 tall (ft_model 12)",
-    "port bosses as flat-sided tabs 6 x 15 x 13 (ft_model \u00d816 x 6 round, which hangs 0.5 below the powder plane), ports \u00d89.6 (9.5) at z 8.5 (7.5): 1.7 mm of wall over the split and under the top",
-    "ft_model leaves no land for a screw over the block: the 125 opening and the 131 manifold end 2.5-5 mm inside the 135 body, which overhangs the 132 block's ends. 2 x M2 at x +-64.25 leave 0.55 mm to the opening and 0.95 mm to the block's end; see the CAD notes",
+    "new (FT-1T3, ft_model MK-27): 6061, machined, split at z 2 like the nozzle, with a 2 mm base plate (MK-27d); the manifold's floor is the base plate, so it is 11.5 tall (ft_model's first 12; 11.5 since 262e1da)",
+    "port bosses as flat-sided tabs 6 x 15 x 13 from the split up, ports \u00d89.6 (9.5) at z 8.5: 1.7 mm of wall over the split and under the top (ft_model's first \u00d816 round boss hung 0.5 below the powder plane; ft_model draws the tabs and z 8.5 since 262e1da)",
+    "2 x M2 at x +-64.5, between the 125 opening and the 135 body's ends: the \u00d82.4 holes leave 0.8 mm to the opening, the c'bores 0.8 mm to the ends, the block's taps 2.7 mm to its ends (the block is 136 since 262e1da; on the 132 block the screws at x 64.25 left 0.95 mm)",
     "the opening's back corners R3.2 (1/4 in. cutter)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
@@ -28559,28 +28575,117 @@
   {
    "pid": "MK-27b",
    "mk": "MK-27",
-   "name": "Base plate for the T3 nozzle, 0.080 in. 6061 (130 x 28)",
-   "material": "6061-T6 sheet 0.080 in. (2.03)",
+   "name": "Base plate for the T3 nozzle, 2.0 mm PEEK (135 x 28)",
+   "material": "PEEK, unfilled, 2.0 mm extruded sheet",
    "qty": 1,
-   "route": "sheet: laser-cut (SendCutSend)",
+   "route": "CNC mill",
    "state": "FT-1T3",
-   "stock": "SendCutSend 6061-T6, 0.080 in.",
-   "stock_pn": "flat pattern out/dxf/MK-27b.dxf",
-   "blank": null,
+   "stock": "2.0 mm PEEK sheet, a 147 x 40 piece (one 2 x 150 x 150 mm virgin PEEK sheet makes both plates: BeePlastic web listing, $50.87 (read 2026-12-09, a listed price, not a quote))",
+   "stock_pn": "BeePlastic 'PEEK Sheet - CNC Machinable, Heat & Chemical Resistant Plastic Board', 2x150x150mm (beeplastic.com)",
+   "blank": {
+    "type": "box",
+    "box": [
+     -73.5,
+     73.5,
+     -58.0,
+     -18.0,
+     0.0,
+     2.0
+    ]
+   },
    "seal": false,
    "pos": "part (x, y) = world (x, y); part z 0 = underside, on the block top",
    "bbox": [
-    -65.0,
-    65.0,
+    -67.5,
+    67.5,
     -52.0,
     -24.0,
     0.0,
-    2.03
+    2.0
    ],
-   "volume_cm3": 7.35,
-   "features": [],
-   "holes": [],
-   "setups": [],
+   "volume_cm3": 7.52,
+   "features": [
+    {
+     "kind": "drill",
+     "hid": "A",
+     "axis": "-z",
+     "d": 2.4,
+     "tool": 24,
+     "pts": [
+      [
+       -64.0,
+       -30.5,
+       2.0
+      ],
+      [
+       64.0,
+       -30.5,
+       2.0
+      ],
+      [
+       -64.25,
+       -45.0,
+       2.0
+      ],
+      [
+       64.25,
+       -45.0,
+       2.0
+      ]
+     ],
+     "depth": 0.0,
+     "through": true,
+     "size": "M2",
+     "hole_kind": "clear"
+    }
+   ],
+   "holes": [
+    {
+     "id": "A",
+     "n": 4,
+     "kind": "clear",
+     "size": "M2",
+     "callout": "2.4 M2 clearance through - M2 screws: the nozzle's into the block, and the plate's own from below",
+     "axis": "-z",
+     "pts": [
+      [
+       -64.0,
+       -30.5,
+       2.0
+      ],
+      [
+       64.0,
+       -30.5,
+       2.0
+      ],
+      [
+       -64.25,
+       -45.0,
+       2.0
+      ],
+      [
+       64.25,
+       -45.0,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "setups": [
+    {
+     "name": "MK-27b_A",
+     "up": "+Z",
+     "face": null,
+     "outline": [
+      2,
+      -0.3
+     ],
+     "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, then the outline through; the faces as bought",
+     "hold": "double-sided tape on a faced sacrificial plate, then screws through A",
+     "stock_note": "",
+     "repeat": 1
+    }
+   ],
    "lathe": [],
    "manual": [
     [
@@ -28588,73 +28693,43 @@
      12.0
     ]
    ],
-   "tol": [],
+   "tol": [
+    "thickness 2.00 +-0.05 as bought, not machined: the plate's top face is the floor of the nozzle's channel (its slot height sits on it); measure the sheet before cutting",
+    "unfilled PEEK, sharp carbide, no coolant needed; deburr the edges by hand"
+   ],
    "notes": [],
    "changes": [
-    "new (FT-1T3): closes the nozzle's milled channels from below; ft_model draws the nozzle as one 304 solid with closed passages, which can only be milled in two pieces"
+    "new (FT-1T3): closes the nozzle's milled channels from below",
+    "2.0 mm PEEK, not 0.080 in. 6061: the thermal FE's insulating spacer between the 6061 body and the 200 C block (analysis/out/fea/thermal_t3.md; ft_model base_t 2.0 since 262e1da). Machined here or waterjet-cut, not laser-cut: a laser chars PEEK, and SendCutSend does not offer it. Metric 2.0 mm sheet, because the channel's floor is the plate's top face"
    ],
-   "finish": "as supplied",
-   "sheet": {
-    "thickness": 2.03,
-    "k_factor": null,
-    "outline": [
-     [
-      -65.0,
-      -52.0
-     ],
-     [
-      65.0,
-      -52.0
-     ],
-     [
-      65.0,
-      -24.0
-     ],
-     [
-      -65.0,
-      -24.0
-     ]
-    ],
-    "holes": [
-     [
-      -62.5,
-      -30.5,
-      2.4
-     ],
-     [
-      62.5,
-      -30.5,
-      2.4
-     ],
-     [
-      -63.0,
-      -45.0,
-      2.4
-     ],
-     [
-      63.0,
-      -45.0,
-      2.4
-     ]
-    ],
-    "bends": [],
-    "note": "flat; closes the nozzle's channels from below"
-   },
+   "finish": "as cut; edges deburred",
+   "sheet": null,
    "buy": null,
    "outside": null,
-   "n_holes": 0
+   "n_holes": 4,
+   "start_volume_cm3": 11.76
   },
   {
    "pid": "MK-27d",
    "mk": "MK-27",
-   "name": "Base plate for the T3 collector, 0.080 in. 6061 (135 x 20)",
-   "material": "6061-T6 sheet 0.080 in. (2.03)",
+   "name": "Base plate for the T3 collector, 2.0 mm PEEK (135 x 20)",
+   "material": "PEEK, unfilled, 2.0 mm extruded sheet",
    "qty": 1,
-   "route": "sheet: laser-cut (SendCutSend)",
+   "route": "CNC mill",
    "state": "FT-1T3",
-   "stock": "SendCutSend 6061-T6, 0.080 in.",
-   "stock_pn": "flat pattern out/dxf/MK-27d.dxf",
-   "blank": null,
+   "stock": "2.0 mm PEEK sheet, a 147 x 32 piece (one 2 x 150 x 150 mm virgin PEEK sheet makes both plates: BeePlastic web listing, $50.87 (read 2026-12-09, a listed price, not a quote))",
+   "stock_pn": "BeePlastic 'PEEK Sheet - CNC Machinable, Heat & Chemical Resistant Plastic Board', 2x150x150mm (beeplastic.com)",
+   "blank": {
+    "type": "box",
+    "box": [
+     -73.5,
+     73.5,
+     35.0,
+     67.0,
+     0.0,
+     2.0
+    ]
+   },
    "seal": false,
    "pos": "part (x, y) = world (x, y); part z 0 = underside, on the block top",
    "bbox": [
@@ -28663,12 +28738,71 @@
     41.0,
     61.0,
     0.0,
-    2.03
+    2.0
    ],
-   "volume_cm3": 5.46,
-   "features": [],
-   "holes": [],
-   "setups": [],
+   "volume_cm3": 5.38,
+   "features": [
+    {
+     "kind": "drill",
+     "hid": "A",
+     "axis": "-z",
+     "d": 2.4,
+     "tool": 24,
+     "pts": [
+      [
+       -64.5,
+       44.5,
+       2.0
+      ],
+      [
+       64.5,
+       44.5,
+       2.0
+      ]
+     ],
+     "depth": 0.0,
+     "through": true,
+     "size": "M2",
+     "hole_kind": "clear"
+    }
+   ],
+   "holes": [
+    {
+     "id": "A",
+     "n": 2,
+     "kind": "clear",
+     "size": "M2",
+     "callout": "2.4 M2 clearance through - M2 screws: the collector's into the block",
+     "axis": "-z",
+     "pts": [
+      [
+       -64.5,
+       44.5,
+       2.0
+      ],
+      [
+       64.5,
+       44.5,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "setups": [
+    {
+     "name": "MK-27d_A",
+     "up": "+Z",
+     "face": null,
+     "outline": [
+      2,
+      -0.3
+     ],
+     "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, then the outline through; the faces as bought",
+     "hold": "double-sided tape on a faced sacrificial plate, then screws through A",
+     "stock_note": "",
+     "repeat": 1
+    }
+   ],
    "lathe": [],
    "manual": [
     [
@@ -28676,52 +28810,22 @@
      12.0
     ]
    ],
-   "tol": [],
+   "tol": [
+    "thickness 2.00 +-0.05 as bought, not machined: the plate's top face is the floor of the collector's channel (its opening height sits on it); measure the sheet before cutting",
+    "unfilled PEEK, sharp carbide, no coolant needed; deburr the edges by hand"
+   ],
    "notes": [],
    "changes": [
-    "new (FT-1T3): closes the collector's milled channels from below; ft_model draws the collector as one 304 solid with closed passages, which can only be milled in two pieces",
+    "new (FT-1T3): closes the collector's milled channels from below",
+    "2.0 mm PEEK, not 0.080 in. 6061: the thermal FE's insulating spacer between the 6061 body and the 200 C block (analysis/out/fea/thermal_t3.md; ft_model base_t 2.0 since 262e1da). Machined here or waterjet-cut, not laser-cut: a laser chars PEEK, and SendCutSend does not offer it. Metric 2.0 mm sheet, because the channel's floor is the plate's top face",
     "held by the two front M2 (clamped to the block) and RTV: no land for more screws (the manifold runs to 2 mm from the body's ends)"
    ],
-   "finish": "as supplied",
-   "sheet": {
-    "thickness": 2.03,
-    "k_factor": null,
-    "outline": [
-     [
-      -67.5,
-      41.0
-     ],
-     [
-      67.5,
-      41.0
-     ],
-     [
-      67.5,
-      61.0
-     ],
-     [
-      -67.5,
-      61.0
-     ]
-    ],
-    "holes": [
-     [
-      -64.25,
-      44.5,
-      2.4
-     ],
-     [
-      64.25,
-      44.5,
-      2.4
-     ]
-    ],
-    "bends": [],
-    "note": "flat; closes the collector's channels from below"
-   },
+   "finish": "as cut; edges deburred",
+   "sheet": null,
    "buy": null,
    "outside": null,
-   "n_holes": 0
+   "n_holes": 2,
+   "start_volume_cm3": 9.41
   },
   {
    "pid": "MK-28a",
@@ -29708,8 +29812,9 @@
    "notes": [],
    "changes": [
     "new (FT-1T3, ft_model MK-29): the sleeve with a bottom flange and a flat to clear the \u00d840's overflow cup",
-    "the flat at x 19.75, not ft_model's 21: the fab's MK-16 is 10.5 wide (x 20.25..30.75; ft_model's cup 21.5..29.5), and the flange shares its z range",
-    "flange \u00d860 with 3 x M3 at r 26 (90/180/270 deg), not ft_model's \u00d846 with r 21.5: there an M3 thread in the block breaks into the \u00d840 bore (r 20)"
+    "the flat at x 19.75, not ft_model's first 21: the fab's MK-16 is 10.5 wide (x 20.25..30.75; ft_model's cup 21.5..29.5), and the flange shares its z range",
+    "flange \u00d860 with 3 x M3 at r 26 (90/180/270 deg), not ft_model's first \u00d846 with r 21.5: there an M3 thread in the block breaks into the \u00d840 bore (r 20)",
+    "ft_model has drawn this flange, its flat and its screws since 262e1da"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -29846,7 +29951,7 @@
    "notes": [],
    "changes": [
     "new (FT-1T3, ft_model MK-29): as MK-05 at \u00d824.8; ten, as MK-05",
-    "two M2 c'sunk at r 9.6, not ft_model's r 10.4: there the \u00d84.4 c'sink breaks out of the \u00d824.8 edge by 0.2 mm"
+    "two M2 c'sunk at r 9.6, not ft_model's first r 10.4: there the \u00d84.4 c'sink breaks out of the \u00d824.8 edge by 0.2 mm (ft_model has r 9.6 since 262e1da)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -30055,7 +30160,7 @@
    "notes": [],
    "changes": [
     "new (FT-1T3, ft_model MK-29): \u00d824.8 x 24, rope groove, rod socket, one \u00d86.1 heater on the axis up from the socket (its leads go straight down the rod), TC hole",
-    "TC hole 1.7 at x 4.5 (ft_model 1.6 at x 4.6): the sheath stays inside the rod's bore (r 5.46) and 0.6 mm from the heater hole; set screw at z 5, as MK-04 and MK-25, so the three rods match",
+    "TC hole 1.7 at x 4.5 (ft_model's first 1.6 at x 4.6; 1.7 at 4.5 since 262e1da): the sheath stays inside the rod's bore (r 5.46) and 0.6 mm from the heater hole; set screw at z 5, as MK-04 and MK-25, so the three rods match",
     "M2 taps at r 9.6 (the disc's), 3.0 deep: they sit over the rope groove (r 9.4-12.4), which leaves 0.5 mm under the drill point; M3 set screw for the rod, as MK-04"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
@@ -30220,8 +30325,8 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "new (FT-1T3, ft_model MK-30): 6061 machined, not 304 sheet, as round 3's MK-16 (no welds, powder-tight corners)",
-    "inside 7.4 x 58, wider than the block's 5 x 57 slot, so a 1/4 in. cutter reaches the 20.7 mm depth; outside 10.4 x 61, so the deck's T3 cut-out is 11 x 62 (ft_model 9 x 61)"
+    "new (FT-1T3, ft_model MK-30): 6061 machined, not 304 sheet (as ft_model since 262e1da), as round 3's MK-16 (no welds, powder-tight corners)",
+    "inside 7.4 x 58, wider than the block's 5 x 57 slot, so a 1/4 in. cutter reaches the 20.7 mm depth; outside 10.4 x 61, so the deck's T3 cut-out is 11 x 62 (ft_model's first 9 x 61; 11 x 62 since 262e1da)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,

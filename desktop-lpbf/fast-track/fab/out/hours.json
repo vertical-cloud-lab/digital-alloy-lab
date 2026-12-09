@@ -141,18 +141,18 @@
    "tapped": 0,
    "cam_h": 1.82,
    "setup_h": 1.5,
-   "program_min": 18.8,
-   "freecad_min": 27.9,
-   "machine_min": 19.2,
+   "program_min": 19.8,
+   "freecad_min": 19.8,
+   "machine_min": 20.2,
    "lathe_min": 0,
    "manual_min": 0,
-   "run_h": 0.32,
+   "run_h": 0.34,
    "deburr_h": 0.25,
-   "total_h": 3.89,
-   "low_h": 1.94,
-   "high_h": 5.54,
+   "total_h": 3.91,
+   "low_h": 1.95,
+   "high_h": 5.41,
    "split": "in house",
-   "byu_h_split": 3.89,
+   "byu_h_split": 3.91,
    "seal": false,
    "large": false,
    "outside": "",
@@ -1984,11 +1984,11 @@
   {
    "pid": "MK-24",
    "mk": "MK-24",
-   "name": "T3 well block 132 x 91 x 40 (bore and overflow slot by wire EDM)",
+   "name": "T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM)",
    "state": "FT-1T3",
    "qty": 1,
    "route": "CNC mill + wire EDM (outside service, estimate)",
-   "stock": "6061 bar 1-3/4 x 4 in. (44.45 x 101.6) sawn 138 long",
+   "stock": "6061 bar 1-3/4 x 4 in. (44.45 x 101.6) sawn 140 long",
    "stock_pn": "6061 rectangular bar 1-3/4 x 4 in. (PN not read)",
    "mill_setups": 4,
    "lathe_setups": 0,
@@ -1996,15 +1996,15 @@
    "tapped": 8,
    "cam_h": 3.12,
    "setup_h": 3.0,
-   "program_min": 6.3,
-   "freecad_min": 10.1,
-   "machine_min": 8.7,
+   "program_min": 6.1,
+   "freecad_min": 10.2,
+   "machine_min": 8.4,
    "lathe_min": 0,
    "manual_min": 45.0,
    "run_h": 0.89,
    "deburr_h": 0.25,
    "total_h": 7.27,
-   "low_h": 3.18,
+   "low_h": 3.17,
    "high_h": 10.71,
    "split": "in house",
    "byu_h_split": 7.27,
@@ -2124,11 +2124,11 @@
   {
    "pid": "MK-27a",
    "mk": "MK-27",
-   "name": "T3 slot nozzle body 130 x 28 (120 x 4 slot, plenum, 30-hole distributor)",
+   "name": "T3 slot nozzle body 135 x 28 (120 x 4 slot, plenum, 30-hole distributor)",
    "state": "FT-1T3",
    "qty": 1,
    "route": "CNC mill",
-   "stock": "6061 bar 1/2 x 1-1/2 in. (12.7 x 38.1) sawn 136 long",
+   "stock": "6061 bar 1/2 x 1-1/2 in. (12.7 x 38.1) sawn 141 long",
    "stock_pn": "6061 bar 1/2 x 1-1/2 in. (PN not read)",
    "mill_setups": 4,
    "lathe_setups": 0,
@@ -2136,18 +2136,18 @@
    "tapped": 2,
    "cam_h": 3.44,
    "setup_h": 3.0,
-   "program_min": 12.4,
-   "freecad_min": 14.7,
-   "machine_min": 13.4,
+   "program_min": 12.5,
+   "freecad_min": 14.8,
+   "machine_min": 13.5,
    "lathe_min": 0,
    "manual_min": 0,
-   "run_h": 0.22,
+   "run_h": 0.23,
    "deburr_h": 0.25,
-   "total_h": 6.91,
+   "total_h": 6.92,
    "low_h": 2.51,
    "high_h": 9.95,
    "split": "in house",
-   "byu_h_split": 6.91,
+   "byu_h_split": 6.92,
    "seal": false,
    "large": false,
    "outside": "",
@@ -2194,30 +2194,30 @@
   {
    "pid": "MK-27b",
    "mk": "MK-27",
-   "name": "Base plate for the T3 nozzle, 0.080 in. 6061 (130 x 28)",
+   "name": "Base plate for the T3 nozzle, 2.0 mm PEEK (135 x 28)",
    "state": "FT-1T3",
    "qty": 1,
-   "route": "sheet: laser-cut (SendCutSend)",
-   "stock": "SendCutSend 6061-T6, 0.080 in.",
-   "stock_pn": "flat pattern out/dxf/MK-27b.dxf",
-   "mill_setups": 0,
+   "route": "CNC mill",
+   "stock": "2.0 mm PEEK sheet, a 147 x 40 piece (one 2 x 150 x 150 mm virgin PEEK sheet makes both plates: BeePlastic web listing, $50.87 (read 2026-12-09, a listed price, not a quote))",
+   "stock_pn": "BeePlastic 'PEEK Sheet - CNC Machinable, Heat & Chemical Resistant Plastic Board', 2x150x150mm (beeplastic.com)",
+   "mill_setups": 1,
    "lathe_setups": 0,
-   "holes": 0,
+   "holes": 4,
    "tapped": 0,
-   "cam_h": 0.5,
-   "setup_h": 0.0,
-   "program_min": 0,
-   "freecad_min": 0,
-   "machine_min": 0.0,
+   "cam_h": 1.16,
+   "setup_h": 0.75,
+   "program_min": 1.3,
+   "freecad_min": 1.9,
+   "machine_min": 1.4,
    "lathe_min": 0,
    "manual_min": 12.0,
-   "run_h": 0.2,
+   "run_h": 0.22,
    "deburr_h": 0.25,
-   "total_h": 0.95,
-   "low_h": 0.95,
-   "high_h": 1.05,
-   "split": "SendCutSend: laser-cut and bent",
-   "byu_h_split": 0.95,
+   "total_h": 2.38,
+   "low_h": 1.51,
+   "high_h": 3.24,
+   "split": "in house",
+   "byu_h_split": 2.38,
    "seal": false,
    "large": false,
    "outside": "",
@@ -2229,30 +2229,30 @@
   {
    "pid": "MK-27d",
    "mk": "MK-27",
-   "name": "Base plate for the T3 collector, 0.080 in. 6061 (135 x 20)",
+   "name": "Base plate for the T3 collector, 2.0 mm PEEK (135 x 20)",
    "state": "FT-1T3",
    "qty": 1,
-   "route": "sheet: laser-cut (SendCutSend)",
-   "stock": "SendCutSend 6061-T6, 0.080 in.",
-   "stock_pn": "flat pattern out/dxf/MK-27d.dxf",
-   "mill_setups": 0,
+   "route": "CNC mill",
+   "stock": "2.0 mm PEEK sheet, a 147 x 32 piece (one 2 x 150 x 150 mm virgin PEEK sheet makes both plates: BeePlastic web listing, $50.87 (read 2026-12-09, a listed price, not a quote))",
+   "stock_pn": "BeePlastic 'PEEK Sheet - CNC Machinable, Heat & Chemical Resistant Plastic Board', 2x150x150mm (beeplastic.com)",
+   "mill_setups": 1,
    "lathe_setups": 0,
-   "holes": 0,
+   "holes": 2,
    "tapped": 0,
-   "cam_h": 0.5,
-   "setup_h": 0.0,
-   "program_min": 0,
-   "freecad_min": 0,
-   "machine_min": 0.0,
+   "cam_h": 1.13,
+   "setup_h": 0.75,
+   "program_min": 1.2,
+   "freecad_min": 1.9,
+   "machine_min": 1.3,
    "lathe_min": 0,
    "manual_min": 12.0,
-   "run_h": 0.2,
+   "run_h": 0.22,
    "deburr_h": 0.25,
-   "total_h": 0.95,
-   "low_h": 0.95,
-   "high_h": 1.05,
-   "split": "SendCutSend: laser-cut and bent",
-   "byu_h_split": 0.95,
+   "total_h": 2.35,
+   "low_h": 1.51,
+   "high_h": 3.21,
+   "split": "in house",
+   "byu_h_split": 2.35,
    "seal": false,
    "large": false,
    "outside": "",
@@ -2635,23 +2635,23 @@
    }
   },
   "S2": {
-   "h": 27.61,
-   "low": 14.75,
-   "high": 43.03,
-   "split": 24.35,
-   "prog": 105.7,
+   "h": 27.63,
+   "low": 14.76,
+   "high": 42.9,
+   "split": 24.37,
+   "prog": 106.7,
    "cam": 12.42,
    "n": 7,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0,
    "reviewed": {
     "machinist": [
-     18.36,
-     23.09
+     18.38,
+     23.11
     ],
     "student": [
-     22.29,
-     29.94
+     22.31,
+     29.96
     ]
    }
   },
@@ -2698,23 +2698,23 @@
    }
   },
   "FT-1T3": {
-   "h": 86.0,
-   "low": 42.05,
-   "high": 133.45,
-   "split": 86.0,
-   "prog": 75.6,
-   "cam": 39.34,
+   "h": 88.84,
+   "low": 43.16,
+   "high": 137.8,
+   "split": 88.84,
+   "prog": 78.0,
+   "cam": 40.63,
    "n": 20,
    "outside_usd_low": 350.0,
    "outside_usd_high": 1250.0,
    "reviewed": {
     "machinist": [
-     55.62,
-     73.88
+     57.22,
+     76.43
     ],
     "student": [
-     67.36,
-     96.38
+     69.86,
+     100.53
     ]
    }
   },
@@ -2752,50 +2752,50 @@
    "outside_usd_high": 0.0
   },
   "S2": {
-   "h": 73.55,
-   "low": 34.16,
-   "high": 105.99,
-   "split": 54.66,
+   "h": 73.57,
+   "low": 34.17,
+   "high": 105.86,
+   "split": 54.68,
    "cam": 32.06,
    "n": 17,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-0": {
-   "h": 132.29,
-   "low": 65.79,
-   "high": 201.45,
-   "split": 113.4,
+   "h": 132.31,
+   "low": 65.8,
+   "high": 201.32,
+   "split": 113.42,
    "cam": 56.24,
    "n": 31,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-1": {
-   "h": 165.2,
-   "low": 81.15,
-   "high": 247.92,
-   "split": 141.07,
+   "h": 165.22,
+   "low": 81.16,
+   "high": 247.79,
+   "split": 141.09,
    "cam": 71.41,
    "n": 40,
    "outside_usd_low": 0.0,
    "outside_usd_high": 0.0
   },
   "FT-1T3": {
-   "h": 251.2,
-   "low": 123.2,
-   "high": 381.37,
-   "split": 227.07,
-   "cam": 110.75,
+   "h": 254.06,
+   "low": 124.32,
+   "high": 385.59,
+   "split": 229.93,
+   "cam": 112.04,
    "n": 60,
    "outside_usd_low": 350.0,
    "outside_usd_high": 1250.0
   },
   "FT-1V": {
-   "h": 227.88,
-   "low": 113.47,
-   "high": 339.18,
-   "split": 198.4,
+   "h": 227.9,
+   "low": 113.48,
+   "high": 339.05,
+   "split": 198.42,
    "cam": 96.68,
    "n": 54,
    "outside_usd_low": 0.0,
@@ -2803,11 +2803,11 @@
   }
  },
  "total": {
-  "h": 313.88,
-  "low": 155.52,
-  "high": 472.63,
-  "split": 284.4,
-  "cam": 136.02,
+  "h": 316.74,
+  "low": 156.64,
+  "high": 476.85,
+  "split": 287.26,
+  "cam": 137.31,
   "n": 74,
   "outside_usd_low": 350.0,
   "outside_usd_high": 1250.0
@@ -2884,10 +2884,10 @@
     "lathe_setups": 0
    },
    "S2": {
-    "machinist_low": 18.36,
-    "machinist_high": 23.09,
-    "student_low": 22.29,
-    "student_high": 29.94,
+    "machinist_low": 18.38,
+    "machinist_high": 23.11,
+    "student_low": 22.31,
+    "student_high": 29.96,
     "mill_setups": 12,
     "lathe_setups": 2
    },
@@ -2908,11 +2908,11 @@
     "lathe_setups": 0
    },
    "FT-1T3": {
-    "machinist_low": 55.62,
-    "machinist_high": 73.88,
-    "student_low": 67.36,
-    "student_high": 96.38,
-    "mill_setups": 38,
+    "machinist_low": 57.22,
+    "machinist_high": 76.43,
+    "student_low": 69.86,
+    "student_high": 100.53,
+    "mill_setups": 40,
     "lathe_setups": 12
    },
    "FT-1V": {
@@ -2934,52 +2934,52 @@
     "lathe_setups": 0
    },
    "S2": {
-    "machinist_low": 45.77,
-    "machinist_high": 58.04,
-    "student_low": 54.86,
-    "student_high": 74.02,
+    "machinist_low": 45.79,
+    "machinist_high": 58.06,
+    "student_low": 54.88,
+    "student_high": 74.04,
     "mill_setups": 34,
     "lathe_setups": 2
    },
    "FT-0": {
-    "machinist_low": 86.33,
-    "machinist_high": 111.75,
-    "student_low": 105.06,
-    "student_high": 145.99,
+    "machinist_low": 86.35,
+    "machinist_high": 111.77,
+    "student_low": 105.08,
+    "student_high": 146.01,
     "mill_setups": 57,
     "lathe_setups": 15
    },
    "FT-1": {
-    "machinist_low": 106.97,
-    "machinist_high": 138.45,
-    "student_low": 129.03,
-    "student_high": 178.94,
+    "machinist_low": 106.99,
+    "machinist_high": 138.47,
+    "student_low": 129.05,
+    "student_high": 178.96,
     "mill_setups": 74,
     "lathe_setups": 15
    },
    "FT-1T3": {
-    "machinist_low": 162.59,
-    "machinist_high": 212.33,
-    "student_low": 196.38,
-    "student_high": 275.32,
-    "mill_setups": 112,
+    "machinist_low": 164.21,
+    "machinist_high": 214.9,
+    "student_low": 198.91,
+    "student_high": 279.49,
+    "mill_setups": 114,
     "lathe_setups": 27
    },
    "FT-1V": {
-    "machinist_low": 150.29,
-    "machinist_high": 196.75,
-    "student_low": 183.0,
-    "student_high": 257.77,
+    "machinist_low": 150.31,
+    "machinist_high": 196.77,
+    "student_low": 183.02,
+    "student_high": 257.79,
     "mill_setups": 98,
     "lathe_setups": 21
    }
   },
   "total": {
-   "machinist_low": 205.91,
-   "machinist_high": 270.63,
-   "student_low": 250.35,
-   "student_high": 354.15,
-   "mill_setups": 136,
+   "machinist_low": 207.53,
+   "machinist_high": 273.2,
+   "student_low": 252.88,
+   "student_high": 358.32,
+   "mill_setups": 138,
    "lathe_setups": 33
   },
   "pieces": {
@@ -3015,12 +3015,12 @@
    },
    "MK-02b": {
     "machinist": [
-     2.45,
-     3.07
+     2.46,
+     3.09
     ],
     "student": [
-     2.88,
-     3.82
+     2.9,
+     3.84
     ]
    },
    "MK-02c": {
@@ -3549,8 +3549,8 @@
      7.32
     ],
     "student": [
-     5.74,
-     9.7
+     5.73,
+     9.69
     ]
    },
    "MK-24s": {
@@ -3605,22 +3605,22 @@
    },
    "MK-27b": {
     "machinist": [
-     0.95,
-     0.95
+     1.75,
+     2.23
     ],
     "student": [
-     0.95,
-     0.95
+     2.21,
+     3.03
     ]
    },
    "MK-27d": {
     "machinist": [
-     0.95,
-     0.95
+     1.75,
+     2.23
     ],
     "student": [
-     0.95,
-     0.95
+     2.2,
+     3.03
     ]
    },
    "MK-28a": {
