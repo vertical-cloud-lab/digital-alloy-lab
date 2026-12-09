@@ -212,16 +212,18 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
     LRS-350-24's 14.6 A. The 600 W supply runs them at 67 %, and the held load at 14–18 % (MK-27 as drawn).
     Circuit B rises to 15.2 A of its 16 A continuous ([`control/power-budget.csv`](control/power-budget.csv)).
   - **The dwell sets the build time.** A layer of the bars delivers 8.3 kJ (11 times a layer of the Ø40's coupons).
-    With no dwell the blanks run +18 K (A 0.3) to +50 K (A 0.6) over 200 °C. Holding the layers' mean within +10 K
-    takes 54–107 s layers: **5.5–10.9 h for the bars' 11 mm**, against 4.1 h with no dwell. Running the block 20 K
-    under the plate with the plate's heater off gives **4.1–6.2 h**. At A 0.6 one layer swings the blanks by 18 K,
-    so the band has to apply to the layers' mean, not the peak. With MK-27 as drawn these hold, but the cooler-block
-    option has less in hand: about 14 W of block heat at its +10 K row and about none at +20 K (estimated from the
-    laser sweep, not re-run).
+    With no dwell the blanks run +18 K (A 0.3) to +59 K (A 0.6) over 200 °C: at A 0.6 the block heater switches
+    off at about 116 W absorbed, 7 min into the build, and the block drifts to 211 °C. Holding the layers' mean
+    within +10 K (46.1 W) takes 54–108 s layers: **5.5–11.0 h for the bars' 11 mm**, against 4.1 h with no dwell,
+    and the block heater keeps 46–73 W in hand. Running the block 20 K under the plate with the plate's heater off
+    gives **4.1–6.2 h**, with about 16 W of block heat in hand at +10 K; it runs out at about 100 W absorbed, the
+    +20 K row. At A 0.6 one layer swings the blanks by 18 K, so the band has to apply to the layers' mean, not the
+    peak. These are the laser cases re-run on MK-27 as drawn (the first run, with bare joints, gave 5.5–10.9 h and
+    +50 K).
   - The X-LSM150B follows the box air: 39 °C with the fan, 71 °C without it, so the fan stays.
   - The Ø25 sleeve's one cartridge carries 7.4 W held, and the Ø24.8 top is within 0.06 K.
   - `ftctl`'s settings for the T3 bed are `Config().for_bed("t3")` (86 L/min, 4 + 4 heaters, the FE's heat
-    capacities and conductances).
+    capacities and conductances; the 136 mm block holds 616 J/K).
 
 - **Optics** ([`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md)):
   - The field fits: 26.5 / 17.5 mm to spare in the lens's flat field, 14 mm of galvo 1's angle.
@@ -295,7 +297,7 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
 - Look at the lens's nose after the first full-power build (the window's ghosts).
 - **Put two full argon cylinders on the manifold before each build:** a build takes about 15 std m³, 1.6 size-300
   cylinders.
-- **Choose the dwell before the build:** 5.5–10.9 h holding the layers' mean within +10 K with the block at the set
+- **Choose the dwell before the build:** 5.5–11.0 h holding the layers' mean within +10 K with the block at the set
   point, or 4.1–6.2 h with the block 20 K under the plate and the plate's heater off.
 - **Keep the box fan on:** the X-LSM150B runs at 39 °C with it and 71 °C without it, past its 0–50 °C rating.
 - **Seat the screen pack (MK-27e) fully** when the nozzle is assembled: a 0.2 mm gap over it would pass about a fifth
@@ -661,7 +663,7 @@ the bed shear is at most 0.155 Pa. A build takes about 15 std m³ of argon, so t
 
 **FT-1T3 (2026-12-09):** the three-bar bed holds 200 °C on 108.5 W with the argon on. Its nozzle and collector
 sit on 2 mm PEEK base plates. Its 4 + 4 cartridges need a Mean Well HRP-600-24, and the dwell sets the build time:
-5.5–10.9 h for 11 mm bars, or 4.1–6.2 h with the block 20 K under the plate
+5.5–11.0 h for 11 mm bars, or 4.1–6.2 h with the block 20 K under the plate
 ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). The table below is the Ø40's.
 
 | | Value |
@@ -847,7 +849,7 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
   screen.
 - **After the first coupons (FT-1T3):** the T3 bed in by hand, the 86 L/min line commissioned (the HEPA element's
   drop measured, the passive relief set), then three E8 bars a build: 4.1–6.2 h for their 11 mm with the block
-  20 K under the plate, 5.5–10.9 h with both at 200 °C (the thermal FE's dwell).
+  20 K under the plate, 5.5–11.0 h with both at 200 °C (the thermal FE's dwell).
 
 ### 3.11 The commissioning ladder
 
