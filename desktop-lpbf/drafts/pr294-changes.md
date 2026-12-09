@@ -5,6 +5,17 @@ applied.** PR 294's files live on its own branch (`claude/desktop-lpbf-fast-trac
 pushes only to this PR's branch. So each change is written out here with the file it belongs in, ready for a run on PR
 294 to apply. Read against PR 294's head `555a01d` (2026-11-28).
 
+**Which of this PR's 2026-12-09 decisions apply to FT-1:** all six below.
+
+| Decision | For FT-1 | Section |
+|---|---|---|
+| Item 5: EHS has approved the aluminum work; BYU's laser safety office found | the day-0 requests get an addressee | §1 |
+| Item 3: used purchases are fine; no PRC-made laser | a label check on the used laser; the engraver option dropped | §2 |
+| Item 2: the used IPG, tested inside its return window | it is FT-1's laser; two checks added to the acceptance test | §3 |
+| Item 6: no go/no-go point | option F and the fallback wording go | §4 |
+| Item 18: one powder specification | FT-1's first lots set its provisional numbers | §5 |
+| Item 14, reversed: closed-loop capable | modes and interlocks, the controller box, the laser's step response, export control | §6 |
+
 ## 1. The laser safety office and its public route (decisions.md item 5)
 
 **File:** `desktop-lpbf/fast-track/day0/README.md` §1, "BYU's laser safety program (the LSO's office)", and the
@@ -82,3 +93,46 @@ numbers.
   containers until passivated (powder-spec.md §6; this PR's `safety.md` §7.4).
 - **The spreading numbers** on 20–63 µm are in powder-spec.md §10. FT-1's hopper and blade run on the same cut, and our
   powder is expected to be coarser than the assumed distribution (D10 36–45 µm), so FT-1's first layers are the check.
+
+## 6. Closed-loop capable (decisions.md item 14, reversed)
+
+**Why:** Sterling reversed item 14 on 2026-12-09. Once the right sensors are installed, the machine's software is to be able
+to change the laser power, the scan path or the settings during a build in response to them. This PR's
+[`monitoring/closed-loop.md`](../monitoring/closed-loop.md) is the plan, and its §7 says which parts apply to FT-1. FT-1 is
+where the modes are tried first: cheaper, and with the used laser.
+
+- **`desktop-lpbf/fast-track/control/README.md`, a new section "Closed-loop capability":**
+  - The three modes and the interlocks a person controls, as in closed-loop.md §1 and §4. The modes are supervised, then
+    layer to layer, then within a layer, and open-loop stays the default. The interlocks are the laser safety chain
+    unchanged, a closed-loop enable key switch whose relay sends the recipe straight to the laser when the key is out or the
+    watchdog trips, a hardware power ceiling, and a limits envelope signed before the build.
+  - Modes 1 and 2 need no new hardware. `ftctl` already writes each layer's list; it gains an envelope check before
+    releasing the next layer, and a `/control` record of every proposal and change.
+  - Mode 3 needs a small FPGA box between the scan card's ANALOG OUT1 and the laser's power input: a Red Pitaya-class board
+    with a 0–10 V stage, about $1,000, plus about $500 of enable hardware (estimates; this PR's BOM line T6). The RTC4 can't
+    do it alone: 10-bit outputs, no automatic laser control, no analog input. It can branch its list on digital inputs
+    (`list_jump_cond`), which the box can use to skip or repeat a vector.
+- **§5, "Arrival checks for the laser interface":** this unit is a 2015 EOS OEM laser whose panel shows INTERLOCK,
+  MODULATION INPUT and RESET.
+  - If it has no analog power input, the in-layer mode has to act on the gate instead, by duty-cycle modulation at up to the
+    guide's 50 kHz, as Politecnico di Milano did per vector. Power over RS-232 states no latency and is too slow for in-layer
+    control.
+  - Add to the analog row: the 10–90 % step response, timed with a fast photodiode into the dump. NIST measured 50–60 µs on
+    a YLR-1000-SM. The 2007 YLR-SM sheet lists the YLR-500-SM at only 0–5 kHz modulation.
+  - Add to the gate row: the response to duty-cycle steps.
+  - Both checks happen inside the return window (§3 above).
+- **§4, the I/O list:**
+  - Run ANALOG OUT1 (and the gate) through a terminal block, so the box and its relay go in without re-cabling.
+  - Reserve 4 bits of the RTC4's 8-bit port for vector-class bits, and 1 digital input for a list branch.
+  - Split the coaxial photodiode's output (MON4) through a buffer, to the box as well as the PicoScope 4824A.
+- **`parts.csv`:** an option line at qty 0 for the box and the enable hardware ($1,500, estimate), like this PR's T6.
+- **Monitoring (MON1–MON9):**
+  - MON4's photodiode is mode 3's input, and the layer camera (MON1) serves mode 2.
+  - A second photodiode band for two-color pyrometry needs a dichroic in MON4's SM1 tube. It's optional.
+  - A thermal camera would need an IR window in the layer camera's Ø1 in. port (MK-19), or a port of its own. Nothing to
+    cut now.
+- **Export control (`fast-track/README.md`, under purchasing or the day-0 requests).**
+  - FT-1 has a laser (2B910.a) and an argon purge (b: an inert gas atmosphere). Its coaxial photodiode may count under
+    c.3 as a "radiometer"; the office decides. With closed-loop software (d), FT-1 would meet 2B910 too.
+  - Point to this PR's closed-loop.md §6 and to [`export-control-closed-loop.md`](export-control-closed-loop.md), whose
+    question 8 asks about FT-1. Send the question before FT-1's closed-loop hardware is ordered. Nobody has been contacted.
