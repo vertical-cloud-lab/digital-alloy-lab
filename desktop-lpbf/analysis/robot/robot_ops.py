@@ -1034,7 +1034,7 @@ def main():
     ap.add_argument("--menagerie", default="/tmp/robot-work/menagerie")
     ap.add_argument("--cache", default="/tmp/robot-work/mj")
     ap.add_argument("--ops", default=",".join(OPS))
-    ap.add_argument("--base", default="0,-782,-212", help="robot base (mm, machine frame): x, y, z")
+    ap.add_argument("--base", default="0,-782,-352", help="robot base (mm, machine frame): x, y, z (the tray top; -212 before the 140 mm rise)")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--tag", default="")
     ARGS = ap.parse_args()

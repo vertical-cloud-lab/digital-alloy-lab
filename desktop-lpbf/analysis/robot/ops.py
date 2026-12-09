@@ -34,7 +34,7 @@ import cell as C  # noqa: E402
 import eoat as E  # noqa: E402
 
 OUT = HERE.parent / "out" / "robot"
-REGION = ((-480.0, 730.0), (-600.0, 260.0), (-262.0, 420.0))
+REGION = ((-480.0, 730.0), (-600.0, 260.0), (-262.0 - C._MP.FRAME_RISE, 420.0))   # z from -402 (was -262): the 140 mm rise (2026-12-09)
 DEG = math.pi / 180.0
 
 # timing (estimates, for the cycle time): joint moves at 60 deg/s on the largest joint, free lines at 150 mm/s, fine lines

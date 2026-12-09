@@ -20,7 +20,8 @@ Aligned with byu-vcl PR 318 (round 14, commit 11d4410):
     reservoir, plate, module, the tool itself) is checked against everything else every frame ("movers").
 
 Frames: this module works in the machine frame of cad/lpbf_low.py (mm, z up; plate centre at x = y = 0, the chamber floor's
-top at z = 0, the tray's top at z = -212). PR 318's world maps to it by a shift: machine = world + (0, +1030, -1069).
+top at z = 0, the tray's top at z = -352 since the frame rose 140 mm on 2026-12-09, -212 before). PR 318's world maps to it
+by a shift: machine = world + (0, +1030, -1209) (-1069 before the rise).
 """
 from __future__ import annotations
 
@@ -49,20 +50,24 @@ UR12E = dict(payload_kg=12.5, reach_mm=1300.0, tau_lim=(330.0, 330.0, 150.0, 56.
                  "UR10e; PFL force limit settable 50-250 N in the UR safety configuration; F/T sensor range +-100 N")
 
 # ------------------------------------------------------------------------------------------------ PR 318's layout
-WORLD_TO_MACHINE = np.array([0.0, 1030.0, -1069.0])
-FLOOR_Z = -1069.0
-TRAY_TOP_Z = 857.0 - 1069.0                          # -212, the model's Z_TRAY
+# The machine stands MP.FRAME_RISE (140 mm) taller since 2026-12-09 (the M50C and the KR2602A-0160): the VLM still presents the tray at
+# 857 mm, so in the machine frame the world (floor, VLM, MiR, arm base) sits 140 mm lower than it did: z shift -1209 (was -1069)
+import module_params as _MP  # noqa: E402  (pure Python, in cad/)
+WZ = -1069.0 - _MP.FRAME_RISE
+WORLD_TO_MACHINE = np.array([0.0, 1030.0, WZ])
+FLOOR_Z = WZ
+TRAY_TOP_Z = 857.0 + WZ                              # -352, the model's Z_TRAY (was -212)
 VLM = dict(front_y=-1562.0 + 1030.0,                 # -532: outer face of the front skin
            skin=25.0,
-           table_z=833.0 - 1069.0,                   # -236: the access table (TH1)
-           header_z0=1829.0 - 1069.0,                # 760: underside of the header, 996 mm opening
-           header_z1=1924.0 - 1069.0,
-           std_header_z0=833.0 + 867.0 - 1069.0,     # 631: the standard opening's header (Kardex renders)
-           roof_z=1910.0 - 1069.0,                   # 841: the bay roof
+           table_z=833.0 + WZ,                       # -376 (was -236): the access table (TH1)
+           header_z0=1829.0 + WZ,                    # 620 (was 760): underside of the header, 996 mm opening
+           header_z1=1924.0 + WZ,
+           std_header_z0=833.0 + 867.0 + WZ,         # 491 (was 631): the standard opening's header (Kardex renders)
+           roof_z=1910.0 + WZ,                       # 701 (was 841): the bay roof
            open_half=1250.0, post=115.0,
            tray_front_y=-432.0, tray_back_y=432.0)
 MIR = dict(L=800.0, W=580.0, H=300.0, cab_h=480.0, plate=20.0)
-AMR_TOP = MIR["H"] + MIR["cab_h"] + MIR["plate"] + FLOOR_Z          # -269: arm base height in the machine frame
+AMR_TOP = MIR["H"] + MIR["cab_h"] + MIR["plate"] + FLOOR_Z          # -409 (was -269): arm base height in the machine frame
 ARM_Y = (-1562.0 - 50.0 - 30.0 - MIR["W"] / 2 + 130.0) + 1030.0      # -772: arm base, 240 mm in front of the face
 MIR_Y = ARM_Y - 130.0                                                 # -902: MiR centre (the arm sits 130 mm forward)
 
