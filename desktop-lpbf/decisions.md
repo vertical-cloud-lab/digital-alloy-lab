@@ -286,6 +286,20 @@ with B3 and the L reservoir 318, with the M50C 327, with L75 327 and with S25 32
   6 m/s² sideways (was 0.93) and 1.56 mm in the worst case (was 1.31), rocks as it did before, and ends level. The tallest
   part, the laser guard's top panel, is 719.6 mm over the tray (was 580): inside Kardex's published 727.5 mm, over the
   Modula bay's 695 mm.
+- **FEA, outside this round's list** (`analysis/fea/fea.py`, [`fea.md`](analysis/out/fea/fea.md)), because the lid's bore and the
+  window changed. The lid and window cases now read the window's opening and the drawn window from the model (they had the Ø56
+  bore and the Ø50.8 × 8 mm window written in).
+  - **The lid at vacuum** (case 2): 45.1 MPa at worst (was 50.5), a yield safety factor of 6 (5); the window seat sags 130 µm (68)
+    and tilts 620 µrad (157), far inside the beam's ±3.7 mm Rayleigh range. Pass.
+  - **The Ø100 × 5 mm window at 1 atm** (case 7): 10.2 MPa at its center, simply supported on its seat O-ring (Ø92; Roark), a
+    safety factor of **4.9** against fused silica's 52.4 MPa abraded strength. The case asks for 6, so it is marginal; 5.6 mm
+    would make 6 (the study, by Edmund's formula: about 5). The FEA's own peak sat on its ring of fixed nodes, a line support
+    that also stops the plate's edge from turning, so the formula governs.
+  - **The chamber at vacuum** (cases 1 and 1b), because the floor port is now a rebated rectangle: open-topped, 54.1 MPa at
+    worst (was 54.4), a yield safety factor of 5.1, 2.0 against the welded HAZ and 2.7 by Goodman; with the lid bonded on,
+    39.7 MPa (32.9), 7.0 (8.4) and 3.7 (4.5), and the window seat moves 79 µm (51). The vacuum now pulls the port insert
+    or module up with 1,524 N inside its rectangular O-ring (733 N on the Ø96 bore), and the case puts that load on the
+    rebate's ceiling. Pass.
 
 **What stays open.**
 
@@ -296,13 +310,15 @@ with B3 and the L reservoir 318, with the M50C 327, with L75 327 and with S25 32
 - **The Ø100 cover slides.** They need a quote: the $600–750 each is from Edmund's UK prices. They also need a changing
   interval, now that about 1.6–1.9 times as much spatter and condensate reaches the recess. The adapter ring that holds
   the round modules' Ø50 slides in the Ø100 drawer is not drawn.
+- **The window's strength.** Edmund's Ø100 × 5 mm #29-606 holds 1 atm at a safety factor of about 4.9, under the 6 that
+  `fea.py` asks of the window (the old Ø50.8 × 8 mm one had 46). A window 5.6 mm or thicker, or a smaller unsupported
+  diameter, makes 6; or the lab accepts about 5, as the study did.
 - **The VLM.** At 719.6 mm over the tray the machine fits Kardex's published 727.5 mm, not the Modula bay's 695 mm.
 - **The M50C's deep end.** Under laser heat it is the hot case, so a dense layout needs each layer's dwell stretched
   about 2.5 times, or a fan or jacket on the module.
 - **A B3 campaign's procedure is not written:** unbolting the two zero-point clamps, B3 in by hand, and back.
-- **Not re-run on this model** (outside this round's list): the lid's and the chamber's FEA (the lid's bore is Ø88 and it
-  has two screws fewer), the hand operations (`run_ops.py`), MuJoCo, `beam_path.py` and `thermal_lens.py` (still on the old
-  window), and the build animation.
+- **Not re-run on this model** (outside this round's list): the hand operations (`run_ops.py`), MuJoCo,
+  `beam_path.py` and `thermal_lens.py` (still on the old window), and the build animation.
 
 ## 1. Which machine is built first
 

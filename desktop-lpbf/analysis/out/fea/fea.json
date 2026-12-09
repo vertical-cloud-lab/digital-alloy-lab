@@ -459,42 +459,42 @@
  "1": {
   "case": "1 chamber: frame + floor plate (bonded across the floor joint), open top, full vacuum",
   "material": "6061-T6 aluminium",
-  "load": "-0.1013 MPa on 1413 cm2 of wetted faces; lid 5907 N on the top land; door 2445 N on its land; module 733 N, outlet plenum 185 N and overflow bin 502 N up on the floor plate round their openings; 4 leg pads under the floor plate fixed",
-  "nodes": 166463,
-  "elements": 98183,
-  "vm_max": 54.39455931961119,
+  "load": "-0.1013 MPa on 1413 cm2 of wetted faces; lid 5907 N on the top land; door 2445 N on its land; module 1524 N, outlet plenum 185 N and overflow bin 502 N up on the floor plate round their openings; 4 leg pads under the floor plate fixed",
+  "nodes": 158740,
+  "elements": 93384,
+  "vm_max": 54.0639408217825,
   "vm_max_at": [
    -106.74999999999999,
    -95.0,
    99.12916512459886
   ],
-  "vm_p995": 21.072834286370117,
-  "u_max": 0.2080134474384435,
+  "vm_p995": 22.186267177915095,
+  "u_max": 0.20876457434910647,
   "u_max_at": [
    4.263256414560601e-13,
    -95.0,
    120.0
   ],
-  "door_land_uy_range": 0.19430608,
-  "door_land_u_max": 0.19165,
-  "lid_land_uz_range": 0.08268324,
+  "door_land_uy_range": 0.19619783000000002,
+  "door_land_u_max": 0.192223,
+  "lid_land_uz_range": 0.08342466,
   "floor_joint_sz": {
-   "n": 418,
-   "mean": -1.0591711808660287,
-   "min": -15.4477,
-   "max": 0.38693
+   "n": 398,
+   "mean": -0.9807786777763818,
+   "min": -18.5244,
+   "max": 0.528997
   },
-  "sf_yield": 5.074036878914324,
-  "sf_haz": 2.022261074929622,
-  "sf_fatigue_goodman": 2.705845468255379,
-  "sf_yield_p995": 13.097431330275134,
+  "sf_yield": 5.105066256820089,
+  "sf_haz": 2.034627855979021,
+  "sf_fatigue_goodman": 2.722392589136192,
+  "sf_yield_p995": 12.440127840646355,
   "criterion": "SF >= 2 on yield at the peak; seal faces move << the O-rings' squeeze; Goodman SF >= 2 for vacuum cycles",
   "pass": true,
   "png": "c1_chamber_vm.png",
   "run": {
-   "utc": "2026-12-09 06:01",
-   "commit": "651d489+dirty",
-   "nodes": 166463,
+   "utc": "2026-12-09 18:21",
+   "commit": "e36c3f6e",
+   "nodes": 158740,
    "solver": "ITERATIVE CHOLESKY"
   }
  },
@@ -502,65 +502,65 @@
   "case": "1b chamber: frame + floor plate + lid bonded, full vacuum and +20 mbar",
   "material": "6061-T6 aluminium",
   "load": "vacuum: suction inside incl. the lid underside, door on its land, window/dose/camera covers round their flanges, module/plenum/overflow-bin loads under the floor; +20 mbar: the same loads reversed and scaled by 0.002/0.101325 (linear); 4 leg pads fixed",
-  "nodes": 291224,
-  "elements": 170333,
-  "vm_max": 32.860266547820544,
+  "nodes": 271262,
+  "elements": 158292,
+  "vm_max": 39.6750268963929,
   "vm_max_at": [
-   -14.402113032590307,
-   95.0,
-   112.61803398874989
+   118.43049416758686,
+   -77.57430493546507,
+   -20.0
   ],
-  "vm_p995": 12.745274897076637,
-  "u_max": 0.06481025288900734,
+  "vm_p995": 14.776243545400861,
+  "u_max": 0.11063773602844396,
   "u_max_at": [
-   2.7764369470589827,
-   -3.1687673332346833,
-   -4.0
+   4.0664483567079515,
+   -2.1795567301946264,
+   -2.0
   ],
-  "door_land_uy_range": 0.00413173,
-  "window_seat_uz": -0.0511668,
+  "door_land_uy_range": 0.00631016,
+  "window_seat_uz": -0.0788029,
   "floor_joint_sz": {
-   "n": 395,
-   "mean": -0.8827963727088608,
-   "min": -10.7194,
-   "max": 0.207454
+   "n": 396,
+   "mean": -1.0493390948989898,
+   "min": -10.3387,
+   "max": 0.454634
   },
-  "sf_yield": 8.39920149760032,
-  "sf_haz": 3.3475078432465044,
-  "sf_fatigue_goodman": 4.4790650623155175,
+  "sf_yield": 6.956517023182985,
+  "sf_haz": 2.772524900543943,
+  "sf_fatigue_goodman": 3.709720782724905,
   "plus20mbar": {
-   "vm_max": 0.6486150480877698,
+   "vm_max": 0.7831238620821294,
    "vm_max_at": [
-    -14.402113032590307,
-    95.0,
-    112.61803398874989
+    118.43049416758686,
+    -77.57430493546507,
+    -20.0
    ],
-   "vm_p995": 0.25157476788429045,
-   "u_max": 0.0012792526283765698,
+   "vm_p995": 0.29166034322146106,
+   "u_max": 0.0021838145282878085,
    "u_max_at": [
-    2.7764369470589827,
-    -3.1687673332346833,
-    -4.0
+    4.0664483567079515,
+    -2.1795567301946264,
+    -2.0
    ],
-   "door_land_uy_range": 8.15531e-05,
-   "window_seat_uz": 0.00100994,
+   "door_land_uy_range": 0.0001245527,
+   "window_seat_uz": 0.00155545,
    "floor_joint_sz": {
-    "n": 395,
-    "mean": 0.017424697422531648,
-    "min": -0.00409467,
-    "max": 0.211583
+    "n": 396,
+    "mean": 0.02071229876944445,
+    "min": -0.00897374,
+    "max": 0.20407
    },
-   "sf_yield": 425.5220424097407,
-   "sf_haz": 169.59211835170825,
-   "sf_fatigue_goodman": 226.91929869132738
+   "sf_yield": 352.4346701250878,
+   "sf_haz": 140.46309316579587,
+   "sf_fatigue_goodman": 187.94379658077972
   },
   "criterion": "as case 1",
   "pass": true,
   "png": "c1b_chamber_lid_vm.png",
   "run": {
-   "utc": "2026-12-09 06:21",
-   "commit": "33e9646+dirty",
-   "nodes": 291224,
+   "utc": "2026-12-09 18:36",
+   "commit": "e36c3f6e",
+   "nodes": 271262,
    "solver": "ITERATIVE CHOLESKY"
   }
  },

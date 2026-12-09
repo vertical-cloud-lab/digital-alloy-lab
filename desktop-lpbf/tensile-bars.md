@@ -25,6 +25,10 @@ has them, with §5.3's decisions. The checks changed five things from this study
   slowest point on the new lid stack: its jet's fast edges fall outside the blanks' ends
   ([`b3_full_machine_cfd.md`](analysis/out/tensile/b3_full_machine_cfd.md)). The slot stays 120 mm.
 
+One thing the checks left open: **the Ø100 × 5 mm window holds 1 atm at a safety factor of about 4.9** (`fea.py` case 7, simply
+supported on its seat O-ring at Ø92), as §3.2's "about 5" said, but under the 6 that case asks of the window. 5.6 mm would make 6
+([`decisions.md`](decisions.md#what-the-tensile-bar-modules-moved-2026-12-09)).
+
 The numbers come from these scripts, all re-runnable. §10's three-bar scripts are listed there.
 
 | Script | What it does | Output |

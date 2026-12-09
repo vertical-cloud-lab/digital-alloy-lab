@@ -362,7 +362,7 @@ def surface_tris(m):
 
 
 def render(m, U, s, path, title, view, label="von Mises (MPa)", scale=None, clim=None, mark=None, zoom=1.15, cmap="turbo", up=(0, 0, 1)):
-    """Draw the deformed surface coloured by s. The drawing runs in its own process (render_fea.py) on the surface triangles
+    """Draw the deformed surface colored by s. The drawing runs in its own process (render_fea.py) on the surface triangles
     only, so VTK never holds the volume mesh and its memory is freed before the next solve. Returns the deformation scale."""
     pts = m["xyz"]
     diag = float(np.linalg.norm(pts.max(0) - pts.min(0)))
@@ -411,7 +411,19 @@ def chamber_loads(m, with_lid, scale=1.0):
     f_door = faces_on(m, front, lambda c: (np.abs(c[:, 0]) <= 124) & (c[:, 2] >= -6) & (c[:, 2] <= 114))
     a_door = 232.0 * 104.0
     r_c = lambda c, x, y: np.hypot(c[:, 0] - x, c[:, 1] - y)
-    f_port = faces_on(m, bottom, lambda c: (r_c(c, 0, 0) >= P["port_d"] / 2) & (r_c(c, 0, 0) <= P["port_d"] / 2 + 14))
+    PR_, RB_, PS_ = (getattr(M.MP, k, None) for k in ("PORT_RECT", "PORT_REBATE", "PORT_SEAL"))
+    if PR_ and RB_ and PS_:
+        # 2026-12-09: the floor's port is a 119 x 100 rounded rectangle with a 6 mm rebate under it; the port insert's (or B3's) flange
+        # sits in the rebate with its cord against the rebate's ceiling, so the plug's vacuum load bears on the ceiling round the
+        # port, over the area inside the cord's center line (the Ø96 bore's flange on the underside before)
+        ceil = surfaces(m, planar("z", -fl + RB_["depth"]))
+        f_port = faces_on(m, ceil, lambda c: (np.abs(c[:, 0]) <= RB_["x"] + 1) & (np.abs(c[:, 1]) <= RB_["y"] + 1)
+                          & ((np.abs(c[:, 0]) >= PR_["x"]) | (np.abs(c[:, 1]) >= PR_["y"])))
+        hx_, hy_, rs_ = PS_["x"] + PS_["width"] / 2, PS_["y"] + PS_["width"] / 2, PS_["r"] + PS_["width"] / 2
+        a_port = 4 * hx_ * hy_ - (4 - math.pi) * rs_ ** 2
+    else:
+        f_port = faces_on(m, bottom, lambda c: (r_c(c, 0, 0) >= P["port_d"] / 2) & (r_c(c, 0, 0) <= P["port_d"] / 2 + 14))
+        a_port = math.pi / 4 * P["port_d"] ** 2
     y0o, y1o = M.MP.OUTLET_Y
     f_out = faces_on(m, bottom, lambda c: (c[:, 0] >= -75) & (c[:, 0] <= 80) & (c[:, 1] >= y0o - 11) & (c[:, 1] <= y1o + 11)
                      & ~((np.abs(c[:, 0]) <= M.MP.OUTLET_HALF) & (c[:, 1] >= y0o) & (c[:, 1] <= y1o)))
@@ -422,7 +434,7 @@ def chamber_loads(m, with_lid, scale=1.0):
     fw = B["flange_w"]
     f_ovf = faces_on(m, bottom, lambda c: (c[:, 0] >= B["x0"] - fw) & (c[:, 0] <= B["x1"] + fw) & (c[:, 1] >= B["y0"] - fw) & (c[:, 1] <= B["y1"] + fw)
                      & ~((c[:, 0] >= P["ovf_x0"]) & (c[:, 0] <= P["ovf_x1"]) & (c[:, 1] >= y0s) & (c[:, 1] <= y1s)))
-    F = dict(port=P_ATM * math.pi / 4 * P["port_d"] ** 2, outlet=P_ATM * 140.4 * 13.0, overflow=P_ATM * 4950.0, door=P_ATM * a_door)
+    F = dict(port=P_ATM * a_port, outlet=P_ATM * 140.4 * 13.0, overflow=P_ATM * 4950.0, door=P_ATM * a_door)
     loads = ("*DLOAD\n" + dload_lines(f_in, -P_ATM * scale) + dload_lines(f_door, scale * F["door"] / f_door["area"].sum())
              + dload_lines(f_port, scale * F["port"] / f_port["area"].sum()) + dload_lines(f_out, scale * F["outlet"] / f_out["area"].sum())
              + dload_lines(f_ovf, scale * F["overflow"] / f_ovf["area"].sum()))
@@ -584,7 +596,7 @@ def case1f(parts, R):
     half = (P["ix"] + t_mid, P["iy"] + t_mid)
     r_mid = FR["r_in"] + t_mid
     path = 4 * (half[0] + half[1]) - (8 - 2 * math.pi) * r_mid
-    A_seal = 4 * half[0] * half[1] - (4 - math.pi) * r_mid ** 2           # inside the cord's centre line
+    A_seal = 4 * half[0] * half[1] - (4 - math.pi) * r_mid ** 2           # inside the cord's center line
     F_or = dict(nominal=q_nom * path, max_tolerance=q_max * path, parker_80A=q_parker80 * path)
     cases = {
         "nominal O-ring, +20 mbar": F_or["nominal"] + 2e-3 * A_seal,
@@ -843,7 +855,7 @@ def case6(parts, R):
     beam_z = P["beam_z"]
     # masses and positions from lpbf_low.py section 9 (2026-11-23 layout): basiCube 20 3.75 kg (brochure) on its 5 mm riser and the
     # FTH160-1064 0.8 kg (Thorlabs) as one rigid body on the riser's footprint; the shutter on the fold leg at x -155; the collimator
-    # on its V-mount on the line 120 mm behind the galvo input; the dichroic + photodiode chain (0.5 kg, centre of mass at x -195)
+    # on its V-mount on the line 120 mm behind the galvo input; the dichroic + photodiode chain (0.5 kg, center of mass at x -195)
     # and the fold mirror (0.15 kg) on their cube posts
     zg_ = zb1_ + P["galvo_riser"]
     galvo_cm = (3.75 * (zg_ + 61.0) + 0.8 * (P["z_lens0"] + P["lens_len"] / 2)) / 4.55
@@ -929,7 +941,7 @@ def case6(parts, R):
 
 def case7(parts, R):
     # 2026-12-09: the drawn window (Edmund #29-606, Ø100 x 5 since the tensile-bar modules; Ø50.8 x 8 before), simply supported on
-    # its seat O-ring's centre line (the 2-043 groove's inner wall + half the cross-section)
+    # its seat O-ring's center line (the 2-043 groove's inner wall + half the cross-section)
     g = M.GLANDS["window_lower"]
     r0, t, ru = P["win_d"] / 2, float(P["win_t"]), g["groove_id"] / 2 + g["cs"] / 2
     MR = 52.4
@@ -967,7 +979,7 @@ def case7(parts, R):
              s1_at_support_line=float(s1[i_raw]), s1_at_support_line_at=m["xyz"][i_raw].tolist())
     r["criterion"] = "SF >= 4-6 against the 52.4 MPa abraded modulus of rupture (Corning 7980)"
     # the ring of fixed nodes also holds the plate's edge from turning, so the FE plate is stiffer than a simply supported one (on
-    # the Ø100 x 5 window: 25 µm at the centre against Roark's 40, 6.9 MPa against 10.2); an O-ring seat is close to simply
+    # the Ø100 x 5 window: 25 µm at the center against Roark's 40, 6.9 MPa against 10.2); an O-ring seat is close to simply
     # supported, so the lower of the two safety factors governs
     r["sf_governing"] = min(r["sf_fea"], sf_an)
     r["pass"] = r["sf_governing"] >= 6
