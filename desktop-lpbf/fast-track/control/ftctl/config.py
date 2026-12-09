@@ -79,17 +79,18 @@ class Thermal:
 
     def for_bed(self, bed: str) -> "Thermal":
         """The defaults are the Ø40 bed's. FT-1T3's (2026-12-09), from its thermal FE (analysis/out/fea/thermal_t3.md),
-        with the insulating spacers under the nozzle and collector:
+        with MK-27 as drawn (6061 nozzle and collector on 2 mm PEEK base plates, the insulating spacers):
         - plate stack 404 J/K (heater plate and substrate), block 581 J/K (the spacers decouple the nozzle and
           collector's 231 J/K);
         - 4 + 4 x 50 W cartridges;
-        - held at 200 C with the fan and the argon on: plate 30.8 W, block 75.2 W, over 165 K to the 35 C box air;
+        - held at 200 C with the fan and the argon on: plate 31.3 W, block 77.2 W, over 165 K to the 35 C box air
+          (3 mm spacers as first modeled: 30.8 and 75.2 W);
         - plate to block ~2.0 W/K (the FE's laser sweep; the Ø40's 0.83).
         The FE's dwell rule is +10 K on the cycle mean of the blanks (5.5-10.9 h for the bars' 11 mm); the plate TC
         band here stays the supervisor's rule."""
         if bed == "t3":
             return replace(self, plate_JK=404.0, block_JK=581.0, plate_heater_W=200.0, block_heater_W=200.0,
-                           plate_loss_WK=30.8 / 165.0, block_loss_WK=75.2 / 165.0, plate_block_WK=2.0)
+                           plate_loss_WK=31.3 / 165.0, block_loss_WK=77.2 / 165.0, plate_block_WK=2.0)
         return replace(self)
 
 
