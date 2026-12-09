@@ -13912,11 +13912,6 @@
    "why": "split clamp on the heat sink's collar"
   },
   {
-   "a": "Build module M50: spigot, flange, honed 316L cylinder (\u00d850.8 bore, 3 mm wall) and bottom collar, one TIG-welded body",
-   "b": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "why": "spigot in the port, flange on the floor's underside"
-  },
-  {
    "a": "DIN-rail drawer: 24 V supply, safety relay, ClearCore, Pi 5 (4U: the safety controller stands 129 mm off its rail)",
    "b": "Digitizer PicoScope 4444 (190 x 170 x 40 mm) on the 4U drawer's floor",
    "why": "digitizer on the drawer's floor (the drawer is drawn as an envelope)"
@@ -14002,81 +13997,6 @@
    "why": "tube fitting into the argon port"
   },
   {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "BW light window (57.7 x 26.7 x 3 mm UV fused silica, corners chamfered 3 mm to clear the seat's R4; flat on the back wall)",
-   "why": "window in its seat"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "BW window gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75)",
-   "why": "gasket in the seat"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "Floor O-ring (FKM 75A, 3.53 mm cord, vulcanized splice, 25 % squeeze; face seal in the floor plate's pad)",
-   "why": "O-ring squeezed by the frame's rebate"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "HSS recoater blade (1.5 mm, wide nose)",
-   "why": "blade passes 0.05 mm above the floor"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "LW purge tube (1/8 in. x 0.028 in. 316, straight through the fitting, the wall's \u00d84 passage, the liner's \u00d85 hole and the channel's back; its open end 2.5 mm in front of the clip, in the channel's plenum; bent up outside to the valve; withdrawn 10 mm before the left liner comes out)",
-   "why": "tube through the wall's 4 mm passage"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "LW viewport gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75; ID = the \u00d831 bore)",
-   "why": "gasket on the window seat's floor"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "LW viewport window (Edmund 36-983, \u00d840 x 4 mm UV fused silica, NIR I AR; flat on the wall's outer face)",
-   "why": "window in its seat"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "Lift-out wall liner, back lower left (starts at x -90.8, clear of the BW opening; 0.5 mm 316L, behind the ball screw, spring clips)",
-   "why": "liners clipped to the walls"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "Lift-out wall liner, back lower right (0.5 mm 316L, behind the ball screw, spring clips)",
-   "why": "liners clipped to the walls"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "Lift-out wall liner, back upper left (0.5 mm 316L, behind the ball screw, spring clips)",
-   "why": "liners clipped to the walls"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "Lift-out wall liner, back upper right (0.5 mm 316L, behind the ball screw, spring clips)",
-   "why": "liners clipped to the walls"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
-   "why": "liners clipped to the walls"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "Lift-out wall liner, right (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
-   "why": "liners clipped to the walls"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "O2 sample line (1/8 in. 316L)",
-   "why": "tube fitting into the sample port"
-  },
-  {
-   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm)",
-   "why": "fibre heads in the side walls"
-  },
-  {
    "a": "Recoater carriage block (6061)",
    "b": "Recoater position magnet (NdFeB \u00d812 x 3, bonded into a pocket in the carriage block's back face)",
    "why": "magnet bonded into a pocket in the block's back face"
@@ -14122,5 +14042,5 @@
    "why": "tube in the valve's push-in port"
   }
  ],
- "runtime_s": 944.5
+ "runtime_s": 471.6
 }
