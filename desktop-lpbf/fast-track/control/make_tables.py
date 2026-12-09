@@ -13,7 +13,8 @@ Sources (short tags in the 'source' column):
   CN708  DwyerOmega CN708 manual M4628
   AO3000 Alpha Omega Series 3000 datasheet and manual (Instrumart)
   OX6    Macurco OX-6 user manual
-  MW     Mean Well LRS-350 spec; WEG CWBS catalogue; Crydom D1D20 datasheet
+  MW     Mean Well LRS-350 and HRP-600 specs; WEG CWBS catalogue; Crydom D1D20 datasheet
+  FE     analysis/out/fea/thermal_t3.md (FT-1T3's bed, 2026-12-09)
   MCC    MCC 134 / MCC 128 electrical specifications and daqhats docs
   PI     Raspberry Pi 5 documentation; gpiozero pin factory docs
   THOR   Thorlabs PDA36A2 user guide; LDS12B (search snippet)
@@ -78,8 +79,8 @@ IO = [
     ("S-14", "Push buttons", "SAFETY RESET (blue), LASER START (white)", "momentary NO", "24 V", "-", "operator panel", "G9SE T31-T32; laser pins 10-11", "SAFETY", "part to choose", "EST", "-"),
     ("S-15", "Lamps 24 V LED", "LASER ARMED (amber), EMISSION (red), SAFE TO OPEN (green)", "lamp", "24 VDC <= 20 mA each", "-", "laser pin 23; laser pin 24; Pi BEACON relay", "frame", "PI", "part to choose", "EST", "emission lamp lit whenever the laser can emit"),
     # ---------------------------------------------------------------- heaters
-    ("T-01", "Plate heaters 2 x 50 W, 24 V (McMaster 3714N36)", "Heater power", "DC power", "24 V, 2 x 2.08 A (11.5 ohm each)", "leads down the hollow rod", "SSR1 (Crydom D1D20)", "plate", "STANDALONE", "datasheet (McMaster)", "EST", "SSR1 on a heat sink: 0.039 ohm x 4.2 A^2 ~ 0.7 W"),
-    ("T-02", "Block heaters 2 x 50 W, 24 V", "Heater power", "DC power", "24 V, 2 x 2.08 A", "block holes", "SSR2 (Crydom D1D20)", "well block", "STANDALONE", "datasheet", "EST", "-"),
+    ("T-01", "Plate heaters 50 W, 24 V (McMaster 3714N36): T3 4, Ø40 2, Ø25 1", "Heater power", "DC power", "24 V, 2.08 A each (11.5 ohm): T3 8.3 A", "leads down the hollow rod", "SSR1 (Crydom D1D20)", "plate", "STANDALONE", "datasheet (McMaster)", "EST", "SSR1 on a heat sink: 0.039 ohm x 8.3 A^2 ~ 2.7 W with the T3 plate"),
+    ("T-02", "Block heaters 4 x 50 W, 24 V (T3 and Ø40 blocks)", "Heater power", "DC power", "24 V, 4 x 2.08 A = 8.3 A", "block holes", "SSR2 (Crydom D1D20)", "well block", "STANDALONE", "datasheet", "EST", "the T3 bed's 8 heaters take 16.7 A through K1 and K2 (18 A DC-1 a pole)"),
     ("T-03", "Crydom D1D20 x 2", "SSR control", "DC in", "3.5-32 VDC, 15 mA max; output 1-72 VDC, 20 A (2 C/W heat sink); leakage 0.3 mA", "control +/-", "SOLO OUT1 (voltage pulse 14 V, 40 mA)", "SSR", "STANDALONE", "datasheet", "MW", "-"),
     ("T-04", "AutomationDirect SOLO SL4848-VR-D x 2", "PID plate / block", "controller", "24 VDC, 5 VA; type K in; OUT1 voltage pulse; RS-485 Modbus RTU", "PV 0x1000 (0x8002-0x8007 = sensor error), SV 0x1001 (0.1 C; P3-12 CoSH = ON)", "TC-P (plate) / TC-B (block)", "SSR1 / SSR2; Pi RS-485 (USB adapter), addresses 1 and 2", "STANDALONE", "datasheet", "SOLO", "control runs without the PC; sensor break -> output off"),
     ("T-05", "Type K thermocouples, ungrounded", "TC-P plate (PID), TC-L plate (limit), TC-B block (PID)", "thermocouple", "type K", "TC-P and TC-L down the rod; TC-B in the block", "plate / block", "SOLO plate, CN708, SOLO block", "STANDALONE", "addition: a TC in the plate for its PID (Edison round 2)", "EST", "the CN708's 24 V model takes ungrounded TCs only"),
@@ -119,7 +120,7 @@ PW = [
     # circuit B: everything else at 120 V
     ("B: 120 V, 20 A", "PC with the RTC5 (or RTC4) + monitor", "direct", 120, 200, 400, 3.3, "estimate", "EST", "-"),
     ("B: 120 V, 20 A", "Scan head +/-15 V (2 x 15 V 7 A supplies)", "2 x Mean Well LRS-100-15 class", 120, 60, 200, 1.7, "max 6 A a rail (brochure); typical while marking (estimate)", "HS, EST", "a galvo draws its peaks in accelerations"),
-    ("B: 120 V, 20 A", "Heaters 4 x 50 W via SSRs", "Mean Well LRS-350-24 (88 %)", 120, 70, 230, 6.8, "typical: ~56 W held at 200 C (study 3.5) + losses; max: all four on + PSU loss; 6.8 A is the PSU's rated input at 115 V", "MW, study", "60 A cold-start inrush; no PFC"),
+    ("B: 120 V, 20 A", "Heaters: the T3 bed's 8 x 50 W via SSRs (the Ø40 bed's 6)", "Mean Well HRP-600-24 (88 %, PFC)", 120, 188, 455, 7.6, "typical: 165 W held at 200 C with the argon on (analysis/out/fea/thermal_t3.md; the Ø40 57 W) / 0.88; max: all eight on (400 W) / 0.88; 7.6 A is the PSU's rated input at 115 V", "MW, FE", "35 A cold-start inrush at 115 V; PF > 0.99 at 115 V. FT-1T3 (2026-12-09): 16.7 A at 24 V, over the LRS-350-24's 14.6 A"),
     ("B: 120 V, 20 A", "24 V CTRL: G9SE 3 W, 2 x SOLO 10 VA, CN708 4 VA, K1 + K2 11.6 W, K3 + K4 ~2 W, AO3000 ~10 W, 2 x OX-6 6 W, 4 valves ~40 W (ARGON + one more at a time: ~20 W), lamps 3 W, fan 5 W, LEDs 18 W, vibrator 6 W, opto/relay boards ~4 W", "Mean Well SDR-240-24 class (24 V 10 A)", 120, 70, 140, 1.4, "sum of the items (datasheets where read, else estimate)", "G9SE, SOLO, CN708, MW, AO3000, OX6, EST", "-"),
     ("B: 120 V, 20 A", "Zaber stages (both)", "Zaber PS14S-48V37 (48 V 3.75 A)", 120, 20, 70, 0.7, "max 0.95 + 0.35 A at 48 V (Zaber) + supply loss", "ZAB", "-"),
     ("B: 120 V, 20 A", "Raspberry Pi 5 + HATs + camera", "27 W USB-C supply", 120, 10, 27, 0.3, "Pi docs: ~25 W ceiling", "PI", "-"),

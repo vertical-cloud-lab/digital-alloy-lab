@@ -70,9 +70,10 @@ cubes, 500 layers of 30 µm, ~514 vectors a layer, 250 W hatch at 1200 mm/s). Wi
   6. **Back reflection** (Edison round 2's top risk) is STA bit 3 of the YLR status word and also pulls the laser's
      Error/Ready output low; the supervisor polls the first at 5 Hz while scanning and watches the second, and stops
      on either. Whether this unit has back-reflection protection is a question for IPG with the serial number.
-- **Power:** the laser on its own 208/240 V, 15 A 2-pole circuit (label: 200-240 V, 10 A); everything else ~440 W
-  typical and 14.4 A at most (sum of rated inputs) on one 120 V 20 A circuit; a third circuit only if the laser turns
-  out to be water-cooled (§3).
+- **Power:** the laser on its own 208/240 V, 15 A 2-pole circuit (label: 200-240 V, 10 A); everything else ~560 W
+  typical and 15.2 A at most (sum of rated inputs) on one 120 V 20 A circuit; a third circuit only if the laser turns
+  out to be water-cooled (§3). FT-1T3 (2026-12-09) put the heaters on a Mean Well HRP-600-24: the T3 bed's eight
+  cartridges draw 16.7 A at 24 V, over the LRS-350-24's 14.6 A (`../analysis/out/fea/thermal_t3.md`).
 
 ![Simulated 2 mm build](img/sim-build-2mm.png)
 
@@ -236,7 +237,7 @@ What that means:
 | Circuit | Loads | Typical | Max |
 |---|---|---:|---:|
 | A: 208 or 240 V 1-phase, 2-pole 15 A | IPG YLR-400-SM-EOS (label 200-240 V 10 A) | ~1.4 kW (estimate) | 10 A |
-| B: 120 V 20 A | PC; ±15 V head supplies; LRS-350-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~440 W | 14.4 A (sum of rated inputs; 16 A continuous allowed) |
+| B: 120 V 20 A | PC; ±15 V head supplies; HRP-600-24 heater supply; 24 V control supply; Zaber 48 V; Pi; instrument adapters | ~560 W | 15.2 A (sum of rated inputs; 16 A continuous allowed) |
 | C: 120 V 15-20 A (only if water-cooled) | chiller ~1.4 kW cooling (TEYU CW-5200 class) | ~0.6 kW | 6.7 A |
 
 **What the room must provide:**
@@ -246,7 +247,7 @@ What that means:
 - circuit C if the laser is water-cooled.
 
 The E-stop does not cut mains, so the PC, the Pi, the O₂ monitors and the argon keep running. Not computed: inrush
-coordination (the LRS-350-24 draws 60 A on a cold start; the laser's inrush is not published), earth leakage, and the
+coordination (the HRP-600-24 draws 35 A on a cold start at 115 V; the laser's inrush is not published), earth leakage, and the
 available fault current.
 
 ## 4. The I/O list in short
