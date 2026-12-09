@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-09 16:42:14.664356)
+(Output Time:2026-12-09 17:51:38.615586)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -12,20 +12,20 @@ M6 T21
 G43 H21 
 M3 S8100 
 (finish operation: TC21_Job_MK_24_C)
-(begin operation: Drill 1 x 2.00 2.0, z 66.00 to 57.40)
+(begin operation: Drill 1 x 2.00 2.0, z 68.00 to 59.40)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Drill 1 x 2.00 2.0, z 66.00 to 57.40) 
+(Drill 1 x 2.00 2.0, z 68.00 to 59.40) 
 (Begin Drilling) 
-G0 Z74.000 
+G0 Z75.000 
 G90 
 G98 
 G0 X-8.500 Y32.000 
-G83 X-8.500 Y32.000 Z57.400 F405.000 Q1.000 R68.000 
+G83 X-8.500 Y32.000 Z59.400 F405.000 Q1.000 R70.000 
 G80 
-G0 Z74.000 
-(finish operation: Drill 1 x 2.00 2.0, z 66.00 to 57.40)
+G0 Z75.000 
+(finish operation: Drill 1 x 2.00 2.0, z 68.00 to 59.40)
 (Coolant Off:Flood)
 M9
 (begin operation: TC36_Job_MK_24_C)
@@ -36,22 +36,22 @@ M6 T36
 G43 H36 
 M3 S8100 
 (finish operation: TC36_Job_MK_24_C)
-(begin operation: Drill 2 x 6.10 6.1, z 66.00 to 43.17)
+(begin operation: Drill 2 x 6.10 6.1, z 68.00 to 45.17)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Drill 2 x 6.10 6.1, z 66.00 to 43.17) 
+(Drill 2 x 6.10 6.1, z 68.00 to 45.17) 
 (Begin Drilling) 
-G0 Z74.000 
+G0 Z75.000 
 G90 
 G98 
 G0 X27.050 Y20.000 
-G83 X27.050 Y20.000 Z43.170 F1215.000 Q6.100 R68.000 
+G83 X27.050 Y20.000 Z45.170 F1215.000 Q6.100 R70.000 
 G0 X-44.050 Y20.000 
-G83 X-44.050 Y20.000 Z43.170 F1215.000 Q6.100 R68.000 
+G83 X-44.050 Y20.000 Z45.170 F1215.000 Q6.100 R70.000 
 G80 
-G0 Z74.000 
-(finish operation: Drill 2 x 6.10 6.1, z 66.00 to 43.17)
+G0 Z75.000 
+(finish operation: Drill 2 x 6.10 6.1, z 68.00 to 45.17)
 (Coolant Off:Flood)
 M9
 (begin postamble)
