@@ -457,6 +457,8 @@ apart, 3 mm from the edges.
       perimeter implies;
     - carrying that 12 W about 20 mm through 6061 (167 W/m·K) costs about 2 K.
     - So with heaters spread along the block, the ends run roughly 1–3 K under the middle.
+    - For scale, the repo's axisymmetric model puts the L75's 6061 plate edge 1.9–2.3 K under its center, with 65–75 %
+      of the heat leaving through the gaps at the edge ([`thermal.md`](analysis/out/thermal/thermal.md)).
   - **Laser heat:** two bars are a dense layout (71 % of the plate). At [`heat.md`](heat.md)'s process set they put
     about 104 W into the plate, the same as a dense L75 build. A flat bar's 11 mm all sit at the start of the stroke,
     where heat.md finds dense L75 builds at **214–221 °C whatever the cooling**. So plan on its third control change: a
