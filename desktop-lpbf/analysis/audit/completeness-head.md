@@ -7,9 +7,10 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-09: Sterling's answers to `decisions.md`
 
-**Today's total (2026-12-09): $108,138 – $179,200** in 69 lines. Three lines are options at qty 0 and outside the total:
-T5 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000) and P4
-(the powder lot checks of `powder-spec.md` §8, the lab's). The tables under "Counts by status" are generated from today's
+**Today's total (2026-12-09): $108,138 – $179,200** in 70 lines. Four lines are options at qty 0 and outside the total:
+T5 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000), P4
+(the powder lot checks of `powder-spec.md` §8, the lab's) and T6 (the closed-loop control hardware of
+`monitoring/closed-loop.md` §3, $1,500–18,000). The tables under "Counts by status" are generated from today's
 model and today's `bom.csv`.
 
 - **Later on 2026-12-09, the second set of answers** (`decisions.md`): L1 +$19,700 at the low end, since no PRC-made laser,

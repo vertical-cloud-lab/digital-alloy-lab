@@ -7,9 +7,10 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-09: Sterling's answers to `decisions.md`
 
-**Today's total (2026-12-09): $108,138 – $179,200** in 69 lines. Three lines are options at qty 0 and outside the total:
-T5 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000) and P4
-(the powder lot checks of `powder-spec.md` §8, the lab's). The tables under "Counts by status" are generated from today's
+**Today's total (2026-12-09): $108,138 – $179,200** in 70 lines. Four lines are options at qty 0 and outside the total:
+T5 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000), P4
+(the powder lot checks of `powder-spec.md` §8, the lab's) and T6 (the closed-loop control hardware of
+`monitoring/closed-loop.md` §3, $1,500–18,000). The tables under "Counts by status" are generated from today's
 model and today's `bom.csv`.
 
 - **Later on 2026-12-09, the second set of answers** (`decisions.md`): L1 +$19,700 at the low end, since no PRC-made laser,
@@ -311,6 +312,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | T3 | Calibration tools | new line | 811 – 891 | McMaster anodised sheet (not chosen) + Edmund 57-983 ($670) + Thorlabs VRC2 ($100.63) |
 | T4 | In-situ monitoring, steps 0-6 (monitoring.md §9) | new line | 9,618 – 13,652 | PicoScope 4444 ($1,645) + MISTRAS PICO in a 316L cartridge, Solid Sealing FA40102 weld-in, preamp and decoupler (sensor and preamp quote-only) + Thorlabs DMS... |
 | T5 | In-situ monitoring, steps 7-8 (option, not in the total) | new line | 0 – 0 | Kron Chronos 2.1-HD ($6,800) + lens + Thorlabs M850D3 LED and ACL25416U-B asphere on a custom heat sink, pulsed by a DC2200 ($3,059-3,159 for the light) + ho... |
+| T6 | Closed-loop control hardware (option, not in the total) | new line | 0 – 0 | Red Pitaya STEMlab 125-14 (Zynq, 2 x 14-bit in and out at 125 MS/s; $470 at DigiKey) with a 0-10 V output stage, input buffers and a case, plus the key switc... |
 | H1 | Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring | 2,241 – 4,100 | 3,754 – 4,274 | McMaster 3714N36 x10, 3871K606 x9 + 3869K35/34 plugs, 8489K75 Macor, 2317K275 shim; Molex 1205020022/1205000300 M12 x3; rod-end weld-in feedthroughs (per mod... |
 | H2 | Heater power, switching, independent limit and the plate < 50 C channel | 325 – 770 | 862 – 862 | Mean Well LRS-350-24 + Crydom D1D20 + HS151 + 2 WEG CWBS12-33-30C03 (K1, K2) + DwyerOmega CN708 + Omron K8DT-TH1CD |
 | H3 | Module cooling fan under the floor | new line | 44 – 74 | McMaster 1939K12 |
@@ -660,6 +662,7 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | T3 | Calibration tools | **none** |  |
 | T4 | In-situ monitoring, steps 0-6 (monitoring.md §9) | 23 |  |
 | T5 | In-situ monitoring, steps 7-8 (option, not in the total) | **none** |  |
+| T6 | Closed-loop control hardware (option, not in the total) | **none** |  |
 | H1 | Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring | 6 |  |
 | H2 | Heater power, switching, independent limit and the plate < 50 C channel | **none** | inside the drawn DIN-rail drawer |
 | H3 | Module cooling fan under the floor | **none** | not drawn yet (heat.md) |

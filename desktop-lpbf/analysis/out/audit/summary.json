@@ -17,7 +17,7 @@
   "excluded": 1,
   "fastener": 52
  },
- "bom_lines": 69,
+ "bom_lines": 70,
  "bom_lines_without_model_part": [
   "L2",
   "C1",
@@ -37,6 +37,7 @@
   "T1",
   "T3",
   "T5",
+  "T6",
   "H2",
   "H3",
   "E2",

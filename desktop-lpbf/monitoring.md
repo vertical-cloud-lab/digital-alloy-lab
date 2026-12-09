@@ -20,6 +20,19 @@ the optics, the plume, the mechanics, the fabrication, and the sync and data. §
 review of the result. Where §0–§7 and §9 differ, §9 is the later word. **Round 3 (PR 281, 2026-11-26 and 27)** closed what round 2
 left open and added two notes: cooling for the cameras in the laser guard, and a review packet for the LSO and the shop (§9.1).
 
+**Closed-loop capable (2026-12-09).** Sterling reversed decisions.md item 14. Once the right sensors are installed, the
+machine's software is to be able to change the laser power, the scan path or its settings during a build in response to
+them. [`monitoring/closed-loop.md`](monitoring/closed-loop.md) is the plan:
+- the modes: supervised, then layer to layer, then within a layer;
+- the sensors each mode needs;
+- the scan card and laser interface;
+- the interlocks a person controls;
+- what to cut before machining;
+- export control (ECCN 2B910).
+
+Here it changes §0 (item 6 of what to decide before machining), §4 (which steps serve it, and a new row 9), §6 and §7.
+Open-loop stays the default: the steps below still record, flag and ask for holds and stops as before.
+
 ## 0. Short answer
 
 **Yes, two views are already in the design, but neither is high-speed, high-zoom or thermal, and nothing listens for cracks.**
@@ -68,6 +81,11 @@ metallography stay the ground truth.
    anything.
 4. **Run a sync line and spare trigger outputs** from the RTC6 to the rack and to PB2.
 5. **Leave a mount for an AE sensor** on the module's cool side, and consider a waveguide down the hollow rod (§5.4).
+6. **For closed-loop control later** (2026-12-09, [`closed-loop.md`](monitoring/closed-loop.md) §5):
+   - check room on the coaxial cage for a fourth cube, and for a larger coaxial camera body;
+   - decide whether to cut a second, blanked lid port (first candidate (0, 80, 136)) for a thermal camera or a fringe
+     projector;
+   - run the laser's analog line through a terminal block in the control drawer.
 
 ## 1. What's in the design now
 
@@ -227,10 +245,22 @@ Prices are list prices found on 2026-11-25 or Edison's budget ranges; none is a 
 | **6. Coaxial camera** | start with a monochrome IMX296 board on a 75 mm achromat at 850 ± 5 nm (7.4 µm/px, ~1 mm field, ~500 fps) | ~$50–150 camera + ~$100–200 lens and filter (estimates) | the pool's size and shape everywhere on the plate, NIST-style |
 | **7. Side high-speed camera** | Chronos 2.1-HD at the left-wall port with a 50–75 mm lens, an 808/850 nm diode light and a 10 nm filter | Chronos from $6,800 (Kron's comparison page); light ~$0.3–1k and filter ~$0.2k (Edison) | spatter, plume, denudation, 1,000 fps full frame to 24 kfps |
 | **8. Cooling through solidification** | an InGaAs coaxial channel (needs the notch-type dichroic) or a SWIR camera at the left-wall port | InGaAs detector ~$0.5–1k; SWIR camera $8–20k (Edison) | the cooling curves that drive hot cracking |
+| **9. Closed-loop control** (2026-12-09; an option, BOM line T6 at qty 0) | an FPGA box between the coaxial photodiodes and the laser's analog input; a closed-loop enable key switch and relay that fall back to the recipe; a hardware power ceiling ([`closed-loop.md`](monitoring/closed-loop.md) §3–§4) | $1,500 (a Red Pitaya board with a 0–10 V stage, estimate) to $18,000 (NIST's NI CompactRIO set); a thermal camera with an IR window, $4,000–5,500, not in the BOM | the in-layer mode; steps 1, 3, 5 and 6 already serve the supervised and layer-to-layer modes |
 | Later | height mapping (fringe projection), a Chronos on the coaxial arm (24 kfps at 8 µm/px), pulsed illumination, ICI, synchrotron beamtime | $5–50k+ each | |
 
 **Steps 1–6 come to roughly $5–9k** with the PicoScope and AE at Edison's range, well inside the $20–40k Edison was asked about.
 Step 7 brings it to ~$12–18k. Step 8 brings it to ~$20–38k with a SWIR camera, or ~$14–20k with an InGaAs coaxial channel instead.
+
+**Which steps serve closed-loop control** ([`closed-loop.md`](monitoring/closed-loop.md) §2.1):
+- Step 1 ties every signal to (x, y, layer), which every mode needs.
+- Step 2 must come before any pyrometry.
+- Step 3 serves the supervised and layer-to-layer modes. With an 880/50 nm filter it can also record optical tomography, the
+  input EOS uses to set the next layer's local power.
+- Step 4 serves the supervised mode only, because its events come late.
+- Step 5 is the in-layer mode's input.
+- Step 6 serves the layer-to-layer mode. At ~500 fps it is too slow for in-layer control, which needs a 10 kHz camera and an
+  FPGA (NIST).
+- Step 8's route A adds an InGaAs channel the in-layer mode can use.
 
 Edison's own ranking ([`answer.md`](edison/monitoring-in-situ/answer.md) §7) puts AE first, the second coaxial channel second, an
 entry-level high-speed camera third and the synchronised digitizer fourth. This plan puts the clock first, because without it the
@@ -295,10 +325,16 @@ Before choosing, measure each path's loss on the bench with pencil-lead breaks (
 and at 200 °C. Seleznev's gas-pump noise needed waveform-based filtering, so record a baseline with the blower and pump running and the laser off.
 
 ## 6. Laser safety and window care
-- **Open-loop by design (2026-12-05).** The monitoring records, flags and can ask for a hold or a stop. It never changes the
-  laser, the scan path or a setting during a build: with the coaxial photodiodes and camera on the machine, a closed loop on
-  their signals would make it controlled hardware under ECCN 2B910. The rule, what it allows and what would cross the line
-  are in [README §3.8](README.md#38-in-situ-monitoring-is-open-loop-and-why).
+- **Closed-loop capable, with the laser safety chain unchanged (2026-12-09).** This replaces the open-loop rule of
+  2026-12-05.
+  - Closed-loop control may change the laser's power, the path or a setting, but only inside an envelope a person signed
+    before the build.
+  - The in-layer mode trims power only behind a closed-loop enable key switch. Its relay sends the recipe's power straight to
+    the laser whenever the key is out or the watchdog trips, and a hardware ceiling caps the power signal.
+  - Nothing in a closed loop can close, bypass or reset the laser's interlocks, the shutter, the guard switches or the E-stop
+    ([`closed-loop.md`](monitoring/closed-loop.md) §4.3).
+  - With its coaxial sensors and closed-loop control, the full machine meets ECCN 2B910. What that does and doesn't mean is in
+    [`closed-loop.md`](monitoring/closed-loop.md) §6 and README [§3.8](README.md#38-in-situ-monitoring-closed-loop-capable).
 - Every camera sits inside the Class 1 guard. Every viewport passes scattered 1070 nm light, so every camera needs ≥ OD 4–6 at
   1070 nm in front of its sensor (a notch plus a short-pass, as the photodiode has), for the sensor's sake. Never fit an eyepiece
   to a viewport.
@@ -317,6 +353,13 @@ and at 200 °C. Seleznev's gas-pump noise needed waveform-based filtering, so re
   - the bayonet's disc spring that the AE preload needs.
 
   See [`mechanics.md`](monitoring/mechanics.md) §1 and §4.10, and [`cooling.md`](monitoring/cooling.md) §10.
+- **Closed-loop control (2026-12-09)** is planned, not designed. Not done:
+  - the in-layer controller, the enable relay and the clamp;
+  - the checks before machining (a fourth cube, a larger coaxial camera, a second lid port);
+  - a measurement of the YLR-500-U3's analog response;
+  - any software.
+
+  See [`closed-loop.md`](monitoring/closed-loop.md) §8.
 - **Not reviewed.** Nothing has been shown to BYU's LSO or the machine shop. [`review-packet.md`](monitoring/review-packet.md) is what
   to send them: a STEP file and views of every part monitoring makes or changes, and the questions for each reviewer.
 - **The guard needs air from outside the Shuttle.**

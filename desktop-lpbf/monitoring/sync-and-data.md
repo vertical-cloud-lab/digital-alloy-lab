@@ -15,6 +15,11 @@ network; each number cites its source (§6). Numbers we assumed say so. The scri
 | [`analysis/monitoring/sync/lpbf_h5.py`](../analysis/monitoring/sync/lpbf_h5.py) → [`schema_empty.h5`](../analysis/out/monitoring/sync/schema_empty.h5), [`schema.md`](../analysis/out/monitoring/sync/schema.md) | the HDF5 layout as data, an empty file with every group and field, the writer, the reader (`Build.pd_to_xy`) and a NIST-style CSV export |
 | [`analysis/monitoring/sync/synthetic_build.py`](../analysis/monitoring/sync/synthetic_build.py) → [`synthetic_build.h5`](../analysis/out/monitoring/sync/synthetic_build.h5) (1.6 MB), [`reader_check.md`](../analysis/out/monitoring/sync/reader_check.md), [`reader_check.png`](../analysis/out/monitoring/sync/reader_check.png) | three synthetic layers with a drifting digitizer, a lagging scan head and a planted hot spot; the reader checked against the truth |
 
+**Closed-loop capable (2026-12-09).** Sterling reversed decisions.md item 14: the machine is to be able to change the
+laser power, the scan path or its settings during a build in response to its sensors, once they are installed. The plan is
+[`closed-loop.md`](closed-loop.md). This note changes where that touches timing, wiring, data and interlocks: §0 item 8,
+§1.1, §1.4 (closed-loop budgets), §3.4 (`/control`) and §4.4. Open-loop stays the default.
+
 ## 0. Short answer
 
 **One master clock, the RTC6's 10 µs tick. Everything else either is fired by it or records one of its signals, so it can be
@@ -46,9 +51,11 @@ fitted to it.** What changes the design:
    of its own for the RTC6, a USB 3.0 port for the digitizer, and ~2 × 4 TB of NVMe.
 7. **A build is 20-720 GB with features kept and raw AE only while lasing; 0.23-1.6 TB with everything raw.** Copy each build to
    lab storage when it ends; keep raw data for chosen layers only.
-8. **Monitoring adds nothing to the safety chain and can only ask to stop.** A hold at the next layer goes through the Pi
-   supervisor. A stop goes to the RTC6 (not safety-rated). For a hazard it can ask the PLC to drop its own process permissive
-   (S-12), never to set one. Two safety items: the new cable bulkhead on the guard must stay light-tight, and a *laser-diode*
+8. **Monitoring adds nothing to the safety chain.** Open-loop, it can only ask to stop. A hold at the next layer goes through
+   the Pi supervisor. A stop goes to the RTC6 (not safety-rated). For a hazard it can ask the PLC to drop its own process
+   permissive (S-12), never to set one. Closed-loop (2026-12-09), it can also change power, path or settings, but only inside
+   an envelope a person signed before the build, with the in-layer mode behind a key switch whose relay falls back to the
+   recipe (§4.4, [`closed-loop.md`](closed-loop.md) §4). Two safety items: the new cable bulkhead on the guard must stay light-tight, and a *laser-diode*
    side light would be a Class 3B/4 laser and must be interlocked like the main one.
 9. **Calibrate with the process laser, not the red guide beam.** The DMSP1000 dichroic reflects 1070 nm into the galvo and
    transmits 400-1000 nm (optics.md §4.5), so most of the IPG's red guide beam (optics.md §4.4) passes straight through it and never
@@ -67,7 +74,7 @@ From SCANLAB's RTC6 brochure and comparison table (11/2026) and, where no RTC6 t
 | Clock | **10 µs output period**; the 10 µs clock can be locked to an external n × 100 kHz laser clock | the master time base |
 | Laser signals | LASER1, LASER2, LASERON on the 15-pin D-sub, **15 ns resolution, 20 mA**; laser delays in **1/64 µs** | LASERON is the sync reference (MN-01) |
 | Digital I/O | **16-bit output and input**, 8-bit output, 2-bit output and input | camera window, layer start, track toggle, Chronos record end (MN-02 to MN-05) |
-| Analog | **two 12-bit outputs, 0-10 V**; no analog input | ANALOG OUT1 is the laser's power set point (L-05) |
+| Analog | **two 12-bit outputs, 0-10 V**; no analog input | ANALOG OUT1 is the laser's power set point (L-05). In closed-loop mode 3 it is the recipe's power, which the in-layer controller trims behind the enable relay ([`closed-loop.md`](closed-loop.md) §3.3, §4.3) |
 | List commands | ~8 million list positions; **"short" list commands change outputs "without interrupting polygonal traversal or laser switch-off"** | set a bit at a mark's start without changing the motion |
 | Recording | 2 channels × 2²⁴ or 4 × 2²³ values, every n × 10 µs (`set_trigger` family: RTC4 manual p. 117 lists LaserOn, head status, SampleX/Y/Z and the corrected outputs) | the command log, NIST's "XYPT" |
 | Data streaming | Ethernet board only: StreamParser reads up to 8 channels "independently of running jobs", RTC6 software ≥ 1.16.3 | the command log, continuously |
@@ -175,6 +182,19 @@ the last two rows meet that, and only the calibrated one leaves room for the coa
 basiCube 20 at f = 160 mm moves 4.8 µm per kelvin in offset and 6.1 µm per kelvin in gain at the L75 plate's edge. Over 8 h it
 drifts up to 16 µm in offset and 9.5 µm in gain, with 0.3 µm repeatability. So repeat the spot grid (§1.5 step 1) at every build
 start, after warm-up.
+
+**Closed-loop budgets (2026-12-09).** The table above is about knowing where a sample came from. A closed loop also has to
+act in time ([`closed-loop.md`](closed-loop.md) §1, §3.2):
+
+| Mode | From | To | Budget | Where the time goes |
+|---|---|---|---|---|
+| 3, within a layer | photodiode sample | laser light | ≤ ~150 µs (NIST's goal at 1 m/s) | photodiode ~1 µs; ADC 1–5 µs; controller ≤ 10 µs; DAC 3–20 µs; laser analog response 50–60 µs (NIST, IPG YLR-1000-SM; ours not measured). Sum 65–100 µs, about one spot width at 1.1 m/s |
+| 3, with a camera | exposure | laser light | ~120 µs | needs a 10 kHz camera and an FPGA grabber (NIST: 118 µs). The IMX296's 2 ms frames are too slow |
+| 2, layer to layer | the layer's last vector | next layer's list released | the ~8 s recoat | the Pi ships each layer's images in 0.9–4.9 s (§0 item 6); maps, the planner and the envelope check share the rest. If they run over, the build holds and the dwell is logged |
+| 1, supervised | the layer's last vector | a person's answer | none | the build holds; the dwell is logged |
+
+A correction in mode 3 lands about a spot width (~90 µm) behind the sample that caused it, and the scan head's 0.25 ms lag
+does not enter, because the beam's position is not being changed.
 
 ### 1.5 Aligning everything to the commanded (x, y): the calibration routine
 
@@ -344,6 +364,9 @@ holds every group, table and array, empty, with a layer template `/layers/_templ
 /slow                PLC channels at 1-10 Hz (electrical-io.csv ids in the field notes)
 /ae_cooldown         AE hits after the last layer (≥ 1 h)
 /events              anomalies, holds, stops, notes: time, layer, source, kind, severity, x, y, message
+/control             closed-loop (planned 2026-12-09, not yet in lpbf_h5.py): the signed envelope (+ sha256, who set it), the mode
+                     per layer, mode-1 proposals with their evidence and the person's answer, mode-2 changes as applied, mode-3
+                     controller settings per vector class and its output, watchdog trips, enable-key state (closed-loop.md §4)
 ```
 
 - **Time:** inside a layer, every fast time is µs on the RTC6 clock after that layer's `t0_tick`. UTC comes in through the Pi's
@@ -434,10 +457,31 @@ A stop (severity 3) ends the list and turns the laser signals off. The galvo sta
 supervisor then aborts the build, or holds until a person aborts it or releases the next layer: resuming mid-layer is not
 sensible. Nothing in this table can set a permissive, reset the safety controller, or open the guard.
 
-**Monitoring is open-loop (2026-12-05).** Nothing in this table changes the laser's power, the scan path or a machine setting
-during a build, and after a hold or a stop a person decides what happens next. Until today this section let the supervisor skip
-to the next layer by itself after a stop. With coaxial sensors on the machine, that would be a step toward the closed-loop
-control that export control ECCN 2B910 names ([README §3.8](../README.md#38-in-situ-monitoring-is-open-loop-and-why)).
+**This table is unchanged by closed-loop control (2026-12-09).** Holds, stops and hazards work as above in every mode, and
+after a hold or a stop a person decides what happens next. The open-loop rule of 2026-12-05 (issue 305) is replaced by §4.4:
+closed-loop control is a separate write path that changes the laser, the path or a setting only inside a signed envelope.
+It never touches this table's paths.
+
+### 4.4 Closed-loop control: write paths and the interlocks a person controls
+
+[`closed-loop.md`](closed-loop.md) §4 has the plan. Where it meets this note:
+
+| Mode | Write path | Checked by | Falls back to |
+|---|---|---|---|
+| 1, supervised | the planner on the scan PC writes a proposal to the Pi supervisor; a person accepts or rejects it on the HMI; an accepted change goes into the next layer's list | the person; the Pi logs it in `/control` | the recipe, held at the layer |
+| 2, layer to layer | the same, without the person, if the change is inside the envelope | the Pi supervisor, a different computer from the one that proposes | a mode-1 proposal, with the build held |
+| 3, within a layer | the in-layer controller (an FPGA box beside the digitizer) trims the signal from ANALOG OUT1 to the laser's analog input, within the envelope's power band, per vector class (4 RTC6 output bits) | a hardware power ceiling (a clamp on the controller's output) and a watchdog | the recipe: the enable relay's normally closed contacts wire ANALOG OUT1 straight to the laser when the key is out, the watchdog trips or the supervisor turns mode 3 off; the supervisor then holds at the next layer |
+
+**Interlocks a person controls:**
+- the laser safety chain, unchanged;
+- the closed-loop enable key switch on the control drawer;
+- the mode switch at the HMI, one mode at a time;
+- the envelope, set and signed before the build, which can be narrowed but never widened during it.
+
+Nothing in a closed loop can set a permissive, reset the safety controller, open the guard, or release a hold a person set.
+The photodiode signals reach the controller through buffered copies at the rack, so the digitizer's recording is unchanged.
+The power command that reaches the laser also needs recording: the PicoScope 4444's four channels are taken, so use the
+controller's own log or the 8-channel NI USB-6366 (option M1-09).
 
 ## 5. Not done, or open
 
@@ -465,6 +509,10 @@ control that export control ECCN 2B910 names ([README §3.8](../README.md#38-in-
   not measured.
 - **The guide-beam point (§0 item 9)** rests on the DMSP1000's transmission band as optics.md gives it, and on the U3's guide being
   red (optics.md §4.4: 0.1-1 mW, red); the dichroic's and the fold mirror's reflectance in the red are not checked.
+- **Closed-loop (§1.4, §3.4, §4.4; 2026-12-09):** not designed or written. That covers the in-layer controller and its
+  front end, the enable relay and the clamp, the `/control` group in `lpbf_h5.py`, the planner, and the supervisor's envelope
+  check. Also not measured: the YLR-500-U3's analog step response. Not checked: the drawer's room for the relay and the
+  terminal block. See [`closed-loop.md`](closed-loop.md) §8.
 
 **Changes this note implies in files it doesn't own** (not made here):
 - [`electrical-io.csv`](../electrical-io.csv): L-16's controller becomes the PicoScope 4444, channel A (MN-13); merge MN-01 to

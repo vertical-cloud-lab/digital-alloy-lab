@@ -31,7 +31,7 @@ a build, we read it as meeting all four elements of ECCN 2B910 (interim final ru
 - **(d)** closed-loop control: the software will be able to change the laser power, the scan path or the machine's
   settings during a build in response to those sensors. A person turns each mode on, one at a time: first supervised (the
   software proposes, a person accepts), then layer to layer (it sets the next layer within limits a person set), then
-  within a layer (the scan card adjusts power along the path). The safety interlocks (the laser's hardware interlock loop,
+  within a layer (a controller beside the scan card adjusts power along the path). The safety interlocks (the laser's hardware interlock loop,
   the shutter, the guard switches, the E-stop and key switch) stay in hardware outside the software.
 
 Our questions:

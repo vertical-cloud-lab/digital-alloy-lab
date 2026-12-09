@@ -16,8 +16,8 @@ point: the lab builds its own machines), and item 14 reversed: the machine is to
 sensors are in. **Only item 20 stays open.** Items 9, 10 and 11 and the design half of 16 were decided earlier (2026-12-05
 and 06). [Decided on 2026-12-09](#decided-on-2026-12-09) says what each decision unblocks and what was drawn for it.
 
-**BOM total: $108,138 – $179,200** (69 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
-the high end the premium one; T5, P3 and P4 are options at qty 0, outside it). At the design's spec it is $125.7k all new, $82.2k–87.8k with the
+**BOM total: $108,138 – $179,200** (70 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
+the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $125.7k all new, $82.2k–87.8k with the
 laser chain and the other large items bought used, and $78.9k–84.5k with cheaper same-spec catalog parts as well
 ([`cost-scenarios.md`](cost-scenarios.md), on listings re-read on 2026-12-05). The 2026-12-09 changes added $182 at the low end and $1,340 at
 the high end (it was $88,256 – $177,860); [What the 2026-12-09 changes moved](#what-the-2026-12-09-changes-moved) says where.
@@ -39,7 +39,7 @@ figures do not move, since none of them took the PRC unit.
 | 11 | The door: keep the fixed, shimmed hinge, or redesign the latches | the door and frame drawings | **decided 2026-12-05:** keep the hinge; the door gets balance springs and a friction pack, drawn |
 | 12 | A gland plate with no screw in front of the rod end | the gland plates' drawings | **decided 2026-12-09:** accepted |
 | 13 | S25's handle: fit it before the rod, or change it | S25's assembly order | **decided 2026-12-09:** fit it before the rod (operation A1 on S25) |
-| 14 | Monitoring stays open-loop | what the control software may ever do; whether the machine is export-controlled | **confirmed 2026-12-09.** The question to BYU's export-control office is drafted ([`drafts/`](drafts/export-control-closed-loop.md)), not sent; it goes before the coaxial sensors are ordered |
+| 14 | ~~Monitoring stays open-loop~~ The machine is closed-loop capable | what the control software may do; which sensors to plan; what to cut before machining; how the machine is classified for export | **reversed 2026-12-09:** closed-loop capable once its sensors are in ([`monitoring/closed-loop.md`](monitoring/closed-loop.md)). The question to BYU's export-control office is rewritten for it ([`drafts/`](drafts/export-control-closed-loop.md)), not sent; it goes before the coaxial sensors or the controller are ordered |
 | 15 | Line L4 now buys a shutter and a beam dump | $1,500 at the low end | **decided 2026-12-09:** keep both |
 | 16 | Cut the monitoring ports when the frame is machined, and buy steps 0–6 | two ports in the frame and one in the lid; $9,881–13,365 | **decided 2026-12-09:** cut the ports; buy steps 0–6 in order; T5 stays out. The ports with their windows, the purge and the lid port's blank are in the default model (the purge tube and the side camera's feedthrough decided 2026-12-05) |
 | 17 | Who moves powder from the atomizer's pot to a reservoir, and where | the first build with our own powder | **decided 2026-12-09: a robot, not a person.** Redesigned in [`modules.md`](modules.md) §3.1; the hand procedure stays only as the fallback |
@@ -67,7 +67,7 @@ since this run; [§ What the 2026-12-09 changes moved](#what-the-2026-12-09-chan
 | 8 | The upper slot kept, with its own feed; the blower sized for 240 L/min | the blower's order (G4: 240 L/min at about 2.5–4 kPa, gas-tight; still no catalog part found); the upper slot through the back wall at z 110–114 and its plenum, in the frame's 4th-axis setup. **Drawn**: the slot (frame operation FR-14; three windows with two ribs since the chamber FEA), its 316L plenum on four M4 screws and two dowels, a 1/2 in. riser from the inlet plenum's top at x −24 and a throttling valve with face-seal ends between the riser's two stubs, so it goes in sideways | a blower quote; the valve's choice. The CFD at z 110–114 and the chamber FEA are done, with two ribs across the slot (below) |
 | 12 | The gland plate with no screw in front of the rod end, accepted | the gland plates' drawings as they are | check the squeeze on the first module with a feeler gauge |
 | 13 | S25's handle fitted before the rod | S25's assembly order (operation A1). **Changed in `operations.py`** | – |
-| 14 | Monitoring stays open-loop, confirmed | the rule for the control software (README §3.8); the question to the export-control office ([`drafts/export-control-closed-loop.md`](drafts/export-control-closed-loop.md)) | send it before the coaxial sensors (T2, T4 steps 5–6) are ordered |
+| 14 | Closed-loop capable (reversed the same day; confirmed open-loop that morning) | the three modes and the interlocks a person controls ([`monitoring/closed-loop.md`](monitoring/closed-loop.md) §4); the sensors (§2); the control hardware, BOM option line T6 at qty 0 (§3); the checks before machining (§5); README §3.8, `monitoring.md` and `monitoring/sync-and-data.md` rewritten | the checks before machining (§5); send [`drafts/export-control-closed-loop.md`](drafts/export-control-closed-loop.md) before the coaxial sensors (T2, T4 steps 5–6) or T6 are ordered |
 | 15 | L4 buys both the shutter and the beam dump | L4 at $2,008–2,508 as it stands | a quote for a ≥ 500 W shutter (no catalog part found) |
 | 16 | Cut the ports with the frame; buy steps 0–6 in order; T5 stays out | the LW and BW ports in the frame's 4th-axis setup and the LP bore in the lid, and step 0's parts with the frame. **Drawn** in the default model: the ports, their windows and clamps, the LW purge tube and its lever, and a blank on the LP port | the purge fitting's part (an envelope today); steps 1–6 as each one's question comes up |
 | 17 | A robot moves the powder, not a person | the station in [`modules.md`](modules.md) §3.1, which replaces the twelve hand steps: an argon glovebox with a UR3e inside and a robot-operated heated antechamber, and the MiR250 with its UR12e outside, which carries the reservoirs and bins to and from the printer (those two jobs are the printer's, and pass). P2 stays as the hand fallback; the station is a new line, P3, at about $100,000–200,000 (an option, outside the printer's total) | its five checks (§3.1: the antechamber, EHS (which has approved the aluminum work, item 5; the check is that the approval covers an unattended station), drying, the yield per build, the arm in argon); the UR3e's 26 grasps pass on a first layout (below), but the paths between them, the held parts against the fixtures and the UR12e at the antechamber wait for a CAD cell of the station and its jobs |
@@ -97,7 +97,7 @@ Sterling's words, then what changed:
 - **Item 14, reversed** ("Assume we'll move to closed loop control and have the ability to do that as soon as we have the
   appropriate sensors installed"): the machine is designed to be able to run closed-loop, in three modes a person turns on
   one at a time (supervised, layer to layer, within a layer), with the safety interlocks outside the software
-  ([§14](#14-18-from-todays-fold), [`monitoring/closed-loop.md`](monitoring/closed-loop.md)).
+  ([§14](#1418-from-todays-fold), [`monitoring/closed-loop.md`](monitoring/closed-loop.md)).
 - **Item 18** ("For PSD, use Edison and manual search"): PR 340's deeper pass (issue 337) is merged and folded into one
   [`powder-spec.md`](powder-spec.md).
 
@@ -181,7 +181,7 @@ model). With the monitoring instruments on it has 372 (was 365). What was added:
   −$263 / +$287 (the drawn layer light, $250–800 with its made parts, in place of the $513 bar), M6 −$20–60 and E5 −$108 at
   the high end (the LED bar and its feedthrough out), FX +$11.17 (regenerated: 28 part numbers, 301 pieces), X1 +$304–760
   (185.3 h, from the machining re-run), and P3 new at qty 0. Then the second set: L1 +$19,700 at the low end (item 3) and
-  P4, the powder lot checks, new at qty 0, for $108,138 – $179,200 in 69 lines. `bom_reconcile.py`: everything agrees. The completeness audit
+  P4, the powder lot checks, new at qty 0, for $108,138 – $179,200 in 69 lines; then T6, the closed-loop control hardware (item 14), new at qty 0, for the same total in 70 lines. `bom_reconcile.py`: everything agrees. The completeness audit
   maps every new part to a line (318 parts in the default model, 368 with monitoring).
 - **Mass budget** (`analysis/mass_budget.py`, [`mass.md`](analysis/out/mass.md); last run 2026-12-06): 291.5 kg on the
   tray (was 290.4), against the Kardex tray's 490 kg. Most of the 1.1 kg is the upper slot's valve and plenum (0.6 kg)
@@ -426,14 +426,27 @@ Each blocks a drawing or an order.
 
 ## 14–18. From today's fold
 
-14. **Monitoring stays open-loop** (README [§3.8](README.md#38-in-situ-monitoring-is-open-loop-and-why), issue 305). The
-    machine has a laser, inert gas and co-axial sensors. Closed-loop control that changes the laser, the path or the settings
-    during a build in response to those sensors is the fourth element of ECCN 2B910, so the design leaves it out. The monitor
-    may log, flag, and ask for a hold or a stop, and a person decides what happens next. Learning runs between builds.
-    **To confirm:** that this is the rule for the software, and that BYU's export-control office is asked before the coaxial
-    sensors are ordered, since the office, not this note, decides what the machine is. One change follows from the rule:
-    [`monitoring/sync-and-data.md`](monitoring/sync-and-data.md) no longer lets the supervisor move on to the next layer by itself
-    after a stop.
+14. **~~Monitoring stays open-loop~~ The machine is closed-loop capable** (reversed 2026-12-09; README
+    [§3.8](README.md#38-in-situ-monitoring-closed-loop-capable), [`monitoring/closed-loop.md`](monitoring/closed-loop.md)).
+    The 2026-12-05 rule (issue 305) left closed-loop control out, because it is the fourth element of ECCN 2B910 and the
+    machine has the other three: a laser, inert gas and co-axial sensors. Sterling confirmed that rule on the morning of
+    2026-12-09, then reversed it the same day: "Assume we'll move to closed loop control and have the ability to do that as
+    soon as we have the appropriate sensors installed. We may not necessarily prioritize that, but we will have the
+    capability. By extension, we should also be planning for sensors that would allow said closed loop control."
+    **Decided:**
+    - The software is designed to change the laser power, the scan path or the settings during a build, in three modes a
+      person turns on one at a time: supervised, layer to layer, within a layer. Open-loop stays the default.
+    - The laser safety chain stays outside the software. A person controls a closed-loop enable key switch, whose relay sends
+      the recipe straight to the laser when the key is out, a hardware power ceiling, and a limits envelope signed before each
+      build.
+    - The sensors, the control hardware (BOM option line T6, qty 0), the checks before machining and FT-1's share are in
+      `closed-loop.md`.
+    - With closed-loop control the full machine meets all four elements of 2B910. What that does and doesn't mean is in
+      `closed-loop.md` §6. The question to BYU's export-control office is rewritten for it
+      ([`drafts/export-control-closed-loop.md`](drafts/export-control-closed-loop.md)), for Sterling to send before the
+      coaxial sensors or T6 are ordered. Nobody has been contacted.
+    - [`monitoring/sync-and-data.md`](monitoring/sync-and-data.md) §4.3 still doesn't let the supervisor move on to the next
+      layer by itself after a stop. Holds, stops and hazards are the same in every mode.
 15. **L4 buys both a shutter and a beam dump.** The line priced one or the other ($508–2,000). The optics list and
     [`safety.md`](safety.md) need both: a monitored shutter in the safety chain and a 500 W dump for commissioning. It is now
     $2,008–2,508. **Say so if one was meant**; the shutter alone is a quote item (estimate $1,500–2,000).
@@ -560,7 +573,7 @@ Each blocks a drawing or an order.
 | 1, 2 | Sterling's request of 2026-12-05; PR 294; [`cost-scenarios.md`](cost-scenarios.md); [`robot-build/lead-times.md`](robot-build/lead-times.md) |
 | 3–6 | README §7, questions 1, 2, 4 and 7 |
 | 7–13 | [`followup-checks.md`](followup-checks.md) §0 (round 6, 2026-11-25), "Decisions for Sterling" |
-| 14 | issue 305; README §3.8 |
+| 14 | issue 305; Sterling, 2026-12-09; README §3.8; [`monitoring/closed-loop.md`](monitoring/closed-loop.md) |
 | 15 | this fold's BOM reconciliation ([`analysis/out/audit/bom-reconcile.md`](analysis/out/audit/bom-reconcile.md)) |
 | 16 | PR 281 ([`monitoring.md`](monitoring.md)) |
 | 17, 18 | this fold ([`modules.md`](modules.md) §3.1) |

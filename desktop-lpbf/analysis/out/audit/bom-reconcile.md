@@ -1,6 +1,6 @@
 # One BOM: `bom.csv` against the lists that roll up into it (`analysis/audit/bom_reconcile.py`)
 
-`bom.csv` has 69 lines and totals **$108,138.26 – $179,199.99** ($108,138 – $179,200). 3 lines are an option at qty 0 and not in the total: P3, P4, T5.
+`bom.csv` has 70 lines and totals **$108,138.26 – $179,199.99** ($108,138 – $179,200). 4 lines are an option at qty 0 and not in the total: P3, P4, T5, T6.
 
 **Everything agrees.**
 
