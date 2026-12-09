@@ -80,16 +80,18 @@ GLASS = (1 - 1 / N_FS)                   # focus shift per mm of glass, paraxial
 
 # ------------------------------------------------------------------------------------------------ geometry
 def stack_t3():
-    """Heights (above the bed) of the box's T3 stack, from ft_model: the window seat 2 mm above the door's outer face
-    (as the Ø50.8 stack), the slide's lower face at P['cs_z'], the holder from 4.5 mm under it to 6 mm under the door,
-    the beam tube from 16 mm above the door's outer face (as build() draws the Ø50.8 stack's)."""
+    """Heights (above the bed) of the box's T3 stack, as build() draws it (d82410f on): the window ring from the door's
+    outer face, 2 mm seat + window + 0.5 tall, the window on its seat, the retaining flange 6 thick on the ring, the beam
+    tube from the flange's top; the slide's lower face at P['cs_z'], the holder from 4.5 mm under it to 6 mm under the
+    door. (As first drawn, b8fafd4, the flange was estimated from the window's top to 16 mm above the door's face.)"""
     L = M.levels(STATE)
     W3 = P["win_t3"]
     ro, ri = L["roof_out"], L["roof_in"]
     w0 = ro + 2.0
     s0 = P["cs_z"]
+    f0 = ro + W3["window"][1] + 2.5
     return dict(roof_in=ri, roof_out=ro, slide=(s0, s0 + W3["slide"][1]), window=(w0, w0 + W3["window"][1]),
-                holder=(s0 - 4.5, ri - 6.0), tube0=ro + 16.0)
+                holder=(s0 - 4.5, ri - 6.0), flange=(f0, f0 + 6.0), tube0=f0 + 6.0)
 
 
 ST = stack_t3()
@@ -112,17 +114,52 @@ def air_h(z):
 
 
 def apertures(lb):
-    """Every opening of the box's T3 stack: (name, z0, z1, center, radius). lb: the lens bottom."""
+    """Every opening of the box's T3 stack as the CAD draws it (d82410f on): (name, z0, z1, center, radius). lb: the
+    lens bottom. The holder about P['win_t3']['cs_c']; the clamp ring, door bore, ring ledge and window about the
+    window's center; the flange, its spigot, the tube, and the lens collar's spigot and floor ring about the tube's."""
     W3 = P["win_t3"]
     wc, cc, tc = M.window_centre(STATE), M.cs_centre(STATE), M.tube_centre(STATE)
     s0, s1 = ST["slide"]
     w0, w1 = ST["window"]
     h0, h1 = ST["holder"]
+    f0, f1 = ST["flange"]
     ri, ro, t0 = ST["roof_in"], ST["roof_out"], ST["tube0"]
-    sp_in = W3["spigot"][0] - 1.5                  # spigots 1.5 mm wall inside the bore (as build() draws them): Ø84
+    sp_lo, sp_h = W3["spigot_lo"][0] - 1.5, W3["spigot_lo"][1]    # the flange's spigot (1.5 wall), in the tube's counterbore
+    sp_up = min(W3["spigot"][0] - 1.5, W3["collar_ir"])           # the collar's spigot, bored as its floor ring
+
+    def d(r):
+        return f"Ø{2 * r:g}"
     return [
-        ("Cover-slide holder Ø88, under the slide", h0, s0, cc, W3["cs_id"] / 2),
-        ("Cover-slide holder Ø88, over the slide", s1, h1, cc, W3["cs_id"] / 2),
+        (f"Cover-slide holder {d(W3['cs_id'] / 2)}, under the slide", h0, s0, cc, W3["cs_id"] / 2),
+        (f"Cover-slide holder {d(W3['cs_id'] / 2)}, over the slide", s1, h1, cc, W3["cs_id"] / 2),
+        (f"Inner clamp ring {d(W3['ring_ir'])}", h1, ri, wc, W3["ring_ir"]),
+        (f"Door bore {d(W3['door_bore_r'])}", ri, ro, wc, W3["door_bore_r"]),
+        (f"Window ring ledge {d(W3['ring_ir'])}", ro, w0, wc, W3["ring_ir"]),
+        (f"Window clear aperture {d(W3['ca'] / 2)}", w0, w1, wc, W3["ca"] / 2),
+        (f"Window retaining flange {d(W3['flange_ir'])}, about the tube", f0, f1, tc, W3["flange_ir"]),
+        (f"Flange's spigot {d(sp_lo)}, in the tube's counterbore", t0, t0 + sp_h, tc, sp_lo),
+        (f"Beam tube {d(W3['tube_ir'])}", t0 + sp_h, lb - 13.0, tc, W3["tube_ir"]),
+        (f"Lens collar's spigot {d(sp_up)}", lb - 13.0, lb - 10.0, tc, sp_up),
+        (f"Lens collar's floor ring {d(W3['collar_ir'])}", lb - 10.0, lb - 4.0, tc, W3["collar_ir"]),
+        ("Lens exit Ø70 (CAD est.)", lb, lb, AXIS, VEN.LINOS["nose_d"] / 2),
+    ]
+
+
+def apertures_first(lb):
+    """The stack as first drawn (b8fafd4), which §2's alternatives were measured on: the holder Ø88 at (0, -4.5), the
+    flange Ø90 about the window from its top to 16 mm above the door's face (estimated), the tube and its two Ø84
+    spigots (1.5 wall inside the Ø88 bore) at (0, -13)."""
+    W3 = P["win_t3"]
+    wc, cc, tc = M.window_centre(STATE), (0.0, -4.5), (0.0, -13.0)
+    s0, s1 = ST["slide"]
+    w0, w1 = ST["window"]
+    h0, h1 = ST["holder"]
+    ri, ro = ST["roof_in"], ST["roof_out"]
+    t0 = ro + 16.0
+    sp_in = 42.0
+    return [
+        ("Cover-slide holder Ø88, under the slide", h0, s0, cc, 44.0),
+        ("Cover-slide holder Ø88, over the slide", s1, h1, cc, 44.0),
         ("Inner clamp ring Ø90", h1, ri, wc, W3["ring_ir"]),
         ("Door bore Ø94", ri, ro, wc, W3["door_bore_r"]),
         ("Window ring ledge Ø90", ro, w0, wc, W3["ring_ir"]),
@@ -194,7 +231,7 @@ def aperture_check(field, ap, ks=KS):
 
 
 ALTERNATIVES = (
-    # (what, aperture index in apertures(), new center y, new diameter)
+    # (what, aperture index in apertures_first(), new center y, new diameter): measured on the stack as first drawn
     ("holder Ø88 moved to y -2.5", (0, 1), -2.5, 88.0),
     ("holder opened to Ø92 at y -3.0", (0, 1), -3.0, 92.0),
     ("holder opened to Ø92 at y -4.5 (center as drawn)", (0, 1), -4.5, 92.0),
@@ -206,7 +243,7 @@ ALTERNATIVES = (
 
 
 def alternatives():
-    aps = apertures(WD_NEW)
+    aps = apertures_first(WD_NEW)
     out = []
     for what, idx, cy, d in ALTERNATIVES:
         rows = []
@@ -681,21 +718,23 @@ def figure(res):
         a1.add_patch(Rectangle((cx + b[0], cy + b[2]), b[1] - b[0], b[3] - b[2], fc="#d9d9d9", ec=INK2, lw=0.8))
     a1.plot(*AXIS, marker="+", ms=11, mew=1.8, color=INK, ls="none")
     a1.add_patch(Circle(AXIS, 16.0, fc="none", ec=INK, lw=0.9, ls=":"))
-    z_lip = ST["holder"][0]
-    cc = M.cs_centre(STATE)
-    rad = P["win_t3"]["cs_id"] / 2
+    aps = {ap[0]: ap for ap in apertures(WD_NEW)}
+    tight = min((r for r in res["apertures"]["three blanks"] if not r["aperture"].startswith("Lens exit")),
+                key=lambda r: r["margin_mm"])
+    t_name, z_lip, _, cc, rad = aps[tight["aperture"]]                  # the tightest opening, at its lower face
     a1.add_patch(Circle(cc, rad, fc="none", ec=INK, lw=1.4))
     a1.add_patch(Rectangle((0, 0), 0, 0, fc=FILL, ec=INK2, lw=1.0, label="112 × 51 plate; three 104 × 13 blanks (gray)"))
-    a1.plot([], [], color=INK, lw=1.4, label=f"cover-slide holder Ø{2 * rad:g} at (0, " + f"{cc[1]:g}".replace("-", "\u2212") + "), as drawn")
+    a1.plot([], [], color=INK, lw=1.4, label=f"{t_name[0].lower() + t_name[1:]}: at ({cc[0]:g}, "
+            + f"{cc[1]:g}".replace("-", "\u2212") + "), as drawn")
     a1.plot([], [], color=INK, lw=0.9, ls=":", marker="+", ms=8, label="lens axis (0, \u221230); 16 mm keep-off (R3.1)")
     for k, col in ((K_LO, C1), (K_HI, C2)):
         fp, clip = footprint(FIELDS["three blanks"], z_lip, k)
         a1.add_patch(FancyBboxPatch((fp[0] - clip, fp[2] - clip), fp[1] - fp[0] + 2 * clip, fp[3] - fp[2] + 2 * clip,
                                     boxstyle=f"round,pad=0,rounding_size={clip:.2f}", fc="none", ec=col, lw=1.8))
-    a1.plot([], [], color=C1, lw=1.8, label=f"beam at z {z_lip:g} (holder's lower lip), k {K_LO} (pivot {F / K_LO:.0f} mm)")
+    a1.plot([], [], color=C1, lw=1.8, label=f"beam at z {z_lip:.1f} (that opening's lower face), k {K_LO} (pivot {F / K_LO:.0f} mm)")
     a1.plot([], [], color=C2, lw=1.8, label=f"same, k {K_HI} (pivot {F / K_HI:.0f} mm)")
     a1.set_xlim(-66, 66)
-    a1.set_ylim(-52, 44)
+    a1.set_ylim(-56, 44)
     a1.set_xlabel("x on the bed (mm)  (+x recoat)")
     a1.set_ylabel("y on the bed (mm)  (gas flows +y)")
     a1.grid(color=GRID, lw=0.6)
@@ -737,7 +776,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     IMG.mkdir(exist_ok=True)
     SCRATCH.mkdir(parents=True, exist_ok=True)
-    res = dict(model="cad/ft_model.py at b8fafd4 (P['win_t3'], T3, levels('FT-1'))", axis=AXIS, n_fs_1070=N_FS,
+    res = dict(model="cad/ft_model.py at 6b02246 (P['win_t3'], T3, levels('FT-1'))", axis=AXIS, n_fs_1070=N_FS,
                beam=dict(D=D_BEAM, w0_um=W0 * 1e3, zR_mm=ZR, M2=O.M2_MAX), k_range=[K_LO, K_HI],
                pivot_range_air_mm=[F / K_HI, F / K_LO], stack=ST)
     # 2. focus shift and the working distance
@@ -752,6 +791,7 @@ def main():
         res["apertures"][n] = [aperture_check(f, ap) for ap in aps]
     res["apertures"][FIELD_D40[0]] = [aperture_check((FIELD_D40[1], FIELD_D40[2]), ap) for ap in aps]
     res["cad_helper_margin"] = {ap[0]: cad_helper_margin(ap) for ap in apertures(P["lens_wd"])}
+    res["apertures_first_drawn"] = {n: [aperture_check(f, ap) for ap in apertures_first(WD_NEW)] for n, f in FIELDS.items()}
     res["alternatives"] = alternatives()
     res["plate_clear_region"] = clear_region()
     gas = M.t3_gas()

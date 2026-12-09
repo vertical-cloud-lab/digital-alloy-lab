@@ -331,12 +331,12 @@ through a Ø100 window stack in the box. [`optics_t3.py`](optics_t3.py) reads `P
 `cad/ft_model.py` and reuses the solvers above. The full write-up is [`out/ft1t3-optics.md`](out/ft1t3-optics.md).
 - **Field:** 0.204 / 0.240 rad on galvo 1 / 2 (limits 0.26 / 0.40). The LINOS's ±78.5 mm has 26.5 / 17.5 mm to spare.
   The blanks' front edge sits exactly at the 16 mm keep-off from the lens axis.
-- **Two openings are too tight at k 0.58** (beam to 2w):
-  - the cover-slide holder's Ø88 lower lip has +0.26 mm. Open it to Ø92 at (0, −3.0): +2.89 mm;
-  - the beam tube's Ø84 lower spigot clips by 0.05 mm. Put the tube's ends in sockets so the Ø88 bore runs through,
-    and move the tube to y = −10: +3.5 mm.
-
-  `ft_model.beam_need_r` reports 3–5 mm more than this, because it counts w + 0.1 at one pivot.
+- **Openings** (beam to 2w, k 0.58). As first drawn, two were too tight: the cover-slide holder's Ø88 lower lip had
+  +0.26 mm, and the beam tube's Ø84 lower spigot clipped by 0.05 mm. The CAD took the fixes (the holder Ø92 at
+  (0, −3.0), the tube at y = −10) and the fab's flange redraw (bored Ø88 about the tube, with its own Ø91 × Ø88
+  spigot). **Re-run on that stack, every opening has at least 2.21 mm**, the least at the flange's lower face.
+  `ft_model.beam_need_r` now counts 2w through the glass: at its one pivot it reports 1.3–3.2 mm more, and
+  `cad/ft_checks.py` also runs it at both pivot ends (+2.09 at the flange).
 - **Focus:** 6.1 mm of glass shifts it 1.89 mm, not 3.27. The box's lens WD becomes 298.1 mm (FFL 346.7). FT-1V keeps
   299.5.
 - **Back-reflection:** nothing from the blanks reaches the fiber core. An off-axis return is also tilted 2u against the

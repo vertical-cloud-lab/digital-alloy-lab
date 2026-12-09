@@ -3,11 +3,20 @@
 For [issue #260](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260), PR 294, 2026-12-09.
 FT-1T3 builds three 104 × 13 mm tensile blanks, 11 mm tall including their 3 mm bases, on the 112 × 51 mm T3 plate
 (PR 339). The box gets a Ø100 window stack. [`../optics_t3.py`](../optics_t3.py) reads that geometry from
-`cad/ft_model.py` at b8fafd4 (`P['win_t3']`, `T3`, `levels('FT-1')`) and reuses round 2's and round 3's solvers
+`cad/ft_model.py` (`P['win_t3']`, `T3`, `levels('FT-1')`) and reuses round 2's and round 3's solvers
 (`optics.py`, `scan_program.py`, `rtc4_list.py`). It writes [`ft1t3-optics.json`](ft1t3-optics.json),
-[`heat_input_t3.csv`](heat_input_t3.csv) and [`../img/ft1t3-field.png`](../img/ft1t3-field.png). The CAD does not draw
-the T3 stack yet, so the openings come from the parameters, not from OpenCascade distances. Nothing here has been run
-on hardware.
+[`heat_input_t3.csv`](heat_input_t3.csv) and [`../img/ft1t3-field.png`](../img/ft1t3-field.png). Nothing here has been
+run on hardware.
+
+**Re-run on the final window stack (6b02246, 2026-12-09).** This note was first run on b8fafd4, before the CAD drew the
+T3 stack. The CAD has since taken its two fixes (the holder Ø92 at (0, −3.0), the tube at y −10, `1d1b944`) and the
+fab's redraw of the flange (`d82410f`): the flange is bored Ø88 about the tube's center, its Ø91 × Ø88 spigot sits in a
+counterbore in the tube's half-shells, and the lens collar's floor ring and upper spigot are bored Ø80. §2's table, the
+ghost cast in §4.3 and the plate's clear region are now on that stack. §2 keeps the first run's alternatives, which the
+script re-computes on the stack as first drawn (`apertures_first()`, the same numbers as the first run). Everything else
+comes out as first run: the field, the focus, the return to the core, the thermal lens, the build time and the camera.
+The openings are still the parameters' circles, placed as build() draws them;
+[`cad/ft_checks.py`](../../cad/ft_checks.py) checks the same openings with the CAD's own helper (§2).
 
 R3.x and §1.x refer to sections of [the process README](../README.md); §2 to §8 without a prefix are this note's.
 
@@ -27,13 +36,17 @@ The conventions are R3.1's:
     bed) and 0.160 rad of the head's ±0.26 / ±0.40 rad.
   - The LINOS flat field (±78.5 mm an axis) has 26.5 mm to spare in x and 17.5 mm in y.
   - The blanks' front edge is exactly at R3.1's 16 mm keep-off from the lens axis, with no margin.
-- **Two openings are too tight at k 0.58.** Margins are a side, to 2w, over the three blanks.
-  - The cover-slide holder's Ø88 lower lip has 0.26 mm. Open it to **Ø92 and center it at (0, −3.0)**: +2.89 mm.
-  - The beam tube's lower spigot (Ø84 inside, at (0, −13)) clips by 0.05 mm. Make both tube joints sockets outside
-    the Ø88 bore, and move the tube and its sockets to **y = −10**: +3.5 mm. The sockets alone give +1.95 mm.
-  - Every other opening has ≥ 2.4 mm.
-  - The CAD's own helper (`beam_need_r`) reports 3–5 mm more than this. It counts the beam to w + 0.1 at a single
-    pivot and leaves out the glass.
+- **Every opening of the final stack clears the beam by 2.2 mm or more.** Margins are a side, to 2w, over the three
+  blanks, at k 0.58; k 0.86 leaves 8.7 mm or more.
+  - The tightest is the window flange's Ø88 bore about the tube, at its lower face: **+2.21 mm**. Next come the inner
+    clamp ring (+2.78), the holder's lower lip (+2.89) and the flange's spigot (+3.12).
+  - As first drawn, two openings were too tight. The holder's Ø88 lower lip had 0.26 mm, and the beam tube's Ø84
+    lower spigot clipped by 0.05 mm. The CAD took this note's fixes, the holder **Ø92 at (0, −3.0)** and the tube at
+    **y = −10**, and then the fab's flange redraw. The sockets this note proposed weren't needed: the flange's own
+    Ø91 × Ø88 spigot keeps the bore Ø88 up into the tube.
+  - The CAD's own helper (`beam_need_r`) now counts the beam to 2w through the glass. At the CAD's single pivot it
+    reports 1.3–3.2 mm more than this. `ft_checks.py` also runs it at both ends of the pivot range and gets +2.09 mm
+    at the flange.
 - **Focus: the new stack shifts it 1.89 mm** (5 mm window + 1.1 mm slide), not 3.27 mm. **The box's lens working
   distance becomes 298.1 mm and its FFL 346.7 mm** (−1.4 mm from the CAD's 299.5 / 348.1). FT-1V keeps the old stack
   and 299.5.
@@ -42,8 +55,8 @@ The conventions are R3.1's:
     k 0.58) that alone cuts the coupling by 10⁻²⁴.
   - A face ghost would need to start within 6.6 mm of the lens axis to put 1 µW into the core.
   - The NIR II window (≤ 1.0 % a face) makes **4 W of ghost a face at 400 W**, where the old V-coat made 1 W. These
-    ghosts focus to the main beam's own 76 µm spot 7–14 mm above the lens's exit plane. About half of the blanks' area
-    puts them on the lens's nose or collar, at 80–145 µm radius: **12–40 kW/cm² at 400 W**. That is a scanned spot of
+    ghosts focus to the main beam's own 76 µm spot 7–14 mm above the lens's exit plane. From 44–48 % of the blanks'
+    area they land on the lens's nose or collar, at 80–145 µm radius: **12–40 kW/cm² at 400 W**. That is a scanned spot of
     about 3 J/cm² a pass, which may mark the nose's finish over a build. Look at it after the first full-power build.
 - **Use a V-coated slide.**
   - An uncoated slide reflects 6.6 % at its two faces. The plate then gets 6.2 % less power than through a V-coated
@@ -72,16 +85,16 @@ The conventions are R3.1's:
   - The 12 mm lens does not fit the plate (102 % of the frame's width). The 6 mm fills only 50 × 34 % of the frame.
   - `camera_geometry("FT-1")` gives the same numbers.
 
-## CAD parameters that should change
+## CAD parameters this note proposed, and what the CAD took
 
-| Parameter | Now | Proposed | Why |
-|---|---|---|---|
-| `P['win_t3']['cs_id']` and `cs_c`, the holder's opening | Ø88 at (0, −4.5) | Ø92 at (0, −3.0) | 0.26 → 2.89 mm at k 0.58. Ø92 at the drawn center gives 2.26 mm. The Ø101.6 slide keeps a ledge of 4.8 mm if it moves with the opening, 3.3 mm if only the opening moves |
-| `P['win_t3']['spigot']`, the beam tube's joints | Ø84 spigots inside the Ø88 bore | the tube's ends sit in sockets, so the bore stays Ø88 end to end | the lower spigot clips by 0.05 mm |
-| `P['win_t3']['tube_c']`, with the lens collar's floor hole | (0, −13) | (0, −10) | with the sockets, the tube's lower end 1.95 → 3.5 mm. The collar end keeps 15 mm |
-| `P['lens_wd']`, `P['lens_ffl']` for the box states | 299.5, 348.1 | 298.1, 346.7 (FT-1V keeps 299.5, 348.1) | 6.1 mm of glass shifts the focus 1.89 mm, not 3.27 |
-| `beam_rect`, `beam_need_r` | w + 0.1 mm, pivot 392.9, no glass | 2w, both pivot ends (296 and 439), heights through the glass at t/n | they report the holder at +3.4 mm where it has +0.26 |
-| MK-20c, the box's Scheimpflug wedge | 2.96° (16 mm lens) | 1.7° (8 mm lens, `P['cam_f_t3']`) | the wedge angle is atan(m tan tilt) |
+| Parameter | First run (b8fafd4) | Proposed | Why | In the CAD now |
+|---|---|---|---|---|
+| `P['win_t3']['cs_id']` and `cs_c`, the holder's opening | Ø88 at (0, −4.5) | Ø92 at (0, −3.0) | 0.26 → 2.89 mm at k 0.58. Ø92 at the drawn center gives 2.26 mm. The Ø101.6 slide keeps a ledge of 4.8 mm if it moves with the opening, 3.3 mm if only the opening moves | taken (`1d1b944`) |
+| `P['win_t3']['spigot']`, the beam tube's joints | Ø84 spigots inside the Ø88 bore | the tube's ends sit in sockets, so the bore stays Ø88 end to end | the lower spigot clips by 0.05 mm | the fab's redraw instead (`d82410f`): the flange's own Ø91 × Ø88 spigot (`spigot_lo`) in a counterbore in the half-shells (`tube_cb`), the flange bored Ø88 about the tube (`flange_ir`), the collar's spigot and floor ring Ø80 (`collar_ir`): +2.21, +3.12 and +11.1 mm |
+| `P['win_t3']['tube_c']`, with the lens collar's floor hole | (0, −13) | (0, −10) | with the sockets, the tube's lower end 1.95 → 3.5 mm. The collar end keeps 15 mm | taken (`1d1b944`) |
+| `P['lens_wd']`, `P['lens_ffl']` for the box states | 299.5, 348.1 | 298.1, 346.7 (FT-1V keeps 299.5, 348.1) | 6.1 mm of glass shifts the focus 1.89 mm, not 3.27 | taken: `P['lens_wd_box']` 298.09, `P['lens_ffl_box']` 346.69 |
+| `beam_rect`, `beam_need_r` | w + 0.1 mm, pivot 392.9, no glass | 2w, both pivot ends (296 and 439), heights through the glass at t/n | they report the holder at +3.4 mm where it has +0.26 | 2w (`P['beam_clip_w']`) and the slide's and window's glass at t/n; `ft_checks.py` runs it at the CAD's pivot, 296 and 439 |
+| MK-20c, the box's Scheimpflug wedge | 2.96° (16 mm lens) | 1.7° (8 mm lens, `P['cam_f_t3']`) | the wedge angle is atan(m tan tilt) | taken: MK-20 lists a 1.7° wedge for the 8 mm lens |
 
 Not CAD, for `control/`:
 - The RTC4 list mode (§6).
@@ -109,40 +122,49 @@ Not CAD, for `control/`:
 
 ## 2. Apertures
 
-![The T3 bed with the beam's footprint at the holder's lip, and every opening's margin](../img/ft1t3-field.png)
+![The T3 bed with the beam's footprint at the tightest opening, and every opening's margin](../img/ft1t3-field.png)
 
-*Left: the plate and the three blanks; the lens axis with its 16 mm keep-off; the holder's Ø88 opening; and the
-scanned beam's footprint at the holder's lower lip (z 125.5), counted to 2w, at k 0.58 (blue) and 0.86 (orange).
-Right: each opening's margin a side over the three blanks at each k, and the whole plate at k 0.58 (hollow).*
+*Left: the plate and the three blanks; the lens axis with its 16 mm keep-off; the tightest opening, the window flange's
+Ø88 bore about the tube's center (0, −10); and the scanned beam's footprint at the flange's lower face (z 157.5),
+counted to 2w, at k 0.58 (blue) and 0.86 (orange). Right: each opening's margin a side over the three blanks at each
+k, and the whole plate at k 0.58 (hollow). Both on the final stack (6b02246).*
 
 Margin a side, mm, beam to 2w. "Needed" is the diameter the beam's envelope needs about the drawn center (k 0.58),
 with the beam's own 2w included. "Best center" is the y that would minimize it.
 
+The final stack (6b02246):
+
 | Opening (z, mm) | Drawn | Needed | Blanks, k 0.58 / 0.86 | Whole plate, k 0.58 | Best center y: needed Ø, margin |
 |---|---|---:|---:|---:|---|
-| Cover-slide holder, under the slide (125.5–130.0) | Ø88 at (0, −4.5) | 87.5 | **+0.26** / +7.45 | −3.25 | −2.5: 85.8, +1.08 |
-| Cover-slide holder, over the slide (131.1–142.1) | Ø88 at (0, −4.5) | 85.9 | +1.03 / +8.02 | −2.41 | −3.0: 84.7, +1.65 |
+| Cover-slide holder, under the slide (125.5–130.0) | Ø92 at (0, −3.0) | 86.2 | +2.89 / +8.71 | −0.60 | −2.5: 85.8, +3.08 |
+| Cover-slide holder, over the slide (131.1–142.1) | Ø92 at (0, −3.0) | 84.7 | +3.65 / +9.25 | +0.23 | −3.0: 84.7, +3.65 |
 | Inner clamp ring (142.1–148.1) | Ø90 at (0, −6.5) | 84.4 | +2.78 / +11.18 | −0.55 | −3.9: 82.3, +3.85 |
 | Door bore (148.1–150.0) | Ø94 | 82.7 | +5.67 / +13.81 | +2.41 | −4.5: 81.0, +6.51 |
 | Window ring ledge (150.0–152.0) | Ø90 | 82.1 | +3.96 / +12.01 | +0.72 | −4.6: 80.6, +4.72 |
 | Window clear aperture (152.0–157.0) | Ø90 | 81.5 | +4.25 / +12.21 | +1.04 | −4.8: 80.1, +4.95 |
-| Window retaining flange (157.0–166.0; bore estimated) | Ø90 | 80.5 | +4.76 / +12.55 | +1.59 | −5.1: 79.4, +5.32 |
-| **Beam tube's lower spigot (166.0–169.0)** | Ø84 at (0, −13) | 84.1 | **−0.05** / +13.50 | −3.17 | −5.9: 77.4, +3.31 |
-| Beam tube (169.0–285.1) | Ø88 at (0, −13) | 83.2 | +2.42 / +15.97 | −0.67 | −6.2: 76.7, +5.63 |
-| Lens collar's spigot (285.1–288.1) | Ø84 at (0, −13) | 54.4 | +14.80 / +19.81 | +13.04 | |
-| Lens collar's floor hole (288.1–294.1) | Ø88 at (0, −13) | 54.0 | +16.99 / +21.44 | +15.26 | |
+| **Window retaining flange, bored about the tube (157.5–163.5)** | Ø88 at (0, −10) | 83.6 | **+2.21** / +13.35 | −1.00 | −5.2: 79.3, +4.37 |
+| Flange's spigot, in the tube's counterbore (163.5–166.5) | Ø88 at (0, −10) | 81.8 | +3.12 / +14.01 | −0.01 | −5.7: 77.9, +5.04 |
+| Beam tube (166.5–285.1) | Ø88 at (0, −10) | 80.8 | +3.58 / +14.34 | +0.48 | −6.0: 77.3, +5.35 |
+| Lens collar's spigot (285.1–288.1) | Ø80 at (0, −10) | 57.8 | +11.09 / +14.82 | +9.32 | |
+| Lens collar's floor ring (288.1–294.1) | Ø80 at (0, −10) | 57.5 | +11.24 / +14.44 | +9.51 | |
 | Lens exit (298.1; CAD estimate) | Ø70 on the lens axis | 63.7 | +3.15 / +29.07 | +1.56 | |
+
+As first drawn (b8fafd4; `apertures_first_drawn` in the JSON), the holder's lower lip had +0.26, the tube's Ø84 lower
+spigot at (0, −13) −0.05, and the Ø90 flange about the window (its bore then an estimate) +4.76. The others were as
+above, except the tube (+2.42) and the collar's Ø84 spigot and Ø88 floor hole (+14.80 and +16.99).
+`ft_checks.py`'s aperture check, the CAD's helper over the pivot range, gives the flange's lower face +2.09.
 
 - **k 0.58 sets every margin.** At the low k the pivot is 439 mm up, so the scanned cone is still wide at the stack.
 - **The whole-plate column is a bound.** Only the blanks are scanned. The beam clears every opening and the keep-off
-  over 97.9 % of the plate, including:
-  - the back margin strip (y 31–34) for x within ±51.6;
-  - both end strips (|x| 52–56) for y −16.9 to 30.6.
+  over 99.2 % of the plate (97.9 % as first drawn), including:
+  - the back margin strip (y 31–34) for x within ±55.6;
+  - both end strips (|x| 52–56) for y −16.9 to 33.9.
 
-  Focus ladders and reference crosses can go there, but not in the back corners or the front 3 mm.
-- **PR 339's needs (holder Ø85, window Ø80, tube Ø77) agree with the best-centered column here** (85.8, 80.1, 76.7).
+  Focus ladders and reference crosses can go anywhere in those strips, but not on the front 3 mm.
+- **PR 339's needs (holder Ø85, window Ø80, tube Ø77) agree with the best-centered column here** (85.8, 80.1, 77.3).
   Neither includes a margin.
-- **What the alternatives give** (worst margin over the blanks, k 0.58):
+- **What the alternatives gave on the stack as first drawn** (worst margin over the blanks, k 0.58). The CAD took the
+  holder's Ø92 at y −3.0 and the tube at y −10, with the flange's own Ø88 spigot in place of sockets:
 
   | Change | Openings it moves | Worst margin |
   |---|---|---:|
@@ -241,14 +263,16 @@ openings in order, and reports what stops it first.
 
 | First thing the ghost meets (share of the blanks' area) | Slide faces, k 0.58 / 0.86 | Window faces, k 0.58 / 0.86 |
 |---|---|---|
-| Beam tube's Ø88 bore | 34 / 45 % | 25–27 / 21–24 % |
-| Lens's nose or collar, outside its Ø70 exit | 37–38 / 35 % | 47–49 / 50–52 % |
+| Beam tube's Ø88 bore | 34 / 40–41 % | 21–23 / 17–20 % |
+| Lens's nose or collar, outside its Ø70 exit | 35–36 / 32.5 % | 44–46 / 46–48 % |
 | Back into the lens, inside its Ø70 exit | 14.5 / 13–14 % | 19–20 / 20–21 % |
-| Tube's lower spigot; lens collar's spigot | 7 / 0.2 %; 6 / 6 % | ≤ 0.3 / 0 %; 6.5–6.7 / 6.4–6.6 % |
+| Lens collar's Ø80 spigot and floor ring | 13.6–13.7 / 13.5–14.1 % | 12.9–13.0 / 13.9–14.3 % |
+| Window flange's Ø88 bore and its spigot | 2.3–2.5 / 0 % | 0 / 0 % |
 | Touches the scan mirrors (25 mm; only from within 18.6 mm of the axis) | 0.5 / 0 % | 0.7–0.8 / 0 % |
 | Reaches the head's entrance (Ø18) or the input turret (Ø16), CAD estimates | 0 | 0 |
 
-The rest (≤ 0.4 %) meets the window's flange.
+On the final stack. As first drawn, the collar's wider Ø84 spigot took about 6 %, and more reached the tube's bore and
+the lens's nose (window faces: 47–52 % on the nose).
 
 - **Which field points matter.**
   - Ghosts from points nearer than 10–14 mm to the axis would pass the head's entrance.
@@ -434,9 +458,9 @@ HQ camera's IMX477: 4056 × 3040 px of 1.55 µm, 6.29 × 4.71 mm. The entrance p
 
 ## 8. Not done, and what is uncertain
 
-- **The T3 stack is not drawn in the CAD yet.** The openings are the parameters' circles, as listed in §2. There are
-  no OpenCascade distances to the real parts as in R3.1. Re-run against `build('FT-1')` once it draws the stack. The
-  window retaining flange's bore (Ø90) and the lens's exit (Ø70) are estimates.
+- **The openings are the parameters' circles,** placed as `build('FT-1')` draws them (§2). There are no OpenCascade
+  distances to the real parts as in R3.1. `ft_checks.py` checks the same openings with the CAD's helper, and its beam
+  check finds no part in the beam. The lens's exit (Ø70) is an estimate.
 - **k, the head's mirror heights, its entrance (Ø18) and turret (Ø16) are estimates,** as in R3.4. The k range sets
   every margin in §2, so measure k on arrival (a focus ladder at two heights).
 - **The NIR II reflectance is the brief's ≤ 1.0 % at 1064 nm,** taken as the same at 1070 nm and not re-read on

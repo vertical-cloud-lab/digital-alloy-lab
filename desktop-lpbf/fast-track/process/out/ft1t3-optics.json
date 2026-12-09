@@ -1,5 +1,5 @@
 {
- "model": "cad/ft_model.py at b8fafd4 (P['win_t3'], T3, levels('FT-1'))",
+ "model": "cad/ft_model.py at 6b02246 (P['win_t3'], T3, levels('FT-1'))",
  "axis": [
   0.0,
   -30.0
@@ -34,7 +34,11 @@
    125.5,
    142.12
   ],
-  "tube0": 166.025
+  "flange": [
+   157.525,
+   163.525
+  ],
+  "tube0": 163.525
  },
  "focus": {
   "shift_mm": {
@@ -108,6 +112,892 @@
   }
  },
  "apertures": {
+  "three blanks": [
+   {
+    "aperture": "Cover-slide holder \u00d892, under the slide",
+    "z": [
+     125.5,
+     130.0
+    ],
+    "center": [
+     0.0,
+     -3.0
+    ],
+    "drawn_d": 92.0,
+    "need_d_about_drawn_center": 86.22,
+    "margin_mm": 2.89,
+    "worst_k": 0.58,
+    "margin_k_lo": 2.89,
+    "margin_k_hi": 8.71,
+    "best_center_y": -2.5,
+    "need_d_at_best_center": 85.84,
+    "margin_at_best_center": 3.08,
+    "footprint_x_by_y": [
+     79.2,
+     39.6
+    ],
+    "footprint_center_y": -3.8
+   },
+   {
+    "aperture": "Cover-slide holder \u00d892, over the slide",
+    "z": [
+     131.1,
+     142.12
+    ],
+    "center": [
+     0.0,
+     -3.0
+    ],
+    "drawn_d": 92.0,
+    "need_d_about_drawn_center": 84.7,
+    "margin_mm": 3.65,
+    "worst_k": 0.58,
+    "margin_k_lo": 3.65,
+    "margin_k_hi": 9.25,
+    "best_center_y": -3.0,
+    "need_d_at_best_center": 84.7,
+    "margin_at_best_center": 3.65,
+    "footprint_x_by_y": [
+     78.1,
+     39.8
+    ],
+    "footprint_center_y": -4.5
+   },
+   {
+    "aperture": "Inner clamp ring \u00d890",
+    "z": [
+     142.12,
+     148.12
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 90.0,
+    "need_d_about_drawn_center": 84.43,
+    "margin_mm": 2.78,
+    "worst_k": 0.58,
+    "margin_k_lo": 2.78,
+    "margin_k_hi": 11.18,
+    "best_center_y": -3.9,
+    "need_d_at_best_center": 82.3,
+    "margin_at_best_center": 3.85,
+    "footprint_x_by_y": [
+     76.0,
+     39.0
+    ],
+    "footprint_center_y": -5.4
+   },
+   {
+    "aperture": "Door bore \u00d894",
+    "z": [
+     148.12,
+     150.03
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 94.0,
+    "need_d_about_drawn_center": 82.65,
+    "margin_mm": 5.67,
+    "worst_k": 0.58,
+    "margin_k_lo": 5.67,
+    "margin_k_hi": 13.81,
+    "best_center_y": -4.5,
+    "need_d_at_best_center": 80.97,
+    "margin_at_best_center": 6.51,
+    "footprint_x_by_y": [
+     74.8,
+     38.4
+    ],
+    "footprint_center_y": -5.8
+   },
+   {
+    "aperture": "Window ring ledge \u00d890",
+    "z": [
+     150.03,
+     152.03
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 90.0,
+    "need_d_about_drawn_center": 82.09,
+    "margin_mm": 3.96,
+    "worst_k": 0.58,
+    "margin_k_lo": 3.96,
+    "margin_k_hi": 12.01,
+    "best_center_y": -4.6,
+    "need_d_at_best_center": 80.56,
+    "margin_at_best_center": 4.72,
+    "footprint_x_by_y": [
+     74.4,
+     38.3
+    ],
+    "footprint_center_y": -6.0
+   },
+   {
+    "aperture": "Window clear aperture \u00d890",
+    "z": [
+     152.03,
+     157.03
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 90.0,
+    "need_d_about_drawn_center": 81.5,
+    "margin_mm": 4.25,
+    "worst_k": 0.58,
+    "margin_k_lo": 4.25,
+    "margin_k_hi": 12.21,
+    "best_center_y": -4.8,
+    "need_d_at_best_center": 80.11,
+    "margin_at_best_center": 4.95,
+    "footprint_x_by_y": [
+     74.0,
+     38.3
+    ],
+    "footprint_center_y": -6.3
+   },
+   {
+    "aperture": "Window retaining flange \u00d888, about the tube",
+    "z": [
+     157.53,
+     163.53
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 88.0,
+    "need_d_about_drawn_center": 83.58,
+    "margin_mm": 2.21,
+    "worst_k": 0.58,
+    "margin_k_lo": 2.21,
+    "margin_k_hi": 13.35,
+    "best_center_y": -5.2,
+    "need_d_at_best_center": 79.26,
+    "margin_at_best_center": 4.37,
+    "footprint_x_by_y": [
+     73.2,
+     38.3
+    ],
+    "footprint_center_y": -6.8
+   },
+   {
+    "aperture": "Flange's spigot \u00d888, in the tube's counterbore",
+    "z": [
+     163.53,
+     166.53
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 88.0,
+    "need_d_about_drawn_center": 81.76,
+    "margin_mm": 3.12,
+    "worst_k": 0.58,
+    "margin_k_lo": 3.12,
+    "margin_k_hi": 14.01,
+    "best_center_y": -5.7,
+    "need_d_at_best_center": 77.93,
+    "margin_at_best_center": 5.04,
+    "footprint_x_by_y": [
+     72.0,
+     37.8
+    ],
+    "footprint_center_y": -7.2
+   },
+   {
+    "aperture": "Beam tube \u00d888",
+    "z": [
+     166.53,
+     285.09
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 88.0,
+    "need_d_about_drawn_center": 80.85,
+    "margin_mm": 3.58,
+    "worst_k": 0.58,
+    "margin_k_lo": 3.58,
+    "margin_k_hi": 14.34,
+    "best_center_y": -6.0,
+    "need_d_at_best_center": 77.3,
+    "margin_at_best_center": 5.35,
+    "footprint_x_by_y": [
+     71.4,
+     46.2
+    ],
+    "footprint_center_y": -11.8
+   },
+   {
+    "aperture": "Lens collar's spigot \u00d880",
+    "z": [
+     285.09,
+     288.09
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 80.0,
+    "need_d_about_drawn_center": 57.82,
+    "margin_mm": 11.09,
+    "worst_k": 0.58,
+    "margin_k_lo": 11.09,
+    "margin_k_hi": 14.82,
+    "best_center_y": -16.4,
+    "need_d_at_best_center": 51.32,
+    "margin_at_best_center": 14.34,
+    "footprint_x_by_y": [
+     48.0,
+     32.3
+    ],
+    "footprint_center_y": -19.0
+   },
+   {
+    "aperture": "Lens collar's floor ring \u00d880",
+    "z": [
+     288.09,
+     294.09
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 80.0,
+    "need_d_about_drawn_center": 57.51,
+    "margin_mm": 11.24,
+    "worst_k": 0.58,
+    "margin_k_lo": 11.24,
+    "margin_k_hi": 14.44,
+    "best_center_y": -16.6,
+    "need_d_at_best_center": 50.65,
+    "margin_at_best_center": 14.68,
+    "footprint_x_by_y": [
+     47.4,
+     32.4
+    ],
+    "footprint_center_y": -19.4
+   },
+   {
+    "aperture": "Lens exit \u00d870 (CAD est.)",
+    "z": [
+     298.09,
+     298.09
+    ],
+    "center": [
+     0.0,
+     -30.0
+    ],
+    "drawn_d": 70.0,
+    "need_d_about_drawn_center": 63.7,
+    "margin_mm": 3.15,
+    "worst_k": 0.58,
+    "margin_k_lo": 3.15,
+    "margin_k_hi": 29.07,
+    "best_center_y": -17.5,
+    "need_d_at_best_center": 48.44,
+    "margin_at_best_center": 10.78,
+    "footprint_x_by_y": [
+     45.4,
+     31.5
+    ],
+    "footprint_center_y": -20.1
+   }
+  ],
+  "whole plate (bound)": [
+   {
+    "aperture": "Cover-slide holder \u00d892, under the slide",
+    "z": [
+     125.5,
+     130.0
+    ],
+    "center": [
+     0.0,
+     -3.0
+    ],
+    "drawn_d": 92.0,
+    "need_d_about_drawn_center": 93.19,
+    "margin_mm": -0.6,
+    "worst_k": 0.58,
+    "margin_k_lo": -0.6,
+    "margin_k_hi": 5.84,
+    "best_center_y": -2.5,
+    "need_d_at_best_center": 92.8,
+    "margin_at_best_center": -0.4,
+    "footprint_x_by_y": [
+     84.9,
+     43.4
+    ],
+    "footprint_center_y": -3.6
+   },
+   {
+    "aperture": "Cover-slide holder \u00d892, over the slide",
+    "z": [
+     131.1,
+     142.12
+    ],
+    "center": [
+     0.0,
+     -3.0
+    ],
+    "drawn_d": 92.0,
+    "need_d_about_drawn_center": 91.54,
+    "margin_mm": 0.23,
+    "worst_k": 0.58,
+    "margin_k_lo": 0.23,
+    "margin_k_hi": 6.47,
+    "best_center_y": -3.0,
+    "need_d_at_best_center": 91.54,
+    "margin_at_best_center": 0.23,
+    "footprint_x_by_y": [
+     83.8,
+     43.5
+    ],
+    "footprint_center_y": -4.3
+   },
+   {
+    "aperture": "Inner clamp ring \u00d890",
+    "z": [
+     142.12,
+     148.12
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 90.0,
+    "need_d_about_drawn_center": 91.11,
+    "margin_mm": -0.55,
+    "worst_k": 0.58,
+    "margin_k_lo": -0.55,
+    "margin_k_hi": 8.59,
+    "best_center_y": -3.9,
+    "need_d_at_best_center": 88.9,
+    "margin_at_best_center": 0.55,
+    "footprint_x_by_y": [
+     81.4,
+     42.5
+    ],
+    "footprint_center_y": -5.1
+   },
+   {
+    "aperture": "Door bore \u00d894",
+    "z": [
+     148.12,
+     150.03
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 94.0,
+    "need_d_about_drawn_center": 89.18,
+    "margin_mm": 2.41,
+    "worst_k": 0.58,
+    "margin_k_lo": 2.41,
+    "margin_k_hi": 11.32,
+    "best_center_y": -4.5,
+    "need_d_at_best_center": 87.44,
+    "margin_at_best_center": 3.28,
+    "footprint_x_by_y": [
+     80.1,
+     41.9
+    ],
+    "footprint_center_y": -5.6
+   },
+   {
+    "aperture": "Window ring ledge \u00d890",
+    "z": [
+     150.03,
+     152.03
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 90.0,
+    "need_d_about_drawn_center": 88.57,
+    "margin_mm": 0.72,
+    "worst_k": 0.58,
+    "margin_k_lo": 0.72,
+    "margin_k_hi": 9.55,
+    "best_center_y": -4.6,
+    "need_d_at_best_center": 86.99,
+    "margin_at_best_center": 1.51,
+    "footprint_x_by_y": [
+     79.7,
+     41.8
+    ],
+    "footprint_center_y": -5.8
+   },
+   {
+    "aperture": "Window clear aperture \u00d890",
+    "z": [
+     152.03,
+     157.03
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 90.0,
+    "need_d_about_drawn_center": 87.93,
+    "margin_mm": 1.04,
+    "worst_k": 0.58,
+    "margin_k_lo": 1.04,
+    "margin_k_hi": 9.78,
+    "best_center_y": -4.8,
+    "need_d_at_best_center": 86.48,
+    "margin_at_best_center": 1.76,
+    "footprint_x_by_y": [
+     79.2,
+     41.7
+    ],
+    "footprint_center_y": -6.0
+   },
+   {
+    "aperture": "Window retaining flange \u00d888, about the tube",
+    "z": [
+     157.53,
+     163.53
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 88.0,
+    "need_d_about_drawn_center": 89.99,
+    "margin_mm": -1.0,
+    "worst_k": 0.58,
+    "margin_k_lo": -1.0,
+    "margin_k_hi": 11.01,
+    "best_center_y": -5.2,
+    "need_d_at_best_center": 85.55,
+    "margin_at_best_center": 1.22,
+    "footprint_x_by_y": [
+     78.4,
+     41.6
+    ],
+    "footprint_center_y": -6.5
+   },
+   {
+    "aperture": "Flange's spigot \u00d888, in the tube's counterbore",
+    "z": [
+     163.53,
+     166.53
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 88.0,
+    "need_d_about_drawn_center": 88.02,
+    "margin_mm": -0.01,
+    "worst_k": 0.58,
+    "margin_k_lo": -0.01,
+    "margin_k_hi": 11.77,
+    "best_center_y": -5.7,
+    "need_d_at_best_center": 84.08,
+    "margin_at_best_center": 1.96,
+    "footprint_x_by_y": [
+     77.1,
+     41.1
+    ],
+    "footprint_center_y": -6.9
+   },
+   {
+    "aperture": "Beam tube \u00d888",
+    "z": [
+     166.53,
+     285.09
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 88.0,
+    "need_d_about_drawn_center": 87.04,
+    "margin_mm": 0.48,
+    "worst_k": 0.58,
+    "margin_k_lo": 0.48,
+    "margin_k_hi": 12.14,
+    "best_center_y": -6.0,
+    "need_d_at_best_center": 83.39,
+    "margin_at_best_center": 2.31,
+    "footprint_x_by_y": [
+     76.4,
+     48.2
+    ],
+    "footprint_center_y": -10.9
+   },
+   {
+    "aperture": "Lens collar's spigot \u00d880",
+    "z": [
+     285.09,
+     288.09
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 80.0,
+    "need_d_about_drawn_center": 61.36,
+    "margin_mm": 9.32,
+    "worst_k": 0.58,
+    "margin_k_lo": 9.32,
+    "margin_k_hi": 14.71,
+    "best_center_y": -16.4,
+    "need_d_at_best_center": 54.77,
+    "margin_at_best_center": 12.61,
+    "footprint_x_by_y": [
+     50.8,
+     33.4
+    ],
+    "footprint_center_y": -18.5
+   },
+   {
+    "aperture": "Lens collar's floor ring \u00d880",
+    "z": [
+     288.09,
+     294.09
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 80.0,
+    "need_d_about_drawn_center": 60.99,
+    "margin_mm": 9.51,
+    "worst_k": 0.58,
+    "margin_k_lo": 9.51,
+    "margin_k_hi": 14.4,
+    "best_center_y": -16.6,
+    "need_d_at_best_center": 54.03,
+    "margin_at_best_center": 12.98,
+    "footprint_x_by_y": [
+     50.2,
+     33.5
+    ],
+    "footprint_center_y": -18.9
+   },
+   {
+    "aperture": "Lens exit \u00d870 (CAD est.)",
+    "z": [
+     298.09,
+     298.09
+    ],
+    "center": [
+     0.0,
+     -30.0
+    ],
+    "drawn_d": 70.0,
+    "need_d_about_drawn_center": 66.87,
+    "margin_mm": 1.56,
+    "worst_k": 0.58,
+    "margin_k_lo": 1.56,
+    "margin_k_hi": 29.07,
+    "best_center_y": -17.5,
+    "need_d_at_best_center": 51.6,
+    "margin_at_best_center": 9.2,
+    "footprint_x_by_y": [
+     48.0,
+     32.5
+    ],
+    "footprint_center_y": -19.7
+   }
+  ],
+  "\u00d840 swapped in (FT-0, FT-1 bed='d40')": [
+   {
+    "aperture": "Cover-slide holder \u00d892, under the slide",
+    "z": [
+     125.5,
+     130.0
+    ],
+    "center": [
+     0.0,
+     -3.0
+    ],
+    "drawn_d": 92.0,
+    "need_d_about_drawn_center": 47.9,
+    "margin_mm": 22.05,
+    "worst_k": 0.86,
+    "margin_k_lo": 23.48,
+    "margin_k_hi": 22.05,
+    "best_center_y": -9.4,
+    "need_d_at_best_center": 35.12,
+    "margin_at_best_center": 28.44,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   },
+   {
+    "aperture": "Cover-slide holder \u00d892, over the slide",
+    "z": [
+     131.1,
+     142.12
+    ],
+    "center": [
+     0.0,
+     -3.0
+    ],
+    "drawn_d": 92.0,
+    "need_d_about_drawn_center": 49.16,
+    "margin_mm": 21.42,
+    "worst_k": 0.86,
+    "margin_k_lo": 22.98,
+    "margin_k_hi": 21.42,
+    "best_center_y": -10.0,
+    "need_d_at_best_center": 35.33,
+    "margin_at_best_center": 28.33,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   },
+   {
+    "aperture": "Inner clamp ring \u00d890",
+    "z": [
+     142.12,
+     148.12
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 90.0,
+    "need_d_about_drawn_center": 42.8,
+    "margin_mm": 23.6,
+    "worst_k": 0.86,
+    "margin_k_lo": 25.23,
+    "margin_k_hi": 23.6,
+    "best_center_y": -10.6,
+    "need_d_at_best_center": 34.6,
+    "margin_at_best_center": 27.7,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   },
+   {
+    "aperture": "Door bore \u00d894",
+    "z": [
+     148.12,
+     150.03
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 94.0,
+    "need_d_about_drawn_center": 43.01,
+    "margin_mm": 25.5,
+    "worst_k": 0.86,
+    "margin_k_lo": 27.14,
+    "margin_k_hi": 25.5,
+    "best_center_y": -11.0,
+    "need_d_at_best_center": 34.12,
+    "margin_at_best_center": 29.94,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   },
+   {
+    "aperture": "Window ring ledge \u00d890",
+    "z": [
+     150.03,
+     152.03
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 90.0,
+    "need_d_about_drawn_center": 43.22,
+    "margin_mm": 23.39,
+    "worst_k": 0.86,
+    "margin_k_lo": 25.06,
+    "margin_k_hi": 23.39,
+    "best_center_y": -11.1,
+    "need_d_at_best_center": 34.02,
+    "margin_at_best_center": 27.99,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   },
+   {
+    "aperture": "Window clear aperture \u00d890",
+    "z": [
+     152.03,
+     157.03
+    ],
+    "center": [
+     0.0,
+     -6.5
+    ],
+    "drawn_d": 90.0,
+    "need_d_about_drawn_center": 43.59,
+    "margin_mm": 23.21,
+    "worst_k": 0.86,
+    "margin_k_lo": 24.91,
+    "margin_k_hi": 23.21,
+    "best_center_y": -11.3,
+    "need_d_at_best_center": 33.99,
+    "margin_at_best_center": 28.01,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   },
+   {
+    "aperture": "Window retaining flange \u00d888, about the tube",
+    "z": [
+     157.53,
+     163.53
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 88.0,
+    "need_d_about_drawn_center": 37.28,
+    "margin_mm": 25.36,
+    "worst_k": 0.86,
+    "margin_k_lo": 27.14,
+    "margin_k_hi": 25.36,
+    "best_center_y": -11.7,
+    "need_d_at_best_center": 34.04,
+    "margin_at_best_center": 26.98,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   },
+   {
+    "aperture": "Flange's spigot \u00d888, in the tube's counterbore",
+    "z": [
+     163.53,
+     166.53
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 88.0,
+    "need_d_about_drawn_center": 37.6,
+    "margin_mm": 25.2,
+    "worst_k": 0.86,
+    "margin_k_lo": 27.01,
+    "margin_k_hi": 25.2,
+    "best_center_y": -12.0,
+    "need_d_at_best_center": 33.6,
+    "margin_at_best_center": 27.2,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   },
+   {
+    "aperture": "Beam tube \u00d888",
+    "z": [
+     166.53,
+     285.09
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 88.0,
+    "need_d_about_drawn_center": 50.28,
+    "margin_mm": 18.86,
+    "worst_k": 0.86,
+    "margin_k_lo": 21.98,
+    "margin_k_hi": 18.86,
+    "best_center_y": -15.3,
+    "need_d_at_best_center": 39.68,
+    "margin_at_best_center": 24.16,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   },
+   {
+    "aperture": "Lens collar's spigot \u00d880",
+    "z": [
+     285.09,
+     288.09
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 80.0,
+    "need_d_about_drawn_center": 50.6,
+    "margin_mm": 14.7,
+    "worst_k": 0.86,
+    "margin_k_lo": 17.85,
+    "margin_k_hi": 14.7,
+    "best_center_y": -21.0,
+    "need_d_at_best_center": 28.6,
+    "margin_at_best_center": 25.7,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   },
+   {
+    "aperture": "Lens collar's floor ring \u00d880",
+    "z": [
+     288.09,
+     294.09
+    ],
+    "center": [
+     0.0,
+     -10.0
+    ],
+    "drawn_d": 80.0,
+    "need_d_about_drawn_center": 51.24,
+    "margin_mm": 14.38,
+    "worst_k": 0.86,
+    "margin_k_lo": 17.59,
+    "margin_k_hi": 14.38,
+    "best_center_y": -21.3,
+    "need_d_at_best_center": 28.64,
+    "margin_at_best_center": 25.68,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   },
+   {
+    "aperture": "Lens exit \u00d870 (CAD est.)",
+    "z": [
+     298.09,
+     298.09
+    ],
+    "center": [
+     0.0,
+     -30.0
+    ],
+    "drawn_d": 70.0,
+    "need_d_about_drawn_center": 44.11,
+    "margin_mm": 12.94,
+    "worst_k": 0.58,
+    "margin_k_lo": 12.94,
+    "margin_k_hi": 29.11,
+    "best_center_y": -21.9,
+    "need_d_at_best_center": 27.97,
+    "margin_at_best_center": 21.01,
+    "footprint_x_by_y": null,
+    "footprint_center_y": null
+   }
+  ]
+ },
+ "cad_helper_margin": {
+  "Cover-slide holder \u00d892, under the slide": 4.55,
+  "Cover-slide holder \u00d892, over the slide": 4.99,
+  "Inner clamp ring \u00d890": 5.45,
+  "Door bore \u00d894": 8.44,
+  "Window ring ledge \u00d890": 6.75,
+  "Window clear aperture \u00d890": 7.08,
+  "Window retaining flange \u00d888, about the tube": 5.21,
+  "Flange's spigot \u00d888, in the tube's counterbore": 6.23,
+  "Beam tube \u00d888": 6.74,
+  "Lens collar's spigot \u00d880": 13.13,
+  "Lens collar's floor ring \u00d880": 13.25,
+  "Lens exit \u00d870 (CAD est.)": 9.61
+ },
+ "apertures_first_drawn": {
   "three blanks": [
    {
     "aperture": "Cover-slide holder \u00d888, under the slide",
@@ -711,287 +1601,7 @@
     ],
     "footprint_center_y": -19.7
    }
-  ],
-  "\u00d840 swapped in (FT-0, FT-1 bed='d40')": [
-   {
-    "aperture": "Cover-slide holder \u00d888, under the slide",
-    "z": [
-     125.5,
-     130.0
-    ],
-    "center": [
-     0.0,
-     -4.5
-    ],
-    "drawn_d": 88.0,
-    "need_d_about_drawn_center": 44.9,
-    "margin_mm": 21.55,
-    "worst_k": 0.86,
-    "margin_k_lo": 22.98,
-    "margin_k_hi": 21.55,
-    "best_center_y": -9.4,
-    "need_d_at_best_center": 35.12,
-    "margin_at_best_center": 26.44,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   },
-   {
-    "aperture": "Cover-slide holder \u00d888, over the slide",
-    "z": [
-     131.1,
-     142.12
-    ],
-    "center": [
-     0.0,
-     -4.5
-    ],
-    "drawn_d": 88.0,
-    "need_d_about_drawn_center": 46.16,
-    "margin_mm": 20.92,
-    "worst_k": 0.86,
-    "margin_k_lo": 22.48,
-    "margin_k_hi": 20.92,
-    "best_center_y": -10.0,
-    "need_d_at_best_center": 35.33,
-    "margin_at_best_center": 26.33,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   },
-   {
-    "aperture": "Inner clamp ring \u00d890",
-    "z": [
-     142.12,
-     148.12
-    ],
-    "center": [
-     0.0,
-     -6.5
-    ],
-    "drawn_d": 90.0,
-    "need_d_about_drawn_center": 42.8,
-    "margin_mm": 23.6,
-    "worst_k": 0.86,
-    "margin_k_lo": 25.23,
-    "margin_k_hi": 23.6,
-    "best_center_y": -10.6,
-    "need_d_at_best_center": 34.6,
-    "margin_at_best_center": 27.7,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   },
-   {
-    "aperture": "Door bore \u00d894",
-    "z": [
-     148.12,
-     150.03
-    ],
-    "center": [
-     0.0,
-     -6.5
-    ],
-    "drawn_d": 94.0,
-    "need_d_about_drawn_center": 43.01,
-    "margin_mm": 25.5,
-    "worst_k": 0.86,
-    "margin_k_lo": 27.14,
-    "margin_k_hi": 25.5,
-    "best_center_y": -11.0,
-    "need_d_at_best_center": 34.12,
-    "margin_at_best_center": 29.94,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   },
-   {
-    "aperture": "Window ring ledge \u00d890",
-    "z": [
-     150.03,
-     152.03
-    ],
-    "center": [
-     0.0,
-     -6.5
-    ],
-    "drawn_d": 90.0,
-    "need_d_about_drawn_center": 43.22,
-    "margin_mm": 23.39,
-    "worst_k": 0.86,
-    "margin_k_lo": 25.06,
-    "margin_k_hi": 23.39,
-    "best_center_y": -11.1,
-    "need_d_at_best_center": 34.02,
-    "margin_at_best_center": 27.99,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   },
-   {
-    "aperture": "Window clear aperture \u00d890",
-    "z": [
-     152.03,
-     157.03
-    ],
-    "center": [
-     0.0,
-     -6.5
-    ],
-    "drawn_d": 90.0,
-    "need_d_about_drawn_center": 43.59,
-    "margin_mm": 23.21,
-    "worst_k": 0.86,
-    "margin_k_lo": 24.91,
-    "margin_k_hi": 23.21,
-    "best_center_y": -11.3,
-    "need_d_at_best_center": 33.99,
-    "margin_at_best_center": 28.01,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   },
-   {
-    "aperture": "Window retaining flange \u00d890 (est.)",
-    "z": [
-     157.03,
-     166.03
-    ],
-    "center": [
-     0.0,
-     -6.5
-    ],
-    "drawn_d": 90.0,
-    "need_d_about_drawn_center": 44.55,
-    "margin_mm": 22.72,
-    "worst_k": 0.86,
-    "margin_k_lo": 24.53,
-    "margin_k_hi": 22.72,
-    "best_center_y": -11.7,
-    "need_d_at_best_center": 34.15,
-    "margin_at_best_center": 27.92,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   },
-   {
-    "aperture": "Beam tube's lower spigot \u00d884",
-    "z": [
-     166.03,
-     169.03
-    ],
-    "center": [
-     0.0,
-     -13.0
-    ],
-    "drawn_d": 84.0,
-    "need_d_about_drawn_center": 35.03,
-    "margin_mm": 24.48,
-    "worst_k": 0.58,
-    "margin_k_lo": 24.48,
-    "margin_k_hi": 26.06,
-    "best_center_y": -12.2,
-    "need_d_at_best_center": 33.47,
-    "margin_at_best_center": 25.26,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   },
-   {
-    "aperture": "Beam tube \u00d888",
-    "z": [
-     169.03,
-     285.09
-    ],
-    "center": [
-     0.0,
-     -13.0
-    ],
-    "drawn_d": 88.0,
-    "need_d_about_drawn_center": 44.28,
-    "margin_mm": 21.86,
-    "worst_k": 0.86,
-    "margin_k_lo": 24.98,
-    "margin_k_hi": 21.86,
-    "best_center_y": -15.5,
-    "need_d_at_best_center": 39.47,
-    "margin_at_best_center": 24.27,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   },
-   {
-    "aperture": "Lens collar's spigot \u00d884",
-    "z": [
-     285.09,
-     288.09
-    ],
-    "center": [
-     0.0,
-     -13.0
-    ],
-    "drawn_d": 84.0,
-    "need_d_about_drawn_center": 44.6,
-    "margin_mm": 19.7,
-    "worst_k": 0.86,
-    "margin_k_lo": 22.85,
-    "margin_k_hi": 19.7,
-    "best_center_y": -21.0,
-    "need_d_at_best_center": 28.6,
-    "margin_at_best_center": 27.7,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   },
-   {
-    "aperture": "Lens collar's floor hole \u00d888",
-    "z": [
-     288.09,
-     294.09
-    ],
-    "center": [
-     0.0,
-     -13.0
-    ],
-    "drawn_d": 88.0,
-    "need_d_about_drawn_center": 45.24,
-    "margin_mm": 21.38,
-    "worst_k": 0.86,
-    "margin_k_lo": 24.59,
-    "margin_k_hi": 21.38,
-    "best_center_y": -21.3,
-    "need_d_at_best_center": 28.64,
-    "margin_at_best_center": 29.68,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   },
-   {
-    "aperture": "Lens exit \u00d870 (CAD est.)",
-    "z": [
-     298.09,
-     298.09
-    ],
-    "center": [
-     0.0,
-     -30.0
-    ],
-    "drawn_d": 70.0,
-    "need_d_about_drawn_center": 44.11,
-    "margin_mm": 12.94,
-    "worst_k": 0.58,
-    "margin_k_lo": 12.94,
-    "margin_k_hi": 29.11,
-    "best_center_y": -21.9,
-    "need_d_at_best_center": 27.97,
-    "margin_at_best_center": 21.01,
-    "footprint_x_by_y": null,
-    "footprint_center_y": null
-   }
   ]
- },
- "cad_helper_margin": {
-  "Cover-slide holder \u00d888, under the slide": 3.38,
-  "Cover-slide holder \u00d888, over the slide": 4.35,
-  "Inner clamp ring \u00d890": 6.4,
-  "Door bore \u00d894": 9.44,
-  "Window ring ledge \u00d890": 7.77,
-  "Window clear aperture \u00d890": 8.12,
-  "Window retaining flange \u00d890 (est.)": 8.65,
-  "Beam tube's lower spigot \u00d884": 4.49,
-  "Beam tube \u00d888": 7.04,
-  "Lens collar's spigot \u00d884": 18.94,
-  "Lens collar's floor hole \u00d888": 21.11,
-  "Lens exit \u00d870 (CAD est.)": 11.65
  },
  "alternatives": [
   {
@@ -1147,18 +1757,18 @@
    56.0
   ],
   "back_strip_clear_x": [
-   -51.6,
-   51.6
+   -55.6,
+   55.6
   ],
   "left_end_clear_y": [
    -16.9,
-   30.6
+   33.9
   ],
   "right_end_clear_y": [
    -16.9,
-   30.6
+   33.9
   ],
-  "share_of_plate_clear_pct": 97.9
+  "share_of_plate_clear_pct": 99.2
  },
  "low_parts": {
   "k 0.58": {
@@ -1402,12 +2012,13 @@
   "k 0.58": {
    "cover slide, lower face": {
     "shares_pct": {
-     "Beam tube \u00d888": 34.3,
-     "Lens collar's spigot \u00d884": 6.0,
-     "lens nose or collar (outside the \u00d870 exit)": 37.4,
+     "Beam tube \u00d888": 34.1,
+     "Lens collar's spigot \u00d880": 11.9,
+     "Lens collar's floor ring \u00d880": 1.7,
+     "lens nose or collar (outside the \u00d870 exit)": 35.3,
      "into the lens (inside its \u00d870 exit)": 14.5,
-     "Beam tube's lower spigot \u00d884": 7.3,
-     "Window retaining flange \u00d890 (est.)": 0.4,
+     "Flange's spigot \u00d888, in the tube's counterbore": 0.5,
+     "Window retaining flange \u00d888, about the tube": 2.0,
      "Window clear aperture \u00d890": 0.0
     },
     "into_lens_r_range": [
@@ -1422,12 +2033,13 @@
    },
    "cover slide, upper face": {
     "shares_pct": {
-     "Beam tube \u00d888": 34.2,
-     "Lens collar's spigot \u00d884": 6.2,
-     "lens nose or collar (outside the \u00d870 exit)": 37.8,
+     "Beam tube \u00d888": 33.8,
+     "Lens collar's spigot \u00d880": 11.9,
+     "Lens collar's floor ring \u00d880": 1.8,
+     "lens nose or collar (outside the \u00d870 exit)": 35.7,
      "into the lens (inside its \u00d870 exit)": 14.5,
-     "Beam tube's lower spigot \u00d884": 7.0,
-     "Window retaining flange \u00d890 (est.)": 0.4
+     "Flange's spigot \u00d888, in the tube's counterbore": 0.4,
+     "Window retaining flange \u00d888, about the tube": 1.9
     },
     "into_lens_r_range": [
      16.5,
@@ -1441,11 +2053,11 @@
    },
    "window, lower face": {
     "shares_pct": {
-     "Beam tube \u00d888": 26.5,
-     "Lens collar's spigot \u00d884": 6.5,
-     "lens nose or collar (outside the \u00d870 exit)": 47.3,
+     "Beam tube \u00d888": 23.3,
+     "Lens collar's spigot \u00d880": 11.0,
+     "lens nose or collar (outside the \u00d870 exit)": 44.4,
      "into the lens (inside its \u00d870 exit)": 19.3,
-     "Beam tube's lower spigot \u00d884": 0.3
+     "Lens collar's floor ring \u00d880": 2.0
     },
     "into_lens_r_range": [
      16.5,
@@ -1459,11 +2071,11 @@
    },
    "window, upper face": {
     "shares_pct": {
-     "Beam tube \u00d888": 24.5,
-     "Lens collar's spigot \u00d884": 6.7,
-     "lens nose or collar (outside the \u00d870 exit)": 48.5,
-     "into the lens (inside its \u00d870 exit)": 20.2,
-     "Beam tube's lower spigot \u00d884": 0.0
+     "Beam tube \u00d888": 21.2,
+     "Lens collar's spigot \u00d880": 11.1,
+     "Lens collar's floor ring \u00d880": 1.8,
+     "lens nose or collar (outside the \u00d870 exit)": 45.7,
+     "into the lens (inside its \u00d870 exit)": 20.2
     },
     "into_lens_r_range": [
      16.5,
@@ -1479,11 +2091,11 @@
   "k 0.86": {
    "cover slide, lower face": {
     "shares_pct": {
-     "Beam tube \u00d888": 45.3,
-     "Lens collar's spigot \u00d884": 6.3,
-     "lens nose or collar (outside the \u00d870 exit)": 34.9,
-     "into the lens (inside its \u00d870 exit)": 13.3,
-     "Beam tube's lower spigot \u00d884": 0.2
+     "Beam tube \u00d888": 40.6,
+     "Lens collar's spigot \u00d880": 11.2,
+     "Lens collar's floor ring \u00d880": 2.3,
+     "lens nose or collar (outside the \u00d870 exit)": 32.5,
+     "into the lens (inside its \u00d870 exit)": 13.3
     },
     "into_lens_r_range": [
      16.5,
@@ -1497,11 +2109,11 @@
    },
    "cover slide, upper face": {
     "shares_pct": {
-     "Beam tube \u00d888": 44.8,
-     "Lens collar's spigot \u00d884": 6.2,
-     "lens nose or collar (outside the \u00d870 exit)": 35.3,
-     "into the lens (inside its \u00d870 exit)": 13.6,
-     "Beam tube's lower spigot \u00d884": 0.1
+     "Beam tube \u00d888": 39.7,
+     "Lens collar's spigot \u00d880": 11.8,
+     "Lens collar's floor ring \u00d880": 2.3,
+     "lens nose or collar (outside the \u00d870 exit)": 32.6,
+     "into the lens (inside its \u00d870 exit)": 13.6
     },
     "into_lens_r_range": [
      16.5,
@@ -1515,9 +2127,10 @@
    },
    "window, lower face": {
     "shares_pct": {
-     "Beam tube \u00d888": 23.8,
-     "Lens collar's spigot \u00d884": 6.6,
-     "lens nose or collar (outside the \u00d870 exit)": 49.9,
+     "Beam tube \u00d888": 20.3,
+     "Lens collar's spigot \u00d880": 11.5,
+     "Lens collar's floor ring \u00d880": 2.8,
+     "lens nose or collar (outside the \u00d870 exit)": 45.7,
      "into the lens (inside its \u00d870 exit)": 19.7
     },
     "into_lens_r_range": [
@@ -1532,9 +2145,10 @@
    },
    "window, upper face": {
     "shares_pct": {
-     "Beam tube \u00d888": 20.5,
-     "Lens collar's spigot \u00d884": 6.4,
-     "lens nose or collar (outside the \u00d870 exit)": 52.0,
+     "Beam tube \u00d888": 17.3,
+     "Lens collar's spigot \u00d880": 11.2,
+     "Lens collar's floor ring \u00d880": 2.7,
+     "lens nose or collar (outside the \u00d870 exit)": 47.7,
      "into the lens (inside its \u00d870 exit)": 21.1
     },
     "into_lens_r_range": [
@@ -1916,53 +2530,53 @@
    "a_tot": 2.2e-06,
    "period_s": 38.78296643588953,
    "steady_dz_mm": [
-    -1.733942013234845e-06,
-    1.1659575538216675e-05
+    -1.7333151572584543e-06,
+    1.1655455927119501e-05
    ],
-   "transient_mean_mm": 9.602612670702477e-05,
-   "transient_max_mm": 0.00013883175951023155,
-   "transient_max_at_400W_mm": 0.00021777530903565733,
-   "x_zR_max": 3.578557839737843e-05,
-   "T_max_K": 0.009547396672964684
+   "transient_mean_mm": 9.602713398194779e-05,
+   "transient_max_mm": 0.00013882739612386494,
+   "transient_max_at_400W_mm": 0.00021776846450802343,
+   "x_zR_max": 3.578445368135198e-05,
+   "T_max_K": 0.009546710832048552
   },
   "slide, clean, coated (0.1 % a face, bound)": {
    "a_tot": 0.0020022,
    "period_s": 38.78296643588953,
    "steady_dz_mm": [
-    -0.0015780448631358209,
-    0.010611273701189737
+    -0.0015774743672103985,
+    0.01060752448058121
    ],
-   "transient_mean_mm": 0.08739250495127499,
-   "transient_max_mm": 0.12634952222335707,
-   "transient_max_at_400W_mm": 0.19819532897781503,
-   "x_zR_max": 0.032568129576014127,
-   "T_max_K": 8.688998917549949
+   "transient_mean_mm": 0.08739342166302537,
+   "transient_max_mm": 0.12634555114509197,
+   "transient_max_at_400W_mm": 0.19818909983543836,
+   "x_zR_max": 0.032567105982183146,
+   "T_max_K": 8.688374739967093
   },
   "slide, 1 % soot": {
    "a_tot": 0.01,
    "period_s": 38.78296643588953,
    "steady_dz_mm": [
-    -0.00788155460561293,
-    0.052998070628257614
+    -0.007878705260265701,
+    0.05297934512327046
    ],
-   "transient_mean_mm": 0.43648239412283985,
-   "transient_max_mm": 0.6310534523192344,
-   "transient_max_at_400W_mm": 0.989887768343897,
-   "x_zR_max": 0.16266171998808376,
-   "T_max_K": 43.39725760438492
+   "transient_mean_mm": 0.4364869726452172,
+   "transient_max_mm": 0.6310336187448407,
+   "transient_max_at_400W_mm": 0.989856656854652,
+   "x_zR_max": 0.162656607642509,
+   "T_max_K": 43.39414014567523
   },
   "slide, 2 % soot": {
    "a_tot": 0.02,
    "period_s": 38.78296643588953,
    "steady_dz_mm": [
-    -0.01576310921122586,
-    0.10599614125651523
+    -0.015757410520531402,
+    0.10595869024654092
    ],
-   "transient_mean_mm": 0.8729647882456797,
-   "transient_max_mm": 1.2621069046384688,
-   "transient_max_at_400W_mm": 1.979775536687794,
-   "x_zR_max": 0.3253234399761675,
-   "T_max_K": 86.79451520876984
+   "transient_mean_mm": 0.8729739452904344,
+   "transient_max_mm": 1.2620672374896813,
+   "transient_max_at_400W_mm": 1.979713313709304,
+   "x_zR_max": 0.325313215285018,
+   "T_max_K": 86.78828029135046
   }
  },
  "camera": {
@@ -2326,5 +2940,5 @@
   ],
   "scheimpflug_deg": 1.670757920324181
  },
- "run_s": 398.1
+ "run_s": 77.3
 }

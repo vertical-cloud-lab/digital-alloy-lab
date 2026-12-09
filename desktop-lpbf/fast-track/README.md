@@ -226,14 +226,15 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
 - **Optics** ([`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md)):
   - The field fits: 26.5 / 17.5 mm to spare in the lens's flat field, 14 mm of galvo 1's angle.
   - Nothing from the blanks gets back into the fiber's core.
-  - The window's NIR II coat (≤ 1 % a face) makes a 4 W ghost a face. Over about half of the blanks it focuses on
+  - The window's NIR II coat (≤ 1 % a face) makes a 4 W ghost a face. Over 44–48 % of the blanks it focuses on
     the lens's nose or collar at 12–40 kW/cm²: **look at the nose after the first full-power build.**
   - **Use a V-coated cover slide.** An uncoated one costs 6.2 % of the power and makes a 13.5 W ghost a face.
   - The window's thermal lens while scanning is 0.05–0.25 mm, a few percent of the Rayleigh length. A sooted slide
     (1.0–2.0 mm) is still the larger risk.
   - Two openings were too tight at the far end of the scan pivot's range. **The holder opened to Ø92 and moved 1.5 mm
-    toward the axis, and the beam tube moved 3 mm**: 2.8 and 1.5 mm to spare. With the window flange since bored
-    Ø88 about the tube (below), every opening has at least 2.1 mm.
+    toward the axis, and the beam tube moved 3 mm.** With the window flange since bored Ø88 about the tube (below),
+    the report's re-run on the final stack gives every opening at least 2.21 mm, the least at the flange's lower
+    face; the CAD's own check gives 2.09 there.
   - A build of 11 mm takes 4.06 h without a dwell, as PR 339 has. 169 of the 366 layers need more than one
     4,000-command RTC4 list, so use the card's single 8,000-entry list (`control/`'s `rtc4.py` loads one list a
     layer: not changed here).
@@ -484,9 +485,10 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   $905) sits in a Ø120 ring in the lid, about 152 mm above the bed and centered 6.5 mm in front of the plate's
   center, because the head and lens sit 30 mm in front of it (back reflection, [`process/`](process/README.md)). A
   Ø101.6 × 1.1 mm cover slide below it takes the spatter, in a holder with a Ø92 opening. At a 5 mm collimated beam
-  the beam is 3.0 mm across at the window: 5.7 kW/cm² at 400 W. The scan over the three bar blanks needs about Ø73
-  of the window's Ø90 clear aperture; the tightest openings, at the worst pivot of the scan mirrors, are the holder
-  (2.8 mm a side) and the beam tube's lower spigot (1.5 mm) ([`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md)).
+  the beam is 3.0 mm across at the window: 5.7 kW/cm² at 400 W. The scan over the three bar blanks sweeps a 74 × 38 mm
+  patch of the window's Ø90 clear aperture (4.2 mm a side to spare); the tightest openings, at the worst pivot of the
+  scan mirrors, are the window flange's Ø88 bore (2.2 mm a side), the inner clamp ring (2.8 mm) and the holder (2.9 mm)
+  ([`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md)).
   The thinner window moves the focus 1.89 mm, so the lens sits 1.4 mm lower than with round 3's window. FT-1V keeps
   round 3's Edmund 38-990 (Ø50.8 × 9.53 mm, 1064 nm V-coat) in the cube.
 
