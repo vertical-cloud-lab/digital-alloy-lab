@@ -1,0 +1,984 @@
+{
+ "assumptions": {
+  "gap_three_bars_mm": 3.0,
+  "edge_mm": 3.0,
+  "g_per_cm3_bed": 2.4120000000000004,
+  "bulk_g_cm3": 1.34,
+  "levelling_mm": 0.5,
+  "density_cube_build_mm": 10.0,
+  "layer_mm": 0.03,
+  "recoat_s": 8.0,
+  "process": {
+   "full": [
+    1100.0,
+    0.182
+   ],
+   "ft1": [
+    1250.0,
+    0.1
+   ]
+  },
+  "reservoirs": {
+   "S": {
+    "slot": 45.0,
+    "cm3": 38.0,
+    "fill80_g": 40.736000000000004
+   },
+   "M": {
+    "slot": 70.0,
+    "cm3": 97.0,
+    "fill80_g": 103.98400000000002
+   },
+   "L": {
+    "slot": 95.0,
+    "cm3": 233.0,
+    "fill80_g": 249.776
+   }
+  }
+ },
+ "layouts": {
+  "Full B (two bars, as studied)": {
+   "layout": {
+    "machine": "full",
+    "shape": "rect",
+    "plate": [
+     -56,
+     56,
+     -17,
+     17
+    ],
+    "bars": [
+     [
+      -52.0,
+      52.0,
+      -14.0,
+      -1.0
+     ],
+     [
+      -52.0,
+      52.0,
+      1.0,
+      14.0
+     ]
+    ],
+    "height": 11.0,
+    "orient": "XY",
+    "reservoir": [
+     "M",
+     70.0,
+     45.0
+    ]
+   },
+   "build": {
+    "n": 2,
+    "area_cm2": 38.08,
+    "g_per_mm": 9.184896,
+    "dosed_g": 101.03385600000001,
+    "levelling_g": 4.592448,
+    "heel_g": 19.16535,
+    "min_load_g": 124.79165400000002,
+    "hopper_cm3": 93.12810000000002,
+    "scan_mm2_layer": 2704.0,
+    "scan_s_layer": 13.506493506493507,
+    "layer_s": 21.70649350649351,
+    "layers": 366.6666666666667,
+    "build_h": 2.2108465608465613,
+    "scanned_share": 0.7100840336134454,
+    "laser_on_share": 0.6222328586813449
+   },
+   "checks": {
+    "far_corner_r_mm": 53.85164807134504,
+    "scan_x_rad": 0.325,
+    "scan_y_rad": 0.0875,
+    "inside_galvo": true,
+    "inside_lens_field": true,
+    "lid_stack": {
+     "lid bore": {
+      "drawn_d": 56.0,
+      "x_by_y": [
+       81.08768802655445,
+       23.979336633844003
+      ],
+      "round_d": 83.8646641182219
+     },
+     "drawer opening": {
+      "drawn_d": 46.0,
+      "x_by_y": [
+       80.07539733765746,
+       23.801428853043788
+      ],
+      "round_d": 82.8114608228588
+     },
+     "cover slide clear aperture (Edmund 36-299)": {
+      "drawn_d": 42.5,
+      "x_by_y": [
+       79.75070317351862,
+       23.74436692724947
+      ],
+      "round_d": 82.4736437483987
+     },
+     "field stop (S25, L75; M50 insert \u00d841)": {
+      "drawn_d": 36.0,
+      "x_by_y": [
+       78.98672190672976,
+       23.61010854753664
+      ],
+      "round_d": 81.67878504764303
+     },
+     "window flange bore": {
+      "drawn_d": 42.0,
+      "x_by_y": [
+       78.03175442013197,
+       23.4422946212678
+      ],
+      "round_d": 80.68522077237556
+     },
+     "window clear aperture (Edmund 38-990)": {
+      "drawn_d": 45.72,
+      "x_by_y": [
+       76.03208090194724,
+       23.090920506953857
+      ],
+      "round_d": 78.60472559054453
+     },
+     "window retaining ring": {
+      "drawn_d": 44.0,
+      "x_by_y": [
+       74.06872689956421,
+       22.745953909144294
+      ],
+      "round_d": 76.56201661529256
+     }
+    }
+   }
+  },
+  "Full B3 (three bars)": {
+   "layout": {
+    "machine": "full",
+    "shape": "rect",
+    "plate": [
+     -56,
+     56,
+     -25.5,
+     25.5
+    ],
+    "bars": [
+     [
+      -52.0,
+      52.0,
+      -22.5,
+      -9.5
+     ],
+     [
+      -52.0,
+      52.0,
+      -6.5,
+      6.5
+     ],
+     [
+      -52.0,
+      52.0,
+      9.5,
+      22.5
+     ]
+    ],
+    "height": 11.0,
+    "orient": "XY",
+    "reservoir": [
+     "L",
+     95.0,
+     70.0
+    ]
+   },
+   "build": {
+    "n": 3,
+    "area_cm2": 57.12,
+    "g_per_mm": 13.777344000000001,
+    "dosed_g": 151.550784,
+    "levelling_g": 6.888672000000001,
+    "heel_g": 28.8636,
+    "min_load_g": 187.303056,
+    "hopper_cm3": 139.77839999999998,
+    "scan_mm2_layer": 4056.0,
+    "scan_s_layer": 20.259740259740262,
+    "layer_s": 28.45974025974026,
+    "layers": 366.6666666666667,
+    "build_h": 2.898677248677249,
+    "scanned_share": 0.7100840336134454,
+    "laser_on_share": 0.7118736880532993
+   },
+   "checks": {
+    "far_corner_r_mm": 56.65906811799855,
+    "scan_x_rad": 0.325,
+    "scan_y_rad": 0.140625,
+    "inside_galvo": true,
+    "inside_lens_field": true,
+    "lid_stack": {
+     "lid bore": {
+      "drawn_d": 56.0,
+      "x_by_y": [
+       81.08771861405546,
+       36.76768406166416
+      ],
+      "round_d": 88.07356219291982
+     },
+     "drawer opening": {
+      "drawn_d": 46.0,
+      "x_by_y": [
+       80.07542927681155,
+       36.40376140865192
+      ],
+      "round_d": 86.95826290603202
+     },
+     "cover slide clear aperture (Edmund 36-299)": {
+      "drawn_d": 42.5,
+      "x_by_y": [
+       79.75073554621574,
+       36.287034337038676
+      ],
+      "round_d": 86.60052825127455
+     },
+     "field stop (S25, L75; M50 insert \u00d841)": {
+      "drawn_d": 36.0,
+      "x_by_y": [
+       78.98675529951741,
+       36.012387382214094
+      ],
+      "round_d": 85.75880465901902
+     },
+     "window flange bore": {
+      "drawn_d": 42.0,
+      "x_by_y": [
+       78.03178908801338,
+       35.669087743031426
+      ],
+      "round_d": 84.7066592754103
+     },
+     "window clear aperture (Edmund 38-990)": {
+      "drawn_d": 45.72,
+      "x_by_y": [
+       76.03211823981431,
+       34.9502465645314
+      ],
+      "round_d": 82.50349527154835
+     },
+     "window retaining ring": {
+      "drawn_d": 44.0,
+      "x_by_y": [
+       74.06876685889773,
+       34.24448137982737
+      ],
+      "round_d": 80.3403435767784
+     }
+    }
+   }
+  },
+  "Full B, three bars on edge": {
+   "layout": {
+    "machine": "full",
+    "shape": "rect",
+    "plate": [
+     -56,
+     56,
+     -17,
+     17
+    ],
+    "bars": [
+     [
+      -52.0,
+      52.0,
+      -14.0,
+      -6.0
+     ],
+     [
+      -52.0,
+      52.0,
+      -4.0,
+      4.0
+     ],
+     [
+      -52.0,
+      52.0,
+      6.0,
+      14.0
+     ]
+    ],
+    "height": 16.0,
+    "orient": "XZ",
+    "reservoir": [
+     "L",
+     95.0,
+     45.0
+    ]
+   },
+   "build": {
+    "n": 3,
+    "area_cm2": 38.08,
+    "g_per_mm": 9.184896,
+    "dosed_g": 146.958336,
+    "levelling_g": 4.592448,
+    "heel_g": 53.921600000000005,
+    "min_load_g": 205.472384,
+    "hopper_cm3": 153.33759999999998,
+    "scan_mm2_layer": 2496.0,
+    "scan_s_layer": 12.467532467532468,
+    "layer_s": 20.667532467532467,
+    "layers": 533.3333333333334,
+    "build_h": 3.061856661856662,
+    "scanned_share": 0.6554621848739496,
+    "laser_on_share": 0.6032424280507729
+   },
+   "checks": {
+    "far_corner_r_mm": 53.85164807134504,
+    "scan_x_rad": 0.325,
+    "scan_y_rad": 0.0875,
+    "inside_galvo": true,
+    "inside_lens_field": true,
+    "lid_stack": {
+     "lid bore": {
+      "drawn_d": 56.0,
+      "x_by_y": [
+       81.08771861405546,
+       23.979336633844003
+      ],
+      "round_d": 83.8646641182219
+     },
+     "drawer opening": {
+      "drawn_d": 46.0,
+      "x_by_y": [
+       80.07542927681155,
+       23.801428853043788
+      ],
+      "round_d": 82.8114608228588
+     },
+     "cover slide clear aperture (Edmund 36-299)": {
+      "drawn_d": 42.5,
+      "x_by_y": [
+       79.75073554621574,
+       23.74436692724947
+      ],
+      "round_d": 82.4736437483987
+     },
+     "field stop (S25, L75; M50 insert \u00d841)": {
+      "drawn_d": 36.0,
+      "x_by_y": [
+       78.98675529951741,
+       23.61010854753664
+      ],
+      "round_d": 81.67878504764303
+     },
+     "window flange bore": {
+      "drawn_d": 42.0,
+      "x_by_y": [
+       78.03178908801338,
+       23.4422946212678
+      ],
+      "round_d": 80.68522077237556
+     },
+     "window clear aperture (Edmund 38-990)": {
+      "drawn_d": 45.72,
+      "x_by_y": [
+       76.03211823981431,
+       23.090920506953857
+      ],
+      "round_d": 78.60472559054453
+     },
+     "window retaining ring": {
+      "drawn_d": 44.0,
+      "x_by_y": [
+       74.06876685889773,
+       22.745953909144294
+      ],
+      "round_d": 76.56201661529256
+     }
+    }
+   }
+  },
+  "Full C on the L75 (six upright, as studied)": {
+   "layout": {
+    "machine": "full",
+    "shape": "round",
+    "d": 75.8,
+    "bars": [
+     [
+      -14.0,
+      -6.0,
+      -14.0,
+      -1.0
+     ],
+     [
+      -14.0,
+      -6.0,
+      1.0,
+      14.0
+     ],
+     [
+      -4.0,
+      4.0,
+      -14.0,
+      -1.0
+     ],
+     [
+      -4.0,
+      4.0,
+      1.0,
+      14.0
+     ],
+     [
+      6.0,
+      14.0,
+      -14.0,
+      -1.0
+     ],
+     [
+      6.0,
+      14.0,
+      1.0,
+      14.0
+     ]
+    ],
+    "height": 107.0,
+    "orient": "ZX",
+    "reservoir": [
+     "side",
+     null,
+     null
+    ]
+   },
+   "build": {
+    "n": 6,
+    "area_cm2": 45.12615103542914,
+    "g_per_mm": 10.88442762974551,
+    "dosed_g": 1164.6337563827694,
+    "levelling_g": 5.442213814872755,
+    "heel_g": null,
+    "min_load_g": null,
+    "hopper_cm3": 873.1910225355538,
+    "scan_mm2_layer": 624.0,
+    "scan_s_layer": 3.116883116883117,
+    "layer_s": 11.316883116883117,
+    "layers": 3566.666666666667,
+    "build_h": 11.212097162097164,
+    "scanned_share": 0.13827902129523287,
+    "laser_on_share": 0.2754188661923342
+   },
+   "checks": {
+    "far_corner_r_mm": 19.79898987322333,
+    "scan_x_rad": 0.0875,
+    "scan_y_rad": 0.0875,
+    "inside_galvo": true,
+    "inside_lens_field": true,
+    "fits_plate": true,
+    "inside_lid_as_drawn_k033": true
+   }
+  },
+  "Full C on the M50 (three upright, one row)": {
+   "layout": {
+    "machine": "full",
+    "shape": "round",
+    "d": 50.5,
+    "bars": [
+     [
+      -15.0,
+      -7.0,
+      -6.5,
+      6.5
+     ],
+     [
+      -4.0,
+      4.0,
+      -6.5,
+      6.5
+     ],
+     [
+      7.0,
+      15.0,
+      -6.5,
+      6.5
+     ]
+    ],
+    "height": 107.0,
+    "orient": "ZX",
+    "reservoir": [
+     "side",
+     null,
+     null
+    ]
+   },
+   "build": {
+    "n": 3,
+    "area_cm2": 20.029616662043424,
+    "g_per_mm": 4.8311435388848745,
+    "dosed_g": 516.9323586606815,
+    "levelling_g": 2.4155717694424372,
+    "heel_g": null,
+    "min_load_g": null,
+    "hopper_cm3": 387.5730824105402,
+    "scan_mm2_layer": 312.0,
+    "scan_s_layer": 1.5584415584415585,
+    "layer_s": 9.75844155844156,
+    "layers": 3566.666666666667,
+    "build_h": 9.66808561808562,
+    "scanned_share": 0.15576933161743783,
+    "laser_on_share": 0.15970188980569602
+   },
+   "checks": {
+    "far_corner_r_mm": 16.347782724271816,
+    "scan_x_rad": 0.09375,
+    "scan_y_rad": 0.040625,
+    "inside_galvo": true,
+    "inside_lens_field": true,
+    "fits_plate": true,
+    "inside_lid_as_drawn_k033": true
+   }
+  },
+  "Full C on the M50 (six upright)": {
+   "layout": {
+    "machine": "full",
+    "shape": "round",
+    "d": 50.5,
+    "bars": [
+     [
+      -15.0,
+      -7.0,
+      -14.5,
+      -1.5
+     ],
+     [
+      -15.0,
+      -7.0,
+      1.5,
+      14.5
+     ],
+     [
+      -4.0,
+      4.0,
+      -14.5,
+      -1.5
+     ],
+     [
+      -4.0,
+      4.0,
+      1.5,
+      14.5
+     ],
+     [
+      7.0,
+      15.0,
+      -14.5,
+      -1.5
+     ],
+     [
+      7.0,
+      15.0,
+      1.5,
+      14.5
+     ]
+    ],
+    "height": 107.0,
+    "orient": "ZX",
+    "reservoir": [
+     "side",
+     null,
+     null
+    ]
+   },
+   "build": {
+    "n": 6,
+    "area_cm2": 20.029616662043424,
+    "g_per_mm": 4.8311435388848745,
+    "dosed_g": 516.9323586606815,
+    "levelling_g": 2.4155717694424372,
+    "heel_g": null,
+    "min_load_g": null,
+    "hopper_cm3": 387.5730824105402,
+    "scan_mm2_layer": 624.0,
+    "scan_s_layer": 3.116883116883117,
+    "layer_s": 11.316883116883117,
+    "layers": 3566.666666666667,
+    "build_h": 11.212097162097164,
+    "scanned_share": 0.31153866323487567,
+    "laser_on_share": 0.2754188661923342
+   },
+   "checks": {
+    "far_corner_r_mm": 20.862646045025066,
+    "scan_x_rad": 0.09375,
+    "scan_y_rad": 0.090625,
+    "inside_galvo": true,
+    "inside_lens_field": true,
+    "fits_plate": true,
+    "inside_lid_as_drawn_k033": true
+   }
+  },
+  "FT-1T (two bars, as studied)": {
+   "layout": {
+    "machine": "ft1",
+    "shape": "rect",
+    "plate": [
+     -56,
+     56,
+     -17,
+     17
+    ],
+    "bars": [
+     [
+      -52.0,
+      52.0,
+      -14.0,
+      -1.0
+     ],
+     [
+      -52.0,
+      52.0,
+      1.0,
+      14.0
+     ]
+    ],
+    "height": 11.0,
+    "orient": "XY",
+    "hopper": 46.0
+   },
+   "build": {
+    "n": 2,
+    "area_cm2": 38.08,
+    "g_per_mm": 9.184896,
+    "dosed_g": 101.03385600000001,
+    "levelling_g": 4.592448,
+    "heel_g": 4.17544,
+    "min_load_g": 109.80174400000001,
+    "hopper_cm3": 81.94160000000001,
+    "scan_mm2_layer": 2704.0,
+    "scan_s_layer": 21.632,
+    "layer_s": 29.832,
+    "layers": 366.6666666666667,
+    "build_h": 3.038444444444445,
+    "scanned_share": 0.7100840336134454,
+    "laser_on_share": 0.7251273799946366
+   },
+   "checks": {
+    "scan_x_rad": 0.20440251572327042,
+    "scan_y_rad": 0.17295597484276728,
+    "nearest_to_lens_axis_mm": 16.0,
+    "farthest_from_lens_axis_mm": 68.11754546370561,
+    "inside_galvos": true,
+    "inside_lens_field": true,
+    "stack": {
+     "cover-slide holder": {
+      "drawn_d": 44.0,
+      "margin_mm": -19.04910288971702,
+      "needed_d_own_center": 80.90362970281849,
+      "footprint": [
+       78.28843848563717,
+       24.86971911456582
+      ],
+      "own_center": [
+       0.0,
+       -13.21
+      ]
+     },
+     "window clear aperture": {
+      "drawn_d": 45.72,
+      "margin_mm": -15.480017743883991,
+      "needed_d_own_center": 76.44834068922628,
+      "footprint": [
+       73.93653700380364,
+       24.812454067442278
+      ],
+      "own_center": [
+       0.0,
+       -15.67
+      ]
+     },
+     "beam tube center section (z est.)": {
+      "drawn_d": 54.0,
+      "margin_mm": -10.462747637610043,
+      "needed_d_own_center": 72.76985840194537,
+      "footprint": [
+       69.38691026731395,
+       29.883439485270735
+      ],
+      "own_center": [
+       0.0,
+       -20.72
+      ]
+     }
+    }
+   }
+  },
+  "FT-1T3 (three bars)": {
+   "layout": {
+    "machine": "ft1",
+    "shape": "rect",
+    "plate": [
+     -56,
+     56,
+     -17,
+     34
+    ],
+    "bars": [
+     [
+      -52.0,
+      52.0,
+      -14.0,
+      -1.0
+     ],
+     [
+      -52.0,
+      52.0,
+      2.0,
+      15.0
+     ],
+     [
+      -52.0,
+      52.0,
+      18.0,
+      31.0
+     ]
+    ],
+    "height": 11.0,
+    "orient": "XY",
+    "hopper": 57.0
+   },
+   "build": {
+    "n": 3,
+    "area_cm2": 57.12,
+    "g_per_mm": 13.777344000000001,
+    "dosed_g": 151.550784,
+    "levelling_g": 6.888672000000001,
+    "heel_g": 5.173914782608696,
+    "min_load_g": 163.6133707826087,
+    "hopper_cm3": 122.09953043478261,
+    "scan_mm2_layer": 4056.0,
+    "scan_s_layer": 32.448,
+    "layer_s": 40.648,
+    "layers": 366.6666666666667,
+    "build_h": 4.140074074074074,
+    "scanned_share": 0.7100840336134454,
+    "laser_on_share": 0.7982680574690021
+   },
+   "checks": {
+    "scan_x_rad": 0.20440251572327042,
+    "scan_y_rad": 0.23977987421383648,
+    "nearest_to_lens_axis_mm": 16.0,
+    "farthest_from_lens_axis_mm": 80.15609770940699,
+    "inside_galvos": true,
+    "inside_lens_field": true,
+    "stack": {
+     "cover-slide holder": {
+      "drawn_d": 44.0,
+      "margin_mm": -24.269787056101862,
+      "needed_d_own_center": 84.8593243897796,
+      "footprint": [
+       78.28843848563717,
+       36.8311971019872
+      ],
+      "own_center": [
+       0.0,
+       -8.45
+      ]
+     },
+     "window clear aperture": {
+      "drawn_d": 45.72,
+      "margin_mm": -20.000858909539446,
+      "needed_d_own_center": 80.16531841351177,
+      "footprint": [
+       73.93653700380364,
+       35.92125909888881
+      ],
+      "own_center": [
+       0.0,
+       -11.54
+      ]
+     },
+     "beam tube center section (z est.)": {
+      "drawn_d": 54.0,
+      "margin_mm": -15.640635937482394,
+      "needed_d_own_center": 76.67797708911395,
+      "footprint": [
+       69.38691026731395,
+       40.10081369910721
+      ],
+      "own_center": [
+       0.0,
+       -17.25
+      ]
+     }
+    }
+   }
+  },
+  "FT-1T, three bars on edge": {
+   "layout": {
+    "machine": "ft1",
+    "shape": "rect",
+    "plate": [
+     -56,
+     56,
+     -17,
+     17
+    ],
+    "bars": [
+     [
+      -52.0,
+      52.0,
+      -14.0,
+      -6.0
+     ],
+     [
+      -52.0,
+      52.0,
+      -4.0,
+      4.0
+     ],
+     [
+      -52.0,
+      52.0,
+      6.0,
+      14.0
+     ]
+    ],
+    "height": 15.0,
+    "orient": "XZ",
+    "hopper": 46.0,
+    "note": "2 mm base (wire EDM), so 15 mm fits the X-VSR20A"
+   },
+   "build": {
+    "n": 3,
+    "area_cm2": 38.08,
+    "g_per_mm": 9.184896,
+    "dosed_g": 137.77344,
+    "levelling_g": 4.592448,
+    "heel_g": 4.17544,
+    "min_load_g": 146.541328,
+    "hopper_cm3": 109.35919999999999,
+    "scan_mm2_layer": 2496.0,
+    "scan_s_layer": 19.968,
+    "layer_s": 28.168,
+    "layers": 500.0,
+    "build_h": 3.9122222222222223,
+    "scanned_share": 0.6554621848739496,
+    "laser_on_share": 0.7088895200227209
+   },
+   "checks": {
+    "scan_x_rad": 0.20440251572327042,
+    "scan_y_rad": 0.17295597484276728,
+    "nearest_to_lens_axis_mm": 16.0,
+    "farthest_from_lens_axis_mm": 68.11754546370561,
+    "inside_galvos": true,
+    "inside_lens_field": true,
+    "stack": {
+     "cover-slide holder": {
+      "drawn_d": 44.0,
+      "margin_mm": -19.04910288971702,
+      "needed_d_own_center": 80.90362970281849,
+      "footprint": [
+       78.28843848563717,
+       24.86971911456582
+      ],
+      "own_center": [
+       0.0,
+       -13.21
+      ]
+     },
+     "window clear aperture": {
+      "drawn_d": 45.72,
+      "margin_mm": -15.480017743883991,
+      "needed_d_own_center": 76.44834068922628,
+      "footprint": [
+       73.93653700380364,
+       24.812454067442278
+      ],
+      "own_center": [
+       0.0,
+       -15.67
+      ]
+     },
+     "beam tube center section (z est.)": {
+      "drawn_d": 54.0,
+      "margin_mm": -10.462747637610043,
+      "needed_d_own_center": 72.76985840194537,
+      "footprint": [
+       69.38691026731395,
+       29.883439485270735
+      ],
+      "own_center": [
+       0.0,
+       -20.72
+      ]
+     }
+    }
+   }
+  }
+ },
+ "small_plates": {
+  "Full S25 (\u00d825.2)": {
+   "machine": "full",
+   "d": 25.2,
+   "area_cm2": 4.987592496839155,
+   "g_per_mm": 1.2030073102376042,
+   "cubes_mm": 10.0,
+   "dosed_g": 12.030073102376043,
+   "levelling_g": 0.6015036551188021,
+   "heel_g": 13.7216,
+   "min_load_g": 26.353176757494847,
+   "reservoir": "S",
+   "reservoir_fill80_g": 40.736000000000004,
+   "max_build_mm_one_fill": 21.955723893036385
+  },
+  "Full M50 (\u00d850.5)": {
+   "machine": "full",
+   "d": 50.5,
+   "area_cm2": 20.029616662043424,
+   "g_per_mm": 4.8311435388848745,
+   "cubes_mm": 10.0,
+   "dosed_g": 48.31143538884874,
+   "levelling_g": 2.4155717694424372,
+   "heel_g": 18.8136,
+   "min_load_g": 69.54060715829118,
+   "reservoir": "M",
+   "reservoir_fill80_g": 103.98400000000002,
+   "max_build_mm_one_fill": 17.129449283483527
+  },
+  "Full L75 (\u00d875.8)": {
+   "machine": "full",
+   "d": 75.8,
+   "area_cm2": 45.12615103542914,
+   "g_per_mm": 10.88442762974551,
+   "cubes_mm": 10.0,
+   "dosed_g": 108.8442762974551,
+   "levelling_g": 5.442213814872755,
+   "heel_g": 23.9056,
+   "min_load_g": 138.19209011232786,
+   "reservoir": "L",
+   "reservoir_fill80_g": 249.776,
+   "max_build_mm_one_fill": 20.251702127425613
+  },
+  "FT-1 \u00d840 (\u00d839.8, as designed)": {
+   "machine": "ft1",
+   "d": 39.8,
+   "area_cm2": 12.441021067480937,
+   "g_per_mm": 3.0007742814764025,
+   "cubes_mm": 10.0,
+   "dosed_g": 30.007742814764025,
+   "levelling_g": 1.5003871407382012,
+   "heel_g": 4.17544,
+   "min_load_g": 35.68356995550223,
+   "reservoir": "hopper",
+   "reservoir_fill80_g": null,
+   "max_build_mm_one_fill": null
+  },
+  "FT-1 \u00d825 sleeve in the \u00d840 well (\u00d824.8)": {
+   "machine": "ft1",
+   "d": 24.8,
+   "area_cm2": 4.830512864159667,
+   "g_per_mm": 1.1651197028353117,
+   "cubes_mm": 10.0,
+   "dosed_g": 11.651197028353117,
+   "levelling_g": 0.5825598514176559,
+   "heel_g": 2.723113043478261,
+   "min_load_g": 14.956869923249034,
+   "reservoir": "hopper",
+   "reservoir_fill80_g": null,
+   "max_build_mm_one_fill": null
+  }
+ }
+}
