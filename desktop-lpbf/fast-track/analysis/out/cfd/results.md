@@ -18,8 +18,10 @@ manifold and two end ports, at 86 L/min, on three meshes (0.21 / 0.72 / 1.38 M c
   and 65–88 % of the fume is caught. The collector draws evenly (baffle CoV 7–10 %, ports 50/50); the feed is
   1.4–1.6 kPa (static) over the port ends.
 - **T3's gas keys can't fix it** (F1: bigger plenum, 60 Ø1.1 holes, deeper manifold: still 86 % CoV), so
-  `ft_model.py` is unchanged. **A porous strip in the channel** evens the exit to 20 % and the shear to 0.21 Pa, but
-  its jet is slower over the far blank than PR 339's; with a deflector for the feed's jet, it is the next run.
+  `ft_model.py` is unchanged. **A porous strip in the channel** (not a key), with the turbulence
+  it would damp held low, evens the exit to a 24 % CoV and, on the coarse mesh, brings the plate to 3.01 m/s, 81 % of
+  the blanks to 2.5 m/s or more and the shear to 0.20 Pa; what is left lies beside the feed jet's center streak, so
+  the strip with a deflector for the feed is the next run.
 
 # Round 3 (2026-11-28): CAD v2, leaks, FT-1V's purge, heat
 

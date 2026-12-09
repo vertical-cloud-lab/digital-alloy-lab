@@ -36,10 +36,11 @@ Nothing here has been checked against a measurement.
   baffle holes), lifts the blanks from 47 to 59 % at 2.5 m/s or more on the coarse mesh and catches 84 % of the fume,
   but leaves the slot exit as uneven (CoV 86 %) and puts more of the plate over 0.118 Pa (52 %). So `ft_model.py` is
   left as at fe33e78. A porous strip across the slot channel (not a key; a
-  Darcy zone 3 mm thick, sized for about 300 Pa at the channel's mean 3 m/s; coarse mesh) evens the exit to a CoV
-  of 20 % and cuts the peak shear to 0.21 Pa (9 % of the plate over 0.118 Pa), with no fume escaping; but the jet
-  arrives slower than PR 339's (2.50 m/s over the plate, 39 % of the blanks at 2.5 m/s or more), most likely
-  because the model's porous zone leaves the jets' turbulence undamped (§5).
+  Darcy zone 3 mm thick, about 300 Pa at the channel's mean 3 m/s; coarse mesh) evens the exit to a CoV of
+  20–24 %. With the turbulence that a real strip damps held low in it, the plate averages 3.01 m/s, 81 % of the
+  blanks' area is at 2.5 m/s or more (92 / 85 / 68 % from the nozzle's side), the shear peaks at 0.20 Pa (10 % of
+  the plate over 0.118 Pa) and 0.2 % of the fume escapes. What is still under 2.5 m/s lies beside the center
+  streak that the feed's jet drives (§5).
 - **What it needs** (outside T3's keys): something in the slot channel that spreads the jets (a porous strip or
   stacked fine screens across the channel), and something that keeps the feed's jet off the distributor (a deflector
   in the plenum in front of the feed bore, or the feed brought in at the plenum's end). The strip test in §5
@@ -47,8 +48,8 @@ Nothing here has been checked against a measurement.
 
 ![FT-1T3: horizontal gas speed 3 mm above the bed](ft1t3_speed_3mm.png)
 
-*Horizontal gas speed 3 mm above the bed (fieldAverage means): as drawn (fine mesh), F1 and the porous strip (§5, coarse
-mesh). The three 104 × 13 blanks outlined, the plate dashed,
+*Horizontal gas speed 3 mm above the bed (fieldAverage means): as drawn (fine mesh), F1, the porous strip and the
+strip with its turbulence damped (§5, coarse mesh). The three 104 × 13 blanks outlined, the plate dashed,
 the 2.5 m/s contour in orange; flow along +y from the slot (y -24) to the collector (y 41).*
 
 ## 1. The model
@@ -94,16 +95,16 @@ the 2.5 m/s contour in orange; flow along +y from the slot (y -24) to the collec
 
 ## 2. Against PR 339's uniform slot
 
-| 3 mm above the bed | PR 339, uniform slot | as drawn, coarse | as drawn, medium | as drawn, fine | F1, coarse | strip, coarse |
-|---|---|---|---|---|---|---|
-| the plate: mean (min–max), share ≥ 2.5 m/s | 2.88 (2.30–3.20), 96 % | 2.78 (0.09–12.74), 50 % | 2.46 (0.19–13.61), 50 % | 2.60 (0.34–14.46), 40 % | 2.95 (0.34–11.16), 61 % | 2.50 (1.55–4.78), 42 % |
-| the blank nearest the nozzle | 3.10 (3.04–3.15), 100 % | 3.08 (1.12–12.05), 47 % | 2.64 (0.29–12.74), 50 % | 2.63 (0.47–13.99), 36 % | 3.15 (0.38–10.93), 68 % | 2.73 (2.08–4.66), 63 % |
-| the middle blank | 2.92 (2.72–3.07), 100 % | 2.79 (1.03–9.16), 48 % | 2.41 (0.39–9.06), 47 % | 2.51 (0.85–10.68), 34 % | 2.96 (0.86–8.70), 63 % | 2.47 (1.94–4.07), 41 % |
-| the blank nearest the collector | 2.66 (2.39–2.81), 99 % | 2.41 (0.10–7.54), 47 % | 2.19 (0.20–7.03), 42 % | 2.42 (0.55–8.17), 34 % | 2.66 (0.79–6.59), 46 % | 2.25 (1.70–3.57), 13 % |
-| all three blanks: share ≥ 2.5 m/s | ≥ 99 % each | 47 % | 46 % | 35 % | 59 % | 39 % |
-| bed shear, max over the blanks / the plate | 0.109 / 0.138 Pa | 0.961 / 0.961 Pa | 0.924 / 0.924 Pa | 1.375 / 1.375 Pa | 0.859 / 0.859 Pa | 0.210 / 0.210 Pa |
-| plate area over the band's 0.118 Pa top | 0.3 % | 47.4 % | 39.6 % | 48.4 % | 52.3 % | 9.0 % |
-| fume caught / escaped / stalled | 97 % / 0.3 % / – | 65 % / 20.0 % / 15 % | 76 % / 11.2 % / 12 % | 88 % / 4.5 % / 7 % | 84 % / 2.6 % / 13 % | 83 % / 0.0 % / 17 % |
+| 3 mm above the bed | PR 339, uniform slot | as drawn, coarse | as drawn, medium | as drawn, fine | F1, coarse | strip, coarse | strip, damped, coarse |
+|---|---|---|---|---|---|---|---|
+| the plate: mean (min–max), share ≥ 2.5 m/s | 2.88 (2.30–3.20), 96 % | 2.78 (0.09–12.74), 50 % | 2.46 (0.19–13.61), 50 % | 2.60 (0.34–14.46), 40 % | 2.95 (0.34–11.16), 61 % | 2.50 (1.55–4.78), 42 % | 3.01 (1.93–5.89), 82 % |
+| the blank nearest the nozzle | 3.10 (3.04–3.15), 100 % | 3.08 (1.12–12.05), 47 % | 2.64 (0.29–12.74), 50 % | 2.63 (0.47–13.99), 36 % | 3.15 (0.38–10.93), 68 % | 2.73 (2.08–4.66), 63 % | 3.25 (2.01–5.89), 92 % |
+| the middle blank | 2.92 (2.72–3.07), 100 % | 2.79 (1.03–9.16), 48 % | 2.41 (0.39–9.06), 47 % | 2.51 (0.85–10.68), 34 % | 2.96 (0.86–8.70), 63 % | 2.47 (1.94–4.07), 41 % | 2.97 (2.24–5.34), 85 % |
+| the blank nearest the collector | 2.66 (2.39–2.81), 99 % | 2.41 (0.10–7.54), 47 % | 2.19 (0.20–7.03), 42 % | 2.42 (0.55–8.17), 34 % | 2.66 (0.79–6.59), 46 % | 2.25 (1.70–3.57), 13 % | 2.72 (2.14–4.49), 68 % |
+| all three blanks: share ≥ 2.5 m/s | ≥ 99 % each | 47 % | 46 % | 35 % | 59 % | 39 % | 81 % |
+| bed shear, max over the blanks / the plate | 0.109 / 0.138 Pa | 0.961 / 0.961 Pa | 0.924 / 0.924 Pa | 1.375 / 1.375 Pa | 0.859 / 0.859 Pa | 0.210 / 0.210 Pa | 0.198 / 0.199 Pa |
+| plate area over the band's 0.118 Pa top | 0.3 % | 47.4 % | 39.6 % | 48.4 % | 52.3 % | 9.0 % | 9.7 % |
+| fume caught / escaped / stalled | 97 % / 0.3 % / – | 65 % / 20.0 % / 15 % | 76 % / 11.2 % / 12 % | 88 % / 4.5 % / 7 % | 84 % / 2.6 % / 13 % | 83 % / 0.0 % / 17 % | 85 % / 0.2 % / 14 % |
 
 Every blank PR 339 had at 2.5 m/s or more over 99 % of its area is at 34–50 % here, on every mesh. At 1 and 5 mm up
 the picture is the same (blanks 38–45 % and 30–41 % at 2.5 m/s or more). "Stalled" tracers neither reach the
@@ -113,18 +114,18 @@ collector nor leave the region within 600 mm of path (the slow lanes, the layer 
 
 ![FT-1T3: the slot's flow along x, 0.5 mm inside the exit](ft1t3_slot_exit.png)
 
-| the gas path | as drawn, coarse | as drawn, medium | as drawn, fine | F1, coarse | strip, coarse |
-|---|---|---|---|---|---|
-| slot exit along x, 0.25 mm: min–max (m/s), CoV | -0.4–10.3, 77 % | -1.4–12.3, 90 % | -1.2–14.1, 90 % | -2.3–12.2, 86 % | 0.4–4.7, 20 % |
-| the same in a 4 mm average: min–max, CoV | 0.7–9.5, 56 % | -1.1–11.3, 77 % | -0.1–12.5, 81 % | -2.2–10.9, 78 % | 2.2–4.3, 15 % |
-| distributor holes: flow min–max (L/min), CoV | 1.48–2.61, 14 % | 1.53–3.11, 16 % | 1.79–3.50, 14 % | 0.47–1.21, 20 % | 1.48–2.62, 14 % |
-| baffle holes: flow min–max (L/min), CoV | 1.56–2.01, 7 % | 2.42–3.18, 9 % | 2.52–3.39, 10 % | 1.30–1.71, 7 % | 1.60–2.03, 7 % |
-| ports: left / right (L/min) | 42.7 / 43.3 | 42.9 / 43.1 | 43.0 / 43.0 | 43.5 / 42.5 | 42.7 / 43.3 |
-| feed bore at the boss (static / total, Pa) | 1500 / 2644 | 1359 / 2504 | 1649 / 2793 | 1584 / 2728 | 1693 / 2838 |
-| plenum (Pa, 5 probes) | 1549–1686 | 1264–1469 | 1110–1311 | 1638–1756 | 1742–1880 |
-| box, over the ports (Pa) | 259 | 242 | 249 | 433 | 262 |
-| rear manifold, center / ends (Pa) | 130 / 44 | 129 / 19 | 123 / 8 | 127 / 52 | 130 / 43 |
-| feed bore (static) to the box (Pa) | 1241 | 1118 | 1400 | 1151 | 1431 |
+| the gas path | as drawn, coarse | as drawn, medium | as drawn, fine | F1, coarse | strip, coarse | strip, damped, coarse |
+|---|---|---|---|---|---|---|
+| slot exit along x, 0.25 mm: min–max (m/s), CoV | -0.4–10.3, 77 % | -1.4–12.3, 90 % | -1.2–14.1, 90 % | -2.3–12.2, 86 % | 0.4–4.7, 20 % | 0.4–5.3, 24 % |
+| the same in a 4 mm average: min–max, CoV | 0.7–9.5, 56 % | -1.1–11.3, 77 % | -0.1–12.5, 81 % | -2.2–10.9, 78 % | 2.2–4.3, 15 % | 2.3–4.3, 14 % |
+| distributor holes: flow min–max (L/min), CoV | 1.48–2.61, 14 % | 1.53–3.11, 16 % | 1.79–3.50, 14 % | 0.47–1.21, 20 % | 1.48–2.62, 14 % | 1.48–2.62, 14 % |
+| baffle holes: flow min–max (L/min), CoV | 1.56–2.01, 7 % | 2.42–3.18, 9 % | 2.52–3.39, 10 % | 1.30–1.71, 7 % | 1.60–2.03, 7 % | 1.62–2.04, 6 % |
+| ports: left / right (L/min) | 42.7 / 43.3 | 42.9 / 43.1 | 43.0 / 43.0 | 43.5 / 42.5 | 42.7 / 43.3 | 42.7 / 43.3 |
+| feed bore at the boss (static / total, Pa) | 1500 / 2644 | 1359 / 2504 | 1649 / 2793 | 1584 / 2728 | 1693 / 2838 | 1691 / 2836 |
+| plenum (Pa, 5 probes) | 1549–1686 | 1264–1469 | 1110–1311 | 1638–1756 | 1742–1880 | 1740–1878 |
+| box, over the ports (Pa) | 259 | 242 | 249 | 433 | 262 | 260 |
+| rear manifold, center / ends (Pa) | 130 / 44 | 129 / 19 | 123 / 8 | 127 / 52 | 130 / 43 | 130 / 43 |
+| feed bore (static) to the box (Pa) | 1241 | 1118 | 1400 | 1151 | 1431 | 1431 |
 
 (Hole flows: their absolute values are low, see §1; their spread is the number to read.)
 
@@ -209,23 +210,30 @@ as-drawn coarse solution, the last 250 averaged:
 - **The bed:** no streaks; the blanks are at 1.7 m/s at the slowest; shear at most 0.21 Pa, 9 % of the plate over
   0.118 Pa (as drawn: 0.96 Pa and 47 %); no tracer escapes (17 % stall in the slow layer 0.5–1 mm up).
 - **But the jet arrives slower than PR 339's:** 2.50 m/s over the plate (PR 339: 2.88), 2.73 / 2.47 / 2.25 m/s
-  over the three blanks, so 39 % of the blanks' area is at 2.5 m/s or more (13 % of the far blank). One suspect stands out:
-  at the exit the strip case's turbulence intensity is about 30 % (as drawn, about 65 %), made by the jets upstream
-  of the strip. The model's porous zone does not damp it, as a real strip or screen would, so the jet spreads and
-  slows faster than a quiet, flat one; the coarse mesh and the 6 mm of channel after the strip may add to it. A medium-mesh run with the
-  strip and a feed deflector, against PR 339's inlet profile, comes before any design.
+  over the three blanks, so 39 % of the blanks' area is at 2.5 m/s or more (13 % of the far blank). One suspect stands
+  out: at the exit the strip case's turbulence intensity is about 30 % (as drawn, about 65 %), made by the jets
+  upstream of the strip. The model's porous zone does not damp it, as a real strip or screen would, so the jet
+  spreads and slows faster. The next run tests that.
+- **With the turbulence damped in the strip,** as a real one does (k and ω held in the strip at a 5 % intensity and
+  a 0.5 mm scale: k 0.034 m²/s², ω 700 1/s; 300 more iterations, the last 150 averaged), the jet comes up to PR
+  339's and past it: 3.01 m/s over the plate (PR 339: 2.88), 3.25 / 2.97 / 2.72 m/s over the three blanks, 92 / 85 /
+  68 % of each at 2.5 m/s or more and 2.0 m/s at the slowest; shear at most 0.20 Pa, 10 % of the plate over 0.118 Pa
+  (PR 339: 0.3 %); 85 % of the fume caught, 0.2 % escaping (14 % stall in the layer 0.5 mm up). What falls short of
+  PR 339 lies beside the center streak: the feed's jet still has to be kept off the distributor.
 - It costs about 190 Pa more at the feed (1693 against 1500 Pa static at the fitting).
 
-**What it needs (beyond the keys), for the lead to choose:**
+**What it needs (beyond the keys):**
 
 1. **Spread the jets in the channel:** a porous strip across the slot channel, a few millimeters after the web (a
    sintered or fiber-metal strip, or a stack of fine stainless screens, sized for a few hundred pascals at the
    channel's mean 3 m/s), so the exit sees an even, slow flow. This is the standard way to make an even slot from a
-   row of holes, and it costs little height.
+   row of holes, and it costs little height. On the coarse mesh it takes the blanks from 47 to 81 % at 2.5 m/s or
+   more, if it damps the jets' turbulence as screens and sintered strips do.
 2. **Keep the feed's jet off the distributor:** an impingement plate (deflector) in the plenum in front of the feed
    bore, or the feed brought in at one end of the plenum (or at both, through a tee), so the plenum's pressure is set
    by its own flow and not by a 37 m/s jet.
-3. Re-run this case with both, at the medium mesh, before the nozzle is made.
+3. Re-run this case with both, at the medium mesh, before the nozzle is made, with the strip's resistance and its
+   effect on the turbulence taken from the chosen material's data.
 
 ## 6. What this does not do
 
@@ -234,7 +242,8 @@ as-drawn coarse solution, the last 250 averaged:
   streaks better, but would not remove them.
 - A plug flow at the fitting's face (no developed tube profile), the bed flush at the start of a build, no heat,
   no powder.
-- F1 (and the porous strip) only on the coarse mesh.
+- F1 and the porous strips only on the coarse mesh; the strip is a Darcy zone, and the damped run sets its
+  turbulence by hand.
 - The fine mesh ran 260 iterations (the last 130 averaged) against 500 and 800 on the others.
 - `--bed d40` rebuilds the round-3 Ø40 model from the current CAD (the Ø40 window at `P["win_c"]["box"]`, the
   X-LSM100B envelope at `P["rc_*"]`, the Ø40 parts from `build(bed="d40")`); round 3's exact geometry needs CAD 555a01d.
@@ -257,12 +266,15 @@ $MC --res fine --iters 260 --avg-iters 130 --out /tmp/t3cfd/fine && MEM=6g $RC /
 #   (topoSet: boxToCell (-0.0605 -0.033 0.0015) (0.0605 -0.030 0.0065), then setToCellZone), constant/fvOptions
 #   with an explicitPorositySource, DarcyForchheimer d (1.5e9 1.5e9 1.5e9), f (0 0 0); endTime 500, the avg
 #   function object from 250; then run_case.sh /tmp/t3cfd/strip solve
+# the damped strip: /tmp/t3cfd/strip2, the same from the strip's iteration 500, plus a scalarFixedValueConstraint
+#   on the cellZone strip (fieldValues { k 0.034; omega 700; }) in constant/fvOptions; endTime 300, avg from 150
 # post (2-6 min a case)
 P="/tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/post_t3.py"
 for c in coarse medium fine; do $P metrics /tmp/t3cfd/$c --name $c; done
 $P metrics /tmp/t3cfd/fix1b --name fix1_coarse
 $P metrics /tmp/t3cfd/strip --name strip_coarse
+$P metrics /tmp/t3cfd/strip2 --name strip_damped_coarse
 $P study --names coarse medium fine
-$P tables --names coarse medium fine fix1_coarse strip_coarse --study
-$P figures --map fine fix1_coarse strip_coarse --profile coarse fine fix1_coarse strip_coarse --study coarse medium fine --labels ...
+$P tables --names coarse medium fine fix1_coarse strip_coarse strip_damped_coarse --study
+$P figures --map fine fix1_coarse strip_coarse strip_damped_coarse --profile coarse fine fix1_coarse strip_damped_coarse --study coarse medium fine --labels ...
 ```
