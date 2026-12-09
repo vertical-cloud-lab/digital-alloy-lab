@@ -94,7 +94,7 @@ Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its o
   - Stock and fabrication: $4,500-9,000
   - Powder handling: $0-2,500
   - Monitoring: $4,500-6,500
-- **FT1**: $36,500-60,500 (without the monitoring group: $31,000-52,500); vendors at or over $3,500 (PO, exact): Zaber ($6,029); on cards (every other vendor, high prices): $38,000, 3.8x one card's $10,000 monthly limit (1.9x a department custodian card's $20,000)
+- **FT1**: $36,500-61,000 (without the monitoring group: $31,500-53,000); vendors at or over $3,500 (PO, exact): Zaber ($6,029); on cards (every other vendor, high prices): $38,500, 3.8x one card's $10,000 monthly limit (1.9x a department custodian card's $20,000)
   - Laser and optics (used): $5,500-8,500
   - Scan control and computing: $1,500-3,000
   - Motion: $6,000-6,000
@@ -102,7 +102,7 @@ Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its o
   - Heated plate: $1,500-2,000
   - Gas and O2: $3,500-6,500
   - Safety: $3,000-3,500
-  - Stock and fabrication: $9,000-18,500
+  - Stock and fabrication: $9,500-19,000
   - Powder handling: $0-2,500
   - Monitoring: $5,500-8,000
 - **FT1V**: $43,000-65,500 (without the monitoring group: $38,000-57,500); vendors at or over $3,500 (PO, exact): Zaber ($5,896), Ideal Vacuum ($9,450), McMaster ($3,740); on cards (every other vendor, high prices): $31,500, 3.1x one card's $10,000 monthly limit (1.6x a department custodian card's $20,000)
@@ -119,7 +119,7 @@ Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its o
 
 Milestones (working days -> weeks):
 
-- FT-0 single-track bench: FIRST TRACKS at 12-34 working days = 2.4-6.9 weeks
+- FT-0 single-track bench: FIRST TRACKS at 12-34 working days = 2.5-6.9 weeks
 - FT-1 purge-box LPBF (stages on one PO): FIRST TRACKS at 16-45 working days = 3.2-9.0 weeks
 - FT-1 purge-box LPBF (stages on one PO): FIRST COUPONS at 21-55 working days = 4.2-11.0 weeks
 - FT-1 purge-box LPBF (stages on one PO): FIRST BARS at 23-60 working days = 4.6-12.0 weeks

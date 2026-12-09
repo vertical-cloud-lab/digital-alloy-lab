@@ -286,7 +286,7 @@ def sequence_md(M):
             "1. Unwire the pigtail at the rod-end block (or unplug a circular plug of 12 mm or less: the gland's bore is "
             f"12.9 mm), loosen the rod clamp, and lift the heater plate with its {rod_b:.1f} mm rod straight up out of "
             f"the bore ({-rod_bot + 2:.1f} mm of lift).",
-            "2. The box keeps its 298 mm deck, the X-LSM150B and the T3 bed (FT-1T3; the cube takes none of them). The "
+            "2. The box keeps its 306 mm deck, the X-LSM150B and the T3 bed (FT-1T3; the cube takes none of them). The "
             "Ø40 set goes across: if it is in, unplug its leads at the gland and lift the well block, the nozzle and "
             "collector, the overflow cup and the hopper out through the door opening.",
             f"3. Stage to the bottom of its stroke (the block is then {gap_bot:g} mm under the gland, {P['gap_top']:g} mm "
