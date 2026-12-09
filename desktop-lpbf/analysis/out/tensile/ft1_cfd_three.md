@@ -18,9 +18,14 @@ Written by `analysis/tensile/ft1_cfd/ft1_three_bars.py` (issue #338, 2026-12-09)
 | FT-1T, two bars, for reference | all blanks | 2.47 (2.24-2.66) | 46 % | 1.75 | 1.44 | 0.056 / 0.077 / 0.0 % |
 | FT-1T, two bars, for reference | blank nearest the nozzle (y -7.5) | 2.57 (2.48-2.66) | 92 % | 1.82 | 1.34 | 0.068 / 0.077 / 0.0 % |
 | FT-1T, two bars, for reference | blank nearest the collector (y +7.5) | 2.36 (2.24-2.48) | 0 % | 1.69 | 1.54 | 0.044 / 0.054 / 0.0 % |
+| FT-1T, two bars, 1.2 x flow, for reference | plate | 2.90 (2.51-3.17) | 100 % | 2.08 | 1.73 | 0.071 / 0.107 / 0.0 % |
+| FT-1T, two bars, 1.2 x flow, for reference | all blanks | 2.91 (2.65-3.14) | 100 % | 2.15 | 1.71 | 0.074 / 0.102 / 0.0 % |
+| FT-1T, two bars, 1.2 x flow, for reference | blank nearest the nozzle (y -7.5) | 3.03 (2.92-3.14) | 100 % | 2.21 | 1.60 | 0.090 / 0.102 / 0.0 % |
+| FT-1T, two bars, 1.2 x flow, for reference | blank nearest the collector (y +7.5) | 2.79 (2.65-2.94) | 100 % | 2.08 | 1.83 | 0.058 / 0.072 / 0.0 % |
 
 | Run | Cells | Pressure drop | Fume caught / escaped / stalled | Caught, by blank (nozzle, middle, collector) |
 |---|---|---|---|---|
 | FT-1T3 | 400459 | 1.6 Pa | 97 % / 0.3 % / 2.6 % | 99 %, 100 %, 99 % |
 | FT-1T3, 1.2 x flow | 400459 | 2.0 Pa | 97 % / 0.3 % / 2.5 % | 99 %, 100 %, 99 % |
 | FT-1T, two bars, for reference | 369004 | 1.5 Pa | 94 % / 0.0 % / 6.2 % | - |
+| FT-1T, two bars, 1.2 x flow, for reference | 369004 | 1.8 Pa | 95 % / 0.0 % / 5.4 % | - |

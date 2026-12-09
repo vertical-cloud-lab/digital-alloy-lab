@@ -26,6 +26,16 @@ Commands (FT_SRC and PY as in ft1_long_plate.py's docstring):
     $PY $W case --geom /tmp/ft1_cfd/geom/ft1t3 --nozzle-lpm 86 --out /tmp/ft1_cfd/ft1t3_q86          # 1.2 x the flow
     bash $D/run_case.sh /tmp/ft1_cfd/ft1t3_q86 copymesh /tmp/ft1_cfd/ft1t3 solve
     $PY $W metrics --out /tmp/ft1_cfd --cases "FT-1T3=/tmp/ft1_cfd/ft1t3=ft1t3" "FT-1T3, 1.2 x flow=/tmp/ft1_cfd/ft1t3_q86=ft1t3_q86"
+FT-1T (two bars) at the same 86 L/min, for a like-for-like comparison, with ft1_long_plate.py (W2) and its own
+post-processing cache:
+    W2=desktop-lpbf/analysis/tensile/ft1_cfd/ft1_long_plate.py
+    $PY $W2 geom --out /tmp/ft1_cfd/geom/ft1b_port120 --port-w 120
+    $PY $W2 case --geom /tmp/ft1_cfd/geom/ft1b_port120 --nozzle-lpm 86 --out /tmp/ft1_cfd/ft1b_port120_q86
+    bash $D/run_case.sh /tmp/ft1_cfd/ft1b_port120_q86 mesh solve                             # 90 s mesh, 543 s solve
+    FT_CFD_SCR=/tmp/ft1_cfd/post_two $PY $W2 metrics --out /tmp/ft1_cfd/two \
+        --cases "FT-1T, 120 mm port, 1.2 x flow=/tmp/ft1_cfd/ft1b_port120_q86=ft1b_port120_q86"
+The repo keeps that run's results.json and speed_3mm_ft1b_port120_q86.png as analysis/out/tensile/ft1_cfd_two_q86.json
+and ft1_cfd_speed_3mm_ft1b_port120_q86.png; report() adds it to results_three.md when the json is there.
 'metrics' writes results_three.json, results_three.md and speed_3mm_<name>.png in --out; the repo keeps them as
 analysis/out/tensile/ft1_cfd_three.json, ft1_cfd_three.md and ft1_cfd_speed_3mm_<name>.png.
 """
@@ -172,7 +182,10 @@ def cmd_metrics(a):
 
 def report(allres):
     """A short markdown table of each run, with FT-1T's even-draw run (ft1_cfd.json's ft1b_port120) for reference."""
-    two = json.loads((HERE.parents[1] / "out" / "tensile" / "ft1_cfd.json").read_text())["runs"].get("ft1b_port120")
+    outdir = HERE.parents[1] / "out" / "tensile"
+    two = json.loads((outdir / "ft1_cfd.json").read_text())["runs"].get("ft1b_port120")
+    q86f = outdir / "ft1_cfd_two_q86.json"       # FT-1T at 86 L/min, run by ft1_long_plate.py for this comparison
+    two86 = json.loads(q86f.read_text())["runs"].get("ft1b_port120_q86") if q86f.exists() else None
     L = ["# FT-1T3: FT-1's cross-flow over a 112 x 51 mm plate with three blanks", "",
          "Written by `analysis/tensile/ft1_cfd/ft1_three_bars.py` (issue #338, 2026-12-09): PR 294's purge case, k-omega SST, "
          "600 iterations, with the plate, well block, nozzle, collector, hopper and their hoses changed in memory (see the "
@@ -184,7 +197,8 @@ def report(allres):
     names = {"rect_112x34": "plate", "bars_both": "all blanks", "bar_y-16": "blank nearest the nozzle (y -16)",
              "bar_y0": "middle blank (y 0)", "bar_y+16": "blank nearest the collector (y +16)",
              "bar_y-7.5": "blank nearest the nozzle (y -7.5)", "bar_y+7.5": "blank nearest the collector (y +7.5)"}
-    rows = [(v.get("label", k), v) for k, v in allres["runs"].items()] + ([("FT-1T, two bars, for reference", two)] if two else [])
+    rows = [(v.get("label", k), v) for k, v in allres["runs"].items()] + ([("FT-1T, two bars, for reference", two)] if two else []) \
+        + ([("FT-1T, two bars, 1.2 x flow, for reference", two86)] if two86 else [])
     for run, r in rows:
         h, b = r["horizontal_speed_m_s"], r.get("bed_shear_Pa", {})
         for k in [k for k in names if k in h]:
