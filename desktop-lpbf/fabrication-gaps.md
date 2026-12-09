@@ -346,8 +346,9 @@ a side for clamps. It re-estimates the cutting from `dfm.json`'s removed volume 
   optics bridge posts and (after turning) the stainless cam parts, and it cuts faster, but it is an open gantry with
   coolant, not a lab-bench machine, and it does not change the full machine's case.
 
-**Cost:** $6,000-7,500 for a Carvera with collets, end mills, a vise and a fixture plate. **Who:** a lab student
-trained on it, with CAM in Fusion or FreeCAD (the lab has the FreeCAD setup from PR 294). **When:** with FT-1's day-0 orders if it
+**Cost:** $6,000-7,500 for a Carvera with collets, end mills, a vise and a fixture plate. **Time:** 7 business days
+to ship and an estimated 1-2 weeks to set up and learn, then the hours in the table. **Who:** a lab student trained on
+it, with CAM in Fusion or FreeCAD (the lab has the FreeCAD setup from PR 294). **When:** with FT-1's day-0 orders if it
 is to make FT-1T3's pieces; otherwise at FT-1T3's first bars, for the bars.
 
 ## 4. Sheet and cut parts
@@ -415,7 +416,8 @@ estimate ("McMaster FKM sheet, not fetched"), and the audit's "part number not c
 1.0 mm sheet is listed, 1/32 in. (0.8 mm) changes the squeeze, so the gland would need re-checking. Molded O-rings stay
 bought (seal-parts.csv).
 
-**Cost:** about $500 for FKM sheet and a punch set; the rest is in the BOMs. **Who:** whoever orders each machine's
+**Cost:** about $500 for FKM sheet and a punch set; the rest is in the BOMs. **Time:** SendCutSend's 5-15 days an
+order; punching the windows' flat gaskets about 1-2 h (estimate). **Who:** whoever orders each machine's
 outside parts. **When:** FT-1's sheet in its first order (the hoppers are FT-1 state); the full machine's with its PO;
 the gaskets before phase 4 (monitoring).
 
@@ -617,8 +619,9 @@ found. It needs a Windows PC with an NVIDIA GPU (at least an RTX 2060 6 GB; RTX 
 | **H7 bores, honed bores, gland widths and depths (±0.05 mm)** | **no** | dial bore gauge (K1), telescoping gauges (K3), micrometers (K2), depth gauge |
 | **Holes under ~3 mm, threads, internal passages** (the rod end's cross-drilling) | **no** | pins, thread gauges, or a borescope |
 
-**Cost:** $0 for the scanner (bought); a PC if the lab has none with an NVIDIA GPU ($0-2,500; byu-vcl#285 costed
-one); scanning spray and markers (under $100). **Time:** 15-60 min a part to scan and 30-60 min to align and compare.
+**Cost:** $0 for the scanner (bought); a PC if the lab has none that meets byu-vcl#285's minimum (Windows, an i7 7th
+gen or Ryzen 7, 16 GB, an NVIDIA 2060 with 6 GB; Wi-Fi 6 or a cable), $0-2,500 (estimate); scanning spray and markers
+(under $100). **Time:** 15-60 min a part to scan and 30-60 min to align and compare.
 **Who:** whoever receives the S1, and FT-1's builder for the used parts. **When:** by hand as each used part arrives
 (FT-1's first week); scans from January.
 
@@ -638,7 +641,7 @@ one); scanning spray and markers (under $100). **Time:** 15-60 min a part to sca
 - Scopes: siglentna.com (SDS2000X HD page and datasheet EN01A-6), rigolna.com (DHO900, DHO4000), tequipment.net (SDS2354X
   HD, DHO924S, DHO4204, Pico 5444D MSO, Pico TA041, Siglent CP4070A, Tektronix 2 Series), keysight.com (DSOX3034G).
   eBay listings from search snippets only (their pages refuse automated reads).
-- Probes and bench: siglentna.com (DPB4080, discontinued; SPD3303X-E), rigolna.com (DP800), fluke.com (376 FC),
+- Probes and bench: siglentna.com (DPB1300; the DPB4080, discontinued; SPD3303X-E), rigolna.com (DP800), fluke.com (376 FC),
   kleintools.com (CL800; CL810 from distributors' snippets); Micsig DP1500 and CP2100A from search snippets.
 - Mills: makera.com (Carvera, Carvera Air product pages), langmuirsystems.com (MR-1).
 - Leak detection: LACO's TITAN rental form (lacotech.com), inficon.com (UL1000 Fab), Pfeiffer's ASM 340 leaflet,
