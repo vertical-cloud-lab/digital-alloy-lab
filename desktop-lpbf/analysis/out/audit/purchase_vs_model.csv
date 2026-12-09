@@ -216,7 +216,7 @@ purchase row,assembly-tooling.csv,C5,1p4.step 3p2.step roller_1p4.step,roller: c
 purchase row,assembly-tooling.csv,C6,analysis/assembly/tooling.py ring_caps,2F-85 pin caps (2 mm wall over the pad + Ø2 x 6 mm steel pin),0,,tool or fixture
 purchase row,assembly-tooling.csv,C7,,Fixture C (run 1 only; run 2 uses the trunnion C13): chamber upside down on four 6 mm strips outside the lid g,0,,tool or fixture
 purchase row,assembly-tooling.csv,C7b,tooling.fixture_P,Fixture P: floor-standing pedestal for the chamber's floor plate (240 x 150 column; plate underside 1000 mm ab,0,,tool or fixture
-purchase row,assembly-tooling.csv,C8,,Fixture B: two 120 x 200 columns under the process base plate (its underside 1000 mm above the floor),0,,tool or fixture
+purchase row,assembly-tooling.csv,C8,,Fixture B: two 120 x 200 columns under the process base plate (its underside 860 mm above the floor since the ,0,,tool or fixture
 purchase row,assembly-tooling.csv,C9,,module nests: stack pedestal Ø44; spigot-face ring Ø130; upright stand on four 10 mm posts at r 48,0,,tool or fixture
 purchase row,assembly-tooling.csv,C10,,three temporary M3 guide pins for stacking the Macor rings and shields,0,,tool or fixture
 purchase row,assembly-tooling.csv,C11,cell2.mir cell2.mir_bodies,tool stand on each MiR's cabinet (as byu-vcl PR 318's finger stand),0,,tool or fixture
@@ -361,7 +361,7 @@ purchase row,electrical-bom.csv,E3-01,CLCR-4-13,"ClearCore I/O and motion contro
 purchase row,electrical-bom.csv,E3-02,DIN-MNT,DIN rail kit for ClearCore,0,C3,
 purchase row,electrical-bom.csv,E3-03,CPM-CABLE-CTRL-MU120,"ClearPath controller cable, 10 ft",0,C3,
 purchase row,electrical-bom.csv,E3-04,CPM-CABLE-PWR-MS120,"ClearPath DC power cable, 10 ft",0,C3,
-purchase row,electrical-bom.csv,E3-05,STP-DRV-4830,"Stepper drive 3 A/phase, 12-48 VDC, step/dir (dosing roller)",0,C3,
+purchase row,electrical-bom.csv,E3-05,G201X,"Stepper drive 0.3-7 A/phase (set by a resistor), 18-80 VDC, step/dir (dosing roller)",0,C3,
 purchase row,electrical-bom.csv,E3-06,P1-540,"Productivity1000 CPU, Ethernet, Modbus TCP",0,C5,stale: line C5's notes retire it
 purchase row,electrical-bom.csv,E3-07,P1-16ND3,16-point 12-24 VDC input module,0,C5,stale: line C5's notes retire it
 purchase row,electrical-bom.csv,E3-08,P1-08TD2,"8-point 12-24 VDC sourcing output module, 1 A/pt",0,C5,stale: line C5's notes retire it
@@ -383,7 +383,7 @@ purchase row,electrical-bom.csv,E3-23,ask IPG,IPG interface cable / mating plug 
 purchase row,electrical-bom.csv,E4-01,D1D20,"DC SSR 20 A, 1-100 VDC load, 3.5-32 VDC control",0,H2,
 purchase row,electrical-bom.csv,E4-02,HS151,"SSR heat sink 1.5 C/W, through the PB1 wall",0,H2,
 purchase row,electrical-bom.csv,E4-03,CWBS12-33-30C03,"Safety contactors K1 (safety controller) and K2 (CN708), 12 A, mirror contacts, 24 VDC",0,H2,
-purchase row,electrical-bom.csv,E4-04,K8DT-TH1CD,Plate < 50 C relay on the edge TC (2nd door channel),0,H2,stock for custom parts
+purchase row,electrical-bom.csv,E4-04,SL4824-RR-D,"Plate < 50 C relay on the edge TC (2nd door channel): 1/16 DIN temperature controller, type K in, alarm relay,",0,H2,stock for custom parts
 purchase row,electrical-bom.csv,E4-05,9GA0824P6G001,Module fan 80 mm 24 VDC with tach (heat.md),0,electrical-bom.csv:E4-05,alternative (qty 0)
 purchase row,electrical-bom.csv,E5-01,HS5L-VC44M-G,"Guard lock, spring lock / power to unlock, 1,400 N, 24 VDC",0,S2,stale: line S2's notes retire it
 purchase row,electrical-bom.csv,E5-02,HS9Z-A51,Straight actuator key for HS5L,0,S2,stale: line S2's notes retire it
@@ -451,8 +451,8 @@ purchase row,optics-bom.csv,O5c,CM1-DCH/M CM1-DCH/M class,"30 mm cage cubes for 
 purchase row,optics-bom.csv,O5d,BTC30,"Beam trap on the DMSP1000 cube's far (-y) port, 30 mm cage, 5 W CW (0.3-0.6 W of the forward beam leaks throug",0,T2,
 purchase row,optics-bom.csv,O8,"S4LFT-series S4LFT-series, f ~ 160 mm",Alternative: industrial fused-silica f-theta qualified for >= 500 W CW (Sill S4LFT class),0,L6,alternative (qty 0)
 purchase row,optics-bom.csv,O9,FTHW75-1064,Spare protective window for the f-theta (Ø75 x 2 mm),0,L6,
-purchase row,optics-bom.csv,O11,29-606,"Chamber window, fused silica (Corning 7980), Ø100 x 5 mm, λ/10, NIR II broadband coat (Rabs <= 1.0 % at 800-15",0,L7,stale: line L7's notes retire it
-purchase row,optics-bom.csv,O12b,"/ PW02FYZ50X2 0-6kW Cloudray HC PW02FS50X2 PW02FYZ50X2 Raytools, '0-6kW'","Trial consumable: fibre-laser protective windows, JGS1 fused silica, Ø50 x 2 mm",0,A2,
+purchase row,optics-bom.csv,O11,29-631,"Chamber window, fused silica (Corning 7980), Ø100 x 8 mm, 1λ, YAG-BBAR coat (Rabs <= 0.25 % at 532 and 1064 nm",0,L7,stale: line L7's notes retire it
+purchase row,optics-bom.csv,O12b,"/ PW02FYZ50X2 0-6kW Cloudray HC PW02FS50X2 PW02FYZ50X2 Raytools, '0-6kW'","Trial consumable: fibre-laser protective windows, JGS1 fused silica, Ø50 x 2 mm",0,A2,alternative (qty 0)
 purchase row,optics-bom.csv,O12c,15-808,"Upgrade: sapphire cover slide (C-axis, AR 1000-1100 nm), tenfold smaller thermal lens",0,A2,alternative (qty 0)
 purchase row,optics-bom.csv,O12d,29-621,"Cover slides for B3 builds, fused silica, Ø100 x 2 mm, λ/4, NIR II coat (Rabs <= 1.0 % at 800-1550 nm), 90 mm ",0,A2,
 purchase row,optics-bom.csv,O13,"custom 6061, black anodized","Field-stop inserts, one per module (S25 / M50 and M50C / L75 / B3's 80 x 37 slot), sized from the measured chi",0,F5,

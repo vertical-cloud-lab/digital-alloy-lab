@@ -101,7 +101,7 @@ switch at the front of PB1: Socomec SIRCO M Compact 22013003 (UL 98, 100 kA SCCR
 there with its handle: no intersection, 16 mm from the rack's side panel and 53 mm from the tray rim
 ([`enclosures.md`](analysis/out/electrical/enclosures.md)); checked against the rack, rim, duct and operator panel only, not the full model). It holds the
 disconnect, the branch breakers, the laser, pump and blower contactors, the UPS-backed DC supplies, the heater supply, SSR,
-contactors K1 and K2, the CN708 on the door and the K8DT. The DC supplies sit here, not in the drawer, because their losses
+contactors K1 and K2, the CN708 on the door and the SOLO SL4824. The DC supplies sit here, not in the drawer, because their losses
 (up to ~60 W) would overheat the drawer. A 27 CFM filter fan (Fandis FF12D24UN, $95) holds PB1 ~5 K above ambient.
 
 | Branch | Breaker (UL 489 DIN) | Switched by | Load | Wire |
@@ -157,7 +157,7 @@ supplement SB table for the DC supplies.
 
 | Place | What | Why there |
 |---|---|---|
-| **PB1** (tray, left of the rack) | Q0, Q1-Q4, KM0-KM2, K1, K2, SSR on a through-wall heat sink, CN708 (door), K8DT, LRS-350-24, SDR-240-24, SDR-240-48, HDR-100-24, PE bar | next to the largest loads (laser, UPS); heat and mains out of the control drawer; away from the filter on the right |
+| **PB1** (tray, left of the rack) | Q0, Q1-Q4, KM0-KM2, K1, K2, SSR on a through-wall heat sink, CN708 (door), SOLO SL4824, LRS-350-24, SDR-240-24, SDR-240-48, HDR-100-24, PE bar | next to the largest loads (laser, UPS); heat and mains out of the control drawer; away from the filter on the right |
 | **4U drawer** (rack, top) | XS26-2 + XS16si + XS2so, Productivity1000 (CPU + 8 modules), ClearCore, stepper drive, K3A/K3B, K4/K5, Ethernet switch, CBMC E4, 40 terminal blocks, 80 mm fan | low-voltage control only: ~46 W |
 | **PB2** (process module, guard frame near the lid) | Raspberry Pi 5, PN532 NFC, NAU7802, Omron E3NX fibre amplifier, M12 junction | CSI, I2C and SPI need ≤ 0.5 m to the camera, antenna and load cell |
 | **Gas module** | pump, blower, argon valves, pneumatic manifold, O₂ and dew-point box | as drawn |
@@ -182,12 +182,12 @@ The full list is [`electrical-io.csv`](electrical-io.csv); the channel count is 
 **Devices the model does not draw** (37 rows, the main ones): the safety shutter's two position switches (L4 has no product
 yet), home and over-travel sensors for the recoater and Z, the door actuator's and latch cylinders' auto switches, the drawbar
 release cylinder and its switch, the air pressure switch and dump valve, the heater supply, SSR and contactors, the CN708 and
-K8DT, the module fan (heat.md), the chamber-wall and filter-cake thermocouples, the differential pressure transmitter, the
+SOLO SL4824, the module fan (heat.md), the chamber-wall and filter-cake thermocouples, the differential pressure transmitter, the
 chamber-at-ambient pressure switch, a Pirani gauge (and a KF16 port for it), the argon shutoff at the dock, the exhaust flow
 switch, two E-stops, the guard-position sensor, the stack light and HOT lamp, PB1, PB2 and the Pi.
 
 **Devices with no bom.csv line** (20 rows): the axis home and over-travel sensors, the door actuator's auto switches, the
-drawbar cylinder and its switch, the air pressure switch and dump valve, the contactors K1-K5, the K8DT, the wall and cake
+drawbar cylinder and its switch, the air pressure switch and dump valve, the contactors K1-K5, the SOLO SL4824, the wall and cake
 thermocouples, the chamber-at-ambient switch, the guard-position sensor, the HOT lamp, the Ethernet switch and the cabinet fans.
 They are in [`electrical-bom.csv`](electrical-bom.csv). Since this note started, other work added bom.csv lines for the UPS (D2),
 the dock (D1), the pneumatics (A3), the module fan (H3) and a Pirani gauge (G7); electrical-bom.csv keeps its own picks for
@@ -199,12 +199,12 @@ those as qty-0 alternatives so nothing is counted twice.
 |---|---|---|---|---|
 | Scan and laser timing | **SCANLAB RTC6 Ethernet board** (in the 2U PC or beside it), basiCube 20 ordered in its **SL2-100** version | quote | laser on/off delays (1/64 µs steps) and skywriting in hardware, two 12-bit 0-10 V outputs, 16- and 8-bit digital I/O, a 15-pin D-sub laser connector; SCANLAB's Linux library (Debian, amd64) covers only the Ethernet board, so Linux means the Ethernet board, driven from Python through ctypes (no Python binding is supplied); the RTC6 speaks SL2-100 and needs an optional converter for XY2-100 heads; used by the IFSW research platform (Edison r5) and GE's M2-Open (RTC5) | Novanta ScanMaster Controller and JCZ DLC2-M4 ($1,785, EZCAD3 SDK, BOM C1) talk XY2-100 directly; Mesa 7I96S + LinuxCNC xy2mod ($149, needs a custom bitfile, Mesa forum); OPAL on a Teensy 4.0: "PRE ALPHA ... DO NOT USE THIS WITH OTHER LASERS THAN LASERPOINTERS" (README) |
 | Motion | **Teknic ClearCore CLCR-4-13** + DIN-MNT | $105 + $21 | four step/dir axes made for ClearPath (HLFB read-back), 13 I/O, Ethernet, C++ SDK; 127 × 89 × 25 mm | Klipper on the Pi (BOM C3), Duet 3 |
-| Stepper drive (dosing roller) | AutomationDirect SureStep STP-DRV-4830 (3 A/phase, 12-48 VDC) | $99 | step/dir from ClearCore M-2, 24 V; the STP-DRV-4035 is discontinued | – |
+| Stepper drive (dosing roller) | Geckodrive G201X (0.3–7 A/phase set by a resistor, up to 80 VDC; made in the USA). D8 (2026-12-09, [D8](decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3): it replaces the SureStep STP-DRV-4830 ($99), made in China or Vietnam | $117 | step/dir from ClearCore M-2, 24 V; bolts to a plate (its heat sink), not to DIN rail | – |
 | Process I/O and heater PI | **AutomationDirect Productivity1000**: P1-540 CPU + 2 × P1-16ND3 + 4 × P1-08TD2 + P1-04THM + P1-08ADL-1 + P1-04ADL-2 + P1-04DAL-2 | $237 + modules ≈ $1,000 | 24 V industrial I/O, a 4-channel 16-bit thermocouple module, 4-20 mA in, PID with time-proportioned outputs, Ethernet with Modbus TCP for the Python supervisor, 17-21 mm modules | CLICK PLUS C2-03CPU-2 ($277) + C0-04THM ($217); Arduino Opta and Pi HATs have no thermocouple module and aren't industrial I/O |
 | Safety | **Banner XS26-2 + XS16si + XS2so**, with four WEG CWBS9-33-30C03 contactors (K3A, K3B, K4, K5; mirror contacts, $108 each) | $1,093.01 + $464 + $370 | 42 safety inputs and 8 safety outputs (0.5-0.75 A) with test pulses and EDM; the logic in §4 needs 31 inputs and 6 outputs | SC26-2 ($904.01) has 26 inputs and is not expandable; Pilz PNOZ m B0 ($871.91, 20 inputs, 4 outputs at 2 A); the G9SE-201 in S1 has too few inputs (safety.md) |
 | Heater switching | DC SSR Crydom D1D20 (20 A, 100 mΩ max) on an HS151 heat sink; K1 and K2 WEG CWBS12-33-30C03 safety contactors (mirror contacts, $120 each) | $93.36 + $49.32 + $240 | 10.4 A at up to 10.8 W; the D1D12 in H2 is a 12 A part | Crydom DRA1-CMXE100D10 DIN module ($107.20, 10 A: too close) |
 | Independent limit | DwyerOmega CN708, latching, on the limit TC → K2 | $204.60 (H2) | own sensor, own relay, manual reset | – |
-| Plate < 50 °C for the door | Omron K8DT-TH1CD on the edge TC | $240.25 | second, independent channel (with the PLC) for the guard unlock; it latches alarms by default (set it non-latching) and listed a 19-week lead time | the 67F bimetal of modules.md; SOLO SL4848-RR-D ($143, panel mount) |
+| Plate < 50 °C for the door | AutomationDirect SOLO SL4824-RR-D (1/32 DIN, 24 VDC, two relays; made in India) on the edge TC, in PB1's door. D8 (2026-12-09, [D8](decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3): it replaces the Omron K8DT-TH1CD ($240.25), made in China. Confirm on its manual the type K input and output 2 as an alarm | $128.00 | second, independent channel (with the PLC) for the guard unlock; set its alarm non-latching (the K8DT latched by default and listed a 19-week lead time; the SOLO is in stock) | the 67F bimetal of modules.md; SOLO SL4848-RR-D ($143, 1/16 DIN) |
 | Supervisor | Raspberry Pi 5 in PB2 | BOM C2 | recipe, state machine, logging, REST API; camera, NFC and load cell next to it | the scan PC (then the camera needs USB or GigE) |
 
 ## 4. Safety and interlock logic
@@ -216,7 +216,7 @@ The safety controller owns every final element; the PLC, the Pi and the RTC6 onl
 | Hazard | Function | Final elements | Inputs that must all hold |
 |---|---|---|---|
 | Class 4 beam | laser interlock closed (emission possible) | **K4 + K5** in the laser's two-channel interlock loop (dry contacts, Cat 3 PL d, 500 ms in the 2012 YLR guide) **and the shutter** (power to open, spring closed, through K4 + K5 contacts) | 3 E-stops, guard closed, guard locked, key, room and Shuttle O₂ ≥ 19.5 %, limit healthy, robot at Safe Home, tray docked, PLC permissive (chamber O₂ < set point, pressure in window, module and cover slide present, galvo ready), manual reset, no latched fault |
-| Opening the guard | unlock | spring-lock guard lock (power to unlock) | laser loop open, shutter closed on both switches, plate < 50 °C (K8DT and PLC), chamber at ambient (pressure switch) |
+| Opening the guard | unlock | spring-lock guard lock (power to unlock) | laser loop open, shutter closed on both switches, plate < 50 °C (SOLO SL4824 and PLC), chamber at ambient (pressure switch) |
 | Moving parts | 48 V servo bus | **K3A + K3B** in series | E-stops, guard closed and locked |
 | Hot plate | heater power | **K1** (safety controller) **+ K2** (CN708, hard-wired) + the SSR | E-stops, limit healthy, room O₂, PLC permissive (O₂ under argon) |
 | Argon | supply valve | 24 V through **both O₂-monitor relays and the exhaust flow switch** in series, no controller | room and Shuttle O₂ ≥ 19.5 %, exhaust proven |
@@ -259,7 +259,7 @@ permissive, so the mirrors are under control before emission and emission stops 
 | Heater switching | D1D20 + HS151, two WEG CWBS12 contactors | $383 | never |
 | Feedthrough wiring | the feedthroughs' own plugs; SMPW-K type K connectors; M12 L-coded cordsets ($51.72 + $65.36, H1) | – | never |
 | Sensor breakouts on the lid | Pi 5 + Adafruit PN532 ($39.95) + SparkFun NAU7802 ($5.95) with Qwiic cables in PB2 | ~$50 | optional: a Pi HAT with the NFC chip, the load-cell ADC, 24 V → 5 V and M12 jacks would be tidier; ~$60-80 at JLCPCB with assembly; not needed |
-| Laser and RTC6 connectors | AutomationDirect ZL-RTB-DB15 ($48.50) + ZL-DB15-CBL-2 ($16.50); the IPG side is a 24-pin connector in the 2012 guide, a round 25-pin plug in one manual and a 25-pin D-sub in RAYLASE's diagram: check the U3 before buying a breakout | ~$65 | never |
+| Laser and RTC6 connectors | AutomationDirect ZL-RTB-DB15 ($48.50, made in Taiwan) + ZL-DB15-CBL-2 ($16.50, made in China: a passive cable, kept until Sterling says the rule covers it; a Phoenix Contact 2302078 is made in Germany, [D8](decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3); the IPG side is a 24-pin connector in the 2012 guide, a round 25-pin plug in one manual and a 25-pin D-sub in RAYLASE's diagram: check the U3 before buying a breakout | ~$65 | never |
 | Dock | Harting Han-Modular modules | ~$100 | never |
 
 **If the RTC6 is dropped:** DTU's open PBF controller (Teensy 3.6 with XY2-100 drivers, a 10-bit 0-10 V DAC, a 24 V PWM

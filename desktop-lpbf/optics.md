@@ -535,7 +535,7 @@ the shutter ($1,500–2,000) is an estimate; everything else is a fetched price 
 | L4 | Safety shutter + dump | industrial ≥ 500 W shutter (quote; nmLaser LST800 is only 300 W); LB2L dump for commissioning; the T1 head is the permanent dump | 1 | 507.50 | 2,000 | fetched + estimate | thorlabs.com/beam-blocks-and-traps?pn=BT610 (2026-11-22T05:48Z) |
 | L6 | f-theta | **f = 160 mm**, Thorlabs FTH160-1064 + 2 spare FTHW75-1064 windows (high: an industrial fused-silica lens) | 1 | 1,255.84 | 2,500 | fetched | thorlabs.com/f-theta-scan-lenses (2026-11-22T05:36Z) |
 | L7 | Chamber window | Edmund 38-990, Ø50.8 × 9.53 mm fused silica, 1064 V-coat (Ø3 in. if k < 0.55) | 1 | 295 | 295 | fetched | edmundoptics.com/p/…/39556/ (2026-11-22T05:53Z) |
-| A2 | Cover slides (part of A2) | 12 × Edmund 36-299 (Ø50 × 2 mm, 1064 V-coat) instead of 6 × uncoated 25-250; 10 × Cloudray Ø50 × 2 mm to trial | 12 + 10 | 1,356 | 1,612 | fetched | edmundoptics.com/p/…/33156/ (05:48Z); cloudraylaser.com (05:46Z) |
+| A2 | Cover slides (part of A2) | 12 × Edmund 36-299 (Ø50 × 2 mm, 1064 V-coat) instead of 6 × uncoated 25-250; 10 × Cloudray Ø50 × 2 mm to trial (dropped in D8, 2026-12-09: likely PRC-made, [D8](decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3) | 12 + 10 | 1,356 | 1,612 | fetched | edmundoptics.com/p/…/33156/ (05:48Z); cloudraylaser.com (05:46Z) |
 | T1 | Laser power sensor | Gentec-EO UP55G-600F-HD-D0 (600 W, fan) + U-LINK | 1 | 3,849 | 3,849 | fetched | gentec-eo.com (05:58Z, 05:51Z) |
 | T2 | Melt-pool photodiode | PDA36A2 + DMSP1000 dichroic + NF1064-44 + FESH1000 + lens and mounts | 1 | 1,686.58 | 1,836.58 | fetched + estimate | thorlabs.com (05:43–05:44Z) |
 | M6 | Layer camera + lighting | Pi HQ ($55) + 12 mm C-mount lens + FESH0950 filter + 2.2° wedge + second LED bar | 1 | 284.26 | 394.26 | fetched + estimate | adafruit.com (05:45Z); thorlabs.com (05:44Z) |
@@ -678,7 +678,7 @@ The search (optics-bom O2, O2b) found no catalogued collimator that is QBH, rate
 |---|---|---|---|---|
 | IPG standard range (web page and DirectIndustry catalogue) | ≥ 50 mm (D25: 50/60/70/85 mm) | ≥ 6.5 mm | ≤ 37 µm | too long |
 | Coherent / Optoskand collimating units | 50–250 mm | ≥ 6.5 mm | | too long |
-| Wavelength Opto-Electronic COL-1070-D25-F30 (QBH) | 30 mm | 3.9–4.5 mm | 51–61 µm | f too long; the same page also says "50–250 mm", and its single-mode rating is unconfirmed |
+| Wavelength Opto-Electronic COL-1070-D25-F30 (QBH) | 30 mm | 3.9–4.5 mm | 51–61 µm | f too long; the same page also says "50–250 mm", and its single-mode rating is unconfirmed; D8 (2026-12-09): likely PRC-made (Nanjing Wavelength's brand), so not an option ([D8](decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3) |
 | Sill S1ADX0220-328 | 20 mm | 2.6–3.0 mm | ~86 µm | an unhoused asphere, not a collimator |
 | OZ Optics FLPC | – | ~0.5 mm | – | pigtailed, no QBH |
 

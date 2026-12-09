@@ -1,4 +1,4 @@
-# What the machine costs with used parts, and with cheaper same-spec parts (recomputed 2026-12-05; totals again on 2026-12-06 and three times on 2026-12-09)
+# What the machine costs with used parts, and with cheaper same-spec parts (recomputed 2026-12-05; totals again on 2026-12-06 and four times on 2026-12-09)
 
 For [issue #260](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260) and PR 266. Sterling asked what the
 machine costs if we buy used parts, and if we swap McMaster and similar catalogue parts for cheaper, not
@@ -7,22 +7,24 @@ $39,440–112,978. On 2026-12-05 it was recomputed on today's 66-line BOM, after
 (17:50 to 18:45 UTC; eBay through a lab Pi on the BYU network). On 2026-12-06 the totals were recomputed on the 67-line BOM that
 the powder recovery work left ([`powder-recovery.md`](powder-recovery.md)), and on 2026-12-09 on the 68-line BOM that Sterling's answers
 to [`decisions.md`](decisions.md) left, again later that day after Sterling ruled out PRC-made lasers, and once more on the 71-line BOM that the tensile-bar modules
-left (decision 4); no listing was read again on any of those days. Nothing was bought
+left (decision 4), and last after D8 (no PRC-made optics or control electronics; the Ø100 x 8 mm window); no listing was read again on any of those days. Nothing was bought
 and no seller was contacted.
 
-**BOM total today (2026-12-09): $117,629 – $197,013** (after decision 4, the tensile-bar modules B3 and the M50C, built into the model and checked on 2026-12-09: +$9,490 at the low end and +$17,813 at the high end, on lines with no used or cheaper option listed here; [`README.md`](README.md) §6 lists each change. [`bom.csv`](bom.csv), 71 lines, four of them options at qty 0 outside the total: T5 and, since 2026-12-09, P3, the robotic powder station, P4, the powder lot checks of [`powder-spec.md`](powder-spec.md) §8, which are the lab's, and T6, the closed-loop control hardware of [`monitoring/closed-loop.md`](monitoring/closed-loop.md) §3 (decision 14). **Sterling ruled out PRC-made lasers, new or used, on 2026-12-09** ([`decisions.md`](decisions.md) item 3), so L1's low end, a Raycus or MAX unit at $3,300, is now IPG's quote, $23,000, like its high end: +$19,700 at the low end, for $108,138 – $179,200 in 70 lines. Earlier that day it was $88,438 – $179,200. It was $88,256 – $177,860 in 67 lines on 2026-12-06: Sterling's answers to [`decisions.md`](decisions.md) added $182 at the low end and $1,340 at the high end, all on lines with no used or cheaper option listed here: the layer light drawn as one white LED behind the back-wall window in place of a $513 bar (T4, −$263 / +$287), the in-chamber LED bar and its feedthrough gone (M6 −$20–60, E5 −$108 at the high end), the upper slot's throttling valve with face-seal ends (G4 +$150–450) the regenerated fastener list (FX +$11) and the machining hours re-run on today's model (X1 +$304–760). On 2026-12-05 it was $87,370 – $174,707 in 66 lines; the overflow bin on its cam shafts, two brush cartridges and the powder transfer kit added $886–3,153). The low end takes the cheapest
+**BOM total today (2026-12-09, after D8): $123,249 – $195,601.** D8 ruled out PRC-made optics and control electronics ([`decisions.md`](decisions.md) item 3) and thickened the chamber window: +$5,621 at the low end and −$1,412 at the high end, almost all of it L5's low end, which is now the Thorlabs QS20XY-Y1 with its supply ($6,494) in place of a Sino-Galvo marking head ($419); the window (−$270), the dropped trial protective windows and the B3 slides' US price (A2, −$90 / −$1,030), the US-made stepper drive (C3, +$18) and the SOLO relay in place of the Omron K8DT (H2, −$112) are the rest. Before D8 it was **$117,629 – $197,013** (after decision 4, the tensile-bar modules B3 and the M50C, built into the model and checked on 2026-12-09: +$9,490 at the low end and +$17,813 at the high end, on lines with no used or cheaper option listed here; [`README.md`](README.md) §6 lists each change. [`bom.csv`](bom.csv), 71 lines, four of them options at qty 0 outside the total: T5 and, since 2026-12-09, P3, the robotic powder station, P4, the powder lot checks of [`powder-spec.md`](powder-spec.md) §8, which are the lab's, and T6, the closed-loop control hardware of [`monitoring/closed-loop.md`](monitoring/closed-loop.md) §3 (decision 14). **Sterling ruled out PRC-made lasers, new or used, on 2026-12-09** ([`decisions.md`](decisions.md) item 3), so L1's low end, a Raycus or MAX unit at $3,300, is now IPG's quote, $23,000, like its high end: +$19,700 at the low end, for $108,138 – $179,200 in 70 lines. Earlier that day it was $88,438 – $179,200. It was $88,256 – $177,860 in 67 lines on 2026-12-06: Sterling's answers to [`decisions.md`](decisions.md) added $182 at the low end and $1,340 at the high end, all on lines with no used or cheaper option listed here: the layer light drawn as one white LED behind the back-wall window in place of a $513 bar (T4, −$263 / +$287), the in-chamber LED bar and its feedthrough gone (M6 −$20–60, E5 −$108 at the high end), the upper slot's throttling valve with face-seal ends (G4 +$150–450) the regenerated fastener list (FX +$11) and the machining hours re-run on today's model (X1 +$304–760). On 2026-12-05 it was $87,370 – $174,707 in 66 lines; the overflow bin on its cam shafts, two brush cartridges and the powder transfer kit added $886–3,153). The low end takes the cheapest
 listed option on every line and the high end the premium one. [`cost/cost_scenarios.py`](cost/cost_scenarios.py)
 recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/used-options.csv) (39 listings) and
 [`cost/cheaper-equivalents.csv`](cost/cheaper-equivalents.csv) (128 rows).
 
 ## Short answer
 
-- **At the design's spec, the machine is $135.2k all new and $91.6k–97.3k with used majors.** The difference, $38–44k,
+- **At the design's spec, the machine is $134.7k all new and $91.2k–96.9k with used majors.** The difference, $38–44k,
   is almost all the CW optics chain (laser, collimator, scan head, lens, scan card): $42.3k new and $5.8k–11.5k used.
-  With cheaper catalog parts as well it is $88.3k–94.0k.
-- **Across the BOM's whole range, used parts take $117,629–197,013 to $89,202–152,868.** Cheaper same-spec catalog
-  parts take it to $114,130–191,459. Both together: **$85,904–147,515**. Only the all-new and cheaper-parts low ends
-  moved when the PRC laser left L1 (decision 3): the used scenarios already took the used IPG there.
+  With cheaper catalog parts as well it is $87.9k–93.6k.
+- **Across the BOM's whole range, used parts take $123,249–195,601 to $89,729–151,456.** Cheaper same-spec catalog
+  parts take it to $119,750–190,046. Both together: **$86,431–146,102**. Only the all-new and cheaper-parts low ends
+  moved when the PRC laser left L1 (decision 3): the used scenarios already took the used IPG there. The same holds for
+  L5 in D8: the used hurrySCAN 25 ($1,400) was already the used scenarios' head, so they rose only by its $981 over the
+  Sino-Galvo head.
 - **All 13 used picks are still listed after 16 days.** Seven of the 63 listings changed price, all of them down, three
   of them picks: the dry scroll pump ($1,149.99 to $1,000), a lens ($599.99 to $539.99) and a dew-point transmitter
   ($1,100 to $800). One listing sold, one is out of stock, two pages are gone and one would not load; none of those is
@@ -33,9 +35,9 @@ recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/use
   now draws f = 160 mm; and the scan card has to match the scan head's interface (SL2-100 or XY2-100).
 - **The used saving at the high end barely moved while the BOM's high end grew by $84k:** $41.1k on 11-20, $44.1k today. The lines
   added since (electrical, machining, zero-point clamps, the tray dock, the monitoring hardware, the tensile-bar
-  modules) have no used option here. At the low end it is $28.4k: it grew from $2.8k on 11-20 to $8.7k, because the BOM's low end named at-spec
-  parts on four lines that have used listings (pump, dew point, power sensor, lens), and by $19.7k more when the PRC
-  laser left L1's low end on 2026-12-09.
+  modules) have no used option here. At the low end it is $33.5k: it grew from $2.8k on 11-20 to $8.7k, because the BOM's low end named at-spec
+  parts on four lines that have used listings (pump, dew point, power sensor, lens), by $19.7k more when the PRC
+  laser left L1's low end on 2026-12-09, and by $5.1k more when D8 took the Sino-Galvo head out of L5's.
 - **Cheaper same-spec catalogue parts save $3.5k at the low end and $5.6k at the high end,** down from $5.3k and
   $7.7k. 27 of the swaps counted on 11-20 no longer apply, because the BOM has since replaced the part they stood in
   for (§2).
@@ -43,22 +45,22 @@ recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/use
 
 | Scenario | Low (USD) | High (USD) | vs baseline low | vs baseline high |
 |---|---:|---:|---:|---:|
-| Baseline, all new (bom.csv) | 117,629 | 197,013 | +0 | +0 |
-| Used majors | 89,202 | 152,868 | -28,427 | -44,145 |
-| Cheaper same-spec equivalents | 114,130 | 191,459 | -3,499 | -5,555 |
-| Both (used majors + cheaper equivalents) | 85,904 | 147,515 | -31,725 | -49,499 |
+| Baseline, all new (bom.csv) | 123,249 | 195,601 | +0 | +0 |
+| Used majors | 89,729 | 151,456 | -33,520 | -44,145 |
+| Cheaper same-spec equivalents | 119,750 | 190,046 | -3,499 | -5,555 |
+| Both (used majors + cheaper equivalents) | 86,431 | 146,102 | -36,818 | -49,499 |
 
 How the script combines them: each row of the two CSVs names the BOM component it replaces and what that component
 adds to the line's low and high totals. For each component and each end, the scenario takes the cheaper of the BOM's
-option and the alternative. So a scenario's low end still holds the BOM's under-spec low options (a $419 marking head,
-the $60 open-source scan controller). The like-for-like comparison is the at-spec table:
+option and the alternative. So a scenario's low end still holds the BOM's under-spec low options (an analog Thorlabs head
+with no CW rating since D8, where a $419 marking head was; the $60 open-source scan controller). The like-for-like comparison is the at-spec table:
 
 | Build (CW chain at spec, cheapest listed option on every other line) | CW chain (USD) | Machine total (USD) |
 |---|---:|---:|
-| All new (IPG quote, SCANLAB placeholders) | 42,321 | 135,150 |
-| All new chain + cheaper equivalents elsewhere | 42,321 | 131,651 |
-| Used CW chain + other used majors | 5,830–11,495 | 91,644–97,309 |
-| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 88,346–94,011 |
+| All new (IPG quote, SCANLAB placeholders) | 42,321 | 134,695 |
+| All new chain + cheaper equivalents elsewhere | 42,321 | 131,196 |
+| Used CW chain + other used majors | 5,830–11,495 | 91,190–96,855 |
+| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 87,891–93,557 |
 
 | CW chain line | New at spec (as drawn) | Used low pick | Used high pick |
 |---|---:|---:|---:|
@@ -129,7 +131,8 @@ counts a pick whose status is not `listed`. Seller names are left out. These are
   - a SCANLAB hurrySCAN 25 sold with a Sill 1064 nm f = 163 mm f-theta lens, $1,500: one purchase for L5 and L6, at
     nearly the focal length the model draws;
   - a used intelliSCAN III 20 at $999 with free returns, from the seller of the $1,500 open-box one;
-  - RTC5 cards in the older PCI format (not PCIe) at $570–633 delivered, from Singapore and China;
+  - RTC5 cards in the older PCI format (not PCIe) at $570–633 delivered, from Singapore and China (D8: not to be bought:
+    RTC cards shipped from China or Hong Kong are where the clones are, and a PRC-made card is ruled out, decisions.md item 3);
   - a 2020 IPG "YLM-100-AC 450W single-mode CW" at $3,999.99 with free returns. YLM-100 is a 100 W model name, so ask
     IPG with the serial before considering it;
   - trace-O₂ analyzers at $335–400, and replacement RV3 and IDP-3 pump listings.
@@ -142,7 +145,7 @@ Prices include shipping and the estimated extras in `used-options.csv`.
 |---|---|---|---|---|---|
 | L1 laser | $3,300–23,000 | IPG YLR-400-SM-EOS (M6860), $2,099.99 + ~$400 freight (estimate) | IPG YLR-500-AC, $4,999.90 + $1,953 shipping, Korea | low: 30 days, seller pays; high: none | low: sensible with checks; high: risky |
 | L3 collimator | $0–790 | $0 if the laser keeps its output optics | IPG P30-001277, $495 | 30 days, buyer pays | check beam diameter and connector |
-| L5 scan head | $419–12,000 | SCANLAB hurrySCAN 25 (1,500 W at 1064 nm), $1,200 + ~$200 shipping and DC supply (estimates) | SCANLAB intelliSCAN III 20 (1080 nm), new open box, $1,527.71 + ~$150 supply (estimate) | low: dealer's 30-day warranty; high: 30 days, seller pays | sensible with checks |
+| L5 scan head | $6,494–12,000 (since D8; was $419) | SCANLAB hurrySCAN 25 (1,500 W at 1064 nm), $1,200 + ~$200 shipping and DC supply (estimates) | SCANLAB intelliSCAN III 20 (1080 nm), new open box, $1,527.71 + ~$150 supply (estimate) | low: dealer's 30-day warranty; high: 30 days, seller pays | sensible with checks |
 | L6 lens | $1,256–2,500 | LINOS F-Theta-Ronar f = 254 mm, $99.99 | the same lens from another seller, $539.99 | low: free returns; high: 30 days, seller pays | marking lens, no CW rating, and not the drawn focal length (§1.3) |
 | C1 scan card | $125–6,065 | (the $60 OPAL controller stays) | SCANLAB RTC5 PCIe, $1,520.55 | 30 days, buyer pays | sensible with checks (§1.3) |
 | G2 pump | $5,470–7,469 | Agilent IDP-3 dry scroll, $1,134.59, for the new scroll at either end | the same | none | sensible with checks: hours and tip seals unknown |
@@ -315,7 +318,8 @@ time of every slow part, new and used, with the page each was read from. Its sho
 - **Bought new, the laser sets the schedule:** 12–15 weeks until it arrives (IPG's 10–12 weeks plus BYU's purchase order
   and freight), and the machine is assembled at about 13–16 weeks.
 - **Two cheap switches would be slower than the laser as chosen in `bom.csv`:** S2's IDEC HS6B-12B05 (27 weeks) and
-  H2's Omron K8DT (19 weeks). Swap both for stocked parts before ordering.
+  H2's Omron K8DT (19 weeks). Swap both for stocked parts before ordering. D8 (2026-12-09) swapped the K8DT, which is
+  made in China, for an AutomationDirect SOLO SL4824-RR-D (made in India, in stock); S2's switch is still to swap.
 - **Bought used, the purchases take 1–4 weeks and fabrication sets the schedule:** assembled at about 10–11.5 weeks,
   2.5–4.5 weeks sooner. The used laser is about $2.5k with freight, under BYU's $3,500 purchase-order line.
 
@@ -326,8 +330,8 @@ Its dollar tables are on the 64-line BOM of 11-25 ($76,339–161,155); this note
 | # | Suggestion | Today |
 |---|---|---|
 | 1 | L1: add the used IPG route as an alternative; make $2,500 the low end | not made. It is decision 2 in [`decisions.md`](decisions.md) |
-| 2 | L5: the $419 low end is under spec; use a used SCANLAB head ($1,400–1,700) | not made |
-| 3 | C1: add the used RTC5 PCIe as an alternative | not made; see §1.3 on the interface first |
+| 2 | L5: the $419 low end is under spec; use a used SCANLAB head ($1,400–1,700) | the $419 head is gone (D8: PRC-made, decisions.md item 3); the BOM stays new parts, so the low end is the Thorlabs head and the used heads are here |
+| 3 | C1: add the used RTC5 PCIe as an alternative | made in D8 (2026-12-09), with the JCZ card gone; see §1.3 on the interface first |
 | 4 | G2: a lab two-stage pump at the low end | overtaken: G2 is a dry scroll at both ends since 11-22 ($3,979–5,978 new, $1,135 used) |
 | 5 | G7: live prices for the Pirani; Lesker hoses; a Dwyer 628 | the Pirani is a real part ($455). The hoses ($825) and the transmitter ($201) are still open |
 | 6 | G6 and G9: raise the lows or name a used unit | G9 done (Vaisala DMT143). G6 is unchanged: its $1,271 low end may be a percent-level sensor |

@@ -49,7 +49,7 @@ add("O2d", "beam delivery", "Option: as O2c with the Sill S6EXK0015-328 1.5x (sh
     "fetched ($1,115 at 1-4)", "https://www.edmundoptics.com/search/?criteria=70-164", "2026-11-25T01:20Z", "L3", "option", "not drawn",
     "1030-1090 nm, fused silica, 44.7 mm long (it would push the collimator's strain relief 12 mm through the guard's wall as drawn), Ø44 housing, entrance aperture 12 mm, M30x1; 5.0 J/cm2 (1 ns) only: ask Sill for a CW rating. Edmund Vega 12-875 1.5x is $385 (85.8 mm, apertures 8 / 23 mm, pulsed rating only)")
 add("O2e", "beam delivery", "Option: QBH collimator f = 30 mm -> D 4.2 mm, 57 um at f = 160 mm (laser ordered with its QBH-compatible end)", "COL-1070-D25-F30",
-    "Wavelength Opto-Electronic", 0, "", "", "quote (quote form only)", "https://wavelength-oe.com/laser-collimators/", "2026-11-25T00:45Z", "L3", "option", "not drawn",
+    "Wavelength Opto-Electronic", 0, "", "", "quote (quote form only)", "https://wavelength-oe.com/laser-collimators/", "2026-11-25T00:45Z", "L3", "dropped D8 (2026-12-09): Nanjing Wavelength's brand, likely PRC-made (decisions.md item 3)", "not drawn",
     "'< 1000W for 25mm Lens Diameter', 1030-1080 nm, QBH/SMA; single-mode use not stated; no F20 or F25 (next is F41.5). Keyhole number 2.4x EOS's at 350 W: needs ~147 W at 1.1 m/s to match EOS")
 add("O2f", "beam delivery", "Option: custom collimator f ~ 23 mm -> D 3.2 mm, 75 um at f = 160 mm", "custom (IPG 'other diameters on request', or Wavelength)", "IPG Photonics", 0, "", "",
     "quote", "quotes/ipg-ylr-500-u3-sm-ac.md", "2026-11-25", "L3", "ask with the laser order; take it only if it doesn't delay the laser", "not drawn",
@@ -95,7 +95,7 @@ add("O10", "scanner", "Focus adjustment for the f-theta: 13 mm adapter ring (was
 add("O11", "chamber optics", "Chamber window, fused silica (Corning 7980), Ø100 x 8 mm, 1λ, YAG-BBAR coat (Rabs <= 0.25 % at 532 and 1064 nm, Ravg <= 1.0 % at 500-1100 nm), 90 mm clear", "29-631",
     "Edmund Optics", 1, 635.00, 635.00, "fetched (Edmund US list price, 2026-12-09)",
     "https://www.edmundoptics.com/p/100mm-dia-8mm-thick-yag-bbar-1-fused-silica-window/55523/", "2026-12-09",
-    "L7", "replace (D8: #29-606 Ø100 x 5 mm, $905, SF 4.9 at 1 atm -> #29-631 Ø100 x 8 mm, SF 12; decisions.md item 1)",
+    "L7", "replace (D8: #29-606 Ø100 x 5 mm, $905, SF 4.9 at 1 atm -> #29-631 Ø100 x 8 mm, SF 12; decisions.md, D8 item 1)",
     "Ø100 x 8 mm fused-silica window, YAG-BBAR coat (500-1100 nm), 90 mm clear (Edmund #29-631): drawn D8 in the Ø107 flange, seat 3 mm deeper",
     "Sterling's answer on PR 266 (2026-12-09): thicker, to a safety factor of 6. fea.py case 7: 3.99 MPa (Roark, simply supported on the "
     "Ø92.2 O-ring line), SF 12.5 against 52.4 MPa; 5.6 mm would make 6, and no 5.6-7 mm Ø100 stock window was found. 1λ flatness and "
@@ -108,8 +108,8 @@ add("O12", "chamber optics", "Cover slides, fused quartz, Ø50.0 x 2.0 mm, 1064 
     "2026-11-22T05:48Z", "A2", "replace Edmund 25-250 (uncoated, 3.37 % per face: 34 W back up the beam)", "Cover slide (Ø50 x 2 mm ..., Edmund 36-299): drawn 2026-11-25 on a 1.7 mm seat in a Ø50.4 pocket",
     "Re-checked 2026-11-25T00:50Z: $121 at 1-5, $103 at 6-25, $92 at 26-49; Ø50.00 +/- 0.1 x 2.00 +0.15/-0.00 mm (focus up to 0.05 mm lower per slide); clear aperture Ø42.5, which limits L75 once a field-stop insert opens the stop (k >~ 0.60, optics.md §9.3). 12 = one per build for ~2 weeks. No CW LIDT listed")
 add("O12b", "chamber optics", "Trial consumable: fibre-laser protective windows, JGS1 fused silica, Ø50 x 2 mm", "PW02FS50X2 (Cloudray HC) / PW02FYZ50X2 (Raytools, '0-6kW')",
-    "Cloudray", 10, 12.00, 16.00, "fetched (Shopify product JSON)", "https://www.cloudraylaser.com/products/cloudray-hc-jgs1-fused-silica-fiber-laser-protective-windows",
-    "2026-11-22T05:46Z", "A2", "add as a trial", "Cover slide", "Coating and reflectance not stated: measure transmission and reflection at 50 W against an Edmund 36-299 before adopting; if AR-coated as cutting-head windows usually are, ~1/8 the cost per build")
+    "Cloudray", 0, 12.00, 16.00, "fetched (Shopify product JSON)", "https://www.cloudraylaser.com/products/cloudray-hc-jgs1-fused-silica-fiber-laser-protective-windows",
+    "2026-11-22T05:46Z", "A2", "dropped D8 (2026-12-09): likely PRC-made (Cloudray of Nanjing; JGS1 is a Chinese glass grade), decisions.md item 3; was a trial of 10", "Cover slide", "Coating and reflectance not stated: measure transmission and reflection at 50 W against an Edmund 36-299 before adopting; if AR-coated as cutting-head windows usually are, ~1/8 the cost per build")
 add("O12c", "chamber optics", "Upgrade: sapphire cover slide (C-axis, AR 1000-1100 nm), tenfold smaller thermal lens", "15-808", "Edmund Optics", 0, 950.00, 950.00,
     "fetched (Edmund 15-808: Ø50.8 x 3.18 mm C-axis sapphire, BBAR 1000-1100 nm, $950; uncoated Ø50 x 1 mm 25-384 $457)",
     "https://www.edmundoptics.com/f/laser-grade-c-axis-sapphire-windows/39685/", "2026-11-22T06:05Z", "A2", "option (only if slides can be cleaned and reused)", "Cover slide",

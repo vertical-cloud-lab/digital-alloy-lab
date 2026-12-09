@@ -109,7 +109,7 @@ def interlock():
     ins = [
         ("E-stop, rack panel (2 NC)", 2), ("E-stop, guard front (2 NC)", 2), ("E-stop, gas module (2 NC)", 2),
         ("Guard closed: coded sensor (2 OSSD)", 2), ("Guard lock monitored (2 ch)", 2), ("Key switch (2 ch)", 2),
-        ("Reset, manual (trailing edge)", 1), ("Room + Shuttle O2 relays (1 per ch)", 2), ("Plate < 50 C: K8DT relay + PLC", 2),
+        ("Reset, manual (trailing edge)", 1), ("Room + Shuttle O2 relays (1 per ch)", 2), ("Plate < 50 C: SOLO SL4824 relay + PLC", 2),
         ("Robot Safe Home (UR safety out, 2 ch)", 2), ("Tray docked (dock pins, 2 ch)", 2), ("Shutter closed switches (2)", 2),
         ("CN708 limit relay (aux)", 1), ("Chamber at ambient: pressure switch", 1), ("Exhaust flow switch", 1),
         ("PLC process permissive + over-temp", 2), ("Laser status: Ready / Emission", 2), ("EDM: K1, K3A+K3B, K4+K5 mirror", 3),
@@ -223,10 +223,13 @@ def panels():
     # middle: DIN supplies
     x = 10
     mid = [(63, 125.2, "SDR-240-24\n+24 V CTRL\n63x125x113.5", "#a4c2f4"), (63, 125.2, "SDR-240-48\n+48 V SERVO", "#a4c2f4"),
-           (70, 90, "HDR-100-24\nGALVO", "#a4c2f4"), (17.5, 90, "K8DT\n<50 C", "#ffe599")]
+           (70, 90, "HDR-100-24\nGALVO", "#a4c2f4")]
     for w, h, lab, fc in mid:
         dev(ax3, x, 135 - h / 2, w, h, lab, fc)
         x += w + 2
+    # D8 (2026-12-09): the plate < 50 C channel is an AutomationDirect SOLO SL4824 (1/32 DIN, 48 x 24) in PB1's door, not the K8DT on
+    # this backplate (made in China; decisions.md, D8 item 3)
+    ax3.text(x + 2, 135, "in the door:\nSOLO SL4824\n<50 C (48x24)", fontsize=6, va="center", color="#7f6000")
     # heater supply lying flat + SSR heat sink
     dev(ax3, 232, 75, 115, 215 / 2.0, "LRS-350-24\n(215 x 115 x 30,\nchassis, flat)", "#ea9999", rot=0)
     ax3.add_patch(Rectangle((232, 10), 70, 55, fc="#cccccc", ec="k", lw=0.6))

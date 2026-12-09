@@ -15,22 +15,27 @@ item 5 (EHS has approved the aluminum work; the laser safety office was found on
 point: the lab builds its own machines), and item 14 reversed: the machine is to be able to run closed-loop once its
 sensors are in. **Only item 20 stays open.** Items 9, 10 and 11 and the design half of 16 were decided earlier (2026-12-05
 and 06). [Decided on 2026-12-09](#decided-on-2026-12-09) says what each decision unblocks and what was drawn for it.
+**D8 (later on 2026-12-09) answered D7's open items** ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control)): the
+chamber window goes to 8 mm (safety factor 12), the robots handle B3's plate and module, and item 3's rule now covers optics
+and control electronics as well as lasers.
 
-**BOM total: $117,629 – $197,013** (71 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
-the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $135.2k all new, $91.6k–97.3k with the
-laser chain and the other large items bought used, and $88.3k–94.0k with cheaper same-spec catalog parts as well
+**BOM total: $123,249 – $195,601** (71 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
+the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $134.7k all new, $91.2k–96.9k with the
+laser chain and the other large items bought used, and $87.9k–93.6k with cheaper same-spec catalog parts as well
 ([`cost-scenarios.md`](cost-scenarios.md), on listings re-read on 2026-12-05). The 2026-12-09 changes added $182 at the low end and $1,340 at
 the high end (it was $88,256 – $177,860); [What the 2026-12-09 changes moved](#what-the-2026-12-09-changes-moved) says where.
 Decision 3 then added $19,700 at the low end: with no PRC-made laser, both ends of L1 are IPG's quote. The used and at-spec
 figures do not move, since none of them took the PRC unit. **Decision 4's tensile-bar modules then added about $9,500 at the low
 end and $18,000 at the high end** (it was $108,138 – $179,200; [what they moved](#what-the-tensile-bar-modules-moved-2026-12-09)),
-all on lines with no used or cheaper option, so every scenario moves by the same amounts.
+all on lines with no used or cheaper option, so every scenario moves by the same amounts. **D8 then added about $5,500 at the low end
+and took off about $1,500 at the high end** (it was $117,629 – $197,013): L5's low end is a Thorlabs head now that the Sino-Galvo one is
+out ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3).
 
 | # | Decision | Waits on it | Decision, or pick if open |
 |---|---|---|---|
 | 1 | Which machine is built first: the fast track (PR 294) or this one | every order and the shop's time | **decided 2026-12-09:** the fast track's FT-1, with the used laser chain |
 | 2 | New or used laser | the schedule (12–15 weeks new, about 1 week used) and about $20k | **decided 2026-12-09:** the used IPG, tested inside its return window, for FT-1; a new single-mode laser budgeted later for this machine (L1, IPG's quote) |
-| 3 | Is a PRC laser acceptable on the funds? And a used one? | items 1 and 2 | **decided 2026-12-09:** used purchases are fine; no PRC-made laser (Raycus, MAX or others), new or used. Taken out of the BOM's options |
+| 3 | Is a PRC laser acceptable on the funds? And a used one? | items 1 and 2 | **decided 2026-12-09:** used purchases are fine; no PRC-made laser (Raycus, MAX or others), new or used. Taken out of the BOM's options. **D8:** no PRC-made optics or control electronics either; L5's Sino-Galvo and Sunny Galvo heads, C1's JCZ card and four more parts are out ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3) |
 | 4 | Which plate size do the coupons need: Ø25, Ø50 or Ø75? | which build module is machined first, and whether tensile bars are in scope at all | **settled 2026-12-09:** the sub-size E8/E8M flat bar, three a build, flat (B3, a 112 × 51 mm module) and upright (C: the M50 with a 110 mm stroke, the M50C); the small plates (S25, M50, L75) kept for small batches and density cubes; Ø50 first among the round ones. Drawn in the model ([below](#what-the-tensile-bar-modules-moved-2026-12-09)) |
 | 5 | Who are the LSO and EHS contacts? | the laser registration, the dust hazard analysis, every purchase of a laser | **decided 2026-12-09:** EHS has approved the aluminum work. The laser safety office is BYU Risk Management and Safety's Academic and Laboratory Safety; its public route goes into PR 294's `day0/` request. Nobody contacted |
 | 6 | Which week is go/no-go? | whether to finish a build or buy a commercial unit | **decided 2026-12-09: none.** The lab builds its own machines; the commercial-unit fallback is out of README §5 |
@@ -61,7 +66,7 @@ since this run; [§ What the 2026-12-09 changes moved](#what-the-2026-12-09-chan
 |---|---|---|---|
 | 1 | FT-1 (PR 294) is built first, with the used laser chain | PR 294's orders and its shop hours come first; README §5's phases 0 and 1 become FT-0 and FT-1, and the engraver route drops out (item 22). This machine's long-lead work keeps moving: its plates and sheet parts can go out to vendors meanwhile ([`outsourcing.md`](outsourcing.md)) | – (item 6: no go/no-go point) |
 | 2 | The used IPG, tested inside its return window, for FT-1; a new single-mode laser budgeted later for this machine | the returnable YLR-400-SM listing ([`cost-scenarios.md`](cost-scenarios.md) §1) and its acceptance test: fire into a dump at 10–100 % on a power meter, read the status registers, inspect the fiber end, and ask IPG about back-reflection protection and stand-alone use, all inside 30 days. If it fails, return it and order from IPG. Item 3 allows used purchases, so nothing else waits. This machine's L1 stays IPG's new-laser quote, $23,000 | read the unit's country of manufacture off its label before paying (item 3); check its analog power input and gate response, which closed-loop control needs ([`monitoring/closed-loop.md`](monitoring/closed-loop.md)) |
-| 3 | Used purchases are fine; no PRC-made laser, new or used | the used laser chain for FT-1 (item 2), on the funds. **In the BOM:** L1's low end, a Raycus or MAX unit at $3,300, is gone, so both ends are IPG's quote (+$19,700 at the low end, $108,138 – $179,200); the engraver scenario, whose Gztech source is PRC-made, is no longer printed ([`cost-scenarios.md`](cost-scenarios.md)); the funding-office draft is reduced to the used purchase's mechanics ([`drafts/purchasing-used-laser.md`](drafts/purchasing-used-laser.md), optional) | the rule as given covers lasers. PRC-made galvos and cards are still listed as options (L5's low end is a Sino-Galvo head; C1 lists a JCZ card): say if the rule extends to them |
+| 3 | Used purchases are fine; no PRC-made laser, new or used | the used laser chain for FT-1 (item 2), on the funds. **In the BOM:** L1's low end, a Raycus or MAX unit at $3,300, is gone, so both ends are IPG's quote (+$19,700 at the low end, $108,138 – $179,200); the engraver scenario, whose Gztech source is PRC-made, is no longer printed ([`cost-scenarios.md`](cost-scenarios.md)); the funding-office draft is reduced to the used purchase's mechanics ([`drafts/purchasing-used-laser.md`](drafts/purchasing-used-laser.md), optional) | D8 extended the rule to optics and control electronics. Still to settle: the parts whose makers state no country of origin (ask on each quote), and the monitoring cameras and lenses, the fiber amplifier and the D-sub cable found made in China ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3) |
 | 4 | Ø50 first; then (Sterling on PR 339) the sub-size E8 flat bar, three a build, flat and upright, with the small plates kept | the M50 module's parts first (cylinder, honed Ø50.8 bore, rod, heater stack) and its honing quote; the M reservoir; S25 and L75 later; and, since the tensile-bar decisions, B3 and the M50C: the 119 × 100 floor port and its insert, the Ø100 window and slide, the KR2602A-0160 and the frame 140 mm taller. **Drawn** (PR 266, 2026-12-09) | a B3 campaign unbolts the two zero-point clamps (B3 goes in and out by hand); the M50C's side reservoir with an auger (BOM R2, not designed); a quote for the Ø100 slides (BOM A2) |
 | 5 | EHS has approved the aluminum work; the laser safety office found | EHS: the dust steps can go ahead under that approval; who gave it is not recorded here. The laser safety office: BYU's Laser Safety program is run by Risk Management and Safety (RMS), and its program page asks for a BYU sign-in. RMS's public [Who should I contact?](https://risk.byu.edu/training-matrix/who-should-i-contact) page lists the program manager for laser, radiation and laboratory safety in its Academic and Laboratory Safety office; RMS's public route is its [contact page](https://risk.byu.edu/about/contact-us), its main line (801-422-4468) and risk_mgmt@byu.edu (read 2026-12-09 from BYU's network). That goes into PR 294's `day0/` laser request ([`drafts/pr294-changes.md`](drafts/pr294-changes.md)) | someone with a BYU account sends PR 294's day-0 requests; check that EHS's approval covers the powder station's steps (item 17) and the dust hazard analysis ([`safety.md`](safety.md)) |
 | 6 | No go/no-go point | README §5 rewritten as FT-0, FT-1 and this machine's phases, with no commercial unit as a fallback; the AO Metal and Xact units stay only as cost comparisons | – |
@@ -331,6 +336,57 @@ with B3 and the L reservoir 318, with the M50C 327, with L75 327 and with S25 32
 - **Not re-run on this model** (outside this round's list): the hand operations (`run_ops.py`), MuJoCo,
   `beam_path.py` and `thermal_lens.py` (still on the old window), and the build animation.
 
+## D8 (2026-12-09): the window, B3 by robot, no PRC optics or control
+
+Sterling's answers to D7's open items, in his words, then what changed. Nothing was bought and nobody was contacted.
+
+1. **The window reaches a safety factor of 6** ("Go thicker to reach 6"). Edmund's #29-631, Ø100 × 8 mm UV fused silica with
+   a YAG-BBAR coat (≤ 0.25 % a face at 1064 nm), $635 and one in stock, replaces the 5 mm #29-606 ($905). Edmund lists no
+   Ø100 window between 5 and 8 mm. `fea.py` case 7 gives it **12.5** at 1 atm (Roark, simply supported on its O-ring line;
+   the FE plate 15.5), against 4.9 for the 5 mm one. Its seat is 3 mm deeper, so the window's bottom stays at z 148, and the
+   lens comes down 0.93 mm, since the window and slide now shift the focus 3.10 mm (`beam_path.py`; the shim stack
+   is re-cut). Re-run: `fea.py` cases 2 and 7 (the lid at vacuum: 45.0 MPa, a yield safety factor of 6, as before), `beam_path.py`, `thermal_lens.py` and its
+   CalculiX check (both had stayed on the old window since D7), the back reflection (0.25 % a face: about 2.5 W at 500 W
+   from the window's two faces) and the lid stack's interference on M50 (0 interferences). BOM: L7 −$270; A2's six Ø100
+   slides read on Edmund's US page at $605 each (+$30 low, −$870 high). Edmund India gives Vietnam as the country of
+   origin of every Ø100 window; a US-made fallback (Esco Optics, Oak Ridge, New Jersey: Ø101.6 × 9.53 mm, uncoated, $355,
+   AR coat by quote) is in L7's notes.
+2. **The robots handle B3** ("Design robot handling now"). Written up in [`modules.md`](modules.md) §2.1 and
+   [`robot-ops.md`](robot-ops.md); results below when the jobs finish.
+3. **No PRC-made optics or control electronics** ("Yes, no PRC optics/control"). A sweep of the laser path and the control
+   electronics read each part's country of origin from its maker's or a distributor's page (2026-12-09). Changed in the BOM:
+
+   | Line | Out (made in) | In (made in) | Change |
+   |---|---|---|---|
+   | L5 | Sino-Galvo SG7110/SG7210 marking heads, the low end ($419; Sino-Galvo (Beijing), sold by Cloudray of Nanjing); Sunny Galvo SG S9320D (Beijing) | low end: Thorlabs QS20XY-Y1 + GPWR15 supply ($6,494; origin not stated, ask); options: SCANLAB intelliSCAN III 20 (quote; SCANLAB makes in Germany); used SCANLAB heads in [`cost-scenarios.md`](cost-scenarios.md) | +$6,075 low |
+   | C1 | JCZ DLC2-M4-2D (Beijing JCZ) | used SCANLAB RTC5 PCIe ($1,521), Raylase SP-ICE-3 or Novanta ScanMaster (quotes), Mesa 7I96S ($149, DIY); OPAL stays the low end (Teensy 4.0 made by SparkFun in Colorado) | none |
+   | A2 | ten trial protective windows (Cloudray PW02FS50X2 / Raytools PW02FYZ50X2, JGS1 glass; likely PRC) | dropped; the Edmund 36-299 slides are made in Japan | −$120 / −$160 |
+   | L3 | the Wavelength COL-1070-D25-F30 collimator option (Nanjing Wavelength's brand; likely PRC) | dropped from the options | none |
+   | C3 | AutomationDirect SureStep STP-DRV-4830 stepper drive (China or Vietnam) | Geckodrive G201X ($117; made in the USA) | +$18 |
+   | H2 | Omron K8DT-TH1CD plate < 50 °C relay (China; 19 weeks) | AutomationDirect SOLO SL4824-RR-D, a 1/32 DIN controller whose relay does the job (made in India; in stock) | −$112 |
+
+   [`electrical-bom.csv`](electrical-bom.csv), [`optics-bom.csv`](optics-bom.csv) and the cost scenarios are regenerated.
+   Not PRC-made: SCANLAB, Teknic (USA), Kron (Canada), Red Pitaya (Slovenia), Pico Technology (UK), NI's USB-6366
+   (Hungary), the Raspberry Pi 5 (UK), Banner's XS26-2 (USA), most AutomationDirect parts, and Edmund's Ø100 windows and
+   slides (Vietnam), 36-299 (Japan), 73-122 (Germany), 15-808 (Lithuania) and 57-983 (USA).
+
+   **For Sterling:**
+   - **Origin not stated** by Thorlabs, Sill, IPG, Gentec-EO, Ophir, Precitec and Kowa for any part, nor by TI for the
+     SN75174N: ask each to state it on the quote. Thorlabs also makes parts in Shanghai.
+   - **Found made in China, not swapped yet:** the layer camera's 12 mm lens (monitoring-bom M3-01, Edmund 58-001: every
+     Edmund and Fujinon 12 mm lens read is made in China, and Kowa states none); the IMX296 camera boards (M6-02, M7-12,
+     InnoMaker; likely), for which an Allied Vision Alvium 1800 U-158m ($414, Germany; IMX273, USB3) would do; the Nikon
+     50 mm lens of the side camera (M7-09; a Sigma 50 mm f/1.4 Art, made in Aizu, Japan, $949); the route-C SWIR lens
+     (M8-11, Edmund 23-224; Edmund 68-690, Japan, $2,540); the Pi 16 mm lens (SC0123). Are monitoring cameras and lenses
+     "optics" under the rule? If so, these go next.
+   - **Control-side parts with no confirmed swap:** the Omron E3NX-FA41 fiber amplifier (A1; China; Banner's and SICK's are
+     made in China too; Keyence FS-N41N/P is probably Japan, ask for it in writing) and the ZL-DB15-CBL-2 D-sub cable
+     (C1, passive; a Phoenix Contact 2302078, Germany per RS, price not read).
+   - **Power electronics** are outside the rule as given: Mean Well's HDR-100-24, DDR-30G-5 and LRS-350-24 and the Socomec
+     main disconnect are made in China (ABB's OT40F3, from Finland, is UL 508, not UL 98). Say if the rule covers them.
+   - **Used RTC cards:** avoid any shipped from China or Hong Kong (clones are sold there); check a card's serial with
+     SCANLAB before paying.
+
 ## 1. Which machine is built first
 
 **The choice.** [PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294) designs a second, smaller machine
@@ -395,7 +451,9 @@ power through its analog input, so check that this unit has one and how fast it 
    others), new or used. The BOM's low end for L1 is now IPG's quote, like its high end ($108,138 – $179,200); the used
    listings in [`cost-scenarios.md`](cost-scenarios.md) were already IPG units, but one is sold from China, so its label
    is read first. The rule as given names lasers; L5's low end (a Sino-Galvo head) and C1's JCZ option are PRC-made too and
-   stay listed until Sterling says otherwise.
+   stay listed until Sterling says otherwise. **D8 (2026-12-09; Sterling: "Yes, no PRC optics/control"):** they are out, with the
+   other PRC-made parts found in the laser path and the control electronics
+   ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3).
 4. **Which plate size do the coupons need?** The model takes Ø25, Ø50 and Ø75 modules in one floor port
    ([`modules.md`](modules.md) §2). Each module is its own cylinder, rod, heater stack and honing job, so the first one sets the
    first build. My pick is Ø50: it is the model's default, a 15 mm build uses about 80 g, and the M reservoir matches it. Ø25

@@ -35,7 +35,7 @@ TOL = 0.005
 #   part         the list is part of the line (the rest is priced elsewhere): the sum must not exceed the line
 OPTICS = {
     "L4": ("equal", None, "shutter O3 + commissioning dump O4"),
-    "L5": ("high", None, "SCANLAB basiCube 20; the low end is the Sino-Galvo alternative"),
+    "L5": ("high", None, "SCANLAB basiCube 20; the low end is the Thorlabs QS20XY-Y1 with its supply (since D8; it was a Sino-Galvo head)"),
     "L6": ("low", None, "Thorlabs FTH160-1064 and two windows; the high end is an industrial fused-silica lens"),
     "L7": ("equal", None, "chamber window O11"),
     "M6": ("equal", None, "camera, filter and wedge (the in-chamber LED bar and its $20-60 left this line 2026-12-09, decisions.md item 7)"),

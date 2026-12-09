@@ -7,7 +7,7 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-09: Sterling's answers to `decisions.md`
 
-**Today's total (2026-12-09): $117,629 – $197,013** in 71 lines. Four lines are options at qty 0 and outside the total:
+**Today's total (2026-12-09, after D8): $123,249 – $195,601** in 71 lines (it was $117,629 – $197,013 before D8's no-PRC swaps and window). Four lines are options at qty 0 and outside the total:
 T5 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000), P4
 (the powder lot checks of `powder-spec.md` §8, the lab's) and T6 (the closed-loop control hardware of
 `monitoring/closed-loop.md` §3, $1,500–18,000). The tables under "Counts by status" are generated from today's
@@ -277,7 +277,7 @@ Every item is counted once, in one bom.csv line:
 | excluded | 1 | 1 | 1 |
 | **total** | 223 | 323 | 323 |
 
-Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $117,629 - $197,013. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
+Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $123,249 - $195,601. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
 
 
 ## BOM lines this audit changed (generated from [`analysis/out/audit/bom_before.csv`](analysis/out/audit/bom_before.csv), the BOM at the start)
@@ -287,10 +287,11 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | L1 | Fiber laser source | 3,300 – 23,000 | 23,000 – 23,000 | IPG YLR-500-U3-SM-AC (quoted 2026-11-18, approx. $23k, 10-12 weeks ARO; see quotes/ipg-ylr-500-u3-sm-ac.md) |
 | L3 | Collimator / beam expander | 0 – 512 | 0 – 790 | IPG affixed 2.5 mm collimator, ordered with the laser (price: ask with the laser order): drawn |
 | L4 | Safety shutter + beam dump | 508 – 2,000 | 2,008 – 2,508 | Industrial fiber-laser shutter, >= 500 W CW at 1070 nm, normally closed and monitored (quote; estimate $1,500-2,000) + Thorlabs LB2L liquid-cooled 500 W beam... |
+| L5 | 2-axis galvo scan head | 419 – 12,000 | 6,494 – 12,000 | SCANLAB basiCube 20 (1000 W at 1064 nm without cooling) |
 | L6 | F-theta lens | 486 – 2,500 | 1,256 – 2,500 | Thorlabs FTH160-1064 ($1,011.78) + 2 x FTHW75-1064 spare protective windows ($122.03 each) |
-| L7 | Chamber laser window | 254 – 800 | 905 – 905 | Edmund Optics 29-606 |
+| L7 | Chamber laser window | 254 – 800 | 635 – 635 | Edmund Optics 29-631 |
 | C1 | Scan + laser controller | 60 – 6,000 | 125 – 6,065 | SCANLAB RTC6 (quote); adds the RTC6 laser-connector breakout (ZL-RTB-DB15 + ZL-DB15-CBL-2) |
-| C3 | Motion controller and stepper drive | 150 – 400 | 319 – 400 | Teknic ClearCore CLCR-4-13 + DIN-MNT + 2 ClearPath cable sets + SureStep STP-DRV-4830 |
+| C3 | Motion controller and stepper drive | 150 – 400 | 337 – 400 | Teknic ClearCore CLCR-4-13 + DIN-MNT + 2 ClearPath cable sets + Geckodrive G201X |
 | C4 | DC supplies (UPS-backed) and 24 V branch protection | 151 – 151 | 405 – 553 | Mean Well SDR-240-24 + SDR-240-48 + HDR-100-24 + DDR-30G-5 + Phoenix CBMC E4 (high: Teknic IPC-5 for the servo bus) |
 | C5 | Process I/O PLC and thermocouple inputs | 35 – 35 | 1,092 – 1,092 | AutomationDirect Productivity1000: P1-540 + 2 P1-16ND3 + 4 P1-08TD2 + P1-04THM + P1-08ADL-1 + P1-04ADL-2 + P1-04DAL-2 + terminal blocks (replaces 2 MAX31856 ... |
 | C6 | 4U control drawer, PB2 box and DIN hardware | 275 – 275 | 795 – 795 | 4U rack drawer (Middle Atlantic UD class) + PB2 box (Hammond 1554JGY, 160 x 90 x 60.5 mm, on the optics bridge) + 80 mm fan + DIN terminals, rail, duct, ferr... |
@@ -325,7 +326,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | T5 | In-situ monitoring, steps 7-8 (option, not in the total) | new line | 0 – 0 | Kron Chronos 2.1-HD ($6,800) + lens + Thorlabs M850D3 LED and ACL25416U-B asphere on a custom heat sink, pulsed by a DC2200 ($3,059-3,159 for the light) + ho... |
 | T6 | Closed-loop control hardware (option, not in the total) | new line | 0 – 0 | Red Pitaya STEMlab 125-14 (Zynq, 2 x 14-bit in and out at 125 MS/s; $470 at DigiKey) with a 0-10 V output stage, input buffers and a case, plus the key switc... |
 | H1 | Heater stacks for four build modules (S25, M50, L75, B3; the M50C takes the M50's), rod-end feedthroughs and thermocouple wiring | 2,241 – 4,100 | 4,754 – 5,774 | McMaster 3714N36 x10, 3871K606 x9 + 3869K35/34 plugs, 8489K75 Macor, 2317K275 shim; Molex 1205020022/1205000300 M12 x3; rod-end weld-in feedthroughs (per mod... |
-| H2 | Heater power, switching, independent limit and the plate < 50 C channel | 325 – 770 | 862 – 862 | Mean Well LRS-350-24 + Crydom D1D20 + HS151 + 2 WEG CWBS12-33-30C03 (K1, K2) + DwyerOmega CN708 + Omron K8DT-TH1CD |
+| H2 | Heater power, switching, independent limit and the plate < 50 C channel | 325 – 770 | 750 – 750 | Mean Well LRS-350-24 + Crydom D1D20 + HS151 + 2 WEG CWBS12-33-30C03 (K1, K2) + DwyerOmega CN708 + AutomationDirect SOLO SL4824-RR-D |
 | H3 | Module cooling fan under the floor | new line | 44 – 74 | McMaster 1939K12 |
 | B1 | Five build modules: S25, M50, L75 (Ø25 / Ø50 / Ø75, 40 mm stroke), M50C (Ø50, 110 mm stroke) and B3 (112 x 51 mm, three flat E8 bars); the port insert | 2,300 – 4,800 | 4,800 – 11,800 | McMaster 89495K18, 11119N55, 89495K4 tube; 9260K5 4 in. 316 bar; 11119N35 rod; 316 plate for the flanges (not fetched); B3: a 316L block about 140 x 80 x 110... |
 | B2 | Module seals, clamping and Z coupling | 81 – 218 | 211 – 618 | McMaster 9464K982, 95966A705 + 91065A610, 91732A782, 5679K95, 89095K23, 6435K35; 2-238 FKM (same family as 9464K367, not fetched); port screws 4 x 93395A254 ... |
@@ -334,7 +335,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | R1 | Reservoirs S / M / L (38 / 97 / 233 cm3) with shutters | 473 – 1,273 | 513 – 1,363 | McMaster 8983K56 sheet, 8969T3 springs, 85015A47 plungers |
 | R2 | Side reservoir with an auger, about 500 cm3, on the reserved KF-16 side port (the M50C's full-height builds) | new line | 1,000 – 2,500 | not designed; the model draws the side port blanked |
 | A1 | Step-confirm sensors, reservoir ID and weighing | 1,132 – 1,600 | 1,568 – 2,056 | AutomationDirect PAM-AP-1H x5; Omron E32-T61-S + E3NX-FA41; NTAG213 on-metal x6 + Adafruit 364; Laumas ALLUE3 + SparkFun SEN-15242; adds 12 Murrelektronik M1... |
-| A2 | Cleaning and consumables | 3,857 – 5,117 | 8,183 – 9,339 | McMaster 2317K278 sheet; Edmund 36-299 x12 + Cloudray PW02FS50X2 x10 (trial); McMaster 5572N116 (Class II Div 1/2, Groups E-G, NFPA 484; needs 35 scfm air); ... |
+| A2 | Cleaning and consumables | 3,857 – 5,117 | 8,093 – 8,309 | McMaster 2317K278 sheet; Edmund 36-299 x12; McMaster 5572N116 (Class II Div 1/2, Groups E-G, NFPA 484; needs 35 scfm air); Edmund 29-621 x6 (B3's slides) |
 | A3 | Pneumatic door drive and latch actuators, valves and air prep; robot handles and tags | new line | 1,139 – 1,289 | SMC CDRQ2BS20-180 rotary actuator, 2 x CDQ2B20-15DZ-F7PS cylinders, SS5Y3-45FD-05U-N7 manifold + 2 x SY3140-5LOZ valves, 4 x AS2201F-01-06S speed controllers... |
 | D1 | Tray dock (tray half) and umbilicals | new line | 539 – 5,628 | HARTING Han-Modular docking frame 09140161701 + carrier 09140161711 + float washers, Han C power and Han DD signal modules, RJ45 and pneumatic modules (elect... |
 | D2 | UPS (2U, in the rack) | new line | 1,138 – 2,707 | Eaton 5PX1500RTG2 (1440 VA / 1440 W, line-interactive; CDW $1,137.99) |
@@ -346,7 +347,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | E5 | Optional: milliohm meter, UPS network card | new line | 0 – 1,463 | FLIR Extech 380580 milliohm meter, Eaton NETWORK-M3 card |
 | X1 | Machining and fabrication of the custom parts not costed elsewhere | new line | 8,080 – 21,700 | BYU ME Prototyping Lab (Haas VF-4 + HRT210) or a job shop |
 
-BOM total: $39,440 – $112,978 before, $117,629 – $197,013 now.
+BOM total: $39,440 – $112,978 before, $123,249 – $195,601 now.
 
 
 ## Every model part (generated; also in [`analysis/out/audit/model_vs_bom.csv`](analysis/out/audit/model_vs_bom.csv))
@@ -714,7 +715,7 @@ Most of these are expected: stock for the custom parts (a plate or bar has no pa
 | fasteners.csv | 3 | other 3 |
 | mcmaster-parts.csv | 43 | alternative (qty 0) 4; alternative in line G2 1; other 4; stale: line C6 no longer cites mcmaster-parts.csv 4; stale: line G1 no longer cites mcmaster-parts.csv 3; stale: line G7's notes retire it 1; stale: line G8's notes retire it 1; stale: line M1's notes retire it 2; stale: line M3 no longer cites mcmaster-parts.csv 6; stale: line M4's notes retire it 3; stale: line S4 no longer cites mcmaster-parts.csv 2; stale: line S9's notes retire it 6; stock for custom parts 6 |
 | monitoring-bom.csv | 125 | alternative (qty 0) 3; other 104; stock for custom parts 18 |
-| optics-bom.csv | 39 | alternative (qty 0) 16; other 18; stale: line L7's notes retire it 1; stock for custom parts 4 |
+| optics-bom.csv | 39 | alternative (qty 0) 17; other 17; stale: line L7's notes retire it 1; stock for custom parts 4 |
 | options-mcmaster.csv | 20 | other 8; stale: line H1 no longer cites options-mcmaster.csv 5; stock for custom parts 7 |
 | options-vendors.csv | 23 | alternative (qty 0) 6; stale: line A1 no longer cites options-vendors.csv 3; stale: line A2 no longer cites options-vendors.csv 3; stale: line H1 no longer cites options-vendors.csv 8; stale: line H2 no longer cites options-vendors.csv 3 |
 | plate-materials.csv | 11 | plate-material options (study) 11 |
@@ -788,5 +789,5 @@ Rows their own BOM line has retired (the tall model's parts, and parts moved to 
 | electrical-bom.csv | S2 | HS5L-VC44M-G | Guard lock, spring lock / power to unlock, 1,400 N, 24 VDC |
 | electrical-bom.csv | S2 | HS9Z-A51 | Straight actuator key for HS5L |
 | electrical-bom.csv | S2 | HS6B-12B05 | Guard-position interlock, separate from the lock (2NC + 1NO) |
-| optics-bom.csv | L7 | 29-606 | Chamber window, fused silica (Corning 7980), Ø100 x 5 mm, λ/10, NIR II broadband coat (Rabs <= 1.0 % at 800-15 |
+| optics-bom.csv | L7 | 29-631 | Chamber window, fused silica (Corning 7980), Ø100 x 8 mm, 1λ, YAG-BBAR coat (Rabs <= 0.25 % at 532 and 1064 nm |
 
