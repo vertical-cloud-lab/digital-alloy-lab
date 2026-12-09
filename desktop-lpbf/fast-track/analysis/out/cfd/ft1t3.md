@@ -39,24 +39,26 @@ Nothing here has been checked against a measurement.
   across the slot channel (a Darcy zone, about 300 Pa at the channel's mean 3 m/s, with the turbulence a real strip
   damps held low) evens the exit to a CoV of 24 % and lifts the blanks to 81 %, but leaves a center streak where the
   feed's jet lands.
-- **Fix 2, now in the CAD (§5), works on the coarse mesh.** A strip of three 100 × 100 mesh 304 screens (0.114 mm
+- **Fix 2, now in the CAD (§5), works.** A strip of three 100 × 100 mesh 304 screens (0.114 mm
   wire) across the slot channel, 4 mm after the web (MK-27e: 300 Pa at the channel's 2.99 m/s by Armour & Cannon's
   woven-screen data, [doi:10.1002/aic.690140315](https://doi.org/10.1002/aic.690140315)), and a Ø4 dowel pin
   standing in the plenum on the feed's axis (MK-27f), on MK-27 with the fab's 10 × 10 plenum and its Ø6.6 feed at
-  z 8. The slot exit's CoV falls to 13 % (6 % in a 4 mm average) with no center streak; 3 mm up the plate averages
+  z 8. On the coarse mesh the slot exit's CoV falls to 13 % (6 % in a 4 mm average) with no center streak; 3 mm up the plate averages
   2.88 m/s (PR 339: 2.88) and 100 / 100 / 68 % of the blanks are at 2.5 m/s or more (89 % in all); the shear peaks
   at 0.145 Pa with 0.4 % of the plate over 0.118 Pa (PR 339: 0.138 Pa, 0.3 %); 84 % of the fume is caught and
   0.2 % escapes (PR 339: 97 %, 0.3 %). The feed needs 2.17 kPa static at the fitting (3.61 kPa total) over the port
-  ends, about 0.65 kPa more than as drawn. The medium mesh is running (§5).
-- **What remains** (§5): the far blank (68 % at 2.5 m/s or more, 2.22 m/s at the slowest, behind the holes that pass
-  the least); the strip's resistance (a correlation's, ±20 %) and the turbulence it damps (set by hand in the model)
-  want a bench check; the strip must fill the channel's 4 mm height, since a 0.2 mm gap over it would pass about a
-  fifth of the flow.
+  ends, about 0.65 kPa more than as drawn. **The medium mesh agrees:** slot-exit CoV 7 %, plate 2.87 m/s, blanks
+  100 / 100 / 74 % (91 %), shear at most 0.155 Pa (0.5 % of the plate over 0.118 Pa), 90 % of the fume caught and
+  0.1 % escaping, the feed 2.19 kPa static.
+- **What remains** (§5): the far blank (68–74 % at 2.5 m/s or more, 2.2–2.3 m/s at the slowest, behind the holes
+  that pass the least); the strip's resistance (a correlation's, ±20 %) and the turbulence it damps (set by hand
+  in the model) want a bench check; the strip must fill the channel's 4 mm height, since a 0.2 mm gap over it
+  would pass about a fifth of the flow.
 
 ![FT-1T3: horizontal gas speed 3 mm above the bed](ft1t3_speed_3mm.png)
 
-*Horizontal gas speed 3 mm above the bed (fieldAverage means): as drawn (fine mesh); then, on the coarse mesh, the
-strip alone with its turbulence damped, and fix 2 (screens and pin; §5). The three 104 × 13 blanks outlined, the plate dashed,
+*Horizontal gas speed 3 mm above the bed (fieldAverage means): as drawn (fine mesh); the strip alone with its
+turbulence damped (coarse); fix 2, screens and pin (§5), on the coarse and the medium mesh. The three 104 × 13 blanks outlined, the plate dashed,
 the 2.5 m/s contour in orange; flow along +y from the slot (y -24) to the collector (y 41).*
 
 ## 1. The model
@@ -255,7 +257,8 @@ also takes the fab's plenum and feed (§1: a 10 × 10 plenum from below, the Ø6
   screen, so take the strip's resistance as known to about 20 %. The model's zone: DarcyForchheimer d = 7.2e8 1/m²
   and f = 7.0e3 1/m (the screens' own 3.14e9 and 30,700, times their 0.68 mm over the zone's 3 mm), scaled to the
   depth the mesh gives the zone (2.39 mm on the coarse mesh, 3.01 on the medium; `post_t3.py stripfit`). In the
-  run it takes 333 Pa of total pressure (weighted by the flow: it also stops the jets' head) and 133 Pa of static.
+  runs it takes 333 / 545 Pa of total pressure (coarse / medium, weighted by the flow: it also stops the jets' head,
+  which the medium mesh carries further) and 133 / 209 Pa of static.
 - **Its turbulence.** As in the damped strip run, k and ω are held in the strip at a 5 % intensity and a 0.5 mm
   scale (k 0.033 m²/s², ω 670 1/s). What the screen literature supports: a screen cuts the turbulence that reaches
   it, by about 1/√(1 + K) in intensity in the classical estimate that Laws & Livesey review (about 0.26 a screen
@@ -269,54 +272,64 @@ also takes the fab's plenum and feed (§1: a 10 × 10 plenum from below, the Ø6
   the 2 mm top wall until it bottoms on the base plate, flush at the top (fab MK-27a, hole F). The 41.9 m/s feed jet
   (Ø6.6, wider than the pin) splits on it ±x instead of landing whole on the two middle holes.
 
-On the coarse mesh (218,598 cells; 500 iterations from the as-drawn coarse solution, mapped cell by cell since the
-nozzle changed, the last 250 averaged):
+On the coarse and medium meshes (218,598 and 769,507 cells; 500 iterations from the as-drawn solution on the same
+mesh resolution, mapped cell by cell since the nozzle changed, the last 250 averaged):
 
-| 3 mm above the bed | PR 339, uniform slot | as drawn, medium | strip, damped, coarse | fix 2, coarse |
+| 3 mm above the bed | PR 339, uniform slot | as drawn, medium | strip, damped, coarse | fix 2, coarse | fix 2, medium |
+|---|---|---|---|---|---|
+| the plate: mean (min–max), share ≥ 2.5 m/s | 2.88 (2.30–3.20), 96 % | 2.46 (0.19–13.61), 50 % | 3.01 (1.93–5.89), 82 % | 2.88 (2.04–3.67), 88 % | 2.87 (2.16–3.52), 90 % |
+| the blank nearest the nozzle | 3.10 (3.04–3.15), 100 % | 2.64 (0.29–12.74), 50 % | 3.25 (2.01–5.89), 92 % | 3.14 (2.64–3.67), 100 % | 3.09 (2.73–3.47), 100 % |
+| the middle blank | 2.92 (2.72–3.07), 100 % | 2.41 (0.39–9.06), 47 % | 2.97 (2.24–5.34), 85 % | 2.86 (2.46–3.32), 100 % | 2.89 (2.53–3.30), 100 % |
+| the blank nearest the collector | 2.66 (2.39–2.81), 99 % | 2.19 (0.20–7.03), 42 % | 2.72 (2.14–4.49), 68 % | 2.59 (2.22–2.98), 68 % | 2.61 (2.27–2.97), 74 % |
+| all three blanks: share ≥ 2.5 m/s | ≥ 99 % each | 46 % | 81 % | 89 % | 91 % |
+| bed shear, max over the blanks / the plate | 0.109 / 0.138 Pa | 0.924 / 0.924 Pa | 0.198 / 0.199 Pa | 0.104 / 0.145 Pa | 0.103 / 0.155 Pa |
+| plate area over the band's 0.118 Pa top | 0.3 % | 39.6 % | 9.7 % | 0.4 % | 0.5 % |
+| fume caught / escaped / stalled | 97 % / 0.3 % / – | 76 % / 11.2 % / 12 % | 85 % / 0.2 % / 14 % | 84 % / 0.2 % / 16 % | 90 % / 0.1 % / 10 % |
+
+| the gas path | as drawn, medium | strip, damped, coarse | fix 2, coarse | fix 2, medium |
 |---|---|---|---|---|
-| the plate: mean (min–max), share ≥ 2.5 m/s | 2.88 (2.30–3.20), 96 % | 2.46 (0.19–13.61), 50 % | 3.01 (1.93–5.89), 82 % | 2.88 (2.04–3.67), 88 % |
-| the blank nearest the nozzle | 3.10 (3.04–3.15), 100 % | 2.64 (0.29–12.74), 50 % | 3.25 (2.01–5.89), 92 % | 3.14 (2.64–3.67), 100 % |
-| the middle blank | 2.92 (2.72–3.07), 100 % | 2.41 (0.39–9.06), 47 % | 2.97 (2.24–5.34), 85 % | 2.86 (2.46–3.32), 100 % |
-| the blank nearest the collector | 2.66 (2.39–2.81), 99 % | 2.19 (0.20–7.03), 42 % | 2.72 (2.14–4.49), 68 % | 2.59 (2.22–2.98), 68 % |
-| all three blanks: share ≥ 2.5 m/s | ≥ 99 % each | 46 % | 81 % | 89 % |
-| bed shear, max over the blanks / the plate | 0.109 / 0.138 Pa | 0.924 / 0.924 Pa | 0.198 / 0.199 Pa | 0.104 / 0.145 Pa |
-| plate area over the band's 0.118 Pa top | 0.3 % | 39.6 % | 9.7 % | 0.4 % |
-| fume caught / escaped / stalled | 97 % / 0.3 % / – | 76 % / 11.2 % / 12 % | 85 % / 0.2 % / 14 % | 84 % / 0.2 % / 16 % |
+| slot exit along x, 0.25 mm: min–max (m/s), CoV | -1.4–12.3, 90 % | 0.4–5.3, 24 % | 0.5–3.6, 13 % | 0.6–3.1, 7 % |
+| the same in a 4 mm average: min–max, CoV | -1.1–11.3, 77 % | 2.3–4.3, 14 % | 2.5–3.1, 6 % | 2.6–3.0, 4 % |
+| distributor holes: flow min–max (L/min), CoV | 1.53–3.11, 16 % | 1.48–2.62, 14 % | 1.57–2.43, 14 % | 1.53–3.14, 17 % |
+| baffle holes: flow min–max (L/min), CoV | 2.42–3.18, 9 % | 1.62–2.04, 6 % | 1.58–2.06, 7 % | 2.54–3.17, 7 % |
+| ports: left / right (L/min) | 42.9 / 43.1 | 42.7 / 43.3 | 42.3 / 43.7 | 42.9 / 43.1 |
+| feed bore at the boss (static / total, Pa) | 1359 / 2504 | 1691 / 2836 | 2165 / 3613 | 2189 / 3637 |
+| plenum (Pa, 5 probes) | 1264–1469 | 1740–1878 | 1825–1956 | 1870–2158 |
+| box, over the ports (Pa) | 242 | 260 | 277 | 241 |
+| rear manifold, center / ends (Pa) | 129 / 19 | 130 / 43 | 146 / 54 | 133 / 24 |
+| feed bore (static) to the box (Pa) | 1118 | 1431 | 1888 | 1948 |
+| the screen strip (MK-27e): drop across it, total (flow-weighted) / static (Pa) | – | – | 333 / 133 | 545 / 209 |
 
-| the gas path | as drawn, medium | strip, damped, coarse | fix 2, coarse |
-|---|---|---|---|
-| slot exit along x, 0.25 mm: min–max (m/s), CoV | -1.4–12.3, 90 % | 0.4–5.3, 24 % | 0.5–3.6, 13 % |
-| the same in a 4 mm average: min–max, CoV | -1.1–11.3, 77 % | 2.3–4.3, 14 % | 2.5–3.1, 6 % |
-| distributor holes: flow min–max (L/min), CoV | 1.53–3.11, 16 % | 1.48–2.62, 14 % | 1.57–2.43, 14 % |
-| baffle holes: flow min–max (L/min), CoV | 2.42–3.18, 9 % | 1.62–2.04, 6 % | 1.58–2.06, 7 % |
-| ports: left / right (L/min) | 42.9 / 43.1 | 42.7 / 43.3 | 42.3 / 43.7 |
-| feed bore at the boss (static / total, Pa) | 1359 / 2504 | 1691 / 2836 | 2165 / 3613 |
-| plenum (Pa, 5 probes) | 1264–1469 | 1740–1878 | 1825–1956 |
-| box, over the ports (Pa) | 242 | 260 | 277 |
-| rear manifold, center / ends (Pa) | 129 / 19 | 130 / 43 | 146 / 54 |
-| feed bore (static) to the box (Pa) | 1118 | 1431 | 1888 |
-| the screen strip (MK-27e): drop across it, total (flow-weighted) / static (Pa) | – | – | 333 / 133 |
-
-- **The center streak is gone.** The slot exit's speed, in 4 mm bins, runs 2.5–2.9 m/s along the whole slot, with
-  2.9 m/s at the center where the strip alone left 4.1. CoV 13 % at 0.25 mm (the 4 mm ripple of the holes and the
-  slot's ends) and 6 % in a 4 mm average, against 77–90 % and 56–81 % as drawn.
-- **The bed:** 3 mm up the plate averages 2.88 m/s (PR 339: 2.88) and 89 % of the blanks' area is at 2.5 m/s or
-  more: 100 % of the near and middle blanks, 68 % of the far one (2.59 m/s mean, 2.22 at the slowest; PR 339: 2.66 and
-  2.39). The shear peaks at 0.104 Pa over the blanks and 0.145 Pa over the plate, with 0.4 % of the plate over the
-  band's 0.118 Pa top (PR 339: 0.109 / 0.138 Pa and 0.3 %): the powder stays put.
-- **Fume:** 84 % caught, 0.2 % escaping (PR 339: 97 % and 0.3 %). The rest stalls in the layer 0.5 mm up (from
-  0.5 mm 41 % is caught; from 1 mm 95 %, from 2 and 3 mm all).
-- **What is still short:** the far blank's lanes at x ≈ −15 and +12, which lie behind the holes that pass the least
-  (the distributor's flows still spread with a CoV of 14 %: the middle four holes, which the jet's edges still reach
-  past the pin, pass about 1.4 times the flow of those at |x| 10–30, against 1.6–1.7 times as drawn). The sheet is also thinner than PR 339's at the plate: 2.1 m/s at 1 mm up and 1.8 m/s at 5 mm over the
-  blanks (as drawn 2.2–2.5 and 2.2–2.4), so "2.5 m/s at 3 mm" holds at about 3 mm only.
-- **Pressure:** the feed's static pressure at the fitting is 2.17 kPa over the port ends (total 3.61 kPa), 1.89 kPa
-  over the box: about 0.65 kPa more than as drawn on the same mesh, from the strip (0.33 kPa) and the narrower feed bore (Ø6.6 against Ø7:
-  41.9 against 37.2 m/s). The plenum sits at 1.83–1.96 kPa, even along x within 0.13 kPa. The collector is as before
-  (ports 42.3 / 43.7 L/min, baffle CoV 7 %).
+- **The center streak is gone.** The slot exit's speed, in 4 mm bins, runs 2.5–2.9 m/s along the whole slot on the
+  coarse mesh and 2.6–3.0 m/s on the medium, with 2.9–3.0 m/s at the center where the strip alone left 4.1. CoV
+  13 % and 7 % at 0.25 mm (the 4 mm ripple of the holes and the slot's ends), 6 % and 4 % in a 4 mm average,
+  against 77–90 % and 56–81 % as drawn.
+- **The bed** (coarse / medium): 3 mm up the plate averages 2.88 / 2.87 m/s (PR 339: 2.88) and 89 / 91 % of the
+  blanks' area is at 2.5 m/s or more: 100 % of the near and middle blanks on both meshes, 68 / 74 % of the far one
+  (2.59 / 2.61 m/s mean, 2.22 / 2.27 at the slowest; PR 339: 2.66 and 2.39). The shear peaks at 0.104 / 0.103 Pa
+  over the blanks and 0.145 / 0.155 Pa over the plate, with 0.4 / 0.5 % of the plate over the band's 0.118 Pa top
+  (PR 339: 0.109 / 0.138 Pa and 0.3 %): the powder stays put.
+- **Fume:** 84 / 90 % caught, 0.2 / 0.1 % escaping (PR 339: 97 % and 0.3 %). The rest stalls in the layer 0.5 mm up
+  (from 0.5 mm 41 / 62 % is caught; from 1 mm 95 / 97 %, from 2 and 3 mm all).
+- **What is still short:** the far blank's slow lanes (x ≈ −15 and +12 on the coarse mesh, x 15–30 on the medium),
+  which lie behind the holes that pass the least (the distributor's flows still spread with a CoV of 14–17 %: on
+  the coarse mesh the middle four holes, which the jet's edges still reach past the pin, pass about 1.4 times the
+  flow of those at |x| 10–30, against 1.6–1.7 times as drawn). The sheet is also thinner than PR 339's at the
+  plate: 2.0–2.1 m/s at 1 mm up and 1.7–1.8 m/s at 5 mm over the blanks (as drawn 2.2–2.5 and 2.2–2.4), so
+  "2.5 m/s at 3 mm" holds at about 3 mm only.
+- **Pressure:** the feed's static pressure at the fitting is 2.17 / 2.19 kPa over the port ends (total 3.61 /
+  3.64 kPa), 1.89 / 1.95 kPa over the box: about 0.65 kPa more than as drawn on the same mesh, from the strip
+  (0.33 kPa) and the narrower feed bore (Ø6.6 against Ø7: 41.9 against 37.2 m/s). The plenum sits at 1.83–1.96 kPa
+  (medium 1.87–2.16). The collector is as before (ports 42.3 / 43.7 and 42.9 / 43.1 L/min, baffle CoV 7 %).
 - No end-fed tee was needed: the pin removes the center bump.
 
-The medium mesh (0.77 M cells, 500 iterations from the as-drawn medium solution) is running; its numbers follow.
+**Coarse against medium.** The medium mesh confirms the coarse: the plate's and the blanks' means agree within
+0.05 m/s, the blanks' shares within 6 points (the far blank 68 against 74 %), the shear's peaks within 0.01 Pa,
+the feed's pressure within 60 Pa; the fume caught rises from 84 to 90 % (as it rose with each mesh as drawn),
+and the slot exit evens further (CoV 13 to 7 %). One thing differs: on the medium mesh the feed's jet leaves the
+pin unevenly (the hole at x −6 passes 3.1 L/min, its mirror at +6 2.3), so the slot exit runs 2.7–3.0 m/s left of
+center and 2.6 m/s from x 8 to 40, and the far blank's slow lane moves from both sides of center to x 15–30. That is
+the pin's unsteady wake caught in a steady run; in the machine it would wander. No fine mesh was run.
 
 **Risks that remain:**
 
@@ -331,13 +344,13 @@ The medium mesh (0.77 M cells, 500 iterations from the as-drawn medium solution)
    would settle it.
 4. **The pin** needs a press fit in a 2 mm wall: ream to H7 and add a retaining compound so it neither walks nor
    leaks round its hole. Its loads are tiny (the jet's drag about 0.04 N).
-5. **The far blank** (68 % at 2.5 m/s or more): more resistance in the strip (four or five screens, 400–500 Pa)
-   would even the holes' lanes further, and about 97 L/min would lift the far blank's slowest point to 2.5 m/s at the
-   cost of more shear (speeds scale with the flow, shear roughly as its 1.5–1.8 power: about 0.17–0.18 Pa at the
-   plate's peak).
-   Neither was run.
-6. **Steady RANS, coarse and medium meshes only, no hose or tee losses.** The feed needs 2.2 kPa static at the
-   fitting plus the tube's loss; check that the regulator and the flow controller give 86 L/min against it.
+5. **The far blank** (68–74 % at 2.5 m/s or more): more resistance in the strip (four or five screens, 400–500 Pa)
+   would even the holes' lanes further, and about 97 L/min would lift the far blank's slowest point (coarse) to
+   2.5 m/s at the cost of more shear (speeds scale with the flow, shear roughly as its 1.5–1.8 power: about
+   0.17–0.18 Pa at the plate's peak). Neither was run.
+6. **Steady RANS, coarse and medium meshes only (the pin's wake settles differently on each), no hose or tee
+   losses.** The feed needs 2.2 kPa static at the fitting plus the tube's loss; check that the regulator and the
+   flow controller give 86 L/min against it.
 
 ## 6. What this does not do
 
