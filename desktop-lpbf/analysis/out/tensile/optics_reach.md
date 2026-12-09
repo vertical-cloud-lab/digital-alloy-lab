@@ -53,6 +53,20 @@ Reach of each opening as drawn (largest field radius passed, mm):
 | window clear aperture (Edmund 38-990) | 30.2 | 37.7 | 49.5 |
 | window retaining ring | 29.7 | 38.1 | 52.2 |
 
+## Options A and B: the beam's footprint at each opening (mm)
+
+x × y extent of the beam over the bar blanks, < 0.1 % clipped, the largest over k 0.33–0.62, and the round opening that would pass it (centred on the lens axis).
+
+| Opening | Drawn Ø | B: two 104 x 13 blanks on 112 x 34: x × y; round Ø | A: three 104 x 13 blanks on Ø120: x × y; round Ø |
+|---|---|---|---|
+| lid bore | 56 | 81 × 24; 84 | 81 × 35; 87 |
+| drawer opening | 46 | 80 × 24; 83 | 80 × 35; 86 |
+| cover slide clear aperture (Edmund 36-299) | 42.5 | 80 × 24; 82 | 80 × 35; 86 |
+| field stop (S25, L75; M50 insert Ø41) | 36 | 79 × 24; 82 | 79 × 35; 85 |
+| window flange bore | 42 | 78 × 23; 81 | 78 × 34; 84 |
+| window clear aperture (Edmund 38-990) | 45.72 | 76 × 23; 79 | 76 × 34; 82 |
+| window retaining ring | 44 | 74 × 23; 77 | 74 × 33; 80 |
+
 # FT-1 (PR 294): scan angles and the window stack
 
 f = 254.4 mm (LINOS F-Theta-Ronar, flat field ±78.5 mm), hurrySCAN 25 (galvo 1 on x ±0.26 rad, galvo 2 on y ±0.40 rad), 5 mm beam. PR 294's model: the chief ray from an exit pupil on the lens axis f/k above the focus, k 0.58–0.86, the beam counted to 2w. Checked against PR 294 at the Ø40 plate's edge: the cover-slide holder 3.3 mm to spare here, 2.8 mm in its CAD distance; the window's clear aperture 5.2 mm here, 5.4 mm in its analytic check.

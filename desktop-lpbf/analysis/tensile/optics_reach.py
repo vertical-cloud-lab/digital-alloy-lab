@@ -222,9 +222,41 @@ def ft1_apertures(pts, axis, centre, margin_w=2.0):
     return out
 
 
+# Full machine, options A and B: the beam's footprint (x and y extents, < 0.1 % clipped) at each opening of the lid stack
+# for the bar blanks as laid out by plates.py, so a slot-shaped stop or a rectangular slide can be sized.
+FULL_LAYOUTS = {
+    "B: two 104 x 13 blanks on 112 x 34": [(-52, 52, -14, -1), (-52, 52, 1, 14)],
+    "A: three 104 x 13 blanks on Ø120": [(-52, 52, -21.5, -8.5), (-52, 52, -6.5, 6.5), (-52, 52, 8.5, 21.5)],
+}
+
+
+def full_footprints(rects):
+    m = FULL
+    pts = _outline_rects(rects)
+    out = {}
+    for name, z0, z1, dia in m["aps"]:
+        rec = {}
+        for k in m["k"]:
+            hx = hy = rmax = 0.0
+            for i in range(6):
+                z = z0 + (z1 - z0) * i / 5
+                for x, y in pts:
+                    r = math.hypot(x, y)
+                    th = r / m["f"]
+                    s = chief_r(r, k, z, m["f"]) / r if r > 0 else 1.0
+                    e = 1.55 * beam_w(m["D"], m["f"], z) / math.cos(k * th)
+                    hx, hy = max(hx, abs(x * s) + e), max(hy, abs(y * s) + e)
+                    rmax = max(rmax, abs(r * s) + e)
+            rec[f"{k:.2f}"] = dict(x_by_y=(2 * hx, 2 * hy), round_d=2 * rmax)
+        out[name] = dict(drawn_d=dia, per_k=rec, worst_x_by_y=(max(v["x_by_y"][0] for v in rec.values()), max(v["x_by_y"][1] for v in rec.values())),
+                         worst_round_d=max(v["round_d"] for v in rec.values()))
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     res = run(FULL)
+    res["full_footprints"] = {n: full_footprints(r) for n, r in FULL_LAYOUTS.items()}
     ft1 = {name: ft1_apertures(*case) for name, case in FT1_CASES.items()}
     res["ft1"] = ft1
     (OUT / "optics_reach.json").write_text(json.dumps(res, indent=1))
@@ -238,6 +270,16 @@ def main():
           "| Opening | " + " | ".join(f"k {k}" for k in res["reach_as_drawn"]) + " |", "|---|" + "---|" * len(res["reach_as_drawn"])]
     for name, *_ in FULL["aps"]:
         L.append(f"| {name} | " + " | ".join(f"{res['reach_as_drawn'][k][name]:.1f}" for k in res["reach_as_drawn"]) + " |")
+    L += ["", "## Options A and B: the beam's footprint at each opening (mm)", "",
+          "x × y extent of the beam over the bar blanks, < 0.1 % clipped, the largest over k 0.33–0.62, and the round opening "
+          "that would pass it (centred on the lens axis).", "",
+          "| Opening | Drawn Ø | " + " | ".join(f"{n}: x × y; round Ø" for n in FULL_LAYOUTS) + " |", "|---|---|" + "---|" * len(FULL_LAYOUTS)]
+    for name, *_ in FULL["aps"]:
+        row = [name, f"{dict((a[0], a[3]) for a in FULL['aps'])[name]:g}"]
+        for n in FULL_LAYOUTS:
+            f_ = res["full_footprints"][n][name]
+            row.append(f"{f_['worst_x_by_y'][0]:.0f} × {f_['worst_x_by_y'][1]:.0f}; {f_['worst_round_d']:.0f}")
+        L.append("| " + " | ".join(row) + " |")
     L += ["", "# FT-1 (PR 294): scan angles and the window stack", "",
           "f = 254.4 mm (LINOS F-Theta-Ronar, flat field ±78.5 mm), hurrySCAN 25 (galvo 1 on x ±0.26 rad, galvo 2 on y ±0.40 rad), "
           "5 mm beam. PR 294's model: the chief ray from an exit pupil on the lens axis f/k above the focus, k 0.58–0.86, the beam "
