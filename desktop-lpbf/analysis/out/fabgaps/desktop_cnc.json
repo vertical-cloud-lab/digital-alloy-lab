@@ -2,11 +2,11 @@
  "full_machine": {
   "hybrid_on_76_parts": {
    "c_cn": {
-    "label": "Hybrid: make the seal and module parts, buy 12 catalogue swaps, outsource the rest to JLCCNC",
-    "labour_h": 148.0,
+    "label": "Hybrid: make the seal and module parts, buy 12 catalog swaps, outsource the rest to JLCCNC",
+    "labor_h": 148.0,
     "outside_usd": 5677,
     "materials_usd": 6377,
-    "total_usd_labour_free": 12054,
+    "total_usd_labor_free": 12054,
     "total_usd_at_65": [
      21674,
      21674
@@ -19,10 +19,10 @@
    },
    "c_us": {
     "label": "Hybrid with US instant quotes (SendCutSend etc.)",
-    "labour_h": 148.0,
+    "labor_h": 148.0,
     "outside_usd": 16456,
     "materials_usd": 6377,
-    "total_usd_labour_free": 22833,
+    "total_usd_labor_free": 22833,
     "total_usd_at_65": [
      32453,
      32453
@@ -103,7 +103,7 @@
    "vendor_usd_saved_jlccnc": 1223,
    "vendor_usd_saved_us": 5644,
    "eng_h_saved": 24.8,
-   "net_labour_h": [
+   "net_labor_h": [
     97.7,
     111.1
    ],
@@ -188,7 +188,7 @@
    "vendor_usd_saved_jlccnc": 1223,
    "vendor_usd_saved_us": 5644,
    "eng_h_saved": 24.8,
-   "net_labour_h": [
+   "net_labor_h": [
     99.8,
     119.7
    ],
@@ -283,7 +283,7 @@
    "vendor_usd_saved_jlccnc": 1968,
    "vendor_usd_saved_us": 7789,
    "eng_h_saved": 26.2,
-   "net_labour_h": [
+   "net_labor_h": [
     103.4,
     108.3
    ],

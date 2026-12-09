@@ -114,7 +114,7 @@ def full_machine():
     for r in rows:
         s = r["slug"]
         p, h = dfm[s], h3[s]
-        route = "BYU (make)" if s in make else "catalogue (buy)" if s in buy else "outside (JLCCNC or US)"
+        route = "BYU (make)" if s in make else "catalog (buy)" if s in buy else "outside (JLCCNC or US)"
         lathe = "lathe" in r["machine"].lower() or "saw" in r["machine"].lower()
         d = dict(machine_kind="full machine", id=s[:60], part=r["part"][:70], mat=r["mat"], bbox=p["bbox_mm"],
                  route=route, seal=r["seal"], lathe=lathe, cam_h=r["cam"], setups_3axis=int(h["setups_3axis"]),
@@ -126,8 +126,8 @@ def full_machine():
         removed = (p["stock_cm3"] or 0.0) * (p["removed_pct"] or 0.0) / 100.0 if p["time_min"]["rough"] else 0.0
         fin_min = p["time_min"]["finish"] + p["time_min"]["holes"]
         for m, M in MACHINES.items():
-            if route == "catalogue (buy)":
-                cls, why = "buy", "a catalogue part in the hybrid"
+            if route == "catalog (buy)":
+                cls, why = "buy", "a catalog part in the hybrid"
             elif r["seal"] or float(h["deburr_inspect_h"]) >= 1.0:     # hours.py's SEAL list (it has D7's LP blanking cap)
                 cls, why = "BYU", "sealing faces: flatness 0.025 mm, Ra 0.8 um"
             elif r["mat"] not in M["mats"]:
@@ -207,8 +207,8 @@ def ft1():
 def totals_full(parts, R, extras):
     """What moves from the hybrid's outside list to the desktop mill, and what that does to its cost and calendar."""
     res = {}
-    base = {k: dict(label=R[k]["label"], labour_h=R[k]["labour_h"], outside_usd=R[k]["outside_usd"],
-                    materials_usd=R[k]["materials_usd"], total_usd_labour_free=R[k]["total_usd_labour_free"],
+    base = {k: dict(label=R[k]["label"].replace("catalogue", "catalog"), labor_h=R[k]["labour_h"], outside_usd=R[k]["outside_usd"],
+                    materials_usd=R[k]["materials_usd"], total_usd_labor_free=R[k]["total_usd_labour_free"],
                     total_usd_at_65=R[k]["total_usd_at_65"], ready_weeks=R[k]["ready_weeks"],
                     critical=R[k]["critical"]) for k in ("c_cn", "c_us")}
     res["hybrid_on_76_parts"] = base
@@ -236,9 +236,9 @@ def totals_full(parts, R, extras):
             hours_at_vmc=vmc_h, person_h=ph, machine_h=mh,
             vendor_usd_saved_jlccnc=round(cn + ship), vendor_usd_saved_us=round(us),
             eng_h_saved=round(eng, 1),
-            net_labour_h=[round(ph[0] - eng, 1), round(ph[1] - eng, 1)],
+            net_labor_h=[round(ph[0] - eng, 1), round(ph[1] - eng, 1)],
             capex_usd=capex,
-            # labour free (students): the machine pays back only through vendor $ saved
+            # labor free (students): the machine pays back only through vendor $ saved
             payback_on_full_machine_jlccnc=round((cn + ship) / capex[0], 2),
             payback_on_full_machine_us=round(us / capex[0], 2),
             # at $65/h for lab hours (the PML rate route_calcs uses)
@@ -314,10 +314,10 @@ def write(parts, ftp, T, F):
          "## The hybrid route on today's 76 parts (route_calcs re-evaluated in memory)", "",
          "| Route | Lab hours | Outside $ | $ with labor free | Ready (weeks) | Critical path |", "|---|---|---|---|---|---|"]
     for k, v in T["hybrid_on_76_parts"].items():
-        L.append(f"| {v['label']} | {v['labour_h']} | {fmt_usd(v['outside_usd'])} | {fmt_usd(v['total_usd_labour_free'])} | "
+        L.append(f"| {v['label']} | {v['labor_h']} | {fmt_usd(v['outside_usd'])} | {fmt_usd(v['total_usd_labor_free'])} | "
                  f"{v['ready_weeks'][0]}–{v['ready_weeks'][1]} | {v['critical']} |")
     hc = T["hybrid_counts"]
-    L += ["", f"The hybrid makes {hc['make']} parts at BYU, buys {hc['buy']} as catalogue parts and sends {hc['out']} out "
+    L += ["", f"The hybrid makes {hc['make']} parts at BYU, buys {hc['buy']} as catalog parts and sends {hc['out']} out "
           f"({hc['drawings_out_h']:.1f} h of drawings and {hc['receive_out_h']:.1f} h of receiving for them).", "",
           "## Full machine: what each mill could take off the outside list", "",
           "| | Carvera | Carvera Air | Langmuir MR-1 |", "|---|---|---|---|"]

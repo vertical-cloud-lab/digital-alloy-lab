@@ -6,10 +6,10 @@ Written by [`analysis/fabgaps/desktop_cnc.py`](../../fabgaps/desktop_cnc.py) for
 
 | Route | Lab hours | Outside $ | $ with labor free | Ready (weeks) | Critical path |
 |---|---|---|---|---|---|
-| Hybrid: make the seal and module parts, buy 12 catalogue swaps, outsource the rest to JLCCNC | 148.0 | $5,677 | $12,054 | 7.0–12.0 | honing loop |
+| Hybrid: make the seal and module parts, buy 12 catalog swaps, outsource the rest to JLCCNC | 148.0 | $5,677 | $12,054 | 7.0–12.0 | honing loop |
 | Hybrid with US instant quotes (SendCutSend etc.) | 148.0 | $16,456 | $22,833 | 7.0–12.0 | honing loop |
 
-The hybrid makes 12 parts at BYU, buys 12 as catalogue parts and sends 52 out (32.0 h of drawings and 16.0 h of receiving for them).
+The hybrid makes 12 parts at BYU, buys 12 as catalog parts and sends 52 out (32.0 h of drawings and 16.0 h of receiving for them).
 
 ## Full machine: what each mill could take off the outside list
 
