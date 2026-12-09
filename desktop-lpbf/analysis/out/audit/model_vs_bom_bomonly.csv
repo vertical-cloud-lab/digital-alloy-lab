@@ -116,15 +116,15 @@ Window retaining ring (Ø80 opening; spigot bottoms metal-to-metal: squeeze set 
 "Field-stop aperture, M50 insert (Ø41, passive beam limit; swapped with the module)",process,6061-T6 aluminium,0.064,custom (machined),L7,,,F5,,,custom,
 "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",process,6061-T6 aluminium,0.189,custom (machined),A2,,,G1,,,custom,
 "Cover slide (Ø100 x 2 mm fused silica, NIR II coat, Edmund #29-621; consumable)",process,UV fused silica,0.035,bought,A2,,36-299,A2,,,real part priced,"Edmund 36-299, Ø50 x 2 mm (optics-bom.csv O12)"
-"Drawer O-ring (FKM 75A 2-040 in a half-dovetail groove, seals on the lid's front face)",process,FKM (Viton) 75A,0.001,bought,A2,,2-040,G8,seal-parts.csv:row12,7.56,real part priced,
+"Drawer O-ring (FKM 75A 2-040 in a half-dovetail groove, seals on the lid's front face)",process,FKM (Viton) 75A,0.001,bought,A2,,2-040,G8,seal-parts.csv:row12 seal-parts.csv:row13,7.56,real part priced,
 Drawer latches: 2 x quarter-turn latch studs (envelope),process,304 stainless,0.02,bought,A2,,,G1,,,generic,seals.md: no catalogue quarter-turn latch fits the 20 mm plate
 Drawer latch receptacles in the lid (2 x quarter-turn latch),process,304 stainless,0.01,bought,A2,,,G1,,,generic,seals.md: no catalogue quarter-turn latch fits the 20 mm plate
 "Drawer-closed sensor (inductive M12, on the lid's front face, sees the plate's end)",process,mixed (vendor unit; mass from datasheet or estimate),0.02,bought,A1,,PAM-AP-1H,A1,options-vendors.csv:A1,12.5,real part priced,
 "Gas knife (cover-slide purge, 316L)",process,316L stainless,0.025,custom (sheet),L7,,,G1,,,custom,
 Dose chute (316L),process,316L stainless,0.217,custom (sheet),M4,,,M4,,,custom,
 "Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)",process,6061-T6 aluminium,0.471,custom (machined),M4,,,M4,,,custom,
-"Metering-base O-ring on the lid (FKM 75A 2-040, round the dose slot)",process,FKM (Viton) 75A,0.001,bought,M4,,2-040,G8,seal-parts.csv:row12,7.56,real part priced,
-"Metering-base dock-face O-ring (FKM 75A 2-040, seals the reservoir's base plate)",process,FKM (Viton) 75A,0.001,bought,M4,,2-040,G8,seal-parts.csv:row12,7.56,real part priced,
+"Metering-base O-ring on the lid (FKM 75A 2-040, round the dose slot)",process,FKM (Viton) 75A,0.001,bought,M4,,2-040,G8,seal-parts.csv:row12 seal-parts.csv:row13,7.56,real part priced,
+"Metering-base dock-face O-ring (FKM 75A 2-040, seals the reservoir's base plate)",process,FKM (Viton) 75A,0.001,bought,M4,,2-040,G8,seal-parts.csv:row12 seal-parts.csv:row13,7.56,real part priced,
 "NFC reader antenna (in the dock's side face, reads the tag on the reservoir plate's edge)",process,mixed (vendor unit; mass from datasheet or estimate),0.01,bought,A1,,364,A1,options-vendors.csv:A1,39.95,real part priced,
 Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring),process,316L stainless,0.055,custom (machined),M4,,,R1,,,custom,machined 316L; not in hours.csv
 Roller shaft: magnetic-fluid rotary feedthrough Ferrotec SSL-005-NN in the metering base (M8 x 1 nose; FKM face O-ring),process,mixed (vendor unit; mass from datasheet or estimate),0.06,bought,M4,Ferrotec SSL-005-NN,SSL-005-NN,M4,seal-parts.csv:row30,,real part unpriced,

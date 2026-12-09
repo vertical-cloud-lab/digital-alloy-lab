@@ -720,7 +720,7 @@ Most of these are expected: stock for the custom parts (a plate or bar has no pa
 | plate-materials.csv | 11 | plate-material options (study) 11 |
 | robot-tooling.csv | 32 | robot cell 32 |
 | safety-parts.csv | 28 | room safety, PPE or option 28 |
-| seal-parts.csv | 18 | alternative (qty 0) 2; other 8; stock for custom parts 8 |
+| seal-parts.csv | 17 | alternative (qty 0) 2; other 7; stock for custom parts 8 |
 | vendor-lookups.csv | 30 | other 30 |
 | vendor-parts.csv | 3 | other 3 |
 

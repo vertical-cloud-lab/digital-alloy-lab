@@ -315,7 +315,7 @@ safety reviews.
 | What it is | a purge box: used IPG 400 W laser, used hurrySCAN 25, RTC4, f = 254 mm lens, two stock stages, one Ø40 mm heated plate | three build modules on a VLM tray, pumped and purged, robot-served, with the monitoring ports |
 | Cost | $30.6k–49.8k with its monitoring set | $117.6k–197.0k all new across the BOM's range (since item 4's tensile-bar modules; $108.1k–179.2k after item 3, $88.4k–179.2k before); at spec, $135.2k all new and $91.6k–97.3k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
 | First result | first coupons 3.5 to 11 weeks after the orders, set by how the shop is staffed | assembled at 10–11.5 weeks with the laser chain used and the parts split between BYU's shop and vendors; 13–16 weeks with a new laser; commissioning follows |
-| Shop hours | 81–166 | 331 |
+| Shop hours | 81–166 | 370 on the 4th-axis plan since the tensile-bar modules (331 when this was decided) |
 | Oxygen | 100–1,000 ppm (flow purge, no vacuum) | about 1–2 ppm in theory, a few to tens of ppm at the sensor |
 | What it leaves open | builds taller than 15 mm, plates other than Ø40, vacuum, the robot | nothing in scope, but nothing is learned on powder until it is assembled |
 

@@ -129,7 +129,8 @@ def main():
         min(AS568_2XX.items(), key=lambda kv: abs(per_in / (math.pi * kv[1]) - 1.02))
     cs = 3.53
     rc = r_in + cs / 2
-    lid = dict(gland="lid", ring="3.53 mm cord (vulcanized splice)", n=1, cs=cs, kind="face", closure="chamber lid (20 x M5)",
+    # 16 lid screws since 2026-12-09 (joints.py: the upper slot and the Ø100 slide's drawer took four of the 20)
+    lid = dict(gland="lid", ring="3.53 mm cord (vulcanized splice)", n=1, cs=cs, kind="face", closure="chamber lid (16 x M5)",
                inner_perimeter_mm=round(per_in, 1), centreline_mm=round(per_in + math.pi * P["gland_w"], 1),
                moulded_alternative=best[0], moulded_id=best[1],
                moulded_installed_stretch_pct=round(100 * (per_in / (math.pi * best[1]) - 1), 2),
