@@ -12,16 +12,42 @@ with `--bed t3` (or `--bed d25`). Numbers: [`thermal_t3.json`](thermal_t3.json).
 ([`thermal.md`](thermal.md), [`thermal.json`](thermal.json)) are unchanged. Re-run on this commit with the X-LSM150B,
 they give 11.0 + 45.8 W, as before.
 
+**Update: MK-27 as drawn** (commit 262e1da, run on 2535e1a). The nozzle and collector are now drawn as made:
+
+- 6061 bodies from z 2, on 2 mm PEEK base plates (MK-27b/d);
+- the base plates close the slot channel, the plenum and the manifold from below, so the argon also runs over PEEK
+  there;
+- the nozzle body is x ±67.5 and the well block 136 long.
+
+The rows marked *as drawn* re-run three cases on that geometry: steady with the argon on (lasing), steady idle, and
+the 4 + 4 warm-up. The other rows are kept as first run on e03178c: the 304 stand-ins with bare joints, and with
+3 mm PEEK spacers.
+
 ### Short answer
 
-- **Heater power at the set point.** This holds the substrate top center and the block thermocouple at 200 °C,
-  with the fan (box air 39 °C) and the argon on.
+- **MK-27 as drawn: 31.3 + 77.2 = 108.5 W with the argon on, and 24.1 + 62.3 = 86.4 W idle** (plate + block, fan).
+  - That is within 2.5 W of the 3 mm spacer case (106.0 / 87.5 W). The 2 mm PEEK base plates do the spacers'
+    job.
+  - The block spans **196.4-202.7 °C (6.2 K)** with the argon on, and 197.5-201.9 °C (4.4 K) idle.
+  - The argon leaves the nozzle at 36 °C and the collector's ports at **63 °C**. It carries 46.6 W out.
+  - The top face over the blanks spans 0.65 K with the argon on and 0.25 K idle. The nozzle body averages 46 °C
+    and the collector 79 °C.
+  - Warm-up (4 + 4, 400 W): the substrate is at 199 °C after **8.9 min**, and the block thermocouple after
+    **15.1 min**.
+  - **The HRP-600-24 choice does not change.** The warm-up still draws 400 W (67 % of its rating), and its steady
+    duty is 14-18 %.
+  - **The dwell results do not change.** The +5, +10 and +20 K rows need at most 66.6 W absorbed. As drawn, the
+    block heater still has ~45 W in hand there. Only the no-dwell case at A = 0.6 (+50 K, 125 W) changes: as drawn
+    the block heater would switch off at about 115 W absorbed, so that case would run hotter. These are estimates;
+    the laser cases were not re-run.
+- **Heater power at the set point, MK-27 as first drawn** (304, bare joints, e03178c). This holds the substrate top
+  center and the block thermocouple at 200 °C, with the fan (box air 39 °C) and the argon on.
   - It takes **30.2 W in the plate and 134.6 W in the block: 165 W**. Idle, with the argon off, it is 24.6 + 92.5 =
     117 W. In still air (box air 71 °C) it is 148.6 W with the argon on.
   - The plate's four cartridges are 6.6 times what it needs.
   - The block's four carry 67 % of their 200 W with the argon on.
   - The plate thermocouple reads 201.4 °C when the substrate top is at 200 °C.
-- **Where it goes.** 92 W of the block's heat flows by conduction into the 304 nozzle and collector bolted to its top. The argon running
+- **Where it goes** (bare joints). 92 W of the block's heat flows by conduction into the 304 nozzle and collector bolted to its top. The argon running
   through them carries 71 W of it out, and the argon over the bed picks up another 18 W. In all, **89 W leaves in
   the argon**, which is heated from 25 °C to 97 °C at the exhaust. The box air gets 71 W, and the floor 5 W.
 - **Insulating spacers under the nozzle and collector are the biggest change available** (3 mm of PEEK modeled).
@@ -29,6 +55,7 @@ they give 11.0 + 45.8 W, as before.
   - The block's spread drops from 16 K to 7 K.
   - The exhaust leaves at 62 °C instead of 97 °C.
   - The whole bed reaches 199 °C 3.7 min sooner.
+  - MK-27 as drawn has them: its 2 mm PEEK base plates give 108.5 W with the argon on and 86.4 W idle.
 - **Uniformity.** Over the three blanks (plate-local x −52..52, y −22.5..22.5) the top face is **199.66-200.44 °C
   (0.78 K)** with the argon on, and 0.29 K with it off.
   - The ends run 0.23 K *warmer* than the middle, not cooler.
@@ -50,10 +77,11 @@ they give 11.0 + 45.8 W, as before.
   - Capping the plate at 150 W (350 W in all) adds 1-2 min. Capping it at 100 W (300 W) adds 3-5 min.
   - **Moving two cartridges from the plate to the block (2 + 6, still 400 W)** brings the whole bed to 199 °C in
     13.8 min, and the plate stays within 5 K of the block on the way up.
+  - With MK-27 as drawn, the 4 + 4 brings the substrate to 199 °C in 8.9 min and the block in 15.1 min.
 - **Supply.** Eight 50 W cartridges draw 400 W, 16.7 A at 24 V, against the LRS-350-24's 14.6 A.
   - The LRS-350-24 would only work with the controller capping the total, with no margin for cartridge tolerance.
   - A **600 W supply (HRP-600-24 class)** runs all eight at 67 % of its rating during warm-up. Its steady duty is
-    88-165 W (15-28 %).
+    88-165 W (15-28 %), or 86-109 W (14-18 %) with MK-27 as drawn.
 - **The bars' dwell.** Inputs: 8,321 J delivered per layer into three 104 x 13 mm bars at build_time_v2.py's starting
   set, with 33.0 s of laser-on time in a 39.9 s layer (83 %).
   - With no dwell, the blanks' mean climbs to **+18 K at A = 0.3** (62.6 W absorbed) and **+50 K at A = 0.6**
@@ -65,6 +93,8 @@ they give 11.0 + 45.8 W, as before.
   - At A = 0.6 a layer lifts the blanks' mean by 18 K, so the band has to apply to the cycle mean, not the peak.
 - **What helps the dwell most.** Run the block 20 K below the plate, with the plate heater off, during a build.
   - This allows **82.8 W**: no dwell at A = 0.3, a 60 s layer at A = 0.6, and 4.1-6.2 h for 11 mm.
+  - With MK-27 as drawn the block heater would keep only ~14 W at that point (an estimate), and would about run out
+    at the +20 K row's 102.8 W.
 - **Ø25: yes.** One 50 W axial cartridge carries **7.4 W** at the set point (15 % duty), and the Ø40 block's
   4 x 50 W carry 49.7 W.
   - The Ø24.8 top is within 0.06 K.
@@ -73,7 +103,8 @@ they give 11.0 + 45.8 W, as before.
 
 **Recommended for the CAD** (`cad/ft_model.py` not edited here):
 1. Insulating spacers (about 3 mm, PEEK or glass-mica) between the block top and the nozzle and collector, with as
-   few stainless screws as hold them.
+   few stainless screws as hold them. **Done in 262e1da** as MK-27's 2 mm PEEK base plates. The FE gives 108.5 W
+   with them, against 106.0 W with 3 mm spacers and 165 W with bare joints.
 2. An HRP-600-24-class supply for the heaters.
 3. Two of the plate's cartridges moved to the block, giving 2 + 6:
    - plate: 2 x Ø6 x 20 from below at plate-local (±36, 0), on the center line between the drawn rows;
@@ -81,12 +112,15 @@ they give 11.0 + 45.8 W, as before.
      z −40 to −20 under the top, beneath the nozzle and the collector where the block runs coolest. They clear the
      Macor standoffs at (±48, ±40), but the leads need room in the gap under the block.
 
-   The 4 + 4 as drawn also works. Option 3 is about warm-up time and the block's cool spots, not capacity.
+   The drawn 4 + 4 layout also works. Option 3 is about warm-up time and the block's cool spots, not capacity.
+   With MK-27 as drawn the block spreads only 6.2 K, so option 3 is now mainly about warm-up time. The 2 + 6 was
+   not re-run as drawn.
 
 ### Steady at 200 °C
 
 The plate loop and the block loop hold the substrate top center and the block thermocouple (in the −x end wall, 8 mm below the top) at
-200 °C. FE on 70k nodes.
+200 °C. FE on 70k nodes; the as-drawn rows use 80k, which includes the meshed PEEK base plates. The first six rows
+are MK-27 as first drawn (304, on e03178c): bare joints, then 3 mm PEEK spacers.
 
 | Case | Plate + block = total (W) | Plate TC (°C) | Over the blanks: range / ends − middle (K) | Block, min-max (°C) | X-LSM150B mean / max (°C) | X-VSR20A platform (°C) | Argon out (°C) | Box-air load (W) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -96,6 +130,8 @@ The plate loop and the block loop hold the substrate top center and the block th
 | Still air, argon off | 19.6 + 73.1 = 92.8 | 200.83 | 0.23 / +0.14 | 197.0-202.1 | 58.7 / 71.0 | 27.8 | - | 77.3 |
 | Fan, argon on, spacers | **30.8 + 75.2 = 106.0** | 201.56 | 0.68 / +0.21 | 196.0-203.1 | 36.7 / 39.0 | 26.6 | 62.1 | 55.2 |
 | Fan, argon off, spacers | 23.8 + 63.6 = 87.5 | 201.04 | 0.27 / +0.17 | 197.1-202.0 | 36.7 / 39.0 | 26.6 | - | 82.6 |
+| **Fan, argon on, MK-27 as drawn** | **31.3 + 77.2 = 108.5** | 201.55 | 0.65 / +0.21 | 196.4-202.7 | 36.7 / 39.0 | 26.6 | 62.6 | 56.9 |
+| Fan, argon off, MK-27 as drawn | 24.1 + 62.3 = 86.4 | 201.03 | 0.25 / +0.16 | 197.5-201.9 | 36.7 / 39.0 | 26.6 | - | 81.5 |
 
 The box air is 39 °C with the fan and 71 °C in still air, as in the study and the Ø40 FE. In the still-air rows the
 hotter box air cuts the load.
@@ -109,45 +145,53 @@ and this bed alone sets the box air at:
 | Argon on | 31.6 °C | 47.1 °C |
 | Idle | 35.4 °C | 59.8 °C |
 | With spacers | 30.1-32.7 °C | 42.1-50.6 °C |
+| MK-27 as drawn | 30.3-32.6 °C | 42.7-50.3 °C |
 
 The study's 39 °C and 71 °C add the laser and other loads. They are kept here so the cases compare with the Ø40.
 
-**Where the heat goes** (fan, argon on):
+**Where the heat goes** (fan, argon on). As drawn, "nozzle and collector" includes their PEEK base plates, which
+floor the slot channel, the plenum and the manifold:
 
-| Path | W |
-|---|---:|
-| Plate heaters → plate stack | 30.2 |
-| Plate stack → its top and edges (cross-flow, radiation) | 21.1 |
-| Plate stack → block (the 0.1 mm gap and the rope seal) | 6.6 |
-| Plate stack → rod | 2.5 |
-| Block heaters → block (plus the plate stack's 6.6 W) | 134.6 |
-| Block → nozzle and collector, through the joints (2,000 W/m²K) | **91.8** |
-| Block → its own faces (natural convection, radiation, its top in the cross-flow) | 46.8 |
-| Block → Macor standoffs | 2.6 |
-| Nozzle and collector → argon inside them (nozzle 43.8, collector 26.9) | 70.7 |
-| Nozzle and collector → their outer faces | 21.0 |
-| Argon over the bed (substrate and block top) | 18.1 |
-| **Out with the argon** | **88.8** |
-| Into the box air | 71.0 |
-| Through the box floor to the room | 4.9 |
+| Path | Bare joints (W) | MK-27 as drawn (W) |
+|---|---:|---:|
+| Plate heaters → plate stack | 30.2 | 31.3 |
+| Plate stack → its top and edges (cross-flow, radiation) | 21.1 | 23.1 |
+| Plate stack → block (the 0.1 mm gap and the rope seal) | 6.6 | 5.7 |
+| Plate stack → rod | 2.5 | 2.5 |
+| Block heaters → block (plus the plate stack's share, above) | 134.6 | 77.2 |
+| Block → nozzle and collector, through the joints (bare: 2,000 W/m²K; as drawn: 2 mm PEEK) | **91.8** | **30.8** |
+| Block → its own faces (natural convection, radiation, its top in the cross-flow) | 46.8 | 49.5 |
+| Block → Macor standoffs | 2.6 | 2.6 |
+| Nozzle and collector → argon inside them | 70.7 (nozzle 43.8, collector 26.9) | 25.1 (nozzle 14.2, collector 11.0) |
+| Nozzle and collector → their outer faces | 21.0 | 5.7 |
+| Argon over the bed (substrate and block top) | 18.1 | 21.5 |
+| **Out with the argon** | **88.8** | **46.6** |
+| Into the box air | 71.0 | 56.9 |
+| Through the box floor to the room | 4.9 | 4.9 |
 
 **The argon** (86 L/min, 1.24 W/K):
 
-| Point | Bare joints | With spacers |
-|---|---:|---:|
-| Cylinder | 25 °C | 25 °C |
-| Plenum and distributor holes | +34.8 W | - |
-| Nozzle exit | 60 °C | 37 °C |
-| Over the bed (mean) | 68 °C | 45 °C |
-| Collector inlet | 75 °C | - |
-| Out of the collector's ports | **97 °C** | 62 °C |
-| Nozzle body, mean | 137 °C | 62 °C |
-| Collector body, mean | 165 °C | 87 °C |
+| Point | Bare joints | With spacers | MK-27 as drawn |
+|---|---:|---:|---:|
+| Cylinder | 25 °C | 25 °C | 25 °C |
+| Plenum and distributor holes | +34.8 W | +11.4 W | +6.8 W |
+| Slot channel | +8.3 W | +2.8 W | +7.2 W |
+| Nozzle exit | 60 °C | 37 °C | 36 °C |
+| Over the bed (mean) | 68 °C | 45 °C | 45 °C |
+| Collector inlet | 75 °C | 54 °C | 54 °C |
+| Out of the collector's ports | **97 °C** | 62 °C | **63 °C** |
+| Nozzle body, mean | 137 °C (304) | 62 °C (304) | 46 °C (6061) |
+| Collector body, mean | 165 °C (304) | 87 °C (304) | 79 °C (6061) |
 
 Most of the bare nozzle's 43.8 W goes in at the plenum and the distributor holes (34.8 W). The 1/2 in. exhaust hoses,
 the tee and whatever filter sits on the exhaust should be rated for about 100 °C, or have the spacers. The warmer
 argon does not hurt the plate: the spread over the blanks is 0.78 K with the 60 °C argon and 0.68 K with the 37 °C
 argon.
+
+As drawn, the exhaust leaves at 63 °C. Half of the nozzle's 14.2 W goes in at the slot channel (7.2 W), whose PEEK
+floor sits on the 200 °C block. The base plates run from 197-199 °C where they sit on the block down to 38 °C
+(the nozzle's) and 69 °C (the collector's). Their means are 103 °C and 141 °C. The slot channel's pickup in the first two columns is
+understated (see Method).
 
 **Uniformity.** The profile along the plate (figure, bottom) is flat to 0.3 K. The ends sit 0.2 K above the middle,
 and the cartridges at x ±36 hold the ends up. The spread over the blanks is front to back: the bars average 199.89,
@@ -167,7 +211,8 @@ plate's middle at (0, −8.5).
 | Back long wall, ends | 202.8 |
 | Hottest point: at a cartridge | 206.1 |
 
-With the spacers the block spans 196.0-203.1 °C, and with the argon off 196.3-202.7 °C.
+With the spacers the block spans 196.0-203.1 °C, and with the argon off 196.3-202.7 °C. With MK-27 as drawn it
+spans 196.4-202.7 °C with the argon on (the bore wall 196.8-201.2 °C), and 197.5-201.9 °C idle.
 
 **Clearance.** At the set point the plate is 3-4 K warmer than the bore's long walls. That closes the 0.1 mm
 per-side end clearance along x by 4-5 µm (1-2 µm idle). The worst cases are below: −41 µm during the 4 + 4 warm-up, and
@@ -187,34 +232,40 @@ averaged across the blanks, argon on and off.*
 The bed warms from 20 °C under PI, with the argon off (idle purge) and the box air at 39 °C. The loops are the Ø40's,
 with gains as fractions of each group's full power. Each variant below caps a group's total power. The 2 + 6 and
 4 + 6 rows put the block's 300 W through the four drawn cartridge positions, which is a fair stand-in for the warm-up
-time but not for where the heat goes. FE on 46k nodes.
+time but not for where the heat goes. FE on 46k nodes; the as-drawn row uses 53k. All rows but the last are MK-27
+as first drawn (304, on e03178c).
 
 | Heaters (plate + block) | W | Substrate at 190 / 199 °C | Substrate within ±1 K | Block TC at 190 / 199 °C | Plate ahead of the block, max | End clearance change, min |
 |---|---:|---:|---:|---:|---:|---:|
-| **4 + 4 x 50 W as drawn** | 200 + 200 | 8.1 / **9.6 min** | 12.9 min | 9.8 / **18.5 min** | 31 K | −41 µm |
+| **4 + 4 x 50 W** (the drawn layout), bare joints | 200 + 200 | 8.1 / **9.6 min** | 12.9 min | 9.8 / **18.5 min** | 31 K | −41 µm |
 | Plate held to 150 W (the LRS-350-24's 350 W) | 150 + 200 | 10.0 / 11.5 min | 14.4 min | 11.0 / 19.6 min | 18 K | −24 µm |
 | Plate held to 100 W (2 + 4) | 100 + 200 | 12.8 / 14.6 min | 14.6 min | 12.7 / 21.2 min | 6.5 K | −8 µm |
 | **2 + 6 x 50 W** | 100 + 300 | 9.9 / 11.7 min | 11.7 min | 8.7 / **13.8 min** | 4.8 K | −6 µm |
 | 4 + 6 x 50 W | 200 + 300 | 6.8 / 7.9 min | 7.9 min | 7.1 / 12.9 min | 16 K | −20 µm |
 | 4 + 4, spacers under the nozzle and collector | 200 + 200 | 7.4 / 8.6 min | 10.9 min | 8.3 / **14.8 min** | 22 K | −29 µm |
+| **4 + 4, MK-27 as drawn** (6061 on 2 mm PEEK) | 200 + 200 | 7.6 / **8.9 min** | 11.5 min | 8.7 / **15.1 min** | 24 K | −32 µm |
 
 - The block is the slow part. With 4 x 50 W the block TC reaches 190 °C in 9.8 min, then takes another 8.7 min to
   reach 199 °C.
   - That last part is the PI's integral time of 400 s, so a feed-forward of the block's steady power, or a shorter
     integral time, would trim it.
   - The time to 190 °C is set by the heat: the block holds 581 J/K and its nozzle and collector another 231 J/K.
+    As drawn, the 136 mm block holds 616 J/K.
 - The 2 + 6 layout gets both loops to 199 °C within 2 min of each other. In the 2 + 6 run the block leads at first,
   which opens the clearance by up to 21 µm, and the plate never runs more than 5 K ahead.
 - The spacers decouple the nozzle and collector's 231 J/K and cut the steady load. They save 3.7 min with the same 4 + 4.
-- The steady load at the end of the hour is 25.7 + 91.2 = 117 W idle (24.7 + 62.8 W with spacers). The first hour
-  takes 0.59 MJ (0.48 MJ with spacers).
+- MK-27 as drawn does the same. Its 6061 bodies hold 115 J/K behind the PEEK, and the block thermocouple is at
+  199 °C after 15.1 min, 3.4 min sooner than with bare joints.
+- The steady load at the end of the hour is 25.7 + 91.2 = 117 W idle (24.7 + 62.8 W with spacers, 24.1 + 62.7 W as
+  drawn). The first hour takes 0.59 MJ (0.48 MJ with spacers or as drawn).
 - The X-VSR20A's platform comes within 1 K of its final 26.5 °C after 60 min and within 0.5 K after 82 min (85 min
   on the Ø40). That is the room warming it, not the bed.
 
 ![Warm-up](thermal-t3-warmup.png)
 
 *Warm-up from 20 °C: substrate top (solid) and block TC (dashed); total heater power; the change in the 0.1 mm
-end clearance along x, where negative means closing.*
+end clearance along x, where negative means closing. Four of the table's rows are drawn: the 4 + 4 with bare joints,
+the 150 W plate cap, the 2 + 6, and the 4 + 4 with MK-27 as drawn.*
 
 **The supply.** At 24 V a 50 W cartridge draws 2.08 A.
 
@@ -223,24 +274,27 @@ end clearance along x, where negative means closing.*
 | All eight cartridges on (warm-up) | 400 W | 16.7 A |
 | Steady, fan, argon on (the worst case) | 165 W | 6.9 A |
 | Steady with spacers | 88-106 W | 3.7-4.4 A |
+| Steady, MK-27 as drawn (idle to lasing) | 86-109 W | 3.6-4.5 A |
 
 - **LRS-350-24** (350 W, 14.6 A): short by 2.1 A at nominal power, and cartridges commonly come 5-10 % over their
   rated power at 24 V. It could only run the bed with the controller capping the sum. The 150 W plate cap is that
   case: 1-2 min slower, with no headroom left for tolerance or any other 24 V load.
 - **HRP-600-24 class** (600 W):
   - 400 W is 67 % of its rating, with ~200 W of headroom during warm-up;
-  - steady duty is 15-28 %;
+  - steady duty is 15-28 % (14-18 % with MK-27 as drawn);
   - a 4 + 6 layout (500 W) would still fit, at 83 %.
 
-  **Use the 600 W supply.**
+  **Use the 600 W supply.** MK-27 as drawn does not change this: the warm-up still draws all 400 W, and the
+  LRS-350-24 is still short.
 
 **Cartridge count and layout.**
 - **Keep eight cartridges.** Fewer only slows the warm-up: 6 x 50 W takes 21 min. Eight at 400 W already carries the
-  worst steady load, 165 W, 2.4 times over.
+  worst steady load, 165 W, 2.4 times over (109 W as drawn, 3.7 times).
 - **The plate's four are oversized** (30 W needed of 200 W). During a build the plate heater is off as soon as the
   laser brings 32 W, and A = 0.3 brings 47-63 W. Two in the plate (100 W, 3.3 times the steady need) are enough.
 - **The block's four set the warm-up and run at 67 % duty.** With the argon on, the middle of the front wall, under
-  the nozzle, runs at 193 °C against 197-203 °C at the walls' ends.
+  the nozzle, runs at 193 °C against 197-203 °C at the walls' ends. As drawn, they run at 39 % duty (77.2 of
+  200 W), and the whole block stays within 196.4-202.7 °C.
 - **Proposed layout:**
   - Plate: 2 x Ø6 x 20 from below at plate-local (±36, 0). These are 14 mm in from the dowels at (±50, 0) and clear
     of the TC hole at (0, 13) and the rod socket.
@@ -279,6 +333,19 @@ end clearance along x, where negative means closing.*
 The first ~32 W of laser heat only replace the plate heater. Above that, the blanks' mean rises 0.49 K per W. The
 plate stack passes ~2.0 W/K to the block: 92 W across 45 K at 125 W absorbed. Compare 0.83 W/K for the Ø40. The block
 heater never switches off: at 125 W it still carries 47 W, so the block holds 200 °C.
+
+**MK-27 as drawn** (the laser cases were not re-run, so these are estimates from this sweep):
+
+- The block heater idles at 77.2 W instead of 132.5 W. The plate pushes the same heat into the block at a given
+  absorbed power, so the block heater would switch off at **about 115 W absorbed** (A ≈ 0.55 with no dwell). Above
+  that the block rises above 200 °C.
+- **The dwell rows stand.** The +5, +10 and +20 K bands need 35.5-66.6 W. At 66.6 W the block heater would still
+  carry ~45 W, so the block holds 200 °C, and the blanks follow the same curve.
+- The argon over the bed is cooler as drawn (36 °C at the slot, against 60 °C), and takes ~2 W more from the plate
+  (23.1 W against 21.1 W). That moves the allowed powers up by about 2 W, so the bare-joint rows are slightly on
+  the safe side.
+- **The no-dwell A = 0.6 case does not stand.** At 125 W absorbed the block heater would be off, so the block and the
+  blanks would run hotter than the +50 K below.
 
 **No dwell** (39.9 s layers, 24 layers = 16 min; the climb has a time constant of ~5 layers):
 
@@ -357,6 +424,9 @@ The plate-loop-armed variant was not run for the T3. On the Ø40 it allowed abou
 At the same absorbed power the offset barely moves the end clearance, because the plate runs cooler too: −25 µm at
 62.6 W, against −23 µm with the block at 200 °C.
 
+As drawn, the block at 180 °C also idles on less, so the lever has less room (estimates, not re-run): at the +10 K
+row (82.8 W) the block heater would keep only ~14 W, and at the +20 K row (102.8 W) it would about run out.
+
 ### Ø25: the sleeve in the Ø40 well
 
 The Ø25 sleeve sits in the Ø40 well (Ø39.8 OD, Ø25.0 bore, 40 tall, a Ø50 x 4 flange under the block). The Ø24.8
@@ -410,6 +480,25 @@ axial cartridge holds the Ø24.8 plate at the set point, about 7 times over**. T
     plenum and the manifold. Their UA is put on the slot's back wall and on the baffle's face.
   - The joint to the block is 2,000 W/m²K, the model's default for bolted joints. The spacer case uses 77 W/m²K:
     3 mm of PEEK (k 0.25 W/mK) in series with its two faces.
+- **MK-27 as drawn** (`model_mount(..., as_drawn=True)`). Run it as
+  `python ft_thermal.py --bed t3 steady t3_pz0_fan_asdrawn t3_pz0_fan_gasoff_asdrawn` and
+  `--bed t3 warmup t3_8x50_asdrawn`.
+  - `t3_nozzle()` and `t3_collector()` rebuild from the current `t3_gas()` and block (here 2535e1a). The bodies are
+    6061 from z 2, with the CAD's feed and port tabs.
+  - Under them are the 2 mm PEEK base plates, meshed as bodies (k 0.25 W/mK, cp 1.34 kJ/kgK, ε 0.9). Every joint is
+    2,000 W/m²K, so block to nozzle is about 111 W/m²K: 2 mm of PEEK in series with two faces.
+  - The base plates floor the slot channel, the plenum and the manifold, and carry those passages' gas regions too.
+    The block heats the argon there through the PEEK.
+  - The plenum (Ø10, its bottom on the split in the CAD) is cut 0.5 mm lower, so that it opens onto the base plate in
+    a 4.4 mm slit instead of touching it along a line, which gmsh cannot mesh.
+- **Passage faces with the argon on.** A face inside a body's gas passages is not coupled across a still-gas gap to
+  another body: the gas there flows, and its forced convection is the coupling. Contact (gaps under 0.06 mm) is kept.
+  - As drawn, without this rule the slot channel's 6061 roof was coupled across the 4 mm channel to its PEEK floor,
+    and the slot took up 0.0055 W/K instead of 0.117 W/K.
+  - In the first-drawn one-body stand-ins, a ray from the slot's roof passed through the nozzle's own floor (the
+    ray-cast skips the body it starts from) and found the block 6 mm below. So the old rows' slot channel has UA
+    0.076 W/K, against 0.117 W/K as drawn. That understates their argon pickup by up to ~4 W bare and ~1.5 W with
+    spacers. Those rows were not re-run.
 - **The argon** (86 L/min, ṁcp 1.24 W/K).
   - Laminar forced convection inside the passages, at h (W/m²K, estimates, ±50 %):
 
@@ -422,7 +511,8 @@ axial cartridge holds the Ø24.8 plate at the set point, about 7 times over**. T
     Its gas temperature is the nozzle's exit temperature.
   - Idle means the argon is off and natural convection acts everywhere.
 - **Mesh.** Steady cases use 70k nodes. Warm-ups, the laser cases and the block-offset sweep use 46k nodes, which
-  give 31.8 + 132.5 W at the set point against 30.2 + 134.6 W on 70k nodes (0.3 % in total).
+  give 31.8 + 132.5 W at the set point against 30.2 + 134.6 W on 70k nodes (0.3 % in total). As drawn, the steady
+  cases use 80k nodes and the warm-up 53k.
 - **Output.** `thermal_t3.json` writes each trace on one line. The Ø40's `thermal.json` is not rewritten here.
 
 ### Not done, and what is uncertain
@@ -431,6 +521,12 @@ axial cartridge holds the Ø24.8 plate at the set point, about 7 times over**. T
   collector is an estimate (±50 %), and so is the joints' 2,000 W/m²K. Together they set the 92 W that the bare block
   loses into the nozzle and collector, and so most of the difference between 106 W and 165 W. The screws through a
   spacer, a parallel path, are not modeled.
+  - As drawn, the 2 mm of PEEK sets most of the joint's resistance (30.8 W through it), so the faces' 2,000 W/m²K
+    matters less. What matters more is PEEK's k (0.25-0.29 W/mK by grade) and the screws through the base plates,
+    which are not modeled.
+- **The old rows are on e03178c's geometry** (a 132 mm block, one-body 304 stand-ins) and the as-drawn rows on
+  2535e1a's (a 136 mm block, 6061 on PEEK). The old rows are kept for comparison. Their slot channel's pickup is
+  understated (Method).
 - **The Ø40's nozzle and collector still have no internal-flow model.** In the Ø40 model, 11.1 W is conducted into
   them and lost from their outer faces. The T3 shows the argon through a nozzle on a 200 °C block can carry far more, so
   the Ø40's block power with the gas on may be understated. This was not run.
@@ -441,6 +537,9 @@ axial cartridge holds the Ø24.8 plate at the set point, about 7 times over**. T
   - the spacer case with the laser on. With spacers the block idles at 75 W, so at A = 0.6 with no dwell, where the
     plate pushes ~90 W into it, its heater would switch off and it would rise above 200 °C. That does not happen
     inside the +10 K dwell, at ~20 W into the block;
+  - MK-27 as drawn with the laser on, for the same reason: its block idles at 77 W, and its heater would switch off
+    at about 115 W absorbed. The dwell rows are estimated to stand (The bars' dwell);
+  - the still-air cases and the other warm-up variants with MK-27 as drawn;
   - the 2 + 6 layout at its own cartridge positions;
   - the block offset with the plate loop armed.
 - **The warm-up times use the Ø40's PI gains.** The block's last 10 K are set by its 400 s integral time.

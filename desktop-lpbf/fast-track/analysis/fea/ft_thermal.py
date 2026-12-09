@@ -94,8 +94,13 @@ MAT = {   # k W/mK, rho kg/m3, cp J/kgK
     "powder": dict(k=0.15, rho=1350.0, cp=900.0, src="est. (AlSi10Mg powder bed in argon, ~50 % packing: 0.1-0.3)"),
     "alsi10mg": dict(k=120.0, rho=2670.0, cp=900.0, src="est. as-built LPBF AlSi10Mg (published 100-150 W/mK at 25-200 °C)"),
     "stage": dict(k=167.0, rho=1100.0, cp=896.0, src="Zaber stage envelope as aluminium with the density cut to ~40 % (hollow body, est.)"),
+    "peek": dict(k=0.25, rho=1300.0, cp=1340.0, src="unfilled PEEK (Victrex 450G: k 0.25-0.29 W/mK, cp 1.34 kJ/kgK at 25 °C)"),
 }
-EPS = dict(al=0.10, sub=0.30, ss=0.30, macor=0.90, rope=0.90, stage=0.85, floor=0.20, powder=0.40)
+EPS = dict(al=0.10, sub=0.30, ss=0.30, macor=0.90, rope=0.90, stage=0.85, floor=0.20, powder=0.40, peek=0.90)
+# FT-1T3's nozzle and collector (MK-27): False = the stand-ins as first drawn (304, one body from z 0 on the block, the
+# joint at H_CONTACT); True = as drawn from commit 262e1da: 6061 bodies from z 2 on 2 mm PEEK base plates (bodies
+# "nozzle base", "collector base") that close the slot channel, plenum and manifold from below (model_mount sets it)
+MK27 = dict(as_drawn=False)
 H_CONTACT = {   # W/m2K for touching faces, by body-name pair (sorted); default below (est., gas-filled joints)
     ("heater plate", "substrate"): 2000.0,
     ("block", "standoffs"): 1000.0, ("deck", "standoffs"): 1000.0,
@@ -322,33 +327,47 @@ def _gas_regions(zbed):
     return [(nm, part, h, (b[0], b[1], b[2], b[3], b[4] + zbed, b[5] + zbed)) for nm, part, h, b in r_]
 
 
-def t3_nozzle(zbed):
+def t3_nozzle(zbed, as_drawn=False):
     """Thermal stand-in for FT-1T3's slot nozzle (MK-27) as the CAD draws it (t3_gas: body, feed boss, slot channel,
     plenum, feed bore) less the 30 Ø1.5 distributor holes, which gmsh cannot mesh where they break into the plenum
-    (PLC error); their convection goes on the slot's back wall (_gas_regions)."""
+    (PLC error); their convection goes on the slot's back wall (_gas_regions). as_drawn: the 6061 body from the split at
+    z T3['base_t'] up, with the CAD's flat feed tab; its plenum (Ø10, its bottom on the split in the CAD) is cut 0.5 mm
+    lower so it breaks through the split in a 4.4 mm slit instead of touching it along a line."""
     g = M.t3_gas()
     n = g["noz"]
     sl, pl_, fd = n["slot"], n["plenum"], n["feed"]
-    nz = box(*n["x"], *n["y"], zbed + n["z"][0], zbed + n["z"][1])
-    nz = nz.fuse(cyl(7.0, (fd["x"], fd["y"][0] - 8.0, zbed + fd["z"]), "y", 8.0))
+    if as_drawn:
+        z0 = M.T3["base_t"]
+        nz = box(*n["x"], *n["y"], zbed + z0, zbed + n["z"][1])
+        nz = nz.fuse(box(fd["x"] - 7.0, fd["x"] + 7.0, fd["y"][0] - 8.0, fd["y"][0] + 0.01, zbed + z0, zbed + n["z"][1]))
+        zp = pl_["z"] - 0.5
+    else:
+        nz = box(*n["x"], *n["y"], zbed + n["z"][0], zbed + n["z"][1])
+        nz = nz.fuse(cyl(7.0, (fd["x"], fd["y"][0] - 8.0, zbed + fd["z"]), "y", 8.0))
+        zp = pl_["z"]
     for c_ in (box(*sl["x"], sl["y"][0], sl["y"][1] + 0.5, zbed + sl["z"][0], zbed + sl["z"][1]),
-               cyl(pl_["r"], (pl_["x"][0], pl_["y"], zbed + pl_["z"]), "x", pl_["x"][1] - pl_["x"][0]),
+               cyl(pl_["r"], (pl_["x"][0], pl_["y"], zbed + zp), "x", pl_["x"][1] - pl_["x"][0]),
                cyl(fd["r"], (fd["x"], fd["y"][0] - 9.0, zbed + fd["z"]), "y", fd["y"][1] - fd["y"][0] + 9.0)):
         nz = nz.cut(c_)
     return nz.clean()
 
 
-def t3_collector(zbed):
+def t3_collector(zbed, as_drawn=False):
     """Thermal stand-in for FT-1T3's exhaust collector (MK-27) as the CAD draws it (t3_gas: body, opening channel, rear
     manifold, end ports and their bosses) less the 25 Ø3 baffle holes, which gmsh cannot mesh where they break into the
     manifold; their convection goes on the baffle's face in the channel (_gas_regions)."""
     g = M.t3_gas()
     c = g["col"]
     op, mf = c["opening"], c["manifold"]
-    ex = box(*c["x"], *c["y"], zbed + c["z"][0], zbed + c["z"][1])
+    z0 = M.T3["base_t"] if as_drawn else c["z"][0]
+    ex = box(*c["x"], *c["y"], zbed + z0, zbed + c["z"][1])
     for pt in c["ports"]:
         sgn = 1 if pt["x"][1] > 0 else -1
-        ex = ex.fuse(cyl(pt["boss_r"], (sgn * M.T3["col_x"], pt["y"], zbed + pt["z"]), "x" if sgn > 0 else "-x", abs(pt["x"][1]) - M.T3["col_x"]))
+        if as_drawn:        # the CAD's flat-sided tab from the split up (fab MK-27c)
+            bx0, bx1 = sorted((sgn * M.T3["col_x"], pt["x"][1]))
+            ex = ex.fuse(box(bx0, bx1, pt["y"] - pt["boss_r"], c["y"][1], zbed + z0, zbed + c["z"][1]))
+        else:
+            ex = ex.fuse(cyl(pt["boss_r"], (sgn * M.T3["col_x"], pt["y"], zbed + pt["z"]), "x" if sgn > 0 else "-x", abs(pt["x"][1]) - M.T3["col_x"]))
     cuts = [box(*op["x"], op["y"][0] - 0.5, op["y"][1], zbed + op["z"][0], zbed + op["z"][1]),
             box(*mf["x"], *mf["y"], zbed + mf["z"][0], zbed + mf["z"][1])]
     for pt in c["ports"]:
@@ -467,6 +486,14 @@ def _common(add, parts, state, L, recoater, bed):
         add("recoater stage", shp, "stage", EPS["stage"], 9.0)
     # nozzle and collector: the Ø40's (MK-11) or the T3's (MK-27, with their gas passages: forced convection inside)
     gr = _gas_regions(L["dz"]) if bed == "t3" else None
+    if bed == "t3" and MK27["as_drawn"]:     # 6061 bodies on 2 mm PEEK base plates (commit 262e1da); the plates are the
+        g, zb, tb = M.t3_gas(), L["dz"], M.T3["base_t"]      # channels' floors, so they carry the gas regions too
+        gn, gc = [r for r in gr if r[1] == "noz"], [r for r in gr if r[1] == "col"]
+        add("nozzle", t3_nozzle(zb, as_drawn=True), "al6061", EPS["al"], 2.5, gas=gn)
+        add("nozzle base", box(*g["noz"]["x"], *g["noz"]["y"], zb, zb + tb), "peek", EPS["peek"], 1.2, gas=gn)
+        add("collector", t3_collector(zb, as_drawn=True), "al6061", EPS["al"], 2.5, gas=gc)
+        add("collector base", box(*g["col"]["x"], *g["col"]["y"], zb, zb + tb), "peek", EPS["peek"], 1.2, gas=gc)
+        return
     add("nozzle", t3_nozzle(L["dz"]) if bed == "t3" else find(parts, None, "Slot nozzle").shape, "ss304", EPS["ss"], 2.5,
         gas=[r for r in gr if r[1] == "noz"] if gr else None)
     add("collector", t3_collector(L["dz"]) if bed == "t3" else find(parts, None, "Exhaust collector").shape, "ss304", EPS["ss"], 2.5,
@@ -601,7 +628,11 @@ class Model:
         self.jet = BED_SPEC[self.bed]["jet"]
         self.gas_on = gas
         self.gas_in = gas and BED_SPEC[self.bed]["gas_in"]
-        self.gas_regions = [r for b in Bs for r in (b.get("gas") or [])]          # in the order the gas runs through them
+        self.gas_regions = []                       # in the order the gas runs through them; a region two bodies share
+        for b in Bs:                                # (a base plate under its nozzle or collector) appears once
+            for r in b.get("gas") or []:
+                if r not in self.gas_regions:
+                    self.gas_regions.append(r)
         self.gas = {}
         Xs, Ts, offs = [], [], [0]
         for b in Bs:
@@ -702,7 +733,6 @@ class Model:
         allF = np.vstack([s["f"] for s in S])          # global node ids of every face
         foff = np.cumsum([0] + [len(s["f"]) for s in S])[:-1]
         cq_, ex = {k: [] for k in ("na", "la", "nb", "lb", "w", "h", "d", "ba", "bb_")}, {k: [] for k in ("nodes", "lam", "w", "body", "orient", "env", "jet_x", "fixed_h", "gas_reg", "gas_h")}
-        gas_off = 0
         eps_back = 0.05e-3
         tmax = GAP_MAX + eps_back
         for si, s in enumerate(S):
@@ -729,6 +759,13 @@ class Model:
                 better = ok & (tt < best)
                 best[better], hit_b[better], hit_t[better], hit_uv[better] = tt[better], ti_, it[better], uv[better]
             cpl = hit_b >= 0
+            if self.gas_in and b.get("gas"):     # with the argon on it flows through the passages (forced convection,
+                pq = p * 1e3                     # _gas_temps): a face there is not coupled across a still-gas gap to the
+                ing = np.zeros(nq, bool)         # passage's far wall when that wall is another body (MK-27 as drawn: the
+                for (_, _, _, bx) in b["gas"]:   # slot channel's 6061 roof over its PEEK floor); contact faces stay
+                    ing |= ((pq[:, 0] >= bx[0]) & (pq[:, 0] <= bx[1]) & (pq[:, 1] >= bx[2]) & (pq[:, 1] <= bx[3])
+                            & (pq[:, 2] >= bx[4]) & (pq[:, 2] <= bx[5]))
+                cpl &= ~(ing & (best - eps_back >= TOUCH))
             # couplings
             idx = np.where(cpl)[0]
             if len(idx):
@@ -782,13 +819,11 @@ class Model:
                    & (pm[:, 1] < jt["y1"]))
             greg = np.full(len(idx), -1, np.int64)              # gas passage (index into self.gas_regions), -1: none
             gh = np.zeros(len(idx))
-            gl = list(enumerate(b.get("gas") or []))
-            for gi, (gnm, _, hg, bx) in sorted(gl, key=lambda t: 0 if "holes" in t[1][0] else 1):   # thin boxes first
-                k_ = gas_off + gi
+            gl = [(self.gas_regions.index(r), r) for r in (b.get("gas") or [])]
+            for k_, (gnm, _, hg, bx) in sorted(gl, key=lambda t: 0 if "holes" in t[1][0] else 1):   # thin boxes first
                 inb = ((greg < 0) & (pm[:, 0] >= bx[0]) & (pm[:, 0] <= bx[1]) & (pm[:, 1] >= bx[2]) & (pm[:, 1] <= bx[3])
                        & (pm[:, 2] >= bx[4]) & (pm[:, 2] <= bx[5]))
                 greg[inb], gh[inb] = k_, hg
-            gas_off += len(b.get("gas") or [])
             ex["nodes"].append(s["f"][tri[idx]])
             ex["lam"].append(lam[idx])
             ex["w"].append(w[idx])
@@ -1229,7 +1264,7 @@ def summarize(m, T, Q, label):
         rod_to_clamp=round(float(F[np.ix_(grp(["rod"]), grp(["clamp"]))].sum()), 3),
         rod_to_gland=round(float(F[np.ix_(grp(["rod"]), grp(["gland"]))].sum()), 3),
         block_to_standoffs=round(float(F[np.ix_(grp(["block"]), grp(["standoffs"]))].sum()), 3),
-        block_to_nozzle_collector=round(float(F[np.ix_(grp(["block"]), grp(["nozzle", "collector"]))].sum()), 3),
+        block_to_nozzle_collector=round(float(F[np.ix_(grp(["block"]), grp(["nozzle", "collector", "nozzle base", "collector base"]))].sum()), 3),
         deck_to_floor=round(float(F[np.ix_(grp(["deck"]), grp(["floor"]))].sum()), 3),
         jet_faces=round(bal["jet_W"], 3), exposed_total=round(bal["exposed_total_W"], 3),
         exposed_by_body={k: round(v["conv_rad_W"], 3) for k, v in bal["bodies"].items()})
@@ -1892,15 +1927,18 @@ def save_field(m, T, key):
                         tets=np.vstack(m.tets).astype(np.int32))
 
 
-def model_mount(h_mount, *args, **kw):
-    """A Model with the nozzle's and collector's joint to the block at h_mount W/m2K (None: the bare joint, 2,000)."""
+def model_mount(h_mount, *args, as_drawn=False, **kw):
+    """A Model with the nozzle's and collector's joint to the block at h_mount W/m2K (None: the bare joint, 2,000), or
+    with MK-27 as drawn (as_drawn: 6061 bodies on their 2 mm PEEK base plates, every joint at H_CONTACT_DEFAULT)."""
     pairs = (("block", "nozzle"), ("block", "collector"))
     saved = {p: H_CONTACT.get(p) for p in pairs}
     if h_mount is not None:
         H_CONTACT.update({p: h_mount for p in pairs})
+    MK27["as_drawn"] = as_drawn
     try:
         return Model(*args, **kw)
     finally:
+        MK27["as_drawn"] = False
         for p, v in saved.items():
             if v is None:
                 H_CONTACT.pop(p, None)
@@ -1920,6 +1958,9 @@ def case_bed_steady(R, which):
         # an insulating spacer under the nozzle and the collector (estimate: 3 mm of PEEK, k 0.25 W/mK, 83 W/m2K, in
         # series with its two faces at 2,000 W/m2K each: 77 W/m2K in place of the bare joint's 2,000)
         "t3_pz0_fan_spacer": dict(air="fan", gas=True, h_mount=77.0), "t3_pz0_fan_gasoff_spacer": dict(air="fan", gas=False, h_mount=77.0),
+        # MK-27 as drawn (commit 262e1da): 6061 nozzle and collector on 2 mm PEEK base plates, meshed (k 0.25 W/mK, each
+        # face at 2,000 W/m2K: 111 W/m2K under the bodies); the plates also floor the slot channel, plenum and manifold
+        "t3_pz0_fan_asdrawn": dict(air="fan", gas=True, as_drawn=True), "t3_pz0_fan_gasoff_asdrawn": dict(air="fan", gas=False, as_drawn=True),
         "d25_pz0_fan": dict(air="fan", gas=True), "d25_pz0_still": dict(air="still", gas=True),
     }
     for key in which:
@@ -1928,13 +1969,15 @@ def case_bed_steady(R, which):
         print(f"steady {key}")
         sc = kw.pop("scale", 1.0)
         hm = kw.pop("h_mount", None)
-        m = model_mount(hm, "FT-1", 0.0, kw.pop("air"), gas=kw.pop("gas"), scale=sc)
+        ad = kw.pop("as_drawn", False)
+        m = model_mount(hm, "FT-1", 0.0, kw.pop("air"), gas=kw.pop("gas"), scale=sc, as_drawn=ad)
         T, Q = m.steady()
         s = summarize(m, T, Q, key)
         s["gas_on"] = m.gas_on
         s["box_air_from_load"] = box_air(s["flows_W"]["box_air_load_W"])
         s["run"] = dict(stamp(), seconds=round(time.time() - t0, 1), mesh_scale=sc)
         s["h_mount_nozzle_collector_Wm2K"] = hm if hm is not None else H_CONTACT_DEFAULT
+        s["mk27_as_drawn"] = ad
         R["steady"][key] = s
         ba = s.get("blanks_area", {})
         g = s.get("gas", {})
@@ -2084,17 +2127,18 @@ def case_bed_warmup(R, which):
     """Warm-up from 20 °C on the T3 or Ø25 bed under PI at full power, the gas off (idle purge), box air 39 °C from
     switch-on. T3 variants: all 8 cartridges (400 W: 200 plate + 200 block), the plate group held to 150 W (7 x 50 W,
     the LRS-350-24's 350 W with no headroom) or 100 W (6 x 50 W); 10 x 50 W (4 + 6); 2 + 6 (100 + 300 W, the same
-    400 W); 4 + 4 with spacers under the nozzle and collector (run on their own); a group's power goes through the
-    drawn cartridge positions. Ø25: its 1 x 50 W plus the Ø40 block's 4 x 50 W."""
+    400 W); 4 + 4 with spacers under the nozzle and collector, and 4 + 4 with MK-27 as drawn (each run on its own); a
+    group's power goes through the drawn cartridge positions. Ø25: its 1 x 50 W plus the Ø40 block's 4 x 50 W."""
     R.setdefault("warmup", {})
     variants = {"t3_8x50": dict(plate=200.0, block=200.0), "t3_7x50": dict(plate=150.0, block=200.0),
                 "t3_6x50": dict(plate=100.0, block=200.0), "t3_6x50_block3": dict(plate=200.0, block=100.0),
                 "t3_10x50": dict(plate=200.0, block=300.0), "t3_8x50_2p6b": dict(plate=100.0, block=300.0),
-                "t3_8x50_spacer": dict(plate=200.0, block=200.0, h_mount=77.0), "d25_5x50": dict(plate=50.0, block=200.0)}
-    hms = {variants[k].get("h_mount") for k in which}
-    assert len(hms) == 1, "run the spacer variants on their own"
-    hm = hms.pop()
-    m = model_mount(hm, "FT-1", 0.0, "fan", scale=MESH_T, gas=False)
+                "t3_8x50_spacer": dict(plate=200.0, block=200.0, h_mount=77.0), "d25_5x50": dict(plate=50.0, block=200.0),
+                "t3_8x50_asdrawn": dict(plate=200.0, block=200.0, as_drawn=True)}
+    hms = {(variants[k].get("h_mount"), variants[k].get("as_drawn", False)) for k in which}
+    assert len(hms) == 1, "run the spacer and as-drawn variants on their own"
+    hm, ad = hms.pop()
+    m = model_mount(hm, "FT-1", 0.0, "fan", scale=MESH_T, gas=False, as_drawn=ad)
     m._pr = probes(m)
     T_ss, Q_ss = m.steady()
     tc0 = m.at(T_ss, "tc_plate")
@@ -2138,7 +2182,7 @@ def case_bed_warmup(R, which):
                    peak_W=round(float((rec["Q_plate"] + rec["Q_block"]).max()), 1),
                    energy_kJ_first_hour=round(float(np.sum((rec["Q_plate"] + rec["Q_block"])[t <= 3600] * 2.0) / 1e3), 1),
                    runtime_s=round(time.time() - t0, 1), n_factor=m.n_factor,
-                   h_mount_nozzle_collector_Wm2K=hm if hm is not None else H_CONTACT_DEFAULT)
+                   h_mount_nozzle_collector_Wm2K=hm if hm is not None else H_CONTACT_DEFAULT, mk27_as_drawn=ad)
         sl = np.r_[np.arange(0, 1800, 10), np.arange(1800, len(t), 6 if m.bed == "t3" else 30)]
         ks = ["t", "sub_top", "tc_plate", "tc_block", "plate_mean", "block_mean", "platform", "recoater", "Q_plate", "Q_block"]
         ks += ["long_walls"] if m.bed == "t3" else ["sleeve_mean"]
@@ -2284,8 +2328,9 @@ def figures_t3(R):
         made.append("thermal-t3-plate.png")
     # 2. warm-up: substrate top and block TC; heater power; the plate-bore clearance along x
     W = R.get("warmup", {})
-    wk = [(k, lab) for k, lab in (("t3_8x50", "4 + 4 x 50 W, as drawn (400 W)"), ("t3_7x50", "plate held to 150 W (350 W)"),
-                                  ("t3_8x50_2p6b", "2 + 6 x 50 W (400 W)"), ("t3_8x50_spacer", "4 + 4, spacers under nozzle and collector"))
+    wk = [(k, lab) for k, lab in (("t3_8x50", "4 + 4 x 50 W, nozzle and collector bare 304 (400 W)"),
+                                  ("t3_7x50", "plate held to 150 W (350 W)"), ("t3_8x50_2p6b", "2 + 6 x 50 W (400 W)"),
+                                  ("t3_8x50_asdrawn", "4 + 4, MK-27 as drawn: 6061 on 2 mm PEEK"))
           if k in W]
     if wk:
         from matplotlib.lines import Line2D
