@@ -1098,9 +1098,11 @@ snippets, as §1 says.
   stack's footprint for A and B. The re-implementation reproduces optics.md's reach for today's L75.
 - **Sketches (§8):** top views of every candidate plate, side sections of B on both machines, and the CFD planes.
 - **What breaks (§9).** A sweep of PR 266's model and notes: the robot's jobs, the VLM tray, the assembly steps, and the
-  checks to re-run with their run times. It also found three stale numbers in the repo.
+  checks to re-run with their run times. It also found four numbers in the repo that are stale or disagree.
 - **One path per machine (§5)**, with what each costs and buys, and the decisions for Sterling (§5.3).
 - **Linked from the README,** in its status block and file table.
+- **Checked:** a second reader went through the numbers against the outputs, the repo and PR 294, and the fixes are in.
+  One of them moved FT-1's keep-off from the lens axis to PR 294's written 16 mm.
 
 **Not done:**
 - **No CAD.** B's module, floor port and lid stack aren't modeled, and nor is FT-1T's well block: PR 266's model is
