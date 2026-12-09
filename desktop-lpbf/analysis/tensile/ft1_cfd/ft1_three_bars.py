@@ -179,7 +179,7 @@ def report(allres):
          "script's docstring). Gas flows in +y, from the slot nozzle at y -32.5 to the collector at y +32.5. Horizontal speed "
          "(m/s) 1, 3 and 5 mm above the bed; bed shear (Pa) against the 63 um powder's pick-up band (0.053-0.118 Pa); "
          "tracers released 0.5-3 mm over the plate.", ""]
-    L += ["| Run | Region | 3 mm: mean (min-max) | share >= 2.5 m/s | 1 mm mean | 5 mm mean | bed shear mean / max |",
+    L += ["| Run | Region | 3 mm: mean (min-max) | share >= 2.5 m/s | 1 mm mean | 5 mm mean | bed shear mean / max / area over 0.118 Pa |",
           "|---|---|---|---|---|---|---|"]
     names = {"rect_112x34": "plate", "bars_both": "all blanks", "bar_y-16": "blank nearest the nozzle (y -16)",
              "bar_y0": "middle blank (y 0)", "bar_y+16": "blank nearest the collector (y +16)",
@@ -189,7 +189,8 @@ def report(allres):
         h, b = r["horizontal_speed_m_s"], r.get("bed_shear_Pa", {})
         for k in [k for k in names if k in h]:
             z = h[k]
-            sh = f"{b[k]['mean']:.3f} / {b[k]['max']:.3f}" if k in b else "-"
+            sh = (f"{b[k]['mean']:.3f} / {b[k]['max']:.3f} / {b[k]['frac_area_above_0p118'] * 100:.1f} %"
+                  if k in b and "frac_area_above_0p118" in b[k] else "-")
             L.append(f"| {run} | {names[k]} | {z['z3']['mean']:.2f} ({z['z3']['min']:.2f}-{z['z3']['max']:.2f}) | "
                      f"{z['z3']['share_ge_2p5'] * 100:.0f} % | {z['z1']['mean']:.2f} | {z['z5']['mean']:.2f} | {sh} |")
     L += ["", "| Run | Cells | Pressure drop | Fume caught / escaped / stalled | Caught, by blank (nozzle, middle, collector) |",

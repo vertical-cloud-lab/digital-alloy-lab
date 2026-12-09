@@ -105,8 +105,10 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
   - **FT-1T: three bars (FT-1T3) work too.**
     - **What stays:** the X-LSM150B, the nozzle, the collector and the window.
     - **What grows:** the plate to 112 × 51 and the well block to 132 × 91.
-    - **Gas:** the blank nearest the collector sees 2.25 m/s, 3 mm up. That is 0.1 m/s under two bars' far blank, and
-      FT-1's own standard. 97 % of the fume is caught.
+    - **Gas:** at FT-1T's 72 L/min, the blank nearest the collector sees 2.25 m/s, 3 mm up. That is 0.1 m/s under two
+      bars' far blank, and FT-1's own standard. At 86 L/min (1.2×), all three blanks are at 2.5 m/s or more over 99 %
+      of their area or better, and the bed shear stays under the pick-up band's top except on 0.3 % of the plate,
+      outside the blanks. 97 % of the fume is caught either way.
     - **What it needs:** a 600 W heater supply, which FT-1T needs too; a hopper of about 120 cm³; and the recoat stage
       moved back about 12 mm.
     - **Cost:** about **$8,000–11,500**, $500–1,000 over two bars, and the same 2–4 weeks.
@@ -827,7 +829,7 @@ FT-1T. Prices are Zaber's, read on 2026-12-09.
 | `control/ftctl/config.py` | `recoater_travel_mm` 101.6, `recoater_offset_mm` 48.5, `park_left_x` −31.1, `park_right_x` 35.5 | 152.4, and the offset and parks re-set from the CAD |
 | `control/ftctl/hw/zaber.py` | `DEVICES = {"recoater": "X-LSM100B", ...}` | `"X-LSM150B"` |
 | `cad/ft_checks.py` and `cad/ft_cassette.py` | the travel sweep and the cassette's spread use the X-LSM100B | re-run. FT-1V's 12 in. cube is 289.6 mm inside, so its cassette can't take a 290 mm stage: if FT-1V is built, it keeps an X-LSM100B and a Ø40-only well |
-| `analysis/cfd/geom.py` | the stage block at y 82 is 239 mm long | 51 mm longer; it sits behind the collector, so the purge CFD needs only a re-run |
+| `analysis/cfd/geom.py` | the stage, carriage and shield drawn as one envelope at y 82, sized to the X-LSM100B | about 51 mm longer; it sits behind the collector, so the purge CFD needs only a re-run |
 
 Nothing else in the BOM depends on the stage's length. The X-LSM150B is also what FT-1T needs whether it prints two bars
 or three, because both plates are 112 mm long in the recoat direction.
@@ -1137,6 +1139,8 @@ move the machines off standard parts. This section answers for three machines: F
   - **The plate:** from 2-1/4 in. 6061 bar.
   - **The rod:** it stays at the Ø40's center so that the Ø40 still swaps in (§10.6). That puts it 8.5 mm off the
     plate's center, which the bore guides.
+  - **Seals: nothing new.** The plate runs in its bore with FT-1's 0.1 mm a side, as on the Ø40, and the rod keeps its
+    O-ring gland in the box's floor.
 - **Z stage: no change.** Eleven millimeters of build is inside the X-VSR20A's 15 mm, and the load is far inside its
   100 N.
 - **Recoater.**
@@ -1148,18 +1152,20 @@ move the machines off standard parts. This section answers for three machines: F
   wider block moves each of them 5.5 mm out, so the jet crosses 65 mm of bed, against FT-1T's 54.
 
 **FT-1T3's gas** ([`ft1_cfd_three.md`](analysis/out/tensile/ft1_cfd_three.md),
-[`ft1_cfd_speed_3mm_ft1t3.png`](analysis/out/tensile/ft1_cfd_speed_3mm_ft1t3.png)), against FT-1T's even-draw run, both
-at 72 L/min:
+[`ft1_cfd_speed_3mm_ft1t3.png`](analysis/out/tensile/ft1_cfd_speed_3mm_ft1t3.png),
+[`ft1_cfd_speed_3mm_ft1t3_q86.png`](analysis/out/tensile/ft1_cfd_speed_3mm_ft1t3_q86.png)), against FT-1T's
+even-draw run:
 
-| 3 mm above the bed | FT-1T3 (three bars) | FT-1T (two bars) |
-|---|---|---|
-| the plate: mean (min–max), share ≥ 2.5 m/s | 2.45 (1.94–2.72), 46 % | 2.46 (2.13–2.69), 44 % |
-| the blank nearest the nozzle | 2.63 (2.58–2.67), 100 % | 2.57 (2.48–2.66), 92 % |
-| the middle blank | 2.47 (2.31–2.60), 36 % | – |
-| the blank nearest the collector | **2.25 (2.03–2.38), 0 %** | 2.36 (2.24–2.48), 0 % |
-| bed shear, max over the plate | 0.098 Pa | 0.077 Pa |
-| fume caught / escaped | 97 % / 0.3 % | 94 % / 0 |
-| pressure drop | 1.6 Pa | 1.5 Pa |
+| 3 mm above the bed | FT-1T3, 72 L/min | **FT-1T3, 86 L/min (1.2×)** | FT-1T (two bars), 72 L/min |
+|---|---|---|---|
+| the plate: mean (min–max), share ≥ 2.5 m/s | 2.45 (1.94–2.72), 46 % | 2.88 (2.30–3.20), 96 % | 2.46 (2.13–2.69), 44 % |
+| the blank nearest the nozzle | 2.63 (2.58–2.67), 100 % | 3.10 (3.04–3.15), 100 % | 2.57 (2.48–2.66), 92 % |
+| the middle blank | 2.47 (2.31–2.60), 36 % | 2.92 (2.72–3.07), 100 % | – |
+| the blank nearest the collector | **2.25 (2.03–2.38), 0 %** | **2.66 (2.39–2.81), 99 %** | 2.36 (2.24–2.48), 0 % |
+| bed shear, max over the blanks / the plate | 0.083 / 0.098 Pa | 0.109 / 0.138 Pa | 0.077 / 0.077 Pa |
+| plate area over the band's 0.118 Pa top | 0 | 0.3 %, outside the blanks | 0 |
+| fume caught / escaped | 97 % / 0.3 % | 97 % / 0.3 % | 94 % / 0 |
+| pressure drop | 1.6 Pa | 2.0 Pa | 1.5 Pa |
 
 ![FT-1T3: horizontal gas speed 3 mm above the bed](analysis/out/tensile/ft1_cfd_speed_3mm_ft1t3.png)
 
@@ -1172,6 +1178,13 @@ at 72 L/min:
   with 0.3 % escaping.
 - **Shear:** at most 0.098 Pa over the plate and 0.083 Pa over the blanks, inside the 63 µm pick-up band and under its
   0.118 Pa top.
+- **A little more flow fixes the far blank.** At 1.2× the flow (86 L/min, 0.72 L/min per mm of slot):
+  - **Speed:** every blank is at 2.5 m/s or more over 99 % of its area or better. The far blank's mean is 2.66 m/s.
+  - **Shear:** it rises to 0.109 Pa over the blanks, still under the band's top. 0.3 % of the plate, all outside the
+    blanks, sees more (up to 0.138 Pa).
+  - **Fume and argon:** the fume is caught as before, and the argon goes up to about 17 m³ a build.
+  - **Against FT-1T at 1.5×:** two bars at 108 L/min put a third of their plate over 0.118 Pa (§6.2), so there isn't
+    much room above 1.2×.
 - **The hose moves with the collector.** The first FT-1T3 run moved the collector 5.5 mm out but left PR 294's exhaust
   hose where the model draws it. The hose then filled the collector's back half and closed half of its port, so the
   collector drew from one side and the far blank's corner stalled. The script now moves the hose and the feed tube
@@ -1185,6 +1198,8 @@ at 72 L/min:
   - **The supply:** that is more than FT-1's LRS-350-24 carries. **So is FT-1T's own count** (§4.1: six to eight in
     the block plus the plate's), which §4.1 missed. Both need a 24 V supply of about 600 W (Mean Well's HRP-600-24
     class), a stock part.
+  - **Uniformity:** as on B3, the plate's ends run cooler than its middle. The same hand estimate (§10.3) puts that at a
+    few kelvin with the cartridges spread along the block; `ft_thermal.py`, re-run for the long plate, will say.
   - **Laser heat:** the laser is on 80 % of each layer (FT-1T: 73 %), so the dwell that `ft_thermal.py` has to size
     grows with it.
 - **The stage's clearance.** The 91 mm block, centered 8.5 mm behind the Ø40's center, ends at y +54 (Ø40 coordinates).
@@ -1193,7 +1208,8 @@ at 72 L/min:
   - **The fix:** move the stage back about 12 mm, with a hopper arm 12 mm longer, or take the hose out of the
     collector's end. (The CFD case is drawn about the plate, so it already has the stage 8.5 mm further back.)
 - **Oxygen and argon.** The box and its purge don't change. A 4.1 h build at 72 L/min while lasing (80 % of the time)
-  and 2 L/min otherwise uses about 14 m³ of argon, against FT-1T's 9–10 m³ for two bars.
+  and 2 L/min otherwise uses about 14 m³ of argon, or about 17 m³ at 86 L/min, against FT-1T's 9–10 m³ for two bars.
+  The argon's regulator and flow meter have to pass 86 L/min.
 - **Powder and time.** Three bars: **152 g** dosed (smallest load 164 g) and **about 4.1 h** at FT-1's starting set,
   plus any dwell. Two bars: 101 g (110 g) and 3.0 h.
 - **Cost and schedule.** About **$8,000–11,500**, $500–1,000 over FT-1T. The extra covers the larger block and plate stock,
@@ -1297,7 +1313,10 @@ at 72 L/min:
   - **powder feed:** a side reservoir of about 500 cm³ with an auger covers a build (§3.3 sizes 500 cm³ or more for the
     L75's 1,165 g, which then needs refills). The other way is to refill the M reservoir about five times a build;
   - **heater and gas:** unchanged. The M50's 3 × 50 W heaters serve a sparse layout (16–28 % of each layer), and
-    the gas over the M50 is today's;
+    the gas over the M50 is today's. As §3.3 says for the L75, `thermal_module.py` has to be re-run for the losses at
+    the deep end of a 110 mm stroke;
+  - **piston and seals:** the M50's own, in the longer bore;
+  - **the smallest load:** about 520 g (517 g dosed plus 2 g of levelling), plus whatever heel the auger leaves;
   - **the family:** the longer actuator serves every module, so the 40 mm-stroke S25, M50 and L75 and B's module run
     on it unchanged.
 - **Cost and schedule.** About **$5,000–10,000** (C on the L75: $5,500–10,500), since the side reservoir is smaller.
@@ -1388,7 +1407,7 @@ Three bars don't move either machine off a stocked part that two bars keep:
 | Plate | 112 × 34 | 112 × 51 | 112 × 34 | 112 × 51 | Ø75.8 | Ø50.5 |
 | Dosed (smallest load) | 101 g (110 g) | 152 g (164 g) | 101 g (125 g) | 152 g (187 g) | 1,165 g | 517 g |
 | Build time | 3.0 h | 4.1 h | 2.2 h | 2.9 h | 11.2 h | 9.7 h (11.2 h for six) |
-| Gas over the bars, 3 mm up | 2.36 / 2.57 m/s downstream / upstream | 2.25 / 2.63 m/s nearest the collector / nozzle | 100 % ≥ 2.5 m/s, min 2.55 | 100 % ≥ 2.5 m/s, min 2.50 | as today | as today |
+| Gas over the bars, 3 mm up | 2.36 / 2.57 m/s downstream / upstream | 2.25 / 2.63 m/s nearest the collector / nozzle at 72 L/min; at 86 L/min, every blank ≥ 2.5 m/s over 99 % or more | 100 % ≥ 2.5 m/s, min 2.55 | 100 % ≥ 2.5 m/s, min 2.50 | as today | as today |
 | **Cost** | **$7,500–10,500** | **$8,000–11,500** | **$6,000–10,000** | **$6,500–11,500** | **$5,500–10,500** | **$5,000–10,000** |
 | Schedule from the go | 2–4 weeks | 2–4 weeks | 4–6 weeks | 4–6 weeks | 4–7 weeks | 4–7 weeks |
 
@@ -1420,12 +1439,13 @@ build, but it isn't a substitute for repeat builds when the build-to-build sprea
   - **It tests B3's plate first:** FT-1T3's plate is the full machine's 112 × 51. So FT-1 shows what that plate does to
     heat, dwell and recoat before the full machine's module is machined.
   - **Cost:** $500–1,000 more than FT-1T, in the same weeks, on the same X-LSM150B, nozzle, collector and window.
-  - **The costs in the gas:** the third blank runs 0.1 m/s slower than two bars' far blank, which is FT-1's standard,
-    not a new shortfall.
+  - **The gas:** at 86 L/min, 1.2× FT-1T's, all three blanks are at 2.5 m/s or more over 99 % or more of their
+    area, which two bars at 72 L/min don't reach. The bed shear stays under the pick-up band's top over the blanks.
+    At 72 L/min the third blank runs 0.1 m/s slower than two bars' far blank, which is FT-1's standard.
   - **The work it adds:**
     - the recoat stage moves back about 12 mm, or the hose leaves the collector's end;
     - the hopper grows to about 120 cm³;
-    - each build takes 4.1 h and about 14 m³ of argon.
+    - each build takes 4.1 h and about 17 m³ of argon at 86 L/min.
   - **If those don't suit FT-1's first months,** two bars and a second build cost about a quarter more machine time and
     nothing else, and the 112 × 34 plate's gas is the better-studied one.
 - **C: three upright bars on the M50, not the L75.**
@@ -1527,7 +1547,7 @@ snippets, as §1 says.
     - the layout and its spacing, and the scan field;
     - the lid or window stack, opening by opening;
     - the recoater, hopper or reservoir;
-    - the gas, re-run in OpenFOAM on both machines (the full machine on both meshes);
+    - the gas, re-run in OpenFOAM on both machines: the full machine on both meshes, FT-1 at 72 and 86 L/min;
     - the heater and the plate's uniformity, the piston and seals;
     - powder and the smallest load, cost and schedule;
     - which parts are stocked;
@@ -1543,7 +1563,8 @@ snippets, as §1 says.
   - **The CFD is still a first pass:**
     - FT-1T3 ran on PR 294's default mesh only. Its case is drawn about the plate, with the window stack and the stage
       where the model draws them;
-    - B3 on the full machine is sampled over a flat floor, with the module's walls left out, as before.
+    - B3 on the full machine is sampled over a flat floor, with the module's walls left out, as before;
+    - FT-1T with two bars wasn't run at 86 L/min, so §10.8's two-bar alternative on FT-1 is quoted at 72 L/min.
   - **Estimates, not checks:** the heels (from the CAD's dimensions), FT-1T3's heat losses, the turnaround between
     builds and the costs.
   - **The window:** I didn't confirm whether Edmund makes a Ø4 in. 1064 nm window, because its pages refused a direct
