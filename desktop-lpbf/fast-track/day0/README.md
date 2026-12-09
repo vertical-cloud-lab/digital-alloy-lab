@@ -40,7 +40,7 @@ a person; an agent can't do it.
 | Beam delivery | fibre to a 5 mm collimator, then a SCANLAB hurrySCAN 25 galvo head (2003), then a LINOS f = 254 mm f-theta objective. From there an interlocked tube runs to a window in the enclosure's lid, then a cover slide, then the build plate | study README §3.1 |
 | Spot, peak irradiance | 76 µm, 1.8 × 10⁷ W/cm² | `lso-numbers.md` |
 | Enclosure | Saginaw SCE-16EL1208SSLP, 304 stainless (1.9 mm), with no viewing window: a camera looks through its own window in the lid. The beam is enclosed from the fibre to the plate | `../cad/`, study README §3.7 |
-| Scan field | Ø40 mm plate. The lens axis is offset 30 mm from the plate's centre, so the specular return misses the fibre | `../process/README.md` |
+| Scan field | FT-1T3 (FT-1's default bed, 2026-12-09): three 104 × 13 mm tensile-bar blanks on a 112 × 51 mm plate, a 104 × 45 mm field, through a Ø100 mm window; the Ø40 mm plate as a hand swap. The lens axis is offset 30 mm from the plate's centre, so the specular return misses the fibre | `../process/README.md`, `../process/out/ft1t3-optics.md` |
 
 ### 1.2 Interlocks and safe state
 
@@ -65,7 +65,9 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 
 **Argon:**
 - the machine holds ~24 L of gas;
-- the supply is one cylinder, which is the hazard (PR 266 `safety.md` §5.1);
+- the supply is one cylinder, which is the hazard (PR 266 `safety.md` §5.1). FT-1T3 (2026-12-09) runs 86 L/min while
+  lasing, about 15 std m³ a 4.1 h build: two size-300 cylinders on a manifold, or a 180 L liquid cylinder for about
+  nine builds (`../out/summary.md`, the gas line);
 - a room O₂-deficiency monitor (Macurco OX-6), and the exhaust to the building exhaust.
 
 **Ask:**
@@ -73,7 +75,8 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 - whether a UL 2011 field evaluation is needed;
 - for the powder storage limits;
 - for the respirator program and fit testing;
-- where the O₂ monitor and the cylinder go.
+- where the O₂ monitor and the cylinders go, and whether a 180 L liquid argon cylinder may stand in the lab (it boils
+  off about 1.8 std m³ a day).
 
 ## 3. Physical Facilities: the laser's circuit
 
@@ -94,6 +97,8 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 | Ideal Vacuum (FT-1V only) | the drawing of P107540, the 12 in. cube frame, with its face opening | the deck needs ≥ 247 mm (`../cad/README.md`). The opening isn't published; the estimate is 250–260 mm (`../live-reads-2026-11-28-notes.md`) |
 | Zaber | the acceleration limit of the X-LSM150B (FT-1T3's recoat stage) and of the X-LSM100B (FT-1V only), which isn't published | the recoat time (`../process/README.md`) |
 | Edmund Optics | the damage threshold of #29-606's broadband NIR II coating at 1070 nm, CW, and whether it comes with a test report | FT-1T3's Ø100 window (`../README.md`, FT-1T3) |
+| A wire-EDM shop | a quote and lead time for the T3 well block's 112.2 × 51.2 mm R5 bore through 40 mm of 6061, from a blank we saw and drill for the wire | FT-1T3's block (`../parts.csv` F1e, not quoted; the schedule assumes 1–3 weeks) |
+| Harris (or the argon supplier) | the 25GX regulator's flow for argon at 100 std L/min from a 200 psig cylinder: no Cv or capacity is published | FT-1T3's 86 L/min (`../out/summary.md`); Victor's SR450D publishes Cv 0.27 |
 | BYU Purchasing | Can eBay listings go on a purchasing card? No public page says. | the used laser chain is on eBay |
 
 **Card limits on BYU's public pages**, from `../live-reads-2026-11-28.csv` (read 2026-11-28):
