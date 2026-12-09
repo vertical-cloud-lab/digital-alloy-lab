@@ -14,17 +14,28 @@
   "total_h_3axis": 36.8
  },
  "new_body": {
-  "cam_h": 8.9,
+  "cam_h": 8.8,
   "setup_h": 7.5,
-  "run_h": 7.9,
-  "run_h_vendor": 3.45,
-  "run_h_program": 2.43,
+  "run_h": 7.98,
+  "run_h_vendor": 3.55,
+  "run_h_program": 2.5,
   "program_detail": {
+   "floor": {
+    "cutting_min": 73.5,
+    "tool_changes": 14,
+    "a_indexes": 0,
+    "total_min": 74.4,
+    "source": "CAMotics",
+    "setups": [
+     "floor_A",
+     "floor_B"
+    ]
+   },
    "frame": {
-    "cutting_min": 73.4,
+    "cutting_min": 73.3,
     "tool_changes": 30,
     "a_indexes": 5,
-    "total_min": 75.8,
+    "total_min": 75.6,
     "source": "CAMotics",
     "setups": [
      "frame_B",
@@ -34,17 +45,6 @@
      "frame_C180",
      "frame_C270"
     ]
-   },
-   "floor": {
-    "cutting_min": 69.3,
-    "tool_changes": 13,
-    "a_indexes": 0,
-    "total_min": 70.2,
-    "source": "CAMotics",
-    "setups": [
-     "floor_A",
-     "floor_B"
-    ]
    }
   },
   "deburr_inspect_h": 2.0,
@@ -52,16 +52,16 @@
   "total_h": 26.3
  },
  "totals": {
-  "cam_h": 173.6,
-  "setup_h_3axis": 143.5,
-  "setup_h_4th": 125.3,
-  "run_h": 32.5,
-  "deburr_inspect_h": 27.5,
-  "total_h_3axis": 377.3,
-  "total_h_4th": 359.1,
-  "parts": 74,
-  "setups_3axis": 179,
-  "setups_4th": 90
+  "cam_h": 177.6,
+  "setup_h_3axis": 148.2,
+  "setup_h_4th": 128.8,
+  "run_h": 35.2,
+  "deburr_inspect_h": 28.0,
+  "total_h_3axis": 389.4,
+  "total_h_4th": 370.0,
+  "parts": 76,
+  "setups_3axis": 184,
+  "setups_4th": 93
  },
  "parts": [
   {
@@ -105,18 +105,18 @@
    "slug": "chamber_legs_6061_30_x_30_the_right_hand_one_28_x_30_at_the_",
    "mat": "al6061",
    "setups_3axis": 2,
-   "setups_4th_axis": 1,
+   "setups_4th_axis": 2,
    "holes": 12,
    "cam_h": 1.9,
    "setup_h_3axis": 1.5,
    "setup_h_4th": 1.5,
-   "run_h": 0.6,
+   "run_h": 1.0,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 0.25,
    "special": "",
-   "total_h_3axis": 4.2,
-   "total_h_4th": 4.2
+   "total_h_3axis": 4.7,
+   "total_h_4th": 4.7
   },
   {
    "part": "Z mounting flange (bolted under the floor)",
@@ -128,7 +128,7 @@
    "cam_h": 1.8,
    "setup_h_3axis": 1.5,
    "setup_h_4th": 1.5,
-   "run_h": 0.1,
+   "run_h": 0.08,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 0.25,
@@ -146,7 +146,7 @@
    "cam_h": 1.7,
    "setup_h_3axis": 1.5,
    "setup_h_4th": 1.5,
-   "run_h": 0.18,
+   "run_h": 0.17,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 0.25,
@@ -236,13 +236,13 @@
    "cam_h": 1.7,
    "setup_h_3axis": 1.5,
    "setup_h_4th": 1.5,
-   "run_h": 1.18,
+   "run_h": 1.33,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 0.25,
    "special": "",
-   "total_h_3axis": 4.6,
-   "total_h_4th": 4.6
+   "total_h_3axis": 4.8,
+   "total_h_4th": 4.8
   },
   {
    "part": "Build plate M50 (\u00d850.5 x 10, 6061-T6; bayonet spigot, gripper groove)",
@@ -326,13 +326,13 @@
    "cam_h": 1.7,
    "setup_h_3axis": 1.5,
    "setup_h_4th": 1.5,
-   "run_h": 0.07,
+   "run_h": 0.12,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 0.25,
    "special": "",
-   "total_h_3axis": 3.5,
-   "total_h_4th": 3.5
+   "total_h_3axis": 3.6,
+   "total_h_4th": 3.6
   },
   {
    "part": "Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front",
@@ -369,6 +369,24 @@
    "special": "",
    "total_h_3axis": 4.6,
    "total_h_4th": 4.6
+  },
+  {
+   "part": "Port insert (6061: plug flush with the floor and a 6 mm flange in the rebate; the \u00d896 H7 s",
+   "slug": "port_insert_6061_plug_flush_with_the_floor_and_a_6_mm_flange",
+   "mat": "al6061",
+   "setups_3axis": 2,
+   "setups_4th_axis": 1,
+   "holes": 11,
+   "cam_h": 1.9,
+   "setup_h_3axis": 1.5,
+   "setup_h_4th": 1.5,
+   "run_h": 0.52,
+   "run_h_vendor": null,
+   "run_h_program": null,
+   "deburr_inspect_h": 0.25,
+   "special": "",
+   "total_h_3axis": 4.2,
+   "total_h_4th": 4.2
   },
   {
    "part": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; ",
@@ -497,12 +515,12 @@
    "total_h_4th": 4.5
   },
   {
-   "part": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85",
-   "slug": "overflow_bin_cam_brackets_4_x_6061_a_9_mm_leg_under_the_floo",
+   "part": "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a ",
+   "slug": "overflow_bin_cam_brackets_4_x_6061_a_7_mm_left_or_9_mm_right",
    "mat": "al6061",
    "setups_3axis": 2,
    "setups_4th_axis": 1,
-   "holes": 4,
+   "holes": 8,
    "cam_h": 1.8,
    "setup_h_3axis": 1.5,
    "setup_h_4th": 1.5,
@@ -578,7 +596,25 @@
    "cam_h": 1.7,
    "setup_h_3axis": 1.5,
    "setup_h_4th": 1.5,
-   "run_h": 0.03,
+   "run_h": 0.05,
+   "run_h_vendor": null,
+   "run_h_program": null,
+   "deburr_inspect_h": 0.25,
+   "special": "",
+   "total_h_3axis": 3.5,
+   "total_h_4th": 3.5
+  },
+  {
+   "part": "Zero-point valve bracket (6061 angle, 5 mm, on the back-left leg's inner face)",
+   "slug": "zero_point_valve_bracket_6061_angle_5_mm_on_the_back_left_le",
+   "mat": "al6061",
+   "setups_3axis": 2,
+   "setups_4th_axis": 1,
+   "holes": 0,
+   "cam_h": 1.7,
+   "setup_h_3axis": 1.5,
+   "setup_h_4th": 1.5,
+   "run_h": 0.08,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 0.25,
@@ -592,17 +628,17 @@
    "mat": "al6061",
    "setups_3axis": 6,
    "setups_4th_axis": 3,
-   "holes": 127,
-   "cam_h": 6.0,
+   "holes": 123,
+   "cam_h": 5.9,
    "setup_h_3axis": 7.5,
    "setup_h_4th": 4.5,
-   "run_h": 5.33,
+   "run_h": 5.23,
    "run_h_vendor": 1.8,
    "run_h_program": 1.26,
    "deburr_inspect_h": 1.0,
    "special": "",
-   "total_h_3axis": 19.8,
-   "total_h_4th": 16.8
+   "total_h_3axis": 19.6,
+   "total_h_4th": 16.6
   },
   {
    "part": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module po",
@@ -610,17 +646,17 @@
    "mat": "al6061",
    "setups_3axis": 2,
    "setups_4th_axis": 2,
-   "holes": 79,
+   "holes": 82,
    "cam_h": 2.9,
    "setup_h_3axis": 2.5,
    "setup_h_4th": 2.5,
-   "run_h": 2.57,
-   "run_h_vendor": 0.9,
-   "run_h_program": 1.17,
+   "run_h": 2.75,
+   "run_h_vendor": 1.0,
+   "run_h_program": 1.24,
    "deburr_inspect_h": 1.0,
    "special": "",
-   "total_h_3axis": 9.0,
-   "total_h_4th": 9.0
+   "total_h_3axis": 9.2,
+   "total_h_4th": 9.2
   },
   {
    "part": "Recoater carriage block (6061)",
@@ -738,15 +774,15 @@
    "setups_4th_axis": 1,
    "holes": 0,
    "cam_h": 1.7,
-   "setup_h_3axis": 1.5,
-   "setup_h_4th": 1.5,
-   "run_h": 0.28,
+   "setup_h_3axis": 2.5,
+   "setup_h_4th": 2.0,
+   "run_h": 0.48,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 0.25,
    "special": "",
-   "total_h_3axis": 3.7,
-   "total_h_4th": 3.7
+   "total_h_3axis": 4.9,
+   "total_h_4th": 4.4
   },
   {
    "part": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
@@ -754,11 +790,11 @@
    "mat": "al6061",
    "setups_3axis": 3,
    "setups_4th_axis": 1,
-   "holes": 52,
-   "cam_h": 3.1,
+   "holes": 50,
+   "cam_h": 3.0,
    "setup_h_3axis": 3.8,
    "setup_h_4th": 2.0,
-   "run_h": 1.4,
+   "run_h": 1.47,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 1.0,
@@ -767,8 +803,8 @@
    "total_h_4th": 7.5
   },
   {
-   "part": "Window flange (6061, two FKM O-ring grooves)",
-   "slug": "window_flange_6061_two_fkm_o_ring_grooves",
+   "part": "Window flange (6061, \u00d8107 with six screw lugs, \u00d885 bore, two FKM O-ring grooves)",
+   "slug": "window_flange_6061_107_with_six_screw_lugs_85_bore_two_fkm_o",
    "mat": "al6061",
    "setups_3axis": 2,
    "setups_4th_axis": 1,
@@ -776,17 +812,17 @@
    "cam_h": 3.0,
    "setup_h_3axis": 1.5,
    "setup_h_4th": 1.5,
-   "run_h": 0.33,
+   "run_h": 0.57,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 1.0,
    "special": "",
-   "total_h_3axis": 5.8,
-   "total_h_4th": 5.8
+   "total_h_3axis": 6.1,
+   "total_h_4th": 6.1
   },
   {
-   "part": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
-   "slug": "window_retaining_ring_spigot_bottoms_metal_to_metal_squeeze_",
+   "part": "Window retaining ring (\u00d880 opening; spigot bottoms metal-to-metal: squeeze set by geometry",
+   "slug": "window_retaining_ring_80_opening_spigot_bottoms_metal_to_met",
    "mat": "al6061",
    "setups_3axis": 2,
    "setups_4th_axis": 1,
@@ -794,13 +830,13 @@
    "cam_h": 2.8,
    "setup_h_3axis": 1.5,
    "setup_h_4th": 1.5,
-   "run_h": 0.15,
+   "run_h": 0.23,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 0.25,
    "special": "",
-   "total_h_3axis": 4.7,
-   "total_h_4th": 4.7
+   "total_h_3axis": 4.8,
+   "total_h_4th": 4.8
   },
   {
    "part": "Field-stop aperture, M50 insert (\u00d841, passive beam limit; swapped with the module)",
@@ -812,7 +848,7 @@
    "cam_h": 2.7,
    "setup_h_3axis": 1.5,
    "setup_h_4th": 1.5,
-   "run_h": 0.03,
+   "run_h": 0.08,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 0.25,
@@ -830,13 +866,13 @@
    "cam_h": 3.0,
    "setup_h_3axis": 3.0,
    "setup_h_4th": 1.5,
-   "run_h": 0.62,
+   "run_h": 0.85,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 1.0,
    "special": "half-dovetail O-ring groove on the front plate: dovetail cutter",
-   "total_h_3axis": 7.6,
-   "total_h_4th": 6.1
+   "total_h_3axis": 7.8,
+   "total_h_4th": 6.3
   },
   {
    "part": "Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)",
@@ -1064,13 +1100,13 @@
    "cam_h": 1.8,
    "setup_h_3axis": 2.5,
    "setup_h_4th": 2.5,
-   "run_h": 1.6,
+   "run_h": 2.1,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 0.25,
    "special": "closed inside of the welded tube (expected)",
-   "total_h_3axis": 6.2,
-   "total_h_4th": 6.2
+   "total_h_3axis": 6.7,
+   "total_h_4th": 6.7
   },
   {
    "part": "f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)",
@@ -1379,22 +1415,22 @@
    "total_h_4th": 3.5
   },
   {
-   "part": "LP blanking cap (6061 1/4 in. plate: the adapter boss's \u00d840.8 outline with four lugs for 4",
-   "slug": "lp_blanking_cap_6061_1_4_in_plate_the_adapter_boss_s_40_8_ou",
+   "part": "LP blanking cap (6061 1/4 in. plate: the adapter boss's \u00d841.1 outline with four lugs for 4",
+   "slug": "lp_blanking_cap_6061_1_4_in_plate_the_adapter_boss_s_41_1_ou",
    "mat": "al6061",
-   "setups_3axis": 2,
+   "setups_3axis": 3,
    "setups_4th_axis": 1,
    "holes": 4,
-   "cam_h": 1.8,
-   "setup_h_3axis": 1.5,
+   "cam_h": 2.4,
+   "setup_h_3axis": 2.2,
    "setup_h_4th": 1.5,
    "run_h": 0.05,
    "run_h_vendor": null,
    "run_h_program": null,
    "deburr_inspect_h": 1.0,
    "special": "",
-   "total_h_3axis": 4.3,
-   "total_h_4th": 4.3
+   "total_h_3axis": 5.6,
+   "total_h_4th": 4.9
   }
  ]
 }

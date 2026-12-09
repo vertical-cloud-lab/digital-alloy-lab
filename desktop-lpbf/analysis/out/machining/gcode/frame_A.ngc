@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-09 04:15:55.369865)
+(Output Time:2026-12-09 16:37:54.236325)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -570,17 +570,15 @@ M6 T12
 G43 H12 
 M3 S5000 
 (finish operation: TC12_Job_frame_A)
-(begin operation: Drill 18 M5 STI insert holes 5.3 mm, 10.5 deep)
+(begin operation: Drill 16 M5 STI insert holes 5.3 mm, 10.5 deep)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(Drill 18 M5 STI insert holes 5.3 mm, 10.5 deep) 
+(Drill 16 M5 STI insert holes 5.3 mm, 10.5 deep) 
 (Begin Drilling) 
 G0 Z126.550 
 G90 
 G98 
-G0 X-42.000 Y-106.800 
-G83 X-42.000 Y-106.800 Z109.500 F500.000 Q3.975 R122.000 
 G0 X-60.000 Y-106.800 
 G83 X-60.000 Y-106.800 Z109.500 F500.000 Q3.975 R122.000 
 G0 X-100.000 Y-106.800 
@@ -613,11 +611,9 @@ G0 X100.000 Y-106.800
 G83 X100.000 Y-106.800 Z109.500 F500.000 Q3.975 R122.000 
 G0 X60.000 Y-106.800 
 G83 X60.000 Y-106.800 Z109.500 F500.000 Q3.975 R122.000 
-G0 X42.000 Y-106.800 
-G83 X42.000 Y-106.800 Z109.500 F500.000 Q3.975 R122.000 
 G80 
 G0 Z126.550 
-(finish operation: Drill 18 M5 STI insert holes 5.3 mm, 10.5 deep)
+(finish operation: Drill 16 M5 STI insert holes 5.3 mm, 10.5 deep)
 (Coolant Off:Flood)
 M9
 (begin postamble)

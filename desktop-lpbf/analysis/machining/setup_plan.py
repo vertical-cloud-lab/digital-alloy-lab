@@ -377,8 +377,8 @@ def main():
                   op("F-S2-3", "opening finished from the top down to mid-height", ["FR-03"], "T2", t34 + fin_in / 2, "HEM + finish; the witness line at mid-height is "
                      "blended by the finishing springs (< 0.02 mm step with one tool and a probed z)"),
                   op("F-S2-4", "lid O-ring face gland (4.6 x 2.65, R4/R6 corners)", ["FR-06"], "T4", t_gl, "2 depth steps x 2 side passes; Ra <= 0.8 um floor"),
-                  op("F-S2-5", "18 lid-screw insert holes M5 STI (Ø5.3 x 10.5, STI tap 7.5; 20 until 2026-12-09)", ["J:lid"], "T9",
-                     t_holes(18, 10.5, ["spot", "drill", "tap"]), "spot T6, drill T9, STI tap T12 (freecad_cam.py drills them 5.3 mm)")]),
+                  op("F-S2-5", "16 lid-screw insert holes M5 STI (Ø5.3 x 10.5, STI tap 7.5; 20, then 18, until 2026-12-09: the upper slot took two, the drawer slot two)", ["J:lid"], "T9",
+                     t_holes(16, 10.5, ["spot", "drill", "tap"]), "spot T6, drill T9, STI tap T12 (freecad_cam.py drills them 5.3 mm)")]),
         dict(id="F-S3", name="the four walls on the 4th axis (one clamping, four index angles)", machine="VF-4 with an HRT210-class rotary (A axis along machine X)",
              fixture=(f"the same dummy-floor plate (312 x 222, flush with the frame) bolted to the HRT210 platter, the frame on it with its bottom against the "
                       f"plate (2 pins + 18 M4 screws), so the frame's z axis is the A axis. The frame swings {math.hypot(P['cx'] - 8, P['cy'] - 8) + 8:.1f} mm "
@@ -434,6 +434,16 @@ def main():
     # remove (freecad_cam.FLOOR_BLANK, 317.5 x 228.6: no end tabs since the edge clamps)
     import freecad_cam as FCAM
     ring8_cm3 = (FCAM.FLOOR_BLANK[0] * FCAM.FLOOR_BLANK[1] - (312 * 222 - (4 - math.pi) * 8 ** 2)) * 8 / 1000
+    # 2026-12-09 (tensile-bars.md §10.3): the port is a 119 x 100 R12 rounded rectangle, profiled through with the slots (a 6.35 mm
+    # kerf round it, the slug drops), and its 6 mm rebate (135 x 129 R20) is milled round it from below in P-S2
+    import module_params as MP
+    PR_, RB_ = MP.PORT_RECT, MP.PORT_REBATE
+
+    def rr_area(hx, hy, r):
+        return 4 * hx * hy - (4 - math.pi) * r ** 2
+
+    port_kerf_cm3 = (2 * (2 * PR_["x"] + 2 * PR_["y"]) - (8 - 2 * math.pi) * PR_["r"]) * 6.35 * 23.2 / 1000
+    rebate_cm3 = (rr_area(RB_["x"], RB_["y"], RB_["r"]) - rr_area(PR_["x"], PR_["y"], PR_["r"])) * RB_["depth"] / 1000
     floor_setups = [
         dict(id="P-S0", name="saw the blank", machine="bandsaw", fixture="-", face_up="+z", rotation_model_to_machine=rot("+z"),
              ops=[op("P-S0-1", f"saw {FR['floor_blank_in'][0]:g} x {FR['floor_blank_in'][1]:g} in. from 1 in. 6061-T651 (McMaster 89155K165, 12 x 24 in., $267.02)",
@@ -450,23 +460,28 @@ def main():
                   op("P-S1-2b", "outer profile 312 x 222 R8 from the band (z -4) down to z -12 only; P-S2 cuts the rest", ["FP-01"], "T2",
                      t_mill(ring8_cm3, "T2")[0] + 1.0, "HEM, one level; the edge clamps sit 3 mm below"),
                   op("P-S1-3", "floor O-ring face gland (4.6 x 2.65, 1.5 mm outside the walls)", ["FP-03"], "T4", t_gl * 0.95, "as the lid gland; Ra <= 0.8 um"),
-                  op("P-S1-4", "module port Ø96 H7 through", ["FP-04"], "T2", t_mill(pv["op_cm3"]["FP-04"], "T2")[0] + 4.0,
-                     "helical trepan through with T2 at radius 48 - D/2, 0.5 mm past the blank, so the slug drops here (programmed); finish to H7 with a "
-                     "probed bore check (or bore with a boring head)"),
+                  op("P-S1-4", f"module port {2 * PR_['x']:.0f} x {2 * PR_['y']:.0f} R{PR_['r']:.0f} through (2026-12-09: it passes B3; the Ø96 H7 "
+                     "bore of the round modules is in the port insert, a lathe part)", ["FP-04"], "T5", t_mill(port_kerf_cm3, "T5", "slot")[0] + 2.0,
+                     "1/4 in. end mill round the outline with the slots, 0.5 mm past the blank (programmed): the 106 x 87 slug (0.5 kg) drops, so "
+                     "hold it; the walls are the plug's 0.1 mm fit, so check them with a probe"),
                   op("P-S1-5", "outlet slot 124 x 8 and overflow slot 20 x 144 through (20 x 104 before 2026-12-06)", ["FP-05", "FP-06"], "T5",
                      t_mill(pv["op_cm3"]["FP-05"] + pv["op_cm3"]["FP-06"], "T5", "slot")[0] + 3.0,
                      "1/4 in. end mill round each slot's outline, 0.5 mm past the blank (programmed): the 20 x 144 slot's 7 x 131 core drops, so hold it"),
                   op("P-S1-6", "2 dowel holes Ø6 H7 x 10.5 in the band; 18 clearance holes Ø4.5 through the band", ["J:floor_dowels", "J:floor"], "T13",
                      t_holes(2, 10.5, ["drill", "ream"]) + t_holes(18, 16, ["spot", "drill"]), "")]),
-        dict(id="P-S2", name="bottom up: face to thickness, outer profile, U-notches, blind holes for every under-floor mount", machine="VF-4, 3-axis",
+        dict(id="P-S2", name="bottom up: face to thickness, outer profile, U-notches, the port's rebate, blind holes for every under-floor mount", machine="VF-4, 3-axis",
              fixture=("the dummy-floor plate (L7) as a fixture plate, with 2 Ø6 pins in the floor plate's dowel holes; an expanding ID clamp (L10, about Ø94, "
-                      "shop-made) in the Ø96 port, its top 5 mm under the faced bottom, pulls the plate down. The outer profile and the whole underside are "
+                      "shop-made) in the port, its jaws on the port's long walls (y +/-50) and its top 2 mm under the rebate's ceiling, pulls the plate down. The outer profile and the whole underside are "
                       "free (setup_plan's earlier centre stud and Ø104 washer sat on the face this setup faces: holder_check.py, 2026-11-23)"),
              face_up="-z", rotation_model_to_machine=rot("-z"),
              ops=[op("P-S2-1", "face the bottom to 20.0 mm", ["FP-01"], "T1", t_face(312 * 222 / 100 * 1.3, 2.7)[0], "face mill"),
                   op("P-S2-2", "outer profile 312 x 222 R8 below z -12, the ring of blank outside it, and the 18 U-notches 8 wide x 8 deep, in one adaptive",
                      ["FP-01", "J:floor"], "T5", t_mill(ring8_cm3, "T5")[0] + 18 * 0.4 + 3.0,
                      "1/4 in. end mill adaptive outside the outline, 4 mm steps (programmed: 14.2 min in the G-code)"),
+                  op("P-S2-2b", f"the port's {RB_['depth']:.0f} mm rebate {2 * RB_['x']:.0f} x {2 * RB_['y']:.0f} R{RB_['r']:.0f} round the port, for the "
+                     "plug's flange (the port insert's or B3's); its ceiling is the flange's sealing face", ["FP-04"], "T5",
+                     t_mill(rebate_cm3, "T5")[0] + 1.0,
+                     "1/4 in. end mill adaptive in the ring, one 6 mm level, before the drills (programmed: 5.8 min); Ra <= 0.8 um on the ceiling"),
                   # 2026-12-06: the overflow bin's 8 bracket inserts (M4 STI, 7.5 deep, joints.py's bin_brackets) replace the funnel's 4
                   op("P-S2-4", "module-screw M6 STI and dowel / diamond-pin holes; outlet-plenum, overflow-bin bracket and Z-flange inserts (M4/M5 STI); "
                      "leg inserts (M6 STI)",

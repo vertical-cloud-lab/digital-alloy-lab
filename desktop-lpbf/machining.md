@@ -5,6 +5,89 @@ design-for-machining (DFM) rules. It covers what BYU's shops list, what a 3-axis
 cannot reach, and the tools to buy. Nothing here has been quoted by a shop. A BYU machinist reviewed the build animation;
 the first section answers him.
 
+## 2026-12-09 (later): the tensile-bar modules, and the chain re-run
+
+The tensile-bar modules ([decisions.md](decisions.md) item 4, [tensile-bars.md](tensile-bars.md) §10: B3 and the M50C)
+change the machined parts in four ways (the model is in `cad/lpbf_low.py`, `cad/joints.py`, `cad/module_params.py` and
+`cad/modules_low.py`):
+
+- **The floor port.** It is a 119 x 100 mm R12 rounded rectangle through the floor plate (was the Ø96 bore), with a
+  135 x 129 R20 rebate, 6 mm deep, round it underneath. A new 6061 **port insert** fills it for S25, M50, the M50C and L75:
+  a plug flush with the floor's top that carries the Ø96 spigot bore, on a 6 mm flange in the rebate. Four M4 flat heads
+  hold it, into helical inserts in the rebate's ceiling, and the module dowels now press into that ceiling. B3's body
+  fills the port itself. The floor's two M6 module-screw inserts are gone: x ±58 is inside the port now.
+- **The 140 mm rise.** The legs, the optics bridge posts and the recoater motor bracket (drawn as a block up from the
+  base plate) are 140 mm longer. The zero-point release valve stays at its height, on a new 6061 angle on the back-left
+  leg, since the base plate it stood on is 140 mm lower.
+- **The lid stack for B3's beam.** The lid's bore is Ø88 (was Ø56). The window flange is a Ø107 core with six screw lugs
+  and a Ø85 bore, and the retaining ring opens to Ø80. The drawer is 104.4 mm wide for the Ø100 cover slide, and the
+  frame's two front lid screws at x ±42 went with it, so the frame drills 16 lid-screw inserts (was 18).
+- **Smaller changes.** The 161 mm hollow rod; the Z mounting flange and bracket for the KR2602A-0160; the overflow bin's
+  left cam brackets, 7 mm wide (was 9); the zero-point arms, plates and posts; the M50 field-stop insert; and the LP
+  blanking cap, which follows the adapter boss (Ø41.1, was Ø40.8).
+
+**Script changes.**
+
+| Script | Change |
+|---|---|
+| `freecad_cam.py` | Floor A: the Ø96 helical trepan is gone. The port is cut in the slots' Profile op, now "Port 119x100 R12 and slots 124x8 and 20x144 through" (T9, 3 mm a pass to z -23.2). Floor B: a new Adaptive op cuts the rebate round the port, on the edges `pick_edges("port_rebate")` returns: the rebate ceiling's outer wire and the port's wire, not the six drill holes' circles. It cuts one 6 mm level at 25 % stepover in 5.8 min; two 3 mm levels at 15 % took 16.3. Floor B's ID clamp now has its top 2 mm under the rebate's ceiling (z 12; was 15). Frame A's label says 16 M5 STI holes. |
+| `setup_plan.py` | P-S1-4 is the 119 x 100 R12 port, profiled through with the slots (T5): the 106 x 87 slug, 0.5 kg, drops, so it is held, and its walls are the plug's 0.1 mm fit, so they are probed. P-S2-2b is new: the rebate (T5, 5.8 min programmed, Ra ≤ 0.8 µm on the ceiling, which is the plug flange's sealing face). P-S2's ID clamp grips the port's long walls (y ±50). F-S2-5 drills 16 lid-screw holes. The port's kerf and the rebate's volume come from `module_params` (`PORT_RECT`, `PORT_REBATE`). |
+
+**Re-run, in the order under "Run, in order"** (both parts posted; then the floor alone again, with
+`FREECAD_CAM_PARTS=floor`, after the rebate op and the clamp height), `camotics_sim.py`, `holder_check.py`, `dfm.py`,
+`setup_plan.py`, `per_setup.py` and `hours.py`:
+
+- **Inventory.** 76 machined parts, up from 74: the port insert and the zero-point valve bracket.
+- **G-code.**
+  - Floor A drops the trepan's 5.3 min. The port and slots' profile is 8.29 min (was 4.79 for the slots).
+  - Floor B adds the rebate's 5.84 min, and four Ø4.2 holes with Ø3.3 tips for the port screws' inserts. The two
+    Ø6.3 holes for the module screws' inserts are gone.
+  - Frame A drops the two G83 holes at x ±42. Frame B was re-posted, and its Adaptive paths moved slightly; the other
+    frame programs are the same apart from the time stamp.
+  - Recount: floor A 49.94 min (was 51.73), floor B 23.55 (was 17.59).
+
+| CAMotics | Before (the ribs' run, above) | After |
+|---|---|---|
+| Rapids through stock, all 8 setups | 0 | **0** |
+| Frame: model / simulated (cm³), gouge > 1 mm, leftover > 1 mm | 1540.96 / 1547.53, none, 0.025 cm³ | 1541.51 / 1547.98, **none, 0.025 cm³** |
+| Frame time, CAMotics (min; B / A / C0 / C90 / C180 / C270) | 7.37 / 41.81 / 11.11 / 2.84 / 10.61 / 1.59 | 7.28 / 41.74 / 11.11 / 2.84 / 10.61 / 1.59 |
+| Floor: model / simulated (cm³) | 1097.12 / 1099.08 | 975.58 / 977.20 |
+| Floor: gouge > 1 mm, leftover > 1 mm | none, 0.001 cm³ | **none, none** (the deepest leftover is 0.71 mm) |
+| Floor time, CAMotics (A / B, min) | 51.87 / 18.19 | 50.09 / 24.33 |
+| Loose pieces | port slug 52.6 cm³, slot core 18.3 cm³ | port slug 184.0 cm³, slot core the same |
+
+- **The first floor B run left 33.6 cm³ and made six rapids through stock.** No op cut the rebate, so the drills' rapids
+  crossed it. The rebate op fixed both.
+- **Holder, spindle, fixture and travel check:** 0 collisions in all 8 setups. The tightest tool to a fixture is still
+  2.76 mm (T7 to floor B's fixture plate). T9 passes the port's ID clamp at 3.25 mm.
+- **`per_setup.py`:** the floor's waste is 1063.5 cm³ (was 942.1), the lid's 725.2 (was 658.3) and the frame's 2545.3
+  (was 2545.9).
+- **`dfm.py`, `setup_plan.py`, `hours.py`:**
+
+| | Before (74 parts) | After (76 parts) |
+|---|---|---|
+| Hours, 4th axis / 3-axis | 359.1 / 377.3 | **370.0 / 389.4** |
+| CAM / setups (4th / 3-axis) / cutting / deburr and inspect | 173.6 / 125.3 / 143.5 / 32.5 / 27.5 | 177.6 / 128.8 / 148.2 / 35.2 / 28.0 |
+| Setups, 3-axis / with a 4th axis (setup_plan) | 180 / 89 | 185 / 92 |
+| Vendor-feed minutes on the mill, frame / floor (setup_plan) | 108 / 54 | 108 / 60 |
+| Chamber body, frame + floor (h) | 26.3 | 26.3 |
+| Programmed run time, frame / floor (min) | 75.8 / 70.2 | 75.6 / 74.4 |
+
+- **The 10.9 h added, part by part** (4th-axis plan): the port insert 4.2 (new; B1's) and the zero-point valve bracket
+  3.5 (new; B4's), the recoater motor bracket +0.7 (920 to 1676 cm³), the LP blanking cap +0.6, the legs +0.5, the
+  bridge posts +0.5, the window flange +0.3, the floor +0.2, the drawer +0.2, the zero-point arms +0.2, the rod and the
+  retaining ring +0.1 each, and the frame -0.2 (123 holes, was 127).
+- **X1** (bom.csv): G1 73.2 to 73.7 h, F5 30.5 to 31.0, M1 25.1 to 25.8. X1 is now 187.0 h (was 185.3), $8,080-21,700
+  at the line's $40-100/h with its 15-30 h of sheet work (was $8,012-21,530). The port insert's 4.2 h are B1's (its
+  machining estimate covers the modules' shop work) and the valve bracket's 3.5 h B4's. The window flange and ring,
+  10.9 h (+0.4), are tagged L7, which prices only the window.
+- **The recoater motor bracket is drawn as a block** from the base plate to the motor, now 140 mm taller. Built, it is a
+  plate or a weldment, and its hours come down.
+
+**Not re-run:** `cam_sim.py` (the sweep and the reach images), `residual_report.py`, `toolpaths.py`, `chamber_reach.py`
+and `route_calcs.py`. The port insert and B3's body are lathe and wire-EDM parts, with no CAM here. B3's body, the M50C's
+longer cylinder and the other modules' parts are not in the inventory, which reads the default model (M50).
+
 ## 2026-12-09: the ports, the upper slot and the cam brackets, and the chain re-run
 
 Today's model changes the chamber's machined parts in three ways (decisions.md items 7, 8 and 16):

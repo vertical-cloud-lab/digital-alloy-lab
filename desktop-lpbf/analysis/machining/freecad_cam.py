@@ -232,7 +232,7 @@ SETUPS = [
         ("Lid O-ring gland 4.6 x 2.65", "pocket", 4, None, dict(face="gland", start=120.0, step=0.5)),
         # the M5 STI drill to the bottom of both modelled steps (was 6.0 then 5.0 mm, the steps' own sizes)
         # 18 since 2026-12-09 (was 20: joints.py dropped the two back lid screws at x +/-20, over the upper inlet slot)
-        ("Drill 18 M5 STI insert holes 5.3 mm, 10.5 deep", "drill", 12, None, dict(holes="top_r2.5", start=120.0)),
+        ("Drill 16 M5 STI insert holes 5.3 mm, 10.5 deep", "drill", 12, None, dict(holes="top_r2.5", start=120.0)),  # 18 until the drawer slot took the two at x +/-42 (2026-12-09)
     ]),
     # setup C (F-S3): the four walls in one clamping on the HRT210, one FreeCAD job per A index, each in the machine
     # frame at that index (ROT_A); stock = the finished outline. Posted per index, then joined into one Haas program
@@ -285,10 +285,12 @@ SETUPS = [
          dict(face="band", start=-4.0, final=-12.0, step=8.0, stepover=10)),
         ("Floor O-ring groove 4.6 x 2.65", "pocket", 4, None, dict(face="gland", start=0.0, step=0.5)),
         # port and slots go 0.5 mm past the blank's bottom (z -22.7), so their slugs drop in this setup: at z -20.5
-        # a 2.2 mm web held them until setup B, whose fixture needs the port open for its centre stud
-        ("Port 96 mm through: helical trepan (slug drops)", "helix", 2, 0.002,
-         dict(face="port", start=0.0, final=-23.2, step=1.5)),
-        ("Slots 124x8 and 20x144 through, profile", "profile_holes", 9, None,
+        # a 2.2 mm web held them until setup B, whose fixture needs the port open for its centre stud.
+        # 2026-12-09 (tensile-bars.md §10.3): the port is the 119 x 100 R12 rounded rectangle, one more inner wire of the
+        # top face inside the O-ring loop, so this profile cuts it with the slots (its 106 x 87 slug drops). The Ø96
+        # helical trepan ("helix", face "port", radius 48 - D/2) found no Ø96 cylinder and posted nothing: the Ø96
+        # bore is in the port insert now (modules_low), a lathe part
+        ("Port 119x100 R12 and slots 124x8 and 20x144 through, profile", "profile_holes", 9, None,
          dict(face="top_inner", start=0.0, final=-23.2, step=3.0, extra=0.0)),
         # added after the CAMotics check: the blind holes that open on the top side were drilled from below in B
         ("Drill the blind holes that open on top", "drill_top", None, None, dict()),
@@ -303,6 +305,13 @@ SETUPS = [
         ("Face bottom to 20 mm thick", "face", 1, None, dict(face="top", start=22.7, final=20.0, step=2.7)),
         ("Outside below z -12 and the 18 U-notches 8 wide x 8 deep (adaptive outside the outline)", "adaptive_out", 9,
          None, dict(face="top", start=20.0, final=12.0, step=4.0, stepover=15)),
+        # 2026-12-09: the port's 6 mm rebate (135 x 129 R20) for the plug's flange, round the port A cut through: the
+        # ring between the two loops of its ceiling (Adaptive fills them even-odd; the ceiling face's own wires would
+        # make the six drill holes in it islands). Before the drills, whose R plane is 2 mm above the rebate's ceiling:
+        # without this op CAMotics found their six rapids running 3 mm through stock, and 33.6 cm3 left. One 6 mm level at
+        # 25 % (1.6 mm radial, about 1 x D axial for the 1/4 in. end mill): two 3 mm levels at 15 % took 16.3 min
+        ("Port rebate 135x129 R20, 6 deep, round the port (the plug's flange), adaptive", "adaptive_in", 9, None,
+         dict(edges="port_rebate", start=20.0, final=14.0, step=6.0, stepover=25, helix_d=3.0)),
         ("Drill the holes that open on the bottom", "drill_all", None, None, dict()),
     ]),
 ]
@@ -390,8 +399,10 @@ def _fixtures():
         # with a dia. 104 clamp washer sat on the very face this setup faces: holder_check.py found the face mill and
         # the drills of the holes near the port running into it. Now the port is held from inside: an expanding ID
         # clamp (ASSUMED dia. 94, its top 5 mm under the faced bottom at z 20) pulls the plate onto the fixture plate.
+        # 2026-12-09: the port is 119 x 100 R12 with a 6 mm rebate round it (ceiling at z 14), so the clamp's jaws bear on
+        # the port's long walls (y +/-50) and its top is 2 mm under the rebate's ceiling (was z 15)
         "floor_B": (-25.4, [("fixture plate", "box", (-156, 156, -111, 111, -25.4, 0.0)),  # the dummy-floor plate
-                            ("port ID clamp", "vcyl", (0.0, 0.0, 47.0, 0.0, 15.0))], []),
+                            ("port ID clamp", "vcyl", (0.0, 0.0, 47.0, 0.0, 12.0))], []),
         # (setup_plan.json's version, for the record: a dia. 104 x 3/8 in. washer and M12 nut on the bottom face)
     }
 
@@ -568,8 +579,17 @@ def run_cam():
     }
 
     def pick_edges(part, key):
-        """edge names of one closed loop in the frame's front or back wall (EDGE_LOOPS)"""
+        """edge names of one closed loop in the frame's front or back wall (EDGE_LOOPS), or the floor's port rebate"""
         s = shapes[part]
+        if key == "port_rebate":  # floor: the rebate's ceiling (z -14, 6 mm into the 20 mm plate, facing down): its
+            # outer wire and its largest inner wire (the port), not the six drill holes' circles
+            f = max((f for _, f in zface(s, -14.0, up=False)), key=lambda f: f.Area)
+            inner = [w for w in f.Wires if not w.isSame(f.OuterWire)]
+            names = []
+            for loop in (f.OuterWire, max(inner, key=lambda w: w.BoundBox.DiagonalLength)):
+                for e in loop.Edges:
+                    names += ["Edge%d" % (i + 1) for i, e2 in enumerate(s.Edges) if e2.isSame(e)]
+            return names
         sign, y, (x0, x1, z0, z1) = EDGE_LOOPS[key][:3]
         if EDGE_LOOPS[key][3:] == ("edges",):
             names = []
@@ -1137,7 +1157,7 @@ def summarise(version, results):
             "Adaptive only cuts the U-notches (and four corner slivers); the 2.2 mm web under z -20.5 is faced off.",
             "Face ops: BoundaryShape Boundbox with ClearEdges (the face's bounding box plus the tool radius) and "
             "ZigZagAngle 0, so the turns run along the x edges and the outer passes along the y edges.",
-            "Floor port trepan and slots: final depth z -23.2, 0.5 mm past the blank, so the slugs drop in A.",
+            "Floor port and slots: final depth z -23.2, 0.5 mm past the blank, so the slugs drop in A. Since 2026-12-09 the port is 119 x 100 R12, profiled with the slots by T9 (the Ø96 bore moved into the port insert); setup B mills its 6 mm rebate (135 x 129 R20) round it with T9, Adaptive, before the drills.",
             "Slots 124 x 8 and 20 x 144 (20 x 104 before 2026-12-06) both on a 1/4 in. end mill (T9): T3 1/2 in. does not fit an 8 mm slot.",
             "Drills: largest of 3.3/4.2/5.0/6.0 mm that fits each hole step; taps, reamers, insert tools, "
             "chamfers and deburring are not costed. Tool changes are counted, not timed. Floor holes: those "
@@ -1169,7 +1189,7 @@ def summarise(version, results):
             "Drilling.Create()/Helix.Create() raise TypeError headless in 1.0.2 (findAllHoles runs before the "
             "op has a model); the ops are built from ObjectDrilling/ObjectHelix directly.",
             "Helix generator in 1.0.2 puts a single helix at (outer+inner)/2; worked around (see the script) so "
-            "the port trepan runs on radius 48 - D/2.",
+            "a trepan runs on radius 48 - D/2 (the floor's Ø96 port trepan until 2026-12-09).",
         ],
         camotics=dict(ran=True, script="desktop-lpbf/analysis/machining/camotics_sim.py",
                       results="desktop-lpbf/analysis/out/machining/camotics/camotics_sim.json",
