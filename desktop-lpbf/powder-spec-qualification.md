@@ -34,8 +34,8 @@ D5's re-runs the spreading numbers on 20–63 µm. §10 lists where they differ.
   - powder bought to a different specification means a full requalification of the machine;
   - a new vendor to the same specification means a partial one;
   - a new heat needs only verification.
-- **Only SAE's AlSi10Mg powder specification names a cut, and none of them gives its tolerance or method.** AMS7018's
-  scope lists Class A as "20-63 μm, maximum oxygen concentration of 0.10% (1,000 ppm)". It sits beside Classes B
+- **Only SAE's AlSi10Mg powder specification names a cut, and no document read gives a tolerance or method for it.**
+  AMS7018's scope lists Class A as "20-63 μm, maximum oxygen concentration of 0.10% (1,000 ppm)". It sits beside Classes B
   (15–53 µm), C (10–90 µm) and D (20–90 µm). How much of a Class A lot may lie outside 20–63 µm, and how that is measured,
   is in AMS7018's paywalled body and in SAE's size-class document AMS7025. Neither was seen. No document read says the
   fines must be taken out by a classifier rather than avoided by the atomizer. §2 lists what was read in full and what
@@ -61,7 +61,7 @@ sieve:
 - **There is almost nothing to remove.** Our only measured size distribution is the NAB lot of PR 226 (5,937 particles,
   SEM). Below 20 µm it holds 0.054 % of the mass that passes 63 µm. Rescaled for aluminum, it holds 0.044 %
   ([PR 175](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/175)'s analysis, re-read for §9). Every
-  ultrasonically atomized aluminum lot in the literature has D10 near 30–45 µm.
+  ultrasonically atomized aluminum lot in the literature has D10 of 36–45 µm (PR 175).
 - **A 20 µm sieve would only blind and slow the step.** The step the powder needs is the 63 µm sieve.
 - **If a lot fails the fines limit,** for instance from a 60 kHz plate or heavy satellites, it goes to development builds.
   If our process starts making fines routinely, the next step is an ultrasonic 25 µm sieve in the glovebox (about $8,500)
@@ -88,9 +88,9 @@ sieve:
   - the exposure history.
 
   Qualification lots add N and the full certificate.
-- **Cost:** about **$500 a lot** when lots go out in batches, and **$1,000** for a lot sent alone (order minimums).
-  The lab's own flow and density kit is about **$5,000** once (range $4,000–6,000). Laser diffraction in-house (about
-  $15,000 used) pays for itself only after roughly 40–150 lots.
+- **Cost:** about **$500 a lot** of one run when samples go out in batches, and **$1,000** for a lot sent alone (order
+  minimums). The lab's own flow and density kit is about **$5,000** once (range $4,000–6,000). Laser diffraction
+  in-house (about $15,000 used) pays for itself only after roughly 40–150 measurements.
 
 **The fines are also the most dangerous part of the powder** (§6). Below about 10–20 µm aluminum ignites more easily
 and burns harder. A 20–63 µm aluminum powder is still explosible, and any fines collected in a pan, a jar or a filter
@@ -311,9 +311,10 @@ sub-20-µm particles improves operational safety".
 What the sheets show:
 
 - **20–63 µm is the default** for aluminum, and AMS7018's Class A, which is why decisions.md item 18 chose it.
-- **Only two publish a percentage limit on fines.** Carpenter allows ≤ 10 vol % below 20 µm by laser diffraction, and
-  Höganäs max 5 % under size by sieve. ECKART and Gränges bound the fines through a D10 window instead (23–30 and
-  26–32 µm). PR 175 found that commercial AlSi10Mg that prints well has about 10 % of its mass below 18–27 µm.
+- **Of the sheets read, only two publish a percentage limit on fines.** Carpenter allows ≤ 10 vol % below 20 µm by laser
+  diffraction, and Höganäs max 5 % under size by sieve. ECKART and Gränges bound the fines through a D10 window instead
+  (23–30 and 26–32 µm). PR 175 found that commercial AlSi10Mg that prints well has about 10 % of its mass below
+  18–27 µm.
 - **None says how the fines are removed.** Gränges, AP&C and ECKART name sieving. No sheet mentions air classification.
   The bottom of a gas-atomized lot is set where it is made, by the atomizer's cyclones and classifiers (§5).
 - **Flow for aluminum is usually Carney** (Carpenter, Höganäs, ECKART, Equispheres); Hall is used where the powder flows
@@ -334,12 +335,12 @@ reason:
   20 µm "are reported to be more cohesive, to pack poorly, and to reduce apparent density". A Hausner ratio above 1.25
   marks a cohesive powder (Edison §1.1). In reuse, AlSi10Mg flowed better after ten cycles as its sub-10 µm particles were
   lost, and AlSi7Mg0.6 improved over about 6–15 cycles (same review).
-- **Packing.** A little fine powder can fill the gaps between coarse particles. Past roughly 1.5 % (Talebi 2021, a thesis on Ti-6Al-4V),
-  agglomeration wins and packing and flow fall. Solyaev et al. (arXiv 2507.23422) sieved one AlSi10Mg into fractions.
-  The finest (d10 17 µm) packed worst in a thin layer (0.380 against 0.432 for the as-received powder) but absorbed the
-  laser best (PR 175). Several studies on other alloys printed dense parts from wider or bimodal distributions after
-  re-tuning the parameters (Stegman 2023 on alloy 718; Xue 2023 on Ti-6Al-4V). That is the point for qualification:
-  **a process tuned on one fines content is not qualified for another.**
+- **Packing.** A little fine powder can fill the gaps between coarse particles. Past roughly 1.5 % (Talebi 2021, a
+  thesis on Ti-6Al-4V), agglomeration wins and packing and flow fall. Solyaev et al. (arXiv 2507.23422) sieved one
+  AlSi10Mg into fractions. The finest (d10 17 µm) packed worst in a thin layer (0.380 against 0.432 for the as-received
+  powder) but absorbed the laser best (PR 175). Several studies on other alloys printed dense parts from wider or
+  bimodal distributions after re-tuning the parameters (Stegman 2023 on alloy 718; Xue 2023 on Ti-6Al-4V). That is the
+  point for qualification: **a process tuned on one fines content is not qualified for another.**
 - **Moisture and hydrogen.** Hydroxide on the oxide film releases hydrogen in the melt pool. That is the usual cause of the
   round gas pores in aluminum LPBF parts; drying AlSi10Mg at 200 °C reportedly halved part porosity (Cattano 2019, via
   Edison). More surface per gram means more water per gram.
@@ -349,9 +350,10 @@ reason:
   - a 10 µm sphere then carries about 3.6 times the oxide of a 36 µm one (about 970 against 270 ppm O for a 3 nm film).
 
   But in the log-normal powder that [`powder-spreading.md`](powder-spreading.md) assumed before the cut was decided (D50
-  36 µm, σ_ln 0.36, sieved 15–63 µm), the particles below 20 µm are only 4.7 % of the mass and 8.7 % of the surface. Removing them lowers the bulk
-  oxygen by only about 4 % (293 to 281 ppm at a 3 nm film). Oxygen picked up in the machine matters more than the fines'
-  own film; that pickup comes from spatter with 50–125 nm oxide scales and from condensate.
+  36 µm, σ_ln 0.36, sieved 15–63 µm), the particles below 20 µm are only 4.7 % of the mass and 8.7 % of the surface.
+  Removing them lowers the bulk oxygen by only about 4 % (293 to 281 ppm at a 3 nm film). Oxygen picked up in the
+  machine matters more than the fines' own film; that pickup comes from spatter with 50–125 nm oxide scales and from
+  condensate.
 - **Spatter and entrainment.** Light particles are the first to be lifted by the gas flow and the vapor jet. This widens
   the denuded zone and loads the filter (Dietrich 2016).
 - **Reuse makes fines as well as losing them.** Condensate and broken spatter add fine material, and reuse sieving at
@@ -513,8 +515,8 @@ aluminum alloy have been measured. Then they are frozen as revision A (6030 Tabl
   is below 20 µm. Past it, the plate, the frequency or the melt delivery has changed, so the run is examined before more
   like it are made.
 - **0.10 % O** is AMS7018 Class A's limit, and Carpenter's, and Valimet's for Scalmalloy; Renishaw's 0.20 % is the
-  loosest found. AMS7018 allows 0.15 % only in its finer Classes B and C, which fits fines carrying more oxide per gram. Powder that
-  sees only argon should be well below it, so the limit catches air exposure.
+  loosest found. AMS7018 allows 0.15 % only in its finer Classes B and C, which fits fines carrying more oxide per gram.
+  Powder that sees only argon should be well below it, so the limit catches air exposure.
 - **Carney ≤ 25 s/50 g and AD ≥ 1.30 g/cm³** are ECKART's limits; Höganäs's typical values are 19 s and 1.35 g/cm³.
   Ultrasonically atomized powder is rounder and coarser, so it should flow through the Hall funnel as well.
 
@@ -557,10 +559,10 @@ transfer step, a person or the robot of item 17, writes these fields.
 | Size | D10, D50, D90 by volume; % below 10 µm and below 20 µm; % above 63 µm; instrument, dry dispersion pressure, optical model; sample split by riffle (ASTM B215, ISO 3954) | laser diffraction, ASTM B822 / ISO 13320 | outside lab |
 | Oversize | % retained on 63 µm | sieve, ASTM B214 (No. 230) | lab |
 | Shape | SEM at about 100× and 500×, three fields; satellites and agglomerates graded against the lab's reference images; any splats, flakes or hollow particles | SEM; terms from ASTM F1877 | BYU microscopy |
-| Chemistry | major and minor elements, and pickups such as Fe and the atomizer's plate metal; O and H for every lot; N for qualification lots | ICP-OES; inert-gas fusion | outside lab |
+| Chemistry | major and minor elements, and pickups such as Fe and the atomizer's plate metal; O and H for every run; N for qualification lots | ICP-OES; inert-gas fusion | outside lab |
 | Flow and density | Hall flow (ASTM B213), or Carney (B964) if it won't flow, with "no flow" recorded as a result; apparent density (B212 or B417); tap density (B527); Hausner ratio | funnels, cup, cylinder | lab |
 | Moisture | exposure history (argon only, or air and for how long); drying if any (temperature, time, gas); storage humidity | log | lab |
-| Use | reuse count; builds, days since first filled, laser-on hours; sieved at 63 µm after each build; what it was blended with | machine and powder log | lab, robot |
+| Use | reuse count; builds, days since first filled, machine hours; sieved at 63 µm after each build; what it was blended with | machine and powder log | lab, robot |
 | Storage | container, gas, place, opened or sealed, dates | log | lab |
 | Decision | accepted for development builds, accepted for qualification builds, or rejected; by whom; date | – | lab |
 
@@ -597,13 +599,13 @@ transfer step, a person or the robot of item 17, writes these fields.
 | Tap density tester | $400–2,000 basic | search snippets |
 | Used laser diffraction analyzer | one 2019 Mastersizer 3000 listed at €10,127; estimate $15,000 with a dry unit | snippet |
 
-- **Per lot of one run: about $500** when several lots go out together: laser diffraction about $100, O and H $150–300, ICP-OES
-  about $100–150, SEM about $30–60. **About $1,000** for a lot sent on its own, because of order minimums. Each further
-  run blended into a lot adds its own size, O and H checks, $250–400. Shipping aluminum powder (a dangerous good) is
-  extra.
+- **Per lot of one run: about $500** when several lots go out together: laser diffraction about $100, O and H $150–300,
+  ICP-OES about $100–150, SEM about $30–60. **About $1,000** for a lot sent on its own, because of order minimums. Each
+  further run blended into a lot adds its own size, O and H checks, $250–400. Shipping aluminum powder (a dangerous
+  good) is extra.
 - **Once:** the flow and density kit, about **$5,000** (range $4,000–6,000).
-- **Laser diffraction in-house** (about $15,000 used) pays for itself only after roughly 40–150 lots at $100–385 a
-  measurement, so outsource it until runs are routine.
+- **Laser diffraction in-house** (about $15,000 used) pays for itself only after roughly 40–150 measurements at
+  $100–385 each, so outsource it until runs are routine.
 - **A qualification set** (three to five lots, Table 18) costs about $1,500–2,500 in powder testing. That is before any
   build or specimen testing.
 
@@ -690,7 +692,7 @@ or the next one:
 - **[`decisions.md`](decisions.md) item 18** links `powder-spec.md` (D5's file). Its decision (20–63 µm) stands.
 - **[`powder-spreading.md`](powder-spreading.md)** assumes a gas-atomized-like log-normal powder (D50 36 µm). D5's first
   pass re-ran its numbers on the 20–63 µm cut (D5's `powder-spec.md` §5). Our powder is expected to be coarser, with
-  almost no fines (D10 near 30–45 µm). That lowers its Bond numbers and raises the thinnest layer it can spread. Re-run it
+  almost no fines (D10 of 36–45 µm). That lowers its Bond numbers and raises the thinnest layer it can spread. Re-run it
   with the first lot's measured size distribution.
 - **[`bom.csv`](bom.csv)** has no line for the lot checks: the flow and density kit (about $5,000) and outside testing
   (about $500 a lot). D5's file treats them as the lab's costs, not the printer's, so they belong in the lab's budget.
