@@ -323,8 +323,8 @@
    },
    "min_gap_mm": null,
    "gap_with": null,
-   "arm_clearance_mm": null,
-   "arm_clearance_with": null,
+   "arm_clearance_mm": 60.2,
+   "arm_clearance_with": "held:M11:Module M50 bottom flange to Module nest, upright",
    "why": "",
    "parts": [
     "Module M50 bottom flange: gland plate (316L, bolted to the welded collar; two FKM 2-114 rod glands)",
@@ -584,8 +584,8 @@
    },
    "min_gap_mm": 0.2,
    "gap_with": "Build module M50: spigot, flange, honed 316L cylinder (\u00d850.8 bore, 3 mm wall) and bottom collar, one TIG-welded body",
-   "arm_clearance_mm": null,
-   "arm_clearance_with": null,
+   "arm_clearance_mm": 77.3,
+   "arm_clearance_with": "held:M19:Heater block M50 to Module nest, upright",
    "why": "",
    "parts": [
     "Heater block M50 (6061-T6, bayonet socket)",
@@ -618,7 +618,7 @@
   },
   {
    "id": "M20",
-   "label": "Six M4 x 20 gland-plate screws on the arc behind the rod end's block (round 6, joints.py)",
+   "label": "Six M4 x 20 gland-plate screws on the arc behind the rod end's block (round 6, joints.py; 110 mm bit extension since the 161 mm rod)",
    "do": "screws",
    "arm": "A",
    "holder": null,
@@ -629,8 +629,8 @@
    },
    "min_gap_mm": null,
    "gap_with": null,
-   "arm_clearance_mm": 1.0,
-   "arm_clearance_with": "screwdriver to Rod end M50: 316L feedthrough block, rod welded in",
+   "arm_clearance_mm": 2.2,
+   "arm_clearance_with": "screwdriver to Module M50 bottom flange: gland plate (316L, bolte",
    "why": "",
    "joint": "gland_M50",
    "pn": null,
@@ -643,12 +643,28 @@
      "screw": "Gland-plate screws M50, M4 x 20 316, into the welded collar #1",
      "ok": true,
      "clearance": [
-      1.0,
-      "screwdriver to Rod end M50: 316L feedthrough block, rod welded in"
+      2.2,
+      "screwdriver to Module M50 bottom flange: gland plate (316L, bolte"
      ]
     },
     {
      "screw": "Gland-plate screws M50, M4 x 20 316, into the welded collar #2",
+     "ok": true,
+     "clearance": [
+      2.2,
+      "screwdriver to Module M50 bottom flange: gland plate (316L, bolte"
+     ]
+    },
+    {
+     "screw": "Gland-plate screws M50, M4 x 20 316, into the welded collar #3",
+     "ok": true,
+     "clearance": [
+      2.2,
+      "screwdriver to Module M50 bottom flange: gland plate (316L, bolte"
+     ]
+    },
+    {
+     "screw": "Gland-plate screws M50, M4 x 20 316, into the welded collar #4",
      "ok": true,
      "clearance": [
       2.2,
@@ -667,8 +683,8 @@
      "screw": "Gland-plate screws M50, M4 x 20 316, into the welded collar #6",
      "ok": true,
      "clearance": [
-      1.0,
-      "screwdriver to Rod end M50: 316L feedthrough block, rod welded in"
+      2.2,
+      "screwdriver to Module M50 bottom flange: gland plate (316L, bolte"
      ]
     }
    ]
@@ -686,8 +702,8 @@
    },
    "min_gap_mm": 2.43,
    "gap_with": "Module M50 bottom flange: gland plate (316L, bolted to the welded collar; two FKM 2-114 rod glands)",
-   "arm_clearance_mm": 7.7,
-   "arm_clearance_with": "held:M21:Module M50 handle to Rod end M50 feedthroughs, welded in (3 x Solid Sea",
+   "arm_clearance_mm": null,
+   "arm_clearance_with": null,
    "why": "",
    "parts": [
     "Module M50 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)"
@@ -712,7 +728,7 @@
   },
   {
    "id": "M22",
-   "label": "Two M4 handle screws",
+   "label": "Two M4 handle screws (110 mm bit extension, as M20, since the 161 mm rod)",
    "do": "screws",
    "arm": "A",
    "holder": null,
@@ -971,8 +987,8 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Build module M50: spigot, flange, honed 316L cylinder (\u00d850.8 bore, 3 mm wall) and bottom collar, one TIG-welded body",
-   "arm_clearance_mm": 14.8,
-   "arm_clearance_with": "held:M30:Zero-point arms M50 #2 to Rod end M50: 316L feedthrough block, rod welded in",
+   "arm_clearance_mm": 2.0,
+   "arm_clearance_with": "left_finger to Rod end M50 feedthroughs, welded in (3 x Solid Sea",
    "why": "",
    "parts": [],
    "waypoints": [
@@ -1006,7 +1022,6 @@
    "why": "",
    "parts": [
     "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
-    "Helical inserts for the module screws, M6 x 12 18-8, in the floor (2 x McMaster 91732A782)",
     "Z-flange helical inserts, M5 x 7.5 18-8, in the floor (4 x McMaster 91732A261)",
     "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
     "Outlet-plenum helical inserts, M4 x 6 18-8, in the floor (6 x McMaster 91732A656)",
@@ -1065,7 +1080,7 @@
    "why": "",
    "parts": [
     "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-    "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
+    "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (16 x McMaster 91732A261)",
     "Inlet-plenum helical inserts, M4 x 6 18-8, in the back wall (7 x McMaster 91732A656)",
     "Vacuum-port adapter helical inserts, M5 x 7.5 18-8, in the right wall (4 x McMaster 91732A261)",
     "Bearing-cap helical inserts, M4 x 6 18-8, in the right wall (4 x McMaster 91732A656)"
@@ -2189,7 +2204,7 @@
     "sweep": "PASS",
     "arm": "PASS"
    },
-   "min_gap_mm": 0.05,
+   "min_gap_mm": 1.05,
    "gap_with": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
    "arm_clearance_mm": null,
    "arm_clearance_with": null,
@@ -2206,6 +2221,114 @@
      0.0,
      0.0
     ]
+   ]
+  },
+  {
+   "id": "C02b",
+   "label": "Port cord (3.53 mm FKM, vulcanized loop) into the port insert's flange groove, the insert flange-up on the bench, PFPE film to hold it when the flange faces down",
+   "do": "note",
+   "arm": null,
+   "holder": null,
+   "tool": null,
+   "status": {
+    "sweep": "-",
+    "arm": "-"
+   },
+   "min_gap_mm": null,
+   "gap_with": null,
+   "arm_clearance_mm": null,
+   "arm_clearance_with": null,
+   "why": "A cord loop into a groove on a loose part; the planner's roller follows only the floor's and the lid's glands (C00b, F29). Not checked here: the bench is not modelled.",
+   "who": "person (bench)"
+  },
+  {
+   "id": "C02c",
+   "label": "Port insert (6061, with its cord) into the floor's port and rebate from above: the vacuum gripper on its flange face",
+   "do": "place",
+   "arm": "A",
+   "holder": null,
+   "tool": "vacuum",
+   "status": {
+    "sweep": "PASS",
+    "arm": "PASS"
+   },
+   "min_gap_mm": 0.1,
+   "gap_with": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
+   "arm_clearance_mm": null,
+   "arm_clearance_with": null,
+   "why": "",
+   "parts": [
+    "Port insert (6061: plug flush with the floor and a 6 mm flange in the rebate; the \u00d896 H7 spigot bore of S25, M50, M50C and L75; out for B3)",
+    "Port O-ring, port insert (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)"
+   ],
+   "waypoints": [
+    [
+     0.0,
+     0.0,
+     -150.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "C02d",
+   "label": "Four M4 x 10 flat-head port screws through the insert's flange into the rebate's inserts",
+   "do": "screws",
+   "arm": "A",
+   "holder": null,
+   "tool": "screwdriver",
+   "status": {
+    "sweep": "PASS",
+    "arm": "PASS"
+   },
+   "min_gap_mm": null,
+   "gap_with": null,
+   "arm_clearance_mm": 0.9,
+   "arm_clearance_with": "screwdriver to Port insert (6061: plug flush with the floor and a",
+   "why": "",
+   "joint": "port",
+   "pn": null,
+   "driver": [
+    "screwdriver"
+   ],
+   "torque_Nm": 2.2,
+   "per_screw": [
+    {
+     "screw": "Port screws, M4 x 10 316 flat head, through the insert's flange #1",
+     "ok": true,
+     "clearance": [
+      0.9,
+      "screwdriver to Port insert (6061: plug flush with the floor and a"
+     ]
+    },
+    {
+     "screw": "Port screws, M4 x 10 316 flat head, through the insert's flange #2",
+     "ok": true,
+     "clearance": [
+      0.9,
+      "screwdriver to Port insert (6061: plug flush with the floor and a"
+     ]
+    },
+    {
+     "screw": "Port screws, M4 x 10 316 flat head, through the insert's flange #3",
+     "ok": true,
+     "clearance": [
+      0.9,
+      "screwdriver to Port insert (6061: plug flush with the floor and a"
+     ]
+    },
+    {
+     "screw": "Port screws, M4 x 10 316 flat head, through the insert's flange #4",
+     "ok": true,
+     "clearance": [
+      0.9,
+      "screwdriver to Port insert (6061: plug flush with the floor and a"
+     ]
+    }
    ]
   },
   {
@@ -2350,7 +2473,7 @@
    "arm_clearance_with": "held:C05b:Overflow bin cam brackets to Cross-flow outlet plenum under the floor (316L, fl",
    "why": "",
    "parts": [
-    "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)"
+    "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)"
    ],
    "waypoints": [
     [
@@ -2379,11 +2502,12 @@
    "min_gap_mm": null,
    "gap_with": null,
    "arm_clearance_mm": 2.2,
-   "arm_clearance_with": "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un",
+   "arm_clearance_with": "nutrunner to Overflow bin cam brackets (4 x 6061: a 7 mm (left)",
    "why": "",
    "joint": "bin_brackets",
    "pn": null,
    "driver": [
+    "nutrunner",
     "screwdriver"
    ],
    "torque_Nm": 2.2,
@@ -2393,7 +2517,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      "nutrunner to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
      ]
     },
     {
@@ -2401,7 +2525,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
      ]
     },
     {
@@ -2409,7 +2533,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      "nutrunner to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
      ]
     },
     {
@@ -2417,7 +2541,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
      ]
     },
     {
@@ -2425,7 +2549,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
      ]
     },
     {
@@ -2433,7 +2557,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      "nutrunner to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
      ]
     },
     {
@@ -2441,7 +2565,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
      ]
     },
     {
@@ -2449,7 +2573,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Overflow bin cam brackets (4 x 6061: a 9 mm leg un"
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
      ]
     }
    ]
@@ -2499,9 +2623,9 @@
     "arm": "PASS"
    },
    "min_gap_mm": 1.0,
-   "gap_with": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
+   "gap_with": "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
    "arm_clearance_mm": 1.0,
-   "arm_clearance_with": "held:C05e:Overflow bin to Overflow bin cam brackets (4 x 6061: a 9 mm leg un",
+   "arm_clearance_with": "held:C05e:Overflow bin to Overflow bin cam brackets (4 x 6061: a 7 mm (left)",
    "why": "",
    "parts": [
     "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
@@ -2538,12 +2662,13 @@
     "arm": "PASS"
    },
    "min_gap_mm": 0.82,
-   "gap_with": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
+   "gap_with": "Port insert (6061: plug flush with the floor and a 6 mm flange in the rebate; the \u00d896 H7 spigot bore of S25, M50, M50C and L75; out for B3)",
    "arm_clearance_mm": 0.5,
    "arm_clearance_with": "held:C09:Module-present sensor to Chamber floor plate (6061-T6, 20 mm, bolted under ",
    "why": "released 30 mm short and pushed home with the closed fingers",
    "parts": [
-    "Module-present sensor (inductive M12, under the floor, sees the module flange)"
+    "Module-present sensor (inductive M12, on a bracket under the port insert, sees the module flange)",
+    "Module-present sensor, B3 (inductive M12, under the floor, sees B3's body; reads nothing with a round module in)"
    ],
    "waypoints": [
     [
@@ -2603,9 +2728,9 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
-   "arm_clearance_mm": 2.9,
+   "arm_clearance_mm": 5.4,
    "arm_clearance_with": "held:C12:Z mounting flange to Locating dowel #1",
-   "why": "released 30 mm short and pushed home with the closed fingers",
+   "why": "released 18 mm short and pushed home with the closed fingers",
    "parts": [
     "Z mounting flange (bolted under the floor)"
    ],
@@ -2692,9 +2817,9 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
-   "arm_clearance_mm": 0.6,
+   "arm_clearance_mm": 0.9,
    "arm_clearance_with": "held:C09b:Zero-point posts #2 to Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mo",
-   "why": "released 6 mm short and pushed home with the closed fingers; released 6 mm short and pushed home with the closed fingers",
+   "why": "released 9 mm short and pushed home with the closed fingers",
    "parts": [
     "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
    ],
@@ -2724,8 +2849,8 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Zero-point posts #1",
-   "arm_clearance_mm": 2.1,
-   "arm_clearance_with": "held:C09c:Zero-point module plates #2 to Outlet plenum port (KF-25)",
+   "arm_clearance_mm": 4.0,
+   "arm_clearance_with": "held:C09c:Zero-point module plates #1 to Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mo",
    "why": "",
    "parts": [
     "Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
@@ -2756,7 +2881,7 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Zero-point module plates #1",
-   "arm_clearance_mm": 4.1,
+   "arm_clearance_mm": 5.3,
    "arm_clearance_with": "held:C09d:Zero-point clamping modules #1 to Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mo",
    "why": "",
    "parts": [
@@ -2804,10 +2929,10 @@
     "sweep": "PASS",
     "arm": "PASS"
    },
-   "min_gap_mm": 0.05,
-   "gap_with": "Locating dowel #1",
-   "arm_clearance_mm": 2.2,
-   "arm_clearance_with": "held:C10:Build module M50 to Zero-point module plates #1",
+   "min_gap_mm": 0.1,
+   "gap_with": "Port insert (6061: plug flush with the floor and a 6 mm flange in the rebate; the \u00d896 H7 spigot bore of S25, M50, M50C and L75; out for B3)",
+   "arm_clearance_mm": 4.0,
+   "arm_clearance_with": "held:C10:Build module M50 to Cross-flow outlet plenum under the floor (316L, fl",
    "why": "",
    "parts": [
     "Build module M50: spigot, flange, honed 316L cylinder (\u00d850.8 bore, 3 mm wall) and bottom collar, one TIG-welded body",
@@ -2893,14 +3018,14 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Z mounting flange (bolted under the floor)",
-   "arm_clearance_mm": 8.9,
+   "arm_clearance_mm": 11.2,
    "arm_clearance_with": "held:C13b:Z actuator body to Zero-point arms M50 #1",
    "why": "",
    "parts": [
-    "Z actuator body (KR-class U-rail, 2 mm lead, 100 mm stroke class)",
+    "Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 mm lead, 160 mm stroke, 250 mm rail)",
     "Z bracket + fold-back belt housing (2:1)",
     "Z servo (ClearPath-SD, NEMA 23, folded)",
-    "Z carriage",
+    "Z carriage (the KR26's long block, ~65 mm)",
     "Z lift arm (6061, 12 mm, pot-magnet coupling)",
     "Pot magnet (NdFeB in a steel cup, \u00d825 x 7, 44 lbf, holds the rod's striker)"
    ],
@@ -2951,57 +3076,54 @@
   },
   {
    "id": "C15",
-   "label": "One M6 x 25 down each leg's \u00d811 bore (160 mm bit extension)",
+   "label": "One M6 x 25 down each leg's \u00d811 bore (300 mm bit extension: the legs are 140 mm longer since 2026-12-09; 160 mm before)",
    "do": "screws",
    "arm": "A",
    "holder": null,
    "tool": "screwdriver",
    "status": {
     "sweep": "PASS",
-    "arm": "PASS"
+    "arm": "PART"
    },
    "min_gap_mm": null,
    "gap_with": null,
-   "arm_clearance_mm": 1.0,
-   "arm_clearance_with": "nutrunner to Chamber legs #1",
-   "why": "",
+   "arm_clearance_mm": 1.5,
+   "arm_clearance_with": "nutrunner_angle to Chamber legs #2",
+   "why": "ore #1: nutrunner: approach: end pose in collision; also no way with nutrunner_angle",
    "joint": "legs",
    "pn": null,
    "driver": [
-    "nutrunner"
+    "nutrunner_angle"
    ],
    "torque_Nm": 7.4,
    "per_screw": [
     {
      "screw": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore #1",
-     "ok": true,
-     "clearance": [
-      1.0,
-      "nutrunner to Chamber legs #1"
-     ]
+     "ok": false,
+     "clearance": null
     },
     {
      "screw": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore #2",
      "ok": true,
      "clearance": [
-      1.0,
-      "nutrunner to Chamber legs #2"
+      1.5,
+      "nutrunner_angle to Chamber legs #2"
      ]
     },
     {
      "screw": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore #3",
      "ok": true,
      "clearance": [
-      1.0,
-      "nutrunner to Chamber legs #3"
+      1.5,
+      "nutrunner_angle to Chamber legs #3"
      ]
     },
     {
      "screw": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore #4",
      "ok": true,
      "clearance": [
-      1.0,
-      "nutrunner to Chamber legs #4"
+      1.5,
+      "nutrunner_angle to Chamber legs #4"
      ]
     }
    ]
@@ -3176,8 +3298,8 @@
     "sweep": "PASS",
     "arm": "PASS"
    },
-   "min_gap_mm": 0.3,
-   "gap_with": "Base plate, process module (MIC-6, 15 mm)",
+   "min_gap_mm": null,
+   "gap_with": null,
    "arm_clearance_mm": null,
    "arm_clearance_with": null,
    "why": "",
@@ -3283,7 +3405,7 @@
       0.0,
       0.0,
       1.0,
-      -118.333
+      -71.667
      ],
      [
       0.0,
@@ -3309,7 +3431,7 @@
       0.0,
       0.0,
       1.0,
-      -11.667
+      81.667
      ],
      [
       0.0,
@@ -3335,7 +3457,7 @@
       0.0,
       0.0,
       1.0,
-      95.0
+      235.0
      ],
      [
       0.0,
@@ -3361,7 +3483,7 @@
       0.0,
       0.0,
       1.0,
-      103.738
+      243.738
      ],
      [
       0.0,
@@ -3387,7 +3509,7 @@
       0.0,
       0.0,
       1.0,
-      112.476
+      252.476
      ],
      [
       0.0,
@@ -3413,7 +3535,7 @@
       0.0,
       0.0,
       1.0,
-      121.214
+      261.214
      ],
      [
       0.0,
@@ -3439,7 +3561,7 @@
       0.0,
       0.0,
       1.0,
-      129.951
+      269.951
      ],
      [
       0.0,
@@ -3465,7 +3587,7 @@
       0.0,
       0.0,
       1.0,
-      138.689
+      278.689
      ],
      [
       0.0,
@@ -3491,7 +3613,7 @@
       0.0,
       0.0,
       1.0,
-      147.427
+      287.427
      ],
      [
       0.0,
@@ -3517,7 +3639,7 @@
       0.0,
       0.0,
       1.0,
-      156.165
+      296.165
      ],
      [
       0.0,
@@ -3543,7 +3665,7 @@
       0.0,
       0.0,
       1.0,
-      164.903
+      304.903
      ],
      [
       0.0,
@@ -3569,7 +3691,7 @@
       0.0,
       0.0,
       1.0,
-      173.641
+      313.641
      ],
      [
       0.0,
@@ -3595,7 +3717,7 @@
       0.0,
       0.0,
       1.0,
-      182.379
+      322.379
      ],
      [
       0.0,
@@ -3621,7 +3743,7 @@
       0.0,
       0.0,
       1.0,
-      191.117
+      331.117
      ],
      [
       0.0,
@@ -3647,7 +3769,7 @@
       0.0,
       0.0,
       1.0,
-      199.854
+      339.854
      ],
      [
       0.0,
@@ -3673,7 +3795,7 @@
       0.0,
       0.0,
       1.0,
-      208.592
+      348.592
      ],
      [
       0.0,
@@ -3699,7 +3821,7 @@
       0.0,
       0.0,
       1.0,
-      217.33
+      357.33
      ],
      [
       0.0,
@@ -3725,7 +3847,7 @@
       0.0,
       0.0,
       1.0,
-      226.068
+      366.068
      ],
      [
       0.0,
@@ -3751,7 +3873,7 @@
       0.0,
       0.0,
       1.0,
-      234.806
+      374.806
      ],
      [
       0.0,
@@ -3777,7 +3899,7 @@
       0.0,
       0.0,
       1.0,
-      243.544
+      383.544
      ],
      [
       0.0,
@@ -3803,7 +3925,7 @@
       0.0,
       0.0,
       1.0,
-      252.282
+      392.282
      ],
      [
       0.0,
@@ -3829,7 +3951,7 @@
       0.0,
       0.0,
       1.0,
-      261.019
+      401.019
      ],
      [
       0.0,
@@ -3855,7 +3977,7 @@
       0.0,
       0.0,
       1.0,
-      269.757
+      409.757
      ],
      [
       0.0,
@@ -3881,7 +4003,7 @@
       0.0,
       0.0,
       1.0,
-      278.495
+      418.495
      ],
      [
       0.0,
@@ -3907,7 +4029,7 @@
       0.0,
       0.0,
       1.0,
-      287.233
+      427.233
      ],
      [
       0.0,
@@ -3933,7 +4055,7 @@
       0.0,
       0.0,
       1.0,
-      295.971
+      435.971
      ],
      [
       0.0,
@@ -3959,7 +4081,7 @@
       0.0,
       0.0,
       1.0,
-      304.709
+      444.709
      ],
      [
       0.0,
@@ -3985,7 +4107,7 @@
       0.0,
       0.0,
       1.0,
-      313.447
+      453.447
      ],
      [
       0.0,
@@ -4011,7 +4133,7 @@
       0.0,
       0.0,
       1.0,
-      293.333
+      421.667
      ],
      [
       0.0,
@@ -4037,7 +4159,7 @@
       0.0,
       0.0,
       1.0,
-      186.667
+      268.333
      ],
      [
       0.0,
@@ -4063,7 +4185,7 @@
       0.0,
       0.0,
       1.0,
-      80.0
+      115.0
      ],
      [
       0.0,
@@ -4110,13 +4232,13 @@
    "tool": "screwdriver",
    "status": {
     "sweep": "PASS",
-    "arm": "PASS"
+    "arm": "PART"
    },
    "min_gap_mm": null,
    "gap_with": null,
    "arm_clearance_mm": 3.0,
    "arm_clearance_with": "nutrunner_angle to Base plate, process module (MIC-6, 15 mm)",
-   "why": "",
+   "why": "316 #6: approach: no clear way in to the hole's mouth (no IK (out of reach or joint limit))",
    "joint": "legs_base",
    "pn": null,
    "driver": [
@@ -4166,11 +4288,8 @@
     },
     {
      "screw": "Base-plate-to-leg screws, M6 x 25 316 #6",
-     "ok": true,
-     "clearance": [
-      3.0,
-      "nutrunner_angle to Base plate, process module (MIC-6, 15 mm)"
-     ]
+     "ok": false,
+     "clearance": null
     },
     {
      "screw": "Base-plate-to-leg screws, M6 x 25 316 #7",
@@ -4913,11 +5032,12 @@
    "min_gap_mm": null,
    "gap_with": null,
    "arm_clearance_mm": 2.6,
-   "arm_clearance_with": "screwdriver to Vacuum port adapter plate (304, 8 mm, FKM face O-r",
+   "arm_clearance_with": "nutrunner to Vacuum port adapter plate (304, 8 mm, FKM face O-r",
    "why": "",
    "joint": "vac_port",
    "pn": null,
    "driver": [
+    "nutrunner",
     "screwdriver"
    ],
    "torque_Nm": 4.2,
@@ -4935,7 +5055,7 @@
      "ok": true,
      "clearance": [
       2.6,
-      "screwdriver to Vacuum port adapter plate (304, 8 mm, FKM face O-r"
+      "nutrunner to Vacuum port adapter plate (304, 8 mm, FKM face O-r"
      ]
     },
     {
@@ -4943,7 +5063,7 @@
      "ok": true,
      "clearance": [
       2.6,
-      "screwdriver to Vacuum port adapter plate (304, 8 mm, FKM face O-r"
+      "nutrunner to Vacuum port adapter plate (304, 8 mm, FKM face O-r"
      ]
     },
     {
@@ -5464,7 +5584,7 @@
   },
   {
    "id": "F31",
-   "label": "Eighteen M5 x 25 lid screws, star pattern (twenty until the upper slot took the two at x +/-20 on the back edge)",
+   "label": "Sixteen M5 x 25 lid screws, star pattern (eighteen until the \u00d8100 slide's drawer took the two at x +/-42 on the front edge, 2026-12-09; twenty until the upper slot took the two at x +/-20 on the back edge)",
    "do": "screws",
    "arm": "A",
    "holder": null,
@@ -5511,14 +5631,6 @@
     },
     {
      "screw": "Lid screws, M5 x 25 316 socket head #5",
-     "ok": true,
-     "clearance": [
-      2.6,
-      "screwdriver to Chamber lid (6061-T6, 16 mm, cover-slide drawer sl"
-     ]
-    },
-    {
-     "screw": "Lid screws, M5 x 25 316 socket head #6",
      "ok": true,
      "clearance": [
       2.6,
@@ -5590,23 +5702,15 @@
      ]
     },
     {
+     "screw": "Lid screws, M5 x 25 316 socket head #15",
+     "ok": true,
+     "clearance": [
+      2.6,
+      "screwdriver to Chamber lid (6061-T6, 16 mm, cover-slide drawer sl"
+     ]
+    },
+    {
      "screw": "Lid screws, M5 x 25 316 socket head #16",
-     "ok": true,
-     "clearance": [
-      2.6,
-      "screwdriver to Chamber lid (6061-T6, 16 mm, cover-slide drawer sl"
-     ]
-    },
-    {
-     "screw": "Lid screws, M5 x 25 316 socket head #17",
-     "ok": true,
-     "clearance": [
-      2.6,
-      "screwdriver to Chamber lid (6061-T6, 16 mm, cover-slide drawer sl"
-     ]
-    },
-    {
-     "screw": "Lid screws, M5 x 25 316 socket head #18",
      "ok": true,
      "clearance": [
       2.6,
@@ -5617,7 +5721,7 @@
   },
   {
    "id": "F31b",
-   "label": "LP port: its 2-025 into the lid's face groove and the blanking cap over it (4 x M4, not drawn)",
+   "label": "LP port: its 2-026 into the lid's face groove and the blanking cap over it (4 x M4, not drawn)",
    "do": "note",
    "arm": null,
    "holder": null,
@@ -5635,7 +5739,7 @@
   },
   {
    "id": "F32",
-   "label": "Window-flange O-ring (2-036) into the flange's lower groove, PFPE film",
+   "label": "Window-flange O-ring (2-044) into the flange's lower groove, PFPE film",
    "do": "seal",
    "arm": "B",
    "holder": null,
@@ -5645,12 +5749,12 @@
     "arm": "-"
    },
    "min_gap_mm": 1.68,
-   "gap_with": "Window flange (6061, two FKM O-ring grooves)",
+   "gap_with": "Window flange (6061, \u00d8107 with six screw lugs, \u00d885 bore, two FKM O-ring grooves)",
    "arm_clearance_mm": null,
    "arm_clearance_with": null,
    "why": "",
    "parts": [
-    "Window-flange O-ring (FKM 75A 2-036, face seal on the lid)"
+    "Window-flange O-ring (FKM 75A 2-044, face seal on the lid)"
    ],
    "waypoints": [
     [
@@ -5668,11 +5772,11 @@
   },
   {
    "id": "F33",
-   "label": "Field stop",
+   "label": "Field stop (a \u00d888 ring: the small-part nozzle on its face)",
    "do": "place",
    "arm": "A",
    "holder": null,
-   "tool": "gripper",
+   "tool": "nozzle",
    "status": {
     "sweep": "PASS",
     "arm": "PASS"
@@ -5681,7 +5785,7 @@
    "gap_with": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
    "arm_clearance_mm": 0.1,
    "arm_clearance_with": "held:F33:Field-stop aperture, M50 inser to Chamber lid (6061-T6, 16 mm, cover-slide drawer sl",
-   "why": "released 27 mm short and pushed home with the closed fingers",
+   "why": "",
    "parts": [
     "Field-stop aperture, M50 insert (\u00d841, passive beam limit; swapped with the module)"
    ],
@@ -5715,8 +5819,8 @@
    "arm_clearance_with": null,
    "why": "",
    "parts": [
-    "Window flange (6061, two FKM O-ring grooves)",
-    "Window-flange O-ring (FKM 75A 2-036, face seal on the lid)"
+    "Window flange (6061, \u00d8107 with six screw lugs, \u00d885 bore, two FKM O-ring grooves)",
+    "Window-flange O-ring (FKM 75A 2-044, face seal on the lid)"
    ],
    "waypoints": [
     [
@@ -5745,7 +5849,7 @@
    "min_gap_mm": null,
    "gap_with": null,
    "arm_clearance_mm": 2.2,
-   "arm_clearance_with": "screwdriver to Window flange (6061, two FKM O-ring grooves)",
+   "arm_clearance_with": "screwdriver to Window flange (6061, \u00d8107 with six screw lugs, \u00d885",
    "why": "",
    "joint": "window",
    "pn": null,
@@ -5759,7 +5863,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Window flange (6061, two FKM O-ring grooves)"
+      "screwdriver to Window flange (6061, \u00d8107 with six screw lugs, \u00d885"
      ]
     },
     {
@@ -5767,7 +5871,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Window flange (6061, two FKM O-ring grooves)"
+      "screwdriver to Window flange (6061, \u00d8107 with six screw lugs, \u00d885"
      ]
     },
     {
@@ -5775,7 +5879,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Window flange (6061, two FKM O-ring grooves)"
+      "screwdriver to Window flange (6061, \u00d8107 with six screw lugs, \u00d885"
      ]
     },
     {
@@ -5783,7 +5887,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Window flange (6061, two FKM O-ring grooves)"
+      "screwdriver to Window flange (6061, \u00d8107 with six screw lugs, \u00d885"
      ]
     },
     {
@@ -5791,7 +5895,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Window flange (6061, two FKM O-ring grooves)"
+      "screwdriver to Window flange (6061, \u00d8107 with six screw lugs, \u00d885"
      ]
     },
     {
@@ -5799,29 +5903,29 @@
      "ok": true,
      "clearance": [
       2.2,
-      "screwdriver to Window flange (6061, two FKM O-ring grooves)"
+      "screwdriver to Window flange (6061, \u00d8107 with six screw lugs, \u00d885"
      ]
     }
    ]
   },
   {
    "id": "F35",
-   "label": "Window O-ring (2-031) into the flange's seat groove",
+   "label": "Window O-ring (2-043) into the flange's seat groove",
    "do": "seal",
    "arm": "B",
    "holder": null,
    "tool": "gripper+caps",
    "status": {
     "sweep": "PASS",
-    "arm": "FAIL"
+    "arm": "PASS"
    },
-   "min_gap_mm": 1.15,
-   "gap_with": "Window flange (6061, two FKM O-ring grooves)",
+   "min_gap_mm": 1.68,
+   "gap_with": "Window flange (6061, \u00d8107 with six screw lugs, \u00d885 bore, two FKM O-ring grooves)",
    "arm_clearance_mm": null,
    "arm_clearance_with": null,
-   "why": "B/gr/left_finger_tip hits Window flange (6061, two FKM O-ring grooves) (3.0 mm deep); pushed home instead, but no clear way to close the fingers behind it (backing off: B/cap/left_finger_tip hits Window flange (6061, two FKM O-ring grooves) (3.0 mm deep)) at 33 mm along the insertion",
+   "why": "",
    "parts": [
-    "Window O-ring, lower (FKM 75A 2-031, under the window)"
+    "Window O-ring, lower (FKM 75A 2-043, under the window)"
    ],
    "waypoints": [
     [
@@ -5839,28 +5943,28 @@
   },
   {
    "id": "F36",
-   "label": "\u00d82 in. fused-silica window onto its O-ring",
+   "label": "\u00d8100 x 5 mm fused-silica window onto its O-ring (the ring pad on its top face)",
    "do": "place",
    "arm": "A",
    "holder": null,
-   "tool": "gripper",
+   "tool": "ringpad",
    "status": {
     "sweep": "PASS",
     "arm": "PASS"
    },
-   "min_gap_mm": 0.2,
-   "gap_with": "Window flange (6061, two FKM O-ring grooves)",
+   "min_gap_mm": 0.3,
+   "gap_with": "Window flange (6061, \u00d8107 with six screw lugs, \u00d885 bore, two FKM O-ring grooves)",
    "arm_clearance_mm": null,
    "arm_clearance_with": null,
-   "why": "released 27 mm short and pushed home with the closed fingers",
+   "why": "",
    "parts": [
-    "\u00d82 in. fused-silica window, 9.53 mm, AR 1064 (Edmund 38-990)"
+    "\u00d8100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606)"
    ],
    "waypoints": [
     [
      0.0,
      0.0,
-     380.0
+     80.0
     ],
     [
      0.0,
@@ -5871,35 +5975,21 @@
   },
   {
    "id": "F37",
-   "label": "FKM flat ring",
-   "do": "place",
-   "arm": "A",
+   "label": "FKM flat ring (\u00d899.8 x 94.4, 1 mm) laid on the window",
+   "do": "note",
+   "arm": null,
    "holder": null,
-   "tool": "gripper",
+   "tool": null,
    "status": {
-    "sweep": "PASS",
-    "arm": "PASS"
+    "sweep": "-",
+    "arm": "-"
    },
-   "min_gap_mm": 0.3,
-   "gap_with": "Window flange (6061, two FKM O-ring grooves)",
-   "arm_clearance_mm": 0.3,
-   "arm_clearance_with": "held:F37:Window clamp ring, upper to Window flange (6061, two FKM O-ring grooves)",
-   "why": "released 24 mm short and pushed home with the closed fingers",
-   "parts": [
-    "Window clamp ring, upper (FKM 75A sheet, 1.0 mm, squeezed to 0.75)"
-   ],
-   "waypoints": [
-    [
-     0.0,
-     0.0,
-     390.0
-    ],
-    [
-     0.0,
-     0.0,
-     0.0
-    ]
-   ]
+   "min_gap_mm": null,
+   "gap_with": null,
+   "arm_clearance_mm": null,
+   "arm_clearance_with": null,
+   "why": "100 mm across, 2.7 mm wide and limp: past the 2F-85's 85 mm stroke and too narrow for the nozzle's or the ring pad's cup; as the LW and BW windows' flat rings (F11)",
+   "who": "person"
   },
   {
    "id": "F37b",
@@ -5913,12 +6003,12 @@
     "arm": "PASS"
    },
    "min_gap_mm": 0.2,
-   "gap_with": "Window flange (6061, two FKM O-ring grooves)",
+   "gap_with": "Window flange (6061, \u00d8107 with six screw lugs, \u00d885 bore, two FKM O-ring grooves)",
    "arm_clearance_mm": null,
    "arm_clearance_with": null,
    "why": "",
    "parts": [
-    "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)"
+    "Window retaining ring (\u00d880 opening; spigot bottoms metal-to-metal: squeeze set by geometry)"
    ],
    "waypoints": [
     [
@@ -5947,7 +6037,7 @@
    "min_gap_mm": null,
    "gap_with": null,
    "arm_clearance_mm": 1.5,
-   "arm_clearance_with": "screwdriver to Window retaining ring (spigot bottoms metal-to-met",
+   "arm_clearance_with": "screwdriver to Window retaining ring (\u00d880 opening; spigot bottoms",
    "why": "",
    "joint": "window_ring",
    "pn": null,
@@ -5961,7 +6051,7 @@
      "ok": true,
      "clearance": [
       1.5,
-      "screwdriver to Window retaining ring (spigot bottoms metal-to-met"
+      "screwdriver to Window retaining ring (\u00d880 opening; spigot bottoms"
      ]
     },
     {
@@ -5969,7 +6059,7 @@
      "ok": true,
      "clearance": [
       1.5,
-      "screwdriver to Window retaining ring (spigot bottoms metal-to-met"
+      "screwdriver to Window retaining ring (\u00d880 opening; spigot bottoms"
      ]
     },
     {
@@ -5977,7 +6067,7 @@
      "ok": true,
      "clearance": [
       1.5,
-      "screwdriver to Window retaining ring (spigot bottoms metal-to-met"
+      "screwdriver to Window retaining ring (\u00d880 opening; spigot bottoms"
      ]
     },
     {
@@ -5985,7 +6075,7 @@
      "ok": true,
      "clearance": [
       1.5,
-      "screwdriver to Window retaining ring (spigot bottoms metal-to-met"
+      "screwdriver to Window retaining ring (\u00d880 opening; spigot bottoms"
      ]
     },
     {
@@ -5993,7 +6083,7 @@
      "ok": true,
      "clearance": [
       1.5,
-      "screwdriver to Window retaining ring (spigot bottoms metal-to-met"
+      "screwdriver to Window retaining ring (\u00d880 opening; spigot bottoms"
      ]
     },
     {
@@ -6001,14 +6091,14 @@
      "ok": true,
      "clearance": [
       1.5,
-      "screwdriver to Window retaining ring (spigot bottoms metal-to-met"
+      "screwdriver to Window retaining ring (\u00d880 opening; spigot bottoms"
      ]
     }
    ]
   },
   {
    "id": "F39",
-   "label": "Cover-slide drawer (2-033 in its half-dovetail, put in on the bench) into the lid's front edge",
+   "label": "Cover-slide drawer (2-040 in its half-dovetail, put in on the bench) into the lid's front edge",
    "do": "place",
    "arm": "A",
    "holder": null,
@@ -6021,11 +6111,11 @@
    "gap_with": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "arm_clearance_mm": null,
    "arm_clearance_with": null,
-   "why": "arm A: A/gr/left_finger_tip hits Lid screws, M5 x 25 316 socket head #8; pushed home instead, but no clear way to close the fingers behind it (backing off: A/gr/left_finger_tip hits released part (3.0 mm deep)) at 198 mm along the insertion",
+   "why": "arm A: A/gr/left_finger_tip hits Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it) (3.0 mm deep); pushed home instead, but no clear way to close the fingers behind it (backing off: A/gr/left_finger_tip hits released part (3.0 mm deep)) at 201 mm along the insertion",
    "parts": [
     "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
-    "Cover slide (\u00d850 x 2 mm fused silica, 1064 nm V-coat, Edmund 36-299; consumable)",
-    "Drawer O-ring (FKM 75A 2-033 in a half-dovetail groove, seals on the lid's front face)",
+    "Cover slide (\u00d8100 x 2 mm fused silica, NIR II coat, Edmund #29-621; consumable)",
+    "Drawer O-ring (FKM 75A 2-040 in a half-dovetail groove, seals on the lid's front face)",
     "Drawer latches: 2 x quarter-turn latch studs (envelope)"
    ],
    "waypoints": [
@@ -6170,8 +6260,8 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
-   "arm_clearance_mm": 23.2,
-   "arm_clearance_with": "held:F43:Metering base to Window retaining ring (spigot bottoms metal-to-met",
+   "arm_clearance_mm": 8.7,
+   "arm_clearance_with": "left_finger_tip to Window retaining ring (\u00d880 opening; spigot bottoms",
    "why": "",
    "parts": [
     "Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)",
@@ -6445,7 +6535,7 @@
    "min_gap_mm": 0.3,
    "gap_with": "Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)",
    "arm_clearance_mm": 0.2,
-   "arm_clearance_with": "held:F45f:Side reservoir port to Lid screws, M5 x 25 316 socket head #16",
+   "arm_clearance_with": "held:F45f:Side reservoir port to Lid screws, M5 x 25 316 socket head #14",
    "why": "released 39 mm short and pushed home with the closed fingers",
    "parts": [
     "Side reservoir port (KF-16 flange machined in the 6061 base, blanked; reserved for a >= 500 cm3 reservoir beside the chamber with an auger)"
@@ -6551,8 +6641,8 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
-   "arm_clearance_mm": 5.7,
-   "arm_clearance_with": "held:F48:Camera viewport adapter + boss to Window flange (6061, two FKM O-ring grooves)",
+   "arm_clearance_mm": 2.0,
+   "arm_clearance_with": "held:F48:Camera viewport adapter + boss to Window flange (6061, \u00d8107 with six screw lugs, \u00d885",
    "why": "",
    "parts": [
     "Camera viewport adapter + boss (6061; \u00d830 bore on the line of sight, \u00d820 aperture, \u00d81 in. window; FKM seals)",
@@ -6651,9 +6741,9 @@
    },
    "min_gap_mm": 0.05,
    "gap_with": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
-   "arm_clearance_mm": 19.5,
-   "arm_clearance_with": "right_finger_tip to Window retaining ring (spigot bottoms metal-to-met",
-   "why": "",
+   "arm_clearance_mm": 1.8,
+   "arm_clearance_with": "held:F49:Overpressure relief valve to Window retaining ring (\u00d880 opening; spigot bottoms",
+   "why": "released 27 mm short and pushed home with the closed fingers",
    "parts": [
     "Pressure transducer (7/16-20 SAE-4 O-ring-boss port; McMaster 3861N11 on an SAE-4 x 1/4 NPT adapter)",
     "Overpressure relief valve (316 SS, FKM seat, +34 mbar; SAE-4 O-ring-boss port)"
@@ -6831,13 +6921,13 @@
    "tool": "gripper",
    "status": {
     "sweep": "PASS",
-    "arm": "PASS"
+    "arm": "FAIL"
    },
    "min_gap_mm": 0.3,
    "gap_with": "Base plate, process module (MIC-6, 15 mm)",
    "arm_clearance_mm": 2.2,
    "arm_clearance_with": "held:F03:Optics bridge posts #3 to Draw latches on the door's latch brackets, pointin",
-   "why": "",
+   "why": "arm B: approach: end pose in collision; arm A: approach: end pose in collision; arm B: approach: end pose in collision; arm A: approach: end pose in collision",
    "parts": [
     "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)"
    ],
@@ -6913,7 +7003,7 @@
    "parts": [
     "Optics bridge (6061, 25 mm)",
     "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
-    "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 2.83 mm nominal stack: 0-6 mm: lens 2.83 mm up to 3.17 mm down)",
+    "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 4.24 mm nominal stack: 0-6 mm: lens 4.24 mm up to 1.76 mm down)",
     "f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)"
    ],
    "waypoints": [

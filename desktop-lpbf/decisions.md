@@ -275,7 +275,15 @@ with B3 and the L reservoir 318, with the M50C 327, with L75 327 and with S25 32
   - The overflow bin (`analysis/mech/overflow_bin.py`): one L reservoir's worth of B3 fills 42 % of it; the M50C fills it as
     the M50 does.
 - **Robot jobs** (`analysis/robot/ops.py`, the UR12e on the MiR250): all 27 jobs pass ([`ops_tensile_2026_12_09.md`](analysis/out/robot/ops_tensile_2026_12_09.md), each against the run before): M50's 14, the plate, module and bin jobs on S25, L75 and the M50C, and the bin on B3. The tray stays on the VLM's table, so the chamber is 140 mm higher above the MiR: the bin's elbow torque is 57.8 % of its limit (was 50.5 %), the blade cartridge's tightest pair is now the wrist camera and the VLM's header (2.8 mm), and the module job's is the floor plate (2.8 mm; it was the Z flange at 0.5, before the flange moved back). Two jobs needed changes, and B3's plate isn't a robot job (the table above).
-- **Assembly planner** (chapters C and F, the robots' build): re-running on this model (about 75 min); this line gives its result once it ends.
+- **Assembly planner** (chapters M, C and F, the robots' build; [`assembly.md`](assembly.md) round 13): after three runs of
+  fixes, run 21 passes 113 of 118 checked steps (run 17: 114 of 117) and drives 140 of 143 screws (140 of 141). The port
+  insert's new steps pass (C02c, C02d), and so do the field stop by the small-part nozzle, the Ø100 window by the ring pad
+  and F35, the window's lower O-ring, which failed before. The fixes: Fixture B's columns 140 mm shorter, the upright module
+  nest 80 mm higher, a 300 mm bit for the legs and 110 mm bits at the rod end, the hoist lifting 140 mm more. A person does
+  two more steps (19): the port insert's cord, on the bench, and the window's Ø100 flat ring. Three steps that passed now
+  fail in part: C15 (3 of 4 screws) and F03 (2 of the 4 optics posts), because the 300 mm bit and the 511 mm posts hang into
+  the arm's own tool stand at its park pose, where the planner starts every step; and F06 (7 of 8 screws from under the base
+  plate, now 140 mm lower). F18 and F39 fail as before.
 - **Machining** ([`machining.md`](machining.md)): 76 machined parts (74); 370.0 h with the 4th axis (was 359.1) and 389.4 h on 3-axis (377.3); 185 / 92 setups (180 / 89). CAMotics on the re-posted floor and frame: 0 rapids through stock in all 8 setups, nothing gouged or left deeper than 1 mm; the holder check: 0 collisions. New: the port insert (4.2 h, B1's) and the zero-point valve's bracket (3.5 h, B4's). The recoater motor bracket, drawn as a block, grew with the rise (+0.7 h). X1 is 187.0 h (185.3).
 - **Drawings** ([`drawings/`](drawings/README.md)): 180 part sheets (165), with no failures and no invalid solids: B3's 13 and the M50C's 4 are new, and so are the port insert, the valve bracket and the new lid stack's flange, ring and LP cap. The six assembly sheets carry 526 balloons (516), and `drawing-set.pdf` has 186 pages.
 - **BOM:** $117,629 – $197,013 in 71 lines: about +$9,500 at the low end and +$18,000 at the high end, every added amount an estimate except the window's ([`README.md`](README.md) §6 lists each line). The large ones: A2 +$3,600–4,500 for six Ø100 slides, B1 +$2,500–7,000 for B3, the port insert and the M50C, R2 +$1,000–2,500 (new: the M50C's side reservoir, not designed), H1 +$1,000–1,500 for B3's heater stack, S9 +$500–1,000 for the guard 140 mm taller, and L7 +$610 for the Ø100 window. The completeness audit maps every new part to a line once two lines' text named them (the window's 2-043 and 2-044 rings in `seal-parts.csv`, the port screws in B2): 323 parts (318), 2 missing, the same two as before. `bom_reconcile.py` agrees everywhere.
@@ -316,6 +324,9 @@ with B3 and the L reservoir 318, with the M50C 327, with L75 327 and with S25 32
 - **The VLM.** At 719.6 mm over the tray the machine fits Kardex's published 727.5 mm, not the Modula bay's 695 mm.
 - **The M50C's deep end.** Under laser heat it is the hot case, so a dense layout needs each layer's dwell stretched
   about 2.5 times, or a fan or jacket on the module.
+- **The robots' build** ([`assembly.md`](assembly.md) round 13). C15 and F03 need a carry pose that clears the arm's tool
+  stand, for the 300 mm bit and the 511 mm optics posts, and F06's sixth screw, under the lower base plate, needs a pose.
+  M19's two-hand hold on the gland plate is lost (M20 drives all six screws).
 - **A B3 campaign's procedure is not written:** unbolting the two zero-point clamps, B3 in by hand, and back.
 - **Not re-run on this model** (outside this round's list): the hand operations (`run_ops.py`), MuJoCo,
   `beam_path.py` and `thermal_lens.py` (still on the old window), and the build animation.

@@ -28,6 +28,95 @@ Nothing here has been built or tried on hardware. The numbers come from the mode
 - the chamber change of [chamber-construction.md](chamber-construction.md): a through-frame and a bolted floor plate with a second 3.53 mm cord;
 - for run 2, two items from this note's patch list: the lid gland's R13 corners and the floor port's lead-in.
 
+## Round 13 (2026-12-09): runs 18–21, the tensile-bar modules
+
+The model after the tensile-bar modules ([decisions.md](decisions.md#what-the-tensile-bar-modules-moved-2026-12-09)): every
+module's rod is 161 mm (was 91), so the rod end stands 70 mm further out of the module; the frame and the legs are 140 mm taller;
+the floor's port is 119 × 100 mm with a 6 mm rebate, and the round modules' Ø96 bore is in a 6061 port insert that fills it; the
+lid's bore is Ø88 under a Ø107 window flange, with a Ø100 × 5 mm window, a Ø100 flat ring, a Ø88 field stop and 16 lid screws.
+
+**Run 18** (`run_assembly.py --only=C,F`, 1,677 s, on the model as committed in `6f2c1a3`) changed nothing in the sequence. Joined
+with run 17's M and T rows in [`results_run18.json`](analysis/out/assembly/results_run18.json): 106 of 117 checked steps passed (run 17: 114 of 117) and 133 of 139 screws were driven (140 of 141). F35, the window's lower O-ring, passed for the first time; nine steps that had passed in run 17 failed, all from the day's changes.
+
+What failed, and why:
+
+| Step | Run 18 | Cause |
+|---|---|---|
+| F01, F25b, F18's screws, F03 | the base plate, the motor bracket and the drivers met Fixture B | the stand's columns still stopped at the plate's old underside (machine z −175), so they stood 140 mm up through the plate |
+| F05b | arm A's held assembly met arm B's fingertip | arm B held its leg at z −124, beside the parts under the floor |
+| F06 | 7 of 8 screws | the plate 140 mm lower: no pose for #6 from under it |
+| C15 | the arm met the rod end, the zero-point plates and the legs | the legs are 140 mm longer, past the 160 mm bit |
+| F33, F37 | 88 and 100 mm across, past the 2F-85's 85 mm stroke | the field stop fills the Ø88 bore; the flat ring is Ø100 |
+| F36 | the fingertip met the window flange | the Ø100 window sits 0.6 mm inside its counterbore |
+| C10 (passed) | the module went into an empty port | no step put the port insert in |
+
+**The sequence and the cell since** ([`sequence.py`](analysis/assembly/sequence.py), [`tooling.py`](analysis/assembly/tooling.py),
+[`cell2.py`](analysis/assembly/cell2.py)):
+
+| What | Before | Now |
+|---|---|---|
+| Fixture B | columns to machine z −175, the plate's underside 1000 mm over the floor | columns to −315; the plate's underside at 860 mm, so the chamber stays where runs 1–17 checked it |
+| The upright module nest | its frame 200 mm over the bench, 150 mm posts | 280 mm, 230 mm posts: the upright module's rod end reached 10 mm into the bench top (run 19, M26) |
+| C02b–C02d (new) | | a person loads the port insert's cord on the bench; the vacuum gripper puts the insert in from above, the chamber upside down; four M4 flat-head screws |
+| C15 | 160 mm bit | 300 mm bit |
+| F01 | grasps at the plate's old mid-thickness (z −167.5) | at −307.5 |
+| F05b | arm B at z −124 on its leg; the hoist lifts 320 mm | −180; 460 mm (run 19: the longer legs met the trunnion's stands) |
+| F33 | the 2F-85 | the small-part vacuum nozzle on the field stop's face (a Ø88 ring, about 64 g) |
+| F36 | the 2F-85 round the window, from its explode offset | the ring pad's center plug on its top face, straight down its last 80 mm |
+| F37 | the 2F-85 | a person lays the Ø100 flat ring, as the LW and BW windows' (F11) |
+| M13, M14, M19 | the rod end held at z −132 | at −202 |
+| M20, M22 | the standard bit | a 110 mm bit extension, the driver above the rod end |
+| M21 | the handle's riser taken from above | from the front |
+| Labels | 2-025, 2-031, 2-033, 2-036; eighteen lid screws | 2-026, 2-043, 2-040, 2-044; sixteen |
+
+**Runs 19, 20 and 21** (`run_assembly.py --only=M,C,F`: 1,811 s, 1,981 s and 1,600 s), the planner only, nothing recorded; chapter
+T is run 17's (run 16's), whose parts didn't change. Each run fixed what the one before it found:
+
+- **Run 19** had the fixes in the table above except three that came from it (the nest's height, M22's bit and F05b's lift): 108 of 118 checked steps passed and
+  138 of 143 screws were driven. The 70 mm longer rod broke three steps in chapter M: M22's driver met the bench top, the upright module's rod
+  end reached 10 mm into the bench top (M26), and M28 had no IK at its start. F05b's longer legs met the trunnion's stands,
+  and in F36 the ring pad's 100 mm stem, starting from the window's 380 mm explode offset, put arm A's wrist out of reach.
+- **Run 20** (the upright nest 80 mm higher, a 110 mm bit for M22, the hoist lifting 460 mm): 112 of 118 and 140 of 143;
+  chapter M is 26 of 26 again.
+- **Run 21** (the window straight down its last 80 mm, as the scan head's in F56b; a single-step re-check from
+  `ASM_FF_UNTIL=F36` had passed): 113 of 118 and 140 of 143; F36 passes.
+
+Joined in sequence order in [`results_run21.json`](analysis/out/assembly/results_run21.json) (runs 18, 19 and 20 beside it);
+report.py's [`steps.md`](analysis/out/assembly/steps.md) and `sequence.json` are from it, and
+[`round13_run21.json`](analysis/out/assembly/round13_run21.json) has run 17 against run 21 (`round7_summary.py`).
+
+| | Run 17 | Run 21 |
+|---|---:|---:|
+| Checked steps passed | 114 of 117 | **113 of 118** |
+| Screws driven | 140 of 141 | **140 of 143** |
+| Chapter 3, the module (M) | 26 of 26; 16 of 16 screws (run 16's) | 26 of 26; 16 of 16 screws |
+| Chapter 4a, the chamber upside down (C) | 25 of 25; 42 of 42 screws | 26 of 27; 45 of 46 screws (the port insert's three steps are new) |
+| Chapter 4b on (F) | 63 of 66; 82 of 83 screws | **61 of 65; 79 of 81 screws** |
+| Steps a person does | 17 | 19 (C02b and F37 are new) |
+
+**What still fails** (run 21):
+
+| Step | Run 21 (run 17) | Why |
+|---|---|---|
+| C15 | 3 of 4 screws (4 of 4) | With the 300 mm bit (305 mm as the planner draws it), the straight nutrunner reaches into the arm's own tool stand at the park pose, where the planner starts every step, on both arms; the angle nutrunner drives three of the four, but finds no way to the first |
+| F03 | 2 of 4 posts (4 of 4) | Each optics post is 511 mm long (371). Held by its top at the park pose, the first post reaches into arm B's tool stand and the second into arm A's and its screw presenter, on both arms. All eight base screws go in |
+| F06 | 7 of 8 screws (8 of 8) | The base plate's underside is 140 mm lower (860 mm over the floor, was 1000): neither arm finds a pose for the sixth screw from under it (run 18 found the same) |
+| F18 | 2 of 3 rail screws (the same) | As in run 17: arm A's upper arm meets Fixture B on the third |
+| F39 | fails (the same) | The drawer: arm A's fingertip now meets the chamber body 3 mm deep, where in run 17 it met lid screw #8, which the 16-screw lid doesn't have |
+
+- **One two-hand hold is lost.** In M19, arm A holds the stack by its rod end while arm B drives the gland plate's first two
+  screws. Since run 19 (the 161 mm rod), arm B's upper arm meets the upright module nest on each, so the planner skips the hold,
+  as it may, and M20 drives all six once arm A lets go (run 17: two during the hold, four in M20). Nothing fails, but the
+  gland plate isn't held on its O-ring while its first screws go in.
+- **C15 and F03 need a carry pose,** not a new part: the planner starts every step at the arm's park pose, with the tool over
+  its tool stand, and a 300 mm bit or a 511 mm post held there hangs into it. A carry pose that clears the stand, or starting
+  such a step from its pick on the long table, would test them. Not done.
+- **Not done in runs 18–21:** no recording, so no table picks, MiR drive check, `rec_check.py` or frame audit; the robot-build
+  video's chapters still show run 15. `commit.py`'s person minutes and `kit_table.py`'s bench parts don't have C02b or F37.
+- **To re-run:** `OMP_NUM_THREADS=1 ASM_TAG=_run21 /tmp/venv/bin/python desktop-lpbf/analysis/assembly/run_assembly.py
+  --only=M,C,F`, join it with run 17's T rows in sequence order (as `results_run21.json`'s `note` says), then
+  `ASM_RESULTS=results_run21.json /tmp/venv/bin/python desktop-lpbf/analysis/assembly/report.py`.
+
 ## Round 12 (2026-12-09): run 17, the design changes from Sterling's answers to decisions.md
 
 de783ac's model has the changes of [decisions.md](decisions.md#what-the-2026-12-09-changes-moved): the LW and BW ports'

@@ -8,7 +8,7 @@
    -1
   ],
   "payload_kg": 0.05,
-  "max_push_N": 149.0,
+  "max_push_N": 150.0,
   "holding_torque_frac": 0.34
  },
  {
@@ -56,8 +56,8 @@
    -1
   ],
   "payload_kg": 0.2,
-  "max_push_N": 156.0,
-  "holding_torque_frac": 0.34
+  "max_push_N": 145.0,
+  "holding_torque_frac": 0.35
  },
  {
   "step": "M27",
@@ -68,8 +68,8 @@
    -1
   ],
   "payload_kg": 0.1,
-  "max_push_N": 164.0,
-  "holding_torque_frac": 0.32
+  "max_push_N": 150.0,
+  "holding_torque_frac": 0.35
  },
  {
   "step": "F30",
