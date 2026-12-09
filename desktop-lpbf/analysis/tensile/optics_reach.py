@@ -6,7 +6,7 @@ estimate; a lid opening passes a field point when less than 0.1 % of the beam is
 are the model's as of PR #266's head (optics.md sections 1.4, 8.3 and 9.3), copied here so CadQuery isn't needed.
 
 Questions answered:
-  1. How far out must the beam reach for a bar laid flat (x +/-52.5 mm for a 105 x 14 mm blank), and for the edge of a
+  1. How far out must the beam reach for a bar laid flat (x +/-52 mm for a 104 x 13 mm blank), and for the edge of a
      Ø110 or Ø120 plate? What scan angle is that, against the galvo's +/-0.35 rad and the lens's field?
   2. What clear diameter does each opening in the lid stack need to pass it, against what is drawn?
   3. The same for FT-1 (PR 294): f = 254 mm and a hurrySCAN 25, with FT-1's window height.
@@ -84,11 +84,11 @@ FULL = dict(
     ],
 )
 
-# Field points: a sub-size flat bar laid along x. The machined blank is 105 x 14 mm (section 1 of tensile-bars.md), so its
-# far corner is at (52.5, 7); a bar printed to net shape needs (50, 5). Plate edges for options A (Ø110, Ø120).
+# Field points: a sub-size flat bar laid along x. The machined blank is 104 x 13 mm (tensile-bars.md 1.3, plates.py), so its
+# far corner is at (52, 6.5); a bar printed to net shape needs (50, 5). Plate edges for options A (Ø110, Ø120).
 TARGETS = {
     "bar to net shape (100 x 10), corner": math.hypot(50.0, 5.0),
-    "bar blank (105 x 14), corner": math.hypot(52.5, 7.0),
+    "bar blank (104 x 13), corner": math.hypot(52.0, 6.5),
     "Ø110 plate edge": 55.0,
     "Ø120 plate edge": 60.0,
     "L75 plate edge (today's largest)": 38.1,
@@ -264,7 +264,7 @@ def main():
          f"Written by `analysis/tensile/optics_reach.py` (issue #338). Machine: {res['machine']}; spot {res['spot_um']:.0f} µm. "
          "Method as `analysis/optics/beam_path.py` section D: Gaussian beam on the chief ray, k = chief-ray angle at the plate / "
          "optical scan angle, < 0.1 % clipped. ✗ = the drawn opening clips it.", ""]
-    for tgt in ("bar blank (105 x 14), corner", "bar to net shape (100 x 10), corner", "Ø120 plate edge"):
+    for tgt in ("bar blank (104 x 13), corner", "bar to net shape (100 x 10), corner", "Ø120 plate edge"):
         L += table(res, tgt) + [""]
     L += ["Reach of each opening as drawn (largest field radius passed, mm):", "",
           "| Opening | " + " | ".join(f"k {k}" for k in res["reach_as_drawn"]) + " |", "|---|" + "---|" * len(res["reach_as_drawn"])]

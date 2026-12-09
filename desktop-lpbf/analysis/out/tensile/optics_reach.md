@@ -2,18 +2,18 @@
 
 Written by `analysis/tensile/optics_reach.py` (issue #338). Machine: full machine (PR #266): FTH160-1064, basiCube 20, IPG 2.5 mm collimator; spot 96 µm. Method as `analysis/optics/beam_path.py` section D: Gaussian beam on the chief ray, k = chief-ray angle at the plate / optical scan angle, < 0.1 % clipped. ✗ = the drawn opening clips it.
 
-**bar blank (105 x 14), corner** (r = 53.0 mm; optical scan angle 19.0° = 0.331 rad; inside the galvo's range: yes; inside the lens's field along an axis: yes)
+**bar blank (104 x 13), corner** (r = 52.4 mm; optical scan angle 18.8° = 0.328 rad; inside the galvo's range: yes; inside the lens's field along an axis: yes)
 
 | Opening | Drawn Ø | Needed Ø, k 0.33 | Needed Ø, k 0.48 | Needed Ø, k 0.62 |
 |---|---|---|---|---|
-| lid bore | 56 | 82.5 ✗ | 70.4 ✗ | 58.9 ✗ |
-| drawer opening | 46 | 81.5 ✗ | 68.8 ✗ | 56.9 ✗ |
-| cover slide clear aperture (Edmund 36-299) | 42.5 | 81.2 ✗ | 68.3 ✗ | 56.2 ✗ |
-| field stop (S25, L75; M50 insert Ø41) | 36 | 80.4 ✗ | 67.2 ✗ | 54.6 ✗ |
-| window flange bore | 42 | 79.4 ✗ | 65.7 ✗ | 52.7 ✗ |
-| window clear aperture (Edmund 38-990) | 45.72 | 77.4 ✗ | 62.6 ✗ | 48.6 ✗ |
-| window retaining ring | 44 | 75.4 ✗ | 59.5 ✗ | 44.5 ✗ |
-| angle of incidence at the plate (spot elongation) | | 6.3° (0.6 %) | 9.1° (1.3 %) | 11.8° (2.1 %) |
+| lid bore | 56 | 81.7 ✗ | 69.7 ✗ | 58.4 ✗ |
+| drawer opening | 46 | 80.7 ✗ | 68.2 ✗ | 56.3 ✗ |
+| cover slide clear aperture (Edmund 36-299) | 42.5 | 80.3 ✗ | 67.7 ✗ | 55.7 ✗ |
+| field stop (S25, L75; M50 insert Ø41) | 36 | 79.6 ✗ | 66.5 ✗ | 54.1 ✗ |
+| window flange bore | 42 | 78.6 ✗ | 65.0 ✗ | 52.2 ✗ |
+| window clear aperture (Edmund 38-990) | 45.72 | 76.6 ✗ | 62.0 ✗ | 48.1 ✗ |
+| window retaining ring | 44 | 74.6 ✗ | 59.0 ✗ | 44.1 ✗ |
+| angle of incidence at the plate (spot elongation) | | 6.2° (0.6 %) | 9.0° (1.2 %) | 11.6° (2.1 %) |
 
 **bar to net shape (100 x 10), corner** (r = 50.2 mm; optical scan angle 18.0° = 0.314 rad; inside the galvo's range: yes; inside the lens's field along an axis: yes)
 

@@ -140,139 +140,139 @@
     }
    }
   },
-  "bar blank (105 x 14), corner": {
-   "r_mm": 52.96461082647544,
-   "optical_scan_rad": 0.33102881766547154,
-   "optical_scan_deg": 18.966554149437187,
+  "bar blank (104 x 13), corner": {
+   "r_mm": 52.40467536394057,
+   "optical_scan_rad": 0.32752922102462856,
+   "optical_scan_deg": 18.766042031918726,
    "within_galvo": true,
    "within_lens_field_axis": true,
    "within_lens_angle": true,
    "per_k": {
     "0.33": {
-     "aoi_deg": 6.2589628693142725,
-     "elongation_pct": 0.59964472053331,
+     "aoi_deg": 6.19279387053318,
+     "elongation_pct": 0.5869713218617401,
      "apertures": {
       "lid bore": {
        "drawn_d": 56.0,
-       "needed_d": 82.53445197828908,
+       "needed_d": 81.69467891882425,
        "passes": false
       },
       "drawer opening": {
        "drawn_d": 46.0,
-       "needed_d": 81.50085267022092,
+       "needed_d": 80.6734506414328,
        "passes": false
       },
       "cover slide clear aperture (Edmund 36-299)": {
        "drawn_d": 42.5,
-       "needed_d": 81.16932366658057,
+       "needed_d": 80.34588970387688,
        "passes": false
       },
       "field stop (S25, L75; M50 insert \u00d841)": {
        "drawn_d": 36.0,
-       "needed_d": 80.38926042556486,
+       "needed_d": 79.57516308831197,
        "passes": false
       },
       "window flange bore": {
        "drawn_d": 42.0,
-       "needed_d": 79.41419047313101,
+       "needed_d": 78.61176391654539,
        "passes": false
       },
       "window clear aperture (Edmund 38-990)": {
        "drawn_d": 45.72,
-       "needed_d": 77.37242239756537,
+       "needed_d": 76.59443445211855,
        "passes": false
       },
       "window retaining ring": {
        "drawn_d": 44.0,
-       "needed_d": 75.36773773808665,
+       "needed_d": 74.61374491023847,
        "passes": false
       }
      },
-     "largest_needed_d": 82.53445197828908
+     "largest_needed_d": 81.69467891882425
     },
     "0.48": {
-     "aoi_deg": 9.10394599172985,
-     "elongation_pct": 1.2757799142343318,
+     "aoi_deg": 9.007700175320988,
+     "elongation_pct": 1.2486686546322456,
      "apertures": {
       "lid bore": {
        "drawn_d": 56.0,
-       "needed_d": 70.41767229733028,
+       "needed_d": 69.71040738675616,
        "passes": false
       },
       "drawer opening": {
        "drawn_d": 46.0,
-       "needed_d": 68.84891299996231,
+       "needed_d": 68.1598716107136,
        "passes": false
       },
       "cover slide clear aperture (Edmund 36-299)": {
        "drawn_d": 42.5,
-       "needed_d": 68.34572892456875,
+       "needed_d": 67.66253281497714,
        "passes": false
       },
       "field stop (S25, L75; M50 insert \u00d841)": {
        "drawn_d": 36.0,
-       "needed_d": 67.1617714306992,
+       "needed_d": 66.49232891895251,
        "passes": false
       },
       "window flange bore": {
        "drawn_d": 42.0,
-       "needed_d": 65.68183372335183,
+       "needed_d": 65.02958320645918,
        "passes": false
       },
       "window clear aperture (Edmund 38-990)": {
        "drawn_d": 45.72,
-       "needed_d": 62.58287275990752,
+       "needed_d": 61.96662227258423,
        "passes": false
       },
       "window retaining ring": {
        "drawn_d": 44.0,
-       "needed_d": 59.54018039396216,
+       "needed_d": 58.95927663211464,
        "passes": false
       }
      },
-     "largest_needed_d": 70.41767229733028
+     "largest_needed_d": 69.71040738675616
     },
     "0.62": {
-     "aoi_deg": 11.759263572651056,
-     "elongation_pct": 2.1437381370868813,
+     "aoi_deg": 11.634946059789609,
+     "elongation_pct": 2.0978634877562685,
      "apertures": {
       "lid bore": {
        "drawn_d": 56.0,
-       "needed_d": 58.94110010136222,
+       "needed_d": 58.3629556615341,
        "passes": false
       },
       "drawer opening": {
        "drawn_d": 46.0,
-       "needed_d": 56.86545601543984,
+       "needed_d": 56.31123797933711,
        "passes": false
       },
       "cover slide clear aperture (Edmund 36-299)": {
        "drawn_d": 42.5,
-       "needed_d": 56.19968627773988,
+       "needed_d": 55.65314274719287,
        "passes": false
       },
       "field stop (S25, L75; M50 insert \u00d841)": {
        "drawn_d": 36.0,
-       "needed_d": 54.633174327489655,
+       "needed_d": 54.10468845479241,
        "passes": false
       },
       "window flange bore": {
        "drawn_d": 42.0,
-       "needed_d": 52.675043628169774,
+       "needed_d": 52.16912982363555,
        "passes": false
       },
       "window clear aperture (Edmund 38-990)": {
        "drawn_d": 45.72,
-       "needed_d": 48.574746784607534,
+       "needed_d": 48.11609887785375,
        "passes": false
       },
       "window retaining ring": {
        "drawn_d": 44.0,
-       "needed_d": 44.54889013761358,
+       "needed_d": 44.136650376024065,
        "passes": false
       }
      },
-     "largest_needed_d": 58.94110010136222
+     "largest_needed_d": 58.3629556615341
     }
    }
   },
