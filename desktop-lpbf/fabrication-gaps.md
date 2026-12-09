@@ -476,6 +476,18 @@ in about 6 ppm O₂ an hour.
 - **Sniffing is not an option for the chamber.** It needs helium at a bar or more inside; the chamber, door latches and
   windows are designed for vacuum outside and +5-20 mbar inside. Test in vacuum mode, spraying from outside.
 
+**Helium or rate of rise: both, for different jobs.** The rate of rise is the pass or fail for the whole envelope;
+helium finds which joint leaks and qualifies each weldment before it is built in.
+
+| | Rate of rise | Helium spray, vacuum mode |
+|---|---|---|
+| Answers | does the whole envelope pass? | which joint leaks, and by how much? |
+| Reads | the envelope's total: 1e-3 mbar/min is 1.9e-4 mbar·L/s, of which outgassing is about 3e-4 mbar/min (seals.md §7). A leak rises in a straight line; outgassing curves over, so a leak much smaller than the outgassing needs a longer log or a repeat | each joint, down to about 1e-9 mbar·L/s or the detector's helium background; a fast response is a leak, a slow one is permeation through FKM |
+| Needs | the capacitance gauge ($500-1,500) and the machine's own pump | a detector (LACO, $300 a day), helium and a gun |
+| Takes | 1 h at ≤ 1 mbar, then 10 min | minutes a joint; 2-3 days for the machine |
+| Used | after every opening of a seal and weekly, for the machine's life | the weldments on arrival; the first assembly; whenever a rate of rise fails |
+| Can't | say where the leak is | reach joints the spray can't get to; too much helium raises the background and hides the next joint |
+
 **Acceptance per joint** (helium, vacuum mode; the budget split so the elastomer joints use at most about half of it).
 
 | Joint | Count | Accept | Basis |
