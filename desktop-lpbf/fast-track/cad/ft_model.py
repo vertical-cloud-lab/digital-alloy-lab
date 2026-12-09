@@ -1398,7 +1398,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             "recoater")
         cord = cyl(P["cord_d"] / 2, (hx - hl / 2 - 2.0, hy - hw_ / 2, zbed + P["cord_d"] / 2), "y", hw_)
         add(f"Silicone-cord blade, 3 mm, {hw_:g} long", cord, C["silicone"], "M3", "recoater", "recoater")
-        clamp = box(hx - hl / 2 - 4, hx - hl / 2, hy - hw_ / 2, hy + hw_ / 2, zbed + P["cord_d"], zbed + 12)
+        zc1 = vz + 12.0 if bed == "t3" else 12.0         # MK-28c runs up wall A to z 42, screwed through it at z 36 (fab)
+        clamp = box(hx - hl / 2 - 4, hx - hl / 2, hy - hw_ / 2, hy + hw_ / 2, zbed + P["cord_d"], zbed + zc1)
         add(f"Cord clamp ({mk})", clamp, C["ss_dark"], mk, "recoater", "recoater")
         if bed == "d25":                    # blocks the hopper's ends so it doses only the middle 30 mm (PR 339 §10.6)
             iw = D25["insert_w"]
