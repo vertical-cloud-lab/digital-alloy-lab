@@ -2,6 +2,15 @@
 
 Checked on 2026-11-19 between 19:57 and 20:10 UTC, through the lab's CubXL Pi (BYU network), for [PR 266](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266) and issue #260. Every row is in [`listings.csv`](listings.csv), with its URL and fetch time. These are asking prices from listings. No seller was contacted, nothing was bought, and listings change daily.
 
+## Decided on 2026-12-09: used is fine, no PRC-made laser
+
+Sterling's answers to [`../decisions.md`](../decisions.md) items 2 and 3: **used purchases are allowed on the funds, but no
+PRC-made laser (Raycus, MAX or others), new or used.** FT-1 (PR 294) gets the used IPG, tested inside its return window;
+this machine budgets a new single-mode laser later. So the Raycus and MAX units below are out, and so is the Gztech
+engraver (its source is PRC-made). An IPG unit sold from China or another country is a used IPG, but its country of
+manufacture is not in the listing: read it off the rating label before buying. The rule names lasers; the PRC-made galvos
+and cards below are still listed, as [`../decisions.md`](../decisions.md) item 3 notes. The rest of this note is as written.
+
 ## Re-read on 2026-12-05
 
 Sixteen days later, every listing in [`listings.csv`](listings.csv) and in
@@ -139,7 +148,7 @@ Also seen, and not suitable:
 
 **Two ways to use this, for Sterling to choose:**
 1. **A returnable bridge.** Buy one of the two US YLR-400-SM-EOS units that have free returns, and test it within the return window ([checks below](#before-buying-a-used-laser)). This starts the CW route without waiting 10–12 weeks. If it passes, the IPG order can wait until the go/no-go point. If it fails, send it back. Either way, a used laser for early tracks protects the new one.
-2. **The closest match to the quote.** The air-cooled YLR-500-AC from South Korea is the same power, mode and cooling as the quoted unit, for about $7k delivered, but with import paperwork and no stated returns. The open question about PRC vendors (README §7 Q1) concerns the vendor, so check whether a Korean or Chinese seller of an IPG-built unit is acceptable on the funds.
+2. **The closest match to the quote.** The air-cooled YLR-500-AC from South Korea is the same power, mode and cooling as the quoted unit, for about $7k delivered, but with import paperwork and no stated returns. The open question about PRC vendors (README §7 Q1) concerned the vendor. Since 2026-12-09 it is answered (no PRC-made laser, new or used); for an IPG-built unit from a Korean or Chinese seller, read where it was made off its label.
 
 ## 2. Scan head, controller and optics (L3, L5, L6, C1)
 

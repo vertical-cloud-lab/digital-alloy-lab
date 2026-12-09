@@ -8,24 +8,30 @@ by a shop, or reviewed by BYU's Laser Safety Officer, EHS or export-control offi
 
 **On 2026-12-09 Sterling answered the list:** items 1, 2, 4, 7, 8, 12, 13, 15, 16, 21 and 22 as suggested; item 14 confirmed;
 item 17 changed (a robot, not a person); item 18 at 20–63 µm, with a question about qualification; item 19 done; and the cam
-brackets (item 23) as the drawings run proposed. **Four stay open: 3, 5, 6 and 20.** Items 9, 10 and 11 and the design half of
-16 were decided earlier (2026-12-05 and 06). [Decided on 2026-12-09](#decided-on-2026-12-09) says what each decision unblocks
-and what was drawn for it.
+brackets (item 23) as the drawings run proposed. **Later the same day he answered three of the four left open and changed
+two** ([The second set, 2026-12-09](#the-second-set-2026-12-09)): item 2 made precise (the used IPG is FT-1's; a new
+single-mode laser is budgeted later for this machine), item 3 (used purchases are fine; no PRC-made laser, new or used),
+item 5 (EHS has approved the aluminum work; the laser safety office was found on BYU's public pages), item 6 (no go/no-go
+point: the lab builds its own machines), and item 14 reversed: the machine is to be able to run closed-loop once its
+sensors are in. **Only item 20 stays open.** Items 9, 10 and 11 and the design half of 16 were decided earlier (2026-12-05
+and 06). [Decided on 2026-12-09](#decided-on-2026-12-09) says what each decision unblocks and what was drawn for it.
 
-**BOM total: $88,438 – $179,200** (68 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
-the high end the premium one; T5 and P3 are options at qty 0, outside it). At the design's spec it is $125.7k all new, $82.2k–87.8k with the
+**BOM total: $108,138 – $179,200** (69 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
+the high end the premium one; T5, P3 and P4 are options at qty 0, outside it). At the design's spec it is $125.7k all new, $82.2k–87.8k with the
 laser chain and the other large items bought used, and $78.9k–84.5k with cheaper same-spec catalog parts as well
 ([`cost-scenarios.md`](cost-scenarios.md), on listings re-read on 2026-12-05). The 2026-12-09 changes added $182 at the low end and $1,340 at
 the high end (it was $88,256 – $177,860); [What the 2026-12-09 changes moved](#what-the-2026-12-09-changes-moved) says where.
+Decision 3 then added $19,700 at the low end: with no PRC-made laser, both ends of L1 are IPG's quote. The used and at-spec
+figures do not move, since none of them took the PRC unit.
 
 | # | Decision | Waits on it | Decision, or pick if open |
 |---|---|---|---|
 | 1 | Which machine is built first: the fast track (PR 294) or this one | every order and the shop's time | **decided 2026-12-09:** the fast track's FT-1, with the used laser chain |
-| 2 | New or used laser | the schedule (12–15 weeks new, about 1 week used) and about $20k | **decided 2026-12-09:** used, tested inside its return window; IPG's quote kept open. The purchase still waits on item 3 |
-| 3 | Is a PRC laser acceptable on the funds? And a used one? | items 1 and 2 | **open.** A question to the funding office is drafted ([`drafts/`](drafts/funding-office-prc-laser.md)); not sent |
+| 2 | New or used laser | the schedule (12–15 weeks new, about 1 week used) and about $20k | **decided 2026-12-09:** the used IPG, tested inside its return window, for FT-1; a new single-mode laser budgeted later for this machine (L1, IPG's quote) |
+| 3 | Is a PRC laser acceptable on the funds? And a used one? | items 1 and 2 | **decided 2026-12-09:** used purchases are fine; no PRC-made laser (Raycus, MAX or others), new or used. Taken out of the BOM's options |
 | 4 | Which plate size do the coupons need: Ø25, Ø50 or Ø75? | which build module is machined first, and whether tensile bars are in scope at all | **decided 2026-12-09:** Ø50 first; the tensile specimen to be settled with whoever tests |
-| 5 | Who are the LSO and EHS contacts? | the laser registration, the dust hazard analysis, every purchase of a laser | **open:** Sterling names them; the day-0 requests are drafted in PR 294 |
-| 6 | Which week is go/no-go? | whether to finish a build or buy a commercial unit | **open:** with item 1 decided, the natural point is FT-1's first coupons |
+| 5 | Who are the LSO and EHS contacts? | the laser registration, the dust hazard analysis, every purchase of a laser | **decided 2026-12-09:** EHS has approved the aluminum work. The laser safety office is BYU Risk Management and Safety's Academic and Laboratory Safety; its public route goes into PR 294's `day0/` request. Nobody contacted |
+| 6 | Which week is go/no-go? | whether to finish a build or buy a commercial unit | **decided 2026-12-09: none.** The lab builds its own machines; the commercial-unit fallback is out of README §5 |
 | 7 | The layer camera's light outside the chamber, behind a new back-wall window | a port in the frame, so before the frame is machined | **decided 2026-12-09: yes.** Drawn in the default model; the LED bar is out of the chamber |
 | 8 | The upper inlet slot: its own feed, and a larger blower | the blower's order (G4) and the back wall's drawing | **decided 2026-12-09: yes:** keep the slot with its own feed, and size the blower for 240 L/min. Drawn |
 | 9 | How the overflow drains the slot's back end | the parts under the slot | **decided 2026-12-06:** no funnel; a bin the length of the slot, sealed to the floor's underside, drawn ([`powder-recovery.md`](powder-recovery.md) §3) |
@@ -51,9 +57,12 @@ since this run; [§ What the 2026-12-09 changes moved](#what-the-2026-12-09-chan
 
 | # | Decision | What it unblocks | Still needed |
 |---|---|---|---|
-| 1 | FT-1 (PR 294) is built first, with the used laser chain | PR 294's orders and its shop hours come first; README §5's phases 0 and 1 become FT-0 and FT-1, and the engraver route drops out (item 22). This machine's long-lead work keeps moving: its plates and sheet parts can go out to vendors meanwhile ([`outsourcing.md`](outsourcing.md)) | the go/no-go week (item 6) |
-| 2 | A used laser, tested inside its return window; IPG's quote kept open | the returnable YLR-400-SM listing ([`cost-scenarios.md`](cost-scenarios.md) §1) and its acceptance test: fire into a dump at 10–100 % on a power meter, read the status registers, inspect the fiber end, and ask IPG about back-reflection protection and stand-alone use, all inside 30 days. If it fails, return it and order from IPG | item 3 first: whether used equipment is allowed on the funds |
+| 1 | FT-1 (PR 294) is built first, with the used laser chain | PR 294's orders and its shop hours come first; README §5's phases 0 and 1 become FT-0 and FT-1, and the engraver route drops out (item 22). This machine's long-lead work keeps moving: its plates and sheet parts can go out to vendors meanwhile ([`outsourcing.md`](outsourcing.md)) | – (item 6: no go/no-go point) |
+| 2 | The used IPG, tested inside its return window, for FT-1; a new single-mode laser budgeted later for this machine | the returnable YLR-400-SM listing ([`cost-scenarios.md`](cost-scenarios.md) §1) and its acceptance test: fire into a dump at 10–100 % on a power meter, read the status registers, inspect the fiber end, and ask IPG about back-reflection protection and stand-alone use, all inside 30 days. If it fails, return it and order from IPG. Item 3 allows used purchases, so nothing else waits. This machine's L1 stays IPG's new-laser quote, $23,000 | read the unit's country of manufacture off its label before paying (item 3); check its analog power input and gate response, which closed-loop control needs ([`monitoring/closed-loop.md`](monitoring/closed-loop.md)) |
+| 3 | Used purchases are fine; no PRC-made laser, new or used | the used laser chain for FT-1 (item 2), on the funds. **In the BOM:** L1's low end, a Raycus or MAX unit at $3,300, is gone, so both ends are IPG's quote (+$19,700 at the low end, $108,138 – $179,200); the engraver scenario, whose Gztech source is PRC-made, is no longer printed ([`cost-scenarios.md`](cost-scenarios.md)); the funding-office draft is reduced to the used purchase's mechanics ([`drafts/purchasing-used-laser.md`](drafts/purchasing-used-laser.md), optional) | the rule as given covers lasers. PRC-made galvos and cards are still listed as options (L5's low end is a Sino-Galvo head; C1 lists a JCZ card): say if the rule extends to them |
 | 4 | Ø50 first | the M50 module's parts first (cylinder, honed Ø50.8 bore, rod, heater stack) and its honing quote; the M reservoir; S25 and L75 later | which tensile specimen (if any), settled with whoever tests, before the module is machined |
+| 5 | EHS has approved the aluminum work; the laser safety office found | EHS: the dust steps can go ahead under that approval; who gave it is not recorded here. The laser safety office: BYU's Laser Safety program is run by Risk Management and Safety (RMS), and its program page asks for a BYU sign-in. RMS's public [Who should I contact?](https://risk.byu.edu/training-matrix/who-should-i-contact) page lists the program manager for laser, radiation and laboratory safety in its Academic and Laboratory Safety office; RMS's public route is its [contact page](https://risk.byu.edu/about/contact-us), its main line (801-422-4468) and risk_mgmt@byu.edu (read 2026-12-09 from BYU's network). That goes into PR 294's `day0/` laser request ([`drafts/pr294-changes.md`](drafts/pr294-changes.md)) | someone with a BYU account sends PR 294's day-0 requests; check that EHS's approval covers the powder station's steps (item 17) and the dust hazard analysis ([`safety.md`](safety.md)) |
+| 6 | No go/no-go point | README §5 rewritten as FT-0, FT-1 and this machine's phases, with no commercial unit as a fallback; the AO Metal and Xact units stay only as cost comparisons | – |
 | 7 | The layer light outside, behind the back-wall (BW) window | the BW port in the frame's 4th-axis setup; the LED bar and its feedthrough come out of the chamber, so BOM E5's FA11643 feedthrough and M6's bar are not bought. **Drawn** | the LED, its diffuser and its driver, not chosen yet ([`monitoring-bom.csv`](monitoring-bom.csv) M3-02 prices them as an estimate; the heat sink, clamp and bracket are drawn) |
 | 8 | The upper slot kept, with its own feed; the blower sized for 240 L/min | the blower's order (G4: 240 L/min at about 2.5–4 kPa, gas-tight; still no catalog part found); the upper slot through the back wall at z 110–114 and its plenum, in the frame's 4th-axis setup. **Drawn**: the slot (frame operation FR-14; three windows with two ribs since the chamber FEA), its 316L plenum on four M4 screws and two dowels, a 1/2 in. riser from the inlet plenum's top at x −24 and a throttling valve with face-seal ends between the riser's two stubs, so it goes in sideways | a blower quote; the valve's choice. The CFD at z 110–114 and the chamber FEA are done, with two ribs across the slot (below) |
 | 12 | The gland plate with no screw in front of the rod end, accepted | the gland plates' drawings as they are | check the squeeze on the first module with a feeler gauge |
@@ -68,9 +77,29 @@ since this run; [§ What the 2026-12-09 changes moved](#what-the-2026-12-09-chan
 | 22 | The engraver dropped; the CubXL left until item 17 is defined | README §7's engraver question is closed | the CubXL question, now that item 17 is a robot's job |
 | 23 | The bin's cam brackets: plain Ø4.5 holes, the screw head on the foot | the brackets' drawing and machining. **Drawn** | – |
 
-**Still open: 3** (a PRC laser, and a used one, on the funds: the question to the funding office is drafted in
-[`drafts/funding-office-prc-laser.md`](drafts/funding-office-prc-laser.md), not sent), **5** (who the LSO and EHS contacts are),
-**6** (the go/no-go week) and **20** (the fast track's ten, in PR 294).
+**Still open: 20** (the fast track's ten, in PR 294).
+
+### The second set, 2026-12-09
+
+Sterling's words, then what changed:
+
+- **Item 2** ("Used, test in window as you described, new later"): FT-1 gets the used IPG, tested inside its 30-day return
+  window as [§2](#2-new-or-used-laser) describes; this machine budgets a new single-mode laser later, so L1 stays IPG's
+  quote.
+- **Item 3** ("Used is fine, no PRC"): used purchases are allowed on the funds; no PRC-made laser, new or used. L1's Raycus
+  or MAX low end is gone (+$19,700 at the low end), the reseller notes say no PRC laser, and the engraver scenario is no
+  longer printed. The funding-office draft is now an optional note on the used purchase's mechanics
+  ([`drafts/purchasing-used-laser.md`](drafts/purchasing-used-laser.md)).
+- **Item 5** (EHS "already approved the aluminum stuff"; the laser safety person is not known): EHS's approval is recorded
+  without a name. The laser safety office and its public route were found from BYU's public pages (the table above); nobody
+  was contacted.
+- **Item 6** ("No go/no-go"): README §5 has no go/no-go point and no commercial unit as a fallback.
+- **Item 14, reversed** ("Assume we'll move to closed loop control and have the ability to do that as soon as we have the
+  appropriate sensors installed"): the machine is designed to be able to run closed-loop, in three modes a person turns on
+  one at a time (supervised, layer to layer, within a layer), with the safety interlocks outside the software
+  ([§14](#14-18-from-todays-fold), [`monitoring/closed-loop.md`](monitoring/closed-loop.md)).
+- **Item 18** ("For PSD, use Edison and manual search"): PR 340's deeper pass (issue 337) is merged and folded into one
+  [`powder-spec.md`](powder-spec.md).
 
 ### What the 2026-12-09 changes moved
 
@@ -151,7 +180,8 @@ model). With the monitoring instruments on it has 372 (was 365). What was added:
 - **BOM:** $88,438 – $179,200 in 68 lines (was $88,256 – $177,860): G4 +$150–450 (the valve with face-seal ends), T4
   −$263 / +$287 (the drawn layer light, $250–800 with its made parts, in place of the $513 bar), M6 −$20–60 and E5 −$108 at
   the high end (the LED bar and its feedthrough out), FX +$11.17 (regenerated: 28 part numbers, 301 pieces), X1 +$304–760
-  (185.3 h, from the machining re-run), and P3 new at qty 0. `bom_reconcile.py`: everything agrees. The completeness audit
+  (185.3 h, from the machining re-run), and P3 new at qty 0. Then the second set: L1 +$19,700 at the low end (item 3) and
+  P4, the powder lot checks, new at qty 0, for $108,138 – $179,200 in 69 lines. `bom_reconcile.py`: everything agrees. The completeness audit
   maps every new part to a line (318 parts in the default model, 368 with monitoring).
 - **Mass budget** (`analysis/mass_budget.py`, [`mass.md`](analysis/out/mass.md); last run 2026-12-06): 291.5 kg on the
   tray (was 290.4), against the Kardex tray's 490 kg. Most of the 1.1 kg is the upper slot's valve and plenum (0.6 kg)
@@ -182,7 +212,7 @@ safety reviews.
 | | Fast track, FT-1 (PR 294) | This machine (PR 266) |
 |---|---|---|
 | What it is | a purge box: used IPG 400 W laser, used hurrySCAN 25, RTC4, f = 254 mm lens, two stock stages, one Ø40 mm heated plate | three build modules on a VLM tray, pumped and purged, robot-served, with the monitoring ports |
-| Cost | $30.6k–49.8k with its monitoring set | $88.4k–179.2k all new across the BOM's range; at spec, $125.7k all new and $82.2k–87.8k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
+| Cost | $30.6k–49.8k with its monitoring set | $108.1k–179.2k all new across the BOM's range (since item 3; $88.4k–179.2k before); at spec, $125.7k all new and $82.2k–87.8k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
 | First result | first coupons 3.5 to 11 weeks after the orders, set by how the shop is staffed | assembled at 10–11.5 weeks with the laser chain used and the parts split between BYU's shop and vendors; 13–16 weeks with a new laser; commissioning follows |
 | Shop hours | 81–166 | 331 |
 | Oxygen | 100–1,000 ppm (flow purge, no vacuum) | about 1–2 ppm in theory, a few to tens of ppm at the sensor |
@@ -220,11 +250,24 @@ about back-reflection protection and stand-alone use before the window closes. F
 meter, read the status registers, and check the fibre end. If it fails, return it and place the IPG order. Both machines in item
 1 use this laser, so the purchase doesn't wait on that decision. It does wait on item 3.
 
+**Decided on 2026-12-09 (Sterling: "Used, test in window as you described, new later").** The used IPG is FT-1's laser,
+bought and tested inside its return window as above; item 3 allows used purchases, so nothing else waits. This machine
+budgets a new single-mode laser later: L1 stays IPG's quote for a new YLR-500-U3-SM-AC ($23,000). Two checks join the test
+in the window. First, read the country of manufacture off the unit's rating label before paying, since item 3 rules out
+PRC-made lasers and the listings don't state it. Second, closed-loop control (item 14, reversed) changes the laser's
+power through its analog input, so check that this unit has one and how fast it follows a step
+([`monitoring/closed-loop.md`](monitoring/closed-loop.md)).
+
 ## 3–6. The README's four ([§7](README.md#7-open-questions-for-the-lab))
 
 3. **Is a PRC fibre laser acceptable on the intended funds, and is a used one?** The BOM's low end ($3,300) is a Raycus or MAX
    unit, unconfirmed as single-mode. A used US-listed IPG costs less than that and meets the spec, so the PRC question matters
    only if used is not allowed either. This is a question for the funding office, and it gates item 2.
+   **Decided on 2026-12-09 (Sterling: "Used is fine, no PRC").** Used purchases are fine; no PRC-made laser (Raycus, MAX or
+   others), new or used. The BOM's low end for L1 is now IPG's quote, like its high end ($108,138 – $179,200); the used
+   listings in [`cost-scenarios.md`](cost-scenarios.md) were already IPG units, but one is sold from China, so its label
+   is read first. The rule as given names lasers; L5's low end (a Sino-Galvo head) and C1's JCZ option are PRC-made too and
+   stay listed until Sterling says otherwise.
 4. **Which plate size do the coupons need?** The model takes Ø25, Ø50 and Ø75 modules in one floor port
    ([`modules.md`](modules.md) §2). Each module is its own cylinder, rod, heater stack and honing job, so the first one sets the
    first build. My pick is Ø50: it is the model's default, a 15 mm build uses about 80 g, and the M reservoir matches it. Ø25
@@ -238,9 +281,20 @@ meter, read the status registers, and check the fibre end. If it fails, return i
 5. **Who are the LSO and EHS contacts?** Needed for the laser registration and the NFPA 484 dust hazard analysis, and before
    any laser is bought. PR 294's `day0/` folder has the requests drafted; they need a BYU account and a person to send them.
    The export-control office is a third contact (item 14).
+   **Decided on 2026-12-09 (Sterling: EHS "already approved the aluminum stuff"; "Not sure who is the laser safety
+   person").** EHS has approved the aluminum work; the person is not named here. BYU's Laser Safety program belongs to
+   Risk Management and Safety (RMS); its program page ([risk.byu.edu/ehs/shp/laser-safety](https://risk.byu.edu/ehs/shp/laser-safety))
+   asks for a BYU sign-in, but RMS's public "Who should I contact?" page lists a program manager for laser, radiation and
+   laboratory safety in its Academic and Laboratory Safety office, and RMS's contact page gives the office's main line
+   (801-422-4468) and risk_mgmt@byu.edu (both read 2026-12-09 from BYU's network). The office and that route go into PR
+   294's `day0/` laser request, on PR 294's branch, so the change is listed in
+   [`drafts/pr294-changes.md`](drafts/pr294-changes.md) for a later ping there. Nobody was contacted.
 6. **Which week is go/no-go, and are README §5's criteria the right ones?** The criteria were written for the engraver route.
    If FT-1 is first (item 1), the natural point is FT-1's first coupons: continuous tracks and dense cubes there are the
    evidence for finishing this machine, and their absence is the case for a commercial unit.
+   **Decided on 2026-12-09 (Sterling: "No go/no-go").** The lab builds its own machines. README §5 now runs FT-0, FT-1
+   and this machine's phases with no go/no-go week and no commercial unit to fall back on; FT-1's first coupons still
+   feed this machine's open questions (item 1).
 
 ## 7–13. Round 6's seven ([`followup-checks.md`](followup-checks.md) §0, "Still not done")
 

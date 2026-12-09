@@ -17,7 +17,7 @@
   "excluded": 1,
   "fastener": 52
  },
- "bom_lines": 68,
+ "bom_lines": 69,
  "bom_lines_without_model_part": [
   "L2",
   "C1",
@@ -33,6 +33,7 @@
   "P1",
   "P2",
   "P3",
+  "P4",
   "T1",
   "T3",
   "T5",
@@ -53,7 +54,7 @@
   "RA7"
  ],
  "bom_total_usd": [
-  88438,
+  108138,
   179200
  ],
  "extra": [

@@ -8,15 +8,17 @@ Scenarios
   both         used + cheaper; where both offer the same component, the cheaper one wins
   engraver     buy the Monport GT 200 W split MOPA engraver (~$7,500 academic, pulsed only) as a testbed and
                defer the CW optics chain (L1, L2, L3, L5, L6, C1); printed as "phase 0" spend and as the
-               eventual total once the CW chain is bought too
+               eventual total once the CW chain is bought too. Dropped on 2026-12-09 (decisions.md items 22 and 3:
+               the engraver route is closed, and its Gztech source is a PRC-made laser, which the funds exclude), so
+               it is printed only with --engraver, for the record
 
 How a replacement is applied. Each row of the two CSVs names the component it replaces (`replaces`, e.g.
 "G7:3861N11" or "L1:laser") and what that component contributes to the BOM line's low and high totals
 (`base_low_usd`, `base_high_usd`; 0 means the component is not in that end of the range). For each component
 and each end, the scenario uses min(base, alternative): an alternative never makes a line dearer, and a
 BOM option that is already cheaper (e.g. the $60 open-source scan controller at C1's low end) stays.
-So the low end of every scenario still contains the BOM's under-spec low options (a PRC laser, a marking
-galvo, OPAL). The at-spec table, always printed, is the like-for-like comparison: the CW optics chain at the
+So the low end of every scenario still contains the BOM's under-spec low options (a marking galvo, OPAL;
+until 2026-12-09 also a PRC laser, which decisions.md item 3 took out). The at-spec table, always printed, is the like-for-like comparison: the CW optics chain at the
 design's spec (new = the parts the design draws on L1, L3, L5, L6 and C1; used = the used picks) with the cheapest listed
 option on every other line. Lead times are not computed here; see ../cost-scenarios.md section 4.
 
@@ -192,7 +194,8 @@ def main():
     for name, t in sc.items():
         lo, hi = totals(t)
         print(f"| {name} | {lo:,.0f} | {hi:,.0f} | {lo - base_lo:+,.0f} | {hi - base_hi:+,.0f} |")
-    for name in ("Baseline, all new (bom.csv)", "Both (used majors + cheaper equivalents)"):
+    for name in (("Baseline, all new (bom.csv)", "Both (used majors + cheaper equivalents)")
+                 if "--engraver" in sys.argv else ()):
         t = sc[name]
         lo, hi = totals(t)
         cw_lo = sum(t[k][0] for k in CW_CHAIN if k in t)

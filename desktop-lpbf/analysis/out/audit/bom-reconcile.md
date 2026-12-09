@@ -1,6 +1,6 @@
 # One BOM: `bom.csv` against the lists that roll up into it (`analysis/audit/bom_reconcile.py`)
 
-`bom.csv` has 68 lines and totals **$88,438.26 – $179,199.99** ($88,438 – $179,200). 2 lines are an option at qty 0 and not in the total: P3, T5.
+`bom.csv` has 69 lines and totals **$108,138.26 – $179,199.99** ($108,138 – $179,200). 3 lines are an option at qty 0 and not in the total: P3, P4, T5.
 
 **Everything agrees.**
 
@@ -48,9 +48,9 @@ Rules: *equal*, the line is the list's sum; *equal+extra*, the list's sum plus a
 
 | File | Where | It says | Result |
 |---|---|---|---|
-| README.md | §6's total line | $88,438 – $179,200 | agree |
-| completeness-audit.md | the generated part's first line | $88,438 – $179,200 | agree |
-| completeness-audit.md | the generated part's total | $88,438 – $179,200 | agree |
-| completeness-audit.md | the head's dated total | $88,438 – $179,200 | agree |
-| cost-scenarios.md | the cost scenarios' base | $88,438 – $179,200 | agree |
-| decisions.md | the decisions list's base | $88,438 – $179,200 | agree |
+| README.md | §6's total line | $108,138 – $179,200 | agree |
+| completeness-audit.md | the generated part's first line | $108,138 – $179,200 | agree |
+| completeness-audit.md | the generated part's total | $108,138 – $179,200 | agree |
+| completeness-audit.md | the head's dated total | $108,138 – $179,200 | agree |
+| cost-scenarios.md | the cost scenarios' base | $108,138 – $179,200 | agree |
+| decisions.md | the decisions list's base | $108,138 – $179,200 | agree |

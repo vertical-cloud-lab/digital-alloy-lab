@@ -7,11 +7,15 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-09: Sterling's answers to `decisions.md`
 
-**Today's total (2026-12-09): $88,438 – $179,200** in 68 lines. Two lines are options at qty 0 and outside the total: T5
-(monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000). The tables
-under "Counts by status" are generated from today's model and today's `bom.csv`.
+**Today's total (2026-12-09): $108,138 – $179,200** in 69 lines. Three lines are options at qty 0 and outside the total:
+T5 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000) and P4
+(the powder lot checks of `powder-spec.md` §8, the lab's). The tables under "Counts by status" are generated from today's
+model and today's `bom.csv`.
 
-- **How the total got here** from $88,256 – $177,860 on 2026-12-06: T4 −$263 at the low end and +$287 at the high end
+- **Later on 2026-12-09, the second set of answers** (`decisions.md`): L1 +$19,700 at the low end, since no PRC-made laser,
+  new or used, goes on the funds (item 3), so both ends are IPG's quote; and P4 new at qty 0. No part of the model changed,
+  so the counts below stand. Before that the total was $88,438 – $179,200 in 68 lines.
+- **How the total got there** from $88,256 – $177,860 on 2026-12-06: T4 −$263 at the low end and +$287 at the high end
   (`monitoring-bom.csv` M3-02, the layer light, is the white LED drawn behind the back-wall window, $250–800, in place of
   the $513 LC300-WHI bar); M6 −$20–60 and E5 −$108 at the high end (the in-chamber LED bar and its feedthrough are gone);
   G4 +$150–450 (the upper slot's throttling valve with face-seal ends, and the face-seal glands on the riser's two stubs);

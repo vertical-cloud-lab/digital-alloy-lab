@@ -7,11 +7,15 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-09: Sterling's answers to `decisions.md`
 
-**Today's total (2026-12-09): $88,438 – $179,200** in 68 lines. Two lines are options at qty 0 and outside the total: T5
-(monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000). The tables
-under "Counts by status" are generated from today's model and today's `bom.csv`.
+**Today's total (2026-12-09): $108,138 – $179,200** in 69 lines. Three lines are options at qty 0 and outside the total:
+T5 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000) and P4
+(the powder lot checks of `powder-spec.md` §8, the lab's). The tables under "Counts by status" are generated from today's
+model and today's `bom.csv`.
 
-- **How the total got here** from $88,256 – $177,860 on 2026-12-06: T4 −$263 at the low end and +$287 at the high end
+- **Later on 2026-12-09, the second set of answers** (`decisions.md`): L1 +$19,700 at the low end, since no PRC-made laser,
+  new or used, goes on the funds (item 3), so both ends are IPG's quote; and P4 new at qty 0. No part of the model changed,
+  so the counts below stand. Before that the total was $88,438 – $179,200 in 68 lines.
+- **How the total got there** from $88,256 – $177,860 on 2026-12-06: T4 −$263 at the low end and +$287 at the high end
   (`monitoring-bom.csv` M3-02, the layer light, is the white LED drawn behind the back-wall window, $250–800, in place of
   the $513 LC300-WHI bar); M6 −$20–60 and E5 −$108 at the high end (the in-chamber LED bar and its feedthrough are gone);
   G4 +$150–450 (the upper slot's throttling valve with face-seal ends, and the face-seal glands on the riser's two stubs);
@@ -261,13 +265,14 @@ Every item is counted once, in one bom.csv line:
 | excluded | 1 | 1 | 1 |
 | **total** | 223 | 318 | 318 |
 
-Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $88,438 - $179,200. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
+Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $108,138 - $179,200. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
 
 
 ## BOM lines this audit changed (generated from [`analysis/out/audit/bom_before.csv`](analysis/out/audit/bom_before.csv), the BOM at the start)
 
 | Line | Item now | Was (USD, qty x unit) | Now (USD) | Candidate now |
 |---|---|---|---|---|
+| L1 | Fiber laser source | 3,300 – 23,000 | 23,000 – 23,000 | IPG YLR-500-U3-SM-AC (quoted 2026-11-18, approx. $23k, 10-12 weeks ARO; see quotes/ipg-ylr-500-u3-sm-ac.md) |
 | L3 | Collimator / beam expander | 0 – 512 | 0 – 790 | IPG affixed 2.5 mm collimator, ordered with the laser (price: ask with the laser order): drawn |
 | L4 | Safety shutter + beam dump | 508 – 2,000 | 2,008 – 2,508 | Industrial fiber-laser shutter, >= 500 W CW at 1070 nm, normally closed and monitored (quote; estimate $1,500-2,000) + Thorlabs LB2L liquid-cooled 500 W beam... |
 | L6 | F-theta lens | 486 – 2,500 | 1,256 – 2,500 | Thorlabs FTH160-1064 ($1,011.78) + 2 x FTHW75-1064 spare protective windows ($122.03 each) |
@@ -300,6 +305,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | F5 | Optics bridge, posts and beam-path mounts | new line | 958 – 1,216 | McMaster 89155K86 (bridge), 6546K31 (posts); 3/8 in. 6061 offcuts for the riser, ring and aperture; McMaster 95055K25 / 95055K19 / 95055K13 shim stock |
 | P2 | Powder transfer kit: atomizer pot to reservoir, and back from the overflow bin | new line | 510 – 1,820 | Not chosen: no part numbers and no quotes |
 | P3 | Powder station, robotic (lab equipment shared with the atomizer; an option, not in the printer's total) | new line | 0 – 0 | Not chosen: no part numbers and no quotes |
+| P4 | Powder lot checks (the lab's; an option, not in the printer's total) | new line | 0 – 0 | Not chosen: no part numbers and no quotes |
 | T1 | Laser power sensor (calibration head on the plate) | 1,691 – 4,000 | 2,785 – 2,785 | Gentec-EO UP55M-500W-H12-D0 500 W water-cooled head, 89 x 89 x 43 mm ($1,969) + U-LINK USB interface ($816) |
 | T2 | Melt-pool photodiode and its optics | 400 – 400 | 1,682 – 2,032 | Thorlabs PDA36A2 ($400.01) + DMSP1000 dichroic ($331.76) + NB1-K14 fold mirror ($172.87) + BTC30 beam trap on the dichroic cube's far port ($258.03) + FESH10... |
 | T3 | Calibration tools | new line | 811 – 891 | McMaster anodised sheet (not chosen) + Edmund 57-983 ($670) + Thorlabs VRC2 ($100.63) |
@@ -325,7 +331,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | E5 | Optional: milliohm meter, UPS network card | new line | 0 – 1,463 | FLIR Extech 380580 milliohm meter, Eaton NETWORK-M3 card |
 | X1 | Machining and fabrication of the custom parts not costed elsewhere | new line | 8,012 – 21,530 | BYU ME Prototyping Lab (Haas VF-4 + HRT210) or a job shop |
 
-BOM total: $39,440 – $112,978 before, $88,438 – $179,200 now.
+BOM total: $39,440 – $112,978 before, $108,138 – $179,200 now.
 
 
 ## Every model part (generated; also in [`analysis/out/audit/model_vs_bom.csv`](analysis/out/audit/model_vs_bom.csv))
@@ -648,6 +654,7 @@ Fasteners (tag `fastener`, all McMaster and all in `fasteners.csv` / line FX) ar
 | P1 | Glovebox | **none** | off the tray |
 | P2 | Powder transfer kit: atomizer pot to reservoir, and back from the overflow bin | **none** |  |
 | P3 | Powder station, robotic (lab equipment shared with the atomizer; an option, not in the printer's total) | **none** |  |
+| P4 | Powder lot checks (the lab's; an option, not in the printer's total) | **none** |  |
 | T1 | Laser power sensor (calibration head on the plate) | **none** | commissioning tool |
 | T2 | Melt-pool photodiode and its optics | 3 |  |
 | T3 | Calibration tools | **none** |  |
