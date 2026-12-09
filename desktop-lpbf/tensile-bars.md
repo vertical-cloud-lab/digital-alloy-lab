@@ -75,7 +75,7 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
     - FT-1's off-axis lens and its back-reflection rule: the bars stay 16 mm or more from the lens axis.
   - **What changes:**
     - the recoat stage, an X-LSM150B in place of the X-LSM100B;
-    - the nozzle and exhaust, widened;
+    - a 120 mm nozzle at 72 L/min, and an exhaust collector that draws evenly along its width;
     - the window stack, which as drawn would clip the beam over a long plate by 10–22 mm: it needs a Ø4 in. window, a
       bigger cover-slide holder and a Ø80 beam tube.
   - **Cost:** about **$7,500–10,500**. It can follow FT-1's first coupons by 2–4 weeks, which is months before the full
@@ -405,8 +405,8 @@ The same three options:
   - the beam tube's Ø54 centre section becomes about Ø75–80;
   - the door's window bore, the window ring and flange, and the inner clamp ring grow to match.
 - **The well and the plate.**
-  - **The well block:** a new 6061 block about 150 × 80 × 40 mm (the deck is 245 mm), with a 112.2 × 34.2 mm bore with
-    R5 corners, cut by wire EDM or with a long-reach end mill.
+  - **The well block:** a new 6061 block about 132 × 80 × 40 mm, as the CFD draws it (the deck is 245 mm). Its bore is
+    112.2 × 34.2 mm with R5 corners, cut by wire EDM or with a long-reach end mill.
   - **The plate:** 111.8 × 33.8 mm, the same alloy as the block and held at the same temperature, so the 0.1 mm clearance
     stays put, as it does on the Ø40.
   - **The heaters:** six to eight cartridges in the block in place of four, plus the plate's own heater.
@@ -421,7 +421,13 @@ The same three options:
     along x, so the deck fits; FT-1V's 12 in. cube can't take it.
 - **The hopper.** Two bars dose 75 cm³, against the hopper's ~30 cm³. Make it about 80 cm³ (taller), or refill it twice
   a build.
-- **Gas.** TODO(agent D)
+- **Gas (re-run, §6.2).** A 120 × 4 mm slot nozzle at 72 L/min, FT-1's flow per mm of slot. It gives the long plate
+  FT-1's own jet: 2.46 m/s mean 3 mm up, 2.2–2.7 m/s from the downstream edge to the upstream one.
+
+  Two changes are needed to get that:
+  - an exhaust collector that draws evenly along its 125 mm, which a single central port doesn't (the downstream
+    corners fall to 1.1–1.5 m/s);
+  - a manifold behind the slot.
 - **Heat.** Two bars are a dense layout.
   - **Power:** at FT-1's starting set (255 W, 1.25 m/s, 0.10 mm hatch) the laser is on 21.6 s a layer, about 83 W
     absorbed on average with an 8 s recoat.
@@ -429,7 +435,7 @@ The same three options:
     its band.
   - **What isn't known:** how much dwell a long plate needs. `analysis/fea/ft_thermal.py` has to be re-run for it.
 - **Oxygen.** The box, its purge and its +5–10 mbar don't change, so neither does the 100–1,000 ppm. But the gas runs
-  once through FT-1, so a wider nozzle costs argon in proportion: about 2.7 times today's flow (see the gas result).
+  once through FT-1, so the wider nozzle uses 2.7 times today's argon: about 9–10 m³ for a 3 h build.
 - **Powder and time.** Two bars: **101 g** of powder dosed, **about 3.0 h** at FT-1's starting set, plus whatever dwell
   the thermal re-run asks for.
 - **What breaks.** In FT-1's CAD (`cad/ft_model.py`) the well block, the plate, the deck, the stage and the hopper's
@@ -597,7 +603,43 @@ The same three options:
 
 ### 6.2 FT-1
 
-TODO(agent D)
+**The setup.**
+- **Case:** PR 294's own cross-flow case (`fast-track/analysis/cfd/`: k-ω SST, 600 iterations, its default mesh), re-run
+  by [`ft1_cfd/ft1_long_plate.py`](analysis/tensile/ft1_cfd/ft1_long_plate.py). That wrapper changes the model's
+  parameters in memory and edits none of PR 294's files.
+- **What FT-1 B changes:**
+  - the well block, to 132 × 80 × 40 mm;
+  - the slot nozzle, to 120 × 4 mm, at FT-1's 0.6 L/min per mm of slot (72 L/min);
+  - the collector, to 125 mm wide;
+  - the hopper's park, to x 73.5.
+- **Check:** the control reproduces the study's 2.50 m/s over the Ø30, 3 mm up, to 0.05 %.
+
+All numbers are in [`ft1_cfd.md`](analysis/out/tensile/ft1_cfd.md).
+
+| Case | Flow | Plate, 3 mm up: mean (min–max) | Downstream / upstream bar, 3 mm | Bed shear, max | Fume caught / escaped |
+|---|---|---|---|---|---|
+| FT-1 as drawn (Ø30) | 27 L/min | 2.50 (2.29–2.66) over the Ø30 | – | 0.071 Pa | 94 % / 0 |
+| FT-1 B, one central port | 72 L/min | 2.43 (0.91–2.68) | 2.33 / 2.57 | 0.093 Pa | 75 % / 7 % |
+| FT-1 B at 1.5× the flow | 108 L/min | 3.57 (1.35–3.92) | 3.44 / 3.75 | **0.172 Pa** | 77 % / 8 % |
+| **FT-1 B, port as wide as the collector** | **72 L/min** | **2.46 (2.13–2.69)** | **2.36 / 2.57** | 0.077 Pa | **94 % / 0** |
+
+**What the cases show.**
+- **The same jet.** At the same flow per mm of slot, the long plate gets the same jet as FT-1's Ø40: about 2.7 m/s at
+  the slot's exit and 2.2–2.4 m/s at the plate's downstream edge, 3 mm up.
+  - FT-1's own Ø30 is at 2.5 m/s only on its upstream half, so this is FT-1's standard, not a new shortfall.
+  - The full machine's 2.5 m/s criterion (gas-flow.md) is met on FT-1 only upstream.
+- **The collector has to draw evenly.** With one central port, the downstream corners drop to 1.1–1.5 m/s at |x| ≥ 40
+  and 7 % of the fume escapes. With the port as wide as the collector:
+  - the speed is even along x to within 0.03 m/s;
+  - 94 % of the fume is caught and none escapes;
+  - the pressure drop falls from 89 Pa to 2 Pa.
+
+  So FT-1T's collector is a 125 mm plenum with an even draw (a manifold, several ports, or a baffle), and its nozzle a
+  120 mm slot with a manifold behind it. The CFD assumes the nozzle's even spread; it doesn't model it.
+- **More flow is not the fix.** 1.5× the flow (108 L/min) clears 2.5 m/s almost everywhere, but a third of the plate
+  then sees more than 0.118 Pa of bed shear, the top of the 63 µm powder pick-up band.
+- **Argon.** FT-1 is a once-through purge, so 72 L/min is 2.7 times today's argon. A 3 h build at 72 L/min while lasing
+  (about 70 % of the time) and 2 L/min otherwise uses about 9–10 m³, a large cylinder or more a build.
 
 ## 7. The optics, re-run
 
@@ -737,7 +779,25 @@ than stated in it.
 
 ## Sources
 
-TODO
+**This repository (PR 266's head unless noted):**
+- [`decisions.md`](decisions.md) items 1 and 4;
+- [`modules.md`](modules.md) §2–3 and [`cad/module_params.py`](cad/module_params.py) (module, recoat, reservoir and gas geometry);
+- [`optics.md`](optics.md) §1.4, §8.3, §9.3 and `analysis/optics/beam_path.py` (the lid stack, k, the reach as drawn);
+- [`gas-flow.md`](gas-flow.md) and `analysis/cfd/` (the CFD layout and post-processing re-used here);
+- [`heat.md`](heat.md) §1 (laser heat in the modules and the cooling fix);
+- [`hot-swap.md`](hot-swap.md) §3.2a (the zero-point clamps and the space under the floor);
+- [`vacuum-and-purge.md`](vacuum-and-purge.md) (pump-down and moisture);
+- [`requirements-later.md`](requirements-later.md) (larger modules);
+- [`low-profile.md`](low-profile.md) (the VLM tray);
+- [`robot-ops.md`](robot-ops.md) and [`assembly.md`](assembly.md) (the robot's jobs and the assembly steps);
+- [`outsourcing.md`](outsourcing.md) (shop rates);
+- `bom.csv` (prices).
+
+**FT-1:** [PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294), branch `claude/desktop-lpbf-fast-track`:
+`desktop-lpbf/fast-track/README.md`, `process/README.md` (the optics, the back-reflection rule and the process window),
+`cad/ft_model.py` (the geometry), and `analysis/cfd/` (the purge CFD re-used in §6.2).
+
+**Standards and literature:** TODO(agents A, B)
 
 ## Done and not done
 
