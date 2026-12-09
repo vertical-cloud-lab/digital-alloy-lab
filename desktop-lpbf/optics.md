@@ -942,6 +942,11 @@ What the numbers mean:
 
 ### 9.2 LED bar: where it goes
 
+**Decided 2026-12-09 ([`decisions.md`](decisions.md) item 7) and drawn:** the light is outside, a white LED in a finned heat
+sink with a diffuser on a bracket above the back-wall (BW) window's clamp frame, aimed through the window
+(`monitoring_parts.ports()`, BOM line M3-02, the LED and diffuser not chosen). The LED bar is gone from the chamber, and with
+it the feedthrough. The 850 nm side-camera light of step 7 (T5) would use the same window and is not designed to share it.
+
 **Short answer: take the bar out of the chamber.** Light the bed from outside, through a small new window low in the back
 wall, left of the inlet plenum (x ≈ −105, z ≈ 25). The light comes in at 8–13° from the back-left, across the recoater's
 streaks and toward the camera. A 100 µm streak wall, short-feed edge or raised part edge then casts a 16–27 pixel shadow the

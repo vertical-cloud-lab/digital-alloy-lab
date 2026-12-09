@@ -1845,7 +1845,7 @@ def do_seal(run, st, row):
         # the ring goes into a loose part on a nest; the sweep is against that part only, in the machine frame
         parent = {"gland_plate_M50": "bottom flange: gland plate", "outlet_plenum": "outlet plenum", "overflow_bin": "Overflow bin (",
                   "inlet_plenum": "inlet plenum", "window_flange": "Window flange", "window_lower": "Window flange", "metering_base": "Metering base",
-                  "camera_adapter": "Camera viewport"}.get(st["ring"])
+                  "camera_adapter": "Camera viewport", "plenum_up": "Upper-slot plenum ("}.get(st["ring"])
         par = run.sc.find(parent, fasteners=False) if parent else []
         sw = sweep(run, st, idx, path, {}, present=par)
         arm = "-"

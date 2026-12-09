@@ -60,18 +60,19 @@
   },
   "3": {
    "what": "layer camera tuned",
-   "new_low": 1302.2,
-   "new_high": 1327.2,
-   "with_used": 1302.2,
+   "new_low": 939.2,
+   "new_high": 1264.2,
+   "with_used": 939.2,
    "unpriced": [],
    "estimated": [
+    "M3-02",
     "M3-05"
    ],
    "options": [],
    "options_usd": 0,
    "options_used_usd": 0,
-   "cumulative_new_low": 5354.42,
-   "cumulative_with_used": 5098.42
+   "cumulative_new_low": 4991.42,
+   "cumulative_with_used": 4735.42
   },
   "4": {
    "what": "acoustic emission",
@@ -91,8 +92,8 @@
    ],
    "options_usd": 27.12,
    "options_used_usd": 27.12,
-   "cumulative_new_low": 7142.54,
-   "cumulative_with_used": 6736.49
+   "cumulative_new_low": 6779.54,
+   "cumulative_with_used": 6373.49
   },
   "5": {
    "what": "two-colour coaxial",
@@ -104,8 +105,8 @@
    "options": [],
    "options_usd": 0,
    "options_used_usd": 0,
-   "cumulative_new_low": 9321.66,
-   "cumulative_with_used": 8915.61
+   "cumulative_new_low": 8958.66,
+   "cumulative_with_used": 8552.61
   },
   "6": {
    "what": "coaxial camera",
@@ -121,8 +122,8 @@
    ],
    "options_usd": 215.57,
    "options_used_usd": 215.57,
-   "cumulative_new_low": 10308.71,
-   "cumulative_with_used": 9902.66
+   "cumulative_new_low": 9945.71,
+   "cumulative_with_used": 9539.66
   },
   "7": {
    "what": "side high-speed camera (and the steep lid camera)",
@@ -149,8 +150,8 @@
    ],
    "options_usd": 13637.33,
    "options_used_usd": 13497.28,
-   "cumulative_new_low": 21684.21,
-   "cumulative_with_used": 19478.16
+   "cumulative_new_low": 21321.21,
+   "cumulative_with_used": 19115.16
   },
   "8": {
    "what": "cooling through solidification",
@@ -172,8 +173,8 @@
    ],
    "options_usd": 18334.93,
    "options_used_usd": 11651.93,
-   "cumulative_new_low": 23844.53,
-   "cumulative_with_used": 21638.48
+   "cumulative_new_low": 23481.53,
+   "cumulative_with_used": 21275.48
   }
  },
  "missing": [

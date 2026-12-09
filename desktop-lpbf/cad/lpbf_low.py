@@ -320,6 +320,16 @@ def door_spring_rate(db=None):
 RES_TAB = dict(y=(-100.0, -30.0), z=(248.0, 258.0))
 # lift-out wall liners (section 5): sheet thickness, side-liner y span is set in build(); z bands; back split at x = +/-0.5
 LINER = dict(t=0.5, z_side=(16.0, 104.0), back_up=(48.0, 72.0), back_lo=(16.0, 32.0), back_split=0.5)
+# upper inlet slot (decisions.md item 8, 2026-12-09; gas-flow.md §0 item 5): 100 x 4 mm where it leaves the back wall's inner face, at
+# z 110-114 (the CFD ran 114-118, which would cut the lid O-ring's gland; 3.35 mm of metal stays under it), above the back liners
+# (z <= 72) and the recoater rail's screws (z <= 85.5). Its outer 12 mm are 6.35 mm tall, a 1/4 in. end mill's slot; the last 4 mm
+# are 4 mm, a 1/8 in. end mill in two passes. A 316L plenum on the wall's outer face feeds it, through a riser from the inlet
+# plenum's top with a throttling valve that sets its share (30-40 L/min of the 180-250). The riser stands at x -24, midway between
+# the inlet plenum's top screws at x -40 and -8 (z 34) and clear of the rail-hole plug screws at x -50 and 10 (z 82): at x 40 (the
+# first try) it sat on a plenum screw's head, and at x 16 (the second) it and its valve stood in the x 10 plug screw's driver path
+# (operations.py A2, 2026-12-09). The valve's ends are face-seal unions, so it goes in and out sideways between the fixed stubs
+UPPER_SLOT = dict(half=50.0, z=(110.0, 114.0), step_h=6.35, exit_depth=4.0,
+                  riser=dict(x=-24.0, y=127.0, od=12.7, wall=0.89, valve_z=(52.0, 82.0), gland_od=19.0, gap=0.5))
 
 # --------------------------------------------------------------------------------------------
 # Geometry helpers
@@ -336,6 +346,20 @@ def rbox(x0, x1, y0, y1, z0, z1, r=3.0, edges="|Z"):
 
 
 _AX = {"x": V(1, 0, 0), "y": V(0, 1, 0), "z": V(0, 0, 1), "-x": V(-1, 0, 0), "-y": V(0, -1, 0), "-z": V(0, 0, -1)}
+
+
+def upper_slot_tool(iy, cy, grow=0.0):
+    """the upper inlet slot through the back wall (UPPER_SLOT, frame op FR-14): a stadium 6.35 tall from the outer face to 4 mm
+    short of the inner face, then 4 tall through it. grow > 0 gives the plenum flange's opening (the outer step, grown)."""
+    U = UPPER_SLOT
+    zc = sum(U["z"]) / 2
+    def stadium(h_, y0, y1):
+        r_ = h_ / 2 + grow
+        xc = U["half"] - h_ / 2
+        return cq.Solid.makeBox(2 * xc, y1 - y0, 2 * r_, V(-xc, y0, zc - r_)).fuse(
+            cq.Solid.makeCylinder(r_, y1 - y0, V(-xc, y0, zc), V(0, 1, 0))).fuse(cq.Solid.makeCylinder(r_, y1 - y0, V(xc, y0, zc), V(0, 1, 0))).clean()
+    yi = iy + U["exit_depth"]
+    return stadium(U["z"][1] - U["z"][0], iy - 1.0, yi + 0.01).fuse(stadium(U["step_h"], yi, cy + 1.0)).clean()
 
 
 def cyl(r, p0, axis, length):
@@ -907,6 +931,8 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
         ("FR-11", "vacuum port bore Ø25.4 through the right wall (KF-25 adapter plate)", cyl(12.7, (ix - 1, 0, 70), "x", P["wall"] + 2)),
         ("FR-12", "O2 sample: SAE-4 port in the right wall", sae_tool((cx, -40, 18), "-x", P["wall"])),
         ("FR-13", "through-beam: M6 x 0.75 tapped through each side wall, Ø10.8 x 1.32 O-ring counterbore outside", fuse(beam)),
+        ("FR-14", "upper inlet slot 100 x 4 through the back wall at z 110-114, round ends: its outer 12 mm 6.35 tall (1/4 in. end mill), "
+                  "the last 4 mm 4 tall (1/8 in. end mill, two passes) (decisions.md item 8)", upper_slot_tool(iy, cy)),
     ]
     ch = outer.cut(opening).cut(*[t for _, _, t in fops[4:]])
     CHAMBER_OPS["frame"] = dict(blank=fr_blank, ops=fops, part=ch)          # part: before joints.py adds the fastener holes
@@ -956,10 +982,49 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     plen_in = fuse([rbox(-65, 65, cy, cy + 32, zf0, 30, 4), rbox(-78, 78, cy, cy + 6, zf0, 40, 4, "|Y")]).cut(box(-60, 60, cy - 1, cy + 27, 1.5, 25)).cut(cyl(12.7, (0, cy + 26, 11), "y", 8))
     hi_in, ri_in = fit_loop((61.5, 25.0 - zpi + 1.5), 1.5)[0], 1.5     # groove inner wall: >= 1.5 mm outside the plenum's opening (x +/-60, z 1.5..25)
     plen_in = plen_in.cut(ring_loop("y", (0, 0, zpi), hi_in, F["width"], (cy - 0.01, cy + F["depth"]), ri_in))
+    plen_in = plen_in.cut(cyl(UPPER_SLOT["riser"]["od"] / 2 + 0.05, (UPPER_SLOT["riser"]["x"], UPPER_SLOT["riser"]["y"], 24.0), "z", 7.0))   # the riser's socket
     add("Cross-flow inlet plenum + nozzle (316L, bolted flange)", plen_in, C["ss"], 5, (0, 180, 0), mat="ss316l", bom="G4", section=True)
     pk = MP.pick_ring(loop_perimeter(hi_in, ri_in))
     add(f"Inlet plenum O-ring (FKM 75A {pk[0]}, face seal on the back wall)", ring_loop("y", (0, 0, zpi), hi_in, F["width"] - 0.3, (cy, cy + F["depth"]), ri_in),
         C["black"], 5, (0, 180, 0), mat="fkm", bom="G8", section=True)
+    # upper-slot plenum (decisions.md item 8, 2026-12-09; UPPER_SLOT): 316L, a 6 mm flange on the back wall's outer face (4 x M4,
+    # joints.py "plenum_up", outside the lid screws at x +/-60) with an FKM face O-ring round the slot; its cavity behind the flange.
+    # The flange stops at the wall's top (z 120): the lid lifts clear of it. Fed from below by the riser
+    U_ = UPPER_SLOT
+    zpu = sum(U_["z"]) / 2
+    plen_up = fuse([rbox(-76, 76, cy, cy + 6, 98, 120, 4, "|Y"), rbox(-57, 57, cy, cy + 24, 101, 119, 4, "|Y")])
+    plen_up = plen_up.cut(box(-54, 54, cy + 6, cy + 21, 104, 116)).cut(upper_slot_tool(iy, cy + 7.0))
+    hi_up, ri_up = fit_loop((U_["half"] + 1.5, U_["step_h"] / 2 + 1.5), 1.5)[0], 1.5     # 1.5 mm outside the flange's opening
+    plen_up = plen_up.cut(ring_loop("y", (0, 0, zpu), hi_up, F["width"], (cy - 0.01, cy + F["depth"]), ri_up))
+    R_ = U_["riser"]
+    plen_up = plen_up.cut(cyl(R_["od"] / 2 + 0.05, (R_["x"], R_["y"], 100.0), "z", 5.0))              # the riser's socket in its floor
+    add("Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)", plen_up, C["ss"], 5, (0, 180, 0),
+        mat="ss316l", bom="G4", section=True)
+    pk_up = MP.pick_ring(loop_perimeter(hi_up, ri_up))
+    add(f"Upper-slot plenum O-ring (FKM 75A {pk_up[0]}, face seal on the back wall)",
+        ring_loop("y", (0, 0, zpu), hi_up, F["width"] - 0.3, (cy, cy + F["depth"]), ri_up), C["black"], 5, (0, 180, 0), mat="fkm", bom="G8", section=True)
+    GLANDS["plenum_up"] = dict(kind="face", ring=pk_up[0], cs=F["cs"], depth=F["depth"], width=F["width"], inner_perimeter=loop_perimeter(hi_up, ri_up),
+                               groove_mat="ss", T=60.0, closure="upper-slot plenum on the back wall (4 x M4)")
+    # the riser: a 1/2 in. 316 tube from the inlet plenum's top (z 30) to the upper plenum's floor (z 101), in two stubs welded into
+    # the plenums and a throttling valve between them, put in after both plenums are bolted on. Each stub ends in a face-seal gland
+    # (VCR-type, Ø19 nut envelope) and the valve's ends meet them across the gasket (0.5 mm), so it drops in sideways (+y) with no
+    # axial play needed; a compression end would need the stub pushed 20 mm into it, which two fixed stubs cannot give. Its
+    # handle points out from the wall (+y), so it stays 13 mm either side of the riser
+    v0, v1 = R_["valve_z"]
+    rr_, ri_ = R_["od"] / 2, R_["od"] / 2 - R_["wall"]
+    rg_, gp_ = R_["gland_od"] / 2, R_["gap"]
+    stubs = [fuse([cyl(rr_, (R_["x"], R_["y"], 26.0), "z", v0 - 26.0), cyl(rg_, (R_["x"], R_["y"], v0 - 8.0), "z", 8.0)]),
+             fuse([cyl(rr_, (R_["x"], R_["y"], v1), "z", 101.5 - v1), cyl(rg_, (R_["x"], R_["y"], v1), "z", 8.0)])]
+    stubs = [t.cut(cyl(ri_, (R_["x"], R_["y"], 20.0), "z", 100.0)) for t in stubs]
+    add("Upper-slot riser, lower stub (1/2 in. x 0.035 in. 316 tube, welded into the inlet plenum's top, a face-seal gland on its end; comes with it)",
+        stubs[0], C["ss"], 5, (0, 180, 0), mat="ss316l", mass_kg=0.03, bom="G4")
+    add("Upper-slot riser, upper stub (1/2 in. x 0.035 in. 316 tube, welded into the upper-slot plenum's floor, a face-seal gland on its end; comes with it)",
+        stubs[1], C["ss"], 5, (0, 180, 0), mat="ss316l", mass_kg=0.025, bom="G4")
+    valve = fuse([box(R_["x"] - 13.0, R_["x"] + 13.0, R_["y"] - 13.0, R_["y"] + 13.0, v0 + 6.0, v1 - 6.0),
+                  cyl(rg_, (R_["x"], R_["y"], v0 + gp_), "z", 6.0 - gp_), cyl(rg_, (R_["x"], R_["y"], v1 - 6.0), "z", 6.0 - gp_),
+                  cyl(4.0, (R_["x"], R_["y"] + 13.0, (v0 + v1) / 2), "y", 22.0)])
+    add("Upper-slot throttling valve (1/2 in. face-seal ends, 316, Cv >= 4, set and locked at commissioning; not chosen: envelope)", valve, C["ss"], 5,
+        (0, 180, 0), mat="misc", mass_kg=0.35, bom="G4")
     GLANDS["inlet_plenum"] = dict(kind="face", ring=pk[0], cs=1.78, depth=F["depth"], width=F["width"], inner_perimeter=loop_perimeter(hi_in, ri_in),
                                   groove_mat="ss", T=45.0, closure="inlet plenum (316L) on the back wall (6061)")
     add("Inlet plenum port (KF-25)", place(VP.kf_weld_stub(25, 26), (0, cy + 32 + 20, 11), (1, 0, 0), (0, 1, 0)), C["ss"], 5, (0, 200, 0), mat="ss304", bom="G7", mcm="KF25_WELD")
@@ -993,11 +1058,9 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     add("Vacuum port adapter O-ring (FKM 75A 2-024)", tube(16.6, 14.5, (cx, 0, 70), "x", F["depth"]), C["black"], 5, (180, 0, 0), mat="fkm", bom="G8")
     GLANDS["vacuum_port"] = dict(kind="face", ring="2-024", cs=1.78, depth=F["depth"], width=2.3, groove_id=29.0, groove_mat="ss", T=40.0,
                                  closure="KF-25 vacuum-port adapter plate on the right wall")
-    # layer light: hung from the lid's underside along the right wall (was on the right wall at z 30..38, where it stood in front
-    # of the right liner and trapped it: robot-ops.md patch 7). It now lights the layer from z 112..120, 126..134 mm off the axis
-    # (about 40 deg above the plate instead of ~10 deg), and comes off with the lid.
-    add("Layer-light LED bar (on the lid's underside, along the right wall)", box(ix - 14, ix - 6, -45, 45, lz0 - 8, lz0), C["white"], 7, (0, 0, 300),
-        mat="misc", mass_kg=0.05, bom="M6")
+    # layer light: out of the chamber since 2026-12-09 (decisions.md item 7; optics.md §9.2 option D). It shines in through the
+    # back-wall (BW) window from outside, raking at 8-13 deg (monitoring_parts.ports(): _bw_light(white=True)). The LED bar that hung
+    # from the lid's underside along the right wall, and the feedthrough it needed, are gone.
     # lift-out wall liners: 0.5 mm 316L held by spring clips; they take the condensate and come out through the door. Each is its own
     # part (operations.md M3.2, robot-ops.md patch 7):
     #  - the side liners stop 24.5 mm short of the front inside corners (15 mm shorter than before) and 9.5 mm short of the back
@@ -1500,7 +1563,7 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     add("Filter inlet (KF-25)", place(kf_stub(25, 20), (470 + fin_[0], -40 + fin_[1], g0 + fin_[2] + 20), (1, 0, 0), (0, 0, 1)), C["ss"], 10, (0, -300, 0), mat="ss304", module="gas", bom="G7")
     add("Filter outlet (KF-25)", place(kf_stub(25, 20), (470 + 55 + 20, -40, g0 + 60), (0, 1, 0), (1, 0, 0)), C["ss"], 10, (0, -300, 0), mat="ss304", module="gas", bom="G7")
     bl = fuse([rbox(600, 800, -240, -60, g0, g0 + 200, 12), cyl(40, (700, -150, g0 + 200), "z", 30)])
-    add("Sealed side-channel blower (gas-tight, ~100 L/min)", bl, C["blue"], 10, (0, -300, 0), mat="misc", mass_kg=9.0, module="gas", bom="G4", mcm="BLOWER")
+    add("Sealed side-channel blower (gas-tight, 240 L/min at 2.5-4 kPa: the bed slot, the upper slot and the slide purge; not chosen: envelope)", bl, C["blue"], 10, (0, -300, 0), mat="misc", mass_kg=9.0, module="gas", bom="G4", mcm="BLOWER")
     add("Blower inlet (KF-25)", place(kf_stub(25, 20), (600 - 20, -150, g0 + 60), (0, 1, 0), (-1, 0, 0)), C["ss"], 10, (0, -300, 0), mat="ss304", module="gas", bom="G7")
     add("Blower outlet (KF-25)", place(kf_stub(25, 20), (700, -150, g0 + 230 + 20), (1, 0, 0), (0, 0, 1)), C["ss"], 10, (0, -300, 0), mat="ss304", module="gas", bom="G7")
     o2 = rbox(830, 980, -240, -80, g0, g0 + 210, 6)
@@ -1620,6 +1683,8 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
         monitoring = os.environ.get("LPBF_MONITORING", "") not in ("", "0")
     if monitoring:   # ports, windows, cameras, coaxial cage, AE path, digitizer (cad/monitoring_parts.py)
         __import__("monitoring_parts").apply(parts, add, sys.modules[__name__], module)
+    else:            # 2026-12-09 (decisions.md items 7 and 16): the ports, their windows, the LW purge, the LP blank and the layer light
+        __import__("monitoring_parts").ports(parts, add, sys.modules[__name__], module)
     __import__("logos").apply(parts, sys.modules[__name__])   # 0.5 mm debosses: VCL lockup on the door, BYU block Y on the 4U drawer (cad/logos.py); keep last
     return parts
 

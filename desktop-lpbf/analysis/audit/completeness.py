@@ -94,7 +94,11 @@ MAP = [
     (r"^Cross-flow (inlet|outlet) plenum", "G1", r"plenum", "custom", [], "model tag G4 (blower), which does not cost them"),
     (r"^(Inlet|Outlet) plenum port \(KF-25\)|^Vacuum port \(KF-25", "G7", r"5786N23|weld ports", "bought", ["5786N23"], ""),
     (r"^Vacuum port adapter plate", "G1", r"adapter plate|port adapter", "custom", [], "machined 304; not in analysis/out/machining/hours.csv"),
-    (r"^Layer-light LED bar", "M6", r"LED", "generic", [], ""),
+    # 2026-12-09 (decisions.md items 7 and 8): the LED bar is gone (the layer light is outside, behind the back-wall window: monitoring-bom.csv
+    # M3-02, mapped from its own tags); the upper slot's plenum, riser stubs and valve are new, tagged G4 like the cross-flow plenums
+    (r"^Upper-slot plenum \(|^Upper-slot riser", "G1", r"plenum", "custom", [], "316L, made like the inlet plenum; model tag G4 (blower), which does not cost them"),
+    (r"^Upper-slot plenum O-ring \(FKM 75A 2-039", "G8", r"2-039", "generic", [], "AS568-039 FKM 75A: no part number chosen"),
+    (r"^Upper-slot throttling valve", "G4", r"throttling valve", "generic", [], "1/2 in. 316 tube-end valve, Cv >= 4: not chosen (estimate $50-150 in G4)"),
     (r"^Lift-out wall liner", "A2", r"2317K278|liner", "custom", ["2317K278"], ""),
     (r"^Plate-height through-beam", "A1", r"E32-T61-S", "bought", ["E32-T61-S"], ""),
     (r"^Recoater carriage block|^Recoater arm|^Recoater feedthrough spacer|^Recoater floating bearing|^Recoater motor (standoff|bracket)",
@@ -184,8 +188,8 @@ def _t(bom, i):
 RULES = [
     (r"^Dry scroll pump", lambda b, c: "" if "scroll" in b.get("G2", {}).get("candidate", "").lower() else
      "model draws a dry scroll pump; G2's candidate is the McMaster 4396K21 rotary-vane pump (tray_budget.md also uses 4396K21)"),
-    (r"^Sealed side-channel blower \(gas-tight, ~100 L/min\)", lambda b, c:
-     "model label says ~100 L/min; the CFD needs 140-200 L/min at 1.5-3 kPa (gas-flow.md, G4 spec)" if "140" in _t(b, "G4") else ""),
+    (r"^Sealed side-channel blower \(gas-tight", lambda b, c:
+     "" if re.search(r"240 L/min", _t(b, "G4")) else "model label says 240 L/min (decisions.md item 8); G4 does not"),
     (r"^Chilled-water supply", lambda b, c: "model runs chilled water to the laser; the quoted IPG YLR-500-U3-SM-AC is air-cooled (L2), "
      "and heat.md says decide water vs air first" if re.search(r"air[- ]cooled", _t(b, "L2"), re.I) else ""),
     (r"^UPS \(Eaton", lambda b, c: "model draws an Eaton 5PX1500RTG2; analysis/out/tray/tray_budget.md sizes the UPS as a Vertiv GXT5LI-1500"

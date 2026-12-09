@@ -802,7 +802,10 @@ GENERIC = [
     ("Inlet plenum port", "done", "McMaster 5786N23"),
     ("Outlet plenum port", "done", "McMaster 5786N23"),
     ("Vacuum port (KF-25", "done", "McMaster 5786N23"),
-    ("Layer-light LED bar", "env", "no part number"),
+    # 2026-12-09 (decisions.md item 7): the LED bar is out of the chamber; the layer light is outside, behind the BW window
+    ("Layer light LED", "env", "white LED on a metal-core board, 24 V driver: not chosen"),
+    ("Layer light diffuser", "env", "Ø25.4 x 2 mm, about 40 deg: not chosen"),
+    ("Upper-slot throttling valve", "env", "1/2 in. face-seal ends, 316, Cv >= 4: not chosen (decisions.md item 8)"),
     ("Plate-height through-beam", "env", "Omron E32-T61-S: not drawn yet"),
     ("Module-present sensor", "env", "AutomationDirect PAM-AP-1H: not drawn yet"),
     ("Recoater guide rail", "done", "McMaster 6709K33 (no CAD offered for the cut length: drawn to the listing)"),

@@ -113,10 +113,11 @@ STACK = ["Heater block", "Cartridge heaters", "Type K thermocouples", "Macor sta
 MODULE_BODY = ["Build module", "Spigot O-ring", "bottom flange: gland plate", "gland-plate O-ring", "handle (6061", "Gland-plate screws",
                "Handle screws", "Captive M6", "Captive-screw retainers"]
 # Monitoring parts (PR 281; build(monitoring=True) or LPBF_MONITORING=1) that are fixed to a part an operation takes out, and so
-# leave with it. None of these names is in the default model, where these keys match nothing (2026-12-05).
+# leave with it. Since 2026-12-09 the ports are in the default model too (decisions.md item 16: the LW slide, clip and purge channel
+# on the left liner, the LP blanking cap on the lid); the instruments' names still match nothing there.
 RIDERS = {
     "left liner": ["LW cover slide", "LW cover-slide clip", "LW purge channel"],  # the clip is folded onto the left liner, the channel onto it
-    "lid": ["LP adapter", "LP window", "LP cover slide", "LP camera filters", "LP camera lens", "LP camera (monochrome",
+    "lid": ["LP adapter", "LP blanking cap", "LP window", "LP cover slide", "LP camera filters", "LP camera lens", "LP camera (monochrome",
             "G-10 thermal break ring under the LP"],                                # the steep camera's boss is screwed to the lid
     "stack": ["AE waveguide", "AE cartridge", "AE spring", "AE sensor in the cartridge", "AE coaxial feedthrough"],   # in the rod end
 }
@@ -124,12 +125,18 @@ RIDERS = {
 # The LW purge tube (decisions.md item 16, 2026-12-05; cad/monitoring_parts.py PURGE): straight through the left wall and the left
 # liner's Ø5 hole, so it pins the liner until it is pulled out. A person pulls it 10 mm out from outside before the left liner comes
 # out and pushes it back to its stop after the liners are back in. The tube's key sleeve matches "LW purge tube"; the valve rides on
-# the tube's riser. Monitoring model only: the steps are not in the default catalogue, so its results stay as they were.
+# the tube's riser. Since 2026-12-09 the purge is in the default model as well (decisions.md item 16), so the steps are in every module's catalogue().
 PURGE_TUBE = ["LW purge tube", "LW purge needle valve"]
 PURGE_STROKE = 10.0
 # the lever that pulls it (2026-12-06; monitoring_parts.PURGE["lever"]): its knob in front of the chamber's left side, at home
 PURGE_LEVER = ["LW purge lever"]
 PURGE_KNOB = (-206.56, -138.82, 95.95)
+
+
+def HANDLE_STEPS(module):
+    """the module's handle and its two screws (operation A1); on S25 they come before the rod (decisions.md item 13, 2026-12-09)"""
+    return [place("Handle under the gland plate", ["handle (6061"], path=[(0, 0, 0), (0, -80, 0)], minutes=1),
+            screws("Two M4 handle screws", f"handle_{module}", 2)]
 
 
 def monitoring_on():
@@ -186,7 +193,6 @@ LID_SET = ["Chamber lid", "Window flange", "fused-silica window", "Window O-ring
 def catalogue(module="M50"):
     m = MP.MODULES[module]
     res = m["reservoir"]
-    mon = monitoring_on()
     ops = []
 
     # ============================== A. assembly ==============================
@@ -208,6 +214,9 @@ def catalogue(module="M50"):
         # feedthroughs (electrical.md 13.3): an all-metal gas boundary with no O-ring; the "Rod end" key takes the block and its weld-ins.
         place("Gland plate with its two rod O-rings (ring loader) and its face O-ring, under the head", ["bottom flange: gland plate", "gland-plate O-ring", "Rod O-rings"],
               path=[(0, 0, 0), (0, 0, -80)], minutes=4),
+        # S25 (decisions.md item 13, 2026-12-09): its handle's two screws sit over the rod-end block, so the handle goes on here,
+        # before the rod comes up through the gland plate; S25's rod set screws point sideways, clear of its riser
+        *(HANDLE_STEPS(module) if module == "S25" else []),
         place("Rod with its rod-end block and the block's seven weld-in feedthroughs (all welded by the shop on the bare rod), top end up through "
               "the gland plate's rings into the head's socket",
               ["Hollow piston rod", "Rod end"], path=[(0, 0, 0), (0, 0, -150)], minutes=3, note="the rod's top end on the PEEK bullet through the rings"),
@@ -222,11 +231,10 @@ def catalogue(module="M50"):
         place("Welded module body on the bench (the stack waits below it)", ["Build module", "Spigot O-ring"], path=None, minutes=1),
         place("Stack, rod and gland plate up into the bore from below (lead-in on the bore's bottom edge); gland plate onto the collar",
               STACK + ["Rod end", "Striker disc", "Striker screws", "bottom flange: gland plate",
-                       "gland-plate O-ring", "Rod O-rings"], path=[(0, 0, 0), (0, 0, -260)], minutes=4,
+                       "gland-plate O-ring", "Rod O-rings"] + (["handle (6061", "Handle screws"] if module == "S25" else []), path=[(0, 0, 0), (0, 0, -260)], minutes=4,
               note="the bore seal and plate must enter the honed bore square", move_placed=True),
         screws("Six M4 gland-plate screws from below", f"gland_{module}", 4, torque=True),
-        place("Handle under the gland plate", ["handle (6061"], path=[(0, 0, 0), (0, -80, 0)], minutes=1),
-        screws("Two M4 handle screws", f"handle_{module}", 2),
+        *([] if module == "S25" else HANDLE_STEPS(module)),
     ]))
 
     ops.append(dict(id="A2", kind="assembly", name="Assemble the process module and put it on the tray (render_build chapters 4-5)",
@@ -275,11 +283,27 @@ def catalogue(module="M50"):
               ["Lift-out wall liner", "Liner pull tab"], minutes=3,
               part_paths=[(LINER_KEYS[k], LINER_PATHS[k]) for k in ("back lower left", "back upper left", "left", "back lower right",
                                                                      "back upper right", "right")]),
-        place("LED bar", ["Layer-light"], minutes=3),
+        # 2026-12-09 (decisions.md items 7 and 16): the LED bar is out of the chamber; the ports' windows, the LW purge and the layer
+        # light behind the BW window go on instead, after the liners (the purge tube passes the left liner's hole)
+        place("LW and BW windows: gasket, window and flat ring in each seat, the LW clamp ring and the BW clamp frame over them",
+              ["LW viewport gasket", "LW viewport window", "LW window clamp ring", "BW window gasket", "BW light window", "BW window clamp frame"],
+              minutes=6, per_part=True),
+        place("LW purge: the fitting into the left wall's SAE-4 port, its stop bracket on the hex, the tube (sleeve and valve on it) in "
+              "through the fitting, the wall and the left liner's hole, the lever on its pin", ["LW purge fitting", "LW purge stop bracket",
+              "LW purge tube", "LW purge needle valve", "LW purge lever"], minutes=8, per_part=True),
+        place("Layer light behind the BW window: its bracket on the back wall, the heat sink with the LED and the tube in its clamp",
+              ["Layer light bracket", "Layer light clamp", "Layer light heat sink", "Layer light LED", "Layer light lens tube", "Layer light diffuser"],
+              minutes=5, per_part=True),
         place("Through-beam fibre heads and their O-rings, threaded into the side walls from outside", ["Plate-height through-beam", "Fibre-head O-rings"],
               path=None, minutes=3),
-        place("Inlet plenum and its O-ring on the back wall", ["inlet plenum", "Inlet plenum O-ring", "Inlet plenum port"], minutes=3),
+        place("Inlet plenum and its O-ring on the back wall (the upper slot's lower riser stub is welded on it)",
+              ["inlet plenum", "Inlet plenum O-ring", "Inlet plenum port", "Upper-slot riser, lower stub"], minutes=3),
         screws("Seven M4 inlet-plenum screws into the back wall", "plenum_in", 5),
+        # 2026-12-09 (decisions.md item 8): the upper slot's plenum above it, then the riser's valve between the two plenums' stubs
+        place("Upper-slot plenum with its O-ring on the back wall, onto its two dowels (its riser stub welded on)", ["Upper-slot plenum (",
+              "Upper-slot plenum O-ring", "Upper-slot riser, upper stub"], minutes=3),
+        screws("Four M4 upper-slot plenum screws into the back wall", "plenum_up", 3),
+        place("Upper-slot throttling valve in sideways between the riser's two stubs, its two face-seal nuts made up on new gaskets", ["Upper-slot throttling valve"], minutes=3),
         place("Vacuum-port adapter plate and its O-ring on the right wall", ["Vacuum port"], minutes=2),
         screws("Four M5 vacuum-port adapter screws", "vac_port", 3),
         place("Recoater rail onto the back wall", ["Recoater guide rail"], minutes=2),
@@ -313,7 +337,9 @@ def catalogue(module="M50"):
         place("Gas knife and dose chute (hung under the lid line)", ["Gas knife", "Dose chute"], minutes=4),
         place("Lid O-ring cord into the body's gland", ["Lid O-ring"], path=None, minutes=4),
         place("Lid with its inserts", ["Chamber lid", "Window-flange helical", "Metering-base helical"], minutes=2),
-        screws("Twenty M5 lid screws, star pattern", "lid", 15),
+        screws("Eighteen M5 lid screws, star pattern", "lid", 14),
+        place("LP blanking cap with its 2-025 on the lid's steep port (4 x M4, not drawn; decisions.md item 16)", ["LP adapter O-ring", "LP blanking cap"],
+              minutes=2),
         place("Field stop, window flange and its O-ring", ["Field-stop", "Window flange", "Window-flange O-ring"], minutes=2),
         screws("Six counterbored M4 window-flange screws", "window", 4, torque=True),
         place("Window O-rings, fused-silica window, clamp ring, retaining ring", ["Window O-ring", "fused-silica window", "Window clamp ring",
@@ -480,7 +506,7 @@ def catalogue(module="M50"):
         remove("Back liner, lower right: forward under the ball screw, left 25 mm, out through the door", ["Lift-out wall liner, back lower right"],
                [LINER_PATHS["back lower right"]], minutes=1, state={"recoater": 0.0}),
         note("Recoater to the right end of its stroke (x +100), so the carriage block is clear of the left pieces", 1),
-        *(purge_withdraw() if mon else []),          # the LW purge tube runs through the left liner's hole (monitoring model only)
+        *purge_withdraw(),                           # the LW purge tube runs through the left liner's hole (default model since 2026-12-09)
         remove("Left side liner with its pull tab (mirror of the right)", ["Lift-out wall liner, left", "Liner pull tab, left"] + RIDERS["left liner"],
                [LINER_PATHS["left"]], minutes=2, state={"recoater": 206.0}),
         remove("Back liner, upper left: forward over the ball screw to y 54 (behind the dose chute), right 50 mm, out through the door",
@@ -491,7 +517,7 @@ def catalogue(module="M50"):
                state={"recoater": 206.0}),
         note("HEPA-vacuum what the brush pass does not reach (powder-recovery.md: the band along the front wall, the strips beside the "
              "side walls, the pocket behind the parked recoater, the port's rim), swab the coves, wipe the window side of the cover slide", 30),
-        *(purge_reinsert("M3.7") if mon else []),
+        *purge_reinsert("M3.7"),
     ]))
     ops.append(dict(id="M4", kind="maintenance", name="Lid off (lid O-ring, chute, gas knife, inside of the window)", where="tray at the access opening",
                     interval="lid O-ring: on damage or when the leak-up rate rises; not routine", state=OPEN, present="all", air=True, steps=[
@@ -499,7 +525,7 @@ def catalogue(module="M50"):
         remove("Layer camera off its boss along its own (tilted) axis, out through the bridge's Ø80 hole, then to the front", ["Layer camera"],
                [[(0, 0, 0), tuple(100.0 * c for c in CAM_UP), tuple(100.0 * c + d for c, d in zip(CAM_UP, (0, -520, 0)))],
                 [(0, 0, 0), tuple(140.0 * c for c in CAM_UP), tuple(140.0 * c + d for c, d in zip(CAM_UP, (0, -520, 0)))]]),
-        screws("Twenty M5 lid screws, with the optics bridge 67 mm above the heads", "lid", 15),
+        screws("Eighteen M5 lid screws, with the optics bridge 67 mm above the heads", "lid", 14),
         remove("Lid with everything on it: up as far as the lens allows, then out the front", LID_SET + RIDERS["lid"],
                [lift_then(5, FRONT), lift_then(15, FRONT), lift_then(19, FRONT)], minutes=5),
         note("Clean the gland, new FKM cord, refit; leak check 1 h", 90),

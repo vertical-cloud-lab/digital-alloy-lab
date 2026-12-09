@@ -1,6 +1,6 @@
 # One BOM: `bom.csv` against the lists that roll up into it (`analysis/audit/bom_reconcile.py`)
 
-`bom.csv` has 67 lines and totals **$88,256.09 – $177,859.82** ($88,256 – $177,860). 1 line is an option at qty 0 and not in the total: T5.
+`bom.csv` has 68 lines and totals **$88,034.26 – $178,089.99** ($88,034 – $178,090). 2 lines are an option at qty 0 and not in the total: P3, T5.
 
 **Everything agrees.**
 
@@ -8,8 +8,8 @@
 
 | List | Line | Rule | List says (USD) | bom.csv says (USD) | Result | What |
 |---|---|---|---|---|---|---|
-| fasteners.csv | FX | equal | 316.31 – 316.31 | 316.31 – 316.31 | agree | 27 part numbers, 295 pieces |
-| monitoring-bom.csv | T4 | equal | 9,881.42 – 13,364.74 | 9,881.42 – 13,364.74 | agree | steps 0-6 new ($10,308.71-13,792.03) less M0-17 and M5-01 ($427.29), which T2 counts |
+| fasteners.csv | FX | equal | 327.48 – 327.48 | 327.48 – 327.48 | agree | 28 part numbers, 301 pieces |
+| monitoring-bom.csv | T4 | equal | 9,518.42 – 13,301.74 | 9,518.42 – 13,301.74 | agree | steps 0-6 new ($9,945.71-13,729.03) less M0-17 and M5-01 ($427.29), which T2 counts |
 | monitoring-bom.csv | T5 | equal | 11,735.82 – 19,694.47 | 11,735.82 – 19,694.47 | agree | low: step 7 with the used camera + route A; high: step 7 new + route B ($8,058.97); qty 0, so not in the total |
 | electrical-bom.csv | C1 | equal | 125.00 – 6,065.00 | 125.00 – 6,065.00 | agree |  |
 | electrical-bom.csv | C3 | equal | 319.00 – 400.00 | 319.00 – 400.00 | agree |  |
@@ -28,12 +28,12 @@
 | electrical-bom.csv | E2 | equal | 124.00 – 124.00 | 124.00 – 124.00 | agree |  |
 | electrical-bom.csv | E3 | equal | 517.00 – 517.00 | 517.00 – 517.00 | agree |  |
 | electrical-bom.csv | E4 | equal | 190.16 – 190.16 | 190.16 – 190.16 | agree |  |
-| electrical-bom.csv | E5 | equal | 0.00 – 1,570.99 | 0.00 – 1,570.99 | agree |  |
+| electrical-bom.csv | E5 | equal | 0.00 – 1,462.99 | 0.00 – 1,462.99 | agree |  |
 | optics-bom.csv | L4 | equal | 2,007.50 – 2,507.50 | 2,007.50 – 2,507.50 | agree | shutter O3 + commissioning dump O4 |
 | optics-bom.csv | L5 | high | 12,000.00 – 12,000.00 | 419.00 – 12,000.00 | agree | SCANLAB basiCube 20; the low end is the Sino-Galvo alternative |
 | optics-bom.csv | L6 | low | 1,255.84 – 1,255.84 | 1,255.84 – 2,500.00 | agree | Thorlabs FTH160-1064 and two windows; the high end is an industrial fused-silica lens |
 | optics-bom.csv | L7 | equal | 295.00 – 295.00 | 295.00 – 295.00 | agree | chamber window O11 |
-| optics-bom.csv | M6 | equal+extra | 254.26 – 314.26 | 254.26 – 314.26 | agree | camera, filter and wedge; the extra is the LED bar the model draws inside the chamber |
+| optics-bom.csv | M6 | equal | 234.26 – 254.26 | 234.26 – 254.26 | agree | camera, filter and wedge (the in-chamber LED bar and its $20-60 left this line 2026-12-09, decisions.md item 7) |
 | optics-bom.csv | S5 | high | 411.95 – 411.95 | 195.00 – 411.95 | agree | Thorlabs LW1P1/M; the low end is the Laser Safety Industries acrylic |
 | optics-bom.csv | S6 | equal | 434.94 – 434.94 | 434.94 – 434.94 | agree | two pairs of LG1 eyewear |
 | optics-bom.csv | T1 | equal | 2,785.00 – 2,785.00 | 2,785.00 – 2,785.00 | agree | power head O14 with its stand and readout |
@@ -48,9 +48,9 @@ Rules: *equal*, the line is the list's sum; *equal+extra*, the list's sum plus a
 
 | File | Where | It says | Result |
 |---|---|---|---|
-| README.md | §6's total line | $88,256 – $177,860 | agree |
-| completeness-audit.md | the generated part's first line | $88,256 – $177,860 | agree |
-| completeness-audit.md | the generated part's total | $88,256 – $177,860 | agree |
-| completeness-audit.md | the head's dated total | $88,256 – $177,860 | agree |
-| cost-scenarios.md | the cost scenarios' base | $88,256 – $177,860 | agree |
-| decisions.md | the decisions list's base | $88,256 – $177,860 | agree |
+| README.md | §6's total line | $88,034 – $178,090 | agree |
+| completeness-audit.md | the generated part's first line | $88,034 – $178,090 | agree |
+| completeness-audit.md | the generated part's total | $88,034 – $178,090 | agree |
+| completeness-audit.md | the head's dated total | $88,034 – $178,090 | agree |
+| cost-scenarios.md | the cost scenarios' base | $88,034 – $178,090 | agree |
+| decisions.md | the decisions list's base | $88,034 – $178,090 | agree |

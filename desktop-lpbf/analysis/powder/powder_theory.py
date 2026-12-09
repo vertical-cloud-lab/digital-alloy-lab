@@ -37,8 +37,11 @@ REF = {
 # ---------------------------------------------------------------- powder ----------------------------------------
 RHO = 2680.0               # kg/m3 AlSi10Mg
 G = 9.81
-D50, SIG = 36.0, 0.36      # um, volume log-normal (same as dem_spread.py); sieved 15-63 um
-CUT = (15.0, 63.0)
+D50, SIG = 36.0, 0.36      # um, volume log-normal (same as dem_spread.py): the atomized parent distribution before the cut
+# the sieve cut: 20-63 um since 2026-12-09 (decisions.md item 18; powder-spec.md); was 15-63. POWDER_CUT="15,63" re-runs the old cut,
+# and its outputs then carry the cut in their names (theory-15-63.json, .md) so the committed 20-63 run stays as it was
+CUT = tuple(float(v) for v in os.environ.get("POWDER_CUT", "20,63").split(","))
+TAG = "" if CUT == (20.0, 63.0) else f"-{CUT[0]:g}-{CUT[1]:g}"
 
 
 def phi_n(z):
@@ -205,7 +208,7 @@ def main():
     res["crossflow"] = xf
 
     os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, "theory.json"), "w") as f:
+    with open(os.path.join(OUT, f"theory{TAG}.json"), "w") as f:
         json.dump(res, f, indent=1)
     write_md(res)
     return res
@@ -273,10 +276,10 @@ def write_md(r):
         A(f"| {c['T_C']} | {c['U_ms']} | {c['x_m']*1e3:.0f} | {c['u_star']:.3f} | "
           f"{th['D20']:.2f} / {th['D36']:.2f} / {th['D63']:.2f} | {c['ratio_min']:.2f} |")
     A("\nSources: " + ", ".join(f"[{k}]({v})" for k, v in r["refs"].items()) + "\n")
-    with open(os.path.join(OUT, "theory.md"), "w") as f:
+    with open(os.path.join(OUT, f"theory{TAG}.md"), "w") as f:
         f.write("\n".join(L))
 
 
 if __name__ == "__main__":
     out = main()
-    print(open(os.path.join(OUT, "theory.md")).read())
+    print(open(os.path.join(OUT, f"theory{TAG}.md")).read())

@@ -198,13 +198,15 @@ def add_joints(h, parts, add, module="M50"):
     Z = (0.0, 0.0, 1.0)
     mZ = (0.0, 0.0, -1.0)
 
-    # ---------------- 1. lid: 20 x M5 x 25 into M5 x 7.5 helical inserts in the chamber body ----------------
+    # ---------------- 1. lid: 18 x M5 x 25 into M5 x 7.5 helical inserts in the chamber body (20 until 2026-12-09) ----------------
     _KEY[0] = "lid"
     pn, ins = find("shcs", 5, 25), find("insert", 5, 7.5)
     by = iy + 11.8                                 # midway between the lid O-ring gland and the outer wall: 1.2 mm each side
     items = []
     for x in (-140.0, -100.0, -60.0, -20.0, 20.0, 60.0, 100.0, 140.0):
         for y in (-by, by):
+            if y > 0 and abs(x) < 40:      # 2026-12-09: the upper inlet slot (x +/-50, z 110-114; decisions.md item 8) runs where these two were
+                continue
             xx = math.copysign(42.0, x) if (y < 0 and abs(x) < 40) else x     # clear of the cover-slide drawer slot
             items.append(((xx, y, lz1), mZ))
     for x in (-(ix + 11.8), ix + 11.8):
@@ -504,6 +506,21 @@ def add_joints(h, parts, add, module="M50"):
     locating_pins(h, parts, add, "plenum_in", "Process chamber body", "Cross-flow inlet plenum", [((s * 71.0, cy + 5.0, 13.25), (0.0, -1.0, 0.0)) for s in (-1, 1)],
                   "Inlet-plenum locating dowels", 5, "G4", (0, 180, 0))
 
+    # ---------------- upper-slot plenum (decisions.md item 8, 2026-12-09): 4 x M4 x 12 into inserts in the back wall's outer face,
+    # outside the lid screws at x +/-60, and two locating dowels between them, as on the inlet plenum ----------------
+    _KEY[0] = "plenum_up"
+    pn412u = find("shcs", 4, 12)
+    items = [((x, cy + 6.0, z), (0.0, -1.0, 0.0)) for x in (-68.0, 68.0) for z in (103.0, 115.0)]
+    cut_parts(parts, "Upper-slot plenum (316L", [hole(p, n, -0.01, 6.01, CLEAR[4]) for p, n in items])
+    cut_parts(parts, "Process chamber body", [hole(p, n, 6.0, 12.0, insert_od(ins4)) for p, n in items] + [hole(p, n, 11.99, 13.5, 4.0) for p, n in items])
+    add_fasteners(h, add, "plenum_up", "Upper-slot plenum screws, M4 x 12 316", pn412u, items, 5, "G4", explode=(0, 180, 0))
+    add_fasteners(h, add, "plenum_up", "Upper-slot plenum helical inserts, M4 x 6 18-8, in the back wall", ins4, [((p[0], cy, p[2]), n) for p, n in items], 5,
+                  "G4", explode=(0, 180, 0))
+    JOINT_NOTES["plenum_up"] = ("316L upper-slot plenum on the 6061 back wall's outer face, bolted over an FKM face O-ring round the slot "
+                                "(decisions.md item 8, 2026-12-09).")
+    locating_pins(h, parts, add, "plenum_up", "Process chamber body", "Upper-slot plenum (316L", [((s * 72.0, cy + 5.0, 109.0), (0.0, -1.0, 0.0)) for s in (-1, 1)],
+                  "Upper-slot plenum locating dowels", 5, "G4", (0, 180, 0))
+
     _KEY[0] = "plenum_out"
     y0o, y1o = MP.OUTLET_Y
     pn412 = find("shcs", 4, 12)
@@ -514,21 +531,27 @@ def add_joints(h, parts, add, module="M50"):
     add_fasteners(h, add, "plenum_out", "Outlet-plenum helical inserts, M4 x 6 18-8, in the floor", ins4, [((p[0], p[1], zf), Z) for p, n in items], 5, "G4", explode=(0, 0, -40))
     JOINT_NOTES["plenum_out"] = "316L plenum under the 6061 floor plate: bolted over an FKM face O-ring; counterbored so the heads stay clear of the module's path."
 
-    # ---------------- overflow bin: its four cam brackets, 2 x M4 x 12 each up into M4 x 6 inserts in the floor (2026-12-06; was the funnel block's 4) ----------------
+    # ---------------- overflow bin: its four cam brackets, 2 x M4 x 50 each from the bracket's underside up through the leg into M4 x 6
+    # inserts in the floor (2026-12-09, decisions.md item 23: plain Ø4.5 holes, the head on the foot; was M4 x 12 in a 33 mm counterbore) ----------------
     _KEY[0] = "bin_brackets"
     B_ = h.BIN
     xr0 = B_["x0"] - B_["wall"] - B_["rail_w"]                  # the rails' outer edges
     xr1 = B_["x1"] + B_["wall"] + B_["rail_w"]
-    items = [((x, (y0 + y1) / 2 + dy, zf - 6.0), Z) for x in (xr0 - 6.5, xr1 + 6.5) for y0, y1 in B_["brackets_y"] for dy in (-5.0, 5.0)]
-    zbot = B_["shaft_z"] - 7.5                                  # the brackets' underside
-    cb = (zf - 6.0) - zbot                                      # counterbore from the underside up to 6 mm under the floor
-    cut_parts(parts, "Overflow bin cam brackets", [hole(p, n, -cb - 0.01, 0.0, CBORE[4][0]) for p, n in items] + [hole(p, n, -0.01, 6.01, CLEAR[4]) for p, n in items])
-    cut_parts(parts, "Chamber floor plate", [hole(p, n, 6.0, 12.0, insert_od(ins4)) for p, n in items] + [hole(p, n, 11.99, 13.5, 4.0) for p, n in items])
-    add_fasteners(h, add, "bin_brackets", "Overflow-bin bracket screws, M4 x 12 316, counterbored", pn412, items, 4, "M4", explode=(0, 0, -200))
+    zbot = B_["shaft_z"] - 7.5                                  # the brackets' underside: the screw heads bear on it
+    lg = zf - zbot                                              # the leg's height, underside to floor (39 mm)
+    pn450 = find("shcs", 4, 50)
+    assert 50.0 - lg >= 6.0, lg                                 # the screw reaches through the insert's full 6 mm
+    # 8 mm apart (were 10 with the counterbores): the 16 mm back legs keep 1.75 mm of wall at each end, the 18 mm front ones 2.75
+    items = [((x, (y0 + y1) / 2 + dy, zbot), Z) for x in (xr0 - 6.5, xr1 + 6.5) for y0, y1 in B_["brackets_y"] for dy in (-4.0, 4.0)]
+    cut_parts(parts, "Overflow bin cam brackets", [hole(p, n, -0.01, lg + 0.01, CLEAR[4]) for p, n in items])
+    cut_parts(parts, "Chamber floor plate", [hole(p, n, lg, lg + 6.0, insert_od(ins4)) for p, n in items] + [hole(p, n, lg + 5.99, 51.0, 4.0) for p, n in items])
+    add_fasteners(h, add, "bin_brackets", "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot", pn450, items, 4, "M4",
+                  explode=(0, 0, -200))
     add_fasteners(h, add, "bin_brackets", "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor", ins4, [((p[0], p[1], zf), Z) for p, n in items], 4, "M4", explode=(0, 0, -40))
     JOINT_NOTES["bin_brackets"] = ("Four 6061 brackets under the 6061 floor plate, set once: each is shimmed at assembly so the clamped bin's flange stops "
-                                   "0.05-0.15 mm short of the floor (feeler gauge), which squeezes its 1.78 mm ring 17-23 %. The bin itself has no screws: "
-                                   "two cam shafts lift it (powder-recovery.md).")
+                                   "0.05-0.15 mm short of the floor (feeler gauge), which squeezes its 1.78 mm ring 17-23 %. Each bracket's two M4 x 50 "
+                                   "go up through plain Ø4.5 holes in its leg, heads on the foot's underside, into M4 x 6 inserts in the floor (2026-12-09). "
+                                   "The bin itself has no screws: two cam shafts lift it (powder-recovery.md).")
 
     _KEY[0] = "vac_port"
     pn520 = find("shcs", 5, 20)

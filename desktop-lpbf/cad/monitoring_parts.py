@@ -29,7 +29,9 @@ monitoring_spec.py says where each port, window and instrument goes; this file d
   * the cooling (monitoring_cooling.py) and the guard's monitoring bulkhead MN-28 on its back panel (monitoring_bulkhead.py).
 
 Hook: lpbf_low.build(monitoring=True), or LPBF_MONITORING=1 in the environment for scripts that call build() unchanged
-(interference.py, render_low.py, ...). By default (monitoring=None and no environment variable) nothing changes.
+(interference.py, render_low.py, ...). By default (monitoring=None and no environment variable), since 2026-12-09, build() draws
+ports() instead: the LW, BW and LP ports with their windows, the LW purge, the LP blanking cap and the layer light behind the BW
+window (decisions.md items 7 and 16), tagged "ports", and none of the instruments.
 
 Every part is tagged "monitoring". Vendor parts are envelopes from their published dimensions; where a dimension was not read
 off a drawing, the part's name or the comment says "envelope".
@@ -52,6 +54,11 @@ sys.path.insert(0, str(HERE.parent / "analysis" / "monitoring" / "fab"))
 import frame_features as FF  # noqa: E402
 
 TAG = ("monitoring",)
+# the ports drawn in the default model since 2026-12-09 (decisions.md items 7 and 16: the LW and BW ports with their windows, the LW
+# purge, the LP port's blanking cap and the layer light behind the BW window) are tagged "ports"; with monitoring=True the same
+# parts keep the "monitoring" tag as before. _T[0] is the tag the drawing functions give their parts
+TAG_PORTS = ("ports",)
+_T = [TAG]
 REPORT: dict = {}          # what apply() decided (bores, cut-outs, positions); render and the note read it
 # the LW purge tube (decisions.md item 16, 2026-12-05; _lw draws it): straight, withdrawn `stroke` mm from outside before the left
 # liner comes out (operations.py M3), so the liner's first 4 mm move and its slide along the wall find no tube in its Ø5 hole.
@@ -115,7 +122,7 @@ def _cut(parts, prefix, tools, must=True):
 
 
 # ======================================================================================================== LW: left-wall port
-def _lw(parts, add, h):
+def _lw(parts, add, h, camera=True):
     C, box, cyl, tube, comp, fuse = h.C, h.box, h.cyl, h.tube, h.comp, h.fuse
     cuts, info, g = FF.lw_features(None)
     _cut(parts, "Process chamber body", [s for _, s in cuts])
@@ -131,9 +138,9 @@ def _lw(parts, add, h):
     # window stack, outside in: flat ring 0.75 | window | gasket 0.75 on the seat floor
     add("LW viewport gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75; ID = the Ø%.0f bore)" % (2 * R),
         comp([tube(rw - 0.05, R + 0.5, (x_floor, yc, zc), "-x", gk), tube(rw - 0.05, R + 0.5, (x_out + gk, yc, zc), "-x", gk)]),
-        C["black"], 5, (-200, 0, 0), mat="fkm", bom="M0-06", tags=TAG)
+        C["black"], 5, (-200, 0, 0), mat="fkm", bom="M0-06", tags=_T[0])
     add(f"LW viewport window (Edmund 36-983, Ø{win['d']:.0f} x {win['t']:.0f} mm UV fused silica, NIR I AR; flat on the wall's outer face)",
-        cyl(rw, (x_floor - gk, yc, zc), "-x", win["t"]), C["glass"], 5, (-220, 0, 0), mat="fused_silica", bom="M0-01", opacity=0.45, tags=TAG)
+        cyl(rw, (x_floor - gk, yc, zc), "-x", win["t"]), C["glass"], 5, (-220, 0, 0), mat="fused_silica", bom="M0-01", opacity=0.45, tags=_T[0])
     cr = info["clamp_ring"]
     ring = tube(cr["od"] / 2, cr["id"] / 2, (x_out, yc, zc), "-x", 6.35)
     for (y, z) in cr["holes_yz"]:
@@ -146,7 +153,7 @@ def _lw(parts, add, h):
         ring = ring.cut(cutter.translate(V(0, yc, zc)))
     add(f"LW window clamp ring (6061, 1/4 in. plate, Ø{cr['od']:.0f} x Ø{cr['id']:.0f}, 4 x M4 on Ø{cr['bolt_circle_d']:g}, a flat clear of the "
         f"through-beam's fibre head; bottoms on the wall face)",
-        ring, C["anod"], 5, (-240, 0, 0), mat="al6061", bom="M0-13", tags=TAG)
+        ring, C["anod"], 5, (-240, 0, 0), mat="al6061", bom="M0-13", tags=_T[0])
     # cover slide on the liner's inner face, centred on the sight line, and its sheet clip
     c, d = np.array(s["centre"], float), np.array(MS.axis_to_target(s["centre"]))
     x_lin_in = -FF.INNER["x"] + FF.LINER["gap"] + FF.LINER["t"]   # -139.4
@@ -155,7 +162,7 @@ def _lw(parts, add, h):
     sl = MS.VIEWPORTS["LW"]["slide"]
     sl_t = 1.5                                                       # the bought slide (BOM M0-02: Precitec Ø30 x 1.5)
     add(f"LW cover slide (Ø{sl['d']:.0f} x {sl_t} mm fused silica, laser-head protective glass; consumable)",
-        cyl(sl["d"] / 2, (x_lin_in, ps[1], ps[2]), "x", sl_t), C["glass"], 5, (160, 0, 0), mat="fused_silica", bom="M0-02", opacity=0.5, tags=TAG)
+        cyl(sl["d"] / 2, (x_lin_in, ps[1], ps[2]), "x", sl_t), C["glass"], 5, (160, 0, 0), mat="fused_silica", bom="M0-02", opacity=0.5, tags=_T[0])
     lh = info["liner_hole"]
     xc_clip = x_lin_in + sl_t
     # 2026-12-05 (item 16): the clip stops 0.5 mm above the liner's bottom edge. It hung 2 mm below it, and once the purge tube no
@@ -166,7 +173,7 @@ def _lw(parts, add, h):
     clip = fuse([clip, box(x_lin_in, xc_clip + 0.5, ps[1] - 18, ps[1] - 16.5, z_lo, ps[2] + 18),
                  box(x_lin_in, xc_clip + 0.5, ps[1] + 16.5, ps[1] + 18, z_lo, ps[2] + 18)])
     add("LW cover-slide clip (0.5 mm 316, folded sheet on the left liner; Ø%.0f opening)" % lh["d"], clip, C["ss"], 5, (160, 0, 0),
-        mat="ss316l", bom="M0-15", tags=TAG)
+        mat="ss316l", bom="M0-15", tags=_T[0])
     # the liner's holes: the sight line's and the purge tube's
     py, pz = info["purge_port"]["yz"]
     _cut(parts, "Lift-out wall liner, left", [cyl(lh["d"] / 2, (-FF.INNER["x"] - 1, lh["centre_yz"][0], lh["centre_yz"][1]), "x", 3),
@@ -201,7 +208,7 @@ def _lw(parts, add, h):
     add(f"LW purge channel (0.5 mm 316, folded and spot-welded onto the slide's clip, rides with the left liner): a plenum round the "
         f"tube's open end, then a {ch['depth']:.1f} x {ch['width']:.0f} mm channel down the clip's face to a slot {ch['exit_above_opening']:.0f} mm "
         "above the opening, blowing down across the slide", fuse(chan), C["ss"], 5, (160, 0, 0), mat="ss316l", mass_kg=0.01, bom="M0-15",
-        tags=TAG)
+        tags=_T[0])
     x_r = pg["slot_end_x"] - pg["sleeve_od"] / 2 - 0.05              # the riser's axis, home (0.05 mm off the slot's closed end)
     r_t = pg["od"] / 2
     fit = fuse([h.cq.Workplane("YZ").polygon(6, 16.5).extrude(-9.0).val().translate(V(x_out - 1.0, py, pz)),
@@ -209,7 +216,7 @@ def _lw(parts, add, h):
     fit = fit.cut(cyl(1.8, (x_out + 1.0, py, pz), "-x", 25.0))     # bored through: Ø3.6 for the Ø3.175 tube
     add("LW purge fitting (SAE-4 7/16-20 O-ring boss x 1/8 in. tube, 316, bored through with an O-ring sliding seal: an Ultra-Torr-type "
         "nut left snug, or two O-rings in the bore; the tube slides without undoing it; envelope, part not confirmed)", fit, C["ss"], 5,
-        (-200, 0, 0), mat="ss316l", mass_kg=0.04, bom="M0-12", tags=TAG)
+        (-200, 0, 0), mat="ss316l", mass_kg=0.04, bom="M0-12", tags=_T[0])
     # the tube: straight from the tip out past the nut, a 90 deg bend (R 6.35) up to the riser, the riser up into the valve
     xb, Rb = x_r + pg["bend_r"], pg["bend_r"]                       # the bend starts at xb heading -x and ends at x_r heading +z
     arc = [(xb - Rb * math.sin(math.radians(a)), py, pz + Rb - Rb * math.cos(math.radians(a))) for a in range(0, 91, 15)]
@@ -225,10 +232,10 @@ def _lw(parts, add, h):
     add("LW purge tube (1/8 in. x 0.028 in. 316, straight through the fitting, the wall's Ø4 passage, the liner's Ø5 hole and the "
         f"channel's back; its open end {x_tip - x_clip:.1f} mm in front of the clip, in the channel's plenum; bent up outside to the valve; "
         f"withdrawn {pg['stroke']:.0f} mm before the left liner comes out)", tube, C["ss"], 5, (-200, 0, 0), mat="ss316l", mass_kg=0.02,
-        bom="M0-12", tags=TAG)
+        bom="M0-12", tags=_T[0])
     add("LW purge tube's key sleeve (1/4 in. 316 tube, 20 mm, silver-brazed on the riser just above the bend; runs in the stop bracket's "
         "slot, and the lever's fork bears on it)", sleeve, C["ss"], 5,
-        (-200, 0, 0), mat="ss316l", mass_kg=0.002, bom="M0-12", tags=TAG)
+        (-200, 0, 0), mat="ss316l", mass_kg=0.002, bom="M0-12", tags=_T[0])
     # the stop bracket: a split collar on the fitting's hex (outboard of the window clamp ring), an arm up, a fork over the tube, and
     # (2026-12-06) a plate forward from the arm carrying the lever's pin
     lv = pg["lever"]
@@ -248,7 +255,7 @@ def _lw(parts, add, h):
     add("LW purge stop bracket (316, made: a split collar clamped on the fitting's hex with an M3 pinch screw, clocked at fit-up, an arm, "
         f"a fork whose {pg['slot_w']:.2f} mm slot keys the tube's sleeve (the slot's closed end is the depth stop), and a plate carrying the "
         f"lever's Ø{lv['pin_d']:.0f} pin)", fuse([col, arm, fork, plate, pin]), C["ss"], 5, (-200, 0, 60), mat="ss316l", mass_kg=0.04,
-        bom="M0-12", tags=TAG)
+        bom="M0-12", tags=_T[0])
     # the lever (2026-12-06; analysis/monitoring/mech/purge_pull.py). The valve sits in a 58 mm gap between the chamber and the side
     # camera's hood, too narrow for a forearm, so the knob is out in front of the chamber's left side. Until 2026-12-06 a rod brazed to
     # the valve carried it, 113-133 mm off the tube's axis, and the 1/8 in. tube would have yielded before its seal slid. Now the knob
@@ -267,11 +274,11 @@ def _lw(parts, add, h):
     add(f"LW purge lever (316, made: {lv['t']:.0f} mm plate, {lv['a']:.0f} mm from its pin to a fork on the tube's key sleeve, {lv['b']:.0f} mm to "
         f"a Ø{lv['knob_d']:.0f} x {lv['knob_h']:.0f} knob in front of the chamber's left side; the knob moves "
         f"{pg['stroke'] * lv['b'] / lv['a']:.0f} mm to the right to pull the tube {pg['stroke']:.0f} mm out, and back to its stop)", lever, C["ss"], 5,
-        (-200, -60, 0), mat="ss316l", mass_kg=0.03, bom="M0-12", tags=TAG)
+        (-200, -60, 0), mat="ss316l", mass_kg=0.03, bom="M0-12", tags=_T[0])
     nv = fuse([box(x_r - 9.0, x_r + 9.0, py - 9.0, py + 9.0, pg["valve_z"][0], pg["valve_z"][1]),
                cyl(5.0, (x_r, py, pg["valve_z"][1]), "z", 18.0)])
     add("LW purge needle valve (1/8 in. tube, 316, metering; envelope), on the tube's riser: it rides with the tube; argon from the purge "
-        "manifold on a slack PFA line (route not drawn)", nv, C["ss"], 5, (-260, 0, 0), mat="misc", mass_kg=0.12, bom="M0-08", tags=TAG)
+        "manifold on a slack PFA line (route not drawn)", nv, C["ss"], 5, (-260, 0, 0), mat="misc", mass_kg=0.12, bom="M0-08", tags=_T[0])
     REPORT["LW"] = dict(bore_d=info["bore"]["d"], seat=info["seat"], clamp_ring=cr, purge=info["purge_port"], liner_hole=lh,
                         slide_centre=ps.round(2).tolist(), window_tilt_deg=info["sight_vs_wall_normal_deg"],
                         purge_tube=dict(axis_yz=[round(py, 2), round(pz, 2)], tip_x=round(x_tip, 2),
@@ -282,7 +289,8 @@ def _lw(parts, add, h):
                                         lever=dict(pin=[round(x_p, 2), round(y_p, 2), round(z_l, 2)], home_deg=round(math.degrees(th), 2), pin_to_sleeve=round(r_s, 2), knob_home=[round(k_xy[0], 2), round(k_xy[1], 2), round(zt + lv['knob_h'] / 2, 2)]),
                                         liner_outer_x=round(-FF.INNER["x"] + FF.LINER["gap"], 2), clip_top_z=round(ps[2] + 18, 2),
                                         opening=dict(centre_yz=lh["centre_yz"], d=lh["d"])))
-    _chronos(parts, add, h, c, d, x_out - 6.35)
+    if camera:                     # the side camera is T5's (monitoring=True only)
+        _chronos(parts, add, h, c, d, x_out - 6.35)
 
 
 def _chronos(parts, add, h, c, d, x_face):
@@ -302,11 +310,11 @@ def _chronos(parts, add, h, c, d, x_face):
     p_b = c + (t0 + so + lens_l) * a
     body = _local(box(-H / 2, H / 2, -W / 2, W / 2, 0.0, L), p_b, a, up)
     add("Side camera filters: FBH850-10 + FESH1000 in an SM1 holder on the lens (envelope)", filt, C["black"], 12, (-200, 0, 0),
-        mat="misc", mass_kg=0.05, bom="M7-03", tags=TAG)
+        mat="misc", mass_kg=0.05, bom="M7-03", tags=_T[0])
     add("Side camera lens (Kowa LM50JC10M, 50 mm C-mount, focuses at 176 mm; envelope Ø32 x 50)", lens, C["black"], 12, (-220, 0, 0),
-        mat="misc", mass_kg=0.2, bom="M7-02", tags=TAG)
+        mat="misc", mass_kg=0.2, bom="M7-02", tags=_T[0])
     add(f"Side high-speed camera (Kron Chronos 2.1-HD, {L:.0f} x {W:.0f} x {H:.1f} mm) on the LW sight line", body, C["motor"], 12,
-        (-260, 0, 0), mat="misc", mass_kg=sc["mass_kg"], bom="M7-01", tags=TAG)
+        (-260, 0, 0), mat="misc", mass_kg=sc["mass_kg"], bom="M7-01", tags=_T[0])
     # bracket (analysis/out/monitoring/mech/checks.md §3): a 5/8 in. (15.9 mm) x 80 mm 6061 plate reaching 139 mm from the left wall
     # to the camera's centre of mass (f1 169 Hz), under the camera's middle; its root is an angle flange bolted to the floor
     # plate's left edge (z -20..4: under the LW clamp ring, which reaches down to z 5.2). The plate runs at z -15.9..0, below the
@@ -323,9 +331,9 @@ def _chronos(parts, add, h, c, d, x_face):
     fy, fz = FF.FIBRE_HEAD["yz"]                                     # notch round the through-beam's fibre head
     notch = box(x_w - 25.0, x_w + 0.1, fy - FF.FIBRE_HEAD["flange_r"] - 2.0, fy + FF.FIBRE_HEAD["flange_r"] + 2.0, fz - 8.5, fz + 8.5)
     add("Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root bolted to the floor plate's left edge)",
-        fuse([plate, root]).cut(notch), C["alu_dark"], 12, (-200, 0, 0), mat="al6061", bom="M7-08", tags=TAG)
+        fuse([plate, root]).cut(notch), C["alu_dark"], 12, (-200, 0, 0), mat="al6061", bom="M7-08", tags=_T[0])
     add("Side camera wedge (6061, fixed 13 deg; the camera's 1/4-20 thread screws into it)", wedge, C["anod"], 12, (-220, 0, 0),
-        mat="al6061", bom="M7-08", tags=TAG)
+        mat="al6061", bom="M7-08", tags=_T[0])
     REPORT["chronos"] = dict(lens_front=p_l.round(1).tolist(), body_back=(p_b + L * a).round(1).tolist(), camera_mid=pm.round(1).tolist(),
                              bracket=dict(plate="15.9 x 80 x %.0f" % (reach + 45.0), y=(y0b, y1b), z=(-15.9, 0.0), root_z=(-20.0, 4.0),
                                           com_reach_mm=round(float(x_w - pm[0]), 1)))
@@ -353,9 +361,11 @@ def _bw(parts, add, h):
     open_ = cq.Solid.extrudeLinear(FF.stadium_face_y(e1, e2, sl["radius"] + 0.5, y_floor - 1.0), V(0, 3.0 + st["depth"], 0))
     gas = comp([rrect(Lw, Ww, 3.8, y_floor, gk).cut(open_), rrect(Lw, Ww, 3.8, y_out - gk, gk).cut(open_)])
     add("BW window gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75)", gas, C["black"], 5, (0, 200, 0), mat="fkm",
-        bom="M0-06", tags=TAG)
-    add(f"BW light window ({Lw:.1f} x {Ww:.1f} x 3 mm UV fused silica, corners chamfered; flat on the back wall)",
-        rrect(Lw, Ww, 2.0, y_floor + gk, 3.0), C["glass"], 5, (0, 220, 0), mat="fused_silica", bom="M0-03", opacity=0.45, tags=TAG)
+        bom="M0-06", tags=_T[0])
+    # corners: 3 mm chamfers, drawn as R3.8 like the gaskets. The seat's corners are R4 (a 1/4 in. end mill), so the R2 drawn until
+    # 2026-12-09 stood 0.6 mm into the wall at each corner, and the 2 mm chamfer the BOM named would touch it (operations.py A2)
+    add(f"BW light window ({Lw:.1f} x {Ww:.1f} x 3 mm UV fused silica, corners chamfered 3 mm to clear the seat's R4; flat on the back wall)",
+        rrect(Lw, Ww, 3.8, y_floor + gk, 3.0), C["glass"], 5, (0, 220, 0), mat="fused_silica", bom="M0-03", opacity=0.45, tags=_T[0])
     fr = rrect(st["L"] + 18.0, st["W"] + 22.0, 6.0, y_out, 4.76).cut(cq.Solid.extrudeLinear(
         FF.stadium_face_y(e1, e2, sl["radius"] + 1.0, y_out - 1.0), V(0, 7.0, 0)))
     for (x, z) in info["clamp_frame"]["holes_xz"]:
@@ -369,7 +379,7 @@ def _bw(parts, add, h):
                 if b.xmax > -160 and b.xmin < -60:
                     fr = fr.cut(box(b.xmin - 1, b.xmax + 1, y_out - 2, y_out + 12, b.zmin - 1, b.zmax + 1))
     add("BW window clamp frame (6061, 3/16 in. plate, 3 x M4; trimmed to the wall's flat face and bottom edge)", fr, C["anod"], 5,
-        (0, 240, 0), mat="al6061", bom="M0-14", tags=TAG)
+        (0, 240, 0), mat="al6061", bom="M0-14", tags=_T[0])
     # lower back liner, left piece: starts past the slot's opening (frame_features' liner range)
     x_new = info["liner"]["x_range"][1]
     for p in _find(parts, "Lift-out wall liner, back lower left"):
@@ -419,8 +429,15 @@ def _asphere(Ld):
     return solid, (lambda r: s1(r)), (lambda r: cz + math.sqrt(Ld["R2"] ** 2 - r * r))
 
 
-def _bw_light(parts, add, h):
-    """The light behind the BW window: M850D3 + ACL25416U-B in an SM1L05 on a finned heat sink, clamp and bracket (see BWL)."""
+def _bw_light(parts, add, h, white=False):
+    """The light behind the BW window: M850D3 + ACL25416U-B in an SM1L05 on a finned heat sink, clamp and bracket (see BWL).
+
+    white=True: the layer camera's light (decisions.md item 7, 2026-12-09; optics.md §9.2 option D; monitoring-bom M3-02), drawn in
+    the default model. The same heat sink, clamp, bracket and SM1L05 tube in the same place, with a white LED on a Ø22 metal-core
+    board where the M850D3 sits and a Ø25.4 diffuser behind the tube's front ring where the asphere sits, so the beam floods the
+    plate through the port's Ø20 clear aperture instead of imaging the die into a 12 mm stripe for the side camera. Neither the LED
+    nor the diffuser is chosen yet: both are envelopes. With monitoring=True the 850 nm light is drawn here instead (T5 is an
+    option, qty 0; when it is bought the two lights need to share the port, which is not designed yet)."""
     C, box, fuse = h.C, h.box, h.fuse
     L = BWL
     y_out = FF.OUTER["y"]
@@ -445,16 +462,25 @@ def _bw_light(parts, add, h):
     t_r1 = t_tube
     t_r2 = t_s1 + s2(r_ca)                                          # the back ring bears on S2 at the same radius
     rings = [_tube_ax(T["id_in"] / 2, Rg["ca"] / 2, P(t), a, Rg["t"]) for t in (t_r1, t_r2)]
-    add("BW LED lens tube (Thorlabs SM1L05, Ø30.5 x 16.5, with two SM1RR rings holding the asphere; bore past the thread an envelope)",
-        fuse([tub] + rings), C["black"], 5, (0, 260, 0), mat="al6061", mass_kg=0.012, bom="M7-05b", tags=TAG)
-    add("BW LED asphere (Thorlabs ACL25416U-B, Ø25.4 f 16 mm, B270, AR 650-1050 nm; from its Zemax prescription)",
-        _local(lens, P(t_s1), a, up), C["glass"], 5, (0, 270, 0), mat="misc", mass_kg=0.0104, bom="M7-05a", opacity=0.45, tags=TAG)
+    if white:
+        add("Layer light lens tube (Thorlabs SM1L05, Ø30.5 x 16.5, with an SM1RR ring holding the diffuser; bore past the thread an envelope)",
+            fuse([tub, rings[0]]), C["black"], 5, (0, 260, 0), mat="al6061", mass_kg=0.012, bom="M3-02", tags=_T[0])
+        add("Layer light diffuser (Ø25.4 x 2 mm, about 40 deg, behind the tube's front ring; not chosen: envelope)",
+            _cyl_ax(12.7, P(t_tube + Rg["t"]), a, 2.0), C["glass"], 5, (0, 270, 0), mat="misc", mass_kg=0.003, bom="M3-02", opacity=0.6,
+            tags=_T[0])
+    else:
+        add("BW LED lens tube (Thorlabs SM1L05, Ø30.5 x 16.5, with two SM1RR rings holding the asphere; bore past the thread an envelope)",
+            fuse([tub] + rings), C["black"], 5, (0, 260, 0), mat="al6061", mass_kg=0.012, bom="M7-05b", tags=_T[0])
+        add("BW LED asphere (Thorlabs ACL25416U-B, Ø25.4 f 16 mm, B270, AR 650-1050 nm; from its Zemax prescription)",
+            _local(lens, P(t_s1), a, up), C["glass"], 5, (0, 270, 0), mat="misc", mass_kg=0.0104, bom="M7-05a", opacity=0.45, tags=_T[0])
     # the LED: Ø22 x 1.6 board, its package (envelope 3.5 x 3.5 x 1.2) facing the lens
     board = _cyl_ax(Le["board_d"] / 2, P(t_board - Le["board_t"]), a, Le["board_t"])
     pk = Le["pkg"] / 2
     pkg = _local(box(-pk, pk, -pk, pk, 0.0, Le["h"] - Le["board_t"]), P(t_board - Le["h"]), a, up)
-    add("BW LED (Thorlabs M850D3, 850 nm, 1.4 W min at 1.5 A CW, 2 A pulsed; 1 x 1 mm die on a Ø22 x 1.6 MCPCB; package an envelope)",
-        fuse([board, pkg]), C["pcb"], 5, (0, 280, 0), mat="misc", mass_kg=0.002, bom="M7-05", tags=TAG)
+    add("Layer light LED (white, 24 V driver, on a Ø22 x 1.6 metal-core board like the M850D3's; not chosen: envelope)" if white else
+        "BW LED (Thorlabs M850D3, 850 nm, 1.4 W min at 1.5 A CW, 2 A pulsed; 1 x 1 mm die on a Ø22 x 1.6 MCPCB; package an envelope)",
+        fuse([board, pkg]), C["pcb"], 5, (0, 280, 0), mat="misc", mass_kg=0.002, bom="M3-02" if white else "M7-05", tags=_T[0])
+    pre = "Layer light" if white else "BW LED"
     # heat sink (custom, 6061, black anodised): Ø36 collar with the SM1 internal thread, then five Ø36 x 2 fins on a Ø24 root
     body = [_cyl_ax(Hs["d"] / 2, P(t_hs), a, Hs["collar"]), _cyl_ax(Hs["root_d"] / 2, P(t_hs + Hs["collar"]), a, Hs["L"] - Hs["collar"])]
     body += [_cyl_ax(Hs["d"] / 2, P(t_hs + Hs["collar"] + 2.0 + k * Hs["fin_pitch"]), a, Hs["fin_t"]) for k in range(Hs["fins"])]
@@ -462,15 +488,15 @@ def _bw_light(parts, add, h):
     if t_floor - t_board > 0.05:
         hs = hs.fuse(_cyl_ax(Hs["pedestal_d"] / 2, P(t_board), a, t_floor - t_board + 0.01))
     hs = hs.cut(_cyl_ax(1.0, P(t_board) + 12.2 * side, a, t_hs + Hs["L"] - t_board + 1.0))   # Ø2 hole past the board's edge for its leads
-    add("BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)", hs,
-        C["anod"], 5, (0, 300, 0), mat="al6061", mass_kg=0.07, bom="M7-05c", tags=TAG)
+    add(f"{pre} heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)", hs,
+        C["anod"], 5, (0, 300, 0), mat="al6061", mass_kg=0.07, bom="M3-02" if white else "M7-05c", tags=_T[0])
     # split clamp on the collar, its top flat under the bracket's arm (2 x M4 up into the arm; clamp screw across the split)
     Cl, Bk = L["clamp"], L["bracket"]
     blk = _local(box(-Cl["half"], Cl["up"], -Cl["half"], Cl["half"], t_hs + Cl["t0"], t_hs + Cl["t0"] + Cl["w"]), c, a, up)
     blk = blk.intersect(box(-1e4, 1e4, -1e4, 1e4, -1e4, Cl["top_z"])).cut(_cyl_ax(Hs["d"] / 2, P(t_hs - 1.0), a, Hs["collar"] + 2.0))
     blk = blk.cut(_local(box(-Cl["half"] - 1, -Hs["d"] / 2 + 1.0, -0.5, 0.5, t_hs, t_hs + Hs["collar"]), c, a, up))   # the split, below
-    add("BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)", blk, C["alu_dark"], 5, (0, 300, 0),
-        mat="al6061", mass_kg=0.03, bom="M7-05d", tags=TAG)
+    add(f"{pre} clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)", blk, C["alu_dark"], 5, (0, 300, 0),
+        mat="al6061", mass_kg=0.03, bom="M3-02" if white else "M7-05d", tags=_T[0])
     # L bracket: a 1/4 in. 6061 flange on the back wall's outer face above the clamp frame, and an arm. Its 2 x M4 go into the
     # tapped holes frame_features.bw_features() draws (BW_BRACKET), which _bw() has already cut into the frame with the port and
     # which cam_monitoring.py drills in setup C's A180 program
@@ -480,8 +506,16 @@ def _bw_light(parts, add, h):
     flange = box(Bk["x"][0], Bk["x"][1], y_out, y_out + Bk["t"], z0, z1)
     arm = cq.Solid.extrudeLinear(cq.Face.makeFromWires(cq.Wire.makePolygon([V(x, y, z0) for x, y in Bk["arm"]], close=True)), V(0, 0, Bk["t"]))
     holes = [h.cyl(2.25, (x, y_out - 1.0, z), "y", Bk["t"] + 2.0) for x, z in holes_xz]
-    add("BW LED bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)",
-        fuse([flange, arm]).cut(h.comp(holes)), C["alu_dark"], 5, (0, 320, 0), mat="al6061", mass_kg=0.06, bom="M7-05d", tags=TAG)
+    add(f"{pre} bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)",
+        fuse([flange, arm]).cut(h.comp(holes)), C["alu_dark"], 5, (0, 320, 0), mat="al6061", mass_kg=0.06, bom="M3-02" if white else "M7-05d",
+        tags=_T[0])
+    if white:
+        # the cone the port passes: from the diffuser's rim through the far side of the Ø20 clear aperture at the wall's inner face
+        t_in = -(FF.OUTER["y"] - FF.INNER["y"]) / a[1]
+        half = math.degrees(math.atan((Rg["ca"] / 2 + 10.0) / (t_tube + Rg["t"] - t_in)))
+        REPORT["layer_light"] = dict(t_diffuser=round(t_tube + Rg["t"], 2), t_die=round(t_die, 2), t_inner_face=round(t_in, 2),
+                                     half_angle_deg=round(half, 1), die=P(t_die).round(1).tolist())
+        return
     REPORT["BW_light"] = dict(t_asphere_vertex=round(t_s1, 2), t_tube_front=round(t_tube, 2), t_die=round(t_die, 2), t_board_back=round(t_board, 2),
                               t_heat_sink=(round(t_hs, 2), round(t_hs + Hs["L"], 2)), die=P(t_die).round(1).tolist(),
                               heat_sink_back=P(t_hs + Hs["L"]).round(1).tolist(), asphere_vertex=P(t_s1).round(1).tolist())
@@ -529,7 +563,9 @@ def lp_adapter_holes(c, r_a=None):
             for t in LP_BOLT["deg"]]
 
 
-def _lp(parts, add, h):
+def _lp(parts, add, h, blank=False):
+    """The steep lid port. blank=True (the default model since 2026-12-09, decisions.md item 16): the lid's bore, face O-ring groove and
+    tapped holes, with the flat blanking cap (M0-04) on the O-ring until the steep camera (T4 step 5) is bought; no boss, window or camera."""
     C, box, cyl, tube, comp, fuse = h.C, h.box, h.cyl, h.tube, h.comp, h.fuse
     F = MP.FACE_1P78
     g = lp_geometry()
@@ -542,6 +578,24 @@ def _lp(parts, add, h):
     sr = g["on_axis"]
     r_g, r_a = sr["r_groove"], sr["r_adapter"]
     r_go = r_g + F["width"]
+    if blank:
+        t_cap = 6.35
+        holes = lp_adapter_holes(c, r_a)
+        cap = fuse([cyl(r_a, (c[0], c[1], lz1), "z", t_cap)] + [cyl(LP_BOLT["lug_r"], (x, y, lz1), "z", t_cap) for x, y in holes])
+        for x, y in holes:
+            cap = cap.cut(cyl(2.25, (x, y, lz1 - 1), "z", t_cap + 2.0))
+        add(f"LP blanking cap (6061 1/4 in. plate: the adapter boss's Ø{2 * r_a:.1f} outline with four lugs for 4 x M4, flat on the lid's face "
+            "O-ring until the steep camera is bought)", cap, C["anod"], 7, (0, 0, 300), mat="al6061", bom="M0-04", tags=_T[0])
+        pk = MP.pick_ring(2 * math.pi * r_g)
+        add(f"LP adapter O-ring (FKM 75A {pk[0]}, in the lid's face groove)", tube(r_go - 0.3, r_g, (c[0], c[1], lz1 - F["depth"]), "z", F["depth"]),
+            C["black"], 7, (0, 0, 300), mat="fkm", bom="M0-07", tags=_T[0])
+        h.GLANDS["lp_adapter"] = dict(kind="face", ring=pk[0], cs=F["cs"], depth=F["depth"], width=F["width"], groove_id=2 * r_g,
+                                      groove_mat="al", T=60.0, closure="LP blanking cap (or the adapter boss) on the lid")
+        _cut(parts, "Chamber lid (6061-T6", [_cyl_ax(r_b, c + 30.0 * d, -d, 40.0), tube(r_go, r_g, (c[0], c[1], lz1 - F["depth"]), "z", F["depth"] + 0.01)]
+             + [cyl(1.65, (x, y, lz1 - 8.0), "z", 8.1) for x, y in holes])
+        REPORT["LP"] = dict(centre=c.tolist(), elevation_deg=round(g["elevation"], 2), bore=f"Ø{2 * r_b:.0f} on the line of sight",
+                            bore_ellipse_on_top_mm=round(2 * g["r_ellipse"], 1), adapter_d=round(2 * r_a, 1), o_ring=pk[0], blank=True)
+        return
     flange = fuse([cyl(r_a, (c[0], c[1], lz1), "z", 8.0)] +
                   [cyl(LP_BOLT["lug_r"], (x, y, lz1), "z", 8.0) for x, y in lp_adapter_holes(c)])   # lugs for the M4 screws
     s_top = float(getattr(MS, "LP_GEOM", {}).get("s_top", 34.0))
@@ -558,22 +612,22 @@ def _lp(parts, add, h):
     for x, y in holes:
         body = body.cut(cyl(2.25, (x, y, lz1 - 1), "z", 10.0))
     add(f"LP adapter boss (6061; Ø{2 * r_a:.0f} flange with four screw lugs on the lid's face O-ring; Ø{2 * r_b:.0f} bore and window square to the line of "
-        f"sight; cover slide inside)", body, C["anod"], 7, (0, 0, 300), mat="al6061", bom="M7-16", tags=TAG)
+        f"sight; cover slide inside)", body, C["anod"], 7, (0, 0, 300), mat="al6061", bom="M7-16", tags=_T[0])
     pk = MP.pick_ring(2 * math.pi * r_g)
     add(f"LP adapter O-ring (FKM 75A {pk[0]}, in the lid's face groove)", tube(r_go - 0.3, r_g, (c[0], c[1], lz1 - F["depth"]), "z", F["depth"]),
-        C["black"], 7, (0, 0, 300), mat="fkm", bom="M0-07", tags=TAG)
+        C["black"], 7, (0, 0, 300), mat="fkm", bom="M0-07", tags=_T[0])
     h.GLANDS["lp_adapter"] = dict(kind="face", ring=pk[0], cs=F["cs"], depth=F["depth"], width=F["width"], groove_id=2 * r_g,
                                   groove_mat="al", T=60.0, closure="LP adapter boss (or blanking cap) on the lid")
     add("LP window (Ø25.4 x 3 mm UV fused silica, square to the line of sight)", _cyl_ax(12.7, p_w, a, 3.0), C["glass"], 7, (0, 0, 330),
-        mat="fused_silica", bom="M7-17", opacity=0.5, tags=TAG)
+        mat="fused_silica", bom="M7-17", opacity=0.5, tags=_T[0])
     add("LP window gasket and flat ring (FKM 75A sheet, 1.0 mm squeezed to 0.75)",
         comp([_tube_ax(12.6, 10.5, p_w - 0.75 * a, a, 0.75), _tube_ax(12.6, 10.5, p_w + 3.0 * a, a, 0.75)]), C["black"], 7, (0, 0, 330),
-        mat="fkm", bom="M0-06", tags=TAG)
+        mat="fkm", bom="M0-06", tags=_T[0])
     p_r = c + s_top * a
     add("LP window retaining ring (SM1-class threaded ring, bottoms on the boss)", _tube_ax(16.0, 10.5, p_r, a, 3.0), C["anod"], 7,
-        (0, 0, 335), mat="al6061", bom="M7-17", tags=TAG)
+        (0, 0, 335), mat="al6061", bom="M7-17", tags=_T[0])
     add("LP cover slide (Ø25 x 1 mm fused silica, in the boss under the window; consumable)", _cyl_ax(12.5, p_s + 0.3 * a, a, 1.0),
-        C["glass"], 7, (0, 0, 320), mat="fused_silica", bom="M7-18", opacity=0.5, tags=TAG)
+        C["glass"], 7, (0, 0, 320), mat="fused_silica", bom="M7-18", opacity=0.5, tags=_T[0])
     # the lid's bore on the line of sight and the adapter's tapped holes
     _cut(parts, "Chamber lid (6061-T6", [_cyl_ax(r_b, c + 30.0 * d, -d, 40.0), tube(r_go, r_g, (c[0], c[1], lz1 - F["depth"]), "z", F["depth"] + 0.01)]
          + [cyl(1.65, (x, y, lz1 - 8.0), "z", 8.1) for x, y in holes])
@@ -591,11 +645,11 @@ def _lp(parts, add, h):
     up2 = math.cos(th) * up + math.sin(th) * side
     cam = _local(box(-bh_ / 2, bh_ / 2, -bw_ / 2, bw_ / 2, 0.0, bl_), p_b, a, up2)
     add("LP camera filters (FBH850-10 + FESH1000 in an SM1 holder; envelope)", filt, C["black"], 7, (0, 0, 340), mat="misc", mass_kg=0.04,
-        bom="M7-14", tags=TAG)
+        bom="M7-14", tags=_T[0])
     add("LP camera lens (Kowa LM50JC10M, 50 mm C-mount; envelope Ø32 x 45)", lens, C["black"], 7, (0, 0, 350), mat="misc", mass_kg=0.2,
-        bom="M7-13", tags=TAG)
+        bom="M7-13", tags=_T[0])
     add(f"LP camera (monochrome IMX296 board in a {bw_:.0f} x {bh_:.0f} x {bl_:.0f} housing)", cam, C["motor"], 7, (0, 0, 360), mat="misc",
-        mass_kg=0.08, bom="M7-12", tags=TAG)
+        mass_kg=0.08, bom="M7-12", tags=_T[0])
     # optics-bridge cut-out: the camera's swept outline through the bridge slab, 4 mm all round, cut vertically
     zb0, zb1 = h.P["z_bridge0"], h.P["z_bridge1"]
     cam_all = fuse([lens, cam])
@@ -898,6 +952,24 @@ def apply(parts, add, h, module="M50"):
     _daq(parts, add, h)
     _cooling(parts, add, h, module)
     _bulkhead(parts, add, h, module)
+    return parts
+
+
+def ports(parts, add, h, module="M50"):
+    """The ports in the default model (2026-12-09): decisions.md item 16 cuts them when the frame is machined and buys step 0 with
+    it, and item 7 puts the layer camera's light outside, behind the BW window. The LW port with its window, clamp ring, cover
+    slide, clip and purge (tube, fitting, stop bracket, lever, needle valve), without the side camera; the BW port with its window
+    and clamp frame, and the layer light behind it; the LP bore, face O-ring groove and tapped holes in the lid, with the blanking
+    cap. Tagged "ports". monitoring=True draws apply() instead, which has all of these and the instruments."""
+    REPORT.clear()
+    _T[0] = TAG_PORTS
+    try:
+        _lw(parts, add, h, camera=False)
+        _bw(parts, add, h)
+        _bw_light(parts, add, h, white=True)
+        _lp(parts, add, h, blank=True)
+    finally:
+        _T[0] = TAG
     return parts
 
 
