@@ -1,4 +1,4 @@
-# What the machine costs with used parts, and with cheaper same-spec parts (recomputed 2026-12-05; totals again on 2026-12-06 and twice on 2026-12-09)
+# What the machine costs with used parts, and with cheaper same-spec parts (recomputed 2026-12-05; totals again on 2026-12-06 and three times on 2026-12-09)
 
 For [issue #260](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/260) and PR 266. Sterling asked what the
 machine costs if we buy used parts, and if we swap McMaster and similar catalogue parts for cheaper, not
@@ -6,21 +6,22 @@ lower-quality, equivalents from other sources. This note was first written on 20
 $39,440–112,978. On 2026-12-05 it was recomputed on today's 66-line BOM, after every used listing was read again
 (17:50 to 18:45 UTC; eBay through a lab Pi on the BYU network). On 2026-12-06 the totals were recomputed on the 67-line BOM that
 the powder recovery work left ([`powder-recovery.md`](powder-recovery.md)), and on 2026-12-09 on the 68-line BOM that Sterling's answers
-to [`decisions.md`](decisions.md) left, and again later that day after Sterling ruled out PRC-made lasers; no listing was read again on any of those days. Nothing was bought
+to [`decisions.md`](decisions.md) left, again later that day after Sterling ruled out PRC-made lasers, and once more on the 71-line BOM that the tensile-bar modules
+left (decision 4); no listing was read again on any of those days. Nothing was bought
 and no seller was contacted.
 
-**BOM total today (2026-12-09): $108,138 – $179,200** (after decision 3; [`bom.csv`](bom.csv), 70 lines, four of them options at qty 0 outside the total: T5 and, since 2026-12-09, P3, the robotic powder station, P4, the powder lot checks of [`powder-spec.md`](powder-spec.md) §8, which are the lab's, and T6, the closed-loop control hardware of [`monitoring/closed-loop.md`](monitoring/closed-loop.md) §3 (decision 14). **Sterling ruled out PRC-made lasers, new or used, on 2026-12-09** ([`decisions.md`](decisions.md) item 3), so L1's low end, a Raycus or MAX unit at $3,300, is now IPG's quote, $23,000, like its high end: +$19,700 at the low end. Earlier that day it was $88,438 – $179,200. It was $88,256 – $177,860 in 67 lines on 2026-12-06: Sterling's answers to [`decisions.md`](decisions.md) added $182 at the low end and $1,340 at the high end, all on lines with no used or cheaper option listed here: the layer light drawn as one white LED behind the back-wall window in place of a $513 bar (T4, −$263 / +$287), the in-chamber LED bar and its feedthrough gone (M6 −$20–60, E5 −$108 at the high end), the upper slot's throttling valve with face-seal ends (G4 +$150–450) the regenerated fastener list (FX +$11) and the machining hours re-run on today's model (X1 +$304–760). On 2026-12-05 it was $87,370 – $174,707 in 66 lines; the overflow bin on its cam shafts, two brush cartridges and the powder transfer kit added $886–3,153). The low end takes the cheapest
+**BOM total today (2026-12-09): $117,629 – $197,013** (after decision 4, the tensile-bar modules B3 and the M50C, built into the model and checked on 2026-12-09: +$9,490 at the low end and +$17,813 at the high end, on lines with no used or cheaper option listed here; [`README.md`](README.md) §6 lists each change. [`bom.csv`](bom.csv), 71 lines, four of them options at qty 0 outside the total: T5 and, since 2026-12-09, P3, the robotic powder station, P4, the powder lot checks of [`powder-spec.md`](powder-spec.md) §8, which are the lab's, and T6, the closed-loop control hardware of [`monitoring/closed-loop.md`](monitoring/closed-loop.md) §3 (decision 14). **Sterling ruled out PRC-made lasers, new or used, on 2026-12-09** ([`decisions.md`](decisions.md) item 3), so L1's low end, a Raycus or MAX unit at $3,300, is now IPG's quote, $23,000, like its high end: +$19,700 at the low end, for $108,138 – $179,200 in 70 lines. Earlier that day it was $88,438 – $179,200. It was $88,256 – $177,860 in 67 lines on 2026-12-06: Sterling's answers to [`decisions.md`](decisions.md) added $182 at the low end and $1,340 at the high end, all on lines with no used or cheaper option listed here: the layer light drawn as one white LED behind the back-wall window in place of a $513 bar (T4, −$263 / +$287), the in-chamber LED bar and its feedthrough gone (M6 −$20–60, E5 −$108 at the high end), the upper slot's throttling valve with face-seal ends (G4 +$150–450) the regenerated fastener list (FX +$11) and the machining hours re-run on today's model (X1 +$304–760). On 2026-12-05 it was $87,370 – $174,707 in 66 lines; the overflow bin on its cam shafts, two brush cartridges and the powder transfer kit added $886–3,153). The low end takes the cheapest
 listed option on every line and the high end the premium one. [`cost/cost_scenarios.py`](cost/cost_scenarios.py)
 recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/used-options.csv) (39 listings) and
 [`cost/cheaper-equivalents.csv`](cost/cheaper-equivalents.csv) (128 rows).
 
 ## Short answer
 
-- **At the design's spec, the machine is $125.7k all new and $82.2k–87.8k with used majors.** The difference, $38–44k,
+- **At the design's spec, the machine is $135.2k all new and $91.6k–97.3k with used majors.** The difference, $38–44k,
   is almost all the CW optics chain (laser, collimator, scan head, lens, scan card): $42.3k new and $5.8k–11.5k used.
-  With cheaper catalog parts as well it is $78.9k–84.5k.
-- **Across the BOM's whole range, used parts take $108,138–179,200 to $79,712–135,055.** Cheaper same-spec catalog
-  parts take it to $104,639–173,645. Both together: **$76,414–129,701**. Only the all-new and cheaper-parts low ends
+  With cheaper catalog parts as well it is $88.3k–94.0k.
+- **Across the BOM's whole range, used parts take $117,629–197,013 to $89,202–152,868.** Cheaper same-spec catalog
+  parts take it to $114,130–191,459. Both together: **$85,904–147,515**. Only the all-new and cheaper-parts low ends
   moved when the PRC laser left L1 (decision 3): the used scenarios already took the used IPG there.
 - **All 13 used picks are still listed after 16 days.** Seven of the 63 listings changed price, all of them down, three
   of them picks: the dry scroll pump ($1,149.99 to $1,000), a lens ($599.99 to $539.99) and a dew-point transmitter
@@ -30,9 +31,9 @@ recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/use
   with 30-day returns and the seller paying return shipping, against IPG's ~$23k quote and 10–12 weeks.
 - **Two things to settle before buying the used chain as picked** (§1.3): both used lenses are f = 254 mm and the model
   now draws f = 160 mm; and the scan card has to match the scan head's interface (SL2-100 or XY2-100).
-- **The used saving at the high end barely moved while the BOM grew by $65k:** $41.1k on 11-20, $44.1k today. The lines
-  added since (electrical, machining, zero-point clamps, the tray dock, the monitoring hardware) have no used option
-  here. At the low end it is $28.4k: it grew from $2.8k on 11-20 to $8.7k, because the BOM's low end named at-spec
+- **The used saving at the high end barely moved while the BOM's high end grew by $84k:** $41.1k on 11-20, $44.1k today. The lines
+  added since (electrical, machining, zero-point clamps, the tray dock, the monitoring hardware, the tensile-bar
+  modules) have no used option here. At the low end it is $28.4k: it grew from $2.8k on 11-20 to $8.7k, because the BOM's low end named at-spec
   parts on four lines that have used listings (pump, dew point, power sensor, lens), and by $19.7k more when the PRC
   laser left L1's low end on 2026-12-09.
 - **Cheaper same-spec catalogue parts save $3.5k at the low end and $5.6k at the high end,** down from $5.3k and
@@ -42,10 +43,10 @@ recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/use
 
 | Scenario | Low (USD) | High (USD) | vs baseline low | vs baseline high |
 |---|---:|---:|---:|---:|
-| Baseline, all new (bom.csv) | 108,138 | 179,200 | +0 | +0 |
-| Used majors | 79,712 | 135,055 | -28,427 | -44,145 |
-| Cheaper same-spec equivalents | 104,639 | 173,645 | -3,499 | -5,555 |
-| Both (used majors + cheaper equivalents) | 76,414 | 129,701 | -31,725 | -49,499 |
+| Baseline, all new (bom.csv) | 117,629 | 197,013 | +0 | +0 |
+| Used majors | 89,202 | 152,868 | -28,427 | -44,145 |
+| Cheaper same-spec equivalents | 114,130 | 191,459 | -3,499 | -5,555 |
+| Both (used majors + cheaper equivalents) | 85,904 | 147,515 | -31,725 | -49,499 |
 
 How the script combines them: each row of the two CSVs names the BOM component it replaces and what that component
 adds to the line's low and high totals. For each component and each end, the scenario takes the cheaper of the BOM's
@@ -54,10 +55,10 @@ the $60 open-source scan controller). The like-for-like comparison is the at-spe
 
 | Build (CW chain at spec, cheapest listed option on every other line) | CW chain (USD) | Machine total (USD) |
 |---|---:|---:|
-| All new (IPG quote, SCANLAB placeholders) | 42,321 | 125,659 |
-| All new chain + cheaper equivalents elsewhere | 42,321 | 122,160 |
-| Used CW chain + other used majors | 5,830–11,495 | 82,153–87,819 |
-| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 78,855–84,521 |
+| All new (IPG quote, SCANLAB placeholders) | 42,321 | 135,150 |
+| All new chain + cheaper equivalents elsewhere | 42,321 | 131,651 |
+| Used CW chain + other used majors | 5,830–11,495 | 91,644–97,309 |
+| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 88,346–94,011 |
 
 | CW chain line | New at spec (as drawn) | Used low pick | Used high pick |
 |---|---:|---:|---:|

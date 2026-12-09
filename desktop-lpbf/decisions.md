@@ -16,20 +16,22 @@ point: the lab builds its own machines), and item 14 reversed: the machine is to
 sensors are in. **Only item 20 stays open.** Items 9, 10 and 11 and the design half of 16 were decided earlier (2026-12-05
 and 06). [Decided on 2026-12-09](#decided-on-2026-12-09) says what each decision unblocks and what was drawn for it.
 
-**BOM total: $108,138 – $179,200** (70 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
-the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $125.7k all new, $82.2k–87.8k with the
-laser chain and the other large items bought used, and $78.9k–84.5k with cheaper same-spec catalog parts as well
+**BOM total: $117,629 – $197,013** (71 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
+the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $135.2k all new, $91.6k–97.3k with the
+laser chain and the other large items bought used, and $88.3k–94.0k with cheaper same-spec catalog parts as well
 ([`cost-scenarios.md`](cost-scenarios.md), on listings re-read on 2026-12-05). The 2026-12-09 changes added $182 at the low end and $1,340 at
 the high end (it was $88,256 – $177,860); [What the 2026-12-09 changes moved](#what-the-2026-12-09-changes-moved) says where.
 Decision 3 then added $19,700 at the low end: with no PRC-made laser, both ends of L1 are IPG's quote. The used and at-spec
-figures do not move, since none of them took the PRC unit.
+figures do not move, since none of them took the PRC unit. **Decision 4's tensile-bar modules then added about $9,500 at the low
+end and $18,000 at the high end** (it was $108,138 – $179,200; [what they moved](#what-the-tensile-bar-modules-moved-2026-12-09)),
+all on lines with no used or cheaper option, so every scenario moves by the same amounts.
 
 | # | Decision | Waits on it | Decision, or pick if open |
 |---|---|---|---|
 | 1 | Which machine is built first: the fast track (PR 294) or this one | every order and the shop's time | **decided 2026-12-09:** the fast track's FT-1, with the used laser chain |
 | 2 | New or used laser | the schedule (12–15 weeks new, about 1 week used) and about $20k | **decided 2026-12-09:** the used IPG, tested inside its return window, for FT-1; a new single-mode laser budgeted later for this machine (L1, IPG's quote) |
 | 3 | Is a PRC laser acceptable on the funds? And a used one? | items 1 and 2 | **decided 2026-12-09:** used purchases are fine; no PRC-made laser (Raycus, MAX or others), new or used. Taken out of the BOM's options |
-| 4 | Which plate size do the coupons need: Ø25, Ø50 or Ø75? | which build module is machined first, and whether tensile bars are in scope at all | **decided 2026-12-09:** Ø50 first; the tensile specimen to be settled with whoever tests |
+| 4 | Which plate size do the coupons need: Ø25, Ø50 or Ø75? | which build module is machined first, and whether tensile bars are in scope at all | **settled 2026-12-09:** the sub-size E8/E8M flat bar, three a build, flat (B3, a 112 × 51 mm module) and upright (C: the M50 with a 110 mm stroke, the M50C); the small plates (S25, M50, L75) kept for small batches and density cubes; Ø50 first among the round ones. Drawn in the model ([below](#what-the-tensile-bar-modules-moved-2026-12-09)) |
 | 5 | Who are the LSO and EHS contacts? | the laser registration, the dust hazard analysis, every purchase of a laser | **decided 2026-12-09:** EHS has approved the aluminum work. The laser safety office is BYU Risk Management and Safety's Academic and Laboratory Safety; its public route goes into PR 294's `day0/` request. Nobody contacted |
 | 6 | Which week is go/no-go? | whether to finish a build or buy a commercial unit | **decided 2026-12-09: none.** The lab builds its own machines; the commercial-unit fallback is out of README §5 |
 | 7 | The layer camera's light outside the chamber, behind a new back-wall window | a port in the frame, so before the frame is machined | **decided 2026-12-09: yes.** Drawn in the default model; the LED bar is out of the chamber |
@@ -60,7 +62,7 @@ since this run; [§ What the 2026-12-09 changes moved](#what-the-2026-12-09-chan
 | 1 | FT-1 (PR 294) is built first, with the used laser chain | PR 294's orders and its shop hours come first; README §5's phases 0 and 1 become FT-0 and FT-1, and the engraver route drops out (item 22). This machine's long-lead work keeps moving: its plates and sheet parts can go out to vendors meanwhile ([`outsourcing.md`](outsourcing.md)) | – (item 6: no go/no-go point) |
 | 2 | The used IPG, tested inside its return window, for FT-1; a new single-mode laser budgeted later for this machine | the returnable YLR-400-SM listing ([`cost-scenarios.md`](cost-scenarios.md) §1) and its acceptance test: fire into a dump at 10–100 % on a power meter, read the status registers, inspect the fiber end, and ask IPG about back-reflection protection and stand-alone use, all inside 30 days. If it fails, return it and order from IPG. Item 3 allows used purchases, so nothing else waits. This machine's L1 stays IPG's new-laser quote, $23,000 | read the unit's country of manufacture off its label before paying (item 3); check its analog power input and gate response, which closed-loop control needs ([`monitoring/closed-loop.md`](monitoring/closed-loop.md)) |
 | 3 | Used purchases are fine; no PRC-made laser, new or used | the used laser chain for FT-1 (item 2), on the funds. **In the BOM:** L1's low end, a Raycus or MAX unit at $3,300, is gone, so both ends are IPG's quote (+$19,700 at the low end, $108,138 – $179,200); the engraver scenario, whose Gztech source is PRC-made, is no longer printed ([`cost-scenarios.md`](cost-scenarios.md)); the funding-office draft is reduced to the used purchase's mechanics ([`drafts/purchasing-used-laser.md`](drafts/purchasing-used-laser.md), optional) | the rule as given covers lasers. PRC-made galvos and cards are still listed as options (L5's low end is a Sino-Galvo head; C1 lists a JCZ card): say if the rule extends to them |
-| 4 | Ø50 first | the M50 module's parts first (cylinder, honed Ø50.8 bore, rod, heater stack) and its honing quote; the M reservoir; S25 and L75 later | which tensile specimen (if any), settled with whoever tests, before the module is machined |
+| 4 | Ø50 first; then (Sterling on PR 339) the sub-size E8 flat bar, three a build, flat and upright, with the small plates kept | the M50 module's parts first (cylinder, honed Ø50.8 bore, rod, heater stack) and its honing quote; the M reservoir; S25 and L75 later; and, since the tensile-bar decisions, B3 and the M50C: the 119 × 100 floor port and its insert, the Ø100 window and slide, the KR2602A-0160 and the frame 140 mm taller. **Drawn** (PR 266, 2026-12-09) | a B3 campaign unbolts the two zero-point clamps (B3 goes in and out by hand); the M50C's side reservoir with an auger (BOM R2, not designed); a quote for the Ø100 slides (BOM A2) |
 | 5 | EHS has approved the aluminum work; the laser safety office found | EHS: the dust steps can go ahead under that approval; who gave it is not recorded here. The laser safety office: BYU's Laser Safety program is run by Risk Management and Safety (RMS), and its program page asks for a BYU sign-in. RMS's public [Who should I contact?](https://risk.byu.edu/training-matrix/who-should-i-contact) page lists the program manager for laser, radiation and laboratory safety in its Academic and Laboratory Safety office; RMS's public route is its [contact page](https://risk.byu.edu/about/contact-us), its main line (801-422-4468) and risk_mgmt@byu.edu (read 2026-12-09 from BYU's network). That goes into PR 294's `day0/` laser request ([`drafts/pr294-changes.md`](drafts/pr294-changes.md)) | someone with a BYU account sends PR 294's day-0 requests; check that EHS's approval covers the powder station's steps (item 17) and the dust hazard analysis ([`safety.md`](safety.md)) |
 | 6 | No go/no-go point | README §5 rewritten as FT-0, FT-1 and this machine's phases, with no commercial unit as a fallback; the AO Metal and Xact units stay only as cost comparisons | – |
 | 7 | The layer light outside, behind the back-wall (BW) window | the BW port in the frame's 4th-axis setup; the LED bar and its feedthrough come out of the chamber, so BOM E5's FA11643 feedthrough and M6's bar are not bought. **Drawn** | the LED, its diffuser and its driver, not chosen yet ([`monitoring-bom.csv`](monitoring-bom.csv) M3-02 prices them as an estimate; the heat sink, clamp and bracket are drawn) |
@@ -203,6 +205,105 @@ model). With the monitoring instruments on it has 372 (was 365). What was added:
 
 **Item 17's station, checked** (`analysis/robot/station_reach.py`, [report](analysis/out/robot/station_reach.md)): the UR3e reaches all 26 grasps of steps 4–15 in a first layout of the glovebox, with its links and gripper at least 5 mm from everything and every joint under 80 % of its torque maximum, nine of them with the grasp turned the way the part allows. The layout before it (the hopper under the grate, one reservoir nest) passed 16 of 25, which is why F3 is now a grate over a transfer cup and F7 has two nests. The heaviest load is the overflow bin coming off the tray, at 45 % of the elbow's maximum; the closest call is the bin held upside down over the drying pan, 7.1 mm. These are poses, not paths: the motions between them, the held parts against the fixtures and the UR12e at the antechamber are not checked yet ([`modules.md`](modules.md) §3.1).
 
+### What the tensile-bar modules moved (2026-12-09)
+
+Item 4, settled: Sterling's answers on [PR 339](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/339) ("B and C
+both now", "Yes, year one", "Three bars on both"; [`tensile-bars.md`](tensile-bars.md) §5.3 and §10) are drawn into the
+default model and checked in [`machining.md`](machining.md)'s order.
+
+**The model** (`cad/lpbf_low.py`, `cad/modules_low.py`, `cad/module_params.py`). On M50 it has 327 parts (322 before);
+with B3 and the L reservoir 318, with the M50C 327, with L75 327 and with S25 326. What changed:
+
+- **B3, three flat bars:** a 112 × 51 mm plate (three 104 × 13 mm blanks a build) in a 112.52 × 51.4 mm wire-EDM bore, a
+  316L body 132.5 × 71.4 mm under the floor with its own plug and flange in the floor's port, six 50 W heaters and a 20 mm
+  stroke. Four M4 screws from below hold it. It takes the L reservoir, with a 70 mm outlet insert, and its own 80 × 37 mm
+  field-stop slot.
+- **One floor port for every module:** 119 × 100 mm with R12 corners, and a 6 mm rebate (135 × 129 mm, R20) under it. The
+  round modules' Ø96 H7 bore and its 2-238 seat moved into a 6061 port insert, which fills the port for S25, M50, the M50C
+  and L75 and comes out for B3. Either one seals on the rebate's ceiling with the floor's 3.53 mm FKM cord.
+- **The lid stack:** a Ø88 lid bore under Edmund's Ø100 × 5 mm NIR II window (#29-606), a Ø100 cover slide (#29-621) in a
+  drawer whose back is a half circle, and the gas knife moved out to y −52..−46. The two front lid screws at x ±42 are gone
+  (the drawer's slot is there now).
+- **C, three upright bars:** the M50C, an M50 with a 110 mm stroke, on THK's KR2602A-0160 (250 mm rail). Every module now
+  uses one 161 mm rod (was 91), so one Z travel serves them all, and the frame, with the robot cell's tray and table, stands
+  140 mm taller: 719.6 mm from the tray to the highest part (580 before).
+- **The swaps:** S25, M50 and L75 still swap in, each with its own field stop and reservoir. Their smallest loads are S25
+  26 g, M50 70 g, L75 138 g, B3 187 g and the M50C about 520 g (517 g dosed for a 107 mm build: the M reservoir five times
+  over, or the side reservoir with an auger that BOM line R2 budgets and nobody has designed).
+- **A second module-present sensor,** for B3 (H-14 in [`electrical-io.csv`](electrical-io.csv)).
+
+**What the checks changed.** Nine things moved after the first drawing, each because a check found it:
+
+| What | First drawn | Now | Found by |
+|---|---|---|---|
+| The window flange | Ø132 | a Ø107 core with six screw lugs out to r 64; the LP port 4 mm further out on the same bearing | exact interference: the flange ran into the layer camera's adapter, the LP port's cap and the reservoir's load cell |
+| The floor port and its rebate | 124 × 100, rebate x ±70 | 119 × 100, rebate x ±67.5 (B3's plug keeps a 3.1 mm wall); the bin's left bracket legs 7 mm wide; one Z-flange screw 4 mm back | exact interference: the rebate cut into the inserts for the bin's left brackets and that screw |
+| The O2 sample line | behind the outlet hose | in front of the hose's drop | exact interference: the 140 mm rise carried the hose through it |
+| B3's bore along x | 112.4 (the study's) | 112.52 | `thermal_bar.py`, a new 3D model: hot, the plate's ends closed the 0.20 mm cold gap to −6 µm; now they keep 54 µm at build start and 72 µm at build end |
+| B3's way in and out | the round modules' path, by the robot | by hand, between campaigns, with both zero-point clamps unbolted; the front edges of the Z stage's mounting flange (y 60 → 65.5, behind the rebate) and its bracket (3.5 mm) moved back, with the flange's two front screws 2 mm back; B3's own path, 1 mm to +x and up to z −23 | `interference.py`'s module sweep: the clamps' plates, the Z bracket and the outlet plenum's KF-25 flange stood in B3's way, and B3 has no zero-point arms |
+| The floor plate's CAM | the port's rebate never cut | the rebate milled from below in setup B, before the drills (5.8 min with T9) | CAMotics: 33.6 cm³ left in the rebate, and six drill rapids running 3 mm through it |
+| The robot's module swap | the floor plate the only fixture of the 40 mm drop | the port insert too, tessellated as fine | the robot jobs: 6 frames of contact at the spigot's 0.1 mm fit, now in the insert |
+| The powered door's robot job | one place for the arm | five tried | the robot jobs: after the rise, the wrist camera ran into the latch actuators in 15 frames from the MiR at x 0; the job now tries five MiR positions and passes from x 450, 30.8 mm clear |
+| B3's plate | out by the robot's plate fingers (tensile-bars.md §10.3: "across its 51 mm") | out by hand, as B3's module goes in and out | the robot jobs: the fingers close along x, across the plate's 112 mm, past the 2F-85's 85 mm stroke, and a plate in a rectangular bore can't take the bayonet's twist; the drawbar job failed in all five MiR positions |
+
+**The checks, in `machining.md`'s order.**
+
+- **Exact interference** (`analysis/interference.py`), 6 static states and 12 sweeps each, on the final model: 0
+  interferences on M50 (327 parts), B3 with the L reservoir (318), the M50C (327), L75 (327) and S25 (326), and with
+  the monitoring hardware on M50 (377) and B3 (365). The first run, on the first drawing, found 14 clashes in
+  every state on M50 (the window flange and the port's rebate, in the table above); the first B3 runs found B3's way out
+  blocked.
+- **The gas** (`analysis/tensile/b3_full_machine_cfd.py`, [`b3_full_machine_cfd.md`](analysis/out/tensile/b3_full_machine_cfd.md)):
+  B3 under the new lid stack, on both meshes, and the 140 mm inlet slot. B3's plug, the round modules' port insert and every
+  plate are flush with the floor, so the module adds no walls to the gas volume; what changed is the lid stack, 106 to 127 mm
+  above the powder. With the upper slot where the model draws it (z 110–114, two ribs; the earlier B3 runs had it at z 114–118 as one window), on the fine mesh the three blanks average 2.90 m/s, the slowest point 2.52, all three blanks at 2.5 m/s or more and the plate at 97.4 %, for 608 Pa: nothing at B3 moved beyond each run's scatter. A 140 mm inlet slot (233 + 47 L/min) doesn't raise B3's slowest point, since its jet's fast edges fall outside the blanks' ends, so the slot stays 120 mm. On the default case (M50, 115 L/min) the Ø88 lid stack leaves the bed, its shear and the pressure drop where they were, but the gas under the slide runs about a third faster and about 1.6–1.9 times as many particles reach the slide's recess (150 µm spatter 15.7–16.7 % against 10.2–10.3 %; [`default_scatter_lid88.md`](analysis/out/cfd/default_scatter_lid88.md)), whose opening is 2.4 times the area.
+- **Thermal** (`analysis/thermal_module.py`, 52 steady cases and 9 transients, [`thermal.md`](analysis/out/thermal/thermal.md);
+  [`deep_end.md`](analysis/out/thermal/deep_end.md)):
+  - S25, M50 and L75 on the 161 mm rod: heater power moves by at most 0.05 W. The Z coupling's magnet sits 70 mm further under
+    the gland plate and runs 9–23 K cooler (M50 at build end 59 → 35 °C), so the washer or SH-grade magnet `thermal.md` asked
+    for in the powder-filled M50 case is no longer needed (74 → 40 °C).
+  - The M50C is an M50 at build start (72.9 W). At its deep end (the plate at z −110) it needs 33 W, so the start stays the
+    heater's worst case; the bore seal reaches 131 °C and the rod glands 126 °C (72 K and 23 K of margin), the magnet 37 °C.
+    From the deep end it takes 66 min to cool to the door interlock's 50 °C (M50: 29 min). With the laser's heat the deep end
+    is the hot case: a dense layout needs each layer's dwell stretched about 2.5 times, or a fan or jacket on the module.
+  - **B3** (`analysis/thermal_bar.py`, new: a 3D CalculiX quarter model on two meshes, [`b3_3d.md`](analysis/out/thermal/b3_3d.md)):
+    131 W at build start and 134 W at build end (six 50 W cartridges are 2.25 times that); the plate's top within 2.2 K at
+    its ends and 3.0 K at its corners at build start (4.1 and 5.4 K at build end), 2.7 and 4.1 K under the three blanks; the
+    bore seal 90 °C, the port O-ring 59 °C, the rod glands 86 °C and the magnet 32 °C at worst. On the study's 112.4 mm bore
+    the hot plate's ends closed the 0.20 mm cold gap to −6 µm; on 112.52 they keep 54 µm (72 µm at build end) and the
+    sides 106 µm.
+  - The overflow bin (`analysis/mech/overflow_bin.py`): one L reservoir's worth of B3 fills 42 % of it; the M50C fills it as
+    the M50 does.
+- **Robot jobs** (`analysis/robot/ops.py`, the UR12e on the MiR250): all 27 jobs pass ([`ops_tensile_2026_12_09.md`](analysis/out/robot/ops_tensile_2026_12_09.md), each against the run before): M50's 14, the plate, module and bin jobs on S25, L75 and the M50C, and the bin on B3. The tray stays on the VLM's table, so the chamber is 140 mm higher above the MiR: the bin's elbow torque is 57.8 % of its limit (was 50.5 %), the blade cartridge's tightest pair is now the wrist camera and the VLM's header (2.8 mm), and the module job's is the floor plate (2.8 mm; it was the Z flange at 0.5, before the flange moved back). Two jobs needed changes, and B3's plate isn't a robot job (the table above).
+- **Assembly planner** (chapters C and F, the robots' build): re-running on this model (about 75 min); this line gives its result once it ends.
+- **Machining** ([`machining.md`](machining.md)): 76 machined parts (74); 370.0 h with the 4th axis (was 359.1) and 389.4 h on 3-axis (377.3); 185 / 92 setups (180 / 89). CAMotics on the re-posted floor and frame: 0 rapids through stock in all 8 setups, nothing gouged or left deeper than 1 mm; the holder check: 0 collisions. New: the port insert (4.2 h, B1's) and the zero-point valve's bracket (3.5 h, B4's). The recoater motor bracket, drawn as a block, grew with the rise (+0.7 h). X1 is 187.0 h (185.3).
+- **Drawings** ([`drawings/`](drawings/README.md)): 180 part sheets (165), with no failures and no invalid solids: B3's 13 and the M50C's 4 are new, and so are the port insert, the valve bracket and the new lid stack's flange, ring and LP cap. The six assembly sheets carry 526 balloons (516), and `drawing-set.pdf` has 186 pages.
+- **BOM:** $117,629 – $197,013 in 71 lines: about +$9,500 at the low end and +$18,000 at the high end, every added amount an estimate except the window's ([`README.md`](README.md) §6 lists each line). The large ones: A2 +$3,600–4,500 for six Ø100 slides, B1 +$2,500–7,000 for B3, the port insert and the M50C, R2 +$1,000–2,500 (new: the M50C's side reservoir, not designed), H1 +$1,000–1,500 for B3's heater stack, S9 +$500–1,000 for the guard 140 mm taller, and L7 +$610 for the Ø100 window. The completeness audit maps every new part to a line once two lines' text named them (the window's 2-043 and 2-044 rings in `seal-parts.csv`, the port screws in B2): 323 parts (318), 2 missing, the same two as before. `bom_reconcile.py` agrees everywhere.
+- **Mass on the tray** (`analysis/mass_budget.py`, [`mass.md`](analysis/out/mass.md); the transit alone in
+  `analysis/tray/transit_check.py`, [`transit.md`](analysis/out/tray/transit.md)): 299.2 kg on the tray (was 291.5) of its
+  490. The process module is 103.2 kg (was 95.5), and the rise lifted its center of mass from 273 to 369 mm over the tray,
+  so standing alone it tips at 0.50 g (was 0.68). In the transit check's assumed pulses on rubber feet it slides 1.13 mm at
+  6 m/s² sideways (was 0.93) and 1.56 mm in the worst case (was 1.31), rocks as it did before, and ends level. The tallest
+  part, the laser guard's top panel, is 719.6 mm over the tray (was 580): inside Kardex's published 727.5 mm, over the
+  Modula bay's 695 mm.
+
+**What stays open.**
+
+- **B3's plate by the robot.** It needs fingers that grip it across its 51 mm. Until then a person takes each B3 plate
+  out, so a B3 build ends with someone at the machine.
+- **The M50C's powder.** The side reservoir with an auger (BOM R2, $1,000–2,500) is not designed. Until it is, a
+  full-height build refills the M reservoir about five times, and each refill opens the chamber.
+- **The Ø100 cover slides.** They need a quote: the $600–750 each is from Edmund's UK prices. They also need a changing
+  interval, now that about 1.6–1.9 times as much spatter and condensate reaches the recess. The adapter ring that holds
+  the round modules' Ø50 slides in the Ø100 drawer is not drawn.
+- **The VLM.** At 719.6 mm over the tray the machine fits Kardex's published 727.5 mm, not the Modula bay's 695 mm.
+- **The M50C's deep end.** Under laser heat it is the hot case, so a dense layout needs each layer's dwell stretched
+  about 2.5 times, or a fan or jacket on the module.
+- **A B3 campaign's procedure is not written:** unbolting the two zero-point clamps, B3 in by hand, and back.
+- **Not re-run on this model** (outside this round's list): the lid's and the chamber's FEA (the lid's bore is Ø88 and it
+  has two screws fewer), the hand operations (`run_ops.py`), MuJoCo, `beam_path.py` and `thermal_lens.py` (still on the old
+  window), and the build animation.
+
 ## 1. Which machine is built first
 
 **The choice.** [PR 294](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/294) designs a second, smaller machine
@@ -212,7 +313,7 @@ safety reviews.
 | | Fast track, FT-1 (PR 294) | This machine (PR 266) |
 |---|---|---|
 | What it is | a purge box: used IPG 400 W laser, used hurrySCAN 25, RTC4, f = 254 mm lens, two stock stages, one Ø40 mm heated plate | three build modules on a VLM tray, pumped and purged, robot-served, with the monitoring ports |
-| Cost | $30.6k–49.8k with its monitoring set | $108.1k–179.2k all new across the BOM's range (since item 3; $88.4k–179.2k before); at spec, $125.7k all new and $82.2k–87.8k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
+| Cost | $30.6k–49.8k with its monitoring set | $117.6k–197.0k all new across the BOM's range (since item 4's tensile-bar modules; $108.1k–179.2k after item 3, $88.4k–179.2k before); at spec, $135.2k all new and $91.6k–97.3k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
 | First result | first coupons 3.5 to 11 weeks after the orders, set by how the shop is staffed | assembled at 10–11.5 weeks with the laser chain used and the parts split between BYU's shop and vendors; 13–16 weeks with a new laser; commissioning follows |
 | Shop hours | 81–166 | 331 |
 | Oxygen | 100–1,000 ppm (flow purge, no vacuum) | about 1–2 ppm in theory, a few to tens of ppm at the sensor |
@@ -278,6 +379,26 @@ power through its analog input, so check that this unit has one and how fast it 
      Density cubes, hardness and miniature bars are what these plates give. Whether a small round specimen machined from a blank
      laid across a Ø50 or Ø75 plate is acceptable is a question for whoever does the testing, and it should be asked before a
      module is machined.
+
+   **Settled on 2026-12-09** (Sterling on [PR 339](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/339): "B and C
+   both now", "Yes, year one", "Three bars on both"; [`tensile-bars.md`](tensile-bars.md) §5.3 and §10). The specimen is E8/E8M's
+   sub-size flat bar, three a build, flat and upright, and the small plates stay for small atomization batches and density cubes.
+   This run drew it into the model (PR 266):
+   - **B3, three flat bars:** a 112 × 51 mm module that fills a 119 × 100 mm floor port with its own plug and flange. The round
+     modules seal in a 6061 insert in the same port. The lid stack opens to Ø88 under Edmund's Ø100 × 5 mm window (#29-606) and a
+     Ø100 cover slide, and B3 takes the L reservoir with a 70 mm outlet insert and its own 80 × 37 mm field-stop slot.
+   - **C, three upright bars:** the M50C, an M50 with a 110 mm stroke, on THK's KR2602A-0160. One 161 mm rod serves every
+     module, and the frame stands 140 mm taller (719.6 mm over the tray, inside Kardex's published 727.5 mm and over the Modula
+     bay's 695 mm).
+   - **The swaps:** S25, M50 and L75 still swap in, each with its own field stop and reservoir. Their smallest loads are S25
+     26 g, M50 70 g, L75 138 g, B3 187 g and the M50C about 520 g (517 g dosed for a 107 mm build: the M reservoir five times
+     over, or a side reservoir, BOM R2).
+   - **B3's way in and out:** by hand, between campaigns. B3 has no zero-point arms (four M4 screws from below hold it), and
+     its 132.5 mm body can't drop past the zero-point clamps' plates, so for a B3 campaign a person unbolts the two clamps
+     (two posts each, and the release-air tube at its push-in elbow). The Z flange's and bracket's front edges moved back
+     behind the port's rebate, and B3's path runs 1 mm to +x of the round modules', clear of the outlet's KF-25 flange.
+     With those, `interference.py`'s module sweep is clear for B3. See
+     [What the tensile-bar modules moved](#what-the-tensile-bar-modules-moved-2026-12-09).
 5. **Who are the LSO and EHS contacts?** Needed for the laser registration and the NFPA 484 dust hazard analysis, and before
    any laser is bought. PR 294's `day0/` folder has the requests drafted; they need a BYU account and a person to send them.
    The export-control office is a third contact (item 14).

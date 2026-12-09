@@ -1,23 +1,23 @@
 {
  "bom": "/home/runner/work/digital-alloy-lab/digital-alloy-lab/desktop-lpbf/bom.csv",
- "parts": 368,
+ "parts": 373,
  "by_status": {
-  "real part priced": 166,
-  "real part unpriced": 5,
-  "generic": 71,
-  "custom": 115,
+  "real part priced": 165,
+  "real part unpriced": 6,
+  "generic": 74,
+  "custom": 117,
   "missing from BOM": 2,
   "inconsistent": 8,
   "excluded": 1
  },
  "by_kind": {
-  "custom (machined)": 107,
-  "bought": 195,
+  "custom (machined)": 109,
+  "bought": 197,
   "custom (sheet)": 13,
   "excluded": 1,
-  "fastener": 52
+  "fastener": 53
  },
- "bom_lines": 68,
+ "bom_lines": 71,
  "bom_lines_without_model_part": [
   "L2",
   "C1",
@@ -33,10 +33,13 @@
   "P1",
   "P2",
   "P3",
+  "P4",
   "T1",
   "T3",
+  "T6",
   "H2",
   "H3",
+  "R2",
   "E2",
   "E4",
   "E5",
@@ -52,8 +55,8 @@
   "RA7"
  ],
  "bom_total_usd": [
-  88438,
-  179200
+  117629,
+  197013
  ],
  "extra": [
   "desktop-lpbf/electrical-bom.csv",

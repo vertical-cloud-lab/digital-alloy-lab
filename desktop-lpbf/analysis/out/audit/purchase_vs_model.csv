@@ -49,20 +49,21 @@ bom.csv line,bom.csv,T3,,Calibration tools,0,T3,
 bom.csv line,bom.csv,T4,,"In-situ monitoring, steps 0-6 (monitoring.md §9)",23,T4,
 bom.csv line,bom.csv,T5,,"In-situ monitoring, steps 7-8 (option, not in the total)",0,T5,
 bom.csv line,bom.csv,T6,,"Closed-loop control hardware (option, not in the total)",0,T6,
-bom.csv line,bom.csv,H1,,"Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring",6,H1,
+bom.csv line,bom.csv,H1,,"Heater stacks for four build modules (S25, M50, L75, B3; the M50C takes the M50's), rod-end feedthroughs and t",6,H1,
 bom.csv line,bom.csv,H2,,"Heater power, switching, independent limit and the plate < 50 C channel",0,H2,
 bom.csv line,bom.csv,H3,,Module cooling fan under the floor,0,H3,
-bom.csv line,bom.csv,B1,,"Three build modules (Ø25 / Ø50 / Ø75): cylinders, spigot-flanges, pistons, plates, hollow rods",7,B1,
+bom.csv line,bom.csv,B1,,"Five build modules: S25, M50, L75 (Ø25 / Ø50 / Ø75, 40 mm stroke), M50C (Ø50, 110 mm stroke) and B3 (112 x 51 ",8,B1,
 bom.csv line,bom.csv,B2,,"Module seals, clamping and Z coupling",5,B2,
 bom.csv line,bom.csv,B3,,Zero-point module clamps (round 6),5,B3,
-bom.csv line,bom.csv,B4,,Zero-point release air (round 6),3,B4,
+bom.csv line,bom.csv,B4,,Zero-point release air (round 6),4,B4,
 bom.csv line,bom.csv,R1,,Reservoirs S / M / L (38 / 97 / 233 cm3) with shutters,6,R1,
-bom.csv line,bom.csv,A1,,"Step-confirm sensors, reservoir ID and weighing",8,A1,
+bom.csv line,bom.csv,R2,,"Side reservoir with an auger, about 500 cm3, on the reserved KF-16 side port (the M50C's full-height builds)",0,R2,
+bom.csv line,bom.csv,A1,,"Step-confirm sensors, reservoir ID and weighing",9,A1,
 bom.csv line,bom.csv,A2,,Cleaning and consumables,7,A2,
 bom.csv line,bom.csv,A3,,"Pneumatic door drive and latch actuators, valves and air prep; robot handles and tags",11,A3,
 bom.csv line,bom.csv,D1,,Tray dock (tray half) and umbilicals,6,D1,
 bom.csv line,bom.csv,D2,,"UPS (2U, in the rack)",1,D2,
-bom.csv line,bom.csv,FX,,"Screws, helical inserts, dowels, set screws, retainers and disc springs",49,FX,
+bom.csv line,bom.csv,FX,,"Screws, helical inserts, dowels, set screws, retainers and disc springs",51,FX,
 bom.csv line,bom.csv,E1,,"Power box PB1: main disconnect, branch protection, contactors",4,E1,
 bom.csv line,bom.csv,E2,,Ethernet switch,0,E2,
 bom.csv line,bom.csv,E3,,Axis home sensors and chamber-at-ambient switch,6,E3,
@@ -112,13 +113,14 @@ purchase row,mcmaster-parts.csv,C6,7812K14,"Powder-Coated Steel Watertight Enclo
 purchase row,mcmaster-parts.csv,C6,7812K54,"11"" x 9"" Steel Panel for Powder-Coated Steel Watertight Enclosure",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
 purchase row,mcmaster-parts.csv,C6,8961K15,"Steel DIN 3 Rail, 7.5mm Deep, 1m Long",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
 purchase row,mcmaster-parts.csv,C6,69915K54,"Liquid-Tight Plastic Cord Grip, Straight, for 0.2""-0.35"" Cord OD, 1/2 NPT Thread, Nylon",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
-purchase row,fasteners.csv,row6,91732A767,"18-8 Stainless Steel Helical Threaded Insert, Pronged, M2.5 x 0.45 mm Thread Size, 3.8 mm Installed Length",0,FX,
+purchase row,fasteners.csv,row7,91732A767,"18-8 Stainless Steel Helical Threaded Insert, Pronged, M2.5 x 0.45 mm Thread Size, 3.8 mm Installed Length",0,FX,
 purchase row,fasteners.csv,row14,92029A142,"316 Stainless Steel Cup-Point Set Screw, M4 x 0.7 mm Thread, 6 mm Long",0,FX,
 purchase row,fasteners.csv,row16,92290A854,"316 Stainless Steel Socket Head Screw, M2.5 x 0.45 mm Thread, 30 mm Long, Fully Threaded",0,FX,
 purchase row,seal-parts.csv,row4,2-110 9464K977,Rod glands S25 (2),0,G8,stock for custom parts
 purchase row,seal-parts.csv,row7,2-041 9464K836,Gland-plate face seal L75,0,G8,stock for custom parts
 purchase row,seal-parts.csv,row8,2-014,Hermetic-connector face seal on each rod end (3 modules),0,G8,stock for custom parts
 purchase row,seal-parts.csv,row9,2-042 9464K849,Reservoir L lid (until 2026-12-06 also the overflow funnel block),0,G8,
+purchase row,seal-parts.csv,row13,2-033 9464K788,Cover-slide drawer (half-dovetail),0,G8,
 purchase row,seal-parts.csv,row17,2-022 9464K492,Camera adapter to lid; reservoir S lid,0,G8,
 purchase row,seal-parts.csv,row19,2-017 9464K457,Camera window seat,0,G8,
 purchase row,seal-parts.csv,row22,2-904 5267T786,"SAE J1926 -4 port O-rings (argon in, O2 sample, transducer, relief valve)",0,G8,
@@ -187,7 +189,7 @@ purchase row,robot-tooling.csv,RA6,automation.py add_liner_tabs,liner pull tabs,
 purchase row,robot-tooling.csv,RA7,automation.py,AprilTag plates,0,,robot cell
 purchase row,robot-tooling.csv,RA8,49517 receiver 49607 shank,build-plate drawbar ball lock,0,,robot cell
 purchase row,robot-tooling.csv,RA9,CDQ2B40-10DCMZ,drawbar release cylinder,0,,robot cell
-purchase row,robot-tooling.csv,RA11,BIN lpbf_low.py,overflow bin cam cranks,0,,robot cell
+purchase row,robot-tooling.csv,RA11,BIN lpbf_low.py,overflow bin cam cranks,0,L7,robot cell
 purchase row,robot-tooling.csv,RA12,SS5Y3-45FD-05U-N7,valve manifold,0,A3,robot cell
 purchase row,robot-tooling.csv,RA13,modules_low.py MODULE_GRIP,module grip block,0,,robot cell
 purchase row,robot-tooling.csv,RA14,automation.py section 8,overflow-bin grip fin,0,,robot cell
@@ -242,6 +244,7 @@ purchase row,options-mcmaster.csv,B2,9464K367,"Chemical-Resistant Viton® Fluoro
 purchase row,options-mcmaster.csv,B2,9464K982,"Chemical-Resistant Viton® Fluoroelastomer O-Ring, 3/32 Fractional Width, Dash Number 114",0,B2,
 purchase row,options-mcmaster.csv,B2,95966A705,"Socket Head Captive Panel Screw, M6 x 1 mm Thread, 20 mm Long",0,B2,
 purchase row,options-mcmaster.csv,B2,91065A610,Retainers for M6 x 1 mm Thread Size Captive Panel Screws,0,B2,
+purchase row,options-mcmaster.csv,B2,91732A782,"18-8 Stainless Steel Helical Threaded Insert, Pronged, M6 x 1 mm Thread Size, 12 mm Installed Length",0,B2,
 purchase row,options-mcmaster.csv,B2,6435K35,"Clamping Shaft Collar for 5/8"" Diameter, 303 Stainless Steel",0,B2,
 purchase row,options-mcmaster.csv,R1,8983K56,"Multipurpose 304 Stainless Steel Sheet, 0.036"" Thick, 12"" x 24""",0,R1,stock for custom parts
 purchase row,options-mcmaster.csv,R1,8969T3,"316 Stainless Steel Corrosion-Resistant Compression Springs, 1"" Long, 0.25"" OD, 0.192"" ID",0,R1,
@@ -449,9 +452,11 @@ purchase row,optics-bom.csv,O5c,CM1-DCH/M CM1-DCH/M class,"30 mm cage cubes for 
 purchase row,optics-bom.csv,O5d,BTC30,"Beam trap on the DMSP1000 cube's far (-y) port, 30 mm cage, 5 W CW (0.3-0.6 W of the forward beam leaks throug",0,T2,
 purchase row,optics-bom.csv,O8,"S4LFT-series S4LFT-series, f ~ 160 mm",Alternative: industrial fused-silica f-theta qualified for >= 500 W CW (Sill S4LFT class),0,L6,alternative (qty 0)
 purchase row,optics-bom.csv,O9,FTHW75-1064,Spare protective window for the f-theta (Ø75 x 2 mm),0,L6,
+purchase row,optics-bom.csv,O11,29-606,"Chamber window, fused silica (Corning 7980), Ø100 x 5 mm, λ/10, NIR II broadband coat (Rabs <= 1.0 % at 800-15",0,L7,stale: line L7's notes retire it
 purchase row,optics-bom.csv,O12b,"/ PW02FYZ50X2 0-6kW Cloudray HC PW02FS50X2 PW02FYZ50X2 Raytools, '0-6kW'","Trial consumable: fibre-laser protective windows, JGS1 fused silica, Ø50 x 2 mm",0,A2,
 purchase row,optics-bom.csv,O12c,15-808,"Upgrade: sapphire cover slide (C-axis, AR 1000-1100 nm), tenfold smaller thermal lens",0,A2,alternative (qty 0)
-purchase row,optics-bom.csv,O13,"custom 6061, black anodised","Field-stop inserts, one per module (S25 / M50 / L75), sized from the measured chief-ray angle",0,F5,
+purchase row,optics-bom.csv,O12d,29-621,"Cover slides for B3 builds, fused silica, Ø100 x 2 mm, λ/4, NIR II coat (Rabs <= 1.0 % at 800-1550 nm), 90 mm ",0,A2,
+purchase row,optics-bom.csv,O13,"custom 6061, black anodized","Field-stop inserts, one per module (S25 / M50 and M50C / L75 / B3's 80 x 37 slot), sized from the measured chi",0,F5,
 purchase row,optics-bom.csv,O14,UP55M-500W-H12-D0,"Thermal power head on the plate (calibration fixture): 500 W continuous, water-cooled, Ø55 mm, H12 absorber (4",0,T1,stock for custom parts
 purchase row,optics-bom.csv,O14c,201878B UP55G-600F-HD-D0,"Alternative: fan-cooled 600 W head (no water), 120 x 120 x 135 mm, 2.75 kg",0,T1,alternative (qty 0)
 purchase row,optics-bom.csv,O14a,203510 U-LINK,USB interface for the power head,0,T1,
@@ -466,7 +471,7 @@ purchase row,optics-bom.csv,O20a,Adafruit 4562 Raspberry Pi 16 mm telephoto,"16 
 purchase row,optics-bom.csv,O22,aluminium custom,"Scheimpflug wedge, 2.2 deg, between lens and sensor",0,M6,
 purchase row,optics-bom.csv,O23,12/24 V LED bar TBD,"LED bar outside the chamber, behind a new window low in the back wall left of the inlet plenum (x ~ -105, z ~ ",0,optics-bom.csv:O23,alternative (qty 0)
 purchase row,optics-bom.csv,O23b,QF40-150-VP,"Window for the back-wall light: KF40 viewport (Kodial; fused silica $280), or a Ø1 in. window bolted on like t",0,optics-bom.csv:O23b,alternative (qty 0)
-purchase row,optics-bom.csv,O24,McMaster anodised sheet TBD,"Black-anodised 6061 coupons for scan-field grids and Z-scan burns (one sheet, cut)",0,T3,stock for custom parts
+purchase row,optics-bom.csv,O24,McMaster anodized sheet TBD,"Black-anodized 6061 coupons for scan-field grids and Z-scan burns (one sheet, cut)",0,T3,stock for custom parts
 purchase row,optics-bom.csv,O25,57-983,"Glass dot-grid distortion target, 50 x 50 mm, 1.0 mm pitch (layer-camera calibration)",0,T3,
 purchase row,optics-bom.csv,O26,VRC2,IR detector card (alignment at low power),0,T3,
 purchase row,optics-bom.csv,O27,BC207VIS/M BSF20-C,"Camera beam profiler (350-1100 nm, 20 um-7 mm) + Ø2 in. UVFS beam sampler (BSF20-C, $155.15)",0,T3,alternative (qty 0)

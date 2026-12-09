@@ -1,15 +1,15 @@
 # Optics BOM totals (`analysis/optics/optics_bom.py`)
 
-45 rows; priced rows with qty > 0 total **$23,435–24,799** (the laser, L1, excluded). Unpriced: O1, O2.
+46 rows; priced rows with qty > 0 total **$27,660–29,949** (the laser, L1, excluded). Unpriced: O1, O2.
 
 | bom.csv line | low (USD) | high (USD) |
 |---|---|---|
-| A2 | 1,356.00 | 1,612.00 |
-| F5 | 162.43 | 320.00 |
+| A2 | 4,956.00 | 6,112.00 |
+| F5 | 177.43 | 360.00 |
 | L4 | 2,007.50 | 2,507.50 |
 | L5 | 12,000.00 | 12,000.00 |
 | L6 | 1,255.84 | 1,255.84 |
-| L7 | 295.00 | 295.00 |
+| L7 | 905.00 | 905.00 |
 | M6 | 234.26 | 254.26 |
 | S5 | 411.95 | 411.95 |
 | S6 | 434.94 | 434.94 |

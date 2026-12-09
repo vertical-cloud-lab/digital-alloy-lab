@@ -1,6 +1,7 @@
-"""Fastener bill of materials from the model's joint table (joints.py), for one machine with all three build modules.
+"""Fastener bill of materials from the model's joint table (joints.py), for one machine with all five build modules.
 
-Builds the machine with the M50 module (every machine-side joint) and the S25 and L75 modules (their own joints only),
+Builds the machine with the M50 module (every machine-side joint) and the S25, L75, M50C and B3 modules (their own joints only;
+the M50C and B3 since 2026-12-09, PR 266. B3 uses the port insert's four port screws and their inserts, counted with M50),
 counts every McMaster part, and writes desktop-lpbf/fasteners.csv: joint, part number, description, quantity, the pack it
 is sold in, packs to buy, line cost, URL and fetch time. Prices are McMaster list prices read through the lab Pi.
 
@@ -31,7 +32,7 @@ def pack_qty(sold_as):
 
 def main():
     count, where = {}, {}
-    for mod in ("M50", "S25", "L75"):
+    for mod in ("M50", "S25", "L75", "M50C", "B3"):
         M.build(module=mod)
         for key, n_pn_items in [(k, r) for k, r in J.REGISTRY.items()]:
             if mod != "M50" and not key.startswith(MODULE_KEYS):
@@ -41,7 +42,7 @@ def main():
             r = n_pn_items
             for pn, items in [(r["pn"], r["items"])] + r["extra"]:
                 count[pn] = count.get(pn, 0) + len(items)
-                where.setdefault(pn, set()).add(key.replace("_M50", "").replace("_S25", "").replace("_L75", ""))
+                where.setdefault(pn, set()).add(key.replace("_M50C", "").replace("_M50", "").replace("_S25", "").replace("_L75", "").replace("_B3", ""))
     rows, total = [], 0.0
     for pn in sorted(count, key=lambda p: (FS.CATALOG[p]["kind"], FS.CATALOG[p].get("d", 0), FS.CATALOG[p].get("L", 0))):
         c = FS.CATALOG[pn]

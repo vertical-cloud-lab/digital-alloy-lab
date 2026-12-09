@@ -106,7 +106,7 @@
   "tags": []
  },
  {
-  "part": "Z actuator body (KR-class U-rail, 2 mm lead, 100 mm stroke class)",
+  "part": "Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 mm lead, 160 mm stroke, 250 mm rail)",
   "bom": "M3",
   "mcm": "ACT_Z",
   "mat": "steel",
@@ -130,7 +130,7 @@
   "tags": []
  },
  {
-  "part": "Z carriage",
+  "part": "Z carriage (the KR26's long block, ~65 mm)",
   "bom": "M3",
   "mcm": "",
   "mat": "steel",
@@ -348,6 +348,22 @@
   ]
  },
  {
+  "part": "Port insert (6061: plug flush with the floor and a 6 mm flange in the rebate; the Ø96 H7 spigot bore of S25, M50, M50C and L75; out for B3)",
+  "bom": "B1",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Port O-ring, port insert (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
+  "bom": "B2",
+  "mcm": "",
+  "mat": "fkm",
+  "module": "process",
+  "tags": []
+ },
+ {
   "part": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
   "bom": "M4",
   "mcm": "",
@@ -428,7 +444,7 @@
   "tags": []
  },
  {
-  "part": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)",
+  "part": "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)",
   "bom": "M4",
   "mcm": "",
   "mat": "al6061",
@@ -488,6 +504,14 @@
   "bom": "B4",
   "mcm": "",
   "mat": "misc",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Zero-point valve bracket (6061 angle, 5 mm, on the back-left leg's inner face)",
+  "bom": "B4",
+  "mcm": "",
+  "mat": "al6061",
   "module": "process",
   "tags": []
  },
@@ -716,7 +740,15 @@
   "tags": []
  },
  {
-  "part": "Module-present sensor (inductive M12, under the floor, sees the module flange)",
+  "part": "Module-present sensor (inductive M12, on a bracket under the port insert, sees the module flange)",
+  "bom": "A1",
+  "mcm": "",
+  "mat": "misc",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Module-present sensor, B3 (inductive M12, under the floor, sees B3's body; reads nothing with a round module in)",
   "bom": "A1",
   "mcm": "",
   "mat": "misc",
@@ -868,7 +900,7 @@
   "tags": []
  },
  {
-  "part": "Window flange (6061, two FKM O-ring grooves)",
+  "part": "Window flange (6061, Ø107 with six screw lugs, Ø85 bore, two FKM O-ring grooves)",
   "bom": "L7",
   "mcm": "",
   "mat": "al6061",
@@ -876,7 +908,7 @@
   "tags": []
  },
  {
-  "part": "Ø2 in. fused-silica window, 9.53 mm, AR 1064 (Edmund 38-990)",
+  "part": "Ø100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606)",
   "bom": "L7",
   "mcm": "",
   "mat": "fused_silica",
@@ -884,7 +916,7 @@
   "tags": []
  },
  {
-  "part": "Window O-ring, lower (FKM 75A 2-031, under the window)",
+  "part": "Window O-ring, lower (FKM 75A 2-043, under the window)",
   "bom": "G8",
   "mcm": "",
   "mat": "fkm",
@@ -900,7 +932,7 @@
   "tags": []
  },
  {
-  "part": "Window-flange O-ring (FKM 75A 2-036, face seal on the lid)",
+  "part": "Window-flange O-ring (FKM 75A 2-044, face seal on the lid)",
   "bom": "G8",
   "mcm": "",
   "mat": "fkm",
@@ -908,7 +940,7 @@
   "tags": []
  },
  {
-  "part": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+  "part": "Window retaining ring (Ø80 opening; spigot bottoms metal-to-metal: squeeze set by geometry)",
   "bom": "L7",
   "mcm": "",
   "mat": "al6061",
@@ -932,7 +964,7 @@
   "tags": []
  },
  {
-  "part": "Cover slide (Ø50 x 2 mm fused silica, 1064 nm V-coat, Edmund 36-299; consumable)",
+  "part": "Cover slide (Ø100 x 2 mm fused silica, NIR II coat, Edmund #29-621; consumable)",
   "bom": "A2",
   "mcm": "",
   "mat": "fused_silica",
@@ -940,7 +972,7 @@
   "tags": []
  },
  {
-  "part": "Drawer O-ring (FKM 75A 2-033 in a half-dovetail groove, seals on the lid's front face)",
+  "part": "Drawer O-ring (FKM 75A 2-040 in a half-dovetail groove, seals on the lid's front face)",
   "bom": "A2",
   "mcm": "",
   "mat": "fkm",
@@ -1356,7 +1388,7 @@
   "tags": []
  },
  {
-  "part": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 2.83 mm nominal stack: 0-6 mm: lens 2.83 mm up to 3.17 mm down)",
+  "part": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 4.24 mm nominal stack: 0-6 mm: lens 4.24 mm up to 1.76 mm down)",
   "bom": "F5",
   "mcm": "95055K25",
   "mat": "ss304",
@@ -1756,7 +1788,7 @@
   "tags": []
  },
  {
-  "part": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
+  "part": "Lid screws, M5 x 25 316 socket head (16 x McMaster 92290A252)",
   "bom": "G1",
   "mcm": "92290A252",
   "mat": "ss316l",
@@ -1767,7 +1799,7 @@
   ]
  },
  {
-  "part": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
+  "part": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (16 x McMaster 91732A261)",
   "bom": "G1",
   "mcm": "91732A261",
   "mat": "ss304",
@@ -1800,18 +1832,7 @@
   ]
  },
  {
-  "part": "Helical inserts for the module screws, M6 x 12 18-8, in the floor (2 x McMaster 91732A782)",
-  "bom": "B2",
-  "mcm": "91732A782",
-  "mat": "ss304",
-  "module": "process",
-  "tags": [
-   "fastener",
-   "module_flange"
-  ]
- },
- {
-  "part": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), Ø6 x 20 316, pressed into the floor (2 x McMaster 93600A686)",
+  "part": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), Ø6 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
   "bom": "B2",
   "mcm": "93600A686",
   "mat": "ss316l",
@@ -1819,6 +1840,28 @@
   "tags": [
    "fastener",
    "module_dowels"
+  ]
+ },
+ {
+  "part": "Port screws, M4 x 10 316 flat head, through the insert's flange (4 x McMaster 93395A254)",
+  "bom": "B2",
+  "mcm": "93395A254",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "fastener",
+   "port"
+  ]
+ },
+ {
+  "part": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
+  "bom": "B2",
+  "mcm": "91732A649",
+  "mat": "ss304",
+  "module": "process",
+  "tags": [
+   "fastener",
+   "port"
   ]
  },
  {
@@ -2925,7 +2968,7 @@
   ]
  },
  {
-  "part": "LP adapter O-ring (FKM 75A 2-025, in the lid's face groove)",
+  "part": "LP adapter O-ring (FKM 75A 2-026, in the lid's face groove)",
   "bom": "M0-07",
   "mcm": "",
   "mat": "fkm",

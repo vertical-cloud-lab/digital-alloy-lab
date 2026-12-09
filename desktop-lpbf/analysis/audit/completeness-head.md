@@ -7,12 +7,23 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-09: Sterling's answers to `decisions.md`
 
-**Today's total (2026-12-09): $108,138 – $179,200** in 70 lines. Four lines are options at qty 0 and outside the total:
+**Today's total (2026-12-09): $117,629 – $197,013** in 71 lines. Four lines are options at qty 0 and outside the total:
 T5 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000), P4
 (the powder lot checks of `powder-spec.md` §8, the lab's) and T6 (the closed-loop control hardware of
 `monitoring/closed-loop.md` §3, $1,500–18,000). The tables under "Counts by status" are generated from today's
 model and today's `bom.csv`.
 
+- **Later still on 2026-12-09, the tensile-bar modules** (`decisions.md` item 4: B3 and the M50C drawn into the model, with
+  the frame 140 mm taller): +$9,490 at the low end and +$17,813 at the high end, on A2, B1, R2 (new), H1, S9, L7, B2, X1,
+  A1, FX, F5, R1 and M3 (`README.md` §6 lists each; every added amount is an estimate except L7's window and FX). Before
+  that the total was $108,138 – $179,200 in 70 lines. **Counts:** 323 audited parts (318): 128 priced, 4 unpriced, 76
+  generic, 104 custom, 2 missing, 8 inconsistent and 1 excluded. Every new part maps to a line: the KR2602A-0160 to M3, the
+  port insert to B1 and its cord to B2, the zero-point valve's bracket to B4, the second module-present sensor to A1, the
+  Ø100 window to L7 and its slide to A2, the window flange and ring to G1, and the screws and inserts to FX. The first run
+  found two parts no line named, the window's new 2-043 ring (G8) and the port screws (B2): `seal-parts.csv` now lists the
+  2-043 (part number not looked up, so one more unpriced) and the 2-044 in place of the 2-031 and 2-036, and B2 names the
+  screws, which FX prices. The 2 missing parts are the same as before. With the monitoring hardware: 373 parts (368), 165
+  priced, 6 unpriced, 74 generic, 117 custom, 2 missing, 8 inconsistent, 1 excluded.
 - **Later on 2026-12-09, the second set of answers** (`decisions.md`): L1 +$19,700 at the low end, since no PRC-made laser,
   new or used, goes on the funds (item 3), so both ends are IPG's quote; and P4 new at qty 0. No part of the model changed,
   so the counts below stand. Before that the total was $88,438 – $179,200 in 68 lines.

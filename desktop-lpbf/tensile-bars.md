@@ -5,6 +5,26 @@
 or the full machine (PR 266) can print a full sub-size ASTM E8 flat tensile bar, which is 100 mm overall, and what it would take.
 Sterling picks an option and a later run builds it.
 
+**Built on 2026-12-09** (PR 266, [`decisions.md`](decisions.md) item 4 and
+[what the tensile-bar modules moved](decisions.md#what-the-tensile-bar-modules-moved-2026-12-09)): B3 and the M50C as §10
+has them, with §5.3's decisions. The checks changed five things from this study and settled a sixth:
+- **The floor port** is 119 × 100 mm (not about 124 × 100), with its rebate at x ±67.5: at 124 mm the rebate cut into
+  the inserts for the overflow bin's left brackets and one Z-flange screw. B3's plug keeps a 3.1 mm wall.
+- **B3's bore** is 112.52 × 51.4 mm (not 112.4 × 51.4): a 3D thermal model of B3 found the hot plate's ends closing
+  the 0.20 mm cold gap to −6 µm at build start. On 112.52 they keep 54 µm.
+- **The window flange** is a Ø107 core with six screw lugs, and the cover slide is Ø100 (Edmund #29-621) in a drawer
+  with a rounded back: a Ø132 flange ran into the layer camera's adapter, the LP port's cap and the reservoir's load cell.
+- **B3 goes in and out by hand, between campaigns,** with the two zero-point clamps unbolted. B3 has no zero-point
+  arms, and its 132.5 mm body can't pass the clamps' plates, the Z stage's bracket or the outlet plenum's KF-25 flange
+  on the round modules' path.
+- **B3's plate comes out by hand.** The robot's plate fingers close along x, and B3's plate is 112 mm along x, past the
+  2F-85's 85 mm stroke; a plate in a rectangular bore can't take the bayonet's twist either. Run anyway, the drawbar job
+  failed in all five MiR positions ([`robot-ops.md`](robot-ops.md), 2026-12-09). §10.3 had the fingers gripping it
+  across its 51 mm; fingers turned to do that are not designed yet.
+- **A 140 mm inlet slot** (233 + 47 L/min), which §3.2 found brings the 112 × 34 plate to 100 %, doesn't raise B3's
+  slowest point on the new lid stack: its jet's fast edges fall outside the blanks' ends
+  ([`b3_full_machine_cfd.md`](analysis/out/tensile/b3_full_machine_cfd.md)). The slot stays 120 mm.
+
 The numbers come from these scripts, all re-runnable. §10's three-bar scripts are listed there.
 
 | Script | What it does | Output |

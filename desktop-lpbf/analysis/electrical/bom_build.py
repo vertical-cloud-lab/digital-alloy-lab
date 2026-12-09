@@ -169,6 +169,12 @@ def main():
             # H1: $2,191.00 / $4,100.00 less the six Cantherm RT240 thermal cutoffs ($6.36, options-vendors.csv), dropped with the
             # cutoff on 2026-11-23 (electrical.md 13.4; bom.csv at 9511a37)
             "H1_low": 2191.0 - 6.36, "H1_high": 4100.0 - 6.36}
+    # 2026-12-09 (PR 266, decisions.md item 4: the tensile-bar modules): H1 adds B3's heater stack (6 x 50 W, three type K, Macor
+    # standoffs, shields, a rod-end block with its seven weld-ins), $1,000-1,500 (estimate from H1's $1,250-1,425 a module; the M50C
+    # takes the M50's), and A1 a fifth PAM-AP-1H and its cordset, B3's module-present sensor (io_list H-14), $40-60 (estimate)
+    BASE["H1_low"] += 1000.0
+    BASE["H1_high"] += 1500.0
+    BASE["A1"] = (BASE["A1"][0] + 40.0, BASE["A1"][1] + 60.0)
     prop = [
         ("C1", "adds the RTC6 laser-connector breakout (ZL-RTB-DB15 + ZL-DB15-CBL-2)", 1, BASE["C1"][0] + sub("E3-21", "E3-22"), BASE["C1"][1] + sub("E3-21", "E3-22")),
         ("C3", "Teknic ClearCore CLCR-4-13 + DIN-MNT + 2 ClearPath cable sets + SureStep STP-DRV-4830", 1, sub("E3-01", "E3-02", "E3-03", "E3-04", "E3-05"), 400.0),
@@ -214,7 +220,7 @@ def main():
         "S2": ("Safety", "Guard lock and guard-position switch", "spring lock / power to unlock, 1,400 N; separate guard-position interlock (ISO 14119)", "IDEC HS5L-VC7Y4M-G power to lock ($269.44); Schmersal AZM201 ($915)"),
         "S3": ("Safety", "E-stops (rack, guard front, gas module, spare)", None, None),
         "S4": ("Safety", "Key switch + emission indicator + manual reset + HOT lamp", None, None),
-        "H1": ("Heated plate", "Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring", None, None),
+        "H1": ("Heated plate", "Heater stacks for four build modules (S25, M50, L75, B3; the M50C takes the M50's), rod-end feedthroughs and thermocouple wiring", None, None),
         "H2": ("Heated plate", "Heater power, switching, independent limit and the plate < 50 C channel", "24 V 350 W supply, 20 A DC SSR on a heat sink, K1 (safety controller) + K2 (CN708) contactors, latching type K limit at 235 C, K8DT on the edge TC for the door", "DwyerOmega CNI32-AL-DC (2 relays, 56-week lead time)"),
         "A1": ("Automation", None, None, None),
         "A3": ("Automation", None, None, None),

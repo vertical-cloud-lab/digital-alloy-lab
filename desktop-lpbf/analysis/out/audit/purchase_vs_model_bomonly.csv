@@ -17,15 +17,15 @@ bom.csv line,bom.csv,M2,,Servo motors,2,M2,
 bom.csv line,bom.csv,M3,,Z stage (less servo): integrated actuator under the floor,5,M3,
 bom.csv line,bom.csv,M4,,"Metering base, roller drive and overflow",18,M4,
 bom.csv line,bom.csv,M5,,Recoater blade cartridges,4,M5,
-bom.csv line,bom.csv,M6,,Layer camera + lighting,4,M6,
-bom.csv line,bom.csv,G1,,"Process chamber: through-frame, floor plate, lid, door and their small parts",31,G1,
+bom.csv line,bom.csv,M6,,Layer camera + lighting,3,M6,
+bom.csv line,bom.csv,G1,,"Process chamber: through-frame, floor plate, lid, door and their small parts",34,G1,
 bom.csv line,bom.csv,G2,,Vacuum pump,2,G2,
 bom.csv line,bom.csv,G3,,Argon supply,1,G3,
-bom.csv line,bom.csv,G4,,Recirculation blower,1,G4,
+bom.csv line,bom.csv,G4,,Recirculation blower,2,G4,
 bom.csv line,bom.csv,G5,,Filter train,1,G5,
 bom.csv line,bom.csv,G6,,O2 analyzer,1,G6,
 bom.csv line,bom.csv,G7,,Valves / fittings / gauges,18,G7,
-bom.csv line,bom.csv,G8,,"Chamber, module and port seals",23,G8,
+bom.csv line,bom.csv,G8,,"Chamber, module and port seals",24,G8,
 bom.csv line,bom.csv,G9,,Dew-point / moisture sensor,0,G9,
 bom.csv line,bom.csv,S1,,Safety controller and final elements,0,S1,
 bom.csv line,bom.csv,S2,,Guard lock and guard-position switch,2,S2,
@@ -41,30 +41,34 @@ bom.csv line,bom.csv,F4,,Module base plates (process and gas),2,F4,
 bom.csv line,bom.csv,F5,,"Optics bridge, posts and beam-path mounts",7,F5,
 bom.csv line,bom.csv,P1,,Glovebox,0,P1,
 bom.csv line,bom.csv,P2,,"Powder transfer kit: atomizer pot to reservoir, and back from the overflow bin",0,P2,
+bom.csv line,bom.csv,P3,,"Powder station, robotic (lab equipment shared with the atomizer; an option, not in the printer's total)",0,P3,
+bom.csv line,bom.csv,P4,,"Powder lot checks (the lab's; an option, not in the printer's total)",0,P4,
 bom.csv line,bom.csv,T1,,Laser power sensor (calibration head on the plate),0,T1,
 bom.csv line,bom.csv,T2,,Melt-pool photodiode and its optics,3,T2,
 bom.csv line,bom.csv,T3,,Calibration tools,0,T3,
-bom.csv line,bom.csv,T4,,"In-situ monitoring, steps 0-6 (monitoring.md §9)",0,T4,
+bom.csv line,bom.csv,T4,,"In-situ monitoring, steps 0-6 (monitoring.md §9)",23,T4,
 bom.csv line,bom.csv,T5,,"In-situ monitoring, steps 7-8 (option, not in the total)",0,T5,
-bom.csv line,bom.csv,H1,,"Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring",6,H1,
+bom.csv line,bom.csv,T6,,"Closed-loop control hardware (option, not in the total)",0,T6,
+bom.csv line,bom.csv,H1,,"Heater stacks for four build modules (S25, M50, L75, B3; the M50C takes the M50's), rod-end feedthroughs and t",6,H1,
 bom.csv line,bom.csv,H2,,"Heater power, switching, independent limit and the plate < 50 C channel",0,H2,
 bom.csv line,bom.csv,H3,,Module cooling fan under the floor,0,H3,
-bom.csv line,bom.csv,B1,,"Three build modules (Ø25 / Ø50 / Ø75): cylinders, spigot-flanges, pistons, plates, hollow rods",7,B1,
+bom.csv line,bom.csv,B1,,"Five build modules: S25, M50, L75 (Ø25 / Ø50 / Ø75, 40 mm stroke), M50C (Ø50, 110 mm stroke) and B3 (112 x 51 ",8,B1,
 bom.csv line,bom.csv,B2,,"Module seals, clamping and Z coupling",5,B2,
 bom.csv line,bom.csv,B3,,Zero-point module clamps (round 6),5,B3,
-bom.csv line,bom.csv,B4,,Zero-point release air (round 6),3,B4,
+bom.csv line,bom.csv,B4,,Zero-point release air (round 6),4,B4,
 bom.csv line,bom.csv,R1,,Reservoirs S / M / L (38 / 97 / 233 cm3) with shutters,6,R1,
-bom.csv line,bom.csv,A1,,"Step-confirm sensors, reservoir ID and weighing",8,A1,
+bom.csv line,bom.csv,R2,,"Side reservoir with an auger, about 500 cm3, on the reserved KF-16 side port (the M50C's full-height builds)",0,R2,
+bom.csv line,bom.csv,A1,,"Step-confirm sensors, reservoir ID and weighing",9,A1,
 bom.csv line,bom.csv,A2,,Cleaning and consumables,7,A2,
 bom.csv line,bom.csv,A3,,"Pneumatic door drive and latch actuators, valves and air prep; robot handles and tags",11,A3,
 bom.csv line,bom.csv,D1,,Tray dock (tray half) and umbilicals,6,D1,
 bom.csv line,bom.csv,D2,,"UPS (2U, in the rack)",1,D2,
-bom.csv line,bom.csv,FX,,"Screws, helical inserts, dowels, set screws, retainers and disc springs",46,FX,
+bom.csv line,bom.csv,FX,,"Screws, helical inserts, dowels, set screws, retainers and disc springs",51,FX,
 bom.csv line,bom.csv,E1,,"Power box PB1: main disconnect, branch protection, contactors",4,E1,
 bom.csv line,bom.csv,E2,,Ethernet switch,0,E2,
 bom.csv line,bom.csv,E3,,Axis home sensors and chamber-at-ambient switch,6,E3,
 bom.csv line,bom.csv,E4,,"Bulk wire, bonding straps, ESD",0,E4,
-bom.csv line,bom.csv,E5,,"Optional: milliohm meter, UPS network card, LED-bar feedthrough",0,E5,
+bom.csv line,bom.csv,E5,,"Optional: milliohm meter, UPS network card",0,E5,
 bom.csv line,bom.csv,X1,,Machining and fabrication of the custom parts not costed elsewhere,0,X1,
 purchase row,mcmaster-parts.csv,S9,5537T97,"T-Slotted Framing, Single 4-Slot Rail, Silver, 30 mm Square, Hollow",0,S9,stale: line S9's notes retire it
 purchase row,mcmaster-parts.csv,S9,5537T536,"T-Slotted Framing, Gusset Bracket for 30 mm High Rail, 1-3/16"" Long",0,S9,stale: line S9's notes retire it
@@ -109,13 +113,14 @@ purchase row,mcmaster-parts.csv,C6,7812K14,"Powder-Coated Steel Watertight Enclo
 purchase row,mcmaster-parts.csv,C6,7812K54,"11"" x 9"" Steel Panel for Powder-Coated Steel Watertight Enclosure",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
 purchase row,mcmaster-parts.csv,C6,8961K15,"Steel DIN 3 Rail, 7.5mm Deep, 1m Long",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
 purchase row,mcmaster-parts.csv,C6,69915K54,"Liquid-Tight Plastic Cord Grip, Straight, for 0.2""-0.35"" Cord OD, 1/2 NPT Thread, Nylon",0,C6,stale: line C6 no longer cites mcmaster-parts.csv
-purchase row,fasteners.csv,row6,91732A767,"18-8 Stainless Steel Helical Threaded Insert, Pronged, M2.5 x 0.45 mm Thread Size, 3.8 mm Installed Length",0,FX,
+purchase row,fasteners.csv,row7,91732A767,"18-8 Stainless Steel Helical Threaded Insert, Pronged, M2.5 x 0.45 mm Thread Size, 3.8 mm Installed Length",0,FX,
 purchase row,fasteners.csv,row14,92029A142,"316 Stainless Steel Cup-Point Set Screw, M4 x 0.7 mm Thread, 6 mm Long",0,FX,
 purchase row,fasteners.csv,row16,92290A854,"316 Stainless Steel Socket Head Screw, M2.5 x 0.45 mm Thread, 30 mm Long, Fully Threaded",0,FX,
 purchase row,seal-parts.csv,row4,2-110 9464K977,Rod glands S25 (2),0,G8,stock for custom parts
 purchase row,seal-parts.csv,row7,2-041 9464K836,Gland-plate face seal L75,0,G8,stock for custom parts
 purchase row,seal-parts.csv,row8,2-014,Hermetic-connector face seal on each rod end (3 modules),0,G8,stock for custom parts
 purchase row,seal-parts.csv,row9,2-042 9464K849,Reservoir L lid (until 2026-12-06 also the overflow funnel block),0,G8,
+purchase row,seal-parts.csv,row13,2-033 9464K788,Cover-slide drawer (half-dovetail),0,G8,
 purchase row,seal-parts.csv,row17,2-022 9464K492,Camera adapter to lid; reservoir S lid,0,G8,
 purchase row,seal-parts.csv,row19,2-017 9464K457,Camera window seat,0,G8,
 purchase row,seal-parts.csv,row22,2-904 5267T786,"SAE J1926 -4 port O-rings (argon in, O2 sample, transducer, relief valve)",0,G8,
@@ -160,7 +165,7 @@ purchase row,safety-parts.csv,SP29,Nomex-class coveralls heat-resistant gloves f
 purchase row,safety-parts.csv,SP31,CN708 DwyerOmega CN708 latching limit,Heater limit controller (BOM part),0,H2,"room safety, PPE or option"
 purchase row,safety-parts.csv,SP32,2-pole,Lockable disconnect for the 240 V feed,0,,"room safety, PPE or option"
 purchase row,safety-parts.csv,SP33,ISO 13855 distance Safety laser scanner or ESPE,Presence scanner or light curtain on the aisle side of the guard (check Kardex and MiR first),0,,"room safety, PPE or option"
-purchase row,robot-tooling.csv,RT1,2F-85,gripper,0,,robot cell
+purchase row,robot-tooling.csv,RT1,2F-85,gripper,0,P3,robot cell
 purchase row,robot-tooling.csv,RT2,eoat.PLATE_FINGERS,plate fingers,0,,robot cell
 purchase row,robot-tooling.csv,RT3,cell.mir_deck_bodies,cap stand on the MiR250,0,,robot cell
 purchase row,robot-tooling.csv,RT4,cell.mir_deck_bodies,wand cradle on the MiR250,0,,robot cell
@@ -168,7 +173,7 @@ purchase row,robot-tooling.csv,RT5,eoat.WAND,wand collar with grip fin,0,,robot 
 purchase row,robot-tooling.csv,RT6,VHS110EXP,ATEX / Class II vacuum for Al powder,0,,robot cell
 purchase row,robot-tooling.csv,RT7,01768601 wand 01768900 crevice tool,vacuum wand and crevice tool,0,,robot cell
 purchase row,robot-tooling.csv,RT8,cell.BALLAST,ballast plate,0,,robot cell
-purchase row,robot-tooling.csv,RT9,UR12e,wrist force/torque sensing,0,,robot cell
+purchase row,robot-tooling.csv,RT9,UR12e,wrist force/torque sensing,0,P3,robot cell
 purchase row,robot-tooling.csv,RT10,9120-011M 9120-011T,tool changer (not used),0,,robot cell
 purchase row,robot-tooling.csv,RT11,am-5750,camera calibration target,0,,robot cell
 purchase row,robot-tooling.csv,RA1,automation.py,guard-door handle,0,,robot cell
@@ -184,7 +189,7 @@ purchase row,robot-tooling.csv,RA6,automation.py add_liner_tabs,liner pull tabs,
 purchase row,robot-tooling.csv,RA7,automation.py,AprilTag plates,0,,robot cell
 purchase row,robot-tooling.csv,RA8,49517 receiver 49607 shank,build-plate drawbar ball lock,0,,robot cell
 purchase row,robot-tooling.csv,RA9,CDQ2B40-10DCMZ,drawbar release cylinder,0,,robot cell
-purchase row,robot-tooling.csv,RA11,BIN lpbf_low.py,overflow bin cam cranks,0,,robot cell
+purchase row,robot-tooling.csv,RA11,BIN lpbf_low.py,overflow bin cam cranks,0,L7,robot cell
 purchase row,robot-tooling.csv,RA12,SS5Y3-45FD-05U-N7,valve manifold,0,A3,robot cell
 purchase row,robot-tooling.csv,RA13,modules_low.py MODULE_GRIP,module grip block,0,,robot cell
 purchase row,robot-tooling.csv,RA14,automation.py section 8,overflow-bin grip fin,0,,robot cell
@@ -192,9 +197,9 @@ purchase row,robot-tooling.csv,RT32,shop_clips.NUT_RUNNER,nut runner held by a f
 purchase row,robot-tooling.csv,RT33,plan.Arm3FGLong shop_plan.Arm3FGLong,3FG15 long fingertips,0,,robot cell
 purchase row,robot-tooling.csv,RT34,deck blocks shop_clips,deck blocks and V-blocks,0,,robot cell
 purchase row,robot-tooling.csv,RT35,1 in. parallel in the Kurt XL6A standard shop item,vise parallel,0,,robot cell
-purchase row,assembly-tooling.csv,E1,UR12e,UR12e collaborative arm (the UR10e renamed),0,,tool or fixture
-purchase row,assembly-tooling.csv,E2,MiR250,MiR250 with a 131 kg ballast plate and a 480 mm cabinet,0,,tool or fixture
-purchase row,assembly-tooling.csv,E3,2F-85 GRP-CPL-062,Robotiq 2F-85 with the ISO 9409 coupling,0,,tool or fixture
+purchase row,assembly-tooling.csv,E1,UR12e,UR12e collaborative arm (the UR10e renamed),0,P3,tool or fixture
+purchase row,assembly-tooling.csv,E2,MiR250,MiR250 with a 131 kg ballast plate and a 480 mm cabinet,0,P3,tool or fixture
+purchase row,assembly-tooling.csv,E3,2F-85 GRP-CPL-062,Robotiq 2F-85 with the ISO 9409 coupling,0,P3,tool or fixture
 purchase row,assembly-tooling.csv,E4,D405,Intel RealSense D405 on the changer's master side,0,,tool or fixture
 purchase row,assembly-tooling.csv,E5,QC-21,ATI QC-21 automatic tool changer (master + tool plates),0,,tool or fixture
 purchase row,assembly-tooling.csv,E6,QC-21 module per ATI QC-21 options,electrical signal module for the changer (screwdriver / nutrunner / vacuum gripper power and bus),0,,tool or fixture
@@ -239,6 +244,7 @@ purchase row,options-mcmaster.csv,B2,9464K367,"Chemical-Resistant Viton® Fluoro
 purchase row,options-mcmaster.csv,B2,9464K982,"Chemical-Resistant Viton® Fluoroelastomer O-Ring, 3/32 Fractional Width, Dash Number 114",0,B2,
 purchase row,options-mcmaster.csv,B2,95966A705,"Socket Head Captive Panel Screw, M6 x 1 mm Thread, 20 mm Long",0,B2,
 purchase row,options-mcmaster.csv,B2,91065A610,Retainers for M6 x 1 mm Thread Size Captive Panel Screws,0,B2,
+purchase row,options-mcmaster.csv,B2,91732A782,"18-8 Stainless Steel Helical Threaded Insert, Pronged, M6 x 1 mm Thread Size, 12 mm Installed Length",0,B2,
 purchase row,options-mcmaster.csv,B2,6435K35,"Clamping Shaft Collar for 5/8"" Diameter, 303 Stainless Steel",0,B2,
 purchase row,options-mcmaster.csv,R1,8983K56,"Multipurpose 304 Stainless Steel Sheet, 0.036"" Thick, 12"" x 24""",0,R1,stock for custom parts
 purchase row,options-mcmaster.csv,R1,8969T3,"316 Stainless Steel Corrosion-Resistant Compression Springs, 1"" Long, 0.25"" OD, 0.192"" ID",0,R1,
