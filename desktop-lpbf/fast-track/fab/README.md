@@ -21,7 +21,230 @@ review's fixes ([`review-r3.md`](review-r3.md)) are in, and were checked. Everyt
 `drawings/` is v2 now. The sections after Round 3 are round 2's: they describe v1 and keep v1's numbers. v1's
 hours, shop plan and voxel check are in [`out/v1/`](out/v1/). See [Round 3](#round-3-2026-11-28-cad-v2-and-the-cam-reviews-fixes).
 
-![The 47 drawing sheets, CAD v2 (round 3)](img/drawings-contact.png)
+**FT-1T3 (2026-12-09):** this folder builds the T3 bed, the Ø100 window stack and the X-LSM150B now: 74 pieces in
+136 mill setups, with round 3's outputs kept in [`out/r3/`](out/r3/). See
+[FT-1T3](#ft-1t3-2026-12-09-the-t3-bed-the-ø100-window-stack-and-the-x-lsm150b).
+
+![The 74 drawing sheets (FT-1T3)](img/drawings-contact.png)
+
+## FT-1T3 (2026-12-09): the T3 bed, the Ø100 window stack and the X-LSM150B
+
+This folder now builds `ft_model.py` at 1d1b944 (PR 294's FT-1T3: the T3 plate's 112 × 51 mm bed beside the Ø40, the
+Ø25 sleeve, the X-LSM150B, the Ø100 window stack on a 298 mm deck). Round 3's outputs are kept in
+[`out/r3/`](out/r3/), and the round-3 tables below are filled from there.
+
+**Short answer:**
+
+- **74 pieces** (round 3: 47) in **136 mill setups** (85) and 33 lathe setups (21). Every mill setup is programmed in
+  FreeCAD 1.0.2: 421 operations, all posted, no errors and no empty operations. The voxel check ran on the 33 new or
+  changed pieces (table below).
+- **Added for the T3 bed (state FT-1T3):**
+  - MK-24, the T3 well block, with MK-24s (four Macor standoffs);
+  - MK-25, the heater plate, and MK-26, four substrates;
+  - MK-27a-d, the slot nozzle and the exhaust collector, each a milled 6061 body on a laser-cut base plate;
+  - MK-28a-e, the T3 hopper set for the X-LSM150B: two bent walls, the cord clamp, the arm and the carriage bracket;
+  - MK-29a-d, the Ø25 set: the sleeve, ten discs, the heater plate and the Ø40 hopper's outlet inserts;
+  - MK-30, the T3 overflow cup;
+  - MK-06c and MK-06d, the T3 and Ø25 beds' own rods. Each bed's leads are potted in its rod, so the box has three
+    rods.
+- **Changed:**
+  - MK-01, the box deck, is 306 × 245 on the box's panel studs, for the X-LSM150B and both beds;
+  - MK-02a-e, the box's Ø100 stack: ring, flange with the tube's spigot, clamp ring, and the Ø92 slide holder;
+  - MK-03 gets three M3 taps for the Ø25 sleeve's flange;
+  - MK-08d, the Ø40 hopper's arm, is 24 mm longer for the X-LSM150B;
+  - MK-10a and MK-10c, the Ø95 beam tube and its lens collar;
+  - MK-12, the X-LSM150B's shield;
+  - MK-20c, three wedges.
+- **Split out for FT-1V (the cube's own copies):** the deck MK-01c, the Ø50.8 stack MK-02g-j, the arm MK-08f, the
+  lens collar MK-10d and the X-LSM100B's shield MK-12b.
+- **Dropped:** MK-23, the deck clamps. The deck sits on the panel studs.
+- **Routes.** Everything is milled or turned here, except these:
+  - **MK-24's bore and overflow slot go out for wire EDM.** That is about 4.7-7.8 h of wire time and $350-1,250, with
+    6-16 working days out and back. All three are estimates: no shop was asked. parts.csv F1e prices the bore alone;
+    the 5 × 57 mm slot adds 39 % to the cut. Milling the bore would take a 40 mm deep R5 pocket. The slot is 5 mm wide
+    beside a 1.9 mm wall, and this shop has no cutter for it.
+  - **The sheet parts are laser-cut by SendCutSend:** MK-27b/d (0.080 in. 6061), MK-28a/b (bent 304) and MK-12/12b.
+- **Hours by state, round 3 -> now** (table below). FT-1 is FT-1's first coupons on the Ø40. It holds the pieces it
+  held in round 3, with the box's versions in place: 165.9 -> 165.2 h cumulative, expected.
+  - **The T3 bed alone (FT-1T3) is 42.0 / 86.0 / 133.4 h** (low / expected / high): 20 pieces, 38 mill and 12 lathe
+    setups. In the reviewed case it is 56-74 h with a machinist, or 67-96 h with a student. Of the 86.0 h, the
+    Ø25 set with its rod is 23.3 h, and the T3 bed with its rod 62.7 h. PR 339's 40-60 h counted FT-1T's pieces only.
+  - **FT-1V gains the cube's own deck, stack, arm, collar and shield** that it shared with the box in round 3: 33.8
+    -> 62.7 h on its own.
+  - FT-1T3 and FT-1V each build on FT-1, so neither cumulative includes the other. Every piece together is 313.9 h
+    expected.
+- **Programmed and measured, against estimated.**
+  - The mill times are from the posted programs: the recount of each program, as round 3.
+  - These are estimates, as in round 3: the lathe work (MK-24s, MK-29a-c, MK-06c/d), tapping, reaming and boring,
+    and the hand steps (potting, RTV, rivets).
+  - These are new estimates:
+    - MK-25's rope groove: a keyseat cutter not in the tool library, programmed at the machine, 15 min;
+    - the EDM, which is outside work and not in the hours;
+    - the allowances for the sheet parts.
+- **Not verified:** nothing has been made, timed or quoted.
+  - The review's two checkers (`gcheck.py`, `gcheck3d.py`) are not in this repo and were not run on the new programs.
+  - Only `sim.py` checked them.
+
+<!-- T3_STATES -->
+| State | Pieces, round 3 -> now | This state, low / expected / high h, round 3 -> **now** | Cumulative (the machine), low / expected / high h, round 3 -> **now** | Reviewed, cumulative: machinist / with a student, h, round 3 -> **now** | Outside (not in the hours) |
+|---|---|---|---|---|---|
+| S1 | 10 -> 10 | 19.3 / 45.8 / 62.8 -> **19.4 / 45.9 / 63.0** | 19.3 / 45.8 / 62.8 -> **19.4 / 45.9 / 63.0** | 27-35 / 32-44 -> **27-35 / 33-44** | - |
+| S2 | 8 -> 7 | 15.5 / 29.1 / 45.1 -> **14.8 / 27.6 / 43.0** | 34.8 / 74.9 / 107.8 -> **34.2 / 73.5 / 106.0** | 46-59 / 56-75 -> **46-58 / 55-74** | - |
+| FT-0 | 14 -> 14 | 31.1 / 58.1 / 94.6 -> **31.6 / 58.7 / 95.5** | 65.9 / 133.1 / 202.4 -> **65.8 / 132.3 / 201.4** | 86-111 / 105-145 -> **86-112 / 105-146** | - |
+| FT-1 | 9 -> 9 | 15.4 / 32.9 / 46.5 -> **15.4 / 32.9 / 46.5** | 81.2 / 165.9 / 248.9 -> **81.2 / 165.2 / 247.9** | 107-137 / 129-177 -> **107-138 / 129-179** | - |
+| FT-1T3 (FT-1 + the T3 bed) | - -> 20 | - -> **42.0 / 86.0 / 133.4** | - -> **123.2 / 251.2 / 381.4** | - -> **163-212 / 196-275** | $350-1,250 |
+| FT-1V (FT-1 + the cube) | 6 -> 14 | 18.1 / 33.8 / 47.0 -> **32.3 / 62.7 / 91.3** | 99.3 / 199.8 / 295.9 -> **113.5 / 227.9 / 339.2** | 132-173 / 161-228 -> **150-197 / 183-258** | - |
+| every piece | 47 -> 74 | | 99.3 / 199.8 / 295.9 -> **155.5 / 313.9 / 472.6** | | |
+<!-- /T3_STATES -->
+
+The pieces added or changed since round 3:
+
+<!-- T3_PIECES -->
+| Piece | What | State | Route | Setups (mill / lathe) | Cycle min: recount / FreeCAD | Low h | **Expected h** | High h | Round 3, expected h |
+|---|---|---|---|---:|---|---:|---:|---:|---|
+| MK-01 | Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs) | S1 | CNC mill | 2 / 0 | 16.4 / 23.6 | 1.9 | **5.2** | 6.8 | 5.0 (S1; Deck plate) |
+| MK-01c | Cube deck plate 245 x 245 (FT-1V: X-LSM100B, Ø40 only) | FT-1V | CNC mill | 2 / 0 | 10.9 / 14.9 | 1.9 | **5.0** | 6.6 | new |
+| MK-02a | Window ring Ø120, Ø100.5 seat (box) | S2 | CNC mill | 2 / 0 | 17.5 / 13.2 | 2.7 | **4.6** | 10.3 | 4.7 (S2; Window ring) |
+| MK-02b | Window retaining flange Ø120 (box; beam-tube spigot Ø87 on top) | S2 | CNC mill | 2 / 0 | 18.8 / 27.9 | 1.9 | **3.9** | 5.5 | 3.7 (S2; Window retaining flange (beam-tube spigot on top)) |
+| MK-02c | Inner clamp ring Ø120 (box) | S2 | CNC mill | 1 / 0 | 9.6 / 16.2 | 1.5 | **2.5** | 3.3 | 2.4 (S2; Inner clamp ring (box lid only)) |
+| MK-02d | Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2) | S2 | CNC mill | 1 / 0 | 17.2 / 34.5 | 1.6 | **2.5** | 3.5 | 2.2 (S2; Cover-slide holder, base (slide pocket)) |
+| MK-02e | Cover-slide holder cover Ø120 (box, 10.8 tall) | S2 | CNC mill | 1 / 0 | 12.9 / 21.7 | 1.5 | **2.4** | 3.3 | 2.2 (S2; Cover-slide holder, cover (11.0 tall)) |
+| MK-02g | Window ring Ø100, Ø50.8 seat (cube) | FT-1V | CNC mill | 2 / 0 | 23.1 / 27.6 | 2.8 | **4.7** | 10.8 | new |
+| MK-02h | Window retaining flange Ø100 (cube; beam-tube spigot on top) | FT-1V | CNC mill | 2 / 0 | 9.5 / 12.4 | 1.8 | **3.7** | 5.3 | new |
+| MK-02i | Cover-slide holder base Ø70, Ø44 opening (cube) | FT-1V | CNC mill | 1 / 0 | 5.1 / 8.6 | 1.4 | **2.2** | 3.0 | new |
+| MK-02j | Cover-slide holder cover Ø70 (cube, 11.0 tall) | FT-1V | CNC mill | 1 / 0 | 3.8 / 5.9 | 1.4 | **2.2** | 3.0 | new |
+| MK-03 | Well block, 40.00 H7 bore | FT-0 | CNC mill | 3 / 0 | 11.0 / 16.0 | 2.4 | **5.4** | 13.0 | 5.4 (FT-0) |
+| MK-06c | Piston rod, box, T3 bed (84.6 long) | FT-1T3 | cut-off saw + lathe + CNC mill | 2 / 2 | 3.4 / 10.6 | 3.1 | **6.3** | 9.3 | new |
+| MK-06d | Piston rod, box, Ø25 bed (84.6 long) | FT-1T3 | cut-off saw + lathe + CNC mill | 1 / 2 | 0.0 / 0.2 | 2.5 | **4.7** | 6.8 | new |
+| MK-08d | Hopper arm, Ø40 (X-LSM150B, 69 long) | FT-1 | CNC mill | 3 / 0 | 1.1 / 2.0 | 2.0 | **4.9** | 7.1 | 4.9 (FT-1; Hopper arm) |
+| MK-08f | Hopper arm, Ø40 (cube's X-LSM100B, 45 long) | FT-1V | CNC mill | 3 / 0 | 1.0 / 1.8 | 2.0 | **4.9** | 7.1 | new |
+| MK-10a | Beam tube center section, long (box), Ø95 (124.6 long), split in two half-shells | S2 | saw + lathe + CNC mill + slitting saw | 2 / 2 | 0.1 / 0.8 | 3.1 | **6.4** | 9.3 | 6.2 (S2; Beam tube center section, long (121.5 long), split in two half-shells) |
+| MK-10b | Beam tube center section, short (cube), Ø60 (21.7 long), split in two half-shells | FT-1V | saw + lathe + CNC mill + slitting saw | 2 / 2 | 0.1 / 0.4 | 3.0 | **6.2** | 9.1 | 6.2 (FT-1V; Beam tube center section, short (21.7 long), split in two half-shells) |
+| MK-10c | Lens collar with the tube's upper spigot Ø87 (box) | S2 | CNC mill | 3 / 0 | 29.6 / 38.8 | 2.5 | **5.4** | 7.8 | 5.3 (S2; Lens collar with the tube's upper spigot (on the lens)) |
+| MK-10d | Lens collar with the tube's upper spigot Ø53 (cube) | FT-1V | CNC mill | 3 / 0 | 26.6 / 33.3 | 2.4 | **5.3** | 7.7 | new |
+| MK-12 | Stage shield, X-LSM150B (box) (217 long) | FT-1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0.0 / 0.0 | 0.8 | **0.8** | 0.8 | 0.8 (FT-1; Stage shield) |
+| MK-12b | Stage shield, X-LSM100B (cube) (166 long) | FT-1V | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0.0 / 0.0 | 0.8 | **0.8** | 0.8 | new |
+| MK-20c | Scheimpflug wedges, C-mount (3: 1.7 deg T3, 3.4 deg box, 2.3 deg cube) | FT-0 | lathe + sine vise | 0 / 2 | 0.0 / 0.0 | 3.5 | **3.4** | 5.3 | 2.9 (FT-0; Scheimpflug wedges, C-mount (2: 2.96 deg box, 2.34 deg cube)) |
+| MK-24 | T3 well block 132 x 91 x 40 (bore and overflow slot by wire EDM) | FT-1T3 | CNC mill + wire EDM (outside service, estimate) (outside: 6-16 days) | 4 / 0 | 6.3 / 10.1 | 3.2 | **7.3** | 10.7 | new |
+| MK-24s | Macor standoffs for the T3 block (4) | FT-1T3 | lathe (carbide, slow) or diamond saw + drill | 0 / 2 | 0.0 / 0.0 | 2.3 | **2.2** | 3.5 | new |
+| MK-25 | T3 heater plate 112 x 51 x 24 | FT-1T3 | CNC mill | 3 / 0 | 14.6 / 17.2 | 2.6 | **5.6** | 13.6 | new |
+| MK-26 | T3 substrates 112 x 51 x 6 (4) | FT-1T3 | CNC mill | 2 / 0 | 5.9 / 8.8 | 1.9 | **3.9** | 5.4 | new |
+| MK-27a | T3 slot nozzle body 130 x 28 (120 x 4 slot, plenum, 30-hole distributor) | FT-1T3 | CNC mill | 4 / 0 | 12.4 / 14.7 | 2.5 | **6.9** | 9.9 | new |
+| MK-27c | T3 exhaust collector body 135 x 20 (125 x 6 opening, baffle, rear manifold, end ports) | FT-1T3 | CNC mill | 5 / 0 | 8.6 / 12.4 | 2.8 | **8.1** | 11.9 | new |
+| MK-27b | Base plate for the T3 nozzle, 0.080 in. 6061 (130 x 28) | FT-1T3 | sheet: laser-cut (SendCutSend) | 0 / 0 | 0.0 / 0.0 | 0.9 | **0.9** | 1.1 | new |
+| MK-27d | Base plate for the T3 collector, 0.080 in. 6061 (135 x 20) | FT-1T3 | sheet: laser-cut (SendCutSend) | 0 / 0 | 0.0 / 0.0 | 0.9 | **0.9** | 1.1 | new |
+| MK-28a | T3 hopper wall A (with both end walls) | FT-1T3 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0.0 / 0.0 | 1.3 | **1.3** | 1.6 | new |
+| MK-28b | T3 hopper wall B (with rivet flanges) | FT-1T3 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0.0 / 0.0 | 0.8 | **0.8** | 0.9 | new |
+| MK-28c | T3 cord clamp (4 x 57 x 40.5, screwed to wall A above the V) | FT-1T3 | CNC mill | 3 / 0 | 4.3 / 5.5 | 2.0 | **4.9** | 7.2 | new |
+| MK-28d | T3 hopper arm (55 long) | FT-1T3 | CNC mill | 3 / 0 | 1.1 / 2.0 | 2.0 | **4.9** | 7.1 | new |
+| MK-28e | T3 carriage bracket (L: 6 mm foot on the X-LSM150B carriage, 8 mm upright 127 tall) | FT-1T3 | CNC mill | 3 / 0 | 15.7 / 34.4 | 2.2 | **5.2** | 7.7 | new |
+| MK-29a | Ø25 sleeve in the Ø40 well (Ø39.8 x Ø25.00 H7 x 40, Ø60 flange with a flat) | FT-1T3 | lathe + CNC mill | 1 / 2 | 0.7 / 1.1 | 2.2 | **4.4** | 10.4 | new |
+| MK-29b | Ø25 substrate discs (10) | FT-1T3 | lathe + CNC mill | 1 / 2 | 0.7 / 2.3 | 2.8 | **4.9** | 6.9 | new |
+| MK-29c | Ø25 heater plate (Ø24.8 x 24, one heater on the axis) | FT-1T3 | lathe + CNC mill | 3 / 2 | 0.2 / 0.4 | 2.7 | **6.9** | 10.2 | new |
+| MK-29d | Hopper outlet inserts, 30 mm (2 blocks for the Ø40 hopper) | FT-1T3 | CNC mill | 1 / 0 | 0.4 / 0.5 | 1.5 | **2.3** | 3.2 | new |
+| MK-30 | T3 overflow cup (inside 7.4 x 58 x 20.7) | FT-1T3 | CNC mill | 2 / 0 | 1.3 / 1.7 | 1.6 | **3.5** | 5.0 | new |
+| MK-23 | Deck clamps on the box's panel studs (4) | S2 | dropped | | | | | | 2.3 |
+<!-- /T3_PIECES -->
+
+**Shop calendar** (`plan.py`, scenario A as round 3). The T3 bed's pieces are scheduled last, after FT-1V's. They
+have no need date here, because `cad/ft_progression.py` has no T3 task; `fast_track.py`'s `t3_tasks()` carries it.
+The last column gives when the T3 pieces are done, and when the block is back from EDM. The EDM takes 6 / 11 / 16
+working days (low / expected / high) after the block's own milling.
+
+<!-- T3_PLAN -->
+| Hours | People | Variant | Pieces done, working day (need): S1 | S2 | FT-0 | FT-1 | FT-1V | FT-1T3 pieces / T3 block back from EDM | Milestones, weeks: S1 / S2 / FT-0 tracks / FT-1 coupons / FT-1V coupons |
+|---|---:|---|---|---|---|---|---|---|---|
+| low | 1 | – | 2.6 (4) | 4.3 (5) | 8.2 (9) | 10.1 (11) | 14.2 (16) | 19.4 / 21.3 | 1.4 / 1.6 / 2.2 / 3.4 / 4.0 |
+| low | 2 | – | 1.9 (4) | 2.5 (5) | 5.1 (9) | 5.2 (11) | 11.6 (16) | 9.3 / 13.4 | 1.4 / 1.6 / 1.8 / 2.8 / 3.4 |
+| low | 3 | – | 1.6 (4) | 2.0 (5) | 5.0 (9) | 5.1 (11) | 11.3 (16) | 6.2 / 10.8 | 1.4 / 1.6 / 1.8 / 2.8 / 3.4 |
+| expected | 1 | – | **5.7** (4) | **9.2** (5) | **16.5** (9) | **20.6** (11) | **28.5** (16) | 39.2 / 41.8 | **1.8** / **2.4** / **3.9** / **5.5** / **6.7** |
+| expected | 2 | – | 3.2 (4) | 4.6 (5) | 8.4 (9) | 10.6 (11) | 14.4 (16) | 19.8 / 26.8 | 1.4 / 1.6 / 2.3 / 3.5 / 4.1 |
+| expected | 3 | – | 2.4 (4) | 3.3 (5) | 5.7 (9) | 7.1 (11) | 11.8 (16) | 13.3 / 21.0 | 1.4 / 1.6 / 1.8 / 2.9 / 3.5 |
+| high | 1 | – | **7.9** (4) | **13.2** (5) | **25.2** (9) | **31.0** (11) | **42.4** (16) | 59.1 / 61.7 | **2.2** / **3.2** / **5.6** / **7.6** / **9.5** |
+| high | 2 | – | **4.3** (4) | **6.6** (5) | **12.9** (9) | **15.9** (11) | **21.4** (16) | 29.6 / 39.5 | **1.5** / **1.9** / **3.2** / **4.6** / **5.3** |
+| high | 3 | – | 3.3 (4) | 4.8 (5) | 8.6 (9) | 10.7 (11) | 14.3 (16) | 19.9 / 31.7 | 1.4 / 1.6 / 2.3 / 3.5 / 4.2 |
+| expected | 1 | FT-1 plates out | **5.7** (4) | **9.2** (5) | **16.5** (9) | **20.0** (11) | **27.8** (16) | 38.6 / 41.1 | **1.8** / **2.4** / **3.9** / **5.4** / **6.6** |
+| expected | 2 | FT-1 plates out | 3.2 (4) | 4.6 (5) | 8.4 (9) | 10.4 (11) | 14.1 (16) | 19.5 / 26.5 | 1.4 / 1.6 / 2.3 / 3.5 / 4.1 |
+| expected | 2 | stock day 2 | 3.9 (4) | 4.8 (5) | 8.3 (9) | 10.6 (11) | 14.4 (16) | 19.8 / 26.8 | 1.4 / 1.6 / 2.3 / 3.5 / 4.1 |
+| expected | 3 | stock day 2 | 3.5 (4) | 4.0 (5) | 5.7 (9) | 7.1 (11) | 11.8 (16) | 13.3 / 21.0 | 1.4 / 1.6 / 1.8 / 2.9 / 3.5 |
+| *network as drawn* | | | 3.4 | 5.2 | 9.2 | 11.1 | 15 | - | 1.4 / 1.6 / 2.4 / 3.6 / 4.2 |
+<!-- /T3_PLAN -->
+
+**Voxel check of the new and changed programs** (`sim.py`, as round 3). The model leaves out the hand-programmed
+steps: MK-25's rope groove, and the T3 rod's other four notches, which the indexer repeats. MK-08e is here because it
+moved 24 mm in the hopper's frame with the longer arm, so its program was redone. The piece itself is unchanged.
+
+- **Fixed:** the first run left a 206 cm³ pillar in MK-10c's lens bore. The tube's bore through the collar's floor
+  reached past the lens bore (below), so the floor lost the closed outline the lens bore's Adaptive follows. It is
+  0.000 cm³ now.
+- **Not traced:** MK-27a and MK-27c leave 0.16 and 0.13 cm³, at most 2.5 mm thick. Their posted programs do drill the
+  Ø1.5 and Ø3 holes through the inner webs (G83 to the full depth). The likely cause is the voxel model missing those
+  small holes, but that was not shown. Check both at prove-out.
+
+<!-- T3_SIM -->
+| Piece | Setups | Voxel mm | Removed of blank - piece, cm³ | Gouge cm³ (deepest mm) | Left cm³ (thickest mm) | Slugs dropped cm³ | Rapids through the piece | Minutes: recount / from moves / FreeCAD |
+|---|---:|---:|---|---|---|---:|---:|---|
+| MK-01 | 2 | 0.48 | 321.2 of 321.3 (100.0 %) | 0.000 (0.48) | 0.000 (0.95) | 13.1 | 0 | 16.4 / 16.2 / 23.6 |
+| MK-01c | 2 | 0.44 | 256.2 of 256.2 (100.0 %) | 0.000 (0.00) | 0.000 (0.89) | 11.8 | 0 | 10.9 / 10.8 / 14.9 |
+| MK-02a | 2 | 0.26 | 124.1 of 124.2 (100.0 %) | 0.000 (0.26) | 0.000 (0.52) | 0.0 | 0 | 17.5 / 17.5 / 13.2 |
+| MK-02b | 2 | 0.28 | 172.1 of 172.1 (100.0 %) | 0.000 (0.28) | 0.000 (0.56) | 0.0 | 0 | 18.8 / 18.8 / 27.9 |
+| MK-02c | 1 | 0.23 | 71.2 of 71.2 (99.9 %) | 0.000 (0.23) | 0.000 (0.47) | 0.0 | 0 | 9.6 / 9.6 / 16.2 |
+| MK-02d | 1 | 0.23 | 77.8 of 77.8 (100.0 %) | 0.000 (0.23) | 0.000 (0.47) | 0.0 | 0 | 17.2 / 17.2 / 34.5 |
+| MK-02e | 1 | 0.28 | 154.5 of 154.6 (100.0 %) | 0.000 (0.28) | 0.000 (0.56) | 0.0 | 0 | 12.9 / 12.9 / 21.7 |
+| MK-02g | 2 | 0.28 | 148.2 of 148.2 (100.0 %) | 0.000 (0.28) | 0.000 (0.56) | 0.0 | 0 | 23.1 / 23.0 / 27.6 |
+| MK-02h | 2 | 0.23 | 72.0 of 72.0 (100.0 %) | 0.000 (0.23) | 0.000 (0.46) | 0.0 | 0 | 9.5 / 9.5 / 12.4 |
+| MK-02i | 1 | 0.17 | 24.6 of 24.6 (100.0 %) | 0.000 (0.17) | 0.000 (0.34) | 0.0 | 0 | 5.1 / 5.1 / 8.6 |
+| MK-02j | 1 | 0.20 | 49.4 of 49.4 (99.9 %) | 0.000 (0.20) | 0.000 (0.40) | 0.0 | 0 | 3.8 / 3.7 / 5.9 |
+| MK-03 | 3 | 0.32 | 138.9 of 139.5 (99.5 %) | 0.000 (0.32) | 0.000 (0.63) | 0.0 | 0 | 11.0 / 11.0 / 16.0 |
+| MK-06c | 2 | 0.12 | 0.0 of 0.0 (93.9 %) | 0.000 (0.00) | 0.000 (0.49) | 0.0 | 0 | 0.7 / 0.7 / 2.3 |
+| MK-06d | 1 | 0.12 | 0.0 of 0.0 (100.0 %) | 0.000 (0.00) | 0.000 (0.00) | 0.0 | 0 | 0.0 / 0.0 / 0.2 |
+| MK-08d | 3 | 0.12 | 4.9 of 4.9 (99.7 %) | 0.000 (0.12) | 0.000 (0.24) | 0.0 | 0 | 1.1 / 1.1 / 2.0 |
+| MK-08e | 3 | 0.24 | 118.1 of 118.3 (99.9 %) | 0.000 (0.00) | 0.017 (1.38) | 0.0 | 0 | 10.1 / 10.0 / 22.4 |
+| MK-08f | 3 | 0.12 | 3.5 of 3.5 (99.5 %) | 0.000 (0.12) | 0.000 (0.24) | 0.0 | 0 | 1.0 / 1.0 / 1.8 |
+| MK-10a | 2 | 0.47 | 0.1 of 0.1 (91.0 %) | 0.000 (0.47) | 0.000 (0.94) | 0.0 | 0 | 0.1 / 0.1 / 0.8 |
+| MK-10c | 3 | 0.43 | 707.6 of 712.0 (99.4 %) | 0.000 (0.43) | 0.000 (0.86) | 0.0 | 0 | 29.6 / 29.6 / 38.8 |
+| MK-10d | 3 | 0.43 | 691.1 of 695.5 (99.4 %) | 0.000 (0.43) | 0.000 (0.86) | 0.0 | 0 | 26.6 / 26.6 / 33.3 |
+| MK-24 | 4 | 0.39 | 143.3 of 146.1 (98.1 %) | 0.000 (0.00) | 0.000 (0.78) | 0.0 | 0 | 6.3 / 6.3 / 10.1 |
+| MK-25 | 3 | 0.26 | 38.4 of 38.6 (99.4 %) | 0.000 (0.51) | 0.000 (0.73) | 0.0 | 0 | 14.6 / 14.5 / 17.2 |
+| MK-26 | 2 | 0.20 | 28.9 of 28.9 (99.9 %) | 0.000 (0.00) | 0.000 (0.55) | 0.0 | 0 | 1.5 / 1.5 / 2.2 |
+| MK-27a | 4 | 0.20 | 39.7 of 40.1 (99.1 %) | 0.000 (0.20) | 0.161 (2.50) | 0.0 | 0 | 12.4 / 12.4 / 14.7 |
+| MK-27c | 5 | 0.20 | 62.5 of 62.8 (99.6 %) | 0.000 (0.21) | 0.131 (2.32) | 0.2 | 0 | 8.6 / 8.6 / 12.4 |
+| MK-28c | 3 | 0.13 | 8.4 of 8.4 (99.2 %) | 0.000 (0.00) | 0.000 (0.53) | 0.0 | 0 | 4.3 / 4.3 / 5.5 |
+| MK-28d | 3 | 0.12 | 4.0 of 4.0 (99.6 %) | 0.000 (0.12) | 0.000 (0.24) | 0.0 | 0 | 1.1 / 1.0 / 2.0 |
+| MK-28e | 3 | 0.30 | 244.6 of 244.7 (99.9 %) | 0.000 (0.00) | 0.006 (1.22) | 0.0 | 0 | 15.7 / 15.6 / 34.4 |
+| MK-29a | 1 | 0.25 | 1.4 of 1.4 (100.0 %) | 0.000 (0.25) | 0.000 (0.50) | 0.0 | 0 | 0.7 / 0.7 / 1.1 |
+| MK-29b | 1 | 0.12 | 0.1 of 0.1 (94.6 %) | 0.000 (0.12) | 0.000 (0.24) | 0.0 | 0 | 0.1 / 0.1 / 0.2 |
+| MK-29c | 3 | 0.12 | 0.1 of 0.1 (99.9 %) | 0.000 (0.00) | 0.000 (0.24) | 0.0 | 0 | 0.2 / 0.2 / 0.4 |
+| MK-29d | 1 | 0.12 | 2.3 of 2.5 (93.5 %) | 0.000 (0.00) | 0.031 (0.48) | 0.0 | 0 | 0.2 / 0.2 / 0.3 |
+| MK-30 | 2 | 0.14 | 15.1 of 15.2 (99.2 %) | 0.000 (0.00) | 0.000 (0.54) | 0.0 | 0 | 1.3 / 1.3 / 1.7 |
+| **All** | 75 | | | | | | | **292.1 / 290.8 / 426.2** |
+<!-- /T3_SIM -->
+
+**What the fab does differently from `ft_model.py`** (each piece's `changes` gives the reason):
+
+- **MK-24:** the collector's M2 screws leave 0.55 mm to its opening and 0.95 mm to the block's end. `ft_model`'s
+  collector has no land over the block.
+- **MK-27:**
+  - The nozzle and collector are 6061, machined (`ft_model`: 304). Each splits at z 2 onto a 2 mm base plate.
+  - The nozzle's plenum is 10 × 10, milled from below (`ft_model`: a Ø10 bore 122 long).
+  - The nozzle's feed is on a 14 × 8 boss, 1 mm higher, at z 8. The collector's ports are 1 mm higher, at z 8.5, on
+    flat-sided bosses.
+- **MK-28:** the cord clamp runs up wall A to z 42 and screws through it. In `ft_model` it floats 9 mm from the V.
+- **MK-29:**
+  - The sleeve's flange is Ø60, with 3 × M3 at r 26. At `ft_model`'s r 21.5, an M3 thread breaks into the Ø40 bore.
+  - The flange's flat is at x 19.75 (`ft_model`: 21), to clear the fab's wider MK-16.
+  - The disc screws are at r 9.6 (`ft_model`: 10.4, where the c'sink breaks the Ø24.8 edge).
+  - The heater plate's thermocouple hole is Ø1.7 at x 4.5, inside the rod's bore.
+- **MK-30:** 6061, machined, 10.4 × 61 outside. The deck's T3 cut-out is 11 × 62 (`ft_model`: 9 × 61).
+- **MK-10c:** the floor and the spigot are bored Ø80 (`ft_model`: Ø88, which leaves the spigot hanging in air). Since
+  1d1b944 the tube's center is 20 mm off the lens axis, so the spigot's own Ø84 bore would reach r 62.0, past the lens
+  bore (r 60.6). The beam needs r 26.8 there.
+- **MK-01:** 4 mm longer at each end, 306 mm, so the panel studs' Ø16 counterbores stay whole.
+- **MK-02:**
+  - The stack is held by M3 flat heads at r 55, where `ft_model`'s M4 heads break the Ø120 rim.
+  - The flange's bore is Ø84 about the tube's center.
+  - The holder is Ø120 (`ft_model`: Ø112). Its 4 × M4 are at 155-265 deg, so the clamp ring's taps clear its rim at
+    the holder's new y -3.
 
 ## Round 3 (2026-11-28): CAD v2, and the CAM review's fixes
 
@@ -350,17 +573,18 @@ in [`drawings/v1/`](drawings/v1/).
 
 | File | What it is |
 |---|---|
-| [`parts.py`](parts.py) | the 35 pieces in CadQuery, built from `ft_model.P` (ft_model.py is not edited): geometry, holes, glands, stock, route, setups, lathe and hand steps, tolerances, and what changed against the model. Every cut is recorded as a CAM feature. Writes `out/pieces.json`, BREP/STL to `/tmp/ft-fab/pieces/`, DXF flat patterns to `out/dxf/` |
-| [`tools.py`](tools.py) | the common tool library (face mill, 3/4, 1/2, 1/4, 1/8 in. and 2 mm end mills, a 90° spot drill, 17 drills with flute lengths and stick-outs; round 3 added T8, a 2.0 mm end mill for 304, and T9, a long-reach 1/8 in. end mill), thread and hole tables, and PR 266's time allowances |
+| [`parts.py`](parts.py) | the pieces in CadQuery (74 since FT-1T3; round 2 had 35), built from `ft_model.P` (ft_model.py is not edited): geometry, holes, glands, stock, route, setups, lathe and hand steps, tolerances, and what changed against the model. Every cut is recorded as a CAM feature. Writes `out/pieces.json`, BREP/STL to `/tmp/ft-fab/pieces/`, DXF flat patterns to `out/dxf/` |
+| [`tools.py`](tools.py) | the common tool library (face mill, 3/4, 1/2, 1/4, 1/8 in. and 2 mm end mills, a 90° spot drill, 21 drills with flute lengths and stick-outs; round 3 added T8, a 2.0 mm end mill for 304, and T9, a long-reach 1/8 in. end mill; FT-1T3 added 1.5, 1.7, 3.0 and 3.9 mm drills and an M2 counterbore), thread and hole tables, and PR 266's time allowances |
 | [`cam.py`](cam.py) | FreeCAD 1.0.2 CAM, headless: one Job per setup, ops from the recorded features, `linuxcnc` post → [`gcode/`](gcode/), [`out/cam.json`](out/cam.json) (per op: tool, feed, FreeCAD CycleTime, recount) |
 | [`sim.py`](sim.py) | the voxel check of the posted programs → [`out/sim.json`](out/sim.json) (round 3: the 10 v2 pieces the CAM fixes changed; v1's 27 pieces in [`out/v1/sim.json`](out/v1/sim.json)), [`img/sim-check.png`](img/sim-check.png) (v1) |
-| [`hours.py`](hours.py) | shop hours per piece and per state at the low, expected and high allowances, for an outsourced split, and (round 3) the reviewed case → [`out/hours.md`](out/hours.md), `out/hours.csv`, `out/hours.json` (`by_state`, `cumulative`, `reviewed`) |
+| [`hours.py`](hours.py) | shop hours per piece and per state at the low, expected and high allowances, for an outsourced split, and (round 3) the reviewed case → [`out/hours.md`](out/hours.md), `out/hours.csv`, `out/hours.json` (`by_state`, `cumulative`, `reviewed`; FT-1T3: the state `FT-1T3`, `total`, and outside work per piece) |
 | [`plan.py`](plan.py) | the shop calendar: the progression network's need dates, and when each state's pieces are done for one to three people → [`out/plan.md`](out/plan.md), `out/plan.json` |
 | [`v2_delta.py`](v2_delta.py) | what the CAD v2 model changes in each piece, and the v2 hours (estimate) → [`out/v2/delta.md`](out/v2/delta.md), `out/v2/hours.json`; `plan.py out/v2/hours.json out/v2` → [`out/v2/plan.md`](out/v2/plan.md) |
 | [`setup_sheets.py`](setup_sheets.py) | round 3: a setup sheet per posted mill setup (holding, stock, G54 from a stock corner, tools with stick-outs) → [`out/setup-sheets.md`](out/setup-sheets.md) |
-| [`tables.py`](tables.py) | fills this README's round-3 tables from `out/` (the round-2 tables describe v1 and are no longer regenerated) |
+| [`tables.py`](tables.py) | fills this README's round-3 tables from `out/r3/` and the FT-1T3 tables from `out/` (the round-2 tables describe v1 and are no longer regenerated) |
 | [`drawings.py`](drawings.py) | one sheet per piece → [`drawings/`](drawings/) (PDF), [`img/drawings-contact.png`](img/drawings-contact.png) |
-| [`out/dxf/`](out/dxf/) | flat patterns of the four sheet pieces (cut layer only; bends on the drawings) |
+| [`out/dxf/`](out/dxf/) | flat patterns of the ten sheet pieces (cut layer only; bends on the drawings) |
+| [`out/r3/`](out/r3/) | round 3's outputs (hours, plan, voxel check, CAM summary, setup sheets, pieces), kept when FT-1T3 rebuilt `out/` |
 
 ```bash
 /tmp/venv/bin/python desktop-lpbf/fast-track/fab/parts.py                       # pieces, out/pieces.json, out/dxf

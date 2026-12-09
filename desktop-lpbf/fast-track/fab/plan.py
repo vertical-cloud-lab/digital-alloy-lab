@@ -16,6 +16,11 @@ a working day, for one or two people who both program and cut, pieces taken in t
          also sends out (MK-01, MK-09a, MK-02c/d/e) would arrive on day 5, after S1's need date (day 4) and on S2's
          (day 5), so the calendar keeps them in house.
 "stock day 2" has the McMaster stock in on day 2, the late end of the study's 1-2 days.
+FT-1T3 (2026-12-09): the T3 bed's pieces (hours.py state "FT-1T3") are scheduled last, after FT-1V's, and have no need
+date here: cad/ft_progression.py has no T3 task (fast_track.py t3_tasks() puts "T3 pieces made" after FT-1's and the
+bed in after the first coupons). The T3 block also goes out for wire EDM once its own milling is done: "T3 ready" is
+the later of the T3 pieces and the block's milling plus 6 / 11 / 16 working days (low / expected / high; fast_track.py's
+6-16, an estimate).
 The sheet pieces (hopper walls, shield) go to SendCutSend in every case. The target plates MK-18b are cut in house
 (bandsaw and mill from 1/8 in. plate; the anodising is outside and its lead time was not read).
 
@@ -33,7 +38,9 @@ import ft_progression as FP  # noqa: E402
 
 OUT = HERE / "out"
 DAY = 8.0
-STATES = ("S1", "S2", "FT-0", "FT-1", "FT-1V")
+NET_STATES = ("S1", "S2", "FT-0", "FT-1", "FT-1V")          # the states the progression network has a shop task for
+STATES = NET_STATES + ("FT-1T3",)                            # scheduling order: the T3 bed's pieces last
+EDM_DAYS = {"low": 6, "exp": 11, "high": 16}                 # MK-24's wire EDM, working days (fast_track.py: 6-16)
 SHOP = {"S1": "deck plate and target stand made", "S2": "window stack and beam tube made", "FT-0": "FT-0 parts made",
         "FT-1": "FT-1 parts made", "FT-1V": "cube plates machined"}
 SCN = "A: stages on PCards, cube ordered on day 0"
@@ -49,12 +56,12 @@ def need_dates():
     ms = {m: base[m] for m in FP.MILESTONES}
     out = {}
     for end in (0, 1):                       # 0: early end of every range, 1: late end
-        fixed = {s: base[SHOP[s]][2 + end] for s in STATES}
-        for s in STATES:
+        fixed = {s: base[SHOP[s]][2 + end] for s in NET_STATES}
+        for s in NET_STATES:
             best = None
             for x in [i * 0.5 for i in range(0, 161)]:
                 t = {k: (v[0], v[1], v[2]) for k, v in tasks.items()}
-                for s2 in STATES:
+                for s2 in NET_STATES:
                     if s2 == "FT-1V":
                         continue          # keeps its dependency on the cube's arrival
                     d = x if s2 == s else fixed[s2]
@@ -78,7 +85,7 @@ def milestones(done_day):
     """The network's milestones (weeks, early end) with the shop tasks finishing on the given working days."""
     tasks = FP.tasks_for(SCN)
     t = {k: (v[0], v[1], v[2]) for k, v in tasks.items()}
-    for s in STATES:
+    for s in NET_STATES:
         d = done_day[s]
         t[SHOP[s]] = ((d, d), [], "fixed")
     f = FP.F.forward(t)
@@ -158,15 +165,18 @@ def main():
     rows = json.loads(hp.read_text())["pieces"]
     need = need_dates()
     cube_day = int(need["_cube_arrives"][0])
-    base_ms = milestones({s: need[s]["network_finish_early"] for s in STATES})
+    base_ms = milestones({s: need[s]["network_finish_early"] for s in NET_STATES})
     res = []
     runs = [(c, n, "") for c in ("low", "exp", "high") for n in (1, 2, 3)] + \
         [("exp", 1, "FT-1 plates out"), ("exp", 2, "FT-1 plates out"), ("exp", 2, "stock day 2"), ("exp", 3, "stock day 2")]
     for case, people, variant in runs:
         bys, log = simulate(piece_tasks(rows, case, variant, cube_day), people)
         fin = {s: round(bys[s] / DAY, 2) for s in STATES}
-        late = {s: round(max(0.0, fin[s] - need[s]["early"]), 2) for s in STATES}
-        res.append(dict(case=case, people=people, variant=variant or "base", done_day=fin, late_days=late,
+        late = {s: round(max(0.0, fin[s] - need[s]["early"]), 2) for s in NET_STATES}
+        blk = max(e["end"] for e in log if e["pid"] == "MK-24" and e["kind"] == "floor") / DAY
+        t3 = dict(pieces_done=fin["FT-1T3"], block_milled=round(blk, 2), edm_days=EDM_DAYS[case],
+                  block_back=round(blk + EDM_DAYS[case], 2), ready=round(max(fin["FT-1T3"], blk + EDM_DAYS[case]), 2))
+        res.append(dict(case=case, people=people, variant=variant or "base", done_day=fin, late_days=late, t3=t3,
                         milestones_weeks=milestones(fin),
                         log=log if (case, people, variant) == ("exp", 2, "") else None))
     (od / "plan.json").write_text(json.dumps(dict(method=__doc__.split("\n\n")[1], need=need,
@@ -174,20 +184,22 @@ def main():
     names = {"low": "low", "exp": "expected", "high": "high"}
     short = ["S1", "S2", "FT-0", "FT-1", "FT-1V"]
     L = ["| Hours | People | Variant | Pieces done, working day (need): S1 | S2 | FT-0 | FT-1 | FT-1V | "
+         "FT-1T3 pieces / T3 block back from EDM | "
          "Milestones, weeks: S1 / S2 / FT-0 tracks / FT-1 coupons / FT-1V coupons |",
-         "|---|---:|---|---|---|---|---|---|---|"]
+         "|---|---:|---|---|---|---|---|---|---|---|"]
     for r in res:
         cells = []
-        for s in STATES:
+        for s in NET_STATES:
             d, n = r["done_day"][s], need[s]["early"]
             cells.append(("**%.1f** (%g)" if d > n + 1e-9 else "%.1f (%g)") % (d, n))
+        cells.append("%.1f / %.1f" % (r["t3"]["pieces_done"], r["t3"]["block_back"]))
         ms = [r["milestones_weeks"][m] for m in FP.MILESTONES]
         msb = [base_ms[m] for m in FP.MILESTONES]
         mtxt = " / ".join(("**%.1f**" if round(a_, 1) > round(b_, 1) else "%.1f") % a_ for a_, b_ in zip(ms, msb))
         L.append("| %s | %d | %s | %s | %s |" % (names[r["case"]], r["people"], "–" if r["variant"] == "base" else r["variant"],
                                                   " | ".join(cells), mtxt))
-    L.append("| *network as drawn* | | | %s | %s |" % (
-        " | ".join("%g" % need[s]["network_finish_early"] for s in STATES),
+    L.append("| *network as drawn* | | | %s | - | %s |" % (
+        " | ".join("%g" % need[s]["network_finish_early"] for s in NET_STATES),
         " / ".join("%.1f" % base_ms[m] for m in FP.MILESTONES)))
     (od / "plan.md").write_text("\n".join(L) + "\n")
     print("need (early, late):", {s: (need[s]["early"], need[s]["late"]) for s in short}, "cube", need["_cube_arrives"])

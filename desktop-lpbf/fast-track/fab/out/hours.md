@@ -1,35 +1,45 @@
 | Piece | What | State | Qty | Route | Mill / lathe setups | Holes (tapped) | Program min | CAM h | Setups h | Machine h | Deburr h | Low h | **Expected h** | High h |
 |---|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| MK-01 | Deck plate | S1 | 1 | CNC mill | 2 / 0 | 23 (15) | 10.9 | 2.04 | 2.50 | 0.24 | 0.25 | 1.9 | **5.0** | 6.6 |
-| MK-02a | Window ring | S2 | 1 | CNC mill | 2 / 0 | 8 (0) | 23.1 | 1.82 | 1.50 | 0.39 | 1.00 | 2.8 | **4.7** | 10.8 |
-| MK-02b | Window retaining flange (beam-tube spigot on top) | S2 | 1 | CNC mill | 2 / 0 | 8 (0) | 9.5 | 1.82 | 1.50 | 0.17 | 0.25 | 1.8 | **3.7** | 5.3 |
-| MK-02c | Inner clamp ring (box lid only) | S2 | 1 | CNC mill | 1 / 0 | 11 (11) | 4.2 | 1.27 | 0.75 | 0.11 | 0.25 | 1.4 | **2.4** | 3.2 |
-| MK-02d | Cover-slide holder, base (slide pocket) | S2 | 1 | CNC mill | 1 / 0 | 3 (0) | 5.1 | 1.15 | 0.75 | 0.09 | 0.25 | 1.4 | **2.2** | 3.0 |
-| MK-02e | Cover-slide holder, cover (11.0 tall) | S2 | 1 | CNC mill | 1 / 0 | 3 (0) | 3.8 | 1.15 | 0.75 | 0.07 | 0.25 | 1.4 | **2.2** | 3.0 |
+| MK-01 | Box deck plate 306 x 245 (X-LSM150B, both beds, on the panel studs) | S1 | 1 | CNC mill | 2 / 0 | 27 (15) | 16.4 | 2.10 | 2.50 | 0.34 | 0.25 | 1.9 | **5.2** | 6.8 |
+| MK-01c | Cube deck plate 245 x 245 (FT-1V: X-LSM100B, Ø40 only) | FT-1V | 1 | CNC mill | 2 / 0 | 23 (15) | 10.9 | 2.04 | 2.50 | 0.24 | 0.25 | 1.9 | **5.0** | 6.6 |
+| MK-02a | Window ring Ø120, Ø100.5 seat (box) | S2 | 1 | CNC mill | 2 / 0 | 8 (0) | 17.5 | 1.82 | 1.50 | 0.30 | 1.00 | 2.7 | **4.6** | 10.3 |
+| MK-02b | Window retaining flange Ø120 (box; beam-tube spigot Ø87 on top) | S2 | 1 | CNC mill | 2 / 0 | 8 (0) | 18.8 | 1.82 | 1.50 | 0.32 | 0.25 | 1.9 | **3.9** | 5.5 |
+| MK-02c | Inner clamp ring Ø120 (box) | S2 | 1 | CNC mill | 1 / 0 | 12 (12) | 9.6 | 1.28 | 0.75 | 0.20 | 0.25 | 1.5 | **2.5** | 3.3 |
+| MK-02d | Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2) | S2 | 1 | CNC mill | 1 / 0 | 4 (0) | 17.2 | 1.16 | 0.75 | 0.29 | 0.25 | 1.6 | **2.5** | 3.5 |
+| MK-02e | Cover-slide holder cover Ø120 (box, 10.8 tall) | S2 | 1 | CNC mill | 1 / 0 | 4 (0) | 12.9 | 1.16 | 0.75 | 0.22 | 0.25 | 1.5 | **2.4** | 3.3 |
+| MK-02g | Window ring Ø100, Ø50.8 seat (cube) | FT-1V | 1 | CNC mill | 2 / 0 | 8 (0) | 23.1 | 1.82 | 1.50 | 0.39 | 1.00 | 2.8 | **4.7** | 10.8 |
+| MK-02h | Window retaining flange Ø100 (cube; beam-tube spigot on top) | FT-1V | 1 | CNC mill | 2 / 0 | 8 (0) | 9.5 | 1.82 | 1.50 | 0.17 | 0.25 | 1.8 | **3.7** | 5.3 |
+| MK-02i | Cover-slide holder base Ø70, Ø44 opening (cube) | FT-1V | 1 | CNC mill | 1 / 0 | 3 (0) | 5.1 | 1.15 | 0.75 | 0.09 | 0.25 | 1.4 | **2.2** | 3.0 |
+| MK-02j | Cover-slide holder cover Ø70 (cube, 11.0 tall) | FT-1V | 1 | CNC mill | 1 / 0 | 3 (0) | 3.8 | 1.15 | 0.75 | 0.07 | 0.25 | 1.4 | **2.2** | 3.0 |
 | MK-02f | Cover-slide drop tube from the cube top plate (84.8 long, two flanges) | FT-1V | 1 | lathe + CNC mill | 2 / 2 | 7 (3) | 0.8 | 2.80 | 2.50 | 0.47 | 0.25 | 2.8 | **6.0** | 8.8 |
-| MK-03 | Well block, 40.00 H7 bore | FT-0 | 1 | CNC mill | 3 / 0 | 13 (8) | 10.9 | 2.49 | 2.25 | 0.39 | 0.25 | 2.3 | **5.4** | 12.9 |
+| MK-03 | Well block, 40.00 H7 bore | FT-0 | 1 | CNC mill | 3 / 0 | 16 (11) | 11.0 | 2.54 | 2.25 | 0.40 | 0.25 | 2.4 | **5.4** | 13.0 |
 | MK-03s | Macor standoffs (4) | FT-0 | 4 | lathe (carbide, slow) or diamond saw + drill | 0 / 2 | 0 (0) | 0.0 | 0.25 | 1.00 | 0.53 | 0.40 | 2.3 | **2.2** | 3.5 |
 | MK-04 | Heater plate | FT-0 | 1 | lathe + CNC mill | 3 / 2 | 7 (4) | 2.2 | 3.40 | 3.25 | 0.14 | 0.25 | 2.8 | **7.0** | 10.4 |
 | MK-05 | Substrate discs (10) | FT-0 | 10 | lathe + CNC mill | 1 / 2 | 3 (0) | 1.1 | 2.15 | 1.75 | 0.50 | 0.70 | 2.9 | **5.1** | 7.1 |
 | MK-06a | Piston rod, box (84.6 long) | FT-0 | 1 | cut-off saw + lathe + CNC mill | 2 / 2 | 1 (0) | 2.0 | 2.71 | 2.50 | 0.69 | 0.25 | 3.0 | **6.2** | 9.1 |
 | MK-06b | Piston rod, cube, 21 mm longer (105.6 long) | FT-1V | 1 | cut-off saw + lathe + CNC mill | 2 / 2 | 1 (0) | 2.0 | 2.71 | 2.50 | 0.69 | 0.25 | 3.0 | **6.2** | 9.1 |
+| MK-06c | Piston rod, box, T3 bed (84.6 long) | FT-1T3 | 1 | cut-off saw + lathe + CNC mill | 2 / 2 | 1 (0) | 3.4 | 2.71 | 2.50 | 0.85 | 0.25 | 3.1 | **6.3** | 9.3 |
+| MK-06d | Piston rod, box, Ø25 bed (84.6 long) | FT-1T3 | 1 | cut-off saw + lathe + CNC mill | 1 / 2 | 1 (0) | 0.0 | 2.12 | 1.75 | 0.59 | 0.25 | 2.5 | **4.7** | 6.8 |
 | MK-07 | Rod gland plate, 2 x AS568-112 rod seals | FT-0 | 1 | CNC mill + lathe (4-jaw) | 2 / 1 | 6 (2) | 13.1 | 2.79 | 2.00 | 0.28 | 1.00 | 3.0 | **6.1** | 13.4 |
 | MK-08a | Hopper wall A (with both end walls) | FT-1 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.33 | 0.25 | 1.1 | **1.1** | 1.2 |
 | MK-08b | Hopper wall B (with rivet flanges) | FT-1 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.33 | 0.25 | 1.1 | **1.1** | 1.2 |
 | MK-08c | Cord clamp | FT-1 | 1 | CNC mill | 3 / 0 | 2 (2) | 3.7 | 2.33 | 2.25 | 0.07 | 0.25 | 2.0 | **4.9** | 7.2 |
-| MK-08d | Hopper arm | FT-1 | 1 | CNC mill | 3 / 0 | 3 (2) | 1.0 | 2.34 | 2.25 | 0.03 | 0.25 | 2.0 | **4.9** | 7.1 |
+| MK-08d | Hopper arm, Ø40 (X-LSM150B, 69 long) | FT-1 | 1 | CNC mill | 3 / 0 | 3 (2) | 1.1 | 2.34 | 2.25 | 0.03 | 0.25 | 2.0 | **4.9** | 7.1 |
+| MK-08f | Hopper arm, Ø40 (cube's X-LSM100B, 45 long) | FT-1V | 1 | CNC mill | 3 / 0 | 3 (2) | 1.0 | 2.34 | 2.25 | 0.03 | 0.25 | 2.0 | **4.9** | 7.1 |
 | MK-08e | Carriage bracket (L: 6 mm foot on the X-LSM100B carriage, 8 mm upright) | FT-1 | 1 | CNC mill | 3 / 0 | 5 (1) | 10.1 | 2.38 | 2.25 | 0.18 | 0.25 | 2.1 | **5.0** | 7.5 |
 | MK-09a | Scan-head flange plate (on the head's entrance face, between the cross-beams) | S1 | 1 | CNC mill | 3 / 0 | 18 (8) | 23.8 | 2.57 | 3.75 | 0.43 | 0.25 | 2.4 | **7.0** | 9.2 |
 | MK-09c | Angle brackets, plates to the cross-beams (4: 2 flange plate, 2 far-side plate) | S1 | 4 | saw + CNC mill | 2 / 0 | 3 (0) | 0.2 | 1.74 | 1.50 | 0.01 | 0.40 | 1.8 | **3.7** | 5.2 |
 | MK-09d | Head-plate top flange on both cross-beams | S1 | 1 | CNC mill | 2 / 0 | 14 (0) | 39.7 | 1.91 | 2.50 | 0.67 | 0.25 | 2.3 | **5.3** | 6.9 |
 | MK-09e | Head-plate gussets (3) | S1 | 3 | CNC mill | 3 / 0 | 4 (4) | 7.0 | 2.36 | 2.25 | 0.17 | 0.35 | 2.2 | **5.1** | 7.4 |
 | MK-09f | Head far-side support plate, between both cross-beams (g3) | S1 | 1 | CNC mill | 2 / 0 | 8 (4) | 12.1 | 1.82 | 2.50 | 0.22 | 0.25 | 1.8 | **4.8** | 6.3 |
-| MK-10a | Beam tube centre section, long (121.5 long), split in two half-shells | S2 | 1 | saw + lathe + CNC mill + slitting saw | 2 / 2 | 8 (8) | 0.1 | 2.82 | 2.50 | 0.68 | 0.25 | 3.0 | **6.2** | 9.1 |
-| MK-10b | Beam tube centre section, short (21.7 long), split in two half-shells | FT-1V | 1 | saw + lathe + CNC mill + slitting saw | 2 / 2 | 8 (8) | 0.1 | 2.82 | 2.50 | 0.68 | 0.25 | 3.0 | **6.2** | 9.1 |
-| MK-10c | Lens collar with the tube's upper spigot (on the lens) | S2 | 1 | CNC mill | 3 / 0 | 4 (4) | 26.7 | 2.36 | 2.25 | 0.46 | 0.25 | 2.4 | **5.3** | 7.7 |
+| MK-10a | Beam tube center section, long (box), Ø95 (124.6 long), split in two half-shells | S2 | 1 | saw + lathe + CNC mill + slitting saw | 2 / 2 | 8 (8) | 0.1 | 2.82 | 2.50 | 0.85 | 0.25 | 3.1 | **6.4** | 9.3 |
+| MK-10b | Beam tube center section, short (cube), Ø60 (21.7 long), split in two half-shells | FT-1V | 1 | saw + lathe + CNC mill + slitting saw | 2 / 2 | 8 (8) | 0.1 | 2.82 | 2.50 | 0.68 | 0.25 | 3.0 | **6.2** | 9.1 |
+| MK-10c | Lens collar with the tube's upper spigot Ø87 (box) | S2 | 1 | CNC mill | 3 / 0 | 4 (4) | 29.6 | 2.36 | 2.25 | 0.51 | 0.25 | 2.5 | **5.4** | 7.8 |
+| MK-10d | Lens collar with the tube's upper spigot Ø53 (cube) | FT-1V | 1 | CNC mill | 3 / 0 | 4 (4) | 26.6 | 2.36 | 2.25 | 0.46 | 0.25 | 2.4 | **5.3** | 7.7 |
 | MK-11a | Slot nozzle 45 x 4 | FT-0 | 1 | CNC mill | 4 / 0 | 3 (0) | 12.1 | 2.94 | 3.00 | 0.21 | 0.25 | 2.5 | **6.4** | 9.5 |
 | MK-11b | Exhaust collector | FT-0 | 1 | CNC mill | 4 / 0 | 3 (0) | 11.9 | 2.94 | 3.00 | 0.21 | 0.25 | 2.5 | **6.4** | 9.5 |
-| MK-12 | Stage shield | FT-1 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.00 | 0.25 | 0.8 | **0.8** | 0.8 |
+| MK-12 | Stage shield, X-LSM150B (box) (217 long) | FT-1 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.00 | 0.25 | 0.8 | **0.8** | 0.8 |
+| MK-12b | Stage shield, X-LSM100B (cube) (166 long) | FT-1V | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.00 | 0.25 | 0.8 | **0.8** | 0.8 |
 | MK-13 | Cube top plate (Ideal Vacuum P108171 blank: window ring, drop tube, camera port) | FT-1V | 1 | CNC mill + tilted setup | 2 / 0 | 16 (16) | 6.2 | 1.94 | 2.50 | 1.16 | 1.00 | 3.5 | **6.6** | 8.6 |
 | MK-14 | Cube bottom plate (P108171 blank, bored for the rod gland) | FT-1V | 1 | CNC mill | 2 / 0 | 8 (4) | 3.8 | 1.82 | 2.50 | 0.08 | 1.00 | 2.5 | **5.4** | 6.9 |
 | MK-15a | Piston-stage bracket plate | FT-1 | 1 | CNC mill | 2 / 0 | 8 (0) | 13.0 | 1.82 | 2.50 | 0.22 | 0.25 | 1.8 | **4.8** | 6.3 |
@@ -42,26 +52,49 @@
 | MK-18b | Target plate 80 x 80 x 1/8 in., black anodised | S1 | 2 | sheet: laser-cut (SendCutSend) or bandsaw + mill; anodise outside | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.10 | 0.25 | 0.8 | **0.8** | 0.9 |
 | MK-19 | Port ring: camera port (MK-19) and the two light ports (MK-21), one design (x3) | FT-0 | 3 | CNC mill | 2 / 0 | 4 (0) | 17.6 | 1.76 | 1.50 | 0.31 | 1.10 | 2.8 | **4.7** | 6.2 |
 | MK-20a | Camera post foot (bonded to the door or the top plate) | FT-0 | 1 | lathe | 0 / 2 | 0 (0) | 0.0 | 0.25 | 1.00 | 0.07 | 0.25 | 1.7 | **1.6** | 2.6 |
-| MK-20c | Scheimpflug wedges, C-mount (2: 2.96 deg box, 2.34 deg cube) | FT-0 | 2 | lathe + sine vise | 0 / 2 | 0 (0) | 0.0 | 0.25 | 1.00 | 1.32 | 0.30 | 3.0 | **2.9** | 4.5 |
+| MK-20c | Scheimpflug wedges, C-mount (3: 1.7 deg T3, 3.4 deg box, 2.3 deg cube) | FT-0 | 3 | lathe + sine vise | 0 / 2 | 0 (0) | 0.0 | 0.25 | 1.00 | 1.81 | 0.35 | 3.5 | **3.4** | 5.3 |
 | MK-21c | Light-port bores in the cube's left plate and door (2 Ideal Vacuum E2 plates) | FT-1V | 2 | tilted setup on the mill | 0 / 0 | 0 (0) | 0.0 | 0.00 | 0.00 | 2.33 | 1.05 | 3.4 | **3.4** | 4.5 |
 | MK-22a | Coaxial branch plate: SM1 bore and 30 mm cage on the mirror block's back face | S1 | 1 | CNC mill | 2 / 0 | 8 (0) | 6.6 | 1.82 | 1.50 | 0.12 | 0.25 | 1.7 | **3.7** | 5.2 |
 | MK-22b | Collimator clamp block, hung under the front cross-beam | S1 | 1 | CNC mill + saw slit | 4 / 0 | 3 (0) | 14.7 | 2.94 | 3.00 | 0.42 | 0.25 | 2.7 | **6.6** | 9.8 |
-| MK-23 | Deck clamps on the box's panel studs (4) | S2 | 4 | saw + CNC mill | 1 / 0 | 1 (0) | 0.5 | 1.11 | 0.75 | 0.02 | 0.40 | 1.4 | **2.3** | 3.0 |
+| MK-24 | T3 well block 132 x 91 x 40 (bore and overflow slot by wire EDM) | FT-1T3 | 1 | CNC mill + wire EDM (outside service, estimate) | 4 / 0 | 15 (8) | 6.3 | 3.12 | 3.00 | 0.89 | 0.25 | 3.2 | **7.3** | 10.7 |
+| MK-24s | Macor standoffs for the T3 block (4) | FT-1T3 | 4 | lathe (carbide, slow) or diamond saw + drill | 0 / 2 | 0 (0) | 0.0 | 0.25 | 1.00 | 0.53 | 0.40 | 2.3 | **2.2** | 3.5 |
+| MK-25 | T3 heater plate 112 x 51 x 24 | FT-1T3 | 1 | CNC mill | 3 / 0 | 12 (1) | 14.6 | 2.48 | 2.25 | 0.61 | 0.25 | 2.6 | **5.6** | 13.6 |
+| MK-26 | T3 substrates 112 x 51 x 6 (4) | FT-1T3 | 4 | CNC mill | 2 / 0 | 6 (4) | 5.9 | 1.79 | 1.50 | 0.17 | 0.40 | 1.9 | **3.9** | 5.4 |
+| MK-27a | T3 slot nozzle body 130 x 28 (120 x 4 slot, plenum, 30-hole distributor) | FT-1T3 | 1 | CNC mill | 4 / 0 | 36 (2) | 12.4 | 3.44 | 3.00 | 0.22 | 0.25 | 2.5 | **6.9** | 9.9 |
+| MK-27c | T3 exhaust collector body 135 x 20 (125 x 6 opening, baffle, rear manifold, end ports) | FT-1T3 | 1 | CNC mill | 5 / 0 | 29 (0) | 8.6 | 3.94 | 3.75 | 0.15 | 0.25 | 2.8 | **8.1** | 11.9 |
+| MK-27b | Base plate for the T3 nozzle, 0.080 in. 6061 (130 x 28) | FT-1T3 | 1 | sheet: laser-cut (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.20 | 0.25 | 0.9 | **0.9** | 1.1 |
+| MK-27d | Base plate for the T3 collector, 0.080 in. 6061 (135 x 20) | FT-1T3 | 1 | sheet: laser-cut (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.20 | 0.25 | 0.9 | **0.9** | 1.1 |
+| MK-28a | T3 hopper wall A (with both end walls) | FT-1T3 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.58 | 0.25 | 1.3 | **1.3** | 1.6 |
+| MK-28b | T3 hopper wall B (with rivet flanges) | FT-1T3 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.08 | 0.25 | 0.8 | **0.8** | 0.9 |
+| MK-28c | T3 cord clamp (4 x 57 x 40.5, screwed to wall A above the V) | FT-1T3 | 1 | CNC mill | 3 / 0 | 2 (2) | 4.3 | 2.33 | 2.25 | 0.08 | 0.25 | 2.0 | **4.9** | 7.2 |
+| MK-28d | T3 hopper arm (55 long) | FT-1T3 | 1 | CNC mill | 3 / 0 | 3 (2) | 1.1 | 2.34 | 2.25 | 0.03 | 0.25 | 2.0 | **4.9** | 7.1 |
+| MK-28e | T3 carriage bracket (L: 6 mm foot on the X-LSM150B carriage, 8 mm upright 127 tall) | FT-1T3 | 1 | CNC mill | 3 / 0 | 5 (1) | 15.7 | 2.38 | 2.25 | 0.27 | 0.25 | 2.2 | **5.2** | 7.7 |
+| MK-29a | Ø25 sleeve in the Ø40 well (Ø39.8 x Ø25.00 H7 x 40, Ø60 flange with a flat) | FT-1T3 | 1 | lathe + CNC mill | 1 / 2 | 3 (0) | 0.7 | 2.15 | 1.75 | 0.27 | 0.25 | 2.2 | **4.4** | 10.4 |
+| MK-29b | Ø25 substrate discs (10) | FT-1T3 | 10 | lathe + CNC mill | 1 / 2 | 2 (0) | 0.7 | 2.13 | 1.75 | 0.36 | 0.70 | 2.8 | **4.9** | 6.9 |
+| MK-29c | Ø25 heater plate (Ø24.8 x 24, one heater on the axis) | FT-1T3 | 1 | lathe + CNC mill | 3 / 2 | 4 (3) | 0.2 | 3.36 | 3.25 | 0.08 | 0.25 | 2.7 | **6.9** | 10.2 |
+| MK-29d | Hopper outlet inserts, 30 mm (2 blocks for the Ø40 hopper) | FT-1T3 | 2 | CNC mill | 1 / 0 | 0 (0) | 0.4 | 1.10 | 0.75 | 0.17 | 0.30 | 1.5 | **2.3** | 3.2 |
+| MK-30 | T3 overflow cup (inside 7.4 x 58 x 20.7) | FT-1T3 | 1 | CNC mill | 2 / 0 | 0 (0) | 1.3 | 1.70 | 1.50 | 0.03 | 0.25 | 1.6 | **3.5** | 5.0 |
 
 | State | Pieces | Low / expected / high h | Cumulative low / expected / high h | Study | Cumulative at $65/h, low / expected / high | Outsourced split, BYU h (cumulative) |
 |---|---:|---|---|---|---|---:|
-| S1 | 10 | 19.3 / 45.8 / 62.7 | 19.3 / **45.8** / 62.7 | - | $1,260 / 2,980 / 4,080 | 30.3 (30.3) |
-| S2 | 8 | 15.5 / 29.1 / 45.1 | 34.8 / **74.9** / 107.8 | - | $2,260 / 4,870 / 7,010 | 26.3 (56.6) |
-| FT-0 | 14 | 31.1 / 58.1 / 94.6 | 65.9 / **133.1** / 202.4 | 10-15 h | $4,280 / 8,650 / 13,160 | 58.1 (114.8) |
-| FT-1 | 9 | 15.4 / 32.9 / 46.5 | 81.2 / **166.0** / 248.9 | 25-40 h | $5,280 / 10,790 / 16,180 | 27.7 (142.4) |
-| FT-1V | 6 | 18.1 / 33.8 / 47.0 | 99.3 / **199.8** / 295.9 | 30-48 h | $6,450 / 12,980 / 19,230 | 33.8 (176.2) |
+| S1 | 10 | 19.4 / 45.9 / 63.0 | 19.4 / **45.9** / 63.0 | - | $1,260 / 2,990 / 4,090 | 30.3 (30.3) |
+| S2 | 7 | 14.8 / 27.6 / 43.0 | 34.2 / **73.5** / 106.0 | - | $2,220 / 4,780 / 6,890 | 24.4 (54.7) |
+| FT-0 | 14 | 31.6 / 58.7 / 95.5 | 65.8 / **132.3** / 201.4 | 10-15 h | $4,280 / 8,600 / 13,090 | 58.7 (113.4) |
+| FT-1 | 9 | 15.4 / 32.9 / 46.5 | 81.2 / **165.2** / 247.9 | 25-40 h | $5,270 / 10,740 / 16,110 | 27.7 (141.1) |
+| FT-1T3 (after FT-1) | 20 | 42.0 / 86.0 / 133.4 | 123.2 / **251.2** / 381.4 | 40-60 h | $8,010 / 16,330 / 24,790 | 86.0 (227.1) |
+| FT-1V (after FT-1) | 14 | 32.3 / 62.7 / 91.3 | 113.5 / **227.9** / 339.2 | 30-48 h | $7,380 / 14,810 / 22,050 | 57.3 (198.4) |
+| every piece | 74 | | 155.5 / **313.9** / 472.6 | | $10,110 / 20,400 / 30,720 | 284.4 |
+
+FT-1T3 and FT-1V each build on FT-1, so their cumulative figures do not include each other. Outside work (not in the hours): MK-24: wire EDM, outside: the 112.2 x 51.2 R5 bore (318 mm of path) and the 5 x 57 overflow slot (124 mm) through 40 mm of 6061, rough and two skims, $350-1,250, 6-16 working days (estimate, no shop asked: wire time from PR 339 §4.1 (FT-1T's 112.2 x 34.2 bore, 3-5 h) scaled by the cut length (x 1.56, same 40 mm); cost parts.csv F1e's $250-900 for the bore scaled by the cut area (x 1.39 with the slot); lead time fast_track.py's 6-16 working days).
 
 Round 3, the reviewed case (review-r3.md section 4 per piece; programs fixed and proven out):
 
 | State | Mill / lathe setups (cumulative) | Machinist, cumulative h | Machinist and student, cumulative h | The set's low / expected / high, cumulative h |
 |---|---|---|---|---|
-| S1 | 22 / 0 | 27.3-34.8 | 32.5-44.0 | 19.3 / 45.8 / 62.7 |
-| S2 | 35 / 2 | 46.4-58.6 | 55.8-74.9 | 34.8 / 74.9 / 107.8 |
-| FT-0 | 58 / 15 | 86.2-110.7 | 104.9-144.5 | 65.9 / 133.1 / 202.4 |
-| FT-1 | 75 / 15 | 106.8-137.4 | 128.9-177.5 | 81.2 / 166.0 / 248.9 |
-| FT-1V | 85 / 21 | 131.9-173.1 | 161.1-227.8 | 99.3 / 199.8 / 295.9 |
+| S1 | 22 / 0 | 27.4-35.0 | 32.6-44.1 | 19.4 / 45.9 / 63.0 |
+| S2 | 34 / 2 | 45.8-58.0 | 54.9-74.0 | 34.2 / 73.5 / 106.0 |
+| FT-0 | 57 / 15 | 86.3-111.7 | 105.1-146.0 | 65.8 / 132.3 / 201.4 |
+| FT-1 | 74 / 15 | 107.0-138.4 | 129.0-178.9 | 81.2 / 165.2 / 247.9 |
+| FT-1T3 | 112 / 27 | 162.6-212.3 | 196.4-275.3 | 123.2 / 251.2 / 381.4 |
+| FT-1V | 98 / 21 | 150.3-196.8 | 183.0-257.8 | 113.5 / 227.9 / 339.2 |
+| FT-1T3 alone | 38 / 12 | 55.6-73.9 | 67.4-96.4 | 42.0 / 86.0 / 133.4 |

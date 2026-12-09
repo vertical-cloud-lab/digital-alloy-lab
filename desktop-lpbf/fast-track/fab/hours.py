@@ -18,6 +18,12 @@ Modern Machine Shop's survey that PR 266's hours.py cites), 2.0 h on a blank ove
 FreeCAD's own cycle time in place of the recount; lathe and hand steps x 1.5; and the three tight-fit pieces (MK-03's
 H7 bore, MK-07's rod gland, MK-02a's window seat) made twice (setups, machine and inspection again, CAM reused).
 
+FT-1T3 (2026-12-09): the T3 bed's pieces (MK-24 to MK-30, the T3 and Ø25 beds' rods MK-06c/d) are a state of their
+own, "FT-1T3", after FT-1 (fast_track.py t3_tasks(): FT-1's first coupons are on the Ø40, the T3 bed goes in after).
+by_state["FT-1T3"] counts those pieces alone; cumulative["FT-1T3"] is FT-1's cumulative plus them; cumulative["FT-1V"]
+is FT-1's plus FT-1V's (the cube runs the Ø40 only), so neither includes the other. Work sent out (MK-24's wire EDM) is
+not shop time: its cost and lead time are listed per piece ("outside") and per state (outside_usd_low/high).
+
     /tmp/venv/bin/python desktop-lpbf/fast-track/fab/hours.py   -> out/hours.csv, out/hours.json, out/hours.md
 """
 from __future__ import annotations
@@ -33,21 +39,27 @@ sys.path.insert(0, str(HERE))
 import tools as T  # noqa: E402
 
 OUT = HERE / "out"
-STATES = ("S1", "S2", "FT-0", "FT-1", "FT-1V")
-STUDY = {"FT-0": (10, 15), "FT-1": (25, 40), "FT-1V": (30, 48)}       # fast_track.py / parts.csv F2a-c
+STATES = ("S1", "S2", "FT-0", "FT-1", "FT-1T3", "FT-1V")
+PARENT = {"S1": None, "S2": "S1", "FT-0": "S2", "FT-1": "FT-0", "FT-1T3": "FT-1", "FT-1V": "FT-1"}   # cumulative chain
+STUDY = {"FT-0": (10, 15), "FT-1": (25, 40), "FT-1T3": (40, 60), "FT-1V": (30, 48)}   # fast_track.py / parts.csv F2a-d
 A = T.ALLOW
 HIGH = dict(setup_vise=1.5, setup_large=2.0, setup_lathe=1.0, est_factor=1.5)
-REMAKE = {"MK-03", "MK-07", "MK-02a"}      # tightest fits: made twice in the high case
+REMAKE = {"MK-03", "MK-07", "MK-02a", "MK-02g", "MK-25", "MK-29a"}   # tightest fits: made twice in the high case
 LATHE_SETUPS = {"MK-03s": 2, "MK-04": 2, "MK-05": 2, "MK-06a": 2, "MK-06b": 2, "MK-07": 1, "MK-10a": 2, "MK-10b": 2,
-                "MK-02f": 2, "MK-20a": 2, "MK-20c": 2}
+                "MK-02f": 2, "MK-20a": 2, "MK-20c": 2,
+                "MK-24s": 2, "MK-06c": 2, "MK-06d": 2, "MK-29a": 2, "MK-29b": 2, "MK-29c": 2}
 # outsourced split: sheet parts and flat plates go out; turned, sealing and precision pieces stay in
-OUT_SHEET = {"MK-08a", "MK-08b", "MK-12", "MK-18b", "MK-17b"}
-OUT_PLATE = {"MK-01", "MK-09a", "MK-09d", "MK-09f", "MK-15a", "MK-15b", "MK-02c", "MK-02d", "MK-02e"}
+OUT_SHEET = {"MK-08a", "MK-08b", "MK-12", "MK-12b", "MK-18b", "MK-17b", "MK-27b", "MK-27d", "MK-28a", "MK-28b"}
+OUT_PLATE = {"MK-01", "MK-01c", "MK-09a", "MK-09d", "MK-09f", "MK-15a", "MK-15b", "MK-02c", "MK-02d", "MK-02e",
+             "MK-02i", "MK-02j"}
 # what BYU still does on an outsourced plate: (setups, minutes of machine time) for c'bores, c'sinks and taps
-PLATE_SECONDARY = {"MK-01": "4 c'bores and 15 taps by hand after SendCutSend cuts the profile and drills",
+PLATE_SECONDARY = {"MK-01": "8 c'bores and the 4 panel studs' counterbores (both faces) and 15 taps by hand after "
+                            "SendCutSend cuts the profile and drills",
+                   "MK-01c": "4 c'bores and the cube's taps by hand after SendCutSend cuts the profile and drills",
+                   "MK-02i": "slide pocket (one mill setup)", "MK-02j": "none",
                    "MK-09a": "4 c'bores, 6 c'sinks, 8 taps (one setup and hand taps)",
                    "MK-09d": "12 c'bores (one setup)", "MK-09f": "4 c'bores, 4 taps (one setup)", "MK-15a": "4 c'bores", "MK-15b": "8 taps by hand (both faces)",
-                   "MK-02c": "11 taps by hand", "MK-02d": "slide pocket 1.2 deep (one mill setup)", "MK-02e": "none"}
+                   "MK-02c": "12 taps by hand", "MK-02d": "slide pocket 1.3 deep (one mill setup)", "MK-02e": "none"}
 
 
 # round 3: a "reviewed" case, the CAM review's sensitivity (review-r3.md section 4) per piece. It takes the programs
@@ -147,12 +159,16 @@ def piece_hours(p, cam_setups):
         how = "SendCutSend (plate: profile and holes; 6061 up to 1/2 in.); BYU: " + sec
     else:
         byu_out, how = total, "in house"
+    o = p.get("outside") or {}
     return dict(pid=pid, mk=p["mk"], name=p["name"], state=p["state"], qty=qty, route=route, stock=p["stock"],
                 stock_pn=p["stock_pn"], mill_setups=n_mill, lathe_setups=n_lathe, holes=holes, tapped=taps,
                 cam_h=round(cam, 2), setup_h=round(setups, 2), program_min=round(prog_min * qty, 1),
                 freecad_min=round(fc_min * qty, 1), machine_min=round(mill_min_total, 1), lathe_min=round(lathe_min, 1),
                 manual_min=round(manual_min, 1), run_h=round(run, 2), deburr_h=round(deb, 2), total_h=round(total, 2),
-                low_h=round(low, 2), high_h=round(high, 2), split=how, byu_h_split=round(byu_out, 2), seal=p["seal"], large=large)
+                low_h=round(low, 2), high_h=round(high, 2), split=how, byu_h_split=round(byu_out, 2), seal=p["seal"], large=large,
+                outside=o.get("what", ""), outside_usd_low=(o.get("usd") or (0, 0))[0],
+                outside_usd_high=(o.get("usd") or (0, 0))[1], outside_days=("%d-%d" % tuple(o["lead_days"])) if o else "",
+                outside_basis=o.get("basis", ""))
 
 
 def main():
@@ -163,7 +179,8 @@ def main():
         by.setdefault(s["pid"], []).append(s)
     rows = [piece_hours(p, by.get(p["pid"], [])) for p in spec["pieces"]]
     # per state (the state that first needs each piece) and cumulative (the machine)
-    st = {s: dict(h=0.0, low=0.0, high=0.0, split=0.0, prog=0.0, cam=0.0, n=0) for s in STATES}
+    st = {s: dict(h=0.0, low=0.0, high=0.0, split=0.0, prog=0.0, cam=0.0, n=0, outside_usd_low=0.0,
+                  outside_usd_high=0.0) for s in STATES}
     for r in rows:
         d = st[r["state"]]
         d["h"] += r["total_h"]
@@ -173,11 +190,19 @@ def main():
         d["split"] += r["byu_h_split"]
         d["prog"] += r["program_min"]
         d["n"] += 1
-    cum, c = {}, dict(h=0.0, low=0.0, high=0.0, split=0.0, cam=0.0)
-    for s in STATES:
-        for k in c:
-            c[k] += st[s][k]
-        cum[s] = dict(c)
+        d["outside_usd_low"] += r["outside_usd_low"]
+        d["outside_usd_high"] += r["outside_usd_high"]
+
+    def chain(s):
+        out = []
+        while s:
+            out.append(s)
+            s = PARENT[s]
+        return out[::-1]
+
+    keys = ("h", "low", "high", "split", "cam", "n", "outside_usd_low", "outside_usd_high")
+    cum = {s: {k: sum(st[a][k] for a in chain(s)) for k in keys} for s in STATES}
+    total = {k: sum(st[a][k] for a in STATES) for k in keys}
     with open(OUT / "hours.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
@@ -196,17 +221,20 @@ def main():
         d["mill_setups"] += r["mill_setups"]
         d["lathe_setups"] += r["lathe_setups"]
         rv_pc[r["pid"]] = dict(machinist=[round(v, 2) for v in q["mach"]], student=[round(v, 2) for v in q["stu"]])
-    rv_cum, c2 = {}, {k: 0.0 for k in rv_st["S1"]}
-    for s in STATES:
-        for k in c2:
-            c2[k] += rv_st[s][k]
-        rv_cum[s] = dict(c2)
+    rv_cum = {s: {k: sum(rv_st[a][k] for a in chain(s)) for k in rv_st["S1"]} for s in STATES}
+    rv_tot = {k: sum(rv_st[a][k] for a in STATES) for k in rv_st["S1"]}
     reviewed = dict(basis="round 3: review-r3.md section 4's sensitivity per piece (hours.py REVIEWED); an estimate",
                     allowances=REVIEWED, by_state={s: {k: round(v, 2) for k, v in rv_st[s].items()} for s in STATES},
-                    cumulative={s: {k: round(v, 2) for k, v in rv_cum[s].items()} for s in STATES}, pieces=rv_pc)
-    out = dict(method=__doc__.split("\n\n")[1], rate_usd_h=T.RATE_USD_H, pieces=rows,
-               by_state={s: {k: round(v, 2) for k, v in st[s].items()} for s in STATES},
-               cumulative={s: {k: round(v, 2) for k, v in cum[s].items()} for s in STATES}, study=STUDY,
+                    cumulative={s: {k: round(v, 2) for k, v in rv_cum[s].items()} for s in STATES},
+                    total={k: round(v, 2) for k, v in rv_tot.items()}, pieces=rv_pc)
+    by_state = {s: {k: round(v, 2) for k, v in st[s].items()} for s in STATES}
+    for s in STATES:                  # the reviewed case beside the set's, per state (not cumulative)
+        by_state[s]["reviewed"] = dict(machinist=[round(rv_st[s]["machinist_low"], 2), round(rv_st[s]["machinist_high"], 2)],
+                                       student=[round(rv_st[s]["student_low"], 2), round(rv_st[s]["student_high"], 2)])
+    out = dict(method=__doc__.split("\n\n")[1], states=dict(order=STATES, parent=PARENT, note=__doc__.split("\n\n")[2]),
+               rate_usd_h=T.RATE_USD_H, pieces=rows, by_state=by_state,
+               cumulative={s: {k: round(v, 2) for k, v in cum[s].items()} for s in STATES},
+               total={k: round(v, 2) for k, v in total.items()}, study=STUDY,
                high_allowances=dict(HIGH, remake=sorted(REMAKE)), reviewed=reviewed)
     (OUT / "hours.json").write_text(json.dumps(out, indent=1))
     # markdown
@@ -224,10 +252,17 @@ def main():
     for s in STATES:
         stu = STUDY.get(s)
         L.append("| %s | %d | %.1f / %.1f / %.1f | %.1f / **%.1f** / %.1f | %s | $%s / %s / %s | %.1f (%.1f) |" % (
-            s, st[s]["n"], st[s]["low"], st[s]["h"], st[s]["high"], cum[s]["low"], cum[s]["h"], cum[s]["high"],
-            ("%d-%d h" % stu) if stu else "-",
+            s + (" (after FT-1)" if s in ("FT-1T3", "FT-1V") else ""), st[s]["n"], st[s]["low"], st[s]["h"],
+            st[s]["high"], cum[s]["low"], cum[s]["h"], cum[s]["high"], ("%d-%d h" % stu) if stu else "-",
             *[format(int(round(cum[s][k_] * T.RATE_USD_H, -1)), ",") for k_ in ("low", "h", "high")],
             st[s]["split"], cum[s]["split"]))
+    L.append("| every piece | %d | | %.1f / **%.1f** / %.1f | | $%s / %s / %s | %.1f |" % (
+        total["n"], total["low"], total["h"], total["high"],
+        *[format(int(round(total[k_] * T.RATE_USD_H, -1)), ",") for k_ in ("low", "h", "high")], total["split"]))
+    L += ["", "FT-1T3 and FT-1V each build on FT-1, so their cumulative figures do not include each other. Outside work "
+          "(not in the hours): " + "; ".join("%s: %s, $%s-%s, %s working days (%s)" % (
+              r["pid"], r["outside"], format(int(r["outside_usd_low"]), ","), format(int(r["outside_usd_high"]), ","),
+              r["outside_days"], r["outside_basis"]) for r in rows if r["outside"]) + "."]
     L += ["", "Round 3, the reviewed case (review-r3.md section 4 per piece; programs fixed and proven out):", "",
           "| State | Mill / lathe setups (cumulative) | Machinist, cumulative h | Machinist and student, cumulative h "
           "| The set's low / expected / high, cumulative h |", "|---|---|---|---|---|"]
@@ -236,6 +271,10 @@ def main():
         L.append("| %s | %d / %d | %.1f-%.1f | %.1f-%.1f | %.1f / %.1f / %.1f |" % (
             s, a["mill_setups"], a["lathe_setups"], a["machinist_low"], a["machinist_high"], a["student_low"],
             a["student_high"], cum[s]["low"], cum[s]["h"], cum[s]["high"]))
+    L.append("| FT-1T3 alone | %d / %d | %.1f-%.1f | %.1f-%.1f | %.1f / %.1f / %.1f |" % (
+        rv_st["FT-1T3"]["mill_setups"], rv_st["FT-1T3"]["lathe_setups"], rv_st["FT-1T3"]["machinist_low"],
+        rv_st["FT-1T3"]["machinist_high"], rv_st["FT-1T3"]["student_low"], rv_st["FT-1T3"]["student_high"],
+        st["FT-1T3"]["low"], st["FT-1T3"]["h"], st["FT-1T3"]["high"]))
     (OUT / "hours.md").write_text("\n".join(L) + "\n")
     for s in STATES:
         print("%-6s n %2d  %.1f h (low %.1f, high %.1f)  cumulative %.1f h (low %.1f, high %.1f) = $%.0f   split %.1f "

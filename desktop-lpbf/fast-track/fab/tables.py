@@ -115,6 +115,61 @@ def reviewed_table(h):
     return "\n".join(L)
 
 
+T3_STATES = ("S1", "S2", "FT-0", "FT-1", "FT-1T3", "FT-1V")
+
+
+def t3_state_table(h, h3):
+    """FT-1T3 (2026-12-09): hours by state, round 3 (out/r3/hours.json) -> FT-1T3 (out/hours.json). FT-1T3 and FT-1V
+    each build on FT-1 (hours.py PARENT), so their cumulative figures leave each other out."""
+    L = ["| State | Pieces, round 3 -> now | This state, low / expected / high h, round 3 -> **now** "
+         "| Cumulative (the machine), low / expected / high h, round 3 -> **now** "
+         "| Reviewed, cumulative: machinist / with a student, h, round 3 -> **now** | Outside (not in the hours) |",
+         "|---|---|---|---|---|---|"]
+    for st in T3_STATES:
+        a, b = h3["by_state"].get(st), h["by_state"][st]
+        ca, cb = h3["cumulative"].get(st), h["cumulative"][st]
+        ra, rb = h3["reviewed"]["cumulative"].get(st), h["reviewed"]["cumulative"][st]
+        f3 = lambda d: "%.1f / %.1f / %.1f" % (d["low"], d["h"], d["high"])      # noqa: E731
+        fr = lambda d: "%.0f-%.0f / %.0f-%.0f" % (d["machinist_low"], d["machinist_high"], d["student_low"],  # noqa: E731
+                                                   d["student_high"])
+        out = ("$%s-%s" % (format(int(b["outside_usd_low"]), ","), format(int(b["outside_usd_high"]), ","))
+               if b.get("outside_usd_high") else "-")
+        L.append("| %s | %s -> %d | %s -> **%s** | %s -> **%s** | %s -> **%s** | %s |" % (
+            st + {"FT-1T3": " (FT-1 + the T3 bed)", "FT-1V": " (FT-1 + the cube)"}.get(st, ""),
+            str(a["n"]) if a else "-", b["n"], f3(a) if a else "-", f3(b), f3(ca) if ca else "-", f3(cb),
+            fr(ra) if ra else "-", fr(rb), out))
+    t = h["total"]
+    L.append("| every piece | %d -> %d | | %.1f / %.1f / %.1f -> **%.1f / %.1f / %.1f** | | |" % (
+        len(h3["pieces"]), len(h["pieces"]), *[h3["cumulative"]["FT-1V"][k] for k in ("low", "h", "high")],
+        t["low"], t["h"], t["high"]))
+    return "\n".join(L)
+
+
+def t3_piece_table(h, h3, spec):
+    """FT-1T3: the pieces added or changed since round 3 (a new piece, or its hours or setups moved), and the dropped"""
+    old = {r["pid"]: r for r in h3["pieces"]}
+    by = {p["pid"]: p for p in spec["pieces"]}
+    us = lambda s: s.replace("centre", "center")    # round 3's names in US spelling: a respelled name is not a change
+    L = ["| Piece | What | State | Route | Setups (mill / lathe) | Cycle min: recount / FreeCAD | Low h | **Expected h** "
+         "| High h | Round 3, expected h |", "|---|---|---|---|---:|---|---:|---:|---:|---|"]
+    for r in h["pieces"]:
+        o = old.get(r["pid"])
+        if o:
+            o = dict(o, name=us(o["name"]))
+        if o and o["name"] == r["name"] and abs(o["total_h"] - r["total_h"]) < 0.05 and o["state"] == r["state"]:
+            continue
+        L.append("| %s | %s%s | %s | %s%s | %d / %d | %.1f / %.1f | %.1f | **%.1f** | %.1f | %s |" % (
+            r["pid"], r["name"], (" (x%d)" % r["qty"]) if r["qty"] > 1 and "(" not in r["name"] else "", r["state"],
+            r["route"], " (outside: %s days)" % r["outside_days"] if r.get("outside") else "", r["mill_setups"],
+            r["lathe_setups"], r["program_min"], r["freecad_min"], r["low_h"], r["total_h"], r["high_h"],
+            ("%.1f (%s%s)" % (o["total_h"], o["state"], "; " + o["name"] if o["name"] != r["name"] else ""))
+            if o else "new"))
+    for pid, o in sorted(old.items()):
+        if pid not in by:
+            L.append("| %s | %s | %s | dropped | | | | | | %.1f |" % (pid, o["name"], o["state"], o["total_h"]))
+    return "\n".join(L)
+
+
 def put(text, key, block, indent=""):
     mark = "%s<!-- %s -->\n%s\n%s<!-- /%s -->" % (indent, key, block, indent, key)
     if key in text and "<!-- %s -->" % key not in text:
@@ -127,6 +182,20 @@ def main():
     spec = json.loads((OUT / "pieces.json").read_text())
     cam = json.loads((OUT / "cam.json").read_text())
     rd = (HERE / "README.md").read_text()
+    # FT-1T3 (2026-12-09): out/ is FT-1T3's now; round 3's outputs are in out/r3/, and the round-3 tables are filled
+    # from there, so they keep round 3's numbers. The FT-1T3 tables compare the two.
+    R3 = OUT / "r3"
+    h3 = json.loads((R3 / "hours.json").read_text())
+    rd = put(rd, "T3_STATES", t3_state_table(h, h3))
+    rd = put(rd, "T3_PIECES", t3_piece_table(h, h3, spec))
+    if (OUT / "plan.md").exists():
+        rd = put(rd, "T3_PLAN", (OUT / "plan.md").read_text().strip())
+    if (OUT / "sim.json").exists():
+        sim = json.loads((OUT / "sim.json").read_text())
+        s3 = {r["pid"]: r for r in json.loads((R3 / "sim.json").read_text())["pieces"]}
+        new = [r for r in sim["pieces"] if r["pid"] not in s3 or r != s3[r["pid"]]]
+        rd = put(rd, "T3_SIM", sim_table(dict(pieces=new), cam))
+    h, spec, cam = h3, json.loads((R3 / "pieces.json").read_text()), json.loads((R3 / "cam.json").read_text())
     # Round 3: out/ is CAD v2's now. The round-2 tables in the README (SHORT_TABLE, PIECE_TABLE, STATE_ROWS,
     # PLAN_TABLE, SIM_TABLE, DELTA_TABLE, V2_STATES) describe v1 and stay as round 2 wrote them (v1's hours, plan and
     # voxel check are in out/v1/). Only the round-3 tables are filled. Round 2's calls, for the record:
@@ -138,10 +207,10 @@ def main():
         rd = put(rd, "V1V2_TABLE", v1v2_table(h))
     if "reviewed" in h:
         rd = put(rd, "R3_REVIEWED", reviewed_table(h))
-    if (OUT / "plan.md").exists():
-        rd = put(rd, "R3_PLAN", (OUT / "plan.md").read_text().strip())
-    if (OUT / "sim.json").exists():
-        rd = put(rd, "R3_SIM", sim_table(json.loads((OUT / "sim.json").read_text()), cam))
+    if (R3 / "plan.md").exists():
+        rd = put(rd, "R3_PLAN", (R3 / "plan.md").read_text().strip())
+    if (R3 / "sim.json").exists():
+        rd = put(rd, "R3_SIM", sim_table(json.loads((R3 / "sim.json").read_text()), cam))
     (HERE / "README.md").write_text(rd)
     print("README tables filled")
 

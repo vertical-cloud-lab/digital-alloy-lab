@@ -38,14 +38,17 @@ TOOLS = {
             d=3.175, flutes=2, rpm=8100, ipt=0.0006, length=66.0, edge=9.5),
 }
 # drills by diameter (jobber length unless noted); T numbers 20+
-DRILL_D = [1.6, 2.0, 2.05, 2.2, 2.4, 2.5, 3.3, 3.4, 4.2, 4.5, 5.0, 5.5, 6.4, 6.6, 9.6, 10.0, 6.1]   # 6.1: v2 heaters
+DRILL_D = [1.6, 2.0, 2.05, 2.2, 2.4, 2.5, 3.3, 3.4, 4.2, 4.5, 5.0, 5.5, 6.4, 6.6, 9.6, 10.0, 6.1,   # 6.1: v2 heaters
+           1.5, 3.0, 3.9, 1.7]   # FT-1T3: the T3 nozzle's 30 distributor holes, the collector's 25 baffle holes,
+#                                dowel pilots, the Ø25 heater plate's thermocouple
 # round 3 (review-r3.md section 7): each drill gets a flute length and a stick-out. Flute lengths are DIN 338's jobber
 # series, and DIN 340's long series for the four sizes that go deep or sit close to a wall on CAD v2 (2.0 mm: MK-03,
 # MK-04; 3.4 mm: MK-08e's foot; 4.5 mm: MK-02f, MK-15c; 5.5 mm: MK-22b). The stick-out is the flute length plus 6 mm
 # (jobber) or 10 mm (long series), so the collet grips the shank only. Round 2 had no flute length and a 30 mm (12 x D)
 # stick-out, which the CAM review's holder check failed on MK-03_D.
 DRILL_FLUTE = {1.6: 20.0, 2.0: 56.0, 2.05: 24.0, 2.2: 27.0, 2.4: 30.0, 2.5: 30.0, 3.3: 36.0, 3.4: 73.0, 4.2: 43.0,
-               4.5: 82.0, 5.0: 52.0, 5.5: 91.0, 6.4: 63.0, 6.6: 69.0, 9.6: 87.0, 10.0: 87.0, 6.1: 63.0}
+               4.5: 82.0, 5.0: 52.0, 5.5: 91.0, 6.4: 63.0, 6.6: 69.0, 9.6: 87.0, 10.0: 87.0, 6.1: 63.0,
+               1.5: 18.0, 3.0: 33.0, 3.9: 43.0, 1.7: 22.0}
 DRILL_LONG = {2.0, 3.4, 4.5, 5.5}
 for _i, _d in enumerate(DRILL_D):
     TOOLS[20 + _i] = dict(name="%.2f mm drill, %s (%.0f mm flutes)" % (
@@ -74,7 +77,7 @@ def feed_mm_min(t, ipt=None):
 # --- threads and holes (ISO metric coarse; clearance ISO 273 medium; ISO 4762 / ISO 10642 heads) ------------------
 TAP_DRILL = {"M2": 1.6, "M2.5": 2.05, "M3": 2.5, "M4": 3.3, "M5": 4.2, "M6": 5.0}
 CLEAR = {"M2": 2.4, "M2.5": 2.9, "M3": 3.4, "M4": 4.5, "M5": 5.5, "M6": 6.6}
-CBORE = {"M3": (6.5, 3.4), "M4": (8.0, 4.5), "M5": (9.5, 5.5), "M6": (11.0, 6.6)}   # diameter, depth for SHCS heads
+CBORE = {"M2": (4.4, 2.4), "M3": (6.5, 3.4), "M4": (8.0, 4.5), "M5": (9.5, 5.5), "M6": (11.0, 6.6)}   # diameter, depth for SHCS heads
 CSK = {"M2": 4.4, "M3": 6.9, "M4": 9.2, "M5": 11.4}                                  # 90 deg countersink diameter
 PITCH = {"M2": 0.4, "M2.5": 0.45, "M3": 0.5, "M4": 0.7, "M5": 0.8, "M6": 1.0}
 
