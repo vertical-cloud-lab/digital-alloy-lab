@@ -25,7 +25,7 @@ uses a softened contact model, so read its absolute numbers as lower bounds and 
 - **Gap.** For the drier powder (Γ 0.2), a 60 µm gap (≈ D90) covered 46–51 % of the plate. 4–8 % of the plate was
   in holes ≥ D50, and coarse particles were squeezed under the nose. 60 µm is the steady layer that 30 µm steps give
   at 50 % packing. A 100 µm gap (1.75 × D90) covered 70–77 % with < 1 % holes. 150 µm (2.6 × D90) covered 88 % with
-  none. On a part with Rz 10 µm, 13 % of the powder mass is too coarse to pass a 60 µm gap *(calc)*.
+  none. On a part with Rz 10 µm, 14 % of the powder mass is too coarse to pass a 60 µm gap *(calc,* 20–63 µm*)*.
 - **Speed.** 50 mm/s instead of 150 mm/s gave +10–18 % packing and +9–11 % coverage for the drier powder. For the
   cohesive one it helped at the 60 µm gap and did nothing at 100 µm. A 100 mm stroke at 50 mm/s takes 2 s, which is negligible next to scanning. **Spread at
   ≤ 50 mm/s, and at 25 mm/s for a new powder.**
@@ -48,12 +48,12 @@ uses a softened contact model, so read its absolute numbers as lower bounds and 
 
 | Powder | D90 (µm) | Δz | First layers on a bare plate | Steady gap over parts | Blade | Speed |
 |---|---|---|---|---|---|---|
-| Gas-atomised AlSi10Mg, 15/20–63 µm (D50 ~35 µm) | 52–57 | 30 µm | 120 µm (≥ 2 × D90 + Rz, as P02), on a 1–2 mm sacrificial base (P03) | builds itself to Δz/φ ≈ 75–150 µm; check it is ≥ 1.5 × D90 | HSS wide nose | 50 mm/s |
+| Gas-atomised AlSi10Mg, 20–63 µm, the lab's cut since 2026-12-09 (D50 ~36 µm) | 52–57 | 30 µm | 120 µm (≥ 2 × D90 + Rz, as P02), on a 1–2 mm sacrificial base (P03) | builds itself to Δz/φ ≈ 75–150 µm; check it is ≥ 1.5 × D90 | HSS wide nose | 50 mm/s |
 | Gas-atomised Al-Mg-Sc-Zr, 20–63 µm | ~55 | 30 µm | 120 µm | same | HSS (no silicone: Si pickup matters) | 50 mm/s |
 | Fines-rich cut, 15–45 µm (D90 ~40) | ~40 | 20–30 µm | 90 µm | ≥ 60 µm | HSS; roller if holes persist | 25 mm/s |
-| Ultrasonic (rePOWDER) Al alloys, d50 45–65 µm† | ~80–100 *(assumed)* | 40–60 µm | ≥ 200 µm | ≥ 150 µm | HSS | 50 mm/s |
+| Ultrasonic (rePOWDER) Al alloys, d50 45–65 µm†, if printed uncut above 63 µm | ~80–100 *(assumed)* | 40–60 µm | ≥ 200 µm | ≥ 150 µm | HSS | 50 mm/s |
 
-† d50 range from the Edison feedback in [`edison-trajectories/informal-feedback-competitive-strategy.md`](../edison-trajectories/informal-feedback-competitive-strategy.md), not measured on our powders.
+† d50 range from the Edison feedback in [`edison-trajectories/informal-feedback-competitive-strategy.md`](../edison-trajectories/informal-feedback-competitive-strategy.md), not measured on our powders. Sieved at 63 µm, as decided on 2026-12-09, our ultrasonic powder keeps only that distribution's fine tail: few particles under 20 µm and a D90 near the 63 µm mesh ([`powder-spec.md`](powder-spec.md) §4), so it takes the first row's settings with the first-layer gap checked against its own D90.
 
 If a powder behaves like the Γ 1.0 case, no blade setting tried here gets the holes below 10 %. That is the case for
 bringing the roller module forward. Haeri et al. (2017a) and Brocksieper et al. (2026, via Edison) found rollers give
@@ -73,9 +73,12 @@ denser or smoother layers than blades, and Jabri 2024 found forward rotation hel
 | Powder | AlSi10Mg and Al-Mg-Sc-Zr, ~20–63 µm, D50 35–40 µm | Edison query, README |
 | Cross-flow | 2 m/s design, ≥ 2.5 m/s measured target, headroom to 4 m/s | README, pain points P54 |
 
-**PSD used everywhere here (assumed, not measured):** log-normal by volume, D50 36 µm, σ_ln 0.36, sieved 15–63 µm.
-That gives D10 / D50 / D90 = 22.7 / 35.2 / 52.0 µm. Below 20 µm sits 4.7 % of the mass and 22 % of the particles.
-The DEM tables quote gap/D90 against 57 µm, the D90 before the 63 µm cut. Against 52 µm the ratios are 10 % higher.
+**PSD used everywhere here (assumed, not measured):** log-normal by volume, D50 36 µm, σ_ln 0.36, sieved 20–63 µm
+(decisions.md item 18, 2026-12-09; until then 15–63 µm). That gives D10 / D50 / D90 = 24.4 / 35.9 / 52.4 µm. The 15–63 µm
+cut gave 22.7 / 35.2 / 52.0 µm with 4.7 % of the mass and 22 % of the particles under 20 µm; its numbers are kept in
+[`theory-15-63.md`](analysis/out/powder/theory-15-63.md). The DEM already cut at 20 µm, so it ran on the 20–63 µm powder.
+The DEM tables quote gap/D90 against 57 µm, the D90 before the 63 µm cut. Against 52.4 µm the ratios are 9 % higher.
+[`powder-spec.md`](powder-spec.md) has the specification the cut is held to.
 
 ## 2. Theory ([`theory.md`](analysis/out/powder/theory.md) has every number)
 
@@ -101,9 +104,9 @@ Kelvin radius is 0.09 nm, so no bridges form. At 30–50 % RH in lab air it is 0
 So filling and sieving in the glovebox and drying the powder (vacuum, ~200 °C, 2 h, as in the Edison answer) belong
 to spreading, not only to hydrogen porosity (P15).
 
-**What fits under the blade.** On a part with Rz 10 µm, the share of the powder mass too coarse to pass is 95 % at a
-30 µm gap, 35 % at 50 µm and 13 % at 60 µm. Nothing is too coarse at 75 µm or more. On a bare plate the 60 µm figure
-falls to 2 %. This is why the first layer on a bare plate jams at the 0.05 mm recipe gap, as Heriot-Watt's rigid
+**What fits under the blade.** On a part with Rz 10 µm, the share of the powder mass too coarse to pass is 100 % at a
+30 µm gap, 37 % at 50 µm and 14 % at 60 µm (20–63 µm; the 15–63 µm cut gave 95, 35 and 13 %). Nothing is too coarse at
+75 µm or more. On a bare plate the 60 µm figure falls to 2 %. This is why the first layer on a bare plate jams at the 0.05 mm recipe gap, as Heriot-Watt's rigid
 spreaders did at 50 µm ([Bidare 2017](https://doi.org/10.1016/j.addma.2017.06.007), P02).
 
 **Speed.** At 50 mm/s the blade passes one D50 in 0.70 ms. At 150 mm/s it takes 0.23 ms. A particle needs 2.7 ms to
@@ -247,8 +250,8 @@ is not on its pre-compiled whitelist, which only means the generic (slower) code
    become a strike. Add a hot touch-off (a gauge between blade and plate at 200 °C), or a non-contact height reading
    of the plate at each pass (an eddy-current or laser-line sensor on the carriage; not specified or priced here).
    Re-check after 30 min, since the slow drift is ~1–4 µm/K.
-2. **Make the first-layer gap a recipe step.** Spread the first 3–5 layers at ≥ 2 × D90 + Rz (120 µm for the 15–63 µm
-   powders) on a sacrificial base, then step to Δz.
+2. **Make the first-layer gap a recipe step.** Spread the first 3–5 layers at ≥ 2 × D90 + Rz (120 µm for the 20–63 µm
+   powder) on a sacrificial base, then step to Δz.
 3. **Dose by the gap.** The recipe should compute the dose from the gap and a deposit fraction measured on the rig
    (0.20–0.24 × gap for the drier powder, 0.10–0.14 for the cohesive one). Use ~2.5–3 on the 0.5 × 30 µm basis for the first layers, then 1.8.
 4. **Speed default 50 mm/s,** 25 mm/s for new powders, with the S-curve finished before the plate edge.
@@ -290,7 +293,9 @@ that strike curled edges (P01, P02). Bring the roller forward if a powder behave
   bridges, no electrostatics and no gas. Γ is not calibrated to our powders: the two levels bracket the theory and the
   published AlSi10Mg calibrations.
 - **Particles.** Spheres, with shape and satellites carried only by rolling friction. The PSD is assumed, not
-  measured, and cut at 20 µm, which drops 4.7 % of the mass and 22 % of the particles (the most cohesive ones).
+  measured. It is cut at 20 and 63 µm, the lab's cut since 2026-12-09; against the 15–63 µm powder these notes first
+  assumed, that drops 4.7 % of the mass and 22 % of the particles (the most cohesive ones). Our own ultrasonic powder is
+  expected to be coarser within the cut ([`powder-spec.md`](powder-spec.md) §4).
 - **Geometry.** One pass over a fixed rough substrate, closest to an early layer over a part. It does not model
   spreading over loose powder from earlier layers, or the steady state.
 - **Domain.** 0.4 mm wide and 1.7 mm measured, so holes larger than ~0.4 mm across cannot form and the statistics

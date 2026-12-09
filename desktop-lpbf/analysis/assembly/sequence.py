@@ -221,7 +221,8 @@ def steps(module="M50"):
     # under the rails and are not in the cell yet, so the sweep does not meet them.
     a(P("C05b", "Four overflow-bin cam brackets onto the floor, one at a time (the shims are set upright, F07)", ["Overflow bin cam brackets"],
         "chamber", "chamber_inv", [(0, 0, 0), (0, 0, -120)], per_solid=True))
-    a(S("C05c", "Eight counterbored M4 x 12 bin-bracket screws into the floor's inserts", "bin_brackets", "chamber", "chamber_inv", torque_Nm=2.2))
+    a(S("C05c", "Eight M4 x 50 bin-bracket screws up through the brackets' legs into the floor's inserts, heads on the feet (decisions.md item 23)",
+        "bin_brackets", "chamber", "chamber_inv", torque_Nm=2.2))
     a(dict(do="seal", id="C05d", label="Bin O-ring (FKM 2-047) into the bin's flange groove, bin on a nest, PFPE film to hold it upside down",
            keys=["Overflow bin O-ring"], grp="bin", phase="chamber_inv", method="ring", ring="overflow_bin", tool="gripper+caps",
            actor="B", path=[(0, 0, 0), (0, 0, 60)]))
@@ -324,7 +325,6 @@ def steps(module="M50"):
         "bracket reads 0.05-0.15 mm; where it doesn't, that bracket's two M4 are slackened and its shims changed", "person",
         "A feel-and-measure adjustment, set once (joints.py bin_brackets: it sets the 2-047's squeeze at 17-23 %). The robot's "
         "tending job (analysis/robot/ops.py job_overflow) then turns the cranks and changes the bin."))
-    a(P("F11", "LED bar (small-part vacuum nozzle on its top face)", ["Layer-light"], "machine", "upright", "explode", tool="nozzle"))
     # round 6 (run 6): the six liner pieces go in through the door opening along operations.md M3's ways out, reversed (the hand op A2
     # does the same): the back halves first, then each side liner (in 6 mm low through the opening, up 6 mm, out to 4 mm from its
     # wall, 21 mm back, onto the wall). Run 5's straight path down from above was blocked by the frame. The vacuum gripper holds each
@@ -355,6 +355,16 @@ def steps(module="M50"):
             a(P(sid, f"Wall liner, {name}, in through the door opening and onto its wall (liner wand: two Ø15 suction cups on its face)",
                 keys, "machine", "upright", path, tool="wand",
                 grasp=dict(point=(xc, 94.4, zc), z=(0.0, 1.0, 0.0), x=(1.0, 0.0, 0.0), width=0.5)))
+    # 2026-12-09 (decisions.md items 7 and 16): the LED bar F11 placed is out of the chamber. F11 is now the ports, after the liners
+    # (the purge tube passes the left liner's hole), and F11b the layer light behind the BW window; both by a person
+    a(N("F11", "Ports: the LW and BW windows, each on its gasket and flat ring in its seat, the LW clamp ring and the BW clamp frame "
+        "screwed over them; the LW purge fitting threaded into its SAE-4 port, its stop bracket clocked, the tube (sleeve and valve on "
+        "it) slid in through the fitting, the wall and the left liner's hole, the lever on its pin", "person",
+        "Glass on 0.75 mm gaskets wants even, felt clamping, and the purge is threaded, clocked and slid through an O-ring seal; the "
+        "windows' seven M4 screws are not drawn (decisions.md item 16, 2026-12-09)"))
+    a(N("F11b", "Layer light behind the BW window: its bracket on the back wall's outer face (2 x M4), the heat sink with its LED and "
+        "tube clamped under the bracket's arm, its lead to the driver", "person",
+        "Small parts and a lead, outside the chamber (decisions.md item 7, 2026-12-09); its screws are not drawn"))
     a(N("F12", "Through-beam fibre heads with their 2-010 O-rings, threaded into the side walls from outside", "person",
         "Threading an M6 head with a fibre attached means winding the fibre with it; the ring itself is a pick-and-place."))
     a(dict(do="seal", id="F13", label="Inlet-plenum O-ring (2-044) into the plenum's flange groove, PFPE film", keys=["Inlet plenum O-ring"],
@@ -363,10 +373,20 @@ def steps(module="M50"):
     # flange goes onto the two Ø3 dowels pressed into the wall with a transition fit in its holes (H7/m6): the dowels engage 4.5 mm
     # before the 2-044 is squeezed, so the plenum hangs there on its own while arm B changes to the screwdriver (assembly.md round 7)
     a(P("F14", "Inlet plenum with its O-ring and KF-25 port onto the back wall's two dowels by arm B (it hangs there on its own)",
-        ["inlet plenum", "Inlet plenum O-ring", "Inlet plenum port"], "machine", "upright", "explode", actor="B", merge="plenum_in"))
+        ["inlet plenum", "Inlet plenum O-ring", "Inlet plenum port", "Upper-slot riser, lower stub"], "machine", "upright", "explode", actor="B",
+        merge="plenum_in"))
     # run 11: 100 mm (run 10 with 60 mm: the driver still met the KF-25 port on screw 7)
     a(S("F15", "Nine M4 x 16 inlet-plenum screws into the back wall (100 mm bit extension: runs 9-10 met the KF-25 port on one)",
         "plenum_in", "machine", "upright", actor="B", torque_Nm=2.2, long_bit=100.0))
+    # 2026-12-09 (decisions.md item 8): the upper slot's plenum above the inlet plenum, on its own two dowels, as F13-F15; then the
+    # throttling valve between the two riser stubs, by a person
+    a(dict(do="seal", id="F15b", label="Upper-slot plenum O-ring into the plenum's flange groove, PFPE film", keys=["Upper-slot plenum O-ring"],
+           grp="plenum_up", phase="upright", method="ring", ring="plenum_up", tool="gripper+caps", actor="B", path=[(0, 0, 0), (0, -60, 0)]))
+    a(P("F15c", "Upper-slot plenum with its O-ring and its riser stub onto the back wall's two dowels by arm B (it hangs there on its own)",
+        ["Upper-slot plenum (", "Upper-slot plenum O-ring", "Upper-slot riser, upper stub"], "machine", "upright", "explode", actor="B", merge="plenum_up"))
+    a(S("F15d", "Four M4 x 12 upper-slot plenum screws into the back wall", "plenum_up", "machine", "upright", actor="B", torque_Nm=2.2))
+    a(N("F15e", "Upper-slot throttling valve between the two riser stubs, its union made up; set and locked at commissioning", "person",
+        "A union made up by hand between two fixed stubs (decisions.md item 8)"))
     # round 7 (run 8): hangs on its two Ø3 dowels (transition fit), so no arm holds it while the screws go in (run 7: arm B's
     # screwdriver met arm A's wrist on all four)
     a(P("F16", "Vacuum-port adapter (KF-25 stub welded in) with its 2-024 O-ring onto the right wall's two dowels (it hangs there)",
@@ -438,7 +458,10 @@ def steps(module="M50"):
                                                                          "Drawer latch receptacles"],
         "machine", "upright", [(0, 0, 0), (0, 0, 340)], tool="vacuum", grasp=dict(point=(105.0, 40.0, 136.0), z=DN, x=(1.0, 0.0, 0.0)),
         hold_first=dict(joint="lid", k=2)))
-    a(S("F31", "Twenty M5 x 25 lid screws, star pattern", "lid", "machine", "upright", torque_Nm=4.2))
+    a(S("F31", "Eighteen M5 x 25 lid screws, star pattern (twenty until the upper slot took the two at x +/-20 on the back edge)", "lid",
+        "machine", "upright", torque_Nm=4.2))
+    a(N("F31b", "LP port: its 2-025 into the lid's face groove and the blanking cap over it (4 x M4, not drawn)", "person",
+        "The steep camera's boss replaces the cap when step 5 is bought (decisions.md item 16, 2026-12-09)"))
     a(dict(do="seal", id="F32", label="Window-flange O-ring (2-036) into the flange's lower groove, PFPE film", keys=["Window-flange O-ring"],
            grp="wflange", phase="upright", method="ring", ring="window_flange", tool="gripper+caps", actor="B", path=[(0, 0, 0), (0, 0, -60)]))
     a(P("F33", "Field stop", ["Field-stop"], "machine", "upright", "explode"))

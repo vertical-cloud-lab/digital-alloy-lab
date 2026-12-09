@@ -211,6 +211,20 @@ JOINTS = [
     ("BW LED clamp", "BW LED heat sink", "split clamp on the heat sink's collar"),
     ("BW LED clamp", "BW LED bracket", "clamp screwed under the bracket's arm (2 x M4)"),
     ("BW LED bracket", "Process chamber body", "bracket's flange screwed to the back wall's outer face (2 x M4)"),
+    # the layer light behind the BW window (decisions.md item 7, 2026-12-09; monitoring_parts._bw_light(white=True)), as the BW LED's
+    ("Layer light lens tube", "Layer light diffuser", "diffuser behind the tube's front ring"),
+    ("Layer light lens tube", "Layer light heat sink", "tube screwed into the heat sink's SM1 thread"),
+    ("Layer light LED", "Layer light heat sink", "LED board on the bore's floor (thermal tape, 2 x M2)"),
+    ("Layer light clamp", "Layer light heat sink", "split clamp on the heat sink's collar"),
+    ("Layer light clamp", "Layer light bracket", "clamp screwed under the bracket's arm (2 x M4)"),
+    ("Layer light bracket", "Process chamber body", "bracket's flange screwed to the back wall's outer face (2 x M4)"),
+    # the LP port's blanking cap in the default model (decisions.md item 16, 2026-12-09)
+    ("LP blanking cap", "Chamber lid", "cap bolted on the lid (4 x M4)"),
+    ("LP adapter O-ring", "LP blanking cap", "O-ring squeezed by the cap"),
+    # the upper inlet slot's feed (decisions.md item 8, 2026-12-09)
+    ("Upper-slot riser", "Upper-slot throttling valve", "tube stubs in the valve's compression ends"),
+    ("Upper-slot riser, lower stub", "Cross-flow inlet plenum", "stub welded into the plenum's top"),
+    ("Upper-slot riser, upper stub", "Upper-slot plenum (", "stub welded into the plenum's floor"),
     ("LP adapter boss", "Chamber lid", "boss bolted on the lid (4 x M4)"),
     ("LP adapter O-ring", "Chamber lid", "O-ring squeezed on the lid"),
     ("LP adapter O-ring", "LP adapter boss", "O-ring in the boss's face groove"),

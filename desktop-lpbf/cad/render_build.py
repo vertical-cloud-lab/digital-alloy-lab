@@ -1520,11 +1520,13 @@ def chapter_process(st):
     fly(st, zp, nf(12), ex, lambda t: cam(t, 1200, az=-34, el=-12, f=(0, 0, -90)), cap,
         "Two SCHUNK NSE-HT mini 88-20 zero-point clamps under the floor, each on a plate and two posts; "
         "a 3/2 valve on the base plate opens them with 6 bar")
-    inside = F("Lift-out wall liner", "Layer-light", "Plate-height through-beam", "Fibre-head O-rings", "inlet plenum", "Inlet plenum port",
+    # 2026-12-09: the LED bar is out of the chamber (decisions.md item 7); the upper slot's plenum, riser and valve go on with the
+    # inlet plenum (item 8). The ports in the default model are still drawn by chapter_walls_monitoring (to be checked on re-render)
+    inside = F("Lift-out wall liner", "Upper-slot", "Plate-height through-beam", "Fibre-head O-rings", "inlet plenum", "Inlet plenum port",
                "Inlet plenum O-ring", "Inlet-plenum helical inserts", "Inlet-plenum locating dowels", "Vacuum port",
                "Vacuum-port adapter helical inserts", "Vacuum-port adapter locating dowels", "Liner pull tab")
     fly(st, inside, nf(12), ex, lambda t: cam(t, 1300, az=-24, el=40), cap,
-        "Lift-out 316L wall liners, LED bar, through-beam fibers; inlet plenum and KF-25 ports welded on")
+        "Lift-out 316L wall liners, through-beam fibers; inlet plenum and KF-25 ports welded on; the upper slot's plenum, riser and valve")
     chapter_walls_monitoring(st, cap, cam, ex)
     # recoater
     rail = F("Recoater guide rail", "Rail-hole bonded seal washers")

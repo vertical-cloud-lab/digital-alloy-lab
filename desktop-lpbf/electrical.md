@@ -62,6 +62,8 @@ drawn in the model ([`io_check.md`](analysis/out/electrical/io_check.md)). The o
    **Still open 2026-11-23 (§13.2):** with no new chamber port allowed, no existing opening can carry it; move the bar outside.
    **2026-11-25 ([`optics.md`](optics.md) §9.2):** put the bar outside, behind a new window low in the back wall, left of the
    inlet plenum. Then nothing electrical goes into the chamber and FT2 isn't needed. The window port isn't drawn yet.
+   **Done 2026-12-09 ([`decisions.md`](decisions.md) item 7):** the light is outside, behind the back-wall window, drawn in the
+   default model; the bar is gone from the chamber, and FT2 (E6-04) is not bought.
 10. **The rod-end connector is not real yet.** The drawn LEMO 1B misses the spec (seals.md), and no catalogue part carries 3
     type K pairs plus power. Six single-lead type K weld-ins (Ø6.27 mm sleeves) and one 4-pin 16 A copper weld-in (Ø12.62 mm)
     do it, but need a rod-end face ~28-30 mm across, not 24 (§6). **Drawn 2026-11-23 (§13.3):** a 72 × 16 mm face in one row (81 mm wide since round 6), because the rod end cannot grow in height or reach.

@@ -291,6 +291,164 @@ like 5-axis work, and the assembly ignored space and collisions. The scale wasn'
 | 6. Between alloys | [`6-alloys.gif`](cad/img/sequence/6-alloys.gif) | Version 5. With the lid, optics, bridge posts and guard left out of the view: the door opened part way stays where it is left, then opens fully; the blade cartridge out along the cartridge job's path and the alloy's brush cartridge in; the door shut and one stroke sweeping a drawn layer of powder into the overflow slot; each crank a half turn (the right one first), the lobes and the bin dropping 3 mm, the bin sliding out over the shafts; the door opened again, the purge lever turned (its knob 29 mm to the right) drawing the tube 10 mm out of the liner; the left liner out along the liner job's path |
 | 7. Powder (proposed) | [`7-powder-a.gif`](cad/img/sequence/7-powder-a.gif), [`-b`](cad/img/sequence/7-powder-b.gif) | Version 5. [`modules.md`](modules.md) section 3.1 in a glovebox drawn with boxes and cylinders, a person beside it for scale: the atomizer's capped 3 in. tri-clamp pot through the airlock and emptied onto the alloy's pan; sieving (scalp No. 60, 63 µm, the lower cut, pan); the oversize and fines jars; the model's reservoir M on the stand on the balance, filled through the alloy's funnel to 80 % (41 / 104 / 251 g for S / M / L); the surplus jar and the tag; the transfer can out through the airlock; the way back: the capped bin in and emptied through the same stack. Captioned as proposed: decision 17 is open |
 
+## Narration script
+
+Written 2026-12-09 for [`decisions.md`](decisions.md) item 21; recorded and rendered in a later run, once, on the model this
+run left. It was timed against version 5's caption log ([`build-v5-captions.json`](cad/img/sequence/build-v5-captions.json):
+4,508 frames at 18 frames/s, 250.4 s, 11 chapters), and describes the machine after the 2026-12-09 changes: the layer
+camera's light outside the chamber behind a window low in the back wall; the three monitoring ports cut with the chamber
+(the left-wall viewport with its purge tube and lever, the back-wall light window, and the steep lid port under a blank);
+the upper gas slot fed by a riser through a throttling valve, and a blower sized for 240 L/min; and the robot powder station.
+The cam brackets' plain-hole screws and S25's handle before its rod need no sentence.
+
+- **Pace:** about 145 words a minute (2.4 a second). 433 words in 11 paragraphs, about 3 min of speech over 4 min 10 s of video.
+- **One paragraph per chapter,** each written to about 75 % of its ceiling (the chapter's length × 2.4 words). Leave 1–2 s
+  at each chapter start, and finish before the next one starts. Where captions change fast (the machining operations, the
+  rack units, the lid's screws), the pictures run under silence.
+- **Cues in square brackets are timing marks, not narration.** Strip them before recording. Each names the caption a
+  sentence starts on, with its version 5 time; the re-render moves the times, so re-time each cue from the new caption log
+  and check that every chapter still has about 20 % to spare.
+- **The captions say what is on screen; the narration says why.** It does not read them out.
+- **Chapter 1 carries the honesty line.** Keep it whole.
+- **Pronunciation:** BYU "B-Y-U"; EHS "E-H-S"; Claude "clawed"; Macor "MAY-kor"; coaxial "co-AX-ee-ul"; atomizer
+  "AT-uh-my-zer". Numbers are written as they are spoken.
+
+| # | Chapter (version 5's YouTube title) | Window in the caption log | Length | Ceiling | Words | Speech | Spoken, at version 5's times |
+|---|---|---|---|---|---|---|---|
+| 1 | What arrives | 0:00.00–0:20.22 | 20.2 s | 48 | 39 | 16.1 s | 0:01.5–0:17.6 |
+| 2 | Machining the chamber frame | 0:20.22–0:44.33 | 24.1 s | 57 | 43 | 17.8 s | 0:23.7–0:41.5 |
+| 3 | Machining: floor plate, module body, other parts | 0:44.33–1:08.00 | 23.7 s | 56 | 37 | 15.3 s | 0:45.7–1:06.2 |
+| 4 | Assembly: the heated build module | 1:08.00–1:38.11 | 30.1 s | 72 | 42 | 17.4 s | 1:09.6–1:36.9 |
+| 5 | Process module: base, chamber, overflow bin | 1:38.11–2:02.89 | 24.8 s | 59 | 45 | 18.6 s | 1:39.6–2:01.2 |
+| 6 | Process module: liners, ports, recoater, Z, module in | 2:02.89–2:19.67 | 16.8 s | 40 | 31 | 12.8 s | 2:04.1–2:16.9 |
+| 7 | Process module: lid, windows, dosing, lid port, door | 2:19.67–2:40.89 | 21.2 s | 50 | 34 | 14.1 s | 2:24.6–2:38.7 |
+| 8 | Process module: optics, coaxial cage, guard | 2:40.89–3:00.22 | 19.3 s | 46 | 34 | 14.1 s | 2:42.9–2:59.3 |
+| 9 | Rack, digitizer, gas module, hoses, tray dock | 3:00.22–3:21.78 | 21.6 s | 51 | 35 | 14.5 s | 3:05.6–3:20.1 |
+| 10 | Between alloys | 3:21.78–3:42.89 | 21.1 s | 50 | 39 | 16.1 s | 3:23.3–3:41.9 |
+| 11 | Powder: the atomizer's pot to a reservoir and back | 3:42.89–4:10.44 | 27.6 s | 66 | 54 | 22.3 s | 3:44.4–4:06.7 |
+
+### The script
+
+#### 1. What arrives (0:00-0:20, 20.2 s, 48 words max)
+
+This metal printer is a design study: nothing in it has been built, quoted by a shop, or reviewed by BYU's Laser Safety
+Officer or EHS. The model and animation were made with Claude Code, at the lab's direction.
+
+*39 words, about 16 s. B-Y-U and E-H-S take longer than single words: start no later than 0:01.5.*
+
+#### 2. Machining the chamber frame: waterjet, flat setups, 4th axis (0:20-0:44, 24.1 s, 57 words max)
+
+[cue: "F-S1, VF-4, bottom up" (v5 0:23.7); the waterjet and the slug run silent] The spindle stays vertical: the part is
+flipped, or turned on a rotary table, so no five-axis machine is needed. All four walls are cut in one clamping. Cutting the
+monitoring ports now costs minutes; adding them later would mean a new setup.
+
+*43 words, about 18 s. "All four walls" comes as the left-wall port is cut (v5 0:31.8), and the last sentence lands on the back-wall window (v5 0:36.6).*
+
+#### 3. Machining: floor plate, module body and the other parts (0:44-1:08, 23.7 s, 56 words max)
+
+[cue: 1 s before "FP-04: module port" (v5 0:45.7)] The floor plate's round port takes all three sizes of build
+module. [cue: 1 s before "Stack on a fixture" (v5 0:55.9)] The module body is welded first and honed afterward, so the
+build plate keeps a gap of zero point one five millimeters to the wall.
+
+*37 words, about 15 s.*
+
+#### 4. Assembly: the heated build module (1:08-1:38, 30.1 s, 72 words max)
+
+[cue: "3 x 50 W, 24 V cartridge heaters" (v5 1:09.6)] Three cartridge heaters warm the build plate from below. Macor rings
+and polished shields keep the piston under them cool. [cue: 0.5 s after "The heater stack goes into the bore" (v5 1:27.8)]
+A waveguide up the hollow rod lets a sensor listen for cracking. The other two sizes are built in the same order.
+
+*42 words, about 17 s. The middle of the chapter (seal, rod, plate, gland, handle) runs silent.*
+
+#### 5. Process module: base, chamber, overflow bin (1:38-2:02, 24.8 s, 59 words max)
+
+Laser powder-bed fusion happens in the process module: a blade spreads a thin layer of powder, the laser melts the part's
+slice, and the plate steps down. [cue: "On the front-right leg" (v5 1:53.8)] Excess powder falls into the overflow bin. A half
+turn of each crank seals it to the floor.
+
+*45 words, about 19 s. "Seals it to the floor" should land on the cranks' half turn (v5 1:59.1).*
+
+#### 6. Process module: liners, monitoring ports, recoater, Z stage, module in (2:02-2:19, 16.8 s, 40 words max)
+
+[cue: 3 s before the back-wall light window's caption (v5 "Monitoring, back wall", 2:07.1), so v5 2:04.1] The layer
+camera's light stays outside the chamber. It shines in through a small window low in the back wall, at a grazing angle, so
+every recoater streak casts a shadow.
+
+*31 words, about 13 s. The shortest chapter: don't start later than the cue.*
+
+#### 7. Process module: lid, windows, dosing, lid camera, door (2:19-2:40, 21.2 s, 50 words max)
+
+[cue: "Field stop and window flange" (v5 2:24.6); the lid's screws run silent] A cover slide shields the laser window from
+condensate. An upper gas slot sweeps argon along the ceiling to keep the slide clean. A steep lid port stays blanked until
+its camera is bought.
+
+*34 words, about 14 s. The last sentence should land on the lid port (v5 2:36.0).*
+
+#### 8. Process module: optics bridge, scan head, coaxial cage, side camera, guard (2:40-3:00, 19.3 s, 46 words max)
+
+[cue: 4 s before "2-axis galvo scan head" (v5 2:42.9)] The scan head steers the beam; the lens focuses it. [cue: 3 s
+before "Monitoring, on the bridge: the coaxial cage" (v5 2:49.4)] The coaxial cage watches the melt pool through the scan
+head. Like every sensor here, it records and flags; it never adjusts the laser.
+
+*34 words, about 14 s. The second part ends about 0.9 s before chapter 9: don't start it late.*
+
+#### 9. Rack, digitizer, gas module, hoses and the tray dock (3:00-3:21, 21.6 s, 51 words max)
+
+[cue: 1.5 s before "Gas and vacuum module" (v5 3:05.6); the rack units run silent] The pump empties the chamber; argon
+refills it. The blower is sized for two hundred forty liters a minute. Most of it crosses the plate; a riser through a
+throttling valve feeds the upper slot.
+
+*35 words, about 15 s. It runs into the closing orbit; the last second or so of the orbit stays silent.*
+
+#### 10. Between alloys: brush pass, overflow bin out, purge lever, left liner (3:21-3:42, 21.1 s, 50 words max)
+
+Each alloy has its own brush cartridge, to keep one alloy out of the next. [cue: 1.5 s before "The robot turns each crank"
+(v5 3:31.6); the brush stroke runs silent] The robot lowers the bin and slides it out. [cue: straight on, no later than v5
+3:36.5] A lever pulls the side window's purge tube clear, so the liner can come out.
+
+*39 words, about 16 s. The whole paragraph ends about 1 s before chapter 11.*
+
+#### 11. Powder: from the atomizer's pot to a reservoir and back (3:42-4:10, 27.6 s, 66 words max)
+
+Robots, not people, move the powder. In an argon glovebox, a small arm opens the atomizer's pot and sieves the powder at
+sixty-three microns. Each lot is tested, its fines included, then reservoirs are filled by weight and logged. A mobile robot
+loads the box, carries reservoirs to the printer, and brings the bin back.
+
+*54 words, about 22 s. Checked against [`modules.md`](modules.md) §3.1 as written on 2026-12-09. The station is not drawn yet,
+so the re-rendered chapter has to show it (or this paragraph waits for a chapter that does).*
+
+### Captions that the re-render must change
+
+Frames and times are version 5's (18 frames/s; the last frame of each range included). Machining captions are quoted after
+their setup's "|".
+
+| Frames | Time | Caption in version 5 | Why |
+|---|---|---|---|
+| 668–677 | 0:37.11–0:37.67 | "5 tapped M4 holes for the window's clamp frame and the LED bracket" | **Check.** In version 5 the bracket carried the 850 nm side-camera LED. After change 1 the back-wall window carries the layer camera's light, whose type isn't chosen yet; name what the holes now hold. The machining chapter also gains the upper slot (change 3), so the captions after it move |
+| 2012–2047 | 1:51.78–1:53.78 | "Two counterbored M4 x 12 316 screws up through each bracket into M4 x 6 helical inserts in the floor" | Change 4: long M4 screws through plain Ø4.5 holes, heads on the bracket's foot; no counterbore, and not M4 × 12 |
+| 2212–2235 | 2:02.89–2:04.22 | "Lift-out 316L wall liners, LED bar, through-beam fibers; inlet plenum and KF-25 ports welded on" | Change 1: the LED bar under the lid is gone. If the upper slot's plenum goes on in this step, "inlet plenum" becomes two |
+| 2288–2307 | 2:07.11–2:08.22 | "Monitoring, back wall: a fused-silica light window in a clamp frame, and an 850 nm LED with an asphere and a heat sink on a bracket above it" | Change 1: the window now lights the bed for the layer camera, from outside at 8–13°. The 850 nm LED is step 7's side-camera light (T5, not bought under decision 16) |
+| 2808–2827 | 2:36.00–2:37.11 | "Monitoring, on the lid: a camera looking down at the plate through its own fused-silica window and cover slide in a boss on the lid, its filters on a G-10 ring" | Change 2: the steep lid port is closed by a blank until its camera is bought |
+| 3024–3039 | 2:48.00–2:48.89 | "PB2, the process module's electronics box on the bridge (Pi 5, NFC and load-cell boards, sensor amplifier, M12 junction), with a 40 mm vent fan; the lid camera's own Raspberry Pi 5 beside it" | Change 2: no lid camera, so no lid camera's Raspberry Pi, if the render draws the blank |
+| 3128–3151 | 2:53.78–2:55.11 | "Monitoring: the side high-speed camera (Chronos 2.1-HD) on a 6061 bracket with a fixed 13° wedge, over a G-10 thermal break, looking in through the left-wall viewport" | **Only if the render drops T5.** Not in the change list, but decision 16 leaves the side camera (step 7) unbought |
+| 3180–3203 | 2:56.67–2:58.00 | "Monitoring, on the guard: chevron light traps over its air inlet and exhaust, a foam filter, two exhaust fans in a plenum, and a hood with a fan over the side camera" | As above: the hood goes with the side camera |
+| 3384–3415 | 3:08.00–3:09.78 | "Dry scroll pump, sealed blower, cyclone + HEPA housing, O2 / dew-point box, argon manifold and regulator" | Incomplete rather than wrong: change 3 sizes the blower for 240 L/min |
+| 3416–3443 | 3:09.78–3:11.34 | "KF-25 bellows for the gas loop and vacuum, vacuum valve, 1/4 in. argon and 1/8 in. O2 sample lines" | Incomplete rather than wrong: the upper slot's feed is not here but on the back wall, a riser from the inlet plenum through a throttling valve, placed with the plenums (assembly steps F14–F15e) |
+| 3868–3903 | 3:34.89–3:36.89 | "By its grip block the bin slides out to the front over the two shafts, to be capped for the glovebox (chapter 7); the brush cartridge goes back to the alloy's kit" | Change 6: the bin is capped and the mobile robot carries it to the powder station |
+| 4012–4507 | 3:42.89–4:10.44 | Every caption of chapter 11 (version 5's chapter 7: a person at a glovebox, the hand procedure's twelve steps) | Change 6: the station of [`modules.md`](modules.md) §3.1 (an argon glovebox with a UR3e inside, a robot-operated antechamber, the MiR250 and UR12e outside; no transfer can; the bin's powder dried in the heated antechamber). It has to be drawn before this chapter can be rendered again |
+
+### Before recording
+
+1. **Which monitoring hardware the render draws.** Version 5 used `build(monitoring=True)`, which draws step 7's hardware
+   (the lid-port camera and its Raspberry Pi, the side high-speed camera with its bracket and hood, and the 850 nm back-wall
+   LED). Since 2026-12-09 the default model draws the ports, their windows and purge, the lid port's blank and the white
+   layer light. The script follows the default model and never names the side camera. If the render keeps the lid camera,
+   chapter 7's last sentence becomes "A steep lid port takes a second camera, bought later."
+2. **Chapter 11 needs the station drawn** ([`modules.md`](modules.md) §3.1 has no CAD cell yet). If the re-render still shows
+   version 5's glovebox and person, don't record its paragraph as written.
+3. **Tight spots** at version 5's times: chapter 1 (the honesty line, about 2.5 s to spare), the ends of chapters 4 and 5
+   (about 1.2 and 1.6 s), and chapter 6, the shortest (16.8 s).
+
 ## What comes from the model, and what is drawn for the animation
 
 - **From the model:** every part's geometry and position, the order of the 13 assembly steps, and the motion paths the

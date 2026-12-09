@@ -2,12 +2,12 @@
  "variant": "L75 module, L reservoir",
  "vol_tol_mm3": 0.5,
  "chord_mm": 0.05,
- "n_parts": 292,
+ "n_parts": 322,
  "states": [
   {
    "state": "closed, parked, piston up",
    "pose": {},
-   "pairs_checked": 2004,
+   "pairs_checked": 2214,
    "interferences": []
   },
   {
@@ -16,7 +16,7 @@
     "recoater": 206.0,
     "piston": -42.0
    },
-   "pairs_checked": 1952,
+   "pairs_checked": 2162,
    "interferences": []
   },
   {
@@ -26,7 +26,7 @@
     "gdoor": 515.0,
     "piston": 8.0
    },
-   "pairs_checked": 2010,
+   "pairs_checked": 2220,
    "interferences": []
   },
   {
@@ -37,7 +37,7 @@
     "cartridge": -125.0,
     "drawer": -120.0
    },
-   "pairs_checked": 1976,
+   "pairs_checked": 2185,
    "interferences": []
   },
   {
@@ -47,7 +47,7 @@
     "module": 40.0,
     "gdoor": 515.0
    },
-   "pairs_checked": 1911,
+   "pairs_checked": 2121,
    "interferences": []
   },
   {
@@ -56,7 +56,7 @@
     "_calibration": 1.0,
     "door": 95.0
    },
-   "pairs_checked": 2020,
+   "pairs_checked": 2230,
    "interferences": []
   }
  ],
@@ -236,7 +236,7 @@
    "group": "recoater",
    "at": 0.0,
    "moving": "Recoater carriage block (6061)",
-   "other": "Lift-out wall liner, back lower left (0.5 mm 316L, behind the ball screw, spring clips)",
+   "other": "Lift-out wall liner, back lower left (starts at x -90.8, clear of the BW opening; 0.5 mm 316L, behind the ball screw, spring clips)",
    "gap_mm": 2.4
   },
   {
@@ -397,7 +397,7 @@
    "group": "recoater",
    "at": 0.0,
    "moving": "Recoater ball nut (flange on the +x face)",
-   "other": "Lift-out wall liner, back lower left (0.5 mm 316L, behind the ball screw, spring clips)",
+   "other": "Lift-out wall liner, back lower left (starts at x -90.8, clear of the BW opening; 0.5 mm 316L, behind the ball screw, spring clips)",
    "gap_mm": 7.4
   },
   {
@@ -434,6 +434,13 @@
    "moving": "Recoater carriage block (6061)",
    "other": "Inlet-plenum screws, M4 x 16 316 (clear of the Z flange's screws) (7 x McMaster 92290A154)",
    "gap_mm": 9.0
+  },
+  {
+   "group": "recoater",
+   "at": 163.08,
+   "moving": "HSS recoater blade (1.5 mm, wide nose)",
+   "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
+   "gap_mm": 9.256
   },
   {
    "group": "recoater",
@@ -532,6 +539,13 @@
    "moving": "HSS recoater blade (1.5 mm, wide nose)",
    "other": "Spigot O-ring (FKM 75A 2-238, radial seal in the floor port; groove root \u00d890.5 x 4.8)",
    "gap_mm": 11.95
+  },
+  {
+   "group": "recoater",
+   "at": 171.67,
+   "moving": "Blade holder (6061, 18 x 31, quick-swap)",
+   "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
+   "gap_mm": 12.05
   },
   {
    "group": "recoater",
@@ -640,13 +654,6 @@
   },
   {
    "group": "recoater",
-   "at": 163.08,
-   "moving": "HSS recoater blade (1.5 mm, wide nose)",
-   "other": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
-   "gap_mm": 14.174
-  },
-  {
-   "group": "recoater",
    "at": 0.0,
    "moving": "Recoater carriage block (6061)",
    "other": "Recoater rail screws, M4 x 16 316, into M4 holes tapped through the back wall (4 x McMaster 92290A154)",
@@ -654,10 +661,24 @@
   },
   {
    "group": "recoater",
+   "at": 0.0,
+   "moving": "Recoater carriage block (6061)",
+   "other": "BW window gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75)",
+   "gap_mm": 14.5
+  },
+  {
+   "group": "recoater",
    "at": 94.42,
    "moving": "Blade holder (6061, 18 x 31, quick-swap)",
    "other": "Type K thermocouples L75 (control, edge, limit; 0.04 in. ungrounded, 316 sheath)",
    "gap_mm": 14.55
+  },
+  {
+   "group": "recoater",
+   "at": 25.75,
+   "moving": "Recoater carriage (15 mm rail)",
+   "other": "Upper-slot plenum helical inserts, M4 x 6 18-8, in the back wall (4 x McMaster 91732A656)",
+   "gap_mm": 14.886
   },
   {
    "group": "recoater",
@@ -675,6 +696,13 @@
   },
   {
    "group": "recoater",
+   "at": 25.75,
+   "moving": "Recoater carriage (15 mm rail)",
+   "other": "Upper-slot plenum screws, M4 x 12 316 (4 x McMaster 92290A148)",
+   "gap_mm": 15.056
+  },
+  {
+   "group": "recoater",
    "at": 0.0,
    "moving": "Recoater position magnet (NdFeB \u00d812 x 3, bonded into a pocket in the carriage block's back face)",
    "other": "Rail-hole plug screws, M4 x 10 316, on bonded seal washers (outer face of the back wall) (4 x McMaster 92290A144)",
@@ -686,13 +714,6 @@
    "moving": "Recoater ball nut (flange on the +x face)",
    "other": "Recoater guide rail (15 mm, 260 mm)",
    "gap_mm": 15.605
-  },
-  {
-   "group": "recoater",
-   "at": 206.0,
-   "moving": "Recoater carriage block (6061)",
-   "other": "Layer-light LED bar (on the lid's underside, along the right wall)",
-   "gap_mm": 15.78
   },
   {
    "group": "recoater",
@@ -747,7 +768,7 @@
    "group": "recoater",
    "at": 0.0,
    "moving": "Recoater carriage (15 mm rail)",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 19.324
   },
   {
@@ -761,7 +782,7 @@
    "group": "recoater",
    "at": 0.0,
    "moving": "Recoater carriage (15 mm rail)",
-   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
    "gap_mm": 19.653
   },
   {
@@ -777,6 +798,20 @@
    "moving": "Recoater arm (6061, 40 x 14 web)",
    "other": "Floor O-ring (FKM 75A, 3.53 mm cord, vulcanized splice, 25 % squeeze; face seal in the floor plate's pad)",
    "gap_mm": 21.11
+  },
+  {
+   "group": "recoater",
+   "at": 0.0,
+   "moving": "Recoater position magnet (NdFeB \u00d812 x 3, bonded into a pocket in the carriage block's back face)",
+   "other": "BW window gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75)",
+   "gap_mm": 21.124
+  },
+  {
+   "group": "recoater",
+   "at": 0.0,
+   "moving": "Recoater position magnet (NdFeB \u00d812 x 3, bonded into a pocket in the carriage block's back face)",
+   "other": "BW light window (57.7 x 26.7 x 3 mm UV fused silica, corners chamfered; flat on the back wall)",
+   "gap_mm": 21.593
   },
   {
    "group": "recoater",
@@ -859,14 +894,14 @@
    "group": "recoater",
    "at": 0.0,
    "moving": "Recoater carriage block (6061)",
-   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
    "gap_mm": 29.709
   },
   {
    "group": "recoater",
    "at": 0.0,
    "moving": "Recoater carriage block (6061)",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 29.747
   },
   {
@@ -927,6 +962,20 @@
   },
   {
    "group": "recoater",
+   "at": 17.17,
+   "moving": "Recoater carriage block (6061)",
+   "other": "Upper-slot plenum helical inserts, M4 x 6 18-8, in the back wall (4 x McMaster 91732A656)",
+   "gap_mm": 38.031
+  },
+  {
+   "group": "recoater",
+   "at": 17.17,
+   "moving": "Recoater carriage block (6061)",
+   "other": "Upper-slot plenum screws, M4 x 12 316 (4 x McMaster 92290A148)",
+   "gap_mm": 38.079
+  },
+  {
+   "group": "recoater",
    "at": 206.0,
    "moving": "Blade screws, M3 x 8 316 (heads 11-17 mm above the plate, over the powder heap) (2 x McMaster 92290A113)",
    "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
@@ -945,6 +994,13 @@
    "moving": "Blade holder (6061, 18 x 31, quick-swap)",
    "other": "Fibre-head O-rings (2 x FKM 75A 2-010, face seals)",
    "gap_mm": 39.68
+  },
+  {
+   "group": "recoater",
+   "at": 17.17,
+   "moving": "Recoater carriage block (6061)",
+   "other": "Upper-slot plenum locating dowels, \u00d83 x 10 316 (pressed 5 mm into the wall, slip fit in the flange) (2 x McMaster 93600A304)",
+   "gap_mm": 39.95
   },
   {
    "group": "recoater",
@@ -4611,7 +4667,7 @@
    "group": "door",
    "at": 0.0,
    "moving": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
-   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
    "gap_mm": 1.181
   },
   {
@@ -4625,7 +4681,7 @@
    "group": "door",
    "at": 0.0,
    "moving": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 1.701
   },
   {
@@ -4702,7 +4758,7 @@
    "group": "door",
    "at": 0.0,
    "moving": "Door O-ring (FKM 75A 1.78 mm cord, vulcanized splice, in a half-dovetail groove)",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 5.063
   },
   {
@@ -4744,7 +4800,7 @@
    "group": "door",
    "at": 0.0,
    "moving": "Door O-ring (FKM 75A 1.78 mm cord, vulcanized splice, in a half-dovetail groove)",
-   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
    "gap_mm": 6.164
   },
   {
@@ -5234,7 +5290,7 @@
    "group": "door",
    "at": 0.0,
    "moving": "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 20.288
   },
   {
@@ -5276,7 +5332,7 @@
    "group": "door",
    "at": 0.0,
    "moving": "Door handle",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 22.503
   },
   {
@@ -5285,6 +5341,13 @@
    "moving": "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)",
    "other": "Door balance spring seat, left (6061, 2.8 mm plate screwed to the door drive's face; the left spring's fixed end and its cover in it)",
    "gap_mm": 22.518
+  },
+  {
+   "group": "door",
+   "at": 0.0,
+   "moving": "Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)",
+   "other": "LW purge lever (316, made: 3 mm plate, 31 mm from its pin to a fork on the tube's key sleeve, 90 mm to a \u00d816 x 20 knob in front of the chamber's left side; the knob moves 29 mm to the right to pull the tube 10 mm out, and back to its stop)",
+   "gap_mm": 22.581
   },
   {
    "group": "door",
@@ -5432,6 +5495,13 @@
    "moving": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
    "other": "Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)",
    "gap_mm": 32.098
+  },
+  {
+   "group": "door",
+   "at": 3.96,
+   "moving": "Draw-latch actuators: 2 x \u00d820 compact air cylinders (SMC CJ2/CQ2 class, 157 N at 0.5 MPa) that throw the latch levers",
+   "other": "LW purge lever (316, made: 3 mm plate, 31 mm from its pin to a fork on the tube's key sleeve, 90 mm to a \u00d816 x 20 knob in front of the chamber's left side; the knob moves 29 mm to the right to pull the tube 10 mm out, and back to its stop)",
+   "gap_mm": 32.562
   },
   {
    "group": "door",
@@ -6480,7 +6550,7 @@
    "group": "drawer",
    "at": 0.0,
    "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 0.191
   },
   {
@@ -6501,7 +6571,7 @@
    "group": "drawer",
    "at": 0.0,
    "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
-   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
    "gap_mm": 1.181
   },
   {
@@ -6571,14 +6641,14 @@
    "group": "drawer",
    "at": 0.0,
    "moving": "Drawer O-ring (FKM 75A 2-033 in a half-dovetail groove, seals on the lid's front face)",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 3.154
   },
   {
    "group": "drawer",
    "at": -5.0,
    "moving": "Drawer latches: 2 x quarter-turn latch studs (envelope)",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 3.501
   },
   {
@@ -6592,7 +6662,7 @@
    "group": "drawer",
    "at": 0.0,
    "moving": "Drawer O-ring (FKM 75A 2-033 in a half-dovetail groove, seals on the lid's front face)",
-   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
    "gap_mm": 4.317
   },
   {
@@ -6634,7 +6704,7 @@
    "group": "drawer",
    "at": -5.0,
    "moving": "Drawer latches: 2 x quarter-turn latch studs (envelope)",
-   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
    "gap_mm": 6.988
   },
   {
@@ -6696,6 +6766,13 @@
   {
    "group": "drawer",
    "at": 0.0,
+   "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
+   "other": "LP blanking cap (6061 1/4 in. plate: the adapter boss's \u00d840.8 outline with four lugs for 4 x M4, flat on the lid's face O-ring until the steep camera is bought)",
+   "gap_mm": 8.401
+  },
+  {
+   "group": "drawer",
+   "at": 0.0,
    "moving": "Drawer O-ring (FKM 75A 2-033 in a half-dovetail groove, seals on the lid's front face)",
    "other": "Lid O-ring (FKM 75A, 3.53 mm cord, 25 % squeeze)",
    "gap_mm": 9.198
@@ -6706,6 +6783,13 @@
    "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
    "other": "Camera viewport adapter + boss (6061; \u00d830 bore on the line of sight, \u00d820 aperture, \u00d81 in. window; FKM seals)",
    "gap_mm": 9.216
+  },
+  {
+   "group": "drawer",
+   "at": 0.0,
+   "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
+   "other": "LP adapter O-ring (FKM 75A 2-025, in the lid's face groove)",
+   "gap_mm": 10.114
   },
   {
    "group": "drawer",
@@ -6781,14 +6865,14 @@
    "group": "drawer",
    "at": 0.0,
    "moving": "Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 13.085
   },
   {
    "group": "drawer",
    "at": 0.0,
    "moving": "Drawer latch wing head, right (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 13.085
   },
   {
@@ -6802,14 +6886,14 @@
    "group": "drawer",
    "at": 0.0,
    "moving": "Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
-   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
    "gap_mm": 14.029
   },
   {
    "group": "drawer",
    "at": 0.0,
    "moving": "Drawer latch wing head, right (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)",
-   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
    "gap_mm": 14.029
   },
   {
@@ -6823,7 +6907,7 @@
    "group": "drawer",
    "at": -105.0,
    "moving": "Cover slide (\u00d850 x 2 mm fused silica, 1064 nm V-coat, Edmund 36-299; consumable)",
-   "other": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+   "other": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
    "gap_mm": 14.542
   },
   {
@@ -6837,7 +6921,7 @@
    "group": "drawer",
    "at": -105.0,
    "moving": "Cover slide (\u00d850 x 2 mm fused silica, 1064 nm V-coat, Edmund 36-299; consumable)",
-   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+   "other": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
    "gap_mm": 15.673
   },
   {
@@ -6874,6 +6958,13 @@
    "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
    "other": "Load cell (single-point, 2 kg, carries the dock rails: reservoir inventory)",
    "gap_mm": 25.067
+  },
+  {
+   "group": "drawer",
+   "at": 0.0,
+   "moving": "Cover slide (\u00d850 x 2 mm fused silica, 1064 nm V-coat, Edmund 36-299; consumable)",
+   "other": "LP blanking cap (6061 1/4 in. plate: the adapter boss's \u00d840.8 outline with four lugs for 4 x M4, flat on the lid's face O-ring until the steep camera is bought)",
+   "gap_mm": 27.655
   },
   {
    "group": "drawer",
@@ -7588,6 +7679,13 @@
    "moving": "Zero-point arms L75 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
    "other": "Z sensor bracket (6061, clamped to the actuator body's -x side)",
    "gap_mm": 3.26
+  },
+  {
+   "group": "module",
+   "at": 86.25,
+   "moving": "Build module L75: spigot, flange, honed 316L cylinder (\u00d876.2 bore, 3 mm wall) and bottom collar, one TIG-welded body",
+   "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
+   "gap_mm": 3.504
   },
   {
    "group": "module",
@@ -8445,17 +8543,10 @@
   },
   {
    "group": "module",
-   "at": 0.0,
-   "moving": "Build module L75: spigot, flange, honed 316L cylinder (\u00d876.2 bore, 3 mm wall) and bottom collar, one TIG-welded body",
-   "other": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
-   "gap_mm": 19.142
-  },
-  {
-   "group": "module",
-   "at": 0.0,
+   "at": 138.0,
    "moving": "Zero-point arms L75 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
-   "other": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
-   "gap_mm": 19.145
+   "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
+   "gap_mm": 19.134
   },
   {
    "group": "module",
@@ -8484,13 +8575,6 @@
    "moving": "Module L75 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)",
    "other": "Outlet-plenum helical inserts, M4 x 6 18-8, in the floor (6 x McMaster 91732A656)",
    "gap_mm": 20.0
-  },
-  {
-   "group": "module",
-   "at": 0.0,
-   "moving": "Build module L75: spigot, flange, honed 316L cylinder (\u00d876.2 bore, 3 mm wall) and bottom collar, one TIG-welded body",
-   "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
-   "gap_mm": 20.188
   },
   {
    "group": "module",
@@ -8540,6 +8624,13 @@
    "moving": "Macor standoff rings L75 (3 standoffs x 3 rings, \u00d88, cut from 8489K75 rod; thermal break)",
    "other": "Helical inserts for the module screws, M6 x 12 18-8, in the floor (2 x McMaster 91732A782)",
    "gap_mm": 20.509
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Build module L75: spigot, flange, honed 316L cylinder (\u00d876.2 bore, 3 mm wall) and bottom collar, one TIG-welded body",
+   "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
+   "gap_mm": 20.565
   },
   {
    "group": "module",
@@ -8600,13 +8691,6 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Zero-point arms L75 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
-   "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
-   "gap_mm": 22.529
-  },
-  {
-   "group": "module",
-   "at": 0.0,
    "moving": "Heater-stack screws L75, M3 x 25 316, up through slotted counterbores in the piston head (3 x McMaster 92290A124)",
    "other": "Helical inserts for the module screws, M6 x 12 18-8, in the floor (2 x McMaster 91732A782)",
    "gap_mm": 22.612
@@ -8617,6 +8701,13 @@
    "moving": "Module L75 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)",
    "other": "Guard door rail (top + bottom)",
    "gap_mm": 22.777
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point arms L75 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
+   "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
+   "gap_mm": 22.867
   },
   {
    "group": "module",
@@ -11840,6 +11931,20 @@
   },
   {
    "group": "bincam",
+   "at": -3.0,
+   "moving": "Overflow bin cam lobes, back (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+   "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
+   "gap_mm": 5.072
+  },
+  {
+   "group": "bincam",
+   "at": -3.0,
+   "moving": "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+   "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
+   "gap_mm": 6.543
+  },
+  {
+   "group": "bincam",
    "at": -0.88,
    "moving": "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
    "other": "Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)",
@@ -11865,20 +11970,6 @@
    "moving": "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
    "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "gap_mm": 14.214
-  },
-  {
-   "group": "bincam",
-   "at": 0.0,
-   "moving": "Overflow bin cam lobes, back (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
-   "other": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
-   "gap_mm": 16.434
-  },
-  {
-   "group": "bincam",
-   "at": 0.0,
-   "moving": "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
-   "other": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
-   "gap_mm": 16.836
   },
   {
    "group": "bincam",
@@ -12239,6 +12330,13 @@
   },
   {
    "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
+   "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
+   "gap_mm": 4.5
+  },
+  {
+   "group": "bin",
    "at": 65.75,
    "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
    "other": "Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)",
@@ -12285,13 +12383,6 @@
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "gap_mm": 7.246
-  },
-  {
-   "group": "bin",
-   "at": 10.96,
-   "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
-   "other": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
-   "gap_mm": 7.5
   },
   {
    "group": "bin",
@@ -12358,13 +12449,6 @@
   },
   {
    "group": "bin",
-   "at": 10.96,
-   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
-   "other": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
-   "gap_mm": 9.897
-  },
-  {
-   "group": "bin",
    "at": 54.79,
    "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
    "other": "Door balance springs (2 x torsion spring, 302 SS wire \u00d82.5, mean \u00d830, 7.75 turns, axial ends; 0.48 N m/rad each, wound 12.3 deg at shut; drawn as their envelope)",
@@ -12383,6 +12467,13 @@
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
    "gap_mm": 10.746
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
+   "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
+   "gap_mm": 11.2
   },
   {
    "group": "bin",
@@ -12509,6 +12600,13 @@
    "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
    "other": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
    "gap_mm": 20.125
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
+   "gap_mm": 20.305
   },
   {
    "group": "bin",
@@ -12738,6 +12836,11 @@
    "why": "tube fitting into the manifold"
   },
   {
+   "a": "Build module L75: spigot, flange, honed 316L cylinder (\u00d876.2 bore, 3 mm wall) and bottom collar, one TIG-welded body",
+   "b": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "why": "spigot in the port, flange on the floor's underside"
+  },
+  {
    "a": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "b": "Guard frame (20 mm T-slot)",
    "why": "line passes the guard through a bulkhead fitting"
@@ -12746,6 +12849,16 @@
    "a": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "b": "Laser guard panels (1.5 mm aluminium)",
    "why": "line passes the guard through a bulkhead fitting"
+  },
+  {
+   "a": "LW purge tube (1/8 in. x 0.028 in. 316, straight through the fitting, the wall's \u00d84 passage, the liner's \u00d85 hole and the channel's back; its open end 2.5 mm in front of the clip, in the channel's plenum; bent up outside to the valve; withdrawn 10 mm before the left liner comes out)",
+   "b": "LW purge tube's key sleeve (1/4 in. 316 tube, 20 mm, silver-brazed on the riser just above the bend; runs in the stop bracket's slot, and the lever's fork bears on it)",
+   "why": "sleeve silver-brazed on the riser"
+  },
+  {
+   "a": "Layer light heat sink (custom 6061, black anodised, \u00d836 x 40, SM1 internal thread, five fins; envelope of a lathe part)",
+   "b": "Layer light clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)",
+   "why": "split clamp on the heat sink's collar"
   },
   {
    "a": "O2 sample line (1/8 in. 316L)",
@@ -12793,6 +12906,81 @@
    "why": "tube fitting into the argon port"
   },
   {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "BW light window (57.7 x 26.7 x 3 mm UV fused silica, corners chamfered; flat on the back wall)",
+   "why": "window in its seat"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "BW window gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75)",
+   "why": "gasket in the seat"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "Floor O-ring (FKM 75A, 3.53 mm cord, vulcanized splice, 25 % squeeze; face seal in the floor plate's pad)",
+   "why": "O-ring squeezed by the frame's rebate"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "HSS recoater blade (1.5 mm, wide nose)",
+   "why": "blade passes 0.05 mm above the floor"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "LW purge tube (1/8 in. x 0.028 in. 316, straight through the fitting, the wall's \u00d84 passage, the liner's \u00d85 hole and the channel's back; its open end 2.5 mm in front of the clip, in the channel's plenum; bent up outside to the valve; withdrawn 10 mm before the left liner comes out)",
+   "why": "tube through the wall's 4 mm passage"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "LW viewport gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75; ID = the \u00d831 bore)",
+   "why": "gasket on the window seat's floor"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "LW viewport window (Edmund 36-983, \u00d840 x 4 mm UV fused silica, NIR I AR; flat on the wall's outer face)",
+   "why": "window in its seat"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "Lift-out wall liner, back lower left (starts at x -90.8, clear of the BW opening; 0.5 mm 316L, behind the ball screw, spring clips)",
+   "why": "liners clipped to the walls"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "Lift-out wall liner, back lower right (0.5 mm 316L, behind the ball screw, spring clips)",
+   "why": "liners clipped to the walls"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "Lift-out wall liner, back upper left (0.5 mm 316L, behind the ball screw, spring clips)",
+   "why": "liners clipped to the walls"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "Lift-out wall liner, back upper right (0.5 mm 316L, behind the ball screw, spring clips)",
+   "why": "liners clipped to the walls"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+   "why": "liners clipped to the walls"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "Lift-out wall liner, right (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
+   "why": "liners clipped to the walls"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "O2 sample line (1/8 in. 316L)",
+   "why": "tube fitting into the sample port"
+  },
+  {
+   "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "b": "Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm)",
+   "why": "fibre heads in the side walls"
+  },
+  {
    "a": "Recoater carriage block (6061)",
    "b": "Recoater position magnet (NdFeB \u00d812 x 3, bonded into a pocket in the carriage block's back face)",
    "why": "magnet bonded into a pocket in the block's back face"
@@ -12811,6 +12999,16 @@
    "a": "Umbilical duct along the back edge",
    "b": "Pump exhaust to the dock",
    "why": "hose runs in the duct"
+  },
+  {
+   "a": "Upper-slot riser, lower stub (1/2 in. x 0.035 in. 316 tube, welded into the inlet plenum's top; comes with it)",
+   "b": "Upper-slot throttling valve (1/2 in. tube ends, 316, Cv >= 4, set and locked at commissioning; not chosen: envelope)",
+   "why": "tube stubs in the valve's compression ends"
+  },
+  {
+   "a": "Upper-slot riser, upper stub (1/2 in. x 0.035 in. 316 tube, welded into the upper-slot plenum's floor; comes with it)",
+   "b": "Upper-slot throttling valve (1/2 in. tube ends, 316, Cv >= 4, set and locked at commissioning; not chosen: envelope)",
+   "why": "tube stubs in the valve's compression ends"
   },
   {
    "a": "Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)",
@@ -12838,5 +13036,5 @@
    "why": "tube in the valve's push-in port"
   }
  ],
- "runtime_s": 167.1
+ "runtime_s": 311.0
 }

@@ -77,7 +77,7 @@ metallography stay the ground truth.
 | View | through the lid at (75, −45, 136), 33° off vertical, ~205 mm from the plate | down the beam: de-scanned by the galvo, so the melt pool stays put |
 | Resolution | 25 µm/px across, 31 µm/px along the tilt (`layer_camera.py`); diffraction at f/4: ~46 µm; at f/2: ~23 µm | one number per sample; spatial resolution = its field at the plate |
 | Speed | full-resolution stills per layer; video at 2028 × 1520 and 40 fps, 2028 × 1080 and 50 fps, or 1332 × 990 and 120 fps (Raspberry Pi's documentation) | ≥ 100 kHz (set by its gain) |
-| Light | LED bar on the lid's underside (placeholder); optics.md §9.2 recommends raking light through a back-wall window | its own melt-pool emission |
+| Light | a white LED outside the back wall, raking in at 8–13° through the back-wall (BW) window (optics.md §9.2; drawn in the default model since 2026-12-09, decisions.md item 7; the LED and diffuser not chosen) | its own melt-pool emission |
 | Recorded by | the Pi 5 in PB2 | not settled (electrical-io.csv L-16: "RTC6 analog in / DAQ") |
 
 **What neither can do:** frame the melt pool fast enough to see it move (it crosses its own length in ~0.1–0.2 ms), see it

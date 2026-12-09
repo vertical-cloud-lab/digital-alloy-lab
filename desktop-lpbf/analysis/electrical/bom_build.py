@@ -82,7 +82,8 @@ P = [
     ('E6-03', 'H1', 'Feedthrough', '4-pin 0.81 mm Cu weld-in, 16 A per pin, 2 kV, 12.62 mm sleeve (heater power, 2 pins per pole)', 'Solid Sealing Technology', 'FA10443', 3, 92.0, 'fetched', 'https://www.solidsealing.com/products/1284/4-Pin-0-032-Inch-Diameter-Copper-Conductors-2kV-16-Amp-0-5-Inch-Weld-in-feedthrough/', '2026-11-22T05:42Z', '5.2 A per pin at L75'),
     ('E6-03a', 'H1 (alternative)', 'Feedthrough', 'Type K 3-pair weld-in, 22.1 mm flange (needs a ~40 mm rod-end block)', 'Solid Sealing Technology', 'FA23474', 0, 265.5, 'fetched', 'https://www.solidsealing.com/products/1956/Thermocouple-Type-K-3-Pair-26482-Circular-Style-Weld-In-Without-Plug/', '2026-11-22T05:40Z', 'qty 0: alternative; plug sold separately; with FA10594 (2 x 27 A, 18.97 mm sleeve, $57.50)'),
     ('E6-03b', 'H1 (alternative)', 'Feedthrough', 'Type K 3 pairs on KF16 + 2 x 27 A Cu on KF16 (two KF16 ports on a rod-end block)', 'Solid Sealing Technology', 'FA14198 + FA11643', 0, 417.5, 'fetched', 'https://www.solidsealing.com/products/listings.cfm?mainCat=1&subCatID=3&mount=KF16&thermocoupleType=K', '2026-11-22T06:11Z', 'qty 0: alternative; $309.50 + $108'),
-    ("E6-04", "M6 (adds to)", "Feedthrough", "2-pin 27 A Cu on KF16 (only if the LED bar stays inside)", "Solid Sealing Technology", "FA11643", 1, 108.00, "fetched", "https://www.solidsealing.com/products/listings.cfm?mainCat=1&subCatID=1&mount=KF16", T + "05:43Z", "optional"),
+    ("E6-04", "M6 (adds to)", "Feedthrough", "2-pin 27 A Cu on KF16 (only if the LED bar stays inside)", "Solid Sealing Technology", "FA11643", 0, 108.00, "fetched", "https://www.solidsealing.com/products/listings.cfm?mainCat=1&subCatID=1&mount=KF16", T + "05:43Z",
+     "not bought since 2026-12-09: the layer light is outside the chamber, behind the back-wall window (decisions.md item 7)"),
     ("E6-05", "H1", "Wire", "22 AWG Kapton-insulated silver-plated Cu, 30 ft (in-vacuum joints)", "Accu-Glass Products", "100712", 1, 68.00, "fetched", "https://www.accuglassproducts.com/wire-and-cable/kapton-insulated/stranded-wires", T + "05:56Z", "250 C bakeable"),
     ("E6-06", "H1", "Wire", "Type K extension, shielded, FEP, PLTC, per ft", "TE Wire & Cable", "THMWK-UL-20-1S-F-1", 40, 1.59, "fetched", "https://www.automationdirect.com/adc/shopping/catalog/bulk_wire_-a-_cable/process_-a-_instrumentation_cable", T + "05:57Z", "5 TCs x ~2.5 m"),
     ("E6-07", "H1", "Wire", "Type K mini connectors, panel jack + plug pairs", "DwyerOmega", "SMPW-K-M / SMPW-K-F class", 6, 12.00, "estimate", "", "", "not fetched"),
@@ -145,7 +146,7 @@ def main():
         w = csv.writer(f)
         w.writerow(H)
         w.writerows(rows)
-        w.writerow(["TOTAL", "", "", f"{len(P)} lines; estimates ${est:,.2f}; optional (E6-04 LED feedthrough, E9-13 UPS card, E9-16 meter) ${opt:,.2f}", "", "", "", "", f"{total:.2f}", "", "", "", "excludes the RTC6 and the IPG cable (quotes)"])
+        w.writerow(["TOTAL", "", "", f"{len(P)} lines; estimates ${est:,.2f}; optional (E9-13 UPS card, E9-16 meter) ${opt:,.2f}; E6-04's LED feedthrough dropped 2026-12-09", "", "", "", "", f"{total:.2f}", "", "", "", "excludes the RTC6 and the IPG cable (quotes)"])
     by = OrderedDict()
     for p in P:
         key = p[1].split(" ")[0]
@@ -186,7 +187,7 @@ def main():
         ("E2", "NEW AutomationDirect STRIDE SE3-SW8U Ethernet switch", 1, sub("E3-20"), sub("E3-20")),
         ("E3", "NEW 2 AutomationDirect KSE-AP-3F (Z home, lower limit) + 2 Turck BIM-M12E-AP4X-H1141 with DMR20-10-4 magnets (recoater home, over-travel, through the back wall) + mounts + a +/-5 mbar chamber-at-ambient pressure switch", 1, sub("E9-10", "E9-17", "E9-18", "E9-19", "E5-06"), sub("E9-10", "E9-17", "E9-18", "E9-19", "E5-06")),
         ("E4", "NEW bulk wire, braided bonding straps, ESD wrist strap", 1, sub("E6-09", "E9-14", "E9-15"), sub("E6-09", "E9-14", "E9-15")),
-        ("E5", "NEW, optional: FLIR Extech 380580 milliohm meter, Eaton NETWORK-M3 card, SST FA11643 LED-bar feedthrough", 1, 0.0, sub("E9-16", "E9-13", "E6-04")),
+        ("E5", "NEW, optional: FLIR Extech 380580 milliohm meter, Eaton NETWORK-M3 card (the LED-bar feedthrough dropped 2026-12-09)", 1, 0.0, sub("E9-16", "E9-13")),
     ]
     L += ["", "## Proposed bom.csv rows (line totals, USD)", "", "| id | change | old low / high | new low / high | delta low |", "|---|---|---|---|---|"]
     dl = dh = 0.0
@@ -221,7 +222,7 @@ def main():
         "E2": ("Electrical", "Ethernet switch", "8 x 10/100, 12-48 VDC, DIN", ""),
         "E3": ("Electrical", "Axis home sensors and chamber-at-ambient switch", "Z: 2 inductive M8 PNP on the actuator; recoater: 2 magnetic-field M12 PNP outside the back wall (no chamber port); +/-5 mbar differential pressure switch (safety input for the guard unlock)", ""),
         "E4": ("Electrical", "Bulk wire, bonding straps, ESD", "10 AWG feeder, 14 AWG MTW, 16 AWG heater pair, 18-22 AWG control; 8 tinned braided straps; wrist strap", ""),
-        "E5": ("Electrical", "Optional: milliohm meter, UPS network card, LED-bar feedthrough", "0.1 ohm bonding check; power-cut signal; only if the LED bar stays inside the chamber", ""),
+        "E5": ("Electrical", "Optional: milliohm meter, UPS network card", "0.1 ohm bonding check; power-cut signal", ""),
     }
     with open(OUT / "bom_proposed_rows.csv", "w", newline="") as f:
         w = csv.writer(f)
