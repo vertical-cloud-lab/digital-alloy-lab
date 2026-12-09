@@ -26,7 +26,8 @@ Commands (FT_SRC and PY as in ft1_long_plate.py's docstring):
     $PY $W case --geom /tmp/ft1_cfd/geom/ft1t3 --nozzle-lpm 86 --out /tmp/ft1_cfd/ft1t3_q86          # 1.2 x the flow
     bash $D/run_case.sh /tmp/ft1_cfd/ft1t3_q86 copymesh /tmp/ft1_cfd/ft1t3 solve
     $PY $W metrics --out /tmp/ft1_cfd --cases "FT-1T3=/tmp/ft1_cfd/ft1t3=ft1t3" "FT-1T3, 1.2 x flow=/tmp/ft1_cfd/ft1t3_q86=ft1t3_q86"
-'metrics' writes results_three.json and speed_3mm_<name>.png in --out.
+'metrics' writes results_three.json, results_three.md and speed_3mm_<name>.png in --out; the repo keeps them as
+analysis/out/tensile/ft1_cfd_three.json, ft1_cfd_three.md and ft1_cfd_speed_3mm_<name>.png.
 """
 from __future__ import annotations
 
@@ -132,6 +133,8 @@ def patch_metrics():
         ('"112 x 34 plate"', '"112 x 51 plate"'),
         ('f"112 x 34 plate: mean', 'f"112 x 51 plate: mean'),
         ("ax.set_ylim(-36, 33)", "ax.set_ylim(-42, 40)"),
+        ("fig, ax = plt.subplots(figsize=(10.0, 4.0), dpi=150)", "fig, ax = plt.subplots(figsize=(10.0, 4.6), dpi=150)"),
+        ("fig.savefig(fname)", "fig.savefig(fname, bbox_inches='tight')"),
     ])
     LP._HW = HOPPER_W
 
@@ -164,6 +167,41 @@ def cmd_metrics(a):
                                            "bar_y+16": "y 9.5..22.5, nearest the collector (downstream)"}),
                            layout="FT-1T3: plate 112 x 51 centered; nozzle exit y -32.5, collector face y +32.5; see the docstring")
     resf.write_text(json.dumps(allres, indent=1, default=float))
+    (out / "results_three.md").write_text(report(allres))
+
+
+def report(allres):
+    """A short markdown table of each run, with FT-1T's even-draw run (ft1_cfd.json's ft1b_port120) for reference."""
+    two = json.loads((HERE.parents[1] / "out" / "tensile" / "ft1_cfd.json").read_text())["runs"].get("ft1b_port120")
+    L = ["# FT-1T3: FT-1's cross-flow over a 112 x 51 mm plate with three blanks", "",
+         "Written by `analysis/tensile/ft1_cfd/ft1_three_bars.py` (issue #338, 2026-12-09): PR 294's purge case, k-omega SST, "
+         "600 iterations, with the plate, well block, nozzle, collector, hopper and their hoses changed in memory (see the "
+         "script's docstring). Gas flows in +y, from the slot nozzle at y -32.5 to the collector at y +32.5. Horizontal speed "
+         "(m/s) 1, 3 and 5 mm above the bed; bed shear (Pa) against the 63 um powder's pick-up band (0.053-0.118 Pa); "
+         "tracers released 0.5-3 mm over the plate.", ""]
+    L += ["| Run | Region | 3 mm: mean (min-max) | share >= 2.5 m/s | 1 mm mean | 5 mm mean | bed shear mean / max |",
+          "|---|---|---|---|---|---|---|"]
+    names = {"rect_112x34": "plate", "bars_both": "all blanks", "bar_y-16": "blank nearest the nozzle (y -16)",
+             "bar_y0": "middle blank (y 0)", "bar_y+16": "blank nearest the collector (y +16)",
+             "bar_y-7.5": "blank nearest the nozzle (y -7.5)", "bar_y+7.5": "blank nearest the collector (y +7.5)"}
+    rows = [(v.get("label", k), v) for k, v in allres["runs"].items()] + ([("FT-1T, two bars, for reference", two)] if two else [])
+    for run, r in rows:
+        h, b = r["horizontal_speed_m_s"], r.get("bed_shear_Pa", {})
+        for k in [k for k in names if k in h]:
+            z = h[k]
+            sh = f"{b[k]['mean']:.3f} / {b[k]['max']:.3f}" if k in b else "-"
+            L.append(f"| {run} | {names[k]} | {z['z3']['mean']:.2f} ({z['z3']['min']:.2f}-{z['z3']['max']:.2f}) | "
+                     f"{z['z3']['share_ge_2p5'] * 100:.0f} % | {z['z1']['mean']:.2f} | {z['z5']['mean']:.2f} | {sh} |")
+    L += ["", "| Run | Cells | Pressure drop | Fume caught / escaped / stalled | Caught, by blank (nozzle, middle, collector) |",
+          "|---|---|---|---|---|"]
+    for run, r in rows:
+        t = r.get("tracers_rect_0p5_3mm", {})
+        bys = [t.get(f"captured_{k}") for k in ("bar_y-16", "bar_y0", "bar_y+16")]
+        by = ", ".join(f"{v * 100:.0f} %" for v in bys if v is not None) or "-"
+        L.append(f"| {run} | {r.get('cells', '-')} | {r['pressure'].get('inlet_minus_outlet_Pa', float('nan')):.1f} Pa | "
+                 f"{t.get('captured', float('nan')) * 100:.0f} % / {t.get('escaped', float('nan')) * 100:.1f} % / "
+                 f"{t.get('stalled', float('nan')) * 100:.1f} % | {by} |")
+    return "\n".join(L) + "\n"
 
 
 def main():
