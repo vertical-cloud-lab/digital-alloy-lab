@@ -1,5 +1,7 @@
 # digital-alloy-lab
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25015659.svg)](https://doi.org/10.5281/zenodo.25015659)
+
 Digital alloy development at the Vertical Cloud Lab @ BYU: AI-guided design of aluminum alloys for
 laser powder bed fusion (FLAIME), Bayesian optimization over function networks (BOFN), CALPHAD,
 powder atomization, and the proposals built on them.
@@ -35,3 +37,28 @@ This repo was split out of the private `vertical-cloud-lab/digital-alloy-lab-pri
 - [TMS 2027 LPBF Process-Parameter Optimization Abstract](tms-2027-lpbf-process-parameter-optimization-abstract.md) — TMS 2027 conference abstract for the FLAIME LPBF **process-parameter-qualification** work: a Thermo-Calc-AM-Module-seeded, Bayesian-optimization loop validated on an Aconity MIDI at the University of Utah (single tracks → density cubes → ISO/ASTM artifacts → tensile bars, per powder), with an explicit cross-machine/cross-instance transferability study and an LLM-agent pilot. Includes a 147-word submission version, expanded and referenced versions, a symposium-fit analysis (selected: *AI-Enabled Materials Processing*), a pre-submission checklist, and mock organizer review. Companion (downstream, print-side) to the [ultrasonic atomization abstract](tms-2027-ultrasonic-atomization-abstract.md) (PR #98). Literature scoping and reviews under [`edison-trajectories/tms-2027-lpbf-parameter-abstract-review/`](edison-trajectories/tms-2027-lpbf-parameter-abstract-review/), including the full-depth Edison Scientific `LITERATURE_HIGH` report (`edison-literature-high-report.md`, ~54 K chars, 20 ranked references).
 - [Edison Trajectories](edison-trajectories/) — Full Edison Scientific (PaperQA3 LITERATURE_HIGH) research outputs covering program managers, funded programs, best practices, reviewers, venues, alloy discovery literature, LPBF literature, simulation methods, self-driving labs, powder production, automated characterization, CALPHAD for AM, ML for LPBF PSP, digital twins for AM, function networks for BO, LLM-enhanced Bayesian optimization, alloy database surveys, materials criticality databases, Thermo-Calc AM module assessment, and publication strategy.
   - [Thermo-Calc AM Module](edison-trajectories/thermocalc_am_module.md) — Literature review and fit assessment for Thermo-Calc's Additive Manufacturing Module, covering published research (2020–2026), capabilities, limitations, and VCL integration recommendations.
+
+## Citation
+
+Cite the software archive on Zenodo, [doi:10.5281/zenodo.25015659](https://doi.org/10.5281/zenodo.25015659). It's the concept DOI, which always resolves to the latest release. GitHub's **Cite this repository** button gives the same from [`CITATION.cff`](CITATION.cff).
+
+```bibtex
+@software{zaitzeff2026digitalalloylab,
+  title     = {Digital Alloy Lab: AI-guided aluminum alloys for metal 3D printing, made with fewer critical minerals},
+  author    = {Zaitzeff, Xavier and
+               Erickson, Gage and
+               Guymon, Ronnie and
+               Robison, Carl and
+               Whitney, Benjamin and
+               Neslen, Timothy and
+               Shupe, Jarrett and
+               Mulberry, Will and
+               Christiansen, Audrey K. and
+               Shuldberg, Logan and
+               Baird, Sterling G.},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25015659},
+  url       = {https://doi.org/10.5281/zenodo.25015659}
+}
+```
