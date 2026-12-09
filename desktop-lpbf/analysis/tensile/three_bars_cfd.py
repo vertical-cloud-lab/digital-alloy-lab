@@ -104,9 +104,9 @@ def main(paths, suffix=""):
         rec["along_flow_3mm"] = prof
         res[name] = rec
         cases.append((name, cs))
-        g4 = rec["three"]["gap 4 mm, shift +0 mm"]
+        g4 = rec["three"]["gap 3 mm, shift +0 mm"]
         print(f"{name} ({rec['mesh']}): Ø75 {r75['z3']['mean']:.3f} ({r75['z3']['min']:.2f}-{r75['z3']['max']:.2f}); "
-              f"three bars, 4 mm gaps: {g4['bars_all']['z3']['mean']:.3f} ({g4['bars_all']['z3']['min']:.2f}-"
+              f"three bars, 3 mm gaps: {g4['bars_all']['z3']['mean']:.3f} ({g4['bars_all']['z3']['min']:.2f}-"
               f"{g4['bars_all']['z3']['max']:.2f}), share {g4['bars_all']['z3']['frac_ge_2p5']:.3f}; dp {rec['pressure_drop_Pa']:.0f} Pa")
     (OUT / f"three_bars_cfd{suffix}.json").write_text(json.dumps(res, indent=1))
 
@@ -144,7 +144,7 @@ def main(paths, suffix=""):
         x, y, S = TP.plane(cs, 3.0, cs.meta.get("ch_y", 190.0))
         im = ax.pcolormesh(x, y, S, vmin=0, vmax=4.0, cmap="viridis", shading="auto")
         ax.contour(x, y, S, levels=[U_OK], colors=["#eb6834"], linewidths=1.0)
-        plate, bars = three_bar_layout(4.0)
+        plate, bars = three_bar_layout(3.0)
         ax.add_patch(plt.Rectangle((plate[0], plate[2]), plate[1] - plate[0], plate[3] - plate[2], fill=False, ec="w", lw=1.0))
         for b in bars:
             ax.add_patch(plt.Rectangle((b[0], b[2]), b[1] - b[0], b[3] - b[2], fill=False, ec="#eb6834", lw=1.2))
@@ -153,8 +153,8 @@ def main(paths, suffix=""):
         ax.set_xlim(-140, 140)
         ax.set_ylim(-95, 95)
         ax.set_aspect("equal")
-        ax.set_title(f"{name}, {res[name]['mesh']} mesh: horizontal speed 3 mm above the powder\nthree 104 × 13 blanks 4 mm apart on "
-                     "112 × 53 (orange); 2.5 m/s contour (orange line); Ø75 dotted", fontsize=9)
+        ax.set_title(f"{name}, {res[name]['mesh']} mesh: horizontal speed 3 mm above the powder\nthree 104 × 13 blanks 3 mm apart on "
+                     "112 × 51 (orange); 2.5 m/s contour (orange line); Ø75 dotted", fontsize=9)
         ax.set_xlabel("x (mm), recoat direction")
         ax.set_ylabel("y (mm); gas flows in −y")
     fig.colorbar(im, ax=axs[0].tolist(), label="horizontal speed (m/s)", shrink=0.8)
