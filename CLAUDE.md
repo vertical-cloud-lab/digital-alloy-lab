@@ -292,9 +292,12 @@ Use it through `youtube/yt_service.py` (`pip install -r youtube/requirements.txt
 ```bash
 python youtube/yt_service.py                                  # which channel, which scopes
 python youtube/yt_service.py upload clip.mp4 --title "M2 walls, build 1"
+python youtube/yt_service.py upload partial.mp4 --title "..." --privacy unlisted
 ```
 
-Uploads default to public; pass `--privacy unlisted` or `--privacy private` when asked. Since
+**Privacy (Sterling's rule, 2026-11-27):** a major or finished cut goes up **public without notifying
+subscribers** (the helper's default: `--privacy public`, no `--notify`); a preliminary or partial one goes
+up **unlisted** (`--privacy unlisted`). Never private. Pass `--notify` only when asked. Since
 2026-11-02 YouTube no longer locks uploads from unaudited API projects to private
 ([revision history](https://developers.google.com/youtube/v3/revision_history)), so the privacy set at upload
 sticks; changing it afterwards needs the full-control token below or YouTube Studio. Never
