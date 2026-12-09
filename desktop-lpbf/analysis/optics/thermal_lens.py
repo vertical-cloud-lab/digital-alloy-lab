@@ -124,14 +124,17 @@ def zr_mm(D_coll):
     return math.pi * (d / 2) ** 2 / (1.1 * 1.070e-3)
 
 
-# heights from the model (2026-11-25: Edmund 36-299 slide, Ø50 x 2 mm, bottom z 127.0 on a seat with a Ø46 opening; Edmund 38-990
-# window, Ø50.8 x 9.53 mm, bottom z 146.47 on its 2-031 O-ring; they were 3 mm at z 126 and 8 mm at z 148)
+# heights and rims from the model. D8 (2026-12-09): Edmund #29-621 slide, Ø100 x 2 mm, bottom z 127.0 on the drawer's seat round the
+# Ø88 opening; Edmund #29-631 window, Ø100 x 8 mm, bottom z 148.0 on its 2-043 O-ring (center line Ø92.2). Before 2026-12-09 they were
+# the Ø50 x 2 mm 36-299 on a Ø46 seat and the Ø50.8 x 9.53 mm 38-990 on a 2-031 (Ø44.9); before 2026-11-25, 3 mm at z 126 and 8 mm at z 148
 H_SLIDE = MP_["z_slide0"] * 1e-3
 H_WIN = (MP_["z_win0"] - MP_["slide_t"] * (1 - 1 / FS["n"])) * 1e-3      # air-equivalent: the slide below it counts t(1 - 1/n) less
+R_SLIDE = MP_["drawer_open_d"] / 2 * 1e-3                                 # the slide's rim contact: the seat's inner edge
+R_WIN = (MP_["win_groove_r"][0] + 1.78 / 2) * 1e-3                       # the window's: the seat O-ring's center line
 ELEMENTS = {
     # name: (R of the disc to the rim contact, thickness, air-equivalent height above focus, fouled face)
-    f"cover slide (Ø{MP_['slide_d']:.0f} x {MP_['slide_t']:g}, Edmund 36-299, rim on the drawer's Ø46 seat)": (23.0e-3, MP_["slide_t"] * 1e-3, H_SLIDE, "bottom"),
-    f"window (Ø50.8 x {MP_['win_t']:g}, Edmund 38-990, O-ring seat Ø44.9)": (22.45e-3, MP_["win_t"] * 1e-3, H_WIN, "bottom"),
+    f"cover slide (Ø{MP_['slide_d']:.0f} x {MP_['slide_t']:g}, Edmund #29-621, rim on the drawer's Ø{MP_['drawer_open_d']:g} seat)": (R_SLIDE, MP_["slide_t"] * 1e-3, H_SLIDE, "bottom"),
+    f"window (Ø{MP_['win_d']:.0f} x {MP_['win_t']:g}, Edmund #29-631, O-ring seat Ø{2e3 * R_WIN:.1f})": (R_WIN, MP_["win_t"] * 1e-3, H_WIN, "bottom"),
 }
 BEAMS = (5.0, 3.2, 2.5)       # collimated beam D (mm): IPG 5 mm, the 75 um target, IPG 2.5 mm (drawn since 2026-11-23)
 ABS = {"clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces)": None,
@@ -180,7 +183,7 @@ for D_coll in BEAMS:
     zR = zr_mm(D_coll)
     w = beam_w(D_coll, H_SLIDE * 1e3)
     for a in (5e-4, 5e-3, 2e-2):
-        r, opd, Tc, Trim, Tmax = solve_disc(23.0e-3, 2.0e-3, w, a * P, where="bottom", mat=SAP)
+        r, opd, Tc, Trim, Tmax = solve_disc(R_SLIDE, MP_["slide_t"] * 1e-3, w, a * P, where="bottom", mat=SAP)
         D_eff, rms = fit_defocus(r, opd, w)
         dz = focus_shift(H_SLIDE, D_eff) * 1e3
         res["sapphire_slide"].append(dict(D_coll_mm=D_coll, a_tot=a, P_abs_W=a * P, T_centre_K=Tc, D_eff_per_m=D_eff, dz_mm=dz, x_zR=dz / zR))
@@ -194,7 +197,7 @@ res["check"] = dict(mech_md_formula_dz_mm=0.160 ** 2 * D_mech * 1e3,
 
 # time constants (fused silica): local (beam radius) and whole disc
 kappa = FS["k"] / (FS["rho"] * FS["c"])
-res["time_constants_s"] = dict(local_w2mm=(2e-3) ** 2 / (4 * kappa), disc_R23mm=(23e-3) ** 2 / (5.78 * kappa))
+res["time_constants_s"] = dict(local_w2mm=(2e-3) ** 2 / (4 * kappa), disc_slide=R_SLIDE ** 2 / (5.78 * kappa), slide_rim_mm=R_SLIDE * 1e3)
 
 (OUT / "thermal_lens.json").write_text(json.dumps(res, indent=1))
 
@@ -216,7 +219,7 @@ L += ["", f"Sapphire cover slide (c-plane, 2 mm, χ = {SAP['chi']:.2e} /K, k {SA
 for c in res["sapphire_slide"]:
     L.append(f"| {c['D_coll_mm']} mm | {100*c['a_tot']:.2f} % | {c['T_centre_K']:.2g} | {c['D_eff_per_m']:.3g} | **{c['dz_mm']:.2g}** | {c['x_zR']:.2g} |")
 L += ["", f"Check against mech.md E (500 W, 0.5 %): its formula gives {res['check']['mech_md_formula_dz_mm']:.1f} mm. {res['check']['note']}", "",
-      f"Time constants: local (w = 2 mm) {res['time_constants_s']['local_w2mm']:.1f} s; whole slide {res['time_constants_s']['disc_R23mm']:.0f} s."]
+      f"Time constants: local (w = 2 mm) {res['time_constants_s']['local_w2mm']:.1f} s; whole slide (rim r {res['time_constants_s']['slide_rim_mm']:.0f} mm) {res['time_constants_s']['disc_slide']:.0f} s."]
 (OUT / "thermal_lens.md").write_text("\n".join(L) + "\n")
 
 try:
@@ -229,7 +232,7 @@ try:
         w = beam_w(D_coll, H_SLIDE * 1e3)
         dz = []
         for a in aa:
-            r, opd, *_ = solve_disc(23e-3, MP_["slide_t"] * 1e-3, w, a * P, where="bottom", nr=100, nz=12)
+            r, opd, *_ = solve_disc(R_SLIDE, MP_["slide_t"] * 1e-3, w, a * P, where="bottom", nr=100, nz=12)
             De, _ = fit_defocus(r, opd, w)
             dz.append(focus_shift(H_SLIDE, De) * 1e3)
         ax.loglog(aa * 100, dz, color=col, lw=2, label=f"cover slide, D = {D_coll} mm beam")

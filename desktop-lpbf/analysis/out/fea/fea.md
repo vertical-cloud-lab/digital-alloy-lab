@@ -7,14 +7,14 @@ Peak stresses at sharp re-entrant edges of the CAD (pocket floors, box-cut slots
 | 1 Chamber: frame + floor plate (bonded across the floor joint), open top, full vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm net + lid 5.9 kN + door 2.4 kN + module/plenum/overflow bin 1.4 kN under the floor | 54.1 at (-107, -95, 99); 99.5 %: 22.2 | 208.8 µm; door land Δy 196.2 µm, lid land Δz 83.4 µm; floor-joint σz -18.52..0.53 MPa | SF ≥ 2 yield, Goodman ≥ 2 | SF 5.1 yield, 2.0 vs welded HAZ (110 MPa), Goodman 2.7: pass |
 | 1b Chamber: frame + floor plate + lid bonded, full vacuum, as built in lpbf_low.py | 6061-T6 aluminium | as 1, lid included | 39.7 at (118, -78, -20); 99.5 %: 14.8 | 110.6 µm at (4, -2, -2); door land Δy 6.3 µm; window seat 78.8 µm | SF ≥ 2 yield, Goodman ≥ 2 | SF 7.0 yield, 2.8 vs HAZ, Goodman 3.7: pass |
 | 1b′ Same body at +20 mbar (argon working pressure) | 6061-T6 aluminium | the vacuum loads reversed × 0.002/0.1013 | 0.78 at (118, -78, -20) | 2.18 µm; door land Δy 0.12 µm | SF ≥ 2 | SF 352: pass |
-| 2 Lid, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm on top + window/dose/camera loads | 45.1 at (57, -107, 120) | 131.0 µm; window seat sag 130.5 µm, tilt 620 µrad; camera port 43.3 µm | SF ≥ 2; sag ≪ ±3.7 mm Rayleigh range | SF 6: pass |
+| 2 Lid, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm on top + window/dose/camera loads | 45.0 at (57, -107, 120) | 131.0 µm; window seat sag 130.5 µm, tilt 621 µrad; camera port 43.3 µm | SF ≥ 2; sag ≪ ±3.7 mm Rayleigh range | SF 6: pass |
 | 3 Door, vacuum, as built in lpbf_low.py | 6061-T6 aluminium | 1 atm inside the O-ring | 9.9 at (-47, -126, 64) | 5.2 µm | SF ≥ 2; latches at +50 mbar | SF 28; latch load 60 N each vs 3.6 kN rating: pass |
 | 4 Recoater block + arm + blade holder (first layout) | 6061-T6 | 10 N up + 10 N drag; 50 N hit | spread 13.0; hit 75.5 at (-112, 33, 14) | blade |uz| 28.2 µm (tip 28.2), |ux| 23.5 µm; over the plate Δuz 15.7 µm; hit |uz| 0 µm | < 5 µm spreading, no yield in a hit | FAIL (hit SF 3.7) |
 | 4 Recoater block + arm + blade holder (as built in lpbf_low.py) | 6061-T6 | 10 N up + 10 N drag; 50 N hit | spread 2.1; hit 11.7 at (-97, 53, 33) | blade |uz| 5.1 µm (tip 5.1), |ux| 3.0 µm; over the plate Δuz 2.4 µm; hit |uz| 0 µm | < 5 µm spreading, no yield in a hit | FAIL (hit SF 23.6) |
 | 5 Z lift arm, as built in lpbf_low.py | 6061-T6 | 50 N down + 10 N side | 2.9 at (-24, 55, -141) | rod (0.1, 0.5, -5.5) µm | plate tilt < 10 µm over Ø50 | tilt 7.0 µm: pass |
 | 6 Optics bridge + posts (first layout: 15 mm plate, 40x40x4 posts) | 6061-T6 | gravity + 6.9 kg of optics | 2.1 | lens bore sag 15.7 µm; f1–f6 = 74, 80, 130, 146, 314, 414 Hz | f1 > 100 Hz | FAIL |
 | 6 Optics bridge + posts (as built in lpbf_low.py) | 6061-T6 | gravity + 6.9 kg of optics | 1.3 | lens bore sag 4.9 µm; f1–f6 = 128, 141, 226, 241, 487, 537 Hz | f1 > 100 Hz | pass |
-| 7 Window Ø100 × 5 | UV fused silica | 1 atm, simply supported Ø92 | max principal 6.88 (Roark 10.20) | 24.68 µm | SF ≥ 6 vs 52.4 MPa | SF 4.9 (formula 4.9; FEA 7.6 inside the support, whose ring of fixed nodes partly clamps the plate); 4.5 mm would do at SF 4, 5.6 mm at SF 6: marginal: SF 4-6 |
+| 7 Window Ø100 × 8 | UV fused silica | 1 atm, simply supported Ø92 | max principal 3.38 (Roark 3.99) | 8.30 µm | SF ≥ 6 vs 52.4 MPa | SF 12.5 (formula 12.5; FEA 15.5 inside the support, whose ring of fixed nodes partly clamps the plate); 4.5 mm would do at SF 4, 5.6 mm at SF 6: pass |
 
 ## 1f Floor-plate bolted joint (Shigley) and floor gland (Parker), as built in lpbf_low.py
 
@@ -38,14 +38,14 @@ Since 2026-11-22 every case records when it ran, on which commit of the model, i
 |---|---|---|---|---|
 | 1 | 2026-12-09 18:21 | e36c3f6e | 158,740 | ITERATIVE CHOLESKY |
 | 1b | 2026-12-09 18:36 | e36c3f6e | 271,262 | ITERATIVE CHOLESKY |
-| 2 | 2026-12-09 18:15 | 2fe312d2 | 205,645 | ITERATIVE CHOLESKY |
+| 2 | 2026-12-09 22:43 | a4164d01+dirty | 205,821 | ITERATIVE CHOLESKY |
 | 3 | 2026-12-05 22:25 | 9a2ae0e | 68,958 | ITERATIVE CHOLESKY |
 | 4 (as built in lpbf_low.py) | 2026-12-05 20:39 | 1b2f3ae | 312,613 | ITERATIVE CHOLESKY |
 | 4 (first layout) | 2026-12-05 20:27 | f02d983 | 114,733 | ITERATIVE CHOLESKY |
 | 5 | 2026-12-05 19:26 | ee39b8f | 16,716 | SPOOLES |
 | 6 (as built in lpbf_low.py) | 2026-12-05 19:40 | f02d983 | 150,270, hmax 10 mm | SPOOLES (gravity), SPOOLES (modes) |
 | 6 (first layout: 15 mm plate, 40x40x4 posts) | 2026-12-05 19:39 | f02d983 | 64,319, hmax 10 mm | SPOOLES (gravity), SPOOLES (modes) |
-| 7 | 2026-12-09 18:15 | 2fe312d2 | 42,173 | SPOOLES |
+| 7 | 2026-12-09 22:37 | a4164d01+dirty | 59,798 | SPOOLES |
 
 ### Checks of the solver and mesh settings
 

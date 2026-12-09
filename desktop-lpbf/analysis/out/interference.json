@@ -6478,6 +6478,13 @@
   },
   {
    "group": "drawer",
+   "at": -95.0,
+   "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
+   "other": "Window O-ring, lower (FKM 75A 2-043, under the window)",
+   "gap_mm": 15.98
+  },
+  {
+   "group": "drawer",
    "at": 0.0,
    "moving": "Drawer latches: 2 x quarter-turn latch studs (envelope)",
    "other": "Door O-ring (FKM 75A 1.78 mm cord, vulcanized splice, in a half-dovetail groove)",
@@ -6485,17 +6492,10 @@
   },
   {
    "group": "drawer",
-   "at": -95.0,
-   "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
-   "other": "Window O-ring, lower (FKM 75A 2-043, under the window)",
-   "gap_mm": 18.98
-  },
-  {
-   "group": "drawer",
    "at": -100.0,
    "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
-   "other": "\u00d8100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606)",
-   "gap_mm": 20.3
+   "other": "\u00d8100 x 8 mm fused-silica window, YAG-BBAR coat (500-1100 nm), 90 mm clear (Edmund #29-631)",
+   "gap_mm": 17.3
   },
   {
    "group": "drawer",
@@ -11987,5 +11987,5 @@
    "why": "tube in the valve's push-in port"
   }
  ],
- "runtime_s": 358.2
+ "runtime_s": 280.8
 }

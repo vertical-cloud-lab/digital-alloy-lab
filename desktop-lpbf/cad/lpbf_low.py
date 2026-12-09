@@ -89,15 +89,19 @@ P["lid_z0"], P["lid_z1"] = P["ch_z"], P["ch_z"] + P["lid"]
 # (was Ø46), flange bore Ø85 (was Ø42), retaining ring Ø80 (was Ø44). One stack serves every module; the field stop (below) stays a
 # per-module insert. The flange and the retaining ring are a Ø107 core with six screw lugs out to r 64, at the angles in win_lugs:
 # a Ø132 ring (the first draw) ran into the layer camera's adapter, the LP port's cap and the reservoir's load cell (interference.py)
-P["win_t"], P["win_d"], P["slide_t"], P["slide_d"] = 5.0, 100.0, 2.0, 100.0
+# D8 (2026-12-09, decisions.md item 1): the 5 mm window held 1 atm at a safety factor of 4.9; it is now 8 mm thick, Edmund #29-631
+# (Ø100 x 8 mm, Corning 7980, 1λ, YAG-BBAR 500-1100 nm, Rabs <= 0.25 % at 1064 nm, 90 mm clear): SF 12 by Roark (fea.py case 7).
+# Its top stays at z 156 under the clamp ring, so the seat moves 3 mm down into the flange and the lens comes down 0.93 mm
+P["win_t"], P["win_d"], P["slide_t"], P["slide_d"] = 8.0, 100.0, 2.0, 100.0
 P["lid_bore_d"], P["drawer_open_d"], P["win_flange_bore_d"], P["win_ring_d"], P["win_flange_od"] = 88.0, 88.0, 85.0, 80.0, 128.0
 P["win_core_d"], P["win_lug_w"] = 107.0, 22.0
+P["win_groove_r"] = (45.2, 48.43)   # inner walls of the window seat's 2-043 groove and the flange-to-lid 2-044 groove (~2 % stretch)
 P["win_lugs"] = (15.0, 50.0, 85.0, 205.0, 250.0, 295.0)   # deg: clear of the camera adapter (-52..-10), the LP cap (101..147), the load cell (174..186)
 # gas knife across the slide's underside: moved out to y -52..-46 and lengthened to x +/-44, outside the Ø88 bore (was x +/-32, y -42..-36)
 P["knife"] = (-44.0, 44.0, -52.0, -46.0)
 P["glass_t"] = P["win_t"] + P["slide_t"]
-P["focus_shift"] = round(P["glass_t"] * (1 - 1 / 1.44956), 2)     # 2.17 mm with 5 + 2 mm (3.58 with Edmund 38-990's 9.53 + 2)
-P["z_win0"] = P["lid_z1"] + 20.0 - P["win_t"]   # window bottom 151.0: its top stays at z 156 under the clamp ring
+P["focus_shift"] = round(P["glass_t"] * (1 - 1 / 1.44956), 2)     # 3.10 mm with 8 + 2 mm (2.17 with the 5 mm #29-606; 3.58 with Edmund 38-990's 9.53 + 2)
+P["z_win0"] = P["lid_z1"] + 20.0 - P["win_t"]   # window bottom 148.0 (151.0 with the 5 mm window): its top stays at z 156 under the clamp ring
 P["z_slide0"] = P["lid_z0"] + 7.0               # slide bottom 127.0, on a 1.7 mm seat in the drawer (the Ø100 slide sits in a Ø100.4 pocket)
 # nominal ring-shim stack between the lens's shoulder and the adapter ring: the extra 0.17 mm of focus shift comes out of the stack
 # (3.00 -> 2.83 mm), so the lens rises 0.17 mm and the bridge, galvo and guard stay put; 0-6 mm of shims moves the lens 2.83 mm up
@@ -1287,13 +1291,13 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     # window (seals.md item 3): an O-ring sandwich. The window sits on a 2-031 FKM O-ring in a groove in the seat; a 1 mm FKM flat
     # ring on top; the retaining ring's spigot presses that ring to 0.75 mm when the ring bottoms metal-to-metal on the flange, so
     # the squeeze is set by the geometry, not the screw torque. A 2-036 FKM face O-ring seals the flange to the lid.
-    # 2026-12-09: Edmund #29-606, Ø100 x 5 mm (tensile-bars.md §10.7), in a flange with a Ø85 bore; the window seat's O-ring is a
+    # 2026-12-09: Edmund #29-606, Ø100 x 5 mm (tensile-bars.md §10.7), in a flange with a Ø85 bore (D8: #29-631, Ø100 x 8 mm); the window seat's O-ring is a
     # 2-043 (groove inner wall Ø90.4, 2 % stretch, round the window's 90 mm clear aperture), the flange-to-lid one a 2-044 (Ø96.9).
     # The flange and the ring are a Ø107 core (1.5 mm outside the 2-044's groove) with six lugs (22 mm wide, out to r 64) for the
     # screws, at P["win_lugs"]: a full Ø132 ring met the layer camera's adapter, the LP cap and the load cell
-    zs = P["z_win0"]                                       # window seat: 151.0 for the 5 mm window (146.47 for Edmund 38-990's 9.53 mm)
+    zs = P["z_win0"]                                       # window seat: 148.0 for the 8 mm window (151.0 for the 5 mm one, 146.47 for Edmund 38-990's 9.53 mm)
     rw, rf_o, rf_b = P["win_d"] / 2, P["win_flange_od"] / 2, P["win_flange_bore_d"] / 2
-    r_wg, r_fg = 45.2, 48.43                               # groove inner walls: 2-043 and 2-044 at ~2 % stretch
+    r_wg, r_fg = P["win_groove_r"]                         # groove inner walls: 2-043 and 2-044 at ~2 % stretch
 
     def win_outline(z0, hgt):
         """The flange's and the ring's outline: the Ø107 core and the six screw lugs, rounded at r 64."""
@@ -1304,7 +1308,7 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     wf = wf.cut(tube(r_wg + F["width"], r_wg, (0, 0, zs - F["depth"]), "z", F["depth"] + 0.01))           # lower window O-ring groove (2-043)
     wf = wf.cut(tube(r_fg + F["width"], r_fg, (0, 0, lz1 - 0.01), "z", F["depth"] + 0.01))                # flange-to-lid face groove (2-044)
     add("Window flange (6061, Ø107 with six screw lugs, Ø85 bore, two FKM O-ring grooves)", wf, C["anod"], 7, (0, 0, 360), mat="al6061", bom="L7", section=True)
-    add("Ø100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606)", cyl(rw, (0, 0, zs), "z", P["win_t"]), C["glass"], 7,
+    add(f"Ø100 x {P['win_t']:g} mm fused-silica window, YAG-BBAR coat (500-1100 nm), 90 mm clear (Edmund #29-631)", cyl(rw, (0, 0, zs), "z", P["win_t"]), C["glass"], 7,
         (0, 0, 380), mat="fused_silica", bom="L7", opacity=0.45, section=True)
     add("Window O-ring, lower (FKM 75A 2-043, under the window)", tube(r_wg + F["width"] - 0.3, r_wg, (0, 0, zs - F["depth"]), "z", F["depth"]), C["black"], 7,
         (0, 0, 370), mat="fkm", bom="G8", section=True)

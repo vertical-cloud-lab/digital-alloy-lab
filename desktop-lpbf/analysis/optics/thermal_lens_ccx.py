@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """CalculiX cross-check of the cover-slide thermal lens (issue #260).
 
-A 2-degree sector of the Ø46 (rim contact) x 2 mm fused-silica slide (Edmund 36-299, read from the model since 2026-11-25;
-it was 3 mm), meshed here as C3D6 wedges at the axis and C3D8
+A 2-degree sector of the cover slide out to its rim contact (since D8, 2026-12-09: the Ø100 x 2 mm Edmund #29-621 on the drawer's
+seat round the Ø88 opening, rim r 44; it was the Ø50 x 2 mm 36-299 on a Ø46 seat, and 3 mm before 2026-11-25; read from the model),
+meshed here as C3D6 wedges at the axis and C3D8
 bricks elsewhere, graded toward the centre. The absorbed power (Gaussian, w = beam radius on the slide) goes into the
 bottom element row (the fouled face). Rim nodes are held at the mount temperature; top and bottom faces lose heat by
 *FILM at h = 10 W/m2K (radiation + natural convection in argon, linearised), as in thermal_lens.py. The nodal
@@ -33,7 +34,7 @@ WORK.mkdir(parents=True, exist_ok=True)
 K = 1.38e-3                 # W/(mm K), fused silica (Corning 7980)
 CHI = 9.871e-6              # 1/K, dn/dT + (n-1)(1+nu)alpha (thermal_lens.py)
 H = 10e-6                   # W/(mm2 K)
-R, T_TH = 23.0, MODEL.P["slide_t"]   # mm: rim contact radius (the drawer's Ø46 seat), slide thickness (2.0 since 2026-11-25)
+R, T_TH = MODEL.P["drawer_open_d"] / 2, MODEL.P["slide_t"]   # mm: rim contact radius (the drawer's seat, Ø88 since 2026-12-09; was Ø46), slide thickness
 P_LASER = 500.0
 CASES = [("3.2 mm beam, fogged 0.5 %", 3.2, 5e-3), ("5 mm beam, fogged 0.5 %", 5.0, 5e-3), ("3.2 mm beam, light film 0.05 %", 3.2, 5e-4),
          ("2.5 mm beam (drawn), light film 0.05 %", 2.5, 5e-4)]

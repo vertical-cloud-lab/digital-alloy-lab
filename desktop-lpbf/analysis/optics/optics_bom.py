@@ -92,14 +92,17 @@ add("O10", "scanner", "Focus adjustment for the f-theta: 13 mm adapter ring (was
     "https://www.mcmaster.com/95055K25/", "2026-11-23T22:44Z", "F5", "drawn 2026-11-23; stack 2.83 mm since 2026-11-25",
     "f-theta focus shims (85.5 x 105 rings ...) + f-theta adapter ring (6061, 13 mm ...)",
     "The lens is drawn 3.58 mm higher (the 9.53 mm window + 2 mm slide, drawn since 2026-11-25; it was 3.41 mm for 8 + 3 mm) on 2.83 mm of shims, so the bridge didn't move; 5 x 0.5 + 0.25 + 0.1 = 2.85 mm. The galvo riser's bore is Ø56 (was Ø40) so the lens's Ø53 nose can rise over the range. McMaster has no ring shim over 80 mm ID (metric steel stops at 80 x 100, stainless at 70 x 90), so the rings are cut from stock. Thread engagement 6.5-12.5 mm over the range")
-add("O11", "chamber optics", "Chamber window, fused silica (Corning 7980), Ø100 x 5 mm, λ/10, NIR II broadband coat (Rabs <= 1.0 % at 800-1550 nm), 90 mm clear", "29-606",
-    "Edmund Optics", 1, 905.00, 905.00, "search result (Edmund US list price, 2026-12-09; the US page refuses a direct read, the UK page was read)",
-    "https://www.edmundoptics.co.uk/p/100mm-dia-5mm-thick-nir-ii-10-fused-silica-window/55525", "2026-12-09",
-    "L7", "replace (Edmund 38-990 Ø50.8 x 9.53 mm, $295 -> #29-606 Ø100 x 5 mm, for B3's three bars; tensile-bars.md §10.7)",
-    "Ø100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606): drawn 2026-12-09 in a Ø107 flange with six screw lugs",
-    "Sterling's pick on PR 266 (2026-12-09). One window serves every module. Its coat reflects up to 1 % a face at 1064 nm against the 38-990's 0.25 % "
-    "(tensile-bars.md §10.7: still milliwatts back into the fiber). The same size with a laser-grade coat is #29-608 (YAG-BBAR, Rabs < 0.25 % at "
-    "1064 nm; £736 at 1-5 on Edmund's UK page, read 2026-12-09): a drop-in swap. 8 J/cm2 at 1064 nm, 10 ns (pulsed rating only)")
+add("O11", "chamber optics", "Chamber window, fused silica (Corning 7980), Ø100 x 8 mm, 1λ, YAG-BBAR coat (Rabs <= 0.25 % at 532 and 1064 nm, Ravg <= 1.0 % at 500-1100 nm), 90 mm clear", "29-631",
+    "Edmund Optics", 1, 635.00, 635.00, "fetched (Edmund US list price, 2026-12-09)",
+    "https://www.edmundoptics.com/p/100mm-dia-8mm-thick-yag-bbar-1-fused-silica-window/55523/", "2026-12-09",
+    "L7", "replace (D8: #29-606 Ø100 x 5 mm, $905, SF 4.9 at 1 atm -> #29-631 Ø100 x 8 mm, SF 12; decisions.md item 1)",
+    "Ø100 x 8 mm fused-silica window, YAG-BBAR coat (500-1100 nm), 90 mm clear (Edmund #29-631): drawn D8 in the Ø107 flange, seat 3 mm deeper",
+    "Sterling's answer on PR 266 (2026-12-09): thicker, to a safety factor of 6. fea.py case 7: 3.99 MPa (Roark, simply supported on the "
+    "Ø92.2 O-ring line), SF 12.5 against 52.4 MPa; 5.6 mm would make 6, and no 5.6-7 mm Ø100 stock window was found. 1λ flatness and "
+    "< 5 arcmin parallelism are no loss here: the beam's footprint on the window is 2.9-4.8 mm, and the wedge's 0.65 mrad deviation is a "
+    "fixed offset the galvo calibration takes out. Its coat reflects <= 0.25 % a face at 1064 nm (the NIR II coat <= 1 %) and passes the "
+    "monitoring's 520-985 nm bands. Surface quality 60-40. Alternatives: #29-629 (the same with the NIR II coat, $625); #29-508 (Ø100 x 10 mm, "
+    "λ/10, uncoated, $715: 3.4 % a face). 8 J/cm2 at 1064 nm, 10 ns (pulsed rating only)")
 add("O12", "chamber optics", "Cover slides, fused quartz, Ø50.0 x 2.0 mm, 1064 nm V-coat both faces (Rabs < 0.25 %)", "36-299 (laser debris shield)",
     "Edmund Optics", 12, 103.00, 121.00, "fetched (qty 6-25 tier $103; single $121)", "https://www.edmundoptics.com/p/50mm-dia-1064nm-laser-debris-shield/33156/",
     "2026-11-22T05:48Z", "A2", "replace Edmund 25-250 (uncoated, 3.37 % per face: 34 W back up the beam)", "Cover slide (Ø50 x 2 mm ..., Edmund 36-299): drawn 2026-11-25 on a 1.7 mm seat in a Ø50.4 pocket",
@@ -112,12 +115,12 @@ add("O12c", "chamber optics", "Upgrade: sapphire cover slide (C-axis, AR 1000-11
     "https://www.edmundoptics.com/f/laser-grade-c-axis-sapphire-windows/39685/", "2026-11-22T06:05Z", "A2", "option (only if slides can be cleaned and reused)", "Cover slide",
     "Raises the 'clean enough' limit from ~0.03 % to ~0.3 % absorption (thermal_lens.md). n = 1.77: a 3.18 mm slide shifts focus 1.38 mm")
 add("O12d", "chamber optics", "Cover slides for B3 builds, fused silica, Ø100 x 2 mm, λ/4, NIR II coat (Rabs <= 1.0 % at 800-1550 nm), 90 mm clear", "29-621",
-    "Edmund Optics", 6, 600.00, 750.00, "estimate from Edmund's UK prices (£484 at 6-25, £604 at 1-5, read 2026-12-09) at about $1.25 to the pound; no US price read",
-    "https://www.edmundoptics.co.uk/p/100mm-dia-2mm-thick-nir-ii-4-fused-silica-window/55539", "2026-12-09", "A2",
+    "Edmund Optics", 6, 605.00, 605.00, "fetched (Edmund US list price at 6-25, 2026-12-09; $755 at 1-5)",
+    "https://www.edmundoptics.com/p/100mm-dia-2mm-thick-nir-ii-4-fused-silica-window/55539/", "2026-12-09", "A2",
     "add (2026-12-09: the drawer takes a Ø100 slide for B3's opening)", "Cover slide (Ø100 x 2 mm fused silica, NIR II coat, Edmund #29-621)",
     "The nearest stock part to the Ø100 opening; no 1064 nm laser-line Ø100 x 2 mm was found. Six, one per B3 build for about two weeks. Round-module "
-    "builds keep the Ø50 slides (O12) in a 6061 adapter ring in the same drawer (not drawn). At $600-750 each, cleaning and reusing them (O12c's "
-    "argument) matters more than for the Ø50s")
+    "builds keep the Ø50 slides (O12) in a 6061 adapter ring in the same drawer (not drawn). At $605 each, cleaning and reusing them (O12c's "
+    "argument) matters more than for the Ø50s. 2.00 ±0.10 mm, 40-20 (D8: US page read; it was $600-750 estimated from the UK page)")
 add("O13", "chamber optics", "Field-stop inserts, one per module (S25 / M50 and M50C / L75 / B3's 80 x 37 slot), sized from the measured chief-ray angle", "custom 6061, black anodized",
     "in-house", 4, 15, 40, "estimate", "", "", "F5", "change the drawn part (one fixed Ø36 stop)",
     "Field-stop aperture, M50 insert (Ø41): drawn in M50 builds 2026-11-25; S25 and L75 builds keep the Ø36 stop",

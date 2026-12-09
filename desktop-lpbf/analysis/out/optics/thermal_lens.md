@@ -4,36 +4,36 @@ Fused silica: k 1.38 W/m·K, dn/dT 9.60e-06 /K, χ = dn/dT + (n−1)(1+ν)α = 9
 
 | Collimator D | Element | Absorption | P_abs (W) | Beam w (mm) | ΔT centre, rim fixed / insulated rim (K) | D_eff (1/m) | Central-curvature D0 (1/m) | Focus shift (mm) | × z_R |
 |---|---|---|---|---|---|---|---|---|---|
-| 5.0 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.007 | 1.98 | 1 / 1.1 | 0.00197 | 0.00405 | **0.032** | 0.021 |
-| 5.0 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | clean, AR both faces (2 x 30 ppm + bulk) | 0.032 | 1.98 | 4.6 / 4.9 | 0.00899 | 0.0185 | **0.14** | 0.094 |
-| 5.0 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | light film 0.05 % | 0.25 | 1.98 | 36 / 38 | 0.0701 | 0.145 | **1.1** | 0.73 |
-| 5.0 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | fogged 0.5 % | 2.5 | 1.98 | 3.6e+02 / 3.8e+02 | 0.701 | 1.45 | **10** | 6.8 |
-| 5.0 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | sooted 2 % | 10 | 1.98 | 1.4e+03 / 1.5e+03 | 2.8 | 5.78 | **33** | 22 |
-| 5.0 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.0145 | 2.28 | 0.48 / 0.84 | 0.00316 | 0.00637 | **0.067** | 0.044 |
-| 5.0 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | clean, AR both faces (2 x 30 ppm + bulk) | 0.0395 | 2.28 | 1.3 / 2.3 | 0.0086 | 0.0173 | **0.18** | 0.12 |
-| 5.0 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | light film 0.05 % | 0.25 | 2.28 | 8.3 / 14 | 0.0541 | 0.11 | **1.1** | 0.74 |
-| 5.0 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | fogged 0.5 % | 2.5 | 2.28 | 83 / 1.4e+02 | 0.541 | 1.1 | **11** | 6.9 |
-| 5.0 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | sooted 2 % | 10 | 2.28 | 3.3e+02 / 5.7e+02 | 2.16 | 4.38 | **35** | 23 |
-| 3.2 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.007 | 1.27 | 1.2 / 1.2 | 0.0049 | 0.00988 | **0.079** | 0.021 |
-| 3.2 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | clean, AR both faces (2 x 30 ppm + bulk) | 0.032 | 1.27 | 5.4 / 5.7 | 0.0224 | 0.0452 | **0.36** | 0.096 |
-| 3.2 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | light film 0.05 % | 0.25 | 1.27 | 42 / 44 | 0.175 | 0.353 | **2.8** | 0.74 |
-| 3.2 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | fogged 0.5 % | 2.5 | 1.27 | 4.2e+02 / 4.4e+02 | 1.75 | 3.53 | **23** | 6.2 |
-| 3.2 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | sooted 2 % | 10 | 1.27 | 1.7e+03 / 1.8e+03 | 6.98 | 14.1 | **60** | 16 |
-| 3.2 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.0145 | 1.46 | 0.56 / 0.92 | 0.00778 | 0.0156 | **0.17** | 0.044 |
-| 3.2 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | clean, AR both faces (2 x 30 ppm + bulk) | 0.0395 | 1.46 | 1.5 / 2.5 | 0.0212 | 0.0423 | **0.45** | 0.12 |
-| 3.2 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | light film 0.05 % | 0.25 | 1.46 | 9.6 / 16 | 0.133 | 0.268 | **2.8** | 0.74 |
-| 3.2 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | fogged 0.5 % | 2.5 | 1.46 | 96 / 1.6e+02 | 1.33 | 2.68 | **24** | 6.3 |
-| 3.2 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | sooted 2 % | 10 | 1.46 | 3.9e+02 / 6.3e+02 | 5.33 | 10.7 | **64** | 17 |
-| 2.5 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.007 | 0.99 | 1.3 / 1.3 | 0.0081 | 0.0162 | **0.13** | 0.021 |
-| 2.5 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | clean, AR both faces (2 x 30 ppm + bulk) | 0.032 | 0.99 | 5.9 / 6.2 | 0.037 | 0.074 | **0.59** | 0.097 |
-| 2.5 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | light film 0.05 % | 0.25 | 0.99 | 46 / 48 | 0.289 | 0.578 | **4.5** | 0.73 |
-| 2.5 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | fogged 0.5 % | 2.5 | 0.99 | 4.6e+02 / 4.8e+02 | 2.89 | 5.78 | **34** | 5.6 |
-| 2.5 mm | cover slide (Ø50 x 2, Edmund 36-299, rim on the drawer's Ø46 seat) | sooted 2 % | 10 | 0.99 | 1.8e+03 / 1.9e+03 | 11.6 | 23.1 | **76** | 12 |
-| 2.5 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.0145 | 1.14 | 0.61 / 0.96 | 0.0128 | 0.0255 | **0.27** | 0.044 |
-| 2.5 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | clean, AR both faces (2 x 30 ppm + bulk) | 0.0395 | 1.14 | 1.7 / 2.6 | 0.0348 | 0.0693 | **0.74** | 0.12 |
-| 2.5 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | light film 0.05 % | 0.25 | 1.14 | 10 / 16 | 0.219 | 0.438 | **4.5** | 0.74 |
-| 2.5 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | fogged 0.5 % | 2.5 | 1.14 | 1e+02 / 1.6e+02 | 2.19 | 4.38 | **35** | 5.8 |
-| 2.5 mm | window (Ø50.8 x 9.53, Edmund 38-990, O-ring seat Ø44.9) | sooted 2 % | 10 | 1.14 | 4.2e+02 / 6.6e+02 | 8.78 | 17.5 | **82** | 13 |
+| 5.0 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.007 | 1.98 | 1 / 1 | 0.00198 | 0.00405 | **0.032** | 0.021 |
+| 5.0 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | clean, AR both faces (2 x 30 ppm + bulk) | 0.032 | 1.98 | 4.7 / 4.7 | 0.00905 | 0.0185 | **0.15** | 0.095 |
+| 5.0 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | light film 0.05 % | 0.25 | 1.98 | 37 / 37 | 0.0706 | 0.145 | **1.1** | 0.74 |
+| 5.0 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | fogged 0.5 % | 2.5 | 1.98 | 3.7e+02 / 3.7e+02 | 0.706 | 1.45 | **10** | 6.8 |
+| 5.0 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | sooted 2 % | 10 | 1.98 | 1.5e+03 / 1.5e+03 | 2.82 | 5.78 | **34** | 22 |
+| 5.0 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.013 | 2.30 | 0.57 / 0.6 | 0.00278 | 0.00558 | **0.06** | 0.039 |
+| 5.0 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | clean, AR both faces (2 x 30 ppm + bulk) | 0.038 | 2.30 | 1.7 / 1.7 | 0.00812 | 0.0163 | **0.18** | 0.11 |
+| 5.0 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | light film 0.05 % | 0.25 | 2.30 | 11 / 11 | 0.0531 | 0.107 | **1.1** | 0.75 |
+| 5.0 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | fogged 0.5 % | 2.5 | 2.30 | 1.1e+02 / 1.1e+02 | 0.531 | 1.07 | **11** | 7 |
+| 5.0 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | sooted 2 % | 10 | 2.30 | 4.3e+02 / 4.6e+02 | 2.12 | 4.29 | **35** | 23 |
+| 3.2 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.007 | 1.27 | 1.2 / 1.2 | 0.00498 | 0.00988 | **0.08** | 0.021 |
+| 3.2 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | clean, AR both faces (2 x 30 ppm + bulk) | 0.032 | 1.27 | 5.5 / 5.6 | 0.0228 | 0.0452 | **0.37** | 0.098 |
+| 3.2 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | light film 0.05 % | 0.25 | 1.27 | 43 / 43 | 0.178 | 0.353 | **2.8** | 0.75 |
+| 3.2 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | fogged 0.5 % | 2.5 | 1.27 | 4.3e+02 / 4.3e+02 | 1.78 | 3.53 | **23** | 6.2 |
+| 3.2 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | sooted 2 % | 10 | 1.27 | 1.7e+03 / 1.7e+03 | 7.11 | 14.1 | **60** | 16 |
+| 3.2 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.013 | 1.47 | 0.65 / 0.68 | 0.00691 | 0.0136 | **0.15** | 0.04 |
+| 3.2 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | clean, AR both faces (2 x 30 ppm + bulk) | 0.038 | 1.47 | 1.9 / 2 | 0.0202 | 0.0398 | **0.44** | 0.12 |
+| 3.2 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | light film 0.05 % | 0.25 | 1.47 | 13 / 13 | 0.132 | 0.262 | **2.8** | 0.75 |
+| 3.2 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | fogged 0.5 % | 2.5 | 1.47 | 1.3e+02 / 1.3e+02 | 1.32 | 2.62 | **24** | 6.4 |
+| 3.2 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | sooted 2 % | 10 | 1.47 | 5e+02 / 5.2e+02 | 5.29 | 10.5 | **65** | 17 |
+| 2.5 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.007 | 0.99 | 1.3 / 1.3 | 0.00834 | 0.0162 | **0.13** | 0.022 |
+| 2.5 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | clean, AR both faces (2 x 30 ppm + bulk) | 0.032 | 0.99 | 6 / 6 | 0.0381 | 0.074 | **0.61** | 0.1 |
+| 2.5 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | light film 0.05 % | 0.25 | 0.99 | 47 / 47 | 0.297 | 0.578 | **4.6** | 0.75 |
+| 2.5 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | fogged 0.5 % | 2.5 | 0.99 | 4.7e+02 / 4.7e+02 | 2.97 | 5.78 | **35** | 5.7 |
+| 2.5 mm | cover slide (Ø100 x 2, Edmund #29-621, rim on the drawer's Ø88 seat) | sooted 2 % | 10 | 0.99 | 1.9e+03 / 1.9e+03 | 11.9 | 23.1 | **76** | 12 |
+| 2.5 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | clean, uncoated (bulk 20 ppm/cm + 2 x 5 ppm surfaces) | 0.013 | 1.15 | 0.7 / 0.73 | 0.0115 | 0.0223 | **0.25** | 0.041 |
+| 2.5 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | clean, AR both faces (2 x 30 ppm + bulk) | 0.038 | 1.15 | 2.1 / 2.1 | 0.0336 | 0.0653 | **0.73** | 0.12 |
+| 2.5 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | light film 0.05 % | 0.25 | 1.15 | 13 / 14 | 0.22 | 0.429 | **4.6** | 0.75 |
+| 2.5 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | fogged 0.5 % | 2.5 | 1.15 | 1.3e+02 / 1.4e+02 | 2.2 | 4.29 | **36** | 5.9 |
+| 2.5 mm | window (Ø100 x 8, Edmund #29-631, O-ring seat Ø92.2) | sooted 2 % | 10 | 1.15 | 5.4e+02 / 5.6e+02 | 8.8 | 17.2 | **83** | 14 |
 
 f-theta lens heated by its own absorption (all elements lumped, beam at its collimated size, at H' 160 mm above focus):
 
@@ -68,16 +68,16 @@ Sapphire cover slide (c-plane, 2 mm, χ = 1.82e-05 /K, k 27.0), same geometry:
 
 | Collimator D | Absorption | ΔT centre (K) | D_eff (1/m) | Focus shift (mm) | × z_R |
 |---|---|---|---|---|---|
-| 5.0 mm | 0.05 % | 2.2 | 0.00681 | **0.11** | 0.071 |
-| 5.0 mm | 0.50 % | 22 | 0.0681 | **1.1** | 0.71 |
-| 5.0 mm | 2.00 % | 90 | 0.272 | **4.2** | 2.8 |
-| 3.2 mm | 0.05 % | 2.6 | 0.0167 | **0.27** | 0.072 |
-| 3.2 mm | 0.50 % | 26 | 0.167 | **2.6** | 0.7 |
-| 3.2 mm | 2.00 % | 1e+02 | 0.668 | **9.9** | 2.7 |
-| 2.5 mm | 0.05 % | 2.8 | 0.0275 | **0.44** | 0.072 |
-| 2.5 mm | 0.50 % | 28 | 0.275 | **4.3** | 0.7 |
-| 2.5 mm | 2.00 % | 1.1e+02 | 1.1 | **16** | 2.5 |
+| 5.0 mm | 0.05 % | 2.6 | 0.00685 | **0.11** | 0.072 |
+| 5.0 mm | 0.50 % | 26 | 0.0685 | **1.1** | 0.71 |
+| 5.0 mm | 2.00 % | 1.1e+02 | 0.274 | **4.3** | 2.8 |
+| 3.2 mm | 0.05 % | 3 | 0.017 | **0.27** | 0.073 |
+| 3.2 mm | 0.50 % | 30 | 0.17 | **2.7** | 0.72 |
+| 3.2 mm | 2.00 % | 1.2e+02 | 0.68 | **10** | 2.7 |
+| 2.5 mm | 0.05 % | 3.2 | 0.0283 | **0.45** | 0.074 |
+| 2.5 mm | 0.50 % | 32 | 0.283 | **4.4** | 0.72 |
+| 2.5 mm | 2.00 % | 1.3e+02 | 1.13 | **16** | 2.6 |
 
 Check against mech.md E (500 W, 0.5 %): its formula gives 43.8 mm. mech.md: w = 1.27 mm, D = P dn/dT/(2 pi k w^2), dz = f^2 D: 43.8 mm. Here: the slide is at z 127 (not 145), the central-curvature power is 2x, and dz = h^2 D/(1 + h D) for an element h above focus.
 
-Time constants: local (w = 2 mm) 1.2 s; whole slide 108 s.
+Time constants: local (w = 2 mm) 1.2 s; whole slide (rim r 44 mm) 395 s.

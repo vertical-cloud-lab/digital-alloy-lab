@@ -510,7 +510,7 @@ def steps(module="M50"):
     # the flange); the ring pad's center plug holds it by its top face instead (86 g)
     # run 20 (2026-12-09): from its explode offset (380 mm up) the ring pad's 100 mm stem put arm A's wrist out of reach (run 19: no IK
     # at the start pose), so the window comes straight down its last 80 mm, as the scan head's does (F56b)
-    a(P("F36", "Ø100 x 5 mm fused-silica window onto its O-ring (the ring pad on its top face)", ["fused-silica window"], "machine",
+    a(P("F36", "Ø100 x 8 mm fused-silica window onto its O-ring (the ring pad on its top face)", ["fused-silica window"], "machine",
         "upright", [(0, 0, 0), (0, 0, 80)], tool="ringpad", grasp=dict(point=(0.0, 0.0, 156.0), z=DN, x=(1.0, 0.0, 0.0))))
     # run 19 (2026-12-09): the window's flat ring is Ø99.8 x 94.4, 1 mm squeezed to 0.75: 100 mm across, past the 2F-85's stroke (run 18),
     # and too narrow and limp for the nozzle or the ring pad. A person lays it, as the LW and BW windows' flat rings (F11)

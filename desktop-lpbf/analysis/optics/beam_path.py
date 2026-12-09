@@ -40,6 +40,9 @@ MP_ = MODEL.P
 # ---------------------------------------------------------------------------------------------------------------
 # A. Inputs
 # ---------------------------------------------------------------------------------------------------------------
+WIN_CA, SLIDE_CA = 90.0, 90.0          # clear apertures of Edmund #29-631 and #29-621 (90 % of Ø100)
+WIN_T_TOL, SLIDE_T_TOL = 0.38, 0.10    # their thickness tolerances (±, mm)
+R_WIN, R_SLIDE = 0.0025, 0.010         # per face at 1064-1070 nm: YAG-BBAR (Rabs <= 0.25 %) and NIR II (Rabs <= 1.0 % at 800-1550 nm)
 SRC = {
     "ipg": "IPG spec G22-29856 rev. 00 for YLR-500-U3-SM-AC, as transcribed in desktop-lpbf/quotes/ipg-ylr-500-u3-sm-ac.md "
            "(1070 nm; M2 1.05 typ / 1.1 max; bare QBH divergence 130/140/150 mrad full angle, 86 %; standard collimators 5 mm or 7.5 mm)",
@@ -49,12 +52,16 @@ SRC = {
     "bc": "SCANLAB basiCube 20: 20 mm aperture; 1000 W at 1064 nm (README 3.2, https://www.scanlab.de/en/print-product/1061)",
     "model": f"cad/lpbf_low.py (P block and sections 7 and 9): lens output end z {MP_['z_lens0']:.2f} (raised {MP_['focus_shift']} mm), "
              f"nose z {MP_['z_lens0'] + 50.2:.2f}; galvo bottom z {MP_['z_bridge1'] + MP_['galvo_riser']:.2f}, beam input and 2nd mirror z {MP_['z_galvo_m2']:.2f}; "
-             f"window Ø50.8 x {MP_['win_t']} fused silica z {MP_['z_win0']:.2f}-{MP_['z_win0'] + MP_['win_t']:.2f} (Edmund 38-990, CA Ø45.72), "
-             "flange bore Ø42 below it, retaining ring Ø44 above; field stop Ø36 z 131-136; "
-             f"cover slide Ø{MP_['slide_d']:.0f} x {MP_['slide_t']} z {MP_['z_slide0']:.1f}-{MP_['z_slide0'] + MP_['slide_t']:.1f} (Edmund 36-299, 1064 V-coat, CA Ø42.5); "
-             f"drawer opening Ø46 z 125.3-{MP_['z_slide0']:.1f}; lid bore Ø56 z 120-125; plates in Ø25.4 / 50.8 / 76.2 bores (2026-11-25: was 8 mm window, 3 mm slide)",
-    "edmund": "Edmund Optics 36-299 (Ø50.00 ±0.1 x 2.00 +0.15/-0.00 mm, CA Ø42.50, 1064 nm V-coat, $121 / $103 at 6-25) and 38-990 "
-              "(Ø50.80 +0/-0.10 x 9.53 ±0.20 mm, CA Ø45.72, 1064 nm V-coat, $295), product pages fetched 2026-11-25T00:50Z through the lab tunnel",
+             f"window Ø{MP_['win_d']:.0f} x {MP_['win_t']:g} fused silica z {MP_['z_win0']:.2f}-{MP_['z_win0'] + MP_['win_t']:.2f} (Edmund #29-631, CA Ø{WIN_CA:g}), "
+             f"flange bore Ø{MP_['win_flange_bore_d']:g} below it, retaining ring Ø{MP_['win_ring_d']:g} above; field stop z 131-136 (one insert per module: "
+             f"Ø{MP_['field_stop_d']['S25']:g} S25 and L75, Ø{MP_['field_stop_d']['M50']:g} M50 and M50C, B3's {MP_['field_stop_slot']['B3'][0]:g} x {MP_['field_stop_slot']['B3'][1]:g} slot); "
+             f"cover slide Ø{MP_['slide_d']:.0f} x {MP_['slide_t']:g} z {MP_['z_slide0']:.1f}-{MP_['z_slide0'] + MP_['slide_t']:.1f} (Edmund #29-621, NIR II, CA Ø{SLIDE_CA:g}); "
+             f"drawer opening Ø{MP_['drawer_open_d']:g} z 125.3-{MP_['z_slide0']:.1f}; lid bore Ø{MP_['lid_bore_d']:g} z 120-125; plates in Ø25.4 / 50.8 / 76.2 bores "
+             "(the lid stack opened up for B3 on 2026-12-09; the window went from 5 to 8 mm in D8)",
+    "edmund": "Edmund Optics #29-631 (Ø100 +0/-0.20 x 8.00 ±0.38 mm, CA Ø90, 1λ, parallelism < 5 arcmin, 60-40, YAG-BBAR 500-1100 nm: Rabs <= 0.25 % "
+              "at 532 and 1064 nm, Ravg <= 1.0 %; $635 at 1-5) and #29-621 (Ø100 x 2.00 ±0.10 mm, CA Ø90, λ/4, 40-20, NIR II 750-1550 nm: Rabs <= 1.0 % "
+              "at 800-1550 nm; $755 at 1-5, $605 at 6-25), US product pages read 2026-12-09. Before: 36-299 (Ø50 x 2 mm, 1064 V-coat) and 38-990 "
+              "(Ø50.8 x 9.53 mm, 1064 V-coat), read 2026-11-25",
     "malitson": "Malitson 1965, fused silica Sellmeier (JOSA 55, 1205; refractiveindex.info)",
     "safety": "desktop-lpbf/safety.md section 4 and safety_calcs.py (MPE 5 mW/cm2 for t >= 10 s at 1070 nm, 7 mm pupil, NOHD form)",
 }
@@ -85,16 +92,17 @@ def n_fs(lam_um: float) -> float:
 
 
 N_FS = n_fs(1.070)
-# (name, z bottom, z top), fused silica: read from the model (Edmund 36-299 slide and 38-990 window since 2026-11-25)
+# (name, z bottom, z top), fused silica: read from the model (Edmund #29-621 slide and #29-631 window since D8, 2026-12-09)
 Z_S0, Z_S1 = MP_["z_slide0"], MP_["z_slide0"] + MP_["slide_t"]
 Z_W0, Z_W1 = MP_["z_win0"], MP_["z_win0"] + MP_["win_t"]
 PLATES_GLASS = [("cover slide", Z_S0, Z_S1), ("window", Z_W0, Z_W1)]
 T_GLASS = sum(b - a for _, a, b in PLATES_GLASS)
 
-# apertures in the lid stack: (name, z_lo, z_hi, diameter)
-LID_APS = [("lid bore", 120.0, 125.0, 56.0), ("drawer opening", 125.3, Z_S0, 46.0), ("cover slide clear aperture", Z_S0, Z_S1, 42.5),
-           ("field stop", 131.0, 136.0, 36.0), ("window flange bore (below window)", 136.0, Z_W0, 42.0),
-           ("window clear aperture", Z_W0, Z_W1, 45.72), ("window retaining ring (above window)", Z_W1 + 0.75, 163.0, 44.0)]
+# apertures in the lid stack: (name, z_lo, z_hi, diameter), read from the model since D8 (they were hard-coded for the Ø50.8 window)
+LID_APS = [("lid bore", 120.0, 125.0, MP_["lid_bore_d"]), ("drawer opening", 125.3, Z_S0, MP_["drawer_open_d"]),
+           ("cover slide clear aperture", Z_S0, Z_S1, SLIDE_CA),
+           ("field stop", 131.0, 136.0, MP_["field_stop_d"]["S25"]), ("window flange bore (below window)", 136.0, Z_W0, MP_["win_flange_bore_d"]),
+           ("window clear aperture", Z_W0, Z_W1, WIN_CA), ("window retaining ring (above window)", Z_W1 + 0.75, 163.0, MP_["win_ring_d"])]
 I_FS = [a[0] for a in LID_APS].index("field stop")
 
 # collimator options: name -> beam diameter D (1/e2), or focal length
@@ -173,23 +181,24 @@ R["collimator_for_spot"] = need
 # C. Focus position in the model, and the depth-of-focus budget
 # ---------------------------------------------------------------------------------------------------------------
 shift = sum((b - a) * (1 - 1 / N_FS) for _, a, b in PLATES_GLASS)
-d_tol_slide = 0.15 * (1 - 1 / N_FS)        # Edmund 36-299 thickness tolerance +0.15/-0.00 mm (25-250 was +/-0.38)
-d_tol_win = 0.20 * (1 - 1 / N_FS)          # Edmund 38-990 thickness tolerance +/-0.20 mm
+d_tol_slide = SLIDE_T_TOL * (1 - 1 / N_FS)  # Edmund #29-621 thickness tolerance +/-0.10 mm (36-299 was +0.15/-0.00)
+d_tol_win = WIN_T_TOL * (1 - 1 / N_FS)      # Edmund #29-631 thickness tolerance +/-0.38 mm (38-990 was +/-0.20)
 budget = [
-    (f"window {MP_['win_t']} mm + slide {MP_['slide_t']} mm of fused silica in the converging beam (static; take out by raising the lens)", shift, "static"),
-    ("cover slide thickness tolerance +0.15/-0.00 mm (Edmund 36-299): focus up to this much lower", d_tol_slide, "per slide"),
-    ("window thickness tolerance +/-0.20 mm (Edmund 38-990)", d_tol_win, "once (the burn test takes it out)"),
+    (f"window {MP_['win_t']:g} mm + slide {MP_['slide_t']:g} mm of fused silica in the converging beam (static; take out by raising the lens)", shift, "static"),
+    (f"cover slide thickness tolerance +/-{SLIDE_T_TOL:g} mm (Edmund #29-621): focus up to this much higher or lower", d_tol_slide, "per slide"),
+    (f"window thickness tolerance +/-{WIN_T_TOL:g} mm (Edmund #29-631)", d_tol_win, "once (the burn test takes it out)"),
     ("plate stack growth at 200 C (powder-spreading.md), if the blade is zeroed cold", 0.112, "zero the blade hot"),
     ("bridge posts +50 K (mech.md F)", 0.070, "slow drift"),
 ]
 # the model raises the lens by P["focus_shift"]; check it against this script's own number
 Z_FOCUS_DRAWN = (Z_LENS_OUT - WD) - shift          # where the focus lands as drawn (0 = on the powder)
 assert abs(MP_["focus_shift"] - shift) < 0.01, f"model raises the lens {MP_['focus_shift']} mm, the plates shift the focus {shift:.3f} mm"
-shift_bom = (9.53 + 2.0) * (1 - 1 / N_FS)           # with the optics BOM's glass: Edmund 38-990 window, 36-299 slide (drawn since 2026-11-25)
+shift_bom = (MP_["win_t"] + MP_["slide_t"]) * (1 - 1 / N_FS)   # the optics BOM's glass is the drawn glass (#29-631 window, #29-621 slide)
+shift_5mm = (5.0 + 2.0) * (1 - 1 / N_FS)            # the 5 mm #29-606 window drawn from 2026-12-09 until D8
 shift_old = (8.0 + 3.0) * (1 - 1 / N_FS)            # the 8 mm window and 3 mm slide drawn until 2026-11-23
 R["focus_shift_mm"] = dict(plates=shift, model_lens_raise=MP_["focus_shift"], focus_as_drawn_z=Z_FOCUS_DRAWN,
                            plates_bom_glass=shift_bom, focus_with_bom_glass_z=(Z_LENS_OUT - WD) - shift_bom,
-                           plates_old_8_3=shift_old, shim_nominal_mm=MP_["lens_shim"],
+                           plates_old_8_3=shift_old, plates_5mm_window=shift_5mm, shim_nominal_mm=MP_["lens_shim"],
                            lens_travel_mm=dict(up_with_no_shims=MP_["lens_shim"], down_with_6mm_of_shims=6.0 - MP_["lens_shim"]),
                            budget=[dict(item=a, mm=b, kind=c) for a, b, c in budget])
 for r in rows:
@@ -369,6 +378,10 @@ R["irradiance"] = {"IPG 5 mm, M2 1.1": surf_table(5.0, M2_MAX), "D 3.2 mm, M2 1.
 # ---------------------------------------------------------------------------------------------------------------
 R_UNC = ((N_FS - 1) / (N_FS + 1)) ** 2
 R_AR = 0.0025          # per surface, a typical V/BBAR coating at the design wavelength (Edmund/Thorlabs quote <0.25-0.5 %)
+# D8: each face at its own coat's worst case (the window's YAG-BBAR 0.25 %, the slide's NIR II 1.0 %; the lens's protective window
+# keeps the typical AR value)
+R_FACE = {"slide bottom": R_SLIDE, "slide top": R_SLIDE, "window bottom": R_WIN, "window top": R_WIN,
+          "f-theta protective window (lower face)": R_AR}
 ghost = []
 for D in (5.0, 3.2):
     d = spot_d(D, F_FT, M2_MAX)
@@ -385,12 +398,15 @@ for D in (5.0, 3.2):
         # where the return focuses relative to the fibre end: longitudinal magnification (fc/f)^2
         dz_fib = 2 * red * (fc / F_FT) ** 2
         w_fib = (D / 2) * dz_fib / fc
-        ghost.append(dict(D_mm=D, surface=name, height_air_mm=red, core_coupling=eta,
-                          returned_W_uncoated=P_LASER * R_UNC * eta, returned_W_AR=P_LASER * R_AR * eta,
-                          total_back_W_uncoated=P_LASER * R_UNC, total_back_W_AR=P_LASER * R_AR,
+        rf = R_FACE[name]
+        ghost.append(dict(D_mm=D, surface=name, height_air_mm=red, core_coupling=eta, R_face=rf,
+                          returned_W_uncoated=P_LASER * R_UNC * eta, returned_W_AR=P_LASER * rf * eta,
+                          total_back_W_uncoated=P_LASER * R_UNC, total_back_W_AR=P_LASER * rf,
                           ghost_focus_z_thin_lens=F_FT + v if v == v else None,
                           return_focus_from_fibre_mm=dz_fib, return_radius_at_fibre_mm=w_fib))
-R["ghosts"] = dict(R_uncoated=R_UNC, R_AR=R_AR, rows=ghost)
+R["ghosts"] = dict(R_uncoated=R_UNC, R_AR=R_AR, R_face=R_FACE, rows=ghost,
+                   total_back_W_coated=P_LASER * sum(R_FACE.values()),
+                   into_core_W_coated={D: sum(g["returned_W_AR"] for g in ghost if g["D_mm"] == D) for D in (5.0, 3.2)})
 
 # melt-pool cat's eye: a flat specular spot at focus returns into the core when the chief-ray angle u' is below ~the
 # beam's own cone half-angle; coupling falls as exp(-(2 u'/theta_b)^2) for a reflected cone tilted by 2u'
@@ -528,10 +544,11 @@ L += ["", "Collimated beam needed for a given spot at f = 160 mm (M² 1.1): " + 
     f"{k} µm → D {v['D_mm']:.2f} mm, f_c {v['fc_mm_at_140']:.1f} mm ({v['fc_range'][0]:.1f}–{v['fc_range'][1]:.1f})" for k, v in need.items()), "",
     f"Fibre: the divergence spec implies a {mfd['140 mrad']:.1f} µm beam diameter at the fibre end ({mfd['150 mrad']:.1f}–{mfd['130 mrad']:.1f} µm).", "",
     "## C. Where the focus lands", "",
-    f"The {MP_['win_t']} mm window (Edmund 38-990) and {MP_['slide_t']} mm slide (Edmund 36-299), drawn as the BOM parts since 2026-11-25, "
-    f"push the focus down by **{shift:.2f} mm** (the 8 mm window and 3 mm slide drawn before gave {shift_old:.2f} mm). The model raises the lens by "
-    f"{MP_['focus_shift']} mm (lens output end z {Z_LENS_OUT:.2f}), so the focus lands at z = {Z_FOCUS_DRAWN:+.3f} mm. The extra "
-    f"{MP_['focus_shift'] - round(shift_old, 2):.2f} mm comes out of the shim stack ({MP_['lens_shim']:.2f} mm nominal, was 3.00), so the bridge "
+    f"The {MP_['win_t']:g} mm window (Edmund #29-631) and {MP_['slide_t']:g} mm slide (Edmund #29-621), drawn as the BOM parts, "
+    f"push the focus down by **{shift:.2f} mm** (the 5 mm window drawn until D8 gave {shift_5mm:.2f} mm; the 8 mm window and 3 mm slide of "
+    f"2026-11-23, {shift_old:.2f} mm). The model raises the lens by "
+    f"{MP_['focus_shift']} mm (lens output end z {Z_LENS_OUT:.2f}), so the focus lands at z = {Z_FOCUS_DRAWN:+.3f} mm. Against the 3.41 mm of "
+    f"2026-11-23 the shim stack takes up the difference ({MP_['lens_shim']:.2f} mm nominal, was 3.00), so the bridge "
     f"does not move; 0–6 mm of shims moves the lens {MP_['lens_shim']:.2f} mm up (no shims) to {6 - MP_['lens_shim']:.2f} mm down. "
     "Spot on the powder plane as drawn, and if the lens had not been raised (M² 1.1, 140 mrad):", ""]
 for name in COLL:
@@ -574,8 +591,11 @@ for key, tab in R["irradiance"].items():
     L += [f"| {s['surface']} | {s['beam_d_mm']:.3f} | {s['peak_W_cm2']:.3g} | {s['linear_W_cm']:.3g} | {s['note']} |" for s in tab]
     L.append("")
 L += ["## G. Back-reflection", "",
-      f"Uncoated fused silica reflects {100*R_UNC:.2f} % per face; a good AR coat ~{100*R_AR:.2f} %.", "",
-      "| D (mm) | Surface | Height (air-equiv., mm) | Core coupling | Into the core, uncoated / AR (W) | Back toward the head, uncoated / AR (W) | Ghost focus z (thin lens) | Return focus from fibre end (mm) / radius there (mm) |",
+      f"Uncoated fused silica reflects {100*R_UNC:.2f} % per face. The coated faces are taken at their coat's worst case at 1064 nm: the window's "
+      f"YAG-BBAR (Edmund #29-631) {100*R_WIN:.2f} %, the cover slide's NIR II (#29-621) {100*R_SLIDE:.1f} %, the lens's protective window {100*R_AR:.2f} %. "
+      f"Coated, the five faces send {R['ghosts']['total_back_W_coated']:.1f} W back toward the head in all; "
+      f"into the fibre core: {R['ghosts']['into_core_W_coated'][5.0]:.2g} W (5 mm beam), {R['ghosts']['into_core_W_coated'][3.2]:.2g} W (3.2 mm).", "",
+      "| D (mm) | Surface | Height (air-equiv., mm) | Core coupling | Into the core, uncoated / coated (W) | Back toward the head, uncoated / coated (W) | Ghost focus z (thin lens) | Return focus from fibre end (mm) / radius there (mm) |",
       "|---|---|---|---|---|---|---|---|"]
 for g in ghost:
     gz = f"{g['ghost_focus_z_thin_lens']:.0f}" if g["ghost_focus_z_thin_lens"] else "–"
