@@ -10,18 +10,18 @@ plate at the start of a build, the hopper at its right park; and `build("FT-1V")
 
 [`ft1t3.md`](ft1t3.md) ([`ft1t3.json`](ft1t3.json), [`post_t3.py`](../../cfd/post_t3.py)). The T3 bed at CAD fe33e78
 with MK-27's feed bore, plenum, 30 distributor holes and slot channel, and the collector's channel, baffle, rear
-manifold and two end ports, at 86 L/min, on three meshes (0.21 / 0.72 / 1.38 M cells):
+manifold and two end ports, at 86 L/min, on three meshes (0.21 / 0.72 / 1.38 M cells); then the fix built into the
+CAD and run on it:
 
 - **The slot is not uniform as drawn:** the hole jets cross the 13 mm channel unmerged and the feed's jet drives a
   10–14 m/s streak at the center; slot-exit CoV 77–90 %. 3 mm up, 35–47 % of the blanks' area is at 2.5 m/s or more
   (PR 339's uniform slot: 99 % or more), the bed shear reaches 0.9–1.4 Pa with 40–48 % of the plate over 0.118 Pa,
   and 65–88 % of the fume is caught. The collector draws evenly (baffle CoV 7–10 %, ports 50/50); the feed is
   1.4–1.6 kPa (static) over the port ends.
-- **T3's gas keys can't fix it** (F1: bigger plenum, 60 Ø1.1 holes, deeper manifold: still 86 % CoV), so
-  `ft_model.py` is unchanged. **A porous strip in the channel** (not a key), with the turbulence
-  it would damp held low, evens the exit to a 24 % CoV and, on the coarse mesh, brings the plate to 3.01 m/s, 81 % of
-  the blanks to 2.5 m/s or more and the shear to 0.20 Pa; what is left lies beside the feed jet's center streak, so
-  the strip with a deflector for the feed is the next run.
+- **T3's gas keys can't fix it** (F1: bigger plenum, 60 Ø1.1 holes, deeper manifold: still 86 % CoV). **Fix 2, now
+  in the CAD:** a strip of three 100 mesh 304 screens across the slot channel (MK-27e, about 300 Pa at 3 m/s by
+  Armour & Cannon's woven-screen data, its turbulence held low as screens damp it) and a Ø4 dowel pin in the plenum
+  on the feed's axis (MK-27f), on MK-27 with the fab's 10 × 10 plenum and Ø6.6 feed at z 8. On the coarse mesh the slot exit's CoV falls to 13 %, the plate averages 2.88 m/s, 100 / 100 / 68 % of the blanks are at 2.5 m/s or more (89 % in all), the shear peaks at 0.145 Pa (0.4 % of the plate over 0.118 Pa), 84 % of the fume is caught and 0.2 % escapes; the feed needs 2.17 kPa static at the fitting. The medium mesh is running. Left: the far blank, and a bench check of the strip's resistance and fit.
 
 # Round 3 (2026-11-28): CAD v2, leaks, FT-1V's purge, heat
 
