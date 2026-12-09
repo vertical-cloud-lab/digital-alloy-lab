@@ -37,8 +37,7 @@ Nobody was contacted.
    peak-hold clamp meter, and the lab owns none of them. The two PicoScopes in the BOMs are recorders wired into the
    machines, not bench tools. Buy a 4-channel, 12-bit, 200 MHz mixed-signal scope with 16 logic channels and a
    built-in generator, a high-voltage and a low-voltage differential probe, a DC current probe, a bench supply and a
-   clamp meter:
-   **about $7,000-8,000** (a budget set is about $3,500). **It goes on FT-1's day-0 order**, because the used laser's
+   clamp meter: **about $7,000-8,000** (a budget set is about $3,500). **It goes on FT-1's day-0 order**, because the used laser's
    step response has to be measured inside its 30-day return window.
 2. **Electronics to make.** One custom board: the analog front end of the FPGA closed-loop box, on a bought Red Pitaya.
    Everything else is bought (heater control, key switch, relays, sensor breakouts) and only wired. The front end is
@@ -66,7 +65,8 @@ Nobody was contacted.
    blower are at or above the whole leak budget. §5 gives per-joint criteria, who could weld and test, and the
    commissioning sequence. **About $1,500-3,000**: a helium detector rented by the day from LACO in Salt Lake City,
    helium and a spray gun ($1,000-1,500), and a capacitance gauge ($500-1,500), because a Pirani's reading depends on
-   the gas and the limit is only 25 % above the expected rise. Needed for the full machine's first leak test, 7-12 weeks after its PO.
+   the gas and the limit is only 25 % above the expected rise. Needed for the full machine's first leak test, 7-12
+   weeks after its PO.
 6. **3D scanning.** The Bambu S1 comes in January, after FT-1's first-week pieces that fit its used parts (the
    scan-head plate MK-09a, needed by working day 4, fits a hurrySCAN 25 drawn from the 20/30's brochure and listing
    photos; the lens collar MK-10c by day 5), so measure those parts by hand as they arrive and scan them later for the
