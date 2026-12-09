@@ -101,6 +101,10 @@ Nobody was contacted.
 - **What the lab owns** (byu-vcl's
   [`lab-supplies.md`](https://github.com/vertical-cloud-lab/byu-vcl/blob/9c49a13/docs/lab-supplies.md)): a Klein MM420
   multimeter and a Hakko FX-888DX soldering station. The crosswalk's §5: "Not yet. An oscilloscope".
+- **The vertical lab's sibling note** ([byu-vcl #555](https://github.com/vertical-cloud-lab/byu-vcl/issues/555), PR
+  [#556](https://github.com/vertical-cloud-lab/byu-vcl/pull/556), open today) times its tray coupling with a Pico
+  logger and says "a bench scope (about $500) would help" bring up its dock controller. The set below covers that work
+  too: buy one set for the lab, not two.
 
 **What's missing.** A bench instrument that is not part of either machine. The PicoScopes can't stand in for it: they
 are the thing being debugged when the sync box, the photodiode split or the trigger is wrong; they have no logic
@@ -265,7 +269,8 @@ coupons (4.2-11.0 weeks) so the box can be tried on FT-1 in mode 3; it must be d
 - **The Carvera was considered** for autonomous CNC on a VLM tray
   ([byu-vcl PR 318](https://github.com/vertical-cloud-lab/byu-vcl/pull/318#issuecomment-6638666913)): "the only
   tool-changer mill found that fits a tray ... Its 200 W spindle allows only light cuts in Al, and it has no automation
-  interface."
+  interface." The twin's used-market round found no used Carvera and gives new ones "7 business days"
+  ([byu-vcl #424](https://github.com/vertical-cloud-lab/byu-vcl/issues/424#issuecomment-7224771593)).
 - **The lab has a manual lathe** (issue #344). The crosswalk's turning on record is charge cups on the manual lathes
   of the ME Prototyping Lab and the CTB shop.
 
@@ -309,13 +314,16 @@ a side for clamps. It re-estimates the cutting from `dfm.json`'s removed volume 
   plate; the overflow cup and the target stand) are half of FT-1's hours. A second person at a Carvera in the lab finishes FT-1's
   pieces on working day 10.7, the same as PR 294's two people in BYU's shop (10.6), against 20.7 for one. That is
   worth about two weeks on FT-1's first coupons, **only if the mill is delivered, set up and learned before FT-1's shop
-  days start** (2-4 weeks). FT-1's FreeCAD programs were written for a VMC's tool library; they need re-posting and
-  smaller tools (the Carvera's collets stop at 1/4 in. or 6 mm).
+  days start**: 7 business days to ship, then an estimated 1-2 weeks to set up, learn and cut test pieces. FT-1's
+  FreeCAD programs were written for a VMC's tool library; they need re-posting and smaller tools (the Carvera's collets
+  stop at 1/4 in. or 6 mm).
 - **The tensile bars: the steady use.** Every FT-1T3 or B3 build gives three 104 × 13 × 8 mm AlSi10Mg blanks to
   machine all over to the E8 sub-size flat bar ([`tensile-bars.md`](tensile-bars.md) §1.3, §5.2), and a plate to
-  re-face. Nothing in either PR says who machines them or on what. On a Carvera, with a two-pin fixture plate, that is
-  an estimated 1-1.5 machine hours and 0.75-1 person-hour a build. Cutting the bars off the plate stays with a band
-  saw or wire EDM; the 3 mm base can't be reached from above.
+  re-face. Nothing in either PR says who machines them or on what. For the bars printed on Utah's Aconity MIDI in
+  April, the advice was to "coordinate with machine shop to get them removed"
+  ([#138](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/138#issuecomment-6353372394)). On a Carvera,
+  with a two-pin fixture plate, the machining is an estimated 1-1.5 machine hours and 0.75-1 person-hour a build.
+  Cutting the bars off the plate stays with a band saw or wire EDM; the 3 mm base can't be reached from above.
 - **Fixtures.** Of the 14 lab-made assembly fixtures ([`assembly-tooling.csv`](assembly-tooling.csv) C1-C20, about 19 h
   and $3,100 if bought outside by should_cost.csv's estimates), a Carvera could cut the three module nests, the
   blade-cartridge bench nest, the rollers' forks, the liner wand and pin pusher parts, and the robot's plate fingers,
@@ -421,6 +429,15 @@ in about 6 ppm O₂ an hour.
   sample loop.
 - **FT-1** is a flow-purged box at +5-10 mbar: 20 L/min, time to < 500 and < 100 ppm, "soap-test the seals if
   > 15 min" (FT-1 README, risk 3).
+- **The lab's one welded vacuum part so far, the atomizer's collection cup**
+  ([#269](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/269),
+  [PR #331](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/331), merged), has a written procedure
+  ([`atomizer-collection-cup/procedure.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/4289763434388e8b7f54b3bb25d35288483afa24/atomizer-collection-cup/procedure.md)
+  on `main`): TIG "by a person qualified on thin stainless" in a milled V-block, back-purged; a borescope check of the
+  welds' insides, pickling, dye penetrant if the shop has it; a hydro proof at 1.2 bar gauge (1.5 × MAWP); a bench
+  soap test under argon at +0.3 bar; then on the machine a rate of rise against a recorded baseline and soap at
+  +150 mbar. It names no welder
+  either, and it has no helium step: the atomizer doesn't need 1-2 ppm.
 
 **What's missing.**
 
@@ -476,7 +493,8 @@ the seal inventory):
 **What's missing.**
 
 - **Nobody is named to weld.** outsourcing.md says "TIG them here"; [`robot-shop.md`](robot-shop.md) says a welder;
-  route_calcs allows 4.0 h of welding and a 2-5 day wait for the welder. Options, from
+  route_calcs allows 4.0 h of welding and a 2-5 day wait for the welder; the collection cup's procedure asks for "a
+  person qualified on thin stainless" without naming one. Options, from
   [machining.md's shop list](machining.md#byus-shops):
   - **LACO Technologies (Salt Lake City):** vacuum chambers, certified welders and helium leak testing in one place.
     The best fit for the module body and the rod end, because it can weld and helium-test before the module goes to
@@ -489,7 +507,8 @@ the seal inventory):
   wherever it can be reached, so no crevice faces the vacuum (an air-side weld that doesn't penetrate leaves a crevice:
   the rod end's open question in seals.md); continuous welds only, no stitch or tack welds left inside; ER316L filler
   with an argon back-purge; no oil, crayon or grinding paste on the inside; and **a helium test after welding and
-  again after machining and honing**, because honing can open porosity. Accept < 1e-9 mbar·L/s per weldment.
+  again after machining and honing**, because honing can open porosity. Accept < 1e-9 mbar·L/s per weldment. The
+  collection cup's procedure (above) already has the V-block, purge, borescope and pickling steps to copy.
 - **The bin's grip fin** (D3's last comment on
   [PR 266](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266#issuecomment-7453477419)): "6061 can't be
   welded to 316L. Either screw it on ... or make it 316L and weld it." **Make it 316L and have the bin's maker weld it
@@ -547,7 +566,8 @@ after the PO.
 **Already decided.** byu-vcl's Bambu Lab S1 ($1,699) has been on an ME order since 2026-11-26
 ([byu-vcl#285](https://github.com/vertical-cloud-lab/byu-vcl/issues/285#issuecomment-6216274439)); Sterling expects it
 in January ([byu-vcl PR 441](https://github.com/vertical-cloud-lab/byu-vcl/pull/441#issuecomment-7277590163)). Bambu's
-store gives "Ship around December 21, 2026" for new orders. Nothing
+store gives "Ship around December 21, 2026" for new orders. The vertical lab's sibling note (byu-vcl #555) plans the
+same S1 for its rooms, its as-built dock and the lab's own instruments, so the two plans share one scanner and one PC. Nothing
 in either PR plans a scan. Several FT-1 parts have no CAD and are drawn from estimates: no vendor model of the IPG
 laser (the U3's front drawing isn't public), no STEP of the hurrySCAN 25 (the 20/30 housing stands in), the LINOS
 lens, the Saginaw box ("measure the delivered door's return, and if it is under about 15 mm add a toggle clamp"),
