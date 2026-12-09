@@ -92,7 +92,9 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
 
 ### 1.1 E8/E8M's sub-size flat specimen
 
-ASTM E8/E8M-24, Figure 1, sub-size column (the same in E8/E8M-22):
+ASTM E8/E8M-25, the edition in force, Figure 1, sub-size column. The vendor copies of -25 and the snippets of -22 and
+-13a that I could check give the same values. Since -22 the reduced section has been called the "reduced parallel
+section".
 
 | Dimension | Sub-size, mm [in.] |
 |---|---|
@@ -105,19 +107,202 @@ ASTM E8/E8M-24, Figure 1, sub-size column (the same in E8/E8M-22):
 | B, length of the grip section, min. | 30 [1.25] |
 | C, width of the grip section, approx. | 10 [0.375] |
 
-TODO(agent A): the figure's notes (the taper allowed over the reduced section, the ends' alignment, the edges' finish)
+The figure's notes, paraphrased. I had no licensed copy of E8/E8M or of any ISO standard, so these and the table come
+from vendor copies (Universal Grip Co., ZwickRoell) and search snippets of the standard. Check them against a licensed
+copy before a drawing is released.
+
+- **Taper:** the width may narrow gradually from the ends of the reduced section toward its center, each end at most
+  1 % wider than the center. On this 6 mm specimen the two ends' widths may differ by at most 0.02 mm.
+- **Symmetry:** the grip ends must be symmetric about the reduced section's centerline within 0.13 mm.
+- **Thickness:** T is "the thickness of the test specimen as provided for in the applicable material specification".
+  A printed blank has no product thickness, so T is a choice of up to 6 mm. This study sizes the blank for T = 6 mm;
+  a 3 mm bar takes 3 mm off the blank's height ([`plates.md`](analysis/out/tensile/plates.md)).
+- **Length and grips:** L is a minimum. For 6 mm wide specimens E8 suggests making L "as large as the material will
+  permit, up to 200 mm", to help axial loading. Ideally the grips hold at least two thirds of B, 20 mm here, without
+  reaching the fillets. On the plates in this study only the minimum, 100 mm, fits.
+- **Smaller still:** this is the smallest rectangular specimen in the body of E8/E8M. Three miniature flats, with
+  8.5, 4 and 2 mm gauges, have been in Annex A1 since E8/E8M-24 (§1.4).
 
 ### 1.2 Small-size round specimens
 
-TODO(agent A)
+E8/E8M Figure 8. E8 (inch) uses a gauge length of 4D and E8M (metric) 5D. Values in mm:
+
+| D | D tolerance | G, E8 (4D) | G, E8M (5D) | R, min. | A, min., E8 / E8M |
+|---|---|---|---|---|---|
+| 12.5 | ± 0.2 | 50.0 ± 0.1 | 62.5 ± 0.1 | 10 | 56 / 75 |
+| 9 | ± 0.1 | 36.0 ± 0.1 | 45.0 ± 0.1 | 8 | 45 / 54 |
+| 6 | ± 0.1 | 24.0 ± 0.1 | 30.0 ± 0.1 | 6 | 30 / 36 |
+| 4 | ± 0.1 | 16.0 ± 0.1 | 20.0 ± 0.1 | 4 | 20 / 24 |
+| 2.5 | ± 0.1 | 10.0 ± 0.1 | 12.5 ± 0.1 | 2 | 16 / 20 |
+
+The same sources as §1.1, plus Laboratory Testing Inc.'s drawings for the inch values. The diameter tolerances for
+the 12.5 and 9 mm rounds are unconfirmed.
+
+- **Small sizes need agreement.** Diameters under 6 mm are for material too small for the larger specimens, or by
+  agreement, and they take suitable equipment and more skill. A Ø4 or Ø2.5 round is therefore a specimen to agree
+  with the tester, which decision 4 already asks for (§5.3).
+- **Taper:** the diameter may narrow toward the center, each end at most 1 % larger. The center is the controlling
+  dimension.
+- **Alignment matters more as D shrinks.** Earlier editions put the bending that 0.025 mm of eccentricity adds at about
+  3.2 percentage points of stress on a 6 mm round. That scales as 1/D, so it is about 5 points on 4 mm and 8 on 2.5 mm
+  (my arithmetic). The load train's alignment is checked per ASTM E1012.
+- **Ends.** Figure 9 details ends only for the 12.5 mm round and lets the small sizes use similar ones. Practice:
+  - **Laboratory Testing Inc.'s drawings:**
+    - 0.250 in. (6.35 mm) 4D rounds: 3/8-24 UNF ends, 76.2 mm overall, from 12.7 × 12.7 × 102 mm stock;
+    - 0.160 in. (4.06 mm) rounds: 1/4-28 ends, 50.8 mm overall;
+    - 0.113 in. (2.87 mm) rounds: 10-32 ends, 31.8 mm overall.
+  - **DIN 50125 form B,** the threaded rounds that go with ISO 6892-1: B 6 × 30 has M10 ends and is at least 60 mm
+    overall; B 4 × 20 has M6 ends and is at least 40 mm overall.
+  - **NIST IR 8234** machined 2.5 mm LPBF rounds with grooved grips from printed Ø6.5 × 37 mm cylinders.
+- **Aluminum:** ASTM B557 (B557M in metric) is the tension method for aluminum products, "derived from Test Methods
+  E8".
 
 ### 1.3 Blanks, stock and footprints
 
-TODO
+No standard I could read gives a machining allowance for an LPBF blank. ISO/ASTM 52908:2023 has clauses on machining
+allowances (6.5.2) and on specimen geometry and surface quality (7.3.3), but I could not read them. Published practice:
+
+| Source | Material and blank | Stock a side |
+|---|---|---|
+| Hitzler et al. 2017 | 316L flats (DIN 50125 E 5 × 10 × 40), milled | 0.4 mm |
+| NIST IR 8234 (2019) | 17-4PH, 2.5 mm rounds | 0.5 mm |
+| Dzugan et al. 2024 | 316L rounds, Ø8 machined to Ø7 | 0.5 mm |
+| VTT report VTT-R-03160-16 (2016), after VDI 3405 Part 3 | H13 test prints | sound metal after 0.5 mm; rule of thumb 1 mm or more, and more on downskin and inclined faces |
+| Sert et al. 2020 (search snippet only) | AlSi10Mg rounds | 1 mm |
+
+So the blanks here carry:
+
+- **1 mm a side** on the flat bar's thickness and on the rounds' grip diameter;
+- **1.5 mm a side** on the flat bar's width, which is what a 34 mm wide plate leaves for two blanks;
+- **2 mm on each end;**
+- **a 3 mm base** under every blank, for the wire-EDM or band-saw cut off the plate.
+
+The blanks are plain blocks rather than near-net dog-bones. NIST IR 8234 found the machining effort the same for plain,
+oversize and near-net blanks and recommends plain ones, and a block is easy to hold in a vise. The rounds' lengths are
+this study's sketch, which lies between DIN 50125's minimum and Laboratory Testing Inc.'s drawings.
+
+| Specimen | Net: length, grip (mm) | Blank (mm) | Flat (XY): footprint, height | On edge (XZ): footprint, height | Upright (ZX): footprint, height |
+|---|---|---|---|---|---|
+| E8 sub-size flat, T 6 | 100, 10 wide | 104 × 13 × 8 | 104 × 13, 11 | 104 × 8, 16 | 13 × 8, 107 |
+| E8 sub-size flat, T 3 | 100, 10 wide | 104 × 13 × 5 | 104 × 13, 8 | 104 × 5, 16 | 13 × 5, 107 |
+| E8M round, D 6 (G 30) | 72, Ø10 | 76 × 12 × 12 | 76 × 12, 15 | as flat | 12 × 12, 79 |
+| E8M round, D 4 (G 20) | 54, Ø8 | 58 × 10 × 10 | 58 × 10, 13 | as flat | 10 × 10, 61 |
+| E8M round, D 2.5 (G 12.5) | 40, Ø6 | 44 × 8 × 8 | 44 × 8, 11 | as flat | 8 × 8, 47 |
+
+Heights include the 3 mm base. The flat bar's 104 mm sets every plate size in this study: laid flat it needs only 11 mm
+of build, but upright it needs 107 mm, against strokes of 40 mm (full machine) and 15 mm (FT-1). The Ø6 round still
+needs 76 mm laid flat and 79 mm of stroke upright.
 
 ### 1.4 What the AM standards and literature expect
 
-TODO(agents A, B)
+**Orientation names.** ISO withdrew ISO/ASTM 52921:2013 in 2023 in favor of ISO 17295:2023, and the coordinate terms
+now sit in ISO/ASTM 52900:2021: the origin at the center of the plate, +Z up and normal to the layers, +X along the
+machine's front. A specimen is named by the axis along its longest dimension, then the next. This study writes a flat
+bar as XY, a bar on edge as XZ and an upright bar as ZX; the three-letter form of 52921 adds the third axis (XYZ, XZY,
+ZXY). Here x is the recoat direction, as everywhere in this study, so a test report should say how that maps onto the
+machine's front.
+
+**Qualification standards.**
+
+- **NASA-STD-6030 (2021), AM requirements for spaceflight systems:**
+  - **Witness specimens:** 6 tensile per independent build for part classes A1 to B4 and 2 for class C, or 4 per build
+    in continuous production. "Sample direction should be chosen from the most process-sensitive orientation
+    (typically the Z-direction)."
+  - **Machined:** the commentary recommends "that all samples be fully machined", except for surface-dependent tests
+    such as fatigue, and that the witness specimens' direction, size and shape match the qualification specimens'.
+  - **Qualification:** a qualified material process (QMP-A, B or C) needs 15, 15 or 6 machined tensile specimens per
+    E8/E8M, spread over the build area and the process extremes. A Sub-QMP, and the statistical-process-control build
+    that continuous production repeats every 60 days, need 10, 10 or 4. A small plate can spread a set over several
+    builds.
+  - **Allowables:** "Test specimens are machined to represent bulk AM material and are tested according to ASTM
+    E8/E8M", at least 100 of them.
+  - **Size** is not fixed, but it must stay the same, and a non-standard geometry is an effect to characterize.
+- **NASA-STD-6033 (revalidated 2026-01-07), AM equipment and facility control:**
+  - It sets no specimen counts of its own; a machine is qualified through a 6030 QMP.
+  - It dedicates a powder machine to one material (EFCR-5), but its commentary expects tailoring for machines designed
+    for quick material changes, which both of these are.
+  - It calls for optical calibration at the center and the extremes of the build area every 90 days.
+- **NCAMP ND-ME 001 (Wichita State NIAR, 2025), LPBF operational qualification:** at least 9 tensile specimens, at
+  least 3 per laser, "vertical with a minimum of 3 horizontal". The qualified build area ends 5 mm outside the outermost
+  specimens, so on a small plate the bars belong near the edges.
+
+**AM test and material standards.**
+
+- **ISO/ASTM 52927:2024** replaced ASTM F3122-14, and ASTM sells it as F3122-24. It sends tension tests to E8/E8M or
+  ISO 6892-1, asks for the test direction relative to the build direction for every result, and asks for the part's
+  property-changing post-processing to be applied to the specimens too.
+- **ISO/ASTM 52909:2024** (orientation and location dependence of PBF metal properties): specimens may be net shape,
+  near-net or cut from a part, and the report gives their location and orientation and the scan strategy.
+- **ISO/ASTM 52908:2023** (post-processing, inspection and testing of PBF parts) covers machining allowances,
+  orientation in the build space and specimen surface quality. I could not read it.
+- **ASTM F3318-18, AlSi10Mg by PBF:** tension per E8/E8M, elongation over 4D. Its Table 2 gives one set of minima for
+  the X, Y and Z directions, with no statistical significance for design. As quoted on a vendor data sheet:
+
+  | Condition | UTS, MPa | YS, MPa | Elongation, % |
+  |---|---|---|---|
+  | As built | 413 | 220 | 4 |
+  | Stress relief SR1 (about 285 °C) | 241 | 138 | 10 |
+  | Stress relief SR2 (about 190 °C) | 345 | 207 | 4 |
+  | T6 | 345 | 207 | 5 |
+  | HIP + T6 | 276 | 207 | 10 |
+
+  The same sheet gives a build-platform limit of 95 °C unless agreed. Both machines' plates run hotter: the full
+  machine's L75 reaches 214–221 °C at the start of a dense build ([`heat.md`](heat.md)), and FT-1T's well block is
+  heated too. So bars from either machine meet F3318 only by agreement, and the plate's temperature belongs in every
+  report.
+- **F3184 (316L), F3055 (IN718) and F3001 (Ti-6Al-4V ELI):** tension per E8/E8M. Specimen location, orientation and
+  counts are left to supplier and purchaser.
+- **Miniature specimens:**
+  - E8/E8M Annex A1 (2024) adds three miniature flats, 25, 15 and 8 mm overall.
+  - ISO/TS 6892-5:2025 adds flats and rounds 23 to 70 mm overall, and says its results are not directly reproducible
+    with ISO 6892-1's.
+  - The F42 interlaboratory study behind the annex found more scatter as specimens shrink, and recommends at least
+    5 tests.
+  - These fit FT-1's Ø40 plate today, but they are not the full sub-size bar the issue asks for.
+
+**Does testing as built or machined matter? Yes.** An as-built surface makes a bar read weaker and less ductile, mainly
+because its roughness inflates the measured cross section, and the effect grows as the bar shrinks.
+
+- **316L rounds** (Dzugan et al. 2024): as-built Ø8 mm bars gave 479 MPa yield and 535 MPa UTS, machined Ø7 mm bars
+  497 and 553 MPa. As-built miniature flats read about 10 % low across five labs (461–481 against 518–540 MPa UTS).
+- **IN718:**
+  - Bass et al. 2022: most of the as-built shortfall was the error in the gauge diameter. Correcting it for the
+    roughness depth brought UTS within 1 % of machined.
+  - NRC Canada (2024), on vertical Ø4 mm E8M sub-size rounds: machined and hybrid surfaces gave about 10 % more
+    ductility at room temperature than as-built.
+- **AlSi10Mg:**
+  - Tradowsky et al. 2016: machining raised strength over the as-built surface, though HIP + T6 bars met the required
+    properties without it.
+  - Sandia's high-throughput study (JOM 2021, over 500 tests across powder reuse, plate location and specimen size)
+    traced its trends to porosity and a surface crust.
+- **Size:**
+  - Sandia (Addit. Manuf. 2020), on vertical as-built 316L gauges 0.4–6.25 mm wide: yield, UTS and modulus fell by
+    nearly half from 6.25 to 0.4 mm with no change in hardness or microstructure, which points at the surface.
+  - Leicht et al. 2021: 1 mm thick as-built bars had the lowest yield, and 3 mm bars matched standard specimens.
+  - Machined miniatures agree with standard specimens in strength (Dzugan et al. 2022, IN718), but not in elongation,
+    which depends on the gauge's geometry.
+
+So machine every bar whose numbers will be compared with E8 data, with F3318 or with another lab, as NASA-STD-6030
+recommends. Test as-built bars only to measure the surface's effect, and label them so.
+
+**Orientation matters too, for AlSi10Mg mostly in elongation.**
+
+- Kempen et al. 2012, AlSi10Mg as built: UTS 391 ± 6 MPa flat against 396 ± 8 MPa upright, but elongation 5.55 ± 0.4 %
+  against 3.47 ± 0.6 %.
+- Hitzler et al. 2017, 316L in seven orientations: horizontal bars reached 634–644 MPa UTS and 33–43 % elongation,
+  vertical ones 512–530 MPa and 12–17 %.
+
+Flat bars therefore give the best case, while qualification asks for the worst, which is usually Z (§5.2).
+
+**How many, and what to report.** E8/E8M doesn't fix a count. Five bars per condition is what the F42 study recommends
+for miniatures and a sensible floor here; NASA-STD-6030's counts are above. ISO/ASTM 52927 and 52909 and
+NASA-STD-6030 together ask a report to carry:
+
+- the direction relative to the build;
+- the bar's location on the plate;
+- the scan strategy and the plate's temperature;
+- the powder lot and its reuse;
+- every post-process: stress relief, heat treatment, machining.
 
 ## 2. What limits each machine today
 
@@ -344,7 +529,7 @@ apart, 3 mm from the edges.
 | | Today (L75) | A: Ø120 | B: 112 × 34 | C: L75, 110 mm stroke |
 |---|---|---|---|---|
 | Sub-size flat bars a build | 0 | 3, flat | 2, flat | 6 upright (16 with B's lid stack) |
-| Orientation (ISO/ASTM 52900) | – | XYZ | XYZ | ZXY |
+| Orientation (ISO/ASTM 52900) | – | XY | XY | ZX |
 | Powder dosed a build | – | 298 g | 101 g | 1,165 g |
 | Build time | – | 2.9 h | 2.2 h | 11.2 h |
 | Gas, 3 mm above the bars | – | 81 % at ≥ 2.5 m/s, 320 L/min | 100 % at ≥ 2.5 m/s, 240 L/min (as today) | as today |
@@ -507,7 +692,7 @@ The same three options:
 - **FT-1: build FT-1T (option B) as soon as FT-1 has made dense coupons on its Ø40 plate.**
   - **What it costs:** about $7,500–10,500 and 2–4 weeks.
   - **What it buys:**
-    - **The first real E8 data from this lab:** two sub-size flat bars a build, laid flat (XYZ), machined and tested to
+    - **The first real E8 data from this lab:** two sub-size flat bars a build, laid flat (XY), machined and tested to
       E8/E8M. At 3 h a build, a set of five bars a condition takes three builds.
     - **A way to keep the Ø40:** the Ø40 well and plate stay in the drawer, so FT-1 can go back to coupons.
     - **Answers for the full machine:** what a 104 mm-long scan does to a heated plate's temperature, how the hopper spreads
@@ -533,11 +718,15 @@ The same three options:
 
 ### 5.2 Orientation and machining, in short
 
-- **The first bars:** flat (XYZ), machined all over from 104 × 13 × 8 mm blanks, tested to E8/E8M at room temperature,
-  as F3122 and F3318 expect (§1.4).
-- **As-built bars:** test them only as a side study of surface effects.
-- **Z-direction bars:** these are the ones NASA-STD-6030 and the material specs ask for in qualification. They need
-  option C or C′ on the full machine, or a taller FT-1 (§4.3).
+- **The first bars are a screening set:** flat (XY), machined all over from 104 × 13 × 8 mm blanks, and tested to E8/E8M
+  at room temperature, with the report ISO/ASTM 52927 asks for (§1.4). They give the best-case numbers, to set against
+  F3318's minima and published AlSi10Mg data.
+- **Qualification needs a different set.** NASA-STD-6030 asks for witness bars in the most process-sensitive direction,
+  usually Z, and NCAMP's qualification asks for vertical bars with at least 3 horizontal ones. Those need option C or
+  C′ on the full machine, or a taller FT-1 (§4.3). FT-1T's flat bars can't stand in for them.
+- **Machined, not as built.** Test as-built bars only as a side study of the surface's effect, and label them so (§1.4).
+- **The plate's temperature goes in every report.** Both machines' plates run hotter than F3318's 95 °C, so their bars
+  meet F3318 only by agreement.
 
 ### 5.3 Decisions for Sterling
 
@@ -797,8 +986,91 @@ than stated in it.
 `desktop-lpbf/fast-track/README.md`, `process/README.md` (the optics, the back-reflection rule and the process window),
 `cad/ft_model.py` (the geometry), and `analysis/cfd/` (the purge CFD re-used in §6.2).
 
-**Standards and literature:** TODO(agents A, B)
+**Standards.** I had no licensed copy of any ASTM or ISO standard. Figure values come from vendor copies and search
+snippets, as §1 says.
+- ASTM E8/E8M-25, *Standard Test Methods for Tension Testing of Metallic Materials*
+  ([ASTM](https://store.astm.org/e0008_e0008m-25.html)). The Figure 1 and 8 values are as reproduced by
+  [Universal Grip Co.](https://www.universalgripco.com/astm-e8) and ZwickRoell
+  ([E8](https://www.zwickroell.com/industries/metals/metals-standards/metals-tensile-test-astm-e8/),
+  [mini-tensile and ISO/TS 6892-5](https://www.zwickroell.com/industries/metals/metals-standards/mini-tensile-test-ts-iso-6892-5/)).
+- Laboratory Testing Inc., round tensile sample sizes,
+  [4D](https://labtesting.com/wp-content/uploads/2016/05/company_sample_sizes_4d_round_tensile.pdf) and
+  [5D](https://www.labtesting.com/wp-content/uploads/2016/05/company_sample_sizes_5d_round_tensile.pdf).
+- DIN 50125:2022-08, tensile test pieces (forms A, B, C); ASTM B557 for aluminum products
+  ([ASTM](https://store.astm.org/standards/b557)); ASTM E1012 (load-train alignment).
+- NASA-STD-6030, *Additive Manufacturing Requirements for Spaceflight Systems*, 2021-04-21
+  ([PDF](https://standards.nasa.gov/sites/default/files/standards/NASA/Baseline/0/2021-04-21_nasa-std-6030-approveddocx.pdf)).
+- NASA-STD-6033, *Additive Manufacturing Requirements for Equipment and Facility Control*, revalidated 2026-01-07
+  ([PDF](https://standards.nasa.gov/system/files/tmp/2026-01-071%20NASA-STD-6033%20-%20Final%20revalidated.pdf)).
+- NCAMP ND-ME 001, LPBF operational qualification, Wichita State University NIAR, 2025
+  ([PDF](https://www.wichita.edu/industry_and_defense/NIAR/Documents/ND-ME-001-OQ-Spec_Issued.pdf)).
+- ISO/ASTM 52927:2024, sold by ASTM as F3122-24 ([ASTM](https://store.astm.org/f3122-24.html)); ISO/ASTM 52909:2024
+  ([ISO](https://committee.iso.org/standard/87956.html)); ISO/ASTM 52908:2023 (contents only).
+- ISO/ASTM 52900:2021; ISO 17295:2023 ([ISO](https://committee.iso.org/standard/76471.html)); ISO/ASTM 52921:2013,
+  withdrawn by ISO in 2023 ([ISO](https://committee.iso.org/standard/62794.html)).
+- ASTM F3318-18, AlSi10Mg by PBF ([ASTM](https://store.astm.org/f3318.html)). Table 2 is as quoted on EPOC CRAFTER's
+  AlSi10Mg data sheet (rev. 2026-05-28), and the ranges agree with Total Materia's. ASTM F3184, F3055 and F3001
+  (previews only).
+- ISO/TS 6892-5:2025 (miniature specimens); ISO 6892-1:2019.
+- NIST IR 8234 (2019), on machining small LPBF tensile specimens ([doi:10.6028/NIST.IR.8234](https://doi.org/10.6028/NIST.IR.8234)).
+- VTT-R-03160-16 (2016), on machining allowances for LPBF prints
+  ([VTT](https://sarjaweb.vtt.fi/julkaisut/muut/2016/VTT-R-03160-16.pdf)); VDI 3405 Part 3.
+
+**Literature.** Papers by national-lab authors are cited by institution, because this repository is public.
+- Dzugan et al. 2024, Theor. Appl. Fract. Mech. 131, the F42 miniature-specimen interlaboratory study,
+  [doi:10.1016/j.tafmec.2024.104410](https://doi.org/10.1016/j.tafmec.2024.104410).
+- Dzugan et al. 2022, Materials 15, [doi:10.3390/ma15134724](https://doi.org/10.3390/ma15134724).
+- Bass et al. 2022, ASME MSEC2022-85310, [doi:10.1115/MSEC2022-85310](https://doi.org/10.1115/MSEC2022-85310).
+- Tradowsky et al. 2016, Mater. Des. 105, [doi:10.1016/j.matdes.2016.05.066](https://doi.org/10.1016/j.matdes.2016.05.066).
+- Kempen et al. 2012, Phys. Procedia 39, [doi:10.1016/j.phpro.2012.10.059](https://doi.org/10.1016/j.phpro.2012.10.059).
+- Hitzler et al. 2017, Materials 10, [doi:10.3390/ma10101136](https://doi.org/10.3390/ma10101136).
+- Leicht et al. 2021, Adv. Ind. Manuf. Eng. 2, [doi:10.1016/j.aime.2021.100037](https://doi.org/10.1016/j.aime.2021.100037).
+- Sert et al. 2020, Prog. Addit. Manuf., [doi:10.1007/s40964-020-00131-9](https://doi.org/10.1007/s40964-020-00131-9)
+  (search snippet only).
+- Sandia National Laboratories: Addit. Manuf. 32 (2020) 101090,
+  [doi:10.1016/j.addma.2020.101090](https://doi.org/10.1016/j.addma.2020.101090); JOM 73 (2021),
+  [doi:10.1007/s11837-021-04888-4](https://doi.org/10.1007/s11837-021-04888-4).
+- National Research Council Canada: J. Manuf. Mater. Process. 8 (2024) 297,
+  [doi:10.3390/jmmp8060297](https://doi.org/10.3390/jmmp8060297).
 
 ## Done and not done
 
-TODO
+**Done:**
+- **The specimen (§1).** This covers:
+  - E8/E8M-25's sub-size flat bar and Figure 8's small rounds, with their tolerances;
+  - the blanks, machining stock and footprints, laid flat, on edge and upright;
+  - what NASA-STD-6030 and 6033, NCAMP, ISO/ASTM 52927 (which replaced F3122), 52909 and F3318 expect;
+  - whether testing as built or machined matters. It does, by a few percent in strength and more in elongation, more as
+    the bar shrinks.
+- **Options for both machines (§3, §4).** A, B, C and C′ on the full machine; FT-1T, A and C on FT-1. Each covers:
+  - the scan field, window, chamber and lid;
+  - the recoater and reservoirs;
+  - the gas;
+  - the heater, piston, seals, oxygen and pump-down;
+  - powder per build, shop hours, cost and schedule.
+- **The gas, re-run (§6).** The full machine's cross-flow in OpenFOAM: for B at today's flow and with a 140 mm slot, and
+  for Ø120. FT-1's own purge case with a 112 × 34 plate, four runs. Both control cases reproduce the repo's results.
+- **The optics, re-run (§7).** Scan angles and the clear apertures each opening needs, on both machines, and the lid
+  stack's footprint for A and B. The re-implementation reproduces optics.md's reach for today's L75.
+- **Sketches (§8):** top views of every candidate plate, side sections of B on both machines, and the CFD planes.
+- **What breaks (§9).** A sweep of PR 266's model and notes: the robot's jobs, the VLM tray, the assembly steps, and the
+  checks to re-run with their run times. It also found three stale numbers in the repo.
+- **One path per machine (§5)**, with what each costs and buys, and the decisions for Sterling (§5.3).
+- **Linked from the README,** in its status block and file table.
+
+**Not done:**
+- **No CAD.** B's module, floor port and lid stack aren't modeled, and nor is FT-1T's well block: PR 266's model is
+  untouched, as the issue asked. So there is no interference check, FEA, drawing or BOM change yet; §9 lists what to
+  re-run once a later run draws them.
+- **The CFD is a first pass:**
+  - the full machine's runs are on the coarse mesh, over a flat plate, with the module's walls left out;
+  - Ø120 wasn't tried above 320 L/min;
+  - FT-1T's nozzle and collector manifolds aren't modeled; the runs assume they spread the gas evenly.
+- **Heat:** no 3D thermal model of B, since the module model is axisymmetric, and no thermal or dwell run for FT-1T.
+- **Costs** are estimates built from the BOM's prices and the shop rate, not quotes.
+- **Not re-run:** the robot jobs, the two-arm planner, the renders and the drawings. Nothing in the model changed, so
+  their results still stand for today's design.
+- **The standards:** I read no licensed text of E8/E8M or of the ISO standards. The figure notes and F3318's minima come
+  from vendor copies and search snippets, and ISO/ASTM 52908 and F3318's specimen clauses weren't read.
+- **FT-1's beam-tube heights** are estimated (§7.2).
+- **Open:** which specimen the tester accepts (decision 4, §5.3).

@@ -31,17 +31,17 @@
     8.0
    ],
    "footprints": {
-    "flat (XYZ)": {
+    "flat (XY)": {
      "fx": 104.0,
      "fy": 13.0,
      "height": 11.0
     },
-    "on edge (XZY)": {
+    "on edge (XZ)": {
      "fx": 104.0,
      "fy": 8.0,
      "height": 16.0
     },
-    "upright (ZXY)": {
+    "upright (ZX)": {
      "fx": 13.0,
      "fy": 8.0,
      "height": 107.0
@@ -66,17 +66,17 @@
     5.0
    ],
    "footprints": {
-    "flat (XYZ)": {
+    "flat (XY)": {
      "fx": 104.0,
      "fy": 13.0,
      "height": 8.0
     },
-    "on edge (XZY)": {
+    "on edge (XZ)": {
      "fx": 104.0,
      "fy": 5.0,
      "height": 16.0
     },
-    "upright (ZXY)": {
+    "upright (ZX)": {
      "fx": 13.0,
      "fy": 5.0,
      "height": 107.0
@@ -100,17 +100,17 @@
     12.0
    ],
    "footprints": {
-    "flat (XYZ)": {
+    "flat (XY)": {
      "fx": 76.0,
      "fy": 12.0,
      "height": 15.0
     },
-    "on edge (XZY)": {
+    "on edge (XZ)": {
      "fx": 76.0,
      "fy": 12.0,
      "height": 15.0
     },
-    "upright (ZXY)": {
+    "upright (ZX)": {
      "fx": 12.0,
      "fy": 12.0,
      "height": 79.0
@@ -134,17 +134,17 @@
     10.0
    ],
    "footprints": {
-    "flat (XYZ)": {
+    "flat (XY)": {
      "fx": 58.0,
      "fy": 10.0,
      "height": 13.0
     },
-    "on edge (XZY)": {
+    "on edge (XZ)": {
      "fx": 58.0,
      "fy": 10.0,
      "height": 13.0
     },
-    "upright (ZXY)": {
+    "upright (ZX)": {
      "fx": 10.0,
      "fy": 10.0,
      "height": 61.0
@@ -168,17 +168,17 @@
     8.0
    ],
    "footprints": {
-    "flat (XYZ)": {
+    "flat (XY)": {
      "fx": 44.0,
      "fy": 8.0,
      "height": 11.0
     },
-    "on edge (XZY)": {
+    "on edge (XZ)": {
      "fx": 44.0,
      "fy": 8.0,
      "height": 11.0
     },
-    "upright (ZXY)": {
+    "upright (ZX)": {
      "fx": 8.0,
      "fy": 8.0,
      "height": 47.0

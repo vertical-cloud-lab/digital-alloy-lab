@@ -2,7 +2,7 @@
 
 Written by `analysis/tensile/plates.py` (issue #338).
 
-Blanks carry 1 mm of stock a side (1.5 mm on the flat bar's width), 2 mm on each end, and a 3 mm base for the cut off the plate; they sit 3 mm in from the plate's edge and 2 mm apart, inside the scan's reach, and on FT-1 15 mm or more from the lens axis. Powder: {G_PER_CM3_BED:.2f} g dosed per cm³ of bed (AlSi10Mg, 50 % packing, 1.8 dose factor). Time: 1.1 m/s and 182 µm hatch on the full machine, 1.25 m/s and 100 µm on FT-1 (no heat dwell counted), 30 µm layers, 8 s recoat a layer.
+Blanks carry 1 mm of stock a side (1.5 mm on the flat bar's width), 2 mm on each end, and a 3 mm base for the cut off the plate; they sit 3 mm in from the plate's edge and 2 mm apart, inside the scan's reach, and on FT-1 15 mm or more from the lens axis. Powder: 2.41 g dosed per cm³ of bed (AlSi10Mg, 50 % packing, 1.8 dose factor). Time: 1.1 m/s and 182 µm hatch on the full machine, 1.25 m/s and 100 µm on FT-1 (no heat dwell counted), 30 µm layers, 8 s recoat a layer.
 
 ## Specimens and blanks
 

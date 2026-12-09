@@ -6,9 +6,9 @@ Writes analysis/out/tensile/plates.json, plates.md, plates.png (top views of eve
 scan limits and the lid-stack reach).
 
 Conventions: x is the recoat direction (FT-1 and the full machine alike), the cross-flow runs along y, z is up.
-A bar "flat" lies in the XY plane with its length along x (ISO/ASTM 52921: XYZ); "on edge" has its width along z (XZY);
-"upright" has its length along z (ZXY or ZYX).
-"""
+A bar "flat" (XY) lies in the XY plane with its length along x; "on edge" (XZ) has its width along z; "upright" (ZX)
+has its length along z. The axis along the bar's length comes first, then its width's (ISO/ASTM 52900:2021, which took
+over ISO/ASTM 52921's coordinate terms; 52921's three-letter form writes these XYZ, XZY and ZXY)."""
 from __future__ import annotations
 
 import json
@@ -54,9 +54,9 @@ def blank(s):
 def footprints(s):
     L, w, h = blank(s)
     return {
-        "flat (XYZ)": dict(fx=L, fy=w, height=h + BASE),
-        "on edge (XZY)": dict(fx=L, fy=h, height=w + BASE),
-        "upright (ZXY)": dict(fx=w, fy=h, height=L + BASE),
+        "flat (XY)": dict(fx=L, fy=w, height=h + BASE),
+        "on edge (XZ)": dict(fx=L, fy=h, height=w + BASE),
+        "upright (ZX)": dict(fx=w, fy=h, height=L + BASE),
     }
 
 
@@ -192,16 +192,16 @@ def main():
     round4 = footprints(SPEC["E8M round, D 4 (G 20)"])
     for pn, p in PLATES.items():
         out = dict(p)
-        f = flat_bar["flat (XYZ)"]
+        f = flat_bar["flat (XY)"]
         r = layout_flat(p, f["fx"], f["fy"])
         out["flat_bars"] = build_numbers(p, r, f["height"]) | dict(rects=r)
-        u = flat_bar["upright (ZXY)"]
+        u = flat_bar["upright (ZX)"]
         r = layout_grid(p, u["fx"], u["fy"])
         out["upright_bars"] = build_numbers(p, r, u["height"]) | dict(rects=r)
-        for lab, fp in (("round6_flat", round6["flat (XYZ)"]), ("round4_flat", round4["flat (XYZ)"])):
+        for lab, fp in (("round6_flat", round6["flat (XY)"]), ("round4_flat", round4["flat (XY)"])):
             r = layout_flat(p, fp["fx"], fp["fy"])
             out[lab] = build_numbers(p, r, fp["height"]) | dict(rects=r)
-        for lab, fp in (("round6_upright", round6["upright (ZXY)"]), ("round4_upright", round4["upright (ZXY)"])):
+        for lab, fp in (("round6_upright", round6["upright (ZX)"]), ("round4_upright", round4["upright (ZX)"])):
             r = layout_grid(p, fp["fx"], fp["fy"])
             out[lab] = build_numbers(p, r, fp["height"]) | dict(rects=r)
         out["area_cm2"] = plate_area_cm2(p)
@@ -213,7 +213,7 @@ def main():
     L = ["# Tensile specimens on the candidate plates", "", "Written by `analysis/tensile/plates.py` (issue #338).", "",
          f"Blanks carry {STOCK:g} mm of stock a side ({STOCK_W:g} mm on the flat bar's width), {STOCK_L:g} mm on each end, and a "
          f"{BASE:g} mm base for the cut off the plate; they sit {MARGIN:g} mm in from the plate's edge and {GAP:g} mm apart, inside "
-         "the scan's reach, and on FT-1 15 mm or more from the lens axis. Powder: {G_PER_CM3_BED:.2f} g dosed per cm³ of bed (AlSi10Mg, 50 % packing, "
+         f"the scan's reach, and on FT-1 15 mm or more from the lens axis. Powder: {G_PER_CM3_BED:.2f} g dosed per cm³ of bed (AlSi10Mg, 50 % packing, "
          f"1.8 dose factor). Time: {V_SCAN / 1000:.1f} m/s and {HATCH * 1000:.0f} µm hatch on the full machine, 1.25 m/s and 100 µm on "
          f"FT-1 (no heat dwell counted), {LAYER * 1000:.0f} µm layers, {RECOAT_S:g} s recoat a layer.", "", "## Specimens and blanks", "",
          "| Specimen | Net L × grip × T (mm) | Blank (mm) | Flat: footprint, height | On edge | Upright: footprint, height |",
