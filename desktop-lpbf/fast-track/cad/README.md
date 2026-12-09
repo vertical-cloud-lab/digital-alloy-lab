@@ -71,25 +71,26 @@ hand swap, adds a Ø25 sleeve for small loads, and re-runs every check. `build("
 | **Plate** | 112 × 51 mm R4.9 × 6 mm 6061 substrate (MK-26) on a 112 × 51 × 24 mm heater plate (MK-25), centered 8.5 mm behind the rod; three 104 × 13 mm bar blanks, 11 mm tall | Ø39.8 × 6 mm disc on a Ø39.8 × 24 mm heater plate |
 | **Hold-down** | two Ø4 dowels and four M3 screws **from below**: the bars cover the top | three M2 countersunk from the top |
 | **Heaters** | 4 × 50 W in the plate, 4 × 50 W in the block, two from each end face | 2 + 4 |
-| **Well block** | 132 × 91 × 40 mm 6061 (MK-24), 112.2 × 51.2 mm R5 bore by wire EDM, overflow slot 2 mm past the plate's +x end over its own cup (MK-30) | 80 × 80 × 40 mm, Ø40.00 bore |
+| **Well block** | 136 × 91 × 40 mm 6061 (MK-24; 132 as first drawn, lengthened so the collector's and nozzle's screws have land), 112.2 × 51.2 mm R5 bore by wire EDM, overflow slot 2 mm past the plate's +x end over its own cup (MK-30, 10.4 × 61, in an 11 × 62 cut-out in the deck) | 80 × 80 × 40 mm, Ø40.00 bore |
 | **Rod** | stays on the Ø40's center (PR 339 §10.6), so it sits 8.5 mm in front of the T3 plate's center; the bore guides the plate | |
 | **Recoater** | Zaber X-LSM150B-E03 (152.4 mm), mid-travel at x 6.25, y 106; the hopper parks at x −64 (dose) and 76.5 (lasing), 140.5 mm of the travel, 6 mm spare each end | X-LSM100B (101.6 mm) |
-| **Hopper** | 30 × 57 × 95 mm hollow V, ~125 cm³ for the 164 g smallest load (~122 cm³), 57 mm cord blade (MK-28) | ~30 cm³, 46 mm blade |
-| **Gas** | slot nozzle 120 × 4 mm with a Ø10 plenum fed at its center and 30 × Ø1.5 distributor holes; collector 125 × 6 mm with a 25 × Ø3 baffle, a rear manifold and two Ø9.5 end ports (MK-27); ½ in. branches to a tee at x 88, then a ¾ in. main to a new ¾ in. bulkhead; 86 L/min | 45 × 4 mm slot, one hose |
-| **Window** | Edmund #29-606 (Ø100 × 5 mm fused silica, broadband NIR II) in a Ø120 ring; a Ø92 cover-slide holder for a Ø101.6 × 1.1 mm slide, 3 mm behind the window's center; beam tube Ø95 × Ø88, 3.5 mm behind it. The thinner glass moves the focus 1.89 mm, so the lens's working distance in the box is 298.1 mm and the head sits 1.4 mm lower | Ø50.8 × 9.53 mm V-coat, Ø44 holder |
-| **Deck** | 298 × 245 × 10 mm on the box's four panel studs, nuts in counterbores, to carry the 290 mm stage and its controller (MK-23's clamps dropped) | 245 × 245 mm on MK-23 clamps |
+| **Hopper** | 30 × 57 × 95 mm hollow V, ~125 cm³ for the 164 g smallest load (~122 cm³), 57 mm cord blade, its clamp up the hopper's wall to z 42 (MK-28) | ~30 cm³, 46 mm blade |
+| **Gas** | slot nozzle 120 × 4 mm with a plenum fed at its center and 30 × Ø1.5 distributor holes, a 10 × 10 plenum milled from below and fed at z 8, a Ø4 deflector pin in the plenum on the feed's axis (MK-27f), and three 100 mesh 304 screens across the slot channel 4 mm after the web (MK-27e), the CFD's fix for the streaky sheet the first drawing made ([`analysis/out/cfd/ft1t3.md`](../analysis/out/cfd/ft1t3.md)); collector 125 × 6 mm with a 25 × Ø3 baffle, a rear manifold and two Ø9.5 end ports at z 8.5 (MK-27). Both are 6061 bodies split at z 2 on 2 mm PEEK base plates, which close their channels from below and are the insulating spacers the thermal FE asks for; ½ in. branches to a tee at x 88, then a ¾ in. main to a new ¾ in. bulkhead; 86 L/min | 45 × 4 mm slot, one hose |
+| **Window** | Edmund #29-606 (Ø100 × 5 mm fused silica, broadband NIR II) in a Ø120 ring, the stack held by 8 × M3 flat heads at r 55; the flange bored Ø90 about the window's center; a Ø120 cover-slide holder with a Ø92 opening for a Ø101.6 × 1.1 mm slide, 3 mm behind the window's center; the collar under the tube bored Ø80; beam tube Ø95 × Ø88, 3.5 mm behind it. The thinner glass moves the focus 1.89 mm, so the lens's working distance in the box is 298.1 mm and the head sits 1.4 mm lower | Ø50.8 × 9.53 mm V-coat, Ø44 holder |
+| **Deck** | 306 × 245 × 10 mm on the box's four panel studs (298 as first drawn; the fab's 306 keeps the studs' counterbores whole), nuts in counterbores, to carry the 290 mm stage and its controller (MK-23's clamps dropped) | 245 × 245 mm on MK-23 clamps |
 | **Camera** | port at (−95, −50); an 8 mm lens over the T3 plate: 160 × 120 mm field, 39.5 µm/px across, tilt 36.6°, Scheimpflug wedge 1.7°; the 16 mm lens stays for the Ø40 and Ø25 | 16 mm lens |
-| **Swaps** | **Ø40:** its own block, plate and rod, nozzle and collector (MK-11), cup (MK-16) and 46 mm hopper (MK-08). **Ø25:** a sleeve in the Ø40 well, flanged under the block (MK-29), a Ø24.8 plate with one cartridge, and a 30 mm insert in the Ø40 hopper's outlet, for 15 g loads | |
+| **Swaps** | **Ø40:** its own block, plate and rod, nozzle and collector (MK-11), cup (MK-16) and 46 mm hopper (MK-08). **Ø25:** a sleeve in the Ø40 well, flanged under the block (MK-29: a Ø60 flange with 3 × M3 at r 26 and a flat at x 19.75), a Ø24.8 plate with one cartridge, and a 30 mm insert in the Ø40 hopper's outlet, for 15 g loads | |
 | **FT-1V** | unchanged. The cube is 289.6 mm inside and can't take the 290 mm stage, so it keeps the X-LSM100B on its own 245 mm deck and the Ø50.8 window stack | |
 
 **The checks on FT-1T3** ([`out/checks.md`](out/checks.md)):
 
 - **Interference and the beam:** 0 clashes and 0 beam hits in all eight runs (S1, S2, FT-0, FT-1 with each of its
   three beds, FT-1 with the Thorlabs piston, FT-1V).
-- **Apertures over the three blanks** (the beam's envelope at the CAD's pivot, and over the pivot's 296–439 mm
-  range): the window's clear aperture needs Ø72.7 of its Ø90 (8.7 mm a side to spare, 5.9 over the range); the
-  tightest are the cover-slide holder's Ø88, 3.4 mm (0.9 mm over the range), and the beam tube's lower spigot, Ø84,
-  4.6 mm (1.2 mm).
+- **Apertures over the three blanks** (the beam's envelope, counted to twice its 1/e² radius with the glass at t/n as
+  the optics check counts it, at the CAD's pivot and over the pivot's 296–439 mm range): the window's clear aperture
+  needs Ø75.0 of its Ø90 (7.5 mm a side to spare, 4.6 over the range). The tightest is the window flange's Ø88 bore
+  about the beam tube's center, 5.2 mm (2.1 over the range), then the inner clamp ring (2.7 over the range) and the
+  cover-slide holder's Ø92 (2.8). The tube's lower spigot, now Ø88, has 3.5.
 - **Recoater and piston:** the T3 hopper over the X-LSM150B's whole travel and the plate over its stroke: no contact
   (exact booleans and python-fcl). The first run found the Ø40's arm touching the Ø40 block's leads at the stage's
   left travel end (x −70), past the Ø40's −31 park but where a homing move could go; the leads now run along x −95
@@ -102,14 +103,28 @@ hand swap, adds a Ø25 sleeve for small loads, and re-runs every check. `build("
   Ø40 and Ø25 blocks come out with the holder on.
 - **The layer camera** sees all three blanks with the hopper at its lasing park; the −x raking light reaches all of
   them, the −y one 67 %.
-- **Fit:** the deck leaves 52 mm to the box's walls along x and 28 mm along y; the X-LSM150B's base sits 4 mm inside
-  the deck at each end. At 400 W the beam is 3.0 mm across at the window, 5.7 kW/cm².
+- **Fit:** the 306 mm deck leaves 48 mm to the box's walls along x and 28 mm along y; the X-LSM150B's base sits 8 mm
+  inside the deck at each end. At 400 W the beam is 3.0 mm across at the window, 5.7 kW/cm².
 - **Gas volume:** 23.6 L in the box with FT-1T3's parts (24.1 L in FT-0).
 
 **What the checks changed:** the first FT-1T3 interference run found four clashes, all fixed: counterbores under the
 deck for the studs' bases; the window ring cut from Ø140 to Ø120 to clear the door's latch; the tee moved to x 88,
 clear of the collector's boss; a flat on the Ø25 sleeve's flange, clear of the Ø40's overflow cup. Then the Ø40's
 leads above.
+
+**The as-made pass** (after `fab/` drew the pieces): the CAD took the fab's changes (306 mm deck, the collector's
+ports on flat-sided tabs at z 8.5, the Ø25's Ø60 flange with its screws at r 26 and a flat at x 19.75, MK-30 at
+10.4 × 61 in an 11 × 62 cut-out, Ø80 collar bores, a Ø120 cover-slide holder, M3 flat heads at r 55, MK-27 split at
+z 2 onto 2 mm PEEK base plates, the 10 × 10 plenum, the cord clamp up the hopper's wall) and lengthened the block
+to 136 mm so the nozzle's and collector's screws have land. It found three problems of its own, all fixed:
+
+- the window flange (bored Ø90 about the window's center) left its Ø87 spigot hanging over the bore for 227° and
+  a 1.0 mm crescent at +y open past the tube's outside, a light path out of the beam enclosure (found by `fab/`). It
+  is now bored Ø88 about the tube's center with a Ø91 × Ø88 spigot in a Ø92 × 3.5 counterbore in the half-shells.
+  This also lifts the worst beam margin from 1.0 mm (the old spigot's foot) to 2.1;
+- the nozzle's and collector's cuts, made as one compound of overlapping tools, left faces inside the solid (found by
+  the CFD worker); they are now cut one at a time;
+- the bed swap left the new deflector pin and screen pack behind as fixed parts; they now lift with the block.
 
 **What FT-1T3 asks of the person running it:**
 
@@ -119,6 +134,9 @@ leads above.
   bench. The well block doesn't depend on this, so it can be cut now; a top-screwed substrate would need room the
   three 104 mm blanks don't leave on a 112 mm plate.
 - **Take the cover-slide holder off before lifting the T3 block out.** The Ø40 and Ø25 swaps don't need it.
+- **Lay the screen pack (MK-27e) into the nozzle's roof groove with the body upside down, then fit the PEEK base
+  plate,** which closes the pack's other groove. The pack must fill the channel's height: a 0.2 mm gap over it would
+  pass about a fifth of the flow (CFD).
 - **Home the X-LSM150B at either end:** both beds' arms now clear everything over the full travel.
 
 

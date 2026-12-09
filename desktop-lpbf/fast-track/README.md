@@ -29,11 +29,20 @@ in an Al alloy: the smallest result that shows a working LPBF machine.
 | [`day0/`](day0/README.md) | round 3: every request a person has to send on day 0 (LSO, EHS and the Fire Marshal, Physical Facilities, sellers and makers, BYU Purchasing), and FT-1's laser-hazard numbers for the LSO |
 | [`live-reads-2026-11-28.csv`](live-reads-2026-11-28.csv), [`…-notes.md`](live-reads-2026-11-28-notes.md) | round 3's reads through the lab Pi: SCANLAB's RTC4 package, PicoScope, the Pi HQ camera, the AE chain, Digi-Key, the cube's face opening, BYU's card rules and laser-safety pages |
 | [`fab/review-r3.md`](fab/review-r3.md) | round 3: a separate review of the fabrication programs and the shop-hour allowances |
+| [§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build), [`analysis/out/cfd/ft1t3.md`](analysis/out/cfd/ft1t3.md), [`analysis/out/fea/thermal_t3.md`](analysis/out/fea/thermal_t3.md), [`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md) | FT-1T3 (2026-12-09): three tensile bars a build on FT-1, with its gas CFD, thermal FE and optics checks |
 
 ## Short answer
 
-Updated in round 3 (2026-11-28). §0 lists what round 3 found, working through round 2's not-done list; §0a lists
-what round 2's detailed design changed.
+Updated in round 3 (2026-11-28) and for FT-1T3 (2026-12-09). §0 lists what round 3 found, working through round 2's
+not-done list; §0a lists what round 2's detailed design changed.
+
+- **FT-1T3 (2026-12-09): three sub-size E8 tensile bars a build on FT-1**
+  ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). FT-1's default bed is now a 112 × 51 mm plate in a
+  136 × 91 × 40 mm heated well block, on an X-LSM150B, under a Ø100 window. 86 L/min of argon crosses it from a
+  120 mm slot nozzle, which needs a screen pack and a deflector pin to make an even sheet (CFD). The Ø40 stays as a
+  hand swap, and a Ø25 sleeve takes 15 g loads. **FT-1 now costs $36,500–61,000** (nearest $500), and its **first
+  bars come at 4.6–12.0 weeks**, after its first coupons on the Ø40 at 4.2–11.0. FT-1V keeps the Ø40 bed: the
+  X-LSM150B doesn't fit the cube.
 
 - **PR 266's design can't reach 6 weeks.** Bought new, the IPG laser alone takes 12–15 weeks to arrive. With the laser,
   scan head and card bought used, fabrication sets the date: about 10–11.5 weeks to an assembled machine
@@ -49,20 +58,21 @@ what round 2's detailed design changed.
     hinged door is the lid with the laser window in it. Argon flows through it; there is no vacuum.
   - **Powder bed:** two stock Zaber stages (1–5 day lead time). The X-VSR20A lowers a Ø40 mm heated plate in a heated
     aluminium well. The **X-LSM100B** moves a small gravity-fed hopper with the blade, as Heriot-Watt's rig did; Zaber's
-    STEP showed round 1's X-LSQ075B is 285.9 mm long, too long for the deck.
+    STEP showed round 1's X-LSQ075B is 285.9 mm long, too long for the deck. Since FT-1T3, FT-1's default bed is the
+    112 × 51 mm three-bar plate, on the X-LSM150B.
   - **Custom parts:** 41 kinds of piece to FT-1 on CAD v2 (47 with FT-1V's), every machined one programmed in
-    FreeCAD CAM: **81–166 shop hours** with PR 266's allowances (round 2's set on the round-1 model: 59–122; round 1
+    FreeCAD CAM: **81–165 shop hours** with PR 266's allowances, and 44–90 more for FT-1T3's 22 pieces (round 2's set on the round-1 model: 59–122; round 1
     guessed 25–40) ([`fab/`](fab/)). A separate review found fixes the programs needed before they run; round 3 made them, and the review's own hours for FT-1 on v2 are 107–137 h with a machinist. No honing, no vacuum seals, no 4th axis.
-  - **Cost:** **$30.6k–49.8k** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
-    digitizer), **$25.4k–42.2k without it**, against $70.5k–154.1k for PR 266's BOM. Round 3's rise is the shop
-    time on v2's pieces.
-  - **Time:** first tracks at 3.2–9.0 weeks and **first coupons at 4.2–11.0 weeks** with the shop giving 5–8 hours
-    a working day. The shop, not the parts, sets the date, so how the stages are bought no longer matters. At 12 shop
+  - **Cost:** **$36,500–61,000** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
+    digitizer) and FT-1T3's bed, **$31,500–53,000 without the monitoring set** (nearest $500), against $70.5k–154.1k for PR 266's BOM.
+    Round 3, before FT-1T3, had $30.6k–49.8k; its rise was the shop time on v2's pieces.
+  - **Time:** first tracks at 3.2–9.0 weeks, **first coupons at 4.2–11.0 weeks** and FT-1T3's first bars at
+    4.6–12.0 weeks, with the shop giving 5–8 hours a working day. The shop, not the parts, sets the date, so how the stages are bought no longer matters. At 12 shop
     hours a day the coupons come at 3.6–7.1 weeks. **With two people programming and cutting full time for the first
     11 working days, every piece is ready when the build needs it: first coupons at 3.5 weeks at the expected hours,
     4.6 at the high ones** ([`fab/out/plan.md`](fab/out/plan.md)). One person gives 5.5 weeks.
 - **FT-0 is FT-1's first half:** the same optics, box and heated plate without the stages, spread by hand with a 48 mm
-  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $22.7k–39.7k** ($18.0k–33.3k
+  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $23,500–40,500** ($18,500–34,000
   without monitoring), and it is worth doing even if FT-1 follows, because it checks the used laser chain inside its
   return windows.
 - **What FT-1 gives up**, all of which can come back later:
@@ -71,8 +81,10 @@ what round 2's detailed design changed.
     the lid seated and the box at +5–10 mbar, leaks set a floor of a few ppm (0-D estimate). EOS M 290 work on Al
     uses a 1000 ppm threshold and small commercial machines purge to 1000–3000 ppm (PR 266 §2.3), and PR 266's own
     review found O₂ matters less than the powder's water ([`vacuum-and-purge.md`](../vacuum-and-purge.md)).
-    FT-1V, the same machine in a stock vacuum cube, keeps pump-purge for $11.4k–13.7k more and 0.7–1.8 weeks longer.
-  - One Ø40 mm plate instead of Ø25/50/75 modules; builds up to 15 mm.
+    FT-1V, the same machine in a stock vacuum cube (with the Ø40 bed), keeps pump-purge for $43,000–65,500, with
+    first coupons at 5.2–13.9 weeks.
+  - One 112 × 51 mm three-bar plate (FT-1T3), with the Ø40 and a Ø25 as hand swaps, instead of Ø25/50/75 modules;
+    11 mm bars, and builds up to 15 mm on the Ø40.
   - No VLM tray fit, no robot features, no recirculating gas loop (argon runs once through).
 - **What it keeps:** the physics PR 266 chose. A CW single-mode fibre laser at 1070 nm with a galvo and f-theta (76 µm
   spot), argon, a 200 °C plate, a few tens of grams of powder per build, hardwired interlocks and Python control (the
@@ -113,6 +125,198 @@ what round 2's detailed design changed.
 whose length at BYU is unknown (assumed 1–3 weeks). Red: milestones. The shop rows ("S1 parts made" ...) are
 `fab/`'s hours per state: the low hours at 8 shop hours a working day, early, and the full hours at 5, late. Every
 duration and its basis is in [`out/schedule.csv`](out/schedule.csv).*
+
+## FT-1T3 (2026-12-09): three tensile bars a build
+
+Sterling chose three sub-size ASTM E8 flat bars a build on both machines
+([PR 339](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/339)'s `tensile-bars.md`: §5.3 the decisions,
+§5.4 what the X-LSM150B changes in this BOM, §10 FT-1T3's layout, gas, heater, window, powder and cost). This round
+settles FT-1T3's plate and heated well block before the block is cut, draws them into FT-1, and re-runs the checks.
+FT-1's first coupons still come off the Ø40 bed; the T3 bed replaces it by hand after them. FT-0 and FT-1V keep the
+Ø40. The cube is 289.6 mm inside and the X-LSM150B is 290 mm long, so FT-1V keeps the X-LSM100B on its own 245 mm deck
+under the Ø50.8 window.
+
+![FT-1's three-bar bed, FT-1T3](img/cad-ft-1-bed-t3.png)
+
+| | FT-1T3 (FT-1's default bed) | Was (the Ø40, kept as a hand swap) |
+|---|---|---|
+| **Plate** | 112 × 51 × 6 mm 6061 substrate on a 112 × 51 × 24 mm heater plate, three 104 × 13 mm blanks 11 mm tall; two Ø4 dowels and four M3 screws from below | Ø39.8 × 6 mm disc, three M2 from the top |
+| **Well block** | 136 × 91 × 40 mm 6061, 112.2 × 51.2 mm R5 bore by wire EDM (outside); overflow slot past the plate's +x end over its own cup; 2 mm longer each end than first drawn, so the nozzle's and collector's screws have land | 80 × 80 × 40 mm, Ø40.00 bore |
+| **Heaters** | 4 × 50 W in the plate, 4 × 50 W in the block from both end faces; a 600 W 24 V supply (Mean Well HRP-600-24, H2b) | 2 + 4, LRS-350-24 |
+| **Rod** | stays on the Ø40's center (PR 339 §10.6), 8.5 mm in front of the plate's center | |
+| **Recoater** | Zaber X-LSM150B-E03 (152.4 mm; 140.5 mm used, parks at x −64 and 76.5) on a 306 × 245 mm deck on the box's four studs | X-LSM100B on a 245 mm deck |
+| **Hopper** | 30 × 57 mm, ~125 cm³ for the 164 g smallest load, 57 mm cord blade | ~30 cm³, 46 mm blade |
+| **Gas** | 120 × 4 mm slot nozzle: a plenum fed at its center, 30 Ø1.5 distributor holes, a Ø4 deflector pin in the plenum on the feed's axis, and three 100 mesh 304 screens across the slot channel (the CFD's fix, MK-27e/f); 125 × 6 mm collector with a baffle, a rear manifold and two end ports. Both are 6061 on 2 mm PEEK base plates (the insulating spacers the thermal FE asks for). ½ in. branches to a tee, ¾ in. main to a new bulkhead; the feed tube and the exhaust move with the nozzle and collector; **86 L/min** | 45 × 4 mm slot, one hose, ~27 L/min |
+| **Window** | Edmund #29-606, Ø100 × 5 mm fused silica, broadband NIR II, in a Ø120 ring held by M3 flat heads at r 55; a Ø120 cover-slide holder with a Ø92 opening for a Ø101.6 × 1.1 mm slide; beam tube Ø95 × Ø88; the head 1.4 mm lower (the thinner glass shifts focus 1.89 mm) | Ø50.8 × 9.53 mm V-coat, Ø44 holder |
+| **Camera** | 8 mm lens (MON1b): 160 × 120 mm field, 39.5 µm/px, 1.7° Scheimpflug wedge | 16 mm lens |
+| **Small loads** | a Ø25 sleeve in the Ø40 well, a Ø24.8 plate with one cartridge, and a 30 mm insert in the Ø40 hopper's outlet, for 15 g | |
+
+The CAD is in [`cad/`](cad/README.md#ft-1t3-2026-12-09-three-tensile-bars-a-build-on-ft-1) (made parts MK-24 to
+MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-ft-1-bed-d25.png) swaps.
+
+**The checks:**
+
+- **Gas** ([`analysis/out/cfd/ft1t3.md`](analysis/out/cfd/ft1t3.md), OpenFOAM with the nozzle's and collector's
+  manifolds in, on 0.21 / 0.72 / 1.38 M cells):
+  - **The nozzle as first drawn did not make an even sheet.** Its 30 distributor jets crossed the 13 mm channel
+    without merging, and the feed's jet drove a 10–14 m/s streak down the center. 3 mm above the bed only 35–47 % of
+    the blanks were at 2.5 m/s or more (PR 339's uniform slot: 99 %). The bed shear reached 0.9–1.4 Pa, against
+    about 0.118 Pa where 63 µm powder starts to lift, and 65–88 % of the fume was caught. Changing T3's keys alone
+    (a bigger plenum, 60 smaller holes) didn't fix it. In the mesh study only the slot exit's averaged CoV converged
+    (GCI 6 %): the local speeds moved with the streaks, but all three meshes gave the same answer.
+  - **The fix is drawn** (MK-27e, MK-27f):
+    - three 100 mesh 304 screens (0.114 mm wire) across the slot channel, 4 mm after the web: about 300 Pa at the
+      channel's 3 m/s by Armour and Cannon's correlation;
+    - a Ø4 dowel pin in the plenum on the feed's axis;
+    - the plenum is now the fab's 10 × 10 channel, fed at z 8.
+  - **With the fix, the coarse and medium meshes agree** (0.21 and 0.77 M cells):
+    - the slot exit's CoV falls to 7–13 %, with no center streak;
+    - 3 mm up, the plate averages 2.87–2.88 m/s (PR 339: 2.88), and 89–91 % of the blanks are at 2.5 m/s or more
+      (100 / 100 / 68–74 % from the nozzle's side);
+    - the shear peaks at 0.145–0.155 Pa, with 0.4–0.5 % of the plate over 0.118 Pa (PR 339: 0.138 Pa and 0.3 %);
+    - 84–90 % of the fume is caught and 0.1–0.2 % escapes (PR 339: 97 % and 0.3 %);
+    - the feed needs about 2.2 kPa at the fitting, 0.65 kPa more than as first drawn.
+
+    What remains: the far blank (68–74 % at 2.5 m/s or more). The screens' resistance comes from a correlation
+    (±20 %), and their damping of the jets' turbulence is set by hand. The screens must also fill the channel's 4 mm
+    height: a 0.2 mm gap over them would pass about a fifth of the flow.
+  - **The collector works as drawn:** the baffle holes draw within 7–9 % of each other, the two ports split 49/51,
+    and the box sits about 280 Pa over the port ends.
+
+- **Argon line at 86 L/min** (hand calculations, `fast_track.py` `gas_line()`, [`out/summary.md`](out/summary.md)):
+  - The CGA-580 flowmeter-regulators stop at 70 SCFH of argon, about 39 L/min in the box. FT-1 takes a regulator
+    (Harris 25GX, whose argon capacity isn't published: ask, or buy Victor's SR450D) and a Dwyer RMC-104 flowmeter
+    (184 SCFH at 86 L/min, ±3.7 L/min). The main solenoid goes between them, not after the meter.
+  - **The exhaust as first drawn held the box at +19.6 mbar while lasing,** too near the door's +22 mbar lift.
+    Thin-wall tube, a 1 in. bore outside and a HEPA housing with ¾ NPT ports give +14.9 mbar (+8.5 with a low-crack
+    check valve). The HEPA element's drop isn't published: measure it at 86 L/min before the first T3 build.
+  - A blocked exhaust takes the box from +10 to +22 mbar in 0.23 s, too fast for software: the relief has to be
+    passive and pass about 119 L/min under +20 mbar.
+  - A build takes about 15 std m³ of argon, 1.6 size-300 cylinders: two on a manifold (G2b), or a 180 L liquid
+    cylinder for about nine builds. $175–490 of argon a build.
+
+- **Heat** ([`analysis/out/fea/thermal_t3.md`](analysis/out/fea/thermal_t3.md), `ft_thermal.py --bed t3`, CalculiX-checked
+  FE of the T3 bed with its nozzle and collector and 86 L/min through them):
+  - **Held at 200 °C it takes 165 W** with the fan and the argon on (30 W in the plate, 135 W in the block), 117 W
+    idle, with the nozzle and collector bolted bare to the block's top: 92 W of the block's heat flows into them, and
+    the argon leaves at 97 °C. 3 mm insulating spacers under them cut that to 106 W, the block's spread from 16 to
+    7 K, and the exhaust to 62 °C, and bring the bed to temperature 3.7 min sooner. **As drawn, on 2 mm PEEK base
+    plates (re-run on 262e1da), it takes 108.5 W** (31.3 + 77.2 W) with the argon on and 86.4 W idle, the block
+    spans 6.2 K, the argon leaves at 63 °C, and the bed comes to temperature in 8.9 min (substrate) and 15.1 min
+    (block).
+  - The blanks' top face is uniform to 0.78 K; the plate's four cartridges are 6.6 times what it needs, and the
+    block's four set the warm-up: substrate at 199 °C in 9.6 min, block in 18.5 min (14.8 with the spacers).
+  - **The supply: a Mean Well HRP-600-24** (H2b). Eight cartridges draw 16.7 A at 24 V on warm-up, over the
+    LRS-350-24's 14.6 A. The 600 W supply runs them at 67 %, and the held load at 14–18 % (MK-27 as drawn).
+    Circuit B rises to 15.2 A of its 16 A continuous ([`control/power-budget.csv`](control/power-budget.csv)).
+  - **The dwell sets the build time.** A layer of the bars delivers 8.3 kJ (11 times a layer of the Ø40's coupons).
+    With no dwell the blanks run +18 K (A 0.3) to +50 K (A 0.6) over 200 °C. Holding the layers' mean within +10 K
+    takes 54–107 s layers: **5.5–10.9 h for the bars' 11 mm**, against 4.1 h with no dwell. Running the block 20 K
+    under the plate with the plate's heater off gives **4.1–6.2 h**. At A 0.6 one layer swings the blanks by 18 K,
+    so the band has to apply to the layers' mean, not the peak. With MK-27 as drawn these hold, but the cooler-block
+    option has less in hand: about 14 W of block heat at its +10 K row and about none at +20 K (estimated from the
+    laser sweep, not re-run).
+  - The X-LSM150B follows the box air: 39 °C with the fan, 71 °C without it, so the fan stays.
+  - The Ø25 sleeve's one cartridge carries 7.4 W held, and the Ø24.8 top is within 0.06 K.
+  - `ftctl`'s settings for the T3 bed are `Config().for_bed("t3")` (86 L/min, 4 + 4 heaters, the FE's heat
+    capacities and conductances).
+
+- **Optics** ([`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md)):
+  - The field fits: 26.5 / 17.5 mm to spare in the lens's flat field, 14 mm of galvo 1's angle.
+  - Nothing from the blanks gets back into the fiber's core.
+  - The window's NIR II coat (≤ 1 % a face) makes a 4 W ghost a face. Over about half of the blanks it focuses on
+    the lens's nose or collar at 12–40 kW/cm²: **look at the nose after the first full-power build.**
+  - **Use a V-coated cover slide.** An uncoated one costs 6.2 % of the power and makes a 13.5 W ghost a face.
+  - The window's thermal lens while scanning is 0.05–0.25 mm, a few percent of the Rayleigh length. A sooted slide
+    (1.0–2.0 mm) is still the larger risk.
+  - Two openings were too tight at the far end of the scan pivot's range. **The holder opened to Ø92 and moved 1.5 mm
+    toward the axis, and the beam tube moved 3 mm**: 2.8 and 1.5 mm to spare. With the window flange since bored
+    Ø88 about the tube (below), every opening has at least 2.1 mm.
+  - A build of 11 mm takes 4.06 h without a dwell, as PR 339 has. 169 of the 366 layers need more than one
+    4,000-command RTC4 list, so use the card's single 8,000-entry list (`control/`'s `rtc4.py` loads one list a
+    layer: not changed here).
+
+- **Interference and the assembly steps** ([`cad/out/checks.md`](cad/out/checks.md), `ft_checks.py`, on the final
+  CAD):
+  - 0 clashes and 0 beam hits in all eight runs: S1, S2, FT-0, FT-1 with each of its three beds, FT-1 with the
+    Thorlabs piston, and FT-1V.
+  - The X-LSM150B's hopper over its whole travel and the plate over its stroke touch nothing.
+  - The door swings free to 25°, and the beam tube's half-shells slide out sideways with no contact.
+  - Each plate-and-rod lifts 104 mm out of its bore clear. **The T3 block, with its nozzle and collector, comes out
+    only with the cover-slide holder off.**
+  - The worst beam margin over the blanks, counted to 2w at the far end of the pivot's range, is 2.1 mm, at the
+    window flange's lower face.
+  - The 306 mm deck leaves 48 mm to the box's walls along x, and the box holds 23.6 L of gas with FT-1T3's parts in.
+- **What the checks changed:**
+  - The first pass found four clashes (the deck over the studs' bases, the door's latch against a Ø140 window
+    ring, the tee against the collector's boss, the Ø25 sleeve's flange against the Ø40's cup). The sweep found one
+    more contact (the Ø40's arm against its leads at the X-LSM150B's travel end). All are fixed.
+  - The as-made pass took the fab's changes into the CAD, including the 306 mm deck and a 136 mm block.
+  - **The window flange left a 1 mm light path out of the beam enclosure,** past the tube at +y, and its spigot hung
+    over its bore. It is now bored Ø88 about the tube's center, with a Ø91 spigot in a counterbore in the
+    half-shells. This also lifts the worst beam margin from 1.0 to 2.1 mm.
+
+- **Fabrication** ([`fab/`](fab/README.md#ft-1t3-2026-12-09-the-t3-bed-the-ø100-window-stack-and-the-x-lsm150b)):
+  FT-1T3 adds 22 pieces, the T3 bed's 17 and the Ø25 set's 5 (76 in all). Every machined one is programmed in
+  FreeCAD CAM (138 mill setups and 428 operations in all, no errors) and voxel-checked. **FT-1T3's pieces take
+  44 / 90 / 139 shop hours** (low / expected / high), against PR 339's guess of 40–60. MK-27b/d are milled from
+  2 mm PEEK sheet. The screens are stacked with two 12 mesh spacers into a pack whose edges sit in grooves in the
+  nozzle's roof and base plate. The block's bore and overflow slot go out for wire EDM: about 4.7–7.8 h of wire
+  time, $350–1,250 and 6–16 working days (estimates, not quoted). The T3 pieces are made while FT-1 is commissioned
+  on the Ø40, so they don't move FT-1's first coupons.
+
+**Cost and schedule** ([`out/summary.md`](out/summary.md), rounded to the nearest $500):
+
+| | FT-0 | FT-1 | FT-1V |
+|---|---:|---:|---:|
+| **Total** | **$23,500–40,500** | **$36,500–61,000** | **$43,000–65,500** |
+| Without the monitoring group | $18,500–34,000 | $31,500–53,000 | $38,000–57,500 |
+| Round 3 (2026-11-28) | $22.7k–39.7k | $30.6k–49.8k | $42.1k–63.5k |
+
+- **FT-1T3's lines in FT-1 come to $10.4k–16.2k, some of them in place of the Ø40's:** the X-LSM150B, the Ø100 window,
+  15 cartridges, the 600 W heater control, the 86 L/min regulator and flowmeter, a second cylinder and manifold, the
+  ⅜–¾ in. gas line, the T3 stock, wire EDM, 44–90 shop hours and the 8 mm lens.
+- **Schedule:** FT-1's first coupons stay at 4.2–11.0 weeks, and **its first bars come at 4.6–12.0 weeks**
+  ([`out/summary.md`](out/summary.md)). On the progression's path (FT-0 first), they come at 3.7–9.8 and 4.1–11.6
+  weeks ([`cad/out/progression.md`](cad/out/progression.md)).
+- **Orders:** the two Zaber stages on one order come to $6,029, over the $3,500 card limit. FT-1's card orders come
+  to about $38,500 at the high prices, 3.8 times one card's monthly limit.
+
+**What FT-1T3 asks of the person running it:**
+
+- **Every build's bars come out with the plate-and-rod.** The substrate's screws are under the heater plate, so
+  unplug the pigtail at the rod-end block, loosen the clamp and lift the plate and rod 104 mm out of the bore, then
+  unscrew the substrate on the bench.
+- **Take the cover-slide holder off before lifting the T3 block out.** The Ø40 and Ø25 swaps don't need it.
+- Measure the HEPA element at 86 L/min, and set the passive relief, before the first T3 build.
+- Look at the lens's nose after the first full-power build (the window's ghosts).
+- **Put two full argon cylinders on the manifold before each build:** a build takes about 15 std m³, 1.6 size-300
+  cylinders.
+- **Choose the dwell before the build:** 5.5–10.9 h holding the layers' mean within +10 K with the block at the set
+  point, or 4.1–6.2 h with the block 20 K under the plate and the plate's heater off.
+- **Keep the box fan on:** the X-LSM150B runs at 39 °C with it and 71 °C without it, past its 0–50 °C rating.
+- **Seat the screen pack (MK-27e) fully** when the nozzle is assembled: a 0.2 mm gap over it would pass about a fifth
+  of the flow.
+- **Check the gas sheet over the plate at 86 L/min** with an anemometer before the first T3 build. The CFD sets the
+  screens' damping of the jets' turbulence by hand.
+
+**§7's decisions that this change touches** (listed, not answered):
+
+- **1, FT-0 then FT-1, or straight to FT-1V:** as drawn, only FT-1 builds the three bars. FT-1V's cube can't take
+  the X-LSM150B, so it keeps the Ø40 bed, the X-LSM100B and the Ø50.8 window.
+- **2, purge-only O₂:** FT-1T3 runs 86 L/min through a longer nozzle and a two-port collector, so the purge and
+  cross-flow numbers in §3.4 are the Ø40's. While lasing, the box's 23.6 L turns over every 16 s (every 52 s at the
+  Ø40's 27 L/min). A purge at 86 L/min would reach 100 ppm in about 4–10 min by §3.4's mixing model (18–45 min at
+  20 L/min). Whether a purge alone is enough is still for FT-0's O₂ log to answer.
+- **4, staffing the shop:** FT-1T3's pieces add 44–90 shop hours (139 at the high allowances), and the block's bore
+  goes out for wire EDM (6–16 working days, estimated, not quoted).
+- **6, monitoring from FT-0:** the T3 plate needs the 8 mm camera lens (MON1b, $164–250); the 16 mm one stays for the
+  Ø40.
+- **8, the Ø40 plate and 15 mm builds:** FT-1T3 makes the 112 × 51 mm plate FT-1's default, with 11 mm builds. The
+  Ø40 stays as a hand swap and a Ø25 sleeve is new.
+- **10, who sends the day-0 requests:** [`day0/`](day0/README.md) has new ones: a wire-EDM quote, the Harris
+  regulator's argon capacity, Zaber's X-LSM150B acceleration, Edmund's damage threshold for #29-606, and EHS on two
+  argon cylinders or a liquid one.
 
 ## 0. Round 3 (2026-11-28): the not-done list, worked through
 
@@ -270,7 +474,7 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   that a solid Ø3 mm FKM cord needs 4.0 kN to close, far beyond the clamps, while a closed-cell silicone sponge strip
   needs 0.54 kN and still seals at a +50 mbar fault ([`analysis/out/fea/struct.md`](analysis/out/fea/struct.md)). Holes:
   the window, two gas bulkheads, the O₂ sample line, IP68 cable glands, and the rod gland. Since FT-1T3 the deck is
-  298 × 245 mm and sits on the box's four panel studs, to carry the X-LSM150B; FT-1V's cube keeps a 245 mm deck
+  306 × 245 mm and sits on the box's four panel studs, to carry the X-LSM150B; FT-1V's cube keeps a 245 mm deck
   ([`cad/`](cad/README.md#ft-1t3-2026-12-09-three-tensile-bars-a-build-on-ft-1)).
 - **The beam path is enclosed from the fibre to the plate:** collimator, scan head, lens, a tube from the lens to the
   window ring, the window, the box. With the lid shut there is no open beam, so the machine is Class 1 by construction.
@@ -341,7 +545,7 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build), [`cad/`](cad/README.md#ft-1t3-2026-12-09-three-tensile-bars-a-build-on-ft-1)).
   The heated-well idea below is unchanged: a 112 × 51 × 6 mm 6061 substrate with three 104 × 13 mm bar blanks on a
   112 × 51 × 24 mm heater plate with four 50 W cartridges, riding in a 112.2 × 51.2 mm R5 bore (wire EDM) in a
-  132 × 91 × 40 mm 6061 block with four more. The rod stays on the Ø40's center, 8.5 mm in front of the plate's,
+  136 × 91 × 40 mm 6061 block with four more. The rod stays on the Ø40's center, 8.5 mm in front of the plate's,
   so the Ø40 still swaps in by hand with its own block, nozzle, collector and hopper, and a Ø25 sleeve in the Ø40
   well takes 15 g loads. Two dowels and four M3 screws hold the substrate from below, because the bars cover its
   top: **each build's bars come out with the plate and rod**, lifted 104 mm out of the bore (checked clear in the
@@ -359,7 +563,7 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   stop gas, not hold vacuum. 20 mm of travel gives 15 mm builds and room to lift the plate for removal.
 - **The recoater is a moving hopper with the blade on it,** on a Zaber X-LSM150B-E03 for FT-1T3 (152.4 mm, rated
   0–50 °C; $3,004, "Lead Time: 1-5 Days", read 2026-12-09; 290 mm long by Zaber's STEP, so it needs the box's
-  298 mm deck: the hopper parks at x −64 to dose and at 76.5 while lasing, 140.5 mm of the travel). FT-1V's cube
+  306 mm deck: the hopper parks at x −64 to dose and at 76.5 while lasing, 140.5 mm of the travel). FT-1V's cube
   (289.6 mm inside) can't take it, so FT-1V keeps the X-LSM100B-E03 (101.6 mm, 104 mm/s, 25 N; $2,871; 239.2 mm
   long, so it fits a 245 mm deck; round 1's X-LSQ075B measures 285.9 mm, [`cad/`](cad/)). Either sits inside the
   box under a stainless shield. This is Heriot-Watt's arrangement ([Bidare et al. 2017](https://doi.org/10.1016/j.addma.2017.06.007),
@@ -525,24 +729,29 @@ well block 20 K below the plate, or 2.1–4.2 h with the block at setpoint ([`co
 
 ### 3.8 Parts and cost
 
-From [`parts.csv`](parts.csv) (`python fast_track.py`):
+From [`parts.csv`](parts.csv) (`python fast_track.py`), each line rounded to the nearest $500 on its own (so the groups
+need not add up to the total; exact sums in [`out/costs.csv`](out/costs.csv)). Since FT-1T3 (2026-12-09), FT-1 carries
+the three-bar bed, the X-LSM150B, the Ø100 window, the 600 W heater supply and the 86 L/min gas line; FT-0 and FT-1V
+keep the Ø40.
 
-| Group | FT-0 | FT-1 | FT-1V |
+| Group | FT-0 | FT-1 (FT-1T3 bed) | FT-1V |
 |---|---:|---:|---:|
-| Laser and optics (used) | $4.8k–7.9k | $4.8k–7.9k | $4.8k–7.9k |
-| Scan control and computing | $1.2k–2.5k | $1.4k–2.8k | $1.4k–2.8k |
-| Motion | $0.0k–0.1k | $6.0k–6.1k | $6.0k–6.1k |
-| Enclosure or chamber | $1.3k–1.9k | $1.3k–1.9k | $11.6k–13.6k |
-| Heated plate | $0.6k–1.0k | $0.9k–1.4k | $0.9k–1.4k |
-| Gas and O₂ | $2.7k–4.3k | $2.7k–4.3k | $2.7k–4.1k |
-| Safety | $2.8k–3.6k | $2.8k–3.6k | $2.8k–3.6k |
-| Stock and shop time ($65/h) | $4.6k–9.2k | $5.6k–11.4k | $6.8k–13.6k |
-| Glovebox (if the lab has none free) | $0–2.7k | $0–2.7k | $0–2.7k |
-| Monitoring (camera, lights, photodiode, AE, digitizer) | $4.7k–6.4k | $5.2k–7.6k | $5.2k–7.6k |
-| **Total** | **$22.7k–39.7k** | **$30.6k–49.8k** | **$42.1k–63.5k** |
-| Total without monitoring | $18.0k–33.3k | $25.4k–42.2k | $36.9k–55.9k |
+| Laser and optics (used) | $5,500–8,500 | $5,500–8,500 | $5,000–8,000 |
+| Scan control and computing | $1,000–2,500 | $1,500–3,000 | $1,500–3,000 |
+| Motion | $0–0 | $6,000–6,000 | $6,000–6,000 |
+| Enclosure and chamber | $1,500–2,000 | $1,500–2,000 | $11,500–13,500 |
+| Heated plate | $500–1,000 | $1,500–2,000 | $1,000–1,500 |
+| Gas and O₂ | $2,500–4,500 | $3,500–6,500 | $2,500–4,000 |
+| Safety | $3,000–3,500 | $3,000–3,500 | $3,000–3,500 |
+| Stock and shop time ($65/h) | $4,500–9,000 | $9,500–19,000 | $7,500–15,500 |
+| Glovebox (if the lab has none free) | $0–2,500 | $0–2,500 | $0–2,500 |
+| Monitoring (camera, lights, photodiode, AE, digitizer) | $4,500–6,500 | $5,500–8,000 | $5,000–7,500 |
+| **Total** | **$23,500–40,500** | **$36,500–61,000** | **$43,000–65,500** |
+| Total without monitoring | $18,500–34,000 | $31,500–53,000 | $38,000–57,500 |
+| Round 3 (2026-11-28), before FT-1T3 | $22.7k–39.7k | $30.6k–49.8k | $42.1k–63.5k |
 
-- **Purchase orders.** FT-1 needs one only if both Zaber stages go on one order ($5,896). Buying the piston stage from
+- **Purchase orders.** FT-1 needs one only if both Zaber stages go on one order ($6,029 with the X-LSM150B; FT-1V's
+  X-LSM100B pair is $5,896). Buying the piston stage from
   Thorlabs instead (MTS50/M-Z8 + KDC101, $2,179.18, both "Available: Today") keeps the stage orders under $3,500. Its
   44 N vertical rating carries the rod only with one O-ring at about 10 % squeeze (structural FEA). FT-1V adds a PO to
   Ideal Vacuum (~$9.5k). **At the high end McMaster's lines now come to about $3.7k–4.0k** (stock, the four-post frame,
@@ -551,8 +760,8 @@ From [`parts.csv`](parts.csv) (`python fast_track.py`):
 - **BYU's purchasing-card rules** (public page, read in round 3): at most $3,500 a purchase, no split purchases, and
   $10k a month on a card ($20k on a department custodian's card). Two Zaber stages on two charges would be a split
   purchase, so they need a Workday requisition, or the piston stage comes from Thorlabs. `fast_track.py` totals what
-  is left for cards: FT-1's card orders come to about $29k at the high prices, 2.9 times one card's monthly limit, so
-  they go on two or three cards or over two months. Public pages don't mention eBay.
+  is left for cards: FT-1's card orders come to about $38,500 at the high prices, 3.8 times one card's monthly limit,
+  so they go on several cards or over two months. Public pages don't mention eBay.
 - **Prices** are in [`live-reads-2026-11-26.csv`](live-reads-2026-11-26.csv) and round 2's
   [`live-reads-2026-11-27.csv`](live-reads-2026-11-27.csv) (all 14 eBay listings read; the Edwards RV3 pump had sold), and
   round 3's [`live-reads-2026-11-28.csv`](live-reads-2026-11-28.csv) (PicoScope, the Pi HQ camera, the AE chain, the
@@ -576,7 +785,8 @@ to FT-1, made each fabrication-ready, programmed it in FreeCAD CAM and checked e
 11. the slot nozzle;
 12. the stage shield (bent sheet).
 
-**On CAD v2 that is 81–166 shop hours to FT-1** (FT-0: 66–133 h; FT-1V: 99–200 h; round 2's set on the round-1
+**On CAD v2 that is 81–165 shop hours to FT-1** (FT-0: 66–132 h; FT-1V: 114–228 h; FT-1T3's 22 pieces another
+44–90 h, 139 at the high allowances, with the well block's bore cut outside by wire EDM; round 2's set on the round-1
 model: 59–122 h to FT-1), with PR 266's allowances for CAM, setups and deburring on top of the programs' cycle times
 (the low end uses `robot-shop.md`'s smaller allowances). Round 3 ported the set to v2 with the g3 gantry: 47 pieces, 85
 setups, 261 FreeCAD operations ([`fab/`](fab/)). Round 1's 25–40
@@ -610,8 +820,8 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
   - send the LSO the layout and interlock list, and send EHS the powder plan;
   - check the room's power for the laser: it needs its own 208/240 V, 15 A two-pole circuit (rating label 200–240 V,
     10 A); if there is none, file the Physical Facilities request the same day;
-  - book the shop: 81–166 hours to FT-1 on CAD v2 ([`fab/`](fab/)), so two people for the first 11 working days if
-    the date matters;
+  - book the shop: 81–165 hours to FT-1 on CAD v2 ([`fab/`](fab/)), so two people for the first 11 working days if
+    the date matters, and 42–86 more for FT-1T3's pieces, made while FT-1 is commissioned on the Ø40;
   - for FT-1T3 (2026-12-09): the X-LSM150B in place of the X-LSM100B, Edmund #29-606 for the box's window, the
     regulator and flowmeter for 86 L/min (Harris 25GX or Victor SR450D, Dwyer RMC-104), a second argon cylinder and a
     manifold, and a wire-EDM quote for the T3 block's bore (the requests are in [`day0/`](day0/README.md)).
@@ -642,6 +852,9 @@ specimens or robot-ready operation. Each rung below can start as soon as the one
      residual stress and hot cracking. Reviews warn this matters most for crack-prone aluminium (Martucci et al. 2023,
      via Edison). Edison found no agreed minimum height for hot cracking. Heriot-Watt's bed reached a steady melted
      layer after about 10 layers, so the first ~10 layers are not representative.
+5. **Three sub-size E8 flat bars a build (FT-1T3),** once the Ø40's coupons are good: the T3 bed in by hand, the
+   86 L/min line commissioned and its gas sheet checked over the plate, then 11 mm bars
+   ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)).
 
 ## 4. What carries over to PR 266's machine
 
@@ -762,17 +975,20 @@ drawings, and took the other workers' findings:
   through the door that the CFD recommends are not drawn yet, nor the door's front clamps, the gantry's foot plates
   and second brace-end brackets, or a back brace for FT-1V.
 - **FT-1T3 (2026-12-09)** ([`cad/`](cad/README.md#ft-1t3-2026-12-09-three-tensile-bars-a-build-on-ft-1)): FT-1's
-  default bed is the 112 × 51 mm three-bar plate in a 132 × 91 × 40 mm well block, on an X-LSM150B (drawn from
-  Zaber's STEP, 290 mm) and a 298 mm deck on the box's studs, with the Ø100 window stack; the Ø40 (`bed="d40"`)
+  default bed is the 112 × 51 mm three-bar plate in a 136 × 91 × 40 mm well block, on an X-LSM150B (drawn from
+  Zaber's STEP, 290 mm) and a 306 mm deck on the box's studs, with the Ø100 window stack; the Ø40 (`bed="d40"`)
   and a new Ø25 sleeve (`bed="d25"`) swap in by hand. Every state and bed checks clean (0 clashes, 0 beam hits,
   recoater and piston sweeps without contact), and a new bed-swap check lifts each plate-and-rod and block out
   along its path: all clear, but the T3 block needs the cover-slide holder off first. The first pass found five
   clashes (studs under the deck, the latch against a Ø140 window ring, the tee against the collector's boss, the
-  Ø25 flange against the Ø40's cup, the Ø40's arm against its leads at the X-LSM150B's travel end), all fixed.
+  Ø25 flange against the Ø40's cup, the Ø40's arm against its leads at the X-LSM150B's travel end), all fixed. The
+  as-made pass took the fab's changes in. It drew the nozzle and collector in 6061 on 2 mm PEEK base plates with
+  the CFD's screen pack and deflector pin, and bored the window flange Ø88 about the tube's center: as first drawn,
+  it left a 1 mm light path out of the beam enclosure.
 
 **The progression's schedule** (`cad/out/progression.md`, on `fast_track.py`'s tasks and, since round 3, v2's shop
-hours): FT-0's first tracks at 2.4–6.9 weeks, FT-1's first coupons at 3.6–9.8 weeks, FT-1V's at 4.2–11.0 weeks if the
-cube is ordered on day 0 (5.9–13.3 if it waits for FT-0's O₂ log). Round 2 had 1.9–5.2, 3.1–8.1 and 3.7–9.3 weeks on
+hours): FT-0's first tracks at 2.5–6.9 weeks, FT-1's first coupons at 3.7–9.8 weeks and its first bars (FT-1T3) at
+4.1–11.6, FT-1V's coupons at 4.3–11.0 weeks if the cube is ordered on day 0 (6.3–14.4 if it waits for FT-0's O₂ log). Round 2 had 1.9–5.2, 3.1–8.1 and 3.7–9.3 weeks on
 the round-1 set's hours. How the stages are bought no longer moves FT-1, because the shop sets its date. Building FT-0
 first does not delay FT-1: its commissioning happens while the shop makes FT-1's parts.
 
