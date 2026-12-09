@@ -215,6 +215,9 @@ P["win_t3"] = dict(c=(0.0, -6.5), cs_c=(0.0, -4.5), tube_c=(0.0, -13.0),     # b
                    cs_id=88.0, cs_or=56.0, slide=(101.6, 1.1),   # holder Ø88 (needs Ø81-85 over the pivot's range);
                                                                  # Ø4 in. x 1.1 mm cover slide (est.)
                    tube_ir=44.0, tube_or=47.5, spigot=(43.5, 3.0))   # beam tube Ø88 bore; spigots Ø84 inside
+P["lead_x"] = -95.0      # box states: the well block's heater and TC leads run along x -95 to their M16 gland in
+                         # the back wall, outside the X-LSM150B carriage bracket's sweep (hx +/- 20 over its whole
+                         # travel, -70 to 82.5, so homing at either end clears them); the cube keeps x -85
 P["cam_xy_t3"] = (-95.0, -50.0)              # box camera port: out past the Ø120 window ring (22.5 mm clear)
 N_FS = 1.4496                                # fused silica at 1070 nm
 P["focus_shift_box"] = (P["win_t3"]["window"][1] + P["win_t3"]["slide"][1]) * (1 - 1 / N_FS)   # 1.89 mm (5 + 1.1 mm)
@@ -692,11 +695,12 @@ def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back
     yF, yB = cy + T3["blk_heaters"][0][1], cy + T3["blk_heaters"][2][1]
     xL, xR = cx - bw_ / 2 - 2.0, cx + bw_ / 2 + 2.0
     yfr = cy - bd_ / 2 - 6.0
-    wl = [polyline_pipe([(xR, yB, zh), (xR + 6, yB, zh), (xR + 6, yfr, zh), (-95.0, yfr, zh), (-95.0, 150.0, zbed - 10),
-                         (-95.0, y_back, z_back)], 3.0, smooth=False),
+    xl = P["lead_x"]
+    wl = [polyline_pipe([(xR, yB, zh), (xR + 6, yB, zh), (xR + 6, yfr, zh), (xl, yfr, zh), (xl, 150.0, zbed - 10),
+                         (xl, y_back, z_back)], 3.0, smooth=False),
           polyline_pipe([(xR, yF, zh), (xR + 6, yF, zh)], 2.0, smooth=False),
-          polyline_pipe([(xL, yF, zh), (-95.0, yF, zh)], 2.0, smooth=False),
-          polyline_pipe([(xL, yB, zh), (-95.0, yB, zh)], 2.0, smooth=False)]
+          polyline_pipe([(xL, yF, zh), (xl, yF, zh)], 2.0, smooth=False),
+          polyline_pipe([(xL, yB, zh), (xl, yB, zh)], 2.0, smooth=False)]
     add("Well-block heater and TC leads (T3)", comp(wl), C["cable"], "H3", "cassette")
     return notch_a
 
@@ -981,7 +985,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         ey, ez, er = P["exh_port"]
         body = body.cut(cyl(6.5, (x0 - t - 1, -60.0, 4.0), "x", t + 2))               # argon feed bulkhead, 3/8 in.
         body = body.cut(cyl(er, (x1 - 1, ey, ez), "x", t + 2))                          # exhaust bulkhead, 3/4 in.
-        for gx, gz in ((-120.0, L["deck_top"] + 20.0), (-85.0, -10.0)):
+        for gx, gz in ((-120.0, L["deck_top"] + 20.0), (P["lead_x"], -10.0)):
             body = body.cut(cyl(8.0, (gx, y1 - 1, gz), "y", t + 2))                      # M16 cable glands
         body = body.cut(cyl(3.2, (40.0, y1 - 1, 30.0), "y", t + 2))                      # air TC fitting
         for k, lg in lights.items():                                                     # light ports
@@ -1254,8 +1258,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                     box(xa + 2, xa + st2 - 2, -sw2 / 2 + 4, sw2 / 2 - 4, zbed + sh2 - 8, zbed + sh2))
                 add("FT-0 spreader bar, 48 mm, ground edge, parked (M4)", app, C["ss_dark"], "M4", "cassette")
             # well-block heater and TC leads: out along -x, over the stage's motor end, to the back wall / feedthrough
-            wl = polyline_pipe([(-bw_ / 2 - 2, 0, zb0 + bh_ / 2), (-85, 0, zb0 + bh_ / 2), (-85, 30, zbed - 10),
-                                (-85, 150, zbed - 10), (-85, y_back, z_back)], 3.0)
+            xl = P["lead_x"] if has_box else -85.0
+            wl = polyline_pipe([(-bw_ / 2 - 2, 0, zb0 + bh_ / 2), (xl, 0, zb0 + bh_ / 2), (xl, 30, zbed - 10),
+                                (xl, 150, zbed - 10), (xl, y_back, z_back)], 3.0)
             add("Well-block heater and TC leads", wl, C["cable"], "H3", "cassette")
         # rod: thin-wall tube from the socket down through the deck, floor and gland; leads run inside it to a potted plug
         rod_vis = L["rod_vis"]
@@ -1286,7 +1291,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             pig = polyline_pipe([(0, 0, rod_bot), (0, 0, rod_bot - 8), (0, -20, rod_bot - 12), (0, -38, rod_bot - 14)], 2.5)
             add("Lead pigtail, 4 heater + 2 TC wires", pig, C["cable"], "H3", "drive")
         if has_box:
-            gland = [cyl(11.0, (gx, y1 + t, gz), "y", 10) for gx, gz in ((-120.0, L["deck_top"] + 20.0), (-85.0, -10.0))]
+            gland = [cyl(11.0, (gx, y1 + t, gz), "y", 10)
+                     for gx, gz in ((-120.0, L["deck_top"] + 20.0), (P["lead_x"], -10.0))]
             add("IP68 cable glands M16 (2, back wall)", comp(gland), C["black"], "H3", "enclosure")
         if monitoring and mon("MON6") and has_box:
             add("Box-air thermocouple and fitting (MON6)", cyl(0.79, (40.0, y1 - 60, 30.0), "y", 60).fuse(

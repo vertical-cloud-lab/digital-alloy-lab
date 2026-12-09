@@ -539,6 +539,93 @@ def door_swing(state="FT-1", max_deg=90, step=1.0, camera=True):
                 last_free_deg=last, front_edge_rise_mm=round(VEN.SAG["door"][1] * math.sin(math.radians(last)), 1))
 
 
+
+# FT-1's hand swap of the bed (PR 339 §10.6: each block with its own nozzle and collector, swapped with its hopper; the
+# rod and gland stay at the Ø40's center). The plate-and-rod assembly is one piece: its leads are potted in the rod.
+PLATE_GROUP = ("Substrate", "Heater plate", "Fiberglass rope wiper", "Fibreglass rope wiper", "Plate heater",
+               "Dowel pins", "Substrate screws", "Plate thermocouple", "Piston rod", "Potted lead plug")
+BLOCK_GROUP = ("Well block", "Well-block heaters", "Well-block thermocouple", "Slot nozzle", "Exhaust collector",
+               "Ø25 sleeve")
+UNDONE = (("Slot nozzle", "Argon feed tube"), ("Exhaust collector", "Exhaust branches"),
+          ("Exhaust collector", "Exhaust hose"),                     # fittings undone before the block comes out
+          ("Well block", "Macor standoffs"), ("Ø25 sleeve", "Macor standoffs"),     # seated: apart after the first step
+          ("Well block", "Exhaust hose"))   # the Ø40's hose starts on the collector's back face, flush with the block's
+
+
+def _path_poses(legs, step=2.0):
+    """Straight legs [(axis, signed length), ...] walked in turn: (distance along the path, I, offset)."""
+    poses, off, s_ = [], np.zeros(3), 0.0
+    poses.append((0.0, np.eye(3), off.copy()))
+    for ax, length in legs:
+        v = np.zeros(3)
+        v["xyz".index(ax)] = math.copysign(1.0, length)
+        n = int(round(abs(length) / step))
+        for _ in range(n):
+            off = off + v * step
+            s_ += step
+            poses.append((s_, np.eye(3), off.copy()))
+    return poses
+
+
+def _swap_leg(parts, movers, legs, label, skip_names=(), step=2.0):
+    statics = [p for p in parts if p not in movers and not p.name.startswith(skip_names)]
+    skip = lambda m, st: any(m.name.startswith(a) and st.name.startswith(b) for a, b in UNDONE)  # noqa: E731
+    poses = _path_poses(legs, step)
+    rows, hits = fcl_sweep(statics, movers, poses, label, skip)
+    first = min(h["pose"] for h in hits) if hits else None
+    return dict(legs=[f"{ax} {ln:+.0f}" for ax, ln in legs], poses=len(poses), n_contacts=len(hits),
+                first_contact_at_mm=first, contacts=[h for h in hits if h["pose"] == first][:6] if hits else [],
+                nearest=[{k: v for k, v in r.items() if k != "sweep"} for r in rows[:5]])
+
+
+def bed_swap(beds=("t3", "d40", "d25"), step=2.0):
+    """FT-1's bed swapped by hand, each bed taken out in the order it would be (python-fcl, 2 mm steps; door open to
+    P['door_open_deg'], the beam tube's center section off, as for tube_removal and door_swing):
+    1. the plate-and-rod assembly at the top of its stroke, pigtail unplugged at the rod-end block and the clamp loose,
+       lifted straight up until the rod's end is 2 mm over the block top (the pigtail's wires follow it up through the
+       gland, as in the FT-1 -> FT-1V steps);
+    2. with the hopper set off its carriage (it swaps with the bed) and the feed tube and exhaust branches undone at the
+       nozzle and the collector: the block with its nozzle, collector, heaters and TC lifted 60 mm, moved forward
+       (-y) until its front is 10 mm off the box's front wall, then lifted until its underside clears the box's rim
+       by 5 mm. Its leads are unplugged at the wall and travel with it. The Ø25 sleeve is screwed under the Ø40 block,
+       so it comes out with that block. Putting a bed in is the same path backward."""
+    L = M.levels("FT-1")
+    out = {}
+    skip_plate = ("Lead pigtail", "Lead terminal block", "Rod-end block", "Rod clamp screw", "AE sensor",
+                  "X-VSR20A platform", "Bench top", "Surface thermocouples")
+    for bed in beds:
+        parts = M.build("FT-1", pz=P["pz_top"], lid_open=True, bed=bed)
+        plate = [p for p in parts if p.group == "piston" and p.name.startswith(PLATE_GROUP)]
+        rod = [p for p in plate if p.name.startswith("Piston rod")][0].shape.BoundingBox()
+        lift = math.ceil((0.0 - rod.zmin + 2.0) / step) * step
+        r_pl = _swap_leg(parts, plate, [("z", lift)], f"{bed} plate", skip_plate, step)
+        rest = [p for p in parts if p not in plate]
+        blk = [p for p in rest if p.name.startswith(BLOCK_GROUP) and p.group != "piston"]
+        rest = [p for p in rest if p.group != "recoater" or p.name.startswith(("Zaber", "X-LSM carriage"))]
+        bb = blk[0].shape.BoundingBox()
+        for p in blk[1:]:
+            bb = bb.add(p.shape.BoundingBox())
+        body = [p for p in rest if p.name.startswith("Saginaw") and p.name.endswith("(body)")][0]
+        y_in = body.shape.BoundingBox().ymin + VEN.SAG["t"]             # the front wall's inner face
+        y_open = y_in + VEN.SAG["lip"]                                  # the rim's lip: the opening's front edge
+        fwd = max(0.0, math.floor((bb.ymin - (y_open + 5.0)) / step) * step)
+        up1 = 60.0
+        up2 = math.ceil((L["rim"] + 5.0 - (bb.zmin + up1)) / step) * step
+        legs = [("z", up1)] + ([("y", -fwd)] if fwd > 0 else []) + [("z", up2)]
+        skip_b = ("Bench top", "Surface thermocouples", "Well-block heater and TC leads")
+        r_bk = _swap_leg(rest, blk, legs, f"{bed} block", skip_b, step)
+        r_bk2 = _swap_leg(rest, blk, legs, f"{bed} block, holder off", skip_b + ("Cover-slide holder", "Cover slide"),
+                          step)
+        out[bed] = dict(plate=dict(r_pl, movers=[p.name for p in plate], rod_end_below_block_top_mm=round(-rod.zmin, 1)),
+                        block=dict(r_bk, movers=[p.name for p in blk], block_bbox_mm=[round(v, 1) for v in (
+                            bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zmin, bb.zmax)], front_wall_inner_y=round(y_in, 1),
+                            opening_front_y=round(y_open, 1), forward_mm=fwd, rim_z=round(L["rim"], 1)),
+                        block_holder_off=r_bk2)
+        print(f"bed swap {bed}: plate {r_pl['n_contacts']} contacts over {lift:.0f} mm; block "
+              f"{r_bk['n_contacts']} contacts on {legs} (first at {r_bk['first_contact_at_mm']}); with the holder off "
+              f"{r_bk2['n_contacts']} (first at {r_bk2['first_contact_at_mm']})", flush=True)
+    return out
+
 # --------------------------------------------------------------------------------------------------
 # Sight lines (trimesh ray casting)
 # --------------------------------------------------------------------------------------------------
@@ -777,6 +864,13 @@ def main():
     OUT.mkdir(exist_ok=True)
     t0 = time.time()
     only = sys.argv[1:]
+    if only == ["bedswap"]:                     # add the bed swap to an existing full run's outputs
+        res = json.loads((OUT / "checks.json").read_text())
+        res["bed_swap"] = bed_swap()
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print(f"added the bed swap to out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
+        return
     res = dict(gantry=P["gantry"], states={})
     gas = {}
     runs = [(s, "zaber", None) for s in M.STATES] + [("FT-1", "thorlabs", None), ("FT-1", "zaber", "d40"),
@@ -826,6 +920,7 @@ def main():
     res["door"] = door_swing("FT-1")
     res["door_no_camera"] = door_swing("FT-1", camera=False)
     print("door swing", res["door"]["last_free_deg"], flush=True)
+    res["bed_swap"] = bed_swap()
     res["camera"] = {st: camera_numbers(st) for st in ("FT-0", "FT-1", "FT-1V")}
     res["travel"] = {"FT-1": travel_needed("FT-1"), "FT-1 (bed d40)": travel_needed("FT-1", "d40"),
                      "FT-1V": travel_needed("FT-1V")}
@@ -913,6 +1008,29 @@ def write_md(res):
                      for st, v in tr.items() for h in v if h.endswith("half-shell")])]
     md += ["**Taking the box off the frame (FT-1 -> FT-1V)**, numbers from the model (plate at the top of its stroke):", "",
            md_table([dict(check=k, value=v) for k, v in res["removal"].items()])]
+    if res.get("bed_swap"):
+        md += ["**FT-1's bed swapped by hand (T3, Ø40, Ø25)** (python-fcl, 2 mm steps, door open to "
+               f"{P['door_open_deg']:g} deg and the tube's center section off). Each bed comes out in this order; "
+               "putting one in is the same path backward. (1) The plate-and-rod assembly at the top of its stroke, "
+               "pigtail unplugged at the rod-end block and the clamp loose, lifted straight up until the rod's end is "
+               "2 mm over the block top. (2) The hopper set off its carriage (it swaps with the bed), the feed tube and "
+               "exhaust lines undone at the nozzle and collector, the block's leads unplugged at the wall; the block "
+               "with its nozzle, collector, heaters and TC lifted 60 mm, moved forward to 5 mm behind the rim's lip, "
+               "then lifted until its underside is 5 mm over the rim. The Ø25 sleeve is screwed under the Ø40 block "
+               "and comes out with it.", ""]
+        rows = []
+        for bed, v in res["bed_swap"].items():
+            for k, lab in (("plate", "plate and rod"), ("block", "block, holder on"),
+                           ("block_holder_off", "block, cover-slide holder off")):
+                x = v[k]
+                c = x["contacts"][0] if x["contacts"] else None
+                n = x["nearest"][0] if x["nearest"] else {}
+                rows.append(dict(bed=bed, step=lab, path=", ".join(x["legs"]), contacts=x["n_contacts"],
+                                 first_contact=(f"{c['mover']} / {c['part']} at {x['first_contact_at_mm']:g} mm"
+                                                if c else "none"),
+                                 nearest=(f"{n.get('mover', '')} / {n.get('part', '')}: {n.get('min_dist_mm', '')} mm"
+                                          if n else "")))
+        md += [md_table(rows)]
     md += ["## 4. Sight lines and the layer camera", "",
            "Rays from points on the plate (the Ø40: 133 points on Ø38; the T3 plate: 189 on the blanks' 104 x 45 mm "
            "outline) to the camera's lens front and to each light's port; a ray is blocked if it meets any part "

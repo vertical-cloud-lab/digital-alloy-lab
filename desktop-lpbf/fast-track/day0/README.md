@@ -92,7 +92,8 @@ These are from `../control/README.md` §2 and `io-list.csv`:
 | The RTC4's seller | Does the card come with its driver package and any `.ctb` files? | `../control/README.md` §6. SCANLAB's public RTC4 package (2023-11-02) already has the 64-bit DLL and the x64 driver |
 | SCANLAB | correXion for this head and lens, from a burned grid | study README §3.2 |
 | Ideal Vacuum (FT-1V only) | the drawing of P107540, the 12 in. cube frame, with its face opening | the deck needs ≥ 247 mm (`../cad/README.md`). The opening isn't published; the estimate is 250–260 mm (`../live-reads-2026-11-28-notes.md`) |
-| Zaber | the X-LSM100B's acceleration limit, which is not published | the recoat time (`../process/README.md`) |
+| Zaber | the acceleration limit of the X-LSM150B (FT-1T3's recoat stage) and of the X-LSM100B (FT-1V only), which isn't published | the recoat time (`../process/README.md`) |
+| Edmund Optics | the damage threshold of #29-606's broadband NIR II coating at 1070 nm, CW, and whether it comes with a test report | FT-1T3's Ø100 window (`../README.md`, FT-1T3) |
 | BYU Purchasing | Can eBay listings go on a purchasing card? No public page says. | the used laser chain is on eBay |
 
 **Card limits on BYU's public pages**, from `../live-reads-2026-11-28.csv` (read 2026-11-28):
