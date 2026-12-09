@@ -663,7 +663,17 @@ COMMON = {
     "LSO registration and SOP": ((5, 15), [], "estimate: BYU's laser-safety pages need a login; start on day 0"),
     "EHS review (Al powder)": ((5, 15), [], "estimate: dust hazard analysis scope, start on day 0"),
 }
-T3_SHOP_H = (40.0, 60.0)    # FT-1T3's pieces (PR 339 §4.1: 40-60 h for FT-1T's; FT-1T3's are the same set, a little larger)
+def _t3_shop_h():
+    """FT-1T3's 20 pieces alone (fab/out/hours.json by_state 'FT-1T3': low and expected hours), else PR 339 §4.1's
+    40-60 h guess."""
+    try:
+        h = json.load(open(HERE / "fab" / "out" / "hours.json"))["by_state"]["FT-1T3"]
+        return float(h["low"]), float(h["h"]), "fab/out/hours.json"
+    except Exception:
+        return 40.0, 60.0, "PR 339 §4.1, estimate"
+
+
+T3_SHOP_H = _t3_shop_h()
 T3_GAS_DAYS = (5, 10)        # the slowest part: the Dwyer RMC-104, "1 to 2 Weeks" (Global Test Supply, read 2026-12-09)
 T3_GAS_BASIS = ("parts.csv G1b-G3b: the Dwyer RMC-104's '1 to 2 Weeks' (Global Test Supply, 2026-12-09); the regulator, "
                 "fittings, second cylinder and manifold: estimate (stock items)")
@@ -675,11 +685,12 @@ BENCH = ((2, 4), ["used optics chain arrives", "RTC4 card + PC and software", "L
 def t3_tasks():
     return {
         "T3 pieces made": ((round(T3_SHOP_H[0] / SHOP_H_PER_DAY[0], 1), round(T3_SHOP_H[1] / SHOP_H_PER_DAY[1], 1)),
-                           ["FT-1 parts made"], f"parts.csv F2d: {T3_SHOP_H[0]:.0f}-{T3_SHOP_H[1]:.0f} shop h (PR 339 §4.1, "
-                           f"estimate) after FT-1's pieces, at {SHOP_H_PER_DAY[0]:g}-{SHOP_H_PER_DAY[1]:g} h a working day"),
+                           ["FT-1 parts made"], f"parts.csv F2d: {T3_SHOP_H[0]:.0f}-{T3_SHOP_H[1]:.0f} shop h ({T3_SHOP_H[2]}) "
+                           f"after FT-1's pieces, at {SHOP_H_PER_DAY[0]:g}-{SHOP_H_PER_DAY[1]:g} h a working day"),
         "T3 bore, wire EDM (outside)": ((6, 16), ["McMaster stock and hardware"],
                                         "estimate: the block's blank sawn and drilled for the wire (1 day), then a wire-EDM "
-                                        "shop's 1-3 weeks (not quoted; parts.csv F1e)"),
+                                        "shop's 1-3 weeks for the bore and the overflow slot (fab/README.md: 4.7-7.8 h of "
+                                        "wire; not quoted; parts.csv F1e)"),
         "argon for 86 L/min": (T3_GAS_DAYS, [], T3_GAS_BASIS),
         "T3 bed in, 86 L/min commissioning": ((1, 3), ["FIRST COUPONS", "T3 pieces made", "T3 bore, wire EDM (outside)",
                                                        "argon for 86 L/min"], "estimate: swap the bed, check the box's "
