@@ -83,6 +83,13 @@ SOURCES = {
              "Carriage 44 x 48.3, top 21.0 above the base: M3 grid (2.5) at 10 mm pitch, 4 x 4 at +-5/+-15, plus "
              "(+-10, 20); M4 at its centre. Base: M3 slots (3.6) at +-10 mm across, every 20 mm along. Datasheet "
              "(lead): 101.6 mm travel, 104 mm/s, 25 N continuous thrust, 250 N centred load, 4 N m pitch, 0.39 kg"),
+    "zaber_x_lsm150": dict(
+        vendor="Zaber", pn="X-LSM150B-E03 (body from the X-LSM150x-E03 STEP)", file="X-LSM150x-E03.step",
+        url="https://www.zaber.com/fs/series/X-LSM-E/7/docs/X-LSM150x-E03.step",
+        dims="measured on the STEP (2026-12-09, read from the runner): 290.0 long x 21.0 tall x 84.8 wide; the X-LSM100's "
+             "motor end, controller box, connectors and carriage to 0.01 mm, the channel 202.8 long (152.0 on the 100) and "
+             "the end cap 8.2; ten base slots at 20 mm. Datasheet drawing (X-LSM-E.pdf): A = travel + 138.0 = 290.4, B = "
+             "travel + 50.4 = 202.8. Zaber page (2026-12-09): $3,004, 'Lead Time: 1-5 Days', 152.4 mm travel"),
     "zaber_x_lsq": dict(
         vendor="Zaber", pn="X-LSQ075B-E01 / X-LSQ150B-E01 (rejected)", file="X-LSQ075B-E01.step",
         url="https://www.zaber.com/products/linear-stages/X-LSQ-E/documents",
@@ -199,6 +206,61 @@ def zaber_x_lsm100(pos=0.0, parts=False):
 def x_lsm100_extent():
     """Overall extents of the X-LSM100 in its local frame (x0, x1, y0, y1, z0, z1)."""
     return (LSM["conn_end"][0], LSM["cap"][1], -LSM["w"] / 2, LSM["conn_side"][0][2], 0.0, LSM["h"])
+
+
+# --------------------------------------------------------------------------------------------------
+# Zaber X-LSM150B-E03 (FT-1T3, 2026-12-09): the same body with a 50.8 mm longer channel (measured on X-LSM150x-E03.step)
+# --------------------------------------------------------------------------------------------------
+# Zaber's X-LSM150x-E03.step (read from the runner, 2026-12-09): 290.00 long (datasheet drawing: A = travel + 138.0 =
+# 290.4, B = travel + 50.4 = 202.8). The motor end, controller box, connectors and carriage are the X-LSM100's to 0.01 mm;
+# the channel is 4.0..206.8 (STEP z) against 4.0..156.0 and the end cap 206.8..215.0. The carriage sits at the motor end of
+# its travel in both files (its M4 hole at STEP z 28.0), so mid-travel is STEP z 28.0 + 76.2 = 104.2: local x = STEP z -
+# 104.2. Base slots: ten, at STEP z 20.3 + 20 k (the X-LSM100's eight at 9.5 + 20 k), measured on the channel's faces.
+_D150 = 104.2 - 78.8                                   # 25.4: every X-LSM100 feature at the motor end moves this far to -x
+LSM150 = dict(LSM, travel=152.4, ch=(4.0 - 104.2, 206.8 - 104.2), cap=(206.8 - 104.2, 215.0 - 104.2),
+              endplate=(LSM["endplate"][0] - _D150, LSM["endplate"][1] - _D150),
+              motor=(LSM["motor"][0] - _D150, LSM["motor"][1] - _D150),
+              box=(LSM["box"][0] - _D150, LSM["box"][1] - _D150, LSM["box"][2], LSM["box"][3]),
+              conn_end=(LSM["conn_end"][0] - _D150, LSM["conn_end"][1] - _D150) + LSM["conn_end"][2:],
+              conn_side=tuple((x - _D150, y0, y1) for (x, y0, y1) in LSM["conn_side"]),
+              base_slots=[(x, y) for x in [20.3 + 20 * k - 104.2 for k in range(10)] for y in (-10.0, 10.0)])
+LSM_MODELS = {"X-LSM100B-E03": LSM, "X-LSM150B-E03": LSM150}
+
+
+def zaber_x_lsm(model="X-LSM100B-E03", pos=0.0, parts=False):
+    """X-LSM100B-E03 or X-LSM150B-E03, as zaber_x_lsm100 (local frame: base on z = 0, carriage centre at x = pos, pos in
+    +-travel/2, motor and controller at -x)."""
+    D = LSM_MODELS[model]
+    w, h = D["w"], D["h"]
+    x0, x1 = D["ch"]
+    ch = _box(x0, x1, -w / 2, w / 2, 0.0, 16.77)
+    ch = ch.cut(_box(x0 + 2, x1 - 2, -17.9, 17.9, 3.0, 17.0))
+    for (x, y) in D["base_slots"]:
+        ch = ch.cut(_box(x - 1.8, x + 1.8 + 2.75, y - 1.8, y + 1.8, -1.0, 4.0))
+    cap = _box(D["cap"][0], D["cap"][1], -22.25, 22.25, 0.5, 20.5)
+    ep = _box(D["endplate"][0], D["endplate"][1], -22.2, 42.8, 0.5, 20.75)
+    mot = _box(D["motor"][0], D["motor"][1], -10.0, 10.0, 0.67, 20.67)
+    bx0, bx1, by0, by1 = D["box"]
+    cbox = _box(bx0, bx1, by0, by1, 0.5, 20.75)
+    ce = _box(*D["conn_end"])
+    cs = [_cyl(3.95, (x, y0, 12.2), (0, 1, 0), y1 - y0) for (x, y0, y1) in D["conn_side"]]
+    fixed = _fuse([ch, cap, ep, mot, cbox, ce] + cs)
+    cx0, cx1, cw, cz0 = D["car"]
+    car = _box(cx0, cx1, -cw, cw, cz0, h)
+    bx0_, bx1_, bw_, bz0_ = D["car_block"]
+    car = car.fuse(_box(bx0_, bx1_, -bw_, bw_, bz0_, cz0))
+    car = _holes(car, D["car_m3"], 1.25, cz0 - 0.1, 4.0)
+    car = car.cut(_cyl(1.65, (0, 0, cz0 - 1.0), (0, 0, 1), 5.0))
+    car = car.translate(V(pos, 0, 0))
+    if parts:
+        return fixed, car
+    return _fuse([fixed, car])
+
+
+def x_lsm_extent(model="X-LSM100B-E03"):
+    """Overall extents of an X-LSM in its local frame (x0, x1, y0, y1, z0, z1)."""
+    D = LSM_MODELS[model]
+    return (D["conn_end"][0], D["cap"][1], -D["w"] / 2, D["conn_side"][0][2], 0.0, D["h"])
 
 
 # --------------------------------------------------------------------------------------------------
@@ -428,6 +490,7 @@ BUILDERS = {
     # key: (builder at the vendor file's pose, vendor STEP file, or the drawing's extents where there is no STEP)
     "zaber_x_vsr20a": (lambda: zaber_x_vsr20a(0.0), "X-VSR20A-E01.step"),
     "zaber_x_lsm100": (lambda: zaber_x_lsm100(-50.8), "X-LSM100A-E03.step"),
+    "zaber_x_lsm150": (lambda: zaber_x_lsm("X-LSM150B-E03", -76.2), "X-LSM150x-E03.step"),
     "zaber_x_lsq075b": (lambda: zaber_x_lsq("X-LSQ075B-E01"), "X-LSQ075B-E01.step"),
     "zaber_x_lsq150b": (lambda: zaber_x_lsq("X-LSQ150B-E01"), "X-LSQ150B-E01.step"),
     "thorlabs_mts50_z8": (lambda: thorlabs_mts50_z8(0.0), "MTS50_M-Z8-Step.step"),

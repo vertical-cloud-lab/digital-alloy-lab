@@ -90,6 +90,24 @@
   "dext_max_mm": 0.0
  },
  {
+  "key": "zaber_x_lsm150",
+  "file": "X-LSM150x-E03.step",
+  "ours_mm3": 171228.9,
+  "ours_ext": [
+   21.0,
+   84.81,
+   290.0
+  ],
+  "vendor_mm3": 164667.4,
+  "vendor_ext": [
+   21.0,
+   84.81,
+   290.0
+  ],
+  "dvol_pct": 4.0,
+  "dext_max_mm": 0.0
+ },
+ {
   "key": "zaber_x_lsq075b",
   "file": "X-LSQ075B-E01.step",
   "ours_mm3": 800808.8,
