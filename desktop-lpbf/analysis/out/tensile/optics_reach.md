@@ -55,7 +55,7 @@ Reach of each opening as drawn (largest field radius passed, mm):
 
 ## Options A and B: the beam's footprint at each opening (mm)
 
-x × y extent of the beam over the bar blanks, < 0.1 % clipped, the largest over k 0.33–0.62, and the round opening that would pass it (centred on the lens axis).
+x × y extent of the beam over the bar blanks, < 0.1 % clipped, the largest over k 0.33–0.62, and the round opening that would pass it (centered on the lens axis).
 
 | Opening | Drawn Ø | B: two 104 x 13 blanks on 112 x 34: x × y; round Ø | A: three 104 x 13 blanks on Ø120: x × y; round Ø |
 |---|---|---|---|
@@ -71,13 +71,13 @@ x × y extent of the beam over the bar blanks, < 0.1 % clipped, the largest over
 
 f = 254.4 mm (LINOS F-Theta-Ronar, flat field ±78.5 mm), hurrySCAN 25 (galvo 1 on x ±0.26 rad, galvo 2 on y ±0.40 rad), 5 mm beam. PR 294's model: the chief ray from an exit pupil on the lens axis f/k above the focus, k 0.58–0.86, the beam counted to 2w. Checked against PR 294 at the Ø40 plate's edge: the cover-slide holder 3.3 mm to spare here, 2.8 mm in its CAD distance; the window's clear aperture 5.2 mm here, 5.4 mm in its analytic check.
 
-| Case | Scan x / y (rad) | Farthest / nearest point from the lens axis (mm) | Cover-slide holder Ø44: margin (mm); Ø needed if centred on the beam | Window CA Ø45.72: margin; Ø needed | Beam tube Ø54: margin; Ø needed | Beam footprint at the window, x × y (mm) |
+| Case | Scan x / y (rad) | Farthest / nearest point from the lens axis (mm) | Cover-slide holder Ø44: margin (mm); Ø needed if centered on the beam | Window CA Ø45.72: margin; Ø needed | Beam tube Ø54: margin; Ø needed | Beam footprint at the window, x × y (mm) |
 |---|---|---|---|---|---|---|
 | FT-1 today: Ø40 plate | 0.079 / 0.197 | 50 / 10 | +3.3; 33 | +5.2; 33 | +6.5; 38 | 32 × 33 |
 | FT-1 today: Ø30 build area | 0.059 / 0.177 | 45 / 15 | +6.8; 26 | +7.5; 26 | +8.9; 33 | 26 × 26 |
 | FT-1 B: two 104 x 13 blanks on a 112 x 34 plate (axis 30 mm in front) | 0.204 / 0.173 | 68 / 16 | -19.0; 81 | -15.5; 76 | -10.5; 73 | 74 × 25 |
 | FT-1 B: the whole 112 x 34 plate (axis 30 mm in front) | 0.220 / 0.185 | 73 / 13 | -22.4; 87 | -18.6; 83 | -13.4; 78 | 79 × 29 |
-| FT-1 A: two 104 x 13 blanks at y +/-21.5 on a Ø125 plate (axis on the centre) | 0.204 / 0.110 | 59 / 15 | -22.1; 88 | -18.7; 83 | -11.9; 78 | 74 × 43 |
-| FT-1 A: the whole Ø125 plate (axis on the centre) | 0.246 / 0.246 | 63 / 62 | -24.5; 93 | -21.0; 88 | -14.0; 82 | 88 × 88 |
+| FT-1 A: two 104 x 13 blanks at y +/-21.5 on a Ø125 plate (axis on the center) | 0.204 / 0.110 | 59 / 15 | -22.1; 88 | -18.7; 83 | -11.9; 78 | 74 × 43 |
+| FT-1 A: the whole Ø125 plate (axis on the center) | 0.246 / 0.246 | 63 / 62 | -24.5; 93 | -21.0; 88 | -14.0; 82 | 88 × 88 |
 
-Negative margin: the drawn opening clips the beam. For the Ø125 plate the lens axis is on the plate centre, so the nearest point is 0 mm; the bars are kept 15 mm or more off it (PR 294's back-reflection rule).
+Negative margin: the drawn opening clips the beam. For the Ø125 plate the lens axis is on the plate center, so the nearest point is 0 mm; the bars are kept 15 mm or more off it (PR 294's back-reflection rule).

@@ -42,7 +42,7 @@ Speed 3 mm up along the flow (from the slot's exit, to y = 0, to the plate's dow
 **What the runs show.**
 - **The same jet.** At the same flow per mm of slot, FT-1 B's jet over the long plate matches FT-1's over the Ø40.
   - On both, 2.5 m/s at 3 mm is reached only on the upstream half of the plate.
-  - FT-1's Ø30 mean is 2.50 m/s because the Ø30 is centred where the speed crosses 2.5.
+  - FT-1's Ø30 mean is 2.50 m/s because the Ø30 is centered where the speed crosses 2.5.
 - **The weak downstream corners come from the collector.** A single central port draws mostly in the middle. When the
   port is as wide as the collector (run 4), the speed is even along x, fume capture rises to 94 % with nothing escaping,
   and about 85 Pa of pressure drop goes. So FT-1 B needs a collector that draws evenly along its width: a manifold,

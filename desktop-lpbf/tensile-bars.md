@@ -310,7 +310,7 @@ NASA-STD-6030 together ask a report to carry:
 |---|---|---|
 | Largest plate | L75, Ø75.8 in a Ø76.2 honed bore ([`modules.md`](modules.md) §2) | Ø40 (Ø39.8 in a Ø40.00 bore); the build area is Ø30 |
 | Stroke | 40 mm ([`cad/module_params.py`](cad/module_params.py) `BUILD_STROKE`) | 15 mm (X-VSR20A, 20 mm travel) |
-| Scan reach | ±56 mm (basiCube 20, ±0.35 rad at f = 160); the FTH160-1064's field is 110.6 mm square | about the lens axis, which sits 30 mm in front of the plate centre: x ±66 mm (galvo 1, ±0.26 rad at f = 254.4), y ±78.5 mm (the LINOS's flat field) |
+| Scan reach | ±56 mm (basiCube 20, ±0.35 rad at f = 160); the FTH160-1064's field is 110.6 mm square | about the lens axis, which sits 30 mm in front of the plate center: x ±66 mm (galvo 1, ±0.26 rad at f = 254.4), y ±78.5 mm (the LINOS's flat field) |
 | What actually stops a 100 mm bar | the plate, then the lid stack: the Ø36 field stop, the Ø42.5 cover slide and the Ø42 window flange bore pass r 22–34 mm, depending on k ([`optics_reach.md`](analysis/out/tensile/optics_reach.md); optics.md §9.3) | the plate; then the Ø44 cover-slide holder, the Ø45.72 window and the Ø54 beam tube, sized for the Ø40 plate with 3–7 mm to spare |
 | Recoat | dose line at x −90, park −106, overflow x 90–110; a 104 mm blade; reservoirs S, M and L with 45, 70 and 95 mm slots | a 20 × 46 mm hopper-blade on an X-LSM100B (101.6 mm travel), parked at x −31 and +36 |
 | Gas | 120 × 8 mm inlet slot, 200 L/min plus 40 L/min through the upper slot | 45 × 4 mm slot nozzle, 27 L/min |
@@ -502,7 +502,7 @@ apart, 3 mm from the edges.
   - **Module:** the honed bore is 70 mm longer (a 12 in. blank), and ROD_L goes from 91 to 161 mm.
   - **Z travel:** 53 → 120 mm, more than the KR2602A-0110's 110 mm, so a longer KR26 is needed.
 - **Oxygen and pump-down.**
-  - **Gas volume:** a few tenths of a litre more inside the module.
+  - **Gas volume:** a few tenths of a liter more inside the module.
   - **Moisture:** 1.2 kg of powder in the chamber carries eight times the water of
     [`vacuum-and-purge.md`](vacuum-and-purge.md)'s 150 g case, so drying the powder matters more.
 - **Powder and time.** Six bars: 1,165 g and about 11 h, most of it recoating 3,567 layers.
@@ -568,7 +568,7 @@ FT-1 is a purge box, read here from PR 294's head (`claude/desktop-lpbf-fast-tra
   O-ring gland in the box's floor.
 - **Recoat:** a 20 × 46 mm hopper-blade on an X-LSM100B.
 - **Gas:** a 45 × 4 mm slot nozzle at 27 L/min.
-- **Optics:** an f = 254.4 mm LINOS lens on a hurrySCAN 25, its axis 30 mm in front of the plate centre so that a flat
+- **Optics:** an f = 254.4 mm LINOS lens on a hurrySCAN 25, its axis 30 mm in front of the plate center so that a flat
   plate's specular return misses the fiber.
 
 The same three options:
@@ -585,9 +585,9 @@ The same three options:
   - **Spot:** 76 µm, unchanged, with FT-1's lens axis and scan offset of −30 mm.
   - **Back-reflection:** the bars stay 16 mm or more from the lens axis, which keeps PR 294's rule.
 - **Window stack: everything in the beam grows** (§7.2):
-  - the Ø2 in. window becomes a Ø4 in. one, or a rectangle about 85 × 35 mm, still centred at y −11;
+  - the Ø2 in. window becomes a Ø4 in. one, or a rectangle about 85 × 35 mm, still centered at y −11;
   - the Ø44 cover-slide holder becomes about Ø81, or 85 × 30 mm;
-  - the beam tube's Ø54 centre section becomes about Ø75–80;
+  - the beam tube's Ø54 center section becomes about Ø75–80;
   - the door's window bore, the window ring and flange, and the inner clamp ring grow to match.
 - **The well and the plate.**
   - **The well block:** a new 6061 block about 132 × 80 × 40 mm, as the CFD draws it (the deck is 245 mm). Its bore is
@@ -647,10 +647,10 @@ The same three options:
 
 ### 4.2 Option A: a Ø125 plate
 
-- **The lens axis has to move onto the plate.** With the axis left 30 mm in front of the plate centre, a Ø125 plate's far
+- **The lens axis has to move onto the plate.** With the axis left 30 mm in front of the plate center, a Ø125 plate's far
   edge would be 92 mm out, past the LINOS's 78.5 mm.
 
-  With the axis on the plate centre, two blanks at y ±21.5 mm keep PR 294's 15 mm off it, and need 0.204 / 0.110 rad.
+  With the axis on the plate center, two blanks at y ±21.5 mm keep PR 294's 15 mm off it, and need 0.204 / 0.110 rad.
   But most of the plate is then back inside the zone that sent up to 342 W back to the fiber on the Ø40 study, so every
   layer depends on the plate never being scanned bare there.
 - **Everything else grows:**
@@ -679,7 +679,7 @@ The same three options:
 | Sub-size flat bars a build | 0 | 2, flat | 2, flat | 4, upright |
 | Powder dosed a build | – | 326 g | 101 g | 324 g |
 | Build time (no dwell) | – | 3.0 h | 3.0 h | 11.4 h |
-| Lens axis | 30 mm in front | on the plate centre | 30 mm in front | 30 mm in front |
+| Lens axis | 30 mm in front | on the plate center | 30 mm in front | 30 mm in front |
 | Window stack | Ø44–54 | Ø82–93 | Ø73–81 | as today |
 | Recoat stage | X-LSM100B | X-LSM200B | X-LSM150B | X-LSM100B |
 | **Cost** | | **$11,000–17,000** | **$7,500–10,500** | **$6,500–11,500** |
@@ -775,7 +775,7 @@ The same three options:
 - **B needs nothing.**
   - **Speed:** the jet out of today's 120 mm slot is about 120 mm wide when it reaches the plate, and the blanks end at
     x ±52.
-  - **Along the flow:** at x = 50 the speed falls from 2.95 m/s upstream to 2.69 m/s downstream; on the centre line,
+  - **Along the flow:** at x = 50 the speed falls from 2.95 m/s upstream to 2.69 m/s downstream; on the center line,
     from 3.22 to 3.04 m/s.
   - **Shear:** bed shear is the same as over today's L75. Its 0.09 Pa maximum is inside the 63 µm pick-up band, as for
     the L75 ([`gas-flow.md`](gas-flow.md) §3.4).
@@ -872,7 +872,7 @@ CadQuery isn't needed.
 | Today: Ø30 build area | 0.059 / 0.177 | 45 / 15 | +6.8; 26 | +7.5; 26 | +8.9; 33 | 26 × 26 |
 | **B: two blanks on 112 × 34** | **0.204 / 0.173** | **68 / 16** | **−19.0; 81** | **−15.5; 76** | **−10.5; 73** | **74 × 25** |
 | B: the whole 112 × 34 plate | 0.220 / 0.185 | 73 / 13 | −22.4; 87 | −18.6; 83 | −13.4; 78 | 79 × 29 |
-| A: two blanks at y ±21.5 on Ø125, axis on the centre | 0.204 / 0.110 | 59 / 15 | −22.1; 88 | −18.7; 83 | −11.9; 78 | 74 × 43 |
+| A: two blanks at y ±21.5 on Ø125, axis on the center | 0.204 / 0.110 | 59 / 15 | −22.1; 88 | −18.7; 83 | −11.9; 78 | 74 × 43 |
 | A: the whole Ø125 plate | 0.246 / 0.246 | 63 / 0 | −24.5; 93 | −21.0; 88 | −14.0; 82 | 88 × 88 |
 
 (The galvo limits are ±0.26 rad on x and ±0.40 rad on y; the LINOS is flat-field corrected over ±78.5 mm. The beam
@@ -886,7 +886,7 @@ tube's heights, z 175–285, are my estimate.)
   - **Bare plate:** the plate's front strip, like today's, must not be scanned bare at full power.
 - **The window stack doesn't pass it.** Over the two blanks the beam's footprint is 74 × 25 mm at the window and
   78 × 25 mm at the cover-slide holder. The stack would need:
-  - **window:** a Ø4 in. window, or a rectangular one about 85 × 35 mm, centred where today's is (y −11); its own centre
+  - **window:** a Ø4 in. window, or a rectangular one about 85 × 35 mm, centered where today's is (y −11); its own center
     moves only from y −9 to −16 across k 0.58–0.86;
   - **cover-slide holder:** about Ø81, or 85 × 30 mm;
   - **beam tube:** about Ø73–78, against today's Ø54.

@@ -72,7 +72,7 @@ def speed_stats(cs, pts):
 def along_flow(cs, x0, half_y, z=3.0):
     ys = np.linspace(half_y, -half_y, 3)
     u = cs.U(np.column_stack([np.full(3, x0), ys, np.full(3, z)]))
-    return dict(upstream=float(np.hypot(*u[0, :2])), centre=float(np.hypot(*u[1, :2])), downstream=float(np.hypot(*u[2, :2])))
+    return dict(upstream=float(np.hypot(*u[0, :2])), center=float(np.hypot(*u[1, :2])), downstream=float(np.hypot(*u[2, :2])))
 
 
 def floor_shear(cs, inside):

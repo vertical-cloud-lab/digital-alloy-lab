@@ -81,7 +81,7 @@ PLATES = {
     "FT-1: Ø40 today": dict(machine="ft1", shape="round", d=40.0, stroke=15.0, scan=FT1_SCAN, lid_r=(None, None),
                             note="as designed in PR 294 (its build area is Ø30)"),
     "FT-1 A: Ø125 round plate": dict(machine="ft1", shape="round", d=125.0, stroke=15.0, scan=dict(FT1_SCAN, axis=(0.0, 0.0)),
-                                     lid_r=(None, None), note="lens axis on the plate centre; bars kept 15 mm off it"),
+                                     lid_r=(None, None), note="lens axis on the plate center; bars kept 15 mm off it"),
     "FT-1 B: 112 x 34 rectangular plate": dict(machine="ft1", shape="rect", w=112.0, h=34.0, stroke=15.0, scan=FT1_SCAN,
                                                lid_r=(None, None), note="new well block and plate on the same X-VSR20A"),
     "FT-1 C: Ø40, 110 mm stroke": dict(machine="ft1", shape="round", d=40.0, stroke=110.0, scan=FT1_SCAN, lid_r=(None, None),
@@ -133,7 +133,7 @@ def fits(p, rects, margin=MARGIN):
 
 
 def layout_flat(p, fx, fy, gap=GAP):
-    """As many blanks (fx along x, fy along y) as fit in one column, centred; with the lens axis on the plate (FT-1 A), a
+    """As many blanks (fx along x, fy along y) as fit in one column, centered; with the lens axis on the plate (FT-1 A), a
     column on each side of the keep-off band."""
     best = []
     for n in range(1, 12):
@@ -155,7 +155,7 @@ def layout_flat(p, fx, fy, gap=GAP):
 
 
 def layout_grid(p, fx, fy, gap=GAP):
-    """Upright blanks on a centred grid."""
+    """Upright blanks on a centered grid."""
     best = []
     for nx in range(1, 12):
         for ny in range(1, 12):

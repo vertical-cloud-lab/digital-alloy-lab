@@ -14,17 +14,17 @@ Written by `analysis/tensile/cfd_post.py` from the cases of `analysis/tensile/cf
 {
  "along_flow_x0_rect": {
   "upstream": 3.2202731951050305,
-  "centre": 3.1361857433812688,
+  "center": 3.1361857433812688,
   "downstream": 3.0404124859131634
  },
  "along_flow_x50_rect": {
   "upstream": 2.9465113738465005,
-  "centre": 2.830201764672515,
+  "center": 2.830201764672515,
   "downstream": 2.693500178906082
  },
  "along_flow_x0_d75": {
   "upstream": 3.3093816662701214,
-  "centre": 3.1361857433812688,
+  "center": 3.1361857433812688,
   "downstream": 2.9263362637258497
  },
  "upstream_strip": {
@@ -58,17 +58,17 @@ Written by `analysis/tensile/cfd_post.py` from the cases of `analysis/tensile/cf
 {
  "along_flow_x0_rect": {
   "upstream": 3.337330123790281,
-  "centre": 3.2261034834905566,
+  "center": 3.2261034834905566,
   "downstream": 3.1254313205565345
  },
  "along_flow_x50_rect": {
   "upstream": 2.7172966781367958,
-  "centre": 2.625085472955668,
+  "center": 2.625085472955668,
   "downstream": 2.5357206688204026
  },
  "along_flow_x0_d75": {
   "upstream": 3.444430057294666,
-  "centre": 3.2261034834905566,
+  "center": 3.2261034834905566,
   "downstream": 3.0447943809925584
  },
  "upstream_strip": {
@@ -103,12 +103,12 @@ Written by `analysis/tensile/cfd_post.py` from the cases of `analysis/tensile/cf
 {
  "along_flow_x0_d120": {
   "upstream": 3.5032617579096104,
-  "centre": 3.190297587588151,
+  "center": 3.190297587588151,
   "downstream": 2.8123384479287536
  },
  "along_flow_x50_bars": {
   "upstream": 2.5470927243774253,
-  "centre": 2.4053065009453025,
+  "center": 2.4053065009453025,
   "downstream": 2.2373224613087013
  },
  "upstream_strip": {

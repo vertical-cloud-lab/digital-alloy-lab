@@ -76,8 +76,8 @@ def full_panel(ax):
 
 def ft1_panel(ax):
     m = O.FT1
-    pts, axis, centre = O.FT1_CASES["FT-1 B: two 104 x 13 blanks on a 112 x 34 plate (axis 30 mm in front)"]
-    res = O.ft1_apertures(pts, axis, centre)
+    pts, axis, center = O.FT1_CASES["FT-1 B: two 104 x 13 blanks on a 112 x 34 plate (axis 30 mm in front)"]
+    res = O.ft1_apertures(pts, axis, center)
     ax.add_patch(Rectangle((-75, -40), 19, 40, fc=LIGHT, ec=STEEL, lw=0.6))
     ax.add_patch(Rectangle((56, -40), 19, 40, fc=LIGHT, ec=STEEL, lw=0.6))
     ax.add_patch(Rectangle((-56, -21), 112, 10, fc=LIGHT, ec=STEEL, lw=0.6))
