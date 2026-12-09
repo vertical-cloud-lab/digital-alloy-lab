@@ -43,7 +43,7 @@ figures do not move, since none of them took the PRC unit.
 | 15 | Line L4 now buys a shutter and a beam dump | $1,500 at the low end | **decided 2026-12-09:** keep both |
 | 16 | Cut the monitoring ports when the frame is machined, and buy steps 0–6 | two ports in the frame and one in the lid; $9,881–13,365 | **decided 2026-12-09:** cut the ports; buy steps 0–6 in order; T5 stays out. The ports with their windows, the purge and the lid port's blank are in the default model (the purge tube and the side camera's feedthrough decided 2026-12-05) |
 | 17 | Who moves powder from the atomizer's pot to a reservoir, and where | the first build with our own powder | **decided 2026-12-09: a robot, not a person.** Redesigned in [`modules.md`](modules.md) §3.1; the hand procedure stays only as the fallback |
-| 18 | The LPBF sieve cut: 15–63 µm (this folder) or 20–63 µm (PR 175) | the sieve order and every spreading number | **decided 2026-12-09: 20–63 µm.** The qualification question is answered in [`powder-spec.md`](powder-spec.md); the spreading numbers are re-run |
+| 18 | The LPBF sieve cut: 15–63 µm (this folder) or 20–63 µm (PR 175) | the sieve order and every spreading number | **decided 2026-12-09: 20–63 µm.** The qualification question is answered in [`powder-spec.md`](powder-spec.md) (D5's pass and PR 340's deeper pass, folded into one file); the spreading numbers are re-run |
 | 19 | Merge PR 331 (the collection cup) and close PR 302 | the cup's parts order | **done:** PR 331 merged into `main` (`e633e9f`); PR 302 closed |
 | 20 | The fast track's own ten decisions | PR 294 | **open:** answer them there |
 | 21 | Narration for build animation v5 | the next video run | **decided 2026-12-09:** add it. The script is in [`build-sequence.md`](build-sequence.md#narration-script); a later run records it with the re-rendered video |
@@ -70,8 +70,8 @@ since this run; [§ What the 2026-12-09 changes moved](#what-the-2026-12-09-chan
 | 14 | Monitoring stays open-loop, confirmed | the rule for the control software (README §3.8); the question to the export-control office ([`drafts/export-control-coaxial-sensors.md`](drafts/export-control-coaxial-sensors.md)) | send it before the coaxial sensors (T2, T4 steps 5–6) are ordered |
 | 15 | L4 buys both the shutter and the beam dump | L4 at $2,008–2,508 as it stands | a quote for a ≥ 500 W shutter (no catalog part found) |
 | 16 | Cut the ports with the frame; buy steps 0–6 in order; T5 stays out | the LW and BW ports in the frame's 4th-axis setup and the LP bore in the lid, and step 0's parts with the frame. **Drawn** in the default model: the ports, their windows and clamps, the LW purge tube and its lever, and a blank on the LP port | the purge fitting's part (an envelope today); steps 1–6 as each one's question comes up |
-| 17 | A robot moves the powder, not a person | the station in [`modules.md`](modules.md) §3.1, which replaces the twelve hand steps: an argon glovebox with a UR3e inside and a robot-operated heated antechamber, and the MiR250 with its UR12e outside, which carries the reservoirs and bins to and from the printer (those two jobs are the printer's, and pass). P2 stays as the hand fallback; the station is a new line, P3, at about $100,000–200,000 (an option, outside the printer's total) | its five checks (§3.1: the antechamber, EHS, drying, the yield per build, the arm in argon); the UR3e's 26 grasps pass on a first layout (below), but the paths between them, the held parts against the fixtures and the UR12e at the antechamber wait for a CAD cell of the station and its jobs |
-| 18 | The sieve cut is 20–63 µm | the sieve stack (PR 175's, which cuts 20–63 µm); the spreading numbers re-run on it; a powder specification ([`powder-spec.md`](powder-spec.md)) | a measured PSD of our own powder |
+| 17 | A robot moves the powder, not a person | the station in [`modules.md`](modules.md) §3.1, which replaces the twelve hand steps: an argon glovebox with a UR3e inside and a robot-operated heated antechamber, and the MiR250 with its UR12e outside, which carries the reservoirs and bins to and from the printer (those two jobs are the printer's, and pass). P2 stays as the hand fallback; the station is a new line, P3, at about $100,000–200,000 (an option, outside the printer's total) | its five checks (§3.1: the antechamber, EHS (which has approved the aluminum work, item 5; the check is that the approval covers an unattended station), drying, the yield per build, the arm in argon); the UR3e's 26 grasps pass on a first layout (below), but the paths between them, the held parts against the fixtures and the UR12e at the antechamber wait for a CAD cell of the station and its jobs |
+| 18 | The sieve cut is 20–63 µm | the sieve stack (PR 175's, which cuts 20–63 µm); the spreading numbers re-run on it; a powder specification ([`powder-spec.md`](powder-spec.md)): a written limit at each end, size, O and H on every run before blending, flow and density on every lot, and the lot checks as BOM line P4 (qty 0, the lab's) | a measured PSD of our own powder, and the spreading numbers re-run on it |
 | 19 | Done: PR 331 merged into `main` (`e633e9f`), PR 302 closed | the collection cup's parts order (the atomizer's) | – |
 | 21 | Narration for the build animation | the script ([`build-sequence.md`](build-sequence.md#narration-script)); a later run records the voice and renders the video once, on this run's model | a voice and the render |
 | 22 | The engraver dropped; the CubXL left until item 17 is defined | README §7's engraver question is closed | the CubXL question, now that item 17 is a robot's job |
@@ -524,6 +524,16 @@ Each blocks a drawing or an order.
 18. **The sieve cut.** [PR 175](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/175)'s stack cuts 20–63 µm; the
     spreading, dosing and process notes here assume 15–63 µm (D50 36 µm, assumed, not measured). **Pick: 20–63 µm**, since it
     is the stack the lab is buying, and re-run the spreading numbers on the measured distribution when there is one.
+    **Decided on 2026-12-09: 20–63 µm, with a question** (*"do people do a lower threshold sieve? If so, i.e., if this is
+    important for qualification, add that in"*), **answered the same day** in [`powder-spec.md`](powder-spec.md). Two passes
+    answered it, D5's and PR 340's (issue 337, Edison and a manual search, as Sterling asked: *"For PSD, use Edison and
+    manual search"*), and they are folded into that one file. The fines *limit* is part of qualification: NASA-STD-6030
+    (Table 9 d) and MSFC-SPEC-3717 require explicit weight-percent limits on fine and coarse particles in the powder
+    specification. The *step* that removes them is not. Ours: ≤ 5 wt% over 63 µm by sieve, ≤ 5 vol% under 20 µm by laser
+    diffraction, O ≤ 0.10 %, H reported; size, O and H on every run before runs are blended; flow and density on every lot,
+    in the glovebox; a lot that fails goes to development builds, and an ultrasonic sieve is bought only if failures become
+    routine. The lot checks are BOM line P4 (qty 0: a $4,000–6,000 kit and about $500 a lot). The confidential GKN sheet
+    D5's pass had quoted is gone; other suppliers' public sheets stand in for it.
 
 ## 19–22. Elsewhere
 

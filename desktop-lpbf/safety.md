@@ -50,8 +50,8 @@ Read on 2026-11-20 (details and times in the [source log](notes/2026-11-20-safet
 | **Building and fire code** | The Fire Marshal Office does "fire and life safety code interpretation, inspection and enforcement on new and existing buildings", plan reviews and extinguishers: "an extinguisher within 75 feet". Under the IFC and NFPA 1, powder-bed AM equipment must be listed to UL 2011 or field-evaluated (UL). | No published list of hazardous-materials control-area limits for aluminium powder. |
 
 **Who to talk to first, by role:**
-1. **The Program Manager for Lab, Laser and Radiation Safety (the LSO's office):** register a Class 4 laser before first light; get the SOP template; ask whether they will classify the enclosed machine as Class 1 in operation; agree the eyewear and alignment rules.
-2. **The Fire Marshal Office:** the dust hazard analysis and its edition of NFPA 484/652/660, whether a UL 2011 field evaluation is needed, the Class D plan, powder storage limits, and what to do about a fire inside a Kardex Shuttle.
+1. **The Program Manager for Lab, Laser and Radiation Safety (the LSO's office):** register a Class 4 laser before first light; get the SOP template; ask whether they will classify the enclosed machine as Class 1 in operation; agree the eyewear and alignment rules. *Found on 2026-12-09 ([`decisions.md`](decisions.md) item 5):* Risk Management and Safety's public [Who should I contact?](https://risk.byu.edu/training-matrix/who-should-i-contact) page lists this program manager in RMS's Academic and Laboratory Safety office; the public route is RMS's [contact page](https://risk.byu.edu/about/contact-us), its main line (801-422-4468) and risk_mgmt@byu.edu. Nobody has been contacted.
+2. **The Fire Marshal Office:** (EHS has approved the lab's aluminum work, Sterling said on 2026-12-09; confirm that the approval covers what follows) the dust hazard analysis and its edition of NFPA 484/652/660, whether a UL 2011 field evaluation is needed, the Class D plan, powder storage limits, and what to do about a fire inside a Kardex Shuttle.
 3. **Health and Exposure Controls:** the respirator program, fit testing, and O2 monitoring for argon.
 4. **Electrical, Fall and Equipment Safety:** lockout/tagout, machine guarding and the robot cell.
 5. **The BYU metal-AM lab and the Fulton College health and safety officer.**
@@ -218,7 +218,33 @@ BYU's chemical hygiene plan: smallest cylinder, strap or chain, never empty. So:
 | **Fire** | Class D (BOM S8, McMaster 6435T23, sodium chloride 30 lb, $920) outside the Shuttle; dry sand; no water, CO₂ or ordinary compressed-air blow-off on a metal fire. BYU's science buildings carry yellow Class D units; ask the Fire Marshal what the lab is expected to hold |
 | **Codes** | NFPA 484 (AM chapter: DHA, emergency shutdown, part harvesting, powder storage, training, emergency response), NFPA 652/654, consolidated in **NFPA 660 (2025)** per Edison: ask which edition BYU's Fire Marshal enforces. IFC and NFPA 1 require UL 2011 listing or a field evaluation; NEC Article 670 and Articles 500-503 apply to the install |
 
-### 7.4 Lessons from incidents (as Edison found them)
+### 7.4 What the powder specification adds (2026-12-09)
+
+[`powder-spec.md`](powder-spec.md) §6, from PR 340's reading of the NFPA 660 committee's public second draft (the published
+text needs an NFPA account and was not read), adds these to the machine's side above. EHS has approved the lab's aluminum
+work ([`decisions.md`](decisions.md) item 5); each item is for EHS and the Fire Marshal to confirm under that approval.
+
+- **The dust hazard analysis is NFPA 660 Chapter 7.** NFPA 484 is now NFPA 660 (2025) Chapter 22, with additive
+  manufacturing in 22.15: the DHA documents the most powder kept in the AM area, and inerted enclosures follow NFPA 69.
+  Dust now means any particle ≤ 500 µm, so all our powder is dust. Powder made in argon, as our atomizer makes it, is more
+  reactive than powder made in air.
+- **The 5 lb notification.** Anyone storing or processing 5 lb (2.27 kg) or more of powder notifies the local emergency
+  response agency and keeps a written emergency plan (22.10.1.1). The atomizer's charges, its oversize jars and any bought
+  powder will cross that together; no laboratory exemption was found.
+- **A vacuum listed for the metal.** Portable vacuums must be listed for aluminum dust (UL 4040 wet-type, EN 17348 or
+  UL/CSA 60335-2-69), and PR 340 recommends a listed wet vacuum. Check that the 5572N116 in §7.3 carries one of these
+  listings; if it doesn't, the water-immersion Dynabrade 61496 does the job and needs §7.2's hydrogen venting.
+- **Containers and tools:** conductive, covered containers, bonded to the machine when filling or emptying it and to each
+  other (one of them grounded) when pouring; conductive, grounded scoops; no water or rust near the powder.
+- **Fines.** The 20–63 µm powder is still explosible (St 1, MEC about 75 g/m³, MIE in the tens of mJ), and any fines
+  collected are the worst material in the lab: a sieve's pan, a failed lot's fines, the atomizer's filters and the
+  machine's condensate, which reach MIE below 3 mJ. Keep them under argon in small, labeled, bonded containers, and
+  passivate them deliberately (a slow controlled bleed or mineral oil, as the DHA decides) before they meet air. NFPA 660
+  22.15 asks for condensate on filters and in containers to be passivated with mineral oil or water unless the DHA shows
+  another way works as well.
+- **Class D extinguisher or dry sand** by the glovebox as well as by the machine; no water or CO₂.
+
+### 7.5 Lessons from incidents (as Edison found them)
 
 NIST's metal-AM lab had no filter fire but flagged filter changes as the main hazard. AL Solutions (2010, zirconium dust) and aluminium-finishing deflagrations that propagated through ducts show what housekeeping and unisolated collectors do. OSHA's willful citation after the 2013 Powderpart aluminium fire was for having no Class D extinguisher. Water on Al filter dust killed two people at an LPBF maker (pain-points P34).
 
@@ -315,7 +341,7 @@ Each line is a section of a written SOP for BYU's LSO and Fire Marshal; the perm
 
 ## 14. Open items
 
-- **BYU:** read the gated program pages (Laser, Machine Guarding, Lockout, Electrical, Hot Work, Respiratory) with a BYU account; register the laser; ask the Fire Marshal for the DHA edition and the aluminium-powder limits.
+- **BYU:** read the gated program pages (Laser, Machine Guarding, Lockout, Electrical, Hot Work, Respiratory) with a BYU account; register the laser with RMS's laser safety program (its public route is in §3, found 2026-12-09); ask the Fire Marshal for the DHA edition and the aluminium-powder limits; confirm that EHS's approval of the aluminum work (2026-12-09) covers the powder station and the items of §7.4.
 - **Kardex:** interior air volume, ventilation and fire protection; written approval.
 - **IPG:** back-reflection protection, interlock input, minimum stable output, collimated and bare-fibre behaviour on interlock.
 - **Standards:** the ANSI Z136.1 edition BYU uses; the IEC 60825-4 Annex D test results for the real guard panel (a burn test); NFPA 484/660 edition; ISO/TS 15066 values for the chosen contacts; CGA P-1 and SB-2.

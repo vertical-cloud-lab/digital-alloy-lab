@@ -80,6 +80,13 @@ cut gave 22.7 / 35.2 / 52.0 µm with 4.7 % of the mass and 22 % of the particles
 The DEM tables quote gap/D90 against 57 µm, the D90 before the 63 µm cut. Against 52.4 µm the ratios are 9 % higher.
 [`powder-spec.md`](powder-spec.md) has the specification the cut is held to.
 
+**Our own powder is expected to be coarser than this assumed one** ([`powder-spec.md`](powder-spec.md) §9 and §10, from
+PR 340's pass). Ultrasonically atomized aluminum in the literature has D10 of 36–45 µm, against 24.4 µm here, and almost no
+mass under 20 µm (the NAB lot rescaled for aluminum: about 0.04 % of what passes 63 µm). A coarser powder has lower Bond
+numbers, so it should flow more easily than the numbers below say, but more of it is too coarse for a thin layer: the
+thinnest layer it spreads cleanly goes up, and the gap-to-D90 ratios in §3–§5 go down. Re-run `powder_theory.py` and the
+DEM on the first lot's measured size distribution before the recipe's layer step and gap are fixed.
+
 ## 2. Theory ([`theory.md`](analysis/out/powder/theory.md) has every number)
 
 **Cohesion.** Oxidised Al particles touch through their few-nm Al₂O₃ film. With A = 15 × 10⁻²⁰ J ([Bergström
@@ -295,7 +302,7 @@ that strike curled edges (P01, P02). Bring the roller forward if a powder behave
 - **Particles.** Spheres, with shape and satellites carried only by rolling friction. The PSD is assumed, not
   measured. It is cut at 20 and 63 µm, the lab's cut since 2026-12-09; against the 15–63 µm powder these notes first
   assumed, that drops 4.7 % of the mass and 22 % of the particles (the most cohesive ones). Our own ultrasonic powder is
-  expected to be coarser within the cut ([`powder-spec.md`](powder-spec.md) §4).
+  expected to be coarser within the cut (D10 36–45 µm, [`powder-spec.md`](powder-spec.md) §9–§10; §1 above).
 - **Geometry.** One pass over a fixed rough substrate, closest to an early layer over a part. It does not model
   spreading over loose powder from earlier layers, or the steady state.
 - **Domain.** 0.4 mm wide and 1.7 mm measured, so holes larger than ~0.4 mm across cannot form and the statistics

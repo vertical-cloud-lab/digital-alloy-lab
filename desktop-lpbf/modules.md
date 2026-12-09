@@ -220,8 +220,12 @@ lid held by two M3 screws, with a sprung shutter under the outlet and an NFC tag
 the overflow bin (190 × 53 × 88 mm with its rails and grip block) on two cranks under the floor.
 
 **What this step has to do** for the specification in [`powder-spec.md`](powder-spec.md): sieve at 63 µm (after a No. 60
-scalp) in argon; blend the runs that make one lot; send a sample of each lot out for PSD and oxygen; fill reservoirs from a
-released lot only; write the lot record; and on the way back, re-sieve the bin's powder into its own lot as reused.
+scalp) in argon; send a sample of each run out for size, oxygen and hydrogen before it is blended, since each run must meet
+the specification on its own (NASA-STD-6030 Table 9 f); blend the runs that make one lot; measure each lot's flow and its
+apparent and tap density in the box, so the powder goes back to the lot, and send out its SEM sample; fill reservoirs from a
+released lot only; write the lot record; and on the way back, re-sieve the bin's powder into its own lot as reused. (Until
+2026-12-09 this sent one sample a lot for size and oxygen, and checked flow and density on the first lot of each alloy
+only; the per-run check, hydrogen and flow on every lot are PR 340's, folded into `powder-spec.md` §8.)
 
 #### Where, and which robots
 
@@ -256,12 +260,13 @@ box or rated for the dust):
 | F2 | Tipping cradle | takes the pot from the slide in a V-clamp on its tube, turns it 135° over F3, and back; a load cell under it weighs the pot |
 | F3 | Grate and transfer cup | a 10 mm grate catches the puck and the liner; the powder falls through into a transfer cup on a stand below it, which the arm pours into F4's hopper. (The first layout had the hopper under the grate, which stacked the pot, the grate and the doser in one column and put the pot's top out of the UR3e's reach: `analysis/robot/station_reach.py`, 2026-12-09) |
 | F4 | Feeder: the lab's powder doser | its auger meters 1–5 g/min onto F5, PR 175's "doser as the feeder"; a servo flap sends its outlet either to F5 or to a reservoir's funnel on F6. One auger cartridge per alloy |
-| F5 | Fed screen | a 3 in No. 60 scalp over a 63 µm (No. 230) screen, low-frequency vibration to move the powder and ultrasonic deblinding at 35–36 kHz on the mesh (PR 175); what passes falls into the lot jar on F6. One screen set per alloy family |
+| F5 | Fed screen | a 3 in No. 60 scalp over a 63 µm (No. 230) screen, low-frequency vibration to move the powder and ultrasonic deblinding at 35–36 kHz on the mesh (PR 175); what passes falls into the run's jar on F6. One screen set per alloy family |
 | F6 | Balance | 0.01 g, at least 3 kg capacity, one nest that takes the lot jar or a reservoir |
 | F7 | Reservoir nests and NFC writer | two docks' dovetails, bonded: one on F6 under the doser's outlet, where the reservoir is filled and weighed, and one at the front left with the writer under it, where its lid comes off and goes back on |
 | F8 | Racks | the pot's cap and clamp, the funnels, the lot jars (316 cans with a lid the gripper twists), the oversize, fines and scrap jars, the drying pan, a natural-fiber brush, an electric screwdriver for the M3 lid screws, sample vials |
 | F9 | The box's own analyzers and purifier | O₂ and H₂O below 1 ppm; the station waits on them |
-| F10 | 20 µm sonic sifter, only if a lot fails the fines limit | [`powder-spec.md`](powder-spec.md) §4; not bought until then |
+| F10 | Ultrasonic sieve (200 mm, to 25 µm), only if lots fail the fines cap routinely | a lot that fails goes to development builds ([`powder-spec.md`](powder-spec.md) §5); about $8,500, not bought until then. Until 2026-12-09 this was a 20 µm sonic sifter for any lot that failed |
+| F11 | Flow and density kit | Hall and Carney funnels, an apparent-density cup and a tap density tester on the deck ([`powder-spec.md`](powder-spec.md) §8, BOM line P4); each lot's 50 g samples go back to its jar. Used through the gloves at first: no robot job is designed for it |
 
 #### The steps
 
@@ -273,15 +278,19 @@ box or rated for the dust):
 | 4 | Wing nut off (about two turns of the wrist), clamp opened and racked, cap lifted and racked | UR3e | fingertips on the wing nut's wings, then on the clamp's half, then on the cap's rim | the open pot | box argon | – |
 | 5 | Cradle tips the pot over the grate; the powder falls into the transfer cup, the puck and liner onto the grate | F2, F3 | – | the transfer cup | box argon | – |
 | 6 | Liner and puck picked off the grate, tapped on a bonded anvil over it, put back in the pot; pot righted, capped, clamped and sent out | UR3e, F2, F1, then UR12e | across the liner's and the puck's outside diameters | – | – | pot net = gross − tare |
-| 7 | The cup poured into the doser's hopper; the doser meters it onto the screen; what passes falls into the alloy's lot jar on the balance | UR3e, F4, F5, F6 | across the cup's outside diameter, from the side | the lot jar | box argon | mass passed |
+| 7 | The cup poured into the doser's hopper; the doser meters it onto the screen; what passes falls into the run's jar on the balance | UR3e, F4, F5, F6 | across the cup's outside diameter, from the side | the run's jar | box argon | mass passed |
 | 8 | Each screen's retained powder tipped into the oversize jar (back to the atomizer's charge) | UR3e | a tab on each screen ring | the oversize jar | box argon | oversize mass |
-| 9 | Steps 1–8 again for each run the lot needs; then the lot jar closed and turned end over end in the cradle to blend it, once | UR3e, F2 | the jar's lid knob, the jar in the cradle | the lot jar | box argon | heats in the lot, blend time |
-| 10 | About 3 g scooped into a sample vial, which leaves through the antechamber for the outside lab; the lot is on hold until the PSD (< 20 µm cap included) and oxygen pass | UR3e, F1 | the vial's cap | the lot jar (on hold) | box argon | sample id, then the results |
+| 9 | About 5 g of the run scooped into a sample vial, which leaves through the antechamber for the outside lab (size by laser diffraction, the < 20 µm cap included; O and H by inert-gas fusion); the run's jar closed and racked until its results pass | UR3e, F1 | the vial's cap; the jar from the side | the run's jar (on hold) | box argon | sample id, then the results |
+| 10 | Steps 1–9 again for each run the lot needs; the runs that passed tipped into one lot jar, closed and turned end over end in the cradle to blend it, once; the lot's flow and apparent and tap density measured on F11 (the powder goes back) and an SEM sample sent out; the lot released when these are recorded | UR3e, F2, F11, F1 | the jar's lid knob, the jar in the cradle | the lot jar | box argon | heats in the lot, blend time, flow, densities, SEM sample id |
 | 11 | An empty reservoir in through the antechamber onto F7's front nest; lid screws out, lid racked; the reservoir onto F6's nest under the doser's outlet; the lot jar tipped into the doser's hopper; the doser fills the reservoir by mass to 80 % (41 / 104 / 251 g of AlSi10Mg for S / M / L); the reservoir back to F7, lid on, screws in | UR12e, F1, UR3e, F4, F6 | the reservoir's handle (the one the printer's robot uses); the screwdriver's grip block | the reservoir | box argon | reservoir id, tare, net |
 | 12 | The tag written (alloy, lot, tare, net, date); the reservoir out through the antechamber, to the printer's dock (operation U1, job `reservoir`); the dock reads the tag and weighs it | F7, F1, UR12e | the handle | the docked reservoir | argon behind the lid's O-ring and the shutter during the trip; then the chamber's vacuum-argon cycles (U2) | dock: tag, mass, minutes out of the box |
 | 13 | **The way back.** After the build and the brush pass (U4) the bin comes off its cranks (job `overflow_bin`), is capped, and goes to the station | UR12e | the bin's grip block | the capped bin | air above the powder (the chamber was vented to open its door) | bin gross − tare = the build's overflow |
 | 14 | In the box the bin is uncapped and emptied onto the drying pan; the pan goes into the antechamber and is dried under vacuum (check 3), then comes back | UR3e, F1 | the bin's grip block; the pan's handle | the pan | vacuum, then argon | drying time and temperature |
 | 15 | The pan tipped into the hopper; steps 7–8 into the same lot's jar, which counts one more reuse (`-R1`, `-R2`, …); the bin brushed out and sent back to its kit | UR3e, F4, F5 | the pan's handle | the lot jar | box argon | reused mass, reuse count, oversize |
+
+Steps 9 and 10 were reordered on 2026-12-09 so that each run is checked before it is blended. The station's reach check of
+the same day solved the same grasps under the old numbering (the jar off the balance and into the cradle as step 9, the vial
+into the antechamber's tray as step 10).
 
 **Inerting** is the antechamber's cycle for everything that comes in, the purifier for the box, and the chamber's own cycles for
 a docked reservoir. The reservoir travels without the hand procedure's transfer can: it is closed by its lid's O-ring and its
@@ -303,8 +312,9 @@ camera against a white card.
    at a height the UR12e reaches from the MiR (byu-vcl puts its fixtures on a 150 mm shelf over the cabinet top, at about
    930 mm), and wide enough for the capped pot (about 125 mm across and 190 mm tall), the bin and the L reservoir. A Ø150 ×
    300 mm mini antechamber, like byu-vcl's tray K box, passes all three on paper.
-2. **EHS** ([`safety.md`](safety.md)): now for a station that runs unattended. A dust-hazard analysis (NFPA 652 and 484) of
-   the box with its fines, oversize and scrap jars; the ultrasonic generator and the doser's motor in argon; the bin's trip
+2. **EHS** ([`safety.md`](safety.md)): EHS has approved the lab's aluminum work ([`decisions.md`](decisions.md) item 5,
+   2026-12-09), so the check is now whether that approval covers a station that runs unattended. The dust hazard analysis
+   (NFPA 660 Chapter 7; NFPA 652 and 484 are part of NFPA 660 since 2024) covers the box with its fines, oversize and scrap jars; the ultrasonic generator and the doser's motor in argon; the bin's trip
    capped in air; the MiR's bonding at the station; the arm's grease in the box.
 3. **Drying.** The heated antechamber's temperature and vacuum, and the first moisture measurements on the bin's powder and
    on a reservoir after its trip, set the drying recipe. Without heat in the antechamber, the bin's powder is scrapped.
@@ -329,7 +339,9 @@ camera against a white card.
 Against [`bom.csv`](bom.csv) line P2, the hand kit, at about $500–2,000, and line P1, the glovebox without a purifier, at about
 $1,500–4,500. Most of the difference is the inert box with a robot-operated antechamber and the arm inside it. The station is lab
 equipment shared with the atomizer, so `bom.csv` carries it as line P3 at quantity 0, an option outside the printer's total.
-The 20 µm sonic sifter (about $9,000) comes only if a lot fails its fines limit. The mobile unit outside is the lab's already
+A lot that fails its fines cap goes to development builds; an ultrasonic sieve (about $8,500) comes only if failures become
+routine ([`powder-spec.md`](powder-spec.md) §5). The lot checks, a flow and density kit ($4,000–6,000 once) and about $500 a
+lot at outside labs, are line P4, also at quantity 0. The mobile unit outside is the lab's already
 (byu-vcl PR 318) and is not counted.
 
 **The UR3e's grasps, checked (2026-12-09).** [`analysis/robot/station_reach.py`](analysis/robot/station_reach.py) lays out

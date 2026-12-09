@@ -62,3 +62,23 @@ This machine (PR 266) budgets a new single-mode laser later; FT-1 keeps the used
   go/no-go for PR 266: Sterling decided there is
   no go/no-go point and no commercial-unit fallback; the lab builds its own machines. Keep the commercial units only as a
   cost comparison, and say FT-1's coupons feed PR 266's open questions rather than decide whether it is built.
+
+## 5. The powder specification (decisions.md item 18; this PR's `powder-spec.md`)
+
+FT-1 is the first machine to melt our powder, so its first lots are the ones that set the specification's provisional
+numbers.
+
+- **`desktop-lpbf/fast-track/README.md` §3.7, "Aluminium powder":** point to PR 266's [`powder-spec.md`](../powder-spec.md)
+  for what FT-1's powder is held to: 20–63 µm, at most 5 wt% over 63 µm by sieve and 5 vol% under 20 µm by laser
+  diffraction, O ≤ 0.10 %; size, O and H on every atomizer run before runs are blended; flow and density on every lot; a
+  lot that fails the fines cap goes to development builds. FT-1's builds are development builds, so a failing lot is
+  still usable there, but its record says so.
+- **The lot record** (powder-spec.md §8) starts with FT-1's first lot. Weigh every sieve fraction of the first aluminum run:
+  that one number replaces the yield estimate (17 % of a run in the cut, PR 175's interval 8–30 %).
+- **NFPA 484 is now NFPA 660 Chapter 22** (2025). Change "NFPA 484" in §3.7 and in `day0/README.md` §2's asks to "NFPA 660
+  (Chapter 7 for the dust hazard analysis, Chapter 22 for metals, 22.15 for AM)", and add the 5 lb notification (anyone
+  storing or processing 5 lb or more of powder notifies the local emergency response agency and keeps a written
+  emergency plan, 22.10.1.1), a vacuum listed for aluminum dust, and fines kept under argon in small, labeled, bonded
+  containers until passivated (powder-spec.md §6; this PR's `safety.md` §7.4).
+- **The spreading numbers** on 20–63 µm are in powder-spec.md §10. FT-1's hopper and blade run on the same cut, and our
+  powder is expected to be coarser than the assumed distribution (D10 36–45 µm), so FT-1's first layers are the check.
