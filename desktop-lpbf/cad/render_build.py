@@ -563,7 +563,7 @@ def kind(p):
                   "Radiation shields", "Laser guard panels", "Sliding guard door", "Rack side panels", "Umbilical duct",
                   "Operator panel box", "Overflow bin (316L", "Lift-out wall liner", "Liner pull tab", "LW cover-slide clip",
                   "LW purge channel", "light trap", "Hood duct", "Side camera hood", "Guard exhaust plenum", "Guard bulkhead plate",
-                  "light shroud")
+                  "light shroud", "Upper-slot plenum (")
     if any(k in n for k in sheet_keys):
         return "sheet"
     if any(k in n for k in ("Thorlabs", "SM1-class")):        # bought optomechanics, even where drawn as 6061

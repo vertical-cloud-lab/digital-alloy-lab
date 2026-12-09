@@ -213,7 +213,7 @@
    },
    "frame_C180": {
     "rapids_through_stock": 0,
-    "camotics_min": 10.63
+    "camotics_min": 10.64
    },
    "frame_C270": {
     "rapids_through_stock": 0,
@@ -638,7 +638,7 @@
        "feed_move_bbox": [
         -130.48,
         130.48,
-        -85.48,
+        -85.47,
         85.48,
         58.0,
         89.0
@@ -1216,10 +1216,10 @@
        "chip_load_in": 0.003,
        "mm_per_rev": null,
        "faces": [
-        "Edge493",
-        "Edge494",
-        "Edge495",
-        "Edge496"
+        "Edge489",
+        "Edge490",
+        "Edge491",
+        "Edge492"
        ],
        "start_depth": 106.5,
        "final_depth": 94.5,
@@ -1258,14 +1258,14 @@
        "feed_move_bbox": [
         112.0,
         112.0,
-        -46.83,
-        46.83,
+        -47.33,
+        47.33,
         99.0,
         108.0
        ],
-       "path_feed_mm": 388.6,
-       "path_rapid_mm": 153.7,
-       "cut_time_min": 0.67,
+       "path_feed_mm": 392.6,
+       "path_rapid_mm": 153.5,
+       "cut_time_min": 0.68,
        "rapid_time_min": 0.01
       },
       {
@@ -1278,7 +1278,12 @@
        "feed_mm_min": 246.9,
        "chip_load_in": 0.0006,
        "mm_per_rev": null,
-       "faces": "6 faces",
+       "faces": [
+        "Edge512",
+        "Edge513",
+        "Edge514",
+        "Edge515"
+       ],
        "start_depth": 99.0,
        "final_depth": 94.5,
        "step_down": 1.0,
@@ -1293,7 +1298,7 @@
         98.0
        ],
        "path_feed_mm": 1008.3,
-       "path_rapid_mm": 130.6,
+       "path_rapid_mm": 131.1,
        "cut_time_min": 4.23,
        "rapid_time_min": 0.01
       },
@@ -1308,7 +1313,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face222"
+        "Face221"
        ],
        "start_depth": 111.0,
        "final_depth": 99.5,
@@ -1351,14 +1356,14 @@
        "commands": 17,
        "feed_move_bbox": [
         9.09,
-        69.25,
+        72.25,
         -141.0,
         -85.99,
         101.0,
         101.0
        ],
        "path_feed_mm": 65.1,
-       "path_rapid_mm": 787.0,
+       "path_rapid_mm": 789.9,
        "cut_time_min": 0.13,
        "rapid_time_min": 0.03
       },
@@ -1395,7 +1400,7 @@
         94.03
        ],
        "path_feed_mm": 83.0,
-       "path_rapid_mm": 1210.7,
+       "path_rapid_mm": 1210.5,
        "cut_time_min": 0.17,
        "rapid_time_min": 0.05
       },
@@ -1479,7 +1484,7 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face278"
+        "Face277"
        ],
        "start_depth": 99.5,
        "final_depth": 95.0,
@@ -1542,11 +1547,11 @@
      ],
      "haas_program": "/tmp/chamber-cam/gcode/frame_C_haas.nc",
      "totals": {
-      "path_feed_mm": 6061.3,
-      "path_rapid_mm": 6779.8,
-      "cut_time_min": 9.97,
+      "path_feed_mm": 6065.3,
+      "path_rapid_mm": 6782.7,
+      "cut_time_min": 9.98,
       "rapid_time_min": 0.27,
-      "total_min": 10.24,
+      "total_min": 10.25,
       "total_hms": "0:10:14",
       "tool_changes": 8,
       "freecad_sum_of_op_cycle_times_min": 20.03
@@ -1696,7 +1701,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face234"
+        "Face233"
        ],
        "start_depth": 156.0,
        "final_depth": 144.5,
@@ -1766,7 +1771,7 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face291"
+        "Face290"
        ],
        "start_depth": 144.5,
        "final_depth": 140.0,
@@ -1800,7 +1805,7 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face290"
+        "Face289"
        ],
        "start_depth": 154.68,
        "final_depth": 140.0,
@@ -1911,9 +1916,9 @@
      }
     }
    ],
-   "total_min": 73.59,
+   "total_min": 73.6,
    "freecad_total_min": 107.53,
-   "total_hms": "1:13:35"
+   "total_hms": "1:13:36"
   },
   "floor": {
    "setups": [

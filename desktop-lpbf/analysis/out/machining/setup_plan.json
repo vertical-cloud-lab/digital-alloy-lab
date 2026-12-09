@@ -1,6 +1,6 @@
 {
  "units": "mm, minutes; model frame of cad/lpbf_low.py (origin at the floor's top centre, +y to the back)",
- "generated_utc": "2026-12-09T04:39Z",
+ "generated_utc": "2026-12-09T05:21Z",
  "how_to_animate": "Start from CHAMBER_OPS[part]['blank']; in each setup turn the part by rotation_model_to_machine (rows are machine x, y, z in model coordinates; for the 4th-axis setup use index[A]), and for each op cut, in order, the solids it lists: 'FR-xx'/'FP-xx' are lpbf_low.CHAMBER_OPS[...]['ops'] entries, 'J:<key>' the tools in joints.CUTS['Process chamber body' / 'Chamber floor plate'] with that key. The spindle stays vertical (machine +z). FR-01 / FP-01 is the outside trim and both faces, shared between the two flat setups (bottom face and lower half of the profile first, then the rest).",
  "machines": {
   "mill": {
@@ -313,7 +313,7 @@
     "FR-11": 8.11,
     "FR-12": 1.2,
     "FR-13": 1.07,
-    "FR-14": 9.1
+    "FR-14": 9.18
    },
    "joint_holes": {
     "lid": 36,
@@ -915,8 +915,8 @@
       "gcode/frame_C270.ngc",
       "gcode/frame_C_haas.nc"
      ],
-     "recount_min": 25.03,
-     "camotics_min": 26.17,
+     "recount_min": 25.04,
+     "camotics_min": 26.18,
      "tool_changes": 20,
      "rapids_through_stock": 0,
      "ops": {
@@ -988,7 +988,7 @@
        {
         "label": "Upper inlet slot 100 x 6.35, outer 12 mm, slotted on its centerline",
         "tool": "T5",
-        "minutes": 0.68
+        "minutes": 0.69
        },
        {
         "label": "Upper inlet slot exit 100 x 4 through, profile",
@@ -3431,7 +3431,7 @@
     "-x"
    ],
    "n3": 6,
-   "unreachable_pct": 0.55,
+   "unreachable_pct": 0.54,
    "four_axis": {
     "x": {
      "setups": 3,

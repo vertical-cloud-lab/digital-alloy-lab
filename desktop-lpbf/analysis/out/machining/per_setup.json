@@ -1,6 +1,6 @@
 {
  "process_chamber_body": {
-  "waste_cm3": 2546.8,
+  "waste_cm3": 2546.9,
   "setups": {
    "+z": {
     "removable_cm3": 1942.2,
@@ -19,8 +19,8 @@
     "only_this_setup_cm3": 17.68
    },
    "+y": {
-    "removable_cm3": 1401.9,
-    "only_this_setup_cm3": 36.68
+    "removable_cm3": 1402.0,
+    "only_this_setup_cm3": 36.76
    },
    "-y": {
     "removable_cm3": 1768.4,

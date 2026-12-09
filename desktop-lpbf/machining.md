@@ -78,9 +78,10 @@ with the riser at x 16; de783ac, which moved it to x -24 and re-chamfered the BW
   is not programmed, cuts the thread and the O-ring cone.
 - **Holder, spindle, fixture and travel check:** 0 collisions in all 8 setups, as before. The tightest tool to a fixture
   is still 2.76 mm (T7 to floor B's fixture plate).
-  - T15's shank passes 0.16 mm from the stock at the upper slot's two ends. The exit and the outer step both end at
-    x ±50, so a straight-shank 1/8 in. end mill brushes the step's end walls. A necked long-reach end mill would clear
-    them, as would a step that ends 0.5 mm past the exit.
+  - T15's shank passed 0.16 mm from the stock at the upper slot's two ends. The exit and the outer step both ended at
+    x ±50, so a straight-shank 1/8 in. end mill brushed the step's end walls. A necked long-reach end mill would clear
+    them, as would a step that ends 0.5 mm past the exit. The model now has that step: 0.58 mm (the re-run on the fixed
+    model, below).
   - The stock model against CAMotics differs by 0.89 / 0.04 cm³ on the floor and 0.80 / 0.04 cm³ on the frame (was
     0.45 / 0.03).
 - **`cam_sim.py --only sweep`:** the six new parts take two setups each, except the heat sink, which takes six with
@@ -114,21 +115,48 @@ with the riser at x 16; de783ac, which moved it to x -24 and re-chamfered the BW
   setups. On a lathe it is two operations, and its fins and SM1 thread are drawn as an envelope.
 
 **What the re-run found in the model** (the model is drawn in `cad/lpbf_low.py`, `cad/joints.py` and
-`cad/monitoring_parts.py`, which this pass didn't change):
+`cad/monitoring_parts.py`, which this pass didn't change; three of these were fixed in the model later on 2026-12-09, and
+the frame re-run on it below):
 
-- **Layer light bracket: the screws sit on the arm.** The flange's two Ø4.5 holes (z 69.2) bottom out 0.1 mm above the
-  arm's top face (z 66.85). `dfm.py` gives a 0.15 mm web, and an M4 socket head (Ø7) would sit 1.15 mm into the arm.
-  The holes, and the back wall's two tapped holes behind them, need to move up about 3 mm. The flange's sharp inside
-  corner along the arm (24.5 mm) needs the cutter's radius.
+- **Layer light bracket: the screws sat on the arm. Fixed.** The flange's two Ø4.5 holes (z 69.2) bottomed out 0.1 mm
+  above the arm's top face (z 66.85). `dfm.py` gave a 0.15 mm web, and an M4 socket head (Ø7) would have sat 1.15 mm
+  into the arm. `frame_features.py`'s `BW_BRACKET` now puts both holes at z 72.25 (was 69.25), in the bracket and in the
+  back wall's two tapped holes behind them. An ISO 4762 M4 head seated on the flange clears the arm by 1.9 mm, and
+  `dfm.py`'s thinnest web on the bracket is 3.15 mm. Still open: the flange's sharp inside corner along the arm
+  (24.5 mm) needs the cutter's radius.
 - **Upper slot under the lid gland.** The slot's outer step tops out at z 115.18, 2.2 mm under the lid O-ring groove's
-  floor (z 117.35), where the groove (y ≈ 98-102.6) crosses the step (y 99-111). `lpbf_low.py`'s comment says 3.35 mm,
-  which is true only of the 4 mm exit (z 114). The O-ring's squeeze on that 2.2 mm web over 100 mm is not checked.
-- **The upper slot's two steps end at the same x ±50** (above): T15's shank brushes the outer step.
+  floor (z 117.35), where the groove (y ≈ 98-102.6) crosses the step (y 99-111). The 3.35 mm `lpbf_low.py`'s comment gave
+  is true only of the 4 mm exit (z 114); the comment now gives both and points to decisions.md for the ledge over the
+  slot. The O-ring's squeeze on that 2.2 mm web over 100 mm is not checked here.
+- **The upper slot's two steps ended at the same x ±50. Fixed.** `lpbf_low.py`'s `UPPER_SLOT` has `step_extra` 0.5: the
+  6.35 mm step now ends at x ±50.5 and the 4 mm exit still at ±50, and `freecad_cam.py`'s slot runs to ±47.325. T15's
+  shank clears the stock by 0.58 mm (was 0.16).
 - **The BW obround slot** runs 0.94 mm past the inner left wall (x -140.94) and 0.5 mm into the chamber, so it notches the
   back-left R10 corner. The CAM follows the model there.
 - **The heat sink** has 0 mm webs where its Ø2 hole and its Ø26.29 SM1 bore meet other faces: it is drawn as an envelope.
-- `lpbf_low.py` still says the lid has 20 M5 screws (joints.py now draws 18).
-- **Tooling:** T15 (setup_plan's T19), a 1/8 x 1/2 LOC x 2 in. OAL long-length end mill, is not in `tooling-bom.csv`.
+- **`lpbf_low.py` said the lid has 20 M5 screws. Fixed:** it says 18, as joints.py draws.
+- **Tooling:** T15 (setup_plan's T19), a long-length 1/8 in. end mill, is now `tooling-bom.csv` line A15 (later on
+  2026-12-09): Lakeshore Carbide's 1/8 x 3/4 LOC x 2 1/2 in. OAL, 2 flutes, uncoated, two at $13.45. The CAM and the holder
+  check model a 1/2 in. LOC x 2 in. OAL tool at the same 22 mm stick-out; the longer flute and shank only change how much
+  sits in the collet. The tooling to buy for this job is $3,745.60 (was $3,718.70).
+
+**The frame re-run on the fixed model** (later on 2026-12-09): `inventory.py`; the frame alone into `freecad_cam.py`
+(`FREECAD_CAM_PARTS=frame`) and `camotics_sim.py --parts frame`; then `holder_check.py`, `dfm.py`, `setup_plan.py`,
+`per_setup.py` and `hours.py`. The floor plate came out of the inventory byte-identical, so it was not re-posted.
+
+- **The frame** is 1538.07 cm³ (was 1538.15). Against the first run's frame, the boolean difference is the two tapped
+  holes 3 mm higher and each end of the upper slot's step 0.5 mm longer (38 mm³ each).
+- **G-code:** only `frame_C180.ngc` changed, and `frame_C_haas.nc` with it: the two holes' G83 moves to X72.25 and the
+  slot's ends to Y±47.325. The other frame programs came out byte-identical apart from the time stamp. The frame's
+  recount is 73.60 min (was 73.59), C180 10.25 (was 10.24).
+- **CAMotics** (the frame's six setups): 0 rapids through stock; model / simulated 1540.03 / 1546.59 cm³; no gouge deeper
+  than 1 mm, and 0.025 cm³ left deeper than 1 mm, as before; C180 10.64 min (was 10.63). The floor's results are kept.
+- **Holder check:** 0 collisions in all 8 setups. T15's shank is now 0.58 mm from the stock at the exit's ends (was 0.16;
+  the check works on a 0.5 mm grid), and its ER16 holder stays 5.5 mm off. The tightest tool to a fixture is still
+  2.76 mm.
+- **Hours and setups did not move:** 359.1 / 377.3 h, 180 / 89 setups, 108 vendor-feed minutes on the mill and 75.8 /
+  70.2 programmed minutes; `hours.csv` and `hours.json` came out byte-identical. F-S3's recount is 25.04 min (was 25.03)
+  and its CAMotics time 26.18 (was 26.17), and `per_setup.py` gives the frame 2546.9 cm³ of waste (was 2546.8).
 
 **Not re-run:** `cam_sim.py --only detailed` (the reach images of the five detailed parts), `residual_report.py`,
 `toolpaths.py`, `chamber_reach.py` and `route_calcs.py`. The taps, reamers, STI taps and SAE port tools are still not

@@ -657,7 +657,7 @@
      }
     ]
    },
-   "seconds": 2.1
+   "seconds": 2.0
   },
   "frame_A": {
    "part": "frame",
@@ -924,7 +924,7 @@
      }
     ]
    },
-   "seconds": 1.7
+   "seconds": 2.3
   },
   "frame_C0": {
    "part": "frame",
@@ -1076,7 +1076,7 @@
      }
     ]
    },
-   "seconds": 18.6
+   "seconds": 21.8
   },
   "frame_C90": {
    "part": "frame",
@@ -1452,7 +1452,7 @@
      }
     ]
    },
-   "seconds": 2.1
+   "seconds": 2.4
   },
   "frame_C180": {
    "part": "frame",
@@ -1788,18 +1788,18 @@
      "stick_out_mm": 22.0,
      "gauge_length_mm": 85.5,
      "min_clearance_to_stock_mm": {
-      "c": 0.16,
-      "line": 5633,
+      "c": 0.58,
+      "line": 5600,
       "op": "Upper inlet slot exit 100 x 4 through, profile",
       "part": "shank",
       "at": [
-       110.8,
-       -49.8
+       113.2,
+       -50.2
       ],
       "tip": [
-       111.74,
-       -48.31,
-       94.5
+       112.36,
+       -48.19,
+       98.0
       ]
      },
      "min_clearance_to_fixtures_mm": {
@@ -1812,8 +1812,8 @@
      "by_part": {
       "shank": {
        "stock": {
-        "c": 0.16,
-        "line": 5633
+        "c": 0.58,
+        "line": 5600
        }
       },
       "holder 04-0006": {
@@ -1892,7 +1892,7 @@
      }
     ]
    },
-   "seconds": 7.5
+   "seconds": 6.2
   },
   "frame_C270": {
    "part": "frame",
@@ -2316,7 +2316,7 @@
      }
     ]
    },
-   "seconds": 2.2
+   "seconds": 2.9
   },
   "floor_A": {
    "part": "floor",
@@ -3138,7 +3138,7 @@
      }
     ]
    },
-   "seconds": 12.4
+   "seconds": 10.7
   }
  },
  "stock_vs_model": {
@@ -3397,8 +3397,8 @@
  "stock_vs_camotics": {
   "frame": {
    "camotics_final": "$CAMOTICS_WORK/frame_voxels.npz",
-   "this_cm3": 1547.42,
-   "camotics_cm3": 1546.66,
+   "this_cm3": 1547.35,
+   "camotics_cm3": 1546.59,
    "only_here_cm3": 0.8,
    "only_in_camotics_cm3": 0.04
   },

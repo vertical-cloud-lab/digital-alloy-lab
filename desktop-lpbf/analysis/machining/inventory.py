@@ -33,7 +33,9 @@ def kind(p):
     # so it is not costed in hours.py
     sheet_keys = ("inlet plenum +", "outlet plenum under", "liners", "Dose chute", "Gas knife", "Reservoir M (", "Reservoir M shutter",
                   "Radiation shields", "Laser guard panels", "Sliding guard door", "Rack side panels", "Umbilical duct",
-                  "Operator panel box", "Overflow bin (")
+                  "Operator panel box", "Overflow bin (", "Upper-slot plenum (")
+    # 2026-12-09: "Upper-slot plenum (" (decisions.md item 8), a 316L weldment with a bolted flange and its face groove, like the
+    # inlet plenum; without this key its material made it "bought", and cad/drawings.py would have drawn no sheet for it
     if any(k in n for k in sheet_keys):
         return "sheet"
     # 2026-12-06: the bin's cam shafts, cranks and lobes are turned from 17-4 PH bar (the shafts: cut to length, an E-clip groove

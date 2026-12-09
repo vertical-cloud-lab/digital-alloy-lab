@@ -37,12 +37,12 @@
      "z0": -89.5,
      "z1": -57.5,
      "stl": "/tmp/cam-sim/frame_B/frame_B_s1.stl",
-     "seconds": 31.5,
+     "seconds": 35.3,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-1090), (159.25,114.75,-1057)) at 0.5 grid resolution",
-      "Time: 14.50 secs Triangles: 1472328 Triangles/sec: 101555.20",
+      "Time: 16.70 secs Triangles: 1472328 Triangles/sec: 88179.83",
       "Reducing mesh",
-      "Time: 14.84 secs Triangles: 5463 Reduction: 99.63%"
+      "Time: 15.65 secs Triangles: 5463 Reduction: 99.63%"
      ],
      "not_implemented": [],
      "errors": []
@@ -51,12 +51,12 @@
      "z0": -57.5,
      "z1": -25.5,
      "stl": "/tmp/cam-sim/frame_B/frame_B_s2.stl",
-     "seconds": 32.6,
+     "seconds": 34.8,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-1058), (159.25,114.75,-1025)) at 0.5 grid resolution",
-      "Time: 18.20 secs Triangles: 1575468 Triangles/sec: 86557.66",
+      "Time: 18.61 secs Triangles: 1575468 Triangles/sec: 84643.32",
       "Reducing mesh",
-      "Time: 12.55 secs Triangles: 11014 Reduction: 99.30%"
+      "Time: 13.96 secs Triangles: 11014 Reduction: 99.30%"
      ],
      "not_implemented": [],
      "errors": []
@@ -65,12 +65,12 @@
      "z0": -25.5,
      "z1": 5.45,
      "stl": "/tmp/cam-sim/frame_B/frame_B_s3.stl",
-     "seconds": 34.5,
+     "seconds": 37.5,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-1026.03), (159.25,114.75,-994.025)) at 0.5 grid resolution",
-      "Time: 19.13 secs Triangles: 1517820 Triangles/sec: 79352.18",
+      "Time: 21.46 secs Triangles: 1517820 Triangles/sec: 70729.57",
       "Reducing mesh",
-      "Time: 13.47 secs Triangles: 23875 Reduction: 98.43%"
+      "Time: 13.82 secs Triangles: 23875 Reduction: 98.43%"
      ],
      "not_implemented": [],
      "errors": []
@@ -203,9 +203,9 @@
      "seconds": 32.2,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-973.5), (159.25,114.75,-940.5)) at 0.5 grid resolution",
-      "Time: 14.96 secs Triangles: 1479164 Triangles/sec: 98852.09",
+      "Time: 14.57 secs Triangles: 1479164 Triangles/sec: 101507.73",
       "Reducing mesh",
-      "Time: 15.24 secs Triangles: 7608 Reduction: 99.49%"
+      "Time: 15.52 secs Triangles: 7608 Reduction: 99.49%"
      ],
      "not_implemented": [],
      "errors": []
@@ -214,10 +214,10 @@
      "z0": 59.0,
      "z1": 91.0,
      "stl": "/tmp/cam-sim/frame_A/frame_A_s2.stl",
-     "seconds": 34.0,
+     "seconds": 34.2,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-941.5), (159.25,114.75,-908.5)) at 0.5 grid resolution",
-      "Time: 18.13 secs Triangles: 1576180 Triangles/sec: 86959.87",
+      "Time: 18.20 secs Triangles: 1576180 Triangles/sec: 86586.74",
       "Reducing mesh",
       "Time: 13.87 secs Triangles: 11223 Reduction: 99.29%"
      ],
@@ -228,12 +228,12 @@
      "z0": 91.0,
      "z1": 121.55,
      "stl": "/tmp/cam-sim/frame_A/frame_A_s3.stl",
-     "seconds": 35.8,
+     "seconds": 35.2,
      "log_tail": [
       "Computing surface bounded by ((-159.25,-114.75,-909.475), (159.25,114.75,-877.975)) at 0.5 grid resolution",
-      "Time: 19.70 secs Triangles: 1568832 Triangles/sec: 79638.60",
+      "Time: 19.31 secs Triangles: 1568832 Triangles/sec: 81258.02",
       "Reducing mesh",
-      "Time: 14.15 secs Triangles: 25881 Reduction: 98.35%"
+      "Time: 13.98 secs Triangles: 25881 Reduction: 98.35%"
      ],
      "not_implemented": [],
      "errors": []
@@ -377,12 +377,12 @@
      "z0": 78.0,
      "z1": 110.0,
      "stl": "/tmp/cam-sim/frame_C0/frame_C0_s6.stl",
-     "seconds": 38.6,
+     "seconds": 37.1,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-159.25,-922.5), (122.05,159.25,-889.5)) at 0.5 grid resolution",
-      "Time: 28.55 secs Triangles: 961656 Triangles/sec: 33683.82",
+      "Time: 27.23 secs Triangles: 961656 Triangles/sec: 35317.11",
       "Reducing mesh",
-      "Time: 7.70 secs Triangles: 2055 Reduction: 99.79%"
+      "Time: 7.74 secs Triangles: 2055 Reduction: 99.79%"
      ],
      "not_implemented": [],
      "errors": []
@@ -391,12 +391,12 @@
      "z0": 110.0,
      "z1": 114.3,
      "stl": "/tmp/cam-sim/frame_C0/frame_C0_s7.stl",
-     "seconds": 13.3,
+     "seconds": 12.7,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-159.25,-890.6), (122.05,159.25,-885.1)) at 0.5 grid resolution",
-      "Time: 8.63 secs Triangles: 372460 Triangles/sec: 43168.91",
+      "Time: 8.34 secs Triangles: 372460 Triangles/sec: 44684.03",
       "Reducing mesh",
-      "Time: 3.00 secs Triangles: 1534 Reduction: 99.59%"
+      "Time: 2.86 secs Triangles: 1534 Reduction: 99.59%"
      ],
      "not_implemented": [],
      "errors": []
@@ -509,12 +509,12 @@
      "z0": 129.5,
      "z1": 158.75,
      "stl": "/tmp/cam-sim/frame_C90/frame_C90_s9.stl",
-     "seconds": 17.5,
+     "seconds": 17.0,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-114.75,-871.125), (122.05,114.75,-840.625)) at 0.5 grid resolution",
-      "Time: 9.80 secs Triangles: 678680 Triangles/sec: 69260.17",
+      "Time: 9.43 secs Triangles: 678680 Triangles/sec: 71941.94",
       "Reducing mesh",
-      "Time: 6.46 secs Triangles: 10497 Reduction: 98.45%"
+      "Time: 6.28 secs Triangles: 10497 Reduction: 98.45%"
      ],
      "not_implemented": [],
      "errors": []
@@ -690,12 +690,12 @@
      "z0": 78.0,
      "z1": 110.0,
      "stl": "/tmp/cam-sim/frame_C180/frame_C180_s6.stl",
-     "seconds": 22.5,
+     "seconds": 21.5,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-159.25,-922.5), (122.05,159.25,-889.5)) at 0.5 grid resolution",
-      "Time: 12.61 secs Triangles: 994556 Triangles/sec: 78883.08",
+      "Time: 11.90 secs Triangles: 994740 Triangles/sec: 83574.29",
       "Reducing mesh",
-      "Time: 8.10 secs Triangles: 13319 Reduction: 98.66%"
+      "Time: 7.90 secs Triangles: 13660 Reduction: 98.63%"
      ],
      "not_implemented": [],
      "errors": []
@@ -707,26 +707,26 @@
      "seconds": 11.1,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-159.25,-890.6), (122.05,159.25,-885.1)) at 0.5 grid resolution",
-      "Time: 4.06 secs Triangles: 655944 Triangles/sec: 161473.48",
+      "Time: 3.88 secs Triangles: 655904 Triangles/sec: 169178.09",
       "Reducing mesh",
-      "Time: 5.92 secs Triangles: 12629 Reduction: 98.07%"
+      "Time: 6.14 secs Triangles: 12798 Reduction: 98.05%"
      ],
      "not_implemented": [],
      "errors": []
     }
    ],
-   "removed_cm3": 45.39,
-   "gouge_cm3_raw": 0.074,
+   "removed_cm3": 45.46,
+   "gouge_cm3_raw": 0.075,
    "rapids_through_stock": [],
    "n_rapids_through_stock": 0,
    "time": {
-    "camotics_min": 10.63,
-    "camotics_feed_min": 9.96,
-    "camotics_rapid_min": 0.66,
+    "camotics_min": 10.64,
+    "camotics_feed_min": 9.97,
+    "camotics_rapid_min": 0.67,
     "with_vf4_rapids_min": 10.23,
     "freecad_job_cycle_time": "00:20:02",
     "freecad_sum_of_ops_min": 20.03,
-    "recount_min": 10.24
+    "recount_min": 10.25
    },
    "ops": [
     {
@@ -756,10 +756,10 @@
     {
      "label": "Upper inlet slot 100 x 6.35, outer 12 mm, slotted on its centerline",
      "tool": 9,
-     "camotics_min": 0.69,
-     "camotics_vf4_rapids_min": 0.68,
+     "camotics_min": 0.7,
+     "camotics_vf4_rapids_min": 0.69,
      "freecad_cycle_time": "00:01:25",
-     "recount_min": 0.68
+     "recount_min": 0.69
     },
     {
      "label": "Upper inlet slot exit 100 x 4 through, profile",
@@ -959,12 +959,12 @@
      "z0": 129.5,
      "z1": 158.75,
      "stl": "/tmp/cam-sim/frame_C270/frame_C270_s9.stl",
-     "seconds": 14.7,
+     "seconds": 15.2,
      "log_tail": [
       "Computing surface bounded by ((-5.95,-114.75,-871.125), (122.05,114.75,-840.625)) at 0.5 grid resolution",
-      "Time: 7.28 secs Triangles: 686188 Triangles/sec: 94230.73",
+      "Time: 7.56 secs Triangles: 686188 Triangles/sec: 90825.37",
       "Reducing mesh",
-      "Time: 6.21 secs Triangles: 10014 Reduction: 98.54%"
+      "Time: 6.40 secs Triangles: 10014 Reduction: 98.54%"
      ],
      "not_implemented": [],
      "errors": []
@@ -1433,8 +1433,8 @@
  },
  "parts": {
   "frame": {
-   "target_cm3": 1540.11,
-   "simulated_cm3": 1546.66,
+   "target_cm3": 1540.03,
+   "simulated_cm3": 1546.59,
    "stock_cm3": 2821.81,
    "gouge_all_cm3": 0.213,
    "leftover_all_cm3": 6.772,

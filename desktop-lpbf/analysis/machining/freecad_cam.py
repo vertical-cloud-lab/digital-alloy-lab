@@ -257,10 +257,10 @@ SETUPS = [
         # helix_d: the obround is 20.5 wide, too narrow for Adaptive's default entry helix (the tool's diameter)
         ("BW window obround slot R10.25 through, adaptive", "adaptive_in", 3, None,
          dict(edges="bw_slot", start=106.5, final=94.5, step=12.0, stepover=10, helix_d=5.0)),
-        # FR-14: the outer 12 mm, 6.35 tall: T9 straight down the centerline (model z 112, x -46.825..46.825; setup X =
-        # model z, Y = model x, Z = model y), 3 mm a pass, at a slotting chip load
+        # FR-14: the outer 12 mm, 6.35 tall: T9 straight down the centerline (model z 112, x -47.325..47.325, the step ending
+        # 0.5 mm past the exit since 2026-12-09; setup X = model z, Y = model x, Z = model y), 3 mm a pass, at a slotting chip load
         ("Upper inlet slot 100 x 6.35, outer 12 mm, slotted on its centerline", "slot_line", 9, 0.001,
-         dict(x=112.0, y0=-46.825, y1=46.825, start=111.0, levels=(108.0, 105.0, 102.0, 99.0))),
+         dict(x=112.0, y0=-47.325, y1=47.325, start=111.0, levels=(108.0, 105.0, 102.0, 99.0))),
         ("Upper inlet slot exit 100 x 4 through, profile", "profile_edges", 15, None,
          dict(edges="upper_exit", start=99.0, final=94.5, step=1.0, extra=0.0)),
         ("Back wall: argon port, BW clamp and light-bracket holes, plenum inserts and pins, rail holes", "wall", None,
