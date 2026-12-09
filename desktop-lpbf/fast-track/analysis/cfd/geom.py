@@ -35,8 +35,25 @@ What is simplified, and why (all within the parts' own envelopes unless stated):
     (round 2's recommendation, parts.csv G9). geom.json's 'wall_top' keeps the vent under the box's rim lip.
 Variants for the cross-flow (``--slot-h``, ``--slot-z0``, ``--col-z0``, ``--col-z1``, ``--lip``): see ``cfd_solids``.
 
+Beds (``--bed``, FT-1 only; 2026-12-09):
+  t3   (default) FT-1T3, the 112 x 51 mm plate for three sub-size E8 bars (PR 339 §10.2), by ``t3_solids``: the gas
+       hardware as build(bed='t3') draws it from ft_model's T3 and t3_gas() (CAD fe33e78), the rest from T3, rc_of()
+       (the X-LSM150B at RC150) and P['win_t3']. The gas hardware is modeled inside: the inlet is the Ø7 feed bore's
+       front end (the feed fitting boss's face, y -60, where the 3/8 in. tube meets it), then the Ø10 plenum, the 30
+       Ø1.5 distributor holes and the 120 x 4 slot channel; the collector's 125 x 6 opening and channel, the 25 Ø3
+       baffle holes, the rear manifold and the two Ø9.5 end ports, whose ends (where the 1/2 in. branches start) are
+       the outlets 'outlet_l' and 'outlet_r'. The branches, the tee, the 3/4 in. main and the feed tube are solid
+       obstacles in the box. Simplified as for the Ø40 (below): the deck, the block (plate in the bore, overflow slot
+       blind), the stage with its carriage and shield (one block), the hopper (solid), the cord and its clamp, the
+       window stack (one solid).
+  d40  the Ø40 block as round 3 ran it (``cfd_solids``, unchanged): its parts picked from build(bed='d40'), the Ø40
+       window stack at P['win_c']['box'], the X-LSM100B's envelope at P['rc_*']. The CAD has moved on since (the
+       X-LSM150B, the 298 mm deck without MK-23 clamps, the bracket on the X-LSM150B at y 106), so round 3's exact
+       geometry needs round 3's CAD (git 555a01d); with today's CAD the Ø40 case differs only away from the bed.
+
 Run (light, ~20-40 s):
-    /tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/geom.py --state FT-1 --out /tmp/r3-cfd/geom/ft1
+    /tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/geom.py --state FT-1 --out /tmp/r3-cfd/geom/ft1t3
+    /tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/geom.py --state FT-1 --bed d40 --out /tmp/r3-cfd/geom/ft1
 """
 from __future__ import annotations
 
@@ -104,7 +121,7 @@ def cfd_solids(state="FT-1", hx=None, slot_w=None, slot_h=None, slot_z0=2.0, cha
     collector's top wall this far upstream (0 = none)."""
     P, L = M.P, M.levels(state)
     hx = P["hx_default"] if hx is None else hx
-    parts = {p.name: p for p in M.build(state, 0.0, hx)}
+    parts = {p.name: p for p in M.build(state, 0.0, hx, **({"bed": "d40"} if state == "FT-1" else {}))}
 
     def pick(key):
         return next(p.shape for n, p in parts.items() if n.startswith(key))
@@ -123,8 +140,9 @@ def cfd_solids(state="FT-1", hx=None, slot_w=None, slot_h=None, slot_z0=2.0, cha
     # deck (rod hole, pockets, taps and holes filled); 1 mm below the floor so snappy sees it cross the boundary
     S.append(("deck", box(xc - dx / 2, xc + dx / 2, yc - dy / 2, yc + dy / 2, L["floor_top"] - 1.0, deck_top)))
     if not cube:
-        for key in ("Deck clamps on the panel studs", "Stud nuts", "Panel studs"):
-            S.append(("deck", pick(key)))
+        for key in ("Deck clamps on the panel studs", "Stud nuts", "Panel studs"):   # the clamps: round 3's CAD only
+            if any(n.startswith(key) for n in parts):
+                S.append(("deck", pick(key)))
     for sx in (-P["so_xy"], P["so_xy"]):
         for sy in (-P["so_xy"], P["so_xy"]):
             S.append(("block", cyl(P["so_d"] / 2, (sx, sy, deck_top - 0.5), "z", P["so_l"] + 1.0)))
@@ -179,7 +197,7 @@ def cfd_solids(state="FT-1", hx=None, slot_w=None, slot_h=None, slot_z0=2.0, cha
     r_open = P["cs_id"] / 2
     zt = L["roof_in"]
     if not cube:
-        wx, wy = M.window_centre(state)
+        wx, wy = P["win_c"]["box"]                        # the Ø40 stack (window_centre() is now FT-1T3's)
         ws = cyl(35, (csx, csy, z_slide - 4.5), "z", zt + 1.0 - (z_slide - 4.5))          # holder, up to the ring
         ws = ws.fuse(cyl(50, (wx, wy, zt - 6.0), "z", 7.0))                               # inner clamp ring (to the door)
     else:
@@ -211,6 +229,148 @@ def cfd_solids(state="FT-1", hx=None, slot_w=None, slot_h=None, slot_z0=2.0, cha
     return S, meta
 
 
+def t3_solids(state="FT-1", hx=None):
+    """FT-1T3 (bed 't3'): [(group, solid)] in mm and the meta for make_case.py and post_t3.py. The gas hardware is
+    taken as build(state, bed='t3') draws it: the slot nozzle (MK-27, its plenum, distributor holes, slot channel and
+    feed bore, with the feed fitting's boss), the exhaust collector (MK-27, its channel, baffle holes, rear manifold
+    and end ports), the feed tube, the exhaust branches, tee and main, the carriage bracket and arm, the vibration
+    motor, the hinges and latch. Simplified here, as round 3 did for the Ø40: the deck, the well block (plate in its
+    bore, overflow slot a blind pocket), the X-LSM150B with its carriage and shield (one block, the shield's outer
+    envelope) and its motor end, the hopper (solid: full of powder), the cord and its clamp (one block on the bed), the
+    window stack (P['win_t3']: holder and inner clamp ring, one solid). Every dimension comes from ft_model (T3,
+    t3_gas(), rc_of(), P['win_t3'] via window_centre()/cs_centre(), P['deck_box']) and ft_vendor (the X-LSM150B)."""
+    assert state == "FT-1", "FT-1T3 is FT-1's bed"
+    P, L, T3 = M.P, M.levels(state), M.T3
+    G = M.t3_gas()
+    nz_, co_ = G["noz"], G["col"]
+    zb = L["dz"]
+    deck_top = L["floor_top"] + P["deck_t"]
+    blk_z0 = deck_top + P["so_l"]
+    bw, bd, bh = T3["well"]
+    cx, cy = T3["c"]
+    xc, yc = P["deck_c"]
+    enc = enclosure(state)
+    hx = T3["park"][1] if hx is None else hx
+    parts = {p.name: p for p in M.build(state, 0.0, hx, bed="t3")}
+
+    def pick(key):
+        return next(p.shape for nm, p in parts.items() if nm.startswith(key))
+
+    S = []
+    # deck: the box deck, 298 mm along x (P['deck_box']), 245 along y; holes, counterbores and pockets filled
+    dx0, dx1 = P["deck_box"]
+    S.append(("deck", box(dx0, dx1, yc - P["deck"][1] / 2, yc + P["deck"][1] / 2, L["floor_top"] - 1.0, deck_top)))
+    # well block on its four standoffs, the rod on the Ø40's center; the plate fills the bore at the start of a build;
+    # the overflow slot is a blind pocket
+    for sx, sy in T3["so"]:
+        S.append(("block", cyl(P["so_d"] / 2, (cx + sx, cy + sy, deck_top - 0.5), "z", P["so_l"] + 1.0)))
+    sk = T3["socket"]
+    S.append(("block", cyl(P["rod_od"] / 2, (cx + sk[0], cy + sk[1], deck_top - 0.5), "z", P["so_l"] + 1.0)))
+    blk = box(cx - bw / 2, cx + bw / 2, cy - bd / 2, cy + bd / 2, blk_z0, zb)
+    ox0, ox1 = T3["ovf_x"]
+    blk = blk.cut(box(cx + ox0, cx + ox1, cy - T3["ovf_y"], cy + T3["ovf_y"], blk_z0 + 1.0, zb + 1.0))
+    S.append(("block", blk))
+    # slot nozzle and exhaust collector (MK-27) from t3_gas(), cut one feature at a time: build() cuts them with one
+    # compound of overlapping tools (bore, plenum, holes), which leaves each as two solids with the cavities' faces
+    # inside, so the CFD can't take them as drawn (2026-12-09, CAD fe33e78). The feed fitting's boss (Ø14 x 8 in front
+    # of the body, as build() draws it) carries the bore to y -60, where the 3/8 in. tube meets it: the inlet.
+    n = nz_
+    noz = box(n["x"][0], n["x"][1], n["y"][0], n["y"][1], zb + n["z"][0], zb + n["z"][1])
+    f = n["feed"]
+    boss_l, boss_r = 8.0, 7.0
+    noz = noz.fuse(cyl(boss_r, (f["x"], f["y"][0] - boss_l, zb + f["z"]), "y", boss_l))
+    sl_ = n["slot"]
+    noz = noz.cut(box(sl_["x"][0], sl_["x"][1], sl_["y"][0], sl_["y"][1] + 1.0, zb + sl_["z"][0], zb + sl_["z"][1]))
+    pl = n["plenum"]
+    noz = noz.cut(cyl(pl["r"], (pl["x"][0], pl["y"], zb + pl["z"]), "x", pl["x"][1] - pl["x"][0]))
+    h = n["holes"]
+    for x in h["x"]:
+        noz = noz.cut(cyl(h["r"], (x, h["y"][0], zb + h["z"]), "y", h["y"][1] - h["y"][0]))
+    noz = noz.cut(cyl(f["r"], (f["x"], f["y"][0] - boss_l - 1.0, zb + f["z"]), "y", f["y"][1] - f["y"][0] + boss_l + 1.0))
+    S.append(("nozzle", noz))
+    c = co_
+    col = box(c["x"][0], c["x"][1], c["y"][0], c["y"][1], zb + c["z"][0], zb + c["z"][1])
+    for pt in c["ports"]:
+        xa, xe = math.copysign(T3["col_x"], pt["x"][1]), pt["x"][1]
+        col = col.fuse(cyl(pt["boss_r"], (min(xa, xe), pt["y"], zb + pt["z"]), "x", abs(xe - xa)))
+    o = c["opening"]
+    col = col.cut(box(o["x"][0], o["x"][1], o["y"][0] - 1.0, o["y"][1], zb + o["z"][0], zb + o["z"][1]))
+    mf = c["manifold"]
+    col = col.cut(box(mf["x"][0], mf["x"][1], mf["y"][0], mf["y"][1], zb + mf["z"][0], zb + mf["z"][1]))
+    h = c["holes"]
+    for x in h["x"]:
+        col = col.cut(cyl(h["r"], (x, h["y"][0], zb + h["z"]), "y", h["y"][1] - h["y"][0]))
+    for pt in c["ports"]:                                   # from 1 mm inside the manifold to the boss's end
+        x0, x1 = sorted((pt["x"][0] - math.copysign(1.0, pt["x"][1]), pt["x"][1]))
+        col = col.cut(cyl(pt["r"], (x0, pt["y"], zb + pt["z"]), "x", x1 - x0))
+    S.append(("collector", col))
+    # the feed tube, the exhaust branches, the tee and the main as drawn
+    S.append(("pipes", pick("Argon feed tube to the nozzle")))
+    for key in ("Exhaust branches", "Exhaust tee", "Exhaust main"):
+        S.append(("pipes", pick(key)))
+    # recoater: the X-LSM150B at RC150 with its carriage and shield as one block (the shield's outer envelope), the
+    # motor end as the vendor's boxes; the carriage bracket and arm, the vibration motor as drawn; hopper (solid) with
+    # its V, the cord and its clamp as one block on the bed
+    rc = M.rc_of(state)
+    D = VEN.LSM_MODELS[rc["stage"]]
+    yr, x0r = rc["y"], rc["x0"]
+    car_top = deck_top + D["h"]
+    sz = car_top + 8.0
+    S.append(("recoater", box(x0r + D["endplate"][0] + 0.8, x0r + D["cap"][1] + 2.6, yr - 26.0, yr + 25.0,
+                              deck_top - 0.5, sz + 1.0)))
+    ep, mo, cb, ce = D["endplate"], D["motor"], D["box"], D["conn_end"]
+    S.append(("recoater", box(x0r + ep[0], x0r + ep[1] + 0.5, yr - 22.2, yr + 42.8, deck_top - 0.5, deck_top + 20.75)))
+    S.append(("recoater", box(x0r + mo[0], x0r + mo[1] + 0.5, yr - 10.0, yr + 10.0, deck_top - 0.5, deck_top + 20.67)))
+    S.append(("recoater", box(x0r + cb[0], x0r + cb[1] + 0.5, yr + cb[2], yr + cb[3], deck_top - 0.5, deck_top + 20.75)))
+    S.append(("recoater", box(x0r + ce[0], x0r + ce[1] + 0.5, yr + ce[2], yr + ce[3], deck_top + ce[4], deck_top + ce[5])))
+    S.append(("recoater", pick("Carriage bracket and arm")))
+    S.append(("recoater", pick("Vibration motor")))
+    hl, hw, hh = T3["hopper"]
+    hv = T3["hopper_v"]
+    hop = (cq.Workplane("XZ").polyline([(-hl / 2, hv), (hl / 2, hv), (hl / 2, hh), (-hl / 2, hh)]).close()
+           .extrude(hw).val())
+    hop = hop.fuse(cq.Workplane("XZ").polyline([(-hl / 2, hv), (hl / 2, hv), (1.5, 2.0), (-1.5, 2.0)]).close()
+                   .extrude(hw).val())
+    S.append(("hopper", hop.translate(V(hx, cy + hw / 2, zb))))
+    S.append(("blade", box(hx - hl / 2 - 4, hx - hl / 2, cy - hw / 2, cy + hw / 2, zb, zb + 12)))
+    # window stack for the T3 plate (P['win_t3']): the cover-slide holder (Ø88 bore open below the slide) up to the
+    # inner clamp ring under the door, one solid
+    W = P["win_t3"]
+    wx, wy = M.window_centre(state)
+    csx, csy = M.cs_centre(state)
+    z_slide = zb + P["cs_z"]
+    zt = L["roof_in"]
+    ws = cyl(W["cs_or"], (csx, csy, z_slide - 4.5), "z", zt + 1.0 - (z_slide - 4.5))
+    ws = ws.fuse(cyl(W["ring_or"], (wx, wy, zt - 6.0), "z", 7.0))
+    ws = ws.cut(cyl(W["cs_id"] / 2, (csx, csy, z_slide - 6.0), "z", 6.0))
+    S.append(("window", ws))
+    lid, seam, wall_top = lid_solid(state)
+    S.append(("lid", lid))
+    for key in ("Concealed hinges", "Quarter-turn latch"):
+        S.append(("lid", pick(key)))
+    sw, sh = T3["slot"]
+    cw, chh = T3["col"]
+    bl = [(cx + b[0], cx + b[1], cy + b[2], cy + b[3]) for b in T3["blanks"]]
+    pw_, pd_ = T3["plate"]
+    y_in = f["y"][0] - boss_l                         # the feed bore's front end: the fitting boss's face
+    pL, pR = sorted(co_["ports"], key=lambda p: p["x"][1])
+    meta = dict(state=state, bed="t3", model="FT-1T3 as ft_model.build(bed='t3') draws it (CAD fe33e78+)",
+                hx=hx, zb=zb, lpm=T3["lpm"],
+                slot=dict(w=sw, h=sh, z0=nz_["slot"]["z"][0], chan=T3["noz_chan"], y_exit=G["y_exit"],
+                          y_inlet=nz_["slot"]["y"][0], x=nz_["slot"]["x"]),
+                collector=dict(w=cw, z0=co_["opening"]["z"][0], z1=co_["opening"]["z"][1], y_face=G["y_face"],
+                               y_baffle=co_["baffle"], lip=0.0),
+                gas=G, inlet=dict(c=(f["x"], y_in, zb + f["z"]), r=f["r"], axis="y"),
+                outlets={nm: dict(c=(p["x"][1], p["y"], zb + p["z"]), r=p["r"], axis="x")
+                         for nm, p in (("outlet_l", pL), ("outlet_r", pR))},
+                tee_x=T3["tee_x"], hose_run_y=T3["hose_run_y"],
+                z_slide=z_slide, slide_r=W["cs_id"] / 2, slide_c=(csx, csy), enclosure=enc, wall_top=wall_top,
+                port_margin=3.0, seam=seam, block=(bw, bd, bh), block_c=(cx, cy), plate_rect=(pw_, pd_), plate_c=(cx, cy),
+                blanks=bl, ovf=((cx + ox0, cx + ox1), T3["ovf_y"]), deck_top=deck_top, plate_d=None,
+                hopper=dict(x=hx, size=(hl, hw, hh), y_c=cy), stage=dict(rc, model=rc["stage"]))
+    return S, meta
+
+
 def fuse_all(S):
     shapes = [s for _, s in S]
     out = shapes[0]
@@ -229,6 +389,8 @@ def classify(face, groups, meta):
     zb = meta["zb"]
     sl, co = meta["slot"], meta["collector"]
     near = lambda a, b, t=1e-3: abs(a - b) < t
+    if meta.get("bed") == "t3":
+        return classify_t3(face, c, n, groups, meta)
     if near(c.y, sl["y_inlet"]) and abs(c.x) < sl["w"] / 2 and zb + sl["z0"] < c.z < zb + sl["z0"] + sl["h"]:
         return "inlet"
     p = co["port"]
@@ -248,6 +410,40 @@ def classify(face, groups, meta):
             if best is None or vol < best[1]:
                 best = (g, vol)
     return best[0] if best else "walls_other"
+
+
+def _smallest_group(c, groups):
+    best = None
+    for g, bb in groups:
+        if bb.xmin - 1e-3 <= c.x <= bb.xmax + 1e-3 and bb.ymin - 1e-3 <= c.y <= bb.ymax + 1e-3 and \
+                bb.zmin - 1e-3 <= c.z <= bb.zmax + 1e-3:
+            vol = (bb.xmax - bb.xmin) * (bb.ymax - bb.ymin) * (bb.zmax - bb.zmin)
+            if best is None or vol < best[1]:
+                best = (g, vol)
+    return best[0] if best else "walls_other"
+
+
+def classify_t3(face, c, n, groups, meta):
+    """FT-1T3's regions: the inlet and outlet discs (checked by their extent too: the nozzle's front face and the
+    bosses' end rings have the same centroid), the slide, the bed (the block top), else the smallest group."""
+    near = lambda a, b, t=1e-3: abs(a - b) < t
+    bb = face.BoundingBox()
+    inl = meta["inlet"]
+    ic = inl["c"]
+    if near(c.y, ic[1]) and math.hypot(c.x - ic[0], c.z - ic[2]) < 1e-2 and max(bb.xlen, bb.zlen) < 2 * inl["r"] + 0.02:
+        return "inlet"
+    for name, o in meta["outlets"].items():
+        oc = o["c"]
+        if near(c.x, oc[0]) and math.hypot(c.y - oc[1], c.z - oc[2]) < 1e-2 and max(bb.ylen, bb.zlen) < 2 * o["r"] + 0.02:
+            return name
+    sx, sy = meta["slide_c"]
+    if near(c.z, meta["z_slide"]) and math.hypot(c.x - sx, c.y - sy) < meta["slide_r"] + 0.5 and n.z < -0.9:
+        return "slide"
+    bw, bd, _ = meta["block"]
+    bx, by = meta["block_c"]
+    if near(c.z, meta["zb"]) and n.z > 0.9 and abs(c.x - bx) <= bw / 2 + 1e-6 and abs(c.y - by) <= bd / 2 + 1e-6:
+        return "bed"
+    return _smallest_group(c, groups)
 
 
 def write_stl(solid, S, meta, path, tol=0.05, ang=0.25):
@@ -293,6 +489,8 @@ def write_stl(solid, S, meta, path, tol=0.05, ang=0.25):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--state", default="FT-1", choices=("FT-1", "FT-1V"))
+    ap.add_argument("--bed", default="t3", choices=("t3", "d40"), help="FT-1's bed: FT-1T3 (default) or the Ø40 (round 3)")
+    ap.add_argument("--tol", type=float, default=0.05, help="STL chord tolerance, mm")
     ap.add_argument("--out", required=True)
     ap.add_argument("--slot-h", type=float, default=None)
     ap.add_argument("--slot-z0", type=float, default=2.0)
@@ -303,10 +501,14 @@ def main():
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    S, meta = cfd_solids(a.state, slot_h=a.slot_h, slot_z0=a.slot_z0, col_z0=a.col_z0, col_z1=a.col_z1, col_w=a.col_w,
-                          lip=a.lip)
+    if a.state == "FT-1V" or a.bed == "d40":
+        S, meta = cfd_solids(a.state, slot_h=a.slot_h, slot_z0=a.slot_z0, col_z0=a.col_z0, col_z1=a.col_z1,
+                              col_w=a.col_w, lip=a.lip)
+        meta["bed"] = "d40"
+    else:
+        S, meta = t3_solids(a.state)
     solid = fuse_all(S)
-    info = write_stl(solid, S, meta, out / "ft.stl")
+    info = write_stl(solid, S, meta, out / "ft.stl", tol=a.tol)
     e = meta["enclosure"]
     v_enc = (e[1] - e[0]) * (e[3] - e[2]) * (e[5] - e[4])
     reg = box(*e)

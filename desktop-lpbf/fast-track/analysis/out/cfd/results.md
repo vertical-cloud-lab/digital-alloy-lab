@@ -6,6 +6,23 @@ OpenFOAM v2406 (Docker image `opencfd/openfoam-run:2406`) on the gas inside the 
 plate at the start of a build, the hopper at its right park; and `build("FT-1V")`, §3). Scripts: [`../../cfd/`](../../cfd/). Numbers:
 [`cfd.json`](cfd.json). Nothing here has been checked against a measurement.
 
+# FT-1T3 (2026-12-09): the T3 bed with the nozzle's and the collector's manifolds
+
+[`ft1t3.md`](ft1t3.md) ([`ft1t3.json`](ft1t3.json), [`post_t3.py`](../../cfd/post_t3.py)). The T3 bed at CAD fe33e78
+with MK-27's feed bore, plenum, 30 distributor holes and slot channel, and the collector's channel, baffle, rear
+manifold and two end ports, at 86 L/min, on three meshes (0.21 / 0.72 / 1.38 M cells):
+
+- **The slot is not uniform as drawn:** the hole jets cross the 13 mm channel unmerged and the feed's jet drives a
+  10–14 m/s streak at the center; slot-exit CoV 77–90 %. 3 mm up, 35–47 % of the blanks' area is at 2.5 m/s or more
+  (PR 339's uniform slot: 99 % or more), the bed shear reaches 0.9–1.4 Pa with 40–48 % of the plate over 0.118 Pa,
+  and 65–88 % of the fume is caught. The collector draws evenly (baffle CoV 7–10 %, ports 50/50); the feed is
+  1.4–1.6 kPa (static) over the port ends.
+- **T3's gas keys can't fix it** (F1: bigger plenum, 60 Ø1.1 holes, deeper manifold: still 86 % CoV), so
+  `ft_model.py` is unchanged. **A porous strip in the channel** (not a key), with the turbulence
+  it would damp held low, evens the exit to a 24 % CoV and, on the coarse mesh, brings the plate to 3.01 m/s, 81 % of
+  the blanks to 2.5 m/s or more and the shear to 0.20 Pa; what is left lies beside the feed jet's center streak, so
+  the strip with a deflector for the feed is the next run.
+
 # Round 3 (2026-11-28): CAD v2, leaks, FT-1V's purge, heat
 
 For PR 294 round 3. The main cases re-run on the current model (CAD v2), plus what round 2 left out: the O₂ that

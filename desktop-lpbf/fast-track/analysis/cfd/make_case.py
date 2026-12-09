@@ -15,6 +15,14 @@ Kinds of case (--kind):
 
 Gas: argon at 25 C and ~+7 mbar: rho 1.65 kg/m3, mu 22.6 uPa s (as PR 266's cases).
 
+Beds (geom.py --bed; make_case reads it from geom.json, --bed only checks it):
+  t3   FT-1T3 (2026-12-09): the inlet is the nozzle's Ø7 feed bore, the outlets the collector's two end ports
+       ('outlet_l', 'outlet_r', both at p = 0); refinement boxes round the bed and jet (levels 2, 3), the nozzle's
+       plenum, bore and slot channel (4), its 30 Ø1.5 distributor holes (5), the collector's channel, manifold and
+       ports (3) and its 25 Ø3 baffle holes (4). At --res medium that is 0.5 x 0.75 x 0.25 mm in the nozzle and
+       0.25 x 0.375 x 0.125 mm in the holes (6 x 12 cells across a hole). k-omega SST is the model to use.
+  d40  the Ø40 block (round 3), unchanged.
+
 Run (writes the case to --out; nothing in the repo):
     /tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/geom.py --state FT-1 --out /tmp/ft-cfd/geom/ft1
     /tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/make_case.py --geom /tmp/ft-cfd/geom/ft1 --kind cross \
@@ -35,7 +43,7 @@ NU = MU / RHO
 D_O2_AR = 2.0e-5      # m2/s, O2 in Ar at 298 K, 1 atm (Chapman-Enskog; ~0.20 cm2/s)
 X_O2_AIR = 0.2095
 
-PATCHES_STL = ("inlet", "outlet", "bed", "slide", "nozzle", "collector", "hopper", "blade", "block", "deck",
+PATCHES_STL = ("inlet", "outlet", "outlet_l", "outlet_r", "bed", "slide", "nozzle", "collector", "hopper", "blade", "block", "deck",
                "recoater", "pipes", "window", "frame", "lid")
 
 
@@ -65,10 +73,36 @@ def hdr(cls, obj, loc=""):
             % (cls, ('    location "%s";\n' % loc) if loc else "", obj))
 
 
+RES = {"coarse": 1.6, "medium": 1.0, "fine": 0.8, "xfine": 0.64}
+
+
+def t3_refine(g):
+    """FT-1T3: refinement boxes (name, (x0, y0, z0, x1, y1, z1) mm, level) round the bed, the jet and the gas hardware."""
+    G, zb = g["gas"], g["zb"]
+    n, c = G["noz"], G["col"]
+    bx, by = g["block_c"]
+    bw = g["block"][0]
+    hw = max(g["slot"]["w"], g["collector"]["w"]) / 2 + 8
+    hn, hc = n["holes"], c["holes"]
+    ic, r_in = g["inlet"]["c"], g["inlet"]["r"]                  # the feed bore, through the fitting's boss
+    return [
+        ("near", (bx - bw / 2 - 10, n["y"][0] - 3, zb - 2, bx + bw / 2 + 15, c["y"][1] + 4, zb + 30), 2),
+        ("jet", (-hw, g["slot"]["y_exit"] - 2, zb - 2, hw, g["collector"]["y_face"] + 2, zb + 13), 3),
+        ("noz", (n["plenum"]["x"][0] - 1, n["y"][0] - 0.5, zb + 1.5, n["plenum"]["x"][1] + 1, n["y"][1] + 0.5,
+                 zb + n["z"][1] - 1.5), 4),
+        ("feed", (ic[0] - r_in - 1, ic[1] - 0.5, ic[2] - r_in - 1, ic[0] + r_in + 1, n["y"][0] + 1.0, ic[2] + r_in + 1), 4),
+        ("holes", (hn["x"][0] - 1.5, n["web"][0] - 3.0, zb + hn["z"] - 1.25, hn["x"][-1] + 1.5, n["web"][1] + 1.0,
+                   zb + hn["z"] + 1.25), 5),
+        ("col", (c["x"][0] - 7, c["y"][0] - 0.5, zb + 0.5, c["x"][1] + 7, c["y"][1] + 0.5, zb + 14.5), 3),
+        ("baffle", (hc["x"][0] - 2.5, c["baffle"][0] - 1.0, zb + hc["z"] - 2.0, hc["x"][-1] + 2.5, c["baffle"][1] + 1.0,
+                    zb + hc["z"] + 2.0), 4),
+    ]
+
+
 def mesh_files(g, res, profile="cross"):
     """blockMeshDict, surfaceFeatureExtractDict, snappyHexMeshDict, topoSetDict, createPatchDict."""
     x0, x1, y0, y1, z0, z1 = g["enclosure"]
-    f = {"coarse": 1.6, "medium": 1.0, "fine": 0.8}[res]
+    f = RES[res]
     h = (8.0 * f, 12.0 * f, 4.0 * f)
     n = [max(1, round((b - a) / hh)) for (a, b), hh in zip(((x0, x1), (y0, y1), (z0, z1)), h)]
     files = {}
@@ -90,22 +124,36 @@ boundary ( walls {{ type wall; faces ( (0 3 2 1) (4 5 6 7) (0 4 7 3) (1 2 6 5) (
     zb = g["zb"]
     sl, co = g["slot"], g["collector"]
     m = 1e-3
-    jet = ((-sl["w"] / 2 - 8) * m, (sl["y_inlet"] - 1) * m, (zb - 2) * m,
-           (sl["w"] / 2 + 8) * m, (co["y_outlet"] + 1) * m, (zb + max(sl["z0"] + sl["h"], co["z1"]) + 5) * m)
-    near = (-50 * m, -55 * m, (zb - 2) * m, 55 * m, 50 * m, (zb + 30) * m)
+    t3 = g.get("bed") == "t3"
+    if not t3:
+        jet = ((-sl["w"] / 2 - 8) * m, (sl["y_inlet"] - 1) * m, (zb - 2) * m,
+               (sl["w"] / 2 + 8) * m, (co["y_outlet"] + 1) * m, (zb + max(sl["z0"] + sl["h"], co["z1"]) + 5) * m)
+        near = (-50 * m, -55 * m, (zb - 2) * m, 55 * m, 50 * m, (zb + 30) * m)
     zs = g["z_slide"]
     scx, scy = g.get("slide_c", (0.0, 0.0))
-    top = ((scx - 45) * m, (scy - 45) * m, (zs - 12) * m, (scx + 45) * m, (scy + 45) * m, (z1 + 1) * m)
+    rt = max(45.0, g.get("slide_r", 0.0) + 15.0)        # round the slide's holder (Ø40: 45; FT-1T3's Ø112: 59)
+    top = ((scx - rt) * m, (scy - rt) * m, (zs - 12) * m, (scx + rt) * m, (scy + rt) * m, (z1 + 1) * m)
     regions = "\n".join(f"            {r} {{ name {r}; }}" for r in PATCHES_STL if r in g["regions"])
     lv = dict(inlet=3, outlet=3, bed=3, nozzle=3, collector=3, blade=3, hopper=2, block=2, pipes=2, window=1, slide=2,
               deck=1, recoater=1, frame=1, lid=1)
+    if t3:
+        lv.update(inlet=4, outlet_l=3, outlet_r=3)
     if profile == "purge":          # box-scale purge runs: no jet refinement, so the time step is set by the box flow
         lv = {k: min(v, 3 if k in ("inlet", "outlet", "nozzle", "collector") else 1) for k, v in lv.items()}
-    rs = "\n".join(f"                {r} {{ level ({lv[r]} {lv[r]}); patchInfo {{ type {'patch' if r in ('inlet', 'outlet') else 'wall'}; }} }}"
+    rs = "\n".join(f"                {r} {{ level ({lv[r]} {lv[r]}); patchInfo {{ type {'patch' if r.startswith(('inlet', 'outlet')) else 'wall'}; }} }}"
                    for r in PATCHES_STL if r in g["regions"])
     loc = ((x0 + 25.3) * m, (y1 - 15.7) * m, (z1 - 30.1) * m)
     regs = ("        jet  { mode inside; levels ((1e15 3)); }\n        near { mode inside; levels ((1e15 2)); }\n"
             "        top  { mode inside; levels ((1e15 1)); }") if profile == "cross" else "        top  { mode inside; levels ((1e15 1)); }"
+    if not t3:
+        boxes = f"""    jet  {{ type searchableBox; min ({jet[0]:.6g} {jet[1]:.6g} {jet[2]:.6g}); max ({jet[3]:.6g} {jet[4]:.6g} {jet[5]:.6g}); }}
+    near {{ type searchableBox; min ({near[0]:.6g} {near[1]:.6g} {near[2]:.6g}); max ({near[3]:.6g} {near[4]:.6g} {near[5]:.6g}); }}"""
+    else:
+        rb = t3_refine(g)
+        boxes = "\n".join(f"    {k} {{ type searchableBox; min ({b[0] * m:.6g} {b[1] * m:.6g} {b[2] * m:.6g}); "
+                          f"max ({b[3] * m:.6g} {b[4] * m:.6g} {b[5] * m:.6g}); }}" for k, b, _ in rb)
+        regs = "\n".join(f"        {k} {{ mode inside; levels ((1e15 {lev})); }}" for k, _, lev in rb) + \
+            "\n        top  { mode inside; levels ((1e15 1)); }"
     layers = "addLayers true;" if profile == "cross" else "addLayers false;"
     files["system/snappyHexMeshDict"] = hdr("dictionary", "snappyHexMeshDict", "system") + f"""castellatedMesh true;
 snap true;
@@ -121,8 +169,7 @@ geometry
 {regions}
         }}
     }}
-    jet  {{ type searchableBox; min ({jet[0]:.6g} {jet[1]:.6g} {jet[2]:.6g}); max ({jet[3]:.6g} {jet[4]:.6g} {jet[5]:.6g}); }}
-    near {{ type searchableBox; min ({near[0]:.6g} {near[1]:.6g} {near[2]:.6g}); max ({near[3]:.6g} {near[4]:.6g} {near[5]:.6g}); }}
+{boxes}
     top  {{ type searchableBox; min ({top[0]:.6g} {top[1]:.6g} {top[2]:.6g}); max ({top[3]:.6g} {top[4]:.6g} {top[5]:.6g}); }}
 }};
 castellatedMeshControls
@@ -226,10 +273,45 @@ def slide_pt(g, dz=2.0):
 PORTS = ("purge_low", "purge_high", "vent_high", "vent_low")
 
 
-def flow_setup(a):
-    """{patch: L/min in} for inlets and the outlet's name, by kind."""
+T3_OUT = "outlet_l|outlet_r"          # FT-1T3: the collector's two end ports, one regex where the BCs treat them alike
+
+
+def okey(out):
+    """A patch name as a boundaryField key: the name, or a quoted regex for several ('outlet_l|outlet_r')."""
+    return f'"({out})"' if "|" in out else out
+
+
+def base_patches(g):
+    """The STL's flow patches other than the outlets that a case may close."""
+    return ("inlet",) if g.get("bed") == "t3" else ("inlet", "outlet")
+
+
+def t3_probes(g):
+    """FT-1T3 probe points (mm) and labels: over the blanks, the box, the nozzle's plenum and channel, the collector."""
+    G, zb = g["gas"], g["zb"]
+    n, c = G["noz"], G["col"]
+    bl = g["blanks"]
+    pl, mf = n["plenum"], c["manifold"]
+    ym = 0.5 * (mf["y"][0] + mf["y"][1])
+    zm = zb + 0.5 * (mf["z"][0] + mf["z"][1])
+    yc = 0.5 * (c["opening"]["y"][0] + c["opening"]["y"][1])
+    e = g["enclosure"]
+    pts = [((0.0, 0.5 * (b[2] + b[3]), zb + 3.0), f"blank{i + 1} z3") for i, b in enumerate(bl)]
+    pts += [((0.0, g["plate_c"][1], zb + 1.0), "plate z1"), ((0.0, g["plate_c"][1], zb + 5.0), "plate z5")]
+    sx, sy = g["slide_c"]
+    pts += [((sx, sy, g["z_slide"] - 2.0), "under slide"), ((e[0] + 60.0, e[3] - 60.0, zb + 60.0), "box back left"),
+            ((e[1] - 40.0, e[2] + 40.0, zb + 40.0), "box front right")]
+    pts += [((x, pl["y"], zb + pl["z"]), f"plenum x{x:+g}") for x in (0.0, -30.0, 30.0, -58.0, 58.0)]
+    pts += [((x, n["slot"]["y"][0] + 6.5, zb + 4.0), f"slot channel x{x:+g}") for x in (0.0, -50.0, 50.0)]
+    pts += [((0.0, yc, zb + 5.0), "collector channel x+0")]
+    pts += [((x, ym, zm), f"manifold x{x:+g}") for x in (0.0, -40.0, 40.0, -64.0, 64.0)]
+    return pts
+
+
+def flow_setup(a, g=None):
+    """{patch: L/min in} for inlets and the outlet's name (FT-1T3: the two ports' regex), by kind."""
     if a.kind == "cross":
-        return {"inlet": a.nozzle_lpm}, "outlet"
+        return {"inlet": a.nozzle_lpm}, (T3_OUT if (g or {}).get("bed") == "t3" else "outlet")
     ins = {"inlet": a.nozzle_lpm} if a.nozzle_lpm > 0 else {}          # nozzle off: its patch is a closed wall
     if a.inlet != "none":
         ins[a.inlet] = a.purge_lpm
@@ -237,44 +319,52 @@ def flow_setup(a):
 
 
 def u_p_files(a, g):
-    ins, out = flow_setup(a)
-    closed = [p for p in ("inlet", "outlet") + PORTS if p not in ins and p != out]
+    ins, out = flow_setup(a, g)
+    closed = [p for p in base_patches(g) + PORTS if p not in ins and p != out]
     ub = []
     for p, q in ins.items():
         ub.append(f"    {p} {{ type flowRateInletVelocity; volumetricFlowRate constant {q / 60000.0:.6g}; extrapolateProfile no; value uniform (0 0 0); }}")
-    ub.append(f"    {out} {{ type inletOutlet; inletValue uniform (0 0 0); value uniform (0 0 0); }}")
+    ub.append(f"    {okey(out)} {{ type inletOutlet; inletValue uniform (0 0 0); value uniform (0 0 0); }}")
     for p in closed:
         ub.append(f"    {p} {{ type noSlip; }}")
     ub.append(f"    {WALLS} {{ type noSlip; }}")
-    pb = [f'    "({"|".join(list(ins) + closed)})" {{ type zeroGradient; }}', f"    {out} {{ type fixedValue; value uniform 0; }}",
+    pb = [f'    "({"|".join(list(ins) + closed)})" {{ type zeroGradient; }}', f"    {okey(out)} {{ type fixedValue; value uniform 0; }}",
           f"    {WALLS} {{ type zeroGradient; }}"]
     U = hdr("volVectorField", "U") + "dimensions [0 1 -1 0 0 0 0];\ninternalField uniform (0 0 0);\nboundaryField\n{\n" + "\n".join(ub) + "\n}\n"
     p = hdr("volScalarField", "p") + "dimensions [0 2 -2 0 0 0 0];\ninternalField uniform 0;\nboundaryField\n{\n" + "\n".join(pb) + "\n}\n"
     return {"0/U": U, "0/p": p}, ins, out, closed
 
 
-def turb_files(a, ins, out, closed):
+def turb_files(a, ins, out, closed, g=None):
     if a.model == "laminar":
         return {"constant/turbulenceProperties": hdr("dictionary", "turbulenceProperties") + "simulationType laminar;\n"}
     q = ins["inlet"] / 60000.0
     a_in = 45e-3 * 4e-3
-    k_in = 1.5 * (0.05 * q / a_in) ** 2
     lm = 0.07 * 4e-3
+    if (g or {}).get("bed") == "t3":                  # the Ø7 feed bore
+        r_in = g["inlet"]["r"] * 1e-3
+        a_in, lm = math.pi * r_in ** 2, 0.07 * 2 * r_in
+    k_in = 1.5 * (0.05 * q / a_in) ** 2
     w_in = math.sqrt(k_in) / (0.09 ** 0.25 * lm)
+    k_0, w_0 = k_in, w_in                             # the starting field (and backflow) value
+    if (g or {}).get("bed") == "t3":                  # FT-1T3: start the box at the slot's level, not the bore's
+        sl = g["slot"]
+        k_0 = 1.5 * (0.05 * q / (sl["w"] * sl["h"] * 1e-6)) ** 2
+        w_0 = math.sqrt(k_0) / (0.09 ** 0.25 * 0.07 * sl["h"] * 1e-3)
     allin = "|".join(ins)
     shut = "|".join(closed)
     fl = {}
     # closed ports are 'patch' type (carved by createPatch), so no wall functions there: zero gradient, nut 0
     closed_kw = f'    "({shut})" {{ type zeroGradient; }}\n' if shut else ""
-    for name, val, inbc, wall in (("k", k_in, f"turbulentIntensityKineticEnergyInlet; intensity 0.05; value uniform {k_in:.4g}", "kqRWallFunction"),
-                                  ("omega", w_in, f"turbulentMixingLengthFrequencyInlet; mixingLength {lm:.4g}; value uniform {w_in:.4g}", "omegaWallFunction")):
+    for name, val, inbc, wall in (("k", k_0, f"turbulentIntensityKineticEnergyInlet; intensity 0.05; value uniform {k_in:.4g}", "kqRWallFunction"),
+                                  ("omega", w_0, f"turbulentMixingLengthFrequencyInlet; mixingLength {lm:.4g}; value uniform {w_in:.4g}", "omegaWallFunction")):
         dim = "[0 2 -2 0 0 0 0]" if name == "k" else "[0 0 -1 0 0 0 0]"
         fl[f"0/{name}"] = hdr("volScalarField", name) + f"""dimensions {dim};
 internalField uniform {val:.4g};
 boundaryField
 {{
     "({allin})" {{ type {inbc}; }}
-    {out} {{ type inletOutlet; inletValue uniform {val:.4g}; value uniform {val:.4g}; }}
+    {okey(out)} {{ type inletOutlet; inletValue uniform {val:.4g}; value uniform {val:.4g}; }}
     {WALLS} {{ type {wall}; value uniform {val:.4g}; }}
 {closed_kw}}}
 """
@@ -294,12 +384,24 @@ boundaryField
 
 def steady_files(a, g):
     files, ins, out, closed = u_p_files(a, g)
-    files.update(turb_files(a, ins, out, closed))
+    files.update(turb_files(a, ins, out, closed, g))
     files["constant/transportProperties"] = hdr("dictionary", "transportProperties") + f"transportModel Newtonian;\nnu {NU:.6g};\n"
     zb = g["zb"]
     probes = " ".join(f"(0 0 {(zb + z) * 1e-3:.6g})" for z in (1, 3, 5)) + \
         f" (0 -0.015 {(zb + 3) * 1e-3:.6g}) (0 0.015 {(zb + 3) * 1e-3:.6g}) {slide_pt(g)}"
     turb_fo = "    yPlus { type yPlus; libs (fieldFunctionObjects); writeControl writeTime; log false; }\n" if a.model == "sst" else ""
+    q_fo = (f"    qOut {{ type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name {out}; operation sum; "
+            f"fields (phi); writeFields false; writeControl timeStep; writeInterval 10; log false; }}\n")
+    avg_fo = ""
+    if g.get("bed") == "t3":
+        probes = " ".join(f"({x * 1e-3:.6g} {y * 1e-3:.6g} {z * 1e-3:.6g})" for (x, y, z), _ in t3_probes(g))
+        if a.avg_iters > 0:      # the hole jets keep SIMPLE's iterates moving: average the last --avg-iters of them
+            avg_fo = (f"    avg {{ type fieldAverage; libs (fieldFunctionObjects); timeStart {max(0, a.iters - a.avg_iters)}; "
+                      f"writeControl writeTime; fields ( U {{ mean on; prime2Mean off; base time; }} "
+                      f"p {{ mean on; prime2Mean off; base time; }} wallShearStress {{ mean on; prime2Mean off; base time; }} ); }}\n")
+        q_fo = "".join(f"    qOut_{o[-1]} {{ type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name {o}; "
+                       f"operation sum; fields (phi); writeFields false; writeControl timeStep; writeInterval 10; log false; }}\n"
+                       for o in out.split("|"))
     files["system/controlDict"] = hdr("dictionary", "controlDict") + f"""application simpleFoam;
 startFrom latestTime;
 startTime 0;
@@ -317,9 +419,8 @@ runTimeModifiable true;
 functions
 {{
     wallShearStress {{ type wallShearStress; libs (fieldFunctionObjects); patches (bed slide); writeControl writeTime; log false; }}
-{turb_fo}    pIn {{ type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name inlet; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 10; log false; }}
-    qOut {{ type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name {out}; operation sum; fields (phi); writeFields false; writeControl timeStep; writeInterval 10; log false; }}
-    probes {{ type probes; libs (sampling); writeControl timeStep; writeInterval 10; fields (U p); probeLocations ({probes}); }}
+{avg_fo}{turb_fo}    pIn {{ type surfaceFieldValue; libs (fieldFunctionObjects); regionType patch; name inlet; operation areaAverage; fields (p); writeFields false; writeControl timeStep; writeInterval 10; log false; }}
+{q_fo}    probes {{ type probes; libs (sampling); writeControl timeStep; writeInterval 10; fields (U p); probeLocations ({probes}); }}
 }}
 """
     div_t = "    div(phi,k) bounded Gauss limitedLinear 1;\n    div(phi,omega) bounded Gauss limitedLinear 1;\n" if a.model == "sst" else ""
@@ -902,6 +1003,10 @@ def build(a):
     for d in ("system", "constant/triSurface", "0"):
         (out / d).mkdir(parents=True, exist_ok=True)
     shutil.copy(pathlib.Path(a.geom) / "ft.stl", out / "constant/triSurface/ft.stl")
+    if a.bed and a.bed != g.get("bed", "d40"):
+        raise SystemExit(f"--bed {a.bed}, but {a.geom} was drawn for bed {g.get('bed', 'd40')} (geom.py --bed)")
+    if a.nozzle_lpm is None:            # FT-1T3: T3["lpm"] (86 L/min, PR 339 §6.2); the Ø40 bed: 27 L/min
+        a.nozzle_lpm = float(g["lpm"]) if g.get("bed") == "t3" else 27.0
     files, mesh_meta = mesh_files(g, a.res, a.profile)
     if a.kind in ("cross", "purge"):
         f2, fm = steady_files(a, g)
@@ -934,12 +1039,15 @@ if __name__ == "__main__":
     ap.add_argument("--kind", choices=("cross", "purge", "scalar", "buoyant", "leak", "heat"), default="cross")
     ap.add_argument("--t-hot", type=float, default=200.0, help="heat: the bed and the well block, C")
     ap.add_argument("--model", choices=("laminar", "sst"), default="laminar")
-    ap.add_argument("--res", choices=("coarse", "medium", "fine"), default="medium")
-    ap.add_argument("--nozzle-lpm", type=float, default=27.0)
+    ap.add_argument("--res", choices=tuple(RES), default="medium", help="background size factor 1.6 / 1.0 / 0.8 / 0.64")
+    ap.add_argument("--bed", choices=("t3", "d40"), default=None, help="check the geometry's bed (geom.py --bed)")
+    ap.add_argument("--nozzle-lpm", type=float, default=None, help="default: 27, or T3['lpm'] (86) for --bed t3 geometry")
     ap.add_argument("--purge-lpm", type=float, default=15.0)
     ap.add_argument("--inlet", choices=("none",) + PORTS[:2], default="none", help="purge port used as an inlet")
     ap.add_argument("--outlet", choices=("outlet",) + PORTS[2:], default="outlet", help="the exhaust: the collector's port or a vent")
     ap.add_argument("--iters", type=int, default=2000)
+    ap.add_argument("--avg-iters", type=int, default=0,
+                    help="cross, FT-1T3: also average U, p and the bed shear over the last N iterations (0 = off)")
     ap.add_argument("--t-end", type=float, default=2700.0)
     ap.add_argument("--t-write", type=float, default=300.0)
     ap.add_argument("--dt", type=float, default=0.5)
