@@ -178,8 +178,10 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
     - the feed needs about 2.2 kPa at the fitting, 0.65 kPa more than as first drawn.
 
     What remains: the far blank (68–74 % at 2.5 m/s or more). The screens' resistance comes from a correlation
-    (±20 %), and their damping of the jets' turbulence is set by hand. The screens must also fill the channel's 4 mm
-    height: a 0.2 mm gap over them would pass about a fifth of the flow.
+    (±20 %), and their damping of the jets' turbulence is set by hand. The two 12 mesh spacers the fab put between
+    them (52 % open) are not in the model: Wieghardt's formula gives them about 12 Pa each, 8 % on the screens' 300.
+    The screens must also fill the channel's 4 mm height: a 0.2 mm gap over them would pass about a fifth of the
+    flow.
   - **The collector works as drawn:** the baffle holes draw within 7–9 % of each other, the two ports split 49/51,
     and the box sits about 280 Pa over the port ends.
 
