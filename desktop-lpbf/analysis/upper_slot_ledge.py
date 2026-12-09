@@ -13,6 +13,11 @@ numbers, treats it as a beam fixed at both ends of the slot (the wall is full he
 It is a hand calculation, not FEA. The O-ring's load per length is an estimate (FKM 75A, 3.53 mm cord, 25 % squeeze), not
 read off a handbook chart for this run.
 
+Superseded later on 2026-12-09 by the FEA (analysis/fea/fea.py cases 1 and 1b, read back by analysis/fea/ledge_check.py):
+with the slot as one window, case 1 put 98.8 MPa at the slot's end (this script's bound, 257 MPa, treats the ledge as a 2D
+beam), which failed case 1's Goodman check, so the slot is now cut as three windows with two ribs (UPPER_SLOT ribs) and
+the ledge sees 17 MPa. This script still takes the slot's full 101 mm as one span; it ignores the ribs.
+
 Run (from the repo root): python desktop-lpbf/analysis/upper_slot_ledge.py   (prints a table; writes nothing)
 """
 from __future__ import annotations

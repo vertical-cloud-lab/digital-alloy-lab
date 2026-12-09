@@ -61,15 +61,20 @@ def load_params(cad_dir: pathlib.Path):
 
 
 def upper_slot(src):
-    """lpbf_low.UPPER_SLOT's half-length and z range, read as text (2026-12-09, decisions.md item 8: the model draws the slot at
-    z 110-114; until then this file put it at iz - 6 to iz - 2, 114-118, where it would cut the lid's O-ring gland).
-    CFD_UPPER_Z="z0,z1" overrides the z range, to re-run the old position on the same code."""
+    """lpbf_low.UPPER_SLOT's half-length, z range and ribs, read as text (2026-12-09, decisions.md item 8: the model draws the slot
+    at z 110-114; until then this file put it at iz - 6 to iz - 2, 114-118, where it would cut the lid's O-ring gland. Later that
+    day the slot became three windows with two ribs, for the ledge over it). CFD_UPPER_Z="z0,z1" overrides the z range, to re-run
+    the old position on the same code, and CFD_UPPER_RIBS=0 leaves the ribs out (one 100 mm window, as in the first z 110 run)."""
     s = src.index("UPPER_SLOT = dict(")
     m = re.search(r"half=([0-9.]+), z=\(([0-9.]+), ([0-9.]+)\)", src[s:s + 200])
     z = (float(m.group(2)), float(m.group(3)))
     if os.environ.get("CFD_UPPER_Z"):
         z = tuple(float(v) for v in os.environ["CFD_UPPER_Z"].split(","))
-    return float(m.group(1)), z
+    r = re.search(r"ribs=\(([-0-9., ]*)\), rib_w=([0-9.]+)", src[s:s + 400])
+    ribs = tuple(float(v) for v in r.group(1).split(",") if v.strip()) if r else ()
+    if os.environ.get("CFD_UPPER_RIBS") == "0":
+        ribs = ()
+    return float(m.group(1)), z, ribs, (float(r.group(2)) if r else 0.0)
 
 
 def model_cavities(src, MP, P):
@@ -137,7 +142,7 @@ def geometry(MP, P, variant="baseline", floor_slot_w=0.0):
         fluid["outlet link"] = (lk[0], lk[1], oy0 - 1, -60.0, zf - 13, zf - 3)
         bx = (bt[0], bt[0] + 40.0) if bt[0] > 0 else (bt[1] - 40.0, bt[1])
         fluid["outlet boot"] = (bx[0], bx[1], oy0 - 8, -60.0, zf - 41, zf - 3)
-        uh, uz = P["_upper"]                                          # the model's slot: x +/-50, z 110-114 (was 114-118)
+        uh, uz = P["_upper"][:2]                                      # the model's slot: x +/-50, z 110-114 (was 114-118)
         fluid["upper slot"] = (-uh, uh, iy, cy, uz[0], uz[1])
         if floor_slot_w:
             # gas-flow.md §7 item 2: a wider floor slot (from the door side, y -94, toward the plate), still over the 35 mm channel
@@ -152,6 +157,12 @@ def geometry(MP, P, variant="baseline", floor_slot_w=0.0):
         "dose chute": (xd - 6.0, xd + 6.0, -dh, dh, 37.0, iz),     # box(xd-6, xd+6, -dose_y, dose_y, 37, lz0), hollow but closed by the roller
         "gas knife body": (-32.0, 32.0, -42.0, -36.0, iz - 14.0, iz - 8.0),
     }
+    if variant == "fix":
+        # the upper slot's two ribs (lpbf_low.UPPER_SLOT ribs, rib_w), through the wall at the exit's width (5 mm; the step,
+        # which this grid draws 4 mm tall like the exit, has them 4 mm wide)
+        uh, uz, ribs, rw = P["_upper"]
+        for n_, xr in enumerate(ribs):
+            solid["upper slot rib %d" % (n_ + 1)] = (xr - rw / 2, xr + rw / 2, iy, cy, uz[0], uz[1])
     return fluid, solid
 
 

@@ -325,13 +325,16 @@ LINER = dict(t=0.5, z_side=(16.0, 104.0), back_up=(48.0, 72.0), back_lo=(16.0, 3
 # (z <= 72) and the recoater rail's screws (z <= 85.5). Its outer 12 mm are 6.35 mm tall, a 1/4 in. end mill's slot; the last 4 mm
 # are 4 mm, a 1/8 in. end mill in two passes. The outer step runs 0.5 mm past the exit at each end (step_extra), so the 1/8 in. tool's
 # shank clears the step's end walls (0.16 mm when both ended at x +/-50: machining.md 2026-12-09). Under the lid O-ring's groove (floor
-# z 117.35) the step (top z 115.18) leaves 2.2 mm of metal, and the exit (top z 114) 3.35 mm; the ledge over the slot is checked in
-# decisions.md (What the 2026-12-09 changes moved). A 316L plenum on the wall's outer face feeds it, through a riser from the inlet
+# z 117.35) the step (top z 115.18) leaves 2.2 mm of metal, and the exit (top z 114) 3.35 mm. With the slot one 100 mm window, that
+# ledge failed fea.py's case 1 (the lid's whole load on the top land: 98.8 MPa at the slot's end, Goodman 1.5 against 2), so it is cut
+# as three windows that leave two ribs at x +/-17 (ribs, rib_w: 5 mm wide through the exit, 4 through the step, whose windows run
+# step_extra past the exit's at every end), which put case 1 back to 53.8 MPa where it was without the slot (decisions.md, What the
+# 2026-12-09 changes moved; analysis/fea/ledge_check.py). A 316L plenum on the wall's outer face feeds it, through a riser from the inlet
 # plenum's top with a throttling valve that sets its share (30-40 L/min of the 180-250). The riser stands at x -24, midway between
 # the inlet plenum's top screws at x -40 and -8 (z 34) and clear of the rail-hole plug screws at x -50 and 10 (z 82): at x 40 (the
 # first try) it sat on a plenum screw's head, and at x 16 (the second) it and its valve stood in the x 10 plug screw's driver path
 # (operations.py A2, 2026-12-09). The valve's ends are face-seal unions, so it goes in and out sideways between the fixed stubs
-UPPER_SLOT = dict(half=50.0, z=(110.0, 114.0), step_h=6.35, exit_depth=4.0, step_extra=0.5,
+UPPER_SLOT = dict(half=50.0, z=(110.0, 114.0), step_h=6.35, exit_depth=4.0, step_extra=0.5, ribs=(-17.0, 17.0), rib_w=5.0,
                   riser=dict(x=-24.0, y=127.0, od=12.7, wall=0.89, valve_z=(52.0, 82.0), gland_od=19.0, gap=0.5))
 
 # --------------------------------------------------------------------------------------------
@@ -351,18 +354,31 @@ def rbox(x0, x1, y0, y1, z0, z1, r=3.0, edges="|Z"):
 _AX = {"x": V(1, 0, 0), "y": V(0, 1, 0), "z": V(0, 0, 1), "-x": V(-1, 0, 0), "-y": V(0, -1, 0), "-z": V(0, 0, -1)}
 
 
-def upper_slot_tool(iy, cy, grow=0.0):
-    """the upper inlet slot through the back wall (UPPER_SLOT, frame op FR-14): a stadium 6.35 tall from the outer face to 4 mm
-    short of the inner face, then 4 tall through it. grow > 0 gives the plenum flange's opening (the outer step, grown)."""
+def upper_slot_tool(iy, cy, grow=0.0, ribs=True):
+    """the upper inlet slot through the back wall (UPPER_SLOT, frame op FR-14): stadiums 6.35 tall from the outer face to 4 mm
+    short of the inner face, then 4 tall through it, as three windows that leave the two ribs (UPPER_SLOT ribs, rib_w; the step's
+    windows run step_extra past the exit's at every end). grow > 0 gives the plenum flange's opening (the outer step, grown);
+    ribs=False, one window (the plenum flange's opening)."""
     U = UPPER_SLOT
     zc = sum(U["z"]) / 2
-    def stadium(h_, y0, y1, extra=0.0):
+    def stadium(h_, y0, y1, x0, x1):
         r_ = h_ / 2 + grow
-        xc = U["half"] + extra - h_ / 2
-        return cq.Solid.makeBox(2 * xc, y1 - y0, 2 * r_, V(-xc, y0, zc - r_)).fuse(
-            cq.Solid.makeCylinder(r_, y1 - y0, V(-xc, y0, zc), V(0, 1, 0))).fuse(cq.Solid.makeCylinder(r_, y1 - y0, V(xc, y0, zc), V(0, 1, 0))).clean()
+        a, b = x0 + h_ / 2, x1 - h_ / 2
+        return cq.Solid.makeBox(b - a, y1 - y0, 2 * r_, V(a, y0, zc - r_)).fuse(
+            cq.Solid.makeCylinder(r_, y1 - y0, V(a, y0, zc), V(0, 1, 0))).fuse(cq.Solid.makeCylinder(r_, y1 - y0, V(b, y0, zc), V(0, 1, 0))).clean()
+    def windows(extra):
+        e = [-U["half"] - extra]
+        for xc in (sorted(U["ribs"]) if ribs else ()):
+            e += [xc - U["rib_w"] / 2 + extra, xc + U["rib_w"] / 2 - extra]
+        e.append(U["half"] + extra)
+        return list(zip(e[0::2], e[1::2]))
     yi = iy + U["exit_depth"]
-    return stadium(U["z"][1] - U["z"][0], iy - 1.0, yi + 0.01).fuse(stadium(U["step_h"], yi, cy + 1.0, U["step_extra"])).clean()
+    cuts = [stadium(U["z"][1] - U["z"][0], iy - 1.0, yi + 0.01, x0, x1) for x0, x1 in windows(0.0)]
+    cuts += [stadium(U["step_h"], yi, cy + 1.0, x0, x1) for x0, x1 in windows(U["step_extra"])]
+    out = cuts[0]
+    for c_ in cuts[1:]:
+        out = out.fuse(c_)
+    return out.clean()
 
 
 def cyl(r, p0, axis, length):
@@ -935,7 +951,8 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
         ("FR-12", "O2 sample: SAE-4 port in the right wall", sae_tool((cx, -40, 18), "-x", P["wall"])),
         ("FR-13", "through-beam: M6 x 0.75 tapped through each side wall, Ø10.8 x 1.32 O-ring counterbore outside", fuse(beam)),
         ("FR-14", "upper inlet slot 100 x 4 through the back wall at z 110-114, round ends: its outer 12 mm 6.35 tall (1/4 in. end mill), "
-                  "the last 4 mm 4 tall (1/8 in. end mill, two passes) (decisions.md item 8)", upper_slot_tool(iy, cy)),
+                  "the last 4 mm 4 tall (1/8 in. end mill, two passes), as three windows that leave two ribs at x +/-17 (decisions.md item 8)",
+         upper_slot_tool(iy, cy)),
     ]
     ch = outer.cut(opening).cut(*[t for _, _, t in fops[4:]])
     CHAMBER_OPS["frame"] = dict(blank=fr_blank, ops=fops, part=ch)          # part: before joints.py adds the fastener holes
@@ -996,7 +1013,7 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     U_ = UPPER_SLOT
     zpu = sum(U_["z"]) / 2
     plen_up = fuse([rbox(-76, 76, cy, cy + 6, 98, 120, 4, "|Y"), rbox(-57, 57, cy, cy + 24, 101, 119, 4, "|Y")])
-    plen_up = plen_up.cut(box(-54, 54, cy + 6, cy + 21, 104, 116)).cut(upper_slot_tool(iy, cy + 7.0))
+    plen_up = plen_up.cut(box(-54, 54, cy + 6, cy + 21, 104, 116)).cut(upper_slot_tool(iy, cy + 7.0, ribs=False))
     hi_up, ri_up = fit_loop((U_["half"] + U_["step_extra"] + 1.5, U_["step_h"] / 2 + 1.5), 1.5)[0], 1.5     # 1.5 mm outside the flange's opening
     plen_up = plen_up.cut(ring_loop("y", (0, 0, zpu), hi_up, F["width"], (cy - 0.01, cy + F["depth"]), ri_up))
     R_ = U_["riser"]

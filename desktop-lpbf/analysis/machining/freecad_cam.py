@@ -67,7 +67,8 @@ its one "profile every inner wire of the outer face" op would have profiled the 
 upper slot with a 6.35 mm tool. Each feature now has its own op, on its own loop of model edges (pick_edges): the
 inlet slot a Profile on its edges, the seat and the obround slot Adaptive, the upper slot's outer step a straight slot
 down its centerline with T9 (a Custom op: kind "slot_line"; Path's internal feed unit is mm/s, the post writes mm/min),
-and its 4 mm exit a Profile with T15, a long 1/8 in. end mill. The left wall's purge passage (a plain 4 mm hole under the
+and its 4 mm exit a Profile with T15, a long 1/8 in. end mill. Later that day the upper slot became three windows with two
+ribs between them (for the ledge over it, decisions.md), so it is three slot_line ops and three exit profiles. The left wall's purge passage (a plain 4 mm hole under the
 LW purge port) is drilled 4.2 so the 1/8 in. tube slides through.
 """
 import json
@@ -257,12 +258,15 @@ SETUPS = [
         # helix_d: the obround is 20.5 wide, too narrow for Adaptive's default entry helix (the tool's diameter)
         ("BW window obround slot R10.25 through, adaptive", "adaptive_in", 3, None,
          dict(edges="bw_slot", start=106.5, final=94.5, step=12.0, stepover=10, helix_d=5.0)),
-        # FR-14: the outer 12 mm, 6.35 tall: T9 straight down the centerline (model z 112, x -47.325..47.325, the step ending
-        # 0.5 mm past the exit since 2026-12-09; setup X = model z, Y = model x, Z = model y), 3 mm a pass, at a slotting chip load
-        ("Upper inlet slot 100 x 6.35, outer 12 mm, slotted on its centerline", "slot_line", 9, 0.001,
-         dict(x=112.0, y0=-47.325, y1=47.325, start=111.0, levels=(108.0, 105.0, 102.0, 99.0))),
-        ("Upper inlet slot exit 100 x 4 through, profile", "profile_edges", 15, None,
-         dict(edges="upper_exit", start=99.0, final=94.5, step=1.0, extra=0.0)),
+        # FR-14: the outer 12 mm, 6.35 tall: T9 straight down the centerline of each of its three windows (model z 112; the
+        # windows x -50.5..-19, -15..15 and 19..50.5, which leave the two ribs at x +/-17 (lpbf_low.UPPER_SLOT, later on
+        # 2026-12-09) and run 0.5 mm past the exit's windows at every end; setup X = model z, Y = model x, Z = model y), 3 mm a
+        # pass, at a slotting chip load; then each window's 4 mm exit profiled with T15
+        *[("Upper inlet slot 6.35 tall, outer 12 mm, window %d of 3, slotted on its centerline" % (n_ + 1), "slot_line", 9, 0.001,
+           dict(x=112.0, y0=a_, y1=b_, start=111.0, levels=(108.0, 105.0, 102.0, 99.0)))
+          for n_, (a_, b_) in enumerate(((-47.325, -22.175), (-11.825, 11.825), (22.175, 47.325)))],
+        *[("Upper inlet slot exit 4 tall through, window %d of 3, profile" % (n_ + 1), "profile_edges", 15, None,
+           dict(edges="upper_exit_%d" % (n_ + 1), start=99.0, final=94.5, step=1.0, extra=0.0)) for n_ in range(3)],
         ("Back wall: argon port, BW clamp and light-bracket holes, plenum inserts and pins, rail holes", "wall", None,
          None, dict(wall=180)),
     ]),
@@ -557,7 +561,10 @@ def run_cam():
         "bw_slot": (1, 106.5, (-142.0, -90.0, 12.0, 43.0)),       # its obround slot, in the seat's floor
         # FR-14's 4 mm exit, on the step floor at y 99: that ring is two faces with no inner wire, so the loop is the
         # edges lying in the window (the step's own outline, z 108.8-115.2, is outside it)
-        "upper_exit": (1, 99.0, (-50.01, 50.01, 109.99, 114.01), "edges"),
+        # (three windows since the ribs: x -50..-19.5, -14.5..14.5, 19.5..50)
+        "upper_exit_1": (1, 99.0, (-50.01, -19.49, 109.99, 114.01), "edges"),
+        "upper_exit_2": (1, 99.0, (-14.51, 14.51, 109.99, 114.01), "edges"),
+        "upper_exit_3": (1, 99.0, (19.49, 50.01, 109.99, 114.01), "edges"),
     }
 
     def pick_edges(part, key):

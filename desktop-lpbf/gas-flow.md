@@ -403,17 +403,17 @@ case at 200 + 40 L/min has 178,251 cells, the same mesh as round 6's `fix200`, s
 for the CFD since; at z 110–114 it has 178,407. One run: coarse mesh, 800 iterations, outlet left (`fix200_z110`,
 [`cfd_1209.json`](analysis/out/cfd/cfd_1209.json)).
 
-| | Slot at z 114–118 (round 6, `fix200`) | **Slot at z 110–114 (`fix200_z110`)** | No upper slot (round 6, `fix200_noup`) |
-|---|---|---|---|
-| Speed at 3 mm over Ø75: mean (min–max), CoV | 2.94 (2.60–3.32), 6 % | 2.95 (2.61–3.33), 6 % | 2.97 (2.64–3.30), 6 % |
-| Speed over Ø75 at 1 / 3 / 10 mm, mean (m/s) | 2.19 / 2.94 / 2.34 | 2.19 / 2.95 / 2.34 | 2.21 / 2.97 / 2.41 |
-| Pressure drop, inlet flange to outlet flange | 587 Pa | 587 Pa | 467 Pa |
-| Under the slide (z 121): mean speed, direction | 0.29 m/s toward the door | 0.20 m/s toward the door | 0.40 m/s toward the back wall |
-| Mean speed at z 117 / z 110 (m/s) | 0.93 / 0.60 | 0.76 / 0.88 | 0.73 / 0.31 |
-| Gas over the plate at z 30–120 mm flowing back toward the inlet | 9 % | 9 % | 64 % |
-| Condensate from 1–10 mm: near the window; into the slide recess | 4.3 %; 0.1 % (2 of 1,500) | 3.2 %; 0.3 % (4) | 10.9 %; 4.2 % |
-| Condensate from 10–30 mm: near the window; into the slide recess | 11.9 %; 0.2 % (3 of 1,500) | 12.2 %; 0.9 % (13) | 37.7 %; 16.3 % |
-| Spatter into the slide footprint, 100 / 150 µm | 2 / 9 % | 1 / 9 % | 2 / 10 % |
+| | Slot at z 114–118 (round 6, `fix200`) | Slot at z 110–114, one window (`fix200_z110`) | **Slot at z 110–114, two ribs (`fix200_z110_ribs`)** | No upper slot (round 6, `fix200_noup`) |
+|---|---|---|---|---|
+| Speed at 3 mm over Ø75: mean (min–max), CoV | 2.94 (2.60–3.32), 6 % | 2.95 (2.61–3.33), 6 % | 2.94 (2.59–3.30), 6 % | 2.97 (2.64–3.30), 6 % |
+| Speed over Ø75 at 1 / 3 / 10 mm, mean (m/s) | 2.19 / 2.94 / 2.34 | 2.19 / 2.95 / 2.34 | 2.18 / 2.94 / 2.34 | 2.21 / 2.97 / 2.41 |
+| Pressure drop, inlet flange to outlet flange | 587 Pa | 587 Pa | 586 Pa | 467 Pa |
+| Under the slide (z 121): mean speed, direction | 0.29 m/s toward the door | 0.20 m/s toward the door | 0.22 m/s toward the door | 0.40 m/s toward the back wall |
+| Mean speed at z 117 / z 110 (m/s) | 0.93 / 0.60 | 0.76 / 0.88 | 0.70 / 0.86 | 0.73 / 0.31 |
+| Gas over the plate at z 30–120 mm flowing back toward the inlet | 9 % | 9 % | 16 % | 64 % |
+| Condensate from 1–10 mm: near the window; into the slide recess | 4.3 %; 0.1 % (2 of 1,500) | 3.2 %; 0.3 % (4) | 5.8 %; 0.7 % (10) | 10.9 %; 4.2 % |
+| Condensate from 10–30 mm: near the window; into the slide recess | 11.9 %; 0.2 % (3 of 1,500) | 12.2 %; 0.9 % (13) | 17.1 %; 1.2 % (18) | 37.7 %; 16.3 % |
+| Spatter into the slide footprint, 100 / 150 µm | 2 / 9 % | 1 / 9 % | 1 / 9 % | 2 / 10 % |
 
 - **The bed doesn't see the move.** The speeds over the plate, the bed shear and the pressure drop are the same to the
   digits shown.
@@ -424,6 +424,15 @@ for the CFD since; at z 110–114 it has 178,407. One run: coarse mesh, 800 iter
   wanders by about ±25 % over the iterations (§0.7), so the rise from the old height is a trend, not a measured factor.
 - **So the slot stays at z 110–114**, where the lid's gland puts it. The riser's valve sets its flow; a higher flow, the
   fine mesh and the 140 + 30 L/min case were not re-run.
+- **Two ribs across it, later the same day.** As one 100 mm window the slot left a ledge under the lid's land that failed
+  the chamber FEA's worst case ([`decisions.md`](decisions.md#what-the-2026-12-09-changes-moved)), so the frame now cuts it
+  as three windows with two ribs at x ±17, 5 mm wide through its 4 mm exit (`lpbf_low.UPPER_SLOT` ribs; `make_case.py`
+  reads them, and `CFD_UPPER_RIBS=0` leaves them out). They take 40 of its 400 mm². Re-run the same way
+  (`fix200_z110_ribs`, 188,667 cells, [`cfd_1209ribs.json`](analysis/out/cfd/cfd_1209ribs.json)): the bed is as it was
+  (2.94 m/s at 3 mm, CoV 6 %, 586 Pa), and the sweep under the slide still runs toward the door at 0.22 m/s. Slightly
+  more of the risen condensate reaches the recess, 0.7 % and 1.2 % (10 and 18 of 1,500) against 0.3 % and 0.9 %, still
+  far below the 4.2 % and 16.3 % with no slot. Gas flowing back over the plate at z 30–120 goes from 9 % to 16 % (64 %
+  with no slot). One coarse run each, in a region that wanders by about ±25 % over the iterations, so these are trends.
 
 ![Mid-plane with the upper slot at z 110-114](analysis/out/cfd/midplane_fix200_z110_1209.png)
 
@@ -938,10 +947,14 @@ own json, so put that file back afterwards (`git checkout -- desktop-lpbf/analys
 
 ```bash
 M=desktop-lpbf/analysis/cfd; D=desktop-lpbf/cad; PY=/tmp/venv/bin/python; C=/tmp/cfd-1209
-CFD_UPPER_Z=114,118 $PY $M/make_case.py --res coarse --variant fix --q-lpm 200 --upper-lpm 40 --iters 800 --out $C/fix200_z114 --cad-dir $D   # 178,251 cells, as round 6
-$PY $M/make_case.py --res coarse --variant fix --q-lpm 200 --upper-lpm 40 --iters 800 --out $C/fix200_z110 --cad-dir $D
+CFD_UPPER_RIBS=0 CFD_UPPER_Z=114,118 $PY $M/make_case.py --res coarse --variant fix --q-lpm 200 --upper-lpm 40 --iters 800 --out $C/fix200_z114 --cad-dir $D   # 178,251 cells, as round 6
+CFD_UPPER_RIBS=0 $PY $M/make_case.py --res coarse --variant fix --q-lpm 200 --upper-lpm 40 --iters 800 --out $C/fix200_z110 --cad-dir $D
 $M/run_case.sh $C/fix200_z110                                                        # about 6 min
 $PY $M/post.py --tag 1209 --variant $C/fix200_z110                                   # cfd_1209.json and the _1209 figures
+# with the slot's two ribs (the model since later on 2026-12-09); CFD_UPPER_RIBS=0 on make_case.py rebuilds fix200_z110
+$PY $M/make_case.py --res coarse --variant fix --q-lpm 200 --upper-lpm 40 --iters 800 --out $C/fix200_z110_ribs --cad-dir $D   # 188,667 cells
+$M/run_case.sh $C/fix200_z110_ribs
+$PY $M/post.py --tag 1209ribs --variant $C/fix200_z110_ribs                         # cfd_1209ribs.json and the _1209ribs figures
 ```
 
 Docker image `opencfd/openfoam-run:2406` (OpenFOAM v2406), run with `--memory=3g --cpus=1.5` on 2026-11-20 and with

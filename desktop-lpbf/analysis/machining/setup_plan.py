@@ -408,7 +408,7 @@ def main():
                      "(T8); not programmed: the M6 x 0.75 and M4 taps, the port tool T14", A=90),
                   op("F-S3-3", "back: inlet slot 120 x 8 through, argon SAE-4 port, 7 inlet-plenum M4 STI holes and 2 Ø3 pin holes, 4 rail holes M4 "
                      "tapped THROUGH (the plugs' bonded seal washers seat on the as-faced wall); since 2026-12-09 the BW window's seat (4.5 deep) and "
-                     "obround slot R10.25 through, the upper inlet slot (FR-14: 100 x 6.35 x 12 deep, then 100 x 4 through), the upper plenum's 4 M4 "
+                     "obround slot R10.25 through, the upper inlet slot (FR-14: 100 x 6.35 x 12 deep, then 100 x 4 through, as three windows that leave two ribs), the upper plenum's 4 M4 "
                      "STI holes and 2 Ø3 pin holes, and 5 M4 x 10 holes (the BW clamp frame's 3, the layer light bracket's 2)",
                      ["FR-08", "FR-09", "FR-14", "BW port", "J:plenum_in", "J:plenum_in_pins", "J:plenum_up", "J:plenum_up_pins", "J:rail"], "T5",
                      t_mill(v["FR-08"], "T5", "slot")[0] + t_mill(v["FR-09"], "T5")[0] + 1.0 + t_holes(7, 11.5, ["spot", "drill", "tap"])
@@ -416,7 +416,7 @@ def main():
                      + t_mill(PORT_CM3["bw_seat_and_slot"], "T3")[0] + t_mill(v.get("FR-14", 0.0), "T5", "slot")[0] + 4.0
                      + t_holes(4, 7.5, ["spot", "drill", "tap"]) + t_holes(2, 5.5, ["drill", "ream"]) + t_holes(5, 10, ["spot", "drill", "tap"]),
                      "programmed: the inlet slot profiled with T5 in 3 mm steps; the BW seat adaptive with T5 and its slot with T3; the upper slot's "
-                     "outer step slotted with T5 on its centerline, 3 mm a pass, and its 4 mm exit profiled with T19 (1/8 in., 22 mm out), 1 mm a "
+                     "outer step slotted with T5 on each window's centerline, 3 mm a pass, and their 4 mm exits profiled with T19 (1/8 in., 22 mm out), 1 mm a "
                      "pass (the 4 min added for it); the port helix-milled to its 25/64 in. tap drill with T5 and its Ø4 passage drilled 4.2 mm "
                      "(T8; 3.3 mm until 2026-12-09); inserts 4.2 mm (T8); pins 2.9 mm (T17); rail and clamp holes 3.3 mm (T7); not programmed: spot "
                      "drills, the SAE port tool T14 (spot face, cone, 7/16-20 thread), the STI taps T11, the M4 tap T10, the 3 mm reamer", A=180),
