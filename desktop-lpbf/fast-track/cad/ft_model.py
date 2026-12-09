@@ -5,8 +5,11 @@ One model, five states, in the order the parts arrive (``STATES``):
   S1     optics bench: laser, scan head, lens and RTC4 (or RTC5) on the T-slot frame, guide laser onto a target
   S2     the stainless box closed round the beam: window, beam tube, interlocks; full power into a water-cooled dump
   FT-0   single-track bench: heated plate on a fixed rod in the well block, gas, O2 analyzer; layers spread by hand
-  FT-1   purge-box LPBF: the rod goes to a Zaber X-VSR20A under the box, a Zaber X-LSM100B moves a hopper-blade
-  FT-1V  the same deck cassette, rod drive and optics moved onto an Ideal Vacuum 12 in cube with a pump-purge kit
+  FT-1   purge-box LPBF (FT-1T3): three sub-size E8 bar blanks on a 112 x 51 plate in a heated well block, the rod
+         on a Zaber X-VSR20A under the box, a Zaber X-LSM150B moving a hopper-blade; the Ø40 plate and a Ø25
+         sleeve swap in by hand (bed='d40', 'd25')
+  FT-1V  the Ø40 cassette, rod drive and optics moved onto an Ideal Vacuum 12 in cube with a pump-purge kit; the
+         cube (289.6 mm inside) can't take the X-LSM150B, so FT-1V keeps an X-LSM100B on its own 245 mm deck
 
 Run:  python desktop-lpbf/fast-track/cad/ft_model.py            # builds every state, writes out/ft-*.step
       xvfb-run -a python desktop-lpbf/fast-track/cad/ft_render.py   # renders (img/)
@@ -22,9 +25,14 @@ Saginaw SCE-16EL1208SSLP). The rest are envelopes from published dimensions or e
 here is copied from a vendor CAD file. Every part carries its parts.csv line (L1, M2, E1, ...), an MK number for a part
 we make (``MADE``), or a MON number for the monitoring parts (``MON``).
 
-build(state, pz, hx, lid_open=False, piston="zaber", monitoring=True): ``piston="thorlabs"`` draws the PCard route's
-MTS50/M-Z8 standing on end in place of the X-VSR20A; ``monitoring=False`` leaves out the MON parts; ``lid_open=True``
-(box states) takes the beam tube's centre section off and opens the door by P['door_open_deg'].
+build(state, pz, hx, lid_open=False, piston="zaber", monitoring=True, bed=None): ``piston="thorlabs"`` draws the PCard
+route's MTS50/M-Z8 standing on end in place of the X-VSR20A; ``monitoring=False`` leaves out the MON parts;
+``lid_open=True`` (box states) takes the beam tube's centre section off and opens the door by P['door_open_deg'];
+``bed`` picks FT-1's plate ("t3", the default; "d40" or "d25" for the hand swaps; FT-0 and FT-1V are always "d40").
+
+FT-1T3 (2026-12-09, PR 294 from PR 339's tensile-bars.md §5.3, §5.4 and §10): FT-1's bed is the 112 x 51 T3 plate
+(``T3``), the X-LSM150B (``RC150``) carries a 57 mm hopper, the box's window stack takes Edmund #29-606 (Ø100 x 5
+fused silica, ``P["win_t3"]``) and the deck grows to 298 mm on the box's panel studs. The Ø25 sleeve is ``D25``.
 """
 from __future__ import annotations
 
@@ -309,39 +317,64 @@ class Part:
 
 # Parts we make (MK numbers): what each is, from what, and in which states it exists.
 MADE = {
-    "MK-01": "deck plate, 245 x 245 x 10 mm 6061: carries the whole cassette from box to cube",
-    "MK-02": "window ring, retaining flange with the beam tube's lower spigot, (box only) inner clamp ring, 6061; "
-             "cover-slide holder (Ø44) and, in the cube, its drop tube",
-    "MK-03": "well block, 80 x 80 x 40 mm 6061, Ø40.00 bore, four Ø6.1 x 21 heater holes and a TC hole from -x, overflow slot",
-    "MK-04": "heater plate, Ø39.8 x 24 mm 6061, two Ø6.1 x 21 axial heater holes, TC hole, lead grooves, rod socket, rope groove",
-    "MK-05": "substrate discs, Ø39.8 x 6 mm 6061, three M2 countersunk screws at r = 17.1 mm",
+    "MK-01": "deck plates, 10 mm 6061: 298 x 245 in the box (FT-0, FT-1; on the box's four panel studs, nuts in "
+             "counterbores, carries the X-LSM150B and both beds' overflow cups) and 245 x 245 in the cube (FT-1V, M6 "
+             "into MK-14, carries the X-LSM100B)",
+    "MK-02": "window stack, 6061. Box (S2 on): Ø120 window ring with a Ø100 seat for Edmund #29-606 (Ø100 x 5 fused "
+             "silica), retaining flange with the beam tube's spigot and 8 M4 flat heads, Ø120 inner clamp ring, "
+             "cover-slide holder with a Ø88 opening for a Ø101.6 x 1.1 slide. Cube (FT-1V): the round-2 Ø50.8 stack, "
+             "the Ø44 holder and its drop tube",
+    "MK-03": "Ø40 well block, 80 x 80 x 40 mm 6061, Ø40.00 bore, four Ø6.1 x 21 heater holes and a TC hole from -x, "
+             "overflow slot (FT-0, FT-1V; a hand swap on FT-1)",
+    "MK-04": "Ø40 heater plate, Ø39.8 x 24 mm 6061, two Ø6.1 x 21 axial heater holes, TC hole, lead grooves, rod socket, "
+             "rope groove",
+    "MK-05": "Ø40 substrate discs, Ø39.8 x 6 mm 6061, three M2 countersunk screws at r = 17.1 mm",
     "MK-06": "piston rods, 1/2 in. thin-wall 304 tube with a potted lead plug: one for the box, one 21 mm longer for the cube",
     "MK-07": "rod gland plate, two O-rings (rated for rough vacuum so it moves to the cube unchanged), 4 x M5",
-    "MK-08": "hopper (bent 304), cord clamp, arm and carriage bracket",
+    "MK-08": "Ø40 hopper (bent 304, 46 mm blade), cord clamp, arm and carriage bracket (FT-1V; swapped in with MK-03 on "
+             "FT-1)",
     "MK-09": "scan-head flange plate, 12 mm 6061: bolts to the head's entrance face, hangs between both cross-beams on "
              "angle brackets, with a top flange on the beams and three gussets; on g3 (the default) also a 10 mm support "
              "plate on the head's far face between both cross-beams, with its own angle brackets",
-    "MK-10": "beam tube: lens collar (floor ring, Ø50 spigot) and a centre section split in two half-shells with 2 toggle "
-             "clamps: long (box), short (cube)",
-    "MK-11": "slot nozzle and exhaust collector, 304",
-    "MK-12": "stage shield, bent 304 sheet with a slot for the carriage bracket",
+    "MK-10": "beam tube: lens collar (floor ring, spigot) and a center section split in two half-shells with 2 toggle "
+             "clamps: long, Ø95 x Ø88, for the box's Ø100 window; short, the round-2 size, for the cube",
+    "MK-11": "Ø40 slot nozzle (45 x 4) and exhaust collector, 304 (FT-0, FT-1V; swapped in with MK-03 on FT-1)",
+    "MK-12": "stage shield, bent 304 sheet with a slot for the carriage bracket: 51 mm longer for the X-LSM150B (box) "
+             "than for the X-LSM100B (cube)",
     "MK-13": "cube top plate: Ideal Vacuum blank P108171 bored for the window ring and the camera port",
     "MK-14": "cube bottom plate: blank bored for the rod gland, tapped for the deck and the gland",
     "MK-15": "piston-stage bracket plate, riser and rod-end block (clamp, lead pocket, AE face)",
-    "MK-16": "overflow cup, 304",
+    "MK-16": "Ø40 overflow cup, 304",
     "MK-17": "FT-0 rod collar and lead terminal bracket (hold the plate at the powder plane until the stage arrives)",
-    "MK-18": "guide-laser target stand (S1), anodised 6061",
-    "MK-19": "camera port: window ring with a Ø1 in. window and a cover slide (box door; cube top plate bore)",
-    "MK-20": "camera post, clamp and Scheimpflug wedge (2.9 deg box, 1.9 deg cube)",
+    "MK-18": "guide-laser target stand (S1), anodized 6061",
+    "MK-19": "camera port: window ring with a Ø1 in. window and a cover slide (box door at (-95, -50), out past the Ø100 "
+             "window stack; cube top plate bore)",
+    "MK-20": "camera post, clamp and Scheimpflug wedges: 1.7 deg (8 mm lens, FT-1's T3 plate) and 3.4 deg (16 mm lens, "
+             "FT-0 and the Ø40 or Ø25 swaps) in the box, 2.3 deg in the cube",
     "MK-21": "light ports: window rings on the box's left and front walls; bores in the cube's left plate and door",
     "MK-22": "coaxial branch adapter: cage-cube plate on the head flange, collimator saddle",
-    "MK-23": "deck clamps (4) on the box's panel studs",
+    "MK-23": "dropped with FT-1T3: the box's 298 mm deck (MK-01) sits on the panel studs with its nuts in counterbores",
+    "MK-24": "T3 well block, 132 x 91 x 40 mm 6061: 112.2 x 51.2 R5 bore, four Ø6.1 x 21 heater holes from the end "
+             "faces (two each end, 35.55 mm either side of the plate's center), TC hole from -x, overflow slot at +x "
+             "(PR 339 §10.2)",
+    "MK-25": "T3 heater plate, 112 x 51 R4.9 x 24 mm 6061: four Ø6.1 x 21 heater holes and a TC hole from below, lead "
+             "grooves to the rod socket on the Ø40's center (8.5 mm in front of the plate's), rope groove, four M3 "
+             "counterbored clearance holes and two Ø4 dowel pins for the substrate",
+    "MK-26": "T3 substrates, 112 x 51 R4.9 x 6 mm 6061 (from 2-1/4 in. bar): four M3 taps and two Ø4 dowel holes from "
+             "below; three 104 x 13 bar blanks a build (PR 339 §10.1)",
+    "MK-27": "T3 slot nozzle (120 x 4 slot, 15 mm plenum, 30-hole distributor) and exhaust collector (125 x 6 opening, "
+             "baffle, rear manifold, two end ports into the tee), 304",
+    "MK-28": "T3 hopper (bent 304, 30 x 57 x 95, ~125 cm3, hollow V with a 1.5 mm outlet slit), cord clamp, arm and "
+             "carriage bracket for the X-LSM150B",
+    "MK-29": "Ø25 set for small loads (15 g): sleeve in the Ø40 well with a Ø46 flange (flat at x 21, 3 x M3), Ø24.8 "
+             "substrate disc and heater plate, and a 30 mm outlet insert for the T3 hopper",
+    "MK-30": "T3 overflow cup, 304, under the block's +x slot",
 }
 
 # Monitoring parts (MON numbers; product suggestions, prices for the lead to read). first = first state that has it.
 MON = {
     "MON1": dict(first="FT-0", what="layer camera: Raspberry Pi HQ Camera (IMX477, C/CS mount) + 16 mm C-mount lens "
-                 "(+ 25 mm for FT-1V), Thorlabs FESH1000 short-pass in front, Pi 5 camera cable; through MK-19"),
+                 "(+ 8 mm for FT-1's T3 plate, + 25 mm for FT-1V), Thorlabs FESH1000 short-pass in front, Pi 5 camera cable; through MK-19"),
     "MON2": dict(first="FT-0", what="raking light from -x at 15 deg: Thorlabs mounted white LED (MCWHL7 class) + SM1 "
                  "tube with an aspheric condenser (ACL2520U class) + LEDD1B driver (TTL, fired in turn by the Pi)"),
     "MON3": dict(first="FT-0", what="raking light from -y at 30 deg over the nozzle: as MON2 (parts.csv MON2 has both, "
@@ -968,8 +1001,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Stud nuts and washers in the deck's counterbores (4)", comp(nuts), C["ss_dark"], "MK-01", "cassette")
         # window stack on the thin door: inner clamp ring under it
         W3 = P["win_t3"]
-        add("Inner clamp ring, Ø140 (MK-02)", tube(W3["ring_or"], W3["ring_ir"], (wx, wy, L["roof_in"] - 6), "z", 6),
-            C["alu"], "MK-02", "enclosure")
+        add(f"Inner clamp ring, Ø{2 * W3['ring_or']:g} (MK-02)",
+            tube(W3["ring_or"], W3["ring_ir"], (wx, wy, L["roof_in"] - 6), "z", 6), C["alu"], "MK-02", "enclosure")
         win_ring_z = L["roof_out"]
     else:
         win_ring_z = L["roof_out"] if cube else None
