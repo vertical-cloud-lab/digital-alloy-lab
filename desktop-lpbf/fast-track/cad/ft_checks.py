@@ -550,7 +550,7 @@ def door_swing(state="FT-1", max_deg=90, step=1.0, camera=True):
 PLATE_GROUP = ("Substrate", "Heater plate", "Fiberglass rope wiper", "Fibreglass rope wiper", "Plate heater",
                "Dowel pins", "Substrate screws", "Plate thermocouple", "Piston rod", "Potted lead plug")
 BLOCK_GROUP = ("Well block", "Well-block heaters", "Well-block thermocouple", "Slot nozzle", "Exhaust collector",
-               "PEEK base plate", "Ø25 sleeve")
+               "PEEK base plate", "Deflector pin", "Porous strip", "Ø25 sleeve")
 UNDONE = (("Slot nozzle", "Argon feed tube"), ("Exhaust collector", "Exhaust branches"),
           ("Exhaust collector", "Exhaust hose"),                     # fittings undone before the block comes out
           ("Well block", "Macor standoffs"), ("Ø25 sleeve", "Macor standoffs"),     # seated: apart after the first step

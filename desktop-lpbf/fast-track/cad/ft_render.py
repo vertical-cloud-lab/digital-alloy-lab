@@ -149,7 +149,7 @@ SUBS = {
           "face from both cross-beams (g3 gantry), lens axis at y -30",
     "S2": "Saginaw 16 x 12 x 8 in. box on the rails; window, split beam tube, D4NS-2CF tongue switches: Class 1; 1 kW dump at the plate",
     "FT-0": "well block, plate on a collar-held rod, argon nozzle; 48 mm spreader bar; layer camera, raking lights, TCs",
-    "FT-1": "FT-1T3: three bar blanks on the 112 x 51 plate in a 132 x 91 block; X-LSM150B, 57 mm hopper-blade; "
+    "FT-1": "FT-1T3: three bar blanks on the 112 x 51 plate in a 136 x 91 block; X-LSM150B, 57 mm hopper-blade; "
             "Ø100 window; rod on the X-VSR20A; AE sensor",
     "FT-1V": "deck cassette, gland, window stack and stages moved onto a 12 in. cube; cover slide on a drop tube; pump-purge",
 }
@@ -448,7 +448,7 @@ BED_DROP = ("Argon regulator", "Exhaust HEPA", "Trace O2", "Exhaust main", "Stud
 def t3_bed():
     """FT-1T3's bed close up with the box, door and optics hidden: the T3 plate with its blanks, block, nozzle and
     collector, hopper at its lasing park, the X-LSM150B; then the Ø40 and the Ø25 swapped in, from the same view."""
-    subs = {"t3": "FT-1T3: 112 x 51 plate (three 104 x 13 bar blanks, dark), 132 x 91 x 40 block, 120 mm slot nozzle "
+    subs = {"t3": "FT-1T3: 112 x 51 plate (three 104 x 13 bar blanks, dark), 136 x 91 x 40 block, 120 mm slot nozzle "
                   "(front), 125 mm collector with end ports, tee; hopper at x 76.5; red: the beam over the blanks",
             "d40": "the Ø40 swapped in by hand: its own block, nozzle and collector, overflow cup and 46 mm hopper; "
                    "the rod and the X-LSM150B stay",
