@@ -149,7 +149,8 @@ SUBS = {
           "face from both cross-beams (g3 gantry), lens axis at y -30",
     "S2": "Saginaw 16 x 12 x 8 in. box on the rails; window, split beam tube, D4NS-2CF tongue switches: Class 1; 1 kW dump at the plate",
     "FT-0": "well block, plate on a collar-held rod, argon nozzle; 48 mm spreader bar; layer camera, raking lights, TCs",
-    "FT-1": "rod clamped in the rod-end block on the X-VSR20A; X-LSM100B, shield, arm and hopper-blade on the deck; AE sensor",
+    "FT-1": "FT-1T3: three bar blanks on the 112 x 51 plate in a 132 x 91 block; X-LSM150B, 57 mm hopper-blade; "
+            "Ø100 window; rod on the X-VSR20A; AE sensor",
     "FT-1V": "deck cassette, gland, window stack and stages moved onto a 12 in. cube; cover slide on a drop tube; pump-purge",
 }
 
@@ -174,8 +175,9 @@ def sections():
         add_parts(pl, parts, clip=True, hide=CONTEXT + ("Bench top", "T-slot base", "120 mm fan"))
         beam(pl, s, 0.3)
         cam(pl, SEC)
-        img = caption(shot(pl), f"{s}: section through the plate (y = 0)",
-                      "plate at the start of a build; red: the scanned-beam envelope over the Ø40 field")
+        fld = "the three bar blanks (FT-1T3)" if s == "FT-1" else "the Ø40 field"
+        img = caption(shot(pl), f"{s}: section through the rod (y = 0)",
+                      f"plate at the start of a build; red: the scanned-beam envelope over {fld}")
         Image.fromarray(img).save(IMG / f"cad-section-{s.lower()}.png")
         print("wrote", f"cad-section-{s.lower()}.png")
 
@@ -438,9 +440,56 @@ def cassette_in():
     print("wrote cad-cassette-into-cube.png")
 
 
+T3_VIEW = dict(pos=(-430, -560, 380), focal=(5, 25, -15), view_angle=30)
+BED_KEEP = ("cassette", "gas", "recoater")
+BED_DROP = ("Argon regulator", "Exhaust HEPA", "Trace O2", "Exhaust main", "Stud nuts")
+
+
+def t3_bed():
+    """FT-1T3's bed close up with the box, door and optics hidden: the T3 plate with its blanks, block, nozzle and
+    collector, hopper at its lasing park, the X-LSM150B; then the Ø40 and the Ø25 swapped in, from the same view."""
+    subs = {"t3": "FT-1T3: 112 x 51 plate (three 104 x 13 bar blanks, dark), 132 x 91 x 40 block, 120 mm slot nozzle "
+                  "(front), 125 mm collector with end ports, tee; hopper at x 76.5; red: the beam over the blanks",
+            "d40": "the Ø40 swapped in by hand: its own block, nozzle and collector, overflow cup and 46 mm hopper; "
+                   "the rod and the X-LSM150B stay",
+            "d25": "the Ø25 sleeve in the Ø40 well (flanged under the block) and a 30 mm insert in the Ø40's hopper "
+                   "outlet: 15 g loads"}
+    for bed in ("t3", "d40", "d25"):
+        hx = M.T3["park"][1] if bed == "t3" else None
+        parts = [q for q in M.build("FT-1", hx=hx, bed=bed) if q.sub in BED_KEEP and not q.name.startswith(BED_DROP)]
+        pl = plotter()
+        add_parts(pl, parts)
+        if bed == "t3":
+            cx, cy = M.T3["c"]
+            for x0, x1, y0, y1 in M.T3["blanks"]:            # the bar blanks, drawn on the substrate
+                pl.add_mesh(tess(M.box(cx + x0, cx + x1, cy + y0, cy + y1, 0.0, 0.6)), color=hex2rgb("#3c4652"),
+                            opacity=0.9, **MAT)
+        cone = M.beam_cone("FT-1", 0.0, 90.0, bed)
+        pl.add_mesh(tess(cone, 0.5), color=(1.0, 0.12, 0.12), opacity=0.22, smooth_shading=True)
+        cam(pl, T3_VIEW)
+        title = {"t3": "FT-1's bed: FT-1T3 (default)", "d40": "FT-1 with the Ø40 swapped in (bed='d40')",
+                 "d25": "FT-1 with the Ø25 sleeve (bed='d25')"}[bed]
+        img = caption(shot(pl), title, subs[bed])
+        Image.fromarray(img).save(IMG / f"cad-ft-1-bed-{bed}.png")
+        print("wrote", f"cad-ft-1-bed-{bed}.png")
+
+
+def _warm_up():
+    """On some software-OpenGL runners (Xvfb + llvmpipe, 2026-12-09) the first render window of a process fails to
+    set its shader program and later ones work: spend that first one on a throwaway sphere."""
+    try:
+        pl = pv.Plotter(off_screen=True, window_size=(64, 64))
+        pl.add_mesh(pv.Sphere())
+        pl.screenshot(return_img=True)
+        pl.close()
+    except Exception:
+        pass
+
+
 if __name__ == "__main__":
     IMG.mkdir(exist_ok=True)
-    what = sys.argv[1:] or ["states", "sections", "steps", "strip", "monitoring", "camera_view", "thorlabs", "door", "gantry",
-                            "cassette_in", "gif"]
+    _warm_up()
+    what = sys.argv[1:] or ["states", "sections", "t3_bed", "steps", "strip", "monitoring", "camera_view", "thorlabs",
+                            "door", "gantry", "cassette_in", "gif"]
     for w in what:
         globals()[w]()

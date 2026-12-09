@@ -370,7 +370,7 @@ MADE = {
     "MK-28": "T3 hopper (bent 304, 30 x 57 x 95, ~125 cm3, hollow V with a 1.5 mm outlet slit), cord clamp, arm and "
              "carriage bracket for the X-LSM150B",
     "MK-29": "Ø25 set for small loads (15 g): sleeve in the Ø40 well with a Ø46 flange (flat at x 21, 3 x M3), Ø24.8 "
-             "substrate disc and heater plate, and a 30 mm outlet insert for the T3 hopper",
+             "substrate disc and heater plate, and a 30 mm outlet insert for the Ø40's hopper (MK-08)",
     "MK-30": "T3 overflow cup, 304, under the block's +x slot",
 }
 
