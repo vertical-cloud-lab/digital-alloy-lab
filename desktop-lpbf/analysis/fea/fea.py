@@ -430,10 +430,11 @@ def chamber_loads(m, with_lid, scale=1.0):
     if with_lid:
         top = surfaces(m, planar("z", lz1))
         xd = P["x_dose"]
-        f_win = faces_on(m, top, lambda c: (r_c(c, 0, 0) >= 28) & (r_c(c, 0, 0) <= 50))
+        rb, rf = _win_open()
+        f_win = faces_on(m, top, lambda c: (r_c(c, 0, 0) >= rb) & (r_c(c, 0, 0) <= rf))
         f_dose = faces_on(m, top, lambda c: (np.abs(c[:, 0] - xd) <= 17) & (np.abs(c[:, 1]) <= 55) & ~((np.abs(c[:, 0] - xd) <= 6) & (np.abs(c[:, 1]) <= P["dose_y"])))
         f_cam = faces_on(m, top, lambda c: (r_c(c, 75, -45) >= 11) & (r_c(c, 75, -45) <= 16))
-        loads += (dload_lines(f_win, scale * P_ATM * math.pi * 28 ** 2 / f_win["area"].sum())
+        loads += (dload_lines(f_win, scale * P_ATM * math.pi * rb ** 2 / f_win["area"].sum())
                   + dload_lines(f_dose, scale * P_ATM * 12 * 2 * P["dose_y"] / f_dose["area"].sum())
                   + dload_lines(f_cam, scale * P_ATM * math.pi * 11 ** 2 / f_cam["area"].sum()))
         extra["top"] = top
@@ -522,7 +523,8 @@ def case1b(parts, R):
         U, S, vm = static_results(m, job)
         i = int(np.argmax(vm))
         door_nodes = m["idx"][np.unique(ex["f_door"]["tri"].ravel())]
-        seat = m["idx"][nodes_on(m, ex["top"], lambda q: (np.hypot(q[:, 0], q[:, 1]) >= 28) & (np.hypot(q[:, 0], q[:, 1]) <= 50))]
+        rb, rf = _win_open()
+        seat = m["idx"][nodes_on(m, ex["top"], lambda q: (np.hypot(q[:, 0], q[:, 1]) >= rb) & (np.hypot(q[:, 0], q[:, 1]) <= rf))]
         vmax, p995 = float(vm[i]), float(np.percentile(vm, 99.5))
         sa = sm = vmax / 2
         out[tag] = dict(vm_max=vmax, vm_max_at=m["xyz"][i].tolist(), vm_p995=p995, u_max=float(np.linalg.norm(U, axis=1).max()),
@@ -616,6 +618,12 @@ def case1f(parts, R):
     print(f"  case 1f: Fi {Fi:.0f} N ({T:.2f} N m), C {C:.3f}; " + "; ".join(f"{k}: n_sep {v['n_sep']:.1f}" for k, v in rows.items() if v["n_sep"]))
 
 
+def _win_open():
+    """The window's opening in the lid and its flange's footprint on the lid's top face (2026-12-09: a Ø88 bore under a Ø107 flange
+    core since the tensile-bar modules; the Ø56 bore under the Ø100 flange, the 28-50 mm annulus these cases used, before)."""
+    return P["lid_bore_d"] / 2, P.get("win_core_d", 100.0) / 2
+
+
 def case2(parts, R):
     ix, iy, cx, cy, lz0, lz1 = P["ix"], P["iy"], P["cx"], P["cy"], P["lid_z0"], P["lid_z1"]
     xd = P["x_dose"]
@@ -624,10 +632,11 @@ def case2(parts, R):
     bot = surfaces(m, planar("z", lz0))
     f_top = faces_on(m, top)
     r_c = lambda c, x, y: np.hypot(c[:, 0] - x, c[:, 1] - y)
-    f_win = faces_on(m, top, lambda c: (r_c(c, 0, 0) >= 28) & (r_c(c, 0, 0) <= 50))
+    rb, rf = _win_open()
+    f_win = faces_on(m, top, lambda c: (r_c(c, 0, 0) >= rb) & (r_c(c, 0, 0) <= rf))
     f_dose = faces_on(m, top, lambda c: (np.abs(c[:, 0] - xd) <= 17) & (np.abs(c[:, 1]) <= 55) & ~((np.abs(c[:, 0] - xd) <= 6) & (np.abs(c[:, 1]) <= P["dose_y"])))
     f_cam = faces_on(m, top, lambda c: (r_c(c, 75, -45) >= 11) & (r_c(c, 75, -45) <= 16))
-    p_win = P_ATM * math.pi * 28 ** 2 / f_win["area"].sum()
+    p_win = P_ATM * math.pi * rb ** 2 / f_win["area"].sum()
     p_dose = P_ATM * 12 * 2 * P["dose_y"] / f_dose["area"].sum()
     p_cam = P_ATM * math.pi * 11 ** 2 / f_cam["area"].sum()
     go = 3 + P.get("gland_w", 4.0)
@@ -642,13 +651,13 @@ def case2(parts, R):
     run_ccx(job)
     U, S, vm = static_results(m, job)
     i = int(np.argmax(vm))
-    seat = m["idx"][nodes_on(m, top, lambda q: (np.hypot(q[:, 0], q[:, 1]) >= 28) & (np.hypot(q[:, 0], q[:, 1]) <= 50))]
+    seat = m["idx"][nodes_on(m, top, lambda q: (np.hypot(q[:, 0], q[:, 1]) >= rb) & (np.hypot(q[:, 0], q[:, 1]) <= rf))]
     camn = m["idx"][nodes_on(m, top, lambda q: np.hypot(q[:, 0] - 75, q[:, 1] + 45) <= 16)]
     xy = m["xyz"][seat][:, :2]
     A = np.column_stack([np.ones(len(xy)), xy])
     coef, *_ = np.linalg.lstsq(A, U[seat, 2], rcond=None)
     r = dict(case="2 lid, vacuum", material=AL["label"],
-             load=f"{P_ATM:.4f} MPa on the top face; window {P_ATM * math.pi * 28 ** 2:.0f} N, dose slot and camera port carried round their flanges; z fixed on the outer sealing land, 4 bolt points pinned in-plane",
+             load=f"{P_ATM:.4f} MPa on the top face; window {P_ATM * math.pi * rb ** 2:.0f} N (Ø{2 * rb:.0f} bore, on the flange's Ø{2 * rf:.0f} footprint), dose slot and camera port carried round their flanges; z fixed on the outer sealing land, 4 bolt points pinned in-plane",
              nodes=len(m["ntags"]), elements=len(m["tets"]),
              vm_max=float(vm[i]), vm_max_at=m["xyz"][i].tolist(), vm_p995=float(np.percentile(vm, 99.5)),
              u_max=float(np.linalg.norm(U, axis=1).max()), window_seat_uz=float(U[seat, 2].min()),
@@ -919,7 +928,10 @@ def case6(parts, R):
 
 
 def case7(parts, R):
-    r0, t, ru = 25.4, 8.0, 24.0
+    # 2026-12-09: the drawn window (Edmund #29-606, Ø100 x 5 since the tensile-bar modules; Ø50.8 x 8 before), simply supported on
+    # its seat O-ring's centre line (the 2-043 groove's inner wall + half the cross-section)
+    g = M.GLANDS["window_lower"]
+    r0, t, ru = P["win_d"] / 2, float(P["win_t"]), g["groove_id"] / 2 + g["cs"] / 2
     MR = 52.4
     sf_an = MR * t ** 2 / (1.25 * P_ATM * ru ** 2)
     t_req = {sf: ru * math.sqrt(1.25 * P_ATM * sf / MR) for sf in (4, 6)}
@@ -938,15 +950,28 @@ def case7(parts, R):
     run_ccx(job)
     U, S, vm = static_results(m, job)
     s1 = principal_max(S)
-    i = int(np.argmax(s1))
+    i_raw = int(np.argmax(s1))
+    # 2026-12-09: on the Ø100 x 5 window the largest principal stress (30 MPa) sat on the support line itself (r 46.7, bottom face): the
+    # window is held on a ring of nodes there, a line support whose local stress grows as the mesh is refined. The seat's O-ring
+    # spreads that load over its contact width, so the plate's bending stress is read inside the support, more than 5 mm in from the
+    # line (a 2 mm band still read 16.5 MPa at its edge, the line's own field). On the old Ø50.8 x 8 window the two agreed
+    rr = np.hypot(m["xyz"][:, 0], m["xyz"][:, 1])
+    away = rr <= ru - 5.0
+    i = int(np.argmax(np.where(away, s1, -np.inf)))
     roark = 3 * (3 + fs["nu"]) * P_ATM * ru ** 2 / (8 * t ** 2)
-    r = dict(case="7 laser window, Ø50.8 x 8 mm UV fused silica", material=fs["label"],
+    r = dict(case=f"7 laser window, Ø{2 * r0:.1f} x {t:g} mm fused silica", material=fs["label"], d_mm=2 * r0, t_mm=t, support_d_mm=2 * ru,
              load=f"{P_ATM:.4f} MPa, simply supported on Ø{2 * ru:.0f} (unclamped, O-ring)",
              nodes=len(m["ntags"]), elements=len(m["tets"]),
              s1_max=float(s1[i]), s1_max_at=m["xyz"][i].tolist(), roark_ss=roark, sf_fea=MR / float(s1[i]), sf_formula=sf_an,
-             t_required_mm={str(k): v for k, v in t_req.items()}, u_max_um=float(np.linalg.norm(U, axis=1).max() * 1000))
+             t_required_mm={str(k): v for k, v in t_req.items()}, u_max_um=float(np.linalg.norm(U, axis=1).max() * 1000),
+             s1_at_support_line=float(s1[i_raw]), s1_at_support_line_at=m["xyz"][i_raw].tolist())
     r["criterion"] = "SF >= 4-6 against the 52.4 MPa abraded modulus of rupture (Corning 7980)"
-    r["pass"] = r["sf_fea"] >= 6
+    # the ring of fixed nodes also holds the plate's edge from turning, so the FE plate is stiffer than a simply supported one (on
+    # the Ø100 x 5 window: 25 µm at the centre against Roark's 40, 6.9 MPa against 10.2); an O-ring seat is close to simply
+    # supported, so the lower of the two safety factors governs
+    r["sf_governing"] = min(r["sf_fea"], sf_an)
+    r["pass"] = r["sf_governing"] >= 6
+    r["verdict"] = "pass" if r["sf_governing"] >= 6 else ("marginal: SF 4-6" if r["sf_governing"] >= 4 else "FAIL")
     stamp(r, m, sol)
     R["7"] = r
     print(f"  case 7: s1 max {s1[i]:.2f} MPa (Roark {roark:.2f}), SF {r['sf_fea']:.0f}; t needed {t_req}")
@@ -999,8 +1024,12 @@ def write_md(R):
                      f"lens bore sag {abs(v['gravity']['lens_bore_sag_um']):.1f} µm; f1–f6 = {', '.join(f'{x:.0f}' for x in f)} Hz | f1 > 100 Hz | {'pass' if f[0] > 100 else 'FAIL'} |")
     if "7" in R:
         r = R["7"]
-        L.append(f"| 7 Window Ø50.8 × 8 | {r['material']} | 1 atm, simply supported Ø48 | max principal {r['s1_max']:.2f} (Roark {r['roark_ss']:.2f}) | {r['u_max_um']:.2f} µm | "
-                 f"SF ≥ 6 vs 52.4 MPa | SF {r['sf_fea']:.0f} (formula {r['sf_formula']:.0f}); 2.4 mm would do at SF 4, 2.9 mm at SF 6: pass |")
+        tq = r.get("t_required_mm", {})
+        L.append(f"| 7 Window Ø{r.get('d_mm', 50.8):g} × {r.get('t_mm', 8.0):g} | {r['material']} | 1 atm, simply supported Ø{r.get('support_d_mm', 48.0):.0f} | "
+                 f"max principal {r['s1_max']:.2f} (Roark {r['roark_ss']:.2f}) | {r['u_max_um']:.2f} µm | "
+                 f"SF ≥ 6 vs 52.4 MPa | SF {r.get('sf_governing', r['sf_fea']):.1f} (formula {r['sf_formula']:.1f}; FEA {r['sf_fea']:.1f} inside the "
+                 f"support, whose ring of fixed nodes partly clamps the plate); {float(tq.get('4', 0)):.1f} mm would do at SF 4, "
+                 f"{float(tq.get('6', 0)):.1f} mm at SF 6: {r.get('verdict', 'pass' if r['pass'] else 'FAIL')} |")
     if "1f" in R:
         r = R["1f"]
         g = r["gland"]

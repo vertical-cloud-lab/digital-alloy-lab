@@ -1,30 +1,41 @@
 {
  "7": {
-  "case": "7 laser window, \u00d850.8 x 8 mm UV fused silica",
+  "case": "7 laser window, \u00d8100.0 x 5 mm fused silica",
   "material": "UV fused silica",
-  "load": "0.1013 MPa, simply supported on \u00d848 (unclamped, O-ring)",
-  "nodes": 16118,
-  "elements": 9646,
-  "s1_max": 1.1499365433025832,
+  "d_mm": 100.0,
+  "t_mm": 5.0,
+  "support_d_mm": 92.18,
+  "load": "0.1013 MPa, simply supported on \u00d892 (unclamped, O-ring)",
+  "nodes": 42173,
+  "elements": 23920,
+  "s1_max": 6.879277007976942,
   "s1_max_at": [
-   3.97343541202206,
-   -25.087283851116467,
+   1.225778460716717,
+   -0.37708512539268335,
    0.0
   ],
-  "roark_ss": 1.080631125,
-  "sf_fea": 45.56773180675585,
-  "sf_formula": 45.96869260081696,
+  "roark_ss": 10.2025415081205,
+  "sf_fea": 7.617079518565541,
+  "sf_formula": 4.868904474484329,
   "t_required_mm": {
-   "4": 2.359874495304313,
-   "6": 2.8902441852517717
+   "4": 4.5319423120239914,
+   "6": 5.550473104093924
   },
-  "u_max_um": 0.7357165570161351,
+  "u_max_um": 24.676314753477826,
+  "s1_at_support_line": 23.64972633775593,
+  "s1_at_support_line_at": [
+   41.86889794533051,
+   20.4302973271559,
+   0.0
+  ],
   "criterion": "SF >= 4-6 against the 52.4 MPa abraded modulus of rupture (Corning 7980)",
-  "pass": true,
+  "sf_governing": 4.868904474484329,
+  "pass": false,
+  "verdict": "marginal: SF 4-6",
   "run": {
-   "utc": "2026-12-05 19:26",
-   "commit": "ee39b8f",
-   "nodes": 16118,
+   "utc": "2026-12-09 18:15",
+   "commit": "2fe312d2",
+   "nodes": 42173,
    "solver": "SPOOLES"
   }
  },
@@ -90,28 +101,28 @@
  "2": {
   "case": "2 lid, vacuum",
   "material": "6061-T6 aluminium",
-  "load": "0.1013 MPa on the top face; window 250 N, dose slot and camera port carried round their flanges; z fixed on the outer sealing land, 4 bolt points pinned in-plane",
-  "nodes": 261847,
-  "elements": 162429,
-  "vm_max": 50.487665263756256,
+  "load": "0.1013 MPa on the top face; window 616 N (\u00d888 bore, on the flange's \u00d8107 footprint), dose slot and camera port carried round their flanges; z fixed on the outer sealing land, 4 bolt points pinned in-plane",
+  "nodes": 205645,
+  "elements": 125821,
+  "vm_max": 45.11462549195448,
   "vm_max_at": [
-   -17.434215069796398,
-   107.48750000000001,
+   57.434215069796394,
+   -107.4875,
    120.0
   ],
-  "vm_p995": 15.907171059621254,
-  "u_max": 0.06838505666423027,
-  "window_seat_uz": -0.0679727,
-  "window_seat_tilt_urad": 157.0750729837864,
-  "camera_port_uz": -0.0344402,
-  "sf_yield": 5.4666817837214,
+  "vm_p995": 18.007519858838787,
+  "u_max": 0.13099164406216757,
+  "window_seat_uz": -0.130469,
+  "window_seat_tilt_urad": 620.3522749885879,
+  "camera_port_uz": -0.0433488,
+  "sf_yield": 6.117749997707961,
   "criterion": "window seat sag << Rayleigh range (\u00b13.7 mm) and seat tilt negligible; SF >= 2 on yield",
   "pass": true,
   "png": "c2_lid_vm.png",
   "run": {
-   "utc": "2026-12-05 19:38",
-   "commit": "ee39b8f",
-   "nodes": 261847,
+   "utc": "2026-12-09 18:15",
+   "commit": "2fe312d2",
+   "nodes": 205645,
    "solver": "ITERATIVE CHOLESKY"
   }
  },
