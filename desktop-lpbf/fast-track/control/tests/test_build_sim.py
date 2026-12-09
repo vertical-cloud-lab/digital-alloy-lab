@@ -57,6 +57,20 @@ def test_layer_sequence_and_recoat_moves(rig):
                                               ("powder", 2), ("scanned", 2)]
 
 
+def test_recoater_parks_inside_travel():
+    """Every bed's hopper parks map inside the stage's travel: FT-1's X-LSM150B with the T3, Ø40 and Ø25 beds, and
+    FT-1V's X-LSM100B with the Ø40 (cad/ft_model.py T3["park"], RC150, P["rc_x0"])."""
+    from ftctl.config import PARKS, Motion
+    mo = Motion()
+    assert mo.recoater_travel_mm == 152.4 and mo.parks_in_travel()
+    assert abs(mo.stage_x(6.25) - mo.recoater_travel_mm / 2) < 1e-9          # CAD: mid-travel at x 6.25
+    for bed in PARKS:
+        assert mo.for_bed(bed).parks_in_travel(), bed
+    v = mo.x_lsm100b()
+    assert v.recoater_travel_mm == 101.6 and v.parks_in_travel()
+    assert abs(v.stage_x(5.0) - 50.8) < 1e-9                                  # CAD: the X-LSM100B's mid-travel at x 5.0
+
+
 def test_cli_simulate(tmp_path, capsys):
     from ftctl.__main__ import main
     rc = main(["simulate", "--layers", "20", "--out", str(tmp_path), "--no-vent"])
