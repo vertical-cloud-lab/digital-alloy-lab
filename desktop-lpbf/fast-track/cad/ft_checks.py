@@ -255,15 +255,18 @@ def aperture_check(state, bed=None):
         W3 = P["win_t3"]
         hr = W3["window"][1] + 2.5
         sp_in = W3["spigot"][0] - 1.5
+        sp_lo = W3["spigot_lo"][0] - 1.5
         rows = (("door bore (Ø94)", L["roof_in"] - dz, (wx, wy), W3["door_bore_r"]),
                 ("inner clamp ring (Ø90)", L["roof_in"] - 6 - dz, (wx, wy), W3["ring_ir"]),
                 ("window ring ledge (Ø90)", z_w0, (wx, wy), W3["ring_ir"]),
                 ("window clear aperture (Ø90)", z_w0 + W3["window"][1], (wx, wy), W3["ca"] / 2),
-                ("window flange, lower face (Ø90)", L["roof_out"] + hr - dz, (wx, wy), W3["ring_ir"]),
-                ("window flange, upper face (Ø90)", L["roof_out"] + hr + 6 - dz, (wx, wy), W3["ring_ir"]),
+                (f"window flange, lower face (Ø{2 * W3['flange_ir']:g} about the tube)", L["roof_out"] + hr - dz, (tx, ty),
+                 W3["flange_ir"]),
+                (f"window flange, upper face (Ø{2 * W3['flange_ir']:g} about the tube)", L["roof_out"] + hr + 6 - dz, (tx, ty),
+                 W3["flange_ir"]),
                 (f"cover slide holder (Ø{W3['cs_id']:g})", P["cs_z"] - 4.5, (csx, csy), W3["cs_id"] / 2),
                 (f"cover slide holder top (Ø{W3['cs_id']:g})", L["roof_in"] - 6 - dz, (csx, csy), W3["cs_id"] / 2),
-                (f"beam tube lower spigot (Ø{2 * sp_in:g})", L["roof_out"] + hr + 6 - dz + W3["spigot"][1], (tx, ty), sp_in),
+                (f"beam tube lower spigot (Ø{2 * sp_lo:g})", L["roof_out"] + hr + 6 - dz + W3["spigot_lo"][1], (tx, ty), sp_lo),
                 (f"beam tube upper spigot (Ø{2 * min(sp_in, W3['collar_ir']):g})",
                  L["lens_bot"] - 10 - W3["spigot"][1] - dz, (tx, ty), min(sp_in, W3["collar_ir"])),
                 (f"lens collar floor ring (Ø{2 * W3['collar_ir']:g})", L["lens_bot"] - 10 - dz, (tx, ty), W3["collar_ir"]))

@@ -231,6 +231,14 @@ P["win_t3"] = dict(c=(0.0, -6.5), cs_c=(0.0, -3.0), tube_c=(0.0, -10.0),     # b
                                                                  # lower spigot clipped the beam by 0.05 mm); spigots
                                                                  # stay inside the bore, so the half-shells still slide
                                                                  # out sideways
+P["win_t3"]["spigot_lo"] = (45.5, 3.0)       # box: the flange's spigot Ø91 x Ø88 (1.5 wall) about the tube's center,
+P["win_t3"]["tube_cb"] = (46.0, 3.5)         # in a Ø92 x 3.5 counterbore in the half-shells' lower ends; the flange is
+P["win_t3"]["flange_ir"] = 44.0              # bored Ø88 about the tube's center too, so the bore is Ø88 from the window
+                                             # up. As first drawn (flange Ø90 about the window, spigot Ø87 x Ø84) the
+                                             # spigot hung over the bore over 227 deg and the bore ran 1.0 mm past the
+                                             # tube's outside at +y, a light path out of the beam enclosure (fab, 2026-12-
+                                             # 09); and the spigot's foot had +1.0 mm to the beam (2w, pivot 439): now
+                                             # +2.1 at the flange's lower face
 P["win_t3"]["collar_ir"] = 40.0              # box: the lens collar's floor ring and upper spigot bored Ø80 about the
                                              # tube's center (fab: Ø88 reached past the lens bore; the beam needs r 27 there)
 P["win_t3"]["screws"] = (55.0, 8, (1.6, 3.0, 1.5), "M3")   # box: 8 x M3 flat heads at r 55 (fab: an M4's countersink
@@ -347,7 +355,7 @@ MADE = {
              "counterbores, carries the X-LSM150B and both beds' overflow cups) and 245 x 245 in the cube (FT-1V, M6 "
              "into MK-14, carries the X-LSM100B)",
     "MK-02": "window stack, 6061. Box (S2 on): Ø120 window ring with a Ø100 seat for Edmund #29-606 (Ø100 x 5 fused "
-             "silica), retaining flange with the beam tube's spigot and 8 M4 flat heads, Ø120 inner clamp ring, "
+             "silica), retaining flange bored Ø88 about the beam tube's center with its Ø91 spigot, 8 M3 flat heads at r 55, Ø120 inner clamp ring, "
              "cover-slide holder with a Ø92 opening for a Ø101.6 x 1.1 slide. Cube (FT-1V): the round-2 Ø50.8 stack, "
              "the Ø44 holder and its drop tube",
     "MK-03": "Ø40 well block, 80 x 80 x 40 mm 6061, Ø40.00 bore, four Ø6.1 x 21 heater holes and a TC hole from -x, "
@@ -1157,14 +1165,15 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             add("Window, Ø100 x 5 fused silica, broadband NIR II (Edmund #29-606)", cyl(wd / 2, (wx, wy, z + 2), "z", wt),
                 C["glass"], "L8b", "enclosure", opacity=0.5)
             zf = z + hr
-            fl_ = tube(ro, ri, (wx, wy, zf), "z", 6)
+            fl_ = cyl(ro, (wx, wy, zf), "z", 6).cut(cyl(W3["flange_ir"], (tx, ty, zf - 0.1), "z", 6.2))  # Ø88 about the tube
             r_scr, n_scr = W3["screws"][0], W3["screws"][1]
             tube_ro, tube_ri = W3["tube_or"], W3["tube_ir"]
             sl_d, sl_t = W3["slide"]
             cs_ri, cs_ro, sl_r = W3["cs_id"] / 2, W3["cs_or"], sl_d / 2
             cs_name = f"Cover-slide holder, Ø{W3['cs_id']:g} opening (MK-02)"
             sl_name = f"Cover slide, Ø{sl_d:g} x {sl_t:g} mm (Ø4 in.)"
-        fl_ = fl_.fuse(tube(sp_r, sp_r - 1.5, (tx, ty, zf + 6), "z", sp_h))        # spigot inside the tube's lower end
+        sp_lo = P["tube_spigot"] if cube else P["win_t3"]["spigot_lo"]
+        fl_ = fl_.fuse(tube(sp_lo[0], sp_lo[0] - 1.5, (tx, ty, zf + 6), "z", sp_lo[1]))   # spigot inside the tube's lower end
         add("Window retaining flange (MK-02)", fl_, C["alu"], "MK-02", "enclosure")
         # flat-head screws countersunk flush in the flange, so the beam tube's half-shells slide off over them
         (c0, c1, chh), msz = ((2.2, 4.1, 2.3), "M4") if cube else (P["win_t3"]["screws"][2], P["win_t3"]["screws"][3])
@@ -1201,6 +1210,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Beam-tube lens collar, clamped on the lens (MK-10)", col, C["alu_dark"], "MK-10", "enclosure", opacity=0.7)
         cs_len = (lb - 10) - t0
         ctr = tube(tube_ro, tube_ri, (tx, ty, t0), "z", cs_len)
+        if not cube:                                                     # the counterbore over the flange's Ø91 spigot
+            cbr, cbd = P["win_t3"]["tube_cb"]
+            ctr = ctr.cut(cyl(cbr, (tx, ty, t0 - 0.1), "z", cbd + 0.1))
         add("Beam tube centre section, split, long (MK-10)" if not cube else "Beam tube centre section, split, short (MK-10)",
             ctr, C["alu_dark"], "MK-10", "enclosure", opacity=0.7)
         add("Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
