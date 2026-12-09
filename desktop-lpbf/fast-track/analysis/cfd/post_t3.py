@@ -262,13 +262,18 @@ def case_metrics(path, name, tracers=True):
     res["distributor_holes_L_min"] = dict(spread(hf), sum=float(hf.sum()), each=[round(float(v), 3) for v in hf])
     bf = disc_flows(cs, c["holes"], 0.5 * (c["baffle"][0] + c["baffle"][1]))
     res["baffle_holes_L_min"] = dict(spread(bf), sum=float(bf.sum()), each=[round(float(v), 3) for v in bf])
-    if n.get("strip"):                  # MK-27e: static pressure 0.5 mm before and after it, mean over |x| <= 58, 4 mm up
-        st = n["strip"]
-        xs_ = np.arange(-58.0, 58.01, 0.5)
-        pp = [cs.sample(np.stack([xs_, np.full(len(xs_), y_), np.full(len(xs_), zb + 0.5 * sum(st["z"]))], axis=1))
-              for y_ in (st["y"][0] - 0.5, st["y"][1] + 0.5)]
-        p0, p1 = (float(np.mean(s["p"][s["valid"]]) * PO.RHO) for s in pp)
-        res["strip"] = dict(cs.meta.get("strip", {}), p_before_Pa=p0, p_after_Pa=p1, dp_Pa=p0 - p1)
+    if n.get("strip"):     # MK-27e: 0.5 mm before and after it, over the channel's section (|x| <= 58, 0.25 mm grid):
+        st = n["strip"]    # the static pressure's mean and the total pressure weighted by the flow (the jets' head too)
+        gx, gz = np.meshgrid(np.arange(-58.0, 58.01, 0.25), np.arange(st["z"][0] + 0.125, st["z"][1], 0.25), indexing="ij")
+        pr_ = []
+        for y_ in (st["y"][0] - 0.5, st["y"][1] + 0.5):
+            s = cs.sample(np.stack([gx.ravel(), np.full(gx.size, y_), zb + gz.ravel()], axis=1))
+            u_, p_ = s["U"][s["valid"]], s["p"][s["valid"]] * PO.RHO
+            pt_ = p_ + 0.5 * PO.RHO * (u_ ** 2).sum(axis=1)
+            pr_.append((float(p_.mean()), float((pt_ * u_[:, 1]).sum() / u_[:, 1].sum())))
+        res["strip"] = dict(cs.meta.get("strip", {}), p_before_Pa=pr_[0][0], p_after_Pa=pr_[1][0],
+                            dp_Pa=pr_[0][0] - pr_[1][0], p_total_before_Pa=pr_[0][1], p_total_after_Pa=pr_[1][1],
+                            dp_total_Pa=pr_[0][1] - pr_[1][1])
     # ports and pressures (function-object series averaged over the averaging window; ports at p = 0)
     ql = fo_mean(path, "qOut_l", "surfaceFieldValue.dat", t0)
     qr = fo_mean(path, "qOut_r", "surfaceFieldValue.dat", t0)
@@ -581,8 +586,8 @@ def cmd_tables(a):
         ("box, over the ports (Pa)", lambda r: f"{r['pressure_Pa']['box']:.0f}"),
         ("rear manifold, center / ends (Pa)", lambda r: f"{r['pressure_Pa']['manifold_x0']:.0f} / {r['pressure_Pa']['manifold_ends']:.0f}"),
         ("feed bore (static) to the box (Pa)", lambda r: f"{r['pressure_Pa']['feed_to_box']:.0f}"),
-        ("the screen strip (MK-27e): static drop across it (Pa)",
-         lambda r: f"{r['strip']['dp_Pa']:.0f}" if "dp_Pa" in r.get("strip", {}) else "–"),
+        ("the screen strip (MK-27e): drop across it, total (flow-weighted) / static (Pa)",
+         lambda r: f"{r['strip']['dp_total_Pa']:.0f} / {r['strip']['dp_Pa']:.0f}" if "dp_total_Pa" in r.get("strip", {}) else "–"),
     ]
     for nm, fn in rows:
         print(f"| {nm} | " + " | ".join(fn(r) for r in rs) + " |")

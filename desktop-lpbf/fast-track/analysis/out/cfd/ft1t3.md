@@ -1,6 +1,7 @@
 # FT-1T3's gas with the manifolds in: the slot nozzle's feed and distributor, the collector's baffle and ports (CFD)
 
-For PR 294 (FT-1T3, CAD fe33e78), 2026-12-09. PR 339 (`tensile-bars.md` §10.2) ran FT-1T3's cross-flow with a
+For PR 294 (FT-1T3), 2026-12-09: the nozzle as drawn at CAD fe33e78 (§1–§4), and the fix of §5 built into the CAD
+(MK-27e, MK-27f, on 262e1da's MK-27) and run on it. PR 339 (`tensile-bars.md` §10.2) ran FT-1T3's cross-flow with a
 uniform 120 × 4 mm slot and an even-draw collector: at 86 L/min every blank was at 2.5 m/s or more over 99 % of its
 area. This run puts in what MK-27 has between the 3/8 in. feed and the slot exit, and between the collector's face and
 its ports, at the same 86 L/min of argon. OpenFOAM v2406, simpleFoam with k-ω SST. Scripts:
@@ -34,22 +35,28 @@ Nothing here has been checked against a measurement.
 - **No change to T3's gas keys alone fixes it** (§5). Fix F1, the best set of key changes the envelope allows (a
   Ø12 plenum whose axis is 4 mm above the holes, 60 Ø1.1 holes at 2 mm pitch, a deeper collector manifold and Ø2.5
   baffle holes), lifts the blanks from 47 to 59 % at 2.5 m/s or more on the coarse mesh and catches 84 % of the fume,
-  but leaves the slot exit as uneven (CoV 86 %) and puts more of the plate over 0.118 Pa (52 %). So `ft_model.py` is
-  left as at fe33e78. A porous strip across the slot channel (not a key; a
-  Darcy zone 3 mm thick, about 300 Pa at the channel's mean 3 m/s; coarse mesh) evens the exit to a CoV of
-  20–24 %. With the turbulence that a real strip damps held low in it, the plate averages 3.01 m/s, 81 % of the
-  blanks' area is at 2.5 m/s or more (92 / 85 / 68 % from the nozzle's side), the shear peaks at 0.20 Pa (10 % of
-  the plate over 0.118 Pa) and 0.2 % of the fume escapes. What is still under 2.5 m/s lies beside the center
-  streak that the feed's jet drives (§5).
-- **What it needs** (outside T3's keys): something in the slot channel that spreads the jets (a porous strip or
-  stacked fine screens across the channel), and something that keeps the feed's jet off the distributor (a deflector
-  in the plenum in front of the feed bore, or the feed brought in at the plenum's end). The strip test in §5
-  shows the first does most of the evening; both are needed. See §5.
+  but leaves the slot exit as uneven (CoV 86 %) and puts more of the plate over 0.118 Pa (52 %). A porous strip
+  across the slot channel (a Darcy zone, about 300 Pa at the channel's mean 3 m/s, with the turbulence a real strip
+  damps held low) evens the exit to a CoV of 24 % and lifts the blanks to 81 %, but leaves a center streak where the
+  feed's jet lands.
+- **Fix 2, now in the CAD (§5), works on the coarse mesh.** A strip of three 100 × 100 mesh 304 screens (0.114 mm
+  wire) across the slot channel, 4 mm after the web (MK-27e: 300 Pa at the channel's 2.99 m/s by Armour & Cannon's
+  woven-screen data, [doi:10.1002/aic.690140315](https://doi.org/10.1002/aic.690140315)), and a Ø4 dowel pin
+  standing in the plenum on the feed's axis (MK-27f), on MK-27 with the fab's 10 × 10 plenum and its Ø6.6 feed at
+  z 8. The slot exit's CoV falls to 13 % (6 % in a 4 mm average) with no center streak; 3 mm up the plate averages
+  2.88 m/s (PR 339: 2.88) and 100 / 100 / 68 % of the blanks are at 2.5 m/s or more (89 % in all); the shear peaks
+  at 0.145 Pa with 0.4 % of the plate over 0.118 Pa (PR 339: 0.138 Pa, 0.3 %); 84 % of the fume is caught and
+  0.2 % escapes (PR 339: 97 %, 0.3 %). The feed needs 2.17 kPa static at the fitting (3.61 kPa total) over the port
+  ends, about 0.65 kPa more than as drawn. The medium mesh is running (§5).
+- **What remains** (§5): the far blank (68 % at 2.5 m/s or more, 2.22 m/s at the slowest, behind the holes that pass
+  the least); the strip's resistance (a correlation's, ±20 %) and the turbulence it damps (set by hand in the model)
+  want a bench check; the strip must fill the channel's 4 mm height, since a 0.2 mm gap over it would pass about a
+  fifth of the flow.
 
 ![FT-1T3: horizontal gas speed 3 mm above the bed](ft1t3_speed_3mm.png)
 
-*Horizontal gas speed 3 mm above the bed (fieldAverage means): as drawn (fine mesh), F1, the porous strip and the
-strip with its turbulence damped (§5, coarse mesh). The three 104 × 13 blanks outlined, the plate dashed,
+*Horizontal gas speed 3 mm above the bed (fieldAverage means): as drawn (fine mesh); then, on the coarse mesh, the
+strip alone with its turbulence damped, and fix 2 (screens and pin; §5). The three 104 × 13 blanks outlined, the plate dashed,
 the 2.5 m/s contour in orange; flow along +y from the slot (y -24) to the collector (y 41).*
 
 ## 1. The model
@@ -65,14 +72,20 @@ the 2.5 m/s contour in orange; flow along +y from the slot (y -24) to the collec
   - the collector: the 125 × 6 opening (z 2–8) 7 mm behind the plate, a 7 mm channel, a 1.5 mm baffle with 25 holes
     Ø3 at 5 mm pitch, 5 mm up, a rear manifold 9.5 deep × 12 tall along x (±65.5), and a Ø9.5 port through a
     Ø16 × 6 boss at each end.
-  - **The CAD's MK-27 solids are not valid solids.** At fe33e78, `build()` cuts each of the nozzle and the collector
-    with one compound of overlapping tools, and each comes out as two solids with faces inside them; snappyHexMesh
-    then meshes neither the feed nor the ports. `geom.py` rebuilds both from `t3_gas()` with one cut at a time. The
-    same change in `ft_model.py` would fix the CAD's own parts (and their STEP).
+  - **At fe33e78 the CAD's MK-27 solids were not valid solids.** `build()` cut each of the nozzle and the collector
+    with one compound of overlapping tools, and each came out as two solids with faces inside them; snappyHexMesh
+    then meshed neither the feed nor the ports. For the as-drawn runs `geom.py` rebuilt both from `t3_gas()` with
+    one cut at a time. 262e1da makes the same change in `ft_model.py`.
+  - **Fix 2 (§5) is on the CAD as of 262e1da plus the fix,** and `geom.py` now takes MK-27 as `build()` draws it:
+    6061 bodies on 2 mm PEEK base plates (the split at z 2), the nozzle body |x| ≤ 67.5, the plenum a 10 × 10
+    channel milled from below (z 2–12, the base plate its floor; it was a Ø10 bore on an axis at z 7), the feed a
+    Ø6.6 bore at z 8 through a 14 × 8 tab (it was Ø7 at z 7), the collector's manifold from z 2 and its ports at
+    z 8.5; plus the deflector pin (MK-27f, a solid fused to the nozzle) and the screen strip (MK-27e, gas: a porous
+    zone, §5). The new T3 keys are `noz_plen_sq`, `noz_feed`, `noz_pin`, `noz_strip` and `noz_strip_mesh`.
   - Obstacles only: the feed tube, the two 1/2 in. exhaust branches, the tee and the 3/4 in. main, the carriage
     bracket and arm, the vibration motor, the hinges and the latch, all as `build()` draws them.
 - **Boundary conditions.** Inlet: the boss's face at y -60, where the tube's bore meets the fitting, 86 L/min as a
-  plug flow (37.2 m/s in the Ø7 bore). Outlets: the two port ends at x ±73.5 (`outlet_l`, `outlet_r`), both at 0 Pa.
+  plug flow (37.2 m/s in the Ø7 bore; 41.9 m/s in fix 2's Ø6.6). Outlets: the two port ends at x ±73.5 (`outlet_l`, `outlet_r`), both at 0 Pa.
   So the hoses, the tee and the main add no loss, and the split between the ports is the manifold's own. The tee sits
   15 mm right of the right port and the left branch is about 150 mm longer, so with the hoses in, the split would
   lean to the right. Walls are no-slip; the box is closed (no purge port or vent open).
@@ -194,7 +207,7 @@ the blanks to 59 % at 2.5 m/s or more (47 % as drawn on the same mesh) and the f
 slot exit is no more even (CoV 86 % against 77 %), the holes are less even (20 % against 14 %: the feed's jet still
 reaches the middle holes), the plate has more area over 0.118 Pa (52 % against 47 %), and the box rises to 433 Pa
 over the ports (259). The coarse mesh has under three cells across a Ø1.1 hole, so these are indicative. F1 is not
-a fix, and `ft_model.py` is unchanged. The reason no set of keys will do: the holes' jets have to be slow to merge
+a fix, and its keys were not kept. The reason no set of keys will do: the holes' jets have to be slow to merge
 within 13 mm, but fast (their pressure drop well over the feed jet's 1.1 kPa dynamic head) to share the flow evenly
 along a plenum fed by a 37 m/s jet. The envelope leaves no room for a channel long enough to reconcile the two.
 
@@ -222,18 +235,109 @@ as-drawn coarse solution, the last 250 averaged:
   PR 339 lies beside the center streak: the feed's jet still has to be kept off the distributor.
 - It costs about 190 Pa more at the feed (1693 against 1500 Pa static at the fitting).
 
-**What it needs (beyond the keys):**
+**Fix 2, built into the CAD: the screen strip (MK-27e) and the deflector pin (MK-27f).** Both are T3 keys, both are
+in `t3_gas()`, and `build()` draws each as its own part (FT-1 on the T3 bed: 0 clashes, 0 beam hits). The nozzle
+also takes the fab's plenum and feed (§1: a 10 × 10 plenum from below, the Ø6.6 feed at z 8).
 
-1. **Spread the jets in the channel:** a porous strip across the slot channel, a few millimeters after the web (a
-   sintered or fiber-metal strip, or a stack of fine stainless screens, sized for a few hundred pascals at the
-   channel's mean 3 m/s), so the exit sees an even, slow flow. This is the standard way to make an even slot from a
-   row of holes, and it costs little height. On the coarse mesh it takes the blanks from 47 to 81 % at 2.5 m/s or
-   more, if it damps the jets' turbulence as screens and sintered strips do.
-2. **Keep the feed's jet off the distributor:** an impingement plate (deflector) in the plenum in front of the feed
-   bore, or the feed brought in at one end of the plenum (or at both, through a tee), so the plenum's pressure is set
-   by its own flow and not by a 37 m/s jet.
-3. Re-run this case with both, at the medium mesh, before the nozzle is made, with the strip's resistance and its
-   effect on the turbulence taken from the chosen material's data.
+- **The strip: three 100 × 100 mesh 304 screens** (`noz_strip_mesh` (3, 100, 0.114)): plain square weave of
+  0.114 mm (0.0045 in.) wire, 0.140 mm openings, 30 % open area, a stock stainless cloth; three layers in a strip
+  120 × 3 × 4 across the whole channel, 4 mm after the web and 6 mm before the exit (`noz_strip` (4, 3)). It sits on
+  the base plate under the channel's ceiling, so it goes in from below before the base plate does: for example the
+  three layers sintered or spot-welded with a coarse spacer mesh between them and cut to 120 × 4. It sits in the
+  clean feed, upstream of the bed, so nothing but argon reaches it.
+- **Its resistance, from published data.** Armour & Cannon measured gas flow through woven metal screens of several
+  weaves and fitted f = 8.61/Re + 0.52, with f = (Δp/L) ε²/(ρU²a), Re = ρU/(μa), a = 4(1−ε)/d_w and
+  ε = 1 − πMd_w/4 for a plain weave 2d_w thick (AIChE J. 14, 415–420, 1968,
+  [doi:10.1002/aic.690140315](https://doi.org/10.1002/aic.690140315)). For argon at the channel's mean 2.99 m/s: ε
+  0.65, a 12,400 1/m, Re 18, so each screen drops 100 Pa (a loss coefficient K of 13.6) and the three 300 Pa.
+  Wieghardt's screen formula (in Laws & Livesey's review, Annu. Rev. Fluid Mech. 10, 247–266, 1978,
+  [doi:10.1146/annurev.fl.10.010178.001335](https://doi.org/10.1146/annurev.fl.10.010178.001335)) gives 83 Pa a
+  screen, so take the strip's resistance as known to about 20 %. The model's zone: DarcyForchheimer d = 7.2e8 1/m²
+  and f = 7.0e3 1/m (the screens' own 3.14e9 and 30,700, times their 0.68 mm over the zone's 3 mm), scaled to the
+  depth the mesh gives the zone (2.39 mm on the coarse mesh, 3.01 on the medium; `post_t3.py stripfit`). In the
+  run it takes 333 Pa of total pressure (weighted by the flow: it also stops the jets' head) and 133 Pa of static.
+- **Its turbulence.** As in the damped strip run, k and ω are held in the strip at a 5 % intensity and a 0.5 mm
+  scale (k 0.033 m²/s², ω 670 1/s). What the screen literature supports: a screen cuts the turbulence that reaches
+  it, by about 1/√(1 + K) in intensity in the classical estimate that Laws & Livesey review (about 0.26 a screen
+  here), and Groth & Johansson measured the reduction behind wind-tunnel screens (J. Fluid Mech. 197, 139–155, 1988,
+  [doi:10.1017/S0022112088003209](https://doi.org/10.1017/S0022112088003209)); what leaves a fine screen is its own
+  turbulence, on the scale of its mesh (0.25 mm here), which decays within some tens of mesh lengths. So the 30–65 %
+  the jets bring to the strip would leave it at a few percent. The 5 % at 0.5 mm is an estimate of that, not a
+  measured value for this stack, and it matters: without it the strip-only jet arrived at 2.50 m/s, not 3.01.
+- **The deflector: a Ø4 × 12 dowel pin** (`noz_pin` 4; a stock ISO 8734 m6 pin, stainless), standing in the plenum
+  on the feed's axis, its face 3 mm from where the bore enters; pressed from the top through a reamed Ø4 H7 hole in
+  the 2 mm top wall until it bottoms on the base plate, flush at the top (fab MK-27a, hole F). The 41.9 m/s feed jet
+  (Ø6.6, wider than the pin) splits on it ±x instead of landing whole on the two middle holes.
+
+On the coarse mesh (218,598 cells; 500 iterations from the as-drawn coarse solution, mapped cell by cell since the
+nozzle changed, the last 250 averaged):
+
+| 3 mm above the bed | PR 339, uniform slot | as drawn, medium | strip, damped, coarse | fix 2, coarse |
+|---|---|---|---|---|
+| the plate: mean (min–max), share ≥ 2.5 m/s | 2.88 (2.30–3.20), 96 % | 2.46 (0.19–13.61), 50 % | 3.01 (1.93–5.89), 82 % | 2.88 (2.04–3.67), 88 % |
+| the blank nearest the nozzle | 3.10 (3.04–3.15), 100 % | 2.64 (0.29–12.74), 50 % | 3.25 (2.01–5.89), 92 % | 3.14 (2.64–3.67), 100 % |
+| the middle blank | 2.92 (2.72–3.07), 100 % | 2.41 (0.39–9.06), 47 % | 2.97 (2.24–5.34), 85 % | 2.86 (2.46–3.32), 100 % |
+| the blank nearest the collector | 2.66 (2.39–2.81), 99 % | 2.19 (0.20–7.03), 42 % | 2.72 (2.14–4.49), 68 % | 2.59 (2.22–2.98), 68 % |
+| all three blanks: share ≥ 2.5 m/s | ≥ 99 % each | 46 % | 81 % | 89 % |
+| bed shear, max over the blanks / the plate | 0.109 / 0.138 Pa | 0.924 / 0.924 Pa | 0.198 / 0.199 Pa | 0.104 / 0.145 Pa |
+| plate area over the band's 0.118 Pa top | 0.3 % | 39.6 % | 9.7 % | 0.4 % |
+| fume caught / escaped / stalled | 97 % / 0.3 % / – | 76 % / 11.2 % / 12 % | 85 % / 0.2 % / 14 % | 84 % / 0.2 % / 16 % |
+
+| the gas path | as drawn, medium | strip, damped, coarse | fix 2, coarse |
+|---|---|---|---|
+| slot exit along x, 0.25 mm: min–max (m/s), CoV | -1.4–12.3, 90 % | 0.4–5.3, 24 % | 0.5–3.6, 13 % |
+| the same in a 4 mm average: min–max, CoV | -1.1–11.3, 77 % | 2.3–4.3, 14 % | 2.5–3.1, 6 % |
+| distributor holes: flow min–max (L/min), CoV | 1.53–3.11, 16 % | 1.48–2.62, 14 % | 1.57–2.43, 14 % |
+| baffle holes: flow min–max (L/min), CoV | 2.42–3.18, 9 % | 1.62–2.04, 6 % | 1.58–2.06, 7 % |
+| ports: left / right (L/min) | 42.9 / 43.1 | 42.7 / 43.3 | 42.3 / 43.7 |
+| feed bore at the boss (static / total, Pa) | 1359 / 2504 | 1691 / 2836 | 2165 / 3613 |
+| plenum (Pa, 5 probes) | 1264–1469 | 1740–1878 | 1825–1956 |
+| box, over the ports (Pa) | 242 | 260 | 277 |
+| rear manifold, center / ends (Pa) | 129 / 19 | 130 / 43 | 146 / 54 |
+| feed bore (static) to the box (Pa) | 1118 | 1431 | 1888 |
+| the screen strip (MK-27e): drop across it, total (flow-weighted) / static (Pa) | – | – | 333 / 133 |
+
+- **The center streak is gone.** The slot exit's speed, in 4 mm bins, runs 2.5–2.9 m/s along the whole slot, with
+  2.9 m/s at the center where the strip alone left 4.1. CoV 13 % at 0.25 mm (the 4 mm ripple of the holes and the
+  slot's ends) and 6 % in a 4 mm average, against 77–90 % and 56–81 % as drawn.
+- **The bed:** 3 mm up the plate averages 2.88 m/s (PR 339: 2.88) and 89 % of the blanks' area is at 2.5 m/s or
+  more: 100 % of the near and middle blanks, 68 % of the far one (2.59 m/s mean, 2.22 at the slowest; PR 339: 2.66 and
+  2.39). The shear peaks at 0.104 Pa over the blanks and 0.145 Pa over the plate, with 0.4 % of the plate over the
+  band's 0.118 Pa top (PR 339: 0.109 / 0.138 Pa and 0.3 %): the powder stays put.
+- **Fume:** 84 % caught, 0.2 % escaping (PR 339: 97 % and 0.3 %). The rest stalls in the layer 0.5 mm up (from
+  0.5 mm 41 % is caught; from 1 mm 95 %, from 2 and 3 mm all).
+- **What is still short:** the far blank's lanes at x ≈ −15 and +12, which lie behind the holes that pass the least
+  (the distributor's flows still spread with a CoV of 14 %: the middle four holes, which the jet's edges still reach
+  past the pin, pass about 1.4 times the flow of those at |x| 10–30, against 1.6–1.7 times as drawn). The sheet is also thinner than PR 339's at the plate: 2.1 m/s at 1 mm up and 1.8 m/s at 5 mm over the
+  blanks (as drawn 2.2–2.5 and 2.2–2.4), so "2.5 m/s at 3 mm" holds at about 3 mm only.
+- **Pressure:** the feed's static pressure at the fitting is 2.17 kPa over the port ends (total 3.61 kPa), 1.89 kPa
+  over the box: about 0.65 kPa more than as drawn on the same mesh, from the strip (0.33 kPa) and the narrower feed bore (Ø6.6 against Ø7:
+  41.9 against 37.2 m/s). The plenum sits at 1.83–1.96 kPa, even along x within 0.13 kPa. The collector is as before
+  (ports 42.3 / 43.7 L/min, baffle CoV 7 %).
+- No end-fed tee was needed: the pin removes the center bump.
+
+The medium mesh (0.77 M cells, 500 iterations from the as-drawn medium solution) is running; its numbers follow.
+
+**Risks that remain:**
+
+1. **The strip's resistance** is a correlation's (±20 %), and it sets how even the slot is. Measure the stack's
+   pressure drop at 86 L/min on the bench (a manometer across a 120 × 4 test channel) before the nozzle is built,
+   and keep it within 250–400 Pa.
+2. **The strip must fill the channel's height.** At 300 Pa a gap over it bypasses gas as a jet: about 0.3 L/min
+   through a 0.05 mm gap along its 120 mm, but about a fifth of the flow through 0.2 mm. Size it to the channel
+   (4.00 ± 0.05 with the base plate on) and seal its top edge, or press it between the base plate and the ceiling.
+3. **Its turbulence is set by hand** (5 %, 0.5 mm). If the stack let through more, the sheet would spread and slow
+   as in the strip-only run (2.50 m/s over the plate). A hot-wire or Pitot traverse at the slot exit on the bench
+   would settle it.
+4. **The pin** needs a press fit in a 2 mm wall: ream to H7 and add a retaining compound so it neither walks nor
+   leaks round its hole. Its loads are tiny (the jet's drag about 0.04 N).
+5. **The far blank** (68 % at 2.5 m/s or more): more resistance in the strip (four or five screens, 400–500 Pa)
+   would even the holes' lanes further, and about 97 L/min would lift the far blank's slowest point to 2.5 m/s at the
+   cost of more shear (speeds scale with the flow, shear roughly as its 1.5–1.8 power: about 0.17–0.18 Pa at the
+   plate's peak).
+   Neither was run.
+6. **Steady RANS, coarse and medium meshes only, no hose or tee losses.** The feed needs 2.2 kPa static at the
+   fitting plus the tube's loss; check that the regulator and the flow controller give 86 L/min against it.
 
 ## 6. What this does not do
 
@@ -242,8 +346,11 @@ as-drawn coarse solution, the last 250 averaged:
   streaks better, but would not remove them.
 - A plug flow at the fitting's face (no developed tube profile), the bed flush at the start of a build, no heat,
   no powder.
-- F1 and the porous strips only on the coarse mesh; the strip is a Darcy zone, and the damped run sets its
-  turbulence by hand.
+- F1 and the first two strip runs only on the coarse mesh; fix 2 on the coarse and medium meshes, not the fine.
+- The screen strip is a Darcy–Forchheimer zone from a correlation (Armour & Cannon; Wieghardt's gives 17 % less),
+  isotropic (it resists flow along x inside the strip as much as through it, where a real stack with spacers
+  lets some run along between its layers), and its turbulence is set by hand (k and ω held at 5 % and 0.5 mm).
+- The deflector pin has about 5 cells across it on the coarse mesh and 8 on the medium, so its wake is coarse.
 - The fine mesh ran 260 iterations (the last 130 averaged) against 500 and 800 on the others.
 - `--bed d40` rebuilds the round-3 Ø40 model from the current CAD (the Ø40 window at `P["win_c"]["box"]`, the
   X-LSM100B envelope at `P["rc_*"]`, the Ø40 parts from `build(bed="d40")`); round 3's exact geometry needs CAD 555a01d.
@@ -268,13 +375,26 @@ $MC --res fine --iters 260 --avg-iters 130 --out /tmp/t3cfd/fine && MEM=6g $RC /
 #   function object from 250; then run_case.sh /tmp/t3cfd/strip solve
 # the damped strip: /tmp/t3cfd/strip2, the same from the strip's iteration 500, plus a scalarFixedValueConstraint
 #   on the cellZone strip (fieldValues { k 0.034; omega 700; }) in constant/fvOptions; endTime 300, avg from 150
+# (geom.py at 2a60f90 builds the as-drawn geometry above from ft_model.py at fe33e78; from this commit on it takes
+#  MK-27 as build() draws it)
+# fix 2 (§5), on the CAD as committed here: make_case writes the strip's cellZone, its fvOptions (DarcyForchheimer
+#   from the screens, k and omega held) and an empty mapFieldsDict (mapfrom then maps the cells only, as the patches
+#   differ from the as-drawn meshes'); stripfit scales d and f to the meshed zone's depth before the solve
+/tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/geom.py --state FT-1 --out /tmp/t3cfd/geom/t3pin
+MC2="/tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/make_case.py --geom /tmp/t3cfd/geom/t3pin --model sst --bed t3 --iters 500 --avg-iters 250"
+SF="/tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/post_t3.py stripfit"
+$MC2 --res coarse --out /tmp/t3cfd/pin_coarse && MEM=4g $RC /tmp/t3cfd/pin_coarse mesh && $SF /tmp/t3cfd/pin_coarse && MEM=4g $RC /tmp/t3cfd/pin_coarse mapfrom /tmp/t3cfd/coarse solve
+$MC2 --res medium --out /tmp/t3cfd/pin_medium && MEM=6g $RC /tmp/t3cfd/pin_medium mesh && $SF /tmp/t3cfd/pin_medium && MEM=6g $RC /tmp/t3cfd/pin_medium mapfrom /tmp/t3cfd/medium solve
 # post (2-6 min a case)
 P="/tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/post_t3.py"
 for c in coarse medium fine; do $P metrics /tmp/t3cfd/$c --name $c; done
 $P metrics /tmp/t3cfd/fix1b --name fix1_coarse
 $P metrics /tmp/t3cfd/strip --name strip_coarse
 $P metrics /tmp/t3cfd/strip2 --name strip_damped_coarse
+$P metrics /tmp/t3cfd/pin_coarse --name fix2_coarse
+$P metrics /tmp/t3cfd/pin_medium --name fix2_medium
 $P study --names coarse medium fine
 $P tables --names coarse medium fine fix1_coarse strip_coarse strip_damped_coarse --study
-$P figures --map fine fix1_coarse strip_coarse strip_damped_coarse --profile coarse fine fix1_coarse strip_damped_coarse --study coarse medium fine --labels ...
+$P tables --names medium strip_damped_coarse fix2_coarse fix2_medium
+$P figures --map fine strip_damped_coarse fix2_coarse fix2_medium --profile fine strip_damped_coarse fix2_coarse fix2_medium --study coarse medium fine --labels ...
 ```
