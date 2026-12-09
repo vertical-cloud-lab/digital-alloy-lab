@@ -136,9 +136,97 @@ def table(res, target):
     return L
 
 
+# --- FT-1 (PR 294): off-axis plate under an f = 254 mm lens --------------------------------------------------------------
+# PR 294 process/README.md R3.1: LINOS 4401-288-000-20 (EFL 254.4, field +/-0.309 rad), hurrySCAN 25 (galvo 1 scans x,
+# +/-0.26 rad; galvo 2 scans y, +/-0.40 rad), IPG 5 mm collimator (76 um), k 0.58-0.86, the lens axis 30 mm toward -y of
+# the plate centre, the window stack centred at (0, -11) in the box: cover-slide holder Ø44 at z 130-131, the window's
+# Ø45.72 clear aperture at z 152.0-161.6. The LINOS is flat-field corrected over +/-78.5 mm (process/README.md 1.2).
+FT1 = dict(f=254.4, D=5.0, k=(0.58, 0.72, 0.86), gx=0.26, gy=0.40, field_half=78.5,
+           # (name, z0, z1, drawn Ø, centre offset from the window stack's centre); the beam tube's heights are estimates
+           aps=[("cover-slide holder", 130.0, 131.0, 44.0, (0.0, 0.0)), ("window clear aperture", 152.0, 161.6, 45.72, (0.0, 0.0)),
+                ("beam tube centre section (z est.)", 175.0, 285.0, 54.0, (0.0, -6.0))])
+
+
+def _outline_circle(r, n=181):
+    return [(r * math.cos(2 * math.pi * i / n), r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+
+
+def _outline_rects(rects, n=53):
+    pts = []
+    for x0, x1, y0, y1 in rects:
+        for i in range(n):
+            x = x0 + (x1 - x0) * i / (n - 1)
+            pts += [(x, y0), (x, y1)]
+        for i in range(9):
+            y = y0 + (y1 - y0) * i / 8
+            pts += [(x0, y), (x1, y)]
+    return pts
+
+
+# FT-1's cases: (field points on the plate, lens axis, window-stack centre). Plate coordinates in mm, the plate centre at
+# the origin, x the recoat direction, the cross-flow nozzle at -y. Bar blanks are 104 x 13 mm (plates.py).
+FT1_CASES = {
+    "FT-1 today: Ø40 plate": (_outline_circle(20.0), (0.0, -30.0), (0.0, -11.0)),
+    "FT-1 today: Ø30 build area": (_outline_circle(15.0), (0.0, -30.0), (0.0, -11.0)),
+    "FT-1 B: two 104 x 13 blanks on a 112 x 34 plate (axis 30 mm in front)":
+        (_outline_rects([(-52, 52, -14, -1), (-52, 52, 1, 14)]), (0.0, -30.0), (0.0, -11.0)),
+    "FT-1 B: the whole 112 x 34 plate (axis 30 mm in front)": (_outline_rects([(-56, 56, -17, 17)]), (0.0, -30.0), (0.0, -11.0)),
+    "FT-1 A: two 104 x 13 blanks at y +/-21.5 on a Ø125 plate (axis on the centre)":
+        (_outline_rects([(-52, 52, 15, 28), (-52, 52, -28, -15)]), (0.0, 0.0), (0.0, 0.0)),
+    "FT-1 A: the whole Ø125 plate (axis on the centre)": (_outline_circle(62.5), (0.0, 0.0), (0.0, 0.0)),
+}
+
+
+def ft1_apertures(pts, axis, centre, margin_w=2.0):
+    """PR 294's model (process/README.md 1.3): the chief ray runs from an exit pupil on the lens axis, f/k above the focus, to
+    the field point; the beam is counted to margin_w times its 1/e2 radius. Returns the per-axis scan angles, the nearest
+    approach to the lens axis (back-reflection), and for each opening the radius it needs about the stack's centre (its
+    margin against what is drawn) and the diameter it would need if it were centred on the beam's own footprint."""
+    m = FT1
+    ax, ay = axis
+    cx, cy = centre
+    rel = [(x - ax, y - ay) for x, y in pts]
+    out = dict(axis=axis, stack_centre=centre)
+    out["scan_x_rad"] = max(abs(u) for u, _ in rel) / m["f"]
+    out["scan_y_rad"] = max(abs(v) for _, v in rel) / m["f"]
+    out["scan_r_max_mm"] = max(math.hypot(u, v) for u, v in rel)
+    out["nearest_to_axis_mm"] = min(math.hypot(u, v) for u, v in rel)
+    out["within_galvos"] = out["scan_x_rad"] <= m["gx"] and out["scan_y_rad"] <= m["gy"]
+    out["within_lens_field"] = max(abs(u) for u, _ in rel) <= m["field_half"] and max(abs(v) for _, v in rel) <= m["field_half"]
+    per = {}
+    for name, z0, z1, dia, (ox, oy) in m["aps"]:
+        rec = {}
+        acx, acy = (cx + ox, cy + oy) if centre != axis else (cx, cy)
+        for k in m["k"]:
+            need_c, foot = 0.0, []
+            for i in range(6):
+                z = z0 + (z1 - z0) * i / 5
+                w = beam_w(m["D"], m["f"], z)
+                s = 1 - z * k / m["f"]
+                for u, v in rel:
+                    px, py = ax + u * s, ay + v * s
+                    need_c = max(need_c, math.hypot(px - acx, py - acy) + margin_w * w)
+                    foot.append((px, py, w))
+            bx = 0.5 * (min(p[0] for p in foot) + max(p[0] for p in foot))
+            by = 0.5 * (min(p[1] for p in foot) + max(p[1] for p in foot))
+            need_own = max(math.hypot(px - bx, py - by) + margin_w * w for px, py, w in foot)
+            span_x = max(p[0] + margin_w * p[2] for p in foot) - min(p[0] - margin_w * p[2] for p in foot)
+            span_y = max(p[1] + margin_w * p[2] for p in foot) - min(p[1] - margin_w * p[2] for p in foot)
+            rec[f"{k:.2f}"] = dict(needed_r_about_stack=need_c, margin_mm=dia / 2 - need_c, needed_d_own_centre=2 * need_own,
+                                   own_centre=(round(bx, 2), round(by, 2)), footprint_x_by_y=(span_x, span_y))
+        worst = max(rec.values(), key=lambda r: r["needed_r_about_stack"])
+        per[name] = dict(drawn_d=dia, z=(z0, z1), per_k=rec, worst_margin_mm=worst["margin_mm"],
+                         worst_needed_d_own=max(r["needed_d_own_centre"] for r in rec.values()),
+                         worst_footprint=tuple(max(r["footprint_x_by_y"][i] for r in rec.values()) for i in (0, 1)))
+    out["apertures"] = per
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     res = run(FULL)
+    ft1 = {name: ft1_apertures(*case) for name, case in FT1_CASES.items()}
+    res["ft1"] = ft1
     (OUT / "optics_reach.json").write_text(json.dumps(res, indent=1))
     L = ["# Scan reach and lid-stack openings for a 100 mm sub-size bar (full machine)", "",
          f"Written by `analysis/tensile/optics_reach.py` (issue #338). Machine: {res['machine']}; spot {res['spot_um']:.0f} µm. "
@@ -150,6 +238,21 @@ def main():
           "| Opening | " + " | ".join(f"k {k}" for k in res["reach_as_drawn"]) + " |", "|---|" + "---|" * len(res["reach_as_drawn"])]
     for name, *_ in FULL["aps"]:
         L.append(f"| {name} | " + " | ".join(f"{res['reach_as_drawn'][k][name]:.1f}" for k in res["reach_as_drawn"]) + " |")
+    L += ["", "# FT-1 (PR 294): scan angles and the window stack", "",
+          "f = 254.4 mm (LINOS F-Theta-Ronar, flat field ±78.5 mm), hurrySCAN 25 (galvo 1 on x ±0.26 rad, galvo 2 on y ±0.40 rad), "
+          "5 mm beam. PR 294's model: the chief ray from an exit pupil on the lens axis f/k above the focus, k 0.58–0.86, the beam "
+          "counted to 2w. Checked against PR 294 at the Ø40 plate's edge: the cover-slide holder 3.3 mm to spare here, 2.8 mm in "
+          "its CAD distance; the window's clear aperture 5.2 mm here, 5.4 mm in its analytic check.", "",
+          "| Case | Scan x / y (rad) | Farthest / nearest point from the lens axis (mm) | Cover-slide holder Ø44: margin (mm); Ø needed if centred on the beam | Window CA Ø45.72: margin; Ø needed | Beam tube Ø54: margin; Ø needed | Beam footprint at the window, x × y (mm) |",
+          "|---|---|---|---|---|---|---|"]
+    for name, r in ft1.items():
+        a = r["apertures"]
+        cells = [f"{v['worst_margin_mm']:+.1f}; {v['worst_needed_d_own']:.0f}" for v in a.values()]
+        fp = a["window clear aperture"]["worst_footprint"]
+        L.append(f"| {name} | {r['scan_x_rad']:.3f} / {r['scan_y_rad']:.3f} | {r['scan_r_max_mm']:.0f} / {r['nearest_to_axis_mm']:.0f} | "
+                 + " | ".join(cells) + f" | {fp[0]:.0f} × {fp[1]:.0f} |")
+    L += ["", "Negative margin: the drawn opening clips the beam. For the Ø125 plate the lens axis is on the plate centre, so the "
+          "nearest point is 0 mm; the bars are kept 15 mm or more off it (PR 294's back-reflection rule)."]
     (OUT / "optics_reach.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 

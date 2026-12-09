@@ -713,5 +713,1087 @@
    "window clear aperture (Edmund 38-990)": 49.504352233728085,
    "window retaining ring": 52.235828960817315
   }
+ },
+ "ft1": {
+  "FT-1 today: \u00d840 plate": {
+   "axis": [
+    0.0,
+    -30.0
+   ],
+   "stack_centre": [
+    0.0,
+    -11.0
+   ],
+   "scan_x_rad": 0.07861635220125786,
+   "scan_y_rad": 0.19653792001878115,
+   "scan_r_max_mm": 49.999548109624705,
+   "nearest_to_axis_mm": 10.002259186470056,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 18.736917484561005,
+       "margin_mm": 3.2630825154389953,
+       "needed_d_own_centre": 33.319096348326795,
+       "own_centre": [
+        0.0,
+        -8.9
+       ],
+       "footprint_x_by_y": [
+        33.25487227786368,
+        33.29837795937669
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 15.283356933183029,
+       "margin_mm": 6.716643066816971,
+       "needed_d_own_centre": 30.462948972823874,
+       "own_centre": [
+        0.0,
+        -11.05
+       ],
+       "footprint_x_by_y": [
+        30.393452576941534,
+        30.442354060003627
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 16.004202041874322,
+       "margin_mm": 5.995797958125678,
+       "needed_d_own_centre": 27.606801648656706,
+       "own_centre": [
+        0.0,
+        -13.2
+       ],
+       "footprint_x_by_y": [
+        27.5320328760194,
+        27.586330160630578
+       ]
+      }
+     },
+     "worst_margin_mm": 3.2630825154389953,
+     "worst_needed_d_own": 33.319096348326795,
+     "worst_footprint": [
+      33.25487227786368,
+      33.29837795937669
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 16.66132853037548,
+       "margin_mm": 6.198671469624518,
+       "needed_d_own_centre": 32.71119192940974,
+       "own_centre": [
+        0.0,
+        -10.51
+       ],
+       "footprint_x_by_y": [
+        32.11318478938875,
+        32.521674928823316
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 16.75051874005277,
+       "margin_mm": 6.109481259947231,
+       "needed_d_own_centre": 29.418099889895075,
+       "own_centre": [
+        0.0,
+        -13.04
+       ],
+       "footprint_x_by_y": [
+        28.767524831387483,
+        29.228723144922526
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 17.63978151852193,
+       "margin_mm": 5.220218481478071,
+       "needed_d_own_centre": 26.125008547506347,
+       "own_centre": [
+        0.0,
+        -15.58
+       ],
+       "footprint_x_by_y": [
+        25.421864873386205,
+        25.935771361021732
+       ]
+      }
+     },
+     "worst_margin_mm": 5.220218481478071,
+     "worst_needed_d_own": 32.71119192940974,
+     "worst_footprint": [
+      32.11318478938875,
+      32.521674928823316
+     ]
+    },
+    "beam tube centre section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 20.491277558300837,
+       "margin_mm": 6.508722441699163,
+       "needed_d_own_centre": 37.75216393215261,
+       "own_centre": [
+        0.0,
+        -13.22
+       ],
+       "footprint_x_by_y": [
+        30.919690864137607,
+        35.590270217866085
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 16.667877028006295,
+       "margin_mm": 10.332122971993705,
+       "needed_d_own_centre": 34.50532146457989,
+       "own_centre": [
+        0.0,
+        -16.42
+       ],
+       "footprint_x_by_y": [
+        27.067779728280883,
+        32.34360552714715
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 18.236342060138043,
+       "margin_mm": 8.763657939861957,
+       "needed_d_own_centre": 31.258567668141325,
+       "own_centre": [
+        0.0,
+        -19.61
+       ],
+       "footprint_x_by_y": [
+        23.21586859242415,
+        29.09694083642821
+       ]
+      }
+     },
+     "worst_margin_mm": 6.508722441699163,
+     "worst_needed_d_own": 37.75216393215261,
+     "worst_footprint": [
+      30.919690864137607,
+      35.590270217866085
+     ]
+    }
+   }
+  },
+  "FT-1 today: \u00d830 build area": {
+   "axis": [
+    0.0,
+    -30.0
+   ],
+   "stack_centre": [
+    0.0,
+    -11.0
+   ],
+   "scan_x_rad": 0.0589622641509434,
+   "scan_y_rad": 0.17688457208955755,
+   "scan_r_max_mm": 44.99962342481331,
+   "nearest_to_axis_mm": 15.001129678294014,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 15.218838598087459,
+       "margin_mm": 6.7811614019125415,
+       "needed_d_own_centre": 26.294322709646192,
+       "own_centre": [
+        0.0,
+        -8.91
+       ],
+       "footprint_x_by_y": [
+        26.21923867257435,
+        26.273878342513594
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 12.137130532755222,
+       "margin_mm": 9.862869467244778,
+       "needed_d_own_centre": 24.156338166477,
+       "own_centre": [
+        0.0,
+        -11.06
+       ],
+       "footprint_x_by_y": [
+        24.073173896882743,
+        24.135987776474366
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 13.218435435433893,
+       "margin_mm": 8.781564564566107,
+       "needed_d_own_centre": 22.018355526835276,
+       "own_centre": [
+        0.0,
+        -13.21
+       ],
+       "footprint_x_by_y": [
+        21.927109121191137,
+        21.99809721043514
+       ]
+      }
+     },
+     "worst_margin_mm": 6.7811614019125415,
+     "worst_needed_d_own": 26.294322709646192,
+     "worst_footprint": [
+      26.21923867257435,
+      26.273878342513594
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 13.394033248135981,
+       "margin_mm": 9.465966751864018,
+       "needed_d_own_centre": 26.286047236155895,
+       "own_centre": [
+        0.0,
+        -10.56
+       ],
+       "footprint_x_by_y": [
+        25.579085736074234,
+        26.096759650584975
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 14.03731632350647,
+       "margin_mm": 8.82268367649353,
+       "needed_d_own_centre": 23.855849784157364,
+       "own_centre": [
+        0.0,
+        -13.11
+       ],
+       "footprint_x_by_y": [
+        23.069840767573282,
+        23.66666845416882
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 15.371242124772747,
+       "margin_mm": 7.488757875227252,
+       "needed_d_own_centre": 21.425653056564588,
+       "own_centre": [
+        0.0,
+        -15.66
+       ],
+       "footprint_x_by_y": [
+        20.560595799072328,
+        21.236577257752653
+       ]
+      }
+     },
+     "worst_margin_mm": 7.488757875227252,
+     "worst_needed_d_own": 26.286047236155895,
+     "worst_footprint": [
+      25.579085736074234,
+      26.096759650584975
+     ]
+    },
+    "beam tube centre section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 17.486179453319778,
+       "margin_mm": 9.513820546680222,
+       "needed_d_own_centre": 32.99596870600555,
+       "own_centre": [
+        0.0,
+        -13.85
+       ],
+       "footprint_x_by_y": [
+        24.909923387887673,
+        30.834160018993977
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 15.700912778361984,
+       "margin_mm": 11.299087221638016,
+       "needed_d_own_centre": 31.014855611531615,
+       "own_centre": [
+        0.0,
+        -17.19
+       ],
+       "footprint_x_by_y": [
+        22.020990035995126,
+        28.85317093491704
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 18.053565240513212,
+       "margin_mm": 8.946434759486788,
+       "needed_d_own_centre": 29.033807479920856,
+       "own_centre": [
+        0.0,
+        -20.54
+       ],
+       "footprint_x_by_y": [
+        19.13205668410258,
+        26.8721818508401
+       ]
+      }
+     },
+     "worst_margin_mm": 8.946434759486788,
+     "worst_needed_d_own": 32.99596870600555,
+     "worst_footprint": [
+      24.909923387887673,
+      30.834160018993977
+     ]
+    }
+   }
+  },
+  "FT-1 B: two 104 x 13 blanks on a 112 x 34 plate (axis 30 mm in front)": {
+   "axis": [
+    0.0,
+    -30.0
+   ],
+   "stack_centre": [
+    0.0,
+    -11.0
+   ],
+   "scan_x_rad": 0.20440251572327042,
+   "scan_y_rad": 0.17295597484276728,
+   "scan_r_max_mm": 68.11754546370561,
+   "nearest_to_axis_mm": 16.0,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 41.04910288971702,
+       "margin_mm": -19.04910288971702,
+       "needed_d_own_centre": 80.90362970281849,
+       "own_centre": [
+        0.0,
+        -8.91
+       ],
+       "footprint_x_by_y": [
+        78.28843848563717,
+        24.86971911456582
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 36.604304602686774,
+       "margin_mm": -14.604304602686774,
+       "needed_d_own_centre": 73.20073599354134,
+       "own_centre": [
+        0.0,
+        -11.06
+       ],
+       "footprint_x_by_y": [
+        70.84818691331012,
+        22.875379491924306
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 33.381873968380184,
+       "margin_mm": -11.381873968380184,
+       "needed_d_own_centre": 65.49784497520025,
+       "own_centre": [
+        0.0,
+        -13.21
+       ],
+       "footprint_x_by_y": [
+        63.407935340983094,
+        20.881039869282798
+       ]
+      }
+     },
+     "worst_margin_mm": -19.04910288971702,
+     "worst_needed_d_own": 80.90362970281849,
+     "worst_footprint": [
+      78.28843848563717,
+      24.86971911456582
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 38.34001774388399,
+       "margin_mm": -15.480017743883991,
+       "needed_d_own_centre": 76.44834068922628,
+       "own_centre": [
+        0.0,
+        -10.57
+       ],
+       "footprint_x_by_y": [
+        73.93653700380364,
+        24.812454067442278
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 34.223344954128954,
+       "margin_mm": -11.363344954128955,
+       "needed_d_own_centre": 67.46179382354137,
+       "own_centre": [
+        0.0,
+        -13.12
+       ],
+       "footprint_x_by_y": [
+        65.23716593462126,
+        22.554844004549203
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 30.647448686543072,
+       "margin_mm": -7.7874486865430725,
+       "needed_d_own_centre": 58.47558669294757,
+       "own_centre": [
+        0.0,
+        -15.67
+       ],
+       "footprint_x_by_y": [
+        56.53779486543886,
+        20.297233941656117
+       ]
+      }
+     },
+     "worst_margin_mm": -15.480017743883991,
+     "worst_needed_d_own": 76.44834068922628,
+     "worst_footprint": [
+      73.93653700380364,
+      24.812454067442278
+     ]
+    },
+    "beam tube centre section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 37.46274763761004,
+       "margin_mm": -10.462747637610043,
+       "needed_d_own_centre": 72.76985840194537,
+       "own_centre": [
+        0.0,
+        -13.98
+       ],
+       "footprint_x_by_y": [
+        69.38691026731395,
+        29.883439485270735
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 31.25386483036663,
+       "margin_mm": -4.253864830366631,
+       "needed_d_own_centre": 62.742721042316774,
+       "own_centre": [
+        0.0,
+        -17.35
+       ],
+       "footprint_x_by_y": [
+        59.37118699687372,
+        28.155452063887097
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 25.640075749562193,
+       "margin_mm": 1.3599242504378068,
+       "needed_d_own_centre": 52.77569854844502,
+       "own_centre": [
+        0.0,
+        -20.72
+       ],
+       "footprint_x_by_y": [
+        49.355463726433456,
+        26.427464642503445
+       ]
+      }
+     },
+     "worst_margin_mm": -10.462747637610043,
+     "worst_needed_d_own": 72.76985840194537,
+     "worst_footprint": [
+      69.38691026731395,
+      29.883439485270735
+     ]
+    }
+   }
+  },
+  "FT-1 B: the whole 112 x 34 plate (axis 30 mm in front)": {
+   "axis": [
+    0.0,
+    -30.0
+   ],
+   "stack_centre": [
+    0.0,
+    -11.0
+   ],
+   "scan_x_rad": 0.22012578616352202,
+   "scan_y_rad": 0.18474842767295596,
+   "scan_r_max_mm": 73.10950690573696,
+   "nearest_to_axis_mm": 13.0,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 44.395411995334,
+       "margin_mm": -22.395411995334,
+       "needed_d_own_centre": 87.47713468695915,
+       "own_centre": [
+        0.0,
+        -8.91
+       ],
+       "footprint_x_by_y": [
+        83.91736930324724,
+        29.084577605131862
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 39.55841670243629,
+       "margin_mm": -17.55841670243629,
+       "needed_d_own_centre": 79.10557093444011,
+       "own_centre": [
+        0.0,
+        -11.06
+       ],
+       "footprint_x_by_y": [
+        75.90479068689503,
+        26.65934175607525
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 36.06025374267814,
+       "margin_mm": -14.060253742678142,
+       "needed_d_own_centre": 70.73400878724878,
+       "own_centre": [
+        0.0,
+        -13.21
+       ],
+       "footprint_x_by_y": [
+        67.89221207054284,
+        24.234105907018648
+       ]
+      }
+     },
+     "worst_margin_mm": -22.395411995334,
+     "worst_needed_d_own": 87.47713468695915,
+     "worst_footprint": [
+      83.91736930324724,
+      29.084577605131862
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 41.41083772990201,
+       "margin_mm": -18.550837729902014,
+       "needed_d_own_centre": 82.54535183661851,
+       "own_centre": [
+        0.0,
+        -10.54
+       ],
+       "footprint_x_by_y": [
+        79.16420995977849,
+        28.667548407064917
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 36.93831237945765,
+       "margin_mm": -14.07831237945765,
+       "needed_d_own_centre": 72.77494905713067,
+       "own_centre": [
+        0.0,
+        -13.08
+       ],
+       "footprint_x_by_y": [
+        69.79565650065899,
+        25.89220249511524
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 33.02151594439991,
+       "margin_mm": -10.161515944399909,
+       "needed_d_own_centre": 63.0047491324248,
+       "own_centre": [
+        0.0,
+        -15.63
+       ],
+       "footprint_x_by_y": [
+        60.427103041539496,
+        23.11685658316555
+       ]
+      }
+     },
+     "worst_margin_mm": -18.550837729902014,
+     "worst_needed_d_own": 82.54535183661851,
+     "worst_footprint": [
+      79.16420995977849,
+      28.667548407064917
+     ]
+    },
+    "beam tube centre section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 40.390437302254945,
+       "margin_mm": -13.390437302254945,
+       "needed_d_own_centre": 78.24369816312777,
+       "own_centre": [
+        0.0,
+        -13.6
+       ],
+       "footprint_x_by_y": [
+        74.19508636794289,
+        32.737213070176395
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 33.66971733749197,
+       "margin_mm": -6.669717337491967,
+       "needed_d_own_centre": 67.25618697026621,
+       "own_centre": [
+        0.0,
+        -16.88
+       ],
+       "footprint_x_by_y": [
+        63.40892284593032,
+        30.249791686528603
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 27.569790804290385,
+       "margin_mm": -0.5697908042903848,
+       "needed_d_own_centre": 56.30517287043445,
+       "own_centre": [
+        0.0,
+        -20.16
+       ],
+       "footprint_x_by_y": [
+        52.622759323917734,
+        27.762370302880804
+       ]
+      }
+     },
+     "worst_margin_mm": -13.390437302254945,
+     "worst_needed_d_own": 78.24369816312777,
+     "worst_footprint": [
+      74.19508636794289,
+      32.737213070176395
+     ]
+    }
+   }
+  },
+  "FT-1 A: two 104 x 13 blanks at y +/-21.5 on a \u00d8125 plate (axis on the centre)": {
+   "axis": [
+    0.0,
+    0.0
+   ],
+   "stack_centre": [
+    0.0,
+    0.0
+   ],
+   "scan_x_rad": 0.20440251572327042,
+   "scan_y_rad": 0.11006289308176101,
+   "scan_r_max_mm": 59.0592922409336,
+   "nearest_to_axis_mm": 15.0,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 44.11125269850693,
+       "margin_mm": -22.11125269850693,
+       "needed_d_own_centre": 88.22250539701386,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        78.28843848563717,
+        44.5148535799768
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 39.886098929697994,
+       "margin_mm": -17.886098929697994,
+       "needed_d_own_centre": 79.77219785939599,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        70.84818691331012,
+        40.508564271800694
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 35.66094516088907,
+       "margin_mm": -13.66094516088907,
+       "needed_d_own_centre": 71.32189032177814,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        63.407935340983094,
+        36.50227496362459
+       ]
+      }
+     },
+     "worst_margin_mm": -22.11125269850693,
+     "worst_needed_d_own": 88.22250539701386,
+     "worst_footprint": [
+      78.28843848563717,
+      44.5148535799768
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 41.581227393933275,
+       "margin_mm": -18.721227393933276,
+       "needed_d_own_centre": 83.16245478786655,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        73.93653700380364,
+        42.57049926795459
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 36.64104760271053,
+       "margin_mm": -13.78104760271053,
+       "needed_d_own_centre": 73.28209520542106,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        65.23716593462126,
+        37.88622253839485
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 31.70086781148778,
+       "margin_mm": -8.84086781148778,
+       "needed_d_own_centre": 63.40173562297556,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        56.53779486543886,
+        33.20194580883509
+       ]
+      }
+     },
+     "worst_margin_mm": -18.721227393933276,
+     "worst_needed_d_own": 83.16245478786655,
+     "worst_footprint": [
+      73.93653700380364,
+      42.57049926795459
+     ]
+    },
+    "beam tube centre section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 38.9362451636835,
+       "margin_mm": -11.936245163683502,
+       "needed_d_own_centre": 77.872490327367,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        69.38691026731395,
+        40.537853663540375
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 33.24853816720995,
+       "margin_mm": -6.248538167209951,
+       "needed_d_own_centre": 66.4970763344199,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        59.37118699687372,
+        35.14477190253409
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 27.560831170736392,
+       "margin_mm": -0.5608311707363924,
+       "needed_d_own_centre": 55.121662341472785,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        49.355463726433456,
+        29.7516901415278
+       ]
+      }
+     },
+     "worst_margin_mm": -11.936245163683502,
+     "worst_needed_d_own": 77.872490327367,
+     "worst_footprint": [
+      69.38691026731395,
+      40.537853663540375
+     ]
+    }
+   }
+  },
+  "FT-1 A: the whole \u00d8125 plate (axis on the centre)": {
+   "axis": [
+    0.0,
+    0.0
+   ],
+   "stack_centre": [
+    0.0,
+    0.0
+   ],
+   "scan_x_rad": 0.2456761006289308,
+   "scan_y_rad": 0.24566684911529485,
+   "scan_r_max_mm": 62.50000000000001,
+   "nearest_to_axis_mm": 62.49999999999999,
+   "within_galvos": true,
+   "within_lens_field": true,
+   "apertures": {
+    "cover-slide holder": {
+     "drawn_d": 44.0,
+     "z": [
+      130.0,
+      131.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 46.532190940931805,
+       "margin_mm": -24.532190940931805,
+       "needed_d_own_centre": 93.07100484323483,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        93.057757922823,
+        93.06106983998191
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 42.06088590948526,
+       "margin_mm": -20.060885909485258,
+       "needed_d_own_centre": 84.12772138426935,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        84.11582135744129,
+        84.11879653218517
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 37.58958087803872,
+       "margin_mm": -15.589580878038717,
+       "needed_d_own_centre": 75.1844379253039,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        75.17388479205961,
+        75.17652322438845
+       ]
+      }
+     },
+     "worst_margin_mm": -24.532190940931805,
+     "worst_needed_d_own": 93.07100484323483,
+     "worst_footprint": [
+      93.057757922823,
+      93.06106983998191
+     ]
+    },
+    "window clear aperture": {
+     "drawn_d": 45.72,
+     "z": [
+      152.0,
+      161.6
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 43.82958925661881,
+       "margin_mm": -20.96958925661881,
+       "needed_d_own_centre": 87.6653293573625,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        87.65302674256213,
+        87.65610256998391
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 38.601601835235165,
+       "margin_mm": -15.741601835235166,
+       "needed_d_own_centre": 77.20856715918751,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        77.19783937380816,
+        77.20052147163699
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 33.37361441385151,
+       "margin_mm": -10.513614413851514,
+       "needed_d_own_centre": 66.75180496101248,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        66.74265200505418,
+        66.74494037329002
+       ]
+      }
+     },
+     "worst_margin_mm": -20.96958925661881,
+     "worst_needed_d_own": 87.6653293573625,
+     "worst_footprint": [
+      87.65302674256213,
+      87.65610256998391
+     ]
+    },
+    "beam tube centre section (z est.)": {
+     "drawn_d": 54.0,
+     "z": [
+      175.0,
+      285.0
+     ],
+     "per_k": {
+      "0.58": {
+       "needed_r_about_stack": 41.00418626573246,
+       "margin_mm": -14.004186265732457,
+       "needed_d_own_centre": 82.0140297984686,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        82.00271441226207,
+        82.00554341859502
+       ]
+      },
+      "0.72": {
+       "needed_r_about_stack": 34.985121800323654,
+       "margin_mm": -7.985121800323654,
+       "needed_d_own_centre": 69.97499437293818,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        69.9654921127098,
+        69.96786781194558
+       ]
+      },
+      "0.86": {
+       "needed_r_about_stack": 28.96605733491485,
+       "margin_mm": -1.9660573349148507,
+       "needed_d_own_centre": 57.93595894740774,
+       "own_centre": [
+        0.0,
+        0.0
+       ],
+       "footprint_x_by_y": [
+        57.92826981315752,
+        57.93019220529614
+       ]
+      }
+     },
+     "worst_margin_mm": -14.004186265732457,
+     "worst_needed_d_own": 82.0140297984686,
+     "worst_footprint": [
+      82.00271441226207,
+      82.00554341859502
+     ]
+    }
+   }
+  }
  }
 }
