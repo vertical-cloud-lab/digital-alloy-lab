@@ -44,13 +44,15 @@ Nobody was contacted.
    controller's code. It is not needed until after FT-1's first coupons.
 3. **Machining.** A desktop CNC does not pay on the full machine: a Carvera could make 33 of the 52 parts the hybrid
    sends out, but saves only **$1,200** against JLCCNC ($5,600 against US quotes) for **98-111 more lab hours**, and the
-   honing loop still sets the date. It pays where the machine count is the limit: as FT-1's second spindle (FT-1's
-   pieces done on day **10.7 instead of 20.7** with one person in BYU's shop and one at the Carvera, if it is running
-   before FT-1's shop days start), for machining every tensile bar from now on, and for fixtures. **About $6,000-7,500**
-   with tooling ([`analysis/out/fabgaps/desktop_cnc.md`](analysis/out/fabgaps/desktop_cnc.md)).
+   honing loop still sets the date. As FT-1's second spindle it would finish FT-1's pieces on day **10.7 instead of
+   20.7** (one person in BYU's shop, one at the Carvera), but only if it were cutting when FT-1's shop days start, and
+   FT-1 was chosen today: a Carvera ordered now cuts from about working day 12-17. Ordered now, it is in time for half
+   of FT-1T3's pieces (11 of 22), then for machining every tensile bar, and for fixtures. **About $6,000-7,500** with
+   tooling ([`analysis/out/fabgaps/desktop_cnc.md`](analysis/out/fabgaps/desktop_cnc.md)).
 4. **Sheet and cut parts.** §4 lists both machines' sheet, cut and shim parts (25 lines). SendCutSend is already
-   quoted for the full machine's set (about $1,500) and FT-1's. Keep it: the HBLL makerspace's laser is not for metal, and
-   the waterjets in EB 117 and CTB 101 are the in-house fallback. Two gaps: the FKM sheet for the flat window gaskets has
+   quoted for the full machine's set (about $1,500) and FT-1's. Keep it: BYU's lasers (the HBLL makerspace's and EB
+   117's) are for acrylic, not metal, and the waterjets in EB 117 and the CTB (CTB 108's is staff-run, by quote) are the
+   in-house fallback. Two gaps: the FKM sheet for the flat window gaskets has
    no part number (a $20-40 estimate in M0-06), and nothing says how gaskets are cut (knife or punch, never a laser).
    **About $500.**
 5. **Vacuum fabrication and leak testing.** The acceptance test exists (rate of rise, < 1e-3 mbar/min), but the gauge
@@ -73,7 +75,7 @@ Nobody was contacted.
 | 3 | **Name the welder and the helium test for the vacuum weldments** (§5.2): ask LACO Technologies and BYU's PF Manufacturing Shop (108 CTB); settle the bin's grip fin | the module weldment is on the honing loop, the full machine's critical path; route_calcs' 2-5 day wait for a welder assumes one exists | quote needed | the full machine's lead | before the full machine's PO |
 | 4 | **Put the leak-test kit in the full machine's BOM** (§5.1): a capacitance gauge for the rate of rise, a helium detector rental for 2-3 days, helium and a spray gun | the BOM's 0-15 psia transmitter can't read the acceptance test, and the Pirani is an estimate | $2,000-3,000 | the full machine's lead | ordered with the full machine's PO; detector booked for its first leak test |
 | 5 | **Source the gasket sheet and the cutting method** (§4) | the FKM sheet for the 1.0 mm flat rings has no part number | about $500 | monitoring hardware | before phase 4 (monitoring) |
-| 6 | **Decide on a desktop CNC** (§3) | it helps FT-1 only if it is cutting before FT-1's shop days; otherwise it is for tensile bars and fixtures | $6,000-7,500 | Sterling | 3-4 weeks before FT-1's shop days, or at FT-1's first bars |
+| 6 | **Decide on a desktop CNC** (§3) | too late to speed FT-1's own pieces (FT-1 was chosen today); in time for half of FT-1T3's pieces, then the tensile bars and fixtures | $6,000-7,500 | Sterling | with FT-1's day-0 orders if it is to make FT-1T3's pieces; otherwise at FT-1T3's first bars |
 | 7 | **Design the closed-loop front-end board** (§2) | mode 3 is tried on FT-1 after its first coupons ([`closed-loop.md`](monitoring/closed-loop.md) §7) | about $2,000 | a student with circuit design, reviewed by someone who has laid out mixed-signal boards | start at FT-1's first coupons; done by phase 5 |
 
 ## 1. An oscilloscope and the bench instruments around it
@@ -307,16 +309,22 @@ a side for clamps. It re-estimates the cutting from `dfm.json`'s removed volume 
   122-136 h at the mill, three weeks of one person, and buys no calendar time, because the hybrid's date is set by
   the module's honing loop (32-55 working days after the PO), not by the outside parts (about 15-25). None of the 12 parts
   the hybrid keeps at BYU moves: they are sealing faces (flatness 0.025 mm, Ra 0.8 µm), 316L, or turned.
-- **FT-1: yes, if the date matters and the second person can't get into BYU's shop.** FT-1's pieces are 6061 blocks
+- **FT-1: too late for its own pieces, in time for FT-1T3's.** FT-1's pieces are 6061 blocks
   and plates that fit the Carvera; 18 of them (the window stack's flange, clamp ring and cover-slide holder; the
   hopper's arm, cord clamp and carriage bracket; the head plate's angle brackets and gussets; the lens collar; the
   slot nozzle and exhaust collector; the piston-stage riser and rod-end block; the collimator clamp and coaxial branch
   plate; the overflow cup and the target stand) are half of FT-1's hours. A second person at a Carvera in the lab finishes FT-1's
   pieces on working day 10.7, the same as PR 294's two people in BYU's shop (10.6), against 20.7 for one. That is
   worth about two weeks on FT-1's first coupons, **only if the mill is delivered, set up and learned before FT-1's shop
-  days start**: 7 business days to ship, then an estimated 1-2 weeks to set up, learn and cut test pieces. FT-1's
-  FreeCAD programs were written for a VMC's tool library; they need re-posting and smaller tools (the Carvera's collets
-  stop at 1/4 in. or 6 mm).
+  days start**: 7 business days to ship, then an estimated 1-2 weeks to set up, learn and cut test pieces. FT-1 was
+  chosen today ([`decisions.md`](decisions.md) item 1), so a Carvera ordered with FT-1's day-0 orders would be cutting
+  around working day 12-17, when one person in BYU's shop is most of the way to day 20.7: a few days saved at most
+  (not modeled). Waiting for it is worse than starting without it, and a second person in BYU's shop (day 10.6) is the
+  faster fix. FT-1T3's 22 pieces are different: they are made while FT-1 is commissioned (FT-1 README), after FT-1's
+  own pieces, and a Carvera can make 11 of them (50.2 of their expected 90 h). FT-1T3's first bars come 0.4-1.0 week
+  after FT-1's first coupons, so that is the most a Carvera could gain there (not modeled). FT-1's FreeCAD programs
+  were written for a VMC's tool library; they need re-posting and smaller tools (the Carvera's collets stop at 1/4 in.
+  or 6 mm).
 - **The tensile bars: the steady use.** Every FT-1T3 or B3 build gives three 104 × 13 × 8 mm AlSi10Mg blanks to
   machine all over to the E8 sub-size flat bar ([`tensile-bars.md`](tensile-bars.md) §1.3, §5.2), and a plate to
   re-face. Nothing in either PR says who machines them or on what. For the bars printed on Utah's Aconity MIDI in
@@ -335,8 +343,8 @@ a side for clamps. It re-estimates the cutting from `dfm.json`'s removed volume 
   coolant, not a lab-bench machine, and it does not change the full machine's case.
 
 **Cost:** $6,000-7,500 for a Carvera with collets, end mills, a vise and a fixture plate. **Who:** a lab student
-trained on it, with CAM in Fusion or FreeCAD (the lab has the FreeCAD setup from PR 294). **When:** decide 3-4 weeks
-before FT-1's shop days if it is to help FT-1; otherwise at FT-1T3's first bars, for the bars.
+trained on it, with CAM in Fusion or FreeCAD (the lab has the FreeCAD setup from PR 294). **When:** with FT-1's day-0 orders if it
+is to make FT-1T3's pieces; otherwise at FT-1T3's first bars, for the bars.
 
 ## 4. Sheet and cut parts
 
@@ -346,7 +354,10 @@ the liners), 2026-11-22; [`analysis/out/outsourcing/should_cost.csv`](analysis/o
 the rest; FT-1's [`fab/`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/6b0224624a72948ff8afe2dd3e91acd4451666dc/desktop-lpbf/fast-track/fab/README.md)
 sends its bent and flat sheet to SendCutSend and mills its PEEK. The crosswalk ([§2](https://github.com/vertical-cloud-lab/byu-vcl/blob/dac6b5fd0c6925a5e1cbf5edb96d49489caace7e/docs/mit-htmaa/README.md#2-laser-waterjet-and-nc-knife-cutting)):
 "No laser, waterjet, vinyl or plasma cut appears anywhere"; the HBLL makerspace laser (24 × 18 in. bed) and CTB 108's
-staff-run waterjet were considered and turned down for the OT-2 lid.
+staff-run waterjet were considered and turned down for the OT-2 lid. That thread
+([byu-vcl PR 234](https://github.com/vertical-cloud-lab/byu-vcl/pull/234#issuecomment-5843062048)) also found a laser
+with a 40 × 28 in. bed in the ME Prototyping Lab (EB 117), said CTB 108's waterjet "is staff-run and billed by quote",
+and found that the HBLL makerspace bans polycarbonate.
 
 **The list.**
 
@@ -380,11 +391,11 @@ staff-run waterjet were considered and turned down for the OT-2 lid.
 
 **SendCutSend, BYU's laser, or BYU's waterjets.**
 
-| | SendCutSend (or OSH Cut) | HBLL makerspace laser | Waterjet: EB 117 (ME Prototyping Lab) or MFGEN 101 / CTB 108 |
+| | SendCutSend (or OSH Cut) | BYU's lasers: HBLL makerspace (24 × 18 in.) or EB 117 (40 × 28 in.) | Waterjet: EB 117 (ME Prototyping Lab) or MFGEN 101 / CTB 108 |
 |---|---|---|---|
-| Metals | 5052, 6061, 304/316 to the thicknesses above, with bending, PEM inserts, anodizing | none: a makerspace laser of this size is a CO₂ laser for acrylic and wood, not sheet metal (model not checked) | any metal, MIC-6 plate to 15 mm, FKM and PTFE |
+| Metals | 5052, 6061, 304/316 to the thicknesses above, with bending, PEM inserts, anodizing | none on record: both were looked at for acrylic; lasers of this kind are CO₂ lasers for acrylic and wood, not sheet metal (models not checked) | any metal, MIC-6 plate to 15 mm, FKM and PTFE |
 | Bending | yes | — | EB 117 has a CNC press brake |
-| Turnaround | 5-15 days, quoted online | by booking (not checked) | a booking (EB 117) or a fee and the TA (CTB 101); CTB 108 is a staff work order |
+| Turnaround | 5-15 days, quoted online | by booking (not checked) | a booking (EB 117) or a fee and the TA (MFGEN 101); CTB 108's is staff-run and billed by quote |
 | Price | the quotes above: about $1,500 for the full machine's sheet set | not checked | a material and machine fee (not published) |
 | Use it for | every metal sheet part | acrylic guards for the robot cell's jigs, labels, fixture templates; **not** FKM, PTFE or PVC | the base plates' profiles if their $1,400 outside is too much; gaskets if many |
 

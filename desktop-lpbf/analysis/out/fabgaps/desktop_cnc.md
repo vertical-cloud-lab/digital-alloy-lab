@@ -56,7 +56,7 @@ FT-1's pieces to FT-1 (S1, S2, FT-0, FT-1) are 165.4 h expected (81.3–248.2 h)
 | FT-1's pieces done on working day | 10.7 | 10.9 | 10.4 |
 | FT-1T3 pieces it can make (later) | 11 (50.2 h) | 11 (50.2 h) | 11 (50.2 h) |
 
-The mill has to be delivered, set up and learned (2–4 weeks, ESTIMATE) before FT-1's shop days start, or it misses FT-1 and helps only FT-1T3 and the full machine.
+The mill has to be delivered, set up and learned before FT-1's shop days start: the Carvera ships in 7 business days (byu-vcl #424), then 1-2 weeks to set up and learn (ESTIMATE). FT-1 was chosen on 2026-12-09 (decisions.md item 1), so a mill ordered with its day-0 orders cuts from about working day 12-17 and misses most of FT-1's own pieces; it is in time for FT-1T3's, which are made while FT-1 is commissioned.
 
 - Makera Carvera can make MK-02b, MK-02c, MK-02d, MK-02e, MK-08c, MK-08d, MK-08e, MK-09c, MK-09e, MK-10c, MK-11a, MK-11b, MK-15b, MK-15c, MK-16, MK-18a, MK-22a, MK-22b; given MK-15c, MK-22b, MK-11a, MK-11b, MK-10c, MK-09e, MK-08e, MK-08c, MK-08d, MK-02b, MK-18a, MK-22a, MK-09c, MK-15b, MK-16, MK-02c, MK-02d, MK-02e
 - Makera Carvera Air can make MK-02b, MK-02c, MK-02d, MK-02e, MK-08c, MK-08d, MK-08e, MK-09c, MK-09e, MK-10c, MK-11a, MK-11b, MK-15b, MK-15c, MK-16, MK-18a, MK-22a, MK-22b; given MK-15c, MK-22b, MK-11a, MK-11b, MK-10c, MK-09e, MK-08e, MK-08c, MK-08d, MK-02b, MK-18a, MK-22a, MK-09c, MK-15b, MK-16, MK-02c, MK-02e

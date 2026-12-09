@@ -366,8 +366,11 @@ def write(parts, ftp, T, F):
     frow("Machine hours (high)", lambda t: f"{t['machine_h_on_it']} h")
     frow("FT-1's pieces done on working day", lambda t: f"{t['finish_day_one_shop_person_plus_mill']}")
     frow("FT-1T3 pieces it can make (later)", lambda t: f"{t['t3_pieces']} ({t['t3_shop_h_moved']} h)")
-    L += ["", "The mill has to be delivered, set up and learned (2–4 weeks, ESTIMATE) before FT-1's shop days start, or "
-          "it misses FT-1 and helps only FT-1T3 and the full machine.", ""]
+    L += ["", "The mill has to be delivered, set up and learned before FT-1's shop days start: the Carvera ships in "
+          "7 business days (byu-vcl #424), then 1-2 weeks to set up and learn (ESTIMATE). FT-1 was chosen on "
+          "2026-12-09 (decisions.md item 1), so a mill ordered with its day-0 orders cuts from about working day "
+          "12-17 and misses most of FT-1's own pieces; it is in time for FT-1T3's, which are made while FT-1 is "
+          "commissioned.", ""]
     for m in ms:
         L.append(f"- {MACHINES[m]['name']} can make " + ", ".join(F[m]["can_ids"]) + "; given " + ", ".join(F[m]["ids"]))
     (OUT / "desktop_cnc.md").write_text("\n".join(L) + "\n")
