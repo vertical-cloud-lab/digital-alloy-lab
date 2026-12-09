@@ -126,8 +126,8 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
     laser-line catalog: two bars already need more clear aperture than that line's largest, Edmund's Ø76.2 mm, gives
     (68.6 mm clear). The nearest catalog part is Edmund's Ø100 × 5 mm fused-silica window with a broadband NIR coat
     (#29-606, 90 mm clear, about $1,000), which covers two bars or three. Its coat reflects up to 1 % a surface at
-    1064 nm, against a laser-line coat's 0.25 %. (An earlier draft named a Ø127 mm laser-line window; that part is
-    Ø12.7 mm.)
+    1064 nm, against a laser-line coat's 0.25 %, which still sends only milliwatts back to the laser. (An earlier
+    draft named a Ø127 mm laser-line window; that part is Ø12.7 mm.)
   - **Smaller plates:** they still swap in beside the bar module. A 10 mm build of density cubes needs at least 26 g on
     the S25, 70 g on the M50, 138 g on the L75 and 36 g on FT-1's Ø40, and 15 g on a Ø25 sleeve, which would be new.
   - **What I recommend (§10.8):**
@@ -1445,7 +1445,10 @@ pages on 2026-12-09 (its US pages refuse a direct read):
   clear, $905 list, so about $1,000). It covers two bars' Ø76–79 and three bars' Ø80–83.
   - **The coat** is broadband (750–1550 nm): up to 1.0 % reflected a surface at 1064 nm, against a laser-line coat's
     0.25 %. So about 2 % of the beam is lost at the window instead of 0.5 %, and the back reflection is about four
-    times larger. Check it against PR 294's back-reflection rule (`process/README.md`).
+    times larger. That is still small: PR 294's process notes (`process/README.md` §1.5) put each V-coated window or
+    slide face at 0.65–0.90 mW into the fiber's core, so at 1 % a face it is about 2.6–3.6 mW, against watts from
+    the plate. Edmund doesn't list the coat's absorption, which sets the window's thermal lens (PR 294's
+    `optics.py`).
   - **Damage:** Edmund gives 8 J/cm² at 1064 nm, 10 ns, a pulsed rating. The CW beam at the window is spread over
     several millimeters.
   - **Strength:** 5 mm across a Ø90–96 aperture under 1 bar keeps a safety factor of about 5 (§3.2).
@@ -1622,7 +1625,8 @@ snippets, as §1 says.
     - a recommendation per machine.
   - **The smaller plates (§10.6):** checked that they still swap in beside the bar module, with each one's smallest load.
   - **The window (§10.7),** checked on Edmund's pages: its 1064 nm line stops at Ø76.2 mm, and the nearest catalog
-    part is its Ø100 × 5 mm NIR II window (#29-606, about $1,000).
+    part is its Ø100 × 5 mm NIR II window (#29-606, about $1,000). Its broadband coat's back reflection, checked
+    against PR 294's §1.5, stays at a few milliwatts.
   - **Five corrections to the earlier sections, found on the way:**
     - B's floor port (§3.2) can't hold a Ø96 insert as a 124 × 46 rectangle;
     - B's M reservoir is about 20 g short once the heel is counted;
@@ -1640,8 +1644,8 @@ snippets, as §1 says.
     - PR 294's argon regulator and flow meter weren't checked against 86 L/min.
   - **Estimates, not checks:** the heels (from the CAD's dimensions), FT-1T3's heat losses, the turnaround between
     builds and the costs.
-  - **Cover slides:** their sizes weren't checked against a catalog. Nor was the window's broadband coat checked
-    against PR 294's back-reflection rule.
+  - **Cover slides:** their sizes weren't checked against a catalog. The broadband window coat's absorption, which
+    sets its thermal lens, isn't listed, and PR 294's thermal-lens check wasn't re-run for it.
   - **The spatter study** was read from its abstract only.
 
 **Done in the first study (§1–§9):**
