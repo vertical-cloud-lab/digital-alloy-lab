@@ -21,6 +21,7 @@ folder are unchanged, so the simulations and the animation still match them.
 | --- | --- |
 | [`cad_cu_cell.py`](cad_cu_cell.py) | Parametric CadQuery 2.8 model of every part. Writes the STEP and STL files, `assembly.step` and [`cad_parts.json`](cad_parts.json) |
 | [`ref_bent90.py`](ref_bent90.py) → [`ref_bent90.json`](ref_bent90.json) | A bent reference in the cap: the cap with a slot for it (`electrode_cap_bent90`), the electrode (`ag_agcl_ref_bent90`), the checks and `ref-bent90.png` ([below](#a-bent-reference-the-vendors-lf-2-bent90-checked-2026-11-11)) |
+| [`ref_received.py`](ref_received.py) → [`ref_received.json`](ref_received.json) | B19 as it arrived (2026-12-09), in the bent cap and with its tip at 3.0 mm, and what holds the Pt coil on the v2 carrier; the figure `ref-received.png` ([below](#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)) |
 | [`ref_stock_concept.py`](ref_stock_concept.py) → [`ref_stock_concept.json`](ref_stock_concept.json) | A concept: the cap for a stock LF-2, with the steel disc on a platform beside it, under the PAW-V2 mount; the checks and `ref-stock-concept.png` ([below](#a-stock-reference-with-the-disc-on-a-side-platform-concept-2026-11-19)) |
 | [`cad_check.py`](cad_check.py) → [`cad_check.json`](cad_check.json) | O-ring loads, friction, magnet pull, vapour loss, press-on pressure, masses, clearances |
 | [`carrier_check.py`](carrier_check.py) → [`carrier_check.json`](carrier_check.json) | The electrode carrier, v1 against v2: fits, the legs' stiffness, the liquid level and the print; the figure `carrier-v2.png` ([below](#the-electrode-carrier-v2-2026-12-07)) |
@@ -149,9 +150,12 @@ reference tip sits 3.0 mm above the metal. The cap weighs 13.5 g: 8.5 g of PETG 
 - **Carrier: turned over, plug on the bed** (the plates' "flange down"), so its legs print upright. Use v2 ([below](#the-electrode-carrier-v2-2026-12-07)); the printer has trouble with v1's thin legs.
 - **Post-process:** ream the reference bore to 2.05 mm. Drill the 0.3 mm vent (O-ring cap only).
   Melt in the M3 inserts. Set the brass eyelets and lay the copper-foil pads over them.
-- **Assemble the cap:** wind five turns of 0.25 mm Pt on a 5.0 mm mandrel, with the lead leaving the
-  top turn straight up. Slide the coil up between the carrier's legs, the lead through the carrier's 0.6 mm
-  hole. Push the coil up level onto the three seats and draw the lead taut. Press in the carrier. Push
+- **Assemble the cap:** wind exactly five turns of 0.25 mm Pt on a 5.0 mm mandrel, with the lead leaving the
+  top turn straight up, then bring the bottom end up the outside of the coil and twist it round the lead
+  just above the top turn ([below](#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)).
+  Slide the coil up between the carrier's legs, the lead through the carrier's 0.6 mm
+  hole. Push the coil up level onto the three seats and draw the lead taut. Press in the carrier, pull the
+  lead taut through the cap and bend it into the +x groove at once. Push
   in the reference to its 3.0 mm protrusion and seal its top with a dab of silicone. Solder the
   reference and coil leads to the pins' tops, routed in the floor grooves. Glue the steel disc
   on last.
@@ -174,7 +178,10 @@ flange. [`carrier_check.py`](carrier_check.py) compares them with v2 and draws t
 - **A 45° seat** over the coil holds its top turn 4.0 mm above the metal, as drawn, and centres it.
   Push the coil up level onto them and draw its lead taut; it isn't tied on any more. The lead pulls
   at +x only, so a coil loose between the legs (0.05 mm a side) could tilt up to about 3° and drop
-  about 0.25 mm at −x; it still can't reach the metal, and tying its tail to the −x leg stops it.
+  about 0.25 mm at −x; it still can't reach the metal. *Corrected 2026-12-09:* tying its tail to the −x
+  leg, suggested here before, can't be done: a 0.25 mm wire can't pass inside a leg (0.05 mm) or under
+  one (0.2 mm above the lid's ledge). The twist [below](#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)
+  does the job instead.
 - **The legs are centred on 60°, 180° and 300°,** so the lead at +x runs up the middle of a 70° gap.
 - **Stiffness:** one leg as a cantilever from the flange, 0.1 N at its tip, PETG at 2 GPa: 0.84 mm (v1)
   against 0.012 mm (v2) toward the axis, 0.33 against 0.0014 mm sideways.
@@ -185,6 +192,59 @@ flange. [`carrier_check.py`](carrier_check.py) compares them with v2 and draws t
   plastic is outside and above the coil, out of the path from the coil to the throat.
 - **Print it** from [`../../bom/h2d/carrier-v2/`](../../bom/h2d/carrier-v2/): four on the H2D's left nozzle, no
   supports, 25 min with the 0.4 mm nozzle or 37 min with the 0.2 mm.
+
+## The reference as it arrived, and what holds the coil (2026-12-09)
+
+B19 arrived on 2026-12-09, labelled *LF-2-22-BENT, 2 mm OD, 22 mm Barrel*. Ben
+[measured](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7567320663) its legs,
+each from its end to the outer edge of the other leg: **the wire leg is 16 mm and the tip leg 9 mm.**
+We asked for a 17.0 ± 0.5 mm tip leg and a 6 mm wire leg ([below](#a-bent-reference-the-vendors-lf-2-bent90-checked-2026-11-11)),
+so the legs are about the other way round. [`ref_received.py`](ref_received.py) puts it in the cap with
+`ref_bent90.py`'s own geometry and writes [`ref_received.json`](ref_received.json) and the figure.
+
+![B19 as it arrived, in the bent cap (A) and with its tip at 3.0 mm (B); the coil on the v2 carrier (C)](ref-received.png)
+
+**It fits no cap.**
+- **In the bent cap (A),** its leg sits on the slot's floor, which puts the tip **11 mm above the metal,
+  5.8 mm above the liquid's top** (5.18 mm with the cap seated on 150 µL). The 16 mm leg also runs
+  past the 7 mm slot, through the cap and 1.0 mm past the flange, 2–4 mm under the magnet face, in the
+  capper's IR band.
+- **With its tip 3.0 mm above the metal (B),** the leg lies at C z 4.0–6.0, right on the lid's boss top. It
+  runs through the carrier's plug (6.7 mm³ of overlap) and the cap (27 mm³), through the −x spring pin
+  along −x, and ends 15 mm from the axis, **2.5 mm outside the cap's Ø25 body.** Turned to −y it misses
+  the pin, but not the rest.
+- **The highest the tip can be with the leg clear of the carrier's plug** (C z 7.3) is 6.3 mm above the
+  metal, still 1.1 mm above the liquid, with no plastic at all between the leg and the plug.
+- **The bent cap takes a tip leg of 16.5–17.5 mm** for a tip 2.5–3.5 mm above the metal, as asked for.
+
+**A cap could be drawn around it, but not a good one.** It would need a slot through the carrier's plug,
+a tunnel through the cap just above the boss, which opens the well's headspace past the skirt's
+labyrinth and would have to be sealed with silicone, a lobe on the cap over the 2.5 mm that sticks out,
+and the silver wire led back in to the −x pin. That's a new cap and carrier for one electrode. So the
+first step is to ask the vendor for one made to the drawing, or the straight 15.5 mm barrel, which the
+printed caps already take ([`../../build-log.md`](../../build-log.md), 2026-12-09).
+
+**What holds the Pt coil on the v2 carrier (C).** Ben asked the same day: the coil is wound and sits
+inside the legs, so what keeps it there?
+- **Up:** the three 45° seats, on the top turn.
+- **Sideways:** the legs, 0.05 mm a side.
+- **Down: only the lead.** It is pulled taut through the carrier's and the cap's 0.6 mm holes and
+  soldered at the recess floor, so the coil hangs from it, pressed up onto the seats. Nothing is under
+  the coil.
+- **That is enough in use.** The five turns weigh 0.087 g (0.85 mN), and the liquid pulls a few mN as
+  the coil leaves a well. As a spring (G 61 GPa, mean Ø5.25, five turns), a coil hanging from its lead
+  alone gives 0.024 mm per mN.
+- **The risks are a slack lead and a knock.** The coil is a loose slide between the legs and only
+  2.3 mm above the metal, so if the lead is soldered slack the coil slides down to it. Annealed Pt is
+  soft, so a knock can stretch it.
+- **No room to tie it to a leg:** a 0.25 mm tail can't pass inside a leg (0.05 mm) or under one (0.2 mm
+  to the v2 lid's ledge). v1's coil was tied on; v2's can't be.
+- **So, with the v2 carrier as printed:** wind exactly five turns, bring the bottom end up the outside of
+  the coil beside the lead, and twist it two or three times round the lead just above the top turn. The
+  coil can't stretch then. The lead and the twist share the 70° gap at +x, 1.3 mm clear each side. Bend
+  the lead flat into the +x groove as soon as it is through the cap, so it holds before it is soldered,
+  and check the bottom turn is level with the legs' ends (0.075 mm above them)
+  ([`../../build-guide.md`](../../build-guide.md) §2, step 4).
 
 ## A bent reference (the vendor's LF-2-Bent90), checked 2026-11-11
 

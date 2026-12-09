@@ -20,8 +20,10 @@ public. Or comment on the PR with `@claude`, the result and a photo, and ask for
 well. The electrode caps, carriers, coupon tray and all seven lids went back on with a 0.2 mm nozzle
 and supports on 2026-12-03. **The printer has trouble with the carrier's legs, so P02 is redrawn as v2**
 (2026-12-07, log below): print it from [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/). **13 of the 22 ordered lines have
-arrived, and the tubes (B36) too** (below). **The reference (B19) is the bent one**, so the caps printed
-so far don't take it; measure its legs before printing its cap (log, 2026-12-09). The stir modules are
+arrived, and the tubes (B36) too** (below). **The reference (B19) is bent, and its legs are about the other
+way round:** a 9 mm tip leg and a 16 mm wire leg, where we asked for 17 and 6 mm. It fits no cap, so ask
+the vendor for one made to the drawing, and print no cap for it until then. The coil goes on the carrier
+with its bottom end twisted round its lead, so it can't stretch down (both: log, 2026-12-09, later). The stir modules are
 byu-vcl#348's under-deck ones since 2026-12-01 ([`stirrers/README.md`](stirrers/README.md)).
 
 ### Orders
@@ -59,7 +61,7 @@ copied to [`build-photos/`](build-photos/); tick a row when its parcel comes.
 | 13669 | 19 | B12 | Brass rod, 1/16 in × 12 in, 3-pack | Ace Hardware | 1 | ✅ by 2026-12-09, K&S 8162, 3 rods |
 | 13669 | 20 | B40 | CHEMets sulfide kit K-9510 | AquaPhoenix Scientific | 1 | AquaPhoenix's shipping is high (Ben, 2026-12-05): the kit ships as hazmat. Selectum's K-9510 is the same kit, $108.93 with free shipping, if Selectum will ship it (log, 2026-12-05) |
 | 13688 | 21 | B08 | Magnets, 4 × 2 mm N52, 250 | totalElement | 1 | not in the photos. Here too if the H2D print's 20 magnets came from it: Ben, please confirm |
-| 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | ✅ by 2026-12-09. **The bent one:** labelled LF-2-22-BENT, 2 mm OD, 22 mm barrel. Measure its legs before printing its cap (below) |
+| 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | ✅ by 2026-12-09. **The bent one, with the wrong legs:** labelled LF-2-22-BENT, 2 mm OD, 22 mm barrel. Tip leg 9 mm, wire leg 16 mm (Ben); we asked for 17.0 ± 0.5 and 6. **It fits no cap: ask the vendor** (below, and log, 2026-12-09, later) |
 | ? | | B36 | 0.5 mL Safe-Lock tubes, colorless, 500 | ? | 1 | ✅ by 2026-12-09, Eppendorf 022363611 ("natural"), lot P227810L, use by 2034-06-28. It was under "Not ordered yet" here: Ben, which order was it on? |
 
 **B19 is the bent one.** Its bag is labelled *LF-2-22-BENT, 2 mm OD, 22 mm Barrel*
@@ -81,6 +83,12 @@ either way round, so the legs may have been made the other way round. If the tip
 would sit about 14 mm above the metal, well above the liquid's 5.2 mm, and the long leg would stick out
 past the cap's 28 mm flange. Then ask Innovative Instruments before printing anything. This is read from
 a photo through a bag, so only calipers can settle it.
+
+**Measured, 2026-12-09:** the wire leg is **16 mm** and the tip leg **9 mm**, each to the other leg's outer
+edge (Ben). In the bent cap, the tip would sit 11 mm above the metal, 5.8 mm above the liquid; with the
+tip at 3.0 mm, the leg would run through the carrier's plug and 2.5 mm out of the cap's side
+([`copper/cad/README.md`](copper/cad/README.md#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)).
+**So ask Innovative Instruments for one made to the drawing** (log, 2026-12-09, later, has a message to send).
 
 **O-rings:** B01–B04 stay with The O-Ring Store's 100-packs. Filters4You's quote for its 10-packs
 came to $157 on 2026-11-13, not the $23.96 its pages list.
@@ -115,7 +123,7 @@ and [the liquids](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/2
 | --- | --- | --- |
 | Every part the lab doesn't have, 42 pieces with 14 clip-in deck keys, **in Bambu PETG Basic**, 15.2 h, 372 g, left nozzle, 70 °C textured PEI, pauses at 4.9 h (14 magnets) and 12.7 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | **sent 2026-12-01 04:32 UTC, printing** ([`bom/h2d/print-2026-12-01/`](bom/h2d/print-2026-12-01/README.md)) |
 | P02 v2, the electrode carrier: four, left nozzle, no supports. 0.4 mm nozzle: 25 min; 0.2 mm nozzle: 37 min (log, 2026-12-07) | [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/) | **to print**: the printer has trouble with v1's legs |
-| P01 for the bent reference (B19): the cap with a slot for its leg, two | [`copper/cad/electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl) | **to print once B19's legs are measured** (log, 2026-12-09). Not on an H2D plate yet; the caps printed so far are for the straight barrel |
+| P01 for the bent reference (B19): the cap with a slot for its leg, two | [`copper/cad/electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl) | **don't print yet:** B19's legs are 9 and 16 mm, so it fits neither cap (log, 2026-12-09, later). Print two once a replacement with a 17.0 ± 0.5 mm tip leg comes. If the vendor sends the straight 15.5 mm barrel instead, the caps already printed take it |
 | Tip rack 2, if the deck's second rack isn't a copy of rack 1 | [`bom/cad/tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step) | not needed yet |
 
 The H2D plate was re-sliced for the left nozzle on 2026-11-17, with the clip-in deck keys on
@@ -145,9 +153,9 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | The tray and the cup block with all four keys clipped in | the back pair (deck y 270) drops into its slots at the same time as the front pair: the slot pitch is 45 mm, and the pockets are 45.00 mm apart in the model | |
 | A lid's magnets after the print, on a steel disc, against a loose magnet from the bag | about the same pull. The PETG bed is 70 °C and the lids' magnets sit 3.6–5.6 mm above it for 10 h; N52 is the most heat-sensitive grade | |
 | A CPG-37 pin (B06) off its tape: does the black sleeve come off? Then its free height above the flange | the bare pin: Ø2.00 flange, 2.20 mm free (datasheet). The cap's Ø2.1 counterbore is for the bare pin, not the Ø2.30 housing the datasheet lists | |
-| B19, the bent reference: the tip leg (under the red cap), tip to the top of the other leg; the other leg, outside of the tip leg to where the wire leaves; the wire's diameter | 17.0 ± 0.5 mm; 6 mm (7 at most, the slot's length); 0.5 mm drawn. If the tip leg is the short one, stop and ask the vendor (log, 2026-12-09) | |
+| B19, the bent reference: the tip leg (under the red cap), tip to the top of the other leg; the other leg, outside of the tip leg to where the wire leaves; the wire's diameter | 17.0 ± 0.5 mm; 6 mm (7 at most, the slot's length); 0.5 mm drawn. If the tip leg is the short one, stop and ask the vendor (log, 2026-12-09) | **tip leg 9 mm, wire leg 16 mm**, each to the other leg's outer edge (Ben, 2026-12-09). Fits no cap: ask the vendor |
 | Carrier into the cap | presses in and stays | |
-| P02 v2: its legs, and a coil wound on the 5.0 mm mandrel slid up between them | all three legs whole and straight to their tips; the coil slides in (Ø5.6 between the legs, coil OD about 5.5), sits level on all three 45° seats when pushed up, and stays there with its lead taut | |
+| P02 v2: its legs, and a coil wound on the 5.0 mm mandrel slid up between them | all three legs whole and straight to their tips; the coil slides in (Ø5.6 between the legs, coil OD about 5.5), sits level on all three 45° seats when pushed up, and stays there with its lead taut. With the cap assembled, the bottom turn is level with the legs' ends; if it hangs below them, the lead has slipped (build guide §2, step 4, since 2026-12-09) | |
 | Tube fit strip | the 8.2 mm hole holds a real 0.5 mL tube by its rim | |
 | O-ring in the lid's counterbore | loose (OD 6.46 mm in Ø7.30): set it on the coupon first | |
 | Brass rod (B12) in the lid's pin holes | 1.588 mm in 1.6 mm holes | |
@@ -214,6 +222,71 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-09, later: B19's legs are 9 and 16 mm, so it fits no cap; and what holds the Pt coil
+
+**B19's legs.** Ben [measured them](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7567320663),
+each from its end to the outer edge of the other leg: **the leg the silver wire leaves from is 16 mm, and
+the tip leg, under the red cap, 9 mm.** We asked for a 17.0 ± 0.5 mm tip leg and a 6 mm wire leg
+(5–7 mm), so the legs are about the other way round. The barrel is also about 2 mm longer than asked for.
+The new [`copper/cad/ref_received.py`](copper/cad/ref_received.py) puts it in the cap
+([`copper/cad/README.md`](copper/cad/README.md#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)):
+- **In the bent cap,** its leg sits on the slot's floor and the tip ends up **11 mm above the metal, 5.8 mm
+  above the liquid.** The leg also runs 9 mm past the slot, through the cap and 1 mm past the flange.
+- **With its tip 3.0 mm above the metal,** where it belongs, the leg lies right on the lid's boss top. It
+  runs through the carrier's plug and ends 2.5 mm outside the cap's Ø25 body.
+- **The highest the tip can be with the leg clear of the carrier's plug** is 6.3 mm above the metal,
+  still 1.1 mm above the liquid.
+- **A cap could be drawn around it, but not a good one.** It would need a slot through the carrier's plug,
+  a tunnel through the cap just above the boss, which lets the well's vapour out past the skirt unless
+  it's sealed with silicone, a lobe on the cap over the 2.5 mm that sticks out, and the silver wire led
+  back in to the −x pin.
+
+**What to do:**
+1. **Check what ME order 13760 and the quote asked for.** If they gave the 17 mm and 6 mm legs, the
+   vendor made it wrong, and a replacement should be on them.
+2. **Ask Innovative Instruments for a replacement made to the drawing,** and ask whether to send this one
+   back. A message to send:
+   > Hello,
+   >
+   > The LF-2-22-BENT electrode for our order arrived on 9 December, thank you. Its legs don't match the
+   > lengths we asked for, and it won't fit our holder: its tip would sit about 6 mm above the solution.
+   > Measured from each leg's end to the outer edge of the other leg:
+   >
+   > - Tip leg (under the red cap): we asked for 17.0 ± 0.5 mm. It measures 9 mm.
+   > - Second leg (where the silver wire comes out): we asked for 6 mm (5 to 7 mm is fine). It measures 16 mm.
+   >
+   > Everything else is right: 2 mm OD, a 90° bend, a bare silver wire and no strain relief or pin.
+   > Could you make one with the legs above? If a 17 mm tip leg can't be made, a straight electrode would
+   > also work: a 15.5 mm barrel with the silver wire straight out of the top, no wider than 2.0 mm
+   > anywhere. Should we send this one back? And what is the silver wire's diameter?
+   >
+   > Thank you,
+3. **Print no cap for it yet.** A bent replacement needs two `electrode_cap_bent90`. A straight one fits
+   the four caps already printed.
+4. **There's no hurry.** The first run also needs the seawater and the C71500 and C95800 bars, and none of
+   them is ordered. B19 took 19 days from order to arrival.
+
+**What holds the Pt coil on the carrier.** Ben asked the same day: the coil is wound and sits inside the
+legs, so what keeps it there? On v2, **only the lead stops it sliding down.**
+- The three 45° seats stop it going up, and the legs stop it moving sideways (0.05 mm a side). The lead
+  is pulled taut through the carrier's and the cap's 0.6 mm holes and soldered at the recess floor, so
+  the coil hangs from it, pressed up onto the seats. Nothing is under the coil.
+- **That is enough in use.** The turns weigh 0.087 g (0.85 mN), and the liquid pulls a few mN as the coil
+  leaves a well; hanging from its lead alone, the coil gives about 0.024 mm per mN.
+- **The risks are a slack lead and a knock.** The coil is a loose slide between the legs and only 2.3 mm
+  above the metal, and annealed Pt is soft.
+- **The build guide's fallback was wrong:** "tie its bottom tail to the −x leg" can't be done on v2. A
+  0.25 mm wire can't pass inside a leg (0.05 mm) or under one (0.2 mm above the v2 lid's ledge).
+- **The fix, with the v2 carrier as printed** ([`build-guide.md`](build-guide.md) §2, step 4): wind exactly
+  five turns, bring the bottom end up the outside of the coil, and twist it round the lead just above the
+  top turn, so the coil can't stretch. Bend the lead flat into the +x groove as soon as it's through the
+  cap, so it holds before it's soldered. Then check that the bottom turn is level with the ends of the
+  legs.
+
+**Files:** `copper/cad/ref_received.py` (new), `ref_received.json` and `ref-received.png`; the CAD README
+(a new section, the assembly bullet, and the v2 section's fallback corrected); the build guide §2, steps
+4 and 5; this log (status, Orders, the B19 note, Printing, and two checks).
 
 ### 2026-12-09: more parts arrived, and the reference is the bent one
 

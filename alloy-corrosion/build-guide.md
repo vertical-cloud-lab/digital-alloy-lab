@@ -122,22 +122,46 @@ substitutions:
    cyanoacrylate: 3 mm drill rod (B10) cut to 2 mm, or any 3 mm steel pin. The lid's magnets
    pull on them to hold the cap down.
 4. **Wind the counter:** five turns of 0.25 mm Pt wire (B21) on a 5.0 mm mandrel, spaced about
-   0.4 mm apart, with the lead leaving the top turn straight up. Slide the coil off the mandrel and up
-   between the carrier's three legs, threading the lead up through the carrier's 0.6 mm hole at +x
-   (it runs up the gap between two legs). Push the coil up evenly until its top turn sits level on
-   all three 45° seats, and draw the lead taut: that puts the coil 2.4–4.0 mm above the metal,
-   centred. The lead pulls at +x only, so check the side opposite it (−x) is still on its seat; the
-   coil should be a snug slide between the legs (Ø5.6). If it won't stay level, tie its bottom tail
-   to the −x leg, as v1's coil was tied. Press the carrier into the cap with the lead through the
-   cap's own 0.6 mm hole, and keep it taut until it is soldered in step 6.
-   *Changed 2026-12-07:* this is the v2 carrier, whose legs are 50° arcs with a seat for the coil
-   ([`copper/cad/README.md`](copper/cad/README.md#the-electrode-carrier-v2-2026-12-07)). The printer
-   had trouble with v1's 0.5 × 0.8 mm legs, and its coil had to be tied on.
+   0.4 mm apart, with the lead leaving the top turn straight up.
    - **Anneal the wire before winding it.** Advent's wire is hard temper (its label says so,
      2026-12-03), and hard wire springs open off the mandrel. Draw the length to be wound slowly
      through the blue part of a clean gas flame until it glows red, holding it by a cool end,
      and let it cool in air.
-5. **Fit the reference:** push the leak-free 2 mm Ag/AgCl (B19) in from the top, tip first, until
+   - **Make it exactly five turns,** so the bottom end finishes under the lead, and leave about
+     10 mm on that end. Bend it up the outside of the coil beside the lead, and twist it two or three
+     times round the lead just above the top turn. Trim it. The coil is then a closed cage that
+     can't stretch down toward the metal. The twist is Pt too, so it's just a little more counter.
+   - **Slide the coil off the mandrel and up between the carrier's three legs,** threading the lead
+     up through the carrier's 0.6 mm hole at +x. The lead and the twist run up the 70° gap between
+     two legs, which leaves 1.3 mm each side. Push the coil up evenly until its top turn sits level
+     on all three 45° seats, and draw the lead taut: that puts the coil 2.4–4.0 mm above the metal,
+     centred.
+   - **Press the carrier into the cap** with the lead through the cap's own 0.6 mm hole. Pull the
+     lead taut, and **at once bend it flat into the +x groove** at the top of the hole. That bend
+     holds the coil up until it is soldered in step 6.
+   - **Check, all the way round, that the coil's bottom turn is level with the ends of the legs**
+     (0.075 mm above them). The lead pulls at +x only, so look at −x too. If the coil hangs below the
+     legs, the lead has slipped: pull it taut again. If only the −x side hangs, push it back up onto
+     its seat.
+
+   **What holds the coil.** The seats stop it going up, and the legs stop it moving sideways
+   (0.05 mm a side). **Only the lead stops it sliding down,** once it is taut and soldered, because
+   nothing is under the coil. That is enough in use: the turns weigh 0.09 g, the liquid pulls a few
+   mN as the coil leaves a well, and a coil hanging from a taut lead gives about 0.02 mm per mN. The
+   risks are a slack lead and a knock, since the coil is only 2.3 mm above the metal; the twist, the
+   bend and the check above cover them. *Corrected 2026-12-09* (Ben on #264): this step used to say
+   to tie the coil's bottom tail to the −x leg if it wouldn't stay level. That can't be done on v2:
+   a 0.25 mm wire can't pass inside a leg (0.05 mm) or under one (0.2 mm above the lid's ledge)
+   ([`copper/cad/README.md`](copper/cad/README.md#the-reference-as-it-arrived-and-what-holds-the-coil-2026-12-09)).
+   *Changed 2026-12-07:* this is the v2 carrier, whose legs are 50° arcs with a seat for the coil
+   ([`copper/cad/README.md`](copper/cad/README.md#the-electrode-carrier-v2-2026-12-07)). The printer
+   had trouble with v1's 0.5 × 0.8 mm legs, and its coil had to be tied on.
+5. **Hold this step: the B19 that arrived on 2026-12-09 fits no cap.** It is bent, with a 9 mm tip
+   leg and a 16 mm wire leg, where we asked for 17 and 6 mm, so its tip would sit above the liquid
+   ([`build-log.md`](build-log.md), 2026-12-09). The step below is for the straight barrel, which the
+   printed caps take; the bent cap's steps are in
+   [`copper/cad/README.md`](copper/cad/README.md#a-bent-reference-the-vendors-lf-2-bent90-checked-2026-11-11).
+   **Fit the reference:** push the leak-free 2 mm Ag/AgCl (B19) in from the top, tip first, until
    it stands 3.0 mm below the skirt, which puts its tip 3.0 mm above the metal. Its bare silver
    wire stands up out of the bore. Bend it 90° where it reaches the groove's floor, about 2 mm
    above the barrel, and lay it along the −x groove to the −x pin's hole. Seal the barrel's top
