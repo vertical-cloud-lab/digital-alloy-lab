@@ -1,8 +1,8 @@
 {
  "model": {
-  "bodies": 133,
-  "geoms": 6607,
-  "meshes": 6607
+  "bodies": 151,
+  "geoms": 6867,
+  "meshes": 6867
  },
  "sweep": {
   "recoater": [
@@ -10,6 +10,12 @@
     "other": "Recoater ball screw (M12, 10 mm lead)",
     "at": 0.0,
     "depth_mm": 1.6,
+    "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
+   },
+   {
+    "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+    "at": 0.0,
+    "depth_mm": 1.06,
     "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
    }
   ],
@@ -47,8 +53,8 @@
   "drawer": [
    {
     "other": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
-    "at": 0.0,
-    "depth_mm": 5.96,
+    "at": -15.0,
+    "depth_mm": 10.7,
     "verdict": "designed joint (e.g. rod in its seal bore); exact check clear"
    }
   ],
@@ -336,11 +342,11 @@
  },
  "mass_by_module": {
   "process": {
-   "mass_kg": 94.4,
+   "mass_kg": 95.5,
    "com_mm": [
-    -22.7,
-    -1.4,
-    60.8
+    -23.3,
+    -0.4,
+    60.9
    ]
   },
   "gas": {
@@ -478,7 +484,7 @@
      "min_feet_in_contact": 1
     },
     "process": {
-     "slide_mm": 1.287,
+     "slide_mm": 1.314,
      "tilt_deg": 0.001,
      "min_feet_in_contact": 0
     },
@@ -502,7 +508,7 @@
      "min_feet_in_contact": 3
     },
     "process": {
-     "slide_mm": 0.042,
+     "slide_mm": 0.041,
      "tilt_deg": 0.001,
      "min_feet_in_contact": 2
     },
@@ -526,7 +532,7 @@
      "min_feet_in_contact": 2
     },
     "process": {
-     "slide_mm": 0.07,
+     "slide_mm": 0.071,
      "tilt_deg": 0.001,
      "min_feet_in_contact": 2
     },
@@ -550,7 +556,7 @@
      "min_feet_in_contact": 0
     },
     "process": {
-     "slide_mm": 0.881,
+     "slide_mm": 0.926,
      "tilt_deg": 0.001,
      "min_feet_in_contact": 0
     },
@@ -562,5 +568,5 @@
    }
   }
  ],
- "runtime_s": 434.5
+ "runtime_s": 4036.0
 }
