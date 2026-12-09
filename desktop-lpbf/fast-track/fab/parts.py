@@ -2402,7 +2402,7 @@ def mk27():
                "(PN not read)", blank=blank_box(nx0 - 3, nx1 + 3, ny0 - 9.6, ny0 - 9.6 + 38.1, zs - 0.35, zs + 12.35),
                pos="part (x, y) = world (x, y); part z = height above the powder plane; the body's underside at z 2 "
                    "on its base plate")
-    feed_z = n["feed"]["z"] + 1.0                       # fab: 1 mm higher so the tube's socket keeps a wall above z 2
+    feed_z = n["feed"]["z"]                             # z 8 (T3 noz_feed): the tube's socket keeps a wall over z 2
     body = box(nx0, nx1, ny0, ny1, zs, zs + 12.0).fuse(box(-7.0, 7.0, ny0 - 8.0, ny0 + 0.01, zs, zs + 12.0))
     pc.solid = body.clean()
     sl = n["slot"]
@@ -2413,7 +2413,7 @@ def mk27():
                             % (sl["x"][1] - sl["x"][0], sl["y"][1] - sl["y"][0], sl["z"][1] - zs), axis="+z", tool=3,
                             gcode=raster_gcode(reg, -zs, -sl["z"][1], 3, step=1.0)))
     pl = n["plenum"]
-    pc.pocket("plenum %.0f x 10 x 10 (from below; ft_model a Ø10 bore)" % (pl["x"][1] - pl["x"][0]),
+    pc.pocket("plenum %.0f x 10 x 10 (from below, as ft_model draws it)" % (pl["x"][1] - pl["x"][0]),
               rbox(pl["x"][0], pl["x"][1], pl["y"] - pl["r"], pl["y"] + pl["r"], zs - 1, zs + 10.0, 3.3),
               (0.0, pl["y"], zs + 10.0), axis="+z", tool=3)
     ho = n["holes"]
@@ -2423,13 +2423,18 @@ def mk27():
     pc.hole("B", "plain", "9.6", [(0.0, ny0 - 8.0, feed_z)], axis="+y", depth=6.0,
             note="socket for the 3/8 in. feed tube (bonded)")
     pc.hole("C", "plain", "6.6", [(0.0, ny0 - 8.0, feed_z)], axis="+y", depth=round(8.0 + (pl["y"] - pl["r"] - ny0) + 1.0, 2),
-            note="feed bore to the plenum (ft_model Ø7)")
+            note="feed bore to the plenum (Ø6.6, T3 noz_feed)")
     pc.hole("D", "cbore", "M2", [(sx * NOZ_SCREW[0], NOZ_SCREW[1], zs + 12.0) for sx in (-1, 1)],
             through=True, note="M2 x 16 SHCS through the base plate into the block's taps")
     pc.hole("E", "tap", "M2", [(sx * NOZ_PLATE_SCREW[0], NOZ_PLATE_SCREW[1], zs) for sx in (-1, 1)], axis="+z", depth=6.0, thread="4",
             note="base plate screws from below")
+    pn = n["pin"]                                       # MK-27f: the deflector pin, pressed from the top (T3 noz_pin)
+    pc.hole("F", "press", "%.1f" % (2 * pn["r"] - 0.1), [(pn["x"], pn["y"], zs + 12.0)], through=True,
+            note="Ø%g x %g dowel pin (m6, MK-27f) through the top wall into the plenum on the feed's axis: drill %.1f, "
+                 "ream %g H7, press the pin in from the top until it bottoms on the base plate (flush at the top)"
+                 % (2 * pn["r"], pn["z"][1] - pn["z"][0], 2 * pn["r"] - 0.1, 2 * pn["r"]))
     pc.setup("+Z", face=(2, zs + 12.0), outline=(2, zs - 0.3), label="top up: face to 14, outline with the feed boss, "
-             "c'bores D", hold="vise on the bar's lower 3 mm")
+             "c'bores D, pin hole F", hold="vise on the bar's lower 3 mm")
     pc.setup("-Z", face=(2, -zs), label="underside up: face to z 2, plenum, slot channel (raster), base-plate taps",
              hold="vise on the outline A cut")
     pc.setup("+Y", label="exit face up: 30 distributor holes Ø1.5", hold="vise on the x ends")
@@ -2440,12 +2445,15 @@ def mk27():
                    "6061 lets the plenum, the channel and 30 Ø1.5 holes be milled and drilled in four setups",
                    "split at z 2 (the slot's floor): the body takes the channel and the plenum from below, a 2 mm base "
                    "plate (MK-27b) closes them; RTV on the joint",
-                   "plenum 10 x 10 rectangular from below (ft_model a Ø10 bore, 122 long, which no drill reaches from one "
-                   "side), web 2.5 to the channel",
-                   "feed boss as a flat-sided 14 x 8 tab, the feed 1 mm higher (z %.0f): a Ø9.6 socket for the 3/8 in. "
+                   "plenum 10 x 10 rectangular from below (first drawn as a Ø10 bore, 122 long, which no drill reaches from "
+                   "one side; ft_model now draws the 10 x 10), web 2.5 to the channel",
+                   "feed boss as a flat-sided 14 x 8 tab, the feed at z %.0f (1 mm over the first drawing): a Ø9.6 socket for the 3/8 in. "
                    "tube needs a wall over the split" % feed_z,
                    "2 x M2 at x +-%.1f into the block (1.3 mm outside the slot's ends): ft_model has no screws; 2 x M2 "
-                   "from below hold the base plate" % NOZ_SCREW[0]]
+                   "from below hold the base plate" % NOZ_SCREW[0],
+                   "the CFD's fix (analysis/out/cfd/ft1t3.md section 5): a Ø4 dowel pin in the plenum on the feed's axis "
+                   "(hole F, MK-27f) and a strip of three 100 mesh 304 screens, 120 x 3 x 4, across the slot channel "
+                   "4 mm after the web (MK-27e, bought, laid in from below before the base plate goes on)"]
     out.append(pc)
     # ---- collector body ----
     cx0, cx1 = c["x"]
