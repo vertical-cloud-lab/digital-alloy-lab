@@ -318,7 +318,7 @@ def signature(solid):
 
 # -------------------------------------------------------------------------------------------------- tolerances the analyses need
 ALL_GLANDS: dict = {}   # every module build's GLANDS: build() clears GLANDS, so after the L75 build it holds only the L75's
-MOD_RE = re.compile(r"\b(S25|M50|L75)\b")
+MOD_RE = re.compile(r"\b(S25|M50C|M50|L75|B3)\b")   # M50C and B3 since 2026-12-09 (tensile-bars.md §10)
 
 
 def h7_upper(d):
@@ -328,8 +328,21 @@ def h7_upper(d):
 
 def module_row(lab, f, r, src):
     """A build module's bore and rod-gland rows for its own size (machining.md gives the M50's)."""
+    m = MP.MODULES[lab]
+    if m.get("shape") == "rect":                 # B3 (2026-12-09): a wire-EDM rectangular bore and a port plug, no spigot
+        bx, by = m["bore_xy"]
+        px, py = m["plate_xy"]
+        if f == "Bore":
+            return (f, f"{bx:g} x {by:g} mm, R{m['bore_r']:g} corners, by wire EDM (a rough cut and skim passes), Ra <= 0.8 um; the "
+                    f"{px:g} x {py:g} plate keeps {(bx - px) / 2:.2f} mm a side along x and {(by - py) / 2:.2f} across, cold (0.26 along x "
+                    "from the 3D thermal model, analysis/out/thermal/b3_3d.md)",
+                    "module_params.MODULES['B3'], thermal_bar.py")
+        if f == "Spigot":
+            return ("Port plug", f"{2 * (MP.PORT_RECT['x'] - MP.PORT_RECT['fit']):g} x {2 * (MP.PORT_RECT['y'] - MP.PORT_RECT['fit']):g} "
+                    f"R{MP.PORT_RECT['r'] - MP.PORT_RECT['fit']:g} in the floor's {2 * MP.PORT_RECT['x']:g} x {2 * MP.PORT_RECT['y']:g} port "
+                    f"({MP.PORT_RECT['fit']:.2f} a side), flush with the floor's top; the 6 mm flange in the rebate carries the port seal's "
+                    "face against the rebate's ceiling", "module_params.PORT_RECT, PORT_REBATE")
     if f == "Bore":
-        m = MP.MODULES[lab]
         r = (f"Ø{m['bore']:.2f} H7 (+{h7_upper(m['bore']):.3f}/0), Ra <= 0.4 um, honed after welding; the plate keeps a "
              f"{m['plate_clear']:.2f} mm cold gap")
         src = "machining.md" if lab == "M50" else "machining.md gives the M50's Ø50.80; this module's bore and gap from module_params.MODULES, H7 from ISO 286-2"
@@ -358,7 +371,13 @@ CRIT = [  # (part-name key, feature, requirement, source): every row is read fro
      "hinge holding the door's bottom edge", "door_seal_fea.md (E750)"),
     ("Process chamber body", "SAE-4 ports", "7/16-20 UNF-2B O-ring boss per SAE J1926-1: the port tool cuts the spot face, thread relief and "
      "O-ring cone, then the straight-thread tap", "machining.md"),
-    ("Chamber floor plate", "Module port", "Ø96.00 H7 (+0.035/0); the module's spigot Ø95.80 +/-0.02 (suggested) leaves 0.10 mm radial clearance "
+    # 2026-12-09 (tensile-bars.md §10.3): the floor's port is 119 x 100 R12 with a 6 mm rebate under it; the Ø96 H7 spigot bore moved into
+    # the port insert that fills it for the round modules (B3's body carries the same plug and flange)
+    ("Chamber floor plate", "Module port", "119.00 x 100.00 R12 +0.10/0 through; the plug (the port insert's or B3's) is 0.10 mm smaller "
+     "each side", "module_params.PORT_RECT"),
+    ("Chamber floor plate", "Port rebate", "135 x 129 R20 x 6.00 +/-0.02 deep from the underside; its ceiling is the flange's sealing face: "
+     "flat within 0.025, Ra <= 0.8 um", "module_params.PORT_REBATE, seals.md"),
+    ("Port insert", "Spigot bore", "Ø96.00 H7 (+0.035/0); the module's spigot Ø95.80 +/-0.02 (suggested) leaves 0.10 mm radial clearance "
      "(H7/g6 seized hot in the FEA)", "machining.md, module_params.SPIGOT_FIT"),
     ("Chamber floor plate", "Dowel holes", "Ø6 H7 (+0.012/0) for m6 pins (93600A686)", "machining.md, fasteners.csv"),
     ("Chamber floor plate", "Underside land round the overflow slot (the bin's O-ring)", "Ra <= 0.8 um (a sealing face)", "machining.md, seals.md"),
@@ -856,7 +875,7 @@ def crit_rows(name):
     if lab:
         rows = [module_row(lab, *row) for row in rows]
     for gk, g in (ALL_GLANDS or M.GLANDS).items():
-        mk = re.search(r"_(S25|M50|L75)$", gk)
+        mk = re.search(r"_(S25|M50C|M50|L75|B3)$", gk)
         if mk and mk.group(1) != lab:
             continue                       # another module's gland plate or rod gland
         mk = re.match(r"reservoir_lid_([SML])$", gk)
@@ -1324,10 +1343,12 @@ def collect(only=None):
     from inventory import kind as inv_kind
     picked = []          # (part, kind, module tag)
     seen = set()
-    mods = os.environ.get("DWG_MODULES", "M50,S25,L75").split(",")
+    mods = os.environ.get("DWG_MODULES", "M50,S25,L75,M50C,B3").split(",")
     # the last pass is the default M50 (monitoring off): since 2026-12-09 it has made parts the monitoring build replaces,
     # such as the LP blanking cap (the adapter boss takes its place there), and only those it adds (seen) get sheets
-    for mod, brush, mon in (("M50", True, True), ("S25", False, True), ("L75", False, True), ("M50", False, False)):
+    # M50C and B3 (2026-12-09, tensile-bars.md §10): their own parts, the parts whose names carry the module's label
+    for mod, brush, mon in (("M50", True, True), ("S25", False, True), ("L75", False, True), ("M50C", False, True), ("B3", False, True),
+                            ("M50", False, False)):
         if mod not in mods:
             continue
         parts = M.build(include_tray=False, module=mod, fasteners=True, monitoring=mon, brush=brush)

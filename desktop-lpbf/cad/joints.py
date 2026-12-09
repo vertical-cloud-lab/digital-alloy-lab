@@ -629,8 +629,9 @@ def add_joints(h, parts, add, module="M50"):
     _KEY[0] = "zmount"
     # round 6: the flange is x -45..48 (the servo moved behind the actuator): the screw at (94, 102) moved to (40, 66), and the left pair
     # from x -33 to x -37 so their heads come down clear of the 60 mm wide bracket (A2.36)
-    # 2026-12-09: (40, 66) -> (40, 70): its insert cut into the port's rebate (y +/-64.5); at 70 it keeps 2.5 mm of floor
-    items = [((x, y, zf - 4.5), Z) for x, y in ((-37.0, 70.0), (-37.0, 100.0), (40.0, 102.0), (40.0, 70.0))]
+    # 2026-12-09: (40, 66) -> (40, 70): its insert cut into the port's rebate (y +/-64.5); at 70 it keeps 2.5 mm of floor. Then both front
+    # screws to y 72, when the flange's front edge moved back to y 65.5 (modules_low.add_zstage): their Ø10 counterbores keep 1.5 mm of flange
+    items = [((x, y, zf - 4.5), Z) for x, y in ((-37.0, 72.0), (-37.0, 100.0), (40.0, 102.0), (40.0, 72.0))]
     pn512 = find("shcs", 5, 12)
     cut_parts(parts, "Z mounting flange", [hole(p, n, -5.51, 0.0, CBORE[5][0]) for p, n in items] + [hole(p, n, -0.01, 4.51, CLEAR[5]) for p, n in items])
     cut_parts(parts, "Chamber floor plate", [hole(p, n, 4.5, 12.0, insert_od(ins)) for p, n in items] + [hole(p, n, 11.99, 13.5, 5.0) for p, n in items])

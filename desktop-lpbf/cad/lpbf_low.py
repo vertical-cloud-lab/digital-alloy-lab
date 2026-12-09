@@ -274,6 +274,14 @@ MOTION = {
                 note="overflow bin drops 3 mm off its O-ring with the lobes turned down, then slides out to the front over the two shafts"),
 }
 MOTION["module"]["hi"] = sum(math.dist(a, b) for a, b in zip(MODULE_PATH[:-1], MODULE_PATH[1:]))
+# B3 (2026-12-09) goes in and out by hand, between campaigns, with the two zero-point clamps unbolted (build() leaves them out for B3:
+# its 132.5 mm body can't drop past their plates, which reach x 52..66 under it). Its path is the round modules' with two changes, which
+# interference.py found: once dropped, it moves 1 mm to +x, since its body (x +/-66.26) passes 0.26 mm into the outlet plenum's KF-25
+# flange (x -106..-66) on the way forward (the overflow bin's left bracket legs, x >= 69, stay 1.7 mm off); and it rises to -23, not -22,
+# since its flange would otherwise come up flush against the outlet plenum's underside
+MODULE_PATH_B3 = [(0.0, 0.0, 0.0), (0.0, 0.0, -MP.MODULE_DROP), (1.0, 0.0, -MP.MODULE_DROP), (1.0, -158.0, -MP.MODULE_DROP), (1.0, -158.0, -23.0),
+                  (1.0, -190.0, -23.0), (1.0, -190.0, 4.0), (1.0, -330.0, 4.0)]
+_MODULE_MOTION_ROUND = dict(path=MODULE_PATH, hi=MOTION["module"]["hi"], note=MOTION["module"]["note"])
 MOTION["bin"]["hi"] = sum(math.dist(a, b) for a, b in zip(BIN_PATH[:-1], BIN_PATH[1:]))
 # chamber legs (x0, x1, y0, y1) under the floor plate: front-left, back-left, front-right, back-right. Round 6 (2026-11-25, hot-swap.md
 # §3.2a): the right-hand zero-point module hangs where round 5's right-side leg stood (x 128-156, y 26-56), so
@@ -689,6 +697,12 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     BRUSH_ON = bool(brush)
     GLANDS.clear()
     MOTION["piston"]["lo"] = MP.z_p_min(module)      # each module's own bottom stop (-42; -22 for B3, -112 for the M50C)
+    if MP.MODULES[module].get("shape") == "rect":     # B3: its own hand path (MODULE_PATH_B3 above)
+        MOTION["module"].update(path=MODULE_PATH_B3, hi=sum(math.dist(a, b) for a, b in zip(MODULE_PATH_B3[:-1], MODULE_PATH_B3[1:])),
+                                note="B3 out by hand, the zero-point clamps unbolted: drops 40 mm out of the floor port, 1 mm to +x, forward under "
+                                     "the chamber, up over the guard sill and out")
+    else:
+        MOTION["module"].update(_MODULE_MOTION_ROUND)
     parts: list[Part] = []
     F = MP.FACE_1P78
     sae4 = dict(thread_d=11.11, depth=11.5, csk_d=12.9, csk_depth=1.6, drill_d=4.0)   # SAE J1926-1 / MS16142 size -4 port (7/16-20 UNF)
@@ -888,6 +902,10 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     # Right: (100, 33), 3.5 mm behind the jar's cup, 2.5 mm from the back-right leg, its plate cut back to y -4 so the toggle clamp's
     # hinge (z -84.5 to -71.5) passes 2 mm in front of it; the clamp's ring sits 1.5 mm above the module (z -87.5 vs -89). Left: (-102, -26),
     # 2.1 mm from the outlet plenum's KF-25 port. The posts stand clear of the module flange's tabs and the arms' hangers on the module's path.
+    # 2026-12-09: B3 has no zero-point arms and its body can't drop past these plates, so for a B3 campaign a person unbolts both
+    # assemblies (each plate's two posts come off their M6 studs; the release-air tube pulls out of its push-in elbow) and the model
+    # leaves them out, with their fittings and tubes. The valve and its bracket stay on the leg, and the inserts in the floor
+    zp_on = MP.MODULES[module].get("shape") != "rect"
     N = NSE
     zn0, zn1 = N["z0"], N["z0"] + N["h"]
     zp1 = zn1 + N["plate_t"]
@@ -911,10 +929,11 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
         plates.append(pl)
         # the release-air port (M5) on the module's back side, a push-in elbow fitting standing 12 mm out of it
         fits.append(cyl(4.5, (nx, ny + N["d"] / 2, zn0 + 10.0), "y", 12.0))
-    add("Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: Ø88 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
-        comp(nses), C["steel"], 4, (0, 0, -200), mat="steel", mass_kg=2.0, bom="B3", mcm="SCHUNK 1460874")
-    add("Zero-point module plates (2 x 6061, 10 mm, each on two posts)", comp(plates), C["alu"], 4, (0, 0, -200), mat="al6061", bom="B3")
-    add("Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)", comp(posts), C["alu_dark"], 4, (0, 0, -200), mat="al6061", bom="B3")
+    if zp_on:
+        add("Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: Ø88 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
+            comp(nses), C["steel"], 4, (0, 0, -200), mat="steel", mass_kg=2.0, bom="B3", mcm="SCHUNK 1460874")
+        add("Zero-point module plates (2 x 6061, 10 mm, each on two posts)", comp(plates), C["alu"], 4, (0, 0, -200), mat="al6061", bom="B3")
+        add("Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)", comp(posts), C["alu_dark"], 4, (0, 0, -200), mat="al6061", bom="B3")
     # release air: one 3/2 normally-closed 24 V valve (air on opens both modules; with the air off their springs hold the module, so a power
     # or air cut leaves it clamped) on the base plate behind the left module, a union Y and Ø4 tube to each module's port. The valve's
     # supply comes from the A3 air prep in the rack (not drawn)
@@ -935,9 +954,11 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
               (lfit[0], lfit[1] + N["d"] / 2 + 12.0, zn0 + 10.0)],
              [(-102.0, 98.0, vz1), (-102.0, 98.0, -122.0), (-102.0, 106.0, -120.0), (-92.0, 120.0, -130.0), (-90.0, 172.0, -140.0), (88.0, 172.0, -140.0),
               (90.0, 125.0, -122.0), (rfit[0], rfit[1] + N["d"] / 2 + 20.0, zn0 + 10.0), (rfit[0], rfit[1] + N["d"] / 2 + 12.0, zn0 + 10.0)]]
-    add("Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)", comp(fits), C["steel"], 4, (0, 0, -200), mat="misc", mass_kg=0.02, bom="B4")
-    add("Zero-point release-air line (Ø4 tube, valve to a union Y to each module)", comp([polyline_pipe(t, 2.0, n=6) for t in tubes]), C["blue"], 4,
-        (0, 0, -200), mat="misc", mass_kg=0.03, bom="B4")
+    if zp_on:
+        add("Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)", comp(fits), C["steel"], 4, (0, 0, -200), mat="misc", mass_kg=0.02,
+            bom="B4")
+        add("Zero-point release-air line (Ø4 tube, valve to a union Y to each module)", comp([polyline_pipe(t, 2.0, n=6) for t in tubes]), C["blue"], 4,
+            (0, 0, -200), mat="misc", mass_kg=0.03, bom="B4")
 
     # ===================== 5. Chamber body: through-frame + bolted floor plate (FRAME, chamber-construction.md) =====================
     # Each part is its saw-cut blank minus an ordered list of cuts, one per machining operation, which CHAMBER_OPS keeps so that

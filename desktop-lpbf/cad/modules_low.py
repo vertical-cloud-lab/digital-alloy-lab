@@ -389,7 +389,7 @@ def add_bar_module(h, add, key, step=4):
     # ---------- fixed module body ----------
     body = h.fuse([port_plug(h), h.rbox(-ox, ox, -oy, oy, z_stop, zf + 0.01, br + W)])
     body = body.cut(h.rbox(-bx, bx, -by, by, z_stop - 1.0, 1.0, br))
-    add(f"Build module {lab}: port plug, flange and body, one 316L block ({m['bore_xy'][0]:.1f} x {m['bore_xy'][1]:.1f} bore with R{br:.0f} "
+    add(f"Build module {lab}: port plug, flange and body, one 316L block ({m['bore_xy'][0]:g} x {m['bore_xy'][1]:g} bore with R{br:.0f} "
         f"corners by wire EDM, {W:.0f} mm walls); fills the 119 x 100 port with the insert out", body, C["ss"], step, (0, -320, -60),
         mat="ss316l", bom="B1", section=True, **mg)
     add_port_seal(h, add, f"module {lab}", step, **mg)
@@ -577,12 +577,14 @@ def add_zstage(h, add, step=3):
     # 108 (was 100) deep in y. Round 6: x -45..48 (was -40..100: it carried the servo at x 64). Its four counterbored M5 screws (joints.py)
     # sit either side of the 60 mm bracket, at x -37 and x 40, so each head comes straight down past the bracket (>= 2.75 mm) when undone
     # (operations.md A2.36: at x -33 the two left heads were 1.25 mm under the widened bracket)
-    add("Z mounting flange (bolted under the floor)", h.box(-45, 48, 60, 108, zf - 10, zf), C["alu"], step, (0, 120, 0), mat="al6061", bom="M3")
+    # 2026-12-09: its front edge y 60 -> 65.5, behind the floor port's rebate (y +/-64.5): B3's flange (y +/-64.3) drops out of the rebate
+    # past it, 1.2 mm clear (interference.py: it had come down onto the flange's front 4.3 mm and the bracket's 2.3 mm)
+    add("Z mounting flange (bolted under the floor)", h.box(-45, 48, 65.5, 108, zf - 10, zf), C["alu"], step, (0, 120, 0), mat="al6061", bom="M3")
     add(f"Z actuator body ({ZA['model']}: KR26 U-rail, {ZA['lead']:.0f} mm lead, {ZA['stroke']:.0f} mm stroke, {ZA['rail']:.0f} mm rail)",
         h.box(ax0, ax1, ay0, ay1, az0, az1), C["steel"], step, (0, 160, 0), mat="steel", mass_kg=2.1, bom="M3", mcm="ACT_Z")
     # the bracket and belt housing run back from the actuator to the servo (2:1 belt, y 80 to y 130), 60 wide, cantilevered 52 mm behind
-    # the flange's back edge
-    bh = h.box(-30.0, 30.0, ay0 - 4, sy + 30.0, az1, zf - 10).cut(h.cyl(19.2, (sx, sy, az1 - 1), "z", 3.0)).cut(h.cyl(5.0, (sx, sy, az1), "z", 25))
+    # the flange's back edge; its front face is 0.5 mm in front of the actuator's (was 4 mm, until 2026-12-09: B3's flange, above)
+    bh = h.box(-30.0, 30.0, ay0 - 0.5, sy + 30.0, az1, zf - 10).cut(h.cyl(19.2, (sx, sy, az1 - 1), "z", 3.0)).cut(h.cyl(5.0, (sx, sy, az1), "z", 25))
     add("Z bracket + fold-back belt housing (2:1)", bh, C["anod"], step, (0, 160, 0), mat="al6061", bom="M3")
     add("Z servo (ClearPath-SD, NEMA 23, folded)", h.place(h.servo_nema23(100.0, 18.0), (sx, sy, az1), (0, 1, 0), (0, 0, 1)),
         C["motor"], step, (0, 200, 0), mat="misc", mass_kg=1.6, bom="M2")

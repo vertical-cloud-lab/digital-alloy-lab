@@ -13,6 +13,7 @@ with PR 318's 131 kg ballast (PR 318's alloy_atomize.stability(), ported), and a
 Run (one command; it rebuilds the model from cad/lpbf_low.py, so it re-runs on whatever the model is now):
     OMP_NUM_THREADS=1 /tmp/capmem 3 python desktop-lpbf/analysis/robot/ops.py                    # every job, M50 (+ S25, L75 for plate/module)
     python desktop-lpbf/analysis/robot/ops.py --jobs plate_drawbar --modules S25,M50,L75 --render
+    --modules M50,S25,L75,M50C,B3 adds the tensile-bar modules (2026-12-09): plate and bin jobs on both, the module swap on the M50C
 Writes analysis/out/robot/ops.json, ops.md, and with --render ops_<job>_<module>.gif (<= 60 frames, 480 px) and _tightest.png.
 """
 from __future__ import annotations
@@ -99,7 +100,7 @@ class Cell:
             # fits: the zero-point pins (round 6) run in their modules' bores with 0.2 mm radial clearance, which 0.4 mm chords close
             if any(k in nm for k in ("Build plate", "Heater block", "Plate rim wiper", "Build module", "Blade holder", "Recoater arm",
                                      "Recoater carriage block", "lid with robot handle", "Dovetail rails", "Chamber floor plate",
-                                     "Zero-point clamping")):
+                                     "Zero-point clamping", "Port insert")):
                 v, f = C.tess(p.shape, 0.05, 0.2)
                 nb = C.Body(nm, v, f, kind="machine", group=p.group, color=p.color, mat=p.mat)
                 nb.place(b.M)
@@ -853,8 +854,9 @@ def job_blade(cell: Cell, arm_x=0.0, brush=False, **kw):
     # 0.8 mm proud into its dimple and has 1 mm of travel (McMaster 85015A47), so it is pushed back into its body as the holder slides;
     # the bodies stop 0.2 mm short of the holder's sides. Drawn rigid, the balls pinch the holder from both sides, and no single
     # translation frees a part pinched from both sides, so the sampled depth read 3.0 mm on three frames of the pull.
+    # (2026-12-09: the port insert's top is flush with the floor's inside the port, so the bristles slide over it as over the floor)
     alh = al | allow_of(cell.name("Recoater arm"), cell.name("Recoater carriage block"), *cell.names("Chamber floor plate"),
-                        *cell.names("Build module"), *cell.names("Process chamber body"), *cell.names("Blade-cartridge dowels"),
+                        *cell.names("Port insert"), *cell.names("Build module"), *cell.names("Process chamber body"), *cell.names("Blade-cartridge dowels"),
                         *cell.names("Build plate"), kind="held") | frozenset(("soft", n) for n in cell.names("Blade-cartridge ball plungers"))
     what = "the strips' back ends out from under the arm, the bristles sliding on the floor" if brush else "off the dowels"
     j.line(j.moved((0, -pull, 0)), f"pull {pull:.0f} mm out of the arm's pocket (40 N over the plungers, {what})", allow=alh, step_mm=1.0,
@@ -901,8 +903,11 @@ def job_module(cell: Cell, arm_x=0.0, tilt=0.0, roll=0.0, lift=66.0, soft_floor=
     # leaves its port (0.1 mm radial fit) straight down. The floor plate is tessellated at 0.05 mm (it was 0.4 mm, which put the Ø96
     # port's chords 0.3 mm into the spigot's 0.1 mm fit). Round 6: the zero-point clamping modules are the module's fixtures for the drop
     # too (their pins leave the bores straight down, 0.2 mm radial clearance); the round-5 model's captive M6 and their floor inserts are
-    # gone (the names match nothing now)
-    fixtures = allow_of(*cell.names("Process chamber body"), *cell.names("Chamber floor plate"), *cell.names("helical inserts"),
+    # gone (the names match nothing now). 2026-12-09 (tensile-bars.md §10.3): the Ø96 H7 bore and its 2-238 seat moved from the floor
+    # plate into the port insert, which fills the floor's 119 x 100 port for every round module, so the insert is a fixture of the drop
+    # too (tessellated at 0.05 mm, as the floor plate); without it the spigot's 0.1 mm fit read as 6 frames of contact
+    fixtures = allow_of(*cell.names("Process chamber body"), *cell.names("Chamber floor plate"), *cell.names("Port insert"),
+                        *cell.names("helical inserts"),
                         *cell.names("Helical inserts for the module"), *cell.names("Module-present sensor"),
                         *cell.names("Zero-point clamping modules"), kind="held") | \
         frozenset(("soft", n) for n in cell.names("Spigot O-ring") + cell.names("Locating dowel") + cell.names("Helical inserts for the module") +
@@ -1172,6 +1177,10 @@ for _k in ("chamber_door_open", "drawer", "plate_drawbar", "plate_bayonet", "res
 VARIANTS["reservoir"] = [dict(arm_x=x, roll=0.0) for x in (-390.0, 210.0, -540.0, 360.0, -240.0, -90.0)]
 VARIANTS["module_swap"] = [dict(arm_x=x, roll=r) for r in (0.0, 180.0) for x in (300.0, -300.0, 450.0, -450.0, 150.0, -150.0)]
 VARIANTS["chamber_door_close"] = [dict(arm_x=x, tilt=t) for t in (-45.0, -30.0, -60.0, 20.0) for x in (-450.0, -300.0, 0.0, 300.0)]
+# the arm waits at its stow pose while the door's actuator closes it. Since the 140 mm rise (2026-12-09) the machine stands 140 mm
+# higher over the MiR, and with the cart at x 0 the closing door's latch cylinders sweep into the stowed gripper's camera: the
+# cart waits beside the opening instead
+VARIANTS["chamber_door_powered"] = [dict(arm_x=x) for x in (0.0, 450.0, -450.0, 300.0, -300.0)]
 VARIANTS["plate_bayonet"] = [dict(arm_x=x) for x in (450.0, -450.0, 300.0, -300.0, 600.0)]
 VARIANTS["plate_drawbar"] = [dict(arm_x=x) for x in (450.0, -450.0, 300.0, -300.0, 600.0)]
 # the bin's grip block is 96 mm right of the module's and 52 mm further back; the handles are at x 81 and 122
@@ -1394,6 +1403,10 @@ def main():
     t0 = time.time()
     for module in args.modules.split(","):
         todo = [j for j in jobs if module == "M50" or j in FOR_MODULES]
+        if C._MP.MODULES[module].get("shape") == "rect":
+            # B3 (2026-12-09) has no zero-point arms: four M4 screws from below hold it in the port, and a person swaps it between
+            # campaigns (modules.md §2), so the robot's module swap is not one of its jobs
+            todo = [j for j in todo if j != "module_swap"]
         if not todo:
             continue
         cell = Cell(module)
