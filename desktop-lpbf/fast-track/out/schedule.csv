@@ -43,7 +43,7 @@ FT-1 purge-box LPBF (stages on one PO),T3 pieces made,11.1,35.2,16.1,47.2,"parts
 FT-1 purge-box LPBF (stages on one PO),"T3 bore, wire EDM (outside)",1,2,7,18,"estimate: the block's blank sawn and drilled for the wire (1 day), then a wire-EDM shop's 1-3 weeks (not quoted; parts.csv F1e)"
 FT-1 purge-box LPBF (stages on one PO),argon for 86 L/min,0,0,5,10,"parts.csv G1b-G3b: the Dwyer RMC-104's '1 to 2 Weeks' (Global Test Supply, 2026-12-09); the regulator, fittings, second cylinder and manifold: estimate (stock items)"
 FT-1 purge-box LPBF (stages on one PO),"T3 bed in, 86 L/min commissioning",21.1,55.2,22.1,58.2,"estimate: swap the bed, check the box's pressure against the exhaust budget (fast_track.py gas_line()), heat"
-FT-1 purge-box LPBF (stages on one PO),FIRST BARS,22.1,58.2,23.1,60.2,milestone: one 4.1 h build of three E8 blanks (PR 339 §10.2)
+FT-1 purge-box LPBF (stages on one PO),FIRST BARS,22.1,58.2,23.1,60.2,"milestone: one build of three E8 blanks, 4.1 h with no dwell (PR 339 §10.2); 4.1-6.2 h with the block 20 K under the plate, 5.5-10.9 h at 200 C (analysis/out/fea/thermal_t3.md)"
 FT-1 purge-box LPBF (stages on PCards),used optics chain arrives,0,0,3,8,eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)
 FT-1 purge-box LPBF (stages on PCards),McMaster stock and hardware,0,0,1,2,McMaster: most orders arrive same or next day
 FT-1 purge-box LPBF (stages on PCards),safety parts and eyewear,0,0,2,5,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"
@@ -70,7 +70,7 @@ FT-1 purge-box LPBF (stages on PCards),T3 pieces made,11.1,35.2,16.1,47.2,"parts
 FT-1 purge-box LPBF (stages on PCards),"T3 bore, wire EDM (outside)",1,2,7,18,"estimate: the block's blank sawn and drilled for the wire (1 day), then a wire-EDM shop's 1-3 weeks (not quoted; parts.csv F1e)"
 FT-1 purge-box LPBF (stages on PCards),argon for 86 L/min,0,0,5,10,"parts.csv G1b-G3b: the Dwyer RMC-104's '1 to 2 Weeks' (Global Test Supply, 2026-12-09); the regulator, fittings, second cylinder and manifold: estimate (stock items)"
 FT-1 purge-box LPBF (stages on PCards),"T3 bed in, 86 L/min commissioning",21.1,55.2,22.1,58.2,"estimate: swap the bed, check the box's pressure against the exhaust budget (fast_track.py gas_line()), heat"
-FT-1 purge-box LPBF (stages on PCards),FIRST BARS,22.1,58.2,23.1,60.2,milestone: one 4.1 h build of three E8 blanks (PR 339 §10.2)
+FT-1 purge-box LPBF (stages on PCards),FIRST BARS,22.1,58.2,23.1,60.2,"milestone: one build of three E8 blanks, 4.1 h with no dwell (PR 339 §10.2); 4.1-6.2 h with the block 20 K under the plate, 5.5-10.9 h at 200 C (analysis/out/fea/thermal_t3.md)"
 "FT-1V same, in a stock vacuum chamber",used optics chain arrives,0,0,3,8,eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)
 "FT-1V same, in a stock vacuum chamber",McMaster stock and hardware,0,0,1,2,McMaster: most orders arrive same or next day
 "FT-1V same, in a stock vacuum chamber",safety parts and eyewear,0,0,2,5,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"

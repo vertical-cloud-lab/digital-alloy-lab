@@ -611,13 +611,19 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
   - check the room's power for the laser: it needs its own 208/240 V, 15 A two-pole circuit (rating label 200–240 V,
     10 A); if there is none, file the Physical Facilities request the same day;
   - book the shop: 81–166 hours to FT-1 on CAD v2 ([`fab/`](fab/)), so two people for the first 11 working days if
-    the date matters.
+    the date matters;
+  - for FT-1T3 (2026-12-09): the X-LSM150B in place of the X-LSM100B, Edmund #29-606 for the box's window, the
+    regulator and flowmeter for 86 L/min (Harris 25GX or Victor SR450D, Dwyer RMC-104), a second argon cylinder and a
+    manifold, and a wire-EDM quote for the T3 block's bore (the requests are in [`day0/`](day0/README.md)).
 - **Week 1:** the shop starts on S1's parts (the head plate, collimator saddle, deck and target stand), then S2's; the
   laser chain arrives. Check it with the guide laser and the RTC4 as soon as the LSO allows and the circuit is in.
 - **Weeks 2–3:** the stages arrive; assemble; purge and heat to 200 °C while logging O₂; commission the interlocks. First
   tracks on bare 6061 plate, then on powder.
 - **Weeks 3–6:** dose and spread; single-layer pads; then cubes 5–10 mm tall in AlSi10Mg first, then the alloys to
   screen.
+- **After the first coupons (FT-1T3):** the T3 bed in by hand, the 86 L/min line commissioned (the HEPA element's
+  drop measured, the passive relief set), then three E8 bars a build: 4.1–6.2 h for their 11 mm with the block
+  20 K under the plate, 5.5–10.9 h with both at 200 °C (the thermal FE's dwell).
 
 ### 3.11 The commissioning ladder
 

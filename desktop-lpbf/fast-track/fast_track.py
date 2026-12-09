@@ -685,7 +685,8 @@ def t3_tasks():
                                                        "argon for 86 L/min"], "estimate: swap the bed, check the box's "
                                                        "pressure against the exhaust budget (fast_track.py gas_line()), heat"),
         "FIRST BARS": ((1, 2), ["T3 bed in, 86 L/min commissioning"],
-                       "milestone: one 4.1 h build of three E8 blanks (PR 339 §10.2)"),
+                       "milestone: one build of three E8 blanks, 4.1 h with no dwell (PR 339 §10.2); 4.1-6.2 h with "
+                       "the block 20 K under the plate, 5.5-10.9 h at 200 C (analysis/out/fea/thermal_t3.md)"),
     }
 
 
