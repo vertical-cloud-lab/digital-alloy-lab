@@ -5,6 +5,11 @@ X-LSM100B and rod-end block drawn from the makers' STEP numbers, four Ø6 x 20 m
 [`../../fea/ft_thermal.py`](../../fea/ft_thermal.py); numbers: [`thermal.json`](thermal.json). The structural cases
 (4a-4d) are in [`struct.md`](struct.md).
 
+FT-1T3's bed and the Ø25 sleeve are in [`thermal_t3.md`](thermal_t3.md). FT-1T3's bed is the 112 x 51 plate in its
+well block, with 4 + 4 cartridges and the MK-27 nozzle and collector at 86 L/min. That file covers the steady state,
+warm-up and the heater supply, and the three bars' dwell compared with this page's case 3. This page stays the Ø40
+cassette's.
+
 ### Short answer
 
 - **Heater power (case 1).** Holding the substrate top centre and the well-block thermocouple at 200 °C takes
