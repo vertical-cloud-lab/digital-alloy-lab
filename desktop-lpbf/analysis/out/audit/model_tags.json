@@ -556,6 +556,46 @@
   "tags": []
  },
  {
+  "part": "Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)",
+  "bom": "G4",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Upper-slot plenum O-ring (FKM 75A 2-039, face seal on the back wall)",
+  "bom": "G8",
+  "mcm": "",
+  "mat": "fkm",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Upper-slot riser, lower stub (1/2 in. x 0.035 in. 316 tube, welded into the inlet plenum's top, a face-seal gland on its end; comes with it)",
+  "bom": "G4",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Upper-slot riser, upper stub (1/2 in. x 0.035 in. 316 tube, welded into the upper-slot plenum's floor, a face-seal gland on its end; comes with it)",
+  "bom": "G4",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Upper-slot throttling valve (1/2 in. face-seal ends, 316, Cv >= 4, set and locked at commissioning; not chosen: envelope)",
+  "bom": "G4",
+  "mcm": "",
+  "mat": "misc",
+  "module": "process",
+  "tags": []
+ },
+ {
   "part": "Inlet plenum port (KF-25)",
   "bom": "G7",
   "mcm": "KF25_WELD",
@@ -612,14 +652,6 @@
   "tags": []
  },
  {
-  "part": "Layer-light LED bar (on the lid's underside, along the right wall)",
-  "bom": "M6",
-  "mcm": "",
-  "mat": "misc",
-  "module": "process",
-  "tags": []
- },
- {
   "part": "Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)",
   "bom": "A2",
   "mcm": "",
@@ -652,7 +684,7 @@
   "tags": []
  },
  {
-  "part": "Lift-out wall liner, back lower left (0.5 mm 316L, behind the ball screw, spring clips)",
+  "part": "Lift-out wall liner, back lower left (starts at x -90.8, clear of the BW opening; 0.5 mm 316L, behind the ball screw, spring clips)",
   "bom": "A2",
   "mcm": "",
   "mat": "ss316l",
@@ -1474,7 +1506,7 @@
   "tags": []
  },
  {
-  "part": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+  "part": "Sealed side-channel blower (gas-tight, 240 L/min at 2.5-4 kPa: the bed slot, the upper slot and the slide purge; not chosen: envelope)",
   "bom": "G4",
   "mcm": "BLOWER",
   "mat": "misc",
@@ -1732,7 +1764,7 @@
   "tags": []
  },
  {
-  "part": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+  "part": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
   "bom": "G1",
   "mcm": "92290A252",
   "mat": "ss316l",
@@ -1743,7 +1775,7 @@
   ]
  },
  {
-  "part": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+  "part": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
   "bom": "G1",
   "mcm": "91732A261",
   "mat": "ss304",
@@ -2033,6 +2065,39 @@
   ]
  },
  {
+  "part": "Upper-slot plenum screws, M4 x 12 316 (4 x McMaster 92290A148)",
+  "bom": "G4",
+  "mcm": "92290A148",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "fastener",
+   "plenum_up"
+  ]
+ },
+ {
+  "part": "Upper-slot plenum helical inserts, M4 x 6 18-8, in the back wall (4 x McMaster 91732A656)",
+  "bom": "G4",
+  "mcm": "91732A656",
+  "mat": "ss304",
+  "module": "process",
+  "tags": [
+   "fastener",
+   "plenum_up"
+  ]
+ },
+ {
+  "part": "Upper-slot plenum locating dowels, Ø3 x 10 316 (pressed 5 mm into the wall, slip fit in the flange) (2 x McMaster 93600A304)",
+  "bom": "G4",
+  "mcm": "93600A304",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "fastener",
+   "plenum_up_pins"
+  ]
+ },
+ {
   "part": "Outlet-plenum screws, M4 x 12 316, counterbored (6 x McMaster 92290A148)",
   "bom": "G4",
   "mcm": "92290A148",
@@ -2055,9 +2120,9 @@
   ]
  },
  {
-  "part": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
+  "part": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
   "bom": "M4",
-  "mcm": "92290A148",
+  "mcm": "92290A188",
   "mat": "ss316l",
   "module": "process",
   "tags": [
@@ -2595,6 +2660,236 @@
   "module": "tray",
   "tags": [
    "electrical"
+  ]
+ },
+ {
+  "part": "LW viewport gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75; ID = the Ø31 bore)",
+  "bom": "M0-06",
+  "mcm": "",
+  "mat": "fkm",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LW viewport window (Edmund 36-983, Ø40 x 4 mm UV fused silica, NIR I AR; flat on the wall's outer face)",
+  "bom": "M0-01",
+  "mcm": "",
+  "mat": "fused_silica",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)",
+  "bom": "M0-13",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LW cover slide (Ø30 x 1.5 mm fused silica, laser-head protective glass; consumable)",
+  "bom": "M0-02",
+  "mcm": "",
+  "mat": "fused_silica",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LW cover-slide clip (0.5 mm 316, folded sheet on the left liner; Ø27 opening)",
+  "bom": "M0-15",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LW purge channel (0.5 mm 316, folded and spot-welded onto the slide's clip, rides with the left liner): a plenum round the tube's open end, then a 1.5 x 23 mm channel down the clip's face to a slot 1 mm above the opening, blowing down across the slide",
+  "bom": "M0-15",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LW purge fitting (SAE-4 7/16-20 O-ring boss x 1/8 in. tube, 316, bored through with an O-ring sliding seal: an Ultra-Torr-type nut left snug, or two O-rings in the bore; the tube slides without undoing it; envelope, part not confirmed)",
+  "bom": "M0-12",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LW purge tube (1/8 in. x 0.028 in. 316, straight through the fitting, the wall's Ø4 passage, the liner's Ø5 hole and the channel's back; its open end 2.5 mm in front of the clip, in the channel's plenum; bent up outside to the valve; withdrawn 10 mm before the left liner comes out)",
+  "bom": "M0-12",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LW purge tube's key sleeve (1/4 in. 316 tube, 20 mm, silver-brazed on the riser just above the bend; runs in the stop bracket's slot, and the lever's fork bears on it)",
+  "bom": "M0-12",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LW purge stop bracket (316, made: a split collar clamped on the fitting's hex with an M3 pinch screw, clocked at fit-up, an arm, a fork whose 6.45 mm slot keys the tube's sleeve (the slot's closed end is the depth stop), and a plate carrying the lever's Ø4 pin)",
+  "bom": "M0-12",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LW purge lever (316, made: 3 mm plate, 31 mm from its pin to a fork on the tube's key sleeve, 90 mm to a Ø16 x 20 knob in front of the chamber's left side; the knob moves 29 mm to the right to pull the tube 10 mm out, and back to its stop)",
+  "bom": "M0-12",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LW purge needle valve (1/8 in. tube, 316, metering; envelope), on the tube's riser: it rides with the tube; argon from the purge manifold on a slack PFA line (route not drawn)",
+  "bom": "M0-08",
+  "mcm": "",
+  "mat": "misc",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "BW window gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75)",
+  "bom": "M0-06",
+  "mcm": "",
+  "mat": "fkm",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "BW light window (57.7 x 26.7 x 3 mm UV fused silica, corners chamfered 3 mm to clear the seat's R4; flat on the back wall)",
+  "bom": "M0-03",
+  "mcm": "",
+  "mat": "fused_silica",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "BW window clamp frame (6061, 3/16 in. plate, 3 x M4; trimmed to the wall's flat face and bottom edge)",
+  "bom": "M0-14",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "Layer light lens tube (Thorlabs SM1L05, Ø30.5 x 16.5, with an SM1RR ring holding the diffuser; bore past the thread an envelope)",
+  "bom": "M3-02",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "Layer light diffuser (Ø25.4 x 2 mm, about 40 deg, behind the tube's front ring; not chosen: envelope)",
+  "bom": "M3-02",
+  "mcm": "",
+  "mat": "misc",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "Layer light LED (white, 24 V driver, on a Ø22 x 1.6 metal-core board like the M850D3's; not chosen: envelope)",
+  "bom": "M3-02",
+  "mcm": "",
+  "mat": "misc",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "Layer light heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)",
+  "bom": "M3-02",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "Layer light clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)",
+  "bom": "M3-02",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "Layer light bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)",
+  "bom": "M3-02",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LP blanking cap (6061 1/4 in. plate: the adapter boss's Ø40.8 outline with four lugs for 4 x M4, flat on the lid's face O-ring until the steep camera is bought)",
+  "bom": "M0-04",
+  "mcm": "",
+  "mat": "al6061",
+  "module": "process",
+  "tags": [
+   "ports"
+  ]
+ },
+ {
+  "part": "LP adapter O-ring (FKM 75A 2-025, in the lid's face groove)",
+  "bom": "M0-07",
+  "mcm": "",
+  "mat": "fkm",
+  "module": "process",
+  "tags": [
+   "ports"
   ]
  }
 ]

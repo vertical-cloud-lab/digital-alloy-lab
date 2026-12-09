@@ -385,8 +385,8 @@ def steps(module="M50"):
     a(P("F15c", "Upper-slot plenum with its O-ring and its riser stub onto the back wall's two dowels by arm B (it hangs there on its own)",
         ["Upper-slot plenum (", "Upper-slot plenum O-ring", "Upper-slot riser, upper stub"], "machine", "upright", "explode", actor="B", merge="plenum_up"))
     a(S("F15d", "Four M4 x 12 upper-slot plenum screws into the back wall", "plenum_up", "machine", "upright", actor="B", torque_Nm=2.2))
-    a(N("F15e", "Upper-slot throttling valve between the two riser stubs, its union made up; set and locked at commissioning", "person",
-        "A union made up by hand between two fixed stubs (decisions.md item 8)"))
+    a(N("F15e", "Upper-slot throttling valve in sideways between the two riser stubs, its face-seal nuts made up; set and locked at commissioning", "person",
+        "Two face-seal nuts made up by hand between two fixed stubs (decisions.md item 8)"))
     # round 7 (run 8): hangs on its two Ø3 dowels (transition fit), so no arm holds it while the screws go in (run 7: arm B's
     # screwdriver met arm A's wrist on all four)
     a(P("F16", "Vacuum-port adapter (KF-25 stub welded in) with its 2-024 O-ring onto the right wall's two dowels (it hangs there)",

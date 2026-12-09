@@ -222,7 +222,7 @@ JOINTS = [
     ("LP blanking cap", "Chamber lid", "cap bolted on the lid (4 x M4)"),
     ("LP adapter O-ring", "LP blanking cap", "O-ring squeezed by the cap"),
     # the upper inlet slot's feed (decisions.md item 8, 2026-12-09)
-    ("Upper-slot riser", "Upper-slot throttling valve", "tube stubs in the valve's compression ends"),
+    ("Upper-slot riser", "Upper-slot throttling valve", "face-seal glands across the gasket"),
     ("Upper-slot riser, lower stub", "Cross-flow inlet plenum", "stub welded into the plenum's top"),
     ("Upper-slot riser, upper stub", "Upper-slot plenum (", "stub welded into the plenum's floor"),
     ("LP adapter boss", "Chamber lid", "boss bolted on the lid (4 x M4)"),

@@ -324,10 +324,12 @@ LINER = dict(t=0.5, z_side=(16.0, 104.0), back_up=(48.0, 72.0), back_lo=(16.0, 3
 # z 110-114 (the CFD ran 114-118, which would cut the lid O-ring's gland; 3.35 mm of metal stays under it), above the back liners
 # (z <= 72) and the recoater rail's screws (z <= 85.5). Its outer 12 mm are 6.35 mm tall, a 1/4 in. end mill's slot; the last 4 mm
 # are 4 mm, a 1/8 in. end mill in two passes. A 316L plenum on the wall's outer face feeds it, through a riser from the inlet
-# plenum's top with a throttling valve that sets its share (30-40 L/min of the 180-250). The riser stands at x 16, between the inlet
-# plenum's top screws at x -8 and 40 (z 34): at x 40 (the first try) it sat on that screw's head and in its driver's path
+# plenum's top with a throttling valve that sets its share (30-40 L/min of the 180-250). The riser stands at x -24, midway between
+# the inlet plenum's top screws at x -40 and -8 (z 34) and clear of the rail-hole plug screws at x -50 and 10 (z 82): at x 40 (the
+# first try) it sat on a plenum screw's head, and at x 16 (the second) it and its valve stood in the x 10 plug screw's driver path
+# (operations.py A2, 2026-12-09). The valve's ends are face-seal unions, so it goes in and out sideways between the fixed stubs
 UPPER_SLOT = dict(half=50.0, z=(110.0, 114.0), step_h=6.35, exit_depth=4.0,
-                  riser=dict(x=16.0, y=127.0, od=12.7, wall=0.89, valve_z=(52.0, 82.0)))
+                  riser=dict(x=-24.0, y=127.0, od=12.7, wall=0.89, valve_z=(52.0, 82.0), gland_od=19.0, gap=0.5))
 
 # --------------------------------------------------------------------------------------------
 # Geometry helpers
@@ -1004,19 +1006,24 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     GLANDS["plenum_up"] = dict(kind="face", ring=pk_up[0], cs=F["cs"], depth=F["depth"], width=F["width"], inner_perimeter=loop_perimeter(hi_up, ri_up),
                                groove_mat="ss", T=60.0, closure="upper-slot plenum on the back wall (4 x M4)")
     # the riser: a 1/2 in. 316 tube from the inlet plenum's top (z 30) to the upper plenum's floor (z 101), in two stubs welded into
-    # the plenums and a throttling valve between them, made up after both plenums are bolted on
+    # the plenums and a throttling valve between them, put in after both plenums are bolted on. Each stub ends in a face-seal gland
+    # (VCR-type, Ø19 nut envelope) and the valve's ends meet them across the gasket (0.5 mm), so it drops in sideways (+y) with no
+    # axial play needed; a compression end would need the stub pushed 20 mm into it, which two fixed stubs cannot give. Its
+    # handle points out from the wall (+y), so it stays 13 mm either side of the riser
     v0, v1 = R_["valve_z"]
     rr_, ri_ = R_["od"] / 2, R_["od"] / 2 - R_["wall"]
-    stubs = [cyl(rr_, (R_["x"], R_["y"], 26.0), "z", v0 - 26.0 + 4.0), cyl(rr_, (R_["x"], R_["y"], v1 - 4.0), "z", 101.5 - (v1 - 4.0))]
+    rg_, gp_ = R_["gland_od"] / 2, R_["gap"]
+    stubs = [fuse([cyl(rr_, (R_["x"], R_["y"], 26.0), "z", v0 - 26.0), cyl(rg_, (R_["x"], R_["y"], v0 - 8.0), "z", 8.0)]),
+             fuse([cyl(rr_, (R_["x"], R_["y"], v1), "z", 101.5 - v1), cyl(rg_, (R_["x"], R_["y"], v1), "z", 8.0)])]
     stubs = [t.cut(cyl(ri_, (R_["x"], R_["y"], 20.0), "z", 100.0)) for t in stubs]
-    add("Upper-slot riser, lower stub (1/2 in. x 0.035 in. 316 tube, welded into the inlet plenum's top; comes with it)",
-        stubs[0], C["ss"], 5, (0, 180, 0), mat="ss316l", mass_kg=0.015, bom="G4")
-    add("Upper-slot riser, upper stub (1/2 in. x 0.035 in. 316 tube, welded into the upper-slot plenum's floor; comes with it)",
-        stubs[1], C["ss"], 5, (0, 180, 0), mat="ss316l", mass_kg=0.012, bom="G4")
-    valve = fuse([box(R_["x"] - 13.0, R_["x"] + 13.0, R_["y"] - 13.0, R_["y"] + 13.0, v0 + 4.0, v1 - 4.0),
-                  cyl(rr_ + 2.0, (R_["x"], R_["y"], v0), "z", 4.0), cyl(rr_ + 2.0, (R_["x"], R_["y"], v1 - 4.0), "z", 4.0),
-                  cyl(4.0, (R_["x"] + 13.0, R_["y"], (v0 + v1) / 2), "x", 22.0)])
-    add("Upper-slot throttling valve (1/2 in. tube ends, 316, Cv >= 4, set and locked at commissioning; not chosen: envelope)", valve, C["ss"], 5,
+    add("Upper-slot riser, lower stub (1/2 in. x 0.035 in. 316 tube, welded into the inlet plenum's top, a face-seal gland on its end; comes with it)",
+        stubs[0], C["ss"], 5, (0, 180, 0), mat="ss316l", mass_kg=0.03, bom="G4")
+    add("Upper-slot riser, upper stub (1/2 in. x 0.035 in. 316 tube, welded into the upper-slot plenum's floor, a face-seal gland on its end; comes with it)",
+        stubs[1], C["ss"], 5, (0, 180, 0), mat="ss316l", mass_kg=0.025, bom="G4")
+    valve = fuse([box(R_["x"] - 13.0, R_["x"] + 13.0, R_["y"] - 13.0, R_["y"] + 13.0, v0 + 6.0, v1 - 6.0),
+                  cyl(rg_, (R_["x"], R_["y"], v0 + gp_), "z", 6.0 - gp_), cyl(rg_, (R_["x"], R_["y"], v1 - 6.0), "z", 6.0 - gp_),
+                  cyl(4.0, (R_["x"], R_["y"] + 13.0, (v0 + v1) / 2), "y", 22.0)])
+    add("Upper-slot throttling valve (1/2 in. face-seal ends, 316, Cv >= 4, set and locked at commissioning; not chosen: envelope)", valve, C["ss"], 5,
         (0, 180, 0), mat="misc", mass_kg=0.35, bom="G4")
     GLANDS["inlet_plenum"] = dict(kind="face", ring=pk[0], cs=1.78, depth=F["depth"], width=F["width"], inner_perimeter=loop_perimeter(hi_in, ri_in),
                                   groove_mat="ss", T=45.0, closure="inlet plenum (316L) on the back wall (6061)")

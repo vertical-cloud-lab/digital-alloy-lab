@@ -38,7 +38,7 @@ OPTICS = {
     "L5": ("high", None, "SCANLAB basiCube 20; the low end is the Sino-Galvo alternative"),
     "L6": ("low", None, "Thorlabs FTH160-1064 and two windows; the high end is an industrial fused-silica lens"),
     "L7": ("equal", None, "chamber window O11"),
-    "M6": ("equal+extra", (20.0, 60.0), "camera, filter and wedge; the extra is the LED bar the model draws inside the chamber"),
+    "M6": ("equal", None, "camera, filter and wedge (the in-chamber LED bar and its $20-60 left this line 2026-12-09, decisions.md item 7)"),
     "S5": ("high", None, "Thorlabs LW1P1/M; the low end is the Laser Safety Industries acrylic"),
     "S6": ("equal", None, "two pairs of LG1 eyewear"),
     "T1": ("equal", None, "power head O14 with its stand and readout"),

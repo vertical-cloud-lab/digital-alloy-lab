@@ -125,7 +125,7 @@ RIDERS = {
 # The LW purge tube (decisions.md item 16, 2026-12-05; cad/monitoring_parts.py PURGE): straight through the left wall and the left
 # liner's Ø5 hole, so it pins the liner until it is pulled out. A person pulls it 10 mm out from outside before the left liner comes
 # out and pushes it back to its stop after the liners are back in. The tube's key sleeve matches "LW purge tube"; the valve rides on
-# the tube's riser. Since 2026-12-09 the purge is in the default model as well (decisions.md item 16), so the steps are in every catalogue.
+# the tube's riser. Since 2026-12-09 the purge is in the default model as well (decisions.md item 16), so the steps are in every module's catalogue().
 PURGE_TUBE = ["LW purge tube", "LW purge needle valve"]
 PURGE_STROKE = 10.0
 # the lever that pulls it (2026-12-06; monitoring_parts.PURGE["lever"]): its knob in front of the chamber's left side, at home
@@ -303,7 +303,7 @@ def catalogue(module="M50"):
         place("Upper-slot plenum with its O-ring on the back wall, onto its two dowels (its riser stub welded on)", ["Upper-slot plenum (",
               "Upper-slot plenum O-ring", "Upper-slot riser, upper stub"], minutes=3),
         screws("Four M4 upper-slot plenum screws into the back wall", "plenum_up", 3),
-        place("Upper-slot throttling valve between the riser's two stubs (its union made up)", ["Upper-slot throttling valve"], minutes=3),
+        place("Upper-slot throttling valve in sideways between the riser's two stubs, its two face-seal nuts made up on new gaskets", ["Upper-slot throttling valve"], minutes=3),
         place("Vacuum-port adapter plate and its O-ring on the right wall", ["Vacuum port"], minutes=2),
         screws("Four M5 vacuum-port adapter screws", "vac_port", 3),
         place("Recoater rail onto the back wall", ["Recoater guide rail"], minutes=2),

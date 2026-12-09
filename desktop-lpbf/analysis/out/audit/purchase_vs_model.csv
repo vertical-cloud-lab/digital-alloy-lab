@@ -17,15 +17,15 @@ bom.csv line,bom.csv,M2,,Servo motors,2,M2,
 bom.csv line,bom.csv,M3,,Z stage (less servo): integrated actuator under the floor,5,M3,
 bom.csv line,bom.csv,M4,,"Metering base, roller drive and overflow",18,M4,
 bom.csv line,bom.csv,M5,,Recoater blade cartridges,4,M5,
-bom.csv line,bom.csv,M6,,Layer camera + lighting,4,M6,
-bom.csv line,bom.csv,G1,,"Process chamber: through-frame, floor plate, lid, door and their small parts",31,G1,
+bom.csv line,bom.csv,M6,,Layer camera + lighting,3,M6,
+bom.csv line,bom.csv,G1,,"Process chamber: through-frame, floor plate, lid, door and their small parts",34,G1,
 bom.csv line,bom.csv,G2,,Vacuum pump,2,G2,
 bom.csv line,bom.csv,G3,,Argon supply,1,G3,
-bom.csv line,bom.csv,G4,,Recirculation blower,1,G4,
+bom.csv line,bom.csv,G4,,Recirculation blower,2,G4,
 bom.csv line,bom.csv,G5,,Filter train,1,G5,
 bom.csv line,bom.csv,G6,,O2 analyzer,1,G6,
 bom.csv line,bom.csv,G7,,Valves / fittings / gauges,18,G7,
-bom.csv line,bom.csv,G8,,"Chamber, module and port seals",23,G8,
+bom.csv line,bom.csv,G8,,"Chamber, module and port seals",24,G8,
 bom.csv line,bom.csv,G9,,Dew-point / moisture sensor,0,G9,
 bom.csv line,bom.csv,S1,,Safety controller and final elements,0,S1,
 bom.csv line,bom.csv,S2,,Guard lock and guard-position switch,2,S2,
@@ -41,10 +41,11 @@ bom.csv line,bom.csv,F4,,Module base plates (process and gas),2,F4,
 bom.csv line,bom.csv,F5,,"Optics bridge, posts and beam-path mounts",7,F5,
 bom.csv line,bom.csv,P1,,Glovebox,0,P1,
 bom.csv line,bom.csv,P2,,"Powder transfer kit: atomizer pot to reservoir, and back from the overflow bin",0,P2,
+bom.csv line,bom.csv,P3,,"Powder station, robotic (lab equipment shared with the atomizer; an option, not in the printer's total)",0,P3,
 bom.csv line,bom.csv,T1,,Laser power sensor (calibration head on the plate),0,T1,
 bom.csv line,bom.csv,T2,,Melt-pool photodiode and its optics,3,T2,
 bom.csv line,bom.csv,T3,,Calibration tools,0,T3,
-bom.csv line,bom.csv,T4,,"In-situ monitoring, steps 0-6 (monitoring.md §9)",0,T4,
+bom.csv line,bom.csv,T4,,"In-situ monitoring, steps 0-6 (monitoring.md §9)",23,T4,
 bom.csv line,bom.csv,T5,,"In-situ monitoring, steps 7-8 (option, not in the total)",0,T5,
 bom.csv line,bom.csv,H1,,"Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring",6,H1,
 bom.csv line,bom.csv,H2,,"Heater power, switching, independent limit and the plate < 50 C channel",0,H2,
@@ -59,12 +60,12 @@ bom.csv line,bom.csv,A2,,Cleaning and consumables,7,A2,
 bom.csv line,bom.csv,A3,,"Pneumatic door drive and latch actuators, valves and air prep; robot handles and tags",11,A3,
 bom.csv line,bom.csv,D1,,Tray dock (tray half) and umbilicals,6,D1,
 bom.csv line,bom.csv,D2,,"UPS (2U, in the rack)",1,D2,
-bom.csv line,bom.csv,FX,,"Screws, helical inserts, dowels, set screws, retainers and disc springs",46,FX,
+bom.csv line,bom.csv,FX,,"Screws, helical inserts, dowels, set screws, retainers and disc springs",49,FX,
 bom.csv line,bom.csv,E1,,"Power box PB1: main disconnect, branch protection, contactors",4,E1,
 bom.csv line,bom.csv,E2,,Ethernet switch,0,E2,
 bom.csv line,bom.csv,E3,,Axis home sensors and chamber-at-ambient switch,6,E3,
 bom.csv line,bom.csv,E4,,"Bulk wire, bonding straps, ESD",0,E4,
-bom.csv line,bom.csv,E5,,"Optional: milliohm meter, UPS network card, LED-bar feedthrough",0,E5,
+bom.csv line,bom.csv,E5,,"Optional: milliohm meter, UPS network card",0,E5,
 bom.csv line,bom.csv,X1,,Machining and fabrication of the custom parts not costed elsewhere,0,X1,
 purchase row,mcmaster-parts.csv,S9,5537T97,"T-Slotted Framing, Single 4-Slot Rail, Silver, 30 mm Square, Hollow",0,S9,stale: line S9's notes retire it
 purchase row,mcmaster-parts.csv,S9,5537T536,"T-Slotted Framing, Gusset Bracket for 30 mm High Rail, 1-3/16"" Long",0,S9,stale: line S9's notes retire it
@@ -160,7 +161,7 @@ purchase row,safety-parts.csv,SP29,Nomex-class coveralls heat-resistant gloves f
 purchase row,safety-parts.csv,SP31,CN708 DwyerOmega CN708 latching limit,Heater limit controller (BOM part),0,H2,"room safety, PPE or option"
 purchase row,safety-parts.csv,SP32,2-pole,Lockable disconnect for the 240 V feed,0,,"room safety, PPE or option"
 purchase row,safety-parts.csv,SP33,ISO 13855 distance Safety laser scanner or ESPE,Presence scanner or light curtain on the aisle side of the guard (check Kardex and MiR first),0,,"room safety, PPE or option"
-purchase row,robot-tooling.csv,RT1,2F-85,gripper,0,,robot cell
+purchase row,robot-tooling.csv,RT1,2F-85,gripper,0,P3,robot cell
 purchase row,robot-tooling.csv,RT2,eoat.PLATE_FINGERS,plate fingers,0,,robot cell
 purchase row,robot-tooling.csv,RT3,cell.mir_deck_bodies,cap stand on the MiR250,0,,robot cell
 purchase row,robot-tooling.csv,RT4,cell.mir_deck_bodies,wand cradle on the MiR250,0,,robot cell
@@ -168,7 +169,7 @@ purchase row,robot-tooling.csv,RT5,eoat.WAND,wand collar with grip fin,0,,robot 
 purchase row,robot-tooling.csv,RT6,VHS110EXP,ATEX / Class II vacuum for Al powder,0,,robot cell
 purchase row,robot-tooling.csv,RT7,01768601 wand 01768900 crevice tool,vacuum wand and crevice tool,0,,robot cell
 purchase row,robot-tooling.csv,RT8,cell.BALLAST,ballast plate,0,,robot cell
-purchase row,robot-tooling.csv,RT9,UR12e,wrist force/torque sensing,0,,robot cell
+purchase row,robot-tooling.csv,RT9,UR12e,wrist force/torque sensing,0,P3,robot cell
 purchase row,robot-tooling.csv,RT10,9120-011M 9120-011T,tool changer (not used),0,,robot cell
 purchase row,robot-tooling.csv,RT11,am-5750,camera calibration target,0,,robot cell
 purchase row,robot-tooling.csv,RA1,automation.py,guard-door handle,0,,robot cell
@@ -192,9 +193,9 @@ purchase row,robot-tooling.csv,RT32,shop_clips.NUT_RUNNER,nut runner held by a f
 purchase row,robot-tooling.csv,RT33,plan.Arm3FGLong shop_plan.Arm3FGLong,3FG15 long fingertips,0,,robot cell
 purchase row,robot-tooling.csv,RT34,deck blocks shop_clips,deck blocks and V-blocks,0,,robot cell
 purchase row,robot-tooling.csv,RT35,1 in. parallel in the Kurt XL6A standard shop item,vise parallel,0,,robot cell
-purchase row,assembly-tooling.csv,E1,UR12e,UR12e collaborative arm (the UR10e renamed),0,,tool or fixture
-purchase row,assembly-tooling.csv,E2,MiR250,MiR250 with a 131 kg ballast plate and a 480 mm cabinet,0,,tool or fixture
-purchase row,assembly-tooling.csv,E3,2F-85 GRP-CPL-062,Robotiq 2F-85 with the ISO 9409 coupling,0,,tool or fixture
+purchase row,assembly-tooling.csv,E1,UR12e,UR12e collaborative arm (the UR10e renamed),0,P3,tool or fixture
+purchase row,assembly-tooling.csv,E2,MiR250,MiR250 with a 131 kg ballast plate and a 480 mm cabinet,0,P3,tool or fixture
+purchase row,assembly-tooling.csv,E3,2F-85 GRP-CPL-062,Robotiq 2F-85 with the ISO 9409 coupling,0,P3,tool or fixture
 purchase row,assembly-tooling.csv,E4,D405,Intel RealSense D405 on the changer's master side,0,,tool or fixture
 purchase row,assembly-tooling.csv,E5,QC-21,ATI QC-21 automatic tool changer (master + tool plates),0,,tool or fixture
 purchase row,assembly-tooling.csv,E6,QC-21 module per ATI QC-21 options,electrical signal module for the changer (screwdriver / nutrunner / vacuum gripper power and bus),0,,tool or fixture
@@ -389,7 +390,7 @@ purchase row,electrical-bom.csv,E5-06,1950 class,Chamber-at-ambient differential
 purchase row,electrical-bom.csv,E5-07,ECX2053-24L,"HOT lamp, amber 22 mm 24 V LED",0,S4,
 purchase row,electrical-bom.csv,E6-03a,FA23474,"Type K 3-pair weld-in, 22.1 mm flange (needs a ~40 mm rod-end block)",0,electrical-bom.csv:E6-03a,alternative (qty 0)
 purchase row,electrical-bom.csv,E6-03b,FA11643 FA14198,Type K 3 pairs on KF16 + 2 x 27 A Cu on KF16 (two KF16 ports on a rod-end block),0,E5,alternative (qty 0)
-purchase row,electrical-bom.csv,E6-04,FA11643,2-pin 27 A Cu on KF16 (only if the LED bar stays inside),0,M6,stock for custom parts
+purchase row,electrical-bom.csv,E6-04,FA11643,2-pin 27 A Cu on KF16 (only if the LED bar stays inside),0,E5,alternative (qty 0)
 purchase row,electrical-bom.csv,E6-05,100712,"22 AWG Kapton-insulated silver-plated Cu, 30 ft (in-vacuum joints)",0,H1,stock for custom parts
 purchase row,electrical-bom.csv,E6-06,THMWK-UL-20-1S-F-1,"Type K extension, shielded, FEP, PLTC, per ft",0,H1,
 purchase row,electrical-bom.csv,E6-07,SMPW-K-F class SMPW-K-M,"Type K mini connectors, panel jack + plug pairs",0,H1,
@@ -431,7 +432,7 @@ purchase row,electrical-bom.csv,E9-20,4518K21,"KF-25 tee, 304 SS (Pirani on the 
 purchase row,electrical-bom.csv,E9-21,4518K521,"KF-25 to KF-16 reducer, 304 SS",0,G7,
 purchase row,electrical-bom.csv,E9-23,09140013071,"Han PE module, male crimp (the dock's two leading PE contacts, if D1 becomes a Han-Modular dock)",0,electrical-bom.csv:E9-23,alternative (qty 0)
 purchase row,electrical-bom.csv,E9-16,380580,Milliohm meter for the 0.1 ohm bonding check,0,E5,
-purchase row,electrical-bom.csv,TOTAL,,"102 lines; estimates $1,610.01; optional (E6-04 LED feedthrough, E9-13 UPS card, E9-16 meter) $1,570.99",0,electrical-bom.csv:TOTAL,
+purchase row,electrical-bom.csv,TOTAL,,"102 lines; estimates $1,610.01; optional (E9-13 UPS card, E9-16 meter) $1,462.99; E6-04's LED feedthrough drop",0,electrical-bom.csv:TOTAL,
 purchase row,optics-bom.csv,O2,2.5 mm affixed collimator YLR series option,Collimator: IPG affixed 2.5 mm beam -> 96 um at f = 160 mm (z_R +/-6.1 mm); recommended 2026-11-25 (optics.md ,0,L3,
 purchase row,optics-bom.csv,O2b,S6EXK0012-328,"Option: 1.2x beam expander after the 2.5 mm collimator -> D 3.0 mm, ~80 um at f = 160 mm",0,optics-bom.csv:O2b,alternative (qty 0)
 purchase row,optics-bom.csv,O2c,"73-122 Jenoptik 1.5x, 1064 nm",Option: IPG 5 mm collimator + a 1.5x Galilean expander used backwards (5 -> 3.33 mm) -> 72 um at f = 160 mm,0,L3,alternative (qty 0)
@@ -469,20 +470,9 @@ purchase row,optics-bom.csv,O26,VRC2,IR detector card (alignment at low power),0
 purchase row,optics-bom.csv,O27,BC207VIS/M BSF20-C,"Camera beam profiler (350-1100 nm, 20 um-7 mm) + Ø2 in. UVFS beam sampler (BSF20-C, $155.15)",0,T3,alternative (qty 0)
 purchase row,optics-bom.csv,O28,LG1,Laser-safety eyewear,0,S6,
 purchase row,optics-bom.csv,O30,TBD,"Free-space isolator, 500 W, random polarisation, 1070 nm",0,optics-bom.csv:O30,alternative (qty 0)
-purchase row,monitoring-bom.csv,M0-01,36-983,"LW window: UV fused silica Ø40 x 4 mm, NIR I AR 600-1050 nm (no Ø38.1 mm NIR-coated catalogue window exists)",0,T4,
-purchase row,monitoring-bom.csv,M0-02,P0253-1034-00001,"LW cover slides, fused silica Ø30 x 1.5 mm (laser-head protective glass), 6 to start",0,monitoring-bom.csv:M0-02,
-purchase row,monitoring-bom.csv,M0-03,custom,"BW window: rectangle ~57.7 x 26.7 x 3 mm, UV fused silica, corners chamfered 2 mm",0,L3,
-purchase row,monitoring-bom.csv,M0-04,custom flat_parts_dxf.py,LP blanking cap until the steep camera is bought: the adapter boss's Ø40.8 outline with four lugs for 4 x M4 o,0,L3,
-purchase row,monitoring-bom.csv,M0-06,"FKM 75A sheet, 1.0 mm","FKM sheet 1.0 mm for the windows' flat gaskets and flat rings (LW, BW, LP)",0,monitoring-bom.csv:M0-06,stock for custom parts
-purchase row,monitoring-bom.csv,M0-07,"1201T37 2-025 AS568-025 AS568-025 FKM 75A McMaster 1201T37, not read","FKM O-ring AS568-025, 75A, for the LP adapter boss's face seal on the lid (the groove's ring, monitoring_parts",0,T4,
-purchase row,monitoring-bom.csv,M0-08,7833K75,"Needle valve for the LW slide purge, brass, 1/8 NPT",0,monitoring-bom.csv:M0-08,
 purchase row,monitoring-bom.csv,M0-09,5779K652,"Push-to-connect elbow, 1/4 in. tube x 1/8 NPT",0,monitoring-bom.csv:M0-09,stock for custom parts
 purchase row,monitoring-bom.csv,M0-10,51495K134,"Push-to-connect tee, 1/4 in. tube (off the argon line)",0,monitoring-bom.csv:M0-10,stock for custom parts
 purchase row,monitoring-bom.csv,M0-11,5648K74,"Polyurethane tube 1/4 in. OD, per ft",0,monitoring-bom.csv:M0-11,stock for custom parts
-purchase row,monitoring-bom.csv,M0-12,SAE-4 part not confirmed,"SAE-4 (7/16-20) x 1/8 in. tube fitting, 316, bored through with an O-ring sliding seal (an Ultra-Torr-type nut",0,G7,stock for custom parts
-purchase row,monitoring-bom.csv,M0-13,custom flat_parts_dxf.py,"LW window clamp ring, 6061 1/4 in. plate, Ø58 with a flat toward the through-beam's fibre head, ID 31, 4 x Ø4.",0,L3,stock for custom parts
-purchase row,monitoring-bom.csv,M0-14,custom flat_parts_dxf.py,"BW window clamp frame, 6061 3/16 in. plate, 72.9 x 61.9 mm as trimmed to the back wall and clear of the inlet ",0,L3,stock for custom parts
-purchase row,monitoring-bom.csv,M0-15,custom hours_monitoring.csv,"Cover-slide holders (LW on the left liner, with the purge channel folded onto it since 2026-12-05; LP), 316 sh",0,L3,
 purchase row,monitoring-bom.csv,M0-17,BTC30,"Beam trap on cube 1's far port, 30 mm cage, 5 W CW (the DMSP1000 passes 0.3-0.6 W of the forward beam)",0,T2,
 purchase row,monitoring-bom.csv,M0-16,M4 x 12 A4 SHCS,"M4 x 12 socket-head screws, A4 stainless, for the clamp ring and frame (7)",0,monitoring-bom.csv:M0-16,
 purchase row,monitoring-bom.csv,M0-C1,AFB1224SH,"Guard exhaust fans, 120 x 120 x 25 mm, 24 V, 3400 rpm (Delta AFB1224SH: 192 m3/h free air, 107 Pa, 46.5 dB(A),",0,monitoring-bom.csv:M0-C1,
@@ -517,7 +507,6 @@ purchase row,monitoring-bom.csv,M2-01,SLS201L/M,Stabilised tungsten-halogen lamp
 purchase row,monitoring-bom.csv,M2-02,CCT10,Compact spectrometer 200-1000 nm (reference price; borrow),0,monitoring-bom.csv:M2-02,alternative (qty 0)
 purchase row,monitoring-bom.csv,M2-03,90-951,"NIR spectrometer 900-1650 nm (reference price; borrow, or ask SCANLAB for the coating curve)",0,monitoring-bom.csv:M2-03,alternative (qty 0)
 purchase row,monitoring-bom.csv,M3-01,58-001,"12 mm C-mount lens, f/1.8-16, 2/3 in. format (to run the Pi HQ at f/2-2.8)",0,M6,
-purchase row,monitoring-bom.csv,M3-02,LC300-WHI,"White LED bar light 300 mm, 24 V, behind the back-wall window (raking light)",0,monitoring-bom.csv:M3-02,stock for custom parts
 purchase row,monitoring-bom.csv,M3-03,BC-M12F4-22-5,M12 4-pin cable 5 m for the light,0,monitoring-bom.csv:M3-03,
 purchase row,monitoring-bom.csv,M3-04,WLS28-2XW285DXQ,"Second (steep) light by the camera: 285 mm industrial LED strip, 12-30 V",0,monitoring-bom.csv:M3-04,
 purchase row,monitoring-bom.csv,M3-06,FESH1000,Second 1070 nm blocker behind the FESH0950 (for video during lasing),0,T2,
@@ -600,7 +589,7 @@ purchase row,monitoring-bom.csv,M8-12,NENIR20A,"Route C: NIR ND filter OD 2, SM1
 purchase row,monitoring-bom.csv,TOTAL-0,,"Step 0, before machining: the ports' parts: new $1,794.92-2,513.24; with used listings $1,794.92; options not ",0,monitoring-bom.csv:TOTAL-0,
 purchase row,monitoring-bom.csv,TOTAL-1,,"Step 1, clock and recorder: new $2,257.30-2,457.30; with used listings $2,001.30; options not counted (M1-09):",0,monitoring-bom.csv:TOTAL-1,
 purchase row,monitoring-bom.csv,TOTAL-2,,"Step 2, spectral check of the scan head: new $0.00-0.00; with used listings $0.00",0,monitoring-bom.csv:TOTAL-2,
-purchase row,monitoring-bom.csv,TOTAL-3,,"Step 3, layer camera tuned: new $1,302.20-1,327.20; with used listings $1,302.20",0,monitoring-bom.csv:TOTAL-3,
+purchase row,monitoring-bom.csv,TOTAL-3,,"Step 3, layer camera tuned: new $939.20-1,264.20; with used listings $939.20",0,monitoring-bom.csv:TOTAL-3,
 purchase row,monitoring-bom.csv,TOTAL-4,,"Step 4, acoustic emission: new $1,788.12-4,328.12; with used listings $1,638.07; options not counted (M4-09): ",0,monitoring-bom.csv:TOTAL-4,
 purchase row,monitoring-bom.csv,TOTAL-5,,"Step 5, two-colour coaxial: new $2,179.12-2,179.12; with used listings $2,179.12",0,monitoring-bom.csv:TOTAL-5,
 purchase row,monitoring-bom.csv,TOTAL-6,,"Step 6, coaxial camera: new $987.05-987.05; with used listings $987.05; options not counted (M6-08): $215.57 n",0,monitoring-bom.csv:TOTAL-6,

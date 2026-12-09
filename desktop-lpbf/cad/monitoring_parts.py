@@ -362,8 +362,10 @@ def _bw(parts, add, h):
     gas = comp([rrect(Lw, Ww, 3.8, y_floor, gk).cut(open_), rrect(Lw, Ww, 3.8, y_out - gk, gk).cut(open_)])
     add("BW window gasket and flat ring (2 x FKM 75A sheet, 1.0 mm squeezed to 0.75)", gas, C["black"], 5, (0, 200, 0), mat="fkm",
         bom="M0-06", tags=_T[0])
-    add(f"BW light window ({Lw:.1f} x {Ww:.1f} x 3 mm UV fused silica, corners chamfered; flat on the back wall)",
-        rrect(Lw, Ww, 2.0, y_floor + gk, 3.0), C["glass"], 5, (0, 220, 0), mat="fused_silica", bom="M0-03", opacity=0.45, tags=_T[0])
+    # corners: 3 mm chamfers, drawn as R3.8 like the gaskets. The seat's corners are R4 (a 1/4 in. end mill), so the R2 drawn until
+    # 2026-12-09 stood 0.6 mm into the wall at each corner, and the 2 mm chamfer the BOM named would touch it (operations.py A2)
+    add(f"BW light window ({Lw:.1f} x {Ww:.1f} x 3 mm UV fused silica, corners chamfered 3 mm to clear the seat's R4; flat on the back wall)",
+        rrect(Lw, Ww, 3.8, y_floor + gk, 3.0), C["glass"], 5, (0, 220, 0), mat="fused_silica", bom="M0-03", opacity=0.45, tags=_T[0])
     fr = rrect(st["L"] + 18.0, st["W"] + 22.0, 6.0, y_out, 4.76).cut(cq.Solid.extrudeLinear(
         FF.stadium_face_y(e1, e2, sl["radius"] + 1.0, y_out - 1.0), V(0, 7.0, 0)))
     for (x, z) in info["clamp_frame"]["holes_xz"]:

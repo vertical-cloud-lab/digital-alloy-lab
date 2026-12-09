@@ -344,7 +344,7 @@ def bw_features(frame, z_shift=0.0):
                   long_axis_deg_from_x=round(math.degrees(math.atan2(u[1], u[0])), 2),
                   round_bore_needed_d=round(2 * float(np.max(np.hypot(*(xz - mid).T))), 1)),
         seat=dict(L=L_seat, W=W_seat, corner_r=seat_r, depth=round(seat_depth, 2), window=f"{L_seat - 0.3:.1f} x {W_seat - 0.3:.1f} x {win_t} mm, "
-                  "corners chamfered 2 mm (rectangular N-BK7 or fused silica)", x_min=round(xmin, 2), z_min=round(zmin, 2),
+                  "corners chamfered 3 mm, clear of the seat's R4 corners (rectangular N-BK7 or fused silica)", x_min=round(xmin, 2), z_min=round(zmin, 2),
                   on_flat_face=bool(xmin >= -FLAT_X + 0.5), clear_of_floor_screws=bool(zmin >= FLOOR_SCREW_TOP + WALL_MIN)),
         clamp_frame=dict(holes_xz=[[round(x, 2), round(z, 2)] for x, z in holes], screws="3 x M4 x 0.7, tapped 8 deep",
                          web_to_trimmed_edge_mm=webs, thread_wall_to_seat_mm=walls,
