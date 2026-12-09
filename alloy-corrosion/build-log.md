@@ -14,14 +14,15 @@ what happened, why, the fix, and which file changed. Put photos in `build-photos
 file, and keep people's faces and any screen showing a login out of them, since this repo is
 public. Or comment on the PR with `@claude`, the result and a photo, and ask for it to be logged.
 
-## Where things stand on 2026-12-07
+## Where things stand on 2026-12-09
 
 **Nothing has been assembled or tested yet.** The H2D plate has printed, and most of it came out
 well. The electrode caps, carriers, coupon tray and all seven lids went back on with a 0.2 mm nozzle
 and supports on 2026-12-03. **The printer has trouble with the carrier's legs, so P02 is redrawn as v2**
-(2026-12-07, log below): print it from [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/). **6 of the 22 ordered lines have
-arrived** (below). The stir modules are byu-vcl#348's under-deck ones since 2026-12-01
-([`stirrers/README.md`](stirrers/README.md)).
+(2026-12-07, log below): print it from [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/). **13 of the 22 ordered lines have
+arrived, and the tubes (B36) too** (below). **The reference (B19) is the bent one**, so the caps printed
+so far don't take it; measure its legs before printing its cap (log, 2026-12-09). The stir modules are
+byu-vcl#348's under-deck ones since 2026-12-01 ([`stirrers/README.md`](stirrers/README.md)).
 
 ### Orders
 
@@ -30,7 +31,9 @@ Ben's order list (`Items to Order.txt`, posted on
 has 21 lines, in ME orders 13669 (2026-11-09) and 13688 (2026-11-11, the magnets, approved by
 Sterling that day). ME order 13760 (2026-11-20) added the reference electrode. Ben, please correct
 this table if the ME orders differ from the list. **Arrived** is from Ben's photos of
-[2026-12-03](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394378040),
+[2026-12-03](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7394378040) and
+2026-12-09 ([1](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7566653037),
+[2](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7566728711)),
 copied to [`build-photos/`](build-photos/); tick a row when its parcel comes.
 
 | ME order | Line | BOM | Item | Vendor | Qty | Arrived |
@@ -45,25 +48,39 @@ copied to [`build-photos/`](build-photos/); tick a row when its parcel comes.
 | 13669 | 8 | B11 | Copper foil tape 3M 1181, 1/4 in | Digi-Key | 1 | ✅ by 2026-12-03, 54 ft (18 yd) |
 | 13669 | 9 | B26 | Resistor, 10 kΩ, 0.1 % (MFP-25BRD52-10K) | Digi-Key | 1 | ✅ by 2026-12-03 |
 | 13669 | 10 | B26 | Film capacitor, 1 µF (ECQ-E1105KF) | Digi-Key | 1 | ✅ by 2026-12-03 |
-| 13669 | 11 | B07 | Pogo pins P75-B1, 10-pack | Adafruit | 2 | |
-| 13669 | 12 | B15 | Wire-wrap wire, 30 AWG, 200 m | Adafruit | 1 | |
-| 13669 | 13 | B16 | Silicone wire, 26 AWG, 25 ft | Adafruit | 1 | |
+| 13669 | 11 | B07 | Pogo pins P75-B1, 10-pack | Adafruit | 2 | ✅ by 2026-12-09, two bags of Adafruit 2430, "Needle Head" |
+| 13669 | 12 | B15 | Wire-wrap wire, 30 AWG, 200 m | Adafruit | 1 | ✅ by 2026-12-09, Adafruit 1446, blue |
+| 13669 | 13 | B16 | Silicone wire, 26 AWG, 25 ft | Adafruit | 1 | ✅ by 2026-12-09, Adafruit 2517 |
 | 13669 | 14 | B17 | Shielded cable, Belden 9534 | ShowMeCables | 3 ft | ✅ by 2026-12-03, 3 ft, cut 2026-11-25 |
 | 13669 | 15 | B22 | Graphite rod, 10 × 100 mm | ChemicalStore | 2 | |
-| 13669 | 16 | B10 | O1 drill rod, 3 mm × 3 ft | McMaster-Carr | 1 | |
-| 13669 | 17 | B14 | M3 × 8 socket head screws, 18-8 | McMaster-Carr | 1 pack | |
-| 13669 | 18 | B46 | PTFE rod, 3/4 in | McMaster-Carr | 1 | |
-| 13669 | 19 | B12 | Brass rod, 1/16 in × 12 in, 3-pack | Ace Hardware | 1 | |
+| 13669 | 16 | B10 | O1 drill rod, 3 mm × 3 ft | McMaster-Carr | 1 | not in the photos, though the screws and the PTFE rod from the same vendor came. Ben, was it in the box? |
+| 13669 | 17 | B14 | M3 × 8 socket head screws, 18-8 | McMaster-Carr | 1 pack | ✅ by 2026-12-09, 100, labelled M3X8 912-A2 (DIN 912 socket head, A2 is 18-8) |
+| 13669 | 18 | B46 | PTFE rod, 3/4 in | McMaster-Carr | 1 | ✅ by 2026-12-09, 8546K15, 3/4 in × 1 ft |
+| 13669 | 19 | B12 | Brass rod, 1/16 in × 12 in, 3-pack | Ace Hardware | 1 | ✅ by 2026-12-09, K&S 8162, 3 rods |
 | 13669 | 20 | B40 | CHEMets sulfide kit K-9510 | AquaPhoenix Scientific | 1 | AquaPhoenix's shipping is high (Ben, 2026-12-05): the kit ships as hazmat. Selectum's K-9510 is the same kit, $108.93 with free shipping, if Selectum will ship it (log, 2026-12-05) |
 | 13688 | 21 | B08 | Magnets, 4 × 2 mm N52, 250 | totalElement | 1 | not in the photos. Here too if the H2D print's 20 magnets came from it: Ben, please confirm |
-| 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | shipped (Ben, 2026-12-03) |
+| 13760 | | B19 | Leak-free Ag/AgCl reference, custom, $235 plus $15 shipping (quoted 2026-11-19) | Innovative Instruments | 1 | ✅ by 2026-12-09. **The bent one:** labelled LF-2-22-BENT, 2 mm OD, 22 mm barrel. Measure its legs before printing its cap (below) |
+| ? | | B36 | 0.5 mL Safe-Lock tubes, colorless, 500 | ? | 1 | ✅ by 2026-12-09, Eppendorf 022363611 ("natural"), lot P227810L, use by 2034-06-28. It was under "Not ordered yet" here: Ben, which order was it on? |
 
-**B19, which form?** The order is for the custom electrode: either the straight 15.5 mm barrel
-with a bare silver wire, which the BOM and build guide describe and the caps on the H2D plate
-take, or the custom bent LF-2-Bent90, which needs
-[`electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl) instead
-([`copper/cad/README.md`](copper/cad/README.md)). Ben, which one is coming? It decides which cap
-to reprint.
+**B19 is the bent one.** Its bag is labelled *LF-2-22-BENT, 2 mm OD, 22 mm Barrel*
+([photo](build-photos/2026-12-09-b19-reference.jpg)), and the electrode in it is bent 90° with a bare
+silver wire, no strain relief or pin. Every cap printed so far is `electrode_cap.stl`, for the straight
+15.5 mm barrel, so none of them takes it. It needs
+[`electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl)
+([`copper/cad/README.md`](copper/cad/README.md#a-bent-reference-the-vendors-lf-2-bent90-checked-2026-11-11)),
+and that cap only works if the legs are as asked for:
+- **the tip leg,** the one under the red cap, from the tip to the top of the other leg: **17.0 ± 0.5 mm.**
+  The other leg seats on the slot's floor, so this length sets the tip 2.5–3.5 mm above the metal;
+- **the other leg,** from the outside of the tip leg to where the silver wire leaves it: **6 mm**, and
+  7 mm at most, the slot's length.
+
+**Measure both before printing the cap** (a new row under [After the print](#after-the-print-build-guidemd-1)).
+In Ben's second photo, scaled by the PTFE rod's 19.05 mm, the leg the wire leaves from looks about 17 mm
+long, and only about 5 mm of the tip leg shows below the red cap. A 22 mm barrel fits 17 and 6 mm legs
+either way round, so the legs may have been made the other way round. If the tip leg is only about 6 mm, the tip
+would sit about 14 mm above the metal, well above the liquid's 5.2 mm, and the long leg would stick out
+past the cap's 28 mm flange. Then ask Innovative Instruments before printing anything. This is read from
+a photo through a bag, so only calipers can settle it.
 
 **O-rings:** B01–B04 stay with The O-Ring Store's 100-packs. Filters4You's quote for its 10-packs
 came to $157 on 2026-11-13, not the $23.96 its pages list.
@@ -76,7 +93,6 @@ came to $157 on 2026-11-13, not the $23.96 its pages list.
 | B43, B44 | C71500 and C70600 bars | Ben's question: does the lab already have Cu–Ni stock? |
 | B41 | Trace-metal nitric acid, 500 mL | **From BYU Chem Stores**, $119.66 (Ben, 2026-11-16), against $193 shipped as hazmat |
 | B39 | Sodium sulfide nonahydrate | **Sigma's 100 g, $78.10.** Chem Stores' 500 g is $102.82, and 100 g is plenty. Not needed until the sulfide nights: the first experiment is in plain seawater |
-| B36 | 0.5 mL Safe-Lock tubes | **Fisher's 500, Eppendorf Quality, colorless (05-402-18), $147.84** (Ben, 2026-11-16). The PCR clean ($193) and Forensic DNA Grade ($188) bags certify DNA, not metals (log, below). Chem Stores' 100 ($43.86) last about 11 nights at 9 a night, and the R1–R3 calibration alone takes about 12. If a tube isn't Eppendorf's, try it in the tube fit strip |
 | B38 | Substitute ocean water | **Government Scientific (Ricca 8363-1, 4 L, $135) needs an approved account,** which the ME office is setting up, and quotes 2–3 weeks. Thomas Scientific sells the same bottle at $182 with an instant account, and Zoro lists it at $102.99 (log, 2026-12-05). Sterling to choose. Not quoted by Chem Stores |
 | B30 | 1 µm diamond suspension ($35), PACE | Copper's 1 µm step, on the lab's Mark V cloths. **Still needed** (log, 2026-11-17): the lab's 1 µm alumina leaves Al, and its 0.1 µm diamond is too fine to follow the SiC papers. The lab's 0.1 µm diamond is copper's last step now, so the colloidal silica (B32, $29) and the 0.1 µm film (B29, $265) are no longer needed |
 | B34 | Filament | **In use:** the H2D's white Bambu PETG Basic, AMS slot A3 (2026-12-01). The plate takes **372 g** |
@@ -99,6 +115,7 @@ and [the liquids](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/2
 | --- | --- | --- |
 | Every part the lab doesn't have, 42 pieces with 14 clip-in deck keys, **in Bambu PETG Basic**, 15.2 h, 372 g, left nozzle, 70 °C textured PEI, pauses at 4.9 h (14 magnets) and 12.7 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | **sent 2026-12-01 04:32 UTC, printing** ([`bom/h2d/print-2026-12-01/`](bom/h2d/print-2026-12-01/README.md)) |
 | P02 v2, the electrode carrier: four, left nozzle, no supports. 0.4 mm nozzle: 25 min; 0.2 mm nozzle: 37 min (log, 2026-12-07) | [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/) | **to print**: the printer has trouble with v1's legs |
+| P01 for the bent reference (B19): the cap with a slot for its leg, two | [`copper/cad/electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl) | **to print once B19's legs are measured** (log, 2026-12-09). Not on an H2D plate yet; the caps printed so far are for the straight barrel |
 | Tip rack 2, if the deck's second rack isn't a copy of rack 1 | [`bom/cad/tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step) | not needed yet |
 
 The H2D plate was re-sliced for the left nozzle on 2026-11-17, with the clip-in deck keys on
@@ -128,6 +145,7 @@ Fill in the **Measured** column and log the entry. Each one replaces an estimate
 | The tray and the cup block with all four keys clipped in | the back pair (deck y 270) drops into its slots at the same time as the front pair: the slot pitch is 45 mm, and the pockets are 45.00 mm apart in the model | |
 | A lid's magnets after the print, on a steel disc, against a loose magnet from the bag | about the same pull. The PETG bed is 70 °C and the lids' magnets sit 3.6–5.6 mm above it for 10 h; N52 is the most heat-sensitive grade | |
 | A CPG-37 pin (B06) off its tape: does the black sleeve come off? Then its free height above the flange | the bare pin: Ø2.00 flange, 2.20 mm free (datasheet). The cap's Ø2.1 counterbore is for the bare pin, not the Ø2.30 housing the datasheet lists | |
+| B19, the bent reference: the tip leg (under the red cap), tip to the top of the other leg; the other leg, outside of the tip leg to where the wire leaves; the wire's diameter | 17.0 ± 0.5 mm; 6 mm (7 at most, the slot's length); 0.5 mm drawn. If the tip leg is the short one, stop and ask the vendor (log, 2026-12-09) | |
 | Carrier into the cap | presses in and stays | |
 | P02 v2: its legs, and a coil wound on the 5.0 mm mandrel slid up between them | all three legs whole and straight to their tips; the coil slides in (Ø5.6 between the legs, coil OD about 5.5), sits level on all three 45° seats when pushed up, and stays there with its lead taut | |
 | Tube fit strip | the 8.2 mm hole holds a real 0.5 mL tube by its rim | |
@@ -196,6 +214,39 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-09: more parts arrived, and the reference is the bent one
+
+From Ben's photos ([1](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7566653037),
+[2](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7566728711)), copied to
+[`build-photos/`](build-photos/). **7 more ordered lines are here, so 13 of the 22 have arrived,** and so have
+the tubes (B36), which this log had as not ordered yet. They're ticked in [Orders](#orders).
+
+| Photo | What it shows |
+| --- | --- |
+| [`2026-12-09-arrivals.jpg`](build-photos/2026-12-09-arrivals.jpg) | **B07:** two bags of Adafruit 2430, pogo pins "Needle Head", 10 each. **B15:** Adafruit 1446, wire-wrap wire, 30 AWG, 200 m, blue. **B16:** Adafruit 2517, silicone-covered stranded wire. **B14:** 100 × M3X8 912-A2, a DIN 912 socket head screw in A2 (18-8) stainless. **B12:** K&S 8162, three 1/16 in brass rods. **B36:** Eppendorf 022363611, 500 Safe-Lock tubes, 0.5 mL, "natural" (colorless), lot P227810L, use by 2034-06-28. **B19**, below |
+| [`2026-12-09-b19-reference.jpg`](build-photos/2026-12-09-b19-reference.jpg) | **B19:** Innovative Instruments, *LF-2-22-BENT, 2 mm OD, 22 mm Barrel, Leak-Free Reference Electrode*. Bent 90°, a red cap over the tip, a bare silver wire |
+| Ben's second photo, [on the PR](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7566728711) | **B46:** McMaster-Carr 8546K15, PTFE rod, 3/4 in × 1 ft, 1 ordered, 1 shipped |
+
+Every part number matches the BOM. B19 is the bent form, where the BOM describes the straight 15.5 mm
+barrel. What to act on:
+- **The reference is the bent one, so it needs the bent cap.** All four caps printed so far, two on the
+  H2D plate and two in the reprint, are for the straight barrel. Before printing
+  [`electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl), measure the legs: the tip leg must be
+  17.0 ± 0.5 mm to the top of the other leg, and the other leg 6 mm, 7 at most
+  ([Orders](#orders), "B19 is the bent one"). The photos suggest the leg the wire leaves from may be the
+  17 mm one. If so, ask the vendor first.
+- **Don't pull on the reference's wire.** Its unpacking card says to hold the electrode's body and slide the
+  red cap off.
+- **The tubes are the colorless ones** ("natural"), not a colored grade, as the BOM asks. Two of them go
+  to ICP-MS as tube blanks on the first night ([On the deck](#on-the-deck-build-guidemd-45)).
+- **B10, the drill rod, didn't show up** with McMaster's other two lines. The PTFE rod is line 3 on
+  McMaster's order, so the drill rod is probably line 1. A 3 ft rod may come in a long box of its own.
+
+**Still to come** (9 ordered lines): the O-rings (B01–B04), the Ossila reference (B20), the graphite rods
+(B22), the drill rod (B10), the sulfide kit (B40, if AquaPhoenix's line was placed), and the magnets (B08)
+unless the print's came from that bag. **Not ordered yet:** the alloy bars (B43–B45), the seawater (B38),
+the nitric acid (B41), the sodium sulfide (B39) and the 1 µm diamond (B30).
 
 ### 2026-12-07: P02's legs are too thin to print well, so the carrier is redrawn (v2); SLA isn't needed
 
