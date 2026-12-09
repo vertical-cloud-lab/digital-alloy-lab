@@ -2,7 +2,7 @@ sheet,balloon,drawing,bom,vendor_pn,part
 A1,1,DLP-001,M4,,"Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)"
 A1,6,DLP-006,M4,,"Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped Ø5 bore under the right shaft)"
 A1,7+,DLP-007 DLP-008,M4,,"Overflow bin cam shafts (2 x 17-4 PH H1025, Ø5: the left one 193 long, the right one 232; the dropped bin slides out over them)"
-A1,12,DLP-012,M4,,"Overflow bin crank grip, right (acetal, Ø8 x 14, turns on the crank's pin; kept by a push-on ring)"
+A1,12,DLP-012,M4,,"Overflow bin crank grip, left (acetal, Ø8 x 14, turns on the crank's pin; kept by a push-on ring)"
 A1,13,DLP-013,M4,,"Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)"
 A1,16+,DLP-016 DLP-017,G1,,"Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)"
 A1,18,DLP-018,G1,,"Door balance housing, right (6061; the spring's fixed end in it, flanged onto the chamber's right side face with 2 x M5)"
@@ -14,44 +14,45 @@ A1,31,DLP-031,G1,PLATE_CHAMBER,"Chamber floor plate (6061-T6, 20 mm, bolted unde
 A1,32,DLP-032,G1,PLATE_CHAMBER,"Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)"
 A1,33,DLP-033,G1,PLATE_CHAMBER,"Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)"
 A1,34,DLP-034,A2,,"Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)"
-A1,41,DLP-041,B1,,"Build module M50: spigot, flange, honed 316L cylinder (Ø50.8 bore, 3 mm wall) and bottom collar, one TIG-welded body"
-A1,50,DLP-050,B1,,"Module M50 bottom flange: gland plate (316L, bolted to the welded collar; two FKM 2-114 rod glands)"
-A1,51,DLP-051,B1,,"Module M50 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)"
-A1,60+,DLP-060 DLP-061,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
-A1,62,DLP-062,B3,,"Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
-A1,63,DLP-063,E1,,"PB1 stand (2 x 30 x 15 mm 6061 rails, bolted to the tray)"
-A1,67,DLP-067,F4,,"Base plate, gas module (MIC-6, 15 mm)"
-A1,68,DLP-068,F4,,"Base plate, process module (MIC-6, 15 mm)"
-A1,69+,DLP-069 DLP-070 DLP-071,F5,,"Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg)"
-A1,72,DLP-072,F5,,"Galvo riser plate (6061, 5 mm, Ø56 bore: clears the f-theta's Ø53 nose over the shim range and the scanned beam)"
-A1,73,DLP-073,F5,,"Optics bridge (6061, 25 mm)"
-A1,74,DLP-074,F5,,"Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)"
-A1,75,DLP-075,F5,,"f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)"
-A1,76+,DLP-076 DLP-077,G1,,"Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)"
-A1,78+,DLP-078 DLP-079,G1,,Door handle
-A1,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
-A1,82,DLP-082,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
-A1,95,DLP-095,H1,,"Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
-A1,99,DLP-099,L7,,"Window flange (6061, two FKM O-ring grooves)"
-A1,100,DLP-100,L7,,Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)
-A1,102,DLP-102,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
-A1,105,DLP-105,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
-A1,106,DLP-106,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
-A1,107+,DLP-107 DLP-108 DLP-109,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A1,113,DLP-113,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
-A1,120,DLP-120,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
-A1,127,DLP-127,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
-A1,132,DLP-132,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
-A1,134,DLP-134,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
-A1,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A1,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A1,145,DLP-145,R1,HOPPER,"Reservoir M (97 cm3, 304 SS wedge hopper, 70 mm outlet for the M50 module; same 30 x 112 mm dock plate for every size)"
-A1,146,DLP-146,R1,,Reservoir M lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
-A1,147,DLP-147,R1,,"Reservoir M pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)"
-A1,151+,DLP-151 DLP-152,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
-A1,153,DLP-153,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
-A1,154,DLP-154,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
-A1,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A1,42,DLP-042,B1,,"Build module M50: spigot, flange, honed 316L cylinder (Ø50.8 bore, 3 mm wall) and bottom collar, one TIG-welded body"
+A1,55,DLP-055,B1,,"Module M50 bottom flange: gland plate (316L, bolted to the welded collar; two FKM 2-114 rod glands)"
+A1,56,DLP-056,B1,,"Module M50 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)"
+A1,68+,DLP-068 DLP-069,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
+A1,70,DLP-070,B3,,"Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
+A1,72,DLP-072,E1,,"PB1 stand (2 x 30 x 15 mm 6061 rails, bolted to the tray)"
+A1,76,DLP-076,F4,,"Base plate, gas module (MIC-6, 15 mm)"
+A1,77,DLP-077,F4,,"Base plate, process module (MIC-6, 15 mm)"
+A1,78+,DLP-078 DLP-079 DLP-080,F5,,"Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg)"
+A1,81,DLP-081,F5,,"Galvo riser plate (6061, 5 mm, Ø56 bore: clears the f-theta's Ø53 nose over the shim range and the scanned beam)"
+A1,82,DLP-082,F5,,"Optics bridge (6061, 25 mm)"
+A1,83,DLP-083,F5,,"Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)"
+A1,84,DLP-084,F5,,"f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)"
+A1,85+,DLP-085 DLP-086,G1,,"Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)"
+A1,87+,DLP-087 DLP-088,G1,,Door handle
+A1,89,DLP-089,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
+A1,91,DLP-091,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
+A1,109,DLP-109,H1,,"Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
+A1,114,DLP-114,L7,,"Window flange (6061, Ø107 with six screw lugs, Ø85 bore, two FKM O-ring grooves)"
+A1,115,DLP-115,L7,,Window retaining ring (Ø80 opening; spigot bottoms metal-to-metal: squeeze set by geometry)
+A1,117,DLP-117,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
+A1,120,DLP-120,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
+A1,121,DLP-121,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
+A1,122+,DLP-122 DLP-123 DLP-124,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A1,125+,DLP-125 DLP-126 DLP-127,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A1,128,DLP-128,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
+A1,135,DLP-135,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
+A1,142,DLP-142,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
+A1,147,DLP-147,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
+A1,149,DLP-149,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
+A1,152+,DLP-152 DLP-153 DLP-154,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A1,155+,DLP-155 DLP-156 DLP-157,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A1,160,DLP-160,R1,HOPPER,"Reservoir M (97 cm3, 304 SS wedge hopper, 70 mm outlet for the M50 module; same 30 x 112 mm dock plate for every size)"
+A1,161,DLP-161,R1,,Reservoir M lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
+A1,162,DLP-162,R1,,"Reservoir M pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)"
+A1,166+,DLP-166 DLP-167,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
+A1,168,DLP-168,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
+A1,169,DLP-169,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
+A1,172,DLP-172,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
 A1,B1,,C3,,"DIN-rail drawer: 24 V supply, safety relay, ClearCore, Pi 5 (4U: the safety controller stands 129 mm off its rail)"
 A1,B2,,E1,,"Power box PB1: main disconnect Q0, branch breakers Q1-Q4, KM0-KM2, K1/K2, SSR and the DC supplies (16 x 12 x 6 in steel NEMA 12 wall-mount enclosure, McMaster 7812K class (envelope from the nominal size))"
 A1,B3,,S9,,"19 in. rack frame (12U, 580 mm tall)"
@@ -61,34 +62,33 @@ A1,B6,,G4,BLOWER,"Sealed side-channel blower (gas-tight, 240 L/min at 2.5-4 kPa:
 A1,B7,,G2,PUMP,"Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)"
 A1,B8,,C1,,Scan + laser controller PC (2U)
 A1,B9,,C6,,"UPS (Eaton 5PX1500RTG2, 2U)"
-A1,B10,,E1,,"PB1 filter fan Fandis FF12D24UN (27 CFM, 24 V DC) and exhaust grille on the door"
-A1,B11,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
-A1,B12,,G6,,Trace O2 analyzer + dew-point transmitter (panel box)
-A1,B13,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
+A1,B10,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
+A1,B11,,E1,,"PB1 filter fan Fandis FF12D24UN (27 CFM, 24 V DC) and exhaust grille on the door"
+A1,B12,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
+A1,B13,,G6,,Trace O2 analyzer + dew-point transmitter (panel box)
 A1,B14,,G5,FILTER,Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)
 A1,B15,,M4-02,,"AE preamplifier (MISTRAS 2/4/6 class, 40 dB; envelope 110 x 60 x 30) on the process base plate"
 A1,B16,,E1,,"PB1 disconnect handle Q0 (Socomec 147E1111, red/yellow, padlockable in OFF; 22013003 UL 98 switch inside)"
-A1,B17,,G1,1807A61,"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)"
-A1,B18,,C6,,"PB2 process-module box: Raspberry Pi 5, PN532 NFC, NAU7802 load-cell ADC, DDR-30G-5, E3NX amplifier, M12 junction (Hammond 1554JGY polycarbonate box, IP66, 160 x 90 x 60.5 mm)"
-A1,B19,,M0-C1,,"Guard exhaust fans (2 x 120 mm 24 V axial fan (envelope 120 x 120 x 25)) with finger guards, blowing out of the back of the guard"
-A1,B20,,L3,,"Collimator (IPG affixed, 2.5 mm beam: 96 µm at f = 160; housing drawn as the 5 mm unit, 128 mm + 78 mm strain relief) on V-mount"
+A1,B17,,L3,,"Collimator (IPG affixed, 2.5 mm beam: 96 µm at f = 160; housing drawn as the 5 mm unit, 128 mm + 78 mm strain relief) on V-mount"
+A1,B18,,G1,1807A61,"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)"
+A1,B19,,T2,,"Photodiode A (Thorlabs PDA36A2, the existing T2 unit) on the cage, a post under the arm"
+A1,B20,,M5-05,,"Photodiode B (Thorlabs PDA36A2) on the cage, a post under the arm"
 A1,B21,,M0-B7,,"Guard bulkhead mating plugs and cables inside the guard (straight BNC, RJ45 and M12 plugs; the cables run straight forward at z 318 over the collimator: envelopes)"
-A1,B22,,RA2,,"Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)"
-A1,B23,,L4,,Safety shutter + beam dump
-A1,B24,,M6-02,,Coaxial camera (monochrome IMX296 board on an adapter plate; envelope 38 x 38 x 22)
-A1,B25,,T2,,"Photodiode A (Thorlabs PDA36A2, the existing T2 unit) on the cage, a post under the arm"
-A1,B26,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
-A1,B27,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
-A1,B28,,M0-17,,"Beam trap on cube 1's far port (Thorlabs BTC30 class, >= 5 W; envelope 41.9 x 30 x 41.9) on a post"
-A1,B29,,S2,,"Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)"
-A1,B30,,M0-B7,,"Guard bulkhead mating plugs and cables outside the guard (straight BNC, RJ45 and M12 plugs, then a 40 mm bend toward the rack; the KEL's three leads with a 25 mm bend: envelopes, cables of M1-03, MN-10 and MN-02)"
-A1,B31,,M6-03,,"Coaxial camera arm (SM1 tubes: FESH1000, AC254-075-B tube lens; CP33/M-class cage plate)"
-A1,B32,,M5-09,,"Cage rods (Thorlabs ER-series Ø6, 30 mm cage)"
-A1,B33,,RA3,,"Draw-latch actuators: 2 x Ø20 compact air cylinders (SMC CJ2/CQ2 class, 157 N at 0.5 MPa) that throw the latch levers"
-A1,B34,,M7-C4,,"LP camera's Pi: Raspberry Pi 5 in a fanless aluminium heat-sink case (envelope 94 x 62 x 33) on the optics bridge, on four 0.5 mm pads; CSI ribbon to the LP camera"
-A1,B35,,M6-05,,"Coaxial cube 2 (Thorlabs C4W + B4C/M + FFM1; DMSP950: 955-990 nm to the camera arm, < 930 nm on) on a post"
-A1,B36,,G7,,"Pirani transmitter Vacuum Research 902377 on the vacuum line (NW-16, 0-10 V; envelope Ø35 x 76 mm + connector, assumed)"
-A1,B37,,T2,,"Fold mirror (Thorlabs NB1-K14, Ø1 in. Nd:YAG laser-line mirror, 45 deg) in a 30 mm cage cube"
+A1,B22,,C6,,"PB2 process-module box: Raspberry Pi 5, PN532 NFC, NAU7802 load-cell ADC, DDR-30G-5, E3NX amplifier, M12 junction (Hammond 1554JGY polycarbonate box, IP66, 160 x 90 x 60.5 mm)"
+A1,B23,,M0-C1,,"Guard exhaust fans (2 x 120 mm 24 V axial fan (envelope 120 x 120 x 25)) with finger guards, blowing out of the back of the guard"
+A1,B24,,M0-B7,,"Guard bulkhead mating plugs and cables outside the guard (straight BNC, RJ45 and M12 plugs, then a 40 mm bend toward the rack; the KEL's three leads with a 25 mm bend: envelopes, cables of M1-03, MN-10 and MN-02)"
+A1,B25,,M5-09,,"Cage rods (Thorlabs ER-series Ø6, 30 mm cage)"
+A1,B26,,RA2,,"Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)"
+A1,B27,,L4,,Safety shutter + beam dump
+A1,B28,,M6-02,,Coaxial camera (monochrome IMX296 board on an adapter plate; envelope 38 x 38 x 22)
+A1,B29,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
+A1,B30,,G7,8077K237,Argon solenoid manifold (purge / make-up / vent)
+A1,B31,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
+A1,B32,,S2,,"Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)"
+A1,B33,,M0-17,,"Beam trap on cube 1's far port (Thorlabs BTC30 class, >= 5 W; envelope 41.9 x 30 x 41.9) on a post"
+A1,B34,,M5-08,,"Coaxial cube 3 (Thorlabs C4W + B4C/M + FFM1; DMLP805: < 790 nm to photodiode A, > 825 nm to photodiode B) on a post"
+A1,B35,,M0-B2,,"Guard bulkhead isolated BNC feedthroughs (3 x Neutrik NBB75DFIB, black D-shape, isolated from the plate: MN-13, MN-14, MN-17; D-size flange 26 x 31 and Ø24 cut-out per Neutrik's D-series, 3 mm flange and a Ø23.5 then Ø15 body 32 mm behind the plate: envelope)"
+A1,B36,,M6-03,,"Coaxial camera arm (SM1 tubes: FESH1000, AC254-075-B tube lens; CP33/M-class cage plate)"
 A2,7+,DLP-007 DLP-008,M4,,"Overflow bin cam shafts (2 x 17-4 PH H1025, Ø5: the left one 193 long, the right one 232; the dropped bin slides out over them)"
 A2,13,DLP-013,M4,,"Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)"
 A2,14,DLP-014,A1,,"Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)"
@@ -105,64 +105,67 @@ A2,30,DLP-030,G1,PLATE_CHAMBER,"Process chamber body (6061-T6 through-frame from
 A2,31,DLP-031,G1,PLATE_CHAMBER,"Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)"
 A2,33,DLP-033,G1,PLATE_CHAMBER,"Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)"
 A2,34,DLP-034,A2,,"Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)"
+A2,35,DLP-035,A2,,"Lift-out wall liner, back lower left (starts at x -90.8, clear of the BW opening; 0.5 mm 316L, behind the ball screw, spring clips)"
 A2,36,DLP-036,A2,,"Lift-out wall liner, back lower right (0.5 mm 316L, behind the ball screw, spring clips)"
 A2,37,DLP-037,A2,,"Lift-out wall liner, back upper right (0.5 mm 316L, behind the ball screw, spring clips)"
 A2,38,DLP-038,A2,,"Lift-out wall liner, left (0.5 mm 316L, screw hole slotted to the back edge, spring clips)"
-A2,41,DLP-041,B1,,"Build module M50: spigot, flange, honed 316L cylinder (Ø50.8 bore, 3 mm wall) and bottom collar, one TIG-welded body"
-A2,44,DLP-044,B1,,"Build plate M50 (Ø50.5 x 10, 6061-T6; bayonet spigot, gripper groove)"
-A2,51,DLP-051,B1,,"Module M50 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)"
-A2,60+,DLP-060 DLP-061,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
-A2,62,DLP-062,B3,,"Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
-A2,64,DLP-064,E3,,"Recoater sensor clamps (6061, split clamp on each post)"
-A2,68,DLP-068,F4,,"Base plate, process module (MIC-6, 15 mm)"
-A2,76+,DLP-076 DLP-077,G1,,"Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)"
-A2,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
-A2,82,DLP-082,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
-A2,83,DLP-083,G4,,"Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)"
-A2,84,DLP-084,G7,,"Vacuum port adapter plate (304, 8 mm, FKM face O-ring)"
-A2,104,DLP-104,M0-15,,"LW cover-slide clip (0.5 mm 316, folded sheet on the left liner; Ø27 opening)"
-A2,107+,DLP-107 DLP-108 DLP-109,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A2,110+,DLP-110 DLP-111 DLP-112,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A2,113,DLP-113,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
-A2,114,DLP-114,M1,,Recoater carriage block (6061)
-A2,116,DLP-116,M1,,"Recoater floating bearing housing (blind cap, FKM face O-ring)"
-A2,117,DLP-117,M1,,Recoater motor bracket
-A2,118,DLP-118,M1,,Recoater motor standoff
-A2,122,DLP-122,M7-05d,,"BW LED bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)"
-A2,124,DLP-124,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
-A2,125,DLP-125,M4,,Dose chute (316L)
-A2,134,DLP-134,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
-A2,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A2,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A2,151+,DLP-151 DLP-152,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
-A2,153,DLP-153,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
-A2,155,DLP-155,RA5,,"Blade-cartridge grip fin (6061, 4 mm, on the holder's front end)"
-A2,156,DLP-156,RA6,,"Liner pull tab, left (316L, 2 mm hanger: a web from the left side liner in to a grip plate 44 mm off it, inside the door opening's width; spot-welded)"
-A2,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
-A2,B13,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
+A2,42,DLP-042,B1,,"Build module M50: spigot, flange, honed 316L cylinder (Ø50.8 bore, 3 mm wall) and bottom collar, one TIG-welded body"
+A2,47,DLP-047,B1,,"Build plate M50 (Ø50.5 x 10, 6061-T6; bayonet spigot, gripper groove)"
+A2,56,DLP-056,B1,,"Module M50 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)"
+A2,64,DLP-064,B1,,"Port insert (6061: plug flush with the floor and a 6 mm flange in the rebate; the Ø96 H7 spigot bore of S25, M50, M50C and L75; out for B3)"
+A2,68+,DLP-068 DLP-069,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
+A2,70,DLP-070,B3,,"Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
+A2,73,DLP-073,E3,,"Recoater sensor clamps (6061, split clamp on each post)"
+A2,77,DLP-077,F4,,"Base plate, process module (MIC-6, 15 mm)"
+A2,85+,DLP-085 DLP-086,G1,,"Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)"
+A2,89,DLP-089,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
+A2,91,DLP-091,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
+A2,92,DLP-092,G4,,"Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)"
+A2,93,DLP-093,G7,,"Vacuum port adapter plate (304, 8 mm, FKM face O-ring)"
+A2,109,DLP-109,H1,,"Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
+A2,119,DLP-119,M0-15,,"LW cover-slide clip (0.5 mm 316, folded sheet on the left liner; Ø27 opening)"
+A2,122+,DLP-122 DLP-123 DLP-124,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A2,125+,DLP-125 DLP-126 DLP-127,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A2,128,DLP-128,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
+A2,129,DLP-129,M1,,Recoater carriage block (6061)
+A2,131,DLP-131,M1,,"Recoater floating bearing housing (blind cap, FKM face O-ring)"
+A2,132,DLP-132,M1,,Recoater motor bracket
+A2,133,DLP-133,M1,,Recoater motor standoff
+A2,137,DLP-137,M7-05d,,"BW LED bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)"
+A2,139,DLP-139,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
+A2,140,DLP-140,M4,,Dose chute (316L)
+A2,149,DLP-149,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
+A2,152+,DLP-152 DLP-153 DLP-154,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A2,155+,DLP-155 DLP-156 DLP-157,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A2,166+,DLP-166 DLP-167,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
+A2,168,DLP-168,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
+A2,170,DLP-170,RA5,,"Blade-cartridge grip fin (6061, 4 mm, on the holder's front end)"
+A2,171,DLP-171,RA6,,"Liner pull tab, left (316L, 2 mm hanger: a web from the left side liner in to a grip plate 44 mm off it, inside the door opening's width; spot-welded)"
+A2,172,DLP-172,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A2,B10,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
 A2,B15,,M4-02,,"AE preamplifier (MISTRAS 2/4/6 class, 40 dB; envelope 110 x 60 x 30) on the process base plate"
-A2,B17,,G1,1807A61,"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)"
-A2,B22,,RA2,,"Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)"
-A2,B26,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
-A2,B27,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
-A2,B33,,RA3,,"Draw-latch actuators: 2 x Ø20 compact air cylinders (SMC CJ2/CQ2 class, 157 N at 0.5 MPa) that throw the latch levers"
-A2,B38,,T1,,"Calibration power head on the plate (Gentec-EO UP55M-500W-H12-D0, water-cooled 500 W, aperture z 95; calibration state only)"
+A2,B18,,G1,1807A61,"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)"
+A2,B26,,RA2,,"Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)"
+A2,B29,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
+A2,B31,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
+A2,B37,,T1,,"Calibration power head on the plate (Gentec-EO UP55M-500W-H12-D0, water-cooled 500 W, aperture z 95; calibration state only)"
+A2,B38,,G7,TUBE_SS,Argon line (1/4 in. 316L)
 A2,B39,,M1,6709K33,"Recoater guide rail (15 mm, 260 mm)"
 A2,B40,,M0-C5,,"Guard inlet filter: 30 ppi polyurethane foam pad, 1/4 in. (176 x 320 mm) in a 1.5 mm aluminium frame on the back panel's outside; a duct from the dock can replace it"
-A2,B41,,G7,TUBE_SS,Argon line (1/4 in. 316L)
-A2,B42,,G8,ORING_CORD,"Lid O-ring (FKM 75A, 3.53 mm cord, 25 % squeeze)"
-A2,B43,,M7-01,,"Side high-speed camera (Kron Chronos 2.1-HD, 155 x 96 x 67.3 mm) on the LW sight line"
-A2,B44,,G7,,"Vacuum line Pirani reducer (KF-25 to KF-16, 304 SS)"
+A2,B41,,G8,ORING_CORD,"Lid O-ring (FKM 75A, 3.53 mm cord, 25 % squeeze)"
+A2,B42,,M7-01,,"Side high-speed camera (Kron Chronos 2.1-HD, 155 x 96 x 67.3 mm) on the LW sight line"
+A2,B43,,G7,,"Vacuum line Pirani reducer (KF-25 to KF-16, 304 SS)"
+A2,B44,,RA3,,"Draw-latch actuators: 2 x Ø20 compact air cylinders (SMC CJ2/CQ2 class, 157 N at 0.5 MPa) that throw the latch levers"
 A2,B45,,G7,4518K72,"Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)"
 A2,B46,,M1,6709K12,Recoater carriage (15 mm rail)
 A2,B47,,G8,ORING_CORD,"Door O-ring (FKM 75A 1.78 mm cord, vulcanized splice, in a half-dovetail groove)"
 A2,B48,,M0-08,,"LW purge needle valve (1/8 in. tube, 316, metering; envelope), on the tube's riser: it rides with the tube; argon from the purge manifold on a slack PFA line (route not drawn)"
 A2,B49,,G7,,Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)
 A2,B50,,G1,1151A87,"Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)"
-A2,B51,,M1,Ferrotec SFL-006-NN,Recoater fixed bearing: magnetic-fluid rotary feedthrough Ferrotec SFL-006-NN on the left wall (Ferrotec SFL-006-NN; FKM face O-ring)
-A2,B52,,M1,4566N101,"Recoater ball screw (M12, 10 mm lead)"
+A2,B51,,M1,4566N101,"Recoater ball screw (M12, 10 mm lead)"
+A2,B52,,M1,Ferrotec SFL-006-NN,Recoater fixed bearing: magnetic-fluid rotary feedthrough Ferrotec SFL-006-NN on the left wall (Ferrotec SFL-006-NN; FKM face O-ring)
 A3,1,DLP-001,M4,,"Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)"
-A3,2+,DLP-002 DLP-003 DLP-004 DLP-005,M4,,"Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)"
+A3,2+,DLP-002 DLP-003 DLP-004 DLP-005,M4,,"Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)"
 A3,6,DLP-006,M4,,"Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped Ø5 bore under the right shaft)"
 A3,7+,DLP-007 DLP-008,M4,,"Overflow bin cam shafts (2 x 17-4 PH H1025, Ø5: the left one 193 long, the right one 232; the dropped bin slides out over them)"
 A3,9,DLP-009,M4,,"Overflow bin cam lobes, front (2 x 17-4 PH, Ø10 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)"
@@ -181,107 +184,112 @@ A3,31,DLP-031,G1,PLATE_CHAMBER,"Chamber floor plate (6061-T6, 20 mm, bolted unde
 A3,32,DLP-032,G1,PLATE_CHAMBER,"Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)"
 A3,33,DLP-033,G1,PLATE_CHAMBER,"Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)"
 A3,34,DLP-034,A2,,"Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)"
-A3,41,DLP-041,B1,,"Build module M50: spigot, flange, honed 316L cylinder (Ø50.8 bore, 3 mm wall) and bottom collar, one TIG-welded body"
-A3,46,DLP-046,B1,,"Hollow piston rod M50 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)"
-A3,50,DLP-050,B1,,"Module M50 bottom flange: gland plate (316L, bolted to the welded collar; two FKM 2-114 rod glands)"
-A3,51,DLP-051,B1,,"Module M50 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)"
-A3,58+,DLP-058 DLP-059,B3,,"Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)"
-A3,60+,DLP-060 DLP-061,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
-A3,62,DLP-062,B3,,"Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
-A3,65,DLP-065,E3,,"Z sensor bracket (6061, clamped to the actuator body's -x side)"
-A3,69+,DLP-069 DLP-070 DLP-071,F5,,"Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg)"
-A3,72,DLP-072,F5,,"Galvo riser plate (6061, 5 mm, Ø56 bore: clears the f-theta's Ø53 nose over the shim range and the scanned beam)"
-A3,73,DLP-073,F5,,"Optics bridge (6061, 25 mm)"
-A3,75,DLP-075,F5,,"f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)"
-A3,78+,DLP-078 DLP-079,G1,,Door handle
-A3,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
-A3,82,DLP-082,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
-A3,84,DLP-084,G7,,"Vacuum port adapter plate (304, 8 mm, FKM face O-ring)"
-A3,95,DLP-095,H1,,"Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
-A3,107+,DLP-107 DLP-108 DLP-109,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A3,110+,DLP-110 DLP-111 DLP-112,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A3,113,DLP-113,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
-A3,116,DLP-116,M1,,"Recoater floating bearing housing (blind cap, FKM face O-ring)"
-A3,117,DLP-117,M1,,Recoater motor bracket
-A3,118,DLP-118,M1,,Recoater motor standoff
-A3,119,DLP-119,M3,,Z bracket + fold-back belt housing (2:1)
-A3,120,DLP-120,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
-A3,126,DLP-126,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
-A3,127,DLP-127,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
-A3,132,DLP-132,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
-A3,133,DLP-133,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
-A3,134,DLP-134,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
-A3,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A3,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A3,145,DLP-145,R1,HOPPER,"Reservoir M (97 cm3, 304 SS wedge hopper, 70 mm outlet for the M50 module; same 30 x 112 mm dock plate for every size)"
-A3,151+,DLP-151 DLP-152,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
-A3,153,DLP-153,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
-A3,154,DLP-154,RA4,,"Drawer latch wing head, right (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
-A3,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
-A3,B11,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
-A3,B13,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
+A3,42,DLP-042,B1,,"Build module M50: spigot, flange, honed 316L cylinder (Ø50.8 bore, 3 mm wall) and bottom collar, one TIG-welded body"
+A3,49,DLP-049,B1,,"Hollow piston rod M50 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)"
+A3,55,DLP-055,B1,,"Module M50 bottom flange: gland plate (316L, bolted to the welded collar; two FKM 2-114 rod glands)"
+A3,56,DLP-056,B1,,"Module M50 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)"
+A3,64,DLP-064,B1,,"Port insert (6061: plug flush with the floor and a 6 mm flange in the rebate; the Ø96 H7 spigot bore of S25, M50, M50C and L75; out for B3)"
+A3,66+,DLP-066 DLP-067,B3,,"Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)"
+A3,68+,DLP-068 DLP-069,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
+A3,70,DLP-070,B3,,"Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
+A3,71,DLP-071,B4,,"Zero-point valve bracket (6061 angle, 5 mm, on the back-left leg's inner face)"
+A3,74,DLP-074,E3,,"Z sensor bracket (6061, clamped to the actuator body's -x side)"
+A3,75,DLP-075,E3,,Z sensor flag (2 mm steel tab on the carriage's -x side)
+A3,78+,DLP-078 DLP-079 DLP-080,F5,,"Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg)"
+A3,81,DLP-081,F5,,"Galvo riser plate (6061, 5 mm, Ø56 bore: clears the f-theta's Ø53 nose over the shim range and the scanned beam)"
+A3,82,DLP-082,F5,,"Optics bridge (6061, 25 mm)"
+A3,84,DLP-084,F5,,"f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)"
+A3,87+,DLP-087 DLP-088,G1,,Door handle
+A3,89,DLP-089,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
+A3,91,DLP-091,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
+A3,93,DLP-093,G7,,"Vacuum port adapter plate (304, 8 mm, FKM face O-ring)"
+A3,109,DLP-109,H1,,"Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
+A3,122+,DLP-122 DLP-123 DLP-124,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A3,125+,DLP-125 DLP-126 DLP-127,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A3,128,DLP-128,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
+A3,131,DLP-131,M1,,"Recoater floating bearing housing (blind cap, FKM face O-ring)"
+A3,132,DLP-132,M1,,Recoater motor bracket
+A3,133,DLP-133,M1,,Recoater motor standoff
+A3,134,DLP-134,M3,,Z bracket + fold-back belt housing (2:1)
+A3,135,DLP-135,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
+A3,141,DLP-141,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
+A3,142,DLP-142,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
+A3,147,DLP-147,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
+A3,148,DLP-148,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
+A3,149,DLP-149,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
+A3,152+,DLP-152 DLP-153 DLP-154,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A3,155+,DLP-155 DLP-156 DLP-157,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A3,160,DLP-160,R1,HOPPER,"Reservoir M (97 cm3, 304 SS wedge hopper, 70 mm outlet for the M50 module; same 30 x 112 mm dock plate for every size)"
+A3,166+,DLP-166 DLP-167,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
+A3,168,DLP-168,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
+A3,169,DLP-169,RA4,,"Drawer latch wing head, right (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
+A3,172,DLP-172,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A3,B10,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
+A3,B12,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
 A3,B15,,M4-02,,"AE preamplifier (MISTRAS 2/4/6 class, 40 dB; envelope 110 x 60 x 30) on the process base plate"
-A3,B17,,G1,1807A61,"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)"
-A3,B19,,M0-C1,,"Guard exhaust fans (2 x 120 mm 24 V axial fan (envelope 120 x 120 x 25)) with finger guards, blowing out of the back of the guard"
-A3,B22,,RA2,,"Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)"
-A3,B24,,M6-02,,Coaxial camera (monochrome IMX296 board on an adapter plate; envelope 38 x 38 x 22)
-A3,B26,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
-A3,B27,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
-A3,B28,,M0-17,,"Beam trap on cube 1's far port (Thorlabs BTC30 class, >= 5 W; envelope 41.9 x 30 x 41.9) on a post"
-A3,B29,,S2,,"Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)"
-A3,B36,,G7,,"Pirani transmitter Vacuum Research 902377 on the vacuum line (NW-16, 0-10 V; envelope Ø35 x 76 mm + connector, assumed)"
+A3,B18,,G1,1807A61,"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)"
+A3,B23,,M0-C1,,"Guard exhaust fans (2 x 120 mm 24 V axial fan (envelope 120 x 120 x 25)) with finger guards, blowing out of the back of the guard"
+A3,B26,,RA2,,"Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)"
+A3,B28,,M6-02,,Coaxial camera (monochrome IMX296 board on an adapter plate; envelope 38 x 38 x 22)
+A3,B29,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
+A3,B31,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
+A3,B32,,S2,,"Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)"
+A3,B33,,M0-17,,"Beam trap on cube 1's far port (Thorlabs BTC30 class, >= 5 W; envelope 41.9 x 30 x 41.9) on a post"
+A3,B38,,G7,TUBE_SS,Argon line (1/4 in. 316L)
 A3,B40,,M0-C5,,"Guard inlet filter: 30 ppi polyurethane foam pad, 1/4 in. (176 x 320 mm) in a 1.5 mm aluminium frame on the back panel's outside; a duct from the dock can replace it"
-A3,B41,,G7,TUBE_SS,Argon line (1/4 in. 316L)
-A3,B43,,M7-01,,"Side high-speed camera (Kron Chronos 2.1-HD, 155 x 96 x 67.3 mm) on the LW sight line"
+A3,B42,,M7-01,,"Side high-speed camera (Kron Chronos 2.1-HD, 155 x 96 x 67.3 mm) on the LW sight line"
 A3,B45,,G7,4518K72,"Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)"
 A3,B49,,G7,,Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)
 A3,B50,,G1,1151A87,"Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)"
-A3,B53,,B3,SCHUNK 1460874,"Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: Ø88 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)"
-A3,B54,,E3,TSLOT,"Recoater sensor posts (2 x 20 mm T-slot, McMaster 47065T101 class, on the process base plate)"
-A3,B55,,M3,ACT_Z,"Z actuator body (KR-class U-rail, 2 mm lead, 100 mm stroke class)"
-A3,B56,,M2,,"Z servo (ClearPath-SD, NEMA 23, folded)"
-A3,B57,,F3,5537T983,"Leveling mounts, process module (McMaster 5537T983: Ø25 base, M8 stem threaded up through the plate)"
-A3,B58,,M6,,Layer camera (Pi HQ + C-mount lens)
+A3,B53,,E3,TSLOT,"Recoater sensor posts (2 x 20 mm T-slot, McMaster 47065T101 class, on the process base plate)"
+A3,B54,,M3,ACT_Z,"Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 mm lead, 160 mm stroke, 250 mm rail)"
+A3,B55,,B3,SCHUNK 1460874,"Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: Ø88 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)"
+A3,B56,,F3,5537T983,"Leveling mounts, process module (McMaster 5537T983: Ø25 base, M8 stem threaded up through the plate)"
+A3,B57,,M2,,"Z servo (ClearPath-SD, NEMA 23, folded)"
+A3,B58,,G7,,"Pirani transmitter Vacuum Research 902377 on the vacuum line (NW-16, 0-10 V; envelope Ø35 x 76 mm + connector, assumed)"
 A3,B59,,G1,1151A87,"Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)"
-A3,B60,,B4,,"Zero-point release valve (3/2 NC, 24 V DC, on a single-station sub-base; envelope)"
-A3,B61,,B4,,"Zero-point release-air line (Ø4 tube, valve to a union Y to each module)"
-A3,B62,,G7,KF25_WELD,Outlet plenum port (KF-25)
-A3,B63,,H1,FA11631/FA11632/FA10443,"Rod end M50 feedthroughs, welded in (3 x Solid Sealing FA11631 Chromel + 3 x FA11632 Alumel single-lead type K, Ø6.27 x 38 sleeves; 1 x FA10443 4-pin 16 A Cu, Ø12.62 x 24 sleeve)"
+A3,B60,,M6,,Layer camera (Pi HQ + C-mount lens)
+A3,B61,,M3,,"Z carriage (the KR26's long block, ~65 mm)"
+A3,B62,,B4,,"Zero-point release valve (3/2 NC, 24 V DC, on a single-station sub-base; envelope)"
+A3,B63,,G7,KF25_WELD,Outlet plenum port (KF-25)
+A3,B64,,H1,FA11631/FA11632/FA10443,"Rod end M50 feedthroughs, welded in (3 x Solid Sealing FA11631 Chromel + 3 x FA11632 Alumel single-lead type K, Ø6.27 x 38 sleeves; 1 x FA10443 4-pin 16 A Cu, Ø12.62 x 24 sleeve)"
 A4,1,DLP-001,M4,,"Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)"
-A4,6,DLP-006,M4,,"Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped Ø5 bore under the right shaft)"
 A4,13,DLP-013,M4,,"Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)"
 A4,14,DLP-014,A1,,"Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)"
 A4,18,DLP-018,G1,,"Door balance housing, right (6061; the spring's fixed end in it, flanged onto the chamber's right side face with 2 x M5)"
 A4,30,DLP-030,G1,PLATE_CHAMBER,"Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)"
 A4,31,DLP-031,G1,PLATE_CHAMBER,"Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)"
 A4,32,DLP-032,G1,PLATE_CHAMBER,"Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)"
-A4,60+,DLP-060 DLP-061,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
-A4,64,DLP-064,E3,,"Recoater sensor clamps (6061, split clamp on each post)"
-A4,67,DLP-067,F4,,"Base plate, gas module (MIC-6, 15 mm)"
-A4,68,DLP-068,F4,,"Base plate, process module (MIC-6, 15 mm)"
-A4,69+,DLP-069 DLP-070 DLP-071,F5,,"Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg)"
-A4,73,DLP-073,F5,,"Optics bridge (6061, 25 mm)"
-A4,74,DLP-074,F5,,"Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)"
-A4,76+,DLP-076 DLP-077,G1,,"Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)"
-A4,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
-A4,81,DLP-081,G4,,"Cross-flow inlet plenum + nozzle (316L, bolted flange)"
-A4,83,DLP-083,G4,,"Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)"
-A4,103,DLP-103,M0-14,,"BW window clamp frame (6061, 3/16 in. plate, 3 x M4; trimmed to the wall's flat face and bottom edge)"
-A4,105,DLP-105,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
-A4,106,DLP-106,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
-A4,107+,DLP-107 DLP-108 DLP-109,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A4,110+,DLP-110 DLP-111 DLP-112,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A4,113,DLP-113,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
-A4,117,DLP-117,M1,,Recoater motor bracket
-A4,118,DLP-118,M1,,Recoater motor standoff
-A4,119,DLP-119,M3,,Z bracket + fold-back belt housing (2:1)
-A4,120,DLP-120,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
-A4,122,DLP-122,M7-05d,,"BW LED bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)"
-A4,123,DLP-123,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
-A4,124,DLP-124,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
-A4,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A4,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A4,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A4,68+,DLP-068 DLP-069,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
+A4,71,DLP-071,B4,,"Zero-point valve bracket (6061 angle, 5 mm, on the back-left leg's inner face)"
+A4,73,DLP-073,E3,,"Recoater sensor clamps (6061, split clamp on each post)"
+A4,76,DLP-076,F4,,"Base plate, gas module (MIC-6, 15 mm)"
+A4,77,DLP-077,F4,,"Base plate, process module (MIC-6, 15 mm)"
+A4,78+,DLP-078 DLP-079 DLP-080,F5,,"Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg)"
+A4,82,DLP-082,F5,,"Optics bridge (6061, 25 mm)"
+A4,83,DLP-083,F5,,"Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)"
+A4,85+,DLP-085 DLP-086,G1,,"Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)"
+A4,89,DLP-089,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
+A4,90,DLP-090,G4,,"Cross-flow inlet plenum + nozzle (316L, bolted flange)"
+A4,92,DLP-092,G4,,"Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)"
+A4,109,DLP-109,H1,,"Rod end M50: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
+A4,118,DLP-118,M0-14,,"BW window clamp frame (6061, 3/16 in. plate, 3 x M4; trimmed to the wall's flat face and bottom edge)"
+A4,120,DLP-120,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
+A4,121,DLP-121,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
+A4,122+,DLP-122 DLP-123 DLP-124,M0-C3,,"Guard exhaust light trap: 23 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A4,125+,DLP-125 DLP-126 DLP-127,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A4,128,DLP-128,M0-C6,,"Guard exhaust plenum outside the back panel (1.5 mm aluminium, gasketed to the panel)"
+A4,132,DLP-132,M1,,Recoater motor bracket
+A4,133,DLP-133,M1,,Recoater motor standoff
+A4,134,DLP-134,M3,,Z bracket + fold-back belt housing (2:1)
+A4,135,DLP-135,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
+A4,136,DLP-136,M3,,Z mounting flange (bolted under the floor)
+A4,137,DLP-137,M7-05d,,"BW LED bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp frame, 2 x M4; arm over the light; envelope)"
+A4,138,DLP-138,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
+A4,139,DLP-139,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
+A4,152+,DLP-152 DLP-153 DLP-154,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A4,155+,DLP-155 DLP-156 DLP-157,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A4,172,DLP-172,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
 A4,B1,,C3,,"DIN-rail drawer: 24 V supply, safety relay, ClearCore, Pi 5 (4U: the safety controller stands 129 mm off its rail)"
 A4,B3,,S9,,"19 in. rack frame (12U, 580 mm tall)"
 A4,B4,,S9,,Rack side panels (vented)
@@ -290,42 +298,42 @@ A4,B6,,G4,BLOWER,"Sealed side-channel blower (gas-tight, 240 L/min at 2.5-4 kPa:
 A4,B7,,G2,PUMP,"Dry scroll pump (Edwards nXDS6i, A73501983: 432 x 282 x 302 mm, NW25 inlet and exhaust)"
 A4,B8,,C1,,Scan + laser controller PC (2U)
 A4,B9,,C6,,"UPS (Eaton 5PX1500RTG2, 2U)"
-A4,B11,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
-A4,B12,,G6,,Trace O2 analyzer + dew-point transmitter (panel box)
-A4,B13,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
+A4,B10,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
+A4,B12,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
+A4,B13,,G6,,Trace O2 analyzer + dew-point transmitter (panel box)
 A4,B14,,G5,FILTER,Sealed cyclone + HEPA housing (McMaster 5169K72 + 9179K14 HEPA element on KF-25 adapters and elbows; cyclone stage not chosen)
-A4,B19,,M0-C1,,"Guard exhaust fans (2 x 120 mm 24 V axial fan (envelope 120 x 120 x 25)) with finger guards, blowing out of the back of the guard"
-A4,B20,,L3,,"Collimator (IPG affixed, 2.5 mm beam: 96 µm at f = 160; housing drawn as the 5 mm unit, 128 mm + 78 mm strain relief) on V-mount"
+A4,B17,,L3,,"Collimator (IPG affixed, 2.5 mm beam: 96 µm at f = 160; housing drawn as the 5 mm unit, 128 mm + 78 mm strain relief) on V-mount"
+A4,B19,,T2,,"Photodiode A (Thorlabs PDA36A2, the existing T2 unit) on the cage, a post under the arm"
+A4,B20,,M5-05,,"Photodiode B (Thorlabs PDA36A2) on the cage, a post under the arm"
 A4,B21,,M0-B7,,"Guard bulkhead mating plugs and cables inside the guard (straight BNC, RJ45 and M12 plugs; the cables run straight forward at z 318 over the collimator: envelopes)"
-A4,B23,,L4,,Safety shutter + beam dump
-A4,B25,,T2,,"Photodiode A (Thorlabs PDA36A2, the existing T2 unit) on the cage, a post under the arm"
-A4,B26,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
-A4,B27,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
-A4,B29,,S2,,"Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)"
-A4,B30,,M0-B7,,"Guard bulkhead mating plugs and cables outside the guard (straight BNC, RJ45 and M12 plugs, then a 40 mm bend toward the rack; the KEL's three leads with a 25 mm bend: envelopes, cables of M1-03, MN-10 and MN-02)"
-A4,B32,,M5-09,,"Cage rods (Thorlabs ER-series Ø6, 30 mm cage)"
-A4,B34,,M7-C4,,"LP camera's Pi: Raspberry Pi 5 in a fanless aluminium heat-sink case (envelope 94 x 62 x 33) on the optics bridge, on four 0.5 mm pads; CSI ribbon to the LP camera"
-A4,B36,,G7,,"Pirani transmitter Vacuum Research 902377 on the vacuum line (NW-16, 0-10 V; envelope Ø35 x 76 mm + connector, assumed)"
-A4,B37,,T2,,"Fold mirror (Thorlabs NB1-K14, Ø1 in. Nd:YAG laser-line mirror, 45 deg) in a 30 mm cage cube"
+A4,B23,,M0-C1,,"Guard exhaust fans (2 x 120 mm 24 V axial fan (envelope 120 x 120 x 25)) with finger guards, blowing out of the back of the guard"
+A4,B24,,M0-B7,,"Guard bulkhead mating plugs and cables outside the guard (straight BNC, RJ45 and M12 plugs, then a 40 mm bend toward the rack; the KEL's three leads with a 25 mm bend: envelopes, cables of M1-03, MN-10 and MN-02)"
+A4,B25,,M5-09,,"Cage rods (Thorlabs ER-series Ø6, 30 mm cage)"
+A4,B27,,L4,,Safety shutter + beam dump
+A4,B29,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
+A4,B30,,G7,8077K237,Argon solenoid manifold (purge / make-up / vent)
+A4,B31,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
+A4,B32,,S2,,"Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)"
+A4,B34,,M5-08,,"Coaxial cube 3 (Thorlabs C4W + B4C/M + FFM1; DMLP805: < 790 nm to photodiode A, > 825 nm to photodiode B) on a post"
+A4,B38,,G7,TUBE_SS,Argon line (1/4 in. 316L)
 A4,B40,,M0-C5,,"Guard inlet filter: 30 ppi polyurethane foam pad, 1/4 in. (176 x 320 mm) in a 1.5 mm aluminium frame on the back panel's outside; a duct from the dock can replace it"
-A4,B41,,G7,TUBE_SS,Argon line (1/4 in. 316L)
 A4,B45,,G7,4518K72,"Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)"
 A4,B49,,G7,,Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)
-A4,B54,,E3,TSLOT,"Recoater sensor posts (2 x 20 mm T-slot, McMaster 47065T101 class, on the process base plate)"
-A4,B56,,M2,,"Z servo (ClearPath-SD, NEMA 23, folded)"
-A4,B64,,G7,8077K237,Argon solenoid manifold (purge / make-up / vent)
-A4,B65,,M4,6627T91,Dosing stepper (NEMA 17)
-A4,B66,,M0-B5,,"Guard bulkhead split cable entry (icotek KEL 10|6, 42216: frame 98 x 58 x 17, cut-out 65 x 36 and 4 x Ø5.8 from icotek's datasheet, drawn solid; six KT grommets, one per pre-terminated lead (MN-11, MN-15 x 2) and three spare, IP54)"
-A4,B67,,L1,,"Process fiber (armoured, ≥ 70 mm bend radius, drawn at 75-77 mm)"
-A4,B68,,M5-08,,"Coaxial cube 3 (Thorlabs C4W + B4C/M + FFM1; DMLP805: < 790 nm to photodiode A, > 825 nm to photodiode B) on a post"
-A4,B69,,M5-05,,"Photodiode B (Thorlabs PDA36A2) on the cage, a post under the arm"
+A4,B53,,E3,TSLOT,"Recoater sensor posts (2 x 20 mm T-slot, McMaster 47065T101 class, on the process base plate)"
+A4,B54,,M3,ACT_Z,"Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 mm lead, 160 mm stroke, 250 mm rail)"
+A4,B57,,M2,,"Z servo (ClearPath-SD, NEMA 23, folded)"
+A4,B58,,G7,,"Pirani transmitter Vacuum Research 902377 on the vacuum line (NW-16, 0-10 V; envelope Ø35 x 76 mm + connector, assumed)"
+A4,B65,,M7-C4,,"LP camera's Pi: Raspberry Pi 5 in a fanless aluminium heat-sink case (envelope 94 x 62 x 33) on the optics bridge, on four 0.5 mm pads; CSI ribbon to the LP camera"
+A4,B66,,M4,6627T91,Dosing stepper (NEMA 17)
+A4,B67,,M0-B5,,"Guard bulkhead split cable entry (icotek KEL 10|6, 42216: frame 98 x 58 x 17, cut-out 65 x 36 and 4 x Ø5.8 from icotek's datasheet, drawn solid; six KT grommets, one per pre-terminated lead (MN-11, MN-15 x 2) and three spare, IP54)"
+A4,B68,,L1,,"Process fiber (armoured, ≥ 70 mm bend radius, drawn at 75-77 mm)"
+A4,B69,,T2,,"Fold mirror (Thorlabs NB1-K14, Ø1 in. Nd:YAG laser-line mirror, 45 deg) in a 30 mm cage cube"
 A4,B70,,F3,5537T983,"Leveling mounts, gas module (McMaster 5537T983: Ø25 base, M8 stem threaded up through the plate)"
 A4,B71,,M2,,"Recoater servo (ClearPath-SD, NEMA 23)"
 A4,B72,,G7,KF25_WELD,Pump inlet (KF-25)
-A4,B73,,T2,,"Coaxial-monitoring dichroic (Thorlabs DMSP1000, 45 deg: reflects 1070 nm into the galvo, passes 520-985 nm) in a 30 mm cage cube"
-A4,B74,,M5-04,,"Photodiode B arm (FBH900-40, AC254-050-B, P500K pinhole in SM1 tubes)"
+A4,B73,,M5-04,,"Photodiode B arm (FBH900-40, AC254-050-B, P500K pinhole in SM1 tubes)"
 A5,1,DLP-001,M4,,"Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)"
-A5,2+,DLP-002 DLP-003 DLP-004 DLP-005,M4,,"Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)"
+A5,2+,DLP-002 DLP-003 DLP-004 DLP-005,M4,,"Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)"
 A5,6,DLP-006,M4,,"Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped Ø5 bore under the right shaft)"
 A5,7+,DLP-007 DLP-008,M4,,"Overflow bin cam shafts (2 x 17-4 PH H1025, Ø5: the left one 193 long, the right one 232; the dropped bin slides out over them)"
 A5,9,DLP-009,M4,,"Overflow bin cam lobes, front (2 x 17-4 PH, Ø10 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)"
@@ -346,75 +354,75 @@ A5,31,DLP-031,G1,PLATE_CHAMBER,"Chamber floor plate (6061-T6, 20 mm, bolted unde
 A5,32,DLP-032,G1,PLATE_CHAMBER,"Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)"
 A5,33,DLP-033,G1,PLATE_CHAMBER,"Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)"
 A5,34,DLP-034,A2,,"Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)"
-A5,42,DLP-042,B1,,"Build module S25: spigot, flange, honed 316L cylinder (Ø25.4 bore, 3 mm wall) and bottom collar, one TIG-welded body"
-A5,47,DLP-047,B1,,"Hollow piston rod S25 (3/8 in. x 0.035 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)"
-A5,52,DLP-052,B1,,"Module S25 bottom flange: gland plate (316L, bolted to the welded collar; two FKM 2-110 rod glands)"
-A5,53,DLP-053,B1,,"Module S25 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)"
-A5,58+,DLP-058 DLP-059,B3,,"Zero-point arms S25 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)"
-A5,60+,DLP-060 DLP-061,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
-A5,62,DLP-062,B3,,"Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
-A5,65,DLP-065,E3,,"Z sensor bracket (6061, clamped to the actuator body's -x side)"
-A5,66,DLP-066,E3,,Z sensor flag (2 mm steel tab on the carriage's -x side)
-A5,69+,DLP-069 DLP-070 DLP-071,F5,,"Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg)"
-A5,73,DLP-073,F5,,"Optics bridge (6061, 25 mm)"
-A5,75,DLP-075,F5,,"f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)"
-A5,78+,DLP-078 DLP-079,G1,,Door handle
-A5,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
-A5,82,DLP-082,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
-A5,96,DLP-096,H1,,"Rod end S25: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
-A5,102,DLP-102,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
-A5,105,DLP-105,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
-A5,106,DLP-106,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
-A5,110+,DLP-110 DLP-111 DLP-112,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A5,115,DLP-115,M1,,"Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rings both sides)"
-A5,117,DLP-117,M1,,Recoater motor bracket
-A5,119,DLP-119,M3,,Z bracket + fold-back belt housing (2:1)
-A5,120,DLP-120,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
-A5,123,DLP-123,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
-A5,124,DLP-124,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
-A5,126,DLP-126,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
-A5,127,DLP-127,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
-A5,132,DLP-132,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
-A5,133,DLP-133,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
-A5,134,DLP-134,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
-A5,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A5,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A5,149,DLP-149,R1,,Reservoir S lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
-A5,150,DLP-150,R1,,"Reservoir S pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)"
-A5,151+,DLP-151 DLP-152,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
-A5,153,DLP-153,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
-A5,154,DLP-154,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
-A5,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
-A5,B11,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
-A5,B13,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
+A5,44,DLP-044,B1,,"Build module S25: spigot, flange, honed 316L cylinder (Ø25.4 bore, 3 mm wall) and bottom collar, one TIG-welded body"
+A5,50,DLP-050,B1,,"Hollow piston rod S25 (3/8 in. x 0.035 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)"
+A5,58,DLP-058,B1,,"Module S25 bottom flange: gland plate (316L, bolted to the welded collar; two FKM 2-110 rod glands)"
+A5,59,DLP-059,B1,,"Module S25 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)"
+A5,64,DLP-064,B1,,"Port insert (6061: plug flush with the floor and a 6 mm flange in the rebate; the Ø96 H7 spigot bore of S25, M50, M50C and L75; out for B3)"
+A5,66+,DLP-066 DLP-067,B3,,"Zero-point arms S25 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)"
+A5,68+,DLP-068 DLP-069,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
+A5,70,DLP-070,B3,,"Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
+A5,71,DLP-071,B4,,"Zero-point valve bracket (6061 angle, 5 mm, on the back-left leg's inner face)"
+A5,74,DLP-074,E3,,"Z sensor bracket (6061, clamped to the actuator body's -x side)"
+A5,75,DLP-075,E3,,Z sensor flag (2 mm steel tab on the carriage's -x side)
+A5,78+,DLP-078 DLP-079 DLP-080,F5,,"Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg)"
+A5,82,DLP-082,F5,,"Optics bridge (6061, 25 mm)"
+A5,84,DLP-084,F5,,"f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)"
+A5,87+,DLP-087 DLP-088,G1,,Door handle
+A5,89,DLP-089,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
+A5,91,DLP-091,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
+A5,110,DLP-110,H1,,"Rod end S25: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
+A5,117,DLP-117,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
+A5,120,DLP-120,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
+A5,121,DLP-121,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
+A5,125+,DLP-125 DLP-126 DLP-127,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A5,130,DLP-130,M1,,"Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rings both sides)"
+A5,132,DLP-132,M1,,Recoater motor bracket
+A5,134,DLP-134,M3,,Z bracket + fold-back belt housing (2:1)
+A5,135,DLP-135,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
+A5,138,DLP-138,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
+A5,139,DLP-139,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
+A5,141,DLP-141,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
+A5,142,DLP-142,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
+A5,147,DLP-147,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
+A5,148,DLP-148,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
+A5,149,DLP-149,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
+A5,152+,DLP-152 DLP-153 DLP-154,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A5,155+,DLP-155 DLP-156 DLP-157,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A5,164,DLP-164,R1,,Reservoir S lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
+A5,165,DLP-165,R1,,"Reservoir S pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)"
+A5,166+,DLP-166 DLP-167,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
+A5,168,DLP-168,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
+A5,169,DLP-169,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
+A5,172,DLP-172,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A5,B10,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
+A5,B12,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
 A5,B15,,M4-02,,"AE preamplifier (MISTRAS 2/4/6 class, 40 dB; envelope 110 x 60 x 30) on the process base plate"
-A5,B17,,G1,1807A61,"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)"
-A5,B22,,RA2,,"Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)"
-A5,B24,,M6-02,,Coaxial camera (monochrome IMX296 board on an adapter plate; envelope 38 x 38 x 22)
-A5,B25,,T2,,"Photodiode A (Thorlabs PDA36A2, the existing T2 unit) on the cage, a post under the arm"
-A5,B26,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
-A5,B27,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
-A5,B29,,S2,,"Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)"
-A5,B36,,G7,,"Pirani transmitter Vacuum Research 902377 on the vacuum line (NW-16, 0-10 V; envelope Ø35 x 76 mm + connector, assumed)"
+A5,B18,,G1,1807A61,"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)"
+A5,B19,,T2,,"Photodiode A (Thorlabs PDA36A2, the existing T2 unit) on the cage, a post under the arm"
+A5,B20,,M5-05,,"Photodiode B (Thorlabs PDA36A2) on the cage, a post under the arm"
+A5,B21,,M0-B7,,"Guard bulkhead mating plugs and cables inside the guard (straight BNC, RJ45 and M12 plugs; the cables run straight forward at z 318 over the collimator: envelopes)"
+A5,B26,,RA2,,"Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)"
+A5,B28,,M6-02,,Coaxial camera (monochrome IMX296 board on an adapter plate; envelope 38 x 38 x 22)
+A5,B29,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
+A5,B31,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
+A5,B32,,S2,,"Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)"
+A5,B38,,G7,TUBE_SS,Argon line (1/4 in. 316L)
 A5,B40,,M0-C5,,"Guard inlet filter: 30 ppi polyurethane foam pad, 1/4 in. (176 x 320 mm) in a 1.5 mm aluminium frame on the back panel's outside; a duct from the dock can replace it"
-A5,B41,,G7,TUBE_SS,Argon line (1/4 in. 316L)
 A5,B45,,G7,4518K72,"Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)"
 A5,B49,,G7,,Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)
 A5,B50,,G1,1151A87,"Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)"
-A5,B53,,B3,SCHUNK 1460874,"Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: Ø88 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)"
-A5,B54,,E3,TSLOT,"Recoater sensor posts (2 x 20 mm T-slot, McMaster 47065T101 class, on the process base plate)"
-A5,B55,,M3,ACT_Z,"Z actuator body (KR-class U-rail, 2 mm lead, 100 mm stroke class)"
-A5,B56,,M2,,"Z servo (ClearPath-SD, NEMA 23, folded)"
-A5,B57,,F3,5537T983,"Leveling mounts, process module (McMaster 5537T983: Ø25 base, M8 stem threaded up through the plate)"
-A5,B58,,M6,,Layer camera (Pi HQ + C-mount lens)
+A5,B53,,E3,TSLOT,"Recoater sensor posts (2 x 20 mm T-slot, McMaster 47065T101 class, on the process base plate)"
+A5,B54,,M3,ACT_Z,"Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 mm lead, 160 mm stroke, 250 mm rail)"
+A5,B55,,B3,SCHUNK 1460874,"Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: Ø88 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)"
+A5,B56,,F3,5537T983,"Leveling mounts, process module (McMaster 5537T983: Ø25 base, M8 stem threaded up through the plate)"
+A5,B57,,M2,,"Z servo (ClearPath-SD, NEMA 23, folded)"
+A5,B58,,G7,,"Pirani transmitter Vacuum Research 902377 on the vacuum line (NW-16, 0-10 V; envelope Ø35 x 76 mm + connector, assumed)"
 A5,B59,,G1,1151A87,"Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)"
-A5,B60,,B4,,"Zero-point release valve (3/2 NC, 24 V DC, on a single-station sub-base; envelope)"
-A5,B69,,M5-05,,"Photodiode B (Thorlabs PDA36A2) on the cage, a post under the arm"
-A5,B75,,R1,HOPPER,"Reservoir S (38 cm3, 304 SS wedge hopper, 45 mm outlet for the S25 module; same 30 x 112 mm dock plate for every size)"
-A5,B76,,L6,,"f-theta lens, f = 160 mm (Thorlabs FTH160-1064)"
-A5,B77,,M0-B2,,"Guard bulkhead isolated BNC feedthroughs (3 x Neutrik NBB75DFIB, black D-shape, isolated from the plate: MN-13, MN-14, MN-17; D-size flange 26 x 31 and Ø24 cut-out per Neutrik's D-series, 3 mm flange and a Ø23.5 then Ø15 body 32 mm behind the plate: envelope)"
+A5,B60,,M6,,Layer camera (Pi HQ + C-mount lens)
+A5,B74,,R1,HOPPER,"Reservoir S (38 cm3, 304 SS wedge hopper, 45 mm outlet for the S25 module; same 30 x 112 mm dock plate for every size)"
 A6,1,DLP-001,M4,,"Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)"
-A6,2+,DLP-002 DLP-003 DLP-004 DLP-005,M4,,"Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)"
+A6,2+,DLP-002 DLP-003 DLP-004 DLP-005,M4,,"Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped Ø5 bore under each shaft; shimmed at assembly)"
 A6,6,DLP-006,M4,,"Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a C-shaped Ø5 bore under the right shaft)"
 A6,7+,DLP-007 DLP-008,M4,,"Overflow bin cam shafts (2 x 17-4 PH H1025, Ø5: the left one 193 long, the right one 232; the dropped bin slides out over them)"
 A6,9,DLP-009,M4,,"Overflow bin cam lobes, front (2 x 17-4 PH, Ø10 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)"
@@ -435,70 +443,70 @@ A6,31,DLP-031,G1,PLATE_CHAMBER,"Chamber floor plate (6061-T6, 20 mm, bolted unde
 A6,32,DLP-032,G1,PLATE_CHAMBER,"Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)"
 A6,33,DLP-033,G1,PLATE_CHAMBER,"Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)"
 A6,34,DLP-034,A2,,"Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)"
-A6,40,DLP-040,B1,,"Build module L75: spigot, flange, honed 316L cylinder (Ø76.2 bore, 3 mm wall) and bottom collar, one TIG-welded body"
-A6,46,DLP-046,B1,,"Hollow piston rod L75 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)"
-A6,48,DLP-048,B1,,"Module L75 bottom flange: gland plate (316L, bolted to the welded collar; two FKM 2-114 rod glands)"
-A6,49,DLP-049,B1,,"Module L75 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)"
-A6,58+,DLP-058 DLP-059,B3,,"Zero-point arms L75 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)"
-A6,60+,DLP-060 DLP-061,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
-A6,62,DLP-062,B3,,"Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
-A6,65,DLP-065,E3,,"Z sensor bracket (6061, clamped to the actuator body's -x side)"
-A6,66,DLP-066,E3,,Z sensor flag (2 mm steel tab on the carriage's -x side)
-A6,69+,DLP-069 DLP-070 DLP-071,F5,,"Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg)"
-A6,73,DLP-073,F5,,"Optics bridge (6061, 25 mm)"
-A6,75,DLP-075,F5,,"f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)"
-A6,78+,DLP-078 DLP-079,G1,,Door handle
-A6,80,DLP-080,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
-A6,82,DLP-082,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
-A6,95,DLP-095,H1,,"Rod end L75: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
-A6,102,DLP-102,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
-A6,105,DLP-105,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
-A6,106,DLP-106,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
-A6,110+,DLP-110 DLP-111 DLP-112,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
-A6,115,DLP-115,M1,,"Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rings both sides)"
-A6,117,DLP-117,M1,,Recoater motor bracket
-A6,119,DLP-119,M3,,Z bracket + fold-back belt housing (2:1)
-A6,120,DLP-120,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
-A6,123,DLP-123,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
-A6,124,DLP-124,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
-A6,126,DLP-126,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
-A6,127,DLP-127,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
-A6,132,DLP-132,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
-A6,133,DLP-133,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
-A6,134,DLP-134,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
-A6,137+,DLP-137 DLP-138 DLP-139,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
-A6,140+,DLP-140 DLP-141 DLP-142,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
-A6,143,DLP-143,R1,,Reservoir L lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
-A6,151+,DLP-151 DLP-152,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
-A6,153,DLP-153,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
-A6,154,DLP-154,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
-A6,157,DLP-157,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
-A6,B11,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
-A6,B13,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
+A6,41,DLP-041,B1,,"Build module L75: spigot, flange, honed 316L cylinder (Ø76.2 bore, 3 mm wall) and bottom collar, one TIG-welded body"
+A6,49,DLP-049,B1,,"Hollow piston rod L75 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)"
+A6,53,DLP-053,B1,,"Module L75 bottom flange: gland plate (316L, bolted to the welded collar; two FKM 2-114 rod glands)"
+A6,54,DLP-054,B1,,"Module L75 handle (6061, screwed under the gland plate; riser, arm and I-section robot grip block at y -156 to -126, in front of the door's hinge knuckles)"
+A6,64,DLP-064,B1,,"Port insert (6061: plug flush with the floor and a 6 mm flange in the rebate; the Ø96 H7 spigot bore of S25, M50, M50C and L75; out for B3)"
+A6,66+,DLP-066 DLP-067,B3,,"Zero-point arms L75 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)"
+A6,68+,DLP-068 DLP-069,B3,,"Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
+A6,70,DLP-070,B3,,"Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
+A6,71,DLP-071,B4,,"Zero-point valve bracket (6061 angle, 5 mm, on the back-left leg's inner face)"
+A6,74,DLP-074,E3,,"Z sensor bracket (6061, clamped to the actuator body's -x side)"
+A6,75,DLP-075,E3,,Z sensor flag (2 mm steel tab on the carriage's -x side)
+A6,78+,DLP-078 DLP-079 DLP-080,F5,,"Enclosed beam tubes (6061, Ø18 x 2: dichroic to galvo, fold leg)"
+A6,82,DLP-082,F5,,"Optics bridge (6061, 25 mm)"
+A6,84,DLP-084,F5,,"f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)"
+A6,87+,DLP-087 DLP-088,G1,,Door handle
+A6,89,DLP-089,G1,,"Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)"
+A6,91,DLP-091,G4,,"Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)"
+A6,109,DLP-109,H1,,"Rod end L75: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front"
+A6,117,DLP-117,M0-13,,"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the through-beam's fibre head; bottoms on the wall face)"
+A6,120,DLP-120,M0-B1,,"Guard bulkhead plate (MN-28: 6061 0.080 in. = 2.03 mm, 180 x 126 mm, laser-cut: four D-size cut-outs, an M12 hole and the KEL's cut-out; on the guard's back panel over a 152 x 98 mm cut-out, 8 x M4 into rivet nuts, bare faces together for the bond)"
+A6,121,DLP-121,M0-B6,,"Guard bulkhead cable-entry light shroud (a labyrinth over the KEL's inside: 1.5 mm aluminium, black anodised, 34 mm deep; the leads turn toward +x and leave through a 24 mm channel whose side wall reaches 30 mm past the front wall, so no straight path reaches the grommets)"
+A6,125+,DLP-125 DLP-126 DLP-127,M0-C3,,"Guard inlet light trap: 32 chevron blades (1 mm aluminium, six legs, 10 mm pitch, 32 mm deep), black anodised, in a 2 mm frame on the back panel's inside"
+A6,130,DLP-130,M1,,"Recoater feedthrough spacer ring (6061, 9 mm, FKM face O-rings both sides)"
+A6,132,DLP-132,M1,,Recoater motor bracket
+A6,134,DLP-134,M3,,Z bracket + fold-back belt housing (2:1)
+A6,135,DLP-135,M3,,"Z lift arm (6061, 12 mm, pot-magnet coupling)"
+A6,138,DLP-138,M7-05d,,"BW LED clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)"
+A6,139,DLP-139,M7-05c,,"BW LED heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fins; envelope of a lathe part)"
+A6,141,DLP-141,M4,,Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)
+A6,142,DLP-142,M4,,"Metering base (6061, fluted roller over a 100 mm dose line, two FKM face O-rings)"
+A6,147,DLP-147,M6,,"Camera viewport adapter + boss (6061; Ø30 bore on the line of sight, Ø20 aperture, Ø1 in. window; FKM seals)"
+A6,148,DLP-148,M6,,Camera window retaining ring (bottoms metal-to-metal on the boss)
+A6,149,DLP-149,M7-08,,"Side camera bracket (6061, 5/8 in. x 80 mm plate, 139 mm reach, on an angle root, 6 mm shorter for a G-10 break, bolted to the floor plate's left edge)"
+A6,152+,DLP-152 DLP-153 DLP-154,M7-C1,,"Hood duct: plenum behind the inlet trap's right-hand part and a duct over the side camera (1 mm aluminium, riveted; 65 x 76 mm, then 178 x 76 mm)"
+A6,155+,DLP-155 DLP-156 DLP-157,M7-C1,,"Side camera hood (1 mm aluminium: sides, back and floor round the Chronos body, the duct's floor is its top; open at the lens end)"
+A6,158,DLP-158,R1,,Reservoir L lid with robot handle (grip plane z = 258 for every size; FKM O-ring face seal on the top frame)
+A6,159,DLP-159,R1,,"Reservoir L pull tab (6061, 8 mm fin, the lid's handle carried 70 mm forward, in front of the beam tube)"
+A6,166+,DLP-166 DLP-167,RA1,,"Guard-door handle for the robot (Ø12 x 130 bar on two Ø10 standoffs, 6061)"
+A6,168,DLP-168,RA2,,"Door drive bracket (6061, 4 mm, flanged onto the chamber's left side face)"
+A6,169,DLP-169,RA4,,"Drawer latch wing head, left (26 mm wing on the quarter-turn stud: the robot turns it 90 deg)"
+A6,172,DLP-172,RA7,,"AprilTag plates (2 x tag36h11, 56 mm, on the guard's front-left post: wrist-camera re-registration)"
+A6,B10,,G7,HOSE_KF25,Gas-loop + vacuum hoses (KF-25 SS bellows)
+A6,B12,,L5,,2-axis galvo scan head (SCANLAB basiCube 20)
 A6,B15,,M4-02,,"AE preamplifier (MISTRAS 2/4/6 class, 40 dB; envelope 110 x 60 x 30) on the process base plate"
-A6,B17,,G1,1807A61,"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)"
+A6,B18,,G1,1807A61,"Draw latches on the door's latch brackets, pointing forward (2 x McMaster 1807A61, 304 SS, 3.6 kN rated, preload set to ~0.75 kN)"
+A6,B19,,T2,,"Photodiode A (Thorlabs PDA36A2, the existing T2 unit) on the cage, a post under the arm"
+A6,B20,,M5-05,,"Photodiode B (Thorlabs PDA36A2) on the cage, a post under the arm"
 A6,B21,,M0-B7,,"Guard bulkhead mating plugs and cables inside the guard (straight BNC, RJ45 and M12 plugs; the cables run straight forward at z 318 over the collimator: envelopes)"
-A6,B22,,RA2,,"Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)"
-A6,B24,,M6-02,,Coaxial camera (monochrome IMX296 board on an adapter plate; envelope 38 x 38 x 22)
-A6,B25,,T2,,"Photodiode A (Thorlabs PDA36A2, the existing T2 unit) on the cage, a post under the arm"
-A6,B26,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
-A6,B27,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
-A6,B29,,S2,,"Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)"
-A6,B36,,G7,,"Pirani transmitter Vacuum Research 902377 on the vacuum line (NW-16, 0-10 V; envelope Ø35 x 76 mm + connector, assumed)"
+A6,B26,,RA2,,"Door drive: pneumatic rotary actuator on the hinge axis, SMC CRQ2 size 20 class (1.8 N m at 0.5 MPa, supplied at 0.6 MPa; stroke set to 95 deg, meter-out flow controls; envelope 47 x 47 x 42 mm)"
+A6,B28,,M6-02,,Coaxial camera (monochrome IMX296 board on an adapter plate; envelope 38 x 38 x 22)
+A6,B29,,G7,VALVE_KF25,Vacuum isolation valve (McMaster 4123K45 KF-25 manual ball valve)
+A6,B31,,G6,TUBE_SS,O2 sample line (1/8 in. 316L)
+A6,B32,,S2,,"Guard-position switch IDEC HS6B-12B05 (2NC + 1NO, tongue actuator on the door; separate from the guard lock, ISO 14119)"
+A6,B38,,G7,TUBE_SS,Argon line (1/4 in. 316L)
 A6,B40,,M0-C5,,"Guard inlet filter: 30 ppi polyurethane foam pad, 1/4 in. (176 x 320 mm) in a 1.5 mm aluminium frame on the back panel's outside; a duct from the dock can replace it"
-A6,B41,,G7,TUBE_SS,Argon line (1/4 in. 316L)
 A6,B45,,G7,4518K72,"Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)"
 A6,B49,,G7,,Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)
 A6,B50,,G1,1151A87,"Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)"
-A6,B53,,B3,SCHUNK 1460874,"Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: Ø88 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)"
-A6,B54,,E3,TSLOT,"Recoater sensor posts (2 x 20 mm T-slot, McMaster 47065T101 class, on the process base plate)"
-A6,B55,,M3,ACT_Z,"Z actuator body (KR-class U-rail, 2 mm lead, 100 mm stroke class)"
-A6,B56,,M2,,"Z servo (ClearPath-SD, NEMA 23, folded)"
-A6,B57,,F3,5537T983,"Leveling mounts, process module (McMaster 5537T983: Ø25 base, M8 stem threaded up through the plate)"
-A6,B58,,M6,,Layer camera (Pi HQ + C-mount lens)
+A6,B53,,E3,TSLOT,"Recoater sensor posts (2 x 20 mm T-slot, McMaster 47065T101 class, on the process base plate)"
+A6,B54,,M3,ACT_Z,"Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 mm lead, 160 mm stroke, 250 mm rail)"
+A6,B55,,B3,SCHUNK 1460874,"Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: Ø88 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)"
+A6,B56,,F3,5537T983,"Leveling mounts, process module (McMaster 5537T983: Ø25 base, M8 stem threaded up through the plate)"
+A6,B57,,M2,,"Z servo (ClearPath-SD, NEMA 23, folded)"
+A6,B58,,G7,,"Pirani transmitter Vacuum Research 902377 on the vacuum line (NW-16, 0-10 V; envelope Ø35 x 76 mm + connector, assumed)"
 A6,B59,,G1,1151A87,"Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)"
-A6,B60,,B4,,"Zero-point release valve (3/2 NC, 24 V DC, on a single-station sub-base; envelope)"
-A6,B69,,M5-05,,"Photodiode B (Thorlabs PDA36A2) on the cage, a post under the arm"
-A6,B76,,L6,,"f-theta lens, f = 160 mm (Thorlabs FTH160-1064)"
-A6,B77,,M0-B2,,"Guard bulkhead isolated BNC feedthroughs (3 x Neutrik NBB75DFIB, black D-shape, isolated from the plate: MN-13, MN-14, MN-17; D-size flange 26 x 31 and Ø24 cut-out per Neutrik's D-series, 3 mm flange and a Ø23.5 then Ø15 body 32 mm behind the plate: envelope)"
-A6,B78,,R1,HOPPER,"Reservoir L (233 cm3, 304 SS wedge hopper, 95 mm outlet for the L75 module; same 30 x 112 mm dock plate for every size)"
+A6,B60,,M6,,Layer camera (Pi HQ + C-mount lens)
+A6,B75,,R1,HOPPER,"Reservoir L (233 cm3, 304 SS wedge hopper, 95 mm outlet for the L75 module; same 30 x 112 mm dock plate for every size)"
