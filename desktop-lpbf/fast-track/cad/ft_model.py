@@ -209,12 +209,16 @@ RC150 = dict(stage="X-LSM150B-E03", travel=152.4, x0=6.25, y=106.0)   # FT-1's r
                                              # collector, 4 mm clear of the carriage bracket's upright
 P["deck_box"] = (-177.0, 121.0)              # the box deck (S1..FT-1) along x: 298 mm, so it carries the whole X-LSM150B
                                              # and reaches the box's four panel studs (nuts in counterbores: no MK-23 clamps)
-P["win_t3"] = dict(c=(0.0, -6.5), cs_c=(0.0, -4.5), tube_c=(0.0, -13.0),     # box: the stack for the T3 plate (S2 on)
+P["win_t3"] = dict(c=(0.0, -6.5), cs_c=(0.0, -3.0), tube_c=(0.0, -10.0),     # box: the stack for the T3 plate (S2 on)
                    window=(100.0, 5.0), ca=90.0,      # Edmund #29-606: Ø100 x 5 Corning 7980, NIR II coat, 90 mm clear
                    ring_or=60.0, ring_ir=45.0, door_bore_r=47.0,   # ring Ø120: clear of the door's latch at the front
-                   cs_id=88.0, cs_or=56.0, slide=(101.6, 1.1),   # holder Ø88 (needs Ø81-85 over the pivot's range);
-                                                                 # Ø4 in. x 1.1 mm cover slide (est.)
-                   tube_ir=44.0, tube_or=47.5, spigot=(43.5, 3.0))   # beam tube Ø88 bore; spigots Ø84 inside
+                   cs_id=92.0, cs_or=56.0, slide=(101.6, 1.1),   # holder Ø92 at y -3: 2.9 mm a side at the worst pivot
+                                                                 # (Ø88 at y -4.5 had 0.26; process/out/ft1t3-optics.md
+                                                                 # §2); Ø4 in. x 1.1 mm V-coated cover slide (est.)
+                   tube_ir=44.0, tube_or=47.5, spigot=(43.5, 3.0))   # beam tube Ø88 bore at y -10 (was -13: its Ø84
+                                                                 # lower spigot clipped the beam by 0.05 mm); spigots
+                                                                 # stay inside the bore, so the half-shells still slide
+                                                                 # out sideways
 P["lead_x"] = -95.0      # box states: the well block's heater and TC leads run along x -95 to their M16 gland in
                          # the back wall, outside the X-LSM150B carriage bracket's sweep (hx +/- 20 over its whole
                          # travel, -70 to 82.5, so homing at either end clears them); the cube keeps x -85
@@ -223,6 +227,8 @@ N_FS = 1.4496                                # fused silica at 1070 nm
 P["focus_shift_box"] = (P["win_t3"]["window"][1] + P["win_t3"]["slide"][1]) * (1 - 1 / N_FS)   # 1.89 mm (5 + 1.1 mm)
 P["lens_wd_box"] = 296.2 + P["focus_shift_box"]        # 298.09: the box's thinner window (the cube keeps 299.5: 9.53 + 1.0)
 P["lens_ffl_box"] = 344.8 + P["focus_shift_box"]       # 346.69
+P["beam_clip_w"] = 2.0       # apertures count the converging beam to twice its 1/e2 radius, as the optics check does
+                             # (process/out/ft1t3-optics.md); round 3 counted it to w + 0.1 mm
 P["cam_f_t3"] = 8.0                          # FT-1's lens for the 112 x 51 plate (16 mm for FT-0's Ø40)
 P["exh_port"] = (70.0, 7.5, 13.75)           # box right wall: the 3/4 in. exhaust bulkhead at y 70, z 7.5 (S2 on)
 BEDS = ("t3", "d40", "d25")
@@ -458,30 +464,51 @@ def beam_centre(z_rel):
 def beam_radius(z_rel):
     """Half-width of the scanned-beam envelope at height z_rel above the powder plane: the chief ray to the Ø40 field
     pivots at the scan mirrors (P['pivot'], est. from the lens's recommended mirror distances), plus the converging
-    beam's own half-width (beam_d over the EFL)."""
+    beam's own half-width (beam_d over the EFL, counted to P['beam_clip_w'] times its 1/e2 radius)."""
     pivot = P["pivot"]
     chief = P["field_d"] / 2 * (pivot - z_rel) / pivot
-    return chief + P["beam_d"] / 2 * z_rel / P["efl"] + 0.1
+    return chief + P["beam_clip_w"] * P["beam_d"] / 2 * z_rel / P["efl"] + 0.1
 
 
-def beam_rect(state, z_rel, bed=None):
+def air_height(state, z_rel):
+    """Height above the bed with the glass below it counted at t/n (air-equivalent), for the chief rays' convergence
+    over the T3 plate: the cover slide and, above it, the window (box: 1.1 + 5 mm; cube: 1.0 + 9.53 mm)."""
+    L = levels(state)
+    cube = state == "FT-1V"
+    slide_t, win_t = (1.0, P["window_t"]) if cube else (P["win_t3"]["slide"][1], P["win_t3"]["window"][1])
+    z_win = L["roof_out"] + 2 - L["dz"]                        # the window's lower face above the bed
+    h = z_rel
+    if z_rel > P["cs_z"]:
+        h -= min(z_rel - P["cs_z"], slide_t) * (1 - 1 / N_FS)
+    if z_rel > z_win:
+        h -= min(z_rel - z_win, win_t) * (1 - 1 / N_FS)
+    return h
+
+
+def beam_rect(state, z_rel, bed=None, pad=True):
     """The scanned beam's footprint at height z_rel for a rectangular field (field_rect): the field shrunk toward the
-    lens axis as the chief rays converge on the pivot, plus the converging beam's half-width. (x0, x1, y0, y1)."""
+    lens axis as the chief rays converge on the pivot (glass counted at t/n, air_height), plus the converging beam's
+    half-width when pad (a padded rectangle: conservative at its corners, for the beam-envelope solid).
+    (x0, x1, y0, y1)."""
     fr = field_rect(state, bed)
     ax, ay = P["axis_off"]
-    f = z_rel / P["pivot"]
-    w = P["beam_d"] / 2 * z_rel / P["efl"] + 0.1
+    h = air_height(state, z_rel)
+    f = h / P["pivot"]
+    w = (P["beam_clip_w"] * P["beam_d"] / 2 * h / P["efl"] + 0.1) if pad else 0.0
     return (fr[0] + (ax - fr[0]) * f - w, fr[1] + (ax - fr[1]) * f + w,
             fr[2] + (ay - fr[2]) * f - w, fr[3] + (ay - fr[3]) * f + w)
 
 
 def beam_need_r(state, z_rel, c, bed=None):
-    """Radius a round aperture centred at c = (x, y) needs at height z_rel to pass the scanned beam."""
+    """Radius a round aperture centred at c = (x, y) needs at height z_rel to pass the scanned beam: for the T3 plate
+    the farthest chief-ray corner plus the beam's own half-width (as process/out/ft1t3-optics.md counts it)."""
     if field_rect(state, bed) is None:
         bc = beam_centre(z_rel)
         return math.hypot(bc[0] - c[0], bc[1] - c[1]) + beam_radius(z_rel)
-    x0, x1, y0, y1 = beam_rect(state, z_rel, bed)
-    return max(math.hypot(x - c[0], y - c[1]) for x in (x0, x1) for y in (y0, y1))
+    x0, x1, y0, y1 = beam_rect(state, z_rel, bed, pad=False)
+    h = air_height(state, z_rel)
+    w = P["beam_clip_w"] * P["beam_d"] / 2 * h / P["efl"] + 0.1
+    return max(math.hypot(x - c[0], y - c[1]) for x in (x0, x1) for y in (y0, y1)) + w
 
 
 def beam_cone(state, z0=0.0, z1=None, bed=None):
