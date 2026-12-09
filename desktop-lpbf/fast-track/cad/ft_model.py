@@ -185,14 +185,19 @@ T3 = dict(
     so=((-48.0, -40.0), (48.0, -40.0), (-48.0, 40.0), (48.0, 40.0)),   # Macor standoffs, plate-local
     ovf_x=(58.0, 63.0), ovf_y=28.5,          # overflow slot 2 mm past the plate's end, 5 wide: 5 mm of block beyond it
     slot=(120.0, 4.0), gap=7.0,              # slot nozzle 120 x 4, its exit 7 mm in front of the plate (PR 339 §10.2)
-    noz_x=65.0, noz_h=14.0,                  # nozzle body |x| <= 65, 14 tall (304, MK-27)
+    noz_x=67.5, noz_h=14.0,                  # nozzle body |x| <= 67.5 (65 as first drawn: fab's M2 screws were 1.3 mm
+                                             # from the slot's ends), 14 tall (MK-27: a 6061 body on a 2 mm PEEK base)
     noz_chan=13.0, noz_web=2.0, noz_plen=15.0,  # slot channel 13 long; a 2 mm distributor web; plenum section 15 deep
     noz_plen_d=10.0, noz_holes=(30, 4.0, 1.5),  # Ø10 plenum along x, fed at its centre from the front through a Ø7 bore;
                                              # 30 distributor holes Ø1.5 at 4 mm pitch, plenum to channel, at the slot's z
     col=(125.0, 6.0), col_x=67.5, col_h=15.0,   # collector opening 125 x 6 (z 2-8), body |x| <= 67.5, 15 tall, its face
     col_chan=7.0, col_web=1.5, col_man=(9.5, 12.0),   # 7 mm behind the plate; a 7 mm channel, a 1.5 mm baffle, and a rear
     col_holes=(25, 5.0, 3.0),                # manifold 9.5 deep x 12 tall; baffle: 25 holes Ø3 at 5 mm pitch at z 5
-    col_port=(4.75, 8.0, 6.0),               # an end port at each end of the manifold: Ø9.5 bore, Ø16 boss 6 long
+    col_port=(4.75, 8.0, 6.0),               # an end port at each end of the manifold: Ø9.5 bore, a boss 6 long (a tab)
+    col_port_z=8.5,                          # the ports' axis (fab: 1.7 mm of wall over the split at z 2 and under the top)
+    base_t=2.0,                              # MK-27's bodies sit on 2 mm PEEK base plates: the floor of the slot channel,
+                                             # the plenum and the manifold, and the insulating spacer the thermal FE asks
+                                             # for (analysis/out/fea/thermal_t3.md: 165 -> ~106 W held with 3 mm)
     hose_run_y=70.0,                         # both 1/2 in. exhaust branches meet at a tee behind the collector, at y 70
     tee_x=88.0,                              # the tee, right of the collector's boss; the 3/4 in. main runs to the wall
     hopper=(30.0, 57.0, 95.0), hopper_v=30.0,   # 30 (x) x 57 (y), top 95 above the bed, a 64 deg V below z 30: ~125 cm3,
@@ -292,7 +297,8 @@ def t3_gas():
     y_cm1 = y_cm0 + md
     z_c0 = 2.0
     n_c, pitch_c, d_c = T3["col_holes"]
-    zm0 = (T3["col_h"] - mh) / 2
+    zm0 = T3["base_t"]                                                 # the manifold's floor is the base plate (z 2)
+    mh = mh - 0.5                                                      # 11.5 tall (fab MK-27c), under a 1.5 mm top
     rb, rboss, lboss = T3["col_port"]
     col = dict(x=(-T3["col_x"], T3["col_x"]), y=(y_face, y_cm1 + 2.0), z=(0.0, T3["col_h"]),
                opening=dict(x=(-cw / 2, cw / 2), y=(y_face, y_cw1), z=(z_c0, z_c0 + chh)),
@@ -301,7 +307,7 @@ def t3_gas():
                           y=(y_cw1 - 0.5, y_cm0 + 0.5), z=z_c0 + chh / 2),
                manifold=dict(x=(-T3["col_x"] + 2.0, T3["col_x"] - 2.0), y=(y_cm0, y_cm1), z=(zm0, zm0 + mh)),
                ports=[dict(x=(sgn * (T3["col_x"] - 2.0), sgn * (T3["col_x"] + lboss)), y=(y_cm0 + y_cm1) / 2,
-                           z=zm0 + mh / 2, r=rb, boss_r=rboss) for sgn in (-1, 1)])
+                           z=T3["col_port_z"], r=rb, boss_r=rboss) for sgn in (-1, 1)])
     return dict(noz=noz, col=col, y_exit=y_exit, y_face=y_face, slot=(sw, sh), col_open=(cw, chh))
 
 
@@ -320,7 +326,7 @@ C = dict(
     head="#3b4046", lens="#5d6268", laser="#e6e8ea", fiber="#f08c1a", rubber="#3a3a3a", silicone="#d4553b",
     pcb="#2f7d4f", red="#d22b2b", yellow="#f0c419", green="#2bb24c", blue="#2b6cd2", wood="#c8b28a",
     hose="#7f8890", white="#f2f2f2", cube="#b4bcc4", powder="#8b8d8f", copper="#c87533", target="#30343a",
-    water="#3d8fd1", gas="#6cb6e0", thor="#1d1f22", epoxy="#2b2420", mon="#8a4fbf", cable="#202326",
+    water="#3d8fd1", gas="#6cb6e0", thor="#1d1f22", epoxy="#2b2420", mon="#8a4fbf", cable="#202326", peek="#cdb88f",
 )
 
 
@@ -383,7 +389,8 @@ MADE = {
     "MK-26": "T3 substrates, 112 x 51 R4.9 x 6 mm 6061 (from 2-1/4 in. bar): four M3 taps and two Ø4 dowel holes from "
              "below; three 104 x 13 bar blanks a build (PR 339 §10.1)",
     "MK-27": "T3 slot nozzle (120 x 4 slot, 15 mm plenum, 30-hole distributor) and exhaust collector (125 x 6 opening, "
-             "baffle, rear manifold, two end ports into the tee), 304",
+             "baffle, rear manifold, two end ports into the tee): 6061 bodies split at z 2 on 2 mm PEEK base plates, "
+             "which close their channels from below and insulate them from the 200 C block",
     "MK-28": "T3 hopper (bent 304, 30 x 57 x 95, ~125 cm3, hollow V with a 1.5 mm outlet slit), cord clamp, arm and "
              "carriage bracket for the X-LSM150B",
     "MK-29": "Ø25 set for small loads (15 g): sleeve in the Ø40 well with a Ø60 flange (flat at x 19.75, 3 x M3), Ø24.8 "
@@ -689,18 +696,22 @@ def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back
     g = t3_gas()
     n = g["noz"]
     sl, pl_, ho, fd = n["slot"], n["plenum"], n["holes"], n["feed"]
-    nz = box(*n["x"], *n["y"], zbed + n["z"][0], zbed + n["z"][1])
-    nz = nz.fuse(cyl(7.0, (fd["x"], fd["y"][0] - 8.0, zbed + fd["z"]), "y", 8.0))       # the feed fitting's boss
-    cuts = [box(*sl["x"], sl["y"][0], sl["y"][1] + 0.5, zbed + sl["z"][0], zbed + sl["z"][1]),
+    zs_ = T3["base_t"]                                                 # MK-27's split: PEEK base plate z 0..2
+    nz = box(*n["x"], *n["y"], zbed + zs_, zbed + n["z"][1])
+    nz = nz.fuse(box(fd["x"] - 7.0, fd["x"] + 7.0, fd["y"][0] - 8.0, fd["y"][0] + 0.01, zbed + zs_, zbed + n["z"][1]))
+    cuts = [box(*sl["x"], sl["y"][0], sl["y"][1] + 0.5, zbed + sl["z"][0], zbed + sl["z"][1]),  # the feed's boss: a tab
             cyl(pl_["r"], (pl_["x"][0], pl_["y"], zbed + pl_["z"]), "x", pl_["x"][1] - pl_["x"][0]),
             cyl(fd["r"], (fd["x"], fd["y"][0] - 9.0, zbed + fd["z"]), "y", fd["y"][1] - fd["y"][0] + 9.0)]
     cuts += [cyl(ho["r"], (x_, ho["y"][0], zbed + ho["z"]), "y", ho["y"][1] - ho["y"][0]) for x_ in ho["x"]]
-    nz = nz.cut(comp(cuts))
+    for c__ in cuts:                                                   # one at a time: a compound of overlapping tools
+        nz = nz.cut(c__)                                               # left faces inside the solid (CFD worker)
     add(f"Slot nozzle {g['slot'][0]:g} x {g['slot'][1]:g} mm: plenum, {len(ho['x'])}-hole distributor (MK-27)", nz,
-        C["ss"], "MK-27", "gas")
+        C["alu"], "MK-27", "gas")
+    add("PEEK base plate under the slot nozzle, 2 mm (MK-27)", box(*n["x"], *n["y"], zbed, zbed + zs_), C["peek"],
+        "MK-27", "gas")
     c_ = g["col"]
     op, mf, ch = c_["opening"], c_["manifold"], c_["holes"]
-    ex = box(*c_["x"], *c_["y"], zbed + c_["z"][0], zbed + c_["z"][1])
+    ex = box(*c_["x"], *c_["y"], zbed + zs_, zbed + c_["z"][1])
     cuts = [box(*op["x"], op["y"][0] - 0.5, op["y"][1], zbed + op["z"][0], zbed + op["z"][1]),
             box(*mf["x"], *mf["y"], zbed + mf["z"][0], zbed + mf["z"][1])]
     cuts += [cyl(ch["r"], (x_, ch["y"][0], zbed + ch["z"]), "y", ch["y"][1] - ch["y"][0]) for x_ in ch["x"]]
@@ -711,9 +722,12 @@ def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back
         ex = ex.fuse(box(bx0, bx1, pt["y"] - pt["boss_r"], c_["y"][1], zbed + 2.0, zbed + c_["z"][1]))   # split (z 2) up
                                                                            # (fab MK-27c; a Ø16 boss hung below z 0)
         cuts.append(cyl(pt["r"], (pt["x"][0] - sgn * 0.5, pt["y"], zbed + pt["z"]), ax_, abs(pt["x"][1] - pt["x"][0]) + 1.5))
-    ex = ex.cut(comp(cuts))
+    for c__ in cuts:
+        ex = ex.cut(c__)
     add(f"Exhaust collector {g['col_open'][0]:g} x {g['col_open'][1]:g} mm: baffle, rear manifold, two end ports (MK-27)",
-        ex, C["ss"], "MK-27", "gas")
+        ex, C["alu"], "MK-27", "gas")
+    add("PEEK base plate under the exhaust collector, 2 mm (MK-27)", box(*c_["x"], *c_["y"], zbed, zbed + zs_), C["peek"],
+        "MK-27", "gas")
     fy0, fz = fd["y"][0] - 8.0, zbed + fd["z"]
     feed = polyline_pipe([(fd["x"], fy0, fz), (fd["x"], fy0 - 6.0, fz), (x_wall_in + 30.0, fy0 - 6.0, fz),
                           (x_wall_in + 2.0, -60.0, zbed + 4.0)], T3["feed_od"] / 2, smooth=False)
