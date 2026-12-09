@@ -715,10 +715,7 @@ def swaps(M):
     g0 = P["z_base1"]
     import module_params as MP
     import modules_low as ML
-    z = ML.zlevels()
-    a0 = z["zc"] - MP.ARM_T
-    car_lo, car_hi = min(MP.Z_P_MIN, MP.ZSTAGE_RELEASE) + a0, MP.Z_P_MAX + a0 + 40.0
-    az1 = car_hi + 3.0
+    az1 = ML.zstage_span()[1]           # the Z actuator's top end (KR2602A-0160 since 2026-12-09)
     rzc = lz1 + 28.0
     xc = P["x_park"]
     out = []

@@ -3,7 +3,8 @@
 lpbf_low.build() calls these with `h` = the lpbf_low module (geometry helpers and colours) and its `add()`. Every
 number comes from module_params.py, which analysis/thermal_module.py also reads.
 
-Build module (one of S25, M50, L75 in the machine at a time):
+Build module (one of S25, M50, L75, M50C or B3 in the machine at a time; since 2026-12-09 the round ones seal in a port insert,
+B3's body fills the 124 x 100 floor port itself, and every module shares one rod length, module_params.ROD_L):
   fixed in the floor port ('module' group): spigot + flange + honed 316L cylinder, radial FKM O-ring, bottom flange
       with the rod gland, a front handle, two captive M6 thumb screws.
   moving with the piston ('piston' group, tagged 'in_module' so it leaves with the module):
@@ -50,6 +51,16 @@ def block_layout(key):
     Heater counts follow the thermal FEA: >= 1.5x the worst steady loss at 200 C (47 / 90 / 135 W) in 50 W cartridges."""
     m = MP.MODULES[key]
     rb = m["block_d"] / 2
+    if key == "B3":
+        # six cartridges in two rows along x (y +/-12.7, x -37 / 0 / 37: 2.2-3 x the 99-134 W the study estimates, tensile-bars.md §10.3),
+        # four Macor standoffs out at the block's corners, thermocouples at the center, the +x end and off center (positions as (r, deg))
+        def pol(x, y):
+            return (math.hypot(x, y), math.degrees(math.atan2(y, x)))
+        return dict(heaters=[pol(x, y) for y in (-12.7, 12.7) for x in (-37.0, 0.0, 37.0)], heater_top=-MP.PLATE_T - 1.0,
+                    tcs=[("control", 0.0, 0.0), ("edge", *pol(50.0, 0.0)), ("limit", *pol(-20.0, 8.0))],
+                    standoffs=[pol(x, y) for x in (-48.0, 48.0) for y in (-16.0, 16.0)], sd=8.0, tco=pol(20.0, 8.0))
+    if m.get("like"):                      # M50C: the M50's stack
+        return block_layout(m["like"]) if m["like"] != key else None
     if key == "S25":
         return dict(heaters=[(5.5, 0.0), (5.5, 180.0)], heater_top=-MP.PLATE_T - 5.0,
                     tcs=[("control", 0.0, 0.0), ("edge", 10.0, 150.0), ("limit", 7.0, 270.0)],
@@ -64,14 +75,72 @@ def block_layout(key):
                 standoffs=[(0.8 * rb, a) for a in (36.0, 180.0, 324.0)], sd=8.0, tco=(10.0, 36.0))
 
 
-def zlevels():
-    """z of each interface with the plate top at z_p = 0."""
+def zlevels(key=None):
+    """z of each interface with the plate top at z_p = 0. z_stop (the tube's bottom end) is the module's own: its stroke sets it
+    (key None: the 40 mm-stroke modules). Everything else is the same for every module, since they share one rod length."""
     zb1 = -MP.PLATE_T
     zb0 = zb1 - MP.BLOCK_T
     zk0 = zb0 - MP.BREAK_T
     zh0 = zk0 - MP.HEAD_T
-    zc = zh0 - MP.ROD_L                     # coupling face (striker bottom = magnet face)
-    return dict(zb1=zb1, zb0=zb0, zk0=zk0, zh0=zh0, zc=zc, z_stop=MP.Z_P_MIN - MP.STACK)
+    zc = zh0 - MP.ROD_L                     # coupling face (striker bottom = magnet face): -211 since 2026-12-09 (was -141)
+    zmin = MP.z_p_min(key) if key else MP.Z_P_MIN
+    return dict(zb1=zb1, zb0=zb0, zk0=zk0, zh0=zh0, zc=zc, z_stop=zmin - MP.STACK)
+
+
+def zstage_span():
+    """(bottom, top) of the Z actuator's rail (module_params.ZACT): its block reaches the deepest module's bottom stop (the M50C's
+    -112) and the +8 overtravel, and the rail ends ZACT["end"] under the block's lowest position."""
+    z = zlevels()
+    a0 = z["zc"] - MP.ARM_T
+    lo = min(MP.Z_P_MIN_ALL, MP.ZSTAGE_RELEASE) + a0          # block's bottom at its lowest: -335
+    hi = MP.Z_P_MAX + a0 + MP.ZACT["block"]                   # block's top at its highest: -150
+    az0 = lo - MP.ZACT["end"]
+    az1 = az0 + MP.ZACT["rail"]
+    assert hi + MP.ZACT["end"] <= az1 + 1e-6, "the Z block's travel does not fit the rail"
+    assert hi - lo - MP.ZACT["block"] <= MP.ZACT["stroke"] + 1e-6, "the Z travel exceeds the actuator's stroke"
+    return az0, az1
+
+
+def port_plug(h):
+    """The port plug and its flange: the port insert's shape and the top of B3's body (module_params.PORT_RECT/PORT_REBATE/PORT_SEAL).
+    The plug fills the 124 x 100 port flush with the floor's top; the flange sits in the 6 mm rebate in the floor's underside, with the
+    3.53 mm face-seal groove in its top face and the two dowel holes (y +/-54) through it. The caller cuts the bore."""
+    PR, RB, PS = MP.PORT_RECT, MP.PORT_REBATE, MP.PORT_SEAL
+    zf = -MP.FLOOR_T
+    zr = zf + RB["depth"]                                       # the rebate's ceiling, z -14
+    f, g = PR["fit"], RB["fit"]
+    plug = h.rbox(-PR["x"] + f, PR["x"] - f, -PR["y"] + f, PR["y"] - f, zr - 0.01, 0.0, PR["r"] - f)
+    fl = h.rbox(-RB["x"] + g, RB["x"] - g, -RB["y"] + g, RB["y"] - g, zf, zr, RB["r"] - g)
+    s_ = h.fuse([plug, fl])
+    s_ = s_.cut(h.ring_loop("z", (0, 0, 0), (PS["x"], PS["y"]), PS["width"], (zr - PS["depth"], zr + 0.01), PS["r"]))
+    for sy in (-1, 1):
+        s_ = s_.cut(h.cyl(3.0, (0, sy * MP.DOWEL_Y, zf - 1), "z", RB["depth"] + 2))
+    return s_
+
+
+def add_port_seal(h, add, owner, step, **kw):
+    """The port's face seal: 3.53 mm FKM cord in the plug flange's groove, against the rebate's ceiling (drawn squeezed, 2.65 tall)."""
+    PS, RB = MP.PORT_SEAL, MP.PORT_REBATE
+    zr = -MP.FLOOR_T + RB["depth"]
+    per = h.loop_perimeter((PS["x"], PS["y"]), PS["r"])
+    add(f"Port O-ring, {owner} (FKM 75A, 3.53 mm cord, vulcanized splice, {per:.0f} mm; face seal on the floor rebate's ceiling)",
+        h.ring_loop("z", (0, 0, 0), (PS["x"], PS["y"]), 3.7, (zr - PS["depth"], zr), PS["r"]), h.C["black"], step, (0, -320, -60),
+        mat="fkm", bom="B2", section=True, **kw)
+    h.GLANDS["port"] = dict(kind="face", ring="cord", cs=PS["cs"], depth=PS["depth"], width=PS["width"], inner_perimeter=per, groove_mat="al",
+                            T=60.0, closure=f"{owner} flange on the floor rebate's ceiling (4 x M4 countersunk from below)")
+
+
+def add_port_insert(h, add, step=4):
+    """The 6061 port insert the round modules seal in: the plug and flange with today's Ø96 spigot bore and its 20 deg lead-in, and
+    the two M6 helical inserts (x +/-58) a person can screw a module up with (they were in the floor, which the 124 mm port now
+    leaves no room for)."""
+    zf = -MP.FLOOR_T
+    pr = MP.PORT_D / 2
+    ins = port_plug(h).cut(h.cyl(pr, (0, 0, zf - 1), "z", MP.FLOOR_T + 2))
+    ins = ins.cut(cq.Solid.makeCone(pr + 2.5 * math.tan(math.radians(20.0)) + 0.36, pr, 3.5, V(0, 0, zf - 1.0), V(0, 0, 1)))
+    add("Port insert (6061: plug flush with the floor and a 6 mm flange in the rebate; the Ø96 H7 spigot bore of S25, M50, M50C and L75; "
+        "out for B3)", ins, h.C["alu"], step, (0, 0, -150), mat="al6061", bom="B1", section=True)
+    add_port_seal(h, add, "port insert", step)
 
 
 # Zero-point arms (round 6, 2026-11-25, hot-swap.md §3.2a): the module side of the SCHUNK NSE-HT mini 88-20 pair that lpbf_low hangs under
@@ -113,11 +182,13 @@ def zp_arms(h, add, lab, step, mg):
 
 def add_build_module(h, add, key, step=4):
     m = MP.MODULES[key]
+    if m["shape"] == "rect":
+        return add_bar_module(h, add, key, step)
     C = h.C
     R, W = m["bore"] / 2, m["wall"]
     Rp, Rb = m["plate_d"] / 2, m["block_d"] / 2
     L = block_layout(key)
-    z = zlevels()
+    z = zlevels(key)
     zf = -MP.FLOOR_T
     pr = MP.PORT_D / 2
     z_stop = z["z_stop"]
@@ -281,6 +352,164 @@ def add_build_module(h, add, key, step=4):
         (0, 0, 170), mat="al6061", bom="B1", section=True, **pg)
     add(f"Bore seal {lab} (aramid felt + carbon-filled PTFE scraper)", h.tube(R, Rb - sd_ + 0.2, (0, 0, zs0 + 0.2), "z", zs1 - zs0 - 0.4),
         C["white"], step, (0, 0, 170), mat="felt", bom="B1", mcm="SEAL_PISTON", section=True, **pg)
+    add_rod_end(h, add, key, lab, z, rod_od, rod_id, step, pg)
+
+
+# B3 (tensile-bars.md §10.3; built into the model 2026-12-09): three 104 x 13 x 8 mm E8 sub-size blanks on a 112 x 51 plate, in a 112.4 x
+# 51.4 bore with R5 corners cut by wire EDM through a 316L block. The block's top is milled to the port plug and its flange (port_plug), so
+# the module fills the 124 x 100 port with the insert out; four M4 countersunk screws from below hold it (joints.py), and it has no
+# zero-point arms: B3 is swapped by hand between campaigns (modules.md §2), and the zero-point clamps hang 12 mm lower than they did so
+# its 20 mm-stroke body (bottom z -86) passes over their plates (top z -91). Under the flange the body has 10 mm walls (the study's 6 mm
+# is the minimum the bore needs; 10 carries the gland plate's face seal and its ten M4 screws). The plate can't turn in a rectangular
+# bore, so the bayonet becomes a drawbar: a pull stud under the plate, held by a ball lock in the block (est., not drawn). The stack,
+# rod (L75's 5/8 in.), rod end and Z coupling are the round modules'.
+BAR_WALL = 10.0
+
+
+def add_bar_module(h, add, key, step=4):
+    m = MP.MODULES[key]
+    C = h.C
+    bx, by = m["bore_xy"][0] / 2, m["bore_xy"][1] / 2
+    br = m["bore_r"]
+    px, py = m["plate_xy"][0] / 2, m["plate_xy"][1] / 2
+    rp = br - m["plate_clear"]
+    kx, ky = m["block_xy"][0] / 2, m["block_xy"][1] / 2
+    rk = br - MP.CLEAR["A"]["block"]
+    W = BAR_WALL
+    ox, oy = bx + W, by + W
+    L = block_layout(key)
+    z = zlevels(key)
+    zf = -MP.FLOOR_T
+    z_stop = z["z_stop"]
+    rod_od, rod_id = MP.ROD_OD, MP.ROD_ID
+    mg = dict(group="module", module="process")
+    pg = dict(group="piston", tags=("in_module",))
+    lab = key
+
+    # ---------- fixed module body ----------
+    body = h.fuse([port_plug(h), h.rbox(-ox, ox, -oy, oy, z_stop, zf + 0.01, br + W)])
+    body = body.cut(h.rbox(-bx, bx, -by, by, z_stop - 1.0, 1.0, br))
+    add(f"Build module {lab}: port plug, flange and body, one 316L block ({m['bore_xy'][0]:.1f} x {m['bore_xy'][1]:.1f} bore with R{br:.0f} "
+        f"corners by wire EDM, {W:.0f} mm walls); fills the 124 x 100 port with the insert out", body, C["ss"], step, (0, -320, -60),
+        mat="ss316l", bom="B1", section=True, **mg)
+    add_port_seal(h, add, f"module {lab}", step, **mg)
+    # gland plate: the body's outline, 14 mm, a 1.78 mm cord face seal round the bore and the two rod glands; ten M4 into the body (joints.py)
+    rg = MP.ROD_GLAND[key]
+    gs, gg = MP.GLAND_PLATE_SEAL[key], MP.GLAND_PLATE_GROOVE
+    zt = z_stop - MP.BOT_FLANGE_T
+    bf = h.rbox(-ox, ox, -oy, oy, zt, z_stop, br + W).cut(h.cyl(rg["throat_d"] / 2, (0, 0, zt - 1), "z", MP.BOT_FLANGE_T + 2))
+    gx, gy = gs["groove_xy"][0] / 2, gs["groove_xy"][1] / 2
+    bf = bf.cut(h.ring_loop("z", (0, 0, 0), (gx, gy), gg["width"], (z_stop - gg["depth"], z_stop + 0.01), gs["groove_r"]))
+    land = (MP.BOT_FLANGE_T - 2 * rg["width"]) / 3
+    zr_g = [zt + land, zt + 2 * land + rg["width"]]
+    for zg in zr_g:
+        bf = bf.cut(h.tube(rg["groove_d"] / 2, rg["throat_d"] / 2 - 0.01, (0, 0, zg), "z", rg["width"]))
+    add(f"Module {lab} bottom flange: gland plate (316L, screwed to the body's bottom face; two FKM {rg['ring']} rod glands)", bf, C["ss"], step,
+        (0, -320, -60), mat="ss316l", bom="B1", section=True, **mg)
+    per_g = h.loop_perimeter((gx, gy), gs["groove_r"])
+    add(f"Module {lab} gland-plate O-ring (FKM 75A, 1.78 mm cord, vulcanized splice, {per_g:.0f} mm; face seal on the body's bottom face)",
+        h.ring_loop("z", (0, 0, 0), (gx, gy), gg["width"] - 0.2, (z_stop - gg["depth"], z_stop), gs["groove_r"]), C["black"], step, (0, -320, -60),
+        mat="fkm", bom="B2", section=True, **mg)
+    rcs = MP.AS568[rg["ring"]][1]
+    add(f"Rod O-rings {lab} in the bottom flange (2 x FKM 75A {rg['ring']}, dynamic rod glands)",
+        h.comp([h.tube(rg["groove_d"] / 2, rod_od / 2, (0, 0, zg + (rg["width"] - rcs) / 2), "z", rcs) for zg in zr_g]), C["black"], step, (0, -320, -60),
+        mat="fkm", bom="B2", section=True, **mg)
+    h.GLANDS[f"gland_plate_{key}"] = dict(kind="face", ring="cord", cs=1.78, depth=gg["depth"], width=gg["width"], inner_perimeter=per_g,
+                                          groove_mat="ss", T=60.0, closure=f"gland plate on the body's bottom face ({key})")
+    h.GLANDS[f"rod_{key}"] = dict(kind="rod", ring=rg["ring"], cs=rcs, depth=(rg["groove_d"] - rod_od) / 2, width=rg["width"], groove_d=rg["groove_d"],
+                                  rod_d=rod_od, groove_mat="ss", T=110.0, n=2, closure=f"hollow rod through the gland plate ({key})")
+    # handle: the round modules' (riser, arm forward under the outlet plenum, the same grip block at MODULE_GRIP), its riser 8 mm in front
+    # of the body
+    G = MP.MODULE_GRIP
+    yb0, yb1 = G["y0"], G["y1"]
+    zw0, zw1 = G["z_web"]
+    ft = G["flange_t"]
+    za0, za1 = G["z_arm"]
+    rc = oy + 2.0
+    hd = h.fuse([h.box(-24, -14, -rc - 20.5, -rc + 12, zt - 4, zt), h.box(14, 24, -rc - 20.5, -rc + 12, zt - 4, zt),
+                 h.box(-24, 24, -rc - 26, -rc - 20, zt - 4, za1),
+                 h.box(-G["arm_w"] / 2, G["arm_w"] / 2, yb1 - 0.01, -rc - 25.0, za0, za1),
+                 h.box(-G["web_w"] / 2, G["web_w"] / 2, yb0, yb1, zw0, zw1),
+                 h.box(-G["flange_w"] / 2, G["flange_w"] / 2, yb0, yb1, zw1, zw1 + ft),
+                 h.box(-G["flange_w"] / 2, G["flange_w"] / 2, yb0, yb1, zw0 - ft, zw0)])
+    add(f"Module {lab} handle (6061, screwed under the gland plate; riser, arm and the same grip block at y {yb0:.0f} to {yb1:.0f})", hd, C["anod"], step,
+        (0, -320, -60), mat="al6061", bom="B1", **mg)
+
+    # ---------- plate and heater stack ----------
+    zb1, zb0, zk0, zh0 = z["zb1"], z["zb0"], z["zk0"], z["zh0"]
+    plate = h.rbox(-px, px, -py, py, zb1, 0.0, rp)
+    plate = plate.cut(h.ring_loop("z", (0, 0, 0), (px - 1.5, py - 1.5), 2.5, (-7.0, -4.0), rp - 1.5))     # gripper groove round the plate
+    plate = plate.cut(h.ring_loop("z", (0, 0, 0), (px - 1.2, py - 1.2), 2.2, (-3.0, -1.4), rp - 1.2))     # wiper groove under the top edge
+    add(f"Build plate {lab} ({m['plate_xy'][0]:.0f} x {m['plate_xy'][1]:.0f} x {MP.PLATE_T:.0f}, 6061-T6; drawbar pull stud, gripper groove; "
+        f"three 104 x 13 x 8 E8 blanks)", h.fuse([plate, h.cyl(BAYONET_R, (0, 0, zb1 - 4.0), "z", 4.0)]), C["alu_dark"], step, (0, 0, 300),
+        mat="al6061", bom="B1", section=True, **pg)
+    blk = h.rbox(-kx, kx, -ky, ky, zb0, zb1, rk).cut(h.cyl(BAYONET_R + 0.2, (0, 0, zb1 - 4.3), "z", 4.4))   # drawbar socket
+    heaters, tcs = [], []
+    ht = L["heater_top"]
+    for r, a in L["heaters"]:
+        x, y = polar(r, a)
+        blk = blk.cut(h.cyl(3.05, (x, y, zb0 - 1), "z", ht - zb0 + 1))
+        heaters.append(h.cyl(3.0, (x, y, ht - m["heater_l"]), "z", m["heater_l"]))
+    for nm, r, a in L["tcs"]:
+        x, y = polar(r, a)
+        top = zb1 - 5.0 if r < BAYONET_R + 3.5 else zb1 - 1.5
+        blk = blk.cut(h.cyl(0.6, (x, y, zb0 - 1), "z", top - zb0 + 1))
+        tcs.append(h.cyl(0.508, (x, y, zk0 - 1.0), "z", top - zk0 + 1.0))
+    add(f"Plate rim wiper {lab} (carbon-filled PTFE, cut to the rounded rectangle; keeps powder out of the hot gap)",
+        h.ring_loop("z", (0, 0, 0), (px - 1.1, py - 1.1), (bx - px) + 1.1, (-2.9, -1.5), rp - 1.1), C["white"], step, (0, 0, 300), mat="ptfe",
+        bom="B2", section=True, **pg)
+    add(f"Heater block {lab} (6061-T6, drawbar socket)", blk, C["alu"], step, (0, 0, 250), mat="al6061", bom="H1", section=True, **pg)
+    add(f"Cartridge heaters {lab} ({m['heaters']} x {m['heater_w']:.0f} W, 24 V, Ø6 x {m['heater_l']:.0f})", h.comp(heaters), C["hot"], step,
+        (0, 0, 220), mat="steel", bom="H1", section=True, **pg)
+    add(f"Type K thermocouples {lab} (control, edge, limit; 0.04 in. ungrounded, 316 sheath)", h.comp(tcs), C["yellow"], step,
+        (0, 0, 220), mat="steel", bom="H1", section=True, **pg)
+    bore_d = 3.4
+    zsh = (zk0 + MP.BREAK_T / 3, zk0 + 2 * MP.BREAK_T / 3)
+    so = []
+    for r, a in L["standoffs"]:
+        x, y = polar(r, a)
+        for z0, z1 in ((zk0, zsh[0] - 0.15), (zsh[0] + 0.15, zsh[1] - 0.15), (zsh[1] + 0.15, zk0 + MP.BREAK_T)):
+            so.append(h.cyl(L["sd"] / 2, (x, y, z0), "z", z1 - z0).cut(h.cyl(bore_d / 2, (x, y, z0 - 1), "z", z1 - z0 + 2)))
+    add(f"Macor standoff rings {lab} ({len(L['standoffs'])} standoffs x 3 rings, Ø{L['sd']:.0f}, cut from 8489K75 rod; thermal break)", h.comp(so),
+        C["white"], step, (0, 0, 200), mat="macor", bom="H1", section=True, **pg)
+    sh = []
+    for zz in zsh:
+        d = h.rbox(-(kx - 1.0), kx - 1.0, -(ky - 1.0), ky - 1.0, zz - 0.15, zz + 0.15, rk - 1.0)
+        for r, a in L["standoffs"]:
+            x, y = polar(r, a)
+            d = d.cut(h.cyl(bore_d / 2, (x, y, zz - 1), "z", 2))
+        for r, a in L["heaters"]:
+            x, y = polar(r, a)
+            d = d.cut(h.cyl(3.4, (x, y, zz - 1), "z", 2))
+        for nm, r, a in L["tcs"]:
+            x, y = polar(r, a)
+            d = d.cut(h.cyl(1.2, (x, y, zz - 1), "z", 2))
+        sh.append(d)
+    add(f"Radiation shields {lab} (2 x 0.3 mm polished 316, clamped between the Macor rings)", h.comp(sh), C["ss"], step, (0, 0, 190), mat="ss316l",
+        bom="H1", section=True, **pg)
+    head = h.rbox(-kx, kx, -ky, ky, zh0, zh0 + MP.HEAD_T, rk)
+    zs0, zs1 = zh0 + 6.0, zh0 + 12.0
+    sd_ = 3.0
+    head = head.cut(h.ring_loop("z", (0, 0, 0), (kx - sd_, ky - sd_), sd_ + 1.0, (zs0, zs1), max(rk - sd_, 0.5)))
+    head = head.cut(h.cyl(5.0, (0, 0, zh0 + 7.0), "z", MP.HEAD_T))
+    head = head.cut(h.cyl(rod_od / 2 + 0.02, (0, 0, zh0 - 1), "z", 9.0))
+    for r, a in L["heaters"]:
+        x, y = polar(r, a)
+        head = head.cut(h.cyl(4.0, (x, y, zk0 - 8.0), "z", 8.1))
+    for nm, r, a in L["tcs"]:
+        x, y = polar(r, a)
+        head = head.cut(h.cyl(1.6, (x, y, zk0 - 3.0), "z", 3.1))
+    add(f"Piston head {lab} (6061-T6, cool side of the break)", head, C["alu"], step, (0, 0, 170), mat="al6061", bom="B1", section=True, **pg)
+    add(f"Bore seal {lab} (aramid felt + carbon-filled PTFE scraper, cut to the rounded rectangle)",
+        h.ring_loop("z", (0, 0, 0), (kx - sd_ + 0.2, ky - sd_ + 0.2), (bx - kx) + sd_ - 0.2, (zs0 + 0.2, zs1 - 0.2), max(rk - sd_ + 0.2, 0.5)),
+        C["white"], step, (0, 0, 170), mat="felt", bom="B1", mcm="SEAL_PISTON", section=True, **pg)
+    add_rod_end(h, add, key, lab, z, rod_od, rod_id, step, pg)
+
+
+def add_rod_end(h, add, key, lab, z, rod_od, rod_id, step, pg):
+    """The hollow rod from the piston head down to the rod end, the rod end's feedthrough block and its striker (every module)."""
+    C = h.C
+    zc, zh0 = z["zc"], z["zh0"]
     zr0 = zc + MP.ROD_END_T
     rod_lab = "3/8 in. x 0.035 in." if key == "S25" else "5/8 in. x 0.065 in."
     add(f"Hollow piston rod {lab} ({rod_lab} seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
@@ -340,23 +569,25 @@ def add_zstage(h, add, step=3):
     zc = z["zc"]                                         # coupling face at z_p = 0
     a0 = zc - MP.ARM_T
     ax0, ax1, ay0, ay1 = -23.0, 23.0, 66.0, 94.0
-    car_lo, car_hi = min(MP.Z_P_MIN, MP.ZSTAGE_RELEASE) + a0, MP.Z_P_MAX + a0 + 40.0
-    az0, az1 = car_lo - 3.0, car_hi + 3.0
+    # since 2026-12-09: THK KR2602A-0160 at its real 250 mm rail, z -347.5..-97.5 (zstage_span); it was a 99 mm travel envelope
+    az0, az1 = zstage_span()
+    ZA = MP.ZACT
     zg = dict(group="zstage")
     sx, sy = ZSERVO["x"], ZSERVO["y"]
     # 108 (was 100) deep in y. Round 6: x -45..48 (was -40..100: it carried the servo at x 64). Its four counterbored M5 screws (joints.py)
     # sit either side of the 60 mm bracket, at x -37 and x 40, so each head comes straight down past the bracket (>= 2.75 mm) when undone
     # (operations.md A2.36: at x -33 the two left heads were 1.25 mm under the widened bracket)
     add("Z mounting flange (bolted under the floor)", h.box(-45, 48, 60, 108, zf - 10, zf), C["alu"], step, (0, 120, 0), mat="al6061", bom="M3")
-    add("Z actuator body (KR-class U-rail, 2 mm lead, 100 mm stroke class)", h.box(ax0, ax1, ay0, ay1, az0, az1), C["steel"], step,
-        (0, 160, 0), mat="steel", mass_kg=1.4, bom="M3", mcm="ACT_Z")
+    add(f"Z actuator body ({ZA['model']}: KR26 U-rail, {ZA['lead']:.0f} mm lead, {ZA['stroke']:.0f} mm stroke, {ZA['rail']:.0f} mm rail)",
+        h.box(ax0, ax1, ay0, ay1, az0, az1), C["steel"], step, (0, 160, 0), mat="steel", mass_kg=2.1, bom="M3", mcm="ACT_Z")
     # the bracket and belt housing run back from the actuator to the servo (2:1 belt, y 80 to y 130), 60 wide, cantilevered 52 mm behind
     # the flange's back edge
     bh = h.box(-30.0, 30.0, ay0 - 4, sy + 30.0, az1, zf - 10).cut(h.cyl(19.2, (sx, sy, az1 - 1), "z", 3.0)).cut(h.cyl(5.0, (sx, sy, az1), "z", 25))
     add("Z bracket + fold-back belt housing (2:1)", bh, C["anod"], step, (0, 160, 0), mat="al6061", bom="M3")
     add("Z servo (ClearPath-SD, NEMA 23, folded)", h.place(h.servo_nema23(100.0, 18.0), (sx, sy, az1), (0, 1, 0), (0, 0, 1)),
         C["motor"], step, (0, 200, 0), mat="misc", mass_kg=1.6, bom="M2")
-    add("Z carriage", h.box(-21, 21, 56, ay0, a0, a0 + 40.0), C["steel"], step, (0, 160, 0), mat="steel", bom="M3", **zg)
+    add("Z carriage (the KR26's long block, ~65 mm)", h.box(-21, 21, 56, ay0, a0, a0 + ZA["block"]), C["steel"], step, (0, 160, 0), mat="steel",
+        bom="M3", **zg)
     arm = h.rbox(-30, 30, -22, 56, a0, zc, 6).cut(h.cyl(12.7, (0, 0, zc - 7.0), "z", 7.1))
     add("Z lift arm (6061, 12 mm, pot-magnet coupling)", arm, C["alu"], step, (0, -150, 0), mat="al6061", bom="M3", **zg)
     add("Pot magnet (NdFeB in a steel cup, Ø25 x 7, 44 lbf, holds the rod's striker)", h.cyl(12.5, (0, 0, zc - 7.0), "z", 7.0), C["steel"], step,

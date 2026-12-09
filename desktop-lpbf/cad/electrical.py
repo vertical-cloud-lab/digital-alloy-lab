@@ -19,7 +19,8 @@ import cadquery as cq
 from OCP.BRepExtrema import BRepExtrema_DistShapeShape
 
 OUT = Path(__file__).resolve().parents[1] / "analysis" / "out" / "electrical"
-Z_TRAY = -212.0                     # lpbf_low.py: -160 - (foot body + stem)
+import module_params as _MP  # noqa: E402  (pure Python)
+Z_TRAY = -212.0 - _MP.FRAME_RISE    # lpbf_low.py: -160 - FRAME_RISE - (foot body + stem) = -352 since the frame rose 140 mm (2026-12-09)
 TRAY_INNER = (2426.0, 840.0)
 U = 44.45
 

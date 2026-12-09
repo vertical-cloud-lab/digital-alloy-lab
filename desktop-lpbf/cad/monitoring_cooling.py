@@ -26,7 +26,8 @@ import math
 # ------------------------------------------------------------------------------------------------- the guard (lpbf_low.py §12)
 # mirrored from lpbf_low.build() (gx0, gx1, gy0, gy1, gz0 = z_base1, gz1 = z_bridge1 + galvo riser + GALVO_H + 3); draw()
 # checks them against the drawn panels
-GUARD = dict(x0=-420.0, x1=310.0, y0=-265.0, y1=215.0, z0=-160.0, z1=366.11, panel_t=1.5, frame=20.0,
+# z0 is the base plates' top: -300 since the frame rose 140 mm (2026-12-09; was -160)
+GUARD = dict(x0=-420.0, x1=310.0, y0=-265.0, y1=215.0, z0=-300.0, z1=366.11, panel_t=1.5, frame=20.0,
              panel="5052 sheet 0.063 in. (1.6 mm), bare (bom.csv S9)", door_window=(-300.0, 160.0, -120.0, 326.11))
 
 # ------------------------------------------------------------------------------------------------- chevron light trap

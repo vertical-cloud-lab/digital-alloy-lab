@@ -205,10 +205,9 @@ def add_joints(h, parts, add, module="M50"):
     items = []
     for x in (-140.0, -100.0, -60.0, -20.0, 20.0, 60.0, 100.0, 140.0):
         for y in (-by, by):
-            if y > 0 and abs(x) < 40:      # 2026-12-09: the upper inlet slot (x +/-50, z 110-114; decisions.md item 8) runs where these two were
-                continue
-            xx = math.copysign(42.0, x) if (y < 0 and abs(x) < 40) else x     # clear of the cover-slide drawer slot
-            items.append(((xx, y, lz1), mZ))
+            if abs(x) < 40:      # 2026-12-09: the upper inlet slot (x +/-50, z 110-114; decisions.md item 8) runs where the back two were,
+                continue         # and the Ø4 in. slide's drawer slot (x +/-53.5) where the front two were (at x +/-42, moved from +/-20)
+            items.append(((x, y, lz1), mZ))
     for x in (-(ix + 11.8), ix + 11.8):
         for y in (-35.6, 35.6):
             items.append(((x, y, lz1), mZ))
@@ -273,26 +272,47 @@ def add_joints(h, parts, add, module="M50"):
     # retainers are gone: their knurled heads hung 6 mm under the tabs, in the path of the overflow jar's toggle clamp (now at x 94) on the
     # module's way out, and a robot can't turn them. The tabs keep their Ø6.8 holes and the floor its two M6 inserts: a person can still
     # screw a module up with two plain M6 x 16 (hand fallback, e.g. with the release air off and a module's arms removed).
-    cut_parts(parts, "Chamber floor plate", [hole(p, n, MP.FLANGE_T - 0.01, MP.FLANGE_T + 12.0, insert_od(ins6)) for p, n in items] +
-              [hole(p, n, MP.FLANGE_T + 12.0 - 0.01, MP.FLANGE_T + 13.5, 6.0) for p, n in items])
-    add_fasteners(h, add, "module_flange", "Helical inserts for the module screws, M6 x 12 18-8, in the floor", ins6,
-                  [((p[0], p[1], zf), Z) for p, n in items], 5, "B2", explode=(0, 0, -40))
+    # 2026-12-09: the floor's two M6 inserts are gone: x +/-58 is inside the 124 x 100 port now, and in the port insert they would leave a
+    # 0.25 mm wall. The zero-point clamps hold the round modules; B3 is held by the port screws (below)
     dw = find("dowel", 6, 20)
+    zr = zf + MP.PORT_REBATE["depth"]               # the rebate's ceiling, z -14: the dowels press 8 mm into it, pass the plug flange's 6 mm
     add_fasteners(h, add, "module_dowels", "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground "
-                  "to 2 mm lands across x), Ø6 x 20 316, pressed into the floor", dw,
-                  [((0.0, s * MP.DOWEL_Y, zf + 10.0), mZ) for s in (1, -1)], 3, "B2", explode=(0, 0, -40))
+                  "to 2 mm lands across x), Ø6 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange", dw,
+                  [((0.0, s * MP.DOWEL_Y, zr + 8.0), mZ) for s in (1, -1)], 3, "B2", explode=(0, 0, -40))
     dp = [p for p in parts if p.name.startswith("Locating dowel")][-1]
     dp.shape = dp.shape.cut(*[cq.Solid.makeBox(20, 10, 30, V(-10, -MP.DOWEL_Y + s, zf - 25)) for s in (1.0, -11.0)])
     JOINT_NOTES["module_flange"] = ("Swapped by a person between campaigns. The dowel and diamond pin locate the module; the "
-                                    "screws only hold it up (the loads are < 0.2 kN against ~6 kN of preload). "
+                                    "zero-point clamps hold it up (B3: the port screws). "
                                     "See hot-swap.md for the robot-swap alternatives.")
+
+    # port plug (2026-12-09): the port insert (round modules) or B3's body, 4 x M4 x 10 flat head from below through the 6 mm flange into
+    # M4 x 4 helical inserts in the rebate's ceiling, inside the face seal (blind)
+    _KEY[0] = "port"
+    fhp, ins4p = find("fhcs", 4, 10), find("insert", 4, 4)
+    owner = "Build module B3" if MP.MODULES[module]["shape"] == "rect" else "Port insert"
+    items = [((x, y, zf), Z) for x, y in MP.PORT_SCREWS]
+    dkp = float(FS.CATALOG[fhp].get("dk", 8.0))
+    mgp = float(FS.CATALOG[fhp].get("margin", 0.1)) + 0.05
+    cskp = mgp + (dkp + 0.2 - CLEAR[4]) / 2
+    cut_parts(parts, owner, [hole(p, n, -0.01, mgp, dkp + 0.2) for p, n in items] + [cone(p, n, mgp - 0.001, cskp, dkp + 0.2, CLEAR[4]) for p, n in items] +
+              [hole(p, n, cskp - 0.01, MP.PORT_REBATE["depth"] + 0.01, CLEAR[4]) for p, n in items])
+    cut_parts(parts, "Chamber floor plate", [hole(p, n, MP.PORT_REBATE["depth"] - 0.01, MP.PORT_REBATE["depth"] + 4.0, insert_od(ins4p)) for p, n in items] +
+              [hole(p, n, MP.PORT_REBATE["depth"] + 4.0 - 0.01, MP.PORT_REBATE["depth"] + 5.5, 4.0) for p, n in items])
+    pg_ = dict(group="module") if owner.startswith("Build module") else {}
+    add_fasteners(h, add, "port", f"Port screws, M4 x 10 316 flat head, through the {'module' if pg_ else 'insert'}'s flange", fhp, items, 4, "B2",
+                  explode=(0, 0, -40), **pg_)
+    add_fasteners(h, add, "port", "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate", ins4p,
+                  [((x, y, zr), Z) for x, y in MP.PORT_SCREWS], 5, "B2", explode=(0, 0, -40))
+    JOINT_NOTES["port"] = ("Four M4 flat-head screws hold the port insert (or B3's body) up against the rebate's ceiling and squeeze its 3.53 mm "
+                           "face seal (~1.4 kN for 470 mm of cord at 25 %, ~0.35 kN a screw); under vacuum the flange bears on the ceiling "
+                           "and the screws carry nothing. Changed by hand with the module between campaigns.")
 
     # ---------------- 3. heater stack: block - Macor rings and shields - piston head ----------------
     key = module
     _KEY[0] = f"stack_{key}"
     m = MP.MODULES[key]
     L = ML.block_layout(key)
-    zl = ML.zlevels()
+    zl = ML.zlevels(key)
     zb0_, zh0, zk0 = zl["zb0"], zl["zh0"], zl["zk0"]
     if key == "S25":
         d, Ls, cbd, cbh, ins_pn = 2.5, 30, 4.6, 3.2, find("insert", 2.5, 3.8)
@@ -343,13 +363,21 @@ def add_joints(h, parts, add, module="M50"):
     zst = zl["z_stop"]
     pn4 = find("shcs", 4, 16)
     pn4g = find("shcs", 4, 20)                      # 14 mm gland plate (two rod glands) + 6 mm into the collar
-    g_angs, g_clear = gland_screw_angles(rbc)       # round 6: clear of the rod end's feedthrough block (A1.20, M7.1)
-    GLAND_ANGLES[key] = (g_angs, g_clear)
-    items = [((*polar(rbc, a), zst - MP.BOT_FLANGE_T), Z) for a in g_angs]
+    if m["shape"] == "rect":                        # B3: ten M4 x 20 into the 316L body's bottom face, 3 mm in from its outer edge
+        ox_, oy_ = m["bore_xy"][0] / 2 + ML.BAR_WALL, m["bore_xy"][1] / 2 + ML.BAR_WALL
+        rc = oy_ + 2.0
+        g_xy = [(s * (ox_ - 3.0), 0.0) for s in (-1, 1)] + [(s * x, -(oy_ - 3.0)) for s in (-1, 1) for x in (8.0, 45.0)] + \
+               [(s * x, oy_ - 3.0) for s in (-1, 1) for x in (20.0, 45.0)]
+        GLAND_ANGLES[key] = ([], 0.0)
+        items = [((x, y, zst - MP.BOT_FLANGE_T), Z) for x, y in g_xy]
+    else:
+        g_angs, g_clear = gland_screw_angles(rbc)   # round 6: clear of the rod end's feedthrough block (A1.20, M7.1)
+        GLAND_ANGLES[key] = (g_angs, g_clear)
+        items = [((*polar(rbc, a), zst - MP.BOT_FLANGE_T), Z) for a in g_angs]
     cut_parts(parts, f"Module {key} bottom flange", [hole(p, n, -0.01, MP.BOT_FLANGE_T + 0.01, CLEAR[4]) for p, n in items])
     cut_parts(parts, f"Build module {key}", [hole(p, n, MP.BOT_FLANGE_T - 0.01, MP.BOT_FLANGE_T + MP.COLLAR_T + 0.01, 4.0) for p, n in items])
-    add_fasteners(h, add, f"gland_{key}", f"Gland-plate screws {key}, M4 x 20 316, into the welded collar", pn4g, items, 4, "B1",
-                  group="module", explode=(0, -320, -60))
+    add_fasteners(h, add, f"gland_{key}", f"Gland-plate screws {key}, M4 x 20 316, into the " + ("body's bottom face" if m["shape"] == "rect" else "welded collar"),
+                  pn4g, items, 4, "B1", group="module", explode=(0, -320, -60))
 
     # handle: 2 x M4 x 10 up into the gland plate
     hx = min(19.0, 0.47 * rc)
@@ -358,8 +386,12 @@ def add_joints(h, parts, add, module="M50"):
     cut_parts(parts, f"Module {key} handle", [hole(p, n, -0.01, 4.01, CLEAR[4]) for p, n in items])
     cut_parts(parts, f"Module {key} bottom flange", [hole(p, n, 3.99, 12.0, 4.0) for p, n in items])
     add_fasteners(h, add, f"handle_{key}", f"Handle screws {key}, M4 x 10 316", pn4s, items, 4, "B1", group="module", explode=(0, -320, -60))
-    lay = ("on the even 60 deg pattern" if abs(g_angs[1] - g_angs[0] - 60.0) < 1e-6 else
-           f"spread every {g_angs[1] - g_angs[0]:.1f} deg over {g_angs[0]:.1f}-{g_angs[-1]:.1f} deg, behind the rod end's feedthrough block")
+    if m["shape"] == "rect":
+        lay = "round the body's outline, 3 mm in from its outer edge (ten M4; B3's body is 316L with 10 mm walls)"
+        g_clear = 0.0
+    else:
+        lay = ("on the even 60 deg pattern" if abs(g_angs[1] - g_angs[0] - 60.0) < 1e-6 else
+               f"spread every {g_angs[1] - g_angs[0]:.1f} deg over {g_angs[0]:.1f}-{g_angs[-1]:.1f} deg, behind the rod end's feedthrough block")
     JOINT_NOTES[f"gland_{key}"] = ("Replaces a welded bottom flange. A 316L collar welded round the tube end takes 6 x M4; the plate "
                                    "seals on the tube end and collar with a 1.78 mm FKM face O-ring. The plate comes off with the stack, "
                                    "down out of the bore, to replace the rod O-rings or clean out powder that passed the bore seal. "
@@ -466,13 +498,13 @@ def add_joints(h, parts, add, module="M50"):
 
     # ---------------- 8. window: flange to lid (6 x M4 x 16, M4 x 4 inserts: the drawer slot is 5 mm under the lid top) ----------------
     ins44 = find("insert", 4, 4)
-    items = [((*polar(40.0, 60.0 * k), lz1 + 12.0), mZ) for k in range(6)]
+    items = [((*polar(58.0, 60.0 * k), lz1 + 12.0), mZ) for k in range(6)]          # r 58 (was 40): the Ø132 flange round the Ø100 window
     cut_parts(parts, "Window flange", [hole(p, n, -10.01, 0.0, CBORE[4][0]) for p, n in items] + [hole(p, n, -0.01, 12.01, CLEAR[4]) for p, n in items])
     cut_parts(parts, "Chamber lid", [hole(p, n, 12.0, 16.0, insert_od(ins44)) for p, n in items] + [hole(p, n, 15.99, 16.5, 4.0) for p, n in items])
     add_fasteners(h, add, "window", "Window-flange screws, M4 x 16 316", pn4, items, 7, "L7", explode=(0, 0, 360))
     add_fasteners(h, add, "window", "Window-flange helical inserts, M4 x 4 18-8, in the lid", ins44,
                   [((p[0], p[1], lz1), mZ) for p, n in items], 7, "L7", explode=(0, 0, 300))
-    items = [((*polar(32.0, 30.0 + 60.0 * k), lz1 + 27.0), mZ) for k in range(6)]
+    items = [((*polar(58.0, 30.0 + 60.0 * k), lz1 + 27.0), mZ) for k in range(6)]   # r 58 (was 32), between the flange screws
     pn310 = find("shcs", 3, 10)
     cut_parts(parts, "Window retaining ring", [hole(p, n, -0.01, 5.01, CLEAR[3]) for p, n in items])
     cut_parts(parts, "Window flange", [hole(p, n, 4.99, 11.5, 3.0) for p, n in items])
