@@ -38,8 +38,8 @@ Nothing here has been checked against a measurement.
   left as at fe33e78. A porous strip across the slot channel (not a key; a
   Darcy zone 3 mm thick, sized for about 300 Pa at the channel's mean 3 m/s; coarse mesh) evens the exit to a CoV
   of 20 % and cuts the peak shear to 0.21 Pa (9 % of the plate over 0.118 Pa), with no fume escaping; but the jet
-  arrives slower than PR 339's (2.50 m/s over the plate, 39 % of the blanks at 2.5 m/s or more), for reasons not
-  yet run down (§5).
+  arrives slower than PR 339's (2.50 m/s over the plate, 39 % of the blanks at 2.5 m/s or more), most likely
+  because the model's porous zone leaves the jets' turbulence undamped (§5).
 - **What it needs** (outside T3's keys): something in the slot channel that spreads the jets (a porous strip or
   stacked fine screens across the channel), and something that keeps the feed's jet off the distributor (a deflector
   in the plenum in front of the feed bore, or the feed brought in at the plenum's end). The strip test in §5
@@ -89,7 +89,7 @@ the 2.5 m/s contour in orange; flow along +y from the slot (y -24) to the collec
   bed; tracers released 0.5, 1, 2 and 3 mm up on a 2 mm grid over the plate and followed by `post.py`'s `trace()`,
   as PR 339 did; the slot's flow along x 0.5 mm inside the exit, averaged over its 4 mm height, at 0.25 mm pitch; the
   flow through each hole (the y-velocity sampled over the hole at the web's mid-plane: the point-interpolated field
-  goes to zero at the hole walls, so these sum to 55–85 % of the 86 L/min; only their spread is used); the ports'
+  goes to zero at the hole walls, so the holes of a row sum to 45–87 % of the 86 L/min; only their spread is used); the ports'
   flows; and the pressures at probes along the gas path.
 
 ## 2. Against PR 339's uniform slot
@@ -106,8 +106,8 @@ the 2.5 m/s contour in orange; flow along +y from the slot (y -24) to the collec
 | fume caught / escaped / stalled | 97 % / 0.3 % / – | 65 % / 20.0 % / 15 % | 76 % / 11.2 % / 12 % | 88 % / 4.5 % / 7 % | 84 % / 2.6 % / 13 % | 83 % / 0.0 % / 17 % |
 
 Every blank PR 339 had at 2.5 m/s or more over 99 % of its area is at 34–50 % here, on every mesh. At 1 and 5 mm up
-the picture is the same (blanks 38–45 % and 30–41 % at 2.5 m/s or more). "Stalled" tracers end in the dead lanes or
-at the collector's lower lip.
+the picture is the same (blanks 38–45 % and 30–41 % at 2.5 m/s or more). "Stalled" tracers neither reach the
+collector nor leave the region within 600 mm of path (the slow lanes, the layer next to the bed).
 
 ## 3. The slot exit and the manifolds
 
@@ -168,7 +168,8 @@ are within 1 % and the order iteration does not settle, so read these as converg
 - **Converged:** the slot exit's CoV (0.90 at 0.25 mm on the medium and fine meshes; 0.81 in a 4 mm average, GCI
   6 %), the near-nozzle blank's mean (2.64, 2.63 m/s), the port split.
 - **Not converged:** the speeds over the downstream blanks, the shares at 2.5 m/s, the peak shear and the fume
-  caught move by 10–35 % from mesh to mesh without a trend. These depend on where the streaks run and how sharp they
+  caught move by 10–35 % from mesh to mesh without converging (the fume caught rises with each
+  refinement: 65, 76, 88 %). These depend on where the streaks run and how sharp they
   are, which a steady RANS model of unsteady jets, averaged over a few hundred iterations, does not pin down; the
   fine mesh also had the fewest iterations. The spread (35–47 % of the blanks at 2.5 m/s, 40–48 % of the plate over
   0.118 Pa) is the uncertainty to carry, and it does not touch the conclusion.
@@ -208,9 +209,10 @@ as-drawn coarse solution, the last 250 averaged:
 - **The bed:** no streaks; the blanks are at 1.7 m/s at the slowest; shear at most 0.21 Pa, 9 % of the plate over
   0.118 Pa (as drawn: 0.96 Pa and 47 %); no tracer escapes (17 % stall in the slow layer 0.5–1 mm up).
 - **But the jet arrives slower than PR 339's:** 2.50 m/s over the plate (PR 339: 2.88), 2.73 / 2.47 / 2.25 m/s
-  over the three blanks, so 39 % of the blanks' area is at 2.5 m/s or more (13 % of the far blank). Why the same
-  flow carries less speed here than PR 339's flat slot profile is not run down: the coarse mesh, the 6 mm of
-  channel after the strip and the profile across the slot's height are the suspects. A medium-mesh run with the
+  over the three blanks, so 39 % of the blanks' area is at 2.5 m/s or more (13 % of the far blank). One suspect stands out:
+  at the exit the strip case's turbulence intensity is about 30 % (as drawn, about 65 %), made by the jets upstream
+  of the strip. The model's porous zone does not damp it, as a real strip or screen would, so the jet spreads and
+  slows faster than a quiet, flat one; the coarse mesh and the 6 mm of channel after the strip may add to it. A medium-mesh run with the
   strip and a feed deflector, against PR 339's inlet profile, comes before any design.
 - It costs about 190 Pa more at the feed (1693 against 1500 Pa static at the fitting).
 
