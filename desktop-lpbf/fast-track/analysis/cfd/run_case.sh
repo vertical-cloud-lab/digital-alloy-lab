@@ -8,6 +8,7 @@
 #   run_case.sh <case> copymesh <src> buoyant     # rhoReactingBuoyantFoam on <src>'s mesh
 #   run_case.sh <case> map <src> pimple           # pimpleFoam (time-averaged) from <src>'s steady solution
 #   run_case.sh <case> recon                      # reconstruct the time directories left in <case>/processor*
+#   run_case.sh <case> mesh mapfrom <src> solve   # FT-1T3 mesh study: start from <src>'s solution on another mesh
 #   run_case.sh <case> leak <src>                 # round 3: O2 from the lid seam on <src>'s solved cross-flow
 #   run_case.sh <case> heat <src>                 # round 3: buoyantSimpleFoam (200 C bed and block) from <src>
 #
@@ -41,6 +42,10 @@ while [ $# -gt 0 ]; do
       shift 2 ;;
     solve)
       par simpleFoam; shift ;;
+    mapfrom)    # FT-1T3 mesh study: start from <src>'s last solution on another mesh of the same geometry (mapFields)
+      SRC=$(realpath "$2"); MOUNTS+=(-v "$SRC":/src:ro)
+      CMD+='mapFields /src -consistent -sourceTime latestTime > log.mapFields 2>&1; rm -f 0/*Mean* 0/wallShearStress* 0/yPlus*; '
+      shift 2 ;;
     map)        # start from <src>'s last solution (same mesh), then run pimpleFoam
       SRC=$(realpath "$2"); MOUNTS+=(-v "$SRC":/src:ro)
       CMD+='rm -rf constant/polyMesh; cp -r /src/constant/polyMesh constant/; '
