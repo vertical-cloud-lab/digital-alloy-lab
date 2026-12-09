@@ -1,5 +1,26 @@
 # Robot tending: every job planned and audited the byu-vcl PR 318 way
 
+> **Update 2026-12-09 (later; [`decisions.md`](decisions.md) item 4): the tensile-bar modules, B3 and the M50C, with the
+> frame 140 mm taller.** The tray stays on the VLM's table, so the chamber, and the bin under it, are now 140 mm higher above
+> the MiR. **All 27 jobs pass** ([`ops_tensile_2026_12_09.md`](analysis/out/robot/ops_tensile_2026_12_09.md), which sets
+> each one against the run before): M50's 14, the plate, module and bin jobs on S25, L75 and the M50C, and the bin on B3.
+> What moved:
+> - **Build module out:** the round modules' Ø96 bore is in the new port insert, so the job now counts the insert as a
+>   fixture of the 40 mm drop, as it counts the floor plate. Until it did, the module touched it in 6 frames at the
+>   spigot's 0.1 mm fit. The job's tightest pair is now the floor plate at 2.8 mm (it was the Z mounting flange at 0.5,
+>   and that flange has since moved back for B3).
+> - **Chamber door close by its actuator:** from the MiR at x 0, the wrist camera touched the draw-latch actuators in 15
+>   frames. The job now tries five MiR positions and passes from x 450, 30.8 mm clear (it was 20.1 from x 0).
+> - **Overflow bin out:** the elbow's peak torque is 57.8 % of its limit on every module (it was 50.5 %).
+> - **Blade cartridge out:** the tightest pair is now the wrist camera and the VLM's header, 2.8 mm (it was the cartridge
+>   and the recoater's ball nut, 2.0 mm).
+>
+> **B3's plate is not a robot job.** The plate fingers close along x, across the plate. B3's plate is 112 mm along x,
+> more than the 2F-85's 85 mm stroke, and a plate in a rectangular bore can't take the bayonet's twist. Run anyway, the
+> drawbar job failed in all five MiR positions, with the held plate in the floor plate. B3's plate comes out by hand, as its
+> module goes in and out by hand between campaigns, until fingers that grip it across its 51 mm are designed. `ops.py`
+> leaves both plate jobs off B3's list.
+
 > **Update 2026-12-06 (decisions.md items 9 and 10, [`powder-recovery.md`](powder-recovery.md)): the overflow is a bin on two
 > cranks, the recoater carries a brush cartridge between alloys, and the vacuum has a fourth lane.** The funnel, the jar and
 > the toggle clamp are gone, and with them the job `overflow_jar` and the one step no job could do, taking that clamp off.

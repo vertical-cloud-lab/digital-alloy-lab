@@ -1405,8 +1405,12 @@ def main():
         todo = [j for j in jobs if module == "M50" or j in FOR_MODULES]
         if C._MP.MODULES[module].get("shape") == "rect":
             # B3 (2026-12-09) has no zero-point arms: four M4 screws from below hold it in the port, and a person swaps it between
-            # campaigns (modules.md §2), so the robot's module swap is not one of its jobs
-            todo = [j for j in todo if j != "module_swap"]
+            # campaigns (modules.md §2), so the robot's module swap is not one of its jobs. Nor are the plate jobs: the plate fingers
+            # close along x, across the plate, and B3's plate is 112 mm along x, past the 2F-85's 85 mm stroke; a plate in a
+            # rectangular bore can't take the bayonet's twist either. Run anyway on 2026-12-09 (the job reads plate_d, 51 mm, as a
+            # disc's diameter), the drawbar failed in all five MiR positions, the held plate in the floor plate. B3's plate comes
+            # out by hand until fingers that grip it across its 51 mm are designed
+            todo = [j for j in todo if j not in ("module_swap", "plate_drawbar", "plate_bayonet")]
         if not todo:
             continue
         cell = Cell(module)
