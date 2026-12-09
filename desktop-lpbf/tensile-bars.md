@@ -122,9 +122,12 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
       $5,000–8,500.
   - **C: three upright bars fit on the M50,** inside today's lid stack, with up to six for the same 517 g a build.
     The L75 needs 1,165 g. The Z actuator is THK's stock KR2602A-0160. Cost: about **$5,000–10,000**.
-  - **Standard parts:** three bars need none that two bars don't. The one unstocked part is the window. Two bars
-    already need more clear aperture than a Ø3 in. window gives, and Edmund's 1064 nm line jumps from Ø76.2 to Ø127
-    mm.
+  - **Standard parts:** three bars need none that two bars don't. The window is the one part outside a 1064 nm
+    laser-line catalog: two bars already need more clear aperture than that line's largest, Edmund's Ø76.2 mm, gives
+    (68.6 mm clear). The nearest catalog part is Edmund's Ø100 × 5 mm fused-silica window with a broadband NIR coat
+    (#29-606, 90 mm clear, about $1,000), which covers two bars or three. Its coat reflects up to 1 % a surface at
+    1064 nm, against a laser-line coat's 0.25 %. (An earlier draft named a Ø127 mm laser-line window; that part is
+    Ø12.7 mm.)
   - **Smaller plates:** they still swap in beside the bar module. A 10 mm build of density cubes needs at least 26 g on
     the S25, 70 g on the M50, 138 g on the L75 and 36 g on FT-1's Ø40, and 15 g on a Ø25 sleeve, which would be new.
   - **What I recommend (§10.8):**
@@ -453,9 +456,10 @@ apart, 3 mm from the edges.
   M50's Ø41 (S25 and L75 keep the fixed Ø36; optics.md §9.3), and BOM F5 already budgets three.
 - **Window.** The beam is 76 × 23 mm at the window's clear aperture (Ø79 if round), against the drawn Ø45.72. Two ways to
   pass it:
-  - **A Ø4 in. fused-silica window**, AR 1064, the same family as Edmund 38-990. Under 1 bar across a Ø96 clear aperture,
-    5 mm of fused silica gives a safety factor of about 5 (Edmund's formula, modulus of rupture 50 MPa), so the drawn 9.5 mm is
-    ample.
+  - **A Ø4 in. fused-silica window**, AR 1064. Under 1 bar across a Ø96 clear aperture, 5 mm of fused silica gives a
+    safety factor of about 5 (Edmund's formula, modulus of rupture 50 MPa), so the drawn 9.5 mm is ample. *Checked
+    2026-12-09 (§10.7):* Edmund 38-990's 1064 nm laser-line family stops at Ø76.2 mm, so the nearest catalog part is
+    Edmund's Ø100 × 5 mm NIR II window (#29-606), with a broadband coat.
   - **A rectangular window about 90 × 40 mm.**
 
   Either way the window flange's bore grows from Ø42 to about 78 × 23 mm, or Ø81 if round, and the retaining ring from
@@ -608,7 +612,7 @@ apart, 3 mm from the edges.
 
 | Item | Low | High | Basis |
 |---|---|---|---|
-| Ø4 in. fused-silica window, AR 1064 | 500 | 900 | the Ø2 in. Edmund 38-990 is $295 (BOM L7); a Ø4 in. window of the same grade costs two to three times as much (estimate) |
+| Ø4 in. fused-silica window, AR 1064 | 500 | 900 | the Ø2 in. Edmund 38-990 is $295 (BOM L7); a Ø4 in. window of the same grade costs two to three times as much (estimate). Checked 2026-12-09: Edmund's Ø100 × 5 mm λ/10 NIR II window (#29-606) lists at $905, and the same in 8 mm, 1λ (#29-629) at $625 (§10.7) |
 | Cover slides for the bigger opening, a pack | 300 | 600 | estimate |
 | 316L block for the body, 6061 for plate, heater block, head and field stop, a floor insert blank | 500 | 900 | bar and plate prices in [`outsourcing.md`](outsourcing.md) (estimate) |
 | Wire EDM of the rectangular bore, outside | 300 | 1,300 | 4–7 h at $65–180/h ([`outsourcing.md`](outsourcing.md)) |
@@ -1423,20 +1427,32 @@ Three bars don't move either machine off a stocked part that two bars keep:
 | FT-1's Z stage, scan head and lens | X-VSR20A; hurrySCAN 25, LINOS f = 254.4 | the same | unchanged |
 | Full machine's scan head and lens | basiCube 20, f = 160 | the same | unchanged |
 | Full machine's Z actuator, for C | THK KR2602A-0160 | the same | yes: a standard KR26 stroke |
-| Windows, both machines | clear Ø76–79 mm | clear Ø80–83 mm | **no, for either** (below) |
+| Windows, both machines | clear Ø76–79 mm | clear Ø80–83 mm | **not in a 1064 nm laser-line size, for either;** Edmund's Ø100 NIR II window (#29-606, 90 mm clear) covers both (below) |
 | Cover slides | Ø3.5–4 in. or about 90 × 35 mm | Ø4 in. or about 90 × 45 mm | not checked against a catalog |
 | Seals | the floor's 3.53 mm cord; PTFE wiper and scraper | the same, longer | stock cord; the PTFE is cut in-house |
 | Plate stock | 6061 bar, 1-1/2 in. wide | 6061 bar, 2-1/4 in. wide | yes: common McMaster sizes (not re-read today) |
 | Blocks, field stops, inserts, hoppers | made in-house | made in-house, larger | from stock bar and sheet |
 | FT-1's heater supply | LRS-350-24, if the cartridges are sized from the losses | the same, at its limit; or a 24 V, 600 W unit (HRP-600-24 class) for headroom | yes: standard Mean Well sizes |
 
-**The window is the one part that isn't stocked, and two bars already need it.**
-- **What Edmund lists:** its 1064 nm λ/10 fused-silica windows come in Ø50.8, Ø76.2 (12.7 mm thick) and Ø127 mm. I
-  found no Ø101.6 mm (4 in.) one, though Edmund's pages refused a direct read, so this is from search results.
-- **Too small:** the Ø76.2's clear aperture (about Ø69 at 90 %) is short of even two bars' 76 × 23 mm.
-- **The nearest stocked choice is the Ø127 mm window** from the same line. It needs a Ø127 seat in the lid or door,
-  and both have room: the full machine's lid covers a 280 × 190 mm chamber, and FT-1's door is about 394 × 295 mm.
-- **The other choices:** a Ø4 in. UV fused-silica window with a custom AR coat, or a rectangular window about 90 ×
+**The window is the one part outside a laser-line catalog, and two bars already need it.** Checked on Edmund's UK
+pages on 2026-12-09 (its US pages refuse a direct read):
+- **Edmund's 1064 nm λ/10 laser-line windows** come in Ø12.7, Ø25.4 and Ø50.8 mm, and Ø76.2 × 12.7 mm, the largest. I
+  found no Ø101.6 mm (4 in.) one.
+  - **Correction:** an earlier draft of this section named a Ø127 mm window in that line. It read the size from the
+    product's address, which drops the decimal point: the part is Ø12.7 × 6.35 mm.
+- **Too small:** the Ø76.2's clear aperture, 68.6 mm, is short of even two bars' 76 × 23 mm.
+- **The nearest catalog part is Edmund's Ø100 × 5 mm NIR II λ/10 fused-silica window** (#29-606, Corning 7980, 90 mm
+  clear, $905 list, so about $1,000). It covers two bars' Ø76–79 and three bars' Ø80–83.
+  - **The coat** is broadband (750–1550 nm): up to 1.0 % reflected a surface at 1064 nm, against a laser-line coat's
+    0.25 %. So about 2 % of the beam is lost at the window instead of 0.5 %, and the back reflection is about four
+    times larger. Check it against PR 294's back-reflection rule (`process/README.md`).
+  - **Damage:** Edmund gives 8 J/cm² at 1064 nm, 10 ns, a pulsed rating. The CW beam at the window is spread over
+    several millimeters.
+  - **Strength:** 5 mm across a Ø90–96 aperture under 1 bar keeps a safety factor of about 5 (§3.2).
+  - **Fit:** it needs a Ø100 seat in the lid or door, and both have room. The full machine's lid covers a 280 ×
+    190 mm chamber, and FT-1's door is about 394 × 295 mm.
+- **Cheaper:** the same in 8 mm with 1λ flatness (#29-629, $625 list).
+- **The other choices:** a Ø100 window with a 1064 nm V-coat made to order, or a rectangular window about 90 ×
   40–45 mm (custom).
 
 ### 10.8 Cost, schedule and the recommendation
@@ -1528,8 +1544,13 @@ build, but it isn't a substitute for repeat builds when the build-to-build sprea
 - THK KR26 standard strokes (60, 110, 160 and 210 mm, on 150–300 mm rails), from search results over THK's
   [KR catalog](https://tech.thk.com/upload/catalog_claim/pdf/209e_kr.pdf) and Oriental Motor's
   [KR26 listing](https://catalog.orientalmotor.com/en-us/printcompare/linear-actuators-linear-slides-only/thk-lm-guide-actuator-kr26).
-- Edmund Optics' 1064 nm λ/10 fused-silica windows (Ø50.8, Ø76.2, Ø127 mm), from search results: Edmund's pages
-  refused a direct read on 2026-12-09.
+- Edmund Optics' windows, read on its UK pages on 2026-12-09 (the US pages refuse a direct read):
+  [50.8 × 9.53 mm, 1064 nm λ/10](https://www.edmundoptics.co.uk/p/508mm-dia-1064nm-10-fused-silica-window/39556)
+  (45.72 mm clear), [76.2 × 12.7 mm, 1064 nm λ/10](https://www.edmundoptics.co.uk/p/762mm-dia-127mm-thick-1064nm-10-fused-silica-window/47983)
+  (68.58 mm clear), [12.7 × 6.35 mm, 1064 nm λ/10](https://www.edmundoptics.co.uk/p/127mm-dia-1064nm-10-fused-silica-window/39554)
+  (the part an earlier draft read as Ø127), and [#29-606, 100 × 5 mm NIR II λ/10](https://www.edmundoptics.co.uk/p/100mm-dia-5mm-thick-nir-ii-10-fused-silica-window/55525)
+  (90 mm clear; Rabs ≤ 1.0 % at 800–1550 nm; 8 J/cm² at 1064 nm, 10 ns; Corning 7980). US prices from search
+  results: #29-606 $905, #29-629 (100 × 8 mm NIR II, 1λ) $625.
 
 **Standards.** I had no licensed copy of any ASTM or ISO standard. Figure values come from vendor copies and search
 snippets, as §1 says.
@@ -1600,13 +1621,16 @@ snippets, as §1 says.
     - two bars and a second build, against three bars;
     - a recommendation per machine.
   - **The smaller plates (§10.6):** checked that they still swap in beside the bar module, with each one's smallest load.
-  - **Four corrections to the earlier sections, found on the way:**
+  - **The window (§10.7),** checked on Edmund's pages: its 1064 nm line stops at Ø76.2 mm, and the nearest catalog
+    part is its Ø100 × 5 mm NIR II window (#29-606, about $1,000).
+  - **Five corrections to the earlier sections, found on the way:**
     - B's floor port (§3.2) can't hold a Ø96 insert as a 124 × 46 rectangle;
     - B's M reservoir is about 20 g short once the heel is counted;
     - §4.1's heater count for FT-1T (400–500 W) is more than FT-1's LRS-350-24 carries; sized from the losses, five
       to seven 50 W cartridges are enough;
     - FT-1T's cost (§4.1) includes the whole X-LSM150B, which FT-1's first order now buys, so FT-1T's own cost falls
-      by about $3,000.
+      by about $3,000;
+    - the Ø127 mm Edmund window this study first named (§10.7) is a Ø12.7 mm part.
 - **Not done:**
   - **No CAD,** as before: B3, FT-1T3 and the M50 with a 110 mm stroke aren't modeled. PR 294's branch isn't edited.
   - **The CFD is still a first pass:**
@@ -1616,8 +1640,8 @@ snippets, as §1 says.
     - PR 294's argon regulator and flow meter weren't checked against 86 L/min.
   - **Estimates, not checks:** the heels (from the CAD's dimensions), FT-1T3's heat losses, the turnaround between
     builds and the costs.
-  - **The window:** I didn't confirm whether Edmund makes a Ø4 in. 1064 nm window, because its pages refused a direct
-    read. Cover-slide sizes weren't checked against a catalog.
+  - **Cover slides:** their sizes weren't checked against a catalog. Nor was the window's broadband coat checked
+    against PR 294's back-reflection rule.
   - **The spatter study** was read from its abstract only.
 
 **Done in the first study (§1–§9):**
