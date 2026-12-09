@@ -2,7 +2,7 @@
 
 Written by `analysis/tensile/plates.py` (issue #338).
 
-Blanks carry 1 mm of stock a side (1.5 mm on the flat bar's width), 2 mm on each end, and a 3 mm base for the cut off the plate; they sit 3 mm in from the plate's edge and 2 mm apart, inside the scan's reach, and on FT-1 15 mm or more from the lens axis. Powder: 2.41 g dosed per cm³ of bed (AlSi10Mg, 50 % packing, 1.8 dose factor). Time: 1.1 m/s and 182 µm hatch on the full machine, 1.25 m/s and 100 µm on FT-1 (no heat dwell counted), 30 µm layers, 8 s recoat a layer.
+Blanks carry 1 mm of stock a side (1.5 mm on the flat bar's width), 2 mm on each end, and a 3 mm base for the cut off the plate; they sit 3 mm in from the plate's edge and 2 mm apart, inside the scan's reach, and on FT-1 16 mm or more from the lens axis. Powder: 2.41 g dosed per cm³ of bed (AlSi10Mg, 50 % packing, 1.8 dose factor). Time: 1.1 m/s and 182 µm hatch on the full machine, 1.25 m/s and 100 µm on FT-1 (no heat dwell counted), 30 µm layers, 8 s recoat a layer.
 
 ## Specimens and blanks
 
@@ -23,6 +23,6 @@ Blanks carry 1 mm of stock a side (1.5 mm on the flat bar's width), 2 mm on each
 | Full B: 112 x 34 rectangular module | 38 | 40 | 2 | 101 g, 2.2 h | 21 (needs 107 mm of stroke) | 983 g, 18.9 h | 2 / 14 | 2 / 18 |
 | Full C: L75, 110 mm stroke | 45 | 110 | 0 | – | 6 | 1165 g, 11.2 h | 0 / 4 | 0 / 6 |
 | FT-1: Ø40 today | 13 | 15 | 0 | – | 4 (needs 107 mm of stroke) | 324 g, 11.4 h | 0 / 2 | 0 / 4 |
-| FT-1 A: Ø125 round plate | 123 | 15 | 2 | 326 g, 3.0 h | 40 (needs 107 mm of stroke) | 3167 g, 41.1 h | 4 / 32 | 6 / 40 |
+| FT-1 A: Ø126 round plate | 125 | 15 | 2 | 331 g, 3.0 h | 40 (needs 107 mm of stroke) | 3218 g, 41.1 h | 4 / 26 | 6 / 40 |
 | FT-1 B: 112 x 34 rectangular plate | 38 | 15 | 2 | 101 g, 3.0 h | 21 (needs 107 mm of stroke) | 983 g, 25.4 h | 2 / 14 | 2 / 18 |
 | FT-1 C: Ø40, 110 mm stroke | 13 | 110 | 0 | – | 4 | 324 g, 11.4 h | 0 / 2 | 0 / 4 |

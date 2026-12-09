@@ -3,7 +3,7 @@
 Uses analysis/cfd/post.py's reader (Case) and its disc sampler, and samples the plates and bar blanks of tensile-bars.md:
   base, wide140  the chamber as drawn (and with a 140 mm inlet slot): the Ø75 plate (the control against gas-flow.md's
                  fix200), option B's 112 x 34 mm rectangular plate along x, and its two 104 x 13 mm bar blanks
-  r120           option A: the Ø110 and Ø120 plates and three 104 x 14 mm bar blanks on the Ø120 plate
+  r120           option A: the Ø110 and Ø120 plates and three 104 x 13 mm bar blanks on the Ø120 plate
 Speeds at 1, 3 and 10 mm above the powder, the share at >= 2.5 m/s, bed shear, the speed along the flow, the gas under
 the cover slide, the return flow over the plate and the pressure drop flange to flange.
 
@@ -49,12 +49,12 @@ def union(*parts):
 # regions: name -> function(z) giving sample points; and a 2-D membership test for the floor shear
 def regions(case):
     if case == "r120":
-        bars = [(-52.0, 52.0, yc - 7.0, yc + 7.0) for yc in (-17.0, 0.0, 17.0)]
+        bars = [(-52.0, 52.0, yc - 6.5, yc + 6.5) for yc in (-15.0, 0.0, 15.0)]   # plates.py's layout: 13 wide, 2 apart
         return {
             "Ø75 (today's L75)": (lambda z: PB.disc(37.5, z), lambda x, y: np.hypot(x, y) < 37.5),
             "Ø110 plate": (lambda z: PB.disc(55.0, z), lambda x, y: np.hypot(x, y) < 55.0),
             "Ø120 plate": (lambda z: PB.disc(60.0, z), lambda x, y: np.hypot(x, y) < 60.0),
-            "3 bar blanks 104 x 14 on Ø120": (lambda z: union(*[rect(*b, z) for b in bars]),
+            "3 bar blanks 104 x 13 on Ø120": (lambda z: union(*[rect(*b, z) for b in bars]),
                                               lambda x, y: np.any([(x > b[0]) & (x < b[1]) & (y > b[2]) & (y < b[3]) for b in bars], axis=0)),
         }
     bars = [(-52.0, 52.0, yc - 6.5, yc + 6.5) for yc in (-7.5, 7.5)]
@@ -135,7 +135,7 @@ def main(paths, suffix=""):
             rec["regions"][rname] = r
         if name == "r120":
             rec["along_flow_x0_d120"] = along_flow(cs, 0.0, 60.0)
-            rec["along_flow_x50_bars"] = along_flow(cs, 50.0, 24.0)
+            rec["along_flow_x50_bars"] = along_flow(cs, 50.0, 21.5)
             rec["upstream_strip"] = upstream_strip(cs, 60.0, 50.0)
             rec["return_flow_over_plate_z30_120"] = return_flow(cs, 60.0, 60.0)
         else:
@@ -179,8 +179,8 @@ def main(paths, suffix=""):
         if name == "r120":
             for r_ in (55.0, 60.0):
                 ax.plot(r_ * np.cos(t), r_ * np.sin(t), color="w", lw=1.0, ls="--" if r_ == 55 else "-")
-            for yc in (-17.0, 0.0, 17.0):
-                ax.add_patch(plt.Rectangle((-52, yc - 7), 104, 14, fill=False, ec="#eb6834", lw=1.2))
+            for yc in (-15.0, 0.0, 15.0):
+                ax.add_patch(plt.Rectangle((-52, yc - 6.5), 104, 13, fill=False, ec="#eb6834", lw=1.2))
         else:
             ax.plot(37.5 * np.cos(t), 37.5 * np.sin(t), color="w", lw=0.8, ls=":")
             ax.add_patch(plt.Rectangle((-56, -17), 112, 34, fill=False, ec="w", lw=1.0))

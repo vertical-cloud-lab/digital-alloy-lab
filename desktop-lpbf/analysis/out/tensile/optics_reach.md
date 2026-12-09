@@ -77,7 +77,7 @@ f = 254.4 mm (LINOS F-Theta-Ronar, flat field ±78.5 mm), hurrySCAN 25 (galvo 1 
 | FT-1 today: Ø30 build area | 0.059 / 0.177 | 45 / 15 | +6.8; 26 | +7.5; 26 | +8.9; 33 | 26 × 26 |
 | FT-1 B: two 104 x 13 blanks on a 112 x 34 plate (axis 30 mm in front) | 0.204 / 0.173 | 68 / 16 | -19.0; 81 | -15.5; 76 | -10.5; 73 | 74 × 25 |
 | FT-1 B: the whole 112 x 34 plate (axis 30 mm in front) | 0.220 / 0.185 | 73 / 13 | -22.4; 87 | -18.6; 83 | -13.4; 78 | 79 × 29 |
-| FT-1 A: two 104 x 13 blanks at y +/-21.5 on a Ø125 plate (axis on the center) | 0.204 / 0.110 | 59 / 15 | -22.1; 88 | -18.7; 83 | -11.9; 78 | 74 × 43 |
-| FT-1 A: the whole Ø125 plate (axis on the center) | 0.246 / 0.246 | 63 / 62 | -24.5; 93 | -21.0; 88 | -14.0; 82 | 88 × 88 |
+| FT-1 A: two 104 x 13 blanks at y +/-22.5 on a Ø126 plate (axis on the center) | 0.204 / 0.114 | 60 / 16 | -22.4; 89 | -19.0; 84 | -12.2; 78 | 74 × 44 |
+| FT-1 A: the whole Ø126 plate (axis on the center) | 0.248 / 0.248 | 63 / 0 | -24.9; 94 | -21.3; 88 | -14.3; 83 | 88 × 88 |
 
-Negative margin: the drawn opening clips the beam. For the Ø125 plate the lens axis is on the plate center, so the nearest point is 0 mm; the bars are kept 15 mm or more off it (PR 294's back-reflection rule).
+Negative margin: the drawn opening clips the beam. For the Ø126 plate the lens axis is on the plate center, so the whole plate's nearest point is 0 mm; the bars are kept 16 mm or more off it (PR 294's back-reflection rule, process/README.md R3.1).

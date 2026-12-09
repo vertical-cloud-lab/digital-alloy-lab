@@ -97,7 +97,7 @@ Written by `analysis/tensile/cfd_post.py` from the cases of `analysis/tensile/cf
 | Ø75 (today's L75) | 2.23 | 2.91 (2.51–3.41), 8 % | 100 % | 2.37 (2.07–2.62) | 0.084 / 0.102 |
 | Ø110 plate | 2.09 | 2.77 (2.24–3.49), 11 % | 76 % | 2.27 (1.99–2.62) | 0.078 / 0.103 |
 | Ø120 plate | 2.06 | 2.73 (2.15–3.51), 12 % | 69 % | 2.26 (1.92–2.62) | 0.077 / 0.103 |
-| 3 bar blanks 104 x 14 on Ø120 | 2.11 | 2.78 (2.21–3.33), 10 % | 81 % | 2.30 (2.00–2.62) | 0.078 / 0.100 |
+| 3 bar blanks 104 x 13 on Ø120 | 2.11 | 2.78 (2.23–3.32), 10 % | 82 % | 2.30 (2.01–2.62) | 0.078 / 0.099 |
 
 ```
 {
@@ -107,9 +107,9 @@ Written by `analysis/tensile/cfd_post.py` from the cases of `analysis/tensile/cf
   "downstream": 2.8123384479287536
  },
  "along_flow_x50_bars": {
-  "upstream": 2.5470927243774253,
+  "upstream": 2.5326932290977884,
   "center": 2.4053065009453025,
-  "downstream": 2.2373224613087013
+  "downstream": 2.2568151045439664
  },
  "upstream_strip": {
   "mean": 0.08843524008989334,

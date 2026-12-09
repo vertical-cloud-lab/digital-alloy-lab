@@ -62,7 +62,7 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
     over the Modula bay's 695 mm, though inside Kardex's 727.5 mm.
 - **Full machine: A (Ø120) isn't worth it.**
   - **Gas:** at 267 + 53 L/min, with the chamber 44 mm deeper and a 160 mm inlet slot, only 69 % of the plate sees
-    2.5 m/s. Three bar blanks see 81 %.
+    2.5 m/s. Three bar blanks see 82 %.
   - **Everything else:** it needs a new chamber frame, floor and lid, a 144 mm blade, new reservoirs, a bigger heater
     supply and a wider gripper.
   - **Cost:** about **$18,000–31,000** and 10–16 weeks.
@@ -72,10 +72,11 @@ rate and the base rate in [`outsourcing.md`](outsourcing.md). They are estimates
   - **What it gives:** two flat bars a build.
   - **What can stay:**
     - the scan head and lens: the bars need 0.20 rad on galvo 1, whose limit is 0.26 rad;
-    - the hopper: its 46 mm blade already spans the plate's 34 mm;
+    - the hopper's 46 mm blade, which already spans the plate's 34 mm;
     - FT-1's off-axis lens and its back-reflection rule: the bars stay 16 mm or more from the lens axis.
   - **What changes:**
     - the recoat stage, an X-LSM150B in place of the X-LSM100B;
+    - a taller hopper, about 80 cm³ against today's ~30, or two refills a build;
     - a 120 mm nozzle at 72 L/min, and an exhaust collector that draws evenly along its width;
     - the window stack, which as drawn would clip the beam over a long plate by 10–22 mm: it needs a Ø4 in. window, a
       bigger cover-slide holder and a Ø80 beam tube.
@@ -180,7 +181,8 @@ So the blanks here carry:
 
 The blanks are plain blocks rather than near-net dog-bones. NIST IR 8234 found the machining effort the same for plain,
 oversize and near-net blanks and recommends plain ones, and a block is easy to hold in a vise. The rounds' lengths are
-this study's sketch, which lies between DIN 50125's minimum and Laboratory Testing Inc.'s drawings.
+this study's sketch. The Ø6's 72 mm lies between DIN 50125's 60 mm minimum and Laboratory Testing Inc.'s 76.2 mm; the
+Ø4 and Ø2.5 are a few millimeters longer than either source's, which costs nothing on these plates.
 
 | Specimen | Net: length, grip (mm) | Blank (mm) | Flat (XY): footprint, height | On edge (XZ): footprint, height | Upright (ZX): footprint, height |
 |---|---|---|---|---|---|
@@ -312,7 +314,7 @@ NASA-STD-6030 together ask a report to carry:
 | Largest plate | L75, Ø75.8 in a Ø76.2 honed bore ([`modules.md`](modules.md) §2) | Ø40 (Ø39.8 in a Ø40.00 bore); the build area is Ø30 |
 | Stroke | 40 mm ([`cad/module_params.py`](cad/module_params.py) `BUILD_STROKE`) | 15 mm (X-VSR20A, 20 mm travel) |
 | Scan reach | ±56 mm (basiCube 20, ±0.35 rad at f = 160); the FTH160-1064's field is 110.6 mm square | about the lens axis, which sits 30 mm in front of the plate center: x ±66 mm (galvo 1, ±0.26 rad at f = 254.4), y ±78.5 mm (the LINOS's flat field) |
-| What actually stops a 100 mm bar | the plate, then the lid stack: the Ø36 field stop, the Ø42.5 cover slide and the Ø42 window flange bore pass r 22–34 mm, depending on k ([`optics_reach.md`](analysis/out/tensile/optics_reach.md); optics.md §9.3) | the plate; then the Ø44 cover-slide holder, the Ø45.72 window and the Ø54 beam tube, sized for the Ø40 plate with 3–7 mm to spare |
+| What actually stops a 100 mm bar | the plate, then the lid stack: the Ø36 field stop passes r 22–34 mm, depending on k, and the Ø42.5 cover slide and the Ø42 window flange bore r 27–41 mm ([`optics_reach.md`](analysis/out/tensile/optics_reach.md); optics.md §9.3) | the plate; then the Ø44 cover-slide holder, the Ø45.72 window and the Ø54 beam tube, sized for the Ø40 plate with 3–7 mm to spare |
 | Recoat | dose line at x −90, park −106, overflow x 90–110; a 104 mm blade; reservoirs S, M and L with 45, 70 and 95 mm slots | a 20 × 46 mm hopper-blade on an X-LSM100B (101.6 mm travel), parked at x −31 and +36 |
 | Gas | 120 × 8 mm inlet slot, 200 L/min plus 40 L/min through the upper slot | 45 × 4 mm slot nozzle, 27 L/min |
 
@@ -321,7 +323,7 @@ The decision record already says it: "a 100 mm sub-size ASTM E8 flat bar fits no
 
 What fits today, from [`plates.md`](analysis/out/tensile/plates.md). Blanks are kept 3 mm in from the plate's edge and
 2 mm apart. On the full machine they are also kept inside the radius today's lid stack passes at the low end of k
-(22.5 mm), and on FT-1 15 mm or more off the lens axis.
+(22.5 mm), and on FT-1 16 mm or more off the lens axis.
 
 | Plate | Sub-size flat bars, flat | upright | Ø6 rounds flat / upright | Ø4 rounds flat / upright |
 |---|---|---|---|---|
@@ -365,7 +367,7 @@ The fourth option in the issue, FT-1's plate and stages enlarged, is FT-1's own 
 - **Gas (re-run, §6).**
   - **The case:** the chamber 44 mm deeper, a 160 mm inlet slot, 267 + 53 L/min (the same speed through the slot as
     today's 200 + 40 L/min).
-  - **The result:** only **69 % of the Ø120 plate and 81 % of three bar blanks** are at 2.5 m/s or more, 3 mm up
+  - **The result:** only **69 % of the Ø120 plate and 82 % of three bar blanks** are at 2.5 m/s or more, 3 mm up
     (2.15–3.51 m/s). The far corners downstream fall to 2.2 m/s.
   - **What it would take:** something like 350 L/min or a taller slot. The pressure drop is already 704 Pa, against
     today's 587 Pa, so the blower has to be checked too.
@@ -377,7 +379,7 @@ The fourth option in the issue, FT-1's plate and stages enlarged, is FT-1's own 
 - **Piston and seals.**
   - **Bore:** a Ø120 honed bore in a 5 in. 316 tube.
   - **Bore seal:** a Ø120 felt and PTFE seal.
-  - **Port seal:** the floor port grows to about Ø130–140. The spigot O-ring's friction rises from 132 N to about 180–195 N
+  - **Port seal:** the floor port grows to about Ø130–140. The spigot O-ring's friction rises from 132 N (robot-ops.md) to about 180–195 N
     (est.), which is more than the 167 N the robot can push in the pull-out pose.
   - **Plate mount:** a drawbar, because L75's bayonet lugs already yield ([`hot-swap.md`](hot-swap.md)).
 - **Oxygen and pump-down.** The chamber's 6.4 L grows to about 7.9 L, so each pump cycle takes about 13–23 % longer:
@@ -404,16 +406,16 @@ apart, 3 mm from the edges.
 - **Field stop.** The Ø36 stop becomes a **slot about 80 × 25 mm**, because the beam over the two blanks is 79 × 24 mm at
   z 131–136 (k 0.33–0.62, < 0.1 % clipped).
 
-  A slot still does what the stop is for: it blocks the field outside the bars. It is one more per-module part, as S25,
-  M50 and L75 each have theirs.
+  A slot still does what the stop is for: it blocks the field outside the bars. It is one more per-module insert, like
+  M50's Ø41 (S25 and L75 keep the fixed Ø36; optics.md §9.3), and BOM F5 already budgets three.
 - **Window.** The beam is 76 × 23 mm at the window's clear aperture (Ø79 if round), against the drawn Ø45.72. Two ways to
   pass it:
   - **A Ø4 in. fused-silica window**, AR 1064, the same family as Edmund 38-990. Under 1 bar across a Ø96 clear aperture,
-    5 mm of fused silica gives a safety factor of 4 (Edmund's formula, modulus of rupture 50 MPa), so the drawn 9.5 mm is
+    5 mm of fused silica gives a safety factor of about 5 (Edmund's formula, modulus of rupture 50 MPa), so the drawn 9.5 mm is
     ample.
   - **A rectangular window about 90 × 40 mm.**
 
-  Either way the window flange's bore grows from Ø42 to about 81 × 23 mm, or Ø81 if round, and the retaining ring from
+  Either way the window flange's bore grows from Ø42 to about 78 × 23 mm, or Ø81 if round, and the retaining ring from
   Ø44 to about 77.
 - **Chamber and lid.**
   - **The chamber doesn't change.**
@@ -518,8 +520,10 @@ apart, 3 mm from the edges.
     [`vacuum-and-purge.md`](vacuum-and-purge.md)'s 150 g case, so drying the powder matters more.
 - **Powder and time.** Six bars: 1,165 g and about 11 h, most of it recoating 3,567 layers.
 - **What breaks.**
-  - **Height:** the module grows downward from 141 to 211 mm. On the swap path its rod end would drop to z −251, 39 mm
-    below the tray top, so the machine has to rise about 130–140 mm, to about **710–720 mm**.
+  - **Height:** the module grows downward from 141 to 211 mm, and on the swap path its rod end drops to z −251, 39 mm
+    below the tray top. The actuator sets the rise, though: a KR26 long enough for 120 mm of Z travel puts its bottom at
+    about z −340, about 128 mm below the tray top. So the machine has to rise about 130–140 mm, to about
+    **710–720 mm**.
   - **The VLM:** that is over the Modula bay's 695 mm, though inside Kardex's published 727.5 mm.
   - **The guard:** the margin through its opening at the exit drops from 88 to about 18 mm.
   - **Re-checks:** the service loop, the Z limit sensor, the motion ranges, the thermal model and the tip margin.
@@ -543,11 +547,11 @@ apart, 3 mm from the edges.
 | Orientation (ISO/ASTM 52900) | – | XY | XY | ZX |
 | Powder dosed a build | – | 298 g | 101 g | 1,165 g |
 | Build time | – | 2.9 h | 2.2 h | 11.2 h |
-| Gas, 3 mm above the bars | – | 81 % at ≥ 2.5 m/s, 320 L/min | 100 % at ≥ 2.5 m/s, 240 L/min (as today) | as today |
+| Gas, 3 mm above the bars | – | 82 % at ≥ 2.5 m/s, 320 L/min | 100 % at ≥ 2.5 m/s, 240 L/min (as today) | as today |
 | Lid stack | Ø36–56 | about 80 × 35 mm | about 81 × 24 mm | as today |
 | Chamber inside | 280 × 190 × 120 | 280 × 234 × 120 | as today | as today |
 | Machine height | 581 mm | as today | as today | ~710–720 mm |
-| Parts | | $8,000–15,000 | $2,500–5,000 | $3,000–6,000 |
+| Parts | | $8,000–15,000 | $2,000–5,000 | $3,000–6,000 |
 | Shop hours ($65/h) | | 150–250 | 55–80 | 40–70 |
 | **Cost** | | **$18,000–31,000** | **$6,000–10,000** | **$5,500–10,500** |
 | Schedule from the go | | 10–16 weeks | 4–6 weeks | 4–7 weeks |
@@ -559,11 +563,11 @@ apart, 3 mm from the edges.
 | Ø4 in. fused-silica window, AR 1064 | 500 | 900 | the Ø2 in. Edmund 38-990 is $295 (BOM L7); a Ø4 in. window of the same grade costs two to three times as much (estimate) |
 | Cover slides for the bigger opening, a pack | 300 | 600 | estimate |
 | 316L block for the body, 6061 for plate, heater block, head and field stop, a floor insert blank | 500 | 900 | bar and plate prices in [`outsourcing.md`](outsourcing.md) (estimate) |
-| Wire EDM of the rectangular bore, outside | 500 | 1,200 | 4–7 h at $65–180/h ([`outsourcing.md`](outsourcing.md)) |
+| Wire EDM of the rectangular bore, outside | 300 | 1,300 | 4–7 h at $65–180/h ([`outsourcing.md`](outsourcing.md)) |
 | Heaters (6 × 50 W), thermocouples, cutoff, Macor, shields, seals, wiper | 500 | 900 | the module heater stacks are $1,250–1,425 each in BOM H1 |
 | Clamp plates and arms re-made, if the CAD check needs it | 100 | 300 | material only |
 | Insert that shortens the M reservoir's outlet to 45 mm | 20 | 50 | 304 stock, made with the module's parts |
-| **Parts** | **2,420** | **4,850** | |
+| **Parts** | **2,220** | **4,950** | |
 | Shop: module body finish, plate, heater block, head, the reservoir insert | 20 h | 30 h | |
 | Shop: floor port and its Ø96 insert | 15 h | 25 h | |
 | Shop: lid stack (flange, ring, drawer, slot stop) and the lid's bore | 12 h | 15 h | |
@@ -585,7 +589,7 @@ FT-1 is a purge box, read here from PR 294's head (`claude/desktop-lpbf-fast-tra
 
 The same three options:
 
-- **A:** a Ø125 plate.
+- **A:** a Ø126 plate.
 - **B:** a 112 × 34 mm plate, called FT-1T here.
 - **C:** a 110 mm stroke.
 
@@ -599,13 +603,13 @@ The same three options:
 - **Window stack: everything in the beam grows** (§7.2):
   - the Ø2 in. window becomes a Ø4 in. one, or a rectangle about 85 × 35 mm, still centered at y −11;
   - the Ø44 cover-slide holder becomes about Ø81, or 85 × 30 mm;
-  - the beam tube's Ø54 center section becomes about Ø75–80;
+  - the beam tube's Ø54 center section becomes about Ø73–78, so a Ø80 tube;
   - the door's window bore, the window ring and flange, and the inner clamp ring grow to match.
 - **The well and the plate.**
   - **The well block:** a new 6061 block about 132 × 80 × 40 mm, as the CFD draws it (the deck is 245 mm). Its bore is
     112.2 × 34.2 mm with R5 corners, cut by wire EDM or with a long-reach end mill.
-  - **The plate:** 111.8 × 33.8 mm, the same alloy as the block and held at the same temperature, so the 0.1 mm clearance
-    stays put, as it does on the Ø40.
+  - **The plate:** 112.0 × 34.0 mm, the same alloy as the block and held at the same temperature, so the 0.1 mm clearance
+    a side stays put, as it does on the Ø40 (Ø39.8 in Ø40.0).
   - **The heaters:** six to eight cartridges in the block in place of four, plus the plate's own heater.
   - **The rod:** a single rod in the middle will do, because the bore guides the plate.
 - **Z stage: no change.** Two flat bars stand 11 mm tall, inside the X-VSR20A's 15 mm build. The plate, the rod and
@@ -614,8 +618,8 @@ The same three options:
   - **The blade:** the hopper's 46 mm blade already spans the plate's 34 mm.
   - **The travel:** today's parks are 11 mm beyond the plate's left edge and 16 mm beyond its right. Scaled to a 112 mm
     plate that is x −67 to +72, 139 mm of travel, so an **X-LSM150B** (152.4 mm) replaces the X-LSM100B (101.6 mm).
-  - **The deck:** the X-LSM150B is about 290 mm long against 239 mm, so the deck grows along x. The box is 406 mm inside
-    along x, so the deck fits; FT-1V's 12 in. cube can't take it.
+  - **The deck:** the X-LSM150B is about 290 mm long against 239 mm, so the deck grows along x. The box is about 403 mm
+    inside along x (16 in. outside), so the deck fits; FT-1V's 12 in. cube can't take it.
 - **The hopper.** Two bars dose 75 cm³, against the hopper's ~30 cm³. Make it about 80 cm³ (taller), or refill it twice
   a build.
 - **Gas (re-run, §6.2).** A 120 × 4 mm slot nozzle at 72 L/min, FT-1's flow per mm of slot. It gives the long plate
@@ -651,23 +655,25 @@ The same three options:
   | Zaber X-LSM150B-E03 | 3,000 | 3,200 | the X-LSM100B-E03 is $2,871 (PR 294); estimate. Ordered in place of the X-LSM100B from the start, it costs only the difference |
   | Ø4 in. window, cover slides | 800 | 1,500 | as for the full machine (§3.4) |
   | Well block and plate stock, heaters, thermocouples | 400 | 700 | estimate |
-  | Wire EDM of the well's bore, outside | 300 | 700 | 3–5 h at $65–180/h |
+  | Wire EDM of the well's bore, outside | 200 | 900 | 3–5 h at $65–180/h |
   | Nozzle, exhaust collector, beam tube, hopper, window ring and clamp ring stock | 300 | 400 | estimate |
-  | **Parts** | **4,800** | **6,500** | |
+  | **Parts** | **4,700** | **6,700** | |
   | Shop at $65/h | 40 h, 2,600 | 60 h, 3,900 | |
   | **Total, rounded** | **$7,500** | **$10,500** | |
 
-### 4.2 Option A: a Ø125 plate
+### 4.2 Option A: a Ø126 plate
 
-- **The lens axis has to move onto the plate.** With the axis left 30 mm in front of the plate center, a Ø125 plate's far
-  edge would be 92 mm out, past the LINOS's 78.5 mm.
+- **The lens axis has to move onto the plate.** With the axis left 30 mm in front of the plate center, a Ø126 plate's far
+  edge would be 93 mm out, past the LINOS's 78.5 mm.
 
-  With the axis on the plate center, two blanks at y ±21.5 mm keep PR 294's 15 mm off it, and need 0.204 / 0.110 rad.
+  With the axis on the plate center, two blanks at y ±22.5 mm keep PR 294's 16 mm off it, and need 0.204 / 0.114 rad.
+  (At 16 mm they fit a Ø126 plate with a 3 mm edge, but not a Ø125.)
   But most of the plate is then back inside the zone that sent up to 342 W back to the fiber on the Ø40 study, so every
   layer depends on the plate never being scanned bare there.
 - **Everything else grows:**
-  - **the well and plate:** a Ø125 well block and plate, with about ten times the Ø40's heater power;
-  - **the window stack:** a Ø4 in. window, a Ø88 cover-slide holder, a Ø82 beam tube;
+  - **the well and plate:** a Ø126 well block and plate, with about ten times the Ø40's heater power;
+  - **the window stack:** a Ø4 in. window, a Ø89 cover-slide holder and a Ø78 beam tube for the two blanks (Ø94 and Ø83
+    for the whole plate);
   - **recoat and gas:** a 130 mm hopper-blade and an X-LSM200B; a 140 mm nozzle at about 85 L/min;
   - **the head:** its mount and the beam tube move 30 mm.
 - **What it gives:** two flat bars a build, the same as B, at about **$11,000–17,000** and a re-design of FT-1's deck.
@@ -679,20 +685,20 @@ The same three options:
   - the X-VSR20A becomes a vertical stage with 110–130 mm of travel and 100 N or more;
   - the well block and its heaters become 130 mm tall, and the rod and gland lengthen;
   - the box has to sit about 100 mm higher on the frame.
-- **What it gives:** four upright bars on the Ø40. Each build needs 324 g of powder, about ten of today's hoppers, and
+- **What it gives:** four upright bars on the Ø40. Each build needs 324 g of powder, about eight of today's hoppers, and
   takes about 11 h.
 - **Cost:** about **$6,500–11,500**. It turns FT-1 into a different machine for one orientation. Not recommended: get Z
   data from the full machine's C instead.
 
 ### 4.4 FT-1 side by side
 
-| | Today (Ø40) | A: Ø125 | B: FT-1T, 112 × 34 | C: Ø40, 110 mm stroke |
+| | Today (Ø40) | A: Ø126 | B: FT-1T, 112 × 34 | C: Ø40, 110 mm stroke |
 |---|---|---|---|---|
 | Sub-size flat bars a build | 0 | 2, flat | 2, flat | 4, upright |
-| Powder dosed a build | – | 326 g | 101 g | 324 g |
+| Powder dosed a build | – | 331 g | 101 g | 324 g |
 | Build time (no dwell) | – | 3.0 h | 3.0 h | 11.4 h |
 | Lens axis | 30 mm in front | on the plate center | 30 mm in front | 30 mm in front |
-| Window stack | Ø44–54 | Ø82–93 | Ø73–81 | as today |
+| Window stack | Ø44–54 | Ø78–89 | Ø73–81 | as today |
 | Recoat stage | X-LSM100B | X-LSM200B | X-LSM150B | X-LSM100B |
 | **Cost** | | **$11,000–17,000** | **$7,500–10,500** | **$6,500–11,500** |
 | Schedule from the go | | 6–10 weeks | 2–4 weeks | 4–8 weeks |
@@ -724,7 +730,7 @@ The same three options:
   - **Why later:** neither is needed for the first tensile data, which XY bars give.
 - **No to A, on either machine.**
   - **What it costs:** a new chamber, floor, lid and gas system on the full machine; a re-design and a lens move on FT-1;
-    two to three times B's cost.
+    about three times B's cost on the full machine and 1.5 times FT-1T's on FT-1.
   - **What it buys:** one bar more than B on the full machine and none on FT-1. On the full machine the gas still falls
     short.
 
@@ -786,7 +792,7 @@ The same three options:
 | | | two blanks | 2.89 (2.51–3.32) | 100 % | 2.30 | 0.080 / 0.096 | |
 | r120: chamber 44 mm deeper, 160 mm slot | 267 + 53 | Ø110 | 2.77 (2.24–3.49) | 76 % | 2.27 | 0.078 / 0.103 | 704 Pa |
 | | | Ø120 | 2.73 (2.15–3.51) | **69 %** | 2.26 | 0.077 / 0.103 | |
-| | | three 104 × 14 blanks | 2.78 (2.21–3.33) | **81 %** | 2.30 | 0.078 / 0.100 | |
+| | | three 104 × 13 blanks | 2.78 (2.23–3.32) | **82 %** | 2.30 | 0.078 / 0.099 | |
 
 ![Horizontal gas speed 3 mm above the powder: base, wide140 and r120](analysis/out/tensile/cfd_planes.png)
 
@@ -814,7 +820,7 @@ The same three options:
   from 0.32 to 0.50 m/s. gas-flow.md ties that to more of the plume passing under the window, so it's for full-plate
   builds only.
 - **Ø120 is short of gas even at 320 L/min.**
-  - **Where:** the plate's downstream half and its ends. At x = 50 the speed falls from 2.55 m/s upstream to 2.24 m/s
+  - **Where:** the plate's downstream half and its ends. At x = 50 the speed falls from 2.53 m/s upstream to 2.26 m/s
     downstream.
   - **What it would take:** a still wider jet, about 350 L/min or more, or a different slot. That is beyond this study.
   - **Pressure:** the drop rises to 704 Pa, 20 % over today's.
@@ -892,7 +898,7 @@ CadQuery isn't needed.
     52 mm, inside the FTH160-1064's ±55.3 mm field.
   - **Incidence:** at the plate the beam arrives at 6.2–11.6° and the spot lengthens by 0.6–2.1 %.
   - **Ø120's edge** along an axis needs 0.375 rad, outside both.
-- **The lid stack is the limit.** Every opening clips a 100 mm bar at every k. Since k isn't known until the lens is
+- **The lid stack is the limit.** Every opening clips the two 104 mm blanks at every k. Since k isn't known until the lens is
   measured (optics.md §8.3), size for k 0.33: about 81 × 24 mm for B.
 
 ### 7.2 FT-1
@@ -903,8 +909,8 @@ CadQuery isn't needed.
 | Today: Ø30 build area | 0.059 / 0.177 | 45 / 15 | +6.8; 26 | +7.5; 26 | +8.9; 33 | 26 × 26 |
 | **B: two blanks on 112 × 34** | **0.204 / 0.173** | **68 / 16** | **−19.0; 81** | **−15.5; 76** | **−10.5; 73** | **74 × 25** |
 | B: the whole 112 × 34 plate | 0.220 / 0.185 | 73 / 13 | −22.4; 87 | −18.6; 83 | −13.4; 78 | 79 × 29 |
-| A: two blanks at y ±21.5 on Ø125, axis on the center | 0.204 / 0.110 | 59 / 15 | −22.1; 88 | −18.7; 83 | −11.9; 78 | 74 × 43 |
-| A: the whole Ø125 plate | 0.246 / 0.246 | 63 / 0 | −24.5; 93 | −21.0; 88 | −14.0; 82 | 88 × 88 |
+| A: two blanks at y ±22.5 on Ø126, axis on the center | 0.204 / 0.114 | 60 / 16 | −22.4; 89 | −19.0; 84 | −12.2; 78 | 74 × 44 |
+| A: the whole Ø126 plate | 0.248 / 0.248 | 63 / 0 | −24.9; 94 | −21.3; 88 | −14.3; 83 | 88 × 88 |
 
 (The galvo limits are ±0.26 rad on x and ±0.40 rad on y; the LINOS is flat-field corrected over ±78.5 mm. The beam
 tube's heights, z 175–285, are my estimate.)
@@ -913,12 +919,12 @@ tube's heights, z 175–285, are my estimate.)
   whose limit is 0.26 rad. That is the margin PR 294 kept off-axis.
 - **The back-reflection rule holds on B.**
   - **The bars:** the plate's front edge is 13 mm from the lens axis, and the bars' nearest point 16 mm. That is PR 294's
-    "15 mm or more" (process/README.md R3.1).
+    rule of 16 mm or more (process/README.md R3.1), exactly.
   - **Bare plate:** the plate's front strip, like today's, must not be scanned bare at full power.
 - **The window stack doesn't pass it.** Over the two blanks the beam's footprint is 74 × 25 mm at the window and
   78 × 25 mm at the cover-slide holder. The stack would need:
   - **window:** a Ø4 in. window, or a rectangular one about 85 × 35 mm, centered where today's is (y −11); its own center
-    moves only from y −9 to −16 across k 0.58–0.86;
+    moves only from y −11 to −16 across k 0.58–0.86;
   - **cover-slide holder:** about Ø81, or 85 × 30 mm;
   - **beam tube:** about Ø73–78, against today's Ø54.
 
@@ -927,7 +933,7 @@ tube's heights, z 175–285, are my estimate.)
 ## 8. Sketches
 
 **Top views** ([`plates.py`](analysis/tensile/plates.py)): every candidate plate with the bar blanks it holds, the
-scan's per-axis reach about the lens axis, the radius the full machine's lid stack passes, and FT-1's 15 mm keep-off round
+scan's per-axis reach about the lens axis, the radius the full machine's lid stack passes, and FT-1's 16 mm keep-off round
 its lens axis.
 
 ![Candidate plates with the bars laid out](analysis/out/tensile/plates.png)
@@ -970,8 +976,8 @@ than stated in it.
 
   B must be drawn and checked against all of them. A 20 mm-stroke body may pass above the clamps.
 - **Assembly steps.**
-  - **M16** (gripping the module body) and **C10** (the module into the port, 109 N against 132 N available) are
-    computed for a round spigot. B changes both, and gets a seal mandrel of its own shape.
+  - **M16** (gripping the module body) and **C10** (the module into the port: 109 N needed against 132 N available, in
+    assembly.md's check) are computed for a round spigot. B changes both, and gets a seal mandrel of its own shape.
   - **Bar stock:** stock over 82 mm goes to a lathe the robot shop doesn't have, so B's body (a block, wire-EDM'd) and
     A's (a 5 in. tube) are outside work, as the honed bores already are.
 - **Checks to re-run after any of these changes, with their run times:**
@@ -996,6 +1002,8 @@ than stated in it.
 - **Numbers in the repo that are stale or don't agree,** found on the way:
   - the rod's length: `module_params.py` and modules.md say 77 mm, but it evaluates to 91 mm;
   - the Z actuator: "100 mm stroke class" in the model and BOM line M3, a 110 mm part in the README;
+  - the spigot O-ring's running friction: 132 N in robot-ops.md and assembly.md's notes on C11, but 109 N in
+    assembly.md's C10 check, where 132 N is what the arm can push;
   - the plate job's ±3 mm capture can't be met on L75, because the 2F-85 opens only to about 77 mm (est.).
 
 ## Sources
@@ -1074,12 +1082,13 @@ snippets, as §1 says.
   - what NASA-STD-6030 and 6033, NCAMP, ISO/ASTM 52927 (which replaced F3122), 52909 and F3318 expect;
   - whether testing as built or machined matters. It does, by a few percent in strength and more in elongation, more as
     the bar shrinks.
-- **Options for both machines (§3, §4).** A, B, C and C′ on the full machine; FT-1T, A and C on FT-1. Each covers:
+- **Options for both machines (§3, §4).** A, B, C and C′ on the full machine; FT-1T, A and C on FT-1. Each covers what
+  applies of:
   - the scan field, window, chamber and lid;
   - the recoater and reservoirs;
   - the gas;
   - the heater, piston, seals, oxygen and pump-down;
-  - powder per build, shop hours, cost and schedule.
+  - powder per build and cost, and shop hours and schedule for all but FT-1's A and C and the full machine's C′.
 - **The gas, re-run (§6).** The full machine's cross-flow in OpenFOAM: for B at today's flow (on the coarse and the fine
   mesh) and with a 140 mm slot, and for Ø120. FT-1's own purge case with a 112 × 34 plate, four runs. The control cases
   reproduce the repo's results.

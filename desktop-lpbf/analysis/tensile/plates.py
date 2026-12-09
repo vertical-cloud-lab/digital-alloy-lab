@@ -65,8 +65,8 @@ def footprints(s):
 # stack passes with < 0.1 % clipped at the low end of k (optics_reach.py); stroke = build height
 # ---------------------------------------------------------------------------------------------------------------------
 FULL_SCAN = dict(axis=(0.0, 0.0), x_half=55.3, y_half=55.3, keep_off=0.0)   # FTH160-1064: 110.6 mm square field (galvo +/-56)
-FT1_SCAN = dict(axis=(0.0, -30.0), x_half=66.1, y_half=78.5, keep_off=15.0)  # galvo 1 +/-0.26 rad x 254.4; lens +/-78.5;
-#                                                                             PR 294's rule: parts >= 15 mm off the lens axis
+FT1_SCAN = dict(axis=(0.0, -30.0), x_half=66.1, y_half=78.5, keep_off=16.0)  # galvo 1 +/-0.26 rad x 254.4; lens +/-78.5;
+#                                                                             PR 294's rule: parts >= 16 mm off the lens axis (R3.1)
 PLATES = {
     # full machine (PR #266): f = 160 mm, basiCube 20 (+/-0.35 rad -> +/-56 mm), FTH160-1064 field 110.6 mm square
     "Full: L75 today": dict(machine="full", shape="round", d=75.8, stroke=40.0, scan=FULL_SCAN, lid_r=(22.5, 33.5),
@@ -80,8 +80,8 @@ PLATES = {
     # FT-1 (PR 294): f = 254.4 mm LINOS and hurrySCAN 25, lens axis 30 mm toward -y; X-VSR20A piston stage (15 mm builds)
     "FT-1: Ø40 today": dict(machine="ft1", shape="round", d=40.0, stroke=15.0, scan=FT1_SCAN, lid_r=(None, None),
                             note="as designed in PR 294 (its build area is Ø30)"),
-    "FT-1 A: Ø125 round plate": dict(machine="ft1", shape="round", d=125.0, stroke=15.0, scan=dict(FT1_SCAN, axis=(0.0, 0.0)),
-                                     lid_r=(None, None), note="lens axis on the plate center; bars kept 15 mm off it"),
+    "FT-1 A: Ø126 round plate": dict(machine="ft1", shape="round", d=126.0, stroke=15.0, scan=dict(FT1_SCAN, axis=(0.0, 0.0)),
+                                     lid_r=(None, None), note="lens axis on the plate center; bars kept 16 mm off it"),
     "FT-1 B: 112 x 34 rectangular plate": dict(machine="ft1", shape="rect", w=112.0, h=34.0, stroke=15.0, scan=FT1_SCAN,
                                                lid_r=(None, None), note="new well block and plate on the same X-VSR20A"),
     "FT-1 C: Ø40, 110 mm stroke": dict(machine="ft1", shape="round", d=40.0, stroke=110.0, scan=FT1_SCAN, lid_r=(None, None),
@@ -213,7 +213,7 @@ def main():
     L = ["# Tensile specimens on the candidate plates", "", "Written by `analysis/tensile/plates.py` (issue #338).", "",
          f"Blanks carry {STOCK:g} mm of stock a side ({STOCK_W:g} mm on the flat bar's width), {STOCK_L:g} mm on each end, and a "
          f"{BASE:g} mm base for the cut off the plate; they sit {MARGIN:g} mm in from the plate's edge and {GAP:g} mm apart, inside "
-         f"the scan's reach, and on FT-1 15 mm or more from the lens axis. Powder: {G_PER_CM3_BED:.2f} g dosed per cm³ of bed (AlSi10Mg, 50 % packing, "
+         f"the scan's reach, and on FT-1 16 mm or more from the lens axis. Powder: {G_PER_CM3_BED:.2f} g dosed per cm³ of bed (AlSi10Mg, 50 % packing, "
          f"1.8 dose factor). Time: {V_SCAN / 1000:.1f} m/s and {HATCH * 1000:.0f} µm hatch on the full machine, 1.25 m/s and 100 µm on "
          f"FT-1 (no heat dwell counted), {LAYER * 1000:.0f} µm layers, {RECOAT_S:g} s recoat a layer.", "", "## Specimens and blanks", "",
          "| Specimen | Net L × grip × T (mm) | Blank (mm) | Flat: footprint, height | On edge | Upright: footprint, height |",
@@ -285,7 +285,7 @@ def main():
     fig.text(0.5, 0.005, "Orange: 104 × 13 mm blanks of the sub-size flat bar, laid flat (dashed where none fits). Green: upright blanks "
              "(13 × 8 mm) where no flat bar fits. Blue dashed: the scan's per-axis reach about the lens axis (+). Gold dotted: the radius "
              "the lid stack passes (full machine; as drawn 22.5 mm at k 0.33 and 33.5 mm at k 0.62, parts kept inside the smaller; options "
-             "A and B rebuilt for 56.5 and 55 mm). Red dotted: FT-1's 15 mm keep-off round the lens axis. x is the "
+             f"A and B rebuilt for 56.5 and 55 mm). Red dotted: FT-1's {FT1_SCAN['keep_off']:g} mm keep-off round the lens axis. x is the "
              "recoat direction; the gas crosses along y.", ha="center", fontsize=8, wrap=True)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(OUT / "plates.png", dpi=130)

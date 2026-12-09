@@ -171,9 +171,10 @@ FT1_CASES = {
     "FT-1 B: two 104 x 13 blanks on a 112 x 34 plate (axis 30 mm in front)":
         (_outline_rects([(-52, 52, -14, -1), (-52, 52, 1, 14)]), (0.0, -30.0), (0.0, -11.0)),
     "FT-1 B: the whole 112 x 34 plate (axis 30 mm in front)": (_outline_rects([(-56, 56, -17, 17)]), (0.0, -30.0), (0.0, -11.0)),
-    "FT-1 A: two 104 x 13 blanks at y +/-21.5 on a Ø125 plate (axis on the center)":
-        (_outline_rects([(-52, 52, 15, 28), (-52, 52, -28, -15)]), (0.0, 0.0), (0.0, 0.0)),
-    "FT-1 A: the whole Ø125 plate (axis on the center)": (_outline_circle(62.5), (0.0, 0.0), (0.0, 0.0)),
+    "FT-1 A: two 104 x 13 blanks at y +/-22.5 on a Ø126 plate (axis on the center)":
+        (_outline_rects([(-52, 52, 16, 29), (-52, 52, -29, -16)]), (0.0, 0.0), (0.0, 0.0)),
+    # the plate's center is added so that the nearest point to the lens axis (which is on the plate) comes out as 0
+    "FT-1 A: the whole Ø126 plate (axis on the center)": (_outline_circle(63.0) + [(0.0, 0.0)], (0.0, 0.0), (0.0, 0.0)),
 }
 
 
@@ -293,8 +294,9 @@ def main():
         fp = a["window clear aperture"]["worst_footprint"]
         L.append(f"| {name} | {r['scan_x_rad']:.3f} / {r['scan_y_rad']:.3f} | {r['scan_r_max_mm']:.0f} / {r['nearest_to_axis_mm']:.0f} | "
                  + " | ".join(cells) + f" | {fp[0]:.0f} × {fp[1]:.0f} |")
-    L += ["", "Negative margin: the drawn opening clips the beam. For the Ø125 plate the lens axis is on the plate center, so the "
-          "nearest point is 0 mm; the bars are kept 15 mm or more off it (PR 294's back-reflection rule)."]
+    L += ["", "Negative margin: the drawn opening clips the beam. For the Ø126 plate the lens axis is on the plate center, so the "
+          "whole plate's nearest point is 0 mm; the bars are kept 16 mm or more off it (PR 294's back-reflection rule, "
+          "process/README.md R3.1)."]
     (OUT / "optics_reach.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
