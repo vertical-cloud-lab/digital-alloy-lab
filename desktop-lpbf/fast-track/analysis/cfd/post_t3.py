@@ -442,7 +442,7 @@ def cmd_study(a):
         except (KeyError, TypeError):
             continue
         rows[k] = gci(f1, f2, f3, r21, r32)
-    d["mesh_study"] = dict(cases=a.names, cells=[c["cells"] for c in cs], h_factor=h, r21=r21, r32=r32,
+    d[a.key] = dict(cases=a.names, cells=[c["cells"] for c in cs], h_factor=h, r21=r21, r32=r32,
                            iterations=[c["iterations"] for c in cs],
                            averaged_from=[c["averaged_from_iteration"] for c in cs], metrics=rows)
     save(d)
@@ -647,6 +647,7 @@ def main():
     m.add_argument("--no-tracers", action="store_true")
     s = sub.add_parser("study")
     s.add_argument("--names", nargs=3, required=True, help="coarse medium fine")
+    s.add_argument("--key", default="mesh_study", help="where in ft1t3.json: mesh_study (as drawn) or mesh_study_fix2")
     f = sub.add_parser("figures")
     f.add_argument("--map", nargs="*")
     f.add_argument("--profile", nargs="*")

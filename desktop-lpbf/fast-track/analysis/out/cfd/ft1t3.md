@@ -49,9 +49,13 @@ Nothing here has been checked against a measurement.
   0.2 % escapes (PR 339: 97 %, 0.3 %). The feed needs 2.17 kPa static at the fitting (3.61 kPa total) over the port
   ends, about 0.65 kPa more than as drawn. **The medium mesh agrees:** slot-exit CoV 7 %, plate 2.87 m/s, blanks
   100 / 100 / 74 % (91 %), shear at most 0.155 Pa (0.5 % of the plate over 0.118 Pa), 90 % of the fume caught and
-  0.1 % escaping, the feed 2.19 kPa static.
-- **What remains** (§5): the far blank (68–74 % at 2.5 m/s or more, 2.2–2.3 m/s at the slowest, behind the holes
-  that pass the least); the strip's resistance (a correlation's, ±20 %) and the turbulence it damps (set by hand
+  0.1 % escaping, the feed 2.19 kPa static. **The fine mesh (1.48 M cells) agrees on the plate but is harder on the
+  far blank:** slot-exit CoV 8 %, plate 2.85 m/s, shear at most 0.154 Pa (0.7 % of the plate over 0.118 Pa), 93 % of
+  the fume caught and 0.4 % escaping, the feed 1.97 kPa static; but only 46 % of the far blank is at 2.5 m/s or more
+  (100 / 99 / 46 %, 82 % in all). That blank's mean sits at 2.51–2.61 m/s on all three meshes, so its share over
+  2.5 m/s swings with the mesh.
+- **What remains** (§5): the far blank (46–74 % at 2.5 m/s or more over the three meshes, 2.1–2.3 m/s at the
+  slowest, behind the holes that pass the least); the strip's resistance (a correlation's, ±20 %) and the turbulence it damps (set by hand
   in the model) want a bench check; the strip must fill the channel's 4 mm height, since a 0.2 mm gap over it
   would pass about a fifth of the flow.
 
@@ -141,6 +145,11 @@ collector nor leave the region within 600 mm of path (the slow lanes, the layer 
 | box, over the ports (Pa) | 259 | 242 | 249 | 433 | 262 | 260 |
 | rear manifold, center / ends (Pa) | 130 / 44 | 129 / 19 | 123 / 8 | 127 / 52 | 130 / 43 | 130 / 43 |
 | feed bore (static) to the box (Pa) | 1241 | 1118 | 1400 | 1151 | 1431 | 1431 |
+
+Over the three meshes (`mesh_study_fix2` in [`ft1t3.json`](ft1t3.json)), only the ports' split and the fume caught
+converge monotonically (GCI 2.3 % and 5.8 %). The rest oscillate in narrow bands: the plate's mean 2.85–2.88 m/s, the
+blanks' peak shear 0.103–0.106 Pa and the plate's 0.145–0.155 Pa, the slot exit's CoV in a 4 mm average 4–6 %. The far
+blank's mean goes 2.59 / 2.61 / 2.51 m/s, which swings its share over 2.5 m/s from 68 to 74 to 46 %.
 
 (Hole flows: their absolute values are low, see §1; their spread is the number to read.)
 
@@ -272,32 +281,32 @@ also takes the fab's plenum and feed (§1: a 10 × 10 plenum from below, the Ø6
   the 2 mm top wall until it bottoms on the base plate, flush at the top (fab MK-27a, hole F). The 41.9 m/s feed jet
   (Ø6.6, wider than the pin) splits on it ±x instead of landing whole on the two middle holes.
 
-On the coarse and medium meshes (218,598 and 769,507 cells; 500 iterations from the as-drawn solution on the same
-mesh resolution, mapped cell by cell since the nozzle changed, the last 250 averaged):
+On the coarse, medium and fine meshes (218,598, 769,507 and 1,484,313 cells; 500 iterations from the as-drawn
+solution on the same mesh resolution, mapped cell by cell since the nozzle changed, the last 250 averaged):
 
-| 3 mm above the bed | PR 339, uniform slot | as drawn, medium | strip, damped, coarse | fix 2, coarse | fix 2, medium |
+| 3 mm above the bed | PR 339, uniform slot | as drawn, medium | strip, damped, coarse | fix 2, coarse | fix 2, medium | fix 2, fine |
+|---|---|---|---|---|---|---|
+| the plate: mean (min–max), share ≥ 2.5 m/s | 2.88 (2.30–3.20), 96 % | 2.46 (0.19–13.61), 50 % | 3.01 (1.93–5.89), 82 % | 2.88 (2.04–3.67), 88 % | 2.87 (2.16–3.52), 90 % | 2.85 (1.90–3.83), 80 % |
+| the blank nearest the nozzle | 3.10 (3.04–3.15), 100 % | 2.64 (0.29–12.74), 50 % | 3.25 (2.01–5.89), 92 % | 3.14 (2.64–3.67), 100 % | 3.09 (2.73–3.47), 100 % | 3.18 (2.82–3.80), 100 % |
+| the middle blank | 2.92 (2.72–3.07), 100 % | 2.41 (0.39–9.06), 47 % | 2.97 (2.24–5.34), 85 % | 2.86 (2.46–3.32), 100 % | 2.89 (2.53–3.30), 100 % | 2.86 (2.48–3.56), 99 % |
+| the blank nearest the collector | 2.66 (2.39–2.81), 99 % | 2.19 (0.20–7.03), 42 % | 2.72 (2.14–4.49), 68 % | 2.59 (2.22–2.98), 68 % | 2.61 (2.27–2.97), 74 % | 2.51 (2.11–3.03), 46 % |
+| all three blanks: share ≥ 2.5 m/s | ≥ 99 % each | 46 % | 81 % | 89 % | 91 % | 82 % |
+| bed shear, max over the blanks / the plate | 0.109 / 0.138 Pa | 0.924 / 0.924 Pa | 0.198 / 0.199 Pa | 0.104 / 0.145 Pa | 0.103 / 0.155 Pa | 0.106 / 0.154 Pa |
+| plate area over the band's 0.118 Pa top | 0.3 % | 39.6 % | 9.7 % | 0.4 % | 0.5 % | 0.7 % |
+| fume caught / escaped / stalled | 97 % / 0.3 % / – | 76 % / 11.2 % / 12 % | 85 % / 0.2 % / 14 % | 84 % / 0.2 % / 16 % | 90 % / 0.1 % / 10 % | 93 % / 0.4 % / 6 % |
+
+| the gas path | as drawn, medium | strip, damped, coarse | fix 2, coarse | fix 2, medium | fix 2, fine |
 |---|---|---|---|---|---|
-| the plate: mean (min–max), share ≥ 2.5 m/s | 2.88 (2.30–3.20), 96 % | 2.46 (0.19–13.61), 50 % | 3.01 (1.93–5.89), 82 % | 2.88 (2.04–3.67), 88 % | 2.87 (2.16–3.52), 90 % |
-| the blank nearest the nozzle | 3.10 (3.04–3.15), 100 % | 2.64 (0.29–12.74), 50 % | 3.25 (2.01–5.89), 92 % | 3.14 (2.64–3.67), 100 % | 3.09 (2.73–3.47), 100 % |
-| the middle blank | 2.92 (2.72–3.07), 100 % | 2.41 (0.39–9.06), 47 % | 2.97 (2.24–5.34), 85 % | 2.86 (2.46–3.32), 100 % | 2.89 (2.53–3.30), 100 % |
-| the blank nearest the collector | 2.66 (2.39–2.81), 99 % | 2.19 (0.20–7.03), 42 % | 2.72 (2.14–4.49), 68 % | 2.59 (2.22–2.98), 68 % | 2.61 (2.27–2.97), 74 % |
-| all three blanks: share ≥ 2.5 m/s | ≥ 99 % each | 46 % | 81 % | 89 % | 91 % |
-| bed shear, max over the blanks / the plate | 0.109 / 0.138 Pa | 0.924 / 0.924 Pa | 0.198 / 0.199 Pa | 0.104 / 0.145 Pa | 0.103 / 0.155 Pa |
-| plate area over the band's 0.118 Pa top | 0.3 % | 39.6 % | 9.7 % | 0.4 % | 0.5 % |
-| fume caught / escaped / stalled | 97 % / 0.3 % / – | 76 % / 11.2 % / 12 % | 85 % / 0.2 % / 14 % | 84 % / 0.2 % / 16 % | 90 % / 0.1 % / 10 % |
-
-| the gas path | as drawn, medium | strip, damped, coarse | fix 2, coarse | fix 2, medium |
-|---|---|---|---|---|
-| slot exit along x, 0.25 mm: min–max (m/s), CoV | -1.4–12.3, 90 % | 0.4–5.3, 24 % | 0.5–3.6, 13 % | 0.6–3.1, 7 % |
-| the same in a 4 mm average: min–max, CoV | -1.1–11.3, 77 % | 2.3–4.3, 14 % | 2.5–3.1, 6 % | 2.6–3.0, 4 % |
-| distributor holes: flow min–max (L/min), CoV | 1.53–3.11, 16 % | 1.48–2.62, 14 % | 1.57–2.43, 14 % | 1.53–3.14, 17 % |
-| baffle holes: flow min–max (L/min), CoV | 2.42–3.18, 9 % | 1.62–2.04, 6 % | 1.58–2.06, 7 % | 2.54–3.17, 7 % |
-| ports: left / right (L/min) | 42.9 / 43.1 | 42.7 / 43.3 | 42.3 / 43.7 | 42.9 / 43.1 |
-| feed bore at the boss (static / total, Pa) | 1359 / 2504 | 1691 / 2836 | 2165 / 3613 | 2189 / 3637 |
-| plenum (Pa, 5 probes) | 1264–1469 | 1740–1878 | 1825–1956 | 1870–2158 |
-| box, over the ports (Pa) | 242 | 260 | 277 | 241 |
-| rear manifold, center / ends (Pa) | 129 / 19 | 130 / 43 | 146 / 54 | 133 / 24 |
-| feed bore (static) to the box (Pa) | 1118 | 1431 | 1888 | 1948 |
+| slot exit along x, 0.25 mm: min–max (m/s), CoV | -1.4–12.3, 90 % | 0.4–5.3, 24 % | 0.5–3.6, 13 % | 0.6–3.1, 7 % | 0.6–3.4, 8 % |
+| the same in a 4 mm average: min–max, CoV | -1.1–11.3, 77 % | 2.3–4.3, 14 % | 2.5–3.1, 6 % | 2.6–3.0, 4 % | 2.6–3.2, 5 % |
+| distributor holes: flow min–max (L/min), CoV | 1.53–3.11, 16 % | 1.48–2.62, 14 % | 1.57–2.43, 14 % | 1.53–3.14, 17 % | 1.83–3.30, 16 % |
+| baffle holes: flow min–max (L/min), CoV | 2.42–3.18, 9 % | 1.62–2.04, 6 % | 1.58–2.06, 7 % | 2.54–3.17, 7 % | 2.72–3.35, 7 % |
+| ports: left / right (L/min) | 42.9 / 43.1 | 42.7 / 43.3 | 42.3 / 43.7 | 42.9 / 43.1 | 43.0 / 43.0 |
+| feed bore at the boss (static / total, Pa) | 1359 / 2504 | 1691 / 2836 | 2165 / 3613 | 2189 / 3637 | 1967 / 3415 |
+| plenum (Pa, 5 probes) | 1264–1469 | 1740–1878 | 1825–1956 | 1870–2158 | 1691–1870 |
+| box, over the ports (Pa) | 242 | 260 | 277 | 241 | 245 |
+| rear manifold, center / ends (Pa) | 129 / 19 | 130 / 43 | 146 / 54 | 133 / 24 | 136 / 12 |
+| feed bore (static) to the box (Pa) | 1118 | 1431 | 1888 | 1948 | 1723 |
 | the screen strip (MK-27e): drop across it, total (flow-weighted) / static (Pa) | – | – | 333 / 133 | 545 / 209 |
 
 - **The center streak is gone.** The slot exit's speed, in 4 mm bins, runs 2.5–2.9 m/s along the whole slot on the
@@ -331,6 +340,16 @@ pin unevenly (the hole at x −6 passes 3.1 L/min, its mirror at +6 2.3), so the
 center and 2.6 m/s from x 8 to 40, and the far blank's slow lane moves from both sides of center to x 15–30. That is
 the pin's unsteady wake caught in a steady run; in the machine it would wander. No fine mesh was run.
 
+**The fine mesh** (1,484,313 cells, 500 iterations from the as-drawn fine solution, the last 250 averaged) agrees on
+the plate and the gas path: the plate averages 2.85 m/s, the near and middle blanks are at 2.5 m/s or more over 100
+and 99 % of their area, the shear peaks at 0.106 Pa over the blanks and 0.154 Pa over the plate (0.7 % of the plate
+over 0.118 Pa), the slot exit's CoV is 8 % (5 % in a 4 mm average), the ports split 43.0 / 43.0 L/min and the
+baffle's CoV is 7 %; 93 % of the fume is caught and 0.4 % escapes. The feed needs 1.97 kPa static at the fitting
+(3.42 total), 0.2 kPa less than on the coarser meshes. **The far blank is slower on it:** a mean of 2.51 m/s and
+2.11 at the slowest, so 46 % of its area is at 2.5 m/s or more (82 % of the three blanks). Its mean is 2.51–2.61 m/s
+on all three meshes, right at the threshold, so its share swings with the mesh; read the far blank as running at
+about 2.5 m/s, 0.1–0.15 m/s under PR 339's uniform slot.
+
 **Risks that remain:**
 
 1. **The strip's resistance** is a correlation's (±20 %), and it sets how even the slot is. Measure the stack's
@@ -344,12 +363,12 @@ the pin's unsteady wake caught in a steady run; in the machine it would wander. 
    would settle it.
 4. **The pin** needs a press fit in a 2 mm wall: ream to H7 and add a retaining compound so it neither walks nor
    leaks round its hole. Its loads are tiny (the jet's drag about 0.04 N).
-5. **The far blank** (68–74 % at 2.5 m/s or more): more resistance in the strip (four or five screens, 400–500 Pa)
-   would even the holes' lanes further, and about 97 L/min would lift the far blank's slowest point (coarse) to
-   2.5 m/s at the cost of more shear (speeds scale with the flow, shear roughly as its 1.5–1.8 power: about
+5. **The far blank** (46–74 % at 2.5 m/s or more; 46 % on the fine mesh): more resistance in the strip (four or five screens, 400–500 Pa)
+   would even the holes' lanes further, and about 97 L/min would lift the far blank's slowest point (coarse; about 102 L/min on
+   the fine mesh) to 2.5 m/s at the cost of more shear (speeds scale with the flow, shear roughly as its 1.5–1.8 power: about
    0.17–0.18 Pa at the plate's peak). Neither was run.
-6. **Steady RANS, coarse and medium meshes only (the pin's wake settles differently on each), no hose or tee
-   losses.** The feed needs 2.2 kPa static at the fitting plus the tube's loss; check that the regulator and the
+6. **Steady RANS on three meshes (the pin's wake settles differently on each, which moves the far blank), no hose
+   or tee losses.** The feed needs 2.0–2.2 kPa static at the fitting plus the tube's loss; check that the regulator and the
    flow controller give 86 L/min against it.
 
 ## 6. What this does not do
@@ -359,11 +378,12 @@ the pin's unsteady wake caught in a steady run; in the machine it would wander. 
   streaks better, but would not remove them.
 - A plug flow at the fitting's face (no developed tube profile), the bed flush at the start of a build, no heat,
   no powder.
-- F1 and the first two strip runs only on the coarse mesh; fix 2 on the coarse and medium meshes, not the fine.
+- F1 and the first two strip runs only on the coarse mesh; fix 2 on all three meshes.
 - The screen strip is a Darcy–Forchheimer zone from a correlation (Armour & Cannon; Wieghardt's gives 17 % less),
   isotropic (it resists flow along x inside the strip as much as through it, where a real stack with spacers
   lets some run along between its layers), and its turbulence is set by hand (k and ω held at 5 % and 0.5 mm).
-- The deflector pin has about 5 cells across it on the coarse mesh and 8 on the medium, so its wake is coarse.
+- The deflector pin has about 5 cells across it on the coarse mesh, 8 on the medium and 10 on the fine, so its wake
+  is coarse.
 - The fine mesh ran 260 iterations (the last 130 averaged) against 500 and 800 on the others.
 - `--bed d40` rebuilds the round-3 Ø40 model from the current CAD (the Ø40 window at `P["win_c"]["box"]`, the
   X-LSM100B envelope at `P["rc_*"]`, the Ø40 parts from `build(bed="d40")`); round 3's exact geometry needs CAD 555a01d.
@@ -398,6 +418,8 @@ MC2="/tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/make_case.py --ge
 SF="/tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/post_t3.py stripfit"
 $MC2 --res coarse --out /tmp/t3cfd/pin_coarse && MEM=4g $RC /tmp/t3cfd/pin_coarse mesh && $SF /tmp/t3cfd/pin_coarse && MEM=4g $RC /tmp/t3cfd/pin_coarse mapfrom /tmp/t3cfd/coarse solve
 $MC2 --res medium --out /tmp/t3cfd/pin_medium && MEM=6g $RC /tmp/t3cfd/pin_medium mesh && $SF /tmp/t3cfd/pin_medium && MEM=6g $RC /tmp/t3cfd/pin_medium mapfrom /tmp/t3cfd/medium solve
+# fine (2026-12-09, 36 min: 8 min to mesh, 28 to solve on 4 cores, run_case.sh's --cpus=2 raised to 4 in a copy)
+$MC2 --res fine --out /tmp/t3cfd/pin_fine && MEM=8g NP=4 $RC /tmp/t3cfd/pin_fine mesh && $SF /tmp/t3cfd/pin_fine && MEM=10g NP=4 $RC /tmp/t3cfd/pin_fine mapfrom /tmp/t3cfd/fine solve
 # post (2-6 min a case)
 P="/tmp/venv/bin/python desktop-lpbf/fast-track/analysis/cfd/post_t3.py"
 for c in coarse medium fine; do $P metrics /tmp/t3cfd/$c --name $c; done
@@ -406,8 +428,10 @@ $P metrics /tmp/t3cfd/strip --name strip_coarse
 $P metrics /tmp/t3cfd/strip2 --name strip_damped_coarse
 $P metrics /tmp/t3cfd/pin_coarse --name fix2_coarse
 $P metrics /tmp/t3cfd/pin_medium --name fix2_medium
+$P metrics /tmp/t3cfd/pin_fine --name fix2_fine
+$P study --names fix2_coarse fix2_medium fix2_fine --key mesh_study_fix2
 $P study --names coarse medium fine
 $P tables --names coarse medium fine fix1_coarse strip_coarse strip_damped_coarse --study
-$P tables --names medium strip_damped_coarse fix2_coarse fix2_medium
+$P tables --names medium strip_damped_coarse fix2_coarse fix2_medium fix2_fine
 $P figures --map fine strip_damped_coarse fix2_coarse fix2_medium --profile fine strip_damped_coarse fix2_coarse fix2_medium --study coarse medium fine --labels ...
 ```

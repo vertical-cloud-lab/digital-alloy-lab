@@ -169,15 +169,17 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
       channel's 3 m/s by Armour and Cannon's correlation;
     - a Ø4 dowel pin in the plenum on the feed's axis;
     - the plenum is now the fab's 10 × 10 channel, fed at z 8.
-  - **With the fix, the coarse and medium meshes agree** (0.21 and 0.77 M cells):
+  - **With the fix, the three meshes agree on the plate** (0.21, 0.77 and 1.48 M cells):
     - the slot exit's CoV falls to 7–13 %, with no center streak;
-    - 3 mm up, the plate averages 2.87–2.88 m/s (PR 339: 2.88), and 89–91 % of the blanks are at 2.5 m/s or more
-      (100 / 100 / 68–74 % from the nozzle's side);
-    - the shear peaks at 0.145–0.155 Pa, with 0.4–0.5 % of the plate over 0.118 Pa (PR 339: 0.138 Pa and 0.3 %);
-    - 84–90 % of the fume is caught and 0.1–0.2 % escapes (PR 339: 97 % and 0.3 %);
-    - the feed needs about 2.2 kPa at the fitting, 0.65 kPa more than as first drawn.
+    - 3 mm up, the plate averages 2.85–2.88 m/s (PR 339: 2.88), and 82–91 % of the blanks are at 2.5 m/s or more
+      (100 / 99–100 / 46–74 % from the nozzle's side);
+    - the shear peaks at 0.145–0.155 Pa, with 0.4–0.7 % of the plate over 0.118 Pa (PR 339: 0.138 Pa and 0.3 %);
+    - 84–93 % of the fume is caught and 0.1–0.4 % escapes (PR 339: 97 % and 0.3 %);
+    - the feed needs 2.0–2.2 kPa at the fitting, about 0.6 kPa more than as first drawn.
 
-    What remains: the far blank (68–74 % at 2.5 m/s or more). The screens' resistance comes from a correlation
+    What remains: the far blank. Its mean is 2.51–2.61 m/s on the three meshes, right at the 2.5 m/s mark, so the
+    share of it over 2.5 m/s swings from 46 % (fine) to 74 % (medium); its slowest point is 2.1–2.3 m/s. About
+    102 L/min, or a fourth or fifth screen, would lift it (neither was run). The screens' resistance comes from a correlation
     (±20 %), and their damping of the jets' turbulence is set by hand. The two 12 mesh spacers the fab put between
     them (52 % open) are not in the model: Wieghardt's formula gives them about 12 Pa each, 8 % on the screens' 300.
     The screens must also fill the channel's 4 mm height: a 0.2 mm gap over them would pass about a fifth of the
@@ -602,8 +604,8 @@ well block 20 K below the plate, or 2.1–4.2 h with the block at setpoint ([`co
 ### 3.4 Gas: flow purge and a once-through cross-flow
 
 **FT-1T3 (2026-12-09):** the three-bar bed runs 86 L/min through a 120 mm slot nozzle with a screen pack and a
-deflector pin, and out through a two-port collector. In the CFD, 89–91 % of the blanks are at 2.5 m/s or more and
-the bed shear is at most 0.155 Pa. A build takes about 15 std m³ of argon, so two cylinders go on a manifold
+deflector pin, and out through a two-port collector. In the CFD, 82–91 % of the blanks are at 2.5 m/s or more (the
+far blank, at about 2.5 m/s, is the weak spot) and the bed shear is at most 0.155 Pa. A build takes about 15 std m³ of argon, so two cylinders go on a manifold
 ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). The purge table and the CFD below are the Ø40's.
 
 | O₂ target | Volume changes (perfect mixing) | Ideal time at 20 L/min | Expected (2–5× for dead space and porous powder) | Argon |
