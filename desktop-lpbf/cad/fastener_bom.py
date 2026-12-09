@@ -1,7 +1,9 @@
 """Fastener bill of materials from the model's joint table (joints.py), for one machine with all five build modules.
 
 Builds the machine with the M50 module (every machine-side joint) and the S25, L75, M50C and B3 modules (their own joints only;
-the M50C and B3 since 2026-12-09, PR 266. B3 uses the port insert's four port screws and their inserts, counted with M50),
+the M50C and B3 since 2026-12-09, PR 266. The port insert's four port screws and their inserts are counted with M50; B3 had
+used them too, and since D8 has none, as the zero-point clamps hold it. Neither the round modules' nor B3's zero-point arm
+screws are in the joint table),
 counts every McMaster part, and writes desktop-lpbf/fasteners.csv: joint, part number, description, quantity, the pack it
 is sold in, packs to buy, line cost, URL and fetch time. Prices are McMaster list prices read through the lab Pi.
 

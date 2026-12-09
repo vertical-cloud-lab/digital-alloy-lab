@@ -167,6 +167,8 @@ purchase row,safety-parts.csv,SP33,ISO 13855 distance Safety laser scanner or ES
 purchase row,robot-tooling.csv,RT1,2F-85,gripper,0,P3,robot cell
 purchase row,robot-tooling.csv,RT2,eoat.PLATE_FINGERS,plate fingers,0,,robot cell
 purchase row,robot-tooling.csv,RT3,cell.mir_deck_bodies,cap stand on the MiR250,0,,robot cell
+purchase row,robot-tooling.csv,RT2b,eoat.B3 eoat.B3_PLATE_FINGERS,B3 plate fingers,0,,robot cell
+purchase row,robot-tooling.csv,RT3b,cell.mir_deck_bodies,cap stand 2 on the MiR250,0,,robot cell
 purchase row,robot-tooling.csv,RT4,cell.mir_deck_bodies,wand cradle on the MiR250,0,,robot cell
 purchase row,robot-tooling.csv,RT5,eoat.WAND,wand collar with grip fin,0,,robot cell
 purchase row,robot-tooling.csv,RT6,VHS110EXP,ATEX / Class II vacuum for Al powder,0,,robot cell
@@ -383,7 +385,7 @@ purchase row,electrical-bom.csv,E3-23,ask IPG,IPG interface cable / mating plug 
 purchase row,electrical-bom.csv,E4-01,D1D20,"DC SSR 20 A, 1-100 VDC load, 3.5-32 VDC control",0,H2,
 purchase row,electrical-bom.csv,E4-02,HS151,"SSR heat sink 1.5 C/W, through the PB1 wall",0,H2,
 purchase row,electrical-bom.csv,E4-03,CWBS12-33-30C03,"Safety contactors K1 (safety controller) and K2 (CN708), 12 A, mirror contacts, 24 VDC",0,H2,
-purchase row,electrical-bom.csv,E4-04,SL4824-RR-D,"Plate < 50 C relay on the edge TC (2nd door channel): 1/16 DIN temperature controller, type K in, alarm relay,",0,H2,stock for custom parts
+purchase row,electrical-bom.csv,E4-04,SL4824-RR-D,"Plate < 50 C relay on the edge TC (2nd door channel): 1/32 DIN temperature controller (48 x 24), thermocouple ",0,H2,stock for custom parts
 purchase row,electrical-bom.csv,E4-05,9GA0824P6G001,Module fan 80 mm 24 VDC with tach (heat.md),0,electrical-bom.csv:E4-05,alternative (qty 0)
 purchase row,electrical-bom.csv,E5-01,HS5L-VC44M-G,"Guard lock, spring lock / power to unlock, 1,400 N, 24 VDC",0,S2,stale: line S2's notes retire it
 purchase row,electrical-bom.csv,E5-02,HS9Z-A51,Straight actuator key for HS5L,0,S2,stale: line S2's notes retire it

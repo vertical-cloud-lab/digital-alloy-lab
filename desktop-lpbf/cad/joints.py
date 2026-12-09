@@ -281,31 +281,35 @@ def add_joints(h, parts, add, module="M50"):
                   [((0.0, s * MP.DOWEL_Y, zr + 8.0), mZ) for s in (1, -1)], 3, "B2", explode=(0, 0, -40))
     dp = [p for p in parts if p.name.startswith("Locating dowel")][-1]
     dp.shape = dp.shape.cut(*[cq.Solid.makeBox(20, 10, 30, V(-10, -MP.DOWEL_Y + s, zf - 25)) for s in (1.0, -11.0)])
-    JOINT_NOTES["module_flange"] = ("Swapped by a person between campaigns. The dowel and diamond pin locate the module; the "
-                                    "zero-point clamps hold it up (B3: the port screws). "
-                                    "See hot-swap.md for the robot-swap alternatives.")
+    JOINT_NOTES["module_flange"] = ("Swapped by the robot (or a person). The dowel and diamond pin locate the module; the "
+                                    "zero-point clamps hold it up (B3 too since D8, 2026-12-09: its own two arms; the four port screws were "
+                                    "its hold before). See hot-swap.md for the robot-swap alternatives.")
 
     # port plug (2026-12-09): the port insert (round modules) or B3's body, 4 x M4 x 10 flat head from below through the 6 mm flange into
-    # M4 x 4 helical inserts in the rebate's ceiling, inside the face seal (blind)
+    # M4 x 4 helical inserts in the rebate's ceiling, inside the face seal (blind). D8 (2026-12-09): B3 is held by the zero-point clamps
+    # (its own arms), so only the port insert takes the screws; the inserts stay in the floor for it
     _KEY[0] = "port"
     fhp, ins4p = find("fhcs", 4, 10), find("insert", 4, 4)
-    owner = "Build module B3" if MP.MODULES[module]["shape"] == "rect" else "Port insert"
+    b3 = MP.MODULES[module]["shape"] == "rect"
+    owner = "Port insert"
     items = [((x, y, zf), Z) for x, y in MP.PORT_SCREWS]
     dkp = float(FS.CATALOG[fhp].get("dk", 8.0))
     mgp = float(FS.CATALOG[fhp].get("margin", 0.1)) + 0.05
     cskp = mgp + (dkp + 0.2 - CLEAR[4]) / 2
-    cut_parts(parts, owner, [hole(p, n, -0.01, mgp, dkp + 0.2) for p, n in items] + [cone(p, n, mgp - 0.001, cskp, dkp + 0.2, CLEAR[4]) for p, n in items] +
-              [hole(p, n, cskp - 0.01, MP.PORT_REBATE["depth"] + 0.01, CLEAR[4]) for p, n in items])
+    if not b3:
+        cut_parts(parts, owner, [hole(p, n, -0.01, mgp, dkp + 0.2) for p, n in items] + [cone(p, n, mgp - 0.001, cskp, dkp + 0.2, CLEAR[4]) for p, n in items] +
+                  [hole(p, n, cskp - 0.01, MP.PORT_REBATE["depth"] + 0.01, CLEAR[4]) for p, n in items])
     cut_parts(parts, "Chamber floor plate", [hole(p, n, MP.PORT_REBATE["depth"] - 0.01, MP.PORT_REBATE["depth"] + 4.0, insert_od(ins4p)) for p, n in items] +
               [hole(p, n, MP.PORT_REBATE["depth"] + 4.0 - 0.01, MP.PORT_REBATE["depth"] + 5.5, 4.0) for p, n in items])
-    pg_ = dict(group="module") if owner.startswith("Build module") else {}
-    add_fasteners(h, add, "port", f"Port screws, M4 x 10 316 flat head, through the {'module' if pg_ else 'insert'}'s flange", fhp, items, 4, "B2",
-                  explode=(0, 0, -40), **pg_)
+    if not b3:
+        add_fasteners(h, add, "port", "Port screws, M4 x 10 316 flat head, through the insert's flange", fhp, items, 4, "B2", explode=(0, 0, -40))
     add_fasteners(h, add, "port", "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate", ins4p,
                   [((x, y, zr), Z) for x, y in MP.PORT_SCREWS], 5, "B2", explode=(0, 0, -40))
-    JOINT_NOTES["port"] = ("Four M4 flat-head screws hold the port insert (or B3's body) up against the rebate's ceiling and squeeze its 3.53 mm "
+    JOINT_NOTES["port"] = ("Four M4 flat-head screws hold the port insert up against the rebate's ceiling and squeeze its 3.53 mm "
                            "face seal (~1.4 kN for 470 mm of cord at 25 %, ~0.35 kN a screw); under vacuum the flange bears on the ceiling "
-                           "and the screws carry nothing. Changed by hand with the module between campaigns.")
+                           "and the screws carry nothing. Changed by hand between a round-module campaign and a B3 one. B3's own flange "
+                           "(D8, 2026-12-09) has no screws: the zero-point clamps' springs (2 x 0.5 kN) squeeze its cord ~20 %, and the "
+                           "pump-down's ~1.2 kN air load closes it onto the ceiling; the turbo port stays unconnected.")
 
     # ---------------- 3. heater stack: block - Macor rings and shields - piston head ----------------
     key = module

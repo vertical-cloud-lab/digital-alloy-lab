@@ -89,7 +89,7 @@ P["lid_z0"], P["lid_z1"] = P["ch_z"], P["ch_z"] + P["lid"]
 # (was Ø46), flange bore Ø85 (was Ø42), retaining ring Ø80 (was Ø44). One stack serves every module; the field stop (below) stays a
 # per-module insert. The flange and the retaining ring are a Ø107 core with six screw lugs out to r 64, at the angles in win_lugs:
 # a Ø132 ring (the first draw) ran into the layer camera's adapter, the LP port's cap and the reservoir's load cell (interference.py)
-# D8 (2026-12-09, decisions.md item 1): the 5 mm window held 1 atm at a safety factor of 4.9; it is now 8 mm thick, Edmund #29-631
+# D8 (2026-12-09, decisions.md, D8 item 1): the 5 mm window held 1 atm at a safety factor of 4.9; it is now 8 mm thick, Edmund #29-631
 # (Ø100 x 8 mm, Corning 7980, 1λ, YAG-BBAR 500-1100 nm, Rabs <= 0.25 % at 1064 nm, 90 mm clear): SF 12 by Roark (fea.py case 7).
 # Its top stays at z 156 under the clamp ring, so the seat moves 3 mm down into the flange and the lens comes down 0.93 mm
 P["win_t"], P["win_d"], P["slide_t"], P["slide_d"] = 8.0, 100.0, 2.0, 100.0
@@ -278,8 +278,10 @@ MOTION = {
                 note="overflow bin drops 3 mm off its O-ring with the lobes turned down, then slides out to the front over the two shafts"),
 }
 MOTION["module"]["hi"] = sum(math.dist(a, b) for a, b in zip(MODULE_PATH[:-1], MODULE_PATH[1:]))
-# B3 (2026-12-09) goes in and out by hand, between campaigns, with the two zero-point clamps unbolted (build() leaves them out for B3:
-# its 132.5 mm body can't drop past their plates, which reach x 52..66 under it). Its path is the round modules' with two changes, which
+# B3 (2026-12-09) went in and out by hand, with the two zero-point clamps unbolted: its 132.5 mm body couldn't drop past their plates,
+# which reached x 52..66 under it. D8 (2026-12-09, decisions.md, D8 item 2): the clamps hang 44 mm lower (NSE below), so B3's body drops its
+# 40 mm and goes forward 9 mm over their plates (its gland-plate screw heads 5 mm); B3 has two zero-point arms of its own (modules_low.zp_arms) and the clamps hold it, as
+# they hold the round modules, so the robot swaps it by its handle like any module (analysis/robot/ops.py). Its path is the round modules' with two changes, which
 # interference.py found: once dropped, it moves 1 mm to +x, since its body (x +/-66.26) passes 0.26 mm into the outlet plenum's KF-25
 # flange (x -106..-66) on the way forward (the overflow bin's left bracket legs, x >= 69, stay 1.7 mm off); and it rises to -23, not -22,
 # since its flange would otherwise come up flush against the outlet plenum's underside
@@ -308,10 +310,13 @@ LEG_BOXES = [(-P["cx"] + 6, -P["cx"] + 36, -P["cy"] + 6, -P["cy"] + 36), (-P["cx
 # paths of the module flange's tabs (x +/-50..64) and of the arms' hangers on the module's way out
 # 2026-12-09 (B3 built in; tensile-bars.md §3.2 "What breaks"): both modules hang 12 mm lower (pin face z -121, was -109), so B3's
 # 20 mm-stroke body (its gland plate's bottom at z -86, out to x +/-66) passes 5 mm over their plates (top z -91, was -79); the frame's
-# 140 mm rise leaves the room under them. The right-hand inner post moves from (64, 40) to (64, 82): (64, 40) stood under the floor's new
+# 140 mm rise leaves the room under them. D8 (2026-12-09): 44 mm lower again (pin face z -165, plate tops -135), so B3 can drop its 40 mm
+# past them (its gland plate's bottom then at -126, 9 mm over the plates; the heads of its gland-plate screws at -130, 5 mm: at 39 mm
+# lower they touched the left plate, robot audit of D8) and be swapped by the robot; every module's arms hang 44 mm
+# deeper to reach them, and B3 has arms of its own. The right-hand inner post moves from (64, 40) to (64, 82): (64, 40) stood under the floor's new
 # rebate (x +/-70, y +/-64.5) and 0.3 mm from B3's body. At (64, 82) it is behind the rebate, 2.5 mm from the overflow bin's left lobes
 # (x >= 74.5 at their widest) and clear of the Z flange (x <= 48)
-NSE = dict(d=88.0, h=20.0, z0=-121.0, plate_t=10.0, pin_d=20.0, pin_in=14.0, arm_t=8.0,
+NSE = dict(d=88.0, h=20.0, z0=-165.0, plate_t=10.0, pin_d=20.0, pin_in=14.0, arm_t=8.0,
            right=(100.0, 40.0), left=(-102.0, -26.0),
            posts={"right": [(64.0, 82.0), (136.0, 40.0)], "left": [(-80.0, -45.0), (-138.0, -28.0)]}, post_w=16.0)
 DOOR_HINGE = None   # (y, z) of the door hinge axis (parallel to X); set in build()
@@ -703,8 +708,8 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     MOTION["piston"]["lo"] = MP.z_p_min(module)      # each module's own bottom stop (-42; -22 for B3, -112 for the M50C)
     if MP.MODULES[module].get("shape") == "rect":     # B3: its own hand path (MODULE_PATH_B3 above)
         MOTION["module"].update(path=MODULE_PATH_B3, hi=sum(math.dist(a, b) for a, b in zip(MODULE_PATH_B3[:-1], MODULE_PATH_B3[1:])),
-                                note="B3 out by hand, the zero-point clamps unbolted: drops 40 mm out of the floor port, 1 mm to +x, forward under "
-                                     "the chamber, up over the guard sill and out")
+                                note="B3 out (by the robot since D8): the clamps' release air lets go of its pins, it drops 40 mm out of the floor port "
+                                     "past the lowered clamps, 1 mm to +x, forward under the chamber, up over the guard sill and out")
     else:
         MOTION["module"].update(_MODULE_MOTION_ROUND)
     parts: list[Part] = []
@@ -906,10 +911,9 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     # Right: (100, 33), 3.5 mm behind the jar's cup, 2.5 mm from the back-right leg, its plate cut back to y -4 so the toggle clamp's
     # hinge (z -84.5 to -71.5) passes 2 mm in front of it; the clamp's ring sits 1.5 mm above the module (z -87.5 vs -89). Left: (-102, -26),
     # 2.1 mm from the outlet plenum's KF-25 port. The posts stand clear of the module flange's tabs and the arms' hangers on the module's path.
-    # 2026-12-09: B3 has no zero-point arms and its body can't drop past these plates, so for a B3 campaign a person unbolts both
-    # assemblies (each plate's two posts come off their M6 studs; the release-air tube pulls out of its push-in elbow) and the model
-    # leaves them out, with their fittings and tubes. The valve and its bracket stay on the leg, and the inserts in the floor
-    zp_on = MP.MODULES[module].get("shape") != "rect"
+    # 2026-12-09: B3 had no zero-point arms and its body couldn't drop past these plates, so for a B3 campaign a person unbolted both
+    # assemblies and the model left them out. D8: the clamps hang 44 mm lower and B3 has arms, so they stay for every module
+    zp_on = True
     N = NSE
     zn0, zn1 = N["z0"], N["z0"] + N["h"]
     zp1 = zn1 + N["plate_t"]
@@ -954,10 +958,11 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     rfit, lfit = N["right"], N["left"]
     # left: up off the valve and forward to the left module's port; right: up, back over the valve, behind the folded Z servo at y 172
     # (under the outlet hose, between the recoater sensor posts at x +/-100..120) and forward to the right module's port
-    tubes = [[(-110.0, 70.0, vz1), (-110.0, 70.0, -122.0), (-110.0, 64.0, -114.0), (-106.0, 44.0, -108.0), (lfit[0], lfit[1] + N["d"] / 2 + 20.0, zn0 + 10.0),
+    # D8: the fittings are 44 mm lower with the modules (z -155), so each tube runs down to them from where it ran before
+    tubes = [[(-110.0, 70.0, vz1), (-110.0, 70.0, -122.0), (-110.0, 60.0, -126.0), (-106.0, 44.0, zn0 + 14.0), (lfit[0], lfit[1] + N["d"] / 2 + 20.0, zn0 + 10.0),
               (lfit[0], lfit[1] + N["d"] / 2 + 12.0, zn0 + 10.0)],
              [(-102.0, 98.0, vz1), (-102.0, 98.0, -122.0), (-102.0, 106.0, -120.0), (-92.0, 120.0, -130.0), (-90.0, 172.0, -140.0), (88.0, 172.0, -140.0),
-              (90.0, 125.0, -122.0), (rfit[0], rfit[1] + N["d"] / 2 + 20.0, zn0 + 10.0), (rfit[0], rfit[1] + N["d"] / 2 + 12.0, zn0 + 10.0)]]
+              (90.0, 125.0, -144.0), (rfit[0], rfit[1] + N["d"] / 2 + 20.0, zn0 + 10.0), (rfit[0], rfit[1] + N["d"] / 2 + 12.0, zn0 + 10.0)]]
     if zp_on:
         add("Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)", comp(fits), C["steel"], 4, (0, 0, -200), mat="misc", mass_kg=0.02,
             bom="B4")

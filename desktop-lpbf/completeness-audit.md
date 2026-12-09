@@ -7,7 +7,7 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-09: Sterling's answers to `decisions.md`
 
-**Today's total (2026-12-09, after D8): $123,249 – $195,601** in 71 lines (it was $117,629 – $197,013 before D8's no-PRC swaps and window). Four lines are options at qty 0 and outside the total:
+**Today's total (2026-12-09): $123,499 – $196,221** in 71 lines, after D8 (it was $117,629 – $197,013 before D8's no-PRC swaps, its window and B3's zero-point pins and posts). Four lines are options at qty 0 and outside the total:
 T5 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000), P4
 (the powder lot checks of `powder-spec.md` §8, the lab's) and T6 (the closed-loop control hardware of
 `monitoring/closed-loop.md` §3, $1,500–18,000). The tables under "Counts by status" are generated from today's
@@ -277,7 +277,7 @@ Every item is counted once, in one bom.csv line:
 | excluded | 1 | 1 | 1 |
 | **total** | 223 | 323 | 323 |
 
-Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $123,249 - $195,601. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
+Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $123,499 - $196,221. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
 
 
 ## BOM lines this audit changed (generated from [`analysis/out/audit/bom_before.csv`](analysis/out/audit/bom_before.csv), the BOM at the start)
@@ -330,7 +330,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | H3 | Module cooling fan under the floor | new line | 44 – 74 | McMaster 1939K12 |
 | B1 | Five build modules: S25, M50, L75 (Ø25 / Ø50 / Ø75, 40 mm stroke), M50C (Ø50, 110 mm stroke) and B3 (112 x 51 mm, three flat E8 bars); the port insert | 2,300 – 4,800 | 4,800 – 11,800 | McMaster 89495K18, 11119N55, 89495K4 tube; 9260K5 4 in. 316 bar; 11119N35 rod; 316 plate for the flanges (not fetched); B3: a 316L block about 140 x 80 x 110... |
 | B2 | Module seals, clamping and Z coupling | 81 – 218 | 211 – 618 | McMaster 9464K982, 95966A705 + 91065A610, 91732A782, 5679K95, 89095K23, 6435K35; 2-238 FKM (same family as 9464K367, not fetched); port screws 4 x 93395A254 ... |
-| B3 | Zero-point module clamps (round 6) | new line | 5,770 – 6,380 | 2 x SCHUNK VERO-S NSE-HT mini 88-20 V1 (ID 1460874, Ø88 x Ø73 x 20, 1.0 kg, opens at 6 bar); 6 x SCHUNK SPC-HT mini 20 clamping pins (ID 1393006, with mounti... |
+| B3 | Zero-point module clamps (round 6) | new line | 6,020 – 7,000 | 2 x SCHUNK VERO-S NSE-HT mini 88-20 V1 (ID 1460874, Ø88 x Ø73 x 20, 1.0 kg, opens at 6 bar); 10 x SCHUNK SPC-HT mini 20 clamping pins (ID 1393006, with mount... |
 | B4 | Zero-point release air (round 6) | new line | 205 – 260 | SMC VT307-5DZ1-01N (3-port poppet, 24 V DC, 1/8 NPT); SMC KQ2U04-00A union Y; 2 x SMC KQ2L04-M5A elbow; SMC KQ2H04-01NS / KQ2H06-01NS on the valve; SMC TH042... |
 | R1 | Reservoirs S / M / L (38 / 97 / 233 cm3) with shutters | 473 – 1,273 | 513 – 1,363 | McMaster 8983K56 sheet, 8969T3 springs, 85015A47 plungers |
 | R2 | Side reservoir with an auger, about 500 cm3, on the reserved KF-16 side port (the M50C's full-height builds) | new line | 1,000 – 2,500 | not designed; the model draws the side port blanked |
@@ -347,7 +347,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | E5 | Optional: milliohm meter, UPS network card | new line | 0 – 1,463 | FLIR Extech 380580 milliohm meter, Eaton NETWORK-M3 card |
 | X1 | Machining and fabrication of the custom parts not costed elsewhere | new line | 8,080 – 21,700 | BYU ME Prototyping Lab (Haas VF-4 + HRT210) or a job shop |
 
-BOM total: $39,440 – $112,978 before, $123,249 – $195,601 now.
+BOM total: $39,440 – $112,978 before, $123,499 – $196,221 now.
 
 
 ## Every model part (generated; also in [`analysis/out/audit/model_vs_bom.csv`](analysis/out/audit/model_vs_bom.csv))
@@ -719,7 +719,7 @@ Most of these are expected: stock for the custom parts (a plate or bar has no pa
 | options-mcmaster.csv | 20 | other 8; stale: line H1 no longer cites options-mcmaster.csv 5; stock for custom parts 7 |
 | options-vendors.csv | 23 | alternative (qty 0) 6; stale: line A1 no longer cites options-vendors.csv 3; stale: line A2 no longer cites options-vendors.csv 3; stale: line H1 no longer cites options-vendors.csv 8; stale: line H2 no longer cites options-vendors.csv 3 |
 | plate-materials.csv | 11 | plate-material options (study) 11 |
-| robot-tooling.csv | 32 | robot cell 32 |
+| robot-tooling.csv | 34 | robot cell 34 |
 | safety-parts.csv | 28 | room safety, PPE or option 28 |
 | seal-parts.csv | 17 | alternative (qty 0) 2; other 7; stock for custom parts 8 |
 | vendor-lookups.csv | 30 | other 30 |

@@ -745,17 +745,22 @@ def job_plate(cell: Cell, mode="drawbar", arm_x=0.0, **kw):
     path, reversed). mode "drawbar": the machine's release cylinder opens the ball lock and the plate lifts straight off;
     "bayonet": skew -30 deg with open fingers, grip, twist 60 deg, lift."""
     M = cell.M
-    caps = E.plate_finger_spec()
+    rect = M.MP.MODULES[cell.module].get("shape") == "rect"
+    # D8 (2026-12-09): B3's 112 x 51 mm plate is taken by its two ends with the B3 plate fingers (eoat.B3_PLATE_FINGERS), across its
+    # 112 mm; its pull stud has no lugs, so it lifts straight out of the four detent plungers (no drawbar stand-in, no twist)
+    caps = E.plate_finger_spec(E.B3_PLATE_FINGERS) if rect else E.plate_finger_spec()
     j = Job(cell, f"plate_{mode}", arm_x=arm_x, caps=caps, state0={"gdoor": GT, "door": DOOR_OPEN, "piston": M.MP.Z_P_MAX})
     plate = cell.name("Build plate")
     wiper = cell.name("Plate rim wiper")
     block = cell.name("Heater block")
     held = [plate, wiper]
     # with the monitoring hardware (PR 281) the AE waveguide's domed head rests on the plate's spigot on its spring, as the plate rests
-    # on the block: a designed contact. Not in the default model (2026-12-05)
-    fix = [block, cell.name("Build module")] + cell.names("AE waveguide")
-    al = allow_of(*held, *fix) | allow_of(*fix, kind="held")
-    pd = M.MP.MODULES[cell.module]["plate_d"]
+    # on the block: a designed contact. Not in the default model (2026-12-05). B3's detent balls ride over the pull stud as it leaves
+    fix = [block, cell.name("Build module")] + cell.names("AE waveguide") + cell.names("Plate detent plungers")
+    # B3's four detent balls are spring plungers (McMaster 85015A47, 1 mm travel): soft parts the stud pushes 0.55 mm back into their
+    # bodies, as the blade cartridge's plungers are for its holder (empty for the round modules)
+    al = allow_of(*held, *fix) | allow_of(*fix, kind="held") | frozenset(("soft", n) for n in cell.names("Plate detent plungers"))
+    pd = M.MP.MODULES[cell.module]["plate_xy"][0] if rect else M.MP.MODULES[cell.module]["plate_d"]
     zg = 2.5                                             # groove centre at exchange height (+8): z 1..4
     R = R_of((0, 1, 0), (1, 0, 0))
     open_gap = pd + 6.0
@@ -776,6 +781,11 @@ def job_plate(cell: Cell, mode="drawbar", arm_x=0.0, **kw):
                 j.grip(pd + 6.0, "open", allow=al)
         j.line(j.moved((0, 0, 20.0)), "lift 20 mm off the block", allow=al, step_mm=1.0, force=(0, 0, 5.0))
         j.line(j.moved(R=rotz(-15.0), about=(0, 0, 0)), "turn back square", allow=al, step_deg=2.0)
+    elif rect:
+        j.grip(pd - 3.0 + 0.1, "close the lips into the rim groove at the plate's two ends", allow=al)
+        j.attach(held, "build plate")
+        j.line(j.moved((0, 0, 20.0)), "lift 20 mm: the pull stud's neck past the four detent balls (~50-60 N)", allow=al, step_mm=1.0,
+               force=(0, 0, 60.0))
     else:
         # the drawbar is not drawn yet (patch request): the drawn plate stands in for it turned 60 deg, its bayonet lugs in their
         # entry slots, so it lifts straight off as a pull stud would
@@ -888,7 +898,7 @@ def job_module(cell: Cell, arm_x=0.0, tilt=0.0, roll=0.0, lift=66.0, soft_floor=
     # round 6: two SCHUNK NSE-HT mini 88-20 zero-point modules hold the module (no screws). Release air (6 bar) opens both; the Z arm
     # drops off the rod end. The cell's valve does it: the robot only waits
     j.machine("release air opens both zero-point clamps; the Z arm drops 45 mm off the rod end", 2.0)
-    path = [np.array(q) for q in M.MODULE_PATH]
+    path = [np.array(q) for q in M.MOTION["module"]["path"]]       # the module's own path (B3's since D8: MODULE_PATH_B3)
     k_up = max(i for i, q in enumerate(path) if q[2] > 0.0)          # the last waypoint the model's path rises to (y -190, z +4)
     path = path[:k_up + 1] + [path[k_up] + (0, 0, lift), path[-1] + (0, 0, lift)]
     j.goto(T_of(R, pg - a * 90), "to the module's grip block, in front of the door", close=j.arm.close_for_gap(web + 20.0),
@@ -1282,17 +1292,20 @@ def render(job: Job, gif_path, png_path=None, size=(480, 360), max_frames=60, st
 FOR_MODULES = {"plate_drawbar", "plate_bayonet", "module_swap", "overflow_bin"}     # the bin: the module's arms and pins differ per module
 
 
-def run_job(cell, name, render_dir=None):
-    """Try the job's variants (MiR position along the opening, approach) in order; keep the first that passes, else the best."""
+def run_job(cell, name, render_dir=None, every=False):
+    """Try the job's variants (MiR position along the opening, approach) in order; keep the first that passes, else the best.
+    every=True (D8, --every) runs all of them and records each, so a table can show every MiR position."""
     best = None
     tries = []
     for v in VARIANTS.get(name, [{}]):
         r = run_variant(cell, name, v, None)
         tries.append(dict(variant=v, ok=r.get("ok"), failed_step=r.get("failed_step"),
-                          bad_frames=(r.get("audit") or {}).get("frames_in_collision")))
+                          bad_frames=(r.get("audit") or {}).get("frames_in_collision"),
+                          bad_movers=(r.get("audit") or {}).get("frames_movers"),
+                          min_clearance_mm=(r.get("audit") or {}).get("min_clearance_mm")))
         if best is None or score(r) > score(best):
             best = r
-        if r.get("ok"):
+        if r.get("ok") and not every:
             break
     if render_dir is not None:
         best = run_variant(cell, name, best.get("variant", {}), render_dir)
@@ -1396,6 +1409,7 @@ def main():
     ap.add_argument("--modules", default="M50,S25,L75")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--every", action="store_true", help="run every MiR position of each job, not just up to the first pass")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     jobs = [j for j in args.jobs.split(",") if j]
@@ -1404,18 +1418,16 @@ def main():
     for module in args.modules.split(","):
         todo = [j for j in jobs if module == "M50" or j in FOR_MODULES]
         if C._MP.MODULES[module].get("shape") == "rect":
-            # B3 (2026-12-09) has no zero-point arms: four M4 screws from below hold it in the port, and a person swaps it between
-            # campaigns (modules.md §2), so the robot's module swap is not one of its jobs. Nor are the plate jobs: the plate fingers
-            # close along x, across the plate, and B3's plate is 112 mm along x, past the 2F-85's 85 mm stroke; a plate in a
-            # rectangular bore can't take the bayonet's twist either. Run anyway on 2026-12-09 (the job reads plate_d, 51 mm, as a
-            # disc's diameter), the drawbar failed in all five MiR positions, the held plate in the floor plate. B3's plate comes
-            # out by hand until fingers that grip it across its 51 mm are designed
-            todo = [j for j in todo if j not in ("module_swap", "plate_drawbar", "plate_bayonet")]
+            # B3 (2026-12-09) had no zero-point arms and four M4 screws from below held it, and its plate was past the plate fingers'
+            # reach, so both went by hand. D8 (2026-12-09): the clamps hang 44 mm lower and B3 has arms (the module swap), and the B3
+            # plate fingers take its plate by its ends (plate_drawbar: it lifts straight out of its detent). A plate in a
+            # rectangular bore can't take the bayonet's twist, and B3's has no lugs, so plate_bayonet is not one of its jobs
+            todo = [j for j in todo if j not in ("plate_bayonet",)]
         if not todo:
             continue
         cell = Cell(module)
         for name in todo:
-            results.append(run_job(cell, name, OUT if args.render else None))
+            results.append(run_job(cell, name, OUT if args.render else None, every=args.every))
             (OUT / f"ops{args.tag}.json").write_text(json.dumps(dict(results=results, runtime_s=round(time.time() - t0, 1)),
                                                                    indent=1, default=str))
             write_md(results, OUT / f"ops{args.tag}.md")

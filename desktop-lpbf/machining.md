@@ -5,6 +5,35 @@ design-for-machining (DFM) rules. It covers what BYU's shops list, what a 3-axis
 cannot reach, and the tools to buy. Nothing here has been quoted by a shop. A BYU machinist reviewed the build animation;
 the first section answers him.
 
+## D8 (2026-12-09): the 8 mm window and the zero-point clamps 44 mm lower, and the chain re-run
+
+D8 ([decisions.md](decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) items 1 and 2) changed four
+machined parts of the default model (M50):
+
+- **The window flange:** its seat is 3 mm deeper for the Ø100 × 8 mm window (73.7 cm³, was 80.8).
+- **M50's zero-point arms:** the hangers are 44 mm longer, since the clamps hang 44 mm lower (pin faces at z −165). The
+  pair's block grows from 100 × 105 to 100 × 149 mm of 3.5 in. plate, and their cutting time from 120 to 154 min.
+- **The zero-point posts:** 115 mm long (were 71).
+- **The zero-point module plates:** the same parts, 44 mm lower.
+
+The frame and the floor plate are the same as D7's: the inventory's STL export of each is byte for byte the same. So
+`freecad_cam.py`, `camotics_sim.py` and `holder_check.py` were not re-run, and their programs and results stand. B3's new
+parts (its two arms, its plate's pull stud and the plunger holes in its heater block) are not in the inventory, which reads
+the default model (M50).
+
+**Re-run, in the order under "Run, in order":** `inventory.py` (76 machined parts, the same), then `dfm.py`,
+`setup_plan.py`, `per_setup.py` and `hours.py`:
+
+| | D7 (above) | D8 |
+|---|---|---|
+| Hours, 4th axis / 3-axis | 370.0 / 389.4 | **370.5 / 389.9** |
+| M50's zero-point arms (h) | 4.8 | 5.3 |
+| Setups, 3-axis / with a 4th axis (setup_plan) | 185 / 92 | 185 / 92 |
+| Waste, frame / floor / lid (per_setup, cm³) | 2545.3 / 1063.5 / 725.2 | the same |
+
+X1 stays 187.0 h: the arms, posts and plates are B3's line, and their machining is still not in X1's hours, as that
+line's notes say.
+
 ## 2026-12-09 (later): the tensile-bar modules, and the chain re-run
 
 The tensile-bar modules ([decisions.md](decisions.md) item 4, [tensile-bars.md](tensile-bars.md) §10: B3 and the M50C)

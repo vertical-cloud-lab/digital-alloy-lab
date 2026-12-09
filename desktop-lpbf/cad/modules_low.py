@@ -25,6 +25,14 @@ import module_params as MP
 
 V = cq.Vector
 BAYONET_R = 6.0          # plate spigot radius; three lugs reach BAYONET_R + 2.5
+# B3's plate detent (D8, 2026-12-09): a pull stud (BAYONET_R, stud_l long, with a shallow neck_r neck neck_h tall centred z below the
+# plate's underside) and four ball-nose spring plungers in the heater block pointing at it, at 45 deg off the axes, clear of the six
+# heaters' holes, the edge and limit thermocouples and the standoffs. The plungers are the blade cartridge's (McMaster 85015A47: M6 x 1,
+# 14 mm 18-8 body, Ø3.5 440C ball, 1 mm travel, 2.0-2.9 lbf): the neck is 0.6 mm deep, so the stud pushes each ball 0.55 mm back into its
+# body as the plate lifts (a 1.5 mm neck, as first drawn, asked for 2.4 mm of travel). Body end 0.05 mm outside the socket; ball seated
+# 0.05 mm off the neck. Pull-out about 50-60 N (4 x ~13 N on a 45 deg flank, plus friction)
+DET = dict(stud_l=7.0, neck_r=5.4, neck_h=3.0, z=-4.0, angles=(45.0, 135.0, 225.0, 315.0), hole_d=6.0, body_d=6.0, body_l=14.0,
+           r_body=6.25, ball_d=3.5, r_ball=7.2, mcm="85015A47")
 # rod-end feedthroughs (electrical.md section 6, FT1), Solid Sealing Technology weld-ins (solidsealing.com, read 2026-11-22):
 # FA11631 single Chromel lead and FA11632 single Alumel lead, Ø6.27 mm x 38 mm 304 sleeves, -269 to 450 C, $44 each (3 + 3 = the
 # control, edge and limit pairs); FA10443 4 x 0.81 mm Cu pins, 16 A per pin, 2 kV, Ø12.62 x 24 mm sleeve, $92 (heater power, two
@@ -126,8 +134,10 @@ def add_port_seal(h, add, owner, step, **kw):
     add(f"Port O-ring, {owner} (FKM 75A, 3.53 mm cord, vulcanized splice, {per:.0f} mm; face seal on the floor rebate's ceiling)",
         h.ring_loop("z", (0, 0, 0), (PS["x"], PS["y"]), 3.7, (zr - PS["depth"], zr), PS["r"]), h.C["black"], step, (0, -320, -60),
         mat="fkm", bom="B2", section=True, **kw)
+    how = ("the zero-point clamps' 2 x 0.5 kN pull, then the pump-down's air load" if owner.startswith("module")
+           else "4 x M4 countersunk from below")
     h.GLANDS["port"] = dict(kind="face", ring="cord", cs=PS["cs"], depth=PS["depth"], width=PS["width"], inner_perimeter=per, groove_mat="al",
-                            T=60.0, closure=f"{owner} flange on the floor rebate's ceiling (4 x M4 countersunk from below)")
+                            T=60.0, closure=f"{owner} flange on the floor rebate's ceiling ({how})")
 
 
 def add_port_insert(h, add, step=4):
@@ -154,14 +164,31 @@ def add_port_insert(h, add, step=4):
 ZP_ARM = dict(angles=(50.0, 135.0), ear_r0=45.0, r0=56.0, r1=68.0, w=16.0, plate_w=24.0, pin_r=14.0, link0=4.0)
 
 
-def zp_arms(h, add, lab, step, mg):
-    """The module's two zero-point arms and their clamping pins (lpbf_low.NSE sets where the pins go)."""
+# B3's arms (D8, 2026-12-09): a 16 x 16 hanger under its gland plate on each side, screwed up into it with two M5, placed clear of the
+# gland plate's ten M4 heads and of the clamps' Ø88 bodies (5.4 and 4.2 mm) and inside the body's outline, so they drop with it
+ZP_ARM_B3 = dict(hangers={"right": (46.0, 14.0), "left": (-46.0, -14.0)}, w=16.0)
+
+
+def zp_arms(h, add, lab, step, mg, b3_top=None):
+    """The module's two zero-point arms and their clamping pins (lpbf_low.NSE sets where the pins go). b3_top: B3's gland plate's
+    bottom face, where its square hangers (ZP_ARM_B3) start; None for the round modules' radial hangers under their flange ears."""
     N, A = h.NSE, ZP_ARM
     zf = -MP.FLOOR_T
     za0, za1 = N["z0"] - N["arm_t"], N["z0"]                     # arm plate under the zero-point module's pin face
     arms, pins = [], []
     for a, side in zip(A["angles"], ("right", "left")):
         px, py = N[side]
+        if b3_top is not None:
+            hx, hy = ZP_ARM_B3["hangers"][side]
+            w2 = ZP_ARM_B3["w"] / 2
+            bar = h.box(hx - w2, hx + w2, hy - w2, hy + w2, za0, b3_top)
+            L = math.hypot(px - hx, py - hy)
+            ang = math.degrees(math.atan2(py - hy, px - hx))
+            link = h.box(0.0, L, -A["plate_w"] / 2, A["plate_w"] / 2, za0, za1).rotate(V(0, 0, 0), V(0, 0, 1), ang).translate(V(hx, hy, 0))
+            arm = h.fuse([bar, link, h.cyl(A["pin_r"], (px, py, za0), "z", N["arm_t"])]).cut(h.cyl(4.0, (px, py, za0 - 1), "z", N["arm_t"] + 2))
+            arms.append(arm)
+            pins.append(h.fuse([h.cyl(N["pin_d"] / 2, (px, py, za1), "z", N["pin_in"]), h.cyl(4.0, (px, py, za0), "z", N["arm_t"])]))
+            continue
         rc = (A["r0"] + A["r1"]) / 2
         hx, hy = rc * math.cos(math.radians(a)), rc * math.sin(math.radians(a))
         bar = h.box(A["r0"], A["r1"], -A["w"] / 2, A["w"] / 2, za0, zf - MP.FLANGE_T).rotate(V(0, 0, 0), V(0, 0, 1), a)
@@ -174,7 +201,8 @@ def zp_arms(h, add, lab, step, mg):
         arm = arm.cut(h.cyl(53.5, (0, 0, za0 - 1), "z", N["arm_t"] + 1.0))
         arms.append(arm)
         pins.append(h.fuse([h.cyl(N["pin_d"] / 2, (px, py, za1), "z", N["pin_in"]), h.cyl(4.0, (px, py, za0), "z", N["arm_t"])]))
-    add(f"Zero-point arms {lab} (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
+    what = ("16 x 16 hanger screwed under the gland plate (2 x M5)" if b3_top is not None else "12 x 16 hanger under a flange ear at 50 / 135 deg")
+    add(f"Zero-point arms {lab} (2 x 6061: {what}, 8 mm plate under the clamping module)",
         h.comp(arms), h.C["anod"], step, (0, -320, -60), mat="al6061", bom="B3", **mg)
     add(f"Zero-point clamping pins {lab} (2 x SCHUNK VERO-S SPC mini 20 class, Ø20, 14 mm into the module; centring clearance, no alignment)",
         h.comp(pins), h.C["steel"], step, (0, -320, -60), mat="steel", bom="B3", **mg)
@@ -434,16 +462,34 @@ def add_bar_module(h, add, key, step=4):
                  h.box(-G["flange_w"] / 2, G["flange_w"] / 2, yb0, yb1, zw0 - ft, zw0)])
     add(f"Module {lab} handle (6061, screwed under the gland plate; riser, arm and the same grip block at y {yb0:.0f} to {yb1:.0f})", hd, C["anod"], step,
         (0, -320, -60), mat="al6061", bom="B1", **mg)
+    # D8 (2026-12-09): two zero-point arms, so the clamps hold B3 as they hold the round modules and the robot swaps it (it was four M4
+    # port screws from below and a person). The cord wants ~1.4 kN for its full 25 % squeeze; the clamps' springs pull 2 x 0.5 kN, which
+    # squeezes it ~20 % (F ~ squeeze^1.5), enough to seal for the pump-down. The pump-down's air load (~1.2 kN on the port) then closes the
+    # flange onto the rebate's ceiling and the clamps take up the slack; after the backfill the locked clamps hold it there, or, if they let it
+    # back, the cord sits at ~20 %, still sealed against the +5-20 mbar argon. The arms then carry up to ~0.7 kN each: ~145 MPa at the 8 mm
+    # plate's root (6061-T6 yields at 276). The turbo port stays unconnected, as on the round modules: 2 x 2.5 kN would overload these arms too
+    zp_arms(h, add, lab, step, mg, b3_top=zt)
 
     # ---------- plate and heater stack ----------
     zb1, zb0, zk0, zh0 = z["zb1"], z["zb0"], z["zk0"], z["zh0"]
     plate = h.rbox(-px, px, -py, py, zb1, 0.0, rp)
     plate = plate.cut(h.ring_loop("z", (0, 0, 0), (px - 1.5, py - 1.5), 2.5, (-7.0, -4.0), rp - 1.5))     # gripper groove round the plate
     plate = plate.cut(h.ring_loop("z", (0, 0, 0), (px - 1.2, py - 1.2), 2.2, (-3.0, -1.4), rp - 1.2))     # wiper groove under the top edge
-    add(f"Build plate {lab} ({m['plate_xy'][0]:.0f} x {m['plate_xy'][1]:.0f} x {MP.PLATE_T:.0f}, 6061-T6; drawbar pull stud, gripper groove; "
-        f"three 104 x 13 x 8 E8 blanks)", h.fuse([plate, h.cyl(BAYONET_R, (0, 0, zb1 - 4.0), "z", 4.0)]), C["alu_dark"], step, (0, 0, 300),
+    # D8 (2026-12-09): the plate lifts straight out (no bayonet twist): a Ø12 x 7 pull stud under it with a Ø10.8 neck 0.6 mm deep, held
+    # down by the balls of four spring plungers in the heater block (DET above), which the robot pulls through at about 50-60 N
+    stud = h.cyl(BAYONET_R, (0, 0, zb1 - DET["stud_l"]), "z", DET["stud_l"]).cut(
+        h.tube(BAYONET_R + 1.0, DET["neck_r"], (0, 0, zb1 + DET["z"] - DET["neck_h"] / 2), "z", DET["neck_h"]))
+    add(f"Build plate {lab} ({m['plate_xy'][0]:.0f} x {m['plate_xy'][1]:.0f} x {MP.PLATE_T:.0f}, 6061-T6; Ø12 pull stud with a 0.6 mm neck, gripper groove; "
+        f"three 104 x 13 x 8 E8 blanks)", h.fuse([plate, stud]), C["alu_dark"], step, (0, 0, 300),
         mat="al6061", bom="B1", section=True, **pg)
-    blk = h.rbox(-kx, kx, -ky, ky, zb0, zb1, rk).cut(h.cyl(BAYONET_R + 0.2, (0, 0, zb1 - 4.3), "z", 4.4))   # drawbar socket
+    blk = h.rbox(-kx, kx, -ky, ky, zb0, zb1, rk).cut(h.cyl(BAYONET_R + 0.2, (0, 0, zb1 - DET["stud_l"] - 0.3), "z", DET["stud_l"] + 0.4))   # stud socket
+    zdet = zb1 + DET["z"]
+    plungers = []
+    for a in DET["angles"]:
+        d = V(math.cos(math.radians(a)), math.sin(math.radians(a)), 0)
+        blk = blk.cut(cq.Solid.makeCylinder(DET["hole_d"] / 2, 40.0, V(0, 0, zdet) + d * (BAYONET_R + 0.1), d))
+        plungers.append(cq.Solid.makeCylinder(DET["body_d"] / 2, DET["body_l"], V(0, 0, zdet) + d * DET["r_body"], d))
+        plungers.append(cq.Solid.makeSphere(DET["ball_d"] / 2, V(0, 0, zdet) + d * DET["r_ball"], angleDegrees1=-90, angleDegrees2=90))
     heaters, tcs = [], []
     ht = L["heater_top"]
     for r, a in L["heaters"]:
@@ -452,13 +498,15 @@ def add_bar_module(h, add, key, step=4):
         heaters.append(h.cyl(3.0, (x, y, ht - m["heater_l"]), "z", m["heater_l"]))
     for nm, r, a in L["tcs"]:
         x, y = polar(r, a)
-        top = zb1 - 5.0 if r < BAYONET_R + 3.5 else zb1 - 1.5
+        top = zb1 - (DET["stud_l"] + 1.5) if r < BAYONET_R + 3.5 else zb1 - 1.5      # the control TC stops 1.2 mm under the stud's socket (D8)
         blk = blk.cut(h.cyl(0.6, (x, y, zb0 - 1), "z", top - zb0 + 1))
         tcs.append(h.cyl(0.508, (x, y, zk0 - 1.0), "z", top - zk0 + 1.0))
     add(f"Plate rim wiper {lab} (carbon-filled PTFE, cut to the rounded rectangle; keeps powder out of the hot gap)",
         h.ring_loop("z", (0, 0, 0), (px - 1.1, py - 1.1), (bx - px) + 1.1, (-2.9, -1.5), rp - 1.1), C["white"], step, (0, 0, 300), mat="ptfe",
         bom="B2", section=True, **pg)
-    add(f"Heater block {lab} (6061-T6, drawbar socket)", blk, C["alu"], step, (0, 0, 250), mat="al6061", bom="H1", section=True, **pg)
+    add(f"Heater block {lab} (6061-T6, pull-stud socket, four plunger holes)", blk, C["alu"], step, (0, 0, 250), mat="al6061", bom="H1", section=True, **pg)
+    add(f"Plate detent plungers {lab} (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, Ø3.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+        h.comp(plungers), C["steel"], step, (0, 0, 240), mat="steel", bom="B1", section=True, **pg)
     add(f"Cartridge heaters {lab} ({m['heaters']} x {m['heater_w']:.0f} W, 24 V, Ø6 x {m['heater_l']:.0f})", h.comp(heaters), C["hot"], step,
         (0, 0, 220), mat="steel", bom="H1", section=True, **pg)
     add(f"Type K thermocouples {lab} (control, edge, limit; 0.04 in. ungrounded, 316 sheath)", h.comp(tcs), C["yellow"], step,

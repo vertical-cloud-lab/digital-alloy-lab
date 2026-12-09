@@ -1,5 +1,56 @@
 # Robot tending: every job planned and audited the byu-vcl PR 318 way
 
+> **Update 2026-12-09 (D8; [`decisions.md`](decisions.md), D8 item 2): the robots handle B3's plate and module.** **All 29
+> jobs pass** ([`ops_d8_2026_12_09.md`](analysis/out/robot/ops_d8_2026_12_09.md)): M50's 14, the plate, module and bin jobs
+> on S25, L75 and the M50C, and B3's plate, module and bin. The round modules' 26 pass from the same MiR positions as D7's
+> run, with the same clearances. [`modules.md`](modules.md) §2.1 has the design and the manual procedure, which is the
+> fallback. What changed:
+> - **B3's plate lifts straight out.** It has a Ø12 pull stud with a 0.6 mm neck, held by four ball-nose spring plungers in
+>   the heater block (McMaster 85015A47), not the bayonet. The job (`plate_drawbar` on B3) fits the **B3 plate fingers**
+>   (robot-tooling.csv RT2b: cranked caps whose lips sit 21 mm outboard of the 2F-85's pads, so they span 34–119 mm), from
+>   a second fork stand on the MiR (RT3b). It opens them to 118 mm over the plate's two ends, closes them to 109.1 mm in the
+>   rim groove and lifts 20 mm against the detent (60 N in the job; about 50–60 N by the plungers' rating). B3 still skips
+>   `plate_bayonet`.
+> - **B3's module swaps on the zero-point clamps.** The clamps hang 44 mm lower (pin faces at z −165), so B3's body passes
+>   over their plates, and B3 has two arms of its own, so the clamps hold it as they hold every module; its four port
+>   screws are gone. `module_swap` carries it along its own path: down 40 mm, 1 mm to +x (clear of the outlet plenum's
+>   KF-25 flange), 158 mm forward, up to −23, 32 mm forward, up to +4 and out over the guard sill.
+> - **Two faults the audit found in the first drawing, both fixed in the model:**
+>   1. The pull stud's first neck was 1.5 mm deep. Lifting, the held plate cut 3.0 mm into the plungers, more than their
+>      1 mm of travel. The neck is now 0.6 mm (each ball goes 0.55 mm back), and the job lets the plate's stud pass the
+>      plungers' balls as springs, not as solid contacts.
+>   2. With the clamps 39 mm lower, the heads of B3's gland-plate screws touched the left clamp plate's top on the way out.
+>      The module can't drop further (the outlet plenum is under it), so the clamps went 5 mm lower again: 5 mm clear.
+> - **Every MiR position for B3's two new jobs** (`ops.py --every`, [`ops_d8_B3_every.md`](analysis/out/robot/ops_d8_B3_every.md)):
+>   the plate passes from 3 of the 5 positions, the module from 6 of the 12.
+>
+>   | Job | MiR x (mm) | Gripper roll | Result | Tightest (mm) |
+>   |---|---:|---:|---|---|
+>   | `plate_drawbar` | 450 |  | pass | 1.3, fingertip to the floor plate |
+>   | `plate_drawbar` | −450 |  | pass | 1.3, fingertip to the floor plate |
+>   | `plate_drawbar` | 300 |  | pass | 1.3, fingertip to the floor plate |
+>   | `plate_drawbar` | −300 |  | fail | planning: the line in over the sill hits the chamber body |
+>   | `plate_drawbar` | 600 |  | fail | audit: the forearm on the chamber door in 23 frames |
+>   | `module_swap` | 300 | 0° | pass | 0.7, held module to the bin's cam brackets |
+>   | `module_swap` | −300 | 0° | fail | planning: the way in to the grip block hits B3's own handle |
+>   | `module_swap` | 450 | 0° | pass | 0.7, held module to the bin's cam brackets |
+>   | `module_swap` | −450 | 0° | pass | 0.3, fingertip to the E-stop |
+>   | `module_swap` | 150 | 0° | fail | planning: out of reach on the last carry, (1, −190, 4) to (1, −330, 4) |
+>   | `module_swap` | −150 | 0° | fail | planning: out of reach on the last carry, (1, −190, 4) to (1, −330, 4) |
+>   | `module_swap` | 300 | 180° | pass | 0.7, held module to the bin's cam brackets |
+>   | `module_swap` | −300 | 180° | fail | planning: the way in to the grip block hits B3's own handle |
+>   | `module_swap` | 450 | 180° | pass | 0.7, held module to the bin's cam brackets |
+>   | `module_swap` | −450 | 180° | pass | 0.7, held module to the bin's cam brackets |
+>   | `module_swap` | 150 | 180° | fail | planning: out of reach on the last carry, (1, −190, 4) to (1, −330, 4) |
+>   | `module_swap` | −150 | 180° | fail | planning: out of reach on the last carry, (1, −190, 4) to (1, −330, 4) |
+>
+>   The job list keeps the first position that passes, as before: the plate from x 450, the module from x 300.
+> - **The tightest pairs:** the plate job's left fingertip and the floor plate, 1.3 mm (as on the round modules); the module
+>   job's held module and the overflow bin's cam brackets, 0.7 mm. The module carry's peak is 45.5 % of wrist 1's torque limit
+>   (B3 is 5.2 kg; M50 3.5 kg at 53.0 %), and the MiR's tip factor is 1.81.
+> - **Still by hand:** the port insert, which the round modules seal in, comes out (four M4 from below) when a campaign
+>   goes from round modules to B3, and goes back in for the return. Within a campaign the robot swaps B3 for B3.
+
 > **Update 2026-12-09 (later; [`decisions.md`](decisions.md) item 4): the tensile-bar modules, B3 and the M50C, with the
 > frame 140 mm taller.** The tray stays on the VLM's table, so the chamber, and the bin under it, are now 140 mm higher above
 > the MiR. **All 27 jobs pass** ([`ops_tensile_2026_12_09.md`](analysis/out/robot/ops_tensile_2026_12_09.md), which sets
@@ -640,6 +691,9 @@ make the groove and the lips 45° V-shapes (patch request), which centre over ±
 
 ## What is still open
 
+- **B3 (D8):** the module's carry passes the overflow bin's cam brackets at 0.7 mm, inside what the MiR's docking and the
+  tag registration would hold on a real cell; the plate's detent springs (18-8) work at the plate's 200 °C; and the clamps
+  seat B3's port seal only with the pump-down's help (modules.md §2.1). Each wants a check on the first real swap.
 - **Not simulated:** fitting and stripping the caps at the stand (byu-vcl PR 318 doesn't animate it either), MiR docking, the
   install direction of each part (the same poses as removal, reversed), and anything after the part is out (the racks on the MiR).
 - **The robot's own door close fails** (below the results table), so the door needs its actuator.
@@ -685,6 +739,13 @@ LPBF_MONITORING=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/ro
 LPBF_MONITORING=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs plate_drawbar,plate_bayonet --modules S25,L75 --tag _recovery_plate_monitoring_S25_L75
 LPBF_BRUSH=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs brush_cartridge,vacuum_clean --modules M50 --tag _recovery_brush
 LPBF_BRUSH=1 LPBF_MONITORING=1 OMP_NUM_THREADS=1 MUJOCO_GL=egl xvfb-run -a python analysis/robot/ops.py --jobs brush_cartridge --modules M50 --tag _recovery_brush_monitoring
+# D8 (2026-12-09): M50's 14 jobs (about 10 min); the plate, module and bin jobs on S25, L75 and the M50C (11 min); B3's plate,
+# module and bin (4 min); then every MiR position of B3's two new jobs (6 min). ops_d8_2026_12_09.{json,md} joins the first three
+# (their results lists, in this order, written with ops.write_md)
+OMP_NUM_THREADS=1 python analysis/robot/ops.py --modules M50 --tag _d8_M50
+OMP_NUM_THREADS=1 python analysis/robot/ops.py --jobs plate_drawbar,plate_bayonet,module_swap,overflow_bin --modules S25,L75,M50C --tag _d8_round
+OMP_NUM_THREADS=1 python analysis/robot/ops.py --jobs plate_drawbar,module_swap,overflow_bin --modules B3 --tag _d8_B3
+OMP_NUM_THREADS=1 python analysis/robot/ops.py --jobs plate_drawbar,module_swap --modules B3 --every --tag _d8_B3_every
 ```
 The round-6 runs on the merged model were made in one long-lived Python process that keeps the cell between jobs (it calls the same
 `ops.run_variant`, `ops.run_job`, `ops.audit` and `ops.render`), so `ops_r6b.json` lists the jobs in the order they ran.

@@ -1,6 +1,6 @@
 {
  "units": "mm, minutes; model frame of cad/lpbf_low.py (origin at the floor's top centre, +y to the back)",
- "generated_utc": "2026-12-09T17:19Z",
+ "generated_utc": "2026-12-09T23:33Z",
  "how_to_animate": "Start from CHAMBER_OPS[part]['blank']; in each setup turn the part by rotation_model_to_machine (rows are machine x, y, z in model coordinates; for the 4th-axis setup use index[A]), and for each op cut, in order, the solids it lists: 'FR-xx'/'FP-xx' are lpbf_low.CHAMBER_OPS[...]['ops'] entries, 'J:<key>' the tools in joints.CUTS['Process chamber body' / 'Chamber floor plate'] with that key. The spindle stays vertical (machine +z). FR-01 / FP-01 is the outside trim and both faces, shared between the two flat setups (bottom face and lower half of the profile first, then the rest).",
  "machines": {
   "mill": {
@@ -2160,21 +2160,21 @@
   "zero_point_arms_m50_2_x_6061_12_x_16_hanger_under_a_flange_e": {
    "name": "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
    "mat": "al6061",
-   "mass_kg": 0.19,
+   "mass_kg": 0.23,
    "bbox_mm": [
     230.0,
     98.9,
-    99.0
+    143.0
    ],
    "machine": "3-axis VMC",
-   "stock": "3.5 in. plate, 100 x 105 mm",
+   "stock": "3.5 in. plate, 100 x 149 mm",
    "pitch": 0.6,
    "three_axis": [
     "+z",
     "-y"
    ],
    "n3": 2,
-   "unreachable_pct": 0.33,
+   "unreachable_pct": 0.28,
    "four_axis": {
     "x": {
      "setups": 1,
@@ -2185,7 +2185,7 @@
       "-y"
      ],
      "extra_3axis": [],
-     "swing_mm": 69.3
+     "swing_mm": 86.2
     },
     "y": {
      "setups": 1,
@@ -2196,7 +2196,7 @@
       "-x"
      ],
      "extra_3axis": [],
-     "swing_mm": 124.7
+     "swing_mm": 134.9
     },
     "z": {
      "setups": 2,
@@ -2214,7 +2214,7 @@
    },
    "best_axis": "x",
    "n4": 1,
-   "swing_mm": 69.3,
+   "swing_mm": 86.2,
    "fits_hrt210": true,
    "mass_ok": true,
    "special": "",
@@ -3458,11 +3458,11 @@
   "zero_point_posts_4_x_6061_16_x_16_m6_studs_into_floor_insert": {
    "name": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
    "mat": "al6061",
-   "mass_kg": 0.2,
+   "mass_kg": 0.32,
    "bbox_mm": [
     290.0,
     143.0,
-    71.0
+    115.0
    ],
    "machine": "3-axis VMC",
    "stock": "tube, cut to length",
@@ -3483,7 +3483,7 @@
       "-y"
      ],
      "extra_3axis": [],
-     "swing_mm": 79.4
+     "swing_mm": 91.2
     },
     "y": {
      "setups": 1,
@@ -3494,7 +3494,7 @@
       "-x"
      ],
      "extra_3axis": [],
-     "swing_mm": 148.9
+     "swing_mm": 155.5
     },
     "z": {
      "setups": 1,
@@ -3510,7 +3510,7 @@
    },
    "best_axis": "x",
    "n4": 1,
-   "swing_mm": 79.4,
+   "swing_mm": 91.2,
    "fits_hrt210": true,
    "mass_ok": true,
    "special": "",
@@ -4239,7 +4239,7 @@
   "window_flange_6061_107_with_six_screw_lugs_85_bore_two_fkm_o": {
    "name": "Window flange (6061, \u00d8107 with six screw lugs, \u00d885 bore, two FKM O-ring grooves)",
    "mat": "al6061",
-   "mass_kg": 0.22,
+   "mass_kg": 0.2,
    "bbox_mm": [
     125.5,
     127.0,
@@ -4253,7 +4253,7 @@
     "-y"
    ],
    "n3": 2,
-   "unreachable_pct": 12.21,
+   "unreachable_pct": 11.29,
    "four_axis": {
     "x": {
      "setups": 1,

@@ -63,6 +63,13 @@ def _merge(meshes):
 
 RESERVOIR_FINGERS = dict(PLATE_FINGERS, name="straight long caps (the plate fingers without the step)", drop=0.0, mass_kg=0.15,
                          color="#c9a227")
+# D8 (2026-12-09): B3's plate is 112 x 51 mm. The 2F-85 reaches in through the front door, so its fingers close across the approach,
+# along x: across B3's 112 mm length, past the plate fingers' 77 mm. Across its 51 mm they would have to close along y, the approach
+# direction. This second pair of caps (in a second fork stand on the MiR) carries the same cranked blades 21 mm outboard of the pads, so
+# the lips' gap runs 34-119 mm over the gripper's stroke: open 118 mm over the plate's ends, closed 109.1 mm in the rim groove (pads
+# 75 mm apart). The blades' outer faces are 4 mm inside the door opening's sides at the plate (x +/-63 of +/-116)
+B3_PLATE_FINGERS = dict(PLATE_FINGERS, name="B3 plate fingers (the plate fingers' cranked caps, blades 21 mm outboard)", out=21.0,
+                        mass_kg=0.24, color="#b88a2e")
 # for the reservoir the 2F-85's knuckles have to pass over the optics bridge (its slot is 56 mm wide) and the wrist camera under the
 # guard's top rail: the lips at the handle fin (z 248..258) with the pads level with them
 
@@ -75,15 +82,18 @@ def plate_finger_spec(s=PLATE_FINGERS):
     zT = z_g + s["lip_len"] / 2 + 2.0             # blade tip
     yb1 = s["drop"] + s["lip_h"] / 2              # lower blade's bottom edge (tool +y is down)
     yb0 = yb1 - s["hB"]
+    out = s.get("out", 0.0)                       # blades outboard of the pads (B3_PLATE_FINGERS)
     meshes = {}
     for tip, s_in in (("left_finger_tip", -1.0), ("right_finger_tip", 1.0)):
         xf = s_in * PAD_X                         # stock pad face
-        xi = xf + s_in * s["wall"]                # the caps' and blades' inner face
+        xc = xf + s_in * s["wall"]                # the cap wall's inner face
+        xi = xc - s_in * out                      # the blades' inner face
         xo = xi - s_in * s["t"]                   # blade outer face
         xb = s_in * 16.9                          # the fingertip's back
+        x_end = xo if out > 0 else xb - s_in * 2.0
         parts = [
-            _box(xi, xf, -13.0, 13.0, 30.0, 53.5),                                  # wall over the pad
-            _box(xi, xb - s_in * 2.0, -13.0, 13.0, 51.5, 53.5),                      # end plate past the fingertip
+            _box(xc, xf, -13.0, 13.0, 30.0, 53.5),                                  # wall over the pad
+            _box(xc, x_end, -13.0, 13.0, 51.5, 53.5),                               # end plate past the fingertip (out to the blade)
             _box(xb, xb - s_in * 2.0, -13.0, 13.0, 30.0, 53.5),                      # back wall
             _box(xi, xo, -s["hA"], s["hA"], 51.5, zA),                               # upper blade
             _box(xi, xo, -s["hA"], yb1, zA - 12.0, zA),                              # crank
@@ -91,7 +101,7 @@ def plate_finger_spec(s=PLATE_FINGERS):
             _box(xi, xi + s_in * s["lip_d"], yb1 - s["lip_h"], yb1, z_g - s["lip_len"] / 2, z_g + s["lip_len"] / 2),   # lip
         ]
         meshes[tip] = _merge(parts)
-    return dict(name=s["name"], meshes=meshes, grasp_z=z_g, grasp_y=s["drop"], inner_x=PAD_X + s["wall"] + s["lip_d"],
+    return dict(name=s["name"], meshes=meshes, grasp_z=z_g, grasp_y=s["drop"], inner_x=PAD_X + s["wall"] + s["lip_d"] - out,
                 color=s["color"], mass_kg=s["mass_kg"])
 
 
@@ -151,5 +161,6 @@ TOOLS = {
     "stock pads": "Robotiq 2F-85 as delivered: guard-door handle, chamber-door handle and face push, drawer tab and wing heads, "
                   "module handle, overflow bin (its two crank grips and its grip block)",
     "plate fingers": "PLATE_FINGERS caps: build plate (S25, M50, L75), blade cartridge fin, reservoir handle fin, liner tabs",
+    "B3 plate fingers": "B3_PLATE_FINGERS caps (D8): B3's 112 x 51 mm plate, by its two ends",
     "wand": "WAND: chamber floor and wall cleaning with the ATEX vacuum",
 }

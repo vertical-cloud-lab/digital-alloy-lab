@@ -752,6 +752,14 @@ def mir_deck_bodies(x0, y0):
             stand.append(box_mesh(sx + dx - 3, sx + dx + 3, y0 + dy, y0 + dy + 4, top + 82, top + 112))
         stand.append(box_mesh(sx + dx - 9, sx + dx + 9, y0 - 12, y0 + 12, top + 76, top + 82))
     out.append(("MiR250 cap stand (forks for the plate fingers)", merge(stand)))
+    # D8 (2026-12-09): a second stand, 130 mm behind the first, for B3's plate fingers (eoat.B3_PLATE_FINGERS)
+    sy = y0 + 130.0
+    stand = [box_mesh(sx - 50, sx + 50, sy - 40, sy + 40, top, top + 12), box_mesh(sx - 8, sx + 8, sy - 8, sy + 8, top + 12, top + 82)]
+    for dx in (-30.0, 30.0):
+        for dy in (-12.0, 8.0):
+            stand.append(box_mesh(sx + dx - 3, sx + dx + 3, sy + dy, sy + dy + 4, top + 82, top + 112))
+        stand.append(box_mesh(sx + dx - 9, sx + dx + 9, sy - 12, sy + 12, top + 76, top + 82))
+    out.append(("MiR250 cap stand 2 (forks for B3's plate fingers)", merge(stand)))
     # wand cradle: two U-blocks on the cabinet's left part, under the wand's tube behind its collar and ahead of it (eoat.WAND: the
     # wand points at the VLM, its axis 39 mm over the cabinet top)
     wx = x0 - 260.0

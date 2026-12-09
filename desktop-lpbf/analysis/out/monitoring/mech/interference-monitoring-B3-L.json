@@ -2,12 +2,12 @@
  "variant": "B3 module, L reservoir",
  "vol_tol_mm3": 0.5,
  "chord_mm": 0.05,
- "n_parts": 365,
+ "n_parts": 372,
  "states": [
   {
    "state": "closed, parked, piston up",
    "pose": {},
-   "pairs_checked": 2362,
+   "pairs_checked": 2494,
    "interferences": []
   },
   {
@@ -16,7 +16,7 @@
     "recoater": 206.0,
     "piston": -22.0
    },
-   "pairs_checked": 2313,
+   "pairs_checked": 2445,
    "interferences": []
   },
   {
@@ -26,7 +26,7 @@
     "gdoor": 515.0,
     "piston": 8.0
    },
-   "pairs_checked": 2375,
+   "pairs_checked": 2500,
    "interferences": []
   },
   {
@@ -37,7 +37,7 @@
     "cartridge": -125.0,
     "drawer": -120.0
    },
-   "pairs_checked": 2332,
+   "pairs_checked": 2464,
    "interferences": []
   },
   {
@@ -47,7 +47,7 @@
     "module": 40.0,
     "gdoor": 515.0
    },
-   "pairs_checked": 2271,
+   "pairs_checked": 2401,
    "interferences": []
   },
   {
@@ -56,7 +56,7 @@
     "_calibration": 1.0,
     "door": 95.0
    },
-   "pairs_checked": 2378,
+   "pairs_checked": 2510,
    "interferences": []
   }
  ],
@@ -133,7 +133,7 @@
   },
   {
    "group": "module",
-   "note": "B3 out by hand, the zero-point clamps unbolted: drops 40 mm out of the floor port, 1 mm to +x, forward under the chamber, up over the guard sill and out",
+   "note": "B3 out (by the robot since D8): the clamps' release air lets go of its pins, it drops 40 mm out of the floor port past the lowered clamps, 1 mm to +x, forward under the chamber, up over the guard sill and out",
    "range": [
     0.0,
     415.0
@@ -292,7 +292,7 @@
    "group": "recoater",
    "at": 51.5,
    "moving": "Blade holder (6061, 18 x 31, quick-swap)",
-   "other": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "other": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "gap_mm": 3.05
   },
   {
@@ -460,7 +460,7 @@
    "group": "recoater",
    "at": 42.92,
    "moving": "HSS recoater blade (1.5 mm, wide nose)",
-   "other": "Heater block B3 (6061-T6, drawbar socket)",
+   "other": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "gap_mm": 10.05
   },
   {
@@ -469,13 +469,6 @@
    "moving": "HSS recoater blade (1.5 mm, wide nose)",
    "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
    "gap_mm": 10.051
-  },
-  {
-   "group": "recoater",
-   "at": 68.67,
-   "moving": "HSS recoater blade (1.5 mm, wide nose)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 10.113
   },
   {
    "group": "recoater",
@@ -504,6 +497,13 @@
    "moving": "HSS recoater blade (1.5 mm, wide nose)",
    "other": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
    "gap_mm": 11.05
+  },
+  {
+   "group": "recoater",
+   "at": 85.83,
+   "moving": "HSS recoater blade (1.5 mm, wide nose)",
+   "other": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "gap_mm": 11.051
   },
   {
    "group": "recoater",
@@ -537,7 +537,7 @@
    "group": "recoater",
    "at": 42.92,
    "moving": "Blade screws, M3 x 8 316 (heads 11-17 mm above the plate, over the powder heap) (2 x McMaster 92290A113)",
-   "other": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "other": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "gap_mm": 11.956
   },
   {
@@ -570,16 +570,9 @@
   },
   {
    "group": "recoater",
-   "at": 68.67,
-   "moving": "Blade holder (6061, 18 x 31, quick-swap)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 13.05
-  },
-  {
-   "group": "recoater",
    "at": 51.5,
    "moving": "Blade holder (6061, 18 x 31, quick-swap)",
-   "other": "Heater block B3 (6061-T6, drawbar socket)",
+   "other": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "gap_mm": 13.05
   },
   {
@@ -665,6 +658,13 @@
    "moving": "HSS recoater blade (1.5 mm, wide nose)",
    "other": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
    "gap_mm": 14.05
+  },
+  {
+   "group": "recoater",
+   "at": 85.83,
+   "moving": "Blade holder (6061, 18 x 31, quick-swap)",
+   "other": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "gap_mm": 14.051
   },
   {
    "group": "recoater",
@@ -1411,14 +1411,14 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
    "gap_mm": 0.2
   },
   {
    "group": "piston",
    "at": 5.5,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
    "gap_mm": 0.3
   },
@@ -1502,14 +1502,14 @@
   {
    "group": "piston",
    "at": -13.25,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
    "gap_mm": 3.5
   },
   {
    "group": "piston",
    "at": -3.25,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
    "gap_mm": 3.54
   },
@@ -1544,14 +1544,14 @@
   {
    "group": "piston",
    "at": -15.75,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
    "gap_mm": 5.0
   },
   {
    "group": "piston",
    "at": -5.75,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
    "gap_mm": 5.04
   },
@@ -1697,6 +1697,13 @@
   },
   {
    "group": "piston",
+   "at": -22.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
+   "gap_mm": 9.26
+  },
+  {
+   "group": "piston",
    "at": 5.5,
    "moving": "Heater-block helical inserts B3, M3 18-8 (4 x McMaster 91732A647)",
    "other": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
@@ -1796,14 +1803,14 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Module-present sensor, B3 (inductive M12, under the floor, sees B3's body; reads nothing with a round module in)",
    "gap_mm": 12.7
   },
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Module-present sensor, B3 (inductive M12, under the floor, sees B3's body; reads nothing with a round module in)",
    "gap_mm": 12.74
   },
@@ -1816,10 +1823,24 @@
   },
   {
    "group": "piston",
+   "at": 8.0,
+   "moving": "Rod end B3: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front",
+   "other": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "gap_mm": 13.0
+  },
+  {
+   "group": "piston",
    "at": -8.25,
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Module-present sensor, B3 (inductive M12, under the floor, sees B3's body; reads nothing with a round module in)",
    "gap_mm": 13.74
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Piston head B3 (6061-T6, cool side of the break)",
+   "other": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "gap_mm": 14.0
   },
   {
    "group": "piston",
@@ -1879,10 +1900,31 @@
   },
   {
    "group": "piston",
+   "at": 8.0,
+   "moving": "Rod end B3 feedthroughs, welded in (3 x Solid Sealing FA11631 Chromel + 3 x FA11632 Alumel single-lead type K, \u00d86.27 x 38 sleeves; 1 x FA10443 4-pin 16 A Cu, \u00d812.62 x 24 sleeve)",
+   "other": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "gap_mm": 16.624
+  },
+  {
+   "group": "piston",
+   "at": 8.0,
+   "moving": "AE sensor (wideband, MISTRAS WSa / Vallen VS900-M class; envelope \u00d819 x 16 with a side connector) on the rod end's back face",
+   "other": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "gap_mm": 17.066
+  },
+  {
+   "group": "piston",
    "at": -22.0,
    "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
    "other": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
    "gap_mm": 17.765
+  },
+  {
+   "group": "piston",
+   "at": 8.0,
+   "moving": "AE sensor strap clamp (6061, 2 x M3 into the rod end's back face, wave spring over the sensor)",
+   "other": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "gap_mm": 18.126
   },
   {
    "group": "piston",
@@ -1922,7 +1964,7 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
    "gap_mm": 20.023
   },
@@ -1936,7 +1978,7 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
    "gap_mm": 20.079
   },
@@ -1978,6 +2020,41 @@
   {
    "group": "piston",
    "at": -22.0,
+   "moving": "Plate rim wiper B3 (carbon-filled PTFE, cut to the rounded rectangle; keeps powder out of the hot gap)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 21.368
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Bore seal B3 (aramid felt + carbon-filled PTFE scraper, cut to the rounded rectangle)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 21.38
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 21.627
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Piston head B3 (6061-T6, cool side of the break)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 21.68
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 21.68
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
    "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
    "other": "Gland-plate screws B3, M4 x 20 316, into the body's bottom face (10 x McMaster 92290A168)",
    "gap_mm": 22.23
@@ -1998,6 +2075,13 @@
   },
   {
    "group": "piston",
+   "at": -22.0,
+   "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 22.68
+  },
+  {
+   "group": "piston",
    "at": -18.25,
    "moving": "Plate rim wiper B3 (carbon-filled PTFE, cut to the rounded rectangle; keeps powder out of the hot gap)",
    "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
@@ -2006,14 +2090,14 @@
   {
    "group": "piston",
    "at": -18.25,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
    "gap_mm": 23.587
   },
   {
    "group": "piston",
    "at": -9.5,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
    "gap_mm": 23.645
   },
@@ -2034,37 +2118,16 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
    "gap_mm": 24.041
   },
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
    "gap_mm": 24.099
-  },
-  {
-   "group": "piston",
-   "at": -17.0,
-   "moving": "Plate rim wiper B3 (carbon-filled PTFE, cut to the rounded rectangle; keeps powder out of the hot gap)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 24.241
-  },
-  {
-   "group": "piston",
-   "at": -17.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 24.501
-  },
-  {
-   "group": "piston",
-   "at": -9.5,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 24.601
   },
   {
    "group": "piston",
@@ -2072,13 +2135,6 @@
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
    "gap_mm": 24.822
-  },
-  {
-   "group": "piston",
-   "at": 8.0,
-   "moving": "Piston head B3 (6061-T6, cool side of the break)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 24.924
   },
   {
    "group": "piston",
@@ -2097,29 +2153,22 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
    "gap_mm": 25.501
+  },
+  {
+   "group": "piston",
+   "at": -8.25,
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
+   "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
+   "gap_mm": 25.601
   },
   {
    "group": "piston",
    "at": 8.0,
    "moving": "Piston head B3 (6061-T6, cool side of the break)",
    "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
-   "gap_mm": 25.601
-  },
-  {
-   "group": "piston",
-   "at": -14.5,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
-   "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
-   "gap_mm": 25.601
-  },
-  {
-   "group": "piston",
-   "at": 6.75,
-   "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
    "gap_mm": 25.601
   },
   {
@@ -2139,23 +2188,16 @@
   {
    "group": "piston",
    "at": -10.75,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
    "gap_mm": 26.046
   },
   {
    "group": "piston",
    "at": -3.25,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
    "gap_mm": 26.146
-  },
-  {
-   "group": "piston",
-   "at": 8.0,
-   "moving": "Bore seal B3 (aramid felt + carbon-filled PTFE scraper, cut to the rounded rectangle)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 26.355
   },
   {
    "group": "piston",
@@ -2167,9 +2209,23 @@
   {
    "group": "piston",
    "at": 8.0,
+   "moving": "Rod end B3: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front",
+   "other": "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
+   "gap_mm": 27.45
+  },
+  {
+   "group": "piston",
+   "at": 8.0,
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
    "gap_mm": 27.519
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Macor standoff rings B3 (4 standoffs x 3 rings, \u00d88, cut from 8489K75 rod; thermal break)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 27.892
   },
   {
    "group": "piston",
@@ -2177,6 +2233,13 @@
    "moving": "Piston head B3 (6061-T6, cool side of the break)",
    "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
    "gap_mm": 27.993
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Disc springs under the stack screws B3 (4 x McMaster 9713K54)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 28.68
   },
   {
    "group": "piston",
@@ -2194,15 +2257,22 @@
   },
   {
    "group": "piston",
+   "at": -22.0,
+   "moving": "Heater-stack screws B3, M3 x 25 316, up through slotted counterbores in the piston head (4 x McMaster 92290A124)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 29.142
+  },
+  {
+   "group": "piston",
    "at": -19.5,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 29.233
   },
   {
    "group": "piston",
    "at": -9.5,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 29.287
   },
@@ -2222,6 +2292,13 @@
   },
   {
    "group": "piston",
+   "at": -22.0,
+   "moving": "Heater-block helical inserts B3, M3 18-8 (4 x McMaster 91732A647)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 30.067
+  },
+  {
+   "group": "piston",
    "at": 6.75,
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
@@ -2233,6 +2310,13 @@
    "moving": "Disc springs under the stack screws B3 (4 x McMaster 9713K54)",
    "other": "Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126)",
    "gap_mm": 30.349
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
+   "other": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "gap_mm": 30.534
   },
   {
    "group": "piston",
@@ -2250,6 +2334,13 @@
   },
   {
    "group": "piston",
+   "at": 8.0,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 31.654
+  },
+  {
+   "group": "piston",
    "at": -22.0,
    "moving": "Disc springs under the stack screws B3 (4 x McMaster 9713K54)",
    "other": "Handle screws B3, M4 x 10 316 (2 x McMaster 92290A144)",
@@ -2258,14 +2349,14 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126)",
    "gap_mm": 32.3
   },
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126)",
    "gap_mm": 33.179
   },
@@ -2278,10 +2369,10 @@
   },
   {
    "group": "piston",
-   "at": 4.25,
-   "moving": "Macor standoff rings B3 (4 standoffs x 3 rings, \u00d88, cut from 8489K75 rod; thermal break)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 34.05
+   "at": 0.5,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
+   "gap_mm": 33.56
   },
   {
    "group": "piston",
@@ -2289,13 +2380,6 @@
    "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
    "other": "Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126)",
    "gap_mm": 34.608
-  },
-  {
-   "group": "piston",
-   "at": -8.25,
-   "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 34.892
   },
   {
    "group": "piston",
@@ -2327,13 +2411,6 @@
   },
   {
    "group": "piston",
-   "at": 0.5,
-   "moving": "Heater-block helical inserts B3, M3 18-8 (4 x McMaster 91732A647)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 36.225
-  },
-  {
-   "group": "piston",
    "at": -2.0,
    "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
    "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
@@ -2341,10 +2418,24 @@
   },
   {
    "group": "piston",
-   "at": 0.5,
-   "moving": "Heater-stack screws B3, M3 x 25 316, up through slotted counterbores in the piston head (4 x McMaster 92290A124)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 36.549
+   "at": -10.75,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
+   "gap_mm": 36.491
+  },
+  {
+   "group": "piston",
+   "at": -7.0,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
+   "gap_mm": 36.659
+  },
+  {
+   "group": "piston",
+   "at": -14.5,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "gap_mm": 36.939
   },
   {
    "group": "piston",
@@ -2397,10 +2488,38 @@
   },
   {
    "group": "piston",
-   "at": -8.25,
-   "moving": "Type K thermocouples B3 (control, edge, limit; 0.04 in. ungrounded, 316 sheath)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 42.57
+   "at": 8.0,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 38.91
+  },
+  {
+   "group": "piston",
+   "at": 0.5,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
+   "gap_mm": 39.111
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 39.611
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126)",
+   "gap_mm": 41.436
+  },
+  {
+   "group": "piston",
+   "at": -2.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
+   "gap_mm": 41.56
   },
   {
    "group": "piston",
@@ -2446,10 +2565,17 @@
   },
   {
    "group": "piston",
-   "at": 8.0,
+   "at": -22.0,
    "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
-   "other": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "gap_mm": 51.769
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 53.371
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
+   "other": "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
+   "gap_mm": 53.379
   },
   {
    "group": "piston",
@@ -2457,6 +2583,13 @@
    "moving": "Macor standoff rings B3 (4 standoffs x 3 rings, \u00d88, cut from 8489K75 rod; thermal break)",
    "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
    "gap_mm": 54.223
+  },
+  {
+   "group": "piston",
+   "at": 8.0,
+   "moving": "Rod end B3: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front",
+   "other": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "gap_mm": 55.744
   },
   {
    "group": "piston",
@@ -2481,6 +2614,20 @@
   },
   {
    "group": "piston",
+   "at": 8.0,
+   "moving": "Rod end B3 feedthroughs, welded in (3 x Solid Sealing FA11631 Chromel + 3 x FA11632 Alumel single-lead type K, \u00d86.27 x 38 sleeves; 1 x FA10443 4-pin 16 A Cu, \u00d812.62 x 24 sleeve)",
+   "other": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "gap_mm": 60.306
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 60.846
+  },
+  {
+   "group": "piston",
    "at": -22.0,
    "moving": "Piston head B3 (6061-T6, cool side of the break)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
@@ -2488,10 +2635,59 @@
   },
   {
    "group": "piston",
+   "at": 8.0,
+   "moving": "AE sensor strap clamp (6061, 2 x M3 into the rod end's back face, wave spring over the sensor)",
+   "other": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "gap_mm": 63.277
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "gap_mm": 63.846
+  },
+  {
+   "group": "piston",
    "at": -22.0,
    "moving": "Bore seal B3 (aramid felt + carbon-filled PTFE scraper, cut to the rounded rectangle)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 64.248
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
+   "gap_mm": 66.771
+  },
+  {
+   "group": "piston",
+   "at": -17.0,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 66.798
+  },
+  {
+   "group": "piston",
+   "at": -5.75,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
+   "gap_mm": 67.878
+  },
+  {
+   "group": "piston",
+   "at": 8.0,
+   "moving": "AE sensor (wideband, MISTRAS WSa / Vallen VS900-M class; envelope \u00d819 x 16 with a side connector) on the rod end's back face",
+   "other": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "gap_mm": 68.23
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Type K thermocouples B3 (control, edge, limit; 0.04 in. ungrounded, 316 sheath)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 68.26
   },
   {
    "group": "piston",
@@ -2503,16 +2699,23 @@
   {
    "group": "piston",
    "at": 1.75,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "gap_mm": 69.5
   },
   {
    "group": "piston",
    "at": 8.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "gap_mm": 69.629
+  },
+  {
+   "group": "piston",
+   "at": -7.0,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "gap_mm": 70.616
   },
   {
    "group": "piston",
@@ -2537,15 +2740,22 @@
   },
   {
    "group": "piston",
+   "at": -22.0,
+   "moving": "Rod set screws B3, M4 cup point 316 (2 x McMaster 92029A152)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 71.255
+  },
+  {
+   "group": "piston",
    "at": -2.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Floor O-ring (FKM 75A, 3.53 mm cord, vulcanized splice, 25 % squeeze; face seal in the floor plate's pad)",
    "gap_mm": 71.3
   },
   {
    "group": "piston",
    "at": 8.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Floor O-ring (FKM 75A, 3.53 mm cord, vulcanized splice, 25 % squeeze; face seal in the floor plate's pad)",
    "gap_mm": 71.4
   },
@@ -2558,6 +2768,20 @@
   },
   {
    "group": "piston",
+   "at": -22.0,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "gap_mm": 72.045
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)",
+   "gap_mm": 72.55
+  },
+  {
+   "group": "piston",
    "at": 8.0,
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
@@ -2566,7 +2790,14 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 73.016
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 73.445
   },
@@ -2586,10 +2817,24 @@
   },
   {
    "group": "piston",
+   "at": 3.0,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)",
+   "gap_mm": 76.645
+  },
+  {
+   "group": "piston",
    "at": 8.0,
    "moving": "Macor standoff rings B3 (4 standoffs x 3 rings, \u00d88, cut from 8489K75 rod; thermal break)",
    "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "gap_mm": 76.689
+  },
+  {
+   "group": "piston",
+   "at": -7.0,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 77.468
   },
   {
    "group": "piston",
@@ -2608,7 +2853,7 @@
   {
    "group": "piston",
    "at": -12.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
    "gap_mm": 78.001
   },
@@ -2621,8 +2866,8 @@
   },
   {
    "group": "piston",
-   "at": -4.5,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "at": -0.75,
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
    "gap_mm": 78.101
   },
@@ -2639,6 +2884,13 @@
    "moving": "Piston head B3 (6061-T6, cool side of the break)",
    "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
    "gap_mm": 78.539
+  },
+  {
+   "group": "piston",
+   "at": 8.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "gap_mm": 78.777
   },
   {
    "group": "piston",
@@ -2677,10 +2929,24 @@
   },
   {
    "group": "piston",
+   "at": 8.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Floor O-ring (FKM 75A, 3.53 mm cord, vulcanized splice, 25 % squeeze; face seal in the floor plate's pad)",
+   "gap_mm": 80.428
+  },
+  {
+   "group": "piston",
    "at": -22.0,
    "moving": "Heater-block helical inserts B3, M3 18-8 (4 x McMaster 91732A647)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 80.757
+  },
+  {
+   "group": "piston",
+   "at": 3.0,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "gap_mm": 80.979
   },
   {
    "group": "piston",
@@ -2699,7 +2965,7 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 81.721
   },
@@ -2720,14 +2986,14 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "gap_mm": 82.848
   },
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "gap_mm": 82.9
   },
@@ -2762,14 +3028,14 @@
   {
    "group": "piston",
    "at": 3.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm)",
    "gap_mm": 85.0
   },
   {
    "group": "piston",
    "at": 8.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm)",
    "gap_mm": 85.135
   },
@@ -2796,10 +3062,24 @@
   },
   {
    "group": "piston",
+   "at": -22.0,
+   "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
+   "other": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "gap_mm": 87.337
+  },
+  {
+   "group": "piston",
    "at": 4.25,
    "moving": "Heater-block helical inserts B3, M3 18-8 (4 x McMaster 91732A647)",
    "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
    "gap_mm": 87.44
+  },
+  {
+   "group": "piston",
+   "at": -0.75,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
+   "gap_mm": 87.589
   },
   {
    "group": "piston",
@@ -2856,6 +3136,13 @@
    "moving": "Type K thermocouples B3 (control, edge, limit; 0.04 in. ungrounded, 316 sheath)",
    "other": "Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm)",
    "gap_mm": 90.66
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
+   "other": "Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)",
+   "gap_mm": 91.216
   },
   {
    "group": "piston",
@@ -2937,7 +3224,7 @@
   {
    "group": "piston",
    "at": 3.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Fibre-head O-rings (2 x FKM 75A 2-010, face seals)",
    "gap_mm": 98.68
   },
@@ -2951,14 +3238,14 @@
   {
    "group": "piston",
    "at": 8.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Fibre-head O-rings (2 x FKM 75A 2-010, face seals)",
    "gap_mm": 98.735
   },
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
    "gap_mm": 98.996
   },
@@ -2972,7 +3259,7 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
    "gap_mm": 99.002
   },
@@ -3028,14 +3315,14 @@
   {
    "group": "piston",
    "at": -19.5,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 100.293
   },
   {
    "group": "piston",
    "at": -9.5,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 100.347
   },
@@ -3052,6 +3339,13 @@
    "moving": "Bore seal B3 (aramid felt + carbon-filled PTFE scraper, cut to the rounded rectangle)",
    "other": "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 100.566
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "gap_mm": 100.755
   },
   {
    "group": "piston",
@@ -3080,6 +3374,13 @@
    "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 101.768
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+   "gap_mm": 104.199
   },
   {
    "group": "piston",
@@ -3224,14 +3525,14 @@
   {
    "group": "piston",
    "at": -12.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
    "gap_mm": 119.54
   },
   {
    "group": "piston",
    "at": -2.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
    "gap_mm": 119.594
   },
@@ -3255,6 +3556,20 @@
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
    "gap_mm": 120.73
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
+   "gap_mm": 121.116
+  },
+  {
+   "group": "piston",
+   "at": 8.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm)",
+   "gap_mm": 125.275
   },
   {
    "group": "piston",
@@ -3356,10 +3671,31 @@
   },
   {
    "group": "piston",
+   "at": -22.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
+   "gap_mm": 136.81
+  },
+  {
+   "group": "piston",
    "at": -0.75,
    "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
    "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
    "gap_mm": 137.375
+  },
+  {
+   "group": "piston",
+   "at": -5.75,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
+   "gap_mm": 138.16
+  },
+  {
+   "group": "piston",
+   "at": 8.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Fibre-head O-rings (2 x FKM 75A 2-010, face seals)",
+   "gap_mm": 138.682
   },
   {
    "group": "piston",
@@ -3427,14 +3763,14 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
    "gap_mm": 154.835
   },
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
    "gap_mm": 154.887
   },
@@ -3451,6 +3787,13 @@
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
    "gap_mm": 155.886
+  },
+  {
+   "group": "piston",
+   "at": 1.75,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
+   "gap_mm": 157.132
   },
   {
    "group": "piston",
@@ -3581,14 +3924,14 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Laser guard panels (1.5 mm aluminium)",
    "gap_mm": 189.5
   },
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Laser guard panels (1.5 mm aluminium)",
    "gap_mm": 189.6
   },
@@ -3644,6 +3987,13 @@
   {
    "group": "piston",
    "at": -22.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+   "gap_mm": 193.185
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
    "moving": "Macor standoff rings B3 (4 standoffs x 3 rings, \u00d88, cut from 8489K75 rod; thermal break)",
    "other": "Laser guard panels (1.5 mm aluminium)",
    "gap_mm": 195.001
@@ -3668,6 +4018,13 @@
    "moving": "Heater-block helical inserts B3, M3 18-8 (4 x McMaster 91732A647)",
    "other": "Laser guard panels (1.5 mm aluminium)",
    "gap_mm": 197.176
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Laser guard panels (1.5 mm aluminium)",
+   "gap_mm": 198.56
   },
   {
    "group": "piston",
@@ -3854,7 +4211,7 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Guard frame (20 mm T-slot)",
    "gap_mm": 288.999
   },
@@ -3868,7 +4225,7 @@
   {
    "group": "piston",
    "at": -22.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Guard frame (20 mm T-slot)",
    "gap_mm": 290.849
   },
@@ -3885,6 +4242,13 @@
    "moving": "Heater-block helical inserts B3, M3 18-8 (4 x McMaster 91732A647)",
    "other": "Guard frame (20 mm T-slot)",
    "gap_mm": 293.509
+  },
+  {
+   "group": "piston",
+   "at": -22.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Guard frame (20 mm T-slot)",
+   "gap_mm": 300.894
   },
   {
    "group": "door",
@@ -5696,7 +6060,7 @@
    "group": "cartridge",
    "at": -52.08,
    "moving": "Reservoir L (233 cm3, 304 SS wedge hopper, 95 mm outlet for the L75 module; same 30 x 112 mm dock plate for every size)",
-   "other": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 4.24 mm nominal stack: 0-6 mm: lens 4.24 mm up to 1.76 mm down)",
+   "other": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 3.31 mm nominal stack: 0-6 mm: lens 3.31 mm up to 2.69 mm down)",
    "gap_mm": 18.418
   },
   {
@@ -5717,7 +6081,7 @@
    "group": "cartridge",
    "at": -52.08,
    "moving": "Reservoir L powder",
-   "other": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 4.24 mm nominal stack: 0-6 mm: lens 4.24 mm up to 1.76 mm down)",
+   "other": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 3.31 mm nominal stack: 0-6 mm: lens 3.31 mm up to 2.69 mm down)",
    "gap_mm": 20.167
   },
   {
@@ -6471,6 +6835,13 @@
   },
   {
    "group": "drawer",
+   "at": -95.0,
+   "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
+   "other": "Window O-ring, lower (FKM 75A 2-043, under the window)",
+   "gap_mm": 15.98
+  },
+  {
+   "group": "drawer",
    "at": 0.0,
    "moving": "Drawer latches: 2 x quarter-turn latch studs (envelope)",
    "other": "Door O-ring (FKM 75A 1.78 mm cord, vulcanized splice, in a half-dovetail groove)",
@@ -6478,17 +6849,10 @@
   },
   {
    "group": "drawer",
-   "at": -95.0,
-   "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
-   "other": "Window O-ring, lower (FKM 75A 2-043, under the window)",
-   "gap_mm": 18.98
-  },
-  {
-   "group": "drawer",
    "at": -100.0,
    "moving": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
-   "other": "\u00d8100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606)",
-   "gap_mm": 20.3
+   "other": "\u00d8100 x 8 mm fused-silica window, YAG-BBAR coat (500-1100 nm), 90 mm clear (Edmund #29-631)",
+   "gap_mm": 17.3
   },
   {
    "group": "drawer",
@@ -6863,6 +7227,90 @@
   },
   {
    "group": "zstage",
+   "at": 0.0,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 33.853
+  },
+  {
+   "group": "zstage",
+   "at": -5.62,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
+   "gap_mm": 36.659
+  },
+  {
+   "group": "zstage",
+   "at": -15.0,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "gap_mm": 36.939
+  },
+  {
+   "group": "zstage",
+   "at": -45.0,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "gap_mm": 63.721
+  },
+  {
+   "group": "zstage",
+   "at": -37.5,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
+   "gap_mm": 66.771
+  },
+  {
+   "group": "zstage",
+   "at": -16.88,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 66.798
+  },
+  {
+   "group": "zstage",
+   "at": -5.62,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "gap_mm": 70.616
+  },
+  {
+   "group": "zstage",
+   "at": -26.25,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "gap_mm": 72.045
+  },
+  {
+   "group": "zstage",
+   "at": -26.25,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)",
+   "gap_mm": 72.55
+  },
+  {
+   "group": "zstage",
+   "at": 0.0,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)",
+   "gap_mm": 76.699
+  },
+  {
+   "group": "zstage",
+   "at": -7.5,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 77.468
+  },
+  {
+   "group": "zstage",
+   "at": 0.0,
+   "moving": "Z carriage (the KR26's long block, ~65 mm)",
+   "other": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "gap_mm": 81.031
+  },
+  {
+   "group": "zstage",
    "at": -45.0,
    "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
    "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
@@ -6881,6 +7329,13 @@
    "moving": "Z carriage (the KR26's long block, ~65 mm)",
    "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "gap_mm": 99.408
+  },
+  {
+   "group": "zstage",
+   "at": -37.5,
+   "moving": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "other": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "gap_mm": 100.755
   },
   {
    "group": "zstage",
@@ -7018,16 +7473,9 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
    "gap_mm": 0.0
-  },
-  {
-   "group": "module",
-   "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
-   "gap_mm": 0.369
   },
   {
    "group": "module",
@@ -7158,14 +7606,14 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
    "gap_mm": 3.5
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
    "gap_mm": 3.54
   },
@@ -7179,7 +7627,7 @@
   {
    "group": "module",
    "at": 103.75,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)",
    "gap_mm": 4.0
   },
@@ -7227,6 +7675,13 @@
   },
   {
    "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 4.211
+  },
+  {
+   "group": "module",
    "at": 276.67,
    "moving": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
    "other": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
@@ -7248,9 +7703,23 @@
   },
   {
    "group": "module",
+   "at": 0.0,
+   "moving": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 4.7
+  },
+  {
+   "group": "module",
    "at": 51.88,
    "moving": "Striker disc B3 (416 stainless, on the pot magnet)",
    "other": "Z lift arm (6061, 12 mm, pot-magnet coupling)",
+   "gap_mm": 5.0
+  },
+  {
+   "group": "module",
+   "at": 51.88,
+   "moving": "Gland-plate screws B3, M4 x 20 316, into the body's bottom face (10 x McMaster 92290A168)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
    "gap_mm": 5.0
   },
   {
@@ -7269,17 +7738,17 @@
   },
   {
    "group": "module",
+   "at": 103.75,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
+   "gap_mm": 5.008
+  },
+  {
+   "group": "module",
    "at": 0.0,
    "moving": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
    "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
    "gap_mm": 5.349
-  },
-  {
-   "group": "module",
-   "at": 207.5,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)",
-   "gap_mm": 5.5
   },
   {
    "group": "module",
@@ -7304,6 +7773,13 @@
   },
   {
    "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 6.0
+  },
+  {
+   "group": "module",
    "at": 51.88,
    "moving": "Rod end B3: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front",
    "other": "Z lift arm (6061, 12 mm, pot-magnet coupling)",
@@ -7318,6 +7794,13 @@
   },
   {
    "group": "module",
+   "at": 86.46,
+   "moving": "Gland-plate screws B3, M4 x 20 316, into the body's bottom face (10 x McMaster 92290A168)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 6.244
+  },
+  {
+   "group": "module",
    "at": 276.67,
    "moving": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
    "other": "Hinge pins (\u00d85, 17-4 PH)",
@@ -7329,6 +7812,13 @@
    "moving": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
    "other": "Z-flange screws, M5 x 12 316, counterbored (4 x McMaster 92290A228)",
    "gap_mm": 6.415
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Module B3 bottom flange: gland plate (316L, screwed to the body's bottom face; two FKM 2-114 rod glands)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 6.74
   },
   {
    "group": "module",
@@ -7360,17 +7850,10 @@
   },
   {
    "group": "module",
-   "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Z mounting flange (bolted under the floor)",
-   "gap_mm": 7.501
-  },
-  {
-   "group": "module",
    "at": 17.29,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Z bracket + fold-back belt housing (2:1)",
-   "gap_mm": 7.501
+   "moving": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 7.3
   },
   {
    "group": "module",
@@ -7402,6 +7885,20 @@
   },
   {
    "group": "module",
+   "at": 51.88,
+   "moving": "Module B3 bottom flange: gland plate (316L, screwed to the body's bottom face; two FKM 2-114 rod glands)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 9.0
+  },
+  {
+   "group": "module",
+   "at": 103.75,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
+   "gap_mm": 9.012
+  },
+  {
+   "group": "module",
    "at": 0.0,
    "moving": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
    "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
@@ -7416,15 +7913,8 @@
   },
   {
    "group": "module",
-   "at": 276.67,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Chamber door (6061-T6, 15 mm, drops down; half-dovetail seal groove, latch ears)",
-   "gap_mm": 9.682
-  },
-  {
-   "group": "module",
    "at": 103.75,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Outlet-plenum screws, M4 x 12 316, counterbored (6 x McMaster 92290A148)",
    "gap_mm": 10.0
   },
@@ -7522,30 +8012,23 @@
   {
    "group": "module",
    "at": 69.17,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
    "gap_mm": 12.0
   },
   {
    "group": "module",
    "at": 69.17,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
    "gap_mm": 12.04
   },
   {
    "group": "module",
    "at": 69.17,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
    "gap_mm": 12.044
-  },
-  {
-   "group": "module",
-   "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Z-flange screws, M5 x 12 316, counterbored (4 x McMaster 92290A228)",
-   "gap_mm": 12.078
   },
   {
    "group": "module",
@@ -7553,13 +8036,6 @@
    "moving": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
    "other": "Outlet-plenum helical inserts, M4 x 6 18-8, in the floor (6 x McMaster 91732A656)",
    "gap_mm": 12.246
-  },
-  {
-   "group": "module",
-   "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Z-flange helical inserts, M5 x 7.5 18-8, in the floor (4 x McMaster 91732A261)",
-   "gap_mm": 12.299
   },
   {
    "group": "module",
@@ -7599,7 +8075,7 @@
   {
    "group": "module",
    "at": 17.29,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Module-present sensor, B3 (inductive M12, under the floor, sees B3's body; reads nothing with a round module in)",
    "gap_mm": 12.7
   },
@@ -7620,7 +8096,7 @@
   {
    "group": "module",
    "at": 17.29,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Module-present sensor, B3 (inductive M12, under the floor, sees B3's body; reads nothing with a round module in)",
    "gap_mm": 12.74
   },
@@ -7630,6 +8106,13 @@
    "moving": "Piston head B3 (6061-T6, cool side of the break)",
    "other": "Module-present sensor, B3 (inductive M12, under the floor, sees B3's body; reads nothing with a round module in)",
    "gap_mm": 12.74
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Module B3 gland-plate O-ring (FKM 75A, 1.78 mm cord, vulcanized splice, 329 mm; face seal on the body's bottom face)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 12.84
   },
   {
    "group": "module",
@@ -7682,13 +8165,6 @@
   },
   {
    "group": "module",
-   "at": 224.79,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Outlet-plenum screws, M4 x 12 316, counterbored (6 x McMaster 92290A148)",
-   "gap_mm": 13.362
-  },
-  {
-   "group": "module",
    "at": 86.46,
    "moving": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
    "other": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
@@ -7697,7 +8173,7 @@
   {
    "group": "module",
    "at": 69.17,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
    "gap_mm": 13.502
   },
@@ -7725,14 +8201,14 @@
   {
    "group": "module",
    "at": 121.04,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)",
    "gap_mm": 14.0
   },
   {
    "group": "module",
    "at": 69.17,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
    "gap_mm": 14.0
   },
@@ -7759,6 +8235,20 @@
   },
   {
    "group": "module",
+   "at": 51.88,
+   "moving": "Gland-plate screws B3, M4 x 20 316, into the body's bottom face (10 x McMaster 92290A168)",
+   "other": "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
+   "gap_mm": 15.0
+  },
+  {
+   "group": "module",
+   "at": 103.75,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)",
+   "gap_mm": 15.001
+  },
+  {
+   "group": "module",
    "at": 69.17,
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
@@ -7781,7 +8271,7 @@
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)",
    "gap_mm": 15.385
   },
@@ -7836,10 +8326,38 @@
   },
   {
    "group": "module",
-   "at": 224.79,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Outlet plenum O-ring (FKM 75A 2-044, face seal under the floor)",
-   "gap_mm": 17.322
+   "at": 69.17,
+   "moving": "Bore seal B3 (aramid felt + carbon-filled PTFE scraper, cut to the rounded rectangle)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 16.74
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Plate rim wiper B3 (carbon-filled PTFE, cut to the rounded rectangle; keeps powder out of the hot gap)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 16.74
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 17.0
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 17.04
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Piston head B3 (6061-T6, cool side of the break)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 17.04
   },
   {
    "group": "module",
@@ -7858,9 +8376,16 @@
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Hinge pins (\u00d85, 17-4 PH)",
    "gap_mm": 17.82
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 18.04
   },
   {
    "group": "module",
@@ -7878,6 +8403,13 @@
   },
   {
    "group": "module",
+   "at": 138.33,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+   "gap_mm": 18.103
+  },
+  {
+   "group": "module",
    "at": 103.75,
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)",
@@ -7886,7 +8418,7 @@
   {
    "group": "module",
    "at": 121.04,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Outlet plenum port (KF-25)",
    "gap_mm": 18.367
   },
@@ -7913,6 +8445,13 @@
   },
   {
    "group": "module",
+   "at": 69.17,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 19.0
+  },
+  {
+   "group": "module",
    "at": 121.04,
    "moving": "Bore seal B3 (aramid felt + carbon-filled PTFE scraper, cut to the rounded rectangle)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
@@ -7931,13 +8470,6 @@
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Outlet plenum port (KF-25)",
    "gap_mm": 19.34
-  },
-  {
-   "group": "module",
-   "at": 224.79,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Outlet-plenum helical inserts, M4 x 6 18-8, in the floor (6 x McMaster 91732A656)",
-   "gap_mm": 19.36
   },
   {
    "group": "module",
@@ -7998,9 +8530,16 @@
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)",
    "gap_mm": 20.952
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Macor standoff rings B3 (4 standoffs x 3 rings, \u00d88, cut from 8489K75 rod; thermal break)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 21.005
   },
   {
    "group": "module",
@@ -8018,6 +8557,20 @@
   },
   {
    "group": "module",
+   "at": 69.17,
+   "moving": "Disc springs under the stack screws B3 (4 x McMaster 9713K54)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 21.792
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Heater-stack screws B3, M3 x 25 316, up through slotted counterbores in the piston head (4 x McMaster 92290A124)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 22.253
+  },
+  {
+   "group": "module",
    "at": 17.29,
    "moving": "Bore seal B3 (aramid felt + carbon-filled PTFE scraper, cut to the rounded rectangle)",
    "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
@@ -8025,17 +8578,17 @@
   },
   {
    "group": "module",
-   "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
-   "gap_mm": 23.004
-  },
-  {
-   "group": "module",
    "at": 103.75,
    "moving": "Heater-stack screws B3, M3 x 25 316, up through slotted counterbores in the piston head (4 x McMaster 92290A124)",
    "other": "Cross-flow outlet plenum under the floor (316L, flat over the module path, bolted flange)",
    "gap_mm": 23.008
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Heater-block helical inserts B3, M3 18-8 (4 x McMaster 91732A647)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 23.178
   },
   {
    "group": "module",
@@ -8054,21 +8607,21 @@
   {
    "group": "module",
    "at": 17.29,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
    "gap_mm": 23.587
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Overflow-bin bracket helical inserts, M4 x 6 18-8, in the floor (8 x McMaster 91732A656)",
    "gap_mm": 23.645
   },
   {
    "group": "module",
    "at": 121.04,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Outlet plenum port (KF-25)",
    "gap_mm": 23.662
   },
@@ -8124,14 +8677,14 @@
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)",
    "gap_mm": 25.597
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
    "gap_mm": 25.601
   },
@@ -8145,14 +8698,14 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
    "gap_mm": 26.046
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
    "gap_mm": 26.146
   },
@@ -8236,21 +8789,21 @@
   {
    "group": "module",
    "at": 17.29,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 29.233
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 29.287
   },
   {
    "group": "module",
    "at": 121.04,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 29.334
   },
@@ -8264,7 +8817,7 @@
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)",
    "gap_mm": 29.726
   },
@@ -8292,6 +8845,13 @@
   {
    "group": "module",
    "at": 0.0,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)",
+   "gap_mm": 30.501
+  },
+  {
+   "group": "module",
+   "at": 0.0,
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 30.98
@@ -8305,17 +8865,24 @@
   },
   {
    "group": "module",
-   "at": 276.67,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)",
-   "gap_mm": 33.011
+   "at": 69.17,
+   "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 33.004
   },
   {
    "group": "module",
-   "at": 276.67,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Hinge pins (\u00d85, 17-4 PH)",
-   "gap_mm": 33.264
+   "at": 0.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
+   "gap_mm": 33.56
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)",
+   "gap_mm": 34.003
   },
   {
    "group": "module",
@@ -8334,9 +8901,23 @@
   {
    "group": "module",
    "at": 0.0,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
+   "gap_mm": 34.821
+  },
+  {
+   "group": "module",
+   "at": 0.0,
    "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
    "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
    "gap_mm": 35.302
+  },
+  {
+   "group": "module",
+   "at": 34.58,
+   "moving": "Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 35.564
   },
   {
    "group": "module",
@@ -8355,16 +8936,16 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
-   "gap_mm": 36.399
+   "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
+   "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
+   "gap_mm": 36.437
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
-   "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
-   "gap_mm": 36.437
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
+   "gap_mm": 36.491
   },
   {
    "group": "module",
@@ -8382,6 +8963,13 @@
   },
   {
    "group": "module",
+   "at": 34.58,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Z carriage (the KR26's long block, ~65 mm)",
+   "gap_mm": 36.939
+  },
+  {
+   "group": "module",
    "at": 0.0,
    "moving": "Macor standoff rings B3 (4 standoffs x 3 rings, \u00d88, cut from 8489K75 rod; thermal break)",
    "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
@@ -8389,10 +8977,24 @@
   },
   {
    "group": "module",
+   "at": 34.58,
+   "moving": "Handle screws B3, M4 x 10 316 (2 x McMaster 92290A144)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 37.556
+  },
+  {
+   "group": "module",
    "at": 0.0,
    "moving": "Heater-block helical inserts B3, M3 18-8 (4 x McMaster 91732A647)",
    "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 37.715
+  },
+  {
+   "group": "module",
+   "at": 207.5,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
+   "gap_mm": 37.924
   },
   {
    "group": "module",
@@ -8424,8 +9026,22 @@
   },
   {
    "group": "module",
+   "at": 51.88,
+   "moving": "Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126)",
+   "other": "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
+   "gap_mm": 38.768
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
+   "gap_mm": 39.111
+  },
+  {
+   "group": "module",
    "at": 121.04,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 39.834
   },
@@ -8445,10 +9061,10 @@
   },
   {
    "group": "module",
-   "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "gap_mm": 40.396
+   "at": 51.88,
+   "moving": "Handle screws B3, M4 x 10 316 (2 x McMaster 92290A144)",
+   "other": "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
+   "gap_mm": 40.798
   },
   {
    "group": "module",
@@ -8460,16 +9076,16 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Floor O-ring (FKM 75A, 3.53 mm cord, vulcanized splice, 25 % squeeze; face seal in the floor plate's pad)",
-   "gap_mm": 41.554
+   "moving": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
+   "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
+   "gap_mm": 41.801
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
-   "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
-   "gap_mm": 41.801
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "gap_mm": 42.3
   },
   {
    "group": "module",
@@ -8480,10 +9096,24 @@
   },
   {
    "group": "module",
-   "at": 276.67,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)",
-   "gap_mm": 45.008
+   "at": 0.0,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Z bracket + fold-back belt housing (2:1)",
+   "gap_mm": 44.23
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 mm lead, 160 mm stroke, 250 mm rail)",
+   "gap_mm": 44.83
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "gap_mm": 45.193
   },
   {
    "group": "module",
@@ -8491,13 +9121,6 @@
    "moving": "Plate rim wiper B3 (carbon-filled PTFE, cut to the rounded rectangle; keeps powder out of the hot gap)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 45.59
-  },
-  {
-   "group": "module",
-   "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
-   "gap_mm": 46.288
   },
   {
    "group": "module",
@@ -8515,6 +9138,20 @@
   },
   {
    "group": "module",
+   "at": 51.88,
+   "moving": "Module B3 bottom flange: gland plate (316L, screwed to the body's bottom face; two FKM 2-114 rod glands)",
+   "other": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "gap_mm": 47.929
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 48.0
+  },
+  {
+   "group": "module",
    "at": 121.04,
    "moving": "Handle screws B3, M4 x 10 316 (2 x McMaster 92290A144)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
@@ -8522,10 +9159,10 @@
   },
   {
    "group": "module",
-   "at": 190.21,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
-   "gap_mm": 49.572
+   "at": 69.17,
+   "moving": "Rod O-rings B3 in the bottom flange (2 x FKM 75A 2-114, dynamic rod glands)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 50.453
   },
   {
    "group": "module",
@@ -8533,6 +9170,27 @@
    "moving": "Module B3 bottom flange: gland plate (316L, screwed to the body's bottom face; two FKM 2-114 rod glands)",
    "other": "Overflow bin cam shafts (2 x 17-4 PH H1025, \u00d85: the left one 193 long, the right one 232; the dropped bin slides out over them)",
    "gap_mm": 51.103
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
+   "other": "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)",
+   "gap_mm": 51.103
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
+   "other": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "gap_mm": 51.127
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Handle screws B3, M4 x 10 316 (2 x McMaster 92290A144)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 51.148
   },
   {
    "group": "module",
@@ -8547,6 +9205,20 @@
    "moving": "Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126)",
    "other": "Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)",
    "gap_mm": 52.47
+  },
+  {
+   "group": "module",
+   "at": 86.46,
+   "moving": "Type K thermocouples B3 (control, edge, limit; 0.04 in. ungrounded, 316 sheath)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 52.493
+  },
+  {
+   "group": "module",
+   "at": 34.58,
+   "moving": "Gland-plate screws B3, M4 x 20 316, into the body's bottom face (10 x McMaster 92290A168)",
+   "other": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "gap_mm": 53.164
   },
   {
    "group": "module",
@@ -8606,10 +9278,38 @@
   },
   {
    "group": "module",
+   "at": 34.58,
+   "moving": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
+   "other": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "gap_mm": 56.503
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 56.562
+  },
+  {
+   "group": "module",
    "at": 0.0,
    "moving": "Heater-stack screws B3, M3 x 25 316, up through slotted counterbores in the piston head (4 x McMaster 92290A124)",
    "other": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
    "gap_mm": 56.722
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+   "gap_mm": 57.249
+  },
+  {
+   "group": "module",
+   "at": 224.79,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Door hinge knuckles on the chamber (304 SS, shimmed at assembly so the shut door's land just touches)",
+   "gap_mm": 57.272
   },
   {
    "group": "module",
@@ -8634,10 +9334,24 @@
   },
   {
    "group": "module",
+   "at": 17.29,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Z sensor bracket (6061, clamped to the actuator body's -x side)",
+   "gap_mm": 59.438
+  },
+  {
+   "group": "module",
    "at": 155.62,
    "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 59.752
+  },
+  {
+   "group": "module",
+   "at": 51.88,
+   "moving": "Module B3 gland-plate O-ring (FKM 75A, 1.78 mm cord, vulcanized splice, 329 mm; face seal on the body's bottom face)",
+   "other": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "gap_mm": 60.636
   },
   {
    "group": "module",
@@ -8652,6 +9366,13 @@
    "moving": "Rod end B3: 316L feedthrough block, rod welded into its top, 81 x 16 mm face to the front",
    "other": "Guard frame (20 mm T-slot)",
    "gap_mm": 61.021
+  },
+  {
+   "group": "module",
+   "at": 17.29,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Z home and lower-limit sensors (2 x AutomationDirect KSE-AP-3F inductive M8, PNP NO, 3 mm flush, 40 mm long; 1 mm to the flag)",
+   "gap_mm": 61.294
   },
   {
    "group": "module",
@@ -8673,6 +9394,20 @@
    "moving": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
    "other": "Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay off the coils)",
    "gap_mm": 62.7
+  },
+  {
+   "group": "module",
+   "at": 86.46,
+   "moving": "Rod O-rings B3 in the bottom flange (2 x FKM 75A 2-114, dynamic rod glands)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 63.012
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "gap_mm": 63.721
   },
   {
    "group": "module",
@@ -8698,14 +9433,21 @@
   {
    "group": "module",
    "at": 103.75,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "gap_mm": 65.0
   },
   {
    "group": "module",
+   "at": 224.79,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+   "gap_mm": 65.0
+  },
+  {
+   "group": "module",
    "at": 103.75,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "gap_mm": 65.04
   },
@@ -8718,10 +9460,24 @@
   },
   {
    "group": "module",
+   "at": 86.46,
+   "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 65.072
+  },
+  {
+   "group": "module",
    "at": 103.75,
    "moving": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
    "other": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
    "gap_mm": 65.095
+  },
+  {
+   "group": "module",
+   "at": 397.71,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Laser guard panels (1.5 mm aluminium)",
+   "gap_mm": 65.25
   },
   {
    "group": "module",
@@ -8753,6 +9509,13 @@
   },
   {
    "group": "module",
+   "at": 121.04,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
+   "gap_mm": 67.089
+  },
+  {
+   "group": "module",
    "at": 224.79,
    "moving": "Plate rim wiper B3 (carbon-filled PTFE, cut to the rounded rectangle; keeps powder out of the hot gap)",
    "other": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
@@ -8761,7 +9524,7 @@
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
    "gap_mm": 67.561
   },
@@ -8774,6 +9537,13 @@
   },
   {
    "group": "module",
+   "at": 0.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
+   "gap_mm": 67.878
+  },
+  {
+   "group": "module",
    "at": 242.08,
    "moving": "Striker screws B3, M3 x 10 316 flat head (flush on the magnet face) (3 x McMaster 93395A204)",
    "other": "Guard frame (20 mm T-slot)",
@@ -8782,9 +9552,16 @@
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
    "gap_mm": 68.954
+  },
+  {
+   "group": "module",
+   "at": 224.79,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+   "gap_mm": 69.0
   },
   {
    "group": "module",
@@ -8802,6 +9579,13 @@
   },
   {
    "group": "module",
+   "at": 397.71,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Laser guard panels (1.5 mm aluminium)",
+   "gap_mm": 69.246
+  },
+  {
+   "group": "module",
    "at": 0.0,
    "moving": "Plate rim wiper B3 (carbon-filled PTFE, cut to the rounded rectangle; keeps powder out of the hot gap)",
    "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
@@ -8810,7 +9594,7 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "gap_mm": 69.5
   },
@@ -8831,9 +9615,30 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "gap_mm": 70.315
+  },
+  {
+   "group": "module",
+   "at": 34.58,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Z carriage (the KR26's long block, ~65 mm)",
+   "gap_mm": 70.699
+  },
+  {
+   "group": "module",
+   "at": 69.17,
+   "moving": "Rod set screws B3, M4 cup point 316 (2 x McMaster 92029A152)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 71.002
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Zero-point release valve (3/2 NC, 24 V DC, on a single-station sub-base; envelope)",
+   "gap_mm": 71.01
   },
   {
    "group": "module",
@@ -8852,14 +9657,14 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Floor O-ring (FKM 75A, 3.53 mm cord, vulcanized splice, 25 % squeeze; face seal in the floor plate's pad)",
    "gap_mm": 71.3
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Floor O-ring (FKM 75A, 3.53 mm cord, vulcanized splice, 25 % squeeze; face seal in the floor plate's pad)",
    "gap_mm": 71.777
   },
@@ -8880,7 +9685,7 @@
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
    "gap_mm": 73.271
   },
@@ -8901,37 +9706,44 @@
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay off the coils)",
    "gap_mm": 74.0
   },
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Door balance springs (2 x torsion spring, 302 SS wire \u00d82.5, mean \u00d830, 7.75 turns, axial ends; 0.48 N m/rad each, wound 12.3 deg at shut; drawn as their envelope)",
    "gap_mm": 74.018
   },
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
    "gap_mm": 74.307
   },
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay off the coils)",
    "gap_mm": 74.352
   },
   {
    "group": "module",
    "at": 224.79,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Door balance springs (2 x torsion spring, 302 SS wire \u00d82.5, mean \u00d830, 7.75 turns, axial ends; 0.48 N m/rad each, wound 12.3 deg at shut; drawn as their envelope)",
    "gap_mm": 74.584
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Zero-point valve bracket (6061 angle, 5 mm, on the back-left leg's inner face)",
+   "gap_mm": 74.745
   },
   {
    "group": "module",
@@ -8943,7 +9755,7 @@
   {
    "group": "module",
    "at": 121.04,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
    "gap_mm": 75.0
   },
@@ -8964,7 +9776,7 @@
   {
    "group": "module",
    "at": 121.04,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
    "gap_mm": 75.627
   },
@@ -8974,6 +9786,13 @@
    "moving": "Type K thermocouples B3 (control, edge, limit; 0.04 in. ungrounded, 316 sheath)",
    "other": "Zero-point post helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 75.9
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Zero-point release valve (3/2 NC, 24 V DC, on a single-station sub-base; envelope)",
+   "gap_mm": 76.003
   },
   {
    "group": "module",
@@ -8999,16 +9818,30 @@
   {
    "group": "module",
    "at": 17.29,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
    "gap_mm": 78.017
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
    "gap_mm": 78.101
+  },
+  {
+   "group": "module",
+   "at": 34.58,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Z home and lower-limit sensors (2 x AutomationDirect KSE-AP-3F inductive M8, PNP NO, 3 mm flush, 40 mm long; 1 mm to the flag)",
+   "gap_mm": 79.203
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
+   "gap_mm": 79.737
   },
   {
    "group": "module",
@@ -9023,6 +9856,13 @@
    "moving": "Piston head B3 (6061-T6, cool side of the break)",
    "other": "Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay off the coils)",
    "gap_mm": 79.841
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Zero-point valve bracket (6061 angle, 5 mm, on the back-left leg's inner face)",
+   "gap_mm": 80.003
   },
   {
    "group": "module",
@@ -9058,6 +9898,13 @@
    "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
    "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "gap_mm": 81.004
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Floor O-ring (FKM 75A, 3.53 mm cord, vulcanized splice, 25 % squeeze; face seal in the floor plate's pad)",
+   "gap_mm": 81.118
   },
   {
    "group": "module",
@@ -9153,7 +10000,7 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm)",
    "gap_mm": 85.024
   },
@@ -9181,7 +10028,7 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm)",
    "gap_mm": 85.885
   },
@@ -9201,10 +10048,10 @@
   },
   {
    "group": "module",
-   "at": 69.17,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
-   "gap_mm": 87.005
+   "at": 242.08,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Guard frame (20 mm T-slot)",
+   "gap_mm": 86.567
   },
   {
    "group": "module",
@@ -9226,6 +10073,13 @@
    "moving": "Heater-block helical inserts B3, M3 18-8 (4 x McMaster 91732A647)",
    "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
    "gap_mm": 87.522
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt (18 x McMaster 92290A154)",
+   "gap_mm": 87.589
   },
   {
    "group": "module",
@@ -9272,16 +10126,16 @@
   {
    "group": "module",
    "at": 276.67,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
-   "gap_mm": 89.0
-  },
-  {
-   "group": "module",
-   "at": 276.67,
    "moving": "AE sensor strap clamp (6061, 2 x M3 into the rod end's back face, wave spring over the sensor)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 89.141
+  },
+  {
+   "group": "module",
+   "at": 242.08,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Guard frame (20 mm T-slot)",
+   "gap_mm": 89.509
   },
   {
    "group": "module",
@@ -9313,10 +10167,24 @@
   },
   {
    "group": "module",
+   "at": 0.0,
+   "moving": "Hollow piston rod B3 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
+   "other": "Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)",
+   "gap_mm": 91.216
+  },
+  {
+   "group": "module",
    "at": 138.33,
    "moving": "Type K thermocouples B3 (control, edge, limit; 0.04 in. ungrounded, 316 sheath)",
    "other": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
    "gap_mm": 91.245
+  },
+  {
+   "group": "module",
+   "at": 34.58,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Z sensor bracket (6061, clamped to the actuator body's -x side)",
+   "gap_mm": 91.264
   },
   {
    "group": "module",
@@ -9355,27 +10223,6 @@
   },
   {
    "group": "module",
-   "at": 276.67,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
-   "gap_mm": 95.0
-  },
-  {
-   "group": "module",
-   "at": 259.38,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay off the coils)",
-   "gap_mm": 96.01
-  },
-  {
-   "group": "module",
-   "at": 259.38,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Door balance springs (2 x torsion spring, 302 SS wire \u00d82.5, mean \u00d830, 7.75 turns, axial ends; 0.48 N m/rad each, wound 12.3 deg at shut; drawn as their envelope)",
-   "gap_mm": 96.069
-  },
-  {
-   "group": "module",
    "at": 0.0,
    "moving": "Module B3 handle (6061, screwed under the gland plate; riser, arm and the same grip block at y -156 to -126)",
    "other": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
@@ -9404,15 +10251,8 @@
   },
   {
    "group": "module",
-   "at": 207.5,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
-   "gap_mm": 98.513
-  },
-  {
-   "group": "module",
    "at": 0.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Fibre-head O-rings (2 x FKM 75A 2-010, face seals)",
    "gap_mm": 98.68
   },
@@ -9433,7 +10273,7 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Fibre-head O-rings (2 x FKM 75A 2-010, face seals)",
    "gap_mm": 99.196
   },
@@ -9468,16 +10308,23 @@
   {
    "group": "module",
    "at": 17.29,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 100.293
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 100.347
+  },
+  {
+   "group": "module",
+   "at": 17.29,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Z sensor flag (2 mm steel tab on the carriage's -x side)",
+   "gap_mm": 100.755
   },
   {
    "group": "module",
@@ -9523,17 +10370,17 @@
   },
   {
    "group": "module",
-   "at": 224.79,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
-   "gap_mm": 103.334
-  },
-  {
-   "group": "module",
    "at": 276.67,
    "moving": "Rod end B3 feedthroughs, welded in (3 x Solid Sealing FA11631 Chromel + 3 x FA11632 Alumel single-lead type K, \u00d86.27 x 38 sleeves; 1 x FA10443 4-pin 16 A Cu, \u00d812.62 x 24 sleeve)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 103.56
+  },
+  {
+   "group": "module",
+   "at": 121.04,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
+   "gap_mm": 104.562
   },
   {
    "group": "module",
@@ -9611,6 +10458,13 @@
    "moving": "Heater-stack screws B3, M3 x 25 316, up through slotted counterbores in the piston head (4 x McMaster 92290A124)",
    "other": "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
    "gap_mm": 109.067
+  },
+  {
+   "group": "module",
+   "at": 224.79,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Door balance cranks (2 x 6061, 6 mm, screwed to the door's end faces with 2 x M4; the spring's moving end sits in a hole in each)",
+   "gap_mm": 109.318
   },
   {
    "group": "module",
@@ -9698,6 +10552,34 @@
   },
   {
    "group": "module",
+   "at": 224.79,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Door balance spring covers (2 x 1 mm 304 SS tube on the fixed side: fingers stay off the coils)",
+   "gap_mm": 114.55
+  },
+  {
+   "group": "module",
+   "at": 224.79,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
+   "gap_mm": 114.679
+  },
+  {
+   "group": "module",
+   "at": 224.79,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Door balance springs (2 x torsion spring, 302 SS wire \u00d82.5, mean \u00d830, 7.75 turns, axial ends; 0.48 N m/rad each, wound 12.3 deg at shut; drawn as their envelope)",
+   "gap_mm": 114.864
+  },
+  {
+   "group": "module",
+   "at": 121.04,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
+   "gap_mm": 115.336
+  },
+  {
+   "group": "module",
    "at": 0.0,
    "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
    "other": "Fibre-head O-rings (2 x FKM 75A 2-010, face seals)",
@@ -9748,14 +10630,14 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
    "gap_mm": 119.54
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
    "gap_mm": 119.594
   },
@@ -9772,20 +10654,6 @@
    "moving": "Striker disc B3 (416 stainless, on the pot magnet)",
    "other": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "gap_mm": 120.138
-  },
-  {
-   "group": "module",
-   "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm)",
-   "gap_mm": 120.612
-  },
-  {
-   "group": "module",
-   "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
-   "gap_mm": 121.239
   },
   {
    "group": "module",
@@ -9825,28 +10693,42 @@
   {
    "group": "module",
    "at": 155.62,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
    "gap_mm": 123.0
   },
   {
    "group": "module",
    "at": 345.83,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Laser guard panels (1.5 mm aluminium)",
    "gap_mm": 123.0
   },
   {
    "group": "module",
+   "at": 328.54,
+   "moving": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "other": "Guard door rail (top + bottom)",
+   "gap_mm": 123.0
+  },
+  {
+   "group": "module",
+   "at": 328.54,
+   "moving": "Zero-point clamping pins B3 (2 x SCHUNK VERO-S SPC mini 20 class, \u00d820, 14 mm into the module; centring clearance, no alignment)",
+   "other": "Guard door rail (top + bottom)",
+   "gap_mm": 123.0
+  },
+  {
+   "group": "module",
    "at": 155.62,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
    "gap_mm": 123.04
   },
   {
    "group": "module",
    "at": 345.83,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Laser guard panels (1.5 mm aluminium)",
    "gap_mm": 123.04
   },
@@ -9877,6 +10759,13 @@
    "moving": "Radiation shields B3 (2 x 0.3 mm polished 316, clamped between the Macor rings)",
    "other": "Laser guard panels (1.5 mm aluminium)",
    "gap_mm": 124.04
+  },
+  {
+   "group": "module",
+   "at": 0.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Plate-height through-beam (M6 threaded fibre heads in the side walls, z +5 mm)",
+   "gap_mm": 126.06
   },
   {
    "group": "module",
@@ -9979,16 +10868,16 @@
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Fibre-head O-rings (2 x FKM 75A 2-010, face seals)",
-   "gap_mm": 131.988
+   "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
+   "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
+   "gap_mm": 137.375
   },
   {
    "group": "module",
    "at": 0.0,
-   "moving": "Cartridge heaters B3 (6 x 50 W, 24 V, \u00d86 x 22)",
-   "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
-   "gap_mm": 137.375
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Leg helical inserts, M6 x 9 18-8, in the floor (4 x McMaster 91732A262)",
+   "gap_mm": 138.16
   },
   {
    "group": "module",
@@ -10027,6 +10916,13 @@
   },
   {
    "group": "module",
+   "at": 0.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Fibre-head O-rings (2 x FKM 75A 2-010, face seals)",
+   "gap_mm": 139.295
+  },
+  {
+   "group": "module",
    "at": 138.33,
    "moving": "Rod end B3 feedthroughs, welded in (3 x Solid Sealing FA11631 Chromel + 3 x FA11632 Alumel single-lead type K, \u00d86.27 x 38 sleeves; 1 x FA10443 4-pin 16 A Cu, \u00d812.62 x 24 sleeve)",
    "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
@@ -10045,20 +10941,6 @@
    "moving": "Rod set screws B3, M4 cup point 316 (2 x McMaster 92029A152)",
    "other": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore (4 x McMaster 92290A330)",
    "gap_mm": 143.733
-  },
-  {
-   "group": "module",
-   "at": 121.04,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
-   "gap_mm": 145.0
-  },
-  {
-   "group": "module",
-   "at": 293.96,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Laser guard panels (1.5 mm aluminium)",
-   "gap_mm": 145.014
   },
   {
    "group": "module",
@@ -10090,6 +10972,13 @@
   },
   {
    "group": "module",
+   "at": 0.0,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
+   "gap_mm": 157.136
+  },
+  {
+   "group": "module",
    "at": 138.33,
    "moving": "Handle screws B3, M4 x 10 316 (2 x McMaster 92290A144)",
    "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
@@ -10115,6 +11004,20 @@
    "moving": "Gland-plate screws B3, M4 x 20 316, into the body's bottom face (10 x McMaster 92290A168)",
    "other": "Guard frame (20 mm T-slot)",
    "gap_mm": 161.507
+  },
+  {
+   "group": "module",
+   "at": 155.62,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+   "gap_mm": 162.562
+  },
+  {
+   "group": "module",
+   "at": 363.12,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Laser guard panels (1.5 mm aluminium)",
+   "gap_mm": 162.562
   },
   {
    "group": "module",
@@ -10342,13 +11245,6 @@
   },
   {
    "group": "module",
-   "at": 190.21,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
-   "other": "Guard frame (20 mm T-slot)",
-   "gap_mm": 223.223
-  },
-  {
-   "group": "module",
    "at": 328.54,
    "moving": "Build module B3: port plug, flange and body, one 316L block (112.52 x 51.4 bore with R5 corners by wire EDM, 10 mm walls); fills the 119 x 100 port with the insert out",
    "other": "Guard door rail (top + bottom)",
@@ -10364,7 +11260,7 @@
   {
    "group": "module",
    "at": 190.21,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Guard frame (20 mm T-slot)",
    "gap_mm": 227.181
   },
@@ -10392,9 +11288,16 @@
   {
    "group": "module",
    "at": 311.25,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Guard frame (20 mm T-slot)",
    "gap_mm": 233.0
+  },
+  {
+   "group": "module",
+   "at": 190.21,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Guard frame (20 mm T-slot)",
+   "gap_mm": 237.326
   },
   {
    "group": "module",
@@ -10462,7 +11365,7 @@
   {
    "group": "module",
    "at": 345.83,
-   "moving": "Heater block B3 (6061-T6, drawbar socket)",
+   "moving": "Heater block B3 (6061-T6, pull-stud socket, four plunger holes)",
    "other": "Guard door rail (top + bottom)",
    "gap_mm": 272.0
   },
@@ -10475,10 +11378,17 @@
   },
   {
    "group": "module",
-   "at": 311.25,
-   "moving": "Port screws, M4 x 10 316 flat head, through the module's flange (4 x McMaster 93395A254)",
+   "at": 363.12,
+   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; \u00d812 pull stud with a 0.6 mm neck, gripper groove; three 104 x 13 x 8 E8 blanks)",
    "other": "Guard door rail (top + bottom)",
-   "gap_mm": 276.0
+   "gap_mm": 279.0
+  },
+  {
+   "group": "module",
+   "at": 345.83,
+   "moving": "Plate detent plungers B3 (4 x McMaster 85015A47 ball-nose spring plunger, M6 x 1, \u00d83.5 ball, 9-13 N, at 45 deg in the heater block; balls in the pull stud's neck)",
+   "other": "Guard door rail (top + bottom)",
+   "gap_mm": 279.001
   },
   {
    "group": "module",
@@ -10486,13 +11396,6 @@
    "moving": "Port O-ring, module B3 (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
    "other": "Guard door rail (top + bottom)",
    "gap_mm": 279.35
-  },
-  {
-   "group": "module",
-   "at": 363.12,
-   "moving": "Build plate B3 (112 x 51 x 10, 6061-T6; drawbar pull stud, gripper groove; three 104 x 13 x 8 E8 blanks)",
-   "other": "Guard door rail (top + bottom)",
-   "gap_mm": 282.0
   },
   {
    "group": "module",
@@ -10528,6 +11431,13 @@
    "moving": "Overflow bin cam lobes, back (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
    "other": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "gap_mm": 4.0
+  },
+  {
+   "group": "bincam",
+   "at": -3.0,
+   "moving": "Overflow bin cam lobes, back (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 4.002
   },
   {
    "group": "bincam",
@@ -10612,6 +11522,13 @@
    "moving": "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
    "other": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
    "gap_mm": 79.311
+  },
+  {
+   "group": "bincam",
+   "at": -3.0,
+   "moving": "Overflow bin cam lobes, front (2 x 17-4 PH, \u00d810 x 8, 1.5 mm off center, an M3 set screw on a flat; drawn clamped, lobes up)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 90.006
   },
   {
    "group": "bincam",
@@ -10862,6 +11779,13 @@
    "group": "bin",
    "at": 0.0,
    "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 2.5
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
    "other": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
    "gap_mm": 3.0
   },
@@ -11004,6 +11928,13 @@
    "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
    "other": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
    "gap_mm": 9.0
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
+   "other": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "gap_mm": 9.2
   },
   {
    "group": "bin",
@@ -11210,6 +12141,13 @@
   },
   {
    "group": "bin",
+   "at": 10.96,
+   "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
+   "other": "Zero-point arms B3 (2 x 6061: 16 x 16 hanger screwed under the gland plate (2 x M5), 8 mm plate under the clamping module)",
+   "gap_mm": 33.86
+  },
+  {
+   "group": "bin",
    "at": 0.0,
    "moving": "Overflow bin O-ring (FKM 75A 2-047, face seal on the floor's underside)",
    "other": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
@@ -11270,6 +12208,13 @@
    "moving": "Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-section grip block at y -104 to -74, z -108 to -68, for the 2F-85)",
    "other": "Laser guard panels (1.5 mm aluminium)",
    "gap_mm": 77.0
+  },
+  {
+   "group": "bin",
+   "at": 0.0,
+   "moving": "Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mouth under the slot, 52 mm deep, 85 mm in front; ~260 cm3; face O-ring in its flange, a Nitronic 60 lift rail on each long wall)",
+   "other": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "gap_mm": 79.526
   },
   {
    "group": "bin",
@@ -11499,7 +12444,17 @@
    "a": "Vacuum line Pirani tee clamp (KF-25 wing-nut clamp, McMaster 4518K72)",
    "b": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "why": "hose end clamped onto its KF-25 flange"
+  },
+  {
+   "a": "Zero-point push-in fittings (2 x M5 elbow on the modules' release ports)",
+   "b": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "why": "tube pushed into the module's fitting"
+  },
+  {
+   "a": "Zero-point release valve (3/2 NC, 24 V DC, on a single-station sub-base; envelope)",
+   "b": "Zero-point release-air line (\u00d84 tube, valve to a union Y to each module)",
+   "why": "tube in the valve's push-in port"
   }
  ],
- "runtime_s": 823.6
+ "runtime_s": 256.6
 }

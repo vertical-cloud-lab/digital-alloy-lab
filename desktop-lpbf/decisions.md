@@ -19,17 +19,17 @@ and 06). [Decided on 2026-12-09](#decided-on-2026-12-09) says what each decision
 chamber window goes to 8 mm (safety factor 12), the robots handle B3's plate and module, and item 3's rule now covers optics
 and control electronics as well as lasers.
 
-**BOM total: $123,249 – $195,601** (71 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
-the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $134.7k all new, $91.2k–96.9k with the
-laser chain and the other large items bought used, and $87.9k–93.6k with cheaper same-spec catalog parts as well
+**BOM total: $123,499 – $196,221** (71 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
+the high end the premium one; T5, T6, P3 and P4 are options at qty 0, outside it). At the design's spec it is $134.9k all new, $91.4k–97.1k with the
+laser chain and the other large items bought used, and $88.1k–93.8k with cheaper same-spec catalog parts as well
 ([`cost-scenarios.md`](cost-scenarios.md), on listings re-read on 2026-12-05). The 2026-12-09 changes added $182 at the low end and $1,340 at
 the high end (it was $88,256 – $177,860); [What the 2026-12-09 changes moved](#what-the-2026-12-09-changes-moved) says where.
 Decision 3 then added $19,700 at the low end: with no PRC-made laser, both ends of L1 are IPG's quote. The used and at-spec
 figures do not move, since none of them took the PRC unit. **Decision 4's tensile-bar modules then added about $9,500 at the low
 end and $18,000 at the high end** (it was $108,138 – $179,200; [what they moved](#what-the-tensile-bar-modules-moved-2026-12-09)),
-all on lines with no used or cheaper option, so every scenario moves by the same amounts. **D8 then added about $5,500 at the low end
-and took off about $1,500 at the high end** (it was $117,629 – $197,013): L5's low end is a Thorlabs head now that the Sino-Galvo one is
-out ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3).
+all on lines with no used or cheaper option, so every scenario moves by the same amounts. **D8 then added about $6,000 at the low end
+and took off about $1,000 at the high end** (it was $117,629 – $197,013): L5's low end is a Thorlabs head now that the Sino-Galvo one is
+out ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 3), and B3's zero-point pins and longer posts add $250–620 (item 2).
 
 | # | Decision | Waits on it | Decision, or pick if open |
 |---|---|---|---|
@@ -351,8 +351,29 @@ Sterling's answers to D7's open items, in his words, then what changed. Nothing 
    slides read on Edmund's US page at $605 each (+$30 low, −$870 high). Edmund India gives Vietnam as the country of
    origin of every Ø100 window; a US-made fallback (Esco Optics, Oak Ridge, New Jersey: Ø101.6 × 9.53 mm, uncoated, $355,
    AR coat by quote) is in L7's notes.
-2. **The robots handle B3** ("Design robot handling now"). Written up in [`modules.md`](modules.md) §2.1 and
-   [`robot-ops.md`](robot-ops.md); results below when the jobs finish.
+2. **The robots handle B3** ("Design robot handling now"). **All 29 robot jobs pass**: B3's plate, module and bin, and the
+   round modules' 26 from the same MiR positions and with the same clearances as before
+   ([`ops_d8_2026_12_09.md`](analysis/out/robot/ops_d8_2026_12_09.md); [`robot-ops.md`](robot-ops.md) has every MiR
+   position of B3's two new jobs). [`modules.md`](modules.md) §2.1 has the design and the manual procedure, the fallback.
+   - **Fingers:** a second pair of caps for the 2F-85, the B3 plate fingers (robot-tooling.csv RT2b), with cranked lips
+     21 mm outboard of the pads that span 34–119 mm. They take the 112 × 51 mm plate by its two ends, in its rim groove
+     (118 mm open, 109.1 closed): across its 51 mm the fingers would have to close along the approach. They hang in a
+     second fork stand on the MiR (RT3b). No tool changer and no second gripper.
+   - **Plate:** no bayonet. A Ø12 pull stud with a 0.6 mm neck is held down by four ball-nose spring plungers in the
+     heater block (McMaster 85015A47, $7.17 each), and the plate lifts straight out at about 50–60 N.
+   - **Module:** the zero-point clamps hang 44 mm lower (pin faces at z −165; the four posts are 115 mm, were 71), so
+     B3 passes over them, and B3 has two arms and pins of its own, so the clamps hold it as they hold every module. Its
+     four port screws are gone, and nothing is unbolted. The clamps' springs (2 × 0.5 kN) squeeze the port's 3.53 mm
+     cord about 20 %, enough to seal, and the pump-down's air load (about 1.2 kN) closes the flange onto the rebate's
+     ceiling; the turbo port stays unconnected. Check the first B3 swap with the rate-of-rise test.
+   - **The audit's two faults in the first drawing**, both fixed: the stud's first neck (1.5 mm) was deeper than the
+     plungers' travel, and with the clamps 39 mm lower B3's gland-plate screw heads touched a clamp plate.
+   - **Interference:** 0 in every state and sweep on M50 (327 parts), S25 (326), L75 (327), the M50C (327) and B3 (325,
+     was 318), and with the monitoring hardware on M50 (377) and B3 (372).
+   - **Still by hand:** the round modules' port insert (four M4 from below) comes out between a round-module campaign
+     and a B3 one, and goes back for the return. With no release air, the clamps are unbolted as before D8.
+   - **BOM:** B3 +$250 / +$620 (the pins for B3 and the M50C, which the count had left out, and the longer posts); the
+     plungers are inside B1's estimate. The fingers and the stand are in robot-tooling.csv, not priced.
 3. **No PRC-made optics or control electronics** ("Yes, no PRC optics/control"). A sweep of the laser path and the control
    electronics read each part's country of origin from its maker's or a distributor's page (2026-12-09). Changed in the BOM:
 
@@ -396,7 +417,7 @@ safety reviews.
 | | Fast track, FT-1 (PR 294) | This machine (PR 266) |
 |---|---|---|
 | What it is | a purge box: used IPG 400 W laser, used hurrySCAN 25, RTC4, f = 254 mm lens, two stock stages, one Ø40 mm heated plate | three build modules on a VLM tray, pumped and purged, robot-served, with the monitoring ports |
-| Cost | $30.6k–49.8k with its monitoring set | $117.6k–197.0k all new across the BOM's range (since item 4's tensile-bar modules; $108.1k–179.2k after item 3, $88.4k–179.2k before); at spec, $135.2k all new and $91.6k–97.3k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
+| Cost | $30.6k–49.8k with its monitoring set | $123.5k–196.2k all new across the BOM's range (since D8; $117.6k–197.0k after item 4's tensile-bar modules, $108.1k–179.2k after item 3, $88.4k–179.2k before); at spec, $134.9k all new and $91.4k–97.1k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
 | First result | first coupons 3.5 to 11 weeks after the orders, set by how the shop is staffed | assembled at 10–11.5 weeks with the laser chain used and the parts split between BYU's shop and vendors; 13–16 weeks with a new laser; commissioning follows |
 | Shop hours | 81–166 | 370 on the 4th-axis plan since the tensile-bar modules (331 when this was decided) |
 | Oxygen | 100–1,000 ppm (flow purge, no vacuum) | about 1–2 ppm in theory, a few to tens of ppm at the sensor |
@@ -483,7 +504,9 @@ power through its analog input, so check that this unit has one and how fast it 
      (two posts each, and the release-air tube at its push-in elbow). The Z flange's and bracket's front edges moved back
      behind the port's rebate, and B3's path runs 1 mm to +x of the round modules', clear of the outlet's KF-25 flange.
      With those, `interference.py`'s module sweep is clear for B3. See
-     [What the tensile-bar modules moved](#what-the-tensile-bar-modules-moved-2026-12-09).
+     [What the tensile-bar modules moved](#what-the-tensile-bar-modules-moved-2026-12-09). **Since D8** the clamps hang
+     44 mm lower and B3 has arms of its own: the robot swaps it, and only the round modules' port insert is changed by hand
+     ([D8](#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 2).
 5. **Who are the LSO and EHS contacts?** Needed for the laser registration and the NFPA 484 dust hazard analysis, and before
    any laser is bought. PR 294's `day0/` folder has the requests drafted; they need a BYU account and a person to send them.
    The export-control office is a third contact (item 14).

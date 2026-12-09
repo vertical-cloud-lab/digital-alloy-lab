@@ -169,6 +169,65 @@ Powder at 30 µm layers, 1.8 dose factor, AlSi10Mg, as in `requirements_budgets.
 The interference sweep runs this whole path (400 mm) for every module; it is clear. Keeping a build inert during a swap
 (requirements-later.md §4, route 2) is not supported: the module leaves through the floor, so the port opens to air.
 
+### 2.1 B3, the tensile-bar module: by the robot, and by hand as the fallback (D8, 2026-12-09)
+
+Until D8 a person swapped B3 between campaigns with the two zero-point clamps unbolted, and took its plate out by hand
+([`tensile-bars.md`](tensile-bars.md)). Sterling asked for robot handling ([`decisions.md`](decisions.md), D8 item 2). What changed:
+
+- **The clamps hang 44 mm lower.** Their pin faces are at z −165 (were −121) and their plates' tops at −135. B3's body
+  (x ±66.3, its gland plate's bottom at −86) drops its 40 mm out of the port and passes 9 mm over them, the heads of its
+  gland-plate screws 5 mm (at 39 mm lower they touched the left plate in the robot's audit). Every module's arms
+  hang 44 mm deeper to reach the clamps; nothing else under the floor moved but the two release-air tubes, which run down
+  to the fittings.
+- **B3 has two zero-point arms of its own.** Each is a 16 × 16 6061 hanger screwed under the gland plate (2 × M5) at
+  (46, 14) and (−46, −14), clear of the plate's ten M4 heads and 4–5 mm from the clamps' bodies, with an 8 mm plate out to
+  the same SPC-HT mini 20 pin as the round modules. The clamps hold B3 as they hold every module, so its four port screws
+  are gone. The 3.53 mm cord wants about 1.4 kN for its full 25 % squeeze. The clamps' springs pull 2 × 0.5 kN, which
+  squeezes it about 20 % (the force goes as the squeeze to the 1.5 power): enough to seal for the pump-down. The
+  pump-down's air load on the port (about 1.2 kN) then closes the flange onto the ceiling, and the clamps take up the
+  slack. After the backfill the locked clamps hold it there; if they let it back, the cord sits at about 20 %, still
+  sealed against the +5–20 mbar of argon. The arms then carry up to about 0.7 kN each, about 145 MPa at the 8 mm
+  plate's root (6061-T6 yields at 276 MPa). The turbo port stays unconnected, as on the round modules: 2 × 2.5 kN would
+  overload these arms too. Check the first B3 swap with the rate-of-rise test (seals.md §7) before its build.
+- **B3's plate lifts straight out.** A Ø12 × 7 pull stud under it has a neck 0.6 mm deep, and four ball-nose spring
+  plungers in the heater block (McMaster 85015A47, the blade cartridge's: M6 × 1, Ø3.5 ball, 1 mm travel, 9–13 N; at 45°,
+  clear of the six heaters, the thermocouples and the standoffs) hold it down by its neck. Lifting, the stud pushes each
+  ball 0.55 mm back into its body; the robot pulls it through at about 50–60 N. (The first drawing had a 1.5 mm neck, more
+  than a plunger's travel; the robot's audit caught it.) There is no twist: a plate in a rectangular bore can't take one.
+  The control thermocouple stops 1.2 mm under the stud's socket, 8.5 mm below the plate (was 5). The plungers' 18-8
+  springs run at the plate's 200 °C: check their force after the first hot builds.
+- **The B3 plate fingers.** The 2F-85 reaches in through the front door, so its fingers close across the approach, along
+  x: across B3's 112 mm length, past the plate fingers' 77 mm. (Across its 51 mm they would have to close along y, the
+  approach direction.) A second pair of caps, in a second fork stand on the MiR, carries the same cranked blades 21 mm
+  outboard of the pads. Their lips then span 34–119 mm over the gripper's stroke: open at 118 mm over the plate's ends,
+  closed at 109.1 mm in its rim groove. No tool changer: the arm swaps caps at the stands, as it does now
+  ([`analysis/robot/eoat.py`](analysis/robot/eoat.py)).
+
+**By the robot** (`ops.py`'s `plate_drawbar` and `module_swap` on B3; results in [`robot-ops.md`](robot-ops.md)):
+1. Plate: chamber door open, piston at +8 (the rim groove at z 1–4), B3 plate fingers on. In over the sill, the lips at
+   the plate's two ends, close to 109.1 mm, lift 20 mm through the detent, out through the door. The new plate goes in
+   the same way back and is pushed down through the detent (about 50–60 N).
+2. Module: release air on (both clamps open), the Z arm drops 45 mm off the rod end. The stock pads take the handle's grip
+   block and carry B3 along its path: down 40 mm past the clamps, 1 mm to +x (clear of the outlet plenum's KF-25 flange),
+   158 mm forward, up to −23, 32 mm forward, up to +4 and out over the guard sill. The next B3 goes in the same way back,
+   and the release air goes off.
+
+**By hand** (the fallback, with the chamber at atmosphere):
+1. Plate: open the chamber door, piston to +8. A plate lifter (a bar with two hooks 109 mm apart at their tips, which
+   take the rim groove at the plate's ends) lifts it straight up through the detent, about 50–60 N. The plate is 154 g and
+   at up to 200 °C after a build: wait for the door interlock's temperature, or wear heat-resistant gloves.
+2. Module: release air on, then lower B3 40 mm, move it 1 mm to the right and take it out along the same path as the robot.
+   Its two arms hang 87 mm under it: set it down on a stand that takes the gland plate, not on the arms. Unplug its M12
+   power and type K plugs.
+3. With no release air (a fault): the clamps don't open by hand. Unbolt the two clamp assemblies as before D8 (each
+   plate's two posts come off their M6 studs; each release-air tube pulls out of its push-in elbow); B3 then drops with
+   the clamps on its pins.
+
+**What a changeover still needs a person for.** The port insert that the round modules seal in is four M4 screws from below
+into the rebate's ceiling. Going from round modules to B3, a person takes it out (and fits it again going back); B3's plug
+fills the port by itself. Within a campaign the robot swaps a B3 for a B3, or a round module for a round one. Making the
+insert ride on each round module would make the changeover a robot job too; not designed.
+
 ## 3. Swappable hoppers: metering base + reservoirs
 
 ![Reservoirs](cad/img/modules/reservoirs.png)

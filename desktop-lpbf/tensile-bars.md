@@ -14,6 +14,9 @@ has them, with §5.3's decisions. The checks changed five things from this study
   the 0.20 mm cold gap to −6 µm at build start. On 112.52 they keep 54 µm.
 - **The window flange** is a Ø107 core with six screw lugs, and the cover slide is Ø100 (Edmund #29-621) in a drawer
   with a rounded back: a Ø132 flange ran into the layer camera's adapter, the LP port's cap and the reservoir's load cell.
+- **Superseded by D8 (2026-12-09, [D8](decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 2; [`modules.md`](modules.md) §2.1): the robot swaps B3 and its plate.** The clamps
+  hang 44 mm lower, B3 has two zero-point arms of its own, its plate lifts straight out of a four-plunger detent, and
+  the B3 plate fingers take the plate by its ends. By hand is the fallback. What D7 found:
 - **B3 goes in and out by hand, between campaigns,** with the two zero-point clamps unbolted. B3 has no zero-point
   arms, and its 132.5 mm body can't pass the clamps' plates, the Z stage's bracket or the outlet plenum's KF-25 flange
   on the round modules' path.
@@ -25,7 +28,7 @@ has them, with §5.3's decisions. The checks changed five things from this study
   slowest point on the new lid stack: its jet's fast edges fall outside the blanks' ends
   ([`b3_full_machine_cfd.md`](analysis/out/tensile/b3_full_machine_cfd.md)). The slot stays 120 mm.
 
-One thing the checks left open: **the Ø100 × 5 mm window holds 1 atm at a safety factor of about 4.9** (`fea.py` case 7, simply
+One thing the checks left open, **closed in D8** ([D8](decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 1: Edmund #29-631, Ø100 × 8 mm, safety factor 12.5): **the Ø100 × 5 mm window holds 1 atm at a safety factor of about 4.9** (`fea.py` case 7, simply
 supported on its seat O-ring at Ø92), as §3.2's "about 5" said, but under the 6 that case asks of the window. 5.6 mm would make 6
 ([`decisions.md`](decisions.md#what-the-tensile-bar-modules-moved-2026-12-09)).
 

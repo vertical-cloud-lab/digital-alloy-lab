@@ -7,7 +7,7 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-09: Sterling's answers to `decisions.md`
 
-**Today's total (2026-12-09): $117,629 – $197,013** in 71 lines. Four lines are options at qty 0 and outside the total:
+**Today's total (2026-12-09): $123,499 – $196,221** in 71 lines, after D8 (it was $117,629 – $197,013 before D8's no-PRC swaps, its window and B3's zero-point pins and posts). Four lines are options at qty 0 and outside the total:
 T5 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000), P4
 (the powder lot checks of `powder-spec.md` §8, the lab's) and T6 (the closed-loop control hardware of
 `monitoring/closed-loop.md` §3, $1,500–18,000). The tables under "Counts by status" are generated from today's
