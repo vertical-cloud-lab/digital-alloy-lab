@@ -1,11 +1,11 @@
 {
  "modules": {
   "process": {
-   "mass_kg": 95.5,
+   "mass_kg": 103.2,
    "com_mm": [
-    -23.3,
-    -0.4,
-    60.9
+    -28.9,
+    1.6,
+    16.5
    ],
    "foot": [
     -370.0,
@@ -13,16 +13,16 @@
     -265.0,
     215.0
    ],
-   "com_height_above_tray_mm": 272.9,
-   "min_lever_mm": 185.4,
-   "tip_accel_g": 0.68
+   "com_height_above_tray_mm": 368.5,
+   "min_lever_mm": 183.4,
+   "tip_accel_g": 0.5
   },
   "gas": {
    "mass_kg": 58.5,
    "com_mm": [
     733.6,
     43.0,
-    -67.3
+    -206.7
    ],
    "foot": [
     400.0,
@@ -30,7 +30,7 @@
     -250.0,
     300.0
    ],
-   "com_height_above_tray_mm": 144.7,
+   "com_height_above_tray_mm": 145.3,
    "min_lever_mm": 226.4,
    "tip_accel_g": 1.56
   },
@@ -38,8 +38,8 @@
    "mass_kg": 107.9,
    "com_mm": [
     -704.8,
-    -22.1,
-    17.2
+    -22.2,
+    -122.6
    ],
    "foot": [
     -990.0,
@@ -47,7 +47,7 @@
     -300.0,
     300.0
    ],
-   "com_height_above_tray_mm": 229.2,
+   "com_height_above_tray_mm": 229.4,
    "min_lever_mm": 244.8,
    "tip_accel_g": 1.07
   },
@@ -56,26 +56,26 @@
    "com_mm": [
     -356.2,
     58.2,
-    -61.1
+    -201.1
    ]
   }
  },
- "total_kg": 291.5,
+ "total_kg": 299.2,
  "tray_limits_kg": {
   "Kardex Shuttle XP 500, 2450 mm tray (strong tray)": 490.0,
   "Modula MC50D": 500.0
  },
  "by_material": {
   "mixed (vendor unit; mass from datasheet or estimate)": 141.9,
-  "6061-T6 aluminium": 60.6,
-  "bearing / alloy steel": 45.6,
+  "6061-T6 aluminium": 67.1,
+  "bearing / alloy steel": 46.3,
   "MIC-6 cast tooling plate": 24.7,
-  "316L stainless": 9.8,
+  "316L stainless": 9.9,
   "304 stainless": 4.3,
   "brass": 3.2,
-  "laser-safety polycarbonate": 1.4,
-  "AlSi10Mg powder (~50 % packing)": 0.1,
+  "laser-safety polycarbonate": 1.5,
   "UV fused silica": 0.1,
+  "AlSi10Mg powder (~50 % packing)": 0.1,
   "FKM (Viton) 75A": 0.1,
   "17-4 PH stainless, H1025 (magnetic)": 0.0,
   "Macor machinable glass-ceramic": 0.0,
@@ -91,8 +91,8 @@
    "basis": "catalogue/estimate",
    "com": [
     -710.1366352063745,
-    -18.81910999193364,
-    -9.322758914713864
+    -18.819109991933615,
+    -149.32275891471392
    ]
   },
   {
@@ -104,7 +104,7 @@
    "com": [
     776.6516623089819,
     149.82977615856973,
-    -20.02741186817399
+    -160.02741186817374
    ]
   },
   {
@@ -114,9 +114,9 @@
    "mass_kg": 23.0,
    "basis": "catalogue/estimate",
    "com": [
-    -709.9293383086061,
-    -47.68259401264134,
-    -142.8197761129626
+    -709.929338308606,
+    -47.68259401264133,
+    -282.8197761129625
    ]
   },
   {
@@ -128,7 +128,7 @@
    "com": [
     -709.9999999999995,
     -8.097305210406371e-15,
-    78.00000000000001
+    -61.999999999999865
    ]
   },
   {
@@ -140,7 +140,7 @@
    "com": [
     -1084.2,
     -147.60000000000005,
-    6.199999999999988
+    -133.80000000000007
    ]
   },
   {
@@ -150,8 +150,8 @@
    "mass_kg": 13.317,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    -61.642223765084346,
-    0.6131935978710272,
+    -61.64222376508436,
+    0.6131935978710243,
     223.60920507692933
    ]
   },
@@ -164,7 +164,7 @@
    "com": [
     695.0000000000001,
     24.999999999999996,
-    -167.50000000000003
+    -307.5000000000001
    ]
   },
   {
@@ -176,7 +176,7 @@
    "com": [
     -66.54899892640502,
     -21.65649378006532,
-    -167.49999999999994
+    -307.5000000000008
    ]
   },
   {
@@ -187,8 +187,8 @@
    "basis": "catalogue/estimate",
    "com": [
     -709.9981286853966,
-    -7.156839234354589,
-    257.49995229581447
+    -7.156839234354598,
+    117.49995229581448
    ]
   },
   {
@@ -200,7 +200,7 @@
    "com": [
     699.9999999999998,
     -150.00000000000003,
-    -57.632894412437835
+    -197.63289441243785
    ]
   },
   {
@@ -212,19 +212,43 @@
    "com": [
     -710.0000000000002,
     -7.159913907984125,
-    124.15000000000008
+    -15.849999999999989
    ]
   },
   {
    "part": "Guard frame (20 mm T-slot)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 6.296,
+   "mass_kg": 6.828,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    -55.00000000000002,
-    -25.000000000000018,
-    103.05500000000004
+    -55.000000000000085,
+    -25.000000000000085,
+    33.05500000000017
+   ]
+  },
+  {
+   "part": "Laser guard panels (1.5 mm aluminium)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 6.608,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -51.89314351229212,
+    24.28915561854988,
+    105.23056456109799
+   ]
+  },
+  {
+   "part": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 6.6,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -52.500000000000114,
+    -5.00000000000007,
+    -44.445000000000114
    ]
   },
   {
@@ -236,19 +260,7 @@
    "com": [
     1155.8151658767772,
     370.0,
-    -141.739336492891
-   ]
-  },
-  {
-   "part": "Laser guard panels (1.5 mm aluminium)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 5.52,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    -52.05080861106733,
-    21.64504728340686,
-    171.34838921351218
+    -281.73933649289097
    ]
   },
   {
@@ -260,31 +272,31 @@
    "com": [
     904.9999999999999,
     -159.99999999999997,
-    -55.0
+    -195.00000000000003
    ]
   },
   {
-   "part": "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)",
+   "part": "Recoater motor bracket",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 4.937,
+   "mass_kg": 4.526,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    -52.49999999999991,
-    -4.99999999999996,
-    25.555000000000067
+    -302.0,
+    72.0,
+    -144.80000000000004
    ]
   },
   {
    "part": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 4.156,
+   "mass_kg": 4.157,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    1.8540219030029088,
-    18.423192093886737,
-    60.37406792289708
+    1.8533626529514646,
+    18.37866543776848,
+    60.39353447192867
    ]
   },
   {
@@ -296,7 +308,7 @@
    "com": [
     61.50000000000001,
     350.0,
-    -187.0
+    -327.0
    ]
   },
   {
@@ -306,21 +318,21 @@
    "mass_kg": 3.75,
    "basis": "catalogue/estimate",
    "com": [
-    20.480387438451825,
-    -6.733410369227844,
-    302.23212792015255
+    20.48038743845182,
+    -6.7334103692278395,
+    302.2321279201526
    ]
   },
   {
    "part": "Rack side panels (vented)",
    "module": "rack",
    "material": "6061-T6 aluminium",
-   "mass_kg": 3.628,
+   "mass_kg": 3.629,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    -710.0841001661096,
-    -0.028357618286113485,
-    87.94893705955661
+    -709.9999999999997,
+    -1.5031700751846852e-13,
+    -51.99999999999992
    ]
   },
   {
@@ -330,45 +342,57 @@
    "mass_kg": 3.0,
    "basis": "catalogue/estimate",
    "com": [
-    312.88206254578506,
-    58.69702583843589,
-    23.717201475454026
+    327.9482982958985,
+    53.92738297673272,
+    13.5503117294111
    ]
   },
   {
    "part": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 2.96,
+   "mass_kg": 2.632,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    -5.370015295099562,
-    1.3852123715153928,
-    -10.266256385025123
+    -6.040477407156741,
+    1.5378001741880432,
+    -10.081298762381724
    ]
   },
   {
    "part": "Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 2.613,
+   "mass_kg": 2.43,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    1.1385829264230332,
-    2.586570337845826,
-    127.98614804174798
+    1.244633105575238,
+    3.647508071946181,
+    127.98507975039044
    ]
   },
   {
-   "part": "Recoater motor bracket",
+   "part": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 2.484,
+   "mass_kg": 2.245,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    -302.0,
-    72.0,
-    -74.8
+    -7.651952022112105,
+    8.745012276337167,
+    -159.0293387247774
+   ]
+  },
+  {
+   "part": "Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 mm lead, 160 mm stroke, 250 mm rail)",
+   "module": "process",
+   "material": "bearing / alloy steel",
+   "mass_kg": 2.1,
+   "basis": "catalogue/estimate",
+   "com": [
+    1.0708894088955795e-16,
+    80.0,
+    -222.5
    ]
   },
   {
@@ -380,7 +404,7 @@
    "com": [
     -0.999999999999995,
     6.999999999999998,
-    -98.88851285438716
+    -110.88851285438717
    ]
   },
   {
@@ -391,8 +415,8 @@
    "basis": "catalogue/estimate",
    "com": [
     477.39288019721806,
-    214.99999999999986,
-    -140.5328831771097
+    214.99999999999991,
+    -280.53288317711
    ]
   },
   {
@@ -426,9 +450,9 @@
    "mass_kg": 1.5,
    "basis": "catalogue/estimate",
    "com": [
-    471.33324597177494,
-    -45.85012602100343,
-    8.576692406081733
+    471.33324597177557,
+    -45.850126021003526,
+    -131.42330759391817
    ]
   },
   {
@@ -439,20 +463,8 @@
    "basis": "catalogue/estimate",
    "com": [
     104.68210137791074,
-    341.8879611628042,
-    -128.54246418532725
-   ]
-  },
-  {
-   "part": "Z actuator body (KR-class U-rail, 2 mm lead, 100 mm stroke class)",
-   "module": "process",
-   "material": "bearing / alloy steel",
-   "mass_kg": 1.4,
-   "basis": "catalogue/estimate",
-   "com": [
-    1.515542541551801e-16,
-    80.0,
-    -151.5
+    341.88796116280383,
+    -268.5424641853271
    ]
   },
   {
@@ -464,7 +476,7 @@
    "com": [
     -444.99999999999994,
     -316.00000000000006,
-    77.99999999999999
+    -61.99999999999999
    ]
   },
   {
@@ -488,7 +500,7 @@
    "com": [
     -154.99999999999994,
     34.75,
-    269.0515633174243
+    269.05156331742427
    ]
   },
   {
@@ -500,31 +512,19 @@
    "com": [
     499.99999999999994,
     119.99999999999999,
-    -119.37093275488067
+    -259.37093275488064
    ]
   },
   {
    "part": "Z bracket + fold-back belt housing (2:1)",
    "module": "process",
    "material": "6061-T6 aluminium",
-   "mass_kg": 1.132,
+   "mass_kg": 1.022,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    8.885399498527035e-16,
-    110.81315993244988,
-    -65.70968110347732
-   ]
-  },
-  {
-   "part": "Chamber legs (6061, 30 x 30; the right-hand one 28 x 30, at the side)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 1.123,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    -7.704233052536125,
-    8.779714259509419,
-    -89.07142508104099
+    6.45939345576603e-16,
+    112.56216255345564,
+    -63.45302201211632
    ]
   },
   {
@@ -535,7 +535,7 @@
    "basis": "catalogue/estimate",
    "com": [
     52.00000000000001,
-    120.00000000000006,
+    120.00000000000004,
     266.1877200153665
    ]
   },
@@ -546,9 +546,33 @@
    "mass_kg": 0.8,
    "basis": "catalogue/estimate",
    "com": [
-    -2.6323315438691182e-15,
-    -2.426917814264544e-15,
-    206.36197871515742
+    -5.534645810186351e-15,
+    -2.4217013040542923e-15,
+    204.9519787151574
+   ]
+  },
+  {
+   "part": "Recoater sensor posts (2 x 20 mm T-slot, McMaster 47065T101 class, on the process base plate)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.755,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    2.0875525601628066e-14,
+    140.99999999999997,
+    -124.7153235690352
+   ]
+  },
+  {
+   "part": "Sliding guard door (aluminium)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.717,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -69.99999999999994,
+    -270.5000000000002,
+    33.05500000000002
    ]
   },
   {
@@ -558,21 +582,21 @@
    "mass_kg": 0.666,
    "basis": "bearing / alloy steel x volume",
    "com": [
-    190.00000000000017,
-    -276.0,
-    103.05500000000035
+    190.00000000000034,
+    -276.0000000000004,
+    33.055000000000966
    ]
   },
   {
-   "part": "Sliding guard door (aluminium)",
+   "part": "OD 7+ viewing window (1070 nm, polycarbonate)",
    "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.626,
-   "basis": "6061-T6 aluminium x volume",
+   "material": "laser-safety polycarbonate",
+   "mass_kg": 0.647,
+   "basis": "laser-safety polycarbonate x volume",
    "com": [
-    -70.00000000000004,
+    -70.0,
     -270.49999999999994,
-    103.05499999999992
+    33.05499999999999
    ]
   },
   {
@@ -582,9 +606,9 @@
    "mass_kg": 0.6,
    "basis": "catalogue/estimate",
    "com": [
-    -6.1385078702760625,
+    -6.138507870276062,
     130.06594305093046,
-    -143.881928455475
+    -139.381928455475
    ]
   },
   {
@@ -606,9 +630,9 @@
    "mass_kg": 0.6,
    "basis": "catalogue/estimate",
    "com": [
-    -511.59066715208405,
-    205.57262927611316,
-    32.97055540098969
+    -505.3557966771178,
+    191.0689545684104,
+    -60.95031879643271
    ]
   },
   {
@@ -618,9 +642,9 @@
    "mass_kg": 0.6,
    "basis": "catalogue/estimate",
    "com": [
-    -1166.4000000000008,
+    -1166.4000000000005,
     -135.0,
-    16.199999999999985
+    -123.80000000000001
    ]
   },
   {
@@ -680,7 +704,7 @@
    "com": [
     -249.51042855931013,
     94.75000000000001,
-    262.2538878176595
+    262.25388781765946
    ]
   },
   {
@@ -690,21 +714,9 @@
    "mass_kg": 0.5,
    "basis": "catalogue/estimate",
    "com": [
-    1015.3555325170951,
-    94.49889346602167,
-    -88.4230052280652
-   ]
-  },
-  {
-   "part": "OD 7+ viewing window (1070 nm, polycarbonate)",
-   "module": "process",
-   "material": "laser-safety polycarbonate",
-   "mass_kg": 0.493,
-   "basis": "laser-safety polycarbonate x volume",
-   "com": [
-    -70.00000000000001,
-    -270.5,
-    103.05500000000002
+    1015.3555325170946,
+    94.49889346602168,
+    -228.42300522806485
    ]
   },
   {
@@ -729,18 +741,6 @@
     -89.89872017142703,
     -0.1818805961788616,
     156.22875892897952
-   ]
-  },
-  {
-   "part": "Recoater sensor posts (2 x 20 mm T-slot, McMaster 47065T101 class, on the process base plate)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.452,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    -1.654720857896808e-14,
-    141.0,
-    -54.72174318994608
    ]
   },
   {
@@ -774,9 +774,9 @@
    "mass_kg": 0.404,
    "basis": "316L stainless x volume",
    "com": [
-    719.0608249818744,
-    299.866914263786,
-    -103.62844651703892
+    719.0608249818735,
+    299.8669142637863,
+    -243.62844651703904
    ]
   },
   {
@@ -789,6 +789,18 @@
     190.5,
     -288.0,
     291.11
+   ]
+  },
+  {
+   "part": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.351,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    1.9606618027023046,
+    10.399489128288605,
+    -96.0
    ]
   },
   {
@@ -810,33 +822,9 @@
    "mass_kg": 0.35,
    "basis": "catalogue/estimate",
    "com": [
-    -236.91241063760435,
-    -25.25,
+    -236.91241063760432,
+    -25.249999999999996,
     270.40321982079854
-   ]
-  },
-  {
-   "part": "Window flange (6061, two FKM O-ring grooves)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.348,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    -2.595568316783508e-15,
-    -3.4572661560077976e-15,
-    146.6255863248678
-   ]
-  },
-  {
-   "part": "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.337,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    -0.5520240354175739,
-    7.242704030919246,
-    -84.0
    ]
   },
   {
@@ -848,7 +836,7 @@
    "com": [
     -1084.2,
     -147.60000000000005,
-    -204.50000000000003
+    -344.50000000000006
    ]
   },
   {
@@ -861,6 +849,18 @@
     -90.00041085492636,
     156.40099399100652,
     163.88810023372886
+   ]
+  },
+  {
+   "part": "Port insert (6061: plug flush with the floor and a 6 mm flange in the rebate; the \u00d896 H7 spigot bore of S25, M50, M50C and L75; out for B3)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.309,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    1.157849918588598e-14,
+    5.741197599700176e-15,
+    -11.573579525231441
    ]
   },
   {
@@ -884,7 +884,7 @@
    "com": [
     -1085.0000000000002,
     -314.83630022636186,
-    78.00000000000003
+    -62.00000000000001
    ]
   },
   {
@@ -897,6 +897,18 @@
     5.499999999999972,
     72.0,
     40.0
+   ]
+  },
+  {
+   "part": "Argon line (1/4 in. 316L)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.26,
+   "basis": "316L stainless x volume",
+   "com": [
+    355.59678762179556,
+    161.55557020845652,
+    63.28062503089651
    ]
   },
   {
@@ -954,9 +966,9 @@
    "mass_kg": 0.241,
    "basis": "bearing / alloy steel x volume",
    "com": [
-    -55.00000000000035,
-    -25.000000000000057,
-    -198.81619469266994
+    -55.00000000000033,
+    -25.00000000000004,
+    -338.81619469266957
    ]
   },
   {
@@ -966,9 +978,9 @@
    "mass_kg": 0.241,
    "basis": "bearing / alloy steel x volume",
    "com": [
-    694.9999999999998,
-    24.999999999999932,
-    -198.81619469266988
+    694.9999999999999,
+    24.99999999999993,
+    -338.8161946926695
    ]
   },
   {
@@ -992,7 +1004,7 @@
    "com": [
     23.18384691118023,
     -7.689973791177717,
-    238.61000000000004
+    238.60999999999999
    ]
   },
   {
@@ -1014,21 +1026,21 @@
    "mass_kg": 0.234,
    "basis": "316L stainless x volume",
    "com": [
-    0.002611788056717461,
-    -7.2442121458714785,
-    -131.40331694320247
+    0.0026117880567184163,
+    -7.244212145871546,
+    -201.40331694320275
    ]
   },
   {
-   "part": "Argon line (1/4 in. 316L)",
+   "part": "Window flange (6061, \u00d8107 with six screw lugs, \u00d885 bore, two FKM O-ring grooves)",
    "module": "process",
-   "material": "316L stainless",
-   "mass_kg": 0.223,
-   "basis": "316L stainless x volume",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.218,
+   "basis": "6061-T6 aluminium x volume",
    "com": [
-    334.3731428908946,
-    152.05467087885538,
-    97.93440266991266
+    2.7649444599830018,
+    -0.7485255287098662,
+    145.365808986208
    ]
   },
   {
@@ -1041,6 +1053,18 @@
     -90.0,
     -6.535495691210766e-15,
     78.5
+   ]
+  },
+  {
+   "part": "Z carriage (the KR26's long block, ~65 mm)",
+   "module": "process",
+   "material": "bearing / alloy steel",
+   "mass_kg": 0.214,
+   "basis": "bearing / alloy steel x volume",
+   "com": [
+    -1.120471237160158e-16,
+    61.0,
+    -190.5
    ]
   },
   {
@@ -1080,6 +1104,30 @@
    ]
   },
   {
+   "part": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.196,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -4.499999999999994,
+    12.250000000000004,
+    -55.5
+   ]
+  },
+  {
+   "part": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.189,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    2.5197515292115032e-15,
+    -83.63575247213933,
+    127.59107286911245
+   ]
+  },
+  {
    "part": "Draw-latch brackets on the door's ears (2 x 6061, 6 mm plate on a foot bolted to each ear's front face)",
    "module": "process",
    "material": "6061-T6 aluminium",
@@ -1089,6 +1137,18 @@
     5.312129674968506e-14,
     -164.1909650924025,
     66.03901437371663
+   ]
+  },
+  {
+   "part": "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.186,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -7.376318267229804,
+    33.52722668907473,
+    -99.88039461961412
    ]
   },
   {
@@ -1104,18 +1164,6 @@
    ]
   },
   {
-   "part": "Cover-slide drawer (6061, robot pull tab, half-dovetail seal groove)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.178,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    -1.121836944636035e-16,
-    -69.2212965255213,
-    127.70638572237053
-   ]
-  },
-  {
    "part": "Door balance shaft, right (303 SS: \u00d823 arbor in the spring, \u00d812 through the housing, M12 x 1 end) and left arbor (6061 sleeve on the door drive's shaft)",
    "module": "process",
    "material": "304 stainless",
@@ -1125,18 +1173,6 @@
     23.16696634328146,
     -132.00000000000003,
     -12.000000000000002
-   ]
-  },
-  {
-   "part": "Zero-point arms M50 (2 x 6061: 12 x 16 hanger under a flange ear at 50 / 135 deg, 8 mm plate under the clamping module)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.173,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    -7.76233477892151,
-    32.6565374697732,
-    -92.4617667527421
    ]
   },
   {
@@ -1176,18 +1212,6 @@
    ]
   },
   {
-   "part": "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.163,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    -4.499999999999997,
-    1.7499999999999991,
-    -49.499999999999986
-   ]
-  },
-  {
    "part": "Zero-point release valve (3/2 NC, 24 V DC, on a single-station sub-base; envelope)",
    "module": "process",
    "material": "mixed (vendor unit; mass from datasheet or estimate)",
@@ -1219,8 +1243,8 @@
    "basis": "catalogue/estimate",
    "com": [
     -155.0000000000347,
-    -25.250000000001023,
-    266.5925121331989
+    -25.250000000001044,
+    266.592512133199
    ]
   },
   {
@@ -1230,9 +1254,9 @@
    "mass_kg": 0.15,
    "basis": "catalogue/estimate",
    "com": [
-    -155.00000000003465,
-    94.74999999999896,
-    266.5925121331989
+    -155.00000000003467,
+    94.74999999999893,
+    266.592512133199
    ]
   },
   {
@@ -1268,7 +1292,7 @@
    "com": [
     -5.462133621383628e-16,
     18.154204300797847,
-    -147.1697359265879
+    -217.16973592658795
    ]
   },
   {
@@ -1280,19 +1304,7 @@
    "com": [
     -1.637194697501961e-14,
     -1.9452824167294693e-15,
-    204.61000000000004
-   ]
-  },
-  {
-   "part": "Z carriage",
-   "module": "process",
-   "material": "bearing / alloy steel",
-   "mass_kg": 0.132,
-   "basis": "bearing / alloy steel x volume",
-   "com": [
-    6.272760089132134e-17,
-    60.99999999999999,
-    -133.0
+    204.60999999999993
    ]
   },
   {
@@ -1305,18 +1317,6 @@
     -187.22500000000002,
     -18.97,
     126.88745684435222
-   ]
-  },
-  {
-   "part": "Z mounting flange (bolted under the floor)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.115,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    1.5000000000000007,
-    83.97463161222296,
-    -24.93617232293773
    ]
   },
   {
@@ -1335,12 +1335,24 @@
    "part": "O2 sample line (1/8 in. 316L)",
    "module": "process",
    "material": "316L stainless",
-   "mass_kg": 0.101,
+   "mass_kg": 0.105,
    "basis": "316L stainless x volume",
    "com": [
-    525.7156804202749,
-    -161.90405587384154,
-    71.01579124038649
+    522.9946813488477,
+    -167.2609998746385,
+    70.73064296014235
+   ]
+  },
+  {
+   "part": "Z mounting flange (bolted under the floor)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.101,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    1.499999999999999,
+    86.76442036096574,
+    -24.927435818867487
    ]
   },
   {
@@ -1352,7 +1364,7 @@
    "com": [
     -444.99999999999994,
     -342.1421473916643,
-    187.99999999999994
+    47.99999999999999
    ]
   },
   {
@@ -1363,8 +1375,8 @@
    "basis": "catalogue/estimate",
    "com": [
     -445.0,
-    -335.7530308333889,
-    133.0
+    -335.75303083338883,
+    -6.999999999999998
    ]
   },
   {
@@ -1376,7 +1388,7 @@
    "com": [
     -444.99999999999994,
     -337.0,
-    83.0
+    -56.99999999999999
    ]
   },
   {
@@ -1388,31 +1400,31 @@
    "com": [
     -444.99999999999994,
     -337.0,
-    37.99999999999999
+    -102.00000000000001
    ]
   },
   {
-   "part": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
+   "part": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 4.24 mm nominal stack: 0-6 mm: lens 4.24 mm up to 1.76 mm down)",
    "module": "process",
-   "material": "316L stainless",
-   "mass_kg": 0.092,
-   "basis": "catalogue/estimate",
+   "material": "304 stainless",
+   "mass_kg": 0.099,
+   "basis": "304 stainless x volume",
    "com": [
-    -3.5162209516059727e-10,
-    -11.866666666134497,
-    128.43119768741744
+    4.117208598649105e-14,
+    6.405701946674581e-15,
+    195.98999999999998
    ]
   },
   {
-   "part": "Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry)",
+   "part": "\u00d8100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606)",
    "module": "process",
-   "material": "6061-T6 aluminium",
+   "material": "UV fused silica",
    "mass_kg": 0.086,
-   "basis": "6061-T6 aluminium x volume",
+   "basis": "UV fused silica x volume",
    "com": [
-    -7.525226815431166e-16,
-    -2.5162499008439954e-15,
-    160.43824946663733
+    2.223368870446859e-15,
+    5.131742402120395e-16,
+    153.5
    ]
   },
   {
@@ -1437,6 +1449,42 @@
     88.10391226210773,
     -88.64139878346619,
     -88.0
+   ]
+  },
+  {
+   "part": "Hollow piston rod M50 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.083,
+   "basis": "316L stainless x volume",
+   "com": [
+    -7.04210194973163e-16,
+    -5.33906907802989e-16,
+    -114.50000000000003
+   ]
+  },
+  {
+   "part": "Window retaining ring (\u00d880 opening; spigot bottoms metal-to-metal: squeeze set by geometry)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.082,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    1.876552155361807,
+    -0.5410221276405472,
+    160.11819733044908
+   ]
+  },
+  {
+   "part": "Lid screws, M5 x 25 316 socket head (16 x McMaster 92290A252)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.082,
+   "basis": "catalogue/estimate",
+   "com": [
+    -3.8849062919870025e-10,
+    5.238973804755657e-10,
+    128.43119768741764
    ]
   },
   {
@@ -1482,9 +1530,9 @@
    "mass_kg": 0.079,
    "basis": "catalogue/estimate",
    "com": [
-    -52.50000000002598,
-    -5.000000000000067,
-    224.35868457903405
+    -52.50000000002604,
+    -5.000000000000069,
+    224.35868457903393
    ]
   },
   {
@@ -1508,7 +1556,7 @@
    "com": [
     -1.0000000000000422,
     6.99999999999999,
-    -102.9214659685864
+    -114.92146596858639
    ]
   },
   {
@@ -1560,18 +1608,6 @@
    ]
   },
   {
-   "part": "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 2.83 mm nominal stack: 0-6 mm: lens 2.83 mm up to 3.17 mm down)",
-   "module": "process",
-   "material": "304 stainless",
-   "mass_kg": 0.066,
-   "basis": "304 stainless x volume",
-   "com": [
-    1.2337077355669398e-14,
-    5.869022060215886e-15,
-    196.69499999999994
-   ]
-  },
-  {
    "part": "Door hinge leaves + knuckles (304 SS, round pin holes: the hinge holds the door's bottom edge on its land)",
    "module": "process",
    "material": "304 stainless",
@@ -1584,15 +1620,15 @@
    ]
   },
   {
-   "part": "Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
+   "part": "Field-stop aperture, M50 insert (\u00d841, passive beam limit; swapped with the module)",
    "module": "process",
    "material": "6061-T6 aluminium",
    "mass_kg": 0.064,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    101.49999999999997,
-    2.6927387936825617,
-    -42.678071131016345
+    3.073750119510553e-16,
+    -1.107274644324247e-15,
+    133.5
    ]
   },
   {
@@ -1602,9 +1638,9 @@
    "mass_kg": 0.061,
    "basis": "catalogue/estimate",
    "com": [
-    4.50000000027212,
-    0.7499999992306632,
-    -168.0006646029223
+    4.500000000272113,
+    0.7499999992306716,
+    -308.00066460292254
    ]
   },
   {
@@ -1614,9 +1650,9 @@
    "mass_kg": 0.061,
    "basis": "catalogue/estimate",
    "com": [
-    -52.499999999034614,
-    -5.000000002028584,
-    -168.0006646029223
+    -52.49999999903455,
+    -5.000000002028624,
+    -308.0006646029225
    ]
   },
   {
@@ -1626,9 +1662,9 @@
    "mass_kg": 0.06,
    "basis": "catalogue/estimate",
    "com": [
-    -0.007778213386427549,
-    -19.799522206124735,
-    -130.94821018921013
+    -0.0077782133864323574,
+    -19.79952220612475,
+    -200.94821018921007
    ]
   },
   {
@@ -1704,6 +1740,18 @@
    ]
   },
   {
+   "part": "Overflow bin cam brackets (4 x 6061: a 7 mm (left) or 9 mm (right) leg under the floor, a foot with a C-shaped \u00d85 bore under each shaft; shimmed at assembly)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.056,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    106.04561079488454,
+    2.6042194966930508,
+    -42.99853037184831
+   ]
+  },
+  {
    "part": "Dovetail rails for the reservoirs (lips pull the plate onto the dock O-ring)",
    "module": "process",
    "material": "316L stainless",
@@ -1772,7 +1820,7 @@
    "com": [
     782.0,
     95.0,
-    139.56573733855294
+    -0.4342626614470664
    ]
   },
   {
@@ -1784,7 +1832,7 @@
    "com": [
     470.0,
     -172.4,
-    93.36573733855295
+    -46.634262661447046
    ]
   },
   {
@@ -1796,7 +1844,7 @@
    "com": [
     539.5657373385529,
     -40.0,
-    -100.0
+    -240.0
    ]
   },
   {
@@ -1808,7 +1856,7 @@
    "com": [
     585.4342626614471,
     -150.0,
-    -100.0
+    -240.0
    ]
   },
   {
@@ -1820,7 +1868,7 @@
    "com": [
     700.0,
     -150.0,
-    84.56573733855294
+    -55.434262661447065
    ]
   },
   {
@@ -1926,8 +1974,8 @@
    "mass_kg": 0.045,
    "basis": "catalogue/estimate",
    "com": [
-    101.49999999998813,
-    6.500000000000024,
+    102.24999999998813,
+    6.500000000000021,
     -38.80458549552495
    ]
   },
@@ -1944,18 +1992,6 @@
    ]
   },
   {
-   "part": "Hollow piston rod M50 (5/8 in. x 0.065 in. seamless 316, polished Ra <= 0.2 um where it runs in the rod glands; inert inside; leads run down it)",
-   "module": "process",
-   "material": "316L stainless",
-   "mass_kg": 0.043,
-   "basis": "316L stainless x volume",
-   "com": [
-    1.531657174066629e-15,
-    -9.701098023487461e-16,
-    -79.50000000000003
-   ]
-  },
-  {
    "part": "Recoater floating bearing housing (blind cap, FKM face O-ring)",
    "module": "process",
    "material": "6061-T6 aluminium",
@@ -1965,18 +2001,6 @@
     163.17247890942278,
     71.99999999999999,
     40.00000000000001
-   ]
-  },
-  {
-   "part": "\u00d82 in. fused-silica window, 9.53 mm, AR 1064 (Edmund 38-990)",
-   "module": "process",
-   "material": "UV fused silica",
-   "mass_kg": 0.043,
-   "basis": "UV fused silica x volume",
-   "com": [
-    2.82514808634732e-15,
-    7.565315933360214e-16,
-    151.235
    ]
   },
   {
@@ -2025,6 +2049,18 @@
     -178.7713629523485,
     -30.256229066079616,
     89.23517061754357
+   ]
+  },
+  {
+   "part": "Cover slide (\u00d8100 x 2 mm fused silica, NIR II coat, Edmund #29-621; consumable)",
+   "module": "process",
+   "material": "UV fused silica",
+   "mass_kg": 0.035,
+   "basis": "UV fused silica x volume",
+   "com": [
+    1.1580046200244058e-15,
+    9.923642612086515e-16,
+    128.00000000000003
    ]
   },
   {
@@ -2118,9 +2154,9 @@
    "mass_kg": 0.03,
    "basis": "catalogue/estimate",
    "com": [
-    -25.227987585283223,
-    127.07459004382687,
-    -126.57184111209823
+    -26.449248303439308,
+    127.51114032577514,
+    -128.5790229564502
    ]
   },
   {
@@ -2204,18 +2240,18 @@
    "com": [
     -2.117494162330342e-15,
     3.7304508069083273e-16,
-    -144.5
+    -214.50000000000003
    ]
   },
   {
-   "part": "LP blanking cap (6061 1/4 in. plate: the adapter boss's \u00d840.8 outline with four lugs for 4 x M4, flat on the lid's face O-ring until the steep camera is bought)",
+   "part": "LP blanking cap (6061 1/4 in. plate: the adapter boss's \u00d841.1 outline with four lugs for 4 x M4, flat on the lid's face O-ring until the steep camera is bought)",
    "module": "process",
    "material": "6061-T6 aluminium",
    "mass_kg": 0.027,
    "basis": "6061-T6 aluminium x volume",
    "com": [
-    -40.0,
-    59.99999999999998,
+    -42.20000000000002,
+    63.3,
     139.17499999999998
    ]
   },
@@ -2241,6 +2277,30 @@
     -24.000000000000004,
     126.99999999999999,
     87.94998128668671
+   ]
+  },
+  {
+   "part": "Gas knife (cover-slide purge, 316L)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.025,
+   "basis": "316L stainless x volume",
+   "com": [
+    -5.01142337504411e-16,
+    -49.0,
+    109.0
+   ]
+  },
+  {
+   "part": "Zero-point valve bracket (6061 angle, 5 mm, on the back-left leg's inner face)",
+   "module": "process",
+   "material": "6061-T6 aluminium",
+   "mass_kg": 0.024,
+   "basis": "6061-T6 aluminium x volume",
+   "com": [
+    -113.37804878048783,
+    82.0,
+    -150.46341463414635
    ]
   },
   {
@@ -2324,11 +2384,11 @@
    "com": [
     -0.9999999999999789,
     56.99999999999999,
-    -99.00000000000001
+    -111.00000000000003
    ]
   },
   {
-   "part": "Module-present sensor (inductive M12, under the floor, sees the module flange)",
+   "part": "Module-present sensor (inductive M12, on a bracket under the port insert, sees the module flange)",
    "module": "process",
    "material": "mixed (vendor unit; mass from datasheet or estimate)",
    "mass_kg": 0.02,
@@ -2340,13 +2400,25 @@
    ]
   },
   {
+   "part": "Module-present sensor, B3 (inductive M12, under the floor, sees B3's body; reads nothing with a round module in)",
+   "module": "process",
+   "material": "mixed (vendor unit; mass from datasheet or estimate)",
+   "mass_kg": 0.02,
+   "basis": "catalogue/estimate",
+   "com": [
+    -83.7,
+    -2.6080408340827913e-16,
+    -29.999999999999996
+   ]
+  },
+  {
    "part": "Drawer latches: 2 x quarter-turn latch studs (envelope)",
    "module": "process",
    "material": "304 stainless",
    "mass_kg": 0.02,
    "basis": "catalogue/estimate",
    "com": [
-    -8.875217890698e-15,
+    -1.141099443089743e-14,
     -115.13321167883213,
     128.0
    ]
@@ -2358,7 +2430,7 @@
    "mass_kg": 0.02,
    "basis": "catalogue/estimate",
    "com": [
-    81.0,
+    99.0,
     -118.00000000000001,
     128.0
    ]
@@ -2418,9 +2490,9 @@
    "mass_kg": 0.02,
    "basis": "catalogue/estimate",
    "com": [
-    1213.7930513595165,
-    370.0,
-    -96.99999999999999
+    1213.7930513595168,
+    370.00000000000006,
+    -237.0
    ]
   },
   {
@@ -2442,21 +2514,9 @@
    "mass_kg": 0.018,
    "basis": "bearing / alloy steel x volume",
    "com": [
-    1.9677133870785894e-17,
-    -4.795658578868751e-16,
-    -138.45768267104262
-   ]
-  },
-  {
-   "part": "Gas knife (cover-slide purge, 316L)",
-   "module": "process",
-   "material": "316L stainless",
-   "mass_kg": 0.018,
-   "basis": "316L stainless x volume",
-   "com": [
-    4.2866944561915767e-16,
-    -39.0,
-    109.0
+    5.845273191997257e-16,
+    -3.6531258088015947e-16,
+    -208.4576826710426
    ]
   },
   {
@@ -2544,18 +2604,6 @@
    ]
   },
   {
-   "part": "Field-stop aperture, M50 insert (\u00d841, passive beam limit; swapped with the module)",
-   "module": "process",
-   "material": "6061-T6 aluminium",
-   "mass_kg": 0.015,
-   "basis": "6061-T6 aluminium x volume",
-   "com": [
-    7.113050491550403e-15,
-    1.4869261528913687e-15,
-    133.5
-   ]
-  },
-  {
    "part": "Door friction pack: steel washer, 2 disc springs (\u00d825 x \u00d812.2) and an M12 x 1 lock nut on the right shaft, set to 1.1 N m at assembly",
    "module": "process",
    "material": "bearing / alloy steel",
@@ -2580,27 +2628,15 @@
    ]
   },
   {
-   "part": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
-   "module": "process",
-   "material": "304 stainless",
-   "mass_kg": 0.014,
-   "basis": "catalogue/estimate",
-   "com": [
-    5.983030677693196e-14,
-    -11.866666666666708,
-    116.24999999999991
-   ]
-  },
-  {
    "part": "Window-flange screws, M4 x 16 316 (6 x McMaster 92290A154)",
    "module": "process",
    "material": "316L stainless",
    "mass_kg": 0.014,
    "basis": "catalogue/estimate",
    "com": [
-    -4.9780286623389397e-11,
-    2.553026583287549e-10,
-    144.0080215115297
+    8.170962402569307,
+    -3.1170924458448894,
+    144.00802151152968
    ]
   },
   {
@@ -2610,9 +2646,9 @@
    "mass_kg": 0.014,
    "basis": "catalogue/estimate",
    "com": [
-    1.4999999999282732,
-    84.4999999999762,
-    -22.752443914380077
+    1.4999999999247842,
+    86.49999999998043,
+    -22.75244391438008
    ]
   },
   {
@@ -2673,6 +2709,18 @@
     65.5,
     94.65,
     60.0
+   ]
+  },
+  {
+   "part": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (16 x McMaster 91732A261)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.012,
+   "basis": "catalogue/estimate",
+   "com": [
+    -1.0096364268607265e-14,
+    5.6792049010915866e-14,
+    116.24999999999991
    ]
   },
   {
@@ -2766,9 +2814,9 @@
    "mass_kg": 0.01,
    "basis": "catalogue/estimate",
    "com": [
-    -1.5011171000316372e-14,
-    -105.0,
-    127.99999999999999
+    8.577812000180792e-15,
+    -104.99999999999999,
+    128.0
    ]
   },
   {
@@ -2802,9 +2850,9 @@
    "mass_kg": 0.01,
    "basis": "catalogue/estimate",
    "com": [
-    -3.355504895137533e-10,
-    141.00000000000014,
-    -167.43119768741727
+    -3.356190753117829e-10,
+    141.00000000000017,
+    -307.43119768741695
    ]
   },
   {
@@ -2832,18 +2880,6 @@
    ]
   },
   {
-   "part": "Cover slide (\u00d850 x 2 mm fused silica, 1064 nm V-coat, Edmund 36-299; consumable)",
-   "module": "process",
-   "material": "UV fused silica",
-   "mass_kg": 0.009,
-   "basis": "UV fused silica x volume",
-   "com": [
-    5.790023100122029e-16,
-    4.9618213060432575e-16,
-    128.00000000000003
-   ]
-  },
-  {
    "part": "Floor-plate dowels, \u00d86 x 20 316 (pressed into the plate, slip fit in the frame), front-left and back-right corners (2 x McMaster 93600A686)",
    "module": "process",
    "material": "316L stainless",
@@ -2856,15 +2892,15 @@
    ]
   },
   {
-   "part": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed into the floor (2 x McMaster 93600A686)",
+   "part": "Locating dowel (round, +y) and diamond pin (-y: the same dowel with two flats ground to 2 mm lands across x), \u00d86 x 20 316, pressed 8 mm into the floor's rebate, through the plug flange (2 x McMaster 93600A686)",
    "module": "process",
    "material": "316L stainless",
    "mass_kg": 0.009,
    "basis": "catalogue/estimate",
    "com": [
-    -4.4685950836740985e-15,
-    15.156097113707,
-    -19.32044519985148
+    -4.048186770198288e-15,
+    10.290815661610338,
+    -15.157196846305997
    ]
   },
   {
@@ -2913,6 +2949,18 @@
     -0.009453426867236757,
     -0.04057362780855558,
     -28.000000000000007
+   ]
+  },
+  {
+   "part": "Port O-ring, port insert (FKM 75A, 3.53 mm cord, vulcanized splice, 452 mm; face seal on the floor rebate's ceiling)",
+   "module": "process",
+   "material": "FKM (Viton) 75A",
+   "mass_kg": 0.008,
+   "basis": "FKM (Viton) 75A x volume",
+   "com": [
+    -1.2805599276085879e-14,
+    1.568720648731751e-14,
+    -15.325000000000028
    ]
   },
   {
@@ -2970,9 +3018,9 @@
    "mass_kg": 0.007,
    "basis": "catalogue/estimate",
    "com": [
-    51.99999999946291,
-    120.00000000009265,
-    238.71103991515093
+    51.99999999946287,
+    120.00000000009264,
+    238.71103991515074
    ]
   },
   {
@@ -3018,9 +3066,9 @@
    "mass_kg": 0.006,
    "basis": "catalogue/estimate",
    "com": [
-    8.092367958678394e-11,
-    -2.209897682839219e-11,
-    160.99771784955615
+    8.588104546588832,
+    -1.6508640770909968,
+    160.99771784955593
    ]
   },
   {
@@ -3078,8 +3126,8 @@
    "mass_kg": 0.005,
    "basis": "catalogue/estimate",
    "com": [
-    -4.499999999999917,
-    1.750000000000018,
+    -4.499999999999961,
+    12.249999999999995,
     -15.499999999999996
    ]
   },
@@ -3117,6 +3165,18 @@
     94.37296618722903,
     -56.6237797123374,
     171.12964535284195
+   ]
+  },
+  {
+   "part": "Port screws, M4 x 10 316 flat head, through the insert's flange (4 x McMaster 93395A254)",
+   "module": "process",
+   "material": "316L stainless",
+   "mass_kg": 0.004,
+   "basis": "catalogue/estimate",
+   "com": [
+    -1.0846842601820766e-11,
+    -2.5328801821025965e-15,
+    -15.927654096745833
    ]
   },
   {
@@ -3180,18 +3240,6 @@
    ]
   },
   {
-   "part": "Helical inserts for the module screws, M6 x 12 18-8, in the floor (2 x McMaster 91732A782)",
-   "module": "process",
-   "material": "304 stainless",
-   "mass_kg": 0.003,
-   "basis": "catalogue/estimate",
-   "com": [
-    1.6757999134497723e-14,
-    4.2064325591499743e-17,
-    -14.000000000000004
-   ]
-  },
-  {
    "part": "Inlet-plenum helical inserts, M4 x 6 18-8, in the back wall (7 x McMaster 91732A656)",
    "module": "process",
    "material": "304 stainless",
@@ -3222,8 +3270,8 @@
    "mass_kg": 0.003,
    "basis": "catalogue/estimate",
    "com": [
-    101.49999999999993,
-    6.50000000000002,
+    102.24999999999987,
+    6.500000000000044,
     -17.000000000000004
    ]
   },
@@ -3246,9 +3294,9 @@
    "mass_kg": 0.003,
    "basis": "catalogue/estimate",
    "com": [
-    1.4999999999999927,
-    84.49999999999999,
-    -16.250000000000014
+    1.499999999999992,
+    86.49999999999999,
+    -16.25
    ]
   },
   {
@@ -3360,6 +3408,18 @@
    ]
   },
   {
+   "part": "Window-flange O-ring (FKM 75A 2-044, face seal on the lid)",
+   "module": "process",
+   "material": "FKM (Viton) 75A",
+   "mass_kg": 0.002,
+   "basis": "FKM (Viton) 75A x volume",
+   "com": [
+    -1.331088752717813e-13,
+    -1.8257498849393448e-14,
+    136.6599999999998
+   ]
+  },
+  {
    "part": "Door O-ring (FKM 75A 1.78 mm cord, vulcanized splice, in a half-dovetail groove)",
    "module": "process",
    "material": "FKM (Viton) 75A",
@@ -3402,9 +3462,9 @@
    "mass_kg": 0.002,
    "basis": "catalogue/estimate",
    "com": [
-    -8.601032470415846e-12,
-    3.470067757938952e-16,
-    -136.72521566848303
+    -8.600066351679885e-12,
+    1.6536482691827627e-15,
+    -206.725215668483
    ]
   },
   {
@@ -3426,9 +3486,9 @@
    "mass_kg": 0.002,
    "basis": "catalogue/estimate",
    "com": [
-    0.0,
-    1.4895195814092196e-15,
-    133.99999999999997
+    8.170962402425863,
+    -3.1170924463979155,
+    133.99999999999994
    ]
   },
   {
@@ -3612,15 +3672,15 @@
    ]
   },
   {
-   "part": "Window O-ring, lower (FKM 75A 2-031, under the window)",
+   "part": "Window O-ring, lower (FKM 75A 2-043, under the window)",
    "module": "process",
    "material": "FKM (Viton) 75A",
    "mass_kg": 0.001,
    "basis": "FKM (Viton) 75A x volume",
    "com": [
-    -3.507234384159986e-14,
-    2.57465048276415e-15,
-    145.80999999999995
+    -7.595465171352564e-14,
+    2.340166984110587e-15,
+    150.34000000000015
    ]
   },
   {
@@ -3630,33 +3690,21 @@
    "mass_kg": 0.001,
    "basis": "FKM (Viton) 75A x volume",
    "com": [
-    1.5728415891672722e-14,
-    -1.246999748177695e-15,
-    156.37499999999994
+    -1.7667995880907928e-14,
+    -2.7023474904700914e-14,
+    156.37500000000006
    ]
   },
   {
-   "part": "Window-flange O-ring (FKM 75A 2-036, face seal on the lid)",
+   "part": "Drawer O-ring (FKM 75A 2-040 in a half-dovetail groove, seals on the lid's front face)",
    "module": "process",
    "material": "FKM (Viton) 75A",
    "mass_kg": 0.001,
    "basis": "FKM (Viton) 75A x volume",
    "com": [
-    3.448412843125849e-15,
-    -5.529797856242463e-15,
-    136.66000000000022
-   ]
-  },
-  {
-   "part": "Drawer O-ring (FKM 75A 2-033 in a half-dovetail groove, seals on the lid's front face)",
-   "module": "process",
-   "material": "FKM (Viton) 75A",
-   "mass_kg": 0.001,
-   "basis": "FKM (Viton) 75A x volume",
-   "com": [
-    1.3733947570235885e-15,
-    -111.65999999999993,
-    127.99999999999993
+    4.815647999095481e-16,
+    -111.6600000000002,
+    128.00000000000014
    ]
   },
   {
@@ -3705,6 +3753,18 @@
     75.00000000000003,
     -44.99999999999998,
     136.6599999999999
+   ]
+  },
+  {
+   "part": "Port-screw helical inserts, M4 x 4 18-8, in the floor's rebate (4 x McMaster 91732A649)",
+   "module": "process",
+   "material": "304 stainless",
+   "mass_kg": 0.001,
+   "basis": "catalogue/estimate",
+   "com": [
+    -3.127991120959357e-14,
+    4.468558744227653e-15,
+    -12.0
    ]
   },
   {
@@ -3816,15 +3876,15 @@
    ]
   },
   {
-   "part": "LP adapter O-ring (FKM 75A 2-025, in the lid's face groove)",
+   "part": "LP adapter O-ring (FKM 75A 2-026, in the lid's face groove)",
    "module": "process",
    "material": "FKM (Viton) 75A",
    "mass_kg": 0.001,
    "basis": "FKM (Viton) 75A x volume",
    "com": [
-    -40.00000000000003,
-    60.000000000000014,
-    135.33999999999997
+    -42.2,
+    63.29999999999998,
+    135.34000000000015
    ]
   },
   {
