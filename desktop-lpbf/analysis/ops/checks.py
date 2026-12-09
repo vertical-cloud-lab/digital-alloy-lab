@@ -163,6 +163,11 @@ class Scene:
         h = hashlib.sha256()
         for f in sorted(pathlib.Path(cad).glob("*.py")):
             h.update(f.read_bytes())
+        # the monitoring ports' and the layer light's geometry comes from frame_features.py, outside cad/ (2026-12-09: a change
+        # there alone, the bracket's holes, would have reused the old meshes)
+        ff = pathlib.Path(cad).resolve().parent / "analysis" / "monitoring" / "fab" / "frame_features.py"
+        if ff.exists():
+            h.update(ff.read_bytes())
         h.update(f"{module}-{reservoir}-{CHORD}-nocal".encode())
         h.update("\n".join(o["name"] for o in objs).encode())
         CACHE.mkdir(parents=True, exist_ok=True)

@@ -254,11 +254,11 @@ box or rated for the dust):
 |---|---|---|
 | F1 | Antechamber, robot-operated and heated | powered outer and inner doors, a slide tray with nests (pot, bin, reservoir, pan, sample vial), its own evacuate-and-refill cycle (three times, below 1 mbar, refilled with argon), and heaters for drying (check 3) |
 | F2 | Tipping cradle | takes the pot from the slide in a V-clamp on its tube, turns it 135° over F3, and back; a load cell under it weighs the pot |
-| F3 | Grate and hopper | a 10 mm grate catches the puck and the liner; the hopper below feeds F4 |
+| F3 | Grate and transfer cup | a 10 mm grate catches the puck and the liner; the powder falls through into a transfer cup on a stand below it, which the arm pours into F4's hopper. (The first layout had the hopper under the grate, which stacked the pot, the grate and the doser in one column and put the pot's top out of the UR3e's reach: `analysis/robot/station_reach.py`, 2026-12-09) |
 | F4 | Feeder: the lab's powder doser | its auger meters 1–5 g/min onto F5, PR 175's "doser as the feeder"; a servo flap sends its outlet either to F5 or to a reservoir's funnel on F6. One auger cartridge per alloy |
 | F5 | Fed screen | a 3 in No. 60 scalp over a 63 µm (No. 230) screen, low-frequency vibration to move the powder and ultrasonic deblinding at 35–36 kHz on the mesh (PR 175); what passes falls into the lot jar on F6. One screen set per alloy family |
 | F6 | Balance | 0.01 g, at least 3 kg capacity, one nest that takes the lot jar or a reservoir |
-| F7 | Reservoir nest and NFC writer | the dock's dovetail, bonded, on F6; the writer under it |
+| F7 | Reservoir nests and NFC writer | two docks' dovetails, bonded: one on F6 under the doser's outlet, where the reservoir is filled and weighed, and one at the front left with the writer under it, where its lid comes off and goes back on |
 | F8 | Racks | the pot's cap and clamp, the funnels, the lot jars (316 cans with a lid the gripper twists), the oversize, fines and scrap jars, the drying pan, a natural-fiber brush, an electric screwdriver for the M3 lid screws, sample vials |
 | F9 | The box's own analyzers and purifier | O₂ and H₂O below 1 ppm; the station waits on them |
 | F10 | 20 µm sonic sifter, only if a lot fails the fines limit | [`powder-spec.md`](powder-spec.md) §4; not bought until then |
@@ -271,13 +271,13 @@ box or rated for the dust):
 | 2 | Pot to the station; outer door opens; pot into the tray's nest; door shuts; three evacuate-and-refill cycles | UR12e, F1 | as 1 | the capped pot | argon inside; the antechamber goes from air to argon | time in |
 | 3 | Inner door opens; the slide brings the pot to the cradle, which clamps and weighs it | F1, F2 | the cradle's V-clamp on the tube | the capped pot | box argon | gross mass |
 | 4 | Wing nut off (about two turns of the wrist), clamp opened and racked, cap lifted and racked | UR3e | fingertips on the wing nut's wings, then on the clamp's half, then on the cap's rim | the open pot | box argon | – |
-| 5 | Cradle tips the pot over the grate; the powder falls into the hopper, the puck and liner onto the grate | F2, F3 | – | the hopper | box argon | – |
+| 5 | Cradle tips the pot over the grate; the powder falls into the transfer cup, the puck and liner onto the grate | F2, F3 | – | the transfer cup | box argon | – |
 | 6 | Liner and puck picked off the grate, tapped on a bonded anvil over it, put back in the pot; pot righted, capped, clamped and sent out | UR3e, F2, F1, then UR12e | across the liner's and the puck's outside diameters | – | – | pot net = gross − tare |
-| 7 | The doser meters the hopper onto the screen; what passes falls into the alloy's lot jar on the balance | F4, F5, F6 | – | the lot jar | box argon | mass passed |
+| 7 | The cup poured into the doser's hopper; the doser meters it onto the screen; what passes falls into the alloy's lot jar on the balance | UR3e, F4, F5, F6 | across the cup's outside diameter, from the side | the lot jar | box argon | mass passed |
 | 8 | Each screen's retained powder tipped into the oversize jar (back to the atomizer's charge) | UR3e | a tab on each screen ring | the oversize jar | box argon | oversize mass |
 | 9 | Steps 1–8 again for each run the lot needs; then the lot jar closed and turned end over end in the cradle to blend it, once | UR3e, F2 | the jar's lid knob, the jar in the cradle | the lot jar | box argon | heats in the lot, blend time |
 | 10 | About 3 g scooped into a sample vial, which leaves through the antechamber for the outside lab; the lot is on hold until the PSD (< 20 µm cap included) and oxygen pass | UR3e, F1 | the vial's cap | the lot jar (on hold) | box argon | sample id, then the results |
-| 11 | An empty reservoir in through the antechamber onto the nest; lid screws out, lid racked, the alloy's funnel in; the lot jar tipped into the doser's hopper; the doser fills the reservoir by mass to 80 % (41 / 104 / 251 g of AlSi10Mg for S / M / L); funnel out, lid on, screws in | UR12e, F1, UR3e, F4, F6 | the reservoir's handle (the one the printer's robot uses); the screwdriver's grip block | the reservoir | box argon | reservoir id, tare, net |
+| 11 | An empty reservoir in through the antechamber onto F7's front nest; lid screws out, lid racked; the reservoir onto F6's nest under the doser's outlet; the lot jar tipped into the doser's hopper; the doser fills the reservoir by mass to 80 % (41 / 104 / 251 g of AlSi10Mg for S / M / L); the reservoir back to F7, lid on, screws in | UR12e, F1, UR3e, F4, F6 | the reservoir's handle (the one the printer's robot uses); the screwdriver's grip block | the reservoir | box argon | reservoir id, tare, net |
 | 12 | The tag written (alloy, lot, tare, net, date); the reservoir out through the antechamber, to the printer's dock (operation U1, job `reservoir`); the dock reads the tag and weighs it | F7, F1, UR12e | the handle | the docked reservoir | argon behind the lid's O-ring and the shutter during the trip; then the chamber's vacuum-argon cycles (U2) | dock: tag, mass, minutes out of the box |
 | 13 | **The way back.** After the build and the brush pass (U4) the bin comes off its cranks (job `overflow_bin`), is capped, and goes to the station | UR12e | the bin's grip block | the capped bin | air above the powder (the chamber was vented to open its door) | bin gross − tare = the build's overflow |
 | 14 | In the box the bin is uncapped and emptied onto the drying pan; the pan goes into the antechamber and is dried under vacuum (check 3), then comes back | UR3e, F1 | the bin's grip block; the pan's handle | the pan | vacuum, then argon | drying time and temperature |
@@ -332,10 +332,26 @@ equipment shared with the atomizer, so `bom.csv` carries it as line P3 at quanti
 The 20 µm sonic sifter (about $9,000) comes only if a lot fails its fines limit. The mobile unit outside is the lab's already
 (byu-vcl PR 318) and is not counted.
 
-**What the station does not have yet:** a CAD cell (the box, F1–F8, the two arms) and the jobs that would check it the way
-[`robot-ops.md`](robot-ops.md) checks the printer's: the UR12e at the antechamber, the UR3e at each fixture, and every grip
-above. byu-vcl's atomizer cell would hand over the capped pot at step 1; its plan still sieves in air and uses AMAZEMET's
-stock container.
+**The UR3e's grasps, checked (2026-12-09).** [`analysis/robot/station_reach.py`](analysis/robot/station_reach.py) lays out
+the box (1200 × 760 × 900 mm inside) with F1–F8 as boxes of their sizes and the UR3e on a 300 mm pedestal at (100, 150), and
+solves every grasp of steps 4–15 above, 26 of them, with the UR3e's closed-form inverse kinematics (all eight branches). A pose
+passes when the arm's links are at least 5 mm from everything, the gripper at least 5 mm from everything but what it holds, and
+each joint is within 80 % of its torque maximum (54, 54, 28, 9, 9 and 9 N·m,
+[Universal Robots](https://www.universal-robots.com/articles/ur/robot-care-maintenance/max-joint-torques-cb3-and-e-series/))
+with the part, the 2F-85 and its camera; the approach pose 60 mm back along the tool is solved on the same branch. **All 26
+pass** ([report](analysis/out/robot/station_reach.md)). Nine needed the grasp turned about the vertical or about the closing
+axis, which the report's "Grasp used" column records. The heaviest load is the overflow bin coming off the tray, at 45 % of the
+elbow's maximum with 1.0 kg; the closest calls are the bin held upside down over the drying pan (7.1 mm), the No. 230 screen
+(8.1 mm) and the pan tipped over the grate (9.0 mm). The first layout (the hopper under the grate, one reservoir nest, every
+grasp as drawn) passed 16 of 25.
+
+![The UR3e at four of the 26 grasps: the wing nut, the cup tipped into the hopper, the lid screw driven from above, and the bin emptied over the drying pan. The orange dot is the grasp point.](analysis/out/robot/station_reach.png)
+
+**What that check leaves out:** the paths between poses (only the poses and their approaches are solved), the held part
+against the fixtures (the gripper is checked, the part in it is not), the screwdriver's reaction torque, and the UR12e at the
+antechamber's outer door. Those need a CAD cell of the station (the box, F1–F8, the two arms) and jobs like the ones
+[`robot-ops.md`](robot-ops.md) runs on the printer. byu-vcl's atomizer cell would hand over the capped pot at step 1; its
+plan still sieves in air and uses AMAZEMET's stock container.
 
 #### Fallback: by hand in the glovebox (defined 2026-12-06)
 

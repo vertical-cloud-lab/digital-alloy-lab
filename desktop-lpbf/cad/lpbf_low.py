@@ -321,14 +321,17 @@ RES_TAB = dict(y=(-100.0, -30.0), z=(248.0, 258.0))
 # lift-out wall liners (section 5): sheet thickness, side-liner y span is set in build(); z bands; back split at x = +/-0.5
 LINER = dict(t=0.5, z_side=(16.0, 104.0), back_up=(48.0, 72.0), back_lo=(16.0, 32.0), back_split=0.5)
 # upper inlet slot (decisions.md item 8, 2026-12-09; gas-flow.md §0 item 5): 100 x 4 mm where it leaves the back wall's inner face, at
-# z 110-114 (the CFD ran 114-118, which would cut the lid O-ring's gland; 3.35 mm of metal stays under it), above the back liners
+# z 110-114 (the CFD ran 114-118, which would cut the lid O-ring's gland), above the back liners
 # (z <= 72) and the recoater rail's screws (z <= 85.5). Its outer 12 mm are 6.35 mm tall, a 1/4 in. end mill's slot; the last 4 mm
-# are 4 mm, a 1/8 in. end mill in two passes. A 316L plenum on the wall's outer face feeds it, through a riser from the inlet
+# are 4 mm, a 1/8 in. end mill in two passes. The outer step runs 0.5 mm past the exit at each end (step_extra), so the 1/8 in. tool's
+# shank clears the step's end walls (0.16 mm when both ended at x +/-50: machining.md 2026-12-09). Under the lid O-ring's groove (floor
+# z 117.35) the step (top z 115.18) leaves 2.2 mm of metal, and the exit (top z 114) 3.35 mm; the ledge over the slot is checked in
+# decisions.md (What the 2026-12-09 changes moved). A 316L plenum on the wall's outer face feeds it, through a riser from the inlet
 # plenum's top with a throttling valve that sets its share (30-40 L/min of the 180-250). The riser stands at x -24, midway between
 # the inlet plenum's top screws at x -40 and -8 (z 34) and clear of the rail-hole plug screws at x -50 and 10 (z 82): at x 40 (the
 # first try) it sat on a plenum screw's head, and at x 16 (the second) it and its valve stood in the x 10 plug screw's driver path
 # (operations.py A2, 2026-12-09). The valve's ends are face-seal unions, so it goes in and out sideways between the fixed stubs
-UPPER_SLOT = dict(half=50.0, z=(110.0, 114.0), step_h=6.35, exit_depth=4.0,
+UPPER_SLOT = dict(half=50.0, z=(110.0, 114.0), step_h=6.35, exit_depth=4.0, step_extra=0.5,
                   riser=dict(x=-24.0, y=127.0, od=12.7, wall=0.89, valve_z=(52.0, 82.0), gland_od=19.0, gap=0.5))
 
 # --------------------------------------------------------------------------------------------
@@ -353,13 +356,13 @@ def upper_slot_tool(iy, cy, grow=0.0):
     short of the inner face, then 4 tall through it. grow > 0 gives the plenum flange's opening (the outer step, grown)."""
     U = UPPER_SLOT
     zc = sum(U["z"]) / 2
-    def stadium(h_, y0, y1):
+    def stadium(h_, y0, y1, extra=0.0):
         r_ = h_ / 2 + grow
-        xc = U["half"] - h_ / 2
+        xc = U["half"] + extra - h_ / 2
         return cq.Solid.makeBox(2 * xc, y1 - y0, 2 * r_, V(-xc, y0, zc - r_)).fuse(
             cq.Solid.makeCylinder(r_, y1 - y0, V(-xc, y0, zc), V(0, 1, 0))).fuse(cq.Solid.makeCylinder(r_, y1 - y0, V(xc, y0, zc), V(0, 1, 0))).clean()
     yi = iy + U["exit_depth"]
-    return stadium(U["z"][1] - U["z"][0], iy - 1.0, yi + 0.01).fuse(stadium(U["step_h"], yi, cy + 1.0)).clean()
+    return stadium(U["z"][1] - U["z"][0], iy - 1.0, yi + 0.01).fuse(stadium(U["step_h"], yi, cy + 1.0, U["step_extra"])).clean()
 
 
 def cyl(r, p0, axis, length):
@@ -994,7 +997,7 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     zpu = sum(U_["z"]) / 2
     plen_up = fuse([rbox(-76, 76, cy, cy + 6, 98, 120, 4, "|Y"), rbox(-57, 57, cy, cy + 24, 101, 119, 4, "|Y")])
     plen_up = plen_up.cut(box(-54, 54, cy + 6, cy + 21, 104, 116)).cut(upper_slot_tool(iy, cy + 7.0))
-    hi_up, ri_up = fit_loop((U_["half"] + 1.5, U_["step_h"] / 2 + 1.5), 1.5)[0], 1.5     # 1.5 mm outside the flange's opening
+    hi_up, ri_up = fit_loop((U_["half"] + U_["step_extra"] + 1.5, U_["step_h"] / 2 + 1.5), 1.5)[0], 1.5     # 1.5 mm outside the flange's opening
     plen_up = plen_up.cut(ring_loop("y", (0, 0, zpu), hi_up, F["width"], (cy - 0.01, cy + F["depth"]), ri_up))
     R_ = U_["riser"]
     plen_up = plen_up.cut(cyl(R_["od"] / 2 + 0.05, (R_["x"], R_["y"], 100.0), "z", 5.0))              # the riser's socket in its floor
@@ -1192,7 +1195,7 @@ def build(include_tray=True, module="M50", reservoir=None, fasteners=True, monit
     for sx in (-1, 1):
         lid = lid.cut(cyl(QT["rec_d"] / 2, (sx * x_qt, -cy - 0.01, lz0 + 8.0), "y", QT["rec_l"] + 0.01))
     add("Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)", lid, C["alu"], 7, (0, 0, 300), mat="al6061", bom="G1", mcm="PLATE_CHAMBER", section=True)
-    # lid screws: joints.py (20 x M5 x 25, 316, into helical inserts in the body)
+    # lid screws: joints.py (18 x M5 x 25, 316, into helical inserts in the body; the two at x +/-20 over the upper slot went 2026-12-09)
     # window (seals.md item 3): an O-ring sandwich. The window sits on a 2-031 FKM O-ring in a groove in the seat; a 1 mm FKM flat
     # ring on top; the retaining ring's spigot presses that ring to 0.75 mm when the ring bottoms metal-to-metal on the flange, so
     # the squeeze is set by the geometry, not the screw torque. A 2-036 FKM face O-ring seals the flange to the lid.

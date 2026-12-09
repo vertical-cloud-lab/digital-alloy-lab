@@ -69,8 +69,10 @@ BW_FRAME = dict(grow_L=18.0, grow_W=22.0, r=6.0, x_min=-FLAT_X + 0.5, z_min=-3.4
                 hole_clear_r=2.25)
 # the BW light's L bracket (cad/monitoring_parts.BWL["bracket"]: a 1/4 in. 6061 flange on the back wall's outer face above the
 # clamp frame, x -147.5..-123.0, z 60.5..78.0) screws to the wall with 2 x M4. Their tapped holes are cut here with the clamp
-# frame's, so the model (monitoring_parts._bw_light reads them) and setup C's A180 program (cam_monitoring.py) share them
-BW_BRACKET = dict(holes_xz=((-141.0, 69.25), (-129.5, 69.25)))
+# frame's, so the model (monitoring_parts._bw_light reads them) and setup C's A180 program (cam_monitoring.py) share them. At z 69.25
+# (until 2026-12-09) a Ø7 M4 socket head sat 1.15 mm into the bracket's arm (top at z 66.85; machining.md 2026-12-09): at z 72.25
+# the head clears the arm by 1.85 mm and 3.5 mm of flange stays above the hole
+BW_BRACKET = dict(holes_xz=((-141.0, 72.25), (-129.5, 72.25)))
 M4_MAJOR_R = 2.0     # an M4 thread's major radius: the wall to a pocket is measured from it
 GASKET = 0.75        # squeezed FKM flat gasket under the window and flat ring over it (the layer camera's window, lpbf_low)
 LAND_MIN = 3.0       # flat gasket land wanted round an opening (mm)

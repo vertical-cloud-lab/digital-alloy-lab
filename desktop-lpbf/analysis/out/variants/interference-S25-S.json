@@ -7,7 +7,7 @@
   {
    "state": "closed, parked, piston up",
    "pose": {},
-   "pairs_checked": 2202,
+   "pairs_checked": 2199,
    "interferences": []
   },
   {
@@ -16,7 +16,7 @@
     "recoater": 206.0,
     "piston": -42.0
    },
-   "pairs_checked": 2154,
+   "pairs_checked": 2151,
    "interferences": []
   },
   {
@@ -26,7 +26,7 @@
     "gdoor": 515.0,
     "piston": 8.0
    },
-   "pairs_checked": 2214,
+   "pairs_checked": 2211,
    "interferences": []
   },
   {
@@ -37,7 +37,7 @@
     "cartridge": -125.0,
     "drawer": -120.0
    },
-   "pairs_checked": 2174,
+   "pairs_checked": 2171,
    "interferences": []
   },
   {
@@ -47,7 +47,7 @@
     "module": 40.0,
     "gdoor": 515.0
    },
-   "pairs_checked": 2114,
+   "pairs_checked": 2111,
    "interferences": []
   },
   {
@@ -56,7 +56,7 @@
     "_calibration": 1.0,
     "door": 95.0
    },
-   "pairs_checked": 2218,
+   "pairs_checked": 2215,
    "interferences": []
   }
  ],
@@ -796,7 +796,7 @@
    "group": "recoater",
    "at": 0.0,
    "moving": "Recoater position magnet (NdFeB \u00d812 x 3, bonded into a pocket in the carriage block's back face)",
-   "other": "BW light window (57.7 x 26.7 x 3 mm UV fused silica, corners chamfered; flat on the back wall)",
+   "other": "BW light window (57.7 x 26.7 x 3 mm UV fused silica, corners chamfered 3 mm to clear the seat's R4; flat on the back wall)",
    "gap_mm": 21.593
   },
   {
@@ -12249,7 +12249,7 @@
   },
   {
    "a": "Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor plate bolted under it)",
-   "b": "BW light window (57.7 x 26.7 x 3 mm UV fused silica, corners chamfered; flat on the back wall)",
+   "b": "BW light window (57.7 x 26.7 x 3 mm UV fused silica, corners chamfered 3 mm to clear the seat's R4; flat on the back wall)",
    "why": "window in its seat"
   },
   {
@@ -12343,16 +12343,6 @@
    "why": "hose runs in the duct"
   },
   {
-   "a": "Upper-slot riser, lower stub (1/2 in. x 0.035 in. 316 tube, welded into the inlet plenum's top; comes with it)",
-   "b": "Upper-slot throttling valve (1/2 in. tube ends, 316, Cv >= 4, set and locked at commissioning; not chosen: envelope)",
-   "why": "tube stubs in the valve's compression ends"
-  },
-  {
-   "a": "Upper-slot riser, upper stub (1/2 in. x 0.035 in. 316 tube, welded into the upper-slot plenum's floor; comes with it)",
-   "b": "Upper-slot throttling valve (1/2 in. tube ends, 316, Cv >= 4, set and locked at commissioning; not chosen: envelope)",
-   "why": "tube stubs in the valve's compression ends"
-  },
-  {
    "a": "Vacuum line Pirani tee (KF-25 304 SS tee on the isolation valve's pump-side flange)",
    "b": "Gas-loop + vacuum hoses (KF-25 SS bellows)",
    "why": "hose end clamped onto its KF-25 flange"
@@ -12378,5 +12368,5 @@
    "why": "tube in the valve's push-in port"
   }
  ],
- "runtime_s": 316.3
+ "runtime_s": 664.3
 }
