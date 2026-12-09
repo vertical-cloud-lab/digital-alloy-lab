@@ -19,9 +19,14 @@ they give 11.0 + 45.8 W, as before.
   there;
 - the nozzle body is x ±67.5 and the well block 136 long.
 
-The rows marked *as drawn* re-run three cases on that geometry: steady with the argon on (lasing), steady idle, and
-the 4 + 4 warm-up. The other rows are kept as first run on e03178c: the 304 stand-ins with bare joints, and with
-3 mm PEEK spacers.
+The rows marked *as drawn* re-run these cases on that geometry:
+
+- steady with the argon on (lasing), steady idle, and the 4 + 4 warm-up (on 2535e1a);
+- the bars' laser cases (on 6b02246): the steady sweep, the layer transients with no dwell and with the +10 K
+  dwell, and the block-offset sweep. 6b02246 adds MK-27's screen pack and deflector pin, which the thermal
+  stand-in leaves out.
+
+The other rows are kept as first run on e03178c: the 304 stand-ins with bare joints, and with 3 mm PEEK spacers.
 
 ### Short answer
 
@@ -35,11 +40,16 @@ the 4 + 4 warm-up. The other rows are kept as first run on e03178c: the 304 stan
   - Warm-up (4 + 4, 400 W): the substrate is at 199 °C after **8.9 min**, and the block thermocouple after
     **15.1 min**.
   - **The HRP-600-24 choice does not change.** The warm-up still draws 400 W (67 % of its rating), and its steady
-    duty is 14-18 %.
-  - **The dwell results do not change.** The +5, +10 and +20 K rows need at most 66.6 W absorbed. As drawn, the
-    block heater still has ~45 W in hand there. Only the no-dwell case at A = 0.6 (+50 K, 125 W) changes: as drawn
-    the block heater would switch off at about 115 W absorbed, so that case would run hotter. These are estimates;
-    the laser cases were not re-run.
+    duty is 14-18 %. Laser heat only lowers what the heaters draw.
+  - **The dwell results stand** (the laser cases re-run as drawn). +10 K on the blanks' cycle mean allows
+    **46.1 W** absorbed (46.6 W in the first run): **54.1 s layers at A = 0.3 to 108.3 s at A = 0.6, 5.5-11.0 h**
+    for the bars' 11 mm. The block heater keeps 46-73 W in hand inside the +5 to +20 K bands.
+  - **No dwell at A = 0.6 (125 W) has no block-heater headroom as drawn.** The block heater switches off at about
+    116 W absorbed (A ≈ 0.56 with no dwell). At A = 0.6 it is off from 7 min in, and the block drifts to 210.9 °C.
+    The blanks' cycle mean reaches +52 K after 16 min and +59 K at the plateau, against +50 K in the first run,
+    which kept 46 W in hand. At A = 0.3 with no dwell (+18 K) the block heater keeps 49 W.
+  - **ftctl:** one value in `for_bed("t3")` changes. `block_JK` goes from 581 to 616 J/K for the 136 mm block (see
+    The bars' dwell).
 - **Heater power at the set point, MK-27 as first drawn** (304, bare joints, e03178c). This holds the substrate top
   center and the block thermocouple at 200 °C, with the fan (box air 39 °C) and the argon on.
   - It takes **30.2 W in the plate and 134.6 W in the block: 165 W**. Idle, with the argon off, it is 24.6 + 92.5 =
@@ -91,10 +101,12 @@ the 4 + 4 warm-up. The other rows are kept as first run on e03178c: the 304 stan
   - The Ø40 allows only 14.0 W (16-32 s layers) for its 746 J coupons. The T3 allows 3.3 times the absorbed heat,
     but each layer of the bars brings 11 times the energy.
   - At A = 0.6 a layer lifts the blanks' mean by 18 K, so the band has to apply to the cycle mean, not the peak.
+  - These are the first run's numbers. As drawn they are +18 / +59 K with no dwell, 46.1 W allowed, 54-108 s
+    layers and 5.5-11.0 h.
 - **What helps the dwell most.** Run the block 20 K below the plate, with the plate heater off, during a build.
   - This allows **82.8 W**: no dwell at A = 0.3, a 60 s layer at A = 0.6, and 4.1-6.2 h for 11 mm.
-  - With MK-27 as drawn the block heater would keep only ~14 W at that point (an estimate), and would about run out
-    at the +20 K row's 102.8 W.
+  - As drawn it allows 82.3 W (a 61 s layer at A = 0.6, 4.1-6.2 h). The block heater keeps ~16 W there, and runs
+    out at about 100 W absorbed, the +20 K row.
 - **Ø25: yes.** One 50 W axial cartridge carries **7.4 W** at the set point (15 % duty), and the Ø40 block's
   4 x 50 W carry 49.7 W.
   - The Ø24.8 top is within 0.06 K.
@@ -320,63 +332,83 @@ the 150 W plate cap, the 2 + 6, and the 4 + 4 with MK-27 as drawn.*
 - In the FE, the bars are scanned in turn, downstream first. Each gets its third of the layer's absorbed energy as a
   uniform flux over its footprint during its 11 s. Both heater loops stay under PI.
 - The case is pz 0, the first layers: the heat lands on the bare substrate. FE on 46k nodes, with 1 s steps.
+- **Two runs.** The first run is MK-27 as first drawn (304, bare joints, on e03178c). The *as drawn* rows re-run
+  every laser case on 6b02246 with MK-27 as drawn (6061 on 2 mm PEEK base plates), on 53k nodes.
 
 **Steady at a mean absorbed power** (the FE sweep, heaters under PI, argon on):
 
 | Absorbed (W) | 0 | 10 | 20 | 30 | 45 | 62.6 (A = 0.3) | 90 | 125.2 (A = 0.6) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Blanks' mean (°C) | 200.1 | 200.9 | 201.8 | 202.6 | 209.2 | 218.0 | 231.7 | 249.1 |
-| Plate heater (W) | 31.8 | 21.9 | 12.0 | 2.2 | 0 | 0 | 0 | 0 |
-| Block heater (W) | 132.5 | 132.4 | 132.4 | 132.3 | 120.5 | 104.2 | 79.0 | 46.7 |
-| End clearance change (µm) | −5 | −5 | −5 | −5 | −13 | −23 | −39 | −59 |
+| Blanks' mean (°C), first run | 200.1 | 200.9 | 201.8 | 202.6 | 209.2 | 218.0 | 231.7 | 249.1 |
+| Plate heater (W), first run | 31.8 | 21.9 | 12.0 | 2.2 | 0 | 0 | 0 | 0 |
+| Block heater (W), first run | 132.5 | 132.4 | 132.4 | 132.3 | 120.5 | 104.2 | 79.0 | 46.7 |
+| End clearance change (µm), first run | −5 | −5 | −5 | −5 | −13 | −23 | −39 | −59 |
+| **Blanks' mean (°C), as drawn** | 200.1 | 200.9 | 201.8 | 202.6 | 209.4 | 218.2 | 231.9 | **259.2** |
+| Plate heater (W), as drawn | 31.3 | 21.4 | 11.5 | 1.6 | 0 | 0 | 0 | 0 |
+| **Block heater (W), as drawn** | 77.3 | 77.3 | 77.2 | 77.2 | 65.0 | 48.8 | 23.8 | **0 (off)** |
+| Block TC (°C), as drawn | 200.0 | 200.0 | 200.0 | 200.0 | 200.0 | 200.0 | 200.0 | **210.9** |
+| End clearance change (µm), as drawn | −3 | −3 | −3 | −3 | −11 | −21 | −37 | −56 |
 
 The first ~32 W of laser heat only replace the plate heater. Above that, the blanks' mean rises 0.49 K per W. The
-plate stack passes ~2.0 W/K to the block: 92 W across 45 K at 125 W absorbed. Compare 0.83 W/K for the Ø40. The block
-heater never switches off: at 125 W it still carries 47 W, so the block holds 200 °C.
+plate stack passes ~2.0 W/K to the block: 92 W across 45 K at 125 W absorbed. Compare 0.83 W/K for the Ø40. In the
+first run the block heater never switches off: at 125 W it still carries 47 W, so the block holds 200 °C.
 
-**MK-27 as drawn** (the laser cases were not re-run, so these are estimates from this sweep):
-
-- The block heater idles at 77.2 W instead of 132.5 W. The plate pushes the same heat into the block at a given
-  absorbed power, so the block heater would switch off at **about 115 W absorbed** (A ≈ 0.55 with no dwell). Above
-  that the block rises above 200 °C.
-- **The dwell rows stand.** The +5, +10 and +20 K bands need 35.5-66.6 W. At 66.6 W the block heater would still
-  carry ~45 W, so the block holds 200 °C, and the blanks follow the same curve.
-- The argon over the bed is cooler as drawn (36 °C at the slot, against 60 °C), and takes ~2 W more from the plate
-  (23.1 W against 21.1 W). That moves the allowed powers up by about 2 W, so the bare-joint rows are slightly on
-  the safe side.
-- **The no-dwell A = 0.6 case does not stand.** At 125 W absorbed the block heater would be off, so the block and the
-  blanks would run hotter than the +50 K below.
+**As drawn**, the blanks follow the first run's curve to within 0.3 K up to 90 W, and the plate stack passes the
+same ~2.0 W/K to the block (88 W across 43 K at 125 W). The block heater starts from 77 W instead of 132 W, and
+falls by 0.91 W per W absorbed above 45 W, so it **switches off at about 116 W absorbed**. With no dwell that is
+A ≈ 0.56. Above that the block rises above its set point. At 125.2 W (A = 0.6, no dwell) both heaters are off, the
+block settles at 210.9 °C, and the blanks' mean at 259.2 °C (+59 K, against +49 K in the first run).
 
 **No dwell** (39.9 s layers, 24 layers = 16 min; the climb has a time constant of ~5 layers):
 
-| | A = 0.3 (62.6 W) | A = 0.6 (125.1 W) |
-|---|---:|---:|
-| Blanks' mean, cycle mean at the plateau | **218.2 °C (+18 K)** | **249.9 °C (+50 K)** |
-| Blanks' mean within a layer | 215.4-219.5 °C | 244.3-252.4 °C |
-| Hottest point of the blanks | 224.2 °C | 262.2 °C |
-| Plate TC | 214.6-215.0 °C | 241.9-242.6 °C |
-| Block heater / block TC max | 104 W / 200.7 °C | 46 W / 202.2 °C |
-| End clearance change, min | −24 µm | −61 µm (of 100) |
+| | A = 0.3 (62.6 W), first run | A = 0.3, as drawn | A = 0.6 (125.1 W), first run | A = 0.6, as drawn |
+|---|---:|---:|---:|---:|
+| Blanks' mean, cycle mean at the plateau | **218.2 °C (+18 K)** | **218.5 °C (+18 K)** | **249.9 °C (+50 K)** | **252.2 °C at 16 min, still climbing; 259.2 °C (+59 K) at the plateau** |
+| Blanks' mean within a layer | 215.4-219.5 °C | 215.7-219.8 °C | 244.3-252.4 °C | 246.2-254.8 °C |
+| Hottest point of the blanks | 224.2 °C | 224.5 °C | 262.2 °C | 264.6 °C |
+| Plate TC | 214.6-215.0 °C | 215.0-215.4 °C | 241.9-242.6 °C | 243.9-244.9 °C |
+| Block heater / block TC max | 104 W / 200.7 °C | 49 W / 200.8 °C | 46 W / 202.2 °C | **0 W from 7 min / 204.3 °C at 16 min, 210.9 °C at the plateau** |
+| End clearance change, min | −24 µm | −22 µm | −61 µm (of 100) | −57 µm |
+
+**The block heater's headroom with no dwell, as drawn.** At A = 0.3 it carries 49 W of its 200 W, so the block holds
+200 °C. At A = 0.6 it has none. It switches off 7 min into the build. The block then drifts up on its own time
+constant: 204.3 °C after 24 layers, and 210.9 °C at the plateau, where it would need about −8 W to hold 200 °C. The
+first run kept 46 W in hand at A = 0.6. Either way the plate TC passes ftctl's 225 °C soft limit with no dwell at
+A = 0.6, so that case is not one the machine would run; the dwell rule keeps it out.
 
 **Shortest layer period** (as for the Ø40). The cycle mean is the steady state at the mean absorbed power,
 interpolated from the sweep. Build hours are for the bars' 11 mm, 367 layers of 30 µm. With no dwell the build is
 4.1 h.
 
-| Band over 200 °C | What is held | Allowed (W) | A = 0.3 | A = 0.45 | A = 0.6 | 11 mm |
-|---|---|---:|---:|---:|---:|---:|
-| +5 K | blanks' mean, cycle mean | 35.5 | 70.3 s | 105.5 s | 140.6 s | 7.2-14.3 h |
-| **+10 K** | **blanks' mean, cycle mean** | **46.6** | **53.6 s** (13.7 s dwell) | 80.4 s (40.5 s) | **107.1 s** (67.2 s) | **5.5-10.9 h** |
-| +20 K | blanks' mean, cycle mean | 66.6 | 39.9 s (no dwell) | 56.2 s | 75.0 s | 4.1-7.6 h |
-| +10 K | hottest point of the blanks, cycle mean | 45.8 | 54.5 s | 81.8 s | 109.0 s | 5.6-11.1 h |
-| +10 K | plate TC (what a dwell rule reads) | 55.3 | 45.1 s | 67.7 s | 90.3 s | 4.6-9.2 h |
-| +10 K | blanks' mean, peak (half the swing on top) | 39.1 at A = 0.3 | 63.9 s | - | 432 s (11.5 W): not practical | 6.5 h at A = 0.3 |
+| Band over 200 °C | What is held | Run | Allowed (W) | A = 0.3 | A = 0.45 | A = 0.6 | 11 mm |
+|---|---|---|---:|---:|---:|---:|---:|
+| +5 K | blanks' mean, cycle mean | first run | 35.5 | 70.3 s | 105.5 s | 140.6 s | 7.2-14.3 h |
+| +5 K | blanks' mean, cycle mean | as drawn | 35.3 | 70.7 s | 106.1 s | 141.4 s | 7.2-14.4 h |
+| **+10 K** | **blanks' mean, cycle mean** | first run | **46.6** | **53.6 s** (13.7 s dwell) | 80.4 s (40.5 s) | **107.1 s** (67.2 s) | **5.5-10.9 h** |
+| **+10 K** | **blanks' mean, cycle mean** | **as drawn** | **46.1** | **54.1 s** (14.2 s dwell) | 81.2 s (41.3 s) | **108.3 s** (68.4 s) | **5.5-11.0 h** |
+| +20 K | blanks' mean, cycle mean | first run | 66.6 | 39.9 s (no dwell) | 56.2 s | 75.0 s | 4.1-7.6 h |
+| +20 K | blanks' mean, cycle mean | as drawn | 66.1 | 39.9 s (no dwell) | 56.6 s | 75.5 s | 4.1-7.7 h |
+| +10 K | hottest point of the blanks, cycle mean | first run | 45.8 | 54.5 s | 81.8 s | 109.0 s | 5.6-11.1 h |
+| +10 K | hottest point of the blanks, cycle mean | as drawn | 45.4 | 55.0 s | 82.5 s | 110.0 s | 5.6-11.2 h |
+| +10 K | plate TC (what a dwell rule reads) | first run | 55.3 | 45.1 s | 67.7 s | 90.3 s | 4.6-9.2 h |
+| +10 K | plate TC (what a dwell rule reads) | as drawn | 54.7 | 45.6 s | 68.5 s | 91.3 s | 4.6-9.3 h |
+| +10 K | blanks' mean, peak (half the swing on top) | first run | 39.1 at A = 0.3 | 63.9 s | - | 432 s (11.5 W): not practical | 6.5 h at A = 0.3 |
+| +10 K | blanks' mean, peak (half the swing on top) | as drawn | 38.7 at A = 0.3 | 64.6 s | - | 446 s (11.2 W): not practical | 6.6 h at A = 0.3 |
+
+**The dwell results stand as drawn.** Every band allows 0.2-0.6 W less than in the first run. That lengthens a
+layer by at most 1.2 s, apart from the peak band at A = 0.6, which was impractical anyway. The +10 K builds take
+5.5-11.0 h instead of 5.5-10.9 h. Inside these bands (35-66 W absorbed) the block heater keeps 46-73 W in hand as
+drawn, so the block holds 200 °C.
 
 The FE transients at the +10 K periods confirm the interpolation:
 
 - **At A = 0.3:** the cycle mean settles at 210.1 °C. Within a layer the blanks' mean swings 6.8 K (206.1-213.0 °C),
-  the hottest point reaches 217.7 °C, and the plate TC moves 1.3 K.
+  the hottest point reaches 217.7 °C, and the plate TC moves 1.3 K. As drawn (54.1 s layers): 210.0 °C, a 7.0 K
+  swing (206.1-213.0 °C), 217.9 °C at the hottest point, and the plate TC moves 1.4 K. The block heater carries
+  62-64 W.
 - **At A = 0.6:** the cycle mean settles at 210.0 °C. The swing is **17.9 K** (202.9-220.8 °C), the hottest point
-  reaches 230.6 °C, and the plate TC moves 6.7 K.
+  reaches 230.6 °C, and the plate TC moves 6.7 K. As drawn (108.3 s layers): 210.0 °C, an 18.0 K swing
+  (202.9-221.0 °C), 230.8 °C at the hottest point, and the plate TC moves 6.8 K. The block heater carries 55-67 W.
 
 A layer of the bars at A = 0.6 is 5 kJ into a 404 J/K plate stack: 12 K as one lump, and more at the top. So at
 A = 0.6 a band on the peak is out of reach at any dwell, as for the Ø40's bare substrate. The band belongs on the
@@ -385,33 +417,39 @@ on the Ø40, 15 mm of coupons cut it by 6 times.
 
 ![Laser heat](thermal-t3-laser.png)
 
-*Left: the blanks' mean over the layers. No dwell is 39.9 s layers; the +10 K dwell runs at 53.6 s and 107.1 s.
-Heaters under PI. Right: the shortest layer period that holds the blanks' cycle mean within each band.*
+*Left: the blanks' mean over the layers. No dwell is 39.9 s layers; the +10 K dwell runs at 53.6 s and 107.1 s
+(54.1 s and 108.3 s as drawn). Heaters under PI. Solid lines are the first run, dashed lines MK-27 as drawn. Right:
+the shortest layer period that holds the blanks' cycle mean within each band: bars for the first run, circles as
+drawn.*
 
 **Against the Ø40** ([`thermal.md`](thermal.md), case 3):
 
-| | Ø40, five coupons | T3, three bars |
-|---|---:|---:|
-| Energy delivered a layer | 746 J | 8,321 J (11 times) |
-| No-dwell layer | 6.46 s | 39.9 s |
-| Plate heater at idle (what the laser displaces first) | 11.0 W | 31.8 W |
-| Plate stack → block | 0.83 W/K | ~2.0 W/K |
-| No dwell, cycle-mean excess at A = 0.3 / 0.6 | +40 / +106 K | **+18 / +50 K** |
-| Allowed at +10 K (cycle mean) | 14.0 W | **46.6 W** (3.3 times) |
-| Layer period at +10 K, A = 0.3 / 0.6 | 15.9 / 31.9 s | **53.6 / 107.1 s** |
-| Dwell share of the layer at +10 K | 59-80 % | 26-63 % |
+| | Ø40, five coupons | T3, three bars (first run) | T3, MK-27 as drawn |
+|---|---:|---:|---:|
+| Energy delivered a layer | 746 J | 8,321 J (11 times) | 8,321 J |
+| No-dwell layer | 6.46 s | 39.9 s | 39.9 s |
+| Plate heater at idle (what the laser displaces first) | 11.0 W | 31.8 W | 31.3 W |
+| Plate stack → block | 0.83 W/K | ~2.0 W/K | ~2.0 W/K |
+| No dwell, cycle-mean excess at A = 0.3 / 0.6 | +40 / +106 K | **+18 / +50 K** | **+18 / +59 K** (the block heater off at A = 0.6) |
+| Allowed at +10 K (cycle mean) | 14.0 W | **46.6 W** (3.3 times) | **46.1 W** |
+| Layer period at +10 K, A = 0.3 / 0.6 | 15.9 / 31.9 s | **53.6 / 107.1 s** | **54.1 / 108.3 s** |
+| Dwell share of the layer at +10 K | 59-80 % | 26-63 % | 26-63 % |
 
 The T3 runs much closer to its band with no dwell. It needs a dwell of only 26-63 % of each layer, against 59-80 %
 for the Ø40. Each layer is longer, so the build is long in hours.
 
 **Running the block 20 K below the plate** (block TC 180 °C, plate heater held off, FE sweep at 30-125 W):
 
-| Held | Allowed (W) | A = 0.3 | A = 0.45 | A = 0.6 | 11 mm |
-|---|---:|---:|---:|---:|---:|
-| Blanks' mean at 200 °C exactly | 62.8 | - | - | - | - |
-| +5 K | 72.8 | 39.9 s (no dwell) | 51.4 s | 68.6 s | 4.1-7.0 h |
-| **+10 K** | **82.8** | **39.9 s (no dwell)** | 45.2 s | **60.3 s** | **4.1-6.2 h** |
-| +20 K | 102.8 | 39.9 s | 39.9 s | 48.6 s | 4.1-5.0 h |
+| Held | Run | Allowed (W) | A = 0.3 | A = 0.45 | A = 0.6 | 11 mm |
+|---|---|---:|---:|---:|---:|---:|
+| Blanks' mean at 200 °C exactly | first run | 62.8 | - | - | - | - |
+| Blanks' mean at 200 °C exactly | as drawn | 62.4 | - | - | - | - |
+| +5 K | first run | 72.8 | 39.9 s (no dwell) | 51.4 s | 68.6 s | 4.1-7.0 h |
+| +5 K | as drawn | 72.3 | 39.9 s (no dwell) | 51.8 s | 69.1 s | 4.1-7.0 h |
+| **+10 K** | first run | **82.8** | **39.9 s (no dwell)** | 45.2 s | **60.3 s** | **4.1-6.2 h** |
+| **+10 K** | **as drawn** | **82.3** | **39.9 s (no dwell)** | 45.5 s | **60.7 s** | **4.1-6.2 h** |
+| +20 K | first run | 102.8 | 39.9 s | 39.9 s | 48.6 s | 4.1-5.0 h |
+| +20 K | as drawn | 100.6 | 39.9 s | 39.9 s | 49.6 s | 4.1-5.1 h |
 
 That is 1.8 times what the block at 200 °C allows. The catch is that with its heater off, the plate's temperature
 follows the absorbed power. At A = 0.3 with no dwell the blanks sit at 199.9 °C, but at 30 W they would sit at
@@ -424,8 +462,23 @@ The plate-loop-armed variant was not run for the T3. On the Ø40 it allowed abou
 At the same absorbed power the offset barely moves the end clearance, because the plate runs cooler too: −25 µm at
 62.6 W, against −23 µm with the block at 200 °C.
 
-As drawn, the block at 180 °C also idles on less, so the lever has less room (estimates, not re-run): at the +10 K
-row (82.8 W) the block heater would keep only ~14 W, and at the +20 K row (102.8 W) it would about run out.
+**As drawn** (the sweep re-run): the block at 180 °C idles on less, so the lever has less room. The block heater
+carries 64 W at 30 W absorbed and 18 W at 80 W, keeps **~16 W at the +10 K row** (82.3 W), and runs out at about
+100 W. The +20 K row (100.6 W) sits right there: at 100 W the block heater is off and the block is at 180.3 °C. Past
+it the block drifts up with the plate, and the lever stops working. The allowed powers move by 0.4-0.5 W at 0 to
++10 K, and by 2.2 W at +20 K.
+
+**For ftctl** (`control/ftctl/config.py`, `Thermal.for_bed("t3")`; not edited here). One value changes with MK-27
+as drawn: `block_JK=581.0` should be **616** J/K, the heat capacity of the 136 mm block (581 J/K was the 132 mm
+block's).
+
+- The rest matches the as-drawn FE: the held 31.3 and 77.2 W, `plate_block_WK=2.0` (2.06 W/K in the as-drawn
+  sweep), the 404 J/K plate stack, and the 4 + 4 x 50 W.
+- The docstring's 5.5-10.9 h becomes 5.5-11.0 h.
+- The dwell rule on the plate TC (`dwell_band_K`) needs no change: the plate TC's +10 K band allows 54.7 W as
+  drawn, against 55.3 W.
+- Neither does `soft_limit_C`. The block's highest is 210.9 °C, in the no-dwell A = 0.6 case, which the dwell rule
+  does not let happen.
 
 ### Ø25: the sleeve in the Ø40 well
 
@@ -481,10 +534,13 @@ axial cartridge holds the Ø24.8 plate at the set point, about 7 times over**. T
   - The joint to the block is 2,000 W/m²K, the model's default for bolted joints. The spacer case uses 77 W/m²K:
     3 mm of PEEK (k 0.25 W/mK) in series with its two faces.
 - **MK-27 as drawn** (`model_mount(..., as_drawn=True)`). Run it as
-  `python ft_thermal.py --bed t3 steady t3_pz0_fan_asdrawn t3_pz0_fan_gasoff_asdrawn` and
-  `--bed t3 warmup t3_8x50_asdrawn`.
-  - `t3_nozzle()` and `t3_collector()` rebuild from the current `t3_gas()` and block (here 2535e1a). The bodies are
-    6061 from z 2, with the CAD's feed and port tabs.
+  `python ft_thermal.py --bed t3 steady t3_pz0_fan_asdrawn t3_pz0_fan_gasoff_asdrawn`,
+  `--bed t3 warmup t3_8x50_asdrawn`, `--bed t3 laser asdrawn` and `--bed t3 sens asdrawn`. The laser and sens runs
+  write `laser['t3_pz0_asdrawn']` and `sens['t3_block_minus20K_plate_off_asdrawn']`. `post` derives the periods
+  from them into `derived_asdrawn`, next to the first run's `derived`.
+  - `t3_nozzle()` and `t3_collector()` rebuild from the current `t3_gas()` and block (2535e1a for the steady and
+    warm-up runs, 6b02246 for the laser runs). The bodies are 6061 from z 2, with the CAD's feed and port tabs.
+    6b02246's screen pack and deflector pin (MK-27e/f) are not in the stand-in.
   - Under them are the 2 mm PEEK base plates, meshed as bodies (k 0.25 W/mK, cp 1.34 kJ/kgK, ε 0.9). Every joint is
     2,000 W/m²K, so block to nozzle is about 111 W/m²K: 2 mm of PEEK in series with two faces.
   - The base plates floor the slot channel, the plenum and the manifold, and carry those passages' gas regions too.
@@ -512,7 +568,10 @@ axial cartridge holds the Ø24.8 plate at the set point, about 7 times over**. T
   - Idle means the argon is off and natural convection acts everywhere.
 - **Mesh.** Steady cases use 70k nodes. Warm-ups, the laser cases and the block-offset sweep use 46k nodes, which
   give 31.8 + 132.5 W at the set point against 30.2 + 134.6 W on 70k nodes (0.3 % in total). As drawn, the steady
-  cases use 80k nodes and the warm-up 53k.
+  cases use 80k nodes, and the warm-up and the laser cases 53k. On 53k the set point takes 31.3 + 77.3 W, against
+  31.3 + 77.2 W on 80k.
+  - The laser runs as drawn ran with 2 threads, one at a time, under a 3 GB resident-memory cap. They peaked at
+    1.4 GB and took 6 min (laser) and 2 min (sens).
 - **Output.** `thermal_t3.json` writes each trace on one line. The Ø40's `thermal.json` is not rewritten here.
 
 ### Not done, and what is uncertain
@@ -525,8 +584,15 @@ axial cartridge holds the Ø24.8 plate at the set point, about 7 times over**. T
     matters less. What matters more is PEEK's k (0.25-0.29 W/mK by grade) and the screws through the base plates,
     which are not modeled.
 - **The old rows are on e03178c's geometry** (a 132 mm block, one-body 304 stand-ins) and the as-drawn rows on
-  2535e1a's (a 136 mm block, 6061 on PEEK). The old rows are kept for comparison. Their slot channel's pickup is
-  understated (Method).
+  2535e1a's and 6b02246's (a 136 mm block, 6061 on PEEK). The old rows are kept for comparison. Their slot channel's
+  pickup is understated (Method).
+- **The no-dwell A = 0.6 transient as drawn has not reached its plateau after 24 layers.** With the block heater off,
+  the block drifts up on its own time constant. The plateau (+59 K, block 210.9 °C) is the steady sweep's
+  125.2 W point.
+- **The switch-off at 116 W is not a sweep point.** It lies on the line through the block heater's last two powered
+  points, 62.6 W and 90 W (`derived_asdrawn['block_heater_off_above_W']`). The block heater's power and the block TC
+  with no dwell at each A (`block_heater_nodwell_W`, `tc_block_nodwell_C`) are interpolated with that switch-off in
+  place: at A = 0.45 (93.8 W), 20.3 W and 200.0 °C.
 - **The Ø40's nozzle and collector still have no internal-flow model.** In the Ø40 model, 11.1 W is conducted into
   them and lost from their outer faces. The T3 shows the argon through a nozzle on a 200 °C block can carry far more, so
   the Ø40's block power with the gas on may be understated. This was not run.
@@ -537,8 +603,6 @@ axial cartridge holds the Ø24.8 plate at the set point, about 7 times over**. T
   - the spacer case with the laser on. With spacers the block idles at 75 W, so at A = 0.6 with no dwell, where the
     plate pushes ~90 W into it, its heater would switch off and it would rise above 200 °C. That does not happen
     inside the +10 K dwell, at ~20 W into the block;
-  - MK-27 as drawn with the laser on, for the same reason: its block idles at 77 W, and its heater would switch off
-    at about 115 W absorbed. The dwell rows are estimated to stand (The bars' dwell);
   - the still-air cases and the other warm-up variants with MK-27 as drawn;
   - the 2 + 6 layout at its own cartridge positions;
   - the block offset with the plate loop armed.
