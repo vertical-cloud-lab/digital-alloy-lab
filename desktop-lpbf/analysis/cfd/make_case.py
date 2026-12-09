@@ -3,11 +3,20 @@
 Issue #260, PR #266. The gas volume is the low-profile chamber of desktop-lpbf/cad/lpbf_low.py: the 280 x 190 x 120 mm
 interior, the inlet plenum behind the back wall with its KF-25 port and the 120 x 8 mm slot through the wall, the
 124 x 8 mm outlet slot in the floor by the door, the 10 x 13 mm channel under the floor and the boot to its KF-25
-port, the door recess, the Ø56 / Ø46 recess under the cover slide, and the parts that stand in the gas: the parked
+port, the door recess, the recess under the cover slide, and the parts that stand in the gas: the parked
 recoater (blade, holder, arm, carriage block), its rail and ball screw on the back wall, the dose chute and the
 gas-knife body. Every part is an axis-aligned box (round holes become squares of the same area), so the mesh is a
 rectilinear grid of hexahedra whose lines fall on every edge. Each grid interval pair is one blockMesh block, and
-solid blocks are left out.
+solid blocks are left out. The floor is flat: every module's plate, the port insert and B3's own plug are flush with it.
+
+The recess under the cover slide and the gas knife follow the lid stack of 2026-12-09 (tensile-bars.md §10.3 and §10.7, one
+stack for every module, B3 included), read from the P["..."] = lines that follow lpbf_low.py's P = dict(...): the lid bore,
+P["lid_bore_d"] (Ø88, was Ø56), from the lid's underside (P["lid_z0"], z 120) up to the drawer slot's floor (dz0 in the lid
+section, z 125), then the drawer's opening, P["drawer_open_d"] (Ø88, was Ø46), up to the cover slide's underside
+(P["z_slide0"], z 127, was 126; the cover slide, P["slide_d"], is wider and closes it). Each is a square of the bore's area
+(78.0 mm for Ø88; the Ø56 / Ø46 recess was 50 and 40 mm). The knife body is P["knife"] (x -44..44, y -52..-46, was
+x -32..32, y -42..-36) at z lid_z0 - 14 to lid_z0 - 8 (106-112). A key missing from the model stops the script; there is no
+fallback to the old sizes.
 
 Coordinates as in the model: mm, z = 0 is the powder plane (floor top), +x is the recoat direction, +y points to the
 back wall, so the cross-flow runs in -y. Argon at 25 C and ~+10 mbar: rho 1.65 kg/m3, mu 22.6 uPa s.
@@ -55,9 +64,63 @@ def load_params(cad_dir: pathlib.Path):
     e = src.index("\n)\n", s)
     body = src[s + len("P = dict("):e]
     P = eval("dict(" + body + ")", {"MP": MP})   # the model's own parameter dict (numbers and MP refs only)
+    P.update(model_p(src, P, LID_KEYS))
+    P["drawer_z0"] = drawer_slot_floor(src, P["lid_z0"])
     P["_cav"] = model_cavities(src, MP, P)
     P["_upper"] = upper_slot(src)
+    check_lid_stack(P)
     return MP, P
+
+
+# the lid stack under the cover slide and the gas knife (2026-12-09): set after P = dict(...) in lpbf_low.py
+LID_KEYS = ("lid_z0", "lid_bore_d", "drawer_open_d", "slide_d", "z_slide0", "knife")
+
+
+def model_p(src, P, keys):
+    """The keys of P that lpbf_low.py sets in top-level lines after P = dict(...), such as
+    P["lid_bore_d"], P["drawer_open_d"], ... = 88.0, 88.0, ... or P["z_slide0"] = P["lid_z0"] + 7.0, read as text: each line's
+    right-hand side is evaluated with P only (no builtins), and a key it refers to is looked up the same way. A key the model
+    doesn't set raises KeyError; there is no fallback."""
+    stmt = {}
+    for m in re.finditer(r'^((?:P\["\w+"\]\s*,\s*)*P\["\w+"\])\s*=(?!=)\s*([^#\n]+)', src, re.M):
+        names = re.findall(r'P\["(\w+)"\]', m.group(1))
+        for i, n in enumerate(names):
+            stmt[n] = (m.group(2).strip(), i if len(names) > 1 else None)     # the last top-level assignment wins, as in Python
+
+    class Lazy(dict):
+        def __missing__(self, key):
+            if key not in stmt:
+                raise KeyError(f"lpbf_low.py sets no P[{key!r}] (neither in P = dict(...) nor in a top-level P[...] = line); "
+                               "make_case.py needs it")
+            rhs, i = stmt.pop(key)
+            v = eval(rhs, {"__builtins__": {}}, {"P": self})
+            self[key] = v if i is None else v[i]
+            return self[key]
+
+    Q = Lazy(P)
+    return {k: Q[k] for k in keys}
+
+
+def drawer_slot_floor(src, lz0):
+    """z of the cover-slide drawer slot's floor (dz0 = lz0 + 5 in the lid section of lpbf_low.py): where the lid bore ends and the
+    drawer's opening begins. Exactly one such line, or the script stops."""
+    m = re.findall(r"^\s*dz0, dz1 = lz0 \+ ([0-9.]+), lz0 \+ ([0-9.]+)", src, re.M)
+    if len(m) != 1:
+        raise ValueError(f"lpbf_low.py: expected one 'dz0, dz1 = lz0 + a, lz0 + b' line (the cover-slide drawer slot), found {len(m)}")
+    return lz0 + float(m[0][0])
+
+
+def check_lid_stack(P):
+    """Stop on a lid stack the boxes can't draw: the knife as (x0, x1, y0, y1), the slide above the drawer slot's floor, the slide
+    wider than the opening it closes."""
+    k = P["knife"]
+    if len(k) != 4 or not (k[0] < k[1] and k[2] < k[3]):
+        raise ValueError(f'P["knife"] should be (x0, x1, y0, y1) with x0 < x1 and y0 < y1, got {k!r}')
+    if not P["lid_z0"] < P["drawer_z0"] < P["z_slide0"]:
+        raise ValueError(f"lid underside {P['lid_z0']}, drawer slot floor {P['drawer_z0']}, slide underside {P['z_slide0']}: "
+                         "expected them in that order, bottom to top")
+    if P["slide_d"] <= P["drawer_open_d"]:
+        raise ValueError(f"the Ø{P['slide_d']} cover slide doesn't cover the drawer's Ø{P['drawer_open_d']} opening")
 
 
 def upper_slot(src):
@@ -114,6 +177,9 @@ def geometry(MP, P, variant="baseline", floor_slot_w=0.0):
     pc = cav["inlet_cavity"]                                         # box(-60, 60, cy - 1, cy + 27, 1.5, 25): floor at z 1.5 since round 5
     s_in = cav["inlet_port_r"] * math.sqrt(math.pi)                  # Ø25.4 bore as a square of the same area (22.5 mm)
     pz0 = max(pc[4], cav["inlet_port_z"] - s_in / 2)                 # bore centre z 11, kept inside the cavity's height
+    lz0, dz0, zsl = P["lid_z0"], P["drawer_z0"], P["z_slide0"]       # 120, 125, 127: lid underside, drawer slot floor, slide underside
+    hb = P["lid_bore_d"] * math.sqrt(math.pi) / 4                    # half-side of the square of the lid bore's area (39.0 for Ø88)
+    ho = P["drawer_open_d"] * math.sqrt(math.pi) / 4                 # the same for the drawer's opening (39.0 for Ø88)
     fluid = {
         "chamber": (-ix, ix, -iy, iy, 0.0, iz),
         "door recess": (-110.0, 110.0, -cy, -iy, 8.0, 100.0),       # ch.cut(box(-110, 110, -cy-1, -iy+1, 8, 100)); door face at y=-cy
@@ -127,12 +193,14 @@ def geometry(MP, P, variant="baseline", floor_slot_w=0.0):
         "outlet channel": cav["channel"],
         "outlet link": cav["link"],
         "outlet boot": cav["boot"],                                  # KF-25 port below its bottom face (the 'outlet' patch)
-        # Ø56 lid bore (z 120-125) and the drawer's Ø46 opening (z 125-126) under the cover slide, as equal-area squares
-        "slide recess": (-25.0, 25.0, -25.0, 25.0, iz, iz + 5.0),
-        "slide opening": (-20.0, 20.0, -20.0, 20.0, iz + 5.0, iz + 6.0),
+        # the recess under the cover slide, as equal-area squares (2026-12-09 lid stack): the Ø88 lid bore, z 120-125, and the
+        # drawer's Ø88 opening, z 125-127, up to the slide (the Ø56 bore and Ø46 opening were +/-25 and +/-20, z 120-125-126)
+        "slide recess": (-hb, hb, -hb, hb, lz0, dz0),
+        "slide opening": (-ho, ho, -ho, ho, dz0, zsl),
     }
     if variant == "fix":
-        # under-floor outlet channel widened from 10 to 35 mm (y -95..-60: clear of the Ø96 module port at y > -48), a
+        # under-floor outlet channel widened from 10 to 35 mm (y -95..-60: clear of the floor port, which since 2026-12-09 is a
+        # rounded rectangle 100 mm across in y, |y| < 50; the Ø96 port was |y| < 48), a
         # 40 x 42 mm boot to a KF-40 port, and a 100 x 4 mm upper slot through the back wall just under the lid that
         # blows along the ceiling under the cover slide toward the door (its own feed; not drawn in the model)
         # The boot stays at the model's end (the left since 2026-11-23) and grows to 40 mm in x away from the slot (it was
@@ -155,7 +223,8 @@ def geometry(MP, P, variant="baseline", floor_slot_w=0.0):
         "rail": (-135.0, 135.0, iy - 15.0, iy, P["rc_rail_z"] - 7.0, P["rc_rail_z"] + 8.0),
         "ball screw (Ø12 as 10 x 10)": (-ix, ix, P["rc_screw_y"] - 5.0, P["rc_screw_y"] + 5.0, P["rc_screw_z"] - 5.0, P["rc_screw_z"] + 5.0),
         "dose chute": (xd - 6.0, xd + 6.0, -dh, dh, 37.0, iz),     # box(xd-6, xd+6, -dose_y, dose_y, 37, lz0), hollow but closed by the roller
-        "gas knife body": (-32.0, 32.0, -42.0, -36.0, iz - 14.0, iz - 8.0),
+        # P["knife"] = (x0, x1, y0, y1): x -44..44, y -52..-46 since 2026-12-09, outside the Ø88 bore (was x -32..32, y -42..-36)
+        "gas knife body": tuple(P["knife"]) + (lz0 - 14.0, lz0 - 8.0),
     }
     if variant == "fix":
         # the upper slot's two ribs (lpbf_low.UPPER_SLOT ribs, rib_w), through the wall at the exit's width (5 mm; the step,
@@ -248,13 +317,14 @@ def build(args):
             patches["outlet"].append((v(i, j, k), v(i, j + 1, k), v(i + 1, j + 1, k), v(i + 1, j, k)))
         if abs(Z[k]) < 1e-9 and not is_fluid(i, j, k - 1):                                # the chamber floor = powder plane
             patches["floor"].append((v(i, j, k), v(i, j + 1, k), v(i + 1, j + 1, k), v(i + 1, j, k)))
-        if abs(Z[k + 1] - (P["ch_z"] + 6.0)) < 1e-9:                                       # the cover slide's underside
+        if abs(Z[k + 1] - P["z_slide0"]) < 1e-9:                                            # the cover slide's underside (z 127)
             patches["slide"].append((v(i, j, k + 1), v(i + 1, j, k + 1), v(i + 1, j + 1, k + 1), v(i, j + 1, k + 1)))
 
     purge = args.slide_purge_lpm > 0
     if purge:
-        # gas-flow.md §7 item 6: argon fed into the lid bore above the Ø46 opening leaves the recess downward. Modelled as an
-        # even inflow through the cover slide's underside (the 40 x 40 square standing for the Ø46 opening, z 126)
+        # gas-flow.md §7 item 6: argon fed into the lid bore above the drawer's opening leaves the recess downward. Modeled as an
+        # even inflow through the cover slide's underside (the square standing for the Ø88 opening, 78 x 78 mm at z 127; it was
+        # the 40 x 40 square of the Ø46 opening, z 126, in the runs before 2026-12-09)
         patches["inlet3"] = patches.pop("slide")
     out = pathlib.Path(args.out)
     for d in ("system", "constant", "0"):
@@ -419,8 +489,9 @@ relaxationFactors
     for name, txt in files.items():
         (out / name).write_text(txt)
     (out / "case.foam").write_text("")
+    lid = {k_: P[k_] for k_ in LID_KEYS + ("drawer_z0",)}
     meta = dict(res=args.res, variant=args.variant, upper_lpm=q2 * 60000.0, slide_purge_lpm=args.slide_purge_lpm, q_lpm=args.q_lpm, q_m3s=q, blocks=len(blocks), cells=ncell, lines=dict(x=X, y=Y, z=Z),
-                n=dict(x=N[0], y=N[1], z=N[2]), fluid=fluid, solid=solid, rho=RHO, mu=MU, nu=NU,
+                n=dict(x=N[0], y=N[1], z=N[2]), fluid=fluid, solid=solid, rho=RHO, mu=MU, nu=NU, lid_stack=lid,
                 slot_v=q / ((2 * MP.INLET_HALF) * 8.0e-6), port_area_m2=a_port, outlet_boot_x_mm=P["_cav"]["xb_o"],
                 patches={k_: len(v_) for k_, v_ in patches.items()})
     (out / "case_meta.json").write_text(json.dumps(meta, indent=1))
