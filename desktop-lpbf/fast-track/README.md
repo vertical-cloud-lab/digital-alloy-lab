@@ -253,11 +253,11 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
                                                                      │
                      T-slot frame ──── hurrySCAN 25 + LINOS f = 254 mm
                                                      │ beam tube (enclosed, interlocked)
-   ┌──────────── lid = the box's hinged door, Ø50.8 mm fused-silica window + cover slide ───────────┐
-   │   argon in ▶ slot nozzle  ▼ beam (window ~140 mm above the bed)                     exhaust ▶ │── HEPA ── check valve ── building exhaust
-   │   [hopper+blade on the Zaber X-LSM100B, under a sheet shield] ──▶ spreads left to right       │
-   │                ┌─────── well block, 200 °C, Ø40 bore ───────┐   overflow cup                   │
-   │                │   heated plate + substrate disc, 200 °C    │                                  │
+   ┌──────────── lid = the box's hinged door, Ø100 mm fused-silica window + cover slide ────────────┐
+   │   argon in ▶ slot nozzle  ▼ beam (window ~150 mm above the bed)                     exhaust ▶ │── HEPA ── check valve ── building exhaust
+   │   [hopper+blade on the Zaber X-LSM150B, under a sheet shield] ──▶ spreads left to right       │
+   │                ┌── well block, 200 °C, 112 × 51 mm bore ────┐   overflow cup                   │
+   │                │  heated plate + three-bar substrate, 200 °C│                                  │
    │  deck plate    └── Macor standoffs ──┘    │ rod             └── Macor standoffs                │
    └────────────────────────────────────────── O-ring gland ──────────── 16 x 12 x 8 in 304 box ────┘
                                                │                                  fan on the outside
@@ -269,15 +269,20 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   class" isn't sold). It lies on its back, so the door is a hinged lid. **Keep a soft gasket:** the structural FEA found
   that a solid Ø3 mm FKM cord needs 4.0 kN to close, far beyond the clamps, while a closed-cell silicone sponge strip
   needs 0.54 kN and still seals at a +50 mbar fault ([`analysis/out/fea/struct.md`](analysis/out/fea/struct.md)). Holes:
-  the window, two gas bulkheads, the O₂ sample line, IP68 cable glands, and the rod gland. The deck cassette is 245 mm
-  square in round 2's model ([`cad/`](cad/)).
+  the window, two gas bulkheads, the O₂ sample line, IP68 cable glands, and the rod gland. Since FT-1T3 the deck is
+  298 × 245 mm and sits on the box's four panel studs, to carry the X-LSM150B; FT-1V's cube keeps a 245 mm deck
+  ([`cad/`](cad/README.md#ft-1t3-2026-12-09-three-tensile-bars-a-build-on-ft-1)).
 - **The beam path is enclosed from the fibre to the plate:** collimator, scan head, lens, a tube from the lens to the
   window ring, the window, the box. With the lid shut there is no open beam, so the machine is Class 1 by construction.
-- **The window** (Edmund 38-990, Ø50.8 × 9.53 mm fused silica, 1064 nm V-coat) sits in an O-ring ring clamp in the lid,
-  about 140 mm above the bed, centred 11 mm in front of the plate's centre because the head and lens sit 30 mm in front
-  of it (back reflection, [`process/`](process/README.md)). A cover slide below it takes the spatter. At a 5 mm collimated beam the beam is 2.8 mm
-  across there: 6.7 kW/cm² at 400 W (`fast_track.py`). The scan cone over the Ø40 mm plate needs about Ø30 mm of the
-  window's clear aperture at that height.
+- **The window** (FT-1T3, from S2 on: Edmund #29-606, Ø100 × 5 mm fused silica with the broadband NIR II coating,
+  $905) sits in a Ø120 ring in the lid, about 152 mm above the bed and centered 6.5 mm in front of the plate's
+  center, because the head and lens sit 30 mm in front of it (back reflection, [`process/`](process/README.md)). A
+  Ø101.6 × 1.1 mm cover slide below it takes the spatter, in a holder with a Ø92 opening. At a 5 mm collimated beam
+  the beam is 3.0 mm across at the window: 5.7 kW/cm² at 400 W. The scan over the three bar blanks needs about Ø73
+  of the window's Ø90 clear aperture; the tightest openings, at the worst pivot of the scan mirrors, are the holder
+  (2.8 mm a side) and the beam tube's lower spigot (1.5 mm) ([`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md)).
+  The thinner window moves the focus 1.89 mm, so the lens sits 1.4 mm lower than with round 3's window. FT-1V keeps
+  round 3's Edmund 38-990 (Ø50.8 × 9.53 mm, 1064 nm V-coat) in the cube.
 
 ### 3.2 The laser chain, used
 
@@ -332,6 +337,15 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
 
 ### 3.3 The powder bed
 
+- **FT-1T3 (2026-12-09): FT-1's bed is now a 112 × 51 mm plate for three sub-size E8 flat bars**
+  ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build), [`cad/`](cad/README.md#ft-1t3-2026-12-09-three-tensile-bars-a-build-on-ft-1)).
+  The heated-well idea below is unchanged: a 112 × 51 × 6 mm 6061 substrate with three 104 × 13 mm bar blanks on a
+  112 × 51 × 24 mm heater plate with four 50 W cartridges, riding in a 112.2 × 51.2 mm R5 bore (wire EDM) in a
+  132 × 91 × 40 mm 6061 block with four more. The rod stays on the Ø40's center, 8.5 mm in front of the plate's,
+  so the Ø40 still swaps in by hand with its own block, nozzle, collector and hopper, and a Ø25 sleeve in the Ø40
+  well takes 15 g loads. Two dowels and four M3 screws hold the substrate from below, because the bars cover its
+  top: **each build's bars come out with the plate and rod**, lifted 104 mm out of the bore (checked clear in the
+  CAD), and the substrate is unscrewed on the bench. The Ø40 text below still describes FT-0, FT-1V and the swap.
 - **A heated well, not a honed bore.** The plate (Ø39.8 × 28 mm 6061, with two 1/4 × 1 in. 50 W cartridge heaters in
   axial holes and a thermocouple, their leads run down the hollow rod; [`cad/`](cad/README.md#what-drawing-it-to-size-changed))
   rides in a Ø40.00 mm bore in a 6061 block. The block has its own two heaters and is held at the plate's temperature.
@@ -343,16 +357,20 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
 - **The piston stage is outside the box,** under the floor: a Zaber X-VSR20A (20 mm travel, 0.095 µm microstep, 100 N).
   The rod enters through a lightly greased O-ring gland. With the box at +5–10 mbar of argon, that gland only has to
   stop gas, not hold vacuum. 20 mm of travel gives 15 mm builds and room to lift the plate for removal.
-- **The recoater is a moving hopper with the blade on it,** on a Zaber X-LSM100B-E03 (101.6 mm, 104 mm/s, 25 N, rated
-  0–50 °C; $2,871, "Lead Time: 1-5 Days"; 239.2 mm long by Zaber's STEP, so it fits the 245 mm deck and the cube; round 1's
-  X-LSQ075B measures 285.9 mm, [`cad/`](cad/)) inside the box under a stainless shield. This is Heriot-Watt's arrangement ([Bidare et al. 2017](https://doi.org/10.1016/j.addma.2017.06.007),
+- **The recoater is a moving hopper with the blade on it,** on a Zaber X-LSM150B-E03 for FT-1T3 (152.4 mm, rated
+  0–50 °C; $3,004, "Lead Time: 1-5 Days", read 2026-12-09; 290 mm long by Zaber's STEP, so it needs the box's
+  298 mm deck: the hopper parks at x −64 to dose and at 76.5 while lasing, 140.5 mm of the travel). FT-1V's cube
+  (289.6 mm inside) can't take it, so FT-1V keeps the X-LSM100B-E03 (101.6 mm, 104 mm/s, 25 N; $2,871; 239.2 mm
+  long, so it fits a 245 mm deck; round 1's X-LSQ075B measures 285.9 mm, [`cad/`](cad/)). Either sits inside the
+  box under a stainless shield. This is Heriot-Watt's arrangement ([Bidare et al. 2017](https://doi.org/10.1016/j.addma.2017.06.007),
   via [Edison](../edison/ft-fast-track-review/answer.md)):
   - a gravity-fed V-shaped reservoir travelled with the spreader on a stepper and lead screw;
   - the build support descended like a piston behind a Teflon O-ring;
   - rigid tungsten-carbide knife and cylindrical spreaders jammed, so it settled on a 3 mm silicone cord;
   - it made > 99 % dense 5 mm cubes (~125 layers) in ~1.5 h each, set by its 10 mm/s recoater.
 
-  Our hopper holds ~30 cm³ and feeds through a slot with a small vibration motor. Start with the silicone cord; keep an
+  The Ø40's hopper holds ~30 cm³ and feeds through a slot with a small vibration motor; FT-1T3's is 30 × 57 × 95 mm
+  (~125 cm³, a 57 mm blade), enough for its smallest build load of 164 g without a refill (PR 339 §10.2). Start with the silicone cord; keep an
   HSS blade as the alternative. PETRA III's synchrotron rig used the same idea, a gravity funnel with an elastomer lip
   (Uhlmann and Krohmer 2020, via Edison).
 - **Seal and alignment details from a reduction kit.** An EOS build-volume reduction kit with a Teflon-ringed circular
@@ -737,6 +755,14 @@ drawings, and took the other workers' findings:
 - **Still open:** the cube's face opening is unpublished (estimated 250–260 mm); the purge diffuser and the vent
   through the door that the CFD recommends are not drawn yet, nor the door's front clamps, the gantry's foot plates
   and second brace-end brackets, or a back brace for FT-1V.
+- **FT-1T3 (2026-12-09)** ([`cad/`](cad/README.md#ft-1t3-2026-12-09-three-tensile-bars-a-build-on-ft-1)): FT-1's
+  default bed is the 112 × 51 mm three-bar plate in a 132 × 91 × 40 mm well block, on an X-LSM150B (drawn from
+  Zaber's STEP, 290 mm) and a 298 mm deck on the box's studs, with the Ø100 window stack; the Ø40 (`bed="d40"`)
+  and a new Ø25 sleeve (`bed="d25"`) swap in by hand. Every state and bed checks clean (0 clashes, 0 beam hits,
+  recoater and piston sweeps without contact), and a new bed-swap check lifts each plate-and-rod and block out
+  along its path: all clear, but the T3 block needs the cover-slide holder off first. The first pass found five
+  clashes (studs under the deck, the latch against a Ø140 window ring, the tee against the collector's boss, the
+  Ø25 flange against the Ø40's cup, the Ø40's arm against its leads at the X-LSM150B's travel end), all fixed.
 
 **The progression's schedule** (`cad/out/progression.md`, on `fast_track.py`'s tasks and, since round 3, v2's shop
 hours): FT-0's first tracks at 2.4–6.9 weeks, FT-1's first coupons at 3.6–9.8 weeks, FT-1V's at 4.2–11.0 weeks if the
