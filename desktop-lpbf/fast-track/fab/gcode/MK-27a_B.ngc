@@ -1,6 +1,6 @@
 (Exported by FreeCAD)
 (Post Processor: Path.Post.scripts.linuxcnc_post)
-(Output Time:2026-12-09 17:51:38.615586)
+(Output Time:2026-12-09 18:29:55.268108)
 (begin preamble)
 G17 G54 G40 G49 G80 G90
 G21
@@ -165,11 +165,11 @@ G0 Z3.000
 (finish operation: slot channel 120 x 13 x 4, open to the exit face, raster)
 (Coolant Off:Flood)
 M9
-(begin operation: plenum 122 x 10 x 10, from below; ft_model a Ø10 bore)
+(begin operation: plenum 122 x 10 x 10, from below, as ft_model draws it)
 (machine units: mm/min)
 (Coolant On:Flood)
 M8
-(plenum 122 x 10 x 10, from below; ft_model a Ø10 bore) 
+(plenum 122 x 10 x 10, from below, as ft_model draws it) 
 G0 Z3.350 
 G0 
 G0 X56.238 Y44.263 
@@ -253,7 +253,43 @@ G1 X-57.825 Y42.913 Z-12.000 F925.830
 G3 X-57.587 Y42.675 Z-12.000 I0.173 J-0.065 F925.830 
 G0 Z3.350 
 G0 Z3.350 
-(finish operation: plenum 122 x 10 x 10, from below; ft_model a Ø10 bore)
+(finish operation: plenum 122 x 10 x 10, from below, as ft_model draws it)
+(Coolant Off:Flood)
+M9
+(begin operation: TC8_Job_MK_27a_B)
+(machine units: mm/min)
+(TC8_Job_MK_27a_B) 
+M5
+M6 T8 
+G43 H8 
+M3 S5000 
+(finish operation: TC8_Job_MK_27a_B)
+(begin operation: screen pack groove 3.1 x 0.5 deep in the channel's roof, across the slot, raster, 2 mm cutter)
+(machine units: mm/min)
+(Coolant On:Flood)
+M8
+(screen pack groove 3.1 x 0.5 deep in the channel's roof, across the slot, raster, 2 mm cutter) 
+(Begin Custom) 
+G0 Z3.000 
+G0 X58.980 Y30.970 
+G0 Z-4.000 
+G0 X58.980 Y30.970 
+G1 Z-6.500 F38.100 
+G1 X-58.980 Y30.970 F76.200 
+G0 Z-4.000 
+G0 X58.980 Y31.770 
+G1 Z-6.500 F38.100 
+G1 X-58.980 Y31.770 F76.200 
+G0 Z-4.000 
+G0 X58.980 Y30.970 
+G1 Z-6.500 F38.100 
+G1 X-58.980 Y30.970 F76.200 
+G1 X-58.980 Y32.030 F76.200 
+G1 X58.980 Y32.030 F76.200 
+G1 X58.980 Y30.970 F76.200 
+G0 Z-1.000 
+(End Custom) 
+(finish operation: screen pack groove 3.1 x 0.5 deep in the channel's roof, across the slot, raster, 2 mm cutter)
 (Coolant Off:Flood)
 M9
 (begin operation: TC20_Job_MK_27a_B)

@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09 18:17 UTC",
+ "made": "2026-12-09 18:33 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -27228,7 +27228,7 @@
     2.0,
     14.0
    ],
-   "volume_cm3": 27.44,
+   "volume_cm3": 27.23,
    "features": [
     {
      "kind": "custom_gcode",
@@ -27349,11 +27349,11 @@
     },
     {
      "kind": "pocket",
-     "name": "plenum 122 x 10 x 10 (from below; ft_model a \u00d810 bore)",
+     "name": "plenum 122 x 10 x 10 (from below, as ft_model draws it)",
      "axis": "+z",
      "tool": 3,
      "probe": [
-      0.0,
+      10.0,
       -44.5,
       12.0
      ],
@@ -27625,6 +27625,50 @@
      "through": false,
      "size": "M2",
      "hole_kind": "tap"
+    },
+    {
+     "kind": "drill",
+     "hid": "F",
+     "axis": "-z",
+     "d": 3.9,
+     "tool": 39,
+     "pts": [
+      [
+       0.0,
+       -44.5,
+       14.0
+      ]
+     ],
+     "depth": 0.0,
+     "through": true,
+     "size": "3.9",
+     "hole_kind": "press"
+    },
+    {
+     "kind": "custom_gcode",
+     "name": "screen pack groove 3.1 x 0.5 deep in the channel's roof, across the slot (raster, 2 mm cutter)",
+     "axis": "+z",
+     "tool": 8,
+     "gcode": [
+      "G0 Z3.000",
+      "G0 X58.980 Y30.970",
+      "G0 Z-4.000",
+      "G0 X58.980 Y30.970",
+      "G1 Z-6.500 F38.1",
+      "G1 X-58.980 Y30.970 F76.2",
+      "G0 Z-4.000",
+      "G0 X58.980 Y31.770",
+      "G1 Z-6.500 F38.1",
+      "G1 X-58.980 Y31.770 F76.2",
+      "G0 Z-4.000",
+      "G0 X58.980 Y30.970",
+      "G1 Z-6.500 F38.1",
+      "G1 X-58.980 Y30.970 F76.2",
+      "G1 X-58.980 Y32.030 F76.2",
+      "G1 X58.980 Y32.030 F76.2",
+      "G1 X58.980 Y30.970 F76.2",
+      "G0 Z-1.000"
+     ]
     }
    ],
    "holes": [
@@ -27808,7 +27852,7 @@
      "n": 1,
      "kind": "plain",
      "size": "6.6",
-     "callout": "6.60 plain x 11.5 - feed bore to the plenum (ft_model \u00d87)",
+     "callout": "6.60 plain x 11.5 - feed bore to the plenum (\u00d86.6, T3 noz_feed)",
      "axis": "+y",
      "pts": [
       [
@@ -27857,6 +27901,21 @@
        2.0
       ]
      ]
+    },
+    {
+     "id": "F",
+     "n": 1,
+     "kind": "press",
+     "size": "3.9",
+     "callout": "3.90 press through - \u00d84 x 12 dowel pin (m6, MK-27f) through the top wall into the plenum on the feed's axis: drill 3.9, ream 4 H7, press the pin in from the top until it bottoms on the base plate (flush at the top)",
+     "axis": "-z",
+     "pts": [
+      [
+       0.0,
+       -44.5,
+       14.0
+      ]
+     ]
     }
    ],
    "setups": [
@@ -27871,7 +27930,7 @@
       2,
       1.7
      ],
-     "label": "top up: face to 14, outline with the feed boss, c'bores D",
+     "label": "top up: face to 14, outline with the feed boss, c'bores D, pin hole F",
      "hold": "vise on the bar's lower 3 mm",
      "stock_note": "",
      "repeat": 1
@@ -27884,7 +27943,7 @@
       -2.0
      ],
      "outline": null,
-     "label": "underside up: face to z 2, plenum, slot channel (raster), base-plate taps",
+     "label": "underside up: face to z 2, plenum, slot channel (raster), the screen pack's roof groove, base-plate taps",
      "hold": "vise on the outline A cut",
      "stock_note": "",
      "repeat": 1
@@ -27921,15 +27980,16 @@
     "new (FT-1T3, ft_model MK-27): 6061, machined, not 304 (ft_model draws 6061 since 262e1da): argon at <= 200 C (as round 3's MK-11), and 6061 lets the plenum, the channel and 30 \u00d81.5 holes be milled and drilled in four setups",
     "split at z 2 (the slot's floor): the body takes the channel and the plenum from below, a 2.0 mm PEEK base plate (MK-27b) closes them; RTV on the joint (ft_model draws this split since 262e1da)",
     "135 long (x +-67.5, 262e1da; 130 as first drawn), as the collector",
-    "plenum 10 x 10 rectangular from below (ft_model a \u00d810 bore, 122 long, which no drill reaches from one side), web 2.5 to the channel",
-    "feed boss as a flat-sided 14 x 8 tab, the feed 1 mm higher (z 8): a \u00d89.6 socket for the 3/8 in. tube needs a wall over the split",
-    "2 x M2 at x +-64.0 into the block, outboard of the slot's ends (x 60): the \u00d82.4 holes leave 2.8 mm to the slot, the c'bores 1.3 mm to the body's ends (on the 130 body they were 1.3 mm from the slot); ft_model has no screws. 2 x M2 from below at x +-64.25, beyond the plenum (x 61), hold the base plate"
+    "plenum 10 x 10 rectangular from below (first drawn as a \u00d810 bore, 122 long, which no drill reaches from one side; ft_model draws the 10 x 10 since 94e5d3f), web 2.5 to the channel",
+    "feed boss as a flat-sided 14 x 8 tab, the feed at z 8 (1 mm over the first drawing; ft_model's noz_feed since 94e5d3f): a \u00d89.6 socket for the 3/8 in. tube needs a wall over the split",
+    "2 x M2 at x +-64.0 into the block, outboard of the slot's ends (x 60): the \u00d82.4 holes leave 2.8 mm to the slot, the c'bores 1.3 mm to the body's ends (on the 130 body they were 1.3 mm from the slot); ft_model has no screws. 2 x M2 from below at x +-64.25, beyond the plenum (x 61), hold the base plate",
+    "the CFD's fix (analysis/out/cfd/ft1t3.md section 5): a \u00d84 dowel pin in the plenum on the feed's axis (hole F, MK-27f) and a strip of three 100 mesh 304 screens, 120 x 3 x 4, across the slot channel 4 mm after the web (MK-27e, bought, laid in from below before the base plate goes on)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
    "buy": null,
    "outside": null,
-   "n_holes": 36,
+   "n_holes": 37,
    "start_volume_cm3": 68.23
   },
   {
@@ -28595,8 +28655,32 @@
     0.0,
     2.0
    ],
-   "volume_cm3": 7.52,
+   "volume_cm3": 7.34,
    "features": [
+    {
+     "kind": "custom_gcode",
+     "name": "screen pack groove 3.1 x 0.5 deep across the slot (raster, 2 mm cutter)",
+     "axis": "-z",
+     "tool": 8,
+     "gcode": [
+      "G0 Z4.000",
+      "G0 X58.980 Y-32.030",
+      "G1 Z1.500 F38.1",
+      "G1 X-58.980 Y-32.030 F76.2",
+      "G0 Z4.000",
+      "G0 X58.980 Y-31.230",
+      "G1 Z1.500 F38.1",
+      "G1 X-58.980 Y-31.230 F76.2",
+      "G0 Z4.000",
+      "G0 X58.980 Y-32.030",
+      "G1 Z1.500 F38.1",
+      "G1 X-58.980 Y-32.030 F76.2",
+      "G1 X-58.980 Y-30.970 F76.2",
+      "G1 X58.980 Y-30.970 F76.2",
+      "G1 X58.980 Y-32.030 F76.2",
+      "G0 Z7.000"
+     ]
+    },
     {
      "kind": "drill",
      "hid": "A",
@@ -28672,7 +28756,7 @@
       2,
       -0.3
      ],
-     "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, then the outline through; the faces as bought",
+     "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, the screen pack's groove, the outline through; the faces as bought",
      "hold": "double-sided tape on a faced sacrificial plate, then screws through A",
      "stock_note": "",
      "repeat": 1
@@ -28789,7 +28873,7 @@
       2,
       -0.3
      ],
-     "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, then the outline through; the faces as bought",
+     "label": "on a sacrificial plate with double-sided tape (two screws through holes A once drilled): drill A, the outline through; the faces as bought",
      "hold": "double-sided tape on a faced sacrificial plate, then screws through A",
      "stock_note": "",
      "repeat": 1
@@ -28818,6 +28902,96 @@
    "outside": null,
    "n_holes": 2,
    "start_volume_cm3": 9.41
+  },
+  {
+   "pid": "MK-27e",
+   "mk": "MK-27",
+   "name": "T3 slot screen pack: 3 x 100 mesh 304 screens with 2 x 12 mesh spacers, 119.5 x 3.0 x 5.0",
+   "material": "304 woven wire cloth",
+   "qty": 1,
+   "route": "hand: cut from bought wire cloth",
+   "state": "FT-1T3",
+   "stock": "100 x 100 mesh 304, 0.0045 in. (0.114) wire, a 12 x 12 in. sheet: Motion SKU 11743702, list $15.40 (read 2026-12-09; TWP 100X100S0045 lists it from $10); spacers: 12 x 12 mesh 304, 0.023 in. wire, a 12 x 12 in. sheet (TWP 12 mesh T304 .023, price not read)",
+   "stock_pn": "Motion 11743702 (100 mesh 304 .0045 wire, 12 x 12 in.); TWP 12 mesh T304 .023 wire",
+   "blank": null,
+   "seal": false,
+   "pos": "part (x, y) = world (x, y); z above the powder plane: the pack stands z 1.5-6.5, 0.5 mm into a groove in the PEEK floor (MK-27b) and one in the nozzle's roof (MK-27a)",
+   "bbox": [
+    -59.75,
+    59.75,
+    -33.0,
+    -30.0,
+    1.5,
+    6.5
+   ],
+   "volume_cm3": 1.79,
+   "features": [],
+   "holes": [],
+   "setups": [],
+   "lathe": [],
+   "manual": [
+    [
+     "cut 3 strips of the 100 mesh and 2 of the 12 mesh, 119.5 x 5.0, along the weave (shear, or a knife on a plate); clip the corners 1 x 1 (the grooves' ends are R1); deburr",
+     25.0
+    ],
+    [
+     "stack fine / coarse / fine / coarse / fine, lay the pack in the roof groove with the body upside down, then the base plate",
+     10.0
+    ]
+   ],
+   "tol": [
+    "pack 3.0 thick (3 x 0.23 + 2 x 1.17): a light push fit in the 3.1 grooves",
+    "100 mesh: 0.0055 in. (0.14) openings, 30 % open; 12 mesh x 0.023 in.: 1.53 openings, 52 % open"
+   ],
+   "notes": [],
+   "changes": [
+    "new (the CFD's fix, ft_model noz_strip, 94e5d3f): 3 screens of 100 mesh 304 (0.114 wire) across the slot channel 4 mm after the web, y -33..-30",
+    "held at their spacing by two 12 mesh 304 spacers in one stack, which stands 0.5 mm into a 3.1 x 0.5 groove in the nozzle's roof (MK-27a, cut from below with the channel) and one in the PEEK base plate (MK-27b), both cut with the 2 mm end mill: no frame, no bonding, nothing to machine at 0.2 mm",
+    "the CAD needs no pocket for the flow: the pack fills the two 0.5 mm grooves. The CFD's porous strip should add the spacers' resistance (52 % open, 1.17 thick each)"
+   ],
+   "finish": "as cut; degreased",
+   "sheet": null,
+   "buy": null,
+   "outside": null,
+   "n_holes": 0
+  },
+  {
+   "pid": "MK-27f",
+   "mk": "MK-27",
+   "name": "Deflector pin, \u00d84 x 12 dowel (m6) in the plenum on the feed's axis",
+   "material": "416 stainless dowel pin, hardened",
+   "qty": 1,
+   "route": "buy",
+   "state": "FT-1T3",
+   "stock": "4 mm x 12 mm dowel pin, 416 stainless, 4.004-4.012 (m6), pack of 10: Zoro Select (zoro.com G0851855), $8.99 (read 2026-12-09)",
+   "stock_pn": "Zoro Select 416 SS dowel pin 4 x 12 mm, pk 10 (G0851855)",
+   "blank": null,
+   "seal": false,
+   "pos": "part (x, y) = world (x, y); z above the powder plane",
+   "bbox": [
+    -2.0,
+    2.0,
+    -46.5,
+    -42.5,
+    2.0,
+    14.0
+   ],
+   "volume_cm3": 0.15,
+   "features": [],
+   "holes": [],
+   "setups": [],
+   "lathe": [],
+   "manual": [],
+   "tol": [],
+   "notes": [],
+   "changes": [
+    "new (the CFD's fix, ft_model noz_pin, 94e5d3f): pressed into MK-27a's hole F (reamed 4 H7) from the top until it bottoms on the base plate, flush at the top"
+   ],
+   "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
+   "sheet": null,
+   "buy": "a stock m6 dowel pin",
+   "outside": null,
+   "n_holes": 0
   },
   {
    "pid": "MK-28a",

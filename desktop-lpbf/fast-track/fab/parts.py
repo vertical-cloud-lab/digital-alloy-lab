@@ -2203,6 +2203,14 @@ def mk18():
 EDM_BORE_USD = (250.0, 900.0)      # parts.csv F1e: wire EDM of the T3 bore alone, outside (estimate, not a shop's price)
 EDM_LEAD_DAYS = (6, 16)             # fast_track.py's "T3 bore, wire EDM (outside)": working days, estimate
 PEEK_T = 2.0                        # MK-27b/d: metric 2.0 mm PEEK sheet (ft_model T3["base_t"])
+PACK_G = (0.05, 0.5)                # MK-27e's grooves: 0.05 mm a side over the pack's 3.0, 0.5 deep (roof and floor)
+CLOTH_SRC = ("100 x 100 mesh 304, 0.0045 in. (0.114) wire, a 12 x 12 in. sheet: Motion SKU 11743702, list $15.40 "
+             "(read 2026-12-09; TWP 100X100S0045 lists it from $10); spacers: 12 x 12 mesh 304, 0.023 in. wire, a 12 x "
+             "12 in. sheet (TWP 12 mesh T304 .023, price not read)")
+CLOTH_PN = "Motion 11743702 (100 mesh 304 .0045 wire, 12 x 12 in.); TWP 12 mesh T304 .023 wire"
+PIN_SRC = ("4 mm x 12 mm dowel pin, 416 stainless, 4.004-4.012 (m6), pack of 10: Zoro Select (zoro.com G0851855), "
+           "$8.99 (read 2026-12-09)")
+PIN_PN = "Zoro Select 416 SS dowel pin 4 x 12 mm, pk 10 (G0851855)"
 PEEK_SRC = ("one 2 x 150 x 150 mm virgin PEEK sheet makes both plates: BeePlastic web listing, $50.87 "
             "(read 2026-12-09, a listed price, not a quote)")
 PEEK_PN = ("BeePlastic 'PEEK Sheet - CNC Machinable, Heat & Chemical Resistant Plastic Board', 2x150x150mm "
@@ -2449,7 +2457,7 @@ def mk27():
     pl = n["plenum"]
     pc.pocket("plenum %.0f x 10 x 10 (from below, as ft_model draws it)" % (pl["x"][1] - pl["x"][0]),
               rbox(pl["x"][0], pl["x"][1], pl["y"] - pl["r"], pl["y"] + pl["r"], zs - 1, zs + 10.0, 3.3),
-              (0.0, pl["y"], zs + 10.0), axis="+z", tool=3)
+              (10.0, pl["y"], zs + 10.0), axis="+z", tool=3)     # probe clear of the pin's hole F at x 0
     ho = n["holes"]
     pc.hole("A", "plain", "1.5", [(x, ny1, ho["z"]) for x in ho["x"]], axis="-y", depth=round(ny1 - (pl["y"] + pl["r"]) + 1.0, 2),
             note="30 distributor holes Ø1.5 at 4 mm pitch, drilled from the exit face across the open channel "
@@ -2467,10 +2475,19 @@ def mk27():
             note="Ø%g x %g dowel pin (m6, MK-27f) through the top wall into the plenum on the feed's axis: drill %.1f, "
                  "ream %g H7, press the pin in from the top until it bottoms on the base plate (flush at the top)"
                  % (2 * pn["r"], pn["z"][1] - pn["z"][0], 2 * pn["r"] - 0.1, 2 * pn["r"]))
+    st = n["strip"]                                     # MK-27e: the screen pack across the channel
+    gy0, gy1 = st["y"][0] - PACK_G[0], st["y"][1] + PACK_G[0]
+    pc.cut(box(st["x"][0], st["x"][1], gy0, gy1, st["z"][1] - 0.01, st["z"][1] + PACK_G[1]))
+    g = raster_gcode(sbox(st["x"][0], -gy1, st["x"][1], -gy0), -st["z"][1], -(st["z"][1] + PACK_G[1]), 8, step=0.6,
+                     stepover=0.4)                      # starts below the face: go over its start clear of the part first
+    g = ["G0 Z%.3f" % (-zs + 5.0), next(ln for ln in g if ln.startswith("G0 X"))] + g
+    pc.features.append(dict(kind="custom_gcode", name="screen pack groove %.1f x %.1f deep in the channel's roof, "
+                            "across the slot (raster, 2 mm cutter)" % (gy1 - gy0, PACK_G[1]), axis="+z", tool=8,
+                            gcode=g))
     pc.setup("+Z", face=(2, zs + 12.0), outline=(2, zs - 0.3), label="top up: face to 14, outline with the feed boss, "
              "c'bores D, pin hole F", hold="vise on the bar's lower 3 mm")
-    pc.setup("-Z", face=(2, -zs), label="underside up: face to z 2, plenum, slot channel (raster), base-plate taps",
-             hold="vise on the outline A cut")
+    pc.setup("-Z", face=(2, -zs), label="underside up: face to z 2, plenum, slot channel (raster), the screen pack's "
+             "roof groove, base-plate taps", hold="vise on the outline A cut")
     pc.setup("+Y", label="exit face up: 30 distributor holes Ø1.5", hold="vise on the x ends")
     pc.setup("-Y", label="boss face up: feed socket and bore", hold="vise on the x ends")
     pc.tol += ["slot channel height 4.00 +-0.05 (with the base plate on), straight along x within 0.05",
@@ -2561,11 +2578,18 @@ def mk27():
                    blank=blank_box(x0_ - 6, x1_ + 6, y0_ - 6, y1_ + 6, 0.0, tp),
                    pos="part (x, y) = world (x, y); part z 0 = underside, on the block top")
         bp.solid = box(x0_, x1_, y0_, y1_, 0, tp)
+        if what == "nozzle":                          # the screen pack's floor groove (MK-27e)
+            bp.cut(box(st["x"][0], st["x"][1], gy0, gy1, tp - PACK_G[1], tp + 0.01))
+            bp.features.append(dict(kind="custom_gcode", name="screen pack groove %.1f x %.1f deep across the slot "
+                                    "(raster, 2 mm cutter)" % (gy1 - gy0, PACK_G[1]), axis="-z", tool=8,
+                                    gcode=raster_gcode(sbox(st["x"][0], gy0, st["x"][1], gy1), tp, tp - PACK_G[1], 8,
+                                                       step=0.6, stepover=0.4)))
         bp.hole("A", "clear", "M2", [(x, y, tp) for x, y in holes], through=True,
                 note="M2 screws: the %s's" % what + (" into the block, and the plate's own from below" if what == "nozzle"
                                                      else " into the block"))
         bp.setup("+Z", outline=(2, -0.3), label="on a sacrificial plate with double-sided tape (two screws through "
-                 "holes A once drilled): drill A, then the outline through; the faces as bought",
+                 "holes A once drilled): drill A, %sthe outline through; the faces as bought"
+                 % ("the screen pack's groove, " if what == "nozzle" else ""),
                  hold="double-sided tape on a faced sacrificial plate, then screws through A")
         bp.tol += ["thickness 2.00 +-0.05 as bought, not machined: the plate's top face is the floor of the %s's channel "
                    "(its %s height sits on it); measure the sheet before cutting" % (what, "slot" if what == "nozzle"
@@ -2583,6 +2607,41 @@ def mk27():
                            "manifold runs to 2 mm from the body's ends)"]
         bp.finish = "as cut; edges deburred"
         out.append(bp)
+    # ---- MK-27e: the screen pack (bought cloth, cut and stacked by hand) ----
+    nsc, mesh, wd = st["screens"]
+    pk = Piece("MK-27e", "MK-27", "T3 slot screen pack: %d x %.0f mesh 304 screens with 2 x 12 mesh spacers, 119.5 x 3.0 x "
+               "5.0" % (nsc, mesh), material="304 woven wire cloth", qty=1, route="hand: cut from bought wire cloth",
+               state="FT-1T3", stock=CLOTH_SRC, stock_pn=CLOTH_PN,
+               pos="part (x, y) = world (x, y); z above the powder plane: the pack stands z %.1f-%.1f, %.1f mm into a "
+                   "groove in the PEEK floor (MK-27b) and one in the nozzle's roof (MK-27a)"
+                   % (zs - PACK_G[1], st["z"][1] + PACK_G[1], PACK_G[1]))
+    pk.solid = box(-59.75, 59.75, st["y"][0], st["y"][1], zs - PACK_G[1], st["z"][1] + PACK_G[1])
+    pk.manual.append(("cut 3 strips of the 100 mesh and 2 of the 12 mesh, 119.5 x 5.0, along the weave (shear, or a "
+                      "knife on a plate); clip the corners 1 x 1 (the grooves' ends are R1); deburr", 25.0))
+    pk.manual.append(("stack fine / coarse / fine / coarse / fine, lay the pack in the roof groove with the body upside "
+                      "down, then the base plate", 10.0))
+    pk.tol += ["pack 3.0 thick (3 x 0.23 + 2 x 1.17): a light push fit in the %.1f grooves" % (gy1 - gy0),
+               "100 mesh: 0.0055 in. (0.14) openings, 30 % open; 12 mesh x 0.023 in.: 1.53 openings, 52 % open"]
+    pk.changes += ["new (the CFD's fix, ft_model noz_strip, 94e5d3f): %d screens of %.0f mesh 304 (%.3f wire) across the "
+                   "slot channel 4 mm after the web, y %.0f..%.0f" % (nsc, mesh, wd, st["y"][0], st["y"][1]),
+                   "held at their spacing by two 12 mesh 304 spacers in one stack, which stands %.1f mm into a %.1f "
+                   "x %.1f groove in the nozzle's roof (MK-27a, cut from below with the channel) and one in the PEEK "
+                   "base plate (MK-27b), both cut with the 2 mm end mill: no frame, no bonding, nothing to machine at "
+                   "0.2 mm" % (PACK_G[1], gy1 - gy0, PACK_G[1]),
+                   "the CAD needs no pocket for the flow: the pack fills the two 0.5 mm grooves. The CFD's porous strip "
+                   "should add the spacers' resistance (52 % open, 1.17 thick each)"]
+    pk.finish = "as cut; degreased"
+    out.append(pk)
+    # ---- MK-27f: the deflector pin (bought) ----
+    fp = Piece("MK-27f", "MK-27", "Deflector pin, Ø%g x %g dowel (m6) in the plenum on the feed's axis"
+               % (2 * pn["r"], pn["z"][1] - pn["z"][0]), material="416 stainless dowel pin, hardened", qty=1,
+               route="buy", state="FT-1T3", stock=PIN_SRC, stock_pn=PIN_PN,
+               pos="part (x, y) = world (x, y); z above the powder plane")
+    fp.solid = cyl(pn["r"], pn["z"][0], pn["z"][1], pn["x"], pn["y"])
+    fp.buy = "a stock m6 dowel pin"
+    fp.changes += ["new (the CFD's fix, ft_model noz_pin, 94e5d3f): pressed into MK-27a's hole F (reamed 4 H7) from the "
+                   "top until it bottoms on the base plate, flush at the top"]
+    out.append(fp)
     return out
 
 

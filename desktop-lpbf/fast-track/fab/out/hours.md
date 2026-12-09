@@ -60,10 +60,12 @@
 | MK-24s | Macor standoffs for the T3 block (4) | FT-1T3 | 4 | lathe (carbide, slow) or diamond saw + drill | 0 / 2 | 0 (0) | 0.0 | 0.25 | 1.00 | 0.53 | 0.40 | 2.3 | **2.2** | 3.5 |
 | MK-25 | T3 heater plate 112 x 51 x 24 | FT-1T3 | 1 | CNC mill | 3 / 0 | 12 (1) | 14.6 | 2.48 | 2.25 | 0.61 | 0.25 | 2.6 | **5.6** | 13.6 |
 | MK-26 | T3 substrates 112 x 51 x 6 (4) | FT-1T3 | 4 | CNC mill | 2 / 0 | 6 (4) | 5.9 | 1.79 | 1.50 | 0.17 | 0.40 | 1.9 | **3.9** | 5.4 |
-| MK-27a | T3 slot nozzle body 135 x 28 (120 x 4 slot, plenum, 30-hole distributor) | FT-1T3 | 1 | CNC mill | 4 / 0 | 36 (2) | 12.5 | 3.44 | 3.00 | 0.23 | 0.25 | 2.5 | **6.9** | 9.9 |
+| MK-27a | T3 slot nozzle body 135 x 28 (120 x 4 slot, plenum, 30-hole distributor) | FT-1T3 | 1 | CNC mill | 4 / 0 | 37 (2) | 18.9 | 3.46 | 3.00 | 0.33 | 0.25 | 2.6 | **7.0** | 10.2 |
 | MK-27c | T3 exhaust collector body 135 x 20 (125 x 6 opening, baffle, rear manifold, end ports) | FT-1T3 | 1 | CNC mill | 5 / 0 | 29 (0) | 8.6 | 3.94 | 3.75 | 0.15 | 0.25 | 2.8 | **8.1** | 11.9 |
-| MK-27b | Base plate for the T3 nozzle, 2.0 mm PEEK (135 x 28) | FT-1T3 | 1 | CNC mill | 1 / 0 | 4 (0) | 1.3 | 1.16 | 0.75 | 0.22 | 0.25 | 1.5 | **2.4** | 3.2 |
+| MK-27b | Base plate for the T3 nozzle, 2.0 mm PEEK (135 x 28) | FT-1T3 | 1 | CNC mill | 1 / 0 | 4 (0) | 7.7 | 1.16 | 0.75 | 0.33 | 0.25 | 1.6 | **2.5** | 3.4 |
 | MK-27d | Base plate for the T3 collector, 2.0 mm PEEK (135 x 20) | FT-1T3 | 1 | CNC mill | 1 / 0 | 2 (0) | 1.2 | 1.13 | 0.75 | 0.22 | 0.25 | 1.5 | **2.4** | 3.2 |
+| MK-27e | T3 slot screen pack: 3 x 100 mesh 304 screens with 2 x 12 mesh spacers, 119.5 x 3.0 x 5.0 | FT-1T3 | 1 | hand: cut from bought wire cloth | 0 / 0 | 0 (0) | 0.0 | 0.00 | 0.00 | 0.58 | 0.25 | 0.8 | **0.8** | 1.1 |
+| MK-27f | Deflector pin, Ø4 x 12 dowel (m6) in the plenum on the feed's axis | FT-1T3 | 1 | buy | 0 / 0 | 0 (0) | 0.0 | 0.00 | 0.00 | 0.00 | 0.10 | 0.0 | **0.1** | 0.1 |
 | MK-28a | T3 hopper wall A (with both end walls) | FT-1T3 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.58 | 0.25 | 1.3 | **1.3** | 1.6 |
 | MK-28b | T3 hopper wall B (with rivet flanges) | FT-1T3 | 1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0 (0) | 0.0 | 0.50 | 0.00 | 0.08 | 0.25 | 0.8 | **0.8** | 0.9 |
 | MK-28c | T3 cord clamp (4 x 57 x 40.5, screwed to wall A above the V) | FT-1T3 | 1 | CNC mill | 3 / 0 | 2 (2) | 4.3 | 2.33 | 2.25 | 0.08 | 0.25 | 2.0 | **4.9** | 7.2 |
@@ -81,9 +83,9 @@
 | S2 | 7 | 14.9 / 27.8 / 43.3 | 34.3 / **73.7** / 106.2 | - | $2,230 / 4,790 / 6,910 | 24.5 (54.8) |
 | FT-0 | 14 | 31.6 / 58.7 / 95.5 | 66.0 / **132.5** / 201.7 | 10-15 h | $4,290 / 8,610 / 13,110 | 58.7 (113.6) |
 | FT-1 | 9 | 15.4 / 32.9 / 46.5 | 81.3 / **165.4** / 248.2 | 25-40 h | $5,290 / 10,750 / 16,130 | 27.7 (141.2) |
-| FT-1T3 (after FT-1) | 20 | 43.2 / 88.8 / 137.8 | 124.5 / **254.2** / 386.0 | 40-60 h | $8,090 / 16,520 / 25,090 | 88.8 (230.1) |
+| FT-1T3 (after FT-1) | 22 | 44.2 / 90.0 / 139.4 | 125.5 / **255.4** / 387.6 | 40-60 h | $8,160 / 16,600 / 25,190 | 90.0 (231.2) |
 | FT-1V (after FT-1) | 14 | 32.3 / 62.7 / 91.3 | 113.6 / **228.0** / 339.4 | 30-48 h | $7,390 / 14,820 / 22,060 | 57.3 (198.6) |
-| every piece | 74 | | 156.8 / **316.9** / 477.2 | | $10,190 / 20,600 / 31,020 | 287.4 |
+| every piece | 76 | | 157.9 / **318.1** / 478.8 | | $10,260 / 20,670 / 31,130 | 288.6 |
 
 FT-1T3 and FT-1V each build on FT-1, so their cumulative figures do not include each other. Outside work (not in the hours): MK-24: wire EDM, outside: the 112.2 x 51.2 R5 bore (318 mm of path) and the 5 x 57 overflow slot (124 mm) through 40 mm of 6061, rough and two skims, $350-1,250, 6-16 working days (estimate, no shop asked: wire time from PR 339 §4.1 (FT-1T's 112.2 x 34.2 bore, 3-5 h) scaled by the cut length (x 1.56, same 40 mm); cost parts.csv F1e's $250-900 for the bore scaled by the cut area (x 1.39 with the slot); lead time fast_track.py's 6-16 working days).
 
@@ -95,6 +97,6 @@ Round 3, the reviewed case (review-r3.md section 4 per piece; programs fixed and
 | S2 | 34 / 2 | 46.0-58.5 | 55.2-74.8 | 34.3 / 73.7 / 106.2 |
 | FT-0 | 57 / 15 | 86.6-112.3 | 105.4-146.7 | 66.0 / 132.5 / 201.7 |
 | FT-1 | 74 / 15 | 107.2-139.0 | 129.4-179.7 | 81.3 / 165.4 / 248.2 |
-| FT-1T3 | 114 / 27 | 164.4-215.4 | 199.2-280.2 | 124.5 / 254.2 / 386.0 |
+| FT-1T3 | 114 / 27 | 165.9-217.7 | 201.1-283.6 | 125.5 / 255.4 / 387.6 |
 | FT-1V | 98 / 21 | 150.5-197.3 | 183.3-258.5 | 113.6 / 228.0 / 339.4 |
-| FT-1T3 alone | 40 / 12 | 57.2-76.4 | 69.9-100.5 | 43.2 / 88.8 / 137.8 |
+| FT-1T3 alone | 40 / 12 | 58.7-78.8 | 71.7-103.9 | 44.2 / 90.0 / 139.4 |
