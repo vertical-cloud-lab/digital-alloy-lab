@@ -1,43 +1,80 @@
-# Open decisions for Sterling, in one list (2026-12-05)
+# Decisions for Sterling, in one list (2026-12-05; decided 2026-12-09)
 
 For [PR #266](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/266) (issue #260). Sterling asked for every open
 decision in one place: round 6's seven, the README's four, new or used laser, and which machine is built first. Those are items
-1–13. Items 14–22 are decisions that came with the PRs folded in today, or that this fold surfaced. Each item gives the choice,
-what waits on it, and what I would pick. The picks are mine: nothing here has been built, quoted by a shop, or reviewed by BYU's
-Laser Safety Officer, EHS or export-control office. Sterling decided item 11 and the design half of item 16 on 2026-12-05; both
-are drawn and checked, and each entry says what was drawn. Items 9 and 10 were decided in the powder-recovery run of 2026-12-06,
-which Sterling asked to decide the overflow and its clamp; they are drawn and checked, and stand unless he overrules them. The
-same run wrote out item 17's step, which waits for his yes. Everything else is still open.
+1–13. Items 14–22 are decisions that came with the PRs folded in on 2026-12-05, or that the fold surfaced; item 23 came from
+the drawings run of 2026-12-06. Each item gives the choice, what waits on it, and the pick. Nothing here has been built, quoted
+by a shop, or reviewed by BYU's Laser Safety Officer, EHS or export-control office.
+
+**On 2026-12-09 Sterling answered the list:** items 1, 2, 4, 7, 8, 12, 13, 15, 16, 21 and 22 as suggested; item 14 confirmed;
+item 17 changed (a robot, not a person); item 18 at 20–63 µm, with a question about qualification; item 19 done; and the cam
+brackets (item 23) as the drawings run proposed. **Four stay open: 3, 5, 6 and 20.** Items 9, 10 and 11 and the design half of
+16 were decided earlier (2026-12-05 and 06). [Decided on 2026-12-09](#decided-on-2026-12-09) says what each decision unblocks
+and what was drawn for it.
 
 **BOM total: $88,256 – $177,860** (67 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
 the high end the premium one). At the design's spec it is $125.5k all new, $82.0k–87.6k with the laser chain and the other large
 items bought used, and $78.7k–84.3k with cheaper same-spec catalog parts as well ([`cost-scenarios.md`](cost-scenarios.md), on
-listings re-read on 2026-12-05).
+listings re-read on 2026-12-05). The 2026-12-09 changes move it; the new total is given when their re-runs finish.
 
-| # | Decision | Waits on it | My pick |
+| # | Decision | Waits on it | Decision, or pick if open |
 |---|---|---|---|
-| 1 | Which machine is built first: the fast track (PR 294) or this one | every order and the shop's time | the fast track's FT-1, with the used laser chain |
-| 2 | New or used laser | the schedule (12–15 weeks new, about 1 week used) and about $20k | used, tested inside its return window; keep IPG's quote open |
-| 3 | Is a PRC laser acceptable on the funds? And a used one? | items 1 and 2 | ask the funding office now; it decides item 2 |
-| 4 | Which plate size do the coupons need: Ø25, Ø50 or Ø75? | which build module is machined first, and whether tensile bars are in scope at all | Ø50 first; settle the tensile specimen with whoever tests |
-| 5 | Who are the LSO and EHS contacts? | the laser registration, the dust hazard analysis, every purchase of a laser | Sterling names them; the day-0 requests are drafted in PR 294 |
-| 6 | Which week is go/no-go? | whether to finish a build or buy a commercial unit | set it when item 1 is decided |
-| 7 | The layer camera's light outside the chamber, behind a new back-wall window | a port in the frame, so before the frame is machined | yes |
-| 8 | The upper inlet slot: its own feed, and a larger blower | the blower's order (G4) and the lid's drawing | yes: keep the slot and size the blower for 240 L/min |
+| 1 | Which machine is built first: the fast track (PR 294) or this one | every order and the shop's time | **decided 2026-12-09:** the fast track's FT-1, with the used laser chain |
+| 2 | New or used laser | the schedule (12–15 weeks new, about 1 week used) and about $20k | **decided 2026-12-09:** used, tested inside its return window; IPG's quote kept open. The purchase still waits on item 3 |
+| 3 | Is a PRC laser acceptable on the funds? And a used one? | items 1 and 2 | **open.** A question to the funding office is drafted ([`drafts/`](drafts/funding-office-prc-laser.md)); not sent |
+| 4 | Which plate size do the coupons need: Ø25, Ø50 or Ø75? | which build module is machined first, and whether tensile bars are in scope at all | **decided 2026-12-09:** Ø50 first; the tensile specimen to be settled with whoever tests |
+| 5 | Who are the LSO and EHS contacts? | the laser registration, the dust hazard analysis, every purchase of a laser | **open:** Sterling names them; the day-0 requests are drafted in PR 294 |
+| 6 | Which week is go/no-go? | whether to finish a build or buy a commercial unit | **open:** with item 1 decided, the natural point is FT-1's first coupons |
+| 7 | The layer camera's light outside the chamber, behind a new back-wall window | a port in the frame, so before the frame is machined | **decided 2026-12-09: yes.** Drawn in the default model; the LED bar is out of the chamber |
+| 8 | The upper inlet slot: its own feed, and a larger blower | the blower's order (G4) and the back wall's drawing | **decided 2026-12-09: yes:** keep the slot with its own feed, and size the blower for 240 L/min. Drawn |
 | 9 | How the overflow drains the slot's back end | the parts under the slot | **decided 2026-12-06:** no funnel; a bin the length of the slot, sealed to the floor's underside, drawn ([`powder-recovery.md`](powder-recovery.md) §3) |
 | 10 | The overflow's clamp, which the robot could not open | whether the robot can empty the overflow alone | **decided 2026-12-06:** two cam shafts with a crank each in place of the toggle clamp, drawn; the robot's bin job passes |
 | 11 | The door: keep the fixed, shimmed hinge, or redesign the latches | the door and frame drawings | **decided 2026-12-05:** keep the hinge; the door gets balance springs and a friction pack, drawn |
-| 12 | A gland plate with no screw in front of the rod end | the gland plates' drawings | accept it |
-| 13 | S25's handle: fit it before the rod, or change it | S25's assembly order | fit it before the rod |
-| 14 | Monitoring stays open-loop | what the control software may ever do; whether the machine is export-controlled | confirm, and ask BYU's export-control office before the coaxial sensors are ordered |
-| 15 | Line L4 now buys a shutter and a beam dump | $1,500 at the low end | keep both |
-| 16 | Cut the monitoring ports when the frame is machined, and buy steps 0–6 | two ports in the frame and one in the lid; $9,881–13,365 | cut the ports; buy the steps in order. **The purge tube and the feedthrough's way out under the side camera decided 2026-12-05, drawn;** the ports and steps still open |
-| 17 | Who moves powder from the atomizer's pot to a reservoir, and where | the first build with our own powder | a person in the glovebox for now. **The step is written out (2026-12-06,** [`modules.md`](modules.md) §3.1**):** twelve steps, one kit per alloy, BOM line P2; four checks before anything is bought |
-| 18 | The LPBF sieve cut: 15–63 µm (this folder) or 20–63 µm (PR 175) | the sieve order and every spreading number | 20–63 µm, and re-run the spreading numbers on it |
-| 19 | Merge PR 331 (the collection cup) and close PR 302 | the cup's parts order | merge 331, close 302 |
-| 20 | The fast track's own ten decisions | PR 294 | answer them there |
-| 21 | Narration for build animation v5 | the next video run | add it: it was asked for on 2026-11-19 and never done |
-| 22 | The README's older questions: the CubXL's scope, and which engraver | nothing, unless the engraver route comes back | drop the engraver; leave the CubXL until item 17 is defined |
+| 12 | A gland plate with no screw in front of the rod end | the gland plates' drawings | **decided 2026-12-09:** accepted |
+| 13 | S25's handle: fit it before the rod, or change it | S25's assembly order | **decided 2026-12-09:** fit it before the rod (operation A1 on S25) |
+| 14 | Monitoring stays open-loop | what the control software may ever do; whether the machine is export-controlled | **confirmed 2026-12-09.** The question to BYU's export-control office is drafted ([`drafts/`](drafts/export-control-coaxial-sensors.md)), not sent; it goes before the coaxial sensors are ordered |
+| 15 | Line L4 now buys a shutter and a beam dump | $1,500 at the low end | **decided 2026-12-09:** keep both |
+| 16 | Cut the monitoring ports when the frame is machined, and buy steps 0–6 | two ports in the frame and one in the lid; $9,881–13,365 | **decided 2026-12-09:** cut the ports; buy steps 0–6 in order; T5 stays out. The ports with their windows, the purge and the lid port's blank are in the default model (the purge tube and the side camera's feedthrough decided 2026-12-05) |
+| 17 | Who moves powder from the atomizer's pot to a reservoir, and where | the first build with our own powder | **decided 2026-12-09: a robot, not a person.** Redesigned in [`modules.md`](modules.md) §3.1; the hand procedure stays only as the fallback |
+| 18 | The LPBF sieve cut: 15–63 µm (this folder) or 20–63 µm (PR 175) | the sieve order and every spreading number | **decided 2026-12-09: 20–63 µm.** The qualification question is answered in [`powder-spec.md`](powder-spec.md); the spreading numbers are re-run |
+| 19 | Merge PR 331 (the collection cup) and close PR 302 | the cup's parts order | **done:** PR 331 merged into `main` (`e633e9f`); PR 302 closed |
+| 20 | The fast track's own ten decisions | PR 294 | **open:** answer them there |
+| 21 | Narration for build animation v5 | the next video run | **decided 2026-12-09:** add it. The script is in [`build-sequence.md`](build-sequence.md#narration-script); a later run records it with the re-rendered video |
+| 22 | The README's older questions: the CubXL's scope, and which engraver | nothing, unless the engraver route comes back | **decided 2026-12-09:** drop the engraver; leave the CubXL until item 17 is defined |
+| 23 | The bin's cam brackets: their Ø8 × 33 mm counterbores break through the back pair's legs (drawings run, 2026-12-06) | the brackets' drawing and machining | **decided 2026-12-09:** plain Ø4.5 holes, the screw head on the foot. Drawn |
+
+## Decided on 2026-12-09
+
+Sterling's answers, with what each unblocks. "Drawn" means the default model (`cad/lpbf_low.py`, no environment flags) has it
+since this run; [§ What the 2026-12-09 changes moved](#what-the-2026-12-09-changes-moved) has the re-runs.
+
+| # | Decision | What it unblocks | Still needed |
+|---|---|---|---|
+| 1 | FT-1 (PR 294) is built first, with the used laser chain | PR 294's orders and its shop hours come first; README §5's phases 0 and 1 become FT-0 and FT-1, and the engraver route drops out (item 22). This machine's long-lead work keeps moving: its plates and sheet parts can go out to vendors meanwhile ([`outsourcing.md`](outsourcing.md)) | the go/no-go week (item 6) |
+| 2 | A used laser, tested inside its return window; IPG's quote kept open | the returnable YLR-400-SM listing ([`cost-scenarios.md`](cost-scenarios.md) §1) and its acceptance test: fire into a dump at 10–100 % on a power meter, read the status registers, inspect the fiber end, and ask IPG about back-reflection protection and stand-alone use, all inside 30 days. If it fails, return it and order from IPG | item 3 first: whether used equipment is allowed on the funds |
+| 4 | Ø50 first | the M50 module's parts first (cylinder, honed Ø50.8 bore, rod, heater stack) and its honing quote; the M reservoir; S25 and L75 later | which tensile specimen (if any), settled with whoever tests, before the module is machined |
+| 7 | The layer light outside, behind the back-wall (BW) window | the BW port in the frame's 4th-axis setup; the LED bar and its feedthrough come out of the chamber, so BOM E5's FA11643 feedthrough and M6's bar are not bought. **Drawn** | the light's own choice (below, in the changes section) |
+| 8 | The upper slot kept, with its own feed; the blower sized for 240 L/min | the blower's order (G4: 240 L/min at about 2.5–4 kPa, gas-tight; still no catalog part found); the upper slot through the back wall at z 110–114 and its plenum, in the frame's 4th-axis setup. **Drawn** | a blower quote; a CFD re-run at z 110–114 (the CFD ran 114–118) |
+| 12 | The gland plate with no screw in front of the rod end, accepted | the gland plates' drawings as they are | check the squeeze on the first module with a feeler gauge |
+| 13 | S25's handle fitted before the rod | S25's assembly order (operation A1). **Changed in `operations.py`** | – |
+| 14 | Monitoring stays open-loop, confirmed | the rule for the control software (README §3.8); the question to the export-control office ([`drafts/export-control-coaxial-sensors.md`](drafts/export-control-coaxial-sensors.md)) | send it before the coaxial sensors (T2, T4 steps 5–6) are ordered |
+| 15 | L4 buys both the shutter and the beam dump | L4 at $2,008–2,508 as it stands | a quote for a ≥ 500 W shutter (no catalog part found) |
+| 16 | Cut the ports with the frame; buy steps 0–6 in order; T5 stays out | the LW and BW ports in the frame's 4th-axis setup and the LP bore in the lid, and step 0's parts with the frame. **Drawn** in the default model: the ports, their windows and clamps, the LW purge tube and its lever, and a blank on the LP port | the purge fitting's part (an envelope today); steps 1–6 as each one's question comes up |
+| 17 | A robot moves the powder, not a person | the station in [`modules.md`](modules.md) §3.1, which replaces the twelve hand steps; P2 is re-costed | its four checks, re-done for the station |
+| 18 | The sieve cut is 20–63 µm | the sieve stack (PR 175's, which cuts 20–63 µm); the spreading numbers re-run on it; a powder specification ([`powder-spec.md`](powder-spec.md)) | a measured PSD of our own powder |
+| 19 | Done: PR 331 merged into `main` (`e633e9f`), PR 302 closed | the collection cup's parts order (the atomizer's) | – |
+| 21 | Narration for the build animation | the script ([`build-sequence.md`](build-sequence.md#narration-script)); a later run records the voice and renders the video once, on this run's model | a voice and the render |
+| 22 | The engraver dropped; the CubXL left until item 17 is defined | README §7's engraver question is closed | the CubXL question, now that item 17 is a robot's job |
+| 23 | The bin's cam brackets: plain Ø4.5 holes, the screw head on the foot | the brackets' drawing and machining. **Drawn** | – |
+
+**Still open: 3** (a PRC laser, and a used one, on the funds: the question to the funding office is drafted in
+[`drafts/funding-office-prc-laser.md`](drafts/funding-office-prc-laser.md), not sent), **5** (who the LSO and EHS contacts are),
+**6** (the go/no-go week) and **20** (the fast track's ten, in PR 294).
+
+### What the 2026-12-09 changes moved
+
+The model changes for items 7, 8, 13, 16 and 23 are being drawn and re-checked in the run that recorded these
+decisions; this section is filled in when the re-runs finish.
 
 ## 1. Which machine is built first
 
@@ -173,7 +210,9 @@ Each blocks a drawing or an order.
       each crank's grip: 626 frames, none in collision, 34.9 s, the sliding bin 1.0 mm from its brackets, the elbow at 50.5 % of
       its torque limit ([`robot-ops.md`](robot-ops.md)). The module swap still passes on all three beside it (0.5 mm, as before).
       By hand the steps pass on M50, S25 and L75 (U4.7–U4.12, and A2.12–A2.20 for the assembly;
-      [`operations.md`](operations.md)). @@STATES10@@
+      [`operations.md`](operations.md)). In 140 combined states (a crank part-way round with the door open, the left crank with the
+      right one released, the released bin with the door at eight angles, the module on its way out) every overlap is a designed
+      contact (`analysis/mech/bin_states.py`, [`bin_states-M50.md`](analysis/out/mech/bin_states-M50.md)).
       The first two drawings did not pass: the robot could not turn L-handles on the shafts' axes, and a wider grip block
       clipped the build module ([`powder-recovery.md`](powder-recovery.md) §3 has the table).
     - **What it asks of the cell:** the chamber door is shut for the bin's steps (fully open it lies over the cranks; the door

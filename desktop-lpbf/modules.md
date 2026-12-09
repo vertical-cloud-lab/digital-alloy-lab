@@ -346,7 +346,10 @@ floor.
     with the brush cartridge. Four sweeps are new: the cam lobes, each crank's half turn, the bin's way out.
   - **Tightest new gaps:** the module's path 2.69 mm from the bin's cam brackets and 9.0 mm from its grip block; the sliding bin
     1.0 mm from its brackets and 2.0 mm from the outlet plenum; the left crank 4.0 mm from the bin's grip fin.
-  - **Robot and hand:** @@M5_ROB@@
+  - **Robot and hand:** the robot's 22 jobs pass with and without the monitoring hardware, every job that existed before with its
+    old figures; the bin job runs 626 frames in 34.9 s, 1.0 mm at its tightest, the elbow at 50.5 %, with 70 N at each crank's grip.
+    By hand M50 gives 105 pass / 1 warn / 22 fail (99 / 1 / 23 before) and 107 / 1 / 22 with the monitoring hardware; S25 and L75
+    give M50's results step for step over the ten operations the bin, the brush or the door touch ([`powder-recovery.md`](powder-recovery.md) §7).
   - **Mass:** 290.4 kg on the tray (291.1 before), process module 94.4 kg, tips at 0.68 g.
   - **Seals:** a full bin, 85 mm deep at its front end, is the deepest powder bed in the vacuum: the soft-pump start is V/S ≥ 24 s
     (16 s with the 47 mm jar), 1.4 min to 1 mbar ([`seals.md`](seals.md) §6).
