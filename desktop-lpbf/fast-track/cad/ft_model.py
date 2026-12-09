@@ -335,7 +335,7 @@ MADE = {
              "into MK-14, carries the X-LSM100B)",
     "MK-02": "window stack, 6061. Box (S2 on): Ø120 window ring with a Ø100 seat for Edmund #29-606 (Ø100 x 5 fused "
              "silica), retaining flange with the beam tube's spigot and 8 M4 flat heads, Ø120 inner clamp ring, "
-             "cover-slide holder with a Ø88 opening for a Ø101.6 x 1.1 slide. Cube (FT-1V): the round-2 Ø50.8 stack, "
+             "cover-slide holder with a Ø92 opening for a Ø101.6 x 1.1 slide. Cube (FT-1V): the round-2 Ø50.8 stack, "
              "the Ø44 holder and its drop tube",
     "MK-03": "Ø40 well block, 80 x 80 x 40 mm 6061, Ø40.00 bore, four Ø6.1 x 21 heater holes and a TC hole from -x, "
              "overflow slot (FT-0, FT-1V; a hand swap on FT-1)",
@@ -1103,7 +1103,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Deck screws into the bottom plate, M6 (4)", comp(dsc), C["ss_dark"], "MK-14", "cassette")
 
     # ---------------- window stack (S2 on) ----------------
-    # box: the Ø100 stack for the T3 plate (Edmund #29-606 window, Ø88 cover-slide holder, Ø88 beam tube); cube (FT-1V):
+    # box: the Ø100 stack for the T3 plate (Edmund #29-606 window, Ø92 cover-slide holder, Ø88 beam tube); cube (FT-1V):
     # the Ø50.8 stack. Each is centred on the beam footprint at its height (window_centre, cs_centre, tube_centre).
     if win_ring_z is not None:
         z = win_ring_z
@@ -1131,7 +1131,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             ring = tube(ro, ri, (wx, wy, z), "z", hr).cut(cyl(wd / 2 + 0.25, (wx, wy, z + 2), "z", hr))
             add("Window ring, Ø100 seat (MK-02)", ring, C["alu"], "MK-02", "enclosure")
             add("Window, Ø100 x 5 fused silica, broadband NIR II (Edmund #29-606)", cyl(wd / 2, (wx, wy, z + 2), "z", wt),
-                C["glass"], "L8", "enclosure", opacity=0.5)
+                C["glass"], "L8b", "enclosure", opacity=0.5)
             zf = z + hr
             fl_ = tube(ro, ri, (wx, wy, zf), "z", 6)
             r_scr, n_scr = 55.5, 8
@@ -1161,7 +1161,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         holder = holder.cut(box(csx, csx + cs_ro + 5, csy - sl_r - 0.3, csy + sl_r + 0.3, zs - 0.1,
                                 zs + sl_t + 0.1))                               # slide goes in from +x
         add(cs_name, holder, C["alu"], "MK-02", "enclosure")
-        add(sl_name, cyl(sl_r, (csx, csy, zs), "z", sl_t), C["glass"], "L8", "enclosure", opacity=0.5)
+        add(sl_name, cyl(sl_r, (csx, csy, zs), "z", sl_t), C["glass"], "L8" if cube else "L8b", "enclosure", opacity=0.5)
         # beam tube in two parts (fixes round 1's captive tube): a collar clamped on the lens body with a floor ring,
         # and a centre section split lengthwise (in the y-z plane) in two half-shells held by 2 toggle clamps. The
         # section butts on the window flange below and the collar's floor ring above, and both ends overlap a 3 mm
@@ -1337,8 +1337,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         yr, x0r, half = rc["y"], rc["x0"], rc["travel"] / 2
         fixed, car = VEN.zaber_x_lsm(rc["stage"], hx - x0r, parts=True)
         Tr = V(x0r, yr, z0)
-        add(f"Zaber {rc['stage']} recoater stage", fixed.translate(Tr), C["zaber"], "M1c", "recoater")
-        add("X-LSM carriage", car.translate(Tr), C["zaber_top"], "M1c", "recoater", "recoater")
+        m1 = "M1d" if rc["stage"].startswith("X-LSM150") else "M1c"      # parts.csv: M1d X-LSM150B, M1c X-LSM100B
+        add(f"Zaber {rc['stage']} recoater stage", fixed.translate(Tr), C["zaber"], m1, "recoater")
+        add("X-LSM carriage", car.translate(Tr), C["zaber_top"], m1, "recoater", "recoater")
         car_top = z0 + P["rc_h"]
         if bed == "t3":                       # FT-1T3's hopper: 57 mm blade (the plate's 51 + 3 a side), ~120 cm3
             (hl, hw_, hh_), hy, vz, mk = T3["hopper"], T3["c"][1], T3["hopper_v"], "MK-28"
@@ -1389,7 +1390,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         else:
             m8 = polyline_pipe([(cx_, cy_, z0 + 12.2), (cx_, cy_ + 20, z0 + 12.2), (-88.0, yc + P["cube_in"] / 2 - 20,
                                 L["cube_c"] - 60), (-88.0, yc + P["cube_in"] / 2 - 4, L["cube_c"] - 60)], 2.5)
-        add("Recoater M8 data and power cable", m8, C["cable"], "M1c", "recoater")
+        add("Recoater M8 data and power cable", m8, C["cable"], m1, "recoater")
 
     # ---------------- piston drive (FT-1, FT-1V) ----------------
     if has_stages:

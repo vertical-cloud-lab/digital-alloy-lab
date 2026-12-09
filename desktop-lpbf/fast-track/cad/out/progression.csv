@@ -2,7 +2,7 @@ scenario,task,state,start_low_d,start_high_d,finish_low_d,finish_high_d,basis
 "A: stages on PCards, cube ordered on day 0",used optics chain arrives,orders,0,0,3,8,eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)
 "A: stages on PCards, cube ordered on day 0",McMaster stock and hardware,orders,0,0,1,2,McMaster: most orders arrive same or next day
 "A: stages on PCards, cube ordered on day 0",safety parts and eyewear,orders,0,0,2,5,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"
-"A: stages on PCards, cube ordered on day 0","window, cover slides, beam dump (Edmund, Thorlabs)",orders,0,0,2,5,Edmund 38-990 '5 In Stock'; Thorlabs in-stock items
+"A: stages on PCards, cube ordered on day 0","window, cover slides, beam dump (Edmund, Thorlabs)",orders,0,0,2,5,"Edmund #29-606 (FT-1T3's Ø100 window, S2 on): stock not read (US site blocked, UK 'CONTACT US', 2026-12-09; estimate as round 3's 38-990 '5 In Stock'); Thorlabs in-stock items"
 "A: stages on PCards, cube ordered on day 0",O2 analyzers arrive,orders,0,0,4,10,"eBay window Dec 1-7 (Alpha Omega Series 3000, read 2026-11-27); Kele OX-6 lead time not read (estimate)"
 "A: stages on PCards, cube ordered on day 0",argon cylinder and regulator,orders,0,0,2,5,estimate (gas supplier delivery; McMaster regulator next day)
 "A: stages on PCards, cube ordered on day 0",RTC4 card + PC and software,orders,0,0,3,7,"eBay 366737163447 'Estimated between Wed, Dec 2 and Tue, Dec 8' (read 2026-11-27); lab PC with a PCIe slot"
@@ -23,21 +23,26 @@ scenario,task,state,start_low_d,start_high_d,finish_low_d,finish_high_d,basis
 "A: stages on PCards, cube ordered on day 0",FT-0 FIRST TRACKS,FT-0,11.2,32.6,12.2,34.6,milestone
 "A: stages on PCards, cube ordered on day 0",FT-0 hand-spread layers and pads,FT-0,12.2,34.6,14.2,38.6,estimate
 "A: stages on PCards, cube ordered on day 0",FT-1 parts made,FT-1,9.2,28.6,11.1,35.2,"fab/out/hours.json: 15.4-32.9 shop h (fast_track.shop_days, estimate)"
-"A: stages on PCards, cube ordered on day 0",stages arrive,orders,0,0,3,10,"Zaber X-LSM100B 'Lead Time 1-5 Days' (read 2026-11-27) + Thorlabs MTS50/M-Z8 'Available Today'; each vendor under $3,500"
+"A: stages on PCards, cube ordered on day 0",stages arrive,orders,0,0,3,10,"Zaber X-LSM150B 'Lead Time: 1-5 Days' (read 2026-12-09; longer over the holidays until Jan 4, 2027) + Thorlabs MTS50/M-Z8 'Available Today'; each vendor under $3,500"
 "A: stages on PCards, cube ordered on day 0",FT-0 -> FT-1 upgrade,FT-1,11.2,35.2,12.2,37.2,"estimate: tube half-shells off and door open, collar off, rod clamped in the rod-end block on the stage, recoater on the deck, four block heaters in"
 "A: stages on PCards, cube ordered on day 0",FT-1 re-commission,FT-1,12.2,37.2,13.2,39.2,"estimate: purge, heat both, home stages, interlocks"
 "A: stages on PCards, cube ordered on day 0","FT-1 powder layers: dose, spread, pads",FT-1,13.2,39.2,16.2,44.2,estimate
 "A: stages on PCards, cube ordered on day 0",FT-1 FIRST COUPONS,FT-1,16.2,44.2,18.2,49.2,milestone
+"A: stages on PCards, cube ordered on day 0",FT-1T3 pieces made,FT-1,11.1,35.2,16.1,47.2,"parts.csv F2d: 40-60 shop h (PR 339 §4.1, estimate) after FT-1's pieces, at 8-5 h a working day"
+"A: stages on PCards, cube ordered on day 0","T3 bore, wire EDM (outside)",orders,1,2,7,18,"estimate: the block's blank sawn and drilled for the wire (1 day), then a wire-EDM shop's 1-3 weeks (not quoted; parts.csv F1e)"
+"A: stages on PCards, cube ordered on day 0",argon for 86 L/min,orders,0,0,5,10,"parts.csv G1b-G3b: the Dwyer RMC-104's '1 to 2 Weeks' (Global Test Supply, 2026-12-09); the regulator, fittings, second cylinder and manifold: estimate (stock items)"
+"A: stages on PCards, cube ordered on day 0","FT-1T3 bed in, 86 L/min commissioning",FT-1,18.2,49.2,19.2,52.2,"estimate: swap the bed, check the box's pressure against the exhaust budget (fast_track.py gas_line()), heat"
+"A: stages on PCards, cube ordered on day 0",FT-1 FIRST BARS,FT-1,19.2,52.2,20.2,54.2,milestone: one 4.1 h build of three E8 blanks (PR 339 §10.2)
 "A: stages on PCards, cube ordered on day 0","pump, KF parts, Pirani, feedthroughs",FT-1V,0,0,2,7,"fast_track.py (McMaster next day, or used IDP-3)"
 "A: stages on PCards, cube ordered on day 0",cube frame and plates arrive (PO),orders,0,0,11,16,Ideal Vacuum 'Available now' (2026-11-25) + BYU PO + LTL (fast_track.py)
 "A: stages on PCards, cube ordered on day 0",cube plates machined,FT-1V,11,16,13.3,22.8,"fab/out/hours.json: 18.1-33.8 shop h (fast_track.shop_days, estimate)"
-"A: stages on PCards, cube ordered on day 0",FT-1 -> FT-1V transfer,FT-1V,16.2,44.2,17.2,46.2,"estimate: see the sequence below; cassette, gland, window stack across; optics up 21 mm"
+"A: stages on PCards, cube ordered on day 0",FT-1 -> FT-1V transfer,FT-1V,16.2,44.2,17.2,46.2,"estimate: see the sequence below; the Ø40 set, its plate-and-rod and the gland across onto the cube's own 245 mm deck (X-LSM100B) under its Ø50.8 window stack; optics up 21 mm"
 "A: stages on PCards, cube ordered on day 0",FT-1V leak check and pump-purge,FT-1V,17.2,46.2,19.2,50.2,fast_track.py
 "A: stages on PCards, cube ordered on day 0",FT-1V FIRST COUPONS (< 100 ppm),FT-1V,19.2,50.2,21.2,55.2,milestone
 "B: stages on PCards, cube ordered after FT-0's O2 log",used optics chain arrives,orders,0,0,3,8,eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)
 "B: stages on PCards, cube ordered after FT-0's O2 log",McMaster stock and hardware,orders,0,0,1,2,McMaster: most orders arrive same or next day
 "B: stages on PCards, cube ordered after FT-0's O2 log",safety parts and eyewear,orders,0,0,2,5,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"
-"B: stages on PCards, cube ordered after FT-0's O2 log","window, cover slides, beam dump (Edmund, Thorlabs)",orders,0,0,2,5,Edmund 38-990 '5 In Stock'; Thorlabs in-stock items
+"B: stages on PCards, cube ordered after FT-0's O2 log","window, cover slides, beam dump (Edmund, Thorlabs)",orders,0,0,2,5,"Edmund #29-606 (FT-1T3's Ø100 window, S2 on): stock not read (US site blocked, UK 'CONTACT US', 2026-12-09; estimate as round 3's 38-990 '5 In Stock'); Thorlabs in-stock items"
 "B: stages on PCards, cube ordered after FT-0's O2 log",O2 analyzers arrive,orders,0,0,4,10,"eBay window Dec 1-7 (Alpha Omega Series 3000, read 2026-11-27); Kele OX-6 lead time not read (estimate)"
 "B: stages on PCards, cube ordered after FT-0's O2 log",argon cylinder and regulator,orders,0,0,2,5,estimate (gas supplier delivery; McMaster regulator next day)
 "B: stages on PCards, cube ordered after FT-0's O2 log",RTC4 card + PC and software,orders,0,0,3,7,"eBay 366737163447 'Estimated between Wed, Dec 2 and Tue, Dec 8' (read 2026-11-27); lab PC with a PCIe slot"
@@ -58,21 +63,26 @@ scenario,task,state,start_low_d,start_high_d,finish_low_d,finish_high_d,basis
 "B: stages on PCards, cube ordered after FT-0's O2 log",FT-0 FIRST TRACKS,FT-0,11.2,32.6,12.2,34.6,milestone
 "B: stages on PCards, cube ordered after FT-0's O2 log",FT-0 hand-spread layers and pads,FT-0,12.2,34.6,14.2,38.6,estimate
 "B: stages on PCards, cube ordered after FT-0's O2 log",FT-1 parts made,FT-1,9.2,28.6,11.1,35.2,"fab/out/hours.json: 15.4-32.9 shop h (fast_track.shop_days, estimate)"
-"B: stages on PCards, cube ordered after FT-0's O2 log",stages arrive,orders,0,0,3,10,"Zaber X-LSM100B 'Lead Time 1-5 Days' (read 2026-11-27) + Thorlabs MTS50/M-Z8 'Available Today'; each vendor under $3,500"
+"B: stages on PCards, cube ordered after FT-0's O2 log",stages arrive,orders,0,0,3,10,"Zaber X-LSM150B 'Lead Time: 1-5 Days' (read 2026-12-09; longer over the holidays until Jan 4, 2027) + Thorlabs MTS50/M-Z8 'Available Today'; each vendor under $3,500"
 "B: stages on PCards, cube ordered after FT-0's O2 log",FT-0 -> FT-1 upgrade,FT-1,11.2,35.2,12.2,37.2,"estimate: tube half-shells off and door open, collar off, rod clamped in the rod-end block on the stage, recoater on the deck, four block heaters in"
 "B: stages on PCards, cube ordered after FT-0's O2 log",FT-1 re-commission,FT-1,12.2,37.2,13.2,39.2,"estimate: purge, heat both, home stages, interlocks"
 "B: stages on PCards, cube ordered after FT-0's O2 log","FT-1 powder layers: dose, spread, pads",FT-1,13.2,39.2,16.2,44.2,estimate
 "B: stages on PCards, cube ordered after FT-0's O2 log",FT-1 FIRST COUPONS,FT-1,16.2,44.2,18.2,49.2,milestone
+"B: stages on PCards, cube ordered after FT-0's O2 log",FT-1T3 pieces made,FT-1,11.1,35.2,16.1,47.2,"parts.csv F2d: 40-60 shop h (PR 339 §4.1, estimate) after FT-1's pieces, at 8-5 h a working day"
+"B: stages on PCards, cube ordered after FT-0's O2 log","T3 bore, wire EDM (outside)",orders,1,2,7,18,"estimate: the block's blank sawn and drilled for the wire (1 day), then a wire-EDM shop's 1-3 weeks (not quoted; parts.csv F1e)"
+"B: stages on PCards, cube ordered after FT-0's O2 log",argon for 86 L/min,orders,0,0,5,10,"parts.csv G1b-G3b: the Dwyer RMC-104's '1 to 2 Weeks' (Global Test Supply, 2026-12-09); the regulator, fittings, second cylinder and manifold: estimate (stock items)"
+"B: stages on PCards, cube ordered after FT-0's O2 log","FT-1T3 bed in, 86 L/min commissioning",FT-1,18.2,49.2,19.2,52.2,"estimate: swap the bed, check the box's pressure against the exhaust budget (fast_track.py gas_line()), heat"
+"B: stages on PCards, cube ordered after FT-0's O2 log",FT-1 FIRST BARS,FT-1,19.2,52.2,20.2,54.2,milestone: one 4.1 h build of three E8 blanks (PR 339 §10.2)
 "B: stages on PCards, cube ordered after FT-0's O2 log","pump, KF parts, Pirani, feedthroughs",FT-1V,0,0,2,7,"fast_track.py (McMaster next day, or used IDP-3)"
 "B: stages on PCards, cube ordered after FT-0's O2 log",cube frame and plates arrive (PO),orders,11.2,32.6,22.2,48.6,ordered only if FT-0's first purge stalls above the target
 "B: stages on PCards, cube ordered after FT-0's O2 log",cube plates machined,FT-1V,22.2,48.6,24.5,55.4,"fab/out/hours.json: 18.1-33.8 shop h (fast_track.shop_days, estimate)"
-"B: stages on PCards, cube ordered after FT-0's O2 log",FT-1 -> FT-1V transfer,FT-1V,24.5,55.4,25.5,57.4,"estimate: see the sequence below; cassette, gland, window stack across; optics up 21 mm"
+"B: stages on PCards, cube ordered after FT-0's O2 log",FT-1 -> FT-1V transfer,FT-1V,24.5,55.4,25.5,57.4,"estimate: see the sequence below; the Ø40 set, its plate-and-rod and the gland across onto the cube's own 245 mm deck (X-LSM100B) under its Ø50.8 window stack; optics up 21 mm"
 "B: stages on PCards, cube ordered after FT-0's O2 log",FT-1V leak check and pump-purge,FT-1V,25.5,57.4,27.5,61.4,fast_track.py
 "B: stages on PCards, cube ordered after FT-0's O2 log",FT-1V FIRST COUPONS (< 100 ppm),FT-1V,27.5,61.4,29.5,66.4,milestone
 "C: both stages on one Zaber PO, cube after the O2 log",used optics chain arrives,orders,0,0,3,8,eBay windows to 84602 read 2026-11-27 (Nov 30-Dec 3) and LTL freight for the laser (estimate)
 "C: both stages on one Zaber PO, cube after the O2 log",McMaster stock and hardware,orders,0,0,1,2,McMaster: most orders arrive same or next day
 "C: both stages on one Zaber PO, cube after the O2 log",safety parts and eyewear,orders,0,0,2,5,"Digi-Key in stock (D4NS-2CF 360 in stock, 2026-11-27) / Thorlabs LG1 'Available: Today'"
-"C: both stages on one Zaber PO, cube after the O2 log","window, cover slides, beam dump (Edmund, Thorlabs)",orders,0,0,2,5,Edmund 38-990 '5 In Stock'; Thorlabs in-stock items
+"C: both stages on one Zaber PO, cube after the O2 log","window, cover slides, beam dump (Edmund, Thorlabs)",orders,0,0,2,5,"Edmund #29-606 (FT-1T3's Ø100 window, S2 on): stock not read (US site blocked, UK 'CONTACT US', 2026-12-09; estimate as round 3's 38-990 '5 In Stock'); Thorlabs in-stock items"
 "C: both stages on one Zaber PO, cube after the O2 log",O2 analyzers arrive,orders,0,0,4,10,"eBay window Dec 1-7 (Alpha Omega Series 3000, read 2026-11-27); Kele OX-6 lead time not read (estimate)"
 "C: both stages on one Zaber PO, cube after the O2 log",argon cylinder and regulator,orders,0,0,2,5,estimate (gas supplier delivery; McMaster regulator next day)
 "C: both stages on one Zaber PO, cube after the O2 log",RTC4 card + PC and software,orders,0,0,3,7,"eBay 366737163447 'Estimated between Wed, Dec 2 and Tue, Dec 8' (read 2026-11-27); lab PC with a PCIe slot"
@@ -93,14 +103,19 @@ scenario,task,state,start_low_d,start_high_d,finish_low_d,finish_high_d,basis
 "C: both stages on one Zaber PO, cube after the O2 log",FT-0 FIRST TRACKS,FT-0,11.2,32.6,12.2,34.6,milestone
 "C: both stages on one Zaber PO, cube after the O2 log",FT-0 hand-spread layers and pads,FT-0,12.2,34.6,14.2,38.6,estimate
 "C: both stages on one Zaber PO, cube after the O2 log",FT-1 parts made,FT-1,9.2,28.6,11.1,35.2,"fab/out/hours.json: 15.4-32.9 shop h (fast_track.shop_days, estimate)"
-"C: both stages on one Zaber PO, cube after the O2 log",stages arrive,orders,0,0,11,20,"both Zaber stages (X-VSR20A, X-LSM100B) on one PO: BYU PO 10-14 days + 1-5 days + transit"
+"C: both stages on one Zaber PO, cube after the O2 log",stages arrive,orders,0,0,11,20,"both Zaber stages (X-VSR20A, X-LSM150B) on one PO: BYU PO 10-14 days + 1-5 days + transit"
 "C: both stages on one Zaber PO, cube after the O2 log",FT-0 -> FT-1 upgrade,FT-1,11.2,35.2,12.2,37.2,"estimate: tube half-shells off and door open, collar off, rod clamped in the rod-end block on the stage, recoater on the deck, four block heaters in"
 "C: both stages on one Zaber PO, cube after the O2 log",FT-1 re-commission,FT-1,12.2,37.2,13.2,39.2,"estimate: purge, heat both, home stages, interlocks"
 "C: both stages on one Zaber PO, cube after the O2 log","FT-1 powder layers: dose, spread, pads",FT-1,13.2,39.2,16.2,44.2,estimate
 "C: both stages on one Zaber PO, cube after the O2 log",FT-1 FIRST COUPONS,FT-1,16.2,44.2,18.2,49.2,milestone
+"C: both stages on one Zaber PO, cube after the O2 log",FT-1T3 pieces made,FT-1,11.1,35.2,16.1,47.2,"parts.csv F2d: 40-60 shop h (PR 339 §4.1, estimate) after FT-1's pieces, at 8-5 h a working day"
+"C: both stages on one Zaber PO, cube after the O2 log","T3 bore, wire EDM (outside)",orders,1,2,7,18,"estimate: the block's blank sawn and drilled for the wire (1 day), then a wire-EDM shop's 1-3 weeks (not quoted; parts.csv F1e)"
+"C: both stages on one Zaber PO, cube after the O2 log",argon for 86 L/min,orders,0,0,5,10,"parts.csv G1b-G3b: the Dwyer RMC-104's '1 to 2 Weeks' (Global Test Supply, 2026-12-09); the regulator, fittings, second cylinder and manifold: estimate (stock items)"
+"C: both stages on one Zaber PO, cube after the O2 log","FT-1T3 bed in, 86 L/min commissioning",FT-1,18.2,49.2,19.2,52.2,"estimate: swap the bed, check the box's pressure against the exhaust budget (fast_track.py gas_line()), heat"
+"C: both stages on one Zaber PO, cube after the O2 log",FT-1 FIRST BARS,FT-1,19.2,52.2,20.2,54.2,milestone: one 4.1 h build of three E8 blanks (PR 339 §10.2)
 "C: both stages on one Zaber PO, cube after the O2 log","pump, KF parts, Pirani, feedthroughs",FT-1V,0,0,2,7,"fast_track.py (McMaster next day, or used IDP-3)"
 "C: both stages on one Zaber PO, cube after the O2 log",cube frame and plates arrive (PO),orders,11.2,32.6,22.2,48.6,ordered only if FT-0's first purge stalls above the target
 "C: both stages on one Zaber PO, cube after the O2 log",cube plates machined,FT-1V,22.2,48.6,24.5,55.4,"fab/out/hours.json: 18.1-33.8 shop h (fast_track.shop_days, estimate)"
-"C: both stages on one Zaber PO, cube after the O2 log",FT-1 -> FT-1V transfer,FT-1V,24.5,55.4,25.5,57.4,"estimate: see the sequence below; cassette, gland, window stack across; optics up 21 mm"
+"C: both stages on one Zaber PO, cube after the O2 log",FT-1 -> FT-1V transfer,FT-1V,24.5,55.4,25.5,57.4,"estimate: see the sequence below; the Ø40 set, its plate-and-rod and the gland across onto the cube's own 245 mm deck (X-LSM100B) under its Ø50.8 window stack; optics up 21 mm"
 "C: both stages on one Zaber PO, cube after the O2 log",FT-1V leak check and pump-purge,FT-1V,25.5,57.4,27.5,61.4,fast_track.py
 "C: both stages on one Zaber PO, cube after the O2 log",FT-1V FIRST COUPONS (< 100 ppm),FT-1V,27.5,61.4,29.5,66.4,milestone

@@ -50,7 +50,10 @@ ORDERS = {
     "used optics chain arrives": T("orders", *F.COMMON["used optics chain arrives"]),
     "McMaster stock and hardware": T("orders", *F.COMMON["McMaster stock and hardware"]),
     "safety parts and eyewear": T("orders", *F.COMMON["safety parts and eyewear"]),
-    "window, cover slides, beam dump (Edmund, Thorlabs)": T("orders", (2, 5), [], "Edmund 38-990 '5 In Stock'; Thorlabs in-stock items"),
+    "window, cover slides, beam dump (Edmund, Thorlabs)": T("orders", (2, 5), [], "Edmund #29-606 (FT-1T3's Ø100 window, "
+                                                            "S2 on): stock not read (US site blocked, UK 'CONTACT US', "
+                                                            "2026-12-09; estimate as round 3's 38-990 '5 In Stock'); "
+                                                            "Thorlabs in-stock items"),
     O2: T("orders", *O2_T),
     "argon cylinder and regulator": T("orders", *F.COMMON["argon cylinder and regulator"]),
     RTC: T("orders", *RTC_T),
@@ -100,21 +103,32 @@ PATH = {
     "FT-1 re-commission": T("FT-1", (1, 2), ["FT-0 -> FT-1 upgrade"], "estimate: purge, heat both, home stages, interlocks"),
     "FT-1 powder layers: dose, spread, pads": T("FT-1", (3, 5), ["FT-1 re-commission", "FT-0 FIRST TRACKS"], "estimate"),
     "FT-1 FIRST COUPONS": T("FT-1", (2, 5), ["FT-1 powder layers: dose, spread, pads"], "milestone"),
+    # FT-1T3 (2026-12-09): the three-bar bed goes in after the first coupons on the Ø40 (fast_track.py t3_tasks())
+    "FT-1T3 pieces made": T("FT-1", F.T3_TASKS["T3 pieces made"][0], ["FT-1 parts made"], F.T3_TASKS["T3 pieces made"][2]),
+    "T3 bore, wire EDM (outside)": T("orders", *F.T3_TASKS["T3 bore, wire EDM (outside)"]),
+    "argon for 86 L/min": T("orders", *F.T3_TASKS["argon for 86 L/min"]),
+    "FT-1T3 bed in, 86 L/min commissioning": T("FT-1", F.T3_TASKS["T3 bed in, 86 L/min commissioning"][0],
+                                               ["FT-1 FIRST COUPONS", "FT-1T3 pieces made", "T3 bore, wire EDM (outside)",
+                                                "argon for 86 L/min"],
+                                               F.T3_TASKS["T3 bed in, 86 L/min commissioning"][2]),
+    "FT-1 FIRST BARS": T("FT-1", F.T3_TASKS["FIRST BARS"][0], ["FT-1T3 bed in, 86 L/min commissioning"],
+                         F.T3_TASKS["FIRST BARS"][2]),
     # FT-1V
     "pump, KF parts, Pirani, feedthroughs": T("FT-1V", (2, 7), [], "fast_track.py (McMaster next day, or used IDP-3)"),
     "cube plates machined": T("FT-1V", _shop("FT-1V", ((2, 3), "estimate: MK-13, MK-14"))[0],
                               ["cube frame and plates arrive (PO)"], _shop("FT-1V", ((2, 3), "estimate: MK-13, MK-14"))[1]),
     "FT-1 -> FT-1V transfer": T("FT-1V", (1, 2), ["cube plates machined", "pump, KF parts, Pirani, feedthroughs",
                                                 "FT-1 powder layers: dose, spread, pads"],
-                                "estimate: see the sequence below; cassette, gland, window stack across; optics up 21 mm"),
+                                "estimate: see the sequence below; the Ø40 set, its plate-and-rod and the gland across "
+                                "onto the cube's own 245 mm deck (X-LSM100B) under its Ø50.8 window stack; optics up 21 mm"),
     "FT-1V leak check and pump-purge": T("FT-1V", (2, 4), ["FT-1 -> FT-1V transfer"], "fast_track.py"),
     "FT-1V FIRST COUPONS (< 100 ppm)": T("FT-1V", (2, 5), ["FT-1V leak check and pump-purge"], "milestone"),
 }
 
 STAGES = {
-    "PCard": T("orders", (3, 10), [], "Zaber X-LSM100B 'Lead Time 1-5 Days' (read 2026-11-27) + Thorlabs MTS50/M-Z8 "
-                                     "'Available Today'; each vendor under $3,500"),
-    "PO": T("orders", (11, 20), [], "both Zaber stages (X-VSR20A, X-LSM100B) on one PO: BYU PO 10-14 days + 1-5 days "
+    "PCard": T("orders", (3, 10), [], "Zaber X-LSM150B 'Lead Time: 1-5 Days' (read 2026-12-09; longer over the holidays "
+                                     "until Jan 4, 2027) + Thorlabs MTS50/M-Z8 'Available Today'; each vendor under $3,500"),
+    "PO": T("orders", (11, 20), [], "both Zaber stages (X-VSR20A, X-LSM150B) on one PO: BYU PO 10-14 days + 1-5 days "
                                   "+ transit"),
 }
 CUBE = {
@@ -130,7 +144,7 @@ SCENARIOS = {
 }
 
 MILESTONES = ("S1 guide-laser and scanner checks", "S2 FULL POWER INTO THE DUMP", "FT-0 FIRST TRACKS",
-              "FT-1 FIRST COUPONS", "FT-1V FIRST COUPONS (< 100 ppm)")
+              "FT-1 FIRST COUPONS", "FT-1 FIRST BARS", "FT-1V FIRST COUPONS (< 100 ppm)")
 COLORS = {"orders": "#8c96a0", "approvals": "#b9b9b9", "S1": "#5b7fb5", "S2": "#8e6bbf", "FT-0": "#e08a3c",
           "FT-1": "#3a9a5b", "FT-1V": "#2a9fb0"}
 
@@ -155,12 +169,15 @@ def run():
 # Parts.csv lines by the first state that needs them (S1 = the optics bench)
 FIRST_STATE = {
     "S1": ["L1", "L2", "L3", "L4", "L5", "L5b", "L6", "L7", "L10", "L11", "C1", "E4", "S2", "MON4"],
-    "S2": ["L8", "L9", "E1", "S1", "S5", "S6", "C2", "C3", "C4", "MON6"],
+    "S2": ["L8b", "L9", "E1", "S1", "S5", "S6", "C2", "C3", "C4", "MON6"],
     "FT-0": ["H1", "H2", "H3", "H4", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "E6", "M4", "S3", "S4", "F1",
              "F2a", "P1", "MON1", "MON2", "MON3", "MON7", "MON8"],
-    "FT-1": ["M1c", "M2", "M3", "H5", "C5", "F2b", "MON5"],
-    "FT-1V": ["E2", "E3", "E5", "F2c"],
+    "FT-1": ["M1d", "M2", "M3", "H5", "C5", "F2b", "MON5",
+             # FT-1T3 (2026-12-09): the T3 bed, its argon line and the Ø25 set
+             "H2b", "H4b", "G1b", "G2b", "G3b", "F1t", "F1e", "F2d", "MON1b"],
+    "FT-1V": ["E2", "E3", "E5", "F2c", "M1c", "L8"],     # FT-1V's cube keeps the X-LSM100B and the Ø50.8 window
 }
+REPLACES = {"H2b": "H2", "G3b": "G3"}                    # FT-1 swaps these for FT-0's: count the difference
 
 
 def spend():
@@ -183,11 +200,16 @@ def spend():
                 lo += float(r["unit_low"]) - float(rows["F2b"]["unit_low"])
                 hi += float(r["unit_high"]) - float(rows["F2b"]["unit_high"])
                 continue
+            if i in REPLACES:
+                lo += float(r["unit_low"]) - float(rows[REPLACES[i]]["unit_low"])
+                hi += float(r["unit_high"]) - float(rows[REPLACES[i]]["unit_high"])
+                continue
             lo += q * float(r["unit_low"])
             hi += q * float(r["unit_high"])
-        if st == "FT-1":                                  # the well block's 4 cartridges (H1: FT-0 2, FT-1 6)
-            lo += 4 * float(rows["H1"]["unit_low"])
-            hi += 4 * float(rows["H1"]["unit_high"])
+        if st == "FT-1":                                  # H1: FT-0 has the Ø40 plate's 2; FT-1 adds the rest of its 15
+            n_more = float(rows["H1"]["FT1"]) - 2.0       # (the Ø40 block's 4, the T3 bed's 8, the Ø25 plate's 1)
+            lo += n_more * float(rows["H1"]["unit_low"])
+            hi += n_more * float(rows["H1"]["unit_high"])
         lo_c += lo
         hi_c += hi
         out.append(dict(state=st, adds=", ".join(ids), added_low=round(lo), added_high=round(hi),
@@ -256,25 +278,29 @@ def sequence_md(M):
             "block on the stage's platform; the FT-0 lead terminal bracket off.",
             f"2. Inside: the FT-0 collar off the rod; the rod clamped in the rod-end block ({in_blk:g} mm of rod in it), "
             "the pigtail on its terminal block.",
-            "3. The recoater stage, shield, arm and hopper bolted onto the deck; the four block heaters in; the M8 cable "
-            "out through the back-wall gland.", "",
+            "3. The recoater stage (X-LSM150B), shield, arm and hopper bolted onto the deck; the four block heaters in; "
+            "the M8 cable out through the back-wall gland. FT-1's first coupons come off this Ø40 bed; the T3 bed (three "
+            "E8 bars a build) replaces it by hand once its pieces, its bore's wire EDM and the 86 L/min argon are in.", "",
             "**FT-1 -> FT-1V** (the box comes off; the gland plate hangs "
             f"{P['gland_t']:g} mm below the support rails' tops, so it comes off first and the box needs no lift):", "",
             "1. Unwire the pigtail at the rod-end block (or unplug a circular plug of 12 mm or less: the gland's bore is "
             f"12.9 mm), loosen the rod clamp, and lift the heater plate with its {rod_b:.1f} mm rod straight up out of "
             f"the bore ({-rod_bot + 2:.1f} mm of lift).",
-            "2. Deck clamps off (4 stud nuts), the recoater's M8 and the well block's leads unplugged at the glands; the "
-            "cassette out through the door opening.",
+            "2. The box keeps its 298 mm deck, the X-LSM150B and the T3 bed (FT-1T3; the cube takes none of them). The "
+            "Ø40 set goes across: if it is in, unplug its leads at the gland and lift the well block, the nozzle and "
+            "collector, the overflow cup and the hopper out through the door opening.",
             f"3. Stage to the bottom of its stroke (the block is then {gap_bot:g} mm under the gland, {P['gap_top']:g} mm "
             "at the top); unbolt the gland plate (4 x M5 from below) and take it out sideways.",
             "4. Unbolt the box from the support rails and slide it forward off them.",
             "5. The cube onto the rails (its underside lands where the box's was; the X-VSR20A stays), the gland onto its "
-            "bottom plate; the hopper and the overflow cup emptied, the cassette carried in level through the door at "
-            "mid-height of the opening and set down on the floor, M6 deck screws. The deck lies in the bottom face's "
-            "pocket, as big as the face opening, so the opening must be at least 245 mm plus clearance with sharp "
-            "corners, more with radiused ones (ft_cassette.py; tilting the cassette does not lower it).",
+            "bottom plate; the cube's own 245 mm deck, with its X-LSM100B, shield and arm, carried in level through the "
+            "door at mid-height of the opening and set down on the floor, M6 deck screws, then the Ø40 set onto it. The "
+            "deck lies in the bottom face's pocket, as big as the face opening, so the opening must be at least 245 mm "
+            "plus clearance with sharp corners, more with radiused ones (ft_cassette.py; tilting the cassette does not "
+            "lower it).",
             f"6. The long rod's plate assembly ({rod_c:.1f} mm rod; a second assembly made ahead, or the leads "
-            "re-potted) down through the bore and the gland into the rod-end block; window stack on the top plate, the "
+            "re-potted) down through the bore and the gland into the rod-end block; the cube's Ø50.8 window stack on the "
+            "top plate, the "
             f"cover-slide drop tube, the short half-shells; both cross-beams up {Lc['dz']:.1f} mm on the posts, carrying "
             "the head with its flange plate, top flange, gussets and far-side support plate (MK-09), the lens and the "
             "input stack as one unit; the knee braces re-bolted under the beams.", ""]
