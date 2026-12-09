@@ -21,7 +21,11 @@ CAD and run on it:
 - **T3's gas keys can't fix it** (F1: bigger plenum, 60 Ø1.1 holes, deeper manifold: still 86 % CoV). **Fix 2, now
   in the CAD:** a strip of three 100 mesh 304 screens across the slot channel (MK-27e, about 300 Pa at 3 m/s by
   Armour & Cannon's woven-screen data, its turbulence held low as screens damp it) and a Ø4 dowel pin in the plenum
-  on the feed's axis (MK-27f), on MK-27 with the fab's 10 × 10 plenum and Ø6.6 feed at z 8. On the coarse mesh the slot exit's CoV falls to 13 %, the plate averages 2.88 m/s, 100 / 100 / 68 % of the blanks are at 2.5 m/s or more (89 % in all), the shear peaks at 0.145 Pa (0.4 % of the plate over 0.118 Pa), 84 % of the fume is caught and 0.2 % escapes; the feed needs 2.17 kPa static at the fitting. The medium mesh is running. Left: the far blank, and a bench check of the strip's resistance and fit.
+  on the feed's axis (MK-27f), on MK-27 with the fab's 10 × 10 plenum and Ø6.6 feed at z 8. On the coarse / medium
+  meshes: slot-exit CoV 13 / 7 %, the plate at 2.88 / 2.87 m/s, 100 / 100 / 68 % and 100 / 100 / 74 % of the
+  blanks at 2.5 m/s or more (89 / 91 % in all), shear at most 0.145 / 0.155 Pa (0.4 / 0.5 % of the plate over
+  0.118 Pa), 84 / 90 % of the fume caught and 0.2 / 0.1 % escaping; the feed needs 2.2 kPa static at the fitting.
+  Left: the far blank, and a bench check of the strip's resistance, its turbulence and its fit in the channel.
 
 # Round 3 (2026-11-28): CAD v2, leaks, FT-1V's purge, heat
 
