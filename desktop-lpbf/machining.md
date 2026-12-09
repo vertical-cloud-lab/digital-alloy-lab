@@ -5,6 +5,135 @@ design-for-machining (DFM) rules. It covers what BYU's shops list, what a 3-axis
 cannot reach, and the tools to buy. Nothing here has been quoted by a shop. A BYU machinist reviewed the build animation;
 the first section answers him.
 
+## 2026-12-09: the ports, the upper slot and the cam brackets, and the chain re-run
+
+Today's model changes the chamber's machined parts in three ways (decisions.md items 7, 8 and 16):
+
+- the default model now draws the LW and BW ports with their windows, the LW purge, the LP blanking cap and the layer
+  light behind the BW window;
+- the upper inlet slot (FR-14) is cut, with its plenum;
+- the overflow bin's cam brackets are screwed up through their legs.
+
+The last CAM post was on c44d2ef's model. I compared the parts with boolean differences of the solids (the working tree
+with the riser at x 16; de783ac, which moved it to x -24 and re-chamfered the BW window, changes no machined part):
+
+- **Frame.** 1538.1 cm³ (was 1582.5): 44.6 cm³ more is cut away, and 0.28 cm³ is filled in.
+  - Left wall:
+    - the LW port, a Ø40.2 x 5.5 window seat and a Ø31 bore through (14.9 cm³);
+    - four M4 x 10 tapped clamp holes;
+    - the purge's SAE-4 port and its Ø4 passage (1.2 cm³).
+  - Back wall:
+    - the BW window's seat, 4.5 deep, and its obround slot R10.25 through (18.0 cm³ together);
+    - five M4 x 10 tapped holes, three for the BW clamp frame and two for the layer light bracket;
+    - the upper inlet slot, 100 x 6.35 for its outer 12 mm and 100 x 4 through the last 4 mm (8.8 cm³);
+    - the upper plenum's four M4 STI holes and two Ø3 pin holes.
+  - Top face: 18 lid-screw insert holes, down from 20. The two at x ±20 on the back wall, over the upper slot, are gone.
+    Filling them is the 0.28 cm³.
+- **Floor plate.** 1096.2 cm³ (was 1096.6). The bin brackets' eight M4 STI holes in the underside are 12 mm deep (was
+  7.5): the insert's 6 mm, then Ø4 for the tip of the M4 x 50 screw that now comes up through the leg. The two holes of
+  each pair are 8 mm apart (was 10).
+- **Lid.** 967.8 cm³ (was 975.9). The LP port is a Ø24 bore through the lid, 28° off vertical (8.2 cm³), with a face
+  O-ring groove round it (Ø31.2-35.8, 1.3 deep) and four M4 x 8 tapped holes for its blanking cap. The two screw holes at
+  x ±20 are gone. The lid is not programmed in FreeCAD, so it changes only `dfm.py`'s numbers.
+
+**Script changes.**
+
+| Script | Change |
+|---|---|
+| `freecad_cam.py` | Frame C180 (the back wall) had one Profile of every inner wire of the outer face. On today's model that would have profiled the BW seat through the whole wall, and the 6.35 mm upper slot with a 6.35 mm tool. Each feature now has its own op, on its own loop of model edges (`EDGE_LOOPS`, `pick_edges`). The inlet slot is a Profile inside its loop (new kind `profile_edges`, T9). The BW seat is cut by Adaptive with T9, and the obround slot by Adaptive with T3 and a 5 mm entry helix (`helix_d`: with the default, the tool's diameter, Adaptive found no start point in a slot 20.5 wide). The upper slot's outer step is a straight slot down its centerline with T9, 3 mm a pass (new kind `slot_line`, a Custom op; FreeCAD paths carry feed in mm/s). Its 4 mm exit is a Profile with T15, 1 mm a pass. |
+| `freecad_cam.py` (tools and holes) | T15 is new: a 1/8 in. 2-flute end mill 22 mm out of an ER16 collet, from a 2 in. OAL long-length one. T4's 12 mm can't reach 16.5 mm down, and tooling-bom A1's 1.5 in. OAL would leave 16 mm in the collet. `wall_ops`: a plain Ø4 step under an SAE-4 port is a gas passage, so it is drilled 4.2, not 3.3; the LW purge's 1/8 in. tube goes through its passage. Frame A's label says 18 M5 STI holes. |
+| `holder_check.py` | `CUTTERS[15]`: T15 in the ER16 chuck, 1/2 in. of flute, 2 in. overall. |
+| `inventory.py` | `kind()`: Thorlabs and SM1-class parts are bought, as in `render_build.kind()`. The layer light's SM1L05 lens tube, drawn as 6061, had counted as a machined part. The layer light's heat sink and clamp are drawn tilted, since the light looks in at an angle. They are now exported square to their own principal axes (`TILTED`, `square_up()`). Tilted, their bounding boxes gave `dfm.py` the wrong bar and plate and `cam_sim.py` the wrong reach directions. |
+| `dfm.py` | `ROUND_KEYS` adds the heat sink: Ø1.625 in. bar x 46 mm, not 1.5 in. plate. |
+| `setup_plan.py` | F-S2-5 drills 18 lid-screw holes. F-S3-2 (left) and F-S3-3 (back) list and time the new features. The ports are cut by `monitoring_parts.py`, not `lpbf_low.CHAMBER_OPS`, so their volumes come from the boolean difference above (`PORT_CM3`). T19 is the long 1/8 in. end mill, and `FC_TOOL` maps freecad_cam's T15 to it. |
+| `hours.py` | `SEAL` adds the LP blanking cap, which sits on the lid's face O-ring. `LATHE` adds the layer light's heat sink. |
+
+**Re-run, in the order under "Run, in order"** (`FREECAD_CAM_PARTS` unset, so both parts were re-posted), then
+`cam_sim.py --only sweep`, `dfm.py`, `setup_plan.py`, `per_setup.py` and `hours.py`:
+
+- **Inventory.** 74 machined parts, up from 68. The six added are the LW window clamp ring, the BW window clamp frame,
+  the LP blanking cap, and the layer light's heat sink, clamp and bracket.
+- **G-code.**
+  - Frame C90 (left wall) adds the LW port's two steps (T3 helix, in rings from the outside in), the purge port, its
+    passage and the clamp holes: 0.35 to 2.79 min.
+  - Frame C180 (back wall) is 2.24 to 10.24 min, with 8 tool changes. The upper slot's exit, 1 mm a pass at 247 mm/min,
+    is 4.2 min of it.
+  - Frame C270: only the O2 port's passage changed (4.2 mm, so one tool change fewer).
+  - Frame A drills 18 M5 STI holes (was 20). Floor B drills the bin brackets' holes 12 deep. Frame B, frame A and floor B
+    were re-posted, so their Adaptive paths moved slightly. `frame_C0.ngc` and `floor_A.ngc` are byte-identical apart from
+    the time stamp, and the committed copies are kept.
+  - Recount: frame 73.59 min (was 63.12), floor 69.32 min (was 69.24).
+
+| CAMotics | Before (c44d2ef) | After |
+|---|---|---|
+| Rapids through stock, all 8 setups | 0 | **0** |
+| Frame: model / simulated (cm³), gouge > 1 mm, leftover > 1 mm | 1584.09 / 1589.98, none, 0.017 cm³ | 1540.11 / 1546.66, **none, 0.025 cm³** |
+| Frame time, CAMotics (min; B / A / C0 / C90 / C180 / C270) | 7.28 / 41.90 / 11.11 / 0.36 / 2.41 / 1.58 | 7.37 / 41.81 / 11.11 / 2.84 / 10.63 / 1.59 |
+| Floor: model / simulated (cm³) | 1097.59 / 1099.55 | 1097.12 / 1099.08 |
+| Floor: gouge > 1 mm, leftover > 1 mm | none, 0.001 cm³ | **none, 0.001 cm³** |
+| Floor time, CAMotics (A / B, min) | 51.87 / 18.09 | 51.87 / 18.19 |
+| Loose pieces | port slug 52.6 cm³, slot core 18.3 cm³ | the same |
+
+- The frame's leftover deeper than 1 mm is now at three SAE-4 ports (the LW purge's is new), where the port tool, which
+  is not programmed, cuts the thread and the O-ring cone.
+- **Holder, spindle, fixture and travel check:** 0 collisions in all 8 setups, as before. The tightest tool to a fixture
+  is still 2.76 mm (T7 to floor B's fixture plate).
+  - T15's shank passes 0.16 mm from the stock at the upper slot's two ends. The exit and the outer step both end at
+    x ±50, so a straight-shank 1/8 in. end mill brushes the step's end walls. A necked long-reach end mill would clear
+    them, as would a step that ends 0.5 mm past the exit.
+  - The stock model against CAMotics differs by 0.89 / 0.04 cm³ on the floor and 0.80 / 0.04 cm³ on the frame (was
+    0.45 / 0.03).
+- **`cam_sim.py --only sweep`:** the six new parts take two setups each, except the heat sink, which takes six with
+  15.6 % of its skin unreached (the fins and the SM1 bore: it is a lathe part). The lid takes three (was two), for the
+  LP port's tilted bore. The frame's sweep adds -x for the LW port. The cam brackets' setups are the same.
+- **`per_setup.py`** (the five detailed parts): the frame's waste is 2546.8 cm³ (was 2502.3), the lid's 658.3 (was 650.3),
+  the floor's 942.1 (was 941.6); the door and the build module are the same.
+- **`dfm.py`, `setup_plan.py`, `hours.py`:**
+
+| | Before (68 parts) | After (74 parts) |
+|---|---|---|
+| Hours, 4th axis / 3-axis | 331.0 / 346.4 | **359.1 / 377.3** |
+| CAM / setups (4th / 3-axis) / cutting / deburr and inspect | 158.8 / 114.8 / 130.2 / 31.9 / 25.2 | 173.6 / 125.3 / 143.5 / 32.5 / 27.5 |
+| Setups, 3-axis / with a 4th axis (setup_plan) | 162 / 80 | 180 / 89 |
+| Frame, vendor-feed minutes on the mill (setup_plan) | 98 | 108 (F-S3-2 1.5 to 4.3, F-S3-3 7.7 to 15.8, F-S2-5 5.3 to 4.8) |
+| Chamber body, frame + floor (h) | 25.7 | 26.3 |
+| Programmed run time, frame / floor (min) | 65.0 / 70.1 | 75.8 / 70.2 |
+
+- **The six added parts come to 26.8 h** (4th-axis plan): the heat sink 8.4, the LP blanking cap 4.3 (1 h of it
+  inspecting a sealing face), the LW clamp ring 3.6, the BW clamp frame, the layer light bracket and its clamp 3.5 each.
+  They are monitoring-bom.csv lines (M0-04, M0-13, M0-14, M3-02), not X1's. The first three are bought as cut flat parts;
+  M3-02's estimate for the layer light's three made parts went from $50-100 to $150-400.
+- **Changed parts:** the frame 16.2 to 16.8 h (127 holes, was 108), the lid 6.8 to 7.5 h (52 holes, was 48; 3-axis 7.3
+  to 9.3 h with its third setup). The cam brackets' counterbores are gone (plain Ø4.5 holes, as the 2026-12-06 section
+  asked): `dfm.py` counts 4 holes (was 6), and their hours are the same.
+- **X1** (bom.csv): of X1's groups only G1 changed, by +1.3 h (frame +0.6, lid +0.7, floor 0). The 5.0 h X1 still
+  carried for the funnel block, standing since 2026-12-06 for the overflow bin's 6061 shop parts, is now those parts' own
+  hours: the cam brackets 3.7, the shaft's front support 4.1 and the sensor bracket 3.5, 11.3 h in all. X1 is now 185.3 h
+  (was 177.7), about $8,000-21,500 at the line's $40-100/h with its 15-30 h of sheet work (bom.csv, 2026-12-09).
+- The heat sink's hours are high for what it is: `setup_plan.py` and `hours.py` count it as a milled part with six
+  setups. On a lathe it is two operations, and its fins and SM1 thread are drawn as an envelope.
+
+**What the re-run found in the model** (the model is drawn in `cad/lpbf_low.py`, `cad/joints.py` and
+`cad/monitoring_parts.py`, which this pass didn't change):
+
+- **Layer light bracket: the screws sit on the arm.** The flange's two Ø4.5 holes (z 69.2) bottom out 0.1 mm above the
+  arm's top face (z 66.85). `dfm.py` gives a 0.15 mm web, and an M4 socket head (Ø7) would sit 1.15 mm into the arm.
+  The holes, and the back wall's two tapped holes behind them, need to move up about 3 mm. The flange's sharp inside
+  corner along the arm (24.5 mm) needs the cutter's radius.
+- **Upper slot under the lid gland.** The slot's outer step tops out at z 115.18, 2.2 mm under the lid O-ring groove's
+  floor (z 117.35), where the groove (y ≈ 98-102.6) crosses the step (y 99-111). `lpbf_low.py`'s comment says 3.35 mm,
+  which is true only of the 4 mm exit (z 114). The O-ring's squeeze on that 2.2 mm web over 100 mm is not checked.
+- **The upper slot's two steps end at the same x ±50** (above): T15's shank brushes the outer step.
+- **The BW obround slot** runs 0.94 mm past the inner left wall (x -140.94) and 0.5 mm into the chamber, so it notches the
+  back-left R10 corner. The CAM follows the model there.
+- **The heat sink** has 0 mm webs where its Ø2 hole and its Ø26.29 SM1 bore meet other faces: it is drawn as an envelope.
+- `lpbf_low.py` still says the lid has 20 M5 screws (joints.py now draws 18).
+- **Tooling:** T15 (setup_plan's T19), a 1/8 x 1/2 LOC x 2 in. OAL long-length end mill, is not in `tooling-bom.csv`.
+
+**Not re-run:** `cam_sim.py --only detailed` (the reach images of the five detailed parts), `residual_report.py`,
+`toolpaths.py`, `chamber_reach.py` and `route_calcs.py`. The taps, reamers, STI taps and SAE port tools are still not
+programmed.
+
 ## 2026-12-06: the overflow bin in place of the funnel block, and the chain re-run on e4f2088's model
 
 The overflow funnel block, its KF-40 port, the jar and the jar's clamp are gone (decisions.md items 9 and 10,

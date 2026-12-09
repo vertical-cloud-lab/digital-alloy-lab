@@ -50,7 +50,8 @@ REPO = pathlib.Path(__file__).resolve().parents[3]
 OUT = REPO / "desktop-lpbf" / "analysis" / "out" / "machining"
 INCH = 25.4
 ROUND_KEYS = ("build_plate", "heater_block", "piston_head", "window_flange", "window_retaining", "field_stop", "hollow_piston_rod",
-              "rod_end", "striker", "bottom_flange", "macor", "recoater_floating_bearing", "recoater_motor_standoff", "build_module")
+              "rod_end", "striker", "bottom_flange", "macor", "recoater_floating_bearing", "recoater_motor_standoff", "build_module",
+              "layer_light_heat_sink")   # 2026-12-09: a lathe part (inventory.py exports it square, its axis along z)
 # drawn diameters (joints.py): tapped holes at the nominal size, insert holes at d + 1.299 P, ISO 273 medium clearance
 INSERT_OD = {3.08: "M2.5", 3.65: "M3", 4.909: "M4", 6.039: "M5", 7.299: "M6"}
 STI_DRILL = {"M2.5": 2.64, "M3": 3.2, "M4": 4.22, "M5": 5.3, "M6": 6.3}   # STI drills (mm) listed on the McMaster 91732A insert pages

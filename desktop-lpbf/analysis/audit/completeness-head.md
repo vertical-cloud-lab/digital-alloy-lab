@@ -7,20 +7,22 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-09: Sterling's answers to `decisions.md`
 
-**Today's total (2026-12-09): $88,034 – $178,090** in 68 lines. Two lines are options at qty 0 and outside the total: T5
+**Today's total (2026-12-09): $88,438 – $179,200** in 68 lines. Two lines are options at qty 0 and outside the total: T5
 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000). The tables
 under "Counts by status" are generated from today's model and today's `bom.csv`.
 
-- **How the total got here** from $88,256 – $177,860 on 2026-12-06: T4 −$363 at the low end and −$63 at the high end
-  (`monitoring-bom.csv` M3-02, the layer light, is the white LED drawn behind the back-wall window, $150–450, in place of
+- **How the total got here** from $88,256 – $177,860 on 2026-12-06: T4 −$263 at the low end and +$287 at the high end
+  (`monitoring-bom.csv` M3-02, the layer light, is the white LED drawn behind the back-wall window, $250–800, in place of
   the $513 LC300-WHI bar); M6 −$20–60 and E5 −$108 at the high end (the in-chamber LED bar and its feedthrough are gone);
   G4 +$150–450 (the upper slot's throttling valve with face-seal ends, and the face-seal glands on the riser's two stubs);
-  FX +$11.17 (regenerated: 28 part numbers, 301 pieces, $327.48). Everything added is an estimate without a quote.
+  FX +$11.17 (regenerated: 28 part numbers, 301 pieces, $327.48); X1 +$304–760 (machining.md's chain re-run on today's
+  model: 185.3 h, was 177.7). Everything added is an estimate without a quote.
 - **Counts.** The default model now carries the monitoring ports (item 16) and the upper slot (item 8): 318 audited parts
-  (288 on 2026-12-06). Every new part maps to a line: the ports' windows, clamps, purge and blank, and the layer light, to
+  (288 on 2026-12-06): 129 priced, 3 unpriced, 73 generic, 102 custom, 2 missing, 8 inconsistent and 1 excluded. Every new part maps to a line: the ports' windows, clamps, purge and blank, and the layer light, to
   their `monitoring-bom.csv` rows inside T4; the upper slot's plenum and riser stubs to G1, its O-ring to G8, its valve to
   G4, and their screws, inserts and dowels to FX. The 2 missing parts are the same as before; the inconsistent ones drop
-  from 9 to 8, because the blower's label now says 240 L/min, as G4 does.
+  from 9 to 8, because the blower's label now says 240 L/min, as G4 does. With the monitoring hardware on: 368 parts (361),
+  166 priced, 5 unpriced, 71 generic, 115 custom, 2 missing, 8 inconsistent, 1 excluded.
 
 ## 2026-12-06: the overflow bin and the brush cartridge
 

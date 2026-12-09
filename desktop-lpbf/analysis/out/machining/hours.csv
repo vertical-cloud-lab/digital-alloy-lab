@@ -23,12 +23,12 @@ Z bracket + fold-back belt housing (2:1),z_bracket_fold_back_belt_housing_2_1,al
 "Overflow bin crank grip, right (acetal, Ø8 x 14, turns on the crank's pin; kept by a push-",overflow_bin_crank_grip_right_acetal_8_x_14_turns_on_the_cra,misc,2,1,1,2.7,1.5,1.5,0.02,,,0.25,,4.5,4.5
 "Overflow bin cam lobes, front (2 x 17-4 PH, Ø10 x 8, 1.5 mm off center, an M3 set screw on",overflow_bin_cam_lobes_front_2_x_17_4_ph_10_x_8_1_5_mm_off_c,steel,2,1,0,2.7,1.5,1.5,0.03,,,0.25,,4.5,4.5
 "Overflow bin cam lobes, back (2 x 17-4 PH, Ø10 x 8, 1.5 mm off center, an M3 set screw on ",overflow_bin_cam_lobes_back_2_x_17_4_ph_10_x_8_1_5_mm_off_ce,steel,2,1,0,2.7,1.5,1.5,0.03,,,0.25,,4.5,4.5
-"Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped Ø5",overflow_bin_cam_brackets_4_x_6061_a_9_mm_leg_under_the_floo,al6061,2,1,6,1.8,1.5,1.5,0.18,,,0.25,,3.7,3.7
+"Overflow bin cam brackets (4 x 6061: a 9 mm leg under the floor, a foot with a C-shaped Ø5",overflow_bin_cam_brackets_4_x_6061_a_9_mm_leg_under_the_floo,al6061,2,1,4,1.8,1.5,1.5,0.15,,,0.25,,3.7,3.7
 "Overflow bin shaft front support (6061, 6 mm plate on the front-right leg's front face; a ",overflow_bin_shaft_front_support_6061_6_mm_plate_on_the_fron,al6061,3,1,2,2.3,2.2,1.5,0.02,,,0.25,,4.8,4.1
 "Overflow-bin sensor bracket (6061, 6 mm, on the front-right leg)",overflow_bin_sensor_bracket_6061_6_mm_on_the_front_right_leg,al6061,2,1,3,1.7,1.5,1.5,0.07,,,0.25,,3.5,3.5
 "Zero-point module plates (2 x 6061, 10 mm, each on two posts)",zero_point_module_plates_2_x_6061_10_mm_each_on_two_posts,al6061,2,1,0,1.7,1.5,1.5,0.07,,,0.25,,3.5,3.5
 "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)",zero_point_posts_4_x_6061_16_x_16_m6_studs_into_floor_insert,al6061,2,1,0,1.7,1.5,1.5,0.03,,,0.25,,3.5,3.5
-"Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor ",process_chamber_body_6061_t6_through_frame_from_5_5_in_plate,al6061,6,3,108,5.7,7.5,4.5,5.05,1.63,1.08,1.0,,19.2,16.2
+"Process chamber body (6061-T6 through-frame from 5.5 in. plate, R10 inside corners; floor ",process_chamber_body_6061_t6_through_frame_from_5_5_in_plate,al6061,6,3,127,6.0,7.5,4.5,5.33,1.8,1.26,1.0,,19.8,16.8
 "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module po",chamber_floor_plate_6061_t6_20_mm_bolted_under_the_frame_flo,al6061,2,2,79,2.9,2.5,2.5,2.57,0.9,1.17,1.0,,9.0,9.0
 Recoater carriage block (6061),recoater_carriage_block_6061,al6061,2,1,1,1.7,1.5,1.5,0.15,,,0.25,,3.6,3.6
 "Recoater arm (6061, 40 x 14 web)",recoater_arm_6061_40_x_14_web,al6061,2,1,3,1.7,1.5,1.5,0.05,,,0.25,,3.5,3.5
@@ -37,7 +37,7 @@ Recoater carriage block (6061),recoater_carriage_block_6061,al6061,2,1,1,1.7,1.5
 "Recoater floating bearing housing (blind cap, FKM face O-ring)",recoater_floating_bearing_housing_blind_cap_fkm_face_o_ring,al6061,2,1,8,2.8,1.5,1.5,0.12,,,1.0,,5.4,5.4
 Recoater motor standoff,recoater_motor_standoff,al6061,2,1,1,2.7,1.5,1.5,0.23,,,0.25,,4.7,4.7
 Recoater motor bracket,recoater_motor_bracket,al6061,2,1,0,1.7,1.5,1.5,0.28,,,0.25,,3.7,3.7
-"Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",chamber_lid_6061_t6_16_mm_cover_slide_drawer_slot,al6061,2,1,48,2.4,2.5,2.0,1.38,,,1.0,the cover-slide drawer slot is enclosed (machining.md): open it from the underside (then a 1/4 in. keyseat cutter for the ledges) or sinker EDM; still drawn enclosed in lpbf_low section 7,7.3,6.8
+"Chamber lid (6061-T6, 16 mm, cover-slide drawer slot)",chamber_lid_6061_t6_16_mm_cover_slide_drawer_slot,al6061,3,1,52,3.1,3.8,2.0,1.4,,,1.0,the cover-slide drawer slot is enclosed (machining.md): open it from the underside (then a 1/4 in. keyseat cutter for the ledges) or sinker EDM; still drawn enclosed in lpbf_low section 7,9.3,7.5
 "Window flange (6061, two FKM O-ring grooves)",window_flange_6061_two_fkm_o_ring_grooves,al6061,2,1,22,3.0,1.5,1.5,0.33,,,1.0,,5.8,5.8
 Window retaining ring (spigot bottoms metal-to-metal: squeeze set by geometry),window_retaining_ring_spigot_bottoms_metal_to_metal_squeeze_,al6061,2,1,7,2.8,1.5,1.5,0.15,,,0.25,,4.7,4.7
 "Field-stop aperture, M50 insert (Ø41, passive beam limit; swapped with the module)",field_stop_aperture_m50_insert_41_passive_beam_limit_swapped,al6061,2,1,1,2.7,1.5,1.5,0.03,,,0.25,,4.5,4.5
@@ -67,3 +67,9 @@ Overflow bin grip fin (6061: a 12 x 12 stub from the bin's front wall to an I-se
 "PB1 stand (2 x 30 x 15 mm 6061 rails, bolted to the tray)",pb1_stand_2_x_30_x_15_mm_6061_rails_bolted_to_the_tray,al6061,2,1,0,1.7,1.5,1.5,0.13,,,0.25,,3.6,3.6
 "Z sensor bracket (6061, clamped to the actuator body's -x side)",z_sensor_bracket_6061_clamped_to_the_actuator_body_s_x_side,al6061,2,1,2,1.7,1.5,1.5,0.12,,,0.25,,3.6,3.6
 "Recoater sensor clamps (6061, split clamp on each post)",recoater_sensor_clamps_6061_split_clamp_on_each_post,al6061,2,1,1,1.7,1.5,1.5,0.08,,,0.25,,3.5,3.5
+"LW window clamp ring (6061, 1/4 in. plate, Ø58 x Ø31, 4 x M4 on Ø49.5, a flat clear of the",lw_window_clamp_ring_6061_1_4_in_plate_58_x_31_4_x_m4_on_49_,al6061,2,1,5,1.8,1.5,1.5,0.07,,,0.25,,3.6,3.6
+"BW window clamp frame (6061, 3/16 in. plate, 3 x M4; trimmed to the wall's flat face and b",bw_window_clamp_frame_6061_3_16_in_plate_3_x_m4_trimmed_to_t,al6061,2,1,3,1.7,1.5,1.5,0.05,,,0.25,,3.5,3.5
+"Layer light heat sink (custom 6061, black anodised, Ø36 x 40, SM1 internal thread, five fi",layer_light_heat_sink_custom_6061_black_anodised_36_x_40_sm1,al6061,6,3,2,5.1,4.5,3.0,0.07,,,0.25,,9.9,8.4
+"Layer light clamp (custom 6061 split block on the heat sink's collar, 8 mm wide; envelope)",layer_light_clamp_custom_6061_split_block_on_the_heat_sink_s,al6061,2,1,1,1.7,1.5,1.5,0.05,,,0.25,,3.5,3.5
+Layer light bracket (custom 6061 1/4 in. L: flange on the back wall above the BW clamp fra,layer_light_bracket_custom_6061_1_4_in_l_flange_on_the_back_,al6061,2,1,2,1.7,1.5,1.5,0.08,,,0.25,,3.5,3.5
+LP blanking cap (6061 1/4 in. plate: the adapter boss's Ø40.8 outline with four lugs for 4,lp_blanking_cap_6061_1_4_in_plate_the_adapter_boss_s_40_8_ou,al6061,2,1,4,1.8,1.5,1.5,0.05,,,1.0,,4.3,4.3

@@ -140,6 +140,17 @@
    "mm_rev": 0.1,
    "length": 40.0,
    "feed_mm_min": 500.0
+  },
+  "T15": {
+   "name": "1/8 in. (3.175 mm) 2-flute carbide end mill, 22 mm stick-out (added: the upper inlet slot's 4 mm exit)",
+   "shape": "endmill",
+   "d": 3.175,
+   "flutes": 2,
+   "rpm": 8100,
+   "ipt": 0.0006,
+   "length": 22.0,
+   "edge": 12.7,
+   "feed_mm_min": 246.9
   }
  },
  "assumptions": [
@@ -153,7 +164,8 @@
   "Floor port trepan and slots: final depth z -23.2, 0.5 mm past the blank, so the slugs drop in A.",
   "Slots 124 x 8 and 20 x 144 (20 x 104 before 2026-12-06) both on a 1/4 in. end mill (T9): T3 1/2 in. does not fit an 8 mm slot.",
   "Drills: largest of 3.3/4.2/5.0/6.0 mm that fits each hole step; taps, reamers, insert tools, chamfers and deburring are not costed. Tool changes are counted, not timed. Floor holes: those that open on top (and not on the bottom) are drilled in setup A, the rest from below in B; the step nearest the entry face first. Steps whose far end opens at full diameter (through) get ExtraOffset = Drill Tip; blind steps stop with the drill tip at the model's flat floor, so their full diameter ends 0.3 x D short.",
-  "Setup C (F-S3, since 2026-11-25): the four walls on an HRT210, one FreeCAD job per A index in the machine frame at that index (A along machine X, work zero on the A axis), joined into one Haas program with the A moves (gcode/frame_C_haas.nc). A0 front: the door opening, T3 adaptive through the 16 mm wall. A90 left and A270 right: the 18 mm recoater bores and the 25.4 mm KF-25 bore helix-milled with T3; the through-beam's 10.8 mm counterbore and the SAE-4 O2 port (to its 9.92 mm tap drill) with T9; the holes drilled with their tap or STI drill (TAP_DRILL). A180 back: the 120 x 8 inlet slot profiled with T9, the argon SAE-4 port, the plenum inserts, pins and rail holes. Taps, STI taps, reamers and the SAE port tool are not programmed."
+  "Setup C (F-S3, since 2026-11-25): the four walls on an HRT210, one FreeCAD job per A index in the machine frame at that index (A along machine X, work zero on the A axis), joined into one Haas program with the A moves (gcode/frame_C_haas.nc). A0 front: the door opening, T3 adaptive through the 16 mm wall. A90 left and A270 right: the 18 mm recoater bores and the 25.4 mm KF-25 bore helix-milled with T3; the through-beam's 10.8 mm counterbore and the SAE-4 O2 port (to its 9.92 mm tap drill) with T9; the holes drilled with their tap or STI drill (TAP_DRILL). A180 back: the 120 x 8 inlet slot profiled with T9, the argon SAE-4 port, the plenum inserts, pins and rail holes. Taps, STI taps, reamers and the SAE port tool are not programmed.",
+  "2026-12-09: A90 left adds the LW port's 40.2 mm window seat and 31 mm bore (T3 helix, FreeCAD's annulus mode: several rings from the outside in), its SAE-4 purge port and four M4 clamp holes; a plain 4 mm step under an SAE-4 port is drilled 4.2 (was 3.3: it is a passage, not an M4 tap hole). A180 back: one op per feature, the inlet slot a Profile on its own edges (T9), the BW window seat Adaptive with T9 and its obround slot Adaptive with T3 (entry helix 5 mm: the obround is 20.5 wide), the upper inlet slot's 6.35 mm outer step a straight slot with T9 (Custom G-code, 3 mm a pass) and its 4 mm exit a Profile with T15 (1/8 in., 22 mm out, 1 mm a pass), then the BW clamp and light-bracket holes and the upper plenum's inserts and pins with the rest of the wall's holes."
  ],
  "freecad_notes": [
   "Primary times are the G-code recount (cut_time_min, rapid_time_min). FreeCAD's own estimate (freecad_cycle_time per op, Job CycleTime) is whole seconds and, tested on single moves in 1.0.2, times any move that changes Z at the vertical (plunge) feed over its full 3D length, ignores the F words, and does not expand G81/G83 cycles; so it reads high for ramps, helices and pocket entries.",
@@ -169,7 +181,7 @@
   "parts": {
    "frame": {
     "gouge_deeper_than_min_cm3": 0.0,
-    "leftover_deeper_than_min_cm3": 0.017,
+    "leftover_deeper_than_min_cm3": 0.025,
     "max_gouge_depth_mm": 0.5,
     "max_leftover_mm": 1.22,
     "n_loose_pieces": 0
@@ -185,11 +197,11 @@
   "setups": {
    "frame_B": {
     "rapids_through_stock": 0,
-    "camotics_min": 7.28
+    "camotics_min": 7.37
    },
    "frame_A": {
     "rapids_through_stock": 0,
-    "camotics_min": 41.9
+    "camotics_min": 41.81
    },
    "frame_C0": {
     "rapids_through_stock": 0,
@@ -197,15 +209,15 @@
    },
    "frame_C90": {
     "rapids_through_stock": 0,
-    "camotics_min": 0.36
+    "camotics_min": 2.84
    },
    "frame_C180": {
     "rapids_through_stock": 0,
-    "camotics_min": 2.41
+    "camotics_min": 10.63
    },
    "frame_C270": {
     "rapids_through_stock": 0,
-    "camotics_min": 1.58
+    "camotics_min": 1.59
    },
    "floor_A": {
     "rapids_through_stock": 0,
@@ -213,664 +225,11 @@
    },
    "floor_B": {
     "rapids_through_stock": 0,
-    "camotics_min": 18.09
+    "camotics_min": 18.19
    }
   }
  },
  "parts": {
-  "floor": {
-   "setups": [
-    {
-     "setup": "floor_A",
-     "part": "floor",
-     "rot_about_x_deg": 0,
-     "rotation_model_to_setup": [
-      [
-       1,
-       0,
-       0
-      ],
-      [
-       0,
-       1,
-       0
-      ],
-      [
-       0,
-       0,
-       1
-      ]
-     ],
-     "a_deg": null,
-     "rotary": null,
-     "stock_box": [
-      317.5,
-      228.6,
-      -22.7,
-      2.7
-     ],
-     "gcode": "/tmp/chamber-cam/gcode/floor_A.ngc",
-     "freecad_job_cycle_time": "00:59:36",
-     "ops": [
-      {
-       "op": "Face",
-       "label": "Face top to z 0",
-       "kind": "face",
-       "tool": 1,
-       "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
-       "rpm": 3000,
-       "feed_mm_min": 1219.2,
-       "chip_load_in": 0.004,
-       "mm_per_rev": null,
-       "faces": [
-        "Face245"
-       ],
-       "start_depth": 2.7,
-       "final_depth": 0.0,
-       "step_down": 2.7,
-       "freecad_cycle_time": "00:01:49",
-       "commands": 19,
-       "feed_move_bbox": [
-        -147.85,
-        147.85,
-        -102.85,
-        102.85,
-        0.0,
-        0.0
-       ],
-       "path_feed_mm": 2013.5,
-       "path_rapid_mm": 183.2,
-       "cut_time_min": 1.66,
-       "rapid_time_min": 0.01
-      },
-      {
-       "op": "Adaptive",
-       "label": "Step the 4 mm band round the pad, adaptive outside the pad",
-       "kind": "adaptive_out",
-       "tool": 2,
-       "tool_name": "3/4 in. (19.05 mm) 3-flute carbide end mill, 66 mm stick-out, ER32 collet chuck",
-       "rpm": 5100,
-       "feed_mm_min": 1943.1,
-       "chip_load_in": 0.005,
-       "mm_per_rev": null,
-       "faces": [
-        "Face245"
-       ],
-       "start_depth": 0.0,
-       "final_depth": -4.0,
-       "step_down": 4.0,
-       "freecad_cycle_time": "00:04:00",
-       "commands": 1252,
-       "feed_move_bbox": [
-        -166.4,
-        166.38,
-        -121.99,
-        121.93,
-        -4.0,
-        -4.0
-       ],
-       "path_feed_mm": 7471.5,
-       "path_rapid_mm": 373.3,
-       "cut_time_min": 3.86,
-       "rapid_time_min": 0.01
-      },
-      {
-       "op": "Adaptive001",
-       "label": "Outside 312x222 R8, adaptive, z -4 to -12",
-       "kind": "adaptive_out",
-       "tool": 2,
-       "tool_name": "3/4 in. (19.05 mm) 3-flute carbide end mill, 66 mm stick-out, ER32 collet chuck",
-       "rpm": 5100,
-       "feed_mm_min": 1943.1,
-       "chip_load_in": 0.005,
-       "mm_per_rev": null,
-       "faces": [
-        "Face21"
-       ],
-       "start_depth": -4.0,
-       "final_depth": -12.0,
-       "step_down": 8.0,
-       "freecad_cycle_time": "00:01:18",
-       "commands": 178,
-       "feed_move_bbox": [
-        -166.15,
-        166.31,
-        -121.99,
-        121.49,
-        -12.0,
-        -12.0
-       ],
-       "path_feed_mm": 1789.6,
-       "path_rapid_mm": 502.3,
-       "cut_time_min": 0.93,
-       "rapid_time_min": 0.02
-      },
-      {
-       "op": "Pocket",
-       "label": "Floor O-ring groove 4.6 x 2.65",
-       "kind": "pocket",
-       "tool": 4,
-       "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill (O-ring grooves)",
-       "rpm": 8100,
-       "feed_mm_min": 329.2,
-       "chip_load_in": 0.0008,
-       "mm_per_rev": null,
-       "faces": [
-        "Face299"
-       ],
-       "start_depth": 0.0,
-       "final_depth": -2.65,
-       "step_down": 0.5,
-       "freecad_cycle_time": "00:36:43",
-       "commands": 148,
-       "feed_move_bbox": [
-        -144.51,
-        144.51,
-        -99.51,
-        99.51,
-        -2.65,
-        -0.5
-       ],
-       "path_feed_mm": 11449.2,
-       "path_rapid_mm": 647.2,
-       "cut_time_min": 35.05,
-       "rapid_time_min": 0.03
-      },
-      {
-       "op": "Helix",
-       "label": "Port 96 mm through: helical trepan, slug drops",
-       "kind": "helix",
-       "tool": 2,
-       "tool_name": "3/4 in. (19.05 mm) 3-flute carbide end mill, 66 mm stick-out, ER32 collet chuck",
-       "rpm": 5100,
-       "feed_mm_min": 777.2,
-       "chip_load_in": 0.002,
-       "mm_per_rev": null,
-       "faces": [
-        "Face212"
-       ],
-       "start_depth": 0.0,
-       "final_depth": -23.2,
-       "step_down": 1.5,
-       "freecad_cycle_time": "00:09:35",
-       "commands": 44,
-       "feed_move_bbox": [
-        -38.48,
-        38.48,
-        0.0,
-        0.0,
-        -23.2,
-        0.0
-       ],
-       "path_feed_mm": 4109.7,
-       "path_rapid_mm": 243.5,
-       "cut_time_min": 5.29,
-       "rapid_time_min": 0.01
-      },
-      {
-       "op": "Profile",
-       "label": "Slots 124x8 and 20x144 through, profile",
-       "kind": "profile_holes",
-       "tool": 9,
-       "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
-       "rpm": 8100,
-       "feed_mm_min": 925.8,
-       "chip_load_in": 0.0015,
-       "mm_per_rev": null,
-       "faces": [
-        "Face206"
-       ],
-       "start_depth": 0.0,
-       "final_depth": -23.2,
-       "step_down": 3.0,
-       "freecad_cycle_time": "00:05:03",
-       "commands": 156,
-       "feed_move_bbox": [
-        -58.82,
-        106.82,
-        -90.82,
-        74.83,
-        -23.2,
-        -3.0
-       ],
-       "path_feed_mm": 4365.8,
-       "path_rapid_mm": 201.4,
-       "cut_time_min": 4.78,
-       "rapid_time_min": 0.01
-      },
-      {
-       "op": "Drill",
-       "label": "Drill 2 x 5.8 mm for the floor_dowels holes, ream after, z -14.50..-4.00, setup",
-       "kind": "drill",
-       "tool": 14,
-       "tool_name": "5.8 mm carbide drill (added: 6 mm dowel holes, reamed after)",
-       "rpm": 5000,
-       "feed_mm_min": 500.0,
-       "chip_load_in": null,
-       "mm_per_rev": 0.1,
-       "faces": [
-        "Face128",
-        "Face155"
-       ],
-       "start_depth": -4.0,
-       "final_depth": -14.5,
-       "step_down": null,
-       "holes": 2,
-       "through": false,
-       "joint": "floor_dowels",
-       "freecad_cycle_time": "00:01:08",
-       "commands": 11,
-       "feed_move_bbox": [
-        -148.2,
-        148.2,
-        -103.2,
-        103.2,
-        -14.5,
-        -14.5
-       ],
-       "path_feed_mm": 26.0,
-       "path_rapid_mm": 721.1,
-       "cut_time_min": 0.05,
-       "rapid_time_min": 0.03
-      }
-     ],
-     "totals": {
-      "path_feed_mm": 31225.3,
-      "path_rapid_mm": 2872.0,
-      "cut_time_min": 51.61,
-      "rapid_time_min": 0.11,
-      "total_min": 51.73,
-      "total_hms": "0:51:43",
-      "tool_changes": 6,
-      "freecad_sum_of_op_cycle_times_min": 59.6
-     }
-    },
-    {
-     "setup": "floor_B",
-     "part": "floor",
-     "rot_about_x_deg": 180,
-     "rotation_model_to_setup": [
-      [
-       1,
-       0,
-       0
-      ],
-      [
-       0,
-       -1,
-       0
-      ],
-      [
-       0,
-       0,
-       -1
-      ]
-     ],
-     "a_deg": null,
-     "rotary": null,
-     "stock_box": [
-      317.5,
-      228.6,
-      -22.7,
-      2.7
-     ],
-     "gcode": "/tmp/chamber-cam/gcode/floor_B.ngc",
-     "freecad_job_cycle_time": "00:26:37",
-     "ops": [
-      {
-       "op": "Face001",
-       "label": "Face bottom to 20 mm thick",
-       "kind": "face",
-       "tool": 1,
-       "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
-       "rpm": 3000,
-       "feed_mm_min": 1219.2,
-       "chip_load_in": 0.004,
-       "mm_per_rev": null,
-       "faces": [
-        "Face3"
-       ],
-       "start_depth": 22.7,
-       "final_depth": 20.0,
-       "step_down": 2.7,
-       "freecad_cycle_time": "00:01:57",
-       "commands": 19,
-       "feed_move_bbox": [
-        -156.1,
-        156.1,
-        -111.1,
-        111.1,
-        20.0,
-        20.0
-       ],
-       "path_feed_mm": 2145.5,
-       "path_rapid_mm": 207.2,
-       "cut_time_min": 1.76,
-       "rapid_time_min": 0.01
-      },
-      {
-       "op": "Adaptive002",
-       "label": "Outside below z -12 and the 18 U-notches 8 wide x 8 deep, adaptive outside the outline",
-       "kind": "adaptive_out",
-       "tool": 9,
-       "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
-       "rpm": 8100,
-       "feed_mm_min": 925.8,
-       "chip_load_in": 0.0015,
-       "mm_per_rev": null,
-       "faces": [
-        "Face3"
-       ],
-       "start_depth": 20.0,
-       "final_depth": 12.0,
-       "step_down": 4.0,
-       "freecad_cycle_time": "00:17:08",
-       "commands": 20314,
-       "feed_move_bbox": [
-        -160.99,
-        160.99,
-        -116.62,
-        116.54,
-        12.0,
-        16.0
-       ],
-       "path_feed_mm": 13055.6,
-       "path_rapid_mm": 2661.1,
-       "cut_time_min": 14.22,
-       "rapid_time_min": 0.1
-      },
-      {
-       "op": "Drill001",
-       "label": "Drill 6 x 4.2 mm for the plenum_out holes, STI tap after, z 12.50..20.00, setup",
-       "kind": "drill",
-       "tool": 7,
-       "tool_name": "4.2 mm carbide drill",
-       "rpm": 5000,
-       "feed_mm_min": 500.0,
-       "chip_load_in": null,
-       "mm_per_rev": 0.1,
-       "faces": "6 faces",
-       "start_depth": 20.0,
-       "final_depth": 12.5,
-       "step_down": null,
-       "holes": 6,
-       "through": false,
-       "joint": "plenum_out",
-       "freecad_cycle_time": "00:00:39",
-       "commands": 19,
-       "feed_move_bbox": [
-        -50.0,
-        45.0,
-        79.0,
-        101.0,
-        12.5,
-        12.5
-       ],
-       "path_feed_mm": 61.6,
-       "path_rapid_mm": 799.3,
-       "cut_time_min": 0.12,
-       "rapid_time_min": 0.03
-      },
-      {
-       "op": "Drill002",
-       "label": "Drill 8 x 4.2 mm for the bin_brackets holes, STI tap after, z 12.50..20.00, setup",
-       "kind": "drill",
-       "tool": 7,
-       "tool_name": "4.2 mm carbide drill",
-       "rpm": 5000,
-       "feed_mm_min": 500.0,
-       "chip_load_in": null,
-       "mm_per_rev": 0.1,
-       "faces": "8 faces",
-       "start_depth": 20.0,
-       "final_depth": 12.5,
-       "step_down": null,
-       "holes": 8,
-       "through": false,
-       "joint": "bin_brackets",
-       "freecad_cycle_time": "00:00:46",
-       "commands": 23,
-       "feed_move_bbox": [
-        71.0,
-        132.0,
-        -65.0,
-        52.0,
-        12.5,
-        12.5
-       ],
-       "path_feed_mm": 82.1,
-       "path_rapid_mm": 857.1,
-       "cut_time_min": 0.16,
-       "rapid_time_min": 0.03
-      },
-      {
-       "op": "Drill003",
-       "label": "Drill 4 x 5.3 mm for the zmount holes, STI tap after, z 11.00..20.00, setup",
-       "kind": "drill",
-       "tool": 12,
-       "tool_name": "5.3 mm carbide drill (added: M5 STI drill, tooling-bom D10)",
-       "rpm": 5000,
-       "feed_mm_min": 500.0,
-       "chip_load_in": null,
-       "mm_per_rev": 0.1,
-       "faces": [
-        "Face276",
-        "Face277",
-        "Face280",
-        "Face283"
-       ],
-       "start_depth": 20.0,
-       "final_depth": 11.0,
-       "step_down": null,
-       "holes": 4,
-       "through": false,
-       "joint": "zmount",
-       "freecad_cycle_time": "00:00:31",
-       "commands": 15,
-       "feed_move_bbox": [
-        -37.0,
-        40.0,
-        -102.0,
-        -66.0,
-        11.0,
-        11.0
-       ],
-       "path_feed_mm": 46.0,
-       "path_rapid_mm": 358.9,
-       "cut_time_min": 0.09,
-       "rapid_time_min": 0.01
-      },
-      {
-       "op": "Drill004",
-       "label": "Drill 4 x 6.3 mm for the legs holes, STI tap after, z 9.00..20.00, setup",
-       "kind": "drill",
-       "tool": 13,
-       "tool_name": "6.3 mm carbide drill (added: M6 STI drill, tooling-bom D11)",
-       "rpm": 5000,
-       "feed_mm_min": 500.0,
-       "chip_load_in": null,
-       "mm_per_rev": 0.1,
-       "faces": [
-        "Face251",
-        "Face270",
-        "Face275",
-        "Face286"
-       ],
-       "start_depth": 20.0,
-       "final_depth": 9.0,
-       "step_down": null,
-       "holes": 4,
-       "through": false,
-       "joint": "legs",
-       "freecad_cycle_time": "00:01:42",
-       "commands": 15,
-       "feed_move_bbox": [
-        -135.0,
-        147.0,
-        -96.0,
-        93.0,
-        9.0,
-        9.0
-       ],
-       "path_feed_mm": 54.0,
-       "path_rapid_mm": 1041.8,
-       "cut_time_min": 0.11,
-       "rapid_time_min": 0.04
-      },
-      {
-       "op": "Drill005",
-       "label": "Drill 4 x 6.3 mm for the zp_posts holes, STI tap after, z 9.50..20.00, setup",
-       "kind": "drill",
-       "tool": 13,
-       "tool_name": "6.3 mm carbide drill (added: M6 STI drill, tooling-bom D11)",
-       "rpm": 5000,
-       "feed_mm_min": 500.0,
-       "chip_load_in": null,
-       "mm_per_rev": 0.1,
-       "faces": [
-        "Face264",
-        "Face265",
-        "Face278",
-        "Face279"
-       ],
-       "start_depth": 20.0,
-       "final_depth": 9.5,
-       "step_down": null,
-       "holes": 4,
-       "through": false,
-       "joint": "zp_posts",
-       "freecad_cycle_time": "00:00:58",
-       "commands": 15,
-       "feed_move_bbox": [
-        -138.0,
-        136.0,
-        -40.0,
-        45.0,
-        9.5,
-        9.5
-       ],
-       "path_feed_mm": 52.0,
-       "path_rapid_mm": 728.3,
-       "cut_time_min": 0.1,
-       "rapid_time_min": 0.03
-      },
-      {
-       "op": "Drill006",
-       "label": "Drill 2 x 6.3 mm for the module_flange holes, STI tap after, z 6.50..20.00, setup",
-       "kind": "drill",
-       "tool": 13,
-       "tool_name": "6.3 mm carbide drill (added: M6 STI drill, tooling-bom D11)",
-       "rpm": 5000,
-       "feed_mm_min": 500.0,
-       "chip_load_in": null,
-       "mm_per_rev": 0.1,
-       "faces": [
-        "Face266",
-        "Face273"
-       ],
-       "start_depth": 20.0,
-       "final_depth": 6.5,
-       "step_down": null,
-       "holes": 2,
-       "through": false,
-       "joint": "module_flange",
-       "freecad_cycle_time": "00:00:26",
-       "commands": 11,
-       "feed_move_bbox": [
-        -58.0,
-        58.0,
-        0.0,
-        0.0,
-        6.5,
-        6.5
-       ],
-       "path_feed_mm": 32.5,
-       "path_rapid_mm": 366.4,
-       "cut_time_min": 0.07,
-       "rapid_time_min": 0.01
-      },
-      {
-       "op": "Drill007",
-       "label": "Drill 2 x 5.8 mm step z -20.00..-10.00, model, dowel or diamond-pin holes, ream 6 H7 after",
-       "kind": "drill",
-       "tool": 14,
-       "tool_name": "5.8 mm carbide drill (added: 6 mm dowel holes, reamed after)",
-       "rpm": 5000,
-       "feed_mm_min": 500.0,
-       "chip_load_in": null,
-       "mm_per_rev": 0.1,
-       "faces": [
-        "Face90",
-        "Face105"
-       ],
-       "start_depth": 20.0,
-       "final_depth": 10.0,
-       "step_down": null,
-       "holes": 2,
-       "through": false,
-       "freecad_cycle_time": "00:00:24",
-       "commands": 11,
-       "feed_move_bbox": [
-        0.0,
-        0.0,
-        -54.0,
-        54.0,
-        10.0,
-        10.0
-       ],
-       "path_feed_mm": 25.0,
-       "path_rapid_mm": 285.2,
-       "cut_time_min": 0.05,
-       "rapid_time_min": 0.01
-      },
-      {
-       "op": "Drill008",
-       "label": "Drill 18 x 4.2 mm step z -12.00..-4.00, model, through",
-       "kind": "drill",
-       "tool": 7,
-       "tool_name": "4.2 mm carbide drill",
-       "rpm": 5000,
-       "feed_mm_min": 500.0,
-       "chip_load_in": null,
-       "mm_per_rev": 0.1,
-       "faces": "18 faces",
-       "start_depth": 12.0,
-       "final_depth": 4.0,
-       "step_down": null,
-       "holes": 18,
-       "through": true,
-       "freecad_cycle_time": "00:02:06",
-       "commands": 43,
-       "feed_move_bbox": [
-        -152.0,
-        152.0,
-        -107.0,
-        107.0,
-        2.76,
-        2.76
-       ],
-       "path_feed_mm": 216.0,
-       "path_rapid_mm": 2419.0,
-       "cut_time_min": 0.43,
-       "rapid_time_min": 0.1
-      }
-     ],
-     "totals": {
-      "path_feed_mm": 15770.4,
-      "path_rapid_mm": 9724.3,
-      "cut_time_min": 17.12,
-      "rapid_time_min": 0.38,
-      "total_min": 17.51,
-      "total_hms": "0:17:30",
-      "tool_changes": 7,
-      "freecad_sum_of_op_cycle_times_min": 26.62
-     }
-    }
-   ],
-   "total_min": 69.24,
-   "freecad_total_min": 86.22,
-   "total_hms": "1:09:14"
-  },
   "frame": {
    "setups": [
     {
@@ -903,7 +262,7 @@
       121.55
      ],
      "gcode": "/tmp/chamber-cam/gcode/frame_B.ngc",
-     "freecad_job_cycle_time": "00:11:24",
+     "freecad_job_cycle_time": "00:11:27",
      "ops": [
       {
        "op": "Face",
@@ -952,8 +311,8 @@
        "start_depth": 3.9,
        "final_depth": -58.0,
        "step_down": 31.0,
-       "freecad_cycle_time": "00:03:25",
-       "commands": 422,
+       "freecad_cycle_time": "00:03:28",
+       "commands": 364,
        "feed_move_bbox": [
         -166.03,
         165.59,
@@ -962,9 +321,9 @@
         -58.0,
         -27.1
        ],
-       "path_feed_mm": 3634.3,
-       "path_rapid_mm": 2903.3,
-       "cut_time_min": 1.92,
+       "path_feed_mm": 3739.4,
+       "path_rapid_mm": 2676.1,
+       "cut_time_min": 2.03,
        "rapid_time_min": 0.11
       },
       {
@@ -978,7 +337,7 @@
        "chip_load_in": 0.003,
        "mm_per_rev": null,
        "faces": [
-        "Face153"
+        "Face184"
        ],
        "start_depth": 3.9,
        "final_depth": 0.0,
@@ -1009,7 +368,7 @@
        "chip_load_in": 0.005,
        "mm_per_rev": null,
        "faces": [
-        "Face153"
+        "Face184"
        ],
        "start_depth": 0.0,
        "final_depth": -58.0,
@@ -1040,7 +399,7 @@
        "chip_load_in": 0.005,
        "mm_per_rev": null,
        "faces": [
-        "Face153"
+        "Face184"
        ],
        "start_depth": 0.0,
        "final_depth": -58.0,
@@ -1100,8 +459,8 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face41",
-        "Face68"
+        "Face45",
+        "Face72"
        ],
        "start_depth": 3.9,
        "final_depth": -6.5,
@@ -1123,14 +482,14 @@
       }
      ],
      "totals": {
-      "path_feed_mm": 10550.6,
-      "path_rapid_mm": 6384.5,
-      "cut_time_min": 6.64,
-      "rapid_time_min": 0.25,
-      "total_min": 6.9,
-      "total_hms": "0:06:53",
+      "path_feed_mm": 10655.7,
+      "path_rapid_mm": 6157.3,
+      "cut_time_min": 6.75,
+      "rapid_time_min": 0.24,
+      "total_min": 7.0,
+      "total_hms": "0:06:59",
       "tool_changes": 6,
-      "freecad_sum_of_op_cycle_times_min": 11.4
+      "freecad_sum_of_op_cycle_times_min": 11.45
      }
     },
     {
@@ -1163,7 +522,7 @@
       121.55
      ],
      "gcode": "/tmp/chamber-cam/gcode/frame_A.ngc",
-     "freecad_job_cycle_time": "00:47:17",
+     "freecad_job_cycle_time": "00:47:12",
      "ops": [
       {
        "op": "Face001",
@@ -1238,7 +597,7 @@
        "chip_load_in": 0.005,
        "mm_per_rev": null,
        "faces": [
-        "Face159"
+        "Face190"
        ],
        "start_depth": 120.0,
        "final_depth": 58.0,
@@ -1269,7 +628,7 @@
        "chip_load_in": 0.005,
        "mm_per_rev": null,
        "faces": [
-        "Face159"
+        "Face190"
        ],
        "start_depth": 120.0,
        "final_depth": 58.0,
@@ -1300,7 +659,7 @@
        "chip_load_in": 0.0008,
        "mm_per_rev": null,
        "faces": [
-        "Face132"
+        "Face164"
        ],
        "start_depth": 120.0,
        "final_depth": 117.35,
@@ -1322,7 +681,7 @@
       },
       {
        "op": "Drill002",
-       "label": "Drill 20 M5 STI insert holes 5.3 mm, 10.5 deep",
+       "label": "Drill 18 M5 STI insert holes 5.3 mm, 10.5 deep",
        "kind": "drill",
        "tool": 12,
        "tool_name": "5.3 mm carbide drill (added: M5 STI drill, tooling-bom D10)",
@@ -1330,12 +689,12 @@
        "feed_mm_min": 500.0,
        "chip_load_in": null,
        "mm_per_rev": 0.1,
-       "faces": "20 faces",
+       "faces": "18 faces",
        "start_depth": 120.0,
        "final_depth": 109.5,
        "step_down": null,
-       "freecad_cycle_time": "00:02:24",
-       "commands": 47,
+       "freecad_cycle_time": "00:02:19",
+       "commands": 43,
        "feed_move_bbox": [
         -151.8,
         151.8,
@@ -1344,21 +703,21 @@
         109.5,
         109.5
        ],
-       "path_feed_mm": 265.2,
-       "path_rapid_mm": 2550.6,
-       "cut_time_min": 0.53,
-       "rapid_time_min": 0.1
+       "path_feed_mm": 238.7,
+       "path_rapid_mm": 2245.6,
+       "cut_time_min": 0.48,
+       "rapid_time_min": 0.09
       }
      ],
      "totals": {
-      "path_feed_mm": 21172.0,
-      "path_rapid_mm": 4859.2,
-      "cut_time_min": 41.44,
-      "rapid_time_min": 0.19,
-      "total_min": 41.63,
-      "total_hms": "0:41:37",
+      "path_feed_mm": 21145.4,
+      "path_rapid_mm": 4554.3,
+      "cut_time_min": 41.39,
+      "rapid_time_min": 0.18,
+      "total_min": 41.56,
+      "total_hms": "0:41:33",
       "tool_changes": 4,
-      "freecad_sum_of_op_cycle_times_min": 47.28
+      "freecad_sum_of_op_cycle_times_min": 47.2
      }
     },
     {
@@ -1469,7 +828,7 @@
       312.0
      ],
      "gcode": "/tmp/chamber-cam/gcode/frame_C90.ngc",
-     "freecad_job_cycle_time": "00:01:35",
+     "freecad_job_cycle_time": "00:06:47",
      "ops": [
       {
        "op": "Helix",
@@ -1506,6 +865,72 @@
       },
       {
        "op": "Helix001",
+       "label": "Left wall: 1 x bore 40.20 mm, helix, z 150.50..156.00",
+       "kind": "helix_bore",
+       "tool": 3,
+       "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill, 38 mm stick-out",
+       "rpm": 7600,
+       "feed_mm_min": 1158.2,
+       "chip_load_in": 0.002,
+       "mm_per_rev": null,
+       "faces": [
+        "Face10"
+       ],
+       "start_depth": 156.0,
+       "final_depth": 150.5,
+       "step_down": 1.0,
+       "holes": 1,
+       "wall": "left",
+       "freecad_cycle_time": "00:01:46",
+       "commands": 58,
+       "feed_move_bbox": [
+        20.45,
+        47.85,
+        -18.97,
+        -18.97,
+        150.5,
+        156.0
+       ],
+       "path_feed_mm": 1326.2,
+       "path_rapid_mm": 166.7,
+       "cut_time_min": 1.15,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Helix002",
+       "label": "Left wall: 1 x bore 31.00 mm, helix, z 139.50..150.50",
+       "kind": "helix_bore",
+       "tool": 3,
+       "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill, 38 mm stick-out",
+       "rpm": 7600,
+       "feed_mm_min": 1158.2,
+       "chip_load_in": 0.002,
+       "mm_per_rev": null,
+       "faces": [
+        "Face194"
+       ],
+       "start_depth": 150.5,
+       "final_depth": 139.5,
+       "step_down": 1.0,
+       "holes": 1,
+       "wall": "left",
+       "freecad_cycle_time": "00:01:40",
+       "commands": 61,
+       "feed_move_bbox": [
+        25.05,
+        43.25,
+        -18.97,
+        -18.97,
+        139.5,
+        150.5
+       ],
+       "path_feed_mm": 1168.9,
+       "path_rapid_mm": 89.2,
+       "cut_time_min": 1.01,
+       "rapid_time_min": 0.0
+      },
+      {
+       "op": "Helix003",
        "label": "Left wall: 1 x counterbore 10.80 mm, helix, z 154.68..156.00",
        "kind": "helix_bore",
        "tool": 9,
@@ -1533,12 +958,116 @@
         156.0
        ],
        "path_feed_mm": 42.0,
-       "path_rapid_mm": 123.8,
+       "path_rapid_mm": 84.1,
        "cut_time_min": 0.03,
        "rapid_time_min": 0.0
       },
       {
+       "op": "Helix004",
+       "label": "Left wall: 1 x SAE-4 port to the 25/64 in. tap drill 11.11 mm, helix, z 144.50..156.00",
+       "kind": "helix_bore",
+       "tool": 9,
+       "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
+       "rpm": 8100,
+       "feed_mm_min": 1234.4,
+       "chip_load_in": 0.002,
+       "mm_per_rev": null,
+       "faces": [
+        "Face80"
+       ],
+       "start_depth": 156.0,
+       "final_depth": 144.5,
+       "step_down": 1.0,
+       "holes": 1,
+       "wall": "left",
+       "freecad_cycle_time": "00:00:33",
+       "commands": 37,
+       "feed_move_bbox": [
+        70.67,
+        74.24,
+        -18.97,
+        -18.97,
+        144.5,
+        156.0
+       ],
+       "path_feed_mm": 146.4,
+       "path_rapid_mm": 123.1,
+       "cut_time_min": 0.12,
+       "rapid_time_min": 0.0
+      },
+      {
        "op": "Drill003",
+       "label": "Left wall: drill 4 x 3.3 mm for 4.000 mm, z 146.00..156.00",
+       "kind": "drill",
+       "tool": 6,
+       "tool_name": "3.3 mm carbide drill (M4 tap drill)",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": [
+        "Face8",
+        "Face9",
+        "Face11",
+        "Face12"
+       ],
+       "start_depth": 156.0,
+       "final_depth": 146.0,
+       "step_down": null,
+       "holes": 4,
+       "wall": "left",
+       "through": false,
+       "freecad_cycle_time": "00:00:39",
+       "commands": 15,
+       "feed_move_bbox": [
+        12.72,
+        55.59,
+        -40.41,
+        2.46,
+        146.0,
+        146.0
+       ],
+       "path_feed_mm": 52.1,
+       "path_rapid_mm": 538.0,
+       "cut_time_min": 0.1,
+       "rapid_time_min": 0.02
+      },
+      {
+       "op": "Drill004",
+       "label": "Left wall: drill 1 x 4.2 mm for 4.000 mm, z 140.00..144.50, through",
+       "kind": "drill",
+       "tool": 7,
+       "tool_name": "4.2 mm carbide drill",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": [
+        "Face195"
+       ],
+       "start_depth": 144.5,
+       "final_depth": 140.0,
+       "step_down": null,
+       "holes": 1,
+       "wall": "left",
+       "through": true,
+       "freecad_cycle_time": "00:00:34",
+       "commands": 9,
+       "feed_move_bbox": [
+        72.45,
+        72.45,
+        -18.97,
+        -18.97,
+        138.76,
+        138.76
+       ],
+       "path_feed_mm": 8.2,
+       "path_rapid_mm": 104.0,
+       "cut_time_min": 0.02,
+       "rapid_time_min": 0.0
+      },
+      {
+       "op": "Drill005",
        "label": "Left wall: drill 1 x 5.2 mm for 6.000 mm, z 140.00..154.68, through",
        "kind": "drill",
        "tool": 10,
@@ -1548,7 +1077,7 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face162"
+        "Face193"
        ],
        "start_depth": 154.68,
        "final_depth": 140.0,
@@ -1567,21 +1096,21 @@
         138.47
        ],
        "path_feed_mm": 19.2,
-       "path_rapid_mm": 131.8,
+       "path_rapid_mm": 201.9,
        "cut_time_min": 0.04,
        "rapid_time_min": 0.01
       }
      ],
      "haas_program": "/tmp/chamber-cam/gcode/frame_C_haas.nc",
      "totals": {
-      "path_feed_mm": 361.4,
-      "path_rapid_mm": 572.8,
-      "cut_time_min": 0.33,
-      "rapid_time_min": 0.02,
-      "total_min": 0.35,
-      "total_hms": "0:00:21",
-      "tool_changes": 3,
-      "freecad_sum_of_op_cycle_times_min": 1.58
+      "path_feed_mm": 3063.2,
+      "path_rapid_mm": 1624.2,
+      "cut_time_min": 2.73,
+      "rapid_time_min": 0.06,
+      "total_min": 2.79,
+      "total_hms": "0:02:47",
+      "tool_changes": 5,
+      "freecad_sum_of_op_cycle_times_min": 6.78
      }
     },
     {
@@ -1616,21 +1145,19 @@
       222.0
      ],
      "gcode": "/tmp/chamber-cam/gcode/frame_C180.ngc",
-     "freecad_job_cycle_time": "00:05:58",
+     "freecad_job_cycle_time": "00:20:02",
      "ops": [
       {
        "op": "Profile005",
        "label": "Inlet slot 120x8 through the back wall, profile",
-       "kind": "profile_holes",
+       "kind": "profile_edges",
        "tool": 9,
        "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
        "rpm": 8100,
        "feed_mm_min": 925.8,
        "chip_load_in": 0.0015,
        "mm_per_rev": null,
-       "faces": [
-        "Face9"
-       ],
+       "faces": "8 faces",
        "start_depth": 111.0,
        "final_depth": 94.5,
        "step_down": 3.0,
@@ -1650,7 +1177,128 @@
        "rapid_time_min": 0.01
       },
       {
-       "op": "Helix002",
+       "op": "Adaptive003",
+       "label": "BW window seat, 4.5 deep, adaptive",
+       "kind": "adaptive_in",
+       "tool": 9,
+       "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
+       "rpm": 8100,
+       "feed_mm_min": 925.8,
+       "chip_load_in": 0.0015,
+       "mm_per_rev": null,
+       "faces": "8 faces",
+       "start_depth": 111.0,
+       "final_depth": 106.5,
+       "step_down": 4.5,
+       "freecad_cycle_time": "00:03:29",
+       "commands": 3274,
+       "feed_move_bbox": [
+        11.34,
+        42.95,
+        -142.35,
+        -87.69,
+        106.5,
+        111.0
+       ],
+       "path_feed_mm": 1869.0,
+       "path_rapid_mm": 1062.1,
+       "cut_time_min": 2.09,
+       "rapid_time_min": 0.04
+      },
+      {
+       "op": "Adaptive004",
+       "label": "BW window obround slot R10.25 through, adaptive",
+       "kind": "adaptive_in",
+       "tool": 3,
+       "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill, 38 mm stick-out",
+       "rpm": 7600,
+       "feed_mm_min": 1737.4,
+       "chip_load_in": 0.003,
+       "mm_per_rev": null,
+       "faces": [
+        "Edge493",
+        "Edge494",
+        "Edge495",
+        "Edge496"
+       ],
+       "start_depth": 106.5,
+       "final_depth": 94.5,
+       "step_down": 12.0,
+       "freecad_cycle_time": "00:01:05",
+       "commands": 2179,
+       "feed_move_bbox": [
+        20.01,
+        34.73,
+        -134.59,
+        -97.39,
+        94.5,
+        106.5
+       ],
+       "path_feed_mm": 905.5,
+       "path_rapid_mm": 438.0,
+       "cut_time_min": 0.61,
+       "rapid_time_min": 0.02
+      },
+      {
+       "op": "Custom",
+       "label": "Upper inlet slot 100 x 6.35, outer 12 mm, slotted on its centerline",
+       "kind": "slot_line",
+       "tool": 9,
+       "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
+       "rpm": 8100,
+       "feed_mm_min": 617.2,
+       "chip_load_in": 0.001,
+       "mm_per_rev": null,
+       "faces": [],
+       "start_depth": 111.0,
+       "final_depth": 99.0,
+       "step_down": null,
+       "freecad_cycle_time": "00:01:25",
+       "commands": 15,
+       "feed_move_bbox": [
+        112.0,
+        112.0,
+        -46.83,
+        46.83,
+        99.0,
+        108.0
+       ],
+       "path_feed_mm": 388.6,
+       "path_rapid_mm": 153.7,
+       "cut_time_min": 0.67,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Profile006",
+       "label": "Upper inlet slot exit 100 x 4 through, profile",
+       "kind": "profile_edges",
+       "tool": 15,
+       "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill, 22 mm stick-out (added: the upper inlet slot's 4 mm exit)",
+       "rpm": 8100,
+       "feed_mm_min": 246.9,
+       "chip_load_in": 0.0006,
+       "mm_per_rev": null,
+       "faces": "6 faces",
+       "start_depth": 99.0,
+       "final_depth": 94.5,
+       "step_down": 1.0,
+       "freecad_cycle_time": "00:06:02",
+       "commands": 46,
+       "feed_move_bbox": [
+        111.59,
+        112.41,
+        -48.37,
+        48.28,
+        94.5,
+        98.0
+       ],
+       "path_feed_mm": 1008.3,
+       "path_rapid_mm": 130.6,
+       "cut_time_min": 4.23,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Helix005",
        "label": "Back wall: 1 x SAE-4 port to the 25/64 in. tap drill 11.11 mm, helix, z 99.50..111.00",
        "kind": "helix_bore",
        "tool": 9,
@@ -1660,7 +1308,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face174"
+        "Face222"
        ],
        "start_depth": 111.0,
        "final_depth": 99.5,
@@ -1678,12 +1326,44 @@
         111.0
        ],
        "path_feed_mm": 146.4,
-       "path_rapid_mm": 154.2,
+       "path_rapid_mm": 106.2,
        "cut_time_min": 0.12,
-       "rapid_time_min": 0.01
+       "rapid_time_min": 0.0
       },
       {
-       "op": "Drill004",
+       "op": "Drill006",
+       "label": "Back wall: drill 5 x 3.3 mm for 4.000 mm, z 101.00..111.00",
+       "kind": "drill",
+       "tool": 6,
+       "tool_name": "3.3 mm carbide drill (M4 tap drill)",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": "5 faces",
+       "start_depth": 111.0,
+       "final_depth": 101.0,
+       "step_down": null,
+       "holes": 5,
+       "wall": "back",
+       "through": false,
+       "freecad_cycle_time": "00:00:42",
+       "commands": 17,
+       "feed_move_bbox": [
+        9.09,
+        69.25,
+        -141.0,
+        -85.99,
+        101.0,
+        101.0
+       ],
+       "path_feed_mm": 65.1,
+       "path_rapid_mm": 787.0,
+       "cut_time_min": 0.13,
+       "rapid_time_min": 0.03
+      },
+      {
+       "op": "Drill007",
        "label": "Back wall: drill 4 x 3.3 mm for 4.000 mm, z 95.00..111.00, through",
        "kind": "drill",
        "tool": 6,
@@ -1693,10 +1373,10 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face84",
-        "Face85",
-        "Face98",
-        "Face99"
+        "Face106",
+        "Face107",
+        "Face124",
+        "Face129"
        ],
        "start_depth": 111.0,
        "final_depth": 95.0,
@@ -1715,46 +1395,12 @@
         94.03
        ],
        "path_feed_mm": 83.0,
-       "path_rapid_mm": 1151.0,
+       "path_rapid_mm": 1210.7,
        "cut_time_min": 0.17,
        "rapid_time_min": 0.05
       },
       {
-       "op": "Drill005",
-       "label": "Back wall: drill 1 x 3.3 mm for 4.000 mm, z 95.00..99.50, through",
-       "kind": "drill",
-       "tool": 6,
-       "tool_name": "3.3 mm carbide drill (M4 tap drill)",
-       "rpm": 5000,
-       "feed_mm_min": 500.0,
-       "chip_load_in": null,
-       "mm_per_rev": 0.1,
-       "faces": [
-        "Face224"
-       ],
-       "start_depth": 99.5,
-       "final_depth": 95.0,
-       "step_down": null,
-       "holes": 1,
-       "wall": "back",
-       "through": true,
-       "freecad_cycle_time": "00:00:36",
-       "commands": 9,
-       "feed_move_bbox": [
-        100.0,
-        100.0,
-        100.0,
-        100.0,
-        94.03,
-        94.03
-       ],
-       "path_feed_mm": 8.2,
-       "path_rapid_mm": 128.4,
-       "cut_time_min": 0.02,
-       "rapid_time_min": 0.01
-      },
-      {
-       "op": "Drill006",
+       "op": "Drill008",
        "label": "Back wall: drill 7 x 4.2 mm for 4.908 mm, z 99.50..111.00",
        "kind": "drill",
        "tool": 7,
@@ -1781,13 +1427,84 @@
         99.5
        ],
        "path_feed_mm": 101.6,
-       "path_rapid_mm": 1141.3,
+       "path_rapid_mm": 1106.3,
        "cut_time_min": 0.2,
        "rapid_time_min": 0.04
       },
       {
-       "op": "Drill007",
-       "label": "Back wall: drill 2 x 2.9 mm for 3.000 mm, z 105.50..111.00",
+       "op": "Drill009",
+       "label": "Back wall: drill 4 x 4.2 mm for 4.908 mm, z 103.50..111.00",
+       "kind": "drill",
+       "tool": 7,
+       "tool_name": "4.2 mm carbide drill",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": [
+        "Face108",
+        "Face110",
+        "Face130",
+        "Face132"
+       ],
+       "start_depth": 111.0,
+       "final_depth": 103.5,
+       "step_down": null,
+       "holes": 4,
+       "wall": "back",
+       "through": false,
+       "freecad_cycle_time": "00:00:52",
+       "commands": 15,
+       "feed_move_bbox": [
+        103.0,
+        115.0,
+        -68.0,
+        68.0,
+        103.5,
+        103.5
+       ],
+       "path_feed_mm": 41.0,
+       "path_rapid_mm": 652.5,
+       "cut_time_min": 0.08,
+       "rapid_time_min": 0.03
+      },
+      {
+       "op": "Drill010",
+       "label": "Back wall: drill 1 x 4.2 mm for 4.000 mm, z 95.00..99.50, through",
+       "kind": "drill",
+       "tool": 7,
+       "tool_name": "4.2 mm carbide drill",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": [
+        "Face278"
+       ],
+       "start_depth": 99.5,
+       "final_depth": 95.0,
+       "step_down": null,
+       "holes": 1,
+       "wall": "back",
+       "through": true,
+       "freecad_cycle_time": "00:00:36",
+       "commands": 9,
+       "feed_move_bbox": [
+        100.0,
+        100.0,
+        100.0,
+        100.0,
+        93.76,
+        93.76
+       ],
+       "path_feed_mm": 8.2,
+       "path_rapid_mm": 115.3,
+       "cut_time_min": 0.02,
+       "rapid_time_min": 0.0
+      },
+      {
+       "op": "Drill011",
+       "label": "Back wall: drill 4 x 2.9 mm for 3.000 mm, z 105.50..111.00",
        "kind": "drill",
        "tool": 11,
        "tool_name": "2.9 mm carbide drill (added: 3 mm dowel-pin holes, reamed after)",
@@ -1796,41 +1513,43 @@
        "chip_load_in": null,
        "mm_per_rev": 0.08,
        "faces": [
-        "Face80",
-        "Face96"
+        "Face101",
+        "Face109",
+        "Face122",
+        "Face131"
        ],
        "start_depth": 111.0,
        "final_depth": 105.5,
        "step_down": null,
-       "holes": 2,
+       "holes": 4,
        "wall": "back",
        "through": false,
-       "freecad_cycle_time": "00:00:55",
-       "commands": 11,
+       "freecad_cycle_time": "00:01:24",
+       "commands": 15,
        "feed_move_bbox": [
         13.25,
-        13.25,
-        -71.0,
-        71.0,
+        109.0,
+        -72.0,
+        72.0,
         105.5,
         105.5
        ],
-       "path_feed_mm": 16.5,
-       "path_rapid_mm": 417.9,
-       "cut_time_min": 0.04,
-       "rapid_time_min": 0.02
+       "path_feed_mm": 33.0,
+       "path_rapid_mm": 794.6,
+       "cut_time_min": 0.08,
+       "rapid_time_min": 0.03
       }
      ],
      "haas_program": "/tmp/chamber-cam/gcode/frame_C_haas.nc",
      "totals": {
-      "path_feed_mm": 1767.2,
-      "path_rapid_mm": 3215.6,
-      "cut_time_min": 2.11,
-      "rapid_time_min": 0.13,
-      "total_min": 2.24,
-      "total_hms": "0:02:14",
-      "tool_changes": 4,
-      "freecad_sum_of_op_cycle_times_min": 5.97
+      "path_feed_mm": 6061.3,
+      "path_rapid_mm": 6779.8,
+      "cut_time_min": 9.97,
+      "rapid_time_min": 0.27,
+      "total_min": 10.24,
+      "total_hms": "0:10:14",
+      "tool_changes": 8,
+      "freecad_sum_of_op_cycle_times_min": 20.03
      }
     },
     {
@@ -1868,7 +1587,7 @@
      "freecad_job_cycle_time": "00:06:13",
      "ops": [
       {
-       "op": "Helix003",
+       "op": "Helix006",
        "label": "Right wall: 1 x bore 18.00 mm, helix, z 139.50..156.00",
        "kind": "helix_bore",
        "tool": 3,
@@ -1878,7 +1597,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face104"
+        "Face137"
        ],
        "start_depth": 156.0,
        "final_depth": 139.5,
@@ -1901,7 +1620,7 @@
        "rapid_time_min": 0.01
       },
       {
-       "op": "Helix004",
+       "op": "Helix007",
        "label": "Right wall: 1 x bore 25.40 mm, helix, z 139.50..156.00",
        "kind": "helix_bore",
        "tool": 3,
@@ -1911,7 +1630,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face114"
+        "Face147"
        ],
        "start_depth": 156.0,
        "final_depth": 139.5,
@@ -1934,7 +1653,7 @@
        "rapid_time_min": 0.01
       },
       {
-       "op": "Helix005",
+       "op": "Helix008",
        "label": "Right wall: 1 x counterbore 10.80 mm, helix, z 154.68..156.00",
        "kind": "helix_bore",
        "tool": 9,
@@ -1944,7 +1663,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face110"
+        "Face143"
        ],
        "start_depth": 156.0,
        "final_depth": 154.68,
@@ -1967,7 +1686,7 @@
        "rapid_time_min": 0.0
       },
       {
-       "op": "Helix006",
+       "op": "Helix009",
        "label": "Right wall: 1 x SAE-4 port to the 25/64 in. tap drill 11.11 mm, helix, z 144.50..156.00",
        "kind": "helix_bore",
        "tool": 9,
@@ -1977,7 +1696,7 @@
        "chip_load_in": 0.002,
        "mm_per_rev": null,
        "faces": [
-        "Face186"
+        "Face234"
        ],
        "start_depth": 156.0,
        "final_depth": 144.5,
@@ -2000,41 +1719,7 @@
        "rapid_time_min": 0.0
       },
       {
-       "op": "Drill008",
-       "label": "Right wall: drill 1 x 3.3 mm for 4.000 mm, z 140.00..144.50, through",
-       "kind": "drill",
-       "tool": 6,
-       "tool_name": "3.3 mm carbide drill (M4 tap drill)",
-       "rpm": 5000,
-       "feed_mm_min": 500.0,
-       "chip_load_in": null,
-       "mm_per_rev": 0.1,
-       "faces": [
-        "Face232"
-       ],
-       "start_depth": 144.5,
-       "final_depth": 140.0,
-       "step_down": null,
-       "holes": 1,
-       "wall": "right",
-       "through": true,
-       "freecad_cycle_time": "00:00:30",
-       "commands": 9,
-       "feed_move_bbox": [
-        18.0,
-        18.0,
-        40.0,
-        40.0,
-        139.03,
-        139.03
-       ],
-       "path_feed_mm": 8.2,
-       "path_rapid_mm": 93.4,
-       "cut_time_min": 0.02,
-       "rapid_time_min": 0.0
-      },
-      {
-       "op": "Drill009",
+       "op": "Drill012",
        "label": "Right wall: drill 4 x 4.2 mm for 4.908 mm, z 148.50..156.00",
        "kind": "drill",
        "tool": 7,
@@ -2044,10 +1729,10 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face101",
-        "Face103",
-        "Face107",
-        "Face108"
+        "Face134",
+        "Face136",
+        "Face140",
+        "Face141"
        ],
        "start_depth": 156.0,
        "final_depth": 148.5,
@@ -2071,7 +1756,41 @@
        "rapid_time_min": 0.02
       },
       {
-       "op": "Drill010",
+       "op": "Drill013",
+       "label": "Right wall: drill 1 x 4.2 mm for 4.000 mm, z 140.00..144.50, through",
+       "kind": "drill",
+       "tool": 7,
+       "tool_name": "4.2 mm carbide drill",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": [
+        "Face291"
+       ],
+       "start_depth": 144.5,
+       "final_depth": 140.0,
+       "step_down": null,
+       "holes": 1,
+       "wall": "right",
+       "through": true,
+       "freecad_cycle_time": "00:00:30",
+       "commands": 9,
+       "feed_move_bbox": [
+        18.0,
+        18.0,
+        40.0,
+        40.0,
+        138.76,
+        138.76
+       ],
+       "path_feed_mm": 8.2,
+       "path_rapid_mm": 189.2,
+       "cut_time_min": 0.02,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Drill014",
        "label": "Right wall: drill 1 x 5.2 mm for 6.000 mm, z 140.00..154.68, through",
        "kind": "drill",
        "tool": 10,
@@ -2081,7 +1800,7 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face231"
+        "Face290"
        ],
        "start_depth": 154.68,
        "final_depth": 140.0,
@@ -2100,12 +1819,12 @@
         138.47
        ],
        "path_feed_mm": 19.2,
-       "path_rapid_mm": 208.2,
+       "path_rapid_mm": 173.9,
        "cut_time_min": 0.04,
        "rapid_time_min": 0.01
       },
       {
-       "op": "Drill011",
+       "op": "Drill015",
        "label": "Right wall: drill 4 x 2.9 mm for 3.000 mm, z 150.50..156.00",
        "kind": "drill",
        "tool": 11,
@@ -2115,10 +1834,10 @@
        "chip_load_in": null,
        "mm_per_rev": 0.08,
        "faces": [
-        "Face102",
-        "Face105",
-        "Face111",
-        "Face115"
+        "Face135",
+        "Face138",
+        "Face144",
+        "Face148"
        ],
        "start_depth": 156.0,
        "final_depth": 150.5,
@@ -2142,7 +1861,7 @@
        "rapid_time_min": 0.02
       },
       {
-       "op": "Drill012",
+       "op": "Drill016",
        "label": "Right wall: drill 4 x 5.3 mm for 6.038 mm, z 143.50..156.00",
        "kind": "drill",
        "tool": 12,
@@ -2152,10 +1871,10 @@
        "chip_load_in": null,
        "mm_per_rev": 0.1,
        "faces": [
-        "Face106",
-        "Face109",
-        "Face113",
-        "Face116"
+        "Face139",
+        "Face142",
+        "Face146",
+        "Face149"
        ],
        "start_depth": 156.0,
        "final_depth": 143.5,
@@ -2182,19 +1901,672 @@
      "haas_program": "/tmp/chamber-cam/gcode/frame_C_haas.nc",
      "totals": {
       "path_feed_mm": 1363.9,
-      "path_rapid_mm": 2508.6,
+      "path_rapid_mm": 2570.1,
       "cut_time_min": 1.37,
       "rapid_time_min": 0.1,
       "total_min": 1.47,
       "total_hms": "0:01:28",
-      "tool_changes": 7,
+      "tool_changes": 6,
       "freecad_sum_of_op_cycle_times_min": 6.22
      }
     }
    ],
-   "total_min": 63.12,
-   "freecad_total_min": 88.3,
-   "total_hms": "1:03:07"
+   "total_min": 73.59,
+   "freecad_total_min": 107.53,
+   "total_hms": "1:13:35"
+  },
+  "floor": {
+   "setups": [
+    {
+     "setup": "floor_A",
+     "part": "floor",
+     "rot_about_x_deg": 0,
+     "rotation_model_to_setup": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       1,
+       0
+      ],
+      [
+       0,
+       0,
+       1
+      ]
+     ],
+     "a_deg": null,
+     "rotary": null,
+     "stock_box": [
+      317.5,
+      228.6,
+      -22.7,
+      2.7
+     ],
+     "gcode": "/tmp/chamber-cam/gcode/floor_A.ngc",
+     "freecad_job_cycle_time": "00:59:36",
+     "ops": [
+      {
+       "op": "Face002",
+       "label": "Face top to z 0",
+       "kind": "face",
+       "tool": 1,
+       "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+       "rpm": 3000,
+       "feed_mm_min": 1219.2,
+       "chip_load_in": 0.004,
+       "mm_per_rev": null,
+       "faces": [
+        "Face245"
+       ],
+       "start_depth": 2.7,
+       "final_depth": 0.0,
+       "step_down": 2.7,
+       "freecad_cycle_time": "00:01:49",
+       "commands": 19,
+       "feed_move_bbox": [
+        -147.85,
+        147.85,
+        -102.85,
+        102.85,
+        0.0,
+        0.0
+       ],
+       "path_feed_mm": 2013.5,
+       "path_rapid_mm": 183.2,
+       "cut_time_min": 1.66,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Adaptive005",
+       "label": "Step the 4 mm band round the pad, adaptive outside the pad",
+       "kind": "adaptive_out",
+       "tool": 2,
+       "tool_name": "3/4 in. (19.05 mm) 3-flute carbide end mill, 66 mm stick-out, ER32 collet chuck",
+       "rpm": 5100,
+       "feed_mm_min": 1943.1,
+       "chip_load_in": 0.005,
+       "mm_per_rev": null,
+       "faces": [
+        "Face245"
+       ],
+       "start_depth": 0.0,
+       "final_depth": -4.0,
+       "step_down": 4.0,
+       "freecad_cycle_time": "00:04:00",
+       "commands": 1252,
+       "feed_move_bbox": [
+        -166.4,
+        166.38,
+        -121.99,
+        121.93,
+        -4.0,
+        -4.0
+       ],
+       "path_feed_mm": 7471.5,
+       "path_rapid_mm": 373.3,
+       "cut_time_min": 3.86,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Adaptive006",
+       "label": "Outside 312x222 R8, adaptive, z -4 to -12",
+       "kind": "adaptive_out",
+       "tool": 2,
+       "tool_name": "3/4 in. (19.05 mm) 3-flute carbide end mill, 66 mm stick-out, ER32 collet chuck",
+       "rpm": 5100,
+       "feed_mm_min": 1943.1,
+       "chip_load_in": 0.005,
+       "mm_per_rev": null,
+       "faces": [
+        "Face21"
+       ],
+       "start_depth": -4.0,
+       "final_depth": -12.0,
+       "step_down": 8.0,
+       "freecad_cycle_time": "00:01:18",
+       "commands": 178,
+       "feed_move_bbox": [
+        -166.15,
+        166.31,
+        -121.99,
+        121.49,
+        -12.0,
+        -12.0
+       ],
+       "path_feed_mm": 1789.6,
+       "path_rapid_mm": 502.3,
+       "cut_time_min": 0.93,
+       "rapid_time_min": 0.02
+      },
+      {
+       "op": "Pocket001",
+       "label": "Floor O-ring groove 4.6 x 2.65",
+       "kind": "pocket",
+       "tool": 4,
+       "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill (O-ring grooves)",
+       "rpm": 8100,
+       "feed_mm_min": 329.2,
+       "chip_load_in": 0.0008,
+       "mm_per_rev": null,
+       "faces": [
+        "Face299"
+       ],
+       "start_depth": 0.0,
+       "final_depth": -2.65,
+       "step_down": 0.5,
+       "freecad_cycle_time": "00:36:43",
+       "commands": 148,
+       "feed_move_bbox": [
+        -144.51,
+        144.51,
+        -99.51,
+        99.51,
+        -2.65,
+        -0.5
+       ],
+       "path_feed_mm": 11449.2,
+       "path_rapid_mm": 647.2,
+       "cut_time_min": 35.05,
+       "rapid_time_min": 0.03
+      },
+      {
+       "op": "Helix010",
+       "label": "Port 96 mm through: helical trepan, slug drops",
+       "kind": "helix",
+       "tool": 2,
+       "tool_name": "3/4 in. (19.05 mm) 3-flute carbide end mill, 66 mm stick-out, ER32 collet chuck",
+       "rpm": 5100,
+       "feed_mm_min": 777.2,
+       "chip_load_in": 0.002,
+       "mm_per_rev": null,
+       "faces": [
+        "Face212"
+       ],
+       "start_depth": 0.0,
+       "final_depth": -23.2,
+       "step_down": 1.5,
+       "freecad_cycle_time": "00:09:35",
+       "commands": 44,
+       "feed_move_bbox": [
+        -38.48,
+        38.48,
+        0.0,
+        0.0,
+        -23.2,
+        0.0
+       ],
+       "path_feed_mm": 4109.7,
+       "path_rapid_mm": 243.5,
+       "cut_time_min": 5.29,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Profile007",
+       "label": "Slots 124x8 and 20x144 through, profile",
+       "kind": "profile_holes",
+       "tool": 9,
+       "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
+       "rpm": 8100,
+       "feed_mm_min": 925.8,
+       "chip_load_in": 0.0015,
+       "mm_per_rev": null,
+       "faces": [
+        "Face206"
+       ],
+       "start_depth": 0.0,
+       "final_depth": -23.2,
+       "step_down": 3.0,
+       "freecad_cycle_time": "00:05:03",
+       "commands": 156,
+       "feed_move_bbox": [
+        -58.82,
+        106.82,
+        -90.82,
+        74.83,
+        -23.2,
+        -3.0
+       ],
+       "path_feed_mm": 4365.8,
+       "path_rapid_mm": 201.4,
+       "cut_time_min": 4.78,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Drill017",
+       "label": "Drill 2 x 5.8 mm for the floor_dowels holes, ream after, z -14.50..-4.00, setup",
+       "kind": "drill",
+       "tool": 14,
+       "tool_name": "5.8 mm carbide drill (added: 6 mm dowel holes, reamed after)",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": [
+        "Face128",
+        "Face155"
+       ],
+       "start_depth": -4.0,
+       "final_depth": -14.5,
+       "step_down": null,
+       "holes": 2,
+       "through": false,
+       "joint": "floor_dowels",
+       "freecad_cycle_time": "00:01:08",
+       "commands": 11,
+       "feed_move_bbox": [
+        -148.2,
+        148.2,
+        -103.2,
+        103.2,
+        -14.5,
+        -14.5
+       ],
+       "path_feed_mm": 26.0,
+       "path_rapid_mm": 721.1,
+       "cut_time_min": 0.05,
+       "rapid_time_min": 0.03
+      }
+     ],
+     "totals": {
+      "path_feed_mm": 31225.3,
+      "path_rapid_mm": 2872.0,
+      "cut_time_min": 51.61,
+      "rapid_time_min": 0.11,
+      "total_min": 51.73,
+      "total_hms": "0:51:43",
+      "tool_changes": 6,
+      "freecad_sum_of_op_cycle_times_min": 59.6
+     }
+    },
+    {
+     "setup": "floor_B",
+     "part": "floor",
+     "rot_about_x_deg": 180,
+     "rotation_model_to_setup": [
+      [
+       1,
+       0,
+       0
+      ],
+      [
+       0,
+       -1,
+       0
+      ],
+      [
+       0,
+       0,
+       -1
+      ]
+     ],
+     "a_deg": null,
+     "rotary": null,
+     "stock_box": [
+      317.5,
+      228.6,
+      -22.7,
+      2.7
+     ],
+     "gcode": "/tmp/chamber-cam/gcode/floor_B.ngc",
+     "freecad_job_cycle_time": "00:26:37",
+     "ops": [
+      {
+       "op": "Face003",
+       "label": "Face bottom to 20 mm thick",
+       "kind": "face",
+       "tool": 1,
+       "tool_name": "2.5 in. (63.5 mm) indexable face mill, 4 inserts",
+       "rpm": 3000,
+       "feed_mm_min": 1219.2,
+       "chip_load_in": 0.004,
+       "mm_per_rev": null,
+       "faces": [
+        "Face3"
+       ],
+       "start_depth": 22.7,
+       "final_depth": 20.0,
+       "step_down": 2.7,
+       "freecad_cycle_time": "00:01:57",
+       "commands": 19,
+       "feed_move_bbox": [
+        -156.1,
+        156.1,
+        -111.1,
+        111.1,
+        20.0,
+        20.0
+       ],
+       "path_feed_mm": 2145.5,
+       "path_rapid_mm": 207.2,
+       "cut_time_min": 1.76,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Adaptive007",
+       "label": "Outside below z -12 and the 18 U-notches 8 wide x 8 deep, adaptive outside the outline",
+       "kind": "adaptive_out",
+       "tool": 9,
+       "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill (added: 8 mm slot, U-notches)",
+       "rpm": 8100,
+       "feed_mm_min": 925.8,
+       "chip_load_in": 0.0015,
+       "mm_per_rev": null,
+       "faces": [
+        "Face3"
+       ],
+       "start_depth": 20.0,
+       "final_depth": 12.0,
+       "step_down": 4.0,
+       "freecad_cycle_time": "00:17:08",
+       "commands": 20270,
+       "feed_move_bbox": [
+        -160.99,
+        160.99,
+        -116.62,
+        116.54,
+        12.0,
+        16.0
+       ],
+       "path_feed_mm": 13052.5,
+       "path_rapid_mm": 2657.9,
+       "cut_time_min": 14.22,
+       "rapid_time_min": 0.1
+      },
+      {
+       "op": "Drill018",
+       "label": "Drill 6 x 4.2 mm for the plenum_out holes, STI tap after, z 12.50..20.00, setup",
+       "kind": "drill",
+       "tool": 7,
+       "tool_name": "4.2 mm carbide drill",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": "6 faces",
+       "start_depth": 20.0,
+       "final_depth": 12.5,
+       "step_down": null,
+       "holes": 6,
+       "through": false,
+       "joint": "plenum_out",
+       "freecad_cycle_time": "00:00:39",
+       "commands": 19,
+       "feed_move_bbox": [
+        -50.0,
+        45.0,
+        79.0,
+        101.0,
+        12.5,
+        12.5
+       ],
+       "path_feed_mm": 61.6,
+       "path_rapid_mm": 799.3,
+       "cut_time_min": 0.12,
+       "rapid_time_min": 0.03
+      },
+      {
+       "op": "Drill019",
+       "label": "Drill 8 x 4.2 mm for the bin_brackets holes, STI tap after, z 8.00..20.00, setup",
+       "kind": "drill",
+       "tool": 7,
+       "tool_name": "4.2 mm carbide drill",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": "8 faces",
+       "start_depth": 20.0,
+       "final_depth": 8.0,
+       "step_down": null,
+       "holes": 8,
+       "through": false,
+       "joint": "bin_brackets",
+       "freecad_cycle_time": "00:00:46",
+       "commands": 23,
+       "feed_move_bbox": [
+        71.0,
+        132.0,
+        -64.0,
+        51.0,
+        8.0,
+        8.0
+       ],
+       "path_feed_mm": 120.1,
+       "path_rapid_mm": 1086.3,
+       "cut_time_min": 0.24,
+       "rapid_time_min": 0.04
+      },
+      {
+       "op": "Drill020",
+       "label": "Drill 4 x 5.3 mm for the zmount holes, STI tap after, z 11.00..20.00, setup",
+       "kind": "drill",
+       "tool": 12,
+       "tool_name": "5.3 mm carbide drill (added: M5 STI drill, tooling-bom D10)",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": [
+        "Face276",
+        "Face277",
+        "Face280",
+        "Face283"
+       ],
+       "start_depth": 20.0,
+       "final_depth": 11.0,
+       "step_down": null,
+       "holes": 4,
+       "through": false,
+       "joint": "zmount",
+       "freecad_cycle_time": "00:00:31",
+       "commands": 15,
+       "feed_move_bbox": [
+        -37.0,
+        40.0,
+        -102.0,
+        -66.0,
+        11.0,
+        11.0
+       ],
+       "path_feed_mm": 46.0,
+       "path_rapid_mm": 358.6,
+       "cut_time_min": 0.09,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Drill021",
+       "label": "Drill 4 x 6.3 mm for the legs holes, STI tap after, z 9.00..20.00, setup",
+       "kind": "drill",
+       "tool": 13,
+       "tool_name": "6.3 mm carbide drill (added: M6 STI drill, tooling-bom D11)",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": [
+        "Face251",
+        "Face269",
+        "Face275",
+        "Face286"
+       ],
+       "start_depth": 20.0,
+       "final_depth": 9.0,
+       "step_down": null,
+       "holes": 4,
+       "through": false,
+       "joint": "legs",
+       "freecad_cycle_time": "00:01:42",
+       "commands": 15,
+       "feed_move_bbox": [
+        -135.0,
+        147.0,
+        -96.0,
+        93.0,
+        9.0,
+        9.0
+       ],
+       "path_feed_mm": 54.0,
+       "path_rapid_mm": 1041.8,
+       "cut_time_min": 0.11,
+       "rapid_time_min": 0.04
+      },
+      {
+       "op": "Drill022",
+       "label": "Drill 4 x 6.3 mm for the zp_posts holes, STI tap after, z 9.50..20.00, setup",
+       "kind": "drill",
+       "tool": 13,
+       "tool_name": "6.3 mm carbide drill (added: M6 STI drill, tooling-bom D11)",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": [
+        "Face264",
+        "Face265",
+        "Face278",
+        "Face279"
+       ],
+       "start_depth": 20.0,
+       "final_depth": 9.5,
+       "step_down": null,
+       "holes": 4,
+       "through": false,
+       "joint": "zp_posts",
+       "freecad_cycle_time": "00:00:58",
+       "commands": 15,
+       "feed_move_bbox": [
+        -138.0,
+        136.0,
+        -40.0,
+        45.0,
+        9.5,
+        9.5
+       ],
+       "path_feed_mm": 52.0,
+       "path_rapid_mm": 728.3,
+       "cut_time_min": 0.1,
+       "rapid_time_min": 0.03
+      },
+      {
+       "op": "Drill023",
+       "label": "Drill 2 x 6.3 mm for the module_flange holes, STI tap after, z 6.50..20.00, setup",
+       "kind": "drill",
+       "tool": 13,
+       "tool_name": "6.3 mm carbide drill (added: M6 STI drill, tooling-bom D11)",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": [
+        "Face266",
+        "Face272"
+       ],
+       "start_depth": 20.0,
+       "final_depth": 6.5,
+       "step_down": null,
+       "holes": 2,
+       "through": false,
+       "joint": "module_flange",
+       "freecad_cycle_time": "00:00:26",
+       "commands": 11,
+       "feed_move_bbox": [
+        -58.0,
+        58.0,
+        0.0,
+        0.0,
+        6.5,
+        6.5
+       ],
+       "path_feed_mm": 32.5,
+       "path_rapid_mm": 366.4,
+       "cut_time_min": 0.07,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Drill024",
+       "label": "Drill 2 x 5.8 mm step z -20.00..-10.00, model, dowel or diamond-pin holes, ream 6 H7 after",
+       "kind": "drill",
+       "tool": 14,
+       "tool_name": "5.8 mm carbide drill (added: 6 mm dowel holes, reamed after)",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": [
+        "Face90",
+        "Face105"
+       ],
+       "start_depth": 20.0,
+       "final_depth": 10.0,
+       "step_down": null,
+       "holes": 2,
+       "through": false,
+       "freecad_cycle_time": "00:00:24",
+       "commands": 11,
+       "feed_move_bbox": [
+        0.0,
+        0.0,
+        -54.0,
+        54.0,
+        10.0,
+        10.0
+       ],
+       "path_feed_mm": 25.0,
+       "path_rapid_mm": 285.2,
+       "cut_time_min": 0.05,
+       "rapid_time_min": 0.01
+      },
+      {
+       "op": "Drill025",
+       "label": "Drill 18 x 4.2 mm step z -12.00..-4.00, model, through",
+       "kind": "drill",
+       "tool": 7,
+       "tool_name": "4.2 mm carbide drill",
+       "rpm": 5000,
+       "feed_mm_min": 500.0,
+       "chip_load_in": null,
+       "mm_per_rev": 0.1,
+       "faces": "18 faces",
+       "start_depth": 12.0,
+       "final_depth": 4.0,
+       "step_down": null,
+       "holes": 18,
+       "through": true,
+       "freecad_cycle_time": "00:02:06",
+       "commands": 43,
+       "feed_move_bbox": [
+        -152.0,
+        152.0,
+        -107.0,
+        107.0,
+        2.76,
+        2.76
+       ],
+       "path_feed_mm": 216.0,
+       "path_rapid_mm": 2419.0,
+       "cut_time_min": 0.43,
+       "rapid_time_min": 0.1
+      }
+     ],
+     "totals": {
+      "path_feed_mm": 15805.3,
+      "path_rapid_mm": 9950.0,
+      "cut_time_min": 17.2,
+      "rapid_time_min": 0.39,
+      "total_min": 17.59,
+      "total_hms": "0:17:35",
+      "tool_changes": 7,
+      "freecad_sum_of_op_cycle_times_min": 26.62
+     }
+    }
+   ],
+   "total_min": 69.32,
+   "freecad_total_min": 86.22,
+   "total_hms": "1:09:19"
   }
  }
 }

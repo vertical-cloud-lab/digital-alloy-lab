@@ -1,6 +1,6 @@
 # One BOM: `bom.csv` against the lists that roll up into it (`analysis/audit/bom_reconcile.py`)
 
-`bom.csv` has 68 lines and totals **$88,034.26 – $178,089.99** ($88,034 – $178,090). 2 lines are an option at qty 0 and not in the total: P3, T5.
+`bom.csv` has 68 lines and totals **$88,438.26 – $179,199.99** ($88,438 – $179,200). 2 lines are an option at qty 0 and not in the total: P3, T5.
 
 **Everything agrees.**
 
@@ -9,7 +9,7 @@
 | List | Line | Rule | List says (USD) | bom.csv says (USD) | Result | What |
 |---|---|---|---|---|---|---|
 | fasteners.csv | FX | equal | 327.48 – 327.48 | 327.48 – 327.48 | agree | 28 part numbers, 301 pieces |
-| monitoring-bom.csv | T4 | equal | 9,518.42 – 13,301.74 | 9,518.42 – 13,301.74 | agree | steps 0-6 new ($9,945.71-13,729.03) less M0-17 and M5-01 ($427.29), which T2 counts |
+| monitoring-bom.csv | T4 | equal | 9,618.42 – 13,651.74 | 9,618.42 – 13,651.74 | agree | steps 0-6 new ($10,045.71-14,079.03) less M0-17 and M5-01 ($427.29), which T2 counts |
 | monitoring-bom.csv | T5 | equal | 11,735.82 – 19,694.47 | 11,735.82 – 19,694.47 | agree | low: step 7 with the used camera + route A; high: step 7 new + route B ($8,058.97); qty 0, so not in the total |
 | electrical-bom.csv | C1 | equal | 125.00 – 6,065.00 | 125.00 – 6,065.00 | agree |  |
 | electrical-bom.csv | C3 | equal | 319.00 – 400.00 | 319.00 – 400.00 | agree |  |
@@ -48,9 +48,9 @@ Rules: *equal*, the line is the list's sum; *equal+extra*, the list's sum plus a
 
 | File | Where | It says | Result |
 |---|---|---|---|
-| README.md | §6's total line | $88,034 – $178,090 | agree |
-| completeness-audit.md | the generated part's first line | $88,034 – $178,090 | agree |
-| completeness-audit.md | the generated part's total | $88,034 – $178,090 | agree |
-| completeness-audit.md | the head's dated total | $88,034 – $178,090 | agree |
-| cost-scenarios.md | the cost scenarios' base | $88,034 – $178,090 | agree |
-| decisions.md | the decisions list's base | $88,034 – $178,090 | agree |
+| README.md | §6's total line | $88,438 – $179,200 | agree |
+| completeness-audit.md | the generated part's first line | $88,438 – $179,200 | agree |
+| completeness-audit.md | the generated part's total | $88,438 – $179,200 | agree |
+| completeness-audit.md | the head's dated total | $88,438 – $179,200 | agree |
+| cost-scenarios.md | the cost scenarios' base | $88,438 – $179,200 | agree |
+| decisions.md | the decisions list's base | $88,438 – $179,200 | agree |

@@ -556,6 +556,46 @@
   "tags": []
  },
  {
+  "part": "Upper-slot plenum (316L, bolted flange; FKM face O-ring round the slot; decisions.md item 8)",
+  "bom": "G4",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Upper-slot plenum O-ring (FKM 75A 2-039, face seal on the back wall)",
+  "bom": "G8",
+  "mcm": "",
+  "mat": "fkm",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Upper-slot riser, lower stub (1/2 in. x 0.035 in. 316 tube, welded into the inlet plenum's top, a face-seal gland on its end; comes with it)",
+  "bom": "G4",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Upper-slot riser, upper stub (1/2 in. x 0.035 in. 316 tube, welded into the upper-slot plenum's floor, a face-seal gland on its end; comes with it)",
+  "bom": "G4",
+  "mcm": "",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": []
+ },
+ {
+  "part": "Upper-slot throttling valve (1/2 in. face-seal ends, 316, Cv >= 4, set and locked at commissioning; not chosen: envelope)",
+  "bom": "G4",
+  "mcm": "",
+  "mat": "misc",
+  "module": "process",
+  "tags": []
+ },
+ {
   "part": "Inlet plenum port (KF-25)",
   "bom": "G7",
   "mcm": "KF25_WELD",
@@ -608,14 +648,6 @@
   "bom": "G8",
   "mcm": "",
   "mat": "fkm",
-  "module": "process",
-  "tags": []
- },
- {
-  "part": "Layer-light LED bar (on the lid's underside, along the right wall)",
-  "bom": "M6",
-  "mcm": "",
-  "mat": "misc",
   "module": "process",
   "tags": []
  },
@@ -1466,7 +1498,7 @@
   "tags": []
  },
  {
-  "part": "Sealed side-channel blower (gas-tight, ~100 L/min)",
+  "part": "Sealed side-channel blower (gas-tight, 240 L/min at 2.5-4 kPa: the bed slot, the upper slot and the slide purge; not chosen: envelope)",
   "bom": "G4",
   "mcm": "BLOWER",
   "mat": "misc",
@@ -1724,7 +1756,7 @@
   "tags": []
  },
  {
-  "part": "Lid screws, M5 x 25 316 socket head (20 x McMaster 92290A252)",
+  "part": "Lid screws, M5 x 25 316 socket head (18 x McMaster 92290A252)",
   "bom": "G1",
   "mcm": "92290A252",
   "mat": "ss316l",
@@ -1735,7 +1767,7 @@
   ]
  },
  {
-  "part": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (20 x McMaster 91732A261)",
+  "part": "Lid screw helical inserts, M5 x 7.5 18-8, in the chamber body (18 x McMaster 91732A261)",
   "bom": "G1",
   "mcm": "91732A261",
   "mat": "ss304",
@@ -2025,6 +2057,39 @@
   ]
  },
  {
+  "part": "Upper-slot plenum screws, M4 x 12 316 (4 x McMaster 92290A148)",
+  "bom": "G4",
+  "mcm": "92290A148",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "fastener",
+   "plenum_up"
+  ]
+ },
+ {
+  "part": "Upper-slot plenum helical inserts, M4 x 6 18-8, in the back wall (4 x McMaster 91732A656)",
+  "bom": "G4",
+  "mcm": "91732A656",
+  "mat": "ss304",
+  "module": "process",
+  "tags": [
+   "fastener",
+   "plenum_up"
+  ]
+ },
+ {
+  "part": "Upper-slot plenum locating dowels, Ø3 x 10 316 (pressed 5 mm into the wall, slip fit in the flange) (2 x McMaster 93600A304)",
+  "bom": "G4",
+  "mcm": "93600A304",
+  "mat": "ss316l",
+  "module": "process",
+  "tags": [
+   "fastener",
+   "plenum_up_pins"
+  ]
+ },
+ {
   "part": "Outlet-plenum screws, M4 x 12 316, counterbored (6 x McMaster 92290A148)",
   "bom": "G4",
   "mcm": "92290A148",
@@ -2047,9 +2112,9 @@
   ]
  },
  {
-  "part": "Overflow-bin bracket screws, M4 x 12 316, counterbored (8 x McMaster 92290A148)",
+  "part": "Overflow-bin bracket screws, M4 x 50 316, up through the leg, heads on the foot (8 x McMaster 92290A188)",
   "bom": "M4",
-  "mcm": "92290A148",
+  "mcm": "92290A188",
   "mat": "ss316l",
   "module": "process",
   "tags": [
@@ -2770,7 +2835,7 @@
   ]
  },
  {
-  "part": "BW light window (57.7 x 26.7 x 3 mm UV fused silica, corners chamfered; flat on the back wall)",
+  "part": "BW light window (57.7 x 26.7 x 3 mm UV fused silica, corners chamfered 3 mm to clear the seat's R4; flat on the back wall)",
   "bom": "M0-03",
   "mcm": "",
   "mat": "fused_silica",

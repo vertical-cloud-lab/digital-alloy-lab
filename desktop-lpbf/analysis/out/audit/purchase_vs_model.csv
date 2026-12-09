@@ -589,7 +589,7 @@ purchase row,monitoring-bom.csv,M8-12,NENIR20A,"Route C: NIR ND filter OD 2, SM1
 purchase row,monitoring-bom.csv,TOTAL-0,,"Step 0, before machining: the ports' parts: new $1,794.92-2,513.24; with used listings $1,794.92; options not ",0,monitoring-bom.csv:TOTAL-0,
 purchase row,monitoring-bom.csv,TOTAL-1,,"Step 1, clock and recorder: new $2,257.30-2,457.30; with used listings $2,001.30; options not counted (M1-09):",0,monitoring-bom.csv:TOTAL-1,
 purchase row,monitoring-bom.csv,TOTAL-2,,"Step 2, spectral check of the scan head: new $0.00-0.00; with used listings $0.00",0,monitoring-bom.csv:TOTAL-2,
-purchase row,monitoring-bom.csv,TOTAL-3,,"Step 3, layer camera tuned: new $939.20-1,264.20; with used listings $939.20",0,monitoring-bom.csv:TOTAL-3,
+purchase row,monitoring-bom.csv,TOTAL-3,,"Step 3, layer camera tuned: new $1,039.20-1,614.20; with used listings $1,039.20",0,monitoring-bom.csv:TOTAL-3,
 purchase row,monitoring-bom.csv,TOTAL-4,,"Step 4, acoustic emission: new $1,788.12-4,328.12; with used listings $1,638.07; options not counted (M4-09): ",0,monitoring-bom.csv:TOTAL-4,
 purchase row,monitoring-bom.csv,TOTAL-5,,"Step 5, two-colour coaxial: new $2,179.12-2,179.12; with used listings $2,179.12",0,monitoring-bom.csv:TOTAL-5,
 purchase row,monitoring-bom.csv,TOTAL-6,,"Step 6, coaxial camera: new $987.05-987.05; with used listings $987.05; options not counted (M6-08): $215.57 n",0,monitoring-bom.csv:TOTAL-6,

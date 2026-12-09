@@ -9,18 +9,18 @@ the powder recovery work left ([`powder-recovery.md`](powder-recovery.md)), and 
 to [`decisions.md`](decisions.md) left; no listing was read again on either day. Nothing was bought
 and no seller was contacted.
 
-**BOM total today (2026-12-09): $88,034 – $178,090** ([`bom.csv`](bom.csv), 68 lines, two of them options at qty 0 outside the total: T5 and, since 2026-12-09, P3, the robotic powder station. It was $88,256 – $177,860 in 67 lines on 2026-12-06: Sterling's answers to [`decisions.md`](decisions.md) took $222 off the low end and added $230 at the high end, all on lines with no used or cheaper option listed here: the layer light drawn as one white LED behind the back-wall window in place of a $513 bar (T4, −$363 / −$63), the in-chamber LED bar and its feedthrough gone (M6 −$20–60, E5 −$108 at the high end), the upper slot's throttling valve with face-seal ends (G4 +$150–450) and the regenerated fastener list (FX +$11). On 2026-12-05 it was $87,370 – $174,707 in 66 lines; the overflow bin on its cam shafts, two brush cartridges and the powder transfer kit added $886–3,153). The low end takes the cheapest
+**BOM total today (2026-12-09): $88,438 – $179,200** ([`bom.csv`](bom.csv), 68 lines, two of them options at qty 0 outside the total: T5 and, since 2026-12-09, P3, the robotic powder station. It was $88,256 – $177,860 in 67 lines on 2026-12-06: Sterling's answers to [`decisions.md`](decisions.md) added $182 at the low end and $1,340 at the high end, all on lines with no used or cheaper option listed here: the layer light drawn as one white LED behind the back-wall window in place of a $513 bar (T4, −$263 / +$287), the in-chamber LED bar and its feedthrough gone (M6 −$20–60, E5 −$108 at the high end), the upper slot's throttling valve with face-seal ends (G4 +$150–450) the regenerated fastener list (FX +$11) and the machining hours re-run on today's model (X1 +$304–760). On 2026-12-05 it was $87,370 – $174,707 in 66 lines; the overflow bin on its cam shafts, two brush cartridges and the powder transfer kit added $886–3,153). The low end takes the cheapest
 listed option on every line and the high end the premium one. [`cost/cost_scenarios.py`](cost/cost_scenarios.py)
 recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/used-options.csv) (39 listings) and
 [`cost/cheaper-equivalents.csv`](cost/cheaper-equivalents.csv) (128 rows).
 
 ## Short answer
 
-- **At the design's spec, the machine is $125.3k all new and $81.7k–87.4k with used majors.** The difference, $38–44k,
+- **At the design's spec, the machine is $125.7k all new and $82.2k–87.8k with used majors.** The difference, $38–44k,
   is almost all the CW optics chain (laser, collimator, scan head, lens, scan card): $42.3k new and $5.8k–11.5k used.
-  With cheaper catalog parts as well it is $78.5k–84.1k.
-- **Across the BOM's whole range, used parts take $88,034–178,090 to $79,308–133,945.** Cheaper same-spec catalog
-  parts take it to $84,535–172,535. Both together: **$76,010–128,591**.
+  With cheaper catalog parts as well it is $78.9k–84.5k.
+- **Across the BOM's whole range, used parts take $88,438–179,200 to $79,712–135,055.** Cheaper same-spec catalog
+  parts take it to $84,939–173,645. Both together: **$76,414–129,701**.
 - **All 13 used picks are still listed after 16 days.** Seven of the 63 listings changed price, all of them down, three
   of them picks: the dry scroll pump ($1,149.99 to $1,000), a lens ($599.99 to $539.99) and a dew-point transmitter
   ($1,100 to $800). One listing sold, one is out of stock, two pages are gone and one would not load; none of those is
@@ -40,14 +40,14 @@ recomputes every figure below from `bom.csv`, [`cost/used-options.csv`](cost/use
 
 | Scenario | Low (USD) | High (USD) | vs baseline low | vs baseline high |
 |---|---:|---:|---:|---:|
-| Baseline, all new (bom.csv) | 88,034 | 178,090 | +0 | +0 |
-| Used majors | 79,308 | 133,945 | -8,727 | -44,145 |
-| Cheaper same-spec equivalents | 84,535 | 172,535 | -3,499 | -5,555 |
-| Both (used majors + cheaper equivalents) | 76,010 | 128,591 | -12,025 | -49,499 |
-| Engraver testbed first, phase 0 (baseline prices, CW chain deferred) | 90,434 | 138,235 | +2,400 | -39,855 |
-| Engraver testbed first, then the CW chain (baseline prices) | 95,534 | 185,590 | +7,500 | +7,500 |
-| Engraver testbed first, phase 0 (both prices, CW chain deferred) | 80,122 | 121,840 | -7,913 | -56,250 |
-| Engraver testbed first, then the CW chain (both prices) | 83,510 | 136,091 | -4,525 | -41,999 |
+| Baseline, all new (bom.csv) | 88,438 | 179,200 | +0 | +0 |
+| Used majors | 79,712 | 135,055 | -8,727 | -44,145 |
+| Cheaper same-spec equivalents | 84,939 | 173,645 | -3,499 | -5,555 |
+| Both (used majors + cheaper equivalents) | 76,414 | 129,701 | -12,025 | -49,499 |
+| Engraver testbed first, phase 0 (baseline prices, CW chain deferred) | 90,838 | 139,345 | +2,400 | -39,855 |
+| Engraver testbed first, then the CW chain (baseline prices) | 95,938 | 186,700 | +7,500 | +7,500 |
+| Engraver testbed first, phase 0 (both prices, CW chain deferred) | 80,526 | 122,950 | -7,913 | -56,250 |
+| Engraver testbed first, then the CW chain (both prices) | 83,914 | 137,201 | -4,525 | -41,999 |
 
 How the script combines them: each row of the two CSVs names the BOM component it replaces and what that component
 adds to the line's low and high totals. For each component and each end, the scenario takes the cheaper of the BOM's
@@ -56,10 +56,10 @@ the $60 open-source scan controller). The like-for-like comparison is the at-spe
 
 | Build (CW chain at spec, cheapest listed option on every other line) | CW chain (USD) | Machine total (USD) |
 |---|---:|---:|
-| All new (IPG quote, SCANLAB placeholders) | 42,321 | 125,255 |
-| All new chain + cheaper equivalents elsewhere | 42,321 | 121,756 |
-| Used CW chain + other used majors | 5,830–11,495 | 81,749–87,415 |
-| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 78,451–84,117 |
+| All new (IPG quote, SCANLAB placeholders) | 42,321 | 125,659 |
+| All new chain + cheaper equivalents elsewhere | 42,321 | 122,160 |
+| Used CW chain + other used majors | 5,830–11,495 | 82,153–87,819 |
+| Used CW chain + used majors + cheaper equivalents | 5,830–11,495 | 78,855–84,521 |
 
 | CW chain line | New at spec (as drawn) | Used low pick | Used high pick |
 |---|---:|---:|---:|

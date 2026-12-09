@@ -111,10 +111,16 @@ TOOLS = {
     "T16": dict(type="2-flute carbide end mill, 1/16 in. (2-010 face groove, 2.3 wide)", d=1.5875, flutes=2, stick_out=6.0, holder="CT40 ER11"),
     "T17": dict(type="carbide drill 2.9 mm + 3 mm H7 reamer (3 mm dowel pins)", d=2.9, flutes=2, stick_out=25.0, holder="CT40 ER16"),
     "T18": dict(type="carbide drill 6.3 mm (M6 STI, tooling-bom D11)", d=6.3, flutes=2, stick_out=40.0, holder="CT40 ER16"),
+    # 2026-12-09: the upper inlet slot's 4 mm exit, 12-16.5 mm below the back wall's face (freecad_cam.py T15)
+    "T19": dict(type="2-flute carbide end mill, 1/8 in., 2 in. OAL long length (upper inlet slot's 4 mm exit)", d=3.175, flutes=2,
+                stick_out=22.0, holder="CT40 ER16"),
 }
+# 2026-12-09: the LW and BW ports are cut by monitoring_parts.py, not lpbf_low.CHAMBER_OPS, so op_volumes() doesn't see them.
+# Their volumes from the boolean difference of the frame against c44d2ef's (machining.md, 2026-12-09), cm3:
+PORT_CM3 = dict(bw_seat_and_slot=17.97, lw_seat_and_bore=14.91, lw_purge_port=1.20)
 # freecad_cam.py numbers its tools differently; its T -> this table's T (for the "program" records)
 FC_TOOL = {1: "T1", 2: "T2", 3: "T3", 4: "T4", 5: "T9", 6: "T7", 7: "T8", 8: "T13", 9: "T5", 10: "T15", 11: "T17", 12: "T9", 13: "T18",
-           14: "T13"}
+           14: "T13", 15: "T19"}
 
 
 def program_info():
@@ -371,8 +377,8 @@ def main():
                   op("F-S2-3", "opening finished from the top down to mid-height", ["FR-03"], "T2", t34 + fin_in / 2, "HEM + finish; the witness line at mid-height is "
                      "blended by the finishing springs (< 0.02 mm step with one tool and a probed z)"),
                   op("F-S2-4", "lid O-ring face gland (4.6 x 2.65, R4/R6 corners)", ["FR-06"], "T4", t_gl, "2 depth steps x 2 side passes; Ra <= 0.8 um floor"),
-                  op("F-S2-5", "20 lid-screw insert holes M5 STI (Ø5.3 x 10.5, STI tap 7.5)", ["J:lid"], "T9", t_holes(20, 10.5, ["spot", "drill", "tap"]),
-                     "spot T6, drill T9, STI tap T12 (freecad_cam.py drills these 6.0 then 5.0 mm, the model's two steps: use the 5.3 mm STI drill)")]),
+                  op("F-S2-5", "18 lid-screw insert holes M5 STI (Ø5.3 x 10.5, STI tap 7.5; 20 until 2026-12-09)", ["J:lid"], "T9",
+                     t_holes(18, 10.5, ["spot", "drill", "tap"]), "spot T6, drill T9, STI tap T12 (freecad_cam.py drills them 5.3 mm)")]),
         dict(id="F-S3", name="the four walls on the 4th axis (one clamping, four index angles)", machine="VF-4 with an HRT210-class rotary (A axis along machine X)",
              fixture=(f"the same dummy-floor plate (312 x 222, flush with the frame) bolted to the HRT210 platter, the frame on it with its bottom against the "
                       f"plate (2 pins + 18 M4 screws), so the frame's z axis is the A axis. The frame swings {math.hypot(P['cx'] - 8, P['cy'] - 8) + 8:.1f} mm "
@@ -391,18 +397,29 @@ def main():
                                   "(G53 G00 Z0. / M11 / G00 A<deg>. / M10 before each index)")),
              ops=[op("F-S3-1", "front: door opening 220 x 92, R6.5 corners, through the 16 mm wall", ["FR-07"], "T3", t_mill(v["FR-07"], "T3")[0] + 3.0,
                      "programmed: T3 adaptive through the wall (the window goes to chips); the door's sealing land round it is the as-faced front face", A=0),
-                  op("F-S3-2", "left: recoater bore Ø18 through; through-beam M6 x 0.75 through with a Ø10.8 x 1.32 O-ring counterbore outside",
-                     ["FR-10", "FR-13"], "T3", t_mill(v["FR-10"] / 2, "T3")[0] + t_mill(v["FR-13"] / 2, "T5")[0] + t_holes(1, 14.7, ["drill", "tap"]) + 1.0,
-                     "programmed: Ø18 helix-milled with T3, the counterbore helix-milled with T5, the 5.2 mm tap drill through (T15); not programmed: "
-                     "the M6 x 0.75 tap", A=90),
+                  op("F-S3-2", "left: recoater bore Ø18 through; through-beam M6 x 0.75 through with a Ø10.8 x 1.32 O-ring counterbore outside; "
+                     "the LW port (2026-12-09): window seat Ø40.2 x 5.5 and bore Ø31 through, 4 clamp holes M4 x 10, the purge's SAE-4 port and "
+                     "its Ø4 passage",
+                     ["FR-10", "FR-13", "LW port"], "T3", t_mill(v["FR-10"] / 2, "T3")[0] + t_mill(v["FR-13"] / 2, "T5")[0] + t_holes(1, 14.7, ["drill", "tap"]) + 1.0
+                     + t_mill(PORT_CM3["lw_seat_and_bore"], "T3")[0] + t_mill(PORT_CM3["lw_purge_port"], "T5")[0] + 1.0 + t_holes(1, 4.5, ["drill"])
+                     + t_holes(4, 10, ["spot", "drill", "tap"]),
+                     "programmed: Ø18, Ø40.2 and Ø31 helix-milled with T3 (the two port steps in rings from the outside in), the counterbore and "
+                     "the purge port (to its tap drill) with T5, the 5.2 mm tap drill through (T15), the clamp holes 3.3 mm (T7), the passage 4.2 mm "
+                     "(T8); not programmed: the M6 x 0.75 and M4 taps, the port tool T14", A=90),
                   op("F-S3-3", "back: inlet slot 120 x 8 through, argon SAE-4 port, 7 inlet-plenum M4 STI holes and 2 Ø3 pin holes, 4 rail holes M4 "
-                     "tapped THROUGH (the plugs' bonded seal washers seat on the as-faced wall)",
-                     ["FR-08", "FR-09", "J:plenum_in", "J:plenum_in_pins", "J:rail"], "T5",
+                     "tapped THROUGH (the plugs' bonded seal washers seat on the as-faced wall); since 2026-12-09 the BW window's seat (4.5 deep) and "
+                     "obround slot R10.25 through, the upper inlet slot (FR-14: 100 x 6.35 x 12 deep, then 100 x 4 through), the upper plenum's 4 M4 "
+                     "STI holes and 2 Ø3 pin holes, and 5 M4 x 10 holes (the BW clamp frame's 3, the layer light bracket's 2)",
+                     ["FR-08", "FR-09", "FR-14", "BW port", "J:plenum_in", "J:plenum_in_pins", "J:plenum_up", "J:plenum_up_pins", "J:rail"], "T5",
                      t_mill(v["FR-08"], "T5", "slot")[0] + t_mill(v["FR-09"], "T5")[0] + 1.0 + t_holes(7, 11.5, ["spot", "drill", "tap"])
-                     + t_holes(2, 5.5, ["drill", "ream"]) + t_holes(4, 16, ["spot", "drill", "tap"]) + t_holes(1, 4.5, ["drill"]) + 2.0,
-                     "programmed: the slot profiled with T5 in 3 mm steps; the port helix-milled to its 25/64 in. tap drill with T5 and its Ø4 passage "
-                     "drilled 3.3 mm (T7); inserts 4.2 mm (T8); pins 2.9 mm (T17); rail holes 3.3 mm through (T7); not programmed: spot drills, "
-                     "the SAE port tool T14 (spot face, cone, 7/16-20 thread), the STI taps T11, the M4 tap T10, the 3 mm reamer", A=180),
+                     + t_holes(2, 5.5, ["drill", "ream"]) + t_holes(4, 16, ["spot", "drill", "tap"]) + t_holes(1, 4.5, ["drill"]) + 2.0
+                     + t_mill(PORT_CM3["bw_seat_and_slot"], "T3")[0] + t_mill(v.get("FR-14", 0.0), "T5", "slot")[0] + 4.0
+                     + t_holes(4, 7.5, ["spot", "drill", "tap"]) + t_holes(2, 5.5, ["drill", "ream"]) + t_holes(5, 10, ["spot", "drill", "tap"]),
+                     "programmed: the inlet slot profiled with T5 in 3 mm steps; the BW seat adaptive with T5 and its slot with T3; the upper slot's "
+                     "outer step slotted with T5 on its centerline, 3 mm a pass, and its 4 mm exit profiled with T19 (1/8 in., 22 mm out), 1 mm a "
+                     "pass (the 4 min added for it); the port helix-milled to its 25/64 in. tap drill with T5 and its Ø4 passage drilled 4.2 mm "
+                     "(T8; 3.3 mm until 2026-12-09); inserts 4.2 mm (T8); pins 2.9 mm (T17); rail and clamp holes 3.3 mm (T7); not programmed: spot "
+                     "drills, the SAE port tool T14 (spot face, cone, 7/16-20 thread), the STI taps T11, the M4 tap T10, the 3 mm reamer", A=180),
                   op("F-S3-4", "right: KF-25 bore Ø25.4, recoater bore Ø18, through-beam as on the left, O2 SAE-4 port, 4 vacuum-adapter M5 STI, "
                      "4 bearing-cap M4 STI, 4 Ø3 pin holes",
                      ["FR-10", "FR-11", "FR-12", "FR-13", "J:vac_port", "J:vac_port_pins", "J:bearing_cap", "J:bearing_cap_pins"], "T3",

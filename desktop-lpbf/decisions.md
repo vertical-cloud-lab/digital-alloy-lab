@@ -12,10 +12,10 @@ brackets (item 23) as the drawings run proposed. **Four stay open: 3, 5, 6 and 2
 16 were decided earlier (2026-12-05 and 06). [Decided on 2026-12-09](#decided-on-2026-12-09) says what each decision unblocks
 and what was drawn for it.
 
-**BOM total: $88,034 – $178,090** (68 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
-the high end the premium one; T5 and P3 are options at qty 0, outside it). At the design's spec it is $125.3k all new, $81.7k–87.4k with the
-laser chain and the other large items bought used, and $78.5k–84.1k with cheaper same-spec catalog parts as well
-([`cost-scenarios.md`](cost-scenarios.md), on listings re-read on 2026-12-05). The 2026-12-09 changes took $222 off the low end and added $230 at
+**BOM total: $88,438 – $179,200** (68 lines, [`bom.csv`](bom.csv); the low end takes the cheapest listed option on every line and
+the high end the premium one; T5 and P3 are options at qty 0, outside it). At the design's spec it is $125.7k all new, $82.2k–87.8k with the
+laser chain and the other large items bought used, and $78.9k–84.5k with cheaper same-spec catalog parts as well
+([`cost-scenarios.md`](cost-scenarios.md), on listings re-read on 2026-12-05). The 2026-12-09 changes added $182 at the low end and $1,340 at
 the high end (it was $88,256 – $177,860); [What the 2026-12-09 changes moved](#what-the-2026-12-09-changes-moved) says where.
 
 | # | Decision | Waits on it | Decision, or pick if open |
@@ -86,7 +86,7 @@ safety reviews.
 | | Fast track, FT-1 (PR 294) | This machine (PR 266) |
 |---|---|---|
 | What it is | a purge box: used IPG 400 W laser, used hurrySCAN 25, RTC4, f = 254 mm lens, two stock stages, one Ø40 mm heated plate | three build modules on a VLM tray, pumped and purged, robot-served, with the monitoring ports |
-| Cost | $30.6k–49.8k with its monitoring set | $88.0k–178.1k all new across the BOM's range; at spec, $125.3k all new and $81.7k–87.4k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
+| Cost | $30.6k–49.8k with its monitoring set | $88.4k–179.2k all new across the BOM's range; at spec, $125.7k all new and $82.2k–87.8k with used majors ([`cost-scenarios.md`](cost-scenarios.md)) |
 | First result | first coupons 3.5 to 11 weeks after the orders, set by how the shop is staffed | assembled at 10–11.5 weeks with the laser chain used and the parts split between BYU's shop and vendors; 13–16 weeks with a new laser; commissioning follows |
 | Shop hours | 81–166 | 331 |
 | Oxygen | 100–1,000 ppm (flow purge, no vacuum) | about 1–2 ppm in theory, a few to tens of ppm at the sensor |

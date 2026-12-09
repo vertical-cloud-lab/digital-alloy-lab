@@ -113,6 +113,9 @@ CUTTERS = {
     12: dict(holder="04-0006", loc=None, bom="5.3 mm carbide drill, M5 STI (tooling-bom D10; added 2026-11-25 for setup C)"),
     13: dict(holder="04-0006", loc=None, bom="6.3 mm carbide drill, M6 STI (tooling-bom D11; added 2026-11-25)"),
     14: dict(holder="04-0006", loc=None, bom="5.8 mm carbide drill, 6 mm dowel holes before the F1 reamer (added 2026-11-25)"),
+    15: dict(holder="04-0006", loc=0.5 * IN, oal=2.0 * IN,
+             bom="1/8 x 1/2 LOC x 2 OAL long-length end mill, 22 mm out: the upper inlet slot's exit (added 2026-12-09; "
+                 "not yet in tooling-bom.csv)"),
 }
 for _t, _spec in FC.TOOLS.items():  # freecad_cam.py's own holder choice wins
     if "holder" in _spec:

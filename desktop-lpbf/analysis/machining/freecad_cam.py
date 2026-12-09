@@ -2,7 +2,7 @@
 
 What it does
     Builds one FreeCAD CAM Job per setup (frame B, A, C0, C90, C180, C270; floor A, B), with the stock, tool controllers
-    and operations listed in SETUPS below, recomputes them (FreeCAD's own MillFace, Adaptive,
+    and operations listed in SETUPS below, recomputes them (FreeCAD's own MillFace, Adaptive, Custom,
     Profile, PocketShape, Helix and Drilling ops generate the toolpaths), posts each Job to G-code
     with FreeCAD's `linuxcnc` post, and writes per-operation numbers to
     desktop-lpbf/analysis/out/machining/freecad_cam.json:
@@ -61,6 +61,14 @@ their tap or STI drill); the drills for insert and dowel holes chosen by part nu
 a 6.0 mm drill, the insert's major diameter, and the dowel holes 6.0 mm with nothing left to ream); the dummy-floor plate
 made flush with the frame (312 x 222; at 330 x 240 it stood 9 mm proud of every wall on the rotary). Checked with
 camotics_sim.py (per A index: CAMotics 1.2.0 ignores A) and holder_check.py.
+
+2026-12-09: the back wall (frame_C180) gained the BW window's seat and obround slot and the upper inlet slot (FR-14), so
+its one "profile every inner wire of the outer face" op would have profiled the seat through the whole wall and the 6.35 mm
+upper slot with a 6.35 mm tool. Each feature now has its own op, on its own loop of model edges (pick_edges): the
+inlet slot a Profile on its edges, the seat and the obround slot Adaptive, the upper slot's outer step a straight slot
+down its centerline with T9 (a Custom op: kind "slot_line"; Path's internal feed unit is mm/s, the post writes mm/min),
+and its 4 mm exit a Profile with T15, a long 1/8 in. end mill. The left wall's purge passage (a plain 4 mm hole under the
+LW purge port) is drilled 4.2 so the 1/8 in. tube slides through.
 """
 import json
 import math
@@ -118,6 +126,11 @@ TOOLS = {
              mm_rev=0.1, length=40.0),
     14: dict(name="5.8 mm carbide drill (added: 6 mm dowel holes, reamed after)", shape="drill", d=5.8, rpm=5000,
              mm_rev=0.1, length=40.0),
+    # 2026-12-09: the upper inlet slot's 4 mm exit, 12 to 16.5 mm below the back wall's face, reached through the slot's
+    # 6.35 mm outer step: T4's 12 mm stick-out can't reach it. 22 mm out of an ER16 collet (holder_check.py's CUTTERS[15]:
+    # a 2 in. OAL long-length end mill; tooling-bom A1's 1.5 in. OAL would leave 16 mm in the collet). Light chip load.
+    15: dict(name="1/8 in. (3.175 mm) 2-flute carbide end mill, 22 mm stick-out (added: the upper inlet slot's 4 mm exit)",
+             shape="endmill", d=3.175, flutes=2, rpm=8100, ipt=0.0006, length=22.0, edge=12.7),
 }
 DRILLS = {6: 3.3, 7: 4.2, 5: 5.0, 8: 6.0}
 # Setup C (the walls) drills each hole with its tap or STI drill, by the diameter the model draws at the hole's mouth:
@@ -217,7 +230,8 @@ SETUPS = [
          dict(face="top_inner", start=120.0, final=58.0, step=31.0, extra=0.0)),
         ("Lid O-ring gland 4.6 x 2.65", "pocket", 4, None, dict(face="gland", start=120.0, step=0.5)),
         # the M5 STI drill to the bottom of both modelled steps (was 6.0 then 5.0 mm, the steps' own sizes)
-        ("Drill 20 M5 STI insert holes 5.3 mm, 10.5 deep", "drill", 12, None, dict(holes="top_r2.5", start=120.0)),
+        # 18 since 2026-12-09 (was 20: joints.py dropped the two back lid screws at x +/-20, over the upper inlet slot)
+        ("Drill 18 M5 STI insert holes 5.3 mm, 10.5 deep", "drill", 12, None, dict(holes="top_r2.5", start=120.0)),
     ]),
     # setup C (F-S3): the four walls in one clamping on the HRT210, one FreeCAD job per A index, each in the machine
     # frame at that index (ROT_A); stock = the finished outline. Posted per index, then joined into one Haas program
@@ -234,9 +248,23 @@ SETUPS = [
          clear_z=175.0, ops=[("Left wall: recoater bore, through-beam", "wall", None, None, dict(wall=90))]),
     dict(name="frame_C180", part="frame", rot=ROT_A[180], a_deg=180, rotary="frame_C",
          stock_box=_stock_box(ROT_A[180]), clear_z=130.0, ops=[
-        ("Inlet slot 120x8 through the back wall, profile", "profile_holes", 9, None,
-         dict(face="wall_back", start=111.0, final=94.5, step=3.0, extra=0.0)),
-        ("Back wall: argon port, plenum inserts and pins, rail holes", "wall", None, None, dict(wall=180)),
+        # 2026-12-09: one op per feature (until then one Profile of every inner wire of the outer face, which would now
+        # profile the BW seat through the wall and the 6.35 mm upper slot with a 6.35 mm tool)
+        ("Inlet slot 120x8 through the back wall, profile", "profile_edges", 9, None,
+         dict(edges="inlet_slot", start=111.0, final=94.5, step=3.0, extra=0.0)),
+        ("BW window seat, 4.5 deep, adaptive", "adaptive_in", 9, None,
+         dict(edges="bw_seat", start=111.0, final=106.5, step=4.5, stepover=15)),
+        # helix_d: the obround is 20.5 wide, too narrow for Adaptive's default entry helix (the tool's diameter)
+        ("BW window obround slot R10.25 through, adaptive", "adaptive_in", 3, None,
+         dict(edges="bw_slot", start=106.5, final=94.5, step=12.0, stepover=10, helix_d=5.0)),
+        # FR-14: the outer 12 mm, 6.35 tall: T9 straight down the centerline (model z 112, x -46.825..46.825; setup X =
+        # model z, Y = model x, Z = model y), 3 mm a pass, at a slotting chip load
+        ("Upper inlet slot 100 x 6.35, outer 12 mm, slotted on its centerline", "slot_line", 9, 0.001,
+         dict(x=112.0, y0=-46.825, y1=46.825, start=111.0, levels=(108.0, 105.0, 102.0, 99.0))),
+        ("Upper inlet slot exit 100 x 4 through, profile", "profile_edges", 15, None,
+         dict(edges="upper_exit", start=99.0, final=94.5, step=1.0, extra=0.0)),
+        ("Back wall: argon port, BW clamp and light-bracket holes, plenum inserts and pins, rail holes", "wall", None,
+         None, dict(wall=180)),
     ]),
     dict(name="frame_C270", part="frame", rot=ROT_A[270], a_deg=270, rotary="frame_C",
          stock_box=_stock_box(ROT_A[270]), clear_z=175.0,
@@ -375,6 +403,7 @@ def run_cam():
     import Path.Main.Job as PathJob
     import Path.Main.Stock as PathStock
     import Path.Op.Adaptive
+    import Path.Op.Custom
     import Path.Op.Drilling
     import Path.Op.Helix
     import Path.Op.MillFace
@@ -438,7 +467,7 @@ def run_cam():
             return [max(zface(s, -4.0, up=True), key=lambda c: c[1].Area)[0]]
         if key == "port":
             return [names[0] for k, names in cyl_groups(s).items() if abs(k[2] - 48.0) < 0.01]
-        if key == "wall_back":  # the back wall's outer face (y = +111): its one non-circular inner wire is the slot
+        if key == "wall_back":  # the back wall's outer face (y = +111) (its inner wires: the inlet slot, BW seat, FR-14)
             return ["Face%d" % (i + 1) for i, f in enumerate(s.Faces) if type(f.Surface).__name__ == "Plane"
                     and f.normalAt(0, 0).y > 0.999 and abs(f.BoundBox.YMax - bb.YMax) < 0.01]
         raise KeyError(key)
@@ -499,7 +528,12 @@ def run_cam():
                 dkey = min(TAP_DRILL, key=lambda d: abs(d - 2 * r))
                 if abs(dkey - 2 * r) > 0.05:
                     raise ValueError("no drill for a %.3f mm hole at %s on the %s wall" % (2 * r, loc, wname))
-                drill.setdefault((TAP_DRILL[dkey], zhi, bottom, through, dkey), []).append(names[0])
+                tool = TAP_DRILL[dkey]
+                # a plain 4 mm step under an SAE-4 port is a gas passage, not an M4 tap hole: 4.2 (since 2026-12-09; the
+                # LW purge's 1/8 in. tube goes through its passage, which a 3.3 mm hole would barely pass)
+                if dkey == 4.0 and any(abs(k[0] - 5.555) < 0.01 for k, _ in steps[:n]):
+                    tool = 7
+                drill.setdefault((tool, zhi, bottom, through, dkey), []).append(names[0])
                 break  # one drill from this step's top to the hole's bottom
         out = []
         for (t, off, zs, zf, what, dia), names in sorted(helix.items(), key=lambda kv: (kv[0][0] != 3, -kv[0][2])):
@@ -514,17 +548,46 @@ def run_cam():
                 dict(holes=len(names), wall=wname, through=through)))
         return out
 
+    # closed loops of model edges for the ops that take edges: (face normal along y, -1 or +1; the face's y; the window
+    # in model (x, z) the loop's bounding box must lie in), the largest such inner wire of a planar face there
+    EDGE_LOOPS = {
+        "door": (-1, -111.0, (-1e9, 1e9, -1e9, 1e9)),            # the door opening in the outer front face
+        "inlet_slot": (1, 111.0, (-61.0, 61.0, 3.0, 13.0)),       # the 120 x 8 inlet slot in the outer back face
+        "bw_seat": (1, 111.0, (-147.0, -83.0, 7.0, 48.0)),        # the BW window's seat in the outer back face
+        "bw_slot": (1, 106.5, (-142.0, -90.0, 12.0, 43.0)),       # its obround slot, in the seat's floor
+        # FR-14's 4 mm exit, on the step floor at y 99: that ring is two faces with no inner wire, so the loop is the
+        # edges lying in the window (the step's own outline, z 108.8-115.2, is outside it)
+        "upper_exit": (1, 99.0, (-50.01, 50.01, 109.99, 114.01), "edges"),
+    }
+
     def pick_edges(part, key):
-        """edge names of the door opening: the inner wire of the frame's outer front face (y = -111)"""
+        """edge names of one closed loop in the frame's front or back wall (EDGE_LOOPS)"""
         s = shapes[part]
-        assert key == "door"
-        front = [f for f in s.Faces if type(f.Surface).__name__ == "Plane" and f.normalAt(0, 0).y < -0.999
-                 and abs(f.BoundBox.YMin - s.BoundBox.YMin) < 0.01]
-        f = max(front, key=lambda f: f.Area)
-        door = [w for w in f.Wires if not w.isSame(f.OuterWire)]
-        door = max(door, key=lambda w: w.BoundBox.DiagonalLength)
+        sign, y, (x0, x1, z0, z1) = EDGE_LOOPS[key][:3]
+        if EDGE_LOOPS[key][3:] == ("edges",):
+            names = []
+            for i, e in enumerate(s.Edges):
+                b = e.BoundBox
+                if abs(b.YMin - y) < 0.01 and abs(b.YMax - y) < 0.01 and x0 <= b.XMin and b.XMax <= x1 \
+                        and z0 <= b.ZMin and b.ZMax <= z1:
+                    names.append("Edge%d" % (i + 1))
+            if not names:
+                raise ValueError("no %s edges on the frame" % key)
+            return names
+        loops = []
+        for f in s.Faces:
+            if type(f.Surface).__name__ != "Plane" or sign * f.normalAt(0, 0).y < 0.999 \
+                    or abs(f.BoundBox.YMin - y) > 0.01:
+                continue
+            for w in f.Wires:
+                b = w.BoundBox
+                if not w.isSame(f.OuterWire) and x0 <= b.XMin and b.XMax <= x1 and z0 <= b.ZMin and b.ZMax <= z1:
+                    loops.append(w)
+        if not loops:
+            raise ValueError("no %s loop on the frame" % key)
+        loop = max(loops, key=lambda w: w.BoundBox.DiagonalLength)
         names = []
-        for e in door.Edges:
+        for e in loop.Edges:
             names += ["Edge%d" % (i + 1) for i, e2 in enumerate(s.Edges) if e2.isSame(e)]
         return names
 
@@ -677,6 +740,26 @@ def run_cam():
                 op.OperationType = "Clearing"
                 op.StepOver = cfg["stepover"]
                 op.Tolerance = 0.1
+                if "helix_d" in cfg:  # 0 = the tool's diameter, whose entry helix needs a loop 2 D wide
+                    op.HelixDiameterLimit = cfg["helix_d"]
+            elif kind == "profile_edges":  # profile inside one closed loop of model edges (a slot through a wall)
+                op = Path.Op.Profile.Create("Profile", parentJob=job)
+                op.Base = [(base, base_subs)]
+                op.Side = "Inside"
+                op.OffsetExtra = cfg.get("extra", 0.0)
+            elif kind == "slot_line":  # a straight slot the tool's width, down its centerline: Custom G-code
+                # (setup coordinates; FreeCAD paths carry feed in mm/s, the post writes mm/min)
+                op = Path.Op.Custom.Create("Custom", parentJob=job)
+                f_s = feed_mm_min(t, ipt) / 60.0
+                cz = su.get("clear_z") or cfg["start"] + 5.0
+                g = ["G0 Z%.3f" % cz, "G0 X%.3f Y%.3f" % (cfg["x"], cfg["y0"]), "G0 Z%.3f" % (cfg["start"] + 2.0)]
+                y_to = cfg["y1"]
+                for z in cfg["levels"]:  # plunge at a third of the feed, then along the slot, back and forth
+                    g += ["G1 Z%.3f F%.4f" % (z, f_s / 3), "G1 Y%.3f F%.4f" % (y_to, f_s)]
+                    y_to = cfg["y0"] if y_to == cfg["y1"] else cfg["y1"]
+                g.append("G0 Z%.3f" % cz)
+                op.Source = "Text"
+                op.Gcode = g
             elif kind in ("profile_holes", "profile_perimeter"):
                 op = Path.Op.Profile.Create("Profile", parentJob=job)
                 op.Base = [(base, base_subs)]
@@ -746,7 +829,9 @@ def run_cam():
                         rpm=TOOLS[t]["rpm"], feed_mm_min=round(feed_mm_min(t, ipt), 1),
                         chip_load_in=ipt or TOOLS[t].get("ipt"), mm_per_rev=TOOLS[t].get("mm_rev"),
                         faces=base_subs if len(base_subs) <= 4 else "%d faces" % len(base_subs),
-                        start_depth=round(op.StartDepth.Value, 3), final_depth=round(op.FinalDepth.Value, 3),
+                        start_depth=round(op.StartDepth.Value, 3) if hasattr(op, "StartDepth") else cfg.get("start"),
+                        final_depth=round(op.FinalDepth.Value, 3) if hasattr(op, "FinalDepth")
+                        else (min(cfg["levels"]) if "levels" in cfg else cfg.get("final")),
                         step_down=round(op.StepDown.Value, 3) if hasattr(op, "StepDown") else None)
             meta.update(extra_meta or {})
             ops_meta.append((op, meta))
@@ -844,6 +929,8 @@ def run_cam():
                         add(lab2, k2, t2, ipt2, cfg2, names, meta2)
                 elif "edges" in cfg:
                     add(label, kind, t, ipt, cfg, pick_edges(part, cfg["edges"]))
+                elif kind == "slot_line":
+                    add(label, kind, t, ipt, cfg, [])
                 else:
                     add(label, kind, t, ipt, cfg, pick_faces(part, flip, cfg["face"]))
             except Exception as e:  # keep going: record what failed
@@ -1058,6 +1145,14 @@ def summarise(version, results):
             "10.8 mm counterbore and the SAE-4 O2 port (to its 9.92 mm tap drill) with T9; the holes drilled with their "
             "tap or STI drill (TAP_DRILL). A180 back: the 120 x 8 inlet slot profiled with T9, the argon SAE-4 port, "
             "the plenum inserts, pins and rail holes. Taps, STI taps, reamers and the SAE port tool are not programmed.",
+            "2026-12-09: A90 left adds the LW port's 40.2 mm window seat and 31 mm bore (T3 helix, FreeCAD's annulus "
+            "mode: several rings from the outside in), its SAE-4 purge port and four M4 clamp holes; a plain 4 mm step "
+            "under an SAE-4 port is drilled 4.2 (was 3.3: it is a passage, not an M4 tap hole). A180 back: one op per "
+            "feature, the inlet slot a Profile on its own edges (T9), the BW window seat Adaptive with T9 and its "
+            "obround slot Adaptive with T3 (entry helix 5 mm: the obround is 20.5 wide), the upper inlet slot's 6.35 mm "
+            "outer step a straight slot with T9 (Custom G-code, 3 mm a pass) and its 4 mm exit a Profile with T15 "
+            "(1/8 in., 22 mm out, 1 mm a pass), then the BW clamp and light-bracket holes and the upper plenum's "
+            "inserts and pins with the rest of the wall's holes.",
         ],
         freecad_notes=[
             "Primary times are the G-code recount (cut_time_min, rapid_time_min). FreeCAD's own estimate "

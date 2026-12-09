@@ -214,12 +214,15 @@ SEL = [
     ("M3-02", "3", "layer light", "Layer light behind the back-wall window, as drawn (decisions.md item 7, 2026-12-09): a white LED on a Ø22 "
      "metal-core board in the BW light's finned heat sink, split clamp and L bracket, an SM1L05 tube with an SM1RR ring and a Ø25.4 diffuser "
      "(about 40 deg), and a 24 V constant-current driver",
-     ("est", 150.0, 450.0, "estimate (LED $10-200, driver $20-60, diffuser $30-150, tube and ring $30, made parts $50-100)",
+     ("est", 250.0, 800.0, "estimate (LED $10-200, driver $20-60, diffuser $30-150, tube and ring $30, made parts $150-400: the heat sink "
+      "turned by a job shop $100-250, the clamp and bracket $50-150)",
       "not chosen (LED, diffuser, driver); heat sink, clamp and bracket custom (monitoring_parts.BWL)", "Thorlabs or equivalent; shop"), 1,
      "add (replaces optics-bom O23's estimate)", "drawn (monitoring_parts._bw_light(white=True), the default model)",
      "2026-12-09: was the LC300-WHI 300 mm white bar, $513 (fetched 2026-11-25, price_lookups_optics.csv I5-a), not drawn. Behind the "
      "port's Ø20 clear aperture a 300 mm bar lights the plate from about 30 mm of its length, so the drawn light is a single LED in the "
-     "side camera's light mount, which floods the plate at about +/-21 deg. Constant-on; switch it from the PLC to fire the lights in turn", []),
+     "side camera's light mount, which floods the plate at about +/-21 deg. Constant-on; switch it from the PLC to fire the lights in turn. "
+     "The made parts were $50-100 until machining.md's 2026-12-09 re-run, which gives them 15.4 h in house (heat sink 8.4, clamp 3.5, "
+     "bracket 3.5; hours.py counts the heat sink as a milled part, where on a lathe it is two operations)", []),
     ("M3-03", "3", "layer light", "M12 4-pin cable 5 m for the light", ("p1", "I6-c"), 1, "add", "not drawn",
      "chosen for the LC300 bar's M12 plug; kept as the price of the drawn LED driver's cable", []),
     ("M3-04", "3", "layer light", "Second (steep) light by the camera: 285 mm industrial LED strip, 12-30 V",

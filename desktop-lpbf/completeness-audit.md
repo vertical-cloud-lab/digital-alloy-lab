@@ -7,20 +7,22 @@ Nothing here has been built, quoted by a shop or reviewed by BYU's LSO or EHS.
 
 ## 2026-12-09: Sterling's answers to `decisions.md`
 
-**Today's total (2026-12-09): $88,034 – $178,090** in 68 lines. Two lines are options at qty 0 and outside the total: T5
+**Today's total (2026-12-09): $88,438 – $179,200** in 68 lines. Two lines are options at qty 0 and outside the total: T5
 (monitoring steps 7–8) and, new, P3 (the robotic powder station of `modules.md` §3.1, about $100,000–200,000). The tables
 under "Counts by status" are generated from today's model and today's `bom.csv`.
 
-- **How the total got here** from $88,256 – $177,860 on 2026-12-06: T4 −$363 at the low end and −$63 at the high end
-  (`monitoring-bom.csv` M3-02, the layer light, is the white LED drawn behind the back-wall window, $150–450, in place of
+- **How the total got here** from $88,256 – $177,860 on 2026-12-06: T4 −$263 at the low end and +$287 at the high end
+  (`monitoring-bom.csv` M3-02, the layer light, is the white LED drawn behind the back-wall window, $250–800, in place of
   the $513 LC300-WHI bar); M6 −$20–60 and E5 −$108 at the high end (the in-chamber LED bar and its feedthrough are gone);
   G4 +$150–450 (the upper slot's throttling valve with face-seal ends, and the face-seal glands on the riser's two stubs);
-  FX +$11.17 (regenerated: 28 part numbers, 301 pieces, $327.48). Everything added is an estimate without a quote.
+  FX +$11.17 (regenerated: 28 part numbers, 301 pieces, $327.48); X1 +$304–760 (machining.md's chain re-run on today's
+  model: 185.3 h, was 177.7). Everything added is an estimate without a quote.
 - **Counts.** The default model now carries the monitoring ports (item 16) and the upper slot (item 8): 318 audited parts
-  (288 on 2026-12-06). Every new part maps to a line: the ports' windows, clamps, purge and blank, and the layer light, to
+  (288 on 2026-12-06): 129 priced, 3 unpriced, 73 generic, 102 custom, 2 missing, 8 inconsistent and 1 excluded. Every new part maps to a line: the ports' windows, clamps, purge and blank, and the layer light, to
   their `monitoring-bom.csv` rows inside T4; the upper slot's plenum and riser stubs to G1, its O-ring to G8, its valve to
   G4, and their screws, inserts and dowels to FX. The 2 missing parts are the same as before; the inconsistent ones drop
-  from 9 to 8, because the blower's label now says 240 L/min, as G4 does.
+  from 9 to 8, because the blower's label now says 240 L/min, as G4 does. With the monitoring hardware on: 368 parts (361),
+  166 priced, 5 unpriced, 71 generic, 115 custom, 2 missing, 8 inconsistent, 1 excluded.
 
 ## 2026-12-06: the overflow bin and the brush cartridge
 
@@ -259,7 +261,7 @@ Every item is counted once, in one bom.csv line:
 | excluded | 1 | 1 | 1 |
 | **total** | 223 | 318 | 318 |
 
-Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $88,034 - $178,090. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
+Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total now $88,438 - $179,200. Extra purchase lists read: electrical-bom.csv, optics-bom.csv, monitoring-bom.csv.
 
 
 ## BOM lines this audit changed (generated from [`analysis/out/audit/bom_before.csv`](analysis/out/audit/bom_before.csv), the BOM at the start)
@@ -301,7 +303,7 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | T1 | Laser power sensor (calibration head on the plate) | 1,691 – 4,000 | 2,785 – 2,785 | Gentec-EO UP55M-500W-H12-D0 500 W water-cooled head, 89 x 89 x 43 mm ($1,969) + U-LINK USB interface ($816) |
 | T2 | Melt-pool photodiode and its optics | 400 – 400 | 1,682 – 2,032 | Thorlabs PDA36A2 ($400.01) + DMSP1000 dichroic ($331.76) + NB1-K14 fold mirror ($172.87) + BTC30 beam trap on the dichroic cube's far port ($258.03) + FESH10... |
 | T3 | Calibration tools | new line | 811 – 891 | McMaster anodised sheet (not chosen) + Edmund 57-983 ($670) + Thorlabs VRC2 ($100.63) |
-| T4 | In-situ monitoring, steps 0-6 (monitoring.md §9) | new line | 9,518 – 13,302 | PicoScope 4444 ($1,645) + MISTRAS PICO in a 316L cartridge, Solid Sealing FA40102 weld-in, preamp and decoupler (sensor and preamp quote-only) + Thorlabs DMS... |
+| T4 | In-situ monitoring, steps 0-6 (monitoring.md §9) | new line | 9,618 – 13,652 | PicoScope 4444 ($1,645) + MISTRAS PICO in a 316L cartridge, Solid Sealing FA40102 weld-in, preamp and decoupler (sensor and preamp quote-only) + Thorlabs DMS... |
 | T5 | In-situ monitoring, steps 7-8 (option, not in the total) | new line | 0 – 0 | Kron Chronos 2.1-HD ($6,800) + lens + Thorlabs M850D3 LED and ACL25416U-B asphere on a custom heat sink, pulsed by a DC2200 ($3,059-3,159 for the light) + ho... |
 | H1 | Heater stacks for the three build modules, rod-end feedthroughs and thermocouple wiring | 2,241 – 4,100 | 3,754 – 4,274 | McMaster 3714N36 x10, 3871K606 x9 + 3869K35/34 plugs, 8489K75 Macor, 2317K275 shim; Molex 1205020022/1205000300 M12 x3; rod-end weld-in feedthroughs (per mod... |
 | H2 | Heater power, switching, independent limit and the plate < 50 C channel | 325 – 770 | 862 – 862 | Mean Well LRS-350-24 + Crydom D1D20 + HS151 + 2 WEG CWBS12-33-30C03 (K1, K2) + DwyerOmega CN708 + Omron K8DT-TH1CD |
@@ -321,9 +323,9 @@ Model tags with no bom.csv line: RA1, RA2, RA3, RA4, RA5, RA6, RA7. BOM total no
 | E3 | Axis home sensors and chamber-at-ambient switch | new line | 517 – 517 | 2 AutomationDirect KSE-AP-3F (Z home, lower limit) + 2 Turck BIM-M12E-AP4X-H1141 with DMR20-10-4 magnets (recoater home, over-travel, through the back wall) ... |
 | E4 | Bulk wire, bonding straps, ESD | new line | 190 – 190 | bulk wire, braided bonding straps, ESD wrist strap |
 | E5 | Optional: milliohm meter, UPS network card | new line | 0 – 1,463 | FLIR Extech 380580 milliohm meter, Eaton NETWORK-M3 card |
-| X1 | Machining and fabrication of the custom parts not costed elsewhere | new line | 7,708 – 20,770 | BYU ME Prototyping Lab (Haas VF-4 + HRT210) or a job shop |
+| X1 | Machining and fabrication of the custom parts not costed elsewhere | new line | 8,012 – 21,530 | BYU ME Prototyping Lab (Haas VF-4 + HRT210) or a job shop |
 
-BOM total: $39,440 – $112,978 before, $88,034 – $178,090 now.
+BOM total: $39,440 – $112,978 before, $88,438 – $179,200 now.
 
 
 ## Every model part (generated; also in [`analysis/out/audit/model_vs_bom.csv`](analysis/out/audit/model_vs_bom.csv))
