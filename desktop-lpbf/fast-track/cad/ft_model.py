@@ -32,7 +32,7 @@ route's MTS50/M-Z8 standing on end in place of the X-VSR20A; ``monitoring=False`
 
 FT-1T3 (2026-12-09, PR 294 from PR 339's tensile-bars.md §5.3, §5.4 and §10): FT-1's bed is the 112 x 51 T3 plate
 (``T3``), the X-LSM150B (``RC150``) carries a 57 mm hopper, the box's window stack takes Edmund #29-606 (Ø100 x 5
-fused silica, ``P["win_t3"]``) and the deck grows to 298 mm on the box's panel studs. The Ø25 sleeve is ``D25``.
+fused silica, ``P["win_t3"]``) and the deck grows to 306 mm on the box's panel studs. The Ø25 sleeve is ``D25``.
 """
 from __future__ import annotations
 
@@ -170,7 +170,8 @@ T3 = dict(
     plate=(112.0, 51.0), plate_r=4.9,        # 6061 from 2-1/4 in. bar; R4.9 corners in the bore's R5 (0.1 mm a side)
     c=(0.0, 8.5),                            # 38.5 mm behind the lens axis (y -30): the blanks keep 16 mm off it (R3.1)
     bore=(112.2, 51.2), bore_r=5.0,          # through the block, by wire EDM (PR 339 §10.2)
-    well=(132.0, 91.0, 40.0),                # 6061, centred on the plate
+    well=(136.0, 91.0, 40.0),                # 6061, centred on the plate; 136 long (was 132: fab found the collector's
+                                             # end screws 0.95 mm from the block's ends)
     sub_t=6.0, hp_t=24.0,                    # substrate on a heater platen: the Ø40's 30 mm stack, so the same rod
     blanks=((-52.0, 52.0, -22.5, -9.5), (-52.0, 52.0, -6.5, 6.5), (-52.0, 52.0, 9.5, 22.5)),   # 104 x 13, plate-local
     blank_h=11.0,                            # an 8 mm blank on a 3 mm base for the cut-off (PR 339 §1.3)
@@ -182,7 +183,7 @@ T3 = dict(
     blk_heaters=((-1, -35.55), (1, -35.55), (-1, 35.55), (1, 35.55)),   # 4 x Ø6 x 20 along x from the -x/+x faces in
                                              # the front and back walls (plate-local y), at z -20: the walls are 19.9 thick
     so=((-48.0, -40.0), (48.0, -40.0), (-48.0, 40.0), (48.0, 40.0)),   # Macor standoffs, plate-local
-    ovf_x=(58.0, 63.0), ovf_y=28.5,          # overflow slot 2 mm past the plate's end, 5 wide: 3 mm of block beyond it
+    ovf_x=(58.0, 63.0), ovf_y=28.5,          # overflow slot 2 mm past the plate's end, 5 wide: 5 mm of block beyond it
     slot=(120.0, 4.0), gap=7.0,              # slot nozzle 120 x 4, its exit 7 mm in front of the plate (PR 339 §10.2)
     noz_x=65.0, noz_h=14.0,                  # nozzle body |x| <= 65, 14 tall (304, MK-27)
     noz_chan=13.0, noz_web=2.0, noz_plen=15.0,  # slot channel 13 long; a 2 mm distributor web; plenum section 15 deep
@@ -204,25 +205,31 @@ T3 = dict(
                                              # +22; fast_track.py gas_line())
     lpm=86.0,                                # argon while lasing: 1.2 x FT-1's 0.6 L/min per mm of slot (PR 339 §6.2)
 )
-D25 = dict(plate_d=24.8, sleeve=(39.8, 25.0, 40.0), flange=(46.0, 4.0),   # Ø25 sleeve in the Ø40 well: a bottom flange
-           flange_flat=21.0, flange_screws_r=21.5,   # under the block (a flat at x 21 clears the Ø40's overflow cup),
-           screws_r=10.4,                    # 3 x M3 at r 21.5 into it; the Ø24.8 substrate's 2 M2 screws at r 10.4
+D25 = dict(plate_d=24.8, sleeve=(39.8, 25.0, 40.0), flange=(60.0, 4.0),   # Ø25 sleeve in the Ø40 well: a bottom flange
+           flange_flat=19.75, flange_screws_r=26.0,   # under the block (a flat at x 19.75 clears the Ø40's overflow cup),
+           screws_r=9.6,                     # 3 x M3 at r 26 (90/180/270 deg) into it; the Ø24.8 substrate's 2 M2 at
+                                             # r 9.6 (fab: at r 21.5 an M3 broke into the Ø40 bore, at 10.4 the disc's edge)
            insert_w=30.0)                    # the Ø40 hopper's outlet cut to 30 mm by an insert (PR 339 §10.6)
 RC150 = dict(stage="X-LSM150B-E03", travel=152.4, x0=6.25, y=106.0)   # FT-1's recoat stage, mid-travel at x 6.25; 24 mm
                                              # behind the X-LSM100B's y 82: the exhaust tee and hoses pass behind the
                                              # collector, 4 mm clear of the carriage bracket's upright
-P["deck_box"] = (-177.0, 121.0)              # the box deck (S1..FT-1) along x: 298 mm, so it carries the whole X-LSM150B
-                                             # and reaches the box's four panel studs (nuts in counterbores: no MK-23 clamps)
+P["deck_box"] = (-181.0, 125.0)              # the box deck (S1..FT-1) along x: 306 mm, so it carries the whole X-LSM150B
+                                             # and reaches the box's four panel studs (nuts in counterbores: no MK-23 clamps;
+                                             # 298 as first drawn: fab found the studs' Ø16 counterbores broke out)
 P["win_t3"] = dict(c=(0.0, -6.5), cs_c=(0.0, -3.0), tube_c=(0.0, -10.0),     # box: the stack for the T3 plate (S2 on)
                    window=(100.0, 5.0), ca=90.0,      # Edmund #29-606: Ø100 x 5 Corning 7980, NIR II coat, 90 mm clear
                    ring_or=60.0, ring_ir=45.0, door_bore_r=47.0,   # ring Ø120: clear of the door's latch at the front
-                   cs_id=92.0, cs_or=56.0, slide=(101.6, 1.1),   # holder Ø92 at y -3: 2.9 mm a side at the worst pivot
+                   cs_id=92.0, cs_or=60.0, slide=(101.6, 1.1),   # holder Ø92 at y -3: 2.9 mm a side at the worst pivot
                                                                  # (Ø88 at y -4.5 had 0.26; process/out/ft1t3-optics.md
                                                                  # §2); Ø4 in. x 1.1 mm V-coated cover slide (est.)
                    tube_ir=44.0, tube_or=47.5, spigot=(43.5, 3.0))   # beam tube Ø88 bore at y -10 (was -13: its Ø84
                                                                  # lower spigot clipped the beam by 0.05 mm); spigots
                                                                  # stay inside the bore, so the half-shells still slide
                                                                  # out sideways
+P["win_t3"]["collar_ir"] = 40.0              # box: the lens collar's floor ring and upper spigot bored Ø80 about the
+                                             # tube's center (fab: Ø88 reached past the lens bore; the beam needs r 27 there)
+P["win_t3"]["screws"] = (55.0, 8, (1.6, 3.0, 1.5), "M3")   # box: 8 x M3 flat heads at r 55 (fab: an M4's countersink
+                                             # broke the Ø120 rim); (r, n, countersink cone r0, r1, h, size)
 P["lead_x"] = -95.0      # box states: the well block's heater and TC leads run along x -95 to their M16 gland in
                          # the back wall, outside the X-LSM150B carriage bracket's sweep (hx +/- 20 over its whole
                          # travel, -70 to 82.5, so homing at either end clears them); the cube keeps x -85
@@ -330,7 +337,7 @@ class Part:
 
 # Parts we make (MK numbers): what each is, from what, and in which states it exists.
 MADE = {
-    "MK-01": "deck plates, 10 mm 6061: 298 x 245 in the box (FT-0, FT-1; on the box's four panel studs, nuts in "
+    "MK-01": "deck plates, 10 mm 6061: 306 x 245 in the box (FT-0, FT-1; on the box's four panel studs, nuts in "
              "counterbores, carries the X-LSM150B and both beds' overflow cups) and 245 x 245 in the cube (FT-1V, M6 "
              "into MK-14, carries the X-LSM100B)",
     "MK-02": "window stack, 6061. Box (S2 on): Ø120 window ring with a Ø100 seat for Edmund #29-606 (Ø100 x 5 fused "
@@ -366,8 +373,8 @@ MADE = {
              "FT-0 and the Ø40 or Ø25 swaps) in the box, 2.3 deg in the cube",
     "MK-21": "light ports: window rings on the box's left and front walls; bores in the cube's left plate and door",
     "MK-22": "coaxial branch adapter: cage-cube plate on the head flange, collimator saddle",
-    "MK-23": "dropped with FT-1T3: the box's 298 mm deck (MK-01) sits on the panel studs with its nuts in counterbores",
-    "MK-24": "T3 well block, 132 x 91 x 40 mm 6061: 112.2 x 51.2 R5 bore, four Ø6.1 x 21 heater holes from the end "
+    "MK-23": "dropped with FT-1T3: the box's 306 mm deck (MK-01) sits on the panel studs with its nuts in counterbores",
+    "MK-24": "T3 well block, 136 x 91 x 40 mm 6061: 112.2 x 51.2 R5 bore, four Ø6.1 x 21 heater holes from the end "
              "faces (two each end, 35.55 mm either side of the plate's center), TC hole from -x, overflow slot at +x "
              "(PR 339 §10.2)",
     "MK-25": "T3 heater plate, 112 x 51 R4.9 x 24 mm 6061: four Ø6.1 x 21 heater holes and a TC hole from below, lead "
@@ -379,9 +386,9 @@ MADE = {
              "baffle, rear manifold, two end ports into the tee), 304",
     "MK-28": "T3 hopper (bent 304, 30 x 57 x 95, ~125 cm3, hollow V with a 1.5 mm outlet slit), cord clamp, arm and "
              "carriage bracket for the X-LSM150B",
-    "MK-29": "Ø25 set for small loads (15 g): sleeve in the Ø40 well with a Ø46 flange (flat at x 21, 3 x M3), Ø24.8 "
+    "MK-29": "Ø25 set for small loads (15 g): sleeve in the Ø40 well with a Ø60 flange (flat at x 19.75, 3 x M3), Ø24.8 "
              "substrate disc and heater plate, and a 30 mm outlet insert for the Ø40's hopper (MK-08)",
-    "MK-30": "T3 overflow cup, 304, under the block's +x slot",
+    "MK-30": "T3 overflow cup, 6061 (machined, 10.4 x 61 outside), under the block's +x slot",
 }
 
 # Monitoring parts (MON numbers; product suggestions, prices for the lead to read). first = first state that has it.
@@ -606,7 +613,7 @@ def _rrect_ring(x0, x1, y0, y1, z0, h, r_out, inset):
 
 
 def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back, z_back, tc_on):
-    """FT-1T3's cassette on the deck (FT-1, bed 't3', PR 339 §10.2): Macor standoffs, the 132 x 91 x 40 well block
+    """FT-1T3's cassette on the deck (FT-1, bed 't3', PR 339 §10.2): Macor standoffs, the 136 x 91 x 40 well block
     with its 112.2 x 51.2 R5 bore, the 112 x 51 substrate on its heater plate (the rod stays at the Ø40's centre, 8.5 mm
     in front of the plate's), the rope wiper, 4 + 4 heaters, the overflow cup, the slot nozzle and exhaust collector
     with their manifolds (t3_gas), the feed tube, the exhaust branches, tee and main, and the block's heater leads.
@@ -624,8 +631,8 @@ def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back
     zh = zb0 + bh_ / 2
     for side, yl in T3["blk_heaters"]:                                       # from the -x and +x end faces
         blk = blk.cut(cyl(hd_ / 2, (cx + side * (bw_ / 2 + 1), cy + yl, zh), "-x" if side > 0 else "x", hdep + 1))
-    blk = blk.cut(cyl(0.8, (cx - bw_ / 2 - 1, cy, zbed - 8.0), "x", 9.0))      # TC hole from -x, 8 into the end wall
-    add("Well block 132 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)", blk, C["hot"], "MK-24", "cassette")
+    blk = blk.cut(cyl(1.0, (cx - bw_ / 2 - 1, cy, zbed - 8.0), "x", 9.0))      # TC hole Ø2 from -x, 8 into the end wall
+    add(f"Well block {bw_:g} x {bd_:g} x {bh_:g}, 112.2 x 51.2 R5 bore (MK-24)", blk, C["hot"], "MK-24", "cassette")
     hs = [cyl(P["heater_d"] / 2, (cx + side * (bw_ / 2 + 0.5), cy + yl, zh), "-x" if side > 0 else "x", P["heater_l"])
           for side, yl in T3["blk_heaters"]]
     add("Well-block heaters, 4 x Ø6 x 20, 50 W, from both ends (T3)", comp(hs), C["copper"], "H1", "cassette")
@@ -674,8 +681,9 @@ def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back
             C["mon"], "MON6", "monitoring")
     ox0, ox1 = T3["ovf_x"]
     oy = T3["ovf_y"]
-    cup = box(ox0 - 0.5, ox1 + 0.5, cy - oy - 1, cy + oy + 1, L["floor_top"], zb0 - 1.0)
-    cup = cup.cut(box(ox0, ox1, cy - oy - 0.5, cy + oy + 0.5, L["floor_top"] + 1, zb0))
+    om = (ox0 + ox1) / 2                                                       # fab's MK-30: 10.4 x 61 outside,
+    cup = box(om - 5.2, om + 5.2, cy - 30.5, cy + 30.5, L["floor_top"], zb0 - 1.0)     # 7.4 x 58 inside (6061)
+    cup = cup.cut(box(om - 3.7, om + 3.7, cy - 29.0, cy + 29.0, L["floor_top"] + 1.5, zb0))
     add("Overflow cup, T3 (MK-30)", cup, C["ss"], "MK-30", "cassette")
     # gas: slot nozzle (front) and exhaust collector (back), both with manifolds (t3_gas: one source with the CFD)
     g = t3_gas()
@@ -699,7 +707,9 @@ def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back
     for pt in c_["ports"]:
         sgn = 1 if pt["x"][1] > 0 else -1
         ax_ = "x" if sgn > 0 else "-x"
-        ex = ex.fuse(cyl(pt["boss_r"], (sgn * T3["col_x"], pt["y"], zbed + pt["z"]), ax_, abs(pt["x"][1]) - T3["col_x"]))
+        bx0, bx1 = sorted((sgn * T3["col_x"], pt["x"][1]))                 # the port's boss: a flat-sided tab from the
+        ex = ex.fuse(box(bx0, bx1, pt["y"] - pt["boss_r"], c_["y"][1], zbed + 2.0, zbed + c_["z"][1]))   # split (z 2) up
+                                                                           # (fab MK-27c; a Ø16 boss hung below z 0)
         cuts.append(cyl(pt["r"], (pt["x"][0] - sgn * 0.5, pt["y"], zbed + pt["z"]), ax_, abs(pt["x"][1] - pt["x"][0]) + 1.5))
     ex = ex.cut(comp(cuts))
     add(f"Exhaust collector {g['col_open'][0]:g} x {g['col_open'][1]:g} mm: baffle, rear manifold, two end ports (MK-27)",
@@ -746,7 +756,7 @@ def _plate_d25(add, L, zbed, zb0, zt, hp_z0, tc_on):
     slv = tube(so / 2, si / 2, (0, 0, zb0), "z", sh).fuse(fl)
     rs = D25["flange_screws_r"]
     for k in range(3):
-        a = math.radians(90 + 120 * k)
+        a = math.radians(90 + 90 * k)
         slv = slv.cut(cyl(1.7, (rs * math.cos(a), rs * math.sin(a), zb0 - ft - 1), "z", ft + 2))
     add("Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29)", slv, C["hot"], "MK-29", "cassette")
     pd = D25["plate_d"]
@@ -761,7 +771,7 @@ def _plate_d25(add, L, zbed, zb0, zt, hp_z0, tc_on):
     hpl = hpl.cut(tube(pd / 2 + 1, pd / 2 - P["rope"], (0, 0, zt - P["sub_t"] - 7), "z", P["rope"]))
     hpl = hpl.cut(cyl(P["rod_od"] / 2 + 0.05, (0, 0, hp_z0 - 1), "z", P["socket"] + 1))
     hpl = hpl.cut(cyl(P["heater_hole"][0] / 2, (0, 0, hp_z0 + P["socket"] - 0.5), "z", 14.5))
-    hpl = hpl.cut(cyl(0.8, (4.6, 0, hp_z0 + P["socket"] - 0.5), "z", 12.0))
+    hpl = hpl.cut(cyl(0.85, (4.5, 0, hp_z0 + P["socket"] - 0.5), "z", 12.0))
     add(f"Heater plate Ø24.8 x {P['hp_t']:g} (MK-29)", hpl, C["hot"], "MK-29", "cassette", "piston")
     rope = tube(pd / 2 + 0.08, pd / 2 - P["rope"], (0, 0, zt - P["sub_t"] - 7), "z", P["rope"])
     add("Fiberglass rope wiper, Ø25", rope, C["white"], "H4", "cassette", "piston")
@@ -954,7 +964,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             C["thor"], "MON4", "monitoring")
 
     # ---------------- S1: target on the deck plate, the deck on the support rails ----------------
-    # the box's deck (S1 on) is 298 mm long: it carries the whole X-LSM150B and reaches the box's four panel studs;
+    # the box's deck (S1 on) is 306 mm long: it carries the whole X-LSM150B and reaches the box's four panel studs;
     # FT-1V's cassette keeps a 245 mm deck (the cube's pocket) with the X-LSM100B
     if cube:
         deck_x0, deck_x1 = xc - P["deck"][0] / 2, xc + P["deck"][0] / 2
@@ -976,8 +986,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Deck plate for the cube, 245 x 245 (MK-01)", deck, C["alu"], "MK-01", "cassette")
     else:
         cx3, cy3 = T3["c"]
-        deck = deck.cut(box(T3["ovf_x"][0] - 2, T3["ovf_x"][1] + 2, cy3 - T3["ovf_y"] - 2, cy3 + T3["ovf_y"] + 2,
-                            deck_z0 - 1, deck_z1 + 1))                         # the T3 block's overflow cup
+        om3 = (T3["ovf_x"][0] + T3["ovf_x"][1]) / 2
+        deck = deck.cut(box(om3 - 5.5, om3 + 5.5, cy3 - 31.0, cy3 + 31.0, deck_z0 - 1, deck_z1 + 1))   # the T3 cup: 11 x 62
         sx_, sy_ = VEN.SAG["studs"][0] / 2, VEN.SAG["studs"][1] / 2
         for a in (-1, 1):                                                      # the box's panel studs (#10): Ø5.6
             for b_ in (-1, 1):                                                 # through, Ø11 x 3.5 under (the stud's
@@ -985,7 +995,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                 deck = deck.cut(cyl(2.8, (xs_, ys_, deck_z0 - 1), "z", P["deck_t"] + 2))
                 deck = deck.cut(cyl(5.5, (xs_, ys_, deck_z0 - 1), "z", 4.5))
                 deck = deck.cut(cyl(8.0, (xs_, ys_, deck_z1 - 3.5), "z", 4.5))
-        add("Deck plate, 298 x 245 (MK-01)", deck, C["alu"], "MK-01", "cassette")
+        add(f"Deck plate, {deck_x1 - deck_x0:g} x {deck_y1 - deck_y0:g} (MK-01)", deck, C["alu"], "MK-01", "cassette")
     if state == "S1":
         st = box(-30, 30, -30, 30, deck_z0 + P["deck_t"], -3.0)
         add("Guide-laser target stand (MK-18)", st, C["alu_dark"], "MK-18", "cassette")
@@ -1134,7 +1144,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                 C["glass"], "L8b", "enclosure", opacity=0.5)
             zf = z + hr
             fl_ = tube(ro, ri, (wx, wy, zf), "z", 6)
-            r_scr, n_scr = 55.5, 8
+            r_scr, n_scr = W3["screws"][0], W3["screws"][1]
             tube_ro, tube_ri = W3["tube_or"], W3["tube_ir"]
             sl_d, sl_t = W3["slide"]
             cs_ri, cs_ro, sl_r = W3["cs_id"] / 2, W3["cs_or"], sl_d / 2
@@ -1142,11 +1152,12 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             sl_name = f"Cover slide, Ø{sl_d:g} x {sl_t:g} mm (Ø4 in.)"
         fl_ = fl_.fuse(tube(sp_r, sp_r - 1.5, (tx, ty, zf + 6), "z", sp_h))        # spigot inside the tube's lower end
         add("Window retaining flange (MK-02)", fl_, C["alu"], "MK-02", "enclosure")
-        # M4 flat-head screws countersunk flush in the flange, so the beam tube's half-shells slide off over them
-        scr = [cq.Solid.makeCone(2.2, 4.1, 2.3, V(wx + r_scr * math.cos(2 * math.pi * k / n_scr),
-                                                  wy + r_scr * math.sin(2 * math.pi * k / n_scr), zf + 6 - 2.3), V(0, 0, 1))
+        # flat-head screws countersunk flush in the flange, so the beam tube's half-shells slide off over them
+        (c0, c1, chh), msz = ((2.2, 4.1, 2.3), "M4") if cube else (P["win_t3"]["screws"][2], P["win_t3"]["screws"][3])
+        scr = [cq.Solid.makeCone(c0, c1, chh, V(wx + r_scr * math.cos(2 * math.pi * k / n_scr),
+                                                wy + r_scr * math.sin(2 * math.pi * k / n_scr), zf + 6 - chh), V(0, 0, 1))
                for k in range(n_scr)]
-        add(f"Window-stack screws, M4 x 12 flat head, flush ({n_scr})", comp(scr), C["ss_dark"], "MK-02", "enclosure")
+        add(f"Window-stack screws, {msz} x 12 flat head, flush ({n_scr})", comp(scr), C["ss_dark"], "MK-02", "enclosure")
         # cover slide ~130 mm above the bed in both enclosures (process worker: a sooted slide defocuses ~4x less there
         # than under the cube's top plate), held in a ring centred on the beam footprint at that height
         zs = L["dz"] + P["cs_z"]                                                # slide's lower face
@@ -1169,9 +1180,10 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         # with no lift; then the door opens (ft_checks: tube_removal, door_swing)
         t0 = zf + 6
         lb = L["lens_bot"]
+        col_ir = tube_ri if cube else P["win_t3"]["collar_ir"]
         col = tube(68, P["lens_d"] / 2 + 0.7, (lax, lay, lb - 4), "z", 34).fuse(
-            cyl(68, (lax, lay, lb - 10), "z", 6).cut(cyl(tube_ri, (tx, ty, lb - 11), "z", 8)))
-        col = col.fuse(tube(sp_r, sp_r - 1.5, (tx, ty, lb - 10 - sp_h), "z", sp_h))   # spigot inside the upper end
+            cyl(68, (lax, lay, lb - 10), "z", 6).cut(cyl(col_ir, (tx, ty, lb - 11), "z", 8)))
+        col = col.fuse(tube(sp_r, min(sp_r - 1.5, col_ir), (tx, ty, lb - 10 - sp_h), "z", sp_h))   # spigot inside the upper end
         add("Beam-tube lens collar, clamped on the lens (MK-10)", col, C["alu_dark"], "MK-10", "enclosure", opacity=0.7)
         cs_len = (lb - 10) - t0
         ctr = tube(tube_ro, tube_ri, (tx, ty, t0), "z", cs_len)
