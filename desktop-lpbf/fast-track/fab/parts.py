@@ -1607,7 +1607,7 @@ def mk10_collar(which="box"):
     L = L_BOX if box_ else L_CUBE
     lb = L["lens_bot"]
     if box_:
-        tx, ty = TXB - LAX, TYB - LAY                # the tube's center from the lens axis: (0, 17)
+        tx, ty = TXB - LAX, TYB - LAY                # the tube's center from the lens axis: (0, 20)
         sp_r, sp_h = W3["spigot"]
     else:
         tx, ty = TXC - LAX, TYC - LAY                # (0, 6) in the cube
@@ -1622,16 +1622,19 @@ def mk10_collar(which="box"):
                blank=blank_box(-70, 70, -70, 70, -3.7, 40.75),
                pos="part (x, y) = from the lens axis; part z 0 = the floor's underside (world z %.1f); the spigot "
                    "hangs 3 below at (%.0f, %.0f)" % (lb - 10.0, tx, ty))
+    # the tube's bore through the floor and the spigot: the spigot's own bore, or on the box (FT-1T3, the tube at y -10
+    # since 1d1b944, 20 mm off the lens axis) small enough to stay inside the lens bore's floor (r ri - 0.6), so the
+    # floor keeps a closed outline for the lens bore's Adaptive (a bore past it left a 206 cm3 pillar) and under the lens
+    br = min(sp_r - sp_w, ri - math.hypot(tx, ty) - 0.6)
     body = cyl(ro, 0, H).cut(cyl(ri, 6.0, H + 1))
-    body = body.fuse(ring(sp_r, sp_r - sp_w, -sp_h, 0.01, tx, ty)).clean()
-    body = body.cut(cyl(sp_r - sp_w, -sp_h - 1, 7.0, tx, ty))
+    body = body.fuse(ring(sp_r, br, -sp_h, 0.01, tx, ty)).clean()
+    body = body.cut(cyl(br, -sp_h - 1, 7.0, tx, ty))
     pc.solid = body
     pc.features.append(dict(kind="adaptive", name="lens bore %.1f x 34 (adaptive, 3/4 in.)" % (2 * ri), axis="-z", tool=6,
                             probe=[0.0, -(ri - 8.0), 6.0], note="", z_top=None, use_outline=True))
     pc.boss("spigot %.0f x %.1f wall x %.0f, inside the center section's upper end" % (2 * sp_r, sp_w, sp_h),
             (tx, ty + sp_r - sp_w / 2, -sp_h), 0.0, axis="+z", tool=2)
-    pc.bore("tube bore %.0f through the floor and the spigot" % (2 * (sp_r - sp_w)), sp_r - sp_w, tx, ty, -sp_h,
-            6.0, axis="+z", tool=2)
+    pc.bore("tube bore %.0f through the floor and the spigot" % (2 * br), br, tx, ty, -sp_h, 6.0, axis="+z", tool=2)
     pc.hole("A", "tap", "M3", [(ro, 0.0, z) for z in (11.0, 23.0)], axis="-x", depth=5.0, thread="4",
             note="beam-tube interlock switch D4NS-2CF (S5) on the +x side (est.)")
     wall_b = math.sqrt(ro ** 2 - 25.0 ** 2) - math.sqrt(ri ** 2 - 25.0 ** 2)
@@ -1647,8 +1650,11 @@ def mk10_collar(which="box"):
         need = M.beam_need_r("FT-1", lb - 10.0, (TXB, TYB))
         pc.changes += ["FT-1T3 (new): the box's collar for the Ø88 tube: spigot Ø%.0f x %.1f wall x %.0f, %.0f mm off the "
                        "lens axis (ft_model)" % (2 * sp_r, sp_w, sp_h, ty),
-                       "the floor bored Ø%.0f, the spigot's bore, not ft_model's Ø88, which leaves the spigot hanging in "
-                       "air (round 3 found the same on the Ø54). The beam needs r %.1f there" % (2 * (sp_r - sp_w), need),
+                       "the floor and the spigot bored Ø%.0f, not ft_model's Ø88, which leaves the spigot hanging in air "
+                       "(round 3 found the same on the Ø54), nor the spigot's Ø84: with the tube at y -10 (1d1b944) its "
+                       "center is %.0f mm off the lens axis, and a Ø84 bore reaches r %.1f, past the lens bore's floor "
+                       "(r %.1f): the floor would lose its closed outline under the lens. The beam needs r %.1f there"
+                       % (2 * br, math.hypot(tx, ty), math.hypot(tx, ty) + sp_r - sp_w, ri, need),
                        "as round 3: bore %.1f for the LINOS lens, OD 136, 34 tall on a 6 mm floor, two nylon-tip M4 set "
                        "screws" % (2 * ri)]
     else:

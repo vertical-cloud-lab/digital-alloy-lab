@@ -149,10 +149,13 @@ def t3_piece_table(h, h3, spec):
     """FT-1T3: the pieces added or changed since round 3 (a new piece, or its hours or setups moved), and the dropped"""
     old = {r["pid"]: r for r in h3["pieces"]}
     by = {p["pid"]: p for p in spec["pieces"]}
+    us = lambda s: s.replace("centre", "center")    # round 3's names in US spelling: a respelled name is not a change
     L = ["| Piece | What | State | Route | Setups (mill / lathe) | Cycle min: recount / FreeCAD | Low h | **Expected h** "
          "| High h | Round 3, expected h |", "|---|---|---|---|---:|---|---:|---:|---:|---|"]
     for r in h["pieces"]:
         o = old.get(r["pid"])
+        if o:
+            o = dict(o, name=us(o["name"]))
         if o and o["name"] == r["name"] and abs(o["total_h"] - r["total_h"]) < 0.05 and o["state"] == r["state"]:
             continue
         L.append("| %s | %s%s | %s | %s%s | %d / %d | %.1f / %.1f | %.1f | **%.1f** | %.1f | %s |" % (
