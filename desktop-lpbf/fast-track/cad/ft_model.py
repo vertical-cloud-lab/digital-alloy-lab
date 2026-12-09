@@ -188,8 +188,16 @@ T3 = dict(
     noz_x=67.5, noz_h=14.0,                  # nozzle body |x| <= 67.5 (65 as first drawn: fab's M2 screws were 1.3 mm
                                              # from the slot's ends), 14 tall (MK-27: a 6061 body on a 2 mm PEEK base)
     noz_chan=13.0, noz_web=2.0, noz_plen=15.0,  # slot channel 13 long; a 2 mm distributor web; plenum section 15 deep
-    noz_plen_d=10.0, noz_holes=(30, 4.0, 1.5),  # Ø10 plenum along x, fed at its centre from the front through a Ø7 bore;
+    noz_plen_sq=10.0, noz_holes=(30, 4.0, 1.5),  # plenum: a 10 x 10 channel along x, milled from below (z 2-12, the
+                                             # base plate its floor; fab MK-27), fed at its center from the front;
                                              # 30 distributor holes Ø1.5 at 4 mm pitch, plenum to channel, at the slot's z
+    noz_feed=(8.0, 6.6),                     # the feed bore: its axis at z 8 on the 14 x 8 boss, Ø6.6 (the fab's drill)
+    noz_pin=4.0,                             # MK-27f: a Ø4 dowel pin standing in the plenum on the feed's axis, pressed
+                                             # from the body's top onto the base plate: splits the feed's jet +-x (CFD
+                                             # ft1t3.md §5)
+    noz_strip=(4.0, 3.0),                    # MK-27e: a porous strip filling the slot channel's section 4 mm after the
+    noz_strip_mesh=(3, 100.0, 0.114),        # web, 3 deep: three 100 x 100 mesh 304 screens, 0.114 mm (0.0045 in.)
+                                             # wire, about 300 Pa at the channel's 3 m/s (Armour & Cannon 1968)
     col=(125.0, 6.0), col_x=67.5, col_h=15.0,   # collector opening 125 x 6 (z 2-8), body |x| <= 67.5, 15 tall, its face
     col_chan=7.0, col_web=1.5, col_man=(9.5, 12.0),   # 7 mm behind the plate; a 7 mm channel, a 1.5 mm baffle, and a rear
     col_holes=(25, 5.0, 3.0),                # manifold 9.5 deep x 12 tall; baffle: 25 holes Ø3 at 5 mm pitch at z 5
@@ -285,19 +293,25 @@ def t3_gas():
     y_face = cy + pw / 2 + T3["gap"]                                   # 41.0
     y_web1 = y_exit - T3["noz_chan"]                                   # channel's back = distributor web's front
     y_web0 = y_web1 - T3["noz_web"]
-    pr = T3["noz_plen_d"] / 2
+    pq = T3["noz_plen_sq"]
+    pr = pq / 2
     y_n0 = y_exit - T3["noz_chan"] - T3["noz_plen"]                    # nozzle body's front face (-52)
-    y_pl = y_web0 - 0.5 - pr                                           # plenum axis: 0.5 mm of web behind it
+    y_pl = y_web0 - 0.5 - pr                                           # plenum's center: 0.5 mm of web behind it
     z_slot = (2.0, 2.0 + sh)
-    z_pl = z_slot[0] + pr                                              # plenum axis z: its bottom at the slot's bottom
+    z_pl = T3["base_t"] + pr                                           # plenum's center z: its floor the base plate
     n_h, pitch_h, d_h = T3["noz_holes"]
+    fz, fd_ = T3["noz_feed"]
+    g_st, t_st = T3["noz_strip"]
     noz = dict(x=(-T3["noz_x"], T3["noz_x"]), y=(y_n0, y_exit), z=(0.0, T3["noz_h"]),
                slot=dict(x=(-sw / 2, sw / 2), y=(y_web1, y_exit), z=z_slot),
                web=(y_web0, y_web1),
-               plenum=dict(x=(-sw / 2 - 1.0, sw / 2 + 1.0), y=y_pl, z=z_pl, r=pr),
+               plenum=dict(x=(-sw / 2 - 1.0, sw / 2 + 1.0), y=y_pl, z=z_pl, r=pr, w=pq, h=pq, square=True),  # pq x pq
                holes=dict(x=[(-(n_h - 1) / 2 + k) * pitch_h for k in range(n_h)], r=d_h / 2,
                           y=(y_pl, y_web1 + 0.5), z=sum(z_slot) / 2),
-               feed=dict(x=0.0, y=(y_n0, y_pl), z=z_pl, r=3.5))      # Ø7 bore: the 3/8 in. tube's own bore
+               feed=dict(x=0.0, y=(y_n0, y_pl), z=fz, r=fd_ / 2),
+               pin=dict(x=0.0, y=y_pl, z=(T3["base_t"], T3["noz_h"]), r=T3["noz_pin"] / 2),   # MK-27f
+               strip=dict(x=(-sw / 2, sw / 2), y=(y_web1 + g_st, y_web1 + g_st + t_st), z=z_slot,   # MK-27e
+                          screens=T3["noz_strip_mesh"]))
     cw, chh = T3["col"]
     y_cw1 = y_face + T3["col_chan"]                                    # channel's back = baffle's front
     y_cm0 = y_cw1 + T3["col_web"]
@@ -707,9 +721,12 @@ def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back
     zs_ = T3["base_t"]                                                 # MK-27's split: PEEK base plate z 0..2
     nz = box(*n["x"], *n["y"], zbed + zs_, zbed + n["z"][1])
     nz = nz.fuse(box(fd["x"] - 7.0, fd["x"] + 7.0, fd["y"][0] - 8.0, fd["y"][0] + 0.01, zbed + zs_, zbed + n["z"][1]))
+    pn, st = n["pin"], n["strip"]
     cuts = [box(*sl["x"], sl["y"][0], sl["y"][1] + 0.5, zbed + sl["z"][0], zbed + sl["z"][1]),  # the feed's boss: a tab
-            cyl(pl_["r"], (pl_["x"][0], pl_["y"], zbed + pl_["z"]), "x", pl_["x"][1] - pl_["x"][0]),
-            cyl(fd["r"], (fd["x"], fd["y"][0] - 9.0, zbed + fd["z"]), "y", fd["y"][1] - fd["y"][0] + 9.0)]
+            box(*pl_["x"], pl_["y"] - pl_["w"] / 2, pl_["y"] + pl_["w"] / 2, zbed + zs_ - 0.5,
+                zbed + pl_["z"] + pl_["h"] / 2),                       # the plenum, milled from below (10 x 10)
+            cyl(fd["r"], (fd["x"], fd["y"][0] - 9.0, zbed + fd["z"]), "y", fd["y"][1] - fd["y"][0] + 9.0),
+            cyl(pn["r"], (pn["x"], pn["y"], zbed + pn["z"][0]), "z", pn["z"][1] - pn["z"][0] + 0.5)]   # pin's hole
     cuts += [cyl(ho["r"], (x_, ho["y"][0], zbed + ho["z"]), "y", ho["y"][1] - ho["y"][0]) for x_ in ho["x"]]
     for c__ in cuts:                                                   # one at a time: a compound of overlapping tools
         nz = nz.cut(c__)                                               # left faces inside the solid (CFD worker)
@@ -717,6 +734,12 @@ def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back
         C["alu"], "MK-27", "gas")
     add("PEEK base plate under the slot nozzle, 2 mm (MK-27)", box(*n["x"], *n["y"], zbed, zbed + zs_), C["peek"],
         "MK-27", "gas")
+    add(f"Deflector pin Ø{2 * pn['r']:g} x {pn['z'][1] - pn['z'][0]:g}, in the plenum on the feed's axis (MK-27f)",
+        cyl(pn["r"], (pn["x"], pn["y"], zbed + pn["z"][0]), "z", pn["z"][1] - pn["z"][0]), C["ss"], "MK-27", "gas")
+    ns_, mesh_, wire_ = st["screens"]
+    add(f"Porous strip {st['x'][1] - st['x'][0]:g} x {st['y'][1] - st['y'][0]:g} x {st['z'][1] - st['z'][0]:g}: "
+        f"{ns_} screens {mesh_:g} mesh, {wire_:g} mm 304 wire, across the slot channel (MK-27e)",
+        box(*st["x"], *st["y"], zbed + st["z"][0], zbed + st["z"][1]), C["ss_dark"], "MK-27", "gas")
     c_ = g["col"]
     op, mf, ch = c_["opening"], c_["manifold"], c_["holes"]
     ex = box(*c_["x"], *c_["y"], zbed + zs_, zbed + c_["z"][1])

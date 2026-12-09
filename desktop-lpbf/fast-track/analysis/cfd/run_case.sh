@@ -42,9 +42,13 @@ while [ $# -gt 0 ]; do
       shift 2 ;;
     solve)
       par simpleFoam; shift ;;
-    mapfrom)    # FT-1T3 mesh study: start from <src>'s last solution on another mesh of the same geometry (mapFields)
+    mapfrom)    # FT-1T3 mesh study: start from <src>'s last solution on another mesh of the same geometry (mapFields);
+                # if the patches differ (a changed geometry), the cells only (make_case's empty system/mapFieldsDict:
+                # cells outside <src>'s gas keep their initial values, the patches keep this case's conditions)
       SRC=$(realpath "$2"); MOUNTS+=(-v "$SRC":/src:ro)
-      CMD+='mapFields /src -consistent -sourceTime latestTime > log.mapFields 2>&1; rm -f 0/*Mean* 0/wallShearStress* 0/yPlus*; '
+      CMD+='{ mapFields /src -consistent -sourceTime latestTime > log.mapFields 2>&1 || '
+      CMD+='mapFields /src -sourceTime latestTime >> log.mapFields 2>&1; }; '
+      CMD+='rm -f 0/*Mean* 0/wallShearStress* 0/yPlus*; '
       shift 2 ;;
     map)        # start from <src>'s last solution (same mesh), then run pimpleFoam
       SRC=$(realpath "$2"); MOUNTS+=(-v "$SRC":/src:ro)

@@ -262,6 +262,13 @@ def case_metrics(path, name, tracers=True):
     res["distributor_holes_L_min"] = dict(spread(hf), sum=float(hf.sum()), each=[round(float(v), 3) for v in hf])
     bf = disc_flows(cs, c["holes"], 0.5 * (c["baffle"][0] + c["baffle"][1]))
     res["baffle_holes_L_min"] = dict(spread(bf), sum=float(bf.sum()), each=[round(float(v), 3) for v in bf])
+    if n.get("strip"):                  # MK-27e: static pressure 0.5 mm before and after it, mean over |x| <= 58, 4 mm up
+        st = n["strip"]
+        xs_ = np.arange(-58.0, 58.01, 0.5)
+        pp = [cs.sample(np.stack([xs_, np.full(len(xs_), y_), np.full(len(xs_), zb + 0.5 * sum(st["z"]))], axis=1))
+              for y_ in (st["y"][0] - 0.5, st["y"][1] + 0.5)]
+        p0, p1 = (float(np.mean(s["p"][s["valid"]]) * PO.RHO) for s in pp)
+        res["strip"] = dict(cs.meta.get("strip", {}), p_before_Pa=p0, p_after_Pa=p1, dp_Pa=p0 - p1)
     # ports and pressures (function-object series averaged over the averaging window; ports at p = 0)
     ql = fo_mean(path, "qOut_l", "surfaceFieldValue.dat", t0)
     qr = fo_mean(path, "qOut_r", "surfaceFieldValue.dat", t0)
@@ -574,6 +581,8 @@ def cmd_tables(a):
         ("box, over the ports (Pa)", lambda r: f"{r['pressure_Pa']['box']:.0f}"),
         ("rear manifold, center / ends (Pa)", lambda r: f"{r['pressure_Pa']['manifold_x0']:.0f} / {r['pressure_Pa']['manifold_ends']:.0f}"),
         ("feed bore (static) to the box (Pa)", lambda r: f"{r['pressure_Pa']['feed_to_box']:.0f}"),
+        ("the screen strip (MK-27e): static drop across it (Pa)",
+         lambda r: f"{r['strip']['dp_Pa']:.0f}" if "dp_Pa" in r.get("strip", {}) else "–"),
     ]
     for nm, fn in rows:
         print(f"| {nm} | " + " | ".join(fn(r) for r in rs) + " |")
@@ -591,9 +600,42 @@ def cmd_tables(a):
             print(f"| {k} | {v['coarse']:.3g} | {v['medium']:.3g} | {v['fine']:.3g} | {tail} |")
 
 
+def cmd_stripfit(a):
+    """MK-27e on a meshed case, before the solve: topoSet's boxToCell takes the cells whose centers lie in the strip,
+    so the porous zone is a whole number of cells deep, not the strip's 3 mm. Scale fvOptions' d and f by the strip's
+    depth over the zone's (from the cells' volumes), so the zone gives the screens' pressure drop on every mesh."""
+    path = pathlib.Path(a.case)
+    mp = path / "case_meta.json"
+    meta = json.loads(mp.read_text())
+    st, zb, sm = meta["geom"]["gas"]["noz"]["strip"], meta["geom"]["zb"], meta["strip"]
+    r = PO.pv.OpenFOAMReader(str(path / "case.foam"))           # this VTK keeps polyhedra whole
+    r.set_active_time_value(r.time_values[0])
+    m = r.read()["internalMesh"]
+    c = np.asarray(m.cell_centers().points) * 1000.0
+    v = np.asarray(m.compute_cell_sizes(length=False, area=False)["Volume"]) * 1e9
+    (x0, x1), (y0, y1), (z0, z1) = st["x"], st["y"], st["z"]
+    sel = ((c[:, 0] >= x0 - 0.5) & (c[:, 0] <= x1 + 0.5) & (c[:, 1] >= y0) & (c[:, 1] <= y1)
+           & (c[:, 2] >= zb + z0 - 0.5) & (c[:, 2] <= zb + z1 + 0.5))
+    vol = float(v[sel].sum())
+    depth = vol / ((x1 - x0) * (z1 - z0))
+    s = (y1 - y0) / depth
+    d_, f_ = sm["d"] * s, sm["f"] * s
+    fp = path / "constant" / "fvOptions"
+    txt = re.sub(r"(\n\s*d\s+)\([^)]*\);", lambda mm: f"{mm.group(1)}({d_:.6g} {d_:.6g} {d_:.6g});", fp.read_text(), count=1)
+    txt = re.sub(r"(\n\s*f\s+)\([^)]*\);", lambda mm: f"{mm.group(1)}({f_:.6g} {f_:.6g} {f_:.6g});", txt, count=1)
+    fp.write_text(txt)
+    sm.update(mesh_zone_cells=int(sel.sum()), mesh_zone_volume_mm3=vol, mesh_zone_depth_mm=depth, mesh_scale=s,
+              d_mesh=d_, f_mesh=f_)
+    mp.write_text(json.dumps(meta, indent=1))
+    print(f"{path.name}: zone {int(sel.sum())} cells, {vol:.0f} mm3, {depth:.2f} mm deep (strip {y1 - y0:g}): "
+          f"d, f x {s:.3f} -> {d_:.4g}, {f_:.4g}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sf = sub.add_parser("stripfit")
+    sf.add_argument("case")
     m = sub.add_parser("metrics")
     m.add_argument("case")
     m.add_argument("--name", required=True)
@@ -611,7 +653,8 @@ def main():
     t.add_argument("--labels", nargs="*", help="name=label")
     t.add_argument("--study", action="store_true")
     a = ap.parse_args()
-    {"metrics": cmd_metrics, "study": cmd_study, "figures": cmd_figures, "tables": cmd_tables}[a.cmd](a)
+    {"metrics": cmd_metrics, "study": cmd_study, "figures": cmd_figures, "tables": cmd_tables,
+     "stripfit": cmd_stripfit}[a.cmd](a)
 
 
 if __name__ == "__main__":
