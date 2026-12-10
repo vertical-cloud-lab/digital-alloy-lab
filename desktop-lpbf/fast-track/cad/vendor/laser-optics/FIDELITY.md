@@ -61,11 +61,19 @@ No part is graded D: the last one, the 90° turn under each of the dump's M8 × 
   now starts 11 mm further out and needs an SM1 adapter on the mount's oval window.
 - **S2 dump:** from the maker's CAD, stood on MK-31 with a Parker banjo on a 3 mm spacer in each M8 × 1.25 port, so its
   top stays under the cover-slide holder and the 1/4 in. hoses (Ø12.7) clear its back face by 2.65 mm. The tees (one per line)
-  and the flowmeter (return) moved off the PC's footprint to the bench in front of it. Not changed, for the
-  enclosure's reconstruction: the two water lines leave the box through its right wall, 30 mm apart, where no hole or
-  gland is drawn (the checks pass the overlap as "lines through a cable gland", since #294's first model). Past the
-  hoses' ends on the barbs, the lines are drawn as Ø7 paths, not at their 12.7 and 15.9 mm OD or their 65 and 75 mm
-  minimum bend radii (Parker's Push-Lok table, above).
+  and the flowmeter (return) moved off the PC's footprint to the bench in front of it. Left for the enclosure's
+  reconstruction: the two water lines leave the box through its right wall, 115 mm apart, where no hole or gland is
+  drawn (the checks pass the overlap as "lines through a cable gland", since #294's first model).
+- **S2's water lines are drawn as the hose they are** (`ft_model.py`, with `filleted_path()` as for the fiber): their
+  OD, and every bend at Parker's minimum radius (the Push-Lok table, above). From each banjo, 1/4 in. hose (Ø12.7,
+  R 65) to a 1/4 × 3/8 reducer 100 mm out from the dump's axis, inside the box; from there 3/8 in. (Ø15.9, R 75) out
+  through the wall, down to the bench and along it toward the chiller. The supply leaves the off-axis banjo straight
+  along +x; the return runs along +y from the axis port's banjo and turns toward the wall 115 mm out. The reducer
+  isn't drawn: its barbs are inside the hoses and
+  its collar is within the 3/8 in. hose's OD. Before, the lines were Ø7 paths whose corners bent tighter than the hose
+  can. The tees and the flowmeter moved along the bench's run, off the bends (supply tee at y −135; return tee at
+  −20, flowmeter at −150), and the hoses now end on their barbs, up to the hexes (`inline_bare()`), where the lines
+  used to run through their bodies.
 
 ## What the head plate carries (for #350)
 

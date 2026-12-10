@@ -579,6 +579,10 @@ BANJO = dict(A=36.0, B=16.0, eye=(14.0, 8.0, 8.2), neck=7.0, collar=(9.0, 2.0), 
              bolt=dict(L=20.0, hex=12.0, k=6.0, d=8.0, bore=4.0), washer=(14.0, 8.2, 1.0), spacer=(14.0, 8.2, 3.0),
              hose=(12.7, 48.0),                                           # Push-Lok 1/4 in.: OD, drawn to 48 from the axis
              dirs={0.0: (0, 1, 0), 30.0: (1, 0, 0)})                      # the barbs: the axis port's to +y, the other's to +x
+# Push-Lok hose (801PLUS; 804, 821FR and 836 have the same OD), Parker's Push-Lok catalogue p. 9 (fetch_sources.py
+# parker_pushlok, read 2026-12-10): size -> (ID, OD, minimum bend radius). S2's lines: 1/4 in. from the banjos to a
+# 1/4 x 3/8 reducer, 3/8 in. on to the tees, the flowmeter and the chiller.
+PUSHLOK = {"-4": (6.4, 12.7, 65.0), "-6": (9.5, 15.9, 75.0)}
 
 
 def _banjo_z():
@@ -757,6 +761,16 @@ def flowmeter():
         parts.append(_hex(B["hex"], (x0, 0, 0), (sx, 0, 0), hexl))
         parts.append(_cyl(B["od"] / 2, (x0 + sx * hexl, 0, 0), (sx, 0, 0), B["M"]))
     return _fuse(parts)
+
+
+def inline_bare(kind):
+    """Half the length an inline part ("tee" or "flow") shows between its barbs along its run, from its center: the
+    hose ends on each barb, up to its hex (ft_model cuts S2's lines there)."""
+    if kind == "tee":
+        T, B = TEE["body"], TEE["barb"]
+        return T["L"] / 2 + (B["thread"] - B["engage"]) + (B["L"] - B["M"] - B["thread"])
+    B = FLOW["barb"]
+    return FLOW["tube"][1] / 2 - B["engage"] + (B["L"] - B["M"])
 
 
 def tc_tee():

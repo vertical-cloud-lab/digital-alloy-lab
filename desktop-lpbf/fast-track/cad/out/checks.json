@@ -106,25 +106,25 @@
     {
      "a": "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports",
      "b": "Dump water lines",
-     "volume_mm3": 572.8,
+     "volume_mm3": 1145.7,
      "why": "hoses on the banjos' barbs"
     },
     {
      "a": "Dump water lines",
      "b": "Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 barbs, in the dump's return line",
-     "volume_mm3": 1989.0,
+     "volume_mm3": 4300.2,
      "why": "flowmeter in the return line"
     },
     {
      "a": "Dump water lines",
      "b": "Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega TC-T-NPT-U-72 probe in each, in and out",
-     "volume_mm3": 180.7,
+     "volume_mm3": 8600.4,
      "why": "tees in the lines"
     },
     {
      "a": "Dump water lines",
      "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
-     "volume_mm3": 128.9,
+     "volume_mm3": 756.5,
      "why": "lines through a cable gland"
     },
     {
@@ -3382,5 +3382,5 @@
    "stage_limit_C": 50.0
   }
  ],
- "runtime_s": 703
+ "runtime_s": 709
 }

@@ -442,7 +442,7 @@ MADE = {
              "substrate disc and heater plate, and a 30 mm outlet insert for the Ø40's hopper (MK-08)",
     "MK-30": "T3 overflow cup, 6061 (machined, 10.4 x 61 outside), under the block's +x slot",
     "MK-31": "S2 dump stand (#348): Ø100 x 6 plate on three Ø12 x 22 legs and an M6 spacer, the legs clocked between "
-             "the banjos' barbs, the banjo bolts' heads 6 mm above the plate",
+             "the banjos' barbs, the banjo bolts' heads 2 mm above the plate, each over a Ø16 hole through it",
 }
 
 # Monitoring parts (MON numbers; product suggestions, prices for the lead to read). first = first state that has it.
@@ -1152,7 +1152,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         # bolt: 20 mm deep, the barbs 9 under the back so the 1/4 in. Push-Lok hose, Ø12.7, clears it), on a 28 mm stand
         # (MK-31) so its top stays under the cover-slide holder; the calorimetric check (L9): a thermocouple
         # tee in each line and the flowmeter in the return, outside the box on the bench in front of the PC, both lines
-        # leaving toward the bench's front edge for the chiller (L10)
+        # leaving toward the bench's front edge for the chiller (L10). The lines at their OD, each bend at Parker's
+        # minimum radius: 1/4 in. Push-Lok (Ø12.7, R 65) to a 1/4 x 3/8 reducer in the box, 3/8 in. (Ø15.9, R 75) on;
+        # the reducer (its barbs in the hoses, its collar within the 3/8 in. OD) isn't drawn
         E = LO.EKS
         zd = L["deck_top"] + E["stand"][1] + E["stand"][2]                    # the dump's back face
         dm = LO.eksma_990_0820()
@@ -1162,20 +1164,27 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             "in its ports", dm["barbs"].translate(V(0, 0, zd)), C["ss"], "L9", "cassette")
         add("Dump stand (MK-31)", LO.dump_stand().translate(V(0, 0, zd)), C["alu"], "MK-31", "cassette")
         xw = xc + P["box_out"][0] / 2                                         # the box's right wall (outside)
-        zl = zd - 12.0
-        xs_, xr_ = xw + 95.0, xw + 145.0                                       # supply and return runs (x)
+        (_, od4, R4), (_, od6, R6) = LO.PUSHLOK["-4"], LO.PUSHLOK["-6"]       # 1/4 and 3/8 in. Push-Lok: OD, min bend R
+        zh = zd + LO._banjo_z()[1]                                            # the barbs' level
+        zs, zr = zb + 40.0, zb + 75.0                                         # the supply and return runs on the bench
+        xs_, xr_ = xw + 95.0, xw + 145.0                                       # their drops (x)
+        xq, yr = 100.0, 115.0                       # the 1/4 x 3/8 reducers (x, in the box) and the return's run (y)
         t0, t1 = (V(*LO.banjo_tip(bx)) + V(0, 0, zd) for bx in E["barb"])     # the banjos' barb ends (axis, +30)
-        w = comp([h.translate(V(0, 0, zd)) for h in LO.banjo_hoses()] +        # the hoses' ends at their OD, on the barbs
-                 [polyline_pipe([t1.toTuple(), (90, 0, zl), (110, 45, zl), (xw + 65, 45, zl), (xs_, 45, L["under"] - 20),
-                                 (xs_, 45, zb + 40), (xs_, -200, zb + 40)], 3.5, smooth=True),
-                  polyline_pipe([t0.toTuple(), (0, 75, zl), (xw + 30, 75, zl), (xw + 50, 75, L["under"] - 20),
-                                 (xw + 50, 75, zb + 75), (xr_, 75, zb + 75), (xr_, -200, zb + 75)], 3.5, smooth=True)])
+        runs = [LO.filleted_path([t1.toTuple(), (xq, 0, zh)], [], od4 / 2),                          # supply, 1/4 in.
+                LO.filleted_path([(xq, 0, zh), (xs_, 0, zh), (xs_, 0, zs), (xs_, -280, zs)], [R6, R6], od6 / 2),
+                LO.filleted_path([t0.toTuple(), (0, yr, zh), (xq, yr, zh)], [R4], od4 / 2),          # return, 1/4 in.
+                LO.filleted_path([(xq, yr, zh), (xr_, yr, zh), (xr_, yr, zr), (xr_, -280, zr)], [R6, R6], od6 / 2)]
+        yts, ytr, yfm = -135.0, -20.0, -150.0                 # the supply's tee, the return's tee and flowmeter (y)
+        w = comp([h.translate(V(0, 0, zd)) for h in LO.banjo_hoses()] + [r[0] for r in runs])   # the hoses' ends too
+        w = w.cut(*[box(x - 20, x + 20, y - h, y + h, z - 20, z + 20)                # each hose ends on its barb
+                    for x, y, z, h in ((xs_, yts, zs, LO.inline_bare("tee")), (xr_, ytr, zr, LO.inline_bare("tee")),
+                                       (xr_, yfm, zr, LO.inline_bare("flow")))])
         add("Dump water lines", w, C["water"], "L9", "cassette")
-        fm = LO.place(LO.flowmeter(), (xr_, -110, zb + 75), (0, -1, 0), (1, 0, 0))  # 121 long with its barbs
+        fm = LO.place(LO.flowmeter(), (xr_, yfm, zr), (0, -1, 0), (1, 0, 0))  # 121 long with its barbs
         add("Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 barbs, in the dump's return line", fm,
             C["blue"], "L9", "cassette")
-        tees = comp([LO.place(LO.tc_tee(), (xs_, -40, zb + 40), (0, -1, 0), (1, 0, 0)),         # in (supply)
-                     LO.place(LO.tc_tee(), (xr_, 15, zb + 75), (0, -1, 0), (1, 0, 0))])         # out (return)
+        tees = comp([LO.place(LO.tc_tee(), (xs_, yts, zs), (0, -1, 0), (1, 0, 0)),         # in (supply)
+                     LO.place(LO.tc_tee(), (xr_, ytr, zr), (0, -1, 0), (1, 0, 0))])         # out (return)
         add("Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega TC-T-NPT-U-72 probe in each, in and out",
             tees, C["ss"], "L9", "cassette")
 

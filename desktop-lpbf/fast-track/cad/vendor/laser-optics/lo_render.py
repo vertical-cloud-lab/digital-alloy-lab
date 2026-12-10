@@ -75,9 +75,9 @@ GROUPS = {
              ("Water-cooled beam dump", "Dump", "Flowmeter", "Thermocouple tees"), ("Deck plate", "Saginaw"),
              [((0.8, -1.0, 0.75), 1.0)],
              "EKSMA 990-0820 beam dump and the calorimetric check (L9), S2",
-             "after: the dump from the maker's CAD (Standa 10BDWC01-2), a Parker banjo on a 3 mm spacer in each port with "
-             "its 1/4 in. hose's end (Ø12.7), on MK-31; a type-T probe in a tee in each line, the Gems FT-110 flowmeter "
-             "in the return"),
+             "after: the dump from the maker's CAD (Standa 10BDWC01-2) on MK-31, a Parker banjo on a 3 mm spacer in each "
+             "port; the lines at their OD and bend radius (1/4, then 3/8 in. Push-Lok), a type-T tee in each, the Gems "
+             "FT-110 flowmeter in the return"),
 }
 
 
