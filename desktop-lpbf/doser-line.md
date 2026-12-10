@@ -377,6 +377,11 @@ A powder switch blurs over 6.0 mm (10–90 %) instead of 7.5: the new powder's s
 powder's side is 31 %, 9 % and 0, and the old powder's share into the new side is 21 %, 14 % and 5 %. L4 is the case
 the rest of the design reads from.
 
+![Laying L4's line](analysis/doser-line/out/anim_lay_L4_micro_primed_along.gif)
+
+*L4's line being laid (E4), replayed from each parcel's exit time and where it came to rest: the start-up over the
+first turn, the steady line, and the afterflow's run-out after the tube stops at 80 mm.*
+
 ### 2.3 Under the cord: the real-size strip
 
 The heap push says how much powder reaches each strip of the plate; the strip says what the cord makes of it.
