@@ -17,8 +17,6 @@ import subprocess
 import sys
 
 import cadquery as cq
-import numpy as np
-import pyvista as pv
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -60,7 +58,7 @@ CTX = ("Bench top", "Saginaw SCE-16EL1208SSLP 304 box", "Gantry uprights", "Gant
        "Ideal Vacuum 12 in. cube frame", "Cube left plate", "Cube right plate", "Cube back plate", "Cube bottom plate",
        "Deck plate", "Well block", "Slot nozzle", "Exhaust collector 125", "Exhaust collector (MK-11)", "IPG YLR")
 
-# zone: (file, state, title, world box (x0, x1, y0, y1, z0, z1), view vector)
+# zone: (file, state, title, world box (x0, x1, y0, y1, z0, z1), view vector[, only these names (after)])
 ZONES = [
     ("supply-ft-1", "FT-1", "FT-1: two size 300 cylinders, Harris header and pigtails, 25GX regulator, hose",
      (-1250, -700, -450, 250, -1200, 700), (-0.9, -1.6, 0.7)),
@@ -69,13 +67,13 @@ ZONES = [
     ("box-ft-1", "FT-1", "FT-1 (T3 bed): feed and exhaust lines inside the box, bulkheads",
      (-280, 230, -110, 210, -50, 150), (-0.5, -1.1, 1.6)),
     ("exhaust-ft-1", "FT-1", "FT-1: exhaust tee, CB75, HEPA on its cradle, G-06, AO 3000 and its sample line",
-     (-330, 470, 0, 430, -280, 60), (0.5, -1.4, 0.9)),
+     (-330, 470, -220, 430, -280, 60), (0.5, -1.4, 0.9)),
     ("supply-ft-0", "FT-0", "FT-0: one size 300 cylinder with the 78595A5, gas panel without the RMC-104",
      (-1250, -180, -450, 250, -1200, 450), (-0.9, -1.6, 0.7)),
     ("box-ft-0", "FT-0", "FT-0 (Ø40 bed): feed and exhaust inside the box",
      (-280, 230, -110, 210, -50, 150), (-0.5, -1.1, 1.6)),
     ("vacuum-ft-1v", "FT-1V", "FT-1V: KF25 nipple, 4123K45, 3497N23 bellows to the 4396K21, PVG-500, 9C-K25",
-     (-1300, -150, -200, 300, -1200, 160), (-0.8, -1.5, 0.8)),
+     (-1300, -150, -200, 300, -1200, 160), (-0.8, -1.5, 0.8), ("FT-1V", "KF-25 ports")),
     ("cube-ft-1v", "FT-1V", "FT-1V: feedthroughs on the cube's right plate, unions inside, feed and exhaust outside",
      (-60, 420, -330, 330, -280, 120), (0.9, -1.4, 0.9)),
 ]
@@ -139,14 +137,15 @@ def _title(img, text, sub):
     return R.caption(img, text, sub)
 
 
-def zone(file, state, title, z, view, cur):
+def zone(file, state, title, z, view, cur, only=None):
     olds = old_parts(state)
     before = [Part(p["name"], cq.Shape.importBrep(str(f)), p["color"], p.get("opacity", 1.0))
               for p, f in olds if p["name"].startswith(OLD) and _in(p["bbox"], z)]
     ctx_b = [Part(p["name"], cq.Shape.importBrep(str(f)), p["color"]) for p, f in olds
              if p["name"].startswith(CTX) and _in(p["bbox"], z)]
     parts, gv_names = cur
-    after = [p for p in parts if (p.name in gv_names or p.name.startswith("KF-25 ports")) and _in(_bb(p.shape), z)]
+    after = [p for p in parts if (p.name in gv_names or p.name.startswith("KF-25 ports")) and _in(_bb(p.shape), z)
+             and (only is None or p.name.startswith(only))]
     ctx_a = [p for p in parts if p.name.startswith(CTX) and _in(_bb(p.shape), z)]
     ia, cam = _plot(after, ctx_a, z, view)
     ib, _ = _plot(before, ctx_b, z, view, cam)
@@ -255,11 +254,11 @@ def main():
     what = sys.argv[1:] or ["zones", "parts"]
     if "zones" in what:
         built = {}
-        for file, state, title, z, view in ZONES:
+        for file, state, title, z, view, *only in ZONES:
             if state not in built:
                 parts = M.build(state)
                 built[state] = (parts, {nm for lay in GV.LAST for nm, *_ in lay.rows})
-            zone(file, state, title, z, view, built[state])
+            zone(file, state, title, z, view, built[state], only[0] if only else None)
     if "parts" in what:
         sheets()
 

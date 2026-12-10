@@ -1,0 +1,52 @@
+# Gas, vacuum and atmosphere sensing: the real parts (#351)
+
+The fast-track model (`../../ft_model.py`) drew this subsystem as envelopes and bare pipes. This folder draws it as it
+is bought and built: the argon supply, the gas panel, every tube, fitting and feedthrough with real ends, the exhaust
+train and O2 sensing, and FT-1V's vacuum train. `ft_model.py` takes these layouts in place of the envelopes in every
+state (S2 has the box but no gas; FT-0, FT-1 with each bed, FT-1V).
+
+| File | What it does |
+|---|---|
+| [`gv_core.py`](gv_core.py) | Ports (a point, an outward direction, a kind and a size), parts placed by their ports, hex flats, tubes bent at a bender's radius, hoses |
+| [`gv_parts.py`](gv_parts.py) | Each bought part, from the best source found, with its source recorded by `src()` |
+| [`gv_model.py`](gv_model.py) | Places the parts in each state: inside the box or cube, the gas panel and supply, the exhaust train, the pump train; the designed contacts (`JOINTS`) for `ft_checks.py` |
+| [`gv_checks.py`](gv_checks.py) | Bend radius and wrench clearance; `ft_checks.py` runs it on every gas state (section 9 of `../../out/checks.md`) |
+| [`gv_render.py`](gv_render.py) | Before and after stills (`../../../img/gas-vacuum/`) |
+| [`gv_pid.py`](gv_pid.py) | Writes [`PID.md`](PID.md): the gas and vacuum P&ID as the model lays it out, and `control/io-list.csv`'s gas tags found among the drawn parts |
+| [`gv_fidelity.py`](gv_fidelity.py) | Writes [`FIDELITY.md`](FIDELITY.md): every part's grade, source, date read and where it's used |
+| [`gv_verify.py`](gv_verify.py) | Our parts against the vendors' STEP files, where one was read (`out/verify.md`) |
+| [`fetch_vendor.py`](fetch_vendor.py) | The 64 vendor files read, by URL and sha256 |
+
+## Running it
+
+```bash
+python desktop-lpbf/fast-track/cad/ft_checks.py                     # every check, with section 9 for these parts
+python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_checks.py   # just section 9 -> out/gv_checks.{json,md}
+python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_fidelity.py # FIDELITY.md
+python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_pid.py      # PID.md
+python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/fetch_vendor.py --dir /tmp/gv-vendor    # then gv_verify.py
+git worktree add /tmp/gvbase 99c41ed5 && python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py cache /tmp/gvbase
+xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py
+```
+
+## Licenses
+
+No vendor file is in this repository. McMaster-Carr, Ideal Vacuum, Accu-Glass, Swagelok, Brennan, Dwyer, ASCO,
+Alicat, Harris, INFICON, Macurco and Alpha Omega publish CAD and drawings for their customers' use, not for
+redistribution. Every part here is our own geometry, built from their dimensions, and `fetch_vendor.py` lists each file
+we read with its URL and sha256 so anyone can fetch the same file and check it. McMaster's CAD needs a browser, so
+those rows say how they were fetched (through a lab Pi) instead of downloading.
+
+## Grades
+
+A: from the vendor's STEP (measured against it); B: from a dimensioned drawing or a standard's table; C: scaled from
+photos; D: a class part, sized from what parts of its kind measure; made: our own part. `FIDELITY.md` lists the D parts
+and what would lift each.
+
+## Checks
+
+`gv_checks.py` tests every tube and hose against its bender's radius (or the hose maker's minimum) and against
+Swagelok's straight length at each compression fitting, then every hex with an open-end wrench of its size: 30 degrees
+of swing in 72 directions, a fist on the handle, the lid or door open and the recoater clear. A backup wrench needs one
+free position; parts turned by hand (KF wing nuts, the 4123K45's lever) need room for a hand. The method and its
+assumptions are in its docstring.
