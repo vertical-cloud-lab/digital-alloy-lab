@@ -11,14 +11,14 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 
 | State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |
 |---|---:|---:|---:|---:|---|
-| S1 | 40 | 0 | 7 | 0 | - |
-| S2 | 67 | 0 | 14 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47, Window ring, Ø100 seat 24.52 |
-| FT-0 | 98 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 124 | 0 | 12 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 119 | 0 | 13 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 123 | 0 | 12 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1 (bed d40) | 116 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 118 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.49 |
+| S1 | 41 | 0 | 7 | 0 | - |
+| S2 | 68 | 0 | 14 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47, Window ring, Ø100 seat 24.52 |
+| FT-0 | 99 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 125 | 0 | 12 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1V | 120 | 0 | 13 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 124 | 0 | 12 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1 (bed d40) | 117 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 119 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.49 |
 
 Designed contacts (FT-1):
 
@@ -145,14 +145,16 @@ Designed contacts (FT-1):
 
 **Process fiber** (#348): routed from the laser's rear strip to the collimator; IPG's minimum bend radius is 100 mm laid without tension and 200 mm under tension (user guide P21-010078 p. 92):
 
-| state | length_mm | bends | min_R_mm | unstressed_ok | stressed_ok |
-|---|---|---|---|---|---|
-| S1 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False |
-| S2 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False |
-| FT-0 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False |
-| FT-1 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False |
-| FT-1V | 2091.5 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False |
+| state | length_mm | bends | min_R_mm | unstressed_ok | stressed_ok | spare_at_5m_mm | high_run_above_bench_mm |
+|---|---|---|---|---|---|---|---|
+| S1 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False | 2930.9 | 1145.8 |
+| S2 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False | 2930.9 | 1145.8 |
+| FT-0 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False | 2930.9 | 1145.8 |
+| FT-1 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False | 2930.9 | 1145.8 |
+| FT-1V | 2091.5 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False | 2908.5 | 1168.2 |
 
+
+The spare fiber is drawn as a keep-out coil (R 150) hung on the riser behind the laser. Nothing holds the riser or the high run yet: see `vendor/laser-optics/out/keepouts.md` for the room they take behind the bench.
 
 ## 2. Recoater and piston travel
 
@@ -160,9 +162,9 @@ Hopper parks and the travel it needs (cassette frame, mm):
 
 | case | stage | bed | beam_r_at_hopper_top_mm | left_park | right_park | travel_needed_mm | stage_travel_mm | travel_range | spare_left_mm | spare_right_mm |
 |---|---|---|---|---|---|---|---|---|---|---|
-| FT-1 | X-LSM150B-E03 | t3 | None | -64.0 | 76.5 | 140.5 | 152.4 | [-70.0, 82.5] | 6.0 | 6.0 |
-| FT-1 (bed d40) | X-LSM150B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 152.4 | [-70.0, 82.5] | 38.3 | 46.8 |
-| FT-1V | X-LSM100B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 101.6 | [-45.8, 55.8] | 14.2 | 20.2 |
+| FT-1 | X-LSM150B-E03 | t3 | None | -64.0 | 76.5 | 140.5 | 152.4 | (-70.0, 82.5) | 6.0 | 6.0 |
+| FT-1 (bed d40) | X-LSM150B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 152.4 | (-70.0, 82.5) | 38.3 | 46.8 |
+| FT-1V | X-LSM100B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 101.6 | (-45.8, 55.8) | 14.2 | 20.2 |
 
 **FT-1**: the X-LSM150B-E03's hopper swept over its 152.4 mm (exact booleans, 13 positions), 0 clashes. Smallest gaps:
 
@@ -356,8 +358,8 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 
 | check | value |
 |---|---|
-| deck_box_mm | [306.0, 245.0] |
-| deck_cube_mm | [245.0, 245.0] |
+| deck_box_mm | (306.0, 245.0) |
+| deck_cube_mm | (245.0, 245.0) |
 | box_inside_mm | [402.6, 301.0, 210.8] |
 | box_door_opening_mm_est | [358.6, 257.0] |
 | box_deck_to_walls_mm | [48.3, 48.3, 28.0] |
@@ -433,4 +435,4 @@ Pump speed (1 L/s effective) and base pressures are estimates; the floor is set 
 | cube (FT-1V) | 0.675 | still air | 25-36 | 61 | 50.0 |
 | cube (FT-1V) | 0.675 | fan | 8-11 | 36 | 50.0 |
 
-Run time 720 s.
+Run time 725 s.
