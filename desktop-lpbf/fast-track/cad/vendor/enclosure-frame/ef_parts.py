@@ -172,37 +172,42 @@ def cube_interlock(c, z_off=72.0):
 
 
 def frame_brackets(xc, zb, h, ry, z_rail_top, ux, hp, y_f, z_beam, four=True):
-    """80/20 inside corner brackets at the frame's and the gantry's square joints, with their M6 button head screws
-    and drop-in T-nuts (world). Returns [(name, shape, colour, pid, group)]."""
+    """80/20 30-4302 inside corner brackets, with their M6 button head screws and drop-in T-nuts, wherever two members
+    meet with a face under each leg (world). The support posts stand at the rails' ends, flush with them, so they
+    take brackets on their inner faces only: on the base rail, on the base cross member's top, and under the
+    support rail. The back posts (45) stand 7.5 mm in from the support rail's end, too little for any leg outside,
+    so each has one bracket, inside, between the box and the post. A leg on a 45 post takes a 13129 T-nut and an
+    M6 x 16. Returns [(name, shape, colour, pid, group)]."""
     import ef_tslot as T
-    jts = []                                                 # (corner, u, v, kind)
-    for cx in (xc - 275.0, xc + 275.0):
-        for py in ry:                                        # support posts: on the base rail, under the support rail
-            for s in (-1, 1):
-                jts.append(((cx + s * h, py, zb + 2 * h), (s, 0, 0), (0, 0, 1), "30-4302"))
-                jts.append(((cx + s * h, py, z_rail_top - 2 * h), (s, 0, 0), (0, 0, -1), "30-4302"))
-        for s in (-1, 1):                                    # base cross members into the base rails' inner faces
-            jts.append(((cx + s * h, ry[0] + h, zb + h), (s, 0, 0), (0, 1, 0), "30-4302"))
-            jts.append(((cx + s * h, ry[1] - h, zb + h), (s, 0, 0), (0, -1, 0), "30-4302"))
+    jts = []                                                 # (corner, u, v, nut series under (leg u, leg v))
+    for cx, s in ((xc - 275.0, 1), (xc + 275.0, -1)):        # s: inward along x
+        for py, sy in ((ry[0], 1), (ry[1], -1)):             # sy: inward along y
+            jts.append(((cx + s * h, py, zb + 2 * h), (s, 0, 0), (0, 0, 1), (30, 30)))          # on the base rail
+            jts.append(((cx, py + sy * h, zb + 2 * h), (0, sy, 0), (0, 0, 1), (30, 30)))        # on the cross member
+            jts.append(((cx + s * h, py, z_rail_top - 2 * h), (s, 0, 0), (0, 0, -1), (30, 30)))  # under the rail
+        jts.append(((cx + s * h, ry[0] + h, zb + h), (s, 0, 0), (0, 1, 0), (30, 30)))   # base cross member's ends
+        jts.append(((cx + s * h, ry[1] - h, zb + h), (s, 0, 0), (0, -1, 0), (30, 30)))
     if four:
-        for x, s in ((ux[0], -1), (ux[1], 1)):               # the back posts (45) on the support rail: outside
-            jts.append(((x + s * hp, ry[1], z_rail_top), (s, 0, 0), (0, 0, 1), "30-4336"))   # only (inside, the box)
+        for x, s in ((ux[0], 1), (ux[1], -1)):               # the back posts (45) on the support rail: inside
+            jts.append(((x + s * hp, ry[1], z_rail_top), (s, 0, 0), (0, 0, 1), (30, 45)))
         for yb in (ry[1], y_f):                              # the cross-beams into the posts, top and bottom
             for x, s in ((ux[0] + hp, 1), (ux[1] - hp, -1)):
-                jts.append(((x, yb, z_beam + h), (s, 0, 0), (0, 0, 1), "30-4302"))
-                jts.append(((x, yb, z_beam - h), (s, 0, 0), (0, 0, -1), "30-4302"))
+                jts.append(((x, yb, z_beam + h), (s, 0, 0), (0, 0, 1), (30, 45)))
+                jts.append(((x, yb, z_beam - h), (s, 0, 0), (0, 0, -1), (30, 45)))
     brs, scs, nts = [], [], []
-    for o, u, v, kind in jts:
-        b, s, n = T.bracket(o, u, v, kind)
+    for o, u, v, ser in jts:
+        b, sc, n = T.bracket(o, u, v, "30-4302", ser)
         brs.append(b)
-        scs += s
+        scs += sc
         nts += n
-    n30 = sum(k == "30-4302" for *_, k in jts)
-    n36 = len(jts) - n30
-    return [(f"Frame corner brackets: 80/20 30-4302 x {n30}, 30-4336 x {n36} (gusseted, under the back posts)",
-             cq.Compound.makeCompound(brs), "alu", "E4", "frame"),
-            (f"Bracket screws, M6 x 12 button head ({len(scs)})", cq.Compound.makeCompound(scs), "ss_dark", "E4", "frame"),
-            (f"Drop-in T-nuts, 80/20 13117 ({len(nts)})", cq.Compound.makeCompound(nts), "ss_dark", "E4", "frame")]
+    n45 = sum(ser.count(45) for *_, ser in jts)
+    n30 = 2 * len(jts) - n45
+    return [(f"Frame corner brackets: 80/20 30-4302 x {len(jts)} (inside faces only: the posts stand at the rails' "
+             f"ends)", cq.Compound.makeCompound(brs), "alu", "E4", "frame"),
+            (f"Bracket screws, M6 button heads: x 12 ({n30}), x 16 into the 45 posts ({n45})",
+             cq.Compound.makeCompound(scs), "ss_dark", "E4", "frame"),
+            (f"Drop-in T-nuts, 80/20 13117 ({n30}) and 13129 in the 45 posts ({n45})", cq.Compound.makeCompound(nts),
+             "ss_dark", "E4", "frame")]
 
 
 FOOT_T = 9.525      # the front posts' feet, 3/8 in. 6061: under 9.75 so the M6 heads on the leg clear the base

@@ -17,7 +17,9 @@ fetch_vendor.py fetches the two profile drawings, and the numbers below were rea
            with 12.70 counterbores; 4 screws, 4 T-nuts
   13117    30-series M6 drop-in T-nut: 16.00 long, 8.00 wide, 6.00 tall overall
   14014    30-series pivot, 45.00 long: two 30 x 30 x 7.00 end plates (8.30 centre hole) on a hinge
-  13129    45-series M6 drop-in T-nut: 19.60 x 10.00, 8.70 tall (a 30-series bracket on a 45 post)
+  13129    45-series M6 drop-in T-nut, $1.19 (https://8020.net/13129.html, read 2026-12-10): drawn 19.60 x 10.00 x 6.00,
+           seated under the 45 slot's 6.00 lips; a 30-series bracket's leg on a 45 post takes it, with an M6 x 16
+           button head (4 bracket + 6 lip + 6 nut)
 """
 from __future__ import annotations
 
@@ -157,9 +159,17 @@ def bhcs_m6(L=12.0):
     return hd.fuse(cq.Solid.makeCylinder(3.0, L, V(0, 0, -L)))
 
 
-def bracket(o, u, v, kind="30-4302", series_nut=30):
-    """An inside corner bracket at a joint (see the frame note above), with its screws and T-nuts. Returns
-    (bracket, screws, nuts)."""
+def tnut_13129():
+    """45-series M6 drop-in T-nut, local: its top (under the slot's 6.00 lips) at z = 0, long along x."""
+    return cq.Workplane("XY").box(19.6, 10.0, 6.0, centered=(True, True, False)).translate((0, 0, -6.0)).val()
+
+
+def bracket(o, u, v, kind="30-4302", series_nut=(30, 30)):
+    """An inside corner bracket at a joint (see the frame note above), with its screws and T-nuts. series_nut gives
+    the series of the member under each leg (leg 1, the one along u, sits on the member that runs along u): a leg on
+    a 45 post takes a 13129 T-nut and an M6 x 16. Returns (bracket, screws, nuts)."""
+    if isinstance(series_nut, int):
+        series_nut = (series_nut, series_nut)
     tall = kind == "30-4336"
     leg, t, w = (60.0 if tall else 30.0), 4.0, 27.0
     holes = (15.0, 45.0) if tall else (15.0,)
@@ -170,7 +180,7 @@ def bracket(o, u, v, kind="30-4302", series_nut=30):
                    .translate((0, 0, -2.0)).val())
     scr, nut = [], []
     for hpos in holes:
-        for (pt, n) in (((hpos, 0.0, 0.0), (0, 1, 0)), ((0.0, hpos, 0.0), (1, 0, 0))):
+        for (pt, n), ser in zip((((hpos, 0.0, 0.0), (0, 1, 0)), ((0.0, hpos, 0.0), (1, 0, 0))), series_nut):
             hole = cq.Solid.makeCylinder(3.405, 3 * t, V(*pt) - V(*n) * t, V(*n))
             b = b.cut(hole)
             if tall:
@@ -178,14 +188,13 @@ def bracket(o, u, v, kind="30-4302", series_nut=30):
             nrm = V(*n)
             ax = V(0, 0, 1).cross(nrm)                 # turn local +z onto the leg's normal (head up, shank in)
             ang = math.degrees(math.acos(max(-1.0, min(1.0, nrm.z))))
-            sh = bhcs_m6().rotate(V(0, 0, 0), ax, ang)
+            sh = bhcs_m6(12.0 if ser == 30 else 16.0).rotate(V(0, 0, 0), ax, ang)
             scr.append(sh.translate(V(*pt) + nrm * t))
-            tn = tnut_13117() if series_nut == 30 else cq.Workplane("XY").box(19.6, 10.0, 6.0, centered=(True, True, False)) \
-                .translate((0, 0, -8.7)).val()
+            tn = tnut_13117() if ser == 30 else tnut_13129()
             if n[0]:                                    # long along the member: v for leg 2
                 tn = tn.rotate(V(0, 0, 0), V(0, 0, 1), 90)
             tn = tn.rotate(V(0, 0, 0), ax, ang)
-            nut.append(tn.translate(V(*pt) - nrm * (2.38 if series_nut == 30 else 6.0)))
+            nut.append(tn.translate(V(*pt) - nrm * (2.38 if ser == 30 else 6.0)))
     M = _frame(o, u, v)
     f = lambda s: s.transformShape(M)  # noqa: E731
     return f(b), [f(s) for s in scr], [f(s) for s in nut]

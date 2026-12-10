@@ -70,20 +70,38 @@ def _hits(tool, parts, own):
 
 
 def box_latch(state="FT-1", parts=None):
-    """The lid's quarter-turn latch: a screwdriver straight down onto its slot."""
+    """The lid's quarter-turn latches (two, moved to the door's front corners: EFS.LATCHES): a screwdriver straight
+    down onto each slot."""
     parts = parts or M.build(state)
     L = M.levels(state)
     xc, yc = P["deck_c"]
-    lx, ly = xc + EFS.S["latch"][1], yc - EFS.S["latch"][0]
     z0 = L["roof_out"] + 4.0 + 0.2                          # the bezel's top
-    tool = _tool((lx, ly, z0), (0, 0, 1), [(3.5, 150.0), (16.0, 100.0)])
-    hits = _hits(tool, parts, ("Quarter-turn latch", "Box door"))
     clear = [p for p in parts if not p.name.startswith(("Quarter-turn latch", "Box door"))]
-    near = sorted(((round(tool.distance(p.shape), 1), p.name) for p in clear
-                   if K.bb_overlap(tool.BoundingBox(), p.shape.BoundingBox(), pad=60.0)))[:4]
-    return dict(state=state, tool="flat screwdriver, Ø7 x 150 shank, Ø32 x 100 handle, straight up from the latch",
-                at=[round(lx, 1), round(ly, 1), round(z0, 1)], blocked_by=hits,
-                nearest=[dict(part=n, clearance_mm=d) for d, n in near])
+    rows = []
+    for a in EFS.LATCHES:
+        lx, ly = xc + a, yc - EFS.S["latch"][0]
+        tool = _tool((lx, ly, z0), (0, 0, 1), [(3.5, 150.0), (16.0, 100.0)])
+        hits = _hits(tool, parts, ("Quarter-turn latch", "Box door"))
+        near = sorted(((round(tool.distance(p.shape), 1), p.name) for p in clear
+                       if K.bb_overlap(tool.BoundingBox(), p.shape.BoundingBox(), pad=60.0)))[:4]
+        clear_h = {}
+        for lab, r in (("shank_r3.5", 3.5), ("handle_r16", 16.0)):           # how tall a tool fits over the slot
+            col = cq.Solid.makeCylinder(r, 400.0, V(lx, ly, z0), V(0, 0, 1))
+            zs = []
+            for p in clear:
+                if K.bb_overlap(col.BoundingBox(), p.shape.BoundingBox()):
+                    try:
+                        cv = col.intersect(p.shape)
+                        if cv.Volume() > K.VOL_TOL:
+                            zs.append((round(cv.BoundingBox().zmin - z0, 1), p.name))
+                    except Exception:  # noqa: BLE001
+                        pass
+            zs.sort()
+            clear_h[lab] = dict(mm=zs[0][0], part=zs[0][1]) if zs else None
+        rows.append(dict(at=[round(lx, 1), round(ly, 1), round(z0, 1)], blocked_by=hits,
+                         nearest=[dict(part=n, clearance_mm=d) for d, n in near], clear_height=clear_h))
+    return dict(state=state, tool="flat screwdriver, Ø7 x 150 shank, Ø32 x 100 handle, straight up from each latch",
+                latches=rows)
 
 
 def cube_screws(state="FT-1V", parts=None):
@@ -101,7 +119,9 @@ def cube_screws(state="FT-1V", parts=None):
         for (u, v) in EFC.PLATE["screws"]:
             tool = EFP.place(_tool((u, v, t + 0.2), (0, 0, 1), [(3.0, 100.0), (14.0, 100.0)]), ax, sg, c)
             h = _hits(tool, parts, own)
-            rows.append(dict(plate=f, u=u, v=v, blocked_by=[x["part"] for x in h]))
+            lk = _hits(EFP.place(_tool((u, v, t + 0.2), (0, 0, 1), [(3.0, 30.0)]), ax, sg, c), parts, own) if h else []
+            rows.append(dict(plate=f, u=u, v=v, blocked_by=[x["part"] for x in h],
+                             l_key_blocked_by=[x["part"] for x in lk]))
     return rows
 
 
@@ -137,7 +157,9 @@ def kf_clamps(state="FT-1V", parts=None):
                 x, y = u + U["bc"] / 2 * math.cos(math.radians(a)), v + U["bc"] / 2 * math.sin(math.radians(a))
                 tool = EFP.place(_tool((x, y, z0), (0, 0, 1), [(2.5, 100.0), (12.5, 100.0)]), ax, sg, c)
                 h = _hits(tool, parts, own)
-                rows.append(dict(plate=f, port=[u, v], screw_deg=a, blocked_by=[x_["part"] for x_ in h]))
+                lk = _hits(EFP.place(_tool((x, y, z0), (0, 0, 1), [(2.5, 30.0)]), ax, sg, c), parts, own) if h else []
+                rows.append(dict(plate=f, port=[u, v], screw_deg=a, blocked_by=[x_["part"] for x_ in h],
+                                 l_key_blocked_by=[x_["part"] for x_ in lk]))
     return rows
 
 
@@ -200,10 +222,12 @@ def access(states=(("FT-1", None), ("FT-0", None), ("S2", None))):
     parts = M.build("FT-1V")
     sc = cube_screws("FT-1V", parts)
     out["cube_screws"] = dict(n=len(sc), reachable=sum(not r["blocked_by"] for r in sc),
+                              reachable_l_key=sum(not r["l_key_blocked_by"] for r in sc),
                               blocked=[r for r in sc if r["blocked_by"]])
     out["door_knobs"] = door_knobs("FT-1V", parts)
     kc = kf_clamps("FT-1V", parts)
     out["kf_clamp_screws"] = dict(n=len(kc), reachable=sum(not r["blocked_by"] for r in kc),
+                                  reachable_l_key=sum(not r["l_key_blocked_by"] for r in kc),
                                   blocked=[r for r in kc if r["blocked_by"]])
     return out
 
@@ -219,15 +243,23 @@ def _md(res):
     a = res.get("access", {})
     for k, v in a.items():
         if k.startswith("box_latch"):
-            b = ", ".join(f"{h['part']} ({h['volume_mm3']} mm³)" for h in v["blocked_by"]) or "nothing"
-            n = "; ".join(f"{x['part']} {x['clearance_mm']} mm" for x in v["nearest"])
-            L.append(f"- **Box latch, {v['state']}:** a screwdriver straight down onto it runs into {b}. Nearest: {n}.")
+            for r in v["latches"]:
+                b = ", ".join(f"{h['part']} ({h['volume_mm3']} mm³)" for h in r["blocked_by"]) or "nothing"
+                n = "; ".join(f"{x['part']} {x['clearance_mm']} mm" for x in r["nearest"])
+                ch = r.get("clear_height") or {}
+                hh = "; ".join(f"{k.split('_')[0]} (r {k.split('_r')[1]}) up to {x['mm']} mm, then {x['part']}"
+                               for k, x in ch.items() if x)
+                L.append(f"- **Box latch at x {r['at'][0]}, {v['state']}:** a 250 mm screwdriver straight down onto it "
+                         f"runs into {b}. Clear over the slot: {hh}. Nearest: {n}.")
     if "cube_screws" in a:
         cs = a["cube_screws"]
-        L.append(f"- **Cube plate screws:** {cs['reachable']} of {cs['n']} reachable with a straight driver.")
+        L.append(f"- **Cube plate screws:** {cs['reachable']} of {cs['n']} reachable with a 200 mm straight driver, "
+                 f"{cs['reachable_l_key']} with an L-key (its short arm, 30 mm along the axis, clear).")
         by = {}
         for r in cs["blocked"]:
-            by.setdefault(r["plate"], []).append(f"({r['u']:g}, {r['v']:g}): {', '.join(sorted(set(r['blocked_by'])))}")
+            lk = " (L-key: " + (", ".join(sorted(set(r["l_key_blocked_by"]))) or "clear") + ")"
+            by.setdefault(r["plate"], []).append(f"({r['u']:g}, {r['v']:g}): {', '.join(sorted(set(r['blocked_by'])))}"
+                                                 + lk)
         for f, rr in by.items():
             L.append(f"  - {f} plate, {len(rr)} blocked: " + "; ".join(rr))
     if "door_knobs" in a:
@@ -236,7 +268,8 @@ def _md(res):
             L.append(f"- **Door knob at ({r['knob'][0]:g}, {r['knob'][1]:g}):** a hand round it: {b}.")
     if "kf_clamp_screws" in a:
         kc = a["kf_clamp_screws"]
-        L.append(f"- **KF-25 U-clamp screws:** {kc['reachable']} of {kc['n']} reachable with a straight driver.")
+        L.append(f"- **KF-25 U-clamp screws:** {kc['reachable']} of {kc['n']} reachable with a 200 mm straight driver, "
+                 f"{kc['reachable_l_key']} with an L-key.")
         for r in kc["blocked"]:
             L.append(f"  - {r['plate']} port ({r['port'][0]:g}, {r['port'][1]:g}), screw at {r['screw_deg']} deg: "
                      + ", ".join(sorted(set(r["blocked_by"]))))
@@ -263,6 +296,9 @@ def main(which=("access", "swing")):
     t0 = time.time()
     path = OUT / "ef-checks.json"
     res = json.loads(path.read_text()) if path.exists() else {}
+    if "latch" in which:                                    # the box latches only, into an existing run's results
+        for st in ("FT-1", "FT-0", "S2"):
+            res.setdefault("access", {})[f"box_latch_{st}"] = box_latch(st)
     if "access" in which:
         res["access"] = access()
         path.write_text(json.dumps(res, indent=1))
@@ -275,4 +311,4 @@ def main(which=("access", "swing")):
 
 
 if __name__ == "__main__":
-    main(tuple(sys.argv[1:]) or ("access", "swing"))
+    main(tuple(sys.argv[1:]) or ("access", "swing"))       # or: latch (the box latches only)

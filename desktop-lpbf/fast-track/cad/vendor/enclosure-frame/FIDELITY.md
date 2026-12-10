@@ -92,13 +92,25 @@ sizes) had wrong, and what it broke:
 |---|---|---|---|
 | 80/20 30-3030 profile (rails, cross members, support posts, cross-beams, braces) | **B** | [80/20's drawing](https://8020.net/30-3030.html) | section 314.5 mm², 80/20 states 314.4 |
 | 80/20 45-4545 profile (the four gantry posts) | **B** | [80/20's drawing](https://8020.net/45-4545.html) | section 769.9 mm², 80/20 states 758.7 (+1.5 %) |
-| 30-4302 inside corner bracket (×32), 30-4336 gusseted bracket (×2) | **B** | 80/20's part pages | |
-| M6 × 12 button head screws, 13117 drop-in T-nuts (×72 each) | **B** | 80/20's part pages | |
+| 30-4302 inside corner bracket (×26) | **B** | 80/20's part pages | |
+| M6 button head screws: × 12 (×42), × 16 into the 45 posts (×10) | **B** | 80/20's part pages | |
+| 13117 drop-in T-nuts (×42), 13129 for the 45 posts (×10) | **B** | [80/20's part pages](https://8020.net/13129.html) | |
 | Braces: 30-3030 with mitred ends (45° on the knee braces, flush to the posts on the side diagonals) | **B** | as the profile | |
 
 The profiles' cavities are not dimensioned on 80/20's drawings; we sized them to the stated section areas. The
-braces' end fastenings (12 ends; `fab/parts.py` counts 80/20 14014 pivots) are not drawn. The back posts' inner
-brackets would sit under the box, so each back post has one 30-4336, on its outer side.
+braces' end fastenings (12 ends; `fab/parts.py` counts 80/20 14014 pivots) are not drawn. The posts stand at the
+rails' ends: the support posts' outer faces are flush with them, and the back posts stand 7.5 mm in. A bracket
+outside them would hang past the rail's end (the first layout had 12 30-4302s and both 30-4336s doing that; the
+render showed it, the clash check could not). So the brackets go on the inner faces only: three per support post
+(on the base rail, on the base cross member's top, under the support rail), one inside each back post, between
+it and the box. The FT-1 fan's envelope moved up 20 mm to make room for the left one. A leg on a 45 post takes
+80/20's 45-series T-nut (13129) and an M6 × 16, so the screw reaches through the 6 mm lips into the nut.
+
+The posts were also too short for the cross-beams' top brackets. They ended 10 mm above FT-1V's cross-beam (the
+highest one), so in FT-1V the top brackets' 30 mm legs stood 20 mm proud of the posts with their screws in the
+air, and in FT-1 by 5 mm. The bigger 45-series nut gave this away: it reached the emission lamp on the back
+right post's top. The posts are now 20 mm taller (`z_up_top` in `ft_model.py` and `fab/parts.py`: FT-1V's beam
+top + 30), so the back posts are 561 mm and the front ones 760 mm, and the side diagonals 576 mm at 60.4°.
 
 ## The interlocks: `ef_safety.py`
 

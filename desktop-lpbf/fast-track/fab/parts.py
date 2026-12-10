@@ -58,7 +58,7 @@ def frame():
     y_f = ry[0] - h - P["front_post_gap"] - hp
     xe = LAX - P["head_obj_x"]
     z_beam = hb + 90.0
-    z_up_top = P["lens_ffl"] + P["dz_cube"] + 90.0 + h + 10.0
+    z_up_top = P["lens_ffl"] + P["dz_cube"] + 90.0 + h + 30.0     # as ft_model (#350: 30 above FT-1V's beam)
     return dict(h=h, ry=ry, ux=ux, hb=hb, hp=hp, y_f=y_f, xe=xe, fl_x0=xe - 12.0, fl_x1=xe, z_beam=z_beam,
                 z_up_top=z_up_top, zb=P["bench_z"], z_rail_top=L_BOX["under"], xf0=xe + P["head"][0],
                 y_in=LAY - P["head_disp"], z_in=hb + P["head_in_z"], zt=z_beam + h)
@@ -2987,18 +2987,19 @@ def bought_frame():
          "the front beam", "ft_model"),
         ("pivot (hinge) brackets, 30 series (80/20 14014), for the diagonals and knee braces", 12, "",
          "one per brace end (12 ends; not drawn)", "estimate; 80/20 14014"),
-        ("inside corner brackets, 30 series (80/20 30-4302), with an M6 x 12 BHCS and a 13117 T-nut per leg", 32, "",
-         "support posts, top and bottom (16); base cross members (8); cross-beams to the posts, top and bottom (8)",
-         "ft_model (ef_parts.frame_brackets)"),
-        ("gusseted corner brackets, 30 series (80/20 30-4336), 2 screws and T-nuts per leg", 2, "",
-         "back posts on the support rail, outer side (the inner side is under the box)",
+        ("inside corner brackets, 30 series (80/20 30-4302), with an M6 x 12 BHCS and a 13117 T-nut per leg (an "
+         "M6 x 16 and a 13129 on a 45 post)", 26, "",
+         "support posts, inner faces only: on the base rail, on the cross member's top, under the support rail (12); "
+         "base cross members' ends (4); back posts, inside (2); cross-beams to the posts, top and bottom (8)",
          "ft_model (ef_parts.frame_brackets)"),
         ("front-post L feet, ours: 3/8 in. 6061, an M12 x 30 flat head (DIN 7991), 2 x M6 x 12 BHCS, 2 x #10 wood "
          "screws each", 2, "", "under the front posts, up the front base rail", "ft_model (ef_parts.front_feet)"),
         ("box mounting: M6 x 12 BHCS, Ø18 sealing washer, 13117 T-nut", 4, "",
          "through the box's back (Ø11.1 holes) into the support rails", "ft_model (ef_parts.box_mounting)"),
-        ("drop-in T-nuts M6, 30 series (80/20 13117), frame", 80, "",
-         "brackets (72), feet (4), box mounting (4); as also counted in the rows above", "ft_model"),
+        ("drop-in T-nuts M6, 30 series (80/20 13117), frame", 50, "",
+         "brackets (42), feet (4), box mounting (4); as also counted in the rows above", "ft_model"),
+        ("drop-in T-nuts M6, 45 series (80/20 13129), frame", 10, "",
+         "the brackets' legs on the 45 posts: cross-beams (8), back posts (2); with M6 x 16 BHCS", "ft_model"),
         ("drop-in T-nuts M6, 30 series, for MK-09c/d, MK-15a, MK-22b", 16, "", "the made parts on the frame",
          "a guess, not counted (the old row's 40 covered these and the frame together)"),
         ("drop-in T-nuts M5, 30 series", 16, "", "spares", "estimate"),

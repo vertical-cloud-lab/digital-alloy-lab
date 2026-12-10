@@ -4,7 +4,7 @@ aa46fe0b, the envelopes); right, as drawn now (the derived models here). Same ca
     git show aa46fe0b:desktop-lpbf/fast-track/cad/ft_model.py > /tmp/ef-old/ft_model_old.py
     xvfb-run -a -s "-screen 0 1920x1080x24" /tmp/venv/bin/python ef_render.py /tmp/ef-old/ft_model_old.py
 
-Writes img/before-after-*.png next to this file.
+Writes img/before-after-*.png next to this file; names after the old model's path render just those pairs.
 """
 from __future__ import annotations
 
@@ -31,6 +31,7 @@ V = cq.Vector
 def _old(path):
     spec = importlib.util.spec_from_file_location("ft_model_old", path)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules["ft_model_old"] = mod                      # dataclasses look their module up here
     spec.loader.exec_module(mod)
     return mod
 
@@ -48,7 +49,12 @@ def _pane(parts, view, title, sub, size=(900, 760), opaque=False):
     return R.caption(R.shot(pl), title, sub)
 
 
+ONLY = set(sys.argv[2:])          # e.g. ef_render.py OLD frame: just those pairs
+
+
 def _pair(name, before, after, view, t_before, t_after, s_before="", s_after="", opaque=False):
+    if ONLY and name not in ONLY:
+        return
     a = _pane(before, view, t_before, s_before, opaque=opaque)
     b = _pane(after, view, t_after, s_after, opaque=opaque)
     h = max(a.shape[0], b.shape[0])
@@ -94,12 +100,21 @@ def main(old_path):
           "After: from Ideal Vacuum's STEP files (ef_cube.py, ef_parts.py)",
           "a box with square openings, flat plates, a rod for the hinge, KF stubs",
           "P107540 frame, P108171 plates, door on 2 x P106868 (left edge), 4 x P107936, KF-25 U-clamps", opaque=True)
+    # the cube's door hardware, close up: hinges on the left edge, the knobs, the KF clamps on the left plate
+    dh = ("Door hinges", "Door hinge screws", "Door quick", "Cube front plate", "Cube left plate", "KF-25",
+          "Ideal Vacuum 12", "Door interlock")
+    v_dh = dict(pos=(xc - 520, yc - 640, Lc["cube_c"] + 260), focal=(xc - 150, yc - 150, Lc["cube_c"] - 10),
+                view_angle=30)
+    _pair("cube-door", _pick(oc, dh + ("Door hinges",)), _pick(nc, dh), v_dh, "Before: the cube's door (PR #294)",
+          "After: 2 x P106868 on the left edge, 4 x P107936, KF-25 U-clamps",
+          "one rod for the hinge kit, along the bottom edge", "the door swings 120 deg clear; the knobs use the plate's "
+          "own holes and taps", opaque=True)
     # the frame and gantry, FT-1
     v_fr = dict(pos=(xc - 1500, yc - 1700, 900), focal=(xc, yc, 60), view_angle=30)
     _pair("frame", _pick(ob, FRAME), _pick(nb, FRAME), v_fr, "Before: T-slot frame and gantry (PR #294)",
           "After: 80/20 30-3030 / 45-4545 sections, brackets, feet",
           "profiles as a square with four slots; braces Ø30 tubes; feet blocks",
-          "mitred 30-3030 braces; 30-4302 / 30-4336 brackets, M6 BHCS, 13117 T-nuts; our 10 mm L feet")
+          "mitred 30-3030 braces; 30-4302 brackets on the inner faces, M6 BHCS, T-nuts; our 3/8 in. L feet")
     # the T-slot sections, end on
     t_old = [M.Part("30 mm (old)", O.tslot((0, 0, 0), "x", 60), "#c3c9cf"),
              M.Part("45 mm (old)", O.tslot45((0, 80, 0), "x", 60), "#c3c9cf")]

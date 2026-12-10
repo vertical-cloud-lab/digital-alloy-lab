@@ -183,7 +183,9 @@ to 136 mm so the nozzle's and collector's screws have land. It found three probl
 - **Monitoring (MON1-MON9)** is drawn: a Raspberry Pi HQ layer camera through its own window port (17.8 µm per pixel
   across the plate in the box), two raking LED lights through wall ports, a coaxial photodiode behind the head's input
   mirror, an acoustic-emission sensor on the rod-end block, thermocouples, and a digitizer on the laser's sync.
-- **The cube's face opening is still unverified** (Ideal Vacuum's site blocked us), but round 3 pinned down what it
+- **The cube's face opening is 256.54 mm square with R11.43 corners** (#350, from Ideal Vacuum's STEP of frame
+  P107540; see [the enclosure and frame section](#the-enclosure-frame-and-gantry-from-their-makers-files-350-2026-12-10)).
+  Before that it was unverified (Ideal Vacuum's site blocked us), but round 3 pinned down what it
   must be. The cassette is 245 x 245 mm and 107.7 mm tall, and in the billet frame (one through-pocket per face, as
   drawn) its deck lies in the bottom face's pocket, which is as big as the face opening: so the opening must be
   **square, at least 245 mm plus clearance
@@ -209,7 +211,7 @@ files, in our code (`ft_vendor.py`; no vendor geometry is copied or committed; U
 | Deck cassette | 250 x 250 mm | **245 x 245 mm**: the X-LSM100B spans x -148.8 to 90.4 on a deck from -150.5 to 94.5 (1.7 and 4.1 mm spare); the cube's face opening must be >= 247 mm (round 3: 245 mm plus clearance with sharp corners, 245 + 0.586 r with corner radius r, because the deck lies in the bottom face's pocket) | this model |
 | Piston stage | X-VSR20A, 120 x 80 mm footprint (estimate) | X-VSR20A-E01 **88 x 101 x 73 mm** retracted, 64 x 64 platform, M6 grid; drive housing turned to +y | Zaber STEP |
 | PCard piston stage | not modelled | **Thorlabs MTS50/M-Z8 on end** beside the rod, an L-arm to the same rod-end block, a tower plate on the bracket plate: `build(..., piston="thorlabs")` | Thorlabs STEP |
-| Box | "SCE-16128CHNFSS class" (not a real part) | **Saginaw SCE-16EL1208SSLP**: 16 x 12 x 8 in., 0.075 in. 304, door 15.50 x 11.63 in., usable depth 8.30 in., quarter-turn latch, concealed hinges, poured gasket, four panel studs that now hold the deck (MK-23) | Saginaw drawing |
+| Box | "SCE-16128CHNFSS class" (not a real part) | **Saginaw SCE-16EL1208SSLP**: 16 x 12 x 8 in., 0.075 in. 304, door 15.50 x 11.63 in., usable depth 8.30 in., quarter-turn latch, concealed hinges, poured gasket, four panel studs that now hold the deck (MK-23) | Saginaw drawing (#350: Saginaw's STEP, `vendor/enclosure-frame/`) |
 | Scan head | 160 x 140 x 115 mm on a plate (estimate) | hurrySCAN 20/30 housing **206.9 x 140 x 180 mm, 5.8 kg**, hung by its beam-entrance face from a flange plate (MK-09) on the gantry's two cross-beams; the unit's input turret and 45 deg mirror block drawn by eye from the listing photos | SCANLAB brochure drawing (the 25 sharing it is an assumption); seller's photos |
 | f-theta lens | Ø110 x 66 mm, working distance 300 mm (estimates) | LINOS 4401-288-000-20: **Ø118 body, Ø119.8 ring, 69.2 mm long, WD 296.2 mm, FFL 344.8 mm**; with the window and cover slide in the beam the focus moves 3.3 mm, so the lens bottom is 299.5 mm and its flange 348.1 mm above the bed; the head's top 528.1 mm above the bed | LINOS datasheet; process worker |
 | Lens axis | over the plate centre | **at (0, -30)**: on axis the plate's specular reflection would put ~342 W back into the fibre core, 30 mm off none. The window stack is centred at y -11 (box) and -21 (cube), the beam tube at y -17 / -24, the cover-slide holder opened from Ø40 to Ø44 | process worker (`../process/`) |
@@ -237,7 +239,7 @@ are fuller than the vendors' hollow bodies; the extents are what decides fit.
 | Zaber X-LSQ150B-E01 (rejected) | STEP | 43.1 x 65.0 x 360.9 | 43.1 x 65.0 x 360.85 | envelope only |
 | SCANLAB hurrySCAN 20/30 housing | drawing | 140 x 180 x 206.9 | 140 x 180 x 206.9 | no STEP |
 | LINOS 4401-288-000-20 | drawing | 69.1 x 119.8 x 119.8 | 69.2 x 119.8 x 119.8 | no STEP |
-| Saginaw SCE-16EL1208SSLP | drawing | 203.2 x 304.8 x 406.4 | 203.2 x 304.8 x 406.4 | no STEP |
+| Saginaw SCE-16EL1208SSLP | drawing (#350: STEP, `vendor/enclosure-frame/ef_verify.py`) | 203.2 x 304.8 x 406.4 | 203.2 x 304.8 x 406.4 | #350: ours − theirs 0.65 %, theirs − ours 0.41 % |
 
 Not available this round: Ideal Vacuum's cube (its sites returned a Cloudflare block), McMaster parts (login wall),
 the Lesker BX1212S (VacuCAD login). Those stay estimates, marked in `ft_model.P`.
@@ -391,7 +393,9 @@ The video worker collision-checked assembly paths on round 1's model and found t
 Round 3, [`ft_cassette.py`](ft_cassette.py) → [`out/cassette.md`](out/cassette.md). FT-1V moves the cassette (the
 deck plate and everything bolted on it) into the Ideal Vacuum cube at step 9 above, with the heater plate and rod
 already out, the recoater's M8, the well-block leads and both gas lines unplugged, and the deck screws not in. The
-cube's face opening is not published; the model draws an estimate (266 mm square, sharp corners).
+cube's face opening was not published, and the model drew an estimate (266 mm square, sharp corners). #350 read it off
+Ideal Vacuum's STEP of the frame: **256.54 mm square with R11.43 corners**, which the model now draws. The cassette
+passes it (`out/cassette.md`: the real opening, door_3d).
 
 **What has to go in.** 245.0 x 245.0 mm (the deck; nothing overhangs it once the gas lines are off) and **107.7 mm
 tall** from the deck's underside. The tallest part is the vibration motor on the hopper's arm, at any hopper position;
@@ -478,8 +482,10 @@ the shield too 192.6 mm, down to the bare deck's 180.3 mm.
 
 ## FT-1V's chamber: the Ideal Vacuum cube or a Lesker box
 
-Ideal Vacuum's sites blocked every fetch on 2026-11-27 and again in round 3, so the cube's face opening is still an
-estimate: the model draws 266 mm; round 3's live-reads worker estimates 250-260 mm, most likely about 255 mm (243 mm
+**#350 settled the face opening: 256.54 mm square with R11.43 corners**, from Ideal Vacuum's STEP of the frame
+(P107540, [`vendor/enclosure-frame/`](vendor/enclosure-frame/FIDELITY.md)); the 245 mm deck clears it by 5.8 mm a
+side. Before that, Ideal Vacuum's sites blocked every fetch on 2026-11-27 and again in round 3, so the opening was an
+estimate: the model drew 266 mm; round 3's live-reads worker estimates 250-260 mm, most likely about 255 mm (243 mm
 on another reading). Round 3 worked out what the cassette needs ([previous section](#will-the-cassette-fit-through-the-cubes-face)): a
 square opening of at least **245 mm plus clearance** (247 mm with 1 mm a side) if its corners are sharp, more if they
 are radiused, because the deck lies in the bottom face's pocket, which is as big as the face opening. Round 2's
@@ -557,7 +563,7 @@ back right knee brace. The FEA has not been re-run with 255; the change should b
 | parts in the scanned-beam envelope | 0 | 0 | 0 |
 | box lid's free swing (FT-1), camera on / unclipped | 24 / 26 deg | 24 / 26 deg | 24 / 26 deg |
 | beam-tube half-shells slid off (FT-1, FT-1V) | no contact over 60 mm | the same | the same |
-| cube's door (FT-1V, drops forward on a hinge along its bottom edge) | free to 90 deg | **8 deg**, then the lower front diagonal | **2 deg**, then the upper front diagonal |
+| cube's door (FT-1V; #350: on two P106868 hinges on its left edge, about a vertical axis; g4b and g4 were checked with the old hinge along its bottom edge) | free to 120 deg (90 on the old hinge) | **8 deg** (old hinge), then the lower front diagonal | **2 deg** (old hinge), then the upper front diagonal |
 | box lid's front gap (FT-0), clear at the plate's x: horizontal / 30 deg down / 45 deg down | 120 / 109 / 91 mm | the same as g3 | **70 / 50 / 59 mm** |
 | the same gap, share of lines that get in clear (0 / 30 / 45 deg) | 0.52 / 0.54 / 0.53 | the same as g3 | 0.40 / 0.40 / 0.41 |
 
@@ -589,7 +595,8 @@ with the diagonals and without them, and gives the clear height across each line
   (the beams are clamped 21 mm higher in FT-1V). That leaves 43 mm: room for a horizontal tie but not a diagonal.
   Two options, neither checked: a back diagonal from the left post just over the cube (z ≈ 290 mm) up to the back
   cross-beam's underside, or the cube bolted to the back posts so it acts as the shear panel.
-- **The cube's door is its front plate, hinged along its bottom edge** (y -128.7, z -27.8 mm as drawn). It drops
+- **The cube's door was its front plate, hinged along its bottom edge** (y -128.7, z -27.8 mm as drawn; #350 moved
+  the hinges to its left edge, and g4 and g4b were not re-checked with them). It drops
   forward through the front portal, and the lower front diagonal's tube is only 13 mm in front of it. The diagonal
   stops the door at 8 degrees, so in FT-1V it has to come off for every plate change (quick-release pins, or two
   bolts into T-nuts at each end). It is also in the way when the box slides forward off its rails and the cube slides

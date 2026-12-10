@@ -156,7 +156,8 @@ P = dict(
     cam_xy_cube=(-100.0, -50.0),  # on the cube's top plate: further out, so its sight lines pass outside the drop tube
     cam_f=(16.0, 25.0),           # C-mount lens focal length in the box, in the cube
     light_el=(15.0, 30.0),        # raking lights: from -x at 15 deg, from -y at 30 deg (over the nozzle)
-    door_open_deg=24.0,           # box door opened this far for build(lid_open=True): free angle with the camera on it
+    door_open_deg=21.0,           # box door opened this far for build(lid_open=True): free angle with the camera on it
+                                  # (#350: 21 on the hinges' real L-pins, ef_checks.py; 24 about the estimated axis)
 )
 P["bed_floor"] = P["deck_t"] + P["so_l"] + P["well"][2]        # 62.7: powder plane above the enclosure floor
 P["box_in"] = (P["box_out"][0] - 2 * P["box_t"], P["box_out"][1] - 2 * P["box_t"], VEN.SAG["usable"])
@@ -889,7 +890,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     hb = L["head_bot"]
     z_beam = hb + 90.0                                # cross-beams' centre: the head flange plate bolts to their faces
     z_beam_max = P["lens_ffl"] + P["dz_cube"] + 90.0
-    z_up_top = z_beam_max + h + 10.0
+    z_up_top = z_beam_max + h + 30.0                 # #350: the cross-beams' top 30-4302s need 30 of post above
+                                                      # FT-1V's beam (10 before: their legs stood 20 proud)
     four = P["gantry"].startswith("four_post")
     g4s = ("four_post_braced_front_g4", "four_post_braced_front_g4b")   # g3 + portal diagonals (round 3 joint FEA)
     front_braced = P["gantry"] in ("four_post_braced_front", "four_post_braced_front_g2", "four_post_braced_front_g3",
@@ -1560,8 +1562,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             C["white"], "G5", "gas")
     if state == "FT-1":
         fx_ = x0 - t
-        add("120 mm fan blowing on the enclosure", box(fx_ - 30, fx_ - 5, yc + 30, yc + 150, -50, 70), C["black"], "E4",
-            "enclosure")
+        add("120 mm fan blowing on the enclosure", box(fx_ - 30, fx_ - 5, yc + 30, yc + 150, -30, 90), C["black"], "E4",
+            "enclosure")                                  # #350: 20 mm up, over the back post's inside bracket
     if cube:
         fy_ = yc + P["cube_frame"] / 2 + P["cube_plate_t"]                # the back plate's grips' face (#350)
         cz_ = L["cube_c"]

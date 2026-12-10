@@ -1,7 +1,7 @@
 {
  "note": "cube frame: x, y from the cube's axis (= the deck's centre), z above the floor (the bottom plate's boss); hopper at the right park unless stated",
- "cube_inside_mm": 289.59999999999997,
- "cube_open_est_mm": 266.0,
+ "cube_inside_mm": 289.55999999999995,
+ "cube_open_est_mm": 256.54,
  "frame_mm": 304.8,
  "envelope": {
   "right park (hx 37.5, where it waits while lasing)": {
@@ -18,7 +18,7 @@
    "height_mm": 107.7,
    "tallest_part": "Vibration motor",
    "tops_mm": {
-    "Deck plate (MK-01)": 10.0,
+    "Deck plate for the cube, 245 x 245 (MK-01)": 10.0,
     "Macor standoffs under the well block (4)": 22.7,
     "Well block, \u00d840.00 bore (MK-03)": 62.7,
     "Well-block heaters, 4 x \u00d86 x 20, 50 W": 45.7,
@@ -30,8 +30,8 @@
     "X-LSM carriage": 31.0,
     "Carriage bracket and arm (MK-08)": 97.7,
     "Stage shield (MK-12)": 40.0,
-    "Hopper, ~30 cm3 (MK-08)": 97.7,
-    "Silicone-cord blade, 3 mm": 65.7,
+    "Hopper, 20 x 46, ~30 cm3 (MK-08)": 97.7,
+    "Silicone-cord blade, 3 mm, 46 long": 65.7,
     "Cord clamp (MK-08)": 74.7,
     "Vibration motor": 107.7
    }
@@ -50,7 +50,7 @@
    "height_mm": 107.7,
    "tallest_part": "Vibration motor",
    "tops_mm": {
-    "Deck plate (MK-01)": 10.0,
+    "Deck plate for the cube, 245 x 245 (MK-01)": 10.0,
     "Macor standoffs under the well block (4)": 22.7,
     "Well block, \u00d840.00 bore (MK-03)": 62.7,
     "Well-block heaters, 4 x \u00d86 x 20, 50 W": 45.7,
@@ -62,8 +62,8 @@
     "X-LSM carriage": 31.0,
     "Carriage bracket and arm (MK-08)": 97.7,
     "Stage shield (MK-12)": 40.0,
-    "Hopper, ~30 cm3 (MK-08)": 97.7,
-    "Silicone-cord blade, 3 mm": 65.7,
+    "Hopper, 20 x 46, ~30 cm3 (MK-08)": 97.7,
+    "Silicone-cord blade, 3 mm, 46 long": 65.7,
     "Cord clamp (MK-08)": 74.7,
     "Vibration motor": 107.7
    }
@@ -82,7 +82,7 @@
    "height_mm": 107.7,
    "tallest_part": "Vibration motor",
    "tops_mm": {
-    "Deck plate (MK-01)": 10.0,
+    "Deck plate for the cube, 245 x 245 (MK-01)": 10.0,
     "Macor standoffs under the well block (4)": 22.7,
     "Well block, \u00d840.00 bore (MK-03)": 62.7,
     "Well-block heaters, 4 x \u00d86 x 20, 50 W": 45.7,
@@ -94,8 +94,8 @@
     "X-LSM carriage": 31.0,
     "Carriage bracket and arm (MK-08)": 97.7,
     "Stage shield (MK-12)": 40.0,
-    "Hopper, ~30 cm3 (MK-08)": 97.7,
-    "Silicone-cord blade, 3 mm": 65.7,
+    "Hopper, 20 x 46, ~30 cm3 (MK-08)": 97.7,
+    "Silicone-cord blade, 3 mm, 46 long": 65.7,
     "Cord clamp (MK-08)": 74.7,
     "Vibration motor": 107.7
    }
@@ -364,7 +364,11 @@
    "with_1mm_a_side_mm": 269.3,
    "slid_on_the_sill_mm": "over 289"
   },
-  "model_266_sharp_passes": true
+  "real_opening_passes": true,
+  "real_opening_mm": {
+   "side": 256.54,
+   "corner_r": 11.43
+  }
  },
  "rolled_wall_3d": {
   "roll_deg": 39.3,
@@ -372,7 +376,7 @@
   "hole 207.8 mm": "passes",
   "hole 206.8 mm": "blocked at step 4"
  },
- "runtime_s": 337,
+ "runtime_s": 310,
  "estimates": {
   "openings_mm": [
    243.0,

@@ -8,7 +8,7 @@ each part by its source and says what the vendors' files showed that the old env
 |---|---|
 | [`ef_cube.py`](ef_cube.py) | Ideal Vacuum's 12 in. Cube: frame P107540, plate P108171, hinge P106868 (shut), quick knob P107936, O-ring, 1/4-20 SHCS, KF-25 U-clamp P108102 and port |
 | [`ef_saginaw.py`](ef_saginaw.py) | Saginaw SCE-16EL1208SSLP: body and collar, door pan, poured gasket, SCE-DLSBB latch, SCE-3918SS hinges and L-pins, collar studs, ground studs, label |
-| [`ef_tslot.py`](ef_tslot.py) | 80/20 30-3030 and 45-4545 sections, mitred cuts, 30-4302 / 30-4336 brackets, M6 button heads, 13117 T-nuts |
+| [`ef_tslot.py`](ef_tslot.py) | 80/20 30-3030 and 45-4545 sections, mitred cuts, 30-4302 brackets, M6 button heads, 13117 / 13129 T-nuts |
 | [`ef_safety.py`](ef_safety.py) | Omron D4NS-2CF safety switch, D4DS-K1 key, our key bracket |
 | [`ef_parts.py`](ef_parts.py) | places all of the above for `ft_model.build()`: the cube with its door hardware and KF ports, the interlocks, the frame's brackets and feet |
 | [`fetch_vendor.py`](fetch_vendor.py) | downloads the vendor files (URL and sha256 for each) into `/tmp/ef-vcad`. None of them may be redistributed, so none is committed |
