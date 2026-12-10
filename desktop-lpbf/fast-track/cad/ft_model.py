@@ -1149,13 +1149,13 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                   polyline_pipe([(0, 22, zl), (0, 75, zl), (xw + 30, 75, zl), (xw + 50, 75, L["under"] - 20),
                                  (xw + 50, 75, zb + 75), (xr_, 75, zb + 75), (xr_, -200, zb + 75)], 3.5, smooth=True)])
         add("Dump water lines", w, C["water"], "L9", "cassette")
-        fm = LO.place(LO.flowmeter(), (xr_, -85, zb + 75), (0, -1, 0), (1, 0, 0))   # 121 long with its barbs
+        fm = LO.place(LO.flowmeter(), (xr_, -110, zb + 75), (0, -1, 0), (1, 0, 0))  # 121 long with its barbs
         add("Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 barbs, in the dump's return line", fm,
             C["blue"], "L9", "cassette")
         tees = comp([LO.place(LO.tc_tee(), (xs_, -40, zb + 40), (0, -1, 0), (1, 0, 0)),         # in (supply)
-                     LO.place(LO.tc_tee(), (xr_, 35, zb + 75), (0, -1, 0), (1, 0, 0))])         # out (return)
-        add("Thermocouple tees, Omega TC-T-1/8NPT-U-72 probes in them (tee bodies est.), in and out", tees, C["ss"],
-            "L9", "cassette")
+                     LO.place(LO.tc_tee(), (xr_, 15, zb + 75), (0, -1, 0), (1, 0, 0))])         # out (return)
+        add("Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega TC-T-NPT-U-72 probe in each, in and out",
+            tees, C["ss"], "L9", "cassette")
 
     # ---------------- enclosure: the box (S2, FT-0, FT-1): Saginaw SCE-16EL1208SSLP lid-up ----------------
     bx, by, bz = P["box_in"]

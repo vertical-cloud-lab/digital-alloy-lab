@@ -91,12 +91,20 @@ SOURCES = {
         "Industrial_Barbed_Fittings.pdf",
         "https://wilson-company.com/images/document/FSC/Industrial%20Barbed%20Fittings.pdf",
         "259d1670615e5c7dc67e6a5535018827d97c5bb9e31c40f27fe8bd8ae572b290",
-        "Parker 3501E barbed fittings: 126HBL-6-6 (p. I11) hex 13/16, L 1.69, M .97, OD .415; 237-4-2 (p. I8) N .49, flow .120"),
+        "Parker 3501E barbed fittings: 126HBL-6-6 (p. I11) hex 13/16, L 1.69, M .97, OD .415; 125HBL-6-4 (p. I10) hex 9/16, "
+        "L 1.72, M .97, OD .415; 237-4-2 (p. I8) N .49, flow .120"),
+    "parker_pipe": (
+        "3501E-J.pdf",
+        "https://www.wilson-company.com/images/document/FSC/3501E-J.pdf",
+        "47ab3a32ebaa65599901a1a62d2ff689dca9b9a4eea84444d2dffddc1a24ecdd",
+        "Parker 3501E pipe fittings: 2203P-4 tee (p. J7) L 1.52, M .76, flow .441; 2203P-2 L 1.06, M .53, flow .339; "
+        "209P-4-2 and 209P-6-2 bushings (p. J5) L .75"),
     "omega_tc_npt": (
         "2339518.pdf",
         "https://www.farnell.com/datasheets/2339518.pdf",
         "a1a56d1da087ea46c03069eadae602aba5160471f27d596976ecb7414d5e9a8a",
-        "Omega TC-(*)-NPT sheet A-157: 1/8 NPT probe, Ø3.2 x 13 tip, 11 hex, 14 thread and hex, Ø9.6, 60 to the spring's end"),
+        "Omega TC-(*)-NPT sheet A-157: 1/4 NPT probe, Ø6.4 x 13 tip, 14 hex, 19 thread and hex, Ø9.6, 64 to the spring's end; "
+        "1/8 NPT probe, Ø3.2 x 13 tip, 11 hex, 14 thread and hex, 60"),
 }
 
 # the sellers' photos the grade-C parts were scaled from (FIDELITY.md names the known dimension for each)

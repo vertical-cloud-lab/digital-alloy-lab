@@ -575,11 +575,10 @@ def dump_stand():
 
 
 # --------------------------------------------------------------------------------------------------
-# 7. the calorimetric power check (L9): flowmeter and two thermocouple tees in the dump's lines (grade C / D)
+# 7. the calorimetric power check (L9): flowmeter and two thermocouple tees in the dump's lines (grade B)
 # --------------------------------------------------------------------------------------------------
-# A 400 W beam warms 1.43 L/min of water by 4.0 K (400 / (4186 x 0.0239 kg/s)). A paddle-wheel or rotameter flowmeter
-# for 0.5-5 L/min with 1/4 in. ports (Gems FT-110 class, body about 75 x 52 x 40, est.) in the return line, and a
-# 1/4 in. tee carrying a type-T probe in each line (est.), outside the box: P = m_dot c_p (T_out - T_in).
+# A 400 W beam warms 1.43 L/min of water by 4.0 K (400 / (4186 x 0.0239 kg/s)). A turbine flowmeter in the return line
+# and a tee carrying a type-T probe in each line, outside the box: P = m_dot c_p (T_out - T_in).
 # The calorimetric check's flowmeter (L9, grade B): Gems Sensors FT-110 TurboFlow 173931, 0.5-5 L/min, 6900 pulses per
 # litre (58-575 Hz), +-3 % of reading, 5-24 VDC, NPN open collector (Gems's FT-110 sheet, page E-9, read 2026-12-10). Its
 # drawing: a Nylon 12 body Ø17.0 x 55.0 with 3/8 in. NPT male ends; the sensor housing on top, 13.3 along the flow and
@@ -589,16 +588,20 @@ def dump_stand():
 IN = 25.4
 FLOW = dict(tube=(17.0, 55.0), housing=(13.3, 17.0, 22.0), term=(30.0, 5.0, 2.8, 0.8),
             barb=dict(hex=13 / 16 * IN, L=1.69 * IN, M=0.97 * IN, od=0.415 * IN, engage=10.0))
-# The thermocouples (L9): Omega TC-T-1/8NPT-U-72, type T, ungrounded, 1/8 NPT pipe-plug probes (Omega's TC-(*)-NPT
-# sheet, page A-157, read 2026-12-10: a Ø3.2 tip 13 long below the thread, thread and 11 mm hex 14 long, a Ø9.6 body
-# and the strain-relief spring 60 long, then the braided leads), each in a tee in its line (grade D: not chosen). The
-# tip needs 13 mm of room past the thread's end, so the tee's branch must stand off far enough that the tip stops short
-# of the run bore's far wall: about 20 mm from the branch face to that wall with 6.5 mm of thread engaged. A small brass
-# barbed tee with a 1/8 FNPT branch does not (Parker's 237-4-2 has 12.4 mm and a 3 mm bore); a 3/8 hose tee with a
-# 1/4 FNPT branch and a 1/4 x 1/8 reducing bushing does (drawn so, est.: the boss 14 above the run's axis, the
-# bushing's hex 6 above that, 8 mm of the probe's thread in the bushing, so the tip ends 1 mm past the axis).
-TEE = dict(run=(72.0, 16.0), boss=(22.0, 14.0), bushing=(14.3, 10.0), probe=dict(tip=(3.2, 13.0), hex=11.0, thr=14.0,
-                                                                                body=(9.6, 22.0), spring=(8.0, 38.0)))
+# The thermocouples (L9): Omega TC-T-NPT-U-72, type T, ungrounded, 1/4 NPT pipe-plug probes (Omega's TC-(*)-NPT sheet,
+# page A-157, read 2026-12-10: a Ø6.4 tip 13 long beyond the thread, thread and 14 mm hex 19 long, a Ø9.6 body and the
+# strain-relief spring 64 long, then the braided leads), each screwed straight into the branch of a Parker 2203P-4 brass
+# tee, 1/4 FNPT all round (Parker catalog 3501E, Pipe Fittings, p. J7: 1.52 in. long, 0.76 in. from the run's axis to
+# each end, a 0.441 in. flow bore; the body's 17 x 17 section is scaled off the same drawing, est.), with a Parker
+# 125HBL-6-4 barb (3/8 in. hose to 1/4 MNPT; p. I10: hex 9/16 in., 1.72 in. long, the barb 0.97 in. of it, 0.415 in. OD)
+# in each end of the run. 1/4 NPT goes in 8-10 mm (5.8 hand-tight, then 1.5-3 turns at 18 per inch), so the tip ends
+# 21-23 mm below the branch face: 1.6-3.7 mm past the run's axis (19.3 down) and short of the bore's far wall (24.9).
+# The 1/8 NPT probe (TC-T-1/8NPT-U-72, a Ø3.2 tip 13 long) fits no Parker tee: screwed 7.4 mm into the 1/8 tee
+# (2203P-2: 13.5 to the axis, an 8.6 bore) its tip reaches 20.4 mm past the face and meets the bore's far wall at 17.8;
+# through a 1/4 x 1/8 or 3/8 x 1/8 bushing (209P-4-2, 209P-6-2) in the 1/4 or 3/8 tee it stops 2.4 mm short of the bore.
+TEE = dict(body=dict(L=1.52 * IN, M=0.76 * IN, D=0.441 * IN, h=16.9, w=17.5, depth=17.0, thread=13.7),
+           barb=dict(hex=9 / 16 * IN, L=1.72 * IN, M=0.97 * IN, od=0.415 * IN, thread=12.7, engage=10.0),
+           probe=dict(tip=(6.4, 13.0), hex=14.0, thr=19.0, hexh=6.4, engage=10.0, body=(9.6, 30.0), spring=(10.0, 34.0)))
 
 
 def flowmeter():
@@ -622,18 +625,25 @@ def flowmeter():
 
 
 def tc_tee():
-    """A thermocouple tee (est.) with the Omega TC-T-1/8NPT-U-72 probe in its branch. Local frame: flow along x, the
-    run's center at the origin, the probe straight up (+z)."""
-    T, Pr = TEE, TEE["probe"]
-    rl, rd = T["run"]
-    bd, bh = T["boss"]
-    parts = [_cyl(rd / 2, (-rl / 2, 0, 0), (1, 0, 0), rl), _cyl(bd / 2, (0, 0, 0), (0, 0, 1), bh)]
-    hx, hl = T["bushing"]
-    parts.append(_hex(hx, (0, 0, bh), (0, 0, 1), hl * 0.6))          # 1/4 x 1/8 reducing bushing, its hex above the boss
-    z = bh + hl * 0.6
-    parts += [_hex(Pr["hex"], (0, 0, z), (0, 0, 1), Pr["thr"] - 8.0),  # the probe's hex (8 of its 14 are thread, inside)
-              _cyl(Pr["body"][0] / 2, (0, 0, z + Pr["thr"] - 8.0), (0, 0, 1), Pr["body"][1]),
-              _cyl(Pr["spring"][0] / 2, (0, 0, z + Pr["thr"] - 8.0 + Pr["body"][1]), (0, 0, 1), Pr["spring"][1])]
+    """A thermocouple tee: Parker 2203P-4 with a Parker 125HBL-6-4 barb in each end of its run and the Omega
+    TC-T-NPT-U-72 probe in its branch. Local frame: flow along x, the run's center at the origin, the branch and the
+    probe straight up (+z). The threads, the tip and the bores are inside the body and not drawn."""
+    T, B, Pr = TEE["body"], TEE["barb"], TEE["probe"]
+    hl, h, w, dep = T["L"] / 2, T["h"], T["w"], T["depth"]
+    parts = [_box(-hl, hl, -dep / 2, dep / 2, -h / 2, h / 2),                   # the run (extruded T-bar, cut to width)
+             _box(-w / 2, w / 2, -dep / 2, dep / 2, 0.0, T["M"])]               # the branch, its face T["M"] up
+    for sx in (-1, 1):                                                          # 125HBL-6-4 in each end
+        x0 = sx * hl
+        out = B["thread"] - B["engage"]                                         # thread left outside the body
+        hexl = B["L"] - B["M"] - B["thread"]
+        parts += [_cyl(T["thread"] / 2, (x0, 0, 0), (sx, 0, 0), out),
+                  _hex(B["hex"], (x0 + sx * out, 0, 0), (sx, 0, 0), hexl),
+                  _cyl(B["od"] / 2, (x0 + sx * (out + hexl), 0, 0), (sx, 0, 0), B["M"])]
+    z = T["M"] + (Pr["thr"] - Pr["hexh"] - Pr["engage"])                        # the probe's hex underside
+    parts += [_cyl(T["thread"] / 2, (0, 0, T["M"]), (0, 0, 1), z - T["M"]),
+              _hex(Pr["hex"], (0, 0, z), (0, 0, 1), Pr["hexh"]),
+              _cyl(Pr["body"][0] / 2, (0, 0, z + Pr["hexh"]), (0, 0, 1), Pr["body"][1]),
+              _cyl(Pr["spring"][0] / 2, (0, 0, z + Pr["hexh"] + Pr["body"][1]), (0, 0, 1), Pr["spring"][1])]
     return _fuse(parts)
 
 
