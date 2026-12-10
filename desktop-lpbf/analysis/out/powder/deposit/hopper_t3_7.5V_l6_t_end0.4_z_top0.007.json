@@ -12,6 +12,10 @@
  "E": 5000000.0,
  "t_end": 0.439911686205001,
  "travel_mm": 13.196467448199094,
+ "t_off": null,
+ "t_stage": 0.05,
+ "fill": 0.5,
+ "pos": "mid",
  "discharged_mg_per_mm": 11.087305009857346,
  "discharge_rate_early_mg_mm_s": 70.56080258939012,
  "discharge_rate_late_mg_mm_s": 27.79359492478179,
@@ -25,6 +29,7 @@
  "gaps_1mm": null,
  "n_bins": 0,
  "n_final": 3148,
+ "sheet_top_mm": 0.7967151,
  "series": {
   "t": [
    0.04199844722,

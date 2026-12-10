@@ -1,5 +1,20 @@
 [
  {
+  "name": "T3, 12 V, lips 8 mm up, l = 6",
+  "bed": "t3",
+  "q_mg_mm_s": 145.71242340104877,
+  "stroke_s": 3.5125,
+  "out_g": 28.364781048412507,
+  "layer_g": 0.30505848468324026,
+  "dose_factor": 92.98145264789238,
+  "overflow_g": 28.059722563729267,
+  "overflow_cm3": 20.042658974092333,
+  "cup_and_slot_cm3": 20.49904,
+  "layers_to_fill_cup": 1.0227704830231157,
+  "layers_per_hopper": 6.1696228044670285,
+  "basis": "rate x stroke"
+ },
+ {
   "name": "T3, 12 V, l = 6",
   "bed": "t3",
   "q_mg_mm_s": 39.36171085683046,
@@ -12,6 +27,36 @@
   "cup_and_slot_cm3": 20.49904,
   "layers_to_fill_cup": 3.9007576873800747,
   "layers_per_hopper": 22.83921787798162,
+  "basis": "rate x stroke"
+ },
+ {
+  "name": "T3, 6 V, l = 6",
+  "bed": "t3",
+  "q_mg_mm_s": 32.192697066601546,
+  "stroke_s": 3.5125,
+  "out_g": 6.266718940901591,
+  "layer_g": 0.30505848468324026,
+  "dose_factor": 20.542680356550925,
+  "overflow_g": 5.961660456218351,
+  "overflow_cm3": 4.2583288972988225,
+  "cup_and_slot_cm3": 20.49904,
+  "layers_to_fill_cup": 4.813869594009781,
+  "layers_per_hopper": 27.925298972291678,
+  "basis": "rate x stroke"
+ },
+ {
+  "name": "T3, 7.5 V, l = 6",
+  "bed": "t3",
+  "q_mg_mm_s": 27.79359492478179,
+  "stroke_s": 3.5125,
+  "out_g": 5.410377620444066,
+  "layer_g": 0.30505848468324026,
+  "dose_factor": 17.73554217337037,
+  "overflow_g": 5.105319135760826,
+  "overflow_cm3": 3.6466565255434475,
+  "cup_and_slot_cm3": 20.49904,
+  "layers_to_fill_cup": 5.621324590460327,
+  "layers_per_hopper": 32.34524690822534,
   "basis": "rate x stroke"
  },
  {

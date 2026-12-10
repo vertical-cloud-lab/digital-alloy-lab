@@ -1,5 +1,5 @@
 {
- "name": "t3_12V__l=6",
+ "name": "t3_12V__l=6__z_lip=0.002",
  "hopper": "t3",
  "slit_mm": 1.5,
  "z_lip_mm": 2.0,
@@ -12,6 +12,10 @@
  "E": 5000000.0,
  "t_end": 0.439911686205001,
  "travel_mm": 13.196467448199098,
+ "t_off": null,
+ "t_stage": 0.05,
+ "fill": 0.5,
+ "pos": "mid",
  "discharged_mg_per_mm": 29.25546878133203,
  "discharge_rate_early_mg_mm_s": 123.15739217819383,
  "discharge_rate_late_mg_mm_s": 82.13807426732859,
@@ -25,6 +29,7 @@
  "gaps_1mm": null,
  "n_bins": 0,
  "n_final": 5903,
+ "sheet_top_mm": 1.6746759999999998,
  "series": {
   "t": [
    0.04199844722,

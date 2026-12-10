@@ -29,6 +29,7 @@
  "gaps_1mm": null,
  "n_bins": 0,
  "n_final": 2157,
+ "sheet_top_mm": 0.0,
  "series": {
   "t": [
    0.04199844722,

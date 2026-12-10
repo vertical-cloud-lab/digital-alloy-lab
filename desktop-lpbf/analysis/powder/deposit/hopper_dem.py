@@ -418,6 +418,85 @@ def table():
     print("\n".join(md))
 
 
+
+SERIES = ("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647")   # fixed order
+INK, INK2, GRID = "#191919", "#666666", "#e7e7e7"
+
+
+def figure_summary():
+    """hopper_summary.png: (a) what leaves the slit against time for each motor schedule, as drawn; (b) the outflow
+    rate against the lip gap at 12 V; (c) the slit raised 8 mm, so nothing bridges to the bed."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    load = lambda n: json.load(open(os.path.join(dem.OUT, f"hopper_{tag(n)}.json")))
+    have = lambda n: os.path.exists(os.path.join(dem.OUT, f"hopper_{tag(n)}.json"))
+    fig, ax = plt.subplots(1, 3, figsize=(15, 4.4), gridspec_kw=dict(width_ratios=[1.6, 1, 1.1]))
+    a = ax[0]
+    sched = [("t3_12V__l=6__t_end=0.8__z_top=0.007", "12 V, whole stroke (as drawn)", "12 V"),
+             ("t3_7.5V__l=6__t_end=0.4__z_top=0.007", "7.5 V, whole stroke", "7.5 V"),
+             ("t3_6V__l=6__t_end=0.4__z_top=0.007", "6 V, whole stroke", "6 V"),
+             ("t3_off__l=6__t_end=0.4__z_top=0.007", "motor off", "off"),
+             ("t3_12V__l=6__t_end=0.6__z_top=0.007__t_off=0.3", "12 V, braked at 0.3 s", "braked"),
+             ("t3_12V__l=6__t_end=0.3__z_top=0.007__t_stage=5", "12 V, stage still", "still")]
+    for (n, lab, short), col in zip(sched, SERIES):
+        if not have(n):
+            continue
+        r = load(n)
+        tt = np.array(r["series"]["tf"]) - 0.04
+        y = np.array(r["series"]["discharged_mg_per_mm"])
+        a.plot(tt, y, color=col, lw=2, label=lab)
+        a.annotate(short, (tt[-1], y[-1]), xytext=(4, 0), textcoords="offset points", fontsize=8, color=INK, va="center")
+    a.axvline(0.05, color=INK2, lw=1, ls=":")
+    a.text(0.055, 0.02, "stage starts", fontsize=8, color=INK2, va="bottom", transform=a.get_xaxis_transform())
+    a.set_xlabel("time since the motor was switched on (s); 40 mm/s after the stage starts", color=INK2)
+    a.set_ylabel("out of the slit (mg per mm of slit)", color=INK2)
+    a.set_title("(a) T3 as drawn (lips 1.0 mm up), by motor schedule", fontsize=10, color=INK, loc="left")
+    a.set_xlim(0, None)
+    b = ax[1]
+    gaps = [(0.5, "t3_12V__l=6__t_end=0.4__z_top=0.007__z_lip=0.0005"), (1.0, "t3_12V__l=6__t_end=0.8__z_top=0.007"),
+            (2.0, "t3_12V__l=6__z_lip=0.002")]
+    pts = [(g, load(n)["discharge_rate_late_mg_mm_s"]) for g, n in gaps if have(n)]
+    if pts:
+        g_, q_ = zip(*pts)
+        b.plot(g_, q_, "o", color=SERIES[0], ms=8)
+        for g, q in pts:
+            b.annotate(f"{q:.0f}", (g, q), xytext=(6, -3), textcoords="offset points", fontsize=8, color=INK)
+        gg = np.linspace(0, 2.2, 10)
+        b.plot(gg, 0.98 * 40.0 * gg, color=INK2, lw=1, ls="--")
+        b.text(1.25, 0.98 * 40 * 1.25 - 12, "sheet as thick as the gap\nat 0.98 mg/mm² per mm, 40 mm/s", fontsize=8, color=INK2)
+    b.set_xlim(0, 2.3)
+    b.set_ylim(0, None)
+    b.set_xlabel("lip gap above the powder plane (mm)", color=INK2)
+    b.set_ylabel("outflow while moving (mg per mm of slit per s)", color=INK2)
+    b.set_title("(b) 12 V: the gap sets the outflow", fontsize=10, color=INK, loc="left")
+    c = ax[2]
+    free = [("t3_12V__l=6__t_end=0.3__z_lip=0.008__z_top=0.014", "12 V"), ("t3_6V__l=6__t_end=0.3__z_lip=0.008__z_top=0.014", "6 V"),
+            ("t3_off__l=6__t_end=0.3__z_lip=0.008__z_top=0.014", "motor off")]
+    for (n, lab), col in zip(free, (SERIES[0], SERIES[2], SERIES[3])):   # the same colors as in (a)
+        if not have(n):
+            continue
+        r = load(n)
+        tt = np.array(r["series"]["tf"]) - 0.04
+        y = np.array(r["series"]["discharged_mg_per_mm"])
+        c.plot(tt, y, color=col, lw=2, label=lab)
+        c.annotate(lab, (tt[-1], y[-1]), xytext=(4, 0), textcoords="offset points", fontsize=8, color=INK, va="center")
+    c.set_xlim(0, None)
+    c.set_xlabel("time since the motor was switched on (s)", color=INK2)
+    c.set_ylabel("out of the slit (mg per mm of slit)", color=INK2)
+    c.set_title("(c) slit 8 mm up: free discharge", fontsize=10, color=INK, loc="left")
+    for a_ in ax:
+        a_.spines[["top", "right"]].set_visible(False)
+        a_.spines[["left", "bottom"]].set_color("#c2c2c2")
+        a_.tick_params(colors=INK2, labelsize=8)
+        a_.grid(True, color=GRID, lw=0.6)
+        a_.set_axisbelow(True)
+        if len(a_.get_legend_handles_labels()[0]) > 1:
+            a_.legend(frameon=False, fontsize=8, loc="upper left")
+    fig.tight_layout()
+    fig.savefig(os.path.join(dem.OUT, "hopper_summary.png"), dpi=130)
+    plt.close(fig)
+
 def animate(name, every=2, out=None):
     """hopper_<case>.gif: the slice through the run (every n-th 5 ms frame), coloured by speed."""
     import matplotlib
@@ -476,7 +555,7 @@ def animate(name, every=2, out=None):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["setup", "run", "post", "table", "gif"])
+    ap.add_argument("cmd", choices=["setup", "run", "post", "table", "gif", "summary"])
     ap.add_argument("--case")
     ap.add_argument("--np", type=int, default=1)
     a = ap.parse_args()
@@ -490,6 +569,9 @@ if __name__ == "__main__":
             print({k: v for k, v in r.items() if k != "series"})
     if a.cmd == "table":
         table()
+        figure_summary()
+    if a.cmd == "summary":
+        figure_summary()
     if a.cmd == "gif":
         print(animate(a.case))
     if a.cmd == "post":
