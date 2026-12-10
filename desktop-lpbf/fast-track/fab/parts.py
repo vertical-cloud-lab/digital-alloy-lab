@@ -2987,13 +2987,15 @@ def bought_frame():
         ("T-slot 30 mm, knee braces, back, square ends, M8 end tap each end, on 14014 pivots", 2,
          round(P["knee"] * math.sqrt(2) - 2 * piv_k, 1), "back posts to the back beam, 45 deg",
          "ft_model (EFT.pivot_14014)"),
-        ("T-slot 30 mm, knee braces, front, 45 deg ends", 2, round(P["knee_front"] * math.sqrt(2), 1), "front posts to "
-         "the front beam", "ft_model"),
+        ("45 degree supports, 30 series (80/20 30-2565), each with 2 M8 x 16 SHCS, 2 washers and 2 x 13025 T-nuts", 2,
+         M.EFT.SUP45["C"], "front knee braces, front posts to the front beam: the centreline %.1f mm each way from "
+         "the inside corner; too short a brace for two 14014s (it would leave %.1f mm of profile)"
+         % (M.EFT.SUP45["kf"], M.EFT.SUP45["kf"] * math.sqrt(2) - 2 * piv_k), "ft_model (EFT.support_45)"),
+        ("M8 slide-in T-nuts, 45 series (80/20 13049)", 2, "",
+         "the supports' ends on the 45 front posts (the kits' 13025s fit the beam's 30 slot only)",
+         "ft_model (EFT.support_45)"),
         ("2 hole pivot joints, 30 series (80/20 14014)", 8, "",
-         "both ends of the side diagonals and the back knee braces; the front knee braces (80 mm) are too short for "
-         "two (they would leave %.1f mm of profile), so their fastening is open" % (P["knee_front"] * math.sqrt(2)
-                                                                                  - 2 * piv_k),
-         "ft_model (EFT.pivot_14014)"),
+         "both ends of the side diagonals and the back knee braces", "ft_model (EFT.pivot_14014)"),
         ("end taps, 30 series, M8 x 1.25 (80/20 30-7059)", 8, "", "the pivoted braces' ends", "ft_model"),
         ("M8 x 25 SHCS (80/20 11-8525)", 8, "", "the pivots into the braces' end taps", "ft_model"),
         ("M6 SHCS and drop-in T-nut for the pivots", 8, "", "x 18 with a 13129 on the 45 posts (6); 80/20 75-3595 "
@@ -3005,6 +3007,8 @@ def bought_frame():
          "ft_model (ef_parts.frame_brackets)"),
         ("front-post L feet, ours: 3/8 in. 6061, an M12 x 30 flat head (DIN 7991), 2 x M6 x 12 BHCS, 2 x #10 wood "
          "screws each", 2, "", "under the front posts, up the front base rail", "ft_model (ef_parts.front_feet)"),
+        ("fan strip, ours: 3 mm 6061, 30 x 167, 2 M6 x 16 BHCS and 13129 T-nuts, 2 M4 x 30 pan heads", 1, "",
+         "the enclosure fan (E7) on the back left post's inner face", "ft_model (ef_parts.fan_on_post)"),
         ("box mounting: M6 x 12 BHCS, Ø18 sealing washer, 13117 T-nut", 4, "",
          "through the box's back (Ø11.1 holes) into the support rails", "ft_model (ef_parts.box_mounting)"),
         ("drop-in T-nuts M6, 30 series (80/20 13117), frame", 50, "",

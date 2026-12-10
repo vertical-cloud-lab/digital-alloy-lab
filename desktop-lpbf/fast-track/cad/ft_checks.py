@@ -178,6 +178,7 @@ JOINTS = [
     ("Bracket screws", "Drop-in T-nuts", "screws threaded into the T-nuts"),
     ("Brace pivot screws", "Brace pivot T-nuts", "screws threaded into the T-nuts"),
     ("Fan strip screws", "Fan strip T-nuts", "screws threaded into the T-nuts"),
+    ("Front knee brace screws", "Front knee brace T-nuts", "screws threaded into the T-nuts"),
     ("Fan strip screws", "Fan strip on", "M4 threaded into the strip"),
     ("Brace pivot screws", "Gantry braces", "M8 into the braces' end taps (80/20 30-7059)"),
     ("Front-post foot screws", "Gantry uprights", "M12 into the post's end tap"),

@@ -8,7 +8,7 @@ each part by its source and says what the vendors' files showed that the old env
 |---|---|
 | [`ef_cube.py`](ef_cube.py) | Ideal Vacuum's 12 in. Cube: frame P107540, plate P108171, hinge P106868 (shut), quick knob P107936, O-ring, 1/4-20 SHCS, KF-25 U-clamp P108102 and port |
 | [`ef_saginaw.py`](ef_saginaw.py) | Saginaw SCE-16EL1208SSLP: body and collar, door pan, poured gasket, SCE-DLSBB latch, SCE-3918SS hinges and L-pins, collar studs, ground studs, label |
-| [`ef_tslot.py`](ef_tslot.py) | 80/20 30-3030 and 45-4545 sections, mitred cuts, 30-4302 brackets, 14014 pivots, M6 button heads, 13117 / 13129 T-nuts |
+| [`ef_tslot.py`](ef_tslot.py) | 80/20 30-3030 and 45-4545 sections, mitred cuts, 30-4302 brackets, 14014 pivots, the 30-2565 45° support, M6 button heads, 13117 / 13129 and M8 13025 / 13049 T-nuts |
 | [`ef_safety.py`](ef_safety.py) | Omron D4NS-2CF safety switch, D4DS-K1 key, our key bracket |
 | [`ef_parts.py`](ef_parts.py) | places all of the above for `ft_model.build()`: the cube with its door hardware and KF ports, the interlocks, the frame's brackets and feet, the box's mounting; and the enclosure fan (Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM) on its strip on the back left post (`fan_on_post`) |
 | [`fetch_vendor.py`](fetch_vendor.py) | downloads the vendor files (URL and sha256 for each) into `/tmp/ef-vcad`. None of them may be redistributed, so none is committed |
@@ -36,6 +36,8 @@ Changes to the shared `ft_model.py` are kept small:
 - the posts' top (`z_up_top`, also in `fab/parts.py`) is 30 mm above FT-1V's cross-beam, not 10, so the beams' top
   brackets fit;
 - the side diagonals and back knee braces are built between `ef_tslot.pivot_14014()` pivots, cut square;
+- the front knee braces are 80/20 30-2565 45° supports (`ef_tslot.support_45()`), 91.9 mm each way from the corner,
+  not 80, with their screws and T-nuts. The part keeps its name's prefix, so the FEA still finds them;
 - the fan (FT-1 and FT-1V) hangs on a strip on the back left post's inner face (`ef_parts.fan_on_post`). In FT-1V
   it blows on the cube's left plate, not its back.
 

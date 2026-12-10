@@ -251,3 +251,51 @@ def bracket(o, u, v, kind="30-4302", series_nut=(30, 30)):
     M = _frame(o, u, v)
     f = lambda s: s.transformShape(M)  # noqa: E731
     return f(b), [f(s) for s in scr], [f(s) for s in nut]
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# the front knee braces (#350): 80/20's 45 degree support, too short a brace for two 14014 pivots
+# ---------------------------------------------------------------------------------------------------------------------
+SUP45 = dict(C=160.0, seat=8.0, cb=17.0, hole=8.5, washer=(8.51, 16.0, 1.6), screw=16.0)
+SUP45["kf"] = (SUP45["C"] - 30.0) / math.sqrt(2)      # 91.92: the centreline's ends this far from the inside corner
+
+
+def tnut_13025():
+    """30-series M8 self-aligning slide-in T-nut (80/20 13025, $2.58, https://8020.net/13025.html, read 2026-12-10):
+    16 x 16, its body 4.2 thick under the 2.38 lips (chamfered to clear the slot's webs), and a 7.8 wide x 1.8
+    projection in the slot's mouth. Local: the profile's face at z = 0, long along x."""
+    body = (cq.Workplane("XY").box(16.0, 16.0, 4.2, centered=(True, True, False)).edges("|X").edges("<Z").chamfer(1.5)
+            .val().translate(V(0, 0, -2.38 - 4.2)))
+    return body.fuse(cq.Workplane("XY").box(16.0, 7.8, 1.8, centered=(True, True, False)).val().translate(V(0, 0, -2.38)))
+
+
+def tnut_13049():
+    """45-series M8 self-aligning slide-in T-nut (80/20 13049, $2.73, https://8020.net/13049.html, read 2026-12-10):
+    20 long x 19.5 wide, its body 5.5 thick under the 6.00 lips (chamfered to clear the slot's webs), and a 9.8 wide x
+    5.1 projection in the slot's mouth. Local as tnut_13025."""
+    body = (cq.Workplane("XY").box(20.0, 19.5, 5.5, centered=(True, True, False)).edges("|X").edges("<Z").chamfer(1.2)
+            .val().translate(V(0, 0, -6.0 - 5.5)))
+    return body.fuse(cq.Workplane("XY").box(20.0, 9.8, 5.1, centered=(True, True, False)).val().translate(V(0, 0, -6.0)))
+
+
+def support_45(pa, na, sa, pb, nb, sb, up, series=(45, 30)):
+    """80/20 30-2565: a 30-3030 45 degree support, 160 mm along its long edge, mitred both ends; $27.23 with two
+    M8 x 16 SHCS (11-8516), two 8.51 mm washers (11-6042) and two 13025 slide-in T-nuts
+    (https://8020.net/30-2565.html, read 2026-12-10). pa, pb: the centreline's ends on the two members' faces; na, nb:
+    those faces' normals, out of the member into the support; sa, sb: each member's slot direction. Each end's screw
+    goes square into the member's slot from a counterbore in the support's outer face; the counterbore's depth is
+    ours (the seat 8 mm off the face, Ø17 for the washer). A 45-series face takes a 13049 for the kit's 13025.
+    Returns (support, screws, washers, nuts)."""
+    s = profile_between(30, pa, pb, up=up, miter=(na, nb))
+    scr, was, nut = [], [], []
+    t_w = SUP45["washer"][2]
+    w = cq.Solid.makeCylinder(SUP45["washer"][1] / 2, t_w, V(0, 0, 0)).cut(
+        cq.Solid.makeCylinder(SUP45["washer"][0] / 2, t_w, V(0, 0, 0)))
+    for p, n, sl, ser in ((pa, na, sa, series[0]), (pb, nb, sb, series[1])):
+        p, n = V(*p), V(*n).normalized()
+        s = s.cut(cq.Solid.makeCylinder(SUP45["hole"] / 2, SUP45["seat"] + 2.0, p - n * 1.0, n))
+        s = s.cut(cq.Solid.makeCylinder(SUP45["cb"] / 2, 40.0, p + n * SUP45["seat"], n))
+        was.append(_onto(w, p + n * SUP45["seat"], n, sl))
+        scr.append(_onto(_shcs(8.0, 8.0, SUP45["screw"]), p + n * (SUP45["seat"] + t_w), n, sl))
+        nut.append(_onto(tnut_13049() if ser == 45 else tnut_13025(), p, n, sl))
+    return s, scr, was, nut

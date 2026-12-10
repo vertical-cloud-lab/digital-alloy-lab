@@ -939,13 +939,21 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)", comp(pv[2]), C["ss_dark"],
             "E4", "frame")
         if front_braced:                              # FEA 4c addendum: the front portal racked in x (43 Hz)
-            kf = P["knee_front"]                      # shorter than the back ones: clear of the collimator at x -132
-            # (#350: too short for two 14014 pivots, which take 54 mm of a 45 deg brace each; mitred, as before)
-            fk = [EFT.profile_between(30, (ux[0] + hp, y_f, z_beam - h - kf), (ux[0] + hp + kf, y_f, z_beam - h),
-                                      up=(0, 1, 0), miter=((1, 0, 0), (0, 0, 1))),
-                  EFT.profile_between(30, (ux[1] - hp, y_f, z_beam - h - kf), (ux[1] - hp - kf, y_f, z_beam - h),
-                                      up=(0, 1, 0), miter=((1, 0, 0), (0, 0, 1)))]
-            add("Gantry knee braces, front (2)", comp(fk), C["tslot"], "E4", "frame")
+            # #350: 80/20's 45 degree support 30-2565 (160 mm long edge, screwed square into both members' slots),
+            # not an 80 mm mitred brace with no fastening (too short for two 14014s). Its centreline ends 91.9 mm from
+            # the inside corner (80 before); at the beam it stops at x -152.4, clear of the collimator (from -152.3)
+            kf = EFT.SUP45["kf"]
+            fk, fs, fn = [], [], []
+            for x0_, s_ in ((ux[0] + hp, 1), (ux[1] - hp, -1)):
+                b_, s2_, w2_, n2_ = EFT.support_45((x0_, y_f, z_beam - h - kf), (s_, 0, 0), (0, 0, 1),
+                                                   (x0_ + s_ * kf, y_f, z_beam - h), (0, 0, -1), (1, 0, 0), (0, 1, 0))
+                fk.append(b_)
+                fs.extend(s2_ + w2_)
+                fn.extend(n2_)
+            add("Gantry knee braces, front: 80/20 30-2565 45 degree supports (2)", comp(fk), C["tslot"], "E4", "frame")
+            add("Front knee brace screws: M8 x 16 SHCS and 8.51 mm washers (4)", comp(fs), C["ss_dark"], "E4", "frame")
+            add("Front knee brace T-nuts: 13049 in the posts (2), 13025 in the beam (2)", comp(fn), C["ss_dark"], "E4",
+                "frame")
         if P["gantry"] in g4s:  # round 3 joint FEA (bolted joints, stiffened brace ends): g4 72.8 Hz (feet fixed),
             pd = []             # 64.4 Hz (thick foot plate); g4b 70.7 / 62.0 Hz
             for side, zl, zr in P["portal_diag"][P["gantry"]]:   # z on the post axes; drawn between the posts' inner

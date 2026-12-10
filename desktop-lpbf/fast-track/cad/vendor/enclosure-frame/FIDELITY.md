@@ -95,7 +95,9 @@ sizes) had wrong, and what it broke:
 | 30-4302 inside corner bracket (×26) | **B** | 80/20's part pages | |
 | M6 button head screws: × 12 (×42), × 16 into the 45 posts (×10) | **B** | 80/20's part pages | |
 | 13117 drop-in T-nuts (×42), 13129 for the 45 posts (×10) | **B** | [80/20's part pages](https://8020.net/13129.html) | |
-| Braces: 30-3030; the side diagonals and back knee braces cut square on 14014 pivots, the front knee braces mitred 45° | **B** | as the profile | |
+| Braces: 30-3030; the side diagonals and back knee braces cut square on 14014 pivots | **B** | as the profile | |
+| Front knee braces: 80/20 30-2565 45° supports (×2), 160 mm on the long edge, mitred both ends; an M8 × 16 SHCS and an 8.51 mm washer in a counterbore at each end, square into the member's slot | **B** for the outline and hardware, **C** for the counterbores (our estimate: the seat 8 mm off the face, Ø17) | [80/20's page](https://8020.net/30-2565.html) ($27.23 with the screws, washers and two 13025s) | |
+| M8 self-aligning slide-in T-nuts: 13025 (30 series, in the beam) and 13049 (45 series, in the posts) | **B** | [13025](https://8020.net/13025.html), [13049](https://8020.net/13049.html) (A, B, D, E, F from the pages; the bodies' corners chamfered by us to clear the slots' webs) | |
 | 14014 pivot joint (×8): two 30 × 30 × 7 plates with Ø8.30 holes, the arms and pin; an M8 × 25 SHCS into the brace's end tap, an M6 SHCS and T-nut on the face | **B** | [80/20's page and drawing](https://8020.net/14014.html) | about 22 cm³ drawn; 80/20 lists 0.311 kg, about 45 cm³ of zinc, so the real hinge body is fuller |
 
 The profiles' cavities are not dimensioned on 80/20's drawings; we sized them to the stated section areas. 
@@ -103,9 +105,15 @@ The profiles' cavities are not dimensioned on 80/20's drawings; we sized them to
 **The braces' ends.** A 14014 stands the brace's square end 45 mm out along the joint: the pivot sits 22.5 mm
 off the face on the brace's centre line, and the brace's end 22.5 mm beyond it. So each pivot takes
 22.5 / cos θ + 22.5 mm of the brace: 68.1 mm on the side diagonals (60.4°), 54.3 mm on the 45° knee braces. The
-side diagonals are 439.8 mm of profile, the back knee braces 61.1 mm. The front knee braces (80 mm, short to clear
-the collimator) would keep 4.5 mm, so they can't take two pivots. They stay mitred, and their fastening is open:
-the bill had 12 pivots and now has 8. Each pivoted end needs an M8 end tap (80/20 30-7059). The structural FEA
+side diagonals are 439.8 mm of profile, the back knee braces 61.1 mm. A front knee brace (kept short to clear the
+collimator) would keep only a few mm between two pivots, so the bill has 8 pivots, not 12. Each pivoted end needs an
+M8 end tap (80/20 30-7059).
+
+**The front knee braces** are 80/20's 45° support, 30-2565, the shortest 30-series one: 160 mm on the long edge,
+so its centre line ends 91.9 mm from the inside corner (the mitred 80 mm brace it replaces had no fastening). At the
+beam it stops at x −152.4, and the collimator starts at −152.3; the collimator's Ø40 body is 16.5 mm off the
+support's edge. Each end's M8 × 16 goes square into the member's slot from a counterbore in the support's outer
+face. The kit's 13025 T-nuts fit the beam's 30 slot; the post ends take 45-series 13049s. The structural FEA
 (`analysis/fea/ft_struct.py`, `ft_joints.py`) builds its braces from these solids and pushes each end 20 mm into
 the posts; with the pivots, the ends stop 68.1 / 54.3 mm short of the faces, so the FEA has to reach through the
 pivots (or model them) before it is re-run. The posts stand at the
@@ -166,7 +174,7 @@ fan floated where the envelope was: on the box's wall in FT-1, behind the cube's
 
 ## Grade D left in this subsystem
 
-None. The front knee braces' fastening is not drawn, because it is not chosen.
+None. One estimate is left at grade C: the depth of the 30-2565's counterbores, which 80/20's page does not give.
 
 ## Licenses
 

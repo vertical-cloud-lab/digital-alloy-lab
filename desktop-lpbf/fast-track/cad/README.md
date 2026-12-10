@@ -28,6 +28,7 @@ It extends the study in [`../README.md`](../README.md).
 | [`ft_progression.py`](ft_progression.py) → [`out/progression.md`](out/progression.md), [`out/progression.csv`](out/progression.csv) | the schedule of the five states (three ordering scenarios), the spend by state, what each step adds, moves and removes, and the assembly order at each step |
 | [`ft_cassette.py`](ft_cassette.py) → [`out/cassette.md`](out/cassette.md), [`out/cassette.json`](out/cassette.json) | round 3: what the deck cassette needs to get into the cube (envelope, the smallest square or round opening at every roll angle, the pocket it sits in, a python-fcl insertion through a parametric opening) |
 | [`ft_head_service.py`](ft_head_service.py) → [`out/head-service.md`](out/head-service.md), [`out/head-service.json`](out/head-service.json) | round 3: taking the scan head off the g3 gantry (python-fcl and exact booleans along each route) |
+| [`vendor/enclosure-frame/`](vendor/enclosure-frame/README.md) → [`out/ef-checks.md`](out/ef-checks.md), [`out/ef-checks.json`](out/ef-checks.json) | #350: the box, the cube, the T-slot frame, the interlocks and the fan from their makers' STEP files and drawings ([`FIDELITY.md`](vendor/enclosure-frame/FIDELITY.md) grades each part); `ef_checks.py` checks the doors' swings and the tool access to the latches, plate screws and KF clamps |
 | [`ft_render.py`](ft_render.py) → [`../img/cad-*.png`](../img/), [`../img/cad-progression.gif`](../img/cad-progression.gif) | renders |
 | `out/ft-0.step`, `out/ft-1.step`, `out/ft-1v.step`, `out/ft-1-thorlabs.step` | the machines as STEP assemblies |
 
@@ -55,6 +56,93 @@ PyVista, python-fcl and trimesh.
 ![The five states](../img/cad-progression.png)
 
 ![Each state built up from the one before](../img/cad-progression.gif)
+
+## The enclosure, frame and gantry from their makers' files (#350, 2026-12-10)
+
+The box, the cube, the T-slot frame and the two interlocks are now drawn from their makers' STEP files and
+drawings, in every state. Before this, they were envelopes. The parts live in
+[`vendor/enclosure-frame/`](vendor/enclosure-frame/README.md), and [`FIDELITY.md`](vendor/enclosure-frame/FIDELITY.md)
+grades each one by its source:
+
+- **A, the vendor's STEP, checked against it:**
+  - Ideal Vacuum's frame P107540, plate P108171, hinge P106868, quick knob P107936 and KF-25 U-clamp P108102;
+  - Saginaw's SCE-16EL1208SSLP, with its collar, door pan, poured bead, latch, concealed hinges and studs.
+- **B, the maker's drawing:**
+  - 80/20's 30-3030 and 45-4545 sections, the 30-4302 bracket and the 14014 pivot;
+  - Omron's D4NS-2CF switch and D4DS-K1 key;
+  - the enclosure fan, now a Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (`parts.csv` E7), drawn from
+    Noctua's spec page.
+
+What the real parts changed:
+
+- **The box's lid is 15.7 mm higher.** The opening is a formed collar under a poured bead, so the door's inner face is
+  226.5 mm off the floor, not 210.8. The lid and the window stack on it sit at z 163.8 / 165.7 mm in FT-0 and FT-1
+  (148.1 / 150.0 before). The lens is where it was, so the window is 15.7 mm closer to it.
+- **The lid turns about the hinges' L-pins** (y 188.0, z 154.6), not about its back top edge. It swings
+  **21°** in FT-1 before the layer camera meets the head's input-mirror block (24° before), and 25° in
+  S2. `P["door_open_deg"]` is now 21.
+- **Saginaw's one latch would sit under the window stack.** It is 88 mm off the box's centre line, which on this
+  layout is 44 mm from the window's centre, inside the door's window bore. Two of the same latch now sit at the door's
+  front corners, ±120 mm along the latch edge, each in a cutout we make.
+- **The panel studs are 3/8-16 collar studs**, 28.6 mm tall with a Ø15.87 collar whose top is 12.7 mm up, not #10
+  studs flush in the deck.
+  The two back studs sit under the X-LSM150B's ends, so they are cut off flush. The deck clears the front two
+  (Ø18, no longer the fab deck's #10 counterbores) and is held by two clamp cups and nuts.
+- **The cube's plates are a 7.62 mm flange plus a 7.62 mm boss**, so FT-1V's floor is 13.3 mm above the box's, not
+  21.0. FT-1V's whole stack, the head and the cross-beams sit 7.7 mm lower.
+- **The box's deck does not pass the door's opening flat.** The collar's inside is 342.9 × 241.3 mm, and the deck is
+  306 × 245, so it is 3.7 mm too wide. The bare deck goes in tilted 15° (1 mm a side), and the stage, well
+  block and nozzle are fitted on it inside. A 237 mm deck would pass flat, but the cassette on it still spans 239.1 mm
+  across (the argon feed tube to the X-LSM150B's far side), so it could not go in built either.
+- **The cube's face opening is 256.54 mm square with R11.43 corners**, from Ideal Vacuum's STEP. This settles the
+  question in [Will the cassette fit](#will-the-cassette-fit-through-the-cubes-face): the 245 mm deck clears it by
+  5.8 mm a side, and `ft_cassette.py` passes the cassette through it.
+- **The cube's door hinges on its left edge.** Two P106868 hinges sit there, because a bottom hinge's leaf would sit on
+  the front rail. It swings a full 120°, and its interlock key is out of its head at 5°. Four P107936 knobs hold it, in the plate's own holes, so the door has no
+  screws.
+- **The cube's top plate (MK-13) is ours.** P108171's grips and finger pockets lie under the window ring, so MK-13 is
+  machined to P108171's outline without them.
+- **The frame:**
+  - the profiles have 80/20's real sections;
+  - the posts stand at the rails' ends, so their 26 30-4302 brackets go on the inner faces only. A leg on a 45 mm
+    post takes a 45-series T-nut (13129) and an M6 × 16;
+  - the posts are 20 mm taller than before, so the cross-beams' top brackets have 30 mm of post above FT-1V's beam;
+  - the side diagonals and the back knee braces sit on 80/20 14014 pivots, cut square. Each pivot takes 68 mm of a
+    diagonal and 54 mm of a knee brace;
+  - the front knee braces are too short for two pivots, so they are 80/20's 45° support 30-2565, screwed square into
+    the post and the beam at each end. Its 160 mm long edge reaches 91.9 mm each way from the corner (80 before),
+    and at the beam it stops just short of the collimator;
+  - our 3/8 in. L feet hold the front posts;
+  - the box is screwed to its support rails through its back's four mounting holes;
+  - the fan hangs on a 3 mm strip on the back left post, its two back corner holes on the post's slot line. In FT-1
+    it blows on the box's left wall; in FT-1V it blows on the cube's left plate, not its back.
+
+  `fab/out/bought.csv` and `parts.csv` E4 count these parts: $826 at 80/20's list prices before screws and freight.
+
+The checks on the real parts (`out/checks.md`, [`out/ef-checks.md`](out/ef-checks.md)):
+
+CHECKS_LINES
+
+Not settled here:
+
+- the box's deck through the door (above): whether to narrow it and move the stage, so the cassette goes in built;
+- the beam tube's own D4NS-2CF (optics) is still an envelope;
+- the fab's deck piece (`fab/parts.py`, MK-01) still has the #10 studs' counterbores;
+- the FEA has not been re-run: not on the 7.7 mm lower FT-1V stack, the real sections, the 20 mm taller posts, or the
+  braces' pivots. Before it is, `analysis/fea/ft_struct.py` and `ft_joints.py` need one change. They take
+  ft_model's brace solids and push each end 20 mm into the posts, but the pivoted braces now stop 68.1 mm
+  (diagonals) and 54.3 mm (back knee braces) short of the faces. So each end has to reach through its pivot, or the
+  pivots have to be modelled;
+- the machines' STEP files (`out/*.step`) and the whole-machine renders (`../img/cad-*.png`) are not regenerated.
+  The six subsystem reconstructions all change them, so regenerate them once they are merged.
+
+| Before (PR #294) and after | |
+|---|---|
+| ![box](vendor/enclosure-frame/img/before-after-box.png) | ![box hardware](vendor/enclosure-frame/img/before-after-box-hardware.png) |
+| ![cube](vendor/enclosure-frame/img/before-after-cube.png) | ![cube door](vendor/enclosure-frame/img/before-after-cube-door.png) |
+| ![frame](vendor/enclosure-frame/img/before-after-frame.png) | ![T-slot sections](vendor/enclosure-frame/img/before-after-tslot.png) |
+| ![post base](vendor/enclosure-frame/img/before-after-frame-post-base.png) | ![knee brace](vendor/enclosure-frame/img/before-after-frame-knee.png) |
+| ![interlock](vendor/enclosure-frame/img/before-after-interlock.png) | |
 
 ## FT-1T3 (2026-12-09): three tensile bars a build on FT-1
 

@@ -68,7 +68,8 @@ def _pair(name, before, after, view, t_before, t_after, s_before="", s_after="",
 BOX = ("Saginaw", "Box door", "Poured-in-place", "Quarter-turn latch", "Concealed hinges", "Panel studs")
 CUBE = ("Ideal Vacuum 12", "Cube ", "Door hinges", "Door hinge screws", "Door quick", "KF-25 ports", "KF-25 bulkhead",
         "Cube O-rings", "Cube plate screws")
-FRAME = ("T-slot", "Gantry", "Front-post", "Frame corner", "Bracket screws", "Drop-in T-nuts", "Brace pivot")
+FRAME = ("T-slot", "Gantry", "Front-post", "Frame corner", "Bracket screws", "Drop-in T-nuts", "Brace pivot",
+         "Front knee brace")
 SAFE = ("Lid interlock", "Door interlock")
 
 
