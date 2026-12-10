@@ -7,7 +7,8 @@ to what gv_model.py draws: each tube's length, its bends' angles and its bore (O
 from the makers' tables (gv_parts.py), and the topology: the collector's two 3/8 in. stubs, SS-810-6-6 unions, two
 1/2 in. lines of different lengths out the right and back walls, a 3/4 in. union tee outside, the CB75 straight into
 the HEPA. The split between the two lines is solved so both drop the same to the tee. On the feed side, it follows the
-panel as drawn: the RMC-104, tee 1, G-01, tee 2, tee 3, the feed line, the bulkhead and the nozzle's socket.
+panel as drawn: the RMC-104, tee 1, G-01, tee 2, tee 3, the feed line, the bulkhead and the nozzle's socket. Then
+FT-0's and FT-1V's single exhaust line (MK-11b's port to the tee) and the same train, at the 78595A5's top flow.
 
     python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_flow.py      # -> FLOW.md
 """
@@ -79,11 +80,12 @@ class Path:
         self.add(label, K * qd, f"K {K:g} on Ø{d:.1f}, {v:.1f} m/s: {basis}")
 
 
-def routes():
+def routes(state="FT-1", gps=False):
     import ft_model as M
     import gv_model as GV
-    M.build("FT-1")
-    return {nm: r for lay in GV.LAST for nm, r in lay.routes}
+    M.build(state)
+    R = {nm: r for lay in GV.LAST for nm, r in lay.routes}
+    return (R, {nm: g for lay in GV.LAST for nm, g in lay.gps}) if gps else R
 
 
 def exhaust_line(R, side, Q):
@@ -107,13 +109,16 @@ def exhaust_line(R, side, Q):
     return P
 
 
-def downstream(R, q_lpm, ft_rows, check=None, big_hepa=False):
+def downstream(R, q_lpm, ft_rows, check=None, big_hepa=False, merge=True):
     """From the tee to the room: the tee, its stub, N2404-12-12, the check valve (cv, crack_mbar; default the CB75),
     the hex nipple and the HEPA (big_hepa: a housing with 3/4 NPT ports on the valve, no nipple). Returns (path, the
     index from which the check valve's tap sees the rest)."""
     Q = q_lpm / 60000.0
     P = Path(Q)
-    P.k("tee: the lines meet head-on and turn down", 1.0, 15.8, "fast_track's estimate (Idelchik 7-4)")
+    if merge:
+        P.k("tee: the lines meet head-on and turn down", 1.0, 15.8, "fast_track's estimate (Idelchik 7-4)")
+    else:
+        P.k("tee: one line, run into the branch", 1.5, 15.8, "Crane: 60 fT through a branch")
     P.tube("3/4 in. stub", R["Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector"])
     P.fitting("male connector N2404-12-12", ID[0.75], 15.8, 51.7, CB75_BORE)
     tap = len(P.rows)
@@ -172,6 +177,44 @@ def feed(R, q_lpm, p_box_mbar):
     return P
 
 
+def single_lines(q_lpm):
+    """FT-0 (Ø40 bed) and FT-1V at q_lpm: one line from MK-11b's port to the tee (its other port capped or plugged),
+    then the same train. MK-11b's own drop isn't in fast_track (its EXH is MK-27c's), so these start at its port."""
+    out = {}
+    Q = q_lpm / 60000.0
+    d3, d5 = ID[0.375], ID[0.5]
+    ft_rows = FT.exhaust_budget(FT.EXH_VARIANTS[EXH_DRAWN], q_lpm)
+    for st in ("FT-0", "FT-1V"):
+        R, gps = routes(st, gps=True)
+        P = Path(Q)
+        if st == "FT-0":
+            P.tube("3/8 in. tube from MK-11b's back", R["Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's "
+                                                     "back to the union"])
+            P.fitting("SS-810-6-6 reducing union", d3, 7.1, 48.5, d5)
+            P.tube("1/2 in. line inside", R["Exhaust line: 1/2 in. x 0.035 304 to bulkhead 1"])
+            P.fitting("bulkhead 1, Brennan N2700-LN-08-08", d5, 10.4, 70.9, d5)
+            P.tube("1/2 in. line outside", R["Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee"])
+        else:
+            P.tube("3/8 in. tube from MK-11b's end boss", R["Exhaust hose to the HEPA: 3/8 in. x 0.035 304 from MK-11b's "
+                                                          "end boss to the union, FT-1V"])
+            P.fitting("union inside the cube, SS-600-6", d3, 7.1, 45.0, d3)
+            fb = gps["FT-1V exhaust feedthrough, KF25 blank with a 3/8 in. tube welded through (class)"]
+            L = float(sum((a - b) ** 2 for a, b in zip(fb.ports["air"].p, fb.ports["vac"].p)) ** 0.5)
+            qd, v = _q(Q, d3)
+            f = FT._fd(RHO * v * d3 / 1000 / MU)
+            P.add("the feedthrough's 3/8 in. tube, friction", f * L / d3 * qd, f"{L:.0f} mm of Ø{d3:.2f}, {v:.1f} m/s")
+            P.fitting("SS-810-6-6 on the feedthrough", d3, 7.1, 48.5, d5)
+            P.tube("1/2 in. line outside", R["Exhaust line outside: 1/2 in. x 0.035 304, the cube's exhaust feedthrough to "
+                                            "the tee (FT-1V)"])
+        P.fitting("tee reducer N2406-08-12, into the tee", d5, 10.4, 53.8, 15.8)
+        down, tap = downstream(R, q_lpm, ft_rows, merge=False)
+        box = (P.total() + down.total()) / 100
+        out[st] = dict(rows=P.rows + down.rows, box=box, tap=sum(r[1] for r in down.rows[tap:]) / 100,
+                       loaded=box + next(r[1] for r in down.rows if r[0].startswith("HEPA element")) / 100
+                       * (FT.HEPA_LOADED - 1))
+    return out
+
+
 def table(rows):
     L = ["| Element | Pa | Basis |", "|---|---:|---|"]
     L += [f"| {n} | {dp:.0f} | {b} |" for n, dp, b in rows]
@@ -213,6 +256,8 @@ def main():
     g01 = next(r[1] for r in fd.rows if r[0].startswith("G-01")) / 100
     meter_out = fd.total() / 100 + box
     corr = math.sqrt((FT.P_PROVO_KPA * 10 + meter_out) / (FT.P_PROVO_KPA * 10 + box + (fd.total() / 100 - g01)))
+    q1 = round(FT.FLOWREG_SCFH * FT.SCFH_LPM / FT.t3_std_factor())
+    sl = single_lines(q1)
     md = ["# FT-1's gas lines as drawn: pressure drops at 86 L/min (#351)", "",
           "Generated by `gv_flow.py`: fast_track.py's `gas_line()` terms on gv_model.py's FT-1 (T3 bed) routes and "
           "fittings. Every K and the HEPA element are estimates; the lengths, bends and bores are the model's.", "",
@@ -238,7 +283,11 @@ def main():
           "the pressure ratio). fast_track's `gas_line()` puts G-01 between the regulator and the meter, where it "
           f"drops {FT.gas_line()['solenoid']['upstream_drop_psi']:g} psi of the "
           "regulator's 30: re-plumb the panel that way (and add G1b's needle valve on the main, which the panel "
-          "doesn't draw yet; the 7833K76 is the G-02 bypass's).", "",
+          "doesn't draw yet; the 7833K76 is the G-02 bypass's).",
+          f"- **FT-0 and FT-1V, at the 78595A5's top ({q1} L/min), sit at about +{sl['FT-0']['box']:.1f} and "
+          f"+{sl['FT-1V']['box']:.1f} mbar** from MK-11b's port (+{sl['FT-0']['loaded']:.1f} and "
+          f"+{sl['FT-1V']['loaded']:.1f} with a loaded HEPA): FT-0's box keeps room for a relief under "
+          f"+{FT.RELIEF_MAX_MBAR:.0f}. The CB75's crack is half of it.", "",
           "## What brings the box down", "",
           "The box's pressure over the room (mbar), with the lines as drawn; a relief opens "
           f"{FT.RELIEF_MARGIN_MBAR:g} over the loaded figure and has to stay under +{FT.RELIEF_MAX_MBAR:.0f}:", "",
@@ -251,7 +300,16 @@ def main():
         table(up.rows + down.rows) + [
           "", "## The feed, the RMC-104's outlet to the nozzle's plenum (86 L/min)", "",
           f"{fd.total() / 100:.0f} mbar in all, at the box's +{box:.1f}:", ""] + table(fd.rows) + [""]
+    md += [f"## FT-0 and FT-1V at {q1} L/min (the 78595A5's top, {FT.FLOWREG_SCFH:.0f} SCFH of argon)", "",
+           "One line from MK-11b's port (its own drop not included: fast_track has MK-27c's only), the tee's other "
+           "port capped or plugged, then the same CB75 and HEPA:", "",
+           "| State | Box over the room, from MK-11b's port (mbar) | Loaded HEPA | CB75's tap |", "|---|---:|---:|---:|"]
+    md += [f"| {st} | +{v['box']:.1f} | +{v['loaded']:.1f} | +{v['tap']:.1f} |" for st, v in sl.items()]
+    for st, v in sl.items():
+        md += ["", f"{st}:", ""] + table(v["rows"])
+    md.append("")
     (HERE / "FLOW.md").write_text("\n".join(md))
+    print({st: round(v["box"], 1) for st, v in sl.items()}, "at", q1, "L/min")
     print(f"split {x:.3f}; box {box:.1f} mbar (fast_track {ft_total:.1f}); loaded {loaded:.1f}; dwell {dwell:.1f}; "
           f"tap {tap_p:.1f}/{tap_dwell:.1f}; G-01 {g01:.0f} mbar, meter out +{meter_out:.0f}")
 
