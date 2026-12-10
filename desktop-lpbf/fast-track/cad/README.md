@@ -423,7 +423,7 @@ clashes nor as designed contacts (no shared volume).
 - **Heat (`fast_track.py`'s load):** box air 71 °C in still air, 39 °C with the fan; cube 61 °C and 36 °C. The stages
   are rated to 50 °C, so both need the fan.
 
-## Monitoring (MON1-MON9)
+## Monitoring (MON1-MON10)
 
 Sterling asked to film what happens in the chamber at the highest resolution, frame rate and zoom that fit, and to
 log as much metadata as possible. PR 266's `../../monitoring.md` (sections 9-10 on PR 281's branch) answers that for
@@ -433,15 +433,16 @@ live by the lead.
 
 | Id | What | Suggested product | First state | In the model |
 |---|---|---|---|---|
-| MON1 | layer camera | Raspberry Pi HQ Camera (IMX477, 4056 x 3040, 1.55 µm), 16 mm C-mount lens (25 mm for FT-1V), Thorlabs FESH1000 short-pass in front | FT-0 | on a post on the box door, looking through its own Ø1 in. window port (MK-19) at the plate, 30.7 deg off vertical; on the cube's top plate at 24.1 deg; Scheimpflug wedge (MK-20) |
-| MON2 | raking light from -x, 15 deg | Thorlabs mounted white LED (MCWHL7 class), SM1 tube with an aspheric condenser (ACL2520U class), LEDD1B driver fired by the Pi | FT-0 | through a window port in the box's left wall (MK-21); a bore in the cube's left plate |
-| MON3 | raking light from -y, 30 deg, over the nozzle | as MON2 | FT-0 | the box's front wall; the cube's door |
-| MON4 | coaxial photodiode | short-pass dichroic (DMSP1000 class) cut to replace the hurrySCAN's 45 deg input mirror: it still folds the 1070 nm beam into the head and passes 400-1000 nm back out of the mirror block's back port, into an SM1 tube with FESH1000, a bandpass, AC254-050-B, a 500 µm pinhole and a PDA36A2 | S1 (aligned once, used from FT-0) | on the input-mirror block's back face |
-| MON5 | acoustic emission | resonant 150 kHz sensor with integrated preamp (MISTRAS R15I-AST or Vallen VS150-RIC class), couplant, decoupler | FT-1 | clamped on the rod-end block's +x face (it rides with the plate) |
-| MON6 | thermocouples | self-adhesive type K patches on the beam tube and window ring (S2); 1/16 in. sheathed type K in the plate and the well block, and a box-air probe through a compression fitting (FT-0) | S2 | drawn in their holes and on their faces |
+| MON1 | layer camera | Raspberry Pi HQ Camera (IMX477, 4056 x 3040, 1.55 µm); 8 mm Computar M0814-MP2 on FT-1T3, 16 mm on the Ø40 and Ø25 beds, 25 mm M2514-MP2 for FT-1V; Thorlabs FESH1000 short-pass in the port | FT-0 | on a post (MK-20a foot, TR/M post, SWC/M swivel clamp, TR30/M arm, AP25E6M) on the box door, looking through its own port block (MK-19b, issue 353: bored Ø23 along its axis, the window, cover slide and FESH1000 square to it) at the plate, 36.6 deg off vertical; on the cube's top plate at 24.1 deg; Scheimpflug wedge (MK-20c) |
+| MON2 | raking light from -x, 15 deg | Thorlabs MCWHL7 mounted white LED on an SM1T2, a FESH1000 short-pass in the port (issue 353: no condenser), LEDD1B driver fired by the Pi | FT-0 | screwed into its port block (MK-21a) on the box's left wall; the cube's left plate |
+| MON3 | raking light from -y, 30 deg, over the nozzle | as MON2 | FT-0 | MK-21a on the box's front wall; the cube's door |
+| MON4 | coaxial photodiode | short-pass dichroic (DMSP1000) cut to replace the hurrySCAN's 45 deg input mirror: it still folds the 1070 nm beam into the head and passes 400-1000 nm back out of the mirror block's back port, into an SM1L15 with the FESH1000 and FBH700-40 and then the AC254-050-B, an ST1XY-S on four ER2 rods cut to 45, an SM1T2, and a PDA36A2 carrying the P500K pinhole in its own SM1 adapter | S1 (aligned once, used from FT-0) | on the input-mirror block's back face (MK-22a plate) |
+| MON5 | acoustic emission | resonant 150 kHz sensor with integrated preamp (MISTRAS R15I-AST or Vallen VS150-RIC class), couplant, decoupler; an RG58C/U BNC cable (drawn as Pomona's BNC-C) | FT-1 | clamped on the rod-end block's +x face (it rides with the plate) |
+| MON6 | thermocouples | Labfacility XE-3450-001 self-adhesive silicone patches (type K) on the beam tube and the window ring (S2); 1/16 in. sheathed type K in the plate and the well block, and a box-air probe through a Swagelok SS-100-61BT bulkhead union, bored through (FT-0) | S2 | drawn in their holes and on their faces |
 | MON7 | laser and layer sync | the RTC4's (or RTC5's) laser gate and a job-list trigger bit, through an isolator to the digitizer and the Pi | FT-0 | no geometry |
-| MON8 | digitizer | PicoScope 4824A class, 8 channels on one clock (photodiode, AE, gate, layer sync) | FT-0 | envelope on the bench |
+| MON8 | digitizer | PicoScope 4824A, 8 channels on one clock (photodiode, AE, gate, layer sync) | FT-0 | on the bench, with the two LEDD1B drivers beside the safety relay box |
 | MON9 | thermocouple logger | MCC 134 HAT on the Pi I/O node (parts.csv C3) | S2 | no geometry |
+| MON10 | closed-loop box (option, qty 0; PR 266's closed-loop.md route A) | Red Pitaya STEMlab 125-14 Gen 2, our front-end board (0-10 V stage, power-ceiling clamp, watchdog, Finder 40.52 enable relay), key switch, 3 isolated BNC bulkheads (Pomona 3846), 2 DA-15 (NorComp 172 series), Hammond 1590E | FT-1 (when ordered) | on top of the PicoScope; [`../control/README.md`](../control/README.md) §12 |
 
 The layer camera, from the model (`ft_model.camera_geometry`, `ft_checks.camera_numbers`; IMX477, f/2.8, circle of
 confusion two pixels):
@@ -572,6 +573,102 @@ track carries the same safety and heater signals where it has the same devices. 
 Each part alone: [as drawn](../img/electrical/parts-drawn.png) and
 [from the makers' files](../img/electrical/parts-maker.png).
 
+### The monitoring parts drawn to the makers' numbers (issue 353, 2026-12-10)
+
+Every monitoring part is now built from its maker's STEP or drawing by our own code in
+[`vendor/monitoring/mon_parts.py`](vendor/monitoring/mon_parts.py). [`FIDELITY.md`](vendor/monitoring/FIDELITY.md)
+grades each part and names its source, and [`vendor/monitoring/README.md`](vendor/monitoring/README.md) says how to
+fetch the makers' files and re-run the checks. `ft_model` takes them through `_add_camera`, `_add_light` and its
+MON4, MON5 and MON8 blocks.
+
+**The optics, checked against the real parts** ([`out/optics.json`](vendor/monitoring/out/optics.json)):
+- **Camera.** On FT-1T3, MK-19's level Ø20 aperture cut the far corners of the blanks: margin -2.9 mm, with the 8 mm
+  lens at 36.6 deg. The port is now MK-19b, bored along the camera's axis, and every aperture clears:
+  - FT-1T3: at least 2.1 mm (the door's Ø28 hole, its inner face);
+  - the Ø40 views, 2.5 deg off the port's axis: at least 5.3 mm;
+  - the cube: at least 3.7 mm, at the 25 mm lens's own Ø17.8 front aperture (Computar's drawing; the first estimate's
+    Ø20 gave 4.8).
+
+  The real lenses' entrance pupils sit 34.1 mm (8 mm lens), 39.5 mm (16 mm) and 34.6 mm (25 mm) above the port, which
+  the sight lines now use; `camera_geometry`'s distance still assumes 25 mm (the corrected numbers, left for the merge:
+  [`extensions.md`](vendor/monitoring/extensions.md#the-cameras-distance-with-the-real-pupils-for-the-merge-session)).
+- **Laser safety.** The fused-silica port windows pass 1070 nm. A FESH1000 (OD > 5) in each port, the camera's and both
+  lights', keeps a port closed to the beam's scatter with the camera or LED off it. An open Ø22 port would pass on
+  the order of 0.5 W from the plate (Lambertian estimate).
+- **Lights.** The ACL2520U collimated each LED into a Ø22 beam that lit 0-39 % of the field. With the condenser and
+  the SM1L10 dropped, each MCWHL7 sits on an SM1T2 in its MK-21a block, and its cone lights 100 % of the field in
+  every state except MON3 on FT-1T3. That light reaches 71 %, because the T3's far corners at x ±52 fall outside the
+  cone allowed by the block's Ø22 bore and the box wall's Ø28 hole; MON2 lights all of it.
+- **Photodiode.** The Ø500 µm pinhole sees 2.54 mm on the plate through the f-theta. The dichroic's clear aperture
+  leaves 4.3 mm round the 5 mm beam at 45 deg. Drawn to the makers' drawings, the branch's first draw could not be
+  built: it put the PDA36A2 behind a 4 mm stub that isn't a real part, and drew the ST1XY-S's back plate on the far side
+  as a carriage. Now the P500K sits in the PDA36A2's own SM1 adapter, foil side to the light, held on the PDA's boss
+  by an SM1T2 that screws 3.9 mm into the ST1XY-S's carriage. Its foil is 2.69 mm in front of the 3.6 mm die, so even
+  an f/2 cone leaves a Ø1.9 spot on it; the first draw's 7.2 mm would have left Ø4.2. The FESH1000 and FBH700-40 now
+  sit in the collimated return ahead of the doublet, not in its f/2 cone, and the doublet's focus is on the foil.
+
+**Second pass on the lowest grades** ([`FIDELITY.md`](vendor/monitoring/FIDELITY.md)). No D is left. MON10's key
+switch, the last one, is now Comepi's ECX4410 with its flange and an N.O. block, drawn from AutomationDirect's
+drawings (B). Its key comes out only in OFF, as §12 of the control README needs. The box's drafted wall is spot-faced
+Ø32 inside for it.
+- The 25 mm M2514-MP2 is drawn from Computar's drawing (B). The first estimate had it Ø34 with an M27 filter thread;
+  it is Ø33.5 with M30.5 × 0.5.
+- The 16 mm lens is drawn from its datasheet's drawing (B), which a reseller hosts. Drawn from a photo, it had 45 mm
+  from the front face to the flange, but the drawing gives 50.00. So in FT-0 and with the Ø40 and Ø25 beds, the camera
+  now sits 5 mm farther out along its axis. The lens's front face and pupil don't move.
+- The camera's post is drawn as bought: a TR50/M with the 16 and 25 mm lenses, and a TR30/M on FT-1T3, where the 8 mm
+  lens holds the camera lower. `parts.csv` listed "TR30/M or TR50/M" without saying which goes where, and on FT-1T3 a
+  TR50/M runs into the camera. MON1 now has the TR50/M and MON1b the TR30/M.
+- MON5's cable is RG58C/U with Pomona's BNC plug (B).
+- MON6: omega.com and McMaster still block the runner, so the parts come from makers whose pages it can read:
+  - Labfacility XE-3450-001 silicone patches, wrapped on the beam tube and the window ring (C);
+  - the box-air probe through a Swagelok SS-100-61BT bulkhead union, bored through (B). The box's 1.9 mm wall can't
+    carry a 1/8 NPT male connector, which needs a tapped hole.
+- MON10: NorComp 172-series DA-15s, measured on their STEP files (A), and Pomona 3846 isolated BNC bulkheads (B).
+  These take panels up to 4.45 mm, so the 1590E's 5.2 mm wall is spot-faced from inside at each one.
+
+**L9b, the laser's step response at S2** (new; issue 353's extension E4; an option at qty 0 in `parts.csv`). A
+Thorlabs DET10A2 with an SM1L20 hood looks into the beam dump's mouth from 25 deg up, 110 mm away, on a TR75/M post,
+an SWC/M swivel clamp and a TR20/M arm. While S2 runs full power into the dump, it reads the laser's delay and rise off
+the scatter, so the closed loop's model of the laser starts from a measurement. The expected signal is about 1 µA for
+50 W in the dump, if the mouth scatters 1 % of the beam: no ND filter, and a VT2 terminator near 1 kΩ. The light
+budget, the placement and its limits are in
+[`FIDELITY.md`](vendor/monitoring/FIDELITY.md#l9b-the-step-response-fixture-at-s2-new-issue-353s-extension-e4).
+`ft_checks.py S2`: 57 parts, 0 clashes, the same 9 designed contacts, 0 beam hits.
+
+**Interference:** the monitoring parts against everything, in S1, S2, FT-0, FT-1 (T3, Ø40, Ø25, the Thorlabs piston)
+and FT-1V: 0 clashes. The one contact is the AE cable on its sensor, as designed. The beam path is clear. Two fixes
+came out of the full run:
+- On full-length ER2 rods the restacked PDA36A2 reached 2.8 mm into the gantry's -x diagonal brace. The rods are now
+  cut to 45 mm (the cut end in MK-22a's set-screw holes), which leaves it 3 mm clear.
+- The AE hold-down's L lay on MK-15's top face, which comes within 3 mm of the rod gland plate at the top of the
+  stroke, and left 1.0 mm. It is now a bridge screwed to the AE face above the sensor (MK-15d, one new M3 tap in
+  MK-15c), 0.5 mm under the top face.
+
+**The beam tube past MK-19b** ([`out/tube_path.json`](vendor/monitoring/out/tube_path.json)). `ft_checks` slides each
+half-shell of the beam tube's center section straight out 60 mm. In FT-1 the -x half meets MK-19b 56 mm out: any port
+whose window and filter sit square to a 36.6 deg line of sight rises to z 170-176 on the side facing the tube, above
+the section's bottom at 163.5. The boss is already cut to an SM1 tube's wall (Ø30.5) and the thread to what the filter
+and its ring need; the old flat ring let it pass, and vignetted the T3's corners. The +x half comes straight out, and
+then the -x half turns 180 deg about the tube's axis, through the space the tube itself filled, and leaves the same
+way: 0 contacts. The procedure is therefore +x half first, then the -x half turned and slid out +x.
+
+**Doors:** the box door opens 26 deg before its latch meets the beam tube's lens collar (MK-10); the camera on its post
+no longer touches the hurrySCAN's mirror block, which stopped it at 25 deg. The cube's door opens to 90 deg.
+
+**Sight lines** (the real pupil and LED emitters; hopper at the right park): the camera sees 100 % in every state, as
+before. MON2 lights 100 %. MON3 lights 90.8 % (FT-0, the Ø40) and 66.7 % (FT-1T3), as before, and 90.8 % in FT-1V,
+which was 92.7 % with the old emitter guess.
+
+**Before and after** (`vendor/monitoring/render_parts.py`; gray is the model before, color after):
+
+![MON1 camera, FT-1](vendor/monitoring/img/mon1-camera-ft-1.png)
+![MON2 light, FT-1](vendor/monitoring/img/mon2-light-ft-1.png)
+![MON4 photodiode, FT-1](vendor/monitoring/img/mon4-photodiode-ft-1.png)
+![MON10 closed-loop box](vendor/monitoring/img/mon10-closed-loop-box.png)
+![MON6 patch thermocouples, FT-1](vendor/monitoring/img/mon6-patches-ft-1.png)
+![L9b step-response fixture, S2](vendor/monitoring/img/l9b-step-response-s2.png)
+
 ## Opening the box, and moving from the box to the cube
 
 The video worker collision-checked assembly paths on round 1's model and found three problems. Round 2's answers:
@@ -581,7 +678,10 @@ The video worker collision-checked assembly paths on round 1's model and found t
    and the tube's centre section is two half-shells held by two toggle clamps. Both of its ends sit over Ø50 mm
    spigots *inside* the bore (3 mm overlap, light-tight), one on the window flange and one under the collar, and the
    window-stack screws are countersunk flush. So each half-shell slides straight off sideways with no lift:
-   FT-1: the 123.5 mm section's half-shells slide out along x, no contact over 60 mm; FT-1V: the 23.7 mm section's half-shells slide out along y, no contact over 60 mm. Then the door opens to 24 degrees (26 with the camera unclipped; #350: 21 and 25, on the hinges' L-pins). `build(..., lid_open=True)` draws it.
+   FT-1: the 123.5 mm section's +x half-shell slides out along x with no contact over 60 mm; the -x half meets the
+   camera's port block (MK-19b, issue 353) 56 mm out, so it turns 180 deg about the tube's axis and leaves the same
+   way, with no contact ([`out/tube_path.json`](vendor/monitoring/out/tube_path.json)). FT-1V: the 23.7 mm section's
+   half-shells slide out along y, no contact over 60 mm. Then the door opens to 21 degrees on the hinges' L-pins (25 with the camera unclipped; #350). `build(..., lid_open=True)` draws it.
 2. **FT-0's film applicator didn't fit between the nozzle and the collector** (70 mm against 54 mm). FT-0 spreads its
    layers with a 48 mm spreader bar (48 x 12 x 30 mm, ground edge) that rides on the block top between them, with the
    layer depth set by the plate's recess under the block top (shims under the FT-0 collar). parts.csv M4 should

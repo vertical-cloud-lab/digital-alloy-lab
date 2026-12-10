@@ -16,7 +16,7 @@ class S(str, Enum):
     SCAN = "SCAN"                     # the layer's list on the RTC5
     LOG = "LOG"
     DWELL = "DWELL"                   # wait for the plate to come back under setpoint + dwell_band_K
-    HOLD = "HOLD"                     # wait for O2 or box air before a layer
+    HOLD = "HOLD"                     # wait for O2 or box air before a layer, or for a person on a closed-loop proposal
     DONE = "DONE"
     COOLDOWN = "COOLDOWN"             # heaters off, argon at the idle flow, until the plate < open_plate_C
     VENT = "VENT"                     # argon off, slow air through the inlet filter until O2 >= 19.5 %
@@ -32,13 +32,13 @@ ALLOWED = {
     S.HEAT: {S.HOME},
     S.HOME: {S.READY},
     S.READY: {S.HOLD, S.PLATE_STEP, S.RECOAT_RETURN},
-    S.HOLD: {S.RECOAT_RETURN, S.PLATE_STEP, S.HOLD},
-    S.RECOAT_RETURN: {S.PLATE_STEP},
+    S.HOLD: {S.RECOAT_RETURN, S.PLATE_STEP, S.HOLD, S.SCAN, S.DWELL},
+    S.RECOAT_RETURN: {S.PLATE_STEP, S.SPREAD},
     S.PLATE_STEP: {S.SPREAD},
-    S.SPREAD: {S.SCAN, S.DWELL},
+    S.SPREAD: {S.SCAN, S.DWELL, S.HOLD, S.RECOAT_RETURN},
     S.SCAN: {S.LOG},
     S.LOG: {S.DWELL, S.HOLD, S.RECOAT_RETURN, S.DONE},
-    S.DWELL: {S.SCAN, S.HOLD, S.RECOAT_RETURN, S.DONE},
+    S.DWELL: {S.SCAN, S.HOLD, S.RECOAT_RETURN, S.DONE, S.DWELL},
     S.DONE: {S.COOLDOWN, S.STOPPED},
     S.COOLDOWN: {S.VENT, S.STOPPED},
     S.VENT: {S.SAFE_TO_OPEN},
@@ -46,6 +46,8 @@ ALLOWED = {
     S.SAFE_STOP: {S.STOPPED, S.COOLDOWN},
     S.STOPPED: set(),
 }
+# Closed loop (README §12) adds: SPREAD -> HOLD (a person on the proposals) -> SCAN or DWELL; a second spread
+# (SPREAD or HOLD -> RECOAT_RETURN -> SPREAD, the plate not stepped); an accepted extra dwell before the thermal one.
 # SAFE_STOP is reachable from every state except STOPPED.
 for _s in S:
     if _s not in (S.STOPPED, S.SAFE_STOP):

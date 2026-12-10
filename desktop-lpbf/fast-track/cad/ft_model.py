@@ -69,6 +69,8 @@ import ef_saginaw as EFS  # noqa: E402
 import ef_tslot as EFT  # noqa: E402
 sys.path.insert(0, str(HERE / "vendor" / "gas-vacuum"))
 import gv_model as GV  # noqa: E402  (#351: the gas, vacuum and O2 parts, placed by their ports)
+sys.path.insert(0, str(HERE / "vendor" / "monitoring"))
+import mon_parts as MOP  # noqa: E402  (issue 353 as MOP: #349 has MP: the monitoring parts drawn to the makers' numbers)
 
 V = cq.Vector
 IN = 25.4
@@ -481,6 +483,10 @@ MON = {
                  "gate, layer sync, spares)"),
     "MON9": dict(first="S2", what="thermocouple logger: MCC 134 4-channel HAT on the Pi I/O node (parts.csv row C3); "
                  "no geometry"),
+    "MON10": dict(first="FT-1", what="closed-loop box (option, PR 266 closed-loop.md route A): Red Pitaya STEMlab "
+                  "125-14 Gen 2 and our front-end board (0-10 V stage, photodiode buffers, power-ceiling clamp, watchdog, "
+                  "Finder 40.52 enable relay whose NC contacts carry the recipe path) in a Hammond 1590E with the enable "
+                  "key switch; on top of the PicoScope"),
 }
 
 STATES = ("S1", "S2", "FT-0", "FT-1", "FT-1V")
@@ -659,8 +665,12 @@ def camera_geometry(state, bed=None):
     tilt = math.degrees(math.acos(u[2]))
     px = 1.55e-3 / m * 1000                                         # um per pixel at the plate, across the tilt
     sch = math.degrees(math.atan(m * math.tan(math.radians(tilt))))
-    return dict(W=W, u=u, tilt_deg=tilt, dist_mm=dist, f_mm=f, m=m, um_px_across=px,
-                um_px_along=px / math.cos(math.radians(tilt)), field_mm=(6.287 / m, 4.712 / m), scheimpflug_deg=sch)
+    out = dict(W=W, u=u, tilt_deg=tilt, dist_mm=dist, f_mm=f, m=m, um_px_across=px,
+               um_px_along=px / math.cos(math.radians(tilt)), field_mm=(6.287 / m, 4.712 / m), scheimpflug_deg=sch)
+    out["port_u"] = u if state == "FT-1V" or b == "t3" else camera_geometry("FT-1", "t3")["u"]   # MK-19b's axis: the
+    #                                                               box's port is bored for the T3 view (issue 353)
+    out["pupil_s"] = MOP.camera_stack(out)["s_pupil"]                # the real lens's entrance pupil along u (issue 353)
+    return out
 
 
 # --------------------------------------------------------------------------------------------------
@@ -1143,13 +1153,13 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     yk = lay + P["head_side"][1] + LO.HS25["conn_y"]   # #348: from the sockets' plugs on the entrance face (route #352's)
     hcab = polyline_pipe([(xe - 57.0, yk, hb + 140), (xe - 75.0, yk, hb + 200), (xe - 75.0, yk + 60, hb + 240)], 4.0)
     add("Head cables and hoses (DB-9, DB-25, water, air)", hcab, C["cable"], "L7", "optics")
-    if monitoring and mon("MON4"):
-        xm4 = xb0 - 11.0     # #348: past the mirror's kinematic mount on the block's chamfer (8-14 mm clears it and the
-                             # left diagonal brace); #353: an SM1 adapter on the mount's oval window closes the gap
-        pd = [tube(15.25, 12.7, (xm4 - 55, y_in, z_in), "x", 55),                       # SM1 tube: filters + lens
-              box(xm4 - 55 - 23, xm4 - 55, y_in - 25, y_in + 25, z_in - 35.5, z_in + 35.5)]  # PDA36A2 (est. 71 x 50 x 23)
-        add("Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B, pinhole, PDA36A2 (MON4)", comp(pd),
-            C["thor"], "MON4", "monitoring")
+    if monitoring and mon("MON4"):                     # the real branch (vendor/monitoring/mon_parts.py, issue 353)
+        xm4 = xb0 - 11.0     # #348's note: past the input mirror's kinematic mount on the block's chamfer, so the branch
+        # starts 11 mm further out, on an SM1 adapter in the mount's oval window (#363's merge)
+        for nm, sh, ck, pid, op in MOP.photodiode_parts((xm4, y_in, z_in))[0]:
+            add(nm, sh, C[ck], pid, "monitoring", opacity=op)
+        add("Photodiode branch: SM1 adapter in the input mirror mount's oval window, 11 mm (Thorlabs SM1 class, est.; MON4)",
+            tube(15.25, 12.7, (xm4, y_in, z_in), "x", 11.0 - 0.5), C["thor"], "MON4", "monitoring")
 
     # ---------------- S1: target on the deck plate, the deck on the support rails ----------------
     # the box's deck (S1 on) is 306 mm long: it carries the whole X-LSM150B and reaches the box's four panel studs;
@@ -1227,6 +1237,10 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                      LO.place(LO.tc_tee(), (xr_, ytr, zr), (0, -1, 0), (1, 0, 0))])         # out (return)
         add("Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega TC-T-NPT-U-72 probe in each, in and out",
             tees, C["ss"], "L9", "cassette")
+        if monitoring:        # L9b: the laser's step response off the dump's scatter (mon_parts.py, issue 353)
+            rows, _ = MOP.step_fixture_parts((0.0, 0.0, L["deck_top"] + 50.0 - MOP.STEPFIX["below"]), L["deck_top"])
+            for nm, sh, ck, pid, op in rows:
+                add(nm, sh, C[ck], pid, "monitoring", opacity=op)
 
     # ---------------- enclosure: the box (S2, FT-0, FT-1): Saginaw SCE-16EL1208SSLP lid-up ----------------
     bx, by, bz = P["box_in"]
@@ -1248,7 +1262,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             body = body.cut(c__)                         # back), at Brennan's hole sizes
         for gx, gz in (MP.M8_GLAND_XZ, (P["lead_x"], -10.0)):
             body = body.cut(cyl(8.0, (gx, y1 - 1, gz), "y", t + 2))                      # M16 cable glands
-        body = body.cut(cyl(3.2, (40.0, y1 - 1, 30.0), "y", t + 2))                      # air TC fitting
+        body = body.cut(cyl(MOP.SWG["hole"] / 2, (110.0, y1 - 1, 30.0), "y", t + 2))      # air TC's union, 13/64 in.
+        # (x 110, not 40: #352's fan bracket is at x 40, and there a 6 in. probe would cross the fan; #363's merge)
         for k, lg in lights.items():                                                     # light ports
             body = body.cut(cyl(14.0, lg["port_in"], lg["n"], t + 2))
         add("Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)", body, C["ss"], "E1", "enclosure", opacity=0.35)
@@ -1407,10 +1422,10 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             ctr, C["alu_dark"], "MK-10", "enclosure", opacity=0.7)
         add("Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
             box(lax + 68, lax + 92, lay - 10, lay + 10, lb - 2, lb + 16), C["yellow"], "S5", "safety")
-        if monitoring and mon("MON6"):
-            tcs = [box(tx + tube_ro, tx + tube_ro + 2.0, ty - 6, ty + 6, t0 + 5, t0 + 15),
-                   box(wx - 6, wx + 6, wy - ro - 2.0, wy - ro, z + 2, z + 8)]
-            add("Surface thermocouples: beam tube, window ring (MON6)", comp(tcs), C["mon"], "MON6", "monitoring")
+        if monitoring and mon("MON6"):                  # Labfacility XE-3450-001 patches (mon_parts.py, issue 353)
+            tcs = [MOP.patch_on((tx, ty, t0 + cs_len / 2), (0, 0, 1), (1, 0, 0), tube_ro),    # wrapped: 30 round, 15 along
+                   MOP.patch_on((wx, wy, z + 0.5 + MOP.PATCH["W"] / 2), (0, 0, 1), (0, -1, 0), ro)]
+            add("Surface thermocouples: beam tube, window ring (MON6)", comp(tcs), C["silicone"], "MON6", "monitoring")
 
     # ---------------- cassette (FT-0 on) ----------------
     if has_cassette:
@@ -1548,9 +1563,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             gland = [cyl(11.0, (gx, y1 + t, gz), "y", 10)
                      for gx, gz in (MP.M8_GLAND_XZ, (P["lead_x"], -10.0))]
             add("IP68 cable glands M16 (2, back wall)", comp(gland), C["black"], "H3", "enclosure")
-        if monitoring and mon("MON6") and has_box:
-            add("Box-air thermocouple and fitting (MON6)", cyl(0.79, (40.0, y1 - 60, 30.0), "y", 60).fuse(
-                cyl(7.0, (40.0, y1 + t, 30.0), "y", 10)), C["mon"], "MON6", "monitoring")
+        if monitoring and mon("MON6") and has_box:      # Swagelok SS-100-61BT through the wall (mon_parts.py, issue 353)
+            for nm, sh, ck, pid, op in MOP.box_air_parts((110.0, y1, 30.0), (0.0, -1.0, 0.0), t):   # x 110: #352
+                add(nm, sh, C[ck], pid, "monitoring", opacity=op)
 
     # ---------------- recoater (FT-1: Zaber X-LSM150B; FT-1V: X-LSM100B) ----------------
     if has_stages:
@@ -1641,12 +1656,13 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                              (12, -28, plat_top + 14)], 2.5)
         nh = {"t3": 8, "d40": 4, "d25": 2}[bed]
         add(f"Lead pigtail, {nh} heater + 2 TC wires", pig, C["cable"], "H3", "drive", "piston")
-        if monitoring and mon("MON5"):
-            ae = cyl(10.0, (32, -8, plat_top + 28), "x", 22).fuse(cyl(3.0, (54, -8, plat_top + 28), "x", 8))
-            add("AE sensor on the rod-end block, R15I-AST class (MON5)", ae, C["mon"], "MON5", "monitoring", "piston")
-            aec = polyline_pipe([(62, -8, plat_top + 28), (80, -8, plat_top + 20), (95, -40, plat_top - 20),
-                                 (95, -70, plat_top - 50)], 2.0)
-            add("AE cable to the decoupler (MON5)", aec, C["cable"], "MON5", "monitoring")
+        if monitoring and mon("MON5"):                 # R15I-AST and its hold-down (mon_parts.py, issue 353)
+            rows, pe = MOP.ae_parts(32.0, -2.0, plat_top + 14.4, plat_top + bh)
+            for nm, sh, ck, pid, op in rows:
+                add(nm, sh, C[ck], pid, "monitoring", "piston", opacity=op)
+            aec = polyline_pipe([(pe[0], pe[1] + 2.0, pe[2]), (pe[0], pe[1] - 12.0, pe[2] - 4.0),
+                                 (80, -70, plat_top - 20), (95, -70, plat_top - 50)], MOP.RG58["od"] / 2)
+            add("AE cable to the decoupler, RG58C/U (MON5)", aec, C["cable"], "MON5", "monitoring")
         hcab = polyline_pipe([(20, -36, plat_top + 14), (20, -60, plat_top + 6), (40, -85, plat_top - 30),
                               (60, -85, plat_top - 70)], 3.0)
         add("Heater and TC cable to the controller (H2)", hcab, C["cable"], "H2", "drive")
@@ -1690,9 +1706,11 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         _add_camera(add, state, cam, has_box, L)
     for k, lg in lights.items():
         _add_light(add, k, lg, has_box)
-    if monitoring and mon("MON8"):
-        add("Digitizer, PicoScope 4824A class (MON8, envelope est.)", box(440, 630, -210, -40, zb, zb + 40), C["blue"],
-            "MON8", "monitoring")
+    if monitoring and mon("MON8"):                     # PicoScope, closed-loop box, LED drivers (mon_parts.py)
+        for nm, sh, ck, pid, op in MOP.bench_parts(zb):
+            if (pid == "MON10" and not mon("MON10")) or (nm.startswith("LED drivers") and not mon("MON2")):
+                continue
+            add(nm, sh, C[ck], pid, "monitoring", opacity=op)
 
     # ---------------- gas, O2 and safety outside (FT-0 on for gas; S2 on for safety) ----------------
     if i_state >= STATES.index("S2"):
@@ -1791,54 +1809,26 @@ def light_geometry(state):
         nvec = (-1.0, 0.0, 0.0) if lg["n"] == "-x" else (0.0, -1.0, 0.0)
         lg["port_in"] = tuple(c + 1.0 * nc for c, nc in zip(lg["port_in"], (-nvec[0], -nvec[1], 0.0)))
         lg["port_out"] = lg["port_in"]
+        wall_t = P["cube_plate_t"] if state == "FT-1V" else P["box_t"]
+        lg["src"] = MOP.light_emitter(lg, wall_t)                # the MCWHL7's emitter (issue 353)
     return out
 
 
 def _add_light(add, key, lg, has_box):
-    """Port ring on the wall (box) and the LED stack along the light's axis, outside the enclosure."""
-    p, u = lg["port_in"], lg["u"]
-    wall_t = P["box_t"] + 2.0 if has_box else P["cube_plate_t"] + 2.0
-    el = math.radians(lg["el"])
-    s0 = (wall_t + 6.0 + 20.0 * math.sin(el)) / math.cos(el) + 3.0   # stack starts clear of the wall and the port ring
-    st = cq.Solid.makeCylinder(15.25, 30.0, V(0, 0, s0), V(0, 0, 1)).fuse(
-        cq.Solid.makeCylinder(17.0, 22.0, V(0, 0, s0 + 30.0), V(0, 0, 1))).fuse(
-        cq.Solid.makeCylinder(20.0, 16.0, V(0, 0, s0 + 52.0), V(0, 0, 1)))
-    s = _place_axis(st, p, u)
-    # world-aligned port ring on the outside of the wall
-    if lg["n"] == "-x":
-        ring = cyl(22.0, (p[0] - wall_t + 1.0 - 6.0, p[1], p[2]), "x", 6.0).cut(cyl(15.0, (p[0] - 40, p[1], p[2]), "x", 80))
-    else:
-        ring = cyl(22.0, (p[0], p[1] - wall_t + 1.0 - 6.0, p[2]), "y", 6.0).cut(cyl(15.0, (p[0], p[1] - 40, p[2]), "y", 80))
-    name = "Raking light from -x, 15 deg: LED, condenser tube" if key == "MON2" else "Raking light from -y, 30 deg: LED, condenser tube"
-    add(f"{name} ({key})", s, C["mon"], key, "monitoring")
-    add(f"Light port ring and window (MK-21, {key})", ring, C["alu"], "MK-21", "monitoring")
+    """The MK-21a light-port block on the wall (box) or plate (cube), its window, and the light screwed into it: an
+    SM1L10 with the ACL2520U condenser, an SM1T2 and the MCWHL7 (vendor/monitoring/mon_parts.py, issue 353)."""
+    rows, _ = MOP.light_parts(key, lg, P["box_t"] if has_box else P["cube_plate_t"])
+    for nm, sh, ck, pid, op in rows:
+        add(nm, sh, C[ck], pid, "monitoring", opacity=op)
 
 
 def _add_camera(add, state, cam, has_box, L):
-    """Camera port (MK-19) on the box door or the cube top plate, and the camera stack along its line of sight."""
-    W, u = cam["W"], cam["u"]
-    zt = W[2]
-    port = tube(22.0, 13.0, (W[0], W[1], zt), "z", 7.0).cut(cyl(12.95, (W[0], W[1], zt + 2), "z", 6))
-    add("Camera port ring with a Ø1 in. window and cover slide (MK-19)", port, C["alu"], "MK-19", "monitoring")
-    add("Camera port window, Ø25.4 x 3 fused silica", cyl(12.7, (W[0], W[1], zt + 2), "z", 3.0), C["glass"], "MK-19",
-        "monitoring", opacity=0.5)
-    # the stack along u (local z), starting 20 mm along the axis from the window (clear of the port ring)
-    s0 = 20.0
-    st = [cq.Solid.makeCylinder(15.25, 12.0, V(0, 0, s0), V(0, 0, 1)),                    # FESH1000 in an SM1 tube
-          cq.Solid.makeCylinder(17.0, 30.0, V(0, 0, s0 + 12), V(0, 0, 1)),               # C-mount lens (est. Ø34 x 30)
-          cq.Solid.makeCylinder(19.0, 6.0, V(0, 0, s0 + 42), V(0, 0, 1)),                # Scheimpflug wedge (MK-20)
-          cq.Solid.makeCylinder(18.25, 10.0, V(0, 0, s0 + 48), V(0, 0, 1)),              # HQ camera C/CS mount
-          cq.Solid.makeBox(38.0, 38.0, 18.0, V(-19, -19, s0 + 58))]                      # HQ camera board
-    stack = comp([_place_axis(x, W, u) for x in st])
-    add("Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)", stack, C["mon"], "MON1", "monitoring")
-    # post and clamp (MK-20): a vertical post outboard of the camera, an arm to the mount ring
-    mr = tuple(W[i] + (s0 + 53.0) * u[i] for i in range(3))
-    hdir = _unit((u[0], u[1], 0.0))
-    px_, py_ = mr[0] + 32.0 * hdir[0], mr[1] + 32.0 * hdir[1]
-    post = cyl(6.0, (px_, py_, zt), "z", mr[2] - zt + 6.0)
-    arm = polyline_pipe([(px_, py_, mr[2]), (mr[0] + 19.0 * hdir[0], mr[1] + 19.0 * hdir[1], mr[2])], 5.0, smooth=False)
-    foot = cyl(12.0, (px_, py_, zt), "z", 4.0)
-    add("Camera post, arm and foot (MK-20)", comp([post, arm, foot]), C["alu_dark"], "MK-20", "monitoring")
+    """Camera port (MK-19b block with its window and FESH1000) on the box door or the cube top plate, the camera along
+    its line of sight (lens, MK-20c wedge, HQ camera) and its post (MK-20a foot, TR post, SWC/M swivel clamp, TR30/M
+    arm, AP25E6M): vendor/monitoring/mon_parts.py (issue 353)."""
+    rows, _ = MOP.camera_parts(cam)
+    for nm, sh, ck, pid, op in rows:
+        add(nm, sh, C[ck], pid, "monitoring", opacity=op)
 
 
 def bom_by_state():

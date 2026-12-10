@@ -154,7 +154,10 @@ class Laser:
 
     def setpoint_pct(self, P: float) -> float:
         """Laser setpoint (% of maximum current) for P watts, interpolated in the calibration table and clamped to
-        [min_setpoint_pct, 100]. P <= 0 returns 0 (the gate is off anyway)."""
+        [min_setpoint_pct, 100]. P <= 0 returns 0 (the gate is off anyway). A power that is not a finite number is
+        an error: NaN compares False with everything, and would come out as full power."""
+        if not math.isfinite(P):
+            raise ValueError(f"laser power {P!r} W is not a finite number")
         if P <= 0:
             return 0.0
         pts = sorted(self.calibration, key=lambda t: t[1])

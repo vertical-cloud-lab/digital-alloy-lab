@@ -806,7 +806,7 @@ def sight_lines(state, bed=None):
     zb = L["dz"]
     tr = travel_needed(state, bed)
     cam = M.camera_geometry(state, bed)
-    pupil = tuple(cam["W"][i] + 30.0 * cam["u"][i] for i in range(3))   # lens front ~30 mm along the axis
+    pupil = tuple(cam["W"][i] + cam.get("pupil_s", 30.0) * cam["u"][i] for i in range(3))   # the lens's entrance pupil
     lights = M.light_geometry(state)
     t3 = M.bed_of(state, bed) == "t3"
     pts = [(x, y, zb) for (x, y) in (_rect_points(*M.field_rect(state, bed)) if t3 else _plate_points())]
@@ -819,7 +819,7 @@ def sight_lines(state, bed=None):
         f_cam, _ = _visible(mesh, pts, pupil)
         row = dict(camera_sees_pct=round(100 * f_cam, 1))
         for k, lg in lights.items():
-            src = tuple(lg["port_in"][i] + 30.0 * lg["u"][i] for i in range(3))
+            src = lg.get("src") or tuple(lg["port_in"][i] + 30.0 * lg["u"][i] for i in range(3))
             f, _ = _visible(mesh, pts, src)
             row[f"{k}_lights_pct"] = round(100 * f, 1)
         out[f"hopper at the {park} (hx {hx:.1f})"] = row

@@ -321,8 +321,8 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
   20 L/min). Whether a purge alone is enough is still for FT-0's O₂ log to answer.
 - **4, staffing the shop:** FT-1T3's pieces add 44–90 shop hours (139 at the high allowances), and the block's bore
   goes out for wire EDM (6–16 working days, estimated, not quoted).
-- **6, monitoring from FT-0:** the T3 plate needs the 8 mm camera lens (MON1b, $164–250); the 16 mm one stays for the
-  Ø40.
+- **6, monitoring from FT-0:** the T3 plate needs the 8 mm camera lens and a shorter post (MON1b, $170–256); the 16 mm
+  lens stays for the Ø40.
 - **8, the Ø40 plate and 15 mm builds:** FT-1T3 makes the 112 × 51 mm plate FT-1's default, with 11 mm builds. The
   Ø40 stays as a hand swap and a Ø25 sleeve is new.
 - **10, who sends the day-0 requests:** [`day0/`](day0/README.md) has new ones: a wire-EDM quote, the Harris
@@ -443,13 +443,14 @@ The parts that make the machine slow come from requirements a first machine does
 | **FT-0** | **Single-track bench**: used laser chain over a heated plate in a stainless box, hand-spread layers | **$22.7k–39.7k** ($18.0k–33.3k without monitoring) | **2.4–6.9 wk** | single layers and pads only | 100–1000 ppm (flow) | Ø40, 200 °C | the used laser's condition | **do first** |
 | **FT-1** | **Purge-box LPBF**: FT-0 plus a heated well, a piston stage and a hopper-blade stage | **$30.6k–49.8k** ($25.4k–42.2k without monitoring) | **3.2–9.0 wk** | **4.2–11.0 wk** at 5–8 shop h a day; 3.5 wk with two people full time in the shop for 11 days | 100–1000 ppm (flow) | Ø40 well, 200 °C | shop hours; approvals; hopper flow with fine Al | **recommended** |
 | FT-1V | FT-1 in a stock vacuum cube with a pump-purge kit | $42.1k–63.5k | 3.9–10.8 wk | 4.9–12.8 wk | < 100 ppm in 2–3 cycles | Ø40 well, 200 °C | stages and grease under vacuum; two POs | if O₂ below 100 ppm is required from day 1 |
-| E | Laser engraver as the base (PR 266 §1b) | $7.5k–9.5k for a 200 W MOPA engraver | – | – | – | add-on | pulsed only: Monport's GT 200W has no CW or quasi-CW mode, and its board is closed (Sterling's 2026-11-19 update) | no: with a CW laser swapped in it becomes FT-0 with marking-grade optics |
-| F | Buy a commercial desktop unit (AO Metal A30, Xact XM200C, ...) | $59k–130k (PR 266 §2.2) | vendor lead time + PO and any bid steps | – | ≤ 1000–3000 ppm typical | none listed on the desktop units | lead times not published; no heated plate | the go/no-go fallback, not a 6-week route |
+| E | Laser engraver as the base (PR 266 §1b) | $7.5k–9.5k for a 200 W MOPA engraver | – | – | – | add-on | pulsed only: Monport's GT 200W has no CW or quasi-CW mode, and its board is closed (Sterling's 2026-11-19 update) | **dropped** (PR 266's [`decisions.md`](../decisions.md) items 22 and 3, 2026-12-09): pulsed only, and the engravers' sources are PRC-made |
+| F | Buy a commercial desktop unit (AO Metal A30, Xact XM200C, ...) | $59k–130k (PR 266 §2.2) | vendor lead time + PO and any bid steps | – | ≤ 1000–3000 ppm typical | none listed on the desktop units | lead times not published; no heated plate | a cost comparison only: there is no go/no-go point and no commercial fallback; the lab builds its own machines (PR 266's [`decisions.md`](../decisions.md) item 6) |
 | G | Reduced-build-volume insert in BYU's Concept Laser M2 | an insert, ~$1k–5k (estimate) | 2–6 wk (estimate; depends on that lab) | same | the M2's | check whether the M2 has one | the lab's willingness, warranty and schedule | ask this week |
 | H | Outside builds (service bureau with a reduced build volume; the University of Utah's Aconity MIDI, ~1 kg fill) | per build | 1–3 wk per build (estimate) | same | theirs | theirs | 0.25–1 kg of powder per alloy; no in-situ data | only for one specific alloy |
 
 A's weeks are `lead-times.md`'s 10.3–11.5 weeks to an assembled machine plus 1–2 weeks of commissioning (estimate). FT-0,
-FT-1 and FT-1V come from `fast_track.py`. E, F, G and H are not costed in detail.
+FT-1 and FT-1V come from `fast_track.py`. E, F, G and H are not costed in detail. FT-1's coupons feed PR 266's open
+questions (section 4); they don't decide whether PR 266's machine is built.
 
 ## 3. FT-1 in detail
 
@@ -580,7 +581,17 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
      RTC4, its water-cooled aperture, and the focal length of its own objective, with the guide laser only;
   6. back reflection (round 2): with the head 30 mm in front of the plate's centre, 50 W on a bead-blasted plate while
      the supervisor watches the laser's back-reflection status bit; ask IPG, with the serial number, whether this unit
-     has back-reflection protection.
+     has back-reflection protection;
+  7. the country of manufacture on its rating label (2026-12-09: no PRC-made laser, new or used; used purchases are
+     fine, PR 266's [`decisions.md`](../decisions.md) item 3). The listing states neither the country nor which IPG
+     plant built the unit, so ask the seller for a photo of the label before paying, and read it again on arrival;
+  8. the analog power input's step response (2026-12-09, for closed-loop control): whether this unit has the input at
+     all, or takes its power only over RS-232 ([`control/`](control/README.md) §5), and how fast its output follows a
+     10–90 % step, timed with a fast photodiode into the dump (NIST measured 50–60 µs on a YLR-1000-SM; the 2007 YLR-SM
+     sheet lists the YLR-500-SM at only 0–5 kHz modulation). Without the input, the in-layer mode acts on the gate
+     instead ([`control/`](control/README.md) §12).
+- **This laser is FT-1's** (PR 266's [`decisions.md`](../decisions.md) item 2): it is tested inside its return window
+  as above, and PR 266's machine budgets a new single-mode laser later.
 - **Scan-card software** (the RTC4 DLL and correXion) comes from SCANLAB's download portal after registration. **A
   64-bit RTC4 DLL exists** (round 3): SCANLAB's own loader `RTC4expl.cpp` (2013) loads `RTC4DLLx64.DLL` on 64-bit
   Windows, and SCANLAB's download page still carries an RTC4 package (2023.11.02); see [`control/`](control/README.md)
@@ -775,13 +786,28 @@ sit on 2 mm PEEK base plates. Its 4 + 4 cartridges need a Mean Well HRP-600-24, 
   only to 10,000 ppm).
 - **Alignment and service are Class 4:** a written SOP, the guide laser for alignment, Thorlabs LG1 glasses (confirm
   their OD at 1070 nm with the LSO), and a controlled area.
-- **Aluminium powder** (PR 266 §3.7, NFPA 484):
+- **Aluminium powder** (PR 266 §3.7; NFPA 484 is now NFPA 660, 2025: Chapter 7 for the dust hazard analysis,
+  Chapter 22 for metals, 22.15 for AM):
   - a Class D extinguisher (McMaster 6435T23);
   - the box and stages bonded to ground;
   - powder loaded in a glovebox;
   - the HEPA element bagged out under argon;
   - a respirator when the lid is opened after a build;
-  - a small powder inventory.
+  - a small powder inventory; anyone storing or processing 5 lb or more notifies the local emergency response agency
+    and keeps a written emergency plan (NFPA 660 22.10.1.1);
+  - a vacuum listed for aluminum dust;
+  - fines kept under argon in small, labeled, bonded containers until passivated (PR 266's
+    [`powder-spec.md`](../powder-spec.md) §6, [`safety.md`](../safety.md) §7.4).
+- **What FT-1's powder is held to** (PR 266's [`powder-spec.md`](../powder-spec.md), 2026-12-09): 20–63 µm, at most
+  5 wt% over 63 µm by sieve and 5 vol% under 20 µm by laser diffraction, O ≤ 0.10 %; size, O and H on every atomizer
+  run before runs are blended; flow and density on every lot. A lot that fails the fines cap goes to development
+  builds. FT-1's builds are development builds, so such a lot is still usable here, but its record says so.
+  - FT-1 is the first machine to melt our powder, so its first lots set the specification's provisional numbers. The
+    lot record (powder-spec.md §8) starts with FT-1's first lot: weigh every sieve fraction of the first aluminum run,
+    which replaces the yield estimate (17 % of a run in the cut, PR 175's interval 8–30 %).
+  - The spreading numbers on 20–63 µm are in powder-spec.md §10. Our powder is expected to be coarser than the
+    distribution they assume (D10 36–45 µm), and FT-1's hopper and blade run on the same cut, so FT-1's first layers
+    are the check.
 - **Argon:** a room O₂-deficiency monitor (Macurco OX-6) and the exhaust to the building exhaust.
 - **Ask the LSO and EHS on day 0.** BYU's laser-safety pages need a BYU login; BYU's metal-AM lab already runs a Class 4
   machine on aluminium, so its SOPs and dust hazard analysis are the closest template.
@@ -877,6 +903,12 @@ not the parts, sets FT-1's date: first coupons at 4.2–11.0 weeks, or 3.6–7.1
   - order the McMaster, Digi-Key, Thorlabs and Edmund items and the box;
   - book an argon cylinder;
   - send the LSO the layout and interlock list, and send EHS the powder plan;
+  - **export control** (2026-12-09): FT-1 has a laser (ECCN 2B910.a) and an argon purge (b: an inert gas
+    atmosphere); its coaxial photodiode may count under c.3 as a "radiometer", which the office decides; with
+    closed-loop software (d) FT-1 would meet 2B910 too. Send PR 266's question 8 in
+    [`export-control-closed-loop.md`](../drafts/export-control-closed-loop.md) (and its
+    [`closed-loop.md`](../monitoring/closed-loop.md) §6) to BYU's export control office before FT-1's closed-loop
+    hardware (parts.csv MON10) is ordered. Nobody has been contacted;
   - check the room's power for the laser: it needs its own 208/240 V, 15 A two-pole circuit (rating label 200–240 V,
     10 A); if there is none, file the Physical Facilities request the same day;
   - book the shop: 81–165 hours to FT-1 on CAD v2 ([`fab/`](fab/)), so two people for the first 11 working days if
@@ -1057,7 +1089,11 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
 
 1. FT-0 then FT-1, or straight to FT-1V if below 100 ppm O₂ is required from the start?
 2. Is a purge-only O₂ of 100–1000 ppm acceptable for the first coupons? EOS M 290 work on Al uses a 1000 ppm threshold.
-3. Buy the used laser chain now? The laser, the hurrySCAN 25, the LINOS lens and the **RTC4** (not the RTC5) come to
+3. **Answered (2026-12-09): yes.** Used purchases are allowed on the funds, and the used IPG is FT-1's laser (PR 266's
+   [`decisions.md`](../decisions.md) items 2 and 3); read the country on its label before paying (§3.2, check 7). The
+   purchase's mechanics (PCard or PO, the return) are in PR 266's
+   [`purchasing-used-laser.md`](../drafts/purchasing-used-laser.md), optional. The question was: buy the used laser
+   chain now? The laser, the hurrySCAN 25, the LINOS lens and the **RTC4** (not the RTC5) come to
    about $4.1k–5.5k with freight and a collimator if needed; three of the four are returnable, and every route uses
    them, including PR 266's. **L1's listing ended on 2026-12-06** (#348); the backup L1b was still listed on
    2026-12-10. Both are water-cooled, so either needs the chiller (L10). SCANLAB's RTC4 package has a 64-bit DLL (round 3); ask the seller whether the card's
