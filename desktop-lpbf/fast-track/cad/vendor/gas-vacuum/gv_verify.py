@@ -1,0 +1,101 @@
+"""Compare our gas and vacuum parts (gv_parts.py) with the vendors' own STEP files, where one was read (grade A).
+
+For each pair: extents (ours, theirs), volume (exact, OpenCascade) and the IoU estimated from points sampled in the
+union of both bounding boxes (inside-tests on both shapes). The vendor files are not in the repo: fetch them first
+(fetch_vendor.py writes /tmp/gv-vendor/<vendor>/<pn>/) and point VENDOR_DIR elsewhere if needed.
+
+    python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_verify.py            # -> out/verify.json, out/verify.md
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import pathlib
+import sys
+
+import cadquery as cq
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import gv_parts as GPm  # noqa: E402
+
+VENDOR_DIR = pathlib.Path(os.environ.get("GV_VENDOR_DIR", "/tmp/gv-vendor"))
+OUT = HERE / "out"
+
+# builder -> (vendor file glob under VENDOR_DIR, vendor-to-our-frame translation (mm), rotation (axis, deg) or None)
+PAIRS = {
+    "mcm_8077K237": ("mcmaster/8077K237/*.STEP", (0.0, 40.26, 0.0), None),
+    "mcm_7833K76": ("mcmaster/7833K76/*.STEP", (0.0, 0.0, 0.0), None),
+    "kf25_ring": ("mcmaster/4518K63/*.STEP", (0.0, 0.0, 0.0), None),
+    "kf25_tee": ("mcmaster/4518K21/*.STEP", (0.0, 15.04, 0.0), None),
+}
+
+
+def _load(path):
+    s = cq.importers.importStep(str(path))
+    return cq.Compound.makeCompound([x for v in s.vals() for x in v.Solids()])
+
+
+def iou(a, b, n=4000, seed=1):
+    ba, bb = a.BoundingBox(), b.BoundingBox()
+    lo = np.minimum([ba.xmin, ba.ymin, ba.zmin], [bb.xmin, bb.ymin, bb.zmin])
+    hi = np.maximum([ba.xmax, ba.ymax, ba.zmax], [bb.xmax, bb.ymax, bb.zmax])
+    rng = np.random.default_rng(seed)
+    pts = lo + rng.random((n, 3)) * (hi - lo)
+    sa = [x for x in a.Solids()]
+    sb = [x for x in b.Solids()]
+    ia = np.array([any(s.isInside(cq.Vector(*p), 1e-3) for s in sa) for p in pts])
+    ib = np.array([any(s.isInside(cq.Vector(*p), 1e-3) for s in sb) for p in pts])
+    u = (ia | ib).sum()
+    return float((ia & ib).sum() / u) if u else float("nan"), int(u)
+
+
+def main(keys=None):
+    rows = []
+    for key, (pat, t, rot) in PAIRS.items():
+        if keys and key not in keys:
+            continue
+        files = sorted(glob.glob(str(VENDOR_DIR / pat)))
+        if not files:
+            rows.append(dict(part=key, status="vendor file not fetched"))
+            continue
+        theirs = _load(files[0])
+        if rot:
+            theirs = theirs.rotate(cq.Vector(0, 0, 0), cq.Vector(*rot[0]), rot[1])
+        theirs = theirs.translate(cq.Vector(*t))
+        ours = getattr(GPm, key)().shape()
+        bo, bt = ours.BoundingBox(), theirs.BoundingBox()
+        vo, vt = sum(s.Volume() for s in ours.Solids()), sum(s.Volume() for s in theirs.Solids())
+        j, nu = iou(ours, theirs)
+        rows.append(dict(part=key, file=pathlib.Path(files[0]).name,
+                         ours_extents=[round(x, 2) for x in (bo.xlen, bo.ylen, bo.zlen)],
+                         vendor_extents=[round(x, 2) for x in (bt.xlen, bt.ylen, bt.zlen)],
+                         bbox_offset_max=round(max(abs(a - b) for a, b in zip(
+                             (bo.xmin, bo.ymin, bo.zmin, bo.xmax, bo.ymax, bo.zmax),
+                             (bt.xmin, bt.ymin, bt.zmin, bt.xmax, bt.ymax, bt.zmax))), 2),
+                         ours_volume=round(vo, 1), vendor_volume=round(vt, 1), volume_diff_pct=round(100 * (vo / vt - 1), 1),
+                         iou=round(j, 3), iou_points_in_union=nu))
+        print(rows[-1], flush=True)
+    OUT.mkdir(exist_ok=True)
+    (OUT / "verify.json").write_text(json.dumps(rows, indent=1))
+    lines = ["# Our gas and vacuum parts against the vendors' STEP files", "",
+             "Extents and volumes are exact; IoU is estimated from 4,000 points sampled in the union of both bounding "
+             "boxes. `bbox offset` is the largest difference between the two boxes' faces (mm), after moving the "
+             "vendor's file into our frame.", "",
+             "| Part | Vendor file | Extents, ours (mm) | Extents, vendor's (mm) | bbox offset | Volume, ours vs vendor's | IoU |",
+             "|---|---|---|---|---:|---:|---:|"]
+    for r in rows:
+        if "iou" not in r:
+            lines.append(f"| {r['part']} | {r['status']} | | | | | |")
+            continue
+        lines.append(f"| {r['part']} | {r['file']} | {' x '.join(map(str, r['ours_extents']))} | "
+                     f"{' x '.join(map(str, r['vendor_extents']))} | {r['bbox_offset_max']} | "
+                     f"{r['volume_diff_pct']:+.1f} % | {r['iou']:.3f} |")
+    (OUT / "verify.md").write_text("\n".join(lines) + "\n")
+    return rows
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:] or None)
