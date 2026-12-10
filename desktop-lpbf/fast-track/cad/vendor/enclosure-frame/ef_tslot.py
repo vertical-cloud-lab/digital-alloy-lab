@@ -1,0 +1,191 @@
+"""80/20 30-series and 45-series T-slot parts for the fast track's frame and gantry, drawn from 80/20's dimensioned
+drawings (grade B; read 2026-12-10, #350).
+
+80/20 offers STEP files only behind a form, and its terms keep its drawings and CAD its own, so neither is committed;
+fetch_vendor.py fetches the two profile drawings, and the numbers below were read off them and the part pages:
+
+  30-3030  https://8020.net/30-3030.html   30.00 square; slot 8.13 open, 9.18 to the core (core 11.64); lips 2.21 at the
+           tip (2 deg drop-lock), 2.38 at the root; undercut 16.51 wide, 6.80 deep; diagonal webs 2.54; bore 6.65;
+           closed corner cavities about 4.2 square, 1.3 mm in from the faces (scaled off the drawing); 3.144 cm2,
+           0.870 kg/m
+  45-4545  https://8020.net/45-4545.html   45.00 square; slot 10.13 open, 13.00 to the core (core 19.00); lips 6.00 thick
+           (hollow); undercut 20.09 wide, 7.00 deep; webs 3.25; bore 10.00 with 8 grooves; L-shaped corner cavities,
+           2.0 mm walls; 7.587 cm2, 2.041 kg/m
+  30-4302  inside corner bracket, 2 hole: legs 30 x 30, 4.00 thick, 27.00 wide, one 6.81 hole per leg 15.00 from the
+           corner face; with 2 x M6 x 12 button head screws and 2 x 13117 T-nuts
+  30-4336  tall gusseted inside corner bracket, 4 hole: legs 60 x 60, 4.00 thick, 27.00 wide, holes at 15.00 and 45.00
+           with 12.70 counterbores; 4 screws, 4 T-nuts
+  13117    30-series M6 drop-in T-nut: 16.00 long, 8.00 wide, 6.00 tall overall
+  14014    30-series pivot, 45.00 long: two 30 x 30 x 7.00 end plates (8.30 centre hole) on a hinge
+  13129    45-series M6 drop-in T-nut: 19.60 x 10.00, 8.70 tall (a 30-series bracket on a 45 post)
+"""
+from __future__ import annotations
+
+import functools
+import math
+
+import cadquery as cq
+
+V = cq.Vector
+
+P30 = dict(a=30.0, r=2.0, open=8.13, core=11.64, lip_root=2.38, under=16.51, web=2.54, bore=6.65, lobe=(3.6, 1.45),
+           cav=(1.31, 5.72, 0.9), area=314.4, kg_m=0.870)   # cav: undimensioned, sized to the stated area
+P45 = dict(a=45.0, r=3.0, open=10.13, core=19.0, lip_root=6.0, under=20.09, web=3.25, bore=10.0, grooves=(8, 6.4, 1.1),
+           cav=(2.0, 11.3, 1.0), arm=(2.0, 4.0, 14.5), area=758.7, kg_m=2.041)  # cav: as above
+
+
+def _poly(pts, z0=-1.0, h=3.0):
+    return cq.Workplane("XY", origin=(0, 0, z0)).polyline(pts).close().extrude(h).val()
+
+
+def _rot(s, deg):
+    return s.rotate(V(0, 0, 0), V(0, 0, 1), deg)
+
+
+@functools.lru_cache(maxsize=None)
+def section(series):
+    """The profile's cross-section as a face on z = 0, centred."""
+    p = P30 if series == 30 else P45
+    a, h = p["a"], p["a"] / 2
+    blank = cq.Workplane("XY").rect(a, a).extrude(1.0).edges("|Z").fillet(p["r"]).val()
+    c = p["core"] / 2
+    lip = h - p["lip_root"]                           # the lips' underside
+    u = p["under"] / 2
+    off = p["web"] / 2 * math.sqrt(2)                 # the webs' faces: y = |x| + off
+    slot = _poly([(-u, lip), (u, lip), (u, u + off), (c - off, c), (-(c - off), c), (-u, u + off)])
+    slot = slot.fuse(_poly([(-p["open"] / 2, lip - 0.5), (p["open"] / 2, lip - 0.5), (p["open"] / 2, h + 1),
+                            (-p["open"] / 2, h + 1)]))
+    cuts = [_rot(slot, 90 * k) for k in range(4)]
+    c0, c1, cr = p["cav"]
+    cav = cq.Workplane("XY", origin=(0, 0, -1)).center(h - (c0 + c1) / 2, h - (c0 + c1) / 2).rect(c1 - c0, c1 - c0) \
+        .extrude(3).edges("|Z").fillet(cr).val()
+    if series == 45:                                   # L-shaped: arms inside the hollow lips
+        w0, w1, reach = p["arm"]
+        cav = cav.fuse(cq.Workplane("XY", origin=(0, 0, -1)).polyline(
+            [(h - reach, h - w1), (h - c0, h - w1), (h - c0, h - w0), (h - reach, h - w0)]).close().extrude(3).val())
+        cav = cav.fuse(cq.Workplane("XY", origin=(0, 0, -1)).polyline(
+            [(h - w1, h - reach), (h - w0, h - reach), (h - w0, h - c0), (h - w1, h - c0)]).close().extrude(3).val())
+        cav = cav.cut(_poly([(h - c1, h - c1), (h - c1 + 4.0, h - c1), (h - c1, h - c1 + 4.0)]))   # the web's end
+    cuts += [_rot(cav, 90 * k) for k in range(4)]
+    bore = cq.Solid.makeCylinder(p["bore"] / 2, 3, V(0, 0, -1))
+    if series == 30:
+        rr, lr = p["lobe"]
+        for k in range(4):
+            ang = math.radians(45 + 90 * k)
+            bore = bore.fuse(cq.Solid.makeCylinder(lr, 3, V(rr * math.cos(ang), rr * math.sin(ang), -1)))
+    else:
+        n, rr, gr = p["grooves"]
+        for k in range(n):
+            ang = 2 * math.pi * k / n
+            bore = bore.fuse(cq.Solid.makeCylinder(gr, 3, V(rr * math.cos(ang), rr * math.sin(ang), -1)))
+    cuts.append(bore)
+    s = blank.cut(cq.Compound.makeCompound(cuts))
+    return [f for f in s.Faces() if abs(f.Center().z) < 1e-6][0]
+
+
+def area(series):
+    return section(series).Area()
+
+
+def profile(series, p0, axis, L):
+    """A length of 30-3030 or 45-4545 whose section's centre starts at p0 and runs L along axis ('x', 'y', 'z'): the
+    same call as lpbf_model.tslot()."""
+    s = cq.Solid.extrudeLinear(section(series), V(0, 0, L))
+    if axis == "x":
+        s = s.rotate(V(0, 0, 0), V(0, 1, 0), 90)
+    elif axis == "y":
+        s = s.rotate(V(0, 0, 0), V(1, 0, 0), -90)
+    return s.translate(V(*p0))
+
+
+def profile_between(series, a, b, up=(0, 0, 1), miter=None, trim=(0.0, 0.0)):
+    """A length of profile from point a to point b (section centres), its slots square to 'up'. miter: (n_a, n_b),
+    the unit normals of planes through a and b to cut the ends on (a brace's 45 deg ends); trim shortens the ends."""
+    a, b = V(*a), V(*b)
+    d = (b - a).normalized()
+    a, b = a + d * trim[0], b - d * trim[1]
+    L = (b - a).Length
+    ext = 0.0 if miter is None else 0.75 * (P30 if series == 30 else P45)["a"]
+    s = cq.Solid.extrudeLinear(section(series), V(0, 0, L + 2 * ext)).translate(V(0, 0, -ext))
+    z = d
+    x = V(*up).cross(z)
+    x = x.normalized() if x.Length > 1e-9 else V(1, 0, 0).cross(z).normalized()
+    y = z.cross(x)
+    from OCP.gp import gp_Trsf
+    tr = gp_Trsf()
+    tr.SetValues(x.x, y.x, z.x, a.x, x.y, y.y, z.y, a.y, x.z, y.z, z.z, a.z)
+    s = s.transformShape(cq.Matrix(tr))
+    if miter is not None:
+        for p, n in ((a, miter[0]), (b, miter[1])):
+            n = V(*n).normalized()
+            if n.dot(d) * (1 if p is a else -1) > 0:
+                n = -n                                 # each normal points out of the brace
+            big = cq.Solid.makeBox(400, 400, 400, V(-200, -200, 0))
+            zf = n
+            xf = V(1, 0, 0) if abs(zf.x) < 0.9 else V(0, 1, 0)
+            xf = (xf - zf * xf.dot(zf)).normalized()
+            yf = zf.cross(xf)
+            t2 = gp_Trsf()
+            t2.SetValues(xf.x, yf.x, zf.x, p.x, xf.y, yf.y, zf.y, p.y, xf.z, yf.z, zf.z, p.z)
+            s = s.cut(big.transformShape(cq.Matrix(t2)))
+    return s
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# brackets and fasteners, in a joint frame: the inside corner at the origin, leg 1 along +u, leg 2 along +v, the
+# bracket's width along w = u x v; the legs lie on the two members' faces (leg 1 on the face normal to v, at v = 0)
+# ---------------------------------------------------------------------------------------------------------------------
+def _frame(o, u, v):
+    u, v = V(*u).normalized(), V(*v).normalized()
+    w = u.cross(v)
+    from OCP.gp import gp_Trsf
+    tr = gp_Trsf()
+    tr.SetValues(u.x, v.x, w.x, o[0], u.y, v.y, w.y, o[1], u.z, v.z, w.z, o[2])
+    return cq.Matrix(tr)
+
+
+def tnut_13117():
+    """30-series M6 drop-in T-nut, local: its top (under the slot's lips) at z = 0, long along x."""
+    return cq.Workplane("XY").box(16.0, 8.0, 4.5, centered=(True, True, False)).translate((0, 0, -6.0)).val().fuse(
+        cq.Workplane("XY").box(16.0, 8.0, 1.5).val().translate(V(0, 0, -0.75)))
+
+
+def bhcs_m6(L=12.0):
+    """M6 button head cap screw: head 10.5 x 3.3 on z = 0 (on the bracket), shank down -z."""
+    hd = cq.Solid.makeSphere(6.6, V(0, 0, -3.5), angleDegrees1=0, angleDegrees2=90)
+    hd = hd.intersect(cq.Solid.makeCylinder(5.25, 3.3, V(0, 0, 0)))
+    return hd.fuse(cq.Solid.makeCylinder(3.0, L, V(0, 0, -L)))
+
+
+def bracket(o, u, v, kind="30-4302", series_nut=30):
+    """An inside corner bracket at a joint (see the frame note above), with its screws and T-nuts. Returns
+    (bracket, screws, nuts)."""
+    tall = kind == "30-4336"
+    leg, t, w = (60.0 if tall else 30.0), 4.0, 27.0
+    holes = (15.0, 45.0) if tall else (15.0,)
+    b = cq.Workplane("XY").box(leg, t, w, centered=False).translate((0, 0, -w / 2)).val().fuse(
+        cq.Workplane("XY").box(t, leg, w, centered=False).translate((0, 0, -w / 2)).val())
+    if tall:                                            # the gusset: a 4 mm web on the centre line
+        b = b.fuse(cq.Workplane("XY").polyline([(t, t), (leg * 0.75, t), (t, leg * 0.75)]).close().extrude(4.0)
+                   .translate((0, 0, -2.0)).val())
+    scr, nut = [], []
+    for hpos in holes:
+        for (pt, n) in (((hpos, 0.0, 0.0), (0, 1, 0)), ((0.0, hpos, 0.0), (1, 0, 0))):
+            hole = cq.Solid.makeCylinder(3.405, 3 * t, V(*pt) - V(*n) * t, V(*n))
+            b = b.cut(hole)
+            if tall:
+                b = b.cut(cq.Solid.makeCylinder(6.35, 2 * t, V(*pt) + V(*n) * 1.5, V(*n)))
+            nrm = V(*n)
+            ax = V(0, 0, 1).cross(nrm)                 # turn local +z onto the leg's normal (head up, shank in)
+            ang = math.degrees(math.acos(max(-1.0, min(1.0, nrm.z))))
+            sh = bhcs_m6().rotate(V(0, 0, 0), ax, ang)
+            scr.append(sh.translate(V(*pt) + nrm * t))
+            tn = tnut_13117() if series_nut == 30 else cq.Workplane("XY").box(19.6, 10.0, 6.0, centered=(True, True, False)) \
+                .translate((0, 0, -8.7)).val()
+            if n[0]:                                    # long along the member: v for leg 2
+                tn = tn.rotate(V(0, 0, 0), V(0, 0, 1), 90)
+            tn = tn.rotate(V(0, 0, 0), ax, ang)
+            nut.append(tn.translate(V(*pt) - nrm * (2.38 if series_nut == 30 else 6.0)))
+    M = _frame(o, u, v)
+    f = lambda s: s.transformShape(M)  # noqa: E731
+    return f(b), [f(s) for s in scr], [f(s) for s in nut]

@@ -18,6 +18,7 @@ import cadquery as cq
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import ef_cube as CUBE  # noqa: E402
+import ef_saginaw as SAG  # noqa: E402
 import fetch_vendor as FV  # noqa: E402
 
 V = cq.Vector
@@ -33,6 +34,14 @@ def load(path):
 
 def comp(sols):
     return cq.Compound.makeCompound(sols) if len(sols) > 1 else sols[0]
+
+
+def one(sols):
+    """Fuse solids into one (a welded part the vendor drew as several bodies)."""
+    s = sols[0]
+    for o in sols[1:]:
+        s = s.fuse(o, tol=1e-4)
+    return s
 
 
 def common(a, b):
@@ -78,12 +87,26 @@ def hinge_vendor_closed(sols):
     return out
 
 
+def pick(*vols, fuse=False):
+    """Keep the vendor solids whose volumes match (to 0.1 %); fuse them into one (welded parts drawn as several)."""
+    def f(sols):
+        keep = [s for s in sols if any(abs(s.Volume() - v) < 1e-3 * v for v in vols)]
+        return [one(keep)] if fuse else keep
+    return f
+
+
+SAG_STEP = ("saginaw-enclosure", "SCE-16EL1208SSLP.stp")
+
 CASES = {
     "frame": ("P107540", lambda: CUBE.frame(), None, True),
     "plate": ("P108171", lambda: CUBE.plate(), None, True),
     "hinge": ("P106868", lambda: list(CUBE.hinge_closed()), hinge_vendor_closed, True),
     "knob": ("P107936", lambda: list(CUBE.quick_knob(tight=False)), None, False),
     "u-clamp": ("P108102", lambda: list(CUBE.u_clamp(0, 0)), None, False),
+    "box body": (SAG_STEP, lambda: SAG.body(), pick(606387, 140729, fuse=True), True),
+    "box door": (SAG_STEP, lambda: SAG.door(), pick(265292), False),
+    "box gasket": (SAG_STEP, lambda: SAG.gasket(), pick(114726), True),
+    "box studs": (SAG_STEP, lambda: SAG.studs(), pick(2199), True),
 }
 
 
@@ -97,7 +120,8 @@ def main():
     print("|---|---|---:|---:|---:|---:|")
     for k in keys:
         pn, build, fix, booleans = CASES[k]
-        p = FV.path(pn, a.dest)
+        p = FV.path(pn[0], a.dest, pn[1]) if isinstance(pn, tuple) else FV.path(pn, a.dest)
+        pn = pn[1] if isinstance(pn, tuple) else pn
         if not os.path.exists(p):
             print("| %s | %s | (run fetch_vendor.py) | | | |" % (k, pn))
             continue
@@ -111,7 +135,7 @@ def main():
             print("| %s | %s | %.1f | %.1f | %.2f %% | %.2f %% |" % (k, pn, va / 1e3, vb / 1e3, 100 * d1 / vb, 100 * d2 / vb))
         else:
             va, vb = sum(s.Volume() for s in ours), sum(s.Volume() for s in theirs)
-            print("| %s | %s | %.1f | %.1f | volume %+.1f %% | (posed differently) |" % (k, pn, va / 1e3, vb / 1e3,
+            print("| %s | %s | %.1f | %.1f | volume %+.1f %% | (volume only) |" % (k, pn, va / 1e3, vb / 1e3,
                                                                                     100 * (va - vb) / vb))
         sys.stdout.flush()
 
