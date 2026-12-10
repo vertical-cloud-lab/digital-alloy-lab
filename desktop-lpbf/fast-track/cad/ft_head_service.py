@@ -3,8 +3,11 @@
 On g3 the hurrySCAN hangs by its entrance (-x) face from the flange plate MK-09 (with its top flange on both cross-beams
 and gussets under the head) and a 10 mm support plate presses on its far (+x) face from both cross-beams. The input
 turret on the entrance face passes through a Ø52 hole in MK-09 to the 45 deg mirror block, which carries the
-collimator (from -y, under the front cross-beam) and the photodiode branch (MON4). The beam tube's half-shells are
-off first in every route (as for opening the lid), the head's cables and the fibre are unplugged.
+collimator (from -y, under the front cross-beam) and the photodiode branch (MON4). Since #357 (merged in #363) the
+turret's base plate sits on MK-09's outer face with the mirror block's kinematic mount and input plate, so routes B
+and C take the turret off with the input stack; the head's sockets, push-ins and labels move with it. The beam
+tube's half-shells are off first in every route (as for opening the lid), the head's cables and the fibre are
+unplugged.
 
 Each route moves a rigid group against every fixed part (python-fcl on the tessellated solids as a first pass; a pair
 that fcl flags is then intersected exactly with OpenCascade and counts only above 0.5 mm3, so parts that slide along
@@ -12,8 +15,8 @@ each other's faces, such as the head along the far-side pad, are not blocked):
 
   A  MK-09 with everything on it (head, lens, lens collar and its switch, input stack, photodiode branch) lifted
      straight up after unbolting MK-09's angle brackets and top flange: with the collimator on, and with it off.
-  B  the head alone (with its turret, lens, collar) after taking the mirror block off the turret and unbolting the
-     head from MK-09: slid +x until the turret is out of MK-09's hole, then lifted: with the far-side plate in place,
+  B  the head alone (with its lens and collar) after taking the input stack (turret, mirror block) off MK-09 and
+     unbolting the head from MK-09: slid +x 46 mm, then lifted: with the far-side plate in place,
      and with it off.
   C  the head alone lifted straight up, mirror block off, far-side plate off (no +x slide).
 
@@ -35,12 +38,18 @@ import ft_electrical as FE  # noqa: E402
 
 OUT = HERE / "out"
 VOL_TOL = 0.5
-HEAD = ("SCANLAB hurrySCAN", "LINOS", "hurrySCAN input turret", "Beam-tube lens collar", "Beam-tube interlock")
+# #363's merge: #357 drew the head's sockets, push-ins and labels as their own parts (they move with the head) and put
+# the input turret on MK-09's outer face with the mirror block's kinematic mount and input plate (they come off with
+# the input stack); with the old groups every route stopped at 2 mm on the head's own push-ins
+HEAD = ("SCANLAB hurrySCAN", "hurrySCAN sockets", "hurrySCAN push-ins", "hurrySCAN labels", "LINOS",
+        "Beam-tube lens collar", "Beam-tube interlock")
 MK09 = ("Scan-head flange plate", "Flange-to-beam angle brackets", "Head-plate top flange", "Head-plate gussets")
-STACK = ("hurrySCAN 45 deg input-mirror block", "Photodiode branch")
+STACK = ("hurrySCAN input turret", "hurrySCAN 45 deg input-mirror block", "hurrySCAN input-mirror mount",
+         "hurrySCAN input plate", "Photodiode branch")
 COLL = ("Collimator",)
 FAR = ("Head far-side support plate", "Far-side support angle brackets")
-GONE = ("Beam tube centre section", "Head cables", "Process fibre", "Surface thermocouples", "Bench top") + FE.HEAD_CABLES
+GONE = ("Beam tube centre section", "Head cables", "Process fibre", "Surface thermocouples", "Bench top",
+        "Keep-out") + FE.HEAD_CABLES       # #363: #357's keep-outs are volumes to keep clear, not parts
 
 
 def _mesh(shape, tol=0.3):
