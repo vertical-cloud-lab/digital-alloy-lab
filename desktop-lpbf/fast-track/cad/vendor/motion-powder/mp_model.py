@@ -361,12 +361,13 @@ def _recoater(R, c):
     y_end = hy + f["y_end_out"]                  # A's +y end wall, outside face
     arm = arm.translate(V(hx, 0, zbed + hh - 8.0))
     ab = arm.BoundingBox()
-    c["arm_overlap"] = round(y_end - ab.ymin, 2)
-    arm = arm.cut(cq.Solid.makeBox(40, y_end - ab.ymin + 1.0, 20, V(hx - 20, ab.ymin - 1.0, ab.zmin - 5)))
+    c["arm_overlap"] = round(y_end - ab.ymin, 2)            # 0 since #349 shortened fab's arms by the end wall's t
+    if c["arm_overlap"] > 0.01:
+        arm = arm.cut(cq.Solid.makeBox(40, y_end - ab.ymin + 1.0, 20, V(hx - 20, ab.ymin - 1.0, ab.zmin - 5)))
     br = (_piece("mk28", "MK-28e") if kind == "t3" else _piece("mk08_bracket", "MK-08e")).solid
     br = br.translate(V(hx, dy, zbed))
-    R.swap("Carriage bracket and arm", _comp([br, arm]), f"fab's bracket ({mk}e) and arm ({mk}d), the arm "
-           f"{c['arm_overlap']:.2f} mm shorter at the hopper (it overlapped the end wall)", pid=mk)
+    R.swap("Carriage bracket and arm", _comp([br, arm]), f"fab's bracket ({mk}e) and arm ({mk}d), the arm from the "
+           "hopper's end wall's outside face (fab's first arms started at its inside face: 0.79 into the wall)", pid=mk)
     arm_scr = [MPT.screw("button", "M3", (hx + x_, y_end - SH.T, zbed + z_), (0, 1, 0), 8.0) for x_, z_ in f["screws_A"]]
     y1a = yr - 14.0
     arm_scr.append(MPT.screw("shcs", "M3", (hx, y1a - 4.0, zbed + hh - 8.0 + 8.0 - 3.2), (0, 0, -1), 12.0))

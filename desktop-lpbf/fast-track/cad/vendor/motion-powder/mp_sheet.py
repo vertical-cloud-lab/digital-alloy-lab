@@ -4,9 +4,10 @@ folded with their real inside radius (r = t = 0.79, K 0.44), so the 3D part is w
 Each hopper is two walls. A: wall, the V's lip, and both end walls (with the V's trapezoid). B: wall, lip, and a rivet
 flange at each end that nests inside A's end walls. 4 x 3/32 in. blind rivets join them.
 
-fold(kind, fix=True) returns the two walls, the rivets, and a report of what folding the flat patterns as drawn does
-(fix=False): fab counts each wall's flat length as the hopper's inside length, so the two inside radii of the end
-bends are added on top, and the parts don't nest or line up. fix=True folds the corrected lengths (see FIXES).
+fold(kind, fix=True) returns the two walls, the rivets, and a report. fix=False folds fab's patterns as they were
+before #349: they counted each wall's flat length as the hopper's inside length, so the two inside radii of the end
+bends came on top, and the parts didn't nest or line up. fix=True folds the corrected patterns (FIXES), which
+fab/parts.py now draws (MK-08a/b, MK-28a/b).
 
 Hopper frame: x across (wall A at -x), y along the slit, z up from the powder plane (fab's frame).
 """

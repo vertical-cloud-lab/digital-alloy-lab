@@ -151,13 +151,15 @@ def hole_checks():
                 cl = F.mk08_clamp()
                 arm = F.mk08_arm("box")
                 cl_pts = [(-p[1], p[2]) for h in cl.holes if h["id"] == "A" for p in h["pts"]]   # turned 180 deg
+                if not fix:                       # fab before #349: the clamp's M2 at z 6.0
+                    cl_pts = [(y_, 6.0) for y_, _ in cl_pts]
                 wall_pts = [(yy, 6.0 + 3.0) for yy in (-15.0, 15.0)]
             off = max(min(math.hypot(a[0] - b[0], a[1] - b[1]) for b in wall_pts) for a in cl_pts)
             arm_pts = [(p[0], hh - 8.0 + p[2]) for h in arm.holes if h["id"] == "C" for p in h["pts"]]
             wall_arm = [(x, z) for x, z in f["screws_A"]]
             off_arm = max(min(math.hypot(a[0] - b[0], a[1] - b[1]) for b in wall_arm) for a in arm_pts)
             rep = f["report"]
-            out.append(dict(what=f"{d['pid']} hopper ({'corrected' if fix else 'as drawn'}): clamp M2 vs wall A, arm M3 vs "
+            out.append(dict(what=f"{d['pid']} hopper ({'fab now, corrected in #349' if fix else 'fab before #349'}): clamp M2 vs wall A, arm M3 vs "
                                  "the end wall, rivets, nesting",
                             clamp_offset=round(off, 2), arm_offset=round(off_arm, 2),
                             rivet_x=rep["rivet hole x: A end wall / B flange"], nests=rep["B nests in A"],

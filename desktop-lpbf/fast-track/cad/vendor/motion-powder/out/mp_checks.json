@@ -468,7 +468,7 @@
    "ok": true
   },
   {
-   "what": "MK-28 hopper (as drawn): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
+   "what": "MK-28 hopper (fab before #349): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
    "clamp_offset": 0.0,
    "arm_offset": 0.79,
    "rivet_x": [
@@ -480,7 +480,7 @@
    "ok": false
   },
   {
-   "what": "MK-28 hopper (corrected): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
+   "what": "MK-28 hopper (fab now, corrected in #349): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
    "clamp_offset": 0.0,
    "arm_offset": 0.0,
    "rivet_x": [
@@ -492,7 +492,7 @@
    "ok": true
   },
   {
-   "what": "MK-08 hopper (as drawn): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
+   "what": "MK-08 hopper (fab before #349): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
    "clamp_offset": 3.0,
    "arm_offset": 0.79,
    "rivet_x": [
@@ -504,8 +504,8 @@
    "ok": false
   },
   {
-   "what": "MK-08 hopper (corrected): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
-   "clamp_offset": 3.0,
+   "what": "MK-08 hopper (fab now, corrected in #349): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
+   "clamp_offset": 0.0,
    "arm_offset": 0.0,
    "rivet_x": [
     5.92,
@@ -513,7 +513,7 @@
    ],
    "nests": true,
    "inside_length": 46.0,
-   "ok": false
+   "ok": true
   }
  ],
  "cables": [
@@ -635,5 +635,5 @@
    "ok": true
   }
  ],
- "run_s": 30.7
+ "run_s": 30.4
 }

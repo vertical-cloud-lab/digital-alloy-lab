@@ -19177,7 +19177,8 @@
    ],
    "notes": [],
    "changes": [
-    "the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B with rivet flanges; 4 blind rivets (no welding). Funnel ends of A's end walls are cut to the funnel profile after bending (or laser-cut to it if SendCutSend takes the 3D bend)"
+    "the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B with rivet flanges; 4 blind rivets (no welding). Funnel ends of A's end walls are cut to the funnel profile after bending (or laser-cut to it if SendCutSend takes the 3D bend)",
+    "#349: flat pattern corrected after folding it at r = t: the wall's flat 44.42 between the end bends (was 46, which folds to 47.58 inside); arm-screw holes 0.79 toward A, rivet holes 4.08 from the free edge (were 2.5: 1.58 off B's)"
    ],
    "finish": "as supplied (2B); deburr the slot edges",
    "sheet": {
@@ -19185,66 +19186,66 @@
     "k_factor": 0.44,
     "outline": [
      [
-      -23.0,
+      -22.21,
       -9.891
      ],
      [
-      23.0,
+      22.21,
       -9.891
      ],
      [
-      23.0,
+      22.21,
       0.0
      ],
      [
-      43.207,
+      42.417,
       0.0
      ],
      [
-      43.207,
+      42.417,
       29.0
      ],
      [
-      -43.207,
+      -42.417,
       29.0
      ],
      [
-      -43.207,
+      -42.417,
       0.0
      ],
      [
-      -23.0,
+      -22.21,
       0.0
      ]
     ],
     "holes": [
      [
-      29.997,
+      28.417,
       25.0,
       3.4
      ],
      [
-      37.997,
+      36.417,
       25.0,
       3.4
      ],
      [
-      -40.707,
+      -38.337,
       8.0,
       2.5
      ],
      [
-      -40.707,
+      -38.337,
       19.0,
       2.5
      ],
      [
-      40.707,
+      38.337,
       8.0,
       2.5
      ],
      [
-      40.707,
+      38.337,
       19.0,
       2.5
      ],
@@ -19322,7 +19323,8 @@
    ],
    "notes": [],
    "changes": [
-    "the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B with rivet flanges; 4 blind rivets (no welding). Funnel ends of A's end walls are cut to the funnel profile after bending (or laser-cut to it if SendCutSend takes the 3D bend)"
+    "the model's solid hopper is a bent shell: two walls of 0.79 mm 304, A with both end walls, B with rivet flanges; 4 blind rivets (no welding). Funnel ends of A's end walls are cut to the funnel profile after bending (or laser-cut to it if SendCutSend takes the 3D bend)",
+    "#349: flat pattern corrected after folding it at r = t: the wall's flat 42.84 between the end bends (was 46, which folds to 47.58 inside); B's flanges now nest inside A's end walls (they landed on them)"
    ],
    "finish": "as supplied (2B); deburr the slot edges",
    "sheet": {
@@ -19330,56 +19332,56 @@
     "k_factor": 0.44,
     "outline": [
      [
-      -23.0,
+      -21.42,
       -9.891
      ],
      [
-      23.0,
+      21.42,
       -9.891
      ],
      [
-      23.0,
+      21.42,
       2.0
      ],
      [
-      28.987,
+      27.407,
       2.0
      ],
      [
-      28.987,
+      27.407,
       29.0
      ],
      [
-      -28.987,
+      -27.407,
       29.0
      ],
      [
-      -28.987,
+      -27.407,
       2.0
      ],
      [
-      -23.0,
+      -21.42,
       2.0
      ]
     ],
     "holes": [
      [
-      -27.287,
+      -25.707,
       8.0,
       2.5
      ],
      [
-      -27.287,
+      -25.707,
       19.0,
       2.5
      ],
      [
-      27.287,
+      25.707,
       8.0,
       2.5
      ],
      [
-      27.287,
+      25.707,
       19.0,
       2.5
      ]
@@ -19428,7 +19430,7 @@
      -25.0,
      25.0,
      -1.5,
-     11.2
+     13.7
     ]
    },
    "seal": false,
@@ -19439,9 +19441,9 @@
     -23.0,
     23.0,
     1.5,
-    10.5
+    13.0
    ],
-   "volume_cm3": 1.41,
+   "volume_cm3": 1.87,
    "features": [
     {
      "kind": "pocket",
@@ -19466,12 +19468,12 @@
       [
        0.0,
        -15.0,
-       6.0
+       9.0
       ],
       [
        0.0,
        15.0,
-       6.0
+       9.0
       ]
      ],
      "depth": 3.5,
@@ -19492,12 +19494,12 @@
       [
        0.0,
        -15.0,
-       6.0
+       9.0
       ],
       [
        0.0,
        15.0,
-       6.0
+       9.0
       ]
      ]
     }
@@ -19508,7 +19510,7 @@
      "up": "+Z",
      "face": [
       2,
-      10.5
+      13.0
      ],
      "outline": [
       3,
@@ -19549,7 +19551,8 @@
    "notes": [],
    "changes": [
     "clamp lowered 1.5 mm (z 1.5..10.5) with a 3.2 x 1.6 slot underneath, so the cord's centre stays at the blade plane + 1.5",
-    "added: 2 x M2 to wall A"
+    "added: 2 x M2 to wall A",
+    "#349: the M2 at z 9.0 (were 6.0: 3 mm under wall A's holes, which sit 3 above the lip's bend line at z 6), and the clamp 2.5 taller (to z 13) to keep land over them"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -19561,19 +19564,19 @@
   {
    "pid": "MK-08d",
    "mk": "MK-08",
-   "name": "Hopper arm, \u00d840 (X-LSM150B, 69 long)",
+   "name": "Hopper arm, \u00d840 (X-LSM150B, 68 long)",
    "material": "6061-T6511",
    "qty": 1,
    "route": "CNC mill",
    "state": "FT-1",
-   "stock": "6061 bar 3/8 x 3/4 in. sawn 73 long",
+   "stock": "6061 bar 3/8 x 3/4 in. sawn 72 long",
    "stock_pn": "6061 bar 3/8 x 3/4 in. (PN not read)",
    "blank": {
     "type": "box",
     "box": [
      -9.53,
      9.53,
-     21.0,
+     21.79,
      94.0,
      -0.76,
      8.77
@@ -19584,12 +19587,12 @@
    "bbox": [
     -8.0,
     8.0,
-    23.0,
+    23.79,
     92.0,
     0.0,
     8.0
    ],
-   "volume_cm3": 8.6,
+   "volume_cm3": 8.5,
    "features": [
     {
      "kind": "drill",
@@ -19634,12 +19637,12 @@
      "pts": [
       [
        -4.0,
-       23.0,
+       23.79,
        4.0
       ],
       [
        4.0,
-       23.0,
+       23.79,
        4.0
       ]
      ],
@@ -19675,12 +19678,12 @@
      "pts": [
       [
        -4.0,
-       23.0,
+       23.79,
        4.0
       ],
       [
        4.0,
-       23.0,
+       23.79,
        4.0
       ]
      ]
@@ -19732,7 +19735,7 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "v2: 69 long, from the hopper's end wall (y 23) to the back of the bracket's upright (y 92): the X-LSM100B's centre line is at y 106 (v1 95.5)",
+    "v2: 68 long, from the hopper's end wall (y 24) to the back of the bracket's upright (y 92): the X-LSM100B's centre line is at y 106 (v1 95.5)",
     "added: 1 M3 c'bored into the bracket notch, 2 M3 tapped into the hopper's end wall; the vibration motor is held by a cable tie or hose clamp (not machined)",
     "FT-1T3: FT-1's X-LSM150B sits at y 106 (RC150), 24 mm behind the X-LSM100B, so the \u00d840 hopper's arm on FT-1 is 24 mm longer than round 3's; the cube's X-LSM100B keeps a 45 mm arm (MK-08f)"
    ],
@@ -19746,19 +19749,19 @@
   {
    "pid": "MK-08f",
    "mk": "MK-08",
-   "name": "Hopper arm, \u00d840 (cube's X-LSM100B, 45 long)",
+   "name": "Hopper arm, \u00d840 (cube's X-LSM100B, 44 long)",
    "material": "6061-T6511",
    "qty": 1,
    "route": "CNC mill",
    "state": "FT-1V",
-   "stock": "6061 bar 3/8 x 3/4 in. sawn 49 long",
+   "stock": "6061 bar 3/8 x 3/4 in. sawn 48 long",
    "stock_pn": "6061 bar 3/8 x 3/4 in. (PN not read)",
    "blank": {
     "type": "box",
     "box": [
      -9.53,
      9.53,
-     21.0,
+     21.79,
      70.0,
      -0.76,
      8.77
@@ -19769,12 +19772,12 @@
    "bbox": [
     -8.0,
     8.0,
-    23.0,
+    23.79,
     68.0,
     0.0,
     8.0
    ],
-   "volume_cm3": 5.52,
+   "volume_cm3": 5.42,
    "features": [
     {
      "kind": "drill",
@@ -19819,12 +19822,12 @@
      "pts": [
       [
        -4.0,
-       23.0,
+       23.79,
        4.0
       ],
       [
        4.0,
-       23.0,
+       23.79,
        4.0
       ]
      ],
@@ -19860,12 +19863,12 @@
      "pts": [
       [
        -4.0,
-       23.0,
+       23.79,
        4.0
       ],
       [
        4.0,
-       23.0,
+       23.79,
        4.0
       ]
      ]
@@ -19917,7 +19920,7 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "v2: 45 long, from the hopper's end wall (y 23) to the back of the bracket's upright (y 68): the X-LSM100B's centre line is at y 82 (v1 95.5)",
+    "v2: 44 long, from the hopper's end wall (y 24) to the back of the bracket's upright (y 68): the X-LSM100B's centre line is at y 82 (v1 95.5)",
     "added: 1 M3 c'bored into the bracket notch, 2 M3 tapped into the hopper's end wall; the vibration motor is held by a cable tie or hose clamp (not machined)",
     "FT-1T3: FT-1V keeps the X-LSM100B at y 82: its own 45 mm arm (round 3's MK-08d); FT-1's arm is MK-08d"
    ],
@@ -29032,7 +29035,8 @@
    "changes": [
     "new (FT-1T3, ft_model MK-28): the 30 x 57 x 95 hopper (~125 cm3) as two bent 0.79 mm 304 walls like MK-08's: vertical down to z 30, then the V's lip (26.2 deg) to the 1.5 mm slit at z 1",
     "the end walls' V parts are in the flat pattern (MK-08a trims its 4 mm funnel at assembly; this V is 29 mm tall)",
-    "2 x M2 holes for the cord clamp at z 36"
+    "2 x M2 holes for the cord clamp at z 36",
+    "#349: flat pattern corrected after folding it at r = t: the wall's flat 55.42 between the end bends (was 57, which folds to 58.58 inside); the V trapezoids and arm-screw holes 0.79 toward A, rivet holes 4.08 from the free edge (were 2.5: 1.58 off B's)"
    ],
    "finish": "as supplied (2B); deburr the slit edges",
    "sheet": {
@@ -29040,90 +29044,90 @@
     "k_factor": 0.44,
     "outline": [
      [
-      -28.5,
+      -27.71,
       -32.042
      ],
      [
-      28.5,
+      27.71,
       -32.042
      ],
      [
-      28.5,
+      27.71,
       0.0
      ],
      [
-      30.287,
+      29.497,
       0.0
      ],
      [
-      43.747,
+      42.167,
       -29.0
      ],
      [
-      45.247,
+      43.667,
       -29.0
      ],
      [
-      58.707,
+      57.917,
       0.0
      ],
      [
-      58.707,
+      57.917,
       65.0
      ],
      [
-      -58.707,
+      -57.917,
       65.0
      ],
      [
-      -58.707,
+      -57.917,
       0.0
      ],
      [
-      -45.247,
+      -43.667,
       -29.0
      ],
      [
-      -43.747,
+      -42.167,
       -29.0
      ],
      [
-      -30.287,
+      -29.497,
       0.0
      ],
      [
-      -28.5,
+      -27.71,
       0.0
      ]
     ],
     "holes": [
      [
-      40.497,
+      38.917,
       61.0,
       3.4
      ],
      [
-      48.497,
+      46.917,
       61.0,
       3.4
      ],
      [
-      -56.207,
+      -53.837,
       8.0,
       2.5
      ],
      [
-      -56.207,
+      -53.837,
       55.0,
       2.5
      ],
      [
-      56.207,
+      53.837,
       8.0,
       2.5
      ],
      [
-      56.207,
+      53.837,
       55.0,
       2.5
      ],
@@ -29201,7 +29205,8 @@
    ],
    "notes": [],
    "changes": [
-    "new (FT-1T3, ft_model MK-28): the 30 x 57 x 95 hopper (~125 cm3) as two bent 0.79 mm 304 walls like MK-08's: vertical down to z 30, then the V's lip (26.2 deg) to the 1.5 mm slit at z 1"
+    "new (FT-1T3, ft_model MK-28): the 30 x 57 x 95 hopper (~125 cm3) as two bent 0.79 mm 304 walls like MK-08's: vertical down to z 30, then the V's lip (26.2 deg) to the 1.5 mm slit at z 1",
+    "#349: flat pattern corrected after folding it at r = t: the wall's flat 53.84 between the end bends (was 57, which folds to 58.58 inside); B's flanges now nest inside A's end walls (they landed on them)"
    ],
    "finish": "as supplied (2B); deburr the slit edges",
    "sheet": {
@@ -29209,56 +29214,56 @@
     "k_factor": 0.44,
     "outline": [
      [
-      -28.5,
+      -26.92,
       -32.042
      ],
      [
-      28.5,
+      26.92,
       -32.042
      ],
      [
-      28.5,
+      26.92,
       2.0
      ],
      [
-      34.487,
+      32.907,
       2.0
      ],
      [
-      34.487,
+      32.907,
       65.0
      ],
      [
-      -34.487,
+      -32.907,
       65.0
      ],
      [
-      -34.487,
+      -32.907,
       2.0
      ],
      [
-      -28.5,
+      -26.92,
       2.0
      ]
     ],
     "holes": [
      [
-      -32.787,
+      -31.207,
       8.0,
       2.5
      ],
      [
-      -32.787,
+      -31.207,
       55.0,
       2.5
      ],
      [
-      32.787,
+      31.207,
       8.0,
       2.5
      ],
      [
-      32.787,
+      31.207,
       55.0,
       2.5
      ]
@@ -29440,19 +29445,19 @@
   {
    "pid": "MK-28d",
    "mk": "MK-28",
-   "name": "T3 hopper arm (55 long)",
+   "name": "T3 hopper arm (54 long)",
    "material": "6061-T6511",
    "qty": 1,
    "route": "CNC mill",
    "state": "FT-1T3",
-   "stock": "6061 bar 3/8 x 3/4 in. sawn 59 long",
+   "stock": "6061 bar 3/8 x 3/4 in. sawn 58 long",
    "stock_pn": "6061 bar 3/8 x 3/4 in. (PN not read)",
    "blank": {
     "type": "box",
     "box": [
      -9.53,
      9.53,
-     35.0,
+     35.79,
      94.0,
      -0.76,
      8.77
@@ -29463,12 +29468,12 @@
    "bbox": [
     -8.0,
     8.0,
-    37.0,
+    37.79,
     92.0,
     0.0,
     8.0
    ],
-   "volume_cm3": 6.8,
+   "volume_cm3": 6.7,
    "features": [
     {
      "kind": "drill",
@@ -29513,12 +29518,12 @@
      "pts": [
       [
        -4.0,
-       37.0,
+       37.79,
        4.0
       ],
       [
        4.0,
-       37.0,
+       37.79,
        4.0
       ]
      ],
@@ -29554,12 +29559,12 @@
      "pts": [
       [
        -4.0,
-       37.0,
+       37.79,
        4.0
       ],
       [
        4.0,
-       37.0,
+       37.79,
        4.0
       ]
      ]
@@ -29611,7 +29616,7 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "new (FT-1T3, ft_model MK-28): as MK-08d, from the T3 hopper's end wall (y 37) to the upright's back (y 92), at the hopper's top (z 87-95)"
+    "new (FT-1T3, ft_model MK-28): as MK-08d, from the T3 hopper's end wall (y 38) to the upright's back (y 92), at the hopper's top (z 87-95)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
