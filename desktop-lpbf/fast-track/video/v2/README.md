@@ -18,7 +18,7 @@ the same model. Chapter 6 adds the doser of `cad/ft_doser.py` (`ft_model.build("
 chapter 8 adds PR 266's `desktop-lpbf/cad/lpbf_model.py` (`build(include_context=True)`, 120 parts).
 
 **The calendar and the money are the mock order schedule's** ([`../../orders/out/`](../../orders/out/)): every order
-goes out on Mon 2026-12-14, 43 boxes arrive from Dec 14 to Jan 22 (33 on PCards, 6 on eBay, 3 on purchase orders, the
+is placed on Mon 2026-12-14 (a purchase order goes out after BYU's processing), 43 boxes arrive from Dec 14 to Jan 22 (33 on PCards, 6 on eBay, 3 on purchase orders, the
 lab's own PC), and the stages start when their boxes are in and their shop days are done. Each box shows its cost and
 the running total, rounded to the nearest $500, early and late. The panel's footer says these are lead times, not real
 orders.
@@ -184,9 +184,9 @@ string hashing changes the order some groups are tried in from run to run (set `
   17 minutes without finishing.
 - **The frame audit's moving pairs** (table above): the X-VSR20A's platform travels into its stage body (chapters 4 and
   5: the merged model draws the stage as a solid envelope); the vibration motor's cable moves rigidly with the hopper
-  through the box wall (chapter 4: a rigid cable where the real one flexes); and sub-parts of one device (the DN-T12-A
+  through the box wall (chapter 4: a rigid cable where the real one flexes); sub-parts of one device (the DN-T12-A
   terminals and their screws, the HRP-600-24's case and label, the IDEC key switch and RESET button) go in separately
-  and pass into each other. None is fixed here.
+  and pass into each other; and the E-stop's screws pass into the bench top (chapter 2). None is fixed here.
 - **Not reproducible bit for bit:** planning order depends on Python's string hashing, and chapters 3 and 7 depend on
   the planning budget and the machine's speed.
 - **The schedule's boxes predate two late changes:** `orders/` was run before the dump glands (E8) and the KF25 elbow
