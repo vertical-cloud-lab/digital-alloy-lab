@@ -97,8 +97,8 @@ def din_1_16_controller(spec=None, key="solo"):
             for x in s.get("keys_x", (-15.0, -5.0, 5.0, 15.0))]
     cw, ch = s["case"]
     case = box(-cw / 2, cw / 2, -ch / 2, ch / 2, -s["depth"], 0.0)
-    bracket = [box(-cw / 2 - 2.0, -cw / 2, -10.0, 10.0, -s["depth"] * 0.55, -1.5),
-               box(cw / 2, cw / 2 + 2.0, -10.0, 10.0, -s["depth"] * 0.55, -1.5)]
+    bracket = [box(-cw / 2 - 2.0, -cw / 2, -10.0, 10.0, -s["depth"] * 0.55, -2.0),     # behind a panel up to 2 mm
+               box(cw / 2, cw / 2 + 2.0, -10.0, 10.0, -s["depth"] * 0.55, -2.0)]
     tb = box(-cw / 2 + 1.0, cw / 2 - 1.0, -ch / 2 + 1.0, ch / 2 - 1.0, -s["depth"] - s["tb_d"], -s["depth"])
     it = Item(key, s["pn"])
     it.add("bezel", comp([bz] + keys), "black")

@@ -27,7 +27,7 @@ COLORS = dict(
     blue="#2b6cd2", relay="#5b6066", red="#d22b2b", yellow="#f0c419", amber="#f39a1e", green="#2bb24c",
     white="#f2f2f2", cream="#e9e4d4", copper="#c87533", brass="#c9a646", pcb="#2f7d4f", pcb_blue="#1f4f8a",
     steel="#aab2ba", enclosure="#e3e5e7", enclosure_ss="#a8b1b9", glass="#9fd3ff", cable="#202326",
-    cable_gray="#5a6068", cable_blue="#2a5fa8", cable_orange="#e07b25", cable_yellow="#d8b62a",
+    cable_gray="#5a6068", cable_blue="#2a5fa8", cable_orange="#e07b25", cable_yellow="#d8b62a", hose_blue="#4f9fd8",
     duct="#9aa1a8", fan="#26292d", label="#f6f6f0",
 )
 
@@ -243,7 +243,8 @@ def route(points, d, r_bend, min_seg=0.5):
         if th < 1e-4:
             continue
         t_need = r_bend * math.tan(th / 2)
-        t_max = min(seg_len[i - 1], seg_len[i]) / 2.0
+        # a run between two bends gives each half of its length; the first and last runs (from a port) give all
+        t_max = min(seg_len[i - 1] * (1.0 if i - 1 == 0 else 0.5), seg_len[i] * (1.0 if i == n - 2 else 0.5))
         t = min(t_need, t_max)
         tl[i] = t
         rad[i] = t / math.tan(th / 2)

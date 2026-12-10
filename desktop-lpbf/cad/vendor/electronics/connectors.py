@@ -1,5 +1,5 @@
 """Connectors, cable glands and cable ends (#352). Shell and flange sizes of D-subs follow MIL-DTL-24308 / IEC 60807
-(shell size E = 9 pins, B = 25 pins); IEC 60320 C13/C14 and RJ45/USB-A plug bodies are drawn to typical molded-plug
+(shell size E = 9 pins, A = 15 pins, B = 25 pins); IEC 60320 C13/C14 and RJ45/USB-A plug bodies are drawn to typical molded-plug
 sizes (est. where noted in catalog.py).
 
 A plug's local frame: its mating face at z = 0, the plug body and cable going +z (the cable exits along +z at the
@@ -12,9 +12,11 @@ import cadquery as cq
 from .geom import Item, V, box, comp, cyl, hexagon, rbox
 
 # D-sub: (flange width, flange height, D outside width at the top, mounting-hole spacing, hood width, hood thickness,
-# hood length, cable exit) by shell size. MIL-DTL-24308: E 30.81 x 12.55, 24.99 c/c; B 53.04 x 12.55, 47.04 c/c.
+# hood length, cable exit) by shell size. MIL-DTL-24308: E 30.81 x 12.55, 24.99 c/c; A 39.14 x 12.55, 33.32 c/c;
+# B 53.04 x 12.55, 47.04 c/c.
 DSUB = {
     "E": dict(fw=30.81, fh=12.55, dw=16.92, hole=24.99, hw=31.0, ht=15.5, hl=40.0, n=9),
+    "A": dict(fw=39.14, fh=12.55, dw=25.25, hole=33.32, hw=41.0, ht=15.5, hl=42.0, n=15),
     "B": dict(fw=53.04, fh=12.55, dw=38.96, hole=47.04, hw=55.0, ht=15.5, hl=45.0, n=25),
 }
 
@@ -108,20 +110,24 @@ def m8_plug(cable_d=5.0, L=42.0):
     return it
 
 
-def cable_gland(thread="M20", clamp=(6.0, 12.0)):
-    """Nylon dome-top cable gland (SKINTOP / HSK-K class): wrench hex, dome, thread stub behind the wall and its
-    locknut. z = 0 is the wall's outer face; the gland's outside is +z, the thread -z (through a wall up to 4 mm)."""
-    g = dict(M16=dict(af=19.0, dome=18.5, h=21.0, tl=8.0, td=16.0, nut_af=19.0),
-             M20=dict(af=24.0, dome=23.0, h=24.0, tl=9.0, td=20.0, nut_af=24.0),
-             M25=dict(af=29.0, dome=28.0, h=27.0, tl=10.0, td=25.0, nut_af=30.0))[thread]
+def cable_gland(thread="M20", clamp=(6.0, 12.0), wall_t=2.0, through=True):
+    """Nylon dome-top cable gland (SKINTOP / HSK-K class): wrench hex, dome, thread stub through the wall and its
+    locknut on the wall's inner face. z = 0 is the wall's outer face; the gland's outside is +z, the wall from z = 0 to
+    -wall_t. through=False leaves the thread out (for a wall the model draws without its hole)."""
+    g = dict(M16=dict(af=19.0, dome=18.5, h=21.0, tl=8.0, td=15.8, nut_af=19.0),     # td: the thread drawn
+             M20=dict(af=24.0, dome=23.0, h=24.0, tl=9.0, td=19.8, nut_af=24.0),     # 0.2 under its size, so
+             M25=dict(af=29.0, dome=28.0, h=27.0, tl=10.0, td=24.8, nut_af=30.0))[thread]  # it clears its hole
     hx = hexagon(g["af"], (0, 0, 0), "z", 6.0)
     dome = cq.Solid.makeCone(g["dome"] / 2, clamp[1] / 2 + 2.0, g["h"] - 6.0, V(0, 0, 6.0), V(0, 0, 1))
-    thr = cyl(g["td"] / 2, (0, 0, -g["tl"]), "z", g["tl"])
-    nut = hexagon(g["nut_af"], (0, 0, -g["tl"]), "z", 4.0)
+    tl = max(g["tl"], wall_t + 5.0)
+    thr = cyl(g["td"] / 2, (0, 0, -tl), "z", tl)
+    nut = hexagon(g["nut_af"], (0, 0, -wall_t - 4.0), "z", 4.0)
+    if not through:
+        nut = nut.cut(cyl(g["td"] / 2, (0, 0, -wall_t - 5.0), "z", 6.0))
     it = Item(f"gland_{thread}", f"Cable gland {thread} x 1.5, nylon, clamping {clamp[0]:g}-{clamp[1]:g} mm")
-    it.add("gland", comp([hx, dome, thr]), "dark")
+    it.add("gland", comp([hx, dome, thr]) if through else comp([hx, dome]), "dark")
     it.add("locknut", nut, "dark")
     it.port("out", (0, 0, g["h"]), (0, 0, 1))
-    it.port("in", (0, 0, -g["tl"]), (0, 0, -1))
-    it.meta.update(hole=g["td"] + 0.5)
+    it.port("in", (0, 0, -tl), (0, 0, -1))
+    it.meta.update(hole=g["td"] + 0.5, af=g["af"], h=g["h"])
     return it

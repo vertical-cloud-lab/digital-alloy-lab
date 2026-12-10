@@ -163,3 +163,61 @@ def relay_module(n=1, w=6.2, H=80.0, D=94.0, key="plc_rsc", label=None):
     it.add("screws", comp(screws), "steel")
     it.meta.update(w=n * w, H=H, D=D, n=n)
     return it
+
+
+def from_spec(key, label=None):
+    """A modular device (breaker, HDR supply, safety relay, contactor) from catalog.SPEC[key]."""
+    from .catalog import SPEC
+    s = SPEC[key]
+    it = modular_device(key, label or s["pn"], s["w"], s["H"], s["D"], s.get("color", "gray"), s.get("n_top", 0),
+                        s.get("n_bot", 0), s.get("front", 45.0), s.get("step_z"), window=s.get("window"),
+                        leds=s.get("leds", ()))
+    return it
+
+
+def ssr_heatsink(key="ssr_hs", label=None):
+    """A DC SSR (Crydom 1-DC "hockey puck") on a finned aluminum DIN-rail heat sink: the sink's base on the rail, its
+    fins running up the panel (y), the SSR on its flat front face with its four terminal screws."""
+    from .catalog import SPEC
+    s = SPEC[key]
+    w, H, D = s["w"], s["H"], s["D"]
+    sl, sw, sh = s["ssr"]
+    z0 = RAIL_H
+    zf = z0 + D - sh                                               # the sink's front face, where the SSR sits
+    sink = box(0.0, w, -H / 2, H / 2, z0, zf).cut(_clip_recess(w))
+    nf = s.get("fins", 9)
+    pitch = w / nf
+    fins = [box(k * pitch + 1.2, (k + 1) * pitch - 1.2, -H / 2 - 0.1, H / 2 + 0.1, z0 + 8.0, zf - 8.0)
+            for k in range(nf)]
+    sink = cut_all(sink, fins)
+    ssr = box(w / 2 - sw / 2, w / 2 + sw / 2, -sl / 2, sl / 2, zf, zf + sh * 0.75)
+    cover = box(w / 2 - sw / 2 + 2.0, w / 2 + sw / 2 - 2.0, -sl / 2 + 3.0, sl / 2 - 3.0, zf + sh * 0.75, zf + sh)
+    screws = [cyl(3.0, (w / 2 + dx, dy, zf + sh * 0.75), "z", 2.0) for dx in (-12.0, 12.0) for dy in (-20.0, 20.0)]
+    it = Item(key, label or s["pn"])
+    it.add("sink", sink, "light_gray")
+    it.add("ssr", comp([ssr]), "dark")
+    it.add("cover", cover, "glass")
+    it.add("screws", comp(screws), "steel")
+    it.meta.update(w=w, H=H, D=D)
+    return it
+
+
+def wire_duct(L, key="duct", label=None):
+    """Slotted PVC wiring duct along x from 0 to L, on the panel (z = 0): base, two slotted walls, the snap-on cover."""
+    from .catalog import SPEC
+    s = SPEC[key]
+    w, d, t = s["w"], s["d"], s["t"]
+    body = box(0.0, L, -w / 2, w / 2, 0.0, d - 2.0).cut(box(-1.0, L + 1.0, -w / 2 + t, w / 2 - t, t, d))
+    pitch = s["finger"] + s["slot"]
+    cuts = []
+    x = pitch / 2
+    while x + s["slot"] / 2 < L - 2.0:
+        cuts.append(box(x - s["slot"] / 2, x + s["slot"] / 2, -w / 2 - 1.0, w / 2 + 1.0, 12.0, d))
+        x += pitch
+    body = cut_all(body, cuts)
+    cover = box(0.0, L, -w / 2 - 1.0, w / 2 + 1.0, d - 2.0, d)
+    it = Item(key, label or f"Wiring duct {w:g} x {d:g}, {L:.0f} mm")
+    it.add("duct", body, "light_gray")
+    it.add("cover", cover, "light_gray")
+    it.meta.update(L=L, w=w, d=d)
+    return it

@@ -1571,6 +1571,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         cz_ = L["cube_c"]
         add("120 mm fan blowing on the enclosure", box(xc - 60, xc + 60, fy_ + 5, fy_ + 30, cz_ - 5, cz_ + 115), C["black"],
             "E4", "enclosure")
+    import ft_electrical as FE                        # noqa: PLC0415  #352: the electrical parts as they are
+    parts = FE.apply(parts, state, bed=bed, piston=piston, monitoring=monitoring)
     if lid_open and has_box:
         parts = open_door(parts, state)
     return parts
