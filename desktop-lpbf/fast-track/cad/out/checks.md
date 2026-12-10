@@ -11,12 +11,12 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 |---|---:|---:|---:|---:|---|
 | S1 | 29 | 0 | 6 | 0 | - |
 | S2 | 52 | 0 | 9 | 0 | Water-cooled beam dump, 1 kW 2.7, Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47 |
-| FT-0 | 87 | 0 | 10 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 113 | 0 | 10 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 108 | 0 | 11 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 112 | 0 | 10 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1 (bed d40) | 105 | 0 | 10 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 107 | 0 | 10 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.49 |
+| FT-0 | 89 | 0 | 10 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 129 | 0 | 26 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1V | 123 | 0 | 22 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 124 | 0 | 23 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1 (bed d40) | 121 | 0 | 22 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.45, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 123 | 0 | 23 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.45 |
 
 Designed contacts (FT-1):
 
@@ -30,8 +30,24 @@ Designed contacts (FT-1):
 | Fibre bend restrictor | Process fibre | 563.1 | fibre in its bend restrictor |
 | Panel studs (4, on the floor) | Stud nuts and washers in the deck's counterbores (4) | 289.5 | nut on the stud |
 | Window retaining flange (MK-02) | Window-stack screws, M3 x 12 flat head, flush (8) | 205.6 | screws |
-| Rod gland plate, 2 O-rings (MK-07) | Gland screws M5 x 25 with bonded seals (4) | 1134.9 | screws |
-| IP68 cable glands M16 (2, back wall) | Recoater M8 data and power cable | 230.6 | cable through the gland |
+| Heater plate 112 x 51 x 24 (MK-25) | Dowel pins Ø4 x 8, heater plate to substrate (2) | 3.0 | pins pressed in the heater plate |
+| Heater plate 112 x 51 x 24 (MK-25) | Substrate screws, M3 x 25 socket head from below (4) | 93.9 | screw heads in their counterbores |
+| Heater plate 112 x 51 x 24 (MK-25) | Plate heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 2.8 | heaters in their holes |
+| Plate heaters, 4 x Ø6 x 20, 50 W (T3) | Plate heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 60.0 | leads leave the cartridges |
+| Well-block heater and TC leads (T3) | Well-block heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 148.0 | leads from the heaters |
+| Piston rod (MK-06) | Plate heaters: leads (2 x Ø1.3 PTFE each, 215 mm) | 14.7 | leads down the rod's bore |
+| IP68 cable glands M16 (2, back wall) | Recoater M8 data and power cable, Ø4.5 PUR (Murrelektronik 7000-08101) | 159.0 | cable through the gland |
+| IP68 cable glands M16 (2, back wall) | Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | 70.7 | cable through the gland's 2-hole insert |
+| Zaber X-LSM150B-E03 recoater stage | X-LSM carriage | 25.7 | the stage's own carriage |
+| Zaber X-LSM150B-E03 recoater stage | Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED | 681.5 | knob and connectors in the controller housing |
+| X-LSM carriage | Bracket screws to the carriage, 4 x M3 x 6 (MK-28) | 20.0 | M3 in the carriage's taps (hole positions: mp_checks) |
+| Carriage bracket and arm (MK-28) | Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-28) | 23.3 | M3 in the arm's and bracket's taps (hole positions: mp_checks) |
+| Cord clamp (MK-28) | Cord-clamp screws, 2 x M2 x 3 button head (MK-28) | 3.6 | M2 in the clamp's taps (hole positions: mp_checks) |
+| Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm) | Vibration motor weight, swept disc Ø18 x 7.2 (clearance) | 942.0 | the weight's own sweep |
+| Zaber X-VSR20A-E01 piston stage | X-VSR20A platform | 1269.4 | the stage's own lift |
+| X-VSR20A M8 cable: X-USBDC to the PC | Zaber X-VSR20A knob, M8 receptacles, terminal block, LED | 474.4 | plug on the stage's connector |
+| Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED | Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101) | 491.2 | plug on the stage's connector |
+| Zaber X-VSR20A knob, M8 receptacles, terminal block, LED | X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset | 415.9 | plug on the stage's 'next' receptacle |
 
 **Apertures round the scanned beam** (lens axis at (0, -30); envelope = chief rays from the mirrors, est. 392.9 mm above the bed, to the field, plus the beam's own half-width; the field is the T3 plate's three blanks (104 x 45 mm at (0, 8.5)) in the box states and the Ø40 in the cube and for the Ø40 swapped into FT-1; the last column takes the worst of the CAD's pivot and the process worker's 296-439 mm):
 
@@ -90,51 +106,51 @@ Hopper parks and the travel it needs (cassette frame, mm):
 
 | mover | part | min_gap_mm | at_hx |
 |---|---|---|---|
-| Carriage bracket and arm (MK-28) | Stage shield (MK-12) | 2.0 | -70.0 |
-| Carriage bracket and arm (MK-28) | Well-block heater and TC leads (T3) | 2.05 | -70.0 |
-| X-LSM carriage | Stage shield (MK-12) | 3.0 | -70.0 |
-| Cord clamp (MK-28) | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 3.0 | -44.5 |
-| Silicone-cord blade, 3 mm, 57 long | Dowel pins Ø4 x 8, heater plate to substrate (2) | 3.0 | -31.9 |
-| Cord clamp (MK-28) | Substrate 112 x 51 x 6 (MK-26) | 3.0 | -31.9 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Stage shield (MK-12) | 0.19 | -57.2 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Recoater M8 data and power cable, Ø4.5 PUR (Murrelektronik 7000-08101) | 1.05 | -70.0 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Recoater M8 cordset outside the box, to the X-VSR20A | 1.05 | -70.0 |
+| Carriage bracket and arm (MK-28) | Stage shield (MK-12) | 1.35 | -70.0 |
+| Cord clamp (MK-28) | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 1.5 | -44.5 |
+| Cord clamp (MK-28) | Substrate 112 x 51 x 6 (MK-26) | 1.5 | -31.9 |
 
 **FT-1 (bed d40)**: the X-LSM150B-E03's hopper swept over its 152.4 mm (exact booleans, 13 positions), 0 clashes. Smallest gaps:
 
 | mover | part | min_gap_mm | at_hx |
 |---|---|---|---|
-| Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 2.0 | -70.0 |
-| Carriage bracket and arm (MK-08) | Well-block heater and TC leads | 2.05 | -70.0 |
-| X-LSM carriage | Stage shield (MK-12) | 3.0 | -70.0 |
-| Cord clamp (MK-08) | Well block, Ø40.00 bore (MK-03) | 3.0 | -19.1 |
-| Cord clamp (MK-08) | Substrate disc Ø39.8 x 6 (MK-05) | 3.0 | -6.5 |
-| X-LSM carriage | Deck plate, 306 x 245 (MK-01) | 3.77 | -70.0 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Stage shield (MK-12) | 0.19 | -70.0 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Recoater M8 data and power cable, Ø4.5 PUR (Murrelektronik 7000-08101) | 1.05 | -70.0 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Recoater M8 cordset outside the box, to the X-VSR20A | 1.05 | -70.0 |
+| Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 1.35 | -70.0 |
+| Cord clamp (MK-08) | Well block, Ø40.00 bore (MK-03) | 1.5 | -19.1 |
+| Cord clamp (MK-08) | Substrate disc Ø39.8 x 6 (MK-05) | 1.5 | -6.5 |
 
 **FT-1 (bed d25)**: the X-LSM150B-E03's hopper swept over its 152.4 mm (exact booleans, 13 positions), 0 clashes. Smallest gaps:
 
 | mover | part | min_gap_mm | at_hx |
 |---|---|---|---|
 | Silicone-cord blade, 3 mm, 46 long | Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29) | 0.0 | -6.5 |
-| Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 2.0 | -70.0 |
-| Hopper, 20 x 46, ~30 cm3 (MK-08) | Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29) | 2.0 | -19.1 |
-| Carriage bracket and arm (MK-08) | Well-block heater and TC leads | 2.05 | -70.0 |
-| X-LSM carriage | Stage shield (MK-12) | 3.0 | -70.0 |
-| Cord clamp (MK-08) | Well block, Ø40.00 bore (MK-03) | 3.0 | -19.1 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Stage shield (MK-12) | 0.19 | -70.0 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Recoater M8 data and power cable, Ø4.5 PUR (Murrelektronik 7000-08101) | 1.05 | -70.0 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Recoater M8 cordset outside the box, to the X-VSR20A | 1.05 | -70.0 |
+| Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 1.35 | -70.0 |
+| Cord clamp (MK-08) | Well block, Ø40.00 bore (MK-03) | 1.5 | -19.1 |
 
 **FT-1V**: the X-LSM100B-E03's hopper swept over its 101.6 mm (exact booleans, 13 positions), 0 clashes. Smallest gaps:
 
 | mover | part | min_gap_mm | at_hx |
 |---|---|---|---|
-| Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 2.0 | -45.8 |
-| X-LSM carriage | Stage shield (MK-12) | 3.0 | -45.8 |
-| Cord clamp (MK-08) | Well block, Ø40.00 bore (MK-03) | 3.0 | -28.9 |
-| Cord clamp (MK-08) | Substrate disc Ø39.8 x 6 (MK-05) | 3.0 | -3.5 |
-| X-LSM carriage | Deck plate for the cube, 245 x 245 (MK-01) | 3.77 | -45.8 |
-| Hopper, 20 x 46, ~30 cm3 (MK-08) | Slot nozzle 45 x 4 mm (MK-11) | 4.0 | -37.3 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Stage shield (MK-12) | 0.19 | -45.8 |
+| Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 1.35 | -45.8 |
+| Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3) | Well-block heater and TC leads | 1.5 | -45.8 |
+| Cord clamp (MK-08) | Well block, Ø40.00 bore (MK-03) | 1.5 | -28.9 |
+| Cord clamp (MK-08) | Substrate disc Ø39.8 x 6 (MK-05) | 1.5 | -3.5 |
+| Bracket screws to the carriage, 4 x M3 x 6 (MK-08) | Zaber X-LSM100B-E03 recoater stage | 1.86 | -45.8 |
 
 Piston (FT-1): rod 84.6 mm; stroke 20.0 of 20.0 mm; 1 atm on the rod = 12.8 N.
 
 | position | clashes | plate_bottom_above_deck_mm | block_top_below_gland_mm | rope_inside_bore |
 |---|---|---|---|---|
-| pz=-15 | 1 | 7.7 | 23.0 | True |
+| pz=-15 | 0 | 7.7 | 23.0 | True |
 | pz=+5 | 0 | 27.7 | 3.0 | True |
 
 Piston (FT-1V): rod 105.6 mm; stroke 20.0 of 20.0 mm; 1 atm on the rod = 12.8 N.
@@ -148,7 +164,7 @@ Piston, Thorlabs MTS50/M-Z8 on end (FT-1):
 
 | position | clashes | plate_bottom_above_deck_mm | block_top_below_gland_mm | rope_inside_bore |
 |---|---|---|---|---|
-| pz=-15 | 1 | 7.7 | 23.0 | True |
+| pz=-15 | 0 | 7.7 | 23.0 | True |
 | pz=+5 | 0 | 27.7 | 3.0 | True |
 
 ## 3. Mesh sweep with python-fcl
@@ -160,43 +176,43 @@ designed contacts and the cord on the block top are left out.
 
 | mover | part | min_dist_mm | at |
 |---|---|---|---|
-| Carriage bracket and arm (MK-28) | Stage shield (MK-12) | 2.0 | -76.2 |
-| Hopper, 30 x 57, ~125 cm3 (MK-28) | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 2.0 | -71.2 |
-| Hopper, 30 x 57, ~125 cm3 (MK-28) | Substrate 112 x 51 x 6 (MK-26) | 2.0 | -63.7 |
-| Carriage bracket and arm (MK-28) | Well-block heater and TC leads (T3) | 2.06 | -76.2 |
-| X-LSM carriage | Stage shield (MK-12) | 3.0 | -76.2 |
-| Cord clamp (MK-28) | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 3.0 | -46.2 |
+| Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b) | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 1.0 | -73.7 |
+| Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b) | Substrate 112 x 51 x 6 (MK-26) | 1.23 | -63.7 |
+| Carriage bracket and arm (MK-28) | Stage shield (MK-12) | 1.34 | -56.2 |
+| Cord clamp (MK-28) | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 1.5 | -58.7 |
+| Cord clamp (MK-28) | Substrate 112 x 51 x 6 (MK-26) | 1.5 | -46.2 |
+| Bracket screws to the carriage, 4 x M3 x 6 (MK-28) | Zaber X-LSM150B-E03 recoater stage | 1.86 | -76.2 |
 
-**FT-1, piston**: 21 poses, 5 contacts. Nearest pairs:
+**FT-1, piston**: 21 poses, 0 contacts. Nearest pairs:
 
 | mover | part | min_dist_mm | at |
 |---|---|---|---|
-| Heater plate 112 x 51 x 24 (MK-25) | Overflow cup, T3 (MK-30) | 0.0 | -11.0 |
-| Piston rod (MK-06) | Rod gland plate, 2 O-rings (MK-07) | 0.09 | -15.0 |
-| Substrate 112 x 51 x 6 (MK-26) | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 0.1 | -4.0 |
-| Heater plate 112 x 51 x 24 (MK-25) | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 0.1 | -13.0 |
-| Substrate 112 x 51 x 6 (MK-26) | Cord clamp (MK-28) | 1.5 | 3.0 |
+| Heater plate 112 x 51 x 24 (MK-25) | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 0.09 | -10.0 |
+| Substrate 112 x 51 x 6 (MK-26) | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) | 0.1 | -10.0 |
+| Piston rod (MK-06) | Rod gland plate, 2 O-rings (MK-07) | 0.11 | -15.0 |
+| Heater plate 112 x 51 x 24 (MK-25) | Overflow cup, T3 (MK-30) | 0.8 | -15.0 |
+| Substrate 112 x 51 x 6 (MK-26) | Cord clamp (MK-28) | 1.5 | 2.0 |
 | Substrate 112 x 51 x 6 (MK-26) | Silicone-cord blade, 3 mm, 57 long | 2.0 | 2.0 |
 
 **FT-1V, recoater**: 41 poses, 0 contacts. Nearest pairs:
 
 | mover | part | min_dist_mm | at |
 |---|---|---|---|
-| Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 2.0 | -50.8 |
-| Hopper, 20 x 46, ~30 cm3 (MK-08) | Well block, Ø40.00 bore (MK-03) | 2.0 | -45.8 |
-| Hopper, 20 x 46, ~30 cm3 (MK-08) | Substrate disc Ø39.8 x 6 (MK-05) | 2.0 | -25.8 |
-| X-LSM carriage | Stage shield (MK-12) | 3.0 | -50.8 |
-| Cord clamp (MK-08) | Well block, Ø40.00 bore (MK-03) | 3.0 | -33.3 |
-| Cord clamp (MK-08) | Substrate disc Ø39.8 x 6 (MK-05) | 3.0 | -13.3 |
+| Carriage bracket and arm (MK-08) | Stage shield (MK-12) | 1.34 | -15.8 |
+| Cord clamp (MK-08) | Well block, Ø40.00 bore (MK-03) | 1.5 | -33.3 |
+| Cord clamp (MK-08) | Substrate disc Ø39.8 x 6 (MK-05) | 1.5 | -13.3 |
+| Bracket screws to the carriage, 4 x M3 x 6 (MK-08) | Zaber X-LSM100B-E03 recoater stage | 1.86 | -50.8 |
+| Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b) | Well block, Ø40.00 bore (MK-03) | 2.0 | -45.8 |
+| Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b) | Substrate disc Ø39.8 x 6 (MK-05) | 2.04 | -25.8 |
 
 **FT-1V, piston**: 21 poses, 0 contacts. Nearest pairs:
 
 | mover | part | min_dist_mm | at |
 |---|---|---|---|
-| Piston rod, long, for the cube (MK-06) | Rod gland plate, 2 O-rings (MK-07) | 0.09 | -15.0 |
-| Substrate disc Ø39.8 x 6 (MK-05) | Well block, Ø40.00 bore (MK-03) | 0.1 | 0.0 |
-| Heater plate Ø39.8 x 24 (MK-04) | Well block, Ø40.00 bore (MK-03) | 0.1 | -1.0 |
-| Heater plate Ø39.8 x 24 (MK-04) | Overflow cup (MK-16) | 1.6 | -15.0 |
+| Heater plate Ø39.8 x 24 (MK-04) | Well block, Ø40.00 bore (MK-03) | 0.05 | -14.0 |
+| Substrate disc Ø39.8 x 6 (MK-05) | Well block, Ø40.00 bore (MK-03) | 0.1 | -2.0 |
+| Piston rod, long, for the cube (MK-06) | Rod gland plate, 2 O-rings (MK-07) | 0.11 | -15.0 |
+| Heater plate Ø39.8 x 24 (MK-04) | Overflow cup (MK-16) | 0.35 | -15.0 |
 | Rod-end block: clamp, lead pocket, AE face (MK-15) | Rod gland plate, 2 O-rings (MK-07) | 3.0 | 5.0 |
 | Rod-end block: clamp, lead pocket, AE face (MK-15) | Gland screws M5 x 25 with bonded seals (4) | 3.0 | 5.0 |
 
@@ -242,15 +258,15 @@ First contact at 27.0 deg:
 
 | bed | step | path | contacts | first_contact | nearest |
 |---|---|---|---|---|---|
-| t3 | plate and rod | z +104 | 0 | none | Piston rod (MK-06) / Rod gland plate, 2 O-rings (MK-07): 0.09 mm |
+| t3 | plate and rod | z +104 | 0 | none | Heater plate 112 x 51 x 24 (MK-25) / Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24): 0.09 mm |
 | t3 | block, holder on | z +60, y -18, z +124 | 8 | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) / Cover-slide holder, Ø92 opening (MK-02) at 194 mm | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) / Cover-slide holder, Ø92 opening (MK-02): 0.0 mm |
 | t3 | block, cover-slide holder off | z +60, y -18, z +124 | 0 | none | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) / Overflow cup, T3 (MK-30): 1.0 mm |
-| d40 | plate and rod | z +104 | 0 | none | Piston rod (MK-06) / Rod gland plate, 2 O-rings (MK-07): 0.09 mm |
+| d40 | plate and rod | z +104 | 0 | none | Heater plate Ø39.8 x 24 (MK-04) / Well block, Ø40.00 bore (MK-03): 0.05 mm |
 | d40 | block, holder on | z +60, y -26, z +124 | 0 | none | Well block, Ø40.00 bore (MK-03) / Overflow cup (MK-16): 1.0 mm |
 | d40 | block, cover-slide holder off | z +60, y -26, z +124 | 0 | none | Well block, Ø40.00 bore (MK-03) / Overflow cup (MK-16): 1.0 mm |
-| d25 | plate and rod | z +104 | 0 | none | Substrate disc Ø24.8 x 6 (MK-29) / Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29): 0.1 mm |
-| d25 | block, holder on | z +60, y -26, z +128 | 0 | none | Well block, Ø40.00 bore (MK-03) / Overflow cup (MK-16): 1.0 mm |
-| d25 | block, cover-slide holder off | z +60, y -26, z +128 | 0 | none | Well block, Ø40.00 bore (MK-03) / Overflow cup (MK-16): 1.0 mm |
+| d25 | plate and rod | z +104 | 0 | none | Heater plate Ø24.8 x 24 (MK-29) / Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29): 0.07 mm |
+| d25 | block, holder on | z +60, y -26, z +128 | 0 | none | Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29) / Overflow cup (MK-16): 0.5 mm |
+| d25 | block, cover-slide holder off | z +60, y -26, z +128 | 0 | none | Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29) / Overflow cup (MK-16): 0.5 mm |
 
 ## 4. Sight lines and the layer camera
 
@@ -262,7 +278,7 @@ Rays from points on the plate (the Ø40: 133 points on Ø38; the T3 plate: 189 o
 | FT-0 | hopper at the left park (hx -33.6) | 100.0 | 100.0 | 90.8 |
 | FT-1 | hopper at the right park (hx 76.5) | 100.0 | 100.0 | 66.7 |
 | FT-1 (bed d40) | hopper at the right park (hx 37.5) | 100.0 | 100.0 | 90.8 |
-| FT-1 (bed d40) | hopper at the left park (hx -33.6) | 58.7 | 0.0 | 90.8 |
+| FT-1 (bed d40) | hopper at the left park (hx -33.6) | 56.9 | 0.0 | 90.8 |
 | FT-1V | hopper at the right park (hx 37.5) | 100.0 | 100.0 | 92.7 |
 | FT-1V | hopper at the left park (hx -33.6) | 82.6 | 0.0 | 92.7 |
 
@@ -312,7 +328,7 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 | beam_at_window_cube_mm | 4.95 |
 | window_irradiance_cube_kW_cm2_at_400W | 2.1 |
 | cover_slide_above_bed_cube_mm | 130.0 |
-| cassette_height_above_floor_mm | 107.7 |
+| cassette_height_above_floor_mm | 118.4 |
 | cube_inside_height_mm | 289.6 |
 | box_inside_height_mm | 210.8 |
 | head_top_above_bed_box_mm | 526.7 |
@@ -329,16 +345,16 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 
 | state | inside_L | vendor_L | parts_inside_L | gas_L |
 |---|---|---|---|---|
-| FT-0 | 25.29 | None | 1.21 | 24.09 |
-| FT-1 | 25.29 | None | 1.73 | 23.56 |
+| FT-0 | 25.29 | None | 1.21 | 24.08 |
+| FT-1 | 25.29 | None | 1.74 | 23.55 |
 | FT-1V | 23.83 | 22.6 | 1.19 | 22.64 |
 
 | state | method | target_ppm | minutes | argon_L |
 |---|---|---|---|---|
 | FT-0 | flow purge at 20 L/min | 1000 | 6.4 ideal, 13-32 expected | 257-643 |
-| FT-0 | flow purge at 20 L/min | 100 | 9.2 ideal, 18-46 expected | 368-921 |
+| FT-0 | flow purge at 20 L/min | 100 | 9.2 ideal, 18-46 expected | 368-920 |
 | FT-1 | flow purge at 20 L/min | 1000 | 6.3 ideal, 13-31 expected | 252-629 |
-| FT-1 | flow purge at 20 L/min | 100 | 9.0 ideal, 18-45 expected | 360-901 |
+| FT-1 | flow purge at 20 L/min | 100 | 9.0 ideal, 18-45 expected | 360-900 |
 | FT-1V | pump to 1 mbar, backfill argon | 100 | 2 cycles x (2.6 min pump + ~1 min fill) = 7 | 45 |
 | FT-1V | pump to 1 mbar, backfill argon | 10 | 2 cycles x (2.6 min pump + ~1 min fill) = 7 | 45 |
 | FT-1V | pump to 5 mbar, backfill argon | 100 | 2 cycles x (2.0 min pump + ~1 min fill) = 6 | 45 |
@@ -355,4 +371,4 @@ Pump speed (1 L/s effective) and base pressures are estimates; the floor is set 
 | cube (FT-1V) | 0.675 | still air | 25-36 | 61 | 50.0 |
 | cube (FT-1V) | 0.675 | fan | 8-11 | 36 | 50.0 |
 
-Run time 794 s.
+Run time 1970 s.

@@ -220,7 +220,7 @@
    }
   },
   "FT-0": {
-   "n_parts": 87,
+   "n_parts": 89,
    "clashes": [],
    "contacts": [
     {
@@ -272,10 +272,10 @@
      "why": "screws"
     },
     {
-     "a": "Rod gland plate, 2 O-rings (MK-07)",
-     "b": "Gland screws M5 x 25 with bonded seals (4)",
-     "volume_mm3": 1134.9,
-     "why": "screws"
+     "a": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+     "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "volume_mm3": 30.0,
+     "why": "leads leave the cartridges"
     },
     {
      "a": "Lead terminal block, 6-way pluggable",
@@ -333,7 +333,7 @@
    }
   },
   "FT-1": {
-   "n_parts": 113,
+   "n_parts": 129,
    "clashes": [],
    "contacts": [
     {
@@ -385,16 +385,112 @@
      "why": "screws"
     },
     {
-     "a": "Rod gland plate, 2 O-rings (MK-07)",
-     "b": "Gland screws M5 x 25 with bonded seals (4)",
-     "volume_mm3": 1134.9,
-     "why": "screws"
+     "a": "Heater plate 112 x 51 x 24 (MK-25)",
+     "b": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "volume_mm3": 3.0,
+     "why": "pins pressed in the heater plate"
+    },
+    {
+     "a": "Heater plate 112 x 51 x 24 (MK-25)",
+     "b": "Substrate screws, M3 x 25 socket head from below (4)",
+     "volume_mm3": 93.9,
+     "why": "screw heads in their counterbores"
+    },
+    {
+     "a": "Heater plate 112 x 51 x 24 (MK-25)",
+     "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "volume_mm3": 2.8,
+     "why": "heaters in their holes"
+    },
+    {
+     "a": "Plate heaters, 4 x \u00d86 x 20, 50 W (T3)",
+     "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "volume_mm3": 60.0,
+     "why": "leads leave the cartridges"
+    },
+    {
+     "a": "Well-block heater and TC leads (T3)",
+     "b": "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "volume_mm3": 148.0,
+     "why": "leads from the heaters"
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "volume_mm3": 14.7,
+     "why": "leads down the rod's bore"
     },
     {
      "a": "IP68 cable glands M16 (2, back wall)",
-     "b": "Recoater M8 data and power cable",
-     "volume_mm3": 230.6,
+     "b": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+     "volume_mm3": 159.0,
      "why": "cable through the gland"
+    },
+    {
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "volume_mm3": 70.7,
+     "why": "cable through the gland's 2-hole insert"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 recoater stage",
+     "b": "X-LSM carriage",
+     "volume_mm3": 25.7,
+     "why": "the stage's own carriage"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 recoater stage",
+     "b": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+     "volume_mm3": 681.5,
+     "why": "knob and connectors in the controller housing"
+    },
+    {
+     "a": "X-LSM carriage",
+     "b": "Bracket screws to the carriage, 4 x M3 x 6 (MK-28)",
+     "volume_mm3": 20.0,
+     "why": "M3 in the carriage's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Carriage bracket and arm (MK-28)",
+     "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-28)",
+     "volume_mm3": 23.3,
+     "why": "M3 in the arm's and bracket's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Cord clamp (MK-28)",
+     "b": "Cord-clamp screws, 2 x M2 x 3 button head (MK-28)",
+     "volume_mm3": 3.6,
+     "why": "M2 in the clamp's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+     "b": "Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+     "volume_mm3": 942.0,
+     "why": "the weight's own sweep"
+    },
+    {
+     "a": "Zaber X-VSR20A-E01 piston stage",
+     "b": "X-VSR20A platform",
+     "volume_mm3": 1269.4,
+     "why": "the stage's own lift"
+    },
+    {
+     "a": "X-VSR20A M8 cable: X-USBDC to the PC",
+     "b": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+     "volume_mm3": 474.4,
+     "why": "plug on the stage's connector"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+     "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+     "volume_mm3": 491.2,
+     "why": "plug on the stage's connector"
+    },
+    {
+     "a": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+     "b": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+     "volume_mm3": 415.9,
+     "why": "plug on the stage's 'next' receptacle"
     }
    ],
    "beam_hits": [],
@@ -424,12 +520,12 @@
      "clearance_mm": 4.33
     },
     {
-     "part": "Window ring, \u00d8100 seat (MK-02)",
-     "clearance_mm": 5.58
+     "part": "Cord clamp (MK-28)",
+     "clearance_mm": 5.53
     },
     {
-     "part": "Beam tube centre section, split, long (MK-10)",
-     "clearance_mm": 5.7
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "clearance_mm": 5.58
     }
    ],
    "apertures": {
@@ -514,9 +610,45 @@
    "recoater_clashes": [],
    "recoater_gaps": [
     {
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 0.19,
+     "at_hx": -57.2
+    },
+    {
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+     "min_gap_mm": 1.05,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Recoater M8 cordset outside the box, to the X-VSR20A",
+     "min_gap_mm": 1.05,
+     "at_hx": -70.0
+    },
+    {
      "mover": "Carriage bracket and arm (MK-28)",
      "part": "Stage shield (MK-12)",
-     "min_gap_mm": 2.0,
+     "min_gap_mm": 1.35,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Cord clamp (MK-28)",
+     "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     "min_gap_mm": 1.5,
+     "at_hx": -44.5
+    },
+    {
+     "mover": "Cord clamp (MK-28)",
+     "part": "Substrate 112 x 51 x 6 (MK-26)",
+     "min_gap_mm": 1.5,
+     "at_hx": -31.9
+    },
+    {
+     "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-28)",
+     "part": "Zaber X-LSM150B-E03 recoater stage",
+     "min_gap_mm": 1.86,
      "at_hx": -70.0
     },
     {
@@ -526,63 +658,21 @@
      "at_hx": -70.0
     },
     {
-     "mover": "X-LSM carriage",
+     "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-28)",
      "part": "Stage shield (MK-12)",
-     "min_gap_mm": 3.0,
+     "min_gap_mm": 2.4,
      "at_hx": -70.0
-    },
-    {
-     "mover": "Cord clamp (MK-28)",
-     "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
-     "min_gap_mm": 3.0,
-     "at_hx": -44.5
     },
     {
      "mover": "Silicone-cord blade, 3 mm, 57 long",
      "part": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
      "min_gap_mm": 3.0,
      "at_hx": -31.9
-    },
-    {
-     "mover": "Cord clamp (MK-28)",
-     "part": "Substrate 112 x 51 x 6 (MK-26)",
-     "min_gap_mm": 3.0,
-     "at_hx": -31.9
-    },
-    {
-     "mover": "X-LSM carriage",
-     "part": "Deck plate, 306 x 245 (MK-01)",
-     "min_gap_mm": 3.77,
-     "at_hx": -70.0
-    },
-    {
-     "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
-     "part": "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",
-     "min_gap_mm": 4.0,
-     "at_hx": -70.0
-    },
-    {
-     "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
-     "part": "PEEK base plate under the slot nozzle, 2 mm (MK-27)",
-     "min_gap_mm": 4.0,
-     "at_hx": -57.2
-    },
-    {
-     "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
-     "part": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
-     "min_gap_mm": 4.0,
-     "at_hx": -70.0
     }
    ],
    "piston": {
     "pz=-15": {
-     "clashes": [
-      {
-       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
-       "part": "Overflow cup, T3 (MK-30)",
-       "volume_mm3": 124.9
-      }
-     ],
+     "clashes": [],
      "plate_bottom_above_deck_mm": 7.7,
      "block_top_below_gland_mm": 23.0,
      "rope_inside_bore": true
@@ -606,24 +696,45 @@
      "nearest": [
       {
        "sweep": "recoater",
+       "mover": "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)",
+       "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+       "min_dist_mm": 1.0,
+       "at": -73.7
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b)",
+       "part": "Substrate 112 x 51 x 6 (MK-26)",
+       "min_dist_mm": 1.23,
+       "at": -63.7
+      },
+      {
+       "sweep": "recoater",
        "mover": "Carriage bracket and arm (MK-28)",
        "part": "Stage shield (MK-12)",
-       "min_dist_mm": 2.0,
-       "at": -76.2
+       "min_dist_mm": 1.34,
+       "at": -56.2
       },
       {
        "sweep": "recoater",
-       "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
+       "mover": "Cord clamp (MK-28)",
        "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
-       "min_dist_mm": 2.0,
-       "at": -71.2
+       "min_dist_mm": 1.5,
+       "at": -58.7
       },
       {
        "sweep": "recoater",
-       "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
+       "mover": "Cord clamp (MK-28)",
        "part": "Substrate 112 x 51 x 6 (MK-26)",
-       "min_dist_mm": 2.0,
-       "at": -63.7
+       "min_dist_mm": 1.5,
+       "at": -46.2
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-28)",
+       "part": "Zaber X-LSM150B-E03 recoater stage",
+       "min_dist_mm": 1.86,
+       "at": -76.2
       },
       {
        "sweep": "recoater",
@@ -634,24 +745,10 @@
       },
       {
        "sweep": "recoater",
-       "mover": "X-LSM carriage",
+       "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-28)",
        "part": "Stage shield (MK-12)",
-       "min_dist_mm": 3.0,
+       "min_dist_mm": 2.4,
        "at": -76.2
-      },
-      {
-       "sweep": "recoater",
-       "mover": "Cord clamp (MK-28)",
-       "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
-       "min_dist_mm": 3.0,
-       "at": -46.2
-      },
-      {
-       "sweep": "recoater",
-       "mover": "Cord clamp (MK-28)",
-       "part": "Substrate 112 x 51 x 6 (MK-26)",
-       "min_dist_mm": 3.0,
-       "at": -46.2
       },
       {
        "sweep": "recoater",
@@ -663,84 +760,51 @@
       {
        "sweep": "recoater",
        "mover": "X-LSM carriage",
-       "part": "Deck plate, 306 x 245 (MK-01)",
-       "min_dist_mm": 3.77,
-       "at": -76.2
-      },
-      {
-       "sweep": "recoater",
-       "mover": "Hopper, 30 x 57, ~125 cm3 (MK-28)",
-       "part": "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",
-       "min_dist_mm": 4.0,
+       "part": "Stage shield (MK-12)",
+       "min_dist_mm": 3.09,
        "at": -76.2
       }
      ]
     },
     "piston": {
      "poses": 21,
-     "contacts": [
-      {
-       "pose": -15.0,
-       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
-       "part": "Overflow cup, T3 (MK-30)"
-      },
-      {
-       "pose": -14.0,
-       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
-       "part": "Overflow cup, T3 (MK-30)"
-      },
-      {
-       "pose": -13.0,
-       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
-       "part": "Overflow cup, T3 (MK-30)"
-      },
-      {
-       "pose": -12.0,
-       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
-       "part": "Overflow cup, T3 (MK-30)"
-      },
-      {
-       "pose": -11.0,
-       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
-       "part": "Overflow cup, T3 (MK-30)"
-      }
-     ],
-     "n_contacts": 5,
+     "contacts": [],
+     "n_contacts": 0,
      "nearest": [
       {
        "sweep": "piston",
        "mover": "Heater plate 112 x 51 x 24 (MK-25)",
-       "part": "Overflow cup, T3 (MK-30)",
-       "min_dist_mm": 0.0,
-       "at": -11.0
-      },
-      {
-       "sweep": "piston",
-       "mover": "Piston rod (MK-06)",
-       "part": "Rod gland plate, 2 O-rings (MK-07)",
+       "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
        "min_dist_mm": 0.09,
-       "at": -15.0
+       "at": -10.0
       },
       {
        "sweep": "piston",
        "mover": "Substrate 112 x 51 x 6 (MK-26)",
        "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
        "min_dist_mm": 0.1,
-       "at": -4.0
+       "at": -10.0
+      },
+      {
+       "sweep": "piston",
+       "mover": "Piston rod (MK-06)",
+       "part": "Rod gland plate, 2 O-rings (MK-07)",
+       "min_dist_mm": 0.11,
+       "at": -15.0
       },
       {
        "sweep": "piston",
        "mover": "Heater plate 112 x 51 x 24 (MK-25)",
-       "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
-       "min_dist_mm": 0.1,
-       "at": -13.0
+       "part": "Overflow cup, T3 (MK-30)",
+       "min_dist_mm": 0.8,
+       "at": -15.0
       },
       {
        "sweep": "piston",
        "mover": "Substrate 112 x 51 x 6 (MK-26)",
        "part": "Cord clamp (MK-28)",
        "min_dist_mm": 1.5,
-       "at": 3.0
+       "at": 2.0
       },
       {
        "sweep": "piston",
@@ -765,15 +829,15 @@
       },
       {
        "sweep": "piston",
-       "mover": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
-       "part": "Rod gland plate, 2 O-rings (MK-07)",
-       "min_dist_mm": 3.0,
+       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+       "part": "Cord clamp (MK-28)",
+       "min_dist_mm": 2.92,
        "at": 5.0
       },
       {
        "sweep": "piston",
        "mover": "Rod-end block: clamp, lead pocket, AE face (MK-15)",
-       "part": "Gland screws M5 x 25 with bonded seals (4)",
+       "part": "Rod gland plate, 2 O-rings (MK-07)",
        "min_dist_mm": 3.0,
        "at": 5.0
       }
@@ -789,7 +853,7 @@
    }
   },
   "FT-1V": {
-   "n_parts": 108,
+   "n_parts": 123,
    "clashes": [],
    "contacts": [
     {
@@ -847,16 +911,82 @@
      "why": "screws"
     },
     {
-     "a": "Rod gland plate, 2 O-rings (MK-07)",
-     "b": "Gland screws M5 x 25 with bonded seals (4)",
-     "volume_mm3": 1134.9,
-     "why": "screws"
+     "a": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+     "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "volume_mm3": 30.0,
+     "why": "leads leave the cartridges"
+    },
+    {
+     "a": "Zaber X-LSM100B-E03 recoater stage",
+     "b": "X-LSM carriage",
+     "volume_mm3": 25.7,
+     "why": "the stage's own carriage"
+    },
+    {
+     "a": "Zaber X-LSM100B-E03 recoater stage",
+     "b": "Zaber X-LSM100B-E03 knob, M8 receptacles, terminal block, LED",
+     "volume_mm3": 681.5,
+     "why": "knob and connectors in the controller housing"
+    },
+    {
+     "a": "X-LSM carriage",
+     "b": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+     "volume_mm3": 20.0,
+     "why": "M3 in the carriage's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Carriage bracket and arm (MK-08)",
+     "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+     "volume_mm3": 23.3,
+     "why": "M3 in the arm's and bracket's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+     "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+     "volume_mm3": 9.1,
+     "why": "through the end wall from inside"
+    },
+    {
+     "a": "Cord clamp (MK-08)",
+     "b": "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+     "volume_mm3": 3.6,
+     "why": "M2 in the clamp's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+     "b": "Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+     "volume_mm3": 942.0,
+     "why": "the weight's own sweep"
+    },
+    {
+     "a": "Zaber X-VSR20A-E01 piston stage",
+     "b": "X-VSR20A platform",
+     "volume_mm3": 1269.4,
+     "why": "the stage's own lift"
+    },
+    {
+     "a": "X-VSR20A M8 cable: X-USBDC to the PC",
+     "b": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+     "volume_mm3": 474.4,
+     "why": "plug on the stage's connector"
     },
     {
      "a": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)",
      "b": "Camera post, arm and foot (MK-20)",
      "volume_mm3": 141.8,
      "why": "clamp on the camera's mount ring"
+    },
+    {
+     "a": "Zaber X-LSM100B-E03 knob, M8 receptacles, terminal block, LED",
+     "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+     "volume_mm3": 491.2,
+     "why": "plug on the stage's connector"
+    },
+    {
+     "a": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+     "b": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+     "volume_mm3": 415.9,
+     "why": "plug on the stage's 'next' receptacle"
     }
    ],
    "beam_hits": [],
@@ -871,7 +1001,7 @@
     },
     {
      "part": "Cord clamp (MK-08)",
-     "clearance_mm": 3.49
+     "clearance_mm": 3.45
     },
     {
      "part": "Silicone-cord blade, 3 mm, 46 long",
@@ -934,64 +1064,64 @@
    "recoater_clashes": [],
    "recoater_gaps": [
     {
-     "mover": "Carriage bracket and arm (MK-08)",
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
      "part": "Stage shield (MK-12)",
-     "min_gap_mm": 2.0,
+     "min_gap_mm": 0.19,
      "at_hx": -45.8
     },
     {
-     "mover": "X-LSM carriage",
+     "mover": "Carriage bracket and arm (MK-08)",
      "part": "Stage shield (MK-12)",
-     "min_gap_mm": 3.0,
+     "min_gap_mm": 1.35,
+     "at_hx": -45.8
+    },
+    {
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Well-block heater and TC leads",
+     "min_gap_mm": 1.5,
      "at_hx": -45.8
     },
     {
      "mover": "Cord clamp (MK-08)",
      "part": "Well block, \u00d840.00 bore (MK-03)",
-     "min_gap_mm": 3.0,
+     "min_gap_mm": 1.5,
      "at_hx": -28.9
     },
     {
      "mover": "Cord clamp (MK-08)",
      "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
-     "min_gap_mm": 3.0,
+     "min_gap_mm": 1.5,
      "at_hx": -3.5
     },
     {
-     "mover": "X-LSM carriage",
-     "part": "Deck plate for the cube, 245 x 245 (MK-01)",
-     "min_gap_mm": 3.77,
+     "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+     "part": "Zaber X-LSM100B-E03 recoater stage",
+     "min_gap_mm": 1.86,
      "at_hx": -45.8
     },
     {
-     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
-     "part": "Slot nozzle 45 x 4 mm (MK-11)",
-     "min_gap_mm": 4.0,
-     "at_hx": -37.3
+     "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 2.4,
+     "at_hx": -45.8
     },
     {
-     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Cube right plate (argon in, exhaust, vent)",
+     "min_gap_mm": 2.6,
+     "at_hx": 55.8
+    },
+    {
+     "mover": "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
      "part": "Exhaust collector (MK-11)",
-     "min_gap_mm": 4.0,
-     "at_hx": -37.3
+     "min_gap_mm": 2.89,
+     "at_hx": -28.9
     },
     {
-     "mover": "Silicone-cord blade, 3 mm, 46 long",
-     "part": "Slot nozzle 45 x 4 mm (MK-11)",
-     "min_gap_mm": 4.0,
-     "at_hx": -11.9
-    },
-    {
-     "mover": "Silicone-cord blade, 3 mm, 46 long",
-     "part": "Exhaust collector (MK-11)",
-     "min_gap_mm": 4.0,
-     "at_hx": -11.9
-    },
-    {
-     "mover": "Cord clamp (MK-08)",
-     "part": "Slot nozzle 45 x 4 mm (MK-11)",
-     "min_gap_mm": 4.0,
-     "at_hx": -11.9
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+     "min_gap_mm": 2.96,
+     "at_hx": -45.8
     }
    ],
    "piston": {
@@ -1022,71 +1152,71 @@
        "sweep": "recoater",
        "mover": "Carriage bracket and arm (MK-08)",
        "part": "Stage shield (MK-12)",
-       "min_dist_mm": 2.0,
-       "at": -50.8
-      },
-      {
-       "sweep": "recoater",
-       "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
-       "part": "Well block, \u00d840.00 bore (MK-03)",
-       "min_dist_mm": 2.0,
-       "at": -45.8
-      },
-      {
-       "sweep": "recoater",
-       "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
-       "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
-       "min_dist_mm": 2.0,
-       "at": -25.8
-      },
-      {
-       "sweep": "recoater",
-       "mover": "X-LSM carriage",
-       "part": "Stage shield (MK-12)",
-       "min_dist_mm": 3.0,
-       "at": -50.8
+       "min_dist_mm": 1.34,
+       "at": -15.8
       },
       {
        "sweep": "recoater",
        "mover": "Cord clamp (MK-08)",
        "part": "Well block, \u00d840.00 bore (MK-03)",
-       "min_dist_mm": 3.0,
+       "min_dist_mm": 1.5,
        "at": -33.3
       },
       {
        "sweep": "recoater",
        "mover": "Cord clamp (MK-08)",
        "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
-       "min_dist_mm": 3.0,
+       "min_dist_mm": 1.5,
        "at": -13.3
       },
       {
        "sweep": "recoater",
-       "mover": "X-LSM carriage",
-       "part": "Deck plate for the cube, 245 x 245 (MK-01)",
-       "min_dist_mm": 3.77,
+       "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+       "part": "Zaber X-LSM100B-E03 recoater stage",
+       "min_dist_mm": 1.86,
        "at": -50.8
       },
       {
        "sweep": "recoater",
-       "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
-       "part": "Slot nozzle 45 x 4 mm (MK-11)",
-       "min_dist_mm": 4.0,
+       "mover": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+       "part": "Well block, \u00d840.00 bore (MK-03)",
+       "min_dist_mm": 2.0,
+       "at": -45.8
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+       "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+       "min_dist_mm": 2.04,
+       "at": -25.8
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+       "part": "Stage shield (MK-12)",
+       "min_dist_mm": 2.4,
+       "at": -50.8
+      },
+      {
+       "sweep": "recoater",
+       "mover": "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+       "part": "Exhaust collector (MK-11)",
+       "min_dist_mm": 2.89,
        "at": -40.8
       },
       {
        "sweep": "recoater",
-       "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
-       "part": "Exhaust collector (MK-11)",
-       "min_dist_mm": 4.0,
-       "at": -43.3
+       "mover": "X-LSM carriage",
+       "part": "Stage shield (MK-12)",
+       "min_dist_mm": 3.09,
+       "at": -50.8
       },
       {
        "sweep": "recoater",
-       "mover": "Silicone-cord blade, 3 mm, 46 long",
+       "mover": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
        "part": "Slot nozzle 45 x 4 mm (MK-11)",
-       "min_dist_mm": 4.0,
-       "at": -20.8
+       "min_dist_mm": 3.21,
+       "at": -28.3
       }
      ]
     },
@@ -1097,30 +1227,30 @@
      "nearest": [
       {
        "sweep": "piston",
-       "mover": "Piston rod, long, for the cube (MK-06)",
-       "part": "Rod gland plate, 2 O-rings (MK-07)",
-       "min_dist_mm": 0.09,
-       "at": -15.0
+       "mover": "Heater plate \u00d839.8 x 24 (MK-04)",
+       "part": "Well block, \u00d840.00 bore (MK-03)",
+       "min_dist_mm": 0.05,
+       "at": -14.0
       },
       {
        "sweep": "piston",
        "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
        "part": "Well block, \u00d840.00 bore (MK-03)",
        "min_dist_mm": 0.1,
-       "at": 0.0
+       "at": -2.0
       },
       {
        "sweep": "piston",
-       "mover": "Heater plate \u00d839.8 x 24 (MK-04)",
-       "part": "Well block, \u00d840.00 bore (MK-03)",
-       "min_dist_mm": 0.1,
-       "at": -1.0
+       "mover": "Piston rod, long, for the cube (MK-06)",
+       "part": "Rod gland plate, 2 O-rings (MK-07)",
+       "min_dist_mm": 0.11,
+       "at": -15.0
       },
       {
        "sweep": "piston",
        "mover": "Heater plate \u00d839.8 x 24 (MK-04)",
        "part": "Overflow cup (MK-16)",
-       "min_dist_mm": 1.6,
+       "min_dist_mm": 0.35,
        "at": -15.0
       },
       {
@@ -1142,7 +1272,7 @@
        "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
        "part": "Cord clamp (MK-08)",
        "min_dist_mm": 3.6,
-       "at": 3.0
+       "at": 2.0
       },
       {
        "sweep": "piston",
@@ -1182,7 +1312,7 @@
    }
   },
   "FT-1 (Thorlabs piston)": {
-   "n_parts": 112,
+   "n_parts": 124,
    "clashes": [],
    "contacts": [
     {
@@ -1234,16 +1364,94 @@
      "why": "screws"
     },
     {
-     "a": "Rod gland plate, 2 O-rings (MK-07)",
-     "b": "Gland screws M5 x 25 with bonded seals (4)",
-     "volume_mm3": 1134.9,
-     "why": "screws"
+     "a": "Heater plate 112 x 51 x 24 (MK-25)",
+     "b": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "volume_mm3": 3.0,
+     "why": "pins pressed in the heater plate"
+    },
+    {
+     "a": "Heater plate 112 x 51 x 24 (MK-25)",
+     "b": "Substrate screws, M3 x 25 socket head from below (4)",
+     "volume_mm3": 93.9,
+     "why": "screw heads in their counterbores"
+    },
+    {
+     "a": "Heater plate 112 x 51 x 24 (MK-25)",
+     "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "volume_mm3": 2.8,
+     "why": "heaters in their holes"
+    },
+    {
+     "a": "Plate heaters, 4 x \u00d86 x 20, 50 W (T3)",
+     "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "volume_mm3": 60.0,
+     "why": "leads leave the cartridges"
+    },
+    {
+     "a": "Well-block heater and TC leads (T3)",
+     "b": "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "volume_mm3": 148.0,
+     "why": "leads from the heaters"
+    },
+    {
+     "a": "Piston rod (MK-06)",
+     "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "volume_mm3": 14.7,
+     "why": "leads down the rod's bore"
     },
     {
      "a": "IP68 cable glands M16 (2, back wall)",
-     "b": "Recoater M8 data and power cable",
-     "volume_mm3": 230.6,
+     "b": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+     "volume_mm3": 159.0,
      "why": "cable through the gland"
+    },
+    {
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "volume_mm3": 70.7,
+     "why": "cable through the gland's 2-hole insert"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 recoater stage",
+     "b": "X-LSM carriage",
+     "volume_mm3": 25.7,
+     "why": "the stage's own carriage"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 recoater stage",
+     "b": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+     "volume_mm3": 681.5,
+     "why": "knob and connectors in the controller housing"
+    },
+    {
+     "a": "X-LSM carriage",
+     "b": "Bracket screws to the carriage, 4 x M3 x 6 (MK-28)",
+     "volume_mm3": 20.0,
+     "why": "M3 in the carriage's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Carriage bracket and arm (MK-28)",
+     "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-28)",
+     "volume_mm3": 23.3,
+     "why": "M3 in the arm's and bracket's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Cord clamp (MK-28)",
+     "b": "Cord-clamp screws, 2 x M2 x 3 button head (MK-28)",
+     "volume_mm3": 3.6,
+     "why": "M2 in the clamp's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+     "b": "Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+     "volume_mm3": 942.0,
+     "why": "the weight's own sweep"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+     "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+     "volume_mm3": 491.2,
+     "why": "plug on the stage's connector"
     }
    ],
    "beam_hits": [],
@@ -1273,23 +1481,17 @@
      "clearance_mm": 4.33
     },
     {
-     "part": "Window ring, \u00d8100 seat (MK-02)",
-     "clearance_mm": 5.58
+     "part": "Cord clamp (MK-28)",
+     "clearance_mm": 5.53
     },
     {
-     "part": "Beam tube centre section, split, long (MK-10)",
-     "clearance_mm": 5.7
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "clearance_mm": 5.58
     }
    ],
    "piston": {
     "pz=-15": {
-     "clashes": [
-      {
-       "mover": "Heater plate 112 x 51 x 24 (MK-25)",
-       "part": "Overflow cup, T3 (MK-30)",
-       "volume_mm3": 124.9
-      }
-     ],
+     "clashes": [],
      "plate_bottom_above_deck_mm": 7.7,
      "block_top_below_gland_mm": 23.0,
      "rope_inside_bore": true
@@ -1307,7 +1509,7 @@
    }
   },
   "FT-1 (bed d40)": {
-   "n_parts": 105,
+   "n_parts": 121,
    "clashes": [],
    "contacts": [
     {
@@ -1359,16 +1561,88 @@
      "why": "screws"
     },
     {
-     "a": "Rod gland plate, 2 O-rings (MK-07)",
-     "b": "Gland screws M5 x 25 with bonded seals (4)",
-     "volume_mm3": 1134.9,
-     "why": "screws"
+     "a": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+     "b": "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+     "volume_mm3": 30.0,
+     "why": "leads leave the cartridges"
     },
     {
      "a": "IP68 cable glands M16 (2, back wall)",
-     "b": "Recoater M8 data and power cable",
-     "volume_mm3": 230.6,
+     "b": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+     "volume_mm3": 159.0,
      "why": "cable through the gland"
+    },
+    {
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "volume_mm3": 70.7,
+     "why": "cable through the gland's 2-hole insert"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 recoater stage",
+     "b": "X-LSM carriage",
+     "volume_mm3": 25.7,
+     "why": "the stage's own carriage"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 recoater stage",
+     "b": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+     "volume_mm3": 681.5,
+     "why": "knob and connectors in the controller housing"
+    },
+    {
+     "a": "X-LSM carriage",
+     "b": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+     "volume_mm3": 20.0,
+     "why": "M3 in the carriage's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Carriage bracket and arm (MK-08)",
+     "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+     "volume_mm3": 23.3,
+     "why": "M3 in the arm's and bracket's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+     "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+     "volume_mm3": 9.1,
+     "why": "through the end wall from inside"
+    },
+    {
+     "a": "Cord clamp (MK-08)",
+     "b": "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+     "volume_mm3": 3.6,
+     "why": "M2 in the clamp's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+     "b": "Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+     "volume_mm3": 942.0,
+     "why": "the weight's own sweep"
+    },
+    {
+     "a": "Zaber X-VSR20A-E01 piston stage",
+     "b": "X-VSR20A platform",
+     "volume_mm3": 1269.4,
+     "why": "the stage's own lift"
+    },
+    {
+     "a": "X-VSR20A M8 cable: X-USBDC to the PC",
+     "b": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+     "volume_mm3": 474.4,
+     "why": "plug on the stage's connector"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+     "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+     "volume_mm3": 491.2,
+     "why": "plug on the stage's connector"
+    },
+    {
+     "a": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+     "b": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+     "volume_mm3": 415.9,
+     "why": "plug on the stage's 'next' receptacle"
     }
    ],
    "beam_hits": [],
@@ -1383,7 +1657,7 @@
     },
     {
      "part": "Cord clamp (MK-08)",
-     "clearance_mm": 3.49
+     "clearance_mm": 3.45
     },
     {
      "part": "Silicone-cord blade, 3 mm, 46 long",
@@ -1402,8 +1676,8 @@
      "clearance_mm": 6.9
     },
     {
-     "part": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
-     "clearance_mm": 7.58
+     "part": "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+     "clearance_mm": 7.51
     }
    ],
    "apertures": {
@@ -1488,9 +1762,45 @@
    "recoater_clashes": [],
    "recoater_gaps": [
     {
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Stage shield (MK-12)",
+     "min_gap_mm": 0.19,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+     "min_gap_mm": 1.05,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Recoater M8 cordset outside the box, to the X-VSR20A",
+     "min_gap_mm": 1.05,
+     "at_hx": -70.0
+    },
+    {
      "mover": "Carriage bracket and arm (MK-08)",
      "part": "Stage shield (MK-12)",
-     "min_gap_mm": 2.0,
+     "min_gap_mm": 1.35,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "min_gap_mm": 1.5,
+     "at_hx": -19.1
+    },
+    {
+     "mover": "Cord clamp (MK-08)",
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "min_gap_mm": 1.5,
+     "at_hx": -6.5
+    },
+    {
+     "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+     "part": "Zaber X-LSM150B-E03 recoater stage",
+     "min_gap_mm": 1.86,
      "at_hx": -70.0
     },
     {
@@ -1500,52 +1810,16 @@
      "at_hx": -70.0
     },
     {
-     "mover": "X-LSM carriage",
+     "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
      "part": "Stage shield (MK-12)",
-     "min_gap_mm": 3.0,
+     "min_gap_mm": 2.4,
      "at_hx": -70.0
     },
     {
-     "mover": "Cord clamp (MK-08)",
-     "part": "Well block, \u00d840.00 bore (MK-03)",
-     "min_gap_mm": 3.0,
-     "at_hx": -19.1
-    },
-    {
-     "mover": "Cord clamp (MK-08)",
-     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
-     "min_gap_mm": 3.0,
-     "at_hx": -6.5
-    },
-    {
-     "mover": "X-LSM carriage",
-     "part": "Deck plate, 306 x 245 (MK-01)",
-     "min_gap_mm": 3.77,
-     "at_hx": -70.0
-    },
-    {
-     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
-     "part": "Slot nozzle 45 x 4 mm (MK-11)",
-     "min_gap_mm": 4.0,
-     "at_hx": -31.9
-    },
-    {
-     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+     "mover": "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
      "part": "Exhaust collector (MK-11)",
-     "min_gap_mm": 4.0,
+     "min_gap_mm": 2.89,
      "at_hx": -31.9
-    },
-    {
-     "mover": "Silicone-cord blade, 3 mm, 46 long",
-     "part": "Slot nozzle 45 x 4 mm (MK-11)",
-     "min_gap_mm": 4.0,
-     "at_hx": -6.5
-    },
-    {
-     "mover": "Silicone-cord blade, 3 mm, 46 long",
-     "part": "Exhaust collector (MK-11)",
-     "min_gap_mm": 4.0,
-     "at_hx": -19.1
     }
    ],
    "sight": {
@@ -1555,14 +1829,14 @@
      "MON3_lights_pct": 90.8
     },
     "hopper at the left park (hx -33.6)": {
-     "camera_sees_pct": 58.7,
+     "camera_sees_pct": 56.9,
      "MON2_lights_pct": 0.0,
      "MON3_lights_pct": 90.8
     }
    }
   },
   "FT-1 (bed d25)": {
-   "n_parts": 107,
+   "n_parts": 123,
    "clashes": [],
    "contacts": [
     {
@@ -1614,16 +1888,94 @@
      "why": "screws"
     },
     {
-     "a": "Rod gland plate, 2 O-rings (MK-07)",
-     "b": "Gland screws M5 x 25 with bonded seals (4)",
-     "volume_mm3": 1134.9,
-     "why": "screws"
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+     "volume_mm3": 159.0,
+     "why": "cable through the gland"
     },
     {
      "a": "IP68 cable glands M16 (2, back wall)",
-     "b": "Recoater M8 data and power cable",
-     "volume_mm3": 230.6,
-     "why": "cable through the gland"
+     "b": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "volume_mm3": 70.7,
+     "why": "cable through the gland's 2-hole insert"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 recoater stage",
+     "b": "X-LSM carriage",
+     "volume_mm3": 25.7,
+     "why": "the stage's own carriage"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 recoater stage",
+     "b": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+     "volume_mm3": 681.5,
+     "why": "knob and connectors in the controller housing"
+    },
+    {
+     "a": "X-LSM carriage",
+     "b": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+     "volume_mm3": 20.0,
+     "why": "M3 in the carriage's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Carriage bracket and arm (MK-08)",
+     "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+     "volume_mm3": 23.3,
+     "why": "M3 in the arm's and bracket's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+     "b": "Hopper outlet insert, 30 mm (MK-29)",
+     "volume_mm3": 0.6,
+     "why": "insert in the hopper"
+    },
+    {
+     "a": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+     "b": "Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 (bracket) (MK-08)",
+     "volume_mm3": 9.1,
+     "why": "through the end wall from inside"
+    },
+    {
+     "a": "Cord clamp (MK-08)",
+     "b": "Cord-clamp screws, 2 x M2 x 3 button head (MK-08)",
+     "volume_mm3": 3.6,
+     "why": "M2 in the clamp's taps (hole positions: mp_checks)"
+    },
+    {
+     "a": "Hopper outlet insert, 30 mm (MK-29)",
+     "b": "Hopper rivets, 4 x 3/32 in. blind (MK-08)",
+     "volume_mm3": 17.6,
+     "why": "insert in the hopper"
+    },
+    {
+     "a": "Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)",
+     "b": "Vibration motor weight, swept disc \u00d818 x 7.2 (clearance)",
+     "volume_mm3": 942.0,
+     "why": "the weight's own sweep"
+    },
+    {
+     "a": "Zaber X-VSR20A-E01 piston stage",
+     "b": "X-VSR20A platform",
+     "volume_mm3": 1269.4,
+     "why": "the stage's own lift"
+    },
+    {
+     "a": "X-VSR20A M8 cable: X-USBDC to the PC",
+     "b": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+     "volume_mm3": 474.4,
+     "why": "plug on the stage's connector"
+    },
+    {
+     "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
+     "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
+     "volume_mm3": 491.2,
+     "why": "plug on the stage's connector"
+    },
+    {
+     "a": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
+     "b": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
+     "volume_mm3": 415.9,
+     "why": "plug on the stage's 'next' receptacle"
     }
    ],
    "beam_hits": [],
@@ -1642,7 +1994,7 @@
     },
     {
      "part": "Cord clamp (MK-08)",
-     "clearance_mm": 3.49
+     "clearance_mm": 3.45
     },
     {
      "part": "Silicone-cord blade, 3 mm, 46 long",
@@ -1670,58 +2022,58 @@
      "at_hx": -6.5
     },
     {
-     "mover": "Carriage bracket and arm (MK-08)",
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
      "part": "Stage shield (MK-12)",
-     "min_gap_mm": 2.0,
+     "min_gap_mm": 0.19,
      "at_hx": -70.0
     },
     {
-     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
-     "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
-     "min_gap_mm": 2.0,
-     "at_hx": -19.1
-    },
-    {
-     "mover": "Carriage bracket and arm (MK-08)",
-     "part": "Well-block heater and TC leads",
-     "min_gap_mm": 2.05,
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Recoater M8 data and power cable, \u00d84.5 PUR (Murrelektronik 7000-08101)",
+     "min_gap_mm": 1.05,
      "at_hx": -70.0
     },
     {
-     "mover": "X-LSM carriage",
+     "mover": "Vibration motor cable, Kabeltronik PURtronic Highflex 2 x 0.14 mm2, rolling loop (M3)",
+     "part": "Recoater M8 cordset outside the box, to the X-VSR20A",
+     "min_gap_mm": 1.05,
+     "at_hx": -70.0
+    },
+    {
+     "mover": "Carriage bracket and arm (MK-08)",
      "part": "Stage shield (MK-12)",
-     "min_gap_mm": 3.0,
+     "min_gap_mm": 1.35,
      "at_hx": -70.0
     },
     {
      "mover": "Cord clamp (MK-08)",
      "part": "Well block, \u00d840.00 bore (MK-03)",
-     "min_gap_mm": 3.0,
+     "min_gap_mm": 1.5,
      "at_hx": -19.1
     },
     {
      "mover": "Cord clamp (MK-08)",
      "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
-     "min_gap_mm": 3.0,
+     "min_gap_mm": 1.5,
      "at_hx": -6.5
     },
     {
      "mover": "Cord clamp (MK-08)",
      "part": "Substrate disc \u00d824.8 x 6 (MK-29)",
-     "min_gap_mm": 3.0,
+     "min_gap_mm": 1.5,
      "at_hx": 6.2
     },
     {
-     "mover": "X-LSM carriage",
-     "part": "Deck plate, 306 x 245 (MK-01)",
-     "min_gap_mm": 3.77,
+     "mover": "Bracket screws to the carriage, 4 x M3 x 6 (MK-08)",
+     "part": "Zaber X-LSM150B-E03 recoater stage",
+     "min_gap_mm": 1.86,
      "at_hx": -70.0
     },
     {
-     "mover": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
-     "part": "Slot nozzle 45 x 4 mm (MK-11)",
-     "min_gap_mm": 4.0,
-     "at_hx": -31.9
+     "mover": "Hopper, 20 x 46: bent 0.79 mm 304, walls A and B (MK-08a/b)",
+     "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+     "min_gap_mm": 2.04,
+     "at_hx": -19.1
     }
    ],
    "sight": {}
@@ -1921,8 +2273,8 @@
     "contacts": [],
     "nearest": [
      {
-      "mover": "Piston rod (MK-06)",
-      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+      "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
       "min_dist_mm": 0.09,
       "at": 0.0
      },
@@ -1933,22 +2285,22 @@
       "at": 0.0
      },
      {
-      "mover": "Heater plate 112 x 51 x 24 (MK-25)",
-      "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
-      "min_dist_mm": 0.1,
-      "at": 2.0
+      "mover": "Piston rod (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.12,
+      "at": 0.0
+     },
+     {
+      "mover": "Potted lead plug, vacuum epoxy (MK-06)",
+      "part": "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+      "min_dist_mm": 0.9,
+      "at": 16.0
      },
      {
       "mover": "Potted lead plug, vacuum epoxy (MK-06)",
       "part": "Rod gland plate, 2 O-rings (MK-07)",
-      "min_dist_mm": 0.99,
-      "at": 16.0
-     },
-     {
-      "mover": "Fiberglass rope wiper, round the T3 plate",
-      "part": "Cord clamp (MK-28)",
-      "min_dist_mm": 1.42,
-      "at": 8.0
+      "min_dist_mm": 1.01,
+      "at": 14.0
      }
     ],
     "movers": [
@@ -1960,7 +2312,8 @@
      "Substrate screws, M3 x 25 socket head from below (4)",
      "Plate thermocouple, 1/16 in. type K (MON6)",
      "Piston rod (MK-06)",
-     "Potted lead plug, vacuum epoxy (MK-06)"
+     "Potted lead plug, vacuum epoxy (MK-06)",
+     "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
     ],
     "rod_end_below_block_top_mm": 101.6
    },
@@ -2021,11 +2374,12 @@
      "Deflector pin \u00d84 x 12, in the plenum on the feed's axis (MK-27f)",
      "Porous strip 120 x 3 x 5: 3 screens 100 mesh, 0.114 mm 304 wire, 12 mesh spacers, across the slot channel (MK-27e)",
      "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
-     "PEEK base plate under the exhaust collector, 2 mm (MK-27)"
+     "PEEK base plate under the exhaust collector, 2 mm (MK-27)",
+     "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
     ],
     "block_bbox_mm": [
-     -74.0,
-     73.5,
+     -93.5,
+     93.5,
      -60.0,
      61.0,
      -40.0,
@@ -2066,16 +2420,16 @@
       "at": 8.0
      },
      {
+      "mover": "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)",
+      "part": "Exhaust branches, 1/2 in., from both collector ports to the tee (moved with the collector)",
+      "min_dist_mm": 3.22,
+      "at": 30.0
+     },
+     {
       "mover": "Well-block heaters, 4 x \u00d86 x 20, 50 W, from both ends (T3)",
       "part": "Exhaust branches, 1/2 in., from both collector ports to the tee (moved with the collector)",
       "min_dist_mm": 5.08,
       "at": 28.0
-     },
-     {
-      "mover": "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",
-      "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
-      "min_dist_mm": 5.49,
-      "at": 142.0
      }
     ]
    }
@@ -2091,9 +2445,9 @@
     "contacts": [],
     "nearest": [
      {
-      "mover": "Piston rod (MK-06)",
-      "part": "Rod gland plate, 2 O-rings (MK-07)",
-      "min_dist_mm": 0.09,
+      "mover": "Heater plate \u00d839.8 x 24 (MK-04)",
+      "part": "Well block, \u00d840.00 bore (MK-03)",
+      "min_dist_mm": 0.05,
       "at": 0.0
      },
      {
@@ -2103,22 +2457,22 @@
       "at": 0.0
      },
      {
-      "mover": "Heater plate \u00d839.8 x 24 (MK-04)",
-      "part": "Well block, \u00d840.00 bore (MK-03)",
-      "min_dist_mm": 0.1,
-      "at": 22.0
+      "mover": "Piston rod (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.12,
+      "at": 0.0
+     },
+     {
+      "mover": "Potted lead plug, vacuum epoxy (MK-06)",
+      "part": "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+      "min_dist_mm": 0.9,
+      "at": 16.0
      },
      {
       "mover": "Potted lead plug, vacuum epoxy (MK-06)",
       "part": "Rod gland plate, 2 O-rings (MK-07)",
-      "min_dist_mm": 0.99,
-      "at": 16.0
-     },
-     {
-      "mover": "Fibreglass rope wiper",
-      "part": "Cord clamp (MK-08)",
-      "min_dist_mm": 3.52,
-      "at": 8.0
+      "min_dist_mm": 1.01,
+      "at": 14.0
      }
     ],
     "movers": [
@@ -2128,7 +2482,8 @@
      "Plate heaters, 2 x \u00d86 x 20, 50 W",
      "Plate thermocouple, 1/16 in. type K (MON6)",
      "Piston rod (MK-06)",
-     "Potted lead plug, vacuum epoxy (MK-06)"
+     "Potted lead plug, vacuum epoxy (MK-06)",
+     "Plate heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
     ],
     "rod_end_below_block_top_mm": 101.6
    },
@@ -2179,10 +2534,11 @@
      "Well-block heaters, 4 x \u00d86 x 20, 50 W",
      "Well-block thermocouple, 1/16 in. type K (MON6)",
      "Slot nozzle 45 x 4 mm (MK-11)",
-     "Exhaust collector (MK-11)"
+     "Exhaust collector (MK-11)",
+     "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
     ],
     "block_bbox_mm": [
-     -46.0,
+     -65.5,
      40.0,
      -52.0,
      40.0,
@@ -2249,34 +2605,34 @@
     "contacts": [],
     "nearest": [
      {
+      "mover": "Heater plate \u00d824.8 x 24 (MK-29)",
+      "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "min_dist_mm": 0.07,
+      "at": 0.0
+     },
+     {
       "mover": "Substrate disc \u00d824.8 x 6 (MK-29)",
       "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
       "min_dist_mm": 0.1,
       "at": 0.0
      },
      {
-      "mover": "Heater plate \u00d824.8 x 24 (MK-29)",
-      "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
-      "min_dist_mm": 0.1,
-      "at": 24.0
-     },
-     {
       "mover": "Piston rod (MK-06)",
       "part": "Rod gland plate, 2 O-rings (MK-07)",
-      "min_dist_mm": 0.1,
-      "at": 34.0
+      "min_dist_mm": 0.12,
+      "at": 0.0
+     },
+     {
+      "mover": "Potted lead plug, vacuum epoxy (MK-06)",
+      "part": "Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)",
+      "min_dist_mm": 0.9,
+      "at": 16.0
      },
      {
       "mover": "Potted lead plug, vacuum epoxy (MK-06)",
       "part": "Rod gland plate, 2 O-rings (MK-07)",
-      "min_dist_mm": 0.99,
-      "at": 16.0
-     },
-     {
-      "mover": "Piston rod (MK-06)",
-      "part": "Deck plate, 306 x 245 (MK-01)",
-      "min_dist_mm": 3.64,
-      "at": 32.0
+      "min_dist_mm": 1.01,
+      "at": 14.0
      }
     ],
     "movers": [
@@ -2286,7 +2642,8 @@
      "Plate heater, 1 x \u00d86 x 20, 50 W, on the axis (\u00d825)",
      "Plate thermocouple, 1/16 in. type K (MON6)",
      "Piston rod (MK-06)",
-     "Potted lead plug, vacuum epoxy (MK-06)"
+     "Potted lead plug, vacuum epoxy (MK-06)",
+     "Plate heater: leads (2 x \u00d81.3 PTFE each, 215 mm)"
     ],
     "rod_end_below_block_top_mm": 101.6
    },
@@ -2302,15 +2659,15 @@
     "contacts": [],
     "nearest": [
      {
-      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
       "part": "Overflow cup (MK-16)",
-      "min_dist_mm": 1.0,
+      "min_dist_mm": 0.5,
       "at": 0.0
      },
      {
-      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
       "part": "Overflow cup (MK-16)",
-      "min_dist_mm": 1.75,
+      "min_dist_mm": 1.0,
       "at": 0.0
      },
      {
@@ -2338,10 +2695,11 @@
      "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
      "Well-block thermocouple, 1/16 in. type K (MON6)",
      "Slot nozzle 45 x 4 mm (MK-11)",
-     "Exhaust collector (MK-11)"
+     "Exhaust collector (MK-11)",
+     "Well-block heaters: leads (2 x \u00d81.3 PTFE each, 215 mm)"
     ],
     "block_bbox_mm": [
-     -46.0,
+     -65.5,
      40.0,
      -52.0,
      40.0,
@@ -2365,15 +2723,15 @@
     "contacts": [],
     "nearest": [
      {
-      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
       "part": "Overflow cup (MK-16)",
-      "min_dist_mm": 1.0,
+      "min_dist_mm": 0.5,
       "at": 0.0
      },
      {
-      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
       "part": "Overflow cup (MK-16)",
-      "min_dist_mm": 1.75,
+      "min_dist_mm": 1.0,
       "at": 0.0
      },
      {
@@ -2562,7 +2920,7 @@
   "beam_at_window_cube_mm": 4.95,
   "window_irradiance_cube_kW_cm2_at_400W": 2.1,
   "cover_slide_above_bed_cube_mm": 130.0,
-  "cassette_height_above_floor_mm": 107.7,
+  "cassette_height_above_floor_mm": 118.4,
   "cube_inside_height_mm": 289.6,
   "box_inside_height_mm": 210.8,
   "head_top_above_bed_box_mm": 526.7,
@@ -2580,13 +2938,13 @@
    "inside_L": 25.29,
    "vendor_L": null,
    "parts_inside_L": 1.21,
-   "gas_L": 24.09
+   "gas_L": 24.08
   },
   "FT-1": {
    "inside_L": 25.29,
    "vendor_L": null,
-   "parts_inside_L": 1.73,
-   "gas_L": 23.56
+   "parts_inside_L": 1.74,
+   "gas_L": 23.55
   },
   "FT-1V": {
    "inside_L": 23.83,
@@ -2608,7 +2966,7 @@
    "method": "flow purge at 20 L/min",
    "target_ppm": 100,
    "minutes": "9.2 ideal, 18-46 expected",
-   "argon_L": "368-921"
+   "argon_L": "368-920"
   },
   {
    "state": "FT-1",
@@ -2622,7 +2980,7 @@
    "method": "flow purge at 20 L/min",
    "target_ppm": 100,
    "minutes": "9.0 ideal, 18-45 expected",
-   "argon_L": "360-901"
+   "argon_L": "360-900"
   },
   {
    "state": "FT-1V",
@@ -2687,5 +3045,5 @@
    "stage_limit_C": 50.0
   }
  ],
- "runtime_s": 794
+ "runtime_s": 1970
 }

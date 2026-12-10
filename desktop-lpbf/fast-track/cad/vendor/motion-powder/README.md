@@ -5,8 +5,9 @@ FT-1 high-fidelity reconstruction 2 of 6 ([issue #349](https://github.com/vertic
 folder rebuilds them as they are: the stages from Zaber's STEP files with their connectors, plugs and cables; the
 recoater's hopper as the bent 304 sheet `fab/parts.py` cuts, with its rivets, screws, cord clamp and the catalog
 vibration motor; the piston, gland, seals, beds and heaters from `fab/parts.py` and the makers' sizes. `ft_model.build()`
-hands its part list to `mp_model.upgrade()`, which swaps them in, in every state (S1, S2, FT-0, FT-1 on its T3, Ø40 and
-Ø25 beds, FT-1V, and the Thorlabs variant), keeping each part's name so the checks still find it.
+hands its part list to `mp_model.upgrade()`, which swaps them in, in every state that has them (FT-0, FT-1 on its T3,
+Ø40 and Ø25 beds, FT-1V, and the Thorlabs variant; S1 and S2 carry none of these parts), keeping each part's name so
+the checks still find it.
 
 [`FIDELITY.md`](FIDELITY.md) grades every part (A vendor CAD, B dimensioned drawing, C scaled photos, D envelope, and
 M for a made part drawn from `fab/parts.py`), with the source, the date it was read, and how each D resumes. One part
@@ -79,11 +80,31 @@ longer.
 
 ## The checks with these parts
 
-`ft_checks.py` (full run on this branch, [`../../out/checks.md`](../../out/checks.md)): 0 clashes and 0 beam hits in
-S1, S2, FT-0, FT-1 (T3, Ø40, Ø25 beds), FT-1V and the Thorlabs variant; FT-1's and FT-1V's recoater sweeps 0
-clashes (exact booleans at each step, and the python-fcl sweep with 0 contacts beyond the 5 designed piston-gland
-contacts it always had). `mp_checks.py`: every fastener in its hole, every cable bend at least 5 x OD fixed and
-10 x OD flexing, every screw engaged 1 x d and short of its thread's end; the one **no** is item 11.
+`ft_checks.py`, the full run on this branch's final parts ([`../../out/checks.md`](../../out/checks.md)):
+
+- **Interference and beam path:** 0 clashes and 0 beam hits in FT-0, FT-1 (T3, Ø40 and Ø25 beds), FT-1V and the
+  Thorlabs variant. S1 and S2 carry none of these parts.
+- **The recoater's sweep** over its stage's whole travel, rebuilt with exact booleans at each step: 0 clashes in FT-1
+  (T3, Ø40 and Ø25) and FT-1V.
+- **python-fcl** (each moving group as a rigid mesh, in fine steps): 0 contacts for the recoater in FT-1 and FT-1V,
+  and 0 for the piston. The base branch had 5 piston contacts: the T3 heater plate MK-25 on its overflow cup MK-30 at
+  the bottom of the stroke, fixed by item 13's relief.
+- **Smallest gaps in the sweep:** the motor cable's lower leg lies on the stage shield MK-12 (0.2 mm in the model), as
+  a rolling loop's fixed leg lies on its tray. Next come the bracket and the shield's slot (1.35 mm) and the cord clamp
+  over the well block and the substrate (1.5 mm).
+- **The rest of `ft_checks.py`** reads as on the base branch: the beam tube's half-shells come out clean, the door
+  opens to 25° (26° with the camera unclipped), and every bed swaps (the T3 block with its holder off).
+
+`mp_checks.py` ([`out/mp_checks.md`](out/mp_checks.md)), 31 rows pass:
+
+- every fastener in its hole: Zaber's STEP holes against fab's hole tables and the folded hoppers;
+- every cable bend at or above its maker's least radius over the recoater's travel: the M8 cordsets at 5 x OD, the
+  motor cable at 6 x OD fixed and 10 x OD in its rolling loop;
+- every screw engaged at least 1 x d and short of its thread's end;
+- the build piston over its stroke (pz +5 to -15) on every bed: 0 clashes.
+
+The one **no** is item 11: three M6 hold the X-VSR20A, and the riser's fourth tap gets no screw. Two more **no** rows
+are the hoppers as fab drew them before #349, kept for comparison.
 
 ## Stills (left: the envelopes before #349; right: the real parts)
 
