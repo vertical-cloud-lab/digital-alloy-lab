@@ -300,7 +300,8 @@ if __name__ == "__main__":
     ap.add_argument("--stroke", type=float, default=120.0, help="the line at x -62 to the overflow slot at +58")
     ap.add_argument("--v", type=float, default=40.0, help="ftctl's spread_speed")
     ap.add_argument("--np", type=int, default=1)
-    ap.add_argument("--E", type=float, default=2.0e5, help="Young's modulus (Pa); 2e6 keeps the smallest parcels from being squeezed through the floor")
+    ap.add_argument("--E", type=float, default=2.0e5, help="Young's modulus (Pa); 2e5 is the twin's softened modulus. 2e6 (H0b, H4) loses as many parcels "
+                    "through the floor at gap 0, and levels and mixes the same")
     a = ap.parse_args()
     if a.cmd == "post":
         post(a.name)

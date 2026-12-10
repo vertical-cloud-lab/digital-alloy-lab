@@ -523,7 +523,7 @@ a dose of 1.3, L3's line as laid feeds 98 % of the blanks, and L4's, with its sh
 misses is a corner at the stroke's far end, on the side where the line started: the start-up's short millimeters,
 which leveling can't fill from a heap that is itself running out. With the bridge following the flow, the line is
 uniform and feeds all of it, with 70 mg to spare at the overflow. At 1.05, which is what the repo's 1.8 comes to
-against the steady need, 6–7 % of the blanks go short whatever the line. So the line is laid at 1.3, with the start-up
+against the steady need, 5–7 % of the blanks go short whatever the line. So the line is laid at 1.3, with the start-up
 followed.
 
 ![Plate map, L4 at D 1.3](analysis/doser-line/out/plate_map_L4_micro_primed_along_D0.39_dose1.3_t40.png)
@@ -554,7 +554,8 @@ during the line.
 
 ### 2.7 Bigger runs on ORC's GPUs
 
-The runner's DEM is coarse-grained ×11 in the tube and on the deck, and real size only in 4.5 mm strips.
+The runner's DEM is coarse-grained ×11 in the tube and on the deck, and real size only in strips
+0.4 mm wide over 4.5 mm of travel.
 [`orc/`](analysis/doser-line/orc/README.md) has three DEM-Engine cases for BYU's ORC L40S nodes that close those gaps,
 on byu-vcl's `hpc/byu_rc/` pattern (`orc_doser.sh setup`, `smoke`, `submit`, `status`, `pack`):
 
@@ -788,11 +789,23 @@ cd dem
 /tmp/venv/bin/python queue.py plan_runner.json                       # the rest, two heavy jobs at a time
 /tmp/venv/bin/python line_figures.py calib A1_rig_cg11 A2_rig_tip1_cg11 M3_micro2s_long
 /tmp/venv/bin/python line_figures.py line L1_rig_line L2_micro_line L3_micro_primed L4_micro_primed_along
-/tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,12 --name H0_sine --np 2     # ~16 min on 2 cores
+/tmp/venv/bin/python lay_anim.py L4_micro_primed_along                # the laying animation (E4)
+# heap pushes, ~20-35 min each on 2 cores (the gap is 0 unless given)
+/tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,12 --name H0_sine --np 2
+/tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,12 --name H0b_sine_E2 --np 2 --stroke 40 --E 2e6
+/tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,24 --name H6_sine24 --np 2 --stroke 120
+/tmp/venv/bin/python heap_push.py run --line L1_rig_line --name H1_rig --np 2 --stroke 120
+/tmp/venv/bin/python heap_push.py run --line L4_micro_primed_along --name H4_along --np 2 --stroke 60 --E 2e6
+/tmp/venv/bin/python heap_push.py run --line L4_micro_primed_along --name H5_gap --gap 0.3 --np 2 --stroke 120
 /tmp/venv/bin/python heap_push.py post H0_sine && /tmp/venv/bin/python animate.py H0_sine
-/tmp/venv/bin/python cv_lambda.py L1_rig_line L2_micro_line L3_micro_primed L4_micro_primed_along --heap H0_sine
-/tmp/venv/bin/python spread_cord.py table && /tmp/venv/bin/python spread_figs.py cord_g80_v40_low_D1.8 cord_g80_v40_low_D0.7
-cd .. && /tmp/venv/bin/python plate_map.py --profile out/dem/L3_micro_primed_profile.npz --D 0.39 --dose 1.3
+/tmp/venv/bin/python cv_lambda.py L1_rig_line L2_micro_line L3_micro_primed L4_micro_primed_along \
+    --heap H0_sine H0b_sine_E2 H1_rig H4_along H6_sine24
+# real-size strips (S1-S6), then their table and figures
+/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh low --dose 1.8     # S1; S2 --dose 4.0, S3 --dose 0.7
+/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh high --dose 1.8    # S4; S5 --gap 60, S6 --gap 100
+/tmp/venv/bin/python spread_cord.py table
+/tmp/venv/bin/python spread_figs.py cord_g60_v40_low_D1.8 cord_g80_v40_low_D1.8 cord_g100_v40_low_D1.8 cord_g80_v40_high_D1.8
+cd .. && /tmp/venv/bin/python plate_map.py --profile out/dem/L4_micro_primed_along_profile.npz --D 0.39 --dose 1.3
 ```
 
 `queue.py` runs the cases in `plan_runner.json`, two at a time, and then each one's post. A heap push whose post
