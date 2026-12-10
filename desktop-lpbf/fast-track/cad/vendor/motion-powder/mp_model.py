@@ -297,7 +297,7 @@ def _piston(R, c):
     usb, r_u, _ = Z.cable([ex, V(ex.x, y_dn, ex.z), V(ex.x, y_dn, zb + 2.25), V(ex.x, y_dn, zb + 2.25) + away],
                           Z.M8_PLUG["cable_d"], R_FIXED)
     # the chain cordset from the box arrives on "M8 female (next)" through a field-wireable M8 male plug
-    fp, ex2, a2 = Z.m8_plug(W(nxt["root"]), Wd(nxt["axis"]), female=False, seat=1.0)
+    fp, ex2, a2 = Z.m8_field_male(W(nxt["root"]), Wd(nxt["axis"]), seat=1.0)
     c["vsr_next_exit"] = (ex2, a2)
     # the 48 V supply's 2-pin plug in the terminal block (5.0 mm pitch, est. 10 x 12 x 15), cable to the bench
     t0 = W(tb["mouth"])
@@ -310,8 +310,8 @@ def _piston(R, c):
            name="X-VSR20A M8 cable: X-USBDC to the PC", pid="M2")
     R.add("X-VSR20A power plug and 48 V cable (PS14S-48V37)", _comp([tbp, pw_]), C["cable"], "M2", "drive",
           why="power into the chain's first device")
-    R.add("X-VSR20A chain plug: field-wireable M8 male on the recoater cordset", fp, C["black"], "M1e", "drive",
-          why="the cordset from the box ends here")
+    R.add("X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset", fp,
+          C["black"], "M1e", "drive", why="the cordset from the box ends here")
     _outside_cordset(R, c)
 
 

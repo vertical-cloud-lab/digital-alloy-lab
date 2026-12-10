@@ -26407,7 +26407,7 @@
     -0.0,
     24.0
    ],
-   "volume_cm3": 127.79,
+   "volume_cm3": 127.45,
    "features": [
     {
      "kind": "bore",
@@ -26828,6 +26828,55 @@
      "through": false,
      "size": "M3",
      "hole_kind": "tap"
+    },
+    {
+     "kind": "custom_gcode",
+     "name": "relief along the +x end's underside, 1.5 x 5 (clears MK-30)",
+     "axis": "+z",
+     "tool": 3,
+     "gcode": [
+      "G0 Z2.000",
+      "G0 X57.675 Y25.000",
+      "G1 Z-0.500 F462.9",
+      "G1 X57.675 Y-42.000 F925.8",
+      "G0 Z2.000",
+      "G0 X57.675 Y25.000",
+      "G1 Z-1.000 F462.9",
+      "G1 X57.675 Y-42.000 F925.8",
+      "G0 Z2.000",
+      "G0 X57.675 Y25.000",
+      "G1 Z-1.500 F462.9",
+      "G1 X57.675 Y-42.000 F925.8",
+      "G0 Z2.000",
+      "G0 X57.675 Y25.000",
+      "G1 Z-2.000 F462.9",
+      "G1 X57.675 Y-42.000 F925.8",
+      "G0 Z2.000",
+      "G0 X57.675 Y25.000",
+      "G1 Z-2.500 F462.9",
+      "G1 X57.675 Y-42.000 F925.8",
+      "G0 Z2.000",
+      "G0 X57.675 Y25.000",
+      "G1 Z-3.000 F462.9",
+      "G1 X57.675 Y-42.000 F925.8",
+      "G0 Z2.000",
+      "G0 X57.675 Y25.000",
+      "G1 Z-3.500 F462.9",
+      "G1 X57.675 Y-42.000 F925.8",
+      "G0 Z2.000",
+      "G0 X57.675 Y25.000",
+      "G1 Z-4.000 F462.9",
+      "G1 X57.675 Y-42.000 F925.8",
+      "G0 Z2.000",
+      "G0 X57.675 Y25.000",
+      "G1 Z-4.500 F462.9",
+      "G1 X57.675 Y-42.000 F925.8",
+      "G0 Z2.000",
+      "G0 X57.675 Y25.000",
+      "G1 Z-5.000 F462.9",
+      "G1 X57.675 Y-42.000 F925.8",
+      "G0 Z5.000"
+     ]
     }
    ],
    "holes": [
@@ -26951,7 +27000,7 @@
       0.7
      ],
      "outline": null,
-     "label": "bottom up: face, socket, heater and TC holes, c'bores, five lead grooves",
+     "label": "bottom up: face, socket, heater and TC holes, c'bores, five lead grooves, the +x end's relief",
      "hold": "vise on the bar's sides",
      "stock_note": "",
      "repeat": 1
@@ -27004,7 +27053,8 @@
     "new (FT-1T3, ft_model MK-25): 112 x 51 R4.9 x 24 from 2-1/4 in. bar (PR 339 \u00a710.2), four \u00d86.1 x 21 heater holes and a TC hole from below, five lead grooves to the rod socket on the \u00d840's center",
     "socket 12.95 (ft_model 12.8) and an M3 dog-point set screw from the front face, as MK-04; TC hole 2.0 (ft_model 1.6)",
     "4 x M3 c'bored (ft_model 6 deep; here the ISO 4762 3.4) and 2 x \u00d84 dowel holes, 5 deep, pins pressed",
-    "the rope groove goes round the outline 3 mm into the side: a keyseat cutter, not in the tool library, so it is a hand-programmed step (estimate), not in the CAM model"
+    "the rope groove goes round the outline 3 mm into the side: a keyseat cutter, not in the tool library, so it is a hand-programmed step (estimate), not in the CAM model",
+    "#349: a 1.5 x 5 relief along the +x end's underside, one 1/4 in. pass per 0.5 mm from the bottom: at the end of a 15 mm build the plate's end ran 0.7 mm into MK-30's inner wall (125 mm3); now 0.8 clear"
    ],
    "finish": "6061 as machined; top face Ra 1.6",
    "sheet": null,

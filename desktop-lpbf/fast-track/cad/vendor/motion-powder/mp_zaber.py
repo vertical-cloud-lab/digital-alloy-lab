@@ -9,7 +9,7 @@ so the model swaps them in for ft_vendor's boxes without moving anything:
       travel), motor and controller at -x, the controller's connectors on +y.
   X-VSR20A-E01: base face on z = 0, platform centre on the z axis, platform top at 73 + lift; drive housing toward -y.
 
-Rebuilt solids are cached in memory and in /tmp/ft-mp-cache (BREP, keyed by the json's sha256).
+Rebuilt solids are cached in memory and in /tmp/ft-mp-cache (BREP, keyed by the sha256 of the json and mp_derive.py).
 
 Connector names follow Zaber's drawing X-LSM-E (DWG 3429 R01A, read 2026-12-10): "RS-232 prev + power, M8 4-pin
 male" and "RS-232 next + power, M8 4-pin female"; "Power 24-48 V DC terminal block, 2-pin 5 mm pitch"; "Indexed speed
@@ -94,7 +94,7 @@ def solids(model):
     path = D.DERIVED / f"{fr['key']}.json"
     raw = path.read_bytes()
     doc = json.loads(raw)
-    h = hashlib.sha256(raw).hexdigest()[:16]
+    h = hashlib.sha256(raw + pathlib.Path(D.__file__).read_bytes()).hexdigest()[:16]   # the json and the rebuild code
     CACHE.mkdir(exist_ok=True)
     cf = CACHE / f"{fr['key']}-{h}.brep"
     if cf.exists():
@@ -319,6 +319,35 @@ def m8_plug(base, axis, female=True, seat=1.0):
     front = _v(base) + a * seat
     sh = sh.translate(front)
     return sh, front + a * L, a
+
+
+# --------------------------------------------------------------------------------------------------
+# field-wireable M8 male (Murrelektronik 7000-08611-0000000: M8 male 0 deg, A-coded, 4-pole, screw terminals,
+# 0.14-0.5 mm2, cable Ø2.5-5, 60 V DC / 4 A, IP67; product PDF v2024-05-14 via Rapid 05-5228, read 2026-12-10): 45 long,
+# 13.5 wide and deep, SW12.5. The datasheet gives these outline sizes only: the coupling nut's length (10) and Ø10.5 are
+# the X-DC02 male's (Zaber STEP), the rest is the Ø13.5 body with its SW12.5 flats.
+# --------------------------------------------------------------------------------------------------
+M8_FIELD = dict(L=45.0, d=13.5, sw=12.5, nut_d=10.5, nut_L=10.0)
+
+
+def m8_field_male(base, axis, seat=1.0):
+    """The field-wireable male mated on a female receptacle whose root is at `base`, pointing along `axis`. Returns
+    (shape, the cable's exit point, the exit direction)."""
+    g = M8_FIELD
+    nut = cq.Solid.makeCylinder(g["nut_d"] / 2, g["nut_L"], V(0, 0, 0), V(0, 0, 1))
+    body = cq.Solid.makeCylinder(g["d"] / 2, g["L"] - g["nut_L"], V(0, 0, g["nut_L"]), V(0, 0, 1))
+    body = body.intersect(cq.Solid.makeBox(g["sw"], g["d"] + 2, g["L"], V(-g["sw"] / 2, -g["d"] / 2 - 1, 0)))  # SW12.5
+    sh = nut.fuse(body).clean()
+    a = _v(axis).normalized()
+    z = V(0, 0, 1)
+    ang = math.degrees(math.acos(max(-1.0, min(1.0, z.dot(a)))))
+    ax_ = z.cross(a)
+    if ax_.Length < 1e-9:
+        ax_ = V(1, 0, 0)
+    if ang > 1e-6:
+        sh = sh.rotate(V(0, 0, 0), ax_, ang)
+    f0 = _v(base) + a * seat
+    return sh.translate(f0), f0 + a * g["L"], a
 
 
 # --------------------------------------------------------------------------------------------------

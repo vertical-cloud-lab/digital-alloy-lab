@@ -1,0 +1,97 @@
+# Motion and powder handling: how faithful each part is (#349)
+
+FT-1 high-fidelity reconstruction 2 of 6: the stages, the build piston and bed, and the recoater. Each part the
+fast-track model draws for this subsystem, how it is now built, from what, and how close that is.
+
+**Grades** (issue #349): **A** the vendor's own CAD; **B** a dimensioned drawing or datasheet; **C** scaled photos;
+**D** an envelope. Made parts have their own grade, **M**: drawn from `fab/parts.py`, the model the part is made
+from (flat patterns, hole tables, CAM), so the model and the part are the same file. **M\*** is a made part the model
+draws that `fab/parts.py` does not have yet.
+
+All vendor files were read on **2026-12-10**. None is committed: Zaber publishes its STEP files with no license that
+allows redistributing them (no terms of use for its CAD downloads could be found on zaber.com), and the datasheets are
+their makers' copyright. `fetch_vendor_cad.py` downloads them to `/tmp/ft-vcad/motion-powder` and checks each sha256;
+what is committed is our derived data (`derived/*.json`) and our models (`mp_zaber.py`, `mp_parts.py`, `mp_sheet.py`).
+
+**How the vendor CAD becomes our model.** `mp_derive.py derive` reads each STEP solid by solid and keeps, per solid,
+its three axis silhouettes (tessellated at 0.01 mm, simplified to 0.02 mm) and a table of its round holes on
+axis-parallel cylinders. A solid whose three-view hull scores below IoU 0.95 also keeps its outline slab by slab
+along one axis (cut at the levels of its planar faces, at most 48 slabs, the axis that scores best), so pockets and
+steps a hull fills are kept. `mp_zaber.py` rebuilds each solid as the intersection of its three extruded silhouettes
+(and its slab stack) less its holes, and sorts the solids into the stage's fixed body, its moving part (carriage,
+platform) and its hardware (knob, M8 receptacles, terminal block, LED). `mp_derive.py score` compares the rebuild
+with the STEP, solid by solid: IoU by volume (exact boolean; the fuzzy one returns nothing on some of Zaber's solids,
+and where both come back null, as on the layered X-VSR20A body, 40,000 sampled points) and the distance from points
+on the vendor's surface to ours.
+
+| Stage | Solids | IoU by volume | Our volume / vendor's | Worst p95 / max surface deviation (mm) |
+|---|---:|---:|---:|---|
+| X-LSM150B-E03 (`X-LSM150x-E03.step`) | 36 | 0.980 | 1.020 | 3.0 / 5.9 |
+| X-LSM100B-E03 (`X-LSM100x-E03.step`) | 36 | 0.979 | 1.021 | 3.0 / 5.9 |
+| X-VSR20A-E01 (`X-VSR20A-E01.step`) | 19 | 0.964 | 1.037 | 2.5 / 2.9 |
+
+With the three-view hull alone the X-LSM stages scored 0.972 and 0.971 and the X-VSR20A 0.882 (volume 1.133, worst
+3.6 / 9.5 mm): the hull filled the X-VSR20A's
+body's side pockets and squared off its power terminal block. Kept slab by slab across the stage, the body goes from
+0.867 to 0.961 and the terminal block from 0.540 to 0.989. Its platform scores 0.997 to 1.000, the two M8 receptacles
+0.62 and 0.79 (round, threaded parts a hull can't follow and slabs don't help), and every hole the checks use is read
+from the STEP itself (`mp_checks.py`). On the X-LSM stages slabs lift the motor (0.933 to 1.000), the lead screw (0.862
+to 0.995) and the same terminal block. Scores: `out/fidelity-scores.json`.
+
+## Stages, connectors and cables
+
+| Part (model name) | States | Grade | Source (read 2026-12-10) | Built as | Notes |
+|---|---|---|---|---|---|
+| Zaber X-LSM150B-E03 recoater stage, X-LSM carriage, knob / M8 receptacles / terminal block / LED | FT-1 (T3, Ø40, Ø25 beds) | **A** | [X-LSM150x-E03.step](https://www.zaber.com/fs/series/X-LSM-E/7/docs/X-LSM150x-E03.step) (sha256 `f4fa01aa…`); which receptacle is which from [X-LSM-E.pdf](https://www.zaber.com/fs/series/X-LSM-E/7/docs/X-LSM-E.pdf) | derived/x_lsm150.json, three groups | The envelope had no connectors. Carriage top plate 3.7 mm on a solid block: the bracket screws are M3 x 6 |
+| Zaber X-LSM100B-E03, carriage, hardware | FT-1V | **A** | [X-LSM100x-E03.step](https://www.zaber.com/fs/series/X-LSM-E/7/docs/X-LSM100x-E03.step) (`9d2d271f…`) | derived/x_lsm100.json | |
+| Zaber X-VSR20A-E01 piston stage, platform, hardware | FT-1, FT-1V | **A** | [X-VSR20A-E01.step](https://www.zaber.com/fs/series/X-VSR-E/7/docs/X-VSR20A-E01.step) (`122be5dd…`) | derived/x_vsr20a.json | Base has M6 holes at 3 corners of its 50 mm square only (STEP): the riser's 4th tap gets no screw |
+| Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101) | FT-1, FT-1V | **B** | [product PDF via Rapid 05-5207](https://static.rapidonline.com/pdf/05-5207o_v1.pdf) (`d4bb759a…`) | `mp_zaber.m8_angled`: nut Ø10 x 7, head to 20 along the axis, strain relief to 25 | A straight plug ends 0.4 mm past the box's back wall; this one turns up. 60 V DC (IEC). P+F right-angle M8s rejected at 30 V ([035491](https://files.pepperl-fuchs.com/webcat/navi/productInfo/pds/035491_eng.pdf), [201892](https://files.pepperl-fuchs.com/webcat/navi/productInfo/pds/201892_eng.pdf)) |
+| Recoater M8 data and power cable, Ø4.5 PUR (inside); Recoater M8 cordset outside the box | FT-1, FT-1V (inside); FT-1 (outside) | **B** | same PDF (jacket Ø4.5) | swept along tangent arcs (`mp_zaber.cable`) | Least bend 25.0 (5 x OD = 22.5) inside and outside |
+| X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) | FT-1, FT-1V | **B** | [product PDF via Rapid 05-5228](https://static.rapidonline.com/pdf/05-5228o_v1.pdf) (`6b5bae9e…`): 45 long, 13.5 x 13.5, SW12.5, cable Ø2.5-5, 60 V DC | `mp_zaber.m8_field_male` | The datasheet gives the outline only; the nut is Ø10.5 (the X-DC02 male's) x 10 (est.) |
+| X-VSR20A M8 cable: X-USBDC to the PC | FT-1, FT-1V | **A** (plug) | [X-DC02.step](https://www.zaber.com/fs/accessories/X-DC02/docs/X-DC02.step) (`c6d50210…`): female plug 36.1 long, Ø10.5, cable Ø4.44; [X-USBDC.step](https://www.zaber.com/fs/accessories/X-USBDC/docs/X-USBDC.step) (`ddadab9d…`) fetched | the X-DC02's female plug (derived/x_dc02.json) | The X-USBDC's own plug is taken to be the X-DC02's. Cable to the bench, least bend 25 |
+| X-VSR20A power plug and 48 V cable (PS14S-48V37) | FT-1, FT-1V | **D** | [PS14S-48V37 page](https://www.zaber.com/products/accessories/PS14S-48V37): "2-pin terminal block, 5 mm pitch" | 10.2 x 15 x 12 block, Ø5 cable (estimates) | **Resume:** Phoenix Contact's MSTB 2,5/2-ST drawing ([1757019](https://www.phoenixcontact.com/us/products/1757019/pdf)) returns 403 to the runner and to the lab Pi; fetch it locally |
+
+## Recoater
+
+| Part (model name) | States | Grade | Source | Built as | Notes |
+|---|---|---|---|---|---|
+| Hopper, 30 x 57: bent 0.79 mm 304, walls A and B (MK-28a/b) | FT-1 (T3) | **M** | `fab/parts.py` `mk28()` flat patterns, `fab/out/dxf/MK-28a.dxf`, `MK-28b.dxf` | `mp_sheet.fold("t3")`: the flats folded at r = t, K 0.44: A (wall, V lip, both end walls with the V's trapezoids), B (wall, lip, rivet flanges) | **Fixed in fab (#349):** as drawn they folded 58.58 inside (not 57), B's flanges landed on A's end walls, rivet holes 1.58 apart, arm holes 0.79 off |
+| Hopper, 20 x 46 (MK-08a/b) | FT-1 Ø40 / Ø25, FT-1V | **M** | `mk08_hopper()`, `MK-08a.dxf`, `MK-08b.dxf` | `mp_sheet.fold("d40")` | As above (47.58 inside, 191 mm³ flange overlap); upper rivets 2 mm lower (their heads stood 0.4 into the arm); clamp M2 at y ±12 (their heads sat under the Ø25 insert) |
+| Hopper rivets, 4 x 3/32 in. blind | FT-1, FT-1V | **B** | 18-8 / 304 dome-head 3/32 in. blind rivet tables (IFI-114 class: head Ø0.188 x 0.032 in., hole 0.097-0.100 in.), from [McMaster](https://www.mcmaster.com/products/rivets/18-8-stainless-steel-domed-head-blind-rivets) and [Albany County Fasteners](https://www.albanycountyfasteners.com/item/Pop-Rivets-3-32-Domed-304-Stainless-Steel) listings as found by search | `mp_sheet.RIVET`: head Ø4.8 x 0.8, shank Ø2.4, set tail Ø3.2 x 2.2 (est.) | Fab's Ø2.5 holes are in the rivet's 0.097-0.100 in. range |
+| Cord clamp (MK-28c / MK-08c) | all with a recoater | **M** | `mk28()`, `mk08_clamp()` | fab's solid | **Fixed in fab:** MK-08c's M2 were 3 mm under wall A's holes (now z 9, clamp to z 13) |
+| Cord-clamp screws, 2 x M2 x 3 button head | FT-1, FT-1V | **B** | ISO 7380 (dk 3.5, k 1.3) | `mp_parts.screw` | Fab had M2 x 5 / x 4: both ran past the 3.0 / 2.5 mm threads |
+| Silicone-cord blade, 3 mm | FT-1, FT-1V | **B** | a round cord is a cylinder; Ø3.0 is the design size (`ft_model.P["cord_d"]`), the cord not yet chosen | ft_model's Ø3 cylinder, kept | Sits half in the clamp's 3.2 x 1.6 slot (fab) |
+| Hopper arm (MK-28d / MK-08d / MK-08f) | FT-1 / FT-1 Ø40 / FT-1V | **M** | `mk28()`, `mk08_arm()` | fab's solid | **Fixed in fab:** the arms started at the end wall's inside face (0.79 into it) |
+| Arm screws: 2 x M3 x 6 button (hopper), M3 x 10 SHCS (bracket) | FT-1, FT-1V | **B** | ISO 7380, ISO 4762 | `mp_parts.screw` | Were x 8 and x 12: both ran past their 6 mm threads (`out/mp_checks.md`) |
+| Carriage bracket (MK-28e / MK-08e) | FT-1, FT-1V | **M** | `mk28()`, `mk08_bracket()` | fab's solid | |
+| Bracket screws to the carriage, 4 x M3 x 6 | FT-1, FT-1V | **B** | ISO 4762; the carriage's 3.7 mm top plate from the X-LSM-E drawing and STEP | `mp_parts.screw` | x 10 would bottom on the carriage block 3.7 short |
+| Stage shield (MK-12 / MK-12b) | FT-1 / FT-1V | **M** | `mk12()`, `MK-12.dxf`, `MK-12b.dxf` | fab's solid | **Fixed in fab:** swept with the real bracket, its R6.5 foot fillet rises through the shield (0.14 clear) and its corners reached the slot's R6 ends (0.6 mm³): slot 14 wide, square ends |
+| Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm) | FT-1, FT-1V | **B** | LJ Device spec and outline drawing QX-CM130380, rev A 2018-07-24, [via TI E2E](https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/38/QFF_2D00_130DHVZ_2D00_12290.doc.pdf) (`5486d4b9…`) | `mp_parts.qff_motor`: Ø20.4 can with 15.4 flats, 25 long, bosses, Ø2 shaft, R9 x 7.2 half-disc weight, tabs | Was a Ø10 x 22 cylinder. Rated -20 to 60 °C: keep it out of the hot box air or check it |
+| Vibration motor weight, swept disc Ø18 x 7.2 | FT-1, FT-1V | **B** | same drawing | the weight's full turn (opacity 0.25) | Clears the arm by 2.7 on the saddle; it would cut 1.3 mm into the arm without it |
+| Vibration motor saddle, 4 mm, and 2 x 304 cable ties | FT-1, FT-1V | **M\*** (saddle), **B** (ties) | ties: Panduit MLT2S-CP, 304, 201 x 4.6 mm ([listings](https://uk.rs-online.com/web/p/cable-ties/0301888)); band thickness 0.3 and the lock head estimated | 16 x 25 x 4 block; two 4.6 mm bands round motor, saddle and arm | **Resume:** add the saddle to `fab/parts.py` (MK-28 / MK-08) |
+| Vibration motor cable, 2 x 0.25 mm² high-flex PUR, rolling loop | FT-1, FT-1V | **D** | a Ø3.0 tube for a 2-core flex cable not yet chosen | swept; rolling loop R 30 (10 x OD) on the shield, U moving at half the carriage's speed | **Resume:** choose the cable. Alpha Wire 80008 (EcoFlex PUR, 2 x 24 AWG) is Ø4.01 and needs a R 40 loop: the T3 hopper leaves room (up to R 63 under the motor's tabs), the Ø40 hopper only R 33.9, so it needs a thinner pair or the loop beside the stage |
+| Hopper outlet insert, 30 mm (MK-29d) | FT-1 Ø25 | **M** | `mk29()` MK-29d: 18.02 x 7.21 x 7 | ft_model's two blocks (the same size as fab's) | |
+| FT-0 spreader bar, 48 mm (M4) | FT-0 | **M\*** | parts.csv M4: ground flat stock, not in `fab/parts.py` | ft_model's bar | |
+
+## Piston and bed
+
+| Part (model name) | States | Grade | Source | Notes |
+|---|---|---|---|---|
+| Well block 136 x 91 x 40 (MK-24); heater plate 112 x 51 x 24 (MK-25); substrate (MK-26); overflow cup, T3 (MK-30) | FT-1 (T3) | **M** | `fab/parts.py` `mk24`, `mk25`, `mk26`, `mk30` | **Fixed in fab (#349):** at the end of a 15 mm build the plate's +x end ran 0.7 mm into MK-30's inner wall (125 mm³; `out/checks.md` before #349 counted it as 1 clash at pz -15). MK-25 has a 1.5 x 5 relief along that end's underside: 0.8 clear over the whole stroke (`out/mp_checks.md`) |
+| Well block Ø40 (MK-03); heater plate Ø39.8 (MK-04); substrate disc Ø39.8 (MK-05); overflow cup (MK-16) | FT-0, FT-1 Ø40 / Ø25, FT-1V | **M** | `mk03`, `mk04`, `mk05`, `mk16` | |
+| Ø25 sleeve (MK-29a), disc Ø24.8 (MK-29b), heater plate Ø24.8 (MK-29c) | FT-1 Ø25 | **M** | `mk29` | |
+| Macor standoffs under the well block (4) | FT-0, FT-1, FT-1V | **M** | `mk24` / `mk03` standoffs: 5/16 in. glass-mica ceramic rod (McMaster 8489K75, parts.csv H4b), 12.7 long | The model drew Ø6.35; the rod is Ø7.94 |
+| Well-block and plate heaters: KT-CP0013 cartridges Ø6 x 20, 24 V 50 W, with their leads | all with a bed | **B** | [LulzBot listing](https://buy.lulzbot.com/products/24v-50w-heater-cartridge-215mm) (parts.csv H1): Ø6 x 20, 215 mm leads | Lead Ø1.3 PTFE estimated. Block heaters' leads out 25 mm to the bundle; plate heaters' down the lead groove and the rod to the potted plug |
+| Well-block heater and TC leads (bundle) | all with a bed | **D** | ft_model's Ø6 tube along its route | **Resume:** route the eight heater leads and three TCs as wires |
+| Piston rod (MK-06a/b/c/d) | FT-0, FT-1, FT-1V | **M** | `mk06` | Fab's rod length equals the model's (84.6 mm, T3) |
+| Rod gland plate (MK-07) | FT-0, FT-1, FT-1V | **M** | `mk07`: Parker ORD 5700 rod grooves, face groove, c'bores | |
+| Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) | FT-0, FT-1, FT-1V | **B** | AS568 sizes and Parker ORD 5700 gland data (`fab/parts.py` `AS568`, `GLANDS`) | Rod seals as tori in their grooves; the face seal as the squeezed ring |
+| Rod-end block (MK-15c); bracket plate (MK-15a) and riser (MK-15b) | FT-1, FT-1V | **M** | `mk15_clamp`, `mk15_plate`, `mk15_riser` | Their screws meet the X-VSR20A's platform taps and base holes (STEP) |
+| Potted lead plug (MK-06) | FT-0, FT-1, FT-1V | **M** | ft_model: epoxy filling the rod's bore | |
+| FT-0 rod collar (MK-17) | FT-0 | **D** | ft_model's Ø30 x 10 split collar; fab buys a Ruland MCL-8-A ("dimensions as recalled") | **Resume:** Ruland's page returns 403 to the runner: read the MCL-8-A drawing or STEP locally |
+
+## What is still D, and why
+
+Four parts: the 48 V plug (Phoenix's drawing is blocked here), the vibration motor's cable (not chosen), the heater
+and TC lead bundle (ft_model's route as a tube), and the FT-0 rod collar (Ruland's page is blocked here). Each row says
+how to resume.

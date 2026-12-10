@@ -2359,6 +2359,9 @@ def mk24():
     return [pc, mac]
 
 
+HP_RELIEF = (1.5, 5.0)       # #349: MK-25's relief along its +x end's underside (x in, z up), clear of MK-30
+
+
 def mk25():
     """the T3 heater plate, 112 x 51 R4.9 x 24 6061: part (x, y) = world, z 0 = the plate's underside"""
     cx, cy = T3["c"]
@@ -2397,8 +2400,17 @@ def mk25():
             note="Ø4 x 8 dowel pins (m6): drill 3.9, ream 4.0 H7 by hand, pins pressed in, 3 mm proud")
     pc.hole("E", "tap", "M3", [(sx0, cy - pw / 2, 5.0)], axis="+y", depth=round((sy0 - SOCKET_D / 2) - (cy - pw / 2) + 1.0, 2), thread="to the socket",
             note="M3 x 12 dog-point set screw into a 2.5 hole in the rod (as MK-04)")
-    pc.setup("-Z", face=(2, 0.7), label="bottom up: face, socket, heater and TC holes, c'bores, five lead grooves",
-             hold="vise on the bar's sides")
+    # #349: at the end of a 15 mm build (pz -15) the plate's underside is 4 mm below the block's, and its +x end ran
+    # 0.7 mm into MK-30's inner wall (x 55.3; 125 mm3, exact boolean): a 1.5 x 5 relief along that end clears it by 0.8
+    rx, rz = cx + pl / 2 - HP_RELIEF[0], HP_RELIEF[1]
+    pc.cut(box(rx, cx + pl / 2 + 1.0, cy - pw / 2 - 1.0, cy + pw / 2 + 1.0, -1.0, rz))
+    xr = rx + T.TOOLS[3]["d"] / 2
+    pc.features.append(dict(kind="custom_gcode", name="relief along the +x end's underside, %.1f x %.0f (clears MK-30)"
+                            % HP_RELIEF, axis="+z", tool=3,
+                            gcode=groove_gcode((xr, -(cy - pw / 2 - 8.0)), (xr, -(cy + pw / 2 + 8.0)), T.TOOLS[3]["d"],
+                                               0.0, -rz, 3)))
+    pc.setup("-Z", face=(2, 0.7), label="bottom up: face, socket, heater and TC holes, c'bores, five lead grooves, "
+             "the +x end's relief", hold="vise on the bar's sides")
     pc.setup("+Z", face=(2, H), outline=(2, -0.3), label="top up: face to 24.0, dowel holes, outline through",
              hold="screwed down through holes C to a fixture plate")
     pc.setup("-Y", label="front face up: the rod's set-screw tap", hold="vise on the x ends")
@@ -2417,7 +2429,10 @@ def mk25():
                    "2.0 (ft_model 1.6)",
                    "4 x M3 c'bored (ft_model 6 deep; here the ISO 4762 3.4) and 2 x Ø4 dowel holes, 5 deep, pins pressed",
                    "the rope groove goes round the outline 3 mm into the side: a keyseat cutter, not in the tool library, "
-                   "so it is a hand-programmed step (estimate), not in the CAM model"]
+                   "so it is a hand-programmed step (estimate), not in the CAM model",
+                   "#349: a %.1f x %.0f relief along the +x end's underside, one 1/4 in. pass per 0.5 mm from the bottom: "
+                   "at the end of a 15 mm build the plate's end ran 0.7 mm into MK-30's inner wall (125 mm3); now 0.8 "
+                   "clear" % HP_RELIEF]
     pc.finish = "6061 as machined; top face Ra 1.6"
     return pc
 

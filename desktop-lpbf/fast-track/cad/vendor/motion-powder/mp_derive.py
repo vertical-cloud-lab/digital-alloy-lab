@@ -246,6 +246,95 @@ def _face(rows, axis, k0):
     return faces
 
 
+LAYER_IOU = 0.95        # below this hull IoU a solid also gets its slab-by-slab outline
+LAYER_MAX = 48          # at most this many slabs (the closest levels merged)
+
+
+def _hull_iou(so, rec):
+    import cadquery as cq  # noqa: F401
+    ours = rebuild(dict(rec, layers=None, holes=rec["holes"]))
+    try:
+        vc = so.intersect(ours).Volume()
+    except Exception:  # noqa: BLE001
+        return 1.0
+    vu = so.Volume() + ours.Volume() - vc
+    return vc / vu if vu > 0 else 1.0
+
+
+def layers(so, rec):
+    """For a solid its three-view hull fits badly (IoU < LAYER_IOU, volume > 500 mm3): along the axis that fits best,
+    slabs between the levels of the solid's planar faces normal to it, each slab's outline seen along the axis.
+    Returns dict(axis, iou_hull, iou, slabs=[[a, b, rows], ...]) or None."""
+    import cadquery as cq
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    from OCP.GeomAbs import GeomAbs_Plane
+    if so.Volume() < 500.0:
+        return None
+    iou0 = _hull_iou(so, rec)
+    if iou0 >= LAYER_IOU:
+        return None
+    b = so.BoundingBox()
+    lo, hi = [b.xmin, b.ymin, b.zmin], [b.xmax, b.ymax, b.zmax]
+    best = None
+    for k in range(3):
+        lv = {round(lo[k], 3), round(hi[k], 3)}
+        for f in so.Faces():
+            ad = BRepAdaptor_Surface(f.wrapped)
+            if ad.GetType() != GeomAbs_Plane:
+                continue
+            n = ad.Plane().Axis().Direction()
+            nv = (n.X(), n.Y(), n.Z())
+            if abs(abs(nv[k]) - 1.0) < 1e-6:
+                c = f.Center()
+                lv.add(round((c.x, c.y, c.z)[k], 3))
+        lv = sorted(v for v in lv if lo[k] - 1e-6 <= v <= hi[k] + 1e-6)
+        while len(lv) > LAYER_MAX + 1:                 # merge the closest pair of levels
+            g = min(range(1, len(lv) - 2), key=lambda i: lv[i + 1] - lv[i]) if len(lv) > 3 else 1
+            del lv[g + 1]
+        slabs = []
+        for a, c in zip(lv, lv[1:]):
+            if c - a < 0.02:
+                continue
+            d = [0.0, 0.0, 0.0]
+            d[k] = c - a
+            o = [lo[0] - 1, lo[1] - 1, lo[2] - 1]
+            o[k] = a
+            sz = [hi[0] - lo[0] + 2, hi[1] - lo[1] + 2, hi[2] - lo[2] + 2]
+            sz[k] = c - a
+            cut = cq.Solid.makeBox(*sz, cq.Vector(*o))
+            sl = so.intersect(cut)
+            if sl.Volume() < 1e-3:
+                continue
+            rows = _poly_rows(silhouette(sl, k))
+            if rows:
+                slabs.append([round(a, 3), round(c, 3), rows])
+        if not slabs:
+            continue
+        lay = dict(axis=k, slabs=slabs)
+        try:
+            ours = rebuild(dict(rec, layers=lay))
+            vc = so.intersect(ours).Volume()
+            iou = vc / (so.Volume() + ours.Volume() - vc)
+        except Exception as e:  # noqa: BLE001
+            print(f"  layers along axis {k}: {e}")
+            continue
+        if best is None or iou > best["iou"]:
+            best = dict(axis=k, iou_hull=round(iou0, 4), iou=round(iou, 4), slabs=slabs)
+    return best if best and best["iou"] > iou0 + 0.005 else None
+
+
+def _stack(lay):
+    """the slabs of a layers record, extruded and fused"""
+    import cadquery as cq
+    k = lay["axis"]
+    out = []
+    for a, c, rows in lay["slabs"]:
+        d = [0.0, 0.0, 0.0]
+        d[k] = c - a
+        out += [cq.Solid.extrudeLinear(f, cq.Vector(*d)) for f in _face(rows, k, a)]
+    return cq.Compound.makeCompound(out).fuse().clean() if len(out) > 1 else out[0]
+
+
 def rebuild(rec):
     """Our solid for one derived record: the three extruded silhouettes intersected, less the holes."""
     import cadquery as cq
@@ -262,6 +351,8 @@ def rebuild(rec):
         ext = [cq.Solid.extrudeLinear(f, cq.Vector(*d)) for f in _face(rows, axis, lo[axis] - 1.0)]
         e = ext[0] if len(ext) == 1 else cq.Compound.makeCompound(ext).fuse().clean()
         solid = e if solid is None else solid.intersect(e)
+    if rec.get("layers"):
+        solid = solid.intersect(_stack(rec["layers"]))
     for h in rec["holes"]:
         k = h["axis"]
         ij = [q for q in range(3) if q != k]
@@ -273,6 +364,8 @@ def rebuild(rec):
         if L <= 0.01 or h["r"] < 0.2:
             continue
         solid = solid.cut(cq.Solid.makeCylinder(h["r"], L, cq.Vector(*p), cq.Vector(*d)))
+    if rec.get("layers"):  # cleaned, the layered shape is one OCC calls valid but returns null booleans on (#349)
+        return solid.fix()
     return solid.clean() if hasattr(solid, "clean") else solid
 
 
@@ -291,17 +384,47 @@ def derive(key):
                    n_faces=len(so.Faces()))
         rec["sil"] = [_poly_rows(silhouette(so, a)) for a in range(3)]
         rec["holes"] = holes(so)
+        lay = layers(so, rec)
+        if lay:
+            rec["layers"] = lay
         recs.append(rec)
     DERIVED.mkdir(exist_ok=True)
     doc = dict(key=key, vendor_file=src["file"], derived_utc=time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime()),
                method="per solid: silhouettes along the file's x, y, z (tessellation %.2f mm, simplified %.2f mm) and "
                       "a table of round holes on axis-parallel cylinders; rebuilt as the intersection of the three "
-                      "extruded silhouettes less the holes (mp_derive.rebuild)" % (TESS[0], TOL_SIL),
+                      "extruded silhouettes less the holes (mp_derive.rebuild); a solid whose hull scores IoU < "
+                      "%.2f also keeps its outline slab by slab along one axis (the levels of its planar faces), "
+                      "and the hull is cut to that stack" % (TESS[0], TOL_SIL, LAYER_IOU),
                solids=recs)
     (DERIVED / f"{key}.json").write_text(json.dumps(doc, separators=(",", ":")))
     nv = sum(len(e) + sum(len(h) for h in i) for r in recs for s in r["sil"] for e, i in s)
     print(f"{key}: {len(recs)} solids, {nv} silhouette vertices, {sum(len(r['holes']) for r in recs)} holes "
           f"({time.time() - t0:.1f} s) -> derived/{key}.json")
+
+
+N_SAMPLE = 40000
+
+
+def sampled_iou(a, b, n=N_SAMPLE):
+    """IoU of two solids from n points drawn in their joint bounding box (OCC's point classifier), for the pairs whose
+    booleans come back null. 40,000 points put the X-VSR20A body's IoU within about +/-0.003."""
+    from OCP.BRepClass3d import BRepClass3d_SolidClassifier
+    from OCP.gp import gp_Pnt
+    from OCP.TopAbs import TopAbs_IN
+    ba, bb = a.BoundingBox(), b.BoundingBox()
+    lo = np.array([min(ba.xmin, bb.xmin), min(ba.ymin, bb.ymin), min(ba.zmin, bb.zmin)])
+    hi = np.array([max(ba.xmax, bb.xmax), max(ba.ymax, bb.ymax), max(ba.zmax, bb.zmax)])
+    pts = lo + (hi - lo) * np.random.default_rng(0).random((n, 3))
+    ca, cb = BRepClass3d_SolidClassifier(a.wrapped), BRepClass3d_SolidClassifier(b.wrapped)
+    both = either = 0
+    for p in pts:
+        g = gp_Pnt(*p)
+        ca.Perform(g, 1e-6)
+        cb.Perform(g, 1e-6)
+        ia, ib = ca.State() == TopAbs_IN, cb.State() == TopAbs_IN
+        both += ia and ib
+        either += ia or ib
+    return both / either if either else 1.0
 
 
 def score(key, n_pts=4000):
@@ -326,6 +449,10 @@ def score(key, n_pts=4000):
                 vc = so.intersect(ours).Volume()
             except Exception:  # noqa: BLE001
                 vc = float("nan")
+        how = "boolean"
+        if not vc > 1e-6:      # both null (the layered X-VSR20A body, now and then): sample points instead
+            iou_s = sampled_iou(so, ours)
+            vc, how = iou_s * (vv + vo) / (1.0 + iou_s), f"sampled ({N_SAMPLE} points)"
         vu = vv + vo - vc
         vs_, ts_ = ours.tessellate(0.01, 0.1)
         mesh = trimesh.Trimesh(np.array([(v.x, v.y, v.z) for v in vs_]), np.array(ts_), process=False)
@@ -335,7 +462,7 @@ def score(key, n_pts=4000):
             pts = pts[np.random.default_rng(0).choice(len(pts), n_pts, replace=False)]
         _, dist, _ = trimesh.proximity.closest_point(mesh, pts)
         rows.append(dict(product=pname, group=rec["group"], bbox=rec["bbox"], vendor_mm3=round(vv, 1),
-                         ours_mm3=round(vo, 1), iou=round(vc / vu, 4) if vu > 0 else None,
+                         ours_mm3=round(vo, 1), iou=round(vc / vu, 4) if vu > 0 else None, iou_from=how,
                          dev_median_mm=round(float(np.median(dist)), 3), dev_p95_mm=round(float(np.percentile(dist, 95)), 3),
                          dev_max_mm=round(float(dist.max()), 3)))
         tot["v_vendor"] += vv

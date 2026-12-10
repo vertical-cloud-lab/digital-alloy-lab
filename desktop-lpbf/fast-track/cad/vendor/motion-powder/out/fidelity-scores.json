@@ -4,9 +4,9 @@
   "vendor_file": "X-LSM150x-E03.step",
   "n_solids": 36,
   "volume_vendor_mm3": 164667.4,
-  "volume_ours_mm3": 169329.8,
-  "iou_by_volume": 0.9719,
-  "dev_p95_worst_mm": 3.627,
+  "volume_ours_mm3": 167896.7,
+  "iou_by_volume": 0.9802,
+  "dev_p95_worst_mm": 2.971,
   "dev_max_worst_mm": 5.88,
   "solids": [
    {
@@ -23,6 +23,7 @@
     "vendor_mm3": 3087.6,
     "ours_mm3": 3180.6,
     "iou": 0.9702,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.436,
     "dev_max_mm": 1.5
@@ -41,6 +42,7 @@
     "vendor_mm3": 9525.6,
     "ours_mm3": 9523.8,
     "iou": 0.9998,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -59,6 +61,7 @@
     "vendor_mm3": 3524.5,
     "ours_mm3": 3571.1,
     "iou": 0.9865,
+    "iou_from": "boolean",
     "dev_median_mm": 0.3,
     "dev_p95_mm": 1.5,
     "dev_max_mm": 1.5
@@ -75,11 +78,12 @@
      -43.0
     ],
     "vendor_mm3": 4736.6,
-    "ours_mm3": 5077.5,
-    "iou": 0.9326,
-    "dev_median_mm": 0.01,
-    "dev_p95_mm": 2.074,
-    "dev_max_mm": 2.904
+    "ours_mm3": 4734.7,
+    "iou": 0.9996,
+    "iou_from": "boolean",
+    "dev_median_mm": 0.002,
+    "dev_p95_mm": 0.01,
+    "dev_max_mm": 0.02
    },
    {
     "product": "NMS08_motor^LSM_X-LSM-E03",
@@ -95,6 +99,7 @@
     "vendor_mm3": 248.6,
     "ours_mm3": 248.6,
     "iou": 1.0,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.0,
     "dev_max_mm": 0.0
@@ -113,6 +118,7 @@
     "vendor_mm3": 1193.4,
     "ours_mm3": 1193.2,
     "iou": 0.9998,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.016,
     "dev_max_mm": 0.018
@@ -131,6 +137,7 @@
     "vendor_mm3": 50925.2,
     "ours_mm3": 52513.7,
     "iou": 0.9697,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 5.88
@@ -147,11 +154,12 @@
      -8.3
     ],
     "vendor_mm3": 704.9,
-    "ours_mm3": 1305.6,
-    "iou": 0.5399,
-    "dev_median_mm": 1.8,
-    "dev_p95_mm": 3.627,
-    "dev_max_mm": 4.231
+    "ours_mm3": 711.9,
+    "iou": 0.989,
+    "iou_from": "boolean",
+    "dev_median_mm": 0.0,
+    "dev_p95_mm": 0.011,
+    "dev_max_mm": 0.189
    },
    {
     "product": "NMS08_motor^LSM_X-LSM-E03",
@@ -167,6 +175,7 @@
     "vendor_mm3": 360.3,
     "ours_mm3": 585.3,
     "iou": 0.6154,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 2.371,
     "dev_max_mm": 2.792
@@ -185,6 +194,7 @@
     "vendor_mm3": 497.5,
     "ours_mm3": 621.8,
     "iou": 0.7997,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 1.3,
     "dev_max_mm": 1.3
@@ -201,8 +211,9 @@
      -60.0
     ],
     "vendor_mm3": 1868.8,
-    "ours_mm3": 2217.8,
-    "iou": 0.8425,
+    "ours_mm3": 2160.2,
+    "iou": 0.8649,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 1.086,
     "dev_max_mm": 1.249
@@ -221,6 +232,7 @@
     "vendor_mm3": 14.1,
     "ours_mm3": 14.0,
     "iou": 0.9927,
+    "iou_from": "boolean",
     "dev_median_mm": 0.004,
     "dev_p95_mm": 0.01,
     "dev_max_mm": 0.01
@@ -239,6 +251,7 @@
     "vendor_mm3": 14.1,
     "ours_mm3": 14.0,
     "iou": 0.9927,
+    "iou_from": "boolean",
     "dev_median_mm": 0.004,
     "dev_p95_mm": 0.01,
     "dev_max_mm": 0.01
@@ -257,6 +270,7 @@
     "vendor_mm3": 4446.3,
     "ours_mm3": 4493.5,
     "iou": 0.9895,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 1.5,
     "dev_max_mm": 1.5
@@ -275,6 +289,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.9937,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -293,6 +308,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.9931,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -311,6 +327,7 @@
     "vendor_mm3": 52685.5,
     "ours_mm3": 53199.4,
     "iou": 0.9903,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 1.205,
     "dev_max_mm": 1.218
@@ -329,6 +346,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.9932,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -347,6 +365,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.993,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -365,6 +384,7 @@
     "vendor_mm3": 6278.0,
     "ours_mm3": 6559.5,
     "iou": 0.957,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 2.971,
     "dev_max_mm": 3.95
@@ -383,6 +403,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.9932,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -401,6 +422,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.993,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -417,11 +439,12 @@
      206.8
     ],
     "vendor_mm3": 2706.9,
-    "ours_mm3": 3131.4,
-    "iou": 0.8624,
-    "dev_median_mm": 0.007,
-    "dev_p95_mm": 0.308,
-    "dev_max_mm": 0.466
+    "ours_mm3": 2692.3,
+    "iou": 0.9948,
+    "iou_from": "boolean",
+    "dev_median_mm": 0.004,
+    "dev_p95_mm": 0.013,
+    "dev_max_mm": 0.014
    },
    {
     "product": "LSM_carriage^LSM_LSM",
@@ -437,6 +460,7 @@
     "vendor_mm3": 252.2,
     "ours_mm3": 251.4,
     "iou": 0.9971,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.019
@@ -455,6 +479,7 @@
     "vendor_mm3": 252.2,
     "ours_mm3": 251.4,
     "iou": 0.9969,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.013,
     "dev_max_mm": 0.02
@@ -473,6 +498,7 @@
     "vendor_mm3": 252.2,
     "ours_mm3": 251.4,
     "iou": 0.9973,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.02
@@ -491,6 +517,7 @@
     "vendor_mm3": 579.1,
     "ours_mm3": 578.8,
     "iou": 0.9995,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.006,
     "dev_max_mm": 0.006
@@ -509,6 +536,7 @@
     "vendor_mm3": 6821.8,
     "ours_mm3": 6821.5,
     "iou": 1.0,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.0,
     "dev_max_mm": 0.0
@@ -527,6 +555,7 @@
     "vendor_mm3": 13106.7,
     "ours_mm3": 13106.7,
     "iou": 1.0,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.0,
     "dev_max_mm": 0.0
@@ -545,6 +574,7 @@
     "vendor_mm3": 39.4,
     "ours_mm3": 47.2,
     "iou": 0.8222,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -563,6 +593,7 @@
     "vendor_mm3": 39.4,
     "ours_mm3": 47.2,
     "iou": 0.8221,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -581,6 +612,7 @@
     "vendor_mm3": 39.4,
     "ours_mm3": 47.2,
     "iou": 0.8221,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -599,6 +631,7 @@
     "vendor_mm3": 39.4,
     "ours_mm3": 47.2,
     "iou": 0.8221,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -617,6 +650,7 @@
     "vendor_mm3": 252.2,
     "ours_mm3": 251.5,
     "iou": 0.9975,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.018
@@ -634,7 +668,8 @@
     ],
     "vendor_mm3": 19.7,
     "ours_mm3": 21.1,
-    "iou": 0.0,
+    "iou": 0.9264,
+    "iou_from": "boolean",
     "dev_median_mm": 0.013,
     "dev_p95_mm": 0.194,
     "dev_max_mm": 0.317
@@ -653,6 +688,7 @@
     "vendor_mm3": 19.7,
     "ours_mm3": 21.1,
     "iou": 0.0839,
+    "iou_from": "boolean",
     "dev_median_mm": 0.013,
     "dev_p95_mm": 0.193,
     "dev_max_mm": 0.317
@@ -664,9 +700,9 @@
   "vendor_file": "X-LSM100x-E03.step",
   "n_solids": 36,
   "volume_vendor_mm3": 150904.8,
-  "volume_ours_mm3": 155347.1,
-  "iou_by_volume": 0.9707,
-  "dev_p95_worst_mm": 3.627,
+  "volume_ours_mm3": 154034.3,
+  "iou_by_volume": 0.9791,
+  "dev_p95_worst_mm": 2.971,
   "dev_max_worst_mm": 5.88,
   "solids": [
    {
@@ -683,6 +719,7 @@
     "vendor_mm3": 3087.6,
     "ours_mm3": 3180.6,
     "iou": 0.9702,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.436,
     "dev_max_mm": 1.5
@@ -701,6 +738,7 @@
     "vendor_mm3": 9525.6,
     "ours_mm3": 9523.8,
     "iou": 0.9998,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -719,6 +757,7 @@
     "vendor_mm3": 3524.5,
     "ours_mm3": 3571.1,
     "iou": 0.9865,
+    "iou_from": "boolean",
     "dev_median_mm": 0.3,
     "dev_p95_mm": 1.5,
     "dev_max_mm": 1.5
@@ -735,11 +774,12 @@
      -43.0
     ],
     "vendor_mm3": 4736.6,
-    "ours_mm3": 5077.5,
-    "iou": 0.9326,
-    "dev_median_mm": 0.01,
-    "dev_p95_mm": 2.074,
-    "dev_max_mm": 2.904
+    "ours_mm3": 4734.7,
+    "iou": 0.9996,
+    "iou_from": "boolean",
+    "dev_median_mm": 0.002,
+    "dev_p95_mm": 0.01,
+    "dev_max_mm": 0.02
    },
    {
     "product": "NMS08_motor^LSM_X-LSM-E03",
@@ -755,6 +795,7 @@
     "vendor_mm3": 248.6,
     "ours_mm3": 248.6,
     "iou": 1.0,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.0,
     "dev_max_mm": 0.0
@@ -773,6 +814,7 @@
     "vendor_mm3": 1193.4,
     "ours_mm3": 1193.2,
     "iou": 0.9998,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.016,
     "dev_max_mm": 0.018
@@ -791,6 +833,7 @@
     "vendor_mm3": 50925.2,
     "ours_mm3": 52513.7,
     "iou": 0.9697,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 5.88
@@ -807,11 +850,12 @@
      -8.3
     ],
     "vendor_mm3": 704.9,
-    "ours_mm3": 1305.6,
-    "iou": 0.5399,
-    "dev_median_mm": 1.8,
-    "dev_p95_mm": 3.627,
-    "dev_max_mm": 4.231
+    "ours_mm3": 711.9,
+    "iou": 0.989,
+    "iou_from": "boolean",
+    "dev_median_mm": 0.0,
+    "dev_p95_mm": 0.011,
+    "dev_max_mm": 0.189
    },
    {
     "product": "NMS08_motor^LSM_X-LSM-E03",
@@ -827,6 +871,7 @@
     "vendor_mm3": 360.3,
     "ours_mm3": 585.3,
     "iou": 0.6154,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 2.371,
     "dev_max_mm": 2.792
@@ -845,6 +890,7 @@
     "vendor_mm3": 497.5,
     "ours_mm3": 621.8,
     "iou": 0.7997,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 1.3,
     "dev_max_mm": 1.3
@@ -861,8 +907,9 @@
      -60.0
     ],
     "vendor_mm3": 1868.8,
-    "ours_mm3": 2217.8,
-    "iou": 0.8425,
+    "ours_mm3": 2160.2,
+    "iou": 0.8649,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 1.086,
     "dev_max_mm": 1.249
@@ -881,6 +928,7 @@
     "vendor_mm3": 14.1,
     "ours_mm3": 14.0,
     "iou": 0.9927,
+    "iou_from": "boolean",
     "dev_median_mm": 0.004,
     "dev_p95_mm": 0.01,
     "dev_max_mm": 0.01
@@ -899,6 +947,7 @@
     "vendor_mm3": 14.1,
     "ours_mm3": 14.0,
     "iou": 0.9927,
+    "iou_from": "boolean",
     "dev_median_mm": 0.004,
     "dev_p95_mm": 0.01,
     "dev_max_mm": 0.01
@@ -917,6 +966,7 @@
     "vendor_mm3": 4446.3,
     "ours_mm3": 4493.5,
     "iou": 0.9895,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 1.5,
     "dev_max_mm": 1.5
@@ -935,6 +985,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.9937,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -953,6 +1004,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.9931,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -971,6 +1023,7 @@
     "vendor_mm3": 39352.1,
     "ours_mm3": 39763.2,
     "iou": 0.9896,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 1.204,
     "dev_max_mm": 1.219
@@ -989,6 +1042,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.9932,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -1007,6 +1061,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.993,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -1025,6 +1080,7 @@
     "vendor_mm3": 6278.0,
     "ours_mm3": 6559.5,
     "iou": 0.957,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 2.971,
     "dev_max_mm": 3.95
@@ -1043,6 +1099,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.9932,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -1061,6 +1118,7 @@
     "vendor_mm3": 22.7,
     "ours_mm3": 22.5,
     "iou": 0.993,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.012
@@ -1077,11 +1135,12 @@
      156.0
     ],
     "vendor_mm3": 2277.6,
-    "ours_mm3": 2584.9,
-    "iou": 0.8787,
-    "dev_median_mm": 0.007,
-    "dev_p95_mm": 0.308,
-    "dev_max_mm": 0.466
+    "ours_mm3": 2266.1,
+    "iou": 0.9951,
+    "iou_from": "boolean",
+    "dev_median_mm": 0.004,
+    "dev_p95_mm": 0.013,
+    "dev_max_mm": 0.014
    },
    {
     "product": "LSM_carriage^LSM_LSM",
@@ -1097,6 +1156,7 @@
     "vendor_mm3": 252.2,
     "ours_mm3": 251.4,
     "iou": 0.9971,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.019
@@ -1115,6 +1175,7 @@
     "vendor_mm3": 252.2,
     "ours_mm3": 251.4,
     "iou": 0.9969,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.013,
     "dev_max_mm": 0.02
@@ -1133,6 +1194,7 @@
     "vendor_mm3": 252.2,
     "ours_mm3": 251.4,
     "iou": 0.9973,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.02
@@ -1151,6 +1213,7 @@
     "vendor_mm3": 579.1,
     "ours_mm3": 578.8,
     "iou": 0.9995,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.006,
     "dev_max_mm": 0.006
@@ -1169,6 +1232,7 @@
     "vendor_mm3": 6821.8,
     "ours_mm3": 6821.5,
     "iou": 1.0,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.0,
     "dev_max_mm": 0.0
@@ -1187,6 +1251,7 @@
     "vendor_mm3": 13106.7,
     "ours_mm3": 13106.7,
     "iou": 1.0,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.0,
     "dev_max_mm": 0.0
@@ -1205,6 +1270,7 @@
     "vendor_mm3": 39.4,
     "ours_mm3": 47.2,
     "iou": 0.8222,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -1223,6 +1289,7 @@
     "vendor_mm3": 39.4,
     "ours_mm3": 47.2,
     "iou": 0.8221,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -1241,6 +1308,7 @@
     "vendor_mm3": 39.4,
     "ours_mm3": 47.2,
     "iou": 0.8221,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -1259,6 +1327,7 @@
     "vendor_mm3": 39.4,
     "ours_mm3": 47.2,
     "iou": 0.8221,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -1277,6 +1346,7 @@
     "vendor_mm3": 252.2,
     "ours_mm3": 251.5,
     "iou": 0.9975,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 0.012,
     "dev_max_mm": 0.018
@@ -1294,7 +1364,8 @@
     ],
     "vendor_mm3": 19.7,
     "ours_mm3": 21.1,
-    "iou": 0.0,
+    "iou": 0.9264,
+    "iou_from": "boolean",
     "dev_median_mm": 0.013,
     "dev_p95_mm": 0.194,
     "dev_max_mm": 0.317
@@ -1313,6 +1384,7 @@
     "vendor_mm3": 19.7,
     "ours_mm3": 21.1,
     "iou": 0.0839,
+    "iou_from": "boolean",
     "dev_median_mm": 0.013,
     "dev_p95_mm": 0.193,
     "dev_max_mm": 0.317
@@ -1324,10 +1396,10 @@
   "vendor_file": "X-VSR20A-E01.step",
   "n_solids": 19,
   "volume_vendor_mm3": 282435.5,
-  "volume_ours_mm3": 320011.7,
-  "iou_by_volume": 0.8823,
-  "dev_p95_worst_mm": 3.627,
-  "dev_max_worst_mm": 9.505,
+  "volume_ours_mm3": 292845.6,
+  "iou_by_volume": 0.9641,
+  "dev_p95_worst_mm": 2.473,
+  "dev_max_worst_mm": 2.91,
   "solids": [
    {
     "product": "VSR_base^VSR_X-VSR20-E01",
@@ -1341,11 +1413,12 @@
      60.3
     ],
     "vendor_mm3": 704.9,
-    "ours_mm3": 1305.6,
-    "iou": 0.5399,
-    "dev_median_mm": 1.8,
-    "dev_p95_mm": 3.627,
-    "dev_max_mm": 4.231
+    "ours_mm3": 711.9,
+    "iou": 0.989,
+    "iou_from": "boolean",
+    "dev_median_mm": 0.0,
+    "dev_p95_mm": 0.011,
+    "dev_max_mm": 0.189
    },
    {
     "product": "VSR_base^VSR_X-VSR20-E01",
@@ -1359,11 +1432,12 @@
      59.5
     ],
     "vendor_mm3": 235787.7,
-    "ours_mm3": 271970.0,
-    "iou": 0.8668,
-    "dev_median_mm": 0.001,
-    "dev_p95_mm": 2.774,
-    "dev_max_mm": 9.505
+    "ours_mm3": 245455.2,
+    "iou": 0.9605,
+    "iou_from": "sampled (40000 points)",
+    "dev_median_mm": 0.0,
+    "dev_p95_mm": 2.473,
+    "dev_max_mm": 2.91
    },
    {
     "product": "VSR_base^VSR_X-VSR20-E01",
@@ -1379,6 +1453,7 @@
     "vendor_mm3": 14.1,
     "ours_mm3": 14.0,
     "iou": 0.9927,
+    "iou_from": "boolean",
     "dev_median_mm": 0.004,
     "dev_p95_mm": 0.01,
     "dev_max_mm": 0.01
@@ -1397,6 +1472,7 @@
     "vendor_mm3": 14.1,
     "ours_mm3": 14.0,
     "iou": 0.9928,
+    "iou_from": "boolean",
     "dev_median_mm": 0.004,
     "dev_p95_mm": 0.009,
     "dev_max_mm": 0.01
@@ -1415,6 +1491,7 @@
     "vendor_mm3": 360.3,
     "ours_mm3": 585.3,
     "iou": 0.6154,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 2.371,
     "dev_max_mm": 2.792
@@ -1433,6 +1510,7 @@
     "vendor_mm3": 437.9,
     "ours_mm3": 554.5,
     "iou": 0.7893,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.5,
     "dev_max_mm": 0.801
@@ -1449,8 +1527,9 @@
      50.55
     ],
     "vendor_mm3": 1868.8,
-    "ours_mm3": 2217.8,
-    "iou": 0.8425,
+    "ours_mm3": 2160.2,
+    "iou": 0.8649,
+    "iou_from": "boolean",
     "dev_median_mm": 0.005,
     "dev_p95_mm": 1.086,
     "dev_max_mm": 1.249
@@ -1469,6 +1548,7 @@
     "vendor_mm3": 17091.2,
     "ours_mm3": 17105.9,
     "iou": 0.9972,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.005,
     "dev_max_mm": 0.018
@@ -1487,6 +1567,7 @@
     "vendor_mm3": 57.7,
     "ours_mm3": 70.8,
     "iou": 0.8031,
+    "iou_from": "boolean",
     "dev_median_mm": 0.007,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -1505,6 +1586,7 @@
     "vendor_mm3": 57.7,
     "ours_mm3": 70.8,
     "iou": 0.8031,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -1523,6 +1605,7 @@
     "vendor_mm3": 57.7,
     "ours_mm3": 70.8,
     "iou": 0.8031,
+    "iou_from": "boolean",
     "dev_median_mm": 0.007,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -1541,6 +1624,7 @@
     "vendor_mm3": 57.7,
     "ours_mm3": 70.8,
     "iou": 0.8031,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -1559,6 +1643,7 @@
     "vendor_mm3": 57.7,
     "ours_mm3": 70.8,
     "iou": 0.8031,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -1577,6 +1662,7 @@
     "vendor_mm3": 57.7,
     "ours_mm3": 70.8,
     "iou": 0.8031,
+    "iou_from": "boolean",
     "dev_median_mm": 0.008,
     "dev_p95_mm": 0.017,
     "dev_max_mm": 0.5
@@ -1595,6 +1681,7 @@
     "vendor_mm3": 25671.8,
     "ours_mm3": 25661.9,
     "iou": 0.9996,
+    "iou_from": "boolean",
     "dev_median_mm": 0.0,
     "dev_p95_mm": 0.0,
     "dev_max_mm": 0.018
@@ -1613,6 +1700,7 @@
     "vendor_mm3": 34.6,
     "ours_mm3": 39.5,
     "iou": 0.8623,
+    "iou_from": "boolean",
     "dev_median_mm": 0.006,
     "dev_p95_mm": 0.014,
     "dev_max_mm": 1.0
@@ -1631,6 +1719,7 @@
     "vendor_mm3": 34.6,
     "ours_mm3": 39.5,
     "iou": 0.8623,
+    "iou_from": "boolean",
     "dev_median_mm": 0.006,
     "dev_p95_mm": 0.014,
     "dev_max_mm": 1.0
@@ -1649,6 +1738,7 @@
     "vendor_mm3": 34.6,
     "ours_mm3": 39.5,
     "iou": 0.8623,
+    "iou_from": "boolean",
     "dev_median_mm": 0.006,
     "dev_p95_mm": 0.014,
     "dev_max_mm": 1.0
@@ -1667,6 +1757,7 @@
     "vendor_mm3": 34.6,
     "ours_mm3": 39.5,
     "iou": 0.8628,
+    "iou_from": "boolean",
     "dev_median_mm": 0.006,
     "dev_p95_mm": 0.014,
     "dev_max_mm": 1.0

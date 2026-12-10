@@ -1,5 +1,5 @@
 """Checks the real parts make possible (#349): fasteners against the holes they go into, cable bends over the
-strokes, and the recoater's sweep with its cable. Writes out/mp_checks.json and out/mp_checks.md.
+strokes, the recoater's sweep with its cable, screw lengths, and the build piston over its whole stroke on every bed. Writes out/mp_checks.json and out/mp_checks.md.
 
     /tmp/venv/bin/python vendor/motion-powder/mp_checks.py          (from desktop-lpbf/fast-track/cad)
 
@@ -225,10 +225,54 @@ def screw_checks():
     return rows
 
 
+PISTON_CASES = (("FT-0", None), ("FT-1", "t3"), ("FT-1", "d40"), ("FT-1", "d25"), ("FT-1V", None))
+PISTON_PZ = (5.0, 0.0, -5.0, -10.0, -11.0, -13.0, -15.0)
+
+
+def piston_travel(cases=PISTON_CASES, pzs=PISTON_PZ, near=3.0):
+    """The build piston over its whole stroke on every bed, exact booleans: each part that moves with the plate
+    (group "piston") against every part that doesn't, at each pz (ft_checks' piston_checks() looks at the two ends on
+    FT-1's default bed only). Designed contacts (ft_checks.JOINTS) are left out; the gaps are kept for pairs within
+    `near` mm."""
+    import ft_checks as C
+    import ft_model as M
+    rows = []
+    for state, bed in cases:
+        clashes, gaps = [], {}
+        for pz in pzs:
+            parts = M.build(state, pz=pz, bed=bed, monitoring=False)
+            movers = [q for q in parts if q.group == "piston"]
+            statics = [q for q in parts if q.group != "piston"]
+            sbbs = [q.shape.BoundingBox() for q in statics]
+            for m_ in movers:
+                mbb = m_.shape.BoundingBox()
+                for s_, sbb in zip(statics, sbbs):
+                    if not C.bb_overlap(mbb, sbb, pad=near) or C.joint(m_.name, s_.name):
+                        continue
+                    v = C.common_volume(m_.shape, s_.shape)
+                    if v > C.VOL_TOL or v != v:
+                        clashes.append(dict(pz=pz, mover=m_.name, part=s_.name,
+                                            volume_mm3=round(v, 1) if v == v else "OCC failed"))
+                        continue
+                    if not C.bb_overlap(mbb, sbb, pad=0.0) and not C.bb_overlap(mbb, sbb, pad=near):
+                        continue
+                    try:
+                        d = m_.shape.distance(s_.shape)
+                    except Exception:  # noqa: BLE001
+                        continue
+                    k = (m_.name, s_.name)
+                    if d < near and (k not in gaps or d < gaps[k][0]):
+                        gaps[k] = (d, pz)
+        g = sorted(([round(d, 2), a, b, z] for (a, b), (d, z) in gaps.items()), key=lambda r: r[0])
+        rows.append(dict(state=state, bed=bed, pz=list(pzs), clashes=clashes, nearest=g[:6], ok=not clashes))
+        print(f"piston {state} {bed or ''}: {len(clashes)} clashes; nearest {g[:3]}", flush=True)
+    return rows
+
+
 def main():
     t0 = time.time()
     cab, fixed = cable_checks()
-    res = dict(holes=hole_checks(), cables=cab, fixed_cables=fixed, screws=screw_checks())
+    res = dict(holes=hole_checks(), cables=cab, fixed_cables=fixed, screws=screw_checks(), piston=piston_travel())
     res["run_s"] = round(time.time() - t0, 1)
     od = HERE / "out"
     od.mkdir(exist_ok=True)
@@ -262,6 +306,15 @@ def main():
         lines.append(f"| {r['screw']} | {r['where']} | {r['length']:g} ({r['first_length']:g}) | {r['engaged']} "
                      f"({r['first_engaged']}) | {r['thread']:g} | {'yes' if r['ok'] else '**no**'} "
                      f"({'yes' if r['first_ok'] else 'no'}) |")
+    lines += ["", "## The build piston over its stroke (exact booleans at pz " +
+              ", ".join(f"{z:+g}" for z in PISTON_PZ) + ")", "",
+              "Each part that moves with the plate against every part that doesn't; designed contacts (rod in its "
+              "gland, plate in its bore) left out. ft_checks' piston check looks at the two ends on FT-1's default bed.",
+              "", "| state | bed | clashes | nearest pairs (gap mm at pz) | ok |", "|---|---|---|---|---|"]
+    for r in res["piston"]:
+        cl = "; ".join(f"{c['mover']} / {c['part']} {c['volume_mm3']} mm3 at {c['pz']:+g}" for c in r["clashes"]) or "0"
+        nr = "; ".join(f"{a} / {b}: {d} at {z:+g}" for d, a, b, z in r["nearest"][:3])
+        lines.append(f"| {r['state']} | {r['bed'] or ''} | {cl} | {nr} | {'yes' if r['ok'] else '**no**'} |")
     lines += ["", f"Run time {res['run_s']} s."]
     (od / "mp_checks.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
