@@ -405,6 +405,7 @@ short-fed.
 |---|---|---|---|---|---|---|---|---|
 | cord, S1 | 80 | 0.2 | 1.8 | 0.23 | 18.5 | 68 % | 0.7 % | 21 |
 | cord, S3: short-fed | 80 | 0.2 | 0.7 | 0.22 | 17.6 | 65 % | 1.9 % | 22 |
+| cord, S2: a big pile | 80 | 0.2 | 4.0 | 0.25 | 19.8 | 72 % | 0.4 % | 22 |
 | cord, S5 | 60 | 0.2 | 1.8 | 0.22 | 13.9 | 55 % | 3.6 % | 20 |
 | cord, S4: cohesive | 80 | 1.0 | 1.8 | 0.13 | 11.5 | 41 % | 18 % | 24 |
 | HSS blade (#260), for comparison | 60 / 100 | 0.2 | 1.8 | 0.20 / 0.24 | 12.1 / 23.6 | 51 / 77 % | 3.9 / 0.3 % | 18 / 25 |
@@ -416,7 +417,9 @@ The cord lays as well as the HSS blade at the same gap: at 60 µm a little bette
 loose layer, 0.22–0.23 of the gap's volume, and a third of the plate bare between particles but almost no holes
 wider than D50. That is the same for any feeder, since the layer is the cord's. A short-fed stretch at 0.7 is hardly
 worse, because one pass takes only ~0.46 of a 0.5-packing layer's powder: what runs short first is the heap's
-supply over the stroke (§2.5), not the pile at any one point. What does matter is cohesion. At Γ 1 mJ/m², the
+supply over the stroke (§2.5), not the pile at any one point. A pile 4× the layer, like the as-drawn hopper's,
+presses a little more into the gap (packing 0.25, 72 % covered, S2). From 0.7× to 4×, the pile's size moves the
+layer by a few percent. What does matter is cohesion. At Γ 1 mJ/m², the
 cohesive end of the repo's calibration and #346's base case, the same pass leaves packing 0.13, 41 % coverage and
 18 % of the plate in holes wider than D50 (S4), close to #346's still cord at 40 µm (44 % and 11 %). Which of the two
 the lab's lot is decides the layer far more than the feeder does. #346's bench check 6 (Hall and Carney flow, a heap,
