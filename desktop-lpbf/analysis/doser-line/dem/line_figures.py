@@ -134,10 +134,17 @@ def landing_scatter(n, meta, cfg):
     mass to outflow.txt's (time, mass) gives each crossing's time to the log's 5 ms. On the moving deck a parcel that
     left at t_e ends up near y = v (t_end - t_e); the spread of y about that is the line's own blur of a switch."""
     wd = os.path.join(dd.WORK, n)
-    fx = os.path.join(wd, "exitlog.txt")
-    if not os.path.exists(fx):
+    # one file on one core; under MPI one per process (exitlog.txt.0, .1, ...). The counting disk sits inside one
+    # process's subdomain, so in practice one file holds every crossing, in order; if several do, the order between
+    # them is lost and the times below are only approximate
+    import glob
+    fs = sorted(glob.glob(os.path.join(wd, "exitlog.txt*")))
+    parts = [np.loadtxt(f, comments="#", ndmin=2) for f in fs]
+    parts = [p_ for p_ in parts if p_.size]
+    if not parts:
         return None
-    E = np.loadtxt(fx, comments="#", ndmin=2)
+    multi = len(parts) > 1
+    E = np.concatenate(parts) if multi else parts[0]
     if len(E) < 50:
         return None
     ids, d = E[:, 0].astype(int), E[:, 1]
@@ -154,8 +161,11 @@ def landing_scatter(n, meta, cfg):
     if len(keep) < 50:
         return None
     ke, kd = np.array(keep).T
-    y = D["y"][kd] * 1e3
-    z = D["z"][kd] * 1e3
+    if cfg.get("deck_dir", "y") == "x":
+        Pt = np.stack([D["x"], D["y"], D["z"]], -1)[kd] * 1e3
+        y = -dd.to_world(Pt, math.radians(cfg["incline_deg"]))[:, 0]     # along the line: down the tilt
+    else:
+        y = D["y"][kd] * 1e3
     off = y - v * (t_end - t_e[ke])
     w = m[ke]
     mu = float(np.average(off, weights=w))
@@ -166,7 +176,7 @@ def landing_scatter(n, meta, cfg):
     y_sw = v * (t_end - t_sw) + mu
     isB = t_e[ke] >= t_sw
     out = dict(n_matched=int(len(ke)), offset_mean_mm=mu, offset_sd_mm=sd, offset_p05_p95_mm=[float(p05), float(p95)],
-               fall_mm_at_v=float(-mu))
+               fall_mm_at_v=float(-mu), order_approximate=bool(multi))
     for half in (1.0, 2.0, 4.0):
         a = (y > y_sw + half)                           # on A's side (larger y = earlier)
         b = (y < y_sw - half)
@@ -198,19 +208,30 @@ def line(names):
         a.grid(alpha=0.3)
         b = ax[k, 1]
         b.semilogy(1.0 / np.maximum(f[1:], 1e-9), sp[1:], color=COL[k])
-        for lam, lab in ((r["pulse_wavelength_mm"]["per_rev"], "rev"), (r["pulse_wavelength_mm"]["per_start"], "start")):
+        pw = r["pulse_wavelength_mm"]
+        marks = [(pw["per_rev"], "one turn")] + ([(pw["per_start"], "one start")] if pw["per_start"] != pw["per_rev"] else [])
+        for lam, lab in marks:
             b.axvline(lam, color="0.5", ls=":", lw=0.9)
-            b.text(lam, b.get_ylim()[1] if False else sp[1:].max(), lab, fontsize=7, rotation=90, va="top")
+            b.text(lam * 1.05, sp[1:].max(), lab, fontsize=7, rotation=90, va="top")
         b.set_xscale("log")
+        from matplotlib.ticker import FixedLocator, NullLocator, ScalarFormatter
+        b.xaxis.set_major_locator(FixedLocator([2, 5, 10, 20, 50]))
+        b.xaxis.set_minor_locator(NullLocator())
+        b.xaxis.set_major_formatter(ScalarFormatter())
         b.set_xlabel("wavelength along the line (mm)")
         b.set_title("spectrum of the steady stretch", fontsize=9)
         b.grid(alpha=0.3)
         c = ax[k, 2]
-        c.scatter(xw, zw, s=1, alpha=0.3, color=COL[k])
-        c.set_aspect("equal")
+        # the ridge's top: the 95th percentile of the parcels' tops in 0.5 mm bins across the line
+        xb = np.arange(np.floor(xw.min()), np.ceil(xw.max()) + 0.5, 0.5)
+        top = np.array([np.percentile(zw[(xw >= u) & (xw < u + 0.5)], 95) if ((xw >= u) & (xw < u + 0.5)).sum() > 20 else 0.0
+                        for u in xb[:-1]])
+        c.fill_between(xb[:-1] + 0.25, 0, top, color=COL[k], alpha=0.6, step="mid")
+        c.set_ylim(0, max(3.0, 1.2 * top.max()))
         c.set_xlabel("across the line (mm)")
-        c.set_ylabel("height (mm)")
-        c.set_title("ridge cross-section (steady stretch)", fontsize=9)
+        c.set_ylabel("height (mm, ×3 stretched)" if False else "height (mm)")
+        c.set_title("the ridge across the line (its top, p95)", fontsize=9)
+        c.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(os.path.join(FIG, "dem_line_" + "_".join(names) + ".png"), dpi=140)
     for n in names:

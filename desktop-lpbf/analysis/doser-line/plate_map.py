@@ -94,6 +94,8 @@ def main():
     ap.add_argument("--dose", type=float, default=1.3)
     ap.add_argument("--t", type=float, default=40.0)
     ap.add_argument("--tag", default=None)
+    ap.add_argument("--window", choices=["start", "end"], default="start",
+                    help="for a line_figures.py profile: the line's first 52 mm (primed run) or its last (from empty)")
     a = ap.parse_args()
     x, y, part = bed_ft1t3()
     on = np.ones_like(part)
@@ -102,6 +104,12 @@ def main():
     if a.profile:
         z = np.load(a.profile)
         yl, ml = z["y_mm"], z["mg_per_mm"]
+        if "y_start" in z.files:
+            # a line_figures.py profile, in the twin's deck coordinates: the line's first powder at y_start, its last
+            # near y_stop. Take one 52 mm line from it (from the start for a primed run, whose start-up is the real
+            # line's; the last 52 mm with the run-out for a run from an empty tube) and put it on y -26..+26.
+            y0, y1 = float(z["y_start"]), float(z["y_stop"])
+            yl = LINE_HALF - (y0 - yl) if a.window == "start" else (yl - y1) - LINE_HALF
     elif a.line:
         yl, ml = load_line(a.line)
         # centre the plate on the line's middle, scale to the dose asked for
@@ -117,7 +125,8 @@ def main():
     res = dict(line=a.line or a.profile or "uniform", D=a.D, dose=a.dose, t_um=a.t, need_mg=float(need),
                fed_fraction=float(fed.mean()), fed_part_fraction=float(fed[part].mean()),
                short_area_mm2=float((~fed).sum() * (x[1] - x[0]) * (y[1] - y[0])), **st)
-    tag = a.tag or f"{(a.line or 'uniform')}_D{a.D:g}_dose{a.dose:g}_t{a.t:g}"
+    src = a.line or (os.path.basename(a.profile).replace("_profile.npz", "") if a.profile else "uniform")
+    tag = a.tag or f"{src}_D{a.D:g}_dose{a.dose:g}_t{a.t:g}"
     os.makedirs(OUT, exist_ok=True)
     json.dump(res, open(os.path.join(OUT, f"plate_map_{tag}.json"), "w"), indent=1)
     np.savez(os.path.join(OUT, f"plate_map_{tag}.npz"), x=x, y=y, fed=fed, part=part, yl=yl, ml=ml)

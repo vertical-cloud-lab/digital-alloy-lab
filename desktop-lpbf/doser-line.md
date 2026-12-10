@@ -248,16 +248,27 @@ the calibration matches, includes whatever cohesion the real powder has.
 
 Coarse-graining has one trap here, at the exit. The rig's exit is an annulus 1.07 mm wide between the Ø3 hole and
 the core's conical tip: ~30 real D50 across, but only 1.9–3.7 parcels, so parcels arch where the real powder doesn't.
-The twin as drawn (A1) gives 192 ± 42 mg/rev; with the tip cut 1 mm short (A2), which opens the annulus to ~6 parcels,
-it gives **236 ± 53 mg/rev against the 231 measured** at 22.5° and 60 rpm. So A2 is the coarse-grained equivalent
-of the rig, and the line tube's exit is drawn ≥ 6 parcels across (Ø2.5 = 6 D50-parcels, ~70 real D50).
+Over its first 1.25 turns the twin as drawn (A1) gives 192 ± 42 mg/rev; with the tip cut 1 mm short (A2), which
+opens the annulus to ~6 parcels, 236 ± 53. That first looked like a match for the 231 measured at 22.5° and 60 rpm,
+but both runs are mostly start-up. Run longer, laying a line (L1, 3.5 turns), the A2 tube gives 187 mg in its first
+turn and then **289 mg/rev** in turns 2 and 3: 25 % over the rig. So the twin, coarse-grained and dry, over-predicts
+a running tube's rate by about a quarter. That matters little here, because every tube is calibrated by weighing
+(§1.6), and what the line needs from the twin is the shape of the flow (the surges, the start-up, where the powder
+lands), not its absolute rate. The line tube's exit is drawn ≥ 6 parcels across (Ø2.5 = 6 D50-parcels, ~70 real
+D50), so it doesn't arch.
 
-| case | tube | rpm | mg/rev after the first quarter turn (± s.e.) | real powder across the exit | parcels across |
-|---|---|---|---|---|---|
-| A1 | rig, as drawn (Ø21, tip in the Ø3 exit) | 60 | 192 ± 42 | 30 D50 | 1.9–3.7 |
-| A2 | rig, tip 1 mm short | 60 | 236 ± 53 (measured: 231) | — | ~6 |
-| M1 | line tube (Ø10, 2 starts, Ø2.5 exit) | 120 | 50 ± 7 | 70 D50 | 6.2 |
-| M2 | line tube at CG 8 (refinement) | 120 | <!-- M2 --> | 70 D50 | 8.5 |
+The line tube takes about four turns from empty to fill its funnel; after that it runs at **131 mg/rev** at 120 rpm
+(L2; ~105 if the twin's quarter applies to it too), in two surges per turn.
+
+| case | tube | rpm | turns | first turn (mg) | running (mg/rev) | parcels across the exit |
+|---|---|---|---|---|---|---|
+| A1 | rig, as drawn (Ø21, tip in the Ø3 exit) | 60 | 1.25 | — | (192 ± 42 over the run) | 1.9–3.7 |
+| A2 | rig, tip 1 mm short | 60 | 1.25 | 187 | (236 ± 53 over the run) | ~6 |
+| L1 | A2, laying a line | 60 | 3.5 | 187 | **289** (rig: 231) | ~6 |
+| M1 | line tube (Ø10, 2 starts, Ø2.5 exit), from empty | 120 | 2 | 30 | (50 ± 7: start-up only) | 6.2 |
+| L2 | line tube, laying a line | 120 | 15.5 | 30 | **131** (turns 7–9) | 6.2 |
+| M3 | line tube, no deck | 120 | 8 | <!-- M3a --> | <!-- M3 --> | 6.2 |
+| M2 | line tube at CG 8 (refinement) | 120 | 6 | <!-- M2a --> | <!-- M2 --> | 8.5 |
 
 ![Calibration](analysis/doser-line/out/dem_calibration.png)
 
@@ -353,7 +364,55 @@ What it takes:
   the same gas and heat, and a graded blank gives a composition axis along a single hardness map. The atomizer's
   small batches suit it: a blank at 40 µm takes ~60 g of its own powder for an 11 mm build at D 1.3.
 
-<!-- VERDICT -->
+## 4. Against the hopper
+
+FT-1T3's recoater as designed is a moving hopper (MK-28: a 30 × 57 × 95 mm bent-304 V, ~125 cm³) on the X-LSM150B's
+carriage with the cord under it, fed by gravity through a slot and shaken by a small vibration motor, after
+Heriot-Watt's rig. It doses as it travels, and nothing weighs it. FT-1's own risk list has two hopper rows: fine Al
+may not feed from it (fallback: a supply piston on a second vertical stage), and its dose may be uneven (Edison round
+2's risk 4, passed at CV < 15 % over 20 weighed dose-and-spread cycles).
+
+### 4.1 Evenness
+
+<!-- V_EVEN -->
+
+### 4.2 Layer quality
+
+<!-- V_LAYER -->
+
+### 4.3 Cost
+
+| | doser line on a bridge | FT-1T3's hopper (MK-28) |
+|---|---|---|
+| what is bought or made | a printed stepped tube with a stainless liner, two bearings and its gear (~$100); a NEMA 11 and driver (~$60); a 150 mm lead-screw slide with its own NEMA 11 (~$200), or a second X-LSM150B ($3,004 list, `fast-track/README.md`); a 1 kg single-point cell and a NAU7802 (~$50); the post, cradle, hangers and the cord's own clamp bracket, milled (~$100 of stock); a spare tube per extra alloy (~$100) | two bent 304 walls (SendCutSend), three milled parts (clamp, arm, carriage bracket), a vibration motor and its relay |
+| **total, to the nearest $500** | **$1,000** with a hobby slide and three tubes; **$4,000** with a Zaber slide | **$500** or less, and already in the fab plan |
+| shop time | ~10–15 h: post, cradle, clamp bracket (the tube is printed) | 17.1 h expected (MK-28a–e, `fast-track/fab/README.md`); the doser line still needs MK-28c–e's clamp, arm and bracket for the cord |
+| per alloy change | swap the tube, filled and weighed outside the box | empty and clean the hopper |
+
+The doser line is also cheaper than the hopper's own fallback for a powder that won't feed, a supply piston on a
+second vertical stage (one more Zaber X-VSR20A).
+
+### 4.4 Complexity and risk
+
+| | doser line | hopper |
+|---|---|---|
+| parts that move | the bridge's slide and the tube, two NEMA 11s, plus a load cell on I²C | a vibration motor on a relay |
+| control | a per-layer sequence (weigh, lay, return, weigh, trim) in `ftctl`; ~2 s more a layer for the moves and 2 × 0.7 s of settling | one relay pulse with the stroke |
+| fine Al won't flow | the line tube's Ø2.5 exit is ~70 D50 across; the rig's 1.07 mm annulus (~30 D50) already runs AlSi10Mg. A bench day settles it | FT-1's open risk |
+| uneven along the plate | measured here (§2) and set by the dose factor (§1.4) | Edison's risk 4 (CV < 15 % to pass) |
+| uneven layer to layer | weighed to ~1 % and trimmed: 4.7 % RMS, never under 1.03× the need (§1.6) | not weighed: drifts with fill, vibration and humidity |
+| shakes the cord | nothing on the carriage but the cord | the vibrator rides the arm with the cord (§5) |
+| fit | 1 mm from MK-27's nozzle and collector faces at the line's ends; blocks part of MON3's raking light and MON1's view (§1.2) | drawn and checked in FT-1T3's CAD |
+| changing alloy | swap the tube | empty and clean |
+| several alloys per build | yes, a tube per blank (§3) | no |
+
+### 4.5 Recommendation
+
+<!-- V_REC -->
+
+## 5. Against the hopper's own DEM (#346)
+
+<!-- V_346 -->
 
 ## 6. Reproducing it
 

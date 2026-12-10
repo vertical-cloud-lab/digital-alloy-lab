@@ -220,6 +220,24 @@ def deck_triangles(a, h, xw, yt_range, n=24):
     return np.array(tris)
 
 
+def deck_rect(a, h, X_rng, Y_rng, nx, ny):
+    """Horizontal deck Z_w = -h (mm) over world X_rng x Y_rng as triangles, returned in twin coordinates."""
+    X = np.linspace(X_rng[0], X_rng[1], nx + 1)
+    Y = np.linspace(Y_rng[0], Y_rng[1], ny + 1)
+    tris = []
+    for i in range(nx):
+        for j in range(ny):
+            p = [np.array([X[i], Y[j], -h]), np.array([X[i + 1], Y[j], -h]),
+                 np.array([X[i + 1], Y[j + 1], -h]), np.array([X[i], Y[j + 1], -h])]
+            q = [to_twin(v[None], a)[0] for v in p]
+            n1 = np.cross(q[1] - q[0], q[2] - q[0])
+            if to_world(n1[None], a)[0][2] < 0:
+                q = q[::-1]
+            tris.append([q[0], q[1], q[2]])
+            tris.append([q[0], q[2], q[3]])
+    return np.array(tris)
+
+
 def write_data(path, pts_mm, types, radii_m, box):
     with open(path, "w") as f:
         f.write("LIGGGHTS data file: initial auger packing (AlSi10Mg CG parcels)\n\n")
@@ -268,15 +286,25 @@ def build(cfg):
     run_s = cfg["revs"] * 60.0 / cfg["rpm"]
     prime_s = cfg.get("prime_revs", 0.0) * 60.0 / cfg["rpm"]
     pre_s = prime_s + (cfg.get("pause_s", 0.0) if prime_s > 0 else 0.0)     # before the measured spin
+    deck_x = cfg.get("deck_dir", "y") == "x"
     if line:
         h = cfg["deck_h_mm"]
         L = cfg["v_mm_s"] * (pre_s + run_s + cfg["after_s"]) + 12.0
-        yt_rng = (-R - 2.0, L)
-        dtri = deck_triangles(a, h, cfg["deck_x_mm"], yt_rng)
+        if deck_x:
+            # the deck runs down the tube's tilt (world -X): the bridge carries the tube toward its raised end, as in
+            # the concept CAD, so the line lies in the tube's tilt plane and the laid ridge trails behind the exit
+            dtri = deck_rect(a, h, (-L, cfg.get("deck_up_mm", 8.0)), tuple(cfg.get("deck_y_mm", (-10.0, 10.0))),
+                             nx=int(math.ceil(L / 4.0)), ny=2)
+        else:
+            yt_rng = (-R - 2.0, L)
+            dtri = deck_triangles(a, h, cfg["deck_x_mm"], yt_rng)
         write_mesh(os.path.join(wd, "deck.vtk"), dtri, "deck")
         lo = np.minimum(dtri.reshape(-1, 3).min(0), [-R, -R, -2.0])
         hi = np.maximum(dtri.reshape(-1, 3).max(0), [R, R, P.z_top + 2.0])
-        box = (lo[0] - 3, hi[0] + 3, yt_rng[0] - 3, yt_rng[1] + 3, lo[2] - 3, hi[2])
+        if deck_x:
+            box = (lo[0] - 3, hi[0] + 3, lo[1] - 3, hi[1] + 3, lo[2] - 3, hi[2])
+        else:
+            box = (lo[0] - 3, hi[0] + 3, yt_rng[0] - 3, yt_rng[1] + 3, lo[2] - 3, hi[2])
     else:
         box = (-(R + 40.0), R, -R, R, -6.0, P.z_top + 2.0)
     write_data(os.path.join(wd, "data.init"), pts, types, radii, tuple(b * 1e-3 for b in box))
@@ -358,7 +386,9 @@ def build(cfg):
     A(f"run {steps(cfg['settle_s'])}")
     A("unfix walls")
     if line:
-        A(f"fix deck all mesh/surface file deck.vtk type 5 scale 0.001 surface_vel 0. {cfg['v_mm_s'] * 1e-3:.6e} 0.")
+        vd = cfg["v_mm_s"] * 1e-3
+        vel = (vd * math.sin(a), 0.0, -vd * math.cos(a)) if deck_x else (0.0, vd, 0.0)     # twin frame
+        A(f"fix deck all mesh/surface file deck.vtk type 5 scale 0.001 surface_vel {vel[0]:.6e} {vel[1]:.6e} {vel[2]:.6e}")
         A(f"fix walls2 all wall/gran model hertz tangential history {coh} rolling_friction epsd2 mesh n_meshes 2 meshes auger deck")
     else:
         A(f"fix walls2 all wall/gran model hertz tangential history {coh} rolling_friction epsd2 mesh n_meshes 1 meshes auger")
@@ -372,7 +402,11 @@ def build(cfg):
         A("unfix spin0")
         A(f"run {steps(cfg['pause_s'])}")
         # the priming line, carried > 25 mm down the deck, is thrown away (the tube's parcels are within |y_t| < R)
-        A(f"region far block INF INF {25e-3:.4e} INF INF INF units box")
+        if deck_x:
+            p0 = to_twin(np.array([[-25.0, 0.0, 0.0]]), a)[0] * 1e-3     # world X < -25 mm, as a half-space
+            A(f"region far plane {p0[0]:.5e} {p0[1]:.5e} {p0[2]:.5e} {math.sin(a):.6f} 0. {-math.cos(a):.6f} units box")
+        else:
+            A(f"region far block INF INF {25e-3:.4e} INF INF INF units box")
         A("delete_atoms region far")
     A(f"fix spin all move/mesh mesh auger rotate origin 0. 0. 0. axis 0. 0. 1. period {period:.6f}")
     A("print \"PHASE rotate start t=${t}\"")
@@ -489,14 +523,17 @@ def post(name):
                       G["bore_r"])
         in_tube = (zt > -0.3) & (rt < rf + 0.3)
         on = (Pw[:, 2] < -h + 8.0) & (Pw[:, 2] > -h - 1.0) & ~in_tube   # landed on the deck
-        yl = D["y"][on] * 1e3                             # along the line (twin y = position on the moving deck)
+        if cfg.get("deck_dir", "y") == "x":
+            yl, xl = -Pw[on, 0], Pw[on, 1]                # along the line: down the tilt (world -X); across: world Y
+        else:
+            yl, xl = D["y"][on] * 1e3, Pw[on, 0]          # along the line (twin y = position on the moving deck)
         v = cfg["v_mm_s"]
         # a parcel at deck position y left the exit about (y / v) after the deck started: line coordinate s = y
         edges = np.arange(np.floor(yl.min()), np.ceil(yl.max()) + 1.0, 1.0)
         hist, _ = np.histogram(yl, bins=edges, weights=mass[on])
         cnt, _ = np.histogram(yl, bins=edges)
         np.savez(os.path.join(wd, "line_profile.npz"), edges=edges, mg=hist, n=cnt,
-                 xw=Pw[on, 0], yw=yl, zw=Pw[on, 2], r=r[on], t=np.array([t0, run_s, v]))
+                 xw=xl, yw=yl, zw=Pw[on, 2], r=r[on], t=np.array([t0, run_s, v]))
         res["line_total_mg"] = float(mass[on].sum())
         res["line_n"] = int(on.sum())
         res["v_mm_s"] = v
