@@ -2,7 +2,7 @@
 
 Every part of the monitoring subsystem in the FT-1 model, with the source it was drawn from. `mon_parts.py` holds the
 builders (our own code, from the makers' numbers) and its `SOURCES` table; `fetch.py` and `sources.csv` fetch the makers'
-files (82, with sha256) into `/tmp/ft-vcad/monitoring/`; `verify.py` compares the builders with the makers' STEP files
+files (89, with sha256) into `/tmp/ft-vcad/monitoring/`; `verify.py` compares the builders with the makers' STEP files
 (`out/verify.json`). No maker grants redistribution of its CAD, so none of those files is in the repo.
 
 **Grades:**
@@ -21,8 +21,8 @@ Thorlabs' pages are `https://www.thorlabs.com/item/<part>`, with "/" written as 
 |---|---|---|---|---|
 | Raspberry Pi HQ Camera, CS mount (SC1220) | B | [RP-008200 mechanical drawing](https://pip-assets.raspberrypi.com/categories/659-raspberry-pi-high-quality-camera/documents/RP-008200-DS-1-hq-camera-cs-mechanical-drawing.pdf) | GBR | 38 × 38 × 1.4 board, 4 × Ø2.5 holes on 30, back-focus ring Ø36 with the CS thread, Ø30.75 mount, connector, lock-screw block, tripod mount. The tripod hole's depth is estimated from RP-008199's photo. |
 | Computar M0814-MP2, 8 mm f/1.4 (FT-1T3) | B | [M0814-MP2 spec.pdf](https://computarganz.s3.amazonaws.com/Computar+Active+Resources/M0814-MP2+spec.pdf), its dimension drawing | not stated | Ø33.5 × 28.2 to the flange (five segments), the C thread with its 0.6 lip, the M30.5 × 0.5 filter thread, the Ø21.5 front aperture, two lock screws |
-| Raspberry Pi 16 mm lens (SC0123; FT-0, the Ø40 and Ø25 beds) | C | sellers' figures (Ø39 × 50, 37 mm filter thread); the rings are placed from Raspberry Pi's product photo on [its product page](https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/), scaled from the Ø39 body | not stated | four segments, the filter thread, two lock screws. **Resume:** draw it from a maker's drawing if one is published. |
-| Computar M2514-MP2, 25 mm (FT-1V) | C | [Computar's catalogue figures](https://www.computar.com/products/m2514-mp2) (Ø34, M27 × 0.5 filter); the rings are split as on the M0814-MP2's drawing (same MP2 family) | not stated | five segments. **Resume:** its spec PDF on Computar's S3, as for the M0814-MP2. |
+| Raspberry Pi 16 mm lens (SC0123; FT-0, the Ø40 and Ø25 beds) | C | sellers' figures (Ø39 × 50, 37 mm filter thread). The rings are placed from Raspberry Pi's product photo and its lens guide [RP-008197](https://pip-assets.raspberrypi.com/categories/659-raspberry-pi-high-quality-camera/documents/RP-008197-DS-1-c-mount-lens-guide.pdf), scaled from the Ø39 body. The guide gives the order: front barrel, then the focus ring with its lock screw, then the aperture ring next to the camera with its own; it has no dimensions. raspberrypi.com's product pages now return 403 to the runner. | not stated | four segments, the filter thread, two lock screws. **Resume:** draw it from a maker's drawing if one is published. |
+| Computar M2514-MP2, 25 mm (FT-1V) | B | [M2514-MP2 spec.pdf](https://computarganz.s3.amazonaws.com/Computar+Active+Resources/M2514-MP2+spec.pdf) (2008.05), its dimension drawing | not stated | Ø33.5 × 36 to the flange in five segments: 4 front barrel Ø32, 7.4 focus ring Ø33.5, 12, 9.3 iris ring Ø33.5, 3.3 Ø32. Also the C thread 4 long, a Ø18 rear lip 1.1, the M30.5 × 0.5 filter thread, the Ø17.8 effective front aperture, and two lock screws (z 18.5 and 27.1, scaled from the drawing). Replaces this branch's first estimate (Ø34, M27 × 0.5). |
 | Thorlabs FESH1000, in the camera port | A | STEP 23334-e0w | USA | Ø25.0 × 3.5 ring, Ø21.1 clear aperture (verify.py) |
 | Thorlabs SM1RR, holding it | A | STEP 0082-e0w | USA | Ø26.29 × 2.03, Ø22.9 bore |
 | **MK-19b** camera port block (new; replaces MK-19's flat ring at the camera port) | ours | `mk19b_port_block` | made | Ø50 × 6 flange, a Ø30.5 boss (an SM1 lens tube's wall) bored Ø23 along the port's axis, a Ø25.6 × 4.1 seat for the window and cover slide, an SM1 thread 5.6 long for the FESH1000 and SM1RR, an AS568-028 face groove, 4 × M3 at r 21.5 on MK-13's taps. Two pieces: 36.6° for the box door (bored for the FT-1T3 view; the Ø40 views look 2.5° off its axis), 24.1° for the cube. The boss is kept that slim and short for the beam tube's −x half-shell (`out/tube_path.json`). |
@@ -63,16 +63,20 @@ Thorlabs' pages are `https://www.thorlabs.com/item/<part>`, with "/" written as 
 |---|---|---|---|---|
 | MISTRAS R15I-AST AE sensor | B | [product sheet](https://pdf.directindustry.com/pdf/physical-acoustics/r15i-ast/27111-396911.html): 1.13 in. × 1.23 in., side BNC | USA (the PXR15 low option ships from China) | Ø28.7 × 31.2, the BNC to −y |
 | AE hold-down (MK-15d), 0.080 in. 5052 bridge with a nylon M4 | ours | `ae_hold_down`, fab `mk15_ae_hold_down` | made | a tab on MK-15's AE face above the sensor (one M3 into a new tap), a leg out 0.5 under the block's top face, a leg down over the sensor's back. The first L lay on the block's top face, which comes within 3 mm of the rod gland plate at the top of the stroke, and left 1.0. |
-| AE cable | D | – | – | a Ø4 polyline to the decoupler. Cables are routed by hand, so it stays an envelope. |
+| AE cable, drawn as a Pomona BNC-C-36 (RG58C/U, BNC plugs; any RG-58 BNC cable will do, and none is in `parts.csv`) | B | Pomona's [BNC-C data sheet](https://www.pomonaelectronics.com/files/datasheets/bnc-m-on-50-ohm-rg58c-u-cable.pdf) (D1094963 rev 101): plug Ø0.57 × 1.10 in. max, cable OD 0.195 in., 80 °C max | USA | the plug Ø14.4 × 27.9 on the sensor's jack (its sleeve 8 over the jack: ours), the cable Ø4.95. The route is ours: cables are routed by hand. |
 | PicoScope 4824A | C | Pico's [specifications page](https://www.picotech.com/oscilloscope/4000/picoscope-4000-specifications) (190 × 170 × 40) and Pico's photo `4000-series-stack.jpg`, scaled from the 190 mm width | GBR | bumpers, recessed front panel, eight BNCs on 18.5 mm pitch. **Resume:** a dimensioned drawing, if Pico publishes one. |
 
-## MON6, the thermocouples (not redrawn)
+## MON6, the thermocouples
 
-| Part | Grade | Why | Resume |
-|---|---|---|---|
-| 1/16 in. sheathed type K probes (plate, block, box air) | B | the sheath is Ø1.59 by its size; its length is ours | – |
-| Self-adhesive surface patches (beam tube, window ring) | D | omega.com and McMaster block the runner (2026-11-28 and again for this issue), and no other maker of these patches was chosen | a local session: Omega's SA1-K drawing, then replace the 12 × 2 × 10 boxes in `ft_model` (shared file, MON6) |
-| Box-air probe's compression fitting | D | as above | the chosen fitting's drawing (a 1/16 in. tube to 1/8 NPT bored-through male connector, e.g. Swagelok's) |
+omega.com and McMaster still block the runner (2026-11-28, and again on 2026-12-10), so these are from makers whose
+pages it can read. The patches and the fitting were never chosen (`parts.csv` MON6 said "not chosen"), so this
+picks them.
+
+| Part | Grade | Source | Origin | Drawn as |
+|---|---|---|---|---|
+| 1/16 in. sheathed type K probes (plate, block, box air) | B | the sheath is Ø1.59 by its size; its length is ours | – | the box-air probe 60 into the box, through the union, 20 past it |
+| Labfacility XE-3450-001 silicone patch thermocouples (2: the beam tube's centre section, the window ring) | C | Labfacility's [product page](https://www.labfacility.com/silicone-patch-thermocouple-with-miniature-plug-type-k-iec-1m) and data sheet: a moulded silicone patch 30 × 15, self-adhesive with an aluminum foil backing, type K, a PFA twin-twist lead to a miniature plug, −50 to 150 °C. The data sheet is generated on each request, so `sources.csv` lists the product photo instead. | GBR | wrapped round the surface, 30 round and 15 along: a 1 mm pad, the moulding stepped to 24 × 8 at 5 mm (ours, from the photo), the lead's sleeve Ø2.8 at one end. The beam tube's centre section on FT-1V is 23.7 long, too short for the patch lengthwise. On T3 the window ring and the flange on it are 13.5 tall together, so the patch's top 2 mm stands free. These replace the 12 × 2 × 10 boxes in `ft_model` (shared file, MON6). |
+| Box-air probe's fitting: Swagelok SS-100-61BT, 1/16 in. bulkhead union, bored through | B | [Swagelok MS-01-140](https://www.swagelok.com/downloads/webcatalogs/en/MS-01-140.pdf) rev AJ, p. 16: A 1.24 in. over the nuts, both hexes 5/16 in., panel hole 13/64 in., panel 0.06–0.12 in.; BT from its ordering table, p. 70 | not stated | the union through the box's 0.075 in. back wall: the body hex inside, 13 in from the wall, and the locknut outside. The nut, hex and shank lengths along A are scaled from the catalog's figure. The wall's hole is now 13/64 in. (it was Ø6.4). A male connector would need a 1/8 NPT tapped hole, which the 1.9 mm wall can't carry. |
 
 ## MON10, the closed-loop box (option, new)
 
@@ -82,7 +86,9 @@ Thorlabs' pages are `https://www.thorlabs.com/item/<part>`, with "/" written as 
 | Hammond 1590E | B | [1590E.pdf](https://www.hammfg.com/files/parts/pdf/1590E.pdf) | not stated | 188 × 120 at the lid, the draft to 183.4 × 115.4, 82 high with the 4 mm lid, inside 177.7 × 109.7 × 77 |
 | Finder 40.52 relay, 24 V DC coil | B | [S40EN.pdf](https://cdn.findernet.com/app/uploads/S40EN.pdf) p. 3 | ITA | 29 × 12.4 × 15.7 on our board (a DIN socket plus relay stands 79, over the box's 77) |
 | Front-end board | ours | `front_end_board` | made | 58 × 100: output stage, buffers, clamp trimmer, watchdog, the relay, an 8-way pluggable terminal block |
-| Key switch (22 mm), 3 BNC bulkheads, 2 DA-15 | D | not chosen yet; typical sizes (22.3 mm hole, Ø30 bezel; 3/8-32 BNC; DA-15 flange 39 × 12.6) | – | **Resume:** choose the parts with the board's design, then draw them from their drawings |
+| NorComp 172-015-102 (DA-15 male, "from the RTC4") and 172-015-202 (female, "to the laser"), solder cup | A | NorComp's STEP files (in [172-015-102.step.zip and 172-015-202.step.zip](https://www.norcomp.net/series/172-series-solder-cup)), measured | not stated | flange 39.2 × 12.5 × 0.72 with Ø3.1 holes 33.32 apart; the D out 6.5 (male: a 0.55 shell round the pins) or 6.2 (female); the rear shell 27.7 × 10.7 to 3.73 behind the flange and the solder cups to 6.88. Each sits flange-out on the 5.2 mm front wall, one of each gender so the two cables can't be swapped. |
+| Pomona 3846 isolated BNC jack-to-jack bulkhead (3: PD in, PD to the PicoScope, recipe power in) | B | Pomona's [3846 data sheet](https://www.pomonaelectronics.com/files/datasheets/d3846_100.pdf) (D1094119 rev 100) | not stated | 32.5 long; the flange Ø15.5 × 1.15 with its jack 11.3 out, the 1/2-28 body and the inside jack 20 behind; nut hex 16 × 2.5, lock washer Ø15.8. Its BNC shell is isolated from the flange, so the photodiode's ground isn't the box. It takes panels up to 4.45 mm, so each hole in the 5.2 mm wall is spot-faced Ø20 from inside to leave 4.0. The thread's length (12.8) is scaled from the drawing. |
+| Key switch (22 mm) | D | not chosen; typical sizes (22.3 mm hole, Ø30 bezel, a 30 × 40 × 46 contact block). IDEC's and EAO's pages render only in a browser; Schneider's and Eaton's return 403. | – | **Resume:** pick one with a published drawing (IDEC YW1K-2AE20 or an EAO 61 series, from a browser session) and replace `key_switch_22` |
 
 ## What `verify.py` found
 

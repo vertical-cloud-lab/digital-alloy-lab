@@ -5,6 +5,7 @@ camera. Nearby parts are drawn faint on both sides for context.
     git worktree add /tmp/base 99c41ed5
     (cd /tmp/base/desktop-lpbf/fast-track/cad && python3 <this dir>/before_dump.py /tmp/mon/before)
     xvfb-run -a python3 render_parts.py /tmp/mon/before        # writes img/*.png
+    xvfb-run -a python3 render_parts.py /tmp/mon/before mon6-patches-ft-1,mon10-closed-loop-box   # only these
 """
 from __future__ import annotations
 
@@ -23,6 +24,7 @@ import ft_model as M  # noqa: E402
 import ft_render as R  # noqa: E402
 
 BEFORE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/mon/before")
+ONLY = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else None
 OUT = HERE / "img"
 CTX_SKIP = ("Bench top", "T-slot base", "Gantry", "IPG YLR", "Process fibre")
 
@@ -43,6 +45,12 @@ GROUPS = [
      ("Photodiode branch",), (-0.8, -1.2, 0.7)),
     ("mon5-ae-ft-1", "MON5 acoustic-emission sensor on the rod-end block (FT-1)", "FT-1", ("AE sensor", "AE cable"),
      (1.0, -1.2, 0.5)),
+    ("mon6-patches-ft-1", "MON6 patch thermocouples on the beam tube and the window ring (FT-1)", "FT-1",
+     ("Surface thermocouples",), (1.0, -1.1, 0.45)),
+    ("mon6-patches-ft-1v", "MON6 patch thermocouples on FT-1V's short beam tube and window ring", "FT-1V",
+     ("Surface thermocouples",), (1.0, -1.1, 0.45)),
+    ("mon6-box-air-ft-1", "MON6 box-air probe through its bulkhead union in the box's back wall (FT-1)", "FT-1",
+     ("Box-air",), (0.9, 1.2, 0.5)),
     ("mon8-picoscope", "MON8 PicoScope 4824A on the bench", "FT-1", ("Digitizer",), (-0.5, -1.3, 0.8)),
     ("mon10-closed-loop-box", "MON10 closed-loop box (new; lid lifted): Red Pitaya, front-end board, enable relay",
      "FT-1", ("Closed-loop box", "Red Pitaya", "Front-end board", "Standoffs"), (-0.6, -1.3, 1.1)),
@@ -73,6 +81,8 @@ def main():
     idx = json.load(open(BEFORE / "index.json")) if (BEFORE / "index.json").exists() else {}
     built = {}
     for slug, title, state, prefixes, view in GROUPS:
+        if ONLY and slug not in ONLY:
+            continue
         if state not in built:
             built[state] = M.build(state)
         parts = built[state]

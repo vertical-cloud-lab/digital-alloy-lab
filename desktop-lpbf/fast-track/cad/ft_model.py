@@ -1087,7 +1087,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         body = body.cut(cyl(er, (x1 - 1, ey, ez), "x", t + 2))                          # exhaust bulkhead, 3/4 in.
         for gx, gz in ((-120.0, L["deck_top"] + 20.0), (P["lead_x"], -10.0)):
             body = body.cut(cyl(8.0, (gx, y1 - 1, gz), "y", t + 2))                      # M16 cable glands
-        body = body.cut(cyl(3.2, (40.0, y1 - 1, 30.0), "y", t + 2))                      # air TC fitting
+        body = body.cut(cyl(MP.SWG["hole"] / 2, (40.0, y1 - 1, 30.0), "y", t + 2))       # air TC's union, 13/64 in.
         for k, lg in lights.items():                                                     # light ports
             body = body.cut(cyl(14.0, lg["port_in"], lg["n"], t + 2))
         add("Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)", body, C["ss"], "E1", "enclosure", opacity=0.35)
@@ -1254,10 +1254,10 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             ctr, C["alu_dark"], "MK-10", "enclosure", opacity=0.7)
         add("Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
             box(lax + 68, lax + 92, lay - 10, lay + 10, lb - 2, lb + 16), C["yellow"], "S5", "safety")
-        if monitoring and mon("MON6"):
-            tcs = [box(tx + tube_ro, tx + tube_ro + 2.0, ty - 6, ty + 6, t0 + 5, t0 + 15),
-                   box(wx - 6, wx + 6, wy - ro - 2.0, wy - ro, z + 2, z + 8)]
-            add("Surface thermocouples: beam tube, window ring (MON6)", comp(tcs), C["mon"], "MON6", "monitoring")
+        if monitoring and mon("MON6"):                  # Labfacility XE-3450-001 patches (mon_parts.py, issue 353)
+            tcs = [MP.patch_on((tx, ty, t0 + cs_len / 2), (0, 0, 1), (1, 0, 0), tube_ro),    # wrapped: 30 round, 15 along
+                   MP.patch_on((wx, wy, z + 0.5 + MP.PATCH["W"] / 2), (0, 0, 1), (0, -1, 0), ro)]
+            add("Surface thermocouples: beam tube, window ring (MON6)", comp(tcs), C["silicone"], "MON6", "monitoring")
 
     # ---------------- cassette (FT-0 on) ----------------
     if has_cassette:
@@ -1400,9 +1400,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             gland = [cyl(11.0, (gx, y1 + t, gz), "y", 10)
                      for gx, gz in ((-120.0, L["deck_top"] + 20.0), (P["lead_x"], -10.0))]
             add("IP68 cable glands M16 (2, back wall)", comp(gland), C["black"], "H3", "enclosure")
-        if monitoring and mon("MON6") and has_box:
-            add("Box-air thermocouple and fitting (MON6)", cyl(0.79, (40.0, y1 - 60, 30.0), "y", 60).fuse(
-                cyl(7.0, (40.0, y1 + t, 30.0), "y", 10)), C["mon"], "MON6", "monitoring")
+        if monitoring and mon("MON6") and has_box:      # Swagelok SS-100-61BT through the wall (mon_parts.py, issue 353)
+            for nm, sh, ck, pid, op in MP.box_air_parts((40.0, y1, 30.0), (0.0, -1.0, 0.0), t):
+                add(nm, sh, C[ck], pid, "monitoring", opacity=op)
 
     # ---------------- recoater (FT-1: Zaber X-LSM150B; FT-1V: X-LSM100B) ----------------
     if has_stages:
@@ -1498,8 +1498,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             for nm, sh, ck, pid, op in rows:
                 add(nm, sh, C[ck], pid, "monitoring", "piston", opacity=op)
             aec = polyline_pipe([(pe[0], pe[1] + 2.0, pe[2]), (pe[0], pe[1] - 12.0, pe[2] - 4.0),
-                                 (80, -70, plat_top - 20), (95, -70, plat_top - 50)], 2.0)
-            add("AE cable to the decoupler (MON5)", aec, C["cable"], "MON5", "monitoring")
+                                 (80, -70, plat_top - 20), (95, -70, plat_top - 50)], MP.RG58["od"] / 2)
+            add("AE cable to the decoupler, RG58C/U (MON5)", aec, C["cable"], "MON5", "monitoring")
         hcab = polyline_pipe([(20, -36, plat_top + 14), (20, -60, plat_top + 6), (40, -85, plat_top - 30),
                               (60, -85, plat_top - 70)], 3.0)
         add("Heater and TC cable to the controller (H2)", hcab, C["cable"], "H2", "drive")

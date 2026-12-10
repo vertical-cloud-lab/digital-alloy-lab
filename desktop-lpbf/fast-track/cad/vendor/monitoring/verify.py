@@ -50,6 +50,11 @@ CASES = [
     ("Red Pitaya STEMlab 125-14 Gen 2", "redpitaya/x/3D_STEM_125-14-Gen2.step", MP.red_pitaya_board,
      "components as boxes, drawn solid; the STEP's own 5 mm standoffs not drawn (ours are 8 mm, part of the box), so "
      "1.70 shorter by design"),
+    ("NorComp 172-015-102 (DA-15 male)", "norcomp/x/172-015-103R001.STEP", lambda: MP.dsub15_shell("male")[0],
+     "the D (a 0.55 shell round the pins) and the rear shell as square-cornered trapezoids; the pins not "
+     "drawn"),
+    ("NorComp 172-015-202 (DA-15 female)", "norcomp/x/172-015-203R001.STEP", lambda: MP.dsub15_shell("female")[0],
+     "the D and the rear shell as square-cornered trapezoids, the D solid (its insulator); the sockets not drawn"),
 ]
 
 

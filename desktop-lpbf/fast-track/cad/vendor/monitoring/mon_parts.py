@@ -153,14 +153,20 @@ SOURCES = {
                             "screws"),
     "lens_16mm": dict(mon="MON1", vendor="Raspberry Pi", pn="SC0123 (16 mm telephoto, C-mount)", grade="C",
                       src="sellers' figures for the Raspberry Pi 16 mm lens (Ø39 x 50, 37 mm filter thread); the rings "
-                          "placed from the maker's product photo, scaled from the Ø39",
-                      url="https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/",
+                          "placed from the maker's product photo and its lens guide RP-008197 (front barrel, focus "
+                          "ring with its lock screw, aperture ring next to the camera with its lock screw; no "
+                          "dimensions), scaled from the Ø39",
+                      url="https://pip-assets.raspberrypi.com/categories/659-raspberry-pi-high-quality-camera/"
+                          "documents/RP-008197-DS-1-c-mount-lens-guide.pdf",
                       read=READ, origin="not stated", dims="Ø39 x 50 overall with the C thread, two lock screws"),
-    "lens_25mm": dict(mon="MON1", vendor="Computar (CBC)", pn="M2514-MP2 (25 mm f/1.4, C-mount), FT-1V", grade="C",
-                      src="Computar's catalogue figures for the M2514-MP2 (Ø34, M27 x 0.5 filter); the rings placed as "
-                          "on the M0814-MP2's drawing (the same MP2 family)",
-                      url="https://www.computar.com/products/m2514-mp2", read=READ, origin="not stated",
-                      dims="Ø34 x 36 front to flange (est. split), M27 x 0.5 filter thread"),
+    "lens_25mm": dict(mon="MON1", vendor="Computar (CBC)", pn="M2514-MP2 (25 mm f/1.4, C-mount), FT-1V", grade="B",
+                      src="M2514-MP2 spec.pdf (Computar, 2008.05), its dimension drawing",
+                      url="https://computarganz.s3.amazonaws.com/Computar+Active+Resources/M2514-MP2+spec.pdf",
+                      read=READ, origin="not stated",
+                      dims="Ø33.5 x 36 front to flange (4 front barrel Ø32 + 7.4 focus ring Ø33.5 + 12 + 9.3 iris "
+                           "ring Ø33.5 + 3.3 Ø32), C-mount 1-32 UN x 4, a Ø18 rear lip 1.1, M30.5 x 0.5 filter "
+                           "thread, effective front aperture Ø17.8, two lock screws (z 18.5 and 27.1, scaled from "
+                           "the drawing's 36); replaces this branch's first estimate (Ø34, M27 x 0.5)"),
     "fesh1000": _tl("FESH1000", "23334-E0W.step", "Ø25.0 x 3.5 mounted, clear aperture Ø21.1", "MON1, MON4"),
     # ---- MON1 mount (MK-20) ----
     "tr_post": _tl("TR40/M", "0343-e0w.step (TR20/30/50/75/M the same family)", "Ø12.68, M6 tap 10.5 deep, M4 setscrew "
@@ -203,6 +209,13 @@ SOURCES = {
                     url="https://pdf.directindustry.com/pdf/physical-acoustics/r15i-ast/27111-396911.html",
                     read=READ, origin="USA (MISTRAS, Princeton Junction NJ); the PXR15 low option ships from China",
                     dims="Ø28.7 x 31.2, side BNC"),
+    "ae_cable": dict(mon="MON5", vendor="Pomona", pn="BNC-C-36 (RG58C/U, BNC male both ends, 36 in.; any RG-58 BNC "
+                                                 "cable)", grade="B",
+                     src="Pomona data sheet D1094963 rev 101 (Model BNC-C): plug Ø0.57 x 1.10 in. max, cable OD "
+                         "0.195 in., 80 C max",
+                     url="https://www.pomonaelectronics.com/files/datasheets/bnc-m-on-50-ohm-rg58c-u-cable.pdf",
+                     read=READ, origin="USA (made in USA, per the data sheet)",
+                     dims="plug Ø14.4 x 27.9 mated 8 over the sensor's jack; cable Ø4.95 along a route of ours"),
     "picoscope_4824a": dict(mon="MON8", vendor="Pico Technology", pn="PicoScope 4824A", grade="C",
                             src="Pico's specifications page (190 x 170 x 40 mm including connectors, M4 ground terminal "
                                 "on the rear) and Pico's photo 4000-series-stack.jpg for the bumpers and the eight front "
@@ -210,7 +223,41 @@ SOURCES = {
                             url="https://www.picotech.com/oscilloscope/4000/picoscope-4000-specifications",
                             read=READ, origin="GBR (Pico Technology, St Neots)",
                             dims="190 x 170 x 40; eight BNCs on 18.5 mm pitch in the recessed front panel"),
+    # ---- MON6 ----
+    "swagelok_100_61bt": dict(mon="MON6", vendor="Swagelok", pn="SS-100-61BT (1/16 in. bulkhead union, bored through)",
+                              grade="B", src="Swagelok catalog MS-01-140 rev AJ (Gaugeable Tube Fittings and Adapter "
+                                             "Fittings), p. 16, Bulkhead Union, and its figure; BT from p. 70",
+                              url="https://www.swagelok.com/downloads/webcatalogs/en/MS-01-140.pdf", read=READ,
+                              origin="not stated (Swagelok, Solon OH)",
+                              dims="A 1.24 in. (31.5) over the nuts finger-tight, D 0.34 in., hexes 5/16 in. across "
+                                   "flats, panel hole 13/64 in. (5.2), panel 0.06-0.12 in. (the box wall's 0.075 "
+                                   "fits); the split along A scaled from the figure"),
+    "patch_tc": dict(mon="MON6", vendor="Labfacility", pn="XE-3450-001 (silicone patch thermocouple, type K, IEC, 1 m, "
+                                                          "miniature plug)", grade="C",
+                     src="Labfacility's product page and data sheet (30 x 15 patch, self-adhesive, aluminum foil "
+                         "backing, PFA twin-twist lead, 150 C max) and its product photo, scaled from the 30",
+                     url="https://www.labfacility.com/silicone-patch-thermocouple-with-miniature-plug-type-k-iec-1m",
+                     read=READ, origin="GBR (Labfacility, Bognor Regis)",
+                     dims="30 x 15 x 1 pad wrapped round the beam tube or the window ring (30 round, 15 along), "
+                          "a moulding stepped to 24 x 8 at 5 (ours, from the photo), the lead's sleeve Ø2.8 at one "
+                          "short end"),
     # ---- MON10 closed-loop box (new) ----
+    "pomona_3846": dict(mon="MON10", vendor="Pomona", pn="3846 (isolated BNC jack-to-jack bulkhead adapter)", grade="B",
+                        src="Pomona data sheet D1094119 rev 100 (Model 3846)",
+                        url="https://www.pomonaelectronics.com/files/datasheets/d3846_100.pdf", read=READ,
+                        origin="not stated",
+                        dims="32.5 long; flange Ø15.5 x 1.15, the outside jack 11.3, the 1/2-28 UNEF body and inside "
+                             "jack 20 behind; nut hex 16 x 2.5, lock washer Ø15.8; panels to 4.45 (MON10's wall "
+                             "spot-faced to 4.0); the thread's 12.8 scaled from the drawing"),
+    "norcomp_172_015": dict(mon="MON10", vendor="NorComp", pn="172-015-102 (DA-15 male) and 172-015-202 (female), "
+                                                              "solder cup", grade="A",
+                            src="NorComp STEP files 172-015-103R001 and 172-015-203R001 (in 172-015-102.step.zip "
+                                "and 172-015-202.step.zip), measured",
+                            url="https://www.norcomp.net/series/172-series-solder-cup", read=READ,
+                            origin="not stated",
+                            dims="flange 39.2 x 12.5 x 0.72, Ø3.1 holes 33.32 apart; D out 6.5 (male, 26.65 x 9.3) "
+                                 "or 6.2 (female, 24.75 x 7.95); rear shell 27.7 x 10.7 to 3.73 behind the flange, "
+                                 "solder cups 20.9 x 4.2 to 6.88"),
     "red_pitaya": dict(mon="MON10", vendor="Red Pitaya", pn="STEMlab 125-14 Gen 2 (board)", grade="A",
                        src="Red Pitaya STEP 3D_STEM_125-14-Gen2.step (in 3D_STEM_125-14-Gen2.zip)",
                        url="https://downloads.redpitaya.com/doc/3D_models/3D_STEM_125-14-Gen2.zip", read=READ,
@@ -348,8 +395,10 @@ LENS = {
                       front_ap=21.5, screws=(3.6, 22.2), f=8.0, pupil=11.5),
     "SC0123": dict(segs=((10.0, 39.0), (14.0, 37.0), (14.0, 39.0), (7.0, 34.0)), filt=(37.0, 4.5), front_ap=30.0,
                    screws=(17.0, 31.0), f=16.0, pupil=16.0),
-    "M2514-MP2": dict(segs=((0.5, 32.5), (9.5, 34.0), (16.0, 32.0), (6.5, 34.0), (3.5, 32.0)), filt=(27.0, 4.0),
-                      front_ap=20.0, screws=(5.5, 31.0), f=25.0, pupil=16.0),
+    # M2514-MP2 from its spec sheet's drawing (issue 353): 4 + 7.4 + 12 + 9.3 + 3.3 = 36 to the flange, the C thread 4
+    # and a Ø18 lip 1.1 behind it; the filter thread's depth is ours (within the 4 mm front barrel)
+    "M2514-MP2": dict(segs=((4.0, 32.0), (7.4, 33.5), (12.0, 32.0), (9.3, 33.5), (3.3, 32.0)), filt=(30.5, 3.5),
+                      front_ap=17.8, screws=(18.5, 27.1), f=25.0, pupil=16.0, lip_l=1.1),
 }
 LENS_BY_F = {8.0: "M0814-MP2", 16.0: "SC0123", 25.0: "M2514-MP2"}
 LENS_NAME = {"M0814-MP2": "Computar M0814-MP2, 8 mm f/1.4", "SC0123": "Raspberry Pi 16 mm (SC0123)",
@@ -364,7 +413,7 @@ def c_lens_length(model):
 
 def c_lens(model="M0814-MP2"):
     """A C-mount lens: z = 0 at its front face, +z toward the camera; the flange at z = L (the body segments' sum),
-    the 1-32 UN thread z L..L+4 and a 0.6 rear lip. The filter thread's bore at the front; two lock screws (focus,
+    the 1-32 UN thread z L..L+4 and a Ø18 rear lip (0.6, or the lens's lip_l). The filter thread's bore at the front; two lock screws (focus,
     iris) out 5 along -x."""
     d = LENS[model]
     z = 0.0
@@ -374,7 +423,8 @@ def c_lens(model="M0814-MP2"):
         z += l
     L = z
     segs.append(_ztube(C_THREAD["d"] / 2, C_THREAD["lip_d"] / 2, L, L + C_THREAD["l"]))
-    segs.append(_ztube(C_THREAD["lip_d"] / 2, 8.0, L + C_THREAD["l"], L + C_THREAD["l"] + C_THREAD["lip_l"]))
+    lip_l = d.get("lip_l", C_THREAD["lip_l"])
+    segs.append(_ztube(C_THREAD["lip_d"] / 2, 8.0, L + C_THREAD["l"], L + C_THREAD["l"] + lip_l))
     body = _fuse(segs)
     fd, fl = d["filt"]
     body = body.cut(_zc(fd / 2 + 0.1, -1.0, fl)).cut(_zc(d["front_ap"] / 2, -1.0, fl + 2.0))
@@ -732,14 +782,18 @@ def photodiode_branch():
 # MON5 acoustic emission, MON8 PicoScope
 # --------------------------------------------------------------------------------------------------
 AE = dict(d=28.7, h=31.2, bnc_z=21.0, face_t=1.0)
+# The AE cable, drawn as a Pomona BNC-C (RG58C/U with BNC plugs; data sheet D1094963 rev 101): the plug Ø14.4 x 27.9
+# max, the cable 0.195 in. OD, 80 C max. Mated, the plug's sleeve covers the jack's front 8 (ours); its route is ours.
+RG58 = dict(od=0.195 * IN, plug=(14.4, 27.9), over=8.0)
 
 
 def ae_r15i():
     """MISTRAS R15I-AST: Ø28.7 x 31.2 (1.13 x 1.23 in.), ceramic face at z = 0, a side BNC along +x at z 21 with the
-    mated plug (30 mm out from the case's side)."""
+    cable's mated plug (RG58: Ø14.4, to 30.9 out from the case's side)."""
     case = _zc(AE["d"] / 2, AE["face_t"], AE["h"]).fuse(_zc(AE["d"] / 2 - 1.0, 0.0, AE["face_t"]))
     jack = _cyl(5.0, (AE["d"] / 2 - 1.0, 0.0, AE["bnc_z"]), (1, 0, 0), 12.0)
-    plug = _cyl(7.0, (AE["d"] / 2 + 11.0, 0.0, AE["bnc_z"]), (1, 0, 0), 20.0)
+    pd, pl = RG58["plug"]
+    plug = _cyl(pd / 2, (AE["d"] / 2 + 11.0 - RG58["over"], 0.0, AE["bnc_z"]), (1, 0, 0), pl)
     return _fuse([case, jack, plug])
 
 
@@ -787,6 +841,82 @@ def picoscope_4824a():
     usb = _box(30.0, 42.0, D - 4.5, D - 0.5, 14.0, 25.0)
     gnd = _cyl(3.0, (-60.0, D - 4.5, 20.0), (0, 1, 0), 4.0)
     return _fuse([s, *bncs, usb, gnd])
+
+
+# --------------------------------------------------------------------------------------------------
+# MON6 thermocouples (issue 353): the box-air probe's bulkhead union and the two surface patches
+# --------------------------------------------------------------------------------------------------
+# Swagelok SS-100-61BT: the 1/16 in. bulkhead union (Swagelok MS-01-140 rev AJ, p. 16: A 1.24 in. over the nuts
+# finger-tight, D 0.34, both hexes 5/16 in. across flats, panel hole 13/64 in., panel 0.06-0.12 in.), bored through
+# for the probe (the BT suffix of its ordering-number table, p. 70; the 1/16 in. sheath then passes both nuts and is
+# gripped by both ferrule sets). Along A, the nut, hex and shank lengths are scaled from the catalogue's figure.
+SWG = dict(A=1.24 * IN, F=5 / 16 * IN, hole=13 / 64 * IN, panel=(0.06 * IN, 0.12 * IN), bore=1 / 16 * IN + 0.05,
+           shank_d=4.8, split=dict(nut=0.268, neck=0.048, hex=0.099, shank=0.316, locknut=0.094))
+
+
+def swagelok_100_61bt(panel_t):
+    """The bulkhead union in a panel panel_t thick: z = 0 on the face its body hex bears on, +z away from the panel on
+    that side; the panel at z -panel_t..0 with the locknut on its other face. Bored through for the 1/16 in. probe."""
+    lo, hi = SWG["panel"]
+    assert lo - 0.01 <= panel_t <= hi + 0.01, f"a {panel_t:.2f} panel is outside the union's {lo:.2f}-{hi:.2f}"
+    sp = {k: v * SWG["A"] for k, v in SWG["split"].items()}
+    hx, nk, nt, sh, ln = sp["hex"], sp["neck"], sp["nut"], sp["shank"], sp["locknut"]
+    F = SWG["F"]
+    body = _fuse([_hex(F, 0.0, hx), _zc(SWG["shank_d"] / 2, hx, hx + nk), _hex(F, hx + nk, hx + nk + nt),
+                  _zc(SWG["shank_d"] / 2, -sh, 0.0), _hex(F, -panel_t - ln, -panel_t), _hex(F, -sh - nt, -sh)])
+    return body.cut(_zc(SWG["bore"] / 2, -sh - nt - 1.0, hx + nk + nt + 1.0))
+
+
+def box_air_parts(O, inward, panel_t, inside=60.0, outside=20.0):
+    """MON6's box-air probe: O on the box wall's inner face, `inward` into the box. The union's body hex is inside (13
+    in from the wall, against 16.5 for its locknut side), the locknut outside. The probe runs `inside` into the box and
+    `outside` past the outer nut (its lead and plug are routed by hand)."""
+    u = _unit(inward)
+    xd = (1.0, 0.0, 0.0) if abs(u[0]) < 0.9 else (0.0, 1.0, 0.0)
+    f = place_xz(swagelok_100_61bt(panel_t), O, xd, u)
+    z_far = (SWG["split"]["shank"] + SWG["split"]["nut"]) * SWG["A"]
+    probe = place_xz(_zc(1 / 32 * IN, -(z_far + outside), inside), O, xd, u)
+    return [("Box-air thermocouple, 1/16 in. sheathed type K probe (MON6)", probe, "ss", "MON6", 1.0),
+            ("Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through (MON6)", f, "ss_dark", "MON6", 1.0)]
+
+
+# Labfacility XE-3450-001 (type K, IEC colors): a moulded silicone patch 30 x 15 on a self-adhesive aluminum foil
+# backing, a PFA twin-twist lead to a miniature plug, -50 to 150 C (its product page and data sheet). The height, the
+# taper of the moulding and the lead's exit at one short end are ours, read from the maker's photo (scaled from 30).
+PATCH = dict(L=30.0, W=15.0, base=1.0, h=5.0, top=(24.0, 8.0), sleeve=(1.4, 8.0))     # its 30 wraps round
+
+
+def _sector(r0, r1, half_ang, z0, z1):
+    """A ring sector about local z: radii r0..r1, angles -half_ang..half_ang about +x (radians), z0..z1."""
+    ring = _ztube(r1, r0, z0, z1)
+    d = 4.0 * r1
+    keep = cq.Solid.makeBox(d, d, z1 - z0 + 2.0, V(0.0, -d / 2, z0 - 1.0))
+    a = half_ang
+    cut_hi = keep.rotate(V(0, 0, 0), V(0, 0, 1), math.degrees(a) + 90.0)   # removes angles beyond +a
+    cut_lo = keep.rotate(V(0, 0, 0), V(0, 0, 1), -math.degrees(a) - 90.0)  # removes angles below -a
+    return ring.cut(cut_hi).cut(cut_lo)
+
+
+def patch_tc(r):
+    """The patch wrapped on a cylinder of radius r about local z (the foil follows it): its 30 around, centred on +x,
+    its 15 along z centred on z = 0; the pad 1 thick, the moulding stepped down to 24 x 8 at 5 (its taper); the lead's
+    sleeve leaves the +angle end along the tangent."""
+    L, W, b, h = PATCH["L"], PATCH["W"], PATCH["base"], PATCH["h"]
+    tl, tw = PATCH["top"]
+    pad = _sector(r, r + b, L / 2 / r, -W / 2, W / 2)
+    m1 = _sector(r + b - 0.01, r + 3.0, (L - 3.0) / 2 / r, -(W - 3.0) / 2, (W - 3.0) / 2)
+    m2 = _sector(r + 3.0 - 0.01, r + h, tl / 2 / r, -tw / 2, tw / 2)
+    sr, sl = PATCH["sleeve"]
+    a = (L / 2 - 2.0) / r
+    rr = r + 2.2
+    p0 = (rr * math.cos(a), rr * math.sin(a), 0.0)
+    lead = _cyl(sr, p0, (-math.sin(a), math.cos(a), 0.0), sl + 2.0)
+    return _fuse([pad, m1, m2, lead])
+
+
+def patch_on(axis_pt, axis, toward, r):
+    """A patch wrapped on a cylinder of radius r (axis through axis_pt along `axis`), centred on the side `toward`."""
+    return place_xz(patch_tc(r), axis_pt, _unit(toward), _unit(axis))
 
 
 # --------------------------------------------------------------------------------------------------
@@ -879,17 +1009,71 @@ def key_switch_22():
                    _box(-15.0, 15.0, -20.0, 20.0, -52.0, -6.6), _zc(11.0, -6.6, 0.0)]), _zc(11.15, -12.0, 2.0))
 
 
-def bnc_bulkhead():
-    """An isolated BNC bulkhead jack: the jack 13 out, its threaded body through the wall, a 14 hex nut and its body
-    inside; z = 0 on the panel's outside face (the wall up to 6 thick). Returns (part, the wall's hole)."""
-    return (_fuse([_zc(4.8, -6.0, 13.0), _hex(14.0, -8.5, -6.0), _zc(5.5, -18.0, -6.0)]), _zc(4.9, -12.0, 2.0))
+# Pomona 3846: an isolated BNC jack-to-jack bulkhead adapter (Pomona data sheet D1094119 rev 100): 32.5 long; the
+# flange Ø15.5 x 1.15 with one jack 11.3 out, the 1/2-28 UNEF body and the other jack 20 behind it; a 16 hex nut 2.5
+# thick and a Ø15.8 lock washer; panels to 4.45 thick; the jacks' bodies Ø9.5. The thread's length (12.8) is scaled
+# from the drawing's 32.5. The BNC shell is isolated from the flange (Delrin), so the PD signal's ground isn't the box.
+POM = dict(L=32.5, flange=(15.5, 1.15), out=11.3, thread=(12.7, 12.8), jack_d=9.5, nut=(16.0, 2.5),
+           washer=(15.8, 0.6), panel_max=4.45)
 
 
-def dsub15_shell():
-    """A DA-15 panel connector: 39 x 12.6 flange outside, its shell 16 deep through and inside; z = 0 on the panel's
-    outside face. Returns (part, the wall's cut-out)."""
-    return (_fuse([_box(-19.5, 19.5, -6.3, 6.3, 0.0, 1.0), _box(-12.5, 12.5, -4.2, 4.2, 1.0, 7.0),
-                   _box(-14.0, 14.0, -5.5, 5.5, -16.0, 0.0)]), _box(-14.1, 14.1, -5.6, 5.6, -12.0, 0.5))
+def pomona_3846(panel_t):
+    """z = 0 on the flange's back, +z out; the panel panel_t thick behind it (at most 4.45: MON10's 5.2 wall is
+    spot-faced from inside to leave 4.0 at each one). The adapter with its washer and nut."""
+    assert panel_t <= POM["panel_max"] + 0.01, panel_t
+    fd, ft = POM["flange"]
+    td, tl = POM["thread"]
+    back = POM["L"] - POM["out"] - ft
+    wd, wt = POM["washer"]
+    na, nt = POM["nut"]
+    return _fuse([_zc(fd / 2, 0.0, ft), _zc(POM["jack_d"] / 2, ft, ft + POM["out"]), _zc(td / 2, -tl, 0.0),
+                  _zc(POM["jack_d"] / 2, -back, -tl), _zc(wd / 2, -panel_t - wt, -panel_t),
+                  _hex(na, -panel_t - wt - nt, -panel_t - wt)])
+
+
+def bnc_bulkhead(gap=0.32, wall=5.2, keep=4.0):
+    """MON10's BNC: a Pomona 3846 with its flange `gap` off the drafted wall's outside face (z = 0 here), the wall
+    `wall` thick, spot-faced Ø20 from inside to leave `keep`. Returns (part, the wall's hole and spot face)."""
+    return (pomona_3846(gap + keep),
+            _fuse([_zc(6.45, -12.0, 2.0), _zc(10.0, -12.0, -(gap + keep))]))
+
+
+# Norcomp 172-015-102 (DA-15 male, solder cup) and 172-015-202 (female), measured on their STEP files (172-015-103R001
+# and -203R001): flange 39.2 x 12.5 x 0.72 with Ø3.1 holes 33.32 apart; the D out 6.5 (male: 26.65 x 9.3 at its root,
+# 26.05 x 8.69 at its end) or 6.2 (female: 24.75 x 7.95, 24.0 x 7.2), its sides at 10 deg; behind the flange the rear
+# shell 27.7 x 10.7 to 3.73 and the solder cups 20.9 x 4.2 to 6.88.
+DSUB = dict(flange=(39.2, 12.5, 0.72), holes=(33.32, 3.1), rear=(27.7, 10.7, 3.73), cups=(20.9, 4.2, 6.88),
+            male=((26.65, 9.3), (26.05, 8.69), 6.5), female=((24.75, 7.95), (24.0, 7.2), 6.2), slope=10.0, shell_t=0.55)
+
+
+def _d_wire(w_top, h, z):
+    """A D-sub's D at z: w_top wide at +y, h tall, its sides at DSUB['slope'] (corners square)."""
+    wb = w_top - 2 * h * math.tan(math.radians(DSUB["slope"]))
+    return cq.Wire.makePolygon([V(-w_top / 2, h / 2, z), V(w_top / 2, h / 2, z), V(wb / 2, -h / 2, z),
+                                V(-wb / 2, -h / 2, z)], close=True)
+
+
+def dsub15_shell(gender="male"):
+    """A Norcomp 172-015 DA-15 with its flange on the panel's outside: z = 0 on the flange's back, +z out; the rear
+    shell and solder cups through the wall's cut-out. Returns (part, the wall's cut-out)."""
+    fw, fh, ft = DSUB["flange"]
+    (w0, h0), (w1, h1), out = DSUB[gender]
+    hx, hd = DSUB["holes"]
+    fl = _box(-fw / 2, fw / 2, -fh / 2, fh / 2, 0.0, ft)
+    for sx in (-1, 1):
+        fl = fl.cut(_zc(hd / 2, -1.0, ft + 1.0, sx * hx / 2, 0.0))
+    d = cq.Solid.makeLoft([_d_wire(w0, h0, ft), _d_wire(w1, h1, ft + out)], True)
+    if gender == "male":                    # a 0.55 shell round the pins, the insulator's face 1.0 above the flange
+        w = DSUB["shell_t"]
+        d = d.cut(cq.Solid.makeLoft([_d_wire(w0 - 2 * w, h0 - 2 * w, ft + 1.0),
+                                     _d_wire(w1 - 2 * w, h1 - 2 * w, ft + out + 0.01)], True))
+    rw, rh, rd = DSUB["rear"]
+    cw, ch, cd = DSUB["cups"]
+    rear = cq.Solid.makeLoft([_d_wire(rw, rh, -rd), _d_wire(rw, rh, 0.0)], True)
+    cups = _box(-cw / 2, cw / 2, -ch / 2, ch / 2, -cd, -rd + 0.01)
+    cut = _fuse([_box(-rw / 2 - 0.3, rw / 2 + 0.3, -rh / 2 - 0.3, rh / 2 + 0.3, -12.0, 0.5)] +
+                [_zc(hd / 2, -12.0, 0.5, sx * hx / 2, 0.0) for sx in (-1, 1)])
+    return _fuse([fl, d, rear, cups]), cut
 
 
 def mon10_box():
@@ -912,8 +1096,8 @@ def mon10_box():
     items = []
     for x in (-70.0, -48.0, -26.0):
         items.append([g.rotate(V(0, 0, 0), V(1, 0, 0), 90).translate(V(x, -yo, zp)) for g in bnc_bulkhead()])
-    for x in (6.0, 52.0):
-        items.append([g.rotate(V(0, 0, 0), V(1, 0, 0), 90).translate(V(x, -yo, zp)) for g in dsub15_shell()])
+    for x, gender in ((6.0, "male"), (52.0, "female")):                     # one of each: the cables can't swap
+        items.append([g.rotate(V(0, 0, 0), V(1, 0, 0), 90).translate(V(x, -yo, zp)) for g in dsub15_shell(gender)])
     items.append([g.rotate(V(0, 0, 0), V(0, 1, 0), 90).translate(V(xo, 20.0, zp - 6.0)) for g in key_switch_22()])
     items.append([_box(-40.0, -24.0, yo - 12.0, yo + 7.5, zp - 7.0, zp + 7.0),
                   _box(-40.1, -23.9, yo - 12.0, yo + 1.0, zp - 7.1, zp + 7.1)])                  # RJ45 coupler
@@ -925,7 +1109,8 @@ def mon10_box():
             "Front-end board: 0-10 V stage, buffers, ceiling clamp, watchdog, enable relay (MON10)":
                 front_end_board().translate(V(xf, 0.0, zs)),
             "Standoffs, M3 x 8 (MON10)": _comp(so),
-            "Closed-loop box panel parts: 3 BNC, 2 DA-15, key switch, RJ45, 24 V jack (MON10)":
+            "Closed-loop box panel parts: 3 isolated BNC (Pomona 3846), 2 DA-15 (Norcomp 172), key switch, RJ45, "
+            "24 V jack (MON10)":
                 _comp([p for p, _ in items])}
 
 
@@ -1085,7 +1270,7 @@ def ae_parts(face_x, yc, zc, z_top):
     O = (face_x, yc, zc)
     s = place_xz(ae_r15i().rotate(V(0, 0, 0), V(0, 0, 1), 180), O, (0.0, 1.0, 0.0), (1.0, 0.0, 0.0))   # BNC to -y
     hd = place_xz(ae_hold_down(z_top - zc), O, (0.0, 1.0, 0.0), (1.0, 0.0, 0.0))
-    plug_end = (face_x + AE["bnc_z"], yc - (AE["d"] / 2 + 31.0), zc)
+    plug_end = (face_x + AE["bnc_z"], yc - (AE["d"] / 2 + 11.0 - RG58["over"] + RG58["plug"][1]), zc)
     return [("AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)", s, "mon", "MON5", 1.0),
             ("AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)", hd, "alu", "MON5", 1.0)], plug_end
 

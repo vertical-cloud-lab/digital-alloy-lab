@@ -360,6 +360,46 @@
    "volume_ratio": 2.17,
    "flag": true,
    "differs_on_purpose": "components as boxes, drawn solid; the STEP's own 5 mm standoffs not drawn (ours are 8 mm, part of the box), so 1.70 shorter by design"
+  },
+  {
+   "part": "NorComp 172-015-102 (DA-15 male)",
+   "file": "norcomp/x/172-015-103R001.STEP",
+   "maker_extents_mm": [
+    39.2,
+    14.1,
+    12.5
+   ],
+   "our_extents_mm": [
+    39.2,
+    14.1,
+    12.5
+   ],
+   "max_extent_diff_mm": 0.0,
+   "maker_volume_mm3": 1678.0,
+   "our_volume_mm3": 2060.5,
+   "volume_ratio": 1.23,
+   "flag": false,
+   "differs_on_purpose": "the D (a 0.55 shell round the pins) and the rear shell as square-cornered trapezoids; the pins not drawn"
+  },
+  {
+   "part": "NorComp 172-015-202 (DA-15 female)",
+   "file": "norcomp/x/172-015-203R001.STEP",
+   "maker_extents_mm": [
+    39.2,
+    13.9,
+    12.5
+   ],
+   "our_extents_mm": [
+    39.2,
+    13.8,
+    12.5
+   ],
+   "max_extent_diff_mm": 0.1,
+   "maker_volume_mm3": 2295.6,
+   "our_volume_mm3": 2731.0,
+   "volume_ratio": 1.19,
+   "flag": false,
+   "differs_on_purpose": "the D and the rear shell as square-cornered trapezoids, the D solid (its insulator); the sockets not drawn"
   }
  ]
 }

@@ -365,9 +365,9 @@
      "vignetted": false
     },
     {
-     "aperture": "lens front aperture \u00d820",
-     "radius_mm": 10.0,
-     "worst_margin_mm": 4.78,
+     "aperture": "lens front aperture \u00d817.8",
+     "radius_mm": 8.9,
+     "worst_margin_mm": 3.68,
      "worst_point": [
       6.5,
       -17.9
@@ -554,7 +554,7 @@
    }
   ],
   "before": {
-   "what": "PR 294's stack: the P500K in the ST1XY-S, the PDA36A2 behind a 4 mm stub that is not a real part, the filters in the f/2 cone after the doublet, the focus on the mount's face (the foil is 0.65 in)",
+   "what": "this branch's first draw (3f8aefc): the P500K in the ST1XY-S, the PDA36A2 behind a 4 mm stub that is not a real part, the filters in the f/2 cone after the doublet, the focus on the mount's face (the foil is 0.65 in)",
    "foil_to_die_mm": 7.21,
    "spot_on_die_f2_mm": 4.16
   },
