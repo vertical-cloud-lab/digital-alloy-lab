@@ -139,7 +139,7 @@ def main():
     a = ap.parse_args()
     rows = [one(n) for n in a.cases]
     heaps = [h for h in (heap_decay(n) for n in a.heap) if h]
-    # the line's lumps even out by the heap's levelling (the sine's decay), not by the parcels' own sideways diffusion
+    # the line's lumps even out by the heap's leveling (the sine's decay), not by the parcels' own sideways diffusion
     Dy = [h["D_level"] for h in heaps if h.get("D_level")]
     D_y = float(np.median(Dy)) if Dy else None
     res = dict(cases=rows, heaps=heaps, D_level_used=D_y)
@@ -198,7 +198,7 @@ def main():
                 tt = np.linspace(0, max(tr), 100)
                 lam = h["sine"]["lam_mm"]
                 c.plot(tt, am[0] * np.exp(-(2 * np.pi / lam) ** 2 * h["D_level"] * (tt - tr[0])), "--",
-                       color=COL[k % 5], lw=0.8, label=f"exp(−k² D s), levelling D {h['D_level']:.2f} mm²/mm")
+                       color=COL[k % 5], lw=0.8, label=f"exp(−k² D s), leveling D {h['D_level']:.2f} mm²/mm")
                 c.axhline(h["amp_floor"], color=COL[k % 5], lw=0.6, ls=":")
                 if h.get("D_y_local"):
                     c.plot(tt, am[0] * np.exp(-(2 * np.pi / lam) ** 2 * h["D_y_local"] * (tt - tr[0])), ":",

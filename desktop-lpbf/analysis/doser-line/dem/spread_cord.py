@@ -4,7 +4,7 @@ fixed 30 um bumps, periodic 0.4 mm across the blade) with the blade swapped for 
 
 What changes from dem_spread.py:
   * the blade's nose is the cord: a full 1.5 mm radius (the HSS blade's is 0.75 mm); the profile above the cord's
-    centre is the clamp's two flat faces;
+    center is the clamp's two flat faces;
   * the cord is its own type (9): particle-silicone friction 0.8 and restitution 0.3 (rubber), the powder's own
     rolling resistance and SJKR adhesion. The cord's stiffness stays at the softened 0.5 MPa: a real silicone contact
     (E* ~4 MPa for Shore 50-60A) is stiffer than the softened powder (E* 0.27 MPa), so at the particle scale the DEM's

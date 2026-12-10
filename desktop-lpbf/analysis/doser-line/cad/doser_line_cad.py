@@ -1,7 +1,7 @@
 """Concept CAD of the doser line on FT-1T3 (issue #347): a stepped powder-doser tube hanging from a load cell on a
 fixed y-axis bridge over the plate's -x end. It replaces FT-1T3's hopper (MK-28) on the carriage, which then carries
-only the Ø3 silicone cord, on a new clamp bracket where MK-28c holds it today (17 mm behind the carriage's centre).
-With the carriage parked to dose (its centre at x -64, the cord at -81), the doser lays a 52 mm line on the well
+only the Ø3 silicone cord, on a new clamp bracket where MK-28c holds it today (17 mm behind the carriage's center).
+With the carriage parked to dose (its center at x -64, the cord at -81), the doser lays a 52 mm line on the well
 block's margin at x -62, 19 mm ahead of the cord and 6 mm before the plate, then parks at the front (y -82), out of
 the scanned beam and the carriage's sweep, while the cord spreads the line and the laser scans. Simple solids for layout, clearances
 and a render; not a part drawing. Nothing here touches fast-track/cad (other runs are reworking it): the plate, well
@@ -16,7 +16,7 @@ fixed in x, so the full stepped tube fits, and adds nothing to the X-LSM150B's l
     xvfb-run -a -s "-screen 0 1600x1200x24" /tmp/venv/bin/python desktop-lpbf/analysis/doser-line/cad/doser_line_cad.py
 Writes cad/out/doser_line_ft1t3.step, .stl, ../out/cad_*.png and ../out/cad_clearances.json.
 
-Frame (FT-1T3's, moved to the plate's centre): mm, origin at the plate's top centre, x along the recoat stroke (blade
+Frame (FT-1T3's, moved to the plate's center): mm, origin at the plate's top center, x along the recoat stroke (blade
 moves +x), y across the plate (the gas nozzle at -y), z up. The carriage parks at x -64 to dose and at +76.5 while
 lasing; the box's inner walls are at x -229 / +173 and y -114 / +187 (ft_model.py: deck_c, box_in).
 """
@@ -32,19 +32,19 @@ OUTC = os.path.join(HERE, "out")
 OUTF = os.path.normpath(os.path.join(HERE, "..", "out"))
 
 TILT = 22.5                     # deg, tube axis above horizontal, rising toward +x
-X_CAR = -64.0                   # the carriage's centre parked to dose (ft_model.py T3 park, ftctl park_left_x)
-X_BLADE = X_CAR - 17.0          # the cord's centre there (MK-28c's place: 2 mm behind the hopper's 30 mm body)
+X_CAR = -64.0                   # the carriage's center parked to dose (ft_model.py T3 park, ftctl park_left_x)
+X_BLADE = X_CAR - 17.0          # the cord's center there (MK-28c's place: 2 mm behind the hopper's 30 mm body)
 X_LINE = -62.0                  # the line, on the well block's margin (the block runs to x -68, the plate starts at
                                 # -56, the blanks at -52); its heap spans about -64.5 to -59.5
-LEAD = X_LINE - X_BLADE         # 19 mm ahead of the cord's centre
-H_EXIT = 5.0                    # exit centre above the powder plane (the DEM's L2 deck)
+LEAD = X_LINE - X_BLADE         # 19 mm ahead of the cord's center
+H_EXIT = 5.0                    # exit center above the powder plane (the DEM's L2 deck)
 L_METER = 56.0                  # Ø10 metering section: long enough that the Ø32 reservoir clears the 15 mm collector
 R_METER = 5.5                   # its outside: a Ø11 x 0.5 stainless tube round the Ø10 bore
 LINE = 52.0                     # the line: |y| <= 26, the Ø11 tube 1 mm clear of the nozzle and collector faces at |y| 32.5
 Y_PARK = -82.0                  # the doser's park between lines: in front of the gas nozzle, out of the beam
 X_BR = (-64.0, -50.0)           # the bridge's rail (a lead-screw slide) in x: clear of the scanned beam (x >= -44 there)
 Z_BR = (64.0, 74.0)
-Z_CORD = 1.5                    # cord centre above the powder plane (Ø3 cord touching it)
+Z_CORD = 1.5                    # cord center above the powder plane (Ø3 cord touching it)
 BOX_IN = dict(x=(-229.3, 173.3), y=(-114.0, 187.0))    # world y (-105.5, 195.5) moved by the plate's y 8.5
 APEX = (0.0, -15.0, 298.0)      # the scan head's pivot, roughly: over the window stack (world y -6.5), at the lens's WD
 
@@ -76,7 +76,7 @@ def model(x_carriage=X_CAR, y_doser=-LINE / 2):
     parts["Well block 136 x 91"] = blk
     parts["Overflow slot"] = box(56.1, 66, -25.6, 25.6, -6, -0.2)
     # MK-27's slot nozzle (front, -y; 14 tall) and exhaust collector (back, +y; 15 tall), from ft_model.py's t3_gas()
-    # moved to the plate's centre (world y 8.5 -> 0): faces 7 mm off the plate's edges, |x| <= 67.5
+    # moved to the plate's center (world y 8.5 -> 0): faces 7 mm off the plate's edges, |x| <= 67.5
     parts["Gas nozzle"] = box(-67.5, 67.5, -60.5, -32.5, 0, 14)
     parts["Collector"] = box(-67.5, 67.5, 32.5, 52.5, 0, 15)
     # carriage arm from the X-LSM150B at y 106, over the collector, to a bracket carrying the cord clamp (the hopper off)
@@ -96,7 +96,7 @@ def model(x_carriage=X_CAR, y_doser=-LINE / 2):
     a = math.radians(TILT)
     u = np.array([math.cos(a), 0.0, math.sin(a)])
     nrm = np.array([-math.sin(a), 0.0, math.cos(a)])     # up, normal to the tube
-    outlet = np.array([X_LINE, yd, H_EXIT])            # exit centre above the powder plane (fixed in x: the bridge)
+    outlet = np.array([X_LINE, yd, H_EXIT])            # exit center above the powder plane (fixed in x: the bridge)
     p = outlet.copy()
     parts["Funnel and Ø2.5 exit"] = cone_along(tuple(p), u, 6, 2.2, R_METER)
     p = p + 6 * u

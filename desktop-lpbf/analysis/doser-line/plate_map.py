@@ -25,7 +25,7 @@ LINE_HALF = 26.0     # the line covers |y| <= 26 (52 mm; the Ø11 tube's reach b
 
 
 def bed_ft1t3(dx=0.5, dy=0.5):
-    """Part mask on FT-1T3's 112 x 51 plate: three 104 x 13 mm blanks, centred, at y = -16, 0, +16 (4 mm webs)."""
+    """Part mask on FT-1T3's 112 x 51 plate: three 104 x 13 mm blanks, centered, at y = -16, 0, +16 (4 mm webs)."""
     x = np.arange(-56 + dx / 2, 56, dx)
     y = np.arange(-25.5 + dy / 2, 25.5, dy)
     X, Y = np.meshgrid(x, y, indexing="ij")
@@ -82,7 +82,7 @@ def load_line(name):
     z = np.load(os.path.join("/tmp/doserline", name, "line_profile.npz"))
     e, mg = z["edges"], z["mg"]
     yc = 0.5 * (e[:-1] + e[1:])
-    # the steady stretch: the line's first and last 4 mm are the start-up and run-out; centre the 52 mm on the middle
+    # the steady stretch: the line's first and last 4 mm are the start-up and run-out; center the 52 mm on the middle
     return yc, mg
 
 
@@ -112,7 +112,7 @@ def main():
             yl = LINE_HALF - (y0 - yl) if a.window == "start" else (yl - y1) - LINE_HALF
     elif a.line:
         yl, ml = load_line(a.line)
-        # centre the plate on the line's middle, scale to the dose asked for
+        # center the plate on the line's middle, scale to the dose asked for
         ymid = 0.5 * (yl[ml > 0.3 * ml.max()].min() + yl[ml > 0.3 * ml.max()].max())
         yl = yl - ymid
     else:

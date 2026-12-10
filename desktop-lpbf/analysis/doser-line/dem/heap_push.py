@@ -88,7 +88,7 @@ def synthetic_line(mg_per_mm, amp, period, cg=11.0, length=52.0, seed=3, s=0.6, 
 
 
 def line_from_case(name, length=52.0):
-    """The parcels the twin laid, cut to one FT-1T3 line (52 mm) and centred on the plate. The twins lay longer lines
+    """The parcels the twin laid, cut to one FT-1T3 line (52 mm) and centered on the plate. The twins lay longer lines
     (62-80 mm), so this takes a line's worth: from the start for a primed run (its start-up is the real line's), and
     the last 52 mm with the run-out for a run from an empty tube (whose four-turn start-up a real line never sees)."""
     z = np.load(os.path.join(dd.WORK, name, "line_profile.npz"))
@@ -228,7 +228,7 @@ def post(name):
         y0, m0 = I["y"][k], m_all[k]
         x, y = D["x"] * 1e3, D["y"] * 1e3
         travel = meta["v"] * max(0, min(step - n_settle, n_push)) * meta["dt"]
-        xc = x0 + travel                                   # the cord's centre
+        xc = x0 + travel                                   # the cord's center
         heap = x > xc - 1.0                                # in front of the cord (or under its nose), not left behind
         dy = y - y0
         inside = heap & (np.abs(y0) < 20.0) & (np.abs(y) < CORD_L / 2)

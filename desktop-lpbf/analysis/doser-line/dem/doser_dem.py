@@ -13,7 +13,7 @@ with fix move/mesh, gravity tilted instead of the mesh. What changes is the powd
 
 Modes
   calib   the twin's protocol: settle with the exit plugged, spin over a counting disk for `revs`, stop for `stop_s`.
-  line    the same auger, fixed in space, spinning over a horizontal deck `deck_h_mm` below the exit centre that moves
+  line    the same auger, fixed in space, spinning over a horizontal deck `deck_h_mm` below the exit center that moves
           along the line at the gantry's speed (a conveyor wall, LIGGGHTS surface_vel). In the doser's frame this is
           the doser traversing a fixed deck; the powder that lands is the line. A virtual disk under the exit logs the
           exit flux without removing anything. With `prime_revs` > 0 the tube first spins that many turns (a line that
@@ -81,7 +81,7 @@ DEFAULTS = {
     "seed": 12345,
     # line mode
     "v_mm_s": 20.0,             # gantry (deck) speed along the line
-    "deck_h_mm": 8.0,           # deck below the exit centre (the tube's low side clears it by ~1 mm at 22.5 deg)
+    "deck_h_mm": 8.0,           # deck below the exit center (the tube's low side clears it by ~1 mm at 22.5 deg)
     "after_s": 0.5,             # deck keeps moving this long after the auger stops (run-out)
     "deck_x_mm": (-14.0, 10.0), # deck extent across the line (world X, + is up the tube's tilt)
     "wiggle": None,             # optional [amp_y_mm, amp_z_mm, period_s] vibration of the auger mesh

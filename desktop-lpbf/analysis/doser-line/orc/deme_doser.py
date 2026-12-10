@@ -57,7 +57,7 @@ def rayleigh(r, E):
 
 
 def write_obj_cylinder_y(path, x0, z0, r, ylo, yhi, n=48):
-    """Ø2r cylinder along y as a Wavefront OBJ (metres), for the cord."""
+    """Ø2r cylinder along y as a Wavefront OBJ (meters), for the cord."""
     th = np.linspace(0, 2 * np.pi, n, endpoint=False)
     with open(path, "w") as f:
         for y in (ylo, yhi):
@@ -218,7 +218,7 @@ def doser4(a, DEME):
     S.InstructBoxDomainDimension((-0.03, 0.03), (-0.015, 0.015 + v * T + 0.01), (-0.01, 0.06))
     tilt = math.radians(22.5)
     S.AddBCPlane([0, 0, -a.deck_mm * 1e-3], [0, 0, 1], mp)    # the deck, world frame (tube tilted, gravity -z)
-    auger = S.AddWavefrontMeshObject(a.tube_obj, mw)           # tube in world coordinates, exit centre at the origin
+    auger = S.AddWavefrontMeshObject(a.tube_obj, mw)           # tube in world coordinates, exit center at the origin
     auger.SetFamily(10)
     w = 2 * math.pi * a.rpm / 60
     ax = (math.cos(tilt), 0.0, math.sin(tilt))
@@ -250,7 +250,7 @@ if __name__ == "__main__":
                     help="mm/s: cord speed (strip, push4; default 40, ftctl's spread_speed) or gantry speed (doser4; default 20)")
     ap.add_argument("--profile", help="<case>_profile.npz from line_figures.py, or a raw line_profile.npz (push4)")
     ap.add_argument("--tube-obj", help="the tube's OBJ in world coordinates (doser4)")
-    ap.add_argument("--fill", help="npy of pre-fill points, metres (doser4)")
+    ap.add_argument("--fill", help="npy of pre-fill points, meters (doser4)")
     ap.add_argument("--rpm", type=float, default=120.0)
     ap.add_argument("--deck-mm", type=float, default=5.0)
     a = ap.parse_args()

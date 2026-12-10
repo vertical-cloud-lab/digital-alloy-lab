@@ -72,7 +72,7 @@ The issue suggested a gantry or the recoater's own carriage. The carriage looked
 CAD was drawn, but it does not fit FT-1T3's box:
 
 - the tube has to rise from its exit (22.5° is where the rig and the DEM are calibrated), and on the carriage it goes
-  wherever the cord goes. At the lasing park the carriage's centre is at x +76.5, so the stepped tube's far end would
+  wherever the cord goes. At the lasing park the carriage's center is at x +76.5, so the stepped tube's far end would
   be at x ≈ 252, against the box's inner wall at x ≈ 173 (`ft_model.py`: `deck_c`, `box_in`);
 - even a stroke that ends at the overflow puts it at ~240. Only a bare Ø10 tube ≤ 107 mm long fits on the carriage,
   which holds ~9 g (13 layers at 40 µm), so it would need a refill station and to lase with the carriage at −64;
@@ -81,7 +81,7 @@ CAD was drawn, but it does not fit FT-1T3's box:
 So the doser hangs from a fixed **y-axis bridge** over the plate's −x end: a lead-screw slide on a post at the box's
 front wall, cantilevered 146 mm to y +34, at z 64–74 above the plate. The doser hangs under its carriage from a 1 kg
 single-point load cell. The carriage arm then carries only the cord: the doser line **replaces the hopper (MK-28)**,
-and the cord gets its own clamp bracket where MK-28c holds it today, 17 mm behind the carriage's centre.
+and the cord gets its own clamp bracket where MK-28c holds it today, 17 mm behind the carriage's center.
 
 ![Concept CAD, laying the line](analysis/doser-line/out/cad_doser_line_iso.png)
 
@@ -96,7 +96,7 @@ margin while the carriage is parked to dose. FT-1T3's plate, well block, MK-27 g
 from the plate to the scan head, cut at the cover slide) and the carriage's sweep.*
 
 The sequence per layer becomes: scan; return the cord over the scanned layer to the dosing park (x −64 for the
-carriage's centre, so the cord is at −81); lower the plate; weigh the doser; run the bridge to y −26, lay the line to
+carriage's center, so the cord is at −81); lower the plate; weigh the doser; run the bridge to y −26, lay the line to
 y +26 while turning the tube; stop the tube and run back to y −82; weigh again; spread forward to +76.5 (the cord
 1.5 mm into the overflow slot). The bridge's moves add ~2 s and the line 2.6 s, both inside the 54–108 s layer
 FT-1T3's thermal model asks for at +10 K (README §3).
@@ -443,7 +443,7 @@ There are two lines:
 What H0 shows:
 
 - **The heap levels lumps fast.** The sine's amplitude falls from 0.5 as laid to 0.19 after the settle and the first
-  4 mm, and to 0.04–0.07 after 15–20 mm of travel. That is an e-fold every ~10 mm at λ 12 mm (a levelling D of
+  4 mm, and to 0.04–0.07 after 15–20 mm of travel. That is an e-fold every ~10 mm at λ 12 mm (a leveling D of
   0.39 mm²/mm if read as diffusion), after which it stays at 3–6 %, the twin's floor. The line tube's own surges
   (λ 5 mm, nil in the line already) don't matter. Even the rig tube's 17.6 mm lumps (45 % in L1's line) would be down
   to ~27 % where the blanks start and ~10 % 20 mm in.
@@ -479,8 +479,8 @@ while the heap's profile below flattens; the trails at y ±29 are the powder tha
 ![E6](analysis/doser-line/out/dem_cv_lambda.png)
 
 *Left: the line's pulsing at the surge spacing, at the exit and in the line, for each tube, with the line tube's model
-(exit modulation × landing blur × the heap's levelling) after 0, 60 and 120 mm of push. Right: H0's sine as the cord
-pushes it; the dashed curve is the levelling fit, the dotted one what the parcels' own diffusion alone would do.*
+(exit modulation × landing blur × the heap's leveling) after 0, 60 and 120 mm of push. Right: H0's sine as the cord
+pushes it; the dashed curve is the leveling fit, the dotted one what the parcels' own diffusion alone would do.*
 
 ### 2.5 The whole plate
 
@@ -491,7 +491,7 @@ the heap still had the whole layer for it.
 
 | line | D (mm²/mm) | dose | blanks fed | short (mm²) | spilled (mg) | left at the end (mg) |
 |---|---|---|---|---|---|---|
-| L3 as laid (its 11 mm start-up at one end) | 0.39 (levelling) | 1.3 | 98.1 % | 170 | 108 | 113 |
+| L3 as laid (its 11 mm start-up at one end) | 0.39 (leveling) | 1.3 | 98.1 % | 170 | 108 | 113 |
 | L3 as laid | 0.013 (parcels) | 1.3 | 97.4 % | 180 | 19 | 204 |
 | L3 as laid | 0.39 | 1.05 | 93.6 % | 449 | 80 | 23 |
 | L3 as laid | 0.013 | 1.05 | 93.0 % | 423 | 16 | 90 |
@@ -499,16 +499,16 @@ the heap still had the whole layer for it.
 | L4 as laid | 0.39 | 1.05 | 94.5 % | 402 | 88 | 16 |
 | uniform: the bridge follows the flow | 0.39 | 1.3 | 100 % | 3.5 | 92 | 70 |
 
-With the levelling D, the map spills 108 mg past the cord's ends, close to H0's 110, so that row is the one to read.
+With the leveling D, the map spills 108 mg past the cord's ends, close to H0's 110, so that row is the one to read.
 At a dose of 1.3, L3's line as laid feeds 98 % of the blanks, and L4's, with its shorter start-up, 99.2 %. What each misses is a corner at the stroke's far end, on the
-side where the line started: the start-up's short millimeters, which levelling can't fill from a heap that is itself
+side where the line started: the start-up's short millimeters, which leveling can't fill from a heap that is itself
 running out. With the bridge following the flow, the line is uniform and feeds all of it, with 70 mg to spare
 at the overflow. At 1.05, which is what the repo's 1.8 comes to against the steady need, 6–7 % of the blanks go
 short whatever the line. So the line is laid at 1.3, with the start-up followed.
 
 ![Plate map, L4 at D 1.3](analysis/doser-line/out/plate_map_L4_micro_primed_along_D0.39_dose1.3_t40.png)
 
-*L4's line as laid (left), and the plate it feeds (right) at a dose of 1.3 with the heap's levelling: the start-up
+*L4's line as laid (left), and the plate it feeds (right) at a dose of 1.3 with the heap's leveling: the start-up
 leaves a small short corner at the far end of the stroke.*
 
 ### 2.6 The bridge and the load cell in MuJoCo
@@ -563,7 +563,7 @@ need:
    1.5 mm from the switch. There it carries ~15–25 % of the neighbor's powder, falling to nil 2.5 mm in where the
    neighbor was laid after it, and to ~5 % where it was laid before (a tail of late-landing powder). Past that, the
    blank is its own powder. So coupons come from each blank's middle ~8 mm. A cleaner split would leave a short gap in the line
-   at each switch, which the heap's levelling fills from both sides; neither the twin nor the bench has tried that.
+   at each switch, which the heap's leveling fills from both sides; neither the twin nor the bench has tried that.
 2. **Graded across the plate.** Two tubes laying at once, their rpm ramped in opposite directions along y, give a
    line whose A:B ratio runs from 100:0 to 0:100 across the plate; a blank laid across the gradient becomes a
    composition library. The cord's sideways mixing sets the finest gradient a layer can hold.
@@ -791,7 +791,7 @@ From `desktop-lpbf/analysis/doser-line/` unless noted.
   its foot (§2.4). A gap a little over the smallest parcel lets them pass into a layer instead:
   `cd dem && /tmp/venv/bin/python heap_push.py run --line L4_micro_primed_along --name H5_gap --gap 0.3 --np 2`.
 - **Cohesion in the tube and the heap.** The twin runs dry. A cohesive lot (Γ 1) would slow the start-up and change
-  the heap's levelling. Add `"gamma_real": 1.0` to a copy of `dem/cases/L4_micro_primed_along.json`, then
+  the heap's leveling. Add `"gamma_real": 1.0` to a copy of `dem/cases/L4_micro_primed_along.json`, then
   `cd dem && /tmp/venv/bin/python doser_dem.py run cases/<copy>.json --np 2`.
 - **A switch between two tubes.** §3's blur is one tube changing powder at an instant. Two tubes, one stopping and one
   starting, with or without a gap in the line, haven't been simulated. It needs a second exit in `doser_dem.py`'s line

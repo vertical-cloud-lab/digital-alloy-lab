@@ -1,6 +1,6 @@
 """Inputs for orc/deme_doser.py's doser4 case, made on the runner with the same generator the LIGGGHTS cases use:
-the micro line tube (10 mm bore, 2-start, 6 turns) as an OBJ in world coordinates (metres, exit centre at the origin,
-tilted 22.5 deg, gravity -z) and its pre-fill at CG 4 (npy, metres).
+the micro line tube (10 mm bore, 2-start, 6 turns) as an OBJ in world coordinates (meters, exit center at the origin,
+tilted 22.5 deg, gravity -z) and its pre-fill at CG 4 (npy, meters).
 
     /tmp/venv/bin/python desktop-lpbf/analysis/doser-line/orc/make_inputs.py
 """
