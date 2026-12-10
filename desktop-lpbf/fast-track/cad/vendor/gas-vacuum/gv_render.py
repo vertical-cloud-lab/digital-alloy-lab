@@ -199,6 +199,7 @@ TILES = [
     ("kf25_clamp", "KF25 wing-nut clamp", GP_.kf25_clamp, "not drawn"),
     ("kf25_tee", "KF25 tee", GP_.kf25_tee, "not drawn"),
     ("kf25_nipple", "KF25 full nipple, 4 in.", GP_.kf25_nipple, "not drawn"),
+    ("kf25_elbow", "KF25 90 deg elbow", GP_.kf25_elbow, "not drawn"),
     ("kf_iso", "KF25-KF16 reducer", GP_.kf25_kf16_reducer, "not drawn"),
     ("pvg500", "Ideal Vacuum PVG-500", GP_.pvg500, "not drawn"),
     ("accuglass_9CK25", "Accu-Glass 9C-K25", GP_.accuglass_9ck25, "not drawn"),
@@ -315,14 +316,14 @@ def _vac_label(nm):
         return None
     m = re.findall(r"\(([^()]*)\)", nm)
     pn = m[-1].replace("McMaster ", "").replace("Ideal Vacuum ", "") if m else nm.split(",")[0]
-    return {"class": "KF25 full nipple, 4 in.", "P101227": "KF25-KF16 reducer (P101227)"}.get(pn, pn)
+    return {"class": "KF25 full nipple, 3 in.", "P101227": "KF25-KF16 reducer (P101227)"}.get(pn, pn)
 
 
 def exploded_vacuum(state="FT-1V", f=2.6):
     _exploded(state, lambda nm: nm.startswith(VAC), f,
               lambda nm: (0.0, 0.0, 55.0) if nm.endswith("wing-nut clamp") or "KF16 joint" in nm else (0.0, 0.0, 0.0),
               _vac_label, "exploded-vacuum-ft-1v.png", f"{state}: the pump line and the gauge on the cube's left plate, "
-              "exploded", "from the plate (right) outward: KF25 ring and clamp (lifted), 4 in. nipple, ring and clamp, "
+              "exploded", "from the plate (right) outward: KF25 ring and clamp (lifted), 3 in. nipple, ring and clamp, elbow, "
               "4123K45 (on to the bellows); and KF25 ring and clamp, KF25-KF16 reducer, KF16 joint, PVG-500",
               view=(-0.25, -1.0, 0.5), zoom=0.9)
 

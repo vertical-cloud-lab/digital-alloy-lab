@@ -60,7 +60,8 @@ EXH2 = dict(x=-170.0, z=8.5, s=0.5)                            # back wall
 TEE = dict(x=275.0, y=272.0, z=8.5)                            # outside: the 3/4 in. union tee (y: line 1's reducer
 #                                                                 nut behind the back-right upright, room for a wrench)
 RUN2_Y = 385.0                                                 # outside: the left line's run behind the box
-AO_AT = (-60.0, 255.0)                                         # AO 3000 on the bench behind the box, front -y
+AO_AT = (-60.0, 265.0)                                         # AO 3000 on the bench behind the box, front -y
+# (#363's merge: 10 mm further back than #351's 255, so #352's well-block cable turns in front of its handle)
 PANEL = dict(x0=-760.0, y=-300.0)                              # gas panel: front face at y -300, x -760..-380
 
 
@@ -496,8 +497,9 @@ def gas_panel(zb, rmc=True):
          "G7", check_ends=False)
     tube("Gas panel: 3/8 in. 304 tube, tee 2 to tee 3", [tube_end(t2.ports["b"]), tube_end(t3.ports["a"])], 0.375, lay,
          "G7", check_ends=False)
-    # G-03 vent: hangs under tee 3, flow up, the coil toward +y; a breather on its inlet, facing down
-    g3 = GP_.asco_8262().at_port("out", (XT3, YM, -10.0), (0, 0, 1), 0.0, (0, 1, 0))
+    # G-03 vent: hangs under tee 3, flow up, the coil toward -y (the plate: toward +y it reached into #357's 6U laser
+    # chassis, and toward +x into FT-1V's feed line at x -330; #363's merge); a breather on its inlet, facing down
+    g3 = GP_.asco_8262().at_port("out", (XT3, YM, -10.0), (0, 0, 1), 0.0, (0, -1, 0))
     lay.part("Gas panel: vent valve G-03, 24 VDC NC, air in through a breather (ASCO 8262G022)", g3, "G7")
     c3 = mconn(g3.ports["out"])
     lay.part("Gas panel: G-03 fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)", c3, "G7")
@@ -707,7 +709,9 @@ def cube_inside(zbed, xs_r):
     return lay, fa, fb
 
 
-VALVE_UP, VALVE_LEVER = (0, 0, 1), "+x"      # FT-1V's 4123K45: its stem's direction, and its lever over the outlet
+VALVE_UP, VALVE_LEVER = (-1, 0, 0), "+x"     # FT-1V's 4123K45, standing on the elbow: its stem toward -x (over the
+                                             # laser), its lever up along the outlet (#363)
+PUMP_RUN_Z = 380.0                           # FT-1V bellows: its run over the laser to the pump (#363)
 
 
 def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
@@ -736,13 +740,18 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
     (y1_, z1_), (y2_, z2_) = kf_left
     p1 = G.Port((xs_l, y1_, z1_), (-1, 0, 0), "kf", 25)
     kf_joint(lay, "FT-1V pump nipple on the left plate", p1)
-    # a 4 in. nipple takes the valve out past the gantry's left frame (x -310 to -265), where its lever can swing
-    nip = face_to(GP_.kf25_nipple(101.6), "a", p1, up=(0, 0, 1))
-    lay.part("FT-1V pump line: KF25 full nipple, 4 in. (class)", nip, "E3")
-    kf_joint(lay, "FT-1V pump valve on the nipple", nip.ports["b"])
-    va = face_to(GP_.mcm_4123K45(VALVE_LEVER), "a", nip.ports["b"], up=VALVE_UP)
+    # #363: a 3 in. nipple takes the line out past the gantry's left frame (x -310 to -265), a KF25 elbow turns it up
+    # before the laser's chassis (its right end x -372.4, its top z -6.6; #357's 6U chassis), and the valve stands on
+    # the elbow, so neither the valve nor the bellows crosses the laser (the 4 in. nipple's line ran through its top)
+    nip = face_to(GP_.kf25_nipple(76.2), "a", p1, up=(0, 0, 1))
+    lay.part("FT-1V pump line: KF25 full nipple, 3 in. (class)", nip, "E3")
+    kf_joint(lay, "FT-1V pump elbow on the nipple", nip.ports["b"])
+    el = face_to(GP_.kf25_elbow(), "a", nip.ports["b"], up=(0, 0, 1))
+    lay.part("FT-1V pump line: KF25 90 deg elbow, turning up (class)", el, "E3")
+    kf_joint(lay, "FT-1V pump valve on the elbow", el.ports["b"], wing=(0, 1, 0))
+    va = face_to(GP_.mcm_4123K45(VALVE_LEVER), "a", el.ports["b"], up=VALVE_UP)
     lay.part("FT-1V pump isolation valve, KF25, lever (McMaster 4123K45)", va, "E3")
-    kf_joint(lay, "FT-1V pump valve to the bellows", va.ports["b"])
+    kf_joint(lay, "FT-1V pump valve to the bellows", va.ports["b"], wing=(0, 1, 0))
     zf = zb - FLOOR_DROP
     pu = GP_.mcm_4396K21()
     ip = pu.ports["intake"].p
@@ -758,10 +767,11 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
                                                                          "b": fb_.bodies["stub"]},
                                                                    {"a": GP_.SS, "b": GP_.SS}), "E3")
     a, b = np.array(fa_.ports["tube"].p), np.array(fb_.ports["tube"].p)
-    hs = G.hose_bent([tuple(a), (x_in, a[1], a[2]), tuple(b)], 36.5, 25.4, 190.5, 190.5, "bellows")
+    hs = G.hose_bent([tuple(a), (a[0], a[1], PUMP_RUN_Z), (x_in, a[1], PUMP_RUN_Z), tuple(b)], 36.5, 25.4, 190.5,
+                     190.5, "bellows")                       # #363: up from the valve, over the laser, down to the pump
     lay.route("FT-1V bellows hose, KF25, 1 in. ID, 304 (McMaster 3497N23), length set by the route", hs, "E3", GP_.SS)
-    lay.notes.append(f"FT-1V's bellows runs {hs.length / 25.4:.0f} in. from the valve over the bench's left edge "
-                     "down to the pump on the floor; 3497N23 is 24 in. (McMaster's page), so the drawn run needs a longer "
+    lay.notes.append(f"FT-1V's bellows runs {hs.length / 25.4:.0f} in. from the valve up, over the laser and the "
+                     "bench's left edge, down to the pump on the floor; 3497N23 is 24 in. (McMaster's page), so the drawn run needs a longer "
                      "one, or the pump nearer the cube.")
     # the gauge on the second port: KF25-KF16 reducer, KF16 joint, PVG-500
     p2 = G.Port((xs_l, y2_, z2_), (-1, 0, 0), "kf", 25)

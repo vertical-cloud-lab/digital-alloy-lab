@@ -188,6 +188,29 @@ def kf25_tee():
     return GP("kf25_tee", {"tee": s}, {"tee": SS}, ports, [])
 
 
+src("kf25_elbow", vendor="KF hardware class (Pfeiffer, Kurt J. Lesker, Ideal Vacuum)", pn="KF25 90 deg elbow",
+    grade="C", read="2026-12-10", url="https://www.mcmaster.com/products/kf-fittings/", price="est. $30-60",
+    dims="two KF-25 weld stubs (kf_weld_stub) at 40 mm center to face, 90 deg apart, on 1 in. tube with a rounded "
+    "corner: the class's usual short-radius size, not read from a drawing (#363's merge: it turns FT-1V's pump line "
+    "up past the laser's right end)", license="our geometry")
+
+
+def kf25_elbow(c=40.0):
+    """KF-25 90 deg elbow: face 'a' at z -c facing -z, face 'b' at x +c facing +x (c center to face)."""
+    k = VP.KF_REAL[25]
+    ro, ri = k["to"] / 2, k["ti"] / 2
+    sph = lambda r: cq.Workplane().sphere(r).val()                          # noqa: E731
+    # built with the branch along +y as kf25_tee's (a stub turned about y fuses into an invalid solid), then turned
+    body = fuse([cyl(ro, (0, 0, -c + 12.0), (0, 0, 1), c - 12.0), cyl(ro, (0, 0, 0), (0, 1, 0), c - 12.0), sph(ro)])
+    fl = [VP.kf_weld_stub(25, 12.7).rotate(V(0, 0, 0), V(1, 0, 0), 180).translate(V(0, 0, -c)),
+          VP.kf_weld_stub(25, 12.7).rotate(V(0, 0, 0), V(1, 0, 0), -90).translate(V(0, c, 0))]
+    s = fuse([body] + fl)
+    s = s.cut(fuse([cyl(ri, (0, 0, -c - 1), (0, 0, 1), c + 1), cyl(ri, (0, 0, 0), (0, 1, 0), c + 1), sph(ri)]))
+    s = s.rotate(V(0, 0, 0), V(0, 0, 1), -90)                               # the branch +y -> +x
+    ports = {"a": Port((0, 0, -c), (0, 0, -1), "kf", 25), "b": Port((c, 0, 0), (1, 0, 0), "kf", 25)}
+    return GP("kf25_elbow", {"elbow": s}, {"elbow": SS}, ports, [])
+
+
 # ==================================================================================================
 # McMaster 4123K45: KF-25 manual ball valve (E3: the pump's isolation valve)
 # ==================================================================================================
@@ -867,7 +890,7 @@ def kf25_blank_feedthrough(tube=0.25, stub_out=40.0, stub_in=40.0):
 src("kf25_nipple", vendor="KF hardware class (Kurt J. Lesker, MDC, Ideal Vacuum)", pn="KF25 full nipple, 4 in. face to face",
     grade="B", read="2026-12-10", url="https://www.mcmaster.com/5786N23/", price="est. under $100 (in parts.csv E3)",
     dims="two KF25 flanges with the 5786N23's measured profile (ISO 2861: Ø40 rim, 15 deg back taper) on Ø25.4 tube, "
-    "101.6 face to face", license="our geometry")
+    "101.6 face to face (FT-1V draws the 3 in., 76.2, since #363)", license="our geometry")
 
 
 def kf25_nipple(L=101.6):

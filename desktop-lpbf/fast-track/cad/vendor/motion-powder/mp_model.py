@@ -296,8 +296,10 @@ def _piston(R, c):
     zb = c["zb"]
     # over the bracket plate and the back base rail (y <= 193.3), then down to the bench behind it and away from the
     # frame, beside the 48 V cable (15.6 apart: the two once ran parallel 1.7 apart and crossed, 1255 mm3)
-    y_dn = 222.0
-    away = V(60.0, 150.0, 0.0)
+    # #363's merge: the USB cable runs +x toward the PC and the 48 V cable -x toward the PS14S (now on the bench's
+    # front-left corner), 15 mm apart in y; toward +y (60, 150) both ran into #351's AO 3000 (x -140 to 20, y 255 on)
+    y_dn, y_dn_p = 222.0, 237.0
+    away, away_p = V(45.0, 0.0, 0.0), V(-45.0, 0.0, 0.0)
     usb, r_u, _ = Z.cable([ex, V(ex.x, y_dn, ex.z), V(ex.x, y_dn, zb + 2.25), V(ex.x, y_dn, zb + 2.25) + away],
                           Z.M8_PLUG["cable_d"], R_FIXED)
     # the chain cordset from the box arrives on "M8 female (next)" through a field-wireable M8 male plug
@@ -308,8 +310,8 @@ def _piston(R, c):
     t0 = W(tb["mouth"])
     pl_, pw_w, ph_ = Z.MSTB_PLUG
     tbp = cq.Solid.makeBox(pw_w, pl_, ph_, V(t0.x - pw_w / 2, t0.y, t0.z - ph_ / 2))
-    pw_, r_p, _ = Z.cable([V(t0.x, t0.y + pl_, t0.z), V(t0.x, y_dn, t0.z), V(t0.x, y_dn, zb + 2.5),
-                           V(t0.x, y_dn, zb + 2.5) + away], 5.0, 25.0)
+    pw_, r_p, _ = Z.cable([V(t0.x, t0.y + pl_, t0.z), V(t0.x, y_dn_p, t0.z), V(t0.x, y_dn_p, zb + 2.5),
+                           V(t0.x, y_dn_p, zb + 2.5) + away_p], 5.0, 25.0)
     c["vsr_cables"] = dict(usb_rmin=round(r_u, 1), power_rmin=round(r_p, 1))
     R.swap("X-VSR20A M8 cable", _comp([pl, usb]), "the old cable left the knob; now the X-USBDC's plug on the "
            f"'prev' receptacle, its cable to the PC (least bend {r_u:.1f} mm)",

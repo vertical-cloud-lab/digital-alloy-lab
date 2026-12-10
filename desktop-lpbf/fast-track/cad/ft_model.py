@@ -1158,12 +1158,28 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     hcab = polyline_pipe([(xe - 57.0, yk, hb + 140), (xe - 75.0, yk, hb + 200), (xe - 75.0, yk + 60, hb + 240)], 4.0)
     add("Head cables and hoses (DB-9, DB-25, water, air)", hcab, C["cable"], "L7", "optics")
     if monitoring and mon("MON4"):                     # the real branch (vendor/monitoring/mon_parts.py, issue 353)
-        xm4 = xb0 - 11.0     # #348's note: past the input mirror's kinematic mount on the block's chamfer, so the branch
-        # starts 11 mm further out, on an SM1 adapter in the mount's oval window (#363's merge)
-        for nm, sh, ck, pid, op in MOP.photodiode_parts((xm4, y_in, z_in))[0]:
+        # #348's note: the input mirror's kinematic mount sits on the block's chamfer, so the branch starts past it (the
+        # mount's -x end is 11 mm out). Straight out along -x from there the detector reached #362's left diagonal
+        # brace, so (#363's merge) MK-22a stands 17 mm off the block's back face on two standoffs in its upper M4
+        # holes, a 30 mm cage cube on its -x face turns the light up with a 45 deg mirror, and the branch (tube,
+        # filters, lens, cage, ST1XY-S, PDA36A2) stands on the cube's top
+        g4, c4 = 17.0, 41.0
+        xp4 = xb0 - g4
+        r4 = MOP.photodiode_parts((xp4, y_in, z_in))[0]
+        nm, sh, ck, pid, op = r4[0]
+        add(nm.replace(" on the mirror block", ", 17 mm off the mirror block"), sh, C[ck], pid, "monitoring", opacity=op)
+        add("Photodiode branch standoffs: 2 x Ø6 x 17, M4, MK-22a to the mirror block's back face (est.; MON4)",
+            comp([cyl(3.0, (xb0 - g4, y_in + s4 * 22.0, z_in + 22.0), "x", g4) for s4 in (-1.0, 1.0)]), C["ss"],
+            "MK-22", "monitoring")
+        xc4 = xp4 - 8.0 - c4 / 2
+        cb4 = box(xc4 - c4 / 2, xc4 + c4 / 2, y_in - c4 / 2, y_in + c4 / 2, z_in - c4 / 2, z_in + c4 / 2)
+        cb4 = cb4.cut(cyl(12.8, (xc4 + c4 / 2 + 1, y_in, z_in), (-1.0, 0.0, 0.0), c4 / 2 + 1)).cut(
+            cyl(12.8, (xc4, y_in, z_in), "z", c4 / 2 + 1))
+        add("Photodiode branch fold: 30 mm cage cube, 45 deg turning mirror, Ø1 in. silver (Thorlabs CM1-P01 class, "
+            "est.; MON4)", cb4, C["thor"], "MON4", "monitoring")
+        for nm, sh, ck, pid, op in MOP.photodiode_parts((xc4, y_in, z_in + c4 / 2), axis=(0.0, 0.0, 1.0),
+                                                        up=(-1.0, 0.0, 0.0))[0][1:]:
             add(nm, sh, C[ck], pid, "monitoring", opacity=op)
-        add("Photodiode branch: SM1 adapter in the input mirror mount's oval window, 11 mm (Thorlabs SM1 class, est.; MON4)",
-            tube(15.25, 12.7, (xm4, y_in, z_in), "x", 11.0 - 0.5), C["thor"], "MON4", "monitoring")
 
     # ---------------- S1: target on the deck plate, the deck on the support rails ----------------
     # the box's deck (S1 on) is 306 mm long: it carries the whole X-LSM150B and reaches the box's four panel studs;

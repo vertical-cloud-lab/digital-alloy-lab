@@ -31,7 +31,7 @@ flowchart LR
   TEE --> CB["CB75 check valve, flow down"] --> HEPA["HEPA 5169K72, 9179K14 element"] --> G06["G-06 percent O2, OX-6, at the discharge"]
   CB -->|"1/8 NPT tap, 1/4 in. PTFE"| G04["G-04 trace-cell valve, NC"] --> G05["G-05 Alpha Omega 3000, trace O2"]
   subgraph VAC["FT-1V vacuum, cube left and back plates"]
-    K1["KF25 port"] --> NIP["KF25 nipple, 4 in."] --> V["4123K45 ball valve, by hand"] -->|"3497N23 bellows"| PUMP["4396K21 rotary-vane pump"]
+    K1["KF25 port"] --> NIP["KF25 nipple, 3 in."] --> ELB["KF25 elbow, up"] --> V["4123K45 ball valve, by hand"] -->|"3497N23 bellows"| PUMP["4396K21 rotary-vane pump"]
     K2["KF25 port"] --> RED["KF25-KF16 reducer"] --> PVG["PVG-500 Pirani gauge, RJ45"]
     K3["2 x KF25 ports"] --> FTH["9C-K25 electrical feedthroughs"]
   end

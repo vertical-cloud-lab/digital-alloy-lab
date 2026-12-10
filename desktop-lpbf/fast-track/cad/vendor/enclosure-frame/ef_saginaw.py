@@ -228,5 +228,7 @@ HINGE_PIN = (S["W"] / 2 - 9.4, 117.6 - Z_FLOOR)   # (y, z) of the L-pins' axis i
 # Ours (#350): Saginaw's one latch sits 88 mm off the box's centre line, which on our layout is 44 mm from the window's
 # centre, under the window stack and inside the door's window bore; two of the same latch at the door's front corners,
 # +-120 mm along the edge (STEP y), clear it. The two back panel studs sit under the X-LSM150B's ends: cut off flush.
-LATCHES = (-120.0, 120.0)
+# #363's merge: the -x latch moves 40 mm further out, to -160: at -120 its bezel stood under #352's layer-camera post
+# foot (MK-20a, Ø30 on the door at about x -150 to -160, y -66), 360 mm3 in FT-1
+LATCHES = (-160.0, 120.0)
 KEEP_STUDS = (2, 3)                                # the front pair in the model's frame (STEP x > 0: the latch side)

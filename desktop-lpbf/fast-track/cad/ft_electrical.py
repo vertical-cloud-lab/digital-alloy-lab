@@ -491,13 +491,16 @@ def fan(out, M, state, parts):
 
 
 # ------------------------------- the stack light -------------------------------
-def stack(out, M, state):
+def stack(out, M, state, parts=None):
     """The stack light (PATLITE LR4, direct mount) on a 3 mm aluminum plate bolted to the back-right post's top (where
     the model had its emission lamp), set out behind the post so its cable drops straight down past it."""
     xc, yc = M.P["deck_c"]
     x = xc + 260.0
     y = yc + M.P["rail_dy"]
     z_top = M.P["lens_ffl"] + M.P["dz_cube"] + 90.0 + 15.0 + 10.0
+    up = _bb(parts or [], "Gantry uprights")
+    if up is not None:                 # #363's merge: #362's posts stand 20 mm taller; the plate sits on their top
+        z_top = up.zmax
     xs, ys = x + 45.0, y                            # the light's axis, 45 out from the post's center (+x), clear
     plate = G.box(x - 15.0, xs + 25.0, y - 25.0, y + 25.0, z_top, z_top + 3.0)   # of the cables rising behind it
     sp = CAT.SPEC["stack_light"]
@@ -545,8 +548,8 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
     b = plug("E", head["db9"], (1, 0, 0), "pm15", "+-15 V plug at the head (DB-9)", "L6")
     x9 = head["db9"][0][0]
     g = gl["pm15"][0]
-    cable(out, "pm15", gl["pm15"], b, [(g[0], g[1], -30.0), (330.0, g[1], -30.0), (260.0, 212.0, 60.0),
-                                       (260.0, 212.0, ztop + 15.0), (x9, 212.0, ztop + 15.0),
+    cable(out, "pm15", gl["pm15"], b, [(g[0], g[1], 50.0), (260.0, 212.0, 50.0),     # #363: at z 50, over the exhaust
+                                       (260.0, 212.0, ztop + 15.0), (x9, 212.0, ztop + 15.0),   # tee (FT-1V's to 33.6)
                                        (x9, -310.0, ztop + 15.0), (x9, -310.0, zh)],
           ends=("cabinet, HDR-150-15 pair", "head POWER IN"))
     # -- the head's hoses: forward, along the front beam to the right, down past the right front post, under the
@@ -593,14 +596,18 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
               ends=("interlock station", "cabinet terminals"))
         sp = stk["cable"][0]
         g = gl["stack"][0]
-        cable(out, "stack", stk["cable"], gl["stack"], [(sp[0], sp[1], -100.0), (g[0], g[1], -100.0)],
+        cable(out, "stack", stk["cable"], gl["stack"], [(sp[0], sp[1], 40.0), (345.0, sp[1], 40.0),     # #363: past
+                                                        (345.0, sp[1], -100.0), (g[0], g[1], -100.0)],  # exhaust line 1
               ends=("stack light", "cabinet terminals"))
         ip = ((-350.0, 345.0, lz), (1.0, 0.0, 0.0))
         b = plug("E", ip, (0, 1, 0), "interlock", "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to "
                  "be mapped on arrival)", "S1")
         g = gl["interlock"][0]
-        cable(out, "interlock", gl["interlock"], b, [(g[0], g[1], -60.0), (-180.0, g[1], -60.0),
-                                                     (-180.0, 345.0, lz)], ends=("G9SE 13-14, 23-24", "laser"))
+        # #363's merge: at z -60 as before, under the cables at the cabinet's glands (above it, it crossed the
+        # well-block cable's riser at (485, 310)), then up over #351's AO 3000 and its handle at z 25, under nothing
+        cable(out, "interlock", gl["interlock"], b, [(g[0], g[1], -60.0), (120.0, g[1], -60.0), (30.0, g[1], 25.0),
+                                                     (-200.0, g[1], 25.0), (-200.0, 345.0, lz)],
+              ends=("G9SE 13-14, 23-24", "laser"))
     if c["heat"]:
         tb = _bb(parts, "Lead terminal block")
         if tb is not None:
@@ -612,8 +619,9 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
             y1 = min(-113.0, st[0][1] - 67.0)       # the first turn square (FT-0's block sits 6 further forward:
             cable(out, "heater", st, gl["heater"], [(st[0][0], y1, zc),       # turning back it bent at 64 of 66 mm)
                                                     (st[0][0] + 80.0, y1, -235.0),
-                                                    (305.0, -113.0, -235.0), (305.0, 230.0, -235.0),
-                                                    (305.0, 230.0, -75.0), (g[0], g[1], -75.0)],
+                                                    (350.0, -113.0, -235.0), (350.0, 230.0, -235.0),   # #363: x 350,
+                                                    (350.0, 230.0, -75.0), (g[0], g[1], -75.0)],      # past the HEPA
+                                                    # (FT-1V's sits 15 mm further +x: its bail clips to x 336)
                   ends=("lead terminal block", "cabinet: SSRs, MCC 134, SOLO"))
             tbn = next(p.name for p in parts if p.name.startswith("Lead terminal block"))
             out.contact(CABLE["heater"]["what"], tbn, "the harness's plug in the lead terminal block: on the rod-end "
@@ -623,13 +631,18 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
             gx = M.P["lead_x"]
             st = out.wb_port if getattr(out, "wb_port", None) else ((gx, gb.ymax + 11.0, -10.0), (0.0, 1.0, 0.0))
             g = gl["block"][0]
-            cable(out, "heater", st, gl["block"], [(gx, g[1], -10.0), (g[0], g[1], -10.0)],
+            # #363's merge: turn along the AO 3000's front edge (its handle from y 300), climb over the PTFE sample
+            # line and the exhaust tee, and rise into the cabinet's gland (each bend at the cable's 66 mm)
+            cable(out, "heater", st, gl["block"], [(gx, 290.5, -10.0), (130.0, 290.5, -10.0), (240.0, 290.5, 35.0),
+                                                   (g[0], g[1], 35.0)],
                   name="Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
                   ends=("back-wall gland", "cabinet"))
     if fanp is not None:
         f = fanp["leads"]
         g = gl["fan"][0]
-        cable(out, "fan", f, gl["fan"], [(f[0][0] + 60.0, f[0][1] + 40.0, -40.0), (g[0], g[1], -40.0)],
+        cable(out, "fan", f, gl["fan"], [(f[0][0] + 60.0, f[0][1] + 40.0, f[0][2]),     # #363: level, then up to
+                                         (f[0][0] + 60.0, f[0][1] + 40.0, 45.0),        # z 45, over the exhaust
+                                         (g[0], g[1], 45.0)],                           # tee and the PTFE line
               ends=("fan", "cabinet 24 V"))
 
 
@@ -653,7 +666,7 @@ def apply(parts, state, bed=None, piston="zaber", monitoring=True, lid_open=Fals
     head = _head_ports(M, state)
     stk = stn = None
     if c["safety"]:
-        stk = stack(out, M, state)
+        stk = stack(out, M, state, parts)
         stn = station(out, zb)
     fanp = fan(out, M, state, parts) if c["fan"] else None
     gb = _bb(parts, "IP68 cable glands M16")
@@ -667,8 +680,9 @@ def apply(parts, state, bed=None, piston="zaber", monitoring=True, lid_open=Fals
                 out.wb_port = g.ports["out"]
     if c["zaber"]:
         br = SUP.desktop_brick("ps14s")
-        # on the bench behind the box's left end, its DC cord to the X-VSR20A's M8 cable (est. place)
-        out.item(br.placed((-250.0, 330.0, zb), (1, 0, 0), (0, 0, 1)), "Zaber PS14S-48V37 supply (C5)", "C5", "bench")
+        # on the bench's front-left corner (#363's merge: behind the box's left end it stood in the AO 3000 and G-04,
+        # which #351 put there), its DC cord along the base frame to the X-VSR20A's terminal block (est. place)
+        out.item(br.placed((-310.0, -352.0, zb), (1, 0, 0), (0, 0, 1)), "Zaber PS14S-48V37 supply (C5)", "C5", "bench")
     harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp)
     LAST[state] = dict(cables=out.cables, notes=out.notes, contents=c)
     PLUGS[state] = out.plugs

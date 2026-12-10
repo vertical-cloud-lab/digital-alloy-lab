@@ -64,5 +64,6 @@ They are in [`../../README.md`](../../README.md#the-monitoring-parts-drawn-to-th
 - MON4 restacked to the real parts (the P500K in the PDA36A2's adapter, 2.69 from the die);
 - 0 clashes in every state, the AE hold-down off MK-15's top face, the PDA36A2 clear of the gantry brace;
 - the beam tube's −x half-shell past MK-19b;
+- #363's merge: #357 put the input mirror's kinematic mount on the block's chamfer and #362 pivoted the gantry's braces, so MON4 now folds up: MK-22a 17 mm off the block's back face on two Ø6 standoffs, a 30 mm cage cube with a 45° turning mirror (Thorlabs CM1-P01 class, estimate) on its −x face, and the branch standing on the cube's top (`ft_model.py`). The return is collimated there, so the extra 66 mm of path moves no focus;
 - the sight lines;
 - L9b at S2 ([`FIDELITY.md`](FIDELITY.md#l9b-the-step-response-fixture-at-s2-new-issue-353s-extension-e4)).

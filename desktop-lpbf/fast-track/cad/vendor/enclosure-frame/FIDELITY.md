@@ -78,7 +78,7 @@ sizes) had wrong, and what it broke:
   (`ft_model.door_hinge()`), not about the door's back top edge.
 - **Saginaw's one latch is 57 mm in from the door's front edge, at the middle of its length:** on our layout that is
   44 mm from the window's centre, under the Ø120 window stack and inside the door's window bore. The door can't carry
-  both. We use two of the same latch, SCE-DLSBB, at ±120 mm along the latch edge, each in a 20.1 mm square cutout we
+  both. We use two of the same latch, SCE-DLSBB, at -160 and +120 mm along the latch edge (#363's merge moved the -x one out from -120, clear of the layer camera's post foot), each in a 20.1 mm square cutout we
   make in the door (Saginaw's own cutout falls in the window bore). The cams turn a quarter turn before the lid opens
   (`ft_model.open_door`).
 - **The panel studs are 3/8-16 collar studs**, the collar Ø15.87 with its top 12.7 mm off the floor and the thread to
