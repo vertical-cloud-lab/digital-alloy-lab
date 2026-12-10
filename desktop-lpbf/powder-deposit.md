@@ -17,10 +17,10 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
   whole stroke, so that is **~7.7 g a stroke for a 0.31 g layer (25×)**. The overflow cup and slot fill in about 4
   layers, and the hopper is empty after about 23. The Ø40's lips sit 2 mm up, so it drags out a sheet twice as
   thick: ~6.5 g a stroke for a 0.07 g layer (~100×).
-- **With the motor off, the slit arches and nothing comes out.** The motor is a valve, not a meter: raised so that
+- **With the motor off, a cohesive lot arches across the slit and nothing comes out.** The motor is a valve, not a meter: raised so that
   nothing bridges to the bed, the shaken slit pours at a free-flowing powder's rate (146 mg/mm/s), and no voltage
   sits in between. That holds for the base lot (Γ 1). A free-flowing lot (Γ 0.5) holds for ~0.2 s and then leaks
-  as fast as with the motor on, so a lot like that needs a shutter under the slit.
+  as fast as with the motor on, so a lot like that needs a shutter under the slit (~$20–40).
 - **So dose by time: pulse the vibrator and brake it.** Braked 0.15 s after switching on, the slit lays 10.8 mg/mm
   over the first 12 mm of travel and then arches: **0.60 g a stroke, 2.0× a layer** (braked at 0.3 s, 0.95 g). ftctl's
   relay lets the motor coast for 0.46 s, through the arm's first mode. Wired so its NC contact shorts the motor, the
@@ -36,7 +36,8 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
   (23 % in holes).
 - **Against a doser on a gantry ([#347](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/347)):** the
   hopper isn't short of powder, so a gantry doser would buy closed-loop dose control and independence from the lip
-  gap, for another axis and a few seconds a layer. Try the pulse first; bench check 3 (section 10) decides.
+  gap and the lot's flowability, for another axis and a few seconds a layer. Try the pulse first (with a shutter if
+  the lot is free-flowing); bench checks 1 and 3 (section 10) decide.
 
 ## 1. How it was modeled
 
@@ -419,14 +420,14 @@ stroke at l = 2 is among the jobs; it is the run that would settle what the pile
 
 As drawn, the trouble is the opposite of the one the issue feared: the hopper isn't short of powder, it can't stop
 laying it. Every remedy below follows from three DEM results: the bed drags out a sheet as thick as the lip gap while
-the motor runs at any voltage; the slit arches shut when the motor is off; and with the stage still, the outflow
+the motor runs at any voltage; the slit arches shut when the motor is off (for the base lot; a free-flowing one leaks); and with the stage still, the outflow
 chokes itself on its own heap.
 
 | Remedy | What changes | Effect (DEM, T3, Γ 1) | Cost |
 |---|---|---|---|
 | **1. Pulse the vibrator and brake it** | ftctl switches VIBRATOR off ~0.15 s after switching it on; the motor is braked, not left to coast | braked 0.15 s after switching on: 10.8 mg per mm of slit, 0.60 g a stroke (2.0×), laid over the first 12 mm of travel and then nothing; braked at 0.3 s, 0.95 g (3.1×) | a few lines in `supervisor.py`; $0 if the relay is a changeover type, ~$10 for an H-bridge board with a brake mode |
 | 2. Dose with the stage still | vibrator on for 0.3 s at the park, off, then the stroke | 0.18 g per dose (0.6 of a layer), set by the heap's geometry, not by time; two or three doses a layer, a few mm apart | $0; ~1–1.5 s per layer |
-| 3. Lower the back lip | the sheet follows the gap | 0.5 mm: 16 mg/mm/s, 3.2 g per whole stroke (10×) | re-bend MK-28 or rivet on a shim strip, $0–20; on its own, not enough |
+| 3. Lower the back lip | the sheet follows the gap | 0.5 mm: 16 mg/mm/s, 3.2 g per whole stroke (10×). The Ø40's lips, 2 mm up, are why it lays ~100× (section 4): bringing them to 1 mm or less matters more there | re-bend MK-28 or rivet on a shim strip, $0–20; on its own, not enough |
 | 4. Run at 6 V | PWM or a buck module | the cord stays off the bed (8–83 µm); the sheet barely changes (32 against 39 mg/mm/s) | ~$5–10 |
 | 5. Carry the cord on the carriage | the cord stops shaking with the hopper | needed only if the motor runs while the cord is over the plate | a new bracket, ~$20–50 |
 | 6. A shutter under the slit | a spring-closed slide, opened by a small solenoid, like PR 266's reservoir shutter | backs up remedy 1 for a lot that doesn't arch with the motor off (the DEM's free-flowing lot, Γ 0.5, doesn't: it holds ~0.2 s, then leaks at 36–40 mg/mm/s, so a lot like that needs this) | ~$20–40 |
@@ -495,12 +496,13 @@ In order, cheapest first. Each takes the machine as drawn, a scale reading 0.01 
 
 1. **Motor off, one stroke.** Fill the hopper, put the plate at the powder plane, and run one stroke with the
    vibrator off. Expect a lump of ~0.1 g and nothing after it. A stripe along the stroke means the lot is free-flowing
-   enough to be dragged out without vibration, and the pulse in section 8 then needs a shutter.
+   enough to be dragged out without vibration (the DEM's Γ 0.5 lot lays ~7 g), and the pulse in section 8 then
+   needs a shutter.
 2. **Motor on, one stroke, cord lifted.** Weigh what lands on the plate and the deck: the DEM says ~7.7 g per stroke
    at 12 V, a sheet about as thick as the lip gap. Measure the lip gap along the slit with feeler gauges first. The
    sheet follows it.
-3. **The pulse.** Vibrator on for 0.3 s from the left park, braked, then the stroke with the motor off. Weigh the
-   slab before the cord gets to it, 20 times (`ftctl.commission.dose_spread_test` weighs the overflow, which works
+3. **The pulse.** Vibrator on for 0.15 s from the left park, braked, then the stroke with the motor off (the DEM
+   says ~0.6 g). Weigh the slab before the cord gets to it, 20 times (`ftctl.commission.dose_spread_test` weighs the overflow, which works
    too once the dose is small). Compare the mean and CV with section 8, and repeat with the hopper full and a
    quarter full.
 4. **The shake.** A MEMS accelerometer (ADXL345 class, ±16 g) on the hopper's far end at 6, 7.5, 9 and 12 V, full
@@ -525,6 +527,13 @@ results land in `analysis/out/powder/deposit/`.
   `python hopper_dem.py run --case "t3_12V__l=6__t_end=0.4__z_top=0.007__pos=far"`, and `pos=near`.
 - **The pulse at real size and its scatter.** One coarse run per setting so far. GPU: `t3_12V__t_off=0.3__t_end=0.6`.
   The scatter from stroke to stroke needs the bench (check 3).
+- **A 6 V pulse** (a weaker shake might ring down with a smaller tail): queued but not started before the cut-off:
+  `python hopper_dem.py run --case "t3_6V__l=6__t_end=0.6__z_top=0.007__t_off=0.25"`.
+- **A free-flowing lot under lower lips, or behind a shutter.** Whether lips 0.5 mm up stop the Γ 0.5 leak:
+  `python hopper_dem.py run --case "t3_off__l=6__t_end=0.4__z_top=0.007__gamma_w=0.5__z_lip=0.0005"`. A shutter
+  needs a new moving wall in `hopper_dem.py`.
+- **The Ø40 with its lips lowered.** Its 2 mm lip gap doubles the sheet; at 1 mm it should lay like the T3:
+  `python hopper_dem.py run --case "d40_12V__l=6__t_end=0.4__z_top=0.007__t_off=0.15__z_lip=0.001"`.
 - **A brush that is a brush.** The rigid-tuft model combed through the pile (section 5). A dense brush of bending
   fibers (bonded chains, or tufts on springs) is new code in `spread_dem.brush_lines()`.
 - **The full machine's roller.** Its flutes aren't drawn, so there is nothing to run until they are.
