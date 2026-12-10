@@ -27,14 +27,9 @@
    null
   ],
   [
-   "H3_primed",
-   "/tmp/venv/bin/python heap_push.py run --line L3_micro_primed --name H3_primed --np 2 --E 2e6 --stroke 60",
-   "../out/dem/L3_micro_primed.json"
-  ],
-  [
-   "H2_micro",
-   "/tmp/venv/bin/python heap_push.py run --line L2_micro_line --name H2_micro --np 2 --E 2e6 --stroke 60",
-   "../out/dem/L2_micro_line.json"
+   "H6_sine24",
+   "/tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,24 --name H6_sine24 --np 2 --stroke 120",
+   null
   ]
  ]
 }

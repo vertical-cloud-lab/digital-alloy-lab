@@ -106,8 +106,14 @@ def heap_decay(name):
     syn = H["meta"].get("synthetic")
     e = np.array(H["edges"])
     yc = 0.5 * (e[1:] + e[:-1])
-    if syn:
-        lam = float(syn[2])
+    lam = float(syn[2]) if syn else None
+    if not syn and H["meta"].get("line"):
+        # a line the twin laid: follow its surges (one per start), if they are long enough to stand out of the noise
+        lp = os.path.join(OUT, f"{H['meta']['line']}_line.json")
+        if os.path.exists(lp):
+            lw = json.load(open(lp))["pulse_wavelength_mm"]["per_start"]
+            lam = float(lw) if lw >= 8.0 else None
+    if lam:
         rows = []
         for r in H["rows"]:
             prof = np.array(r["profile"])
@@ -193,7 +199,7 @@ def main():
         if "sine" in h:
             tr = [x["travel_mm"] for x in h["sine"]["rows"]]
             am = [x["amp"] for x in h["sine"]["rows"]]
-            c.plot(tr, am, "o-", color=COL[k % 5], ms=3, label=f"{h['name']}: λ {h['sine']['lam_mm']:g} mm")
+            c.plot(tr, am, "o-", color=COL[k % 5], ms=3, label=f"{h['name']}: λ {h['sine']['lam_mm']:.3g} mm")
             if h.get("D_level"):
                 tt = np.linspace(0, max(tr), 100)
                 lam = h["sine"]["lam_mm"]

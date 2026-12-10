@@ -404,13 +404,14 @@ short-fed.
 |---|---|---|---|---|---|---|---|---|
 | cord, S1 | 80 | 0.2 | 1.8 | 0.23 | 18.5 | 68 % | 0.7 % | 21 |
 | cord, S3: short-fed | 80 | 0.2 | 0.7 | 0.22 | 17.6 | 65 % | 1.9 % | 22 |
+| cord, S5 | 60 | 0.2 | 1.8 | 0.22 | 13.9 | 55 % | 3.6 % | 20 |
 | cord, S4: cohesive | 80 | 1.0 | 1.8 | 0.13 | 11.5 | 41 % | 18 % | 24 |
 | HSS blade (#260), for comparison | 60 / 100 | 0.2 | 1.8 | 0.20 / 0.24 | 12.1 / 23.6 | 51 / 77 % | 3.9 / 0.3 % | 18 / 25 |
 | HSS blade (#260), cohesive | 60 / 100 | 1.0 | 1.8 | 0.12 / 0.11 | 7.7 / 11.2 | 31 / 38 % | 25 / 24 % | 17 / 26 |
 | still cord (#346) | 40 | 1.0 | – | 0.22 | 12.1 | 44 % | 11 % | 21 |
 
-The cord lays as well as the HSS blade at the same gap: its 80 µm sits between the blade's 60 and 100 in every
-measure, at either cohesion. Its 1.5 mm radius, twice the blade's nose, makes no difference that the strip can see. One pass leaves a
+The cord lays as well as the HSS blade at the same gap: at 60 µm a little better than the blade at 60 (55 against
+51 % covered), and at 80 µm between the blade's 60 and 100 in every measure, at either cohesion. Its 1.5 mm radius, twice the blade's nose, makes no difference that the strip can see. One pass leaves a
 loose layer, 0.22–0.23 of the gap's volume, and a third of the plate bare between particles but almost no holes
 wider than D50. That is the same for any feeder, since the layer is the cord's. A short-fed stretch at 0.7 is hardly
 worse, because one pass takes only ~0.46 of a 0.5-packing layer's powder: what runs short first is the heap's
