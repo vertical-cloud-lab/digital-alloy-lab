@@ -9,10 +9,12 @@ simulates the hopper the same day; §5 compares the two.
 
 ## Short answer
 
-- **A doser can lay an even line, but not the rig's tube.** The rig's tube gives one ~200 mg surge a turn, and its
-  line has a CV of 31 % at 5 mm (DEM, L1). A smaller **line tube** (Ø10 bore, two starts, Ø2.5 exit) at 120 rpm lays
-  13–14 mg/mm at 20 mm/s, a surge every 5 mm. Once it runs, its line is even to the DEM's counting noise at 1 to 10 mm
-  (L2–L4). It is the metering end of a stepped tube that holds ~100–150 g, about half to three-quarters of a build.
+- - **A doser can lay an even line, but the rig's tube lays a lumpy one.** The rig's tube gives one ~200 mg surge a
+  turn, and its line has a CV of 31 % at 5 mm (DEM, L1). The cord's heap levels even that, so the layer doesn't show
+  the lumps, but feeding the plate then takes a dose of ~1.45 instead of 1.3 (H7, §2.5). A smaller **line tube** (Ø10
+  bore, two starts, Ø2.5 exit) at 120 rpm lays 13–14 mg/mm at 20 mm/s, a surge every 5 mm. Once it runs, its line is
+  even to the DEM's counting noise at 1 to 10 mm (L2–L4). It is the metering end of a stepped tube that holds ~100–150
+  g, about half to three-quarters of a build.
 - **It rides a fixed y bridge, not the carriage.** On FT-1T3's carriage, a tilted tube would hit the box's wall at the
   lasing park. Hung from a 1 kg load cell on a bridge over the plate's −x end, it lays a 52 mm line on the well
   block's margin, 19 mm ahead of the parked cord, in 2.6 s. It is weighed before and after each line (~1 % per layer)
@@ -56,7 +58,8 @@ A line is a different job from a dose into a cup. The cup only cares about the t
 mass is spread along it. One surge per turn becomes one lump on the line every v/f millimeters, and the spacing is set
 by the line's mass per mm and the mass per turn, not by the speed: λ = (mg/rev) / (mg/mm × starts). FT-1T3 needs about
 13 mg/mm (§1.4), so the rig's tube would put a lump every ~18 mm at 60 rpm (14 mm at 120 rpm), a third of a 52 mm
-line apart. That is too coarse for the heap in front of the cord to even out (§2.4).
+line apart. The heap in front of the cord does even that out (§2.4), but at a cost in powder: ~1.45 of the steady
+need instead of 1.3 for the same plate (§2.5).
 
 So the line needs a smaller tube that gives less per turn, with two starts so each turn gives two smaller surges: the
 **line tube**, a Ø10 bore with a Ø4 core, a 5 mm pitch, two 1.2 mm flights, and a Ø2.5 exit at the tip of a 6 mm
@@ -180,7 +183,8 @@ cord's ends. With 10 % lost and the weakest stretch at mean − z·CV, D = 1.1 /
 So a line even to 5 % lets FT-1T3 dose at 1.3, and every 5 % of CV costs about 0.15–0.3 of dose. The DEM (§2) gives
 the line's CV and the mixing; the plate map (§2.5) checks D 1.3 against the whole plate. It holds: the heap push
 spills 16 % round the cord's ends rather than 10 %, but a line laid at 1.3 still feeds 99.2 % of the blanks as
-laid, and all of them once the bridge follows the start-up.
+laid, and all of them once the bridge follows the start-up. The rule above ignores the heap's leveling, so it
+overstates what a lumpy line costs: the rig tube's line (CV 31 % at 5 mm) needs ~1.45, not 2–3 (§2.5).
 
 ### 1.5 Auger speed against traverse speed
 
@@ -351,7 +355,8 @@ over the steady stretch (shaded), and the ridge's cross-section.*
 The rig tube lays exactly what its flow is: one surge a turn, 81 % amplitude at the exit, 45 % of it still there in
 the line after the powder has landed and slumped. That is an effective blur of σ ≈ 3 mm along the line
 ([`dem/cv_lambda.py`](analysis/doser-line/dem/cv_lambda.py)), too little against a 17.6 mm spacing: troughs at half
-the peaks, CV 31 % at 5 mm and 19 % at 10 mm, which would need a dose factor of 2–3 (§1.4).
+the peaks, CV 31 % at 5 mm and 19 % at 10 mm. §1.4's rule would ask a dose factor of 2–3 for that; the heap's
+leveling brings it down to ~1.45 (§2.4, §2.5).
 
 The line tube's flow hardly pulses. Two starts, a small funnel and a Ø2.5 exit make a steady trickle, 6.7 % amplitude
 at its surge frequency once the funnel has filled, and its line (L2) is even to the twin's counting noise: what is
@@ -514,6 +519,14 @@ first. 6 % of the mass goes past the cord's ends (16 % in H0, whose heap had the
 split at y = 0 by where they landed share the layer as they shared the heap: 10 % of the other powder 1 mm in, 3 % 2
 mm in, none 4 mm in. The parcels in the layer sit 1.5 mm (s.d.) to the side of where they landed.
 
+**H7 and H3 repeat H5** on the rig tube's line (L1) and on L3's. Neither loses anything. The rig line's surges, 45 %
+of the mean in the line as laid, don't reach the layer: their amplitude in each 10–15 mm of the layer is 2–5 %, under
+the twin's counting noise (5 %), from the first 10 mm on. A heap lays the gap's worth of powder wherever it has any,
+so a lump in the heap matters only where the heap runs out, which the plate map follows (§2.5). The rig line's taller
+heap spills more past the cord's ends (9 % of its mass, against 5–6 % for L3's and L4's lines) and mixes two powders
+more (28 % of the other powder 1 mm in, 7 % 2 mm in, none 4 mm in). L3's layer thins at the end where its 11 mm
+start-up was (CV 12 % across the plate in 2 mm bins, against 9 % for L4's), as its plate map has it.
+
 ![H0: a sine on the line, pushed](analysis/doser-line/out/anim_H0_sine.gif)
 
 *H0 (E4): parcels colored by where they were laid along the line, the cord in red. The colors stay in their bands
@@ -548,6 +561,9 @@ the heap still had the whole layer for it.
 | **L4 as laid (the bridge; 7 mm start-up)** | 0.39 | 1.3 | **99.2 %** | 88 | 118 | 103 |
 | L4 as laid | 0.39 | 1.05 | 94.5 % | 402 | 88 | 16 |
 | uniform: the bridge follows the flow | 0.39 | 1.3 | 100 % | 3.5 | 92 | 70 |
+| L1 as laid (the rig tube; surges 17.6 mm apart) | 0.49 (its leveling, H1) | 1.3 | 97.7 % | 189 | 112 | 100 |
+| L1 as laid | 0.49 | 1.4 | 98.9 % | 117 | 124 | 137 |
+| L1 as laid | 0.49 | 1.5 | 99.6 % | 61 | 136 | 176 |
 
 With the leveling D, the map spills 108 mg past the cord's ends, close to H0's 110, so that row is the one to read. At
 a dose of 1.3, L3's line as laid feeds 98 % of the blanks, and L4's, with its shorter start-up, 99.2 %. What each
@@ -556,6 +572,11 @@ which leveling can't fill from a heap that is itself running out. With the bridg
 uniform and feeds all of it, with 70 mg to spare at the overflow. At 1.05, which is what the repo's 1.8 comes to
 against the steady need, 5–7 % of the blanks go short whatever the line. So the line is laid at 1.3, with the start-up
 followed.
+
+The rig tube's lumpy line (L1), with the leveling H1 measured on it, feeds 97.7 % of the blanks at 1.3, 98.9 % at 1.4
+and 99.6 % at 1.5. So its lumps cost ~0.15 of dose to match L4's line at 1.3, far less than §1.4's rule asks, because
+the heap levels them long before it runs out. The line tube's case is then about 10 % less powder a layer, a load
+cell that rings less (§2.6), and cleaner two-powder splits (H5 against H7), not a layer the rig's tube couldn't feed.
 
 ![Plate map, L4 at D 1.3](analysis/doser-line/out/plate_map_L4_micro_primed_along_D0.39_dose1.3_t40.png)
 
@@ -636,12 +657,13 @@ What it takes:
   mixing in the melt is checked by EDS on the first coupons.
 - **The calibration that matters is per powder.** Each alloy flows differently (powder-doser's 13 powders spanned
   ±5 % to "won't flow"), so each tube is calibrated with its powder before a build.
-- **For alloy search:** the project's metrics plan on 3–4 compositions per build: ≥125 atomized powder batches
-  against ≥50 LPBF builds ([`../edison-trajectories/project-metrics-v3-final.md`](../edison-trajectories/project-metrics-v3-final.md)).
-  A hopper gives one composition per build; three tubes on the bridge give FT-1T3 three, one per blank, for the same
+- **For alloy search:** the project's metrics plan on 3–4 compositions per build: ≥125 atomized powder batches against
+  ≥50 LPBF builds
+  ([`../edison-trajectories/project-metrics-v3-final.md`](../edison-trajectories/project-metrics-v3-final.md)). A
+  hopper gives one composition per build; three tubes on the bridge give FT-1T3 three, one per blank, for the same
   laser time and the same purge. They also let a build carry a reference alloy (AlSi10Mg) next to two new ones under
-  the same gas and heat, and a graded blank gives a composition axis along a single hardness map. The atomizer's
-  small batches suit it: a blank at 40 µm takes ~60 g of its own powder for an 11 mm build at D 1.3.
+  the same gas and heat, and a graded blank gives a composition axis along a single hardness map. The atomizer's small
+  batches suit it: a blank at 40 µm takes ~60 g of its own powder for an 11 mm build at D 1.3.
 
 ## 4. Against the hopper
 
@@ -654,12 +676,12 @@ may not feed from it (fallback: a supply piston on a second vertical stage), and
 ### 4.1 Evenness
 
 **Along the plate, both can be even once they run; only the doser line is metered.** The line tube's line is even to
-the DEM's resolution (≤ 2 % at 5 mm, its lowest 5 mm 0.96 of the mean on the bridge, §2.2), with a one-turn start-up the
-bridge can follow and a run-out the afterflow lays. The rig's own tube would not do: one surge a turn leaves a 31 % CV
-at 5 mm. The hopper, in #346's DEM, also lays an even sheet while its vibrator runs (CV 4 % per 4 mm), but its output
-is set by the slit's lip gap and how long the motor runs, not by the layer: as drawn it lays ~25× a layer's powder
-over a stroke and nothing at all when the motor stops (the slit arches). The doser line's dose is the tube's turns,
-weighed every layer to ~1 % (§1.6).
+the DEM's resolution (≤ 2 % at 5 mm, its lowest 5 mm 0.96 of the mean on the bridge, §2.2), with a one-turn start-up
+the bridge can follow and a run-out the afterflow lays. The rig's own tube lays a lumpy line (one surge a turn, a 31 %
+CV at 5 mm); the heap levels it, at the price of a dose of ~1.45 instead of 1.3 (§2.5). The hopper, in #346's DEM,
+also lays an even sheet while its vibrator runs (CV 4 % per 4 mm), but its output is set by the slit's lip gap and how
+long the motor runs, not by the layer: as drawn it lays ~25× a layer's powder over a stroke and nothing at all when
+the motor stops (the slit arches). The doser line's dose is the tube's turns, weighed every layer to ~1 % (§1.6).
 
 **#346's fix for the overdose, pulsing the vibrator and braking it, makes the two lay about the same amount.**
 Braked 0.3 s after switching on, its slit lays 17 mg per mm of slit over the first 18 mm of travel and then arches
@@ -829,6 +851,9 @@ cd dem
 /tmp/venv/bin/python heap_push.py run --line L1_rig_line --name H1_rig --np 2 --stroke 120
 /tmp/venv/bin/python heap_push.py run --line L4_micro_primed_along --name H4_along --np 2 --stroke 60 --E 2e6
 /tmp/venv/bin/python heap_push.py run --line L4_micro_primed_along --name H5_gap --gap 0.3 --np 2 --stroke 120
+/tmp/venv/bin/python heap_push.py run --line L1_rig_line --name H7_rig_gap --gap 0.3 --np 2 --stroke 120
+/tmp/venv/bin/python heap_push.py run --line L3_micro_primed --name H3_primed_gap --gap 0.3 --np 2 --stroke 120
+/tmp/venv/bin/python layer_map.py H5_gap 5 && /tmp/venv/bin/python layer_map.py H7_rig_gap 17.6   # the layers they laid
 /tmp/venv/bin/python heap_push.py post H0_sine && /tmp/venv/bin/python animate.py H0_sine
 /tmp/venv/bin/python cv_lambda.py L1_rig_line L2_micro_line L3_micro_primed L4_micro_primed_along \
     --heap H0_sine H0b_sine_E2 H1_rig H4_along H6_sine24
@@ -838,6 +863,7 @@ cd dem
 /tmp/venv/bin/python spread_cord.py table
 /tmp/venv/bin/python spread_figs.py cord_g60_v40_low_D1.8 cord_g80_v40_low_D1.8 cord_g100_v40_low_D1.8 cord_g80_v40_high_D1.8
 cd .. && /tmp/venv/bin/python plate_map.py --profile out/dem/L4_micro_primed_along_profile.npz --D 0.39 --dose 1.3
+/tmp/venv/bin/python plate_map.py --profile out/dem/L1_rig_line_profile.npz --D 0.49 --dose 1.5      # the rig tube's line
 ```
 
 `queue.py` runs the cases in `plan_runner.json`, two at a time, and then each one's post. A heap push whose post
@@ -869,6 +895,7 @@ From `desktop-lpbf/analysis/doser-line/` unless noted.
   bumps. To resume, add a pass loop to the deck `setup()` writes (`in.spread`): after each pass, freeze the laid
   parcels as the next floor, lower the plate one layer, put a fresh pile in front of the cord, and pass again. Then
   compare packing and coverage layer by layer over five passes.
-- **Pushes of L2's and L3's lines** (H2, H3; H4 covers the line tube):
-  `cd dem && /tmp/venv/bin/python heap_push.py run --line L3_micro_primed --name H3_primed --np 2 --stroke 60`.
+- **A push of L2's line** (H2, from empty at 8 mm/s; H3, H4 and H5 cover the primed lines):
+  `cd dem && /tmp/venv/bin/python heap_push.py run --line L2_micro_line --name H2_gap --gap 0.3 --np 2 --stroke 120`,
+  then `/tmp/venv/bin/python layer_map.py H2_gap 2`.
 

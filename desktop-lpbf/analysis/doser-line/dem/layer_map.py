@@ -3,6 +3,7 @@ positions. Mass per mm² in x-y cells, its profile along the travel and across t
 ends, and how two powders laid side by side (split at y = 0 by where each parcel landed) share the layer.
 
     /tmp/venv/bin/python layer_map.py H5_gap
+    /tmp/venv/bin/python layer_map.py H7_rig_gap 17.6     # also the line's surges (17.6 mm apart) in the layer
 
 At coarse grain 11 the parcels are 0.29-0.57 mm, so a 0.3 mm gap lays a layer about one parcel thick: this is where the
 heap's mass goes along the travel and across the plate, not the real layer's packing (that is the strip's, §2.3).
@@ -21,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.normpath(os.path.join(HERE, "..", "out"))
 
 
-def main(name):
+def main(name, lam=None):
     wd = os.path.join(hp.WORK, name)
     meta = json.load(open(os.path.join(wd, "meta.json")))
     I = hp.initial(wd)
@@ -77,6 +78,25 @@ def main(name):
     sel = feed & (np.abs(y0) < 20)
     out["sd_dy_layer_mm"] = float(np.sqrt(np.average((dy[sel] - np.average(dy[sel], weights=m[sel])) ** 2,
                                                      weights=m[sel])))
+    if lam:
+        # the line's surges in the layer: amplitude at the surge spacing over whole periods within |y| <= 20, by travel
+        # window, against the same estimator on the window's parcels placed at random (the counting noise)
+        W = lam * np.floor(20.0 / lam)
+        def amp(yy, mm):
+            sel = np.abs(yy) <= W
+            kk = 2 * np.pi / lam
+            return float(2 * np.hypot(np.sum(mm[sel] * np.cos(kk * yy[sel])), np.sum(mm[sel] * np.sin(kk * yy[sel])))
+                         / mm[sel].sum())
+        rng = np.random.default_rng(0)
+        out["surge_lambda_mm"] = lam
+        out["surge_amp_line_as_laid"] = amp(I["y"], hp.MG_PER_MM3 * 4 / 3 * np.pi * I["r"] ** 3)
+        rows = []
+        for lo, hi in [(0, 10), (10, 20), (20, 35), (35, 50)]:
+            sel = (xr > lo) & (xr < hi)
+            ms = m[sel][np.abs(y[sel]) <= W]
+            noise = float(np.median([amp(rng.uniform(-W, W, ms.size), ms) for _ in range(200)]))
+            rows.append(dict(travel_mm=[lo, hi], amp=amp(y[sel], m[sel]), noise=noise))
+        out["surge_amp_in_layer"] = rows
     json.dump(out, open(os.path.join(OUT, "dem", f"{name}_layer.json"), "w"), indent=1)
 
     import matplotlib
@@ -107,7 +127,10 @@ def main(name):
     print("along x", np.round(out["mg_per_mm2_along_x"], 3).tolist())
     print("across y", np.round(out["mg_per_mm2_across_y"], 3).tolist())
     print("split", np.round(out["other_at_1_2_4mm_in_layer"], 3).tolist())
+    if lam:
+        print("surges: line", round(out["surge_amp_line_as_laid"], 3), "layer",
+              [(r["travel_mm"], round(r["amp"], 3), round(r["noise"], 3)) for r in out["surge_amp_in_layer"]])
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else None)
