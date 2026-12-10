@@ -27,7 +27,7 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
 - **The motor shakes the cord as much as the slit** (MuJoCo, 3D). At 12 V, half full, the cord's gap over a 40 µm
   layer swings −52..+150 µm at the far end, more as the hopper empties, and 9 V is the worst setting. With the pulse
   that no longer matters, because the motor is off before the cord reaches the plate.
-- - **The spread, not the dose, limits the layer.** At real particle size the still cord at a 40 µm gap packs 0.22 in
+- **The spread, not the dose, limits the layer.** At real particle size the still cord at a 40 µm gap packs 0.22 in
   the gap and covers 44 % of the floor, with 11 % in holes wider than D50, as #260 found for a cohesive lot. Shaken at
   12 V, as drawn, it lays half that (26 % covered, 28 % in holes), so the pulse helps the layer as well as the dose.
 - **Against a doser on a gantry ([#347](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/347)):** the
@@ -453,14 +453,27 @@ In order, cheapest first. Each takes the machine as drawn, a scale reading 0.01 
 
 ## 11. Not done, and how to resume it
 
-- **Any run on a GPU.** The DEME scripts and ORC jobs in [`analysis/powder/deposit/gpu/`](analysis/powder/deposit/gpu/README.md)
-  are written and checked on a CPU only. On an ORC login node: `bash desktop-lpbf/analysis/powder/deposit/gpu/orc/submit_all.sh smoke`,
-  then `hopper` and `spread`.
-- **A whole stroke.** The coarse runs stop after 13–29 mm of travel. Whether the pile against the cord keeps growing
-  for the whole 140 mm stroke or chokes the slit is open. On the GPU: the `t3_12V__t_end=3.6__l=2` job. On a CPU:
-  `python hopper_dem.py run --case "t3_12V__l=8__t_end=3.6__z_top=0.007"` (~2 h).
-- **Along the slit.** Every hopper run is the middle of the slit. The ends shake differently (section 3):
-  `python hopper_dem.py run --case "t3_12V__l=6__t_end=0.4__z_top=0.007__pos=far"` and `pos=near`.
+Commands run from `desktop-lpbf/analysis/powder/deposit/` with LAMMPS (GRANULAR, PYTHON) and MuJoCo installed;
+results land in `analysis/out/powder/deposit/`.
+
+- **Any run on a GPU.** The DEME scripts and ORC jobs in [`gpu/`](analysis/powder/deposit/gpu/README.md) are written
+  and checked on a CPU only. On an ORC login node: `bash gpu/orc/submit_all.sh smoke`, then `hopper` and `spread`.
+- **A whole stroke.** The coarse runs stop after 13–29 mm of the 140 mm stroke, so whether the pile against the cord
+  keeps growing all stroke or chokes the slit is open. GPU: the `t3_12V__t_end=3.6__l=2` job. CPU (~2 h):
+  `python hopper_dem.py run --case "t3_12V__l=8__t_end=3.6__z_top=0.007"`.
+- **Along the slit.** Every hopper run is mid slit; the ends shake differently (section 3):
+  `python hopper_dem.py run --case "t3_12V__l=6__t_end=0.4__z_top=0.007__pos=far"`, and `pos=near`.
+- **The pulse at real size and its scatter.** One coarse run per setting so far. GPU: `t3_12V__t_off=0.3__t_end=0.6`.
+  The scatter from stroke to stroke needs the bench (check 3).
+- **A brush that is a brush.** The rigid-tuft model combed through the pile (section 5). A dense brush of bending
+  fibers (bonded chains, or tufts on springs) is new code in `spread_dem.brush_lines()`.
 - **The full machine's roller.** Its flutes aren't drawn, so there is nothing to run until they are.
-- **A finer Hall cone** (l ≤ 3), which could tell lots apart: `python calib.py funnel --orifice 2.54 --l 3 --gamma 1.0 --mur 0.2`.
+- **The spread under a real pile.** The strip pushes a 1 mm² pile; a 2× pulse leaves ~8 mm² in front of the cord:
+  `python spread_dem.py run --case "cord_g40__pile=8"`.
+- **The HSS blade at 30 and 50 µm, the cord at 7.5 V, a wet lot:** `python spread_dem.py run --case hss_g30` (and
+  `hss_g50`, `cord_g40_7.5V`, `cord_g40_wet`).
+- **A finer Hall cone** (l ≤ 3, ~25 grains across), which could tell lots apart:
+  `python calib.py funnel --orifice 2.54 --l 3 --gamma 1.0 --mur 0.2`; and the l = 4 heap at Γ 0.5, μ_r 0.4:
+  `python calib.py heap --l 4 --table 5 --gamma 0.5 --mur 0.4`.
 - **Several layers in a row**, each spread over the last: not started.
+- **The bench checks** in section 10: hardware.
