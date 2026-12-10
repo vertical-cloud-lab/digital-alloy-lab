@@ -34,7 +34,7 @@ It extends the study in [`../README.md`](../README.md).
 ```bash
 python desktop-lpbf/fast-track/cad/ft_model.py                      # STEP files
 python desktop-lpbf/fast-track/cad/ft_vendor.py verify              # needs the vendor files in /tmp/ft-vcad/
-python desktop-lpbf/fast-track/cad/ft_checks.py                     # out/checks.*  (11-26 min on one core)
+python desktop-lpbf/fast-track/cad/ft_checks.py                     # out/checks.*  (about 90 min with #352's parts)
 python desktop-lpbf/fast-track/cad/ft_progression.py                # out/progression.*, img/progression-gantt.png
 python desktop-lpbf/fast-track/cad/ft_cassette.py                   # out/cassette.*  (~6 min)
 python desktop-lpbf/fast-track/cad/ft_cassette.py estimates         # adds the estimated openings (~2 min)
@@ -390,7 +390,11 @@ python desktop-lpbf/fast-track/cad/ft_electrical.py step FT-1       # out/electr
   - Fixing the station cable took two moves. Rising beside the PC, its bend cut into the case, so it now rises behind
     it. It also overlapped the MON8 digitizer's envelope, so it now runs at the bench's edge, 1 mm clear of it.
   - A device's own bodies and its designed contacts (a plug in its gland, a device on its rail) are listed as
-    contacts, not clashes.
+    contacts, not clashes. The heater harness's plug rides the rod-end block, so the piston sweep finds the same
+    contacts as before (5 in FT-1, none in FT-1V).
+  - `out/checks.md` was run with the makers' CAD in the cache, so FT-1 has 261 parts and some names end in
+    "[maker CAD]". A fresh checkout builds the drawn models instead (293 parts in FT-1), and S2, FT-0, FT-1 and FT-1V
+    have no clashes with those either.
 - **Cables.** Every cable is at its design bend radius (7.5 x OD shielded, 5 x OD unshielded), which is wider than
   LAPP's rule. Each fits the stock length it is cut from, after 5 % slack and 150 mm at each end to terminate.
 - **Plugs.** Every plug (eight in FT-1) has 30 mm free to pull it straight off. On the RTC4's bracket, the LASER plug

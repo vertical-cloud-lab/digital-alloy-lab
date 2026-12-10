@@ -611,6 +611,9 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
                                                     (305.0, -113.0, -235.0), (305.0, 230.0, -235.0),
                                                     (305.0, 230.0, -75.0), (g[0], g[1], -75.0)],
                   ends=("lead terminal block", "cabinet: SSRs, MCC 134, SOLO"))
+            tbn = next(p.name for p in parts if p.name.startswith("Lead terminal block"))
+            out.contact(CABLE["heater"]["what"], tbn, "the harness's plug in the lead terminal block: on the rod-end "
+                        "block it rides the stage's 20 mm stroke on the harness's slack (5 %, about 59 mm)")
         gb = _bb(parts, "IP68 cable glands M16")
         if gb is not None and state in ("FT-0", "FT-1"):
             gx = M.P["lead_x"]

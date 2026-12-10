@@ -2,7 +2,7 @@
  "gantry": "four_post_braced_front_g3",
  "states": {
   "S1": {
-   "n_parts": 29,
+   "n_parts": 95,
    "clashes": [],
    "contacts": [
     {
@@ -40,13 +40,157 @@
      "b": "Process fibre",
      "volume_mm3": 563.1,
      "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q1 main breaker, 2-pole 20 A",
+     "volume_mm3": 4.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "Field terminals, DN-T12-A",
+     "volume_mm3": 12.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "Mains terminals, UT 4 [blocks]",
+     "volume_mm3": 8.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DC distribution",
+     "volume_mm3": 16.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's +15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's -15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [psu_grille, exhaust, iec_inlet]",
+     "volume_mm3": 3689.4,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 0.9,
+     "why": "the RTC4's bracket in its slot, screwed to the case"
+    },
+    {
+     "a": "PC with the RTC4: SCANLAB RTC4 PCIe board [board]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 16.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+     "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the head (DB-25) [plug]",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "+-15 V plug at the head (DB-9) [plug]",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+     "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+     "volume_mm3": 1093.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+     "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
     }
    ],
    "beam_hits": [],
    "beam_nearest": []
   },
   "S2": {
-   "n_parts": 52,
+   "n_parts": 150,
    "clashes": [],
    "contacts": [
     {
@@ -102,6 +246,228 @@
      "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
      "volume_mm3": 205.6,
      "why": "screws"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q1 main breaker, 2-pole 20 A",
+     "volume_mm3": 4.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "Field terminals, DN-T12-A",
+     "volume_mm3": 28.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "Mains terminals, UT 4 [blocks]",
+     "volume_mm3": 8.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DC distribution",
+     "volume_mm3": 16.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [bracket]",
+     "b": "SDR-240-24, 24 V control supply [maker CAD]",
+     "volume_mm3": 0.6,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's +15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's -15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [psu_grille, exhaust, iec_inlet]",
+     "volume_mm3": 3689.4,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 0.9,
+     "why": "the RTC4's bracket in its slot, screwed to the case"
+    },
+    {
+     "a": "PC with the RTC4: SCANLAB RTC4 PCIe board [board]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 16.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Safety relay box: interlock station, IDEC FB3W-413Z [screws]",
+     "volume_mm3": 51.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "volume_mm3": 1168.5,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [head]",
+     "volume_mm3": 1382.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [contact blocks]",
+     "volume_mm3": 820.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [key]",
+     "volume_mm3": 137.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [head]",
+     "volume_mm3": 12415.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+     "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the head (DB-25) [plug]",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "+-15 V plug at the head (DB-9) [plug]",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+     "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+     "volume_mm3": 1093.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+     "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]",
+     "b": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
     }
    ],
    "beam_hits": [],
@@ -220,7 +586,7 @@
    }
   },
   "FT-0": {
-   "n_parts": 87,
+   "n_parts": 223,
    "clashes": [],
    "contacts": [
     {
@@ -272,6 +638,12 @@
      "why": "screws"
     },
     {
+     "a": "Well-block heater and TC leads",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 116.5,
+     "why": "leads through the gland"
+    },
+    {
      "a": "Rod gland plate, 2 O-rings (MK-07)",
      "b": "Gland screws M5 x 25 with bonded seals (4)",
      "volume_mm3": 1134.9,
@@ -282,6 +654,288 @@
      "b": "Lead pigtail, 4 heater + 2 TC wires",
      "volume_mm3": 6.0,
      "why": "wires in the terminal block"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+     "b": "LRS-350-24 heater supply (24 V 14.6 A) [maker CAD]",
+     "volume_mm3": 7.6,
+     "why": "screwed to the back panel by its side M4 holes"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [bezel]",
+     "b": "CN708 limit controller (K2, latching) (door) [display]",
+     "volume_mm3": 428.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [case]",
+     "b": "CN708 limit controller (K2, latching) (door) [terminals]",
+     "volume_mm3": 197.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q1 main breaker, 2-pole 20 A",
+     "volume_mm3": 4.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-60-5, 5 V for the Pi node [maker CAD]",
+     "volume_mm3": 74.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "Field terminals, DN-T12-A",
+     "volume_mm3": 48.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "Mains terminals, UT 4 [blocks]",
+     "volume_mm3": 8.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DC distribution",
+     "volume_mm3": 16.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [bracket]",
+     "b": "SDR-240-24, 24 V control supply [maker CAD]",
+     "volume_mm3": 0.6,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's +15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's -15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",
+     "b": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [screws]",
+     "volume_mm3": 821.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "16-channel opto input board [case]",
+     "b": "16-channel opto input board [terminals]",
+     "volume_mm3": 13550.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [clip, connectors]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",
+     "volume_mm3": 71.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 1: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 1: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [psu_grille, exhaust, iec_inlet]",
+     "volume_mm3": 3689.4,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 0.9,
+     "why": "the RTC4's bracket in its slot, screwed to the case"
+    },
+    {
+     "a": "PC with the RTC4: SCANLAB RTC4 PCIe board [board]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 16.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Safety relay box: interlock station, IDEC FB3W-413Z [screws]",
+     "volume_mm3": 51.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "volume_mm3": 1168.5,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [head]",
+     "volume_mm3": 1382.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [contact blocks]",
+     "volume_mm3": 820.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [key]",
+     "volume_mm3": 137.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [head]",
+     "volume_mm3": 12415.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+     "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the head (DB-25) [plug]",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "+-15 V plug at the head (DB-9) [plug]",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+     "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+     "volume_mm3": 1093.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+     "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]",
+     "b": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
     }
    ],
    "beam_hits": [],
@@ -333,7 +987,7 @@
    }
   },
   "FT-1": {
-   "n_parts": 113,
+   "n_parts": 261,
    "clashes": [],
    "contacts": [
     {
@@ -385,16 +1039,334 @@
      "why": "screws"
     },
     {
+     "a": "Well-block heater and TC leads (T3)",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 113.1,
+     "why": "leads through the gland"
+    },
+    {
      "a": "Rod gland plate, 2 O-rings (MK-07)",
      "b": "Gland screws M5 x 25 with bonded seals (4)",
      "volume_mm3": 1134.9,
      "why": "screws"
     },
     {
-     "a": "IP68 cable glands M16 (2, back wall)",
-     "b": "Recoater M8 data and power cable",
-     "volume_mm3": 230.6,
+     "a": "Recoater M8 data and power cable",
+     "b": "IP68 cable glands M16, back wall (spare)",
+     "volume_mm3": 282.8,
      "why": "cable through the gland"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 2 (block) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+     "b": "HRP-600-24 heater supply (24 V 27 A) [maker CAD]",
+     "volume_mm3": 30.3,
+     "why": "screwed to the back panel by its side M4 holes"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [bezel]",
+     "b": "CN708 limit controller (K2, latching) (door) [display]",
+     "volume_mm3": 428.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [case]",
+     "b": "CN708 limit controller (K2, latching) (door) [terminals]",
+     "volume_mm3": 197.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q1 main breaker, 2-pole 20 A",
+     "volume_mm3": 4.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-60-5, 5 V for the Pi node [maker CAD]",
+     "volume_mm3": 74.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "Field terminals, DN-T12-A",
+     "volume_mm3": 48.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "Mains terminals, UT 4 [blocks]",
+     "volume_mm3": 8.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DC distribution",
+     "volume_mm3": 16.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+     "volume_mm3": 77.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [bracket]",
+     "b": "SDR-240-24, 24 V control supply [maker CAD]",
+     "volume_mm3": 0.6,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's +15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's -15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",
+     "b": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [screws]",
+     "volume_mm3": 821.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "16-channel opto input board [case]",
+     "b": "16-channel opto input board [terminals]",
+     "volume_mm3": 13550.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [clip, connectors]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",
+     "volume_mm3": 71.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 1: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 1: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 2: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 2: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [hardware]",
+     "volume_mm3": 8.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HRP-600-24 heater supply (24 V 27 A) [terminal blocks]",
+     "b": "HRP-600-24 heater supply (24 V 27 A) [maker CAD]",
+     "volume_mm3": 6.6,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [psu_grille, exhaust, iec_inlet]",
+     "volume_mm3": 3689.4,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 0.9,
+     "why": "the RTC4's bracket in its slot, screwed to the case"
+    },
+    {
+     "a": "PC with the RTC4: SCANLAB RTC4 PCIe board [board]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 16.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Safety relay box: interlock station, IDEC FB3W-413Z [screws]",
+     "volume_mm3": 51.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "volume_mm3": 1168.5,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [head]",
+     "volume_mm3": 1382.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [contact blocks]",
+     "volume_mm3": 820.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [key]",
+     "volume_mm3": 137.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [head]",
+     "volume_mm3": 12415.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+     "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the head (DB-25) [plug]",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "+-15 V plug at the head (DB-9) [plug]",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+     "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+     "volume_mm3": 1093.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+     "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]",
+     "b": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
     }
    ],
    "beam_hits": [],
@@ -789,7 +1761,7 @@
    }
   },
   "FT-1V": {
-   "n_parts": 108,
+   "n_parts": 254,
    "clashes": [],
    "contacts": [
     {
@@ -857,6 +1829,312 @@
      "b": "Camera post, arm and foot (MK-20)",
      "volume_mm3": 141.8,
      "why": "clamp on the camera's mount ring"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 2 (block) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+     "b": "LRS-350-24 heater supply (24 V 14.6 A) [maker CAD]",
+     "volume_mm3": 7.6,
+     "why": "screwed to the back panel by its side M4 holes"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [bezel]",
+     "b": "CN708 limit controller (K2, latching) (door) [display]",
+     "volume_mm3": 428.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [case]",
+     "b": "CN708 limit controller (K2, latching) (door) [terminals]",
+     "volume_mm3": 197.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q1 main breaker, 2-pole 20 A",
+     "volume_mm3": 4.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-60-5, 5 V for the Pi node [maker CAD]",
+     "volume_mm3": 74.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "Field terminals, DN-T12-A",
+     "volume_mm3": 48.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "Mains terminals, UT 4 [blocks]",
+     "volume_mm3": 8.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DC distribution",
+     "volume_mm3": 16.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+     "volume_mm3": 77.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [bracket]",
+     "b": "SDR-240-24, 24 V control supply [maker CAD]",
+     "volume_mm3": 0.6,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's +15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's -15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",
+     "b": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [screws]",
+     "volume_mm3": 821.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "16-channel opto input board [case]",
+     "b": "16-channel opto input board [terminals]",
+     "volume_mm3": 13550.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [clip, connectors]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",
+     "volume_mm3": 71.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 1: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 1: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 2: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 2: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [hardware]",
+     "volume_mm3": 8.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [psu_grille, exhaust, iec_inlet]",
+     "volume_mm3": 3689.4,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 0.9,
+     "why": "the RTC4's bracket in its slot, screwed to the case"
+    },
+    {
+     "a": "PC with the RTC4: SCANLAB RTC4 PCIe board [board]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 16.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Safety relay box: interlock station, IDEC FB3W-413Z [screws]",
+     "volume_mm3": 51.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "volume_mm3": 1168.5,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [head]",
+     "volume_mm3": 1382.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [contact blocks]",
+     "volume_mm3": 820.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [key]",
+     "volume_mm3": 137.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [head]",
+     "volume_mm3": 12415.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+     "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the head (DB-25) [plug]",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "+-15 V plug at the head (DB-9) [plug]",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+     "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+     "volume_mm3": 1093.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+     "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]",
+     "b": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
     }
    ],
    "beam_hits": [],
@@ -1182,7 +2460,7 @@
    }
   },
   "FT-1 (Thorlabs piston)": {
-   "n_parts": 112,
+   "n_parts": 260,
    "clashes": [],
    "contacts": [
     {
@@ -1234,16 +2512,334 @@
      "why": "screws"
     },
     {
+     "a": "Well-block heater and TC leads (T3)",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 113.1,
+     "why": "leads through the gland"
+    },
+    {
      "a": "Rod gland plate, 2 O-rings (MK-07)",
      "b": "Gland screws M5 x 25 with bonded seals (4)",
      "volume_mm3": 1134.9,
      "why": "screws"
     },
     {
-     "a": "IP68 cable glands M16 (2, back wall)",
-     "b": "Recoater M8 data and power cable",
-     "volume_mm3": 230.6,
+     "a": "Recoater M8 data and power cable",
+     "b": "IP68 cable glands M16, back wall (spare)",
+     "volume_mm3": 282.8,
      "why": "cable through the gland"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 2 (block) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+     "b": "HRP-600-24 heater supply (24 V 27 A) [maker CAD]",
+     "volume_mm3": 30.3,
+     "why": "screwed to the back panel by its side M4 holes"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [bezel]",
+     "b": "CN708 limit controller (K2, latching) (door) [display]",
+     "volume_mm3": 428.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [case]",
+     "b": "CN708 limit controller (K2, latching) (door) [terminals]",
+     "volume_mm3": 197.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q1 main breaker, 2-pole 20 A",
+     "volume_mm3": 4.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-60-5, 5 V for the Pi node [maker CAD]",
+     "volume_mm3": 74.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "Field terminals, DN-T12-A",
+     "volume_mm3": 48.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "Mains terminals, UT 4 [blocks]",
+     "volume_mm3": 8.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DC distribution",
+     "volume_mm3": 16.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+     "volume_mm3": 77.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [bracket]",
+     "b": "SDR-240-24, 24 V control supply [maker CAD]",
+     "volume_mm3": 0.6,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's +15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's -15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",
+     "b": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [screws]",
+     "volume_mm3": 821.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "16-channel opto input board [case]",
+     "b": "16-channel opto input board [terminals]",
+     "volume_mm3": 13550.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [clip, connectors]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",
+     "volume_mm3": 71.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 1: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 1: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 2: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 2: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [hardware]",
+     "volume_mm3": 8.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HRP-600-24 heater supply (24 V 27 A) [terminal blocks]",
+     "b": "HRP-600-24 heater supply (24 V 27 A) [maker CAD]",
+     "volume_mm3": 6.6,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [psu_grille, exhaust, iec_inlet]",
+     "volume_mm3": 3689.4,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 0.9,
+     "why": "the RTC4's bracket in its slot, screwed to the case"
+    },
+    {
+     "a": "PC with the RTC4: SCANLAB RTC4 PCIe board [board]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 16.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Safety relay box: interlock station, IDEC FB3W-413Z [screws]",
+     "volume_mm3": 51.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "volume_mm3": 1168.5,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [head]",
+     "volume_mm3": 1382.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [contact blocks]",
+     "volume_mm3": 820.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [key]",
+     "volume_mm3": 137.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [head]",
+     "volume_mm3": 12415.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+     "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the head (DB-25) [plug]",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "+-15 V plug at the head (DB-9) [plug]",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+     "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+     "volume_mm3": 1093.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+     "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]",
+     "b": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
     }
    ],
    "beam_hits": [],
@@ -1307,7 +2903,7 @@
    }
   },
   "FT-1 (bed d40)": {
-   "n_parts": 105,
+   "n_parts": 253,
    "clashes": [],
    "contacts": [
     {
@@ -1359,16 +2955,328 @@
      "why": "screws"
     },
     {
+     "a": "Well-block heater and TC leads",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 116.5,
+     "why": "leads through the gland"
+    },
+    {
      "a": "Rod gland plate, 2 O-rings (MK-07)",
      "b": "Gland screws M5 x 25 with bonded seals (4)",
      "volume_mm3": 1134.9,
      "why": "screws"
     },
     {
-     "a": "IP68 cable glands M16 (2, back wall)",
-     "b": "Recoater M8 data and power cable",
-     "volume_mm3": 230.6,
+     "a": "Recoater M8 data and power cable",
+     "b": "IP68 cable glands M16, back wall (spare)",
+     "volume_mm3": 282.8,
      "why": "cable through the gland"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 2 (block) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+     "b": "LRS-350-24 heater supply (24 V 14.6 A) [maker CAD]",
+     "volume_mm3": 7.6,
+     "why": "screwed to the back panel by its side M4 holes"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [bezel]",
+     "b": "CN708 limit controller (K2, latching) (door) [display]",
+     "volume_mm3": 428.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [case]",
+     "b": "CN708 limit controller (K2, latching) (door) [terminals]",
+     "volume_mm3": 197.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q1 main breaker, 2-pole 20 A",
+     "volume_mm3": 4.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-60-5, 5 V for the Pi node [maker CAD]",
+     "volume_mm3": 74.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "Field terminals, DN-T12-A",
+     "volume_mm3": 48.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "Mains terminals, UT 4 [blocks]",
+     "volume_mm3": 8.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DC distribution",
+     "volume_mm3": 16.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+     "volume_mm3": 77.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [bracket]",
+     "b": "SDR-240-24, 24 V control supply [maker CAD]",
+     "volume_mm3": 0.6,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's +15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's -15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",
+     "b": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [screws]",
+     "volume_mm3": 821.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "16-channel opto input board [case]",
+     "b": "16-channel opto input board [terminals]",
+     "volume_mm3": 13550.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [clip, connectors]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",
+     "volume_mm3": 71.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 1: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 1: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 2: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 2: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [hardware]",
+     "volume_mm3": 8.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [psu_grille, exhaust, iec_inlet]",
+     "volume_mm3": 3689.4,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 0.9,
+     "why": "the RTC4's bracket in its slot, screwed to the case"
+    },
+    {
+     "a": "PC with the RTC4: SCANLAB RTC4 PCIe board [board]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 16.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Safety relay box: interlock station, IDEC FB3W-413Z [screws]",
+     "volume_mm3": 51.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "volume_mm3": 1168.5,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [head]",
+     "volume_mm3": 1382.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [contact blocks]",
+     "volume_mm3": 820.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [key]",
+     "volume_mm3": 137.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [head]",
+     "volume_mm3": 12415.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+     "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the head (DB-25) [plug]",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "+-15 V plug at the head (DB-9) [plug]",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+     "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+     "volume_mm3": 1093.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+     "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]",
+     "b": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
     }
    ],
    "beam_hits": [],
@@ -1562,7 +3470,7 @@
    }
   },
   "FT-1 (bed d25)": {
-   "n_parts": 107,
+   "n_parts": 255,
    "clashes": [],
    "contacts": [
     {
@@ -1614,16 +3522,328 @@
      "why": "screws"
     },
     {
+     "a": "Well-block heater and TC leads",
+     "b": "IP68 cable glands M20, back wall (well-block leads)",
+     "volume_mm3": 116.5,
+     "why": "leads through the gland"
+    },
+    {
      "a": "Rod gland plate, 2 O-rings (MK-07)",
      "b": "Gland screws M5 x 25 with bonded seals (4)",
      "volume_mm3": 1134.9,
      "why": "screws"
     },
     {
-     "a": "IP68 cable glands M16 (2, back wall)",
-     "b": "Recoater M8 data and power cable",
-     "volume_mm3": 230.6,
+     "a": "Recoater M8 data and power cable",
+     "b": "IP68 cable glands M16, back wall (spare)",
+     "volume_mm3": 282.8,
      "why": "cable through the gland"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 1 (plate) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door]",
+     "b": "SOLO SL4848-VR-D, zone 2 (block) (door)",
+     "volume_mm3": 1.4,
+     "why": "in its door cutout, its brackets on the door's inner face"
+    },
+    {
+     "a": "Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel]",
+     "b": "LRS-350-24 heater supply (24 V 14.6 A) [maker CAD]",
+     "volume_mm3": 7.6,
+     "why": "screwed to the back panel by its side M4 holes"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [bezel]",
+     "b": "CN708 limit controller (K2, latching) (door) [display]",
+     "volume_mm3": 428.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "CN708 limit controller (K2, latching) (door) [case]",
+     "b": "CN708 limit controller (K2, latching) (door) [terminals]",
+     "volume_mm3": 197.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q1 main breaker, 2-pole 20 A",
+     "volume_mm3": 4.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD]",
+     "volume_mm3": 2.3,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "volume_mm3": 73.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "HDR-60-5, 5 V for the Pi node [maker CAD]",
+     "volume_mm3": 74.6,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail A",
+     "b": "End clamp, rail A right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail B",
+     "b": "End clamp, rail B right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "Field terminals, DN-T12-A",
+     "volume_mm3": 48.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail C",
+     "b": "End clamp, rail C right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D left",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "Mains terminals, UT 4 [blocks]",
+     "volume_mm3": 8.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DC distribution",
+     "volume_mm3": 16.0,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+     "volume_mm3": 77.9,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "DIN rail D",
+     "b": "End clamp, rail D right",
+     "volume_mm3": 4.5,
+     "why": "clipped on its DIN rail (the maker's clip wraps the rail's flanges)"
+    },
+    {
+     "a": "SDR-240-24, 24 V control supply [bracket]",
+     "b": "SDR-240-24, 24 V control supply [maker CAD]",
+     "volume_mm3": 0.6,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's +15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's +15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "HDR-150-15, the head's -15 V rail [maker CAD]",
+     "b": "HDR-150-15, the head's -15 V rail [hardware]",
+     "volume_mm3": 26.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [housings]",
+     "b": "Pi output interface: 8 x Weidm\u00fcller MOS 5VTTL/24VDC 0,1A (8937920000) [screws]",
+     "volume_mm3": 821.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "16-channel opto input board [case]",
+     "b": "16-channel opto input board [terminals]",
+     "volume_mm3": 13550.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [clip, connectors]",
+     "b": "Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards]",
+     "volume_mm3": 71.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 1: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 1: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "SSR zone 2: Crydom D1D20 on heat sink [cover]",
+     "b": "SSR zone 2: Crydom D1D20 on heat sink [screws]",
+     "volume_mm3": 68.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD]",
+     "b": "DDR-30G-12, 12 V for the hopper's vibration motor (M3) [hardware]",
+     "volume_mm3": 8.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [psu_grille, exhaust, iec_inlet]",
+     "volume_mm3": 3689.4,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "PC with the RTC4: tower (Dell Pro Tower QCT1250) [case]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 0.9,
+     "why": "the RTC4's bracket in its slot, screwed to the case"
+    },
+    {
+     "a": "PC with the RTC4: SCANLAB RTC4 PCIe board [board]",
+     "b": "PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs]",
+     "volume_mm3": 16.7,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Safety relay box: interlock station, IDEC FB3W-413Z [screws]",
+     "volume_mm3": 51.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "volume_mm3": 1267.1,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "Safety relay box: interlock station, IDEC FB3W-413Z [cover]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "volume_mm3": 1168.5,
+     "why": "22 mm operator in its cover hole, its locking ring on the cover's back"
+    },
+    {
+     "a": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body]",
+     "b": "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [head]",
+     "volume_mm3": 1382.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body]",
+     "b": "RESET push button (blue), IDEC HW1B-M1F10-S [contact blocks]",
+     "volume_mm3": 820.9,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body]",
+     "b": "Key switch, 2 position, IDEC HW1K-2PB11 [key]",
+     "volume_mm3": 137.8,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body]",
+     "b": "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [head]",
+     "volume_mm3": 12415.3,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the RTC4 (DB-25) [plug]",
+     "b": "XY2-100 plug at the RTC4 (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "XY2-100 plug at the head (DB-25) [plug]",
+     "b": "XY2-100 plug at the head (DB-25) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "+-15 V plug at the head (DB-9) [plug]",
+     "b": "+-15 V plug at the head (DB-9) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the RTC4 (DE-9, slim hood) [plug]",
+     "b": "Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews]",
+     "volume_mm3": 1093.0,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser control plug at the laser (DB-25, socket position est.) [plug]",
+     "b": "Laser control plug at the laser (DB-25, socket position est.) [jackscrews]",
+     "volume_mm3": 1216.5,
+     "why": "one bought part's own bodies (#352)"
+    },
+    {
+     "a": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug]",
+     "b": "Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews]",
+     "volume_mm3": 1094.5,
+     "why": "one bought part's own bodies (#352)"
     }
    ],
    "beam_hits": [],
@@ -2580,12 +4800,12 @@
    "inside_L": 25.29,
    "vendor_L": null,
    "parts_inside_L": 1.21,
-   "gas_L": 24.09
+   "gas_L": 24.08
   },
   "FT-1": {
    "inside_L": 25.29,
    "vendor_L": null,
-   "parts_inside_L": 1.73,
+   "parts_inside_L": 1.74,
    "gas_L": 23.56
   },
   "FT-1V": {
@@ -2608,7 +4828,7 @@
    "method": "flow purge at 20 L/min",
    "target_ppm": 100,
    "minutes": "9.2 ideal, 18-46 expected",
-   "argon_L": "368-921"
+   "argon_L": "368-920"
   },
   {
    "state": "FT-1",
@@ -2687,5 +4907,5 @@
    "stage_limit_C": 50.0
   }
  ],
- "runtime_s": 794
+ "runtime_s": 5410
 }
