@@ -235,3 +235,22 @@ def front_feet(ux, hp, y_f, ry0, h, zb, t=FOOT_T):
              cq.Compound.makeCompound(feet), "alu_dark", "E4", "frame"),
             ("Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws", cq.Compound.makeCompound(scr),
              "ss_dark", "E4", "frame")]
+
+
+def box_mounting(xc, yc, z_floor_in, z_under):
+    """The box held down on the support rails through the back's four Ø11.1 mounting holes (Saginaw's STEP: 10.50 x
+    14.50 in., over the rails at y +-133.35): an M6 x 12 button head on an Ø18 x 1.5 sealing washer inside, its shank
+    through the back into a 13117 T-nut in the rail's top slot (world)."""
+    import ef_saginaw as SG
+    import ef_tslot as T
+    hy, hx = SG.S["holes"][0] / 2, SG.S["holes"][1] / 2          # the STEP's x is across 12 in.: model y
+    out = []
+    for a in (-1, 1):
+        for b in (-1, 1):
+            x, y = xc + a * hx, yc + b * hy
+            out.append(cq.Solid.makeCylinder(9.0, 1.5, V(x, y, z_floor_in)).cut(
+                cq.Solid.makeCylinder(3.2, 2.0, V(x, y, z_floor_in - 0.25))))
+            out.append(T.bhcs_m6(12.0).translate(V(x, y, z_floor_in + 1.5)))   # M6 x 12: clear of the core
+            out.append(T.tnut_13117().translate(V(x, y, z_under - 2.25)))
+    return [("Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the "
+             "support rails' T-nuts", cq.Compound.makeCompound(out), "ss_dark", "E4", "frame")]

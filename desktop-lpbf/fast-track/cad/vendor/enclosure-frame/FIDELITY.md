@@ -43,12 +43,93 @@ What the vendor files told us that the old model had wrong:
   into the frame's inserts; the knobs' links pivot on screws in the flange's 1/4-20 taps, 25.4 mm away.
 - **The O-ring** sits round the boss's root, its cord's centre 3.3 mm under the frame's face, as Ideal Vacuum's own
   assembly places it. Uncompressed it overlaps the plate's boss by up to 0.95 mm; we draw it as they do.
+- **The grips are in the way of a window on the top plate.** P108171's four grips and their finger pockets
+  (7.62 mm proud of the flange, the pockets down to 1.27 mm above the boss) take a band 99-109 mm from the centre on
+  every side. FT-1V's window ring (Ø100, centred 66 mm off the plate's centre) lands on one of them and its pocket, with
+  no flat face to seal on. So the top plate is ours (MK-13): P108171's outline, boss, screw holes and taps, machined
+  from 3/4 in. 6061 without the grips (`ef_parts.cube_parts(flat=("top",))`).
+- **The plates' counterbores were missing** from our first plate: one boolean with overlapping tools (through holes
+  and counterbores) left the counterbores uncut, so every screw head sat in solid metal (225 mm³ each). They are now
+  cut on their own; the vendor comparison above is from before the fix and is re-run in `ef_verify.py`.
 
 Not drawn: the 0.5 mm features that take the frame's bounding box to 305.82 mm, a small relief at each of the
 frame's eight inside corners (0.3 cm³ each), and the threads.
+
+## The box (S2, FT-0, FT-1): `ef_saginaw.py`
+
+| Part | Grade | Source | Check against the vendor file |
+|---|---|---|---|
+| Saginaw SCE-16EL1208SSLP body: 14 ga 304, the formed collar (9.50 × 13.50 in. inside, 18.0 mm off the flange, rolled edge), the flange, the back's four Ø11.1 mounting holes (10.50 × 14.50 in.) | **A** | [Saginaw's CAD package](https://www.saginawcontrol.com/wczip/sce-16el1208sslp.zip) (STEP, IGES, Parasolid, sales drawing) | ours − theirs 0.65 %, theirs − ours 0.41 % |
+| Door: the formed pan with 20.96 mm returns, offset 2.35 mm toward the hinges, its latch cutout | **A** | same | volume +0.9 % (the door's booleans fail in OCC) |
+| Poured-in-place gasket: a 15.5 × 7.1 mm bead on the door, landing on the collar's top | **A** | same | 3.6 % / 3.5 % |
+| Quarter-turn latch SCE-DLSBB: bezel and slot, insert, nut, spring, the cam hooked under the flange | **A** | same (each piece measured; drawn as its outline: round bezel and insert, the cam a hooked bar) | not compared piece by piece |
+| Concealed hinges SCE-3918SS (2): housing, leaf, knuckle, bracket, the L-pin, two screws each | **A** | same (as the latch) | not compared piece by piece |
+| Panel studs: 3/8-16 collar studs (neck Ø8.39, collar Ø13.09 × 2.8 with its top 12.7 mm off the back, 15.9 mm of thread) | **A** | same | re-run in `ef_verify.py` (the first drawing was 66 % heavy and was redrawn from the section) |
+| Ground studs, 1/4 in. (door, hinge wall), the 2 × 3 in. label | **A** | same | |
+
+What Saginaw's STEP told us that the old builder (`ft_vendor.saginaw_16el1208sslp`, from the sales drawing's outside
+sizes) had wrong, and what it broke:
+
+- **The door's inner face is 226.5 mm off the inside floor, not 210.8.** The opening is a formed collar standing
+  18.0 mm off the flange, and the poured bead lands on its top, so the door stands 27.1 mm proud of the flange. The
+  catalogue's "usable depth" of 8.30 in. is not the door's height. The lid, and the window stack on it, rise 15.7 mm
+  in S2, FT-0 and FT-1 (`levels()["roof_in"]`).
+- **The door turns about the hinges' L-pins**, at 143.0 mm from the centre line and 217.3 mm off the floor
+  (`ft_model.door_hinge()`), not about the door's back top edge.
+- **Saginaw's one latch is 57 mm in from the door's front edge, at the middle of its length:** on our layout that is
+  44 mm from the window's centre, under the Ø120 window stack and inside the door's window bore. The door can't carry
+  both. We use two of the same latch, SCE-DLSBB, at ±120 mm along the latch edge, each in a 20.1 mm square cutout we
+  make in the door (Saginaw's own cutout falls in the window bore). The cams turn a quarter turn before the lid opens
+  (`ft_model.open_door`).
+- **The panel studs are 3/8-16 collar studs**, the collar's top 12.7 mm off the floor and the thread to 28.6 mm, not
+  #10 studs flush in the deck's counterbores. The two back studs sit under the X-LSM150B's ends, so they are cut off
+  flush with the floor. The deck clears the front two (Ø14) and is held by two clamp cups (our 6061, MK-01) and 3/8-16
+  nuts.
+
+## The frame and gantry: `ef_tslot.py`
+
+| Part | Grade | Source | Check |
+|---|---|---|---|
+| 80/20 30-3030 profile (rails, cross members, support posts, cross-beams, braces) | **B** | [80/20's drawing](https://8020.net/30-3030.html) | section 314.5 mm², 80/20 states 314.4 |
+| 80/20 45-4545 profile (the four gantry posts) | **B** | [80/20's drawing](https://8020.net/45-4545.html) | section 769.9 mm², 80/20 states 758.7 (+1.5 %) |
+| 30-4302 inside corner bracket (×32), 30-4336 gusseted bracket (×2) | **B** | 80/20's part pages | |
+| M6 × 12 button head screws, 13117 drop-in T-nuts (×72 each) | **B** | 80/20's part pages | |
+| Braces: 30-3030 with mitred ends (45° on the knee braces, flush to the posts on the side diagonals) | **B** | as the profile | |
+
+The profiles' cavities are not dimensioned on 80/20's drawings; we sized them to the stated section areas. The
+braces' end fastenings (12 ends; `fab/parts.py` counts 80/20 14014 pivots) are not drawn. The back posts' inner
+brackets would sit under the box, so each back post has one 30-4336, on its outer side.
+
+## The interlocks: `ef_safety.py`
+
+| Part | Grade | Source |
+|---|---|---|
+| Omron D4NS-2CF safety door switch (×2: the box's lid, the cube's door): body, head, key slots, mounting holes, G1/2 conduit hub | **B** | [Omron's datasheet](https://www.fa.omron.co.jp/data_pdf/cat/d4ns_d4ns-sk_ds_e_9_9_csm1235.pdf) |
+| Omron D4DS-K1 operation key (×2) | **B** | same |
+
+The beam tube's own D4NS-2CF (on the lens collar, MK-10) is still drawn as an envelope by the optics subsystem.
+
+## Our parts in this subsystem
+
+Drawn to their design, not to a vendor's file:
+
+| Part | What |
+|---|---|
+| Front-post feet (2) | 3/8 in. 6061 L: a plate under the post with an M12 flat head (DIN 7991) countersunk flush underneath, up into the 45-4545's end tap; a leg up the front base rail's face with two M6 button heads into its slot; two #10 wood screws into the bench. The plate is under 9.75 mm so the M6 heads, on the slot's centre line, clear it. |
+| Key brackets (2) | 3 mm L-brackets carrying each D4DS-K1 on its door |
+| Deck clamp cups (2, MK-01) | turned 6061: Ø30, a Ø14 bore over the stud's collar, the nut on top |
+| Top plate MK-13 | P108171's outline without the grips (above) |
+| Door latch cutouts | two 20.1 mm square cutouts, R5, in the box's door |
+
+## Grade D left in this subsystem
+
+None of the parts above. The 120 mm fans that blow on the box and the cube are still envelopes (25 mm thick boxes).
 
 ## Licenses
 
 | Vendor | Terms | So |
 |---|---|---|
 | Ideal Vacuum | The site's [Terms & Conditions](https://www.idealvac.com/tcs.pdf) (sha256 `3c8e09ba…`) license its software only; the CAD files carry no license. | Nothing grants redistribution: fetch script plus our own models |
+| Saginaw Control & Engineering | The CAD package downloads without a login from the part's page; neither it nor the site states a license. | Fetch script plus our own models |
+| 80/20 | [Terms and conditions](https://8020.net/terms-conditions/): the drawings and CAD stay 80/20's; STEP only behind a form. | The two profile drawings fetched (not committed); our sections from their numbers |
+| Omron | The datasheet is Omron's copyright; Omron's CAD terms forbid disclosing the CAD data (and the STEP needs a login). | The datasheet fetched (not committed; Omron refuses scripted clients, so it may be "blocked"); our drawing from its dimensions |

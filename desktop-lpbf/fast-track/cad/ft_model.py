@@ -1107,6 +1107,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             "enclosure")
         add("Box door ground stud, 1/4 in.", sag["ground_stud_door"].translate(T), C["ss_dark"], "E1", "enclosure")
         add("Box door label, 2 x 3 in. (inside)", sag["label"].translate(T), C["white"], "E1", "enclosure")
+        for n_, s_, c_, pid_, g_ in EFP.box_mounting(xc, yc, z0, L["under"]):     # #350: the box held on the rails
+            add(n_, s_, C[c_], pid_, g_)
         # the deck on the panel studs (#350: 3/8-16 collar studs, the collar's top 12.7 off the floor, so 2.7 over the
         # 10 mm deck): the deck is cleared Ø14 over the front two and held by a stepped clamp cup and a nut on each
         sx_, sy_ = EFS.S["studs"][1] / 2, EFS.S["studs"][0] / 2

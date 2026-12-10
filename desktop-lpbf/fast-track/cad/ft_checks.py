@@ -191,6 +191,8 @@ JOINTS = [
     ("KF-25 bulkhead U-clamps", "Cube ", "#10 screws in the plate's taps"),
     ("KF-25 bulkhead U-clamps", "KF-25 ports", "the clamp on the flange"),
     ("KF-25 ports", "Cube ", "the centering ring on the port's face"),
+    ("Box mounting screws", "Saginaw", "through the back's mounting holes"),
+    ("Box mounting screws", "T-slot base", "M6 into the support rails' T-nuts"),
 ]
 
 
