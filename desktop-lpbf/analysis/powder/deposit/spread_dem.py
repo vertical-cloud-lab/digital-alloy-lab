@@ -345,7 +345,7 @@ def table():
     import glob
     rows = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(dem.OUT, "spread_*.json")))]
     md = ["| Case | tool | gap (µm) | motor | Γ | E (MPa) | packing in the gap | solid laid (µm) | coverage | holes > D50 "
-          "| Sa (µm) | CV per 0.1 mm | dose to lay it |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+          "| Sa (µm) | CV per 0.1 mm | laid ÷ (0.5 × gap) |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         mv = "still" if r["volts"] is None else "%g V" % r["volts"]
         md.append(f"| {tag(r['case'])} | {r['tool']} | {r['gap_um']:.0f} | {mv} | {r['gamma_w']:g} | {r['E']/1e6:g} | "

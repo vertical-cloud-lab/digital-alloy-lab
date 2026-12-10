@@ -52,20 +52,55 @@ def table(rows):
              "| layers to fill cup + slot | layers per hopper |", "|---|---|---|---|---|---|---|---|---|"]
     for name, r in rows:
         f = lambda v, p=1: "–" if v is None else f"{v:.{p}f}"
-        lines.append(f"| {name} | {r['bed']} | {r['q_mg_mm_s']:.0f} | {r['out_g']:.1f} | {r['layer_g']:.2f} | "
-                     f"{f(r['dose_factor'], 0)} | {r['overflow_cm3']:.1f} | {f(r['layers_to_fill_cup'], 0)} | "
+        q = f"{r['q_mg_mm_s']:.0f}" if r.get("basis", "rate x stroke") == "rate x stroke" else "–"
+        lines.append(f"| {name} | {r['bed']} | {q} | {r['out_g']:.2f} | {r['layer_g']:.2f} | "
+                     f"{f(r['dose_factor'], 1)} | {r['overflow_cm3']:.2f} | {f(r['layers_to_fill_cup'], 0)} | "
                      f"{f(r['layers_per_hopper'], 0)} |")
     return "\n".join(lines)
+
+
+def from_run(h):
+    """A budget row from a hopper DEM result. With the motor on for the whole run, the late discharge rate is taken to
+    hold for the whole stroke (as drawn: ftctl runs the vibrator from park to park). A run whose motor is off,
+    braked partway (t_off) or whose stage never moves (t_stage past the end) gives its total instead: what one
+    stroke would get from that motor schedule."""
+    b = BEDS[h["hopper"]]
+    whole = h["volts"] is not None and h.get("t_off") is None and (h.get("t_stage") or 0.05) < h["t_end"]
+    if whole:
+        r = per_stroke(h["hopper"], h.get("discharge_rate_late_mg_mm_s") or 0.0)
+        r["basis"] = "rate x stroke"
+    else:
+        q_tot = h["discharged_mg_per_mm"]                 # mg per mm of slit, the whole run
+        r = per_stroke(h["hopper"], q_tot, t_on=1.0)      # q x 1 s = the total
+        r["stroke_s"] = b["stroke"] / b["v"]
+        r["basis"] = "run total"
+    return r
+
+
+def label(h):
+    parts = [h["hopper"].upper() if h["hopper"] == "t3" else "Ø40"]
+    parts.append("motor off" if h["volts"] is None else f"{h['volts']:g} V")
+    if h.get("t_off") is not None:
+        parts.append(f"braked at {h['t_off']:g} s")
+    if (h.get("t_stage") or 0.05) >= h["t_end"]:
+        parts.append("stage still")
+    if abs(h["z_lip_mm"] - {"t3": 1.0, "d40": 2.0}[h["hopper"]]) > 1e-6:
+        parts.append(f"lips {h['z_lip_mm']:g} mm up")
+    if abs(h["gamma_w"] - 1.0) > 1e-9:
+        parts.append(f"Γ {h['gamma_w']:g}")
+    parts.append(f"l = {h['l']:g}")
+    return ", ".join(parts)
 
 
 if __name__ == "__main__":
     rows = []
     for f in sorted(glob.glob(os.path.join(dem.OUT, "hopper_*.json"))):
         h = json.load(open(f))
-        q = h.get("discharge_rate_late_mg_mm_s") or 0.0
-        rows.append((h["name"], per_stroke(h["hopper"], q)))
+        if "z_lip0.002" in f or h["t_end"] < 0.2:          # the first run, lips misread at 2 mm; smoke runs
+            continue
+        rows.append((label(h), from_run(h)))
     for q in (5.0, 10.0, 30.0, 60.0):
-        rows.append((f"(rate {q:g})", per_stroke("t3", q)))
+        rows.append((f"(rate {q:g} mg/mm/s, whole stroke)", per_stroke("t3", q)))
     md = table(rows)
     print(md)
     with open(os.path.join(dem.OUT, "budget_table.md"), "w") as fh:

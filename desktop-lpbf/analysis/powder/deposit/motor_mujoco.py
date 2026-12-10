@@ -275,17 +275,13 @@ def figure(res):
     fig.savefig(os.path.join(dem.OUT, "motor.png"), dpi=150)
 
 
-if __name__ == "__main__":
-    main()
-
-
 def dem_motion(fill=0.5, volts=V_RATED, t_end=0.6, t_stage=0.05, motor=True, path=None, dz_plate=40e-6, hopper="t3",
-               pos="mid", model="3d"):
+               pos="mid", model="3d", t_off=None):
     """The DEM's boundary motion. model '3d' (default since 15:10 UTC): the arm as drawn, at one place along the slit;
     'planar': the first-pass model (a 70 mm arm, the hopper on its tip)."""
     if model == "3d":
         tab, info = dem_motion3d(fill=fill, volts=volts, t_end=t_end, t_stage=t_stage, motor=motor, dz_plate=dz_plate,
-                                 hopper=hopper, pos=pos)
+                                 hopper=hopper, pos=pos, t_off=t_off)
         if path:
             np.savetxt(path, tab, delimiter=",", header="t_s,v_stage_m_s,x_slit_vib_m,z_slit_vib_m,x_cord_vib_m,cord_gap_m",
                        fmt="%.7e")
@@ -448,8 +444,10 @@ def mjcf3d(fill, hopper="t3", zeta=0.03, k_scale=1.0):
 
 
 def simulate3d(fill, hopper="t3", t_end=0.6, zeta=0.03, volts=V_RATED, k_scale=1.0, stage=False, t_stage=0.05,
-               record_every=5, cord=True, dz_plate=40e-6):
-    """Columns: t, x_cmd, x_carriage, then for near/mid/far: slit x, slit z, cord x, cord gap, cord force; rotor speed."""
+               record_every=5, cord=True, dz_plate=40e-6, t_off=None, brake=True):
+    """Columns: t, x_cmd, x_carriage, then for near/mid/far: slit x, slit z, cord x, cord gap, cord force; rotor speed.
+    t_off: from then on the driver brakes the motor (shorts it, as an H-bridge's brake mode or a changeover relay's
+    NC contact does), or with brake=False opens the circuit and lets it coast down on its own friction."""
     import mujoco
     g = GEOM[hopper]
     xml, info = mjcf3d(fill, hopper, zeta, k_scale)
@@ -478,7 +476,9 @@ def simulate3d(fill, hopper="t3", t_end=0.6, zeta=0.03, volts=V_RATED, k_scale=1
         xs = float(stage_profile(np.array([t]), t_stage)[0]) if stage else 0.0
         data.ctrl[0] = xs
         w = data.qvel[vrot]
-        data.ctrl[1] = KE * (volts - KE * w) / RA
+        on = t_off is None or t < t_off
+        V = volts if on else 0.0
+        data.ctrl[1] = KE * (V - KE * w) / RA if (on or brake) else 0.0
         data.xfrc_applied[hid] = 0.0
         forces = {}
         gaps = {}
@@ -630,3 +630,44 @@ def figure3d(out):
         a_.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(os.path.join(dem.OUT, "motor3d.png"), dpi=140)
+
+
+def stop_transient(t_off=0.3, t_end=1.0, fill=0.5):
+    """motor_stop.json: the T3 at 12 V, half full, the driver switching off at t_off, braking the motor or letting it
+    coast. Rotor speed, the slit's vertical swing (peak to peak over 10 ms) and its peak vertical acceleration (g)."""
+    out = dict(t_off=t_off, fill=fill, volts=12.0)
+    for brake in (True, False):
+        a, info = simulate3d(fill, "t3", t_end=t_end, volts=12.0, stage=True, t_stage=0.05, record_every=2, t_off=t_off,
+                             brake=brake)
+        t, w = a[:, 0], a[:, -1]
+        rows = []
+        for tt in np.arange(t_off, t_end - 1e-9, 0.01):
+            win = (t > tt - 0.01) & (t <= tt + 1e-9)
+            row = dict(t=round(float(tt), 3), rpm=float(w[np.searchsorted(t, tt)] * 60 / 2 / math.pi))
+            for i, p in enumerate(POS):
+                z = a[win, 3 + 5 * i + 1]
+                acc = np.gradient(np.gradient(z, t[win]), t[win])
+                row[f"z_pp_um_{p}"] = float(1e6 * (z.max() - z.min()))
+                row[f"gz_{p}"] = float(np.abs(acc).max() / 9.81)
+            rows.append(row)
+        quiet = [r["t"] for r in rows if r["gz_far"] < 1.0]
+        out["brake" if brake else "coast"] = dict(rows=rows, under_1g_far_after_s=(quiet[0] - t_off) if quiet else None,
+                                                  stopped_after_s=next((r["t"] - t_off for r in rows if abs(r["rpm"]) < 100), None),
+                                                  peak_z_pp_um_far=max(r["z_pp_um_far"] for r in rows),
+                                                  peak_gz_far=max(r["gz_far"] for r in rows))
+    with open(os.path.join(dem.OUT, "motor_stop.json"), "w") as f:
+        json.dump(out, f, indent=1)
+    return out
+
+
+if __name__ == "__main__":
+    import sys
+    what = sys.argv[1] if len(sys.argv) > 1 else "3d"
+    if what == "planar":
+        main()
+    elif what == "3d":
+        main3d()
+    elif what == "stop":
+        r = stop_transient()
+        for k in ("brake", "coast"):
+            print(k, {kk: v for kk, v in r[k].items() if kk != "rows"})

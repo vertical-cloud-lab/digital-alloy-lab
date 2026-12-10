@@ -99,7 +99,8 @@ def prep(name, smoke=False):
         assert abs(float(halfwidth(hop, slit, z)) - hd.inner_halfwidth(hop, slit, z)) < 1e-12
     import motor_mujoco as mm
     tab, info = mm.dem_motion(fill=c["fill"], volts=c["volts"] or 12.0, motor=c["volts"] is not None,
-                              t_end=c["t_end"] + 0.01, t_stage=0.05, hopper=hop, pos=c.get("pos", "mid"))
+                              t_end=c["t_end"] + 0.01, t_stage=c.get("t_stage", 0.05), hopper=hop,
+                              pos=c.get("pos", "mid"), t_off=c.get("t_off"))
     np.savetxt(os.path.join(cdir, "motion.csv"), tab, delimiter=",", fmt="%.7e")
     zs = np.linspace(hd.Z_LIP, z_top, 200)
     area = np.trapezoid(2 * halfwidth(hop, slit, zs), zs)

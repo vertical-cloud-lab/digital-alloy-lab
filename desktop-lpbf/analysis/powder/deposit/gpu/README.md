@@ -75,10 +75,15 @@ known; run the smoke jobs first, alone.
 cd ~/digital-alloy-lab/desktop-lpbf/analysis/powder/deposit/gpu/orc
 bash submit_all.sh smoke             # a 0.25 mm, 10 ms hopper slice and the 0.4 mm cord stroke (1 h limit each)
 TEST=1 bash submit_all.sh all        # check every request with sbatch --test-only
-bash submit_all.sh hopper            # 10 jobs, 24 h limit each
+bash submit_all.sh hopper            # 13 jobs, 24 h limit each
 bash submit_all.sh spread            # 14 jobs at 0.4 mm and 4 across the plate, 8 h limit each
 squeue --me
 ```
+
+The last three hopper jobs come from the LAMMPS results: the motor braked 0.3 s into the stroke (the remedy in
+`../../../../powder-deposit.md`, section 8) at real size, and a whole 3.6 s stroke at l = 2 with the motor on
+throughout (as drawn) and pulsed. The whole stroke answers what the coarse runs couldn't: whether the pile against
+the cord grows for the whole stroke or chokes the slit.
 
 One case by hand, in a job or an interactive GPU session:
 

@@ -99,8 +99,10 @@ def setup(name):
     cdir = dem.fresh(os.path.join(dem.WORK, "hopper", name))
     # motion from MuJoCo
     import motor_mujoco as mm
+    # t_stage: when the stage starts (s after the plug is pulled); t_off: when the driver brakes the motor (None = never)
     tab, info = mm.dem_motion(fill=c["fill"], volts=c["volts"] or 12.0, motor=c["volts"] is not None,
-                              t_end=c["t_end"] + 0.01, t_stage=0.05, hopper=c["hopper"], pos=c.get("pos", "mid"))
+                              t_end=c["t_end"] + 0.01, t_stage=c.get("t_stage", 0.05), hopper=c["hopper"],
+                              pos=c.get("pos", "mid"), t_off=c.get("t_off"))
     np.savetxt(os.path.join(cdir, "motion.csv"), tab, delimiter=",", fmt="%.7e")
     t_settle = c["t_settle"]
     # initial fill: RSA in the V from just above the lips to z_top, slit closed by a plug during the settle
@@ -298,6 +300,7 @@ def post(name, figure=True):
     res = dict(name=name, hopper=hop, slit_mm=slit * 1e3, z_lip_mm=Z_LIP * 1e3, z_top_mm=meta["z_top"] * 1e3,
                x_cord_mm=X_CORD * 1e3, volts=meta["volts"], l=l, gamma_w=meta["gamma_w"],
                mu_r=meta["mu_r"], E=meta["E"], t_end=float(t[-1]), travel_mm=float(x_trav[-1] * 1e3),
+               t_off=meta.get("t_off"), t_stage=meta.get("t_stage", 0.05), fill=meta.get("fill"), pos=meta.get("pos", "mid"),
                discharged_mg_per_mm=float(discharged[-1] / W * 1e6 / 1e3),
                discharge_rate_early_mg_mm_s=float(np.max(rate) / W * 1e3) if len(rate) else 0.0,
                discharge_rate_late_mg_mm_s=float(rate[sel_late].mean() / W * 1e3) if sel_late.any() else 0.0,

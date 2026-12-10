@@ -23,7 +23,8 @@ submit() {  # submit <sbatch> <extra exports>
 }
 
 hopper() {
-    for c in t3_12V t3_off t3_7.5V t3_6V t3_9V t3_12V_s2.4 t3_off_s2.4 d40_12V d40_off t3_12V__W=2e-3; do
+    for c in t3_12V t3_off t3_7.5V t3_6V t3_9V t3_12V_s2.4 t3_off_s2.4 d40_12V d40_off t3_12V__W=2e-3 t3_12V__t_off=0.3__t_end=0.6 \
+             t3_12V__t_end=3.6__l=2 t3_12V__t_off=0.3__t_end=3.6__l=2; do
         submit hopper.sbatch "CASE=$c"
     done
 }
