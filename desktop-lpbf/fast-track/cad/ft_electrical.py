@@ -494,7 +494,7 @@ def stack(out, M, state):
     x = xc + 260.0
     y = yc + M.P["rail_dy"]
     z_top = M.P["lens_ffl"] + M.P["dz_cube"] + 90.0 + 15.0 + 10.0
-    xs, ys = x + 45.0, y                            # the light's axis, 45 out from the post's centre (+x), clear
+    xs, ys = x + 45.0, y                            # the light's axis, 45 out from the post's center (+x), clear
     plate = G.box(x - 15.0, xs + 25.0, y - 25.0, y + 25.0, z_top, z_top + 3.0)   # of the cables rising behind it
     sp = CAT.SPEC["stack_light"]
     holes = [G.cyl(2.0, (xs + dx, ys + dy, z_top - 1.0), "z", 5.0) for dx, dy in sp["studs"]]
@@ -749,16 +749,18 @@ def power_budget(c):
     mains = sum(a for _, a in ac) + PC_A + (ZABER_A if c["zaber"] else 0.0)
     dT = heat / (K_STEEL * CAB_AREA)
     held = heat                 # E2: with the heaters at their held load, the heater supply's loss and the SSRs' scale
-    held_src = ""
+    held_src, held_mains = "", mains
     if c["heat"]:
         n, w = HEATERS[c["heater_psu"]]
         hw, held_src = HELD_W[c["heater_psu"]]
         s = SUPPLY["HRP-600-24" if c["heater_psu"] == "hrp600" else "LRS-350-24"]
         held -= (n * w - hw) * (1 / s["eta"] - 1) + 3.2 * c["zones"] * (1 - hw / (n * w))
+        held_mains -= (n * w - hw) / s["eta"] / (MAINS_V * s["pf"])
     return dict(supplies=rows, mains_A=round(mains, 1), mains_parts=[(n, round(a, 2)) for n, a in ac] +
                 [("PC (180 W supply, max input)", PC_A)] + ([("Zaber PS14S-48V37", ZABER_A)] if c["zaber"] else []),
                 cabinet_W=round(heat, 0), cabinet_dT_K=round(dT, 1), other_W=round(other, 1),
-                held_W=round(held, 0), held_dT_K=round(held / (K_STEEL * CAB_AREA), 1), held_src=held_src)
+                held_W=round(held, 0), held_dT_K=round(held / (K_STEEL * CAB_AREA), 1), held_src=held_src,
+                held_mains_A=round(held_mains, 1))
 
 
 def cable_table(state):
@@ -846,11 +848,14 @@ def write_md(res):
     for key, r in res["states"].items():
         p = r["power"]
         L += [f"## {key}", "",
-              f"Mains: **{p['mains_A']} A** at 115 VAC ({', '.join(f'{n} {a} A' for n, a in p['mains_parts'])}). "
+              f"Mains: **{p['mains_A']} A** at 115 VAC ({', '.join(f'{n} {a} A' for n, a in p['mains_parts'])})" +
+              (f", {p['held_mains_A']} A with the heaters held" if p.get("held_src") else "") +
+              (" (over 12 A, the 80 % continuous limit of a 15 A branch: see the note at the end)"
+               if p["mains_A"] > 12.0 else "") + ". "
               f"Cabinet: {p['cabinet_W']:.0f} W, **+{p['cabinet_dT_K']} K** over the room with every supply at "
-              "the loads below (every heater on, as in the warm-up)" +
-              (f"; {p['held_W']:.0f} W, **+{p['held_dT_K']} K** with the heaters at their held load "
-               f"({p['held_src']})." if p.get("held_src") else "."), "",
+              "the loads below" +
+              (f" (every heater on, as in the warm-up); {p['held_W']:.0f} W, **+{p['held_dT_K']} K** with the "
+               f"heaters at their held load ({p['held_src']})." if p.get("held_src") else "."), "",
               "| Supply | Units | Load | Rated | Use | Loss in the cabinet |", "|---|---|---|---|---|---|"]
         for s in p["supplies"]:
             L.append(f"| {s['supply']} | {s['units']} | {s['load_A']} A | {s['rated_A']} A | {s['use']:.0%} | "
@@ -871,6 +876,24 @@ def write_md(res):
         for a in blocked:
             L.append(f"- {a['plug']}: " + ", ".join(f"{n} ({v} mm3)" for n, v in a["blocked_by"]))
         L.append("")
+    pk = {k: r["power"] for k, r in res["states"].items()}
+    over = [k for k, p in pk.items() if p["mains_A"] > 12.0]
+    if over:
+        top = max(p["mains_A"] for p in pk.values())
+        held = max(p.get("held_mains_A", p["mains_A"]) for p in pk.values())
+        lrs = SUPPLY["LRS-350-24"]
+        hrp = SUPPLY["HRP-600-24"]
+        n, w = HEATERS["lrs350"]
+        save = n * w / lrs["eta"] / (MAINS_V * lrs["pf"]) - n * w / hrp["eta"] / (MAINS_V * hrp["pf"])
+        L += ["## Mains: the 15 A branch", "",
+              f"{', '.join(over)} peak at up to **{top} A**, with every heater on in the warm-up and the PC at its "
+              "supply's nameplate maximum. A load that runs 3 h or more may take only 80 % of its breaker (NEC "
+              "210.20(A)): 12 A on a 15 A branch. The warm-up lasts 10-15 min, and with the heaters held the branch "
+              f"carries at most {held} A, so this is a peak, not a continuous load. It still sits at the 15 A "
+              "breaker's limit, so either:", "",
+              "- run the cabinet from a 20 A branch (NEMA 5-20), or",
+              f"- give the Ø40 bed the HRP-600-24 as well. Its power factor is 0.99, against the LRS-350-24's 0.55 "
+              f"(it has no PFC), so it draws {save:.1f} A less for the same {n * w:.0f} W.", ""]
     (OUT / "electrical.md").write_text("\n".join(L))
 
 
@@ -939,6 +962,7 @@ def render(state="FT-1"):
     ENABLED = True
     after = M.build(state)
     made = []
+    sfx = "" if state == "FT-1" else f"-{state.lower()}"         # FT-1's views keep the plain names
 
     def bbox_of(ps):
         bb = [p.shape.BoundingBox() for p in ps]
@@ -960,8 +984,8 @@ def render(state="FT-1"):
         out.paste(b, (0, 0))
         out.paste(a, (b.width, 0))
         Image.fromarray(R.caption(np.asarray(out), title, f"{state}; the rest of the machine faint")).save(
-            IMG / f"{fn}.png")
-        made.append(fn)
+            IMG / f"{fn}{sfx}.png")
+        made.append(fn + sfx)
         print("wrote", fn, flush=True)
     # the new parts: the cabinet open, from the front; the cabinet's rails close up
     cab = _sel(after, ("Control cabinet",))[0].shape.BoundingBox()
@@ -977,13 +1001,25 @@ def render(state="FT-1"):
     im = Image.fromarray(R.caption(img, "The control cabinet's back panel (door and body hidden)",
                    "rails A-D top to bottom: breakers and supplies; safety relay, relays, Pi node; contactors, SSRs, "
                    "terminals; mains and DC terminals, DDR-30G-12; the heater supply bottom left"))
-    im.save(IMG / "cabinet-panel.png")
-    made.append("cabinet-panel")
+    im.save(IMG / f"cabinet-panel{sfx}.png")
+    made.append("cabinet-panel" + sfx)
     whole = _sel(after, ("Control cabinet", "Cabinet stand", "Cabinet gland")) + inside
     img = _shot(R, after, whole, (1.3, -1.0, 0.6), size=(1200, 900), box=bbox_of(whole))
     Image.fromarray(R.caption(img, "The control cabinet on its stand, beside the PC",
-                              "Saginaw SCE-24H2408LP; glands in its bottom face")).save(IMG / "cabinet.png")
-    made.append("cabinet")
+                              "Saginaw SCE-24H2408LP; glands in its bottom face")).save(IMG / f"cabinet{sfx}.png")
+    made.append("cabinet" + sfx)
+    # E1: the cabinet exploded along its panel's normal (+x): the rails, the ducts, the devices, the door's controllers
+    import dataclasses                                                      # noqa: PLC0415
+    lift = [("(door)", 330.0), ("DIN rail", 60.0), ("Wiring duct", 110.0)]
+    exp = [dataclasses.replace(p, shape=p.shape.translate(cq.Vector(
+        next((d for k, d in lift if (k in p.name if k == "(door)" else p.name.startswith(k))), 190.0), 0.0, 0.0)))
+        for p in inside if not p.name.startswith("Cabinet gland")]
+    shell = _sel(after, ("Control cabinet", "Cabinet gland"))
+    img = _shot(R, shell + exp, exp, (0.8, -1.0, 0.45), size=(1400, 1000), faint=0.10, box=bbox_of(shell + exp))
+    Image.fromarray(R.caption(img, "The control cabinet exploded along its panel's normal (E1)",
+                              "the back panel (body faint); the DIN rails +60 mm; the ducts +110; the devices +190; "
+                              "the door's controllers +330")).save(IMG / f"cabinet-exploded{sfx}.png")
+    made.append("cabinet-exploded" + sfx)
     # the whole machine, the electrical parts in color and the rest faint
     elec = [p for p in after if p.name in DEV_OF or p.name in DEVICES or
             any(p.name == c["name"] for c in LAST[state]["cables"])]
@@ -1045,7 +1081,7 @@ def render_parts(cols=8, tile=(330, 300)):
     """img/electrical/parts-drawn.png (every part as the repo draws it, no makers' files) and parts-maker.png (the
     same with the makers' files from the cache, where there are any)."""
     import numpy as np                                                      # noqa: PLC0415
-    from PIL import Image, ImageDraw                                        # noqa: PLC0415
+    from PIL import Image, ImageDraw, ImageFont                             # noqa: PLC0415
 
     import ft_model as M                                                    # noqa: PLC0415
     import ft_render as R                                                   # noqa: PLC0415
@@ -1053,6 +1089,7 @@ def render_parts(cols=8, tile=(330, 300)):
     IMG.mkdir(parents=True, exist_ok=True)
     lib = _library()
     made = []
+    f1, f2 = ImageFont.truetype(R.FONT, 12), ImageFont.truetype(R.FONT, 11)
     for mode in ("drawn", "maker"):
         VC.ENABLED = mode == "maker"
         VC._MEM.clear()
@@ -1074,8 +1111,9 @@ def render_parts(cols=8, tile=(330, 300)):
             g = (g_a if src else g_b) if mode == "maker" else g_b
             dr = ImageDraw.Draw(img)
             dr.rectangle((0, tile[1] - 40, tile[0], tile[1]), fill=(38, 50, 66))
-            dr.text((8, tile[1] - 36), label[:46], fill=(255, 255, 255))
-            dr.text((8, tile[1] - 20), f"grade {g}" + (" (the maker's file)" if src else ""), fill=(190, 205, 220))
+            dr.text((8, tile[1] - 37), label[:44], fill=(255, 255, 255), font=f1)   # DejaVu: the default bitmap font
+            dr.text((8, tile[1] - 19), f"grade {g}" + (" (the maker's file)" if src else ""), fill=(190, 205, 220),
+                    font=f2)                                                        # has no ü (Weidmüller)
             tiles.append(img)
             print(mode, stem, flush=True)
         rows = (len(tiles) + cols - 1) // cols

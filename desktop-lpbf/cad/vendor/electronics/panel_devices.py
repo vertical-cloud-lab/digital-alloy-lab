@@ -72,7 +72,7 @@ def din_1_16_controller(spec=None, key="solo"):
 def stack_light(spec=None, tiers=("red", "amber", "green")):
     """A PATLITE LR4 signal tower, direct mount: the 40 dia. body (80 tall) on its silicone packing, the LED units
     (40 tall each) bottom-up as `tiers` reversed (the first one on top), the head cover (19 with its dome), the three M3
-    studs on a 30 dia. circle under it, the cable straight down through the centre (spec drawing; the maker's STEP may
+    studs on a 30 dia. circle under it, the cable straight down through the center (spec drawing; the maker's STEP may
     not be fetched by non-members). Local frame: the mounting surface at z = 0, the light up +z."""
     s = dict(SPEC["stack_light"]) if spec is None else spec
     r = s["d"] / 2

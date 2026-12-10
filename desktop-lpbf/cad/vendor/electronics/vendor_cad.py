@@ -96,12 +96,12 @@ MODELS = {
     "lrs350": dict(file="LRS-350-3D.zip", member="LRS-350(N2).stp", R=_I, t=(-48.08, -172.29, -0.6), color="mw",
                    colors=(((2.0, 17.5, 4.0, 92.0, 7.5, 23.6), "black"), ((137.0, 198.0, 48.0, 109.0, 12.5, 29.0),
                                                                          "black"))),
-    # SDR-240: U across (0-63), V up from the bottom face, W out from the case back; the rail centre at V 62.03, the
+    # SDR-240: U across (0-63), V up from the bottom face, W out from the case back; the rail center at V 62.03, the
     # panel at W -12.90
     "sdr240": dict(file="SDR-240-3D.zip", member="SDR-240-3D.stp", R=((0, -1, 0), (0, 0, 1), (-1, 0, 0)),
                    t=(75.74, 50.6 - 62.03, 100.05 + 12.90), color="mw", drop=("rail", 34.0, 36.0), keep=("bracket",)),
     # HDR / DDR: X from the left edge, Y down from the top, Z back from the front; the rail's top on Z 53.70 (HDR-150)
-    # or 54.4 (HDR-60, DDR-30), its centre 45.0 / 44.85 below the top
+    # or 54.4 (HDR-60, DDR-30), its center 45.0 / 44.85 below the top
     "hdr150_15": dict(file="HDR-150-3D.zip", member="HDR-150.stp", R=((1, 0, 0), (0, 1, 0), (0, 0, 1)),
                       t=(-143.42, 51.82 + 45.0, 7.5 + 53.70 - 58.0), color="light_gray"),
     "hdr60_5": dict(file="HDR-60-3D.zip", member="HDR-60.stp", R=_I, t=(-169.65, 51.82 + 44.85, 7.5 + 54.4 - 58.0),
@@ -112,7 +112,7 @@ MODELS = {
     # plate behind the 9.40 bezel)
     "solo": dict(file="SL4848-VR-D.STEP", R=_I, t=(0.0, 0.0, 11.68), color="dark"),
     # FAZ: x along its 105 (the latch end, +x, at the bottom), y out from the housing back (the panel at y -2.0),
-    # poles centred at z 0 and -17.7
+    # poles centered at z 0 and -17.7
     "breaker_2p": dict(file="FAZ-C20-2-NA.STEP", R=((0, 0, -1), (-1, 0, 0), (0, 1, 0)), t=(8.85, 40.25, 2.0),
                        color="white"),
     "breaker_1p": dict(file="FAZ-C20-2-NA.STEP", R=((0, 0, -1), (-1, 0, 0), (0, 1, 0)), t=(8.85, 40.25, 2.0),
@@ -198,7 +198,7 @@ def solids(key):
         return _MEM[key]
     m = MODELS[key]
     rule = hashlib.sha256(repr(sorted((k, v) for k, v in m.items())).encode()).hexdigest()[:8]
-    tag = FILES[m["file"]]["sha256"][:12] + "-" + rule              # a new move or colour rule makes a new cache
+    tag = FILES[m["file"]]["sha256"][:12] + "-" + rule              # a new move or color rule makes a new cache
     bdir = CACHE / "brep" / f"{key}.{tag}"
     out = []
     if bdir.is_dir() and any(bdir.iterdir()):
