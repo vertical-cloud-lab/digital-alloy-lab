@@ -446,7 +446,11 @@ def figure_summary():
         tt = np.array(r["series"]["tf"]) - 0.04
         y = np.array(r["series"]["discharged_mg_per_mm"])
         a.plot(tt, y, color=col, lw=2, label=lab)
-        a.annotate(short, (tt[-1], y[-1]), xytext=(4, 0), textcoords="offset points", fontsize=8, color=INK, va="center")
+        dy = {"7.5 V": 4, "6 V": -5}.get(short, 0)                      # the two end close together
+        a.annotate(short, (tt[-1], y[-1]), xytext=(4, dy), textcoords="offset points", fontsize=8, color=INK, va="center")
+        if r.get("t_off") is not None:
+            a.axvline(r["t_off"], color=INK2, lw=1, ls=":")
+            a.text(r["t_off"] + 0.005, 0.02, "brake", fontsize=8, color=INK2, va="bottom", transform=a.get_xaxis_transform())
     a.axvline(0.05, color=INK2, lw=1, ls=":")
     a.text(0.055, 0.02, "stage starts", fontsize=8, color=INK2, va="bottom", transform=a.get_xaxis_transform())
     a.set_xlabel("time since the motor was switched on (s); 40 mm/s after the stage starts", color=INK2)

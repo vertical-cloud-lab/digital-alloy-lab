@@ -356,9 +356,59 @@ def table():
     print("\n".join(md))
 
 
+
+def label(r):
+    tool = {"cord": "cord", "hss": "HSS blade", "brush": "brush"}[r["tool"]]
+    bits = [f"{tool}, {r['gap_um']:.0f} µm"]
+    if r["volts"] is not None:
+        bits.append(f"shaken at {r['volts']:g} V")
+    if abs(r["gamma_w"] - 1.0) > 1e-9:
+        bits.append(f"Γ {r['gamma_w']:g}")
+    if abs(r["E"] - 1e6) > 1:
+        bits.append(f"E {r['E'] / 1e6:g} MPa")
+    if abs(r.get("pile_mm2", 1.0) - 1.0) > 1e-9:
+        bits.append(f"pile {r['pile_mm2']:g} mm²")
+    return ", ".join(bits)
+
+
+def figure_compare():
+    """spread_compare.png: packing in the gap, coverage and holes wider than D50 for every spread run, side by side."""
+    import glob
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    rows = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(dem.OUT, "spread_*.json")))]
+    order = {"cord": 0, "hss": 1, "brush": 2}
+    rows.sort(key=lambda r: (order[r["tool"]], r["volts"] is not None, r["gap_um"], r["gamma_w"], r["E"]))
+    labs = [label(r) for r in rows]
+    y = np.arange(len(rows))[::-1]
+    blue, ink, ink2, grid = "#257de0", "#191919", "#666666", "#e7e7e7"
+    fig, ax = plt.subplots(1, 3, figsize=(13, 0.45 * len(rows) + 1.4), sharey=True)
+    for a_, key, title, fmt in ((ax[0], "packing_in_gap", "packing in the gap", "{:.2f}"),
+                                (ax[1], "coverage", "share of the floor covered", "{:.0%}"),
+                                (ax[2], "empty_D50", "share in holes wider than D50", "{:.0%}")):
+        v = np.array([r[key] for r in rows])
+        a_.barh(y, v, height=0.6, color=blue)
+        for yy, vv in zip(y, v):
+            a_.text(vv, yy, " " + fmt.format(vv), va="center", fontsize=8, color=ink)
+        a_.set_title(title, fontsize=10, color=ink, loc="left")
+        a_.set_xlim(0, max(v.max() * 1.25, 0.05))
+        a_.spines[["top", "right"]].set_visible(False)
+        a_.spines[["left", "bottom"]].set_color("#c2c2c2")
+        a_.tick_params(colors=ink2, labelsize=8)
+        a_.grid(True, axis="x", color=grid, lw=0.6)
+        a_.set_axisbelow(True)
+    ax[0].set_yticks(y)
+    ax[0].set_yticklabels(labs, fontsize=8, color=ink)
+    fig.suptitle("One stroke at real particle size over a rough last layer (Γ 1 mJ/m² unless noted)", fontsize=10,
+                 color=ink, x=0.01, ha="left")
+    fig.tight_layout()
+    fig.savefig(os.path.join(dem.OUT, "spread_compare.png"), dpi=130)
+    plt.close(fig)
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["setup", "run", "post", "table"])
+    ap.add_argument("cmd", choices=["setup", "run", "post", "table", "compare"])
     ap.add_argument("--case")
     ap.add_argument("--np", type=int, default=1)
     a = ap.parse_args()
@@ -374,5 +424,8 @@ if __name__ == "__main__":
     elif a.cmd == "post":
         post(a.case)
         figure(a.case)
+    elif a.cmd == "compare":
+        figure_compare()
     elif a.cmd == "table":
         table()
+        figure_compare()

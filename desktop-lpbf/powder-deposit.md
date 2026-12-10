@@ -27,7 +27,9 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
 - **The motor shakes the cord as much as the slit** (MuJoCo, 3D). At 12 V, half full, the cord's gap over a 40 µm
   layer swings −52..+150 µm at the far end, more as the hopper empties, and 9 V is the worst setting. With the pulse
   that no longer matters, because the motor is off before the cord reaches the plate.
-- SPREAD_SHORT
+- - **The spread, not the dose, limits the layer.** At real particle size the still cord at a 40 µm gap packs 0.22 in
+  the gap and covers 44 % of the floor, with 11 % in holes wider than D50, as #260 found for a cohesive lot. Shaken at
+  12 V, as drawn, it lays half that (26 % covered, 28 % in holes), so the pulse helps the layer as well as the dose.
 - **Against a doser on a gantry ([#347](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/347)):** the
   hopper isn't short of powder, so a gantry doser would buy closed-loop dose control and independence from the lip
   gap, for another axis and a few seconds a layer. Try the pulse first; bench check 3 (section 10) decides.
@@ -42,17 +44,20 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
 | [`hopper_dem.py`](analysis/powder/deposit/hopper_dem.py) | the hopper's deposit: a 1 mm slice of the hopper, slit, cord and clamp in the hopper's frame, with the bed sliding under it at the stage's speed, so a whole stroke fits in a 37 mm box. The walls move as MuJoCo says, through LAMMPS Python variables read every step. The slice is periodic along the slit, and the hopper is topped up so its level holds. |
 | [`spread_dem.py`](analysis/powder/deposit/spread_dem.py) | the spread at real particle size: a 0.4 mm-wide strip, periodic across the blade, where the cord (still or shaking as MuJoCo says), PR 266's HSS wide-nose blade or a brush pushes a pile over a rough last layer (fixed 30 µm bumps on 35 % of the floor) |
 | [`budget.py`](analysis/powder/deposit/budget.py) | grams per stroke, dose factor, the overflow cup's fill and the hopper's life, from the hopper DEM's discharge rate |
+| [`gpu/`](analysis/powder/deposit/gpu/README.md) | the hopper slice and the spread at real particle size in Chrono DEM-Engine, with Slurm jobs for one L40S on BYU's ORC (section 7; not yet run on a GPU) |
+| [`out/powder/deposit/`](analysis/out/powder/deposit/) | results: one JSON per run, the tables (`hopper_table.md`, `spread_table.md`, `calibration_table.md`, `budget_table.md`), figures and animations |
 
 **Coarse-graining.** The hopper slice can't hold real particles on this runner, so it uses particles l times larger
-(l = 4 or 6), with the same density, friction, restitution and rolling resistance. Γ is scaled by l, which keeps the
+(l = 6, checked at l = 4; l = 4 and 8 in the calibration), with the same density, friction, restitution and rolling resistance. Γ is scaled by l, which keeps the
 bulk cohesive strength (pull-off force over particle area) the same, so cohesive arching across the slit is
 preserved, while each grain's own Bond number falls as 1/l. The time step scales with l. Section 7 gives the
 refinement checks. The spreading strip runs at real size (l = 1).
 
 **Softened modulus.** E is 5 MPa in the hopper and the calibration (1 MPa in the spreading strip, checked at 5 MPa),
 not 75 GPa, which keeps the time step near 1 µs. At the worst load here (a 10 mm column at 40 g of vibration), the
-overlap stays under about 1 % of a diameter. Girnth et al. found the angle of repose holds down to about 75 MPa, so
-E is the softest assumption here; section 7 has the check.
+overlap stays under about 1 % of a diameter. Girnth et al. found the angle of repose unchanged down to about 75 MPa.
+5 MPa is far below that, which is why Γ is calibrated at the modulus the runs use, and section 7 checks the
+spread at 5 MPa against 1 MPa.
 
 ## 2. Calibration: which published data, and how well the model matches
 
@@ -281,9 +286,23 @@ solid laid per 0.1 mm of travel.
 
 | Case | tool | gap (µm) | motor | Γ | E (MPa) | packing in the gap | solid laid (µm) | coverage | holes > D50 | Sa (µm) | CV per 0.1 mm | laid ÷ (0.5 × gap) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| brush_g40 | brush | 40 | still | 1 | 1 | 0.28 | 193.7 | 88% | 6% | 132.2 | 0.42 | 9.68 |
 | cord_g40 | cord | 40 | still | 1 | 1 | 0.22 | 12.1 | 44% | 11% | 21.2 | 0.26 | 0.61 |
+| cord_g40_12V | cord | 40 | 12 V | 1 | 1 | 0.12 | 6.0 | 26% | 28% | 17.4 | 0.35 | 0.30 |
 
 ![The still cord at a 40 µm gap](analysis/out/powder/deposit/spread_cord_g40.png)
+
+- **The still cord at a 40 µm gap lays a thin, patchy layer**, as #260 found for a cohesive lot: 0.22 packing in the
+  gap, 12 µm of solid (0.61 of a 50 %-packed layer), 44 % of the floor covered, 11 % in holes wider than D50, and a
+  CV of 0.26 per 0.1 mm of travel.
+- **Shaken at 12 V, as drawn, the cord lays half that:** 0.12 packing, 6 µm of solid, 26 % covered, 28 % in holes.
+  Swinging −24..+116 µm about its line (mid slit, half full), it scrapes powder back off the floor and flings grains
+  up to 0.35 mm. ftctl runs the motor for the whole stroke, so this is the layer FT-1 would lay as drawn. With the
+  pulse (section 8), the cord crosses the plate still.
+- **The brush model failed.** Three staggered rows of stiff 60 µm tufts at 120 µm pitch (`brush_lines()`) combed
+  through the pile instead of pushing it, and the pile stayed where it was: the 194 µm of "solid laid" in the table
+  is the pile, not a layer. A real carbon-fiber brush is far denser and its fibers bend. Modeling that needs fibers,
+  not rigid tufts (section 11). Read the brush row as no result.
 
 ## 6. Powder per stroke: dose, overflow, hopper life
 
@@ -408,7 +427,6 @@ What carries over from FT-1:
   per powder covers the mean, not that spread. The nearest run here is FT-1's slit raised 8 mm (section 4), which
   pours freely once shaken. A free-falling line of cohesive powder needs a bench check (section 10) once the roller
   is drawn.
-- FULLMACHINE_SPREAD
 
 ## 10. Bench checks that would confirm or overturn this
 
