@@ -545,10 +545,12 @@ def modes3d(fill, hopper="t3"):
     return sorted(float(np.sqrt(max(e.real, 0)) / 2 / math.pi) for e in ev)
 
 
-def dem_motion3d(fill=0.5, volts=V_RATED, t_end=0.6, t_stage=0.05, motor=True, dz_plate=40e-6, hopper="t3", pos="mid"):
-    """dem_motion's table from the 3D model at one place along the slit (near / mid / far from the arm)."""
+def dem_motion3d(fill=0.5, volts=V_RATED, t_end=0.6, t_stage=0.05, motor=True, dz_plate=40e-6, hopper="t3", pos="mid",
+                 t_off=None):
+    """dem_motion's table from the 3D model at one place along the slit (near / mid / far from the arm). t_off: the
+    driver brakes the motor from then on (simulate3d)."""
     a, info = simulate3d(fill, hopper, t_end=t_end, volts=volts if motor else 0.0, stage=True, t_stage=t_stage,
-                         record_every=2, dz_plate=dz_plate)
+                         record_every=2, dz_plate=dz_plate, t_off=t_off)
     k = 3 + 5 * POS.index(pos)
     t = a[:, 0]
     xc = a[:, 2]

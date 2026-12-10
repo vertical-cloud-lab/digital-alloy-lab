@@ -312,6 +312,10 @@ def post(name, figure=True):
                laid_cv_1mm=float(steady.std() / steady.mean()) if len(steady) > 2 and steady.mean() > 0 else None,
                gaps_1mm=int((steady == 0).sum()) if len(steady) else None, n_bins=int(len(steady)),
                n_final=int(n_all[-1]))
+    # the sheet's top between the slit and the cord's pile (x -7..-2.5 mm), in the last frame
+    if prof:
+        sel_x = (xb[:-1] > -7.0e-3) & (xb[:-1] < -2.5e-3)
+        res["sheet_top_mm"] = float(np.median(prof[-1][sel_x]) * 1e3)
     # areal density (mg/mm2) -> solid-equivalent thickness (um): mg/mm2 / (2.68 mg/mm3) * 1000
     res["laid_late_solid_um"] = lam_late / (dem.RHO * 1e-3) * 1e3 if lam_late else 0.0
     series = dict(t=t.tolist(), x_trav_mm=(x_trav * 1e3).tolist(), laid_mg_mm2=lam.tolist(),
@@ -380,15 +384,20 @@ def table():
         if "series" in r:
             rows.append(r)
     f_ = lambda v, p=1: "–" if v is None else f"{v:.{p}f}"
-    md = ["| Case | hopper | lips (mm) | motor | Γ (mJ/m²) | l | run (s) | travel (mm) | out of the slit (mg/mm) "
-          "| late rate (mg/mm/s) | riding pile (mg/mm) | under the cord (mg/mm) | cord starts at (mm) |",
-          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    md = ["| Run | hopper | lips (mm) | motor | Γ (mJ/m²) | l | run (s) | travel (mm) | out of the slit (mg/mm) "
+          "| late rate (mg/mm/s) | sheet top (mm) | sheet reaches the cord at (mm) |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        md.append(f"| {tag(r['name'])} | {r['hopper']} | {f_(r.get('z_lip_mm'))} | "
-                  f"{motor_label(r['volts'])} | "
+        mot = motor_label(r["volts"])
+        if r.get("t_off") is not None:
+            mot += f", braked at {r['t_off']:g} s"
+        if (r.get("t_stage") or 0.05) >= r["t_end"]:
+            mot += ", stage still"
+        sheet = r.get("sheet_top_mm")
+        md.append(f"| `{tag(r['name'])}` | {r['hopper']} | {f_(r.get('z_lip_mm'))} | {mot} | "
                   f"{r['gamma_w']:g} | {r['l']:g} | {r['t_end']:.2f} | {r['travel_mm']:.1f} | "
                   f"{r['discharged_mg_per_mm']:.1f} | {r['discharge_rate_late_mg_mm_s']:.0f} | "
-                  f"{r['riding_pile_mg_per_mm']:.1f} | {r['passed_cord_mg_per_mm']:.2f} | {f_(r['start_mm'])} |")
+                  f"{'–' if not sheet else f'{sheet:.2f}'} | {f_(r['start_mm'])} |")
     with open(os.path.join(dem.OUT, "hopper_table.md"), "w") as fh:
         fh.write("\n".join(md) + "\n")
     fig, ax = plt.subplots(1, 2, figsize=(12, 4))
