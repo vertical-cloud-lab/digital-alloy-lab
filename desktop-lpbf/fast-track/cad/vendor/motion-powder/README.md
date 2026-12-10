@@ -21,16 +21,16 @@ is still D: the heater and TC lead bundle, whose wire and thermocouples (parts.c
 | [`mp_parts.py`](mp_parts.py) | the QFF-130DHVZ-12290 vibration motor, cartridge heaters with leads, AS568 O-rings, ISO 7380 and 4762 screws |
 | [`mp_model.py`](mp_model.py) | `upgrade(parts, state, ...)`: the swap, the cable routes, the designed contacts (`JOINTS`, added to `ft_checks.py`'s) |
 | [`mp_checks.py`](mp_checks.py) → [`out/mp_checks.md`](out/mp_checks.md), [`out/mp_checks.json`](out/mp_checks.json) | fasteners against the holes they go in (Zaber's STEP on one side, fab's hole tables on the other), the cables' bends over the recoater's travel, screw lengths against their threads, and fab's hopper before and after the fixes below |
-| [`mp_render.py`](mp_render.py) → [`img/`](img/) | before and after stills of each part |
+| [`mp_render.py`](mp_render.py) → [`img/`](img/) | before and after stills of each part, and the recoater over its travel (GIF) |
 
 ```bash
 cd desktop-lpbf/fast-track/cad
 python vendor/motion-powder/fetch_vendor_cad.py                # vendor files to /tmp/ft-vcad/motion-powder (sha256)
-python -I vendor/motion-powder/mp_derive.py derive             # derived/*.json from the STEP files (~4 min)
-python -I vendor/motion-powder/mp_derive.py score              # out/fidelity-scores.json (~3 min)
-python vendor/motion-powder/mp_checks.py                       # out/mp_checks.*  (~1 min)
+python -I vendor/motion-powder/mp_derive.py derive             # derived/*.json from the STEP files (~6 min)
+python -I vendor/motion-powder/mp_derive.py score              # out/fidelity-scores.json (~6 min)
+python vendor/motion-powder/mp_checks.py                       # out/mp_checks.*  (~15 min, most of it the piston)
 python ft_checks.py                                            # the whole machine's checks, with these parts (~35 min)
-xvfb-run -a -s "-screen 0 1920x1080x24" python vendor/motion-powder/mp_render.py   # img/*.png
+xvfb-run -a -s "-screen 0 1920x1080x24" python vendor/motion-powder/mp_render.py   # img/*.png; name sweep-ft1 sweep-ft1v for the GIFs
 FT_MP_HIFI=0 python ft_checks.py                               # the same checks on the old envelopes
 ```
 
@@ -66,15 +66,16 @@ longer.
     part number:** fab bought a Ruland MCL-8-A, Ruland's 8 mm metric collar, for the 1/2 in. rod. It is now the CL-8-A
     (1/2 in. bore, Ø28.6 x 10.3, #8-32), drawn with its clamp screw.
 11. **The X-VSR20A's base has M6 holes at three corners of its 50 mm square only** (STEP): MK-15b's fourth tap gets
-    no screw. Left as is; three M6 hold a 1.5 kg lift.
+    no screw. Left as is: three M6 hold the stage.
 12. **In FT-1V the stage cables share the KF-25 feedthrough with the heater and TC leads**: the cables keep 6 mm off
     the leads' bundle.
 13. **At the end of a 15 mm build the T3 heater plate ran into its overflow cup.** The plate's underside goes 4 mm
     below the block's, and its +x end met MK-30's inner wall 0.7 mm deep (125 mm³). `out/checks.md` before #349
-    already counted one clash at pz -15, with nothing changed for it. MK-25 now has a 1.5 x 5 relief along that end's underside
-    (fab/parts.py, cut in the bottom-up setup): 0.8 clear. A new check in `mp_checks.py` runs the piston over its
-    whole stroke on every bed (FT-0, FT-1 T3 / Ø40 / Ø25, FT-1V) with exact booleans, where `ft_checks.py` looks at
-    its two ends on FT-1's default bed. The tightest gap left is the Ø40 plate 0.35 from MK-16's wall below pz -11.
+    already counted one clash at pz -15, with nothing changed for it. MK-25 now has a 1.5 x 5 relief along that
+    end's underside (fab/parts.py, cut in the bottom-up setup): 0.8 clear. A new check in `mp_checks.py` runs the
+    piston over its whole stroke on every bed (FT-0, FT-1 T3 / Ø40 / Ø25, FT-1V) with exact booleans, where
+    `ft_checks.py` looks at its two ends on FT-1's default bed. The tightest gap left is the Ø40 plate 0.35 from
+    MK-16's wall below pz -11.
 
 ## The checks with these parts
 
@@ -94,6 +95,12 @@ contacts it always had). `mp_checks.py`: every fastener in its hole, every cable
 | ![Recoater, FT-1V](img/recoater-ft1v.png) | ![Bed, FT-0](img/bed-ft0.png) |
 | ![Bed, T3](img/bed-t3.png) | ![Bed, Ø40](img/bed-d40.png) |
 | ![Bed, Ø25](img/bed-d25.png) | |
+
+The recoater over its stage's whole travel and back, FT-1 (T3) and FT-1V, with the motor cable's rolling loop:
+
+| | |
+|---|---|
+| ![FT-1's recoater sweep](img/sweep-ft1.gif) | ![FT-1V's recoater sweep](img/sweep-ft1v.gif) |
 
 ## Files outside this folder that changed
 

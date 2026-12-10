@@ -3,7 +3,8 @@
 
 Run (headless, from the repo root):
   xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/motion-powder/mp_render.py [view ...]
-  view: the keys of VIEWS (default: all). Writes img/<view>.png next to this file.
+  view: the keys of VIEWS (default: all) or of SWEEPS (sweep-ft1, sweep-ft1v: the recoater over its travel, a GIF).
+  Writes img/<view>.png (or .gif) next to this file.
 """
 from __future__ import annotations
 
@@ -32,7 +33,8 @@ VSR = ("Zaber X-VSR20A", "X-VSR20A", "Piston-stage bracket plate", "Rod-end bloc
 RECOATER = ("Hopper", "Cord clamp", "Cord-clamp screws", "Carriage bracket and arm", "Arm screws", "Bracket screws",
             "Vibration motor", "Silicone-cord blade", "X-LSM carriage")
 BED = ("Well block", "Heater plate", "Substrate", "Overflow cup", "Macor standoffs", "Well-block heaters", "Plate heater",
-       "Piston rod", "Rod gland plate", "Gland O-rings", "Ø25 sleeve", "Rod-end block")
+       "Piston rod", "Rod gland plate", "Gland O-rings", "Ø25 sleeve", "Rod-end block", "FT-0 rod collar",
+       "FT-0 lead terminal bracket")
 CABLES = ("Recoater M8", "Vibration motor cable", "X-VSR20A M8 cable", "X-VSR20A power plug", "X-VSR20A chain plug",
           "IP68 cable glands", "Zaber X-", "X-LSM carriage", "X-VSR20A platform", "Vibration motor, QFF", "Vibration motor")
 
@@ -73,8 +75,8 @@ VIEWS = {
                       "cordset and the block's heater and TC leads"),
     "bed-ft0": ("FT-0", None, BED, (), (-0.45, -0.85, 0.42), 1.25, 0.0,
                 "FT-0 bed, sectioned: envelopes -> fab's Ø40 block, plate, disc, rod and cup",
-                "FT-0 has no piston stage (the rod is set by hand); the gland's AS568-112 rod seals and -031 face seal; "
-                "KT-CP0013 cartridges with their leads down the rod"),
+                "no piston stage: a Ruland CL-8-A collar on the rod sets the plate; fab's lead terminal bracket; the "
+                "gland's AS568 seals; KT-CP0013 cartridges with their leads down the rod"),
     "cables": ("FT-1", None, CABLES, ("Saginaw",), (-0.35, -0.9, 0.45), 1.0, None,
                "FT-1's motion cables: the Zaber daisy chain and the vibration motor's loop",
                "PC - X-USBDC - X-VSR20A 'prev'; 'next' - cordset - M16 gland - right-angle plug - X-LSM150B; 48 V into "
@@ -159,7 +161,54 @@ def view(key):
     print("wrote", f"img/{key}.png", len(sel_b), "->", len(sel_a), "parts", flush=True)
 
 
+SWEEPS = {
+    "sweep-ft1": ("FT-1", None, "FT-1T3's recoater over the X-LSM150B's 152.4 mm travel",
+                  "0 clashes at 13 positions (exact) and in the fcl sweep; the motor cable's R 30 loop rolls on the shield"),
+    "sweep-ft1v": ("FT-1V", None, "FT-1V's recoater over the X-LSM100B's 101.6 mm travel",
+                   "the same in the cube: the loop on MK-12b, its fixed end to the KF-25 feedthrough"),
+}
+SWEEP_SHOW = RECOATER + ("Vibration motor cable", "Stage shield", "Zaber X-LSM", "Recoater M8")
+SWEEP_CONTEXT = ("Well block", "Substrate", "Overflow cup", "Slot nozzle", "Exhaust collector", "Deck plate",
+                 "Cassette deck")
+
+
+def sweep(key, n=13):
+    """the recoater over its stage's whole travel and back, a frame per position: img/<key>.gif"""
+    st, bed, title, sub = SWEEPS[key]
+    rc = M.rc_of(st)
+    lo_x, hi_x = rc["x0"] - rc["travel"] / 2, rc["x0"] + rc["travel"] / 2
+    xs = [lo_x + (hi_x - lo_x) * k / (n - 1) for k in range(n)]
+    builds = [(hx, M.build(st, bed=bed, hx=hx)) for hx in (xs[0], xs[-1])]
+    core = [q for _, b in builds for q in b if q.name.startswith(SWEEP_SHOW) and "cable" not in q.name.lower()]
+    lo, hi = _bbox(core)
+    focal = (lo + hi) / 2
+    diag = float(np.linalg.norm(hi - lo))
+    d = np.array((-0.45, -0.85, 0.5))
+    d /= np.linalg.norm(d)
+    cam = dict(pos=tuple(focal + d * (0.5 * diag * 0.8 / math.tan(math.radians(15.0)))), focal=tuple(focal),
+               view_angle=30)
+    frames = []
+    for hx in xs + xs[-2:0:-1]:
+        parts = M.build(st, bed=bed, hx=hx)
+        sel, ctx = _select(parts, SWEEP_SHOW, SWEEP_CONTEXT)
+        img = Image.fromarray(_render(sel, ctx, cam, None))
+        dr = ImageDraw.Draw(img)
+        mc = MP.LAST_CTX.get("motor_cable", {})
+        dr.rectangle((0, 0, 330, 26), fill="#ffffffcc")
+        dr.text((8, 5), f"hopper x {hx:+.1f} mm   loop R {mc.get('r_loop_used', 0):.1f}",
+                fill="#26323f", font=ImageFont.truetype(R.FONT, 15))
+        frames.append(Image.fromarray(R.caption(np.asarray(img)[:, :, :3], title, sub)))
+        print(f"{key}: hx {hx:+.1f}", flush=True)
+    pal = [f.convert("P", palette=Image.ADAPTIVE, colors=128) for f in frames]
+    IMG.mkdir(exist_ok=True)
+    pal[0].save(IMG / f"{key}.gif", save_all=True, append_images=pal[1:], duration=180, loop=0, optimize=True)
+    print("wrote", f"img/{key}.gif", len(frames), "frames", flush=True)
+
+
 if __name__ == "__main__":
     R._warm_up()
     for k in sys.argv[1:] or list(VIEWS):
-        view(k)
+        if k in SWEEPS:
+            sweep(k)
+        else:
+            view(k)

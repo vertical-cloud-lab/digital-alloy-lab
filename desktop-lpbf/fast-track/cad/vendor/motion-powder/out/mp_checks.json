@@ -523,9 +523,9 @@
    "hx": -69.95,
    "loop_R": 30.0,
    "loop_need": 30.0,
-   "motor_least": 15.0,
-   "motor_fixed_need": 15.0,
-   "motor_len": 574,
+   "motor_least": 18.0,
+   "motor_fixed_need": 18.0,
+   "motor_len": 572,
    "m8_least": 25.0,
    "m8_need": 22.5,
    "ok": true
@@ -536,9 +536,9 @@
    "hx": 6.25,
    "loop_R": 30.0,
    "loop_need": 30.0,
-   "motor_least": 15.0,
-   "motor_fixed_need": 15.0,
-   "motor_len": 574,
+   "motor_least": 18.0,
+   "motor_fixed_need": 18.0,
+   "motor_len": 572,
    "m8_least": 25.0,
    "m8_need": 22.5,
    "ok": true
@@ -549,9 +549,9 @@
    "hx": 82.45,
    "loop_R": 30.0,
    "loop_need": 30.0,
-   "motor_least": 15.0,
-   "motor_fixed_need": 15.0,
-   "motor_len": 574,
+   "motor_least": 18.0,
+   "motor_fixed_need": 18.0,
+   "motor_len": 572,
    "m8_least": 25.0,
    "m8_need": 22.5,
    "ok": true
@@ -562,8 +562,8 @@
    "hx": -69.95,
    "loop_R": 33.9,
    "loop_need": 30.0,
-   "motor_least": 15.0,
-   "motor_fixed_need": 15.0,
+   "motor_least": 18.0,
+   "motor_fixed_need": 18.0,
    "motor_len": 538,
    "m8_least": 25.0,
    "m8_need": 22.5,
@@ -575,8 +575,8 @@
    "hx": 6.25,
    "loop_R": 33.9,
    "loop_need": 30.0,
-   "motor_least": 15.0,
-   "motor_fixed_need": 15.0,
+   "motor_least": 18.0,
+   "motor_fixed_need": 18.0,
    "motor_len": 538,
    "m8_least": 25.0,
    "m8_need": 22.5,
@@ -588,8 +588,8 @@
    "hx": 82.45,
    "loop_R": 33.9,
    "loop_need": 30.0,
-   "motor_least": 15.0,
-   "motor_fixed_need": 15.0,
+   "motor_least": 18.0,
+   "motor_fixed_need": 18.0,
    "motor_len": 538,
    "m8_least": 25.0,
    "m8_need": 22.5,
@@ -601,9 +601,9 @@
    "hx": -45.8,
    "loop_R": 33.9,
    "loop_need": 30.0,
-   "motor_least": 15.0,
-   "motor_fixed_need": 15.0,
-   "motor_len": 411,
+   "motor_least": 18.0,
+   "motor_fixed_need": 18.0,
+   "motor_len": 413,
    "m8_least": 24.89,
    "m8_need": 22.5,
    "ok": true
@@ -614,9 +614,9 @@
    "hx": 5.0,
    "loop_R": 33.9,
    "loop_need": 30.0,
-   "motor_least": 15.0,
-   "motor_fixed_need": 15.0,
-   "motor_len": 411,
+   "motor_least": 18.0,
+   "motor_fixed_need": 18.0,
+   "motor_len": 413,
    "m8_least": 24.89,
    "m8_need": 22.5,
    "ok": true
@@ -627,9 +627,9 @@
    "hx": 55.8,
    "loop_R": 33.9,
    "loop_need": 30.0,
-   "motor_least": 15.0,
-   "motor_fixed_need": 15.0,
-   "motor_len": 411,
+   "motor_least": 18.0,
+   "motor_fixed_need": 18.0,
+   "motor_len": 413,
    "m8_least": 24.89,
    "m8_need": 22.5,
    "ok": true
@@ -758,5 +758,224 @@
    "first_ok": false
   }
  ],
- "run_s": 33.3
+ "piston": [
+  {
+   "state": "FT-0",
+   "bed": null,
+   "pz": [
+    5.0,
+    0.0,
+    -5.0,
+    -10.0,
+    -11.0,
+    -13.0,
+    -15.0
+   ],
+   "clashes": [],
+   "nearest": [
+    [
+     0.1,
+     "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "Well block, \u00d840.00 bore (MK-03)",
+     5.0
+    ],
+    [
+     0.1,
+     "Heater plate \u00d839.8 x 24 (MK-04)",
+     "Well block, \u00d840.00 bore (MK-03)",
+     5.0
+    ],
+    [
+     0.12,
+     "Piston rod (MK-06)",
+     "Rod gland plate, 2 O-rings (MK-07)",
+     5.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "t3",
+   "pz": [
+    5.0,
+    0.0,
+    -5.0,
+    -10.0,
+    -11.0,
+    -13.0,
+    -15.0
+   ],
+   "clashes": [],
+   "nearest": [
+    [
+     0.1,
+     "Substrate 112 x 51 x 6 (MK-26)",
+     "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     -5.0
+    ],
+    [
+     0.1,
+     "Heater plate 112 x 51 x 24 (MK-25)",
+     "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     5.0
+    ],
+    [
+     0.12,
+     "Piston rod (MK-06)",
+     "Rod gland plate, 2 O-rings (MK-07)",
+     5.0
+    ],
+    [
+     0.8,
+     "Heater plate 112 x 51 x 24 (MK-25)",
+     "Overflow cup, T3 (MK-30)",
+     -11.0
+    ],
+    [
+     1.5,
+     "Substrate 112 x 51 x 6 (MK-26)",
+     "Cord clamp (MK-28)",
+     5.0
+    ],
+    [
+     2.0,
+     "Substrate 112 x 51 x 6 (MK-26)",
+     "Silicone-cord blade, 3 mm, 57 long",
+     5.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "d40",
+   "pz": [
+    5.0,
+    0.0,
+    -5.0,
+    -10.0,
+    -11.0,
+    -13.0,
+    -15.0
+   ],
+   "clashes": [],
+   "nearest": [
+    [
+     0.1,
+     "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "Well block, \u00d840.00 bore (MK-03)",
+     -13.0
+    ],
+    [
+     0.1,
+     "Heater plate \u00d839.8 x 24 (MK-04)",
+     "Well block, \u00d840.00 bore (MK-03)",
+     -15.0
+    ],
+    [
+     0.12,
+     "Piston rod (MK-06)",
+     "Rod gland plate, 2 O-rings (MK-07)",
+     5.0
+    ],
+    [
+     0.35,
+     "Heater plate \u00d839.8 x 24 (MK-04)",
+     "Overflow cup (MK-16)",
+     -11.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "d25",
+   "pz": [
+    5.0,
+    0.0,
+    -5.0,
+    -10.0,
+    -11.0,
+    -13.0,
+    -15.0
+   ],
+   "clashes": [],
+   "nearest": [
+    [
+     0.1,
+     "Substrate disc \u00d824.8 x 6 (MK-29)",
+     "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+     5.0
+    ],
+    [
+     0.1,
+     "Heater plate \u00d824.8 x 24 (MK-29)",
+     "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+     -10.0
+    ],
+    [
+     0.12,
+     "Piston rod (MK-06)",
+     "Rod gland plate, 2 O-rings (MK-07)",
+     5.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "state": "FT-1V",
+   "bed": null,
+   "pz": [
+    5.0,
+    0.0,
+    -5.0,
+    -10.0,
+    -11.0,
+    -13.0,
+    -15.0
+   ],
+   "clashes": [],
+   "nearest": [
+    [
+     0.1,
+     "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "Well block, \u00d840.00 bore (MK-03)",
+     -13.0
+    ],
+    [
+     0.1,
+     "Heater plate \u00d839.8 x 24 (MK-04)",
+     "Well block, \u00d840.00 bore (MK-03)",
+     -15.0
+    ],
+    [
+     0.12,
+     "Piston rod, long, for the cube (MK-06)",
+     "Rod gland plate, 2 O-rings (MK-07)",
+     -15.0
+    ],
+    [
+     0.35,
+     "Heater plate \u00d839.8 x 24 (MK-04)",
+     "Overflow cup (MK-16)",
+     -11.0
+    ],
+    [
+     3.0,
+     "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "Rod gland plate, 2 O-rings (MK-07)",
+     5.0
+    ],
+    [
+     3.0,
+     "Rod-end block: clamp, lead pocket, AE face (MK-15)",
+     "Gland screws M5 x 25 with bonded seals (4)",
+     5.0
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "run_s": 902.3
 }
