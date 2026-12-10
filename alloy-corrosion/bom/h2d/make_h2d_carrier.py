@@ -12,6 +12,7 @@ It reuses make_h2d_plate.py's layout checks and preset handling, and ../a1-mini/
 
     python make_h2d_carrier.py --bambu /tmp/bambu/squashfs-root
     python make_h2d_carrier.py --bambu /tmp/bambu/squashfs-root --supports
+    python make_h2d_carrier.py --bambu /tmp/bambu/squashfs-root --supports --legs-down 2 --nozzle 0.2
 
 Writes carrier-v2/: for each nozzle the project (.3mf) and the file to print (.gcode.3mf), plate.json and
 sliced.png (one carrier's toolpaths at four heights, for each nozzle).
@@ -21,6 +22,13 @@ four carriers are sliced with the 0.2 mm reprint's tree supports (make_h2d_repri
 h2d-carrier-v2-supports-<nozzle>, plate-supports.json and supports.png. Turned over, the only overhang is the
 flange's 0.8 mm ring round the plug, so that is the only place the supports go; the script checks that none reach
 the legs, the sleeve or the reference bore. The part's own toolpaths come out the same as without supports.
+
+With --legs-down N (Ben, the same day: "try flipping 2 of the carriers around so the legs are on the build plate"),
+the last N carriers stand as drawn instead, on the legs' tips with the plug up, into
+h2d-carrier-v2-supports-N-legs-down-<nozzle>, plate-supports-N-legs-down.json and supports-N-legs-down.png. Then the
+supports also go up inside the legs, under the sleeve's end (to z 4.1), and in the gaps between the legs and outside
+them, under the flange (to z 7.3); the script checks that none reach higher, and reports how much is inside the legs,
+where it has to come out between them.
 """
 
 from __future__ import annotations
@@ -68,9 +76,19 @@ SUPPORT = {"enable_support": "1", "support_type": "tree(auto)", "support_thresho
 # and none inside the plug's radius (the reference bore and the lead hole run through it).
 Z_FLANGE = (Z_PLUG - 4.3, Z_PLUG - 3.7)
 R_PLUG, R_FLANGE = 5.95 / 2, 7.6 / 2
+# --legs-down N (Ben on #264, 2026-12-10T21:19Z: "try flipping 2 of the carriers around so the legs are on the build
+# plate"): the last N carriers print as drawn, the legs' tips on the bed and the plug up, so z_print = z_C + 3.8. Then
+# the legs print first, as short walls standing on the bed, and two ceilings need support: the sleeve's end inside
+# the legs (r 1.0-2.4, z 4.3) and the flange's underside outside them (to r 3.8, z 7.5).
+a1.PARTS["carrier_legs_down"] = (a1.PARTS["carrier"][0], "Electrode carrier, legs down", a1.PARTS["carrier"][2], None,
+                                 "100%", "as drawn: the legs' tips on the bed, the plug up")
+Z_TIP = 3.8
+ZONES_DOWN = {"along the coil, 0.5 mm": (0.0, Z_TIP - 1.998), "the seat": (Z_TIP - 1.998, Z_TIP - 1.598),
+              "above the coil, 0.9 mm": (Z_TIP - 1.598, Z_TIP + 0.5), "merged into the sleeve": (Z_TIP + 0.5, Z_TIP + 3.7)}
+Z_SLEEVE_END_DOWN, Z_FLANGE_DOWN = Z_TIP + 0.5, Z_TIP + 3.7
 
 
-def slice_plate(items, nozzle, bambu: Path, work: Path, supports: bool = False):
+def slice_plate(items, nozzle, bambu: Path, work: Path, supports: bool = False, legs_down: int = 0):
     cfg = NOZZLES[nozzle]
     h2d.MACHINE, h2d.PROCESS, h2d.FILAMENT = cfg["machine"], cfg["process"], cfg["filament"]
     presets, model_id = h2d.flatten_presets(bambu, work)
@@ -99,13 +117,14 @@ def slice_plate(items, nozzle, bambu: Path, work: Path, supports: bool = False):
         ms, n = re.subn(pat, lambda mm: mm.group(1) + '\n    <metadata key="sparse_infill_density" value="100%"/>', ms)
         assert n == 1, it["name"]
     ms, n = re.subn(r'<metadata key="plater_name" value="[^"]*"/>',
-                    f'<metadata key="plater_name" value="P02 carrier v2, {nozzle} mm nozzle{", supports" if supports else ""}"/>', ms)
+                    f'<metadata key="plater_name" value="P02 carrier v2, {nozzle} mm nozzle{", supports" if supports else ""}'
+                    f'{f", {legs_down} legs down" if legs_down else ""}"/>', ms)
     assert n == 1
     ms, n = re.subn(r'<metadata key="filament_map_mode" value="[^"]*"/>',
                     '<metadata key="filament_map_mode" value="Manual"/>\n'
                     f'    <metadata key="filament_maps" value="{h2d.PRINT_WITH}"/>', ms)
     assert n == 1
-    stem = f"h2d-carrier-v2-{'supports-' if supports else ''}{nozzle}"
+    stem = f"h2d-carrier-v2-{'supports-' if supports else ''}{f'{legs_down}-legs-down-' if legs_down else ''}{nozzle}"
     project = OUT / f"{stem}.3mf"
     a1.rezip(raw / "p.3mf", project, {"Metadata/model_settings.config": ms.encode()})
     sliced = work / "sliced"
@@ -184,11 +203,14 @@ def leg_report(gcode, items):
     about one pass of its arc, 2.6 mm, per layer on the 0.4 mm nozzle; two passes on the 0.2 mm nozzle)."""
     L = layers(gcode)
     res = {}
+    times = []
     for it in items:
         cx, cy = it["x"], it["y"]
+        down = it["key"] == "carrier_legs_down"
+        zones = ZONES_DOWN if down else ZONES
         top = {a: 0.0 for a in LEG_ANGLES_PRINT}
-        per_zone = {zn: [] for zn in ZONES}
-        times = []
+        bottom = {a: 99.0 for a in LEG_ANGLES_PRINT}
+        per_zone = {zn: [] for zn in zones}
         for z, segs, t in L:
             if not segs:
                 continue
@@ -202,12 +224,17 @@ def leg_report(gcode, items):
                 sel = (r > 2.2) & (r < 3.6) & (da < 32)
                 if sel.any():
                     top[a] = max(top[a], z)
-                    for zn, (z0, z1) in ZONES.items():
+                    bottom[a] = min(bottom[a], z)
+                    for zn, (z0, z1) in zones.items():
                         if z0 < z <= z1 + 1e-6:
                             per_zone[zn].append(float(ln[sel].sum()))
-            if Z_PLUG + 0.5 < z <= Z_PLUG + 3.8 + 1e-6:
+            if it is items[0] and Z_PLUG + 0.5 < z <= Z_PLUG + 3.8 + 1e-6:
                 times.append(t)
-        res[it["name"]] = {"legs_top_z": {f"{a:.0f}": round(v, 3) for a, v in top.items()},
+        # Turned over, a leg ends at the top of the print; legs down, it starts on the bed (above z 7.5 the flange
+        # and the plug fill the same radii, so the top says nothing there).
+        ends = {"legs_bottom_z": {f"{a:.0f}": round(v, 3) for a, v in bottom.items()}} if down else \
+               {"legs_top_z": {f"{a:.0f}": round(v, 3) for a, v in top.items()}}
+        res[it["name"]] = {"orientation": "legs down" if down else "turned over", **ends,
                            "extruded_mm_per_leg_per_layer": {zn: round(float(np.mean(v)), 2) if v else None
                                                              for zn, v in per_zone.items()}}
     res["plate_layer_time_s_in_the_free_legs"] = [round(min(times), 1), round(max(times), 1)] if times else None
@@ -254,7 +281,7 @@ def support_report(gcode, items):
     underside less the 0.2 mm gap, and none inside the plug's radius (the reference bore and the lead hole)."""
     from shapely.geometry import MultiPoint
     from shapely.ops import unary_union
-    per = {it["name"]: {"len": 0.0, "z": [], "r": [], "pts": []} for it in items}
+    per = {it["name"]: {"len": 0.0, "z": [], "zs": [], "r": [], "pts": []} for it in items}
     feats = set()
     for z, feat, x0, y0, x1, y1 in a1.extrusions(gcode):
         # Zero-length moves are the un-retractions at a feature's first point, before it travels; not support.
@@ -266,6 +293,7 @@ def support_report(gcode, items):
         r = per[it["name"]]
         r["len"] += math.hypot(x1 - x0, y1 - y0)
         r["z"].append(z)
+        r["zs"].append(z)
         r["r"] += [math.hypot(x0 - it["x"], y0 - it["y"]), math.hypot(x1 - it["x"], y1 - it["y"])]
         r["pts"].append((x0, y0, x1, y1))
     out = {"features": sorted(feats)}
@@ -273,12 +301,28 @@ def support_report(gcode, items):
         r = per[it["name"]]
         assert r["len"] > 0, f"{it['name']}: no supports"
         z_top, r_in = max(r["z"]), min(r["r"])
-        assert z_top <= Z_FLANGE[0] - 0.1 + 1e-6, f"{it['name']}: a support at z {z_top}, above the flange's underside"
-        assert r_in >= R_PLUG, f"{it['name']}: a support {r_in:.2f} mm from the axis, inside the plug"
         cover = unary_union([MultiPoint([(a, b), (c, d)]).buffer(0.2) for a, b, c, d in r["pts"]])
         out[it["name"]] = {"toolpath_m": round(r["len"] / 1000, 3), "z_mm": [round(min(r["z"]), 2), round(z_top, 2)],
                            "radius_mm": [round(r_in, 2), round(max(r["r"]), 2)],
                            "plan_area_mm2": round(cover.area, 1), "layers": len(set(r["z"]))}
+        if it["key"] != "carrier_legs_down":
+            assert z_top <= Z_FLANGE[0] - 0.1 + 1e-6, f"{it['name']}: a support at z {z_top}, above the flange's underside"
+            assert r_in >= R_PLUG, f"{it['name']}: a support {r_in:.2f} mm from the axis, inside the plug"
+            continue
+        # Legs down: under the sleeve's end (r < 2.0 at the segment's middle) the supports must stop below z 4.3;
+        # the rest stand outside the sleeve, in the gaps between the legs and outside them, and hold up the
+        # flange, so none may reach above z 7.5. Those inside the legs' circle (r < 2.4) up to z 4.3 have to come out
+        # between the legs, where the coil goes.
+        assert z_top <= Z_FLANGE_DOWN - 0.1 + 1e-6, f"{it['name']}: a support at z {z_top}, above the flange's underside"
+        rz = [(math.hypot((a + c) / 2 - it["x"], (b + d) / 2 - it["y"]), z, math.hypot(c - a, d - b))
+              for z, (a, b, c, d) in zip(r["zs"], r["pts"])]
+        z_sleeve = max((z for rr, z, _ in rz if rr < 2.0), default=None)
+        assert z_sleeve is None or z_sleeve <= Z_SLEEVE_END_DOWN - 0.1 + 1e-6, \
+            f"{it['name']}: a support under the sleeve at z {z_sleeve}, above its end"
+        inner = [(z, ln) for rr, z, ln in rz if rr < 2.4 and z <= Z_SLEEVE_END_DOWN]
+        out[it["name"]]["inside_the_legs"] = {"toolpath_m": round(sum(ln for _, ln in inner) / 1000, 3),
+                                              "z_mm": [round(min(z for z, _ in inner), 2), round(max(z for z, _ in inner), 2)]} \
+            if inner else None
     return out
 
 
@@ -334,13 +378,80 @@ def draw_supports(results, gcodes, items, path):
     plt.close(fig)
 
 
+def draw_legs_down(results, gcodes, items, path):
+    """For each nozzle sliced: a legs-down carrier from above at its first layer, in its legs, at the top of the
+    supports inside the legs and at the top of those under the flange; then the whole plate."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    COL = {"model": "#8a939c", "support": "#e07b16"}
+    nzs = list(results)
+    fig, axs = plt.subplots(len(nzs), 5, figsize=(18, 4.4 * len(nzs)), squeeze=False)
+    fig.suptitle("P02 v2, two legs down, with tree supports, as sliced (Bambu PETG Basic, left nozzle): "
+                 "one legs-down carrier from above, then the plate", fontsize=10.5)
+    it = [i for i in items if i["key"] == "carrier_legs_down"][0]
+    for row, nz in enumerate(nzs):
+        s, g = results[nz], gcodes[nz]
+        w = float(s["line_width_mm"]["outer_wall_line_width"])
+        segs = {}
+        for z, feat, x0, y0, x1, y1 in a1.extrusions(g):
+            if math.hypot(x1 - x0, y1 - y0) >= 1e-6:
+                kind = "support" if feat.lower().startswith("support") else "model"
+                segs.setdefault(z, []).append((kind, x0, y0, x1, y1))
+        zs = sorted(segs)
+        sup = s["supports"][it["name"]]
+        z_in = (sup.get("inside_the_legs") or {}).get("z_mm", [None, None])[1]
+        views = [(zs[0], "first layer"), (min(zs, key=lambda z: abs(z - 1.0)), "the legs, along the coil")]
+        if z_in is not None:
+            views.append((z_in, "top of the supports inside the legs"))
+        views.append((sup["z_mm"][1], "top of the supports under the flange"))
+        for col in range(4):
+            ax = axs[row, col]
+            ax.set_xlim(-8.2, 8.2); ax.set_ylim(-8.2, 8.2); ax.set_aspect("equal")
+            ax.set_xticks([]); ax.set_yticks([])
+            if col >= len(views):
+                ax.axis("off")
+                continue
+            zt, what = views[col]
+            fig.canvas.draw()
+            pt_per_mm = ax.get_window_extent().width * 72 / fig.dpi / 16.4
+            for kind, x0, y0, x1, y1 in segs.get(zt, []):
+                if max(abs(x0 - it["x"]), abs(y0 - it["y"])) < 9:
+                    ax.plot([x0 - it["x"], x1 - it["x"]], [y0 - it["y"], y1 - it["y"]], color=COL[kind],
+                            lw=w * pt_per_mm, solid_capstyle="round", alpha=0.6)
+            for r_ in (2.4, 3.3, R_FLANGE):
+                ax.add_patch(plt.Circle((0, 0), r_, fill=False, ls=":", lw=0.8, color="#3b7dd8"))
+            ax.set_title(f"{nz} mm nozzle, z {zt:.2f}: {what}", fontsize=8.5)
+        ax = axs[row, 4]
+        for z in zs:
+            for kind, x0, y0, x1, y1 in segs[z]:
+                ax.plot([x0, x1], [y0, y1], color=COL[kind], lw=0.4, alpha=0.5)
+        for i in items:
+            ax.text(i["x"], i["y"] + 9.2, "legs down" if i["key"] == "carrier_legs_down" else "plug down",
+                    ha="center", fontsize=7.5)
+        xs = [i["x"] for i in items]; ys = [i["y"] for i in items]
+        ax.set_xlim(min(xs) - 10, max(xs) + 10); ax.set_ylim(min(ys) - 10, max(ys) + 11); ax.set_aspect("equal")
+        ax.tick_params(labelsize=7)
+        ax.set_title(f"All four from above: {s['time_min']:.0f} min, {s['filament_g']} g", fontsize=8.5)
+    fig.text(0.01, 0.01, "Grey: the part. Orange: supports. Dotted: r 2.4 (inside of the legs above the coil), 3.3 (outside "
+             "of the legs) and 3.8 (the flange). Supports per carrier are in the plate's JSON.", fontsize=8)
+    fig.tight_layout(rect=(0, 0.03, 1, 0.96))
+    fig.savefig(path, dpi=110)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--bambu", type=Path, required=True, help="unpacked Bambu Studio AppImage (squashfs-root)")
     ap.add_argument("--supports", action="store_true", help="slice with tree supports (the -supports files)")
+    ap.add_argument("--legs-down", type=int, default=0, help="with --supports: print the last N carriers legs down")
+    ap.add_argument("--nozzle", choices=list(NOZZLES), action="append", help="slice for this nozzle only (repeatable)")
     args = ap.parse_args()
+    assert not args.legs_down or args.supports, "--legs-down needs --supports: the legs-down carriers have ceilings"
     OUT.mkdir(exist_ok=True)
-    h2d.ITEMS, h2d.PAUSES = ITEMS, []
+    n = len(ITEMS)
+    h2d.ITEMS = [("carrier_legs_down" if i >= n - args.legs_down else k, x, y, r) for i, (k, x, y, r) in enumerate(ITEMS)]
+    h2d.PAUSES = []
     items = h2d.placed()
     h2d.ITEMS_PLACED = items
     res = h2d.check(items)
@@ -352,9 +463,16 @@ def main():
                "supports": SUPPORT if args.supports else "none",
                "placements": [{"name": it["name"], "centre_xy": [it["x"], it["y"]]} for it in items], "slices": {}}
     gcodes = {}
-    for nz in NOZZLES:
+    if args.legs_down:
+        summary["request"] = "https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7600772679"
+        summary["made_by"] += f" --legs-down {args.legs_down}"
+        summary["part"] += f"; the last {args.legs_down} as drawn instead (legs on the bed, plug up)"
+        summary["placements"] = [{"name": it["name"], "centre_xy": [it["x"], it["y"]],
+                                  "orientation": "legs down" if it["key"] == "carrier_legs_down" else "turned over"}
+                                 for it in items]
+    for nz in args.nozzle or list(NOZZLES):
         work = Path(tempfile.mkdtemp(prefix=f"h2dcarrier-{nz}-"))
-        s, gcode = slice_plate(items, nz, args.bambu, work, args.supports)
+        s, gcode = slice_plate(items, nz, args.bambu, work, args.supports, args.legs_down)
         s["legs"] = leg_report(gcode, items)
         if args.supports:
             s["supports"] = support_report(gcode, items)
@@ -364,7 +482,11 @@ def main():
         print(nz, s["time_min"], "min", s["filament_g"], "g", json.dumps(s["legs"][items[0]["name"]]),
               s["legs"]["plate_layer_time_s_in_the_free_legs"])
         shutil.rmtree(work, ignore_errors=True)
-    if args.supports:  # the part's own toolpaths are the same as without supports, so sliced.png stands for both
+    if args.legs_down:
+        tag = f"supports-{args.legs_down}-legs-down"
+        draw_legs_down(summary["slices"], gcodes, items, OUT / f"{tag}.png")
+        (OUT / f"plate-{tag}.json").write_text(json.dumps(summary, indent=1) + "\n")
+    elif args.supports:  # the part's own toolpaths are the same as without supports, so sliced.png stands for both
         draw_supports(summary["slices"], gcodes, items, OUT / "supports.png")
         (OUT / "plate-supports.json").write_text(json.dumps(summary, indent=1) + "\n")
     else:
