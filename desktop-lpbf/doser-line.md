@@ -21,12 +21,13 @@ simulates the hopper the same day; §5 compares the two.
   bridge's orientation (L4), and an 11 mm run-out from the afterflow. The bridge follows the start-up, and the tube
   stops 0.2 s early.
 - **The cord's heap levels the line but barely mixes it.** The heap ahead of the cord evens out lumps within
-  10–20 mm of travel, yet its parcels wander only ~1.3 mm sideways, and 16 % of the line spills round the cord's ends
-  (heap push, H0). At a dose of 1.3 the line as laid feeds 99.2 % of FT-1T3's blanks; with the start-up followed it
-  feeds all of them. A run at ten times the contact stiffness, on L4's own line, mixes the same (H4).
+  10–20 mm of travel, yet its parcels wander only ~1.7 mm sideways in 120 mm, and 16 % of the line spills round the
+  cord's ends (heap push, H0). At a dose of 1.3 the line as laid feeds 99.2 % of FT-1T3's blanks; with the start-up
+  followed it feeds all of them. Runs at ten times the contact stiffness level and mix the same (H0b, H4).
 - **The layer is the cord's.** One pass at an 80 µm gap gives packing 0.23, 68 % coverage and < 1 % holes for a
   free-flowing lot (Γ 0.2), but 0.13, 41 % and 18 % for a cohesive one (Γ 1). That is what the HSS blade gives at
-  the same gap, and it doesn't depend on what feeds the heap (real-size strips S1–S5).
+  the same gap. The pile in front of the cord moves it by a few percent, the gap by more: 55 % coverage at 60 µm,
+  82 % at 100 µm (real-size strips S1–S6).
 - **Against the hopper.** #346 found FT-1T3's hopper lays ~25× a layer while its vibrator runs, and proposes pulsing
   and braking the vibrator, which lays 1.2–1.8× the steady need for $0–10. That closes most of the dose gap. Only the
   doser line weighs every layer, and only it can lay several powders across the plate: three alloys a build on FT-1T3,
@@ -479,9 +480,10 @@ wander is the same at both moduli (D 0.0136 against 0.0131 mm²/mm), so the mixi
 L4's line, which the cord gathers without the lattice's rearranging, mixes even less than H0's. Split at y = 0 by
 where its parcels landed, the other powder's share 1 mm in grows from nil to 11 % over 60 mm of travel, and 2 mm in
 there is none. No blank carries more than 0.6 % of a neighbor's powder. The push adds far less blur than the landing
-(6 mm, 10–90 %, §2.2). H0b repeats H0's sine at 2 MPa over 40 mm. It levels the same (D 0.36 against 0.39 mm²/mm, down to a
-3–4 % floor) and splits two powders the same (23 % of the other powder 1 mm in, 4 % 2 mm in, none 4 mm in). So the
-leveling, the mixing and the loss are all independent of the contact's stiffness.
+(6 mm, 10–90 %, §2.2). H0b repeats H0's sine at 2 MPa over 40 mm. It levels the same (D 0.37 against 0.39 mm²/mm,
+down to a 3–4 % floor), its parcels wander the same over those 40 mm (D 0.0075 against H0's 0.0059 mm²/mm, from 10
+to 40 mm of travel), and it splits two powders the same (23 % of the other powder 1 mm in, 4 % 2 mm in, none 4 mm
+in). So the leveling, the mixing and the loss are all independent of the contact's stiffness.
 
 ![H0: a sine on the line, pushed](analysis/doser-line/out/anim_H0_sine.gif)
 
