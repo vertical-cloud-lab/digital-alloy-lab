@@ -1,0 +1,172 @@
+"""Figures and line statistics for the doser-line DEM (issue #347).
+
+    /tmp/venv/bin/python desktop-lpbf/analysis/doser-line/dem/line_figures.py calib A1_rig_cg11 A2_rig_tip1_cg11 M1_micro2s_cg11
+    /tmp/venv/bin/python desktop-lpbf/analysis/doser-line/dem/line_figures.py line L1_rig_line L2_micro_line
+
+`line` also writes out/dem/<case>_line.json: the line's mass per mm in 1 mm bins over the steady stretch, its CV at
+1, 2, 5 and 10 mm bins with the coarse-graining's counting noise taken out (each CG 11 parcel is ~1,300 real
+particles, so a 1 mm bin of a 12 mg/mm line holds ~150 parcels against ~200,000 real particles), the spectrum along the
+line with the auger's pulse wavelengths, and the start-up and run-out lengths.
+"""
+import json
+import math
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import doser_dem as dd  # noqa: E402
+
+OUT = os.path.normpath(os.path.join(HERE, "..", "out", "dem"))
+FIG = os.path.normpath(os.path.join(HERE, "..", "out"))
+MEASURED = {"rig AlSi10Mg, 22.5 deg": 231.0}
+COL = ["#4C78A8", "#F58518", "#54A24B", "#E45756", "#72B7B2", "#B279A2"]
+
+
+def calib(names):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+    for k, n in enumerate(names):
+        wd = os.path.join(dd.WORK, n)
+        meta = json.load(open(os.path.join(wd, "case.json")))
+        r = json.load(open(os.path.join(OUT, f"{n}.json")))
+        O = dd.load_outflow(wd)
+        t, m = O[:, 0] - meta["cfg"]["settle_s"], O[:, 1] * 1e6
+        rev = t / meta["period_s"]
+        ax[0].plot(rev, m, color=COL[k], label=f"{n}: {r['after_first_quarter_mg_per_rev']:.0f} mg/rev")
+        sel = (rev > 0) & (rev < meta["run_s"] / meta["period_s"])
+        rate = np.gradient(m[sel], t[sel]) * meta["period_s"]
+        ax[1].plot(rev[sel], rate, color=COL[k], lw=0.8, alpha=0.9)
+    ax[0].axhline(0, color="0.8")
+    ax[0].set_xlabel("auger revolutions")
+    ax[0].set_ylabel("mass out of the exit (mg)")
+    ax[0].legend(fontsize=7)
+    ax[0].grid(alpha=0.3)
+    ax[0].set_title("Calibration, AlSi10Mg parcels x11 (rig measured 231 mg/rev at 22.5 deg)", fontsize=9)
+    ax[1].set_xlabel("auger revolutions")
+    ax[1].set_ylabel("exit rate (mg per revolution's time)")
+    ax[1].grid(alpha=0.3)
+    ax[1].set_title("Exit rate in 5 ms windows: pulses", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(os.path.join(FIG, "dem_calibration.png"), dpi=140)
+
+
+def cv_corrected(mg_bins, parcel_mg):
+    m = np.asarray(mg_bins)
+    cv_obs = np.std(m) / np.mean(m)
+    n_mean = np.mean(m) / parcel_mg
+    cv_poisson2 = 1.0 / n_mean
+    return float(cv_obs), float(math.sqrt(max(cv_obs ** 2 - cv_poisson2, 0.0))), float(math.sqrt(cv_poisson2))
+
+
+def line_stats(n):
+    wd = os.path.join(dd.WORK, n)
+    meta = json.load(open(os.path.join(wd, "case.json")))
+    cfg = meta["cfg"]
+    z = np.load(os.path.join(wd, "line_profile.npz"))
+    e, mg = z["edges"], z["mg"]
+    yc = 0.5 * (e[:-1] + e[1:])
+    v = cfg["v_mm_s"]
+    run_s = meta["run_s"]
+    # the deck moves +y at v from the moment the auger starts; powder leaving the exit at time s after the start lands
+    # at y ~ 0 and is carried to y = v (T - s) by the end (T = run_s + after_s). So the line's start is at large y.
+    T = run_s + cfg["after_s"]
+    y_start, y_stop = v * T, v * cfg["after_s"]              # where the line's first and last powder end up
+    # parcel mass (mass-weighted mean over the bins)
+    pm = np.array(meta["parcel_mass_mg"])
+    fr = np.array(meta["mass_frac"])
+    parcel_mg = 1.0 / np.sum(fr / pm)
+    # steady stretch: start-up and run-out found from where the 2 mm-smoothed profile crosses 80 % of the median
+    k = np.ones(3) / 3
+    sm = np.convolve(mg, k, mode="same")
+    inside = (yc > y_stop) & (yc < y_start)
+    med = np.median(mg[inside])
+    above = inside & (sm > 0.8 * med)
+    ys = yc[above]
+    y_steady = (ys.min() + 4.0, ys.max() - 4.0)
+    st = (yc >= y_steady[0]) & (yc <= y_steady[1])
+    res = dict(case=n, v_mm_s=v, rpm=cfg["rpm"], starts=cfg["geometry"].get("starts", 1), mean_mg_per_mm=float(mg[st].mean()),
+               steady_mm=[float(y_steady[0]), float(y_steady[1])], parcel_mg=float(parcel_mg),
+               line_total_mg=float(mg.sum()))
+    for bw in (1, 2, 5, 10):
+        nb = int((y_steady[1] - y_steady[0]) // bw)
+        if nb < 3:
+            continue
+        edges = y_steady[0] + bw * np.arange(nb + 1)
+        h, _ = np.histogram(z["yw"], bins=edges, weights=dd.RHO * 4 / 3 * np.pi * (z["r"] * 1e-3) ** 3 * 1e6)
+        h = h / bw
+        o, c, p = cv_corrected(h * bw, parcel_mg)
+        res[f"cv_{bw}mm"] = dict(observed=o, corrected=c, poisson=p, min_over_mean=float(h.min() / h.mean()),
+                                 n_bins=int(nb))
+    # spectrum along the line (1 mm bins over the steady stretch)
+    s = mg[st] - mg[st].mean()
+    sp = np.abs(np.fft.rfft(s * np.hanning(len(s)))) ** 2
+    f = np.fft.rfftfreq(len(s), d=1.0)
+    lam_rev = v * 60.0 / cfg["rpm"]
+    res["pulse_wavelength_mm"] = dict(per_rev=lam_rev, per_start=lam_rev / res["starts"])
+    j = 1 + int(np.argmax(sp[1:]))
+    res["spectrum_peak_mm"] = float(1.0 / f[j]) if f[j] > 0 else None
+    # start-up: distance from the line's first powder to 80 % of the steady mean; run-out: last 80 % to the end
+    first = yc[(mg > 0.05 * med) & inside]
+    res["startup_mm"] = float(first.max() - ys.max()) if len(first) else None
+    res["runout_mm"] = float(ys.min() - yc[(mg > 0.05 * med)].min())
+    # cross-section of the ridge over the steady stretch (world X across the line, Z up)
+    sel = (z["yw"] > y_steady[0]) & (z["yw"] < y_steady[1])
+    xw, zw = z["xw"][sel], z["zw"][sel] + cfg["deck_h_mm"]
+    res["ridge_width_mm_p05_p95"] = [float(np.percentile(xw, 5)), float(np.percentile(xw, 95))]
+    res["ridge_height_mm_p99"] = float(np.percentile(zw, 99))
+    json.dump(res, open(os.path.join(OUT, f"{n}_line.json"), "w"), indent=1)
+    np.savez(os.path.join(OUT, f"{n}_profile.npz"), y_mm=yc, mg_per_mm=mg, steady=np.array(y_steady),
+             y_start=y_start, y_stop=y_stop)
+    return res, (yc, mg, y_steady, f, sp, xw, zw, y_start, y_stop)
+
+
+def line(names):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(len(names), 3, figsize=(13, 3.3 * len(names)), squeeze=False,
+                           gridspec_kw=dict(width_ratios=[2.4, 1, 1]))
+    for k, n in enumerate(names):
+        r, (yc, mg, ys, f, sp, xw, zw, y0, y1) = line_stats(n)
+        # plot as distance along the line from its start (the line starts at large deck y)
+        s = y0 - yc
+        a = ax[k, 0]
+        a.step(s, mg, where="mid", color=COL[k], lw=0.9)
+        a.axhline(r["mean_mg_per_mm"], color="0.4", lw=0.8, ls="--")
+        a.axvspan(y0 - ys[1], y0 - ys[0], color="0.93", zorder=0)
+        a.set_xlabel("distance along the line from where it starts (mm)")
+        a.set_ylabel("mg per mm")
+        c1, c5 = r["cv_1mm"], r.get("cv_5mm", {})
+        a.set_title(f"{n}: {r['mean_mg_per_mm']:.1f} mg/mm at {r['v_mm_s']:g} mm/s, {r['rpm']:g} rpm; CV at 1 mm "
+                    f"{100 * c1['corrected']:.0f} % (counting noise out), at 5 mm {100 * c5.get('corrected', float('nan')):.0f} %",
+                    fontsize=9)
+        a.grid(alpha=0.3)
+        b = ax[k, 1]
+        b.semilogy(1.0 / np.maximum(f[1:], 1e-9), sp[1:], color=COL[k])
+        for lam, lab in ((r["pulse_wavelength_mm"]["per_rev"], "rev"), (r["pulse_wavelength_mm"]["per_start"], "start")):
+            b.axvline(lam, color="0.5", ls=":", lw=0.9)
+            b.text(lam, b.get_ylim()[1] if False else sp[1:].max(), lab, fontsize=7, rotation=90, va="top")
+        b.set_xscale("log")
+        b.set_xlabel("wavelength along the line (mm)")
+        b.set_title("spectrum of the steady stretch", fontsize=9)
+        b.grid(alpha=0.3)
+        c = ax[k, 2]
+        c.scatter(xw, zw, s=1, alpha=0.3, color=COL[k])
+        c.set_aspect("equal")
+        c.set_xlabel("across the line (mm)")
+        c.set_ylabel("height (mm)")
+        c.set_title("ridge cross-section (steady stretch)", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(os.path.join(FIG, "dem_line_" + "_".join(names) + ".png"), dpi=140)
+    for n in names:
+        print(json.dumps(json.load(open(os.path.join(OUT, f"{n}_line.json"))), indent=None)[:1500])
+
+
+if __name__ == "__main__":
+    mode, names = sys.argv[1], sys.argv[2:]
+    {"calib": calib, "line": line}[mode](names)

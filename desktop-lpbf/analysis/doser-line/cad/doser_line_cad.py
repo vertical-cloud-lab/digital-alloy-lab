@@ -131,7 +131,8 @@ def render(parts, fn, cam, title):
         pts = np.array([(p.x, p.y, p.z) for p in vs])
         faces = np.hstack([[3, *t] for t in ts])
         mesh = pv.PolyData(pts, faces)
-        op = 0.45 if k in ("Well block 136 x 91", "Gas nozzle", "Collector") else 1.0
+        op = {"Gas nozzle": 0.15, "Well block 136 x 91": 0.35, "Collector": 0.35, "Cradle": 0.5, "Carriage arm": 0.5,
+              "Cord clamp": 0.6}.get(k, 1.0)
         pl.add_mesh(mesh, color=COLORS.get(k, "#999999"), opacity=op, smooth_shading=True, specular=0.3,
                     ambient=0.25, diffuse=0.85)
     pl.camera_position = cam
@@ -159,9 +160,9 @@ def render(parts, fn, cam, title):
 if __name__ == "__main__":
     P = model(y_doser=5.0)
     export(model(), "doser_line_ft1t3")
-    cam_iso = [(-210, -230, 190), (-20, 10, 15), (0, 0, 1)]
+    cam_iso = [(120, -430, 230), (-15, 0, 15), (0, 0, 1)]
     render(P, "cad_doser_line_iso.png", cam_iso,
            "FT-1T3 doser line (concept): stepped tube on a y-shuttle on the recoater carriage, laying the line 9 mm ahead of the cord")
-    cam_side = [(-40, -320, 20), (-20, 0, 15), (0, 0, 1)]
+    cam_side = [(-5, -420, 30), (-5, 0, 25), (0, 0, 1)]
     render(P, "cad_doser_line_side.png", cam_side, "Side view: 22.5° tube, outlet 9 mm above the plate, the cord behind the line")
     print("ok")

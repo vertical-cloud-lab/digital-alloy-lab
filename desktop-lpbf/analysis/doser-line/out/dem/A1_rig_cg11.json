@@ -1,0 +1,29 @@
+{
+ "name": "A1_rig_cg11",
+ "mode": "calib",
+ "cg": 11.0,
+ "gamma_real": 0.0,
+ "rpm": 60,
+ "incline_deg": 22.5,
+ "dt": 1.8256230681646734e-05,
+ "wall_min": 21.80933932463328,
+ "d_parcel_mm": [
+  0.288146049246708,
+  0.40549097742243295,
+  0.5701670192190338
+ ],
+ "n_init": 18227,
+ "per_rev_mg": [
+  170.83803273635885
+ ],
+ "whole_run_mg_per_rev": 172.32496011747554,
+ "after_first_quarter_mg_per_rev": 192.39267579820745,
+ "quarter_block_se_mg_per_rev": 41.92262126173121,
+ "afterflow_mg": 76.72057680045862,
+ "cv_15deg": 0.4679878659970182,
+ "empty_15deg": 0.0,
+ "cv_45deg": 0.4571027223551161,
+ "empty_45deg": 0.0,
+ "exit_flux_peak_hz": 0.9995604333038566,
+ "auger_hz": 1.0
+}
