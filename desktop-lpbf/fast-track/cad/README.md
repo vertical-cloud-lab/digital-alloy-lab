@@ -393,8 +393,8 @@ python desktop-lpbf/fast-track/cad/ft_electrical.py step FT-1       # out/electr
     contacts, not clashes. The heater harness's plug rides the rod-end block, so the piston sweep finds the same
     contacts as before (5 in FT-1, none in FT-1V).
   - `out/checks.md` was run with the makers' CAD in the cache, so FT-1 has 261 parts and some names end in
-    "[maker CAD]". A fresh checkout builds the drawn models instead (293 parts in FT-1), and S2, FT-0, FT-1 and FT-1V
-    have no clashes with those either.
+    "[maker CAD]". A fresh checkout builds the drawn models instead (293 parts in FT-1). With those, every state,
+    bed and piston has no clashes either (this subsystem's parts against everything).
 - **Cables.** Every cable is at its design bend radius (7.5 x OD shielded, 5 x OD unshielded), which is wider than
   LAPP's rule. Each fits the stock length it is cut from, after 5 % slack and 150 mm at each end to terminate.
 - **Plugs.** Every plug (eight in FT-1) has 30 mm free to pull it straight off. On the RTC4's bracket, the LASER plug
