@@ -58,7 +58,7 @@ def _rows(part, labels, water_names=()):
 BEHIND = [("the laser's chassis (rear block and water fittings)", "IPG YLR"),
           ("its plugs and water-hose ends (keep-out)", "Keep-out: the laser's"),
           ("the process fiber (its riser)", "Process fibre"),
-          ("the fiber's spare coil (keep-out)", "Keep-out: the process fibre's spare coil")]
+          ("the fiber's spare coil (keep-out)", "Keep-out: the process fiber's spare coil")]
 
 
 def behind(parts):

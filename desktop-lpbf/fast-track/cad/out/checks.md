@@ -90,7 +90,7 @@ Designed contacts (FT-1):
 | FT-1V | LINOS entrance: clear aperture (Ø70, datasheet) | 368.6 | 35.0 | 10.44 | 24.56 | 19.64 |
 
 
-**The scan field each aperture passes** (#348): the largest round field, centred on the bed's field, whose scanned beam clears each opening, at the CAD's pivot and over the 296-439 mm range (pivots below an opening skipped). The smallest in each state is the field to set as the scan card's limit: S2 Ø62.1; FT-1 Ø111.5; FT-1 (bed d40) Ø106; FT-1V Ø49. Where the bed's own field is wider than that (FT-1's three blanks: corners at Ø113.3 round their centre), it still passes as the rectangle it is (the aperture table above), so its limit there is that rectangle, not a circle. The LINOS lens's own field is 157 x 157 mm, so a command to its full field would put the beam on the window stack and the tube.
+**The scan field each aperture passes** (#348): the largest round field, centered on the bed's field, whose scanned beam clears each opening, at the CAD's pivot and over the 296-439 mm range (pivots below an opening skipped). The smallest in each state is the field to set as the scan card's limit: S2 Ø62.1; FT-1 Ø111.5; FT-1 (bed d40) Ø106; FT-1V Ø49. Where the bed's own field is wider than that (FT-1's three blanks: corners at Ø113.3 round their center), it still passes as the rectangle it is (the aperture table above), so its limit there is that rectangle, not a circle. The LINOS lens's own field is 157 x 157 mm, so a command to its full field would put the beam on the window stack and the tube.
 
 | state | element | height_above_bed_mm | opening_d_mm | field_d_max_mm | field_d_max_over_pivot_range_mm | bed_field_d_mm |
 |---|---|---|---|---|---|---|
@@ -435,4 +435,4 @@ Pump speed (1 L/s effective) and base pressures are estimates; the floor is set 
 | cube (FT-1V) | 0.675 | still air | 25-36 | 61 | 50.0 |
 | cube (FT-1V) | 0.675 | fan | 8-11 | 36 | 50.0 |
 
-Run time 709 s.
+Run time 711 s.

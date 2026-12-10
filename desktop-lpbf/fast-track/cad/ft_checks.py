@@ -258,7 +258,7 @@ def beam_check(state, parts, bed=None):
 
 
 def aperture_rows(state):
-    """The round apertures on the beam path below the head: (name, height above the bed, centre (x, y), clear radius).
+    """The round apertures on the beam path below the head: (name, height above the bed, center (x, y), clear radius).
     #348 adds the LINOS lens's own: its Ø70 entrance (datasheet) and the Ø104 ring round its protective glass."""
     L = M.levels(state)
     dz = L["dz"]
@@ -330,11 +330,11 @@ def aperture_check(state, bed=None):
 
 
 def field_limits(state, bed=None):
-    """#348 (E4): the largest round scan field, centred on the bed's field, that each aperture passes, at the CAD's
+    """#348 (E4): the largest round scan field, centered on the bed's field, that each aperture passes, at the CAD's
     pivot and over the process worker's range (pivots below the aperture skipped). Chief rays from the pivot on the lens
     axis to the field's edge, plus the converging beam's half-width, the glass below counted at t/n (M.air_height).
     The smallest is the field to set as the scan card's limit; the beds need Ø40, or the T3 blanks' 104 x 45 mm
-    (Ø113 round their centre)."""
+    (Ø113 round their center)."""
     fr = M.field_rect(state, bed)
     fc = (0.0, 0.0) if fr is None else ((fr[0] + fr[1]) / 2, (fr[2] + fr[3]) / 2)
     need_d = P["field_d"] if fr is None else 2 * math.hypot((fr[1] - fr[0]) / 2, (fr[3] - fr[2]) / 2)
@@ -1080,12 +1080,12 @@ def write_md(res):
         lim = {}
         for r in fl:
             lim[r["state"]] = min(lim.get(r["state"], 1e9), r["field_d_max_over_pivot_range_mm"])
-        md += ["", "**The scan field each aperture passes** (#348): the largest round field, centred on the bed's field, "
+        md += ["", "**The scan field each aperture passes** (#348): the largest round field, centered on the bed's field, "
                "whose scanned beam clears each opening, at the CAD's pivot and over the 296-439 mm range (pivots below an "
                "opening skipped). The smallest in each state is the field to set as the scan card's limit: "
                + "; ".join(f"{k} Ø{v:g}" for k, v in lim.items())
                + ". Where the bed's own field is wider than that (FT-1's three blanks: corners at Ø113.3 round their "
-               "centre), it still passes as the rectangle it is (the aperture table above), so its limit there is that "
+               "center), it still passes as the rectangle it is (the aperture table above), so its limit there is that "
                "rectangle, not a circle. The LINOS lens's own field is 157 x 157 mm, so a command to its full field would "
                "put the beam on the window stack and the tube.", "", md_table(fl)]
     if res.get("fiber"):

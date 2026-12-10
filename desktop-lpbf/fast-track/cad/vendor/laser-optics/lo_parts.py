@@ -307,7 +307,7 @@ HS25 = dict(disp=29.88, conn_y=-20.0, db25_z=145.0, de9_z=96.5, fit_x=12.0, fit_
 
 def hurryscan25():
     """Local frame as ft_vendor.scanlab_hurryscan25(): objective axis on z, the bottom face on z = 0, the entrance face
-    on x = -57.3, the input beam at y = -29.88, z = 43.5 (est.), travelling +x. HS25 conn_y and fit_y are offsets from
+    on x = -57.3, the input beam at y = -29.88, z = 43.5 (est.), traveling +x. HS25 conn_y and fit_y are offsets from
     the +y face (y = +55.1). Returns dict(body, connectors, fittings, keepout (mating plugs and tubes), labels)."""
     L, H = HS["L"], HS["H"]
     x0, y0, y1 = -HS["obj_x"], -HS["side_neg"], HS["side_pos"]
@@ -565,7 +565,7 @@ EKS = dict(d=80.0, L=140.0, ap=66.3, cone_deg=8.0, cone_r0=16.0, cone_z0=18.0, s
 # bolt (R) and 1/4 in. hose, A = 36 from the bolt's axis to the barb's end and B = 16 to the barb's shoulder. The
 # drawing is one for all sizes, so the eye (Ø14 x 8 wide, bored Ø8.2), the Ø7 neck, the shoulder's Ø9 collar and the
 # barb (Ø8.4 ridges on a Ø6.6 core, bored Ø4) are estimates. It takes Push-Lok hose (801, 804, 821, 836), which at 1/4
-# in. is Ø12.7 outside (Parker's Push-Lok catalogue, p. 9; fetch_sources.py parker_pushlok, read 2026-12-10). The axis
+# in. is Ø12.7 outside (Parker's Push-Lok catalog, p. 9; fetch_sources.py parker_pushlok, read 2026-12-10). The axis
 # port's barb ends inside the dump's footprint (A = 36, the radius 40), so its hose runs under the back face and needs
 # the barb's axis 6.35 + clearance below it: a 3 mm spacer ring (Ø14 x Ø8.2, est.) between two copper washers puts it at
 # 9, the hose 2.65 under the face (on the eye alone it was at 5, the hose 1.35 into the dump). Both ports take the same
@@ -579,7 +579,7 @@ BANJO = dict(A=36.0, B=16.0, eye=(14.0, 8.0, 8.2), neck=7.0, collar=(9.0, 2.0), 
              bolt=dict(L=20.0, hex=12.0, k=6.0, d=8.0, bore=4.0), washer=(14.0, 8.2, 1.0), spacer=(14.0, 8.2, 3.0),
              hose=(12.7, 48.0),                                           # Push-Lok 1/4 in.: OD, drawn to 48 from the axis
              dirs={0.0: (0, 1, 0), 30.0: (1, 0, 0)})                      # the barbs: the axis port's to +y, the other's to +x
-# Push-Lok hose (801PLUS; 804, 821FR and 836 have the same OD), Parker's Push-Lok catalogue p. 9 (fetch_sources.py
+# Push-Lok hose (801PLUS; 804, 821FR and 836 have the same OD), Parker's Push-Lok catalog p. 9 (fetch_sources.py
 # parker_pushlok, read 2026-12-10): size -> (ID, OD, minimum bend radius). S2's lines: 1/4 in. from the banjos to a
 # 1/4 x 3/8 reducer, 3/8 in. on to the tees, the flowmeter and the chiller.
 PUSHLOK = {"-4": (6.4, 12.7, 65.0), "-6": (9.5, 15.9, 75.0)}
@@ -719,7 +719,7 @@ def dump_stand():
 # A 400 W beam warms 1.43 L/min of water by 4.0 K (400 / (4186 x 0.0239 kg/s)). A turbine flowmeter in the return line
 # and a tee carrying a type-T probe in each line, outside the box: P = m_dot c_p (T_out - T_in).
 # The calorimetric check's flowmeter (L9, grade B): Gems Sensors FT-110 TurboFlow 173931, 0.5-5 L/min, 6900 pulses per
-# litre (58-575 Hz), +-3 % of reading, 5-24 VDC, NPN open collector (Gems's FT-110 sheet, page E-9, read 2026-12-10). Its
+# liter (58-575 Hz), +-3 % of reading, 5-24 VDC, NPN open collector (Gems's FT-110 sheet, page E-9, read 2026-12-10). Its
 # drawing: a Nylon 12 body Ø17.0 x 55.0 with 3/8 in. NPT male ends; the sensor housing on top, 13.3 along the flow and
 # 17 across, its top 22.0 above the body's underside; three spade terminals 5.0 apart reaching 30.0. In the return line
 # on two Parker 126HBL-6-6 hose barbs, 3/8 in. hose to 3/8 FNPT (Parker catalog 3501E, Hose Barb Fittings, p. I11:

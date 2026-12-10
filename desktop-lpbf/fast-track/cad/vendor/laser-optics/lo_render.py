@@ -4,7 +4,7 @@ ft_model.py), from the same camera, side by side.
 
     xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_render.py [group ...]
       group: train laser l1b head collimator lens dump fiber dumpcad (default: all; l1b sets L1 beside L1b, not
-      before/after; fiber is the fiber's route with its bends labelled, img/lo-fiber-route.png; dumpcad is the dump
+      before/after; fiber is the fiber's route with its bends labeled, img/lo-fiber-route.png; dumpcad is the dump
       from the maker's CAD, a half section, its back face, and S2's banjos on MK-31, img/lo-dump-cad.png)
 
 Writes desktop-lpbf/fast-track/img/lo-<group>.png. The "before" model is read from git (git show BEFORE_REF:...).
@@ -160,12 +160,12 @@ def render(group, before, cache):
 
 
 def fiber_figure(state="FT-1"):
-    """The process fiber's route (E2): the laser, the fiber, the head and the gantry, each bend's corner labelled with
+    """The process fiber's route (E2): the laser, the fiber, the head and the gantry, each bend's corner labeled with
     its radius and angle, the ends with what they are; two views. -> img/lo-fiber-route.png"""
     parts = M.build(state)
     f = M.FIBER[state]
     show = pick(parts, ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Process fibre", "Collimator", "SCANLAB hurrySCAN",
-                        "hurrySCAN", "LINOS", "Keep-out: the process fibre's spare coil"))
+                        "hurrySCAN", "LINOS", "Keep-out: the process fiber's spare coil"))
     faint = pick(parts, ("Gantry", "Bench top", "Saginaw", "Scan-head flange", "Head-plate", "PC with", "Rotary-vane"))
     lo, hi = bbox(show)
     c = (lo + hi) / 2

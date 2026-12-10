@@ -482,7 +482,7 @@ TITLES = {
 }
 
 
-FIBER = {}   # #348: the process fibre's route per state (bends, radii, length), filled by build()
+FIBER = {}   # #348: the process fiber's route per state (bends, radii, length), filled by build()
 
 # --------------------------------------------------------------------------------------------------
 # Derived geometry
@@ -1058,7 +1058,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     tail = co + dB * ctail[2]                                                # where the fiber leaves the boot
     # IPG YLR-400-SM-EOS (#348): IPG's 6U water-cooled 19 in. chassis (the seller's photos, IPG's cabinet table), 647 mm
     # deep with its rear block and handles, so it stands at the bench's left end turned to face the operator (-y);
-    # its process fibre, mains, signals and water leave the back (+y), the fibre from the strip at the chassis' +x side
+    # its process fiber, mains, signals and water leave the back (+y), the fiber from the strip at the chassis' +x side
     yl = LO.ylr_sm_6u(P["laser"])
     lpid = yl["spec"]["pid"]
     lx, ly = P["laser_at"]
@@ -1081,13 +1081,13 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                                       (p0.x, p5.y, p5.z), p5.toTuple(), tail.toTuple()], [Rf] * 4,
                                      yl["spec"]["cable_d"] / 2)
     add("Process fibre", fib, C["fiber"], lpid, "optics")
-    # #348: the spare fibre. IPG's single-mode fibres come 5, 10, 15 or 20 m long and L1's listing doesn't say which:
+    # #348: the spare fiber. IPG's single-mode fibers come 5, 10, 15 or 20 m long and L1's listing doesn't say which:
     # at 5 m, 2.9 m is spare, coiled loosely at R 150 (3 turns, a bundle about Ø20), hung on the riser behind the
-    # laser, clear of the drawn fibre (a longer fibre adds turns, not width). Nothing holds it or the high run yet.
+    # laser, clear of the drawn fiber (a longer fiber adds turns, not width). Nothing holds it or the high run yet.
     rc, rb = P["fiber_coil"]
     zr0, zr1 = p0.z + Rf, p5.z - Rf                                          # the riser's straight part
     cc = V(p0.x - rc - rb - yl["spec"]["cable_d"] / 2 - 2.0, p0.y + Rf + 5.0, (zr0 + zr1) / 2)
-    add(f"Keep-out: the process fibre's spare coil (a 5 m fibre: {(5000.0 - FIB_INFO['length_mm']) / 1000:.1f} m, "
+    add(f"Keep-out: the process fiber's spare coil (a 5 m fiber: {(5000.0 - FIB_INFO['length_mm']) / 1000:.1f} m, "
         f"R {rc:g}), hung on its riser behind the laser", cq.Solid.makeTorus(rc, rb, cc, V(0, 1, 0)), C["fiber"], "",
         "keepout", opacity=0.35)
     FIBER[state] = dict(FIB_INFO, start=[round(v, 1) for v in p0.toTuple()], end=[round(v, 1) for v in tail.toTuple()],
