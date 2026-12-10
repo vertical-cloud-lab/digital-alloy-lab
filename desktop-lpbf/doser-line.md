@@ -772,7 +772,31 @@ cd dem
 cd .. && /tmp/venv/bin/python plate_map.py --profile out/dem/L3_micro_primed_profile.npz --D 0.39 --dose 1.3
 ```
 
-`queue.py` runs the cases in `plan_runner.json` (the heap pushes at 2 MPa, H4 and the rest) and then each one's post;
-a heap push that a soft run cut short is re-posted with `heap_push.py post <name>`.
+`queue.py` runs the cases in `plan_runner.json`, two at a time, and then each one's post. A heap push whose post
+failed is re-posted with `heap_push.py post <name>`.
 
 The GPU cases for ORC are in [`analysis/doser-line/orc/`](analysis/doser-line/orc/README.md).
+
+## 7. Not done, and how to resume it
+
+From `desktop-lpbf/analysis/doser-line/` unless noted.
+
+- **The bench.** Nothing here has been printed, run or weighed. First the line tube on powder-doser's rig (§4.5,
+  step 1): 20 lines at 120 rpm over a plate moving at 20 mm/s, each weighed in 5 mm slices. Then #346's bench check 3
+  for the pulsed hopper.
+- **Any GPU run.** [`orc/`](analysis/doser-line/orc/README.md) has the real-size strip over the whole stroke, the heap
+  push at CG 4 and the line tube at CG 4. They are written for BYU's ORC and have not run. On an ORC login node:
+  `bash orc/orc_doser.sh setup`, then `smoke`, then `submit`.
+- **A heap push that lays a layer.** H0 and H4 push at gap 0, where the cord overruns and crushes the parcels jammed at
+  its foot (§2.4). A gap a little over the smallest parcel lets them pass into a layer instead:
+  `cd dem && /tmp/venv/bin/python heap_push.py run --line L4_micro_primed_along --name H5_gap --gap 0.3 --np 2`.
+- **Cohesion in the tube and the heap.** The twin runs dry. A cohesive lot (Γ 1) would slow the start-up and change
+  the heap's levelling. Add `"gamma_real": 1.0` to a copy of `dem/cases/L4_micro_primed_along.json`, then
+  `cd dem && /tmp/venv/bin/python doser_dem.py run cases/<copy>.json --np 2`.
+- **A switch between two tubes.** §3's blur is one tube changing powder at an instant. Two tubes, one stopping and one
+  starting, with or without a gap in the line, haven't been simulated. It needs a second exit in `doser_dem.py`'s line
+  mode.
+- **The full machine's smaller tubes** (§1.9: Ø6 bore, Ø2 core, 3 mm pitch; or Ø5, Ø2, 2.5 mm, three starts). Copy
+  `dem/cases/M3_micro2s_long.json` with that geometry and run it as above.
+- **Several layers in a row,** each spread over the last: not started.
+

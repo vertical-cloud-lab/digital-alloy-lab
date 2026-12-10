@@ -2,59 +2,24 @@
  "slots": 2,
  "external": [
   [
-   "L4_micro_primed_along",
-   "../out/dem/L4_micro_primed_along.json"
-  ],
-  [
-   "H0_sine",
-   "/tmp/doserline/heap/H0_sine/final.txt"
-  ]
- ],
- "jobs": [
-  [
-   "S1_g80_low",
-   "/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh low --dose 1.8",
-   null
-  ],
-  [
-   "H4_along",
-   "/tmp/venv/bin/python heap_push.py run --line L4_micro_primed_along --name H4_along --np 2 --E 2e6 --stroke 60",
-   "../out/dem/L4_micro_primed_along.json"
-  ],
-  [
-   "S3_g80_short",
-   "/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh low --dose 0.7",
-   null
-  ],
-  [
-   "S4_g80_high",
-   "/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh high --dose 1.8",
-   null
-  ],
-  [
-   "M3_micro2s_long",
-   "/tmp/venv/bin/python doser_dem.py run cases/M3_micro2s_long.json",
-   null
-  ],
-  [
    "H0b_sine_E2",
-   "/tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,12 --name H0b_sine_E2 --np 2 --E 2e6 --stroke 40",
-   null
+   "/tmp/doserline/heap/H0b_sine_E2/final.txt"
   ],
   [
    "S5_g60_low",
-   "/tmp/venv/bin/python spread_cord.py run --gap 60 --speed 40 --coh low --dose 1.8",
-   null
-  ],
+   "../out/spread/cord_g60_v40_low_D1.8.json"
+  ]
+ ],
+ "jobs": [
   [
    "S2_g80_heap",
    "/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh low --dose 4.0",
    null
   ],
   [
-   "H3_primed",
-   "/tmp/venv/bin/python heap_push.py run --line L3_micro_primed --name H3_primed --np 2 --E 2e6 --stroke 60",
-   "../out/dem/L3_micro_primed.json"
+   "H1_rig",
+   "/tmp/venv/bin/python heap_push.py run --line L1_rig_line --name H1_rig --np 2 --stroke 120",
+   "../out/dem/L1_rig_line.json"
   ],
   [
    "S6_g100_low",
@@ -62,9 +27,9 @@
    null
   ],
   [
-   "H1_rig",
-   "/tmp/venv/bin/python heap_push.py run --line L1_rig_line --name H1_rig --np 2 --E 2e6 --stroke 60",
-   "../out/dem/L1_rig_line.json"
+   "H3_primed",
+   "/tmp/venv/bin/python heap_push.py run --line L3_micro_primed --name H3_primed --np 2 --E 2e6 --stroke 60",
+   "../out/dem/L3_micro_primed.json"
   ],
   [
    "H2_micro",
