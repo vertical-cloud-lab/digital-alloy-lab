@@ -481,3 +481,13 @@ exception).
   `~/...`, and never print `~/.ssh/config`, which holds the username.
 - Ask before anything that deletes files on ORC or cancels jobs you did not submit in this session.
 - The GitHub token rules above still apply: re-mint before minute 55 with `python scripts/refresh_github_app_token.py`.
+
+## `@claude-super` (Sterling only)
+
+`@claude-super` runs a session that *plans* `@claude` hand-offs to other threads, such as one run per part
+or per subsystem. A review job with no secrets shows every planned ping verbatim in the run summary;
+Sterling approves the dispatch job in the `claude-super` environment (Review deployments), and only then
+are the pings posted as `vcl-bot[bot]`, each starting an ordinary `@claude` run with this workflow's
+secrets, Pis and seat pool. Same design as byu-vcl; see the header of `.github/workflows/claude-super.yml`.
+In a regular `@claude` run, never write the literal handle `@claude-super` in a comment, ping, issue or
+file: it starts the gated workflow. Describe it in words ("the super-Claude workflow").
