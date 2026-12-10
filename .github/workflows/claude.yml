@@ -48,19 +48,22 @@ jobs:
     # @claude-youtube also contains "@claude", so it is excluded here; it starts
     # claude-youtube.yml instead.
     # The ORC handle goes to the claude-orc job at the end of this file instead.
+    # @claude-super goes to claude-super.yml. vcl-bot[bot] may start runs: it
+    # posts only @claude-super hand-offs Sterling approved there.
     if: |
-      github.event.sender.type != 'Bot' &&
+      (github.event.sender.type != 'Bot' || github.event.sender.login == 'vcl-bot[bot]') &&
       ((github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') &&
-        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
+        (github.event.sender.login == 'vcl-bot[bot]' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))) ||
        (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude') &&
-        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
+        (github.event.sender.login == 'vcl-bot[bot]' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))) ||
        (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude') &&
-        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association)) ||
+        (github.event.sender.login == 'vcl-bot[bot]' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association))) ||
        (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')) &&
-        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association))) &&
+        (github.event.sender.login == 'vcl-bot[bot]' || contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)))) &&
       !contains(github.event.comment.body || github.event.review.body || format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude-print') &&
       !contains(github.event.comment.body || github.event.review.body || format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude-youtube') &&
-      !contains(github.event.comment.body || github.event.review.body || format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude-orc')
+      !contains(github.event.comment.body || github.event.review.body || format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude-orc') &&
+      !contains(github.event.comment.body || github.event.review.body || format('{0} {1}', github.event.issue.title, github.event.issue.body), '@claude-super')
     runs-on: ubuntu-latest
     # Allow long waits (e.g., Edison polling) without hitting a job-level limit.
     # This budget now covers both attempts, so a fallback after a long first
@@ -383,6 +386,12 @@ jobs:
 
           # The exact tag found in the trigger text (@claude, @claude+opus-5:max, ...)
           trigger_phrase: ${{ steps.select.outputs.phrase }}
+
+          # The lab's GitHub App, which posts the @claude hand-offs an approved
+          # @claude-super run planned (claude-super.yml). The action strips "[bot]"
+          # and ignores case, so this must match the App's slug. Nothing else is
+          # allowed: bots on this list bypass the write-permission check.
+          allowed_bots: vcl-bot
 
           # Optional (riskier): Print the full turn-by-turn JSON execution log in the step output
           show_full_output: true
@@ -855,6 +864,11 @@ jobs:
           # writers can push to); everyone else's PRs keep the guard.
           restrict_untrusted_prs: ${{ (github.event.issue.user.login || github.event.pull_request.user.login) == 'claude[bot]' && 'false' || 'true' }}
           trigger_phrase: ${{ steps.select.outputs.phrase }}
+          # The lab's GitHub App, which posts the @claude hand-offs an approved
+          # @claude-super run planned (claude-super.yml). The action strips "[bot]"
+          # and ignores case, so this must match the App's slug. Nothing else is
+          # allowed: bots on this list bypass the write-permission check.
+          allowed_bots: vcl-bot
           # Without this line, the prompt below would switch the action into
           # automation ("agent") mode: no tracking comment, no thread context,
           # and the note below would become the entire task. track_progress
