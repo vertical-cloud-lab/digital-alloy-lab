@@ -68,7 +68,7 @@ def _pair(name, before, after, view, t_before, t_after, s_before="", s_after="",
 BOX = ("Saginaw", "Box door", "Poured-in-place", "Quarter-turn latch", "Concealed hinges", "Panel studs")
 CUBE = ("Ideal Vacuum 12", "Cube ", "Door hinges", "Door hinge screws", "Door quick", "KF-25 ports", "KF-25 bulkhead",
         "Cube O-rings", "Cube plate screws")
-FRAME = ("T-slot", "Gantry", "Front-post", "Frame corner", "Bracket screws", "Drop-in T-nuts")
+FRAME = ("T-slot", "Gantry", "Front-post", "Frame corner", "Bracket screws", "Drop-in T-nuts", "Brace pivot")
 SAFE = ("Lid interlock", "Door interlock")
 
 
@@ -114,7 +114,19 @@ def main(old_path):
     _pair("frame", _pick(ob, FRAME), _pick(nb, FRAME), v_fr, "Before: T-slot frame and gantry (PR #294)",
           "After: 80/20 30-3030 / 45-4545 sections, brackets, feet",
           "profiles as a square with four slots; braces Ø30 tubes; feet blocks",
-          "mitred 30-3030 braces; 30-4302 brackets on the inner faces, M6 BHCS, T-nuts; our 3/8 in. L feet")
+          "braces on 14014 pivots (front knees mitred); 30-4302s on the inner faces; our 3/8 in. L feet")
+    # close-ups (FT-1): the back-left post's base, and the back-left knee brace
+    ux0, ry1, hp, h = xc - 260.0, yc + M.P["rail_dy"], M.P["post"] / 2, 15.0
+    zr, zbm = L["under"], L["head_bot"] + 90.0
+    jn = FRAME + ("Saginaw",)
+    v_base = dict(pos=(ux0 - 330, ry1 - 420, zr + 260), focal=(ux0 + 10, ry1 - 30, zr + 30), view_angle=30)
+    _pair("frame-post-base", _pick(ob, jn), _pick(nb, jn), v_base, "Before: the back-left post's base",
+          "After: its inside 30-4302 and the diagonal's 14014", "the diagonal mitred flush, no fastening",
+          "the post 7.5 mm in from the rail's end: no room outside; the diagonal's end 68 mm off the post")
+    v_knee = dict(pos=(ux0 + 90, ry1 - 420, zbm - 40), focal=(ux0 + 90, ry1, zbm - h - 60), view_angle=30)
+    _pair("frame-knee", _pick(ob, FRAME), _pick(nb, FRAME), v_knee, "Before: a back knee brace",
+          "After: on two 14014 pivots", "mitred 45 deg both ends, no fastening",
+          "61.1 mm of 30-3030 between the pivots; the cross-beam's 30-4302 above")
     # the T-slot sections, end on
     t_old = [M.Part("30 mm (old)", O.tslot((0, 0, 0), "x", 60), "#c3c9cf"),
              M.Part("45 mm (old)", O.tslot45((0, 80, 0), "x", 60), "#c3c9cf")]

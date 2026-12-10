@@ -911,18 +911,36 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     if four:
         add("Gantry cross-beam, front (under the head plate's front end)",
             tslot30((ux[0] + hp, y_f, z_beam), "x", ux[1] - ux[0] - 2 * hp), C["tslot"], "E4", "frame")
-        br = []
+        br, pv = [], ([], [], [])                     # #350: the braces' ends on 80/20 14014 pivots, cut square
+
+        def pivoted(qa, na, la, sa, qb, nb, lb, sb, up):   # q: where the centre line meets a face; n: its normal;
+            da = (V(*qb) - V(*qa)).normalized()           # l: the member's axis; s: its series (the T-nut)
+            ends = []
+            for q_, n_, l_, s_, d_ in ((qa, na, la, sa, da), (qb, nb, lb, sb, -da)):
+                pj, sc_, nt_, e_ = EFT.pivot_14014(q_, n_, d_, l_, s_)
+                pv[0].append(pj)
+                pv[1].extend(sc_)
+                pv[2].extend(nt_)
+                ends.append(e_)
+            return EFT.profile_between(30, ends[0], ends[1], up=up)
+
         for x in ux:                                  # a diagonal per side: front post's top to back post's base
-            br.append(EFT.profile_between(30, (x, y_f + hp, z_up_top - 30.0), (x, ry[1] - hp, z_rail_top + 30.0),
-                                          up=(1, 0, 0), miter=((0, 1, 0), (0, 1, 0))))     # cut flush to the posts
+            br.append(pivoted((x, y_f + hp, z_up_top - 30.0), (0, 1, 0), (0, 0, 1), 45,
+                              (x, ry[1] - hp, z_rail_top + 30.0), (0, -1, 0), (0, 0, 1), 45, (1, 0, 0)))
         kb = P["knee"]                                # knee braces at the back, in the back frame's plane: 30-3030
-        br.append(EFT.profile_between(30, (ux[0] + hp, ry[1], z_beam - h - kb), (ux[0] + hp + kb, ry[1], z_beam - h),
-                                      up=(0, 1, 0), miter=((1, 0, 0), (0, 0, 1))))         # mitred 45 deg both ends
-        br.append(EFT.profile_between(30, (ux[1] - hp, ry[1], z_beam - h - kb), (ux[1] - hp - kb, ry[1], z_beam - h),
-                                      up=(0, 1, 0), miter=((1, 0, 0), (0, 0, 1))))
+        for x, s_ in ((ux[0] + hp, 1), (ux[1] - hp, -1)):
+            br.append(pivoted((x, ry[1], z_beam - h - kb), (s_, 0, 0), (0, 0, 1), 45,
+                              (x + s_ * kb, ry[1], z_beam - h), (0, 0, -1), (1, 0, 0), 30, (0, 1, 0)))
         add("Gantry braces: a diagonal per side, two knee braces at the back", comp(br), C["tslot"], "E4", "frame")
+        add("Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces", comp(pv[0]),
+            C["alu_dark"], "E4", "frame")
+        add("Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+            comp(pv[1]), C["ss_dark"], "E4", "frame")
+        add("Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)", comp(pv[2]), C["ss_dark"],
+            "E4", "frame")
         if front_braced:                              # FEA 4c addendum: the front portal racked in x (43 Hz)
             kf = P["knee_front"]                      # shorter than the back ones: clear of the collimator at x -132
+            # (#350: too short for two 14014 pivots, which take 54 mm of a 45 deg brace each; mitred, as before)
             fk = [EFT.profile_between(30, (ux[0] + hp, y_f, z_beam - h - kf), (ux[0] + hp + kf, y_f, z_beam - h),
                                       up=(0, 1, 0), miter=((1, 0, 0), (0, 0, 1))),
                   EFT.profile_between(30, (ux[1] - hp, y_f, z_beam - h - kf), (ux[1] - hp - kf, y_f, z_beam - h),
@@ -1562,13 +1580,13 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             C["white"], "G5", "gas")
     if state == "FT-1":
         fx_ = x0 - t
-        add("120 mm fan blowing on the enclosure", box(fx_ - 30, fx_ - 5, yc + 30, yc + 150, -30, 90), C["black"], "E4",
-            "enclosure")                                  # #350: 20 mm up, over the back post's inside bracket
+        add(f"120 mm fan blowing on the box: {EFP.FAN_NAME} (E7)", EFP.fan_120((fx_ - 17.5, yc + 90, 30), (1, 0, 0),
+            (0, 0, 1)), C["black"], "E7", "enclosure")   # #350: 20 mm up, over the back post's inside bracket
     if cube:
         fy_ = yc + P["cube_frame"] / 2 + P["cube_plate_t"]                # the back plate's grips' face (#350)
         cz_ = L["cube_c"]
-        add("120 mm fan blowing on the enclosure", box(xc - 60, xc + 60, fy_ + 5, fy_ + 30, cz_ - 5, cz_ + 115), C["black"],
-            "E4", "enclosure")
+        add(f"120 mm fan blowing on the cube: {EFP.FAN_NAME} (E7)", EFP.fan_120((xc, fy_ + 17.5, cz_ + 55), (0, -1, 0),
+            (0, 0, 1)), C["black"], "E7", "enclosure")
     if lid_open and has_box:
         parts = open_door(parts, state)
     return parts

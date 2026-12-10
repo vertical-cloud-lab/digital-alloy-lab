@@ -5,10 +5,13 @@ item,qty,size_or_length_mm,where,source
 "T-slot 30 mm, base cross members (along y)",2,236.7,bench ends,ft_model
 "T-slot 30 mm, support posts",4,148.0,base to support rails,ft_model
 "T-slot 30 mm, gantry cross-beams (back, front)",2,475.0,at the head flange,ft_model
-"T-slot 30 mm, side diagonals, ends mitred 60.4 deg",2,576.0,"front post top to back post base, cut flush to the posts' faces",ft_model (centre-line length)
-"T-slot 30 mm, knee braces, back, 45 deg ends",2,169.7,back posts to the back beam,ft_model
+"T-slot 30 mm, side diagonals, square ends, M8 end tap each end, on 14014 pivots",2,439.8,"front post top to back post base, 60.4 deg; each pivot takes 68.1 mm of the 576.0 between the posts' faces",ft_model (EFT.pivot_14014)
+"T-slot 30 mm, knee braces, back, square ends, M8 end tap each end, on 14014 pivots",2,61.1,"back posts to the back beam, 45 deg",ft_model (EFT.pivot_14014)
 "T-slot 30 mm, knee braces, front, 45 deg ends",2,113.1,front posts to the front beam,ft_model
-"pivot (hinge) brackets, 30 series (80/20 14014), for the diagonals and knee braces",12,,one per brace end (12 ends; not drawn),estimate; 80/20 14014
+"2 hole pivot joints, 30 series (80/20 14014)",8,,"both ends of the side diagonals and the back knee braces; the front knee braces (80 mm) are too short for two (they would leave 4.5 mm of profile), so their fastening is open",ft_model (EFT.pivot_14014)
+"end taps, 30 series, M8 x 1.25 (80/20 30-7059)",8,,the pivoted braces' ends,ft_model
+M8 x 25 SHCS (80/20 11-8525),8,,the pivots into the braces' end taps,ft_model
+M6 SHCS and drop-in T-nut for the pivots,8,,x 18 with a 13129 on the 45 posts (6); 80/20 75-3595 (x 16 with a 13117) on the back beam (2),ft_model
 "inside corner brackets, 30 series (80/20 30-4302), with an M6 x 12 BHCS and a 13117 T-nut per leg (an M6 x 16 and a 13129 on a 45 post)",26,,"support posts, inner faces only: on the base rail, on the cross member's top, under the support rail (12); base cross members' ends (4); back posts, inside (2); cross-beams to the posts, top and bottom (8)",ft_model (ef_parts.frame_brackets)
 "front-post L feet, ours: 3/8 in. 6061, an M12 x 30 flat head (DIN 7991), 2 x M6 x 12 BHCS, 2 x #10 wood screws each",2,,"under the front posts, up the front base rail",ft_model (ef_parts.front_feet)
 "box mounting: M6 x 12 BHCS, Ø18 sealing washer, 13117 T-nut",4,,through the box's back (Ø11.1 holes) into the support rails,ft_model (ef_parts.box_mounting)

@@ -2967,6 +2967,8 @@ def bought_frame():
     ry, ux = f["ry"], f["ux"]
     d_len = math.hypot((ry[1] - hp) - (f["y_f"] + hp), (f["z_up_top"] - 30.0) - (f["z_rail_top"] + 30.0))
     d_ang = math.degrees(math.atan2((f["z_up_top"] - 30.0) - (f["z_rail_top"] + 30.0), (ry[1] - hp) - (f["y_f"] + hp)))
+    piv_d = 22.5 / (((ry[1] - hp) - (f["y_f"] + hp)) / d_len) + 22.5   # a 14014's share of a brace: pivot 22.5 off
+    piv_k = 22.5 * math.sqrt(2) + 22.5                                     # the face, the brace's end 22.5 beyond it
     rows = [
         ("T-slot 45 mm (80/20 45-4545), back posts", 2, round(f["z_up_top"] - f["z_rail_top"], 1), "on the support rails",
          "ft_model"),
@@ -2979,14 +2981,23 @@ def bought_frame():
          "ft_model"),
         ("T-slot 30 mm, gantry cross-beams (back, front)", 2, round(ux[1] - ux[0] - 2 * hp, 1), "at the head flange",
          "ft_model"),
-        ("T-slot 30 mm, side diagonals, ends mitred %.1f deg" % d_ang, 2, round(d_len, 1),
-         "front post top to back post base, cut flush to the posts' faces", "ft_model (centre-line length)"),
-        ("T-slot 30 mm, knee braces, back, 45 deg ends", 2, round(P["knee"] * math.sqrt(2), 1), "back posts to the back "
-         "beam", "ft_model"),
+        ("T-slot 30 mm, side diagonals, square ends, M8 end tap each end, on 14014 pivots", 2,
+         round(d_len - 2 * piv_d, 1), "front post top to back post base, %.1f deg; each pivot takes %.1f mm of the "
+         "%.1f between the posts' faces" % (d_ang, piv_d, d_len), "ft_model (EFT.pivot_14014)"),
+        ("T-slot 30 mm, knee braces, back, square ends, M8 end tap each end, on 14014 pivots", 2,
+         round(P["knee"] * math.sqrt(2) - 2 * piv_k, 1), "back posts to the back beam, 45 deg",
+         "ft_model (EFT.pivot_14014)"),
         ("T-slot 30 mm, knee braces, front, 45 deg ends", 2, round(P["knee_front"] * math.sqrt(2), 1), "front posts to "
          "the front beam", "ft_model"),
-        ("pivot (hinge) brackets, 30 series (80/20 14014), for the diagonals and knee braces", 12, "",
-         "one per brace end (12 ends; not drawn)", "estimate; 80/20 14014"),
+        ("2 hole pivot joints, 30 series (80/20 14014)", 8, "",
+         "both ends of the side diagonals and the back knee braces; the front knee braces (80 mm) are too short for "
+         "two (they would leave %.1f mm of profile), so their fastening is open" % (P["knee_front"] * math.sqrt(2)
+                                                                                  - 2 * piv_k),
+         "ft_model (EFT.pivot_14014)"),
+        ("end taps, 30 series, M8 x 1.25 (80/20 30-7059)", 8, "", "the pivoted braces' ends", "ft_model"),
+        ("M8 x 25 SHCS (80/20 11-8525)", 8, "", "the pivots into the braces' end taps", "ft_model"),
+        ("M6 SHCS and drop-in T-nut for the pivots", 8, "", "x 18 with a 13129 on the 45 posts (6); 80/20 75-3595 "
+         "(x 16 with a 13117) on the back beam (2)", "ft_model"),
         ("inside corner brackets, 30 series (80/20 30-4302), with an M6 x 12 BHCS and a 13117 T-nut per leg (an "
          "M6 x 16 and a 13129 on a 45 post)", 26, "",
          "support posts, inner faces only: on the base rail, on the cross member's top, under the support rail (12); "

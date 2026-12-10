@@ -95,10 +95,17 @@ sizes) had wrong, and what it broke:
 | 30-4302 inside corner bracket (×26) | **B** | 80/20's part pages | |
 | M6 button head screws: × 12 (×42), × 16 into the 45 posts (×10) | **B** | 80/20's part pages | |
 | 13117 drop-in T-nuts (×42), 13129 for the 45 posts (×10) | **B** | [80/20's part pages](https://8020.net/13129.html) | |
-| Braces: 30-3030 with mitred ends (45° on the knee braces, flush to the posts on the side diagonals) | **B** | as the profile | |
+| Braces: 30-3030; the side diagonals and back knee braces cut square on 14014 pivots, the front knee braces mitred 45° | **B** | as the profile | |
+| 14014 pivot joint (×8): two 30 × 30 × 7 plates with Ø8.30 holes, the arms and pin; an M8 × 25 SHCS into the brace's end tap, an M6 SHCS and T-nut on the face | **B** | [80/20's page and drawing](https://8020.net/14014.html) | about 22 cm³ drawn; 80/20 lists 0.311 kg, about 45 cm³ of zinc, so the real hinge body is fuller |
 
-The profiles' cavities are not dimensioned on 80/20's drawings; we sized them to the stated section areas. The
-braces' end fastenings (12 ends; `fab/parts.py` counts 80/20 14014 pivots) are not drawn. The posts stand at the
+The profiles' cavities are not dimensioned on 80/20's drawings; we sized them to the stated section areas. 
+
+**The braces' ends.** A 14014 stands the brace's square end 45 mm out along the joint: the pivot sits 22.5 mm
+off the face on the brace's centre line, and the brace's end 22.5 mm beyond it. So each pivot takes
+22.5 / cos θ + 22.5 mm of the brace: 68.1 mm on the side diagonals (60.4°), 54.3 mm on the 45° knee braces. The
+side diagonals are 439.8 mm of profile, the back knee braces 61.1 mm. The front knee braces (80 mm, short to clear
+the collimator) would keep 4.5 mm, so they can't take two pivots. They stay mitred, and their fastening is open:
+the bill had 12 pivots and now has 8. Each pivoted end needs an M8 end tap (80/20 30-7059). The posts stand at the
 rails' ends: the support posts' outer faces are flush with them, and the back posts stand 7.5 mm in. A bracket
 outside them would hang past the rail's end (the first layout had 12 30-4302s and both 30-4336s doing that; the
 render showed it, the clash check could not). So the brackets go on the inner faces only: three per support post
@@ -133,9 +140,17 @@ Drawn to their design, not to a vendor's file:
 | Top plate MK-13 | P108171's outline without the grips (above) |
 | Door latch cutouts | two 20.1 mm square cutouts, R5, in the box's door |
 
+## The enclosure fan (E7): `ef_parts.fan_120`
+
+| Part | Grade | Source |
+|---|---|---|
+| Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (one fan: on the box's left wall in FT-1, on the cube's back in FT-1V): 120 × 120 × 25 mm, four Ø4.3 holes at 105 × 105 mm | **B** for the outline and holes | Noctua's spec page for the Q100 model, read 2026-12-10 through a search (noctua.at rate-limited this runner): [Q100](https://www.noctua.at/en/products/nf-f12-industrialppc-24v-2000-q100-ip67-pwm/specifications). The Q100 is discontinued; the SP is its successor, assumed to share the NF-F12 frame |
+
+The bore (Ø116), hub (Ø38), seven blades and the outlet's four struts are drawn as a 120 mm fan has them; Noctua doesn't dimension them. The fans sit where the envelopes were, so the clash checks hold. Their mount (to the frame, or to the wall) is not chosen.
+
 ## Grade D left in this subsystem
 
-None of the parts above. The 120 mm fans that blow on the box and the cube are still envelopes (25 mm thick boxes).
+None. The fans' mounts and the front knee braces' fastening are not drawn, because they are not chosen.
 
 ## Licenses
 
@@ -144,4 +159,5 @@ None of the parts above. The 120 mm fans that blow on the box and the cube are s
 | Ideal Vacuum | The site's [Terms & Conditions](https://www.idealvac.com/tcs.pdf) (sha256 `3c8e09ba…`) license its software only; the CAD files carry no license. | Nothing grants redistribution: fetch script plus our own models |
 | Saginaw Control & Engineering | The CAD package downloads without a login from the part's page; neither it nor the site states a license. | Fetch script plus our own models |
 | 80/20 | [Terms and conditions](https://8020.net/terms-conditions/): the drawings and CAD stay 80/20's; STEP only behind a form. | The two profile drawings fetched (not committed); our sections from their numbers |
+| Noctua | Spec pages only; nothing downloaded. | Our outline from the published sizes |
 | Omron | The datasheet is Omron's copyright; Omron's CAD terms forbid disclosing the CAD data (and the STEP needs a login). | The datasheet fetched (not committed; Omron refuses scripted clients, so it may be "blocked"); our drawing from its dimensions |

@@ -259,3 +259,32 @@ def box_mounting(xc, yc, z_floor_in, z_under):
             out.append(T.tnut_13117().translate(V(x, y, z_under - 2.25)))
     return [("Box mounting screws: 4 x M6 x 12 button heads on sealing washers, through the back's holes into the "
              "support rails' T-nuts", cq.Compound.makeCompound(out), "ss_dark", "E4", "frame")]
+
+
+FAN = dict(a=120.0, t=25.0, holes=105.0, hole_d=4.3, bore=116.0, hub=38.0, blades=7)
+FAN_NAME = "Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM"
+
+
+def fan_120(c, axis, up):
+    """The enclosure fan (E7): Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM, the Q100 model's successor on the
+    same NF-F12 frame. 120 x 120 x 25 mm, mounting holes 105 x 105 mm (Noctua's spec pages, read 2026-12-10); the
+    bore, hub, seven blades and the outlet's struts are as a 120 mm fan has them, not dimensioned by Noctua (grade B
+    for the outline and holes). c: the fan's centre; axis: the way it blows; up: a direction in its face (world)."""
+    import ef_tslot as T
+    a, t = FAN["a"], FAN["t"]
+    fr = cq.Workplane("XY").box(a, a, t).edges("|Z").fillet(4.0).val()
+    fr = fr.cut(cq.Solid.makeCylinder(FAN["bore"] / 2, t + 2, V(0, 0, -t / 2 - 1)))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            fr = fr.cut(cq.Solid.makeCylinder(FAN["hole_d"] / 2, t + 2,
+                                              V(sx * FAN["holes"] / 2, sy * FAN["holes"] / 2, -t / 2 - 1)))
+    r_h = FAN["hub"] / 2
+    s = fr.fuse(cq.Solid.makeCylinder(r_h, t - 1.0, V(0, 0, -t / 2 + 0.5)))
+    for k in range(4):                                   # the motor's struts, on the outlet side
+        st = cq.Workplane("XY").box(FAN["bore"] / 2 - r_h + 1.0, 3.0, 5.0, centered=(False, True, False)).val()
+        s = s.fuse(st.translate(V(r_h - 0.5, 0, t / 2 - 5.0)).rotate(V(0, 0, 0), V(0, 0, 1), 45 + 90 * k))
+    for k in range(FAN["blades"]):                       # blades, pitched 35 deg, inside the bore
+        bl = cq.Workplane("XY").box(FAN["bore"] / 2 - 2.0 - r_h + 1.0, 2.0, 22.0, centered=(False, True, True)).val()
+        bl = bl.rotate(V(0, 0, 0), V(1, 0, 0), 55).translate(V(r_h - 0.5, 0, -2.5))   # clear of the struts
+        s = s.fuse(bl.rotate(V(0, 0, 0), V(0, 0, 1), 360.0 / FAN["blades"] * k))
+    return T._onto(s, c, axis, up)

@@ -176,6 +176,8 @@ JOINTS = [
     ("Lid interlock", "Lid interlock", "the key in its switch's head"),
     ("Door interlock", "Door interlock", "the key in its switch's head"),
     ("Bracket screws", "Drop-in T-nuts", "screws threaded into the T-nuts"),
+    ("Brace pivot screws", "Brace pivot T-nuts", "screws threaded into the T-nuts"),
+    ("Brace pivot screws", "Gantry braces", "M8 into the braces' end taps (80/20 30-7059)"),
     ("Front-post foot screws", "Gantry uprights", "M12 into the post's end tap"),
     ("Front-post foot screws", "Bench top", "#10 wood screws into the bench"),
     ("Front-post foot screws", "T-slot base", "M6 into the rail's T-nuts"),
