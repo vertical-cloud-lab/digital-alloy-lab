@@ -280,7 +280,7 @@ Four models, each answering what the one before can't hold:
 | model | what it is | answers |
 |---|---|---|
 | the auger twin ([`dem/doser_dem.py`](analysis/doser-line/dem/doser_dem.py)) | powder-doser's LIGGGHTS twin (PR #180: its geometry generator vendored, its contact model) with AlSi10Mg parcels ×11, the tube spinning; in `line` mode a deck moving under the exit at the bridge's speed | mg/rev and its pulses (§2.1); mass per mm along the line, CV, start-up and run-out (§2.2) |
-| the heap push ([`dem/heap_push.py`](analysis/doser-line/dem/heap_push.py)) | the line the twin laid, as it landed, or a synthetic one with a sine, pushed at 40 mm/s by the 57 mm Ø3 cord at gap 0 (H0, H0b, H1, H4, H6), or with a 0.3 mm gap so it lays a layer (H5) | how far the cord mixes the heap sideways (D_y), how much spills past its ends, and how far two powders laid side by side blur (§2.4) |
+| the heap push ([`dem/heap_push.py`](analysis/doser-line/dem/heap_push.py)) | the line the twin laid, as it landed, or a synthetic one with a sine, pushed at 40 mm/s by the 57 mm Ø3 cord at gap 0 (H0, H0b, H1, H4, H6), or with a 0.3 mm gap so it lays a layer (H3, H5, H7) | how far the cord mixes the heap sideways (D_y), how much spills past its ends, and how far two powders laid side by side blur (§2.4) |
 | the cord strip ([`dem/spread_cord.py`](analysis/doser-line/dem/spread_cord.py)) | the repo's real-size spreading strip (`analysis/powder/dem_spread.py`: 20–63 µm in six bins, 0.4 mm wide, periodic) with its blade swapped for the Ø3 silicone cord | packing, coverage and holes in the layer under the cord, and what a short-fed stretch does (§2.3) |
 | the plate map ([`plate_map.py`](analysis/doser-line/plate_map.py)) | the heap along the cord, consumed row by row as the layer is laid (part at full density, loose powder at 0.5), mixing sideways with the DEM's D_y, lost past the cord's ends | thickness and feed map over the whole plate, and the dose factor that feeds it (§2.5) |
 
@@ -459,16 +459,16 @@ S1, S6), and at Γ 1 with 80 µm (S4, bottom).*
 
 ### 2.4 The heap push: sideways mixing, spill and two powders
 
-[`dem/heap_push.py`](analysis/doser-line/dem/heap_push.py) takes a line as it landed and pushes it with the cord: a
-57 mm Ø3 cylinder, meshed in 1 mm lengths. The cord starts 2 mm behind the line and pushes it 120 mm at 40 mm/s. Its
-gap is 0 (except in H5), so the heap keeps its mass: no layer is laid, and the run measures only what the push does
-to the heap.
+[`dem/heap_push.py`](analysis/doser-line/dem/heap_push.py) takes a line as it landed and pushes it with the cord: a 57
+mm Ø3 cylinder, meshed in 1 mm lengths. The cord starts 2 mm behind the line and pushes it 120 mm at 40 mm/s. Its gap
+is 0 (except in H3, H5 and H7), so the heap keeps its mass: no layer is laid, and the run measures only what the push
+does to the heap.
 The lines:
 
 - **H0, synthetic:** 13.1 mg/mm with a 50 % sine of 12 mm wavelength along y, its parcels on a lattice so none
   overlap. It measures how fast the heap levels a lump. H0b repeats it at 2 MPa, and H6 at a 24 mm wavelength.
-- **H1:** the line the rig's tube laid (L1), with its surges 17.6 mm apart.
-- **H4 and H5:** the line that L4 laid, at gap 0 and with a 0.3 mm gap.
+- **H1 and H7:** the line the rig's tube laid (L1), with its surges 17.6 mm apart, at gap 0 and with a 0.3 mm gap.
+- **H4 and H5:** the line that L4 laid, at gap 0 and with a 0.3 mm gap; H3 is L3's line with the gap.
 
 What H0 shows:
 
