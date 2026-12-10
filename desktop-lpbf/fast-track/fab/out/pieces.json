@@ -24513,8 +24513,8 @@
    "qty": 1,
    "route": "buy",
    "state": "FT-0",
-   "stock": "Ruland MCL-8-A class one-piece clamp collar, 1/2 in. bore (1-1/8 in. OD x 13/32 in.)",
-   "stock_pn": "Ruland MCL-8-A (dimensions as recalled: check Ruland's page; list price not read)",
+   "stock": "Ruland CL-8-A one-piece clamp collar, 2024 aluminum, 1/2 in. bore, 1-1/8 in. OD x 13/32 in., #8-32 clamp screw, 1.281 in. clearance diameter",
+   "stock_pn": "Ruland CL-8-A (distributor listing, Zoro G2321821, read 2026-12-10; Ruland's page returns 403 to the runner; price not recorded)",
    "blank": null,
    "seal": false,
    "pos": "",
@@ -24535,7 +24535,8 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "bought instead of made: the model's \u00d830 x 10 split collar is a catalogue part"
+    "bought instead of made: the model's \u00d830 x 10 split collar is a catalogue part",
+    "#349: Ruland CL-8-A, not MCL-8-A: Ruland's M prefix is its metric range, and MCL-8-A is the 8 mm bore collar (\u00d818 x 9, M3), which won't go on the 1/2 in. rod. The sizes given here were CL-8-A's"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
