@@ -58,6 +58,8 @@ def tslot45(p0, axis, L):
         s = s.rotate(V(0, 0, 0), V(1, 0, 0), -90)
     return s.translate(V(*p0))
 import ft_vendor as VEN  # noqa: E402
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "vendor" / "motion-powder"))
+import mp_model as MP  # noqa: E402  (#349: the stages, piston and bed, and recoater as real parts)
 
 V = cq.Vector
 IN = 25.4
@@ -1077,7 +1079,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         ey, ez, er = P["exh_port"]
         body = body.cut(cyl(6.5, (x0 - t - 1, -60.0, 4.0), "x", t + 2))               # argon feed bulkhead, 3/8 in.
         body = body.cut(cyl(er, (x1 - 1, ey, ez), "x", t + 2))                          # exhaust bulkhead, 3/4 in.
-        for gx, gz in ((-120.0, L["deck_top"] + 20.0), (P["lead_x"], -10.0)):
+        for gx, gz in (MP.M8_GLAND_XZ, (P["lead_x"], -10.0)):
             body = body.cut(cyl(8.0, (gx, y1 - 1, gz), "y", t + 2))                      # M16 cable glands
         body = body.cut(cyl(3.2, (40.0, y1 - 1, 30.0), "y", t + 2))                      # air TC fitting
         for k, lg in lights.items():                                                     # light ports
@@ -1390,7 +1392,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             add("Lead pigtail, 4 heater + 2 TC wires", pig, C["cable"], "H3", "drive")
         if has_box:
             gland = [cyl(11.0, (gx, y1 + t, gz), "y", 10)
-                     for gx, gz in ((-120.0, L["deck_top"] + 20.0), (P["lead_x"], -10.0))]
+                     for gx, gz in (MP.M8_GLAND_XZ, (P["lead_x"], -10.0))]
             add("IP68 cable glands M16 (2, back wall)", comp(gland), C["black"], "H3", "enclosure")
         if monitoring and mon("MON6") and has_box:
             add("Box-air thermocouple and fitting (MON6)", cyl(0.79, (40.0, y1 - 60, 30.0), "y", 60).fuse(
@@ -1571,6 +1573,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         cz_ = L["cube_c"]
         add("120 mm fan blowing on the enclosure", box(xc - 60, xc + 60, fy_ + 5, fy_ + 30, cz_ - 5, cz_ + 115), C["black"],
             "E4", "enclosure")
+    parts = MP.upgrade(parts, state, pz, hx, piston, monitoring, bed)      # #349: real parts for this subsystem
     if lid_open and has_box:
         parts = open_door(parts, state)
     return parts

@@ -169,7 +169,7 @@ JOINTS = [
     ("X-LSM carriage", "Zaber X-LSM", "the stage's own carriage"),
     ("Carriage bracket and arm", "X-LSM carriage", "bracket bolted on the carriage"),
     ("Head cables and hoses", "hurrySCAN", "plugs"),
-]
+] + __import__("mp_model").JOINTS          # #349: the stages', piston's and recoater's real parts (vendor/motion-powder)
 
 
 def joint(a, b):
