@@ -165,6 +165,22 @@
   "basis": "run total"
  },
  {
+  "name": "T3, motor off, \u0393 0.5, l = 6",
+  "bed": "t3",
+  "q_mg_mm_s": 134.99271865608645,
+  "stroke_s": 3.5125,
+  "out_g": 7.481296467920312,
+  "layer_g": 0.30505848468324026,
+  "dose_factor": 24.524138299869193,
+  "overflow_g": 7.176237983237072,
+  "overflow_cm3": 5.125884273740766,
+  "cup_and_slot_cm3": 20.49904,
+  "layers_to_fill_cup": 3.9991226694316726,
+  "layers_per_hopper": 23.391667573982318,
+  "basis": "run total + late rate x rest of stroke",
+  "q_show": 40.37202261436858
+ },
+ {
   "name": "T3, 12 V, \u0393 3, l = 6",
   "bed": "t3",
   "q_mg_mm_s": 22.936015628303128,

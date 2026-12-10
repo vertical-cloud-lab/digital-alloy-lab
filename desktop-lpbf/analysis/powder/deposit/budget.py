@@ -53,6 +53,8 @@ def table(rows):
     for name, r in rows:
         f = lambda v, p=1: "–" if v is None else f"{v:.{p}f}"
         q = f"{r['q_mg_mm_s']:.0f}" if r.get("basis", "rate x stroke") == "rate x stroke" else "–"
+        if r.get("q_show") is not None:
+            q = f"{r['q_show']:.0f} (leaking)"
         lines.append(f"| {name} | {q} | {r['out_g']:.2f} | {r['layer_g']:.2f} | "
                      f"{f(r['dose_factor'], 1)} | {r['overflow_cm3']:.2f} | {f(r['layers_to_fill_cup'], 0)} | "
                      f"{f(r['layers_per_hopper'], 0)} |")
@@ -66,6 +68,18 @@ def from_run(h):
     stroke would get from that motor schedule."""
     b = BEDS[h["hopper"]]
     whole = h["volts"] is not None and h.get("t_off") is None and (h.get("t_stage") or 0.05) < h["t_end"]
+    # a run that is still discharging at its end (late rate over 5 mg/mm/s) with no motor to switch off, such as a
+    # free-flowing lot leaking past the arch, is taken to keep going for the rest of the stroke at its late rate
+    leaking = (not whole and h.get("t_off") is None and (h.get("t_stage") or 0.05) < h["t_end"]
+               and (h.get("discharge_rate_late_mg_mm_s") or 0.0) > 5.0)
+    if leaking:
+        t_rest = b["stroke"] / b["v"] - (h["t_end"] - 0.04 - (h.get("t_stage") or 0.05))
+        q_tot = h["discharged_mg_per_mm"] + h["discharge_rate_late_mg_mm_s"] * max(t_rest, 0.0)
+        r = per_stroke(h["hopper"], q_tot, t_on=1.0)
+        r["stroke_s"] = b["stroke"] / b["v"]
+        r["basis"] = "run total + late rate x rest of stroke"
+        r["q_show"] = h["discharge_rate_late_mg_mm_s"]
+        return r
     if whole:
         r = per_stroke(h["hopper"], h.get("discharge_rate_late_mg_mm_s") or 0.0)
         r["basis"] = "rate x stroke"

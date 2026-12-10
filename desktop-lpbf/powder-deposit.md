@@ -19,7 +19,8 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
   thick: ~6.5 g a stroke for a 0.07 g layer (~100×).
 - **With the motor off, the slit arches and nothing comes out.** The motor is a valve, not a meter: raised so that
   nothing bridges to the bed, the shaken slit pours at a free-flowing powder's rate (146 mg/mm/s), and no voltage
-  sits in between.
+  sits in between. That holds for the base lot (Γ 1). A free-flowing lot (Γ 0.5) holds for ~0.2 s and then leaks
+  as fast as with the motor on, so a lot like that needs a shutter under the slit.
 - **So dose by time: pulse the vibrator and brake it.** Braked 0.15 s after switching on, the slit lays 10.8 mg/mm
   over the first 12 mm of travel and then arches: **0.60 g a stroke, 2.0× a layer** (braked at 0.3 s, 0.95 g). ftctl's
   relay lets the motor coast for 0.46 s, through the arm's first mode. Wired so its NC contact shorts the motor, the
@@ -227,6 +228,7 @@ to the layer and pushes the rest ahead of it.
 | `t3_12V_l6_t_end0.3_z_top0.007_t_stage5` | t3 | 1.0 | 12 V, stage still | 1 | 6 | 0.34 | 0.0 | 3.3 | 3 | – | – |
 | `t3_12V_l6_t_end0.5_z_top0.007_t_off0.15` | t3 | 1.0 | 12 V, braked at 0.15 s | 1 | 6 | 0.54 | 17.2 | 10.8 | 0 | 0.24 | 14.5 |
 | `t3_12V_l6_t_end0.6_z_top0.007_t_off0.3` | t3 | 1.0 | 12 V, braked at 0.3 s | 1 | 6 | 0.64 | 21.2 | 17.1 | 5 | 0.75 | 14.5 |
+| `t3_off_l6_t_end0.4_z_top0.007_gamma_w0.5` | t3 | 1.0 | off | 0.5 | 6 | 0.44 | 13.2 | 7.3 | 40 | 0.38 | – |
 | `t3_12V_l6_t_end0.4_z_top0.007_gamma_w3` | t3 | 1.0 | 12 V | 3 | 6 | 0.44 | 13.2 | 9.4 | 23 | 0.75 | – |
 | `d40_12V_l6_t_end0.4_z_top0.007` | d40 | 2.0 | 12 V | 1 | 6 | 0.44 | 13.2 | 35.5 | 87 | 1.91 | 10.5 |
 
@@ -251,6 +253,11 @@ it all; section 5 does the layer at real size.*
 - **Motor off, the slit arches and nothing comes out.** When the plug is pulled, 1.8 mg per mm of slit drops into the
   gap under the lips, the bed drags that one lump away, and the slit stays shut for the rest of the run (13 mm of
   travel). So the motor is a valve.
+- **A free-flowing lot doesn't stay shut.** At Γ 0.5 mJ/m² (a lot like Kraner's, section 2), with the motor off,
+  the slit holds for ~0.2 s, creeping at ~1.5 mg/mm/s once the stage gets going, and then gives way: the bed drags
+  powder out from under the lips faster and faster, 36–40 mg/mm/s by 0.4 s, the rate the motor gives the base lot.
+  Kept up for a stroke, that is ~7.5 g, as much as the motor running all stroke. So the motor is a valve only for a
+  lot cohesive enough to arch across the 1.5 mm slit; for a free-flowing one the slit as drawn doesn't shut.
 - **Raised 8 mm, so that nothing bridges from the slit to the bed, the shaken slit pours 146 mg/mm/s** (12 V). That
   is what Beverloo's correlation gives a free-flowing powder through a 1.5 mm slot (1.0 ρ_b √g (B − 1.5 d)^1.5:
   175 mg/mm/s at this grain size, ~240 at real size), 3.7× the drag-out at the 1 mm gap. Once shaken, the slit can
@@ -310,6 +317,7 @@ solid laid per 0.1 mm of travel.
 | brush_g40 | brush | 40 | still | 1 | 1 | 0.28 | 193.7 | 88% | 6% | 132.2 | 0.42 | 9.68 |
 | cord_g40 | cord | 40 | still | 1 | 1 | 0.22 | 12.1 | 44% | 11% | 21.2 | 0.26 | 0.61 |
 | cord_g40_12V | cord | 40 | 12 V | 1 | 1 | 0.12 | 6.0 | 26% | 28% | 17.4 | 0.35 | 0.30 |
+| cord_g40_E5 | cord | 40 | still | 1 | 5 | 0.22 | 12.0 | 44% | 13% | 21.0 | 0.28 | 0.60 |
 | cord_g50 | cord | 50 | still | 1 | 1 | 0.22 | 12.2 | 46% | 9% | 19.3 | 0.27 | 0.49 |
 | hss_g40 | hss | 40 | still | 1 | 1 | 0.16 | 11.3 | 38% | 23% | 30.6 | 0.48 | 0.57 |
 
@@ -362,6 +370,7 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 | T3, 12 V, stage still, l = 6 | – | 0.18 | 0.31 | 0.6 | 0.00 | – | 958 |
 | T3, 12 V, braked at 0.15 s, l = 6 | – | 0.60 | 0.31 | 2.0 | 0.21 | 98 | 292 |
 | T3, 12 V, braked at 0.3 s, l = 6 | – | 0.95 | 0.31 | 3.1 | 0.46 | 45 | 184 |
+| T3, motor off, Γ 0.5, l = 6 | 40 (leaking) | 7.48 | 0.31 | 24.5 | 5.13 | 4 | 23 |
 | T3, 12 V, Γ 3, l = 6 | 23 | 4.46 | 0.31 | 14.6 | 2.97 | 7 | 39 |
 | Ø40 as drawn, 12 V, l = 6 | 87 | 6.45 | 0.07 | 96.7 | 4.56 | 3 | 7 |
 | T3, any rate of 5 mg/mm/s for the whole stroke | 5 | 0.97 | 0.31 | 3.2 | 0.48 | 43 | 180 |
@@ -390,8 +399,8 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 |---|---|
 | Coarse grain in the hopper | as drawn at 12 V, l = 6 against l = 4: 39.4 against 40.3 mg/mm/s, the sheet 1.00 against 1.06 mg/mm² with its top at 0.91 against 0.92 mm. Within 6 %, so l = 6 is fine for the dose (0.4 s at l = 4 took 66 min on one core) |
 | Coarse grain in the heaps | at Γ 1, l = 8 heaps read 29–36° (μ_r 0.1–0.3) against 42° at l = 4 (μ_r 0.2): coarse grains under-read cohesion, so the hopper's l = 6 errs toward a freer-flowing powder |
-| Arching with the motor off | at l = 6 the 1.5 mm slit is ~7 coarse grains wide (~40 real ones), so some of the arching may be geometric, which coarse grains overstate, while Γ ∝ l keeps the cohesive part. ARCH_NOTE Bench check 1 settles it |
-| Modulus in the spread | E5_ROW |
+| Arching with the motor off | at l = 6 the 1.5 mm slit is ~7 coarse grains wide (~40 real ones), so some of the arching may be geometric, which coarse grains overstate, while Γ ∝ l keeps the cohesive part. The free-flowing lot (Γ 0.5) holds only ~0.2 s with the motor off and then leaks (section 4), so at real size, where geometric arching counts for less, the base lot might leak too. Bench check 1 settles it |
+| Modulus in the spread | the still cord at a 40 µm gap, 5 MPa against 1 MPa: packing in the gap 0.22 both, 12.0 against 12.1 µm of solid, 44 % covered both, holes wider than D50 13 against 11 %, CV 0.28 against 0.26, and the same 13–14 % of the laid powder sitting above the gap. So 1 MPa is fine for the spread, and the clumps above the gap (section 5) aren't an effect of the soft contacts |
 | Modulus in the hopper and calibration | 5 MPa throughout, the value the calibration was done at, so Γ is an effective value for that modulus. Not checked at a stiffer one |
 | The cord in the hopper slice | it can't come closer than half a coarse grain (0.11 mm at l = 6) to the bed, so it lays no 40 µm layer there; the layer comes from the strip (section 5) |
 | Slice and strip | the hopper is a 1 mm slice, periodic along the slit, at mid slit: no slit ends, no cord ends, and the vibration of the middle only (the ends differ, section 3). The strip is 0.4 mm wide and 6 mm long: it gives the layer's statistics, not streaks across the 51 mm plate or the pile's history over 112 mm |
@@ -420,7 +429,7 @@ chokes itself on its own heap.
 | 3. Lower the back lip | the sheet follows the gap | 0.5 mm: 16 mg/mm/s, 3.2 g per whole stroke (10×) | re-bend MK-28 or rivet on a shim strip, $0–20; on its own, not enough |
 | 4. Run at 6 V | PWM or a buck module | the cord stays off the bed (8–83 µm); the sheet barely changes (32 against 39 mg/mm/s) | ~$5–10 |
 | 5. Carry the cord on the carriage | the cord stops shaking with the hopper | needed only if the motor runs while the cord is over the plate | a new bracket, ~$20–50 |
-| 6. A shutter under the slit | a spring-closed slide, opened by a small solenoid, like PR 266's reservoir shutter | backs up remedy 1 for a lot that doesn't arch with the motor off (FREEFLOW_NOTE) | ~$20–40 |
+| 6. A shutter under the slit | a spring-closed slide, opened by a small solenoid, like PR 266's reservoir shutter | backs up remedy 1 for a lot that doesn't arch with the motor off (the DEM's free-flowing lot, Γ 0.5, doesn't: it holds ~0.2 s, then leaks at 36–40 mg/mm/s, so a lot like that needs this) | ~$20–40 |
 | 7. A metering roller or auger | positive displacement, as the full machine has | not run: nothing drawn to run | ~$100–300 in parts plus a new hopper |
 | 8. A doser on a gantry ([#347](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/347)) | a separate metered line | not run here | another axis and a doser head; see #347 |
 
@@ -432,7 +441,8 @@ with t_off in seconds from switching on. That predicted ~0.64 g (2.1×) for a br
 is a fixed ~0.32 g, about one layer, set by how long the arm rings down. A shorter pulse trims only what comes out
 before the brake: the fit gives ~1.7× at 0.10 s. The slit arches within 12–18 mm of travel, so the cord crosses the plate with the hopper quiet: it spreads as
 the still cord does in section 5, and its chatter (section 3) stops mattering. The flow stopped only because this lot
-arches with the motor off; remedy 6 is the backstop if a lot doesn't.
+arches with the motor off. The DEM's free-flowing lot (Γ 0.5) doesn't: it holds ~0.2 s and then leaks at
+36–40 mg/mm/s (section 4). For a lot like that, the pulse needs remedy 6's shutter, closed when the pulse ends.
 
 **Wiring the brake.** Put the motor between the relay's common contact and 0 V, with +12 V on the normally-open
 contact and 0 V on the normally-closed one. Energized, the motor runs. Released, the NC contact shorts it, and its
@@ -450,7 +460,8 @@ start-up shortfall on the plate. A doser on a gantry would buy closed-loop dose 
 doesn't hang on the lip gap's flatness, at the price of another axis, a doser head and a few seconds a layer. Pulsing
 the vibrator buys most of the dose control for nothing. The case for the gantry rests on the bench: if the pulsed dose
 scatters by more than the 15 % that ftctl's dose test allows over 20 strokes, or if the lot doesn't arch with the
-motor off. #347 compares the two when it's done.
+motor off, as the DEM's free-flowing lot doesn't. A shutter (remedy 6, ~$20–40) answers the second; a doser on a
+gantry answers both. #347 compares the two when it's done.
 
 ## 9. The full machine's dose path and brush (PR #266), as far as drawn
 
