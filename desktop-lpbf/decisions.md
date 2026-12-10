@@ -333,8 +333,8 @@ C15, F03 and F06.
   about 2.5 times, or a fan or jacket on the module.
 - **The robots' build** ([`assembly.md`](assembly.md) round 13). C15 and F03 need a carry pose that clears the arm's tool
   stand, for the 300 mm bit and the 511 mm optics posts, and F06's sixth screw, under the lower base plate, needs a pose.
-  M19's two-hand hold on the gland plate is lost (M20 drives all six screws). **Since D8** (item 4, run 22) C15, F03 and F06
-  pass; M19's hold is still lost.
+  M19's two-hand hold on the gland plate is lost (M20 drives all six screws). **Since D8** (item 4) C15, F03 and F06
+  pass (runs 22 and 23); M19's hold is still lost.
 - **A B3 campaign's procedure is not written:** unbolting the two zero-point clamps, B3 in by hand, and back. **Since D8**
   the robots swap B3 on the clamps, and the procedure by hand is written as the fallback ([`modules.md`](modules.md) §2.1).
 - **Not re-run on this model** (outside this round's list): the hand operations (`run_ops.py`), MuJoCo,
@@ -412,8 +412,8 @@ Sterling's answers to D7's open items, in his words, then what changed. Nothing 
    - **Used RTC cards:** avoid any shipped from China or Hong Kong (clones are sold there); check a card's serial with
      SCANLAB before paying.
 4. **The robots' build** ("If time allows": a carry pose for C15 and F03, a pose for F06's sixth screw, then record run 22;
-   [`assembly.md`](assembly.md) round 14). **Run 22, recorded: 116 of 118 checked steps pass (run 21: 113) and 142 of 143
-   screws are driven (140).** C15, F03 and F06 pass, and chapter C is whole again (27 of 27, 46 of 46 screws).
+   [`assembly.md`](assembly.md) round 14). **Runs 22 and 23, recorded: 116 of 118 checked steps pass (run 21: 113) and 142
+   of 143 screws are driven (140).** C15, F03 and F06 pass, and chapter C is whole again (27 of 27, 46 of 46 screws).
    - **The carry pose.** A step whose park pose would put what the arm carries into its own tool stand now starts from a
      carry pose instead: park with the elbow 20° less bent, or the first of 15 other offsets that is 10 mm clear. That covers
      C15's 300 mm bit and F03's 511 mm posts.
@@ -421,11 +421,14 @@ Sterling's answers to D7's open items, in his words, then what changed. Nothing 
      slide has no IK. The three hardest screw steps try up to three rolls per dock.
    - **M29 and M30.** Their grasps went down 44 mm with the zero-point arms' plates, which run 22's first pass found.
    - **What still fails:** F18 (the rail's third screw) and F39 (the drawer) fail as in runs 17–21, and D8 changed neither.
-   - **The recording:** the table picks plan 61 of 80; C13b's and F03's picks are new failures, and a failed pick is drawn
-     as a cut. The MiR drives are 195 of 195 clear. `rec_check.py`, replaying
-     it as the video draws it, finds chapter M clean. In C and F it finds two new faults: in C13b the gripper sits inside
-     the longer Z actuator where it takes it, and F06's way to the eighth screw runs 50 mm into the long table, which the
-     planner had never checked. Both are fixed for run 23, which is running.
+   - **The recordings.** `rec_check.py`, replaying run 22 as the video draws it, found two faults the planner can't see. In
+     C13b the gripper sat inside the longer Z actuator where it takes it. F06's way to the eighth screw ran 50 mm into the
+     long table, which the planner had never checked. Run 23 has both fixed:
+     - C13b's grasp is at the actuator's free end;
+     - the long table's top, legs and stretchers are in the planner's world.
+
+     Run 23's replay finds only the known pairs, in F39 and in one sample of F18. Its table picks plan 62 of 80 (F03's fail:
+     its posts are 511 mm long), and its MiR drives are 197 of 197 clear.
    - **The hand operations,** re-run on M50: 112 pass, 2 warn, 22 fail. The same 22 fail as before the tensile-bar modules.
      A1.20 now warns: since the 161 mm rod, a hex key reaches the gland plate's six screws from below, but a torque
      screwdriver doesn't.

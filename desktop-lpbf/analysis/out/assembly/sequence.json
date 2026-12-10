@@ -3016,8 +3016,8 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Z mounting flange (bolted under the floor)",
-   "arm_clearance_mm": 10.5,
-   "arm_clearance_with": "left_finger_tip to Zero-point arms M50 #1",
+   "arm_clearance_mm": 11.2,
+   "arm_clearance_with": "held:C13b:Z actuator body to Zero-point arms M50 #1",
    "why": "",
    "parts": [
     "Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 mm lead, 160 mm stroke, 250 mm rail)",
