@@ -2,7 +2,11 @@
 
 Asked for on [#306](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/306) (2026-12-10):
 the annotated CubXL schematic, updated to show the magnetic stirrers, for Jarrett's ME EN 497R
-poster and TMS 2027.
+poster and TMS 2027. Later the same day it was made taller at the same width (6.5 × 4.0 in, was
+6.5 × 3.2 in) to fill more of its poster column. So that the machine itself fills the extra
+height, the view looks down more steeply (38°, byu-vcl's is 24°) and the labels wrap onto two or
+three lines. The labels say the same things as before. The 6.5 × 3.2 in version is this folder at
+[`5b5e287`](https://github.com/vertical-cloud-lab/digital-alloy-lab/tree/5b5e287/cubxl-poster/schematic).
 
 ![CubXL schematic with the under-deck stir module](cubxl_schematic.png)
 
@@ -15,9 +19,9 @@ and wasn't re-checked here. The evidence for those callouts is in
 
 | File | What it is |
 | --- | --- |
-| [`cubxl_schematic.pdf`](cubxl_schematic.pdf) | Vector, 6.5 × 3.2 in, Times New Roman embedded (TrueType) |
-| [`cubxl_schematic.png`](cubxl_schematic.png) | 1950 × 960 px, 300 dpi |
-| [`draw_cubxl_schematic.py`](draw_cubxl_schematic.py) | Draws both: `python cubxl-poster/schematic/draw_cubxl_schematic.py` (matplotlib, numpy; Times New Roman must be installed, e.g. `ttf-mscorefonts-installer`). Without the stirrer, it rebuilds byu-vcl's PNG pixel for pixel. |
+| [`cubxl_schematic.pdf`](cubxl_schematic.pdf) | Vector, 6.5 × 4.0 in, Times New Roman embedded (TrueType) |
+| [`cubxl_schematic.png`](cubxl_schematic.png) | 1950 × 1200 px, 300 dpi |
+| [`draw_cubxl_schematic.py`](draw_cubxl_schematic.py) | Draws both: `python cubxl-poster/schematic/draw_cubxl_schematic.py` (matplotlib, numpy; Times New Roman must be installed, e.g. `ttf-mscorefonts-installer`). The size is `FIG_W_IN, FIG_H_IN` and the view angle `EL`. At 6.5 × 3.2 in, 24° and one-line labels (as at `5b5e287`), it rebuilds byu-vcl's PNG pixel for pixel apart from the stirrer. |
 | [`deckcam-2026-12-10-095301Z.jpg`](deckcam-2026-12-10-095301Z.jpg) | The deck on 2026-12-10, from the CubXL's deck camera (a read-only snapshot; nothing moved) |
 
 ## Caption

@@ -3,7 +3,7 @@
     python cubxl-poster/schematic/draw_cubxl_schematic.py
 
 writes cubxl_schematic.pdf (vector, fonts embedded) and cubxl_schematic.png
-(300 dpi) next to this file, 6.5 in x 3.2 in, Times New Roman throughout.
+(300 dpi) next to this file, 6.5 in x 4.0 in, Times New Roman throughout.
 
 The machine is a simplified line model in an orthographic axonometric view,
 in mm (x to the right, y away from the viewer, z up, deck surface at z = 0).
@@ -43,6 +43,12 @@ else is as drawn on 2026-10-28. The module follows its design
 The parts under the deck are drawn as seen through the clear deck, their
 colors veiled toward the deck's.
 
+For the poster (#306, 2026-12-10) the figure is taller than byu-vcl's at the
+same width: 6.5 x 4.0 in instead of 6.5 x 3.2 in. So that the machine itself
+fills the extra height, the view looks down more steeply (38 degrees, was
+24) and the labels wrap onto two or three lines, which leaves more of the
+width for the drawing. The 6.5 x 3.2 in version is this file at 5b5e287.
+
 Callouts come in two styles, set per row of CALLOUTS:
   solid black leader + black label   implemented and tested on the CubXL
   dashed gray leader + gray label    planned: the part is a dashed gray ghost
@@ -59,7 +65,7 @@ import numpy as np  # noqa: E402
 from matplotlib.patches import Polygon  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-FIG_W_IN, FIG_H_IN = 6.5, 3.2
+FIG_W_IN, FIG_H_IN = 6.5, 4.0  # byu-vcl's was 6.5 x 3.2
 
 plt.rcParams.update(
     {
@@ -81,7 +87,7 @@ LW = 0.55  # model edge width, pt
 # projection
 # ---------------------------------------------------------------------------
 AZ = np.radians(28.0)  # view from the front-right
-EL = np.radians(24.0)  # and from above
+EL = np.radians(38.0)  # and from above (byu-vcl's: 24, for a wider figure)
 RIGHT = np.array([np.cos(AZ), np.sin(AZ), 0.0])
 TO_CAM = np.array([np.sin(AZ) * np.cos(EL), -np.cos(AZ) * np.cos(EL), np.sin(EL)])
 UP = np.cross(TO_CAM, RIGHT)
@@ -509,16 +515,16 @@ def deck_slots(s):
 CALLOUTS = [
     ("cam0", "Deck-overview\ncamera", "L", True),
     ("cam1", "Head camera", "L", True),
-    ("capper", "Magnetic decapping\nand recapping", "L", True),
-    ("irbeam", "IR cap-capture check", "L", True),
-    ("raman", "OpenRAMAN dock\n(planned)", "L", False),
+    ("capper", "Magnetic\ndecapping and\nrecapping", "L", True),
+    ("irbeam", "IR cap-capture\ncheck", "L", True),
+    ("raman", "OpenRAMAN\ndock (planned)", "L", False),
     ("vials", "9-vial holder,\nmagnetic caps", "L", True),
-    ("stirrer", "Magnetic stirring,\ndrive under the deck", "L", True),
-    ("pipette", "Pipetting\n(Opentrons P20 GEN2)", "R", True),
-    ("gantry", "CubOS gantry control,\nremote runs", "R", True),
-    ("corrosion", "Cu corrosion cell\n(planned)", "R", False),
-    ("tips", "Tip pickup and ejection", "R", True),
-    ("estop", "Hardware E-stop", "R", True),
+    ("stirrer", "Magnetic\nstirring, drive\nunder the deck", "L", True),
+    ("pipette", "Pipetting\n(Opentrons\nP20 GEN2)", "R", True),
+    ("gantry", "CubOS gantry\ncontrol and\nremote runs", "R", True),
+    ("corrosion", "Cu corrosion\ncell (planned)", "R", False),
+    ("tips", "Tip pickup\nand ejection", "R", True),
+    ("estop", "Hardware\nE-stop", "R", True),
     ("pstat", "Remote-run\npotentiostat", "R", True),
 ]
 
@@ -529,6 +535,7 @@ GAP_IN = 0.05  # label to model, in
 SHOULDER_IN = 0.07  # horizontal stub of each leader, in
 MARGIN_IN = 0.03  # figure edge to label, in
 PAD_IN = 0.05  # between labels in a column, in
+LEGEND_IN = 0.42  # the key's strip at the bottom left, kept clear of labels
 
 
 def text_size_in(fig, text, **kw):
@@ -603,8 +610,9 @@ def main():
     ax.set_ylim(bottom, bottom + FIG_H_IN * scale)
     ax.set_aspect("equal")
 
-    lo, hi = bottom + 0.05 * scale, bottom + (FIG_H_IN - 0.05) * scale
+    hi = bottom + (FIG_H_IN - 0.05) * scale
     for sd in "LR":
+        lo = bottom + (LEGEND_IN if sd == "L" else 0.05) * scale
         sub = [r for r in rows if r["side"] == sd]
         ys = spread([r["a"][1] for r in sub], [r["h"] * scale for r in sub],
                     lo, hi, PAD_IN * scale)
