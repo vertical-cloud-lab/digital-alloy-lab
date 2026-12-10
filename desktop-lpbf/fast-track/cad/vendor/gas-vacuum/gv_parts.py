@@ -582,7 +582,8 @@ src("harris_25gx", vendor="Harris (Lincoln Electric)", pn="25GX-145-580 (3000540
     dims="2 x Ø63.5 gauges (catalog); CGA 580 nut and nipple inlet; 9/16-18 RH male outlet with the 5/8-18 adaptor "
          "(catalog p. 3); bonnet Ø70 (a reseller's listing for the same body); overall 197 x 187 x 175 (BZ Defense "
          "listing); gauge layout and the 6-lobe knob (Ø58) scaled from the catalog's p. 2 photo by the gauge's 63.5 "
-         "(1851 x 1708 px, 3/4 perspective: low confidence). harrisproductsgroup.com returns 403. Measure the unit",
+         "(1851 x 1708 px, 3/4 perspective: low confidence). harrisproductsgroup.com returns 403, direct and through a "
+         "lab Pi. Measure the unit",
     license="no CAD found")
 
 
@@ -747,7 +748,8 @@ src("ox6", vendor="Macurco", pn="OX-6", grade="B", read="2026-12-10",
     dims="4-1/2 x 4 x 2-1/8 in. (114.3 x 101.6 x 54.0; user instructions p. 5); it becomes the cover of a 4 in. "
          "square box (the box's #8-32 cover screws). Front layout scaled from the datasheet photo (6.05 px/mm, grade "
          "C): window plate 59 x 59.5, LED display 27.4 x 14, status LED, center screw, 5 sensor slots. Portrait per "
-         "the photo; Kele lists it landscape (check). Macurco's DWG (Arcat) returned 403",
+         "the photo; Kele lists it landscape (check). Macurco's dimensioned DWG and PDF on Arcat returned 403, direct "
+         "and through a lab Pi: a person can download them",
     license="no CAD read")
 
 
