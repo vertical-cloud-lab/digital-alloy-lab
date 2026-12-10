@@ -3,11 +3,34 @@
  "FT-1": [
   {
    "route": "A1 MK-09 with the head, lens, input stack and collimator lifted straight up",
-   "free": false,
-   "blocked_at_mm": 12.0,
-   "mover": "Collimator (L2 if the fibre has none)",
-   "part": "Gantry cross-beam, front (under the head plate's front end)",
-   "overlap_mm3": 57.9
+   "free": true,
+   "travel_mm": 160.0,
+   "nearest": [
+    {
+     "mover": "Flange-to-beam angle brackets (MK-09)",
+     "part": "Gantry cross-beam (clamped at the head height)",
+     "min_gap_mm": 0.83,
+     "at_mm": 30.0
+    },
+    {
+     "mover": "Flange-to-beam angle brackets (MK-09)",
+     "part": "Gantry cross-beam, front (under the head plate's front end)",
+     "min_gap_mm": 0.83,
+     "at_mm": 30.0
+    },
+    {
+     "mover": "Scan-head flange plate (MK-09)",
+     "part": "Gantry cross-beam (clamped at the head height)",
+     "min_gap_mm": 0.83,
+     "at_mm": 100.0
+    },
+    {
+     "mover": "Scan-head flange plate (MK-09)",
+     "part": "Gantry cross-beam, front (under the head plate's front end)",
+     "min_gap_mm": 0.83,
+     "at_mm": 100.0
+    }
+   ]
   },
   {
    "route": "A2 the same with the collimator off the mirror block first",
@@ -44,7 +67,7 @@
    "route": "B1 head alone (mirror block off) slid +x 46 mm then lifted, far-side plate in place",
    "free": false,
    "blocked_at_mm": 2.0,
-   "mover": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+   "mover": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
    "part": "Head far-side support plate, between both cross-beams (MK-09)",
    "overlap_mm3": 33150.0
   },
@@ -54,27 +77,27 @@
    "travel_mm": 206.0,
    "nearest": [
     {
-     "mover": "hurrySCAN input turret (focusing lens; by eye from listing photos)",
-     "part": "Scan-head flange plate (MK-09)",
-     "min_gap_mm": 1.0,
+     "mover": "hurrySCAN labels: type plate, SCAN check, socket names",
+     "part": "Head-plate top flange on both cross-beams (MK-09)",
+     "min_gap_mm": 1.7,
      "at_mm": 2.0
     },
     {
-     "mover": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+     "mover": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
      "part": "Head-plate top flange on both cross-beams (MK-09)",
      "min_gap_mm": 2.0,
      "at_mm": 2.0
     },
     {
-     "mover": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+     "mover": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
      "part": "Scan-head flange plate (MK-09)",
      "min_gap_mm": 2.0,
      "at_mm": 2.0
     },
     {
-     "mover": "LINOS F-Theta-Ronar f = 254 mm (datasheet)",
+     "mover": "hurrySCAN labels: type plate, SCAN check, socket names",
      "part": "Scan-head flange plate (MK-09)",
-     "min_gap_mm": 5.0,
+     "min_gap_mm": 2.7,
      "at_mm": 0.0
     }
    ]
@@ -83,19 +106,42 @@
    "route": "C  head alone lifted straight up (mirror block and far-side plate off)",
    "free": false,
    "blocked_at_mm": 2.0,
-   "mover": "hurrySCAN input turret (focusing lens; by eye from listing photos)",
-   "part": "Scan-head flange plate (MK-09)",
-   "overlap_mm3": 418.9
+   "mover": "hurrySCAN labels: type plate, SCAN check, socket names",
+   "part": "Head-plate top flange on both cross-beams (MK-09)",
+   "overlap_mm3": 0.8
   }
  ],
  "FT-1V": [
   {
    "route": "A1 MK-09 with the head, lens, input stack and collimator lifted straight up",
-   "free": false,
-   "blocked_at_mm": 12.0,
-   "mover": "Collimator (L2 if the fibre has none)",
-   "part": "Gantry cross-beam, front (under the head plate's front end)",
-   "overlap_mm3": 57.9
+   "free": true,
+   "travel_mm": 160.0,
+   "nearest": [
+    {
+     "mover": "Flange-to-beam angle brackets (MK-09)",
+     "part": "Gantry cross-beam (clamped at the head height)",
+     "min_gap_mm": 0.83,
+     "at_mm": 30.0
+    },
+    {
+     "mover": "Flange-to-beam angle brackets (MK-09)",
+     "part": "Gantry cross-beam, front (under the head plate's front end)",
+     "min_gap_mm": 0.83,
+     "at_mm": 30.0
+    },
+    {
+     "mover": "Scan-head flange plate (MK-09)",
+     "part": "Gantry cross-beam (clamped at the head height)",
+     "min_gap_mm": 0.83,
+     "at_mm": 100.0
+    },
+    {
+     "mover": "Scan-head flange plate (MK-09)",
+     "part": "Gantry cross-beam, front (under the head plate's front end)",
+     "min_gap_mm": 0.83,
+     "at_mm": 100.0
+    }
+   ]
   },
   {
    "route": "A2 the same with the collimator off the mirror block first",
@@ -132,7 +178,7 @@
    "route": "B1 head alone (mirror block off) slid +x 46 mm then lifted, far-side plate in place",
    "free": false,
    "blocked_at_mm": 2.0,
-   "mover": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+   "mover": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
    "part": "Head far-side support plate, between both cross-beams (MK-09)",
    "overlap_mm3": 33150.0
   },
@@ -142,27 +188,27 @@
    "travel_mm": 206.0,
    "nearest": [
     {
-     "mover": "hurrySCAN input turret (focusing lens; by eye from listing photos)",
-     "part": "Scan-head flange plate (MK-09)",
-     "min_gap_mm": 1.0,
+     "mover": "hurrySCAN labels: type plate, SCAN check, socket names",
+     "part": "Head-plate top flange on both cross-beams (MK-09)",
+     "min_gap_mm": 1.7,
      "at_mm": 2.0
     },
     {
-     "mover": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+     "mover": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
      "part": "Head-plate top flange on both cross-beams (MK-09)",
      "min_gap_mm": 2.0,
      "at_mm": 2.0
     },
     {
-     "mover": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+     "mover": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
      "part": "Scan-head flange plate (MK-09)",
      "min_gap_mm": 2.0,
      "at_mm": 2.0
     },
     {
-     "mover": "LINOS F-Theta-Ronar f = 254 mm (datasheet)",
+     "mover": "hurrySCAN labels: type plate, SCAN check, socket names",
      "part": "Scan-head flange plate (MK-09)",
-     "min_gap_mm": 5.0,
+     "min_gap_mm": 2.7,
      "at_mm": 0.0
     }
    ]
@@ -171,10 +217,10 @@
    "route": "C  head alone lifted straight up (mirror block and far-side plate off)",
    "free": false,
    "blocked_at_mm": 2.0,
-   "mover": "hurrySCAN input turret (focusing lens; by eye from listing photos)",
-   "part": "Scan-head flange plate (MK-09)",
-   "overlap_mm3": 418.9
+   "mover": "hurrySCAN labels: type plate, SCAN check, socket names",
+   "part": "Head-plate top flange on both cross-beams (MK-09)",
+   "overlap_mm3": 0.8
   }
  ],
- "runtime_s": 171
+ "runtime_s": 812
 }
