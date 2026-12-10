@@ -83,8 +83,8 @@ class BuildLog:
         action, part = _short(action) if action else "", _short(part) if part else ""
         r = dict(t=self.clock.now(), layer=int(layer), kind=kind, action=action, part=part, value=v, text=text)
         self.control.append(r)
-        self.event("control", kind, text, layer=layer, action=action, part=part, value=ev,
-                   **{k: (x if x is None or type(x) in (str, int, float, bool) else _short(x)) for k, x in data.items()})
+        data = {k: (x if x is None or type(x) in (str, int, float, bool) else _short(x)) for k, x in data.items()}
+        self.event("control", kind, text, layer=layer, action=action, part=part, value=ev, **data)
 
     def sample(self, row: dict) -> None:
         self.samples.append(row)

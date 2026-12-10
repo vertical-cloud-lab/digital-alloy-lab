@@ -531,5 +531,495 @@
    ]
   }
  },
- "runtime_s": 493
+ "runtime_s": 493,
+ "bed_swap": {
+  "t3": {
+   "plate": {
+    "legs": [
+     "z +104"
+    ],
+    "poses": 53,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Piston rod (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.09,
+      "at": 0.0
+     },
+     {
+      "mover": "Substrate 112 x 51 x 6 (MK-26)",
+      "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+      "min_dist_mm": 0.1,
+      "at": 0.0
+     },
+     {
+      "mover": "Heater plate 112 x 51 x 24 (MK-25)",
+      "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+      "min_dist_mm": 0.1,
+      "at": 2.0
+     },
+     {
+      "mover": "Potted lead plug, vacuum epoxy (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.99,
+      "at": 16.0
+     },
+     {
+      "mover": "Fiberglass rope wiper, round the T3 plate",
+      "part": "Cord clamp (MK-28)",
+      "min_dist_mm": 1.42,
+      "at": 8.0
+     }
+    ],
+    "movers": [
+     "Substrate 112 x 51 x 6 (MK-26)",
+     "Heater plate 112 x 51 x 24 (MK-25)",
+     "Fiberglass rope wiper, round the T3 plate",
+     "Plate heaters, 4 x \u00d86 x 20, 50 W (T3)",
+     "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "Substrate screws, M3 x 25 socket head from below (4)",
+     "Plate thermocouple, 1/16 in. type K (MON6)",
+     "Piston rod (MK-06)",
+     "Potted lead plug, vacuum epoxy (MK-06)"
+    ],
+    "rod_end_below_block_top_mm": 101.6
+   },
+   "block": {
+    "legs": [
+     "z +60",
+     "y -18",
+     "z +124"
+    ],
+    "poses": 102,
+    "n_contacts": 8,
+    "first_contact_at_mm": 194.0,
+    "contacts": [
+     {
+      "pose": 194.0,
+      "mover": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+      "part": "Cover-slide holder, \u00d892 opening (MK-02)"
+     }
+    ],
+    "nearest": [
+     {
+      "mover": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+      "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+      "min_dist_mm": 0.0,
+      "at": 202.0
+     },
+     {
+      "mover": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+      "part": "Cover slide, \u00d8101.6 x 1.1 mm (\u00d84 in.)",
+      "min_dist_mm": 0.0,
+      "at": 202.0
+     },
+     {
+      "mover": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+      "part": "Overflow cup, T3 (MK-30)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+      "part": "Exhaust tee, 1/2 x 1/2 x 3/4 in.",
+      "min_dist_mm": 2.5,
+      "at": 0.0
+     },
+     {
+      "mover": "PEEK base plate under the exhaust collector, 2 mm (MK-27)",
+      "part": "Exhaust branches, 1/2 in., from both collector ports to the tee (moved with the collector)",
+      "min_dist_mm": 2.67,
+      "at": 8.0
+     }
+    ],
+    "movers": [
+     "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     "Well-block heaters, 4 x \u00d86 x 20, 50 W, from both ends (T3)",
+     "Well-block thermocouple, 1/16 in. type K (MON6)",
+     "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",
+     "PEEK base plate under the slot nozzle, 2 mm (MK-27)",
+     "Deflector pin \u00d84 x 12, in the plenum on the feed's axis (MK-27f)",
+     "Porous strip 120 x 3 x 5: 3 screens 100 mesh, 0.114 mm 304 wire, 12 mesh spacers, across the slot channel (MK-27e)",
+     "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+     "PEEK base plate under the exhaust collector, 2 mm (MK-27)"
+    ],
+    "block_bbox_mm": [
+     -74.0,
+     73.5,
+     -60.0,
+     61.0,
+     -40.0,
+     15.0
+    ],
+    "front_wall_inner_y": -105.5,
+    "opening_front_y": -83.5,
+    "forward_mm": 18.0,
+    "rim_z": 138.6
+   },
+   "block_holder_off": {
+    "legs": [
+     "z +60",
+     "y -18",
+     "z +124"
+    ],
+    "poses": 102,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+      "part": "Overflow cup, T3 (MK-30)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27)",
+      "part": "Exhaust tee, 1/2 x 1/2 x 3/4 in.",
+      "min_dist_mm": 2.5,
+      "at": 0.0
+     },
+     {
+      "mover": "PEEK base plate under the exhaust collector, 2 mm (MK-27)",
+      "part": "Exhaust branches, 1/2 in., from both collector ports to the tee (moved with the collector)",
+      "min_dist_mm": 2.67,
+      "at": 8.0
+     },
+     {
+      "mover": "Well-block heaters, 4 x \u00d86 x 20, 50 W, from both ends (T3)",
+      "part": "Exhaust branches, 1/2 in., from both collector ports to the tee (moved with the collector)",
+      "min_dist_mm": 5.08,
+      "at": 28.0
+     },
+     {
+      "mover": "Slot nozzle 120 x 4 mm: plenum, 30-hole distributor (MK-27)",
+      "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+      "min_dist_mm": 5.49,
+      "at": 142.0
+     }
+    ]
+   }
+  },
+  "d40": {
+   "plate": {
+    "legs": [
+     "z +104"
+    ],
+    "poses": 53,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Piston rod (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.09,
+      "at": 0.0
+     },
+     {
+      "mover": "Substrate disc \u00d839.8 x 6 (MK-05)",
+      "part": "Well block, \u00d840.00 bore (MK-03)",
+      "min_dist_mm": 0.1,
+      "at": 0.0
+     },
+     {
+      "mover": "Heater plate \u00d839.8 x 24 (MK-04)",
+      "part": "Well block, \u00d840.00 bore (MK-03)",
+      "min_dist_mm": 0.1,
+      "at": 22.0
+     },
+     {
+      "mover": "Potted lead plug, vacuum epoxy (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.99,
+      "at": 16.0
+     },
+     {
+      "mover": "Fibreglass rope wiper",
+      "part": "Cord clamp (MK-08)",
+      "min_dist_mm": 3.52,
+      "at": 8.0
+     }
+    ],
+    "movers": [
+     "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "Heater plate \u00d839.8 x 24 (MK-04)",
+     "Fibreglass rope wiper",
+     "Plate heaters, 2 x \u00d86 x 20, 50 W",
+     "Plate thermocouple, 1/16 in. type K (MON6)",
+     "Piston rod (MK-06)",
+     "Potted lead plug, vacuum epoxy (MK-06)"
+    ],
+    "rod_end_below_block_top_mm": 101.6
+   },
+   "block": {
+    "legs": [
+     "z +60",
+     "y -26",
+     "z +124"
+    ],
+    "poses": 106,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "Slot nozzle 45 x 4 mm (MK-11)",
+      "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+      "min_dist_mm": 5.49,
+      "at": 154.0
+     },
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Argon feed tube to the nozzle",
+      "min_dist_mm": 12.0,
+      "at": 2.0
+     },
+     {
+      "mover": "Exhaust collector (MK-11)",
+      "part": "Cover slide, \u00d8101.6 x 1.1 mm (\u00d84 in.)",
+      "min_dist_mm": 12.49,
+      "at": 210.0
+     },
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Deck plate, 306 x 245 (MK-01)",
+      "min_dist_mm": 12.7,
+      "at": 0.0
+     }
+    ],
+    "movers": [
+     "Well block, \u00d840.00 bore (MK-03)",
+     "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+     "Well-block thermocouple, 1/16 in. type K (MON6)",
+     "Slot nozzle 45 x 4 mm (MK-11)",
+     "Exhaust collector (MK-11)"
+    ],
+    "block_bbox_mm": [
+     -46.0,
+     40.0,
+     -52.0,
+     40.0,
+     -40.1,
+     10.0
+    ],
+    "front_wall_inner_y": -105.5,
+    "opening_front_y": -83.5,
+    "forward_mm": 26.0,
+    "rim_z": 138.6
+   },
+   "block_holder_off": {
+    "legs": [
+     "z +60",
+     "y -26",
+     "z +124"
+    ],
+    "poses": 106,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "Slot nozzle 45 x 4 mm (MK-11)",
+      "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+      "min_dist_mm": 5.49,
+      "at": 154.0
+     },
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Argon feed tube to the nozzle",
+      "min_dist_mm": 12.0,
+      "at": 2.0
+     },
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Deck plate, 306 x 245 (MK-01)",
+      "min_dist_mm": 12.7,
+      "at": 0.0
+     },
+     {
+      "mover": "Slot nozzle 45 x 4 mm (MK-11)",
+      "part": "Poured-in-place door gasket",
+      "min_dist_mm": 12.7,
+      "at": 156.0
+     }
+    ]
+   }
+  },
+  "d25": {
+   "plate": {
+    "legs": [
+     "z +104"
+    ],
+    "poses": 53,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Substrate disc \u00d824.8 x 6 (MK-29)",
+      "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "min_dist_mm": 0.1,
+      "at": 0.0
+     },
+     {
+      "mover": "Heater plate \u00d824.8 x 24 (MK-29)",
+      "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "min_dist_mm": 0.1,
+      "at": 24.0
+     },
+     {
+      "mover": "Piston rod (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.1,
+      "at": 34.0
+     },
+     {
+      "mover": "Potted lead plug, vacuum epoxy (MK-06)",
+      "part": "Rod gland plate, 2 O-rings (MK-07)",
+      "min_dist_mm": 0.99,
+      "at": 16.0
+     },
+     {
+      "mover": "Piston rod (MK-06)",
+      "part": "Deck plate, 306 x 245 (MK-01)",
+      "min_dist_mm": 3.64,
+      "at": 32.0
+     }
+    ],
+    "movers": [
+     "Substrate disc \u00d824.8 x 6 (MK-29)",
+     "Heater plate \u00d824.8 x 24 (MK-29)",
+     "Fiberglass rope wiper, \u00d825",
+     "Plate heater, 1 x \u00d86 x 20, 50 W, on the axis (\u00d825)",
+     "Plate thermocouple, 1/16 in. type K (MON6)",
+     "Piston rod (MK-06)",
+     "Potted lead plug, vacuum epoxy (MK-06)"
+    ],
+    "rod_end_below_block_top_mm": 101.6
+   },
+   "block": {
+    "legs": [
+     "z +60",
+     "y -26",
+     "z +128"
+    ],
+    "poses": 108,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.75,
+      "at": 0.0
+     },
+     {
+      "mover": "Slot nozzle 45 x 4 mm (MK-11)",
+      "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+      "min_dist_mm": 5.49,
+      "at": 154.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Deck plate, 306 x 245 (MK-01)",
+      "min_dist_mm": 8.7,
+      "at": 0.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Argon feed tube to the nozzle",
+      "min_dist_mm": 8.8,
+      "at": 84.0
+     }
+    ],
+    "movers": [
+     "Well block, \u00d840.00 bore (MK-03)",
+     "Well-block heaters, 4 x \u00d86 x 20, 50 W",
+     "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+     "Well-block thermocouple, 1/16 in. type K (MON6)",
+     "Slot nozzle 45 x 4 mm (MK-11)",
+     "Exhaust collector (MK-11)"
+    ],
+    "block_bbox_mm": [
+     -46.0,
+     40.0,
+     -52.0,
+     40.0,
+     -44.1,
+     10.0
+    ],
+    "front_wall_inner_y": -105.5,
+    "opening_front_y": -83.5,
+    "forward_mm": 26.0,
+    "rim_z": 138.6
+   },
+   "block_holder_off": {
+    "legs": [
+     "z +60",
+     "y -26",
+     "z +128"
+    ],
+    "poses": 108,
+    "n_contacts": 0,
+    "first_contact_at_mm": null,
+    "contacts": [],
+    "nearest": [
+     {
+      "mover": "Well block, \u00d840.00 bore (MK-03)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.0,
+      "at": 0.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Overflow cup (MK-16)",
+      "min_dist_mm": 1.75,
+      "at": 0.0
+     },
+     {
+      "mover": "Slot nozzle 45 x 4 mm (MK-11)",
+      "part": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+      "min_dist_mm": 5.49,
+      "at": 154.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Deck plate, 306 x 245 (MK-01)",
+      "min_dist_mm": 8.7,
+      "at": 0.0
+     },
+     {
+      "mover": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+      "part": "Argon feed tube to the nozzle",
+      "min_dist_mm": 8.8,
+      "at": 84.0
+     }
+    ]
+   }
+  }
+ },
+ "note": "ft_checks.py FT-0 FT-1 (interference and the beam), then ft_checks.py bedswap, after the 16 mm lens was redrawn (a1b02688). The camera numbers and sight lines use the pupil, which didn't move."
 }
