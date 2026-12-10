@@ -826,7 +826,8 @@ def _plate_d25(add, L, zbed, zb0, zt, hp_z0, tc_on):
 
 
 def _gv_add(add, lay):
-    """#351: add a gv_model Layout's rows (name, shape, color, pid, sub)."""
+    """#351: add a gv_model Layout's rows (name, shape, color, pid, sub); gv_checks.py reads GV.LAST."""
+    GV.LAST.append(lay)
     for nm, sh, col, pid, sub in lay.rows:
         add(nm, sh, col, pid, sub)
 
@@ -843,6 +844,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     assert state in STATES, state
     assert piston in ("zaber", "thorlabs"), piston
     bed = bed_of(state, bed)
+    GV.LAST.clear()                                  # #351: this build's gas and vacuum layouts (gv_checks.py)
     L = levels(state)
     dz = L["dz"]
     i_state = STATES.index(state)

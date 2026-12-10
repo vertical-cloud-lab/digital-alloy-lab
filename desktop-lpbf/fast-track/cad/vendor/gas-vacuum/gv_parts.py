@@ -160,7 +160,7 @@ def kf25_clamp(wing_dir=(1, 0, 0)):
         s = s.rotate(V(0, 0, 0), V(0, 0, 1), a)
     wx, wy = math.cos(math.radians(a)), math.sin(math.radians(a))
     return GP("kf25_clamp", {"clamp": s}, {"clamp": SS_D}, {},
-              [Hex("wing nut (by hand)", (32.6 * wx, 32.6 * wy, 0), (-wy, wx, 0), 0.0, 0.0)])
+              [Hex("wing nut (by hand)", (32.6 * wx, 32.6 * wy, 0), (-wy, wx, 0), 0.0, 0.0, (wx, wy, 0.0), 12.0)])
 
 
 def kf25_joint(p, d, wing=(0, 0, 1)):
@@ -202,7 +202,8 @@ def mcm_4123K45(handle="+x"):
     s = VP.mcm_4123K45(handle)
     return GP("mcm_4123K45", {"valve": s}, {"valve": SS},
               {"a": Port((0, 0, 0), (-1, 0, 0), "kf", 25), "b": Port((124.2, 0, 0), (1, 0, 0), "kf", 25)},
-              [Hex("lever (by hand)", (62.1, 0, 70.0), (0, 0, 1), 0.0, 0.0)])
+              [Hex("lever (by hand)", (62.1, 0, 89.3), (0, 0, 1), 0.0, 0.0, (1.0 if handle == "+x" else -1.0, 0, 0),
+                   138.2)])                                   # the grip: z 86.9-91.7, out to 138.2 from the stem
 
 
 # ==================================================================================================
@@ -360,7 +361,9 @@ def union_tee(s=0.75, Ax=41.0, flats=27.0, E=15.8):
         box(-flats / 2, flats / 2, -flats / 2, blk, -blk, blk))]
     body = [box(-flats / 2, flats / 2, -flats / 2, flats / 2, -blk, blk),
             box(-flats / 2, flats / 2, 0, blk, -flats / 2, flats / 2)]
-    hexes = [Hex("body flats (backup)", (0, 0, 0), (1, 0, 0), flats, flats)]
+    # the backup wrench on the forged body's two flats (x faces) holds the run's nuts: it turns about z, and its handle
+    # can only point away from the branch (-y)
+    hexes = [Hex("body flats (backup)", (0, 0, 0), (0, 0, 1), flats, 2 * blk, (0, -1.0, 0))]
     ends = []
     for nm, p0, d in (("a", -Ax, +1), ("b", Ax, -1)):
         n, h = _nut_end(s, p0, d)
@@ -854,6 +857,20 @@ def kf25_blank_feedthrough(tube=0.25, stub_out=40.0, stub_in=40.0):
               {"kf": Port((0, 0, 0), (0, 0, -1), "kf", 25),
                "air": Port((0, 0, 12.7 + stub_out), (0, 0, 1), "tube_end", tube),
                "vac": Port((0, 0, -stub_in), (0, 0, -1), "tube_end", tube)}, [])
+
+
+src("kf25_nipple", vendor="KF hardware class (Kurt J. Lesker, MDC, Ideal Vacuum)", pn="KF25 full nipple, 4 in. face to face",
+    grade="B", read="2026-12-10", url="https://www.mcmaster.com/5786N23/", price="est. under $100 (in parts.csv E3)",
+    dims="two KF25 flanges with the 5786N23's measured profile (ISO 2861: Ø40 rim, 15 deg back taper) on Ø25.4 tube, "
+    "101.6 face to face", license="our geometry")
+
+
+def kf25_nipple(L=101.6):
+    """KF25 full nipple: flange faces at z 0 ('a', facing +z) and z -L ('b', facing -z), the tube between."""
+    a = VP.kf_weld_stub(25, L / 2 + 0.5)
+    b = VP.kf_weld_stub(25, L / 2 + 0.5).rotate(V(0, 0, 0), V(1, 0, 0), 180).translate(V(0, 0, -L))
+    return GP("kf25_nipple", {"nipple": a.fuse(b).clean()}, {"nipple": SS},
+              {"a": Port((0, 0, 0), (0, 0, 1), "kf", 25), "b": Port((0, 0, -L), (0, 0, -1), "kf", 25)}, [])
 
 
 def accuglass_9ck25():

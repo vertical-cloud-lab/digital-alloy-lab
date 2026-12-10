@@ -34,6 +34,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import ft_model as M  # noqa: E402
 import ft_vendor as VEN  # noqa: E402
+import gv_checks as GVC  # noqa: E402  (#351: on the path from ft_model; bend radius and wrench clearance)
 
 OUT = HERE / "out"
 VOL_TOL = 0.5      # mm3
@@ -890,6 +891,8 @@ def main():
         hits, near = beam_check(st, parts, bed) if st != "S1" else ([], [])
         res["states"][key] = dict(n_parts=len(parts), clashes=clashes, contacts=contacts, beam_hits=hits,
                                   beam_nearest=near[:8])
+        if M.GV.LAST and pist == "zaber":            # #351: the gas and vacuum lines drawn in this build
+            res.setdefault("gas_vacuum", {})[key] = GVC.check(parts, list(M.GV.LAST))
         if st in ("FT-0", "FT-1", "FT-1V") and pist == "zaber" and bed is None:
             gas[st] = inside_volume(st, parts)
         print(f"{key}: {len(parts)} parts, {len(clashes)} clashes, {len(contacts)} designed contacts, "
@@ -1067,6 +1070,7 @@ def write_md(res):
                               clashes=v["clashes"], beam_hits=v["beam_hits"])
                          for k, v in lf.items() if isinstance(v, dict)]),
                f"Hose into the pump inlet: {lf.get('hose_into_pump_inlet_mm')} mm.", ""]
+    md += GVC.md_section(res.get("gas_vacuum", {}))       # #351
     md += [f"Run time {res['runtime_s']} s."]
     (OUT / "checks.md").write_text("\n".join(md) + "\n")
 

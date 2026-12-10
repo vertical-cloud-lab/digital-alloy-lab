@@ -105,11 +105,15 @@ class Port:
 
 @dataclass
 class Hex:
+    """Wrench flats: center c, axis a, across flats af, height h. Turned by hand (af 0): ref is the wing's or lever's
+    direction from c and reach how far the hand goes out along it (gv_checks.py)."""
     name: str
     c: tuple
     a: tuple
     af: float
     h: float
+    ref: tuple = None
+    reach: float = 0.0
 
 
 @dataclass
@@ -128,7 +132,8 @@ class GP:
         bodies = {k: v.moved(loc) for k, v in self.bodies.items()}
         ports = {k: Port(tuple(R @ np.array(p.p) + o), tuple(R @ np.array(p.d)), p.kind, p.size)
                  for k, p in self.ports.items()}
-        hexes = [Hex(h.name, tuple(R @ np.array(h.c) + o), tuple(R @ np.array(h.a)), h.af, h.h) for h in self.hexes]
+        hexes = [Hex(h.name, tuple(R @ np.array(h.c) + o), tuple(R @ np.array(h.a)), h.af, h.h,
+                     None if h.ref is None else tuple(R @ np.array(h.ref)), h.reach) for h in self.hexes]
         return GP(self.key, bodies, dict(self.colors), ports, hexes)
 
     def placed(self, origin=(0, 0, 0), xdir=(1, 0, 0), zdir=(0, 0, 1)):

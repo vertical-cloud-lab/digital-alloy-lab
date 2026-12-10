@@ -57,7 +57,8 @@ D_STOP = {k: v["D"] for k, v in GP_.TUBE.items()}             # nut back face to
 FEED = dict(y=-87.8, z=8.0, s=0.375)                           # left wall
 EXH1 = dict(y=54.25, z=8.5, s=0.5)                             # right wall, on MK-27c's right port's axis
 EXH2 = dict(x=-170.0, z=8.5, s=0.5)                            # back wall
-TEE = dict(x=275.0, y=260.0, z=8.5)                            # outside: the 3/4 in. union tee
+TEE = dict(x=275.0, y=272.0, z=8.5)                            # outside: the 3/4 in. union tee (y: line 1's reducer
+#                                                                 nut behind the back-right upright, room for a wrench)
 RUN2_Y = 385.0                                                 # outside: the left line's run behind the box
 AO_AT = (-60.0, 255.0)                                         # AO 3000 on the bench behind the box, front -y
 PANEL = dict(x0=-760.0, y=-300.0)                              # gas panel: front face at y -300, x -760..-380
@@ -66,7 +67,7 @@ PANEL = dict(x0=-760.0, y=-300.0)                              # gas panel: fron
 # Contacts by design (ft_checks' JOINTS: a substring of each name and why): threads made up in their ports, stubs in
 # their fittings, a tube's end bonded in a socket, and the bodies of one bought part.
 JOINTS = [
-    ("Exhaust branches", "Exhaust collector", "3/8 in. stub bonded in the collector's end port"),
+    ("port stub, 3/8 in.", "Exhaust collector 125", "3/8 in. stub bonded in the collector's end port"),
     ("Argon feed tube", "Slot nozzle", "tube bonded in the nozzle's feed socket"),
     ("Exhaust hose to the HEPA", "Exhaust collector", "tube on the collector's back"),
     ("Exhaust hose to the HEPA", "Well block", "tube on the collector's back, flush with the block's"),
@@ -122,6 +123,9 @@ JOINTS = [
     ("FT-1V", "Exhaust collector", "tube on the collector's back"),
     ("FT-1V", "Well block", "tube on the collector's back, flush with the block's"),
 ]
+
+
+LAST = []        # the layouts ft_model.build() drew last (ft_model._gv_add appends, build() clears; gv_checks.py reads)
 
 
 @dataclass
@@ -237,7 +241,8 @@ def t3_inside(zbed, bf, b1, b2, col_x=73.5, col_y=54.25, col_z=8.5):
         x_small = sgn * (col_x + 1.0)
         ru = ru.at_port("small", (x_small, col_y, zc), (-sgn, 0, 0))
         lay.part(f"Exhaust line, {side}: SS-810-6-6 reducing union, 3/8 x 1/2 in.", ru, "G3b")
-        tube(f"Exhaust branches: {side} port's 3/8 in. stub, bonded in MK-27c", [
+        # named for the collector: bonded in, it comes out with the block (ft_checks' bed swap moves it)
+        tube(f"Exhaust collector's {side} port stub, 3/8 in. x 0.035 304, bonded in MK-27c", [
             (sgn * (col_x - 6.0), col_y, zc), tube_end(ru.ports["small"])], 0.375, lay, "G3b", check_ends=False)
         if sgn > 0:
             tube("Exhaust line, right: 1/2 in. x 0.035 304 to bulkhead 1", [
@@ -680,7 +685,8 @@ def cube_inside(zbed, xs_r):
     MK-11b's +x end boss to a union on feedthrough B's. xs_r: the right plate's KF25 flange faces (x)."""
     lay = Layout()
     (yA, zA), (yB, zB) = cube_right_ports(zbed)
-    fa = GP_.kf25_blank_feedthrough(0.25, stub_out=25.0, stub_in=xs_r - 95.7)
+    fa = GP_.kf25_blank_feedthrough(0.25, stub_out=25.0, stub_in=xs_r - 75.7)    # inner end at x 75.7: the union's
+    # nuts sit clear of the frame's lip, where a wrench can swing (gv_checks.py)
     fa = fa.at_port("kf", (xs_r, yA, zA), (-1, 0, 0))
     lay.part("FT-1V argon feedthrough, KF25 blank with a 1/4 in. tube welded through (class)", fa, "E5")
     ua = on_tube_end(union_straight(0.25), "big", fa.ports["vac"])
@@ -699,6 +705,9 @@ def cube_inside(zbed, xs_r):
     tube("Exhaust hose to the HEPA: 3/8 in. x 0.035 304 from MK-11b's end boss to the union, FT-1V", [
         (36.0, yB, zB), tube_end(ub.ports["small"])], 0.375, lay, "G3", check_ends=False)
     return lay, fa, fb
+
+
+VALVE_UP, VALVE_LEVER = (0, 0, 1), "+x"      # FT-1V's 4123K45: its stem's direction, and its lever over the outlet
 
 
 def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
@@ -726,8 +735,12 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
     # the pump train on the left plate's first port: KF25 joint, 4123K45, joint, 3497N23 bellows, the flare adapter, pump
     (y1_, z1_), (y2_, z2_) = kf_left
     p1 = G.Port((xs_l, y1_, z1_), (-1, 0, 0), "kf", 25)
-    kf_joint(lay, "FT-1V pump valve on the left plate", p1)
-    va = face_to(GP_.mcm_4123K45("+x"), "a", p1, up=(0, 0, 1))          # the lever over the pump side
+    kf_joint(lay, "FT-1V pump nipple on the left plate", p1)
+    # a 4 in. nipple takes the valve out past the gantry's left frame (x -310 to -265), where its lever can swing
+    nip = face_to(GP_.kf25_nipple(101.6), "a", p1, up=(0, 0, 1))
+    lay.part("FT-1V pump line: KF25 full nipple, 4 in. (class)", nip, "E3")
+    kf_joint(lay, "FT-1V pump valve on the nipple", nip.ports["b"])
+    va = face_to(GP_.mcm_4123K45(VALVE_LEVER), "a", nip.ports["b"], up=VALVE_UP)
     lay.part("FT-1V pump isolation valve, KF25, lever (McMaster 4123K45)", va, "E3")
     kf_joint(lay, "FT-1V pump valve to the bellows", va.ports["b"])
     zf = zb - FLOOR_DROP
@@ -761,7 +774,7 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
     # the two electrical feedthroughs on the back
     for k, (xb_, zb_) in enumerate(kf_back):
         pb = G.Port((xb_, ys_b, zb_), (0, 1, 0), "kf", 25)
-        kf_joint(lay, f"FT-1V electrical feedthrough {k + 1}", pb)
+        kf_joint(lay, f"FT-1V electrical feedthrough {k + 1}", pb, wing=(-1.0 if k == 0 else 1.0, 0, 0))  # up: the fan
         ag = face_to(GP_.accuglass_9ck25(), "kf", pb, up=(0, 0, 1))
         lay.part(f"FT-1V electrical feedthrough {k + 1}, 9-pin on KF25 (Accu-Glass 9C-K25)", ag, "E5")
     return lay
