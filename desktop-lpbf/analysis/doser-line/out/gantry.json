@@ -4,51 +4,51 @@
    "case": "line_60rpm",
    "f_step": 440.00000000000006,
    "f_mesh": 44.0,
-   "acc_rms_g": 0.01936278646876327,
-   "acc_peak_g": 0.03801975849165336,
-   "lc_pp_mg_during": 4425.306040890793,
-   "lc_settle_s_to_5mg": 0.7720000000000007
+   "acc_rms_g": 0.026537833387653486,
+   "acc_peak_g": 0.05812425143008966,
+   "lc_pp_mg_during": 3744.0772580879725,
+   "lc_settle_s_to_5mg": 0.5545000000000004
   },
   {
    "case": "line_120rpm",
    "f_step": 880.0000000000001,
    "f_mesh": 88.0,
-   "acc_rms_g": 0.009697583389032123,
-   "acc_peak_g": 0.01902632509872019,
-   "lc_pp_mg_during": 3176.712192347746,
-   "lc_settle_s_to_5mg": 0.8475000000000001
+   "acc_rms_g": 0.00812002052696757,
+   "acc_peak_g": 0.016232351088097362,
+   "lc_pp_mg_during": 1735.7125511959212,
+   "lc_settle_s_to_5mg": 0.6700000000000008
   },
   {
    "case": "spread_50mm_s",
    "f_step": 0.0,
    "f_mesh": 0.0,
-   "acc_rms_g": 0.01668078277020536,
-   "acc_peak_g": 0.10172985618166894,
-   "lc_pp_mg_during": 5330.33948552193,
+   "acc_rms_g": 0.016743386506195716,
+   "acc_peak_g": 0.10187089702606672,
+   "lc_pp_mg_during": 3594.331711845286,
    "lc_settle_s_to_5mg": 0.0
   }
  ],
  "modes_hz": {
-  "line_60rpm_ringdown_hz": 41.75728577642453,
-  "line_120rpm_ringdown_hz": 42.400000000000006,
-  "spread_50mm_s_ringdown_hz": 40.0,
-  "load_cell_analytic_hz": 42.90300886304444,
-  "arm_vertical_analytic_hz": 102.18434958064647,
-  "arm_lateral_analytic_hz": 204.36869916129294
+  "line_60rpm_ringdown_hz": 38.27751196172249,
+  "line_120rpm_ringdown_hz": 38.400000000000006,
+  "spread_50mm_s_ringdown_hz": 38.400000000000006,
+  "load_cell_analytic_hz": 38.80723166618472,
+  "arm_vertical_analytic_hz": 236.63065047651529,
+  "arm_lateral_analytic_hz": 331.2829106671213
  },
  "params": {
   "K_LC": 32700.000000000004,
   "ZETA_LC": 0.03,
   "arm": [
-   0.11,
-   0.02,
-   0.01
+   0.132,
+   0.028,
+   0.02
   ],
   "masses": [
-   0.12,
+   0.25,
    0.15,
    0.25,
-   0.2
+   0.3
   ],
   "ripple_Nm": 0.005,
   "mesh_Nm": 0.003

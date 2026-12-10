@@ -25,30 +25,30 @@ FT-1T3 at 40 µm and D 1.3 needs **13.1 mg/mm** over 52 mm.
 | doser | rpm | mg/rev | mg/s | gantry (mm/s) | pulse spacing (mm) | line time (s) |
 |---|---|---|---|---|---|---|
 | rig tube, 22.5 deg, 1 start | 15 | 375 | 94 | 7.2 | 28.7 | 7.3 |
-| line tube (half the rig's mg/rev), 2 starts | 15 | 188 | 47 | 3.6 | 7.2 | 14.5 |
+| line tube (DEM M1), 22.5 deg, 2 starts | 15 | 104 | 26 | 2.0 | 4.0 | 26.1 |
 | rig tube, 22.5 deg, 1 start | 30 | 294 | 147 | 11.2 | 22.5 | 4.6 |
-| line tube (half the rig's mg/rev), 2 starts | 30 | 147 | 74 | 5.6 | 5.6 | 9.2 |
+| line tube (DEM M1), 22.5 deg, 2 starts | 30 | 82 | 41 | 3.1 | 3.1 | 16.7 |
 | rig tube, 22.5 deg, 1 start | 60 | 231 | 231 | 17.6 | 17.6 | 2.9 |
-| line tube (half the rig's mg/rev), 2 starts | 60 | 116 | 116 | 8.8 | 4.4 | 5.9 |
+| line tube (DEM M1), 22.5 deg, 2 starts | 60 | 64 | 64 | 4.9 | 2.4 | 10.6 |
 | rig tube, 22.5 deg, 1 start | 90 | 200 | 301 | 23.0 | 15.3 | 2.3 |
-| line tube (half the rig's mg/rev), 2 starts | 90 | 100 | 150 | 11.5 | 3.8 | 4.5 |
+| line tube (DEM M1), 22.5 deg, 2 starts | 90 | 56 | 83 | 6.4 | 2.1 | 8.2 |
 | rig tube, 22.5 deg, 1 start | 120 | 181 | 362 | 27.7 | 13.8 | 1.9 |
-| line tube (half the rig's mg/rev), 2 starts | 120 | 91 | 181 | 13.8 | 3.5 | 3.8 |
+| line tube (DEM M1), 22.5 deg, 2 starts | 120 | 50 | 101 | 7.7 | 1.9 | 6.8 |
 
 Load cell, before-and-after weighing of one line (dose 681 mg):
 
 | readings averaged | time (s) | σ of the dose (mg) | σ / dose |
 |---|---|---|---|
-| 5 | 1.8 | 9.5 | 1.4 % |
-| 10 | 2.8 | 6.7 | 1.0 % |
-| 20 | 4.8 | 4.7 | 0.7 % |
+| 5 | 2.4 | 9.5 | 1.4 % |
+| 10 | 3.4 | 6.7 | 1.0 % |
+| 20 | 5.4 | 4.7 | 0.7 % |
 
 Heat while over the 200 °C bed (box air 39 °C):
 
-| doser body | ε eff. | W over the plate | mean W | mean rise (K) | rise per 15 s pass (K) |
+| doser body | ε eff. | W over the plate | mean W | mean rise (K) | rise per 9 s line (K) |
 |---|---|---|---|---|---|
-| 6061 tube, bare | 0.09 | 0.26 | 0.05 | 0.5 | 0.07 |
-| PC / PA-CF tube | 0.47 | 1.36 | 0.26 | 2.7 | 0.68 |
+| 304 or 6061 tube, bare | 0.09 | 0.26 | 0.03 | 0.3 | 0.04 |
+| PC / PA-CF tube | 0.47 | 1.36 | 0.15 | 1.6 | 0.41 |
 
 One FT-1T3 build (11 mm at 40 µm, D 1.3): **187 g**.
 

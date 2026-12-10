@@ -524,12 +524,12 @@
    },
    {
     "rpm": 15,
-    "doser": "line tube (half the rig's mg/rev), 2 starts",
-    "mg_per_rev": 187.6303035582904,
-    "mg_per_s": 46.9075758895726,
-    "v_mm_s": 3.5837073760170735,
-    "pulse_mm": 7.167414752034147,
-    "line_s": 14.51011328324265
+    "doser": "line tube (DEM M1), 22.5 deg, 2 starts",
+    "mg_per_rev": 104.14765133844256,
+    "mg_per_s": 26.03691283461064,
+    "v_mm_s": 1.9892026992349858,
+    "pulse_mm": 3.9784053984699717,
+    "line_s": 26.14112680422077
    },
    {
     "rpm": 30,
@@ -542,12 +542,12 @@
    },
    {
     "rpm": 30,
-    "doser": "line tube (half the rig's mg/rev), 2 starts",
-    "mg_per_rev": 147.21175245537478,
-    "mg_per_s": 73.60587622768739,
-    "v_mm_s": 5.623439637476575,
-    "pulse_mm": 5.623439637476575,
-    "line_s": 9.247009544381655
+    "doser": "line tube (DEM M1), 22.5 deg, 2 starts",
+    "mg_per_rev": 81.71259107343728,
+    "mg_per_s": 40.85629553671864,
+    "v_mm_s": 3.121393610626126,
+    "pulse_mm": 3.121393610626126,
+    "line_s": 16.65922548921
    },
    {
     "rpm": 60,
@@ -560,12 +560,12 @@
    },
    {
     "rpm": 60,
-    "doser": "line tube (half the rig's mg/rev), 2 starts",
-    "mg_per_rev": 115.5,
-    "mg_per_s": 115.5,
-    "v_mm_s": 8.824122630092779,
-    "pulse_mm": 4.412061315046389,
-    "line_s": 5.892937142857143
+    "doser": "line tube (DEM M1), 22.5 deg, 2 starts",
+    "mg_per_rev": 64.11039955415889,
+    "mg_per_s": 64.11039955415889,
+    "v_mm_s": 4.897991580347562,
+    "pulse_mm": 2.448995790173781,
+    "line_s": 10.61659644509027
    },
    {
     "rpm": 90,
@@ -578,12 +578,12 @@
    },
    {
     "rpm": 90,
-    "doser": "line tube (half the rig's mg/rev), 2 starts",
-    "mg_per_rev": 100.21899505825003,
-    "mg_per_s": 150.32849258737505,
-    "v_mm_s": 11.484996133229357,
-    "pulse_mm": 3.8283320444097853,
-    "line_s": 4.527646278395273
+    "doser": "line tube (DEM M1), 22.5 deg, 2 starts",
+    "mg_per_rev": 55.628396676196395,
+    "mg_per_s": 83.44259501429458,
+    "v_mm_s": 6.374958363457175,
+    "pulse_mm": 2.124986121152392,
+    "line_s": 8.156916019730694
    },
    {
     "rpm": 120,
@@ -596,12 +596,12 @@
    },
    {
     "rpm": 120,
-    "doser": "line tube (half the rig's mg/rev), 2 starts",
-    "mg_per_rev": 90.61946330707471,
-    "mg_per_s": 181.23892661414942,
-    "v_mm_s": 13.846532586923292,
-    "pulse_mm": 3.461633146730823,
-    "line_s": 3.7554528307764907
+    "doser": "line tube (DEM M1), 22.5 deg, 2 starts",
+    "mg_per_rev": 50.3,
+    "mg_per_s": 100.6,
+    "v_mm_s": 7.685772611145745,
+    "pulse_mm": 1.9214431527864362,
+    "line_s": 6.765747912524851
    }
   ]
  },
@@ -610,19 +610,19 @@
   "rows": [
    {
     "samples": 5,
-    "seconds": 1.8,
+    "seconds": 2.4,
     "sigma_mg": 9.486832980505138,
     "sigma_pct_of_dose": 1.393822470715716
    },
    {
     "samples": 10,
-    "seconds": 2.8,
+    "seconds": 3.4,
     "sigma_mg": 6.708203932499369,
     "sigma_pct_of_dose": 0.985581320813271
    },
    {
     "samples": 20,
-    "seconds": 4.8,
+    "seconds": 5.4,
     "sigma_mg": 4.743416490252569,
     "sigma_pct_of_dose": 0.696911235357858
    }
@@ -633,20 +633,20 @@
  "heat": {
   "rows": [
    {
-    "material": "6061 tube, bare",
+    "material": "304 or 6061 tube, bare",
     "eps_eff": 0.09090909090909091,
     "W_over_plate": 0.2617484603257386,
-    "W_mean": 0.04907783631107599,
-    "dT_mean_K": 0.5112274615737082,
-    "dT_per_pass_K": 0.0727079056460385
+    "W_mean": 0.029446701786645595,
+    "dT_mean_K": 0.30673647694422496,
+    "dT_per_pass_K": 0.04362474338762311
    },
    {
     "material": "PC / PA-CF tube",
     "eps_eff": 0.47368421052631576,
     "W_over_plate": 1.363847240644638,
-    "W_mean": 0.2557213576208696,
-    "dT_mean_K": 2.6637641418840583,
-    "dT_per_pass_K": 0.681923620322319
+    "W_mean": 0.15343281457252178,
+    "dT_mean_K": 1.5982584851304351,
+    "dT_per_pass_K": 0.4091541721933914
    }
   ],
   "box_air_C": [

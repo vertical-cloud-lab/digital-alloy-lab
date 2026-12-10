@@ -1,0 +1,252 @@
+# A powder doser laying a line for the blade, instead of the hopper
+
+For [issue #347](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/347), written 2026-12-10 on PR #294's
+branch. The question: could one of the lab's [powder-doser](https://github.com/vertical-cloud-lab/powder-doser)
+augers, carried over the plate, lay one metered line of powder ahead of the blade, more evenly than FT-1T3's moving
+hopper, and what would that take on FT-1 and on the full machine? Nothing here has been built. The scripts, inputs and
+results are in [`analysis/doser-line/`](analysis/doser-line/). The sibling run, [issue #346](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/346),
+simulates the hopper the same day; §5 compares the two.
+
+<!-- SUMMARY -->
+
+## 1. The concept
+
+### 1.1 Which doser
+
+powder-doser's doser is one printed tube that is both the reservoir and the screw: a flight inside a tube that turns
+about its own tilted axis, with a solid core ending in a cone at a small exit. On the rig, AlSi10Mg came out at
+231 mg per revolution at 22.5° and 60 rpm, in one surge of about 200 mg per turn, and the mass per turn falls as
+rpm^−0.35 (the project page's Table 1 and Fig. 6; PR #166). Its LIGGGHTS twin (PR #180) gave 105 mg/rev of salt
+against 105 ± 11 measured.
+
+A line is a different job from a dose into a cup. The cup only cares about the total; the line cares about how the
+mass is spread along it. One surge per turn becomes one lump on the line every v/f millimeters, and the spacing is set
+by the line's mass per mm and the mass per turn, not by the speed: λ = (mg/rev) / (mg/mm × starts). FT-1T3 needs about
+13 mg/mm (§1.4), so the rig's tube would put a lump every ~18 mm at 60 rpm (14 mm at 120 rpm), a third of a 52 mm
+line apart. That is too coarse for the heap in front of the cord to even out (§2.4).
+
+So the line needs a smaller tube that gives less per turn, with two starts so each turn gives two smaller surges:
+the **line tube**, a Ø10 bore with a Ø4 core, a 5 mm pitch, two 1.2 mm flights, and a Ø2.5 exit at the tip of a
+12 mm funnel. Its DEM (§2.1) gives 50 ± 7 mg/rev at 120 rpm, so 13.1 mg/mm comes out at 7.7 mm/s with a surge
+every 1.9 mm, and a 52 mm line takes 6.8 s. The Ø2.5 exit is ~70 D50 of the real powder across, against ~30 D50 for
+the rig's 1.07 mm annulus, which runs AlSi10Mg today.
+
+A Ø10 tube holds too little for a build (one FT-1T3 build at 40 µm is 187 g), so it is the metering end of a
+**stepped tube**: 56 mm of Ø10 bore (2-start flight) from the exit, a 12 mm cone, then a Ø32 × 100 mm reservoir
+section with a single flight that feeds the metering section, the whole tube turning on two bearings, driven by a
+NEMA 11 through powder-doser's 44/20 gear. At the bulk packing (0.55) the reservoir section holds ~95 g at 100 mm
+long and 142 g at 150 mm, and the metering section another ~5 g.
+
+### 1.2 Where it rides: a y-axis bridge, not the carriage
+
+The issue suggested a gantry or the recoater's own carriage. The carriage looked simplest, and it is how the first
+CAD was drawn, but it does not fit FT-1T3's box:
+
+- the tube has to rise from its exit (22.5° is where the rig and the DEM are calibrated), and on the carriage it goes
+  wherever the cord goes. At the lasing park the carriage's centre is at x +76.5, so the stepped tube's far end would
+  be at x ≈ 252, against the box's inner wall at x ≈ 173 (`ft_model.py`: `deck_c`, `box_in`);
+- even a stroke that ends at the overflow puts it at ~240. Only a bare Ø10 tube ≤ 107 mm long fits on the carriage,
+  which holds ~9 g (13 layers at 40 µm), so it would need a refill station and to lase with the carriage at −64;
+- while the cord spreads, a doser on the carriage rides 19 mm ahead of it, its funnel 3 mm above the heap it laid.
+
+So the doser hangs from a fixed **y-axis bridge** over the plate's −x end: a lead-screw slide on a post at the box's
+front wall, cantilevered 146 mm to y +34, at z 64–74 above the plate. The doser hangs under its carriage from a 1 kg
+single-point load cell. The carriage arm then carries only the cord: the doser line **replaces the hopper (MK-28)**,
+and the cord gets its own clamp bracket where MK-28c holds it today, 17 mm behind the carriage's centre.
+
+![Concept CAD, laying the line](analysis/doser-line/out/cad_doser_line_iso.png)
+
+*Concept CAD ([`cad/doser_line_cad.py`](analysis/doser-line/cad/doser_line_cad.py), STEP in
+[`cad/out/`](analysis/doser-line/cad/out/)): the stepped tube on the bridge, laying the line on the well block's
+margin while the carriage is parked to dose. FT-1T3's plate, well block, MK-27 gas nozzle and collector are drawn from
+`ft_model.py`'s numbers; the arm is simplified.*
+
+![Parked](analysis/doser-line/out/cad_doser_line_parked.png)
+
+*Between lines the doser parks at y −82, in front of the gas nozzle, out of the scanned beam (yellow, the pyramid
+from the plate to the scan head, cut at the cover slide) and the carriage's sweep.*
+
+The sequence per layer becomes: scan; return the cord over the scanned layer to the dosing park (x −64 for the
+carriage's centre, so the cord is at −81); lower the plate; weigh the doser; run the bridge to y −26, lay the line to
+y +26 while turning the tube; stop the tube and run back to y −82; weigh again; spread forward to +76.5 (the cord
+1.5 mm into the overflow slot). The bridge's moves add ~2 s and the line 6.8 s, both inside the 54–108 s layer
+FT-1T3's thermal model asks for at +10 K (README §3).
+
+The CAD checks the clearances at both ends of the line and parked
+([`out/cad_clearances.json`](analysis/doser-line/out/cad_clearances.json)):
+
+| between | gap (mm) |
+|---|---|
+| the tube and MK-27's nozzle face (y −26) and collector face (y +26) | 1.0 |
+| the tube and the well block's top | 2.2 |
+| the hanger and the carriage arm's face | 2.0 |
+| the doser and the cord clamp / cord | 14.2 / 17.5 |
+| the parked doser and the carriage's whole sweep (arm, clamp, cord, −64 to +76.5) | 4.0 |
+| the parked doser and the scanned beam | 9.4 |
+| the parked doser and the box's front wall | 8.0 |
+| the bridge's slide and the scanned beam | 5.9 |
+| the doser's far end and the box's +x wall | 62 |
+
+The 1 mm at the gas bodies is what sets the line at 52 mm: MK-27's nozzle and collector faces are 65 mm apart, so a
+Ø11 tube (a 0.5 mm wall round the Ø10 bore) can reach y ±26 with 1 mm to spare. The plate is 51 mm wide and the
+blanks span |y| ≤ 22.5, so 52 mm covers them with 3.5 mm a side.
+
+Two things the bridge gets in the way of, for the build to settle: the parked doser and its cradle sit in the path of
+the raking light MON3 (from −y at 30°, over the nozzle), and the bridge's slide crosses the layer camera's (MON1, at
+x −95 in the roof) view of a strip of the plate's −x end. MON3 could move (beside MON2 on the −x wall, or higher on
+the front wall), or the bridge could get a short x-axis to park the doser at the front-left corner, clear of both
+lights and the camera.
+
+### 1.3 How far ahead of the blade
+
+The line goes on the well block's margin at x −62, 6 mm before the plate and 19 mm ahead of the parked cord, so
+the heap (~7 mm wide) sits wholly on the block and the cord is moving at speed before it reaches it (the X-LSM150B
+reaches 40 mm/s in 0.8 mm at 1,000 mm/s²). The lead only has to clear the cord's clamp (14 mm, above) and keep the
+heap off the plate; 9 mm, as first drawn, would put the heap over the blanks' first 4 mm.
+
+### 1.4 Line rate and the overdose margin
+
+[`line_budget.py`](analysis/doser-line/line_budget.py) ([`out/budget.md`](analysis/doser-line/out/budget.md)) works
+the dose per layer two ways: the repo's `budgets.py` convention (plate area × t × ρ × 0.5, then × 1.8), and the steady
+state, in which the gap over a part settles at t/φ so a part takes its full density each layer and the loose powder
+around it 0.5 of it. FT-1T3's three blanks cover 71 % of the plate, so its steady need is 1.7× the repo's per-layer
+figure, and the repo's 1.8 dose is only 1.05× the steady need: no margin at all once the blanks are a few layers
+tall.
+
+| bed | line (mm) | t (µm) | need, steady (g) | line at D 1.3 (g) | mg/mm at D 1.2 / 1.3 / 1.5 |
+|---|---|---|---|---|---|
+| FT-1T3 | 52 | 30 | 0.393 | 0.510 | 9.1 / 9.8 / 11.3 |
+| FT-1T3 | 52 | 40 | 0.524 | 0.681 | 12.1 / 13.1 / 15.1 |
+| FT-1T3 | 52 | 50 | 0.654 | 0.851 | 15.1 / 16.4 / 18.9 |
+| FT-1 Ø40 | 44 | 40 | 0.086 | 0.112 | 2.4 / 2.5 / 2.9 |
+| S25 | 45 | 40 | 0.035 | 0.045 | 0.9 / 1.0 / 1.2 |
+| M50 | 70 | 40 | 0.140 | 0.181 | 2.4 / 2.6 / 3.0 |
+| L75 | 95 | 40 | 0.314 | 0.409 | 4.0 / 4.3 / 5.0 |
+
+The dose factor D has to cover what the line's unevenness takes away: the heap's weakest stretch, after the cord has
+mixed it sideways, still has to feed its strip of the layer to the end of the stroke, and some powder is lost past the
+cord's ends. With 10 % lost and the weakest stretch at mean − z·CV, D = 1.1 / (1 − z·CV):
+
+| line CV at the heap's mixing length | D (z = 2) | D (z = 3) |
+|---|---|---|
+| 0.02 | 1.15 | 1.17 |
+| 0.05 | 1.22 | 1.29 |
+| 0.10 | 1.38 | 1.57 |
+| 0.15 | 1.57 | 2.00 |
+| 0.20 | 1.83 | 2.75 |
+
+So a line even to 5 % lets FT-1T3 dose at 1.3, and every 5 % of CV costs about 0.15–0.3 of dose. The DEM (§2) gives
+the line's CV and the mixing; the plate map (§2.5) checks D 1.3 against the whole plate.
+
+### 1.5 Auger speed against traverse speed
+
+The tube's rpm sets the mass per second and the bridge's speed turns it into mass per mm: v = (mg/rev × rpm/60) /
+(mg/mm). For FT-1T3 at 13.1 mg/mm:
+
+| tube | rpm | mg/rev | bridge (mm/s) | surge every (mm) | 52 mm line (s) |
+|---|---|---|---|---|---|
+| rig tube, 1 start | 60 | 231 | 17.6 | 17.6 | 2.9 |
+| rig tube, 1 start | 120 | 181 | 27.7 | 13.8 | 1.9 |
+| line tube, 2 starts | 60 | 64 | 4.9 | 2.4 | 10.6 |
+| line tube, 2 starts | 90 | 56 | 6.4 | 2.1 | 8.2 |
+| line tube, 2 starts | 120 | 50 | 7.7 | 1.9 | 6.8 |
+
+Faster turning shortens the line but barely changes the surge spacing (mg/rev only falls as rpm^−0.35). Avoid
+50–70 rpm on the bridge: the 44-tooth gear's mesh frequency (44 Hz at 60 rpm) sits on the doser's 38 Hz mode on the
+load cell (§2.6). The bridge's acceleration doesn't matter for the line, which starts and stops with the tube: the tube
+starts turning ~0.3 s before the bridge moves (the start-up in §2.3), and the line's ends fall on the well block
+outside the blanks' y range.
+
+### 1.6 Closing the loop on mass
+
+A 1 kg single-point load cell between the bridge's carriage and the doser weighs the whole doser (0.55 kg with
+~140 g of powder) before and after each line, with the bridge stopped. With a NAU7802 at 10 samples/s (15 mg RMS per
+reading, typical for a 1 kg cell), and the 0.55–0.67 s the MuJoCo model takes to settle to 5 mg after a move:
+
+| readings averaged each side | time (s) | σ of the dose (mg) | σ / dose (681 mg) |
+|---|---|---|---|
+| 5 | 2.4 | 9.5 | 1.4 % |
+| 10 | 3.4 | 6.7 | 1.0 % |
+| 20 | 5.4 | 4.7 | 0.7 % |
+
+So each layer's dose is known to about 1 %, and the next line's rpm or speed is trimmed from it (loss in weight, one
+step per layer). Zero drift (~10 mg/K) cancels in a pair taken ~10 s apart. That is a closed loop the hopper can't
+have: the full machine's 3 kg cell under its reservoir dock "cannot resolve one 0.04–0.33 g dose" (`modules.md` §3),
+and FT-1T3's hopper isn't weighed at all. Weighing *during* the line is not useful: the tube's own turning shakes the
+cell by ±1.7–3.7 g peak to peak (gear mesh and step ripple), far more than the 100 mg/s flow.
+
+### 1.7 Size, heat, refill and argon
+
+- **Size and mass:** the stepped tube is ~180 mm along its axis, Ø32 at its widest (Ø48 at the gear); doser, motor,
+  cradle and powder ~0.55 kg. The bridge's slide carries it 146 mm from its post.
+- **Heat:** the doser is over the 200 °C plate only while it lays the line, ~9 s of each layer. Radiation from the
+  plate to the tube's underside is 0.26 W for a bare metal tube (ε 0.1) and 1.4 W for a polymer one (ε 0.9), so its
+  mean temperature rises 0.3–1.6 K over the box air (39 °C with the fan) and 0.04–0.4 K per line. The doser can be
+  printed in a high-temperature polymer (PA-CF or PC) like powder-doser's, with a stainless liner in the Ø10 bore for
+  wear; the box air, not the plate, sets its temperature. The motor and load cell see the box air, inside the
+  0–50 °C the Zaber stages in the box are rated for; a load cell's compensated range is typically −10 to 40 °C,
+  and its zero drift is what the before-and-after pair takes out.
+- **Argon:** nothing changes: the doser has no seal to the outside, and the fill cap closes the tube. The bridge's
+  post goes through the deck, not the wall.
+- **Refill:** ~100 g (Ø32 × 100) to ~147 g (× 150) is 145–215 layers at 40 µm and D 1.3 on FT-1T3 (0.68 g a layer),
+  against 275 layers (187 g) for an 11 mm build. So one refill in the middle of a long build, by hand through the door
+  (with the box's purge after it), or a longer reservoir section (Ø32 × 200 holds ~190 g, just more than a build).
+  The load cell reads the fill at every layer, so a low-powder stop costs nothing.
+
+### 1.8 Changing alloy
+
+The tube is the cartridge. A change of alloy is a change of tube: undo the fill cap's end and two bearing clips, lift
+the tube out with its powder, drop in the next one, which was filled and weighed outside the box. Each tube is
+calibrated (mg/rev at the line's rpm) once per powder, and the load cell's per-layer trim takes out what's left. Nothing
+the old powder touched stays in the machine except the cord and the overflow, which are cleaned as they are today.
+With the hopper, a change means emptying and cleaning a 125 cm³ sheet-metal box on the carriage.
+
+### 1.9 The full machine
+
+The full machine doses with a fixed metering base on the lid: a fluted roller along y under S / M / L wedge reservoirs
+(38 / 97 / 233 cm³) for 45 / 70 / 95 mm dose lines (`modules.md` §3). A doser line takes the metering base's place: a
+100 mm y-axis on the lid over the dose end, a tube per reservoir size, and the load cell under the doser instead of
+under the dock. The mg/mm (1.0 / 2.6 / 4.3 for S25 / M50 / L75 at 40 µm and D 1.3) is 3–13× less than FT-1T3's, so
+the line tube's 50 mg/rev would put a surge every 25 / 9.7 / 5.8 mm. M50 and L75 need a tube with less per turn: mg/rev
+scales with the flight's pocket, (bore² − core²) × pitch, so a Ø6 bore, Ø2 core and 3 mm pitch gives ~11 mg/rev, a
+surge every 2–6 mm on all three. The reservoirs' NFC tags move to the tubes.
+
+<!-- DEM -->
+
+## 3. What a line makes possible that a hopper can't
+
+A hopper lays one powder across the whole plate. A doser line decides, millimeter by millimeter along y, how much
+of which powder goes down, and it can change that every layer. That opens three things, in order of how much they
+need:
+
+1. **A different powder for each blank.** FT-1T3's three blanks sit at y −16, 0 and +16 with 3 mm between them. Two
+   or three tubes (or one tube swapped between lines) lay powder A over |y| for blank 1, B for blank 2, C for
+   blank 3, and the cord pushes them side by side. Three alloys per build instead of one, with the same laser time.
+   The DEM's lateral mixing (§2.4) says how much of a neighbor's powder ends up in the edge of each blank.
+2. **Graded across the plate.** Two tubes laying at once, their rpm ramped in opposite directions along y, give a
+   line whose A:B ratio runs from 100:0 to 0:100 across the plate; a blank laid across the gradient becomes a
+   composition library. The cord's sideways mixing sets the finest gradient a layer can hold.
+3. **Graded through the height.** Change the A:B ratio layer by layer for a z gradient (a functionally graded bar),
+   which a hopper can do only by being emptied and refilled.
+
+What it takes:
+- **More tubes on the bridge.** powder-doser is already designing multi-powder dosers: the three-auger "tri-star"
+  (three augers on one base over one beaker, $861 a station without the balance, CAD only, PR #204) and the
+  13-auger chain carousel (v10, $2,352 BOM, CAD only, PR #185). For a line, two or three line tubes side by side in
+  x on the bridge's carriage, each with its own NEMA 11, each exit 8 mm apart in x. They share the load cell, which
+  then weighs the sum; each tube's share comes from its own calibration and a weighing after each tube's pass.
+- **Blending in the line, or in the layer.** A powder is only mixed where the laser melts it. Side-by-side lines
+  (A next to B in x) are mixed by the heap over the stroke; lines laid on top of each other give a two-layer stack
+  in the heap. Either way the melt pool (~100 µm deep at 40 µm layers) mixes on the scale of the hatch, not the
+  particle, so a graded layer is best made from pre-alloyed powders at a few compositions, or elemental blends whose
+  mixing in the melt is checked by EDS on the first coupons.
+- **The calibration that matters is per powder.** Each alloy flows differently (powder-doser's 13 powders spanned
+  ±5 % to "won't flow"), so each tube is calibrated with its powder before a build.
+- **For alloy search:** the project's metrics plan on 3–4 compositions per build: ≥125 atomized powder batches
+  against ≥50 LPBF builds ([`../edison-trajectories/project-metrics-v3-final.md`](../edison-trajectories/project-metrics-v3-final.md)).
+  A hopper gives one composition per build; three tubes on the bridge give FT-1T3 three, one per blank, for the same
+  laser time and the same purge. They also let a build carry a reference alloy (AlSi10Mg) next to two new ones under
+  the same gas and heat, and a graded blank gives a composition axis along a single hardness map. The atomizer's
+  small batches suit it: a blank at 40 µm takes ~60 g of its own powder for an 11 mm build at D 1.3.
+
+<!-- VERDICT -->

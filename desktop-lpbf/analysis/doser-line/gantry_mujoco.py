@@ -1,18 +1,20 @@
-"""MuJoCo model of the doser's motion on FT-1's recoater (issue #347): does the gantry or the auger shake the flow,
-and how soon after a move can the load cell weigh the doser?
+"""MuJoCo model of the doser on its y-axis bridge over FT-1T3's plate (issue #347): does the axis or the auger shake
+the flow, and how soon after a move can the load cell weigh the doser?
 
 Bodies (SI units, z up, x the recoat stroke, y along the line):
-  carriage  the X-LSM150B's carriage, driven along x by a stiff position servo (the stage's own loop)
-  arm       the carriage arm out to the blade, ~110 mm from the stage at y 106 to the plate's centre line. Its two
-            bending modes are lumped into hinges with torsional springs set from an Al 20 x 10 mm bar (k = 3EI/L^3)
-  shuttle   a NEMA 8 lead-screw slide along y on the arm (the line), a position servo with a trapezoidal profile
+  carriage  the base the support hangs from, driven along x by a stiff position servo: fixed for the bridge (the
+            'spread' run moves it, for the variant with the doser on the recoater's carriage)
+  arm       the support: the bridge's slide, cantilevered 132 mm from its post at the front wall to the line's far
+            end (y +26). Its two bending modes are lumped into hinges with torsional springs set from a 28 x 20 mm
+            Al section (k = 3EI/L^3); the first concept's carriage arm was a 110 mm, 20 x 10 bar
+  shuttle   the slide's carriage along y (the line), a position servo with a trapezoidal profile
   doser     the doser on a 1 kg single-point load cell (z slide with the cell's stiffness, ~0.3 mm at full load)
   tube      the rotating tube (hinge about its tilted axis), a velocity servo, plus the stepper's torque ripple
             (reaction on the doser) at the full-step frequency and the 44/20 gear's mesh frequency
 
 Runs:
   line    lay one 52 mm line: shuttle 0 -> 52 mm at v_line with accel a_line, tube at the line rpm
-  spread  the recoat stroke: carriage 0 -> 140.5 mm at 50 mm/s, the doser riding along idle
+  spread  the recoat stroke: carriage 0 -> 140.5 mm at 50 mm/s, the doser riding along idle (on-carriage variant)
 Writes out/gantry.json and out/gantry.png (outlet acceleration, load-cell signal, settling).
 
     /tmp/venv/bin/python desktop-lpbf/analysis/doser-line/gantry_mujoco.py
@@ -28,8 +30,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 
 E_AL = 69e9
-ARM_L, ARM_B, ARM_H = 0.110, 0.020, 0.010          # m: the carriage arm (cantilever), width, depth
-M_ARM, M_SHUTTLE, M_DOSER, M_TUBE = 0.12, 0.15, 0.25, 0.20    # kg; the tube includes ~100 g of powder
+ARM_L, ARM_B, ARM_H = 0.132, 0.028, 0.020          # m: the bridge's slide (cantilever), width (x), depth (z)
+M_ARM, M_SHUTTLE, M_DOSER, M_TUBE = 0.25, 0.15, 0.25, 0.30    # kg; the stepped tube includes up to ~140 g of powder
 K_LC = 9.81 / 0.3e-3                                # N/m: 1 kg cell, 0.3 mm at full load
 ZETA_LC = 0.03
 TILT = math.radians(22.5)
@@ -229,7 +231,8 @@ def main():
                 a_.axvline(c["t_still"], color="0.5", lw=0.8, ls="--")
         for a_ in ax[:, k]:
             a_.grid(alpha=0.3)
-    fig.suptitle("Doser on FT-1's recoater (MuJoCo): outlet acceleration and the load cell's reading", fontsize=11)
+    fig.suptitle("Doser on its bridge over FT-1T3 (MuJoCo): outlet acceleration and the load cell's reading "
+                 "(right: the on-carriage variant during a stroke)", fontsize=10)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT, "gantry.png"), dpi=140)
 

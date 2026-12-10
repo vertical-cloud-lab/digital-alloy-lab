@@ -43,9 +43,11 @@ Q_RIG_225 = 231.0      # mg per revolution, AlSi10Mg, 22.5 deg tilt (protocol C)
 Q_RIG_45 = 339.0       # mg/rev at 45 deg, CV 4.5 % (powder-doser sim/dem README, next steps)
 RPM_EXP = -0.35        # mg/rev ~ rpm^-0.35 (the rig's own law, PR #166)
 RPM_REF = 60.0
+Q_LINE_120 = 50.3      # mg/rev, the line tube (Ø10 bore, 2 starts, Ø2.5 exit) at 120 rpm: dem/ case M1, after the first
+                       # quarter turn (+-6.6 mg/rev, one standard error)
 # load cell under the doser on its shuttle (a 1 kg single-point cell on a NAU7802, as the full machine's dock uses a 3 kg one)
 LC_NOISE_MG = 15.0     # RMS of one 10 SPS reading in still conditions (0.0015 % of a 1 kg cell: typical NAU7802 + cell)
-LC_SETTLE_S = 0.4      # ring-down after a move (a ~0.6 kg doser on a cell with a ~25 Hz mode, 2 % damping)
+LC_SETTLE_S = 0.7      # ring-down to 5 mg after a move: 0.55-0.67 s in gantry_mujoco.py (0.55 kg on the cell, 38 Hz, 3 %)
 LC_DRIFT_MG_PER_K = 10.0  # zero drift (0.001 % FS/K) at the box air's ~39 C
 
 
@@ -64,8 +66,8 @@ def dose_factor_needed(cv, z=3.0, loss=0.10):
     return (1.0 + loss) / (1.0 - z * cv)
 
 
-def q_of_rpm(q_ref, rpm):
-    return q_ref * (rpm / RPM_REF) ** RPM_EXP
+def q_of_rpm(q_ref, rpm, rpm_ref=RPM_REF):
+    return q_ref * (rpm / rpm_ref) ** RPM_EXP
 
 
 def main():
@@ -89,8 +91,9 @@ def main():
     lam = need_g(bed, 40, "steady") * 1.3 * 1e3 / bed["line"]
     sweep = []
     for rpm in (15, 30, 60, 90, 120):
-        for q_ref, label, starts in ((Q_RIG_225, "rig tube, 22.5 deg, 1 start", 1), (Q_RIG_225 * 0.5, "line tube (half the rig's mg/rev), 2 starts", 2)):
-            q = q_of_rpm(q_ref, rpm)
+        for q_ref, r_ref, label, starts in ((Q_RIG_225, RPM_REF, "rig tube, 22.5 deg, 1 start", 1),
+                                            (Q_LINE_120, 120.0, "line tube (DEM M1), 22.5 deg, 2 starts", 2)):
+            q = q_of_rpm(q_ref, rpm, r_ref)
             v = q * rpm / 60.0 / lam
             sweep.append(dict(rpm=rpm, doser=label, mg_per_rev=q, mg_per_s=q * rpm / 60, v_mm_s=v,
                               pulse_mm=q / lam / starts, line_s=bed["line"] / v))
@@ -108,20 +111,21 @@ def main():
     res["load_cell"] = dict(dose_mg=dose, rows=lc, drift_mg_per_K=LC_DRIFT_MG_PER_K,
                             note="per-layer loss-in-weight; drift cancels in a before/after pair taken 5-10 s apart")
 
-    # heat: radiation from the 200 C bed to the doser while it is over the plate (dosing park and the spread)
+    # heat: radiation from the 200 C bed to the doser while it is over the plate (on the bridge: only while it lays the
+    # line, ~7 s plus ~2 s of moves; parked at y -82 it is in front of the gas nozzle, out of the plate's view)
     sig_sb = 5.670e-8
     T_bed, T_air = 473.15, 312.15
     e_bed = 0.5
     out_heat = []
-    for mat, e_d, mass_g, cp in (("6061 tube, bare", 0.10, 60.0, 0.90), ("PC / PA-CF tube", 0.90, 25.0, 1.20)):
+    for mat, e_d, mass_g, cp in (("304 or 6061 tube, bare", 0.10, 60.0, 0.90), ("PC / PA-CF tube", 0.90, 25.0, 1.20)):
         e_eff = 1.0 / (1.0 / e_bed + 1.0 / e_d - 1.0)
         A = 0.025 * 0.10                        # m2, the tube's underside over the plate
         F = 0.5                                 # view factor of that underside to the bed (half its view)
         q_over = e_eff * sig_sb * (T_bed ** 4 - T_air ** 4) * A * F
-        duty = 15.0 / 80.0                      # ~15 s of an 54-108 s layer over the plate
+        duty = 9.0 / 80.0                       # ~9 s of a 54-108 s layer over the plate
         hA = 8.0 * 0.012                        # W/K, natural convection on ~120 cm2 in argon
         out_heat.append(dict(material=mat, eps_eff=e_eff, W_over_plate=q_over, W_mean=q_over * duty,
-                             dT_mean_K=q_over * duty / hA, dT_per_pass_K=q_over * 15.0 / (mass_g * cp)))
+                             dT_mean_K=q_over * duty / hA, dT_per_pass_K=q_over * 9.0 / (mass_g * cp)))
     res["heat"] = dict(rows=out_heat, box_air_C=(39, 71), note="box air 39 C with the fan, 71 C still (fast-track README)")
 
     # refill: tube capacity against one build
@@ -158,7 +162,7 @@ def main():
     for r in lc:
         L.append(f"| {r['samples']} | {r['seconds']:.1f} | {r['sigma_mg']:.1f} | {r['sigma_pct_of_dose']:.1f} % |")
     L += ["", "Heat while over the 200 °C bed (box air 39 °C):", "",
-          "| doser body | ε eff. | W over the plate | mean W | mean rise (K) | rise per 15 s pass (K) |", "|---|---|---|---|---|---|"]
+          "| doser body | ε eff. | W over the plate | mean W | mean rise (K) | rise per 9 s line (K) |", "|---|---|---|---|---|---|"]
     for r in out_heat:
         L.append(f"| {r['material']} | {r['eps_eff']:.2f} | {r['W_over_plate']:.2f} | {r['W_mean']:.2f} | "
                  f"{r['dT_mean_K']:.1f} | {r['dT_per_pass_K']:.2f} |")

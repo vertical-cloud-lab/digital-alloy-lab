@@ -1,7 +1,9 @@
 """Concept CAD of the doser line on FT-1T3 (issue #347): a stepped powder-doser tube hanging from a load cell on a
-fixed y-axis bridge over the plate's -x end. With the carriage parked to dose (the cord at x -64), the doser lays a
-52 mm line at x -55, 9 mm ahead of the Ø3 silicone cord, then parks at the front (y -82), out of the scanned beam
-and the carriage's sweep, while the cord spreads the line and the laser scans. Simple solids for layout, clearances
+fixed y-axis bridge over the plate's -x end. It replaces FT-1T3's hopper (MK-28) on the carriage, which then carries
+only the Ø3 silicone cord, on a new clamp bracket where MK-28c holds it today (17 mm behind the carriage's centre).
+With the carriage parked to dose (its centre at x -64, the cord at -81), the doser lays a 52 mm line on the well
+block's margin at x -62, 19 mm ahead of the cord and 6 mm before the plate, then parks at the front (y -82), out of
+the scanned beam and the carriage's sweep, while the cord spreads the line and the laser scans. Simple solids for layout, clearances
 and a render; not a part drawing. Nothing here touches fast-track/cad (other runs are reworking it): the plate, well
 block, MK-27 gas bodies and the arm are drawn from the numbers in fast-track/README.md and ft_model.py (T3, RC150).
 
@@ -30,9 +32,11 @@ OUTC = os.path.join(HERE, "out")
 OUTF = os.path.normpath(os.path.join(HERE, "..", "out"))
 
 TILT = 22.5                     # deg, tube axis above horizontal, rising toward +x
-X_BLADE = -64.0                 # the cord's centre when parked to dose (the carriage's dosing park today); the well block
-                                # runs to x -68, the plate starts at -56 and the blanks at -52
-LEAD = 9.0                      # line ahead of the cord's centre: the line at x -55, its heap from -57.5 to -52.5
+X_CAR = -64.0                   # the carriage's centre parked to dose (ft_model.py T3 park, ftctl park_left_x)
+X_BLADE = X_CAR - 17.0          # the cord's centre there (MK-28c's place: 2 mm behind the hopper's 30 mm body)
+X_LINE = -62.0                  # the line, on the well block's margin (the block runs to x -68, the plate starts at
+                                # -56, the blanks at -52); its heap spans about -64.5 to -59.5
+LEAD = X_LINE - X_BLADE         # 19 mm ahead of the cord's centre
 H_EXIT = 5.0                    # exit centre above the powder plane (the DEM's L2 deck)
 L_METER = 56.0                  # Ø10 metering section: long enough that the Ø32 reservoir clears the 15 mm collector
 R_METER = 5.5                   # its outside: a Ø11 x 0.5 stainless tube round the Ø10 bore
@@ -64,7 +68,7 @@ def cone_along(p0, direction, length, r0, r1):
     return cq.Workplane("XY").add(cq.Solid.makeCone(r0, r1, length, cq.Vector(*p0), cq.Vector(*d)))
 
 
-def model(x_carriage=X_BLADE, y_doser=-LINE / 2):
+def model(x_carriage=X_CAR, y_doser=-LINE / 2):
     parts = {}
     # bed: plate on its heater plate in the well block (top at z 0)
     parts["Plate 112 x 51"] = box(-56, 56, -25.5, 25.5, -6, 0)
@@ -75,9 +79,10 @@ def model(x_carriage=X_BLADE, y_doser=-LINE / 2):
     # moved to the plate's centre (world y 8.5 -> 0): faces 7 mm off the plate's edges, |x| <= 67.5
     parts["Gas nozzle"] = box(-67.5, 67.5, -60.5, -32.5, 0, 14)
     parts["Collector"] = box(-67.5, 67.5, 32.5, 52.5, 0, 15)
-    # carriage arm from the X-LSM150B at y 106 to the blade, over the collector (FT-1T3's, unchanged)
-    xc = x_carriage
-    parts["Carriage arm"] = box(xc - 10, xc + 10, -30, 106, 24, 34)
+    # carriage arm from the X-LSM150B at y 106, over the collector, to a bracket carrying the cord clamp (the hopper off)
+    xa = x_carriage
+    xc = xa - 17.0
+    parts["Carriage arm"] = box(xc - 4, xa + 10, -30, 106, 24, 34)
     parts["Cord clamp"] = box(xc - 4, xc + 4, -28.5, 28.5, 3, 24)
     cord = cq.Workplane("XZ").center(xc, Z_CORD).circle(1.5).extrude(-57).translate((0, -28.5, 0))
     parts["Silicone cord Ø3"] = cord
@@ -91,7 +96,7 @@ def model(x_carriage=X_BLADE, y_doser=-LINE / 2):
     a = math.radians(TILT)
     u = np.array([math.cos(a), 0.0, math.sin(a)])
     nrm = np.array([-math.sin(a), 0.0, math.cos(a)])     # up, normal to the tube
-    outlet = np.array([xc + LEAD, yd, H_EXIT])         # exit centre above the powder plane
+    outlet = np.array([X_LINE, yd, H_EXIT])            # exit centre above the powder plane (fixed in x: the bridge)
     p = outlet.copy()
     parts["Funnel and Ø2.5 exit"] = cone_along(tuple(p), u, 6, 2.2, R_METER)
     p = p + 6 * u
@@ -111,7 +116,7 @@ def model(x_carriage=X_BLADE, y_doser=-LINE / 2):
     parts["NEMA 11 + 20T pinion"] = box(mp[0] - 14, mp[0] + 14, yd + 20, yd + 48, mp[2] - 20, mp[2] + 8)
     # the cradle: a strap over the tube, parallel to it, 23 mm above the axis, from under the load cell to the cap,
     # with two bearing hangers (drawn as blocks) round the metering section and the reservoir
-    c0 = outlet + 14 * u + 23 * nrm                    # x -50.9: in front of the carriage arm's +x face (-54)
+    c0 = outlet + 21 * u + 23 * nrm                    # x -51.4: in front of the carriage arm's +x face (-54)
     c1 = cap_p + 23 * nrm
     L = float(np.linalg.norm(c1 - c0))
     strap = (cq.Workplane("XY").box(L, 20, 4).rotate((0, 0, 0), (0, 1, 0), -math.degrees(math.atan2(c1[2] - c0[2], c1[0] - c0[0])))
@@ -130,7 +135,7 @@ def model(x_carriage=X_BLADE, y_doser=-LINE / 2):
     # the line laid so far (a 2.2 mm ridge, 7 mm wide) from y -26 to the doser
     y0, y1 = -LINE / 2, min(yd, LINE / 2)
     if y1 > y0 + 1:
-        ridge = (cq.Workplane("XZ").polyline([(xc + LEAD - 3.8, 0), (xc + LEAD + 3.8, 0), (xc + LEAD, 2.2)]).close()
+        ridge = (cq.Workplane("XZ").polyline([(X_LINE - 3.8, 0), (X_LINE + 3.8, 0), (X_LINE, 2.2)]).close()
                  .extrude(-(y1 - y0)).translate((0, y0, 0)))
         parts["Powder line"] = ridge
     return parts
@@ -232,7 +237,7 @@ def clearances():
             g = min(gap(P[m], P[f]) for m in DOSER)
             out[f"dosing, y {yd:+.0f}: doser to {f}"] = g
     P = model(y_doser=Y_PARK)
-    sweep = box(X_BLADE - 10, 76.5 + 10, -30, 106, 24, 34).union(box(X_BLADE - 4, 76.5 + 4, -28.5, 28.5, 0, 24))
+    sweep = box(X_BLADE - 4, 76.5 + 10, -30, 106, 24, 34).union(box(X_BLADE - 4, 76.5 - 17 + 4, -28.5, 28.5, 0, 24))
     beam = beam_envelope()
     for nm, other in (("the carriage's sweep (arm, clamp, cord)", sweep), ("the scanned beam", beam),
                       ("the gas nozzle", P["Gas nozzle"])):
@@ -247,7 +252,7 @@ def clearances():
     # the same tube on the carriage instead (what the bridge avoids): its far end at the lasing park
     a = math.radians(TILT)
     axial = 6 + L_METER + 12 + 100 + 6
-    out["on the carriage instead: tube's far end at the lasing park (x)"] = round(76.5 + LEAD + axial * math.cos(a) + 18.5 * math.sin(a), 1)
+    out["on the carriage instead: tube's far end at the lasing park (x)"] = round(76.5 + (X_LINE - X_CAR) + axial * math.cos(a) + 18.5 * math.sin(a), 1)
     return out
 
 
@@ -260,9 +265,9 @@ if __name__ == "__main__":
     P = model(y_doser=5.0)
     cam_iso = [(150, -420, 260), (-10, -10, 20), (0, 0, 1)]
     render(P, "cad_doser_line_iso.png", cam_iso,
-           "FT-1T3 doser line (concept): stepped tube on a y-axis bridge, laying the line 9 mm ahead of the parked cord")
+           "FT-1T3 doser line (concept): stepped tube on a y-axis bridge, laying the line 19 mm ahead of the parked cord")
     cam_side = [(-5, -420, 30), (-5, 0, 30), (0, 0, 1)]
-    render(P, "cad_doser_line_side.png", cam_side, "Side view: 22.5° tube, exit 5 mm above the powder, the line 9 mm ahead of the cord")
+    render(P, "cad_doser_line_side.png", cam_side, "Side view: 22.5° tube, exit 5 mm above the powder, the line 19 mm ahead of the cord")
     Pk = model(y_doser=Y_PARK)
     Pk["Scanned beam (to z 130)"] = beam_envelope()
     COLORS["Scanned beam (to z 130)"] = "#f7d774"

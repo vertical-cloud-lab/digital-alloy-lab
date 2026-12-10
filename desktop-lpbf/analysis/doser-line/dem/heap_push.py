@@ -93,7 +93,7 @@ def line_from_case(name):
     return np.stack([x, y, zz], -1), r
 
 
-def build(name, P, R, gap=0.0, stroke=112.0, v=50.0, E=2.0e5, ndump=24):
+def build(name, P, R, gap=0.0, stroke=120.0, v=40.0, E=2.0e5, ndump=24):
     wd = os.path.join(WORK, name)
     if os.path.isdir(wd):
         shutil.rmtree(wd)
@@ -183,8 +183,25 @@ def post(name):
     files = sorted(os.listdir(os.path.join(wd, "dump")), key=lambda s: int(s.split("_")[1].split(".")[0]))
     rows = []
     x0 = meta["x_cord0"]
+    D0 = dd.read_dump(os.path.join(wd, "dump", files[0]))
+    y0 = D0["y"] * 1e3
+    m0 = MG_PER_MM3 * 4 / 3 * np.pi * (D0["radius"] * 1e3) ** 3
     for fn in files:
         D = dd.read_dump(os.path.join(wd, "dump", fn))
+        # lateral mixing: each parcel's y against where it started (the dumps are sorted by id; none are deleted)
+        dy = D["y"] * 1e3 - y0
+        inside = (np.abs(y0) < 20.0) & (np.abs(D["y"] * 1e3) < CORD_L / 2)
+        # two powders split at y = 0 (and at the gaps between FT-1T3's blanks, y = +-8): the foreign share over each
+        # side's blank (|y| 9.5-22.5 for the outer blanks, |y| < 6.5 for the middle one), by mass
+        yf = D["y"] * 1e3
+        def foreign(lo, hi, src_lo, src_hi):
+            sel = (yf > lo) & (yf < hi)
+            own = sel & (y0 > src_lo) & (y0 < src_hi)
+            return float(1.0 - m0[own].sum() / max(m0[sel].sum(), 1e-12))
+        mix = dict(var_dy_mm2=float(np.average(dy[inside] ** 2, weights=m0[inside])),
+                   foreign_over_blank_minus=foreign(-22.5, -9.5, -99, -8.0),
+                   foreign_over_blank_mid=foreign(-6.5, 6.5, -8.0, 8.0),
+                   foreign_over_blank_plus=foreign(9.5, 22.5, 8.0, 99))
         # the heap is what sits within 15 mm ahead of the cord's current position; spill is everything with |y| > 28.5
         xc = np.median(D["x"]) * 1e3
         e, prof = profile(D)
@@ -194,11 +211,19 @@ def post(name):
         cv = float(np.std(prof[mid]) / max(np.mean(prof[mid]), 1e-9))
         # spectral content: amplitude at the auger-pulse wavelengths
         rows.append(dict(file=fn, x_heap_mm=float(xc), travel_mm=float(xc - (x0 + 2.0)), cv_1mm=cv,
-                         spill_mg=spill, total_mg=float(m.sum()), profile=prof.tolist()))
-    res = dict(name=name, meta=meta, rows=rows, edges=e.tolist())
+                         spill_mg=spill, total_mg=float(m.sum()), profile=prof.tolist(), **mix))
+    # D_y (mm^2 per mm of travel) from the slope of var(dy) against travel over the second half of the stroke
+    tr = np.array([r["travel_mm"] for r in rows])
+    vy = np.array([r["var_dy_mm2"] for r in rows])
+    h = tr > 0.5 * tr.max()
+    Dy = float(np.polyfit(tr[h], vy[h], 1)[0] / 2) if h.sum() >= 3 else None
+    res = dict(name=name, meta=meta, rows=rows, edges=e.tolist(), D_y_mm2_per_mm=Dy,
+               D_y_whole_stroke=float(vy[-1] / (2 * max(tr[-1], 1e-9))))
     os.makedirs(OUT, exist_ok=True)
     json.dump(res, open(os.path.join(OUT, f"{name}.json"), "w"), indent=1)
-    print(json.dumps({k: [round(r[k], 3) for r in rows] for k in ("travel_mm", "cv_1mm", "spill_mg")}))
+    print(json.dumps({k: [round(r[k], 3) for r in rows] for k in ("travel_mm", "cv_1mm", "spill_mg", "var_dy_mm2",
+                                                                     "foreign_over_blank_mid")}))
+    print("D_y", Dy, res["D_y_whole_stroke"])
     return res
 
 
@@ -210,8 +235,8 @@ if __name__ == "__main__":
     ap.add_argument("--line")
     ap.add_argument("--synthetic")
     ap.add_argument("--gap", type=float, default=0.0)
-    ap.add_argument("--stroke", type=float, default=112.0)
-    ap.add_argument("--v", type=float, default=50.0)
+    ap.add_argument("--stroke", type=float, default=120.0, help="the line at x -62 to the overflow slot at +58")
+    ap.add_argument("--v", type=float, default=40.0, help="ftctl's spread_speed")
     ap.add_argument("--np", type=int, default=1)
     a = ap.parse_args()
     if a.cmd == "post":
