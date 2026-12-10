@@ -8,7 +8,7 @@ the makers' STEP files and drawings as our own parametric code, and checked agai
 | `mon_parts.py` | the builders and the assemblies `ft_model` places: camera and port (MK-19b, lens, MK-20c wedge, HQ camera, post), lights (MK-21a, SM1T2, MCWHL7, FESH1000), MON4's branch (MK-22a, SM1L15 optics, ER2 cage, ST1XY-S, SM1T2, the PDA36A2 with the P500K in its adapter), the AE sensor, its hold-down and cable, MON6's patch thermocouples and the box-air probe's bulkhead union, the PicoScope, the LEDD1B drivers, the MON10 box, and L9b, the DET10A2 step-response fixture at S2. `SOURCES` names each part's source. |
 | `FIDELITY.md` | each part's grade (A STEP, B drawing, C photo, D envelope), its source and origin |
 | `extensions.md` | issue 353's extensions: E4 and E5 done; notes for E6 (the photodiode's buffered split), E3 (a thermal camera), E1 and E2; and the camera's distance with the real pupils |
-| `sources.csv`, `fetch.py` | the 89 makers' files with URLs and sha256. None may be redistributed, so they are fetched to `/tmp/ft-vcad/monitoring/`, not committed. |
+| `sources.csv`, `fetch.py` | the 91 makers' files with URLs and sha256. None may be redistributed, so they are fetched to `/tmp/ft-vcad/monitoring/`, not committed. |
 | `verify.py` → `out/verify.json` | our builders' extents and volumes against the makers' STEP files |
 | `optics_check.py` → `out/optics.json` | the camera's field through every aperture to its lens's real entrance pupil, the lights' cones, the photodiode's field stop and its spot on the die |
 | `tube_path.py` → `out/tube_path.json` | the beam tube's half-shells past MK-19b: straight out, and the −x half turned 180° then slid +x |

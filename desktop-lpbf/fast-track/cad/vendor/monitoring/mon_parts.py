@@ -271,6 +271,12 @@ SOURCES = {
                           read=READ, origin="not stated",
                           dims="188 x 120 outside at the lid, 82 high with the 4 mm lid; inside 177.7 x 109.7 x 77; "
                                "6 x 6-32 cover screws"),
+    "gcx1420": dict(mon="MON10", vendor="AutomationDirect", pn="GCX1420 (22 mm metal key selector, 2 positions "
+                    "maintained, 1 N.O.)", grade="B",
+                    src="AutomationDirect drawing gcx1420.pdf and cut sheet gcx1420_cutsheet.pdf",
+                    url="https://cdn.automationdirect.com/static/drawings/gcx1420.pdf", read=READ, origin="not stated",
+                    dims="bezel Ø29.5; 24 in front of the panel, the key 24 more; 45 behind; holder 30 x 40; the "
+                         "steps scaled from the side view"),
     "finder_4052": dict(mon="MON10", vendor="Finder", pn="40.52, 24 V DC coil, gold-plated contact option", grade="B",
                         src="Finder S40EN.pdf, page 3 (footprint 29 x 12.4, pins on 5.0 / 20 / 7.5) and its outline "
                             "drawing (15.7 high)", url="https://cdn.findernet.com/app/uploads/S40EN.pdf", read=READ,
@@ -1014,11 +1020,33 @@ def front_end_board():
     return _fuse([pcb, relay, tb, *ics, trim])
 
 
-def key_switch_22():
-    """A 22 mm key selector (IDEC / EAO class): bezel Ø30 x 8 outside, key 25 out, the contact block 30 x 40 x 46
-    inside. z = 0 on the panel's outside face, +z out (the wall up to 6 thick). Returns (part, the wall's hole)."""
-    return (_fuse([_zc(15.0, 0.0, 8.0), _box(-4.0, 4.0, -1.0, 1.0, 8.0, 33.0),
-                   _box(-15.0, 15.0, -20.0, 20.0, -52.0, -6.6), _zc(11.0, -6.6, 0.0)]), _zc(11.15, -12.0, 2.0))
+# AutomationDirect GCX1420, a 22 mm metal key selector switch, 2 positions maintained, 1 N.O. (drawing gcx1420.pdf and
+# its cut sheet, read 2026-12-10). The drawing gives the bezel Ø29.5, 24 in front of the panel, the key 24 beyond, 45
+# behind and the holder 30 x 40. The steps are scaled from its side view against those four numbers (6.05 to 6.12
+# drawing units per mm): the bezel 12.2 long, the head Ø27.2 with a Ø24.4 x 2.8 front ring, the latch ring 31.4 tall
+# to 7.9 behind the panel's face, the holder from there to 45. The key: a 9.2 wide blade, the bow 23.1 wide.
+KSW = dict(bezel=(29.5, 12.2), head=(27.2, 24.4, 2.8), front=24.0, key=24.0, back=45.0, holder=(30.0, 40.0),
+           latch=(31.4, 7.9), blade=9.2, bow=23.1, hole=22.3)
+
+
+def key_switch_22(wall=5.5):
+    """The enable key switch as AutomationDirect's GCX1420 (KSW): z = 0 on the panel's outside face, +z out; the key's
+    flat and the holder's 40 along y. The latch ring starts `wall` behind z = 0. Returns (part, the cut: the Ø22.3
+    hole and a Ø44 spot-face inside to `wall`, clear of the latch's corners). On MON10's right wall the 1590E's draft
+    puts the inside face 5.7 to 6.1 from the bezel's plane, at the edge of what a 22 mm operator clamps; the
+    spot-face leaves a flat 5.5."""
+    bd, bl = KSW["bezel"]
+    hd, fd, fl = KSW["head"]
+    hx, hy = KSW["holder"]
+    lh, lz = KSW["latch"]
+    f, k = KSW["front"], KSW["key"]
+    key = [_box(-1.0, 1.0, -KSW["blade"] / 2, KSW["blade"] / 2, f, f + 0.4 * k),
+           _box(-1.25, 1.25, -KSW["bow"] / 2, KSW["bow"] / 2, f + 0.4 * k, f + 0.75 * k),
+           _box(-1.25, 1.25, -6.4, 6.4, f + 0.75 * k, f + k)]
+    return (_fuse([_zc(bd / 2, 0.0, bl), _zc(hd / 2, bl, f - fl), _zc(fd / 2, f - fl, f), *key,
+                   _zc(11.0, -wall, 0.0), _box(-hx / 2, hx / 2, -lh / 2, lh / 2, -lz, -wall),
+                   _box(-hx / 2, hx / 2, -hy / 2, hy / 2, -KSW["back"], -lz)]),
+            _fuse([_zc(KSW["hole"] / 2, -12.0, 2.0), _zc(22.0, -12.0, -wall)]))
 
 
 # Pomona 3846: an isolated BNC jack-to-jack bulkhead adapter (Pomona data sheet D1094119 rev 100): 32.5 long; the
@@ -1364,7 +1392,7 @@ def step_fixture_parts(target, floor_z, az_deg=STEPFIX["az"], el_deg=STEPFIX["el
     O = along(pd, out, -DET["pd"])                                                     # the boss's face
     xl, yl, _ = frame(out)
     xl = _mul(hand, xl)
-    det = place_xz(det10a2(), O, xl, out) if hand > 0 else place(det10a2(), O, out)
+    det = place(det10a2(), O, out)                                                     # hand only mirrors the clamp
     tube = place(det_hood(SM1L[hood]), O, out)
     T0 = _add(O, _mul(PDA["y"][0], yl), _mul(DET["tap_z"], out))                      # the -y tap's mouth
     dvec = _mul(-1.0, yl)                                                              # out of the tap
