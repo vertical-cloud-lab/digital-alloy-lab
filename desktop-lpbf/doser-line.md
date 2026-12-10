@@ -9,7 +9,7 @@ simulates the hopper the same day; §5 compares the two.
 
 ## Short answer
 
-- - **A doser can lay an even line, but the rig's tube lays a lumpy one.** The rig's tube gives one ~200 mg surge a
+- **A doser can lay an even line, but the rig's tube lays a lumpy one.** The rig's tube gives one ~200 mg surge a
   turn, and its line has a CV of 31 % at 5 mm (DEM, L1). The cord's heap levels even that, so the layer doesn't show
   the lumps, but feeding the plate then takes a dose of ~1.45 instead of 1.3 (H7, §2.5). A smaller **line tube** (Ø10
   bore, two starts, Ø2.5 exit) at 120 rpm lays 13–14 mg/mm at 20 mm/s, a surge every 5 mm. Once it runs, its line is
