@@ -7,7 +7,36 @@ hopper, and what would that take on FT-1 and on the full machine? Nothing here h
 results are in [`analysis/doser-line/`](analysis/doser-line/). The sibling run, [issue #346](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/346),
 simulates the hopper the same day; §5 compares the two.
 
-<!-- SUMMARY -->
+## Short answer
+
+- **A doser can lay an even line, but not the rig's tube.** The rig's tube gives one ~200 mg surge a turn, and its
+  line has a CV of 31 % at 5 mm (DEM, L1). A smaller **line tube** (Ø10 bore, two starts, Ø2.5 exit) at 120 rpm lays
+  13–14 mg/mm at 20 mm/s, a surge every 5 mm. Once it runs, its line is even to the DEM's counting noise at 1 to 10 mm
+  (L2–L4). It is the metering end of a stepped tube that holds ~100–150 g, about half to three-quarters of a build.
+- **It rides a fixed y bridge, not the carriage.** On FT-1T3's carriage, a tilted tube would hit the box's wall at the
+  lasing park. Hung from a 1 kg load cell on a bridge over the plate's −x end, it lays a 52 mm line on the well
+  block's margin, 19 mm ahead of the parked cord, in 2.6 s. It is weighed before and after each line (~1 % per layer)
+  and trimmed for the next.
+- **Only the ends are uneven.** From a primed tube, the flow takes about a turn to come up: a 7 mm start-up on the
+  bridge's orientation (L4), and an 11 mm run-out from the afterflow. The bridge follows the start-up, and the tube
+  stops 0.2 s early.
+- **The cord's heap levels the line but barely mixes it.** The heap ahead of the cord evens out lumps within
+  10–20 mm of travel, yet its parcels wander only ~1.3 mm sideways, and 16 % of the line spills round the cord's ends
+  (heap push, H0). At a dose of 1.3 the line as laid feeds 99.2 % of FT-1T3's blanks; with the start-up followed it
+  feeds all of them. <!-- SUMMARY_H4 -->
+- **The layer is the cord's.** One pass at an 80 µm gap gives packing 0.23, 68 % coverage and < 1 % holes for a
+  free-flowing lot (Γ 0.2), but 0.13, 41 % and 18 % for a cohesive one (Γ 1). That is what the HSS blade gives at
+  the same gap, and it doesn't depend on what feeds the heap (real-size strips S1–S4).
+- **Against the hopper.** #346 found FT-1T3's hopper lays ~25× a layer while its vibrator runs, and proposes pulsing
+  and braking the vibrator, which lays 1.2–1.8× the steady need for $0–10. That closes most of the dose gap. Only the
+  doser line weighs every layer, and only it can lay several powders across the plate: three alloys a build on FT-1T3,
+  with coupons from each blank's middle ~8 mm.
+- **Recommendation.** For FT-1, the doser line on its bridge (~$1,000), once a bench day has proved the line tube.
+  MK-28's hopper, pulsed and braked, is the fallback and feeds the first builds. For the full machine, a doser line
+  with smaller tubes in place of the fluted roller (§4.5).
+
+Nothing here has been built or weighed. The DEM is coarse-grained ×11, dry in the tube and the heap (cohesive in the
+real-size strip), and over-predicts the rig tube's measured rate by a quarter.
 
 ## 1. The concept
 
@@ -366,23 +395,30 @@ short-fed.
 |---|---|---|---|---|---|---|---|---|
 | cord, S1 | 80 | 0.2 | 1.8 | 0.23 | 18.5 | 68 % | 0.7 % | 21 |
 | cord, S3: short-fed | 80 | 0.2 | 0.7 | 0.22 | 17.6 | 65 % | 1.9 % | 22 |
-<!-- STRIP_ROWS -->| HSS blade (#260), for comparison | 60 / 100 | 0.2 | 1.8 | 0.20 / 0.24 | 12.1 / 23.6 | 51 / 77 % | 3.9 / 0.3 % | 18 / 25 |
+| cord, S4: cohesive | 80 | 1.0 | 1.8 | 0.13 | 11.5 | 41 % | 18 % | 24 |
+| HSS blade (#260), for comparison | 60 / 100 | 0.2 | 1.8 | 0.20 / 0.24 | 12.1 / 23.6 | 51 / 77 % | 3.9 / 0.3 % | 18 / 25 |
+| HSS blade (#260), cohesive | 60 / 100 | 1.0 | 1.8 | 0.12 / 0.11 | 7.7 / 11.2 | 31 / 38 % | 25 / 24 % | 17 / 26 |
 | still cord (#346) | 40 | 1.0 | – | 0.22 | 12.1 | 44 % | 11 % | 21 |
 
 The cord lays as well as the HSS blade at the same gap: its 80 µm sits between the blade's 60 and 100 in every
-measure. Its 1.5 mm radius, twice the blade's nose, makes no difference that the strip can see. One pass leaves a
+measure, at either cohesion. Its 1.5 mm radius, twice the blade's nose, makes no difference that the strip can see. One pass leaves a
 loose layer, 0.22–0.23 of the gap's volume, and a third of the plate bare between particles but almost no holes
 wider than D50. That is the same for any feeder, since the layer is the cord's. A short-fed stretch at 0.7 is hardly
 worse, because one pass takes only ~0.46 of a 0.5-packing layer's powder: what runs short first is the heap's
-supply over the stroke (§2.5), not the pile at any one point.
+supply over the stroke (§2.5), not the pile at any one point. What does matter is cohesion. At Γ 1 mJ/m², the
+cohesive end of the repo's calibration and #346's base case, the same pass leaves packing 0.13, 41 % coverage and
+18 % of the plate in holes wider than D50 (S4), close to #346's still cord at 40 µm (44 % and 11 %). Which of the two
+the lab's lot is decides the layer far more than the feeder does. #346's bench check 6 (Hall and Carney flow, a heap,
+tapped density) places it.
 
 ![The cord's layer](analysis/doser-line/out/spread/cord_topview.png)
 
-*Thickness maps of the layer behind the cord (gray: bare substrate), with the full pile (top) and short-fed (bottom).*
+*Thickness maps of the layer behind the cord (gray: bare substrate): the full pile at Γ 0.2 (top), short-fed
+(middle), and the full pile at Γ 1 (bottom).*
 
 ![Side view](analysis/doser-line/out/spread/cord_sideview.png)
 
-*The cord at the end of its 4.5 mm, with the pile ahead of it and the layer behind.*
+*The cord at the end of its 4.5 mm, with the pile ahead of it and the layer behind, for the same three cases.*
 
 ### 2.4 The heap push: sideways mixing, spill and two powders
 
@@ -580,7 +616,20 @@ from layer to layer, so the bridge follows it (§1.5).
 
 ### 4.2 Layer quality
 
-<!-- V_LAYER -->
+**The layer is the cord's, whichever machine feeds it.** Both put a heap in front of the same cord. One pass of that cord
+over a rough last layer at an 80 µm gap leaves 0.22–0.23 packing, about two-thirds coverage and < 2 % holes wider than
+D50 at Γ 0.2, the same as the HSS blade at that gap (§2.3). #346's still cord at a 40 µm gap and Γ 1 leaves 0.22, 44 %
+and 11 %, and at Γ 1 the cord at 80 µm leaves 0.13, 41 % and 18 %. Cohesion sets the layer far more than the feeder does. So the feeders differ only in what reaches the cord:
+
+- **How much, and where along the cord.** The doser line's heap at a dose of 1.3 feeds 99.2 % of FT-1T3's blanks as
+  laid, and all of them when the bridge follows the start-up (§2.5). The hopper's sheet as drawn feeds everything 25
+  times over. Pulsed, it feeds what the timing gives, along a slit whose lip sets the sheet (§4.1).
+- **A still cord.** While the hopper's vibrator runs it moves the cord −52 to +150 µm about a 40 µm layer (#346's
+  MuJoCo), enough to gouge and skip. Pulsed and braked, it stops before the cord reaches the plate. Nothing on the
+  doser line's carriage shakes the cord.
+
+So for the layer alone, a pulsed hopper and the doser line should lay the same one. The doser line's case is dose
+control and several powders (§4.1, §3), not a better layer.
 
 ### 4.3 Cost
 
@@ -663,7 +712,7 @@ walls and the cord move the way its MuJoCo model of the stage, arm and vibration
 | evenness along y (the cord's length) | ≤ 2 % at 5 mm once running; 11 mm start-up the bridge follows | not modeled (the slice is periodic along the slit); follows the lip gap |
 | evenness along the travel | not needed: the cord gathers the line into one heap | CV 4 % per 4 mm with the motor on |
 | the cord while it spreads | nothing shakes it | −52 to +150 µm at 12 V while the motor runs; still once braked |
-| the layer under the cord, one pass | <!-- V346_STRIP --> | the still cord at a 40 µm gap (Γ 1, E 1 MPa): packing 0.22, coverage 44 %, 11 % in holes wider than D50 |
+| the layer under the cord, one pass | the cord at an 80 µm gap (E 0.5 MPa): packing 0.23, coverage 68 %, 0.7 % in holes wider than D50 at Γ 0.2; 0.13, 41 % and 18 % at Γ 1 | the still cord at a 40 µm gap (Γ 1, E 1 MPa): packing 0.22, coverage 44 %, 11 % in holes wider than D50 |
 | powders a build | one per blank (three on FT-1T3), or graded (§3) | one |
 | cost (§4.3) | $1,000 with a hobby slide, $4,000 with a Zaber | ≤ $500, already in the fab plan, plus $0–10 for the brake |
 | the bench check that decides | the line tube on the rig: 20 lines on a moving plate, weighed in 5 mm slices (CV ≤ 5 %, start-up ≤ 11 mm) | 20 pulsed strokes, the slab weighed before the cord reaches it (CV ≤ 15 %; #346's check 3) |
@@ -671,7 +720,7 @@ walls and the cord move the way its MuJoCo model of the stage, arm and vibration
 **Where the two agree.** Neither is short of powder. The hopper's trouble is stopping, and the doser line's is
 starting. Both turn the dose into one heap that the cord pushes across the plate, so the layer is the cord's: what
 the heap gives the cord, and what the cord makes of it, is the same physics in both machines. Both find a single pass
-of the cord leaves a thin, holed layer from cohesive powder at small gaps <!-- V346_AGREE -->.
+of the cord leaves a thin, holed layer from cohesive powder at small gaps: 41–44 % coverage at Γ 1 in both, whether the gap is 40 or 80 µm.
 
 **Where they differ.** The doser line's twin runs dry powder in the tube and in the heap push, and cohesive powder
 only in the real-size strip. #346 runs cohesive powder throughout but has not modeled the slit's ends or the sheet
