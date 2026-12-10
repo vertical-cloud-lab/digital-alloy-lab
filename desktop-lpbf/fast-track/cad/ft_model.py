@@ -1593,8 +1593,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             C["black"], "E7", "enclosure")
         for n_, s_, c_, pid_, g_ in fparts_:
             add(n_, s_, C[c_], pid_, g_)
-    if cube:                                    # #350: on the same strip, onto the cube's left plate (40 mm off)
-        fc_, fparts_ = EFP.fan_on_post(ux[0] + P["post"] / 2, ry[1], L["cube_c"])
+    if cube:                                    # #350: on the same strip, onto the cube's left plate (40 mm off),
+        fc_, fparts_ = EFP.fan_on_post(ux[0] + P["post"] / 2, ry[1], L["cube_c"] + 30.0)   # over the pump hose
         add(f"120 mm fan blowing on the cube: {EFP.FAN_NAME} (E7)", EFP.fan_120(fc_, (1, 0, 0), (0, 0, 1)),
             C["black"], "E7", "enclosure")
         for n_, s_, c_, pid_, g_ in fparts_:

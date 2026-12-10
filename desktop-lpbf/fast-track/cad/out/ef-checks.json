@@ -580,9 +580,8 @@
      "v": 139.7,
      "blocked_by": [
       "Gantry uprights",
-      "Fan strip on the back left post: 3 mm 6061, 30 x 167 (E7, ours)",
-      "Fan strip screws: M6 x 16 button heads into 13129 T-nuts (2), M4 x 30 pan heads through the fan (2)",
-      "Fan strip T-nuts: 13129 in the post's slot (2)"
+      "120 mm fan blowing on the cube: Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (E7)",
+      "Fan strip on the back left post: 3 mm 6061, 30 x 167 (E7, ours)"
      ],
      "l_key_blocked_by": []
     },
@@ -698,21 +697,9 @@
   ],
   "kf_clamp_screws": {
    "n": 30,
-   "reachable": 21,
+   "reachable": 22,
    "reachable_l_key": 30,
    "blocked": [
-    {
-     "plate": "left",
-     "port": [
-      -60.0,
-      25.0
-     ],
-     "screw_deg": 30,
-     "blocked_by": [
-      "120 mm fan blowing on the cube: Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (E7)"
-     ],
-     "l_key_blocked_by": []
-    },
     {
      "plate": "left",
      "port": [
@@ -721,8 +708,7 @@
      ],
      "screw_deg": 30,
      "blocked_by": [
-      "Gantry uprights",
-      "120 mm fan blowing on the cube: Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (E7)"
+      "Gantry uprights"
      ],
      "l_key_blocked_by": []
     },
@@ -762,8 +748,7 @@
      "screw_deg": 270,
      "blocked_by": [
       "Gantry braces: a diagonal per side, two knee braces at the back",
-      "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
-      "120 mm fan blowing on the cube: Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (E7)"
+      "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)"
      ],
      "l_key_blocked_by": []
     },
@@ -901,5 +886,5 @@
    "key_leaves_switch_deg": 5
   }
  },
- "seconds": 474
+ "seconds": 475
 }
