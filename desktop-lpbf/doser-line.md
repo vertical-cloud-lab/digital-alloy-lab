@@ -57,10 +57,11 @@ by the line's mass per mm and the mass per turn, not by the speed: λ = (mg/rev)
 line apart. That is too coarse for the heap in front of the cord to even out (§2.4).
 
 So the line needs a smaller tube that gives less per turn, with two starts so each turn gives two smaller surges: the
-**line tube**, a Ø10 bore with a Ø4 core, a 5 mm pitch, two 1.2 mm flights, and a Ø2.5 exit at the tip of a 12 mm
-funnel. Its DEM (§2.1) gives 133 mg/rev at 120 rpm once the funnel has filled (from empty it takes four to five turns
-to get there), so 13.1 mg/mm comes out at 20 mm/s with a surge every 5 mm, and a 52 mm line takes 2.6 s. The Ø2.5 exit
-is ~70 D50 of the real powder across, against ~30 D50 for the rig's 1.07 mm annulus, which runs AlSi10Mg today.
+**line tube**, a Ø10 bore with a Ø4 core, a 5 mm pitch, two 1.2 mm flights, and a Ø2.5 exit at the tip of a 6 mm
+funnel (Ø8.6 at its top). Its DEM (§2.1) gives 133 mg/rev at 120 rpm once the funnel has filled (from empty it takes
+four to five turns to get there), so 13.1 mg/mm comes out at 20 mm/s with a surge every 5 mm, and a 52 mm line takes
+2.6 s. The Ø2.5 exit is ~70 D50 of the real powder across, against ~30 D50 for the rig's 1.07 mm annulus, which runs
+AlSi10Mg today.
 
 A Ø10 tube holds too little for a build (one FT-1T3 build at 40 µm is 187 g), so it is the metering end of a
 **stepped tube**: 56 mm of Ø10 bore (2-start flight) from the exit, a 12 mm cone, then a Ø32 × 100 mm reservoir
@@ -833,7 +834,10 @@ From `desktop-lpbf/analysis/doser-line/` unless noted.
   mode.
 - **The full machine's smaller tubes** (§1.9: Ø6 bore, Ø2 core, 3 mm pitch; or Ø5, Ø2, 2.5 mm, three starts). Copy
   `dem/cases/M3_micro2s_long.json` with that geometry and run it as above.
-- **Several layers in a row,** each spread over the last: not started.
+- **Several layers in a row,** each spread over the last: not started. `spread_cord.py` spreads one layer over fixed
+  bumps. To resume, add a pass loop to the deck `setup()` writes (`in.spread`): after each pass, freeze the laid
+  parcels as the next floor, lower the plate one layer, put a fresh pile in front of the cord, and pass again. Then
+  compare packing and coverage layer by layer over five passes.
 - **Pushes of L2's and L3's lines** (H2, H3; H4 covers the line tube):
   `cd dem && /tmp/venv/bin/python heap_push.py run --line L3_micro_primed --name H3_primed --np 2 --stroke 60`.
 
