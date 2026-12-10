@@ -154,9 +154,9 @@ The tube's rpm sets the mass per second and the bridge's speed turns it into mas
 
 Faster turning shortens the line but barely changes the surge spacing (mg/rev only falls as rpm^−0.35). Avoid
 50–70 rpm on the bridge: the 44-tooth gear's mesh frequency (44 Hz at 60 rpm) sits on the doser's 38 Hz mode on the
-load cell (§2.6). The bridge's acceleration doesn't matter for the line, which starts and stops with the tube: the tube
-starts turning with the bridge from a primed tube (§2.2), and the line's ends fall on the well block outside the
-blanks' y range.
+load cell (§2.6). The bridge's acceleration hardly matters. From a primed tube the flow takes about one turn (0.5 s) to come up, so
+the bridge holds until the flow starts and then follows it, and the tube stops ~0.2 s before the line's end so that
+the afterflow lays the run-out (§2.2). The line's ends, y ±26, are outside the blanks (|y| ≤ 22.5).
 
 ### 1.6 Closing the loop on mass
 
@@ -285,7 +285,7 @@ the tube tilts along the line (its raised end leads), which L4 reproduces.
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | L1 | rig (A2) | 60 | 17.6 | full | across the tilt | 14.9 | 17.6 | 81 % | 34 / 33 / 31 / 19 % | 0.54 | 4 / 10 | 9 × 1.5 |
 | L2 | line tube | 120 | 8 | empty | across the tilt | 32.2 | 2.0 | 6.7 % | 0 / 2 / 2 / 0 % | 0.89 | 14 / 7 | 9 × 2.4 |
-| L3 | line tube | 120 | 20 | primed | across the tilt | <!-- L3 --> |
+| L3 | line tube | 120 | 20 | primed | across the tilt | 14.2 | 5.0 | 5.4 % | 0 / 0 / 0 / 0 % (all within the noise) | 0.91 | 11 / 12 | 7 × 1.3 |
 | L4 | line tube | 120 | 20 | primed | **along the tilt (the bridge)** | <!-- L4 --> |
 
 *Ridge width: the 5th to 95th percentile of the landed powder across the line. Counting noise: each 1 mm of the
@@ -310,7 +310,33 @@ after a build's first starts from a primed tube (L3, L4: six turns, a 1 s stop, 
 ~46 mg more falls over the next 0.5 s (7 % of a line), so the tube is stopped ~0.2 s before the line's end and the
 bridge carries on.
 
-<!-- LINE34 -->
+The primed restart (L3) answers how a real line starts. After six turns, a 1 s stop and a restart, the tube gives
+99 mg in its first turn and then 136–146 mg/rev (143 on average; L2's 133 may be lower because its 2.4 mm ridge, laid
+at 8 mm/s, crowds the exit 5 mm above it <!-- M3 check -->). So even from a primed tube the flow takes about a turn to come up: the
+funnel drains ~46 mg while the tube is stopped, and the flights have to refill it. On the line that is an 11 mm
+start-up, plus a 12 mm run-out at the far end from the afterflow; in between the line is even to the twin's counting
+noise at every bin width, its lowest millimeter 0.91 of the mean.
+
+![L1, L2 and L3](analysis/doser-line/out/dem_line_L1_rig_line_L2_micro_line_L3_micro_primed.png)
+
+*The primed restart (L3, bottom): the lump at −20 mm is the afterflow from the priming turns, carried on by the deck
+during the 1 s stop (in the machine it lands at the end of the previous line); the line proper starts at 0.*
+
+Two things follow. The start-up is the same every time from a primed tube, so the bridge can follow it: hold until
+the flow starts, then match its speed to the flow over the first turn, and the line is as dense at its start as in
+its middle. Without that, the start-up costs a short-fed corner at the far end of the stroke (§2.5). And the
+afterflow is used rather than fought: the tube stops ~0.2 s before the line's end and the bridge carries on, so the
+afterflow lays the run-out.
+
+**Where each parcel lands** (E2). Matching every parcel that crossed the exit to where it ended up, against where the
+deck's motion alone would put it, gives the line's own blur: the powder lands 2.0 mm behind the exit's track on
+average, with a spread of 2.9 mm, the same all along the line. That is what sets how sharply the line can switch from
+one powder to another: if the tube's powder changed from A to B at one instant, B's share of the line would be 41 %
+1 mm into A's side, 21 % at 2 mm and 1 % at 4 mm, and A's share 26 / 19 / 12 % into B's (a tail of late-landing A);
+10 % to 90 % takes 7.5 mm. In practice a switch is two tubes, one stopping and one starting, so each side also has its
+own start-up and run-out; §2.4 adds the cord's mixing.
+
+<!-- LINE4 -->
 
 ### 2.3 Under the cord: the real-size strip
 
@@ -407,7 +433,15 @@ may not feed from it (fallback: a supply piston on a second vertical stage), and
 
 ### 4.1 Evenness
 
-<!-- V_EVEN -->
+**Along the plate, both can be even once they run; only the doser line is metered.** The line tube's line is even to
+the DEM's resolution (≤ 2 % at 5 mm, the lowest millimeter 0.91 of the mean, §2.2), with a one-turn start-up the
+bridge can follow and a run-out the afterflow lays. The rig's own tube would not do: one surge a turn leaves a 31 % CV
+at 5 mm. The hopper, in #346's DEM, also lays an even sheet while its vibrator runs (CV 4 % per 4 mm), but its output
+is set by the slit's lip gap and how long the motor runs, not by the layer: as drawn it lays ~25× a layer's powder
+over a stroke and nothing at all when the motor stops (the slit arches). The doser line's dose is the tube's turns,
+weighed every layer to ~1 % (§1.6).
+
+<!-- V_EVEN2 -->
 
 ### 4.2 Layer quality
 
