@@ -23,7 +23,7 @@ DSUB = {
 
 def dsub_plug(shell="B", cable_d=8.0, exit_="straight", color="steel", hw=None):
     """A D-sub plug with a metal hood and two jack screws, mating face at z = 0; the cable leaves at z = hl. hw: a
-    narrower hood than HARTING's (a slim moulded hood where two plugs sit side by side)."""
+    narrower hood than HARTING's (a slim molded hood where two plugs sit side by side)."""
     s = dict(DSUB[shell])
     if hw:
         s["hw"] = hw
