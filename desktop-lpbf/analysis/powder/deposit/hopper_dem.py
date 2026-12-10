@@ -44,7 +44,7 @@ CASES = {
     "t3_12V_l6":   dict(hopper="t3", slit=1.5e-3, volts=12.0, l=6.0),
     "t3_12V_E25":  dict(hopper="t3", slit=1.5e-3, volts=12.0, E=25e6, t_end=0.2),
 }
-DEFAULTS = dict(fill=0.5, gamma_w=1.0, mu_r=0.2, l=4.0, t_end=0.40, E=5e6, W=1.0e-3, z_top=10.0e-3, t_settle=0.04)
+DEFAULTS = dict(pos="mid", fill=0.5, gamma_w=1.0, mu_r=0.2, l=4.0, t_end=0.40, E=5e6, W=1.0e-3, z_top=10.0e-3, t_settle=0.04)
 
 
 def walls(hopper, slit, z_top):
@@ -81,7 +81,10 @@ def case_config(name):
     c = dict(DEFAULTS, **CASES[base])
     for kv in ov:
         k, v = kv.split("=")
-        c[k] = None if v == "none" else float(v)
+        try:
+            c[k] = None if v == "none" else float(v)
+        except ValueError:
+            c[k] = v
     return c
 
 
@@ -97,7 +100,7 @@ def setup(name):
     # motion from MuJoCo
     import motor_mujoco as mm
     tab, info = mm.dem_motion(fill=c["fill"], volts=c["volts"] or 12.0, motor=c["volts"] is not None,
-                              t_end=c["t_end"] + 0.01, t_stage=0.05)
+                              t_end=c["t_end"] + 0.01, t_stage=0.05, hopper=c["hopper"], pos=c.get("pos", "mid"))
     np.savetxt(os.path.join(cdir, "motion.csv"), tab, delimiter=",", fmt="%.7e")
     t_settle = c["t_settle"]
     # initial fill: RSA in the V from just above the lips to z_top, slit closed by a plug during the settle
@@ -292,7 +295,8 @@ def post(name, figure=True):
     steady = lam_bin[i0 + 1:] if i0 >= 0 else np.array([])
     rate = np.gradient(discharged, tf) if len(tf) > 2 else np.zeros_like(tf)
     sel_late = tf > tf[-1] - 0.1
-    res = dict(name=name, hopper=hop, slit_mm=slit * 1e3, z_lip_mm=Z_LIP * 1e3, volts=meta["volts"], l=l, gamma_w=meta["gamma_w"],
+    res = dict(name=name, hopper=hop, slit_mm=slit * 1e3, z_lip_mm=Z_LIP * 1e3, z_top_mm=meta["z_top"] * 1e3,
+               x_cord_mm=X_CORD * 1e3, volts=meta["volts"], l=l, gamma_w=meta["gamma_w"],
                mu_r=meta["mu_r"], E=meta["E"], t_end=float(t[-1]), travel_mm=float(x_trav[-1] * 1e3),
                discharged_mg_per_mm=float(discharged[-1] / W * 1e6 / 1e3),
                discharge_rate_early_mg_mm_s=float(np.max(rate) / W * 1e3) if len(rate) else 0.0,
@@ -331,7 +335,7 @@ def hopper_figure(cdir, res, last):
         sc = ax[0].scatter(last["x"] * 1e3, last["z"] * 1e3, s=(last["radius"] * 1e3 * 8) ** 2, c=np.clip(sp, 0, 0.08),
                            cmap="viridis", lw=0)
         plt.colorbar(sc, ax=ax[0], label="speed (m/s)")
-        for nm, xlo, xhi, zlo, zhi, xz in walls(res["hopper"], res["slit_mm"] * 1e-3, 10e-3):
+        for nm, xlo, xhi, zlo, zhi, xz in walls(res["hopper"], res["slit_mm"] * 1e-3, res["z_top_mm"] * 1e-3):
             xs = np.array([xlo, xhi, xhi + xz, xlo + xz, xlo]) * 1e3
             zs = np.array([zlo, zlo, zhi, zhi, zlo]) * 1e3
             ax[0].fill(xs, zs, color="0.6")
@@ -357,10 +361,111 @@ def hopper_figure(cdir, res, last):
     plt.close(fig)
 
 
+def motor_label(v):
+    return "off" if v is None else "%g V" % v
+
+
+def table():
+    """hopper_table.md and hopper_compare.png from every hopper_*.json."""
+    import glob
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    rows = []
+    for f in sorted(glob.glob(os.path.join(dem.OUT, "hopper_*.json"))):
+        r = json.load(open(f))
+        if "series" in r:
+            rows.append(r)
+    f_ = lambda v, p=1: "–" if v is None else f"{v:.{p}f}"
+    md = ["| Case | hopper | lips (mm) | motor | Γ (mJ/m²) | l | run (s) | travel (mm) | out of the slit (mg/mm) "
+          "| late rate (mg/mm/s) | riding pile (mg/mm) | under the cord (mg/mm) | cord starts at (mm) |",
+          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        md.append(f"| {tag(r['name'])} | {r['hopper']} | {f_(r.get('z_lip_mm'))} | "
+                  f"{motor_label(r['volts'])} | "
+                  f"{r['gamma_w']:g} | {r['l']:g} | {r['t_end']:.2f} | {r['travel_mm']:.1f} | "
+                  f"{r['discharged_mg_per_mm']:.1f} | {r['discharge_rate_late_mg_mm_s']:.0f} | "
+                  f"{r['riding_pile_mg_per_mm']:.1f} | {r['passed_cord_mg_per_mm']:.2f} | {f_(r['start_mm'])} |")
+    with open(os.path.join(dem.OUT, "hopper_table.md"), "w") as fh:
+        fh.write("\n".join(md) + "\n")
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4))
+    for r in rows:
+        s = r["series"]
+        ax[0].plot(s["tf"], s["discharged_mg_per_mm"], label=tag(r["name"]))
+        if s["prof_mm"]:
+            ax[1].plot(s["prof_x_mm"], s["prof_mm"][-1], label=f"{tag(r['name'])}, t {s['prof_t'][-1]:.2f} s")
+    ax[0].set_xlabel("time (s)")
+    ax[0].set_ylabel("out of the slit (mg per mm of slit)")
+    ax[1].set_xlabel("x in the hopper's frame (mm): slit at 0, cord at the left")
+    ax[1].set_ylabel("top of the powder outside the hopper (mm)")
+    for a_ in ax:
+        a_.legend(frameon=False, fontsize=7)
+        a_.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(os.path.join(dem.OUT, "hopper_compare.png"), dpi=130)
+    print("\n".join(md))
+
+
+def animate(name, every=2, out=None):
+    """hopper_<case>.gif: the slice through the run (every n-th 5 ms frame), coloured by speed."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from matplotlib.animation import FuncAnimation, PillowWriter
+    global Z_LIP, X_CORD
+    cdir = os.path.join(dem.WORK, "hopper", name)
+    meta = json.load(open(os.path.join(cdir, "meta.json")))
+    Z_LIP = meta.get("z_lip", 2.0e-3)
+    X_CORD = meta.get("x_cord", -17.0e-3)
+    frames = dem.read_dumps(cdir, "dump.")[::every]
+    mot = np.loadtxt(os.path.join(cdir, "motion.csv"), delimiter=",")
+    fig, ax = plt.subplots(figsize=(9, 3.4))
+    sc = ax.scatter([], [], s=4, c=[], cmap="viridis", vmin=0, vmax=0.06, lw=0)
+    polys = []
+    for nm, xlo, xhi, zlo, zhi, xz in walls(meta["hopper"], meta["slit"], meta["z_top"]):
+        polys.append(ax.fill([], [], color="0.6")[0])
+    cord = plt.Circle((X_CORD * 1e3, R_CORD * 1e3), R_CORD * 1e3, color="tab:red", alpha=0.6)
+    ax.add_patch(cord)
+    ax.set_xlim(X_CORD * 1e3 - 3, 7)
+    ax.set_ylim(-0.3, meta["z_top"] * 1e3 + 1)
+    ax.set_aspect("equal")
+    ax.set_xlabel("x in the hopper's frame (mm); the bed slides to the left at the stage's speed")
+    ax.set_ylabel("z (mm)")
+    ttl = ax.set_title("")
+    wl = walls(meta["hopper"], meta["slit"], meta["z_top"])
+
+    def upd(i):
+        step, d = frames[i]
+        t = step * meta["dt"]
+        s_ = max(t - meta["t_settle"], 0.0)
+        xs = np.interp(s_, mot[:, 0], mot[:, 2]) if t > meta["t_settle"] else 0.0
+        zs = np.interp(s_, mot[:, 0], mot[:, 3]) if t > meta["t_settle"] else 0.0
+        gap = max(np.interp(s_, mot[:, 0], mot[:, 5]), 0.5 * dem.D50_V * meta["l"])
+        xc = np.interp(s_, mot[:, 0], mot[:, 4]) if t > meta["t_settle"] else 0.0
+        sc.set_offsets(np.c_[d["x"] * 1e3, d["z"] * 1e3])
+        sc.set_sizes((d["radius"] * 1e3 * 26) ** 2)
+        sc.set_array(np.hypot(d["vx"], d["vz"]))
+        for p, (nm, xlo, xhi, zlo, zhi, xz) in zip(polys, wl):
+            xx = np.array([xlo, xhi, xhi + xz, xlo + xz]) + xs
+            zz = np.array([zlo, zlo, zhi, zhi]) + zs
+            p.set_xy(np.c_[xx * 1e3, zz * 1e3])
+        cord.center = ((X_CORD + xc) * 1e3, (gap + R_CORD) * 1e3)
+        v = np.interp(s_, mot[:, 0], mot[:, 1])
+        ttl.set_text(f"{tag(name)}   t = {t:.3f} s   stage {v * 1e3:.0f} mm/s")
+        return [sc, cord, ttl] + polys
+
+    fig.tight_layout()
+    anim = FuncAnimation(fig, upd, frames=len(frames), blit=False)
+    path = out or os.path.join(dem.OUT, f"hopper_{tag(name)}.gif")
+    anim.save(path, writer=PillowWriter(fps=12), dpi=70)
+    plt.close(fig)
+    return path
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["setup", "run", "post"])
-    ap.add_argument("--case", required=True)
+    ap.add_argument("cmd", choices=["setup", "run", "post", "table", "gif"])
+    ap.add_argument("--case")
     ap.add_argument("--np", type=int, default=1)
     a = ap.parse_args()
     if a.cmd in ("setup", "run"):
@@ -371,6 +476,10 @@ if __name__ == "__main__":
             print(a.case, "rc", rc, "wall min", wall / 60)
             r = post(a.case)
             print({k: v for k, v in r.items() if k != "series"})
+    if a.cmd == "table":
+        table()
+    if a.cmd == "gif":
+        print(animate(a.case))
     if a.cmd == "post":
         r = post(a.case)
         print({k: v for k, v in r.items() if k != "series"})

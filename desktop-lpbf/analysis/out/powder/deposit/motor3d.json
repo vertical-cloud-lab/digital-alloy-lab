@@ -1,0 +1,802 @@
+{
+ "geom": {
+  "t3": {
+   "arm_l": 0.055,
+   "hop_len": 0.057,
+   "hop_x": 0.03,
+   "hop_h": 0.095,
+   "m_shell": 0.135,
+   "powder_full": 0.175,
+   "z_arm": 0.091,
+   "z_slit": 0.001,
+   "x_cord": -0.017,
+   "cord_len": 0.057
+  },
+  "d40": {
+   "arm_l": 0.069,
+   "hop_len": 0.046,
+   "hop_x": 0.02,
+   "hop_h": 0.035,
+   "m_shell": 0.045,
+   "powder_full": 0.042,
+   "z_arm": 0.031,
+   "z_slit": 0.002,
+   "x_cord": -0.012,
+   "cord_len": 0.046
+  }
+ },
+ "modes": {
+  "t3_fill1": [
+   105.18513852724378,
+   146.58967941618204,
+   433.93877797719506,
+   746.0924939122444
+  ],
+  "t3_fill0.5": [
+   115.64672896866261,
+   151.90573299388006,
+   541.5375179565822,
+   804.5558223049143
+  ],
+  "t3_fill0.25": [
+   127.44585801780187,
+   166.47844596339635,
+   597.3261840234549,
+   871.4036312986508
+  ],
+  "t3_fill0": [
+   150.78852913124862,
+   202.82781635536193,
+   644.4378817750548,
+   994.326565685602
+  ],
+  "d40_fill1": [
+   204.51268560680043,
+   395.4381254924759,
+   773.4537620274291,
+   1339.7979579664031
+  ],
+  "d40_fill0.5": [
+   228.40172419267293,
+   435.95032717204396,
+   812.5654534394814,
+   1377.6025636381235
+  ],
+  "d40_fill0.25": [
+   245.4582502296161,
+   472.37596723790637,
+   834.8743467994523,
+   1427.5878264778667
+  ],
+  "d40_fill0": [
+   268.30933464721414,
+   529.3744036703323,
+   863.6665055524129,
+   1512.0096945126622
+  ]
+ },
+ "cases": {
+  "t3_fill1_12V": {
+   "freq_hz": 169.6977761666812,
+   "near": {
+    "amp_x_um": 59.62653032073672,
+    "amp_z_um": 18.869582489824953,
+    "Gamma_z": 2.186781154416365,
+    "Gamma_x": 6.910071957285401,
+    "cord_gap_min_um": 11.855448192739615,
+    "cord_gap_max_um": 69.99743965073631,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "mid": {
+    "amp_x_um": 59.72692682438313,
+    "amp_z_um": 41.74002721631792,
+    "Gamma_z": 4.8372191038508205,
+    "Gamma_x": 6.921706829559953,
+    "cord_gap_min_um": -10.465790282255837,
+    "cord_gap_max_um": 92.55787984562166,
+    "cord_contact_fraction": 0.11,
+    "cord_force_peak_N": 0.631302927393943
+   },
+   "far": {
+    "amp_x_um": 61.409350320800385,
+    "amp_z_um": 64.63536291322764,
+    "Gamma_z": 7.49054164837644,
+    "Gamma_x": 7.116681572519762,
+    "cord_gap_min_um": -33.014083507974554,
+    "cord_gap_max_um": 115.42481771317944,
+    "cord_contact_fraction": 0.271,
+    "cord_force_peak_N": 1.7879100623275017
+   },
+   "fill": 1.0,
+   "volts": 12.0,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "t3"
+  },
+  "t3_fill0.5_12V": {
+   "freq_hz": 169.47993339228367,
+   "near": {
+    "amp_x_um": 76.22661569924003,
+    "amp_z_um": 27.14603182081554,
+    "Gamma_z": 3.137860646220017,
+    "Gamma_x": 8.81117723489047,
+    "cord_gap_min_um": 4.2807041889403,
+    "cord_gap_max_um": 83.07071171881505,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "mid": {
+    "amp_x_um": 80.28575431429257,
+    "amp_z_um": 58.00549477676803,
+    "Gamma_z": 6.704963750354617,
+    "Gamma_x": 9.280380667708915,
+    "cord_gap_min_um": -23.91116541762387,
+    "cord_gap_max_um": 116.13631147009025,
+    "cord_contact_fraction": 0.223,
+    "cord_force_peak_N": 1.2890924275872857
+   },
+   "far": {
+    "amp_x_um": 85.34105709409579,
+    "amp_z_um": 88.86495773272746,
+    "Gamma_z": 10.272066854490019,
+    "Gamma_x": 9.864732581542139,
+    "cord_gap_min_um": -52.10303502418804,
+    "cord_gap_max_um": 149.5612136175067,
+    "cord_contact_fraction": 0.304,
+    "cord_force_peak_N": 2.7301317650914076
+   },
+   "fill": 0.5,
+   "volts": 12.0,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "t3"
+  },
+  "t3_fill0.25_12V": {
+   "freq_hz": 169.08416568263152,
+   "near": {
+    "amp_x_um": 99.01337832523782,
+    "amp_z_um": 49.74997300855044,
+    "Gamma_z": 5.723865980576476,
+    "Gamma_x": 11.391751061259319,
+    "cord_gap_min_um": -20.576563169004167,
+    "cord_gap_max_um": 110.93448215665654,
+    "cord_contact_fraction": 0.246,
+    "cord_force_peak_N": 1.0838216316275522
+   },
+   "mid": {
+    "amp_x_um": 100.3744400833864,
+    "amp_z_um": 100.87675433590599,
+    "Gamma_z": 11.606137399813766,
+    "Gamma_x": 11.548344816467814,
+    "cord_gap_min_um": -68.59828263365401,
+    "cord_gap_max_um": 164.5804079759577,
+    "cord_contact_fraction": 0.3535,
+    "cord_force_peak_N": 3.5177145429211767
+   },
+   "far": {
+    "amp_x_um": 102.36157445357719,
+    "amp_z_um": 152.00353566325458,
+    "Gamma_z": 17.48840881905026,
+    "Gamma_x": 11.776969881619397,
+    "cord_gap_min_um": -116.8523029145258,
+    "cord_gap_max_um": 218.4352074260115,
+    "cord_contact_fraction": 0.3935,
+    "cord_force_peak_N": 5.9516074542148
+   },
+   "fill": 0.25,
+   "volts": 12.0,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "t3"
+  },
+  "t3_fill0_12V": {
+   "freq_hz": 159.32988744596605,
+   "near": {
+    "amp_x_um": 60.832760847476635,
+    "amp_z_um": 213.03451705949328,
+    "Gamma_z": 21.763823941248447,
+    "Gamma_x": 6.214737007030734,
+    "cord_gap_min_um": -135.7653254083752,
+    "cord_gap_max_um": 270.74302602962837,
+    "cord_contact_fraction": 0.368,
+    "cord_force_peak_N": 6.917636858535884
+   },
+   "mid": {
+    "amp_x_um": 60.71210647719883,
+    "amp_z_um": 401.2259290969711,
+    "Gamma_z": 40.98965088878861,
+    "Gamma_x": 6.202410833278641,
+    "cord_gap_min_um": -304.7708795417947,
+    "cord_gap_max_um": 478.22972980935015,
+    "cord_contact_fraction": 0.403,
+    "cord_force_peak_N": 15.401312828280888
+   },
+   "far": {
+    "amp_x_um": 61.10033949247559,
+    "amp_z_um": 589.4180335381111,
+    "Gamma_z": 60.21554857299439,
+    "Gamma_x": 6.242073114815411,
+    "cord_gap_min_um": -473.77643367524206,
+    "cord_gap_max_um": 685.7164335890719,
+    "cord_contact_fraction": 0.4145,
+    "cord_force_peak_N": 23.88498879802725
+   },
+   "fill": 0.0,
+   "volts": 12.0,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "t3"
+  },
+  "t3_fill0.5_9V": {
+   "freq_hz": 121.7881584682443,
+   "near": {
+    "amp_x_um": 28.28663478273631,
+    "amp_z_um": 133.23959278858933,
+    "Gamma_z": 7.953058067195558,
+    "Gamma_x": 1.6884264222392729,
+    "cord_gap_min_um": -72.32465666755066,
+    "cord_gap_max_um": 185.8970193566056,
+    "cord_contact_fraction": 0.3355,
+    "cord_force_peak_N": 3.699356444163377
+   },
+   "mid": {
+    "amp_x_um": 28.057022317850407,
+    "amp_z_um": 251.8825226709917,
+    "Gamma_z": 15.034842774494402,
+    "Gamma_x": 1.6747208770032784,
+    "cord_gap_min_um": -179.16378545469573,
+    "cord_gap_max_um": 316.3811165862468,
+    "cord_contact_fraction": 0.387,
+    "cord_force_peak_N": 9.055722654798966
+   },
+   "far": {
+    "amp_x_um": 28.49376984621318,
+    "amp_z_um": 370.5321207084847,
+    "Gamma_z": 22.117025503308675,
+    "Gamma_x": 1.7007902936164363,
+    "cord_gap_min_um": -286.0029142418131,
+    "cord_gap_max_um": 446.86521381590177,
+    "cord_contact_fraction": 0.405,
+    "cord_force_peak_N": 14.41241494210347
+   },
+   "fill": 0.5,
+   "volts": 9.0,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "t3"
+  },
+  "t3_fill0.5_7.5V": {
+   "freq_hz": 103.11517265056825,
+   "near": {
+    "amp_x_um": 22.747555113869392,
+    "amp_z_um": 36.67898574919587,
+    "Gamma_z": 1.5694706331425414,
+    "Gamma_x": 0.9733535155832972,
+    "cord_gap_min_um": 7.7449075425744764,
+    "cord_gap_max_um": 78.1883232022373,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "mid": {
+    "amp_x_um": 21.43474882876104,
+    "amp_z_um": 67.78179443468757,
+    "Gamma_z": 2.90034017173659,
+    "Gamma_x": 0.9171793638340852,
+    "cord_gap_min_um": -21.12539630702407,
+    "cord_gap_max_um": 111.33294981044591,
+    "cord_contact_fraction": 0.231,
+    "cord_force_peak_N": 1.083036643004597
+   },
+   "far": {
+    "amp_x_um": 20.23592560769391,
+    "amp_z_um": 98.88460312017233,
+    "Gamma_z": 4.231209710330343,
+    "Gamma_x": 0.8658824754015728,
+    "cord_gap_min_um": -49.995700156608734,
+    "cord_gap_max_um": 144.587079886434,
+    "cord_contact_fraction": 0.3125,
+    "cord_force_peak_N": 2.5256445743443914
+   },
+   "fill": 0.5,
+   "volts": 7.5,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "t3"
+  },
+  "t3_fill0.5_6V": {
+   "freq_hz": 80.48535846933807,
+   "near": {
+    "amp_x_um": 8.941249131602177,
+    "amp_z_um": 14.250007207818049,
+    "Gamma_z": 0.3714835427862457,
+    "Gamma_x": 0.23308948942283442,
+    "cord_gap_min_um": 27.42843150043025,
+    "cord_gap_max_um": 56.33300331392584,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "mid": {
+    "amp_x_um": 7.565742114072159,
+    "amp_z_um": 25.804282494934494,
+    "Gamma_z": 0.672692030290078,
+    "Gamma_x": 0.19723138685857372,
+    "cord_gap_min_um": 17.639481809593704,
+    "cord_gap_max_um": 69.52954520915596,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "far": {
+    "amp_x_um": 6.192691881382326,
+    "amp_z_um": 37.35855778205094,
+    "Gamma_z": 0.9739005177939102,
+    "Gamma_x": 0.16143733023639473,
+    "cord_gap_min_um": 7.820265582188481,
+    "cord_gap_max_um": 82.77033651241268,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "fill": 0.5,
+   "volts": 6.0,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "t3"
+  },
+  "t3_fill1_7.5V": {
+   "freq_hz": 102.72415099682665,
+   "near": {
+    "amp_x_um": 29.541793419569753,
+    "amp_z_um": 53.92486145553571,
+    "Gamma_z": 2.2899441398318694,
+    "Gamma_x": 1.2545058975635601,
+    "cord_gap_min_um": -6.7568789859623655,
+    "cord_gap_max_um": 93.3924691138582,
+    "cord_contact_fraction": 0.1515,
+    "cord_force_peak_N": 0.3847166216003595
+   },
+   "mid": {
+    "amp_x_um": 29.416756533388668,
+    "amp_z_um": 100.45948580483798,
+    "Gamma_z": 4.266058448736097,
+    "Gamma_x": 1.2491961484599987,
+    "cord_gap_min_um": -51.60184776552116,
+    "cord_gap_max_um": 141.47916438324467,
+    "cord_contact_fraction": 0.3135,
+    "cord_force_peak_N": 2.6331820434468116
+   },
+   "far": {
+    "amp_x_um": 29.387502304387564,
+    "amp_z_um": 146.99999105172168,
+    "Gamma_z": 6.242422492671441,
+    "Gamma_x": 1.2479538541182391,
+    "cord_gap_min_um": -96.4512882910257,
+    "cord_gap_max_um": 189.63886398175475,
+    "cord_contact_fraction": 0.359,
+    "cord_force_peak_N": 4.881647465293945
+   },
+   "fill": 1.0,
+   "volts": 7.5,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "t3"
+  },
+  "t3_fill1_6V": {
+   "freq_hz": 80.47847506640164,
+   "near": {
+    "amp_x_um": 8.824854557007555,
+    "amp_z_um": 16.322293597208215,
+    "Gamma_z": 0.4254332133714866,
+    "Gamma_x": 0.23001584975569156,
+    "cord_gap_min_um": 22.754945035814956,
+    "cord_gap_max_um": 55.70363197210545,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "mid": {
+    "amp_x_um": 7.421281280914384,
+    "amp_z_um": 29.6944444044267,
+    "Gamma_z": 0.7739722868615092,
+    "Gamma_x": 0.1934323460039397,
+    "cord_gap_min_um": 8.731716698977511,
+    "cord_gap_max_um": 68.32363877502964,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "far": {
+    "amp_x_um": 6.027380205869338,
+    "amp_z_um": 43.066595211645186,
+    "Gamma_z": 1.122511360351532,
+    "Gamma_x": 0.15710094380567183,
+    "cord_gap_min_um": -5.306734360095465,
+    "cord_gap_max_um": 80.9911813487318,
+    "cord_contact_fraction": 0.1535,
+    "cord_force_peak_N": 0.2851380483755013
+   },
+   "fill": 1.0,
+   "volts": 6.0,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "t3"
+  },
+  "t3_fill0.5_12V_k0.5": {
+   "freq_hz": 169.5350566246174,
+   "near": {
+    "amp_x_um": 43.96471076199108,
+    "amp_z_um": 36.99526872676107,
+    "Gamma_z": 4.279134595578237,
+    "Gamma_x": 5.085269583949248,
+    "cord_gap_min_um": 10.642017276298288,
+    "cord_gap_max_um": 94.82306031016903,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "mid": {
+    "amp_x_um": 36.97948991062036,
+    "amp_z_um": 75.28995690666423,
+    "Gamma_z": 8.708569241067602,
+    "Gamma_x": 4.277309506037095,
+    "cord_gap_min_um": -10.052499609945508,
+    "cord_gap_max_um": 148.8755855562229,
+    "cord_contact_fraction": 0.1515,
+    "cord_force_peak_N": 0.5351095812568895
+   },
+   "far": {
+    "amp_x_um": 41.58697062062287,
+    "amp_z_um": 115.9434138320939,
+    "Gamma_z": 13.410835772615135,
+    "Gamma_x": 4.810243331987905,
+    "cord_gap_min_um": -32.006807210728276,
+    "cord_gap_max_um": 203.94355197110744,
+    "cord_contact_fraction": 0.463,
+    "cord_force_peak_N": 1.6354578457328717
+   },
+   "fill": 0.5,
+   "volts": 12.0,
+   "k_scale": 0.5,
+   "zeta": 0.03,
+   "hopper": "t3"
+  },
+  "t3_fill0.5_12V_k2": {
+   "freq_hz": 164.88851803149677,
+   "near": {
+    "amp_x_um": 26.54236251895489,
+    "amp_z_um": 129.58044571164535,
+    "Gamma_z": 14.177871250605994,
+    "Gamma_x": 2.9040971144524583,
+    "cord_gap_min_um": -75.40846824915907,
+    "cord_gap_max_um": 176.93352288197957,
+    "cord_contact_fraction": 0.36,
+    "cord_force_peak_N": 3.9384983516017416
+   },
+   "mid": {
+    "amp_x_um": 25.662700778932788,
+    "amp_z_um": 244.74549580530413,
+    "Gamma_z": 26.778501259480436,
+    "Gamma_x": 2.8078501010576233,
+    "cord_gap_min_um": -183.84373874158314,
+    "cord_gap_max_um": 298.877239975433,
+    "cord_contact_fraction": 0.412,
+    "cord_force_peak_N": 9.451579787156332
+   },
+   "far": {
+    "amp_x_um": 25.118119913778198,
+    "amp_z_um": 359.9168923550597,
+    "Gamma_z": 39.379825657365075,
+    "Gamma_x": 2.748265513666352,
+    "cord_gap_min_um": -292.2790092340072,
+    "cord_gap_max_um": 420.8209570688864,
+    "cord_contact_fraction": 0.43,
+    "cord_force_peak_N": 14.96479535392596
+   },
+   "fill": 0.5,
+   "volts": 12.0,
+   "k_scale": 2.0,
+   "zeta": 0.03,
+   "hopper": "t3"
+  },
+  "t3_fill0.5_12V_z0.01": {
+   "freq_hz": 169.42397436455562,
+   "near": {
+    "amp_x_um": 84.38280982043868,
+    "amp_z_um": 30.619924798892807,
+    "Gamma_z": 3.5370775322093646,
+    "Gamma_x": 9.747526902200681,
+    "cord_gap_min_um": 1.2848577034141007,
+    "cord_gap_max_um": 87.98575203571187,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "mid": {
+    "amp_x_um": 90.16618704575215,
+    "amp_z_um": 64.60956334488482,
+    "Gamma_z": 7.463409409853067,
+    "Gamma_x": 10.415596917992728,
+    "cord_gap_min_um": -29.72950160544222,
+    "cord_gap_max_um": 124.92375439528298,
+    "cord_contact_fraction": 0.2155,
+    "cord_force_peak_N": 1.5851452998863924
+   },
+   "far": {
+    "amp_x_um": 96.83635968005554,
+    "amp_z_um": 98.61411491847439,
+    "Gamma_z": 11.391463974119905,
+    "Gamma_x": 11.186105595453796,
+    "cord_gap_min_um": -60.743860914298544,
+    "cord_gap_max_um": 161.861756754868,
+    "cord_contact_fraction": 0.3,
+    "cord_force_peak_N": 3.169207814410059
+   },
+   "fill": 0.5,
+   "volts": 12.0,
+   "k_scale": 1.0,
+   "zeta": 0.01,
+   "hopper": "t3"
+  },
+  "t3_fill0.5_12V_z0.1": {
+   "freq_hz": 169.56104861059092,
+   "near": {
+    "amp_x_um": 54.26481128980887,
+    "amp_z_um": 22.64645215447475,
+    "Gamma_z": 2.6202521790956843,
+    "Gamma_x": 6.2785768411076575,
+    "cord_gap_min_um": 10.008763130940869,
+    "cord_gap_max_um": 74.59916096870685,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "mid": {
+    "amp_x_um": 54.139487724126894,
+    "amp_z_um": 49.351804237374175,
+    "Gamma_z": 5.710129415115998,
+    "Gamma_x": 6.264076585445963,
+    "cord_gap_min_um": -14.767636040078946,
+    "cord_gap_max_um": 102.71332622369285,
+    "cord_contact_fraction": 0.2185,
+    "cord_force_peak_N": 0.8230514314202928
+   },
+   "far": {
+    "amp_x_um": 55.233118381811394,
+    "amp_z_um": 76.06873530590502,
+    "Gamma_z": 8.80134636925752,
+    "Gamma_x": 6.390612437259618,
+    "cord_gap_min_um": -39.72222067298418,
+    "cord_gap_max_um": 130.97655191141195,
+    "cord_contact_fraction": 0.313,
+    "cord_force_peak_N": 2.0982264642978965
+   },
+   "fill": 0.5,
+   "volts": 12.0,
+   "k_scale": 1.0,
+   "zeta": 0.1,
+   "hopper": "t3"
+  },
+  "d40_fill1_12V": {
+   "freq_hz": 168.9135472882004,
+   "near": {
+    "amp_x_um": 8.407823547804275,
+    "amp_z_um": 109.91238437753348,
+    "Gamma_z": 12.620202501791406,
+    "Gamma_x": 0.9653910828478869,
+    "cord_gap_min_um": -63.82617556247212,
+    "cord_gap_max_um": 155.11192111973017,
+    "cord_contact_fraction": 0.3215,
+    "cord_force_peak_N": 2.6201270645869554
+   },
+   "mid": {
+    "amp_x_um": 12.586304564542454,
+    "amp_z_um": 163.33919705575906,
+    "Gamma_z": 18.754699527244927,
+    "Gamma_x": 1.4451666502670752,
+    "cord_gap_min_um": -114.35182609553969,
+    "cord_gap_max_um": 211.1779550031302,
+    "cord_contact_fraction": 0.3585,
+    "cord_force_peak_N": 4.667941544509133
+   },
+   "far": {
+    "amp_x_um": 20.23254847305627,
+    "amp_z_um": 216.76600973398288,
+    "Gamma_z": 24.889196552698248,
+    "Gamma_x": 2.3231127256800086,
+    "cord_gap_min_um": -164.94382343807376,
+    "cord_gap_max_um": 267.2647391814847,
+    "cord_contact_fraction": 0.374,
+    "cord_force_peak_N": 6.722605060611221
+   },
+   "fill": 1.0,
+   "volts": 12.0,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "d40"
+  },
+  "d40_fill1_7.5V": {
+   "freq_hz": 103.23283701796392,
+   "near": {
+    "amp_x_um": 0.8854433804529261,
+    "amp_z_um": 33.90628506340712,
+    "Gamma_z": 1.4541414820398761,
+    "Gamma_x": 0.03797407905662296,
+    "cord_gap_min_um": 16.54046737237746,
+    "cord_gap_max_um": 82.77588269995316,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "mid": {
+    "amp_x_um": 2.1397035296851286,
+    "amp_z_um": 50.4433814896739,
+    "Gamma_z": 2.1633692214090763,
+    "Gamma_x": 0.09176563153302382,
+    "cord_gap_min_um": 4.2625586348081175,
+    "cord_gap_max_um": 103.48439102837888,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "far": {
+    "amp_x_um": 4.795681577420782,
+    "amp_z_um": 66.98047791593893,
+    "Gamma_z": 2.872596960778202,
+    "Gamma_x": 0.20567276843632,
+    "cord_gap_min_um": -8.059614277593667,
+    "cord_gap_max_um": 124.19377986153276,
+    "cord_contact_fraction": 0.1365,
+    "cord_force_peak_N": 0.34597562424744477
+   },
+   "fill": 1.0,
+   "volts": 7.5,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "d40"
+  },
+  "d40_fill0.5_12V": {
+   "freq_hz": 169.41625736557052,
+   "near": {
+    "amp_x_um": 8.25355456038885,
+    "amp_z_um": 90.77712122598606,
+    "Gamma_z": 10.485214081686674,
+    "Gamma_x": 0.9533270644826881,
+    "cord_gap_min_um": -50.95945543725544,
+    "cord_gap_max_um": 130.94523433755137,
+    "cord_contact_fraction": 0.2965,
+    "cord_force_peak_N": 2.088022375251619
+   },
+   "mid": {
+    "amp_x_um": 13.083912191364515,
+    "amp_z_um": 134.0031122505046,
+    "Gamma_z": 15.478033458023097,
+    "Gamma_x": 1.5112576660249446,
+    "cord_gap_min_um": -93.97162453336608,
+    "cord_gap_max_um": 174.05571346089204,
+    "cord_contact_fraction": 0.3365,
+    "cord_force_peak_N": 3.8264648285133664
+   },
+   "far": {
+    "amp_x_um": 21.532801763020437,
+    "amp_z_um": 177.22910327502146,
+    "Gamma_z": 20.47085283435932,
+    "Gamma_x": 2.4871469067820398,
+    "cord_gap_min_um": -137.0951517030446,
+    "cord_gap_max_um": 217.2411618058238,
+    "cord_contact_fraction": 0.357,
+    "cord_force_peak_N": 5.568378856983818
+   },
+   "fill": 0.5,
+   "volts": 12.0,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "d40"
+  },
+  "d40_fill0.5_7.5V": {
+   "freq_hz": 103.24970168319307,
+   "near": {
+    "amp_x_um": 1.0835415563366433,
+    "amp_z_um": 27.154173536256266,
+    "Gamma_z": 1.1649436798729438,
+    "Gamma_x": 0.04648511530828546,
+    "cord_gap_min_um": 14.482477830557695,
+    "cord_gap_max_um": 69.0850987467034,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "mid": {
+    "amp_x_um": 2.1100509184230436,
+    "amp_z_um": 39.786024811543435,
+    "Gamma_z": 1.7068638855677618,
+    "Gamma_x": 0.09052348724018362,
+    "cord_gap_min_um": 2.9210488449049286,
+    "cord_gap_max_um": 82.69657453045971,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "far": {
+    "amp_x_um": 4.71843985949381,
+    "amp_z_um": 52.41787608682887,
+    "Gamma_z": 2.248784091262505,
+    "Gamma_x": 0.20242621952160236,
+    "cord_gap_min_um": -8.667460793180153,
+    "cord_gap_max_um": 96.32125496038768,
+    "cord_contact_fraction": 0.193,
+    "cord_force_peak_N": 0.35264897902617004
+   },
+   "fill": 0.5,
+   "volts": 7.5,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "d40"
+  },
+  "d40_fill0_12V": {
+   "freq_hz": 169.71483934220197,
+   "near": {
+    "amp_x_um": 6.58081252976245,
+    "amp_z_um": 77.0561709425837,
+    "Gamma_z": 8.931775290872583,
+    "Gamma_x": 0.7627985926136145,
+    "cord_gap_min_um": -44.5020297045064,
+    "cord_gap_max_um": 112.08332280236873,
+    "cord_contact_fraction": 0.261,
+    "cord_force_peak_N": 1.8110452411215996
+   },
+   "mid": {
+    "amp_x_um": 9.861869305304339,
+    "amp_z_um": 113.08944679750202,
+    "Gamma_z": 13.108483255896775,
+    "Gamma_x": 1.1431141660096948,
+    "cord_gap_min_um": -84.88015911460427,
+    "cord_gap_max_um": 143.58741709040956,
+    "cord_contact_fraction": 0.2995,
+    "cord_force_peak_N": 3.440651775703118
+   },
+   "far": {
+    "amp_x_um": 18.37629614383858,
+    "amp_z_um": 149.1466606635076,
+    "Gamma_z": 17.28796593621406,
+    "Gamma_x": 2.130042874276659,
+    "cord_gap_min_um": -125.37908604952884,
+    "cord_gap_max_um": 175.12438555740232,
+    "cord_contact_fraction": 0.3175,
+    "cord_force_peak_N": 5.073145269371277
+   },
+   "fill": 0.0,
+   "volts": 12.0,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "d40"
+  },
+  "d40_fill0_7.5V": {
+   "freq_hz": 103.25530622394372,
+   "near": {
+    "amp_x_um": 1.252064243283766,
+    "amp_z_um": 26.09900646308519,
+    "Gamma_z": 1.1197974193569926,
+    "Gamma_x": 0.05372075410155626,
+    "cord_gap_min_um": 14.41913672503733,
+    "cord_gap_max_um": 66.91959086779244,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "mid": {
+    "amp_x_um": 1.9197162997744397,
+    "amp_z_um": 38.15156830425451,
+    "Gamma_z": 1.6369216120143457,
+    "Gamma_x": 0.08236686562860275,
+    "cord_gap_min_um": 2.80652257366062,
+    "cord_gap_max_um": 79.32736718411863,
+    "cord_contact_fraction": 0.0,
+    "cord_force_peak_N": 0.0
+   },
+   "far": {
+    "amp_x_um": 4.458652249570435,
+    "amp_z_um": 50.20413014542209,
+    "Gamma_z": 2.1540458046716244,
+    "Gamma_x": 0.19130181411085875,
+    "cord_gap_min_um": -8.84890060396704,
+    "cord_gap_max_um": 91.74213831362489,
+    "cord_contact_fraction": 0.168,
+    "cord_force_peak_N": 0.36012951064447796
+   },
+   "fill": 0.0,
+   "volts": 7.5,
+   "k_scale": 1.0,
+   "zeta": 0.03,
+   "hopper": "d40"
+  }
+ }
+}

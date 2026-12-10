@@ -279,7 +279,21 @@ if __name__ == "__main__":
     main()
 
 
-def dem_motion(fill=0.5, volts=V_RATED, t_end=0.6, t_stage=0.05, motor=True, path=None, dz_plate=40e-6, hopper="t3"):
+def dem_motion(fill=0.5, volts=V_RATED, t_end=0.6, t_stage=0.05, motor=True, path=None, dz_plate=40e-6, hopper="t3",
+               pos="mid", model="3d"):
+    """The DEM's boundary motion. model '3d' (default since 15:10 UTC): the arm as drawn, at one place along the slit;
+    'planar': the first-pass model (a 70 mm arm, the hopper on its tip)."""
+    if model == "3d":
+        tab, info = dem_motion3d(fill=fill, volts=volts, t_end=t_end, t_stage=t_stage, motor=motor, dz_plate=dz_plate,
+                                 hopper=hopper, pos=pos)
+        if path:
+            np.savetxt(path, tab, delimiter=",", header="t_s,v_stage_m_s,x_slit_vib_m,z_slit_vib_m,x_cord_vib_m,cord_gap_m",
+                       fmt="%.7e")
+        return tab, info
+    return dem_motion_planar(fill, volts, t_end, t_stage, motor, path, dz_plate)
+
+
+def dem_motion_planar(fill=0.5, volts=V_RATED, t_end=0.6, t_stage=0.05, motor=True, path=None, dz_plate=40e-6):
     """Motion table for the DEM boundaries, in the carriage's frame: time from motor-on, stage speed, the slit's
     vibration (x, z) about its rest position, the cord's vibration in x and the cord's gap above the floor (the floor
     40 um below the cord's rest line, as over the plate). Motor off: the hopper rides the stage rigidly (zeros)."""
@@ -340,3 +354,279 @@ def figure_gap(volts=(12.0, 9.0, 7.5, 6.0), fill=0.5):
     fig.tight_layout()
     fig.savefig(os.path.join(dem.OUT, "motor_gap.png"), dpi=150)
     return rows
+
+
+# ------------------------------------------------------- 3D model (v2) ---------------------------------------------
+# The arm as drawn (ft_model: a 16 x 8 mm bar from the carriage bracket's upright at y 92 to the hopper's +y end wall),
+# so 55 mm for the T3 (end wall at y 37) and 69 mm for the Ø40 (y 23), with the hopper hanging off its tip: the T3's
+# centre is 28.5 mm beyond the tip, so the arm's bending slope rolls the hopper and the far end of the slit moves more
+# than the near end. The arm is three rigid segments joined by hinge springs at their mid-lengths (k = EI/l each: tip
+# compliance within 3 % of the cantilever's L^3/3EI), bending in z and in x, plus torsion GJ/L about its axis. The motor
+# sits on the arm's top face 4-26 mm from the tip (ft_model: the cylinder at y = end wall + 4, 22 long), spinning about y.
+# The cord's contact with the bed is three line segments (near, middle and far thirds), each a third of K_CORD.
+GEOM = {
+    "t3": dict(arm_l=0.055, hop_len=0.057, hop_x=0.030, hop_h=0.095, m_shell=0.135, powder_full=0.175,
+               z_arm=0.091, z_slit=0.001, x_cord=-0.017, cord_len=0.057),
+    "d40": dict(arm_l=0.069, hop_len=0.046, hop_x=0.020, hop_h=0.035, m_shell=0.045, powder_full=0.042,
+                z_arm=0.031, z_slit=0.002, x_cord=-0.012, cord_len=0.046),
+}
+POS = ("near", "mid", "far")
+
+
+def mjcf3d(fill, hopper="t3", zeta=0.03, k_scale=1.0):
+    g = GEOM[hopper]
+    L, ell = g["arm_l"], g["arm_l"] / 3
+    mp = g["powder_full"] * fill
+    m = g["m_shell"] + mp
+    zc = (g["m_shell"] * 0.45 * g["hop_h"] + mp * (powder_cm_height(max(fill, 1e-3)) if hopper == "t3"
+                                                    else 0.002 + 0.5 * fill * (g["hop_h"] - 0.004))) / m
+    a, b, h = g["hop_x"], g["hop_len"], g["hop_h"]
+    Ixx = m * (b ** 2 + h ** 2) / 12 * 1.2
+    Iyy = m * (a ** 2 + h ** 2) / 12 * 1.2
+    Izz = m * (a ** 2 + b ** 2) / 12 * 1.2
+    EIz, EIx, GJ = E_AL * I_Z * k_scale, E_AL * I_X * k_scale, G_AL * J_T * k_scale
+    kbz, kbx, kt = EIz / ell, EIx / ell, GJ / L
+    m_arm = 0.016 * 0.008 * L * 2700
+    # damping: zeta at each spring with the hopper's mass at the tip (bending) or its inertia (torsion)
+    keq_z = 3 * EIz / L ** 3
+    keq_x = 3 * EIx / L ** 3
+    dz_rot = 2 * zeta * math.sqrt(keq_z * m) * L ** 2 / 3          # rotational damping giving ~zeta on the tip mode
+    dx_rot = 2 * zeta * math.sqrt(keq_x * m) * L ** 2 / 3
+    I_t = Iyy + m * (g["z_arm"] - zc) ** 2
+    dt_ = 2 * zeta * math.sqrt(kt * I_t)
+    zrel = zc - g["z_arm"]
+    yc = -b / 2
+    sites = "\n".join(
+        f'          <site name="slit_{p}" pos="0 {yy:.5f} {g["z_slit"] - g["z_arm"]:.5f}"/>\n'
+        f'          <site name="cord_{p}" pos="{g["x_cord"]} {yy:.5f} {-g["z_arm"]:.5f}"/>'
+        for p, yy in zip(POS, (-0.001, -b / 2, -b + 0.001)))
+    seg = f'<inertial pos="0 {-ell / 2:.5f} 0" mass="{m_arm / 3:.5f}" diaginertia="1e-6 1e-6 1e-6"/>'
+    xml = f"""
+<mujoco model="ft1_hopper_3d">
+  <option timestep="2e-5" gravity="0 0 -9.81" integrator="RK4"/>
+  <worldbody>
+    <body name="carriage" pos="0 0 {g['z_arm']}">
+      <joint name="stage" type="slide" axis="1 0 0" damping="200"/>
+      <inertial pos="0 0 0" mass="0.40" diaginertia="1e-4 1e-4 1e-4"/>
+      <body name="s1" pos="0 {-ell / 2:.5f} 0">
+        <joint name="tors" armature="1e-6" type="hinge" axis="0 1 0" stiffness="{kt:.6g}" damping="{dt_:.6g}"/>
+        <joint name="bz1" armature="1e-6" type="hinge" axis="1 0 0" stiffness="{kbz:.6g}" damping="{dz_rot:.6g}"/>
+        <joint name="bx1" armature="1e-6" type="hinge" axis="0 0 1" stiffness="{kbx:.6g}" damping="{dx_rot:.6g}"/>
+        {seg}
+        <body name="s2" pos="0 {-ell:.5f} 0">
+          <joint name="bz2" armature="1e-6" type="hinge" axis="1 0 0" stiffness="{kbz:.6g}" damping="{dz_rot:.6g}"/>
+          <joint name="bx2" armature="1e-6" type="hinge" axis="0 0 1" stiffness="{kbx:.6g}" damping="{dx_rot:.6g}"/>
+          {seg}
+          <body name="s3" pos="0 {-ell:.5f} 0">
+            <joint name="bz3" armature="1e-6" type="hinge" axis="1 0 0" stiffness="{kbz:.6g}" damping="{dz_rot:.6g}"/>
+            <joint name="bx3" armature="1e-6" type="hinge" axis="0 0 1" stiffness="{kbx:.6g}" damping="{dx_rot:.6g}"/>
+            {seg}
+            <body name="motor" pos="0 {ell / 2 - 0.004 - 0.011:.5f} {Z_MOTOR - Z_ARM:.5f}">
+              <inertial pos="0 0 0" mass="{M_MOTOR - M_E:.6f}" diaginertia="2e-6 2e-6 2e-6"/>
+              <body name="rotor" pos="0 0 0">
+                <joint name="rot" type="hinge" axis="0 1 0" damping="0" frictionloss="{TAU_F:.6g}"/>
+                <inertial pos="{E_CW:.6f} 0 0" mass="{M_E:.6f}" diaginertia="{J_ROTOR:.6g} {J_ROTOR:.6g} {J_ROTOR:.6g}"/>
+              </body>
+            </body>
+            <body name="hopper" pos="0 {-ell / 2:.5f} 0">
+              <inertial pos="0 {yc:.5f} {zrel:.5f}" mass="{m:.6f}" diaginertia="{Ixx:.6g} {Iyy:.6g} {Izz:.6g}"/>
+{sites}
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="servo" joint="stage" kp="2.0e6" kv="2.0e3"/>
+    <motor name="dc" joint="rot" gear="1" ctrllimited="false"/>
+  </actuator>
+</mujoco>
+"""
+    info = dict(hopper=hopper, m=m, zc=zc, arm_l=L, kbz=kbz, kbx=kbx, kt=kt, keq_z=keq_z, keq_x=keq_x)
+    return xml, info
+
+
+def simulate3d(fill, hopper="t3", t_end=0.6, zeta=0.03, volts=V_RATED, k_scale=1.0, stage=False, t_stage=0.05,
+               record_every=5, cord=True, dz_plate=40e-6):
+    """Columns: t, x_cmd, x_carriage, then for near/mid/far: slit x, slit z, cord x, cord gap, cord force; rotor speed."""
+    import mujoco
+    g = GEOM[hopper]
+    xml, info = mjcf3d(fill, hopper, zeta, k_scale)
+    model = mujoco.MjModel.from_xml_string(xml)
+    data = mujoco.MjData(model)
+    jst = model.joint("stage").qposadr[0]
+    vrot = model.joint("rot").dofadr[0]
+    sid = {p: model.site(f"slit_{p}").id for p in POS}
+    cid = {p: model.site(f"cord_{p}").id for p in POS}
+    hid = model.body("hopper").id
+    data.qpos[jst] = X0 if stage else 0.0
+    # settle under gravity with the motor off and no cord contact, then take the cord's rest line as the powder plane
+    for _ in range(int(0.15 / model.opt.timestep)):
+        data.ctrl[0] = data.qpos[jst]
+        mujoco.mj_step(model, data)
+    data.qvel[:] = 0.0
+    mujoco.mj_forward(model, data)
+    z_ref = {p: float(data.site_xpos[cid[p]][2]) for p in POS}
+    t0 = data.time
+    kc = K_CORD * g["cord_len"] / 0.057 / 3
+    cc = 2 * ZETA_CORD * math.sqrt(kc * info["m"] / 3)
+    n = int(t_end / model.opt.timestep)
+    rec = []
+    for i in range(n):
+        t = data.time - t0
+        xs = float(stage_profile(np.array([t]), t_stage)[0]) if stage else 0.0
+        data.ctrl[0] = xs
+        w = data.qvel[vrot]
+        data.ctrl[1] = KE * (volts - KE * w) / RA
+        data.xfrc_applied[hid] = 0.0
+        forces = {}
+        gaps = {}
+        for p in POS:
+            pc = data.site_xpos[cid[p]]
+            floor = z_ref[p] - (dz_plate if (not stage) or abs(pc[0]) < 0.056 else 0.0)
+            pen = floor - pc[2]
+            gaps[p] = -pen
+            fz = 0.0
+            if cord and pen > 0:
+                vel = np.zeros(6)
+                mujoco.mj_objectVelocity(model, data, mujoco.mjtObj.mjOBJ_SITE, cid[p], vel, 0)
+                fz = max(0.0, kc * pen - cc * vel[5])
+                fx = -MU_CORD * fz * math.tanh(vel[3] / 1e-3)
+                f = np.array([fx, 0.0, fz])
+                com = data.xipos[hid]
+                data.xfrc_applied[hid, :3] += f
+                data.xfrc_applied[hid, 3:] += np.cross(pc - com, f)
+            forces[p] = fz
+        mujoco.mj_step(model, data)
+        if i % record_every == 0:
+            row = [t, xs, data.qpos[jst]]
+            for p in POS:
+                s_ = data.site_xpos[sid[p]]
+                c_ = data.site_xpos[cid[p]]
+                row += [s_[0], s_[2], c_[0], gaps[p], forces[p]]
+            row.append(data.qvel[vrot])
+            rec.append(row)
+    return np.array(rec), info
+
+
+def steady3d(a, t0=0.3):
+    s = a[:, 0] > t0
+    w = a[s, -1]
+    out = dict(freq_hz=float(np.mean(w) / 2 / math.pi))
+    om = 2 * math.pi * out["freq_hz"]
+    for k, p in enumerate(POS):
+        c = 3 + 5 * k
+        xr = a[s, c] - a[s, 2]
+        zr = a[s, c + 1]
+        gap = a[s, c + 3]
+        out[p] = dict(amp_x_um=float(0.5 * np.ptp(xr) * 1e6), amp_z_um=float(0.5 * np.ptp(zr) * 1e6),
+                      Gamma_z=float(0.5 * np.ptp(zr) * om ** 2 / 9.81), Gamma_x=float(0.5 * np.ptp(xr) * om ** 2 / 9.81),
+                      cord_gap_min_um=float(gap.min() * 1e6), cord_gap_max_um=float(gap.max() * 1e6),
+                      cord_contact_fraction=float(np.mean(gap < 0)), cord_force_peak_N=float(a[s, c + 4].max()))
+    return out
+
+
+def modes3d(fill, hopper="t3"):
+    """Natural frequencies of the structure (motor locked) from MuJoCo's linearisation."""
+    import mujoco
+    xml, info = mjcf3d(fill, hopper)
+    model = mujoco.MjModel.from_xml_string(xml)
+    data = mujoco.MjData(model)
+    mujoco.mj_forward(model, data)
+    nv = model.nv
+    M = np.zeros((nv, nv))
+    mujoco.mj_fullM(model, data, M)
+    # stiffness: the joints' springs (diagonal in joint space); drop the stage and the rotor
+    K = np.diag([model.jnt_stiffness[j] for j in range(model.njnt)])
+    keep = [model.jnt_dofadr[j] for j in range(model.njnt) if model.joint(j).name not in ("stage", "rot")]
+    Mk, Kk = M[np.ix_(keep, keep)], K[np.ix_(keep, keep)]
+    ev = np.linalg.eigvals(np.linalg.solve(Mk, Kk))
+    return sorted(float(np.sqrt(max(e.real, 0)) / 2 / math.pi) for e in ev)
+
+
+def dem_motion3d(fill=0.5, volts=V_RATED, t_end=0.6, t_stage=0.05, motor=True, dz_plate=40e-6, hopper="t3", pos="mid"):
+    """dem_motion's table from the 3D model at one place along the slit (near / mid / far from the arm)."""
+    a, info = simulate3d(fill, hopper, t_end=t_end, volts=volts if motor else 0.0, stage=True, t_stage=t_stage,
+                         record_every=2, dz_plate=dz_plate)
+    k = 3 + 5 * POS.index(pos)
+    t = a[:, 0]
+    xc = a[:, 2]
+    vs = np.gradient(stage_profile(t, t_stage), t)
+    xs = a[:, k] - xc
+    zs = a[:, k + 1]
+    xcd = a[:, k + 2] - xc
+    gap = a[:, k + 3]
+    tab = np.c_[t, vs, xs - xs[0], zs - zs[0], xcd - xcd[0], gap]
+    return tab, info
+
+
+def main3d():
+    """motor3d.json and motor3d.png: fills, voltages, stiffness and damping, both hoppers; near / mid / far."""
+    out = dict(geom=GEOM, modes={}, cases={})
+    for hop in ("t3", "d40"):
+        for fill in (1.0, 0.5, 0.25, 0.0):
+            out["modes"][f"{hop}_fill{fill:g}"] = modes3d(fill, hop)[:4]
+    runs = [("t3", f, 12.0, 1.0, 0.03) for f in (1.0, 0.5, 0.25, 0.0)]
+    runs += [("t3", 0.5, v, 1.0, 0.03) for v in (9.0, 7.5, 6.0)]
+    runs += [("t3", 1.0, v, 1.0, 0.03) for v in (7.5, 6.0)]
+    runs += [("t3", 0.5, 12.0, k, 0.03) for k in (0.5, 2.0)]
+    runs += [("t3", 0.5, 12.0, 1.0, z) for z in (0.01, 0.10)]
+    runs += [("d40", f, v, 1.0, 0.03) for f in (1.0, 0.5, 0.0) for v in (12.0, 7.5)]
+    for hop, fill, v, k, z in runs:
+        a, info = simulate3d(fill, hop, t_end=0.5, volts=v, k_scale=k, zeta=z)
+        key = f"{hop}_fill{fill:g}_{v:g}V" + (f"_k{k:g}" if k != 1.0 else "") + (f"_z{z:g}" if z != 0.03 else "")
+        out["cases"][key] = dict(steady3d(a), fill=fill, volts=v, k_scale=k, zeta=z, hopper=hop)
+        print(key, round(out["cases"][key]["freq_hz"], 1),
+              {p: (round(out["cases"][key][p]["cord_gap_min_um"]), round(out["cases"][key][p]["cord_gap_max_um"]))
+               for p in POS}, flush=True)
+    dem.save_json("motor3d.json", out)
+    figure3d(out)
+    return out
+
+
+def figure3d(out):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(1, 3, figsize=(15, 3.8))
+    cols = dict(near="#1f77b4", mid="#2ca02c", far="#d62728")
+    volts = (6.0, 7.5, 9.0, 12.0)
+    for p in POS:
+        lo = [out["cases"][f"t3_fill0.5_{v:g}V"][p]["cord_gap_min_um"] for v in volts]
+        hi = [out["cases"][f"t3_fill0.5_{v:g}V"][p]["cord_gap_max_um"] for v in volts]
+        ax[0].fill_between(volts, lo, hi, color=cols[p], alpha=0.25)
+        ax[0].plot(volts, lo, "o-", color=cols[p], label=f"{p} end" if p != "mid" else "middle")
+        ax[0].plot(volts, hi, "o-", color=cols[p])
+    ax[0].axhline(40, color="0.4", ls="--", lw=1)
+    ax[0].axhline(0, color="k", lw=0.8)
+    ax[0].set_xlabel("motor voltage (V)")
+    ax[0].set_ylabel("cord gap over a 40 µm layer (µm)")
+    ax[0].set_title("T3, half full: range of the cord's gap")
+    ax[0].legend(frameon=False, fontsize=8)
+    fills = (0.0, 0.25, 0.5, 1.0)
+    for p in POS:
+        ax[1].plot([f * 100 for f in fills], [out["cases"][f"t3_fill{f:g}_12V"][p]["cord_gap_min_um"] for f in fills],
+                   "o-", color=cols[p], label=f"{p}: lowest")
+        ax[1].plot([f * 100 for f in fills], [out["cases"][f"t3_fill{f:g}_12V"][p]["cord_gap_max_um"] for f in fills],
+                   "s--", color=cols[p], label=f"{p}: highest")
+    ax[1].axhline(40, color="0.4", ls="--", lw=1)
+    ax[1].axhline(0, color="k", lw=0.8)
+    ax[1].set_xlabel("hopper fill (%)")
+    ax[1].set_ylabel("cord gap (µm)")
+    ax[1].set_title("T3 at 12 V, as it empties")
+    ax[1].legend(frameon=False, fontsize=7, ncol=2)
+    a, info = simulate3d(0.5, "t3", t_end=0.5, volts=12.0, record_every=1)
+    t = a[:, 0]
+    s = (t > 0.45) & (t < 0.47)
+    for k, p in enumerate(POS):
+        ax[2].plot((t[s] - 0.45) * 1e3, a[s, 3 + 5 * k + 3] * 1e6, color=cols[p], label=p)
+    ax[2].axhline(40, color="0.4", ls="--", lw=1)
+    ax[2].axhline(0, color="k", lw=0.8)
+    ax[2].set_xlabel("time (ms), 12 V, half full")
+    ax[2].set_ylabel("cord gap (µm)")
+    ax[2].legend(frameon=False, fontsize=8)
+    for a_ in ax:
+        a_.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(os.path.join(dem.OUT, "motor3d.png"), dpi=140)

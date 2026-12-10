@@ -83,7 +83,10 @@ def case_config(name):
     c = dict(DEFAULTS, **CASES[base])
     for kv in ov:
         k, v = kv.split("=")
-        c[k] = None if v == "none" else float(v)
+        try:
+            c[k] = None if v == "none" else float(v)
+        except ValueError:
+            c[k] = v
     return c
 
 
@@ -140,7 +143,8 @@ def setup(name):
     vib = c["volts"] is not None
     if vib:
         import motor_mujoco as mm
-        tab, info = mm.dem_motion(fill=c["fill"], volts=c["volts"], motor=True, t_end=0.40, t_stage=0.05, dz_plate=gap)
+        tab, info = mm.dem_motion(fill=c["fill"], volts=c["volts"], motor=True, t_end=0.40, t_stage=0.05, dz_plate=gap,
+                                  hopper="t3", pos=c.get("pos", "mid"))
         # steady part only: from 0.25 s on, restarted at 0 for the spread
         s = tab[:, 0] >= 0.25
         tt = tab[s, 0] - 0.25
@@ -287,6 +291,71 @@ def post(name):
     return res
 
 
+def figure(name):
+    """spread_<case>.png: side view, top-view height map and the thickness along the stroke."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    cdir = os.path.join(dem.WORK, "spread", name)
+    meta = json.load(open(os.path.join(cdir, "meta.json")))
+    res = json.load(open(os.path.join(dem.OUT, f"spread_{tag(name)}.json")))
+    d = dem.read_dump(os.path.join(cdir, "final.txt"))
+    surf = np.load(os.path.join(cdir, "heightmap.npy"))
+    cov = np.load(os.path.join(cdir, "covered.npy"))
+    gap = meta["gap"]
+    fig = plt.figure(figsize=(14, 6.2))
+    ax0 = fig.add_subplot(3, 1, 1)
+    pw = d["type"] == 1
+    sel = pw & (d["y"] < 0.12e-3)
+    ax0.scatter(d["x"][sel] * 1e3, d["z"][sel] * 1e6, s=(d["radius"][sel] * 1e6 * 0.35) ** 2, c="#4c72b0", lw=0)
+    bb = d["type"] == T_BUMP
+    sb = bb & (d["y"] < 0.12e-3)
+    ax0.scatter(d["x"][sb] * 1e3, d["z"][sb] * 1e6, s=(d["radius"][sb] * 1e6 * 0.35) ** 2, c="0.5", lw=0)
+    ax0.axhline(gap * 1e6, color="#d62728", lw=0.8, ls="--")
+    ax0.set_ylim(-30, 400)
+    ax0.set_xlim(0, LX * 1e3)
+    ax0.set_ylabel("z (µm)")
+    ax0.set_title(f"{tag(name)}: a 120 µm-deep slice after the stroke (dashed: the gap)", fontsize=9)
+    ax1 = fig.add_subplot(3, 1, 2)
+    im = ax1.imshow(np.where(cov, surf * 1e6, np.nan), origin="lower", aspect="auto", cmap="viridis",
+                    extent=[(X_START + 1.2e-3) * 1e3, (X_START + TRAVEL - 0.6e-3) * 1e3, 0, W * 1e3], vmin=0,
+                    vmax=max(1.6 * gap * 1e6, 60))
+    ax1.set_facecolor("#f0c0c0")
+    plt.colorbar(im, ax=ax1, label="top of the layer (µm)", pad=0.01)
+    ax1.set_ylabel("y (mm)")
+    ax1.set_title(f"top view of the measured zone: pink = bare (coverage {res['coverage']:.0%}, "
+                  f"holes > D50 {res['empty_D50']:.0%})", fontsize=9)
+    ax2 = fig.add_subplot(3, 1, 3)
+    prof = np.array(res["profile_um"])
+    xs = (X_START + 1.2e-3 + 0.05e-3 + 0.1e-3 * np.arange(len(prof))) * 1e3
+    ax2.bar(xs, prof, width=0.09, color="#4c72b0")
+    ax2.axhline(0.5 * gap * 1e6, color="0.4", ls=":", lw=1)
+    ax2.set_xlabel("x along the stroke (mm)")
+    ax2.set_ylabel("solid laid (µm)")
+    ax2.set_title(f"solid-equivalent thickness per 0.1 mm (dotted: half the gap); packing in the gap "
+                  f"{res['packing_in_gap']:.2f}, CV {res['profile_cv']:.2f}", fontsize=9)
+    for a_ in (ax0, ax2):
+        a_.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(os.path.join(dem.OUT, f"spread_{tag(name)}.png"), dpi=110)
+    plt.close(fig)
+
+
+def table():
+    import glob
+    rows = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(dem.OUT, "spread_*.json")))]
+    md = ["| Case | tool | gap (µm) | motor | Γ | E (MPa) | packing in the gap | solid laid (µm) | coverage | holes > D50 "
+          "| Sa (µm) | CV per 0.1 mm | dose to lay it |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        mv = "still" if r["volts"] is None else "%g V" % r["volts"]
+        md.append(f"| {tag(r['case'])} | {r['tool']} | {r['gap_um']:.0f} | {mv} | {r['gamma_w']:g} | {r['E']/1e6:g} | "
+                  f"{r['packing_in_gap']:.2f} | {r['solid_equiv_um']:.1f} | {r['coverage']:.0%} | {r['empty_D50']:.0%} | "
+                  f"{r['Sa_um']:.1f} | {r['profile_cv']:.2f} | {r['dose_factor_laid']:.2f} |")
+    with open(os.path.join(dem.OUT, "spread_table.md"), "w") as fh:
+        fh.write("\n".join(md) + "\n")
+    print("\n".join(md))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["setup", "run", "post", "table"])
@@ -301,5 +370,9 @@ if __name__ == "__main__":
             print(a.case, "rc", rc, "min", wall / 60, flush=True)
             if rc == 0:
                 post(a.case)
+                figure(a.case)
     elif a.cmd == "post":
         post(a.case)
+        figure(a.case)
+    elif a.cmd == "table":
+        table()

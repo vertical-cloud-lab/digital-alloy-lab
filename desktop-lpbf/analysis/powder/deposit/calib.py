@@ -254,13 +254,15 @@ def table():
         lines.append(f"| heap, {r['table_mm']:g} mm table | {r['l']:g} | {r['gamma_w_mJ']:g} | {r['mu_r']:g} | "
                      f"{r.get('angle_from_height_deg', float('nan')):.1f} | {r['angle_deg']:.1f} | {r['packing']:.2f} | "
                      f"{r['wall_s']/60:.0f} |")
-    lines += ["", "| Test | l | Γ (mJ/m²) | μ_r | rate (g/s) | s per 50 g | fraction out in the run | wall (min) |",
+    lines += ["", "| Test | l | Γ (mJ/m²) | μ_r | rate (g/s) | s per 50 g | out of the cone in 0.25 s | wall (min) |",
               "|---|---|---|---|---|---|---|---|"]
     for r in sorted(funnels, key=lambda r: (r["orifice_mm"], r["l"], r["gamma_w_mJ"], r["mu_r"])):
         nm = "Hall" if abs(r["orifice_mm"] - 2.54) < 0.1 else ("Carney" if abs(r["orifice_mm"] - 5.08) < 0.1 else "cone")
-        t50 = f"{r['time_50g_s']:.0f}" if r.get("time_50g_s") else "no flow"
+        arched = r["fraction_out"] < 0.10
+        t50 = "arched" if arched or not r.get("time_50g_s") else f"{r['time_50g_s']:.0f}"
+        rate = "–" if arched else f"{r['rate_g_s']:.2f}"
         lines.append(f"| {nm} ({r['orifice_mm']:g} mm) | {r['l']:g} | {r['gamma_w_mJ']:g} | {r['mu_r']:g} | "
-                     f"{r['rate_g_s']:.2f} | {t50} | {r['fraction_out']:.2f} | {r['wall_s']/60:.0f} |")
+                     f"{rate} | {t50} | {r['fraction_out']:.0%} | {r['wall_s']/60:.0f} |")
     md = "\n".join(lines)
     with open(os.path.join(dem.OUT, "calibration_table.md"), "w") as f:
         f.write(md + "\n")
@@ -285,11 +287,12 @@ def table():
         for D, c in ((2.54, "#d62728"), (5.08, "#1f77b4")):
             rr = sorted([r for r in funnels if abs(r["orifice_mm"] - D) < 0.1], key=lambda r: r["gamma_w_mJ"])
             if rr:
-                ax[1].plot([r["gamma_w_mJ"] for r in rr], [r["rate_g_s"] for r in rr], "o-", color=c,
+                ax[1].plot([r["gamma_w_mJ"] for r in rr], [r["rate_g_s"] if r["fraction_out"] >= 0.1 else 0.0
+                                                            for r in rr], "o-", color=c,
                            label=f"{'Hall' if D < 3 else 'Carney'} {D:g} mm (l {rr[0]['l']:g})")
         ax[1].axhline(0.95, color="#d62728", ls=":", label="Kraner 2020 Hall, 0.95 g/s")
         ax[1].axhline(3.3, color="#1f77b4", ls=":", label="Muñiz-Lerma 2018 Carney, 3.3 g/s")
-        ax[1].set_xscale("log", base=2)
+        ax[1].set_xscale("symlog", linthresh=0.25)
         ax[1].set_xlabel("work of adhesion Γ (mJ/m²)")
         ax[1].set_ylabel("mass flow (g/s)")
         ax[1].legend(frameon=False, fontsize=7)

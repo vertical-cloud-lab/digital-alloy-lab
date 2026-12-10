@@ -8,5 +8,11 @@
 | heap, 5 mm table | 8 | 4 | 0.1 | 45.4 | 42.6 | 0.40 | 1 |
 | heap, 5 mm table | 8 | 4 | 0.3 | 51.8 | 34.9 | 0.34 | 1 |
 
-| Test | l | Γ (mJ/m²) | μ_r | rate (g/s) | s per 50 g | fraction out in the run | wall (min) |
+| Test | l | Γ (mJ/m²) | μ_r | rate (g/s) | s per 50 g | out of the cone in 0.25 s | wall (min) |
 |---|---|---|---|---|---|---|---|
+| Hall (2.54 mm) | 6 | 1 | 0.2 | – | arched | 0% | 6 |
+| Hall (2.54 mm) | 8 | 0 | 0.2 | 0.39 | 129 | 17% | 2 |
+| Hall (2.54 mm) | 8 | 0.25 | 0.2 | – | arched | 3% | 2 |
+| Hall (2.54 mm) | 8 | 0.5 | 0.2 | – | arched | 3% | 2 |
+| Hall (2.54 mm) | 8 | 1 | 0.2 | – | arched | 1% | 2 |
+| Hall (2.54 mm) | 8 | 2 | 0.2 | – | arched | 0% | 2 |
