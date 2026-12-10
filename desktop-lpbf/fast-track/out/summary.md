@@ -83,55 +83,55 @@ So a build takes about 1.6 size-300 cylinders (9.5 std m3 each): two on a manifo
 
 Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its own, so the groups need not add up to the total; exact sums in out/costs.csv):
 
-- **FT0**: $24,000-41,500 (without the monitoring group: $19,000-35,000); vendors at or over $3,500 (PO, exact): none; on cards (every other vendor, high prices): $32,500, 3.3x one card's $10,000 monthly limit (1.6x a department custodian card's $20,000)
-  - Laser and optics (used): $5,500-8,500
-  - Scan control and computing: $1,000-2,500
+- **FT0**: $28,500-46,000 (without the monitoring group: $22,500-38,500); vendors at or over $3,500 (PO, exact): none; on cards (every other vendor, high prices): $37,000, 3.7x one card's $10,000 monthly limit (1.9x a department custodian card's $20,000)
+  - Laser and optics (used): $6,500-9,000
+  - Scan control and computing: $2,500-4,000
   - Motion: $0-0
   - Enclosure and chamber: $2,000-2,500
   - Heated plate: $500-1,000
-  - Gas and O2: $2,500-4,500
-  - Safety: $3,000-3,500
+  - Gas and O2: $3,000-5,500
+  - Safety: $3,500-4,000
   - Stock and fabrication: $4,500-9,000
   - Powder handling: $0-2,500
-  - Monitoring: $4,500-6,500
-- **FT1**: $37,000-62,000 (without the monitoring group: $32,000-54,000); vendors at or over $3,500 (PO, exact): Zaber ($6,029); on cards (every other vendor, high prices): $39,000, 3.9x one card's $10,000 monthly limit (2.0x a department custodian card's $20,000)
-  - Laser and optics (used): $5,500-8,500
-  - Scan control and computing: $1,500-3,000
-  - Motion: $6,000-6,000
+  - Monitoring: $6,000-7,500
+- **FT1**: $42,000-66,500 (without the monitoring group: $35,000-57,500); vendors at or over $3,500 (PO, exact): Zaber ($6,029); on cards (every other vendor, high prices): $44,000, 4.4x one card's $10,000 monthly limit (2.2x a department custodian card's $20,000)
+  - Laser and optics (used): $6,500-9,000
+  - Scan control and computing: $2,500-4,500
+  - Motion: $6,000-6,500
   - Enclosure and chamber: $2,000-3,000
   - Heated plate: $1,500-2,000
-  - Gas and O2: $3,500-6,500
-  - Safety: $3,000-3,500
+  - Gas and O2: $4,000-7,500
+  - Safety: $3,500-4,000
   - Stock and fabrication: $9,500-19,000
   - Powder handling: $0-2,500
-  - Monitoring: $5,500-8,000
-- **FT1V**: $43,500-66,000 (without the monitoring group: $38,000-58,500); vendors at or over $3,500 (PO, exact): Zaber ($5,896), Ideal Vacuum ($9,500); on cards (every other vendor, high prices): $36,000, 3.6x one card's $10,000 monthly limit (1.8x a department custodian card's $20,000)
-  - Laser and optics (used): $5,000-8,000
-  - Scan control and computing: $1,500-3,000
+  - Monitoring: $7,000-9,000
+- **FT1V**: $48,000-70,500 (without the monitoring group: $41,500-62,000); vendors at or over $3,500 (PO, exact): Zaber ($5,896), Ideal Vacuum ($9,500); on cards (every other vendor, high prices): $40,500, 4.1x one card's $10,000 monthly limit (2.0x a department custodian card's $20,000)
+  - Laser and optics (used): $5,500-8,500
+  - Scan control and computing: $2,500-4,500
   - Motion: $6,000-6,000
   - Enclosure and chamber: $12,000-14,500
   - Heated plate: $1,000-1,500
-  - Gas and O2: $2,500-4,000
-  - Safety: $3,000-3,500
+  - Gas and O2: $3,000-5,000
+  - Safety: $3,500-4,000
   - Stock and fabrication: $7,500-15,500
   - Powder handling: $0-2,500
-  - Monitoring: $5,000-7,500
+  - Monitoring: $6,500-8,500
 
 Milestones (working days -> weeks):
 
-- FT-0 single-track bench: FIRST TRACKS at 12-34 working days = 2.5-6.9 weeks
-- FT-1 purge-box LPBF (stages on one PO): FIRST TRACKS at 16-45 working days = 3.2-9.0 weeks
-- FT-1 purge-box LPBF (stages on one PO): FIRST COUPONS at 21-55 working days = 4.2-11.0 weeks
-- FT-1 purge-box LPBF (stages on one PO): FIRST BARS at 23-60 working days = 4.6-12.0 weeks
-- FT-1 purge-box LPBF (stages on PCards): FIRST TRACKS at 16-45 working days = 3.2-9.0 weeks
-- FT-1 purge-box LPBF (stages on PCards): FIRST COUPONS at 21-55 working days = 4.2-11.0 weeks
-- FT-1 purge-box LPBF (stages on PCards): FIRST BARS at 23-60 working days = 4.6-12.0 weeks
-- FT-1V same, in a stock vacuum chamber: FIRST TRACKS at 21-60 working days = 4.2-11.9 weeks
-- FT-1V same, in a stock vacuum chamber: FIRST COUPONS at 26-70 working days = 5.2-13.9 weeks
+- FT-0 single-track bench: FIRST TRACKS at 12-34 working days = 2.5-6.8 weeks
+- FT-1 purge-box LPBF (stages on one PO): FIRST TRACKS at 16-45 working days = 3.2-8.9 weeks
+- FT-1 purge-box LPBF (stages on one PO): FIRST COUPONS at 21-55 working days = 4.2-10.9 weeks
+- FT-1 purge-box LPBF (stages on one PO): FIRST BARS at 23-60 working days = 4.6-11.9 weeks
+- FT-1 purge-box LPBF (stages on PCards): FIRST TRACKS at 16-45 working days = 3.2-8.9 weeks
+- FT-1 purge-box LPBF (stages on PCards): FIRST COUPONS at 21-55 working days = 4.2-10.9 weeks
+- FT-1 purge-box LPBF (stages on PCards): FIRST BARS at 23-60 working days = 4.6-11.9 weeks
+- FT-1V same, in a stock vacuum chamber: FIRST TRACKS at 21-59 working days = 4.2-11.8 weeks
+- FT-1V same, in a stock vacuum chamber: FIRST COUPONS at 26-69 working days = 5.2-13.8 weeks
 
 Shop throughput against FT-1 purge-box LPBF (stages on PCards): FIRST COUPONS and FIRST BARS (early with the low hours, late with the full hours):
 
-- 5 shop h a working day: coupons 5.5-11.0 weeks, bars 5.9-12.0 weeks
+- 5 shop h a working day: coupons 5.4-10.9 weeks, bars 5.8-11.9 weeks
 - 8 shop h a working day: coupons 4.2-8.5 weeks, bars 4.6-9.5 weeks
 - 12 shop h a working day: coupons 3.5-7.1 weeks, bars 3.9-8.1 weeks
 

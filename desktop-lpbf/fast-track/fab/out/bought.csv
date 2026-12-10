@@ -15,11 +15,10 @@ M8 x 25 SHCS (80/20 11-8525),8,,the pivots into the braces' end taps,ft_model
 M6 SHCS and drop-in T-nut for the pivots,8,,x 18 with a 13129 on the 45 posts (6); 80/20 75-3595 (x 16 with a 13117) on the back beam (2),ft_model
 "inside corner brackets, 30 series (80/20 30-4302), with an M6 x 12 BHCS and a 13117 T-nut per leg (an M6 x 16 and a 13129 on a 45 post)",26,,"support posts, inner faces only: on the base rail, on the cross member's top, under the support rail (12); base cross members' ends (4); back posts, inside (2); cross-beams to the posts, top and bottom (8)",ft_model (ef_parts.frame_brackets)
 "front-post L feet, ours: 3/8 in. 6061, an M12 x 30 flat head (DIN 7991), 2 x M6 x 12 BHCS, 2 x #10 wood screws each",2,,"under the front posts, up the front base rail",ft_model (ef_parts.front_feet)
-"fan strip, ours: 3 mm 6061, 30 x 167, 2 M6 x 16 BHCS and 13129 T-nuts, 2 M4 x 30 pan heads",1,,the enclosure fan (E7) on the back left post's inner face,ft_model (ef_parts.fan_on_post)
 "box mounting: M6 x 12 BHCS, Ø18 sealing washer, 13117 T-nut",4,,through the box's back (Ø11.1 holes) into the support rails,ft_model (ef_parts.box_mounting)
 "drop-in T-nuts M6, 30 series (80/20 13117), frame",50,,"brackets (42), feet (4), box mounting (4); as also counted in the rows above",ft_model
 "drop-in T-nuts M6, 45 series (80/20 13129), frame",10,,"the brackets' legs on the 45 posts: cross-beams (8), back posts (2); with M6 x 16 BHCS",ft_model
-"drop-in T-nuts M6, 30 series, for MK-09c/d, MK-15a, MK-22b",16,,the made parts on the frame,"a guess, not counted (the old row's 40 covered these and the frame together)"
+"drop-in T-nuts M6, 30 series, for MK-09c/d, MK-15a",14,,the made parts on the frame,"a guess, not counted (the old row's 40 covered these and the frame together; #348's MK-22b adapter sits on the head's input plate, so its two are gone)"
 "drop-in T-nuts M5, 30 series",16,,spares,estimate
 "toggle clamps (draw latches), small, stainless",4,,"two per beam-tube centre section (MK-10a, MK-10b)","catalogue part, PN not read"
 12 mm post (M6 / M4) and right-angle post clamp,1,,camera post and arm (MK-20),"Thorlabs class, PN not read"

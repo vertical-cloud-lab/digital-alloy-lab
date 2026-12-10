@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09 18:33 UTC (MK-22b, MK-02d, MK-02e: 2026-12-10, #348)",
+ "made": "2026-12-10 22:25 UTC",
  "pieces": [
   {
    "pid": "MK-01",
@@ -1206,7 +1206,7 @@
     ]
    },
    "seal": true,
-   "pos": "part z 0 = ring underside = door top (world z 150.03); center at the window center (0.0, -6.5)",
+   "pos": "part z 0 = ring underside = door top (world z 165.72); center at the window center (0.0, -6.5)",
    "bbox": [
     -60.0,
     60.0,
@@ -1423,7 +1423,7 @@
     ]
    },
    "seal": false,
-   "pos": "part z 0 = flange underside = ring top (world z 157.53); the bore and the spigot are about part (0.0, -3.5), the beam tube's center",
+   "pos": "part z 0 = flange underside = ring top (world z 173.22); the bore and the spigot are about part (0.0, -3.5), the beam tube's center",
    "bbox": [
     -60.0,
     60.0,
@@ -1669,7 +1669,7 @@
    "changes": [
     "FT-1T3 (new): ft_model's \u00d8120 x 6 flange about the window's center",
     "d82410f (ft_model, answering this fab's question on 262e1da's \u00d890 about the window's center, whose aperture undercut the spigot over 227 deg and ran 1.0 mm past the tube's outside at +y): bored \u00d888 about the tube's center (3.5 mm off the window's), with a \u00d891 x 1.5 wall x 3 spigot about it, so the bore is \u00d888 from the window up and the spigot sits on the flange all round. The bore and the spigot are cut in the one top setup, about the one center",
-    "the window keeps a 2.5 mm seat under the bore at -y; beam_need_r about the tube's center at the flange: r 38.8, 5.2 mm margin (ft_model: +2.09 mm to 2w at pivot 439)",
+    "the window keeps a 2.5 mm seat under the bore at -y; beam_need_r about the tube's center at the flange: r 36.1, 7.9 mm margin (ft_model: +2.09 mm to 2w at pivot 439)",
     "8 x M3 flat heads at r 55 about the window: ft_model's first M4 at r 55.5 needed a 9.2 c'sink, 0.1 mm past the \u00d8120 rim; M3's 6.9 leaves 1.5 mm to the rim and 2.5 mm to the spigot's foot (ft_model has M3 at r 55 since 262e1da)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
@@ -1701,7 +1701,7 @@
     ]
    },
    "seal": false,
-   "pos": "part z 0 = underside (world z 142.12), top against the door; center at the window's",
+   "pos": "part z 0 = underside (world z 157.82), top against the door; center at the window's",
    "bbox": [
     -60.0,
     60.0,
@@ -7827,12 +7827,12 @@
   {
    "pid": "MK-02e",
    "mk": "MK-02",
-   "name": "Cover-slide holder cover \u00d8120 (box, 10.9 tall)",
+   "name": "Cover-slide holder cover \u00d8120 (box, 26.6 tall)",
    "material": "6061-T651",
    "qty": 1,
    "route": "CNC mill",
    "state": "S2",
-   "stock": "1/2 in. 6061 plate faced to 10.9, 126 x 126",
+   "stock": "1/2 in. 6061 plate faced to 26.6, 126 x 126",
    "stock_pn": "McMaster 89155K135 (1/2 x 12 x 24 in.)",
    "blank": {
     "type": "box",
@@ -7853,9 +7853,9 @@
     -60.0,
     60.0,
     0.0,
-    10.92
+    26.62
    ],
-   "volume_cm3": 50.22,
+   "volume_cm3": 122.41,
    "features": [
     {
      "kind": "bore",
@@ -7867,7 +7867,7 @@
       0,
       0
      ],
-     "z_top": 10.92,
+     "z_top": 26.62,
      "z_bot": 0,
      "finish": null
     },
@@ -7881,22 +7881,22 @@
       [
        -50.30008218053407,
        23.455313526608823,
-       10.92
+       26.62
       ],
       [
        -53.60888335904329,
        -14.364457003189903,
-       10.92
+       26.62
       ],
       [
        -31.833492217483073,
        -45.462938458039034,
-       10.92
+       26.62
       ],
       [
        -4.837143722495033,
        -55.288805744091874,
-       10.92
+       26.62
       ]
      ],
      "depth": 0.0,
@@ -7917,22 +7917,22 @@
       [
        -50.3,
        23.46,
-       10.92
+       26.62
       ],
       [
        -53.61,
        -14.36,
-       10.92
+       26.62
       ],
       [
        -31.83,
        -45.46,
-       10.92
+       26.62
       ],
       [
        -4.84,
        -55.29,
-       10.92
+       26.62
       ]
      ]
     }
@@ -7943,7 +7943,7 @@
      "up": "+Z",
      "face": [
       2,
-      10.92
+      26.62
      ],
      "outline": [
       2,
@@ -7960,8 +7960,8 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "FT-1T3 (new): the holder hangs from the clamp ring (ft_model cs_top = the ring's underside), so the cover is 10.9 tall; \u00d8120 and \u00d892 as the base",
-    "#348: 0.1 taller (10.9), as the base's top drops 0.1 with the 1.0 mm slide's pocket"
+    "FT-1T3 (new): the holder hangs from the clamp ring (ft_model cs_top = the ring's underside), so the cover is 26.6 tall; \u00d8120 and \u00d892 as the base",
+    "#348: 0.1 taller (26.6), as the base's top drops 0.1 with the 1.0 mm slide's pocket"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
@@ -14071,12 +14071,12 @@
   {
    "pid": "MK-02j",
    "mk": "MK-02",
-   "name": "Cover-slide holder cover \u00d870 (cube, 11.0 tall)",
+   "name": "Cover-slide holder cover \u00d870 (cube, 26.7 tall)",
    "material": "6061-T651",
    "qty": 1,
    "route": "CNC mill",
    "state": "FT-1V",
-   "stock": "1/2 in. 6061 plate faced to 11.0, 76 x 76",
+   "stock": "1/2 in. 6061 plate faced to 26.7, 76 x 76",
    "stock_pn": "1/2 in. 6061 plate (PN not read)",
    "blank": {
     "type": "box",
@@ -14097,9 +14097,9 @@
     -35.0,
     35.0,
     0.0,
-    11.02
+    26.72
    ],
-   "volume_cm3": 25.13,
+   "volume_cm3": 60.93,
    "features": [
     {
      "kind": "bore",
@@ -14111,7 +14111,7 @@
       0,
       0
      ],
-     "z_top": 11.02,
+     "z_top": 26.72,
      "z_bot": 0,
      "finish": null
     },
@@ -14125,17 +14125,17 @@
       [
        1.83697019872103e-15,
        30.0,
-       11.02
+       26.72
       ],
       [
        -30.0,
        3.67394039744206e-15,
-       11.02
+       26.72
       ],
       [
        -5.510910596163089e-15,
        -30.0,
-       11.02
+       26.72
       ]
      ],
      "depth": 0.0,
@@ -14156,17 +14156,17 @@
       [
        0.0,
        30.0,
-       11.02
+       26.72
       ],
       [
        -30.0,
        0.0,
-       11.02
+       26.72
       ],
       [
        -0.0,
        -30.0,
-       11.02
+       26.72
       ]
      ]
     }
@@ -14177,7 +14177,7 @@
      "up": "+Z",
      "face": [
       2,
-      11.02
+      26.72
      ],
      "outline": [
       2,
@@ -14194,7 +14194,7 @@
    "tol": [],
    "notes": [],
    "changes": [
-    "v2: the holder hangs from the clamp ring with no gap (ft_model cs_top = the ring's underside), so the cover is 11.0 tall (v1 4.4); opening 44",
+    "v2: the holder hangs from the clamp ring with no gap (ft_model cs_top = the ring's underside), so the cover is 26.7 tall (v1 4.4); opening 44",
     "in the cube ft_model hangs the holder 2.1 mm lower under the drop tube (MK-02f): the drop tube is made 2.1 mm shorter so round 3's 11.0 cover fits",
     "FT-1T3: the cube's alone (FT-1V); the box's holder is the \u00d8120 one for the \u00d8101.6 slide (MK-02d/e)"
    ],
@@ -14220,7 +14220,7 @@
     "r": 44.45,
     "z": [
      -3.0,
-     87.8
+     87.76
     ]
    },
    "seal": false,
@@ -14231,9 +14231,9 @@
     -44.0,
     44.0,
     0.0,
-    84.8
+    84.76
    ],
-   "volume_cm3": 98.95,
+   "volume_cm3": 98.91,
    "features": [
     {
      "kind": "drill",
@@ -14245,22 +14245,22 @@
       [
        35.56936200168454,
        14.733312146055956,
-       84.8
+       84.76
       ],
       [
        -14.733312146055955,
        35.56936200168454,
-       84.8
+       84.76
       ],
       [
        -35.569362001684546,
        -14.733312146055953,
-       84.8
+       84.76
       ],
       [
        14.733312146055965,
        -35.56936200168454,
-       84.8
+       84.76
       ]
      ],
      "depth": 0.0,
@@ -14309,22 +14309,22 @@
       [
        35.57,
        14.73,
-       84.8
+       84.76
       ],
       [
        -14.73,
        35.57,
-       84.8
+       84.76
       ],
       [
        -35.57,
        -14.73,
-       84.8
+       84.76
       ],
       [
        14.73,
        -35.57,
-       84.8
+       84.76
       ]
      ]
     },
@@ -14379,7 +14379,7 @@
    "lathe": [
     [
      "face, turn the flanges 88 and 76 and the tube 64 between them",
-     10.86
+     10.85
     ],
     [
      "drill 25, bore 54 through",
@@ -14403,7 +14403,7 @@
    "buy": null,
    "outside": null,
    "n_holes": 7,
-   "start_volume_cm3": 99.51
+   "start_volume_cm3": 99.48
   },
   {
    "pid": "MK-03",
@@ -15627,32 +15627,32 @@
   {
    "pid": "MK-06b",
    "mk": "MK-06",
-   "name": "Piston rod, cube, 21 mm longer (105.6 long)",
+   "name": "Piston rod, cube, 13 mm longer (97.9 long)",
    "material": "304 seamless tube 1/2 x 0.035 in.",
    "qty": 1,
    "route": "cut-off saw + lathe + CNC mill",
    "state": "FT-1V",
-   "stock": "seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 110 long",
+   "stock": "seamless 304 tube, 1/2 in. OD x 0.035 in. wall (12.70 x 0.89), cut 102 long",
    "stock_pn": "McMaster 89895K family ('Smooth-Bore Seamless 304 Stainless Steel Tubing'; 89895K623 is the 2-1/4 in. size in mcmaster-parts.csv); 1/2 x 0.035 in. suffix not read",
    "blank": {
     "type": "cyl",
     "r": 6.35,
     "z": [
      -2.0,
-     107.6
+     99.94
     ]
    },
    "seal": false,
-   "pos": "part z 0 = rod bottom end; z 105.6 = top end in the plate socket",
+   "pos": "part z 0 = rod bottom end; z 97.9 = top end in the plate socket",
    "bbox": [
     -6.35,
     6.35,
     -6.35,
     6.35,
     -0.0,
-    105.6
+    97.94
    ],
-   "volume_cm3": 3.45,
+   "volume_cm3": 3.2,
    "features": [
     {
      "kind": "custom_slot",
@@ -15662,7 +15662,7 @@
      "center": [
       0.0,
       -6.35,
-      98.35
+      90.69
      ],
      "size": [
       3.0,
@@ -15680,7 +15680,7 @@
       [
        6.35,
        0.0,
-       102.6
+       94.94
       ]
      ],
      "depth": 1.19,
@@ -15701,7 +15701,7 @@
       [
        6.35,
        0.0,
-       102.6
+       94.94
       ]
      ]
     }
@@ -15746,14 +15746,14 @@
    ],
    "tol": [
     "OD 12.62-12.73 (0.497-0.501 in.), measured: ASTM A269 allows +-0.13, which takes the rod seal outside Parker's 10-17 % squeeze; gland zone polished to 16 RMS (Ra ~0.4 um; Parker 10-20 uin)",
-    "length 105.6 +-0.1; ends square within 0.05",
+    "length 97.9 +-0.1; ends square within 0.05",
     "no weld seam: seamless tube only (a welded seam leaks past the rod seal)",
     "notches lined up with the plate's lead grooves (270, 30, 150 deg from the set screw)"
    ],
    "notes": [],
    "changes": [
     "v2: the 5 x 10 lead window becomes three 3 x 3.5 notches at 120 deg at the socket mouth, under the plate's lead grooves (ft_model); the leads run down the rod to a 15 mm potted plug in its lower end",
-    "length 105.6 from ft_model's levels (rod_vis 97.60 + socket 8)",
+    "length 97.9 from ft_model's levels (rod_vis 89.94 + socket 8)",
     "kept from v1: 2.5 dimple for the plate's set screw (now 5 mm above the socket mouth)"
    ],
    "finish": "304: deburr inside and out; polish OD as above; passivate optional",
@@ -15761,7 +15761,7 @@
    "buy": null,
    "outside": null,
    "n_holes": 1,
-   "start_volume_cm3": 3.49
+   "start_volume_cm3": 3.23
   },
   {
    "pid": "MK-06c",
@@ -16692,7 +16692,7 @@
    "buy": null,
    "outside": null,
    "n_holes": 2,
-   "start_volume_cm3": 4.03
+   "start_volume_cm3": 4.83
   },
   {
    "pid": "MK-08d",
@@ -16877,7 +16877,7 @@
    "buy": null,
    "outside": null,
    "n_holes": 3,
-   "start_volume_cm3": 13.26
+   "start_volume_cm3": 13.12
   },
   {
    "pid": "MK-08f",
@@ -17062,7 +17062,7 @@
    "buy": null,
    "outside": null,
    "n_holes": 3,
-   "start_volume_cm3": 8.9
+   "start_volume_cm3": 8.76
   },
   {
    "pid": "MK-08e",
@@ -17340,7 +17340,7 @@
      "tool": 2,
      "r": 26.0,
      "xy": [
-      75.44999999999999,
+      75.97,
       38.5
      ],
      "z_top": 12.0,
@@ -17472,12 +17472,12 @@
        0.0
       ],
       [
-       150.85,
+       157.85,
        45.0,
        0.0
       ],
       [
-       150.85,
+       157.85,
        85.0,
        0.0
       ]
@@ -17515,12 +17515,12 @@
        0.0
       ],
       [
-       150.85,
+       157.85,
        45.0,
        0.0
       ],
       [
-       150.85,
+       157.85,
        85.0,
        0.0
       ]
@@ -17650,12 +17650,12 @@
        0.0
       ],
       [
-       150.85,
+       157.85,
        45.0,
        0.0
       ],
       [
-       150.85,
+       157.85,
        85.0,
        0.0
       ]
@@ -18080,7 +18080,7 @@
       ],
       [
        -84.3,
-       15.0,
+       22.0,
        12.0
       ],
       [
@@ -18095,7 +18095,7 @@
       ],
       [
        -109.3,
-       15.0,
+       22.0,
        12.0
       ]
      ],
@@ -18124,7 +18124,7 @@
       ],
       [
        -84.3,
-       15.0,
+       22.0,
        12.0
       ],
       [
@@ -18139,7 +18139,7 @@
       ],
       [
        -109.3,
-       15.0,
+       22.0,
        12.0
       ]
      ],
@@ -18227,7 +18227,7 @@
       ],
       [
        -84.3,
-       15.0,
+       22.0,
        12.0
       ],
       [
@@ -18242,7 +18242,7 @@
       ],
       [
        -109.3,
-       15.0,
+       22.0,
        12.0
       ]
      ]
@@ -18315,7 +18315,7 @@
     ]
    },
    "seal": false,
-   "pos": "part x 0 = the flange plate's outer face (world x -69.3), x < 0 away from the head; z 0 = the plate's bottom edge; at world y -100.6, -15.0, 15.0",
+   "pos": "part x 0 = the flange plate's outer face (world x -69.3), x < 0 away from the head; z 0 = the plate's bottom edge; at world y -100.6, -15.0, 22.0",
    "bbox": [
     -55.0,
     0.0,
@@ -18709,7 +18709,7 @@
   {
    "pid": "MK-10a",
    "mk": "MK-10",
-   "name": "Beam tube center section, long (box), \u00d895 (124.6 long), split in two half-shells",
+   "name": "Beam tube center section, long (box), \u00d895 (108.9 long), split in two half-shells",
    "material": "6061-T6 tube 3-3/4 x 0.125 in.",
    "qty": 1,
    "route": "saw + lathe + CNC mill + slitting saw",
@@ -18721,7 +18721,7 @@
     "r": 47.625,
     "z": [
      -2.0,
-     126.56694260485651
+     110.86694260485652
     ]
    },
    "seal": false,
@@ -18732,9 +18732,9 @@
     -47.62,
     47.62,
     -0.0,
-    124.57
+    108.87
    ],
-   "volume_cm3": 112.1,
+   "volume_cm3": 97.76,
    "features": [
     {
      "kind": "drill",
@@ -18746,22 +18746,22 @@
       [
        -20.0,
        43.22199237656682,
-       54.283471302428254
+       46.43347130242826
       ],
       [
        -20.0,
        43.22199237656682,
-       70.28347130242825
+       62.43347130242826
       ],
       [
        20.0,
        43.22199237656682,
-       54.283471302428254
+       46.43347130242826
       ],
       [
        20.0,
        43.22199237656682,
-       70.28347130242825
+       62.43347130242826
       ]
      ],
      "depth": 4.5,
@@ -18779,22 +18779,22 @@
       [
        -20.0,
        -43.22199237656682,
-       54.283471302428254
+       46.43347130242826
       ],
       [
        -20.0,
        -43.22199237656682,
-       70.28347130242825
+       62.43347130242826
       ],
       [
        20.0,
        -43.22199237656682,
-       54.283471302428254
+       46.43347130242826
       ],
       [
        20.0,
        -43.22199237656682,
-       70.28347130242825
+       62.43347130242826
       ]
      ],
      "depth": 4.5,
@@ -18815,22 +18815,22 @@
       [
        -20.0,
        43.22,
-       54.28
+       46.43
       ],
       [
        -20.0,
        43.22,
-       70.28
+       62.43
       ],
       [
        20.0,
        43.22,
-       54.28
+       46.43
       ],
       [
        20.0,
        43.22,
-       70.28
+       62.43
       ]
      ]
     },
@@ -18845,22 +18845,22 @@
       [
        -20.0,
        -43.22,
-       54.28
+       46.43
       ],
       [
        -20.0,
        -43.22,
-       70.28
+       62.43
       ],
       [
        20.0,
        -43.22,
-       54.28
+       46.43
       ],
       [
        20.0,
        -43.22,
-       70.28
+       62.43
       ]
      ]
     }
@@ -18889,7 +18889,7 @@
    ],
    "lathe": [
     [
-     "saw, face both ends to 124.6 +-0.2, deburr",
+     "saw, face both ends to 108.9 +-0.2, deburr",
      4.13
     ],
     [
@@ -18908,13 +18908,13 @@
     ]
    ],
    "tol": [
-    "length 124.6 +-0.2; ends square within 0.1 (it butts on the flange and the collar)",
+    "length 108.9 +-0.2; ends square within 0.1 (it butts on the flange and the collar)",
     "the halves match at the seams within 0.2 (light-tight with the baffle strip)",
     "lower end's counterbore \u00d892.0 +0.1/0 x 3.5 +0.2/0, concentric with the bore within 0.1"
    ],
    "notes": [],
    "changes": [
-    "FT-1T3 (new): the box's center section for the \u00d8100 window stack: ft_model's \u00d895 x \u00d888, from 3-3/4 x 1/8 in. tube as bought (ID 88.9: the collar's \u00d887 spigot sits in it with 0.95 mm a side, ft_model 0.5), 124.6 long",
+    "FT-1T3 (new): the box's center section for the \u00d8100 window stack: ft_model's \u00d895 x \u00d888, from 3-3/4 x 1/8 in. tube as bought (ID 88.9: the collar's \u00d887 spigot sits in it with 0.95 mm a side, ft_model 0.5), 108.9 long",
     "d82410f (ft_model): the lower end counterbored \u00d892 x 3.5 over the flange's \u00d891 x 3 spigot (0.5 mm a side and 0.5 mm over its top); the wall there is 1.62 mm on the 95.25 tube (ft_model 1.75 on \u00d895). Turned before the tube is slit",
     "split lengthwise in two half-shells held by 2 toggle clamps, as round 3's"
    ],
@@ -18923,12 +18923,12 @@
    "buy": null,
    "outside": null,
    "n_holes": 8,
-   "start_volume_cm3": 112.86
+   "start_volume_cm3": 98.44
   },
   {
    "pid": "MK-10b",
    "mk": "MK-10",
-   "name": "Beam tube center section, short (cube), \u00d860 (21.7 long), split in two half-shells",
+   "name": "Beam tube center section, short (cube), \u00d860 (29.4 long), split in two half-shells",
    "material": "6061-T6 tube 2-3/8 x 0.125 in.",
    "qty": 1,
    "route": "saw + lathe + CNC mill + slitting saw",
@@ -18940,7 +18940,7 @@
     "r": 30.16,
     "z": [
      -2.0,
-     23.700000000000045
+     31.400000000000034
     ]
    },
    "seal": false,
@@ -18951,9 +18951,9 @@
     -30.16,
     30.16,
     -0.0,
-    21.7
+    29.4
    ],
-   "volume_cm3": 12.07,
+   "volume_cm3": 16.4,
    "features": [
     {
      "kind": "drill",
@@ -18965,22 +18965,22 @@
       [
        27.669940368566028,
        -12.0,
-       4.0
+       6.700000000000017
       ],
       [
        27.669940368566028,
        -12.0,
-       17.700000000000045
+       22.700000000000017
       ],
       [
        27.669940368566028,
        12.0,
-       4.0
+       6.700000000000017
       ],
       [
        27.669940368566028,
        12.0,
-       17.700000000000045
+       22.700000000000017
       ]
      ],
      "depth": 4.5,
@@ -18998,22 +18998,22 @@
       [
        -27.669940368566028,
        -12.0,
-       4.0
+       6.700000000000017
       ],
       [
        -27.669940368566028,
        -12.0,
-       17.700000000000045
+       22.700000000000017
       ],
       [
        -27.669940368566028,
        12.0,
-       4.0
+       6.700000000000017
       ],
       [
        -27.669940368566028,
        12.0,
-       17.700000000000045
+       22.700000000000017
       ]
      ],
      "depth": 4.5,
@@ -19034,22 +19034,22 @@
       [
        27.67,
        -12.0,
-       4.0
+       6.7
       ],
       [
        27.67,
        -12.0,
-       17.7
+       22.7
       ],
       [
        27.67,
        12.0,
-       4.0
+       6.7
       ],
       [
        27.67,
        12.0,
-       17.7
+       22.7
       ]
      ]
     },
@@ -19064,22 +19064,22 @@
       [
        -27.67,
        -12.0,
-       4.0
+       6.7
       ],
       [
        -27.67,
        -12.0,
-       17.7
+       22.7
       ],
       [
        -27.67,
        12.0,
-       4.0
+       6.7
       ],
       [
        -27.67,
        12.0,
-       17.7
+       22.7
       ]
      ]
     }
@@ -19108,7 +19108,7 @@
    ],
    "lathe": [
     [
-     "saw, face both ends to 21.7 +-0.2, deburr",
+     "saw, face both ends to 29.4 +-0.2, deburr",
      4.08
     ]
    ],
@@ -19123,12 +19123,12 @@
     ]
    ],
    "tol": [
-    "length 21.7 +-0.2; ends square within 0.1 (it butts on the flange and the collar)",
+    "length 29.4 +-0.2; ends square within 0.1 (it butts on the flange and the collar)",
     "the halves match at the seams within 0.2 (light-tight with the baffle strip)"
    ],
    "notes": [],
    "changes": [
-    "v2: the beam tube's center section, split lengthwise into two half-shells held by 2 toggle clamps; it seats over the window flange's spigot and the collar's (ft_model). 21.7 long: ft_model's 23.7 less the fab's 2 mm taller window ring",
+    "v2: the beam tube's center section, split lengthwise into two half-shells held by 2 toggle clamps; it seats over the window flange's spigot and the collar's (ft_model). 29.4 long: ft_model's 31.4 less the fab's 2 mm taller window ring",
     "FT-1T3: the cube's only (FT-1V)"
    ],
    "finish": "black anodise inside (stray light) or as is",
@@ -19136,7 +19136,7 @@
    "buy": null,
    "outside": null,
    "n_holes": 8,
-   "start_volume_cm3": 12.31
+   "start_volume_cm3": 16.68
   },
   {
    "pid": "MK-10c",
@@ -19385,7 +19385,7 @@
     ]
    },
    "seal": false,
-   "pos": "part (x, y) = from the lens axis; part z 0 = the floor's underside (world z 310.5); the spigot hangs 3 below at (0, 6)",
+   "pos": "part (x, y) = from the lens axis; part z 0 = the floor's underside (world z 302.8); the spigot hangs 3 below at (0, 6)",
    "bbox": [
     -68.0,
     68.0,
@@ -20265,20 +20265,20 @@
      -150.9,
      150.9,
      0,
-     22.9
+     15.24
     ]
    },
    "seal": true,
    "pos": "part z 0 = boss face (inside); part (x, y) = world (x, y) - (-28, 45)",
    "bbox": [
-    -150.9,
-    150.9,
-    -150.9,
-    150.9,
+    -150.88,
+    150.88,
+    -150.88,
+    150.88,
     0.0,
-    22.9
+    15.24
    ],
-   "volume_cm3": 1855.68,
+   "volume_cm3": 1141.25,
    "features": [
     {
      "kind": "pocket",
@@ -20288,7 +20288,7 @@
      "probe": [
       73.0,
       -66.0,
-      22.599999999999998
+      14.94
      ],
      "note": "",
      "z_top": null
@@ -20303,7 +20303,7 @@
       28.0,
       -66.0
      ],
-     "z_top": 22.9,
+     "z_top": 15.24,
      "z_bot": 0,
      "finish": null
     },
@@ -20317,42 +20317,42 @@
       [
        70.0,
        -66.0,
-       22.599999999999998
+       14.94
       ],
       [
        57.698484809834994,
        -36.301515190165006,
-       22.599999999999998
+       14.94
       ],
       [
        28.000000000000004,
        -24.0,
-       22.599999999999998
+       14.94
       ],
       [
        -1.6984848098349943,
        -36.301515190165006,
-       22.599999999999998
+       14.94
       ],
       [
        -14.0,
        -66.0,
-       22.599999999999998
+       14.94
       ],
       [
        -1.6984848098350014,
        -95.698484809835,
-       22.599999999999998
+       14.94
       ],
       [
        27.999999999999993,
        -108.0,
-       22.599999999999998
+       14.94
       ],
       [
        57.69848480983499,
        -95.69848480983501,
-       22.599999999999998
+       14.94
       ]
      ],
      "depth": 12.0,
@@ -20403,22 +20403,22 @@
       [
        -56.797204204489226,
        -79.79720420448923,
-       22.9
+       15.24
       ],
       [
        -87.20279579551077,
        -79.79720420448923,
-       22.9
+       15.24
       ],
       [
        -87.20279579551078,
        -110.20279579551077,
-       22.9
+       15.24
       ],
       [
        -56.79720420448923,
        -110.20279579551078,
-       22.9
+       15.24
       ]
      ],
      "depth": 8.0,
@@ -20439,42 +20439,42 @@
       [
        70.0,
        -66.0,
-       22.6
+       14.94
       ],
       [
        57.7,
        -36.3,
-       22.6
+       14.94
       ],
       [
        28.0,
        -24.0,
-       22.6
+       14.94
       ],
       [
        -1.7,
        -36.3,
-       22.6
+       14.94
       ],
       [
        -14.0,
        -66.0,
-       22.6
+       14.94
       ],
       [
        -1.7,
        -95.7,
-       22.6
+       14.94
       ],
       [
        28.0,
        -108.0,
-       22.6
+       14.94
       ],
       [
        57.7,
        -95.7,
-       22.6
+       14.94
       ]
      ]
     },
@@ -20513,28 +20513,28 @@
      "n": 4,
      "kind": "tap",
      "size": "M3",
-     "callout": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - camera port ring MK-19 (blind)",
+     "callout": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - camera port block MK-19b (blind; issue 353: its holes are turned to match)",
      "axis": "-z",
      "pts": [
       [
        -56.8,
        -79.8,
-       22.9
+       15.24
       ],
       [
        -87.2,
        -79.8,
-       22.9
+       15.24
       ],
       [
        -87.2,
        -110.2,
-       22.9
+       15.24
       ],
       [
        -56.8,
        -110.2,
-       22.9
+       15.24
       ]
      ]
     }
@@ -20564,7 +20564,7 @@
    "lathe": [],
    "manual": [
     [
-     "camera bore 26 along the line of sight, 24.1 deg from vertical: plate on a tilting table or sine plate, helix-milled through (a tilted setup: 45 min to set up, 15 min to cut; estimate)",
+     "camera bore 26 along the line of sight, 24.8 deg from vertical: plate on a tilting table or sine plate, helix-milled through (a tilted setup: 45 min to set up, 15 min to cut; estimate)",
      60.0
     ]
    ],
@@ -20575,7 +20575,7 @@
    ],
    "notes": [],
    "changes": [
-    "v2: window bore at the cube's window centre (28, -66 from the plate centre); a 26 camera bore along the camera's line of sight (24.1 deg, a tilted setup: estimated, not programmed); 4 x M4 inside for the cover-slide drop tube",
+    "v2: window bore at the cube's window centre (28, -66 from the plate centre); a 26 camera bore along the camera's line of sight (24.8 deg, a tilted setup: estimated, not programmed); 4 x M4 inside for the cover-slide drop tube",
     "kept from v1: 104 spot face for the ring's face seal, 8 x M5 blind"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
@@ -20583,7 +20583,7 @@
    "buy": null,
    "outside": null,
    "n_holes": 16,
-   "start_volume_cm3": 1923.26
+   "start_volume_cm3": 1187.53
   },
   {
    "pid": "MK-14",
@@ -20603,20 +20603,20 @@
      -150.9,
      150.9,
      0,
-     22.9
+     15.24
     ]
    },
    "seal": true,
    "pos": "part z 0 = boss face (inside, the deck sits on it); rod at part (x, y) = (-xc, -yc)",
    "bbox": [
-    -150.9,
-    150.9,
-    -150.9,
-    150.9,
+    -150.88,
+    150.88,
+    -150.88,
+    150.88,
     0.0,
-    22.9
+    15.24
    ],
-   "volume_cm3": 1912.29,
+   "volume_cm3": 1179.69,
    "features": [
     {
      "kind": "bore",
@@ -20629,7 +20629,7 @@
       -45.0
      ],
      "z_top": 0.0,
-     "z_bot": 22.9,
+     "z_bot": 15.24,
      "finish": null
     },
     {
@@ -20640,7 +20640,7 @@
      "probe": [
       52.0,
       -45.0,
-      22.599999999999998
+      14.94
      ],
      "note": "",
      "z_top": null
@@ -20655,22 +20655,22 @@
       [
        15.5,
        -57.5,
-       22.599999999999998
+       14.94
       ],
       [
        15.5,
        -32.5,
-       22.599999999999998
+       14.94
       ],
       [
        40.5,
        -57.5,
-       22.599999999999998
+       14.94
       ],
       [
        40.5,
        -32.5,
-       22.599999999999998
+       14.94
       ]
      ],
      "depth": 0.0,
@@ -20724,22 +20724,22 @@
       [
        15.5,
        -57.5,
-       22.6
+       14.94
       ],
       [
        15.5,
        -32.5,
-       22.6
+       14.94
       ],
       [
        40.5,
        -57.5,
-       22.6
+       14.94
       ],
       [
        40.5,
        -32.5,
-       22.6
+       14.94
       ]
      ]
     },
@@ -20811,7 +20811,7 @@
    "buy": null,
    "outside": null,
    "n_holes": 8,
-   "start_volume_cm3": 1923.26
+   "start_volume_cm3": 1187.53
   },
   {
    "pid": "MK-15a",
@@ -21293,7 +21293,7 @@
     -0.0,
     40.0
    ],
-   "volume_cm3": 85.44,
+   "volume_cm3": 85.39,
    "features": [
     {
      "kind": "bore",
@@ -21419,6 +21419,24 @@
       ]
      ],
      "hole_d": 4.5
+    },
+    {
+     "kind": "drill",
+     "hid": "C",
+     "axis": "-x",
+     "d": 2.5,
+     "tool": 25,
+     "pts": [
+      [
+       32.0,
+       -2.0,
+       32.45
+      ]
+     ],
+     "depth": 8.0,
+     "through": false,
+     "size": "M3",
+     "hole_kind": "tap"
     }
    ],
    "holes": [
@@ -21464,6 +21482,21 @@
        32.0,
        12.0,
        30.0
+      ]
+     ]
+    },
+    {
+     "id": "C",
+     "n": 1,
+     "kind": "tap",
+     "size": "M3",
+     "callout": "M3 x - deep thread, tap drill 2.50 x 8.0 - the AE hold-down's screw (MK-15d), above the sensor (issue 353)",
+     "axis": "-x",
+     "pts": [
+      [
+       32.0,
+       -2.0,
+       32.45
       ]
      ]
     }
@@ -21516,7 +21549,7 @@
      "up": "+X",
      "face": null,
      "outline": null,
-     "label": "+x (AE) face up: clamp-screw hole",
+     "label": "+x (AE) face up: clamp-screw hole, the hold-down's M3 tap",
      "hold": "vise on the y faces",
      "stock_note": "",
      "repeat": 1
@@ -21536,14 +21569,104 @@
    "notes": [],
    "changes": [
     "v2: the rod clamp becomes the rod-end block (ft_model): 64 x 40 x 40, a lead pocket open to -y for the potted plug's pigtail, 4 x M6 into the stage's platform (read from Zaber's STEP), a flat AE face",
-    "kept from v1: rod bore 12.95 (model 12.8), the slit 1.5 wide sawn by hand"
+    "kept from v1: rod bore 12.95 (model 12.8), the slit 1.5 wide sawn by hand",
+    "issue 353: an M3 tap in the AE face above the sensor for its hold-down (MK-15d), which no longer sits on the top face (the top comes within 3 mm of the gland plate at the top of the stroke)"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
    "buy": null,
    "outside": null,
-   "n_holes": 5,
+   "n_holes": 6,
    "start_volume_cm3": 133.26
+  },
+  {
+   "pid": "MK-15d",
+   "mk": "MK-15",
+   "name": "AE sensor hold-down (MON5): bent sheet bridge over the sensor",
+   "material": "5052-H32 aluminum sheet 0.080 in. (2.03)",
+   "qty": 1,
+   "route": "sheet: laser-cut and bent (SendCutSend)",
+   "state": "FT-1",
+   "stock": "SendCutSend 5052-H32, 0.080 in.",
+   "stock_pn": "flat pattern out/dxf/MK-15d.dxf",
+   "blank": null,
+   "seal": false,
+   "pos": "part frame = mon_parts.ae_hold_down's: z 0 on the AE face, the sensor's axis along +z, +y up",
+   "bbox": [
+    -5.0,
+    5.0,
+    -6.0,
+    25.1,
+    0.0,
+    40.2
+   ],
+   "volume_cm3": 1.58,
+   "features": [],
+   "holes": [],
+   "setups": [],
+   "lathe": [],
+   "manual": [],
+   "tol": [
+    "bends +-1 deg; holes +-0.2"
+   ],
+   "notes": [],
+   "changes": [
+    "new (issue 353): the AE sensor's hold-down. The model's earlier L lay on MK-15c's top face, which comes within 3 mm of the rod gland plate at the top of the stroke, and left 1.0; this bridge is screwed to the AE face and stays 0.5 under the top"
+   ],
+   "finish": "as supplied",
+   "sheet": {
+    "thickness": 2.03,
+    "k_factor": 0.44,
+    "outline": [
+     [
+      -5.0,
+      0
+     ],
+     [
+      5.0,
+      0
+     ],
+     [
+      5.0,
+      76.614
+     ],
+     [
+      -5.0,
+      76.614
+     ]
+    ],
+    "holes": [
+     [
+      0.0,
+      3.2,
+      3.4
+     ],
+     [
+      0.0,
+      70.614,
+      4.5
+     ]
+    ],
+    "bends": [
+     {
+      "line": "tab/out",
+      "v": 10.516,
+      "angle": 90.0,
+      "inside_r": 2.03,
+      "allowance": 4.592
+     },
+     {
+      "line": "out/down",
+      "v": 45.248,
+      "angle": 90.0,
+      "inside_r": 2.03,
+      "allowance": 4.592
+     }
+    ]
+   },
+   "buy": null,
+   "outside": null,
+   "n_holes": 0
   },
   {
    "pid": "MK-16",
@@ -22147,193 +22270,132 @@
    "n_holes": 0
   },
   {
-   "pid": "MK-19",
+   "pid": "MK-19b",
    "mk": "MK-19",
-   "name": "Port ring: camera port (MK-19) and the two light ports (MK-21), one design (x3)",
-   "material": "6061-T651",
-   "qty": 3,
-   "route": "CNC mill",
+   "name": "Camera port block: \u00d850 flange, \u00d830.5 boss bored \u00d823 along the camera's axis, window seat, SM1 thread for the FESH1000 (2: 33.9 deg box door, 24.8 deg cube)",
+   "material": "6061-T6511, black anodized",
+   "qty": 2,
+   "route": "lathe + sine plate on the mill",
    "state": "FT-0",
-   "stock": "3/8 in. 6061 plate (9.53) faced to 7.0, 56 x 56 each",
-   "stock_pn": "3/8 in. 6061 plate (PN not read)",
+   "stock": "6061 round bar 2 in. (50.8), 50 long each",
+   "stock_pn": "6061 round bar 2 in. (PN not read)",
    "blank": {
-    "type": "box",
-    "box": [
-     -28,
-     28,
-     -28,
-     28,
-     -1.27,
-     8.26
+    "type": "cyl",
+    "r": 25.4,
+    "z": [
+     -16.0,
+     32.12528671896074
     ]
    },
    "seal": true,
-   "pos": "part z 0 = the face on the enclosure (box door or wall; MK-13 or the cube's plates in FT-1V)",
+   "pos": "part z 0 = the face on the enclosure (the boss's axis through its center, tilted 33.9 deg)",
    "bbox": [
     -25.0,
     25.0,
     -25.0,
     25.0,
     0.0,
-    7.0
+    25.21
    ],
-   "volume_cm3": 10.16,
-   "features": [
-    {
-     "kind": "bore",
-     "name": "aperture 20",
-     "axis": "-z",
-     "tool": 3,
-     "r": 10.0,
-     "xy": [
-      0,
-      0
-     ],
-     "z_top": 7.0,
-     "z_bot": 0,
-     "finish": null
-    },
-    {
-     "kind": "pocket",
-     "name": "window seat 25.6 x 4.1 (25.4 x 3 window over a 1.0 cover slide)",
-     "axis": "-z",
-     "tool": 3,
-     "probe": [
-      11.5,
-      0,
-      2.9000000000000004
-     ],
-     "note": "",
-     "z_top": null
-    },
-    {
-     "kind": "groove",
-     "name": "face O-ring groove (AS568-026)",
-     "axis": "+z",
-     "tool": 5,
-     "probe": [
-      16.886999499999998,
-      0,
-      1.3208
-     ],
-     "note": "",
-     "z_top": null
-    },
-    {
-     "kind": "drill",
-     "hid": "A",
-     "axis": "-z",
-     "d": 3.4,
-     "tool": 27,
-     "pts": [
-      [
-       15.202795795510772,
-       15.20279579551077,
-       7.0
-      ],
-      [
-       -15.20279579551077,
-       15.202795795510772,
-       7.0
-      ],
-      [
-       -15.202795795510776,
-       -15.20279579551077,
-       7.0
-      ],
-      [
-       15.202795795510768,
-       -15.202795795510776,
-       7.0
-      ]
-     ],
-     "depth": 0.0,
-     "through": true,
-     "size": "M3",
-     "hole_kind": "clear"
-    }
+   "volume_cm3": 10.79,
+   "features": [],
+   "holes": [],
+   "setups": [],
+   "lathe": [
+    [
+     "33.9 deg: face, turn the \u00d850.5 collar and the \u00d830.48 boss, drill and bore 23 (22 for the light), bore the seat 25.6 x 4.1, single-point the SM1 thread (1.035-40) inside, part off",
+     14.46
+    ],
+    [
+     "24.8 deg: face, turn the \u00d850.5 collar and the \u00d830.48 boss, drill and bore 23 (22 for the light), bore the seat 25.6 x 4.1, single-point the SM1 thread (1.035-40) inside, part off",
+     14.46
+    ]
    ],
-   "holes": [
-    {
-     "id": "A",
-     "n": 4,
-     "kind": "clear",
-     "size": "M3",
-     "callout": "3.4 M3 clearance through - M3 to the door or wall (nuts or PEM studs inside, within the O-ring) / MK-13's taps",
-     "axis": "-z",
-     "pts": [
-      [
-       15.2,
-       15.2,
-       7.0
-      ],
-      [
-       -15.2,
-       15.2,
-       7.0
-      ],
-      [
-       -15.2,
-       -15.2,
-       7.0
-      ],
-      [
-       15.2,
-       -15.2,
-       7.0
-      ]
-     ]
-    }
+   "manual": [
+    [
+     "on a sine plate at each piece's tilt (33.9, 24.8 deg): face the flange plane, mill its outline (\u00d850), the AS568-028 face groove and 4 x M3 with c'bores for the heads (set-up 30 min, 25 min each); estimate, not programmed",
+     80.0
+    ]
    ],
-   "setups": [
-    {
-     "name": "MK-19_A",
-     "up": "-Z",
-     "face": [
-      2,
-      1.27
-     ],
-     "outline": null,
-     "label": "face side up: face, O-ring groove",
-     "hold": "vise, three at a time",
-     "stock_note": "",
-     "repeat": 1
-    },
-    {
-     "name": "MK-19_B",
-     "up": "+Z",
-     "face": [
-      2,
-      7.0
-     ],
-     "outline": [
-      2,
-      -0.3
-     ],
-     "label": "top up: face to 7, aperture, window seat, holes, outline",
-     "hold": "screwed to a sacrificial plate through holes A",
-     "stock_note": "",
-     "repeat": 1
-    }
-   ],
-   "lathe": [],
-   "manual": [],
    "tol": [
-    "seat floor flatness 0.02 (the cover slide and window rest on it)",
+    "boss axis to the flange's face: the tilt +-0.25 deg (the sine plate's gauge blocks)",
+    "seat floor flatness 0.02, square to the boss axis 0.05 (the cover slide and window rest on it)",
     "face (z 0): flatness 0.02, Ra 0.4 um (16 RMS) inside the groove"
    ],
    "notes": [],
    "changes": [
-    "new in v2 (ft_model MK-19 and MK-21): ft_model draws a 44 x 7 ring whose 26 bore lets the 25.4 window fall through and has no seal; here OD 50, a 20 aperture under a 25.6 x 4.1 seat (window and cover slide, bonded with RTV at the top edge), an AS568-026 face groove round the enclosure's 28 hole, 4 x M3",
-    "the camera port and the two light ports take the same ring: one program, three pieces",
-    "FT-1T3: unchanged; the box's camera port moves to (-95, -50) on the door (out past the \u00d8120 window ring), which moves the door's bore, not the ring"
+    "issue 353: replaces MK-19's flat ring at the camera port. Its level \u00d820 aperture vignetted FT-1T3's field with the 8 mm lens at 33.9 deg; the bore along the axis clears every aperture by >= 1.8 mm (cad/vendor/monitoring/out/optics.json). The FESH1000 sits in the port, so the port blocks 1070 nm with the camera off it. The box's block is bored for the T3 view; the \u00d840 views look 2.5 deg off its axis. The boss is kept to an SM1 tube's wall (\u00d830.5) and the thread to the filter and its ring (5.6), so the beam tube's -x half-shell slides 56 mm out before it meets the block; it leaves by turning 180 deg about the tube's axis once the +x half is out, then sliding +x (cad/vendor/monitoring/out/tube_path.json)"
    ],
-   "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
+   "finish": "black anodise (outside service), the face groove and seat masked",
    "sheet": null,
    "buy": null,
    "outside": null,
-   "n_holes": 4,
-   "start_volume_cm3": 29.89
+   "n_holes": 0,
+   "start_volume_cm3": 97.54
+  },
+  {
+   "pid": "MK-21a",
+   "mk": "MK-21",
+   "name": "Light-port block: 46 x 46 x 6 flange, \u00d836 boss bored \u00d822 along the light's axis, window seat, SM1 thread for the FESH1000 and the LED's SM1T2 (2: 15 deg MON2, 30 deg MON3; the box's walls, then the cube's plates)",
+   "material": "6061-T6511, black anodized",
+   "qty": 2,
+   "route": "lathe + sine plate on the mill",
+   "state": "FT-0",
+   "stock": "6061 round bar 2.5 in. (63.5), 50 long each",
+   "stock_pn": "6061 round bar 2.5 in. (PN not read)",
+   "blank": {
+    "type": "cyl",
+    "r": 31.75,
+    "z": [
+     -16.0,
+     37.74140674557887
+    ]
+   },
+   "seal": true,
+   "pos": "part z 0 = the face on the enclosure (the boss's axis through its center, tilted 15.0 deg)",
+   "bbox": [
+    -23.0,
+    23.0,
+    -23.0,
+    24.05,
+    0.0,
+    29.52
+   ],
+   "volume_cm3": 19.52,
+   "features": [],
+   "holes": [],
+   "setups": [],
+   "lathe": [
+    [
+     "15.0 deg: face, turn the \u00d862 collar and the \u00d836 boss, drill and bore 23 (22 for the light), bore the seat 25.6 x 4.1, single-point the SM1 thread (1.035-40) inside, part off",
+     16.92
+    ],
+    [
+     "30.0 deg: face, turn the \u00d862 collar and the \u00d836 boss, drill and bore 23 (22 for the light), bore the seat 25.6 x 4.1, single-point the SM1 thread (1.035-40) inside, part off",
+     16.92
+    ]
+   ],
+   "manual": [
+    [
+     "on a sine plate at each piece's tilt (15.0, 30.0 deg): face the flange plane, mill its outline (46 x 46), the AS568-026 face groove and 4 x M3 with c'bores for the heads (set-up 30 min, 25 min each); estimate, not programmed",
+     80.0
+    ]
+   ],
+   "tol": [
+    "boss axis to the flange's face: the tilt +-0.25 deg (the sine plate's gauge blocks)",
+    "seat floor flatness 0.02, square to the boss axis 0.05 (the cover slide and window rest on it)",
+    "face (z 0): flatness 0.02, Ra 0.4 um (16 RMS) inside the groove"
+   ],
+   "notes": [],
+   "changes": [
+    "issue 353: replaces MK-19's flat ring at the light ports, so each light screws in on its axis (MCWHL7 on an SM1T2, no condenser) behind a FESH1000"
+   ],
+   "finish": "black anodise (outside service), the face groove and seat masked",
+   "sheet": null,
+   "buy": null,
+   "outside": null,
+   "n_holes": 0,
+   "start_volume_cm3": 170.19
   },
   {
    "pid": "MK-20a",
@@ -22393,7 +22455,7 @@
   {
    "pid": "MK-20c",
    "mk": "MK-20",
-   "name": "Scheimpflug wedges, C-mount (3: 1.7 deg T3, 3.4 deg box, 2.3 deg cube)",
+   "name": "Scheimpflug wedges, C-mount (3: 1.4 deg T3, 2.9 deg box, 2.5 deg cube)",
    "material": "6061-T6511, black anodized",
    "qty": 3,
    "route": "lathe + sine vise",
@@ -22416,7 +22478,7 @@
     -19.0,
     19.0,
     0.0,
-    6.0
+    5.95
    ],
    "volume_cm3": 3.77,
    "features": [],
@@ -22434,7 +22496,7 @@
    ],
    "manual": [
     [
-     "wedge face on a sine vise: 1.67, 3.39 and 2.34 deg, a facing pass each (set-up 20 min, 5 min each)",
+     "wedge face on a sine vise: 1.42, 2.87 and 2.48 deg, a facing pass each (set-up 20 min, 5 min each)",
      35.0
     ]
    ],
@@ -22442,7 +22504,7 @@
    "notes": [],
    "changes": [
     "new in v2 (ft_model MK-20): the Scheimpflug angles from camera_geometry",
-    "FT-1T3: three wedges: 1.67 deg (8 mm lens on the T3 plate, FT-1), 3.39 deg (16 mm lens in the box: FT-0 and the \u00d840 and \u00d825 swaps) and 2.34 deg (cube, 25 mm). One batch in FT-0: the lathe work is shared, so the T3 wedge is made with the others"
+    "FT-1T3: three wedges: 1.42 deg (8 mm lens on the T3 plate, FT-1), 2.87 deg (16 mm lens in the box: FT-0 and the \u00d840 and \u00d825 swaps) and 2.48 deg (cube, 25 mm). One batch in FT-0: the lathe work is shared, so the T3 wedge is made with the others"
    ],
    "finish": "black anodise (outside service), or black-out paint",
    "sheet": null,
@@ -22465,14 +22527,14 @@
    "seal": true,
    "pos": "plate frame as MK-13: z 0 = the boss face (inside)",
    "bbox": [
-    -150.9,
-    150.9,
-    -150.9,
-    150.9,
+    -150.88,
+    150.88,
+    -150.88,
+    150.88,
     0.0,
-    22.9
+    15.24
    ],
-   "volume_cm3": 1912.54,
+   "volume_cm3": 1180.39,
    "features": [],
    "holes": [],
    "setups": [],
@@ -24453,7 +24515,7 @@
     2.0,
     14.0
    ],
-   "volume_cm3": 27.23,
+   "volume_cm3": 27.22,
    "features": [
     {
      "kind": "custom_gcode",
@@ -24877,22 +24939,22 @@
      "gcode": [
       "G0 Z3.000",
       "G0 X58.980 Y30.970",
-      "G0 Z-4.000",
+      "G0 Z-4.500",
       "G0 X58.980 Y30.970",
-      "G1 Z-6.500 F38.1",
+      "G1 Z-7.000 F38.1",
       "G1 X-58.980 Y30.970 F76.2",
-      "G0 Z-4.000",
+      "G0 Z-4.500",
       "G0 X58.980 Y31.770",
-      "G1 Z-6.500 F38.1",
+      "G1 Z-7.000 F38.1",
       "G1 X-58.980 Y31.770 F76.2",
-      "G0 Z-4.000",
+      "G0 Z-4.500",
       "G0 X58.980 Y30.970",
-      "G1 Z-6.500 F38.1",
+      "G1 Z-7.000 F38.1",
       "G1 X-58.980 Y30.970 F76.2",
       "G1 X-58.980 Y32.030 F76.2",
       "G1 X58.980 Y32.030 F76.2",
       "G1 X58.980 Y30.970 F76.2",
-      "G0 Z-1.000"
+      "G0 Z-1.500"
      ]
     }
    ],
@@ -26140,16 +26202,16 @@
    "stock_pn": "Motion 11743702 (100 mesh 304 .0045 wire, 12 x 12 in.); TWP 12 mesh T304 .023 wire",
    "blank": null,
    "seal": false,
-   "pos": "part (x, y) = world (x, y); z above the powder plane: the pack stands z 1.5-6.5, 0.5 mm into a groove in the PEEK floor (MK-27b) and one in the nozzle's roof (MK-27a)",
+   "pos": "part (x, y) = world (x, y); z above the powder plane: the pack stands z 1.5-7.0, 0.5 mm into a groove in the PEEK floor (MK-27b) and one in the nozzle's roof (MK-27a)",
    "bbox": [
     -59.75,
     59.75,
     -33.0,
     -30.0,
     1.5,
-    6.5
+    7.0
    ],
-   "volume_cm3": 1.79,
+   "volume_cm3": 1.97,
    "features": [],
    "holes": [],
    "setups": [],
@@ -26845,7 +26907,7 @@
    "buy": null,
    "outside": null,
    "n_holes": 3,
-   "start_volume_cm3": 10.72
+   "start_volume_cm3": 10.57
   },
   {
    "pid": "MK-28e",
