@@ -184,6 +184,10 @@ CABLE = {
     "hose": dict(what="Head cooling-water and purge-air hoses, Ø6 x 4 PU (3)", d=6.0, r_min=30.0, stock=(3000, 5000),
                  pid="L7", color="hose_blue"),
 }
+# the cables, plugs and hoses that end on the scan head (name prefixes): unplugged before it comes off
+# (ft_head_service.GONE), as the base model's "Head cables" envelope was
+HEAD_CABLES = (CABLE["xy2"]["what"], CABLE["pm15"]["what"], "XY2-100 plug at the head", "+-15 V plug at the head",
+               "Head cooling water", "Head purge air hose")
 
 
 def _plug_place(it, port, long_axis):
