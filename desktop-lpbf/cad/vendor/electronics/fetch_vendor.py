@@ -40,6 +40,9 @@ def main(argv=None):
                         shutil.copyfileobj(r, o)
                 except Exception as e:                                # noqa: BLE001
                     print(f"{name}: download failed ({e}); fetch {f['url']} by hand into {CACHE}")
+            if tmp.exists() and tmp.read_bytes()[:200].lstrip().lower().startswith((b"<!doctype html", b"<html")):
+                tmp.unlink()                                          # a web page, not the file: IDEC's download
+                print(f"{name}: the URL gave a web page; {f.get('how', 'fetch it by hand')}, into {CACHE}")
             if tmp.exists():
                 tmp.replace(dst)
         if not dst.exists():

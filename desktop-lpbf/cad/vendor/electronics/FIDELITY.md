@@ -9,7 +9,7 @@ Grades:
 - **D**: an envelope.
 
 **Fetched / committed.** None of the makers' STEP files may be redistributed (`vendor_cad.py` says why for each
-maker), so the repo holds only their URL, size and sha256. `python -m vendor.electronics.fetch_vendor`, run from
+maker: Mean Well, AutomationDirect, ebm-papst and IDEC), so the repo holds only their URL, size and sha256. `python -m vendor.electronics.fetch_vendor`, run from
 `desktop-lpbf/cad`, downloads them into `~/.cache/digital-alloy-lab/vendor-electronics` and checks each one. With the
 cache in place, the build uses the maker's solids (grade A). Without it, or with `DAL_VENDOR_CAD=0`, the build uses
 the drawn model. The drawn model comes from the same maker's drawing and from measurements of the STEP, so it is
@@ -66,7 +66,12 @@ All sources were read on 2026-12-10 unless noted. "est." marks a number that is 
 | Fan bracket | this model | `fan.py` | Bent 2 mm 5052, 25 mm stand-off |
 | Stack light, PATLITE LR4-302WJNW-RYG (3 tiers, 24 VDC, direct mount) | B / B | [PATLITE LR4 spec](https://www.patlite.com/catalogimg/EN_KF_0000000627_sMbvNSFq.pdf), [product page](https://www.patlite.com/product/detail0000000627.html) | PATLITE's CAD terms limit the STEP to registered PATLITE Web Members, so it is not fetched. The 3-tier height (80 + 3 x 40 + 19) is from the 1-tier drawing and the unit height (est.). |
 | Stack-light plate | this model | `ft_electrical.stack()` | 3 mm 6061 on the post's top |
-| Interlock station: box, E-stop, key switch, RESET button, EMISSION lamp | **D / D** for now | being sourced | 22 mm operators; the sizes are est. |
+| Interlock station box, IDEC FB3W-413Z (200 x 76 x 59.5, four ø22.3 holes at 36 mm centers, polycarbonate) | B / B | [IDEC FB enclosure data sheet](https://www.idec.com/en-us/medias/download/FB_EnclosureDatasheet_us.pdf), p. 2 (external, internal and back dimensions) | The 3 mm cover, the ø21.3 knockouts 18 up from the back, the cover screws and the M4 rear holes (144 x 62) are IDEC's. The 22 mm split between the cover and the base and the R6 corners are est. from the data sheet's photo. IDEC: on 30 or 36 mm centers the HW contact blocks fit one way only, so each operator is turned to put its blocks across the box. The yellow background label behind the E-stop (68 x 40, ISO 13850) is this model. |
+| E-stop, IDEC XW1E-BV403M-R (ø40 mushroom, push-lock turn-reset, 3 NC) | A / B | [STEP](https://www.idec.com/en-us/medias/download/XW1E-BV4xxMx-rev10.STEP), [XW catalog](https://www.idec.com/en-us/medias/download/XWSeries_us.pdf), p. 581 (dimensions) | Projection 32, 47.2 behind the panel (48.7 with the XW9Z-VL2M terminal cover), housing 18.5 + 20.1 x 37 (IDEC's drawing). The head's profile is measured off the STEP, sectioned every 1.1 mm; the drawn model agrees with the STEP's extents within 0.4 mm. In the STEP, the panel's front face is at z 21.08, 32.0 behind the head's front. |
+| Key switch, IDEC HW1K-2PB11 (2 positions, maintained, 1 NO + 1 NC) | A / B | [STEP](https://www.idec.com/en-us/medias/download/HW1K-xxxx--xH-rev10.STEP), [HW catalog](https://www.idec.com/en-us/medias/download/HWSeries_us.pdf) | The STEP carries four contact blocks; the model keeps the first layer's two (49.4 behind the panel). The key's bow (16.4 x 2.4, turned 45°) is measured off the STEP. |
+| RESET button, IDEC HW1B-M1F10-S (flush, momentary, 1 NO, blue) | A / B | [STEP](https://www.idec.com/en-us/medias/download/HW1B-x1xxx-rev10.STEP), HW catalog | One contact block, on the +x half of the adapter as in IDEC's file. |
+| EMISSION ON lamp, IDEC HW1P-1FQD-R-24V (LED, 24 V, red) | A / B | [STEP](https://www.idec.com/en-us/medias/download/HW1P-1Q.STEP), HW catalog | Bezel ø28.9, lens ø23.5 at 7.0 proud, 44.35 behind the panel. |
+| Station gland M20 | B | as the cabinet's glands | In the right end's ø21.3 knockout (IDEC's own adapter HW9Z-PG135 takes PG13.5) |
 | Zaber PS14S-48V37 supply | C / C | [Zaber product photo](https://www.zaber.com/fs/accessories/PS14S-48V37/PS14S-48V37_1x1.jpg) | Zaber publishes no CAD or drawing for it. 200 x 69 x 44 (est.). |
 
 ## Connectors, glands and cables

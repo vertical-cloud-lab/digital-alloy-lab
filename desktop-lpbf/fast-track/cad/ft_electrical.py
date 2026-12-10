@@ -83,7 +83,7 @@ CAB_Z = 140.0            # its bottom: above the PC (top at z 51.7) with room fo
 XD, ND = (0.0, 1.0, 0.0), (1.0, 0.0, 0.0)          # cabinet frame in the world: x (W) -> +y, y (H) -> +z, z (D) -> +x
 STAND = dict(post=30.0, y=(-103.8, 353.4), x=(407.0, 437.0))   # uprights under the cabinet's feet (Saginaw: 76.2 in)
 PC_X0, PC_Y0 = 470.0, -30.0      # the PC's left side (seen from its front) and its front face; it stands on the bench
-STATION = dict(x_right=615.0, y_front=-352.0)       # the interlock station's right end and front face on the bench
+STATION = dict(x_right=560.0, y_front=-352.0)       # the interlock station's right end and front face on the bench
 
 
 def cab(u, v, w):
@@ -429,27 +429,30 @@ def pc(out, zb):
 
 # ------------------------------- the interlock station -------------------------------
 def station(out, zb):
-    """The push-button box at the bench's front right: E-stop, key switch, RESET, the EMISSION lamp, and its gland
-    in the lid at the right end. Box frame: x across (80), y along (280), the lid's top at z = H; placed with its y
-    to world -x (its y = 0 end at the right)."""
-    s = dict(CAT.SPEC["station_box"])
-    s.pop("gland", None)
-    holes = [(40.0, 236.0), (40.0, 172.0), (40.0, 114.0), (40.0, 64.0), (40.0, 22.0)]   # the last: the gland
-    bx = ENC.pushbutton_box(spec=s, holes=holes)
-    org = (STATION["x_right"], STATION["y_front"], zb)
-    xd, nd = (0, 1, 0), (0, 0, 1)                    # box x -> world +y, box y -> world -x
-    box_names = out.item(bx.placed(org, xd, nd), "Safety relay box: interlock station enclosure (yellow, 4 x 22 mm)",
-                         "S1", "safety")
+    """The interlock station on the bench's front right: an IDEC FB3W-413Z box on its back, cover up, its 200 mm
+    length along world x. From the right: the E-stop on its yellow background label, the key switch, RESET and the
+    EMISSION ON lamp, at IDEC's 36 mm centers, each turned so its contact blocks lie across the box (IDEC: on 36 mm
+    centers the blocks fit one way only); the M20 gland in the right end's knockout. Box frame (idec.fb_box): y along
+    the length -> world +x, x across -> world -y, z up."""
+    from vendor.electronics import idec as IDEC                              # noqa: PLC0415
+    s = CAT.SPEC["station_box"]
+    bx = IDEC.fb_box(label_under=3)
+    L, W = s["L"], s["W"]
+    org = (STATION["x_right"] - L / 2, STATION["y_front"] + W / 2, zb)
+    xd, nd = (0, -1, 0), (0, 0, 1)
+    box_names = out.item(bx.placed(org, xd, nd), "Safety relay box: interlock station, IDEC FB3W-413Z", "S1", "safety")
     top = s["H"]
-    devs = [(PD.estop(), "E-stop, 40 mm mushroom (3 NC)"), (PD.key_switch(), "Key switch, 2 position (3 NO)"),
-            (PD.push_button("blue"), "RESET push button (blue)"), (PD.pilot_light("red"), "EMISSION ON lamp (red)")]
-    for (hx, hy), (it, nm) in zip(holes, devs):
-        names = out.item(it.placed((org[0] - hy, org[1] + hx, org[2] + top), xd, nd), nm, "S1", "safety")
-        out.contact(names, box_names, "22 mm operator in its lid hole, nut inside")
-    hx, hy = holes[-1]
-    g = CON.cable_gland("M20", (5.0, 13.0), wall_t=s["lid_t"])
-    gp = g.placed((org[0] - hy, org[1] + hx, org[2] + top), xd, nd)
-    out.contact(out.item(gp, "Station gland M20 (lid)", "S1", "safety"), box_names, "gland in its lid hole")
+    devs = [(PD.pilot_light("red"), "EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V"),
+            (PD.push_button("blue"), "RESET push button (blue), IDEC HW1B-M1F10-S"),
+            (PD.key_switch(), "Key switch, 2 position, IDEC HW1K-2PB11"),
+            (PD.estop(), "E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R")]
+    for y, (it, nm) in zip(bx.meta["holes_y"], devs):
+        names = out.item(it.placed((org[0] + y, org[1], org[2] + top), (1, 0, 0), (0, 0, 1)), nm, "S1", "safety")
+        out.contact(names, box_names, "22 mm operator in its cover hole, its locking ring on the cover's back")
+    g = CON.cable_gland("M20", (5.0, 13.0), wall_t=s["wall"])
+    gp = g.placed((org[0] + L / 2, org[1], org[2] + s["ko_z"]), (0, 1, 0), (1, 0, 0))
+    out.contact(out.item(gp, "Station gland M20 (right end's knockout)", "S1", "safety"), box_names,
+                "gland in the knockout, its nut inside")
     return dict(out=gp.ports["out"])
 
 
@@ -573,7 +576,9 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
         cable(out, "eth", a, gl["eth"], [(a[0][0], a[0][1] + 36.0, a[0][2]), (g[0], g[1], 40.0)],
               ends=("PC Ethernet", "Pi node"))
     if c["safety"]:
-        cable(out, "station", stn["out"], gl["station"], [(stn["out"][0][0], stn["out"][0][1], 60.0),
+        so = stn["out"][0]
+        xr = so[0] + CABLE["station"]["r_min"] * 1.05
+        cable(out, "station", stn["out"], gl["station"], [(xr, so[1], so[2]), (xr, so[1], 60.0),
                                                           (gl["station"][0][0], gl["station"][0][1], 60.0)],
               ends=("interlock station", "cabinet terminals"))
         sp = stk["cable"][0]

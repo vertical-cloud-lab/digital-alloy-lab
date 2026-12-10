@@ -30,6 +30,11 @@ MW = "Mean Well: no terms published for its 3D downloads, so no right to redistr
      "reserved)"
 AD = "AutomationDirect: 3D models are provided for its customers' use (support.automationdirect.com/faq/3dmodelsfaq.php)"
 EBM = "ebm-papst: copyright reserved on drawings and documents (terms and conditions, section 11)"
+IDEC = "IDEC: its site's terms of use (section 1) forbid duplicating, modifying or transmitting its materials without " \
+       "IDEC's prior consent"
+IDEC_DL = "https://www.idec.com/en-us/medias/download/"     # IDEC's media download page
+IDEC_HOW = "IDEC's download page runs in a browser (its button calls /api/downloadmedia with a session token): open " \
+           "the URL in a browser, or the part's CAD tab on idec.com, and save the file"
 
 # file name in the cache -> where it comes from. Read 2026-12-10.
 FILES = {
@@ -57,12 +62,26 @@ FILES = {
                         sha256="80c62b9afb35c1ecde11dceaf6421db39b573cbcb29c96c764ea23d31700a62c", lic=AD),
     "DN-EB35.STEP": dict(url="https://ftp.automationdirect.com/support/drawings/3d/step/DN-EB35.STEP", bytes=2225968,
                          sha256="266324a61604ae7a9540508fed8692704ad3b73e6466572abea7259211cb7389", lic=AD),
+    "XW1E-BV4xxMx-rev10.STEP": dict(how=IDEC_HOW, url=IDEC_DL + "XW1E-BV4xxMx-rev10.STEP", bytes=4233373,
+                                    sha256="97790a64eb669de1dc4788f129a9df8df6073a6a2b0279529885654295ac04c2", lic=IDEC),
+    "HW1K-xxxx--xH-rev10.STEP": dict(how=IDEC_HOW, url=IDEC_DL + "HW1K-xxxx--xH-rev10.STEP", bytes=2477436,
+                                     sha256="3a255c7857190f0fee9a8ebde8b362691dc23b03780c75e332e4deb637ded1f6", lic=IDEC),
+    "HW1B-x1xxx-rev10.STEP": dict(how=IDEC_HOW, url=IDEC_DL + "HW1B-x1xxx-rev10.STEP", bytes=2353861,
+                                  sha256="75af9da15dc06c2fa18f9317a0dfffc74dba0693e672b8897120dfb55fb4df66", lic=IDEC),
+    "HW1P-1Q.STEP": dict(how=IDEC_HOW, url=IDEC_DL + "HW1P-1Q.STEP", bytes=667580,
+                         sha256="b2d84e570275def5ffe55204a53d9179b3a97880dfebb579d078f1dcffde18ec", lic=IDEC),
     "4414F-977376.zip": dict(url="https://img.ebmpapst.com/products/datasheets/4414F-977376.zip", bytes=709758,
                              sha256="b8b9f230690e1c57dd52a3d802432cadac69caadf8c539095d7d228a1156469d", lic=EBM),
 }
 
 _I = ((1, 0, 0), (0, 1, 0), (0, 0, 1))
 _DN = ((0, 0, 1), (1, 0, 0), (0, 1, 0))      # AutomationDirect terminal blocks: x across the rail, y out, z along it
+
+# IDEC's operators: the panel's front face at z 0 (HW) or 21.08 (XW1E: its head's front 32.0 ahead of the panel, as
+# IDEC's drawing gives); `drop_in` removes the solids inside a box of the local frame (the contact blocks a part number
+# doesn't have: IDEC's HW files carry four)
+_HW_LAYER2 = (-80.0, 80.0, -80.0, 80.0, -75.0, -36.0)
+_IDEC_NAMES = dict(black="bezel and body", red="head", brass="key", blue="contact blocks", steel="hardware")
 
 # catalog key -> the file, the member in a zip, and local = R @ file + t (R a proper rotation, mm). `clip` keeps only
 # what lies inside a box in the file's frame (one pole of a two-pole breaker); `drop` removes solids whose bounding box
@@ -101,6 +120,16 @@ MODELS = {
     "dn_t12": dict(file="DN-T12-A.STEP", R=_DN, t=(0.0, 0.0, 7.5), color="term_gray"),
     "dn_g10": dict(file="DN-G10.STEP", R=_DN, t=(3.5, 0.0, 7.5), color="pe_yellow"),
     "dn_eb35": dict(file="DN-EB35.STEP", R=_DN, t=(0.0, 0.0, 7.5), color="gray"),
+    "xw1e": dict(file="XW1E-BV4xxMx-rev10.STEP", R=_I, t=(0.0, 0.0, -21.08), color="black", names=_IDEC_NAMES,
+                 colors=(((-20.5, 20.5, -20.5, 20.5, 7.0, 32.5), "red"),)),
+    "hw1k": dict(names=_IDEC_NAMES, file="HW1K-xxxx--xH-rev10.STEP", R=_I, t=(0.0, 0.0, 0.0), color="black", drop_in=(_HW_LAYER2,),
+                 colors=(((-8.0, 7.0, -7.0, 8.0, 0.0, 31.0), "brass"), ((-15.0, 0.1, -21.0, 21.0, -50.0, -16.0), "blue"),
+                         ((-0.1, 15.0, -21.0, 21.0, -50.0, -16.0), "blue"))),
+    "hw1b": dict(names=_IDEC_NAMES, file="HW1B-x1xxx-rev10.STEP", R=_I, t=(0.0, 0.0, 0.0), color="black",
+                 drop_in=(_HW_LAYER2, (-15.0, 0.1, -21.0, 21.0, -50.0, -16.0)),
+                 colors=(((-12.0, 12.0, -12.0, 12.0, 9.5, 13.0), "blue"), ((-0.1, 15.0, -21.0, 21.0, -50.0, -16.0), "blue"))),
+    "hw1p": dict(names=_IDEC_NAMES, file="HW1P-1Q.STEP", R=_I, t=(0.0, 0.0, 0.0), color="black",
+                 colors=(((-12.0, 12.0, -12.0, 12.0, 2.5, 7.5), "red"),)),
     # ebm-papst 4414 F: z 0 on the strut (exhaust) face, +z to the hub (inlet) face; the drawn fan has its outlet
     # (struts) at z = depth
     "fan": dict(file="4414F-977376.zip", member="4400 F 9293505444_CKB_001_-.stp", R=((1, 0, 0), (0, -1, 0), (0, 0, -1)),
@@ -189,6 +218,8 @@ def solids(key):
             bb = s.BoundingBox()
             if drop and drop[0] == "rail" and drop[1] <= bb.ylen <= drop[2] and bb.zmax <= 7.6 and bb.xlen > 40.0:
                 continue                                       # the rail that came with the supply's model
+            if any(_inside(bb, b_) for b_ in m.get("drop_in", ())):
+                continue                                       # contact blocks the part number doesn't have
             col = m["color"]
             if s.Volume() < 40.0:
                 col = "steel"                                  # screws, studs, small hardware

@@ -12,77 +12,28 @@ from .catalog import SPEC
 from .geom import Item, V, box, comp, cyl, cut_all, rbox, tube
 
 
-def _contact_blocks(n, depth, w=10.0, h=26.0, z0=-8.0, color="white"):
-    """n contact blocks stacked behind a 22 mm operator (est. block size where the data sheet gives only the depth)."""
-    blocks = []
-    for k in range(n):
-        x = (k - (n - 1) / 2) * (w + 0.5)
-        blocks.append(box(x - w / 2, x + w / 2, -h / 2, h / 2, z0 - depth, z0))
-    return blocks
-
-
 def estop(spec=None):
-    s = dict(SPEC["estop"]) if spec is None else spec
-    ring = cyl(s["bezel_d"] / 2, (0, 0, 0), "z", s["bezel_h"])
-    stem = cyl(s["stem_d"] / 2, (0, 0, s["bezel_h"]), "z", s["head_z"] - s["bezel_h"])
-    head = cq.Solid.makeSphere(s["head_d"] / 2, V(0, 0, s["head_z"] - s["head_d"] * 0.38), V(0, 0, 1), 0, 90, 360) \
-        .cut(box(-50, 50, -50, 50, -200, s["head_z"] - s["head_h"])).intersect(cyl(s["head_d"] / 2, (0, 0, 0), "z", 200))
-    head = head.fuse(cyl(s["head_d"] / 2, (0, 0, s["head_z"] - s["head_h"]), "z", s["head_h"] * 0.45))
-    body = cyl(s["body_d"] / 2, (0, 0, -s["nut_t"] - 4.0), "z", s["nut_t"] + 4.0)
-    blocks = _contact_blocks(s["blocks"], s["depth"] - s["nut_t"] - 4.0, z0=-s["nut_t"] - 4.0)
-    it = Item("estop", s["pn"])
-    it.add("head", head, "red")
-    it.add("bezel", comp([ring, stem]), "yellow" if s.get("yellow_ring") else "dark")
-    it.add("body", comp([body] + blocks), "dark")
-    it.port("wires", (0, 0, -s["depth"] - 5.0), (0, 0, -1))
-    it.meta.update(hole=22.3, front=s["head_z"], depth=s["depth"])
-    return it
+    """IDEC XW1E-BV403M-R (idec.py)."""
+    from . import idec                                                        # noqa: PLC0415
+    return idec.estop(spec)
 
 
 def key_switch(spec=None):
-    s = dict(SPEC["key_switch"]) if spec is None else spec
-    bezel = cyl(s["bezel_d"] / 2, (0, 0, 0), "z", s["bezel_h"])
-    cyl_ = cyl(s["cyl_d"] / 2, (0, 0, s["bezel_h"]), "z", s["front_h"] - s["bezel_h"])
-    key = box(-1.2, 1.2, -9.0, 9.0, s["front_h"], s["front_h"] + 22.0).fuse(
-        cyl(11.0, (0, 0, s["front_h"] + 22.0), "y", 2.4).translate(V(0, -1.2, 0)).rotate(V(0, 0, 0), V(0, 0, 1), 0)
-        .intersect(box(-12, 12, -1.2, 1.2, s["front_h"] + 10.0, s["front_h"] + 40.0)))
-    body = cyl(s["body_d"] / 2, (0, 0, -8.0), "z", 8.0)
-    blocks = _contact_blocks(s["blocks"], s["depth"] - 8.0, z0=-8.0)
-    it = Item("key_switch", s["pn"])
-    it.add("bezel", comp([bezel, cyl_]), "steel")
-    it.add("key", key, "brass")
-    it.add("body", comp([body] + blocks), "dark")
-    it.port("wires", (0, 0, -s["depth"] - 5.0), (0, 0, -1))
-    it.meta.update(hole=22.3, front=s["front_h"] + 40.0, depth=s["depth"])
-    return it
+    """IDEC HW1K-2PB11 (idec.py)."""
+    from . import idec                                                        # noqa: PLC0415
+    return idec.key_switch(spec)
 
 
 def push_button(color, spec=None):
-    s = dict(SPEC["push_button"]) if spec is None else spec
-    bezel = tube(s["bezel_d"] / 2, s["btn_d"] / 2 + 0.3, (0, 0, 0), "z", s["bezel_h"])
-    btn = cyl(s["btn_d"] / 2, (0, 0, 0.5), "z", s["bezel_h"] - 0.5 + s["btn_proud"])
-    body = cyl(s["body_d"] / 2, (0, 0, -8.0), "z", 8.0)
-    blocks = _contact_blocks(1, s["depth"] - 8.0, z0=-8.0)
-    it = Item(f"button_{color}", f"{s['pn']} ({color})")
-    it.add("bezel", bezel, "steel" if s.get("metal") else "dark")
-    it.add("button", btn, color)
-    it.add("body", comp([body] + blocks), "dark")
-    it.port("wires", (0, 0, -s["depth"] - 5.0), (0, 0, -1))
-    it.meta.update(hole=22.3, front=s["bezel_h"] + s["btn_proud"], depth=s["depth"])
-    return it
+    """IDEC HW1B-M1F10-S (idec.py)."""
+    from . import idec                                                        # noqa: PLC0415
+    return idec.push_button(color, spec)
 
 
 def pilot_light(color, spec=None):
-    s = dict(SPEC["pilot_light"]) if spec is None else spec
-    bezel = tube(s["bezel_d"] / 2, s["lens_d"] / 2, (0, 0, 0), "z", s["bezel_h"])
-    lens = cyl(s["lens_d"] / 2, (0, 0, 0.3), "z", s["bezel_h"] + s["lens_proud"] - 0.3)
-    body = cyl(s["body_d"] / 2, (0, 0, -s["depth"]), "z", s["depth"])
-    it = Item(f"lamp_{color}", f"{s['pn']} ({color})")
-    it.add("bezel", bezel, "dark")
-    it.add("lens", lens, color)
-    it.add("body", body, "dark")
-    it.port("wires", (0, 0, -s["depth"] - 5.0), (0, 0, -1))
-    return it
+    """IDEC HW1P-1FQD-R-24V (idec.py)."""
+    from . import idec                                                        # noqa: PLC0415
+    return idec.pilot_light(color, spec)
 
 
 def din_1_16_controller(spec=None, key="solo"):
