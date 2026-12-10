@@ -2,7 +2,11 @@
 fan, as ft_model builds them in FT-1 and FT-1V. For opening the subsystem in another CAD program without the rest
 of the machine; the vendors' own files are not in them, only our models of them.
 
-    python desktop-lpbf/fast-track/cad/vendor/enclosure-frame/ef_export.py      # -> out/ef-ft-1.step, out/ef-ft-1v.step
+    python desktop-lpbf/fast-track/cad/vendor/enclosure-frame/ef_export.py [dir]  # -> dir/ef-ft-1.step, ef-ft-1v.step
+
+dir defaults to this folder's out/. The files are not committed: on 2026-12-10 they were 17.4 MB (FT-1, 45 parts) and
+33.0 MB (FT-1V, 46 parts), against 5.7-8.4 MB for each whole machine's STEP before these parts (the cube's plates and
+the T-slot sections carry most of the faces). Write them where you need them.
 """
 from __future__ import annotations
 
@@ -23,13 +27,13 @@ def mine(p):
 
 
 def main():
-    out = HERE / "out"
-    out.mkdir(exist_ok=True)
+    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "out"
+    out.mkdir(parents=True, exist_ok=True)
     for st in ("FT-1", "FT-1V"):
         parts = [p for p in M.build(st) if mine(p)]
         path = out / f"ef-{st.lower()}.step"
         M.to_assembly(parts, f"enclosure_frame_{st.replace('-', '_')}").export(str(path))
-        print(f"{st}: {len(parts)} parts -> {path.relative_to(HERE)} ({path.stat().st_size / 1e6:.1f} MB)", flush=True)
+        print(f"{st}: {len(parts)} parts -> {path} ({path.stat().st_size / 1e6:.1f} MB)", flush=True)
 
 
 if __name__ == "__main__":

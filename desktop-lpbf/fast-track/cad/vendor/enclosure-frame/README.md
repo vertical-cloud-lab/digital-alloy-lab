@@ -15,12 +15,14 @@ each part by its source and says what the vendors' files showed that the old env
 | [`ef_verify.py`](ef_verify.py) | compares our parts with the vendor files, by volume and by booleans |
 | [`ef_checks.py`](ef_checks.py) → `../../out/ef-checks.md` | tool access (the box's latches, the cube's plate screws, its door knobs and KF clamp screws) and the two door swings on their real pivots |
 | [`ef_render.py`](ef_render.py) → [`img/`](img/) | before/after stills of each part |
+| [`ef_export.py`](ef_export.py) | this subsystem alone as STEP assemblies for FT-1 and FT-1V: 17.4 and 33.0 MB, so they are not committed |
 
 ```bash
 python desktop-lpbf/fast-track/cad/vendor/enclosure-frame/fetch_vendor.py         # the vendor files, sha256-checked
 python desktop-lpbf/fast-track/cad/vendor/enclosure-frame/ef_verify.py            # ours against theirs (~10 min)
 python desktop-lpbf/fast-track/cad/vendor/enclosure-frame/ef_checks.py            # tool access and door swings
-git show aa46fe0b:desktop-lpbf/fast-track/cad/ft_model.py > /tmp/ef-old/ft_model_old.py
+python desktop-lpbf/fast-track/cad/vendor/enclosure-frame/ef_export.py /tmp/ef-step # the subsystem as STEP (not committed)
+git show 99c41ed5:desktop-lpbf/fast-track/cad/ft_model.py > /tmp/ef-old/ft_model_old.py   # PR #294's model
 xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/enclosure-frame/ef_render.py /tmp/ef-old/ft_model_old.py
 # ... /tmp/ef-old/ft_model_old.py frame frame-knee     # just those pairs
 ```
