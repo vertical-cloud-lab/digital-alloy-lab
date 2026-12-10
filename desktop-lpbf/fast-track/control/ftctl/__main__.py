@@ -63,6 +63,8 @@ def cmd_simulate(a):
     out = pathlib.Path(a.out)
     log = BuildLog(out, clock, a.name)
     env = None
+    if a.envelope_sha256 and not a.envelope:
+        sys.exit("--envelope-sha256 needs --envelope")
     if a.envelope:
         from .envelope import Envelope
         env = Envelope.load(a.envelope, expect_sha256=a.envelope_sha256)

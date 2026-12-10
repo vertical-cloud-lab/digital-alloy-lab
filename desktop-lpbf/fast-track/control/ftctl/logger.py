@@ -36,6 +36,17 @@ TIME_BASE = ("seconds since the supervisor started, from the PC's monotonic cloc
              "with LASERON (pin 2) by the fast recorder, which ties its own sample clock to this time base")
 
 
+def _short(x, n: int = 200) -> str:
+    """Text for the log, whatever x is: a plain str as it is, anything else its repr (cut to n)."""
+    if type(x) is str:
+        return x[:n]
+    try:
+        t = repr(x)
+    except Exception:                                             # noqa: BLE001 (an int too long for a repr)
+        t = f"<{type(x).__name__}>"
+    return t[:n]
+
+
 class BuildLog:
     def __init__(self, out_dir, clock, name: str = "build"):
         self.dir = pathlib.Path(out_dir)
@@ -62,14 +73,18 @@ class BuildLog:
     def control_record(self, layer: int, kind: str, action: str = "", part: str = "", value=None, text: str = "",
                        **data) -> None:
         """One /control row (also written as a 'control' event, so the JSON-lines file keeps it through a crash)."""
+        text = text if type(text) is str else ("" if text is None else _short(text))
         try:
             v = math.nan if value is None else float(value)
+            ev = value if value is None or isinstance(value, (int, float)) and abs(v) < 1e300 else v
         except (TypeError, ValueError, OverflowError):            # a planner's malformed value: kept as text
-            v, text = math.nan, f"{text} (value {value!r})"[:500]
-        r = dict(t=self.clock.now(), layer=int(layer), kind=kind, action=str(action or ""), part=str(part or ""),
-                 value=v, text=text)
+            v, ev = math.nan, _short(value)
+            text = f"{text} (value {ev})"
+        action, part = _short(action) if action else "", _short(part) if part else ""
+        r = dict(t=self.clock.now(), layer=int(layer), kind=kind, action=action, part=part, value=v, text=text)
         self.control.append(r)
-        self.event("control", kind, text, layer=layer, action=action, part=part, value=value, **data)
+        self.event("control", kind, text, layer=layer, action=action, part=part, value=ev,
+                   **{k: (x if x is None or type(x) in (str, int, float, bool) else _short(x)) for k, x in data.items()})
 
     def sample(self, row: dict) -> None:
         self.samples.append(row)

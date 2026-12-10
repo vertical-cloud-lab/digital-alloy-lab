@@ -516,3 +516,73 @@ def test_odd_kinds_and_a_null_signer(tmp_path):
     with pytest.raises(EnvelopeError, match="expected"):
         Envelope.load(tmp_path / "e.json", expect_sha256="0" * 64)
     assert Envelope.load(tmp_path / "e.json", expect_sha256=h).digest() == h
+
+
+# ------------------------------------------------------------------ a third review (2026-12-10, of the second fixes)
+def test_text_fields_must_be_plain_text(rig):
+    """A str subclass could be checked as one action and logged or applied as another: refused."""
+    class Two(str):
+        def __eq__(self, other):
+            return True
+
+        __hash__ = str.__hash__
+
+    env, names = signed(max_remelts=1), part_names(PROG)
+    why = env.check_proposals([Proposal(0, Two("respread")), Proposal(0, "respread", note=None)], PROG.layer(0),
+                              names, {})
+    assert "plain text" in why[0][0] and why[1] == []
+    assert Proposal.of(Proposal(0, "respread", note=None, source=["x"])).note == ""
+
+
+def test_a_calibration_that_does_not_rise_is_refused(rig):
+    from ftctl.config import Config
+    from ftctl.supervisor import laser_floor_W
+    for cal in (((10.0, 41.0), (12.0, 40.5), (100.0, 400.0)), ((10.0, 40.0), (10.0, 50.0), (100.0, 400.0)),
+                ((10.0, 40.0),)):
+        with pytest.raises(ValueError, match="rising in both"):
+            laser_floor_W(dataclasses.replace(Config().laser, calibration=cal))
+    assert laser_floor_W(Config().laser) == pytest.approx(40.0)
+
+
+def test_mode2_flood_holds_and_mode1_stops_asking_after_a_mode_change(rig):
+    r = rig(prog=PROG)
+    sup_for(r, envelope=signed(), mode=2, closed_loop_hold_s=12.0,
+            planner=lambda k, layer, snap: [Proposal(k, "power", "S", "hatch", 1.5 * P_HATCH)] * 65 if k == 1 else [])
+    s = r.run(3, finish=False)
+    assert s["result"] == "complete", s["fault"]
+    assert [round(d, 1) for _, d in holds(r.sup, "65 proposals")] == [12.0]
+    asked = []
+
+    def decide(p):
+        asked.append(p.layer)
+        r2.sup.set_mode(0, "a person drops to open-loop")
+        return True
+
+    r2 = rig(prog=PROG)
+    sup_for(r2, envelope=signed(), mode=1, decide=decide, planner=lambda k, layer, snap: (
+        [Proposal(k, "speed", "S", "hatch", 1100.0), Proposal(k, "speed", "S", "contour", 800.0)] if k == 1 else []))
+    s = r2.run(3, finish=False)
+    assert s["result"] == "complete", s["fault"]
+    assert asked == [1] and not control(r2.log, "applied")
+    assert any("not asked" in c["text"] for c in control(r2.log, "not applied"))
+
+
+def test_odd_values_and_notes_do_not_break_the_build_file(rig):
+    r = rig(prog=PROG)
+    sup_for(r, envelope=signed(), mode=2, planner=lambda k, layer, snap: (
+        [Proposal.of(dict(layer=k, action="dwell", value=10 ** 5000, note=None)),
+         Proposal.of(dict(layer=k, action="power", part="S", kind="hatch", value=P_HATCH, note={"why": "test"}))]
+        if k == 1 else []))
+    s = r.run(3, finish=False)
+    assert s["result"] == "complete", s["fault"]
+    assert [c["action"] for c in control(r.log, "applied")] == []                # the dwell refused: none applied
+    assert any("<int>" in c["text"] for c in control(r.log, "refused"))
+    if "hdf5" in s["files"]:
+        assert "control" in read_h5(s["files"]["hdf5"])
+
+
+def test_the_supervisors_copy_has_the_signers_hash(rig):
+    env = dataclasses.replace(signed(), max_extra_dwell_s=30)                    # an int, as a person might write
+    r = rig(prog=PROG)
+    sup = sup_for(r, envelope=env)
+    assert sup.envelope.digest() == env.digest() == r.log.control_attrs["envelope_sha256"]

@@ -51,7 +51,21 @@ def _finite(x) -> Optional[float]:
 
 
 def _text(x) -> str:
-    return x if isinstance(x, str) else ""
+    return x if type(x) is str else ""
+
+
+def _r(x, n: int = 40) -> str:
+    """A short repr for a message, whatever x is (an int of 5000 digits has no repr)."""
+    try:
+        t = repr(x)
+    except Exception:                              # noqa: BLE001
+        t = f"<{type(x).__name__}>"
+    return t if len(t) <= n else t[:n - 3] + "..."
+
+
+def _plain(x) -> str:
+    """Text for a log field: a plain str as it is, anything else as its short repr."""
+    return x if type(x) is str else ("" if x is None else _r(x, 200))
 
 
 def _count(x) -> bool:
@@ -107,8 +121,10 @@ class Envelope:
     # ---------------------------------------------------------------- identity
     def to_dict(self) -> dict:
         d = dataclasses.asdict(self)
-        d["regions"] = {k: dict(P_W=list(r.P_W), v_mm_s=list(r.v_mm_s), max_remelts=r.max_remelts)
-                        for k, r in sorted(self.regions.items())}
+        d["regions"] = {k: dict(P_W=[float(x) for x in r.P_W], v_mm_s=[float(x) for x in r.v_mm_s],
+                                max_remelts=int(r.max_remelts)) for k, r in sorted(self.regions.items())}
+        d.update(max_remelts_per_layer=int(self.max_remelts_per_layer), max_mode=int(self.max_mode),
+                 max_extra_dwell_s=float(self.max_extra_dwell_s))      # the same hash for 30 and 30.0
         d["actions"] = sorted(self.actions)
         d["sensors"] = {k: sorted(v) for k, v in sorted(self.sensors.items())}
         return d
@@ -155,7 +171,7 @@ class Envelope:
         h = env.digest()
         if stored != h:
             raise EnvelopeError(f"{path}: its sha256 {stored[:12]} does not match its content ({h[:12]})")
-        if expect_sha256 is not None and expect_sha256 != h:
+        if expect_sha256 is not None and expect_sha256.strip().lower() != h:
             raise EnvelopeError(f"{path}: sha256 {h[:12]}, expected {expect_sha256[:12]}")
         if not env.signer:
             raise EnvelopeError(f"{path}: not signed")
@@ -278,12 +294,12 @@ class Envelope:
         remelts_part: Dict[str, int] = {}
         present = {part_names[int(i)] for i in np.unique(layer.part) if 0 <= int(i) < len(part_names)}
         for i, p in enumerate(props):
-            if not (isinstance(p.action, str) and all(x is None or isinstance(x, str) for x in (p.part, p.kind))):
-                out[i] = [f"action, part and kind must be text: {p.action!r}, {p.part!r}, {p.kind!r}"]
+            if not (type(p.action) is str and all(x is None or type(x) is str for x in (p.part, p.kind))):
+                out[i] = [f"action, part and kind must be plain text: {_r(p.action)}, {_r(p.part)}, {_r(p.kind)}"]
                 continue
             why = []
             if not _count(p.layer) or int(p.layer) != int(layer.index):
-                why.append(f"proposed for layer {p.layer!r}, not layer {layer.index}")
+                why.append(f"proposed for layer {_r(p.layer)}, not layer {layer.index}")
             if p.kind not in (None, "*") + KINDS:
                 why.append(f"kind {p.kind!r}: use 'hatch', 'contour' or none for both")
             if p.action not in self.actions:
@@ -307,13 +323,13 @@ class Envelope:
                     lo, hi = r.P_W if p.action == "power" else r.v_mm_s
                     if x is None or not (lo <= x <= hi):
                         unit = "W" if p.action == "power" else "mm/s"
-                        why.append(f"{p.part}/{kd}: {p.value!r} {unit} outside {lo:g}-{hi:g}")
+                        why.append(f"{p.part}/{kd}: {_r(p.value)} {unit} outside {lo:g}-{hi:g}")
             if p.action == "remelt":
                 x = _finite(p.value)
                 n = int(x) if x is not None and x == int(x) and x >= 1 else 0
                 r = self._lookup(p.part or "*", "hatch")
                 if n < 1:
-                    why.append(f"a re-melt needs a whole number of passes >= 1, not {p.value!r}")
+                    why.append(f"a re-melt needs a whole number of passes >= 1, not {_r(p.value)}")
                 if r is None or remelts_part.get(p.part, 0) + n > r.max_remelts:
                     why.append(f"{p.part}: {remelts_part.get(p.part, 0) + n} re-melts > "
                                f"{0 if r is None else r.max_remelts}")
@@ -325,7 +341,7 @@ class Envelope:
             if p.action == "dwell":
                 d = _finite(p.value)
                 if d is None or d <= 0:
-                    why.append(f"extra dwell {p.value!r} is not a number of seconds > 0")
+                    why.append(f"extra dwell {_r(p.value)} is not a number of seconds > 0")
                 elif dwell_total + d > self.max_extra_dwell_s:
                     why.append(f"extra dwell {dwell_total + d:g} s > {self.max_extra_dwell_s:g} s")
                 if not why:
@@ -363,7 +379,8 @@ class Proposal:
         v = _finite(d["value"])
         d["value"] = v if v is not None else d["value"]
         d["layer"] = int(d["layer"]) if _count(d["layer"]) else d["layer"]
-        return cls(**d)
+        d["source"], d["note"] = _plain(d["source"]), _plain(d["note"])   # log fields; action, part and kind are
+        return cls(**d)                                                    # checked as plain text
 
     @property
     def target(self) -> str:

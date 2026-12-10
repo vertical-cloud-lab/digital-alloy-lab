@@ -530,7 +530,8 @@ the modes are tried first: it is cheaper, and the laser is the used one.
       it. The real planner runs on the scan PC, and its proposals will arrive as JSON for the supervisor to read
       without waiting.
     - **The laser's floor.** `Laser.setpoint_pct` never goes below its 10 % minimum, which is 40 W. So a power
-      between 0 and 40 W is checked as 40 W, since that is what the laser gives.
+      between 0 and 40 W is checked as 40 W, since that is what the laser gives. A calibration that doesn't rise in
+      both columns is refused when the supervisor starts, since `setpoint_pct` assumes it.
     - **The O2 start gate is checked again just before each scan,** since a hold or a dwell can be long.
     - **A sensor an action depends on that stops reporting** refuses that action.
     - **The list is then checked again,** recipe and changes together. If any vector is outside its band, is neither
@@ -541,8 +542,8 @@ the modes are tried first: it is cheaper, and the laser is the used one.
     - the HMI for a person's answers, which are a callback for now;
     - mode 3's in-layer box (MON10).
 
-  `tests/test_envelope.py` covers this in 25 cases: the hash, narrowing, the checks, each mode, a second spread with a
-  re-melt and a dwell, a recipe outside the envelope, and the `/control` group. Two reviews on 2026-12-10 found ways
+  `tests/test_envelope.py` covers this in 30 cases: the hash, narrowing, the checks, each mode, a second spread with a
+  re-melt and a dwell, a recipe outside the envelope, and the `/control` group. Three reviews on 2026-12-10 found ways
   around the rules, and each one now has a test that fails on the code before its fix:
   - **the first review** (seven new tests, and stricter versions of four): a missing hash, a `*` key that widened a
     part, NaN powers and dwells, a proposal changed after its check, a negative mode, a mode-1 wait that stopped
@@ -550,7 +551,11 @@ the modes are tried first: it is cheaper, and the laser is the used one.
   - **the second, of the fixed code** (seven tests): a mode drop or a narrowing during a mode-1 hold that didn't stop
     the rest, the laser's 40 W floor under a 30 W band, no O2 gate after a long hold, a SystemExit that skipped the
     safe stop, malformed values and floods that stopped the build, an envelope the caller could still edit, a value
-    whose `int()` lied, and fractional kinds.
+    whose `int()` lied, and fractional kinds;
+  - **the third, of those fixes** (five tests): a `str` subclass checked as one action and applied as another, a laser
+    calibration that doesn't rise (now refused when the supervisor starts), a flood that skipped mode 2's hold, a
+    person asked again after dropping the mode, a note that broke the build file, an int too long to print, and an
+    envelope whose copy hashed differently (`30` and `30.0`).
 - **Mode 3: a small FPGA box** between the RTC4's ANALOG OUT1 and the laser's power input. The RTC4 can't do it alone:
   10-bit outputs, no automatic laser control, no analog input. It can branch its list on digital inputs
   (`list_jump_cond`), which the box can use to skip or repeat a vector. The box is MON10 in the CAD

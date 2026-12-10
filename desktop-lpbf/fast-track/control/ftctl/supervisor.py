@@ -47,6 +47,9 @@ def laser_floor_W(laser) -> float:
     any power between 0 and this comes out as this; the envelope checks it as such. The calibration (%, W), read
     from % to W."""
     pts = sorted(laser.calibration)
+    if len(pts) < 2 or any(b[0] <= a[0] or b[1] <= a[1] for a, b in zip(pts, pts[1:])):
+        raise ValueError(f"Laser.calibration {laser.calibration}: needs two or more (%, W) points rising in both "
+                         "(setpoint_pct and the envelope's power checks assume it)")
     s = laser.min_setpoint_pct
     seg = [(a, b) for a, b in zip(pts, pts[1:]) if a[0] <= s <= b[0]]
     (sa, pa), (sb, pb) = seg[0] if seg else ((pts[0], pts[1]) if s < pts[0][0] else (pts[-2], pts[-1]))
@@ -443,9 +446,17 @@ class Supervisor:
                  if self.planner is not None else [])           # the planner gets a copy; we keep frozen copies
         self.poll()                                             # anything that happened while the planner ran
         if len(props) > MAX_PROPOSALS:
-            self.log.control_record(k, "refused", text=f"{len(props)} proposals, more than {MAX_PROPOSALS}: "
-                                    "none considered")
-            props = []
+            n, props = len(props), []
+            self.log.control_record(k, "refused", text=f"{n} proposals, more than {MAX_PROPOSALS}: none considered")
+            if self.mode >= 2:                                  # as for a refusal: a person gets the chance to stop
+                self.sm.go(S.HOLD, f"layer {k}: the planner sent {n} proposals")
+                self.log.event("prompt", "CLOSED_LOOP", f"layer {k}: the planner sent {n} proposals, more than "
+                               f"{MAX_PROPOSALS}; none is applied, and the layer runs on the recipe in "
+                               f"{self.closed_loop_hold_s:.0f} s unless you stop")
+                self.operator("CLOSED_LOOP")
+                self.wait_until(lambda: self.stop_request is not None, self.closed_loop_hold_s, poll=0.5)
+                if self.stop_request:
+                    raise Fault(Code.OPERATOR_STOP, f"stop during layer {k}'s closed-loop hold", self.clock.now())
         accepted = []
         mode, env = self.mode, self.envelope                     # as they stood when the proposals were checked
         if props:
@@ -474,6 +485,10 @@ class Supervisor:
                 for i, p in enumerate(props):
                     if why[i]:
                         self.log.control_record(k, "refused", p.action, p.target, p.value, "; ".join(why[i]))
+                        continue
+                    if mode == 1 and self.mode != mode:         # a person changed the mode during the hold
+                        self.log.control_record(k, "not applied", p.action, p.target, p.value,
+                                                f"the mode went to {self.mode} during the hold: not asked")
                         continue
                     if mode == 1:
                         if not held:
