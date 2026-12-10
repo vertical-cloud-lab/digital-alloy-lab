@@ -254,6 +254,9 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
     only with the cover-slide holder off.**
   - The worst beam margin over the blanks, counted to 2w at the far end of the pivot's range, is 2.1 mm, at the
     window flange's lower face.
+  - **The scan field the openings pass** (#348, [`cad/out/checks.md`](cad/out/checks.md)): a round field up to Ø106 on
+    the Ø40 bed (the cover-slide holder limits it), Ø49 in the cube, Ø61.7 into S2's dump; the T3 blanks pass as their
+    rectangle. The lens's own field is 157 × 157 mm, so the scan card needs a field limit; `ftctl` has none yet (#352).
   - The 306 mm deck leaves 48 mm to the box's walls along x, and the box holds 23.6 L of gas with FT-1T3's parts in.
 - **What the checks changed:**
   - The first pass found four clashes (the deck over the studs' bases, the door's latch against a Ø140 window

@@ -53,6 +53,8 @@ Designed contacts (FT-1):
 | S2 | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 22.96 | 17.04 | 14.67 |
 | S2 | lens collar floor ring (Ø80) | 288.1 | 40.0 | 23.09 | 16.91 | 14.5 |
 | S2 | dump aperture (Ø66, EKSMA 990-0820) | 115.3 | 33.0 | 25.3 | 7.7 | 6.74 |
+| S2 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 18.02 | 33.98 | 29.99 |
+| S2 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 10.59 | 24.41 | 19.5 |
 | FT-1 | door bore (Ø94) | 148.1 | 47.0 | 38.56 | 8.44 | 5.55 |
 | FT-1 | inner clamp ring (Ø90) | 142.1 | 45.0 | 39.55 | 5.45 | 2.66 |
 | FT-1 | window ring ledge (Ø90) | 152.0 | 45.0 | 37.92 | 7.08 | 4.13 |
@@ -64,6 +66,8 @@ Designed contacts (FT-1):
 | FT-1 | beam tube lower spigot (Ø88) | 166.5 | 44.0 | 37.26 | 6.74 | 3.45 |
 | FT-1 | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 26.93 | 13.07 | 10.97 |
 | FT-1 | lens collar floor ring (Ø80) | 288.1 | 40.0 | 26.81 | 13.19 | 11.13 |
+| FT-1 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 25.65 | 26.35 | 20.0 |
+| FT-1 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 12.91 | 22.09 | 14.26 |
 | FT-1 (bed d40) | door bore (Ø94) | 148.1 | 47.0 | 20.28 | 26.72 | 25.48 |
 | FT-1 (bed d40) | inner clamp ring (Ø90) | 142.1 | 45.0 | 20.01 | 24.99 | 23.81 |
 | FT-1 (bed d40) | window ring ledge (Ø90) | 152.0 | 45.0 | 20.46 | 24.54 | 23.28 |
@@ -75,11 +79,68 @@ Designed contacts (FT-1):
 | FT-1 (bed d40) | beam tube lower spigot (Ø88) | 166.5 | 44.0 | 17.61 | 26.39 | 25.0 |
 | FT-1 (bed d40) | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 22.96 | 17.04 | 14.67 |
 | FT-1 (bed d40) | lens collar floor ring (Ø80) | 288.1 | 40.0 | 23.09 | 16.91 | 14.5 |
+| FT-1 (bed d40) | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 18.02 | 33.98 | 29.99 |
+| FT-1 (bed d40) | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 10.59 | 24.41 | 19.5 |
 | FT-1V | window ring ledge / flange (Ø44) | 251.8 | 22.0 | 14.01 | 7.99 | 4.63 |
 | FT-1V | window top | 261.3 | 22.0 | 12.98 | 9.02 | 5.53 |
 | FT-1V | cover slide holder (Ø44) | 130.0 | 22.0 | 17.11 | 4.89 | 3.15 |
 | FT-1V | beam tube lower spigot (Ø50) | 265.8 | 25.0 | 15.5 | 9.5 | 5.95 |
 | FT-1V | beam tube upper spigot (Ø50) | 286.5 | 25.0 | 13.27 | 11.73 | 7.9 |
+| FT-1V | LINOS exit: ring round the protective glass (Ø104) | 299.5 | 52.0 | 17.87 | 34.13 | 30.13 |
+| FT-1V | LINOS entrance: clear aperture (Ø70, datasheet) | 368.6 | 35.0 | 10.44 | 24.56 | 19.64 |
+
+
+**The scan field each aperture passes** (#348): the largest round field, centred on the bed's field, whose scanned beam clears each opening, at the CAD's pivot and over the 296-439 mm range (pivots below an opening skipped). The smallest in each state is the field to set as the scan card's limit: S2 Ø61.7; FT-1 Ø111.5; FT-1 (bed d40) Ø106; FT-1V Ø49. Where the bed's own field is wider than that (FT-1's three blanks: corners at Ø113.3 round their centre), it still passes as the rectangle it is (the aperture table above), so its limit there is that rectangle, not a circle. The LINOS lens's own field is 157 x 157 mm, so a command to its full field would put the beam on the window stack and the tube.
+
+| state | element | height_above_bed_mm | opening_d_mm | field_d_max_mm | field_d_max_over_pivot_range_mm | bed_field_d_mm |
+|---|---|---|---|---|---|---|
+| S2 | door bore (Ø94) | 148.1 | 94.0 | 125.7 | 121.8 | 40.0 |
+| S2 | inner clamp ring (Ø90) | 142.1 | 90.0 | 118.2 | 115.0 | 40.0 |
+| S2 | window ring ledge (Ø90) | 152.0 | 90.0 | 120.0 | 116.3 | 40.0 |
+| S2 | window clear aperture (Ø90) | 157.0 | 90.0 | 120.6 | 116.8 | 40.0 |
+| S2 | window flange, lower face (Ø88 about the tube) | 157.5 | 88.0 | 129.0 | 124.6 | 40.0 |
+| S2 | window flange, upper face (Ø88 about the tube) | 163.5 | 88.0 | 130.4 | 125.6 | 40.0 |
+| S2 | cover slide holder (Ø92) | 125.5 | 92.0 | 108.3 | 106.0 | 40.0 |
+| S2 | cover slide holder top (Ø92) | 142.1 | 92.0 | 110.4 | 107.6 | 40.0 |
+| S2 | beam tube lower spigot (Ø88) | 166.5 | 88.0 | 131.1 | 126.1 | 40.0 |
+| S2 | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 162.7 | 140.8 | 40.0 |
+| S2 | lens collar floor ring (Ø80) | 288.1 | 80.0 | 165.1 | 142.0 | 40.0 |
+| S2 | dump aperture (Ø66, EKSMA 990-0820) | 115.3 | 66.0 | 61.8 | 61.7 | 40.0 |
+| S2 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 314.4 | 223.3 | 40.0 |
+| S2 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 729.2 | 270.2 | 40.0 |
+| FT-1 | door bore (Ø94) | 148.1 | 94.0 | 139.4 | 126.5 | 113.3 |
+| FT-1 | inner clamp ring (Ø90) | 142.1 | 90.0 | 128.3 | 116.8 | 113.3 |
+| FT-1 | window ring ledge (Ø90) | 152.0 | 90.0 | 136.1 | 122.9 | 113.3 |
+| FT-1 | window clear aperture (Ø90) | 157.0 | 90.0 | 137.6 | 125.1 | 113.3 |
+| FT-1 | window flange, lower face (Ø88 about the tube) | 157.5 | 88.0 | 124.5 | 111.5 | 113.3 |
+| FT-1 | window flange, upper face (Ø88 about the tube) | 163.5 | 88.0 | 129.3 | 115.2 | 113.3 |
+| FT-1 | cover slide holder (Ø92) | 125.5 | 92.0 | 125.3 | 120.3 | 113.3 |
+| FT-1 | cover slide holder top (Ø92) | 142.1 | 92.0 | 127.4 | 124.6 | 113.3 |
+| FT-1 | beam tube lower spigot (Ø88) | 166.5 | 88.0 | 131.8 | 117.1 | 113.3 |
+| FT-1 | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 179.7 | 157.8 | 113.3 |
+| FT-1 | lens collar floor ring (Ø80) | 288.1 | 80.0 | 182.1 | 159.0 | 113.3 |
+| FT-1 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 297.4 | 206.3 | 113.3 |
+| FT-1 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 712.2 | 253.2 | 113.3 |
+| FT-1 (bed d40) | door bore (Ø94) | 148.1 | 94.0 | 125.7 | 121.8 | 40.0 |
+| FT-1 (bed d40) | inner clamp ring (Ø90) | 142.1 | 90.0 | 118.2 | 115.0 | 40.0 |
+| FT-1 (bed d40) | window ring ledge (Ø90) | 152.0 | 90.0 | 120.0 | 116.3 | 40.0 |
+| FT-1 (bed d40) | window clear aperture (Ø90) | 157.0 | 90.0 | 120.6 | 116.8 | 40.0 |
+| FT-1 (bed d40) | window flange, lower face (Ø88 about the tube) | 157.5 | 88.0 | 129.0 | 124.6 | 40.0 |
+| FT-1 (bed d40) | window flange, upper face (Ø88 about the tube) | 163.5 | 88.0 | 130.4 | 125.6 | 40.0 |
+| FT-1 (bed d40) | cover slide holder (Ø92) | 125.5 | 92.0 | 108.3 | 106.0 | 40.0 |
+| FT-1 (bed d40) | cover slide holder top (Ø92) | 142.1 | 92.0 | 110.4 | 107.6 | 40.0 |
+| FT-1 (bed d40) | beam tube lower spigot (Ø88) | 166.5 | 88.0 | 131.1 | 126.1 | 40.0 |
+| FT-1 (bed d40) | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 162.7 | 140.8 | 40.0 |
+| FT-1 (bed d40) | lens collar floor ring (Ø80) | 288.1 | 80.0 | 165.1 | 142.0 | 40.0 |
+| FT-1 (bed d40) | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 314.4 | 223.3 | 40.0 |
+| FT-1 (bed d40) | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 729.2 | 270.2 | 40.0 |
+| FT-1V | window ring ledge / flange (Ø44) | 251.8 | 44.0 | 84.2 | 61.5 | 40.0 |
+| FT-1V | window top | 261.3 | 44.0 | 90.5 | 65.3 | 40.0 |
+| FT-1V | cover slide holder (Ø44) | 130.0 | 44.0 | 54.6 | 49.0 | 40.0 |
+| FT-1V | beam tube lower spigot (Ø50) | 265.8 | 50.0 | 95.2 | 68.1 | 40.0 |
+| FT-1V | beam tube upper spigot (Ø50) | 286.5 | 50.0 | 121.5 | 82.8 | 40.0 |
+| FT-1V | LINOS exit: ring round the protective glass (Ø104) | 299.5 | 104.0 | 314.6 | 223.4 | 40.0 |
+| FT-1V | LINOS entrance: clear aperture (Ø70, datasheet) | 368.6 | 70.0 | 730.2 | 270.4 | 40.0 |
 
 
 **Process fiber** (#348): routed from the laser's rear strip to the collimator; IPG's minimum bend radius is 100 mm laid without tension and 200 mm under tension (user guide P21-010078 p. 92):
@@ -99,9 +160,9 @@ Hopper parks and the travel it needs (cassette frame, mm):
 
 | case | stage | bed | beam_r_at_hopper_top_mm | left_park | right_park | travel_needed_mm | stage_travel_mm | travel_range | spare_left_mm | spare_right_mm |
 |---|---|---|---|---|---|---|---|---|---|---|
-| FT-1 | X-LSM150B-E03 | t3 | None | -64.0 | 76.5 | 140.5 | 152.4 | (-70.0, 82.5) | 6.0 | 6.0 |
-| FT-1 (bed d40) | X-LSM150B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 152.4 | (-70.0, 82.5) | 38.3 | 46.8 |
-| FT-1V | X-LSM100B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 101.6 | (-45.8, 55.8) | 14.2 | 20.2 |
+| FT-1 | X-LSM150B-E03 | t3 | None | -64.0 | 76.5 | 140.5 | 152.4 | [-70.0, 82.5] | 6.0 | 6.0 |
+| FT-1 (bed d40) | X-LSM150B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 152.4 | [-70.0, 82.5] | 38.3 | 46.8 |
+| FT-1V | X-LSM100B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 101.6 | [-45.8, 55.8] | 14.2 | 20.2 |
 
 **FT-1**: the X-LSM150B-E03's hopper swept over its 152.4 mm (exact booleans, 13 positions), 0 clashes. Smallest gaps:
 
@@ -295,8 +356,8 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 
 | check | value |
 |---|---|
-| deck_box_mm | (306.0, 245.0) |
-| deck_cube_mm | (245.0, 245.0) |
+| deck_box_mm | [306.0, 245.0] |
+| deck_cube_mm | [245.0, 245.0] |
 | box_inside_mm | [402.6, 301.0, 210.8] |
 | box_door_opening_mm_est | [358.6, 257.0] |
 | box_deck_to_walls_mm | [48.3, 48.3, 28.0] |

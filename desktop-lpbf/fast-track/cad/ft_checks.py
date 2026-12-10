@@ -259,10 +259,9 @@ def beam_check(state, parts, bed=None):
     return hits, near
 
 
-def aperture_check(state, bed=None):
-    """Clear radius left round the scanned-beam envelope (M.beam_need_r: the Ø40 cone, or for the T3 plate the lofted
-    rectangle over the three blanks) at each aperture of the window stack and the beam tube, at the CAD's pivot and at
-    the ends of the process worker's range (296-439 mm above the focus)."""
+def aperture_rows(state):
+    """The round apertures on the beam path below the head: (name, height above the bed, centre (x, y), clear radius).
+    #348 adds the LINOS lens's own: its Ø70 entrance (datasheet) and the Ø104 ring round its protective glass."""
     L = M.levels(state)
     dz = L["dz"]
     wx, wy = M.window_centre(state)
@@ -299,11 +298,28 @@ def aperture_check(state, bed=None):
             E = M.LO.EKS
             rows += ((f"dump aperture (Ø{E['ap']:g}, EKSMA 990-0820)", L["deck_top"] + E["stand"][1] + E["stand"][2] + E["L"] - dz,
                       (0.0, 0.0), E["ap"] / 2),)
+    Ln, ax = M.LO.LIN, P["axis_off"]
+    rows += ((f"LINOS exit: ring round the protective glass (Ø{Ln['ring_ap']:g})", L["lens_bot"] - dz, ax, Ln["ring_ap"] / 2),
+             (f"LINOS entrance: clear aperture (Ø{Ln['ap']:g}, datasheet)", L["lens_top"] + Ln["nose"] - dz, ax, Ln["ap"] / 2))
+    return rows
+
+
+PIVOTS = (("cad", None), ("pivot_296", 296.0), ("pivot_439", 439.0))   # the CAD's and the process worker's range
+
+
+def aperture_check(state, bed=None):
+    """Clear radius left round the scanned-beam envelope (M.beam_need_r: the Ø40 cone, or for the T3 plate the lofted
+    rectangle over the three blanks) at each aperture of the window stack, the beam tube and the lens, at the CAD's
+    pivot and at the ends of the process worker's range (296-439 mm above the focus); a pivot below an aperture (inside
+    or under the lens) is skipped for it."""
     out = {}
     piv0 = P["pivot"]
-    for name, z, c, r_open in rows:
+    for name, z, c, r_open in aperture_rows(state):
         need = {}
-        for lab, piv in (("cad", piv0), ("pivot_296", 296.0), ("pivot_439", 439.0)):
+        for lab, piv in PIVOTS:
+            piv = piv0 if piv is None else piv
+            if piv <= z + 1.0:
+                continue
             P["pivot"] = piv
             try:
                 need[lab] = M.beam_need_r(state, z, c, bed)
@@ -312,6 +328,34 @@ def aperture_check(state, bed=None):
         out[name] = dict(height_above_bed_mm=round(z, 1), opening_r_mm=r_open, need_r_mm=round(need["cad"], 2),
                          margin_mm=round(r_open - need["cad"], 2),
                          margin_over_pivot_range_mm=round(r_open - max(need.values()), 2))
+    return out
+
+
+def field_limits(state, bed=None):
+    """#348 (E4): the largest round scan field, centred on the bed's field, that each aperture passes, at the CAD's
+    pivot and over the process worker's range (pivots below the aperture skipped). Chief rays from the pivot on the lens
+    axis to the field's edge, plus the converging beam's half-width, the glass below counted at t/n (M.air_height).
+    The smallest is the field to set as the scan card's limit; the beds need Ø40, or the T3 blanks' 104 x 45 mm
+    (Ø113 round their centre)."""
+    fr = M.field_rect(state, bed)
+    fc = (0.0, 0.0) if fr is None else ((fr[0] + fr[1]) / 2, (fr[2] + fr[3]) / 2)
+    need_d = P["field_d"] if fr is None else 2 * math.hypot((fr[1] - fr[0]) / 2, (fr[3] - fr[2]) / 2)
+    ax, ay = P["axis_off"]
+    out = {}
+    for name, z, c, r_open in aperture_rows(state):
+        h = M.air_height(state, z)
+        w = P["beam_clip_w"] * P["beam_d"] / 2 * h / P["efl"] + 0.1
+        lim = {}
+        for lab, piv in PIVOTS:
+            piv = P["pivot"] if piv is None else piv
+            if piv <= z + 1.0:
+                continue
+            f = h / piv
+            off = math.hypot(fc[0] + (ax - fc[0]) * f - c[0], fc[1] + (ay - fc[1]) * f - c[1])
+            lim[lab] = 2 * (r_open - w - off) / (1 - f)
+        out[name] = dict(height_above_bed_mm=round(z, 1), opening_d_mm=round(2 * r_open, 1),
+                         field_d_max_mm=round(lim["cad"], 1), field_d_max_over_pivot_range_mm=round(min(lim.values()), 1),
+                         bed_field_d_mm=round(need_d, 1))
     return out
 
 
@@ -921,6 +965,16 @@ def main():
         write_md(res)
         print(f"added the bed swap to out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
         return
+    if only == ["apertures"]:                   # #348: redo the apertures and field limits (they need no parts)
+        res = json.loads((OUT / "checks.json").read_text())
+        for st, bed in (("S2", None), ("FT-1", None), ("FT-1V", None), ("FT-1", "d40")):
+            k = st if bed is None else f"{st} (bed {bed})"
+            res["states"][k]["apertures"] = aperture_check(st, bed)
+            res["states"][k]["field_limits"] = field_limits(st, bed)
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print(f"redid the apertures and field limits in out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
+        return
     res = dict(gantry=P["gantry"], states={})
     gas = {}
     runs = [(s, "zaber", None) for s in M.STATES] + [("FT-1", "thorlabs", None), ("FT-1", "zaber", "d40"),
@@ -946,7 +1000,9 @@ def main():
         return
     for st in ("S2", "FT-1", "FT-1V"):
         res["states"][st]["apertures"] = aperture_check(st)
+        res["states"][st]["field_limits"] = field_limits(st)
     res["states"]["FT-1 (bed d40)"]["apertures"] = aperture_check("FT-1", "d40")
+    res["states"]["FT-1 (bed d40)"]["field_limits"] = field_limits("FT-1", "d40")
     for st in ("FT-1", "FT-1V"):
         c, g = recoater_sweep(st)
         res["states"][st]["recoater_clashes"] = c
@@ -1019,6 +1075,20 @@ def write_md(res):
         for k, v in res["states"][st]["apertures"].items():
             rows.append(dict(state=st, element=k, **v))
     md += [md_table(rows)]
+    fl = [dict(state=st, element=k, **v) for st in ("S2", "FT-1", "FT-1 (bed d40)", "FT-1V")
+          for k, v in res["states"][st].get("field_limits", {}).items()]
+    if fl:
+        lim = {}
+        for r in fl:
+            lim[r["state"]] = min(lim.get(r["state"], 1e9), r["field_d_max_over_pivot_range_mm"])
+        md += ["", "**The scan field each aperture passes** (#348): the largest round field, centred on the bed's field, "
+               "whose scanned beam clears each opening, at the CAD's pivot and over the 296-439 mm range (pivots below an "
+               "opening skipped). The smallest in each state is the field to set as the scan card's limit: "
+               + "; ".join(f"{k} Ø{v:g}" for k, v in lim.items())
+               + ". Where the bed's own field is wider than that (FT-1's three blanks: corners at Ø113.3 round their "
+               "centre), it still passes as the rectangle it is (the aperture table above), so its limit there is that "
+               "rectangle, not a circle. The LINOS lens's own field is 157 x 157 mm, so a command to its full field would "
+               "put the beam on the window stack and the tube.", "", md_table(fl)]
     if res.get("fiber"):
         md += ["", f"**Process fiber** (#348): routed from the laser's rear strip to the collimator; IPG's minimum bend "
                f"radius is {FIBER_R_MIN[0]:g} mm laid without tension and {FIBER_R_MIN[1]:g} mm under tension "
