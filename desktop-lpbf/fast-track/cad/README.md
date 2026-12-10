@@ -59,8 +59,8 @@ PyVista, python-fcl and trimesh.
 
 ## The enclosure, frame and gantry from their makers' files (#350, 2026-12-10)
 
-The box, the cube, the T-slot frame and the two interlocks are now drawn from their makers' STEP files and
-drawings, in every state. Before this, they were envelopes. The parts live in
+The box, the cube, the T-slot frame, the two interlocks and the fan are now drawn from their makers' STEP files
+and drawings, in every state. Before this, they were envelopes. The parts live in
 [`vendor/enclosure-frame/`](vendor/enclosure-frame/README.md), and [`FIDELITY.md`](vendor/enclosure-frame/FIDELITY.md)
 grades each one by its source:
 
@@ -68,7 +68,8 @@ grades each one by its source:
   - Ideal Vacuum's frame P107540, plate P108171, hinge P106868, quick knob P107936 and KF-25 U-clamp P108102;
   - Saginaw's SCE-16EL1208SSLP, with its collar, door pan, poured bead, latch, concealed hinges and studs.
 - **B, the maker's drawing:**
-  - 80/20's 30-3030 and 45-4545 sections, the 30-4302 bracket and the 14014 pivot;
+  - 80/20's 30-3030 and 45-4545 sections, the 30-4302 bracket, the 14014 pivot, the 30-2565 45° support and their
+    T-nuts;
   - Omron's D4NS-2CF switch and D4DS-K1 key;
   - the enclosure fan, now a Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (`parts.csv` E7), drawn from
     Noctua's spec page.
@@ -141,7 +142,8 @@ Not settled here:
 | ![box](vendor/enclosure-frame/img/before-after-box.png) | ![box hardware](vendor/enclosure-frame/img/before-after-box-hardware.png) |
 | ![cube](vendor/enclosure-frame/img/before-after-cube.png) | ![cube door](vendor/enclosure-frame/img/before-after-cube-door.png) |
 | ![frame](vendor/enclosure-frame/img/before-after-frame.png) | ![T-slot sections](vendor/enclosure-frame/img/before-after-tslot.png) |
-| ![post base](vendor/enclosure-frame/img/before-after-frame-post-base.png) | ![knee brace](vendor/enclosure-frame/img/before-after-frame-knee.png) |
+| ![post base](vendor/enclosure-frame/img/before-after-frame-post-base.png) | ![back knee brace](vendor/enclosure-frame/img/before-after-frame-knee.png) |
+| ![front knee brace](vendor/enclosure-frame/img/before-after-frame-front-knee.png) | ![fan](vendor/enclosure-frame/img/before-after-fan.png) |
 | ![interlock](vendor/enclosure-frame/img/before-after-interlock.png) | |
 
 ## FT-1T3 (2026-12-09): three tensile bars a build on FT-1

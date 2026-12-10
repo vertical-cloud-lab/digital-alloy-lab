@@ -115,19 +115,25 @@ def main(old_path):
     _pair("frame", _pick(ob, FRAME), _pick(nb, FRAME), v_fr, "Before: T-slot frame and gantry (PR #294)",
           "After: 80/20 30-3030 / 45-4545 sections, brackets, feet",
           "profiles as a square with four slots; braces Ø30 tubes; feet blocks",
-          "braces on 14014 pivots (front knees mitred); 30-4302s on the inner faces; our 3/8 in. L feet")
+          "braces on 14014 pivots, front knees 30-2565; 30-4302s on the inner faces; our 3/8 in. L feet")
     # close-ups (FT-1): the back-left post's base, and the back-left knee brace
     ux0, ry1, hp, h = xc - 260.0, yc + M.P["rail_dy"], M.P["post"] / 2, 15.0
     zr, zbm = L["under"], L["head_bot"] + 90.0
-    jn = FRAME + ("Saginaw",)
-    v_base = dict(pos=(ux0 - 330, ry1 - 420, zr + 260), focal=(ux0 + 10, ry1 - 30, zr + 30), view_angle=30)
-    _pair("frame-post-base", _pick(ob, jn), _pick(nb, jn), v_base, "Before: the back-left post's base",
+    v_base = dict(pos=(ux0 + 260, ry1 - 330, zr + 210), focal=(ux0 + 10, ry1 - 10, zr + 30), view_angle=30)   # inside
+    _pair("frame-post-base", _pick(ob, FRAME), _pick(nb, FRAME), v_base, "Before: the back-left post's base",
           "After: its inside 30-4302 and the diagonal's 14014", "the diagonal mitred flush, no fastening",
           "the post 7.5 mm in from the rail's end: no room outside; the diagonal's end 68 mm off the post")
-    v_knee = dict(pos=(ux0 + 90, ry1 - 420, zbm - 40), focal=(ux0 + 90, ry1, zbm - h - 60), view_angle=30)
+    v_knee = dict(pos=(ux0 + 90, ry1 + 420, zbm - 40), focal=(ux0 + 90, ry1, zbm - h - 60), view_angle=30)   # from behind
     _pair("frame-knee", _pick(ob, FRAME), _pick(nb, FRAME), v_knee, "Before: a back knee brace",
           "After: on two 14014 pivots", "mitred 45 deg both ends, no fastening",
           "61.1 mm of 30-3030 between the pivots; the cross-beam's 30-4302 above")
+    # the front-left knee brace, from the front, with the collimator it has to clear
+    y_f = yc - M.P["rail_dy"] - 62.5
+    jk = FRAME + ("Collimator",)
+    v_fk = dict(pos=(ux0 + 110, y_f - 430, zbm - 30), focal=(ux0 + 110, y_f, zbm - h - 55), view_angle=30)
+    _pair("frame-front-knee", _pick(ob, jk), _pick(nb, jk), v_fk, "Before: a front knee brace",
+          "After: 80/20 30-2565 45 deg support", "80 mm, mitred, no fastening",
+          "160 mm long edge, an M8 square into each slot; stops at x -152.4, the collimator at -152.3")
     # the fan (FT-1) on its strip on the back-left post
     jf = FRAME + ("Saginaw", "120 mm fan", "Fan strip")
     v_fan = dict(pos=(ux0 - 380, ry1 - 330, 300), focal=(ux0 + 35, ry1 - 55, 30), view_angle=30)

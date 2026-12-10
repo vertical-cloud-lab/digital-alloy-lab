@@ -170,7 +170,9 @@ the fan's centre 52.5 mm in front of that line, its two back corner holes sit on
 
 The fan is held on one side, by two of its four holes; at 180 g that is enough. In FT-1 it blows on the box's left wall
 from 6.3 mm, in FT-1V on the cube's left plate from 40 mm (the fan's centre at the cube's centre height). Before, the
-fan floated where the envelope was: on the box's wall in FT-1, behind the cube's back plate in FT-1V.
+fan floated where the envelope was: on the box's wall in FT-1, behind the cube's back plate in FT-1V. In FT-1V it
+stands in front of the left KF-25 ports: a straight driver reaches one clamp screw fewer (21 of 30, not 22), and an
+L-key still reaches all 30 (`out/ef-checks.md`). Two M4s take it off.
 
 ## Grade D left in this subsystem
 

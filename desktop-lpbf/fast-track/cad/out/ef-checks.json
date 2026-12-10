@@ -1,0 +1,905 @@
+{
+ "access": {
+  "box_latch_FT-1": {
+   "state": "FT-1",
+   "tool": "flat screwdriver, \u00d87 x 150 shank, \u00d832 x 100 handle, straight up from each latch",
+   "latches": [
+    {
+     "at": [
+      -148.0,
+      -43.1,
+      169.9
+     ],
+     "blocked_by": [
+      {
+       "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)",
+       "volume_mm3": 54216.6
+      }
+     ],
+     "nearest": [
+      {
+       "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)",
+       "clearance_mm": 0.0
+      },
+      {
+       "part": "Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B, pinhole, PDA36A2 (MON4)",
+       "clearance_mm": 3.4
+      },
+      {
+       "part": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)",
+       "clearance_mm": 11.1
+      },
+      {
+       "part": "Poured-in-place door gasket",
+       "clearance_mm": 23.7
+      }
+     ],
+     "clear_height": {
+      "shank_r3.5": {
+       "mm": 180.3,
+       "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)"
+      },
+      "handle_r16": {
+       "mm": 43.3,
+       "part": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)"
+      }
+     }
+    },
+    {
+     "at": [
+      92.0,
+      -43.1,
+      169.9
+     ],
+     "blocked_by": [
+      {
+       "part": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+       "volume_mm3": 58897.5
+      },
+      {
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+       "volume_mm3": 6.8
+      }
+     ],
+     "nearest": [
+      {
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+       "clearance_mm": 0.0
+      },
+      {
+       "part": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+       "clearance_mm": 0.0
+      },
+      {
+       "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+       "clearance_mm": 8.9
+      },
+      {
+       "part": "LINOS F-Theta-Ronar f = 254 mm (datasheet)",
+       "clearance_mm": 17.9
+      }
+     ],
+     "clear_height": {
+      "shank_r3.5": {
+       "mm": 126.2,
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)"
+      },
+      "handle_r16": {
+       "mm": 126.2,
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)"
+      }
+     }
+    }
+   ]
+  },
+  "box_latch_FT-0": {
+   "state": "FT-0",
+   "tool": "flat screwdriver, \u00d87 x 150 shank, \u00d832 x 100 handle, straight up from each latch",
+   "latches": [
+    {
+     "at": [
+      -148.0,
+      -43.1,
+      169.9
+     ],
+     "blocked_by": [
+      {
+       "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)",
+       "volume_mm3": 54216.6
+      }
+     ],
+     "nearest": [
+      {
+       "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)",
+       "clearance_mm": 0.0
+      },
+      {
+       "part": "Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B, pinhole, PDA36A2 (MON4)",
+       "clearance_mm": 3.4
+      },
+      {
+       "part": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)",
+       "clearance_mm": 8.3
+      },
+      {
+       "part": "Poured-in-place door gasket",
+       "clearance_mm": 23.7
+      }
+     ],
+     "clear_height": {
+      "shank_r3.5": {
+       "mm": 180.3,
+       "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)"
+      },
+      "handle_r16": {
+       "mm": 41.3,
+       "part": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)"
+      }
+     }
+    },
+    {
+     "at": [
+      92.0,
+      -43.1,
+      169.9
+     ],
+     "blocked_by": [
+      {
+       "part": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+       "volume_mm3": 58897.5
+      },
+      {
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+       "volume_mm3": 6.8
+      }
+     ],
+     "nearest": [
+      {
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+       "clearance_mm": 0.0
+      },
+      {
+       "part": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+       "clearance_mm": 0.0
+      },
+      {
+       "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+       "clearance_mm": 8.9
+      },
+      {
+       "part": "LINOS F-Theta-Ronar f = 254 mm (datasheet)",
+       "clearance_mm": 17.9
+      }
+     ],
+     "clear_height": {
+      "shank_r3.5": {
+       "mm": 126.2,
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)"
+      },
+      "handle_r16": {
+       "mm": 126.2,
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)"
+      }
+     }
+    }
+   ]
+  },
+  "box_latch_S2": {
+   "state": "S2",
+   "tool": "flat screwdriver, \u00d87 x 150 shank, \u00d832 x 100 handle, straight up from each latch",
+   "latches": [
+    {
+     "at": [
+      -148.0,
+      -43.1,
+      169.9
+     ],
+     "blocked_by": [
+      {
+       "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)",
+       "volume_mm3": 54216.6
+      }
+     ],
+     "nearest": [
+      {
+       "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)",
+       "clearance_mm": 0.0
+      },
+      {
+       "part": "Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B, pinhole, PDA36A2 (MON4)",
+       "clearance_mm": 3.4
+      },
+      {
+       "part": "Poured-in-place door gasket",
+       "clearance_mm": 23.7
+      },
+      {
+       "part": "Head-plate gussets, 3 (MK-09)",
+       "clearance_mm": 28.8
+      }
+     ],
+     "clear_height": {
+      "shank_r3.5": {
+       "mm": 180.3,
+       "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)"
+      },
+      "handle_r16": {
+       "mm": 180.3,
+       "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)"
+      }
+     }
+    },
+    {
+     "at": [
+      92.0,
+      -43.1,
+      169.9
+     ],
+     "blocked_by": [
+      {
+       "part": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+       "volume_mm3": 58897.5
+      },
+      {
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+       "volume_mm3": 6.8
+      }
+     ],
+     "nearest": [
+      {
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+       "clearance_mm": 0.0
+      },
+      {
+       "part": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
+       "clearance_mm": 0.0
+      },
+      {
+       "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+       "clearance_mm": 8.9
+      },
+      {
+       "part": "LINOS F-Theta-Ronar f = 254 mm (datasheet)",
+       "clearance_mm": 17.9
+      }
+     ],
+     "clear_height": {
+      "shank_r3.5": {
+       "mm": 126.2,
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)"
+      },
+      "handle_r16": {
+       "mm": 126.2,
+       "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)"
+      }
+     }
+    }
+   ]
+  },
+  "cube_screws": {
+   "n": 80,
+   "reachable": 43,
+   "reachable_l_key": 69,
+   "blocked": [
+    {
+     "plate": "top",
+     "u": -139.7,
+     "v": -139.7,
+     "blocked_by": [
+      "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": -139.7,
+     "v": -76.2,
+     "blocked_by": [
+      "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": -139.7,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry cross-beam (clamped at the head height)",
+      "Gantry braces: a diagonal per side, two knee braces at the back",
+      "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+      "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+      "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": -76.2,
+     "v": -139.7,
+     "blocked_by": [
+      "Flange-to-beam angle brackets (MK-09)",
+      "Head-plate gussets, 3 (MK-09)",
+      "hurrySCAN input turret (focusing lens; by eye from listing photos)",
+      "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)",
+      "Collimator (L2 if the fibre has none)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": -76.2,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry cross-beam (clamped at the head height)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": -12.7,
+     "v": -139.7,
+     "blocked_by": [
+      "SCANLAB hurrySCAN 25 (20/30 housing, drawing)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": 12.7,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry cross-beam (clamped at the head height)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": 76.2,
+     "v": -139.7,
+     "blocked_by": [
+      "SCANLAB hurrySCAN 25 (20/30 housing, drawing)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": 76.2,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry cross-beam (clamped at the head height)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": 139.7,
+     "v": -139.7,
+     "blocked_by": [
+      "SCANLAB hurrySCAN 25 (20/30 housing, drawing)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": 139.7,
+     "v": -76.2,
+     "blocked_by": [
+      "SCANLAB hurrySCAN 25 (20/30 housing, drawing)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": 139.7,
+     "v": -12.7,
+     "blocked_by": [
+      "SCANLAB hurrySCAN 25 (20/30 housing, drawing)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "top",
+     "u": 139.7,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry cross-beam (clamped at the head height)",
+      "Gantry braces: a diagonal per side, two knee braces at the back",
+      "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+      "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+      "Brace pivot T-nuts: 13129 in the 45 posts (6), 13117 in the back beam (2)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "bottom",
+     "u": -139.7,
+     "v": -139.7,
+     "blocked_by": [
+      "T-slot base and support rails"
+     ],
+     "l_key_blocked_by": [
+      "T-slot base and support rails"
+     ]
+    },
+    {
+     "plate": "bottom",
+     "u": -139.7,
+     "v": 139.7,
+     "blocked_by": [
+      "T-slot base and support rails"
+     ],
+     "l_key_blocked_by": [
+      "T-slot base and support rails"
+     ]
+    },
+    {
+     "plate": "bottom",
+     "u": -76.2,
+     "v": -139.7,
+     "blocked_by": [
+      "T-slot base and support rails"
+     ],
+     "l_key_blocked_by": [
+      "T-slot base and support rails"
+     ]
+    },
+    {
+     "plate": "bottom",
+     "u": -76.2,
+     "v": 139.7,
+     "blocked_by": [
+      "T-slot base and support rails"
+     ],
+     "l_key_blocked_by": [
+      "T-slot base and support rails"
+     ]
+    },
+    {
+     "plate": "bottom",
+     "u": -12.7,
+     "v": -139.7,
+     "blocked_by": [
+      "T-slot base and support rails",
+      "Piston-stage bracket plate and riser (MK-15)"
+     ],
+     "l_key_blocked_by": [
+      "T-slot base and support rails"
+     ]
+    },
+    {
+     "plate": "bottom",
+     "u": 12.7,
+     "v": 139.7,
+     "blocked_by": [
+      "T-slot base and support rails",
+      "Piston-stage bracket plate and riser (MK-15)"
+     ],
+     "l_key_blocked_by": [
+      "T-slot base and support rails"
+     ]
+    },
+    {
+     "plate": "bottom",
+     "u": 76.2,
+     "v": -139.7,
+     "blocked_by": [
+      "T-slot base and support rails",
+      "Piston-stage bracket plate and riser (MK-15)"
+     ],
+     "l_key_blocked_by": [
+      "T-slot base and support rails"
+     ]
+    },
+    {
+     "plate": "bottom",
+     "u": 76.2,
+     "v": 139.7,
+     "blocked_by": [
+      "T-slot base and support rails",
+      "Heater and TC cable to the controller (H2)",
+      "Piston-stage bracket plate and riser (MK-15)"
+     ],
+     "l_key_blocked_by": [
+      "T-slot base and support rails"
+     ]
+    },
+    {
+     "plate": "bottom",
+     "u": 139.7,
+     "v": -139.7,
+     "blocked_by": [
+      "T-slot base and support rails"
+     ],
+     "l_key_blocked_by": [
+      "T-slot base and support rails"
+     ]
+    },
+    {
+     "plate": "bottom",
+     "u": 139.7,
+     "v": 139.7,
+     "blocked_by": [
+      "T-slot base and support rails"
+     ],
+     "l_key_blocked_by": [
+      "T-slot base and support rails"
+     ]
+    },
+    {
+     "plate": "left",
+     "u": -139.7,
+     "v": 76.2,
+     "blocked_by": [
+      "Process fibre"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "u": -139.7,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry uprights",
+      "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+      "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "u": -76.2,
+     "v": -139.7,
+     "blocked_by": [
+      "KF-25 pump hose and valve"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "u": -76.2,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry uprights"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "u": 12.7,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry uprights",
+      "120 mm fan blowing on the cube: Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (E7)",
+      "Fan strip on the back left post: 3 mm 6061, 30 x 167 (E7, ours)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "u": 76.2,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry uprights",
+      "Fan strip on the back left post: 3 mm 6061, 30 x 167 (E7, ours)",
+      "Fan strip screws: M6 x 16 button heads into 13129 T-nuts (2), M4 x 30 pan heads through the fan (2)",
+      "Fan strip T-nuts: 13129 in the post's slot (2)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "u": 139.7,
+     "v": -12.7,
+     "blocked_by": [
+      "Gantry braces: a diagonal per side, two knee braces at the back"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "u": 139.7,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry uprights"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "right",
+     "u": -139.7,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry uprights"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "right",
+     "u": -76.2,
+     "v": -139.7,
+     "blocked_by": [
+      "Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate",
+      "Door interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)"
+     ],
+     "l_key_blocked_by": [
+      "Door interlock: Omron D4NS-2CF safety switch (S5), on the cube's right plate",
+      "Door interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)"
+     ]
+    },
+    {
+     "plate": "right",
+     "u": -76.2,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry uprights"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "right",
+     "u": 12.7,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry uprights"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "right",
+     "u": 76.2,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry uprights"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "right",
+     "u": 139.7,
+     "v": 139.7,
+     "blocked_by": [
+      "Gantry uprights",
+      "Frame corner brackets: 80/20 30-4302 x 26 (inside faces only: the posts stand at the rails' ends)",
+      "Drop-in T-nuts, 80/20 13117 (42) and 13129 in the 45 posts (10)"
+     ],
+     "l_key_blocked_by": []
+    }
+   ]
+  },
+  "door_knobs": [
+   {
+    "knob": [
+     139.7,
+     139.7
+    ],
+    "blocked_by": []
+   },
+   {
+    "knob": [
+     139.7,
+     -139.7
+    ],
+    "blocked_by": []
+   },
+   {
+    "knob": [
+     12.7,
+     139.7
+    ],
+    "blocked_by": []
+   },
+   {
+    "knob": [
+     -12.7,
+     -139.7
+    ],
+    "blocked_by": []
+   }
+  ],
+  "kf_clamp_screws": {
+   "n": 30,
+   "reachable": 21,
+   "reachable_l_key": 30,
+   "blocked": [
+    {
+     "plate": "left",
+     "port": [
+      -60.0,
+      25.0
+     ],
+     "screw_deg": 30,
+     "blocked_by": [
+      "120 mm fan blowing on the cube: Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (E7)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "port": [
+      -60.0,
+      95.0
+     ],
+     "screw_deg": 30,
+     "blocked_by": [
+      "Gantry uprights",
+      "120 mm fan blowing on the cube: Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (E7)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "port": [
+      -60.0,
+      95.0
+     ],
+     "screw_deg": 150,
+     "blocked_by": [
+      "Gantry uprights",
+      "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "port": [
+      -60.0,
+      95.0
+     ],
+     "screw_deg": 210,
+     "blocked_by": [
+      "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces",
+      "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+      "Process fibre"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "port": [
+      -60.0,
+      95.0
+     ],
+     "screw_deg": 270,
+     "blocked_by": [
+      "Gantry braces: a diagonal per side, two knee braces at the back",
+      "Brace pivot screws: M8 x 25 SHCS into the braces' end taps (8), M6 SHCS into the faces' T-nuts (8)",
+      "120 mm fan blowing on the cube: Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (E7)"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "left",
+     "port": [
+      -60.0,
+      95.0
+     ],
+     "screw_deg": 330,
+     "blocked_by": [
+      "Process fibre"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "right",
+     "port": [
+      60.0,
+      60.0
+     ],
+     "screw_deg": 30,
+     "blocked_by": [
+      "Brace pivots: 80/20 14014 (8), both ends of the side diagonals and the back knee braces"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "right",
+     "port": [
+      60.0,
+      60.0
+     ],
+     "screw_deg": 150,
+     "blocked_by": [
+      "Gantry braces: a diagonal per side, two knee braces at the back"
+     ],
+     "l_key_blocked_by": []
+    },
+    {
+     "plate": "right",
+     "port": [
+      60.0,
+      60.0
+     ],
+     "screw_deg": 210,
+     "blocked_by": [
+      "Gantry braces: a diagonal per side, two knee braces at the back"
+     ],
+     "l_key_blocked_by": []
+    }
+   ]
+  }
+ },
+ "swing": {
+  "box_lid": {
+   "hinge_axis_y": 188.0,
+   "hinge_axis_z": 154.6,
+   "camera_on_door": true,
+   "first_contact": {
+    "angle_deg": 22.0,
+    "contacts": [
+     {
+      "pose": 22.0,
+      "mover": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)",
+      "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)"
+     }
+    ]
+   },
+   "last_free_deg": 21.0,
+   "front_edge_rise_mm": 105.9
+  },
+  "box_lid_S2": {
+   "hinge_axis_y": 188.0,
+   "hinge_axis_z": 154.6,
+   "camera_on_door": true,
+   "first_contact": {
+    "angle_deg": 26.0,
+    "contacts": [
+     {
+      "pose": 26.0,
+      "mover": "Box door (the lid): window bore, camera port",
+      "part": "Beam-tube lens collar, clamped on the lens (MK-10)"
+     }
+    ]
+   },
+   "last_free_deg": 25.0,
+   "front_edge_rise_mm": 124.8
+  },
+  "cube_door": {
+   "pin": [
+    -186.8,
+    -113.8
+   ],
+   "cube_centre_z": 95.4,
+   "first_contact": null,
+   "last_free_deg": 120,
+   "closest": [
+    {
+     "sweep": "cube door",
+     "mover": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+     "part": "Cube top plate, ours: P108171's outline without its grips, bored for the window ring and the camera port (MK-13)",
+     "min_dist_mm": 2.16,
+     "at": 0.0
+    },
+    {
+     "sweep": "cube door",
+     "mover": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+     "part": "Cube bottom plate P108171, bored for the rod gland (MK-14)",
+     "min_dist_mm": 2.16,
+     "at": 0.0
+    },
+    {
+     "sweep": "cube door",
+     "mover": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+     "part": "Cube left plate P108171 (pump and gauge ports), light port",
+     "min_dist_mm": 2.16,
+     "at": 0.0
+    },
+    {
+     "sweep": "cube door",
+     "mover": "Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
+     "part": "Cube right plate P108171 (argon in, exhaust, vent)",
+     "min_dist_mm": 2.16,
+     "at": 0.0
+    },
+    {
+     "sweep": "cube door",
+     "mover": "Door interlock key: Omron D4DS-K1 on its L-bracket on the door (S5)",
+     "part": "Cube right plate P108171 (argon in, exhaust, vent)",
+     "min_dist_mm": 4.0,
+     "at": 0.0
+    }
+   ],
+   "key_leaves_switch_deg": 5
+  }
+ },
+ "seconds": 474
+}
