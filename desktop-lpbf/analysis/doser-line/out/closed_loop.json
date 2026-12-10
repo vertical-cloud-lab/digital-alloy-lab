@@ -1,30 +1,30 @@
 {
  "open": {
-  "rms_error_pct": 8.76804646514039,
-  "p01_dose_over_need": 0.9900316055541414,
-  "worst_dose_over_need": 0.9333055728934808,
-  "build_powder_g": 178.1021056874733,
-  "cv_layer_to_layer_pct": 5.723324556884657
+  "rms_error_pct": 8.776792340219993,
+  "p01_dose_over_need": 0.9906350084581581,
+  "worst_dose_over_need": 0.9332563413386349,
+  "build_powder_g": 178.10149588796068,
+  "cv_layer_to_layer_pct": 5.737616523045181
  },
  "loop": {
-  "rms_error_pct": 4.672277068091786,
-  "p01_dose_over_need": 1.1196128146302124,
-  "worst_dose_over_need": 1.026305522075585,
-  "build_powder_g": 187.13723733210205,
-  "cv_layer_to_layer_pct": 4.66994441856932
+  "rms_error_pct": 4.71223853927111,
+  "p01_dose_over_need": 1.112730124682518,
+  "worst_dose_over_need": 1.0251642996321375,
+  "build_powder_g": 187.13902414286719,
+  "cv_layer_to_layer_pct": 4.709189253455208
  },
  "cumulative": {
-  "rms_error_pct": 7.106856846406571,
-  "p01_dose_over_need": 1.0301502560005855,
-  "worst_dose_over_need": 0.9378245047840083,
-  "build_powder_g": 187.2764883938264,
-  "cv_layer_to_layer_pct": 7.0969456354205915
+  "rms_error_pct": 7.1325985969013335,
+  "p01_dose_over_need": 1.0219836255770556,
+  "worst_dose_over_need": 0.9379652469932871,
+  "build_powder_g": 187.27255211602315,
+  "cv_layer_to_layer_pct": 7.122180645654256
  },
  "assumptions": {
   "n_layers": 275,
   "target_mg": 681.0,
   "need_mg": 524.0,
-  "q_cal": 131.0,
+  "q_cal": 133.0,
   "cal_err": 0.05,
   "cv_rev": 0.1,
   "sigma_lc_mg": 6.7,

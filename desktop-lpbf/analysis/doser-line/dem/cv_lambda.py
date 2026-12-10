@@ -69,8 +69,16 @@ def one(n):
     a_noise = math.sqrt(2.0 / len(h)) / math.sqrt(max(n_bin, 1e-9))
     sig = L.get("landing", {}).get("offset_sd_mm")
     pred = a_exit * math.exp(-2 * math.pi ** 2 * sig ** 2 / lam ** 2) if sig else None
-    return dict(case=n, rpm=rpm, v_mm_s=v, starts=starts, f_surge_hz=f_s, lam_mm=lam, q_mean_mg_s=q_mean,
-                mg_per_rev=q_mean * 60 / rpm, a_exit=a_exit, a_exit_2nd=a_exit2, landing_sd_mm=sig,
+    # the blur the line itself shows: the sigma that takes a_exit down to a_line (a lower bound when a_line is at the
+    # counting-noise floor)
+    if a_line < a_exit:
+        a_eff = max(a_line, a_noise)
+        sig_eff = lam / (math.pi * math.sqrt(2)) * math.sqrt(math.log(a_exit / a_eff))
+    else:
+        sig_eff = 0.0
+    return dict(case=n, rpm=rpm, v_mm_s=v, starts=starts, deck_dir=cfg.get("deck_dir", "y"), f_surge_hz=f_s,
+                lam_mm=lam, q_mean_mg_s=q_mean, mg_per_rev=q_mean * 60 / rpm, a_exit=a_exit, a_exit_2nd=a_exit2,
+                landing_sd_mm=sig, sigma_eff_mm=sig_eff, sigma_eff_is_bound=bool(a_line <= a_noise),
                 a_line=a_line, a_line_2nd=a_line2, a_line_pred=pred, a_noise_floor=a_noise,
                 cv_at_lam_line=a_line / math.sqrt(2), steady_mm=[y0, y1], n_bins=len(h))
 
@@ -109,10 +117,11 @@ def main():
     res = dict(cases=rows, heaps=heaps, D_y_used=D_y)
     # design curve: the CV at the surge spacing the cord sees at the start and after 60 / 120 mm of travel, for the
     # line tube's measured exit modulation and landing scatter
-    lt = [r for r in rows if r["starts"] == 2 and r["landing_sd_mm"]]
+    # the line tube as it lays on the bridge (deck along the tilt) if that run is there, else any line-tube run
+    lt = [r for r in rows if r["starts"] == 2 and r["deck_dir"] == "x"] or [r for r in rows if r["starts"] == 2]
     if lt:
         a_ex = float(np.mean([r["a_exit"] for r in lt]))
-        sig = float(np.mean([r["landing_sd_mm"] for r in lt]))
+        sig = float(np.mean([r["landing_sd_mm"] or r["sigma_eff_mm"] for r in lt]))
         lams = np.linspace(1.0, 30.0, 300)
         curve = {}
         for s in (0.0, 60.0, 120.0):

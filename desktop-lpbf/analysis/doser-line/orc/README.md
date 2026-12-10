@@ -9,7 +9,7 @@ L40S nodes. **None has run yet.** The runner has no GPU, and DEM-Engine has no C
 |---|---|---|
 | `strip` | Real-size AlSi10Mg in a 4 mm wide strip over the **whole 112 mm stroke**: the heap the line gives one 4 mm stretch of the cord (13.1 mg/mm at D 1.3), over a rough substrate at the layer's gap. Does the heap last to the far end, and how do packing and thickness change along x as it shrinks? | ~0.9 M particles, 2.8 s at 40 mm/s |
 | `push4` | The plate-scale heap push (`../dem/heap_push.py`) at coarse-graining 4 instead of 11, on the line the runner's DEM laid at the design speed (`L3_micro_primed_profile.npz`). Is the lateral mixing (D_y) that `plate_map.py` uses independent of parcel size? | ~0.25 M parcels |
-| `doser4` | The micro line tube at CG 4, pre-filled over 6 turns, spinning at 120 rpm and traversing a fixed deck at 20 mm/s (13.1 mg/mm at the CG-11 twin's steady 131 mg/rev). Mass per mm, CV and pulses at parcels 2.75× finer than the runner's. | ~0.15 M in the tube, ~0.4 M by the end |
+| `doser4` | The micro line tube at CG 4, pre-filled over 6 turns, spinning at 120 rpm and traversing a fixed deck at 20 mm/s (13.1 mg/mm at the CG-11 twin's steady 133 mg/rev). Mass per mm, CV and pulses at parcels 2.75× finer than the runner's. | ~0.15 M in the tube, ~0.4 M by the end |
 
 The inputs for `doser4` (the tube's mesh in world coordinates and its CG-4 pre-fill) come from the runner's own
 generator: `python ../orc/make_inputs.py` writes `../out/dem/micro_tube_world.obj` and `micro_fill_cg4.npy` (4 MB,

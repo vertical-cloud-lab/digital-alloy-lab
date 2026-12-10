@@ -1,0 +1,32 @@
+{
+ "cases": [
+  {
+   "case": "L1_rig_line",
+   "rpm": 60,
+   "v_mm_s": 17.6,
+   "starts": 1,
+   "deck_dir": "y",
+   "f_surge_hz": 1.0,
+   "lam_mm": 17.6,
+   "q_mean_mg_s": 286.849245789105,
+   "mg_per_rev": 286.849245789105,
+   "a_exit": 0.8085737252577867,
+   "a_exit_2nd": 0.07335496916794054,
+   "landing_sd_mm": null,
+   "sigma_eff_mm": 3.0244691682080513,
+   "sigma_eff_is_bound": false,
+   "a_line": 0.4514028695174652,
+   "a_line_2nd": 0.02439518627773485,
+   "a_line_pred": null,
+   "a_noise_floor": 0.01374760592136632,
+   "cv_at_lam_line": 0.31919003008286595,
+   "steady_mm": [
+    13.5,
+    61.5
+   ],
+   "n_bins": 48
+  }
+ ],
+ "heaps": [],
+ "D_y_used": null
+}

@@ -5,9 +5,9 @@ the doser before and after every line, and the next line's revolutions trimmed f
 Assumed (not measured; the bench test in doser-line.md §6 measures them):
   * mg/rev falls 10 % from a full to an empty reservoir (head pressure) and comes back at the refill at layer 145,
     plus a slow +-4 % wander (humidity, packing) and a per-revolution scatter of 10 % (CV), independent from turn to
-    turn (the DEM's L2 gives ~2-3 % once steady, so this is pessimistic): so 5.2 turns a line scatter 4.4 %;
+    turn (the DEM's L2 gives ~2-3 % once steady, so this is pessimistic): so 5.1 turns a line scatter 4.4 %;
   * the load cell's before-and-after difference has sigma 6.7 mg (10 readings each side, line_budget.py);
-  * the first line runs on the bench calibration (131 mg/rev at 120 rpm, the DEM's L2) with a 5 % error.
+  * the first line runs on the bench calibration (133 mg/rev at 120 rpm, the DEM's L2) with a 5 % error.
 Controllers: open loop (the calibration, never updated), and a loss-in-weight estimate of mg/rev updated after every
 line, q <- q + g (measured mg/rev - q), with g 0.3; and a cumulative-mass variant that also returns any shortfall
 in the next line.
@@ -26,7 +26,7 @@ OUT = os.path.join(HERE, "out")
 N_LAYERS = 275
 TARGET = 681.0             # mg a line (FT-1T3, 40 um, D 1.3)
 NEED = 524.0               # mg a layer, steady (D 1.0)
-Q_CAL = 131.0              # mg/rev at 120 rpm, bench calibration (the DEM's L2, once steady)
+Q_CAL = 133.0              # mg/rev at 120 rpm, bench calibration (the DEM's L2, once steady)
 CAL_ERR = 0.05
 CV_REV = 0.10
 SIG_LC = 6.7               # mg

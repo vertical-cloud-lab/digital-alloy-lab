@@ -27,7 +27,7 @@ line apart. That is too coarse for the heap in front of the cord to even out (§
 
 So the line needs a smaller tube that gives less per turn, with two starts so each turn gives two smaller surges:
 the **line tube**, a Ø10 bore with a Ø4 core, a 5 mm pitch, two 1.2 mm flights, and a Ø2.5 exit at the tip of a
-12 mm funnel. Its DEM (§2.1) gives 131 mg/rev at 120 rpm once the funnel has filled (from empty it takes four turns
+12 mm funnel. Its DEM (§2.1) gives 133 mg/rev at 120 rpm once the funnel has filled (from empty it takes four turns
 to get there), so 13.1 mg/mm comes out at 20 mm/s with a surge every 5 mm, and a 52 mm line takes 2.6 s. The Ø2.5 exit is ~70 D50 of the real powder across, against ~30 D50 for
 the rig's 1.07 mm annulus, which runs AlSi10Mg today.
 
@@ -147,10 +147,10 @@ The tube's rpm sets the mass per second and the bridge's speed turns it into mas
 |---|---|---|---|---|---|
 | rig tube, 1 start | 60 | 231 | 17.6 | 17.6 | 2.9 |
 | rig tube, 1 start | 120 | 181 | 27.7 | 13.8 | 1.9 |
-| line tube, 2 starts | 30 | 213 | 8.1 | 8.1 | 6.4 |
-| line tube, 2 starts | 60 | 167 | 12.8 | 6.4 | 4.1 |
-| line tube, 2 starts | 90 | 145 | 16.6 | 5.5 | 3.1 |
-| line tube, 2 starts | 120 | 131 | 20.0 | 5.0 | 2.6 |
+| line tube, 2 starts | 30 | 216 | 8.3 | 8.3 | 6.3 |
+| line tube, 2 starts | 60 | 170 | 13.0 | 6.5 | 4.0 |
+| line tube, 2 starts | 90 | 147 | 16.9 | 5.6 | 3.1 |
+| line tube, 2 starts | 120 | 133 | 20.3 | 5.1 | 2.6 |
 
 Faster turning shortens the line but barely changes the surge spacing (mg/rev only falls as rpm^−0.35). Avoid
 50–70 rpm on the bridge: the 44-tooth gear's mesh frequency (44 Hz at 60 rpm) sits on the doser's 38 Hz mode on the
@@ -174,12 +174,12 @@ So each layer's dose is known to about 1 %, and the next line's rpm or speed is 
 step per layer). Zero drift (~10 mg/K) cancels in a pair taken ~10 s apart. That is a closed loop the hopper can't
 have: the full machine's 3 kg cell under its reservoir dock "cannot resolve one 0.04–0.33 g dose" (`modules.md` §3),
 and FT-1T3's hopper isn't weighed at all. Weighing *during* the line is not useful: the tube's own turning shakes the
-cell by ±1.7–3.7 g peak to peak (gear mesh and step ripple), far more than the 262 mg/s flow.
+cell by ±1.7–3.7 g peak to peak (gear mesh and step ripple), far more than the 266 mg/s flow.
 
 How well the per-layer trim holds a build is in [`closed_loop.py`](analysis/doser-line/closed_loop.py)
 ([`out/closed_loop.png`](analysis/doser-line/out/closed_loop.png)): 275 layers of FT-1T3 at 40 µm, 681 mg a line,
 with assumed (not yet measured) faults: mg/rev falling 10 % as the reservoir empties and recovering at a refill,
-±4 % slow wander, 10 % scatter per turn (so 4.4 % per 5.2-turn line, pessimistic against the DEM's 2–3 %) and a bench
+±4 % slow wander, 10 % scatter per turn (so 4.4 % per 5.1-turn line, pessimistic against the DEM's 2–3 %) and a bench
 calibration 5 % off. Run open loop on that calibration, the lines are 8.8 % RMS off target and the worst of 200 builds
 falls to 0.93 of the layer's steady need: a short-fed layer. Updating mg/rev from each line's weighing (gain 0.3)
 holds them to 4.7 % RMS, with the worst line still 1.03× the need at D 1.3. Paying back each line's shortfall in the
@@ -219,7 +219,7 @@ The full machine doses with a fixed metering base on the lid: a fluted roller al
 (38 / 97 / 233 cm³) for 45 / 70 / 95 mm dose lines (`modules.md` §3). A doser line takes the metering base's place: a
 100 mm y-axis on the lid over the dose end, a tube per reservoir size, and the load cell under the doser instead of
 under the dock. The mg/mm (1.0 / 2.6 / 4.3 for S25 / M50 / L75 at 40 µm and D 1.3) is 3–13× less than FT-1T3's, so
-the line tube's 131 mg/rev would put a surge every 65 / 25 / 15 mm. They need a tube with less per turn: mg/rev
+the line tube's 133 mg/rev would put a surge every 66 / 26 / 15 mm. They need a tube with less per turn: mg/rev
 scales with the flight's pocket, (bore² − core²) × pitch, so a Ø6 bore, Ø2 core and 3 mm pitch gives ~30 mg/rev (a
 surge every 15 / 5.8 / 3.5 mm with two starts), and a Ø5 bore, Ø2 core and 2.5 mm pitch with three starts ~16 mg/rev
 (5.5 / 2.1 / 1.3 mm). Its exit would be ~Ø1.5, ~40 D50 of the real powder, more than the rig's 30 D50 annulus that
@@ -257,8 +257,8 @@ a running tube's rate by about a quarter. That matters little here, because ever
 lands), not its absolute rate. The line tube's exit is drawn ≥ 6 parcels across (Ø2.5 = 6 D50-parcels, ~70 real
 D50), so it doesn't arch.
 
-The line tube takes about four turns from empty to fill its funnel; after that it runs at **131 mg/rev** at 120 rpm
-(L2; ~105 if the twin's quarter applies to it too), in two surges per turn.
+The line tube takes about four turns from empty to fill its funnel; after that it runs at **133 mg/rev** at 120 rpm
+(L2, turns 7–15; ~106 if the twin's quarter applies to it too), in two surges per turn.
 
 | case | tube | rpm | turns | first turn (mg) | running (mg/rev) | parcels across the exit |
 |---|---|---|---|---|---|---|
@@ -266,7 +266,7 @@ The line tube takes about four turns from empty to fill its funnel; after that i
 | A2 | rig, tip 1 mm short | 60 | 1.25 | 187 | (236 ± 53 over the run) | ~6 |
 | L1 | A2, laying a line | 60 | 3.5 | 187 | **289** (rig: 231) | ~6 |
 | M1 | line tube (Ø10, 2 starts, Ø2.5 exit), from empty | 120 | 2 | 30 | (50 ± 7: start-up only) | 6.2 |
-| L2 | line tube, laying a line | 120 | 15.5 | 30 | **131** (turns 7–9) | 6.2 |
+| L2 | line tube, laying a line | 120 | 15.5 | 30 | **133** (turns 7–15) | 6.2 |
 | M3 | line tube, no deck | 120 | 8 | <!-- M3a --> | <!-- M3 --> | 6.2 |
 | M2 | line tube at CG 8 (refinement) | 120 | 6 | <!-- M2a --> | <!-- M2 --> | 8.5 |
 

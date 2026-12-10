@@ -176,7 +176,7 @@ def metrics(A, case, extra):
 def main():
     os.makedirs(OUT, exist_ok=True)
     cases = [
-        # the rig tube at 60 rpm (231 mg/rev) and the line tube at 120 rpm (the DEM's 131 mg/rev once steady), each
+        # the rig tube at 60 rpm (231 mg/rev) and the line tube at 120 rpm (the DEM's 133 mg/rev once steady), each
         # laying 13.1 mg/mm
         dict(name="line_60rpm", T=4.5, rpm=60, spin=(0.3, 3.25), y_t0=0.3, y_dist=0.052, y_v=0.0176, y_a=0.5,
              win=(0.5, 3.2), t_still=3.35),

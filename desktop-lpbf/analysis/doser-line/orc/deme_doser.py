@@ -12,7 +12,7 @@ Cases
             (line_figures.py's out/dem/<case>_profile.npz) pushed 120 mm at 40 mm/s by the 57 mm cord. Checks the lateral mixing the
             plate map uses against particle size. ~0.25 M parcels.
   doser4    the micro line tube (10 mm bore, 2-start) at CG 4, pre-filled over 6 turns, spinning at 120 rpm while
-            it traverses a fixed deck at 20 mm/s (13.1 mg/mm at the 131 mg/rev the runner's CG-11 twin gives once
+            it traverses a fixed deck at 20 mm/s (13.1 mg/mm at the 133 mg/rev the runner's CG-11 twin gives once
             the funnel has filled): the line's mass per mm, CV and pulses at 2.75x finer parcels. ~0.2 M parcels.
 
 Contact model: Hertz-Mindlin with rolling resistance (DEM-Engine's default model, "Crr"), no cohesion (the runner's

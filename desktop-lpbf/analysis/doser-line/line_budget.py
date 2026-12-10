@@ -43,8 +43,8 @@ Q_RIG_225 = 231.0      # mg per revolution, AlSi10Mg, 22.5 deg tilt (protocol C)
 Q_RIG_45 = 339.0       # mg/rev at 45 deg, CV 4.5 % (powder-doser sim/dem README, next steps)
 RPM_EXP = -0.35        # mg/rev ~ rpm^-0.35 (the rig's own law, PR #166)
 RPM_REF = 60.0
-Q_LINE_120 = 131.0     # mg/rev, the line tube (Ø10 bore, 2 starts, Ø2.5 exit) at 120 rpm, once its funnel has filled:
-                       # dem/ case L2, revolutions 7-9 (the first five climb 30, 63, 104, 118, 123 as the funnel fills;
+Q_LINE_120 = 133.0     # mg/rev, the line tube (Ø10 bore, 2 starts, Ø2.5 exit) at 120 rpm, once its funnel has filled:
+                       # dem/ case L2, revolutions 7-15 (the first five climb 30, 63, 104, 118, 123 as the funnel fills;
                        # M1's 50 mg/rev was its first two revolutions, start-up only)
 # load cell under the doser on its shuttle (a 1 kg single-point cell on a NAU7802, as the full machine's dock uses a 3 kg one)
 LC_NOISE_MG = 15.0     # RMS of one 10 SPS reading in still conditions (0.0015 % of a 1 kg cell: typical NAU7802 + cell)

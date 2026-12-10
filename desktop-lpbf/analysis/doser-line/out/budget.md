@@ -25,15 +25,15 @@ FT-1T3 at 40 µm and D 1.3 needs **13.1 mg/mm** over 52 mm.
 | doser | rpm | mg/rev | mg/s | gantry (mm/s) | pulse spacing (mm) | line time (s) |
 |---|---|---|---|---|---|---|
 | rig tube, 22.5 deg, 1 start | 15 | 375 | 94 | 7.2 | 28.7 | 7.3 |
-| line tube (DEM L2), 22.5 deg, 2 starts | 15 | 271 | 68 | 5.2 | 10.4 | 10.0 |
+| line tube (DEM L2), 22.5 deg, 2 starts | 15 | 275 | 69 | 5.3 | 10.5 | 9.9 |
 | rig tube, 22.5 deg, 1 start | 30 | 294 | 147 | 11.2 | 22.5 | 4.6 |
-| line tube (DEM L2), 22.5 deg, 2 starts | 30 | 213 | 106 | 8.1 | 8.1 | 6.4 |
+| line tube (DEM L2), 22.5 deg, 2 starts | 30 | 216 | 108 | 8.3 | 8.3 | 6.3 |
 | rig tube, 22.5 deg, 1 start | 60 | 231 | 231 | 17.6 | 17.6 | 2.9 |
-| line tube (DEM L2), 22.5 deg, 2 starts | 60 | 167 | 167 | 12.8 | 6.4 | 4.1 |
+| line tube (DEM L2), 22.5 deg, 2 starts | 60 | 170 | 170 | 13.0 | 6.5 | 4.0 |
 | rig tube, 22.5 deg, 1 start | 90 | 200 | 301 | 23.0 | 15.3 | 2.3 |
-| line tube (DEM L2), 22.5 deg, 2 starts | 90 | 145 | 217 | 16.6 | 5.5 | 3.1 |
+| line tube (DEM L2), 22.5 deg, 2 starts | 90 | 147 | 221 | 16.9 | 5.6 | 3.1 |
 | rig tube, 22.5 deg, 1 start | 120 | 181 | 362 | 27.7 | 13.8 | 1.9 |
-| line tube (DEM L2), 22.5 deg, 2 starts | 120 | 131 | 262 | 20.0 | 5.0 | 2.6 |
+| line tube (DEM L2), 22.5 deg, 2 starts | 120 | 133 | 266 | 20.3 | 5.1 | 2.6 |
 
 Load cell, before-and-after weighing of one line (dose 681 mg):
 
