@@ -30,7 +30,7 @@ simulates the hopper the same day; §5 compares the two.
 - **The layer is the cord's.** One pass at an 80 µm gap gives packing 0.23, 68 % coverage and < 1 % holes for a
   free-flowing lot (Γ 0.2), but 0.13, 41 % and 18 % for a cohesive one (Γ 1). That is what the HSS blade gives at
   the same gap. The pile in front of the cord moves it by a few percent, the gap by more: 55 % coverage at 60 µm,
-  82 % at 100 µm (real-size strips S1–S6).
+  82 % at 100 µm (real-size strips S1–S8).
 - **Against the hopper.** #346 found FT-1T3's hopper lays ~25× a layer while its vibrator runs, and proposes pulsing
   and braking the vibrator, which lays 1.2–1.8× the steady need for $0–10. That closes most of the dose gap. Only the
   doser line weighs every layer, and only it can lay several powders across the plate: three alloys a build on FT-1T3,
@@ -430,32 +430,36 @@ a stretch the heap has short-fed; or 4× for a big pile like the as-drawn hopper
 | cord, S5 | 60 | 0.2 | 1.8 | 0.22 | 13.9 | 55 % | 3.6 % | 20 |
 | cord, S6 | 100 | 0.2 | 1.8 | 0.27 | 26.4 | 82 % | 0.1 % | 25 |
 | cord, S4: cohesive | 80 | 1.0 | 1.8 | 0.13 | 11.5 | 41 % | 18 % | 24 |
+| cord, S8: cohesive | 60 | 1.0 | 1.8 | 0.14 | 8.9 | 36 % | 19 % | 17 |
+| cord, S7: cohesive | 100 | 1.0 | 1.8 | 0.14 | 15.2 | 49 % | 13 % | 33 |
 | HSS blade (#260), for comparison | 60 / 100 | 0.2 | 1.8 | 0.20 / 0.24 | 12.1 / 23.6 | 51 / 77 % | 3.9 / 0.3 % | 18 / 25 |
 | HSS blade (#260), cohesive | 60 / 100 | 1.0 | 1.8 | 0.12 / 0.11 | 7.7 / 11.2 | 31 / 38 % | 25 / 24 % | 17 / 26 |
 | still cord (#346) | 40 | 1.0 | – | 0.22 | 12.1 | 44 % | 11 % | 21 |
 
-The cord lays as well as the HSS blade at the same gap, or a little better: 55 against 51 % covered at 60 µm and
-82 against 77 % at 100 µm, with its 80 µm between the blade's 60 and 100 in every measure, at either cohesion. Its
-1.5 mm radius, twice the blade's nose, makes no difference that the strip can see. One pass at 80 µm leaves a loose
-layer, 0.23 of the gap's volume, with a third of the plate bare between particles but almost no holes wider than
-D50. That is the same for any feeder, since the layer is the cord's. A short-fed stretch at 0.7 is hardly
-worse, because one pass takes only ~0.46 of a 0.5-packing layer's powder: what runs short first is the heap's
-supply over the stroke (§2.5), not the pile at any one point. A pile 4× the layer, like the as-drawn hopper's,
-presses a little more into the gap (packing 0.25, 72 % covered, S2). From 0.7× to 4×, the pile's size moves the
-layer by a few percent. What does matter is cohesion. At Γ 1 mJ/m², the cohesive end of the repo's calibration and
-#346's base case, the same pass leaves packing 0.13, 41 % coverage and
-18 % of the plate in holes wider than D50 (S4), close to #346's still cord at 40 µm (44 % and 11 %). Which of the two
-the lab's lot is decides the layer far more than the feeder does. #346's bench check 6 (Hall and Carney flow, a heap,
-tapped density) places it.
+The cord lays as well as the HSS blade at the same gap, or a little better: 55 against 51 % covered at 60 µm and 82
+against 77 % at 100 µm, with its 80 µm between the blade's 60 and 100 in every measure, at either cohesion. Its 1.5 mm
+radius, twice the blade's nose, makes no difference that the strip can see. One pass at 80 µm leaves a loose layer,
+0.23 of the gap's volume, with a third of the plate bare between particles but almost no holes wider than D50. That is
+the same for any feeder, since the layer is the cord's. A short-fed stretch at 0.7 is hardly worse, because one pass
+takes only ~0.46 of a 0.5-packing layer's powder: what runs short first is the heap's supply over the stroke (§2.5),
+not the pile at any one point. A pile 4× the layer, like the as-drawn hopper's, presses a little more into the gap
+(packing 0.25, 72 % covered, S2). From 0.7× to 4×, the pile's size moves the layer by a few percent. What does matter
+is cohesion. At Γ 1 mJ/m², the cohesive end of the repo's calibration and #346's base case, the same pass leaves
+packing 0.13, 41 % coverage and 18 % of the plate in holes wider than D50 (S4), close to #346's still cord at 40 µm
+(44 % and 11 %). A wider gap doesn't rescue a cohesive lot: at 60 and 100 µm it covers 36 and 49 %, with 19 and 13 %
+in holes (S8, S7), against 55 and 82 % for the free-flowing lot. That is still a little more than the blade's 31 and
+38 %. The cohesive powder goes down in clumps with bare plate between them. Which of the two the lab's lot is decides
+the layer far more than the feeder does. #346's bench check 6 (Hall and Carney flow, a heap, tapped density) places
+it.
 
 ![The cord's layer](analysis/doser-line/out/spread/cord_topview.png)
 
-*Thickness maps of the layer behind the cord (gray: bare substrate), at Γ 0.2 with gaps of 60, 80 and 100 µm (S5,
-S1, S6), and at Γ 1 with 80 µm (S4, bottom).*
+*Thickness maps of the layer behind the cord (gray: bare substrate), with gaps of 60, 80 and 100 µm at Γ 0.2 (S5,
+S1, S6, top three) and at Γ 1 (S8, S4, S7, bottom three).*
 
 ![Side view](analysis/doser-line/out/spread/cord_sideview.png)
 
-*The cord at the end of its 4.5 mm, with the pile ahead of it and the layer behind, for the same four cases.*
+*The cord at the end of its 4.5 mm, with the pile ahead of it and the layer behind, for the same six cases.*
 
 ### 2.4 The heap push: sideways mixing, spill and two powders
 
@@ -859,9 +863,10 @@ cd dem
     --heap H0_sine H0b_sine_E2 H1_rig H4_along H6_sine24
 # real-size strips (S1-S6), then their table and figures
 /tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh low --dose 1.8     # S1; S2 --dose 4.0, S3 --dose 0.7
-/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh high --dose 1.8    # S4; S5 --gap 60, S6 --gap 100
+/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh high --dose 1.8    # S4; S8 --gap 60, S7 --gap 100
+# (S5 and S6 are S1 with --gap 60 and --gap 100)
 /tmp/venv/bin/python spread_cord.py table
-/tmp/venv/bin/python spread_figs.py cord_g60_v40_low_D1.8 cord_g80_v40_low_D1.8 cord_g100_v40_low_D1.8 cord_g80_v40_high_D1.8
+/tmp/venv/bin/python spread_figs.py cord_g{60,80,100}_v40_low_D1.8 cord_g{60,80,100}_v40_high_D1.8
 cd .. && /tmp/venv/bin/python plate_map.py --profile out/dem/L4_micro_primed_along_profile.npz --D 0.39 --dose 1.3
 /tmp/venv/bin/python plate_map.py --profile out/dem/L1_rig_line_profile.npz --D 0.49 --dose 1.5      # the rig tube's line
 ```
