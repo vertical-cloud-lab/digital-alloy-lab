@@ -45,6 +45,21 @@
   "basis": "run total"
  },
  {
+  "name": "T3, 12 V, l = 6",
+  "bed": "t3",
+  "q_mg_mm_s": 41.503558231612985,
+  "stroke_s": 3.5125,
+  "out_g": 8.079196780150921,
+  "layer_g": 0.30505848468324026,
+  "dose_factor": 26.484091365431173,
+  "overflow_g": 7.774138295467681,
+  "overflow_cm3": 5.552955925334058,
+  "cup_and_slot_cm3": 20.49904,
+  "layers_to_fill_cup": 3.6915546018433067,
+  "layers_per_hopper": 21.660569084038446,
+  "basis": "rate x stroke"
+ },
+ {
   "name": "T3, 12 V, lips 0.5 mm up, l = 6",
   "bed": "t3",
   "q_mg_mm_s": 16.214481516527137,

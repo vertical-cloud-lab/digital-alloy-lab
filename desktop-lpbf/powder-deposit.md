@@ -9,23 +9,28 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
 
 ## Short answer
 
-*(Runs still going; this section is updated as they finish.)*
-
-- **The hopper won't run short. As drawn, it lays far too much.** With the motor on, powder fills the 1.0 mm gap
-  between the slit's lips and the bed, and the moving bed drags it out under the back lip as a sheet about as thick
-  as that gap: its top at 0.92–0.97 mm, 0.98 mg/mm², 39 mg per mm of slit per second at 40 mm/s (Γ 1, 12 V). The line
-  is even: CV 4 % per 4 mm of travel and 8 % per 2 mm, most of that the coarse grains' counting noise. It has no gaps,
-  and it starts under the slit at the left park, 8 mm before the plate. ftctl runs the vibrator for the whole
-  stroke, so that is 7.7 g out of the hopper for a 0.31 g layer (25×). The overflow cup and slot (~20 cm³) fill in
-  about 4 layers, and the 125 cm³ hopper lasts about 23.
-- **With the motor off, the slit arches and nothing comes out** (1.8 mg/mm when the plug is pulled, then nothing over
-  13 mm of travel). So the motor is a valve. While it runs, the lip gap sets the outflow, not the voltage: 7.5 V gives
-  28 mg/mm/s and 12 V gives 39.
-- **The vibration motor shakes the cord as much as the slit** (MuJoCo, 3D). At 12 V, half full, the cord's gap over a
-  40 µm layer swings from −52 to +150 µm at the far end, and it gets worse as the hopper empties.
-- **The spread, not the dose, limits the layer.** The still cord at a 40 µm gap, at real particle size with Γ 1, packs
-  0.22 in the gap and covers 44 % of the plate, with 11 % of it in holes wider than D50. That is what #260 found for a
-  cohesive lot.
+- **The hopper won't run short. As drawn, it can't stop.** With the motor on at any voltage from 6 to 12 V, powder
+  fills the 1.0 mm gap between the slit's lips and the bed, and the moving bed drags it out under the back lip as a
+  sheet about as thick as that gap: 0.8–0.9 mm, 0.7–1.0 mg/mm², 28–39 mg per mm of slit per second at 40 mm/s
+  (Γ 1 mJ/m²; coarse grain l = 6, within 6 % of l = 4). The line is even: no gaps, a CV of 4 % per 4 mm of travel,
+  the same a quarter full as half full (+5 %), and it starts 8 mm before the plate. ftctl runs the vibrator for the
+  whole stroke, so that is **~7.7 g a stroke for a 0.31 g layer (25×)**. The overflow cup and slot fill in about 4
+  layers, and the hopper is empty after about 23.
+- **With the motor off, the slit arches and nothing comes out.** The motor is a valve, not a meter: raised so that
+  nothing bridges to the bed, the shaken slit pours at a free-flowing powder's rate (146 mg/mm/s), and no voltage
+  sits in between.
+- **So dose by time: pulse the vibrator and brake it.** Braked 0.3 s after switching on, the slit lays 17 mg/mm over
+  the first 18 mm of travel and then arches: 0.95 g a stroke (3.1×). Braked at ~0.15 s it would be ~2×. ftctl's
+  relay lets the motor coast for 0.46 s, through the arm's first mode. Wired so its NC contact shorts the motor, the
+  same relay stops it in 0.09 s. The cord then reaches the plate with the hopper quiet. The cost is a few lines in
+  ftctl and $0–10.
+- **The motor shakes the cord as much as the slit** (MuJoCo, 3D). At 12 V, half full, the cord's gap over a 40 µm
+  layer swings −52..+150 µm at the far end, more as the hopper empties, and 9 V is the worst setting. With the pulse
+  that no longer matters, because the motor is off before the cord reaches the plate.
+- SPREAD_SHORT
+- **Against a doser on a gantry ([#347](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/347)):** the
+  hopper isn't short of powder, so a gantry doser would buy closed-loop dose control and independence from the lip
+  gap, for another axis and a few seconds a layer. Try the pulse first; bench check 3 (section 10) decides.
 
 ## 1. How it was modeled
 
@@ -184,61 +189,259 @@ and `motor.png` keep the planar run for reference.
 
 [`hopper_dem.py`](analysis/powder/deposit/hopper_dem.py) runs a 1 mm slice of FT-1T3's hopper as drawn (MK-28): the
 64° V, the 1.5 mm slit with its lips 1.0 mm above the powder plane, the 3 mm cord 17 mm behind the slit and its
-clamp. It sits in the hopper's own frame, with the bed sliding under it at the stage's speed. The walls follow the 3D
-MuJoCo motion at mid slit, the hopper starts half full, and the stroke starts from the left park (−64) at 40 mm/s.
-Coarse grain l = 6 (D50 0.22 mm), Γ 1 mJ/m² (the cohesive lot) unless noted. The column above the slit is 6 mm
-deep (7 mm in the first run), enough that the outflow doesn't depend on it.
+clamp. It works in the hopper's frame, with the bed sliding under it at the stage's speed, so a stroke fits in a
+37 mm box. The walls follow the 3D MuJoCo motion at mid slit, the hopper starts half full, and the stroke starts
+from the left park (−64), 0.05 s after the motor is switched on, at 40 mm/s. Coarse grain l = 6 (D50 0.22 mm) and the
+base powder (Γ 1 mJ/m², μ_r 0.2) unless noted. The column above the slit is 6 mm deep and topped up as it drains.
+The slit's outflow doesn't depend on the column's depth.
 
 **The bed drags a sheet out of the slit, as thick as the gap under the lips.** Once the motor runs, powder fills the
 gap between the lips and the bed. When the stage moves, the bed carries that powder out under the back lip as a
-slab that rides with the bed. In the lab's frame, the slab sits still on the plate: the hopper lays a sheet about as
-thick as its lip gap, the way a slot-die coater does, whatever the layer needs. The cord, 17 mm behind, then
-scrapes the sheet down to the layer and pushes the rest ahead of it.
+slab that rides with it. In the lab's frame the slab lies still on the plate: the hopper lays a sheet about as thick
+as its lip gap, as a slot-die coater does, whatever the layer needs. The cord, 17 mm behind, scrapes the sheet down
+to the layer and pushes the rest ahead of it.
 
-![The as-drawn T3 hopper, 12 V](analysis/out/powder/deposit/hopper_t3_12V_l6_t_end0.8_z_top0.007.gif)
+![The as-drawn T3 hopper at 12 V: the sheet, and the pile against the cord](analysis/out/powder/deposit/hopper_t3_12V_l6_t_end0.8_z_top0.007.gif)
 
-What the runs show (table below, figures `hopper_*.png`):
+![Outflow by motor schedule, against the lip gap, and with the slit raised](analysis/out/powder/deposit/hopper_summary.png)
 
-- **As drawn, 12 V:** the gap under the lips fills during the 50 ms the motor runs before the stage moves, and from
-  the first millimeter of travel the bed drags out a sheet with its top at 0.92–0.97 mm, the lip gap, at
-  39 mg per mm of slit per second, 0.99 mg/mm² of plate (solid-equivalent 0.37 mm, packing ~0.39).
-  The sheet's front reaches the cord after ~15 mm of travel, and from then on the cord holds it all back (in this coarse-grained model the cord stands 0.11 mm off the bed, half a coarse grain, so it passes almost nothing; section 5 does the layer at real size). Over the 29 mm run the outflow held at 39 mg/mm/s with 30 mg/mm piled against the cord. In the lab's frame the sheet starts under the slit
-  at the left park, 8 mm before the plate, so the cord is fed from 8 mm before the plate's edge onward: no start-up
-  gap on the plate.
-- **With the lips 2 mm up** (my first reading of the assembly), the sheet is 1.7 mm and the rate ~80 mg/mm/s:
-  the outflow scales with the lip gap, not with the slit's width or the motor.
-- **Motor off, the slit arches and nothing more comes out.** When the plug is pulled, 1.8 mg per mm of slit drops
-  into the gap under the lips, the bed drags that one lump away, and the slit stays shut for the rest of the run
-  (13 mm of travel): 1.8 mg/mm in all against 39 mg/mm/s with the motor on. So in this powder (Γ 1) the motor is a
-  valve. It doesn't meter: once it runs, the gap does.
-- **At 7.5 V the sheet is a little thinner and looser:** its top at 0.8–0.9 mm and 0.73 mg/mm² instead of 0.98, at
-  28 mg/mm/s instead of 39. The slit's vertical shake at 7.5 V is 2.9 g against 6.7 g at 12 V (half full, mid slit). So
-  the voltage moves the dose by about a third. The gap sets its scale.
+| Run | hopper | lips (mm) | motor | Γ (mJ/m²) | l | run (s) | travel (mm) | out of the slit (mg/mm) | late rate (mg/mm/s) | sheet top (mm) | sheet reaches the cord at (mm) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `t3_12V_l4_t_end0.4_z_top0.007` | t3 | 1.0 | 12 V | 1 | 4 | 0.44 | 13.2 | 15.6 | 40 | 0.92 | – |
+| `t3_12V_l6_t_end0.3_z_lip0.008_z_top0.014` | t3 | 8.0 | 12 V | 1 | 6 | 0.34 | 9.2 | 35.3 | 146 | 2.03 | – |
+| `t3_12V_l6_t_end0.3_z_top0.007_t_stage5` | t3 | 1.0 | 12 V, stage still | 1 | 6 | 0.34 | 0.0 | 3.3 | 3 | – | – |
+| `t3_12V_l6_t_end0.4_z_top0.007_fill0.25` | t3 | 1.0 | 12 V | 1 | 6 | 0.44 | 13.2 | 14.8 | 42 | 0.89 | 4.5 |
+| `t3_12V_l6_t_end0.4_z_top0.007_z_lip0.0005` | t3 | 0.5 | 12 V | 1 | 6 | 0.44 | 13.2 | 5.9 | 16 | 0.44 | – |
+| `t3_12V_l6_t_end0.6_z_top0.007_t_off0.3` | t3 | 1.0 | 12 V, braked at 0.3 s | 1 | 6 | 0.64 | 21.2 | 17.1 | 5 | 0.75 | 14.5 |
+| `t3_12V_l6_t_end0.8_z_top0.007` | t3 | 1.0 | 12 V | 1 | 6 | 0.84 | 29.2 | 30.0 | 39 | 0.91 | 14.5 |
+| `t3_12V_l6_z_lip0.002` | t3 | 2.0 | 12 V | 1 | 6 | 0.44 | 13.2 | 29.3 | 82 | 1.67 | – |
+| `t3_6V_l6_t_end0.4_z_top0.007` | t3 | 1.0 | 6 V | 1 | 6 | 0.44 | 13.2 | 10.6 | 32 | 0.83 | – |
+| `t3_7.5V_l6_t_end0.4_z_top0.007` | t3 | 1.0 | 7.5 V | 1 | 6 | 0.44 | 13.2 | 11.1 | 28 | 0.80 | – |
+| `t3_off_l6_t_end0.4_z_top0.007` | t3 | 1.0 | off | 1 | 6 | 0.44 | 13.2 | 1.8 | 0 | – | – |
 
-## 5. The spread
+*Out of the slit: the mass that has left the hopper by the end of the run, per mm of slit. Late rate: the last
+0.1 s. Sheet top: the sheet's height between the slit and the cord's pile at the end. In this coarse-grained slice
+the cord can't come closer than half a coarse grain to the bed, so it passes almost nothing and the pile collects
+it all; section 5 does the layer at real size.*
 
-*(running)*
+- **As drawn, 12 V: an even sheet ~0.9 mm thick, far more than a layer.** The gap under the lips fills during the
+  50 ms before the stage moves, and from the first millimeter of travel the bed drags out a sheet with its top at
+  0.91 mm, 0.98 mg/mm² (0.37 mm of solid, packing ~0.4), 39 mg per mm of slit per second. Per mm of travel the
+  sheet's mass varies by 15 % (CV) in 1 mm bins, 8 % in 2 mm and 4 % in 4 mm, most of it the counting noise of
+  ~90 coarse grains a bin: no gaps. The sheet's front reaches the cord after 14.5 mm of travel. In the lab's frame it
+  starts under the slit at the left park, 8 mm before the plate, so the cord is fed from before the plate's edge:
+  no start-up gap. Over the 29 mm run the outflow held at 39 mg/mm/s with 30 mg/mm piled against the cord.
+- **The gap sets the outflow.** Lips 2 mm up give a 1.7 mm sheet at 82 mg/mm/s, 0.5 mm up a 0.44 mm sheet at
+  16 mg/mm/s (0.40 mg/mm²; a 0.5 mm gap is only ~2 coarse grains, so this one is the roughest). About 40 mg/mm/s per
+  mm of gap at 40 mm/s.
+- **The voltage hardly matters while the motor runs.** 7.5 V gives a sheet 0.80 mm high carrying 0.73 mg/mm²
+  (28 mg/mm/s), and 6 V, where the slit shakes at under 1 g, 0.83 mm and 0.77 mg/mm² (32 mg/mm/s). Any shake keeps the
+  powder from arching in the slit, and the bed's drag does the rest.
+- **Motor off, the slit arches and nothing comes out.** When the plug is pulled, 1.8 mg per mm of slit drops into the
+  gap under the lips, the bed drags that one lump away, and the slit stays shut for the rest of the run (13 mm of
+  travel). So the motor is a valve.
+- **Raised 8 mm, so that nothing bridges from the slit to the bed, the shaken slit pours 146 mg/mm/s** (12 V). That
+  is what Beverloo's correlation gives a free-flowing powder through a 1.5 mm slot (1.0 ρ_b √g (B − 1.5 d)^1.5:
+  175 mg/mm/s at this grain size, ~240 at real size), 3.7× the drag-out at the 1 mm gap. Once shaken, the slit can
+  supply far more than the bed takes, and a slit raised high enough to pour freely lays more still: a ridge ~2 mm
+  high at 40 mm/s. Between arched (off) and pouring (on), the motor has no setting that meters.
+- **With the stage still, the outflow chokes itself.** With the motor on at 12 V over a bed that doesn't move, powder
+  runs out at 57 mg/mm/s at first, builds a heap under the slit as high as the lips (1.0–1.1 mm, spreading ~1.5 mm
+  past each lip), and the heap buries the outlet. By 0.3 s, 3.3 mg per mm of slit is out, creeping on at
+  2.6 mg/mm/s: a dose set by geometry, ~0.18 g over the slit's 55.4 mm, 0.6 of a 40 µm layer.
+- **Braked 0.3 s after switching on, the outflow stops.** At 12 V, 11.3 mg/mm is out by the brake: a ~1 mm slab
+  over the first 9.4 mm of travel. Powder keeps coming for another 0.23 s at a falling rate while the arm rings down
+  (the middle of the slit stays above ~1 g for ~0.17 s after the brake, section 3), and then the slit arches:
+  17.1 mg/mm in all, laid over the first ~18 mm of travel, and nothing after. That is 0.95 g a stroke, 3.1× a 40 µm
+  layer. In the lab's frame the slab runs from 8 mm before the plate to ~10 mm onto it, and the cord reaches the
+  plate after the motor has stopped.
 
-## 6. Powder per stroke
+![The braked pulse: the slab, then the slit arches](analysis/out/powder/deposit/hopper_t3_12V_l6_t_end0.6_z_top0.007_t_off0.3.gif)
 
-*(running)*
+- **As the hopper empties, the sheet hardly changes.** A quarter full, the slit shakes at 11.6 g instead of 6.7 g,
+  and the sheet carries 1.00 mg/mm² (41.5 mg/mm/s) against 0.98 (39.4) half full, +5 % at most. What drifts as the
+  hopper empties is the cord's chatter (section 3), not the dose.
 
-## 7. Fidelity
+## 5. The spread behind it, at real particle size
 
-*(running)*
+[`spread_dem.py`](analysis/powder/deposit/spread_dem.py) runs a 0.4 mm-wide strip (periodic across the spreader,
+~7 D90) at real particle size: a 1 mm² pile in front of the spreader is pushed ~3.6 mm at 40 mm/s over a rough last
+layer (fixed 30 µm bumps on 35 % of the floor, 10 µm proud). The gap is measured from the floor's mid-plane, the
+cohesion is the base case (Γ 1 mJ/m², μ_r 0.2) unless noted, and E is 1 MPa (5 MPa as a check). The spreaders:
+
+- **the cord:** FT-1's 3 mm silicone cord, still, or moving as MuJoCo says the motor shakes it (its lowest point is
+  held 0.3 D50 off the floor, standing in for the silicone's give);
+- **the HSS blade:** PR 266's wide-nose blade with a full-radius 0.75 mm nose;
+- **the brush:** PR 266's carbon-fiber brush option, as three staggered rows of stiff bristle bundles whose tips sit
+  at the gap.
+
+Measured over the middle of the stroke: the packing inside the gap, the solid laid (solid-equivalent thickness), the
+share of the floor covered, the share in holes wider than D50, the roughness Sa of the layer's top, and the CV of the
+solid laid per 0.1 mm of travel.
+
+| Case | tool | gap (µm) | motor | Γ | E (MPa) | packing in the gap | solid laid (µm) | coverage | holes > D50 | Sa (µm) | CV per 0.1 mm | laid ÷ (0.5 × gap) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| cord_g40 | cord | 40 | still | 1 | 1 | 0.22 | 12.1 | 44% | 11% | 21.2 | 0.26 | 0.61 |
+
+![The still cord at a 40 µm gap](analysis/out/powder/deposit/spread_cord_g40.png)
+
+## 6. Powder per stroke: dose, overflow, hopper life
+
+[`budget.py`](analysis/powder/deposit/budget.py) turns each hopper run into grams per stroke
+([`budget_table.md`](analysis/out/powder/deposit/budget_table.md)). The T3's slit is 55.4 mm long inside its end walls and
+the stroke runs 140.5 mm from park to park at 40 mm/s (3.5 s). A 40 µm layer over the 112 × 51 mm plate at 0.5
+packing is 0.31 g. Where parts cover the plate, they melt to full density, so a well-filled plate needs up to
+~0.6 g per layer. The overflow cup (7.4 × 58 × 21 mm) and its slot (5 × 57 × 40 mm) hold ~20 cm³ (~29 g at
+1.40 g/cm³), and the hopper holds 125 cm³ (~175 g).
+
+| Case | bed | discharge (mg/mm/s) | out per stroke (g) | layer (g) | dose factor | overflow per stroke (cm³) | layers to fill cup + slot | layers per hopper |
+|---|---|---|---|---|---|---|---|---|
+| T3, 12 V, l = 4 | t3 | 40 | 7.85 | 0.31 | 25.7 | 5.39 | 4 | 22 |
+| T3, 12 V, lips 8 mm up, l = 6 | t3 | 146 | 28.36 | 0.31 | 93.0 | 20.04 | 1 | 6 |
+| T3, 12 V, stage still, l = 6 | t3 | – | 0.18 | 0.31 | 0.6 | 0.00 | – | 958 |
+| T3, 12 V, l = 6 | t3 | 42 | 8.08 | 0.31 | 26.5 | 5.55 | 4 | 22 |
+| T3, 12 V, lips 0.5 mm up, l = 6 | t3 | 16 | 3.16 | 0.31 | 10.3 | 2.04 | 10 | 55 |
+| T3, 12 V, braked at 0.3 s, l = 6 | t3 | – | 0.95 | 0.31 | 3.1 | 0.46 | 45 | 184 |
+| T3, 12 V, l = 6 | t3 | 39 | 7.66 | 0.31 | 25.1 | 5.26 | 4 | 23 |
+| T3, 6 V, l = 6 | t3 | 32 | 6.27 | 0.31 | 20.5 | 4.26 | 5 | 28 |
+| T3, 7.5 V, l = 6 | t3 | 28 | 5.41 | 0.31 | 17.7 | 3.65 | 6 | 32 |
+| T3, motor off, l = 6 | t3 | – | 0.10 | 0.31 | 0.3 | 0.00 | – | 1759 |
+| (rate 5 mg/mm/s, whole stroke) | t3 | 5 | 0.97 | 0.31 | 3.2 | 0.48 | 43 | 180 |
+| (rate 10 mg/mm/s, whole stroke) | t3 | 10 | 1.95 | 0.31 | 6.4 | 1.17 | 17 | 90 |
+| (rate 30 mg/mm/s, whole stroke) | t3 | 30 | 5.84 | 0.31 | 19.1 | 3.95 | 5 | 30 |
+| (rate 60 mg/mm/s, whole stroke) | t3 | 60 | 11.68 | 0.31 | 38.3 | 8.12 | 3 | 15 |
+
+- **As drawn (vibrator on for the whole stroke): ~7.7 g per stroke, 25× a layer.** The overflow cup and slot fill
+  in about 4 layers, and the hopper is empty after about 23. ftctl's 20-cycle dose test
+  (`commission.dose_spread_test`, pass at CV < 15 %) would overflow the cup by its fifth cycle. 6 and 7.5 V change
+  that to 18–21×.
+- **The whole-stroke numbers assume the outflow holds for the whole stroke.** It held at 39 mg/mm/s for the 29 mm the
+  longest run covered, with 30 mg/mm piled against the cord. By the end of a stroke the pile would be ~140 mg per mm
+  of cord, ~100 mm² in section: a ridge ~8 mm high filling the space between the cord and the hopper's back wall,
+  spilling round the cord's ends onto the deck. Whether it chokes the slit first is open (section 11).
+- **Pulsed, braked 0.3 s after switching on: 0.95 g a stroke (3.1×).** The overflow takes 0.46 cm³ a layer, so
+  the cup and slot last ~45 layers and the hopper ~180 (7 mm of build at 40 µm). Braked at ~0.15 s for ~2× (0.65 g):
+  ~0.24 cm³ of overflow a layer, ~85 layers to fill the cup and slot, ~270 a hopper. The 11 mm bars need 275, so the
+  overflow wants emptying about three times a build, or a bigger cup.
+
+## 7. Fidelity: what the numbers rest on
+
+| Check | Result |
+|---|---|
+| Coarse grain in the hopper | as drawn at 12 V, l = 6 against l = 4: 39.4 against 40.3 mg/mm/s, the sheet 1.00 against 1.06 mg/mm² with its top at 0.91 against 0.92 mm. Within 6 %, so l = 6 is fine for the dose (0.4 s at l = 4 took 66 min on one core) |
+| Coarse grain in the heaps | at Γ 1, l = 8 heaps read 29–36° (μ_r 0.1–0.3) against 42° at l = 4 (μ_r 0.2): coarse grains under-read cohesion, so the hopper's l = 6 errs toward a freer-flowing powder |
+| Modulus in the spread | E5_ROW |
+| Modulus in the hopper and calibration | 5 MPa throughout, the value the calibration was done at, so Γ is an effective value for that modulus. Not checked at a stiffer one |
+| The cord in the hopper slice | it can't come closer than half a coarse grain (0.11 mm at l = 6) to the bed, so it lays no 40 µm layer there; the layer comes from the strip (section 5) |
+| Slice and strip | the hopper is a 1 mm slice, periodic along the slit, at mid slit: no slit ends, no cord ends, and the vibration of the middle only (the ends differ, section 3). The strip is 0.4 mm wide and 6 mm long: it gives the layer's statistics, not streaks across the 51 mm plate or the pile's history over 112 mm |
+| Run length | the hopper runs cover 13–29 mm of the 140 mm stroke (0.4–0.8 s) |
+| MuJoCo | the arm as three rigid segments on hinge springs, tip compliance within 3 % of beam theory; damping ζ 3 % assumed (ζ 1 % and 10 % change the cord's swing mid slit by +11 % and −16 %); the motor from its datasheet with a DC motor model |
+
+**GPU.** [`analysis/powder/deposit/gpu/`](analysis/powder/deposit/gpu/README.md) has the hopper slice and the
+spreading stroke at real particle size in Chrono DEM-Engine (DEME 3.2, pip-installable with CUDA 12), with the same
+contact law as the LAMMPS runs (JKR, Mindlin, SDS rolling, Marshall twisting) as a DEME custom force model, and
+Slurm jobs for one L40S on BYU's ORC in byu-vcl's `hpc/byu_rc` pattern. Its README estimates 1.6–4.8 GPU-hours for a
+0.4 s, 1 mm hopper slice at real size (~10⁶ particles) and 0.7–2.1 h for a stroke across the plate. They are checked on
+a CPU (install, import, the force model against LAMMPS's closed form) and have not run on a GPU. A whole 3.6 s
+stroke at l = 2 is among the jobs; it is the run that would settle what the pile against the cord does.
 
 ## 8. Remedies and costs
 
-*(running)*
+As drawn, the trouble is the opposite of the one the issue feared: the hopper isn't short of powder, it can't stop
+laying it. Every remedy below follows from three DEM results: the bed drags out a sheet as thick as the lip gap while
+the motor runs at any voltage; the slit arches shut when the motor is off; and with the stage still, the outflow
+chokes itself on its own heap.
 
-## 9. The full machine's dose path and brush
+| Remedy | What changes | Effect (DEM, T3, Γ 1) | Cost |
+|---|---|---|---|
+| **1. Pulse the vibrator and brake it** | ftctl switches VIBRATOR off ~0.15 s after switching it on; the motor is braked, not left to coast | braked 0.3 s after switching on: 17 mg per mm of slit, 0.95 g a stroke (3.1×), laid over the first 18 mm of travel and then nothing; braked at ~0.15 s, ~0.65 g (~2×) | a few lines in `supervisor.py`; $0 if the relay is a changeover type, ~$10 for an H-bridge board with a brake mode |
+| 2. Dose with the stage still | vibrator on for 0.3 s at the park, off, then the stroke | 0.18 g per dose (0.6 of a layer), set by the heap's geometry, not by time; two or three doses a layer, a few mm apart | $0; ~1–1.5 s per layer |
+| 3. Lower the back lip | the sheet follows the gap | 0.5 mm: 16 mg/mm/s, 3.2 g per whole stroke (10×) | re-bend MK-28 or rivet on a shim strip, $0–20; on its own, not enough |
+| 4. Run at 6 V | PWM or a buck module | the cord stays off the bed (8–83 µm); the sheet is the same (32 mg/mm/s) | ~$5–10 |
+| 5. Carry the cord on the carriage | the cord stops shaking with the hopper | needed only if the motor runs while the cord is over the plate | a new bracket, ~$20–50 |
+| 6. A shutter under the slit | a spring-closed slide, opened by a small solenoid, like PR 266's reservoir shutter | backs up remedy 1 for a lot that doesn't arch with the motor off (FREEFLOW_NOTE) | ~$20–40 |
+| 7. A metering roller or auger | positive displacement, as the full machine has | not run: nothing drawn to run | ~$100–300 in parts plus a new hopper |
+| 8. A doser on a gantry ([#347](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/347)) | a separate metered line | not run here | another axis and a doser head; see #347 |
 
-*(running)*
+**Pulsing (remedy 1) is the one to try first.** It needs no new parts. In the DEM, 12 V braked 0.3 s after
+switching on gives 17.1 mg per mm of slit: 1.7 while the stage is still, 0.98 mg/mm² for each mm of travel up to the
+brake, and 5.8 more while the arm rings down. So a stroke's dose is about 55.4 mm × (1.7 + 39 (t_off − 0.05) + 6) mg,
+with t_off in seconds from switching on: braked at 0.15 s that is ~0.65 g (2.1×), at 0.10 s ~0.54 g (1.8×). A third
+to a half of it is the ring-down tail, which depends on the arm's damping; the 6 V pulse in section 4 tests a smaller
+tail. The slit arches within ~18 mm of travel, so the cord crosses the plate with the hopper quiet: it spreads as
+the still cord does in section 5, and its chatter (section 3) stops mattering. The flow stopped only because this lot
+arches with the motor off; remedy 6 is the backstop if a lot doesn't.
 
-## 10. Bench checks
+**Wiring the brake.** Put the motor between the relay's common contact and 0 V, with +12 V on the normally-open
+contact and 0 V on the normally-closed one. Energized, the motor runs. Released, the NC contact shorts it, and its
+own back-EMF stops it in 0.09 s instead of the 0.46 s it takes to coast through the arm's first mode (section 3).
+An H-bridge in brake mode does the same.
 
-*(to come)*
+**The code.** `Supervisor.move()` already starts the move without waiting and then polls until the axis is idle, so
+the change is a one-shot callback in that wait: in `SPREAD`, `set_out("VIBRATOR", True)` as now, then switch it off
+`dose_s` after the move starts (~0.15 s for ~2× a layer), and keep the `finally` that switches it off at the end. Set
+`dose_s` per bed and per lot from bench check 3 (section 10). The return stroke already runs with the vibrator off.
+
+**Against a doser on a gantry (#347).** The DEM says FT-1's hopper can lay plenty, evenly, with no gaps and no
+start-up shortfall on the plate. A doser on a gantry would buy closed-loop dose control and a line whose evenness
+doesn't hang on the lip gap's flatness, at the price of another axis, a doser head and a few seconds a layer. Pulsing
+the vibrator buys most of the dose control for nothing. The case for the gantry rests on the bench: if the pulsed dose
+scatters by more than the 15 % that ftctl's dose test allows over 20 strokes, or if the lot doesn't arch with the
+motor off. #347 compares the two when it's done.
+
+## 9. The full machine's dose path and brush (PR #266), as far as drawn
+
+**What is drawn** ([`modules.md`](modules.md) §3, `cad/lpbf_low.py`): S, M and L reservoirs, 304 wedge (plane-flow)
+hoppers with 35° walls over an 8 mm slot, each with a spring-closed shutter; under them a fixed 6061 metering base
+with a fluted roller along Y over the 100 mm dose line, on a NEMA 17; below that a 316L chute with a 9 mm channel
+that ends 37 mm above the floor, so the blade holder passes under it. The dose is calibrated in roller turns for each
+powder. The blade is the HSS wide-nose blade, with cords and a carbon-fiber brush as swap-ins. The roller's flutes
+are not drawn (count, depth, clearance), so the roller itself can't go into the DEM yet.
+
+What carries over from FT-1:
+
+- **The full machine can't drag powder out the way FT-1's slit does.** Its chute ends 37 mm above the floor, and
+  nothing under the roller touches anything that moves, so what leaves each layer is what the roller turns out.
+  That is the positive-displacement metering FT-1's slit lacks, and section 4 is the reason to keep it.
+- **Its line lands from 37 mm** (0.85 m/s at impact) as a 9 mm-wide curtain, and becomes a ridge in front of the
+  blade. How evenly the flutes fill along the 100 mm roller sets how even the ridge is along Y; calibrating turns
+  per powder covers the mean, not that spread. The nearest run here is FT-1's slit raised 8 mm (section 4), which
+  pours freely once shaken. A free-falling line of cohesive powder needs a bench check (section 10) once the roller
+  is drawn.
+- FULLMACHINE_SPREAD
+
+## 10. Bench checks that would confirm or overturn this
+
+In order, cheapest first. Each takes the machine as drawn, a scale reading 0.01 g, and the lot to be used.
+
+1. **Motor off, one stroke.** Fill the hopper, put the plate at the powder plane, and run one stroke with the
+   vibrator off. Expect a lump of ~0.1 g and nothing after it. A stripe along the stroke means the lot is free-flowing
+   enough to be dragged out without vibration, and the pulse in section 8 then needs a shutter.
+2. **Motor on, one stroke, cord lifted.** Weigh what lands on the plate and the deck: the DEM says ~7.7 g per stroke
+   at 12 V, a sheet about as thick as the lip gap. Measure the lip gap along the slit with feeler gauges first. The
+   sheet follows it.
+3. **The pulse.** Vibrator on for 0.3 s from the left park, braked, then the stroke with the motor off. Weigh the
+   slab before the cord gets to it, 20 times (`ftctl.commission.dose_spread_test` weighs the overflow, which works
+   too once the dose is small). Compare the mean and CV with section 8, and repeat with the hopper full and a
+   quarter full.
+4. **The shake.** A MEMS accelerometer (ADXL345 class, ±16 g) on the hopper's far end at 6, 7.5, 9 and 12 V, full
+   and near empty: the arm's modes should show at 105–150 and 147–203 Hz, and 9 V should be the worst. Then a
+   coast-down and a braked stop, to see the resonance on the way down.
+5. **The layer.** After a stroke at 40 µm, photograph the plate under raking light at the camera's resolution and
+   compare the bare share with the table in section 5. The cohesive lot should leave ~half the plate bare in one pass.
+6. **The powder.** Hall and Carney flow, a 5 mm table heap and tapped density for the lot, so that section 2 can
+   place it between Γ 0.5 and Γ 3.
 
 ## 11. Not done, and how to resume it
 
-*(to come)*
+- **Any run on a GPU.** The DEME scripts and ORC jobs in [`analysis/powder/deposit/gpu/`](analysis/powder/deposit/gpu/README.md)
+  are written and checked on a CPU only. On an ORC login node: `bash desktop-lpbf/analysis/powder/deposit/gpu/orc/submit_all.sh smoke`,
+  then `hopper` and `spread`.
+- **A whole stroke.** The coarse runs stop after 13–29 mm of travel. Whether the pile against the cord keeps growing
+  for the whole 140 mm stroke or chokes the slit is open. On the GPU: the `t3_12V__t_end=3.6__l=2` job. On a CPU:
+  `python hopper_dem.py run --case "t3_12V__l=8__t_end=3.6__z_top=0.007"` (~2 h).
+- **Along the slit.** Every hopper run is the middle of the slit. The ends shake differently (section 3):
+  `python hopper_dem.py run --case "t3_12V__l=6__t_end=0.4__z_top=0.007__pos=far"` and `pos=near`.
+- **The full machine's roller.** Its flutes aren't drawn, so there is nothing to run until they are.
+- **A finer Hall cone** (l ≤ 3), which could tell lots apart: `python calib.py funnel --orifice 2.54 --l 3 --gamma 1.0 --mur 0.2`.
+- **Several layers in a row**, each spread over the last: not started.
