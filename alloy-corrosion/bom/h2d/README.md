@@ -22,6 +22,17 @@ section ([`carrier-v2/sliced.png`](carrier-v2/sliced.png), [`carrier-v2/plate.js
 The plate below and the 0.2 mm reprint still carry v1; they pick up v2 when next sliced. Why v2, and its
 checks: [`../../copper/cad/README.md`](../../copper/cad/README.md#the-electrode-carrier-v2-2026-12-07).
 
+**With supports, 2026-12-10,** for Ben on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7600021576):
+`make_h2d_carrier.py --supports` slices the same four carriers with the reprint's tree supports, which
+go only under the flange's ring round the plug (`carrier-v2/h2d-carrier-v2-supports-0.2` and `-0.4`,
+[`supports.png`](carrier-v2/supports.png), [`plate-supports.json`](carrier-v2/plate-supports.json)).
+`--legs-down 2` stands the last two on their legs' tips instead, with supports inside the legs under the
+sleeve's end and round them under the flange
+([`supports-2-legs-down.png`](carrier-v2/supports-2-legs-down.png),
+[`plate-supports-2-legs-down.json`](carrier-v2/plate-supports-2-legs-down.json)). That file,
+[`h2d-carrier-v2-supports-2-legs-down-0.2.gcode.3mf`](carrier-v2/h2d-carrier-v2-supports-2-legs-down-0.2.gcode.3mf)
+(45 min, 1.28 g), was printed on 10 Dec: [`print-2026-12-10/`](print-2026-12-10/README.md).
+
 **Re-sliced 2026-12-01 for Bambu PETG Basic,** in the `@claude-print` run that sent it
 ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7300408945)):
 - **The lab's white PETG is Bambu PETG Basic,** read from the spool's RFID tag in the H2D's AMS
