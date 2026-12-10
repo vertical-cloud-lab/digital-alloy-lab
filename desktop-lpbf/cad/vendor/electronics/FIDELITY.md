@@ -1,0 +1,80 @@
+# Electronics parts: where each model comes from (#352)
+
+Every electrical part in the fast-track model (`desktop-lpbf/fast-track/cad/ft_electrical.py`) is built here.
+Grades:
+
+- **A**: the maker's own CAD.
+- **B**: a dimensioned drawing, or the maker's data sheet table.
+- **C**: scaled photos. The note says which photo and which known dimension set the scale.
+- **D**: an envelope.
+
+**Fetched / committed.** None of the makers' STEP files may be redistributed (`vendor_cad.py` says why for each
+maker), so the repo holds only their URL, size and sha256. `python -m vendor.electronics.fetch_vendor`, run from
+`desktop-lpbf/cad`, downloads them into `~/.cache/digital-alloy-lab/vendor-electronics` and checks each one. With the
+cache in place, the build uses the maker's solids (grade A). Without it, or with `DAL_VENDOR_CAD=0`, the build uses
+the drawn model. The drawn model comes from the same maker's drawing and from measurements of the STEP, so it is
+grade B. Only the outlines and the ports (where the cables plug in) are needed for the checks, and both versions give
+the same ones.
+
+All sources were read on 2026-12-10 unless noted. "est." marks a number that is not from the source.
+
+## Control cabinet and its back panel
+
+| Part | Grade (fetched / committed) | Source | Notes |
+|---|---|---|---|
+| Enclosure, Saginaw SCE-24H2408LP (24 x 24 x 8 in, NEMA 4/12, 0.075 in steel) | B / B | [H-LP data sheet](https://asset.solutionsdirectonline.com/doc/Saginaw_Control_Engineering/saginaw_h_lp_data_sheet.pdf), [SCE-24H2008LP drawing](https://asset.solutionsdirectonline.com/doc/Saginaw_Control_Engineering/saginaw_24h2008lp_drawing.pdf) (the 24 x 20 sister) | The 24 x 24 size is in the data sheet's table. Its features come from the 24 x 20 drawing: hinges concealed on the left, two clamp latches and a padlock hasp on the right, welded feet with dia. 11.2 holes. Feet 18.00 x 25.19 in and studs 19.25 in square are est. from that drawing's pattern (the width added to the width). |
+| Back panel SCE-24P24 (21 x 21 in) | B / B | as above | Same thickness and stud pattern as the SCE-24P20 drawing (est. for 24 x 24) |
+| DIN rail, AutomationDirect DN-R35S1 | B / B | [AutomationDirect drawing](https://ftp.automationdirect.com/support/drawings/2d/DN-R35S1.zip) | TS35 x 7.5, 1.0 thick, slots 6.3 x 18 every 25 |
+| End brackets, DN-EB35 | A / B | [STEP](https://ftp.automationdirect.com/support/drawings/3d/step/DN-EB35.STEP) | |
+| Feed-through terminals, DN-T12-A (24-12 AWG, 20 A) | A / B | [STEP](https://ftp.automationdirect.com/support/drawings/3d/step/DN-T12-A.STEP) | Replaces the scaffold's UT 2.5 / UT 4. The drawn profile between the STEP's extents is est. |
+| PE terminals, DN-G10 | A / B | [STEP](https://ftp.automationdirect.com/support/drawings/3d/step/DN-G10.STEP) | |
+| Wiring duct, Panduit G1X2LG6 (1 x 2 in) with cover | B / B | [Panduit spec sheet](https://assets.rs-online.com/v1698728530/Datasheets/f03aeba461ef94bcd3dc6f1f9beb251c.pdf) | 32 wide, 53.8 high with its cover; slots 7.9 every 20.3 |
+| Q1 main breaker, Eaton FAZ-C20-2-NA (UL 489, 2-pole, 20 A) | A / B | [STEP](https://ftp.automationdirect.com/support/drawings/3d/step/FAZ-C20-2-NA.STEP), [cut sheet](https://cdn.automationdirect.com/static/specs/cutsheet/FAZ-C20-2-NA_cutsheet.pdf) | |
+| Q2 to Q4, Eaton FAZ 1-pole (C6 / C6 / C10) | B / B | the 2-pole STEP, cut down to one pole | AutomationDirect has no STEP for the 1-pole parts at the same address. The 1-pole has the 2-pole's profile at 17.7 wide. |
+| Mean Well HRP-600-24 (heater supply, FT-1 with the T3 bed) | A / B | [3D zip](https://www.meanwell.com/upload/pdf/HRP-600/HRP-600-3D.zip), [data sheet](https://www.meanwell.com/Upload/PDF/HRP-600/HRP-600-SPEC.PDF) | The AC block sits at the fan end and the DC block at the output end. Air goes in at the fan end and out at the output end. Mounted on its side, using the side M4 holes. |
+| Mean Well LRS-350-24 (heater supply, FT-0 and FT-1 with the Ø40 bed) | A / B | [3D zip](https://www.meanwell.com/upload/pdf/LRS-350/LRS-350-3D.zip), [data sheet](https://www.meanwell.com/Upload/PDF/LRS-350/LRS-350-SPEC.PDF) | 215 x 115 x 30. The 9-pin block is at one end and the fan is under the cover. |
+| Mean Well SDR-240-24 (24 V control) | A / B | [3D zip](https://www.meanwell.com/upload/pdf/SDR-240/SDR-240-3D.zip), [data sheet](https://www.meanwell.com/Upload/PDF/SDR-240/SDR-240-SPEC.PDF) | The rail bracket behind the case is not among the STEP's solids. It is drawn from the STEP's measured extents. |
+| Mean Well HDR-150-15, two (the head's +15 V and -15 V) | A / B | [3D zip](https://www.meanwell.com/upload/pdf/HDR-150/HDR-150-3D.zip), [data sheet](https://www.meanwell.com/Upload/PDF/HDR-150/HDR-150-SPEC.PDF) | Chosen over two LRS-100-15. The output screw positions in the drawn model are est. |
+| Mean Well HDR-60-5 (the Pi node) | A / B | [3D zip](https://www.meanwell.com/upload/pdf/HDR-60/HDR-60-3D.zip) | |
+| Mean Well DDR-30G-12 (12 V for the hopper's vibration motor, FT-1) | A / B | [3D zip](https://www.meanwell.com/upload/pdf/DDR-30/DDR-30-3D.zip), [data sheet](https://www.meanwell.com/Upload/PDF/DDR-30/DDR-30-SPEC.PDF) | Chosen over the DDR-15G-12. The G suffix is the 9-36 V input. |
+| Safety relay, Omron G9SE-201 | B / B | [Omron data sheet](https://files.omron.eu/downloads/latest/datasheet/en/j198_g9se_safety_relay_unit_datasheet_en.pdf), p. 12 | The push-in terminal positions were measured off the drawing at 300 dpi (est.). |
+| K3, K4 and the Pi's output relays, Phoenix Contact PLC-RSC-24DC/21 (2966171) | B outline, C profile / same | [Phoenix data sheet](https://media.digikey.com/pdf/Data%20Sheets/Phoenix%20Contact%20PDFs/2966171.pdf), the maker's product photo | 6.2 x 80 x 94. The stepped profile is scaled from the photo using the 80 and 94 (+-3). PLC-ATP end plates, 2 mm. |
+| K1, K2 heater contactors, WEG CWBS12-33-30C03 (24 VDC coil) | B outline, C profile / same | [WEG CWBS catalogue](https://static.weg.net/medias/downloadcenter/h43/h0c/WEG-contactors-for-safety-applications-CWBS-50070878-en.pdf) | 45 x 78.4. 139.2 deep with the front auxiliary block (the catalogue's figure). The steps between are est. |
+| SSRs, Sensata Crydom D1D20 on an HS201DR heat sink | B / B | [D1D20 data sheet](https://www.farnell.com/datasheets/4427472.pdf), [HS201DR drawing](https://www.farnell.com/cad/1599117.pdf) | The sink's four through-channels (6.8 wide, 10.5 pitch, 71 tall) are est. |
+| SOLO SL4848-VR-D PID controllers (door) | A / B | [STEP](https://ftp.automationdirect.com/support/drawings/3d/step/SL4848-VR-D.STEP), [drawing](https://cdn.automationdirect.com/static/drawings/SL4848-VR-D.pdf) | |
+| CN708 limit controller (door) | B / B | [DwyerOmega CN700 spec](https://assets.dwyeromega.com/pdf/process-control-and-monitoring-devices/controllers/pid-controllers/CN700_Series.pdf) | **Discontinued.** The TSF-4040 fits the same 71 x 29 cutout but displays only °F. The bezel's thickness and key positions are est. |
+| Pi 5 | B / B | [Raspberry Pi 5 mechanical drawing](https://datasheets.raspberrypi.com/rpi5/raspberry-pi-5-mechanical-drawing.pdf) | The maker's STEP is MIT-licensed ([zip](https://datasheets.raspberrypi.com/rpi5/RaspberryPi5-step.zip)) but 77 MB, too big to load in every build. The board, holes and edge connectors come from the drawing and from the STEP's measured positions. |
+| MCC 134, MCC 128 HATs | B outline, C terminals / same | [DS-MCC-134](https://files.digilent.com/datasheets/DS-MCC-134.pdf), [DS-MCC-128](https://files.digilent.com/datasheets/DS-MCC-128.pdf), [HAT spec](https://raw.githubusercontent.com/raspberrypi/hats/master/hat-board-mechanical.pdf) | 65 x 56.5. The 11 mm standoffs and 12.6 stack pitch are est.: MCC does not give them. |
+| Pi DIN plate, Winford DINP07-PI01M | B / B | [Winford drawing](https://www.winford.com/products/cad/dinp07-pi01m_rev_a_dwg.pdf) | A STEP exists, but no license is stated, so it is not fetched. The plate standing square to the panel is est. from the STEP's extents. |
+| 16-channel opto input, eletechsup 24DIA16_R | C / C | [eletechsup product page](https://www.eletechsup.com/products/24dia16-6-5-25v-16-ch-di-npn-digital-plc-io-expanded-3000vdc-photoelectronic-iso) | The case sizes are from the maker's text (70 x 88 x 47). Its orientation on the rail and the terminal rows are est. from its photos. |
+| ULN2803A relay-interface board | **D / D** | none found | No board with a maker drawing was found; the outline is an envelope. Measure the bought board, or replace it with a DIN module that has a drawing. |
+| USB-RS485 adapter, Waveshare USB TO RS485 (SKU 17286) | B / B | [Waveshare page and dimension drawing](https://www.waveshare.com/usb-to-rs485.htm) | It sits on a printed carrier on the rail (this model). |
+
+## Computing
+
+| Part | Grade | Source | Notes |
+|---|---|---|---|
+| Tower PC, Dell Pro Tower QCT1250 (the OptiPlex Tower 7020's case is the same envelope) | B envelope and slots, C rear and front features | [Dell owner's manual](https://dl.dell.com/content/manual20644456-dell-pro-tower-qct1250-owner-s-manual.pdf?language=en-us) | 324.3 x 154 x 293. Slot covers, PSU grille, C14 inlet, I/O plate, RJ45 and exhaust grille are scaled from the manual's 300 ppi rear view. Its height and width scales agree within 0.4 %. The RTC4 goes in SLOT3 (x16): in Dell's board figure (est.), a 161 mm card in SLOT1 may reach the DIMM latches. |
+| SCANLAB RTC4 PCIe board | B outline, C connectors and headers | [SCANLAB RTC4 data sheet](https://www.scanlab.de/sites/default/files/2026-11/SCANLAB-RTC4-PCIe-Ethernet-EN.pdf), PCI Express CEM r2.0 (card outline and bracket) | 161 x 106.65, half length, full-height bracket. On the bracket, the SCAN HEAD connector is a DB-25 at 62.3 and the LASER connector a **DE-9** at 19.9. The scaffold had a DA-15 there. Positions are scaled from the data sheet photo (est., +-2). The used card on eBay may be a different revision: measure it. |
+
+## On the machine
+
+| Part | Grade (fetched / committed) | Source | Notes |
+|---|---|---|---|
+| 120 mm fan, ebm-papst 4414 F (24 VDC, 170 m3/h) | A / B | [STEP zip](https://img.ebmpapst.com/products/datasheets/4414F-977376.zip), [data sheet](https://img.ebmpapst.com/products/datasheets/DC-axial-fan-4414F-ENU.pdf) | New BOM line **E7**: it had been tagged E4, which is the scan-head frame. Air goes in at the hub face and out over the struts, so the strut face is toward the enclosure. |
+| Finger guard, ebm-papst LZ30-4 | B / B | [data sheet](https://img.ebmpapst.com/products/datasheets/EC-LZ304-ENU.pdf) | 8 rings. The ring pitch (about 4.5) is est. |
+| Fan bracket | this model | `fan.py` | Bent 2 mm 5052, 25 mm stand-off |
+| Stack light, PATLITE LR4-302WJNW-RYG (3 tiers, 24 VDC, direct mount) | B / B | [PATLITE LR4 spec](https://www.patlite.com/catalogimg/EN_KF_0000000627_sMbvNSFq.pdf), [product page](https://www.patlite.com/product/detail0000000627.html) | PATLITE's CAD terms limit the STEP to registered PATLITE Web Members, so it is not fetched. The 3-tier height (80 + 3 x 40 + 19) is from the 1-tier drawing and the unit height (est.). |
+| Stack-light plate | this model | `ft_electrical.stack()` | 3 mm 6061 on the post's top |
+| Interlock station: box, E-stop, key switch, RESET button, EMISSION lamp | **D / D** for now | being sourced | 22 mm operators; the sizes are est. |
+| Zaber PS14S-48V37 supply | C / C | [Zaber product photo](https://www.zaber.com/fs/accessories/PS14S-48V37/PS14S-48V37_1x1.jpg) | Zaber publishes no CAD or drawing for it. 200 x 69 x 44 (est.). |
+
+## Connectors, glands and cables
+
+| Part | Grade | Source | Notes |
+|---|---|---|---|
+| Cable glands M16 and M20, HUMMEL HSK-K / LAPP SKINTOP ST-M class | B | [HUMMEL M16](https://www.hummel.com/fileadmin/pim_import/Datenblaetter/1209160050_EN.pdf), [M20](https://www.hummel.com/fileadmin/pim_import/Datenblaetter/1209200050_EN.pdf), [LAPP T21](https://t3.lappcdn.com/fileadmin/DAM/Miltronic_LV_LT_EE/testfolder/FAQ/T21_Thread_Dimensions_Tightening_Torque_Values_and_Dimensions_for_Cable_Glands.pdf) | M25 is est. from the series |
+| D-sub hoods, HARTING 09670090344 (DE-9) and 09670250344 (DB-25) | B | [DE-9](https://www.harting.com/en-GB/p/09670090344), [DB-25](https://www.harting.com/en-GB/p/09670250344) | |
+| IEC C14 inlet, Schurter 6100-3; C13 cord | B | [Schurter 6100-3](https://catalogue.schurter.com/en/datasheet/typ_6100-3.pdf) | |
+| RJ45 plug, USB-A | A (measured) | the makers' STEP, measured | |
+| Cable bend radii | B | LAPP ÖLFLEX CLASSIC 110 and 110 CY product information (4 x OD and 6 x OD fixed), TIA-568.0-D (4 x OD for patch cords) | The model holds each cable to its own larger design radius (7.5 x OD shielded, 5 x OD unshielded) and reports both. |

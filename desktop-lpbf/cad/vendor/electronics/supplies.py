@@ -15,86 +15,103 @@ from .geom import Item, V, box, comp, cyl, cut_all, rbox, slot_row
 
 
 def enclosed_supply(key):
-    """An enclosed (U-chassis and perforated cover) supply: terminal block with its clear cover at the x = 0 end,
-    vent slots in the cover, the fan (if any), the LED and V-adj, mounting holes in the bottom face (drawn as blind
-    tapped holes so the screw positions show)."""
+    """An enclosed supply (U chassis and cover). HRP-600 style (s["blocks"]): the AC block out through the fan-end
+    wall, the DC block out of the open output end, the fan behind its guard on the fan end, the exhaust slots in the
+    output-end cover wall. LRS style (s["term"]): one block in the open end under the cover's edge, screws up, and the
+    fan under a grille in the cover. M4 holes in the bottom and sides as the drawing gives them."""
+    from .vendor_cad import swap                                              # noqa: PLC0415
     s = dict(SPEC[key])
     L, W, H = s["L"], s["W"], s["H"]
     case = box(0, L, 0, W, 0, H)
-    # terminal pocket at the x = 0 end (the screw terminals sit in a recess under a hinged clear cover)
-    tp = s["term"]
-    pocket = box(-0.1, tp["depth"], tp["y0"], tp["y0"] + tp["n"] * tp["pitch"], tp["z0"], H + 0.1)
-    case = case.cut(pocket)
-    cuts = []
-    for v in s.get("vents", ()):                                          # (face, n, pitch, w, L, x0/y0, along)
-        face, n, pitch, w, Lv, c0, c1 = v
-        if face == "top":
-            cuts += slot_row(n, pitch, w, Lv, c0, c1, H - 0.8, 1.0, along="x")
-        elif face == "side":
-            cuts += [box(c0 + k * pitch - w / 2, c0 + k * pitch + w / 2, -0.1, 0.8, c1 - Lv / 2, c1 + Lv / 2)
-                     for k in range(n)]
+    cuts, blocks, screws, dark = [], [], [], []
+    for (name, (x0, x1, y0, y1, z0, z1), face, ys, zs, sd) in s.get("blocks", ()):
+        cuts.append(box(max(x0, -1.0) if face < 0 else x0 - 0.5, min(x1, L + 1.0) + (0.5 if face < 0 else 1.0),
+                        y0 - 0.5, y1 + 0.5, z0 - 0.5, z1 + 0.5))
+        blocks.append(box(x0, x1, y0, y1, z0, z1))
+        xh = x0 if face < 0 else x1
+        for y in ys:                                                          # screw heads facing out of the end
+            screws.append(cyl(sd / 2, (xh + (2.5 if face < 0 else -2.5), y, zs), "x", 2.0))
+    tp = s.get("term")
+    if tp:
+        cuts.append(box(-0.1, tp["depth"], tp["y0"], tp["y0"] + tp["n"] * tp["pitch"], tp["z0"], H + 0.1))
+        blocks.append(box(2.5, tp["depth"] + 2.0, tp["y0"] + 0.3, tp["y0"] + tp["n"] * tp["pitch"] - 0.3, tp["z0"],
+                          tp["z0"] + tp["h"]))
+        screws += [cyl(tp["screw_d"] / 2, (tp["depth"] * 0.5, tp["y0"] + (k + 0.5) * tp["pitch"], tp["z0"] + tp["h"]),
+                       "z", 1.5) for k in range(tp["n"])]
+    if s.get("exhaust"):                                                      # obround slots in the output-end wall
+        n, pitch, y0, w, h, zc = s["exhaust"]
+        cuts += [rbox(L - 6.0, L + 0.1, y0 + k * pitch - w / 2, y0 + k * pitch + w / 2, zc - h / 2, zc + h / 2,
+                      r=w / 2 - 0.01, edges="|X") for k in range(n)]
+    if s.get("fan_end"):                                                      # intake guard on the fan end
+        y0, y1, z0, z1 = s["fan_end"]
+        dark.append(box(-2.4, -0.4, y0, y1, z0, z1).cut(cyl((y1 - y0) / 2 - 3.0, (-3.0, (y0 + y1) / 2, (z0 + z1) / 2),
+                                                             "x", 4.0)))
+        dark.append(cyl(25.0, (0.0, (y0 + y1) / 2, (z0 + z1) / 2), "x", 0.6))
     for (hx, hy) in s.get("holes_bottom", ()):
-        cuts.append(cyl(s["hole_d"] / 2, (hx, hy, -0.1), "z", s.get("hole_depth", 6.0)))
+        cuts.append(cyl(s["hole_d"] / 2, (hx, hy, -0.1), "z", 6.0))
+    for (hx, hz) in s.get("holes_side", ()):
+        cuts += [cyl(s["hole_d"] / 2, (hx, -0.1, hz), "y", 4.0), cyl(s["hole_d"] / 2, (hx, W - 3.9, hz), "y", 4.0)]
     case = cut_all(case, cuts)
-    blocks = box(0.8, tp["depth"] - 0.5, tp["y0"] + 0.3, tp["y0"] + tp["n"] * tp["pitch"] - 0.3, tp["z0"],
-                 tp["z0"] + tp["h"])
-    screws = [cyl(tp["screw_d"] / 2, (tp["depth"] * 0.45, tp["y0"] + (k + 0.5) * tp["pitch"], tp["z0"] + tp["h"]),
-                  "z", 1.5) for k in range(tp["n"])]
-    cover = box(-1.5, tp["depth"] + 0.5, tp["y0"] - 0.5, tp["y0"] + tp["n"] * tp["pitch"] + 0.5, H - 1.0, H + 0.5) \
-        if tp.get("cover") else None
     it = Item(key, s["pn"])
     it.add("case", case, s.get("color", "mw"))
-    it.add("terminals", comp([blocks]), "black")
+    it.add("terminals", comp(blocks), "black")
     it.add("screws", comp(screws), "steel")
-    if cover is not None:
-        it.add("cover", cover, "glass")
     if s.get("fan"):
-        fx, fy, fd, face = s["fan"]
-        if face == "top":
-            fn = cyl(fd / 2, (fx, fy, H - 0.6), "z", 0.8)
-        else:
-            fn = cyl(fd / 2, (L - 0.2, fx, fy), "x", 0.8) if face == "end" else cyl(fd / 2, (fx, -0.2, fy), "y", 0.8)
-        it.add("fan_grille", fn, "black")
+        fx, fy, fd, _ = s["fan"]
+        dark.append(cyl(fd / 2, (fx, fy, H - 0.6), "z", 0.8))
+    if dark:
+        it.add("fan", comp(dark), "black")
     if s.get("label"):
         lx0, lx1, ly0, ly1 = s["label"]
         it.add("label", box(lx0, lx1, ly0, ly1, H, H + 0.2), "label")
-    it.port("terminals", (-20.0, tp["y0"] + tp["n"] * tp["pitch"] / 2, tp["z0"] + tp["h"] / 2), (-1, 0, 0))
+    if s.get("blocks"):
+        (_, ab, _, ays, azs, _), (_, db, _, dys, dzs, _) = s["blocks"]
+        it.port("ac", (ab[0] - 15.0, sum(ays) / len(ays), azs), (-1, 0, 0))
+        it.port("dc", (db[1] + 15.0, sum(dys) / len(dys), dzs), (1, 0, 0))
+    else:
+        it.port("ac", (-15.0, tp["y0"] + 1.5 * tp["pitch"], tp["z0"] + tp["h"] / 2), (-1, 0, 0))
+        it.port("dc", (-15.0, tp["y0"] + 6.5 * tp["pitch"], tp["z0"] + tp["h"] / 2), (-1, 0, 0))
+    it.port("terminals", it.ports["ac"][0], it.ports["ac"][1])
     it.meta.update(L=L, W=W, H=H)
-    return it
+    return swap(it, key)
 
 
 def din_supply(key):
-    """A DIN-rail supply with a slanted top: s["profile"] [(y, z)] gives its side profile above the rail's top; the
-    input terminals on the lower front step, the output on the upper; a front label and the DC OK LED."""
+    """A DIN-rail supply drawn from its side profile s["profile"] [(y, z)] (z from the panel; SDR-240: the bowed front),
+    its rail bracket behind the case, the input block at the bottom and the output block at the top (wire windows in
+    the bottom and top faces, screws reached from the front), the DC OK LED and the label."""
+    from .din import _clip_recess                                             # noqa: PLC0415
+    from .vendor_cad import swap                                              # noqa: PLC0415
     s = dict(SPEC[key])
     w = s["W"]
     body = din_profile_body(w, s["profile"], s.get("color", "mw"))
     cuts, screws = [], []
-    for term in s["terms"]:                                     # (side, n, pitch, y_face, z, x0)
-        side, n, pitch, yf, z, x0 = term
+    for (n, pitch, x0, ys, zt, (wx0, wx1, wz0, wz1), side) in s["terms"]:
+        yf = s["profile"][0][0] if side < 0 else s["profile"][1][0]
+        cuts.append(box(wx0, wx1, yf - 14.0 if side > 0 else yf - 0.1, yf + 0.1 if side > 0 else yf + 14.0, wz0, wz1))
         for k in range(n):
-            cx = x0 + (k + 0.5) * pitch
-            cuts.append(box(cx - pitch * 0.38, cx + pitch * 0.38, yf - 6.0 if side > 0 else yf - 0.1,
-                            yf + 0.1 if side > 0 else yf + 6.0, z - 3.5, z + 3.5))           # wire entry
-            screws.append(cyl(1.6, (cx, yf - 3.0 * side, z + 4.0), "z", 6.0))
-    for v in s.get("vents", ()):                                # (n, pitch, w, L, x0, y, z): slots on the top
-        n, pitch, wv, Lv, x0, y, z = v
-        cuts += [box(x0 + k * pitch - wv / 2, x0 + k * pitch + wv / 2, y - Lv / 2, y + Lv / 2, z - 1.0, z + 5.0)
-                 for k in range(n)]
+            cx = x0 + k * pitch
+            cuts.append(cyl(2.4, (cx, ys, zt - 12.0), "z", 20.0))           # the screwdriver hole from the front
+            screws.append(cyl(2.0, (cx, ys, zt - 12.0), "z", 2.0))
     body = cut_all(body, cuts)
     it = Item(key, s["pn"])
     it.add("case", body, s.get("color", "mw"))
+    if s.get("bracket"):
+        x0, x1, y0, y1, z0, z1 = s["bracket"]
+        it.add("bracket", box(x0, x1, y0, y1, z0, z1).cut(_clip_recess(w)), "dark")
     it.add("screws", comp(screws), "steel")
     if s.get("label"):
-        y0, y1, zf = s["label"]
-        it.add("label", box(2.0, w - 2.0, y0, y1, zf - 0.1, zf + 0.25), "label")
+        x0, x1, y0, y1 = s["label"]
+        zf = max(z for _, z in s["profile"])
+        it.add("label", box(x0, x1, y0, y1, zf - 3.5, zf - 3.2), "label")
     if s.get("led"):
-        ly, lz = s["led"]
-        it.add("led", cyl(1.6, (w * 0.75, ly, lz - 0.5), "z", 1.0), "green")
-    it.port("in", (w / 2, s["terms"][0][3] - 8 * s["terms"][0][0], s["terms"][0][4]), (0, -s["terms"][0][0], 0))
-    it.port("out", (w / 2, s["terms"][-1][3] - 8 * s["terms"][-1][0], s["terms"][-1][4]), (0, -s["terms"][-1][0], 0))
+        x0, x1, y0, y1, zf = s["led"]
+        it.add("led", box(x0, x1, y0, y1, zf - 1.0, zf), "green")
+    ti, to = s["terms"][0], s["terms"][-1]
+    it.port("in", (ti[2] + (ti[0] - 1) * ti[1] / 2, s["profile"][0][0] - 10.0, (ti[5][2] + ti[5][3]) / 2), (0, -1, 0))
+    it.port("out", (to[2] + (to[0] - 1) * to[1] / 2, s["profile"][1][0] + 10.0, (to[5][2] + to[5][3]) / 2), (0, 1, 0))
     it.meta.update(w=w)
-    return it
+    return swap(it, key)
 
 
 def desktop_brick(key):

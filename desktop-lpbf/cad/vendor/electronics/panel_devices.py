@@ -86,49 +86,66 @@ def pilot_light(color, spec=None):
 
 
 def din_1_16_controller(spec=None, key="solo"):
-    """A 1/16 DIN (48 x 48) controller: bezel with its display window and keys in front of the panel, the housing
-    behind it through a 45 x 45 cutout, its mounting bracket, and the rear terminal block."""
+    """A DIN panel controller (SOLO 48 x 48, CN708 75 x 34): its gasket plate on the panel's front face (z 0), the
+    bezel with its display window and keys in front of it, the housing behind the panel through its cutout, the two
+    mounting brackets, the rear terminals inside the housing's depth. The SOLO is the maker's STEP when cached."""
+    from .vendor_cad import swap                                              # noqa: PLC0415
     s = dict(SPEC[key]) if spec is None else spec
     fw, fh = s["front"]
-    bz = rbox(-fw / 2, fw / 2, -fh / 2, fh / 2, 0.0, s["bezel_t"], r=1.5)
-    disp = box(-fw / 2 + 4.0, fw / 2 - 4.0, fh / 2 - 4.0 - s["display_h"], fh / 2 - 4.0, s["bezel_t"] - 0.4,
-               s["bezel_t"] + 0.1)
-    keys = [box(x - 3.5, x + 3.5, -fh / 2 + 4.0, -fh / 2 + 9.0, s["bezel_t"], s["bezel_t"] + 1.0)
+    gw, gt = s.get("gasket", (fw, 0.0))
+    z0 = gt
+    bz = rbox(-fw / 2, fw / 2, -fh / 2, fh / 2, z0, z0 + s["bezel_t"], r=1.5)
+    disp = box(-fw / 2 + 4.0, fw / 2 - 4.0, fh / 2 - 4.0 - s["display_h"], fh / 2 - 4.0, z0 + s["bezel_t"] - 0.4,
+               z0 + s["bezel_t"] + 0.1)
+    keys = [box(x - 3.5, x + 3.5, -fh / 2 + 3.0, -fh / 2 + 8.0, z0 + s["bezel_t"], z0 + s["bezel_t"] + 1.0)
             for x in s.get("keys_x", (-15.0, -5.0, 5.0, 15.0))]
     cw, ch = s["case"]
     case = box(-cw / 2, cw / 2, -ch / 2, ch / 2, -s["depth"], 0.0)
-    bracket = [box(-cw / 2 - 2.0, -cw / 2, -10.0, 10.0, -s["depth"] * 0.55, -2.0),     # behind a panel up to 2 mm
-               box(cw / 2, cw / 2 + 2.0, -10.0, 10.0, -s["depth"] * 0.55, -2.0)]
-    tb = box(-cw / 2 + 1.0, cw / 2 - 1.0, -ch / 2 + 1.0, ch / 2 - 1.0, -s["depth"] - s["tb_d"], -s["depth"])
+    bracket = [box(-4.0, 4.0, ch / 2, ch / 2 + 2.0, -s["depth"] * 0.55, -2.0),        # behind a panel up to 2 mm
+               box(-4.0, 4.0, -ch / 2 - 2.0, -ch / 2, -s["depth"] * 0.55, -2.0)]
+    tb = [cyl(3.24, (x, y, -s["depth"] + 4.0), "z", 1.0) for x in (-13.0, 0.0, 13.0)
+          for y in ([17.13, 8.39, -0.35, -9.08, -17.82] if ch > 40 else [-6.0, 6.0])]
     it = Item(key, s["pn"])
-    it.add("bezel", comp([bz] + keys), "black")
+    parts = [bz] + keys
+    if gt:
+        parts.append(box(-gw / 2, gw / 2, -gw / 2, gw / 2, 0.0, gt))
+    it.add("bezel", comp(parts), "black")
     it.add("display", disp, s.get("display_color", "red"))
     it.add("case", comp([case] + bracket), "dark")
-    it.add("terminals", tb, "term")
-    it.port("wires", (0, 0, -s["depth"] - s["tb_d"] - 5.0), (0, 0, -1))
-    it.meta.update(cutout=s["cutout"], depth=s["depth"] + s["tb_d"])
-    return it
+    it.add("terminals", comp(tb), "steel")
+    it.port("wires", (0, 0, -s["depth"] - 5.0), (0, 0, -1))
+    it.meta.update(cutout=s["cutout"], depth=s["depth"])
+    return swap(it, key) if key == "solo" else it
 
 
 def stack_light(spec=None, tiers=("red", "amber", "green")):
-    """A modular stack light on a pole: base (with its fixing), pole, LED tiers bottom-up as `tiers` reversed (the
-    first one on top), cap. Local frame: the mounting surface at z = 0, the light up +z."""
+    """A PATLITE LR4 signal tower, direct mount: the 40 dia. body (80 tall) on its silicone packing, the LED units
+    (40 tall each) bottom-up as `tiers` reversed (the first one on top), the head cover (19 with its dome), the three M3
+    studs on a 30 dia. circle under it, the cable straight down through the centre (spec drawing; the maker's STEP may
+    not be fetched by non-members). Local frame: the mounting surface at z = 0, the light up +z."""
     s = dict(SPEC["stack_light"]) if spec is None else spec
-    base = cyl(s["base_d"] / 2, (0, 0, 0), "z", s["base_h"])
-    pole = cyl(s["pole_d"] / 2, (0, 0, s["base_h"]), "z", s["pole_l"])
-    z = s["base_h"] + s["pole_l"]
-    body = [cyl(s["d"] / 2, (0, 0, z), "z", s["body_h"])]
-    z += s["body_h"]
+    r = s["d"] / 2
+    pd, pt = s["packing"]
+    packing = cyl(pd / 2, (0, 0, 0), "z", pt)
+    body = cyl(r, (0, 0, pt), "z", s["body_h"])
+    z = pt + s["body_h"]
     lens = []
     for c in reversed(tiers):
-        lens.append((cyl(s["d"] / 2, (0, 0, z), "z", s["tier_h"]), c))
+        lens.append((cyl(r, (0, 0, z), "z", s["tier_h"] - 0.6), c))
+        lens.append((cyl(r - 0.3, (0, 0, z + s["tier_h"] - 0.6), "z", 0.6), "light_gray"))
         z += s["tier_h"]
-    cap = cyl(s["d"] / 2, (0, 0, z), "z", s["cap_h"])
+    cap = cyl(r, (0, 0, z), "z", s["cap_h"] - s["cap_dome"])
+    dome = cq.Solid.makeSphere(r * 1.4, cq.Vector(0, 0, z + s["cap_h"] - r * 1.4), angleDegrees1=60, angleDegrees2=90)
+    sd, sl = s["stud"]
+    studs = [cyl(sd / 2, (x, y, -sl), "z", sl) for x, y in s["studs"]]
+    cable = cyl(s["cable_d"] / 2, (0, 0, -40.0), "z", 40.0)
     it = Item("stack_light", s["pn"])
-    it.add("base", comp([base, pole] + body), "dark")
+    it.add("base", comp([packing, body]), "dark")
     for k, (sh, c) in enumerate(lens):
-        it.add(f"tier{k}", sh, c)
-    it.add("cap", cap, "dark")
-    it.port("cable", (s["base_d"] / 2 + 3.0, 0, s["base_h"] / 2), (1, 0, 0))
+        it.add(f"tier{k}" if c != "light_gray" else f"ring{k}", sh, c)
+    it.add("cap", comp([cap, dome]), "light_gray")
+    it.add("studs", comp(studs), "steel")
+    it.add("cable", cable, "cable_gray")
+    it.port("cable", (0, 0, -40.0), (0, 0, -1))
     it.meta.update(height=z + s["cap_h"])
     return it

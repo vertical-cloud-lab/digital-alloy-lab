@@ -25,9 +25,9 @@ COLORS = dict(
     term_gray="#a9adb3",   # Phoenix UT gray feed-through terminals
     pe="#3c9a3c", pe_yellow="#e0c21a",
     blue="#2b6cd2", relay="#5b6066", red="#d22b2b", yellow="#f0c419", amber="#f39a1e", green="#2bb24c",
-    white="#f2f2f2", cream="#e9e4d4", copper="#c87533", brass="#c9a646", pcb="#2f7d4f", pcb_blue="#1f4f8a",
+    white="#f2f2f2", cream="#e9e4d4", copper="#c87533", brass="#c9a646", pcb="#2f7d4f", pcb_blue="#1f4f8a", pcb_green="#3c8a3a", term_green="#2e9e4f",
     steel="#aab2ba", enclosure="#e3e5e7", enclosure_ss="#a8b1b9", glass="#9fd3ff", cable="#202326",
-    cable_gray="#5a6068", cable_blue="#2a5fa8", cable_orange="#e07b25", cable_yellow="#d8b62a", hose_blue="#4f9fd8",
+    cable_gray="#5a6068", cable_blue="#2a5fa8", cable_orange="#e07b25", cable_yellow="#d8b62a", hose_blue="#4f9fd8", orange="#f08a1c",
     duct="#9aa1a8", fan="#26292d", label="#f6f6f0",
 )
 

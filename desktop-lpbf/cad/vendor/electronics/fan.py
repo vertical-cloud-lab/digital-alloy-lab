@@ -49,7 +49,8 @@ def fan120(spec=None):
     it.add("leads", leads, "red")
     it.port("leads", (a, -a, t - 5.0), (1, -1, 0))
     it.meta.update(frame=s["frame"], depth=t, hole_pitch=s["hole_pitch"])
-    return it
+    from .vendor_cad import swap                                              # noqa: PLC0415
+    return swap(it, "fan")
 
 
 def fan_guard(spec=None, z0=0.0, face=-1):

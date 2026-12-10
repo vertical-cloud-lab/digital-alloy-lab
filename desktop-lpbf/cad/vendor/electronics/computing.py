@@ -55,6 +55,9 @@ def pc_tower(key="pc"):
         it.add("button", cyl(5.0, (bx, -0.8, bz), "y", 0.8), "light_gray")
     gx0, gx1, gz0, gz1 = s.get("psu_grille", (px0 + 4, px0 + 64, pz0 + 6, pz1 - 6))
     it.add("psu_grille", box(gx0, gx1, D - 0.6, D - 0.1, gz0, gz1), "dark")
+    if s.get("exhaust"):
+        ex0, ex1, ez0, ez1 = s["exhaust"]
+        it.add("exhaust", box(ex0, ex1, D - 0.6, D - 0.1, ez0, ez1), "dark")
     ix, iz = s["iec"]
     it.add("iec_inlet", box(ix - 13.75, ix + 13.75, D - 0.6, D + 0.6, iz - 9.75, iz + 9.75), "dark")
     it.port("iec", (ix, D + 0.6, iz), (0, 1, 0))
@@ -76,14 +79,17 @@ def rtc4_card(key="rtc4"):
     L, Hb = s["board"]
     t = s["bracket"][2]
     pcb = box(0.0, 1.6, t + 1.0, t + 1.0 + L, 0.0, Hb)
-    fingers = box(0.0, 1.6, t + s["pcie_y"][0], t + s["pcie_y"][1], -8.0, 0.0)
+    fingers = box(0.0, 1.6, t + s["pcie_y"][0], t + s["pcie_y"][1], -s.get("finger_d", 8.0), 0.0)
     chips = [box(1.6, 1.6 + h, t + y - w / 2, t + y + w / 2, z - d / 2, z + d / 2) for y, z, w, d, h in s.get("chips", ())]
     hbr = s["bracket"][0]
     xc = 6.21
     bracket = box(-3.0, 15.42, 0.0, t, -4.0, hbr)
-    tab = box(-3.0, 15.42, t, t + 10.0, hbr - 1.0, hbr)
+    tab = box(-3.0, 15.42, t, t + 11.43, hbr - 1.0, hbr)          # the 21.59 x 11.43 flange, bent in at the top
+    headers = [box(1.6, 1.6 + 8.5, t + x0, t + x1, z0, z1) for (x0, x1, z0, z1) in s.get("headers", ())]
     it = Item(key, s["pn"])
     it.add("board", comp([pcb, fingers]), "pcb_blue")
+    if headers:
+        it.add("headers", comp(headers), "black")
     if chips:
         it.add("chips", comp(chips), "dark")
     recs, cuts = [], []
@@ -101,42 +107,77 @@ def rtc4_card(key="rtc4"):
 
 
 def pi_node(key="pi_node"):
-    """The Pi 5 with the MCC 134 and MCC 128 stacked on it, on a DIN-rail carrier plate (rail frame): the boards
-    stand vertically on the carrier, components facing out (+z)."""
+    """The Pi 5 with the MCC 134 and MCC 128 stacked on it, on a Winford DINP07-PI01M plate (rail frame). The FR4 plate
+    (69.6 x 85.85 x 3.23) stands square to the panel on its steel DIN clip, so the boards are parallel to the plate and
+    the HATs stack along the rail (the maker's drawing; the stack's standoffs, 11 mm, est.). The Pi's USB and Ethernet
+    edge faces out of the cabinet's panel (+z), where its cables plug in."""
     s = dict(SPEC[key])
-    cw, ch, ct = s["carrier"]
+    pw, ph, pt = s["carrier"]                                  # 69.6 along the panel (y), 85.85 out (z), 3.23 thick
+    cw, cy, cz = s["clip"]
     z0 = RAIL_H
-    carrier = box(0, cw, -ch / 2, ch / 2, z0, z0 + ct)
-    clip = din_profile_body(cw, [(-20.0, z0 - 0.01), (20.0, z0 - 0.01), (20.0, z0 + 0.01), (-20.0, z0 + 0.01)], "dark")
-    bx0, by0 = s["board_at"]
-    pi_w, pi_h = 85.0, 56.0
-    sz = z0 + ct + s["standoff"]
-    boards = [box(bx0, bx0 + pi_w, by0, by0 + pi_h, sz, sz + 1.6)]
+    zc = z0 + 9.8                                              # the clip's height above the rail (est.)
+    clip = din_profile_body(cw, [(-cy / 2 - 9.0, z0), (cy / 2 + 9.0, z0), (cy / 2 + 9.0, zc), (-cy / 2 - 9.0, zc)],
+                            "steel")
+    plate = box(cw / 2 - pt / 2, cw / 2 + pt / 2, -pw / 2, pw / 2, zc, zc + ph)
+    xp = cw / 2 + pt / 2 + 10.0                                # the Pi's PCB on 10 mm nylon standoffs
+    pi_y0, pi_z0 = -28.0, zc + 0.43                            # the Pi's 56 along y, its 85 along z (holes 3.5 in)
+    boards = [box(xp, xp + 1.3, pi_y0, pi_y0 + 56.0, pi_z0, pi_z0 + 85.0)]
     parts = []
-    # the Pi's connectors on the x = 85 edge (USB, Ethernet), USB-C and micro HDMI on the y = 0 edge
-    for (y0, y1, h) in s["pi_edge"]:
-        parts.append(box(bx0 + pi_w - 21.0, bx0 + pi_w + 2.5, by0 + y0, by0 + y1, sz + 1.6, sz + 1.6 + h))
-    hz = sz + 1.6
+    for (y0, y1, h) in s["pi_edge"]:                           # RJ45 and the two USB stacks on the outer (85) edge
+        parts.append(box(xp + 1.3, xp + 1.3 + h, pi_y0 + y0, pi_y0 + y1, pi_z0 + 85.0 - 21.0, pi_z0 + 88.0))
+    hx = xp + 1.3
+    stand = [cyl(1.5, (cw / 2 + pt / 2, pi_y0 + y, pi_z0 + z), "x", 10.0) for y in (3.5, 52.5) for z in (3.5, 61.5)]
     for k, (name, h) in enumerate(s["hats"]):
-        hz += s["stack"]
-        boards.append(box(bx0, bx0 + 65.0, by0, by0 + 56.5, hz, hz + 1.6))
-        parts.append(box(bx0 + 2.0, bx0 + 2.0 + s["hat_term"][0], by0 + 2.0, by0 + 2.0 + s["hat_term"][1], hz + 1.6,
-                         hz + 1.6 + s["hat_term"][2]))
+        hx += s["stack"]
+        boards.append(box(hx - 1.6, hx, pi_y0, pi_y0 + 56.5, pi_z0, pi_z0 + 65.0))
+        stand += [cyl(1.5, (hx - s["stack"], pi_y0 + y, pi_z0 + z), "x", s["stack"] - 1.6) for y in (3.5, 52.5)
+                  for z in (3.5, 61.5)]
+        parts.append(box(hx, hx + 8.0, pi_y0 + 1.0, pi_y0 + 1.0 + 35.0, pi_z0 + 1.0, pi_z0 + 12.0))
     it = Item(key, s["pn"])
-    it.add("carrier", comp([carrier, clip]), "dark")
+    it.add("carrier", comp([plate]), "pcb_green")
+    it.add("clip", clip, "steel")
     it.add("boards", comp(boards), "pcb")
-    it.add("connectors", comp(parts), "steel")
-    it.port("ethernet", (bx0 + pi_w + 2.5, by0 + s["pi_edge"][0][0] + 8.0, sz + 8.0), (1, 0, 0))
-    it.meta.update(w=cw, H=ch, D=hz + 12.0)
+    it.add("connectors", comp(parts + stand), "steel")
+    w = hx + 12.0
+    it.port("ethernet", (xp + 1.3 + 8.0, pi_y0 + 10.25, pi_z0 + 88.0 + 20.0), (0, 0, 1))
+    it.meta.update(w=w, H=pw, D=zc + ph - z0)
     return it
 
 
 def din_board(key):
-    """A PCB on a DIN-rail carrier (the opto-input and relay-driver boards): carrier, board, its terminal rows."""
+    """A board on the rail: in its own DIN case (s["case"], the eletechsup module: case, terminal rows on its ends);
+    a USB dongle on a printed carrier (s["dongle"], the Waveshare RS485 adapter, USB plug up, terminals down); or a
+    bare PCB on a carrier plate (the ULN2803A relay-interface board: est., no maker drawing found)."""
     s = dict(SPEC[key])
-    cw, ch, ct = s["carrier"]
     z0 = RAIL_H
+    it = Item(key, s["pn"])
+    if "case" in s:
+        cw, ch, cd = s["case"]
+        case = din_profile_body(cw, [(-ch / 2, z0), (ch / 2, z0), (ch / 2, z0 + cd - 12.0), (ch / 2 - 12.0, z0 + cd),
+                                     (-ch / 2 + 12.0, z0 + cd), (-ch / 2, z0 + cd - 12.0)], "light_gray")
+        terms = [box(cw / 2 - n * p / 2, cw / 2 + n * p / 2, y - 5.0, y + 5.0, z0 + cd - 22.0, z0 + cd - 8.0)
+                 for (y, n, p) in s["terms"]]
+        it.add("case", case, "light_gray")
+        it.add("terminals", comp(terms), "term")
+        it.meta.update(w=cw, H=ch, D=cd)
+        return it
+    cw, ch, ct = s["carrier"]
     carrier = box(0, cw, -ch / 2, ch / 2, z0, z0 + ct)
+    clip = din_profile_body(cw, [(-20.0, z0 - 0.01), (20.0, z0 - 0.01), (20.0, z0 + 0.01), (-20.0, z0 + 0.01)], "dark")
+    if "dongle" in s:
+        dw, dl, dh = s["dongle"]
+        tw, tp, th = s["tb"]
+        y0 = -dl / 2
+        dongle = box(cw / 2 - dw / 2, cw / 2 + dw / 2, y0, y0 + dl, z0 + ct, z0 + ct + dh)
+        tb = box(cw / 2 - tw / 2, cw / 2 + tw / 2, y0 - tp, y0, z0 + ct + 1.5, z0 + ct + 1.5 + th)
+        plug = box(cw / 2 - 6.0, cw / 2 + 6.0, y0 + dl, y0 + dl + s["plug"], z0 + ct + 3.0, z0 + ct + 7.5)
+        it.add("carrier", comp([carrier]), "dark")
+        it.add("dongle", dongle, "dark")
+        it.add("terminals", tb, "term_green")
+        it.add("usb", plug, "steel")
+        it.port("usb", (cw / 2, y0 + dl + s["plug"] + 5.0, z0 + ct + 5.25), (0, 1, 0))
+        it.meta.update(w=cw, H=ch, D=ct + dh)
+        return it
     sz = z0 + ct + s["standoff"]
     bw, bh = s["board"]
     board = box((cw - bw) / 2, (cw + bw) / 2, -bh / 2, bh / 2, sz, sz + 1.6)
@@ -146,7 +187,6 @@ def din_board(key):
         terms.append(box(cw / 2 - L / 2, cw / 2 + L / 2, y - 4.0, y + 4.0, sz + 1.6, sz + 1.6 + 10.0))
     chips = [box(cw / 2 + x - 3.5, cw / 2 + x + 3.5, y - 5.0, y + 5.0, sz + 1.6, sz + 1.6 + 3.0)
              for x, y in s.get("chips", ())]
-    it = Item(key, s["pn"])
     it.add("carrier", carrier, "dark")
     it.add("board", board, "pcb")
     it.add("terminals", comp(terms + chips), "term")

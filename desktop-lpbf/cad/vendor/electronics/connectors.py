@@ -15,15 +15,18 @@ from .geom import Item, V, box, comp, cyl, hexagon, rbox
 # hood length, cable exit) by shell size. MIL-DTL-24308: E 30.81 x 12.55, 24.99 c/c; A 39.14 x 12.55, 33.32 c/c;
 # B 53.04 x 12.55, 47.04 c/c.
 DSUB = {
-    "E": dict(fw=30.81, fh=12.55, dw=16.92, hole=24.99, hw=31.0, ht=15.5, hl=40.0, n=9),
+    "E": dict(fw=30.81, fh=12.55, dw=16.92, hole=24.99, hw=31.8, ht=15.4, hl=41.4, cw=20.8, n=9),    # HARTING 09670090344
     "A": dict(fw=39.14, fh=12.55, dw=25.25, hole=33.32, hw=41.0, ht=15.5, hl=42.0, n=15),
-    "B": dict(fw=53.04, fh=12.55, dw=38.96, hole=47.04, hw=55.0, ht=15.5, hl=45.0, n=25),
+    "B": dict(fw=53.04, fh=12.55, dw=38.96, hole=47.04, hw=54.0, ht=15.4, hl=46.7, cw=31.7, n=25),   # HARTING 09670250344
 }
 
 
-def dsub_plug(shell="B", cable_d=8.0, exit_="straight", color="steel"):
-    """A D-sub plug with a metal hood and two jack screws, mating face at z = 0; the cable leaves at z = hl."""
-    s = DSUB[shell]
+def dsub_plug(shell="B", cable_d=8.0, exit_="straight", color="steel", hw=None):
+    """A D-sub plug with a metal hood and two jack screws, mating face at z = 0; the cable leaves at z = hl. hw: a
+    narrower hood than HARTING's (a slim moulded hood where two plugs sit side by side)."""
+    s = dict(DSUB[shell])
+    if hw:
+        s["hw"] = hw
     D = cq.Workplane("XY").polyline([(-s["dw"] / 2, 3.3), (s["dw"] / 2, 3.3), (s["dw"] / 2 - 1.6, -3.0),
                                      (-s["dw"] / 2 + 1.6, -3.0)]).close().extrude(6.0).val()           # the D (6 long)
     fl = box(-s["fw"] / 2, s["fw"] / 2, -s["fh"] / 2, s["fh"] / 2, 6.0, 7.0)
@@ -32,10 +35,11 @@ def dsub_plug(shell="B", cable_d=8.0, exit_="straight", color="steel"):
                                                     V(s["hw"] / 2, -s["ht"] / 2, 7.0 + s["hl"] * 0.55),
                                                     V(s["hw"] / 2, s["ht"] / 2, 7.0 + s["hl"] * 0.55),
                                                     V(-s["hw"] / 2, s["ht"] / 2, 7.0 + s["hl"] * 0.55)], close=True),
-                               cq.Wire.makePolygon([V(-cable_d * 0.9, -s["ht"] / 2 + 1, 7.0 + s["hl"]),
-                                                    V(cable_d * 0.9, -s["ht"] / 2 + 1, 7.0 + s["hl"]),
-                                                    V(cable_d * 0.9, s["ht"] / 2 - 1, 7.0 + s["hl"]),
-                                                    V(-cable_d * 0.9, s["ht"] / 2 - 1, 7.0 + s["hl"])], close=True)])
+                               cq.Wire.makePolygon([V(-s.get("cw", cable_d * 1.8) / 2, -s["ht"] / 2 + 1, 7.0 + s["hl"]),
+                                                    V(s.get("cw", cable_d * 1.8) / 2, -s["ht"] / 2 + 1, 7.0 + s["hl"]),
+                                                    V(s.get("cw", cable_d * 1.8) / 2, s["ht"] / 2 - 1, 7.0 + s["hl"]),
+                                                    V(-s.get("cw", cable_d * 1.8) / 2, s["ht"] / 2 - 1, 7.0 + s["hl"])],
+                                                   close=True)])
     screws = [cyl(2.6, (sx, 0, 7.0), "z", s["hl"] * 0.55 + 3.0) for sx in (-s["hole"] / 2, s["hole"] / 2)]
     it = Item(f"dsub_{shell}", f"D-sub {s['n']}-pin plug, metal hood")
     it.add("plug", comp([D, fl, hood, taper]), color)
@@ -114,16 +118,19 @@ def cable_gland(thread="M20", clamp=(6.0, 12.0), wall_t=2.0, through=True):
     """Nylon dome-top cable gland (SKINTOP / HSK-K class): wrench hex, dome, thread stub through the wall and its
     locknut on the wall's inner face. z = 0 is the wall's outer face; the gland's outside is +z, the wall from z = 0 to
     -wall_t. through=False leaves the thread out (for a wall the model draws without its hole)."""
-    g = dict(M16=dict(af=19.0, dome=18.5, h=21.0, tl=8.0, td=15.8, nut_af=19.0),     # td: the thread drawn
-             M20=dict(af=24.0, dome=23.0, h=24.0, tl=9.0, td=19.8, nut_af=24.0),     # 0.2 under its size, so
-             M25=dict(af=29.0, dome=28.0, h=27.0, tl=10.0, td=24.8, nut_af=30.0))[thread]  # it clears its hole
-    hx = hexagon(g["af"], (0, 0, 0), "z", 6.0)
-    dome = cq.Solid.makeCone(g["dome"] / 2, clamp[1] / 2 + 2.0, g["h"] - 6.0, V(0, 0, 6.0), V(0, 0, 1))
+    # HUMMEL HSK-K / LAPP SKINTOP ST-M drawings (M16, M20; M25 est. from the series): body hex and cap nut SW, the
+    # dome's height above the wall (mid of the min/max), thread length; locknut SW and height (Lapp T21). td: the
+    # thread drawn 0.2 under its size, so it clears its hole
+    g = dict(M16=dict(af=19.0, dome=18.5, h=23.5, tl=8.0, td=15.8, nut_af=22.0, nut_h=5.0),
+             M20=dict(af=25.0, dome=24.0, h=26.5, tl=9.0, td=19.8, nut_af=27.0, nut_h=6.0),
+             M25=dict(af=30.0, dome=29.0, h=29.0, tl=10.0, td=24.8, nut_af=32.0, nut_h=6.0))[thread]
+    hx = comp([hexagon(g["af"], (0, 0, 0), "z", 6.0), hexagon(g["af"], (0, 0, 6.0), "z", 7.0)])   # body hex, cap nut
+    dome = cq.Solid.makeCone(g["dome"] / 2, clamp[1] / 2 + 2.0, g["h"] - 13.0, V(0, 0, 13.0), V(0, 0, 1))
     tl = max(g["tl"], wall_t + 5.0)
     thr = cyl(g["td"] / 2, (0, 0, -tl), "z", tl)
-    nut = hexagon(g["nut_af"], (0, 0, -wall_t - 4.0), "z", 4.0)
+    nut = hexagon(g["nut_af"], (0, 0, -wall_t - g["nut_h"]), "z", g["nut_h"])
     if not through:
-        nut = nut.cut(cyl(g["td"] / 2, (0, 0, -wall_t - 5.0), "z", 6.0))
+        nut = nut.cut(cyl(g["td"] / 2, (0, 0, -wall_t - g["nut_h"] - 1.0), "z", g["nut_h"] + 2.0))
     it = Item(f"gland_{thread}", f"Cable gland {thread} x 1.5, nylon, clamping {clamp[0]:g}-{clamp[1]:g} mm")
     it.add("gland", comp([hx, dome, thr]) if through else comp([hx, dome]), "dark")
     it.add("locknut", nut, "dark")

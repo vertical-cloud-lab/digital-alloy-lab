@@ -20,8 +20,9 @@ from .geom import COLORS, Item, V, box, comp, cyl, cut_all, rbox
 RAIL_H, RAIL_W, RAIL_T = 7.5, 35.0, 1.0
 
 
-def din_rail(L, slot=(15.0, 5.2), pitch=25.0, end=12.5):
-    """TS35 x 7.5 steel rail, L long along x from x = 0, slotted every `pitch` (the slotted "PERF" pattern)."""
+def din_rail(L, slot=(18.0, 6.3), pitch=25.0, end=12.5):
+    """TS35 x 7.5 steel rail (AutomationDirect DN-R35S1: 1.0 thick, 27 across its base), L long along x from x = 0,
+    slotted 6.3 x 18 every 25 (its drawing)."""
     h, w, t = RAIL_H, RAIL_W, RAIL_T
     prof = [(-13.5, 0.0), (13.5, 0.0), (13.5, h - t), (17.5, h - t), (17.5, h), (12.5, h), (12.5, t), (-12.5, t),
             (-12.5, h), (-17.5, h), (-17.5, h - t), (-13.5, h - t)]
@@ -50,11 +51,21 @@ def din_profile_body(w, profile, color, x0=0.0):
 
 
 def end_stop(x0, side=+1):
-    """A screwless end clamp (Phoenix CLIPFIX 35 class): 9.5 wide, 50 tall, 34 deep from the rail's top (est.)."""
-    prof = [(-25.0, RAIL_H), (25.0, RAIL_H), (25.0, RAIL_H + 12.0), (8.0, RAIL_H + 34.0), (-8.0, RAIL_H + 34.0),
-            (-25.0, RAIL_H + 12.0)]
-    it = Item("end_stop", "End clamp, CLIPFIX 35 class")
-    it.add("body", din_profile_body(9.5, prof, "gray", x0=x0 if side > 0 else x0 - 9.5), "gray")
+    """AutomationDirect DN-EB35 end bracket: 9.0 along the rail, 58.0 across it, 36.0 above the rail's top (its STEP;
+    the drawn profile is est. between those)."""
+    from .vendor_cad import solids                                            # noqa: PLC0415
+    w = 9.0
+    xs = x0 if side > 0 else x0 - w
+    prof = [(-29.0, RAIL_H), (29.0, RAIL_H), (29.0, RAIL_H + 8.0), (9.0, RAIL_H + 36.0), (-9.0, RAIL_H + 36.0),
+            (-29.0, RAIL_H + 8.0)]
+    it = Item("end_stop", "End bracket, AutomationDirect DN-EB35")
+    ss = solids("dn_eb35")
+    if ss:
+        it.add("body", comp([sh.translate(V(xs, 0, 0)) for sh, _ in ss]), "gray")
+        it.meta.update(grade="A")
+    else:
+        it.add("body", din_profile_body(w, prof, "gray", x0=xs), "gray")
+    it.meta.update(w=w)
     return it
 
 
@@ -108,97 +119,146 @@ def modular_device(key, label, w, H, D, color, n_top=0, n_bot=0, front=45.0, ste
     return it
 
 
-def terminal_block(n, pitch=5.2, H=42.5, D=47.5, color="term_gray", key="ut2_5", label=None, pe_every=0):
-    """n feed-through screw terminals side by side (Phoenix UT 2.5 class: 5.2 wide, 42.5 long, 47.5 high on the rail;
-    est. until the drawing is read), each with two screw wells and two wire entries (y = +-H/2), an end cover."""
-    z0, zt = RAIL_H, D
-    prof = [(-H / 2, z0), (H / 2, z0), (H / 2, z0 + 14.0), (H / 2 - 7.0, zt - 6.0), (6.0, zt), (-6.0, zt),
-            (-H / 2 + 7.0, zt - 6.0), (-H / 2, z0 + 14.0)]
-    blocks, screws, pe = [], [], []
-    w = pitch - 0.05
+TERMINALS = {
+    # AutomationDirect DN-T12-A feed-through (24-12 AWG, 20 A) and DN-G10 earth: width along the rail, the profile
+    # across it (y) and out from the panel (z), the clamp screws' y (their STEP files; the profile between is est.)
+    "dn_t12": dict(w=5.0, profile=[(-24.78, RAIL_H), (22.2, RAIL_H), (22.2, 28.0), (13.0, 43.5), (-14.0, 43.5),
+                                   (-24.78, 28.0)], screws=(-7.48, 7.48), color="term_gray"),
+    "dn_g10": dict(w=7.0, profile=[(-29.0, RAIL_H), (29.0, RAIL_H), (29.0, 26.0), (16.0, 42.0), (-16.0, 42.0),
+                                   (-29.0, 26.0)], screws=(-8.0, 0.0, 8.0), color="pe_yellow"),
+}
+
+
+def terminal_block(n, pitch=None, H=None, D=None, color=None, key="dn_t12", label=None, pe_every=0):
+    """n terminals side by side on the rail: DN-T12-A feed-throughs, every `pe_every`-th a DN-G10 earth terminal, and
+    an end cover (1.5, est.). The makers' STEP when cached (vendor_cad), else the drawn profile. `pitch`, `H`, `D`
+    and `color` are kept for the old call signature and ignored: the terminals' own sizes rule."""
+    from .vendor_cad import solids                                            # noqa: PLC0415
+    blocks, pe, screws = [], [], []
+    x = 0.0
+    grade = "A"
     for k in range(n):
-        x0 = k * pitch
-        b = din_profile_body(w, prof, color, x0=x0)
-        cuts = []
-        for sgn in (1, -1):
-            yc = sgn * (H / 2 - 10.0)
-            cuts.append(box(x0 + 0.8, x0 + w - 0.8, yc - 2.0, yc + 2.0, zt - 18.0, zt + 1))          # screw shaft
-            cuts.append(box(x0 + 0.9, x0 + w - 0.9, sgn * H / 2 - (5.0 if sgn > 0 else -5.0) - (0 if sgn > 0 else 0),
-                            sgn * H / 2 + sgn * 0.5, z0 + 6.0, z0 + 11.0) if sgn > 0 else
-                        box(x0 + 0.9, x0 + w - 0.9, -H / 2 - 0.5, -H / 2 + 5.0, z0 + 6.0, z0 + 11.0))      # wire entry
-            screws.append(cyl(1.6, (x0 + w / 2, yc, zt - 9.0), "z", 1.5))
-        b = cut_all(b, cuts)
-        (pe if (pe_every and (k % pe_every == pe_every - 1)) else blocks).append(b)
-    cover = din_profile_body(2.2, prof, color, x0=n * pitch)
-    it = Item(key, label or f"Terminal blocks, {n} x {pitch:g} mm")
-    it.add("blocks", comp(blocks + [cover]), color)
+        kind = "dn_g10" if (pe_every and k % pe_every == pe_every - 1) else "dn_t12"
+        t = TERMINALS[kind]
+        ss = solids(kind)
+        if ss:
+            shp = comp([sh.translate(V(x, 0, 0)) for sh, _ in ss])
+        else:
+            grade = "B"
+            shp = din_profile_body(t["w"] - 0.05, t["profile"], t["color"], x0=x)
+            zt = max(z for _, z in t["profile"])
+            shp = cut_all(shp, [box(x + 0.9, x + t["w"] - 0.95, y - 2.2, y + 2.2, zt - 14.0, zt + 1.0)
+                                for y in t["screws"]])
+            screws += [cyl(1.5, (x + t["w"] / 2, y, zt - 9.0), "z", 1.5) for y in t["screws"]]
+        (pe if kind == "dn_g10" else blocks).append(shp)
+        x += t["w"]
+    cover = din_profile_body(1.5, TERMINALS["dn_t12"]["profile"], "term_gray", x0=x)
+    it = Item(key, label or f"Terminal blocks, {n} x DN-T12-A")
+    it.add("blocks", comp(blocks + [cover]), "term_gray")
     if pe:
         it.add("pe", comp(pe), "pe_yellow")
-    it.add("screws", comp(screws), "steel")
-    it.meta.update(w=n * pitch + 2.2, H=H, D=D, n=n)
+    if screws:
+        it.add("screws", comp(screws), "steel")
+    it.meta.update(w=x + 1.5, n=n, grade=grade)
     return it
 
 
-def relay_module(n=1, w=6.2, H=80.0, D=94.0, key="plc_rsc", label=None):
-    """Phoenix PLC-RSC-24DC/21 class relay modules (6.2 wide, est. 80 x 94 until the data sheet is read): a narrow gray
-    base with screw terminals at both ends and the relay's black shell on top."""
-    z0 = RAIL_H
-    base = [(-H / 2, z0), (H / 2, z0), (H / 2, z0 + 30.0), (H / 2 - 14.0, z0 + 38.0), (-H / 2 + 14.0, z0 + 38.0),
-            (-H / 2, z0 + 30.0)]
-    shell_y = (-24.0, 24.0)
-    bases, shells, screws = [], [], []
+def relay_module(n=1, w=None, H=None, D=None, key="plc_rsc", label=None):
+    """n Phoenix Contact PLC-RSC-24DC/21 relay modules side by side (6.2 wide, 80 along the panel, 94 out from it to
+    the release lever), a 2 mm PLC-ATP end plate at each end of the group. The stepped terminal profile is scaled from
+    the maker's photo (est., +-3); the relay's black shell on the gray base, the lever orange."""
+    from .catalog import SPEC                                                 # noqa: PLC0415
+    s = SPEC[key]
+    w, ep = s["w"], s["end_plate"]
+    y0r, y1r, z0r, z1r = s["relay"]
+    ly0, ly1, lz0, lz1 = s["lever"]
+    bases, shells, levers = [], [], []
+    plates = [din_profile_body(ep, [(-40.0, RAIL_H), (40.0, RAIL_H), (40.0, 66.0), (-40.0, 66.0)], "term_gray", x0=0.0)]
     for k in range(n):
-        x0 = k * w
-        b = din_profile_body(w - 0.05, base, "term_gray", x0=x0)
-        cuts = []
-        for sgn in (1, -1):
-            yc = sgn * (H / 2 - 7.0)
-            cuts.append(box(x0 + 0.7, x0 + w - 0.75, yc - 2.0, yc + 2.0, z0 + 18.0, z0 + 31.0))
-            screws.append(cyl(1.4, (x0 + w / 2, yc, z0 + 24.0), "z", 1.2))
-        bases.append(cut_all(b, cuts))
-        shells.append(rbox(x0 + 0.3, x0 + w - 0.35, shell_y[0], shell_y[1], z0 + 38.0, D, r=0.8, edges="|X"))
-    it = Item(key, label or f"Relay modules, {n} x {w:g} mm")
-    it.add("bases", comp(bases), "term_gray")
+        x0 = ep + k * w
+        bases.append(din_profile_body(w - 0.05, s["profile"], "term_gray", x0=x0))
+        shells.append(rbox(x0 + 0.3, x0 + w - 0.35, y0r, y1r, z0r, z1r, r=0.8, edges="|X"))
+        levers.append(box(x0 + 1.5, x0 + w - 1.5, ly0, ly1, lz0, lz1))
+    plates.append(din_profile_body(ep, [(-40.0, RAIL_H), (40.0, RAIL_H), (40.0, 66.0), (-40.0, 66.0)], "term_gray",
+                                   x0=ep + n * w))
+    it = Item(key, label or f"Relay modules, {n} x PLC-RSC-24DC/21")
+    it.add("bases", comp(bases + plates), "term_gray")
     it.add("relays", comp(shells), "dark")
-    it.add("screws", comp(screws), "steel")
-    it.meta.update(w=n * w, H=H, D=D, n=n)
+    it.add("levers", comp(levers), "orange")
+    it.meta.update(w=n * w + 2 * ep, H=s["H"], D=s["D"], n=n)
     return it
 
 
 def from_spec(key, label=None):
-    """A modular device (breaker, HDR supply, safety relay, contactor) from catalog.SPEC[key]."""
-    from .catalog import SPEC
+    """A modular device from catalog.SPEC[key]: drawn from its side profile (breakers, HDR/DDR supplies, the safety
+    relay, the contactor) with its terminal screws in wells, toggle, LED, push-in holes; swapped for the maker's STEP
+    when cached. Without a profile, the generic DIN 43880 module."""
+    from .catalog import SPEC                                                 # noqa: PLC0415
+    from .vendor_cad import swap                                              # noqa: PLC0415
     s = SPEC[key]
-    it = modular_device(key, label or s["pn"], s["w"], s["H"], s["D"], s.get("color", "gray"), s.get("n_top", 0),
-                        s.get("n_bot", 0), s.get("front", 45.0), s.get("step_z"), window=s.get("window"),
-                        leds=s.get("leds", ()))
-    return it
+    if "profile" not in s:
+        it = modular_device(key, label or s["pn"], s["w"], s["H"], s["D"], s.get("color", "gray"), s.get("n_top", 0),
+                            s.get("n_bot", 0), s.get("front", 45.0), s.get("step_z"), window=s.get("window"),
+                            leds=s.get("leds", ()))
+        return swap(it, key)
+    w = s["w"]
+    body = din_profile_body(w, s["profile"], s.get("color", "gray"))
+    sd = s.get("screw_d", 5.0)
+    cuts, screws = [], []
+    for (x, y, z) in s.get("screws", ()):
+        cuts.append(cyl(sd / 2 + 0.4, (x, y, z - 5.0), "z", 30.0))
+        screws.append(cyl(sd / 2, (x, y, z - 5.0), "z", 2.0))
+    for (x, y) in s.get("holes", ()):
+        cuts.append(cyl(s["hole_d"] / 2, (x, y, s["hole_z"] - 6.0), "z", 7.0))
+    body = cut_all(body, cuts)
+    it = Item(key, label or s["pn"])
+    it.add("body", body, s.get("color", "gray"))
+    if screws:
+        it.add("screws", comp(screws), "steel")
+    if s.get("toggle"):
+        y0, y1, z0, z1 = s["toggle"]
+        it.add("toggle", box(1.5, w - 1.5, y0, y1, z0, z1), "dark")
+    if s.get("led"):
+        lx, ly, lz = s["led"]
+        it.add("led", cyl(1.5, (lx, ly, lz - 0.5), "z", 0.8), "green")
+    if s.get("led_block"):
+        x0, x1, y0, y1, z0, z1 = s["led_block"]
+        it.add("led_block", box(x0, x1, y0, y1, z0, z1), "dark")
+    ys = [y for y, _ in s["profile"]]
+    zs = sorted(z for _, z in s["profile"])
+    it.meta.update(w=w, H=s["H"], D=s["D"])
+    it.port("top_wires", (w / 2, max(ys) + 5.0, zs[len(zs) // 2] - 9.0), (0, 1, 0))
+    it.port("bot_wires", (w / 2, min(ys) - 5.0, zs[len(zs) // 2] - 9.0), (0, -1, 0))
+    return swap(it, key)
 
 
 def ssr_heatsink(key="ssr_hs", label=None):
-    """A DC SSR (Crydom 1-DC "hockey puck") on a finned aluminum DIN-rail heat sink: the sink's base on the rail, its
-    fins running up the panel (y), the SSR on its flat front face with its four terminal screws."""
-    from .catalog import SPEC
+    """A Crydom D1D20 DC SSR on a Crydom HS201DR DIN heat sink: the sink (45 along the rail, 81 along the panel,
+    80 out) on its 6.5 DIN bracket, with four through-channels running up the panel (6.8 wide at 10.5 pitch, 71 tall,
+    est.) and corner tabs to 88.1; the SSR (44.5 x 57.3 x 22.6, output end up) on its face with the four terminal
+    screws, the input pair 25.4 apart and the output pair 27.9 apart, 43.2 between the rows."""
+    from .catalog import SPEC                                                 # noqa: PLC0415
     s = SPEC[key]
     w, H, D = s["w"], s["H"], s["D"]
     sl, sw, sh = s["ssr"]
     z0 = RAIL_H
-    zf = z0 + D - sh                                               # the sink's front face, where the SSR sits
-    sink = box(0.0, w, -H / 2, H / 2, z0, zf).cut(_clip_recess(w))
-    nf = s.get("fins", 9)
-    pitch = w / nf
-    fins = [box(k * pitch + 1.2, (k + 1) * pitch - 1.2, -H / 2 - 0.1, H / 2 + 0.1, z0 + 8.0, zf - 8.0)
-            for k in range(nf)]
-    sink = cut_all(sink, fins)
-    ssr = box(w / 2 - sw / 2, w / 2 + sw / 2, -sl / 2, sl / 2, zf, zf + sh * 0.75)
-    cover = box(w / 2 - sw / 2 + 2.0, w / 2 + sw / 2 - 2.0, -sl / 2 + 3.0, sl / 2 - 3.0, zf + sh * 0.75, zf + sh)
-    screws = [cyl(3.0, (w / 2 + dx, dy, zf + sh * 0.75), "z", 2.0) for dx in (-12.0, 12.0) for dy in (-20.0, 20.0)]
+    zb = z0 + 6.5                                                  # the bracket's top: the sink's back
+    zf = z0 + D                                                    # the sink's front face, where the SSR sits
+    bracket = box(4.0, w - 4.0, -s["tabs"] / 2, s["tabs"] / 2, z0, zb).cut(_clip_recess(w))
+    sink = box(0.0, w, -H / 2, H / 2, zb, zf)
+    cw, cp, ch = s["channel"]
+    sink = cut_all(sink, [box(w / 2 + (k - 1.5) * cp - cw / 2, w / 2 + (k - 1.5) * cp + cw / 2, -H / 2 - 0.1,
+                              H / 2 + 0.1, (zb + zf) / 2 - ch / 2, (zb + zf) / 2 + ch / 2) for k in range(4)])
+    ssr = box(w / 2 - sw / 2, w / 2 + sw / 2, -sl / 2, sl / 2, zf, zf + sh * 0.8)
+    cover = box(w / 2 - sw / 2 + 2.0, w / 2 + sw / 2 - 2.0, -sl / 2 + 8.0, sl / 2 - 8.0, zf + sh * 0.8, zf + sh)
+    screws = [cyl(3.0, (w / 2 + dx, dy, zf + sh * 0.8), "z", 2.0)
+              for dx, dy in ((-13.95, 21.6), (13.95, 21.6), (-12.7, -21.6), (12.7, -21.6))]
     it = Item(key, label or s["pn"])
-    it.add("sink", sink, "light_gray")
+    it.add("sink", comp([sink, bracket]), "light_gray")
     it.add("ssr", comp([ssr]), "dark")
     it.add("cover", cover, "glass")
     it.add("screws", comp(screws), "steel")
-    it.meta.update(w=w, H=H, D=D)
+    it.meta.update(w=w, H=H, D=D + sh)
     return it
 
 
