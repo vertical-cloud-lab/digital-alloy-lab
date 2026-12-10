@@ -4,7 +4,8 @@ FT-1 reconstruction 1 of 6. Every bought part on the beam path is redrawn in our
 ([`lo_parts.py`](lo_parts.py)) from the best source we could read, and `ft_model.py` uses these models in every state
 (S1, S2, FT-0, FT-1 with its beds, FT-1V). No maker's CAD file, drawing or photo is committed.
 [`fetch_sources.py`](fetch_sources.py) re-downloads each one into `/tmp` and checks it against the sha256 recorded
-when it was read.
+when it was read. Our own models are in [`out/`](out/) as STEP, one file per builder (`python lo_parts.py step`, which also writes
+`out/extents.json`: each part's size, volume and validity); each re-imports to the volume it was built with.
 
 **Grades:** **A** the maker's CAD; **B** a dimensioned drawing or datasheet; **C** the seller's photos, scaled from a
 known dimension; **D** an envelope. None of these makers publishes CAD for these parts, so nothing here is grade A.
