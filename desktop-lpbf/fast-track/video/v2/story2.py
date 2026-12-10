@@ -52,6 +52,7 @@ JOINTS = S.SCRATCH / f"v2-joints-{os.getpid()}.json"       # one file per render
 FADES = S.SCRATCH / f"v2-fades-{os.getpid()}.json"
 STAGGER = 0.30                       # s between the starts of parts coming in together
 BUDGET = float(os.environ.get("FT_V2_BUDGET", "0") or 0)  # s of path planning a chapter; past it, groups fade in (0: none)
+FADE_STAGGER = 0.10                  # fades in place follow each other this closely (they move nothing)
 SWAP = False                         # re-ordering blocked groups: too slow on this model (O(n^2) re-plans)
 E.HAND_V, E.HAND_A = 1500.0, 6000.0  # parts carried in at 1.5 m/s (a time-lapse of the assembly; round 1: 0.8 m/s)
 LAYER = 0.030
@@ -712,9 +713,11 @@ class Story:
             slo, shi = self._swept(g, way)
             vert = way is not None and len(way) == 2 and abs(way[0][0]) < 1e-6 and abs(way[0][1]) < 1e-6
             t0 = cur
-            for (te, a, b, vt) in moving:
+            for (te, a, b, vt, fd) in moving:
                 if vert and vt:
                     continue                    # both straight down (or up), the later one behind the earlier
+                if way is None and fd:
+                    continue                    # a fade in place waits for parts on the move, not for other fades
                 if te > t0 and np.all(a <= shi) and np.all(slo <= b):
                     t0 = max(t0, te + 0.05)
             tl.t = t0
@@ -729,9 +732,9 @@ class Story:
             else:
                 Pm = tl.insert(g, way=way, verb=verb, label=lab, seat_v=seat_v)
                 end = t0 + Pm.T
-            moving.append((end, slo, shi, vert))
+            moving.append((end, slo, shi, vert, way is None))
             t_end = max(t_end, end)
-            cur = t0 + stagger
+            cur = t0 + (FADE_STAGGER if way is None else stagger)
         tl.t = max(t_end, cur) + 0.2
         _flush()
         return plans

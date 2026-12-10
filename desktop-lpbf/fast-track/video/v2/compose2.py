@@ -31,6 +31,7 @@ import engine as E  # noqa: E402
 
 FR = Path(os.environ["FT_VIDEO"]) / "frames"
 OUT = HERE / "out"
+SEG = Path(os.environ.get("FT_VIDEO", "/tmp/ft-video2")) / "seg"
 IMG = HERE.parents[1] / "img" / "video-v2"
 ORD = HERE.parents[1] / "orders" / "out"
 W, H = 1920, 1080
@@ -298,21 +299,41 @@ def chapters():
 
 
 def main():
+    if "--concat" in sys.argv:
+        return concat()
     stills = "--stills" in sys.argv
+    seg = [int(x) for x in sys.argv[sys.argv.index("--seg") + 1:] if x.isdigit()] if "--seg" in sys.argv else None
     chs = chapters()
+    if seg is not None:
+        # one MP4 per chapter, joined by --concat: every chapter's frame count from its plan.json (each must be planned)
+        nfr = {n: json.loads((d / "plan.json").read_text())["frames"] for n, d in chs}
+        order = [n for n, _ in chs]
+        total = sum(nfr.values())
+        ticks = list(np.cumsum([0] + [nfr[n] for n in order])[1:-1])
+        for n in seg:
+            d = dict(chs)[n]
+            rows = [json.loads(x) for x in open(d / "meta.jsonl")]
+            assert len(rows) == nfr[n], (n, len(rows), nfr[n])
+            k0 = int(sum(nfr[m] for m in order if m < n))
+            _compose([(n, d, rows)], total, ticks, k0, SEG / f"ch{n}.mp4", stills=True, segment=True)
+        return
     metas = []
     for n, d in chs:
         rows = [json.loads(x) for x in open(d / "meta.jsonl")]
         metas.append((n, d, rows))
     total = sum(len(r) for _, _, r in metas)
     ticks = list(np.cumsum([0] + [len(r) for _, _, r in metas])[1:-1])      # where each chapter after the first starts
+    _compose(metas, total, ticks, 0, OUT / "fast-track-progression-v2.mp4", stills=stills, segment=False)
+
+
+def _compose(metas, total, ticks, k0, mp4, stills=False, segment=False):
     OUT.mkdir(parents=True, exist_ok=True)
-    mp4 = OUT / "fast-track-progression-v2.mp4"
+    mp4.parent.mkdir(parents=True, exist_ok=True)
     ff = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(E.FPS), "-i", "-",
           "-c:v", "libx264", "-preset", os.environ.get("PRESET", "medium"), "-crf", os.environ.get("CRF", "24"),
           "-pix_fmt", "yuv420p", "-threads", os.environ.get("THREADS", "2"), "-movflags", "+faststart", str(mp4)]
     p = subprocess.Popen(ff, stdin=subprocess.PIPE)
-    k = 0
+    k = k0
     chap_txt, starts = [], []
     pcache, ccache = {}, {}
     shots = []
@@ -366,10 +387,24 @@ def main():
                 print(f"  {k}/{total} frames, {time.time() - t0:.0f} s", flush=True)
     p.stdin.close()
     p.wait()
+    if segment:
+        n = metas[0][0]
+        for j, (cn, i, fr) in enumerate(sheet):
+            fr.save(SEG / f"sheet-ch{cn}-{j}.jpg", quality=90)
+        (SEG / f"ch{n}.json").write_text(json.dumps(dict(chapter=n, chap_txt=chap_txt, shots=shots, k0=k0, k1=k,
+                                                         composed_s=round(time.time() - t0, 1)), indent=1))
+        print(f"segment ch{n}: frames {k0}-{k}, {time.time() - t0:.0f} s", flush=True)
+        return
+    _finish(mp4, k, chap_txt, shots, round(time.time() - t0, 1), sheet if stills else None)
+
+
+def _finish(mp4, k, chap_txt, shots, composed_s, sheet):
     (OUT / "chapters.txt").write_text("\n".join(chap_txt) + "\n")
     for i, sh in enumerate(shots):
         sh["seconds"] = round((shots[i + 1]["start_s"] if i + 1 < len(shots) else k / E.FPS) - sh["start_s"], 2)
     durs = [s["seconds"] for s in shots]
+    t0 = time.time() - composed_s
+    stills = sheet is not None
     info = dict(file=str(mp4.relative_to(HERE.parents[3])), frames=k, fps=E.FPS, seconds=round(k / E.FPS, 1),
                 bytes=mp4.stat().st_size, chapters=chap_txt, shots=shots,
                 shot_median_s=float(np.median(durs)) if durs else 0, shot_min_s=min(durs) if durs else 0,
@@ -393,6 +428,25 @@ def main():
             i, fr = lst[min(2, len(lst) - 1)]
             fr.save(IMG / f"still-ch{n}.jpg", quality=86)
         print("wrote stills and contact sheet", flush=True)
+
+
+def concat():
+    """Join the per-chapter MP4s (--seg) into the video, without re-encoding, and write chapters.txt, compose.json,
+    the stills and the contact sheet from the segments' records."""
+    infos = [json.loads(p.read_text()) for p in sorted(SEG.glob("ch*.json"), key=lambda p: int(p.stem[2:]))]
+    lst = SEG / "list.txt"
+    lst.write_text("".join(f"file '{SEG / ('ch%d.mp4' % i['chapter'])}'\n" for i in infos))
+    mp4 = OUT / "fast-track-progression-v2.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                    "-movflags", "+faststart", str(mp4)], check=True)
+    chap_txt = [c for i in infos for c in i["chap_txt"]]
+    shots = [s for i in infos for s in i["shots"]]
+    k = infos[-1]["k1"]
+    sheet = []
+    for i in infos:
+        for p in sorted(SEG.glob(f"sheet-ch{i['chapter']}-*.jpg"), key=lambda p: int(p.stem.split("-")[-1])):
+            sheet.append((i["chapter"], 0, Image.open(p).convert("RGB")))
+    _finish(mp4, k, chap_txt, shots, sum(i["composed_s"] for i in infos), sheet)
 
 
 if __name__ == "__main__":
