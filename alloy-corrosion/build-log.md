@@ -14,12 +14,13 @@ what happened, why, the fix, and which file changed. Put photos in `build-photos
 file, and keep people's faces and any screen showing a login out of them, since this repo is
 public. Or comment on the PR with `@claude`, the result and a photo, and ask for it to be logged.
 
-## Where things stand on 2026-12-09
+## Where things stand on 2026-12-10
 
 **Nothing has been assembled or tested yet.** The H2D plate has printed, and most of it came out
 well. The electrode caps, carriers, coupon tray and all seven lids went back on with a 0.2 mm nozzle
 and supports on 2026-12-03. **The printer has trouble with the carrier's legs, so P02 is redrawn as v2**
-(2026-12-07, log below): print it from [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/). **13 of the 22 ordered lines have
+(2026-12-07, log below). **Four v2 carriers printed on 2026-12-10,** legs up, with supports under the
+flange; check their legs by hand (log below). **13 of the 22 ordered lines have
 arrived, and the tubes (B36) too** (below). **The reference (B19) is bent, and its legs are about the other
 way round:** a 9 mm tip leg and a 16 mm wire leg, where we asked for 17 and 6 mm. It fits no cap, so ask
 the vendor for one made to the drawing, and print no cap for it until then. The coil goes on the carrier
@@ -122,7 +123,7 @@ and [the liquids](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/2
 | What | File | Status |
 | --- | --- | --- |
 | Every part the lab doesn't have, 42 pieces with 14 clip-in deck keys, **in Bambu PETG Basic**, 15.2 h, 372 g, left nozzle, 70 °C textured PEI, pauses at 4.9 h (14 magnets) and 12.7 h (6 magnets) | [`bom/h2d/h2d-corrosion-all.gcode.3mf`](bom/h2d/h2d-corrosion-all.gcode.3mf) | **sent 2026-12-01 04:32 UTC, printing** ([`bom/h2d/print-2026-12-01/`](bom/h2d/print-2026-12-01/README.md)) |
-| P02 v2, the electrode carrier: four, left nozzle, no supports. 0.4 mm nozzle: 25 min; 0.2 mm nozzle: 37 min (log, 2026-12-07) | [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/) | **to print**: the printer has trouble with v1's legs |
+| P02 v2, the electrode carrier: four, left nozzle. Without supports: 0.4 mm nozzle 25 min, 0.2 mm nozzle 37 min (log, 2026-12-07). With supports under the flange, 0.2 mm nozzle: 43 min | [`bom/h2d/carrier-v2/`](bom/h2d/carrier-v2/) | **printed 2026-12-10**, all four legs up, with supports ([`bom/h2d/print-2026-12-10b/`](bom/h2d/print-2026-12-10b/README.md)). Standing two on their legs failed: they came off the plate (log, 2026-12-10) |
 | P01 for the bent reference (B19): the cap with a slot for its leg, two | [`copper/cad/electrode_cap_bent90.stl`](copper/cad/electrode_cap_bent90.stl) | **don't print yet:** B19's legs are 9 and 16 mm, so it fits neither cap (log, 2026-12-09, later). Print two once a replacement with a 17.0 ± 0.5 mm tip leg comes. If the vendor sends the straight 15.5 mm barrel instead, the caps already printed take it |
 | Tip rack 2, if the deck's second rack isn't a copy of rack 1 | [`bom/cad/tip_rack_1_20ul.step`](bom/cad/tip_rack_1_20ul.step) | not needed yet |
 
@@ -222,6 +223,27 @@ Still open in the design: one well per lid (no offset lid drawn), and the copper
 not rerun for the v2 lid's neck.
 
 ## Log
+
+### 2026-12-10: four P02 v2 carriers printed, legs up, with supports
+
+Ben asked on [#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7600021576)
+for the v2 carriers to be printed with supports, on the H2D's left 0.2 mm nozzle, in white PETG.
+- **Two carriers standing on their legs didn't work.** At Ben's request two of the four were turned
+  legs-down ([`h2d-carrier-v2-supports-2-legs-down-0.2.gcode.3mf`](bom/h2d/carrier-v2/h2d-carrier-v2-supports-2-legs-down-0.2.gcode.3mf)).
+  It was tried twice and cancelled at the printer both times
+  ([`bom/h2d/print-2026-12-10/`](bom/h2d/print-2026-12-10/README.md)). On the first try the printer's
+  AI paused it for nozzle clumping at layer 39. On the second, Ben stopped it at layer 57 because the
+  legs-down pair "were not staying on the plate (the connection point was too small)": they stand on
+  three 0.5 × 2.7 mm arcs, about 4 mm² a carrier.
+- **All four legs up worked.** [`h2d-carrier-v2-supports-0.2.gcode.3mf`](bom/h2d/carrier-v2/h2d-carrier-v2-supports-0.2.gcode.3mf),
+  with supports only under the flange's ring (to z 2.8), was sent at 22:58:44 UTC and finished at
+  23:48:13, with no dialog, HMS alert or clumping. No strings landed on the plate during the supports,
+  and all four carriers came out standing, legs up and straight as far as the camera shows
+  ([`bom/h2d/print-2026-12-10b/`](bom/h2d/print-2026-12-10b/README.md)).
+- **Next, by hand** ([After the print](#after-the-print-build-guidemd-1)): break the supports off the
+  flange's plug side, check each leg to its tip, and seat a coil, with its bottom end twisted round its
+  lead (build guide §2, step 4). The support marks are on the flange face that seats on the cap's
+  ceiling, so check that face sits flat.
 
 ### 2026-12-09, later: B19's legs are 9 and 16 mm, so it fits no cap; and what holds the Pt coil
 

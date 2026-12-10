@@ -33,7 +33,10 @@ sleeve's end and round them under the flange
 [`h2d-carrier-v2-supports-2-legs-down-0.2.gcode.3mf`](carrier-v2/h2d-carrier-v2-supports-2-legs-down-0.2.gcode.3mf)
 (45 min, 1.28 g), was tried twice on 10 Dec and cancelled both times: the nozzle clumped at z 3.9 on the
 first try, and on the second the legs-down pair didn't stay on the plate. Print all four plug-down
-instead ([`print-2026-12-10/`](print-2026-12-10/README.md)).
+instead ([`print-2026-12-10/`](print-2026-12-10/README.md)). **That worked the same evening:**
+[`h2d-carrier-v2-supports-0.2.gcode.3mf`](carrier-v2/h2d-carrier-v2-supports-0.2.gcode.3mf), all four
+legs up, printed in 49.5 min from Send with no alert and no clumping, and all four carriers came out
+standing ([`print-2026-12-10b/`](print-2026-12-10b/README.md)).
 
 **Re-sliced 2026-12-01 for Bambu PETG Basic,** in the `@claude-print` run that sent it
 ([#264](https://github.com/vertical-cloud-lab/digital-alloy-lab/pull/264#issuecomment-7300408945)):
