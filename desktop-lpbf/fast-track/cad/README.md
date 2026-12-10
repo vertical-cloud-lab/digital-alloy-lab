@@ -143,8 +143,17 @@ The checks on the real parts (`out/checks.md`, [`out/ef-checks.md`](out/ef-check
 - **Fit:** the box's deck is 3.7 mm too wide to pass the door's 241.3 mm collar flat; bare, it passes tilted 15°.
   The cassette passes the cube's 256.54 mm opening ([`out/cassette.md`](out/cassette.md)).
 - **Head service:** the routes come out as before ([`out/head-service.md`](out/head-service.md)).
-- **g4b on these parts:** see [g4b and g4](#g4b-and-g4-bracing-the-portals-round-3-not-the-default). Its diagonals
-  meet the lid interlock, the fan and the cube's door knobs.
+- **Window and apertures:** on the real box and lid the box's window sits 167.7 mm over the bed (152.0 on the
+  envelope), so the beam there is 3.3 mm across and 4.7 kW/cm² at 400 W (2.99 mm and 5.7 before); the cube's window
+  is 244.1 mm up (251.8). FT-1's apertures gained margin round the scanned beam: the door bore 10.2 mm (8.4), the
+  inner clamp ring 7.7 (5.5), and the window flange's lower face 7.9 (5.2).
+- **Bed swap:** every plate lifts out clear, and every well block comes out with the cover-slide holder off the lid.
+  With the holder on, T3's exhaust collector hits the holder 172 mm along its path (194 before), and the Ø40 and Ø25
+  collectors now touch the cover slide at the top of theirs (200 mm), so the holder comes off for every bed, not only
+  for T3 as round 3 found. The check now starts each block's rise 5 mm behind the real door opening's collar, which
+  is 7.8 mm further back than the old envelope's lip; with the old lip the blocks' nozzles caught under the collar.
+- **g4b and g4 on these parts:** see [g4b and g4](#g4b-and-g4-bracing-the-portals-round-3-not-the-default). Their
+  diagonals meet the lid interlock, the fan and the cube's door knobs.
 
 Not settled here:
 
@@ -676,12 +685,12 @@ back right knee brace. The FEA has not been re-run with 255; the change should b
 | parts in the scanned-beam envelope | 0 | 0 | 0 |
 | box lid's free swing (FT-1), camera on / unclipped | 24 / 26 deg (#350: 21 / 25 on the hinges' L-pins) | 24 / 26 deg (#350: 21 / 25) | 24 / 26 deg |
 | beam-tube half-shells slid off (FT-1, FT-1V) | no contact over 60 mm | the same | the same |
-| cube's door (FT-1V; #350: on two P106868 hinges on its left edge, about a vertical axis; g4b and g4 were checked with the old hinge along its bottom edge) | free to 120 deg (90 on the old hinge) | **8 deg** (old hinge), then the lower front diagonal | **2 deg** (old hinge), then the upper front diagonal |
+| cube's door (FT-1V; round 3 on the old hinge along its bottom edge, #350 on two P106868 hinges on its left edge, about a vertical axis) | free to 120 deg (90 on the old hinge) | **8 deg** on the old hinge, then the lower front diagonal; **0** on the new | **2 deg** on the old hinge, then the upper front diagonal; **0** on the new |
 | box lid's front gap (FT-0), clear at the plate's x: horizontal / 30 deg down / 45 deg down | 120 / 109 / 91 mm | the same as g3 | **70 / 50 / 59 mm** |
 | the same gap, share of lines that get in clear (0 / 30 / 45 deg) | 0.52 / 0.54 / 0.53 | the same as g3 | 0.40 / 0.40 / 0.41 |
 
-**#350 re-ran g4b on the real enclosure, frame and gantry parts** (`out/checks-g4b.json`; g4's run was stopped after
-FT-1V, with the same clashes up to there, so `out/checks-g4.json` is still round 3's):
+**#350 re-ran g4b and g4 on the real enclosure, frame and gantry parts** (`out/checks-g4b.json`,
+`out/checks-g4.json`), with the same clashes for both:
 
 - its front portal diagonal meets the box's real lid interlock (Omron D4NS-2CF on the front wall) in S2, FT-0 and
   FT-1 (1074 mm³);
@@ -689,7 +698,8 @@ FT-1V, with the same clashes up to there, so `out/checks-g4.json` is still round
   left post (11 clashes);
 - the cube's door, now hinged on its left edge, can't open at all: its quick knobs touch the front diagonal;
 - the box lid opens to 21 degrees, as in g3 (25 with the camera unclipped). With the lid at 21 degrees the front
-  gap's clear share is 0.46 straight in, for g3 and g4b alike, and the lid's front lower edge is at z 249 mm, not 263.
+  gap's clear share straight in is 0.46 for g3 and g4b and 0.36 for g4, and the lid's front lower edge is at z 249 mm,
+  not 263.
 
 g4 and g4b would need their diagonals moved before either could replace g3.
 

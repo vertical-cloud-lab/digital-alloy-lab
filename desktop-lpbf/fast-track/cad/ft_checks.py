@@ -641,7 +641,8 @@ def bed_swap(beds=("t3", "d40", "d25"), step=2.0):
             bb = bb.add(p.shape.BoundingBox())
         body = [p for p in rest if p.name.startswith("Saginaw") and p.name.endswith("(body)")][0]
         y_in = body.shape.BoundingBox().ymin + VEN.SAG["t"]             # the front wall's inner face
-        y_open = y_in + VEN.SAG["lip"]                                  # the rim's lip: the opening's front edge
+        y_open = (body.shape.BoundingBox().ymin                         # the door opening's front edge: the real
+                  + (M.EFS.S["W"] - M.EFS.S["open"][0]) / 2)            # box's 241.3 mm collar (#350), not the old 22 mm lip
         fwd = max(0.0, math.floor((bb.ymin - (y_open + 5.0)) / step) * step)
         up1 = 60.0
         up2 = math.ceil((L["rim"] + 5.0 - (bb.zmin + up1)) / step) * step
