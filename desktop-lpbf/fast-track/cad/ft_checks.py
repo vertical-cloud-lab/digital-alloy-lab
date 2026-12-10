@@ -60,7 +60,7 @@ JOINTS = [
     ("Far-side support angle brackets", "Gantry cross-beam", "bolted"),
     ("Gantry uprights", "T-slot base", "uprights stand on the support rail"),
     ("Process fibre", "Fibre bend restrictor", "fibre in its bend restrictor"),
-    ("Fibre bend restrictor", "IPG YLR", "restrictor on the laser's front panel"),
+    ("Fibre bend restrictor", "IPG YLR", "restrictor on the laser's rear connector strip"),
     ("Process fibre", "Collimator", "fibre connector in the collimator"),
     ("Collimator", "input-mirror block", "collimator in the block's input port"),
     ("input turret", "hurrySCAN 25", "turret on the entrance face"),
@@ -71,7 +71,7 @@ JOINTS = [
     ("Scan-head flange plate", "hurrySCAN 25", "flange on the entrance face"),
     ("Flange-to-beam angle brackets", "Scan-head flange plate", "bolted"),
     ("Flange-to-beam angle brackets", "Gantry cross-beam", "bolted"),
-    ("Head cables", "hurrySCAN 25", "plugs on the side face"),
+    ("Head cables", "hurrySCAN 25", "plugs on the entrance face"),
     ("Argon feed tube", "Slot nozzle", "tube fitting in the nozzle's feed boss"),
     ("Argon feed tube", "Saginaw", "bulkhead fitting through the box wall"),
     ("Exhaust hose", "Saginaw", "bulkhead fitting through the box wall"),
@@ -105,7 +105,6 @@ JOINTS = [
     ("Heater and TC cable", "Lead terminal block", "cable plugged in"),
     ("Lead terminal block", "Rod-end block", "terminal block screwed on"),
     ("Lead terminal block", "FT-0 lead terminal bracket", "terminal block screwed on"),
-    ("Dump water lines", "Water-cooled beam dump", "hose on the dump"),
     ("Dump water lines", "Saginaw", "lines through a cable gland"),
     ("KF-25 pump hose", "KF-25 ports", "hose on the pump port"),
     ("KF-25 pump hose", "Rotary-vane pump", "hose on the pump inlet"),
@@ -157,6 +156,7 @@ JOINTS = [
     ("Window-stack screws", "Window retaining flange", "screws"),
     ("Beam tube centre section", "Window retaining flange", "section sits on the flange"),
     ("Beam tube centre section", "Beam-tube lens collar", "section in the collar's socket"),
+    ("LINOS label", "lens collar", "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"),
     ("Beam-tube lens collar", "LINOS", "collar clamped on the lens"),
     ("Beam-tube interlock", "Beam-tube lens collar", "switch on the collar"),
     ("Cover-slide drop tube", "Cube top plate", "tube bolted under the plate"),
@@ -169,6 +169,28 @@ JOINTS = [
     ("X-LSM carriage", "Zaber X-LSM", "the stage's own carriage"),
     ("Carriage bracket and arm", "X-LSM carriage", "bracket bolted on the carriage"),
     ("Head cables and hoses", "hurrySCAN", "plugs"),
+    # #348: the laser source and beam path as reconstructed (vendor/laser-optics)
+    ("hurrySCAN sockets", "SCANLAB hurrySCAN 25", "sockets on the entrance face"),
+    ("hurrySCAN push-ins", "SCANLAB hurrySCAN 25", "push-ins in the face opposite the objective"),
+    ("hurrySCAN labels", "SCANLAB hurrySCAN 25", "labels on the housing"),
+    ("hurrySCAN labels", "hurrySCAN sockets", "socket names next to the sockets"),
+    ("Keep-out: the head's mating plugs", "hurrySCAN", "plugs and tubes on the head's sockets and push-ins"),
+    ("Keep-out: the head's mating plugs", "Head cables", "the cables leave the plugs"),
+    ("Keep-out: the laser's mating plugs", "IPG YLR", "plugs on the strip's sockets, hoses on the water fittings"),
+    ("IPG labels", "IPG YLR", "labels on the chassis"),
+    ("LINOS label", "LINOS", "label on the lens"),
+    ("hurrySCAN input-mirror mount", "input-mirror block", "kinematic mount on the block's chamfer"),
+    ("hurrySCAN input plate", "input-mirror block", "plate screwed to the block's flat"),
+    ("hurrySCAN input plate", "input turret", "plate and gusset on the base plate"),
+    ("Collimator adapter", "hurrySCAN input plate", "adapter on the plate's 4 x M4 round the port"),
+    ("Collimator (IPG", "Collimator adapter", "collimator clamped in the adapter's sleeve"),
+    ("Collimator strain relief", "Collimator (IPG", "boot on the collimator's tail"),
+    ("Dump stand", "Water-cooled beam dump", "dump on its stand (M6)"),
+    ("Dump stand", "Deck plate", "stand on the deck"),
+    ("Dump banjos", "Water-cooled beam dump", "banjo bolts, spacers and washers in the dump's M8 x 1.25 ports"),
+    ("Dump water lines", "Dump banjos", "hoses on the banjos' barbs"),
+    ("Flowmeter", "Dump water lines", "flowmeter in the return line"),
+    ("Thermocouple tees", "Dump water lines", "tees in the lines"),
 ]
 
 
@@ -210,7 +232,8 @@ def interference(parts):
     return clashes, contacts
 
 
-BEAM_OK = ("Window, ", "Cover slide", "LINOS", "Camera port window")
+BEAM_OK = ("Window, ", "Cover slide", "LINOS", "Camera port window",
+           "Water-cooled beam dump")           # #348: S2's beam stop, from the maker's CAD (Ø80 x 140, aperture up)
 
 
 def beam_check(state, parts, bed=None):
@@ -234,10 +257,9 @@ def beam_check(state, parts, bed=None):
     return hits, near
 
 
-def aperture_check(state, bed=None):
-    """Clear radius left round the scanned-beam envelope (M.beam_need_r: the Ø40 cone, or for the T3 plate the lofted
-    rectangle over the three blanks) at each aperture of the window stack and the beam tube, at the CAD's pivot and at
-    the ends of the process worker's range (296-439 mm above the focus)."""
+def aperture_rows(state):
+    """The round apertures on the beam path below the head: (name, height above the bed, center (x, y), clear radius).
+    #348 adds the LINOS lens's own: its Ø70 entrance (datasheet) and the Ø104 ring round its protective glass."""
     L = M.levels(state)
     dz = L["dz"]
     wx, wy = M.window_centre(state)
@@ -270,11 +292,32 @@ def aperture_check(state, bed=None):
                 (f"beam tube upper spigot (Ø{2 * min(sp_in, W3['collar_ir']):g})",
                  L["lens_bot"] - 10 - W3["spigot"][1] - dz, (tx, ty), min(sp_in, W3["collar_ir"])),
                 (f"lens collar floor ring (Ø{2 * W3['collar_ir']:g})", L["lens_bot"] - 10 - dz, (tx, ty), W3["collar_ir"]))
+        if state == "S2":       # #348: the dump's Ø66.3 aperture (EKSMA 990-0820 on its 28 mm stand, MK-31), on the axis
+            E = M.LO.EKS
+            rows += ((f"dump aperture (Ø{E['ap']:g}, EKSMA 990-0820)", L["deck_top"] + E["stand"][1] + E["stand"][2] + E["L"] - dz,
+                      (0.0, 0.0), E["ap"] / 2),)
+    Ln, ax = M.LO.LIN, P["axis_off"]
+    rows += ((f"LINOS exit: ring round the protective glass (Ø{Ln['ring_ap']:g})", L["lens_bot"] - dz, ax, Ln["ring_ap"] / 2),
+             (f"LINOS entrance: clear aperture (Ø{Ln['ap']:g}, datasheet)", L["lens_top"] + Ln["nose"] - dz, ax, Ln["ap"] / 2))
+    return rows
+
+
+PIVOTS = (("cad", None), ("pivot_296", 296.0), ("pivot_439", 439.0))   # the CAD's and the process worker's range
+
+
+def aperture_check(state, bed=None):
+    """Clear radius left round the scanned-beam envelope (M.beam_need_r: the Ø40 cone, or for the T3 plate the lofted
+    rectangle over the three blanks) at each aperture of the window stack, the beam tube and the lens, at the CAD's
+    pivot and at the ends of the process worker's range (296-439 mm above the focus); a pivot below an aperture (inside
+    or under the lens) is skipped for it."""
     out = {}
     piv0 = P["pivot"]
-    for name, z, c, r_open in rows:
+    for name, z, c, r_open in aperture_rows(state):
         need = {}
-        for lab, piv in (("cad", piv0), ("pivot_296", 296.0), ("pivot_439", 439.0)):
+        for lab, piv in PIVOTS:
+            piv = piv0 if piv is None else piv
+            if piv <= z + 1.0:
+                continue
             P["pivot"] = piv
             try:
                 need[lab] = M.beam_need_r(state, z, c, bed)
@@ -283,6 +326,51 @@ def aperture_check(state, bed=None):
         out[name] = dict(height_above_bed_mm=round(z, 1), opening_r_mm=r_open, need_r_mm=round(need["cad"], 2),
                          margin_mm=round(r_open - need["cad"], 2),
                          margin_over_pivot_range_mm=round(r_open - max(need.values()), 2))
+    return out
+
+
+def field_limits(state, bed=None):
+    """#348 (E4): the largest round scan field, centered on the bed's field, that each aperture passes, at the CAD's
+    pivot and over the process worker's range (pivots below the aperture skipped). Chief rays from the pivot on the lens
+    axis to the field's edge, plus the converging beam's half-width, the glass below counted at t/n (M.air_height).
+    The smallest is the field to set as the scan card's limit; the beds need Ø40, or the T3 blanks' 104 x 45 mm
+    (Ø113 round their center)."""
+    fr = M.field_rect(state, bed)
+    fc = (0.0, 0.0) if fr is None else ((fr[0] + fr[1]) / 2, (fr[2] + fr[3]) / 2)
+    need_d = P["field_d"] if fr is None else 2 * math.hypot((fr[1] - fr[0]) / 2, (fr[3] - fr[2]) / 2)
+    ax, ay = P["axis_off"]
+    out = {}
+    for name, z, c, r_open in aperture_rows(state):
+        h = M.air_height(state, z)
+        w = P["beam_clip_w"] * P["beam_d"] / 2 * h / P["efl"] + 0.1
+        lim = {}
+        for lab, piv in PIVOTS:
+            piv = P["pivot"] if piv is None else piv
+            if piv <= z + 1.0:
+                continue
+            f = h / piv
+            off = math.hypot(fc[0] + (ax - fc[0]) * f - c[0], fc[1] + (ay - fc[1]) * f - c[1])
+            lim[lab] = 2 * (r_open - w - off) / (1 - f)
+        out[name] = dict(height_above_bed_mm=round(z, 1), opening_d_mm=round(2 * r_open, 1),
+                         field_d_max_mm=round(lim["cad"], 1), field_d_max_over_pivot_range_mm=round(min(lim.values()), 1),
+                         bed_field_d_mm=round(need_d, 1))
+    return out
+
+
+FIBER_R_MIN = (100.0, 200.0)   # #348: IPG YLR-Series user guide P21-010078 p. 92: unstressed, stressed (mm)
+
+
+def fiber_check():
+    """#348: the process fiber's route in each state built so far (ft_model.FIBER): length, bends, and its smallest
+    bend radius against IPG's minimum (100 mm laid without tension, 200 mm under tension)."""
+    out = {}
+    for st, f in M.FIBER.items():
+        r = f["min_R"]
+        out[st] = dict(length_mm=f["length_mm"], n_bends=len(f["bends"]), min_R_mm=r,
+                       bends=[(round(b_["R"], 1), round(b_["deg"], 1)) for b_ in f["bends"]],
+                       ok_unstressed=bool(r >= FIBER_R_MIN[0]), ok_stressed=bool(r >= FIBER_R_MIN[1]),
+                       start=f["start"], end=f["end"], spare_at_5m_mm=f.get("spare_at_5m_mm"),
+                       high_run_above_bench_mm=f.get("high_run_above_bench_mm"))
     return out
 
 
@@ -876,6 +964,16 @@ def main():
         write_md(res)
         print(f"added the bed swap to out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
         return
+    if only == ["apertures"]:                   # #348: redo the apertures and field limits (they need no parts)
+        res = json.loads((OUT / "checks.json").read_text())
+        for st, bed in (("S2", None), ("FT-1", None), ("FT-1V", None), ("FT-1", "d40")):
+            k = st if bed is None else f"{st} (bed {bed})"
+            res["states"][k]["apertures"] = aperture_check(st, bed)
+            res["states"][k]["field_limits"] = field_limits(st, bed)
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print(f"redid the apertures and field limits in out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
+        return
     res = dict(gantry=P["gantry"], states={})
     gas = {}
     runs = [(s, "zaber", None) for s in M.STATES] + [("FT-1", "thorlabs", None), ("FT-1", "zaber", "d40"),
@@ -893,13 +991,17 @@ def main():
             gas[st] = inside_volume(st, parts)
         print(f"{key}: {len(parts)} parts, {len(clashes)} clashes, {len(contacts)} designed contacts, "
               f"{len(hits)} beam hits ({time.time() - t0:.0f} s)", flush=True)
+    res["fiber"] = fiber_check()
+    print("fiber", {k: (v["length_mm"], v["min_R_mm"]) for k, v in res["fiber"].items()}, flush=True)
     if only:
         res["runtime_s"] = round(time.time() - t0)
         (OUT / "checks-partial.json").write_text(json.dumps(res, indent=1, default=str))
         return
     for st in ("S2", "FT-1", "FT-1V"):
         res["states"][st]["apertures"] = aperture_check(st)
+        res["states"][st]["field_limits"] = field_limits(st)
     res["states"]["FT-1 (bed d40)"]["apertures"] = aperture_check("FT-1", "d40")
+    res["states"]["FT-1 (bed d40)"]["field_limits"] = field_limits("FT-1", "d40")
     for st in ("FT-1", "FT-1V"):
         c, g = recoater_sweep(st)
         res["states"][st]["recoater_clashes"] = c
@@ -946,7 +1048,9 @@ def write_md(res):
           + (" (the g3 frame: the head's far face held from both cross-beams, the default since round 3, 2026-11-28)."
              if g.endswith("_g3") else "."),
           "The stages are drawn from Zaber's and Thorlabs' STEP files, the box,",
-          "head and lens from their makers' drawings (`ft_vendor.py`, `out/vendor-verify.json`); other bought parts are",
+          "head and lens from their makers' drawings (`ft_vendor.py`, `out/vendor-verify.json`); the laser, fiber,",
+          "collimator, the head's connectors and input stack, the lens and the dump from drawings, datasheets and the",
+          "sellers' photos (`vendor/laser-optics/lo_parts.py`, grades in its `FIDELITY.md`, #348); other bought parts are",
           "envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check the maker's drawing'.", ""]
     md += ["## 1. Interference and the beam, by state", "",
            "| State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |",
@@ -970,6 +1074,32 @@ def write_md(res):
         for k, v in res["states"][st]["apertures"].items():
             rows.append(dict(state=st, element=k, **v))
     md += [md_table(rows)]
+    fl = [dict(state=st, element=k, **v) for st in ("S2", "FT-1", "FT-1 (bed d40)", "FT-1V")
+          for k, v in res["states"][st].get("field_limits", {}).items()]
+    if fl:
+        lim = {}
+        for r in fl:
+            lim[r["state"]] = min(lim.get(r["state"], 1e9), r["field_d_max_over_pivot_range_mm"])
+        md += ["", "**The scan field each aperture passes** (#348): the largest round field, centered on the bed's field, "
+               "whose scanned beam clears each opening, at the CAD's pivot and over the 296-439 mm range (pivots below an "
+               "opening skipped). The smallest in each state is the field to set as the scan card's limit: "
+               + "; ".join(f"{k} Ø{v:g}" for k, v in lim.items())
+               + ". Where the bed's own field is wider than that (FT-1's three blanks: corners at Ø113.3 round their "
+               "center), it still passes as the rectangle it is (the aperture table above), so its limit there is that "
+               "rectangle, not a circle. The LINOS lens's own field is 157 x 157 mm, so a command to its full field would "
+               "put the beam on the window stack and the tube.", "", md_table(fl)]
+    if res.get("fiber"):
+        md += ["", f"**Process fiber** (#348): routed from the laser's rear strip to the collimator; IPG's minimum bend "
+               f"radius is {FIBER_R_MIN[0]:g} mm laid without tension and {FIBER_R_MIN[1]:g} mm under tension "
+               "(user guide P21-010078 p. 92):", "",
+               md_table([dict(state=k, length_mm=v["length_mm"], bends=" ".join(f"R{r:g}/{d:g}°" for r, d in v["bends"]),
+                              min_R_mm=v["min_R_mm"], unstressed_ok=v["ok_unstressed"], stressed_ok=v["ok_stressed"],
+                              spare_at_5m_mm=v.get("spare_at_5m_mm"),
+                              high_run_above_bench_mm=v.get("high_run_above_bench_mm"))
+                         for k, v in res["fiber"].items()]), "",
+               "The spare fiber is drawn as a keep-out coil (R 150) hung on the riser behind the laser. Nothing holds the "
+               "riser or the high run yet: see `vendor/laser-optics/out/keepouts.md` for the room they take behind the "
+               "bench.", ""]
     md += ["## 2. Recoater and piston travel", "", "Hopper parks and the travel it needs (cassette frame, mm):", "",
            md_table([dict(case=k, **v) for k, v in res["travel"].items()])]
     for st in ("FT-1", "FT-1 (bed d40)", "FT-1 (bed d25)", "FT-1V"):

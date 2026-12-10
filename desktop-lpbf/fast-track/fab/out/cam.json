@@ -1436,7 +1436,7 @@
    "gcode": "gcode/MK-02d_A.ngc",
    "ops": [
     {
-     "label": "Face top 6.35 to z 5.70",
+     "label": "Face top 6.35 to z 5.60",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
@@ -1447,7 +1447,7 @@
      "rapid_min": 0.0
     },
     {
-     "label": "Outside, adaptive, z 5.70 to -0.30",
+     "label": "Outside, adaptive, z 5.60 to -0.30",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
@@ -1459,7 +1459,7 @@
      "rapid_min": 0.01
     },
     {
-     "label": "opening 92, helix z 5.70 to -0.50",
+     "label": "opening 92, helix z 5.60 to -0.50",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
@@ -1470,7 +1470,7 @@
      "rapid_min": 0.02
     },
     {
-     "label": "Drill 4 x 4.50 M4, z 5.70 to -1.85",
+     "label": "Drill 4 x 4.50 M4, z 5.60 to -1.85",
      "tool": 29,
      "tool_name": "4.50 mm drill, long series (82 mm flutes)",
      "feed_mm_min": 915.3,
@@ -1482,24 +1482,24 @@
      "rapid_min": 0.01
     },
     {
-     "label": "slide pocket 102.2 x 1.3 deep, open to +x, raster",
+     "label": "slide pocket 102.2 x 1.2 deep, open to +x, raster",
      "tool": 3,
      "tool_name": "1/4 in. (6.35 mm) 3-flute carbide end mill, 1 in. flutes (long reach)",
      "feed_mm_min": 925.8,
      "kind": "custom_gcode",
-     "freecad_cycle_time": "00:19:03",
-     "commands": 8611,
-     "cut_min": 7.56,
-     "rapid_min": 0.39
+     "freecad_cycle_time": "00:12:38",
+     "commands": 5742,
+     "cut_min": 4.99,
+     "rapid_min": 0.26
     }
    ],
    "errors": [],
    "tool_changes": 3,
-   "cut_min": 16.81,
-   "rapid_min": 0.43,
-   "total_min": 17.25,
-   "freecad_cycle_min": 34.48,
-   "freecad_job_cycle": "00:34:29"
+   "cut_min": 14.25,
+   "rapid_min": 0.3,
+   "total_min": 14.55,
+   "freecad_cycle_min": 28.07,
+   "freecad_job_cycle": "00:28:04"
   },
   {
    "pid": "MK-02e",
@@ -1536,7 +1536,7 @@
    "gcode": "gcode/MK-02e_A.ngc",
    "ops": [
     {
-     "label": "Face top 12.70 to z 10.82",
+     "label": "Face top 12.70 to z 10.92",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
@@ -1547,7 +1547,7 @@
      "rapid_min": 0.0
     },
     {
-     "label": "Outside, adaptive, z 10.82 to -0.30",
+     "label": "Outside, adaptive, z 10.92 to -0.30",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
@@ -1559,18 +1559,18 @@
      "rapid_min": 0.01
     },
     {
-     "label": "opening 92, helix z 10.82 to -0.50",
+     "label": "opening 92, helix z 10.92 to -0.50",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "bore",
-     "freecad_cycle_time": "00:17:09",
+     "freecad_cycle_time": "00:17:08",
      "commands": 263,
      "cut_min": 9.32,
      "rapid_min": 0.02
     },
     {
-     "label": "Drill 4 x 4.50 M4, z 10.82 to -1.85",
+     "label": "Drill 4 x 4.50 M4, z 10.92 to -1.85",
      "tool": 29,
      "tool_name": "4.50 mm drill, long series (82 mm flutes)",
      "feed_mm_min": 915.3,
@@ -1587,8 +1587,8 @@
    "cut_min": 12.86,
    "rapid_min": 0.05,
    "total_min": 12.91,
-   "freecad_cycle_min": 21.72,
-   "freecad_job_cycle": "00:21:43"
+   "freecad_cycle_min": 21.7,
+   "freecad_job_cycle": "00:21:42"
   },
   {
    "pid": "MK-02f",
@@ -8155,10 +8155,10 @@
   {
    "pid": "MK-22b",
    "setup": "MK-22b_A",
-   "up": "+Z",
-   "label": "bore face up: face, outline, collimator bore",
+   "up": "-Z",
+   "label": "plate face up: face, the beam hole, the flange's outline",
    "repeat": 1,
-   "g0_links_to_g1": 216,
+   "g0_links_to_g1": 72,
    "rotation": [
     [
      1,
@@ -8167,207 +8167,81 @@
     ],
     [
      0,
-     1,
+     -1,
      0
     ],
     [
      0,
      0,
-     1
+     -1
     ]
    ],
    "stock_box_setup": [
-    -44.45,
+    -31.75,
+    -31.75,
     -38.0,
-    -0.2,
-    88.9,
-    71.5,
-    25.4
+    63.5,
+    63.5,
+    40.0
    ],
    "gcode": "gcode/MK-22b_A.ngc",
    "ops": [
     {
-     "label": "Face top 25.20 to z 25.00",
+     "label": "Face top 2.00 to z 0.00",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "face",
-     "freecad_cycle_time": "00:00:31",
-     "commands": 25,
-     "cut_min": 0.46,
+     "freecad_cycle_time": "00:00:20",
+     "commands": 23,
+     "cut_min": 0.3,
      "rapid_min": 0.0
     },
     {
-     "label": "Outside, adaptive, z 25.00 to -0.30",
+     "label": "Outside, adaptive, z 0.00 to -8.30",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "outline",
-     "safe_z": 28.2,
-     "freecad_cycle_time": "00:01:51",
-     "commands": 689,
-     "cut_min": 1.37,
-     "rapid_min": 0.01
+     "safe_z": 5.0,
+     "freecad_cycle_time": "00:00:41",
+     "commands": 378,
+     "cut_min": 0.56,
+     "rapid_min": 0.0
     },
     {
-     "label": "collimator bore 40.10, helix z 25.00 to -0.50",
+     "label": "beam hole \u00d818 through the 3 mm lip, helix z 0.00 to -3.00",
      "tool": 2,
      "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
      "feed_mm_min": 1737.4,
      "kind": "bore",
-     "freecad_cycle_time": "00:04:55",
-     "commands": 187,
-     "cut_min": 3.05,
-     "rapid_min": 0.01
+     "freecad_cycle_time": "Cycletime Error",
+     "commands": 21,
+     "cut_min": 0.05,
+     "rapid_min": 0.0
     }
    ],
    "errors": [],
    "tool_changes": 1,
-   "cut_min": 4.88,
-   "rapid_min": 0.02,
-   "total_min": 4.9,
-   "freecad_cycle_min": 7.28,
-   "freecad_job_cycle": "00:07:17"
+   "cut_min": 0.91,
+   "rapid_min": 0.01,
+   "total_min": 0.92,
+   "freecad_cycle_min": 1.02,
+   "freecad_job_cycle": "00:01:01"
   },
   {
    "pid": "MK-22b",
    "setup": "MK-22b_B",
-   "up": "-Z",
-   "label": "flip: face to 25.0",
+   "up": "+Z",
+   "label": "sleeve end up: face to 36.0, round the sleeve and boss to the flange, the collimator bore, holes A",
    "repeat": 1,
-   "g0_links_to_g1": 0,
+   "g0_links_to_g1": 654,
    "rotation": [
     [
      1,
      0,
      0
     ],
-    [
-     0,
-     -1,
-     0
-    ],
-    [
-     0,
-     0,
-     -1
-    ]
-   ],
-   "stock_box_setup": [
-    -44.45,
-    -33.5,
-    -25.2,
-    88.9,
-    71.5,
-    25.4
-   ],
-   "gcode": "gcode/MK-22b_B.ngc",
-   "ops": [
-    {
-     "label": "Face top 0.20 to z 0.00",
-     "tool": 2,
-     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
-     "feed_mm_min": 1737.4,
-     "kind": "face",
-     "freecad_cycle_time": "00:00:30",
-     "commands": 25,
-     "cut_min": 0.46,
-     "rapid_min": 0.0
-    }
-   ],
-   "errors": [],
-   "tool_changes": 1,
-   "cut_min": 0.46,
-   "rapid_min": 0.0,
-   "total_min": 0.46,
-   "freecad_cycle_min": 0.5,
-   "freecad_job_cycle": "00:00:30"
-  },
-  {
-   "pid": "MK-22b",
-   "setup": "MK-22b_C",
-   "up": "-Y",
-   "label": "bottom up: 2 x M6 c'bores",
-   "repeat": 1,
-   "g0_links_to_g1": 0,
-   "rotation": [
-    [
-     -1,
-     0,
-     0
-    ],
-    [
-     0,
-     0,
-     -1
-    ],
-    [
-     0,
-     -1,
-     0
-    ]
-   ],
-   "stock_box_setup": [
-    -44.45,
-    -25.2,
-    -33.5,
-    88.9,
-    25.4,
-    71.5
-   ],
-   "gcode": "gcode/MK-22b_C.ngc",
-   "ops": [
-    {
-     "label": "Drill 2 x 6.60 M6, z 36.00 to -33.98",
-     "tool": 33,
-     "tool_name": "6.60 mm drill, jobber (69 mm flutes)",
-     "feed_mm_min": 1215.0,
-     "kind": "drill",
-     "holes": 2,
-     "freecad_cycle_time": "00:00:10",
-     "commands": 11,
-     "cut_min": 0.12,
-     "rapid_min": 0.07
-    },
-    {
-     "label": "C'bore 11.0 x 6.6 at 30.0 -12.5, helix",
-     "tool": 4,
-     "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
-     "feed_mm_min": 329.2,
-     "kind": "cbore",
-     "freecad_cycle_time": "00:04:02",
-     "commands": 159,
-     "cut_min": 3.57,
-     "rapid_min": 0.0
-    },
-    {
-     "label": "C'bore 11.0 x 6.6 at -30.0 -12.5, helix",
-     "tool": 4,
-     "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
-     "feed_mm_min": 329.2,
-     "kind": "cbore",
-     "freecad_cycle_time": "00:04:02",
-     "commands": 159,
-     "cut_min": 3.57,
-     "rapid_min": 0.0
-    }
-   ],
-   "errors": [],
-   "tool_changes": 2,
-   "cut_min": 7.26,
-   "rapid_min": 0.08,
-   "total_min": 7.34,
-   "freecad_cycle_min": 8.23,
-   "freecad_job_cycle": "00:08:14"
-  },
-  {
-   "pid": "MK-22b",
-   "setup": "MK-22b_D",
-   "up": "+X",
-   "label": "+x end up: clamp-screw hole",
-   "repeat": 1,
-   "g0_links_to_g1": 0,
-   "rotation": [
     [
      0,
      1,
@@ -8377,54 +8251,139 @@
      0,
      0,
      1
-    ],
+    ]
+   ],
+   "stock_box_setup": [
+    -31.75,
+    -31.75,
+    -2.0,
+    63.5,
+    63.5,
+    40.0
+   ],
+   "gcode": "gcode/MK-22b_B.ngc",
+   "ops": [
+    {
+     "label": "Face top 38.00 to z 36.00",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "feed_mm_min": 1737.4,
+     "kind": "face",
+     "freecad_cycle_time": "00:00:16",
+     "commands": 19,
+     "cut_min": 0.21,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "sleeve \u00d842 and clamp boss 10 x 12, the sleeve's full length, round them: down to the flange, adaptive outside to z 8.00",
+     "tool": 2,
+     "tool_name": "1/2 in. (12.7 mm) 3-flute carbide end mill",
+     "feed_mm_min": 1737.4,
+     "kind": "boss",
+     "safe_z": 41.0,
+     "freecad_cycle_time": "00:04:12",
+     "commands": 4742,
+     "cut_min": 3.55,
+     "rapid_min": 0.01
+    },
+    {
+     "label": "collimator bore 27.10, 33 deep to the lip, helix z 36.00 to 3.00",
+     "tool": 6,
+     "tool_name": "3/4 in. (19.05 mm) 3-flute carbide end mill",
+     "feed_mm_min": 1943.1,
+     "kind": "bore",
+     "freecad_cycle_time": "00:00:41",
+     "commands": 81,
+     "cut_min": 0.46,
+     "rapid_min": 0.0
+    },
+    {
+     "label": "Drill 4 x 4.50 M4, z 8.00 to -1.85",
+     "tool": 29,
+     "tool_name": "4.50 mm drill, long series (82 mm flutes)",
+     "feed_mm_min": 915.3,
+     "kind": "drill",
+     "holes": 4,
+     "freecad_cycle_time": "00:00:16",
+     "commands": 15,
+     "cut_min": 0.05,
+     "rapid_min": 0.02
+    }
+   ],
+   "errors": [],
+   "tool_changes": 3,
+   "cut_min": 4.26,
+   "rapid_min": 0.04,
+   "total_min": 4.3,
+   "freecad_cycle_min": 5.42,
+   "freecad_job_cycle": "00:05:25"
+  },
+  {
+   "pid": "MK-22b",
+   "setup": "MK-22b_C",
+   "up": "+Y",
+   "label": "boss side up: the clamp-screw hole",
+   "repeat": 1,
+   "g0_links_to_g1": 0,
+   "rotation": [
     [
      1,
      0,
      0
+    ],
+    [
+     0,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
     ]
    ],
    "stock_box_setup": [
+    -31.75,
     -38.0,
-    -0.2,
-    -44.45,
-    71.5,
-    25.4,
-    88.9
+    -31.75,
+    63.5,
+    40.0,
+    63.5
    ],
-   "gcode": "gcode/MK-22b_D.ngc",
+   "gcode": "gcode/MK-22b_C.ngc",
    "ops": [
     {
-     "label": "Drill 1 x 5.50 M5, z 40.00 to -42.15",
-     "tool": 31,
-     "tool_name": "5.50 mm drill, long series (91 mm flutes)",
-     "feed_mm_min": 1117.8,
+     "label": "Drill 1 x 3.30 M4, z 6.00 to -7.49",
+     "tool": 26,
+     "tool_name": "3.30 mm drill, jobber (36 mm flutes)",
+     "feed_mm_min": 672.3,
      "kind": "drill",
      "holes": 1,
-     "freecad_cycle_time": "00:00:09",
+     "freecad_cycle_time": "00:00:10",
      "commands": 9,
-     "cut_min": 0.08,
-     "rapid_min": 0.06
+     "cut_min": 0.02,
+     "rapid_min": 0.01
     },
     {
-     "label": "C'bore 9.5 x 5.5 at -28.0 12.5, helix",
-     "tool": 4,
-     "tool_name": "1/8 in. (3.175 mm) 2-flute carbide end mill",
-     "feed_mm_min": 329.2,
-     "kind": "cbore",
-     "freecad_cycle_time": "00:02:34",
-     "commands": 103,
-     "cut_min": 1.91,
+     "label": "Drill 1 x 4.50 M4, z 6.00 to -0.75",
+     "tool": 29,
+     "tool_name": "4.50 mm drill, long series (82 mm flutes)",
+     "feed_mm_min": 915.3,
+     "kind": "drill",
+     "holes": 1,
+     "freecad_cycle_time": "00:00:07",
+     "commands": 9,
+     "cut_min": 0.01,
      "rapid_min": 0.0
     }
    ],
    "errors": [],
    "tool_changes": 2,
-   "cut_min": 1.98,
-   "rapid_min": 0.06,
-   "total_min": 2.04,
-   "freecad_cycle_min": 2.72,
-   "freecad_job_cycle": "00:02:43"
+   "cut_min": 0.03,
+   "rapid_min": 0.01,
+   "total_min": 0.05,
+   "freecad_cycle_min": 0.28,
+   "freecad_job_cycle": "00:00:17"
   },
   {
    "pid": "MK-24",

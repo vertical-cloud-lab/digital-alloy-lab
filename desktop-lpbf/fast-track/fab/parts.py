@@ -774,8 +774,8 @@ def mk02_box():
     cs_ri = W3["cs_id"] / 2
     sl_d, sl_t = W3["slide"]
     pr_ = sl_d / 2 + 0.3                            # pocket radius 51.1 (ft_model: slide + 0.3)
-    pd = sl_t + 0.2                                 # pocket depth 1.3
-    hb = 4.4 + pd                                   # base 5.7: the slide's lower face 4.4 above the holder's bottom
+    pd = sl_t + 0.2                                 # pocket depth 1.2 (1.3 for the 1.1 mm slide drawn until #348)
+    hb = 4.4 + pd                                   # base 5.6: the slide's lower face 4.4 above the holder's bottom
     ho = 60.0                                       # fab: Ø120 (ft_model Ø112, whose 4.9 mm rim outside the pocket can't
                                                     # take a screw)
     pcb = Piece("MK-02d", "MK-02", "Cover-slide holder base Ø120, Ø%.0f opening (box; slide pocket Ø%.1f)"
@@ -797,15 +797,18 @@ def mk02_box():
     pcb.hole("A", "clear", "M4", [(x, y, hb) for x, y in hp], through=True)
     pcb.setup("+Z", face=(2, hb), outline=(2, -0.3), label="top up: face, opening, slide pocket, holes, outline",
               hold="screwed to a sacrificial plate through holes A")
-    pcb.tol += ["slide pocket depth %.2f +0.10/0 for the 1.1 mm slide (Ø101.6, est.)" % pd]
+    pcb.tol += ["slide pocket depth %.2f +0.10/0 for the %.1f mm slide (Ø%.1f, Esco P140040; parts.csv L8b)"
+                % (pd, sl_t, sl_d)]
     pcb.changes += ["FT-1T3 (new): split at the slide plane as round 2's holder: a base with an open %.1f mm pocket and a "
                     "plain cover, Ø%.0f opening (ft_model)" % (pd, 2 * cs_ri),
                     "Ø120, not ft_model's first Ø112 (Ø120 since 262e1da): outside the Ø102.2 pocket ft_model's ring is 4.9 mm wide, too narrow for "
                     "a screw; the 4 x M4 sit at r %.1f (2.2 mm to the pocket, 2.3 mm to the rim) at %s deg about the "
                     "holder's center, 3.5 mm behind the window's (1d1b944): there the clamp ring's taps keep 1.3 mm or "
                     "more to its Ø120 rim and 5.8 mm or more to the stack's M3" % (HOLD_R, "/".join("%.0f" % a for a in HOLD_A))]
+    pcb.changes += ["#348: the slide pocket %.1f deep and the base %.1f thick, for the 1.0 mm slides bought (Esco "
+                    "P140040; parts.csv L8b), not the 1.1 drawn before (1.3 and 5.7)" % (pd, hb)]
     out.append(pcb)
-    hc = round((L_BOX["roof_in"] - 6.0) - (P["cs_z"] + 1.3), 2)
+    hc = round((L_BOX["roof_in"] - 6.0) - (P["cs_z"] + pd), 2)    # from the base's top
     pcc = Piece("MK-02e", "MK-02", "Cover-slide holder cover Ø120 (box, %.1f tall)" % hc, material="6061-T651", qty=1,
                 route="CNC mill", state="S2", stock="1/2 in. 6061 plate faced to %.1f, 126 x 126" % hc,
                 stock_pn="McMaster 89155K135 (1/2 x 12 x 24 in.)", blank=blank_box(-63, 63, -63, 63, 0.0, 12.7),
@@ -817,6 +820,7 @@ def mk02_box():
               hold="screwed to a sacrificial plate through holes A")
     pcc.changes += ["FT-1T3 (new): the holder hangs from the clamp ring (ft_model cs_top = the ring's underside), so the "
                     "cover is %.1f tall; Ø120 and Ø%.0f as the base" % (hc, 2 * cs_ri)]
+    pcc.changes += ["#348: 0.1 taller (%.1f), as the base's top drops 0.1 with the 1.0 mm slide's pocket" % hc]
     out.append(pcc)
     return out
 
@@ -1476,46 +1480,52 @@ def mk09_farplate():
     return pc
 
 
-def mk22_saddle():
-    """collimator clamp block hung under the front cross-beam (v1's saddle on the horizontal head plate, MK-09b, has no
-    plate to stand on in v2; ft_model draws the collimator unsupported). Part frame = world, rotated so the bore runs
-    along part z: part (x, y, z) = world (x, z, -y) ... kept simple: the block is cut from the +Y side."""
-    import ft_vendor as VEN
-    f = FR
-    xb1 = f["xe"] - VEN.HS_IN["turret"][1]
-    xbm = xb1 - VEN.HS_IN["block"][0] / 2
-    zc = f["z_in"]
-    zt = f["z_beam"] - f["h"]                      # the front beam's underside
-    zb = zc - 20.0 - 16.0
-    th = 25.0
-    # part frame: x = world x - xbm, y = world z - zc (the collimator axis at the origin), z = along the collimator,
-    # 0 .. th (world y = y_f - th / 2 + z)
-    H0, H1 = zb - zc, zt - zc
-    pc = Piece("MK-22b", "MK-22", "Collimator clamp block, hung under the front cross-beam", material="6061-T6511",
-               qty=1, route="CNC mill + saw slit", state="S1",
-               stock="6061 bar 1 x 3-1/2 in. (25.4 x 88.9) sawn %.0f long" % (H1 - H0 + 4),
-               stock_pn="6061 bar 1 x 3-1/2 in. (PN not read)",
-               blank=blank_box(-44.45, 44.45, H0 - 2, H1 + 2, -0.2, th + 0.2),
-               pos="part x = world x - (%.1f); part y = world z - %.1f (the collimator's axis at the origin); part z "
-                   "along the collimator (+y world), 0 = world y %.1f" % (xbm, zc, f["y_f"] - th / 2))
-    pc.solid = box(-40, 40, H0, H1, 0, th)
-    pc.bore("collimator bore 40.10", 20.05, 0.0, 0.0, th, 0.0, tool=2)
-    pc.hole("A", "cbore", "M6", [(sx * 30.0, H0, th / 2) for sx in (-1, 1)], axis="+y", through=True,
-            note="M6 x 70 up into drop-in T-nuts in the front beam's bottom slot")
-    pc.hole("B", "cbore", "M5", [(40.0, H0 + 8.0, th / 2)], axis="-x", through=True,
-            note="clamp screw across the slit; the far half tapped M5 by hand after drilling 4.2")
+def mk22_adapter():
+    """collimator adapter on the hurrySCAN's input plate (#348; ft_model draws it with lo_parts.collimator_adapter()):
+    L1's fiber ends in IPG's own collimator (about Ø27, est. from the seller's photos), which stands vertically on the
+    input plate's Ø35 port, so v2's clamp block under the front cross-beam (drawn for the QBH collimator L2, not needed)
+    has nothing to hold. A 56 x 56 x 8 flange on the plate's 4 x M4 round the port and a slit sleeve Ø42 x 28 with a
+    clamp boss the sleeve's full length. Part frame: z 0 = the plate face, the sleeve up (+z = world +z); the bore's axis
+    on the part's z axis; +x = world -x (the boss away from the head), +y = world -y."""
+    t, ze = 8.0, 36.0                              # flange, overall
+    rb = 27.0 / 2 + 0.05                           # the collimator's Ø27 (est.) + 0.10: re-cut to the measured diameter
+    pc = Piece("MK-22b", "MK-22", "Collimator adapter on the hurrySCAN's input plate: flange and slit sleeve",
+               material="6061-T6511", qty=1, route="CNC mill + saw slit", state="S1",
+               stock="6061 bar 2-1/2 x 2-1/2 in. (63.5 square) sawn 40 long",
+               stock_pn="6061 bar 2-1/2 x 2-1/2 in. (PN not read)",
+               blank=blank_box(-31.75, 31.75, -31.75, 31.75, -2.0, ze + 2.0),
+               pos="part z 0 = the input plate's top face (world z 437.2 in S1 to FT-1), +z = world +z; the bore's axis "
+                   "on the plate's Ø35 port at world (-144.3, -59.9); part +x = world -x, +y = world -y")
+    pc.solid = rbox(-28, 28, -28, 28, 0, t, 4.0).fuse(cyl(21.0, t - 0.01, ze)).fuse(box(19.0, 29.0, -6.0, 6.0, t - 0.01,
+                                                                                        ze)).clean()
+    pc.bore("beam hole Ø18 through the 3 mm lip", 9.0, 0.0, 0.0, 0.0, 3.0, axis="+z", tool=2)
+    pc.boss("sleeve Ø42 and clamp boss 10 x 12, the sleeve's full length (round them: down to the flange)",
+            (0.0, 21.0 - 1.0, ze), t, tool=2)
+    pc.bore("collimator bore %.2f, 33 deep to the lip" % (2 * rb), rb, 0.0, 0.0, ze, 3.0, tool=6)
+    pc.hole("A", "clear", "M4", [(sx * 22.0, sy * 22.0, t) for sx in (-1, 1) for sy in (-1, 1)], through=True,
+            note="M4 x 12 SHCS into the input plate's 4 tapped holes round the port: PATTERN EST. (44 mm square from "
+                 "listing photo 08): measure the plate before drilling")
+    pc.hole("B", "tap", "M4", [(24.0, 6.0, 22.0)], axis="-y", through=True, thread="5",
+            note="clamp screw across the slit: drill 3.3 through both halves, tap through, then open the +y half to 4.5")
+    pc.hole("C", "clear", "M4", [(24.0, 6.0, 22.0)], axis="-y", depth=5.4, tip=False,
+            note="the +y half opened to 4.5 so the screw pulls the halves together")
     pc.cam_solid = pc.solid
-    pc.cut(box(-0.75, 0.75, H0 - 1, -19.0, -1, th + 1))
-    pc.manual.append(("slit 1.5 wide from the bore down through the bottom wall (slitting saw or bandsaw)", 10.0))
-    pc.setup("+Z", face=(2, th), outline=(2, -0.3), label="bore face up: face, outline, collimator bore",
-             hold="screwed to a sacrificial plate, or vise on the 88.9 bar's edges")
-    pc.setup("-Z", face=(2, 0.0), label="flip: face to 25.0", hold="vise")
-    pc.setup("-Y", label="bottom up: 2 x M6 c'bores", hold="vise on the z faces")
-    pc.setup("+X", label="+x end up: clamp-screw hole", hold="vise on the z faces")
-    pc.tol += ["bore 40.10 +0.05/0, its axis %.1f under the beam's underside (the input beam's height)" % (zt - zc)]
-    pc.changes += ["v2: the collimator saddle (v1 MK-09b, on the horizontal head plate) becomes a clamp block hung under "
-                   "the front cross-beam: v2's head hangs on a vertical plate, and ft_model draws the collimator with no "
-                   "support. Its axis follows head_in_z (world z %.1f)" % zc]
+    pc.cut(box(13.0, 30.0, -0.75, 0.75, 10.0, ze + 1.0))
+    pc.manual.append(("slit 1.5 wide from the bore out through the boss, 26 long, stopping 2 mm short of the flange "
+                      "(slitting saw or bandsaw)", 10.0))
+    pc.setup("-Z", face=(2, 0.0), outline=(2, -8.3), label="plate face up: face, the beam hole, the flange's outline",
+             hold="vise on the bar's sides")
+    pc.setup("+Z", face=(2, ze), label="sleeve end up: face to 36.0, round the sleeve and boss to the flange, the "
+             "collimator bore, holes A", hold="vise on the flange's edges (8 mm)")
+    pc.setup("+Y", label="boss side up: the clamp-screw hole", hold="vise on the flange's x edges, the sleeve level")
+    pc.tol += ["bore %.2f +0.05/0 (the collimator's Ø27 is an estimate: re-cut to its measured diameter + 0.10), square "
+               "to the plate face within 0.05" % (2 * rb),
+               "plate face flat within 0.02 (it seats on the input plate and sets the collimator square to the beam)"]
+    pc.changes += ["#348 (redrawn): v2's clamp block hung under the front cross-beam held the QBH collimator L2, which "
+                   "the laser doesn't need: its fiber ends in IPG's own collimator, which stands vertically on the input "
+                   "plate's Ø35 port (listing photos 06 and 08). Now a flange on the plate's 4 x M4 and a slit sleeve",
+                   "the 4 x M4 pattern (44 mm square) and the collimator's diameter are estimates from photos: measure "
+                   "both before cutting"]
     return pc
 
 
@@ -2953,7 +2963,7 @@ def build_all():
            mk08_bracket(), mk09_plate(), mk09_angles(), mk09_topflange(), mk09_gussets(), mk09_farplate(),
            mk10_tube("long"), mk10_tube("short"), mk10_collar("box"), mk10_collar("cube"), mk11_nozzle(),
            mk11_collector(), mk12("box"), mk12("cube"), mk13(), mk14(), mk15_plate(), mk15_riser(), mk15_clamp(), mk16(),
-           mk17_buy(), mk17_bracket(), *mk18(), mk19_ring(), *mk20_parts(), mk21_cube(), mk22_cage(), mk22_saddle(),
+           mk17_buy(), mk17_bracket(), *mk18(), mk19_ring(), *mk20_parts(), mk21_cube(), mk22_cage(), mk22_adapter(),
            *mk24(), mk25(), mk26(), *mk27(), *mk28(), *mk29(), mk30()]
     return pcs
 
@@ -2988,7 +2998,7 @@ def bought_frame():
         ("corner brackets 30 series (2 per joint)", 24, "", "base frame (8), support posts (16)", "estimate"),
         ("corner brackets 45-to-30 (2 per joint)", 8, "", "cross-beams to the four posts", "estimate"),
         ("foot plates for the 45 mm front posts", 2, "", "ft_model's front-post foot brackets", "estimate; catalogue part"),
-        ("drop-in T-nuts M6, 30 series", 40, "", "frame, MK-09c/d, MK-15a, MK-22b", "estimate"),
+        ("drop-in T-nuts M6, 30 series", 38, "", "frame, MK-09c/d, MK-15a", "estimate"),
         ("drop-in T-nuts M5, 30 series", 16, "", "spares", "estimate"),
         ("toggle clamps (draw latches), small, stainless", 4, "", "two per beam-tube centre section (MK-10a, MK-10b)",
          "catalogue part, PN not read"),

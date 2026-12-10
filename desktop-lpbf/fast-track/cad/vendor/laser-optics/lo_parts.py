@@ -1,0 +1,876 @@
+"""Laser source and beam path of the fast-track machines, reconstructed part by part (#348, FT-1 reconstruction 1 of 6).
+
+Each builder draws a bought part from the maker's drawing or datasheet (grade B) or from the seller's photos scaled
+from a known dimension (grade C), in our own code. No vendor geometry or photo is committed: FIDELITY.md gives each
+part's grade, source, the date it was read and, for a C, the photo and the known dimension it was scaled from;
+fetch_sources.py re-fetches the drawings and datasheets and checks their sha256.
+
+    python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_parts.py            # build every part, print extents
+    python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_parts.py step       # also write out/lo-*.step
+
+Every builder states its local frame. Units mm. ft_model.py places the parts in the machine frame.
+"""
+from __future__ import annotations
+
+import json
+import math
+import pathlib
+import sys
+
+import cadquery as cq
+
+HERE = pathlib.Path(__file__).resolve().parent
+CAD = HERE.parents[1]                                   # desktop-lpbf/fast-track/cad
+if str(CAD) not in sys.path:
+    sys.path.insert(0, str(CAD))
+from ft_vendor import HS, _box, _cyl, _fuse  # noqa: E402
+
+V = cq.Vector
+OUT = HERE / "out"
+READ = "2026-12-10"
+
+
+# --------------------------------------------------------------------------------------------------
+# helpers
+# --------------------------------------------------------------------------------------------------
+def _cone(r0, r1, p0, d, h):
+    return cq.Solid.makeCone(r0, r1, h, V(*p0), V(*d))
+
+
+def _hex(af, p0, d, h):
+    """Hexagonal prism, across flats af, from p0 along the unit axis d (one of +-x, +-y, +-z or any)."""
+    s = cq.Workplane("XY").polygon(6, af / math.cos(math.pi / 6)).extrude(h).val()
+    return _orient_z(s, d).translate(V(*p0))
+
+
+def _orient_z(shape, d):
+    """Rotate a shape built along +z about the origin so that +z points along d."""
+    d = V(*d).normalized()
+    z = V(0, 0, 1)
+    c = z.dot(d)
+    if c > 1 - 1e-9:
+        return shape
+    if c < -1 + 1e-9:
+        return shape.rotate(V(0, 0, 0), V(1, 0, 0), 180)
+    ax = z.cross(d)
+    return shape.rotate(V(0, 0, 0), ax, math.degrees(math.acos(c)))
+
+
+def place(shape, o, ex, ey):
+    """Map a shape from a local frame to the world: local x -> ex, local y -> ey, local z -> ex x ey, origin -> o."""
+    from OCP.BRepBuilderAPI import BRepBuilderAPI_Transform
+    from OCP.gp import gp_Ax3, gp_Dir, gp_Pnt, gp_Trsf
+    ex = V(*ex).normalized()
+    ey = V(*ey).normalized()
+    ez = ex.cross(ey).normalized()
+    o = V(*o)
+    tr = gp_Trsf()
+    tr.SetDisplacement(gp_Ax3(), gp_Ax3(gp_Pnt(o.x, o.y, o.z), gp_Dir(ez.x, ez.y, ez.z), gp_Dir(ex.x, ex.y, ex.z)))
+    return cq.Shape.cast(BRepBuilderAPI_Transform(shape.wrapped, tr, True).Shape())
+
+
+def _plate(p0, d, u, w, h, t=0.3):
+    """A label: a t-thick plate on a face, its outward normal d, centered at p0, w along u and h along d x u."""
+    d, u = V(*d).normalized(), V(*u).normalized()
+    v = d.cross(u)
+    s = _box(-w / 2, w / 2, -h / 2, h / 2, 0, t)
+    return place(s, p0, u, v)
+
+
+def _perp(out, along):
+    """ey for place() so that local z (= ex x ey) points along 'out' when local x is 'along'."""
+    out, along = V(*out).normalized(), V(*along).normalized()
+    return out.cross(along)
+
+
+def _dsub_place(shape_local, o, out, along):
+    return place(shape_local, o, along, _perp(out, along))
+
+
+def _backshell(n, o, out, along, length):
+    """Keep-out of the mating plug and its backshell: from the panel out to 'length', its cable leaving straight."""
+    w = {9: 31.0, 15: 40.0, 25: 55.0}[n]
+    s = _box(-w / 2, w / 2, -8.5, 8.5, 0.0, length)
+    return place(s, o, along, _perp(out, along))
+
+
+def _round_plug(o, out, d, length):
+    return _cyl(d / 2, o, out, length)
+
+
+# --------------------------------------------------------------------------------------------------
+# path with fillets (fiber, hoses): straight legs joined by circular arcs of a given radius
+# --------------------------------------------------------------------------------------------------
+def filleted_path(points, radii, r, seg_deg=7.5):
+    """A pipe of radius r through points, each interior corner rounded with its radius (len(radii) == len(points)
+    - 2). Returns (shape, info): info lists each bend's radius and angle and the path length. Raises if two
+    adjacent fillets need more than the leg between them."""
+    P = [V(*p) for p in points]
+    n = len(P)
+    assert len(radii) == n - 2, (len(radii), n)
+    tang = []
+    for i in range(1, n - 1):
+        u = (P[i - 1] - P[i]).normalized()
+        w = (P[i + 1] - P[i]).normalized()
+        th = math.acos(max(-1.0, min(1.0, u.dot(w))))     # angle between the legs at the corner
+        R = radii[i - 1]
+        t = R / math.tan(th / 2) if th < math.pi - 1e-9 else 0.0
+        tang.append((u, w, th, R, t))
+    for i in range(n - 1):                                 # each leg holds its two tangent lengths
+        L = (P[i + 1] - P[i]).Length
+        need = (tang[i - 1][4] if i >= 1 else 0.0) + (tang[i][4] if i < n - 2 else 0.0)
+        if need > L + 1e-6:
+            raise ValueError(f"leg {i} ({L:.1f} mm) is shorter than its fillets need ({need:.1f} mm)")
+    pts = [P[0]]
+    bends = []
+    length = 0.0
+    for i in range(1, n - 1):
+        u, w, th, R, t = tang[i - 1]
+        a, b = P[i] + u * t, P[i] + w * t
+        length += (a - pts[-1]).Length
+        pts.append(a)
+        bis = (u + w).normalized()
+        c = P[i] + bis * (R / math.sin(th / 2))
+        turn = math.pi - th                                # the direction change
+        k = max(1, int(math.ceil(math.degrees(turn) / seg_deg)))
+        ra, rb = a - c, b - c
+        for j in range(1, k + 1):                          # slerp between ra and rb
+            f = j / k
+            om = turn
+            pj = c + ra * (math.sin((1 - f) * om) / math.sin(om)) + rb * (math.sin(f * om) / math.sin(om))
+            pts.append(pj)
+        length += R * turn
+        bends.append(dict(corner=[round(x, 1) for x in (P[i].x, P[i].y, P[i].z)], R=R,
+                          deg=round(math.degrees(turn), 1)))
+    length += (P[-1] - pts[-1]).Length
+    pts.append(P[-1])
+    sol = []
+    for a, b in zip(pts[:-1], pts[1:]):
+        d = b - a
+        if d.Length > 1e-6:
+            sol.append(cq.Solid.makeCylinder(r, d.Length, a, d.normalized()))
+    for p in pts[1:-1]:
+        sol.append(cq.Solid.makeSphere(r, p, V(0, 0, 1), -90, 90, 360))
+    return cq.Compound.makeCompound(sol), dict(length_mm=round(length, 1), bends=bends,
+                                               min_R=min([b["R"] for b in bends], default=None))
+
+
+# --------------------------------------------------------------------------------------------------
+# 1. IPG YLR-400-SM-EOS in IPG's 6U, water-cooled 19 in. chassis (grade C; overall size B)
+# --------------------------------------------------------------------------------------------------
+# Overall: IPG's 6U cabinet, 448 x 497 x 266 mm (W x D x H; IPG YLR-Series datasheet's cabinet table, read 2026-12-10),
+# and the older YLR-SM brochure's YLR-500-SM: water-cooled, 6RU 19 in., 50 kg. The seller's photos of this unit
+# (eBay 287712672728, read 2026-12-10, listing ended 2026-12-06) show that chassis: front panel 482.6 wide (the 19 in.
+# panel, the known dimension), gray rack ears with tube handles, 3 LEDs; a rear block about 110 deep over about 3/4 of
+# the width, flush with the left side (seen from the front), with the water INPUT/OUTPUT on its rear face; a recessed
+# connector strip (about 88 wide) on the right, top to bottom: the process fiber's gland and ribbed bend restrictor,
+# INTERLOCK and RESET (M12-type), MODULATION INPUT (BNC-type), RS-232 (DE-9), ANALOG CONTROL (DA-15), two fuses
+# (250 V / 10 A F), the IEC C14 inlet. No vents or fans on any face (water-cooled). Heights are scaled from the strip's
+# DE-9 (30.81) and DA-15 (39.14) flanges and the chassis height (266). The rear photo (xgwAAeSwaHBq7o62, taken nearly
+# square to the block's face) puts the water INPUT and OUTPUT 52 and 69 % of the way across the block from the strip,
+# INPUT nearer the strip, 90 mm up, and the 3 warning labels, the patent label and the type plate in a column at the
+# block's strip-side third.
+YLR = dict(model="YLR-400-SM-EOS", pid="L1", panel_w=482.6, panel_h=265.9, panel_t=3.0, body_w=448.0, body_h=266.0,
+           depth=497.0, block_d=110.0, block_w=358.0, strip_w=88.0, conn_y=-171.0, handle_d=10.0, handle_out=40.0,
+           handle_z=(33.0, 233.0), mass_kg=50.0,
+           strip_z=dict(fiber=230.0, m12=191.0, bnc=155.0, de9=132.0, da15=108.0, fuse=76.0, iec=52.0),
+           water=dict(INPUT=(52.0, 90.0), OUTPUT=(104.0, 90.0)), water_plate=None, restrictor_l=70.0, cable_d=6.0,
+           leds=(-8.0, (184.0, 171.0, 158.0)),
+           # labels: (y, z, w, h) on the front panel's face, then on the rear block's face
+           front_labels=((152, 166, 60, 36), (152, 124, 60, 36), (152, 82, 60, 34),    # 3 warnings
+                         (-168, 236, 70, 12), (165, 205, 60, 16)),                    # YLR-400-SM, IPG LASER
+           rear_labels=((-33, 199, 60, 24), (-33, 170, 60, 24), (-33, 143, 60, 24),   # 3 warnings
+                        (-38, 91, 71, 36), (-38, 56, 75, 27)))                        # patent label, type plate
+
+# L1b, the backup: IPG YLR-200-SM-EOS, eBay 257041174571 ("IPG FIBER LASER IPG - YLR-200-SM-EOS, Germany.", seller
+# refurbished; 10 photos of this unit, read 2026-12-10). IPG's YLR-SM brochure gives the standard YLR-200 as 4RU, 40 kg,
+# air or water cooled; this EOS unit is L1's 6U water-cooled chassis. Its rear photo (YEcAAeSwb5xoiRyl, square to the
+# block) shows L1's connector strip item for item: one scale (3.06 px/mm) puts all seven, fiber gland to C14 inlet, at
+# L1's heights within 10 px, and the DE-9's 30.81 flange agrees with it to 10 %; a 4U strip would need 4.6 px/mm. The
+# rear block measures 365 wide against L1's 358. What differs: the water is a pair of bulkhead fittings on an 87 x 26
+# dark plate, 52 mm up, OUTPUT nearer the strip, 49 and 64 % of the way across the block, under a WATER label (L1: 52 and
+# 69 %, INPUT nearer the strip, 90 up); the rear labels sit nearer the strip; the fiber has a yellow armored jacket, about
+# Ø8 (est.). Front (1HMAAeSw~wZoiRya, scaled from the 448 body width): the 3 LEDs 31 mm left of center, 16 apart; IPG
+# logo and 3 warnings on the left, YLR-200-SM top right. Type plate (GMwAAeSwI2poiRy~): YLR-200-SM-EOS, IPG Laser
+# GmbH, June 2009, 1/N/PE 230 VAC, 10 A, 50/60 Hz. Mass not given (the brochure's 4RU YLR-200 is 40 kg; 50 kg kept).
+YLR_L1B = dict(YLR, model="YLR-200-SM-EOS", pid="L1b", water=dict(OUTPUT=(41.0, 52.0), INPUT=(96.0, 52.0)),
+               water_plate=(87.0, 26.0), cable_d=8.0, leds=(31.0, (179.0, 163.0, 147.0)),
+               front_labels=((153, 176, 40, 35), (153, 139, 50, 21), (153, 114, 50, 21), (153, 88, 50, 21),
+                             (-158, 224, 61, 11), (164, 221, 46, 10)),
+               rear_labels=((-84, 208, 62, 24), (-84, 182, 62, 24), (-84, 155, 62, 24),
+                            (-70, 62, 72, 27), (-70, 24, 72, 30), (68, 92, 24, 6)))
+YLR_VARIANTS = {"L1": YLR, "L1b": YLR_L1B}
+
+
+def ylr_sm_6u(variant="L1"):
+    """Local frame: x = 0 at the front panel's front face, +x toward the rear; y = 0 on the centerline, +y toward the
+    left side (seen from the front); z = 0 on the bottom. Returns dict(body, restrictor, keepout, labels, fiber_exit
+    (point, direction) where the fiber leaves the restrictor). variant: "L1" (YLR-400-SM-EOS) or "L1b" (YLR-200-SM-EOS)."""
+    Y = YLR_VARIANTS[variant]
+    hw, ph = Y["panel_w"] / 2, Y["panel_h"]
+    bw = Y["body_w"] / 2
+    D = Y["depth"]
+    xr = D + Y["block_d"]
+    panel = _box(0.0, Y["panel_t"], -hw, hw, 0.0, ph)
+    for sy in (-1, 1):                                                # rack slots, 2 per ear (6.6 x 10, est. pitch)
+        for zc in (22.2, ph - 22.2):
+            panel = panel.cut(_box(-1, Y["panel_t"] + 1, sy * (hw - 8.65) - 3.3, sy * (hw - 8.65) + 3.3, zc - 5, zc + 5))
+    body = _box(Y["panel_t"], D, -bw, bw, 0.0, Y["body_h"])
+    yb0 = bw - Y["block_w"]                                           # rear block: flush with +y (the left, front view)
+    block = _box(D, xr, yb0, bw, 0.0, Y["body_h"])
+    parts = [panel, body, block]
+    for sy in (-1, 1):                                                # tube handles on the ears
+        yh = sy * (hw - 8.65)
+        z0, z1 = Y["handle_z"]
+        r = Y["handle_d"] / 2
+        xo = -Y["handle_out"] + r
+        parts += [_cyl(r, (0, yh, z0), (-1, 0, 0), -xo), _cyl(r, (0, yh, z1), (-1, 0, 0), -xo),
+                  _cyl(r, (xo, yh, z0), (0, 0, 1), z1 - z0),
+                  cq.Solid.makeSphere(r, V(xo, yh, z0), V(0, 0, 1), -90, 90, 360),
+                  cq.Solid.makeSphere(r, V(xo, yh, z1), V(0, 0, 1), -90, 90, 360)]
+    yled, zleds = Y["leds"]
+    for zl in zleds:                                                  # LASER READY, EMISSION, FAULT
+        parts.append(_cyl(2.5, (0, yled, zl), (-1, 0, 0), 4.0))
+    for (yy, zz) in [(-160, 12), (0, 12), (160, 12), (-160, ph - 12), (0, ph - 12), (160, ph - 12), (-bw + 12, ph / 2),
+                     (bw - 12, ph / 2)]:                              # 8 panel screws
+        parts.append(_cyl(3.5, (0, yy, zz), (-1, 0, 0), 1.5))
+    # rear connector strip (on the body's rear face x = D, outward +x), y = conn_y
+    cy, S = Y["conn_y"], Y["strip_z"]
+    out, along_y = (1, 0, 0), (0, 1, 0)
+    parts.append(_hex(27.0, (D, cy, S["fiber"]), (1, 0, 0), 12.0))     # fiber gland
+    for yy in (cy - 18.0, cy + 18.0):                                 # INTERLOCK (-y), RESET (+y): M12 receptacles
+        parts += [_box(D, D + 2, yy - 10, yy + 10, S["m12"] - 10, S["m12"] + 10),
+                  _cyl(6.0, (D + 2, yy, S["m12"]), out, 12.0), _cyl(9.0, (D + 2, yy, S["m12"]), out, 5.0)]
+    parts += [_hex(14.0, (D, cy, S["bnc"]), out, 3.0), _cyl(4.8, (D + 3, cy, S["bnc"]), out, 12.0)]  # MODULATION
+    parts.append(_dsub_place(_dsub_local(9), (D, cy, S["de9"]), out, along_y))                       # RS-232
+    parts.append(_dsub_place(_dsub_local(15), (D, cy, S["da15"]), out, along_y))                     # ANALOG CONTROL
+    for yy in (cy - 12.0, cy + 12.0):
+        parts.append(_cyl(6.5, (D, yy, S["fuse"]), out, 15.0))                                       # fuse holders
+    parts += [_box(D, D + 3.0, cy - 25.0, cy + 25.0, S["iec"] - 11.0, S["iec"] + 11.0)]              # C14 flange
+    xw = xr
+    if Y["water_plate"]:                                              # L1b: both fittings on one plate
+        pw, ph_ = Y["water_plate"]
+        ys = [yy for yy, _ in Y["water"].values()]
+        zw = list(Y["water"].values())[0][1]
+        parts.append(_box(xr, xr + 5.0, sum(ys) / 2 - pw / 2, sum(ys) / 2 + pw / 2, zw - ph_ / 2, zw + ph_ / 2))
+        xw = xr + 5.0
+    for name, (yy, zz) in Y["water"].items():                         # water INPUT / OUTPUT on the block's rear face
+        parts += [_hex(22.0, (xw, yy, zz), out, 8.0), _cyl(8.0, (xw + 8, yy, zz), out, 22.0),
+                  _cyl(10.0, (xw + 30, yy, zz), out, 14.0)]
+    shape = _fuse([parts[0], parts[1], parts[2]])
+    shape = cq.Compound.makeCompound([shape] + parts[3:])
+    # the ribbed bend restrictor (black): 6 ribs Ø24 x 6 on a Ø18 core, then a taper to Ø12
+    x0 = D + 12.0
+    rib = [_cyl(9.0, (x0, cy, S["fiber"]), out, Y["restrictor_l"] - 12.0)]
+    for k in range(6):
+        rib.append(_cyl(12.0, (x0 + 2.0 + 8.0 * k, cy, S["fiber"]), out, 5.0))
+    rib.append(_cone(9.0, 6.0, (x0 + Y["restrictor_l"] - 12.0, cy, S["fiber"]), out, 12.0))
+    restrictor = cq.Compound.makeCompound(rib)
+    fiber_exit = ((x0 + Y["restrictor_l"], cy, S["fiber"]), (1.0, 0.0, 0.0))
+    # mating plugs and hose ends: what the rear needs clear behind the strip (all inside the rear block's 110)
+    keep = [_round_plug((D + 2, yy, S["m12"]), out, 20.0, 55.0) for yy in (cy - 18.0, cy + 18.0)]
+    keep += [_round_plug((D + 3, cy, S["bnc"]), out, 15.0, 45.0),
+             _backshell(9, (D + 1, cy, S["de9"]), out, along_y, 45.0),
+             _backshell(15, (D + 1, cy, S["da15"]), out, along_y, 45.0),
+             _box(D + 3, D + 63, cy - 17, cy + 17, S["iec"] - 13, S["iec"] + 13)]                     # C13 plug
+    for name, (yy, zz) in Y["water"].items():
+        keep.append(_cyl(8.0, (xw + 44, yy, zz), out, 60.0))                                          # hose ends
+    keepout = cq.Compound.makeCompound(keep)
+    labels = [_plate((-0.3, yy, zz), (-1, 0, 0), (0, 1, 0), w, h) for yy, zz, w, h in Y["front_labels"]]
+    labels += [_plate((xr, yy, zz), (1, 0, 0), (0, 1, 0), w, h) for yy, zz, w, h in Y["rear_labels"]]
+    return dict(body=shape, restrictor=restrictor, keepout=keepout, labels=cq.Compound.makeCompound(labels),
+                fiber_exit=fiber_exit, extent=(-Y["handle_out"], xw + 44.0, -hw, hw, 0.0, Y["body_h"]), spec=Y)
+
+
+def _dsub_local(n, standoffs=True):
+    """D-sub receptacle in its own frame: long axis x, short axis y, outward z, the flange's back face on z = 0."""
+    fw, sw, sp = {9: (30.81, 16.92, 24.99), 15: (39.14, 25.25, 33.32), 25: (53.04, 38.96, 47.04)}[n]
+    parts = [_box(-fw / 2, fw / 2, -6.27, 6.27, 0, 1.0), _box(-sw / 2, sw / 2, -4.2, 4.2, 1.0, 7.0)]
+    if standoffs:
+        parts += [_hex(4.8, (sx * sp / 2, 0, 1.0), (0, 0, 1), 5.0) for sx in (-1, 1)]
+    return _fuse(parts)
+
+
+# --------------------------------------------------------------------------------------------------
+# 2. SCANLAB hurrySCAN 25 as delivered (L3, SN 28805, 2003): housing B, connectors and fittings B (layout) / C (place)
+# --------------------------------------------------------------------------------------------------
+# SCANLAB's page for the hurrySCAN 25 (read 2026-12-10): housing 206.9 x 140 x 180, 5.8 kg, beam displacement 29.88 mm,
+# "connector positions: beam entrance side, if applicable additionally opposite to beam exit side", water and air
+# cooling, +-(15+1.5) V DC, max. 6 A. The brochure drawing (SCANLAB-hurrySCAN-EN.pdf p. 3) shows the connectors (6) on
+# the entrance face in a column along the edge at +y (DB-25 above the DE-9) and the water (W, W) and air (A) ports on
+# the face opposite the objective, in a row along the entrance edge from the +y corner. The seller's photos of this
+# unit (eBay 358291508540, read 2026-12-10) show the same: DIGITAL_IN (DB-25 female) and POWER IN (DE-9 male) on the
+# entrance face along that edge; two brass push-in elbows (WATER) and a straight push-in (AIR) on the opposite face,
+# the elbows turned toward +y; the type plate and a SCAN check sticker on the -y face by the entrance end.
+HS25 = dict(disp=29.88, conn_y=-20.0, db25_z=145.0, de9_z=96.5, fit_x=12.0, fit_y=(-15.0, -35.0, -55.0))
+
+
+def hurryscan25():
+    """Local frame as ft_vendor.scanlab_hurryscan25(): objective axis on z, the bottom face on z = 0, the entrance face
+    on x = -57.3, the input beam at y = -29.88, z = 43.5 (est.), traveling +x. HS25 conn_y and fit_y are offsets from
+    the +y face (y = +55.1). Returns dict(body, connectors, fittings, keepout (mating plugs and tubes), labels)."""
+    L, H = HS["L"], HS["H"]
+    x0, y0, y1 = -HS["obj_x"], -HS["side_neg"], HS["side_pos"]
+    body = cq.Workplane("XY").box(L, y1 - y0, H, centered=False).edges("|Z").fillet(3.0).val().translate(V(x0, y0, 0))
+    body = body.cut(_cyl(HS["bore"] / 2, (0, 0, -1), (0, 0, 1), 25.0))              # objective thread (M85 x 1)
+    body = body.cut(_cyl(9.0, (x0 - 1, -HS25["disp"], HS["in_z"]), (1, 0, 0), 15.0))  # entrance aperture
+    for sy, sz in ((-1, -1), (-1, 1), (1, -1), (1, 1)):                              # end-plate corner screws
+        body = body.cut(_cyl(2.0, (x0 - 1, (y0 + 6) if sy < 0 else (y1 - 6), 6 if sz < 0 else H - 6), (1, 0, 0), 6.0))
+    yc = y1 + HS25["conn_y"]
+    out, along_z = (-1, 0, 0), (0, 0, 1)
+    db25 = _dsub_place(_dsub_local(25), (x0, yc, HS25["db25_z"]), out, along_z)
+    de9 = _dsub_place(_dsub_local(9), (x0, yc, HS25["de9_z"]), out, along_z)
+    conns = cq.Compound.makeCompound([db25, de9])
+    fits = []
+    xf = x0 + HS25["fit_x"]
+    for k, dy in enumerate(HS25["fit_y"]):
+        yf = y1 + dy
+        if k < 2:                                                                   # WATER: brass body + push-in elbow
+            fits += [_cyl(6.0, (xf, yf, H), (0, 0, 1), 16.0), _cyl(6.5, (xf, yf, H + 16), (0, 0, 1), 10.0),
+                     _cyl(5.5, (xf, yf, H + 21), (0, 1, 0), 20.0)]
+        else:                                                                       # AIR: hex + straight push-in
+            fits += [_hex(12.0, (xf, yf, H), (0, 0, 1), 7.0), _cyl(6.0, (xf, yf, H + 7), (0, 0, 1), 15.0)]
+    fittings = cq.Compound.makeCompound(fits)
+    keep = [_backshell(25, (x0 - 7, yc, HS25["db25_z"]), out, along_z, 50.0),
+            _backshell(9, (x0 - 7, yc, HS25["de9_z"]), out, along_z, 45.0)]
+    for k, dy in enumerate(HS25["fit_y"][:2]):                                       # Ø6 tubes off the elbows, up
+        keep.append(_cyl(3.0, (xf, y1 + dy + 20 + 3.0, H + 21), (0, 0, 1), 40.0))
+    keep.append(_cyl(3.0, (xf, y1 + HS25["fit_y"][2], H + 22), (0, 0, 1), 40.0))
+    keepout = cq.Compound.makeCompound(keep)
+    labels = cq.Compound.makeCompound([
+        _plate((x0 + 58, y0, 138), (0, -1, 0), (1, 0, 0), 70, 75),                  # SCANLAB type plate
+        _plate((x0 + 58, y0, 82), (0, -1, 0), (1, 0, 0), 55, 50),                   # SCAN check sticker
+        _plate((x0, yc + 10.3, HS25["db25_z"] - 6.0), (-1, 0, 0), (0, 0, 1), 34, 6),   # DIGITAL_IN (photo 08:
+        _plate((x0, yc + 10.3, HS25["de9_z"] - 4.5), (-1, 0, 0), (0, 0, 1), 26, 6)])   # +y of each socket)
+    return dict(body=body, connectors=conns, fittings=fittings, keepout=keepout, labels=labels)
+
+
+# --------------------------------------------------------------------------------------------------
+# 3. the unit's input stack: focusing turret, 45 deg input-mirror block, input plate (grade C, listing photos)
+# --------------------------------------------------------------------------------------------------
+# Scaled from the seller's photos 04, 06 and 08 (read 2026-12-10) against the housing's 140 and 180 mm faces and the
+# DB-25's 53.04 mm flange: a base plate on the entrance face round the aperture; a turret Ø50 with a brass focus ring
+# Ø56 and a knurled lock ring Ø62, 40 mm to the block; a block about 70 x 70 x 70 with the mirror's kinematic mount on a
+# 45 deg chamfer (oval window, 2 knurled thumbscrews, 3 spring screws); an input plate 12 thick, as wide as the block
+# and about 120 tall from the entrance face, with a Ø35 port on the mirror's axis, 4 counterbored screws into the
+# block and 4 tapped holes round the port; a gusset ties the plate to the base plate. The block is square to the
+# housing and the plate stands on its face toward the head's top (+z, the face with the push-ins): photo 08, taken
+# from +y, shows the chamfer's 45 deg profile on the block's +y face and the plate's port face turned toward +z, and
+# photo 06, taken from -y, shows the plate edge-on and the mount facing up and toward -z. So the beam comes in along
+# -z, parallel to the objective: clock 90 deg from +y. (A first reading of the photos, 135 deg, had the two views'
+# sides swapped.) clock_deg can be set for a re-clocked block; the plate then sits on a flat at 'seat' along u.
+STACK = dict(clock_deg=90.0, base=(84.0, 70.0, 8.0), turret=(50.0, 40.0), focus_ring=(56.0, 6.0),
+             lock_ring=(62.0, 8.0), block=70.0, plate=(12.0, 70.0, 122.0), port_d=35.0, chamfer=20.0,
+             seat=35.0, plate_c0=0.0)
+
+
+def stack_axes(clock_deg=None):
+    """Unit vectors of the stack in the head's frame: s (along the turret, away from the head: -x), u (from the
+    turret axis to the input plate: the way the beam comes in from) and v = s x u."""
+    c = math.radians(STACK["clock_deg"] if clock_deg is None else clock_deg)
+    s = V(-1, 0, 0)
+    u = V(0, math.cos(c), math.sin(c))
+    return s, u, s.cross(u)
+
+
+def input_stack(clock_deg=None):
+    """Head's local frame (as hurryscan25()). Returns dict(turret, block, plate, mount, port, axes): port = (point on
+    the plate's outer face on the input axis, direction of the beam going in)."""
+    S = STACK
+    s, u, v = stack_axes(clock_deg)
+    x0 = -HS["obj_x"]
+    o = V(x0, -HS25["disp"], HS["in_z"])                   # the input axis where it leaves the entrance face
+    # in stack coordinates: a = along s from the entrance face, b = along u, c = along v
+    def P(a, b, c):
+        return o + s * a + u * b + v * c
+
+    def sbox(a0, a1, b0, b1, c0, c1):
+        sh = _box(a0, a1, b0, b1, c0, c1)
+        return place(sh, (o.x, o.y, o.z), s, u)
+
+    bx, by, bt = S["base"]                                # axis-aligned on the entrance face (photo 06)
+    base = _box(x0 - bt, x0, o.y - 35.0, o.y + 35.0, o.z - 34.0, o.z + 48.0)
+    base = base.cut(_cyl(31.0, (x0 - bt - 1, o.y, o.z), (1, 0, 0), bt + 2))
+    td, tl = S["turret"]
+    ax = (s.x, s.y, s.z)
+    pt = lambda a: (P(a, 0, 0).x, P(a, 0, 0).y, P(a, 0, 0).z)  # noqa: E731
+    turret = _fuse([_cyl(td / 2, pt(bt), ax, tl - bt - 2.0),
+                    _cyl(S["focus_ring"][0] / 2, pt(bt + 10.0), ax, S["focus_ring"][1]),
+                    _cyl(S["lock_ring"][0] / 2, pt(bt + 17.0), ax, S["lock_ring"][1]),
+                    _cyl(21.0, pt(tl - 2.0), ax, 2.0)])
+    turret = turret.cut(_cyl(8.0, pt(-1.0), ax, tl + 2.0))
+    b = S["block"]                                        # square to the housing (photo 06: seen corner-on)
+    blk = _box(x0 - tl - b, x0 - tl, o.y - b / 2, o.y + b / 2, o.z - b / 2, o.z + b / 2)
+    blk = blk.cut(sbox(tl - 1, tl + b + 1, S["seat"], 80.0, -80.0, 80.0))          # flat for the plate along u
+    # the mirror's back: a 45 deg chamfer across the corner (a = tl + b, b = -b/2), parallel to the mirror plane
+    am = tl + b / 2                                       # the mirror on the axis at a = am
+    ch = S["chamfer"]
+    k_ch = am + ch * math.sqrt(2)                          # the chamfer plane: a - b = k_ch (parallel to the mirror)
+    wedge = (cq.Workplane("XY").polyline([(k_ch - 60.0, -60.0), (tl + b + 1, -60.0), (tl + b + 1, tl + b + 1 - k_ch)])
+             .close().extrude(120.0).val().translate(V(0, 0, -60.0)))
+    blk = blk.cut(place(wedge, (o.x, o.y, o.z), s, u))
+    blk = blk.cut(_cyl(9.0, pt(tl - 1), ax, b / 2 + 1))                               # to the turret
+    blk = blk.cut(_cyl(S["port_d"] / 2 - 4, (P(am, 0, 0).x, P(am, 0, 0).y, P(am, 0, 0).z), (u.x, u.y, u.z), b / 2 + 1))
+    # kinematic mount on the chamfer: plate 10 thick with an oval window, 2 thumbscrews, 3 spring screws
+    n_ch = (s - u).normalized()                           # the chamfer's outward normal (s and -u)
+    t_ch = (s + u).normalized()                           # along the chamfer, in the s-u plane
+    cc = P(am, 0, 0) + n_ch * ch                           # the chamfer's center, on its plane (ch from the mirror)
+    kp = place(_box(-29, 29, -26, 26, 0, 10), (cc.x, cc.y, cc.z), t_ch, v)
+    kp = kp.cut(place(cq.Workplane("XY").ellipse(22, 11).extrude(12).val().translate(V(0, 0, -1)),
+                      (cc.x, cc.y, cc.z), t_ch, v))
+    hw = []
+    for (tt, vv, knurl) in ((22, 19, True), (22, -19, True), (-21, 20, False), (-21, -20, False), (-23, 0, False)):
+        p = cc + t_ch * tt + v * vv + n_ch * 10
+        if knurl:
+            hw += [_cyl(2.0, (p.x, p.y, p.z), (n_ch.x, n_ch.y, n_ch.z), 8.0),
+                   _cyl(6.0, ((p + n_ch * 8).x, (p + n_ch * 8).y, (p + n_ch * 8).z), (n_ch.x, n_ch.y, n_ch.z), 6.0)]
+        else:
+            hw += [_cyl(3.5, (p.x, p.y, p.z), (n_ch.x, n_ch.y, n_ch.z), 9.0)]
+    mount = cq.Compound.makeCompound([kp] + hw)
+    pt_, pw, ph = S["plate"]
+    bs, c0 = S["seat"], S["plate_c0"]
+    plate = sbox(bt, ph, bs, bs + pt_, c0 - pw / 2, c0 + pw / 2)               # stands on the base plate
+    plate = plate.cut(_cyl(S["port_d"] / 2, (P(am, bs - 1, 0).x, P(am, bs - 1, 0).y, P(am, bs - 1, 0).z),
+                           (u.x, u.y, u.z), pt_ + 2))
+    for (da, dc) in ((-22, -22), (-22, 22), (22, -22), (22, 22)):                     # M4 round the port (est.)
+        q = P(am + da, bs + pt_ + 1, dc)
+        plate = plate.cut(_cyl(1.65, (q.x, q.y, q.z), (-u.x, -u.y, -u.z), 9.0))
+    gus = (cq.Workplane("XY").polyline([(bt, bs), (tl - 0.5, bs), (bt, bs - 8)]).close()       # up to the block
+           .extrude(10).val().translate(V(0, 0, c0 - 5)))
+    gusset = place(gus, (o.x, o.y, o.z), s, u)
+    port_pt = P(am, bs + pt_, 0)
+    return dict(base=base, turret=turret, block=blk, mount=mount, plate=_fuse([plate, gusset]),
+                port=((port_pt.x, port_pt.y, port_pt.z), (-u.x, -u.y, -u.z)), axes=(s, u, v),
+                mirror=(P(am, 0, 0).x, P(am, 0, 0).y, P(am, 0, 0).z))
+
+
+# --------------------------------------------------------------------------------------------------
+# 4. the IPG collimator affixed to the process fiber (grade C) and its adapter on the input plate (MK-22b)
+# --------------------------------------------------------------------------------------------------
+# IPG YLR-Series User Guide P21-010078 (Figure 8, "Fiber End with Collimator", read 2026-12-10): a stainless body in two
+# diameters with a groove between, a threaded output end for the protective window's cap, the fiber leaving the back
+# through a strain relief; no dimensions. Diameter scaled from the L1 listing's photo of this fiber's end lying on the
+# chassis (VysAAeSwqxRq7o61, against the 482.6 mm panel at that depth): about 27 mm. Length in proportion to Figure 8.
+COLL = dict(d1=27.0, l1=45.0, d2=25.0, l2=50.0, taper=13.0, d_tail=14.0, boot=(12.0, 8.0, 30.0), win_d=12.0,
+            beam_d=5.0, fiber_d=6.0)
+
+
+def ipg_collimator():
+    """Local frame: the beam leaves along +z through the output face on z = 0; the body runs to -z. Returns (body,
+    boot, tail point (where the fiber leaves the boot))."""
+    C = COLL
+    body = _fuse([_cyl(C["d1"] / 2, (0, 0, -C["l1"]), (0, 0, 1), C["l1"]),
+                  _cyl(C["d2"] / 2, (0, 0, -C["l1"] - C["l2"]), (0, 0, 1), C["l2"]),
+                  _cone(C["d_tail"] / 2, C["d2"] / 2, (0, 0, -C["l1"] - C["l2"] - C["taper"]), (0, 0, 1), C["taper"])])
+    body = body.cut(_cyl(C["d1"] / 2 + 1, (0, 0, -C["l1"] - 1.0), (0, 0, 1), 2.0).cut(
+        _cyl(C["d1"] / 2 - 0.8, (0, 0, -C["l1"] - 1.0), (0, 0, 1), 2.0)))                  # the groove
+    body = body.cut(_cyl(C["win_d"] / 2 + 1.5, (0, 0, -6.0), (0, 0, 1), 7.0))              # window recess
+    zb = -C["l1"] - C["l2"] - C["taper"]
+    d0, d1, bl = C["boot"]
+    boot = _cone(d1 / 2, d0 / 2, (0, 0, zb - bl), (0, 0, 1), bl)
+    return body, boot, (0.0, 0.0, zb - bl)
+
+
+ADAPTER = dict(flange=(56.0, 8.0, 4.0), sleeve=(42.0, 28.0), holes=22.0, lip=3.0)
+
+
+def collimator_adapter():
+    """MK-22b, redrawn for the input plate: a 56 x 56 x 8 flange on the plate's 4 x M4 round the port (seen in photo 08;
+    a 44 mm square, est.) and a slit sleeve Ø42 x 28 bored to the collimator (Ø27.1, cut to the measured diameter) with an
+    M4 clamp boss. Local frame as ipg_collimator(): the beam along +z, the flange's plate face on z = 0, the sleeve
+    toward -z; local x along the stack's s (away from the head), y along v. The boss runs the sleeve's full length (no
+    undercut under it), and the slit runs from the bore out through the boss, stopping 2 mm short of the flange; the
+    clamp screw crosses it along y (Ø4.5 in the -y half, tapped M4 in the +y half). fab/parts.py's mk22_adapter() is the
+    same piece."""
+    C, A = COLL, ADAPTER
+    fw, ft, fr = A["flange"]
+    fl = cq.Workplane("XY").box(fw, fw, ft).edges("|Z").fillet(fr).val().translate(V(0, 0, -ft / 2))
+    sl = _cyl(21.0, (0, 0, -36.0), (0, 0, 1), 28.0)
+    boss = _box(19.0, 29.0, -6.0, 6.0, -36.0, -8.0)
+    a = _fuse([fl, sl, boss])
+    a = a.cut(_cyl(C["d1"] / 2 + 0.05, (0, 0, -37.0), (0, 0, 1), 34.0))                    # bore, 3 mm lip at the plate
+    a = a.cut(_cyl(C["win_d"] / 2 + 3.0, (0, 0, -1.0), (0, 0, 1), 2.0))                     # beam hole in the lip
+    a = a.cut(_box(13.0, 30.0, -0.75, 0.75, -37.0, -10.0))                                  # slit, bore to boss
+    a = a.cut(_cyl(1.65, (24.0, -7.0, -22.0), (0, 1, 0), 14.0))                             # clamp screw: M4 tap
+    a = a.cut(_cyl(2.25, (24.0, -7.0, -22.0), (0, 1, 0), 6.3))                              # drill, -y half 4.5
+    for sx in (-1, 1):                                                                       # M4 clearance, on the
+        for sy in (-1, 1):                                                                   # plate's 44 mm square
+            a = a.cut(_cyl(2.25, (sx * A["holes"], sy * A["holes"], -9.0), (0, 0, 1), 10.0))
+    return a
+
+
+# --------------------------------------------------------------------------------------------------
+# 5. LINOS F-Theta-Ronar 4401-288-000-20 (grade B: datasheet drawing)
+# --------------------------------------------------------------------------------------------------
+# Datasheet O-LM_DS-4401-288-000-20 (2021.12-V4, read 2026-11-27 and again 2026-12-10): overall 69.2; nose M85 x 1,
+# 20.5 above flange A, stepping to about Ø80 at its tip, Ø70 clear aperture with a 45 deg chamfer; flange A's seat ring
+# Ø89.5 / Ø83.6; a 45 deg cone from Ø89.5 out to the Ø118 body; knurled ring Ø119.8 x 14 at the bottom holding the
+# protective glass 4401-288-005-01; FFL 344.8 - WD 296.2 = 48.6 below flange A; 1340 g.
+LIN = dict(nose=20.5, thread_d=85.0, tip_d=80.0, tip_l=3.0, ap=70.0, seat=(89.5, 83.6), body_d=118.0, ring_d=119.8,
+           ring_l=14.0, below=48.6, glass_t=3.0, ring_ap=104.0)
+
+
+def linos_4401_288():
+    """Local frame: flange A (seats on the scan head's bottom face) on z = 0, the lens below; the nose above z = 0."""
+    Ln = LIN
+    cone_h = (Ln["body_d"] - Ln["seat"][0]) / 2                       # 45 deg: 14.25
+    nose = _fuse([_cyl(Ln["thread_d"] / 2, (0, 0, 0), (0, 0, 1), Ln["nose"] - Ln["tip_l"]),
+                  _cyl(Ln["tip_d"] / 2, (0, 0, Ln["nose"] - Ln["tip_l"]), (0, 0, 1), Ln["tip_l"])])
+    cone = _cone(Ln["body_d"] / 2, Ln["seat"][0] / 2, (0, 0, -cone_h), (0, 0, 1), cone_h)
+    zr = -Ln["below"] + Ln["ring_l"]
+    body = _cyl(Ln["body_d"] / 2, (0, 0, zr), (0, 0, 1), -cone_h - zr)
+    ring = _cyl(Ln["ring_d"] / 2, (0, 0, -Ln["below"]), (0, 0, 1), Ln["ring_l"])
+    for k in range(36):                                               # knurl, drawn as 36 shallow flutes
+        a = 2 * math.pi * k / 36
+        ring = ring.cut(_cyl(1.0, (Ln["ring_d"] / 2 * math.cos(a), Ln["ring_d"] / 2 * math.sin(a), -Ln["below"] - 1),
+                             (0, 0, 1), Ln["ring_l"] + 2))
+    lens = _fuse([nose, cone, body, ring])
+    lens = lens.cut(_cyl(Ln["ap"] / 2, (0, 0, -Ln["below"] + Ln["glass_t"]), (0, 0, 1), Ln["below"] + Ln["nose"]))
+    lens = lens.cut(_cone(Ln["ap"] / 2, Ln["ap"] / 2 + 4.0, (0, 0, Ln["nose"] - 4.0), (0, 0, 1), 4.0001))   # 45 deg
+    lens = lens.cut(_cyl(Ln["ring_ap"] / 2, (0, 0, -Ln["below"] - 1), (0, 0, 1), Ln["glass_t"] - 1.0 + 1))   # glass
+    label = _plate((0, -Ln["body_d"] / 2, -24.0), (0, -1, 0), (1, 0, 0), 40, 9)
+    return lens, label
+
+
+# --------------------------------------------------------------------------------------------------
+# 6. EKSMA Optics 990-0820 water-cooled beam dump (grade A: the maker's CAD), its banjos (B) and its stand (MK-31)
+# --------------------------------------------------------------------------------------------------
+# The 990-0820 is Standa's 10BDWC01-2: both firms are in Vilnius, Standa's page carries EKSMA's description word for word
+# (1 kW, 2 in. beams, 0.1-30 um, M6 on its back, 1.2 kg), and Standa's drawing has the same dimensions as EKSMA's.
+# Standa publishes the dump's STEP (Autodesk Inventor 2014, 2017-01-13; fetch_sources.py standa_10bdwc_step), one
+# shrink-wrapped solid, read 2026-12-10. lo_vendor_cad.py fetches it, measures it and compares this model with it
+# (out/vendor_cad.md). What it gives:
+#   body Ø80 x 140; the aperture Ø66.3 at the front face; inside, an 8 deg cone narrowing to r 16 at 18 above the back
+#   face, and a central spike, also 8 deg, from that r 16 to its tip (rounded at r 0.1) 8.8 below the aperture's plane
+#   (the drawing's two 16 deg cones): the beam meets the spike and the cone's wall, no face square to it;
+#   back face: six M3 cap screws on a Ø50 circle at 30 + 60k deg from the barbs' line, their heads 11 deep in Ø6
+#   counterbores; an M6 tapped 6.5 deep ("M6x6 deep") on the barbs' line, 25 from the axis opposite the second barb
+#   (drawn at 90 deg to that line until 2026-12-10);
+#   two brass barb fittings, on the axis and 30 off it: a Ø12 collar 6 long with 10 mm flats (4 long) facing along the
+#   line, a Ø6.3 shank, a Ø7 barb ridge 20-22 below the back face and a 14 deg taper to Ø6 at 24 (164 overall), bored
+#   Ø4. Each screws into an M8 x 1.25 port: the CAD draws the tapped hole at Ø6.647, the thread's minor diameter
+#   (Inventor's convention; M8 x 1 would be 6.917), with a Ø10 x 1.5 counterbore round the fitting's Ø6.3 neck for its
+#   seal (the white ring in EKSMA's photo).
+# Left out: the water passages inside (a Ø74 gap behind the back plate, a Ø23 chamber on the axis, the bores between).
+# Stood upright under the lens (aperture up), straight barbs and their hose bends would need about 55 mm under the back,
+# so in S2 the maker's fittings come out and each port takes a banjo (dump_banjos(), below): 20 mm under the back,
+# on a 28 mm stand (MK-31).
+EKS = dict(d=80.0, L=140.0, ap=66.3, cone_deg=8.0, cone_r0=16.0, cone_z0=18.0, spike_tip=131.23,
+           screws=(25.0, 6, 30.0, 3.0, 11.0), m6=(-25.0, 4.917, 6.5), barb=(0.0, 30.0),
+           fit=dict(collar=(12.0, 6.0), flats=(10.0, 4.0), shank=6.3, ridge=(7.0, 20.0, 22.0), tip=(6.0, 24.0),
+                    bore=4.0, cb=(10.0, 1.5), port="M8 x 1.25", port_minor=6.647),
+           stand=(100.0, 6.0, 22.0))
+# The 90 deg turn under each port (L9, grade B): a Parker 34982-8-4 DIN metric banjo for 1/4 in. hose on an M8 x 1.25
+# banjo bolt. Parker catalog 4400, 82 Series, p. B-198 (fetch_sources.py parker_4400_82, read 2026-12-10): for the 8 mm
+# bolt (R) and 1/4 in. hose, A = 36 from the bolt's axis to the barb's end and B = 16 to the barb's shoulder. The
+# drawing is one for all sizes, so the eye (Ø14 x 8 wide, bored Ø8.2), the Ø7 neck, the shoulder's Ø9 collar and the
+# barb (Ø8.4 ridges on a Ø6.6 core, bored Ø4) are estimates. It takes Push-Lok hose (801, 804, 821, 836), which at 1/4
+# in. is Ø12.7 outside (Parker's Push-Lok catalog, p. 9; fetch_sources.py parker_pushlok, read 2026-12-10). The axis
+# port's barb ends inside the dump's footprint (A = 36, the radius 40), so its hose runs under the back face and needs
+# the barb's axis 6.35 + clearance below it: a 3 mm spacer ring (Ø14 x Ø8.2, est.) between two copper washers puts it at
+# 9, the hose 2.65 under the face (on the eye alone it was at 5, the hose 1.35 into the dump). Both ports take the same
+# stack. The bolt: Stafford Vehicle Components M8x1.25-SBBP, M8 x 1.25, 20 under the hex (s-v-c.co.uk, read 2026-12-10);
+# Parker's own (AM-03, same page: hex 12) is M8 x 1. Its hex is taken as Parker's 12, its 6 mm head and Ø4 bores est.
+# The copper washers are Parker's 853009-8 (same page), drawn 8 x 14 x 1 (DIN 7603 A, est.); the one on the dump's face
+# covers its Ø10 seal recess. Stack under the back face: washer 1, spacer 3, washer 1, eye 8, washer 1, head 6 = 20 (S2
+# leaves 28: the stand's plate 22 under the face, with a hole under each head). The bolt's tip reaches 6 above the face,
+# 4.5 into the thread, short of the Ø74 gap at 7; that part, inside the port, isn't drawn (as for the maker's fittings).
+BANJO = dict(A=36.0, B=16.0, eye=(14.0, 8.0, 8.2), neck=7.0, collar=(9.0, 2.0), barb=(8.4, 6.6, 4.5), bore=4.0,
+             bolt=dict(L=20.0, hex=12.0, k=6.0, d=8.0, bore=4.0), washer=(14.0, 8.2, 1.0), spacer=(14.0, 8.2, 3.0),
+             hose=(12.7, 48.0),                                           # Push-Lok 1/4 in.: OD, drawn to 48 from the axis
+             dirs={0.0: (0, 1, 0), 30.0: (1, 0, 0)})                      # the barbs: the axis port's to +y, the other's to +x
+# Push-Lok hose (801PLUS; 804, 821FR and 836 have the same OD), Parker's Push-Lok catalog p. 9 (fetch_sources.py
+# parker_pushlok, read 2026-12-10): size -> (ID, OD, minimum bend radius). S2's lines: 1/4 in. from the banjos to a
+# 1/4 x 3/8 reducer, 3/8 in. on to the tees, the flowmeter and the chiller.
+PUSHLOK = {"-4": (6.4, 12.7, 65.0), "-6": (9.5, 15.9, 75.0)}
+
+
+def _banjo_z():
+    """The banjo stack's heights under the back face (eksma_990_0820()'s frame): the eye's top face, the eye's mid-plane
+    (the barb's axis) and the underside of the bolt's head's seat (the last washer's underside)."""
+    wt, st, w = BANJO["washer"][2], BANJO["spacer"][2], BANJO["eye"][1]
+    z_eye = -(2 * wt + st)
+    return z_eye, z_eye - w / 2, z_eye - w - wt
+
+
+def eksma_fittings():
+    """The dump's two straight barb fittings as the maker's CAD draws them (local frame as eksma_990_0820())."""
+    F = EKS["fit"]
+    out = []
+    for bx in EKS["barb"]:
+        c = _cyl(F["collar"][0] / 2, (bx, 0, -F["collar"][1]), (0, 0, 1), F["collar"][1])
+        hf = F["flats"][0] / 2
+        for xa, xb in ((bx + hf, bx + 8.0), (bx - 8.0, bx - hf)):                 # 10 mm flats, facing along x
+            c = c.cut(_box(xa, xb, -7, 7, -F["collar"][1] - 0.1, -F["collar"][1] + F["flats"][1]))
+        r_s = F["shank"] / 2
+        parts = [c, _cyl(r_s, (bx, 0, 0), (0, 0, 1), F["cb"][1]),                  # neck in the seal counterbore
+                 _cyl(r_s, (bx, 0, -F["ridge"][1]), (0, 0, 1), F["ridge"][1] - F["collar"][1]),
+                 _cyl(F["ridge"][0] / 2, (bx, 0, -F["ridge"][2]), (0, 0, 1), F["ridge"][2] - F["ridge"][1]),
+                 _cone(F["tip"][0] / 2, F["ridge"][0] / 2, (bx, 0, -F["tip"][1]), (0, 0, 1), F["tip"][1] - F["ridge"][2])]
+        out.append(_fuse(parts).cut(_cyl(F["bore"] / 2, (bx, 0, -F["tip"][1] - 1), (0, 0, 1), F["tip"][1] + F["cb"][1] + 1)))
+    return out
+
+
+def dump_banjos():
+    """The two banjos under the dump's ports (S2), local frame as eksma_990_0820(): for each port a copper washer on the
+    back face, the 3 mm spacer, a washer, the Parker 34982-8-4 eye, a washer, the M8 x 1.25 bolt's head; the barb level,
+    at the eye's mid-plane (z = -9), to +y from the axis port and +x from the other. Returns a list of solids."""
+    Bj = BANJO
+    od, w, bore = Bj["eye"]
+    wo, wi, wt = Bj["washer"]
+    so, si, st = Bj["spacer"]
+    bt = Bj["bolt"]
+    z_eye, zc, z_h = _banjo_z()                                            # the eye's top, its mid-plane, under the head
+    ring = lambda ro, ri, bx, z0, t: _cyl(ro / 2, (bx, 0, z0), (0, 0, 1), t).cut(  # noqa: E731
+        _cyl(ri / 2, (bx, 0, z0 - 1), (0, 0, 1), t + 2))
+    out = []
+    for bx in EKS["barb"]:
+        dx, dy, _ = Bj["dirs"][bx]
+        d = (dx, dy, 0)
+        at = lambda s, z=zc: (bx + dx * s, dy * s, z)                      # noqa: E731  s mm out along the barb
+        eye = _cyl(od / 2, (bx, 0, z_eye - w), (0, 0, 1), w)
+        neck = _cyl(Bj["neck"] / 2, at(0.0), d, Bj["B"])
+        collar = _cyl(Bj["collar"][0] / 2, at(Bj["B"]), d, Bj["collar"][1])
+        s0, s1 = Bj["B"] + Bj["collar"][1], Bj["A"]
+        rr, rc, pitch = Bj["barb"][0] / 2, Bj["barb"][1] / 2, Bj["barb"][2]
+        n = max(1, round((s1 - s0) / pitch))
+        hl = (s1 - s0) / n
+        ridges = [_cone(rr, rc, at(s0 + k * hl), d, hl) for k in range(n)]           # each ridge's edge faces the eye
+        banjo = _fuse([eye, neck, collar] + ridges)
+        banjo = banjo.cut(_cyl(bore / 2, (bx, 0, z_eye - w - 1), (0, 0, 1), w + 2))  # the eye's bore
+        banjo = banjo.cut(_cyl(Bj["bore"] / 2, at(0.0), d, s1 + 1.0))                  # the barb's bore, from the eye's
+        seals = [ring(wo, wi, bx, z0, wt) for z0 in (-wt, z_eye, z_h)] + [ring(so, si, bx, -wt - st, st)]
+        head = cq.Workplane("XY").polygon(6, bt["hex"] / math.cos(math.radians(30))).extrude(bt["k"]).val()
+        head = head.translate(V(bx, 0, z_h - bt["k"]))
+        shank = _cyl(bt["d"] / 2, (bx, 0, z_h), (0, 0, 1), -z_h + EKS["fit"]["cb"][1])   # to the seal recess's floor
+        bolt = _fuse([head, shank])
+        bolt = bolt.cut(_cyl(bt["bore"] / 2, (bx, 0, zc), (0, 0, 1), -zc + EKS["fit"]["cb"][1] + 1))  # axial bore
+        bolt = bolt.cut(_cyl(bt["bore"] / 2, (bx - bt["d"], 0, zc), (1, 0, 0), 2 * bt["d"]))          # cross holes
+        bolt = bolt.cut(_cyl(bt["bore"] / 2, (bx, -bt["d"], zc), (0, 1, 0), 2 * bt["d"]))
+        out += [banjo, bolt] + seals
+    return out
+
+
+def banjo_hoses():
+    """The 1/4 in. Push-Lok hose's end on each banjo's barb (S2), eksma_990_0820()'s frame: Ø12.7 from the barb's
+    shoulder to 48 from the bolt's axis, past the dump's edge (40); ft_model draws each line on from banjo_tip()."""
+    Bj = BANJO
+    zc = _banjo_z()[1]
+    s0 = Bj["B"] + Bj["collar"][1]
+    return [_cyl(Bj["hose"][0] / 2, (bx + Bj["dirs"][bx][0] * s0, Bj["dirs"][bx][1] * s0, zc),
+                 (Bj["dirs"][bx][0], Bj["dirs"][bx][1], 0), Bj["hose"][1] - s0) for bx in EKS["barb"]]
+
+
+def banjo_tip(bx):
+    """The barb's end of the banjo under port bx, in eksma_990_0820()'s frame (where the hose starts)."""
+    dx, dy, _ = BANJO["dirs"][bx]
+    return (bx + dx * BANJO["A"], dy * BANJO["A"], _banjo_z()[1])
+
+
+def eksma_990_0820(elbows=True):
+    """Local frame: the dump upright, its back face on z = 0, the aperture up at z = 140, the axis on z; the barbs on
+    +x of the axis (0 and 30), the M6 at x = -25. elbows: the banjos in the ports (dump_banjos(), S2's 90 deg turn);
+    else the maker's straight fittings. Returns dict(body, barbs)."""
+    E = EKS
+    t8 = math.tan(math.radians(E["cone_deg"]))
+    body = _cyl(E["d"] / 2, (0, 0, 0), (0, 0, 1), E["L"])
+    z0, r0 = E["cone_z0"], E["cone_r0"]
+    h = E["L"] + 1.0 - z0
+    cone = _cone(r0, r0 + h * t8, (0, 0, z0), (0, 0, 1), h)                       # the outer cone, past the face
+    spike = _cone(r0 + t8, 0.0, (0, 0, z0 - 1.0), (0, 0, 1), r0 / t8 + 1.0).intersect(  # 8 deg to its apex (131.85),
+        _cyl(r0 + 1, (0, 0, z0 - 1.0), (0, 0, 1), E["spike_tip"] - z0 + 1.0))          # cut at the rounded tip's top
+    body = body.cut(cone.cut(spike))
+    r_sc, n_sc, a0, r_cb, d_cb = E["screws"]
+    for k in range(n_sc):                                                          # M3 heads 11 deep in Ø6
+        a = math.radians(a0 + 360.0 / n_sc * k)
+        body = body.cut(_cyl(r_cb, (r_sc * math.cos(a), r_sc * math.sin(a), -1), (0, 0, 1), d_cb + 1))
+    mx, md, mdep = E["m6"]
+    body = body.cut(_cyl(md / 2, (mx, 0, -1), (0, 0, 1), mdep + 1))                # M6 x 6.5, at its minor diameter
+    for bx in E["barb"]:
+        body = body.cut(_cyl(E["fit"]["cb"][0] / 2, (bx, 0, -1), (0, 0, 1), E["fit"]["cb"][1] + 1))   # seal counterbore
+    if elbows:
+        barbs = dump_banjos()
+    else:
+        barbs = eksma_fittings()
+    return dict(body=body, barbs=cq.Compound.makeCompound(barbs))
+
+
+def dump_stand():
+    """MK-31: Ø100 x 6 plate on three Ø12 x 22 legs, the dump's M6 through it. Local frame as eksma_990_0820(): the
+    plate's top face 22 under the dump's back face, which sits on the legs' ring at z = 0; the banjo bolts' heads 2
+    above the plate, each over a Ø16 hole through it (8 clear of the deck)."""
+    E = EKS
+    d, t, hl = E["stand"]
+    z0 = -(t + hl)                                                    # on the deck
+    mx = E["m6"][0]
+    plate = _cyl(d / 2, (0, 0, z0), (0, 0, 1), t)
+    plate = plate.cut(_cyl(3.3, (mx, 0, z0 - 1), (0, 0, 1), t + 2))
+    for bx in E["barb"]:                                              # under the banjo bolts' heads (hex 12)
+        plate = plate.cut(_cyl(8.0, (bx, 0, z0 - 1), (0, 0, 1), t + 2))
+    legs = [_cyl(6.0, (36 * math.cos(a), 36 * math.sin(a), z0 + t), (0, 0, 1), hl)       # between the banjos' barbs
+            for a in (math.radians(45), math.radians(165), math.radians(285))]                # (+x and +y)
+    spacer = _cyl(5.0, (mx, 0, z0 + t), (0, 0, 1), hl)                                        # M6 spacer
+    return _fuse([plate] + legs + [spacer])
+
+
+# --------------------------------------------------------------------------------------------------
+# 7. the calorimetric power check (L9): flowmeter and two thermocouple tees in the dump's lines (grade B)
+# --------------------------------------------------------------------------------------------------
+# A 400 W beam warms 1.43 L/min of water by 4.0 K (400 / (4186 x 0.0239 kg/s)). A turbine flowmeter in the return line
+# and a tee carrying a type-T probe in each line, outside the box: P = m_dot c_p (T_out - T_in).
+# The calorimetric check's flowmeter (L9, grade B): Gems Sensors FT-110 TurboFlow 173931, 0.5-5 L/min, 6900 pulses per
+# liter (58-575 Hz), +-3 % of reading, 5-24 VDC, NPN open collector (Gems's FT-110 sheet, page E-9, read 2026-12-10). Its
+# drawing: a Nylon 12 body Ø17.0 x 55.0 with 3/8 in. NPT male ends; the sensor housing on top, 13.3 along the flow and
+# 17 across, its top 22.0 above the body's underside; three spade terminals 5.0 apart reaching 30.0. In the return line
+# on two Parker 126HBL-6-6 hose barbs, 3/8 in. hose to 3/8 FNPT (Parker catalog 3501E, Hose Barb Fittings, p. I11:
+# hex 13/16 in., 1.69 in. long, the barb 0.97 in. of it, 0.415 in. OD), each screwed 10 mm onto the body's thread.
+IN = 25.4
+FLOW = dict(tube=(17.0, 55.0), housing=(13.3, 17.0, 22.0), term=(30.0, 5.0, 2.8, 0.8),
+            barb=dict(hex=13 / 16 * IN, L=1.69 * IN, M=0.97 * IN, od=0.415 * IN, engage=10.0))
+# The thermocouples (L9): Omega TC-T-NPT-U-72, type T, ungrounded, 1/4 NPT pipe-plug probes (Omega's TC-(*)-NPT sheet,
+# page A-157, read 2026-12-10: a Ø6.4 tip 13 long beyond the thread, thread and 14 mm hex 19 long, a Ø9.6 body and the
+# strain-relief spring 64 long, then the braided leads), each screwed straight into the branch of a Parker 2203P-4 brass
+# tee, 1/4 FNPT all round (Parker catalog 3501E, Pipe Fittings, p. J7: 1.52 in. long, 0.76 in. from the run's axis to
+# each end, a 0.441 in. flow bore; the body's 17 x 17 section is scaled off the same drawing, est.), with a Parker
+# 125HBL-6-4 barb (3/8 in. hose to 1/4 MNPT; p. I10: hex 9/16 in., 1.72 in. long, the barb 0.97 in. of it, 0.415 in. OD)
+# in each end of the run. 1/4 NPT goes in 8-10 mm (5.8 hand-tight, then 1.5-3 turns at 18 per inch), so the tip ends
+# 21-23 mm below the branch face: 1.6-3.7 mm past the run's axis (19.3 down) and short of the bore's far wall (24.9).
+# The 1/8 NPT probe (TC-T-1/8NPT-U-72, a Ø3.2 tip 13 long) fits no Parker tee: screwed 7.4 mm into the 1/8 tee
+# (2203P-2: 13.5 to the axis, an 8.6 bore) its tip reaches 20.4 mm past the face and meets the bore's far wall at 17.8;
+# through a 1/4 x 1/8 or 3/8 x 1/8 bushing (209P-4-2, 209P-6-2) in the 1/4 or 3/8 tee it stops 2.4 mm short of the bore.
+TEE = dict(body=dict(L=1.52 * IN, M=0.76 * IN, D=0.441 * IN, h=16.9, w=17.5, depth=17.0, thread=13.7),
+           barb=dict(hex=9 / 16 * IN, L=1.72 * IN, M=0.97 * IN, od=0.415 * IN, thread=12.7, engage=10.0),
+           probe=dict(tip=(6.4, 13.0), hex=14.0, thr=19.0, hexh=6.4, engage=10.0, body=(9.6, 30.0), spring=(10.0, 34.0)))
+
+
+def flowmeter():
+    """Gems FT-110 173931 with its two Parker 126HBL-6-6 barbs. Local frame: flow along +x on the body's axis (z = 0),
+    the body's center at the origin, the housing and terminals up (+z)."""
+    d, L = FLOW["tube"]
+    hl, hw, ht = FLOW["housing"]
+    zt, dt, tw, tt = FLOW["term"]
+    zb = -d / 2                                                       # the body's underside
+    parts = [_cyl(d / 2, (-L / 2, 0, 0), (1, 0, 0), L),
+             _box(-hl / 2, hl / 2, -hw / 2, hw / 2, 0.0, zb + ht)]
+    for k in (-1, 0, 1):                                              # 3 spade terminals, across the flow
+        parts.append(_box(-tt / 2, tt / 2, k * dt - tw / 2, k * dt + tw / 2, zb + ht, zb + zt))
+    B = FLOW["barb"]
+    for sx in (-1, 1):                                                # Parker 126HBL-6-6 on each end
+        x0 = sx * (L / 2 - B["engage"])
+        hexl = B["L"] - B["M"]
+        parts.append(_hex(B["hex"], (x0, 0, 0), (sx, 0, 0), hexl))
+        parts.append(_cyl(B["od"] / 2, (x0 + sx * hexl, 0, 0), (sx, 0, 0), B["M"]))
+    return _fuse(parts)
+
+
+def inline_bare(kind):
+    """Half the length an inline part ("tee" or "flow") shows between its barbs along its run, from its center: the
+    hose ends on each barb, up to its hex (ft_model cuts S2's lines there)."""
+    if kind == "tee":
+        T, B = TEE["body"], TEE["barb"]
+        return T["L"] / 2 + (B["thread"] - B["engage"]) + (B["L"] - B["M"] - B["thread"])
+    B = FLOW["barb"]
+    return FLOW["tube"][1] / 2 - B["engage"] + (B["L"] - B["M"])
+
+
+def tc_tee():
+    """A thermocouple tee: Parker 2203P-4 with a Parker 125HBL-6-4 barb in each end of its run and the Omega
+    TC-T-NPT-U-72 probe in its branch. Local frame: flow along x, the run's center at the origin, the branch and the
+    probe straight up (+z). The threads, the tip and the bores are inside the body and not drawn."""
+    T, B, Pr = TEE["body"], TEE["barb"], TEE["probe"]
+    hl, h, w, dep = T["L"] / 2, T["h"], T["w"], T["depth"]
+    parts = [_box(-hl, hl, -dep / 2, dep / 2, -h / 2, h / 2),                   # the run (extruded T-bar, cut to width)
+             _box(-w / 2, w / 2, -dep / 2, dep / 2, 0.0, T["M"])]               # the branch, its face T["M"] up
+    for sx in (-1, 1):                                                          # 125HBL-6-4 in each end
+        x0 = sx * hl
+        out = B["thread"] - B["engage"]                                         # thread left outside the body
+        hexl = B["L"] - B["M"] - B["thread"]
+        parts += [_cyl(T["thread"] / 2, (x0, 0, 0), (sx, 0, 0), out),
+                  _hex(B["hex"], (x0 + sx * out, 0, 0), (sx, 0, 0), hexl),
+                  _cyl(B["od"] / 2, (x0 + sx * (out + hexl), 0, 0), (sx, 0, 0), B["M"])]
+    z = T["M"] + (Pr["thr"] - Pr["hexh"] - Pr["engage"])                        # the probe's hex underside
+    parts += [_cyl(T["thread"] / 2, (0, 0, T["M"]), (0, 0, 1), z - T["M"]),
+              _hex(Pr["hex"], (0, 0, z), (0, 0, 1), Pr["hexh"]),
+              _cyl(Pr["body"][0] / 2, (0, 0, z + Pr["hexh"]), (0, 0, 1), Pr["body"][1]),
+              _cyl(Pr["spring"][0] / 2, (0, 0, z + Pr["hexh"] + Pr["body"][1]), (0, 0, 1), Pr["spring"][1])]
+    return _fuse(parts)
+
+
+
+# --------------------------------------------------------------------------------------------------
+# 8. the beam tube's interlock switch (S5): Omron D4NS-2CF, drawn but not placed (FIDELITY: where it goes is open)
+# --------------------------------------------------------------------------------------------------
+# Omron's D4NS datasheet, p. 6 (fetch_sources.py omron_d4ns, read 2026-12-10), 1-conduit models: 96 tall, the head
+# 30.2 wide x 30.6 deep and 33.5 tall, 41 from its top to the mounting line; the body 31 x 30, 55 below that line;
+# two mounting slots on the line, R 2.15, 20-22 apart, and two holes 22 apart 47 below, all through the body front
+# to back; the key slots 4.4 under the head's top on its front, and 15.5 from the back on its top. The slots' size,
+# the G1/2 conduit entry's place on the bottom (14.2 from the back) as a Ø21 x 12 bore, and the head cap are est.;
+# the two Ø4 x 5 locating holes in the back and the cover's screws aren't drawn. Approx. 96 g (p. 4).
+D4NS = dict(head=(30.2, 30.6, 33.5), top=41.0, body=(31.0, 30.0, 55.0), slots=(20.0, 22.0, 2.15), holes=(22.0, 47.0),
+            key=(9.0, 3.0, 12.0, 4.4, 15.5), conduit=(21.0, 12.0, 14.2))
+
+
+def d4ns_2cf():
+    """Omron D4NS-2CF safety-door switch. Local frame: the back (mounting) face on y = 0, the front toward +y, the
+    mounting line on z = 0, the head up (+z), centered on x = 0."""
+    D = D4NS
+    hw, hd, hh = D["head"]
+    bw, bd, bl = D["body"]
+    zt = D["top"]
+    body = _box(-bw / 2, bw / 2, 0.0, bd, -bl, zt - hh)
+    head = _box(-hw / 2, hw / 2, 0.0, hd, zt - hh, zt)
+    sw = _fuse([body, head])
+    kw, kt, kd, kz, ky = D["key"]
+    sw = sw.cut(_box(-kw / 2, kw / 2, hd - kd, hd + 1, zt - kz - kt / 2, zt - kz + kt / 2))     # key slot, front
+    sw = sw.cut(_box(-kw / 2, kw / 2, ky - kt / 2, ky + kt / 2, zt - kd, zt + 1))             # key slot, top
+    s0, s1, r = D["slots"]
+    for sx in (-1, 1):                                                       # the slots on the mounting line
+        xa, xb = sorted((sx * s0 / 2, sx * s1 / 2))
+        sl = _fuse([_cyl(r, (xa, -1, 0), (0, 1, 0), bd + 2), _cyl(r, (xb, -1, 0), (0, 1, 0), bd + 2),
+                    _box(xa, xb, -1, bd + 1, -r, r)])
+        sw = sw.cut(sl)
+        sw = sw.cut(_cyl(r, (sx * D["holes"][0] / 2, -1, -D["holes"][1]), (0, 1, 0), bd + 2))  # the holes below
+    cd, cl, cy = D["conduit"]
+    return sw.cut(_cyl(cd / 2, (0, cy, -bl - 1), (0, 0, 1), cl + 1))                   # G1/2 entry (est.)
+
+# --------------------------------------------------------------------------------------------------
+BUILDERS = {
+    "ylr_sm_6u": lambda: ylr_sm_6u()["body"],
+    "ylr_restrictor": lambda: ylr_sm_6u()["restrictor"],
+    "ylr_sm_6u_l1b": lambda: ylr_sm_6u("L1b")["body"],
+    "hurryscan25": lambda: hurryscan25()["body"],
+    "hurryscan25_connectors": lambda: hurryscan25()["connectors"],
+    "input_stack": lambda: cq.Compound.makeCompound([v for k, v in input_stack().items()
+                                                     if k in ("base", "turret", "block", "mount", "plate")]),
+    "ipg_collimator": lambda: ipg_collimator()[0],
+    "collimator_adapter": collimator_adapter,
+    "linos_4401_288": lambda: linos_4401_288()[0],
+    "eksma_990_0820": lambda: eksma_990_0820()["body"],
+    "eksma_fittings": lambda: cq.Compound.makeCompound(eksma_fittings()),
+    "dump_banjos": lambda: cq.Compound.makeCompound(dump_banjos()),
+    "dump_stand": dump_stand,
+    "flowmeter": flowmeter,
+    "tc_tee": tc_tee,
+    "d4ns_2cf": d4ns_2cf,
+}
+
+
+def extents():
+    res = {}
+    for k, fn in BUILDERS.items():
+        s = fn()
+        bb = s.BoundingBox()
+        res[k] = dict(ext=[round(bb.xlen, 2), round(bb.ylen, 2), round(bb.zlen, 2)],
+                      bbox=[round(v, 2) for v in (bb.xmin, bb.xmax, bb.ymin, bb.ymax, bb.zmin, bb.zmax)],
+                      volume_cm3=round(s.Volume() / 1000.0, 1), valid=bool(s.isValid()))
+        print(k, json.dumps(res[k]), flush=True)
+    return res
+
+
+if __name__ == "__main__":
+    r = extents()
+    if len(sys.argv) > 1 and sys.argv[1] == "step":
+        OUT.mkdir(exist_ok=True)
+        for k, fn in BUILDERS.items():
+            cq.exporters.export(cq.Workplane().add(fn()), str(OUT / f"lo-{k}.step"))
+        (OUT / "extents.json").write_text(json.dumps(r, indent=1))

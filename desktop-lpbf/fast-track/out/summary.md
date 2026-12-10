@@ -83,8 +83,8 @@ So a build takes about 1.6 size-300 cylinders (9.5 std m3 each): two on a manifo
 
 Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its own, so the groups need not add up to the total; exact sums in out/costs.csv):
 
-- **FT0**: $23,500-40,500 (without the monitoring group: $18,500-34,000); vendors at or over $3,500 (PO, exact): McMaster ($4,210); on cards (every other vendor, high prices): $27,500, 2.8x one card's $10,000 monthly limit (1.4x a department custodian card's $20,000)
-  - Laser and optics (used): $5,500-8,500
+- **FT0**: $24,500-41,000 (without the monitoring group: $19,500-34,500); vendors at or over $3,500 (PO, exact): McMaster ($4,210); on cards (every other vendor, high prices): $28,000, 2.8x one card's $10,000 monthly limit (1.4x a department custodian card's $20,000)
+  - Laser and optics (used): $6,500-9,000
   - Scan control and computing: $1,000-2,500
   - Motion: $0-0
   - Enclosure and chamber: $1,500-2,000
@@ -94,8 +94,8 @@ Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its o
   - Stock and fabrication: $4,500-9,000
   - Powder handling: $0-2,500
   - Monitoring: $4,500-6,500
-- **FT1**: $36,500-61,000 (without the monitoring group: $31,500-53,000); vendors at or over $3,500 (PO, exact): Zaber ($6,029); on cards (every other vendor, high prices): $38,500, 3.8x one card's $10,000 monthly limit (1.9x a department custodian card's $20,000)
-  - Laser and optics (used): $5,500-8,500
+- **FT1**: $37,500-61,500 (without the monitoring group: $32,000-53,500); vendors at or over $3,500 (PO, exact): Zaber ($6,029); on cards (every other vendor, high prices): $39,000, 3.9x one card's $10,000 monthly limit (1.9x a department custodian card's $20,000)
+  - Laser and optics (used): $6,500-9,000
   - Scan control and computing: $1,500-3,000
   - Motion: $6,000-6,000
   - Enclosure and chamber: $1,500-2,000
@@ -105,8 +105,8 @@ Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its o
   - Stock and fabrication: $9,500-19,000
   - Powder handling: $0-2,500
   - Monitoring: $5,500-8,000
-- **FT1V**: $43,000-65,500 (without the monitoring group: $38,000-57,500); vendors at or over $3,500 (PO, exact): Zaber ($5,896), Ideal Vacuum ($9,450), McMaster ($3,740); on cards (every other vendor, high prices): $31,500, 3.1x one card's $10,000 monthly limit (1.6x a department custodian card's $20,000)
-  - Laser and optics (used): $5,000-8,000
+- **FT1V**: $44,000-66,000 (without the monitoring group: $38,500-58,000); vendors at or over $3,500 (PO, exact): Zaber ($5,896), Ideal Vacuum ($9,450), McMaster ($3,740); on cards (every other vendor, high prices): $32,000, 3.2x one card's $10,000 monthly limit (1.6x a department custodian card's $20,000)
+  - Laser and optics (used): $5,500-8,500
   - Scan control and computing: $1,500-3,000
   - Motion: $6,000-6,000
   - Enclosure and chamber: $11,500-13,500

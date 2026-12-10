@@ -25,6 +25,26 @@ hours, shop plan and voxel check are in [`out/v1/`](out/v1/). See [Round 3](#rou
 138 mill setups, with round 3's outputs kept in [`out/r3/`](out/r3/). See
 [FT-1T3](#ft-1t3-2026-12-09-the-t3-bed-the-ø100-window-stack-and-the-x-lsm150b).
 
+**#348 (2026-12-10): MK-22b is the collimator adapter on the hurrySCAN's input plate.** The laser's fiber ends in
+IPG's own collimator, which stands vertically on the input plate's Ø35 port, so round 3's clamp block under the front
+cross-beam (drawn for the QBH collimator L2, not needed) had nothing to hold. The new piece is a 56 × 56 × 8 flange on
+the plate's 4 × M4 and a Ø42 × 28 sleeve, bored to the collimator and slit, with a clamp boss the sleeve's full length
+(`parts.py` `mk22_adapter()`, the same shape as `../cad/vendor/laser-optics/lo_parts.py`'s `collimator_adapter()`).
+Posted in FreeCAD 1.0.2: 3 setups, 9 operations, no errors, 5.3 min by the recount (6.7 by FreeCAD); the old block took 4 setups and 14.7 min, so the set is now 137 mill setups and still 428 operations. The voxel check
+is clean (99.8 % removed, no gouge, 0.04 cm³ left, no rapids through the piece). Expected hours 6.6 -> 5.2; the hours,
+the plan, the setup sheets, the tables below and its drawing sheet are regenerated, and the contact sheet above is
+redrawn (from that day's `parts.py` run, so its MK-09a/d/e thumbnails already have the gusset's move below). The bore (Ø27, est.) and the 44 mm hole square are from photos: measure both before cutting. Only
+MK-22b's record in `out/pieces.json` is new. Run today, `parts.py` also moves MK-09a's turret opening by 0.52 mm
+(SCANLAB's beam displacement, 29.88) and MK-09a/d/e's holes for the g2 gusset that #348 moved to y 22, and gives
+MK-27a/e a 7.0 mm screen pack (not from #348). Those records and programs are left as they were, for #350 and FT-1T3.
+
+**#348 (2026-12-10): MK-02d's slide pocket fits the slides bought.** The cover slides in `parts.csv` L8b (Esco
+P140040, Ø101.6 × 1.0) are 1.0 mm thick, not the 1.1 first drawn, so the pocket is now 1.2 deep (+0.10/0) on a 5.6 base
+(1.3 and 5.7 before), and MK-02e is 0.1 taller (10.9) to keep the stack reaching the clamp ring. Both are re-posted
+(1 setup each, no errors; MK-02d's raster takes 2 passes, not 3: 17.2 -> 14.6 min) and voxel-checked clean (100 %
+removed, no gouge). The head stays at the height set for the 1.1 mm slide (`ft_model.py` `P["glass_head_box"]`), so no
+other piece changes; the focus sits 0.03 mm above the powder plane until commissioning's focus ladder.
+
 ![The 76 drawing sheets (FT-1T3)](img/drawings-contact.png)
 
 ## FT-1T3 (2026-12-09): the T3 bed, the Ø100 window stack and the X-LSM150B
@@ -90,7 +110,7 @@ changed four things (the fourth, MK-02b, again for d82410f) and added the CFD's 
     here (or waterjet-cut outside; not laser-cut).
   - **Bought or cut by hand:** MK-27f is a stock dowel pin, and MK-27e is cut by hand from bought wire cloth.
 - **Hours by state, round 3 -> now** (table below). FT-1 is FT-1's first coupons on the Ø40. It holds the pieces it
-  held in round 3, with the box's versions in place: 165.9 -> 165.4 h cumulative, expected.
+  held in round 3, with the box's versions in place: 165.9 -> 163.9 h cumulative, expected (165.4 before #348's MK-22b).
   - **The T3 bed alone (FT-1T3) is 44.2 / 90.0 / 139.4 h** (low / expected / high): 22 pieces, 40 mill and 12 lathe
     setups. The first FT-1T3 run had 42.0 / 86.0 / 133.4 h. The PEEK plates, milled here, add 2.8 h, and the CFD's
     screen pack, pin and the pack's two grooves 1.2 h. In the reviewed case it is 59-79 h with a machinist, or 72-104
@@ -98,7 +118,7 @@ changed four things (the fourth, MK-02b, again for d82410f) and added the CFD's 
     40-60 h counted FT-1T's pieces only.
   - **FT-1V gains the cube's own deck, stack, arm, collar and shield** that it shared with the box in round 3: 33.8
     -> 62.7 h on its own.
-  - FT-1T3 and FT-1V each build on FT-1, so neither cumulative includes the other. Every piece together is 318.1 h
+  - FT-1T3 and FT-1V each build on FT-1, so neither cumulative includes the other. Every piece together is 316.6 h
     expected.
 - **Programmed and measured, against estimated.**
   - The mill times are from the posted programs: the recount of each program, as round 3.
@@ -115,13 +135,13 @@ changed four things (the fourth, MK-02b, again for d82410f) and added the CFD's 
 <!-- T3_STATES -->
 | State | Pieces, round 3 -> now | This state, low / expected / high h, round 3 -> **now** | Cumulative (the machine), low / expected / high h, round 3 -> **now** | Reviewed, cumulative: machinist / with a student, h, round 3 -> **now** | Outside (not in the hours) |
 |---|---|---|---|---|---|
-| S1 | 10 -> 10 | 19.3 / 45.8 / 62.8 -> **19.4 / 45.9 / 63.0** | 19.3 / 45.8 / 62.8 -> **19.4 / 45.9 / 63.0** | 27-35 / 32-44 -> **27-35 / 33-44** | - |
-| S2 | 8 -> 7 | 15.5 / 29.1 / 45.1 -> **14.9 / 27.8 / 43.3** | 34.8 / 74.9 / 107.8 -> **34.3 / 73.7 / 106.2** | 46-59 / 56-75 -> **46-59 / 55-75** | - |
-| FT-0 | 14 -> 14 | 31.1 / 58.1 / 94.6 -> **31.6 / 58.7 / 95.5** | 65.9 / 133.1 / 202.4 -> **66.0 / 132.5 / 201.7** | 86-111 / 105-145 -> **87-112 / 105-147** | - |
-| FT-1 | 9 -> 9 | 15.4 / 32.9 / 46.5 -> **15.4 / 32.9 / 46.5** | 81.2 / 165.9 / 248.9 -> **81.3 / 165.4 / 248.2** | 107-137 / 129-177 -> **107-139 / 129-180** | - |
-| FT-1T3 (FT-1 + the T3 bed) | - -> 22 | - -> **44.2 / 90.0 / 139.4** | - -> **125.5 / 255.4 / 387.6** | - -> **166-218 / 201-284** | $350-1,250 |
-| FT-1V (FT-1 + the cube) | 6 -> 14 | 18.1 / 33.8 / 47.0 -> **32.3 / 62.7 / 91.3** | 99.3 / 199.8 / 295.9 -> **113.6 / 228.1 / 339.4** | 132-173 / 161-228 -> **151-197 / 183-259** | - |
-| every piece | 47 -> 76 | | 99.3 / 199.8 / 295.9 -> **157.8 / 318.1 / 478.9** | | |
+| S1 | 10 -> 10 | 19.3 / 45.8 / 62.8 -> **18.9 / 44.5 / 60.7** | 19.3 / 45.8 / 62.8 -> **18.9 / 44.5 / 60.7** | 27-35 / 32-44 -> **27-34 / 32-43** | - |
+| S2 | 8 -> 7 | 15.5 / 29.1 / 45.1 -> **14.9 / 27.7 / 43.2** | 34.8 / 74.9 / 107.8 -> **33.8 / 72.2 / 103.9** | 46-59 / 56-75 -> **45-57 / 54-73** | - |
+| FT-0 | 14 -> 14 | 31.1 / 58.1 / 94.6 -> **31.6 / 58.7 / 95.5** | 65.9 / 133.1 / 202.4 -> **65.4 / 131.0 / 199.3** | 86-111 / 105-145 -> **86-111 / 104-145** | - |
+| FT-1 | 9 -> 9 | 15.4 / 32.9 / 46.5 -> **15.4 / 32.9 / 46.5** | 81.2 / 165.9 / 248.9 -> **80.8 / 163.9 / 245.8** | 107-137 / 129-177 -> **106-138 / 128-178** | - |
+| FT-1T3 (FT-1 + the T3 bed) | - -> 22 | - -> **44.2 / 90.0 / 139.4** | - -> **125.0 / 253.9 / 385.2** | - -> **165-216 / 200-282** | $350-1,250 |
+| FT-1V (FT-1 + the cube) | 6 -> 14 | 18.1 / 33.8 / 47.0 -> **32.3 / 62.7 / 91.3** | 99.3 / 199.8 / 295.9 -> **113.1 / 226.6 / 337.1** | 132-173 / 161-228 -> **150-196 / 182-257** | - |
+| every piece | 47 -> 76 | | 99.3 / 199.8 / 295.9 -> **157.3 / 316.6 / 476.5** | | |
 <!-- /T3_STATES -->
 
 The pieces added or changed since round 3:
@@ -134,8 +154,8 @@ The pieces added or changed since round 3:
 | MK-02a | Window ring Ø120, Ø100.5 seat (box) | S2 | CNC mill | 2 / 0 | 17.5 / 13.2 | 2.7 | **4.6** | 10.3 | 4.7 (S2; Window ring) |
 | MK-02b | Window retaining flange Ø120 (box; Ø88 bore and Ø91 spigot about the beam tube) | S2 | CNC mill | 2 / 0 | 19.1 / 28.5 | 1.9 | **3.9** | 5.5 | 3.7 (S2; Window retaining flange (beam-tube spigot on top)) |
 | MK-02c | Inner clamp ring Ø120 (box) | S2 | CNC mill | 1 / 0 | 9.6 / 16.2 | 1.5 | **2.5** | 3.3 | 2.4 (S2; Inner clamp ring (box lid only)) |
-| MK-02d | Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2) | S2 | CNC mill | 1 / 0 | 17.2 / 34.5 | 1.6 | **2.5** | 3.5 | 2.2 (S2; Cover-slide holder, base (slide pocket)) |
-| MK-02e | Cover-slide holder cover Ø120 (box, 10.8 tall) | S2 | CNC mill | 1 / 0 | 12.9 / 21.7 | 1.5 | **2.4** | 3.3 | 2.2 (S2; Cover-slide holder, cover (11.0 tall)) |
+| MK-02d | Cover-slide holder base Ø120, Ø92 opening (box; slide pocket Ø102.2) | S2 | CNC mill | 1 / 0 | 14.6 / 28.1 | 1.5 | **2.4** | 3.4 | 2.2 (S2; Cover-slide holder, base (slide pocket)) |
+| MK-02e | Cover-slide holder cover Ø120 (box, 10.9 tall) | S2 | CNC mill | 1 / 0 | 12.9 / 21.7 | 1.5 | **2.4** | 3.3 | 2.2 (S2; Cover-slide holder, cover (11.0 tall)) |
 | MK-02g | Window ring Ø100, Ø50.8 seat (cube) | FT-1V | CNC mill | 2 / 0 | 23.1 / 27.6 | 2.8 | **4.7** | 10.8 | new |
 | MK-02h | Window retaining flange Ø100 (cube; beam-tube spigot on top) | FT-1V | CNC mill | 2 / 0 | 9.5 / 12.4 | 1.8 | **3.7** | 5.3 | new |
 | MK-02i | Cover-slide holder base Ø70, Ø44 opening (cube) | FT-1V | CNC mill | 1 / 0 | 5.1 / 8.6 | 1.4 | **2.2** | 3.0 | new |
@@ -152,6 +172,7 @@ The pieces added or changed since round 3:
 | MK-12 | Stage shield, X-LSM150B (box) (217 long) | FT-1 | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0.0 / 0.0 | 0.8 | **0.8** | 0.8 | 0.8 (FT-1; Stage shield) |
 | MK-12b | Stage shield, X-LSM100B (cube) (166 long) | FT-1V | sheet: laser-cut and bent (SendCutSend) | 0 / 0 | 0.0 / 0.0 | 0.8 | **0.8** | 0.8 | new |
 | MK-20c | Scheimpflug wedges, C-mount (3: 1.7 deg T3, 3.4 deg box, 2.3 deg cube) | FT-0 | lathe + sine vise | 0 / 2 | 0.0 / 0.0 | 3.5 | **3.4** | 5.3 | 2.9 (FT-0; Scheimpflug wedges, C-mount (2: 2.96 deg box, 2.34 deg cube)) |
+| MK-22b | Collimator adapter on the hurrySCAN's input plate: flange and slit sleeve | S1 | CNC mill + saw slit | 3 / 0 | 5.3 / 6.7 | 2.2 | **5.2** | 7.5 | 6.6 (S1; Collimator clamp block, hung under the front cross-beam) |
 | MK-24 | T3 well block 136 x 91 x 40 (bore and overflow slot by wire EDM) | FT-1T3 | CNC mill + wire EDM (outside service, estimate) (outside: 6-16 days) | 4 / 0 | 6.1 / 10.2 | 3.2 | **7.3** | 10.7 | new |
 | MK-24s | Macor standoffs for the T3 block (4) | FT-1T3 | lathe (carbide, slow) or diamond saw + drill | 0 / 2 | 0.0 / 0.0 | 2.3 | **2.2** | 3.5 | new |
 | MK-25 | T3 heater plate 112 x 51 x 24 | FT-1T3 | CNC mill | 3 / 0 | 14.6 / 17.2 | 2.6 | **5.6** | 13.6 | new |
@@ -183,19 +204,19 @@ working days (low / expected / high) after the block's own milling.
 <!-- T3_PLAN -->
 | Hours | People | Variant | Pieces done, working day (need): S1 | S2 | FT-0 | FT-1 | FT-1V | FT-1T3 pieces / T3 block back from EDM | Milestones, weeks: S1 / S2 / FT-0 tracks / FT-1 coupons / FT-1V coupons |
 |---|---:|---|---|---|---|---|---|---|---|
-| low | 1 | – | 2.6 (4) | 4.3 (5) | 8.2 (9) | 10.2 (11) | 14.2 (16) | 19.7 / 21.3 | 1.4 / 1.6 / 2.2 / 3.5 / 3.9 / 4.0 |
-| low | 2 | – | 1.9 (4) | 2.5 (5) | 5.1 (9) | 5.2 (11) | 11.6 (16) | 9.4 / 13.4 | 1.4 / 1.6 / 1.8 / 2.8 / 3.2 / 3.4 |
-| low | 3 | – | 1.6 (4) | 2.1 (5) | 5.0 (9) | 5.1 (11) | 11.3 (16) | 6.4 / 10.8 | 1.4 / 1.6 / 1.8 / 2.8 / 3.2 / 3.4 |
-| expected | 1 | – | **5.7** (4) | **9.2** (5) | **16.5** (9) | **20.7** (11) | **28.5** (16) | 39.7 / 41.8 | **1.8** / **2.4** / **3.9** / **5.5** / **5.9** / **6.7** |
-| expected | 2 | – | 3.2 (4) | 4.6 (5) | 8.4 (9) | 10.6 (11) | 14.4 (16) | 20.1 / 26.8 | 1.4 / 1.6 / 2.3 / 3.5 / 3.9 / 4.1 |
-| expected | 3 | – | 2.4 (4) | 3.3 (5) | 5.7 (9) | 7.1 (11) | 11.8 (16) | 13.3 / 21.0 | 1.4 / 1.6 / 1.8 / 2.9 / 3.3 / 3.5 |
-| high | 1 | – | **7.9** (4) | **13.3** (5) | **25.2** (9) | **31.0** (11) | **42.4** (16) | 59.8 / 61.8 | **2.2** / **3.3** / **5.6** / **7.6** / **8.0** / **9.5** |
-| high | 2 | – | **4.3** (4) | **6.7** (5) | **12.9** (9) | **15.9** (11) | **21.4** (16) | 30.0 / 39.5 | **1.5** / **1.9** / **3.2** / **4.6** / **5.0** / **5.3** |
-| high | 3 | – | 3.3 (4) | 4.8 (5) | 8.6 (9) | 10.8 (11) | 14.3 (16) | 20.2 / 31.7 | 1.4 / 1.6 / 2.3 / 3.5 / 4.0 / 4.2 |
-| expected | 1 | FT-1 plates out | **5.7** (4) | **9.2** (5) | **16.5** (9) | **20.0** (11) | **27.8** (16) | 39.1 / 41.1 | **1.8** / **2.4** / **3.9** / **5.4** / **5.8** / **6.6** |
-| expected | 2 | FT-1 plates out | 3.2 (4) | 4.6 (5) | 8.4 (9) | 10.4 (11) | 14.1 (16) | 19.7 / 26.5 | 1.4 / 1.6 / 2.3 / 3.5 / 3.9 / 4.1 |
-| expected | 2 | stock day 2 | 3.9 (4) | 4.8 (5) | 8.3 (9) | 10.6 (11) | 14.4 (16) | 20.1 / 26.8 | 1.4 / 1.6 / 2.3 / 3.5 / 3.9 / 4.1 |
-| expected | 3 | stock day 2 | 3.5 (4) | 4.0 (5) | 5.7 (9) | 7.2 (11) | 11.8 (16) | 13.3 / 21.0 | 1.4 / 1.6 / 1.8 / 2.9 / 3.3 / 3.5 |
+| low | 1 | – | 2.5 (4) | 4.2 (5) | 8.2 (9) | 10.1 (11) | 14.1 (16) | 19.7 / 21.2 | 1.4 / 1.6 / 2.2 / 3.4 / 3.8 / 4.0 |
+| low | 2 | – | 1.8 (4) | 2.4 (5) | 5.0 (9) | 5.2 (11) | 11.6 (16) | 9.4 / 13.3 | 1.4 / 1.6 / 1.8 / 2.8 / 3.2 / 3.4 |
+| low | 3 | – | 1.6 (4) | 2.0 (5) | 5.0 (9) | 5.1 (11) | 11.3 (16) | 6.4 / 10.8 | 1.4 / 1.6 / 1.8 / 2.8 / 3.2 / 3.4 |
+| expected | 1 | – | **5.6** (4) | **9.0** (5) | **16.4** (9) | **20.5** (11) | **28.3** (16) | 39.5 / 41.6 | **1.7** / **2.4** / **3.9** / **5.5** / **5.9** / **6.7** |
+| expected | 2 | – | 3.0 (4) | 4.6 (5) | 8.3 (9) | 10.5 (11) | 14.3 (16) | 20.0 / 26.7 | 1.4 / 1.6 / 2.3 / 3.5 / 3.9 / 4.1 |
+| expected | 3 | – | 2.3 (4) | 3.2 (5) | 5.6 (9) | 7.0 (11) | 11.8 (16) | 13.3 / 21.0 | 1.4 / 1.6 / 1.8 / 2.9 / 3.3 / 3.5 |
+| high | 1 | – | **7.6** (4) | **13.0** (5) | **24.9** (9) | **30.7** (11) | **42.1** (16) | 59.5 / 61.5 | **2.1** / **3.2** / **5.6** / **7.5** / **7.9** / **9.4** |
+| high | 2 | – | **4.1** (4) | **6.6** (5) | **12.8** (9) | **15.8** (11) | **21.2** (16) | 29.9 / 39.4 | 1.4 / **1.9** / **3.2** / **4.6** / **5.0** / **5.2** |
+| high | 3 | – | 3.1 (4) | 4.7 (5) | 8.4 (9) | 10.6 (11) | 14.2 (16) | 20.1 / 31.6 | 1.4 / 1.6 / 2.3 / 3.5 / 3.9 / 4.1 |
+| expected | 1 | FT-1 plates out | **5.6** (4) | **9.0** (5) | **16.4** (9) | **19.8** (11) | **27.6** (16) | 38.9 / 40.9 | **1.7** / **2.4** / **3.9** / **5.4** / **5.8** / **6.5** |
+| expected | 2 | FT-1 plates out | 3.0 (4) | 4.6 (5) | 8.3 (9) | 10.3 (11) | 14.0 (16) | 19.6 / 26.4 | 1.4 / 1.6 / 2.3 / 3.5 / 3.9 / 4.1 |
+| expected | 2 | stock day 2 | 3.8 (4) | 4.7 (5) | 8.3 (9) | 10.5 (11) | 14.3 (16) | 20.0 / 26.7 | 1.4 / 1.6 / 2.3 / 3.5 / 3.9 / 4.1 |
+| expected | 3 | stock day 2 | 3.4 (4) | 4.0 (5) | 5.6 (9) | 7.1 (11) | 11.8 (16) | 13.3 / 20.9 | 1.4 / 1.6 / 1.8 / 2.9 / 3.3 / 3.5 |
 | *network as drawn* | | | 3.4 | 5.3 | 9.3 | 11.2 | 15 | - | 1.4 / 1.7 / 2.5 / 3.7 / 4.1 / 4.3 |
 <!-- /T3_PLAN -->
 
@@ -218,7 +239,7 @@ moved 24 mm in the hopper's frame with the longer arm, so its program was redone
 | MK-02a | 2 | 0.26 | 124.1 of 124.2 (100.0 %) | 0.000 (0.26) | 0.000 (0.52) | 0.0 | 0 | 17.5 / 17.5 / 13.2 |
 | MK-02b | 2 | 0.28 | 174.7 of 174.8 (100.0 %) | 0.000 (0.28) | 0.000 (0.56) | 0.0 | 0 | 19.1 / 19.1 / 28.5 |
 | MK-02c | 1 | 0.23 | 71.2 of 71.2 (99.9 %) | 0.000 (0.23) | 0.000 (0.47) | 0.0 | 0 | 9.6 / 9.6 / 16.2 |
-| MK-02d | 1 | 0.23 | 77.8 of 77.8 (100.0 %) | 0.000 (0.23) | 0.000 (0.47) | 0.0 | 0 | 17.2 / 17.2 / 34.5 |
+| MK-02d | 1 | 0.23 | 78.2 of 78.2 (100.0 %) | 0.000 (0.23) | 0.000 (0.47) | 0.0 | 0 | 14.6 / 14.5 / 28.1 |
 | MK-02e | 1 | 0.28 | 154.5 of 154.6 (100.0 %) | 0.000 (0.28) | 0.000 (0.56) | 0.0 | 0 | 12.9 / 12.9 / 21.7 |
 | MK-02g | 2 | 0.28 | 148.2 of 148.2 (100.0 %) | 0.000 (0.28) | 0.000 (0.56) | 0.0 | 0 | 23.1 / 23.0 / 27.6 |
 | MK-02h | 2 | 0.23 | 72.0 of 72.0 (100.0 %) | 0.000 (0.23) | 0.000 (0.46) | 0.0 | 0 | 9.5 / 9.5 / 12.4 |
@@ -233,6 +254,7 @@ moved 24 mm in the hopper's frame with the longer arm, so its program was redone
 | MK-10a | 2 | 0.47 | 0.1 of 0.1 (91.4 %) | 0.000 (0.47) | 0.000 (0.94) | 0.0 | 0 | 0.1 / 0.1 / 0.8 |
 | MK-10c | 3 | 0.43 | 707.6 of 712.0 (99.4 %) | 0.000 (0.43) | 0.000 (0.86) | 0.0 | 0 | 29.6 / 29.6 / 38.8 |
 | MK-10d | 3 | 0.43 | 691.1 of 695.5 (99.4 %) | 0.000 (0.43) | 0.000 (0.86) | 0.0 | 0 | 26.6 / 26.6 / 33.3 |
+| MK-22b | 3 | 0.25 | 115.0 of 115.2 (99.8 %) | 0.000 (0.25) | 0.041 (1.42) | 0.0 | 0 | 5.3 / 5.2 / 6.7 |
 | MK-24 | 4 | 0.39 | 138.2 of 138.2 (100.0 %) | 0.000 (0.00) | 0.000 (0.78) | 0.0 | 0 | 6.1 / 6.1 / 10.2 |
 | MK-25 | 3 | 0.26 | 38.4 of 38.6 (99.4 %) | 0.000 (0.51) | 0.000 (0.73) | 0.0 | 0 | 14.6 / 14.5 / 17.2 |
 | MK-26 | 2 | 0.20 | 28.9 of 28.9 (99.9 %) | 0.000 (0.00) | 0.000 (0.55) | 0.0 | 0 | 1.5 / 1.5 / 2.2 |
@@ -248,7 +270,7 @@ moved 24 mm in the hopper's frame with the longer arm, so its program was redone
 | MK-29c | 3 | 0.12 | 0.1 of 0.1 (99.9 %) | 0.000 (0.00) | 0.000 (0.24) | 0.0 | 0 | 0.2 / 0.2 / 0.4 |
 | MK-29d | 1 | 0.12 | 2.3 of 2.5 (93.5 %) | 0.000 (0.00) | 0.031 (0.48) | 0.0 | 0 | 0.2 / 0.2 / 0.3 |
 | MK-30 | 2 | 0.14 | 15.1 of 15.2 (99.2 %) | 0.000 (0.00) | 0.000 (0.54) | 0.0 | 0 | 1.3 / 1.3 / 1.7 |
-| **All** | 77 | | | | | | | **307.6 / 306.3 / 452.6** |
+| **All** | 80 | | | | | | | **310.1 / 308.9 / 452.9** |
 <!-- /T3_SIM -->
 
 **What the fab still does differently from `ft_model.py`** (94e5d3f; each piece's `changes` gives the reason). CAD

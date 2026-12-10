@@ -29,12 +29,18 @@ It extends the study in [`../README.md`](../README.md).
 | [`ft_cassette.py`](ft_cassette.py) → [`out/cassette.md`](out/cassette.md), [`out/cassette.json`](out/cassette.json) | round 3: what the deck cassette needs to get into the cube (envelope, the smallest square or round opening at every roll angle, the pocket it sits in, a python-fcl insertion through a parametric opening) |
 | [`ft_head_service.py`](ft_head_service.py) → [`out/head-service.md`](out/head-service.md), [`out/head-service.json`](out/head-service.json) | round 3: taking the scan head off the g3 gantry (python-fcl and exact booleans along each route) |
 | [`ft_render.py`](ft_render.py) → [`../img/cad-*.png`](../img/), [`../img/cad-progression.gif`](../img/cad-progression.gif) | renders |
+| [`vendor/laser-optics/`](vendor/laser-optics/) | #348: the laser source and beam path redrawn from drawings, listing photos and, for the beam dump, its maker's CAD (`lo_parts.py`, used by `ft_model.py` in every state; `lo_parts.py step` → `out/lo-*.step`), each part's grade and source ([`FIDELITY.md`](vendor/laser-optics/FIDELITY.md)), `fetch_sources.py` (URL + sha256 of every drawing, datasheet and photo, fetched to `/tmp`), `lo_render.py` → [`../img/lo-*.png`](../img/) (each part before and after), `lo_mass.py` → [`vendor/laser-optics/out/mass.md`](vendor/laser-optics/out/mass.md) (what MK-09 carries: 9.67 kg, not the FEA's 7.14), and `lo_keepouts.py` → [`vendor/laser-optics/out/keepouts.md`](vendor/laser-optics/out/keepouts.md) (where the head's and the laser's plugs and hoses go, for #352, and the room the laser's back and the fiber take behind the bench: 179 mm), and `lo_vendor_cad.py` → [`vendor/laser-optics/out/vendor_cad.md`](vendor/laser-optics/out/vendor_cad.md) (the dump against Standa's STEP, fetched to `/tmp`: its M8 × 1.25 ports, IoU 0.995) |
 | `out/ft-0.step`, `out/ft-1.step`, `out/ft-1v.step`, `out/ft-1-thorlabs.step` | the machines as STEP assemblies |
 
 ```bash
 python desktop-lpbf/fast-track/cad/ft_model.py                      # STEP files
 python desktop-lpbf/fast-track/cad/ft_vendor.py verify              # needs the vendor files in /tmp/ft-vcad/
 python desktop-lpbf/fast-track/cad/ft_checks.py                     # out/checks.*  (11-26 min on one core)
+python desktop-lpbf/fast-track/cad/vendor/laser-optics/fetch_sources.py --no-photos   # re-fetch #348's sources, check sha256
+xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_render.py   # img/lo-*.png
+python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_keepouts.py   # out/keepouts.*: plugs, hoses, the room behind the bench
+python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_mass.py       # out/mass.*: what MK-09 carries
+python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_vendor_cad.py # out/vendor_cad.*: the dump against its maker's STEP
 python desktop-lpbf/fast-track/cad/ft_progression.py                # out/progression.*, img/progression-gantt.png
 python desktop-lpbf/fast-track/cad/ft_cassette.py                   # out/cassette.*  (~6 min)
 python desktop-lpbf/fast-track/cad/ft_cassette.py estimates         # adds the estimated openings (~2 min)
@@ -76,7 +82,7 @@ hand swap, adds a Ø25 sleeve for small loads, and re-runs every check. `build("
 | **Recoater** | Zaber X-LSM150B-E03 (152.4 mm), mid-travel at x 6.25, y 106; the hopper parks at x −64 (dose) and 76.5 (lasing), 140.5 mm of the travel, 6 mm spare each end | X-LSM100B (101.6 mm) |
 | **Hopper** | 30 × 57 × 95 mm hollow V, ~125 cm³ for the 164 g smallest load (~122 cm³), 57 mm cord blade, its clamp up the hopper's wall to z 42 (MK-28) | ~30 cm³, 46 mm blade |
 | **Gas** | slot nozzle 120 × 4 mm with a plenum fed at its center and 30 × Ø1.5 distributor holes, a 10 × 10 plenum milled from below and fed at z 8, a Ø4 deflector pin in the plenum on the feed's axis (MK-27f), and three 100 mesh 304 screens across the slot channel 4 mm after the web (MK-27e), the CFD's fix for the streaky sheet the first drawing made ([`analysis/out/cfd/ft1t3.md`](../analysis/out/cfd/ft1t3.md)); collector 125 × 6 mm with a 25 × Ø3 baffle, a rear manifold and two Ø9.5 end ports at z 8.5 (MK-27). Both are 6061 bodies split at z 2 on 2 mm PEEK base plates, which close their channels from below and are the insulating spacers the thermal FE asks for; ½ in. branches to a tee at x 88, then a ¾ in. main to a new ¾ in. bulkhead; 86 L/min | 45 × 4 mm slot, one hose |
-| **Window** | Edmund #29-606 (Ø100 × 5 mm fused silica, broadband NIR II) in a Ø120 ring, the stack held by 8 × M3 flat heads at r 55; the flange bored Ø90 about the window's center; a Ø120 cover-slide holder with a Ø92 opening for a Ø101.6 × 1.1 mm slide, 3 mm behind the window's center; the collar under the tube bored Ø80; beam tube Ø95 × Ø88, 3.5 mm behind it. The thinner glass moves the focus 1.89 mm, so the lens's working distance in the box is 298.1 mm and the head sits 1.4 mm lower | Ø50.8 × 9.53 mm V-coat, Ø44 holder |
+| **Window** | Edmund #29-606 (Ø100 × 5 mm fused silica, broadband NIR II) in a Ø120 ring, the stack held by 8 × M3 flat heads at r 55; the flange bored Ø90 about the window's center; a Ø120 cover-slide holder with a Ø92 opening for a Ø101.6 × 1.0 mm slide, 3 mm behind the window's center; the collar under the tube bored Ø80; beam tube Ø95 × Ø88, 3.5 mm behind it. The thinner glass moves the focus 1.86 mm; the head is set for 1.89 (`P["glass_head_box"]`, the 1.1 mm slide first drawn), so the lens's working distance in the box is 298.1 mm and the head sits 1.4 mm lower | Ø50.8 × 9.53 mm V-coat, Ø44 holder |
 | **Deck** | 306 × 245 × 10 mm on the box's four panel studs (298 as first drawn; the fab's 306 keeps the studs' counterbores whole), nuts in counterbores, to carry the 290 mm stage and its controller (MK-23's clamps dropped) | 245 × 245 mm on MK-23 clamps |
 | **Camera** | port at (−95, −50); an 8 mm lens over the T3 plate: 160 × 120 mm field, 39.5 µm/px across, tilt 36.6°, Scheimpflug wedge 1.7°; the 16 mm lens stays for the Ø40 and Ø25 | 16 mm lens |
 | **Swaps** | **Ø40:** its own block, plate and rod, nozzle and collector (MK-11), cup (MK-16) and 46 mm hopper (MK-08). **Ø25:** a sleeve in the Ø40 well, flanged under the block (MK-29: a Ø60 flange with 3 × M3 at r 26 and a flat at x 19.75), a Ø24.8 plate with one cartridge, and a 30 mm insert in the Ø40 hopper's outlet, for 15 g loads | |
@@ -95,8 +101,9 @@ hand swap, adds a Ø25 sleeve for small loads, and re-runs every check. `build("
   (exact booleans and python-fcl). The first run found the Ø40's arm touching the Ø40 block's leads at the stage's
   left travel end (x −70), past the Ø40's −31 park but where a homing move could go; the leads now run along x −95
   (`P["lead_x"]`), 2.1 mm clear.
-- **Opening the box:** the door swings free to 25° with the camera on it (26° with it unclipped); the beam tube's
-  half-shells slide out with no contact.
+- **Opening the box:** the door swings free to 26° with the camera on it or unclipped (#348: the latch then meets the
+  lens collar; the camera had met the old mirror-block envelope at 26°); the beam tube's half-shells slide out with
+  no contact.
 - **Swapping the bed by hand** (new, `bed_swap()`): each plate-and-rod lifts 104 mm straight out of its bore with no
   contact. The T3 block, with its nozzle and collector, comes out (60 mm up, forward to the rim's lip, then up past the
   rim) **only with the cover-slide holder off the door**: with it on, the collector hits the holder 176 mm up. The
@@ -714,13 +721,14 @@ Green: added. Blue: moved. Red: removed (faint). Grey: unchanged. The part lists
   frame. In FT-1V both cross-beams slide up 21.0 mm with the head.
 - **Optics:** the hurrySCAN hangs by its entrance face from a 12 mm flange plate (MK-09) bolted to both cross-beams
   with angle brackets, stiffened against the head's pitch by a 60 x 12 mm top flange that lies on both beams and three
-  8 mm triangular gussets between it and the plate, under the head's footprint (at y = -100.6, -15 and 15, clear of
-  the input turret at y -55). A 10 mm support plate (MK-09) lies against the head's far (+x) face, x 149.6 to 159.6,
+  8 mm triangular gussets between it and the plate, under the head's footprint (at y = -100.6, -15 and 22, clear of
+  the input turret at y -55 and, since #348, of the POWER IN plug). A 10 mm support plate (MK-09) lies against the head's far (+x) face, x 149.6 to 159.6,
   from the front cross-beam to the back one, with its own angle brackets on both beams; the head's far face has no
   published mounting points, so the plate is a pad or a strap (estimate). The ±15 V supply sits behind the back
   post. The input turret passes through a Ø52 hole in MK-09, and the 45 deg mirror block on its end sticks out toward
-  -x; the collimator comes in from -y, under the front cross-beam, and the photodiode branch (MON4) sits on the
-  block's back. The lens screws into the head (M85 x 1).
+  -x. Since #348 the block's input plate stands on its top face, as photographed, so the collimator comes straight
+  down into it, held by MK-22b. MK-09's plate has a window for the head's DB-25 and DE-9 plugs, and its top flange
+  a slot and a notch. The photodiode branch (MON4) sits on the block's back, 11 mm further out than before. The lens screws into the head (M85 x 1).
 - **Beam envelope:** chief rays from a pivot 392.9 mm above the bed (estimate, inside the process worker's 296-424 mm)
   to the Ø40 field, plus the converging beam's own half-width; with the axis offset the envelope is an oblique cone,
   Ø40.2 at the bed and centred on the plate, Ø16.7 at the tube's upper end and 4.9 mm off the tube's axis there.

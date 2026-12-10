@@ -18,6 +18,15 @@ comes out as first run: the field, the focus, the return to the core, the therma
 The openings are still the parameters' circles, placed as build() draws them;
 [`cad/ft_checks.py`](../../cad/ft_checks.py) checks the same openings with the CAD's own helper (§2).
 
+**Re-run for the 1.0 mm cover slide (#348, 2026-12-10).** The box's slide is 1.0 mm thick (`P['win_t3']['slide']`),
+not 1.1. Only the slide's upper face (z 131.0) and what the beam does above it move: the focus shift is 1.861 mm
+(was 1.892) and the lens working distance 298.06 mm (298.1 to one place, as before), the far corner's focus shifts are
+0.03 mm smaller, the openings' margins change by 0.01 mm at most, and a sooted slide's peak while scanning is 1–2 K
+warmer. The CAD still holds the box's head where 6.1 mm of glass put it (`P['glass_head_box']`, 298.09), so its focus
+sits 0.03 mm above the plate until the focus ladder sets it. §2's alternatives keep the first run's numbers: the
+script now computes them (`alternatives`, `apertures_first_drawn`) with the 1.0 mm slide, so the JSON differs from
+them by 0.01 mm (margins) to 0.1 mm (footprints).
+
 R3.x and §1.x refer to sections of [the process README](../README.md); §2 to §8 without a prefix are this note's.
 
 The conventions are R3.1's:
@@ -39,7 +48,7 @@ The conventions are R3.1's:
 - **Every opening of the final stack clears the beam by 2.2 mm or more.** Margins are a side, to 2w, over the three
   blanks, at k 0.58; k 0.86 leaves 8.7 mm or more.
   - The tightest is the window flange's Ø88 bore about the tube, at its lower face: **+2.21 mm**. Next come the inner
-    clamp ring (+2.78), the holder's lower lip (+2.89) and the flange's spigot (+3.12).
+    clamp ring (+2.79), the holder's lower lip (+2.89) and the flange's spigot (+3.13).
   - As first drawn, two openings were too tight. The holder's Ø88 lower lip had 0.26 mm, and the beam tube's Ø84
     lower spigot clipped by 0.05 mm. The CAD took this note's fixes, the holder **Ø92 at (0, −3.0)** and the tube at
     **y = −10**, and then the fab's flange redraw. The sockets this note proposed weren't needed: the flange's own
@@ -47,16 +56,16 @@ The conventions are R3.1's:
   - The CAD's own helper (`beam_need_r`) now counts the beam to 2w through the glass. At the CAD's single pivot it
     reports 1.3–3.2 mm more than this. `ft_checks.py` also runs it at both ends of the pivot range and gets +2.09 mm
     at the flange.
-- **Focus: the new stack shifts it 1.89 mm** (5 mm window + 1.1 mm slide), not 3.27 mm. **The box's lens working
+- **Focus: the new stack shifts it 1.86 mm** (5 mm window + 1.0 mm slide), not 3.27 mm. **The box's lens working
   distance becomes 298.1 mm and its FFL 346.7 mm** (−1.4 mm from the CAD's 299.5 / 348.1). FT-1V keeps the old stack
-  and 299.5.
+  and 299.5. The CAD still holds the head where the first 1.1 mm slide put it (298.09), 0.03 mm high.
 - **Back-reflection: nothing from the blanks reaches the fiber core.**
   - An off-axis return comes back tilted 2u against the fiber's mode (§4.2). At the blanks' nearest point (16 mm,
     k 0.58) that alone cuts the coupling by 10⁻²⁴.
   - A face ghost would need to start within 6.6 mm of the lens axis to put 1 µW into the core.
   - The NIR II window (≤ 1.0 % a face) makes **4 W of ghost a face at 400 W**, where the old V-coat made 1 W. These
     ghosts focus to the main beam's own 76 µm spot 7–14 mm above the lens's exit plane. From 44–48 % of the blanks'
-    area they land on the lens's nose or collar, at 80–145 µm radius: **12–40 kW/cm² at 400 W**. That is a scanned spot of
+    area they land on the lens's nose or collar, at 81–144 µm radius: **12–39 kW/cm² at 400 W**. That is a scanned spot of
     about 3 J/cm² a pass, which may mark the nose's finish over a build. Look at it after the first full-power build.
 - **Use a V-coated slide.**
   - An uncoated slide reflects 6.6 % at its two faces. The plate then gets 6.2 % less power than through a V-coated
@@ -92,7 +101,7 @@ The conventions are R3.1's:
 | `P['win_t3']['cs_id']` and `cs_c`, the holder's opening | Ø88 at (0, −4.5) | Ø92 at (0, −3.0) | 0.26 → 2.89 mm at k 0.58. Ø92 at the drawn center gives 2.26 mm. The Ø101.6 slide keeps a ledge of 4.8 mm if it moves with the opening, 3.3 mm if only the opening moves | taken (`1d1b944`) |
 | `P['win_t3']['spigot']`, the beam tube's joints | Ø84 spigots inside the Ø88 bore | the tube's ends sit in sockets, so the bore stays Ø88 end to end | the lower spigot clips by 0.05 mm | the fab's redraw instead (`d82410f`): the flange's own Ø91 × Ø88 spigot (`spigot_lo`) in a counterbore in the half-shells (`tube_cb`), the flange bored Ø88 about the tube (`flange_ir`), the collar's spigot and floor ring Ø80 (`collar_ir`): +2.21, +3.12 and +11.1 mm |
 | `P['win_t3']['tube_c']`, with the lens collar's floor hole | (0, −13) | (0, −10) | with the sockets, the tube's lower end 1.95 → 3.5 mm. The collar end keeps 15 mm | taken (`1d1b944`) |
-| `P['lens_wd']`, `P['lens_ffl']` for the box states | 299.5, 348.1 | 298.1, 346.7 (FT-1V keeps 299.5, 348.1) | 6.1 mm of glass shifts the focus 1.89 mm, not 3.27 | taken: `P['lens_wd_box']` 298.09, `P['lens_ffl_box']` 346.69 |
+| `P['lens_wd']`, `P['lens_ffl']` for the box states | 299.5, 348.1 | 298.1, 346.7 (FT-1V keeps 299.5, 348.1) | 6.1 mm of glass shifts the focus 1.89 mm, not 3.27 | taken: `P['lens_wd_box']` 298.09, `P['lens_ffl_box']` 346.69 (kept for the 1.0 mm slide: `P['glass_head_box']` 6.1) |
 | `beam_rect`, `beam_need_r` | w + 0.1 mm, pivot 392.9, no glass | 2w, both pivot ends (296 and 439), heights through the glass at t/n | they report the holder at +3.4 mm where it has +0.26 | 2w (`P['beam_clip_w']`) and the slide's and window's glass at t/n; `ft_checks.py` runs it at the CAD's pivot, 296 and 439 |
 | MK-20c, the box's Scheimpflug wedge | 2.96° (16 mm lens) | 1.7° (8 mm lens, `P['cam_f_t3']`) | the wedge angle is atan(m tan tilt) | taken: MK-20 lists a 1.7° wedge for the 8 mm lens |
 
@@ -116,7 +125,7 @@ Not CAD, for `control/`:
 - **The LINOS limit is per axis.** The datasheet gives ±θ_x,y = 17.7° and a 157 × 157 mm field. The blanks' far corner
   is 80.2 mm from the axis, which is 0.315 rad radially, more than 0.309 rad. It is still inside the square field.
   README R3.1's "lens ±0.309 rad" is the per-axis figure.
-- The 5 mm-thick window and 1.1 mm slide shift the far corner sideways by 0.35 mm (k 0.58) to 0.53 mm (k 0.86).
+- The 5 mm-thick window and 1.0 mm slide shift the far corner sideways by 0.34 mm (k 0.58) to 0.52 mm (k 0.86).
   Burning the correction grid through the stack removes this, as §1.2 says.
 - Their tangential focus at the far corner is 0.11–0.24 mm further than on the axis. That is 0.06 z_R at most.
 
@@ -137,14 +146,14 @@ The final stack (6b02246):
 | Opening (z, mm) | Drawn | Needed | Blanks, k 0.58 / 0.86 | Whole plate, k 0.58 | Best center y: needed Ø, margin |
 |---|---|---:|---:|---:|---|
 | Cover-slide holder, under the slide (125.5–130.0) | Ø92 at (0, −3.0) | 86.2 | +2.89 / +8.71 | −0.60 | −2.5: 85.8, +3.08 |
-| Cover-slide holder, over the slide (131.1–142.1) | Ø92 at (0, −3.0) | 84.7 | +3.65 / +9.25 | +0.23 | −3.0: 84.7, +3.65 |
-| Inner clamp ring (142.1–148.1) | Ø90 at (0, −6.5) | 84.4 | +2.78 / +11.18 | −0.55 | −3.9: 82.3, +3.85 |
-| Door bore (148.1–150.0) | Ø94 | 82.7 | +5.67 / +13.81 | +2.41 | −4.5: 81.0, +6.51 |
+| Cover-slide holder, over the slide (131.0–142.1) | Ø92 at (0, −3.0) | 84.7 | +3.64 / +9.24 | +0.22 | −3.0: 84.7, +3.64 |
+| Inner clamp ring (142.1–148.1) | Ø90 at (0, −6.5) | 84.4 | +2.79 / +11.18 | −0.55 | −3.9: 82.3, +3.85 |
+| Door bore (148.1–150.0) | Ø94 | 82.6 | +5.68 / +13.81 | +2.42 | −4.5: 81.0, +6.52 |
 | Window ring ledge (150.0–152.0) | Ø90 | 82.1 | +3.96 / +12.01 | +0.72 | −4.6: 80.6, +4.72 |
-| Window clear aperture (152.0–157.0) | Ø90 | 81.5 | +4.25 / +12.21 | +1.04 | −4.8: 80.1, +4.95 |
-| **Window retaining flange, bored about the tube (157.5–163.5)** | Ø88 at (0, −10) | 83.6 | **+2.21** / +13.35 | −1.00 | −5.2: 79.3, +4.37 |
-| Flange's spigot, in the tube's counterbore (163.5–166.5) | Ø88 at (0, −10) | 81.8 | +3.12 / +14.01 | −0.01 | −5.7: 77.9, +5.04 |
-| Beam tube (166.5–285.1) | Ø88 at (0, −10) | 80.8 | +3.58 / +14.34 | +0.48 | −6.0: 77.3, +5.35 |
+| Window clear aperture (152.0–157.0) | Ø90 | 81.5 | +4.26 / +12.21 | +1.04 | −4.8: 80.1, +4.95 |
+| **Window retaining flange, bored about the tube (157.5–163.5)** | Ø88 at (0, −10) | 83.6 | **+2.21** / +13.35 | −0.99 | −5.2: 79.2, +4.37 |
+| Flange's spigot, in the tube's counterbore (163.5–166.5) | Ø88 at (0, −10) | 81.8 | +3.13 / +14.02 | −0.01 | −5.7: 77.9, +5.04 |
+| Beam tube (166.5–285.1) | Ø88 at (0, −10) | 80.8 | +3.58 / +14.34 | +0.48 | −6.0: 77.3, +5.36 |
 | Lens collar's spigot (285.1–288.1) | Ø80 at (0, −10) | 57.8 | +11.09 / +14.82 | +9.32 | |
 | Lens collar's floor ring (288.1–294.1) | Ø80 at (0, −10) | 57.5 | +11.24 / +14.44 | +9.51 | |
 | Lens exit (298.1; CAD estimate) | Ø70 on the lens axis | 63.7 | +3.15 / +29.07 | +1.56 | |
@@ -186,13 +195,13 @@ The paraxial shift of a plate is t(1 − 1/n) = 0.310 t at 1070 nm.
 
 | Stack | Glass | Shift | Lens WD (296.2 + shift) | FFL |
 |---|---|---:|---:|---:|
-| Box, Ø100 stack: window 5.0 + slide 1.1 mm | 6.1 mm | **1.892 mm** | **298.1 mm** | **346.7 mm** |
-| same with a 1.0 mm slide | 6.0 mm | 1.861 mm | 298.1 mm | 346.7 mm |
+| Box, Ø100 stack: window 5.0 + slide 1.0 mm | 6.0 mm | **1.861 mm** | **298.1 mm** | **346.7 mm** |
+| as first drawn, with a 1.1 mm slide (the CAD's head height, `P['glass_head_box']`) | 6.1 mm | 1.892 mm | 298.1 mm | 346.7 mm |
 | window only | 5.0 mm | 1.551 mm | 297.8 mm | 346.4 mm |
 | FT-1V (cube) keeps the Ø50.8 × 9.53 window and slide | 10.53 mm | 3.266 mm | 299.5 mm | 348.1 mm |
 
-At the blanks' far corner the stack's tangential focus is 2.00 mm (k 0.58) to 2.14 mm (k 0.86) and the sagittal
-1.93–1.97 mm. The extra 0.04–0.24 mm is within the ±1.24 mm depth for ≤ 5 % spot growth.
+At the blanks' far corner the stack's tangential focus is 1.97 mm (k 0.58) to 2.10 mm (k 0.86) and the sagittal
+1.90–1.94 mm. The extra 0.04–0.24 mm is within the ±1.24 mm depth for ≤ 5 % spot growth.
 
 ## 4. Back-reflection and ghosts
 
@@ -200,11 +209,11 @@ At the blanks' far corner the stack's tangential focus is 2.00 mm (k 0.58) to 2.
 
 | Face (z, mm) | Coating, R a face | Reflected | Into the core, on the lens axis (bound) | Ghost focus, z |
 |---|---|---:|---:|---|
-| Slide, lower / upper (130.0 / 131.1) | uncoated fused silica, 3.37 % | 13.5 W | 12.0 / 11.8 mW | 261.9 / 263.4 |
+| Slide, lower / upper (130.0 / 131.0) | uncoated fused silica, 3.37 % | 13.5 W | 12.0 / 11.9 mW | 261.9 / 263.2 |
 | | V-coat 1064 nm, 0.25 % (as §1.5) | 1.0 W | 0.89 / 0.88 mW | |
 | | NIR II, 1.0 % | 4.0 W | 3.6 / 3.5 mW | |
 | Window #29-606, lower / upper (152.0 / 157.0) | NIR II, 1.0 % (taken at 1070 nm) | 4.0 W | 2.6 / 2.5 mW | 305.3 / 312.2 |
-| | as before: V-coat, 0.25 % | 1.0 W | 0.65 / 0.63 mW | |
+| | as before: V-coat, 0.25 % | 1.0 W | 0.65 / 0.62 mW | |
 
 | Stack transmission (4 faces) | |
 |---|---:|
@@ -286,7 +295,7 @@ the lens's nose (window faces: 47–52 % on the nose).
     grazing incidence, so it sees several times less. Where these ghosts reach the lens's nose (z 294–298) they are
     0.34–0.36 mm in radius, which is 7 kW/cm² uncoated.
   - **The window's ghosts focus at z 305 and 312**, 7.2 and 14.1 mm above the lens's exit plane. The share that misses
-    the Ø70 exit meets the nose at 80 and 144 µm radius. With the NIR II coat's 4 W that is 40 and 12 kW/cm² at 400 W,
+    the Ø70 exit meets the nose at 81 and 144 µm radius. With the NIR II coat's 4 W that is 39 and 12 kW/cm² at 400 W,
     and 25 and 8 kW/cm² at 255 W. The ghost moves with the beam at about 1.25 m/s, which gives about 3 J/cm² a pass
     from the lower face. That may mark the finish of the lens's nose over many layers. Look at it after the first
     full-power build.
@@ -335,9 +344,9 @@ The scan runs at 255 W. "At 400 W" scales the result, since the model is linear 
 | Window, 200 ppm a face | 0.041 % | 12 K, 1.89 mm (0.49) | 0.033 / 0.052 mm (0.013) | 1.2 K |
 | Window, 0.1 % a face | 0.20 % | 60 K, 8.84 mm (2.28) | 0.162 / 0.255 mm (0.066) | 5.8 K |
 | Slide, uncoated (bulk only) | 2.2 ppm | | 0.0001 / 0.0002 mm | 0.01 K |
-| Slide, V-coat, 0.1 % a face (bound) | 0.20 % | | 0.126 / 0.198 mm (0.051) | 8.7 K |
-| Slide, 1 % soot | 1 % | | 0.63 / 0.99 mm (0.26) | 43 K |
-| Slide, 2 % soot | 2 % | | 1.26 / 1.98 mm (0.51) | 87 K |
+| Slide, V-coat, 0.1 % a face (bound) | 0.20 % | | 0.126 / 0.198 mm (0.051) | 8.9 K |
+| Slide, 1 % soot | 1 % | | 0.63 / 0.99 mm (0.25) | 44 K |
+| Slide, 2 % soot | 2 % | | 1.26 / 1.98 mm (0.51) | 89 K |
 
 - **The window's lens is negligible while scanning.** The parked rows are bounds, as in §1.4: they need the beam held
   still for longer than ~0.5 s at full power.

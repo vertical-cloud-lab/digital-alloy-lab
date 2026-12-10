@@ -2,21 +2,23 @@
 
 Generated from `ft_model.py` with the gantry `P['gantry'] = "four_post_braced_front_g3"` (the g3 frame: the head's far face held from both cross-beams, the default since round 3, 2026-11-28).
 The stages are drawn from Zaber's and Thorlabs' STEP files, the box,
-head and lens from their makers' drawings (`ft_vendor.py`, `out/vendor-verify.json`); other bought parts are
+head and lens from their makers' drawings (`ft_vendor.py`, `out/vendor-verify.json`); the laser, fiber,
+collimator, the head's connectors and input stack, the lens and the dump from drawings, datasheets and the
+sellers' photos (`vendor/laser-optics/lo_parts.py`, grades in its `FIDELITY.md`, #348); other bought parts are
 envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check the maker's drawing'.
 
 ## 1. Interference and the beam, by state
 
 | State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |
 |---|---:|---:|---:|---:|---|
-| S1 | 29 | 0 | 6 | 0 | - |
-| S2 | 52 | 0 | 9 | 0 | Water-cooled beam dump, 1 kW 2.7, Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47 |
-| FT-0 | 87 | 0 | 10 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 113 | 0 | 10 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 108 | 0 | 11 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 112 | 0 | 10 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1 (bed d40) | 105 | 0 | 10 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 107 | 0 | 10 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.49 |
+| S1 | 41 | 0 | 7 | 0 | - |
+| S2 | 68 | 0 | 14 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47, Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts 23.2 |
+| FT-0 | 99 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 125 | 0 | 12 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1V | 120 | 0 | 13 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 124 | 0 | 12 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1 (bed d40) | 117 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 119 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.49 |
 
 Designed contacts (FT-1):
 
@@ -26,8 +28,10 @@ Designed contacts (FT-1):
 | Gantry uprights | Gantry knee braces, front (2) | 1312.0 | brace bolted to the post |
 | Gantry cross-beam (clamped at the head height) | Gantry braces: a diagonal per side, two knee braces at the back | 1891.4 | knee brace bolted under the cross-beam |
 | Gantry cross-beam, front (under the head plate's front end) | Gantry knee braces, front (2) | 1891.4 | knee brace bolted under the cross-beam |
-| Scan-head flange plate (MK-09) | Head-plate top flange on both cross-beams (MK-09) | 43084.8 | top flange welded to the flange plate |
-| Fibre bend restrictor | Process fibre | 563.1 | fibre in its bend restrictor |
+| hurrySCAN push-ins: water in and out, air | Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | 150.0 | plugs and tubes on the head's sockets and push-ins |
+| LINOS label | Beam-tube lens collar, clamped on the lens (MK-10) | 36.9 | #348: the lens's printed label is under the collar: note its serial before fitting MK-10 |
+| Scan-head flange plate (MK-09) | Head-plate top flange on both cross-beams (MK-09) | 38908.8 | top flange welded to the flange plate |
+| IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Keep-out: the laser's mating plugs and water hose ends | 7521.1 | plugs on the strip's sockets, hoses on the water fittings |
 | Panel studs (4, on the floor) | Stud nuts and washers in the deck's counterbores (4) | 289.5 | nut on the stud |
 | Window retaining flange (MK-02) | Window-stack screws, M3 x 12 flat head, flush (8) | 205.6 | screws |
 | Rod gland plate, 2 O-rings (MK-07) | Gland screws M5 x 25 with bonded seals (4) | 1134.9 | screws |
@@ -48,17 +52,22 @@ Designed contacts (FT-1):
 | S2 | beam tube lower spigot (Ø88) | 166.5 | 44.0 | 17.61 | 26.39 | 25.0 |
 | S2 | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 22.96 | 17.04 | 14.67 |
 | S2 | lens collar floor ring (Ø80) | 288.1 | 40.0 | 23.09 | 16.91 | 14.5 |
-| FT-1 | door bore (Ø94) | 148.1 | 47.0 | 38.56 | 8.44 | 5.55 |
-| FT-1 | inner clamp ring (Ø90) | 142.1 | 45.0 | 39.55 | 5.45 | 2.66 |
-| FT-1 | window ring ledge (Ø90) | 152.0 | 45.0 | 37.92 | 7.08 | 4.13 |
-| FT-1 | window clear aperture (Ø90) | 157.0 | 45.0 | 37.52 | 7.48 | 4.64 |
-| FT-1 | window flange, lower face (Ø88 about the tube) | 157.5 | 44.0 | 38.79 | 5.21 | 2.09 |
+| S2 | dump aperture (Ø66.3, EKSMA 990-0820) | 115.3 | 33.15 | 25.3 | 7.85 | 6.89 |
+| S2 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 18.02 | 33.98 | 29.99 |
+| S2 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 10.59 | 24.41 | 19.5 |
+| FT-1 | door bore (Ø94) | 148.1 | 47.0 | 38.56 | 8.44 | 5.56 |
+| FT-1 | inner clamp ring (Ø90) | 142.1 | 45.0 | 39.55 | 5.45 | 2.67 |
+| FT-1 | window ring ledge (Ø90) | 152.0 | 45.0 | 37.92 | 7.08 | 4.14 |
+| FT-1 | window clear aperture (Ø90) | 157.0 | 45.0 | 37.51 | 7.49 | 4.64 |
+| FT-1 | window flange, lower face (Ø88 about the tube) | 157.5 | 44.0 | 38.78 | 5.22 | 2.09 |
 | FT-1 | window flange, upper face (Ø88 about the tube) | 163.5 | 44.0 | 37.77 | 6.23 | 3.0 |
 | FT-1 | cover slide holder (Ø92) | 125.5 | 46.0 | 41.45 | 4.55 | 2.77 |
-| FT-1 | cover slide holder top (Ø92) | 142.1 | 46.0 | 40.12 | 5.88 | 4.37 |
-| FT-1 | beam tube lower spigot (Ø88) | 166.5 | 44.0 | 37.26 | 6.74 | 3.45 |
-| FT-1 | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 26.93 | 13.07 | 10.97 |
+| FT-1 | cover slide holder top (Ø92) | 142.1 | 46.0 | 40.11 | 5.89 | 4.37 |
+| FT-1 | beam tube lower spigot (Ø88) | 166.5 | 44.0 | 37.26 | 6.74 | 3.46 |
+| FT-1 | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 26.93 | 13.07 | 10.98 |
 | FT-1 | lens collar floor ring (Ø80) | 288.1 | 40.0 | 26.81 | 13.19 | 11.13 |
+| FT-1 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 25.64 | 26.36 | 20.01 |
+| FT-1 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 12.9 | 22.1 | 14.27 |
 | FT-1 (bed d40) | door bore (Ø94) | 148.1 | 47.0 | 20.28 | 26.72 | 25.48 |
 | FT-1 (bed d40) | inner clamp ring (Ø90) | 142.1 | 45.0 | 20.01 | 24.99 | 23.81 |
 | FT-1 (bed d40) | window ring ledge (Ø90) | 152.0 | 45.0 | 20.46 | 24.54 | 23.28 |
@@ -70,11 +79,82 @@ Designed contacts (FT-1):
 | FT-1 (bed d40) | beam tube lower spigot (Ø88) | 166.5 | 44.0 | 17.61 | 26.39 | 25.0 |
 | FT-1 (bed d40) | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 22.96 | 17.04 | 14.67 |
 | FT-1 (bed d40) | lens collar floor ring (Ø80) | 288.1 | 40.0 | 23.09 | 16.91 | 14.5 |
+| FT-1 (bed d40) | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 18.02 | 33.98 | 29.99 |
+| FT-1 (bed d40) | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 10.59 | 24.41 | 19.5 |
 | FT-1V | window ring ledge / flange (Ø44) | 251.8 | 22.0 | 14.01 | 7.99 | 4.63 |
 | FT-1V | window top | 261.3 | 22.0 | 12.98 | 9.02 | 5.53 |
 | FT-1V | cover slide holder (Ø44) | 130.0 | 22.0 | 17.11 | 4.89 | 3.15 |
 | FT-1V | beam tube lower spigot (Ø50) | 265.8 | 25.0 | 15.5 | 9.5 | 5.95 |
 | FT-1V | beam tube upper spigot (Ø50) | 286.5 | 25.0 | 13.27 | 11.73 | 7.9 |
+| FT-1V | LINOS exit: ring round the protective glass (Ø104) | 299.5 | 52.0 | 17.87 | 34.13 | 30.13 |
+| FT-1V | LINOS entrance: clear aperture (Ø70, datasheet) | 368.6 | 35.0 | 10.44 | 24.56 | 19.64 |
+
+
+**The scan field each aperture passes** (#348): the largest round field, centered on the bed's field, whose scanned beam clears each opening, at the CAD's pivot and over the 296-439 mm range (pivots below an opening skipped). The smallest in each state is the field to set as the scan card's limit: S2 Ø62.1; FT-1 Ø111.5; FT-1 (bed d40) Ø106; FT-1V Ø49. Where the bed's own field is wider than that (FT-1's three blanks: corners at Ø113.3 round their center), it still passes as the rectangle it is (the aperture table above), so its limit there is that rectangle, not a circle. The LINOS lens's own field is 157 x 157 mm, so a command to its full field would put the beam on the window stack and the tube.
+
+| state | element | height_above_bed_mm | opening_d_mm | field_d_max_mm | field_d_max_over_pivot_range_mm | bed_field_d_mm |
+|---|---|---|---|---|---|---|
+| S2 | door bore (Ø94) | 148.1 | 94.0 | 125.7 | 121.8 | 40.0 |
+| S2 | inner clamp ring (Ø90) | 142.1 | 90.0 | 118.2 | 115.0 | 40.0 |
+| S2 | window ring ledge (Ø90) | 152.0 | 90.0 | 120.0 | 116.3 | 40.0 |
+| S2 | window clear aperture (Ø90) | 157.0 | 90.0 | 120.7 | 116.8 | 40.0 |
+| S2 | window flange, lower face (Ø88 about the tube) | 157.5 | 88.0 | 129.0 | 124.6 | 40.0 |
+| S2 | window flange, upper face (Ø88 about the tube) | 163.5 | 88.0 | 130.4 | 125.6 | 40.0 |
+| S2 | cover slide holder (Ø92) | 125.5 | 92.0 | 108.3 | 106.0 | 40.0 |
+| S2 | cover slide holder top (Ø92) | 142.1 | 92.0 | 110.4 | 107.6 | 40.0 |
+| S2 | beam tube lower spigot (Ø88) | 166.5 | 88.0 | 131.1 | 126.1 | 40.0 |
+| S2 | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 162.7 | 140.8 | 40.0 |
+| S2 | lens collar floor ring (Ø80) | 288.1 | 80.0 | 165.2 | 142.0 | 40.0 |
+| S2 | dump aperture (Ø66.3, EKSMA 990-0820) | 115.3 | 66.3 | 62.2 | 62.1 | 40.0 |
+| S2 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 314.6 | 223.4 | 40.0 |
+| S2 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 730.1 | 270.4 | 40.0 |
+| FT-1 | door bore (Ø94) | 148.1 | 94.0 | 139.4 | 126.5 | 113.3 |
+| FT-1 | inner clamp ring (Ø90) | 142.1 | 90.0 | 128.3 | 116.8 | 113.3 |
+| FT-1 | window ring ledge (Ø90) | 152.0 | 90.0 | 136.1 | 122.9 | 113.3 |
+| FT-1 | window clear aperture (Ø90) | 157.0 | 90.0 | 137.7 | 125.2 | 113.3 |
+| FT-1 | window flange, lower face (Ø88 about the tube) | 157.5 | 88.0 | 124.5 | 111.5 | 113.3 |
+| FT-1 | window flange, upper face (Ø88 about the tube) | 163.5 | 88.0 | 129.4 | 115.2 | 113.3 |
+| FT-1 | cover slide holder (Ø92) | 125.5 | 92.0 | 125.3 | 120.3 | 113.3 |
+| FT-1 | cover slide holder top (Ø92) | 142.1 | 92.0 | 127.4 | 124.6 | 113.3 |
+| FT-1 | beam tube lower spigot (Ø88) | 166.5 | 88.0 | 131.9 | 117.2 | 113.3 |
+| FT-1 | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 179.7 | 157.8 | 113.3 |
+| FT-1 | lens collar floor ring (Ø80) | 288.1 | 80.0 | 182.2 | 159.0 | 113.3 |
+| FT-1 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 297.6 | 206.4 | 113.3 |
+| FT-1 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 713.1 | 253.4 | 113.3 |
+| FT-1 (bed d40) | door bore (Ø94) | 148.1 | 94.0 | 125.7 | 121.8 | 40.0 |
+| FT-1 (bed d40) | inner clamp ring (Ø90) | 142.1 | 90.0 | 118.2 | 115.0 | 40.0 |
+| FT-1 (bed d40) | window ring ledge (Ø90) | 152.0 | 90.0 | 120.0 | 116.3 | 40.0 |
+| FT-1 (bed d40) | window clear aperture (Ø90) | 157.0 | 90.0 | 120.7 | 116.8 | 40.0 |
+| FT-1 (bed d40) | window flange, lower face (Ø88 about the tube) | 157.5 | 88.0 | 129.0 | 124.6 | 40.0 |
+| FT-1 (bed d40) | window flange, upper face (Ø88 about the tube) | 163.5 | 88.0 | 130.4 | 125.6 | 40.0 |
+| FT-1 (bed d40) | cover slide holder (Ø92) | 125.5 | 92.0 | 108.3 | 106.0 | 40.0 |
+| FT-1 (bed d40) | cover slide holder top (Ø92) | 142.1 | 92.0 | 110.4 | 107.6 | 40.0 |
+| FT-1 (bed d40) | beam tube lower spigot (Ø88) | 166.5 | 88.0 | 131.1 | 126.1 | 40.0 |
+| FT-1 (bed d40) | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 162.7 | 140.8 | 40.0 |
+| FT-1 (bed d40) | lens collar floor ring (Ø80) | 288.1 | 80.0 | 165.2 | 142.0 | 40.0 |
+| FT-1 (bed d40) | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 314.6 | 223.4 | 40.0 |
+| FT-1 (bed d40) | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 730.1 | 270.4 | 40.0 |
+| FT-1V | window ring ledge / flange (Ø44) | 251.8 | 44.0 | 84.2 | 61.5 | 40.0 |
+| FT-1V | window top | 261.3 | 44.0 | 90.5 | 65.3 | 40.0 |
+| FT-1V | cover slide holder (Ø44) | 130.0 | 44.0 | 54.6 | 49.0 | 40.0 |
+| FT-1V | beam tube lower spigot (Ø50) | 265.8 | 50.0 | 95.2 | 68.1 | 40.0 |
+| FT-1V | beam tube upper spigot (Ø50) | 286.5 | 50.0 | 121.5 | 82.8 | 40.0 |
+| FT-1V | LINOS exit: ring round the protective glass (Ø104) | 299.5 | 104.0 | 314.6 | 223.4 | 40.0 |
+| FT-1V | LINOS entrance: clear aperture (Ø70, datasheet) | 368.6 | 70.0 | 730.2 | 270.4 | 40.0 |
+
+
+**Process fiber** (#348): routed from the laser's rear strip to the collimator; IPG's minimum bend radius is 100 mm laid without tension and 200 mm under tension (user guide P21-010078 p. 92):
+
+| state | length_mm | bends | min_R_mm | unstressed_ok | stressed_ok | spare_at_5m_mm | high_run_above_bench_mm |
+|---|---|---|---|---|---|---|---|
+| S1 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False | 2930.9 | 1145.8 |
+| S2 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False | 2930.9 | 1145.8 |
+| FT-0 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False | 2930.9 | 1145.8 |
+| FT-1 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False | 2930.9 | 1145.8 |
+| FT-1V | 2091.5 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False | 2908.5 | 1168.2 |
+
+
+The spare fiber is drawn as a keep-out coil (R 150) hung on the riser behind the laser. Nothing holds the riser or the high run yet: see `vendor/laser-optics/out/keepouts.md` for the room they take behind the bench.
 
 ## 2. Recoater and piston travel
 
@@ -200,13 +280,13 @@ designed contacts and the cord on the block top are left out.
 | Rod-end block: clamp, lead pocket, AE face (MK-15) | Rod gland plate, 2 O-rings (MK-07) | 3.0 | 5.0 |
 | Rod-end block: clamp, lead pocket, AE face (MK-15) | Gland screws M5 x 25 with bonded seals (4) | 3.0 | 5.0 |
 
-**Box door (FT-1) opened about its hinges, with the layer camera on its post** (axis est. at y 192.7, z 150.0; the beam tube's centre section off): free to **25.0 deg**, the front edge then 124.8 mm up.
+**Box door (FT-1) opened about its hinges, with the layer camera on its post** (axis est. at y 192.7, z 150.0; the beam tube's centre section off): free to **26.0 deg**, the front edge then 129.5 mm up.
 
-First contact at 26.0 deg:
+First contact at 27.0 deg:
 
 | pose | mover | part |
 |---|---|---|
-| 26.0 | Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1) | hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos) |
+| 27.0 | Quarter-turn latch | Beam-tube lens collar, clamped on the lens (MK-10) |
 
 **Box door (FT-1) opened about its hinges, with the camera unclipped** (axis est. at y 192.7, z 150.0; the beam tube's centre section off): free to **26.0 deg**, the front edge then 129.5 mm up.
 
@@ -355,4 +435,4 @@ Pump speed (1 L/s effective) and base pressures are estimates; the floor is set 
 | cube (FT-1V) | 0.675 | still air | 25-36 | 61 | 50.0 |
 | cube (FT-1V) | 0.675 | fan | 8-11 | 36 | 50.0 |
 
-Run time 794 s.
+Run time 711 s.

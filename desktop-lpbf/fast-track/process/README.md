@@ -337,11 +337,11 @@ through a Ø100 window stack in the box. [`optics_t3.py`](optics_t3.py) reads `P
   spigot). **Re-run on that stack, every opening has at least 2.21 mm**, the least at the flange's lower face.
   `ft_model.beam_need_r` now counts 2w through the glass: at its one pivot it reports 1.3–3.2 mm more, and
   `cad/ft_checks.py` also runs it at both pivot ends (+2.09 at the flange).
-- **Focus:** 6.1 mm of glass shifts it 1.89 mm, not 3.27. The box's lens WD becomes 298.1 mm (FFL 346.7). FT-1V keeps
-  299.5.
+- **Focus:** 6.0 mm of glass (the 1.0 mm slide, #348) shifts it 1.86 mm, not 3.27. The box's lens WD becomes 298.1 mm
+  (FFL 346.7); the CAD keeps the head where 6.1 mm put it (298.09), 0.03 mm high. FT-1V keeps 299.5.
 - **Back-reflection:** nothing from the blanks reaches the fiber core. An off-axis return is also tilted 2u against the
   fiber's mode, which §1.5 left out for the faces: 10⁻²⁴ at 16 mm.
-  - The NIR II window's 4 W ghosts a face (at 400 W) focus 7–14 mm above the lens's exit, 12–40 kW/cm² on its nose.
+  - The NIR II window's 4 W ghosts a face (at 400 W) focus 7–14 mm above the lens's exit, 12–39 kW/cm² on its nose.
   - **Use a V-coated slide.** An uncoated one costs 6.6 % of the power and focuses 13.5 W ghosts inside the beam tube.
 - **Thermal lens of the Ø100 window, scanning at 400 W:** 0.05–0.25 mm (≤ 0.07 z_R). A sooted slide is still the risk:
   2.0 mm at 2 %.

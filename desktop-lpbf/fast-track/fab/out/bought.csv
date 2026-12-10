@@ -12,7 +12,7 @@ item,qty,size_or_length_mm,where,source
 corner brackets 30 series (2 per joint),24,,"base frame (8), support posts (16)",estimate
 corner brackets 45-to-30 (2 per joint),8,,cross-beams to the four posts,estimate
 foot plates for the 45 mm front posts,2,,ft_model's front-post foot brackets,estimate; catalogue part
-"drop-in T-nuts M6, 30 series",40,,"frame, MK-09c/d, MK-15a, MK-22b",estimate
+"drop-in T-nuts M6, 30 series",38,,"frame, MK-09c/d, MK-15a",estimate
 "drop-in T-nuts M5, 30 series",16,,spares,estimate
 "toggle clamps (draw latches), small, stainless",4,,"two per beam-tube centre section (MK-10a, MK-10b)","catalogue part, PN not read"
 12 mm post (M6 / M4) and right-angle post clamp,1,,camera post and arm (MK-20),"Thorlabs class, PN not read"

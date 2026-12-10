@@ -58,6 +58,8 @@ def tslot45(p0, axis, L):
         s = s.rotate(V(0, 0, 0), V(1, 0, 0), -90)
     return s.translate(V(*p0))
 import ft_vendor as VEN  # noqa: E402
+sys.path.insert(0, str(HERE / "vendor" / "laser-optics"))
+import lo_parts as LO  # noqa: E402  (#348: the laser source and beam path, reconstructed; FIDELITY.md)
 
 V = cq.Vector
 IN = 25.4
@@ -110,9 +112,15 @@ P = dict(
     # --- optics: LINOS 4401-288-000-20 (datasheet: WD 296.2, FFL 344.8, Ø118/119.8); hurrySCAN (20/30 drawing) ---
     lens_wd=299.5, lens_ffl=348.1, lens_d=119.8, lens_l=48.6, efl=254.4,   # datasheet WD 296.2 / FFL 344.8 + 3.27 mm
                                  # focus shift from the window (9.53) and cover slide (1.0) in the beam (process worker)
-    head=(206.9, 140.0, 180.0), head_obj_x=57.3, head_side=(84.9, 55.1), head_disp=30.4, head_in_z=43.5,
+    head=(206.9, 140.0, 180.0), head_obj_x=57.3, head_side=(84.9, 55.1), head_disp=29.88, head_in_z=43.5,
+                                 # head_disp: SCANLAB's hurrySCAN 25 page (2026-12-10; was 30.4, interpolated)
     pivot=348.1 + 20.5 + 24.3,   # chief-ray pivot: the lens nose top + the mean of its recommended mirror distances (est.;
                                  # the process worker's range is 296-424 mm above the focus)
+    laser_at=(-613.7, -130.0),    # #348: the 6U chassis' center x and its front panel's face y (it faces -y); its
+                                  # handles 15 mm behind FT-1V's pump, which keeps its place in front of it
+    fiber_R=145.0, fiber_lead=150.0,   # #348: the process fiber's bend radius (IPG: >= 100 unstressed) and straight lead
+    fiber_coil=(150.0, 10.0),          # #348: the spare fiber's coil: radius, bundle radius (drawn as a keep-out)
+    laser="L1",                  # #348: "L1" the YLR-400-SM-EOS, "L1b" the backup YLR-200-SM-EOS (same 6U chassis)
     axis_off=(0.0, -30.0),       # lens axis 30 mm in front of the plate centre: no specular return into the fibre core
                                  # (process worker, 2026-11-27); the head, lens, input stack and collar follow it
     win_c={"box": (0.0, -11.0), "cube": (0.0, -21.0)},   # window stack centres: where the scanned cone crosses them
@@ -144,7 +152,10 @@ P = dict(
     post=45.0, front_post_gap=25.0, knee=120.0,   # post size; front posts this far in front of the front rail; knee brace
     knee_front=80.0,              # front knee braces ("four_post_braced_front"): clear of the collimator
     head_flange=60.0, head_gussets_y=(-10.0, 40.0, 90.0),   # MK-09's top flange depth (-x) on both beams, gusset positions
-    head_gussets_y_g2=(-100.6, -15.0, 15.0),     # "four_post_braced_front_g2": under the head, down to the plate's bottom
+    head_gussets_y_g2=(-100.6, -15.0, 22.0),     # "four_post_braced_front_g2": under the head, down to the plate's bottom
+                                                  # (#348: the third moved from 15 to 22, off the POWER IN plug)
+                                                  # (#348: were -100.6, -15, 15; the real input stack's plate takes
+                                                  # -118..-60 and the sockets' plugs -3..14, so two moved: #350 FEA)
     # --- monitoring (MON parts; positions chosen here, checked in ft_checks) ---
     cam_xy=(-70.0, -55.0),        # layer camera port, front-left of the window stack (upstream of the plume): box door
     cam_xy_cube=(-100.0, -50.0),  # on the cube's top plate: further out, so its sight lines pass outside the drop tube
@@ -235,9 +246,10 @@ P["deck_box"] = (-181.0, 125.0)              # the box deck (S1..FT-1) along x: 
 P["win_t3"] = dict(c=(0.0, -6.5), cs_c=(0.0, -3.0), tube_c=(0.0, -10.0),     # box: the stack for the T3 plate (S2 on)
                    window=(100.0, 5.0), ca=90.0,      # Edmund #29-606: Ø100 x 5 Corning 7980, NIR II coat, 90 mm clear
                    ring_or=60.0, ring_ir=45.0, door_bore_r=47.0,   # ring Ø120: clear of the door's latch at the front
-                   cs_id=92.0, cs_or=60.0, slide=(101.6, 1.1),   # holder Ø92 at y -3: 2.9 mm a side at the worst pivot
+                   cs_id=92.0, cs_or=60.0, slide=(101.6, 1.0),   # holder Ø92 at y -3: 2.9 mm a side at the worst pivot
                                                                  # (Ø88 at y -4.5 had 0.26; process/out/ft1t3-optics.md
-                                                                 # §2); Ø4 in. x 1.1 mm V-coated cover slide (est.)
+                                                                 # §2); Ø4 in. x 1.0 slide, uncoated, as bought (parts.csv
+                                                                 # L8b: Esco P140040); drawn 1.1 thick until #348
                    tube_ir=44.0, tube_or=47.5, spigot=(43.5, 3.0))   # beam tube Ø88 bore at y -10 (was -13: its Ø84
                                                                  # lower spigot clipped the beam by 0.05 mm); spigots
                                                                  # stay inside the bore, so the half-shells still slide
@@ -259,9 +271,14 @@ P["lead_x"] = -95.0      # box states: the well block's heater and TC leads run 
                          # travel, -70 to 82.5, so homing at either end clears them); the cube keeps x -85
 P["cam_xy_t3"] = (-95.0, -50.0)              # box camera port: out past the Ø120 window ring (22.5 mm clear)
 N_FS = 1.4496                                # fused silica at 1070 nm
-P["focus_shift_box"] = (P["win_t3"]["window"][1] + P["win_t3"]["slide"][1]) * (1 - 1 / N_FS)   # 1.89 mm (5 + 1.1 mm)
-P["lens_wd_box"] = 296.2 + P["focus_shift_box"]        # 298.09: the box's thinner window (the cube keeps 299.5: 9.53 + 1.0)
-P["lens_ffl_box"] = 344.8 + P["focus_shift_box"]       # 346.69
+P["focus_shift_box"] = (P["win_t3"]["window"][1] + P["win_t3"]["slide"][1]) * (1 - 1 / N_FS)   # 1.86 mm (5 + 1.0 mm)
+P["glass_head_box"] = 6.1    # the box's head height was set for 5 + 1.1 mm of glass (1.89 mm of shift), and the
+                             # gantry's and the beam tube's pieces (fab/) are cut to it. With the 1.0 mm slides bought
+                             # (#348) the focus sits 0.03 mm (0.01 z_R) above the powder plane; commissioning's focus
+                             # ladder, which steps the plate height, takes it up
+P["lens_wd_box"] = 296.2 + P["glass_head_box"] * (1 - 1 / N_FS)    # 298.09: the box's thinner window (the cube keeps
+                                                                    # 299.5: 9.53 + 1.0)
+P["lens_ffl_box"] = 344.8 + P["glass_head_box"] * (1 - 1 / N_FS)   # 346.69
 P["beam_clip_w"] = 2.0       # apertures count the converging beam to twice its 1/e2 radius, as the optics check does
                              # (process/out/ft1t3-optics.md); round 3 counted it to w + 0.1 mm
 P["cam_f_t3"] = 8.0                          # FT-1's lens for the 112 x 51 plate (16 mm for FT-0's Ø40)
@@ -374,7 +391,7 @@ MADE = {
              "into MK-14, carries the X-LSM100B)",
     "MK-02": "window stack, 6061. Box (S2 on): Ø120 window ring with a Ø100 seat for Edmund #29-606 (Ø100 x 5 fused "
              "silica), retaining flange bored Ø88 about the beam tube's center with its Ø91 spigot, 8 M3 flat heads at r 55, Ø120 inner clamp ring, "
-             "cover-slide holder with a Ø92 opening for a Ø101.6 x 1.1 slide. Cube (FT-1V): the round-2 Ø50.8 stack, "
+             "cover-slide holder with a Ø92 opening for a Ø101.6 x 1.0 slide. Cube (FT-1V): the round-2 Ø50.8 stack, "
              "the Ø44 holder and its drop tube",
     "MK-03": "Ø40 well block, 80 x 80 x 40 mm 6061, Ø40.00 bore, four Ø6.1 x 21 heater holes and a TC hole from -x, "
              "overflow slot (FT-0, FT-1V; a hand swap on FT-1)",
@@ -404,7 +421,9 @@ MADE = {
     "MK-20": "camera post, clamp and Scheimpflug wedges: 1.7 deg (8 mm lens, FT-1's T3 plate) and 3.4 deg (16 mm lens, "
              "FT-0 and the Ø40 or Ø25 swaps) in the box, 2.3 deg in the cube",
     "MK-21": "light ports: window rings on the box's left and front walls; bores in the cube's left plate and door",
-    "MK-22": "coaxial branch adapter: cage-cube plate on the head flange, collimator saddle",
+    "MK-22": "coaxial branch adapter: cage-cube plate on the head flange; collimator adapter (MK-22b, #348: a 56 x 56 "
+             "x 8 flange on the input plate's 4 x M4 round its port (44 mm square), a Ø42 slit sleeve bored to the "
+             "collimator's measured diameter, an M4 clamp; fab/parts.py mk22_adapter())",
     "MK-23": "dropped with FT-1T3: the box's 306 mm deck (MK-01) sits on the panel studs with its nuts in counterbores",
     "MK-24": "T3 well block, 136 x 91 x 40 mm 6061: 112.2 x 51.2 R5 bore, four Ø6.1 x 21 heater holes from the end "
              "faces (two each end, 35.55 mm either side of the plate's center), TC hole from -x, overflow slot at +x "
@@ -422,6 +441,8 @@ MADE = {
     "MK-29": "Ø25 set for small loads (15 g): sleeve in the Ø40 well with a Ø60 flange (flat at x 19.75, 3 x M3), Ø24.8 "
              "substrate disc and heater plate, and a 30 mm outlet insert for the Ø40's hopper (MK-08)",
     "MK-30": "T3 overflow cup, 6061 (machined, 10.4 x 61 outside), under the block's +x slot",
+    "MK-31": "S2 dump stand (#348): Ø100 x 6 plate on three Ø12 x 22 legs and an M6 spacer, the legs clocked between "
+             "the banjos' barbs, the banjo bolts' heads 2 mm above the plate, each over a Ø16 hole through it",
 }
 
 # Monitoring parts (MON numbers; product suggestions, prices for the lead to read). first = first state that has it.
@@ -460,6 +481,8 @@ TITLES = {
     "FT-1V": "FT-1V  the same cassette in a 12 in. vacuum cube, pump-purge",
 }
 
+
+FIBER = {}   # #348: the process fiber's route per state (bends, radii, length), filled by build()
 
 # --------------------------------------------------------------------------------------------------
 # Derived geometry
@@ -516,7 +539,7 @@ def beam_radius(z_rel):
 
 def air_height(state, z_rel):
     """Height above the bed with the glass below it counted at t/n (air-equivalent), for the chief rays' convergence
-    over the T3 plate: the cover slide and, above it, the window (box: 1.1 + 5 mm; cube: 1.0 + 9.53 mm)."""
+    over the T3 plate: the cover slide and, above it, the window (box: 1.0 + 5 mm; cube: 1.0 + 9.53 mm)."""
     L = levels(state)
     cube = state == "FT-1V"
     slide_t, win_t = (1.0, P["window_t"]) if cube else (P["win_t3"]["slide"][1], P["win_t3"]["window"][1])
@@ -937,15 +960,29 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     # ---------------- optics (S1 on): hurrySCAN hung by its entrance face, LINOS lens, coax cube, collimator, laser ----
     lax, lay = P["axis_off"]                          # lens axis (x, y)
     AX = V(lax, lay, hb)
-    hd = VEN.scanlab_hurryscan25().translate(AX)
-    add("SCANLAB hurrySCAN 25 (20/30 housing, drawing)", hd, C["head"], "L3", "optics")
-    add("LINOS F-Theta-Ronar f = 254 mm (datasheet)", VEN.linos_ftheta_254().translate(AX), C["lens"], "L4",
+    # #348: the head as delivered (SN 28805): housing to SCANLAB's drawing; sockets and push-ins where the drawing and
+    # the seller's photos put them (vendor/laser-optics/lo_parts.py, FIDELITY.md)
+    h25 = LO.hurryscan25()
+    add("SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)", h25["body"].translate(AX), C["head"], "L3",
         "optics")
+    add("hurrySCAN sockets on the entrance face: DIGITAL_IN (DB-25), POWER IN (DE-9)", h25["connectors"].translate(AX),
+        C["ss"], "L3", "optics")
+    add("hurrySCAN push-ins: water in and out, air", h25["fittings"].translate(AX), C["water"], "L3", "optics")
+    add("hurrySCAN labels: type plate, SCAN check, socket names", h25["labels"].translate(AX), C["white"], "L3", "optics")
+    add("Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's)", h25["keepout"].translate(AX),
+        C["cable"], "", "keepout", opacity=0.35)
+    lens_, lens_lbl = LO.linos_4401_288()
+    add("LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)", lens_.translate(AX), C["lens"], "L4", "optics")
+    add("LINOS label", lens_lbl.translate(AX), C["white"], "L4", "optics")
     xe = lax - P["head_obj_x"]                        # entrance face
     y_in, z_in = lay - P["head_disp"], hb + P["head_in_z"]   # input beam axis (est.)
     fl_x0, fl_x1 = xe - 12.0, xe
     fl = box(fl_x0, fl_x1, (y_f + h) if four else (lay - P["head_side"][0]), ry[1] - h, hb + 5, hb + 125)
     fl = fl.cut(cyl(26.0, (fl_x0 - 1, y_in, z_in), "x", 14))                  # the input turret passes through
+    # #348: a window for the head's DIGITAL_IN and POWER IN and their plugs (SCANLAB's own flange leaves that corner
+    # open); MK-09 is #350's, so fab MK-09a still needs it
+    yk = lay + P["head_side"][1] + LO.HS25["conn_y"]
+    fl = fl.cut(box(fl_x0 - 1, fl_x1 + 1, yk - 13.0, yk + 16.0, hb + 76.0, hb + 126.0))  # + the socket names (+y)
     add("Scan-head flange plate (MK-09)", fl, C["alu"], "MK-09", "optics")
     ang = [box(fl_x0 - 40, fl_x0, ry[1] - h - 40, ry[1] - h, z_beam - 15, z_beam - 11),
            box(fl_x0 - 4, fl_x0, ry[1] - h - 40, ry[1] - h, z_beam - 15, z_beam + 15),
@@ -959,11 +996,18 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     if four and front_braced:                         # FEA 4c addendum: the head nodded on the 12 mm plate (67 Hz)
         zt_ = z_beam + h                              # top faces of both cross-beams
         tf = box(fl_x0 - P["head_flange"], fl_x1, y_f - h, ry[1] + h, zt_, zt_ + 12.0)
+        # #348: the head's POWER IN socket sits under this flange and the collimator's adapter (vertical, over the input
+        # plate) passes its -x edge: a slot over the sockets' plugs (a 9 mm bridge left at the -x edge) and a notch for
+        # the adapter's sleeve (#350 to re-check)
+        yk_ = lay + P["head_side"][1] + LO.HS25["conn_y"]
+        tf = tf.cut(box(fl_x0 - P["head_flange"] + 9.0, fl_x1 + 1, yk_ - 12.0, yk_ + 12.0, zt_ - 1, zt_ + 13.0))
+        tf = tf.cut(box(fl_x0 - P["head_flange"] - 1, fl_x0 - P["head_flange"] + 10.0, y_in - 26.0, y_in + 26.0,
+                        zt_ - 1, zt_ + 13.0))
         add("Head-plate top flange on both cross-beams (MK-09)", tf, C["alu"], "MK-09", "optics")
         gs = []
         # g2 (FEA on e5e894a: the head swung on the plate's free lower part): gussets under the head's footprint, run
         # down to the plate's bottom edge, 8 mm thick; y -100.6 sits between the front bracket and the mirror block,
-        # and -55 is taken by the input turret
+        # and -55 is taken by the input turret; #348: 22 clears the POWER IN plug (was 15)
         gy, gt, zb_g = ((P["head_gussets_y_g2"], 4.0, hb + 5.0) if g2 else (P["head_gussets_y"], 5.0, zt_ - 55.0))
         for yg in gy:                                 # clear of the input turret and mirror block (y -95..-25)
             tri = (cq.Workplane("XZ").polyline([(fl_x0, zt_), (fl_x0 - P["head_flange"] + 5, zt_), (fl_x0, zb_g)])
@@ -979,38 +1023,89 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                 fb += [box(xf0 + 10, xf0 + 50, ya, yb_, z_beam - 15, z_beam - 11),
                        box(xf0 + 10, xf0 + 14, ya, yb_, z_beam - 15, z_beam + 15)]
             add("Far-side support angle brackets (MK-09)", comp(fb), C["alu_dark"], "MK-09", "optics")
-    # the unit's input stack (by eye from the seller's photos): focusing turret and a 45 deg mirror block; the beam comes
-    # in from -y. With a short-pass dichroic in place of the input mirror, the melt-pool light passes straight through
-    # the block to the photodiode on its back face (MON4).
-    tur, mblk = VEN.hurryscan_input_stack()
-    add("hurrySCAN input turret (focusing lens; by eye from listing photos)", tur.translate(AX), C["alu"], "L3",
-        "optics")
-    add("hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)", mblk.translate(AX),
+    # #348: the unit's input stack as photographed (lo_parts.input_stack): base plate, focusing turret, a 45 deg mirror
+    # block square to the housing with the mirror's kinematic mount on its chamfer, and an input plate on the block's
+    # top face whose Ø35 port faces up (clock 90 deg): the beam comes down into the block, parallel to the objective.
+    # Moved 12 mm out from the head's face onto MK-09's outer face (MK-09 covers the face where the base plate sat).
+    # With a short-pass dichroic in place of the input mirror, the melt-pool light passes straight through the block
+    # and out through the mirror mount's oval window (MON4).
+    st = LO.input_stack()
+    SX = AX + V(-(fl_x1 - fl_x0), 0, 0)               # the stack's frame: the head's, 12 mm out (-x)
+    add("hurrySCAN input turret (focusing lens) and its base plate (listing photos)",
+        comp([st["base"], st["turret"]]).translate(SX), C["alu"], "L3", "optics")
+    add("hurrySCAN 45 deg input-mirror block (listing photos; square to the housing)", st["block"].translate(SX),
         C["alu"], "L3", "optics")
-    xb1 = xe - VEN.HS_IN["turret"][1]
+    add("hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 3 spring screws", st["mount"].translate(SX),
+        C["ss"], "L3", "optics")
+    add("hurrySCAN input plate (Ø35 port, facing up) and gusset", st["plate"].translate(SX), C["alu"], "L3",
+        "optics")
+    s_, u_, v_ = st["axes"]
+    xb1 = xe - (fl_x1 - fl_x0) - VEN.HS_IN["turret"][1]
     xbm = xb1 - VEN.HS_IN["block"][0] / 2                                    # the mirror's x
     xb0 = xb1 - VEN.HS_IN["block"][0]
     yb0 = y_in - VEN.HS_IN["block"][1] / 2
-    coll = cyl(20, (xbm, yb0 - 110, z_in), "y", 110)
-    add("Collimator (L2 if the fibre has none)", coll, C["ss"], "L2", "optics")
-    # IPG YLR-400-SM-EOS: 19 in. rack chassis (seller's label photo), 4U and 600 deep (est.); fibre out of the front
-    las = box(-800, -350, -170 + 30, 390 - 30, zb, zb + 177.8).fuse(box(-362, -350, -170, 390, zb, zb + 177.8))
-    add("IPG YLR-400-SM-EOS, 19 in. rack chassis (4U, depth est.)", las, C["laser"], "L1", "optics")
-    add("Fibre bend restrictor", cyl(9, (-350, 120, zb + 120), "x", 110), C["black"], "L1", "optics")
-    fxr = -335.0 if four else -300.0                  # outside the left posts and the left diagonal
-    fib = polyline_pipe([(-241, 120, zb + 120), (fxr, 120, zb + 140), (fxr, 120, 300.0 + dz), (fxr, -100, z_in - 30),
-                         (fxr, -205, z_in), (-240, -230, z_in), (xbm, -230, z_in), (xbm, yb0 - 110, z_in)], 3.0)
-    add("Process fibre", fib, C["fiber"], "L1", "optics")
+    pp, pd_ = st["port"]                                                     # the port on the plate's outer face
+    port = V(*pp) + SX
+    dB = V(*pd_)                                                             # the beam's way in (-u)
+    eyc = dB.cross(s_)
+    add("Collimator adapter on the input plate's port (MK-22b)", LO.place(LO.collimator_adapter(), port.toTuple(), s_,
+                                                                          eyc), C["alu_dark"], "MK-22b", "optics")
+    cbody, cboot, ctail = LO.ipg_collimator()
+    co = port + dB * -3.0                                                    # its output face on the adapter's lip
+    add("Collimator (IPG, affixed to the process fiber; Ø27 est.: measure on arrival)",
+        LO.place(cbody, co.toTuple(), s_, eyc), C["ss"], "L1", "optics")
+    add("Collimator strain relief (fiber boot)", LO.place(cboot, co.toTuple(), s_, eyc), C["black"], "L1", "optics")
+    tail = co + dB * ctail[2]                                                # where the fiber leaves the boot
+    # IPG YLR-400-SM-EOS (#348): IPG's 6U water-cooled 19 in. chassis (the seller's photos, IPG's cabinet table), 647 mm
+    # deep with its rear block and handles, so it stands at the bench's left end turned to face the operator (-y);
+    # its process fiber, mains, signals and water leave the back (+y), the fiber from the strip at the chassis' +x side
+    yl = LO.ylr_sm_6u(P["laser"])
+    lpid = yl["spec"]["pid"]
+    lx, ly = P["laser_at"]
+    lzx, lzy = (0, 1, 0), (-1, 0, 0)                                         # chassis x -> +y, chassis y -> -x
+    add(f"IPG {yl['spec']['model']}, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+        LO.place(yl["body"], (lx, ly, zb), lzx, lzy), C["laser"], lpid, "optics")
+    add("Fibre bend restrictor (ribbed, at the chassis' rear strip)", LO.place(yl["restrictor"], (lx, ly, zb), lzx, lzy),
+        C["black"], lpid, "optics")
+    add("IPG labels: warnings, model, type plate", LO.place(yl["labels"], (lx, ly, zb), lzx, lzy), C["yellow"], lpid,
+        "optics")
+    add("Keep-out: the laser's mating plugs and water hose ends", LO.place(yl["keepout"], (lx, ly, zb), lzx, lzy),
+        C["cable"], "", "keepout", opacity=0.35)
+    fe, _ = yl["fiber_exit"]
+    p0 = V(lx - fe[1], ly + fe[0], zb + fe[2])                               # the restrictor's end, the fiber going +y
+    Rf = P["fiber_R"]
+    p5 = tail + (dB * -1.0) * (P["fiber_lead"] + Rf)                         # the last bend's corner, over the boot (+u)
+    # out of the strip rearward, up, forward over the laser, across to the head and down into the collimator: four
+    # 90 deg bends at fiber_R, fiber_lead straight out of the boot
+    fib, FIB_INFO = LO.filleted_path([p0.toTuple(), (p0.x, p0.y + Rf + 5.0, p0.z), (p0.x, p0.y + Rf + 5.0, p5.z),
+                                      (p0.x, p5.y, p5.z), p5.toTuple(), tail.toTuple()], [Rf] * 4,
+                                     yl["spec"]["cable_d"] / 2)
+    add("Process fibre", fib, C["fiber"], lpid, "optics")
+    # #348: the spare fiber. IPG's single-mode fibers come 5, 10, 15 or 20 m long and L1's listing doesn't say which:
+    # at 5 m, 2.9 m is spare, coiled loosely at R 150 (3 turns, a bundle about Ø20), hung on the riser behind the
+    # laser, clear of the drawn fiber (a longer fiber adds turns, not width). Nothing holds it or the high run yet.
+    rc, rb = P["fiber_coil"]
+    zr0, zr1 = p0.z + Rf, p5.z - Rf                                          # the riser's straight part
+    cc = V(p0.x - rc - rb - yl["spec"]["cable_d"] / 2 - 2.0, p0.y + Rf + 5.0, (zr0 + zr1) / 2)
+    add(f"Keep-out: the process fiber's spare coil (a 5 m fiber: {(5000.0 - FIB_INFO['length_mm']) / 1000:.1f} m, "
+        f"R {rc:g}), hung on its riser behind the laser", cq.Solid.makeTorus(rc, rb, cc, V(0, 1, 0)), C["fiber"], "",
+        "keepout", opacity=0.35)
+    FIBER[state] = dict(FIB_INFO, start=[round(v, 1) for v in p0.toTuple()], end=[round(v, 1) for v in tail.toTuple()],
+                        spare_at_5m_mm=round(5000.0 - FIB_INFO["length_mm"], 1),
+                        coil=dict(center=[round(v, 1) for v in cc.toTuple()], R=rc, bundle_r=rb, plane="x-z"),
+                        high_run_above_bench_mm=round(p5.z - zb, 1))
     add("PC with the RTC4 (or RTC5) (tower, est.)", box(420, 590, -20, 400, zb, zb + 380), C["black"], "C1", "bench")
     ysu = (ry[1] + hp + 5, ry[1] + hp + 35) if g3 else (ry[1] - hp - 30, ry[1] - hp)   # g3: behind the back post
     add("+-15 V supply for the head (DIN, est.)", box(ux[1] - hp - 60, ux[1] - hp, ysu[0], ysu[1],
                                                      hb + 10, hb + 100), C["alu_dark"], "L6", "optics")
-    ys_ = lay - P["head_side"][0]
-    hcab = polyline_pipe([(xe + 22, ys_ - 12.5, hb + 156), (xe + 22, ys_ - 60, hb + 156), (xe + 22, ys_ - 90, hb + 230)], 4.0)
+    yk = lay + P["head_side"][1] + LO.HS25["conn_y"]   # #348: from the sockets' plugs on the entrance face (route #352's)
+    hcab = polyline_pipe([(xe - 57.0, yk, hb + 140), (xe - 75.0, yk, hb + 200), (xe - 75.0, yk + 60, hb + 240)], 4.0)
     add("Head cables and hoses (DB-9, DB-25, water, air)", hcab, C["cable"], "L7", "optics")
     if monitoring and mon("MON4"):
-        pd = [tube(15.25, 12.7, (xb0 - 55, y_in, z_in), "x", 55),                       # SM1 tube: filters + lens
-              box(xb0 - 55 - 23, xb0 - 55, y_in - 25, y_in + 25, z_in - 35.5, z_in + 35.5)]  # PDA36A2 (est. 71 x 50 x 23)
+        xm4 = xb0 - 11.0     # #348: past the mirror's kinematic mount on the block's chamfer (8-14 mm clears it and the
+                             # left diagonal brace); #353: an SM1 adapter on the mount's oval window closes the gap
+        pd = [tube(15.25, 12.7, (xm4 - 55, y_in, z_in), "x", 55),                       # SM1 tube: filters + lens
+              box(xm4 - 55 - 23, xm4 - 55, y_in - 25, y_in + 25, z_in - 35.5, z_in + 35.5)]  # PDA36A2 (est. 71 x 50 x 23)
         add("Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B, pinhole, PDA36A2 (MON4)", comp(pd),
             C["thor"], "MON4", "monitoring")
 
@@ -1052,11 +1147,46 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Guide-laser target stand (MK-18)", st, C["alu_dark"], "MK-18", "cassette")
         add("Anodised target, 80 x 80 x 3 mm", box(-40, 40, -40, 40, -3.0, 0.0), C["target"], "MK-18", "cassette")
     if state == "S2":
-        d = cyl(40, (0, 0, L["deck_top"]), "z", 50).cut(cyl(12, (0, 0, L["deck_top"] + 30), "z", 21))
-        add("Water-cooled beam dump, 1 kW (EKSMA 990-0820 class, envelope)", d, C["black"], "L9", "cassette")
-        w = polyline_pipe([(30, 25, L["deck_top"] + 25), (90, 60, L["deck_top"] + 20),
-                           (xc + P["box_in"][0] / 2 - 5, 60, L["deck_top"] + 20)], 3.0, smooth=True)
+        # #348: EKSMA 990-0820 (Standa's 10BDWC01-2) from the maker's CAD (Ø80 x 140, Ø66 aperture up; lo_vendor_cad.py),
+        # a banjo in each of its M8 x 1.25 ports under its back (Parker 34982-8-4 on a 3 mm spacer and an M8 x 1.25 x 20
+        # bolt: 20 mm deep, the barbs 9 under the back so the 1/4 in. Push-Lok hose, Ø12.7, clears it), on a 28 mm stand
+        # (MK-31) so its top stays under the cover-slide holder; the calorimetric check (L9): a thermocouple
+        # tee in each line and the flowmeter in the return, outside the box on the bench in front of the PC, both lines
+        # leaving toward the bench's front edge for the chiller (L10). The lines at their OD, each bend at Parker's
+        # minimum radius: 1/4 in. Push-Lok (Ø12.7, R 65) to a 1/4 x 3/8 reducer in the box, 3/8 in. (Ø15.9, R 75) on;
+        # the reducer (its barbs in the hoses, its collar within the 3/8 in. OD) isn't drawn
+        E = LO.EKS
+        zd = L["deck_top"] + E["stand"][1] + E["stand"][2]                    # the dump's back face
+        dm = LO.eksma_990_0820()
+        add("Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)",
+            dm["body"].translate(V(0, 0, zd)), C["black"], "L9", "cassette")
+        add("Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), "
+            "in its ports", dm["barbs"].translate(V(0, 0, zd)), C["ss"], "L9", "cassette")
+        add("Dump stand (MK-31)", LO.dump_stand().translate(V(0, 0, zd)), C["alu"], "MK-31", "cassette")
+        xw = xc + P["box_out"][0] / 2                                         # the box's right wall (outside)
+        (_, od4, R4), (_, od6, R6) = LO.PUSHLOK["-4"], LO.PUSHLOK["-6"]       # 1/4 and 3/8 in. Push-Lok: OD, min bend R
+        zh = zd + LO._banjo_z()[1]                                            # the barbs' level
+        zs, zr = zb + 40.0, zb + 75.0                                         # the supply and return runs on the bench
+        xs_, xr_ = xw + 95.0, xw + 145.0                                       # their drops (x)
+        xq, yr = 100.0, 115.0                       # the 1/4 x 3/8 reducers (x, in the box) and the return's run (y)
+        t0, t1 = (V(*LO.banjo_tip(bx)) + V(0, 0, zd) for bx in E["barb"])     # the banjos' barb ends (axis, +30)
+        runs = [LO.filleted_path([t1.toTuple(), (xq, 0, zh)], [], od4 / 2),                          # supply, 1/4 in.
+                LO.filleted_path([(xq, 0, zh), (xs_, 0, zh), (xs_, 0, zs), (xs_, -280, zs)], [R6, R6], od6 / 2),
+                LO.filleted_path([t0.toTuple(), (0, yr, zh), (xq, yr, zh)], [R4], od4 / 2),          # return, 1/4 in.
+                LO.filleted_path([(xq, yr, zh), (xr_, yr, zh), (xr_, yr, zr), (xr_, -280, zr)], [R6, R6], od6 / 2)]
+        yts, ytr, yfm = -135.0, -20.0, -150.0                 # the supply's tee, the return's tee and flowmeter (y)
+        w = comp([h.translate(V(0, 0, zd)) for h in LO.banjo_hoses()] + [r[0] for r in runs])   # the hoses' ends too
+        w = w.cut(*[box(x - 20, x + 20, y - h, y + h, z - 20, z + 20)                # each hose ends on its barb
+                    for x, y, z, h in ((xs_, yts, zs, LO.inline_bare("tee")), (xr_, ytr, zr, LO.inline_bare("tee")),
+                                       (xr_, yfm, zr, LO.inline_bare("flow")))])
         add("Dump water lines", w, C["water"], "L9", "cassette")
+        fm = LO.place(LO.flowmeter(), (xr_, yfm, zr), (0, -1, 0), (1, 0, 0))  # 121 long with its barbs
+        add("Flowmeter, 0.5-5 L/min, Gems FT-110 173931 on two Parker 126HBL-6-6 barbs, in the dump's return line", fm,
+            C["blue"], "L9", "cassette")
+        tees = comp([LO.place(LO.tc_tee(), (xs_, yts, zs), (0, -1, 0), (1, 0, 0)),         # in (supply)
+                     LO.place(LO.tc_tee(), (xr_, ytr, zr), (0, -1, 0), (1, 0, 0))])         # out (return)
+        add("Thermocouple tees, Parker 2203P-4 on two 125HBL-6-4 barbs, an Omega TC-T-NPT-U-72 probe in each, in and out",
+            tees, C["ss"], "L9", "cassette")
 
     # ---------------- enclosure: the box (S2, FT-0, FT-1): Saginaw SCE-16EL1208SSLP lid-up ----------------
     bx, by, bz = P["box_in"]
