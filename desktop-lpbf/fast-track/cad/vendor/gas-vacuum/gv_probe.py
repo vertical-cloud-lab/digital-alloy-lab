@@ -12,7 +12,9 @@ what-if for a fitting with a longer end. gv_checks' combination wrench is 12 af 
 --crowfoot tries an open crowfoot of the hex's size (gv_checks' head thickness, its drive 0.9 af + 8 mm from the hex's
 axis) on a 3/8 in. drive: no extension, 3 in. or 6 in. (Ø16), along the hex's axis away from the way it points, then a
 ratchet (head Ø38 x 24, handle 190 x 18 x 12, a fist at its end) with its handle at 12 angles to the crowfoot. Held
-rigid, the set has to turn the nut through 60 degrees (a straight open end re-seats every 60), in 5-degree steps.
+rigid, the set has to turn the nut through 60 degrees (a straight open end re-seats every 60), in 5-degree steps. The
+crowfoot may touch the part it grips; the extension, ratchet and fist may not. --reach=<mm> and --head=<mm> set the
+crowfoot's drive distance from the hex's axis and the ratchet head's diameter.
 """
 import math
 import sys
@@ -23,40 +25,52 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 EXT_MM = (0.0, 76.2, 152.4)            # 3/8 in. drive: no extension, 3 in., 6 in.
+TOOL = dict(reach=None, head=38.0)     # the crowfoot's drive from the hex's axis (None: 0.9 af + 8), the ratchet head's Ø
 
 
 def _crowfoot(C, af, t, ext, psi):
+    """(the crowfoot itself, which grips the hex; the extension, ratchet and fist, which mustn't touch its part)."""
     import cadquery as cq
     V = cq.Vector
-    d = 0.9 * af + 8.0
+    d = TOOL["reach"] or 0.9 * af + 8.0
+    rh = TOOL["head"] / 2
 
-    def build():
+    def jaw():
         hw = 1.1 * af
         head = cq.Solid.makeBox(d + 14.0 + 0.65 * af, 2 * hw, t, V(-0.65 * af, -hw, -t / 2))
         mouth = cq.Solid.makeBox(1.25 * af + 1.0, 1.04 * af, t + 2.0, V(-0.65 * af - 1.0, -0.52 * af, -t / 2 - 1.0))
-        s = head.cut(mouth)
-        z = -t / 2
+        return head.cut(mouth).clean()
+
+    def drive():
+        z = -t / 2 - 0.5
+        s = None
         if ext > 0:
-            s = s.fuse(cq.Solid.makeCylinder(8.0, ext, V(d, 0, z - ext), V(0, 0, 1)))
+            s = cq.Solid.makeCylinder(8.0, ext, V(d, 0, z - ext), V(0, 0, 1))
             z -= ext
-        s = s.fuse(cq.Solid.makeCylinder(19.0, 24.0, V(d, 0, z - 24.0), V(0, 0, 1)))
+        hd = cq.Solid.makeCylinder(rh, 24.0, V(d, 0, z - 24.0), V(0, 0, 1))
+        s = hd if s is None else s.fuse(hd)
         zc = z - 12.0
         arm = cq.Solid.makeBox(190.0, 18.0, 12.0, V(d, -9.0, zc - 6.0))
         fist = cq.Solid.makeBox(60.0, 30.0, 24.0, V(d + 130.0, -15.0, zc - 30.0))
         arm = arm.fuse(fist).rotate(V(d, 0, 0), V(d, 0, 1), psi)
         return s.fuse(arm).clean()
-    return C._tool(("crowfoot", round(af, 2), round(t, 2), ext, psi), build)
+    return (C._tool(("crowfoot jaw", round(af, 2), round(t, 2), d), jaw),
+            C._tool(("crowfoot drive", round(af, 2), round(t, 2), ext, psi, d, rh), drive))
 
 
 def crowfoot(C, scene, h, c, a, own):
     t = max(min(0.3 * h.af + 2.5, h.h - 1.0), 2.0)
     e1 = C._perp(a)
-    cand = scene.near(c, 450.0, own)
+    cand = scene.near(c, 450.0, own)                     # the jaw grips the hex: its own part left out
+    cand_all = scene.near(c, 450.0, lambda nm: False)    # the drive and ratchet mustn't touch even that
     for ext in EXT_MM:
         best = []
         for psi in range(0, 360, 30):
-            tool = _crowfoot(C, h.af, t, ext, float(psi))
-            hits = [C.Scene.hits(tool, C._frame(a, math.radians(i * 5.0), e1), c, cand) for i in range(72)]
+            jaw, drv = _crowfoot(C, h.af, t, ext, float(psi))
+            hits = []
+            for i in range(72):
+                R = C._frame(a, math.radians(i * 5.0), e1)
+                hits.append(C.Scene.hits(jaw, R, c, cand) + C.Scene.hits(drv, R, c, cand_all))
             free = [not x for x in hits]
             wins = [i * 5 for i in range(72) if all(free[(i + j) % 72] for j in range(13))]
             bl = {}
@@ -111,5 +125,10 @@ def main(state, prefix, back=0.0, crow=False):
 
 if __name__ == "__main__":
     sys.path.insert(0, str(HERE.parents[1]))
-    args = [x for x in sys.argv[1:] if x != "--crowfoot"]
+    for x in sys.argv[1:]:
+        if x.startswith("--reach="):
+            TOOL["reach"] = float(x.split("=")[1])
+        elif x.startswith("--head="):
+            TOOL["head"] = float(x.split("=")[1])
+    args = [x for x in sys.argv[1:] if not x.startswith("--")]
     main(args[0], args[1], float(args[2]) if len(args) > 2 else 0.0, "--crowfoot" in sys.argv)
