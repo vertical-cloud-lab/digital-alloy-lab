@@ -37,7 +37,7 @@ flowchart LR
     G07["G-07 room O2, OX-6: its alarm relay opens K4"]
   end
   T3 -->|"3/8 in. tube"| BF["3/8 in. bulkhead, left wall"]
-  subgraph BOX["Box (FT-0, FT-1); in FT-1V the cube's KF25 tube feedthroughs"]
+  subgraph BOX["Box (FT-0, FT-1), or in FT-1V the cube with KF25 tube feedthroughs"]
     BF --> NZ["slot nozzle MK-27 (Ø40 bed: MK-11a)"] --> COL["collector MK-27c (Ø40 bed: MK-11b, line 1 only)"]
     COL -->|"3/8 in. stub, SS-810-6-6"| B1["1/2 in. bulkhead, right wall"]
     COL -->|"3/8 in. stub, SS-810-6-6"| B2["1/2 in. bulkhead, back wall (Ø40: capped)"]
