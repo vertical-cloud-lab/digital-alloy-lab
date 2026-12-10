@@ -291,7 +291,7 @@ D50), so it doesn't arch.
 The line tube takes about four turns from empty to fill its funnel; after that it runs at **133 mg/rev** at 120 rpm
 (L2, turns 7–15; ~106 if the twin's quarter applies to it too), in two surges per turn.
 
-Is that rate set by the parcel size? With parcels 8× the particle instead of 11× (M2: 2.7× as many parcels, 8.5 across the exit) the tube fills a little faster, 38 mg in its first turn against 30, and runs 5–8 % higher in turns 4–6 (127, 132 and 133 mg against L2's 118, 123 and 127). <!-- M2 check --> So the rate converges in parcel size to within the twin's other errors, and the start-up's shape, the part the line depends on, is the same at both.
+Is that rate set by the parcel size? With parcels 8× the particle instead of 11× (M2: 2.7× as many parcels, 8.5 across the exit) the tube fills a little faster, 38 mg in its first turn against 31, and then converges. Against the same run at CG 11 (M3: no deck, 8 turns), M2 is 8 % higher in turn 4 (127 against 118 mg), 3 % in turn 5 and 2 % in turn 6 (133 against 131). So the rate converges in parcel size, and the start-up's shape, the part the line depends on, is the same at both.
 
 | case | tube | rpm | turns | first turn (mg) | running (mg/rev) | parcels across the exit |
 |---|---|---|---|---|---|---|
@@ -300,13 +300,13 @@ Is that rate set by the parcel size? With parcels 8× the particle instead of 11
 | L1 | A2, laying a line | 60 | 3.5 | 187 | **289** (rig: 231) | ~6 |
 | M1 | line tube (Ø10, 2 starts, Ø2.5 exit), from empty | 120 | 2 | 30 | (50 ± 7: start-up only) | 6.2 |
 | L2 | line tube, laying a line | 120 | 15.5 | 30 | **133** (turns 7–15) | 6.2 |
-| M3 | line tube, no deck | 120 | 8 | <!-- M3a --> | <!-- M3 --> | 6.2 |
-| M2 | line tube at CG 8 (refinement) | 120 | 6 | 38 | 127, 132, 133 in turns 4–6 (L2 at CG 11: 118, 123, 127) | 8.5 |
+| M3 | line tube, no deck | 120 | 8 | 31 | 126–134 in turns 5–8 | 6.2 |
+| M2 | line tube at CG 8 (refinement) | 120 | 6 | 38 | 127, 132, 133 in turns 4–6 (M3 at CG 11: 118, 128, 131) | 8.5 |
 
 ![Calibration](analysis/doser-line/out/dem_calibration.png)
 
 *Mass out of the exit against revolutions, and the rate in 5 ms windows: the rig's one surge per turn (as the rig
-shows) and the line tube's steadier, smaller flow.*
+shows), and the line tube's steadier, smaller flow filling its funnel over four turns, at CG 11 (M3) and CG 8 (M2).*
 
 ### 2.2 The line on the moving deck
 
@@ -344,8 +344,10 @@ after a build's first starts from a primed tube (L3, L4: six turns, a 1 s stop, 
 bridge carries on.
 
 The primed restart (L3) answers how a real line starts. After six turns, a 1 s stop and a restart, the tube gives
-99 mg in its first turn and then 136–146 mg/rev (143 on average; L2's 133 may be lower because its 2.4 mm ridge, laid
-at 8 mm/s, crowds the exit 5 mm above it <!-- M3 check -->). So even from a primed tube the flow takes about a turn to come up: the
+99 mg in its first turn and then 136–146 mg/rev, 143 on average against 130–137 in L2's later turns. That is not
+L2's 2.4 mm ridge, laid at 8 mm/s, crowding the exit 5 mm above it: with no deck at all, M3 gives the same 126–134 by
+turns 5–8. A primed tube, its powder settled during the stop, probably just runs 5–10 % fuller. Even from a primed
+tube, the flow takes about a turn to come up: the
 funnel drains ~46 mg while the tube is stopped, and the flights have to refill it. On the line that is an 11 mm
 start-up, plus a 12 mm run-out at the far end from the afterflow; in between the line is even to the twin's counting
 noise at every bin width, its lowest millimeter 0.91 of the mean.

@@ -37,7 +37,10 @@ def calib(names):
         O = dd.load_outflow(wd)
         t, m = O[:, 0] - meta["cfg"]["settle_s"], O[:, 1] * 1e6
         rev = t / meta["period_s"]
-        ax[0].plot(rev, m, color=COL[k], label=f"{n}: {r['after_first_quarter_mg_per_rev']:.0f} mg/rev")
+        pr = r.get("per_rev_mg") or []
+        lab = (f"{n}: {np.mean(pr[-2:]):.0f} mg/rev in its last two turns" if len(pr) >= 4
+               else f"{n}: {r['after_first_quarter_mg_per_rev']:.0f} mg/rev over the run")
+        ax[0].plot(rev, m, color=COL[k], label=lab)
         sel = (rev > 0) & (rev < meta["run_s"] / meta["period_s"])
         rate = np.gradient(m[sel], t[sel]) * meta["period_s"]
         ax[1].plot(rev[sel], rate, color=COL[k], lw=0.8, alpha=0.9)
