@@ -111,6 +111,13 @@ SOURCES = {
         "32cee8b880ad811cb87895b949cfa154757ab7eab10f49204d1a59544abaac08",
         "Parker catalog 4400 US, 82 Series, p. B-198: 34982-8-4 DIN metric banjo, R 8 mm, 1/4 in. hose, A 36, B 16; "
         "AM-03 banjo bolt M8x1, hex 12"),
+    "parker_pushlok": (
+        "B4480-B176_PushLok_UK.pdf",
+        "https://project-cms-rpc-endcap.web.cern.ch/RPC/Services/HiLumiPhase3/Cooling/Modification%20to%20RE2%20Flexibles/"
+        "B4480-B176%20PushLok%20UK.indb.pdf",
+        "8020af97005b0adffca76baadda698575e045da548820a90b799c9c541ea6b0c",
+        "Parker Push-Lok Hoses and Fittings (CERN's copy), p. 9: 801PLUS-4 ID 6.4, OD 12.7, min bend R 65; 801PLUS-6 "
+        "ID 9.5, OD 15.9, R 75 (804, 821FR, 836 the same OD at 1/4 and 3/8 in.)"),
     "parker_pipe": (
         "3501E-J.pdf",
         "https://www.wilson-company.com/images/document/FSC/3501E-J.pdf",

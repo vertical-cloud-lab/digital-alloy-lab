@@ -1148,8 +1148,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Anodised target, 80 x 80 x 3 mm", box(-40, 40, -40, 40, -3.0, 0.0), C["target"], "MK-18", "cassette")
     if state == "S2":
         # #348: EKSMA 990-0820 (Standa's 10BDWC01-2) from the maker's CAD (Ø80 x 140, Ø66 aperture up; lo_vendor_cad.py),
-        # a banjo in each of its M8 x 1.25 ports under its back (Parker 34982-8-4 on an M8 x 1.25 bolt: 16 mm deep), on a
-        # 28 mm stand (MK-31) so its top stays under the cover-slide holder; the calorimetric check (L9): a thermocouple
+        # a banjo in each of its M8 x 1.25 ports under its back (Parker 34982-8-4 on a 3 mm spacer and an M8 x 1.25 x 20
+        # bolt: 20 mm deep, the barbs 9 under the back so the 1/4 in. Push-Lok hose, Ø12.7, clears it), on a 28 mm stand
+        # (MK-31) so its top stays under the cover-slide holder; the calorimetric check (L9): a thermocouple
         # tee in each line and the flowmeter in the return, outside the box on the bench in front of the PC, both lines
         # leaving toward the bench's front edge for the chiller (L10)
         E = LO.EKS
@@ -1157,14 +1158,15 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         dm = LO.eksma_990_0820()
         add("Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)",
             dm["body"].translate(V(0, 0, zd)), C["black"], "L9", "cassette")
-        add("Dump banjos, Parker 34982-8-4 on M8 x 1.25 banjo bolts (Brakequip BQ8077), in its ports",
-            dm["barbs"].translate(V(0, 0, zd)), C["ss"], "L9", "cassette")
+        add("Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), "
+            "in its ports", dm["barbs"].translate(V(0, 0, zd)), C["ss"], "L9", "cassette")
         add("Dump stand (MK-31)", LO.dump_stand().translate(V(0, 0, zd)), C["alu"], "MK-31", "cassette")
         xw = xc + P["box_out"][0] / 2                                         # the box's right wall (outside)
         zl = zd - 12.0
         xs_, xr_ = xw + 95.0, xw + 145.0                                       # supply and return runs (x)
         t0, t1 = (V(*LO.banjo_tip(bx)) + V(0, 0, zd) for bx in E["barb"])     # the banjos' barb ends (axis, +30)
-        w = comp([polyline_pipe([t1.toTuple(), (90, 0, zl), (110, 45, zl), (xw + 65, 45, zl), (xs_, 45, L["under"] - 20),
+        w = comp([h.translate(V(0, 0, zd)) for h in LO.banjo_hoses()] +        # the hoses' ends at their OD, on the barbs
+                 [polyline_pipe([t1.toTuple(), (90, 0, zl), (110, 45, zl), (xw + 65, 45, zl), (xs_, 45, L["under"] - 20),
                                  (xs_, 45, zb + 40), (xs_, -200, zb + 40)], 3.5, smooth=True),
                   polyline_pipe([t0.toTuple(), (0, 75, zl), (xw + 30, 75, zl), (xw + 50, 75, L["under"] - 20),
                                  (xw + 50, 75, zb + 75), (xr_, 75, zb + 75), (xr_, -200, zb + 75)], 3.5, smooth=True)])

@@ -104,9 +104,9 @@
      "why": "plugs on the strip's sockets, hoses on the water fittings"
     },
     {
-     "a": "Dump banjos, Parker 34982-8-4 on M8 x 1.25 banjo bolts (Brakequip BQ8077), in its ports",
+     "a": "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports",
      "b": "Dump water lines",
-     "volume_mm3": 5.8,
+     "volume_mm3": 572.8,
      "why": "hoses on the banjos' barbs"
     },
     {
@@ -155,7 +155,7 @@
      "clearance_mm": 22.47
     },
     {
-     "part": "Dump banjos, Parker 34982-8-4 on M8 x 1.25 banjo bolts (Brakequip BQ8077), in its ports",
+     "part": "Dump banjos, Parker 34982-8-4 on 3 mm spacers and M8 x 1.25 x 20 banjo bolts (Stafford M8x1.25-SBBP), in its ports",
      "clearance_mm": 23.2
     },
     {
@@ -3382,5 +3382,5 @@
    "stage_limit_C": 50.0
   }
  ],
- "runtime_s": 709
+ "runtime_s": 703
 }

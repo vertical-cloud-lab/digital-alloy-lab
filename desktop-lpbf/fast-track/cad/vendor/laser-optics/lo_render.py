@@ -75,10 +75,9 @@ GROUPS = {
              ("Water-cooled beam dump", "Dump", "Flowmeter", "Thermocouple tees"), ("Deck plate", "Saginaw"),
              [((0.8, -1.0, 0.75), 1.0)],
              "EKSMA 990-0820 beam dump and the calorimetric check (L9), S2",
-             "after: the dump from the maker's CAD (Standa 10BDWC01-2: the spike in its cone, six screws, M8 x 1.25 ports) "
-             "with a Parker banjo in each port (M8 x 1.25 bolts) on a 28 mm stand (MK-31); an Omega type-T probe in a tee in "
-             "each line, the Gems FT-110 "
-             "flowmeter on Parker barbs in the return, all off the PC's footprint"),
+             "after: the dump from the maker's CAD (Standa 10BDWC01-2), a Parker banjo on a 3 mm spacer in each port with "
+             "its 1/4 in. hose's end (Ø12.7), on MK-31; a type-T probe in a tee in each line, the Gems FT-110 flowmeter "
+             "in the return"),
 }
 
 
@@ -234,12 +233,14 @@ def dump_figure():
              ([mk("dump, its lowest 30 mm", d["body"].intersect(cq.Solid.makeBox(200, 200, 30, cq.Vector(-100, -100, 0))),
                   "#59626b"),
                mk("banjos", cq.Compound.makeCompound(LO.dump_banjos()), "#b9c3cc"),
+               mk("hoses", cq.Compound.makeCompound(LO.banjo_hoses()), "#3a7fc1"),
                mk("MK-31", LO.dump_stand(), "#d9dee3")], (1.0, 1.0, 0.24),
-              [((30.0 + LO.BANJO["B"] + 1.0, 0.0, -5.0), "Parker 34982-8-4: 1/4 in. barb to 36"),
-               ((36.0, 0.0, -13.0), "M8 x 1.25 x 16 banjo bolt, hex 12"),
-               ((5.0, 5.0, -0.5), "copper washers 8 x 14 x 1"),
-               ((0.0, LO.BANJO["B"] + 1.0, -5.0), "the axis port's banjo, to +y"),
-               ((36 * math.cos(math.radians(45)), 36 * math.sin(math.radians(45)), -14.0), "MK-31's legs: 16 used of 22")]))
+              [((30.0 + LO.BANJO["B"] - 2.0, 0.0, -9.0 + 3.5), "Parker 34982-8-4"),
+               ((30.0 + LO.BANJO["hose"][1], 0.0, -9.0), "1/4 in. Push-Lok hose, Ø12.7"),
+               ((6.0, 0.0, -20.0), "M8 x 1.25 x 20 bolt, hex 12"),
+               ((30.0 + 4.95, -4.95, -2.5), "3 mm spacer, copper washers"),
+               ((0.0, LO.BANJO["hose"][1], -9.0 + 6.35), "axis port's hose: 2.65 under the face"),
+               ((50 * math.cos(math.radians(45)), 50 * math.sin(math.radians(45)), -25.0), "MK-31: 20 used of 22")]))
     rows = []
     for parts, dv, lab in views:
         lo, hi = bbox(parts)
@@ -264,7 +265,8 @@ def dump_figure():
                     "Our model (lo_parts.eksma_990_0820, the maker's straight fittings): it holds all of Standa's STEP and "
                     "differs from it only by the water passages inside, 2.6 cm³ (IoU 0.995; lo_vendor_cad.py -> "
                     "out/vendor_cad.md). Left: a half section; middle: the back face; right: S2's banjos (Parker 34982-8-4 "
-                    "on M8 x 1.25 bolts, grade B) on MK-31, the dump cut 30 mm up")
+                    "on 3 mm spacers and M8 x 1.25 x 20 bolts, grade B) with their hoses' ends (1/4 in. Push-Lok, Ø12.7) "
+                    "on MK-31, the dump cut 30 mm up")
     path = IMG / "lo-dump-cad.png"
     Image.fromarray(out).save(path, optimize=True)
     print(path.relative_to(REPO), flush=True)
