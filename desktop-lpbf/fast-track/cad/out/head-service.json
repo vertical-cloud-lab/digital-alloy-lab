@@ -7,7 +7,7 @@
    "blocked_at_mm": 12.0,
    "mover": "Collimator (L2 if the fibre has none)",
    "part": "Gantry cross-beam, front (under the head plate's front end)",
-   "overlap_mm3": 65.3
+   "overlap_mm3": 57.9
   },
   {
    "route": "A2 the same with the collimator off the mirror block first",
@@ -15,28 +15,28 @@
    "travel_mm": 160.0,
    "nearest": [
     {
-     "mover": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
-     "part": "Head far-side support plate, between both cross-beams (MK-09)",
-     "min_gap_mm": 1.0,
-     "at_mm": 126.0
-    },
-    {
-     "mover": "Head-plate top flange on both cross-beams (MK-09)",
+     "mover": "Flange-to-beam angle brackets (MK-09)",
      "part": "Gantry cross-beam (clamped at the head height)",
-     "min_gap_mm": 2.0,
-     "at_mm": 2.0
-    },
-    {
-     "mover": "Head-plate top flange on both cross-beams (MK-09)",
-     "part": "Gantry cross-beam, front (under the head plate's front end)",
-     "min_gap_mm": 2.0,
-     "at_mm": 2.0
+     "min_gap_mm": 0.83,
+     "at_mm": 30.0
     },
     {
      "mover": "Flange-to-beam angle brackets (MK-09)",
+     "part": "Gantry cross-beam, front (under the head plate's front end)",
+     "min_gap_mm": 0.83,
+     "at_mm": 30.0
+    },
+    {
+     "mover": "Scan-head flange plate (MK-09)",
      "part": "Gantry cross-beam (clamped at the head height)",
-     "min_gap_mm": 2.0,
-     "at_mm": 32.0
+     "min_gap_mm": 0.83,
+     "at_mm": 100.0
+    },
+    {
+     "mover": "Scan-head flange plate (MK-09)",
+     "part": "Gantry cross-beam, front (under the head plate's front end)",
+     "min_gap_mm": 0.83,
+     "at_mm": 100.0
     }
    ]
   },
@@ -95,7 +95,7 @@
    "blocked_at_mm": 12.0,
    "mover": "Collimator (L2 if the fibre has none)",
    "part": "Gantry cross-beam, front (under the head plate's front end)",
-   "overlap_mm3": 65.3
+   "overlap_mm3": 57.9
   },
   {
    "route": "A2 the same with the collimator off the mirror block first",
@@ -103,28 +103,28 @@
    "travel_mm": 160.0,
    "nearest": [
     {
-     "mover": "SCANLAB hurrySCAN 25 (20/30 housing, drawing)",
-     "part": "Head far-side support plate, between both cross-beams (MK-09)",
-     "min_gap_mm": 1.0,
-     "at_mm": 126.0
-    },
-    {
-     "mover": "Head-plate top flange on both cross-beams (MK-09)",
+     "mover": "Flange-to-beam angle brackets (MK-09)",
      "part": "Gantry cross-beam (clamped at the head height)",
-     "min_gap_mm": 2.0,
-     "at_mm": 2.0
-    },
-    {
-     "mover": "Head-plate top flange on both cross-beams (MK-09)",
-     "part": "Gantry cross-beam, front (under the head plate's front end)",
-     "min_gap_mm": 2.0,
-     "at_mm": 2.0
+     "min_gap_mm": 0.83,
+     "at_mm": 30.0
     },
     {
      "mover": "Flange-to-beam angle brackets (MK-09)",
+     "part": "Gantry cross-beam, front (under the head plate's front end)",
+     "min_gap_mm": 0.83,
+     "at_mm": 30.0
+    },
+    {
+     "mover": "Scan-head flange plate (MK-09)",
      "part": "Gantry cross-beam (clamped at the head height)",
-     "min_gap_mm": 2.0,
-     "at_mm": 32.0
+     "min_gap_mm": 0.83,
+     "at_mm": 100.0
+    },
+    {
+     "mover": "Scan-head flange plate (MK-09)",
+     "part": "Gantry cross-beam, front (under the head plate's front end)",
+     "min_gap_mm": 0.83,
+     "at_mm": 100.0
     }
    ]
   },
@@ -176,5 +176,5 @@
    "overlap_mm3": 418.9
   }
  ],
- "runtime_s": 167
+ "runtime_s": 171
 }

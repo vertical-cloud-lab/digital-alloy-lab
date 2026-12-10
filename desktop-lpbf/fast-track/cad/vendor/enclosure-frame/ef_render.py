@@ -127,6 +127,12 @@ def main(old_path):
     _pair("frame-knee", _pick(ob, FRAME), _pick(nb, FRAME), v_knee, "Before: a back knee brace",
           "After: on two 14014 pivots", "mitred 45 deg both ends, no fastening",
           "61.1 mm of 30-3030 between the pivots; the cross-beam's 30-4302 above")
+    # the fan (FT-1) on its strip on the back-left post
+    jf = FRAME + ("Saginaw", "120 mm fan", "Fan strip")
+    v_fan = dict(pos=(ux0 - 380, ry1 - 330, 300), focal=(ux0 + 35, ry1 - 55, 30), view_angle=30)
+    _pair("fan", _pick(ob, jf), _pick(nb, jf), v_fan, "Before: the enclosure fan (an envelope)",
+          "After: Noctua NF-F12 industrialPPC on a strip on the post", "a 120 x 120 x 25 block beside the box, no mount",
+          "two back corner holes on the post's slot line: M4s into a 3 mm strip, the strip on two M6s and 13129s")
     # the T-slot sections, end on
     t_old = [M.Part("30 mm (old)", O.tslot((0, 0, 0), "x", 60), "#c3c9cf"),
              M.Part("45 mm (old)", O.tslot45((0, 80, 0), "x", 60), "#c3c9cf")]

@@ -288,3 +288,36 @@ def fan_120(c, axis, up):
         bl = bl.rotate(V(0, 0, 0), V(1, 0, 0), 55).translate(V(r_h - 0.5, 0, -2.5))   # clear of the struts
         s = s.fuse(bl.rotate(V(0, 0, 0), V(0, 0, 1), 360.0 / FAN["blades"] * k))
     return T._onto(s, c, axis, up)
+
+
+FAN_STRIP = dict(t=3.0, w=30.0, z=(-62.0, 105.0), m6=(75.0, 97.0), m4=30.0)   # z: from the fan's centre
+
+
+def fan_on_post(x_face, y_slot, z_c):
+    """FT-1's fan (E7) on the back left post's inner (+x) face (#350). The fan's two back corner holes sit on the
+    post's slot line, so one 3 mm 6061 strip (ours, 30 wide, 167 tall) on the face carries it: two M6 x 16 button
+    heads into 13129 T-nuts above the fan hold the strip, and two M4 x 30 pan heads through the fan's corner holes
+    thread into the strip, their tips in the slot's mouth. The strip clears the post's base bracket by 2.6 mm.
+    Returns (the fan's centre, [(name, shape, colour, pid, sub)])."""
+    import ef_tslot as T
+    t, w, h = FAN_STRIP["t"], FAN_STRIP["w"], FAN["holes"] / 2
+    x1 = x_face + t                                      # the strip's outer face: the fan's intake face on it
+    z0, z1 = z_c + FAN_STRIP["z"][0], z_c + FAN_STRIP["z"][1]
+    m6z = [z_c + d for d in FAN_STRIP["m6"]]
+    m4z = [z_c - h, z_c + h]
+    st = cq.Workplane("XY").box(t, w, z1 - z0, centered=False).translate((x_face, y_slot - w / 2, z0)).val()
+    for z_, r_ in [(z_, 3.4) for z_ in m6z] + [(z_, 2.0) for z_ in m4z]:   # M6 clearance; M4 tapped (drawn at Ø4)
+        st = st.cut(cq.Solid.makeCylinder(r_, t + 2, V(x_face - 1, y_slot, z_), V(1, 0, 0)))
+    scr, nut = [], []
+    for z_ in m6z:
+        scr.append(T._onto(T.bhcs_m6(16.0), (x1, y_slot, z_), (1, 0, 0), (0, 0, 1)))
+        nut.append(T._onto(T.tnut_13129(), (x_face - 6.0, y_slot, z_), (1, 0, 0), (0, 0, 1)))
+    m4 = cq.Solid.makeCylinder(3.5, 2.5, V(0, 0, 0)).fuse(cq.Solid.makeCylinder(2.0, FAN_STRIP["m4"], V(0, 0, -FAN_STRIP["m4"])))
+    for z_ in m4z:
+        scr.append(T._onto(m4, (x1 + FAN["t"], y_slot, z_), (1, 0, 0), (0, 0, 1)))
+    c = (x1 + FAN["t"] / 2, y_slot - h, z_c)
+    cmp = cq.Compound.makeCompound
+    return c, [(f"Fan strip on the back left post: 3 mm 6061, {w:g} x {z1 - z0:g} (E7, ours)", st, "alu", "E7", "enclosure"),
+               ("Fan strip screws: M6 x 16 button heads into 13129 T-nuts (2), M4 x 30 pan heads through the fan (2)",
+                cmp(scr), "ss_dark", "E7", "enclosure"),
+               ("Fan strip T-nuts: 13129 in the post's slot (2)", cmp(nut), "ss_dark", "E7", "enclosure")]

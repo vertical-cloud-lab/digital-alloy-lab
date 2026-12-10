@@ -177,6 +177,8 @@ JOINTS = [
     ("Door interlock", "Door interlock", "the key in its switch's head"),
     ("Bracket screws", "Drop-in T-nuts", "screws threaded into the T-nuts"),
     ("Brace pivot screws", "Brace pivot T-nuts", "screws threaded into the T-nuts"),
+    ("Fan strip screws", "Fan strip T-nuts", "screws threaded into the T-nuts"),
+    ("Fan strip screws", "Fan strip on", "M4 threaded into the strip"),
     ("Brace pivot screws", "Gantry braces", "M8 into the braces' end taps (80/20 30-7059)"),
     ("Front-post foot screws", "Gantry uprights", "M12 into the post's end tap"),
     ("Front-post foot screws", "Bench top", "#10 wood screws into the bench"),
@@ -763,7 +765,8 @@ def fit_checks():
     x150 = M.RC150["x0"]
     out = dict(deck_box_mm=(round(dx1 - dx0, 1), P["deck"][1]), deck_cube_mm=P["deck"],
                box_inside_mm=[round(v, 1) for v in P["box_in"]],
-               box_door_opening_mm_est=[round(v, 1) for v in VEN.saginaw_16el1208sslp()["opening"]],
+               box_door_opening_mm=[M.EFS.S["open"][1], M.EFS.S["open"][0]],   # x, y: the collar's inside (#350,
+               box_door_opening_old_est_mm=[round(v, 1) for v in VEN.saginaw_16el1208sslp()["opening"]],   # Saginaw's STEP)
                box_deck_to_walls_mm=[round(dx0 - (xc - bx / 2), 1), round((xc + bx / 2) - dx1, 1),
                                      round((P["box_in"][1] - P["deck"][1]) / 2, 1)],
                x_lsm150b_inside_box_deck_mm=[round(x150 + ext150[0] - dx0, 1), round(dx1 - (x150 + ext150[1]), 1)],
@@ -771,6 +774,11 @@ def fit_checks():
                deck_through_opening_margin_mm=round(P["cube_open"] - max(P["deck"]), 1),
                cube_opening_needed_mm=round(max(P["deck"]) + 2.0, 1),
                lesker_bx1212s_inside_mm=304.8, deck_in_lesker_margin_mm=round((304.8 - max(P["deck"])) / 2, 1))
+    ow, ol = M.EFS.S["open"]                     # #350: the box's deck through the door's collar (y across 241.3)
+    out["box_deck_flat_through_door"] = (dx1 - dx0) <= ol - 2.0 and P["deck"][1] <= ow - 2.0
+    out["box_deck_over_door_width_mm"] = round(P["deck"][1] - ow, 1)
+    out["box_deck_tilt_to_pass_deg"] = next((a_ for a_ in range(91) if P["deck"][1] * math.cos(math.radians(a_))
+                                             + P["deck_t"] * math.sin(math.radians(a_)) <= ow - 2.0), None)
     stages = {"X-LSM150B-E03 (FT-1)": ext150[1] - ext150[0], "X-LSM100B-E03 (FT-1V)": ext[1] - ext[0],
               "X-LSQ075B-E01 (rejected)": VEN.LSQ["X-LSQ075B-E01"][0],
               "X-LSQ150B-E01 (rejected)": VEN.LSQ["X-LSQ150B-E01"][0]}
@@ -895,6 +903,13 @@ def main():
     OUT.mkdir(exist_ok=True)
     t0 = time.time()
     only = sys.argv[1:]
+    if only == ["fit"]:                         # the fit table into an existing full run's outputs (#350)
+        res = json.loads((OUT / "checks.json").read_text())
+        res["fit"] = fit_checks()
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print(f"updated the fit table in out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
+        return
     if only == ["bedswap"]:                     # add the bed swap to an existing full run's outputs
         res = json.loads((OUT / "checks.json").read_text())
         res["bed_swap"] = bed_swap()

@@ -1069,8 +1069,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         sx_, sy_ = EFS.S["studs"][1] / 2, EFS.S["studs"][0] / 2
         for a in (-1, 1):                                                      # the box's front panel studs (#350:
             for b_ in (-1,):                                                   # 3/8-16, Ø13.1 collar 12.7 tall):
-                xs_, ys_ = xc + a * sx_, yc + b_ * sy_                         # Ø14 through; a clamp cup and nut on top
-                deck = deck.cut(cyl(7.0, (xs_, ys_, deck_z0 - 1), "z", P["deck_t"] + 2))
+                xs_, ys_ = xc + a * sx_, yc + b_ * sy_                         # Ø18 through (the collar is Ø15.87);
+                deck = deck.cut(cyl(9.0, (xs_, ys_, deck_z0 - 1), "z", P["deck_t"] + 2))   # a clamp cup and nut on top
         add(f"Deck plate, {deck_x1 - deck_x0:g} x {deck_y1 - deck_y0:g} (MK-01)", deck, C["alu"], "MK-01", "cassette")
     if state == "S1":
         st = box(-30, 30, -30, 30, deck_z0 + P["deck_t"], -3.0)
@@ -1130,7 +1130,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         for n_, s_, c_, pid_, g_ in EFP.box_mounting(xc, yc, z0, L["under"]):     # #350: the box held on the rails
             add(n_, s_, C[c_], pid_, g_)
         # the deck on the panel studs (#350: 3/8-16 collar studs, the collar's top 12.7 off the floor, so 2.7 over the
-        # 10 mm deck): the deck is cleared Ø14 over the front two and held by a stepped clamp cup and a nut on each
+        # 10 mm deck): the deck is cleared Ø18 over the front two (the collar is Ø15.87) and held by a stepped clamp cup
+        # and a nut on each
         sx_, sy_ = EFS.S["studs"][1] / 2, EFS.S["studs"][0] / 2
         zc_ = z0 + EFS.S["stud"][1] + EFS.S["stud"][3]                                   # the collar's top
         cups, nuts = [], []
@@ -1138,7 +1139,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             for b_ in (-1,):
                 p_ = (xc + a * sx_, yc + b_ * sy_)
                 cups.append(cyl(15.0, (*p_, L["deck_top"]), "z", zc_ + 3.0 - L["deck_top"]).cut(
-                    cyl(7.0, (*p_, L["deck_top"] - 1), "z", zc_ - L["deck_top"] + 1.1)).cut(
+                    cyl(9.0, (*p_, L["deck_top"] - 1), "z", zc_ - L["deck_top"] + 1.1)).cut(
                     cyl(5.0, (*p_, zc_), "z", 4.0)))
                 nuts.append(cq.Workplane("XY").polygon(6, 16.5).extrude(8.4).val().translate(V(*p_, zc_ + 3.0)).cut(
                     cyl(4.76, (*p_, zc_ + 2.9), "z", 8.6)))
@@ -1578,15 +1579,18 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Exhaust HEPA housing and check valve", cyl(45, (320, -165, zb), "z", 190), C["white"], "G4", "gas")
         add("Trace O2 analyzer (Alpha Omega 3000, envelope)", box(250, 400, 250, 410, zb, zb + 140),
             C["white"], "G5", "gas")
-    if state == "FT-1":
-        fx_ = x0 - t
-        add(f"120 mm fan blowing on the box: {EFP.FAN_NAME} (E7)", EFP.fan_120((fx_ - 17.5, yc + 90, 30), (1, 0, 0),
-            (0, 0, 1)), C["black"], "E7", "enclosure")   # #350: 20 mm up, over the back post's inside bracket
-    if cube:
-        fy_ = yc + P["cube_frame"] / 2 + P["cube_plate_t"]                # the back plate's grips' face (#350)
-        cz_ = L["cube_c"]
-        add(f"120 mm fan blowing on the cube: {EFP.FAN_NAME} (E7)", EFP.fan_120((xc, fy_ + 17.5, cz_ + 55), (0, -1, 0),
-            (0, 0, 1)), C["black"], "E7", "enclosure")
+    if state == "FT-1":                        # #350: on a strip on the back left post, over its inside bracket
+        fc_, fparts_ = EFP.fan_on_post(ux[0] + P["post"] / 2, ry[1], 30.0)
+        add(f"120 mm fan blowing on the box: {EFP.FAN_NAME} (E7)", EFP.fan_120(fc_, (1, 0, 0), (0, 0, 1)),
+            C["black"], "E7", "enclosure")
+        for n_, s_, c_, pid_, g_ in fparts_:
+            add(n_, s_, C[c_], pid_, g_)
+    if cube:                                    # #350: on the same strip, onto the cube's left plate (40 mm off)
+        fc_, fparts_ = EFP.fan_on_post(ux[0] + P["post"] / 2, ry[1], L["cube_c"])
+        add(f"120 mm fan blowing on the cube: {EFP.FAN_NAME} (E7)", EFP.fan_120(fc_, (1, 0, 0), (0, 0, 1)),
+            C["black"], "E7", "enclosure")
+        for n_, s_, c_, pid_, g_ in fparts_:
+            add(n_, s_, C[c_], pid_, g_)
     if lid_open and has_box:
         parts = open_door(parts, state)
     return parts

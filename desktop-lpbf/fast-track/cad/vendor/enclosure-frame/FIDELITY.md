@@ -18,7 +18,7 @@ so none is committed. `fetch_vendor.py` downloads them into `/tmp/ef-vcad` and c
 | Part | Grade | Source | Check against the vendor file |
 |---|---|---|---|
 | Frame P107540, 12 × 12 × 12 in. | **A** | [P107540.step](https://www.idealvac.com/files/cad/P107540.step) | ours − theirs 0.12 %, theirs − ours 2.22 % |
-| Blank plate P108171 (×5, and the door) | **A** | [P108171.step](https://www.idealvac.com/files/cad/P108171.step) | 0.87 % / 0.04 % |
+| Blank plate P108171 (×5, and the door) | **A** | [P108171.step](https://www.idealvac.com/files/cad/P108171.step) | 0.44 % / 0.04 % |
 | Hinge P106868 (×2 on the door) | **A** | [P106868.step](https://www.idealvac.com/files/cad/P106868.step), placed as in [P109184.step](https://www.idealvac.com/files/cad/P109184.step) | 3.9 % / 3.6 % (theirs turned shut, below) |
 | Quick knob P107936 (×4 on the door) | **A** | [P107936.step](https://www.idealvac.com/files/cad/P107936.step), placed as in P109184 | volume +38 % (the knob's moulded underside is simplified) |
 | O-ring P108428 (one per plate) | **A** | P109184 (its position and size: 3.53 mm cord, 265.76 mm outside) | drawn as the vendor draws it |
@@ -50,7 +50,7 @@ What the vendor files told us that the old model had wrong:
   from 3/4 in. 6061 without the grips (`ef_parts.cube_parts(flat=("top",))`).
 - **The plates' counterbores were missing** from our first plate: one boolean with overlapping tools (through holes
   and counterbores) left the counterbores uncut, so every screw head sat in solid metal (225 mm³ each). They are now
-  cut on their own; the vendor comparison above is from before the fix and is re-run in `ef_verify.py`.
+  cut on their own. Before the fix the plate compared at 0.87 % / 0.04 %; after it, 0.44 % / 0.04 %.
 
 Not drawn: the 0.5 mm features that take the frame's bounding box to 305.82 mm, a small relief at each of the
 frame's eight inside corners (0.3 cm³ each), and the threads.
@@ -64,7 +64,7 @@ frame's eight inside corners (0.3 cm³ each), and the threads.
 | Poured-in-place gasket: a 15.5 × 7.1 mm bead on the door, landing on the collar's top | **A** | same | 3.6 % / 3.5 % |
 | Quarter-turn latch SCE-DLSBB: bezel and slot, insert, nut, spring, the cam hooked under the flange | **A** | same (each piece measured; drawn as its outline: round bezel and insert, the cam a hooked bar) | not compared piece by piece |
 | Concealed hinges SCE-3918SS (2): housing, leaf, knuckle, bracket, the L-pin, two screws each | **A** | same (as the latch) | not compared piece by piece |
-| Panel studs: 3/8-16 collar studs (neck Ø8.39, collar Ø13.09 × 2.8 with its top 12.7 mm off the back, 15.9 mm of thread) | **A** | same | re-run in `ef_verify.py` (the first drawing was 66 % heavy and was redrawn from the section) |
+| Panel studs: 3/8-16 collar studs (neck Ø8.39, collar Ø15.87 × 2.8 chamfered 0.9 underneath, its top 12.7 mm off the back, 15.9 mm of thread) | **A** | same | 1.36 % / 0.76 % (the first drawing was 66 % heavy; the second had a Ø13.09 collar and was 6.9 % light, so the collar was sliced off Saginaw's STEP) |
 | Ground studs, 1/4 in. (door, hinge wall), the 2 × 3 in. label | **A** | same | |
 
 What Saginaw's STEP told us that the old builder (`ft_vendor.saginaw_16el1208sslp`, from the sales drawing's outside
@@ -81,10 +81,10 @@ sizes) had wrong, and what it broke:
   both. We use two of the same latch, SCE-DLSBB, at ±120 mm along the latch edge, each in a 20.1 mm square cutout we
   make in the door (Saginaw's own cutout falls in the window bore). The cams turn a quarter turn before the lid opens
   (`ft_model.open_door`).
-- **The panel studs are 3/8-16 collar studs**, the collar's top 12.7 mm off the floor and the thread to 28.6 mm, not
-  #10 studs flush in the deck's counterbores. The two back studs sit under the X-LSM150B's ends, so they are cut off
-  flush with the floor. The deck clears the front two (Ø14) and is held by two clamp cups (our 6061, MK-01) and 3/8-16
-  nuts.
+- **The panel studs are 3/8-16 collar studs**, the collar Ø15.87 with its top 12.7 mm off the floor and the thread to
+  28.6 mm, not #10 studs flush in the deck's counterbores. The two back studs sit under the X-LSM150B's ends, so they
+  are cut off flush with the floor. The deck clears the front two (Ø18) and is held by two clamp cups (our 6061, MK-01)
+  and 3/8-16 nuts.
 
 ## The frame and gantry: `ef_tslot.py`
 
@@ -105,12 +105,15 @@ off the face on the brace's centre line, and the brace's end 22.5 mm beyond it. 
 22.5 / cos θ + 22.5 mm of the brace: 68.1 mm on the side diagonals (60.4°), 54.3 mm on the 45° knee braces. The
 side diagonals are 439.8 mm of profile, the back knee braces 61.1 mm. The front knee braces (80 mm, short to clear
 the collimator) would keep 4.5 mm, so they can't take two pivots. They stay mitred, and their fastening is open:
-the bill had 12 pivots and now has 8. Each pivoted end needs an M8 end tap (80/20 30-7059). The posts stand at the
+the bill had 12 pivots and now has 8. Each pivoted end needs an M8 end tap (80/20 30-7059). The structural FEA
+(`analysis/fea/ft_struct.py`, `ft_joints.py`) builds its braces from these solids and pushes each end 20 mm into
+the posts; with the pivots, the ends stop 68.1 / 54.3 mm short of the faces, so the FEA has to reach through the
+pivots (or model them) before it is re-run. The posts stand at the
 rails' ends: the support posts' outer faces are flush with them, and the back posts stand 7.5 mm in. A bracket
 outside them would hang past the rail's end (the first layout had 12 30-4302s and both 30-4336s doing that; the
 render showed it, the clash check could not). So the brackets go on the inner faces only: three per support post
 (on the base rail, on the base cross member's top, under the support rail), one inside each back post, between
-it and the box. The FT-1 fan's envelope moved up 20 mm to make room for the left one. A leg on a 45 post takes
+it and the box. The fans' strip sits on the left one's post above it (2.6 mm clear). A leg on a 45 post takes
 80/20's 45-series T-nut (13129) and an M6 × 16, so the screw reaches through the 6 mm lips into the nut.
 
 The posts were also too short for the cross-beams' top brackets. They ended 10 mm above FT-1V's cross-beam (the
@@ -136,7 +139,7 @@ Drawn to their design, not to a vendor's file:
 |---|---|
 | Front-post feet (2) | 3/8 in. 6061 L: a plate under the post with an M12 flat head (DIN 7991) countersunk flush underneath, up into the 45-4545's end tap; a leg up the front base rail's face with two M6 button heads into its slot; two #10 wood screws into the bench. The plate is under 9.75 mm so the M6 heads, on the slot's centre line, clear it. |
 | Key brackets (2) | 3 mm L-brackets carrying each D4DS-K1 on its door |
-| Deck clamp cups (2, MK-01) | turned 6061: Ø30, a Ø14 bore over the stud's collar, the nut on top |
+| Deck clamp cups (2, MK-01) | turned 6061: Ø30, a Ø18 bore over the stud's Ø15.87 collar, the nut on top |
 | Top plate MK-13 | P108171's outline without the grips (above) |
 | Door latch cutouts | two 20.1 mm square cutouts, R5, in the box's door |
 
@@ -144,13 +147,26 @@ Drawn to their design, not to a vendor's file:
 
 | Part | Grade | Source |
 |---|---|---|
-| Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (one fan: on the box's left wall in FT-1, on the cube's back in FT-1V): 120 × 120 × 25 mm, four Ø4.3 holes at 105 × 105 mm | **B** for the outline and holes | Noctua's spec page for the Q100 model, read 2026-12-10 through a search (noctua.at rate-limited this runner): [Q100](https://www.noctua.at/en/products/nf-f12-industrialppc-24v-2000-q100-ip67-pwm/specifications). The Q100 is discontinued; the SP is its successor, assumed to share the NF-F12 frame |
+| Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM (one fan, on a strip on the back left post, blowing on the box's left wall in FT-1 and on the cube's left plate in FT-1V): 120 × 120 × 25 mm, four Ø4.3 holes at 105 × 105 mm | **B** for the outline and holes | Noctua's spec page for the Q100 model, read 2026-12-10 through a search (noctua.at rate-limited this runner): [Q100](https://www.noctua.at/en/products/nf-f12-industrialppc-24v-2000-q100-ip67-pwm/specifications). The Q100 is discontinued; the SP is its successor, assumed to share the NF-F12 frame |
 
-The bore (Ø116), hub (Ø38), seven blades and the outlet's four struts are drawn as a 120 mm fan has them; Noctua doesn't dimension them. The fans sit where the envelopes were, so the clash checks hold. Their mount (to the frame, or to the wall) is not chosen.
+The bore (Ø116), hub (Ø38), seven blades and the outlet's four struts are drawn as a 120 mm fan has them; Noctua doesn't dimension them.
+
+**The mount (`ef_parts.fan_on_post`, ours).** The 45-4545 back left post has one slot per face, on its centre line. With
+the fan's centre 52.5 mm in front of that line, its two back corner holes sit on the slot. So a 3 mm 6061 strip, 30 ×
+167 mm, lies on the post's inner face:
+
+- two M6 × 16 button heads into 13129 T-nuts hold the strip, above the fan;
+- two M4 × 30 pan heads go through the fan's back corner holes and thread into the strip, their tips in the slot's
+  mouth;
+- the strip's foot is 2.6 mm above the post's inside base bracket.
+
+The fan is held on one side, by two of its four holes; at 180 g that is enough. In FT-1 it blows on the box's left wall
+from 6.3 mm, in FT-1V on the cube's left plate from 40 mm (the fan's centre at the cube's centre height). Before, the
+fan floated where the envelope was: on the box's wall in FT-1, behind the cube's back plate in FT-1V.
 
 ## Grade D left in this subsystem
 
-None. The fans' mounts and the front knee braces' fastening are not drawn, because they are not chosen.
+None. The front knee braces' fastening is not drawn, because it is not chosen.
 
 ## Licenses
 

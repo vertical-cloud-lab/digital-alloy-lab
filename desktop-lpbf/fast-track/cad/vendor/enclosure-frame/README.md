@@ -10,7 +10,7 @@ each part by its source and says what the vendors' files showed that the old env
 | [`ef_saginaw.py`](ef_saginaw.py) | Saginaw SCE-16EL1208SSLP: body and collar, door pan, poured gasket, SCE-DLSBB latch, SCE-3918SS hinges and L-pins, collar studs, ground studs, label |
 | [`ef_tslot.py`](ef_tslot.py) | 80/20 30-3030 and 45-4545 sections, mitred cuts, 30-4302 brackets, 14014 pivots, M6 button heads, 13117 / 13129 T-nuts |
 | [`ef_safety.py`](ef_safety.py) | Omron D4NS-2CF safety switch, D4DS-K1 key, our key bracket |
-| [`ef_parts.py`](ef_parts.py) | places all of the above for `ft_model.build()`: the cube with its door hardware and KF ports, the interlocks, the frame's brackets and feet, the box's mounting; and the enclosure fan (Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM) |
+| [`ef_parts.py`](ef_parts.py) | places all of the above for `ft_model.build()`: the cube with its door hardware and KF ports, the interlocks, the frame's brackets and feet, the box's mounting; and the enclosure fan (Noctua NF-F12 industrialPPC-24V-2000 SP IP67 PWM) on its strip on the back left post (`fan_on_post`) |
 | [`fetch_vendor.py`](fetch_vendor.py) | downloads the vendor files (URL and sha256 for each) into `/tmp/ef-vcad`. None of them may be redistributed, so none is committed |
 | [`ef_verify.py`](ef_verify.py) | compares our parts with the vendor files, by volume and by booleans |
 | [`ef_checks.py`](ef_checks.py) → `../../out/ef-checks.md` | tool access (the box's latches, the cube's plate screws, its door knobs and KF clamp screws) and the two door swings on their real pivots |
@@ -36,7 +36,8 @@ Changes to the shared `ft_model.py` are kept small:
 - the posts' top (`z_up_top`, also in `fab/parts.py`) is 30 mm above FT-1V's cross-beam, not 10, so the beams' top
   brackets fit;
 - the side diagonals and back knee braces are built between `ef_tslot.pivot_14014()` pivots, cut square;
-- the FT-1 fan's envelope is 20 mm higher, clear of the back-left post's inside bracket.
+- the fan (FT-1 and FT-1V) hangs on a strip on the back left post's inner face (`ef_parts.fan_on_post`). In FT-1V
+  it blows on the cube's left plate, not its back.
 
 `ft_checks.py` gains the designed contacts of the new hardware (`JOINTS`), `ft_cassette.py` passes the cassette through
 the cube's real opening, and `fab/parts.py` lists the frame's real bill (`fab/out/bought.csv`).

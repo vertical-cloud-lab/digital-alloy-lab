@@ -38,7 +38,7 @@ S = dict(
     gasket=(244.6, 347.68, 15.5, 119.71, 126.82, 5.588),   # centre line x by y, width, z from, z to, bottom radius
     latch=(88.14, 0.0), latch_cut=(20.12, 5.0),  # SCE-DLSBB centre; the door's 0.792 in. square cutout, R0.197
     hinge_y=120.65,                              # SCE-3918SS concealed hinges, +-4.75 in.
-    studs=(184.15, 285.75), stud=(8.39, 9.9, 13.09, 2.8, 9.525, 15.87),   # 3/8-16 collar stud: neck d, h; collar d, h; thread
+    studs=(184.15, 285.75), stud=(8.39, 9.9, 15.87, 2.8, 9.525, 15.87),   # 3/8-16 collar stud: neck d, h; collar d, h; thread
     gstud_door=(-97.28, -144.15), gstud_wall=(-95.25, 67.95), gstud=(6.3, 12.7),   # 1/4 in. ground studs
     label=(-84.58, -8.38, -153.67, -102.87),     # 2 x 3 in. on the door's inner face
 )
@@ -162,8 +162,9 @@ def hinge(sy):
 
 
 def studs(keep=(0, 1, 2, 3)):
-    """3/8-16 collar studs welded to the back's inside: a 8.4 mm neck, a 13.1 mm collar whose top is 12.7 mm (0.50 in.)
-    off the back (the subpanel's seat), and 15.87 mm of thread above it."""
+    """3/8-16 collar studs welded to the back's inside: a 8.4 mm neck, a 15.87 mm (5/8 in.) collar whose top is 12.7 mm
+    (0.50 in.) off the back (the subpanel's seat), chamfered 0.9 mm underneath, and 15.87 mm of thread above it. The
+    collar's diameter and chamfer are from slicing Saginaw's STEP (#350: the first drawing had a 13.1 mm collar)."""
     sx, sy = S["studs"]
     nd, nh, cd, ch, td, th = S["stud"]
     out = []
@@ -171,7 +172,9 @@ def studs(keep=(0, 1, 2, 3)):
         if k not in keep:
             continue
         x, y = a * sx / 2, b * sy / 2
-        out.append(_fuse([_cyl(nd / 2, (x, y, Z_FLOOR), (0, 0, 1), nh + 0.01), _cyl(cd / 2, (x, y, Z_FLOOR + nh), (0, 0, 1), ch),
+        cone = cq.Solid.makeCone(cd / 2 - 0.9, cd / 2, 0.9, V(x, y, Z_FLOOR + nh), V(0, 0, 1))
+        out.append(_fuse([_cyl(nd / 2, (x, y, Z_FLOOR), (0, 0, 1), nh + 0.01), cone,
+                          _cyl(cd / 2, (x, y, Z_FLOOR + nh + 0.9 - 0.01), (0, 0, 1), ch - 0.9 + 0.01),
                           _cyl(td / 2, (x, y, Z_FLOOR + nh + ch - 0.01), (0, 0, 1), th + 0.01)]))
     return out
 
