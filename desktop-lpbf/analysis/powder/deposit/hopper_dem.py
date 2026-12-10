@@ -378,11 +378,13 @@ def table():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import budget
     rows = []
     for f in sorted(glob.glob(os.path.join(dem.OUT, "hopper_*.json"))):
         r = json.load(open(f))
         if "series" in r:
             rows.append(r)
+    rows.sort(key=budget.order)                    # as drawn first, then one change at a time, the Ø40 last
     f_ = lambda v, p=1: "–" if v is None else f"{v:.{p}f}"
     md = ["| Run | hopper | lips (mm) | motor | Γ (mJ/m²) | l | run (s) | travel (mm) | out of the slit (mg/mm) "
           "| late rate (mg/mm/s) | sheet top (mm) | sheet reaches the cord at (mm) |",

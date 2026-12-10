@@ -48,12 +48,12 @@ def per_stroke(bed, q_mg_mm_s, layer_um=40.0, t_on=None):
 
 
 def table(rows):
-    lines = ["| Case | bed | discharge (mg/mm/s) | out per stroke (g) | layer (g) | dose factor | overflow per stroke (cm³) "
-             "| layers to fill cup + slot | layers per hopper |", "|---|---|---|---|---|---|---|---|---|"]
+    lines = ["| Case | discharge while moving (mg/mm/s) | out per stroke (g) | layer (g) | dose factor | overflow per stroke (cm³) "
+             "| layers to fill cup + slot | layers per hopper |", "|---|---|---|---|---|---|---|---|"]
     for name, r in rows:
         f = lambda v, p=1: "–" if v is None else f"{v:.{p}f}"
         q = f"{r['q_mg_mm_s']:.0f}" if r.get("basis", "rate x stroke") == "rate x stroke" else "–"
-        lines.append(f"| {name} | {r['bed']} | {q} | {r['out_g']:.2f} | {r['layer_g']:.2f} | "
+        lines.append(f"| {name} | {q} | {r['out_g']:.2f} | {r['layer_g']:.2f} | "
                      f"{f(r['dose_factor'], 1)} | {r['overflow_cm3']:.2f} | {f(r['layers_to_fill_cup'], 0)} | "
                      f"{f(r['layers_per_hopper'], 0)} |")
     return "\n".join(lines)
@@ -79,6 +79,8 @@ def from_run(h):
 
 def label(h):
     parts = [h["hopper"].upper() if h["hopper"] == "t3" else "Ø40"]
+    if order(h)[1] == 0 and h["volts"] == 12:
+        parts[0] += " as drawn"
     parts.append("motor off" if h["volts"] is None else f"{h['volts']:g} V")
     if h.get("t_off") is not None:
         parts.append(f"braked at {h['t_off']:g} s")
@@ -88,19 +90,47 @@ def label(h):
         parts.append(f"lips {h['z_lip_mm']:g} mm up")
     if abs(h["gamma_w"] - 1.0) > 1e-9:
         parts.append(f"Γ {h['gamma_w']:g}")
+    if abs((h.get("fill") or 0.5) - 0.5) > 1e-9:
+        parts.append(f"{h['fill']:g} full")
     parts.append(f"l = {h['l']:g}")
     return ", ".join(parts)
 
 
+def order(h):
+    """Rows in reading order: as drawn first, then one change at a time, the Ø40 last."""
+    still = (h.get("t_stage") or 0.05) >= h["t_end"]
+    lip0 = {"t3": 1.0, "d40": 2.0}[h["hopper"]]
+    k = 0.0
+    if h["l"] != 6:
+        k = 1
+    if abs((h.get("fill") or 0.5) - 0.5) > 1e-9:
+        k = 2
+    if h["volts"] is not None and h["volts"] != 12:
+        k = 3 + (12 - h["volts"]) / 100
+    if abs(h["z_lip_mm"] - lip0) > 1e-6:
+        k = 5 + h["z_lip_mm"] / 100
+    if h["volts"] is None:
+        k = 6
+    if still:
+        k = 7
+    if h.get("t_off") is not None:
+        k = 8 + (12 - (h["volts"] or 0)) / 100
+    if abs(h["gamma_w"] - 1.0) > 1e-9:
+        k = 9 + h["gamma_w"] / 100
+    return (h["hopper"] != "t3", k)
+
+
 if __name__ == "__main__":
-    rows = []
+    rows, runs = [], []
     for f in sorted(glob.glob(os.path.join(dem.OUT, "hopper_*.json"))):
         h = json.load(open(f))
         if "z_lip0.002" in f or h["t_end"] < 0.2:          # the first run, lips misread at 2 mm; smoke runs
             continue
+        runs.append(h)
+    for h in sorted(runs, key=order):
         rows.append((label(h), from_run(h)))
     for q in (5.0, 10.0, 30.0, 60.0):
-        rows.append((f"(rate {q:g} mg/mm/s, whole stroke)", per_stroke("t3", q)))
+        rows.append((f"T3, any rate of {q:g} mg/mm/s for the whole stroke", per_stroke("t3", q)))
     md = table(rows)
     print(md)
     with open(os.path.join(dem.OUT, "budget_table.md"), "w") as fh:

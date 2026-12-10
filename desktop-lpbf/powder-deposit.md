@@ -212,17 +212,17 @@ to the layer and pushes the rest ahead of it.
 
 | Run | hopper | lips (mm) | motor | Γ (mJ/m²) | l | run (s) | travel (mm) | out of the slit (mg/mm) | late rate (mg/mm/s) | sheet top (mm) | sheet reaches the cord at (mm) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `t3_12V_l4_t_end0.4_z_top0.007` | t3 | 1.0 | 12 V | 1 | 4 | 0.44 | 13.2 | 15.6 | 40 | 0.92 | – |
-| `t3_12V_l6_t_end0.3_z_lip0.008_z_top0.014` | t3 | 8.0 | 12 V | 1 | 6 | 0.34 | 9.2 | 35.3 | 146 | 2.03 | – |
-| `t3_12V_l6_t_end0.3_z_top0.007_t_stage5` | t3 | 1.0 | 12 V, stage still | 1 | 6 | 0.34 | 0.0 | 3.3 | 3 | – | – |
-| `t3_12V_l6_t_end0.4_z_top0.007_fill0.25` | t3 | 1.0 | 12 V | 1 | 6 | 0.44 | 13.2 | 14.8 | 42 | 0.89 | 4.5 |
-| `t3_12V_l6_t_end0.4_z_top0.007_z_lip0.0005` | t3 | 0.5 | 12 V | 1 | 6 | 0.44 | 13.2 | 5.9 | 16 | 0.44 | – |
-| `t3_12V_l6_t_end0.6_z_top0.007_t_off0.3` | t3 | 1.0 | 12 V, braked at 0.3 s | 1 | 6 | 0.64 | 21.2 | 17.1 | 5 | 0.75 | 14.5 |
 | `t3_12V_l6_t_end0.8_z_top0.007` | t3 | 1.0 | 12 V | 1 | 6 | 0.84 | 29.2 | 30.0 | 39 | 0.91 | 14.5 |
-| `t3_12V_l6_z_lip0.002` | t3 | 2.0 | 12 V | 1 | 6 | 0.44 | 13.2 | 29.3 | 82 | 1.67 | – |
-| `t3_6V_l6_t_end0.4_z_top0.007` | t3 | 1.0 | 6 V | 1 | 6 | 0.44 | 13.2 | 10.6 | 32 | 0.83 | – |
+| `t3_12V_l4_t_end0.4_z_top0.007` | t3 | 1.0 | 12 V | 1 | 4 | 0.44 | 13.2 | 15.6 | 40 | 0.92 | – |
+| `t3_12V_l6_t_end0.4_z_top0.007_fill0.25` | t3 | 1.0 | 12 V | 1 | 6 | 0.44 | 13.2 | 14.8 | 42 | 0.89 | 4.5 |
 | `t3_7.5V_l6_t_end0.4_z_top0.007` | t3 | 1.0 | 7.5 V | 1 | 6 | 0.44 | 13.2 | 11.1 | 28 | 0.80 | – |
+| `t3_6V_l6_t_end0.4_z_top0.007` | t3 | 1.0 | 6 V | 1 | 6 | 0.44 | 13.2 | 10.6 | 32 | 0.83 | – |
+| `t3_12V_l6_t_end0.4_z_top0.007_z_lip0.0005` | t3 | 0.5 | 12 V | 1 | 6 | 0.44 | 13.2 | 5.9 | 16 | 0.44 | – |
+| `t3_12V_l6_z_lip0.002` | t3 | 2.0 | 12 V | 1 | 6 | 0.44 | 13.2 | 29.3 | 82 | 1.67 | – |
+| `t3_12V_l6_t_end0.3_z_lip0.008_z_top0.014` | t3 | 8.0 | 12 V | 1 | 6 | 0.34 | 9.2 | 35.3 | 146 | 2.03 | – |
 | `t3_off_l6_t_end0.4_z_top0.007` | t3 | 1.0 | off | 1 | 6 | 0.44 | 13.2 | 1.8 | 0 | – | – |
+| `t3_12V_l6_t_end0.3_z_top0.007_t_stage5` | t3 | 1.0 | 12 V, stage still | 1 | 6 | 0.34 | 0.0 | 3.3 | 3 | – | – |
+| `t3_12V_l6_t_end0.6_z_top0.007_t_off0.3` | t3 | 1.0 | 12 V, braked at 0.3 s | 1 | 6 | 0.64 | 21.2 | 17.1 | 5 | 0.75 | 14.5 |
 
 *Out of the slit: the mass that has left the hopper by the end of the run, per mm of slit. Late rate: the last
 0.1 s. Sheet top: the sheet's height between the slit and the cord's pile at the end. In this coarse-grained slice
@@ -313,22 +313,22 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 ~0.6 g per layer. The overflow cup (7.4 × 58 × 21 mm) and its slot (5 × 57 × 40 mm) hold ~20 cm³ (~29 g at
 1.40 g/cm³), and the hopper holds 125 cm³ (~175 g).
 
-| Case | bed | discharge (mg/mm/s) | out per stroke (g) | layer (g) | dose factor | overflow per stroke (cm³) | layers to fill cup + slot | layers per hopper |
-|---|---|---|---|---|---|---|---|---|
-| T3, 12 V, l = 4 | t3 | 40 | 7.85 | 0.31 | 25.7 | 5.39 | 4 | 22 |
-| T3, 12 V, lips 8 mm up, l = 6 | t3 | 146 | 28.36 | 0.31 | 93.0 | 20.04 | 1 | 6 |
-| T3, 12 V, stage still, l = 6 | t3 | – | 0.18 | 0.31 | 0.6 | 0.00 | – | 958 |
-| T3, 12 V, l = 6 | t3 | 42 | 8.08 | 0.31 | 26.5 | 5.55 | 4 | 22 |
-| T3, 12 V, lips 0.5 mm up, l = 6 | t3 | 16 | 3.16 | 0.31 | 10.3 | 2.04 | 10 | 55 |
-| T3, 12 V, braked at 0.3 s, l = 6 | t3 | – | 0.95 | 0.31 | 3.1 | 0.46 | 45 | 184 |
-| T3, 12 V, l = 6 | t3 | 39 | 7.66 | 0.31 | 25.1 | 5.26 | 4 | 23 |
-| T3, 6 V, l = 6 | t3 | 32 | 6.27 | 0.31 | 20.5 | 4.26 | 5 | 28 |
-| T3, 7.5 V, l = 6 | t3 | 28 | 5.41 | 0.31 | 17.7 | 3.65 | 6 | 32 |
-| T3, motor off, l = 6 | t3 | – | 0.10 | 0.31 | 0.3 | 0.00 | – | 1759 |
-| (rate 5 mg/mm/s, whole stroke) | t3 | 5 | 0.97 | 0.31 | 3.2 | 0.48 | 43 | 180 |
-| (rate 10 mg/mm/s, whole stroke) | t3 | 10 | 1.95 | 0.31 | 6.4 | 1.17 | 17 | 90 |
-| (rate 30 mg/mm/s, whole stroke) | t3 | 30 | 5.84 | 0.31 | 19.1 | 3.95 | 5 | 30 |
-| (rate 60 mg/mm/s, whole stroke) | t3 | 60 | 11.68 | 0.31 | 38.3 | 8.12 | 3 | 15 |
+| Case | discharge while moving (mg/mm/s) | out per stroke (g) | layer (g) | dose factor | overflow per stroke (cm³) | layers to fill cup + slot | layers per hopper |
+|---|---|---|---|---|---|---|---|
+| T3 as drawn, 12 V, l = 6 | 39 | 7.66 | 0.31 | 25.1 | 5.26 | 4 | 23 |
+| T3, 12 V, l = 4 | 40 | 7.85 | 0.31 | 25.7 | 5.39 | 4 | 22 |
+| T3, 12 V, 0.25 full, l = 6 | 42 | 8.08 | 0.31 | 26.5 | 5.55 | 4 | 22 |
+| T3, 7.5 V, l = 6 | 28 | 5.41 | 0.31 | 17.7 | 3.65 | 6 | 32 |
+| T3, 6 V, l = 6 | 32 | 6.27 | 0.31 | 20.5 | 4.26 | 5 | 28 |
+| T3, 12 V, lips 0.5 mm up, l = 6 | 16 | 3.16 | 0.31 | 10.3 | 2.04 | 10 | 55 |
+| T3, 12 V, lips 8 mm up, l = 6 | 146 | 28.36 | 0.31 | 93.0 | 20.04 | 1 | 6 |
+| T3, motor off, l = 6 | – | 0.10 | 0.31 | 0.3 | 0.00 | – | 1759 |
+| T3, 12 V, stage still, l = 6 | – | 0.18 | 0.31 | 0.6 | 0.00 | – | 958 |
+| T3, 12 V, braked at 0.3 s, l = 6 | – | 0.95 | 0.31 | 3.1 | 0.46 | 45 | 184 |
+| T3, any rate of 5 mg/mm/s for the whole stroke | 5 | 0.97 | 0.31 | 3.2 | 0.48 | 43 | 180 |
+| T3, any rate of 10 mg/mm/s for the whole stroke | 10 | 1.95 | 0.31 | 6.4 | 1.17 | 17 | 90 |
+| T3, any rate of 30 mg/mm/s for the whole stroke | 30 | 5.84 | 0.31 | 19.1 | 3.95 | 5 | 30 |
+| T3, any rate of 60 mg/mm/s for the whole stroke | 60 | 11.68 | 0.31 | 38.3 | 8.12 | 3 | 15 |
 
 - **As drawn (vibrator on for the whole stroke): ~7.7 g per stroke, 25× a layer.** The overflow cup and slot fill
   in about 4 layers, and the hopper is empty after about 23. ftctl's 20-cycle dose test
@@ -349,6 +349,7 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 |---|---|
 | Coarse grain in the hopper | as drawn at 12 V, l = 6 against l = 4: 39.4 against 40.3 mg/mm/s, the sheet 1.00 against 1.06 mg/mm² with its top at 0.91 against 0.92 mm. Within 6 %, so l = 6 is fine for the dose (0.4 s at l = 4 took 66 min on one core) |
 | Coarse grain in the heaps | at Γ 1, l = 8 heaps read 29–36° (μ_r 0.1–0.3) against 42° at l = 4 (μ_r 0.2): coarse grains under-read cohesion, so the hopper's l = 6 errs toward a freer-flowing powder |
+| Arching with the motor off | at l = 6 the 1.5 mm slit is ~7 coarse grains wide (~40 real ones), so some of the arching may be geometric, which coarse grains overstate, while Γ ∝ l keeps the cohesive part. ARCH_NOTE Bench check 1 settles it |
 | Modulus in the spread | E5_ROW |
 | Modulus in the hopper and calibration | 5 MPa throughout, the value the calibration was done at, so Γ is an effective value for that modulus. Not checked at a stiffer one |
 | The cord in the hopper slice | it can't come closer than half a coarse grain (0.11 mm at l = 6) to the bed, so it lays no 40 µm layer there; the layer comes from the strip (section 5) |
@@ -376,7 +377,7 @@ chokes itself on its own heap.
 | **1. Pulse the vibrator and brake it** | ftctl switches VIBRATOR off ~0.15 s after switching it on; the motor is braked, not left to coast | braked 0.3 s after switching on: 17 mg per mm of slit, 0.95 g a stroke (3.1×), laid over the first 18 mm of travel and then nothing; braked at ~0.15 s, ~0.65 g (~2×) | a few lines in `supervisor.py`; $0 if the relay is a changeover type, ~$10 for an H-bridge board with a brake mode |
 | 2. Dose with the stage still | vibrator on for 0.3 s at the park, off, then the stroke | 0.18 g per dose (0.6 of a layer), set by the heap's geometry, not by time; two or three doses a layer, a few mm apart | $0; ~1–1.5 s per layer |
 | 3. Lower the back lip | the sheet follows the gap | 0.5 mm: 16 mg/mm/s, 3.2 g per whole stroke (10×) | re-bend MK-28 or rivet on a shim strip, $0–20; on its own, not enough |
-| 4. Run at 6 V | PWM or a buck module | the cord stays off the bed (8–83 µm); the sheet is the same (32 mg/mm/s) | ~$5–10 |
+| 4. Run at 6 V | PWM or a buck module | the cord stays off the bed (8–83 µm); the sheet barely changes (32 against 39 mg/mm/s) | ~$5–10 |
 | 5. Carry the cord on the carriage | the cord stops shaking with the hopper | needed only if the motor runs while the cord is over the plate | a new bracket, ~$20–50 |
 | 6. A shutter under the slit | a spring-closed slide, opened by a small solenoid, like PR 266's reservoir shutter | backs up remedy 1 for a lot that doesn't arch with the motor off (FREEFLOW_NOTE) | ~$20–40 |
 | 7. A metering roller or auger | positive displacement, as the full machine has | not run: nothing drawn to run | ~$100–300 in parts plus a new hopper |
