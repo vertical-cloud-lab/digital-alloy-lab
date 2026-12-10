@@ -380,8 +380,9 @@ MON4, MON5 and MON8 blocks.
   sit in the collimated return ahead of the doublet, not in its f/2 cone, and the doublet's focus is on the foil.
 
 **Second pass on the lowest grades** ([`FIDELITY.md`](vendor/monitoring/FIDELITY.md)). No D is left. MON10's key
-switch, the last one, is drawn as AutomationDirect's GCX1420 from its drawing (B), with a Ø44 spot-face inside the
-box's drafted wall. It is still to choose: its key comes out in both positions.
+switch, the last one, is now Comepi's ECX4410 with its flange and an N.O. block, drawn from AutomationDirect's
+drawings (B). Its key comes out only in OFF, as §12 of the control README needs. The box's drafted wall is spot-faced
+Ø32 inside for it.
 - The 25 mm M2514-MP2 is drawn from Computar's drawing (B). The first estimate had it Ø34 with an M27 filter thread;
   it is Ø33.5 with M30.5 × 0.5.
 - MON5's cable is RG58C/U with Pomona's BNC plug (B).

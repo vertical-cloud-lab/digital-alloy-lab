@@ -8,12 +8,12 @@ the makers' STEP files and drawings as our own parametric code, and checked agai
 | `mon_parts.py` | the builders and the assemblies `ft_model` places: camera and port (MK-19b, lens, MK-20c wedge, HQ camera, post), lights (MK-21a, SM1T2, MCWHL7, FESH1000), MON4's branch (MK-22a, SM1L15 optics, ER2 cage, ST1XY-S, SM1T2, the PDA36A2 with the P500K in its adapter), the AE sensor, its hold-down and cable, MON6's patch thermocouples and the box-air probe's bulkhead union, the PicoScope, the LEDD1B drivers, the MON10 box, and L9b, the DET10A2 step-response fixture at S2. `SOURCES` names each part's source. |
 | `FIDELITY.md` | each part's grade (A STEP, B drawing, C photo, D envelope), its source and origin |
 | `extensions.md` | issue 353's extensions: E4 and E5 done; notes for E6 (the photodiode's buffered split), E3 (a thermal camera), E1 and E2; and the camera's distance with the real pupils |
-| `sources.csv`, `fetch.py` | the 91 makers' files with URLs and sha256. None may be redistributed, so they are fetched to `/tmp/ft-vcad/monitoring/`, not committed. |
+| `sources.csv`, `fetch.py` | the 93 makers' files with URLs and sha256. None may be redistributed, so they are fetched to `/tmp/ft-vcad/monitoring/`, not committed. |
 | `verify.py` → `out/verify.json` | our builders' extents and volumes against the makers' STEP files |
 | `optics_check.py` → `out/optics.json` | the camera's field through every aperture to its lens's real entrance pupil, the lights' cones, the photodiode's field stop and its spot on the die |
 | `tube_path.py` → `out/tube_path.json` | the beam tube's half-shells past MK-19b: straight out, and the −x half turned 180° then slid +x |
 | `before_dump.py`, `render_parts.py` → `img/` | before (PR 294's head, `99c41ed`) and after stills of each part |
-| `out/checks-monitoring.json`, `.md` | the full `ft_checks` run on this branch (on 40ceed4f, 17:59-18:23 UTC: 0 clashes in every state, the beam clear, the door 26 deg; with L9b in S2, whose detector is 24.7 mm from the beam, and MON10's GCX1420 key switch), kept here, because `../../out/checks.*` is shared by the six FT-1 sessions and is regenerated when they merge. It matches the run on 62d221a except for S2's two L9b parts, and the run on b7663174 (before the key switch) exactly. |
+| `out/checks-monitoring.json`, `.md` | the full `ft_checks` run on this branch (on 40ceed4f, 17:59-18:23 UTC: 0 clashes in every state, the beam clear, the door 26 deg; with L9b in S2, whose detector is 24.7 mm from the beam, and MON10's key switch as the GCX1420, before the Comepi stack replaced it), kept here, because `../../out/checks.*` is shared by the six FT-1 sessions and is regenerated when they merge. It matches the run on 62d221a except for S2's two L9b parts, and the run on b7663174 (before the key switch) exactly. |
 
 ## Run it
 
