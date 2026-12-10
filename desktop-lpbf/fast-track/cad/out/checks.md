@@ -12,7 +12,7 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 | State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |
 |---|---:|---:|---:|---:|---|
 | S1 | 41 | 0 | 7 | 0 | - |
-| S2 | 68 | 0 | 14 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47, Window ring, Ø100 seat 24.52 |
+| S2 | 68 | 0 | 14 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47, Dump elbows, 90 deg, in its M8 x 1.25 ports 23.2 |
 | FT-0 | 99 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
 | FT-1 | 125 | 0 | 12 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
 | FT-1V | 120 | 0 | 13 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
@@ -52,7 +52,7 @@ Designed contacts (FT-1):
 | S2 | beam tube lower spigot (Ø88) | 166.5 | 44.0 | 17.61 | 26.39 | 25.0 |
 | S2 | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 22.96 | 17.04 | 14.67 |
 | S2 | lens collar floor ring (Ø80) | 288.1 | 40.0 | 23.09 | 16.91 | 14.5 |
-| S2 | dump aperture (Ø66, EKSMA 990-0820) | 115.3 | 33.0 | 25.3 | 7.7 | 6.74 |
+| S2 | dump aperture (Ø66.3, EKSMA 990-0820) | 115.3 | 33.15 | 25.3 | 7.85 | 6.89 |
 | S2 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 52.0 | 18.02 | 33.98 | 29.99 |
 | S2 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 35.0 | 10.59 | 24.41 | 19.5 |
 | FT-1 | door bore (Ø94) | 148.1 | 47.0 | 38.56 | 8.44 | 5.56 |
@@ -90,7 +90,7 @@ Designed contacts (FT-1):
 | FT-1V | LINOS entrance: clear aperture (Ø70, datasheet) | 368.6 | 35.0 | 10.44 | 24.56 | 19.64 |
 
 
-**The scan field each aperture passes** (#348): the largest round field, centred on the bed's field, whose scanned beam clears each opening, at the CAD's pivot and over the 296-439 mm range (pivots below an opening skipped). The smallest in each state is the field to set as the scan card's limit: S2 Ø61.7; FT-1 Ø111.5; FT-1 (bed d40) Ø106; FT-1V Ø49. Where the bed's own field is wider than that (FT-1's three blanks: corners at Ø113.3 round their centre), it still passes as the rectangle it is (the aperture table above), so its limit there is that rectangle, not a circle. The LINOS lens's own field is 157 x 157 mm, so a command to its full field would put the beam on the window stack and the tube.
+**The scan field each aperture passes** (#348): the largest round field, centred on the bed's field, whose scanned beam clears each opening, at the CAD's pivot and over the 296-439 mm range (pivots below an opening skipped). The smallest in each state is the field to set as the scan card's limit: S2 Ø62.1; FT-1 Ø111.5; FT-1 (bed d40) Ø106; FT-1V Ø49. Where the bed's own field is wider than that (FT-1's three blanks: corners at Ø113.3 round their centre), it still passes as the rectangle it is (the aperture table above), so its limit there is that rectangle, not a circle. The LINOS lens's own field is 157 x 157 mm, so a command to its full field would put the beam on the window stack and the tube.
 
 | state | element | height_above_bed_mm | opening_d_mm | field_d_max_mm | field_d_max_over_pivot_range_mm | bed_field_d_mm |
 |---|---|---|---|---|---|---|
@@ -105,7 +105,7 @@ Designed contacts (FT-1):
 | S2 | beam tube lower spigot (Ø88) | 166.5 | 88.0 | 131.1 | 126.1 | 40.0 |
 | S2 | beam tube upper spigot (Ø80) | 285.1 | 80.0 | 162.7 | 140.8 | 40.0 |
 | S2 | lens collar floor ring (Ø80) | 288.1 | 80.0 | 165.2 | 142.0 | 40.0 |
-| S2 | dump aperture (Ø66, EKSMA 990-0820) | 115.3 | 66.0 | 61.8 | 61.7 | 40.0 |
+| S2 | dump aperture (Ø66.3, EKSMA 990-0820) | 115.3 | 66.3 | 62.2 | 62.1 | 40.0 |
 | S2 | LINOS exit: ring round the protective glass (Ø104) | 298.1 | 104.0 | 314.6 | 223.4 | 40.0 |
 | S2 | LINOS entrance: clear aperture (Ø70, datasheet) | 367.2 | 70.0 | 730.1 | 270.4 | 40.0 |
 | FT-1 | door bore (Ø94) | 148.1 | 94.0 | 139.4 | 126.5 | 113.3 |
@@ -435,4 +435,4 @@ Pump speed (1 L/s effective) and base pressures are estimates; the floor is set 
 | cube (FT-1V) | 0.675 | still air | 25-36 | 61 | 50.0 |
 | cube (FT-1V) | 0.675 | fan | 8-11 | 36 | 50.0 |
 
-Run time 696 s.
+Run time 698 s.

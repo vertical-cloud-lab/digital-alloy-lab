@@ -166,7 +166,24 @@
    0.0,
    140.0
   ],
-  "volume_cm3": 585.9,
+  "volume_cm3": 491.2,
+  "valid": true
+ },
+ "eksma_fittings": {
+  "ext": [
+   42.0,
+   12.0,
+   25.5
+  ],
+  "bbox": [
+   -6.0,
+   36.0,
+   -6.0,
+   6.0,
+   -24.0,
+   1.5
+  ],
+  "volume_cm3": 1.9,
   "valid": true
  },
  "dump_stand": {

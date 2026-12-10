@@ -188,9 +188,9 @@ JOINTS = [
     ("Collimator strain relief", "Collimator (IPG", "boot on the collimator's tail"),
     ("Dump stand", "Water-cooled beam dump", "dump on its stand (M6)"),
     ("Dump stand", "Deck plate", "stand on the deck"),
-    ("Dump barb elbows", "Water-cooled beam dump", "elbows in the dump's back"),
-    ("Dump barb elbows", "Dump stand", "elbows in the stand's slot"),
-    ("Dump water lines", "Dump barb elbows", "hoses on the barbs"),
+    ("Dump elbows", "Water-cooled beam dump", "elbows in the dump's M8 x 1.25 ports"),
+    ("Dump elbows", "Dump stand", "elbows in the stand's slot"),
+    ("Dump water lines", "Dump elbows", "hoses on the elbows' barbs"),
     ("Flowmeter", "Dump water lines", "flowmeter in the return line"),
     ("Thermocouple tees", "Dump water lines", "tees in the lines"),
 ]
@@ -235,7 +235,7 @@ def interference(parts):
 
 
 BEAM_OK = ("Window, ", "Cover slide", "LINOS", "Camera port window",
-           "Water-cooled beam dump")           # #348: S2's beam stop, drawn to its drawing (Ø80 x 140, aperture up)
+           "Water-cooled beam dump")           # #348: S2's beam stop, from the maker's CAD (Ø80 x 140, aperture up)
 
 
 def beam_check(state, parts, bed=None):
@@ -294,7 +294,7 @@ def aperture_rows(state):
                 (f"beam tube upper spigot (Ø{2 * min(sp_in, W3['collar_ir']):g})",
                  L["lens_bot"] - 10 - W3["spigot"][1] - dz, (tx, ty), min(sp_in, W3["collar_ir"])),
                 (f"lens collar floor ring (Ø{2 * W3['collar_ir']:g})", L["lens_bot"] - 10 - dz, (tx, ty), W3["collar_ir"]))
-        if state == "S2":       # #348: the dump's Ø66 aperture (EKSMA 990-0820 on its 28 mm stand, MK-31), on the axis
+        if state == "S2":       # #348: the dump's Ø66.3 aperture (EKSMA 990-0820 on its 28 mm stand, MK-31), on the axis
             E = M.LO.EKS
             rows += ((f"dump aperture (Ø{E['ap']:g}, EKSMA 990-0820)", L["deck_top"] + E["stand"][1] + E["stand"][2] + E["L"] - dz,
                       (0.0, 0.0), E["ap"] / 2),)

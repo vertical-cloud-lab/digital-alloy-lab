@@ -512,7 +512,8 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
 | LINOS F-Theta-Ronar f = 254 mm, 1064 nm | [eBay 298724791756](https://www.ebay.com/itm/298724791756) | $539.99 or Best Offer | "Free shipping and returns"; 30-day warranty | "Estimated between Mon, Nov 30 and Thu, Dec 3" |
 | Backup laser: IPG YLR-200-SM-EOS, "Refurbished by the original Manufacturer" | [eBay 257041174571](https://www.ebay.com/itm/257041174571) | $2,450.00 | "Returns accepted" | not shown |
 
-- **#348 redrew these parts from their drawings and the listings' photos (2026-12-10)** and found
+- **#348 redrew these parts from their drawings, the listings' photos and, for the beam dump, its maker's CAD
+  (2026-12-10)** and found
   ([`cad/vendor/laser-optics/FIDELITY.md`](cad/vendor/laser-optics/FIDELITY.md)):
   - **L1's listing has ended:** "ended by the seller on Sun, Dec 6 ... because the item is no longer available". The
     backup, L1b (YLR-200-SM-EOS, $2,450), was still listed on 2026-12-10. Its photos show L1's 6U water-cooled chassis
@@ -533,6 +534,11 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
     bench, hang free in the model: a post or wall hook behind the bench must hold the riser and the coil, and something
     must hold the run's corner over the laser, so the fiber's weight doesn't hang on the collimator. Or the laser goes
     on a cart behind the bench.
+  - **The beam dump is Standa's 10BDWC01-2, and Standa publishes its CAD.** EKSMA's 990-0820 has Standa's description
+    word for word and the same drawing, so the dump is now drawn from Standa's STEP (grade A; ours differs from it
+    only by the water passages inside, [`vendor_cad.md`](cad/vendor/laser-optics/out/vendor_cad.md)), and Standa is a
+    second source while EKSMA's is out of stock. Its water ports are M8 × 1.25: the barbed elbows sold with an M8
+    thread are M8 × 1, so the elbows under it still need choosing. Its M6 sits on the barbs' line, not 90° round.
   - **The head's input mirror block takes the beam straight down** (L3's listing photos 06 and 08), so the
     collimator stands vertically over the head's entrance side. SCANLAB gives the beam displacement as 29.88 mm (the
     model had 30.4).
@@ -559,7 +565,8 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   3. whether the fibre ends in a collimator, and its beam diameter. IPG's standard beams are 5 mm (76 µm spot at
      f = 254 mm) and 7.5 mm (51 µm). A used IPG collimator was listed at $495 on 2026-11-20;
   4. output power against setpoint, with a calorimetric check: a 1 kW water-cooled dump (EKSMA 990-0820, $376, out of
-     stock on 2026-11-27; round 1's Thorlabs LB2 is an 80 W block), a flowmeter (Gems FT-110 173931, #348) and two
+     stock on 2026-11-27, and Standa's 10BDWC01-2 under its maker's name, a second source; round 1's Thorlabs LB2 is
+     an 80 W block), a flowmeter (Gems FT-110 173931, #348) and two
      type-T probes (Omega TC-T-NPT-U-72, in Parker 2203P-4 tees) (power = flow ×
      heat capacity × temperature rise). Then the spot: burn a focus ladder of
      short lines on anodised aluminium at low power, stepping the plate height, and measure the line widths. Edison

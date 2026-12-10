@@ -533,34 +533,82 @@ def linos_4401_288():
 
 
 # --------------------------------------------------------------------------------------------------
-# 6. EKSMA Optics 990-0820 water-cooled beam dump (grade B: drawing) on a stand with elbow barbs (MK-31)
+# 6. EKSMA Optics 990-0820 water-cooled beam dump (grade A: the maker's CAD) on a stand with elbows (MK-31)
 # --------------------------------------------------------------------------------------------------
-# EKSMA's drawing of the 990-0820 (read 2026-11-27 and 2026-12-10): Ø80 x 140, Ø66 aperture into an absorbing cone,
-# the front section about 42 long, a back plate about 6; two barbs for Ø7 hose on the back face, one on the axis and one
-# 30 off it, reaching 164 overall; an M6 x 6 deep hole on the back face 25 off the axis, opposite the second barb.
-# Rated 1 kW. Stood upright under the lens (aperture up), straight barbs and their hose bends would need about 55 mm
-# under the back; 90 deg barb elbows (est. 18 mm high) bring that to a 28 mm stand.
-EKS = dict(d=80.0, L=140.0, ap=66.0, front=42.0, back=6.0, barb=(0.0, 30.0), barb_l=24.0, m6=-25.0,
-           elbow_h=18.0, stand=(100.0, 6.0, 22.0))
+# The 990-0820 is Standa's 10BDWC01-2: both firms are in Vilnius, Standa's page carries EKSMA's description word for word
+# (1 kW, 2 in. beams, 0.1-30 um, M6 on its back, 1.2 kg), and Standa's drawing has the same dimensions as EKSMA's.
+# Standa publishes the dump's STEP (Autodesk Inventor 2014, 2017-01-13; fetch_sources.py standa_10bdwc_step), one
+# shrink-wrapped solid, read 2026-12-10. lo_vendor_cad.py fetches it, measures it and compares this model with it
+# (out/vendor_cad.md). What it gives:
+#   body Ø80 x 140; the aperture Ø66.3 at the front face; inside, an 8 deg cone narrowing to r 16 at 18 above the back
+#   face, and a central spike, also 8 deg, from that r 16 to its tip (rounded at r 0.1) 8.8 below the aperture's plane
+#   (the drawing's two 16 deg cones): the beam meets the spike and the cone's wall, no face square to it;
+#   back face: six M3 cap screws on a Ø50 circle at 30 + 60k deg from the barbs' line, their heads 11 deep in Ø6
+#   counterbores; an M6 tapped 6.5 deep ("M6x6 deep") on the barbs' line, 25 from the axis opposite the second barb
+#   (drawn at 90 deg to that line until 2026-12-10);
+#   two brass barb fittings, on the axis and 30 off it: a Ø12 collar 6 long with 10 mm flats (4 long) facing along the
+#   line, a Ø6.3 shank, a Ø7 barb ridge 20-22 below the back face and a 14 deg taper to Ø6 at 24 (164 overall), bored
+#   Ø4. Each screws into an M8 x 1.25 port: the CAD draws the tapped hole at Ø6.647, the thread's minor diameter
+#   (Inventor's convention; M8 x 1 would be 6.917), with a Ø10 x 1.5 counterbore round the fitting's Ø6.3 neck for its
+#   seal (the white ring in EKSMA's photo).
+# Left out: the water passages inside (a Ø74 gap behind the back plate, a Ø23 chamber on the axis, the bores between).
+# Stood upright under the lens (aperture up), straight barbs and their hose bends would need about 55 mm under the back;
+# 90 deg elbows in the M8 x 1.25 ports (est. 18 mm high, none chosen yet) bring that to a 28 mm stand.
+EKS = dict(d=80.0, L=140.0, ap=66.3, cone_deg=8.0, cone_r0=16.0, cone_z0=18.0, spike_tip=131.23,
+           screws=(25.0, 6, 30.0, 3.0, 11.0), m6=(-25.0, 4.917, 6.5), barb=(0.0, 30.0),
+           fit=dict(collar=(12.0, 6.0), flats=(10.0, 4.0), shank=6.3, ridge=(7.0, 20.0, 22.0), tip=(6.0, 24.0),
+                    bore=4.0, cb=(10.0, 1.5), port="M8 x 1.25", port_minor=6.647),
+           barb_l=24.0, elbow_h=18.0, stand=(100.0, 6.0, 22.0))
+
+
+def eksma_fittings():
+    """The dump's two straight barb fittings as the maker's CAD draws them (local frame as eksma_990_0820())."""
+    F = EKS["fit"]
+    out = []
+    for bx in EKS["barb"]:
+        c = _cyl(F["collar"][0] / 2, (bx, 0, -F["collar"][1]), (0, 0, 1), F["collar"][1])
+        hf = F["flats"][0] / 2
+        for xa, xb in ((bx + hf, bx + 8.0), (bx - 8.0, bx - hf)):                 # 10 mm flats, facing along x
+            c = c.cut(_box(xa, xb, -7, 7, -F["collar"][1] - 0.1, -F["collar"][1] + F["flats"][1]))
+        r_s = F["shank"] / 2
+        parts = [c, _cyl(r_s, (bx, 0, 0), (0, 0, 1), F["cb"][1]),                  # neck in the seal counterbore
+                 _cyl(r_s, (bx, 0, -F["ridge"][1]), (0, 0, 1), F["ridge"][1] - F["collar"][1]),
+                 _cyl(F["ridge"][0] / 2, (bx, 0, -F["ridge"][2]), (0, 0, 1), F["ridge"][2] - F["ridge"][1]),
+                 _cone(F["tip"][0] / 2, F["ridge"][0] / 2, (bx, 0, -F["tip"][1]), (0, 0, 1), F["tip"][1] - F["ridge"][2])]
+        out.append(_fuse(parts).cut(_cyl(F["bore"] / 2, (bx, 0, -F["tip"][1] - 1), (0, 0, 1), F["tip"][1] + F["cb"][1] + 1)))
+    return out
 
 
 def eksma_990_0820(elbows=True):
     """Local frame: the dump upright, its back face on z = 0, the aperture up at z = 140, the axis on z; the barbs on
-    +x of the axis (0 and 30). Returns dict(body, barbs)."""
+    +x of the axis (0 and 30), the M6 at x = -25. elbows: 90 deg elbows in the ports (an envelope: none chosen yet);
+    else the maker's straight fittings. Returns dict(body, barbs)."""
     E = EKS
+    t8 = math.tan(math.radians(E["cone_deg"]))
     body = _cyl(E["d"] / 2, (0, 0, 0), (0, 0, 1), E["L"])
-    body = body.cut(_cone(1.0, E["ap"] / 2, (0, 0, E["L"] - 100.0), (0, 0, 1), 100.0))      # absorbing cone
-    body = body.cut(_cyl(E["d"] / 2 + 1, (0, 0, E["L"] - E["front"] - 0.5), (0, 0, 1), 1.0).cut(
-        _cyl(E["d"] / 2 - 0.5, (0, 0, E["L"] - E["front"] - 0.5), (0, 0, 1), 1.0)))         # front-section joint
-    body = body.cut(_cyl(2.5, (0, E["m6"], -1), (0, 0, 1), 7.0))                            # M6 x 6 deep
-    barbs = []
+    z0, r0 = E["cone_z0"], E["cone_r0"]
+    h = E["L"] + 1.0 - z0
+    cone = _cone(r0, r0 + h * t8, (0, 0, z0), (0, 0, 1), h)                       # the outer cone, past the face
+    spike = _cone(r0 + t8, 0.0, (0, 0, z0 - 1.0), (0, 0, 1), r0 / t8 + 1.0).intersect(  # 8 deg to its apex (131.85),
+        _cyl(r0 + 1, (0, 0, z0 - 1.0), (0, 0, 1), E["spike_tip"] - z0 + 1.0))          # cut at the rounded tip's top
+    body = body.cut(cone.cut(spike))
+    r_sc, n_sc, a0, r_cb, d_cb = E["screws"]
+    for k in range(n_sc):                                                          # M3 heads 11 deep in Ø6
+        a = math.radians(a0 + 360.0 / n_sc * k)
+        body = body.cut(_cyl(r_cb, (r_sc * math.cos(a), r_sc * math.sin(a), -1), (0, 0, 1), d_cb + 1))
+    mx, md, mdep = E["m6"]
+    body = body.cut(_cyl(md / 2, (mx, 0, -1), (0, 0, 1), mdep + 1))                # M6 x 6.5, at its minor diameter
     for bx in E["barb"]:
-        if elbows:
-            barbs += [_cyl(5.0, (bx, 0, -12.0), (0, 0, 1), 12.0),
+        body = body.cut(_cyl(E["fit"]["cb"][0] / 2, (bx, 0, -1), (0, 0, 1), E["fit"]["cb"][1] + 1))   # seal counterbore
+    if elbows:
+        barbs = []
+        for bx in E["barb"]:
+            barbs += [_cyl(E["fit"]["shank"] / 2, (bx, 0, 0), (0, 0, 1), E["fit"]["cb"][1]),
+                      _cyl(5.0, (bx, 0, -12.0), (0, 0, 1), 12.0),
                       cq.Solid.makeSphere(5.0, V(bx, 0, -12.0), V(0, 0, 1), -90, 90, 360),
                       _cyl(3.5, (bx, 0, -12.0), (1, 0, 0) if bx > 0 else (0, 1, 0), 22.0)]
-        else:
-            barbs += [_cyl(3.5, (bx, 0, -E["barb_l"]), (0, 0, 1), E["barb_l"])]
+    else:
+        barbs = eksma_fittings()
     return dict(body=body, barbs=cq.Compound.makeCompound(barbs))
 
 
@@ -570,12 +618,13 @@ def dump_stand():
     E = EKS
     d, t, hl = E["stand"]
     z0 = -(t + hl)                                                    # on the deck
+    mx = E["m6"][0]
     plate = _cyl(d / 2, (0, 0, z0), (0, 0, 1), t)
     plate = plate.cut(_box(-2, 50, -8, 8, z0 - 1, z0 + t + 1))      # slot for the elbows' hoses
-    plate = plate.cut(_cyl(3.3, (0, E["m6"], z0 - 1), (0, 0, 1), t + 2))
+    plate = plate.cut(_cyl(3.3, (mx, 0, z0 - 1), (0, 0, 1), t + 2))
     legs = [_cyl(6.0, (36 * math.cos(a), 36 * math.sin(a), z0 + t), (0, 0, 1), hl)       # between the elbows' hoses
             for a in (math.radians(45), math.radians(165), math.radians(285))]                # (+x and +y)
-    spacer = _cyl(5.0, (0, E["m6"], z0 + t), (0, 0, 1), hl)                                   # M6 spacer
+    spacer = _cyl(5.0, (mx, 0, z0 + t), (0, 0, 1), hl)                                        # M6 spacer
     return _fuse([plate] + legs + [spacer])
 
 
@@ -665,6 +714,7 @@ BUILDERS = {
     "collimator_adapter": collimator_adapter,
     "linos_4401_288": lambda: linos_4401_288()[0],
     "eksma_990_0820": lambda: eksma_990_0820()["body"],
+    "eksma_fittings": lambda: cq.Compound.makeCompound(eksma_fittings()),
     "dump_stand": dump_stand,
     "flowmeter": flowmeter,
     "tc_tee": tc_tee,

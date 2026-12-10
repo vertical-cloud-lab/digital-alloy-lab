@@ -3,8 +3,9 @@ reconstruction (PR #294's head when #348 started, BEFORE_REF) and as it is drawn
 ft_model.py), from the same camera, side by side.
 
     xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_render.py [group ...]
-      group: train laser l1b head collimator lens dump fiber (default: all; l1b sets L1 beside L1b, not before/after;
-      fiber is the fiber's route with its bends labelled, img/lo-fiber-route.png)
+      group: train laser l1b head collimator lens dump fiber dumpcad (default: all; l1b sets L1 beside L1b, not
+      before/after; fiber is the fiber's route with its bends labelled, img/lo-fiber-route.png; dumpcad is the dump
+      from the maker's CAD, a half section and its back face, img/lo-dump-cad.png)
 
 Writes desktop-lpbf/fast-track/img/lo-<group>.png. The "before" model is read from git (git show BEFORE_REF:...).
 """
@@ -74,8 +75,9 @@ GROUPS = {
              ("Water-cooled beam dump", "Dump", "Flowmeter", "Thermocouple tees"), ("Deck plate", "Saginaw"),
              [((0.8, -1.0, 0.75), 1.0)],
              "EKSMA 990-0820 beam dump and the calorimetric check (L9), S2",
-             "after: the dump to its drawing on barb elbows and a 28 mm stand (MK-31); an Omega type-T probe in a tee in "
-             "each line, the Gems FT-110 flowmeter on Parker barbs in the return, all off the PC's footprint"),
+             "after: the dump from the maker's CAD (Standa 10BDWC01-2: the spike in its cone, six screws, M8 x 1.25 ports) "
+             "on 90 deg elbows and a 28 mm stand (MK-31); an Omega type-T probe in a tee in each line, the Gems FT-110 "
+             "flowmeter on Parker barbs in the return, all off the PC's footprint"),
 }
 
 
@@ -205,18 +207,71 @@ def fiber_figure(state="FT-1"):
     print(path.relative_to(REPO), flush=True)
 
 
+def dump_figure():
+    """The beam dump as drawn from the maker's CAD (lo_parts.eksma_990_0820(elbows=False), grade A; lo_vendor_cad.py
+    checks it against Standa's STEP), our model only: a half section and the back face. -> img/lo-dump-cad.png"""
+    import cadquery as cq
+    LO = M.LO
+    E = LO.EKS
+    d = LO.eksma_990_0820(elbows=False)
+    mk = lambda n, s, c: types.SimpleNamespace(name=n, shape=s, color=c, opacity=1.0, sub="")  # noqa: E731
+    half = d["body"].cut(cq.Solid.makeBox(200, 100, 300, cq.Vector(-100, 0, -50)))           # keep y < 0
+    fits = d["barbs"]
+    views = (([mk("dump, half", half, "#59626b"), mk("fittings", fits, "#c9a227")], (0.22, 1.0, 0.25),
+              [((-E["ap"] / 2, 0, E["L"]), "aperture Ø66.3"),
+               ((0, 0, E["spike_tip"]), "spike tip, 8.8 below the face"),
+               ((-24.7, 0, 80.0), "8° cone wall"),
+               ((E["cone_r0"], 0, E["cone_z0"]), "cone meets spike: r 16, 18 up"),
+               ((E["m6"][0], 0, 3.0), "M6 x 6.5 (the stand's screw)"),
+               ((30.0, 0, -21.0), "Ø7 barb ridge, Ø4 bore, 24 out")]),
+             ([mk("dump", d["body"], "#59626b"), mk("fittings", fits, "#c9a227")], (0.3, -0.55, -1.0),
+              [((25 * math.cos(math.radians(150)), 25 * math.sin(math.radians(150)), 0.0), "M3 cap screw 11 deep in Ø6 (x6)"),
+               ((-5.0, 0, -4.0), "Ø12 collar, 10 mm flats"),
+               ((35.0, 0, 0.0), "M8 x 1.25 port, Ø10 x 1.5 seal recess"),
+               ((E["m6"][0], 0, 0.0), "M6")]))
+    rows = []
+    for parts, dv, lab in views:
+        lo, hi = bbox(parts)
+        c = (lo + hi) / 2
+        rad = np.linalg.norm(hi - lo) / 2
+        pl = R.plotter((PW + 120, PH + 200))
+        R.add_parts(pl, parts)
+        pl.add_point_labels(np.array([q[0] for q in lab], float), [q[1] for q in lab], font_size=13, point_size=8,
+                            point_color="#c0392b", text_color="#1d2b36", shape_color="#ffffff", shape_opacity=0.85,
+                            always_visible=True)
+        dv = np.array(dv, float) / np.linalg.norm(dv)
+        va = 28.0
+        dist = rad / math.tan(math.radians(va / 2)) * 1.08
+        pl.camera.position = tuple(c + dv * dist)
+        pl.camera.focal_point = tuple(c)
+        pl.camera.up = (0, 0, 1)
+        pl.camera.view_angle = va
+        rows.append(R.shot(pl))
+    gap = np.full((rows[0].shape[0], 8, 3), 255, np.uint8)
+    out = R.caption(np.hstack([rows[0], gap, rows[1]]),
+                    "EKSMA 990-0820 (Standa 10BDWC01-2) beam dump, from the maker's CAD (grade A)",
+                    "Our model (lo_parts.eksma_990_0820, the maker's straight fittings): it holds all of Standa's STEP and "
+                    "differs from it only by the water passages inside, 2.6 cm³ (IoU 0.995; lo_vendor_cad.py -> "
+                    "out/vendor_cad.md). Left: a half section; right: the back face")
+    path = IMG / "lo-dump-cad.png"
+    Image.fromarray(out).save(path, optimize=True)
+    print(path.relative_to(REPO), flush=True)
+
+
 def ft_checks_limits():
     import ft_checks as FC  # noqa: E402  (only for its FIBER_R_MIN)
     return FC.FIBER_R_MIN
 
 
 def main():
-    groups = sys.argv[1:] or list(GROUPS) + ["fiber"]
+    groups = sys.argv[1:] or list(GROUPS) + ["fiber", "dumpcad"]
     if "fiber" in groups:
         fiber_figure()
-        groups = [g for g in groups if g != "fiber"]
-        if not groups:
-            return
+    if "dumpcad" in groups:
+        dump_figure()
+    groups = [g for g in groups if g not in ("fiber", "dumpcad")]
+    if not groups:
+        return
     before = before_model()
     cache = {}
     for g in groups:

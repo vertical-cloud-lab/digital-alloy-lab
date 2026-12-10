@@ -1147,16 +1147,18 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Guide-laser target stand (MK-18)", st, C["alu_dark"], "MK-18", "cassette")
         add("Anodised target, 80 x 80 x 3 mm", box(-40, 40, -40, 40, -3.0, 0.0), C["target"], "MK-18", "cassette")
     if state == "S2":
-        # #348: EKSMA 990-0820 to its drawing (Ø80 x 140, Ø66 aperture up), 90 deg barb elbows under its back, on a
-        # 28 mm stand (MK-31) so its top stays under the cover-slide holder; the calorimetric check (L9): a thermocouple
+        # #348: EKSMA 990-0820 (Standa's 10BDWC01-2) from the maker's CAD (Ø80 x 140, Ø66 aperture up; lo_vendor_cad.py),
+        # 90 deg elbows in its M8 x 1.25 ports under its back, on a 28 mm stand (MK-31) so its top stays under the
+        # cover-slide holder; the calorimetric check (L9): a thermocouple
         # tee in each line and the flowmeter in the return, outside the box on the bench in front of the PC, both lines
         # leaving toward the bench's front edge for the chiller (L10)
         E = LO.EKS
         zd = L["deck_top"] + E["stand"][1] + E["stand"][2]                    # the dump's back face
         dm = LO.eksma_990_0820()
-        add("Water-cooled beam dump, 1 kW (EKSMA 990-0820, drawing)", dm["body"].translate(V(0, 0, zd)), C["black"], "L9",
-            "cassette")
-        add("Dump barb elbows (90 deg, Ø7 hose)", dm["barbs"].translate(V(0, 0, zd)), C["ss"], "L9", "cassette")
+        add("Water-cooled beam dump, 1 kW (EKSMA 990-0820 = Standa 10BDWC01-2, from the maker's CAD)",
+            dm["body"].translate(V(0, 0, zd)), C["black"], "L9", "cassette")
+        add("Dump elbows, 90 deg, in its M8 x 1.25 ports (envelope: none chosen)", dm["barbs"].translate(V(0, 0, zd)),
+            C["ss"], "L9", "cassette")
         add("Dump stand (MK-31)", LO.dump_stand().translate(V(0, 0, zd)), C["alu"], "MK-31", "cassette")
         xw = xc + P["box_out"][0] / 2                                         # the box's right wall (outside)
         zl = zd - 12.0

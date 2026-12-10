@@ -104,10 +104,10 @@
      "why": "plugs on the strip's sockets, hoses on the water fittings"
     },
     {
-     "a": "Dump barb elbows (90 deg, \u00d87 hose)",
+     "a": "Dump elbows, 90 deg, in its M8 x 1.25 ports (envelope: none chosen)",
      "b": "Dump water lines",
      "volume_mm3": 6.2,
-     "why": "hoses on the barbs"
+     "why": "hoses on the elbows' barbs"
     },
     {
      "a": "Dump water lines",
@@ -155,16 +155,16 @@
      "clearance_mm": 22.47
     },
     {
+     "part": "Dump elbows, 90 deg, in its M8 x 1.25 ports (envelope: none chosen)",
+     "clearance_mm": 23.2
+    },
+    {
      "part": "Window ring, \u00d8100 seat (MK-02)",
      "clearance_mm": 24.52
     },
     {
      "part": "Inner clamp ring, \u00d8120 (MK-02)",
      "clearance_mm": 24.69
-    },
-    {
-     "part": "Dump barb elbows (90 deg, \u00d87 hose)",
-     "clearance_mm": 24.7
     },
     {
      "part": "Dump stand (MK-31)",
@@ -253,12 +253,12 @@
      "margin_mm": 16.91,
      "margin_over_pivot_range_mm": 14.5
     },
-    "dump aperture (\u00d866, EKSMA 990-0820)": {
+    "dump aperture (\u00d866.3, EKSMA 990-0820)": {
      "height_above_bed_mm": 115.3,
-     "opening_r_mm": 33.0,
+     "opening_r_mm": 33.15,
      "need_r_mm": 25.3,
-     "margin_mm": 7.7,
-     "margin_over_pivot_range_mm": 6.74
+     "margin_mm": 7.85,
+     "margin_over_pivot_range_mm": 6.89
     },
     "LINOS exit: ring round the protective glass (\u00d8104)": {
      "height_above_bed_mm": 298.1,
@@ -353,11 +353,11 @@
      "field_d_max_over_pivot_range_mm": 142.0,
      "bed_field_d_mm": 40.0
     },
-    "dump aperture (\u00d866, EKSMA 990-0820)": {
+    "dump aperture (\u00d866.3, EKSMA 990-0820)": {
      "height_above_bed_mm": 115.3,
-     "opening_d_mm": 66.0,
-     "field_d_max_mm": 61.8,
-     "field_d_max_over_pivot_range_mm": 61.7,
+     "opening_d_mm": 66.3,
+     "field_d_max_mm": 62.2,
+     "field_d_max_over_pivot_range_mm": 62.1,
      "bed_field_d_mm": 40.0
     },
     "LINOS exit: ring round the protective glass (\u00d8104)": {
@@ -3382,5 +3382,5 @@
    "stage_limit_C": 50.0
   }
  ],
- "runtime_s": 696
+ "runtime_s": 698
 }

@@ -77,6 +77,18 @@ SOURCES = {
         "dfSwicHVyIjoidmFyaWF0aW9uIn19--2ee19e9eb615f831ca4b15d22e68075aeace6369/990-0820_dr_xxx.jpg",
         "ea00618df54de9153b9b2eb0e871882e7a03bb9ea281afb7915215548a3422f6",
         "990-0820 drawing: Ø80 x 140, 164 with barbs, barbs at 0 and 30, M6 x 6 at 25"),
+    "standa_10bdwc_step": (
+        "1484320135_mod_2.zip",
+        "https://www.standa.lt/files/catalog/1484320135_mod_2.zip",
+        "253c3a527750679289e8aa15fae059990e6532b6a141faa2f7caccb36f5b9231",
+        "Standa 10BDWC01-2, the same dump as EKSMA's 990-0820: the maker's STEP in a zip (Autodesk Inventor 2014, "
+        "2017-01-13; the STEP's own sha256 is in lo_vendor_cad.py). Body, cavity cones, back-face screws and M6, the barb "
+        "fittings and their M8 x 1.25 ports (from the page's 'Download 3D', www.standa.lt/prd_files.php?module=catalog&id=372)"),
+    "standa_10bdwc_drawing": (
+        "beam-dump-water-cooled-10BDWC01-2.pdf",
+        "https://www.standa.lt/files/beam-dumps/beam-dump-water-cooled-10BDWC01-2.pdf",
+        "171625ea070c280fd1e631d67a8ff20db886c7030b57713d7e9574455723295b",
+        "Standa's drawing of the 10BDWC01-2: EKSMA's dimensions, plus the two 16 deg cones and the six screws on the back"),
     "edmund_29606": (
         "29-606_specsheet.pdf",
         "https://www.edmundoptics.com/Catalog/Specsheet/Specsheet/55525",
