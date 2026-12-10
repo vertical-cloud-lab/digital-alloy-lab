@@ -303,7 +303,10 @@ def steps(module="M50"):
         "home: arm B pushed the module in at C10 (132 N running). The captive M6 are gone; the floor keeps their inserts for a hand fallback."))
     a(P("C13b", "Z actuator, belt fold, servo, carriage, arm and magnet (pre-assembled) onto the flange",
         ["Z actuator", "Z bracket", "Z servo", "Z carriage", "Z lift arm", "Pot magnet"], "chamber", "chamber_inv",
-        [(0, 0, 0), (0, 0, -150)], grasp=dict(point=(0.0, 80.0, -170.0), z=UP, x=(1.0, 0.0, 0.0)), note="its screws to the flange are not drawn"))
+        [(0, 0, 0), (0, 0, -150)], grasp=dict(point=(0.0, 80.0, -332.0), z=UP, x=(1.0, 0.0, 0.0)), note="its screws to the flange are not drawn"))
+    # D8 (2026-12-09): C13b's grasp at the KR2602A-0160's free end (its body runs to z -347.5 since the tensile-bar modules; the
+    # grasp at z -170 put the 2F-85's base and knuckles inside it, which run 22's rec_check found). At -332 the inner knuckles,
+    # which start 19.4 mm behind the TCP, stay 3 mm past the end, and the pads hold its last 36 mm
     a(P("C14", "Four legs onto the floor, one at a time", ["@legs"], "chamber", "chamber_inv", [(0, 0, 0), (0, 0, -120)], per_solid=True))
     a(S("C15", "One M6 x 25 down each leg's Ø11 bore (300 mm bit extension: the legs are 140 mm longer since 2026-12-09; 160 mm before)",
         "legs", "chamber", "chamber_inv", torque_Nm=7.4, long_bit=165.0 + _RISE))

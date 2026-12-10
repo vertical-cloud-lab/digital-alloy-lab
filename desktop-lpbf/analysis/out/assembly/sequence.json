@@ -987,7 +987,7 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Build module M50: spigot, flange, honed 316L cylinder (\u00d850.8 bore, 3 mm wall) and bottom collar, one TIG-welded body",
-   "arm_clearance_mm": 2.0,
+   "arm_clearance_mm": 5.1,
    "arm_clearance_with": "left_finger to Rod end M50 feedthroughs, welded in (3 x Solid Sea",
    "why": "",
    "parts": [],
@@ -1173,8 +1173,8 @@
      "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #7",
      "ok": true,
      "clearance": [
-      2.1,
-      "nutrunner_angle to Fixture P (floor-plate pedestal)"
+      2.2,
+      "nutrunner_angle to Chamber floor plate (6061-T6, 20 mm, bolted under "
      ]
     },
     {
@@ -1205,32 +1205,32 @@
      "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #11",
      "ok": true,
      "clearance": [
-      2.2,
-      "nutrunner_angle to Chamber floor plate (6061-T6, 20 mm, bolted under "
+      2.1,
+      "nutrunner_angle to Fixture P (floor-plate pedestal)"
      ]
     },
     {
      "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #12",
      "ok": true,
      "clearance": [
-      2.2,
-      "nutrunner_angle to Chamber floor plate (6061-T6, 20 mm, bolted under "
+      2.1,
+      "nutrunner_angle to Fixture P (floor-plate pedestal)"
      ]
     },
     {
      "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #13",
      "ok": true,
      "clearance": [
-      2.2,
-      "nutrunner_angle to Chamber floor plate (6061-T6, 20 mm, bolted under "
+      2.1,
+      "nutrunner_angle to Fixture P (floor-plate pedestal)"
      ]
     },
     {
      "screw": "Floor-plate screws, M4 x 16 316, up through U-notches in the plate's edge into tapped holes in the frame's skirt #14",
      "ok": true,
      "clearance": [
-      2.2,
-      "nutrunner_angle to Chamber floor plate (6061-T6, 20 mm, bolted under "
+      2.1,
+      "nutrunner_angle to Fixture P (floor-plate pedestal)"
      ]
     },
     {
@@ -2412,12 +2412,11 @@
    "min_gap_mm": null,
    "gap_with": null,
    "arm_clearance_mm": 2.2,
-   "arm_clearance_with": "nutrunner to Cross-flow outlet plenum under the floor (316L, fl",
+   "arm_clearance_with": "screwdriver to Cross-flow outlet plenum under the floor (316L, fl",
    "why": "",
    "joint": "plenum_out",
    "pn": null,
    "driver": [
-    "nutrunner",
     "screwdriver"
    ],
    "torque_Nm": 2.2,
@@ -2443,7 +2442,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "nutrunner to Cross-flow outlet plenum under the floor (316L, fl"
+      "screwdriver to Cross-flow outlet plenum under the floor (316L, fl"
      ]
     },
     {
@@ -2451,7 +2450,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "nutrunner to Cross-flow outlet plenum under the floor (316L, fl"
+      "screwdriver to Cross-flow outlet plenum under the floor (316L, fl"
      ]
     }
    ]
@@ -2502,12 +2501,11 @@
    "min_gap_mm": null,
    "gap_with": null,
    "arm_clearance_mm": 2.2,
-   "arm_clearance_with": "nutrunner to Overflow bin cam brackets (4 x 6061: a 7 mm (left)",
+   "arm_clearance_with": "screwdriver to Overflow bin cam brackets (4 x 6061: a 7 mm (left)",
    "why": "",
    "joint": "bin_brackets",
    "pn": null,
    "driver": [
-    "nutrunner",
     "screwdriver"
    ],
    "torque_Nm": 2.2,
@@ -2517,7 +2515,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "nutrunner to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
      ]
     },
     {
@@ -2533,7 +2531,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "nutrunner to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
      ]
     },
     {
@@ -2557,7 +2555,7 @@
      "ok": true,
      "clearance": [
       2.2,
-      "nutrunner to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
+      "screwdriver to Overflow bin cam brackets (4 x 6061: a 7 mm (left)"
      ]
     },
     {
@@ -2817,9 +2815,9 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Chamber floor plate (6061-T6, 20 mm, bolted under the frame; floor O-ring gland, module port, slots)",
-   "arm_clearance_mm": 0.9,
+   "arm_clearance_mm": 2.5,
    "arm_clearance_with": "held:C09b:Zero-point posts #2 to Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mo",
-   "why": "released 9 mm short and pushed home with the closed fingers",
+   "why": "",
    "parts": [
     "Zero-point posts (4 x 6061, 16 x 16, M6 studs into floor inserts)"
    ],
@@ -2849,8 +2847,8 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Zero-point posts #1",
-   "arm_clearance_mm": 4.0,
-   "arm_clearance_with": "held:C09c:Zero-point module plates #1 to Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mo",
+   "arm_clearance_mm": null,
+   "arm_clearance_with": null,
    "why": "",
    "parts": [
     "Zero-point module plates (2 x 6061, 10 mm, each on two posts)"
@@ -2881,8 +2879,8 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Zero-point module plates #1",
-   "arm_clearance_mm": 5.3,
-   "arm_clearance_with": "held:C09d:Zero-point clamping modules #1 to Overflow bin (316L, 1.5 mm, welded: 27 x 148 mm mo",
+   "arm_clearance_mm": null,
+   "arm_clearance_with": null,
    "why": "",
    "parts": [
     "Zero-point clamping modules (2 x SCHUNK NSE-HT mini 88-20 V1, ID 1460874: \u00d888 x 20, 0.5 kN pull, 2.5 kN turbo, opened by 6 bar, 200 C)"
@@ -3018,8 +3016,8 @@
    },
    "min_gap_mm": 0.3,
    "gap_with": "Z mounting flange (bolted under the floor)",
-   "arm_clearance_mm": 11.2,
-   "arm_clearance_with": "held:C13b:Z actuator body to Zero-point arms M50 #1",
+   "arm_clearance_mm": 10.5,
+   "arm_clearance_with": "left_finger_tip to Zero-point arms M50 #1",
    "why": "",
    "parts": [
     "Z actuator body (THK KR2602A-0160: KR26 U-rail, 2 mm lead, 160 mm stroke, 250 mm rail)",
@@ -3083,47 +3081,50 @@
    "tool": "screwdriver",
    "status": {
     "sweep": "PASS",
-    "arm": "PART"
+    "arm": "PASS"
    },
    "min_gap_mm": null,
    "gap_with": null,
-   "arm_clearance_mm": 1.5,
-   "arm_clearance_with": "nutrunner_angle to Chamber legs #2",
-   "why": "ore #1: nutrunner: approach: end pose in collision; also no way with nutrunner_angle",
+   "arm_clearance_mm": 1.0,
+   "arm_clearance_with": "nutrunner to Chamber legs #1",
+   "why": "",
    "joint": "legs",
    "pn": null,
    "driver": [
-    "nutrunner_angle"
+    "nutrunner"
    ],
    "torque_Nm": 7.4,
    "per_screw": [
     {
      "screw": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore #1",
-     "ok": false,
-     "clearance": null
+     "ok": true,
+     "clearance": [
+      1.0,
+      "nutrunner to Chamber legs #1"
+     ]
     },
     {
      "screw": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore #2",
      "ok": true,
      "clearance": [
-      1.5,
-      "nutrunner_angle to Chamber legs #2"
+      1.0,
+      "nutrunner to Chamber legs #2"
      ]
     },
     {
      "screw": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore #3",
      "ok": true,
      "clearance": [
-      1.5,
-      "nutrunner_angle to Chamber legs #3"
+      1.0,
+      "nutrunner to Chamber legs #3"
      ]
     },
     {
      "screw": "Leg-to-floor screws, M6 x 25 316, up each leg's \u00d811 bore #4",
      "ok": true,
      "clearance": [
-      1.5,
-      "nutrunner_angle to Chamber legs #4"
+      1.0,
+      "nutrunner to Chamber legs #4"
      ]
     }
    ]
@@ -4232,13 +4233,13 @@
    "tool": "screwdriver",
    "status": {
     "sweep": "PASS",
-    "arm": "PART"
+    "arm": "PASS"
    },
    "min_gap_mm": null,
    "gap_with": null,
    "arm_clearance_mm": 3.0,
    "arm_clearance_with": "nutrunner_angle to Base plate, process module (MIC-6, 15 mm)",
-   "why": "316 #6: approach: no clear way in to the hole's mouth (no IK (out of reach or joint limit))",
+   "why": "",
    "joint": "legs_base",
    "pn": null,
    "driver": [
@@ -4288,8 +4289,11 @@
     },
     {
      "screw": "Base-plate-to-leg screws, M6 x 25 316 #6",
-     "ok": false,
-     "clearance": null
+     "ok": true,
+     "clearance": [
+      3.0,
+      "nutrunner_angle to Base plate, process module (MIC-6, 15 mm)"
+     ]
     },
     {
      "screw": "Base-plate-to-leg screws, M6 x 25 316 #7",
@@ -5943,7 +5947,7 @@
   },
   {
    "id": "F36",
-   "label": "\u00d8100 x 5 mm fused-silica window onto its O-ring (the ring pad on its top face)",
+   "label": "\u00d8100 x 8 mm fused-silica window onto its O-ring (the ring pad on its top face)",
    "do": "place",
    "arm": "A",
    "holder": null,
@@ -5958,7 +5962,7 @@
    "arm_clearance_with": null,
    "why": "",
    "parts": [
-    "\u00d8100 x 5 mm fused-silica window, NIR II broadband coat, 90 mm clear (Edmund #29-606)"
+    "\u00d8100 x 8 mm fused-silica window, YAG-BBAR coat (500-1100 nm), 90 mm clear (Edmund #29-631)"
    ],
    "waypoints": [
     [
@@ -6921,13 +6925,13 @@
    "tool": "gripper",
    "status": {
     "sweep": "PASS",
-    "arm": "FAIL"
+    "arm": "PASS"
    },
    "min_gap_mm": 0.3,
    "gap_with": "Base plate, process module (MIC-6, 15 mm)",
    "arm_clearance_mm": 2.2,
    "arm_clearance_with": "held:F03:Optics bridge posts #3 to Draw latches on the door's latch brackets, pointin",
-   "why": "arm B: approach: end pose in collision; arm A: approach: end pose in collision; arm B: approach: end pose in collision; arm A: approach: end pose in collision",
+   "why": "",
    "parts": [
     "Optics bridge posts (60 x 60 x 5 square 6061 tube, 10 mm end caps TIG-welded in)"
    ],
@@ -7003,7 +7007,7 @@
    "parts": [
     "Optics bridge (6061, 25 mm)",
     "f-theta lens, f = 160 mm (Thorlabs FTH160-1064)",
-    "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 4.24 mm nominal stack: 0-6 mm: lens 4.24 mm up to 1.76 mm down)",
+    "f-theta focus shims (85.5 x 105 rings cut from McMaster 95055K25 / K19 / K13 18-8 shim stock; 3.31 mm nominal stack: 0-6 mm: lens 3.31 mm up to 2.69 mm down)",
     "f-theta adapter ring (6061, 13 mm, M85x1 internal thread, bolted under the bridge)"
    ],
    "waypoints": [

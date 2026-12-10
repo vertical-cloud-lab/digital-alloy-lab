@@ -28,6 +28,100 @@ Nothing here has been built or tried on hardware. The numbers come from the mode
 - the chamber change of [chamber-construction.md](chamber-construction.md): a through-frame and a bolted floor plate with a second 3.53 mm cord;
 - for run 2, two items from this note's patch list: the lid gland's R13 corners and the floor port's lead-in.
 
+## Round 14 (D8, 2026-12-09): run 22, a carry pose for C15 and F03, and F06's angle head from under the plate
+
+D8 ([decisions.md](decisions.md#d8-2026-12-09-the-window-b3-by-robot-no-prc-optics-or-control) item 4) asked for a carry pose
+for C15 and F03 that clears the arm's tool stand, a pose for F06's sixth screw under the lower base plate, and then a recorded
+run 22. The model is D8's: the zero-point clamps hang 44 mm lower (their pin faces at machine z −165, were −121) and every
+module's zero-point arm plates with them, B3 has two arms of its own, and the window is Edmund's Ø100 × 8 mm in a seat 3 mm
+deeper.
+
+**The planner and the sequence since run 21** ([`run_assembly.py`](analysis/assembly/run_assembly.py),
+[`sequence.py`](analysis/assembly/sequence.py)):
+
+| What | Run 21 | Run 22 |
+|---|---|---|
+| Where a step starts (C15, F03) | at the arm's park pose, with the tool over the arm's own tool stand, where a 305 mm bit or a 511 mm optics post held by its top hangs into the stand: "end pose in collision" at the start, on both arms | at a **carry pose** when park collides with what the arm carries: the first of 16 offsets from park (shoulder, elbow, wrist 1; the first is the elbow 20° less bent) where the arm, its tool and what it holds are 10 mm clear of everything. `go_park` ends there while the long bit is still on. The lift out of the stand (or off the pick) to it is not checked, as the cap and tool changes at the stand are not |
+| F06's angle head | slid 220 mm out along its body from under the plate before it comes in; for the sixth screw that pose has no IK since the plate is 140 mm lower | 220, then 150, then 100 mm out, all still under the plate |
+| Approach plans | one roll per dock gets a plan | up to three rolls per dock on C00d, F03 and F06 (the steps that already get 2,000 iterations), one elsewhere |
+| M29, M30 (arm B's grasps on the zero-point arms' plates) | z −113 | z −157, 44 mm lower with the plates (run 22a's first try grasped 44 mm above them) |
+
+**The runs** (`run_assembly.py --only=M,C,F`):
+
+- **Single steps** (`ASM_FF_UNTIL` and `ASM_STOP_AT`): C15 drives 4 of 4 from the carry pose; F03 sets all four posts, and
+  F04's eight screws go in while they are held; F06 drives 8 of 8 with the shorter slides.
+- **Run 22a** (the planner only, 1,846 s, before the three rolls): 115 of 118 checked steps and 141 of 143 screws. C15 and
+  F03 pass. F06 drove seven of eight: from the pose the fifth screw's retreat left, the first roll that drove clear found
+  no way in (arm A's upper arm met Fixture B's open stand), and the planner tried no other. Hence the three rolls: a run
+  from M01 to F06 with them drove all eight.
+- **Run 22b** (the planner only, 1,566 s, with all three): **116 of 118** checked steps and **142 of 143** screws.
+- **Run 22** (recorded, 3,274 s, with all three), the same: **116 of 118** checked steps and **142 of 143** screws.
+
+Run 22 is joined with run 17's chapter T in sequence order in [`results_run22.json`](analysis/out/assembly/results_run22.json)
+(runs 22a and 22b are beside it, `results_M_C_F_run22a.json` and `results_M_C_F_run22b.json`). report.py's
+[`steps.md`](analysis/out/assembly/steps.md) and `sequence.json` are from it, and
+[`round14_run22.json`](analysis/out/assembly/round14_run22.json) has run 21 against run 22 (`round7_summary.py`).
+
+| | Run 21 | Run 22 |
+|---|---:|---:|
+| Checked steps passed | 113 of 118 | **116 of 118** |
+| Screws driven | 140 of 143 | **142 of 143** |
+| Chapter 3, the module (M) | 26 of 26; 16 of 16 screws | 26 of 26; 16 of 16 screws |
+| Chapter 4a, the chamber upside down (C) | 26 of 27; 45 of 46 screws | **27 of 27; 46 of 46 screws** |
+| Chapter 4b on (F) | 61 of 65; 79 of 81 screws | **63 of 65; 80 of 81 screws** |
+| Steps a person does | 19 | 19 |
+
+C15 (4 of 4 screws), F03 (all four posts) and F06 (8 of 8 screws) pass, and no step that passed in run 21 fails.
+
+**What still fails** (run 22): F18 and F39. Neither changed in D8, and both fail as in runs 17–21:
+
+| Step | Why |
+|---|---|
+| F18 | 2 of 3 rail screws while arm B holds the rail: on the third, arm A's upper arm meets Fixture B's open stand with the screwdriver, and neither nutrunner finds a way |
+| F39 | The drawer: arm A's fingertip meets the chamber body 3 mm deep |
+
+**The recording** (`/tmp/robotbuild/traj/run22`, not committed; the first since run 15):
+- **Table picks:** 61 of 80 planned (run 15: 62 of 78), with one by a person.
+  - Four fail as in run 15: M04, F02b, F39 and F45d.
+  - Two fail that passed in run 15. In C13b the arm's base meets the pre-assembled Z stage on the table on its way in to
+    the grasp; the KR2602A-0160 is longer since the tensile-bar modules. In F03 the arm can't go back to park holding
+    two of the 511 mm posts, and finds no way in to the grasp of the other two.
+  - A pick that fails is drawn as a cut, the part already in the gripper.
+  - F03's pick could end at the carry pose, where the step now starts. The other two posts need their table slot
+    changed.
+- **MiR drives** (`mir_report.py`, [`mir_drives.json`](analysis/out/assembly/mir_drives.json)): 195 of 195 clear (run 15:
+  196 of 196). 1,104 m of driving, 32 reversing legs of at most 500 mm, 288 pivots.
+- **Times** (the recording's summary): the robots 3.63 h, a person 4.32 h, 7.94 h end to end (0.63 h for chapter M).
+- **`rec_check.py`** (the recording replayed as the video draws it, every third sample;
+  [`rec_check_run22.json`](analysis/out/assembly/rec_check_run22.json)): chapter M: 4,244 samples, 0 pairs over the limits. Its four seat findings are the designed drops and push-homes.
+  Chapters C and F: 22,925 samples, 15 pairs over a limit.
+  - **C13b, 5 pairs (new).** The 2F-85's base, adapter and inner knuckles, and the tool changer, are inside the Z actuator's
+    body where arm A takes it, the base wholly. The grasp at z −170 sits in the middle of the KR2602A-0160's 250 mm body,
+    which reaches z −347.5 since the tensile-bar modules. The planner doesn't check a gripper against what it holds. The
+    same cause fails C13b's table pick.
+  - **F06, 4 pairs (new).** On its way from the screw presenter to the eighth screw, arm A's wrist and forearm go 3–50 mm
+    into the long table's top and one of its legs. The planner had checked only the fetches against the long table, never
+    the arm's other motions.
+  - **F39, 4 pairs:** the fingertips 6–12 mm into the drawer and its O-ring. The step fails anyway, as in run 15.
+  - **F18, 2 pairs:** arm B's fingertips 6 mm into the carriage block for one sample, like run 15's single samples.
+- **Both new ones are fixed for run 23.**
+  - C13b's grasp is at the actuator's free end, z −332. The inner knuckles, 19.4 mm behind the TCP, stay 3 mm past the end,
+    and the pads hold its last 36 mm.
+  - The long table's top, legs and stretchers are in the planner's world in every run (`fetch.table_static`).
+  - Single steps pass with both: C13b (11.2 mm clear), F03 and F06.
+- **Run 23** (recorded, with both fixes) and run 23b (the planner only) are running.
+
+- **Still not done:** the frame audit and the robot-build video. Its chapters 40 and 41 still show run 15.
+  - `commit.py`'s person minutes don't have C02b or F37, and `kit_table.py`'s bench parts don't either.
+  - The carry pose's lift out of the stand is not checked.
+  - M19's two-hand hold is still skipped (since run 19).
+- **To re-run:** `OMP_NUM_THREADS=1 ASM_TAG=_run22 ASM_DIR=/tmp/asm_run22 ASM_RECORD=/tmp/robotbuild/traj/run22
+  ASM_SUMMARY=/tmp/robotbuild/data/assembly_run22.json /tmp/venv/bin/python desktop-lpbf/analysis/assembly/run_assembly.py
+  --only=M,C,F --no-render`.
+  - Join it with run 17's T rows in sequence order, as `results_run22.json`'s `note` says.
+  - Then `ASM_DIR=/tmp/asm_run22 ASM_RESULTS=results_run22.json /tmp/venv/bin/python desktop-lpbf/analysis/assembly/report.py`.
+  - Then `rec_check.py /tmp/robotbuild/traj/run22` and `mir_report.py /tmp/robotbuild/traj/run22 "run 22 (round 14)"`.
+
 ## Round 13 (2026-12-09): runs 18–21, the tensile-bar modules
 
 The model after the tensile-bar modules ([decisions.md](decisions.md#what-the-tensile-bar-modules-moved-2026-12-09)): every

@@ -54,6 +54,25 @@ def presenter_pick(x_base, side):
     return np.array([b[0] + 30.0, 0.5 * (b[2] + b[3]), b[5]])
 
 
+def table_static():
+    """The long table's top, legs and stretchers (kit_table.TAB), in the cell's frame. Since D8 (2026-12-09) run_assembly.py also
+    puts them in the planner's world."""
+    import kit_table as KT
+    t = KT.TAB
+    out = [Body("long table top", *box_mesh(t["x0"], t["x1"], t["y0"], t["y1"], t["top"] - t["t"], t["top"]), kind="cell")]
+    for x in list(np.arange(t["x0"] + 60.0, t["x1"], 1500.0)) + [t["x1"] - 60.0]:
+        for y in (t["y0"] + 60.0, t["y1"] - 60.0):
+            out.append(Body(f"long table leg {x:.0f} {y:.0f}", *box_mesh(x - 25, x + 25, y - 25, y + 25, 0.0, t["top"] - t["t"]),
+                            kind="cell"))
+    # round 9: the stretchers (kit_table.stretcher_boxes: a cross rail at each leg pair). Round 8's model had only the top and
+    # the legs, so a MiR turning beside the table was drawn 34 mm into the lengthwise rails it then had
+    for k, bx in enumerate(KT.stretcher_boxes()):
+        out.append(Body(f"long table stretcher {k}", *box_mesh(*bx), kind="cell"))
+    for b in out:
+        b.place(np.eye(4))
+    return out
+
+
 class Table:
     """The long table's collision bodies (table top, legs, nests, trays, bins) and the items still on it."""
 
@@ -71,16 +90,7 @@ class Table:
                         self.by_member[(i, so)] = s
                 else:
                     self.by_member[(i, None)] = s
-        t = KT.TAB
-        self.static = [Body("long table top", *box_mesh(t["x0"], t["x1"], t["y0"], t["y1"], t["top"] - t["t"], t["top"]), kind="cell")]
-        for x in list(np.arange(t["x0"] + 60.0, t["x1"], 1500.0)) + [t["x1"] - 60.0]:
-            for y in (t["y0"] + 60.0, t["y1"] - 60.0):
-                self.static.append(Body(f"long table leg {x:.0f} {y:.0f}", *box_mesh(x - 25, x + 25, y - 25, y + 25, 0.0, t["top"] - t["t"]),
-                                        kind="cell"))
-        # round 9: the stretchers (kit_table.stretcher_boxes: a cross rail at each leg pair). Round 8's model had only the top and
-        # the legs, so a MiR turning beside the table was drawn 34 mm into the lengthwise rails it then had
-        for k, bx in enumerate(KT.stretcher_boxes()):
-            self.static.append(Body(f"long table stretcher {k}", *box_mesh(*bx), kind="cell"))
+        self.static = table_static()
         self.furn = {}                        # slot key -> [Body] (nest or tray: base and four walls)
         for s in self.slots + [b for b in KT.slots() if b["support"] == "bin"]:
             bs = []

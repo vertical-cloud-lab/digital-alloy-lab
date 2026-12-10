@@ -2135,6 +2135,12 @@ def main(argv):
         run.cl.put = _put
         if not os.environ.get("ASM_NO_SCENE"):
             save_scene(run)
+    # D8 (2026-12-09): the long table's top, legs and stretchers are in the planner's world, recorded or not. Only the fetches had
+    # checked against them, and rec_check found run 22's way to F06's eighth screw 50 mm into the table's top
+    if os.environ.get("ASM_NO_TABLE") is None:
+        import fetch as FE
+        for b in FE.table_static():
+            run.cl.static[b.name] = b
     # the part list report.py's replay file matches step keys against (name, explode offset, motion group)
     ASM_DIR.mkdir(parents=True, exist_ok=True)
     plist = run.sc.parts.values() if isinstance(run.sc.parts, dict) else run.sc.parts
