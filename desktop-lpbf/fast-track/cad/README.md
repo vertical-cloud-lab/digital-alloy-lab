@@ -385,6 +385,9 @@ drawings (B). Its key comes out only in OFF, as §12 of the control README needs
 Ø32 inside for it.
 - The 25 mm M2514-MP2 is drawn from Computar's drawing (B). The first estimate had it Ø34 with an M27 filter thread;
   it is Ø33.5 with M30.5 × 0.5.
+- The 16 mm lens is drawn from its datasheet's drawing (B), which a reseller hosts. Drawn from a photo, it had 45 mm
+  from the front face to the flange, but the drawing gives 50.00. So in FT-0 and with the Ø40 and Ø25 beds, the camera
+  now sits 5 mm farther out along its axis. The lens's front face and pupil don't move.
 - MON5's cable is RG58C/U with Pomona's BNC plug (B).
 - MON6: omega.com and McMaster still block the runner, so the parts come from makers whose pages it can read:
   - Labfacility XE-3450-001 silicone patches, wrapped on the beam tube and the window ring (C);

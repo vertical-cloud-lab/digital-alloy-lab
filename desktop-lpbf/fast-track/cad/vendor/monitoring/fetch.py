@@ -1,6 +1,7 @@
 """Fetch the vendor files the monitoring parts are drawn from (sources.csv) into /tmp/ft-vcad/monitoring/ and check
-each one's sha256. The files are the makers' (Thorlabs, Raspberry Pi, Computar, Red Pitaya, Hammond, Finder, Pico);
-none grants redistribution, so the repo keeps only this list and our own models (mon_parts.py).
+each one's sha256. The files are the makers' (Thorlabs, Raspberry Pi, Computar, Red Pitaya, Hammond, Finder, Pico,
+Pomona, NorComp, Swagelok, Labfacility, and Comepi's drawings as AutomationDirect serves them); none grants
+redistribution, so the repo keeps only this list and our own models (mon_parts.py).
 
     python3 fetch.py            # download what is missing, check every file
     python3 fetch.py --check    # check only

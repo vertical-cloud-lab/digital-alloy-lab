@@ -151,16 +151,20 @@ SOURCES = {
                        dims="Ø33.5 x 28.2 front to flange (0.4 + 6.3 focus ring + 12 + 6.2 iris ring + 3.3), C-mount "
                             "1-32 UN x 4, a 0.6 rear lip, M30.5 x 0.5 filter thread, front aperture Ø21.5, two lock "
                             "screws"),
-    "lens_16mm": dict(mon="MON1", vendor="Raspberry Pi", pn="SC0123 (16 mm telephoto, C-mount)", grade="C",
-                      src="Raspberry Pi's documentation (high-quality-camera.adoc, 'Recommended lenses', commit "
-                          "187b6b9f60b2: φ39 x 50, C mount, back focal length 17.53, F1.4-F16, made by CGL "
-                          "Electronics) and sellers' 37 mm filter thread; the rings "
-                          "placed from the maker's product photo and its lens guide RP-008197 (front barrel, focus "
-                          "ring with its lock screw, aperture ring next to the camera with its lock screw; no "
-                          "dimensions), scaled from the Ø39",
-                      url="https://pip-assets.raspberrypi.com/categories/659-raspberry-pi-high-quality-camera/"
-                          "documents/RP-008197-DS-1-c-mount-lens-guide.pdf",
-                      read=READ, origin="not stated", dims="Ø39 x 50 overall with the C thread, two lock screws"),
+    "lens_16mm": dict(mon="MON1", vendor="Raspberry Pi", pn="SC0123 (16 mm telephoto, C-mount)", grade="B",
+                      src="the lens's datasheet ('16mm Tele Lens', 2020; its drawing: Ø39, 50.00 front face to "
+                          "flange, M37 x 0.75, back focal length 17.53, C thread 4.00, the rear lip 11.60 before the "
+                          "image plane, the lock screws 21.00 and 21.50 apart), as the reseller Welectron hosts it; "
+                          "the rings' lengths and diameters scaled from the drawing. Raspberry Pi's documentation "
+                          "(high-quality-camera.adoc, commit 187b6b9f60b2) gives the same φ39 x 50, 17.53 and "
+                          "F1.4-F16, and names CGL Electronics as the maker",
+                      url="https://www.welectron.com/mediafiles/datasheets/raspberrypi/"
+                          "Raspberry-Pi-HQ-Camera-16mm-Tele-Lens-Datasheet.pdf",
+                      read=READ, origin="not stated",
+                      dims="Ø39 x 50.00 to the flange (8.0 barrel, 4.5 taper to Ø33.9, Ø36.9 x 3.5, focus ring Ø38.1 "
+                           "x 12.0, Ø37.1 x 6.0, iris ring Ø38.1 x 13.0, Ø35.9 x 3.0), C thread 1-32 UN x 4.00, a "
+                           "Ø21.6 rear lip to 5.93 behind the flange, M37 x 0.75 filter thread, two knurled lock "
+                           "screws (Ø4.6 heads) at 21.0 and 42.5"),
     "lens_25mm": dict(mon="MON1", vendor="Computar (CBC)", pn="M2514-MP2 (25 mm f/1.4, C-mount), FT-1V", grade="B",
                       src="M2514-MP2 spec.pdf (Computar, 2008.05), its dimension drawing",
                       url="https://computarganz.s3.amazonaws.com/Computar+Active+Resources/M2514-MP2+spec.pdf",
@@ -412,8 +416,15 @@ def hq_camera():
 LENS = {
     "M0814-MP2": dict(segs=((0.4, 31.0), (6.3, 33.5), (12.0, 32.0), (6.2, 33.5), (3.3, 32.0)), filt=(30.5, 4.0),
                       front_ap=21.5, screws=(3.6, 22.2), f=8.0, pupil=11.5),
-    "SC0123": dict(segs=((10.0, 39.0), (14.0, 37.0), (14.0, 39.0), (7.0, 34.0)), filt=(37.0, 4.5), front_ap=30.0,
-                   screws=(17.0, 31.0), f=16.0, pupil=16.0),
+    # SC0123 from its datasheet's drawing (issue 353): Ø39, 50.00 from the front face to the flange (the back focal
+    # length 17.53 starts there: 67.53 optical length), the M37 x 0.75 filter thread, the lock screws 21.00 and 42.50
+    # from the front face, the C thread 4.00 and a rear lip that ends 11.60 before the image plane. The rings are
+    # scaled from the drawing (the 50.00 across, the Ø39 up): an 8.0 barrel, a 4.5 taper to Ø33.9, Ø36.9, the focus
+    # ring Ø38.1, Ø37.1, the iris ring Ø38.1, Ø35.9; the lock screws a Ø3.1 neck 1.5 long and a Ø4.6 head 4.0 long.
+    # A segment (l, d0, d1) is a taper. The filter thread's depth, the front aperture and the pupil are ours.
+    "SC0123": dict(segs=((8.0, 39.0), (4.5, 39.0, 33.9), (3.5, 36.9), (12.0, 38.1), (6.0, 37.1), (13.0, 38.1),
+                         (3.0, 35.9)), filt=(37.0, 4.5), front_ap=30.0, screws=(21.0, 42.5), f=16.0, pupil=16.0,
+                   lip_l=17.53 - 11.60 - 4.0, lip_d=21.6, screw=(3.1, 1.5, 4.6, 4.0)),
     # M2514-MP2 from its spec sheet's drawing (issue 353): 4 + 7.4 + 12 + 9.3 + 3.3 = 36 to the flange, the C thread 4
     # and a Ø18 lip 1.1 behind it; the filter thread's depth is ours (within the 4 mm front barrel)
     "M2514-MP2": dict(segs=((4.0, 32.0), (7.4, 33.5), (12.0, 32.0), (9.3, 33.5), (3.3, 32.0)), filt=(30.5, 3.5),
@@ -427,29 +438,44 @@ C_THREAD = dict(d=25.4, l=4.0, lip_d=18.0, lip_l=0.6)
 
 def c_lens_length(model):
     """Front face to flange (the lens's mount reference)."""
-    return sum(l for l, _ in LENS[model]["segs"])
+    return sum(seg[0] for seg in LENS[model]["segs"])
+
+
+def c_lens_r(model):
+    """The lens body's largest radius (the lock screws not counted)."""
+    return max(max(seg[1:]) for seg in LENS[model]["segs"]) / 2
 
 
 def c_lens(model="M0814-MP2"):
     """A C-mount lens: z = 0 at its front face, +z toward the camera; the flange at z = L (the body segments' sum),
-    the 1-32 UN thread z L..L+4 and a Ø18 rear lip (0.6, or the lens's lip_l). The filter thread's bore at the front; two lock screws (focus,
-    iris) out 5 along -x."""
+    the 1-32 UN thread z L..L+4 and a rear lip (Ø18 x 0.6, or the lens's lip_d, lip_l). The filter thread's bore at
+    the front; two lock screws (focus, iris) along -x: Ø5 out 5, or the lens's screw (neck Ø, neck length, head Ø, head
+    length) from the ring they sit in."""
     d = LENS[model]
     z = 0.0
-    segs = []
-    for l, dia in d["segs"]:
-        segs.append(_zc(dia / 2, z, z + l))
+    segs, ring_r = [], []
+    for seg in d["segs"]:
+        l, r0, r1 = seg[0], seg[1] / 2, seg[-1] / 2
+        segs.append(_zc(r0, z, z + l) if r0 == r1 else cq.Solid.makeCone(r0, r1, l, V(0, 0, z), V(0, 0, 1)))
+        ring_r.append((z, z + l, min(r0, r1)))
         z += l
     L = z
-    segs.append(_ztube(C_THREAD["d"] / 2, C_THREAD["lip_d"] / 2, L, L + C_THREAD["l"]))
+    lip_d = d.get("lip_d", C_THREAD["lip_d"])
+    segs.append(_ztube(C_THREAD["d"] / 2, lip_d / 2, L, L + C_THREAD["l"]))
     lip_l = d.get("lip_l", C_THREAD["lip_l"])
-    segs.append(_ztube(C_THREAD["lip_d"] / 2, 8.0, L + C_THREAD["l"], L + C_THREAD["l"] + lip_l))
+    segs.append(_ztube(lip_d / 2, 8.0, L + C_THREAD["l"], L + C_THREAD["l"] + lip_l))
     body = _fuse(segs)
     fd, fl = d["filt"]
     body = body.cut(_zc(fd / 2 + 0.1, -1.0, fl)).cut(_zc(d["front_ap"] / 2, -1.0, fl + 2.0))
-    r_out = max(dia for _, dia in d["segs"]) / 2
+    r_out = c_lens_r(model)
     for zs in d["screws"]:
-        body = body.fuse(_cyl(2.5, (-(r_out - 1.0), 0.0, zs), (-1, 0, 0), 6.0))
+        if "screw" not in d:
+            body = body.fuse(_cyl(2.5, (-(r_out - 1.0), 0.0, zs), (-1, 0, 0), 6.0))
+            continue
+        nd, nl, hd, hl = d["screw"]
+        r = next(rr for z0, z1, rr in ring_r if z0 <= zs <= z1)
+        body = body.fuse(_cyl(nd / 2, (-(r - 0.5), 0.0, zs), (-1, 0, 0), nl + 0.5)).fuse(
+            _cyl(hd / 2, (-(r + nl), 0.0, zs), (-1, 0, 0), hl))
     return body
 
 
@@ -1188,7 +1214,7 @@ def camera_stack(cam, model=None):
     tilt_p = math.degrees(math.acos(max(-1.0, min(1.0, pu[2]))))
     s_w, s_end = mk19b_stations(tilt_p)
     dl = math.acos(max(-1.0, min(1.0, _dot(u, pu))))
-    r_lens = max(dia for _, dia in d["segs"]) / 2
+    r_lens = c_lens_r(model)
     s_l = s_end / math.cos(dl) + 1.5 + r_lens * math.tan(dl)
     s_fl = s_l + c_lens_length(model)
     s_cam = s_fl + 5.0

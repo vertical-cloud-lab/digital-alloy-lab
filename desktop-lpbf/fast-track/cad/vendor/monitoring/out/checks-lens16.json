@@ -1,0 +1,535 @@
+{
+ "gantry": "four_post_braced_front_g3",
+ "states": {
+  "FT-0": {
+   "n_parts": 101,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "Panel studs (4, on the floor)",
+     "b": "Stud nuts and washers in the deck's counterbores (4)",
+     "volume_mm3": 289.5,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Rod gland plate, 2 O-rings (MK-07)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "volume_mm3": 1134.9,
+     "why": "screws"
+    },
+    {
+     "a": "Lead terminal block, 6-way pluggable",
+     "b": "Lead pigtail, 4 heater + 2 TC wires",
+     "volume_mm3": 6.0,
+     "why": "wires in the terminal block"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "FT-0 spreader bar, 48 mm, ground edge, parked (M4)",
+     "clearance_mm": 5.9
+    },
+    {
+     "part": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    },
+    {
+     "part": "Exhaust collector (MK-11)",
+     "clearance_mm": 6.9
+    },
+    {
+     "part": "Well-block thermocouple, 1/16 in. type K (MON6)",
+     "clearance_mm": 8.72
+    },
+    {
+     "part": "Plate heaters, 2 x \u00d86 x 20, 50 W",
+     "clearance_mm": 9.5
+    }
+   ]
+  },
+  "FT-1": {
+   "n_parts": 134,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "Panel studs (4, on the floor)",
+     "b": "Stud nuts and washers in the deck's counterbores (4)",
+     "volume_mm3": 289.5,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Rod gland plate, 2 O-rings (MK-07)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "volume_mm3": 1134.9,
+     "why": "screws"
+    },
+    {
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Recoater M8 data and power cable",
+     "volume_mm3": 230.6,
+     "why": "cable through the gland"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 28.1,
+     "why": "cable on the sensor"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Substrate 112 x 51 x 6 (MK-26)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     "clearance_mm": 2.76
+    },
+    {
+     "part": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "clearance_mm": 3.0
+    },
+    {
+     "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+     "clearance_mm": 3.63
+    },
+    {
+     "part": "Window retaining flange (MK-02)",
+     "clearance_mm": 4.16
+    },
+    {
+     "part": "Inner clamp ring, \u00d8120 (MK-02)",
+     "clearance_mm": 4.33
+    },
+    {
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "clearance_mm": 5.58
+    },
+    {
+     "part": "Beam tube centre section, split, long (MK-10)",
+     "clearance_mm": 5.7
+    }
+   ]
+  },
+  "FT-1 (Thorlabs piston)": {
+   "n_parts": 133,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "Panel studs (4, on the floor)",
+     "b": "Stud nuts and washers in the deck's counterbores (4)",
+     "volume_mm3": 289.5,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Rod gland plate, 2 O-rings (MK-07)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "volume_mm3": 1134.9,
+     "why": "screws"
+    },
+    {
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Recoater M8 data and power cable",
+     "volume_mm3": 230.6,
+     "why": "cable through the gland"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 28.1,
+     "why": "cable on the sensor"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Substrate 112 x 51 x 6 (MK-26)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24)",
+     "clearance_mm": 2.76
+    },
+    {
+     "part": "Dowel pins \u00d84 x 8, heater plate to substrate (2)",
+     "clearance_mm": 3.0
+    },
+    {
+     "part": "Cover-slide holder, \u00d892 opening (MK-02)",
+     "clearance_mm": 3.63
+    },
+    {
+     "part": "Window retaining flange (MK-02)",
+     "clearance_mm": 4.16
+    },
+    {
+     "part": "Inner clamp ring, \u00d8120 (MK-02)",
+     "clearance_mm": 4.33
+    },
+    {
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "clearance_mm": 5.58
+    },
+    {
+     "part": "Beam tube centre section, split, long (MK-10)",
+     "clearance_mm": 5.7
+    }
+   ]
+  },
+  "FT-1 (bed d40)": {
+   "n_parts": 126,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "Panel studs (4, on the floor)",
+     "b": "Stud nuts and washers in the deck's counterbores (4)",
+     "volume_mm3": 289.5,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Rod gland plate, 2 O-rings (MK-07)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "volume_mm3": 1134.9,
+     "why": "screws"
+    },
+    {
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Recoater M8 data and power cable",
+     "volume_mm3": 230.6,
+     "why": "cable through the gland"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 28.1,
+     "why": "cable on the sensor"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d839.8 x 6 (MK-05)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Cord clamp (MK-08)",
+     "clearance_mm": 3.49
+    },
+    {
+     "part": "Silicone-cord blade, 3 mm, 46 long",
+     "clearance_mm": 3.94
+    },
+    {
+     "part": "Heater plate \u00d839.8 x 24 (MK-04)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    },
+    {
+     "part": "Exhaust collector (MK-11)",
+     "clearance_mm": 6.9
+    },
+    {
+     "part": "Hopper, 20 x 46, ~30 cm3 (MK-08)",
+     "clearance_mm": 7.58
+    }
+   ]
+  },
+  "FT-1 (bed d25)": {
+   "n_parts": 128,
+   "clashes": [],
+   "contacts": [
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 5294.3,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry uprights",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1312.0,
+     "why": "brace bolted to the post"
+    },
+    {
+     "a": "Gantry cross-beam (clamped at the head height)",
+     "b": "Gantry braces: a diagonal per side, two knee braces at the back",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Gantry cross-beam, front (under the head plate's front end)",
+     "b": "Gantry knee braces, front (2)",
+     "volume_mm3": 1891.4,
+     "why": "knee brace bolted under the cross-beam"
+    },
+    {
+     "a": "Scan-head flange plate (MK-09)",
+     "b": "Head-plate top flange on both cross-beams (MK-09)",
+     "volume_mm3": 43084.8,
+     "why": "top flange welded to the flange plate"
+    },
+    {
+     "a": "Fibre bend restrictor",
+     "b": "Process fibre",
+     "volume_mm3": 563.1,
+     "why": "fibre in its bend restrictor"
+    },
+    {
+     "a": "Panel studs (4, on the floor)",
+     "b": "Stud nuts and washers in the deck's counterbores (4)",
+     "volume_mm3": 289.5,
+     "why": "nut on the stud"
+    },
+    {
+     "a": "Window retaining flange (MK-02)",
+     "b": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "volume_mm3": 205.6,
+     "why": "screws"
+    },
+    {
+     "a": "Rod gland plate, 2 O-rings (MK-07)",
+     "b": "Gland screws M5 x 25 with bonded seals (4)",
+     "volume_mm3": 1134.9,
+     "why": "screws"
+    },
+    {
+     "a": "IP68 cable glands M16 (2, back wall)",
+     "b": "Recoater M8 data and power cable",
+     "volume_mm3": 230.6,
+     "why": "cable through the gland"
+    },
+    {
+     "a": "AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)",
+     "b": "AE cable to the decoupler, RG58C/U (MON5)",
+     "volume_mm3": 28.1,
+     "why": "cable on the sensor"
+    }
+   ],
+   "beam_hits": [],
+   "beam_nearest": [
+    {
+     "part": "Well block, \u00d840.00 bore (MK-03)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "\u00d825 sleeve in the \u00d840 well, flanged under the block, 3 x M3 (MK-29)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Substrate disc \u00d824.8 x 6 (MK-29)",
+     "clearance_mm": 0.0
+    },
+    {
+     "part": "Cord clamp (MK-08)",
+     "clearance_mm": 3.49
+    },
+    {
+     "part": "Silicone-cord blade, 3 mm, 46 long",
+     "clearance_mm": 3.94
+    },
+    {
+     "part": "Heater plate \u00d824.8 x 24 (MK-29)",
+     "clearance_mm": 6.0
+    },
+    {
+     "part": "Slot nozzle 45 x 4 mm (MK-11)",
+     "clearance_mm": 6.53
+    },
+    {
+     "part": "Exhaust collector (MK-11)",
+     "clearance_mm": 6.9
+    }
+   ]
+  }
+ },
+ "runtime_s": 493
+}
