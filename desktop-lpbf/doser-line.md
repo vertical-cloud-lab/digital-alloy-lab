@@ -471,7 +471,9 @@ wander is the same at both moduli (D 0.0136 against 0.0131 mm²/mm), so the mixi
 L4's line, which the cord gathers without the lattice's rearranging, mixes even less than H0's. Split at y = 0 by
 where its parcels landed, the other powder's share 1 mm in grows from nil to 11 % over 60 mm of travel, and 2 mm in
 there is none. No blank carries more than 0.6 % of a neighbor's powder. The push adds far less blur than the landing
-(6 mm, 10–90 %, §2.2).
+(6 mm, 10–90 %, §2.2). H0b repeats H0's sine at 2 MPa over 40 mm. It levels the same (D 0.36 against 0.39 mm²/mm, down to a
+3–4 % floor) and splits two powders the same (23 % of the other powder 1 mm in, 4 % 2 mm in, none 4 mm in). So the
+leveling, the mixing and the loss are all independent of the contact's stiffness.
 
 ![H0: a sine on the line, pushed](analysis/doser-line/out/anim_H0_sine.gif)
 
@@ -482,7 +484,8 @@ while the heap's profile below flattens; the trails at y ±29 are the powder tha
 
 *Left: the line's pulsing at the surge spacing, at the exit and in the line, for each tube, with the line tube's model
 (exit modulation × landing blur × the heap's leveling) after 0, 60 and 120 mm of push. Right: H0's sine as the cord
-pushes it; the dashed curve is the leveling fit, the dotted one what the parcels' own diffusion alone would do.*
+pushes it, at 0.2 MPa (H0) and at 2 MPa (H0b); the dashed curves are the leveling fits, the dotted ones what the
+parcels' own diffusion alone would do.*
 
 ### 2.5 The whole plate
 
