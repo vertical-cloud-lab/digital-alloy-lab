@@ -15,6 +15,36 @@
   "basis": "rate x stroke"
  },
  {
+  "name": "T3, 12 V, stage still, l = 6",
+  "bed": "t3",
+  "q_mg_mm_s": 3.2951662100765975,
+  "stroke_s": 3.5125,
+  "out_g": 0.18261811136244505,
+  "layer_g": 0.30505848468324026,
+  "dose_factor": 0.5986331163746123,
+  "overflow_g": 0.0,
+  "overflow_cm3": 0.0,
+  "cup_and_slot_cm3": 20.49904,
+  "layers_to_fill_cup": null,
+  "layers_per_hopper": 958.2839220841286,
+  "basis": "run total"
+ },
+ {
+  "name": "T3, 12 V, lips 0.5 mm up, l = 6",
+  "bed": "t3",
+  "q_mg_mm_s": 16.214481516527137,
+  "stroke_s": 3.5125,
+  "out_g": 3.1563555618313437,
+  "layer_g": 0.30505848468324026,
+  "dose_factor": 10.34672274435759,
+  "overflow_g": 2.8512970771481037,
+  "overflow_cm3": 2.0366407693915027,
+  "cup_and_slot_cm3": 20.49904,
+  "layers_to_fill_cup": 10.065123073287294,
+  "layers_per_hopper": 55.4436902217897,
+  "basis": "rate x stroke"
+ },
+ {
   "name": "T3, 12 V, l = 6",
   "bed": "t3",
   "q_mg_mm_s": 39.36171085683046,

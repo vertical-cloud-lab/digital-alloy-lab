@@ -26,7 +26,7 @@ import dem  # noqa: E402
 T_WALL = 0.79e-3
 Z_LIP = 1.0e-3                                   # set per case in setup()/post(): the slit's lowest edge above the bed
 LIP = {"t3": 1.0e-3, "d40": 2.0e-3}              # MK-28: the 1.5 mm slit's lips at z 1; MK-08: the 3.0 mm slot's at z 2
-X_CORD, R_CORD = -17.0e-3, 1.5e-3                # set per case: the cord's centre, 2 mm behind the hopper's back face
+X_CORD, R_CORD = -17.0e-3, 1.5e-3                # set per case: the cord's center, 2 mm behind the hopper's back face
 XC = {"t3": -17.0e-3, "d40": -12.0e-3}             # T3 hopper 30 mm across, the Ø40's 20 mm
 
 CASES = {
@@ -498,7 +498,7 @@ def figure_summary():
     plt.close(fig)
 
 def animate(name, every=2, out=None):
-    """hopper_<case>.gif: the slice through the run (every n-th 5 ms frame), coloured by speed."""
+    """hopper_<case>.gif: the slice through the run (every n-th 5 ms frame), colored by speed."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt

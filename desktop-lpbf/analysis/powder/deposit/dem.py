@@ -109,7 +109,7 @@ def timestep(E, l=1.0, frac=0.15):
 # ------------------------------------------------------------------ packing ----------------------------------------
 def rsa_pack(inside, bounds, d, seed=3, tries=60, periodic_y=None):
     """Random sequential addition of spheres with diameters d (largest first) inside a region.
-    inside(x, y, z, r) -> bool array (centre at least r from every wall); bounds = (x0, x1, y0, y1, z0, z1).
+    inside(x, y, z, r) -> bool array (center at least r from every wall); bounds = (x0, x1, y0, y1, z0, z1).
     periodic_y = (y0, y1) wraps overlaps across y. Returns positions and the diameters placed."""
     rng = np.random.default_rng(seed)
     d = np.sort(d)[::-1]

@@ -303,7 +303,7 @@ _OFF = np.array([(i, j, k) for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1,
 def rsa_pack(inside, bounds, d, seed=3, tries=40, batch=20000, kmax=24, fixed=None, chunk=4000):
     """Random sequential addition, vectorised (numpy only): dem.rsa_pack's rule (largest first, each sphere gets
     `tries` random positions, counted before the inside test, and is skipped if none fits) for millions of spheres.
-    inside(P, r) -> bool array for centres P (m x 3) and radii r. fixed = (P0, d0): spheres already there
+    inside(P, r) -> bool array for centers P (m x 3) and radii r. fixed = (P0, d0): spheres already there
     (obstacles). Returns the positions and diameters placed (largest first)."""
     rng = np.random.default_rng(seed)
     lo = np.array(bounds[0::2], float)
@@ -443,7 +443,7 @@ def write_obj(path, solids):
             v, faces = s, _HEX_FACES
         else:
             v, faces = np.asarray(s[0], float), s[1]
-        centre = v.mean(axis=0)
+        center = v.mean(axis=0)
         for p in v:
             lines.append("v %.9e %.9e %.9e" % tuple(p))
         for f in faces:
@@ -451,7 +451,7 @@ def write_obj(path, solids):
                 tri = [f[0], f[i], f[i + 1]]
                 p0, p1, p2 = v[tri[0]], v[tri[1]], v[tri[2]]
                 nrm = np.cross(p1 - p0, p2 - p0)
-                if np.dot(nrm, (p0 + p1 + p2) / 3 - centre) < 0:
+                if np.dot(nrm, (p0 + p1 + p2) / 3 - center) < 0:
                     tri = [tri[0], tri[2], tri[1]]
                     nrm = -nrm
                 nrm = nrm / np.linalg.norm(nrm)
@@ -461,7 +461,7 @@ def write_obj(path, solids):
                 part.append(k)
         nv += len(v)
     with open(path, "w") as fh:
-        fh.write("# DEME wall mesh (issue #346), metres\n" + "\n".join(lines) + "\n")
+        fh.write("# DEME wall mesh (issue #346), meters\n" + "\n".join(lines) + "\n")
     return part
 
 

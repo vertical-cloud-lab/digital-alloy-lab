@@ -1,6 +1,8 @@
 | Case | bed | discharge (mg/mm/s) | out per stroke (g) | layer (g) | dose factor | overflow per stroke (cm³) | layers to fill cup + slot | layers per hopper |
 |---|---|---|---|---|---|---|---|---|
 | T3, 12 V, lips 8 mm up, l = 6 | t3 | 146 | 28.36 | 0.31 | 93.0 | 20.04 | 1 | 6 |
+| T3, 12 V, stage still, l = 6 | t3 | – | 0.18 | 0.31 | 0.6 | 0.00 | – | 958 |
+| T3, 12 V, lips 0.5 mm up, l = 6 | t3 | 16 | 3.16 | 0.31 | 10.3 | 2.04 | 10 | 55 |
 | T3, 12 V, l = 6 | t3 | 39 | 7.66 | 0.31 | 25.1 | 5.26 | 4 | 23 |
 | T3, 6 V, l = 6 | t3 | 32 | 6.27 | 0.31 | 20.5 | 4.26 | 5 | 28 |
 | T3, 7.5 V, l = 6 | t3 | 28 | 5.41 | 0.31 | 17.7 | 3.65 | 6 | 32 |

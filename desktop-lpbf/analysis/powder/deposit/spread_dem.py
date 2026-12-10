@@ -6,7 +6,7 @@ A pile shaped like what the hopper leaves in front of the cord (hopper_dem.py) i
            as MuJoCo says the vibration motor shakes it (motor_mujoco.dem_motion; the cord's lowest point limited to
            0.3 D50 above the floor, standing in for the silicone's give);
   hss   -- PR 266's HSS blade with a full-radius 0.75 mm nose (dem_spread.py's blade);
-  brush -- PR 266's carbon-fibre brush option, as a curtain of bristle tips on springs (see brush_lines()).
+  brush -- PR 266's carbon-fiber brush option, as a curtain of bristle tips on springs (see brush_lines()).
 The gap is the layer: the spreader's lowest point sits dz above the substrate's mid-plane. Real PSD (20-75 um of the
 spec-limit lot), JKR with the calibrated Gamma and mu_r, E 1 MPa (checked at 5 MPa).
 
@@ -220,7 +220,7 @@ def fsz(t):
 
 
 def brush_lines(c, mw, gap):
-    """A carbon-fibre brush as three staggered rows of rigid 'bristle bundles' (cylinders of 60 um along z, 120 um
+    """A carbon-fiber brush as three staggered rows of rigid 'bristle bundles' (cylinders of 60 um along z, 120 um
     pitch in y), whose tips sit at the gap: powder passes between bundles as through a real brush's tufts, and the
     bundles do not deflect (a stiff brush; a soft one leaves more)."""
     out = []

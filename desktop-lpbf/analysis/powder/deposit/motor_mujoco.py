@@ -9,7 +9,7 @@ What drives the DEM's hopper walls. Instead of an idealised sine, the slit's mot
     empty) hanging from the arm's end, with 0-175 g of powder (125 cm3 at 1.40 g/cm3, Kraner 2020's apparent density);
   - the vibration motor, LJ Device QFF-130DHVZ-12290 (the io-list's 'QFF-130 class'): 12 V, 11,000 rpm +-12 % with its
     counterweight, <= 100 mA no load, 8,000 rpm +-12 % at <= 450 mA rated; counterweight sheet iron R 9.0 x 7.2 mm (a
-    half disc: 7.2 g with its centre of mass 3.82 mm off the shaft, 27.5 g mm of unbalance); 29.3 g; datasheet rev A,
+    half disc: 7.2 g with its center of mass 3.82 mm off the shaft, 27.5 g mm of unbalance); 29.3 g; datasheet rev A,
     2018-07-24. A DC motor model (Ke = Kt = 0.0104 V s/rad from the no-load speed, Ra 7.3 ohm from the rated point,
     1.04 mN m of friction from the no-load current) spins the counterweight on a hinge on the arm's top face, so the
     speed sags where the structure absorbs power (the Sommerfeld effect) instead of being imposed.
@@ -62,7 +62,7 @@ X0, X1 = -0.064, 0.0765
 
 
 def powder_cm_height(fill):
-    """centre of mass height of the powder (m above the powder plane) for a fill fraction: V up to z 30 mm, box above."""
+    """center of mass height of the powder (m above the powder plane) for a fill fraction: V up to z 30 mm, box above."""
     zs = np.linspace(0.002, 0.095, 400)
     w = np.where(zs < 0.030, 0.0015 + (zs - 0.002) * (0.0284 - 0.0015) / 0.028, 0.0284)
     v = np.cumsum(w) * (zs[1] - zs[0])
@@ -76,7 +76,7 @@ def mjcf(fill, zeta=0.03, volts=V_RATED, k_scale=1.0):
     m = M_HOPPER + mp
     zc_shell = 0.045
     zc = (M_HOPPER * zc_shell + mp * powder_cm_height(max(fill, 1e-3))) / m
-    # inertia of the hopper (+ powder) about its own centre of mass, y axis (rocking in x-z): a 30 x 95 box shell
+    # inertia of the hopper (+ powder) about its own center of mass, y axis (rocking in x-z): a 30 x 95 box shell
     Iyy = M_HOPPER * (0.030 ** 2 + 0.095 ** 2) / 12 * 1.4 + mp * (0.028 ** 2 + (2 * zc) ** 2) / 12
     # damping from zeta of each spring with the hopper's mass (rotation: its inertia about the arm axis)
     I_arm = Iyy + m * (Z_ARM - zc) ** 2
@@ -355,7 +355,7 @@ def figure_gap(volts=(12.0, 9.0, 7.5, 6.0), fill=0.5):
 # ------------------------------------------------------- 3D model (v2) ---------------------------------------------
 # The arm as drawn (ft_model: a 16 x 8 mm bar from the carriage bracket's upright at y 92 to the hopper's +y end wall),
 # so 55 mm for the T3 (end wall at y 37) and 69 mm for the Ø40 (y 23), with the hopper hanging off its tip: the T3's
-# centre is 28.5 mm beyond the tip, so the arm's bending slope rolls the hopper and the far end of the slit moves more
+# center is 28.5 mm beyond the tip, so the arm's bending slope rolls the hopper and the far end of the slit moves more
 # than the near end. The arm is three rigid segments joined by hinge springs at their mid-lengths (k = EI/l each: tip
 # compliance within 3 % of the cantilever's L^3/3EI), bending in z and in x, plus torsion GJ/L about its axis. The motor
 # sits on the arm's top face 4-26 mm from the tip (ft_model: the cylinder at y = end wall + 4, 22 long), spinning about y.

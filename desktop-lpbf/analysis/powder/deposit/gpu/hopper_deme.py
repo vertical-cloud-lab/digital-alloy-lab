@@ -7,7 +7,7 @@ The walls follow MuJoCo's motion table (motor_mujoco.dem_motion, the arguments h
 the host every `--sub` seconds (deme_common.Driver). Powder that passes 1 mm behind the cord, or 13 mm in front of
 the slit, is counted and taken out of the contact (DEME family change; it then drifts away with the bed, untouched).
 The top of the hopper is refilled as hopper_dem.py does (count near the top under 60 % of full -> n_add spheres in
-the refill box, at least 1.02 D_max from every other centre, 40 tries each, clipped log-normal sizes).
+the refill box, at least 1.02 D_max from every other center, 40 tries each, clipped log-normal sizes).
 
 Differences from the LAMMPS slice, all forced by DEME:
   - DEME has no periodic boundaries: the slice is closed at y = 0 and y = W by frictionless, non-cohesive planes
@@ -246,7 +246,7 @@ def run(name, smoke=False, device=0, sub=1.0e-4, dump_every=0.005, text_dumps=Fa
     centers, edges = ini["centers"], ini["edges"]
 
     def refill(k):
-        """hopper_dem.py's refill: n_add spheres in its refill box, centres >= 1.02 D_max from all others."""
+        """hopper_dem.py's refill: n_add spheres in its refill box, centers >= 1.02 D_max from all others."""
         st = dc.owner_state(solver, {F_POWDER}, vel=False)
         near = st["z"] > z_top - 2.5e-3
         hw = 0.8 * float(halfwidth(hop, slit, z_top - 1.2e-3))
