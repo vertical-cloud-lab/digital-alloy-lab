@@ -409,13 +409,15 @@ def mk19b_stations(tilt_deg):
     return s_w, s_w + MK19B["seat_l"] + MK19B["thread_l"]
 
 
-def mk19b_port_block(tilt_deg):
+def mk19b_port_block(tilt_deg, screw_phase=0.0):
     """MK-19b camera port block, 6061 black anodized: local z = 0 on the enclosure's outside face, +z out, the axis
     (0, sin t, cos t) through the origin (+y: the axis's lean). A Ø23 bore along the axis; a Ø25.6 seat (the SM1
     thread's minor diameter) 4.1 deep for the 1.0 cover slide and the Ø25.4 x 3 fused-silica window (RTV at the
     window's top edge, as MK-19); then an SM1 internal thread 7 long holding a Thorlabs FESH1000 on the window with an
-    SM1RR, so the port itself blocks 1070 nm (OD > 5) with or without the camera on it. Returns (block, the slide and
-    window, the FESH1000 with its SM1RR, s_w, s_end, axis): stations along the axis, the axis local."""
+    SM1RR, so the port itself blocks 1070 nm (OD > 5) with or without the camera on it. The 4 x M3 sit at
+    screw_phase + 45 + 90 k deg (local), so they can match taps already in the enclosure (MK-13's, at 45 + 90 k deg in
+    the world). Returns (block, the slide and window, the FESH1000 with its SM1RR, s_w, s_end, axis): stations along
+    the axis, the axis local."""
     e = math.radians(tilt_deg)
     a = (0.0, math.sin(e), math.cos(e))
     up = (0.0, 1.0, 0.0)
@@ -433,7 +435,7 @@ def mk19b_port_block(tilt_deg):
     gi, go, gd = MK19B["groove"]
     blk = blk.cut(_ztube(go / 2, gi / 2, -0.1, gd))
     for k in range(4):
-        q = math.radians(45 + 90 * k)
+        q = math.radians(screw_phase + 45 + 90 * k)
         x, y = MK19B["screws_r"] * math.cos(q), MK19B["screws_r"] * math.sin(q)
         blk = blk.cut(_zc(1.7, -1, t + 1, x, y))
         blk = blk.cut(_zc(3.0, t - 3.0, t + 40, x, y))          # c'bores for the M3 heads, open above through the boss
@@ -743,7 +745,8 @@ RP = dict(standoff=8.0, Xc=-48.05, Yc=-23.7, t=1.57,
           e2=(-84.84, -44.22, -2.91, 5.9, -2.79, 9.29), usbc=(-14.3, 2.2, -19.65, -7.55, 0.17, 1.42),
           bottom=((-9.26, 1.29, -26.6, -17.4, -4.87, -0.29), (-9.26, 1.29, -9.8, -0.6, -4.87, -0.29),
                   (-9.26, 1.29, -43.4, -34.2, -4.87, -0.29)),
-          pins=((-82.68, -77.12, -26.48, -20.92, 0.0, 8.75), (-36.08, -30.52, -26.48, -20.92, 0.0, 8.75)),
+          pins=((-82.68, -77.12, -26.48, -20.92, -4.69, 11.71), (-36.08, -30.52, -26.48, -20.92, -4.69, 11.71)),   # the heat
+          # sink's push pins, through the board (the STEP's own 5 mm standoffs at the holes are replaced by ours)
           coils=((-29.95, -23.65, -37.28, -30.98, 1.0, 7.7), (-29.96, -23.66, -47.43, -41.13, 1.0, 7.7)),
           sma=((-103.1, -87.43, -48.84, -37.18), (-103.11, -87.43, -10.22, 1.34), (-105.21, -90.36, -35.1, -25.04),
                (-105.21, -90.36, -22.36, -12.3)), sma_z=(-3.56, 4.36),
@@ -901,14 +904,22 @@ def camera_stack(cam, model=None):
                 s_lens=s_l, s_flange=s_fl, s_camera=s_cam, s_sensor=s_cam + HQ["cs_ffd"], s_pupil=s_l + d["pupil"])
 
 
-def camera_port(cam):
-    """MK-19b with its glass and filter in ft_model's frame: (block, slide and window, FESH1000 and SM1RR), on the
-    enclosure's outside face at W, its axis the port's (local y: the axis's horizontal lean)."""
-    W, pu = tuple(cam["W"]), port_axis(cam)
+def mk19b_frame(cam):
+    """MK-19b's frame on the enclosure: (its local x in the world, the port's tilt, the screw phase that puts its
+    4 x M3 at 45 + 90 k deg in the world)."""
+    pu = port_axis(cam)
     h = _unit((pu[0], pu[1], 0.0))
     xw = _cross(h, (0.0, 0.0, 1.0))
     tilt_p = math.degrees(math.acos(max(-1.0, min(1.0, pu[2]))))
-    blk, glass, filt, _, _, _ = mk19b_port_block(tilt_p)
+    return xw, tilt_p, (-math.degrees(math.atan2(xw[1], xw[0]))) % 90.0
+
+
+def camera_port(cam):
+    """MK-19b with its glass and filter in ft_model's frame: (block, slide and window, FESH1000 and SM1RR), on the
+    enclosure's outside face at W, its axis the port's (local y: the axis's horizontal lean)."""
+    W = tuple(cam["W"])
+    xw, tilt_p, phase = mk19b_frame(cam)
+    blk, glass, filt, _, _, _ = mk19b_port_block(tilt_p, phase)
     return tuple(place_xz(x_, W, xw, (0.0, 0.0, 1.0)) for x_ in (blk, glass, filt))
 
 

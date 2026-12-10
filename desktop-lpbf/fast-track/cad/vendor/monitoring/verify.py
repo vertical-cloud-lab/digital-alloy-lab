@@ -29,7 +29,8 @@ CASES = [
     ("FESH1000", T + "FESH1000/23334-e0w.step", lambda: MP.filter_25(0.0, 3.5), "the glass drawn as one disc"),
     ("FBH700-40", T + "FBH700-40/ttn227773-e0w.step", lambda: MP.filter_25(0.0, 3.5), "the glass drawn as one disc"),
     ("MCWHL7", T + "MCWHL7/mcwhl7-e0w.step", MP.mcwhl7, "fins as rings; the cable's strain relief to its end only"),
-    ("LEDD1B", T + "LEDD1B/20947-e0w.step", MP.ledd1b, "the knob and connectors as cylinders"),
+    ("LEDD1B", T + "LEDD1B/20947-e0w.step", MP.ledd1b, "drawn solid; the maker's housing is a hollow shell, so the "
+     "volume ratio is high by design"),
     ("SM1L10", T + "SM1L10/0371-e0w.step", lambda: MP.sm1_tube(MP.SM1L["SM1L10"]), "threads as bores"),
     ("SM1L15", T + "SM1L15/ttn048857-e0w.step", lambda: MP.sm1_tube(MP.SM1L["SM1L15"]), "threads as bores"),
     ("SM1RR", T + "SM1RR/0082-e0w.step", lambda: MP.sm1rr(0.0), "no spanner slots"),
@@ -40,22 +41,33 @@ CASES = [
     ("ST1XY-S", T + "ST1XY-S/1567-e0w.step", MP.st1xy_s, "micrometers as cylinders"),
     ("PDA36A2", T + "PDA36A2/ttn135069-e0w.step", MP.pda36a2, "36 of the STEP's 158 solids are degenerate"),
     ("ER4 (ER2 drawn; checked at the ER4's length)", T + "ER4/0876-e0w.step", lambda: MP.er_rod(4 * 25.4),
-     "studs not drawn"),
+     "the 2.54 studs at each end not drawn (they sit in the plates' holes): 5.08 shorter by design"),
     ("TR30/M", T + "TR30_M/0342-e0w.step", lambda: MP.tr_post(30.0), ""),
     ("TR50/M", T + "TR50_M/0331-e0w.step", lambda: MP.tr_post(50.0), ""),
     ("AP25E6M", T + "AP25E6M/0387-e0w.step", MP.ap25e6m, "threads as cylinders"),
     ("Red Pitaya STEMlab 125-14 Gen 2", "redpitaya/x/3D_STEM_125-14-Gen2.step", MP.red_pitaya_board,
-     "components as boxes; the board placed on its standoffs, 8 above our z 0"),
+     "components as boxes, drawn solid; the STEP's own 5 mm standoffs not drawn (ours are 8 mm, part of the box), so "
+     "1.70 shorter by design"),
 ]
 
 
 def measure(shape):
-    bb = shape.BoundingBox()
-    ext = sorted((bb.xlen, bb.ylen, bb.zlen), reverse=True)
-    try:
-        vol = shape.Volume()
-    except Exception:  # noqa: BLE001  (a STEP with degenerate solids)
-        vol = float("nan")
+    """Sorted extents and volume over the shape's finite solids (some makers' STEPs carry degenerate solids whose
+    bounding boxes run to 1e100: the PDA36A2 has 36 of 158)."""
+    solids = shape.Solids() or [shape]
+    lo, hi, vol = [1e9] * 3, [-1e9] * 3, 0.0
+    for so in solids:
+        bb = so.BoundingBox()
+        b = (bb.xmin, bb.ymin, bb.zmin, bb.xmax, bb.ymax, bb.zmax)
+        if any(abs(v) > 1e5 for v in b):
+            continue
+        lo = [min(a, c) for a, c in zip(lo, b[:3])]
+        hi = [max(a, c) for a, c in zip(hi, b[3:])]
+        try:
+            vol += so.Volume()
+        except Exception:  # noqa: BLE001
+            pass
+    ext = sorted((h - l for l, h in zip(lo, hi)), reverse=True)
     return [round(e, 2) for e in ext], round(vol, 1)
 
 
@@ -71,8 +83,6 @@ def main():
         t_shape = cq.Compound.makeCompound([s for s in theirs.vals() if isinstance(s, cq.Shape)])
         te, tv = measure(t_shape)
         oe, ov = measure(build())
-        if name.startswith("Red Pitaya"):              # ours stands on its 8 mm standoffs: compare the board itself
-            oe = [round(e, 2) for e in oe]
         d = max(abs(a - b) for a, b in zip(te, oe))
         ratio = round(ov / tv, 2) if tv == tv and tv > 0 else None
         flag = d > 1.0 or (ratio is not None and not 0.5 <= ratio <= 1.5)

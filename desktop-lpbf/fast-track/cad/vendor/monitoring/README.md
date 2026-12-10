@@ -1,0 +1,52 @@
+# Monitoring parts drawn to the makers' numbers (issue 353)
+
+FT-1's monitoring subsystem (MON1-MON10 in [`../../README.md`](../../README.md#monitoring-mon1-mon10)), rebuilt from
+the makers' STEP files and drawings as our own parametric code, and checked against the real parts' optics.
+
+| File | What it is |
+|---|---|
+| `mon_parts.py` | the builders and the assemblies `ft_model` places: camera and port (MK-19b, lens, MK-20c wedge, HQ camera, post), lights (MK-21a, SM1T2, MCWHL7, FESH1000), MON4's branch (MK-22a, SM1L15 optics, ER2 cage, ST1XY-S + P500K, PDA36A2), the AE sensor and its hold-down, the PicoScope, the LEDD1B drivers, and the MON10 box. `SOURCES` names each part's source. |
+| `FIDELITY.md` | each part's grade (A STEP, B drawing, C photo, D envelope), its source and origin |
+| `sources.csv`, `fetch.py` | the 82 makers' files with URLs and sha256. None may be redistributed, so they are fetched to `/tmp/ft-vcad/monitoring/`, not committed. |
+| `verify.py` → `out/verify.json` | our builders' extents and volumes against the makers' STEP files |
+| `optics_check.py` → `out/optics.json` | the camera's field through every aperture to its lens's real entrance pupil, the lights' cones, the photodiode's field stop |
+| `before_dump.py`, `render_parts.py` → `img/` | before (PR 294's head, `99c41ed`) and after stills of each part |
+| `out/checks-monitoring.json` | the full `ft_checks` run on this branch, kept here, because `../../out/checks.*` is shared by the six FT-1 sessions and is regenerated when they merge |
+
+## Run it
+
+From `desktop-lpbf/fast-track/cad/`:
+
+```bash
+python3 vendor/monitoring/fetch.py                                   # the makers' files, sha256 checked
+(cd vendor/monitoring && PYTHONPATH=. python3 -P verify.py)
+PYTHONPATH=.:vendor/monitoring python3 -P vendor/monitoring/optics_check.py
+PYTHONPATH=.:vendor/monitoring python3 -P ft_checks.py               # interference, beam, sight lines, doors (~16 min)
+git worktree add /tmp/base 99c41ed5 && (cd /tmp/base/desktop-lpbf/fast-track/cad && \
+  python3 <this dir>/before_dump.py /tmp/mon/before)
+(cd vendor/monitoring && PYTHONPATH=.:../.. xvfb-run -a python3 -P render_parts.py /tmp/mon/before)
+```
+
+## What changed in the shared files
+
+- `ft_model.py`:
+  - imports `mon_parts`;
+  - adds MON10 to the `MON` table;
+  - MON4's, MON5's and MON8's blocks and the bodies of `_add_camera` and `_add_light` call `mon_parts`;
+  - `camera_geometry` adds `port_u` (MK-19b's axis: the box's port is bored for the FT-1T3 view) and `pupil_s` (the
+    real lens's entrance pupil);
+  - `light_geometry` sets `src` to the LED's emitter.
+- `ft_checks.py`: the sight lines use `pupil_s` and `src` (2 lines).
+
+The part names keep the prefixes `ft_checks` keys on: "Camera port ring", "Camera port window", "Light port ring",
+"Raking light", "Layer camera" and "Camera post". The windows and filters inside the light blocks carry the block's
+name, so the sight lines skip them, and on the cube they swing with the door.
+
+## Results
+
+They are in [`../../README.md`](../../README.md#the-monitoring-parts-drawn-to-the-makers-numbers-issue-353-2026-12-10):
+- the camera port's redesign (MK-19b) and why;
+- the FESH1000 in every port;
+- the lights' condenser dropped;
+- 0 clashes in every state;
+- the sight lines.
