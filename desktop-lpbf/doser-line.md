@@ -288,7 +288,7 @@ the tube tilts along the line (its raised end leads), which L4 reproduces.
 | L1 | rig (A2) | 60 | 17.6 | full | across the tilt | 14.9 | 17.6 | 81 % | 34 / 33 / 31 / 19 % | 0.54 | 4 / 10 | 9 × 1.5 |
 | L2 | line tube | 120 | 8 | empty | across the tilt | 32.2 | 2.0 | 6.7 % | 0 / 2 / 2 / 0 % | 0.89 | 14 / 7 | 9 × 2.4 |
 | L3 | line tube | 120 | 20 | primed | across the tilt | 14.2 | 5.0 | 5.4 % | 0 / 0 / 0 / 0 % (all within the noise) | 0.91 | 11 / 12 | 7 × 1.3 |
-| L4 | line tube | 120 | 20 | primed | **along the tilt (the bridge)** | <!-- L4 --> |
+| L4 | line tube | 120 | 20 | primed | **along the tilt (the bridge)** | 14.2 | 5.0 | 7.2 % | 0 / 0 / 0 / 1 % (all within the noise) | 0.84 | 7 / 11 | 7.5 × 1.3 |
 
 *Ridge width: the 5th to 95th percentile of the landed powder across the line. Counting noise: each 1 mm of the
 twin's line holds 200–460 parcels (4.7–7 %); the real powder has 1,331× as many particles, so its own counting noise is
@@ -319,10 +319,11 @@ funnel drains ~46 mg while the tube is stopped, and the flights have to refill i
 start-up, plus a 12 mm run-out at the far end from the afterflow; in between the line is even to the twin's counting
 noise at every bin width, its lowest millimeter 0.91 of the mean.
 
-![L1, L2 and L3](analysis/doser-line/out/dem_line_L1_rig_line_L2_micro_line_L3_micro_primed.png)
+![L1 to L4](analysis/doser-line/out/dem_line_L1_rig_line_L2_micro_line_L3_micro_primed_L4_micro_primed_along.png)
 
-*The primed restart (L3, bottom): the lump at −20 mm is the afterflow from the priming turns, carried on by the deck
-during the 1 s stop (in the machine it lands at the end of the previous line); the line proper starts at 0.*
+*The primed restarts (L3, and L4 with the tube tilted along the line as on the bridge, bottom): the lump at −20 mm is
+the afterflow from the priming turns, carried on by the deck during the 1 s stop (in the machine it lands at the end
+of the previous line); the line proper starts at 0.*
 
 Two things follow. The start-up is the same every time from a primed tube, so the bridge can follow it: hold until
 the flow starts, then match its speed to the flow over the first turn, and the line is as dense at its start as in
@@ -338,11 +339,50 @@ one powder to another: if the tube's powder changed from A to B at one instant, 
 10 % to 90 % takes 7.5 mm. In practice a switch is two tubes, one stopping and one starting, so each side also has its
 own start-up and run-out; §2.4 adds the cord's mixing.
 
-<!-- LINE4 -->
+**On the bridge's own orientation (L4)** the line is a little better than across the tilt. With the tube tilted along
+the line, its raised end leading, the parcels land 2.4 mm (s.d.) about the exit's track against 2.9 mm, and the ridge
+sits centered under the exit (−3.9 to +3.6 mm) instead of 3 mm to one side. The start-up shortens from 11 to 7 mm,
+and the run-out is 11 mm. The flow is the same as L3's (100 mg in the first turn, then 134–148 mg/rev, 48 mg of
+afterflow), and between start-up and run-out the line is again even to the twin's counting noise at every bin width.
+A powder switch blurs over 6.0 mm (10–90 %) instead of 7.5: the new powder's share 1, 2 and 4 mm into the old
+powder's side is 31 %, 9 % and 0, and the old powder's share into the new side is 21 %, 14 % and 5 %. L4 is the case
+the rest of the design reads from.
 
 ### 2.3 Under the cord: the real-size strip
 
-<!-- STRIP -->
+The heap push says how much powder reaches each strip of the plate; the strip says what the cord makes of it.
+[`dem/spread_cord.py`](analysis/doser-line/dem/spread_cord.py) is the repo's real-size strip
+(`analysis/powder/dem_spread.py`, issue #260) with its blade swapped for the Ø3 cord:
+
+- AlSi10Mg at 20–63 µm in six bins, cohesive (SJKR, Γ 0.2 or 1.0 mJ/m²), with the contacts softened to 0.5 MPa;
+- a 0.4 mm wide strip, periodic across the cord, over a rough last layer;
+- the cord moving 4.5 mm at 40 mm/s, with rubber's friction (0.8) against the powder.
+
+The gap is 80 µm, where the gap over a part settles for 40 µm layers at 0.5 packing (t/φ, §1.4). The pile in front
+of the cord is set against the layer: 1.8× it, as in the repo's blade runs, or 0.7× for a stretch the heap has
+short-fed.
+
+| case | gap (µm) | Γ (mJ/m²) | pile / layer | packing in the gap | solid laid (µm) | coverage | holes ≥ D50 | Sa (µm) |
+|---|---|---|---|---|---|---|---|---|
+| cord, S1 | 80 | 0.2 | 1.8 | 0.23 | 18.5 | 68 % | 0.7 % | 21 |
+| cord, S3: short-fed | 80 | 0.2 | 0.7 | 0.22 | 17.6 | 65 % | 1.9 % | 22 |
+<!-- STRIP_ROWS -->| HSS blade (#260), for comparison | 60 / 100 | 0.2 | 1.8 | 0.20 / 0.24 | 12.1 / 23.6 | 51 / 77 % | 3.9 / 0.3 % | 18 / 25 |
+| still cord (#346) | 40 | 1.0 | – | 0.22 | 12.1 | 44 % | 11 % | 21 |
+
+The cord lays as well as the HSS blade at the same gap: its 80 µm sits between the blade's 60 and 100 in every
+measure. Its 1.5 mm radius, twice the blade's nose, makes no difference that the strip can see. One pass leaves a
+loose layer, 0.22–0.23 of the gap's volume, and a third of the plate bare between particles but almost no holes
+wider than D50. That is the same for any feeder, since the layer is the cord's. A short-fed stretch at 0.7 is hardly
+worse, because one pass takes only ~0.46 of a 0.5-packing layer's powder: what runs short first is the heap's
+supply over the stroke (§2.5), not the pile at any one point.
+
+![The cord's layer](analysis/doser-line/out/spread/cord_topview.png)
+
+*Thickness maps of the layer behind the cord (gray: bare substrate), with the full pile (top) and short-fed (bottom).*
+
+![Side view](analysis/doser-line/out/spread/cord_sideview.png)
+
+*The cord at the end of its 4.5 mm, with the pile ahead of it and the layer behind.*
 
 ### 2.4 The heap push: sideways mixing, spill and two powders
 
@@ -401,19 +441,21 @@ the heap still had the whole layer for it.
 | L3 as laid | 0.013 (parcels) | 1.3 | 97.4 % | 180 | 19 | 204 |
 | L3 as laid | 0.39 | 1.05 | 93.6 % | 449 | 80 | 23 |
 | L3 as laid | 0.013 | 1.05 | 93.0 % | 423 | 16 | 90 |
+| **L4 as laid (the bridge; 7 mm start-up)** | 0.39 | 1.3 | **99.2 %** | 88 | 118 | 103 |
+| L4 as laid | 0.39 | 1.05 | 94.5 % | 402 | 88 | 16 |
 | uniform: the bridge follows the flow | 0.39 | 1.3 | 100 % | 3.5 | 92 | 70 |
 
 With the levelling D, the map spills 108 mg past the cord's ends, close to H0's 110, so that row is the one to read.
-At a dose of 1.3, the line as laid feeds 98 % of the blanks. What it misses is a corner at the stroke's far end, on the
+At a dose of 1.3, L3's line as laid feeds 98 % of the blanks, and L4's, with its shorter start-up, 99.2 %. What it misses is a corner at the stroke's far end, on the
 side where the line started: the start-up's short millimeters, which levelling can't fill from a heap that is itself
 running out. With the bridge following the flow, the line is uniform and feeds all of it, with 70 mg to spare
 at the overflow. At 1.05, which is what the repo's 1.8 comes to against the steady need, 6–7 % of the blanks go
 short whatever the line. So the line is laid at 1.3, with the start-up followed.
 
-![Plate map, L3 at D 1.3](analysis/doser-line/out/plate_map_L3_micro_primed_D0.39_dose1.3_t40.png)
+![Plate map, L4 at D 1.3](analysis/doser-line/out/plate_map_L4_micro_primed_along_D0.39_dose1.3_t40.png)
 
-*L3's line as laid (left), and the plate it feeds (right) at a dose of 1.3 with the heap's levelling: the start-up
-leaves a short corner at the far end of the stroke.* <!-- PLATE4 -->
+*L4's line as laid (left), and the plate it feeds (right) at a dose of 1.3 with the heap's levelling: the start-up
+leaves a small short corner at the far end of the stroke.*
 
 ### 2.6 The bridge and the load cell in MuJoCo
 
@@ -461,7 +503,13 @@ need:
 1. **A different powder for each blank.** FT-1T3's three blanks sit at y −16, 0 and +16 with 3 mm between them. Two
    or three tubes (or one tube swapped between lines) lay powder A over |y| for blank 1, B for blank 2, C for
    blank 3, and the cord pushes them side by side. Three alloys per build instead of one, with the same laser time.
-   The DEM's lateral mixing (§2.4) says how much of a neighbor's powder ends up in the edge of each blank.
+   How clean each blank stays is set mostly by where the parcels land, not by the push. Two things blur a switch.
+   First, the landing (§2.2): on the bridge (L4) 10 % to 90 % takes 6 mm. Second, the cord's push (§2.4) adds
+   ~1.3 mm of wander and no more. With the switch in the middle of the 3 mm gap, a blank's edge on that side starts
+   1.5 mm from the switch. There it carries ~15–25 % of the neighbor's powder, falling to nil 2.5 mm in where the
+   neighbor was laid after it, and to ~5 % where it was laid before (a tail of late-landing powder). Past that, the
+   blank is its own powder. So coupons come from each blank's middle ~8 mm. A cleaner split would leave a short gap in the line
+   at each switch, which the heap's levelling fills from both sides; neither the twin nor the bench has tried that.
 2. **Graded across the plate.** Two tubes laying at once, their rpm ramped in opposite directions along y, give a
    line whose A:B ratio runs from 100:0 to 0:100 across the plate; a blank laid across the gradient becomes a
    composition library. The cord's sideways mixing sets the finest gradient a layer can hold.
@@ -649,10 +697,15 @@ cd dem
 /tmp/venv/bin/python doser_dem.py run cases/A2_rig_tip1_cg11.json     # one case (writes /tmp/doserline/<case>/)
 /tmp/venv/bin/python queue.py plan_runner.json                       # the rest, two heavy jobs at a time
 /tmp/venv/bin/python line_figures.py calib A1_rig_cg11 A2_rig_tip1_cg11 M3_micro2s_long
-/tmp/venv/bin/python line_figures.py line L1_rig_line L2_micro_line L3_micro_primed
-/tmp/venv/bin/python heap_push.py post H2_micro && /tmp/venv/bin/python animate.py H2_micro
-/tmp/venv/bin/python spread_cord.py table
-cd .. && /tmp/venv/bin/python plate_map.py --profile out/dem/L3_micro_primed_profile.npz --D <D_y> --dose 1.3
+/tmp/venv/bin/python line_figures.py line L1_rig_line L2_micro_line L3_micro_primed L4_micro_primed_along
+/tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,12 --name H0_sine --np 2     # ~16 min on 2 cores
+/tmp/venv/bin/python heap_push.py post H0_sine && /tmp/venv/bin/python animate.py H0_sine
+/tmp/venv/bin/python cv_lambda.py L1_rig_line L2_micro_line L3_micro_primed L4_micro_primed_along --heap H0_sine
+/tmp/venv/bin/python spread_cord.py table && /tmp/venv/bin/python spread_figs.py cord_g80_v40_low_D1.8 cord_g80_v40_low_D0.7
+cd .. && /tmp/venv/bin/python plate_map.py --profile out/dem/L3_micro_primed_profile.npz --D 0.39 --dose 1.3
 ```
+
+`queue.py` runs the cases in `plan_runner.json` (the heap pushes at 2 MPa, H4 and the rest) and then each one's post;
+a heap push that a soft run cut short is re-posted with `heap_push.py post <name>`.
 
 The GPU cases for ORC are in [`analysis/doser-line/orc/`](analysis/doser-line/orc/README.md).
