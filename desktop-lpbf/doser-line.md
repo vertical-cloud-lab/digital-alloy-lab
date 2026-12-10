@@ -23,7 +23,7 @@ simulates the hopper the same day; §5 compares the two.
 - **The cord's heap levels the line but barely mixes it.** The heap ahead of the cord evens out lumps within
   10–20 mm of travel, yet its parcels wander only ~1.3 mm sideways, and 16 % of the line spills round the cord's ends
   (heap push, H0). At a dose of 1.3 the line as laid feeds 99.2 % of FT-1T3's blanks; with the start-up followed it
-  feeds all of them. <!-- SUMMARY_H4 -->
+  feeds all of them. A run at ten times the contact stiffness, on L4's own line, mixes the same (H4).
 - **The layer is the cord's.** One pass at an 80 µm gap gives packing 0.23, 68 % coverage and < 1 % holes for a
   free-flowing lot (Γ 0.2), but 0.13, 41 % and 18 % for a cohesive one (Γ 1). That is what the HSS blade gives at
   the same gap, and it doesn't depend on what feeds the heap (real-size strips S1–S4).
@@ -458,7 +458,16 @@ What H0 shows:
   the cord and the floor and squeezes them through the floor. Over the stroke 44 % of the mass leaves the box this
   way (79 % of the smallest parcels, 1 % of the largest), most of it in the first 40 mm. The real powder can't go
   through the plate, though its fines do pass under a 40 µm gap into the layer. The numbers above are for the parcels
-  that stay. <!-- H4 -->
+  that stay.
+
+H4 pushes L4's own line 60 mm, at 2 MPa: ten times H0's contact stiffness. It loses as much (33 % by 60 mm, against
+35 % in H0), so the loss is not the soft contact. At gap 0 the cord overruns parcels jammed at its foot and crushes them
+through the floor, where the real cord would ride up over them or pass them into the layer. The parcels' sideways
+wander is the same at both moduli (D 0.0136 against 0.0131 mm²/mm), so the mixing doesn't hinge on the modulus either.
+L4's line, which the cord gathers without the lattice's rearranging, mixes even less than H0's. Split at y = 0 by
+where its parcels landed, the other powder's share 1 mm in grows from nil to 11 % over 60 mm of travel, and 2 mm in
+there is none. No blank carries more than 0.6 % of a neighbor's powder. The push adds far less blur than the landing
+(6 mm, 10–90 %, §2.2).
 
 ![H0: a sine on the line, pushed](analysis/doser-line/out/anim_H0_sine.gif)
 
@@ -547,8 +556,8 @@ need:
    or three tubes (or one tube swapped between lines) lay powder A over |y| for blank 1, B for blank 2, C for
    blank 3, and the cord pushes them side by side. Three alloys per build instead of one, with the same laser time.
    How clean each blank stays is set mostly by where the parcels land, not by the push. Two things blur a switch.
-   First, the landing (§2.2): on the bridge (L4) 10 % to 90 % takes 6 mm. Second, the cord's push (§2.4) adds
-   ~1.3 mm of wander and no more. With the switch in the middle of the 3 mm gap, a blank's edge on that side starts
+   First, the landing (§2.2): on the bridge (L4) 10 % to 90 % takes 6 mm. Second, the cord's push (§2.4) adds ~1 mm
+   (on L4's line, 11 % of the other powder 1 mm in after 60 mm of travel, none 2 mm in). With the switch in the middle of the 3 mm gap, a blank's edge on that side starts
    1.5 mm from the switch. There it carries ~15–25 % of the neighbor's powder, falling to nil 2.5 mm in where the
    neighbor was laid after it, and to ~5 % where it was laid before (a tail of late-landing powder). Past that, the
    blank is its own powder. So coupons come from each blank's middle ~8 mm. A cleaner split would leave a short gap in the line
