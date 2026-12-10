@@ -774,8 +774,8 @@ def mk02_box():
     cs_ri = W3["cs_id"] / 2
     sl_d, sl_t = W3["slide"]
     pr_ = sl_d / 2 + 0.3                            # pocket radius 51.1 (ft_model: slide + 0.3)
-    pd = sl_t + 0.2                                 # pocket depth 1.3
-    hb = 4.4 + pd                                   # base 5.7: the slide's lower face 4.4 above the holder's bottom
+    pd = sl_t + 0.2                                 # pocket depth 1.2 (1.3 for the 1.1 mm slide drawn until #348)
+    hb = 4.4 + pd                                   # base 5.6: the slide's lower face 4.4 above the holder's bottom
     ho = 60.0                                       # fab: Ø120 (ft_model Ø112, whose 4.9 mm rim outside the pocket can't
                                                     # take a screw)
     pcb = Piece("MK-02d", "MK-02", "Cover-slide holder base Ø120, Ø%.0f opening (box; slide pocket Ø%.1f)"
@@ -797,15 +797,18 @@ def mk02_box():
     pcb.hole("A", "clear", "M4", [(x, y, hb) for x, y in hp], through=True)
     pcb.setup("+Z", face=(2, hb), outline=(2, -0.3), label="top up: face, opening, slide pocket, holes, outline",
               hold="screwed to a sacrificial plate through holes A")
-    pcb.tol += ["slide pocket depth %.2f +0.10/0 for the 1.1 mm slide (Ø101.6, est.)" % pd]
+    pcb.tol += ["slide pocket depth %.2f +0.10/0 for the %.1f mm slide (Ø%.1f, Esco P140040; parts.csv L8b)"
+                % (pd, sl_t, sl_d)]
     pcb.changes += ["FT-1T3 (new): split at the slide plane as round 2's holder: a base with an open %.1f mm pocket and a "
                     "plain cover, Ø%.0f opening (ft_model)" % (pd, 2 * cs_ri),
                     "Ø120, not ft_model's first Ø112 (Ø120 since 262e1da): outside the Ø102.2 pocket ft_model's ring is 4.9 mm wide, too narrow for "
                     "a screw; the 4 x M4 sit at r %.1f (2.2 mm to the pocket, 2.3 mm to the rim) at %s deg about the "
                     "holder's center, 3.5 mm behind the window's (1d1b944): there the clamp ring's taps keep 1.3 mm or "
                     "more to its Ø120 rim and 5.8 mm or more to the stack's M3" % (HOLD_R, "/".join("%.0f" % a for a in HOLD_A))]
+    pcb.changes += ["#348: the slide pocket %.1f deep and the base %.1f thick, for the 1.0 mm slides bought (Esco "
+                    "P140040; parts.csv L8b), not the 1.1 drawn before (1.3 and 5.7)" % (pd, hb)]
     out.append(pcb)
-    hc = round((L_BOX["roof_in"] - 6.0) - (P["cs_z"] + 1.3), 2)
+    hc = round((L_BOX["roof_in"] - 6.0) - (P["cs_z"] + pd), 2)    # from the base's top
     pcc = Piece("MK-02e", "MK-02", "Cover-slide holder cover Ø120 (box, %.1f tall)" % hc, material="6061-T651", qty=1,
                 route="CNC mill", state="S2", stock="1/2 in. 6061 plate faced to %.1f, 126 x 126" % hc,
                 stock_pn="McMaster 89155K135 (1/2 x 12 x 24 in.)", blank=blank_box(-63, 63, -63, 63, 0.0, 12.7),
@@ -817,6 +820,7 @@ def mk02_box():
               hold="screwed to a sacrificial plate through holes A")
     pcc.changes += ["FT-1T3 (new): the holder hangs from the clamp ring (ft_model cs_top = the ring's underside), so the "
                     "cover is %.1f tall; Ø120 and Ø%.0f as the base" % (hc, 2 * cs_ri)]
+    pcc.changes += ["#348: 0.1 taller (%.1f), as the base's top drops 0.1 with the 1.0 mm slide's pocket" % hc]
     out.append(pcc)
     return out
 

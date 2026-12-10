@@ -246,11 +246,10 @@ P["deck_box"] = (-181.0, 125.0)              # the box deck (S1..FT-1) along x: 
 P["win_t3"] = dict(c=(0.0, -6.5), cs_c=(0.0, -3.0), tube_c=(0.0, -10.0),     # box: the stack for the T3 plate (S2 on)
                    window=(100.0, 5.0), ca=90.0,      # Edmund #29-606: Ø100 x 5 Corning 7980, NIR II coat, 90 mm clear
                    ring_or=60.0, ring_ir=45.0, door_bore_r=47.0,   # ring Ø120: clear of the door's latch at the front
-                   cs_id=92.0, cs_or=60.0, slide=(101.6, 1.1),   # holder Ø92 at y -3: 2.9 mm a side at the worst pivot
+                   cs_id=92.0, cs_or=60.0, slide=(101.6, 1.0),   # holder Ø92 at y -3: 2.9 mm a side at the worst pivot
                                                                  # (Ø88 at y -4.5 had 0.26; process/out/ft1t3-optics.md
-                                                                 # §2); Ø4 in. slide drawn 1.1 thick: the ones bought
-                                                                 # (parts.csv L8b) are 1.0 and uncoated, which moves the
-                                                                 # focus 0.03 mm (#348: vendor/laser-optics/FIDELITY.md)
+                                                                 # §2); Ø4 in. x 1.0 slide, uncoated, as bought (parts.csv
+                                                                 # L8b: Esco P140040); drawn 1.1 thick until #348
                    tube_ir=44.0, tube_or=47.5, spigot=(43.5, 3.0))   # beam tube Ø88 bore at y -10 (was -13: its Ø84
                                                                  # lower spigot clipped the beam by 0.05 mm); spigots
                                                                  # stay inside the bore, so the half-shells still slide
@@ -272,9 +271,14 @@ P["lead_x"] = -95.0      # box states: the well block's heater and TC leads run 
                          # travel, -70 to 82.5, so homing at either end clears them); the cube keeps x -85
 P["cam_xy_t3"] = (-95.0, -50.0)              # box camera port: out past the Ø120 window ring (22.5 mm clear)
 N_FS = 1.4496                                # fused silica at 1070 nm
-P["focus_shift_box"] = (P["win_t3"]["window"][1] + P["win_t3"]["slide"][1]) * (1 - 1 / N_FS)   # 1.89 mm (5 + 1.1 mm)
-P["lens_wd_box"] = 296.2 + P["focus_shift_box"]        # 298.09: the box's thinner window (the cube keeps 299.5: 9.53 + 1.0)
-P["lens_ffl_box"] = 344.8 + P["focus_shift_box"]       # 346.69
+P["focus_shift_box"] = (P["win_t3"]["window"][1] + P["win_t3"]["slide"][1]) * (1 - 1 / N_FS)   # 1.86 mm (5 + 1.0 mm)
+P["glass_head_box"] = 6.1    # the box's head height was set for 5 + 1.1 mm of glass (1.89 mm of shift), and the
+                             # gantry's and the beam tube's pieces (fab/) are cut to it. With the 1.0 mm slides bought
+                             # (#348) the focus sits 0.03 mm (0.01 z_R) above the powder plane; commissioning's focus
+                             # ladder, which steps the plate height, takes it up
+P["lens_wd_box"] = 296.2 + P["glass_head_box"] * (1 - 1 / N_FS)    # 298.09: the box's thinner window (the cube keeps
+                                                                    # 299.5: 9.53 + 1.0)
+P["lens_ffl_box"] = 344.8 + P["glass_head_box"] * (1 - 1 / N_FS)   # 346.69
 P["beam_clip_w"] = 2.0       # apertures count the converging beam to twice its 1/e2 radius, as the optics check does
                              # (process/out/ft1t3-optics.md); round 3 counted it to w + 0.1 mm
 P["cam_f_t3"] = 8.0                          # FT-1's lens for the 112 x 51 plate (16 mm for FT-0's Ø40)
@@ -387,7 +391,7 @@ MADE = {
              "into MK-14, carries the X-LSM100B)",
     "MK-02": "window stack, 6061. Box (S2 on): Ø120 window ring with a Ø100 seat for Edmund #29-606 (Ø100 x 5 fused "
              "silica), retaining flange bored Ø88 about the beam tube's center with its Ø91 spigot, 8 M3 flat heads at r 55, Ø120 inner clamp ring, "
-             "cover-slide holder with a Ø92 opening for a Ø101.6 x 1.1 slide. Cube (FT-1V): the round-2 Ø50.8 stack, "
+             "cover-slide holder with a Ø92 opening for a Ø101.6 x 1.0 slide. Cube (FT-1V): the round-2 Ø50.8 stack, "
              "the Ø44 holder and its drop tube",
     "MK-03": "Ø40 well block, 80 x 80 x 40 mm 6061, Ø40.00 bore, four Ø6.1 x 21 heater holes and a TC hole from -x, "
              "overflow slot (FT-0, FT-1V; a hand swap on FT-1)",
@@ -535,7 +539,7 @@ def beam_radius(z_rel):
 
 def air_height(state, z_rel):
     """Height above the bed with the glass below it counted at t/n (air-equivalent), for the chief rays' convergence
-    over the T3 plate: the cover slide and, above it, the window (box: 1.1 + 5 mm; cube: 1.0 + 9.53 mm)."""
+    over the T3 plate: the cover slide and, above it, the window (box: 1.0 + 5 mm; cube: 1.0 + 9.53 mm)."""
     L = levels(state)
     cube = state == "FT-1V"
     slide_t, win_t = (1.0, P["window_t"]) if cube else (P["win_t3"]["slide"][1], P["win_t3"]["window"][1])

@@ -147,7 +147,7 @@ under the Ø50.8 window.
 | **Recoater** | Zaber X-LSM150B-E03 (152.4 mm; 140.5 mm used, parks at x −64 and 76.5) on a 306 × 245 mm deck on the box's four studs | X-LSM100B on a 245 mm deck |
 | **Hopper** | 30 × 57 mm, ~125 cm³ for the 164 g smallest load, 57 mm cord blade | ~30 cm³, 46 mm blade |
 | **Gas** | 120 × 4 mm slot nozzle: a plenum fed at its center, 30 Ø1.5 distributor holes, a Ø4 deflector pin in the plenum on the feed's axis, and three 100 mesh 304 screens across the slot channel (the CFD's fix, MK-27e/f); 125 × 6 mm collector with a baffle, a rear manifold and two end ports. Both are 6061 on 2 mm PEEK base plates (the insulating spacers the thermal FE asks for). ½ in. branches to a tee, ¾ in. main to a new bulkhead; the feed tube and the exhaust move with the nozzle and collector; **86 L/min** | 45 × 4 mm slot, one hose, ~27 L/min |
-| **Window** | Edmund #29-606, Ø100 × 5 mm fused silica, broadband NIR II, in a Ø120 ring held by M3 flat heads at r 55; a Ø120 cover-slide holder with a Ø92 opening for a Ø101.6 × 1.1 mm slide; beam tube Ø95 × Ø88; the head 1.4 mm lower (the thinner glass shifts focus 1.89 mm) | Ø50.8 × 9.53 mm V-coat, Ø44 holder |
+| **Window** | Edmund #29-606, Ø100 × 5 mm fused silica, broadband NIR II, in a Ø120 ring held by M3 flat heads at r 55; a Ø120 cover-slide holder with a Ø92 opening for a Ø101.6 × 1.0 mm slide; beam tube Ø95 × Ø88; the head 1.4 mm lower (the thinner glass shifts focus 1.86 mm; the head is set for 1.89) | Ø50.8 × 9.53 mm V-coat, Ø44 holder |
 | **Camera** | 8 mm lens (MON1b): 160 × 120 mm field, 39.5 µm/px, 1.7° Scheimpflug wedge | 16 mm lens |
 | **Small loads** | a Ø25 sleeve in the Ø40 well, a Ø24.8 plate with one cartridge, and a 30 mm insert in the Ø40 hopper's outlet, for 15 g | |
 
@@ -492,12 +492,13 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
 - **The window** (FT-1T3, from S2 on: Edmund #29-606, Ø100 × 5 mm fused silica with the broadband NIR II coating,
   $905) sits in a Ø120 ring in the lid, about 152 mm above the bed and centered 6.5 mm in front of the plate's
   center, because the head and lens sit 30 mm in front of it (back reflection, [`process/`](process/README.md)). A
-  Ø101.6 × 1.1 mm cover slide below it takes the spatter, in a holder with a Ø92 opening. At a 5 mm collimated beam
+  Ø101.6 × 1.0 mm cover slide below it takes the spatter, in a holder with a Ø92 opening. At a 5 mm collimated beam
   the beam is 3.0 mm across at the window: 5.7 kW/cm² at 400 W. The scan over the three bar blanks sweeps a 74 × 38 mm
   patch of the window's Ø90 clear aperture (4.2 mm a side to spare); the tightest openings, at the worst pivot of the
   scan mirrors, are the window flange's Ø88 bore (2.2 mm a side), the inner clamp ring (2.8 mm) and the holder (2.9 mm)
   ([`process/out/ft1t3-optics.md`](process/out/ft1t3-optics.md)).
-  The thinner window moves the focus 1.89 mm, so the lens sits 1.4 mm lower than with round 3's window. FT-1V keeps
+  The thinner window moves the focus 1.86 mm, so the lens sits 1.4 mm lower than with round 3's window (the head is
+  set for 1.89 mm, from the 1.1 mm slide first drawn; commissioning's focus ladder takes up the 0.03 mm). FT-1V keeps
   round 3's Edmund 38-990 (Ø50.8 × 9.53 mm, 1064 nm V-coat) in the cube.
 
 ### 3.2 The laser chain, used
