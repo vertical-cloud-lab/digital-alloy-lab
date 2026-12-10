@@ -94,10 +94,14 @@ This is a layer-long exposure in the near IR through the layer camera, to record
   interface board, $428.67, DEU, in stock overseas; the two-position ELL6K is discontinued) would let the Pi switch
   between the open position, for layer images, and an FBH880-40, for OT, each layer. Its bar slides sideways
   through its four positions, so it needs clear room across the port as well as along the camera's axis.
+- **What it moves.** The ELL9K's STEP (dtn000391-e0w, the bundle with its interface board) spans 221.6 × 115.1 ×
+  15.2 mm. The slider adds about 15 mm along the axis, and its four positions at 31 mm pitch need about 124 mm across.
+  A scratch check raised FT-1's camera by 16.7 mm (the slider and two gaps) in `camera_stack()`. The box door still
+  opens 26°, and the latch still meets the lens collar first. The slider's own body wasn't drawn in that check.
 
-**Resume:** fetch the ELL9K's STEP and compare its thickness with the gap between MK-19b's boss and the lens front
-(`camera_stack()`'s `s_lens`). Any extra length moves the camera and its post. Then run the sight lines and the
-door swing (`ft_checks.py FT-0 FT-1 FT-1V`).
+**Resume:** draw the ELL9K from its STEP and add it to `camera_stack()` as a gap of about 16.7 mm before `s_lens`. The
+camera's post follows. Then run the sight lines, the door swing with the slider drawn, and the camera's numbers
+(`ft_checks.py FT-0 FT-1 FT-1V`). The camera's distance grows by the same 16.7 mm, so redo the table below as well.
 
 ## The camera's distance, with the real pupils (for the merge session)
 
