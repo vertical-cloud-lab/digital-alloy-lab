@@ -377,7 +377,10 @@ def figure_compare():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    import matplotlib.ticker
     rows = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(dem.OUT, "spread_*.json")))]
+    # the rigid-tuft brush combed through the pile without spreading it (section 5 of powder-deposit.md): no result
+    rows = [r for r in rows if r["tool"] != "brush"]
     order = {"cord": 0, "hss": 1, "brush": 2}
     rows.sort(key=lambda r: (order[r["tool"]], r["volts"] is not None, r["gap_um"], r["gamma_w"], r["E"]))
     labs = [label(r) for r in rows]
@@ -393,6 +396,8 @@ def figure_compare():
             a_.text(vv, yy, " " + fmt.format(vv), va="center", fontsize=8, color=ink)
         a_.set_title(title, fontsize=10, color=ink, loc="left")
         a_.set_xlim(0, max(v.max() * 1.25, 0.05))
+        if fmt.endswith("%}"):
+            a_.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
         a_.spines[["top", "right"]].set_visible(False)
         a_.spines[["left", "bottom"]].set_color("#c2c2c2")
         a_.tick_params(colors=ink2, labelsize=8)
@@ -400,7 +405,8 @@ def figure_compare():
         a_.set_axisbelow(True)
     ax[0].set_yticks(y)
     ax[0].set_yticklabels(labs, fontsize=8, color=ink)
-    fig.suptitle("One stroke at real particle size over a rough last layer (Γ 1 mJ/m² unless noted)", fontsize=10,
+    fig.suptitle("One stroke at real particle size over a rough last layer (Γ 1 mJ/m² unless noted; the brush model "
+                 "failed and is left out)", fontsize=10,
                  color=ink, x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(os.path.join(dem.OUT, "spread_compare.png"), dpi=130)

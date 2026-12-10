@@ -28,8 +28,10 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
   layer swings −52..+150 µm at the far end, more as the hopper empties, and 9 V is the worst setting. With the pulse
   that no longer matters, because the motor is off before the cord reaches the plate.
 - **The spread, not the dose, limits the layer.** At real particle size the still cord at a 40 µm gap packs 0.22 in
-  the gap and covers 44 % of the floor, with 11 % in holes wider than D50, as #260 found for a cohesive lot. Shaken at
-  12 V, as drawn, it lays half that (26 % covered, 28 % in holes), so the pulse helps the layer as well as the dose.
+  the gap and covers 44 % of the floor, with 11 % in holes wider than D50, as #260 found for a cohesive lot, and a
+  50 µm gap lays no more. Shaken at 12 V, as drawn, it lays half that (26 % covered, 28 % in holes), so the pulse
+  helps the layer as well as the dose. The full machine's HSS blade lays as much as the still cord, but patchier
+  (23 % in holes).
 - **Against a doser on a gantry ([#347](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/347)):** the
   hopper isn't short of powder, so a gantry doser would buy closed-loop dose control and independence from the lip
   gap, for another axis and a few seconds a layer. Try the pulse first; bench check 3 (section 10) decides.
@@ -289,6 +291,10 @@ solid laid per 0.1 mm of travel.
 | brush_g40 | brush | 40 | still | 1 | 1 | 0.28 | 193.7 | 88% | 6% | 132.2 | 0.42 | 9.68 |
 | cord_g40 | cord | 40 | still | 1 | 1 | 0.22 | 12.1 | 44% | 11% | 21.2 | 0.26 | 0.61 |
 | cord_g40_12V | cord | 40 | 12 V | 1 | 1 | 0.12 | 6.0 | 26% | 28% | 17.4 | 0.35 | 0.30 |
+| cord_g50 | cord | 50 | still | 1 | 1 | 0.22 | 12.2 | 46% | 9% | 19.3 | 0.27 | 0.49 |
+| hss_g40 | hss | 40 | still | 1 | 1 | 0.16 | 11.3 | 38% | 23% | 30.6 | 0.48 | 0.57 |
+
+![Packing, coverage and holes for each spread run](analysis/out/powder/deposit/spread_compare.png)
 
 ![The still cord at a 40 µm gap](analysis/out/powder/deposit/spread_cord_g40.png)
 
@@ -303,6 +309,17 @@ solid laid per 0.1 mm of travel.
   through the pile instead of pushing it, and the pile stayed where it was: the 194 µm of "solid laid" in the table
   is the pile, not a layer. A real carbon-fiber brush is far denser and its fibers bend. Modeling that needs fibers,
   not rigid tufts (section 11). Read the brush row as no result.
+- **A wider gap doesn't lay more.** At 50 µm the still cord lays 12.2 µm of solid and covers 46 % of the floor, the
+  same as at 40 µm (12.1 µm, 44 %), with the same 0.22 packing in the gap. The extra 10 µm of gap is just a thinner
+  layer for its height: 0.49 of a half-packed 50 µm layer, against 0.61 at 40 µm. This cohesive lot lays what sticks
+  to the rough floor and to itself, so widening the gap doesn't fill the holes.
+- **PR 266's HSS blade lays as much as the cord, less evenly.** At 40 µm it lays 11.3 µm of solid (the cord 12.1),
+  but covers 38 % of the floor (44 %), leaves 23 % in holes wider than D50 (11 %), and varies more along the stroke
+  (a CV of 0.48 per 0.1 mm against 0.26; Sa 31 against 21 µm). Some of what each spreader lays sits above the gap.
+  Followed through the run's frames, these are grains caught under the spreader's trailing side, which ride along
+  and drop off on top of the layer as clumps. That is 28 % of what the blade lays and 14 % of what the cord lays,
+  and it shows as the clumps in the blade's [thickness map](analysis/out/powder/deposit/spread_hss_g40.png). How much a real steel blade picks up depends on the
+  powder's adhesion to it, which the model takes as equal to its adhesion to itself (Γ 1 mJ/m²).
 
 ## 6. Powder per stroke: dose, overflow, hopper life
 
@@ -428,6 +445,12 @@ What carries over from FT-1:
   per powder covers the mean, not that spread. The nearest run here is FT-1's slit raised 8 mm (section 4), which
   pours freely once shaken. A free-falling line of cohesive powder needs a bench check (section 10) once the roller
   is drawn.
+- **Its blade lays a patchier layer than FT-1's cord.** At real size, a 40 µm gap, the same powder and pile
+  (section 5), the HSS wide-nose blade lays as much powder as the still cord (11.3 against 12.1 µm of solid), but
+  covers less of the floor (38 against 44 %), leaves twice as much in holes wider than D50 (23 against 11 %), and
+  drops more clumps on top. It rides a stiff ball-screw axis with no vibrator on it, so it doesn't chatter as FT-1's
+  cord does. The cords PR 266 lists as swap-ins should spread like FT-1's still cord. Its carbon-fiber brush isn't
+  modeled yet (the rigid-tuft model failed, section 5).
 
 ## 10. Bench checks that would confirm or overturn this
 
