@@ -82,6 +82,21 @@ SOURCES = {
         "https://www.edmundoptics.com/Catalog/Specsheet/Specsheet/55525",
         None,     # generated per request (its sha256 changes every time; 525,903 bytes, 5 pages on 2026-12-10)
         "#29-606 window: Ø100.00 +0/-0.20, 5.00 +-0.10, CA 90 mm"),
+    "gems_ft110": (
+        "FT110.pdf",
+        "https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/data_sheets-manuals/G-I/G/gems_sensors/FT110.pdf",
+        "06e2cc1e367d5e242b3233176dbfb08cf0feca6c8770494ef9f3701238e5a45b",
+        "Gems FT-110 sheet E-9: 173931 is 0.5-5 L/min, 6900 pulses/L; body Ø17 x 55, housing 13.3 x 17 to 22.0, terminals to 30.0"),
+    "parker_barbed": (
+        "Industrial_Barbed_Fittings.pdf",
+        "https://wilson-company.com/images/document/FSC/Industrial%20Barbed%20Fittings.pdf",
+        "259d1670615e5c7dc67e6a5535018827d97c5bb9e31c40f27fe8bd8ae572b290",
+        "Parker 3501E barbed fittings: 126HBL-6-6 (p. I11) hex 13/16, L 1.69, M .97, OD .415; 237-4-2 (p. I8) N .49, flow .120"),
+    "omega_tc_npt": (
+        "2339518.pdf",
+        "https://www.farnell.com/datasheets/2339518.pdf",
+        "a1a56d1da087ea46c03069eadae602aba5160471f27d596976ecb7414d5e9a8a",
+        "Omega TC-(*)-NPT sheet A-157: 1/8 NPT probe, Ø3.2 x 13 tip, 11 hex, 14 thread and hex, Ø9.6, 60 to the spring's end"),
 }
 
 # the sellers' photos the grade-C parts were scaled from (FIDELITY.md names the known dimension for each)

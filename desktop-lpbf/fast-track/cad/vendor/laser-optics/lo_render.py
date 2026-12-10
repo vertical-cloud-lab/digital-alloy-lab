@@ -73,8 +73,8 @@ GROUPS = {
              ("Water-cooled beam dump", "Dump", "Flowmeter", "Thermocouple tees"), ("Deck plate", "Saginaw"),
              [((0.8, -1.0, 0.75), 1.0)],
              "EKSMA 990-0820 beam dump and the calorimetric check (L9), S2",
-             "after: the dump to its drawing on barb elbows and a 28 mm stand (MK-31); a type-T tee in each line, the "
-             "flowmeter in the return, both off the PC's footprint"),
+             "after: the dump to its drawing on barb elbows and a 28 mm stand (MK-31); an Omega type-T probe in a tee in "
+             "each line, the Gems FT-110 flowmeter on Parker barbs in the return, all off the PC's footprint"),
 }
 
 

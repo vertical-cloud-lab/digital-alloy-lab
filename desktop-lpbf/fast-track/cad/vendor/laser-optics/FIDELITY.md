@@ -9,8 +9,9 @@ when it was read. Our own models are in [`out/`](out/) as STEP, one file per bui
 
 **Grades:** **A** the maker's CAD; **B** a dimensioned drawing or datasheet; **C** the seller's photos, scaled from a
 known dimension; **D** an envelope. None of these makers publishes CAD for these parts, so nothing here is grade A.
-Each grade C names its photo and the dimension it was scaled from. The three D's are plumbing parts with no part
-number chosen yet.
+Each grade C names its photo and the dimension it was scaled from. The two D's are plumbing parts with no part
+number chosen yet: the barb elbows under the dump (its barbs' thread isn't on EKSMA's drawing) and the thermocouple tees'
+bodies (their probes are B).
 
 | Part (`parts.csv`) | Builder | Grade | Source, date read | Known dimension (C) and notes |
 |---|---|---|---|---|
@@ -28,8 +29,8 @@ number chosen yet.
 | Chamber window for the cube, Edmund 38-990 (L8) | `ft_model.py` (`P["window_d"]`, `P["window_t"]`) | **B** | Edmund page, read for #294 on 2026-11-22 (`parts.csv` L8) | Ø50.8 × 9.53; not re-read in this session. |
 | EKSMA Optics 990-0820 water-cooled beam dump (L9) | `eksma_990_0820()` | **B** | EKSMA's drawing and data sheet ([product page](https://eksmaoptics.com/optical-systems/beam-dumps/water-cooled-beam-dump-990-0820/), [PDF](https://cdn.eksmaoptics.com/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsiZGF0YSI6Mjk3OSwicHVyIjoiYmxvYl9pZCJ9fQ==--8d5c83a9b3f1dc3e31a00e7ce4894e640bee27f2/EKSMA_Optics_Water-Cooled_Beam_Dump-990-0820.pdf), read 2026-11-27 and 2026-12-10) | Ø80 × 140, Ø66 aperture into an absorbing cone, 164 overall with straight barbs (Ø7 hose) at 0 and 30 mm off the axis, M6 × 6 deep 25 off the axis. The cone's angle and the front section's 42 mm are scaled off the drawing. Rated 1 kW, for beams up to 2 in. wide. Under the f-theta lens the beam is about 2 mm wide near focus, so aim at the cone's wall, not its tip (for example, scan a Ø40 circle). |
 | 90° barb elbows under the dump (L9) | `eksma_990_0820(elbows=True)` | **D** | none chosen | 18 mm high (est.). EKSMA's drawing doesn't give the barbs' thread. Read it on arrival, then pick elbows for Ø7 hose. |
-| Flowmeter, 0.5–5 L/min (L9) | `flowmeter()` | **D** | none chosen ("Gems FT-110 class") | 75 × 40 × 52 body with 1/4 in. ports (est.). 400 W into 1.43 L/min warms the water by 4.0 K. |
-| Type-T thermocouple tees, one per line (L9) | `tc_tee()` | **D** | none chosen | 1/4 in. tee, probe Ø4 (est.). The tees were both on the return line before; calorimetry needs one on each line. |
+| Flowmeter, 0.5–5 L/min (L9): Gems Sensors FT-110 173931 on two Parker 126HBL-6-6 hose barbs | `flowmeter()` | **B** | Gems's FT-110 sheet, page E-9 ([JLab's copy](https://hallaweb.jlab.org/tech/Detectors/public_html/manuals/data_sheets-manuals/G-I/G/gems_sensors/FT110.pdf), read 2026-12-10); Parker catalog 3501E, Hose Barb Fittings, p. I11 ([distributor's copy](https://wilson-company.com/images/document/FSC/Industrial%20Barbed%20Fittings.pdf), read 2026-12-10) | Ø17.0 × 55.0 Nylon 12 body, 3/8 in. NPT male ends; the sensor housing 13.3 × 17 with its top 22.0 above the body's underside; three spade terminals 5.0 apart to 30.0. 6900 pulses per litre, ±3 % of reading. The barbs (3/8 in. hose × 3/8 FNPT): hex 13/16 in., 1.69 in. long, 0.415 in. barb. 121 mm long in all. So the return line runs in 3/8 in. hose; the dump's Ø7 barbs take 1/4 in. hose, so it needs a 1/4 × 3/8 reducer (not drawn). 400 W into 1.43 L/min warms the water by 4.0 K. |
+| Type-T thermocouples, one per line (L9): Omega TC-T-1/8NPT-U-72 in a tee | `tc_tee()` | **B** probe, **D** tee | Omega's TC-(*)-NPT sheet, page A-157 ([Farnell's copy](https://www.farnell.com/datasheets/2339518.pdf), read 2026-12-10); Parker catalog 3501E p. I8 for the small tee ruled out | The probe: Ø3.2 tip 13 long below the 1/8 NPT thread, thread and 11 mm hex 14 long, Ø9.6 body and spring 60 long. The tip needs about 20 mm from the branch's face to the run bore's far wall (13 mm of tip past 6.5 mm of thread). A small barbed tee with a 1/8 FNPT branch is too shallow (Parker 237-4-2: 12.4 mm to the axis, a 3 mm bore), so the tee is drawn as a 3/8 in. hose tee with a 1/4 FNPT branch and a 1/4 × 1/8 bushing (est.), the tip ending 1 mm past the axis. Choose the tee, then check that depth. |
 
 ## Our own parts that hold the bought ones (not graded)
 

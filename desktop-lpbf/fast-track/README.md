@@ -551,7 +551,8 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   3. whether the fibre ends in a collimator, and its beam diameter. IPG's standard beams are 5 mm (76 µm spot at
      f = 254 mm) and 7.5 mm (51 µm). A used IPG collimator was listed at $495 on 2026-11-20;
   4. output power against setpoint, with a calorimetric check: a 1 kW water-cooled dump (EKSMA 990-0820, $376, out of
-     stock on 2026-11-27; round 1's Thorlabs LB2 is an 80 W block), a flowmeter and two thermocouples (power = flow ×
+     stock on 2026-11-27; round 1's Thorlabs LB2 is an 80 W block), a flowmeter (Gems FT-110 173931, #348) and two
+     type-T probes (Omega TC-T-1/8NPT-U-72) (power = flow ×
      heat capacity × temperature rise). Then the spot: burn a focus ladder of
      short lines on anodised aluminium at low power, stepping the plate height, and measure the line widths. Edison
      found no published acceptance test of ex-EOS IPG lasers, and recommends exactly these checks plus a fibre

@@ -1,0 +1,486 @@
+[
+ {
+  "state": "FT-1",
+  "laser": "L1",
+  "head": [
+   {
+    "socket": "DIGITAL_IN (DB-25 female on the head)",
+    "mates": "DB-25 male plug and backshell: XY2-100 from the RTC4",
+    "room_mm": 50.0,
+    "center_mm": [
+     -89.3,
+     5.1,
+     491.7
+    ],
+    "bbox_mm": [
+     -114.3,
+     -64.3,
+     -3.4,
+     13.6,
+     464.2,
+     519.2
+    ]
+   },
+   {
+    "socket": "POWER IN (DE-9 male on the head)",
+    "mates": "DE-9 female plug and backshell: +-15 V supply",
+    "room_mm": 45.0,
+    "center_mm": [
+     -86.8,
+     5.1,
+     443.2
+    ],
+    "bbox_mm": [
+     -109.3,
+     -64.3,
+     -3.4,
+     13.6,
+     427.7,
+     458.7
+    ]
+   },
+   {
+    "socket": "WATER (push-in elbow)",
+    "mates": "\u00d86 tube, up",
+    "room_mm": 40.0,
+    "center_mm": [
+     -45.3,
+     33.1,
+     567.7
+    ],
+    "bbox_mm": [
+     -48.3,
+     -42.3,
+     30.1,
+     36.1,
+     547.7,
+     587.7
+    ]
+   },
+   {
+    "socket": "WATER (push-in elbow)",
+    "mates": "\u00d86 tube, up",
+    "room_mm": 40.0,
+    "center_mm": [
+     -45.3,
+     13.1,
+     567.7
+    ],
+    "bbox_mm": [
+     -48.3,
+     -42.3,
+     10.1,
+     16.1,
+     547.7,
+     587.7
+    ]
+   },
+   {
+    "socket": "AIR (straight push-in)",
+    "mates": "\u00d86 tube, up",
+    "room_mm": 40.0,
+    "center_mm": [
+     -45.3,
+     -29.9,
+     568.7
+    ],
+    "bbox_mm": [
+     -48.3,
+     -42.3,
+     -32.9,
+     -26.9,
+     548.7,
+     588.7
+    ]
+   }
+  ],
+  "laser_rear": [
+   {
+    "socket": "INTERLOCK (M12-type receptacle)",
+    "mates": "M12-type plug",
+    "room_mm": 55.0,
+    "center_mm": [
+     -424.7,
+     396.5,
+     -81.6
+    ],
+    "bbox_mm": [
+     -434.7,
+     -414.7,
+     369.0,
+     424.0,
+     -91.6,
+     -71.6
+    ]
+   },
+   {
+    "socket": "RESET (M12-type receptacle)",
+    "mates": "M12-type plug",
+    "room_mm": 55.0,
+    "center_mm": [
+     -460.7,
+     396.5,
+     -81.6
+    ],
+    "bbox_mm": [
+     -470.7,
+     -450.7,
+     369.0,
+     424.0,
+     -91.6,
+     -71.6
+    ]
+   },
+   {
+    "socket": "MODULATION INPUT (BNC-type)",
+    "mates": "BNC plug",
+    "room_mm": 45.0,
+    "center_mm": [
+     -442.7,
+     392.5,
+     -117.6
+    ],
+    "bbox_mm": [
+     -450.2,
+     -435.2,
+     370.0,
+     415.0,
+     -125.1,
+     -110.1
+    ]
+   },
+   {
+    "socket": "RS-232 (DE-9)",
+    "mates": "DE-9 plug and backshell",
+    "room_mm": 45.0,
+    "center_mm": [
+     -442.7,
+     390.5,
+     -140.6
+    ],
+    "bbox_mm": [
+     -458.2,
+     -427.2,
+     368.0,
+     413.0,
+     -149.1,
+     -132.1
+    ]
+   },
+   {
+    "socket": "ANALOG CONTROL (DA-15)",
+    "mates": "DA-15 plug and backshell",
+    "room_mm": 45.0,
+    "center_mm": [
+     -442.7,
+     390.5,
+     -164.6
+    ],
+    "bbox_mm": [
+     -462.7,
+     -422.7,
+     368.0,
+     413.0,
+     -173.1,
+     -156.1
+    ]
+   },
+   {
+    "socket": "Mains (IEC C14 inlet)",
+    "mates": "C13 plug",
+    "room_mm": 60.0,
+    "center_mm": [
+     -442.7,
+     400.0,
+     -220.6
+    ],
+    "bbox_mm": [
+     -459.7,
+     -425.7,
+     370.0,
+     430.0,
+     -233.6,
+     -207.6
+    ]
+   },
+   {
+    "socket": "WATER INPUT (on the rear block)",
+    "mates": "hose end",
+    "room_mm": 60.0,
+    "center_mm": [
+     -665.7,
+     551.0,
+     -182.6
+    ],
+    "bbox_mm": [
+     -673.7,
+     -657.7,
+     521.0,
+     581.0,
+     -190.6,
+     -174.6
+    ]
+   },
+   {
+    "socket": "WATER OUTPUT (on the rear block)",
+    "mates": "hose end",
+    "room_mm": 60.0,
+    "center_mm": [
+     -717.7,
+     551.0,
+     -182.6
+    ],
+    "bbox_mm": [
+     -725.7,
+     -709.7,
+     521.0,
+     581.0,
+     -190.6,
+     -174.6
+    ]
+   }
+  ]
+ },
+ {
+  "state": "FT-1V",
+  "laser": "L1",
+  "head": [
+   {
+    "socket": "DIGITAL_IN (DB-25 female on the head)",
+    "mates": "DB-25 male plug and backshell: XY2-100 from the RTC4",
+    "room_mm": 50.0,
+    "center_mm": [
+     -89.3,
+     5.1,
+     514.1
+    ],
+    "bbox_mm": [
+     -114.3,
+     -64.3,
+     -3.4,
+     13.6,
+     486.6,
+     541.6
+    ]
+   },
+   {
+    "socket": "POWER IN (DE-9 male on the head)",
+    "mates": "DE-9 female plug and backshell: +-15 V supply",
+    "room_mm": 45.0,
+    "center_mm": [
+     -86.8,
+     5.1,
+     465.6
+    ],
+    "bbox_mm": [
+     -109.3,
+     -64.3,
+     -3.4,
+     13.6,
+     450.1,
+     481.1
+    ]
+   },
+   {
+    "socket": "WATER (push-in elbow)",
+    "mates": "\u00d86 tube, up",
+    "room_mm": 40.0,
+    "center_mm": [
+     -45.3,
+     33.1,
+     590.1
+    ],
+    "bbox_mm": [
+     -48.3,
+     -42.3,
+     30.1,
+     36.1,
+     570.1,
+     610.1
+    ]
+   },
+   {
+    "socket": "WATER (push-in elbow)",
+    "mates": "\u00d86 tube, up",
+    "room_mm": 40.0,
+    "center_mm": [
+     -45.3,
+     13.1,
+     590.1
+    ],
+    "bbox_mm": [
+     -48.3,
+     -42.3,
+     10.1,
+     16.1,
+     570.1,
+     610.1
+    ]
+   },
+   {
+    "socket": "AIR (straight push-in)",
+    "mates": "\u00d86 tube, up",
+    "room_mm": 40.0,
+    "center_mm": [
+     -45.3,
+     -29.9,
+     591.1
+    ],
+    "bbox_mm": [
+     -48.3,
+     -42.3,
+     -32.9,
+     -26.9,
+     571.1,
+     611.1
+    ]
+   }
+  ],
+  "laser_rear": [
+   {
+    "socket": "INTERLOCK (M12-type receptacle)",
+    "mates": "M12-type plug",
+    "room_mm": 55.0,
+    "center_mm": [
+     -424.7,
+     396.5,
+     -81.6
+    ],
+    "bbox_mm": [
+     -434.7,
+     -414.7,
+     369.0,
+     424.0,
+     -91.6,
+     -71.6
+    ]
+   },
+   {
+    "socket": "RESET (M12-type receptacle)",
+    "mates": "M12-type plug",
+    "room_mm": 55.0,
+    "center_mm": [
+     -460.7,
+     396.5,
+     -81.6
+    ],
+    "bbox_mm": [
+     -470.7,
+     -450.7,
+     369.0,
+     424.0,
+     -91.6,
+     -71.6
+    ]
+   },
+   {
+    "socket": "MODULATION INPUT (BNC-type)",
+    "mates": "BNC plug",
+    "room_mm": 45.0,
+    "center_mm": [
+     -442.7,
+     392.5,
+     -117.6
+    ],
+    "bbox_mm": [
+     -450.2,
+     -435.2,
+     370.0,
+     415.0,
+     -125.1,
+     -110.1
+    ]
+   },
+   {
+    "socket": "RS-232 (DE-9)",
+    "mates": "DE-9 plug and backshell",
+    "room_mm": 45.0,
+    "center_mm": [
+     -442.7,
+     390.5,
+     -140.6
+    ],
+    "bbox_mm": [
+     -458.2,
+     -427.2,
+     368.0,
+     413.0,
+     -149.1,
+     -132.1
+    ]
+   },
+   {
+    "socket": "ANALOG CONTROL (DA-15)",
+    "mates": "DA-15 plug and backshell",
+    "room_mm": 45.0,
+    "center_mm": [
+     -442.7,
+     390.5,
+     -164.6
+    ],
+    "bbox_mm": [
+     -462.7,
+     -422.7,
+     368.0,
+     413.0,
+     -173.1,
+     -156.1
+    ]
+   },
+   {
+    "socket": "Mains (IEC C14 inlet)",
+    "mates": "C13 plug",
+    "room_mm": 60.0,
+    "center_mm": [
+     -442.7,
+     400.0,
+     -220.6
+    ],
+    "bbox_mm": [
+     -459.7,
+     -425.7,
+     370.0,
+     430.0,
+     -233.6,
+     -207.6
+    ]
+   },
+   {
+    "socket": "WATER INPUT (on the rear block)",
+    "mates": "hose end",
+    "room_mm": 60.0,
+    "center_mm": [
+     -665.7,
+     551.0,
+     -182.6
+    ],
+    "bbox_mm": [
+     -673.7,
+     -657.7,
+     521.0,
+     581.0,
+     -190.6,
+     -174.6
+    ]
+   },
+   {
+    "socket": "WATER OUTPUT (on the rear block)",
+    "mates": "hose end",
+    "room_mm": 60.0,
+    "center_mm": [
+     -717.7,
+     551.0,
+     -182.6
+    ],
+    "bbox_mm": [
+     -725.7,
+     -709.7,
+     521.0,
+     581.0,
+     -190.6,
+     -174.6
+    ]
+   }
+  ]
+ }
+]

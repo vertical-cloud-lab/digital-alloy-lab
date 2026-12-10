@@ -580,23 +580,61 @@ def dump_stand():
 # A 400 W beam warms 1.43 L/min of water by 4.0 K (400 / (4186 x 0.0239 kg/s)). A paddle-wheel or rotameter flowmeter
 # for 0.5-5 L/min with 1/4 in. ports (Gems FT-110 class, body about 75 x 52 x 40, est.) in the return line, and a
 # 1/4 in. tee carrying a type-T probe in each line (est.), outside the box: P = m_dot c_p (T_out - T_in).
-FLOW = dict(body=(75.0, 40.0, 52.0), port_d=10.0, tee=(28.0, 14.0))
+# The calorimetric check's flowmeter (L9, grade B): Gems Sensors FT-110 TurboFlow 173931, 0.5-5 L/min, 6900 pulses per
+# litre (58-575 Hz), +-3 % of reading, 5-24 VDC, NPN open collector (Gems's FT-110 sheet, page E-9, read 2026-12-10). Its
+# drawing: a Nylon 12 body Ø17.0 x 55.0 with 3/8 in. NPT male ends; the sensor housing on top, 13.3 along the flow and
+# 17 across, its top 22.0 above the body's underside; three spade terminals 5.0 apart reaching 30.0. In the return line
+# on two Parker 126HBL-6-6 hose barbs, 3/8 in. hose to 3/8 FNPT (Parker catalog 3501E, Hose Barb Fittings, p. I11:
+# hex 13/16 in., 1.69 in. long, the barb 0.97 in. of it, 0.415 in. OD), each screwed 10 mm onto the body's thread.
+IN = 25.4
+FLOW = dict(tube=(17.0, 55.0), housing=(13.3, 17.0, 22.0), term=(30.0, 5.0, 2.8, 0.8),
+            barb=dict(hex=13 / 16 * IN, L=1.69 * IN, M=0.97 * IN, od=0.415 * IN, engage=10.0))
+# The thermocouples (L9): Omega TC-T-1/8NPT-U-72, type T, ungrounded, 1/8 NPT pipe-plug probes (Omega's TC-(*)-NPT
+# sheet, page A-157, read 2026-12-10: a Ø3.2 tip 13 long below the thread, thread and 11 mm hex 14 long, a Ø9.6 body
+# and the strain-relief spring 60 long, then the braided leads), each in a tee in its line (grade D: not chosen). The
+# tip needs 13 mm of room past the thread's end, so the tee's branch must stand off far enough that the tip stops short
+# of the run bore's far wall: about 20 mm from the branch face to that wall with 6.5 mm of thread engaged. A small brass
+# barbed tee with a 1/8 FNPT branch does not (Parker's 237-4-2 has 12.4 mm and a 3 mm bore); a 3/8 hose tee with a
+# 1/4 FNPT branch and a 1/4 x 1/8 reducing bushing does (drawn so, est.: the boss 14 above the run's axis, the
+# bushing's hex 6 above that, 8 mm of the probe's thread in the bushing, so the tip ends 1 mm past the axis).
+TEE = dict(run=(72.0, 16.0), boss=(22.0, 14.0), bushing=(14.3, 10.0), probe=dict(tip=(3.2, 13.0), hex=11.0, thr=14.0,
+                                                                                body=(9.6, 22.0), spring=(8.0, 38.0)))
 
 
 def flowmeter():
-    """Local frame: flow along +x through the body's center; the body's bottom on z = 0."""
-    bx, by, bz = FLOW["body"]
-    b = _box(-bx / 2, bx / 2, -by / 2, by / 2, 0, bz)
-    ports = [_cyl(FLOW["port_d"] / 2, (sx * bx / 2, 0, bz / 2), (sx, 0, 0), 14.0) for sx in (-1, 1)]
-    head = _cyl(14.0, (0, 0, bz), (0, 0, 1), 12.0)                     # sensor/cable head
-    return _fuse([b, head] + ports)
+    """Gems FT-110 173931 with its two Parker 126HBL-6-6 barbs. Local frame: flow along +x on the body's axis (z = 0),
+    the body's center at the origin, the housing and terminals up (+z)."""
+    d, L = FLOW["tube"]
+    hl, hw, ht = FLOW["housing"]
+    zt, dt, tw, tt = FLOW["term"]
+    zb = -d / 2                                                       # the body's underside
+    parts = [_cyl(d / 2, (-L / 2, 0, 0), (1, 0, 0), L),
+             _box(-hl / 2, hl / 2, -hw / 2, hw / 2, 0.0, zb + ht)]
+    for k in (-1, 0, 1):                                              # 3 spade terminals, across the flow
+        parts.append(_box(-tt / 2, tt / 2, k * dt - tw / 2, k * dt + tw / 2, zb + ht, zb + zt))
+    B = FLOW["barb"]
+    for sx in (-1, 1):                                                # Parker 126HBL-6-6 on each end
+        x0 = sx * (L / 2 - B["engage"])
+        hexl = B["L"] - B["M"]
+        parts.append(_hex(B["hex"], (x0, 0, 0), (sx, 0, 0), hexl))
+        parts.append(_cyl(B["od"] / 2, (x0 + sx * hexl, 0, 0), (sx, 0, 0), B["M"]))
+    return _fuse(parts)
 
 
 def tc_tee():
-    """Local frame: flow along x, the tee's center at the origin, the probe straight up (+z)."""
-    L_, d = FLOW["tee"]
-    return _fuse([_cyl(d / 2, (-L_ / 2, 0, 0), (1, 0, 0), L_), _cyl(d / 2, (0, 0, 0), (0, 0, 1), 18.0),
-                  _cyl(2.0, (0, 0, 18.0), (0, 0, 1), 40.0)])
+    """A thermocouple tee (est.) with the Omega TC-T-1/8NPT-U-72 probe in its branch. Local frame: flow along x, the
+    run's center at the origin, the probe straight up (+z)."""
+    T, Pr = TEE, TEE["probe"]
+    rl, rd = T["run"]
+    bd, bh = T["boss"]
+    parts = [_cyl(rd / 2, (-rl / 2, 0, 0), (1, 0, 0), rl), _cyl(bd / 2, (0, 0, 0), (0, 0, 1), bh)]
+    hx, hl = T["bushing"]
+    parts.append(_hex(hx, (0, 0, bh), (0, 0, 1), hl * 0.6))          # 1/4 x 1/8 reducing bushing, its hex above the boss
+    z = bh + hl * 0.6
+    parts += [_hex(Pr["hex"], (0, 0, z), (0, 0, 1), Pr["thr"] - 8.0),  # the probe's hex (8 of its 14 are thread, inside)
+              _cyl(Pr["body"][0] / 2, (0, 0, z + Pr["thr"] - 8.0), (0, 0, 1), Pr["body"][1]),
+              _cyl(Pr["spring"][0] / 2, (0, 0, z + Pr["thr"] - 8.0 + Pr["body"][1]), (0, 0, 1), Pr["spring"][1])]
+    return _fuse(parts)
 
 
 # --------------------------------------------------------------------------------------------------
