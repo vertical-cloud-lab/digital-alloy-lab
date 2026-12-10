@@ -10,7 +10,8 @@ scan_program.py, rtc4_list.py) and round 3's (optics_v2.return_chain). Nothing h
   1. field: galvo angles, distance from the lens axis, the LINOS flat field, and the scanned beam at every opening of
      the box's stack. The beam is the chief rays from the exit pupil F/k above the focus (air-equivalent; k 0.58-0.86,
      i.e. the pivot 439-296 mm), plus 2w of the beam (R3.1's envelope). Margin and the diameter each opening needs;
-  2. the focus shift of the 5 mm window and the 1.1 mm slide, and the lens working distance for the box states;
+  2. the focus shift of the 5 mm window and the slide (1.0 mm since #348; 1.1 as first drawn), and the lens working
+     distance for the box states;
   3. back-reflection: each face of the window (NIR II, <= 1.0 %) and the slide (uncoated 3.4 % or V-coated 0.25 %)
      into the fiber core, with the angular mismatch of an off-axis return; where each face's ghost goes (its chief
      ray through the stack, its displacement and size at the scan mirrors); the plate's own specular return;
