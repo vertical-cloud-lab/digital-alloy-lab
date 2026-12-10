@@ -856,3 +856,171 @@ def accuglass_9ck25():
     return GP("accuglass_9ck25", {"feedthrough": fuse([k, conn]), "air_plug": plug, "vacuum_plug": vac},
               {"feedthrough": SS, "air_plug": BLACK, "vacuum_plug": "#d4b26a"},
               {"kf": Port((0, 0, 0), (0, 0, -1), "kf", 25)}, [])
+
+
+# ==================================================================================================
+# Swagelok reducer SS-400-R-6 (1/4 in. nut x 3/8 in. stub) and caps (S1 pp. 29, 32)
+# ==================================================================================================
+src("swagelok_r_c", vendor="Swagelok", pn="SS-400-R-6; SS-810-C, SS-600-C", grade="B", read="2026-12-10",
+    url="https://www.swagelok.com/downloads/webcatalogs/en/MS-01-140.pdf", price="not read",
+    dims="MS-01-140 RevAJ p. 29: SS-400-R-6 A 1.60 in. (40.6), D 0.60, E 0.19, body hex 1/2 in.; p. 32 caps: SS-810-C "
+         "A 1.21 (30.7), D 0.90; SS-600-C A 1.01 (25.7), D 0.66; SS-400-C A 0.92 (23.4), D 0.60. Stub length not "
+         "printed (est. 0.9 x the port's D)", license="catalog tables (facts)")
+
+
+def tube_reducer_small(nut=0.25, stub=0.375, A=40.6, hex_af=12.7, E=4.8):
+    """Swagelok SS-400-R-6: the nut's back face at z 0 ('nut', facing -z), the 3/8 in. stub's end at z A ('stub')."""
+    return tube_reducer(nut=nut, stub=stub, A=A, hex_af=hex_af, stub_L=round(0.9 * TUBE[stub]["D"], 1), E=E)
+
+
+CAP_A = {0.25: 23.4, 0.375: 25.7, 0.5: 30.7, 0.75: 32.3}
+
+
+def tube_cap(s=0.5):
+    """Swagelok cap (SS-810-C for 1/2 in.): the nut's back face at z 0 ('tube', facing -z) onto a fitting's tube end or
+    a tube; the blind body to z A."""
+    t = TUBE[s]
+    A = CAP_A[s]
+    n, h = _nut_end(s, 0.0, +1)
+    hexb = hex_prism(t["nut_af"] - 1.59, A - t["C"], (0, 0, t["C"]), (0, 0, 1))
+    sol = fuse([n, hexb]).cut(cyl(t["od"] / 2 + 0.05, (0, 0, -1.0), (0, 0, 1), t["D"] + 1.0))
+    return GP(f"cap_{s:g}", {"cap": sol}, {"cap": SS},
+              {"tube": Port((0, 0, 0), (0, 0, -1), "tube", s)},
+              [h, Hex("body hex", (0, 0, (t["C"] + A) / 2), (0, 0, 1), t["nut_af"] - 1.59, A - t["C"])])
+
+
+# ==================================================================================================
+# Harris Series 200 two-valve header (2R) with its wall bracket, the 24 in. pigtails, and the outlet adapter (G2b)
+# ==================================================================================================
+src("harris_200", vendor="Harris (Lincoln Electric)", pn="9103309 header (2 cylinders, RH) + 2 x 9103361 pigtails + "
+    "9103308 bracket", grade="B (spacing, pigtails) / C (valves, scaled photo) / D (bracket)", read="2026-12-10",
+    url="https://ch-delivery.lincolnelectric.com/api/public/content/39505c6182c64bc4ad815ef6580f19dc",
+    price="$150-400 with pigtails (parts.csv G2b estimate)",
+    dims="Harris Gas Distribution Systems catalog p. 22: 10 in. (254) valve pitch, 1/2 in. brass pipe (OD 21.3), 1.00-11.5 "
+         "NPS union outlet and an end plug; valve 9005700 (p. 25), CGA 580 inlet facing forward. Scaled from the p. 22 "
+         "photo (36.0 px/in by the 10 in. pitch; the pipe checks at 21.8): handwheel Ø63, its top 124 above the pipe "
+         "axis, CGA 580 axis 66 above, valve body 34 wide, tee block 42 x 53, outlet nut 50 x 34. Pigtail 9103361 (p. "
+         "23): 24 in. (610) stainless-braided PTFE, CGA 580 both ends, check valve at the cylinder end; bend radius not "
+         "published (76 assumed). Bracket 9103308 has no dimensions (D)", license="no CAD")
+
+
+def harris_header_2():
+    """Frame: the header pipe along x at y 0, z 0; valves at x 0 and 254, their CGA 580 inlets facing -y (toward the
+    cylinders) at z 66; the outlet union at the +x end ('outlet', facing +x); the wall behind it at y +65."""
+    b = {}
+    pipe = cyl(10.65, (-40.0, 0, 0), (1, 0, 0), 340.0)
+    plug = hex_prism(27.0, 12.0, (-52.0, 0, 0), (1, 0, 0))
+    outlet = fuse([cyl(13.0, (300.0, 0, 0), (1, 0, 0), 6.0), hex_prism(50.0, 34.0, (300.0, 0, 0), (1, 0, 0), rot=30)])
+    b["header"] = fuse([pipe, plug])
+    b["outlet_union"] = outlet
+    valves, wheels = [], []
+    for xv in (0.0, 254.0):
+        blk = box(xv - 21.0, xv + 21.0, -17.0, 17.0, -21.0, 32.0)
+        body = rbox(xv - 17.0, xv + 17.0, -17.0, 17.0, 32.0, 96.0, 4.0)
+        inlet = cyl(14.0, (xv, -17.0, 66.0), (0, -1, 0), 23.0).cut(cyl(12.3, (xv, -40.5, 66.0), (0, 1, 0), 14.5))
+        stem = cyl(6.0, (xv, 0, 96.0), (0, 0, 1), 10.0)
+        valves.append(fuse([blk, body, inlet, stem]))
+        wheels.append(fuse([cyl(31.5, (xv, 0, 106.0), (0, 0, 1), 6.0).cut(cyl(25.0, (xv, 0, 105.0), (0, 0, 1), 8.0)),
+                            box(xv - 26.0, xv + 26.0, -3.0, 3.0, 106.0, 112.0), box(xv - 3.0, xv + 3.0, -26.0, 26.0,
+                                                                                     106.0, 112.0),
+                            cyl(8.0, (xv, 0, 106.0), (0, 0, 1), 18.0)]))
+    b["valves"] = fuse(valves)
+    b["handwheels"] = fuse(wheels)
+    xb = 127.0                                                 # the bracket between the valves (D: no drawing)
+    b["wall_bracket"] = fuse([box(xb - 25.0, xb + 25.0, 60.0, 65.0, -70.0, 40.0),
+                              box(xb - 12.0, xb + 12.0, 11.0, 60.0, -16.0, -11.0),
+                              cyl(4.0, (xb - 15.0, 11.0, -11.0), (0, 0, 1), 1.0).fuse(box(xb - 19.0, xb - 11.0, -12.0, 12.0,
+                                                                                        -11.0, 15.0)).fuse(
+                                  box(xb + 11.0, xb + 19.0, -12.0, 12.0, -11.0, 15.0))])
+    colors = dict(header=BRASS, outlet_union=BRASS, valves=BRASS, handwheels=BLACK, wall_bracket=BLACK)
+    ports = {"v1": Port((0.0, -40.0, 66.0), (0, -1, 0), "cga580_f", 0.965),
+             "v2": Port((254.0, -40.0, 66.0), (0, -1, 0), "cga580_f", 0.965),
+             "outlet": Port((334.0, 0, 0), (1, 0, 0), "nps_1.00", 1.0)}
+    hexes = [Hex("outlet union nut", (317.0, 0, 0), (1, 0, 0), 50.0, 34.0)]
+    return GP("harris_header_2", b, colors, ports, hexes)
+
+
+def cga580_end(check=False):
+    """A pigtail's (or adapter's) CGA 580 end: the male nut and nipple screwed into a CGA 580 outlet. Frame: the outlet's
+    face at z 0, the nut's thread inside it (z -13..0) and the nipple beyond; the hex (1-1/8 in.) and the hose ferrule
+    toward +z; with check=True a check-valve body between (the cylinder end). Port 'hose' where the hose starts."""
+    parts_ = [cyl(12.2, (0, 0, -13.0), (0, 0, 1), 13.0), cyl(6.0, (0, 0, -18.0), (0, 0, 1), 5.0),
+              hex_prism(28.6, 12.0, (0, 0, 0), (0, 0, 1), rot=30)]
+    z = 12.0
+    if check:
+        parts_.append(cyl(11.0, (0, 0, z), (0, 0, 1), 40.0))
+        z += 40.0
+    parts_.append(cyl(8.0, (0, 0, z), (0, 0, 1), 28.0))
+    z += 28.0
+    return GP("cga580_end", {"end": fuse(parts_)}, {"end": BRASS},
+              {"valve": Port((0, 0, 0), (0, 0, -1), "cga580_nut", 0.965), "hose": Port((0, 0, z), (0, 0, 1), "hose", 0.25)},
+              [Hex("CGA 580 nut", (0, 0, 6.0), (0, 0, 1), 28.6, 12.0)])
+
+
+src("nps_cga580_adapter", vendor="(not identified: Western Enterprises class)", pn="1.00-11.5 NPS female to CGA 580 "
+    "female adapter", grade="D", read="2026-12-10", url="", price="not read",
+    dims="drawn as a Ø32 body 55 long with a 1-5/8 in. hex nut; the header's 1.00-11.5 NPS outlet is made for Harris's "
+         "3510 line regulator, so the 25GX on a header needs this adapter (or the 3510 replaces the 25GX)",
+    license="no CAD")
+
+
+def nps_cga580_adapter():
+    """Frame: onto the header's outlet union at z 0 ('nps', facing -z); a CGA 580 female outlet at z 55 facing +z
+    ('cga'), for the 25GX's inlet nut."""
+    s = fuse([hex_prism(41.3, 18.0, (0, 0, 0), (0, 0, 1), rot=30), cyl(16.0, (0, 0, 18.0), (0, 0, 1), 37.0)])
+    s = s.cut(cyl(12.3, (0, 0, 55.0 - 14.5), (0, 0, 1), 15.0))
+    return GP("nps_cga580_adapter", {"adapter": s}, {"adapter": BRASS},
+              {"nps": Port((0, 0, 0), (0, 0, -1), "nps_1.00", 1.0), "cga": Port((0, 0, 55.0), (0, 0, 1), "cga580_f", 0.965)},
+              [Hex("adapter nut", (0, 0, 9.0), (0, 0, 1), 41.3, 18.0)])
+
+
+# ==================================================================================================
+# Made parts: the gas panel plate (G1b/G3b/G7), the HEPA stand, the cylinder stand's chain bracket
+# ==================================================================================================
+src("gas_panel", vendor="made (6061 plate, 1/4 in.)", pn="(drawn here)", grade="made", read="2026-12-10", url="",
+    price="in parts.csv G7's estimate", dims="our design: 380 x 460 x 6.35 plate on two 50 x 50 x 6.35 angles, "
+    "standing on the bench at its front left; holes for the RMC-104's back ports", license="ours")
+
+
+def gas_panel(W=380.0, H=460.0, t=6.35, holes=()):
+    """Frame: the plate in the x-z plane, its front face at y 0 (parts on the front toward -y), bottom on z 0, x from
+    0 to W. holes: [(x, z, d)] through-holes. Two angle feet behind it on the bench."""
+    plate = box(0, W, 0, t, 0, H)
+    for (x, z, d) in holes:
+        plate = plate.cut(cyl(d / 2, (x, -1.0, z), (0, 1, 0), t + 2.0))
+    feet = fuse([fuse([box(x0, x0 + 40.0, t, t + 6.35, 0, 50.0), box(x0, x0 + 40.0, t, t + 50.0, 0, 6.35)])
+                 for x0 in (20.0, W - 60.0)])
+    return GP("gas_panel", {"plate": plate, "feet": feet}, {"plate": ALU, "feet": ALU_D}, {}, [])
+
+
+src("hepa_stand", vendor="made (aluminum)", pn="(drawn here)", grade="made", read="2026-12-10", url="", price="< $50",
+    dims="our design: 140 x 140 x 6.35 base, two 6.35 x 40 uprights and a split clamp ring (Ø88 bore, 20 tall) holding "
+         "the 5169K72 by its can, its outlet 60 above the bench", license="ours")
+
+
+def hepa_stand(lift=60.0, can_r=43.9):
+    """Frame: base on z 0 centered on the housing's axis (x 0, y 0); the housing's outlet boss's bottom at z lift."""
+    base = box(-70.0, 70.0, -70.0, 70.0, 0, 6.35).cut(cyl(25.0, (0, 0, -1), (0, 0, 1), 9.0))
+    zc = lift + 30.0
+    ups = fuse([box(-70.0, -63.65, -20.0, 20.0, 6.35, zc + 10.0), box(63.65, 70.0, -20.0, 20.0, 6.35, zc + 10.0)])
+    ring = cyl(can_r + 10.0, (0, 0, zc - 10.0), (0, 0, 1), 20.0).cut(cyl(can_r + 0.3, (0, 0, zc - 11.0), (0, 0, 1), 22.0))
+    arms = fuse([box(-64.0, -can_r - 5.0, -10.0, 10.0, zc - 10.0, zc + 10.0),
+                 box(can_r + 5.0, 64.0, -10.0, 10.0, zc - 10.0, zc + 10.0)])
+    return GP("hepa_stand", {"stand": fuse([base, ups, ring, arms])}, {"stand": ALU}, {}, [])
+
+
+src("dixon_barb_half", vendor="Dixon Valve", pn="1021608C (1/2 MNPT x 1 in. barb; by Dixon's numbering, not read)",
+    grade="C", read="2026-12-10", url="https://dixonvalve.com/en/products/male-nptf-x-hose-barb/1021612c",
+    price="not read", dims="the 1021612C's barb and hex with a 1/2 NPT thread (an estimate)", license="no CAD")
+
+
+src("air_filter", vendor="(any)", pn="1/4 NPT sintered-bronze breather (inlet filter on the vent valve, G-03)",
+    grade="D", read="2026-12-10", url="", price="< $10", dims="Ø16 x 25 with a 9/16 in. hex (estimate)", license="")
+
+
+def breather():
+    """Frame: the pipe end at z 0 ('npt', facing -z), the element to +z."""
+    s = fuse([cone(NPT[0.25][0] / 2 - 0.3, NPT[0.25][0] / 2, (0, 0, 0), (0, 0, 1), 10.0),
+              hex_prism(14.29, 5.0, (0, 0, 10.0), (0, 0, 1)), cyl(8.0, (0, 0, 15.0), (0, 0, 1), 18.0)])
+    return GP("breather", {"filter": s}, {"filter": BRASS_D},
+              {"npt": Port((0, 0, 0), (0, 0, -1), "npt_m", 0.25)}, [Hex("hex", (0, 0, 12.5), (0, 0, 1), 14.29, 5.0)])
