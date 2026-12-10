@@ -129,7 +129,7 @@ lights and the camera.
 ### 1.3 How far ahead of the blade
 
 The line goes on the well block's margin at x −62, 6 mm before the plate and 19 mm ahead of the parked cord, so
-the ridge (~9 mm wide, §2.2) sits wholly on the block and the cord is moving at speed before it reaches it (the X-LSM150B
+the ridge (~7.5 mm wide on the bridge, §2.2) sits wholly on the block and the cord is moving at speed before it reaches it (the X-LSM150B
 reaches 40 mm/s in 0.8 mm at 1,000 mm/s²). The lead only has to clear the cord's clamp (14 mm, above) and keep the
 heap off the plate; 9 mm, as first drawn, would put the heap over the blanks' first 4 mm.
 
@@ -165,7 +165,9 @@ cord's ends. With 10 % lost and the weakest stretch at mean − z·CV, D = 1.1 /
 | 0.20 | 1.83 | 2.75 |
 
 So a line even to 5 % lets FT-1T3 dose at 1.3, and every 5 % of CV costs about 0.15–0.3 of dose. The DEM (§2) gives
-the line's CV and the mixing; the plate map (§2.5) checks D 1.3 against the whole plate.
+the line's CV and the mixing; the plate map (§2.5) checks D 1.3 against the whole plate. It holds: the heap push
+spills 16 % round the cord's ends rather than 10 %, but a line laid at 1.3 still feeds 99.2 % of the blanks as
+laid, and all of them once the bridge follows the start-up.
 
 ### 1.5 Auger speed against traverse speed
 
@@ -261,7 +263,7 @@ Four models, each answering what the one before can't hold:
 | model | what it is | answers |
 |---|---|---|
 | the auger twin ([`dem/doser_dem.py`](analysis/doser-line/dem/doser_dem.py)) | powder-doser's LIGGGHTS twin (PR #180: its geometry generator vendored, its contact model) with AlSi10Mg parcels ×11, the tube spinning; in `line` mode a deck moving under the exit at the bridge's speed | mg/rev and its pulses (§2.1); mass per mm along the line, CV, start-up and run-out (§2.2) |
-| the heap push ([`dem/heap_push.py`](analysis/doser-line/dem/heap_push.py)) | the line the twin laid, as it landed, pushed 120 mm at 40 mm/s by the 57 mm Ø3 cord, at gap 0 | how far the cord mixes the heap sideways (D_y), how much spills past its ends, and how far two powders laid side by side blur (§2.4) |
+| the heap push ([`dem/heap_push.py`](analysis/doser-line/dem/heap_push.py)) | the line the twin laid, as it landed, pushed at 40 mm/s by the 57 mm Ø3 cord at gap 0: 120 mm at 0.2 MPa (H0), 60 mm at 2 MPa (H4) | how far the cord mixes the heap sideways (D_y), how much spills past its ends, and how far two powders laid side by side blur (§2.4) |
 | the cord strip ([`dem/spread_cord.py`](analysis/doser-line/dem/spread_cord.py)) | the repo's real-size spreading strip (`analysis/powder/dem_spread.py`: 20–63 µm in six bins, 0.4 mm wide, periodic) with its blade swapped for the Ø3 silicone cord | packing, coverage and holes in the layer under the cord, and what a short-fed stretch does (§2.3) |
 | the plate map ([`plate_map.py`](analysis/doser-line/plate_map.py)) | the heap along the cord, consumed row by row as the layer is laid (part at full density, loose powder at 0.5), mixing sideways with the DEM's D_y, lost past the cord's ends | thickness and feed map over the whole plate, and the dose factor that feeds it (§2.5) |
 
@@ -487,7 +489,7 @@ the heap still had the whole layer for it.
 | uniform: the bridge follows the flow | 0.39 | 1.3 | 100 % | 3.5 | 92 | 70 |
 
 With the levelling D, the map spills 108 mg past the cord's ends, close to H0's 110, so that row is the one to read.
-At a dose of 1.3, L3's line as laid feeds 98 % of the blanks, and L4's, with its shorter start-up, 99.2 %. What it misses is a corner at the stroke's far end, on the
+At a dose of 1.3, L3's line as laid feeds 98 % of the blanks, and L4's, with its shorter start-up, 99.2 %. What each misses is a corner at the stroke's far end, on the
 side where the line started: the start-up's short millimeters, which levelling can't fill from a heap that is itself
 running out. With the bridge following the flow, the line is uniform and feeds all of it, with 70 mg to spare
 at the overflow. At 1.05, which is what the repo's 1.8 comes to against the steady need, 6–7 % of the blanks go
@@ -704,7 +706,7 @@ fallback is the fluted roller and wedge reservoirs as drawn (`modules.md` §3).
 ## 5. Against the hopper's own DEM (#346)
 
 [#346](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/346) worked the same question from the
-hopper's side on the same day, with its own models ([`powder-deposit.md`](powder-deposit.md) on its branch, read at
+hopper's side on the same day, with its own models ([`powder-deposit.md`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/708fba99db938d374daf4fd1d16e111612b2efd0/desktop-lpbf/powder-deposit.md) on its branch, read at
 commit `708fba99`, 17:11 UTC). It uses LAMMPS with JKR cohesion (Γ 1 mJ/m², calibrated against published Al-Si data)
 and runs the hopper as a 1 mm slice of the slit, periodic along it, at coarse grain l = 6 (checked at l = 4). The slit's
 walls and the cord move the way its MuJoCo model of the stage, arm and vibration motor says.
@@ -714,7 +716,7 @@ walls and the cord move the way its MuJoCo model of the stage, arm and vibration
 | what lays the heap | a line tube on a y bridge, 13.1 mg/mm along y at x −62, in 2.6 s | the slit, as the stage moves: a sheet about as thick as the 1.0 mm lip gap (0.8–0.9 mm) |
 | powder a layer | 0.68 g (1.3× the steady need at 40 µm), weighed to ~1 % | as drawn 7.7 g a stroke; pulsed and braked, 0.95 g at 0.3 s or ~0.65 g at 0.15 s, timed |
 | how it stops | the tube stops ~0.2 s early; ~46 mg of afterflow lays the run-out | with the motor off, the slit arches within ~18 mm of travel |
-| evenness along y (the cord's length) | ≤ 2 % at 5 mm once running; 11 mm start-up the bridge follows | not modeled (the slice is periodic along the slit); follows the lip gap |
+| evenness along y (the cord's length) | ≤ 2 % at 5 mm once running; a 7 mm start-up the bridge follows | not modeled (the slice is periodic along the slit); follows the lip gap |
 | evenness along the travel | not needed: the cord gathers the line into one heap | CV 4 % per 4 mm with the motor on |
 | the cord while it spreads | nothing shakes it | −52 to +150 µm at 12 V while the motor runs; still once braked |
 | the layer under the cord, one pass | the cord at an 80 µm gap (E 0.5 MPa): packing 0.23, coverage 68 %, 0.7 % in holes wider than D50 at Γ 0.2; 0.13, 41 % and 18 % at Γ 1 | the still cord at a 40 µm gap (Γ 1, E 1 MPa): packing 0.22, coverage 44 %, 11 % in holes wider than D50 |
