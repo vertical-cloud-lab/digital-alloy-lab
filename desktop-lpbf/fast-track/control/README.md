@@ -457,8 +457,11 @@ Prices as read on 2026-11-27 (by the lead or by the research for this folder); "
   boards) were not priced.
 - Closed loop (§12): the envelope check, the release gate and the `/control` record are written and tested in
   simulation. Three pieces are not written:
-  - the planner that turns MON1 and MON4 data into proposals;
+  - the planner that turns MON1 and MON4 data into proposals, and a link to it that the supervisor reads without
+    waiting (the planner is a callback, called in line);
   - an HMI for a person's mode-1 answers (`decide` is a callback);
+  - a real signature: the envelope's sha256 catches accidental edits, and a deliberate one only when the run is given
+    the signer's recorded hash (`--envelope-sha256`). A key per signer (for example Ed25519) is not written;
   - MON10's in-layer firmware (mode 3).
 
 ## 12. Closed-loop capability (2026-12-09)
@@ -497,7 +500,9 @@ the modes are tried first: it is cheaper, and the laser is the used one.
     band in watts and a speed band. It also sets the most re-melts per layer and per part, the longest extra dwell, the
     actions a planner may propose (power, speed, re-melt, dwell, a second spread, skipping a part), the sensors each
     action needs, and the highest mode allowed. It is saved with its sha256 and the signer's name. A file without a
-    hash, or whose hash doesn't match, is refused, and so is any number in it that isn't finite.
+    hash, or whose hash doesn't match, is refused, and so is any number in it that isn't finite. The stored hash only
+    catches an accidental edit, since anyone who can write the file can recompute it. To catch a deliberate one, the
+    signer records the hash somewhere else (the build ticket), and the run is given it: `--envelope-sha256`.
     `python -m ftctl envelope` drafts one from the recipe, ±10 %, for a person to edit and sign.
   - **Narrowed, never widened.** During the build the supervisor takes only an envelope inside the current one. The
     new one is chained to the old by its hash, and if the new one allows a lower mode, the mode drops. A wider one
@@ -511,13 +516,22 @@ the modes are tried first: it is cheaper, and the laser is the used one.
     - **mode 1:** each one inside the envelope is put to a person (`decide`) with the build held. The supervisor
       keeps polling (O2, the interlocks, temperatures) while it waits, so `decide` must not block: it returns True,
       False, or None for no answer yet. Anything but True is a rejection, and so is no answer in `decide_timeout_s`
-      (600 s).
+      (600 s). After the hold, what was accepted is checked again as things stand then. If the person dropped the
+      mode to 0, narrowed the envelope, or a sensor stopped meanwhile, what no longer passes isn't applied.
     - **mode 2:** each one inside the envelope is applied without asking. If any is outside, none for that layer is
       applied: the build holds `closed_loop_hold_s` (30 s) and prompts, then runs the layer on the recipe unless a
       person stops it. Nothing outside the envelope is applied in any mode.
     - **What is checked is what is released.** The planner gets a copy of the layer, and the supervisor keeps frozen
-      copies of the proposals (a planner can send them as JSON dicts). A proposal for another layer, a kind other than
-      hatch or contour, or a value that isn't a finite number is refused.
+      copies of the proposals (a planner can send them as JSON dicts), with each value as a plain number. It keeps its
+      own copy of the envelope too. A proposal for another layer, a kind other than hatch or contour, or a value that
+      isn't a finite number is refused and logged. A planner that sends more than 64 for one layer has none
+      considered.
+    - **The planner is called in line,** so it must return promptly; the supervisor polls just before and just after
+      it. The real planner runs on the scan PC, and its proposals will arrive as JSON for the supervisor to read
+      without waiting.
+    - **The laser's floor.** `Laser.setpoint_pct` never goes below its 10 % minimum, which is 40 W. So a power
+      between 0 and 40 W is checked as 40 W, since that is what the laser gives.
+    - **The O2 start gate is checked again just before each scan,** since a hold or a dwell can be long.
     - **A sensor an action depends on that stops reporting** refuses that action.
     - **The list is then checked again,** recipe and changes together. If any vector is outside its band, is neither
       hatch nor contour, or has a power or speed that isn't a finite number, the list is not released (fault
@@ -527,12 +541,16 @@ the modes are tried first: it is cheaper, and the laser is the used one.
     - the HMI for a person's answers, which are a callback for now;
     - mode 3's in-layer box (MON10).
 
-  `tests/test_envelope.py` covers this in 18 cases: the hash, narrowing, the checks, each mode, a second spread with a
-  re-melt and a dwell, a recipe outside the envelope, and the `/control` group. Seven of them, and stricter versions of
-  four, came from a review on 2026-12-10 that found ways around the rules: a missing hash, a `*` key that widened a
-  part, NaN powers and dwells, a proposal changed after its check, a negative mode, a mode-1 wait that stopped
-  polling, a mode-2 hold of 0 s, and a recipe check that came after the purge. Each of these eleven fails on the code
-  before the fix.
+  `tests/test_envelope.py` covers this in 25 cases: the hash, narrowing, the checks, each mode, a second spread with a
+  re-melt and a dwell, a recipe outside the envelope, and the `/control` group. Two reviews on 2026-12-10 found ways
+  around the rules, and each one now has a test that fails on the code before its fix:
+  - **the first review** (seven new tests, and stricter versions of four): a missing hash, a `*` key that widened a
+    part, NaN powers and dwells, a proposal changed after its check, a negative mode, a mode-1 wait that stopped
+    polling, a mode-2 hold of 0 s, and a recipe check after the purge;
+  - **the second, of the fixed code** (seven tests): a mode drop or a narrowing during a mode-1 hold that didn't stop
+    the rest, the laser's 40 W floor under a 30 W band, no O2 gate after a long hold, a SystemExit that skipped the
+    safe stop, malformed values and floods that stopped the build, an envelope the caller could still edit, a value
+    whose `int()` lied, and fractional kinds.
 - **Mode 3: a small FPGA box** between the RTC4's ANALOG OUT1 and the laser's power input. The RTC4 can't do it alone:
   10-bit outputs, no automatic laser control, no analog input. It can branch its list on digital inputs
   (`list_jump_cond`), which the box can use to skip or repeat a vector. The box is MON10 in the CAD

@@ -65,7 +65,7 @@ def cmd_simulate(a):
     env = None
     if a.envelope:
         from .envelope import Envelope
-        env = Envelope.load(a.envelope)
+        env = Envelope.load(a.envelope, expect_sha256=a.envelope_sha256)
         print(f"envelope {a.envelope}: sha256 {env.digest()}, signed by {env.signer}")
     sup = Supervisor(m, cfg, prog, log, clock, envelope=env, mode=a.mode)
     for spec in a.fault or []:
@@ -155,6 +155,8 @@ def main(argv=None):
     s.add_argument("--no-vent", action="store_true")
     s.add_argument("--fault", action="append", help=f"NAME@T or NAME@layerK; names: {', '.join(FAULTS)}")
     s.add_argument("--envelope", default=None, help="a signed envelope (JSON): the recipe is checked against it")
+    s.add_argument("--envelope-sha256", default=None,
+                   help="the envelope's sha256 as the signer recorded it elsewhere; a file that differs is refused")
     s.add_argument("--mode", type=int, default=0, choices=(0, 1, 2),
                    help="closed-loop mode 0-2 (needs --envelope; no planner here)")
     s.set_defaults(fn=cmd_simulate)

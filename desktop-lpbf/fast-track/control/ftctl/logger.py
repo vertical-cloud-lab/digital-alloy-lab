@@ -62,8 +62,12 @@ class BuildLog:
     def control_record(self, layer: int, kind: str, action: str = "", part: str = "", value=None, text: str = "",
                        **data) -> None:
         """One /control row (also written as a 'control' event, so the JSON-lines file keeps it through a crash)."""
-        r = dict(t=self.clock.now(), layer=int(layer), kind=kind, action=action or "", part=part or "",
-                 value=math.nan if value is None else float(value), text=text)
+        try:
+            v = math.nan if value is None else float(value)
+        except (TypeError, ValueError, OverflowError):            # a planner's malformed value: kept as text
+            v, text = math.nan, f"{text} (value {value!r})"[:500]
+        r = dict(t=self.clock.now(), layer=int(layer), kind=kind, action=str(action or ""), part=str(part or ""),
+                 value=v, text=text)
         self.control.append(r)
         self.event("control", kind, text, layer=layer, action=action, part=part, value=value, **data)
 

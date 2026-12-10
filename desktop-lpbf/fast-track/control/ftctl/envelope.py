@@ -43,8 +43,15 @@ def _finite(x) -> Optional[float]:
     """x as a float if it is a real, finite number (not a bool, a string or NaN), else None."""
     if isinstance(x, (bool, np.bool_)) or not isinstance(x, (int, float, np.integer, np.floating)):
         return None
-    x = float(x)
+    try:
+        x = float(x)
+    except OverflowError:                         # an int too large for a float
+        return None
     return x if math.isfinite(x) else None
+
+
+def _text(x) -> str:
+    return x if isinstance(x, str) else ""
 
 
 def _count(x) -> bool:
@@ -121,8 +128,8 @@ class Envelope:
                        max_extra_dwell_s=float(d.get("max_extra_dwell_s", 0.0)),
                        actions=tuple(d.get("actions", ())),
                        sensors={k: tuple(v) for k, v in d.get("sensors", {}).items()},
-                       max_mode=int(d.get("max_mode", 2)), signer=str(d.get("signer", "")),
-                       signed_utc=str(d.get("signed_utc", "")), parent=str(d.get("parent", "")))
+                       max_mode=int(d.get("max_mode", 2)), signer=_text(d.get("signer")),
+                       signed_utc=_text(d.get("signed_utc")), parent=_text(d.get("parent")))
         except (KeyError, TypeError, ValueError) as e:
             raise EnvelopeError(f"bad envelope: {e!r}") from e
 
@@ -134,6 +141,9 @@ class Envelope:
 
     @classmethod
     def load(cls, path, expect_sha256: Optional[str] = None) -> "Envelope":
+        """The envelope in `path`, refused if its stored sha256 is missing or doesn't match its content. That hash
+        only catches an accidental edit: anyone who can write the file can recompute it. Against a deliberate one,
+        pass `expect_sha256`, the hash the signer recorded somewhere else (the CLI's --envelope-sha256)."""
         d = json.loads(pathlib.Path(path).read_text())
         if not isinstance(d, dict):
             raise EnvelopeError(f"{path}: not an envelope")
@@ -209,14 +219,16 @@ class Envelope:
     def region(self, part: str, kind: str) -> Optional[Region]:
         return self._lookup(part, kind)
 
-    def check_layer(self, layer: Layer, part_names: Sequence[str]) -> List[str]:
+    def check_layer(self, layer: Layer, part_names: Sequence[str], p_floor: float = 0.0) -> List[str]:
         """Every vector of the list as it would be released (the recipe and any changes) inside its region's bands.
         A vector that is neither hatch nor contour, belongs to no part, or has a power or speed that is not a finite
-        number is outside the envelope."""
+        number is outside the envelope. p_floor: the least power the laser gives with its gate on; a power between 0
+        and p_floor is checked as p_floor, since that is what the laser does with it."""
         out = []
-        odd = sorted({int(x) for x in np.unique(layer.kind)} - {0, 1})
+        odd = sorted(float(x) for x in np.unique(layer.kind) if x not in (0, 1))
         if odd:
-            out.append(f"layer {layer.index}: vector kinds {odd} are neither hatch (0) nor contour (1)")
+            out.append(f"layer {layer.index}: vector kinds [{', '.join(f'{x:g}' for x in odd)}] are neither hatch (0) "
+                       "nor contour (1)")
         for pi in np.unique(layer.part):
             if not 0 <= int(pi) < len(part_names):
                 out.append(f"layer {layer.index}: part index {int(pi)} is not in the program")
@@ -231,29 +243,34 @@ class Envelope:
                 if r is None:
                     out.append(f"{where}: no region in the envelope")
                     continue
-                for what, x, (lo, hi), unit in (("power", layer.power_W[m], r.P_W, "W"),
-                                                ("speed", layer.speed_mm_s[m], r.v_mm_s, "mm/s")):
-                    x = np.asarray(x, dtype=float)
+                P = np.asarray(layer.power_W[m], dtype=float)
+                raised = (P > 0) & (P < p_floor)
+                for what, x, (lo, hi), unit in (("power", np.where(raised, p_floor, P), r.P_W, "W"),
+                                                ("speed", np.asarray(layer.speed_mm_s[m], dtype=float), r.v_mm_s,
+                                                 "mm/s")):
                     nan = ~np.isfinite(x)
                     if (nan | (x < lo - 1e-9) | (x > hi + 1e-9)).any():
                         ok = x[~nan]
                         got = f"{ok.min():g}-{ok.max():g} {unit}" if ok.size else "no number"
                         out.append(f"{where}: {what} {got}" + (f" and {int(nan.sum())} not a number" if nan.any()
-                                                                else "") + f" outside {lo:g}-{hi:g}")
+                                                                else "") + f" outside {lo:g}-{hi:g}"
+                                   + (f" (below {p_floor:g} W the laser gives {p_floor:g})"
+                                      if what == "power" and raised.any() else ""))
         return out
 
-    def check_program(self, prog: ScanProgram, layers: Optional[Iterable[int]] = None) -> List[str]:
+    def check_program(self, prog: ScanProgram, layers: Optional[Iterable[int]] = None,
+                      p_floor: float = 0.0) -> List[str]:
         """The recipe itself, every layer: an envelope that does not contain the recipe is a mistake in one of them."""
         names = part_names(prog)
         out = []
         for k in (range(prog.n_layers) if layers is None else layers):
-            out += self.check_layer(prog.layer(k), names)
+            out += self.check_layer(prog.layer(k), names, p_floor)
             if len(out) > 20:
                 break
         return out
 
     def check_proposals(self, props: Sequence["Proposal"], layer: Layer, part_names: Sequence[str],
-                        sensors_ok: Dict[str, bool]) -> Dict[int, List[str]]:
+                        sensors_ok: Dict[str, bool], p_floor: float = 0.0) -> Dict[int, List[str]]:
         """Each proposal's reasons to refuse it (index -> reasons; an empty list passes). Totals per layer count the
         proposals in order, so the first ones within a total pass and the later ones do not."""
         out: Dict[int, List[str]] = {}
@@ -279,6 +296,8 @@ class Envelope:
                     why.append(f"part {p.part!r} is not in layer {layer.index}")
             if p.action in ("power", "speed"):
                 x = _finite(p.value)
+                if p.action == "power" and x is not None and 0 < x < p_floor:
+                    x = p_floor                          # what the laser gives for it
                 kinds = KINDS if p.kind in (None, "*") else tuple(k for k in KINDS if k == p.kind)
                 for kd in kinds:
                     r = self._lookup(p.part or "*", kd)
@@ -333,12 +352,18 @@ class Proposal:
 
     @classmethod
     def of(cls, x) -> "Proposal":
-        """The supervisor's own copy of what a planner sent: a Proposal, or its dict (as sent over JSON)."""
+        """The supervisor's own copy of what a planner sent: a Proposal, or its dict (as sent over JSON). A value that
+        is a finite number becomes a plain float, so the number checked is the number applied (a float subclass could
+        convert differently in each)."""
         if isinstance(x, dict):
             x = cls(**{f.name: x[f.name] for f in dataclasses.fields(cls) if f.name in x})
         if not isinstance(x, Proposal):
             raise TypeError(f"a planner sent {type(x).__name__}, not a Proposal")
-        return cls(**dataclasses.asdict(x))
+        d = {f.name: getattr(x, f.name) for f in dataclasses.fields(cls)}
+        v = _finite(d["value"])
+        d["value"] = v if v is not None else d["value"]
+        d["layer"] = int(d["layer"]) if _count(d["layer"]) else d["layer"]
+        return cls(**d)
 
     @property
     def target(self) -> str:

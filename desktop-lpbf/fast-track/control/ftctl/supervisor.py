@@ -39,6 +39,20 @@ STA_BACK_REFLECTION = 3
 STA_EMISSION = 2
 
 
+MAX_PROPOSALS = 64                                  # more for one layer than a planner should send: none is considered
+
+
+def laser_floor_W(laser) -> float:
+    """The least power the laser gives with its gate on. `Laser.setpoint_pct` never goes below min_setpoint_pct, so
+    any power between 0 and this comes out as this; the envelope checks it as such. The calibration (%, W), read
+    from % to W."""
+    pts = sorted(laser.calibration)
+    s = laser.min_setpoint_pct
+    seg = [(a, b) for a, b in zip(pts, pts[1:]) if a[0] <= s <= b[0]]
+    (sa, pa), (sb, pb) = seg[0] if seg else ((pts[0], pts[1]) if s < pts[0][0] else (pts[-2], pts[-1]))
+    return pa + (pb - pa) * (s - sa) / (sb - sa)
+
+
 def trapezoid_time(d: float, v: float, a: float) -> float:
     if d <= 0:
         return 0.0
@@ -90,6 +104,7 @@ class Supervisor:
         self.closed_loop_hold_s = float(closed_loop_hold_s)     # mode 2: a person's window to stop after a refusal
         self.decide_timeout_s = float(decide_timeout_s)         # mode 1: unanswered this long is a rejection
         self.names = part_names(program)
+        self.p_floor = laser_floor_W(cfg.laser)
         self.mode = 0
         self._recipe_checked = None
         self.log.control_attrs["envelopes"] = "[]"
@@ -353,7 +368,9 @@ class Supervisor:
 
     # ------------------------------------------------------------------ closed loop (README §12)
     def set_envelope(self, env: Envelope, who: str = "") -> None:
-        """The signed envelope at the start; afterwards only a narrower one (EnvelopeError otherwise)."""
+        """The signed envelope at the start; afterwards only a narrower one (EnvelopeError otherwise). The supervisor
+        keeps its own copy, so changing the caller's object afterwards changes nothing here."""
+        env = Envelope.from_dict(env.to_dict())
         if self.envelope is None:
             if not env.signer:
                 raise EnvelopeError("the envelope is not signed")
@@ -402,6 +419,21 @@ class Supervisor:
             return True, "accepted"
         return False, "rejected" if ans is False else f"rejected (the answer {ans!r} is not True)"
 
+    def _recheck(self, k: int, accepted, layer):
+        """After a mode-1 hold: a person may have dropped the mode or narrowed the envelope, and a sensor may have
+        stopped, while waiting. What was accepted is applied only if it still passes as things are now."""
+        if self.mode == 0 or self.envelope is None:
+            for p in accepted:
+                self.log.control_record(k, "not applied", p.action, p.target, p.value,
+                                        "the mode went to 0 during the hold")
+            return []
+        why = self.envelope.check_proposals(accepted, layer, self.names, self.sensors(), self.p_floor)
+        for i, p in enumerate(accepted):
+            if why[i]:
+                self.log.control_record(k, "refused", p.action, p.target, p.value,
+                                        "after the hold: " + "; ".join(why[i]))
+        return [p for i, p in enumerate(accepted) if not why[i]]
+
     def release(self, k: int, layer):
         """The layer's list as it will be released, after the planner's proposals and the envelope check. Returns
         (layer, extras) with extras the accepted dwell and second spread."""
@@ -409,18 +441,24 @@ class Supervisor:
             return layer, dict(dwell_s=0.0, respread=False)
         props = ([Proposal.of(p) for p in self.planner(k, copy_layer(layer), dict(self.snap))]
                  if self.planner is not None else [])           # the planner gets a copy; we keep frozen copies
+        self.poll()                                             # anything that happened while the planner ran
+        if len(props) > MAX_PROPOSALS:
+            self.log.control_record(k, "refused", text=f"{len(props)} proposals, more than {MAX_PROPOSALS}: "
+                                    "none considered")
+            props = []
         accepted = []
+        mode, env = self.mode, self.envelope                     # as they stood when the proposals were checked
         if props:
-            why = (self.envelope.check_proposals(props, layer, self.names, self.sensors())
-                   if self.envelope is not None else {i: ["no envelope"] for i in range(len(props))})
+            why = (env.check_proposals(props, layer, self.names, self.sensors(), self.p_floor)
+                   if env is not None else {i: ["no envelope"] for i in range(len(props))})
             for p in props:
                 self.log.control_record(k, "proposal", p.action, p.target, p.value, p.note, kind_=p.kind,
                                         source=p.source)
             refused = [i for i in range(len(props)) if why[i]]
-            if self.mode == 0:
+            if mode == 0:
                 for p in props:
                     self.log.control_record(k, "not applied", p.action, p.target, p.value, "mode 0 (open-loop)")
-            elif refused and self.mode >= 2:
+            elif refused and mode >= 2:
                 for i, p in enumerate(props):
                     self.log.control_record(k, "refused" if why[i] else "not applied", p.action, p.target, p.value,
                                             "; ".join(why[i]) or "another proposal was refused: the recipe runs")
@@ -437,7 +475,7 @@ class Supervisor:
                     if why[i]:
                         self.log.control_record(k, "refused", p.action, p.target, p.value, "; ".join(why[i]))
                         continue
-                    if self.mode == 1:
+                    if mode == 1:
                         if not held:
                             held = True
                             self.sm.go(S.HOLD, f"layer {k}: proposals for a person")
@@ -446,12 +484,15 @@ class Supervisor:
                         if not ok:
                             continue
                     accepted.append(p)
-                    self.log.control_record(k, "applied", p.action, p.target, p.value, f"mode {self.mode}")
+                if held and accepted:                           # the hold took time: check again, as things are now
+                    accepted = self._recheck(k, accepted, layer)
+                for p in accepted:
+                    self.log.control_record(k, "applied", p.action, p.target, p.value, f"mode {mode}")
             if self.stop_request:
                 raise Fault(Code.OPERATOR_STOP, f"stop during layer {k}'s closed-loop hold", self.clock.now())
         new, extras = apply(layer, accepted, self.names) if accepted else (layer, dict(dwell_s=0.0, respread=False))
         if self.envelope is not None:
-            bad = self.envelope.check_layer(new, self.names)
+            bad = self.envelope.check_layer(new, self.names, self.p_floor)
             if bad:
                 self.log.control_record(k, "release", text="NOT released: " + "; ".join(bad[:4]))
                 raise Fault(Code.ENVELOPE, "; ".join(bad[:4]), self.clock.now())
@@ -509,6 +550,7 @@ class Supervisor:
                 self.sm.go(S.DWELL, f"{extras['dwell_s']:.1f} s extra (closed loop)")
                 self.wait_until(lambda: False, extras["dwell_s"], poll=0.5)
             row["dwell_s"] = extras["dwell_s"] + self.dwell("before the scan")
+            row["hold_s"] += self.preflight()               # the start gate again: a hold or a dwell can be long
             self.sm.go(S.SCAN)
             planned = self.m.scan.load_layer(layer, self.cfg.laser)
             row["planned_scan_s"] = planned["t_list"]
@@ -641,7 +683,7 @@ class Supervisor:
         key = (self.envelope.digest(), tuple(layers))
         if self._recipe_checked == key:
             return
-        bad = self.envelope.check_program(self.prog, layers)
+        bad = self.envelope.check_program(self.prog, layers, self.p_floor)
         self.log.control_record(-1, "recipe check", value=len(key[1]),
                                 text="; ".join(bad[:4]) if bad else "the recipe is inside the envelope")
         if bad:
@@ -674,6 +716,11 @@ class Supervisor:
             self.safe_stop(Fault(Code.OPERATOR_STOP, "Ctrl-C", self.clock.now()))
         except Exception as e:                                   # noqa: BLE001
             self.safe_stop(Fault(Code.INTERNAL_ERROR, f"unexpected: {e!r}", self.clock.now()))
+        except BaseException as e:                               # SystemExit, GeneratorExit: safe first, then go on
+            self.safe_stop(Fault(Code.INTERNAL_ERROR, f"unexpected: {e!r}", self.clock.now()))
+            self.times["total_s"] = self.clock.now() - t0
+            self.log.close(self.summary(layers))
+            raise
         self.times["total_s"] = self.clock.now() - t0
         return self.log.close(self.summary(layers))
 

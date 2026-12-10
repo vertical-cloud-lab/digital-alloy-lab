@@ -368,3 +368,151 @@ def test_control_group_in_the_build_file(rig):
     assert h["control"]["attrs"]["envelope_sha256"] == env.digest()
     kinds = [k.decode() if isinstance(k, bytes) else k for k in h["control"]["records"]["kind"]]
     assert kinds.count("release") == 3 and kinds.count("applied") == 1 and "envelope" in kinds and "mode" in kinds
+
+
+# ------------------------------------------------------------------ a second review (2026-12-10, after the first fixes)
+def test_mode1_hold_rechecks_what_a_person_changed(rig):
+    """During a mode-1 hold a person drops to open-loop, or narrows the envelope, or a sensor stops: what was
+    accepted is checked again as things are then, and applied only if it still passes."""
+    env = signed(max_remelts=2, sensors={"dwell": ("MON1",)})
+    env = dataclasses.replace(env, max_extra_dwell_s=30.0, max_mode=1)
+    props = lambda k, layer, snap: ([Proposal(k, "remelt", "S", value=2),  # noqa: E731
+                                     Proposal(k, "dwell", value=25.0), Proposal(k, "respread")] if k == 1 else [])
+    no_remelt = dataclasses.replace(env, regions={**env.regions, "S/hatch": dataclasses.replace(
+        env.regions["S/hatch"], max_remelts=0)}, max_remelts_per_layer=0, actions=("power", "speed", "dwell"))
+    sensors = {"MON1": True}
+    for change, applied in (("mode 0", []), ("narrow", ["dwell"]), ("sensor", ["remelt", "respread"])):
+        r = rig(prog=PROG)
+        sensors["MON1"] = True
+
+        def decide(p, change=change):
+            if p.action == "respread":                       # the last answer: change things, then accept
+                if change == "mode 0":
+                    r.sup.set_mode(0, "a person drops to open-loop during the hold")
+                elif change == "narrow":
+                    r.sup.set_envelope(no_remelt, who="test lead")
+                else:
+                    sensors["MON1"] = False
+            return True
+
+        sup_for(r, envelope=env, mode=1, planner=props, decide=decide, sensors=lambda: dict(sensors))
+        s = r.run(3, finish=False)
+        assert s["result"] == "complete", (change, s["fault"])
+        assert [c["action"] for c in control(r.log, "applied")] == applied, change
+        rows = {x["layer"]: x for x in r.log.layers}
+        assert (rows[1]["n_vectors"] > len(PROG.layer(1))) == ("remelt" in applied), change
+
+
+def test_power_below_the_lasers_floor_is_checked_as_the_floor(rig):
+    """setpoint_pct never goes below min_setpoint_pct: 5 W comes out as 40 W, so a 0-30 W band refuses it."""
+    r = rig(prog=PROG)
+    assert r.sup.p_floor == pytest.approx(40.0)
+    env = signed()
+    env = dataclasses.replace(env, regions={**env.regions, "S/contour": Region((0.0, 30.0), (1.0, 5000.0))})
+    layer = copy_layer(PROG.layer(0))
+    layer.power_W[layer.kind == 1] = 5.0
+    assert env.check_layer(layer, part_names(PROG)) == []                          # without the floor it passed
+    assert any("below 40 W" in w for w in env.check_layer(layer, part_names(PROG), p_floor=40.0))
+    why = env.check_proposals([Proposal(0, "power", "S", "contour", 5.0)], PROG.layer(0), part_names(PROG), {},
+                              p_floor=40.0)
+    assert "outside 0-30" in why[0][0]
+
+
+def test_the_o2_gate_runs_again_before_the_scan(rig):
+    """A long mode-1 hold, and the box's O2 rises meanwhile: the scan waits for O2 under the start gate again."""
+    r = rig(prog=PROG)
+    asked = {}
+
+    def decide(p):
+        asked.setdefault(p.layer, r.clock.now())
+        return True if r.clock.now() - asked[p.layer] >= 120.0 else None
+
+    def planner(k, layer, snap):
+        if k == 1:                                       # a leak opens during the hold and closes before it ends
+            r.w.at(r.clock.now() + 5.0, lambda w: setattr(w, "extra_leak_Lpm", 0.3))
+            r.w.at(r.clock.now() + 100.0, lambda w: setattr(w, "extra_leak_Lpm", 0.0))
+            return [Proposal(k, "speed", "S", "hatch", 1100.0)]
+        return []
+
+    sup_for(r, envelope=signed(), mode=1, planner=planner, decide=decide)
+    s = r.run(3, finish=False)
+    assert s["result"] == "complete", s["fault"]
+    rows = {x["layer"]: x for x in r.log.layers}
+    assert rows[1]["o2_ppm_scan_start"] < r.cfg.gas.o2_start_ppm
+    h = r.sup.sm.history
+    i = max(i for i in range(len(h)) if h[i][2] == S.SCAN and h[i][0] < rows[1]["t_scan_start"] + 1e-9)
+    assert h[i - 1][2] == S.HOLD and "O2" in h[i - 1][3]
+
+
+def test_base_exceptions_still_stop_safely(rig):
+    r = rig(prog=PROG)
+
+    def planner(k, layer, snap):
+        if k == 1:
+            raise SystemExit("a planner that exits")
+        return []
+
+    sup_for(r, envelope=signed(), mode=2, planner=planner)
+    with pytest.raises(SystemExit):
+        r.run(3, finish=False)
+    assert not r.w.emission and not r.sup.armed and r.sup.sm.state == S.STOPPED
+    assert not r.m.io.out["HEAT_EN"] and r.sup.fault.code.value == "INTERNAL_ERROR"
+
+
+def test_a_flood_or_malformed_values_are_refused_not_fatal(rig):
+    r = rig(prog=PROG)
+    bad = ["abc", [250], {"W": 250}, 10 ** 400, float("nan"), None]
+
+    def planner(k, layer, snap):
+        if k == 1:
+            return [Proposal(k, "power", "S", "hatch", v) for v in bad]
+        if k == 2:
+            return [Proposal(k, "dwell", value=1.0)] * 200
+        return []
+
+    sup_for(r, envelope=signed(), mode=2, planner=planner)
+    s = r.run(4, finish=False)
+    assert s["result"] == "complete", s["fault"]
+    assert not control(r.log, "applied")
+    assert sum(c["layer"] == 1 for c in control(r.log, "refused")) == len(bad)
+    assert any("200 proposals" in c["text"] for c in control(r.log, "refused") if c["layer"] == 2)
+
+
+def test_the_supervisor_keeps_its_own_envelope_and_values(rig):
+    """Editing the caller's envelope after set_envelope changes nothing; a value whose int() differs from its float()
+    is applied as the number that was checked."""
+    class Sly(float):
+        def __int__(self):
+            return 40
+
+    env = signed(max_remelts=1)
+    r = rig(prog=PROG)
+    sup_for(r, envelope=env, mode=2, planner=lambda k, layer, snap: (
+        [Proposal(k, "remelt", "S", value=Sly(1.0)), Proposal(k, "power", "S", "hatch", 400.0)] if k == 1 else []))
+    env.regions["S/hatch"] = Region((0.0, 400.0), (1.0, 5000.0), 40)            # after the supervisor took it
+    s = r.run(3, finish=False)
+    assert s["result"] == "complete", s["fault"]
+    rows = {x["layer"]: x for x in r.log.layers}
+    hatch = int((PROG.layer(1).kind == 0).sum())
+    assert rows[1]["n_vectors"] == len(PROG.layer(1))                           # both refused: the power one is out
+    assert Proposal.of(Proposal(0, "remelt", "S", value=Sly(1.0))).value.__class__ is float
+    assert apply(PROG.layer(1), [Proposal.of(Proposal(1, "remelt", "S", value=Sly(1.0)))],
+                 part_names(PROG))[0].segs.shape[0] == len(PROG.layer(1)) + hatch
+
+
+def test_odd_kinds_and_a_null_signer(tmp_path):
+    env, names = signed(), part_names(PROG)
+    half = copy_layer(PROG.layer(0))
+    half.kind = half.kind.astype(float)
+    half.kind[:4] = 0.5
+    assert any("kinds [0.5]" in w for w in env.check_layer(half, names))
+    d = json.loads(json.dumps(dict(env.to_dict(), signer=None)))
+    e2 = Envelope.from_dict(d)
+    assert e2.signer == ""
+    e2.save(tmp_path / "null.json")
+    with pytest.raises(EnvelopeError, match="not signed"):
+        Envelope.load(tmp_path / "null.json")
+    h = env.save(tmp_path / "e.json")
+    with pytest.raises(EnvelopeError, match="expected"):
+        Envelope.load(tmp_path / "e.json", expect_sha256="0" * 64)
+    assert Envelope.load(tmp_path / "e.json", expect_sha256=h).digest() == h
