@@ -170,6 +170,7 @@ JOINTS = [
     ("Carriage bracket and arm", "X-LSM carriage", "bracket bolted on the carriage"),
     ("Head cables and hoses", "hurrySCAN", "plugs"),
 ]
+JOINTS += M.GV.JOINTS       # #351: the gas, vacuum and O2 parts' threads, stubs, KF joints and bodies (gv_model.py)
 
 
 def joint(a, b):

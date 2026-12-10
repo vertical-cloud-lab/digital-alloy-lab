@@ -109,6 +109,10 @@ JOINTS = [
     ("Harris two-cylinder header", "cylinder rack", "header bracket bolted to the crossbar"),
     ("Argon feed line", "Gas panel", "tube in the panel's outlet fitting"),
     ("Argon feed line", "Argon feed bulkhead", "tube in the bulkhead"),
+    ("bulkhead union", "Saginaw", "bulkhead through its hole in the box wall, shoulder and jam nut on the wall"),
+    ("Argon feed reducer SS-400-R-6", "Argon feed bulkhead", "the reducer's stub in the bulkhead"),
+    ("Exhaust bulkhead 2 capped", "Exhaust bulkhead union 2", "cap on the bulkhead's inner end"),
+    ("Exhaust tee's line 2 port plugged", "Exhaust tee", "plug in the tee's port"),
     ("FT-1V", "FT-1V", "KF joints, threads and bodies of one part"),
     ("FT-1V", "KF-25 ports", "KF joint on the cube's port"),
     ("FT-1V", "Cube right plate", "feedthrough tube through the plate's port"),
@@ -255,7 +259,7 @@ def d40_inside(zbed, bf, b1, b2):
     pe = tube_end(rd.ports["nut"])
     zf = zbed + 4.0
     tube("Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)", [
-        (0.0, -46.0, zf), (0.0, FEED["y"], zf), (-120.0, FEED["y"], zf), pe], 0.25, lay, "G3", check_ends=False)
+        (0.0, -46.0, zf), (0.0, FEED["y"], zf), (-120.0, FEED["y"], pe[2]), pe], 0.25, lay, "G3", check_ends=False)
     zc = zbed + 5.0
     ru = GP_.reducing_union(0.5, 0.375).at_port("small", (92.0, EXH1["y"], EXH1["z"]), (-1, 0, 0))
     lay.part("Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.", ru, "G3")
@@ -761,3 +765,64 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
         ag = face_to(GP_.accuglass_9ck25(), "kf", pb, up=(0, 0, 1))
         lay.part(f"FT-1V electrical feedthrough {k + 1}, 9-pin on KF25 (Accu-Glass 9C-K25)", ag, "E5")
     return lay
+
+
+# --------------------------------------------------------------------------------------------------
+# Everything outside the enclosure for a state (ft_model.build calls this once)
+# --------------------------------------------------------------------------------------------------
+def outside(state, zb, zbed, box_=None, cube_=None):
+    """FT-0 and FT-1 (box_ = the box's inner faces x0, x1, y1 and wall t): the bulkheads, the feed line, the exhaust
+    train; FT-1V (cube_: xs_r, xs_l, ys_b, kf_left, kf_back): the cube's feedthroughs, lines and vacuum train. Every
+    state with gas: the panel (the RMC-104 on FT-1 only) and the argon supply (FT-1 the two-cylinder header)."""
+    lay = Layout()
+    two = state == "FT-1"
+    pn, outlet, inlet = gas_panel(zb, rmc=two)
+    lay.add(pn)
+    sp, _ = supply(zb, two=two, inlet_port=inlet)
+    lay.add(sp)
+    if box_ is not None:
+        bl, bf, b1, b2 = box_bulkheads(*box_)
+        lay.add(bl)
+        lay.add(feed_outside(outlet, bf))
+        ex, _, _ = box_exhaust_outside(zb, b1, b2)
+        lay.add(ex)
+    else:
+        _, fa, fb = cube_inside(zbed, cube_["xs_r"])
+        lay.add(cube_outside(zb, zbed, fa, fb, cube_["xs_l"], cube_["ys_b"], cube_["kf_left"], cube_["kf_back"],
+                             outlet))
+    return lay
+
+
+# --------------------------------------------------------------------------------------------------
+# Sources of the parts drawn in this file (gv_parts.py has the rest); FIDELITY.md is written from these
+# --------------------------------------------------------------------------------------------------
+GP_.src("swagelok_more", vendor="Swagelok", pn="SS-600-3, SS-400-3 tees; SS-600-1-8, SS-400-1-2 male connectors; "
+        "SS-400-6, SS-600-6 unions; SS-600-6-4 reducing union; SS-1210-P plug", grade="B", read="2026-12-10",
+        url="https://www.swagelok.com/downloads/webcatalogs/en/MS-01-140.pdf", price="not read",
+        dims="MS-01-140 pp. 17, 29, 40: tee Ax 30.5 / 26.9, flats 15.9 / 12.7; SS-600-1-8 A 46.2, SS-400-1-2 A 32.8; union "
+             "A 40.9 / 45.0. Estimated: SS-600-6-4's A (43.2), the unions' body hexes (one size under the nut), the plug "
+             "(a stem and a nut-size head)", license="catalog tables (facts); no vendor CAD used")
+GP_.src("tubing", vendor="any (304 and 316 seamless, ASTM A269)", pn="1/4, 3/8, 1/2 x 0.035 in.; 3/4 x 0.065 in.",
+        grade="B", read="2026-12-10", url="https://www.swagelok.com/downloads/webcatalogs/EN/MS-13-43.PDF",
+        price="parts.csv G3b", dims="bent at the centerline radius of the bender that makes each size (Swagelok "
+        "MS-HTB-4T 14.2, MS-HTB-6T 23.9, MS-HTB-8 38.1 mm; 3/4 in. on a bench bender at 55.9) with the straight a tube "
+        "fitting needs between the tube's end and a bend (MS-13-43: 20.6, 23.8, 30.2, 31.8 mm)", license="facts")
+GP_.src("ptfe_sample_line", vendor="any", pn="1/4 in. OD x 0.156 in. ID PTFE tube (trace sample)", grade="C",
+        read="2026-12-10", url="", price="parts.csv G5",
+        dims="laid at a 30 mm bend radius (PTFE 1/4 x 0.047 in. wall: about 25 mm minimum, typical maker tables)",
+        license="")
+GP_.src("hose_adapters", vendor="(class: Western Enterprises, Harris)", pn="1/2 MNPT x 9/16-18 B-size male; 1/4 MNPT x "
+        "5/8-18 inert-gas male; 1/4 FNPT coupling", grade="D", read="2026-12-10", url="", price="not read",
+        dims="CGA B-size and inert-gas threads (9/16-18, 5/8-18 RH) from CGA V-1 practice; body proportions estimated",
+        license="")
+GP_.src("supply_hose", vendor="(class)", pn="1/4 in. ID inert-gas hose, B-size or 5/8-18 ends", grade="D",
+        read="2026-12-10", url="", price="not read", dims="13 OD, laid at a 55 mm bend radius (50 minimum, est.)",
+        license="")
+GP_.src("cylinder_rack", vendor="(class: two-cylinder strut stand)", pn="1-5/8 in. strut, chain, header crossbar",
+        grade="D", read="2026-12-10", url="", price="not read", dims="the room isn't drawn: the floor is taken 36 in. "
+        "under the bench top; the rack's posts behind the cylinders carry the chain and the header", license="")
+GP_.src("kf25_flare_adapter", vendor="(class)", pn="KF25 to 3/8 in. SAE 45 deg flare female", grade="D",
+        read="2026-12-10", url="", price="not read", dims="flare nut 3/4 in. hex x 15, Ø12.7 tube, KF25 stub; 88 tall",
+        license="")
+GP_.src("made_brackets", vendor="made", pn="gas-panel valve brackets, OX-6 stand, trace-cell valve stand, MK-11b's end "
+        "boss (FT-1V)", grade="made", read="2026-12-10", url="", price="shop stock", dims="drawn here", license="ours")

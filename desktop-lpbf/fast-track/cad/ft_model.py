@@ -58,6 +58,8 @@ def tslot45(p0, axis, L):
         s = s.rotate(V(0, 0, 0), V(1, 0, 0), -90)
     return s.translate(V(*p0))
 import ft_vendor as VEN  # noqa: E402
+sys.path.insert(0, str(HERE / "vendor" / "gas-vacuum"))
+import gv_model as GV  # noqa: E402  (#351: the gas, vacuum and O2 parts, placed by their ports)
 
 V = cq.Vector
 IN = 25.4
@@ -736,6 +738,7 @@ def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back
     cuts.append(box(*st["x"], gy0, gy1, zbed + sl["z"][1] - 0.1, zbed + st["z"][1]))   # in the roof
     for c__ in cuts:                                                   # one at a time: a compound of overlapping tools
         nz = nz.cut(c__)                                               # left faces inside the solid (CFD worker)
+    nz = nz.cut(GV.t3_feed_socket(zbed))                              # #351: the 3/8 in. feed tube's socket
     add(f"Slot nozzle {g['slot'][0]:g} x {g['slot'][1]:g} mm: plenum, {len(ho['x'])}-hole distributor (MK-27)", nz,
         C["alu"], "MK-27", "gas")
     add("PEEK base plate under the slot nozzle, 2 mm (MK-27)", box(*n["x"], *n["y"], zbed, zbed + zs_).cut(
@@ -765,23 +768,12 @@ def _cassette_t3(add, L, zbed, z0, zb0, zt, hp_z0, x_wall_in, x_wall_out, y_back
         ex, C["alu"], "MK-27", "gas")
     add("PEEK base plate under the exhaust collector, 2 mm (MK-27)", box(*c_["x"], *c_["y"], zbed, zbed + zs_), C["peek"],
         "MK-27", "gas")
-    fy0, fz = fd["y"][0] - 8.0, zbed + fd["z"]
-    feed = polyline_pipe([(fd["x"], fy0, fz), (fd["x"], fy0 - 6.0, fz), (x_wall_in + 30.0, fy0 - 6.0, fz),
-                          (x_wall_in + 2.0, -60.0, zbed + 4.0)], T3["feed_od"] / 2, smooth=False)
-    add("Argon feed tube to the nozzle, 3/8 in. (moved with the nozzle)", feed, C["gas"], "G3", "gas")
+    # #351: the real lines (gv_model.t3_inside): the 3/8 in. feed bonded in MK-27a's socket to the left wall's
+    # bulkhead; each collector port's 3/8 in. stub, an SS-810-6-6 and 1/2 in. tube to the right and back walls
     pt0 = c_["ports"][1]
-    yp, zp = pt0["y"], zbed + pt0["z"]
-    xo = T3["col_x"] + T3["col_port"][2]                                     # the bosses' ends, x +-73.5
-    xt, yt = T3["tee_x"], T3["hose_run_y"]
-    rh = T3["exh_od"] / 2
-    left = polyline_pipe([(-xo, yp, zp), (-xo - 10.0, yp, zp), (-xo - 10.0, yt, zp), (xt - 12.0, yt, zp)], rh, smooth=False)
-    right = polyline_pipe([(xo, yp, zp), (xt, yp, zp), (xt, yt - 10.0, zp)], rh, smooth=False)
-    add("Exhaust branches, 1/2 in., from both collector ports to the tee (moved with the collector)",
-        comp([left, right]), C["gas"], "G3", "gas")
-    tee = cyl(10.0, (xt - 12.0, yt, zp), "x", 24.0).fuse(cyl(8.0, (xt, yt - 10.0, zp), "y", 10.0))
-    add("Exhaust tee, 1/2 x 1/2 x 3/4 in.", tee, C["ss"], "G3", "gas")
-    main = polyline_pipe([(xt + 12.0, yt, zp), (x_wall_out - 2.0, yt, zp)], T3["exh_main_od"] / 2, smooth=False)
-    add("Exhaust main, 3/4 in., to the bulkhead and the HEPA", main, C["gas"], "G3", "gas")
+    _, bf_, b1_, b2_ = GV.box_bulkheads(x_wall_in, x_wall_out, y_back + 2.0, P["box_t"])
+    _gv_add(add, GV.t3_inside(zbed, bf_, b1_, b2_, col_x=T3["col_x"] + T3["col_port"][2], col_y=pt0["y"],
+                              col_z=pt0["z"]))
     # the block's heater and TC leads: the +x pair runs forward round the block and under the nozzle, then the bundle
     # runs back along x -95, outside the carriage bracket's sweep, to the back wall
     yF, yB = cy + T3["blk_heaters"][0][1], cy + T3["blk_heaters"][2][1]
@@ -831,6 +823,17 @@ def _plate_d25(add, L, zbed, zb0, zt, hp_z0, tc_on):
     if tc_on:
         add("Plate thermocouple, 1/16 in. type K (MON6)", cyl(0.79, (4.6, 0, hp_z0 + 2.0), "z", 17.0), C["mon"], "MON6",
             "monitoring", "piston")
+
+
+def _gv_add(add, lay):
+    """#351: add a gv_model Layout's rows (name, shape, color, pid, sub)."""
+    for nm, sh, col, pid, sub in lay.rows:
+        add(nm, sh, col, pid, sub)
+
+
+def _cube_kf_x(xc):
+    """#351: x of the cube's right-plate KF25 flange faces (the stubs drawn in the cube section, 30 mm proud)."""
+    return xc + P["cube_frame"] / 2 + (P["cube_plate_t"] - P["cube_boss"]) + 30.0
 
 
 def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitoring=True, bed=None):
@@ -1074,9 +1077,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         for gx in (-g_, g_):
             for gy in (-g_, g_):
                 body = body.cut(cyl(2.75, (gx, gy, z0 - t - 1), "z", t + 2))            # gland screws (M5), inside its face seal
-        ey, ez, er = P["exh_port"]
-        body = body.cut(cyl(6.5, (x0 - t - 1, -60.0, 4.0), "x", t + 2))               # argon feed bulkhead, 3/8 in.
-        body = body.cut(cyl(er, (x1 - 1, ey, ez), "x", t + 2))                          # exhaust bulkhead, 3/4 in.
+        for c__ in GV.box_hole_cuts(x0, x1, y1, t):     # #351: bulkheads, 3/8 in. feed (left), 1/2 in. exhaust (right,
+            body = body.cut(c__)                         # back), at Brennan's hole sizes
         for gx, gz in ((-120.0, L["deck_top"] + 20.0), (P["lead_x"], -10.0)):
             body = body.cut(cyl(8.0, (gx, y1 - 1, gz), "y", t + 2))                      # M16 cable glands
         body = body.cut(cyl(3.2, (40.0, y1 - 1, 30.0), "y", t + 2))                      # air TC fitting
@@ -1144,21 +1146,17 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("Door hinges (hinge kit)", hinge, C["ss_dark"], "E2", "enclosure")
         kfs = []
         sx = xc - F / 2 - (pt - bs)
-        kf_left = ((yc + 25, cz - 60), (yc + 95, cz - 60))                   # moved clear of the MON2 light port
+        kf_left = GV.cube_left_ports(yc, cz)                   # #351: below the left brace and MON2's light (z 0)
         for (yy, zz) in kf_left:
             kfs.append(kf_stub(25, 30).rotate(V(0, 0, 0), V(0, 1, 0), -90).translate(V(sx - 30, yy, zz)))
         sx1 = xc + F / 2 + (pt - bs)
-        for (yy, zz) in ((yc - 60, cz - 60), (yc + 60, cz - 60)):
+        for (yy, zz) in GV.cube_right_ports(zbed):              # #351: on the argon and exhaust lines' own axes
             kfs.append(kf_stub(25, 30).rotate(V(0, 0, 0), V(0, 1, 0), 90).translate(V(sx1 + 30, yy, zz)))
         sy1 = yc + F / 2 + (pt - bs)
         for xx in (xc - 60, xc + 60):
             kfs.append(kf_stub(25, 30).rotate(V(0, 0, 0), V(1, 0, 0), -90).translate(V(xx, sy1 + 30, cz - 60)))
         add("KF-25 ports: pump, Pirani, argon, exhaust, 2 electrical feedthroughs", comp(kfs), C["ss"], "E3", "enclosure")
-        pump = box(-820, -440, -345, -185, zb, zb + 230)
-        add("Rotary-vane pump (McMaster 4396K21 class, envelope est.)", pump, C["blue"], "E3", "gas")
-        hose = polyline_pipe([(sx - 30, kf_left[0][0], kf_left[0][1]), (sx - 120, kf_left[0][0] - 40, cz - 90),
-                              (-470, -250, zb + 290), (-560, -250, zb + 290), (-560, -250, zb + 233)], 13.0)  # 10 mm onto the inlet
-        add("KF-25 pump hose and valve", hose, C["hose"], "E3", "gas")
+        # #351: the pump, its valve and bellows, the gauge and the feedthroughs: gv_model.cube_outside (below)
         # deck screws into the bottom plate (blind tapped)
         dsc = [cyl(5.0, (xc + a * 112.0, yc + b_ * 92.1, L["deck_top"]), "z", 6.0) for a in (-1, 1) for b_ in (-1, 1)]
         add("Deck screws into the bottom plate, M6 (4)", comp(dsc), C["ss_dark"], "MK-14", "cassette")
@@ -1333,20 +1331,15 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
             sw, sh_ = P["nozzle_slot"]
             nz = box(-27.5, 27.5, -46, -27, zbed, zbed + 8).cut(box(-sw / 2, sw / 2, -28, -26.5, zbed + 2, zbed + 2 + sh_))
             nz = nz.fuse(cyl(5, (0, -46, zbed + 4), "-y", 6))
+            nz = nz.cut(cyl(3.2, (0, -53, zbed + 4), "y", 7))                # #351: the 1/4 in. feed tube's socket
             add("Slot nozzle 45 x 4 mm (MK-11)", nz, C["ss"], "MK-11", "gas")
             ex = box(-30, 30, 27, 40, zbed, zbed + 10).cut(box(-25, 25, 26.5, 28, zbed + 2, zbed + 8))
             add("Exhaust collector (MK-11)", ex, C["ss"], "MK-11", "gas")
-            feed = polyline_pipe([(0, -52, zbed + 4), (0, -60, zbed + 4), (-40, -60, zbed + 4),
-                                  (x_wall_in + 2, -60, zbed + 4)], 3.2, smooth=False)
-            add("Argon feed tube to the nozzle", feed, C["gas"], "G3", "gas")
-            if has_box:                                    # to the box's 3/4 in. exhaust bulkhead (S2 on, P['exh_port'])
-                ey, ez = P["exh_port"][0], P["exh_port"][1]
-                exh = polyline_pipe([(0, 40, zbed + 5), (0, 47, zbed + 5), (60, 47, zbed + 5), (100, ey, zbed + ez),
-                                     (x_wall_out - 2, ey, zbed + ez)], 6.0, smooth=False)
+            if has_box:                                    # #351: gv_model.d40_inside / cube_inside
+                _, bf_, b1_, b2_ = GV.box_bulkheads(x_wall_in, x_wall_out, y_back + 2.0, P["box_t"])
+                _gv_add(add, GV.d40_inside(zbed, bf_, b1_, b2_))
             else:
-                exh = polyline_pipe([(0, 40, zbed + 5), (0, 47, zbed + 5), (40, 47, zbed + 5), (x_wall_out - 2, 47, zbed + 5)],
-                                    6.0, smooth=False)
-            add("Exhaust hose to the HEPA", exh, C["gas"], "G3", "gas")
+                _gv_add(add, GV.cube_inside(zbed, _cube_kf_x(xc))[0])
             if state == "FT-0":
                 # a straight ground bar that rides on the block top between the nozzle and the collector (54 mm apart);
                 # the layer depth is set by the plate's recess under the block top (shims under the FT-0 collar)
@@ -1556,12 +1549,15 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         fz_ = yc - F / 2 - (P["cube_plate_t"] - P["cube_boss"])
         add("Door interlock: Omron D4NS-2CF tongue switch (S5, envelope est.)",
             box(xx - 18, xx + 18, fz_ - 16, fz_, L["cube_c"] + 60, L["cube_c"] + 86), C["yellow"], "S5", "safety")
-    if has_cassette:
-        add("Argon regulator and solenoid valve panel", box(-330, -230, -330, -250, zb, zb + 160), C["alu_dark"], "G1",
-            "gas")
-        add("Exhaust HEPA housing and check valve", cyl(45, (320, -165, zb), "z", 190), C["white"], "G4", "gas")
-        add("Trace O2 analyzer (Alpha Omega 3000, envelope)", box(250, 400, 250, 410, zb, zb + 140),
-            C["white"], "G5", "gas")
+    if has_cassette:                                  # #351: the supply, panel, lines, exhaust train and vacuum train
+        if has_box:
+            _gv_add(add, GV.outside(state, zb, zbed, box_=(x0, x1, y1, t)))
+        else:
+            F_, pb_ = P["cube_frame"], P["cube_plate_t"] - P["cube_boss"]
+            _gv_add(add, GV.outside(state, zb, zbed, cube_=dict(
+                xs_r=_cube_kf_x(xc), xs_l=xc - F_ / 2 - pb_ - 30.0, ys_b=yc + F_ / 2 + pb_ + 30.0,
+                kf_left=GV.cube_left_ports(yc, L["cube_c"]),
+                kf_back=[(xc - 60, L["cube_c"] - 60), (xc + 60, L["cube_c"] - 60)])))
     if state == "FT-1":
         fx_ = x0 - t
         add("120 mm fan blowing on the enclosure", box(fx_ - 30, fx_ - 5, yc + 30, yc + 150, -50, 70), C["black"], "E4",
