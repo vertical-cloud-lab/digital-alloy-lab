@@ -429,9 +429,9 @@ Sterling's answers to D7's open items, in his words, then what changed. Nothing 
 
      Run 23's replay finds only the known pairs, in F39 and in one sample of F18. Its table picks plan 62 of 80 (F03's fail:
      its posts are 511 mm long), and its MiR drives are 197 of 197 clear.
-   - **The hand operations,** re-run on M50: 112 pass, 2 warn, 22 fail. The same 22 fail as before the tensile-bar modules.
-     A1.20 now warns: since the 161 mm rod, a hex key reaches the gland plate's six screws from below, but a torque
-     screwdriver doesn't.
+   - **The hand operations,** re-run over the whole catalog: M50 112 pass, 2 warn, 22 fail; S25 111, 2, 22; L75 112, 2,
+     22. Each fails the same 22 steps as M50 did before the tensile-bar modules. The gland plate's six screws from below now
+     warn on all three: since the 161 mm rod, a hex key reaches them, but a torque screwdriver doesn't.
    - **Not done:** the frame audit and the robot-build video, which still shows run 15.
 
 ## 1. Which machine is built first
