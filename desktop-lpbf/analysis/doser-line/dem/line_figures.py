@@ -177,11 +177,25 @@ def landing_scatter(n, meta, cfg):
     isB = t_e[ke] >= t_sw
     out = dict(n_matched=int(len(ke)), offset_mean_mm=mu, offset_sd_mm=sd, offset_p05_p95_mm=[float(p05), float(p95)],
                fall_mm_at_v=float(-mu), order_approximate=bool(multi))
-    for half in (1.0, 2.0, 4.0):
-        a = (y > y_sw + half)                           # on A's side (larger y = earlier)
-        b = (y < y_sw - half)
-        out[f"B_in_A_beyond_{half:g}mm"] = float(w[a & isB].sum() / max(w[a].sum(), 1e-30))
-        out[f"A_in_B_beyond_{half:g}mm"] = float(w[b & ~isB].sum() / max(w[b].sum(), 1e-30))
+    # B's local share of the line at each distance from the switch (0.5 mm bins), and the width over which it goes
+    # from 10 % to 90 %: how sharp a switch from one powder to another stays in the line itself
+    e = np.arange(-12.0, 12.0 + 1e-9, 0.5)
+    rel = y - y_sw                                      # > 0: A's side (laid earlier)
+    hm, _ = np.histogram(rel, bins=e, weights=w)
+    hb, _ = np.histogram(rel[isB], bins=e, weights=w[isB])
+    share = hb / np.maximum(hm, 1e-30)
+    ec = 0.5 * (e[1:] + e[:-1])
+    out["switch_share_B"] = dict(rel_mm=ec.tolist(), share=share.tolist())
+    for dd_ in (1.0, 2.0, 4.0):
+        out[f"B_share_at_{dd_:g}mm_into_A"] = float(np.interp(dd_, ec, share))
+        out[f"A_share_at_{dd_:g}mm_into_B"] = float(1.0 - np.interp(-dd_, ec, share))
+    sm = np.convolve(share, np.ones(3) / 3, mode="same")          # B's share falls from ~1 (B side) to ~0 (A side)
+    try:
+        y90 = float(ec[np.where(sm >= 0.9)[0].max()])
+        y10 = float(ec[np.where(sm <= 0.1)[0].min()])
+        out["switch_10_90_mm"] = abs(y10 - y90)
+    except ValueError:
+        out["switch_10_90_mm"] = None
     return out
 
 

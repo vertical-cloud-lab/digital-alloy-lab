@@ -135,7 +135,11 @@ def main():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(1, 2, figsize=(11, 3.6), gridspec_kw=dict(width_ratios=[1, 2.2]))
-    ax[0].plot(ml, yl, color="#4C78A8")
+    sh = np.abs(yl) <= 30.0
+    ax[0].plot(ml[sh], yl[sh], color="#4C78A8")
+    ax[0].axhline(LINE_HALF, color="#4C78A8", lw=0.6, ls=":")
+    ax[0].axhline(-LINE_HALF, color="#4C78A8", lw=0.6, ls=":")
+    ax[0].set_ylim(-30, 30)
     ax[0].axhline(25.5, color="0.6", lw=0.8)
     ax[0].axhline(-25.5, color="0.6", lw=0.8)
     ax[0].set_xlabel("line (mg/mm)")

@@ -34,6 +34,7 @@ ds.R_NOSE = 1.5e-3
 ds.XC0 = 1.6e-3
 ds.TRAVEL = 4.5e-3
 ds.LX = ds.XC0 + ds.R_NOSE + ds.TRAVEL + 1.6e-3
+ds.ZHI = 3.4e-3                                  # the cord's clamp reaches gap + 1.5 + 1.2 mm (2.4 mm cut it off)
 ds.NTYPES = 9
 ds.WORK = "/tmp/doserline/spread"
 ds.OUT = os.path.normpath(os.path.join(HERE, "..", "out", "spread"))

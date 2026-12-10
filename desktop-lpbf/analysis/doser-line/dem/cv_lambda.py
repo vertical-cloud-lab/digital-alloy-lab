@@ -63,7 +63,20 @@ def one(n):
     h, _ = np.histogram(z["yw"], bins=e, weights=m)
     yc = 0.5 * (e[1:] + e[:-1])
     m_mean, a_line = fit_harmonic(yc, h, 1.0 / lam)
-    _, a_line2 = fit_harmonic(yc, h, 2.0 / lam)
+    a_line2 = fit_harmonic(yc, h, 2.0 / lam)[1] if lam / 2 >= 2.5 else None     # 1 mm bins: no finer than ~2.5 mm
+    # the CV of the exit's flow in windows of bw / v against the line's at bw mm (both before counting noise is taken
+    # out of the line; the exit's 5 ms windows hold ~10-20 parcels, so its CV at 1 mm is mostly that noise too)
+    win = {}
+    for bw in (1, 2, 5, 10):
+        nb = int((tb - ta) * v // bw)
+        if nb < 3:
+            continue
+        te = ta + bw / v * np.arange(nb + 1)
+        mq = np.interp(te, t, mkg) * 1e6
+        dm = np.diff(mq)
+        lc = L.get(f"cv_{bw}mm", {})
+        win[f"{bw}mm"] = dict(exit_cv=float(dm.std() / dm.mean()), line_cv=lc.get("observed"),
+                              line_cv_corrected=lc.get("corrected"), poisson=lc.get("poisson"))
     # the counting noise's floor for a one-frequency fit over these bins (CG parcels, not the real powder)
     n_bin = m_mean / L["parcel_mg"]
     a_noise = math.sqrt(2.0 / len(h)) / math.sqrt(max(n_bin, 1e-9))
@@ -80,7 +93,7 @@ def one(n):
                 lam_mm=lam, q_mean_mg_s=q_mean, mg_per_rev=q_mean * 60 / rpm, a_exit=a_exit, a_exit_2nd=a_exit2,
                 landing_sd_mm=sig, sigma_eff_mm=sig_eff, sigma_eff_is_bound=bool(a_line <= a_noise),
                 a_line=a_line, a_line_2nd=a_line2, a_line_pred=pred, a_noise_floor=a_noise,
-                cv_at_lam_line=a_line / math.sqrt(2), steady_mm=[y0, y1], n_bins=len(h))
+                cv_at_lam_line=a_line / math.sqrt(2), steady_mm=[y0, y1], n_bins=len(h), windows=win)
 
 
 def heap_decay(name):

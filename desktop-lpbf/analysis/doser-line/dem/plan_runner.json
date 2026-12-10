@@ -2,33 +2,23 @@
  "slots": 2,
  "external": [
   [
-   "L2_micro_line",
-   "../out/dem/L2_micro_line.json"
+   "L4_micro_primed_along",
+   "../out/dem/L4_micro_primed_along.json"
   ],
   [
-   "L3_micro_primed",
-   "../out/dem/L3_micro_primed.json"
+   "M2_micro2s_cg8",
+   "../out/dem/M2_micro2s_cg8.json"
   ]
  ],
  "jobs": [
   [
-   "L4_micro_primed_along",
-   "/tmp/venv/bin/python doser_dem.py run cases/L4_micro_primed_along.json --np 2",
-   null
-  ],
-  [
    "H0_sine",
-   "/tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,8 --name H0_sine --np 2",
+   "/tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,12 --name H0_sine --np 2",
    null
   ],
   [
    "S1_g80_low",
    "/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh low --dose 1.8",
-   null
-  ],
-  [
-   "S5_g60_low",
-   "/tmp/venv/bin/python spread_cord.py run --gap 60 --speed 40 --coh low --dose 1.8",
    null
   ],
   [
@@ -42,9 +32,9 @@
    null
   ],
   [
-   "H3_primed",
-   "/tmp/venv/bin/python heap_push.py run --line L3_micro_primed --name H3_primed --np 2",
-   "../out/dem/L3_micro_primed.json"
+   "S5_g60_low",
+   "/tmp/venv/bin/python spread_cord.py run --gap 60 --speed 40 --coh low --dose 1.8",
+   null
   ],
   [
    "M3_micro2s_long",
@@ -52,9 +42,9 @@
    null
   ],
   [
-   "M2_micro2s_cg8",
-   "/tmp/venv/bin/python doser_dem.py run cases/M2_micro2s_cg8.json --np 2",
-   null
+   "H3_primed",
+   "/tmp/venv/bin/python heap_push.py run --line L3_micro_primed --name H3_primed --np 2",
+   "../out/dem/L3_micro_primed.json"
   ],
   [
    "S4_g80_high",
@@ -72,14 +62,14 @@
    "../out/dem/L1_rig_line.json"
   ],
   [
-   "H2_micro",
-   "/tmp/venv/bin/python heap_push.py run --line L2_micro_line --name H2_micro --np 2",
-   "../out/dem/L2_micro_line.json"
-  ],
-  [
    "S6_g100_low",
    "/tmp/venv/bin/python spread_cord.py run --gap 100 --speed 40 --coh low --dose 1.8",
    null
+  ],
+  [
+   "H2_micro",
+   "/tmp/venv/bin/python heap_push.py run --line L2_micro_line --name H2_micro --np 2",
+   "../out/dem/L2_micro_line.json"
   ]
  ]
 }

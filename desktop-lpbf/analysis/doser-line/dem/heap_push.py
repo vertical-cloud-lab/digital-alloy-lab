@@ -32,15 +32,18 @@ CORD_R, CORD_L = 1.5, 57.0
 MG_PER_MM3 = dd.RHO * 1e-3          # AlSi10Mg, mg per mm3 of solid
 
 
-def cord_stl(path, x0, zc, ylo, yhi, n=40):
-    """Cylinder along y (radius CORD_R, mm), end caps included."""
+def cord_stl(path, x0, zc, ylo, yhi, n=24, seg=1.0):
+    """Cylinder along y (radius CORD_R, mm), end caps included, cut into ~seg mm lengths: LIGGGHTS rejects (with no
+    message) the 57 mm long, 0.2 mm wide side triangles of an uncut cylinder."""
     th = np.linspace(0, 2 * np.pi, n + 1)
     ring = np.stack([x0 + CORD_R * np.cos(th), zc + CORD_R * np.sin(th)], -1)
+    ys = np.linspace(ylo, yhi, max(1, int(round((yhi - ylo) / seg))) + 1)
     tris = []
     for i in range(n):
         a0, a1 = ring[i], ring[i + 1]
-        p = [(a0[0], ylo, a0[1]), (a1[0], ylo, a1[1]), (a1[0], yhi, a1[1]), (a0[0], yhi, a0[1])]
-        tris += [(p[0], p[2], p[1]), (p[0], p[3], p[2])]
+        for y0_, y1_ in zip(ys[:-1], ys[1:]):
+            p = [(a0[0], y0_, a0[1]), (a1[0], y0_, a1[1]), (a1[0], y1_, a1[1]), (a0[0], y1_, a0[1])]
+            tris += [(p[0], p[2], p[1]), (p[0], p[3], p[2])]
         tris += [((x0, ylo, zc), (a1[0], ylo, a1[1]), (a0[0], ylo, a0[1]))]
         tris += [((x0, yhi, zc), (a0[0], yhi, a0[1]), (a1[0], yhi, a1[1]))]
     with open(path, "w") as f:
@@ -56,28 +59,31 @@ def cord_stl(path, x0, zc, ylo, yhi, n=40):
         f.write("endsolid cord\n")
 
 
-def synthetic_line(mg_per_mm, amp, period, cg=11.0, length=52.0, seed=3):
-    """Parcels for a ridge along y whose mass per mm is mg_per_mm * (1 + amp sin(2 pi y / period)), packed loose."""
+def synthetic_line(mg_per_mm, amp, period, cg=11.0, length=52.0, seed=3, s=0.6, half_w=4.0):
+    """Parcels for a line whose mass per mm is mg_per_mm * (1 + amp sin(2 pi y / period)), on a loose lattice (spacing
+    s > the largest parcel, so nothing overlaps) 8 mm wide and as tall as each row needs; the settle before the push
+    lets it fall into a ridge at its own angle of repose. (Random placement overlapped, and the overlaps blew a
+    quarter of the parcels out of the box.)"""
     rng = np.random.default_rng(seed)
     fr, dreal = dd.psd_bins()
     d = dreal * cg * 1e-3
     m = MG_PER_MM3 * np.pi / 6 * d ** 3             # mg per parcel
     pn = fr / m
     pn /= pn.sum()
+    xs = np.arange(-half_w + s / 2, half_w, s)
     pts, rad = [], []
-    y = -length / 2
-    while y < length / 2:
-        target = mg_per_mm * (1 + amp * math.sin(2 * math.pi * (y + length / 2) / period))
-        acc = 0.0
+    for yr in np.arange(-length / 2 + s / 2, length / 2, s):
+        target = mg_per_mm * (1 + amp * math.sin(2 * math.pi * (yr + length / 2) / period)) * s
+        acc, layer = 0.0, 0
         while acc < target:
-            k = rng.choice(3, p=pn)
-            # loose triangular ridge: 30 deg flanks around x = 0
-            h = rng.triangular(0, 0, 1) * 2.5
-            x = rng.uniform(-1, 1) * (2.5 - h) / math.tan(math.radians(30)) * 0.9
-            pts.append((x, y + rng.uniform(0, 1.0), 0.5 * d[k] + h))
-            rad.append(0.5 * d[k])
-            acc += m[k]
-        y += 1.0
+            for x in xs:
+                if acc >= target:
+                    break
+                k = rng.choice(3, p=pn)
+                pts.append((x + rng.uniform(-0.01, 0.01), yr + rng.uniform(-0.01, 0.01), 0.35 + layer * s))
+                rad.append(0.5 * d[k])
+                acc += m[k]
+            layer += 1
     return np.array(pts), np.array(rad)
 
 
@@ -118,7 +124,7 @@ def build(name, P, R, gap=0.0, stroke=120.0, v=40.0, E=2.0e5, ndump=24):
     zc = gap + CORD_R
     ylo, yhi = -CORD_L / 2, CORD_L / 2
     cord_stl(os.path.join(wd, "cord.stl"), x_cord0, zc, ylo, yhi)
-    box = (x_cord0 - CORD_R - 2, x_cord0 + stroke + 25, -48.0, 48.0, -0.5, 12.0)
+    box = (x_cord0 - CORD_R - 2, x_cord0 + stroke + 25, -48.0, 48.0, -0.5, 14.0)
     with open(os.path.join(wd, "data.init"), "w") as f:
         f.write("LIGGGHTS data file: doser line on the plate\n\n")
         f.write(f"{len(P)} atoms\n5 atom types\n\n")

@@ -100,7 +100,7 @@ lights and the camera.
 ### 1.3 How far ahead of the blade
 
 The line goes on the well block's margin at x −62, 6 mm before the plate and 19 mm ahead of the parked cord, so
-the heap (~7 mm wide) sits wholly on the block and the cord is moving at speed before it reaches it (the X-LSM150B
+the ridge (~9 mm wide, §2.2) sits wholly on the block and the cord is moving at speed before it reaches it (the X-LSM150B
 reaches 40 mm/s in 0.8 mm at 1,000 mm/s²). The lead only has to clear the cord's clamp (14 mm, above) and keep the
 heap off the plate; 9 mm, as first drawn, would put the heap over the blanks' first 4 mm.
 
@@ -277,7 +277,40 @@ shows) and the line tube's steadier, smaller flow.*
 
 ### 2.2 The line on the moving deck
 
-<!-- LINE -->
+In `line` mode the tube spins, fixed, over a horizontal deck that moves at the bridge's speed 5 mm under the exit (8 mm
+for the rig tube); what lands on the deck is the line. In L1–L3 the deck runs across the tube's tilt; on the bridge
+the tube tilts along the line (its raised end leads), which L4 reproduces.
+
+| case | tube | rpm | deck (mm/s) | tube at the start | deck runs | line (mg/mm) | surge every (mm) | exit's pulse at the surge frequency | CV at 1 / 2 / 5 / 10 mm (counting noise out) | lowest 1 mm / mean | start-up / run-out (mm) | ridge width × height (mm) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| L1 | rig (A2) | 60 | 17.6 | full | across the tilt | 14.9 | 17.6 | 81 % | 34 / 33 / 31 / 19 % | 0.54 | 4 / 10 | 9 × 1.5 |
+| L2 | line tube | 120 | 8 | empty | across the tilt | 32.2 | 2.0 | 6.7 % | 0 / 2 / 2 / 0 % | 0.89 | 14 / 7 | 9 × 2.4 |
+| L3 | line tube | 120 | 20 | primed | across the tilt | <!-- L3 --> |
+| L4 | line tube | 120 | 20 | primed | **along the tilt (the bridge)** | <!-- L4 --> |
+
+*Ridge width: the 5th to 95th percentile of the landed powder across the line. Counting noise: each 1 mm of the
+twin's line holds 200–460 parcels (4.7–7 %); the real powder has 1,331× as many particles, so its own counting noise is
+nil. The CV with it taken out is the twin's estimate of the real line's.*
+
+![L1 and L2](analysis/doser-line/out/dem_line_L1_rig_line_L2_micro_line.png)
+
+*The rig tube's line (L1, top) and the line tube's from empty (L2, bottom): mass per mm along the line, its spectrum
+over the steady stretch (shaded), and the ridge's cross-section.*
+
+The rig tube lays exactly what its flow is: one surge a turn, 81 % amplitude at the exit, 45 % of it still there in
+the line after the powder has landed and slumped. That is an effective blur of σ ≈ 3 mm along the line
+([`dem/cv_lambda.py`](analysis/doser-line/dem/cv_lambda.py)), too little against a 17.6 mm spacing: troughs at half
+the peaks, CV 31 % at 5 mm and 19 % at 10 mm, which would need a dose factor of 2–3 (§1.4).
+
+The line tube's flow hardly pulses. Two starts, a small funnel and a Ø2.5 exit make a steady trickle, 6.7 % amplitude
+at its surge frequency once the funnel has filled, and its line (L2) is even to the twin's counting noise: what is
+left once the noise is taken out is 2 % at 2–5 mm and nothing at 10 mm. What it does have is a slow start from empty:
+the funnel fills over ~5 turns, 14 mm of line at 8 mm/s before it reaches 80 % of the mean. That is why every line
+after a build's first starts from a primed tube (L3, L4: six turns, a 1 s stop, then the line). When the tube stops,
+~46 mg more falls over the next 0.5 s (7 % of a line), so the tube is stopped ~0.2 s before the line's end and the
+bridge carries on.
+
+<!-- LINE34 -->
 
 ### 2.3 Under the cord: the real-size strip
 
