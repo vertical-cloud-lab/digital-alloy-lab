@@ -180,6 +180,21 @@
   "basis": "rate x stroke"
  },
  {
+  "name": "\u00d840 as drawn, 12 V, l = 6",
+  "bed": "d40",
+  "q_mg_mm_s": 87.19469849854602,
+  "stroke_s": 1.6649999999999998,
+  "out_g": 6.448858864663514,
+  "layer_g": 0.06668387292169783,
+  "dose_factor": 96.70792325208755,
+  "overflow_g": 6.382174991741816,
+  "overflow_cm3": 4.558696422672726,
+  "cup_and_slot_cm3": 12.32,
+  "layers_to_fill_cup": 2.7025269633499494,
+  "layers_per_hopper": 6.512780149390269,
+  "basis": "rate x stroke"
+ },
+ {
   "name": "T3, any rate of 5 mg/mm/s for the whole stroke",
   "bed": "t3",
   "q_mg_mm_s": 5.0,

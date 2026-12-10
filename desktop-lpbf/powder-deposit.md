@@ -15,7 +15,8 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
   (Γ 1 mJ/m²; coarse grain l = 6, within 6 % of l = 4). The line is even: no gaps, a CV of 4 % per 4 mm of travel,
   the same a quarter full as half full (+5 %), and it starts 8 mm before the plate. ftctl runs the vibrator for the
   whole stroke, so that is **~7.7 g a stroke for a 0.31 g layer (25×)**. The overflow cup and slot fill in about 4
-  layers, and the hopper is empty after about 23.
+  layers, and the hopper is empty after about 23. The Ø40's lips sit 2 mm up, so it drags out a sheet twice as
+  thick: ~6.5 g a stroke for a 0.07 g layer (~100×).
 - **With the motor off, the slit arches and nothing comes out.** The motor is a valve, not a meter: raised so that
   nothing bridges to the bed, the shaken slit pours at a free-flowing powder's rate (146 mg/mm/s), and no voltage
   sits in between.
@@ -227,6 +228,7 @@ to the layer and pushes the rest ahead of it.
 | `t3_12V_l6_t_end0.5_z_top0.007_t_off0.15` | t3 | 1.0 | 12 V, braked at 0.15 s | 1 | 6 | 0.54 | 17.2 | 10.8 | 0 | 0.24 | 14.5 |
 | `t3_12V_l6_t_end0.6_z_top0.007_t_off0.3` | t3 | 1.0 | 12 V, braked at 0.3 s | 1 | 6 | 0.64 | 21.2 | 17.1 | 5 | 0.75 | 14.5 |
 | `t3_12V_l6_t_end0.4_z_top0.007_gamma_w3` | t3 | 1.0 | 12 V | 3 | 6 | 0.44 | 13.2 | 9.4 | 23 | 0.75 | – |
+| `d40_12V_l6_t_end0.4_z_top0.007` | d40 | 2.0 | 12 V | 1 | 6 | 0.44 | 13.2 | 35.5 | 87 | 1.91 | 10.5 |
 
 *Out of the slit: the mass that has left the hopper by the end of the run, per mm of slit. Late rate: the last
 0.1 s. Sheet top: the sheet's height between the slit and the cord's pile at the end. In this coarse-grained slice
@@ -280,6 +282,11 @@ it all; section 5 does the layer at real size.*
   stroke, 15× a layer. The powder still fills the lip gap and slides under the back lip less readily. So the lot,
   or the day's humidity, moves the dose by up to ~2×, which a dose set by time would need recalibrating for
   (section 8).
+- **The Ø40's hopper lays a sheet twice as thick.** Its MK-08 slot is 3.0 mm wide with its lips 2.0 mm above the
+  powder plane, and at 12 V the bed drags out a sheet 1.9 mm thick: 87 mg per mm of slot per second, close to the 82
+  that the T3's 1.5 mm slit gives with its lips 2 mm up. So the lip gap sets the sheet, not the slot's width. Over
+  the Ø40's 44 mm slot and 67 mm stroke that is ~6.5 g a stroke for a 0.07 g layer, ~100×: the 12 cm³ overflow
+  slot fills in 3 layers and the 30 cm³ hopper empties in about 7.
 
 ## 5. The spread behind it, at real particle size
 
@@ -356,6 +363,7 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 | T3, 12 V, braked at 0.15 s, l = 6 | – | 0.60 | 0.31 | 2.0 | 0.21 | 98 | 292 |
 | T3, 12 V, braked at 0.3 s, l = 6 | – | 0.95 | 0.31 | 3.1 | 0.46 | 45 | 184 |
 | T3, 12 V, Γ 3, l = 6 | 23 | 4.46 | 0.31 | 14.6 | 2.97 | 7 | 39 |
+| Ø40 as drawn, 12 V, l = 6 | 87 | 6.45 | 0.07 | 96.7 | 4.56 | 3 | 7 |
 | T3, any rate of 5 mg/mm/s for the whole stroke | 5 | 0.97 | 0.31 | 3.2 | 0.48 | 43 | 180 |
 | T3, any rate of 10 mg/mm/s for the whole stroke | 10 | 1.95 | 0.31 | 6.4 | 1.17 | 17 | 90 |
 | T3, any rate of 30 mg/mm/s for the whole stroke | 30 | 5.84 | 0.31 | 19.1 | 3.95 | 5 | 30 |
@@ -365,6 +373,8 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
   in about 4 layers, and the hopper is empty after about 23. ftctl's 20-cycle dose test
   (`commission.dose_spread_test`, pass at CV < 15 %) would overflow the cup by its fifth cycle. 6 and 7.5 V change
   that to 18–21×.
+- **The Ø40 as drawn: ~6.5 g per stroke, ~100× its 0.07 g layer** (87 mg/mm/s over a 44.4 mm slot for the
+  66.6 mm stroke). Its 12 cm³ overflow slot fills in 3 layers, and its 30 cm³ hopper lasts about 7.
 - **The whole-stroke numbers assume the outflow holds for the whole stroke.** It held at 39 mg/mm/s for the 29 mm the
   longest run covered, with 30 mg/mm piled against the cord. By the end of a stroke the pile would be ~140 mg per mm
   of cord, ~100 mm² in section: a ridge ~8 mm high filling the space between the cord and the hopper's back wall,
