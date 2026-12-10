@@ -225,6 +225,7 @@ to the layer and pushes the rest ahead of it.
 | `t3_off_l6_t_end0.4_z_top0.007` | t3 | 1.0 | off | 1 | 6 | 0.44 | 13.2 | 1.8 | 0 | – | – |
 | `t3_12V_l6_t_end0.3_z_top0.007_t_stage5` | t3 | 1.0 | 12 V, stage still | 1 | 6 | 0.34 | 0.0 | 3.3 | 3 | – | – |
 | `t3_12V_l6_t_end0.6_z_top0.007_t_off0.3` | t3 | 1.0 | 12 V, braked at 0.3 s | 1 | 6 | 0.64 | 21.2 | 17.1 | 5 | 0.75 | 14.5 |
+| `t3_12V_l6_t_end0.4_z_top0.007_gamma_w3` | t3 | 1.0 | 12 V | 3 | 6 | 0.44 | 13.2 | 9.4 | 23 | 0.75 | – |
 
 *Out of the slit: the mass that has left the hopper by the end of the run, per mm of slit. Late rate: the last
 0.1 s. Sheet top: the sheet's height between the slit and the cord's pile at the end. In this coarse-grained slice
@@ -268,6 +269,11 @@ it all; section 5 does the layer at real size.*
 - **As the hopper empties, the sheet hardly changes.** A quarter full, the slit shakes at 11.6 g instead of 6.7 g,
   and the sheet carries 1.00 mg/mm² (41.5 mg/mm/s) against 0.98 (39.4) half full, +5 % at most. What drifts as the
   hopper empties is the cord's chatter (section 3), not the dose.
+- **A cohesive lot drags out less, but still far too much.** At Γ 3 mJ/m² (a lot like Girnth's, section 2), 12 V,
+  the sheet is thinner (its top at 0.75 mm, against 0.91 at Γ 1) and carries 23 mg/mm/s instead of 39: 4.5 g a
+  stroke, 15× a layer. The powder still fills the lip gap and slides under the back lip less readily. So the lot,
+  or the day's humidity, moves the dose by up to ~2×, which a dose set by time would need recalibrating for
+  (section 8).
 
 ## 5. The spread behind it, at real particle size
 
@@ -342,6 +348,7 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 | T3, motor off, l = 6 | – | 0.10 | 0.31 | 0.3 | 0.00 | – | 1759 |
 | T3, 12 V, stage still, l = 6 | – | 0.18 | 0.31 | 0.6 | 0.00 | – | 958 |
 | T3, 12 V, braked at 0.3 s, l = 6 | – | 0.95 | 0.31 | 3.1 | 0.46 | 45 | 184 |
+| T3, 12 V, Γ 3, l = 6 | 23 | 4.46 | 0.31 | 14.6 | 2.97 | 7 | 39 |
 | T3, any rate of 5 mg/mm/s for the whole stroke | 5 | 0.97 | 0.31 | 3.2 | 0.48 | 43 | 180 |
 | T3, any rate of 10 mg/mm/s for the whole stroke | 10 | 1.95 | 0.31 | 6.4 | 1.17 | 17 | 90 |
 | T3, any rate of 30 mg/mm/s for the whole stroke | 30 | 5.84 | 0.31 | 19.1 | 3.95 | 5 | 30 |

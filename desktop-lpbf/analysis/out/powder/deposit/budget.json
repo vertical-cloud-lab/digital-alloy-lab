@@ -150,6 +150,21 @@
   "basis": "run total"
  },
  {
+  "name": "T3, 12 V, \u0393 3, l = 6",
+  "bed": "t3",
+  "q_mg_mm_s": 22.936015628303128,
+  "stroke_s": 3.5125,
+  "out_g": 4.464787876248465,
+  "layer_g": 0.30505848468324026,
+  "dose_factor": 14.635842307039946,
+  "overflow_g": 4.159729391565225,
+  "overflow_cm3": 2.971235279689447,
+  "cup_and_slot_cm3": 20.49904,
+  "layers_to_fill_cup": 6.899164175966085,
+  "layers_per_hopper": 39.195591112168046,
+  "basis": "rate x stroke"
+ },
+ {
   "name": "T3, any rate of 5 mg/mm/s for the whole stroke",
   "bed": "t3",
   "q_mg_mm_s": 5.0,

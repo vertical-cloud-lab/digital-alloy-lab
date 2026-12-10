@@ -10,6 +10,7 @@
 | T3, motor off, l = 6 | – | 0.10 | 0.31 | 0.3 | 0.00 | – | 1759 |
 | T3, 12 V, stage still, l = 6 | – | 0.18 | 0.31 | 0.6 | 0.00 | – | 958 |
 | T3, 12 V, braked at 0.3 s, l = 6 | – | 0.95 | 0.31 | 3.1 | 0.46 | 45 | 184 |
+| T3, 12 V, Γ 3, l = 6 | 23 | 4.46 | 0.31 | 14.6 | 2.97 | 7 | 39 |
 | T3, any rate of 5 mg/mm/s for the whole stroke | 5 | 0.97 | 0.31 | 3.2 | 0.48 | 43 | 180 |
 | T3, any rate of 10 mg/mm/s for the whole stroke | 10 | 1.95 | 0.31 | 6.4 | 1.17 | 17 | 90 |
 | T3, any rate of 30 mg/mm/s for the whole stroke | 30 | 5.84 | 0.31 | 19.1 | 3.95 | 5 | 30 |
