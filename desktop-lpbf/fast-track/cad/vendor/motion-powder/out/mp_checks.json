@@ -701,5 +701,62 @@
    "ok": true
   }
  ],
- "run_s": 40.6
+ "screws": [
+  {
+   "screw": "M2 button (MK-08c)",
+   "where": "wall A (0.79) into the cord clamp's M2 (MK-08c: thread 3; MK-28c: 2.5)",
+   "length": 3.0,
+   "first_length": 5.0,
+   "engaged": 2.21,
+   "first_engaged": 4.21,
+   "thread": 3.0,
+   "ok": true,
+   "first_ok": false
+  },
+  {
+   "screw": "M2 button (MK-28c)",
+   "where": "wall A (0.79) into the cord clamp's M2 (MK-08c: thread 3; MK-28c: 2.5)",
+   "length": 3.0,
+   "first_length": 4.0,
+   "engaged": 2.21,
+   "first_engaged": 3.21,
+   "thread": 2.5,
+   "ok": true,
+   "first_ok": false
+  },
+  {
+   "screw": "M3 button",
+   "where": "the hopper's end wall (0.79) into the arm's M3 (thread 6)",
+   "length": 6.0,
+   "first_length": 8.0,
+   "engaged": 5.21,
+   "first_engaged": 7.21,
+   "thread": 6.0,
+   "ok": true,
+   "first_ok": false
+  },
+  {
+   "screw": "M3 shcs",
+   "where": "the arm's c'bore floor (8 - 3.4) into the bracket's M3 (thread 6)",
+   "length": 10.0,
+   "first_length": 12.0,
+   "engaged": 5.4,
+   "first_engaged": 7.4,
+   "thread": 6.0,
+   "ok": true,
+   "first_ok": false
+  },
+  {
+   "screw": "M3 shcs",
+   "where": "the foot's c'bore floor (6 - 3.4) into the carriage's top plate, 3.7 thick on a solid block (Zaber drawing X-LSM-E: 3.7; STEP: no hole in the block under the taps)",
+   "length": 6.0,
+   "first_length": 10.0,
+   "engaged": 3.4,
+   "first_engaged": 7.4,
+   "thread": 3.7,
+   "ok": true,
+   "first_ok": false
+  }
+ ],
+ "run_s": 33.3
 }

@@ -19488,7 +19488,7 @@
      "n": 2,
      "kind": "tap",
      "size": "M2",
-     "callout": "M2 x 3 deep thread, tap drill 1.60 x 3.5 - M2 x 5 through hopper wall A",
+     "callout": "M2 x 3 deep thread, tap drill 1.60 x 3.5 - M2 x 3 button head through hopper wall A from inside (2.2 into the thread; #349: x 5 bottomed out and would reach the clamp's outer face)",
      "axis": "+x",
      "pts": [
       [
@@ -19658,7 +19658,7 @@
      "n": 1,
      "kind": "cbore",
      "size": "M3",
-     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the bracket's notch",
+     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the bracket's notch: M3 x 10 SHCS (4.6 under the head, 5.4 into the bracket's 6 of thread; #349: x 12 bottomed out)",
      "axis": "-z",
      "pts": [
       [
@@ -19673,7 +19673,7 @@
      "n": 2,
      "kind": "tap",
      "size": "M3",
-     "callout": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - hopper end wall",
+     "callout": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - hopper end wall: M3 x 6 button heads from inside the hopper (5.2 into the thread; #349: x 8 bottomed out)",
      "axis": "+y",
      "pts": [
       [
@@ -19843,7 +19843,7 @@
      "n": 1,
      "kind": "cbore",
      "size": "M3",
-     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the bracket's notch",
+     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the bracket's notch: M3 x 10 SHCS (4.6 under the head, 5.4 into the bracket's 6 of thread; #349: x 12 bottomed out)",
      "axis": "-z",
      "pts": [
       [
@@ -19858,7 +19858,7 @@
      "n": 2,
      "kind": "tap",
      "size": "M3",
-     "callout": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - hopper end wall",
+     "callout": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - hopper end wall: M3 x 6 button heads from inside the hopper (5.2 into the thread; #349: x 8 bottomed out)",
      "axis": "+y",
      "pts": [
       [
@@ -20081,7 +20081,7 @@
      "n": 4,
      "kind": "cbore",
      "size": "M3",
-     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the X-LSM100B carriage's M3 taps (Zaber STEP: ft_vendor.LSM car_m3), heads 0.4 under the foot top: the shield clears the foot by 2 mm. Long-reach c'bore (61 mm under the upright's top)",
+     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the X-LSM100B carriage's M3 taps (Zaber STEP: ft_vendor.LSM car_m3), heads 0.4 under the foot top: the shield clears the foot by 2 mm. Long-reach c'bore (61 mm under the upright's top). M3 x 6 SHCS, no longer: 2.6 under the head, 3.4 into the carriage's top plate, which is 3.7 thick on a solid block (#349: Zaber's drawing and STEP)",
      "axis": "-z",
      "pts": [
       [
@@ -22925,20 +22925,21 @@
     0.0,
     29.91
    ],
-   "volume_cm3": 15.6,
+   "volume_cm3": 15.21,
    "features": [],
    "holes": [],
    "setups": [],
    "lathe": [],
    "manual": [],
    "tol": [
-    "bends +-1 deg; slot 12 +-0.3 wide; holes +-0.2"
+    "bends +-1 deg; slot 14 +-0.3 wide; holes +-0.2"
    ],
    "notes": [],
    "changes": [
     "v2: 217 x 50 top with a 196.4 x 12 slot, a 30 mm skirt (ft_model)",
     "added: a 10 mm foot along the skirt with 3 x 3.4 holes to the deck (M3)",
     "slot ends full round (R6)",
+    "#349: the slot 14 wide (to yr - 10) with square ends: swept against fab's real bracket (MK-08e / MK-28e), its R6.5 foot fillet rises through the shield to yr - 12.2 (0.14 clear of the old edge) and its corners reached the R6 ends at full travel (0.6 mm3)",
     "FT-1T3: for the X-LSM150B at y 106: 50.8 mm longer than the cube's, the slot 50.8 mm longer (ft_model)"
    ],
    "finish": "as supplied (2B)",
@@ -22966,8 +22967,9 @@
     "slot": {
      "u0": 5.200000000000003,
      "u1": 201.60000000000002,
-     "v0": 36.545,
-     "v1": 48.545
+     "v0": 34.545,
+     "v1": 48.545,
+     "ends": "square"
     },
     "holes": [
      [
@@ -23028,20 +23030,21 @@
     0.0,
     29.91
    ],
-   "volume_cm3": 12.0,
+   "volume_cm3": 11.7,
    "features": [],
    "holes": [],
    "setups": [],
    "lathe": [],
    "manual": [],
    "tol": [
-    "bends +-1 deg; slot 12 +-0.3 wide; holes +-0.2"
+    "bends +-1 deg; slot 14 +-0.3 wide; holes +-0.2"
    ],
    "notes": [],
    "changes": [
     "v2: 166 x 50 top with a 145.6 x 12 slot, a 30 mm skirt (ft_model)",
     "added: a 10 mm foot along the skirt with 3 x 3.4 holes to the deck (M3)",
     "slot ends full round (R6)",
+    "#349: the slot 14 wide (to yr - 10) with square ends: swept against fab's real bracket (MK-08e / MK-28e), its R6.5 foot fillet rises through the shield to yr - 12.2 (0.14 clear of the old edge) and its corners reached the R6 ends at full travel (0.6 mm3)",
     "FT-1T3: the cube's only (FT-1V keeps the X-LSM100B); the box's is MK-12"
    ],
    "finish": "as supplied (2B)",
@@ -23069,8 +23072,9 @@
     "slot": {
      "u0": 5.200000000000003,
      "u1": 150.8,
-     "v0": 36.545,
-     "v1": 48.545
+     "v0": 34.545,
+     "v1": 48.545,
+     "ends": "square"
     },
     "holes": [
      [
@@ -29370,7 +29374,7 @@
      "n": 2,
      "kind": "tap",
      "size": "M2",
-     "callout": "M2 x 2.5 deep thread, tap drill 1.60 x 3.0 - M2 x 4 button heads through wall A from inside the hopper (as MK-08c)",
+     "callout": "M2 x 2.5 deep thread, tap drill 1.60 x 3.0 - M2 x 3 button heads through wall A from inside the hopper (2.2 into the 2.5 thread; #349: x 4 bottomed out)",
      "axis": "-x",
      "pts": [
       [
@@ -29539,7 +29543,7 @@
      "n": 1,
      "kind": "cbore",
      "size": "M3",
-     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the bracket's notch",
+     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the bracket's notch: M3 x 10 SHCS (4.6 under the head, 5.4 into the bracket's 6 of thread)",
      "axis": "-z",
      "pts": [
       [
@@ -29554,7 +29558,7 @@
      "n": 2,
      "kind": "tap",
      "size": "M3",
-     "callout": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - hopper end wall",
+     "callout": "M3 x 6 deep thread, tap drill 2.50 x 8.0 - hopper end wall: M3 x 6 button heads from inside the hopper (5.2 into the thread)",
      "axis": "+y",
      "pts": [
       [
@@ -29775,7 +29779,7 @@
      "n": 4,
      "kind": "cbore",
      "size": "M3",
-     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the X-LSM150B carriage's M3 taps (Zaber STEP), the two rows 19-29 mm behind the upright, so the holder passes beside the 127 mm upright",
+     "callout": "3.4 through, c'bore 6.5 x 3.4 (M3 SHCS) - to the X-LSM150B carriage's M3 taps (Zaber STEP), the two rows 19-29 mm behind the upright, so the holder passes beside the 127 mm upright. M3 x 6 SHCS, no longer: 2.6 under the head, 3.4 into the carriage's top plate, which is 3.7 thick on a solid block (#349: Zaber's drawing and STEP)",
      "axis": "-z",
      "pts": [
       [

@@ -1325,7 +1325,7 @@
   "n_solids": 19,
   "volume_vendor_mm3": 282435.5,
   "volume_ours_mm3": 320011.7,
-  "iou_by_volume": 0.0839,
+  "iou_by_volume": 0.8823,
   "dev_p95_worst_mm": 3.627,
   "dev_max_worst_mm": 9.505,
   "solids": [
@@ -1360,7 +1360,7 @@
     ],
     "vendor_mm3": 235787.7,
     "ours_mm3": 271970.0,
-    "iou": 0.0,
+    "iou": 0.8668,
     "dev_median_mm": 0.001,
     "dev_p95_mm": 2.774,
     "dev_max_mm": 9.505

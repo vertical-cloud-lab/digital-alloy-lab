@@ -48,6 +48,15 @@ R_FIXED = 25.0                     # the M8 cordset's bends (>= 5 x 4.5 mm)
 # centre, clear of the leads and of each other, all within 8.3 mm of the centre
 CUBE_FT_OFFSETS = dict(m8=(-6.0, 0.0), motor=(-3.0, -6.0))
 MOTOR_CABLE_D = 3.0                # the vibration motor's 2-core cable (2 x 0.25 mm2 high-flex PUR, est.)
+# the recoater's screws: (thread, head, length under the head, what it clamps (mm), thread it goes into (mm), where).
+# Lengths chosen so each ends inside its thread (mp_checks.screw_checks); #349 found the first choices bottomed out.
+SCREWS = dict(
+    clamp=("M2", "button", 3.0, 0.79, None, "wall A (0.79) into the cord clamp's M2 (MK-08c: thread 3; MK-28c: 2.5)"),
+    arm_hopper=("M3", "button", 6.0, 0.79, 6.0, "the hopper's end wall (0.79) into the arm's M3 (thread 6)"),
+    arm_bracket=("M3", "shcs", 10.0, 8.0 - 3.4, 6.0, "the arm's c'bore floor (8 - 3.4) into the bracket's M3 (thread 6)"),
+    bracket=("M3", "shcs", 6.0, 6.0 - 3.4, 3.7, "the foot's c'bore floor (6 - 3.4) into the carriage's top plate, 3.7 "
+             "thick on a solid block (Zaber drawing X-LSM-E: 3.7; STEP: no hole in the block under the taps)"),
+)
 SEAL_COLOR = "#1b1b1b"
 
 # designed contacts of the parts added here (ft_checks.JOINTS takes these)
@@ -358,9 +367,10 @@ def _recoater(R, c):
         clamp = _piece("mk08_clamp", "MK-08c").solid.rotate(V(0, 0, 0), V(0, 0, 1), 180).translate(V(-hl / 2, 0, 0))
         zcs, ycs = 6.0 + 3.0, (-12.0, 12.0)         # fab: MK-08a's holes and MK-08c's taps (#349: +-15 -> +-12)
     R.swap("Cord clamp", clamp.translate(Th), "fab's clamp", pid=mk)
-    scr = [MPT.screw("button", "M2", (hx - hl / 2 + SH.T, hy + yy, zbed + zcs), (-1, 0, 0), 4.0) for yy in ycs]
-    R.add(f"Cord-clamp screws, 2 x M2 x 4 button head ({mk})", _comp(scr), C["ss_dark"], mk, "recoater", "recoater",
-          why="fab: through wall A from inside the hopper")
+    Lc = SCREWS["clamp"][2]
+    scr = [MPT.screw("button", "M2", (hx - hl / 2 + SH.T, hy + yy, zbed + zcs), (-1, 0, 0), Lc) for yy in ycs]
+    R.add(f"Cord-clamp screws, 2 x M2 x {Lc:g} button head ({mk})", _comp(scr), C["ss_dark"], mk, "recoater", "recoater",
+          why="fab: through wall A from inside the hopper (#349: M2 x 3; fab's x 4 and x 5 bottomed out)")
     # arm (shortened by the end wall's 0.79: fab's arm starts at the end wall's inside face) and its screws
     if kind == "t3":
         arm = _piece("mk28", "MK-28d").solid
@@ -376,20 +386,23 @@ def _recoater(R, c):
     br = br.translate(V(hx, dy, zbed))
     R.swap("Carriage bracket and arm", _comp([br, arm]), f"fab's bracket ({mk}e) and arm ({mk}d), the arm from the "
            "hopper's end wall's outside face (fab's first arms started at its inside face: 0.79 into the wall)", pid=mk)
-    arm_scr = [MPT.screw("button", "M3", (hx + x_, y_end - SH.T, zbed + z_), (0, 1, 0), 8.0) for x_, z_ in f["screws_A"]]
+    La, Lb = SCREWS["arm_hopper"][2], SCREWS["arm_bracket"][2]
+    arm_scr = [MPT.screw("button", "M3", (hx + x_, y_end - SH.T, zbed + z_), (0, 1, 0), La) for x_, z_ in f["screws_A"]]
     y1a = yr - 14.0
-    arm_scr.append(MPT.screw("shcs", "M3", (hx, y1a - 4.0, zbed + hh - 8.0 + 8.0 - 3.2), (0, 0, -1), 12.0))
-    R.add(f"Arm screws: 2 x M3 x 8 button (hopper), M3 x 12 (bracket) ({mk})", _comp(arm_scr), C["ss_dark"], mk,
-          "recoater", "recoater", why="fab hole tables")
+    arm_scr.append(MPT.screw("shcs", "M3", (hx, y1a - 4.0, zbed + hh - 3.4), (0, 0, -1), Lb))   # fab's c'bore 3.4
+    R.add(f"Arm screws: 2 x M3 x {La:g} button (hopper), M3 x {Lb:g} (bracket) ({mk})", _comp(arm_scr), C["ss_dark"], mk,
+          "recoater", "recoater", why="fab hole tables; lengths to end inside the taps' threads (mp_checks)")
     # the bracket's 4 x M3 into the carriage: the fab's c'bores against the carriage's taps in Zaber's STEP
     import ft_vendor as VEN
     pat = VEN.LSM150["car_m3"]
     rows = (5.0, 15.0) if kind == "t3" else (-5.0, 15.0)
     car = [(x, yr + y) for (x, y) in pat if abs(x) == 15.0 and y in rows]
     car_top = z0 + P["rc_h"]
-    bsc = [MPT.screw("shcs", "M3", (hx + x, y, car_top + 6.0 - 0.4 - 3.0), (0, 0, -1), 10.0) for x, y in car]
-    R.add(f"Bracket screws to the carriage, 4 x M3 x 10 ({mk})", _comp(bsc), C["ss_dark"], mk, "recoater", "recoater",
-          why="fab: c'bored, heads 0.4 under the foot's top")
+    Lk = SCREWS["bracket"][2]
+    bsc = [MPT.screw("shcs", "M3", (hx + x, y, car_top + 6.0 - 0.4 - 3.0), (0, 0, -1), Lk) for x, y in car]
+    R.add(f"Bracket screws to the carriage, 4 x M3 x {Lk:g} ({mk})", _comp(bsc), C["ss_dark"], mk, "recoater", "recoater",
+          why="fab: c'bored, heads 0.4 under the foot's top; x 6 at most: the carriage's top plate is 3.7 thick on a "
+              "solid block (x 10 would bottom on it 3.7 short)")
     c["bracket_holes"] = [(hx + x, y) for x, y in car]
     # stage shield
     sh = _piece("mk12", "MK-12" if not c["cube"] else "MK-12b", "box" if not c["cube"] else "cube").solid
@@ -474,8 +487,10 @@ def _motor_cable(R, c, yr, z0):
     iu = info["radii"].index(info["R_loop"])
     info.update(rmin=rmin, length=length, r_loop_used=min(used[iu], used[iu + 1]))
     c["motor_cable"] = info
+    # group "recoater": ft_checks.recoater_sweep rebuilds it at each hopper position (its loop rolls; the rigid fcl
+    # sweep leaves it out)
     R.add("Vibration motor cable, 2 x 0.25 mm2 high-flex PUR, rolling loop (M3)", cab, M.C["cable"], "M3", "recoater",
-          why=f"loop R {info['R_loop']:.0f} (10 x OD), least bend {rmin:.1f}, {length:.0f} mm")
+          "recoater", why=f"loop R {info['R_loop']:.0f} (10 x OD), least bend {rmin:.1f}, {length:.0f} mm")
 
 
 # --------------------------------------------------------------------------------------------------

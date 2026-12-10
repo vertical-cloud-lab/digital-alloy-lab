@@ -1253,7 +1253,8 @@ def mk08_clamp():
     pc.pocket("cord slot 3.2 x 1.6 along y", box(0.4, 3.6, -hw / 2 - 1, hw / 2 + 1, 1.0, 3.1), (2.0, 0, 3.1),
               axis="+z", tool=5, kind="pocket", note="the cord sits half in it, bonded with RTV")
     pc.hole("A", "tap", "M2", [(0.0, sy, 9.0) for sy in (-12.0, 12.0)], axis="+x", depth=3.5, thread="3",
-            note="M2 x 5 through hopper wall A")
+            note="M2 x 3 button head through hopper wall A from inside (2.2 into the thread; #349: x 5 bottomed "
+                 "out and would reach the clamp's outer face)")
     pc.setup("+Z", face=(2, 13.0), outline=(3, 1.2), label="top up: face, outline")
     pc.setup("-Z", face=(2, -1.5), label="bottom up: face, cord groove")
     pc.setup("-X", label="wall face up: 2 x M2")
@@ -1279,9 +1280,11 @@ def mk08_arm(which="box"):
                pos="part (x, y) = hopper frame; z 0 = arm underside (powder plane + %.0f)" % (hh - 8))
     pc.solid = box(-8, 8, y0, y1, 0, 8)
     pc.hole("A", "cbore", "M3", [(0.0, y1 - 4.0, 8.0)], through=True,
-            note="to the bracket's notch")
+            note="to the bracket's notch: M3 x 10 SHCS (4.6 under the head, 5.4 into the bracket's 6 of thread; #349: "
+                 "x 12 bottomed out)")
     pc.hole("C", "tap", "M3", [(sx, y0, 4.0) for sx in (-4.0, 4.0)], axis="+y", depth=8.0, thread="6",
-            note="hopper end wall")
+            note="hopper end wall: M3 x 6 button heads from inside the hopper (5.2 into the thread; #349: x 8 "
+                 "bottomed out)")
     pc.setup("+Z", face=(2, 8.0), outline=(2, -0.3), label="top up: face, outline through (on parallels, tabs "
                                                              "kept by 0.3 skin), c'bores")
     pc.setup("-Z", face=(2, 0.0), label="bottom up: face to 8.0")
@@ -1327,7 +1330,9 @@ def mk08_bracket():
     car = [(x, yr + y) for (x, y) in VEN.LSM["car_m3"] if abs(x) == 15.0 and y in (-5.0, 15.0)]
     pc.hole("B", "cbore", "M3", [(x, y, z_car + 6.0) for x, y in car], through=True, cbore_tool=9,
             note="to the X-LSM100B carriage's M3 taps (Zaber STEP: ft_vendor.LSM car_m3), heads 0.4 under the foot top: "
-                 "the shield clears the foot by 2 mm. Long-reach c'bore (61 mm under the upright's top)")
+                 "the shield clears the foot by 2 mm. Long-reach c'bore (61 mm under the upright's top). M3 x 6 SHCS, no "
+                 "longer: 2.6 under the head, 3.4 into the carriage's top plate, which is 3.7 thick on a solid block "
+                 "(#349: Zaber's drawing and STEP)")
     pc.setup("+X", face=(2, 20.0), outline=(2, 0.0), label="L profile up (x up): face, outline of the L to x 0",
              hold="bar in the vise, 22 mm out")
     pc.setup("-X", face=(2, 20.0), outline=(2, -0.5), label="flip: face to 40.0 wide, the rest of the outline (20.5)",
@@ -1790,7 +1795,10 @@ def mk12(which="box"):
                pos="part (x, y) = world (x, y); part z 0 = deck top")
     z_top = P["rc_h"] + 8.0                         # ft_model: shield underside 8 over the carriage top (2 over the foot)
     top = box(x0, x1, y0, y1, z_top, z_top + t)
-    top = top.cut(slot_xy(sx0, sx1, yr - 24.0, yr - 12.0, z_top - 1, z_top + 2))
+    # #349: square ends (the full-round ends narrowed the slot where the bracket's corners arrive at full travel) and
+    # 14 wide (yr - 24 .. yr - 10): the bracket's foot-to-upright fillet (R6.5) rises through this plane to y yr - 12.2
+    sly0, sly1 = yr - 24.0, yr - 10.0
+    top = top.cut(box(sx0, sx1, sly0, sly1, z_top - 1, z_top + 2))
     skirt = box(x0, x1, y0 - 1.0, y0 - 1.0 + t, 0, z_top + t)
     foot = box(x0, x1, y0 - 11.0, y0 - 1.0, 0, t)
     s_ = top.fuse(skirt).fuse(foot)
@@ -1803,17 +1811,20 @@ def mk12(which="box"):
     v_top = (y1 - y0) - t
     v_sk = h_sk - 2 * t
     pts = [(0, 0), (W, 0), (W, v_top + ba + v_sk + ba + 10.0 - t), (0, v_top + ba + v_sk + ba + 10.0 - t)]
-    slot_v = (y1 - (yr - 12.0)) - t / 2
+    slot_v = (y1 - sly1) - t / 2
     pc.sheet = dict(thickness=t, k_factor=K_FACTOR, outline=[[round(a, 3), round(b, 3)] for a, b in pts],
-                    slot=dict(u0=sx0 - x0, u1=sx1 - x0, v0=slot_v, v1=slot_v + 12.0),
+                    slot=dict(u0=sx0 - x0, u1=sx1 - x0, v0=slot_v, v1=slot_v + (sly1 - sly0), ends="square"),
                     holes=[[x - x0, v_top + ba + v_sk + ba + 5.0, 3.4] for x in feet],
                     bends=[dict(line="top/skirt", v=round(v_top + ba / 2, 3), angle=90.0, inside_r=t,
                                 allowance=round(ba, 3)),
                            dict(line="skirt/foot", v=round(v_top + ba + v_sk + ba / 2, 3), angle=90.0, inside_r=t,
                                 allowance=round(ba, 3))])
-    pc.tol += ["bends +-1 deg; slot 12 +-0.3 wide; holes +-0.2"]
+    pc.tol += ["bends +-1 deg; slot 14 +-0.3 wide; holes +-0.2"]
     pc.changes += ["v2: %.0f x 50 top with a %.1f x 12 slot, a %.0f mm skirt (ft_model)" % (W, sx1 - sx0, h_sk),
-                   "added: a 10 mm foot along the skirt with 3 x 3.4 holes to the deck (M3)", "slot ends full round (R6)"]
+                   "added: a 10 mm foot along the skirt with 3 x 3.4 holes to the deck (M3)", "slot ends full round (R6)",
+                   "#349: the slot 14 wide (to yr - 10) with square ends: swept against fab's real bracket (MK-08e / "
+                   "MK-28e), its R6.5 foot fillet rises through the shield to yr - 12.2 (0.14 clear of the old edge) and "
+                   "its corners reached the R6 ends at full travel (0.6 mm3)"]
     if box_:
         pc.changes += ["FT-1T3: for the X-LSM150B at y %.0f: %.1f mm longer than the cube's, the slot %.1f mm longer "
                        "(ft_model)" % (yr, 2 * ext, 2 * ext)]
@@ -2772,7 +2783,8 @@ def mk28():
     pc.pocket("cord slot 3.2 x 1.6 along y", box(xc_ - 1.6, xc_ + 1.6, -hw / 2 - 1, hw / 2 + 1, 1.0, 3.1), (xc_, 0, 3.1),
               axis="+z", tool=5, kind="pocket", note="the cord sits half in it, bonded with RTV")
     pc.hole("A", "tap", "M2", [(xw, sy, zcs) for sy in (-20.0, 20.0)], axis="-x", depth=3.0, thread="2.5",
-            note="M2 x 4 button heads through wall A from inside the hopper (as MK-08c)")
+            note="M2 x 3 button heads through wall A from inside the hopper (2.2 into the 2.5 thread; #349: x 4 "
+                 "bottomed out)")
     pc.setup("-X", face=(2, -(xw - 4.0)), outline=(2, -xw - 0.3), label="outer face up: face to 4.0, outline",
              hold="vise on the bar's z edges, on parallels")
     pc.setup("+X", face=(2, xw), label="wall face up: face to 4.00, 2 x M2", hold="vise on the outline")
@@ -2792,9 +2804,10 @@ def mk28():
                blank=blank_box(-9.53, 9.53, y0 - 2, y1 + 2, -0.76, 8.77),
                pos="part (x, y) = hopper frame x, world y; z 0 = arm underside (powder plane + %.0f)" % (hh - 8))
     pc.solid = box(-8, 8, y0, y1, 0, 8)
-    pc.hole("A", "cbore", "M3", [(0.0, y1 - 4.0, 8.0)], through=True, note="to the bracket's notch")
+    pc.hole("A", "cbore", "M3", [(0.0, y1 - 4.0, 8.0)], through=True,
+            note="to the bracket's notch: M3 x 10 SHCS (4.6 under the head, 5.4 into the bracket's 6 of thread)")
     pc.hole("C", "tap", "M3", [(sx, y0, 4.0) for sx in (-4.0, 4.0)], axis="+y", depth=8.0, thread="6",
-            note="hopper end wall")
+            note="hopper end wall: M3 x 6 button heads from inside the hopper (5.2 into the thread)")
     pc.setup("+Z", face=(2, 8.0), outline=(2, -0.3), label="top up: face, outline through, c'bore")
     pc.setup("-Z", face=(2, 0.0), label="bottom up: face to 8.0")
     pc.setup("-Y", label="hopper end up (vise): 2 x M3")
@@ -2826,7 +2839,8 @@ def mk28():
     car = [(x, yr + y) for (x, y) in VEN.LSM150["car_m3"] if abs(x) == 15.0 and y in (5.0, 15.0)]
     pc.hole("B", "cbore", "M3", [(x, y, z_car + 6.0) for x, y in car], through=True,
             note="to the X-LSM150B carriage's M3 taps (Zaber STEP), the two rows 19-29 mm behind the upright, so the "
-                 "holder passes beside the %.0f mm upright" % H)
+                 "holder passes beside the %.0f mm upright. M3 x 6 SHCS, no longer: 2.6 under the head, 3.4 into the "
+                 "carriage's top plate, which is 3.7 thick on a solid block (#349: Zaber's drawing and STEP)" % H)
     pc.setup("+X", face=(2, 20.0), outline=(2, 0.0), label="L profile up (x up): face, outline of the L to x 0",
              hold="bar in the vise, 22 mm out")
     pc.setup("-X", face=(2, 20.0), outline=(2, -0.5), label="flip: face to 40.0 wide, the rest of the outline (20.5)",
@@ -3047,7 +3061,11 @@ def export_dxf(pc, path):
     msp.add_lwpolyline([tuple(q) for q in s["outline"]], close=True)
     for x, y, d in s.get("holes", []):
         msp.add_circle((x, y), d / 2)
-    if s.get("slot"):
+    if s.get("slot") and s["slot"].get("ends") == "square":
+        sl = s["slot"]
+        msp.add_lwpolyline([(sl["u0"], sl["v0"]), (sl["u1"], sl["v0"]), (sl["u1"], sl["v1"]), (sl["u0"], sl["v1"])],
+                           close=True)
+    elif s.get("slot"):
         sl = s["slot"]
         r = (sl["v1"] - sl["v0"]) / 2
         msp.add_line((sl["u0"] + r, sl["v0"]), (sl["u1"] - r, sl["v0"]))

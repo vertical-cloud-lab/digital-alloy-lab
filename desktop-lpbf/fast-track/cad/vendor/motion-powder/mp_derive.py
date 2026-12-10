@@ -321,6 +321,11 @@ def score(key, n_pts=4000):
             vc = fuzzy_common(so, ours).Volume()
         except Exception:  # noqa: BLE001
             vc = float("nan")
+        if not vc > 1e-6:      # the fuzzy boolean returns nothing on some solids (the X-VSR20A's body): the exact one
+            try:
+                vc = so.intersect(ours).Volume()
+            except Exception:  # noqa: BLE001
+                vc = float("nan")
         vu = vv + vo - vc
         vs_, ts_ = ours.tessellate(0.01, 0.1)
         mesh = trimesh.Trimesh(np.array([(v.x, v.y, v.z) for v in vs_]), np.array(ts_), process=False)

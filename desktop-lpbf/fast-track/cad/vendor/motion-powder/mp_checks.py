@@ -201,10 +201,34 @@ def cable_checks(states=(("FT-1", "t3"), ("FT-1", "d40"), ("FT-1V", None))):
     return out, fixed
 
 
+def screw_checks():
+    """the recoater's screws: thread engaged (length less what it clamps) against the thread there is (fab's hole tables;
+    the carriage's 3.7 mm top plate from Zaber), now and as first chosen"""
+    import mp_model as MP
+    import parts as F
+
+    def thread_of(pc, hid):                 # fab's callout: "M2 x 3 deep thread, tap drill ..."
+        import re
+        h = [h for h in pc.holes if h["id"] == hid][0]
+        return float(re.search(r"x ([0-9.]+) deep thread", h["callout"]).group(1))
+    t_clamp = {"MK-08c": thread_of(F.mk08_clamp(), "A"), "MK-28c": thread_of([q for q in F.mk28() if q.pid == "MK-28c"][0], "A")}
+    first = dict(clamp={"MK-08c": 5.0, "MK-28c": 4.0}, arm_hopper=8.0, arm_bracket=12.0, bracket=10.0)
+    rows = []
+    for key, (th, head, L, clamp, thread, where) in MP.SCREWS.items():
+        d = float(th[1:])
+        for pid, avail in (t_clamp.items() if key == "clamp" else [("", thread)]):
+            L0 = first[key][pid] if key == "clamp" else first[key]
+            eng, eng0 = L - clamp, L0 - clamp
+            rows.append(dict(screw=f"{th} {head}" + (f" ({pid})" if pid else ""), where=where, length=L, first_length=L0,
+                             engaged=round(eng, 2), first_engaged=round(eng0, 2), thread=avail,
+                             ok=d <= eng + 1e-6 and eng <= avail - 0.2 + 1e-6, first_ok=eng0 <= avail - 0.2 + 1e-6))
+    return rows
+
+
 def main():
     t0 = time.time()
     cab, fixed = cable_checks()
-    res = dict(holes=hole_checks(), cables=cab, fixed_cables=fixed)
+    res = dict(holes=hole_checks(), cables=cab, fixed_cables=fixed, screws=screw_checks())
     res["run_s"] = round(time.time() - t0, 1)
     od = HERE / "out"
     od.mkdir(exist_ok=True)
@@ -232,6 +256,12 @@ def main():
     for r in res["fixed_cables"]:
         lines.append(f"| {r['state']} | {r['bed'] or ''} | {r['cable']} | {r['least']} ({r['need']}) | "
                      f"{'yes' if r['ok'] else '**no**'} |")
+    lines += ["", "## Screw lengths against their threads (at least 1 x d engaged, at most the thread less 0.2)", "",
+              "| screw | through | length (first) | engaged (first) | thread | ok (first) |", "|---|---|---|---|---|---|"]
+    for r in res["screws"]:
+        lines.append(f"| {r['screw']} | {r['where']} | {r['length']:g} ({r['first_length']:g}) | {r['engaged']} "
+                     f"({r['first_engaged']}) | {r['thread']:g} | {'yes' if r['ok'] else '**no**'} "
+                     f"({'yes' if r['first_ok'] else 'no'}) |")
     lines += ["", f"Run time {res['run_s']} s."]
     (od / "mp_checks.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
