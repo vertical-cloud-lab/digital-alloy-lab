@@ -194,6 +194,8 @@ class Route:
     min_straight: float = 0.0
     length: float = 0.0
     ends: tuple = ()          # (p0, d0, p1, d1): end points and directions out of the route
+    wall: float = 0.0         # tube: its wall (gv_flow.py reads the bore)
+    angles: list = field(default_factory=list)   # tube: each bend's angle, deg (gv_flow.py)
 
 
 def _arc_corner(p0, p1, p2, r):
@@ -217,7 +219,7 @@ def bent_tube(points, od, wall, r_bend, name="", min_r=None, min_straight=0.0, h
     """A rigid tube through the corner points, each corner bent at centerline radius r_bend (a hand bender's die):
     straight lines joined by tangent arcs, swept with the tube's annulus. Raises if two bends overlap."""
     pts = [np.array(p, float) for p in points]
-    segs, straights, radii = [], [], []
+    segs, straights, radii, angles = [], [], [], []
     cur = pts[0]
     tlen = 0.0
     prev_t = 0.0
@@ -235,6 +237,7 @@ def bent_tube(points, od, wall, r_bend, name="", min_r=None, min_straight=0.0, h
             segs.append(cq.Edge.makeLine(V(*cur), V(*a)))
         segs.append(cq.Edge.makeThreePointArc(V(*a), V(*m), V(*b)))
         radii.append(r_bend)
+        angles.append(math.degrees(th))
         tlen += straight + r_bend * th
         cur = b
         prev_t = t
@@ -250,7 +253,7 @@ def bent_tube(points, od, wall, r_bend, name="", min_r=None, min_straight=0.0, h
     inner = [cq.Wire.makeCircle(od / 2 - wall, pl.origin, pl.zDir)] if hollow and wall > 0 else []
     sh = cq.Solid.sweep(outer, inner, path, makeSolid=True, isFrenet=False, mode=None, transitionMode="right")
     return Route(name, sh, od, "tube", r_bend if min_r is None else min_r, radii, straights, min_straight, tlen,
-                 (tuple(pts[0]), tuple(-d0), tuple(pts[-1]), tuple(unit(pts[-1] - pts[-2]))))
+                 (tuple(pts[0]), tuple(-d0), tuple(pts[-1]), tuple(unit(pts[-1] - pts[-2]))), wall, angles)
 
 
 def _perp(d):

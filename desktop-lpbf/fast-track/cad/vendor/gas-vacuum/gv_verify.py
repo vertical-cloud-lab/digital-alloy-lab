@@ -38,16 +38,29 @@ def _load(path):
     return cq.Compound.makeCompound([x for v in s.vals() for x in v.Solids()])
 
 
-def iou(a, b, n=4000, seed=1):
+def _mesh(shape, tol=0.05):
+    """The shape's tessellation as a VTK surface (closed shells, one per solid)."""
+    import pyvista as pv
+    vs, ts = shape.tessellate(tol, 0.2)
+    pts = np.array([(v.x, v.y, v.z) for v in vs])
+    return pv.PolyData(pts, np.hstack([[3, *t] for t in ts]))
+
+
+def _inside(shape, pts):
+    """Which points are inside the shape: VTK's enclosed-points filter on its tessellation (OpenCascade's per-point
+    classifier took minutes a part on the vendors' many-face files)."""
+    import pyvista as pv
+    sel = pv.PolyData(pts).select_enclosed_points(_mesh(shape), tolerance=1e-6, check_surface=False)
+    return np.asarray(sel["SelectedPoints"]).astype(bool)
+
+
+def iou(a, b, n=20000, seed=1):
     ba, bb = a.BoundingBox(), b.BoundingBox()
     lo = np.minimum([ba.xmin, ba.ymin, ba.zmin], [bb.xmin, bb.ymin, bb.zmin])
     hi = np.maximum([ba.xmax, ba.ymax, ba.zmax], [bb.xmax, bb.ymax, bb.zmax])
     rng = np.random.default_rng(seed)
     pts = lo + rng.random((n, 3)) * (hi - lo)
-    sa = [x for x in a.Solids()]
-    sb = [x for x in b.Solids()]
-    ia = np.array([any(s.isInside(cq.Vector(*p), 1e-3) for s in sa) for p in pts])
-    ib = np.array([any(s.isInside(cq.Vector(*p), 1e-3) for s in sb) for p in pts])
+    ia, ib = _inside(a, pts), _inside(b, pts)
     u = (ia | ib).sum()
     return float((ia & ib).sum() / u) if u else float("nan"), int(u)
 
@@ -81,8 +94,8 @@ def main(keys=None):
     OUT.mkdir(exist_ok=True)
     (OUT / "verify.json").write_text(json.dumps(rows, indent=1))
     lines = ["# Our gas and vacuum parts against the vendors' STEP files", "",
-             "Extents and volumes are exact; IoU is estimated from 4,000 points sampled in the union of both bounding "
-             "boxes. `bbox offset` is the largest difference between the two boxes' faces (mm), after moving the "
+             "Extents and volumes are exact; IoU is estimated from 20,000 points sampled in the union of both bounding "
+             "boxes (inside-tests on each part's tessellation). `bbox offset` is the largest difference between the two boxes' faces (mm), after moving the "
              "vendor's file into our frame.", "",
              "| Part | Vendor file | Extents, ours (mm) | Extents, vendor's (mm) | bbox offset | Volume, ours vs vendor's | IoU |",
              "|---|---|---|---|---:|---:|---:|"]

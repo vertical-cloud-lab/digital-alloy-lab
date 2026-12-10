@@ -1,0 +1,82 @@
+[
+ {
+  "part": "mcm_8077K237",
+  "file": "8077K237_Brass Body Compact Solenoid On-Off Valve.STEP",
+  "ours_extents": [
+   41.92,
+   94.01,
+   80.91
+  ],
+  "vendor_extents": [
+   41.91,
+   94.01,
+   80.91
+  ],
+  "bbox_offset_max": 0.0,
+  "ours_volume": 155713.6,
+  "vendor_volume": 145936.7,
+  "volume_diff_pct": 6.7,
+  "iou": 0.881,
+  "iou_points_in_union": 9594
+ },
+ {
+  "part": "mcm_7833K76",
+  "file": "7833K76_High-Pressure Precision Flow-Adjustment Valve.STEP",
+  "ours_extents": [
+   25.4,
+   63.5,
+   46.04
+  ],
+  "vendor_extents": [
+   25.4,
+   63.5,
+   46.04
+  ],
+  "bbox_offset_max": 0.0,
+  "ours_volume": 21282.4,
+  "vendor_volume": 21376.7,
+  "volume_diff_pct": -0.4,
+  "iou": 0.904,
+  "iou_points_in_union": 6070
+ },
+ {
+  "part": "kf25_ring",
+  "file": "4518K63_Fluoroelastomer Rubber O-Ring for 1 Tube OD Quick-Clamp High-Vacuum Fitting.STEP",
+  "ours_extents": [
+   39.16,
+   39.16,
+   7.98
+  ],
+  "vendor_extents": [
+   39.17,
+   39.17,
+   7.98
+  ],
+  "bbox_offset_max": 0.0,
+  "ours_volume": 3238.8,
+  "vendor_volume": 3152.9,
+  "volume_diff_pct": 2.7,
+  "iou": 0.925,
+  "iou_points_in_union": 5364
+ },
+ {
+  "part": "kf25_tee",
+  "file": "4518K21_Quick-Clamp High-Vacuum Fitting.STEP",
+  "ours_extents": [
+   39.88,
+   69.94,
+   100.0
+  ],
+  "vendor_extents": [
+   39.88,
+   69.95,
+   100.03
+  ],
+  "bbox_offset_max": 0.02,
+  "ours_volume": 24081.2,
+  "vendor_volume": 24048.8,
+  "volume_diff_pct": 0.1,
+  "iou": 0.987,
+  "iou_points_in_union": 1738
+ }
+]
