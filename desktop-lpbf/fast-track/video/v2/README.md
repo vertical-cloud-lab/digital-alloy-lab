@@ -116,7 +116,23 @@ orders.
 
 ## Camera check ([PR 266's `video_qa.py`](https://github.com/vertical-cloud-lab/digital-alloy-lab/blob/claude/issue-260-20261113-2332/desktop-lpbf/cad/robotbuild/video_qa.py), [`out/video_qa.json`](out/video_qa.json))
 
-Not run.
+On the narrated MP4's pixels (320 x 180 grey, picture area only). Limits: at most 10 jumps a minute, at most 3 % jump frames, median steady run at least 4 s (where a chapter has more than one jump), at most 15 % of runs under 2 s (where it has six or more), 95th-percentile camera speed at most 1/7 frame width per second.
+
+| Chapter | Seconds | Jumps | Jumps a minute | Jump frames | Median run (s) | Runs under 2 s | Frames with camera motion | p95 camera speed (fw/s) | Result |
+|---|---|---|---|---|---|---|---|---|---|
+| Day 0: the orders go out | 41 | 3 | 4.4 | 0.2 % | 5.7 | 25 % | 4 % | 0.014 | pass |
+| S1: optics bench | 47 | 2 | 2.6 | 0.1 % | 8.7 | 0 % | 2 % | 0.009 | pass |
+| S2: box closed round the beam | 85 | 2 | 1.4 | 0.1 % | 2.7 | 33 % | 0 % | 0.001 | FAIL: median_run_s |
+| FT-0: single tracks | 96 | 3 | 1.9 | 0.1 % | 11.2 | 25 % | 0 % | 0.001 | pass |
+| FT-1: purge-box LPBF on the Ø40 | 107 | 3 | 1.7 | 0.1 % | 16.3 | 25 % | 0 % | 0.003 | pass |
+| FT-1T3: the three-bar plate | 80 | 3 | 2.2 | 0.1 % | 7.8 | 25 % | 0 % | 0.000 | pass |
+| FT-1's planned upgrade: the doser bridge | 21 | 0 | 0.0 | 0.0 % | 21.0 | 0 % | 0 % | 0.000 | pass |
+| FT-1V: the same cassette in a 12 in. vacuum cube, pump-purge | 93 | 2 | 1.3 | 0.1 % | 4.4 | 33 % | 0 % | 0.001 | pass |
+| The step to the full machine (PR 266) | 44 | 1 | 1.4 | 0.1 % | 22.0 | 50 % | 16 % | 0.058 | pass |
+| Milestones and spend | 25 | 1 | 2.4 | 0.1 % | 12.3 | 50 % | 0 % | 0.000 | pass |
+| **Whole video** | 639 | 20 | 1.9 | 0.1 % | 24.5 | 5 % | 2 % | 0.003 | pass |
+
+The whole video and nine chapters pass. **Chapter 2 fails the median-run limit** (2.7 s against 4 s): it opens on a 2.7 s staging shot (four boxes unpacked) before the box shot, and `chapters.txt` rounds each start down to whole seconds, so its window also opens on a sliver of chapter 1. The fix is a longer staging shot, or none, in `story2.py`'s `stage_chapter`. The full machine's 8 s drift is the only camera move (chapter 8: 16 % of its frames move; p95 0.058 frame widths a second, under the 1/7 limit).
 
 ## Narration ([`narration2.py`](narration2.py))
 
