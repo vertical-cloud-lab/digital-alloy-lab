@@ -21,7 +21,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[3] / "cad"))        # desktop-lpbf/cad: the full machine's McMaster-derived parts
 import gv_core as G  # noqa: E402
-from gv_core import GP, Hex, IN, Port, V, box, comp, cone, cyl, fuse, hex_prism, rbox, revolve  # noqa: E402
+from gv_core import GP, Hex, IN, Port, V, box, cone, cyl, fuse, hex_prism, rbox  # noqa: E402
 import vendor_parts as VP  # noqa: E402
 
 # colors (renders)
@@ -346,6 +346,10 @@ def reducing_union(big=0.5, small=0.375, A=48.5, E=7.1, body_af=20.64):
     return GP(f"reducing_union_{big:g}x{small:g}", {"fitting": body}, {"fitting": SS}, ports, hexes)
 
 
+TEE_3 = {0.375: dict(pn="SS-600-3", Ax=30.5, flats=15.9, E=7.1),            # Swagelok MS-01-140 p. 40
+         0.25: dict(pn="SS-400-3", Ax=26.9, flats=12.7, E=4.8)}
+
+
 def union_tee(s=0.75, Ax=41.0, flats=27.0, E=15.8):
     """Union tee (Brennan N2603-12-12-12: Ax 41.0 center to nut back face, D 25.6, body flats 27, H 59.4, Hx 29.7).
     Frame: center at the origin, the run along z (ports 'a' at -Ax facing -z, 'b' at +Ax facing +z), the branch along +y
@@ -397,7 +401,9 @@ MALE_CONN = {  # Brennan N2404 (S2 pp. 4-5): A (nut back face to pipe end), body
     (0.375, 0.25): dict(pn="N2404-06-04-SS", A=40.8, F=16.0, B=14.3, E=7.1),
     (0.75, 0.75): dict(pn="N2404-12-12-SS", A=51.7, F=26.99, B=19.1, E=15.8),
     (0.25, 0.25): dict(pn="N2404-04-04-SS", A=37.9, F=14.29, B=14.3, E=4.8),
-    (0.5, 0.5): dict(pn="N2404-08-08-SS", A=49.0, F=22.23, B=19.1, E=10.4)}
+    (0.5, 0.5): dict(pn="N2404-08-08-SS", A=49.0, F=22.23, B=19.1, E=10.4),
+    (0.375, 0.5): dict(pn="SS-600-1-8", A=46.2, F=22.23, B=19.1, E=7.1),       # Swagelok MS-01-140 p. 17 (B est.)
+    (0.25, 0.125): dict(pn="SS-400-1-2", A=32.8, F=12.7, B=10.0, E=4.8)}        # p. 17: A 1.29 in.; B est.
 
 
 def male_connector(tube=0.375, npt=0.25):
@@ -446,7 +452,9 @@ def cb75():
     sol = sol.cut(cyl(od / 2 + 0.05, (0, 0, -0.5), (0, 0, 1), 17.0)).cut(cyl(od / 2 + 0.05, (0, 0, L - 16.5), (0, 0, 1), 17.0))
     sol = sol.cut(cyl(9.5, (0, 0, 0), (0, 0, 1), L))
     hexes = [Hex("inlet hex", (0, 0, 9.5), (0, 0, 1), af, 19.0), Hex("outlet hex", (0, 0, L - 9.5), (0, 0, 1), af, 19.0)]
-    ports = {"in": Port((0, 0, 0), (0, 0, -1), "npt_f", 0.75), "out": Port((0, 0, L), (0, 0, 1), "npt_f", 0.75)}
+    sol = sol.cut(cyl(NPT[0.125][0] / 2, (0, 25.0 - 9.0, L / 2), (0, 1, 0), 10.0))     # the tap, 1/8 NPT
+    ports = {"in": Port((0, 0, 0), (0, 0, -1), "npt_f", 0.75), "out": Port((0, 0, L), (0, 0, 1), "npt_f", 0.75),
+             "tap": Port((0, 25.0, L / 2), (0, 1, 0), "npt_f", 0.125)}
     return GP("cb75", {"valve": sol}, {"valve": BRASS}, ports, hexes)
 
 
@@ -652,7 +660,7 @@ def asco_8262():
     b = {}
     body = box(-16.0, 16.0, -16.0, 16.0, 0, 30.0)
     for sx in (-1, 1):
-        body = body.cut(cyl(5.55, (sx * 16.01, 0, 10.7), (-sx, 0, 0), 12.0))
+        body = body.cut(cyl(NPT[0.25][0] / 2 + 0.05, (sx * 16.01, 0, 10.7), (-sx, 0, 0), 12.0))   # 1/4 NPT, tapped
     for x in (-8.45, 8.45):
         body = body.cut(cyl(1.75, (x, 0, -0.01), (0, 0, 1), 8.0))
     b["body"] = body
@@ -704,6 +712,8 @@ def ao3000():
     b["valves_fittings"] = fuse([valve, fit_in, fit_out])
     b["cord_grips"] = fuse([fuse([cyl(9.0, (-W / 2 + 27.0, Dp, Hh - z), (0, 1, 0), 14.0),
                                   cyl(5.0, (-W / 2 + 27.0, Dp + 14.0, Hh - z), (0, 1, 0), 30.0)]) for z in (140.0, 209.0)])
+    b["valves_fittings"] = b["valves_fittings"].cut(cyl(3.23, (-W / 2 + 8.0 - 1.0, Dp + 30.0, 52.0), (1, 0, 0), 16.4)).cut(
+        cyl(3.23, (xs + 46.0 + 1.0, Dp + 30.0, 52.0), (-1, 0, 0), 16.4))            # the 1/4 in. tube's bores to its stop
     colors = dict(enclosure=LIGHT, lid_hinges=GRAY, handle=DARK, display="#2f4f4f", overlay="#5b7fa3",
                   sensor_housing=SS, valves_fittings=SS, cord_grips=BLACK)
     ports = {"in": Port((-W / 2 + 8.0, Dp + 30.0, 52.0), (-1, 0, 0), "tube", 0.25),
@@ -1024,3 +1034,50 @@ def breather():
               hex_prism(14.29, 5.0, (0, 0, 10.0), (0, 0, 1)), cyl(8.0, (0, 0, 15.0), (0, 0, 1), 18.0)])
     return GP("breather", {"filter": s}, {"filter": BRASS_D},
               {"npt": Port((0, 0, 0), (0, 0, -1), "npt_m", 0.25)}, [Hex("hex", (0, 0, 12.5), (0, 0, 1), 14.29, 5.0)])
+
+
+src("hex_nipple", vendor="McMaster-Carr", pn="50785K class (brass hex reducing nipple, 3/4 x 1/2 NPT)", grade="D",
+    read="2026-12-10", url="https://www.mcmaster.com/50785K/", price="< $15",
+    dims="1-1/16 in. hex x 6 long; 3/4 NPT end 18 long, 1/2 NPT end 18 long (estimate, ASME B1.20.1 thread lengths)",
+    license="not read")
+
+
+def hex_nipple(big=0.75, small=0.5, Lb=18.0, Ls=18.0, hex_af=27.0, hex_h=6.0):
+    """Frame: the big end's face at z 0 ('big', facing -z), the hex, the small end's face at z Lb + hex_h + Ls ('small',
+    facing +z)."""
+    ob, os_ = NPT[big][0], NPT[small][0]
+    a = cone(ob / 2 - Lb / 32.0, ob / 2, (0, 0, 0), (0, 0, 1), Lb)
+    h = hex_prism(hex_af, hex_h, (0, 0, Lb), (0, 0, 1))
+    c = cone(os_ / 2, os_ / 2 - Ls / 32.0, (0, 0, Lb + hex_h), (0, 0, 1), Ls)
+    L = Lb + hex_h + Ls
+    s = fuse([a, h, c]).cut(cyl(7.0, (0, 0, -1), (0, 0, 1), L + 2))
+    return GP("hex_nipple", {"nipple": s}, {"nipple": BRASS},
+              {"big": Port((0, 0, 0), (0, 0, -1), "npt_m", big), "small": Port((0, 0, L), (0, 0, 1), "npt_m", small)},
+              [Hex("hex", (0, 0, Lb + hex_h / 2), (0, 0, 1), hex_af, hex_h)])
+
+
+src("hepa_cradle", vendor="made (6061)", pn="(drawn here)", grade="made", read="2026-12-10", url="", price="< $30",
+    dims="our design: a 6.35 mm base and two V blocks under the lying 5169K72's can", license="ours")
+
+
+def hepa_cradle(he, zb):
+    """Two V blocks on a base plate under a lying 5169K72 (he: the placed housing), on the bench at zb."""
+    bb = he.bodies["housing"].BoundingBox()
+    ax_x = bb.xlen > bb.ylen
+    c = bb.center
+    r = min(bb.ylen, bb.zlen) / 2 if ax_x else min(bb.xlen, bb.zlen) / 2
+    L = bb.xlen if ax_x else bb.ylen
+    blocks = []
+    for f in (-0.3, 0.3):
+        if ax_x:
+            x0 = c.x + f * L
+            blk = box(x0 - 6.0, x0 + 6.0, c.y - r - 8.0, c.y + r + 8.0, zb + 6.35, bb.zmin + r * 0.6)
+            blk = blk.cut(cyl(r + 0.5, (x0 - 7.0, c.y, c.z), (1, 0, 0), 14.0))
+        else:
+            y0 = c.y + f * L
+            blk = box(c.x - r - 8.0, c.x + r + 8.0, y0 - 6.0, y0 + 6.0, zb + 6.35, bb.zmin + r * 0.6)
+            blk = blk.cut(cyl(r + 0.5, (c.x, y0 - 7.0, c.z), (0, 1, 0), 14.0))
+        blocks.append(blk)
+    w = (L * 0.8, 2 * r + 16.0) if ax_x else (2 * r + 16.0, L * 0.8)
+    base = box(c.x - w[0] / 2, c.x + w[0] / 2, c.y - w[1] / 2, c.y + w[1] / 2, zb, zb + 6.35)
+    return GP("hepa_cradle", {"cradle": fuse([base] + blocks)}, {"cradle": ALU}, {}, [])

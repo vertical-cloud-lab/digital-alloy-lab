@@ -1,0 +1,603 @@
+"""Where the gas, vacuum and atmosphere-sensing parts go in each state of the fast-track model (issue #351).
+
+ft_model.build() calls these in place of the envelopes and bare pipes it drew before. Every part is a GP from
+gv_parts.py placed by its ports; every tube is bent at the radius of the bender that makes it (Swagelok MS-HTB-4T
+14.2, -6T 23.9, -8 38.1 mm; bench top 55.9 for 3/4 in.) and keeps the straight length a tube fitting needs from its end
+to the start of a bend (Swagelok: 20.6, 23.8, 30.2, 31.8 mm for 1/4, 3/8, 1/2, 3/4 in.); hoses keep their makers' minimum
+bend radius. Each layout returns a Layout: the (name, shape, color, pid, sub) rows for ft_model's add(), the routes for
+the bend check and the placed parts (with their wrench flats) for the wrench check (gv_checks.py).
+
+The layout (world mm, ft_model's frame: +x the recoat direction, +y to the back, z 0 the powder plane in the box):
+- Feed: the left wall takes a 3/8 in. bulkhead union at y -87.8, z 8. FT-1T3's 3/8 in. tube is bonded in MK-27a's
+  Ø9.6 socket (as the fab drills it), runs back to y -87.8 on a 23.9 bend and straight to the bulkhead. The Ø40's
+  1/4 in. tube (MK-11a) goes in through an SS-400-R-6 reducer. Outside, 3/8 in. tube to the gas panel.
+- Exhaust (box): MK-27c's two end ports are Ø9.6 plain bores, so each takes a 3/8 in. stub bonded in, and an
+  SS-810-6-6 union to 1/2 in. The right line runs straight to a 1/2 in. bulkhead in the right wall at the port's own
+  axis (y 54.25, z 8.5). The left line can't reach the right wall: a 1/2 in. U-turn needs 76 mm and the carriage
+  bracket's sweep (y 84-92 to x 96.5) leaves 23 mm behind the collector, so it turns back at x -170 and leaves through
+  a 1/2 in. bulkhead in the back wall. Outside, both meet in the 3/4 in. union tee (two N2406-08-12 reducers) at
+  (275, 260), clear of the right posts, the right diagonal brace and the T-slot rail; the tee's branch points down
+  and carries the N2404-12-12 and the CB75 (flow down), and a 3/4 x 1/2 hex nipple puts the HEPA housing, lying on a
+  cradle on the bench, straight on the CB75's outlet. G-06 (an OX-6) faces the HEPA's discharge. The AO 3000 sits on
+  the bench behind the box and samples the CB75's 1/8 NPT tap through 1/4 in. PTFE and the trace-cell isolation valve
+  (G-04).
+- Argon: the gas panel stands on the bench's front-left (front face y -300, x -760..-380): FT-1's RMC-104 on its
+  face, G-01 on the main line, G-02 and the needle valve in a bypass, G-03 (vent) teed in after them, G-07 on the face.
+  3/8 in. tube from the panel past the front-left post to the left wall's bulkhead. The cylinders stand on the floor
+  left of the bench in a strut rack: FT-1 two size 300s on the Harris header with the 25GX; FT-0 and FT-1V one with the
+  78595A5 on its valve. An inert-gas hose to the panel.
+- FT-1V: argon in and exhaust out through KF25 tube feedthroughs on the cube's right plate; the pump on the left plate
+  through the 4123K45 valve and the 3497N23 bellows; the PVG-500 on a KF25-KF16 reducer; the two 9C-K25 on the back.
+"""
+from __future__ import annotations
+
+import pathlib
+import sys
+from dataclasses import dataclass, field
+
+import cadquery as cq
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import gv_core as G  # noqa: E402
+import gv_parts as GP_  # noqa: E402
+from gv_core import box, cyl, unit  # noqa: E402
+from gv_core import fuse as fuse_  # noqa: E402
+
+V = cq.Vector
+TUBE_C = "#c5ccd3"               # 304 tube
+HOSE_C = "#3a4048"
+BEND_R = {0.25: 14.2, 0.375: 23.9, 0.5: 38.1, 0.75: 55.9}      # bender centerline radii
+MIN_L = {0.25: 20.6, 0.375: 23.8, 0.5: 30.2, 0.75: 31.8}       # tube end to the start of a bend (tube fittings)
+OD = {k: v["od"] for k, v in GP_.TUBE.items()}
+D_STOP = {k: v["D"] for k, v in GP_.TUBE.items()}             # nut back face to the tube stop
+
+# where the box's bulkheads go (world; the box is the same in S2, FT-0 and FT-1)
+FEED = dict(y=-87.8, z=8.0, s=0.375)                           # left wall
+EXH1 = dict(y=54.25, z=8.5, s=0.5)                             # right wall, on MK-27c's right port's axis
+EXH2 = dict(x=-170.0, z=8.5, s=0.5)                            # back wall
+TEE = dict(x=275.0, y=260.0, z=8.5)                            # outside: the 3/4 in. union tee
+RUN2_Y = 385.0                                                 # outside: the left line's run behind the box
+AO_AT = (-60.0, 255.0)                                         # AO 3000 on the bench behind the box, front -y
+PANEL = dict(x0=-760.0, y=-300.0)                              # gas panel: front face at y -300, x -760..-380
+
+
+# Contacts by design (ft_checks' JOINTS: a substring of each name and why): threads made up in their ports, stubs in
+# their fittings, a tube's end bonded in a socket, and the bodies of one bought part.
+JOINTS = [
+    ("Exhaust branches", "Exhaust collector", "3/8 in. stub bonded in the collector's end port"),
+    ("Argon feed tube", "Slot nozzle", "tube bonded in the nozzle's feed socket"),
+    ("Exhaust hose to the HEPA", "Exhaust collector", "tube on the collector's back"),
+    ("Exhaust hose to the HEPA", "Well block", "tube on the collector's back, flush with the block's"),
+    ("Exhaust tee", "Exhaust tee", "reducer stubs in the tee's ports"),
+    ("Exhaust male connector", "Exhaust check valve", "3/4 NPT made up"),
+    ("Exhaust hex reducing nipple", "Exhaust check valve", "3/4 NPT made up"),
+    ("Exhaust hex reducing nipple", "Exhaust HEPA housing", "1/2 NPT in the housing's inlet"),
+    ("Exhaust HEPA housing", "Exhaust HEPA housing", "bodies of one part"),
+    ("Exhaust HEPA housing", "Exhaust HEPA cradle", "housing resting in its V blocks"),
+    ("Trace sample: tap fitting", "Exhaust check valve", "1/8 NPT in the tap"),
+    ("Trace sample: G-04's fittings", "Trace-cell isolation valve G-04", "1/4 NPT made up"),
+    ("Trace-cell isolation valve G-04", "Trace-cell isolation valve G-04", "bodies of one part"),
+    ("Trace sample line", "Trace sample: tap fitting", "tube in the fitting"),
+    ("Trace sample line", "Trace sample: G-04's fittings", "tube in the fitting"),
+    ("Trace sample: 1/4 in. 316 tube", "Trace O2 analyzer", "tube in the analyzer's inlet fitting"),
+    ("Trace O2 analyzer", "Trace O2 analyzer", "bodies of one part"),
+    ("percent O2 transmitter G-06", "percent O2 transmitter G-06", "bodies of one part"),
+    ("percent O2 transmitter G-06", "OX-6 stand", "box screwed to its stand"),
+    ("Room O2 monitor G-07", "Room O2 monitor G-07", "bodies of one part"),
+    ("Room O2 monitor G-07", "Gas panel: 1/4 in. 6061 plate", "box screwed to the panel"),
+    ("Gas panel: argon flowmeter", "Gas panel: argon flowmeter", "bodies of one part"),
+    ("Gas panel: argon flowmeter", "Gas panel: RMC-104", "1/2 NPT made up in its ports"),
+    ("Gas panel: argon flowmeter", "Gas panel: 1/4 in. 6061 plate", "flowmeter screwed to the panel's face"),
+    ("G-01", "G-01", "the valve's bodies and its 1/4 NPT fittings"),
+    ("G-02", "G-02", "the valve's bodies and its 1/4 NPT fittings"),
+    ("G-03", "G-03", "the valve's bodies, its fitting and the breather"),
+    ("needle valve", "needle valve", "the valve's bodies and its 1/4 NPT fittings"),
+    ("Gas panel: inlet", "Gas panel: inlet", "1/4 NPT made up in the coupling"),
+    ("Gas panel: valve brackets", "Gas panel: 1/4 in. 6061 plate", "screwed to the plate"),
+    ("size 300 cylinder 1", "size 300 cylinder 1", "bodies of one part"),
+    ("size 300 cylinder 2", "size 300 cylinder 2", "bodies of one part"),
+    ("size 300 cylinder", "pigtail", "CGA 580 nut on the valve's outlet"),
+    ("size 300 cylinder", "78595A5", "CGA 580 nut on the valve's outlet"),
+    ("78595A5", "78595A5", "bodies of one part"),
+    ("Harris two-cylinder header", "Harris two-cylinder header", "bodies of one part"),
+    ("Harris two-cylinder header", "pigtail", "CGA 580 nut on the header's inlet"),
+    ("Harris two-cylinder header", "header outlet adapter", "NPS thread in the header's outlet"),
+    ("25GX", "25GX", "bodies of one part"),
+    ("25GX", "header outlet adapter", "CGA 580 nut on the adapter"),
+    ("Harris two-cylinder header", "cylinder rack", "header bracket bolted to the crossbar"),
+    ("Argon feed line", "Gas panel", "tube in the panel's outlet fitting"),
+    ("Argon feed line", "Argon feed bulkhead", "tube in the bulkhead"),
+    ("FT-1V", "FT-1V", "KF joints, threads and bodies of one part"),
+    ("FT-1V", "KF-25 ports", "KF joint on the cube's port"),
+    ("FT-1V", "Cube right plate", "feedthrough tube through the plate's port"),
+    ("FT-1V", "Cube left plate", "feedthrough through the plate's port"),
+    ("FT-1V", "Cube back plate", "feedthrough through the plate's port"),
+    ("FT-1V", "Slot nozzle", "tube bonded in the nozzle's feed socket"),
+    ("FT-1V", "Exhaust collector", "tube on the collector's back"),
+    ("FT-1V", "Well block", "tube on the collector's back, flush with the block's"),
+]
+
+
+@dataclass
+class Layout:
+    rows: list = field(default_factory=list)        # (name, shape, color, pid, sub)
+    routes: list = field(default_factory=list)      # (name, Route)
+    gps: list = field(default_factory=list)         # (name, GP placed)
+    notes: list = field(default_factory=list)
+
+    def part(self, label, gp, pid, sub="gas"):
+        self.gps.append((label, gp))
+        for nm, s, c in gp.parts(label):
+            self.rows.append((nm, s, c, pid, sub))
+        return gp
+
+    def route(self, label, r, pid, color=TUBE_C, sub="gas"):
+        self.routes.append((label, r))
+        self.rows.append((label, r.shape, color, pid, sub))
+        return r
+
+    def add(self, other):
+        self.rows += other.rows
+        self.routes += other.routes
+        self.gps += other.gps
+        self.notes += other.notes
+        return self
+
+
+# --------------------------------------------------------------------------------------------------
+# Small helpers
+# --------------------------------------------------------------------------------------------------
+def tube_end(port, s=None):
+    """Where a tube's end sits when it is bottomed in a tube-fitting port (the port's face is the nut's back face)."""
+    s = port.size if s is None else s
+    return tuple(np.array(port.p) - np.array(port.d) * D_STOP[s])
+
+
+def stub_into(gp, pname, port):
+    """Place gp so that its stub (port pname, kind 'stub') is bottomed in a tube-fitting port."""
+    s = gp.ports[pname].size
+    return gp.at_port(pname, tube_end(port, s), tuple(-np.array(port.d)))
+
+
+def npt_into(gp, pname, port, roll=0.0, up=(0, 0, 1)):
+    """Place gp so that its male pipe thread (port pname) is made up in a female port (L1 + ~3 turns)."""
+    e = GP_.npt_engage(port.size)
+    p = tuple(np.array(port.p) - np.array(port.d) * e)
+    return gp.at_port(pname, p, tuple(-np.array(port.d)), roll, up)
+
+
+def face_to(gp, pname, port, roll=0.0, up=(0, 0, 1)):
+    """Place gp with its port pname's face on port's face, facing it (CGA nuts, KF faces)."""
+    return gp.at_port(pname, port.p, tuple(-np.array(port.d)), roll, up)
+
+
+def tube(label, pts, s, lay, pid, check_ends=True):
+    """A bent tube of size s through pts (the end points are tube ends inside their fittings)."""
+    w = GP_.TUBE_WALL[s]
+    r = G.bent_tube(pts, OD[s], w, BEND_R[s], label, min_straight=MIN_L[s] if check_ends else 0.0)
+    return lay.route(label, r, pid)
+
+
+def bulkhead(s, wall_p, out_d, panel_t=1.905):
+    """A bulkhead union through a wall: wall_p the wall's inner face on the hole's axis, out_d the outward normal."""
+    out_d = unit(out_d)
+    up = (0, 0, 1) if abs(out_d[2]) < 0.9 else (1, 0, 0)
+    g = GP_.bulkhead_union(s, panel_t)
+    # local z = outward; local origin = the inner face
+    zl = out_d
+    xl = np.array(up, float) - zl * (np.array(up, float) @ zl)
+    return g.placed(tuple(wall_p), tuple(unit(xl)), tuple(zl))
+
+
+def box_hole_cuts(x0, x1, y1, t):
+    """The box's bulkhead holes (S2 on): 3/8 in. feed in the left wall, 1/2 in. exhaust in the right and back walls,
+    each the size Brennan's table gives for its bulkhead (Ø14.6, Ø19.5)."""
+    hf, he = GP_.BULKHEAD[0.375]["hole"] / 2, GP_.BULKHEAD[0.5]["hole"] / 2
+    return [cyl(hf, (x0 - t - 1, FEED["y"], FEED["z"]), (1, 0, 0), t + 2),
+            cyl(he, (x1 - 1, EXH1["y"], EXH1["z"]), (1, 0, 0), t + 2),
+            cyl(he, (EXH2["x"], y1 - 1, EXH2["z"]), (0, 1, 0), t + 2)]
+
+
+def t3_feed_socket(zbed, y_face=-60.0, depth=6.0):
+    """MK-27a's feed socket: Ø9.6 x 6 at the boss's face (fab setup MK-27a_D), for the 3/8 in. feed tube bonded in."""
+    return cyl(4.8, (0.0, y_face - 1.0, zbed + 8.0), (0, 1, 0), depth + 1.0)
+
+
+# --------------------------------------------------------------------------------------------------
+# Inside the box: the bulkheads (all box states) and each bed's lines
+# --------------------------------------------------------------------------------------------------
+def box_bulkheads(x0, x1, y1, t):
+    lay = Layout()
+    bf = bulkhead(0.375, (x0, FEED["y"], FEED["z"]), (-1, 0, 0), t)
+    lay.part("Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)", bf, "G3b")
+    b1 = bulkhead(0.5, (x1, EXH1["y"], EXH1["z"]), (1, 0, 0), t)
+    lay.part("Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS)", b1, "G3b")
+    b2 = bulkhead(0.5, (EXH2["x"], y1, EXH2["z"]), (0, 1, 0), t)
+    lay.part("Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS)", b2, "G3b")
+    return lay, bf, b1, b2
+
+
+def t3_inside(zbed, bf, b1, b2, col_x=73.5, col_y=54.25, col_z=8.5):
+    """FT-1T3: the feed from MK-27a's socket to the left wall; both collector ports to their bulkheads."""
+    lay = Layout()
+    zf = zbed + 8.0
+    yb = FEED["y"]
+    p_in = tube_end(bf.ports["in"])
+    tube("Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket", [
+        (0.0, -54.0, zf), (0.0, yb, zf), p_in], 0.375, lay, "G3b", check_ends=False)
+    zc = zbed + col_z
+    for sgn, side in ((1, "right"), (-1, "left")):
+        ru = GP_.reducing_union(0.5, 0.375)
+        x_small = sgn * (col_x + 1.0)
+        ru = ru.at_port("small", (x_small, col_y, zc), (-sgn, 0, 0))
+        lay.part(f"Exhaust line, {side}: SS-810-6-6 reducing union, 3/8 x 1/2 in.", ru, "G3b")
+        tube(f"Exhaust branches: {side} port's 3/8 in. stub, bonded in MK-27c", [
+            (sgn * (col_x - 6.0), col_y, zc), tube_end(ru.ports["small"])], 0.375, lay, "G3b", check_ends=False)
+        if sgn > 0:
+            tube("Exhaust line, right: 1/2 in. x 0.035 304 to bulkhead 1", [
+                tube_end(ru.ports["big"]), tube_end(b1.ports["in"])], 0.5, lay, "G3b")
+        else:
+            p0 = tube_end(ru.ports["big"])
+            p1 = tube_end(b2.ports["in"])
+            tube("Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2", [
+                p0, (EXH2["x"], col_y, zc), p1], 0.5, lay, "G3b")
+    return lay
+
+
+def d40_inside(zbed, bf, b1, b2):
+    """FT-0 and FT-1's Ø40 (and Ø25) bed: MK-11's 1/4 in. feed through an SS-400-R-6 into the 3/8 in. bulkhead; the
+    collector's 3/8 in. tube to an SS-810-6-6 and 1/2 in. tube to bulkhead 1; bulkhead 2 capped inside."""
+    lay = Layout()
+    rd = stub_into(GP_.tube_reducer_small(), "stub", bf.ports["in"])
+    lay.part("Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead", rd, "G3")
+    pe = tube_end(rd.ports["nut"])
+    zf = zbed + 4.0
+    tube("Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket)", [
+        (0.0, -46.0, zf), (0.0, FEED["y"], zf), (-120.0, FEED["y"], zf), pe], 0.25, lay, "G3", check_ends=False)
+    zc = zbed + 5.0
+    ru = GP_.reducing_union(0.5, 0.375).at_port("small", (92.0, EXH1["y"], EXH1["z"]), (-1, 0, 0))
+    lay.part("Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.", ru, "G3")
+    tube("Exhaust hose to the HEPA: 3/8 in. x 0.035 304 tube from MK-11b's back to the union", [
+        (0.0, 40.0, zc), (0.0, 70.0, zc), (40.0, 70.0, zc), (70.0, EXH1["y"], EXH1["z"]),
+        tube_end(ru.ports["small"])], 0.375, lay, "G3", check_ends=False)
+    tube("Exhaust line: 1/2 in. x 0.035 304 to bulkhead 1", [tube_end(ru.ports["big"]), tube_end(b1.ports["in"])],
+         0.5, lay, "G3")
+    cap = GP_.tube_cap(0.5).at_port("tube", b2.ports["in"].p, tuple(-np.array(b2.ports["in"].d)))
+    lay.part("Exhaust bulkhead 2 capped inside (Swagelok SS-810-C)", cap, "G3")
+    return lay
+
+
+# --------------------------------------------------------------------------------------------------
+# Outside the box: the exhaust tee, CB75, barb, hose and HEPA; the trace sample; the feed to the panel
+# --------------------------------------------------------------------------------------------------
+def tee_at(s, c, run_dir, branch_dir):
+    """A union tee centered at c, its run along run_dir ('b' that way, 'a' the other), its branch along branch_dir."""
+    z = unit(run_dir)
+    y = unit(branch_dir)
+    x = np.cross(y, z)
+    if s in GP_.TEE_3:
+        d = GP_.TEE_3[s]
+        g = GP_.union_tee(s, Ax=d["Ax"], flats=d["flats"], E=d["E"])
+    else:
+        g = GP_.union_tee(s)
+    return g.placed(tuple(c), tuple(x), tuple(z))
+
+
+def box_exhaust_outside(zb, b1, b2):
+    """Both lines to the 3/4 in. tee behind the box's right end, its branch down: N2404-12-12, the CB75 (flow down) and
+    a 3/4 x 1/2 hex nipple into the HEPA housing, which lies on a cradle on the bench, its outlet toward -x. (No 1 in.
+    hose: the CB75 to HEPA run is 30 mm, so the hose and its barbs drop out.) The AO 3000 samples the CB75's 1/8 NPT
+    tap through G-04; the second OX-6 (G-06) watches the HEPA's discharge."""
+    lay = Layout()
+    zt = TEE["z"]
+    tee = tee_at(0.75, (TEE["x"], TEE["y"], zt), (0, 1, 0), (0, 0, -1))
+    lay.part("Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)", tee, "G3b")
+    ra = stub_into(GP_.tube_reducer(0.5, 0.75), "stub", tee.ports["a"])
+    rb = stub_into(GP_.tube_reducer(0.5, 0.75), "stub", tee.ports["b"])
+    lay.part("Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)", ra, "G3b")
+    lay.part("Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)", rb, "G3b")
+    p1 = tube_end(b1.ports["out"])
+    pa = tube_end(ra.ports["nut"])
+    tube("Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee", [
+        p1, (TEE["x"], p1[1], zt), pa], 0.5, lay, "G3b")
+    p2 = tube_end(b2.ports["out"])
+    pb = tube_end(rb.ports["nut"])
+    tube("Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee", [
+        p2, (p2[0], RUN2_Y, zt), (TEE["x"], RUN2_Y, zt), pb], 0.5, lay, "G3b")
+    br = tee.ports["branch"]
+    mc = GP_.male_connector(0.75, 0.75)
+    mc = mc.at_port("tube", tuple(np.array(br.p) + np.array(br.d) * 6.0), tuple(-np.array(br.d)))
+    lay.part("Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)", mc, "G3b")
+    tube("Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector", [tube_end(br), tube_end(mc.ports["tube"])],
+         0.75, lay, "G3b", check_ends=False)
+    cb = npt_female_on(GP_.cb75(), "in", mc.ports["npt"], up=(0, -1, 0))          # its 1/8 NPT tap toward -x
+    lay.part("Exhaust check valve, 3/4 FNPT, vertical, flow down (Control Devices CB75)", cb, "G3b")
+    nip = GP_.hex_nipple(0.75, 0.5)
+    nip = npt_into(nip, "big", cb.ports["out"])
+    lay.part("Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (McMaster 50785K class)", nip, "G4")
+    he = npt_female_on(GP_.mcm_5169K72(), "in", nip.ports["small"], up=(0, 0, 1))   # lid +x, outlet -x
+    lay.part("Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14)", he, "G4")
+    cr = GP_.hepa_cradle(he, zb)
+    lay.part("Exhaust HEPA cradle (made: 6061, a V on the bench)", cr, "G4")
+    # the second OX-6 (G-06, percent O2 on the exhaust): on its 4 in. box on a stand, facing the HEPA's outlet
+    po = he.ports["out"]
+    ox_p = np.array(po.p) + np.array(po.d) * 41.0                       # the detector's face, 41 off the outlet
+    ox = GP_.ox6().placed((ox_p[0] - 108.0, ox_p[1], zb + 10.0), xdir=(0, 1, 0), zdir=(0, 0, 1))
+    lay.part("Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6)", ox, "G6")
+    xs = ox_p[0] - 108.0
+    lay.part("OX-6 stand (made: 6061 angle on the bench)", G.GP("st", {"s": fuse_([
+        box(xs - 6.0, xs, ox_p[1] - 55.0, ox_p[1] + 55.0, zb, zb + 130.0),
+        box(xs - 6.0, xs + 108.0, ox_p[1] - 55.0, ox_p[1] + 55.0, zb, zb + 6.0)])}, {"s": GP_.ALU}), "G6")
+    lay.notes.append("G-06's OX-6 is a diffusion sensor: facing the HEPA's discharge 41 mm off it reads exhaust diluted "
+                     "by room air. It needs a flow cap or hood on its sensor (not identified).")
+    # the trace sample: the tap -> SS-400-1-2 -> 1/4 in. PTFE tube -> G-04 (ASCO 8262) -> the AO 3000's inlet
+    ax, ay = AO_AT
+    ao = GP_.ao3000().placed((ax, ay, zb))
+    lay.part("Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5)", ao, "G5")
+    tp = cb.ports["tap"]
+    tc = npt_into(GP_.male_connector(0.25, 0.125), "npt", tp)
+    lay.part("Trace sample: tap fitting, 1/4 in. tube x 1/8 MNPT (Swagelok SS-400-1-2)", tc, "G7")
+    ai = ao.ports["in"]
+    v4 = GP_.asco_8262()
+    v4 = v4.at_port("out", tuple(np.array(ai.p) + np.array(ai.d) * 55.0), tuple(-np.array(ai.d)), 0.0, (0, 0, 1))
+    lay.part("Trace-cell isolation valve G-04, 24 VDC NC (ASCO 8262G022)", v4, "G7")
+    m1 = npt_into(GP_.male_connector(0.25, 0.25), "npt", v4.ports["out"])
+    m2 = npt_into(GP_.male_connector(0.25, 0.25), "npt", v4.ports["in"])
+    lay.part("Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), out", m1, "G7")
+    lay.part("Trace sample: G-04's fittings, 1/4 in. tube x 1/4 MNPT (Brennan N2404-04-04-SS), in", m2, "G7")
+    tube("Trace sample: 1/4 in. 316 tube, G-04 to the analyzer's inlet", [tube_end(m1.ports["tube"]), tube_end(ai)],
+         0.25, lay, "G7", check_ends=False)
+    vb = v4.bodies["body"].BoundingBox()
+    lay.part("Trace-cell valve stand (made: 3 mm 6061 angle)", G.GP("brk", {"b": fuse_([
+        box(vb.xmin - 4.0, vb.xmax + 4.0, vb.ymin - 4.0, vb.ymax + 4.0, zb, zb + 3.0),
+        box(vb.xmin - 4.0, vb.xmax + 4.0, vb.ymin - 4.0, vb.ymin - 1.0, zb, vb.zmin)])}, {"b": GP_.ALU}), "G7")
+    a = np.array(tube_end(tc.ports["tube"]))
+    b = np.array(tube_end(m2.ports["tube"]))
+    zr = -20.0                                   # over the analyzer's top (z -33.8), under exhaust line 2 (z 2)
+    xr = b[0] - 66.2                             # the run down to G-04, west of it
+    pts = [a, (a[0] - 64.5, a[1], a[2]), (a[0] - 64.5, a[1], zr), (a[0] - 64.5, b[1], zr), (xr, b[1], zr),
+           (xr, b[1], b[2]), b]
+    hs = G.hose_bent([tuple(p) for p in pts], 6.35, 3.96, 30.0, 25.0, "Trace sample line")
+    lay.route("Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04", hs, "G7", "#e9e4d8")
+    return lay, cb, he
+
+
+def npt_female_on(gp, pname, male_port, up=(0, 0, 1)):
+    """Place gp so that its female port pname takes a male thread (male_port: the pipe's end, facing out of the male
+    part): the female's face sits L1 + ~3 turns back along the thread."""
+    e = GP_.npt_engage(gp.ports[pname].size)
+    m = np.array(male_port.d, float)
+    return gp.at_port(pname, tuple(np.array(male_port.p) - m * e), tuple(-m), 0.0, up)
+
+
+# --------------------------------------------------------------------------------------------------
+# The gas panel (bench front left): FT-1's RMC-104 on its face; behind it G-01 (8077K237) with G-02 (ASCO 8262 and the
+# 7833K76 needle valve) in parallel between two SS-600-3 tees, and G-03 (ASCO 8262, a breather on its inlet) teed in
+# after them; the room's OX-6 (G-07) on the face. The same panel in every state with gas; the RMC-104 only on FT-1.
+# --------------------------------------------------------------------------------------------------
+PANEL_W, PANEL_H = 380.0, 460.0
+YM = -219.7                       # the plumbing's plane behind the panel
+ZM = 104.0                        # the main line (the RMC-104's outlet)
+XT1, XT2, XT3 = -650.0, -470.0, -395.0
+X_RMC = -720.0                    # the RMC-104 on the panel's face
+
+
+def inline(gp, a_in, d, up=(0, 0, 1)):
+    """Place a valve with female ports 'in' and 'out' so 'in' faces -d at a_in (its flow along d)."""
+    return gp.at_port("in", tuple(a_in), tuple(-np.array(d, float)), 0.0, up)
+
+
+def mconn(port, tube_s=0.375):
+    """A male connector (tube_s tube x the port's NPT) made up in a female port; returns it."""
+    return npt_into(GP_.male_connector(tube_s, port.size), "npt", port)
+
+
+def hose_adapter(npt=0.5, nipple_d=14.29, key="b_male"):
+    """Brass adapter, MNPT x a gas-hose male thread (B-size 9/16-18 or inert-gas 5/8-18): 'npt' (made up in a female
+    port) at z 0 facing -z, the hose nipple's end 'hose' at z 40 facing +z. Drawn from the classes' usual proportions."""
+    od = GP_.NPT[npt][0]
+    thr = cyl(od / 2, (0, 0, 0), (0, 0, 1), 16.0)
+    hx = G.hex_prism(22.2 if npt >= 0.5 else 17.5, 9.0, (0, 0, 16.0), (0, 0, 1))
+    nip = cyl(nipple_d / 2, (0, 0, 25.0), (0, 0, 1), 15.0)
+    s = fuse_([thr, hx, nip]).cut(cyl(2.5, (0, 0, -1), (0, 0, 1), 42.0))
+    return G.GP(key, {"adapter": s}, {"adapter": GP_.BRASS},
+                {"npt": G.Port((0, 0, 0), (0, 0, -1), "npt_m", npt), "hose": G.Port((0, 0, 40.0), (0, 0, 1), "hose_m",
+                                                                                  nipple_d)})
+
+
+def gas_panel(zb, rmc=True):
+    lay = Layout()
+    x0 = PANEL["x0"]
+    yf = PANEL["y"]
+    z_rmc0 = zb + 40.0
+    holes = [(X_RMC - x0, ZM - zb, 30.0), (X_RMC - x0, z_rmc0 + 25.4 - zb, 30.0)] if rmc else []
+    pl = GP_.gas_panel(PANEL_W, PANEL_H, holes=holes).placed((x0, yf, zb))
+    lay.part("Gas panel: 1/4 in. 6061 plate on two angles (made)", pl, "G7")
+    if rmc:
+        rm = GP_.dwyer_rmc104().placed((X_RMC, yf, z_rmc0), xdir=(1, 0, 0), zdir=(0, -1, 0))
+        lay.part("Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104)", rm, "G1b")
+        m0 = mconn(rm.ports["out"])
+        lay.part("Gas panel: RMC-104 outlet fitting, 3/8 in. tube x 1/2 MNPT (Swagelok SS-600-1-8)", m0, "G1b")
+        ad = npt_into(hose_adapter(0.5, 14.29), "npt", rm.ports["in"])
+        lay.part("Gas panel: RMC-104 inlet adapter, 1/2 MNPT x 9/16-18 B-size male (brass, class)", ad, "G1b")
+        p_start = tube_end(m0.ports["tube"])
+    else:
+        # FT-0, FT-1V: the 78595A5 on the cylinder sets the flow; its hose lands on a 5/8-18 inert-gas male x 1/4 MNPT
+        # adapter in a 1/4 NPT street elbow... drawn as the adapter in a bracketed 1/4 NPT coupling at the line's start
+        cp = G.GP("cp", {"c": G.fuse([G.hex_prism(19.0, 30.0, (-760.0, YM, ZM), (1, 0, 0))]).cut(
+            cyl(5.0, (-761.0, YM, ZM), (1, 0, 0), 32.0))}, {"c": GP_.BRASS},
+                  {"a": G.Port((-760.0, YM, ZM), (-1, 0, 0), "npt_f", 0.25),
+                   "b": G.Port((-730.0, YM, ZM), (1, 0, 0), "npt_f", 0.25)})
+        lay.part("Gas panel: inlet coupling, 1/4 FNPT, on the valve bracket (brass, class)", cp, "G3")
+        ad = npt_into(hose_adapter(0.25, 15.88, "ig_male"), "npt", cp.ports["a"])
+        lay.part("Gas panel: inlet adapter, 1/4 MNPT x 5/8-18 inert-gas male (brass, class)", ad, "G3")
+        m0 = mconn(cp.ports["b"])
+        lay.part("Gas panel: inlet fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)", m0, "G3")
+        p_start = tube_end(m0.ports["tube"])
+    inlet_port = ad.ports["hose"]
+    t1 = tee_at(0.375, (XT1, YM, ZM), (1, 0, 0), (0, 0, -1))
+    t2 = tee_at(0.375, (XT2, YM, ZM), (1, 0, 0), (0, 0, -1))
+    t3 = tee_at(0.375, (XT3, YM, ZM), (1, 0, 0), (0, 0, -1))
+    for nm, t in (("1", t1), ("2", t2), ("3", t3)):
+        lay.part(f"Gas panel: union tee {nm}, 3/8 in. (Swagelok SS-600-3)", t, "G7")
+    pts0 = [p_start, (p_start[0], YM, p_start[2]), tube_end(t1.ports["a"])] if rmc else [p_start, tube_end(t1.ports["a"])]
+    tube("Gas panel: 3/8 in. 304 tube, flowmeter to tee 1" if rmc else "Gas panel: 3/8 in. 304 tube, inlet to tee 1",
+         pts0, 0.375, lay, "G7", check_ends=False)
+    # G-01 on the main line, its coil up
+    span = 23.37 + 16.51
+    g1 = GP_.mcm_8077K237().at_port("in", ((XT1 + XT2) / 2 - span / 2, YM, ZM), (-1, 0, 0), 0.0, (0, 1, 0))
+    lay.part("Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237)", g1, "G3b")
+    a1, b1_ = mconn(g1.ports["in"]), mconn(g1.ports["out"])
+    lay.part("Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in", a1, "G3b")
+    lay.part("Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out", b1_, "G3b")
+    tube("Gas panel: 3/8 in. 304 tube, tee 1 to G-01", [tube_end(t1.ports["b"]), tube_end(a1.ports["tube"])], 0.375, lay,
+         "G7", check_ends=False)
+    tube("Gas panel: 3/8 in. 304 tube, G-01 to tee 2", [tube_end(b1_.ports["tube"]), tube_end(t2.ports["a"])], 0.375, lay,
+         "G7", check_ends=False)
+    # G-02 bypass: tee 1's branch down -> needle valve (vertical, knob toward the plate) -> ASCO 8262 -> up to tee 2
+    z_low = -80.0
+    nv = inline(GP_.mcm_7833K76(), (XT1, YM, ZM - 75.0), (0, 0, -1), up=(1, 0, 0))
+    lay.part("Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76)", nv, "G7")
+    na, nb = mconn(nv.ports["in"]), mconn(nv.ports["out"])
+    lay.part("Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in", na, "G7")
+    lay.part("Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out", nb, "G7")
+    tube("Gas panel: 3/8 in. 304 tube, tee 1 to the needle valve", [tube_end(t1.ports["branch"]), tube_end(na.ports["tube"])],
+         0.375, lay, "G7", check_ends=False)
+    g2 = GP_.asco_8262().at_port("in", (((XT1 + XT2) / 2 - 16.0), YM, z_low), (-1, 0, 0), 0.0, (0, 0, 1))
+    lay.part("Gas panel: argon low-flow valve G-02, 24 VDC NC (ASCO 8262G022)", g2, "G7")
+    c2a, c2b = mconn(g2.ports["in"]), mconn(g2.ports["out"])
+    lay.part("Gas panel: G-02 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in", c2a, "G7")
+    lay.part("Gas panel: G-02 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out", c2b, "G7")
+    pn = tube_end(nb.ports["tube"])
+    tube("Gas panel: 3/8 in. 304 tube, needle valve to G-02", [pn, (XT1, YM, z_low), tube_end(c2a.ports["tube"])], 0.375,
+         lay, "G7", check_ends=False)
+    pt2 = tube_end(t2.ports["branch"])
+    tube("Gas panel: 3/8 in. 304 tube, G-02 to tee 2", [tube_end(c2b.ports["tube"]), (XT2, YM, z_low), pt2], 0.375, lay,
+         "G7", check_ends=False)
+    tube("Gas panel: 3/8 in. 304 tube, tee 2 to tee 3", [tube_end(t2.ports["b"]), tube_end(t3.ports["a"])], 0.375, lay,
+         "G7", check_ends=False)
+    # G-03 vent: hangs under tee 3, flow up, the coil toward +y; a breather on its inlet, facing down
+    g3 = GP_.asco_8262().at_port("out", (XT3, YM, -10.0), (0, 0, 1), 0.0, (0, 1, 0))
+    lay.part("Gas panel: vent valve G-03, 24 VDC NC, air in through a breather (ASCO 8262G022)", g3, "G7")
+    c3 = mconn(g3.ports["out"])
+    lay.part("Gas panel: G-03 fitting, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS)", c3, "G7")
+    br = npt_into(GP_.breather(), "npt", g3.ports["in"])
+    lay.part("Gas panel: G-03's inlet breather, 1/4 NPT sintered bronze", br, "G7")
+    tube("Gas panel: 3/8 in. 304 tube, tee 3 to G-03", [tube_end(t3.ports["branch"]), tube_end(c3.ports["tube"])], 0.375,
+         lay, "G7", check_ends=False)
+    # brackets: each valve on a 3 mm angle screwed to the plate's back (a shelf under it and a flange on the plate)
+    brk = []
+    for g in (g1, g2):
+        bb = g.bodies["body"].BoundingBox() if "body" in g.bodies else g.shape().BoundingBox()
+        brk.append(box(bb.xmin, bb.xmax, yf + 6.35, YM - 12.0, bb.zmin - 3.0, bb.zmin))
+        brk.append(box(bb.xmin, bb.xmax, yf + 6.35, yf + 9.35, bb.zmin - 3.0, bb.zmin + 20.0))
+    for g in (nv, g3):                       # vertical valves: a strap from the plate past the bonnet, a tab to the body
+        bb = g.bodies["body"].BoundingBox() if "body" in g.bodies else g.shape().BoundingBox()
+        fb = g.shape().BoundingBox()
+        brk.append(box(fb.xmin - 3.0, fb.xmin, yf + 6.35, bb.ymax, bb.zmin, bb.zmax))
+        brk.append(box(fb.xmin - 0.01, bb.xmin, bb.ymin, bb.ymax, bb.zmin, bb.zmin + 6.0))
+    if not rmc:
+        brk.append(box(-760.0, -730.0, yf + 6.35, YM - 9.5, ZM - 12.5, ZM - 9.5))
+    lay.part("Gas panel: valve brackets, 3 mm 6061 angle (made)", G.GP("b", {"b": G.comp(brk)}, {"b": GP_.ALU_D}), "G7")
+    # the room O2 monitor (G-07) on the panel's face
+    ox = GP_.ox6().placed((-480.0, yf, zb + PANEL_H - 150.0), xdir=(1, 0, 0), zdir=(0, 0, 1))
+    lay.part("Room O2 monitor G-07, on the gas panel's face (Macurco OX-6)", ox, "G6")
+    outlet = t3.ports["b"]
+    return lay, outlet, inlet_port
+
+
+def feed_outside(outlet, bf):
+    """3/8 in. tube from the panel's tee 3 to the left wall's bulkhead: past the front-left post at x -330."""
+    lay = Layout()
+    p0 = tube_end(outlet)
+    p1 = tube_end(bf.ports["out"])
+    xr = -330.0
+    tube("Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall", [
+        p0, (xr, p0[1], p0[2]), (xr, p0[1], p1[2]), (xr, p1[1], p1[2]), p1], 0.375, lay, "G3b", check_ends=False)
+    return lay
+
+
+# --------------------------------------------------------------------------------------------------
+# Argon supply on the floor left of the bench: FT-1 two size-300 cylinders on a Harris two-valve header with 24 in.
+# pigtails, the NPS-CGA 580 adapter and the 25GX; FT-0 and FT-1V one cylinder with the 78595A5. A welding-type hose
+# (1/4 in. ID) to the panel.
+# --------------------------------------------------------------------------------------------------
+X_CYL = -1020.0
+Y_CYL = (-250.0, 4.0)
+FLOOR_DROP = 914.4                    # bench top 36 in. above the floor (estimate; the room isn't drawn)
+STRUT = 41.3                          # 1-5/8 in. strut channel
+
+
+def run(p0, d0, l0, waypoints, p1, d1, l1):
+    """A route's corner points: out of port p0 along d0 for l0, through waypoints, into port p1 along -d1 from l1."""
+    a, b = np.array(p0, float), np.array(p1, float)
+    return [tuple(a), tuple(a + np.array(d0) * l0)] + [tuple(w) for w in waypoints] + [tuple(b + np.array(d1) * l1),
+                                                                                      tuple(b)]
+
+
+def supply(zb, two=True, inlet_port=None):
+    """The cylinders stand on the floor left of the bench in a strut rack (posts behind them, a chain bar, and on FT-1
+    a crossbar that carries the header). Returns (layout, regulator outlet port)."""
+    lay = Layout()
+    zf = zb - FLOOR_DROP
+    cyls = []
+    for k, yc in enumerate(Y_CYL if two else Y_CYL[:1]):
+        c = GP_.cylinder_300().placed((X_CYL, yc, zf), xdir=(-1, 0, 0))          # valve outlet toward -x
+        lay.part(f"Argon supply: size 300 cylinder {k + 1}, UHP argon, CGA 580 valve", c, "G2" if k == 0 else "G2b")
+        cyls.append(c)
+    xp1 = X_CYL - 140.0
+    xp0 = xp1 - STRUT
+    ya = min(Y_CYL) - 140.0
+    yb = (max(Y_CYL) if two else Y_CYL[0]) + 140.0
+    xh = xp1 + 70.0                     # the header's bracket bears on the crossbar's front
+    zh = zf + 1445.0 + 330.0
+    ztop = zh + 60.0 if two else zf + 1000.0
+    rk = [box(xp0, xp1, ya - STRUT, ya, zf, ztop), box(xp0, xp1, yb, yb + STRUT, zf, ztop),
+          box(xp0, X_CYL + 120.0, ya - STRUT, ya, zf, zf + STRUT), box(xp0, X_CYL + 120.0, yb, yb + STRUT, zf, zf + STRUT),
+          box(xp0, xp1, ya, yb, zf + 910.0, zf + 910.0 + STRUT)]
+    if two:
+        rk.append(box(xp0, xp1, ya, yb, zh - 20.0, zh + 21.3))
+    lay.part("Argon supply: cylinder rack, 1-5/8 in. strut channel, chain at 2/3 height (class)",
+             G.GP("r", {"r": G.comp(rk)}, {"r": GP_.DARK}), "G2")
+    if two:
+        # the header above the cylinders: its pipe along y, valve handwheels toward +x (the room), the pigtails' inlets
+        # facing down; each pigtail leaves its cylinder's valve toward the rack, rises behind the crossbar's level and
+        # comes back over to the inlet
+        hd = GP_.harris_header_2().placed((xh, Y_CYL[0], zh), xdir=(0, 1, 0), zdir=(1, 0, 0))
+        lay.part("Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309)", hd, "G2b")
+        for k, c in enumerate(cyls):
+            co = c.ports["outlet"]
+            e1 = face_to(GP_.cga580_end(check=True), "valve", co)
+            e2 = face_to(GP_.cga580_end(), "valve", hd.ports[f"v{k + 1}"])
+            lay.part(f"Argon supply: pigtail {k + 1} ends, CGA 580, check valve at the cylinder (Harris 9103361)",
+                     G.GP("e", {"a": e1.bodies["end"], "b": e2.bodies["end"]}, {"a": GP_.BRASS, "b": GP_.BRASS}), "G2b")
+            a, b = np.array(e1.ports["hose"].p), np.array(e2.ports["hose"].p)
+            xb = xp0 - 40.0
+            zr = b[2] - 90.0
+            pts = [a, (xb, a[1], a[2]), (xb, a[1], zr), (b[0], a[1], zr), b]
+            hs = G.hose_bent([tuple(q) for q in pts], 12.0, 6.4, 76.0, 76.0, f"pigtail {k + 1}")
+            lay.route(f"Argon supply: pigtail {k + 1}, 24 in. stainless-braided PTFE (Harris 9103361)", hs, "G2b",
+                      "#9aa3ab")
+        ad = face_to(GP_.nps_cga580_adapter(), "nps", hd.ports["outlet"])
+        lay.part("Argon supply: header outlet adapter, 1.00-11.5 NPS to CGA 580 (not identified)", ad, "G2b")
+        rg = face_to(GP_.harris_25gx(), "inlet", ad.ports["cga"], up=(0, 0, 1))
+        lay.part("Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580)", rg, "G1b")
+        reg_out = rg.ports["outlet"]
+    else:
+        c = cyls[0]
+        rg = face_to(GP_.mcm_78595A5(), "inlet", c.ports["outlet"], up=(0, -1, 0))
+        lay.part("Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5)", rg, "G1")
+        reg_out = rg.ports["outlet"]
+    if inlet_port is not None:
+        a, b = np.array(reg_out.p), np.array(inlet_port.p)
+        if two:     # down from the 25GX, over the cylinders at z 380, down beside the bench, behind the panel to the RMC
+            wp = [(a[0], -190.0, 380.0), (-840.0, -190.0, 380.0), (-840.0, -190.0, b[2])]
+            pts = run(a, reg_out.d, a[2] - 380.0, wp, b, inlet_port.d, -190.0 - b[1])
+        else:       # back from the 78595A5, up over it, across to the bench's front-left corner, down, in behind the panel
+            wp = [(a[0] - 64.0, a[1], 450.0), (-880.0, -330.0, 450.0), (-880.0, -330.0, b[2]), (-880.0, b[1], b[2])]
+            pts = [tuple(a), (a[0] - 64.0, a[1], a[2])] + wp + [tuple(b)]
+        hs = G.hose_bent(pts, 13.0, 6.35, 55.0, 50.0, "supply hose")
+        lay.route("Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class)", hs, "G1b", HOSE_C)
+    return lay, reg_out

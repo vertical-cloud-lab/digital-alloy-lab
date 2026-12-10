@@ -286,3 +286,11 @@ def min_radius_of(edge, n=120):
             continue
         rmin = min(rmin, ab * bc * ca / (2 * area2))
     return rmin
+
+
+def hose_bent(points, od, idia, r, min_r, name=""):
+    """A flexible hose laid through corner points as straights joined by arcs of radius r (>= the maker's minimum
+    min_r): the bend check reads r, and the path is exact (a spline through few points can kink)."""
+    rt = bent_tube(points, od, (od - idia) / 2, r, name, min_r=min_r, hollow=idia > 0)
+    rt.kind = "hose"
+    return rt
