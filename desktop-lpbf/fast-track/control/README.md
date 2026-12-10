@@ -12,7 +12,7 @@ Nothing has been bought, wired, powered, or reviewed by an electrician, BYU's La
 | [`make_tables.py`](make_tables.py) | writes both CSVs from one source and checks the totals |
 | [`diagrams/`](diagrams/) | `interlock-ladder`, `power-single-line`, `signal-flow` (PNG and SVG), drawn by [`draw.py`](diagrams/draw.py) with schemdraw |
 | [`ftctl/`](ftctl/) | the supervisor package (below) |
-| [`tests/`](tests/) | 54 pytest cases, all in simulation or against stand-ins for the hardware |
+| [`tests/`](tests/) | 67 pytest cases, all in simulation or against stand-ins for the hardware |
 | [`out/dwell-study.csv`](out/dwell-study.csv) | layer period and argon use against the dwell band, plate-block conductance, absorptivity and block offset |
 | [`img/sim-build-2mm.png`](img/sim-build-2mm.png) | one simulated 2 mm build from start-up to safe-to-open |
 
@@ -26,7 +26,9 @@ python -m ftctl info                          # layers and planned RTC5 list tim
 python -m ftctl interlock                     # contact-level check of the hard-wired chain
 python -m ftctl study-dwell                   # out/dwell-study.csv
 python -m ftctl plot --height 2               # img/sim-build-2mm.png
-python -m pytest tests                        # 54 tests, 15-75 s depending on load
+python -m ftctl envelope --signer "NAME" --actions power,speed --max-mode 2 --out env.json   # closed loop, §12
+python -m ftctl simulate --layers 20 --envelope env.json   # the recipe checked against it before every layer
+python -m pytest tests                        # 67 tests, 15-75 s depending on load
 python make_tables.py && python diagrams/draw.py
 ```
 
@@ -85,12 +87,13 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 
 | Module | What it does |
 |---|---|
-| `supervisor.py` | start-up, layer loop, dwell and hold, end of build, fault checks at every poll, safe stop |
+| `supervisor.py` | start-up, layer loop, dwell and hold, end of build, fault checks at every poll, safe stop; the closed-loop release of each layer (§12) |
+| `envelope.py` | the closed-loop envelope (signed, hashed, narrowed never widened), the planner's proposals and their check (§12) |
 | `states.py` | the 18 states and the only transitions allowed between them |
-| `faults.py` | the 21 fault codes with how each is detected, what the supervisor does, and what acts without it |
+| `faults.py` | the 22 fault codes with how each is detected, what the supervisor does, and what acts without it |
 | `config.py` | every parameter with its source or "estimate" |
 | `scanprog.py` | reads the process worker's NPZ; RTC5 list timing (10 µs clock, delays) per layer |
-| `logger.py` | events as JSON lines while running; samples, layers, events and markers in one HDF5 at the end |
+| `logger.py` | events as JSON lines while running; samples, layers, events, markers and the `/control` record in one HDF5 at the end |
 | `clock.py` | the single time base: `RealClock` (PC monotonic) or `SimClock` |
 | `interlock.py` | the contact-level model of the hard-wired chain and its exhaustive check |
 | `commission.py` | first light, hot piston test, dose-and-spread test, daily chain proof test |
@@ -147,6 +150,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | BOX_AIR_HOT | box air > 50 °C (the stages' rating); hold above 45 °C | - |
 | IO_LINK_LOST | the Pi doesn't answer for 2 s | the Pi's watchdog drops HEAT_EN, the vibrator and the LEDs after 5 s |
 | OPERATOR_STOP, INTERNAL_ERROR | stop request; an exception in a driver | - |
+| ENVELOPE | the recipe, or a layer's list with the accepted closed-loop changes, outside the signed envelope (§12; tested in `tests/test_envelope.py`) | the enable relay's NC contacts give the laser the recipe; the power ceiling clamp |
 
 The simulation caught one design error: the window ring's software fault was first set at 80 °C, above the 70 °C of its
 bimetal switch, so the hardware tripped first. Now software warns at 55 °C and stops at 65 °C, and the switches open at
@@ -448,6 +452,11 @@ Prices as read on 2026-11-27 (by the lead or by the research for this folder); "
   dwell numbers scale with them.
 - Part numbers marked "part to choose" in `io-list.csv` (E-stop, key switch, temperature switches, relay and input
   boards) were not priced.
+- Closed loop (§12): the envelope check, the release gate and the `/control` record are written and tested in
+  simulation. Three pieces are not written:
+  - the planner that turns MON1 and MON4 data into proposals;
+  - an HMI for a person's mode-1 answers (`decide` is a callback);
+  - MON10's in-layer firmware (mode 3).
 
 ## 12. Closed-loop capability (2026-12-09)
 
@@ -478,8 +487,36 @@ the modes are tried first: it is cheaper, and the laser is the used one.
   proposes). It can be narrowed or dropped to open-loop during a build, never widened.
 
 **What FT-1 needs for each mode:**
-- **Modes 1 and 2: no new hardware.** `ftctl` already writes each layer's list. It gains an envelope check before it
-  releases the next layer, and a `/control` record of every proposal, answer and change (not written yet; §11).
+- **Modes 1 and 2: no new hardware.** `ftctl` already writes each layer's list. Before it releases one, it now checks
+  the planner's proposals and the list against the signed envelope, and logs each step in the build file's `/control`
+  group (`ftctl/envelope.py`, the supervisor's `release`; issue 353, written 2026-12-10):
+  - **The envelope** (closed-loop.md §4.2) holds, per region (a part of the scan program, hatch or contour), a power
+    band in watts and a speed band. It also sets the most re-melts per layer and per part, the longest extra dwell, the
+    actions a planner may propose (power, speed, re-melt, dwell, a second spread, skipping a part), the sensors each
+    action needs, and the highest mode allowed. It is saved with its sha256 and the signer's name, and a file whose
+    hash doesn't match is refused. `python -m ftctl envelope` drafts one from the recipe, ±10 %, for a person to edit
+    and sign.
+  - **Narrowed, never widened.** During the build the supervisor takes only an envelope inside the current one. The
+    new one is chained to the old by its hash, and if the new one allows a lower mode, the mode drops. A wider one
+    raises `EnvelopeError`, and so does a mode above the envelope's.
+  - **Before anything moves,** the whole recipe is checked against the envelope. A recipe outside it stops the build
+    with fault ENVELOPE before the first layer.
+  - **At each layer**, after the spread, the planner's proposals are checked in order, with the per-layer totals
+    counted as they pass:
+    - **mode 0:** each is logged and none is applied;
+    - **mode 1:** each one inside the envelope is put to a person (`decide`) with the build held;
+    - **mode 2:** each one inside the envelope is applied without asking. One outside it is refused, and the build
+      holds and prompts. Nothing outside the envelope is applied in any mode.
+    - **A sensor an action depends on that stops reporting** refuses that action.
+    - **The list is then checked again,** recipe and changes together. If any vector is outside its band, the list
+      is not released (fault ENVELOPE).
+  - **What's still missing:**
+    - the planner itself (the analysis that turns MON1 and MON4 data into proposals);
+    - the HMI for a person's answers, which are a callback for now;
+    - mode 3's in-layer box (MON10).
+
+  `tests/test_envelope.py` covers this in 11 cases: the hash, narrowing, the checks, each mode, a second spread with a
+  re-melt and a dwell, a recipe outside the envelope, and the `/control` group.
 - **Mode 3: a small FPGA box** between the RTC4's ANALOG OUT1 and the laser's power input. The RTC4 can't do it alone:
   10-bit outputs, no automatic laser control, no analog input. It can branch its list on digital inputs
   (`list_jump_cond`), which the box can use to skip or repeat a vector. The box is MON10 in the CAD

@@ -8,6 +8,9 @@ HDF5 layout (all times in seconds on the supervisor's clock, t = 0 when the supe
   /layers    compound: one row per layer (planned and measured times, energy, temperatures, O2, completion)
   /events    compound: t, kind, code, text
   /markers   compound: t, layer, edge (the RTC5's DIGITAL OUT1 layer marker: 1 at list start, 0 at list end)
+  /control   group (closed-loop record, README §12): records compound t, layer, kind (mode, envelope, proposal,
+             refused, answer, applied, release), action, part, value, text; attrs mode, envelope (JSON),
+             envelope_sha256, signer, and every narrowing as envelopes (JSON list)
   attrs      config (JSON), program (path and meta JSON), time_base, ftctl version
 """
 from __future__ import annotations
@@ -43,6 +46,8 @@ class BuildLog:
         self.layers: List[dict] = []
         self.events: List[dict] = []
         self.markers: List[tuple] = []
+        self.control: List[dict] = []
+        self.control_attrs: Dict[str, str] = {}
         self.attrs: Dict[str, str] = {"time_base": TIME_BASE, "ftctl_version": __version__}
         self._jsonl = (self.dir / f"{name}-events.jsonl").open("w")
 
@@ -53,6 +58,14 @@ class BuildLog:
         self.events.append(e)
         self._jsonl.write(json.dumps(e, default=str) + "\n")
         self._jsonl.flush()
+
+    def control_record(self, layer: int, kind: str, action: str = "", part: str = "", value=None, text: str = "",
+                       **data) -> None:
+        """One /control row (also written as a 'control' event, so the JSON-lines file keeps it through a crash)."""
+        r = dict(t=self.clock.now(), layer=int(layer), kind=kind, action=action or "", part=part or "",
+                 value=math.nan if value is None else float(value), text=text)
+        self.control.append(r)
+        self.event("control", kind, text, layer=layer, action=action, part=part, value=value, **data)
 
     def sample(self, row: dict) -> None:
         self.samples.append(row)
@@ -80,6 +93,16 @@ class BuildLog:
                 f.create_dataset("events", data=ev)
                 mk = np.array(self.markers, dtype=[("t", "f8"), ("layer", "i4"), ("edge", "i1")])
                 f.create_dataset("markers", data=mk)
+                if self.control or self.control_attrs:
+                    g = f.create_group("control")
+                    for k, v in self.control_attrs.items():
+                        g.attrs[k] = v
+                    sd = h5py.string_dtype()
+                    cr = np.array([(r["t"], r["layer"], r["kind"], r["action"], r["part"], r["value"], r["text"])
+                                   for r in self.control],
+                                  dtype=[("t", "f8"), ("layer", "i4"), ("kind", sd), ("action", sd), ("part", sd),
+                                         ("value", "f8"), ("text", sd)])
+                    g.create_dataset("records", data=cr)
                 f.attrs["summary"] = json.dumps(summary, default=str)
             paths["hdf5"] = str(h5)
         sp = self.dir / f"{self.name}-summary.json"
@@ -111,5 +134,9 @@ def read_h5(path) -> dict:
     """Load a build log back into numpy arrays (for plots and tests)."""
     import h5py
     with h5py.File(path, "r") as f:
-        return dict(samples=f["samples"][()], layers=f["layers"][()], events=f["events"][()],
-                    markers=f["markers"][()], attrs={k: f.attrs[k] for k in f.attrs})
+        out = dict(samples=f["samples"][()], layers=f["layers"][()], events=f["events"][()],
+                   markers=f["markers"][()], attrs={k: f.attrs[k] for k in f.attrs})
+        if "control" in f:
+            out["control"] = dict(records=f["control/records"][()],
+                                  attrs={k: f["control"].attrs[k] for k in f["control"].attrs})
+        return out
