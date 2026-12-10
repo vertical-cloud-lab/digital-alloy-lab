@@ -56,11 +56,11 @@ by the line's mass per mm and the mass per turn, not by the speed: λ = (mg/rev)
 13 mg/mm (§1.4), so the rig's tube would put a lump every ~18 mm at 60 rpm (14 mm at 120 rpm), a third of a 52 mm
 line apart. That is too coarse for the heap in front of the cord to even out (§2.4).
 
-So the line needs a smaller tube that gives less per turn, with two starts so each turn gives two smaller surges:
-the **line tube**, a Ø10 bore with a Ø4 core, a 5 mm pitch, two 1.2 mm flights, and a Ø2.5 exit at the tip of a
-12 mm funnel. Its DEM (§2.1) gives 133 mg/rev at 120 rpm once the funnel has filled (from empty it takes four turns
-to get there), so 13.1 mg/mm comes out at 20 mm/s with a surge every 5 mm, and a 52 mm line takes 2.6 s. The Ø2.5 exit is ~70 D50 of the real powder across, against ~30 D50 for
-the rig's 1.07 mm annulus, which runs AlSi10Mg today.
+So the line needs a smaller tube that gives less per turn, with two starts so each turn gives two smaller surges: the
+**line tube**, a Ø10 bore with a Ø4 core, a 5 mm pitch, two 1.2 mm flights, and a Ø2.5 exit at the tip of a 12 mm
+funnel. Its DEM (§2.1) gives 133 mg/rev at 120 rpm once the funnel has filled (from empty it takes four to five turns
+to get there), so 13.1 mg/mm comes out at 20 mm/s with a surge every 5 mm, and a 52 mm line takes 2.6 s. The Ø2.5 exit
+is ~70 D50 of the real powder across, against ~30 D50 for the rig's 1.07 mm annulus, which runs AlSi10Mg today.
 
 A Ø10 tube holds too little for a build (one FT-1T3 build at 40 µm is 187 g), so it is the metering end of a
 **stepped tube**: 56 mm of Ø10 bore (2-start flight) from the exit, a 12 mm cone, then a Ø32 × 100 mm reservoir
@@ -130,10 +130,10 @@ lights and the camera.
 
 ### 1.3 How far ahead of the blade
 
-The line goes on the well block's margin at x −62, 6 mm before the plate and 19 mm ahead of the parked cord, so
-the ridge (~7.5 mm wide on the bridge, §2.2) sits wholly on the block and the cord is moving at speed before it reaches it (the X-LSM150B
-reaches 40 mm/s in 0.8 mm at 1,000 mm/s²). The lead only has to clear the cord's clamp (14 mm, above) and keep the
-heap off the plate; 9 mm, as first drawn, would put the heap over the blanks' first 4 mm.
+The line goes on the well block's margin at x −62, 6 mm before the plate and 19 mm ahead of the parked cord, so the
+ridge (~7.5 mm wide on the bridge, §2.2) sits wholly on the block and the cord is moving at speed before it reaches it
+(the X-LSM150B reaches 40 mm/s in 0.8 mm at 1,000 mm/s²). The lead only has to clear the cord's clamp (14 mm, above)
+and keep the heap off the plate; 9 mm, as first drawn, would put the heap over the blanks' first 4 mm.
 
 ### 1.4 Line rate and the overdose margin
 
@@ -185,11 +185,11 @@ The tube's rpm sets the mass per second and the bridge's speed turns it into mas
 | line tube, 2 starts | 90 | 147 | 16.9 | 5.6 | 3.1 |
 | line tube, 2 starts | 120 | 133 | 20.3 | 5.1 | 2.6 |
 
-Faster turning shortens the line but barely changes the surge spacing (mg/rev only falls as rpm^−0.35). Avoid
-50–70 rpm on the bridge: the 44-tooth gear's mesh frequency (44 Hz at 60 rpm) sits on the doser's 38 Hz mode on the
-load cell (§2.6). The bridge's acceleration hardly matters. From a primed tube the flow takes about one turn (0.5 s) to come up, so
-the bridge holds until the flow starts and then follows it, and the tube stops ~0.2 s before the line's end so that
-the afterflow lays the run-out (§2.2). The line's ends, y ±26, are outside the blanks (|y| ≤ 22.5).
+Faster turning shortens the line but barely changes the surge spacing (mg/rev only falls as rpm^−0.35). Avoid 50–70
+rpm on the bridge: the 44-tooth gear's mesh frequency (44 Hz at 60 rpm) sits on the doser's 38 Hz mode on the load
+cell (§2.6). The bridge's acceleration hardly matters. From a primed tube the flow takes about one turn (0.5 s) to
+come up, so the bridge holds until the flow starts and then follows it, and the tube stops ~0.2 s before the line's
+end so that the afterflow lays the run-out (§2.2). The line's ends, y ±26, are outside the blanks (|y| ≤ 22.5).
 
 ### 1.6 Closing the loop on mass
 
@@ -226,10 +226,10 @@ next does worse (7.1 %), because it feeds the per-line scatter back in.
   cradle and powder ~0.55 kg. The bridge's slide carries it 146 mm from its post.
 - **Heat:** the doser is over the 200 °C plate only while it lays the line and crosses back, ~5 s of each layer.
   Radiation from the plate to the tube's underside is 0.26 W for a bare metal tube (ε 0.1) and 1.4 W for a polymer one
-  (ε 0.9), so its mean temperature rises 0.2–0.9 K over the box air (39 °C with the fan) and 0.02–0.2 K per pass. The doser can be
-  printed in a high-temperature polymer (PA-CF or PC) like powder-doser's, with a stainless liner in the Ø10 bore for
-  wear; the box air, not the plate, sets its temperature. The motor and load cell see the box air, inside the
-  0–50 °C the Zaber stages in the box are rated for; a load cell's compensated range is typically −10 to 40 °C,
+  (ε 0.9), so its mean temperature rises 0.2–0.9 K over the box air (39 °C with the fan) and 0.02–0.2 K per pass. The
+  doser can be printed in a high-temperature polymer (PA-CF or PC) like powder-doser's, with a stainless liner in the
+  Ø10 bore for wear; the box air, not the plate, sets its temperature. The motor and load cell see the box air, inside
+  the 0–50 °C the Zaber stages in the box are rated for; a load cell's compensated range is typically −10 to 40 °C,
   and its zero drift is what the before-and-after pair takes out.
 - **Argon:** nothing changes: the doser has no seal to the outside, and the fill cap closes the tube. The bridge's
   post goes through the deck, not the wall.
@@ -290,10 +290,14 @@ a running tube's rate by about a quarter. That matters little here, because ever
 lands), not its absolute rate. The line tube's exit is drawn ≥ 6 parcels across (Ø2.5 = 6 D50-parcels, ~70 real
 D50), so it doesn't arch.
 
-The line tube takes about four turns from empty to fill its funnel; after that it runs at **133 mg/rev** at 120 rpm
+The line tube takes four to five turns from empty to fill its funnel; after that it runs at **133 mg/rev** at 120 rpm
 (L2, turns 7–15; ~106 if the twin's quarter applies to it too), in two surges per turn.
 
-Is that rate set by the parcel size? With parcels 8× the particle instead of 11× (M2: 2.7× as many parcels, 8.5 across the exit) the tube fills a little faster, 38 mg in its first turn against 31, and then converges. Against the same run at CG 11 (M3: no deck, 8 turns), M2 is 8 % higher in turn 4 (127 against 118 mg), 3 % in turn 5 and 2 % in turn 6 (133 against 131). So the rate converges in parcel size, and the start-up's shape, the part the line depends on, is the same at both.
+Is that rate set by the parcel size? With parcels 8× the particle instead of 11× (M2: 2.7× as many parcels, 8.5 across
+the exit) the tube fills a little faster, 38 mg in its first turn against 31, and then converges. Against the same run
+at CG 11 (M3: no deck, 8 turns), M2 is 8 % higher in turn 4 (127 against 118 mg), 3 % in turn 5 and 2 % in turn 6 (133
+against 131). So the rate converges in parcel size, and the start-up's shape, the part the line depends on, is the
+same at both.
 
 | case | tube | rpm | turns | first turn (mg) | running (mg/rev) | parcels across the exit |
 |---|---|---|---|---|---|---|
@@ -308,7 +312,8 @@ Is that rate set by the parcel size? With parcels 8× the particle instead of 11
 ![Calibration](analysis/doser-line/out/dem_calibration.png)
 
 *Mass out of the exit against revolutions, and the rate in 5 ms windows: the rig's one surge per turn (as the rig
-shows), and the line tube's steadier, smaller flow filling its funnel over four turns, at CG 11 (M3) and CG 8 (M2).*
+shows), and the line tube's steadier, smaller flow filling its funnel over four to five turns, at CG 11 (M3) and CG 8
+(M2).*
 
 ### 2.2 The line on the moving deck
 
@@ -340,19 +345,18 @@ the peaks, CV 31 % at 5 mm and 19 % at 10 mm, which would need a dose factor of 
 The line tube's flow hardly pulses. Two starts, a small funnel and a Ø2.5 exit make a steady trickle, 6.7 % amplitude
 at its surge frequency once the funnel has filled, and its line (L2) is even to the twin's counting noise: what is
 left once the noise is taken out is 2 % at 2–5 mm and nothing at 10 mm. What it does have is a slow start from empty:
-the funnel fills over ~5 turns, 14 mm of line at 8 mm/s before it reaches 80 % of the mean. That is why every line
-after a build's first starts from a primed tube (L3, L4: six turns, a 1 s stop, then the line). When the tube stops,
-~46 mg more falls over the next 0.5 s (7 % of a line), so the tube is stopped ~0.2 s before the line's end and the
-bridge carries on.
+the funnel fills over four to five turns, 14 mm of line at 8 mm/s before it reaches 80 % of the mean. That is why
+every line after a build's first starts from a primed tube (L3, L4: six turns, a 1 s stop, then the line). When the
+tube stops, ~46 mg more falls over the next 0.5 s (7 % of a line), so the tube is stopped ~0.2 s before the line's end
+and the bridge carries on.
 
-The primed restart (L3) answers how a real line starts. After six turns, a 1 s stop and a restart, the tube gives
-99 mg in its first turn and then 136–146 mg/rev, 143 on average against 130–137 in L2's later turns. That is not
-L2's 2.4 mm ridge, laid at 8 mm/s, crowding the exit 5 mm above it: with no deck at all, M3 gives the same 126–134 by
-turns 5–8. A primed tube, its powder settled during the stop, probably just runs 5–10 % fuller. Even from a primed
-tube, the flow takes about a turn to come up: the
-funnel drains ~46 mg while the tube is stopped, and the flights have to refill it. On the line that is an 11 mm
-start-up, plus a 12 mm run-out at the far end from the afterflow; in between the line is even to the twin's counting
-noise at every bin width, its lowest millimeter 0.91 of the mean.
+The primed restart (L3) answers how a real line starts. After six turns, a 1 s stop and a restart, the tube gives 99
+mg in its first turn and then 136–146 mg/rev, 143 on average against 130–137 in L2's later turns. That is not L2's 2.4
+mm ridge, laid at 8 mm/s, crowding the exit 5 mm above it: with no deck at all, M3 gives the same 126–134 by turns
+5–8. A primed tube, its powder settled during the stop, probably just runs 5–10 % fuller. Even from a primed tube, the
+flow takes about a turn to come up: the funnel drains ~46 mg while the tube is stopped, and the flights have to refill
+it. On the line that is an 11 mm start-up, plus a 12 mm run-out at the far end from the afterflow; in between the line
+is even to the twin's counting noise at every bin width, its lowest millimeter 0.91 of the mean.
 
 ![L1 to L4](analysis/doser-line/out/dem_line_L1_rig_line_L2_micro_line_L3_micro_primed_L4_micro_primed_along.png)
 
@@ -514,12 +518,13 @@ the heap still had the whole layer for it.
 | L4 as laid | 0.39 | 1.05 | 94.5 % | 402 | 88 | 16 |
 | uniform: the bridge follows the flow | 0.39 | 1.3 | 100 % | 3.5 | 92 | 70 |
 
-With the leveling D, the map spills 108 mg past the cord's ends, close to H0's 110, so that row is the one to read.
-At a dose of 1.3, L3's line as laid feeds 98 % of the blanks, and L4's, with its shorter start-up, 99.2 %. What each misses is a corner at the stroke's far end, on the
-side where the line started: the start-up's short millimeters, which leveling can't fill from a heap that is itself
-running out. With the bridge following the flow, the line is uniform and feeds all of it, with 70 mg to spare
-at the overflow. At 1.05, which is what the repo's 1.8 comes to against the steady need, 6–7 % of the blanks go
-short whatever the line. So the line is laid at 1.3, with the start-up followed.
+With the leveling D, the map spills 108 mg past the cord's ends, close to H0's 110, so that row is the one to read. At
+a dose of 1.3, L3's line as laid feeds 98 % of the blanks, and L4's, with its shorter start-up, 99.2 %. What each
+misses is a corner at the stroke's far end, on the side where the line started: the start-up's short millimeters,
+which leveling can't fill from a heap that is itself running out. With the bridge following the flow, the line is
+uniform and feeds all of it, with 70 mg to spare at the overflow. At 1.05, which is what the repo's 1.8 comes to
+against the steady need, 6–7 % of the blanks go short whatever the line. So the line is laid at 1.3, with the start-up
+followed.
 
 ![Plate map, L4 at D 1.3](analysis/doser-line/out/plate_map_L4_micro_primed_along_D0.39_dose1.3_t40.png)
 
@@ -569,16 +574,17 @@ A hopper lays one powder across the whole plate. A doser line decides, millimete
 of which powder goes down, and it can change that every layer. That opens three things, in order of how much they
 need:
 
-1. **A different powder for each blank.** FT-1T3's three blanks sit at y −16, 0 and +16 with 3 mm between them. Two
-   or three tubes (or one tube swapped between lines) lay powder A over |y| for blank 1, B for blank 2, C for
-   blank 3, and the cord pushes them side by side. Three alloys per build instead of one, with the same laser time.
-   How clean each blank stays is set mostly by where the parcels land, not by the push. Two things blur a switch.
-   First, the landing (§2.2): on the bridge (L4) 10 % to 90 % takes 6 mm. Second, the cord's push (§2.4) adds ~1 mm
-   (on L4's line, 11 % of the other powder 1 mm in after 60 mm of travel, none 2 mm in). With the switch in the middle of the 3 mm gap, a blank's edge on that side starts
-   1.5 mm from the switch. There it carries ~15–25 % of the neighbor's powder, falling to nil 2.5 mm in where the
-   neighbor was laid after it, and to ~5 % where it was laid before (a tail of late-landing powder). Past that, the
-   blank is its own powder. So coupons come from each blank's middle ~8 mm. A cleaner split would leave a short gap in the line
-   at each switch, which the heap's leveling fills from both sides; neither the twin nor the bench has tried that.
+1. **A different powder for each blank.** FT-1T3's three blanks sit at y −16, 0 and +16 with 3 mm between them. Two or
+   three tubes (or one tube swapped between lines) lay powder A over |y| for blank 1, B for blank 2, C for blank 3,
+   and the cord pushes them side by side. Three alloys per build instead of one, with the same laser time. How clean
+   each blank stays is set mostly by where the parcels land, not by the push. Two things blur a switch. First, the
+   landing (§2.2): on the bridge (L4) 10 % to 90 % takes 6 mm. Second, the cord's push (§2.4) adds ~1 mm (on L4's
+   line, 11 % of the other powder 1 mm in after 60 mm of travel, none 2 mm in). With the switch in the middle of the 3
+   mm gap, a blank's edge on that side starts 1.5 mm from the switch. There it carries ~15–25 % of the neighbor's
+   powder, falling to nil 2.5 mm in where the neighbor was laid after it, and to ~5 % where it was laid before (a tail
+   of late-landing powder). Past that, the blank is its own powder. So coupons come from each blank's middle ~8 mm. A
+   cleaner split would leave a short gap in the line at each switch, which the heap's leveling fills from both sides;
+   neither the twin nor the bench has tried that.
 2. **Graded across the plate.** Two tubes laying at once, their rpm ramped in opposite directions along y, give a
    line whose A:B ratio runs from 100:0 to 0:100 across the plate; a blank laid across the gradient becomes a
    composition library. The cord's sideways mixing sets the finest gradient a layer can hold.
@@ -649,10 +655,11 @@ from layer to layer, so the bridge follows it (§1.5).
 
 ### 4.2 Layer quality
 
-**The layer is the cord's, whichever machine feeds it.** Both put a heap in front of the same cord. One pass of that cord
-over a rough last layer at an 80 µm gap leaves 0.22–0.23 packing, about two-thirds coverage and < 2 % holes wider than
-D50 at Γ 0.2, the same as the HSS blade at that gap (§2.3). #346's still cord at a 40 µm gap and Γ 1 leaves 0.22, 44 %
-and 11 %, and at Γ 1 the cord at 80 µm leaves 0.13, 41 % and 18 %. Cohesion sets the layer far more than the feeder does. So the feeders differ only in what reaches the cord:
+**The layer is the cord's, whichever machine feeds it.** Both put a heap in front of the same cord. One pass of that
+cord over a rough last layer at an 80 µm gap leaves 0.22–0.23 packing, about two-thirds coverage and < 2 % holes wider
+than D50 at Γ 0.2, the same as the HSS blade at that gap (§2.3). #346's still cord at a 40 µm gap and Γ 1 leaves 0.22,
+44 % and 11 %, and at Γ 1 the cord at 80 µm leaves 0.13, 41 % and 18 %. Cohesion sets the layer far more than the
+feeder does. So the feeders differ only in what reaches the cord:
 
 - **How much, and where along the cord.** The doser line's heap at a dose of 1.3 feeds 99.2 % of FT-1T3's blanks as
   laid, and all of them when the bridge follows the start-up (§2.5). The hopper's sheet as drawn feeds everything 25
@@ -751,9 +758,10 @@ walls and the cord move the way its MuJoCo model of the stage, arm and vibration
 | the bench check that decides | the line tube on the rig: 20 lines on a moving plate, weighed in 5 mm slices (CV ≤ 5 %, start-up ≤ 11 mm) | 20 pulsed strokes, the slab weighed before the cord reaches it (CV ≤ 15 %; #346's check 3) |
 
 **Where the two agree.** Neither is short of powder. The hopper's trouble is stopping, and the doser line's is
-starting. Both turn the dose into one heap that the cord pushes across the plate, so the layer is the cord's: what
-the heap gives the cord, and what the cord makes of it, is the same physics in both machines. Both find a single pass
-of the cord leaves a thin, holed layer from cohesive powder at small gaps: 41–44 % coverage at Γ 1 in both, whether the gap is 40 or 80 µm.
+starting. Both turn the dose into one heap that the cord pushes across the plate, so the layer is the cord's: what the
+heap gives the cord, and what the cord makes of it, is the same physics in both machines. Both find a single pass of
+the cord leaves a thin, holed layer from cohesive powder at small gaps: 41–44 % coverage at Γ 1 in both, whether the
+gap is 40 or 80 µm.
 
 **Where they differ.** The doser line's twin runs dry powder in the tube and in the heap push, and cohesive powder
 only in the real-size strip. #346 runs cohesive powder throughout but has not modeled the slit's ends or the sheet
