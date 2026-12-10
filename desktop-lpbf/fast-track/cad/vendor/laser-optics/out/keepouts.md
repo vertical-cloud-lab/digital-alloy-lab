@@ -25,6 +25,19 @@ Written by `lo_keepouts.py`. Frame: the model's (mm; z = 0 on the substrate's to
 | WATER INPUT (on the rear block) | hose end | 60 | -665.7, 551.0, -182.6 | -673.7 to -657.7 | 521.0 to 581.0 | -190.6 to -174.6 |
 | WATER OUTPUT (on the rear block) | hose end | 60 | -717.7, 551.0, -182.6 | -725.7 to -709.7 | 521.0 to 581.0 | -190.6 to -174.6 |
 
+## FT-1: the room behind the bench
+
+The bench's back edge is at y 430. The laser stands with its back near it, so these reach past it (the frame's +y):
+
+| Item | Reaches y | Past the bench's back edge (mm) | x | z |
+|---|---:|---:|---|---|
+| the laser's chassis (rear block and water fittings) | 521 | **91** | -855 to -372.4 | -272.6 to -6.6 |
+| its plugs and water-hose ends (keep-out) | 581 | **151** | -725.7 to -414.7 | -233.6 to -71.6 |
+| the process fiber (its riser) | 602 | **172** | -445.7 to -141.3 | -45.6 to 876.2 |
+| the fiber's spare coil (keep-out) | 609 | **179** | -767.7 to -447.7 | 255.3 to 575.3 |
+
+So the bench needs **179 mm clear behind its back edge** at its left end (more with a hand's room to reach the plugs), or the laser stands on a cart behind it. The fiber's riser and its high run hang free: the run is 1146 mm above the bench top, with 2069 mm of fiber from the strip to the collimator. Something must hold the riser (a post or a wall hook behind the bench, which can carry the spare coil too) and the run's corner over the laser, so the fiber's own weight doesn't hang on the collimator. With a 5 m fiber (IPG's shortest; L1's isn't listed), 2.9 m is spare.
+
 ## FT-1V: the hurrySCAN 25's entrance face and top
 
 | Socket | Mates with | Room (mm) | Center x, y, z | Box x | Box y | Box z |
@@ -47,4 +60,17 @@ Written by `lo_keepouts.py`. Frame: the model's (mm; z = 0 on the substrate's to
 | Mains (IEC C14 inlet) | C13 plug | 60 | -442.7, 400.0, -220.6 | -459.7 to -425.7 | 370.0 to 430.0 | -233.6 to -207.6 |
 | WATER INPUT (on the rear block) | hose end | 60 | -665.7, 551.0, -182.6 | -673.7 to -657.7 | 521.0 to 581.0 | -190.6 to -174.6 |
 | WATER OUTPUT (on the rear block) | hose end | 60 | -717.7, 551.0, -182.6 | -725.7 to -709.7 | 521.0 to 581.0 | -190.6 to -174.6 |
+
+## FT-1V: the room behind the bench
+
+The bench's back edge is at y 430. The laser stands with its back near it, so these reach past it (the frame's +y):
+
+| Item | Reaches y | Past the bench's back edge (mm) | x | z |
+|---|---:|---:|---|---|
+| the laser's chassis (rear block and water fittings) | 521 | **91** | -855 to -372.4 | -272.6 to -6.6 |
+| its plugs and water-hose ends (keep-out) | 581 | **151** | -725.7 to -414.7 | -233.6 to -71.6 |
+| the process fiber (its riser) | 602 | **172** | -445.7 to -141.3 | -45.6 to 898.6 |
+| the fiber's spare coil (keep-out) | 609 | **179** | -767.7 to -447.7 | 266.5 to 586.5 |
+
+So the bench needs **179 mm clear behind its back edge** at its left end (more with a hand's room to reach the plugs), or the laser stands on a cart behind it. The fiber's riser and its high run hang free: the run is 1168 mm above the bench top, with 2092 mm of fiber from the strip to the collimator. Something must hold the riser (a post or a wall hook behind the bench, which can carry the spare coil too) and the run's corner over the laser, so the fiber's own weight doesn't hang on the collimator. With a 5 m fiber (IPG's shortest; L1's isn't listed), 2.9 m is spare.
 

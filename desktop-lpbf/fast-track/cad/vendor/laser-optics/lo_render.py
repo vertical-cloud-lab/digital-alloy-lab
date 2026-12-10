@@ -163,7 +163,7 @@ def fiber_figure(state="FT-1"):
     parts = M.build(state)
     f = M.FIBER[state]
     show = pick(parts, ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Process fibre", "Collimator", "SCANLAB hurrySCAN",
-                        "hurrySCAN", "LINOS"))
+                        "hurrySCAN", "LINOS", "Keep-out: the process fibre's spare coil"))
     faint = pick(parts, ("Gantry", "Bench top", "Saginaw", "Scan-head flange", "Head-plate", "PC with", "Rotary-vane"))
     lo, hi = bbox(show)
     c = (lo + hi) / 2
@@ -172,6 +172,11 @@ def fiber_figure(state="FT-1"):
     labels = [f"bend {k + 1}: R {b_['R']:g}, {b_['deg']:g}°" for k, b_ in enumerate(f["bends"])]
     pts += [f["start"], f["end"]]
     labels += ["out of the restrictor", "into the collimator's boot"]
+    co = f["coil"]
+    bench = next(p_ for p_ in parts if p_.name == "Bench top").shape.BoundingBox()
+    pts += [[co["center"][0], co["center"][1], co["center"][2] + co["R"]], [f["start"][0], bench.ymax, bench.zmax]]
+    labels += [f"spare coil, R {co['R']:g} (keep-out): {f['spare_at_5m_mm'] / 1000:.1f} m of a 5 m fiber",
+               "the bench's back edge"]
     rows = []
     for d in ((-0.55, -1.0, 0.55), (1.0, -0.15, 0.25)):
         pl = R.plotter((PW + 280, PH + 140))
@@ -192,8 +197,9 @@ def fiber_figure(state="FT-1"):
     lmin, lmax = ft_checks_limits()
     out = R.caption(grid, f"The process fiber, {state}: {f['length_mm'] / 1000:.2f} m, four 90° bends at R {f['min_R']:g}",
                     f"IPG's minimum bend radius: {lmin:g} mm laid without tension, {lmax:g} mm under tension (user guide "
-                    "P21-010078 p. 92), so lay it slack and coil the rest at R >= 150; out of the laser's rear strip, up, "
-                    "forward over the laser, across to the head and down into the vertical collimator")
+                    "P21-010078 p. 92), so lay it slack and coil the rest at R >= 150; out of the laser's rear strip, up "
+                    "behind the bench, forward over the laser, across to the head and down into the vertical collimator. "
+                    "The riser and the high run need holding")
     path = IMG / "lo-fiber-route.png"
     Image.fromarray(out).save(path, optimize=True)
     print(path.relative_to(REPO), flush=True)

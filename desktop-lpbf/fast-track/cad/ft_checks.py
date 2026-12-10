@@ -371,7 +371,8 @@ def fiber_check():
         out[st] = dict(length_mm=f["length_mm"], n_bends=len(f["bends"]), min_R_mm=r,
                        bends=[(round(b_["R"], 1), round(b_["deg"], 1)) for b_ in f["bends"]],
                        ok_unstressed=bool(r >= FIBER_R_MIN[0]), ok_stressed=bool(r >= FIBER_R_MIN[1]),
-                       start=f["start"], end=f["end"])
+                       start=f["start"], end=f["end"], spare_at_5m_mm=f.get("spare_at_5m_mm"),
+                       high_run_above_bench_mm=f.get("high_run_above_bench_mm"))
     return out
 
 
@@ -1094,8 +1095,13 @@ def write_md(res):
                f"radius is {FIBER_R_MIN[0]:g} mm laid without tension and {FIBER_R_MIN[1]:g} mm under tension "
                "(user guide P21-010078 p. 92):", "",
                md_table([dict(state=k, length_mm=v["length_mm"], bends=" ".join(f"R{r:g}/{d:g}°" for r, d in v["bends"]),
-                              min_R_mm=v["min_R_mm"], unstressed_ok=v["ok_unstressed"], stressed_ok=v["ok_stressed"])
-                         for k, v in res["fiber"].items()]), ""]
+                              min_R_mm=v["min_R_mm"], unstressed_ok=v["ok_unstressed"], stressed_ok=v["ok_stressed"],
+                              spare_at_5m_mm=v.get("spare_at_5m_mm"),
+                              high_run_above_bench_mm=v.get("high_run_above_bench_mm"))
+                         for k, v in res["fiber"].items()]), "",
+               "The spare fiber is drawn as a keep-out coil (R 150) hung on the riser behind the laser. Nothing holds the "
+               "riser or the high run yet: see `vendor/laser-optics/out/keepouts.md` for the room they take behind the "
+               "bench.", ""]
     md += ["## 2. Recoater and piston travel", "", "Hopper parks and the travel it needs (cassette frame, mm):", "",
            md_table([dict(case=k, **v) for k, v in res["travel"].items()])]
     for st in ("FT-1", "FT-1 (bed d40)", "FT-1 (bed d25)", "FT-1V"):

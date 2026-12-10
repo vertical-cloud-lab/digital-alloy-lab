@@ -8,6 +8,10 @@ the panel, with its cable or hose leaving straight. This lists each one in the m
 substrate's top face, +y to the back): the socket's center, the way the plug leaves, the room it needs, and its
 bounding box. The cables themselves, their routes and the supplies are #352's.
 
+It also measures the room the laser's back takes behind the bench: the laser stands with its back near the bench's
+back edge, so its rear block, its water hoses, the process fiber's riser and the fiber's spare coil (a keep-out) reach
+past that edge, and the bench can't stand against a wall.
+
 Writes out/keepouts.md and out/keepouts.json next to this file.
 """
 from __future__ import annotations
@@ -51,12 +55,33 @@ def _rows(part, labels, water_names=()):
     return out
 
 
+BEHIND = [("the laser's chassis (rear block and water fittings)", "IPG YLR"),
+          ("its plugs and water-hose ends (keep-out)", "Keep-out: the laser's"),
+          ("the process fiber (its riser)", "Process fibre"),
+          ("the fiber's spare coil (keep-out)", "Keep-out: the process fibre's spare coil")]
+
+
+def behind(parts):
+    """how far each item reaches past the bench's back edge (+y), and the fiber's highest point over the bench"""
+    bench = next(p for p in parts if p.name == "Bench top").shape.BoundingBox()
+    rows = []
+    for what, key in BEHIND:
+        bb = next(p for p in parts if p.name.startswith(key)).shape.BoundingBox()
+        rows.append(dict(item=what, y_max_mm=round(bb.ymax, 1), past_edge_mm=round(bb.ymax - bench.ymax, 1),
+                         x_mm=[round(bb.xmin, 1), round(bb.xmax, 1)], z_mm=[round(bb.zmin, 1), round(bb.zmax, 1)]))
+    fib = next(p for p in parts if p.name == "Process fibre").shape.BoundingBox()
+    return dict(bench_back_edge_y_mm=round(bench.ymax, 1), bench_top_z_mm=round(bench.zmax, 1), rows=rows,
+                need_mm=max(r["past_edge_mm"] for r in rows),
+                fiber_top_above_bench_mm=round(fib.zmax - bench.zmax, 1))
+
+
 def measure(state):
     parts = M.build(state)
     head = next(p for p in parts if p.name.startswith("Keep-out: the head's"))
     laser = next(p for p in parts if p.name.startswith("Keep-out: the laser's"))
     water = list(M.LO.YLR_VARIANTS[M.P["laser"]]["water"])
-    return dict(state=state, laser=M.P["laser"], head=_rows(head, HEAD), laser_rear=_rows(laser, LASER, water))
+    return dict(state=state, laser=M.P["laser"], head=_rows(head, HEAD), laser_rear=_rows(laser, LASER, water),
+                behind=behind(parts), fiber=M.FIBER.get(state))
 
 
 def write(res):
@@ -75,6 +100,21 @@ def write(res):
                 L.append(f"| {k['socket']} | {k['mates']} | {k['room_mm']:g} | {k['center_mm'][0]}, {k['center_mm'][1]}, "
                          f"{k['center_mm'][2]} | {b[0]} to {b[1]} | {b[2]} to {b[3]} | {b[4]} to {b[5]} |")
             L.append("")
+        b, f = r["behind"], r["fiber"] or {}
+        L += [f"## {r['state']}: the room behind the bench", "",
+              f"The bench's back edge is at y {b['bench_back_edge_y_mm']:g}. The laser stands with its back near it, so these "
+              f"reach past it (the frame's +y):", "", "| Item | Reaches y | Past the bench's back edge (mm) | x | z |",
+              "|---|---:|---:|---|---|"]
+        for k in b["rows"]:
+            L.append(f"| {k['item']} | {k['y_max_mm']:g} | **{k['past_edge_mm']:g}** | {k['x_mm'][0]:g} to {k['x_mm'][1]:g} | "
+                     f"{k['z_mm'][0]:g} to {k['z_mm'][1]:g} |")
+        L += ["", f"So the bench needs **{b['need_mm']:.0f} mm clear behind its back edge** at its left end (more with a "
+              f"hand's room to reach the plugs), or the laser stands on a cart behind it. The fiber's riser and its high "
+              f"run hang free: the run is {f.get('high_run_above_bench_mm', 0):.0f} mm above the bench top, with "
+              f"{f.get('length_mm', 0):.0f} mm of fiber from the strip to the collimator. Something must hold the riser (a post or a wall hook behind the bench, which can carry the "
+              f"spare coil too) and the run's corner over the laser, so the fiber's own weight doesn't hang on the "
+              f"collimator. With a 5 m fiber (IPG's shortest; L1's isn't listed), {f.get('spare_at_5m_mm', 0) / 1000:.1f} m is "
+              f"spare.", ""]
     (OUT / "keepouts.md").write_text("\n".join(L) + "\n")
 
 

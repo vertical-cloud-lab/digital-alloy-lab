@@ -525,6 +525,13 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
     up from the laser's back, over the laser and down into the collimator, is 2.07 m with four bends at R 145, so lay
     it without tension, and coil the rest loosely at R ≥ 150 (IPG's YLS-SM datasheet offers 5–20 m; L1's length isn't
     stated). `ft_checks.py` checks the bends.
+  - **The bench can't stand against a wall at its left end.** The laser stands with its back near the bench's back
+    edge, so its rear block reaches 91 mm past that edge, its plugs and hoses 151 mm, the fiber's riser 172 mm and the
+    spare coil (drawn as a keep-out: 2.9 m of a 5 m fiber at R 150) 179 mm
+    ([`keepouts.md`](cad/vendor/laser-optics/out/keepouts.md)). The riser and the fiber's high run, 1.15 m above the
+    bench, hang free in the model: a post or wall hook behind the bench must hold the riser and the coil, and something
+    must hold the run's corner over the laser, so the fiber's weight doesn't hang on the collimator. Or the laser goes
+    on a cart behind the bench.
   - **The head's input mirror block takes the beam straight down** (L3's listing photos 06 and 08), so the
     collimator stands vertically over the head's entrance side. SCANLAB gives the beam displacement as 29.88 mm (the
     model had 30.4).

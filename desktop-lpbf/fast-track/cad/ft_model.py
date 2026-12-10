@@ -119,6 +119,7 @@ P = dict(
     laser_at=(-613.7, -130.0),    # #348: the 6U chassis' center x and its front panel's face y (it faces -y); its
                                   # handles 15 mm behind FT-1V's pump, which keeps its place in front of it
     fiber_R=145.0, fiber_lead=150.0,   # #348: the process fiber's bend radius (IPG: >= 100 unstressed) and straight lead
+    fiber_coil=(150.0, 10.0),          # #348: the spare fiber's coil: radius, bundle radius (drawn as a keep-out)
     laser="L1",                  # #348: "L1" the YLR-400-SM-EOS, "L1b" the backup YLR-200-SM-EOS (same 6U chassis)
     axis_off=(0.0, -30.0),       # lens axis 30 mm in front of the plate centre: no specular return into the fibre core
                                  # (process worker, 2026-11-27); the head, lens, input stack and collar follow it
@@ -1076,7 +1077,19 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
                                       (p0.x, p5.y, p5.z), p5.toTuple(), tail.toTuple()], [Rf] * 4,
                                      yl["spec"]["cable_d"] / 2)
     add("Process fibre", fib, C["fiber"], lpid, "optics")
-    FIBER[state] = dict(FIB_INFO, start=[round(v, 1) for v in p0.toTuple()], end=[round(v, 1) for v in tail.toTuple()])
+    # #348: the spare fibre. IPG's single-mode fibres come 5, 10, 15 or 20 m long and L1's listing doesn't say which:
+    # at 5 m, 2.9 m is spare, coiled loosely at R 150 (3 turns, a bundle about Ø20), hung on the riser behind the
+    # laser, clear of the drawn fibre (a longer fibre adds turns, not width). Nothing holds it or the high run yet.
+    rc, rb = P["fiber_coil"]
+    zr0, zr1 = p0.z + Rf, p5.z - Rf                                          # the riser's straight part
+    cc = V(p0.x - rc - rb - yl["spec"]["cable_d"] / 2 - 2.0, p0.y + Rf + 5.0, (zr0 + zr1) / 2)
+    add(f"Keep-out: the process fibre's spare coil (a 5 m fibre: {(5000.0 - FIB_INFO['length_mm']) / 1000:.1f} m, "
+        f"R {rc:g}), hung on its riser behind the laser", cq.Solid.makeTorus(rc, rb, cc, V(0, 1, 0)), C["fiber"], "",
+        "keepout", opacity=0.35)
+    FIBER[state] = dict(FIB_INFO, start=[round(v, 1) for v in p0.toTuple()], end=[round(v, 1) for v in tail.toTuple()],
+                        spare_at_5m_mm=round(5000.0 - FIB_INFO["length_mm"], 1),
+                        coil=dict(center=[round(v, 1) for v in cc.toTuple()], R=rc, bundle_r=rb, plane="x-z"),
+                        high_run_above_bench_mm=round(p5.z - zb, 1))
     add("PC with the RTC4 (or RTC5) (tower, est.)", box(420, 590, -20, 400, zb, zb + 380), C["black"], "C1", "bench")
     ysu = (ry[1] + hp + 5, ry[1] + hp + 35) if g3 else (ry[1] - hp - 30, ry[1] - hp)   # g3: behind the back post
     add("+-15 V supply for the head (DIN, est.)", box(ux[1] - hp - 60, ux[1] - hp, ysu[0], ysu[1],
