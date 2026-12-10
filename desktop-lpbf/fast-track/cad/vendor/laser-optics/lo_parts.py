@@ -796,6 +796,43 @@ def tc_tee():
     return _fuse(parts)
 
 
+
+# --------------------------------------------------------------------------------------------------
+# 8. the beam tube's interlock switch (S5): Omron D4NS-2CF, drawn but not placed (FIDELITY: where it goes is open)
+# --------------------------------------------------------------------------------------------------
+# Omron's D4NS datasheet, p. 6 (fetch_sources.py omron_d4ns, read 2026-12-10), 1-conduit models: 96 tall, the head
+# 30.2 wide x 30.6 deep and 33.5 tall, 41 from its top to the mounting line; the body 31 x 30, 55 below that line;
+# two mounting slots on the line, R 2.15, 20-22 apart, and two holes 22 apart 47 below, all through the body front
+# to back; the key slots 4.4 under the head's top on its front, and 15.5 from the back on its top. The slots' size,
+# the G1/2 conduit entry's place on the bottom (14.2 from the back) as a Ø21 x 12 bore, and the head cap are est.;
+# the two Ø4 x 5 locating holes in the back and the cover's screws aren't drawn. Approx. 96 g (p. 4).
+D4NS = dict(head=(30.2, 30.6, 33.5), top=41.0, body=(31.0, 30.0, 55.0), slots=(20.0, 22.0, 2.15), holes=(22.0, 47.0),
+            key=(9.0, 3.0, 12.0, 4.4, 15.5), conduit=(21.0, 12.0, 14.2))
+
+
+def d4ns_2cf():
+    """Omron D4NS-2CF safety-door switch. Local frame: the back (mounting) face on y = 0, the front toward +y, the
+    mounting line on z = 0, the head up (+z), centered on x = 0."""
+    D = D4NS
+    hw, hd, hh = D["head"]
+    bw, bd, bl = D["body"]
+    zt = D["top"]
+    body = _box(-bw / 2, bw / 2, 0.0, bd, -bl, zt - hh)
+    head = _box(-hw / 2, hw / 2, 0.0, hd, zt - hh, zt)
+    sw = _fuse([body, head])
+    kw, kt, kd, kz, ky = D["key"]
+    sw = sw.cut(_box(-kw / 2, kw / 2, hd - kd, hd + 1, zt - kz - kt / 2, zt - kz + kt / 2))     # key slot, front
+    sw = sw.cut(_box(-kw / 2, kw / 2, ky - kt / 2, ky + kt / 2, zt - kd, zt + 1))             # key slot, top
+    s0, s1, r = D["slots"]
+    for sx in (-1, 1):                                                       # the slots on the mounting line
+        xa, xb = sorted((sx * s0 / 2, sx * s1 / 2))
+        sl = _fuse([_cyl(r, (xa, -1, 0), (0, 1, 0), bd + 2), _cyl(r, (xb, -1, 0), (0, 1, 0), bd + 2),
+                    _box(xa, xb, -1, bd + 1, -r, r)])
+        sw = sw.cut(sl)
+        sw = sw.cut(_cyl(r, (sx * D["holes"][0] / 2, -1, -D["holes"][1]), (0, 1, 0), bd + 2))  # the holes below
+    cd, cl, cy = D["conduit"]
+    return sw.cut(_cyl(cd / 2, (0, cy, -bl - 1), (0, 0, 1), cl + 1))                   # G1/2 entry (est.)
+
 # --------------------------------------------------------------------------------------------------
 BUILDERS = {
     "ylr_sm_6u": lambda: ylr_sm_6u()["body"],
@@ -814,6 +851,7 @@ BUILDERS = {
     "dump_stand": dump_stand,
     "flowmeter": flowmeter,
     "tc_tee": tc_tee,
+    "d4ns_2cf": d4ns_2cf,
 }
 
 
