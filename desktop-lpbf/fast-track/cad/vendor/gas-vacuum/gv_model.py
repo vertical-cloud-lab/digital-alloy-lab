@@ -748,7 +748,7 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
     ip = pu.ports["intake"].p
     x_in = -1155.0
     pu = pu.placed((x_in - ip[0], y1_ - ip[1], zf))
-    lay.part("FT-1V rotary-vane pump on the floor, 1/3 hp, 3/8 in. flare intake (McMaster 4396K21)", pu, "E3")
+    lay.part("FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (McMaster 4396K21)", pu, "E3")
     ad = face_to(kf25_flare_adapter(), "flare", pu.ports["intake"], up=(1, 0, 0))
     lay.part("FT-1V pump intake adapter, 3/8 in. flare to KF25 (class)", ad, "E3")
     kf_joint(lay, "FT-1V bellows on the pump", ad.ports["kf"], wing=(0, -1, 0))
@@ -761,7 +761,8 @@ def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
     hs = G.hose_bent([tuple(a), (x_in, a[1], a[2]), tuple(b)], 36.5, 25.4, 190.5, 190.5, "bellows")
     lay.route("FT-1V bellows hose, KF25, 1 in. ID, 304 (McMaster 3497N23), length set by the route", hs, "E3", GP_.SS)
     lay.notes.append(f"FT-1V's bellows runs {hs.length / 25.4:.0f} in. from the valve over the bench's left edge "
-                     "down to the pump on the floor; 3497N23's length isn't read yet.")
+                     "down to the pump on the floor; 3497N23 is 24 in. (McMaster's page), so the drawn run needs a longer "
+                     "one, or the pump nearer the cube.")
     # the gauge on the second port: KF25-KF16 reducer, KF16 joint, PVG-500
     p2 = G.Port((xs_l, y2_, z2_), (-1, 0, 0), "kf", 25)
     kf_joint(lay, "FT-1V gauge reducer on the left plate", p2)

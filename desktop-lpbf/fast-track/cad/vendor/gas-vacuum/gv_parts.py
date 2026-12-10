@@ -829,11 +829,12 @@ def pvg500():
               {"kf16": Port((0, 0, 0), (0, 0, -1), "kf", 16)}, [])
 
 
-src("bellows_3497N23", vendor="McMaster-Carr", pn="3497N23", grade="B", read="2026-11-20 (search snippet)",
+src("bellows_3497N23", vendor="McMaster-Carr", pn="3497N23", grade="B", read="2026-12-10 (the page, through a lab Pi)",
     url="https://www.mcmaster.com/3497N23/", price="in parts.csv E3",
-    dims="KF25 flanges, 1 in. ID, 1-7/16 in. (36.5) OD, 0.008 in. wall, minimum bend radius 7-1/2 in. (190.5) "
-         "(listing text); length not read (McMaster's page needs the tunnel; its CAD fetch failed twice). Ideal Vacuum's "
-         "P101238 STEP: corrugations Ø34.0 OD, Ø26.6-26.9 ID", license="not redistributed")
+    dims="KF25 flanges (1.57 in. OD), 1 in. ID, 1-7/16 in. (36.5) OD, 0.008 in. wall, minimum bend radius 7-1/2 in. "
+         "(190.5), 24 in. long (the page: 'for 1\" Tube OD, 24\" Long'; no CAD offered). The drawn route needs about "
+         "64 in., so 3497N23 itself is too short: a longer one of the family, or the pump nearer the cube. Ideal "
+         "Vacuum's P101238 STEP: corrugations Ø34.0 OD, Ø26.6-26.9 ID", license="not redistributed")
 src("accuglass_9CK25", vendor="Accu-Glass Products", pn="9C-K25 (100016), 9-pin Subminiature-C on ISO NW25", grade="B",
     read="2026-12-10", url="https://api.swarm.accuglassproducts.com/sites/default/files/PDF/Partpdf/100016_2.pdf",
     price="in parts.csv E5", dims="drawing rev A 2014-08-18: Ø40 304 flange, 15.0 from the sealing face to the "

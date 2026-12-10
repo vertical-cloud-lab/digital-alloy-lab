@@ -54,7 +54,7 @@ flowchart LR
 | Part | Drawn as | Note |
 |---|---|---|
 | PVG-500 Pirani gauge (FT-1V) | FT-1V Pirani gauge, KF16, RJ45 (FT-1V) | its RJ45 carries the analog output and power; no io-list row reads it, so the pump-purge cycle (E3) has no pressure signal |
-| 4396K21 pump motor (FT-1V) | FT-1V rotary-vane pump on the floor, 1/3 hp, 3/8 in. flare intake (FT-1V) | no io-list row switches it; by hand, or a relay to add |
+| 4396K21 pump motor (FT-1V) | FT-1V rotary-vane pump on the floor, 1/2 hp, 3/8 in. flare intake (FT-1V) | no io-list row switches it; by hand, or a relay to add |
 | 4123K45 ball valve (FT-1V) | FT-1V pump isolation valve, KF25, lever (FT-1V) | by hand, no position switch: fine if the pump-purge is run by hand, a row to add if ftctl runs it |
 | RMC-104 and the needle valve | Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (FT-1) | set by hand, no signal (as planned) |
 | PMP-24 sample pump (parts.csv G8, 'maybe') | not drawn | only if the box's +5-10 mbar can't push the sample through the AO 3000; it would need a relay and a place on the bench |
