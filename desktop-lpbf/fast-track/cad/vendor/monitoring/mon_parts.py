@@ -1,0 +1,1019 @@
+"""Monitoring and closed-loop parts of the fast-track machines, drawn to the makers' numbers (#260, PR 294; issue 353).
+
+Every builder here is our own code. Its numbers were measured on the maker's STEP file (grade A in FIDELITY.md), read
+off the maker's dimensioned drawing (B), or scaled from the maker's photo against a known dimension (C). No vendor
+geometry is copied or committed: fetch.py downloads the vendor files into /tmp/ft-vcad/monitoring/ and checks each
+one's sha256 against sources.csv, and verify.py compares these builders with the fetched STEP files.
+
+Local frames. Unless a builder says otherwise:
+- an optical part's axis is local +z. z = 0 is its face toward the object (the plate, the melt pool, the window), and
+  the part runs toward +z, away from the object;
+- a box-like instrument (PicoScope, LED driver, closed-loop box) sits on z = 0 with its front panel facing -y.
+
+The *_parts() functions at the end place the parts in ft_model's frame (mm; origin at the powder plane's plate
+center, +x recoat, +y back, +z up) and return (name, shape, color key, pid, opacity) rows for ft_model's add().
+Part names keep the prefixes ft_checks keys on ("Camera port ring", "Camera port window", "Layer camera",
+"Camera post", "Raking light from -x/-y", "Light port ring", "Photodiode branch", "AE sensor", "AE cable").
+"""
+from __future__ import annotations
+
+import math
+
+import cadquery as cq
+
+V = cq.Vector
+IN = 25.4
+
+
+# --------------------------------------------------------------------------------------------------
+# helpers (local, so this module does not import ft_model)
+# --------------------------------------------------------------------------------------------------
+def _box(x0, x1, y0, y1, z0, z1):
+    return cq.Solid.makeBox(x1 - x0, y1 - y0, z1 - z0, V(x0, y0, z0))
+
+
+def _rbox(x0, x1, y0, y1, z0, z1, r):
+    w = cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False)
+    if r > 0:
+        w = w.edges("|Z").fillet(r)
+    return w.val().translate(V(x0, y0, z0))
+
+
+def _cyl(r, p0, d, h):
+    return cq.Solid.makeCylinder(r, h, V(*p0), V(*d))
+
+
+def _zc(r, z0, z1, x=0.0, y=0.0):
+    """A cylinder along local z from z0 to z1 centered on (x, y)."""
+    return cq.Solid.makeCylinder(r, z1 - z0, V(x, y, z0), V(0, 0, 1))
+
+
+def _ztube(ro, ri, z0, z1):
+    return _zc(ro, z0, z1).cut(_zc(ri, z0 - 1, z1 + 1))
+
+
+def _fuse(shapes):
+    shapes = [s for s in shapes if s is not None]
+    out = shapes[0]
+    for s in shapes[1:]:
+        out = out.fuse(s)
+    return out.clean()
+
+
+def _comp(shapes):
+    return cq.Compound.makeCompound([s for s in shapes if s is not None])
+
+
+def _hex(af, z0, z1, x=0.0, y=0.0):
+    """A hexagonal prism (across flats af) along z."""
+    r = af / math.sqrt(3)
+    pts = [(x + r * math.cos(math.radians(30 + 60 * k)), y + r * math.sin(math.radians(30 + 60 * k))) for k in range(6)]
+    return cq.Workplane("XY").polyline(pts).close().extrude(z1 - z0).val().translate(V(0, 0, z0))
+
+
+def _unit(v):
+    n = math.sqrt(sum(c * c for c in v))
+    return tuple(c / n for c in v)
+
+
+def _cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def _dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def _add(*vs):
+    return tuple(sum(c) for c in zip(*vs))
+
+
+def _mul(k, v):
+    return tuple(k * c for c in v)
+
+
+def frame(u, up=(0.0, 0.0, 1.0)):
+    """(xdir, ydir, zdir) of a local frame whose +z is u and whose +y is as close to `up` as it can be."""
+    u = _unit(u)
+    up = _unit(up)
+    if abs(_dot(u, up)) > 0.999:
+        up = (1.0, 0.0, 0.0) if abs(u[0]) < 0.9 else (0.0, 1.0, 0.0)
+    x = _unit(_cross(up, u))
+    y = _cross(u, x)
+    return x, y, u
+
+
+def place_xz(shape, origin, xdir, zdir):
+    """Move a shape so local (0, 0, 0) is at origin, local +x along xdir and local +z along zdir."""
+    return shape.moved(cq.Location(cq.Plane(origin=V(*origin), xDir=V(*xdir), normal=V(*zdir))))
+
+
+def place(shape, origin, u, up=(0.0, 0.0, 1.0)):
+    """Move a shape built in its local frame so local (0, 0, 0) is at origin, local +z along u, local +y toward up."""
+    x, _, z = frame(u, up)
+    return place_xz(shape, origin, x, z)
+
+
+def along(origin, u, s):
+    return tuple(o + s * c for o, c in zip(origin, u))
+
+
+# --------------------------------------------------------------------------------------------------
+# Sources (grade A: the maker's STEP, measured; B: the maker's dimensioned drawing; C: the maker's photo or catalogue
+# figures, scaled from a known dimension). Origin: the maker's own country-of-origin field where it publishes one
+# (Thorlabs' product data, read 2026-12-10), else what the maker states, else "not stated". sources.csv carries the
+# files' URLs and sha256; FIDELITY.md grades every part drawn.
+# --------------------------------------------------------------------------------------------------
+TL = "https://www.thorlabs.com/item/"
+READ = "2026-12-10"
+
+
+def _tl(pn, step, dims, mon, origin="USA", grade="A"):
+    return dict(mon=mon, vendor="Thorlabs", pn=pn, grade=grade, src=f"Thorlabs STEP {step}",
+                url=TL + pn.replace("/", "_"), read=READ, origin=origin, dims=dims)
+
+
+SOURCES = {
+    # ---- MON1 layer camera ----
+    "hq_camera": dict(mon="MON1", vendor="Raspberry Pi", pn="SC1220 (HQ Camera, CS mount)", grade="B",
+                      src="RP-008200-DS-1 hq-camera-cs-mechanical-drawing.pdf (Raspberry Pi Product Information Portal)",
+                      url="https://pip-assets.raspberrypi.com/categories/659-raspberry-pi-high-quality-camera/documents/"
+                          "RP-008200-DS-1-hq-camera-cs-mechanical-drawing.pdf",
+                      read=READ, origin="GBR (Raspberry Pi: made in Wales)",
+                      dims="board 38 x 38 x 1.4, 4 x Ø2.5 holes on 30 mm centers; back-focus ring Ø36 with the CS "
+                           "thread inside; mount Ø30.75 with a Ø22.4 bore; 18.58 from the ring's face to the back "
+                           "connector (2.75 deep, 5.71 tall); lock-screw block 10.16 wide; tripod mount 13.97 wide "
+                           "under the board with its 1/4-20 hole downward (its depth est. from RP-008199's photo)"),
+    "lens_m0814": dict(mon="MON1b", vendor="Computar (CBC)", pn="M0814-MP2 (8 mm f/1.4, C-mount)", grade="B",
+                       src="M0814-MP2 spec.pdf (Computar), its dimension drawing",
+                       url="https://computarganz.s3.amazonaws.com/Computar+Active+Resources/M0814-MP2+spec.pdf",
+                       read=READ, origin="not stated",
+                       dims="Ø33.5 x 28.2 front to flange (0.4 + 6.3 focus ring + 12 + 6.2 iris ring + 3.3), C-mount "
+                            "1-32 UN x 4, a 0.6 rear lip, M30.5 x 0.5 filter thread, front aperture Ø21.5, two lock "
+                            "screws"),
+    "lens_16mm": dict(mon="MON1", vendor="Raspberry Pi", pn="SC0123 (16 mm telephoto, C-mount)", grade="C",
+                      src="sellers' figures for the Raspberry Pi 16 mm lens (Ø39 x 50, 37 mm filter thread); the rings "
+                          "placed from the maker's product photo, scaled from the Ø39",
+                      url="https://www.raspberrypi.com/products/raspberry-pi-high-quality-camera/",
+                      read=READ, origin="not stated", dims="Ø39 x 50 overall with the C thread, two lock screws"),
+    "lens_25mm": dict(mon="MON1", vendor="Computar (CBC)", pn="M2514-MP2 (25 mm f/1.4, C-mount), FT-1V", grade="C",
+                      src="Computar's catalogue figures for the M2514-MP2 (Ø34, M27 x 0.5 filter); the rings placed as "
+                          "on the M0814-MP2's drawing (the same MP2 family)",
+                      url="https://www.computar.com/products/m2514-mp2", read=READ, origin="not stated",
+                      dims="Ø34 x 36 front to flange (est. split), M27 x 0.5 filter thread"),
+    "fesh1000": _tl("FESH1000", "23334-E0W.step", "Ø25.0 x 3.5 mounted, clear aperture Ø21.1", "MON1, MON4"),
+    # ---- MON1 mount (MK-20) ----
+    "tr_post": _tl("TR40/M", "0343-e0w.step (TR20/30/50/75/M the same family)", "Ø12.68, M6 tap 10.5 deep, M4 setscrew "
+                   "5 out", "MON1"),
+    "swc_m": _tl("SWC/M", "0511-e0w.step", "two 15.75 x 15.75 halves on a pivot along x, each with a Ø12.76 post bore "
+                 "12.6 from the pivot, the bores 15.8 apart along it; thumbscrews to 25.1 / -21.6", "MON1"),
+    "ap25e6m": _tl("AP25E6M", "0387-e0w.step", "1/4-20 to M6 adapter, 14.5 long, Ø4.3 collar 1.6", "MON1"),
+    # ---- MON2/MON3 raking lights ----
+    "mcwhl7": _tl("MCWHL7", "mcwhl7-e0w.step", "heat sink Ø30.5 x 50 with an SM1 internal thread 6 deep at the front, "
+                  "back cap Ø25 to 56.5, board Ø22 to 58.1, contacts to 60.3; cable strain relief Ø9.5 at z 30.25-39.75 "
+                  "out 34.9 from the axis", "MON2, MON3", origin="DEU"),
+    "acl2520u": _tl("ACL2520U", "ctn002255-e0w.step", "Ø25.0 x 12.0 aspheric condenser, f 20.1", "MON2, MON3",
+                    origin="CHN"),
+    "ledd1b": _tl("LEDD1B", "20947-E0W.step", "base plate 93 x 60 x 6, body 78 x 60 x 47, knob to 66.5 above the "
+                  "base, BNC, LED output and 15 V jack on the +x face", "MON2, MON3", origin="USA (KPS201 supply: GBR)"),
+    "sm1_tube": _tl("SM1L10", "0371-E0W.step (SM1L03/05/15/20/25/30 the same family)", "Ø30.48 body, SM1 internal "
+                    "thread its full length, a 3.81 male SM1 end with a Ø24.0 bore", "MON2-MON4"),
+    "sm1rr": _tl("SM1RR", "0082-E0W.step", "Ø26.29 x 2.03, bore Ø22.9", "MON1-MON4"),
+    "sm1t2": _tl("SM1T2", "0759-e0w.step", "male SM1 both ends, Ø26.28 x 12.7, Ø24.0 bore, two lock rings Ø31.75 x 2.79",
+                 "MON2, MON3"),
+    # ---- MON4 coaxial photodiode ----
+    "dmsp1000": _tl("DMSP1000", "dmsp1000-e0w.step", "Ø25.4 x 3.0; inside the hurrySCAN's mirror block (#348's part), so "
+                    "drawn only in the part still", "MON4"),
+    "fbh700_40": _tl("FBH700-40", "ttn227773-e0w.step", "Ø25.0 x 3.5 mounted (FBH880-40, FBH900-40 the same)", "MON4"),
+    "ac254_050_b": _tl("AC254-050-B", "7406-E0W.step", "Ø25.4 x 9.3 over both elements; f 50, back focal length 46.6",
+                       "MON4", origin="CHN"),
+    "p500k": _tl("P500K", "ttn236922-e0w.step", "Ø25.4 x 2.54 mount, Ø500 µm pinhole", "MON4", origin="CAN"),
+    "st1xy_s": _tl("ST1XY-S", "1567-E0W.step", "body 66.04 x 66.04 x 17.0, carriage to 20.6, SM1 internal thread in the "
+                   "carriage, 4-40 cage holes on 30 mm centers, micrometers 26.4 past one side and 28.5 past the next",
+                   "MON4"),
+    "pda36a2": _tl("PDA36A2", "ttn135069-e0w.step", "housing 49.8 x 59.3 x 22.5, the detector on the front face 25.0 "
+                   "from the bottom and the side, BNC and power on top, gain knob on the side (measured on the STEP's "
+                   "finite solids; 36 of its 158 are degenerate)", "MON4"),
+    "er_rod": _tl("ER2", "0876-E0W.step (ER4; ER2 the same family)", "Ø6.0, 4-40 studs", "MON4"),
+    # ---- MON5, MON8 ----
+    "ae_r15i": dict(mon="MON5", vendor="MISTRAS (Physical Acoustics)", pn="R15I-AST", grade="B",
+                    src="the R15I-AST product sheet: 1.13 in. diameter x 1.23 in. high, stainless case, ceramic face, "
+                        "BNC on the side",
+                    url="https://pdf.directindustry.com/pdf/physical-acoustics/r15i-ast/27111-396911.html",
+                    read=READ, origin="USA (MISTRAS, Princeton Junction NJ); the PXR15 low option ships from China",
+                    dims="Ø28.7 x 31.2, side BNC"),
+    "picoscope_4824a": dict(mon="MON8", vendor="Pico Technology", pn="PicoScope 4824A", grade="C",
+                            src="Pico's specifications page (190 x 170 x 40 mm including connectors, M4 ground terminal "
+                                "on the rear) and Pico's photo 4000-series-stack.jpg for the bumpers and the eight front "
+                                "BNCs, scaled from the 190 mm width",
+                            url="https://www.picotech.com/oscilloscope/4000/picoscope-4000-specifications",
+                            read=READ, origin="GBR (Pico Technology, St Neots)",
+                            dims="190 x 170 x 40; eight BNCs on 18.5 mm pitch in the recessed front panel"),
+    # ---- MON10 closed-loop box (new) ----
+    "red_pitaya": dict(mon="MON10", vendor="Red Pitaya", pn="STEMlab 125-14 Gen 2 (board)", grade="A",
+                       src="Red Pitaya STEP 3D_STEM_125-14-Gen2.step (in 3D_STEM_125-14-Gen2.zip)",
+                       url="https://downloads.redpitaya.com/doc/3D_models/3D_STEM_125-14-Gen2.zip", read=READ,
+                       origin="SVN (Red Pitaya d.o.o., Solkan)",
+                       dims="PCB 96.1 x 60 x 1.57; edge-launch SMAs 9.1 past one end, RJ45 and USB-C at the other: "
+                            "107.4 overall; heat sink to 11.4 above the PCB; 4 holes on 84 x 54"),
+    "hammond_1590e": dict(mon="MON10", vendor="Hammond", pn="1590E (die-cast aluminum)", grade="B",
+                          src="Hammond drawing 1590E.pdf", url="https://www.hammfg.com/files/parts/pdf/1590E.pdf",
+                          read=READ, origin="not stated",
+                          dims="188 x 120 outside at the lid, 82 high with the 4 mm lid; inside 177.7 x 109.7 x 77; "
+                               "6 x 6-32 cover screws"),
+    "finder_4052": dict(mon="MON10", vendor="Finder", pn="40.52, 24 V DC coil, gold-plated contact option", grade="B",
+                        src="Finder S40EN.pdf, page 3 (footprint 29 x 12.4, pins on 5.0 / 20 / 7.5) and its outline "
+                            "drawing (15.7 high)", url="https://cdn.findernet.com/app/uploads/S40EN.pdf", read=READ,
+                        origin="ITA (Finder)", dims="29 x 12.4 x 15.7 on the front-end board"),
+}
+
+
+# --------------------------------------------------------------------------------------------------
+# SM1 hardware (Thorlabs; measured on the STEP files)
+# --------------------------------------------------------------------------------------------------
+SM1 = dict(od=30.48, thread=26.29, male=26.0, male_bore=24.0, male_l=3.81, ring_t=2.03, ring_bore=22.9)
+SM1L = {"SM1L03": 7.62, "SM1L05": 12.7, "SM1L10": 25.4, "SM1L15": 38.1, "SM1L20": 50.8, "SM1L25": 63.5,
+        "SM1L30": 76.2}
+
+
+def sm1_tube(L_int, male_at="start"):
+    """Thorlabs SM1Lxx lens tube: a Ø30.48 body L_int long, SM1-threaded inside its full length (a Ø26.29 bore here),
+    and a 3.81 male SM1 end. male_at='start': the male end at z -3.81..0 (toward the object), the body z 0..L_int;
+    'end': the body z 0..L_int and the male end z L_int..L_int+3.81."""
+    body = _ztube(SM1["od"] / 2, SM1["thread"] / 2, 0.0, L_int)
+    if male_at == "end":
+        m = _ztube(SM1["male"] / 2, SM1["male_bore"] / 2, L_int, L_int + SM1["male_l"])
+    else:
+        m = _ztube(SM1["male"] / 2, SM1["male_bore"] / 2, -SM1["male_l"], 0.0)
+    return _fuse([body, m])
+
+
+def sm1rr(z0=0.0):
+    """SM1RR retaining ring, z0..z0+2.03 (Ø26.1 in the Ø26.29 bore)."""
+    return _ztube(SM1["thread"] / 2 - 0.1, SM1["ring_bore"] / 2, z0, z0 + SM1["ring_t"])
+
+
+SM1T2 = dict(L=12.7, od=26.0, bore=24.0, ring_od=31.75, ring_t=2.79, rest=(1.78, 8.13))
+
+
+def sm1t2(z_rings=SM1T2["rest"]):
+    """SM1T2 coupler: male SM1 both ends, z 0..12.7, Ø26.0 with a Ø24 bore; two lock rings Ø31.75 x 2.79 starting at
+    z_rings (the STEP's rest positions: 1.78 and 8.13)."""
+    c = _ztube(SM1T2["od"] / 2, SM1T2["bore"] / 2, 0.0, SM1T2["L"])
+    rings = [_ztube(SM1T2["ring_od"] / 2, SM1T2["od"] / 2 - 0.05, z, z + SM1T2["ring_t"]) for z in z_rings]
+    return _fuse([c, *rings])
+
+
+def filter_25(z0=0.0, t=3.5):
+    """A Ø25 mounted filter (FESH1000, FBH700-40): Ø25.0 x t ring, clear aperture Ø21.1, the glass inside."""
+    ring = _ztube(12.5, 10.55, z0, z0 + t)
+    glass = _zc(10.55, z0 + 0.6, z0 + t - 0.6)
+    return _fuse([ring, glass])
+
+
+def ac254(z0=0.0):
+    """AC254-050-B: Ø25.4, 9.3 over both elements."""
+    return _zc(12.7, z0, z0 + 9.3)
+
+
+def acl2520u(z0=0.0):
+    """ACL2520U aspheric condenser: Ø25.0 x 12.0, its 2.0 edge and the asphere's dome (flat side at z0)."""
+    return _zc(12.5, z0, z0 + 2.0).fuse(cq.Solid.makeCone(12.5, 6.0, 10.0, V(0, 0, z0 + 2.0), V(0, 0, 1)))
+
+
+def p500k(z0=0.0):
+    """P500K mounted pinhole: Ø25.4 x 2.54 (the Ø500 µm hole at its center, a Ø9.5 recess)."""
+    return _zc(12.7, z0, z0 + 2.54).cut(_zc(4.78, z0 - 1, z0 + 1.3))
+
+
+def dmsp1000():
+    """DMSP1000 short-pass dichroic: Ø25.4 x 3.0, centered on the origin, normal along z."""
+    return _zc(12.7, -1.5, 1.5)
+
+
+def er_rod(L):
+    """Thorlabs ERn cage rod: Ø6.0 x L (its 4-40 studs sit in the plates' holes and are not drawn)."""
+    return _zc(3.0, 0.0, L)
+
+
+# --------------------------------------------------------------------------------------------------
+# MON1: Raspberry Pi HQ Camera (RP-008200), C-mount lenses, filter adapter, wedge, port ring, post
+# --------------------------------------------------------------------------------------------------
+HQ = dict(board=38.0, pcb_t=1.4, hole_d=2.5, hole_in=4.0, ring_d=36.0, ring_l=5.8, thread_bore=25.5, mount_d=30.75,
+          bore_d=22.4, depth=18.58, back_t=2.75, back_h=5.71, back_w=13.97, lock_w=10.16, lock_l=5.02, lock_out=0.8,
+          tripod_w=13.97, tripod_l=7.62, tripod_drop=10.5, tripod_hole=6.6, cs_ffd=12.526)
+HQ["pcb_z"] = HQ["depth"] - HQ["back_t"] - HQ["pcb_t"]       # 14.43: the board's front face behind the ring's face
+HQ["tripod_y"] = -HQ["board"] / 2 - HQ["tripod_drop"]         # -29.5: the tripod mount's bottom face
+HQ["tripod_z"] = HQ["pcb_z"] - HQ["tripod_l"] / 2             # its 1/4-20 hole's axis
+
+
+def hq_camera():
+    """Raspberry Pi HQ Camera, CS mount. Local frame: z = 0 at the back-focus ring's front face (the CS mount's
+    reference), +z toward the board; the sensor at z 12.53 (the CS flange focal distance); +y toward the lock screw;
+    the tripod mount (its 1/4-20 hole along -y) and the ribbon connector toward -y."""
+    b = HQ["board"] / 2
+    z_pcb = HQ["pcb_z"]
+    ring = _ztube(HQ["ring_d"] / 2 - 0.4, HQ["thread_bore"] / 2, 0.0, HQ["ring_l"])
+    knurl = []
+    for k in range(36):                                   # the knurl's ridges (RP-008200's front view), 0.4 high
+        a = math.radians(10 * k)
+        knurl.append(_cyl(0.5, (17.3 * math.cos(a), 17.3 * math.sin(a), 0.4), (0, 0, 1), HQ["ring_l"] - 0.8))
+    ring = ring.fuse(_comp(knurl)).clean()
+    mount = _ztube(HQ["mount_d"] / 2, HQ["bore_d"] / 2, HQ["ring_l"], z_pcb)
+    pcb = _box(-b, b, -b, b, z_pcb, z_pcb + HQ["pcb_t"])
+    hi = b - HQ["hole_in"]
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            pcb = pcb.cut(_zc(HQ["hole_d"] / 2, z_pcb - 1, z_pcb + 3, sx * hi, sy * hi))
+    sensor = _box(-4.25, 4.25, -4.25, 4.25, HQ["cs_ffd"] - 0.3, HQ["cs_ffd"])        # the 8.5 mm window
+    lock = _box(-HQ["lock_w"] / 2, HQ["lock_w"] / 2, HQ["mount_d"] / 2 - 1.0, b + HQ["lock_out"], HQ["ring_l"] + 1.2,
+                HQ["ring_l"] + 1.2 + HQ["lock_l"])
+    lock = lock.fuse(_cyl(1.6, (0, b + HQ["lock_out"], HQ["ring_l"] + 3.7), (0, 1, 0), 2.2))   # the lock screw's head
+    back = _box(-HQ["back_w"] / 2, HQ["back_w"] / 2, -b + 1.0, -b + 1.0 + HQ["back_h"], z_pcb + HQ["pcb_t"],
+                HQ["depth"])                                                     # the ribbon connector on the back
+    tw = HQ["tripod_w"] / 2
+    tri = _box(-tw, tw, HQ["tripod_y"], -HQ["mount_d"] / 2 + 1.0, z_pcb - HQ["tripod_l"], z_pcb)
+    tri = tri.cut(_cyl(HQ["tripod_hole"] / 2, (0, HQ["tripod_y"] - 1, HQ["tripod_z"]), (0, 1, 0), 9.0))  # 1/4-20, 8 deep
+    return _fuse([ring, mount, pcb, sensor, lock, back, tri])
+
+
+# C-mount lenses: body segments from the front face (length, diameter), filter thread (diameter, depth), lock screws'
+# z, focal length, entrance pupil behind the front face (est.: from the front aperture and the field at full aperture)
+LENS = {
+    "M0814-MP2": dict(segs=((0.4, 31.0), (6.3, 33.5), (12.0, 32.0), (6.2, 33.5), (3.3, 32.0)), filt=(30.5, 4.0),
+                      front_ap=21.5, screws=(3.6, 22.2), f=8.0, pupil=11.5),
+    "SC0123": dict(segs=((10.0, 39.0), (14.0, 37.0), (14.0, 39.0), (7.0, 34.0)), filt=(37.0, 4.5), front_ap=30.0,
+                   screws=(17.0, 31.0), f=16.0, pupil=16.0),
+    "M2514-MP2": dict(segs=((0.5, 32.5), (9.5, 34.0), (16.0, 32.0), (6.5, 34.0), (3.5, 32.0)), filt=(27.0, 4.0),
+                      front_ap=20.0, screws=(5.5, 31.0), f=25.0, pupil=16.0),
+}
+LENS_BY_F = {8.0: "M0814-MP2", 16.0: "SC0123", 25.0: "M2514-MP2"}
+LENS_NAME = {"M0814-MP2": "Computar M0814-MP2, 8 mm f/1.4", "SC0123": "Raspberry Pi 16 mm (SC0123)",
+             "M2514-MP2": "Computar M2514-MP2, 25 mm f/1.4"}
+C_THREAD = dict(d=25.4, l=4.0, lip_d=18.0, lip_l=0.6)
+
+
+def c_lens_length(model):
+    """Front face to flange (the lens's mount reference)."""
+    return sum(l for l, _ in LENS[model]["segs"])
+
+
+def c_lens(model="M0814-MP2"):
+    """A C-mount lens: z = 0 at its front face, +z toward the camera; the flange at z = L (the body segments' sum),
+    the 1-32 UN thread z L..L+4 and a 0.6 rear lip. The filter thread's bore at the front; two lock screws (focus,
+    iris) out 5 along -x."""
+    d = LENS[model]
+    z = 0.0
+    segs = []
+    for l, dia in d["segs"]:
+        segs.append(_zc(dia / 2, z, z + l))
+        z += l
+    L = z
+    segs.append(_ztube(C_THREAD["d"] / 2, C_THREAD["lip_d"] / 2, L, L + C_THREAD["l"]))
+    segs.append(_ztube(C_THREAD["lip_d"] / 2, 8.0, L + C_THREAD["l"], L + C_THREAD["l"] + C_THREAD["lip_l"]))
+    body = _fuse(segs)
+    fd, fl = d["filt"]
+    body = body.cut(_zc(fd / 2 + 0.1, -1.0, fl)).cut(_zc(d["front_ap"] / 2, -1.0, fl + 2.0))
+    r_out = max(dia for _, dia in d["segs"]) / 2
+    for zs in d["screws"]:
+        body = body.fuse(_cyl(2.5, (-(r_out - 1.0), 0.0, zs), (-1, 0, 0), 6.0))
+    return body
+
+
+FILTER_ADAPTER = dict(male_l=3.0, body_l=8.0)
+
+
+def mk20d_filter_adapter(model="M0814-MP2"):
+    """MK-20d (new): lens filter adapter, 6061 black anodized. A male thread for the lens's filter thread (M30.5 x 0.5
+    on the M0814-MP2, M37 x 0.5 on the 16 mm, M27 x 0.5 on the M2514-MP2) and an SM1 internal thread holding a
+    FESH1000 against its seat with an SM1RR. Local z = 0 at its front, the male thread at its back, z body_l..
+    body_l+male_l. Returns (adapter, FESH1000 with its ring)."""
+    fd = LENS[model]["filt"][0]
+    bl, ml = FILTER_ADAPTER["body_l"], FILTER_ADAPTER["male_l"]
+    od = max(SM1["thread"] + 5.0, fd + 3.0)
+    body = _ztube(od / 2, SM1["thread"] / 2, 0.0, bl - 1.5)
+    lip = _ztube(od / 2, 10.6, bl - 1.5, bl)                                  # the filter's seat, Ø21.2 clear
+    male = _ztube(fd / 2 - 0.15, 10.6, bl, bl + ml)
+    filt = _fuse([filter_25(bl - 1.5 - 3.5), sm1rr(bl - 1.5 - 3.5 - SM1["ring_t"])])
+    return _fuse([body, lip, male]), filt
+
+
+def mk20_wedge(deg, z_mean=5.0):
+    """MK-20c Scheimpflug wedge (fab/parts.py mk20_parts): Ø38 turned 6061, C-mount female on the lens side (z = 0)
+    and a male CS-mount thread on the camera side, its camera face tilted +deg about local x through (0, 0, z_mean)
+    (the sensor plane turns the same way: the plate, lens and sensor planes meet in one line). z_mean thick on the
+    axis: it replaces the HQ camera's 5 mm C-CS ring, so the lens keeps its flange distance on the axis."""
+    w = _zc(19.0, 0.0, z_mean + 3.0).cut(_zc(C_THREAD["d"] / 2 + 0.1, -1.0, C_THREAD["l"] + 0.2)).cut(
+        _zc(11.0, -1.0, z_mean + 10.0))
+    cutter = _box(-25, 25, -25, 25, 0.0, 10.0).rotate(V(0, 0, 0), V(1, 0, 0), deg).translate(V(0, 0, z_mean))
+    w = w.cut(cutter)
+    male = _ztube(C_THREAD["d"] / 2 - 0.15, 11.0, z_mean - 0.2, z_mean + 3.5)   # starts at the face: tilted, its rim
+    #                                                                        stays clear of the lens's C thread
+    male = male.rotate(V(0, 0, z_mean), V(1, 0, z_mean), deg)
+    return _fuse([w, male])
+
+
+MK19 = dict(od=50.0, h=7.0, ap=20.0, seat=(25.6, 4.1), screws_r=21.5, win=(25.4, 3.0), slide=(25.4, 1.0),
+            groove=(28.6, 34.6, 1.3))
+
+
+def mk19_ring(ap=None):
+    """MK-19 port ring (fab/parts.py mk19_ring): Ø50 x 7 on the enclosure's outside face (z = 0), a Ø20 aperture under
+    a Ø25.6 x 4.1 seat holding a Ø25.4 x 3 fused-silica window over a 1.0 cover slide, an AS568-026 face groove and
+    4 x M3 at r 21.5."""
+    H = MK19["h"]
+    ap = MK19["ap"] if ap is None else ap
+    r = _zc(MK19["od"] / 2, 0.0, H).cut(_zc(ap / 2, -1, H + 1)).cut(_zc(MK19["seat"][0] / 2, H - MK19["seat"][1], H + 1))
+    gi, go, gd = MK19["groove"]
+    r = r.cut(_ztube(go / 2, gi / 2, -0.1, gd))
+    for k in range(4):
+        a = math.radians(45 + 90 * k)
+        r = r.cut(_zc(1.7, -1, H + 1, MK19["screws_r"] * math.cos(a), MK19["screws_r"] * math.sin(a)))
+    return r
+
+
+def mk19_glass():
+    """The cover slide and the window in MK-19's seat."""
+    H = MK19["h"]
+    z0 = H - MK19["seat"][1]
+    return _zc(MK19["win"][0] / 2, z0, z0 + MK19["slide"][1] + MK19["win"][1])
+
+
+# Thorlabs metric post hardware: TR posts (Ø12.7), the SWC/M swivel clamp, the AP25E6M adapter; the camera's foot
+POST = dict(d=12.7, stud_d=4.0, stud=5.0, tap=10.5)      # TR50/M measured: Ø12.68 x 50.0, M4 stud 5 out, M6 tap 10.5 deep
+TR_LENGTHS = (20.0, 30.0, 40.0, 50.0, 75.0)                # TR20/M ... TR75/M
+SWC = dict(half=15.75, depth=15.75, pivot_to_bore=12.6, bore_x=7.9, bore_d=12.76, zA=(-13.6, 17.4), zB=(-13.6, 13.6))
+
+
+def tr_post(L, stud=True):
+    """Thorlabs TRxx/M post: Ø12.7 x L, the M6-tapped end at z 0, the M4 setscrew to L + 5."""
+    p = _zc(POST["d"] / 2, 0.0, L).cut(_zc(3.05, -1.0, POST["tap"]))
+    return p.fuse(_zc(POST["stud_d"] / 2, L, L + POST["stud"])) if stud else p
+
+
+def swc_half(which):
+    """One half of the Thorlabs SWC/M swivel post clamp (measured on 0511-e0w.step), in a frame with the pivot along
+    x through the origin and the half's post bore along y at (x = -7.9 for 'A', +7.9 for 'B'; z = -12.6); each half
+    15.75 along x and y; its clamp thumbscrew on the side away from the pivot."""
+    zp = 9.3                                              # the pivot's height in the STEP's frame
+    if which == "A":
+        x0, x1, (z0, z1), xb = -SWC["half"], 0.0, SWC["zA"], -SWC["bore_x"]
+        knob = _cyl(7.24, (-7.87, 0.0, 12.38 - zp), (0, 0, 1), 25.08 - 12.38)
+    else:
+        x0, x1, (z0, z1), xb = 0.0, SWC["half"], SWC["zB"], SWC["bore_x"]
+        knob = _cyl(7.24, (7.87, 0.0, -8.92 - zp), (0, 0, -1), 21.62 - 8.92)
+    h = _box(x0, x1, -SWC["depth"] / 2, SWC["depth"] / 2, z0 - zp, z1 - zp)
+    h = h.cut(_cyl(SWC["bore_d"] / 2, (xb, -20.0, -SWC["pivot_to_bore"]), (0, 1, 0), 40.0))
+    return h.fuse(knob)
+
+
+def ap25e6m():
+    """Thorlabs AP25E6M: 1/4-20 (Ø6.2 here, 6 long) to M6 (Ø5.9 here, 6.9 long) with a Ø4.3 x 1.6 collar; z = 0 at the
+    1/4-20 end, the collar at z 6.0..7.6 (the faces it seats on)."""
+    return _fuse([_zc(3.1, 0.0, 6.0), _zc(2.16, 6.0, 7.6), _zc(2.95, 7.6, 14.48)])
+
+
+def mk20a_foot():
+    """MK-20a camera post foot (fab): Ø30 x 6, an M6 tap, bonded to the door or the cube's top plate (z = 0)."""
+    return _zc(15.0, 0.0, 6.0).cut(_zc(3.05, 1.0, 7.0))
+
+
+# --------------------------------------------------------------------------------------------------
+# MON2/MON3: MCWHL7 mounted LED, condenser tube, light-port block (MK-21a), LEDD1B
+# --------------------------------------------------------------------------------------------------
+MCW = dict(d=30.5, sink_l=50.0, cap_d=25.0, cap_z=56.5, board_d=22.0, board_z=58.11, L=60.32, thread_depth=6.0,
+           relief_d=9.5, relief_z=(30.25, 39.75), relief_out=34.93, emitter_z=3.8)
+
+
+def mcwhl7():
+    """Thorlabs MCWHL7 mounted LED. Local z = 0 at its front face (SM1 internal thread, 6 deep; the LED emits toward
+    -z from z 3.8), the finned heat sink to z 50, the back cap and board to 60.3; the cable's strain relief leaves
+    along -y."""
+    front = _ztube(MCW["d"] / 2, SM1["thread"] / 2, 0.0, MCW["thread_depth"]).fuse(
+        _zc(MCW["d"] / 2, MCW["thread_depth"], 12.0))
+    core = _zc(11.5, 12.0, MCW["sink_l"])
+    fins = [_zc(MCW["d"] / 2, z, z + 1.6) for z in [12.0 + 3.0 * k for k in range(13)] if z + 1.6 <= MCW["sink_l"]]
+    cap = _zc(MCW["cap_d"] / 2, MCW["sink_l"], MCW["cap_z"])
+    board = _zc(MCW["board_d"] / 2, MCW["cap_z"], MCW["board_z"])
+    pins = _zc(1.5, MCW["board_z"], MCW["L"])
+    z0, z1 = MCW["relief_z"]
+    relief = _cyl(MCW["relief_d"] / 2, (0.0, -10.0, (z0 + z1) / 2), (0, -1, 0), MCW["relief_out"] - 10.0)
+    return _fuse([front, core, *fins, cap, board, pins, relief])
+
+
+LEDD = dict(base=(-53.0, 40.0, -30.0, 30.0, -6.0, 0.0), body=(-39.0, 39.0, -30.0, 30.0, 0.0, 47.0),
+            knob=(-8.0, 0.5, 12.0, 66.5))
+
+
+def ledd1b():
+    """Thorlabs LEDD1B T-Cube LED driver on its base plate (measured on 20947-E0W.step). z = 0 on the base plate's
+    underside; the BNC modulation input, the LED output and the 15 V jack on the +x face."""
+    b = LEDD
+    parts = [_box(*b["base"]), _box(*b["body"])]
+    kx, ky, kr, kz = b["knob"]
+    parts.append(_zc(kr, 47.0, kz, kx, ky))
+    parts.append(_cyl(5.0, (39.0, -2.0, 15.4), (1, 0, 0), 10.3))           # BNC jack to x 49.3
+    parts.append(_cyl(6.0, (39.0, 18.0, 13.0), (1, 0, 0), 8.0))            # LED output (4-pin)
+    parts.append(_cyl(4.0, (39.0, -18.0, 10.0), (1, 0, 0), 6.0))           # 15 V jack
+    return _fuse(parts).translate(V(0, 0, 6.0))
+
+
+MK21 = dict(w=46.0, plate_t=6.0, boss_r=18.0, bore=22.0, seat=(25.6, 4.1), thread_l=8.0, screws=17.0,
+            groove=(28.6, 34.6, 1.3))
+
+
+def mk21a_light_block(el_deg):
+    """MK-21a (new): light-port block, 6061. It sits on the wall's outside face (local z = 0 on that face, +z out, +y
+    up the wall): a 46 x 46 x 6 plate, face-sealed by an AS568-026 O-ring round the wall's hole and held by 4 x M3 at
+    (+-17, +-17), and a Ø36 boss along the light's axis (out of the wall and up at el_deg, through the origin). In
+    the boss: the Ø22 light bore, a Ø25.6 x 4.1 seat for the Ø25.4 x 3 window (and 1.0 cover slide) square to the
+    axis, and an SM1 internal thread 8 deep at its end face. Returns (block, window, s_end, axis): the end face's
+    distance along the axis and the axis's unit vector, both local."""
+    e = math.radians(el_deg)
+    a = (0.0, math.sin(e), math.cos(e))
+    w, t = MK21["w"] / 2, MK21["plate_t"]
+    rs = MK21["seat"][0] / 2
+    s_w = (t + rs * math.sin(e)) / math.cos(e) + 0.5                  # the seat's floor, clear of the plate's top
+    s_end = s_w + MK21["seat"][1] + 2.0 + MK21["thread_l"]
+    up = (0.0, 1.0, 0.0)
+
+    def ax_cyl(r, s0, s1):
+        return place(_zc(r, s0, s1), (0.0, 0.0, 0.0), a, up)
+
+    plate = _box(-w, w, -w, w, 0.0, t)
+    boss = ax_cyl(MK21["boss_r"], -30.0, s_end).cut(_box(-60, 60, -60, 60, -80, 0.0))
+    blk = plate.fuse(boss)
+    blk = blk.cut(ax_cyl(MK21["bore"] / 2, -40.0, s_end + 1))
+    blk = blk.cut(ax_cyl(rs, s_w, s_end + 1))
+    blk = blk.cut(ax_cyl(SM1["thread"] / 2, s_end - MK21["thread_l"], s_end + 1))
+    gi, go, gd = MK21["groove"]
+    blk = blk.cut(_ztube(go / 2, gi / 2, -0.1, gd))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            blk = blk.cut(_zc(1.7, -1, t + 1, sx * MK21["screws"], sy * MK21["screws"]))
+            blk = blk.cut(_zc(3.0, t - 3.0, t + 40, sx * MK21["screws"], sy * MK21["screws"]))   # c'bores for the heads
+    win = ax_cyl(MK19["win"][0] / 2, s_w, s_w + MK19["slide"][1] + MK19["win"][1])
+    return blk, win, s_end, a
+
+
+def light_stack(s0):
+    """The raking light along its axis (local z; z = s0 at the MK-21a's end face): an SM1L10 (male end in the block)
+    with the ACL2520U between two SM1RRs, flat side toward the LED; an SM1T2 whose lock rings sit against the tube's
+    end and the LED's face; the MCWHL7. Returns ({name: shape} local, the LED emitter's z)."""
+    tube = sm1_tube(SM1L["SM1L10"], "start").translate(V(0, 0, s0))
+    s_t = s0 + SM1L["SM1L10"]                                   # the tube's back end
+    rt = SM1T2["ring_t"]
+    cpl = sm1t2((3.56, 3.56 + rt)).translate(V(0, 0, s_t - 3.56))
+    s_led = s_t + 2 * rt                                        # the LED's front face, against the second lock ring
+    led = mcwhl7().translate(V(0, 0, s_led))
+    z_em = s_led + MCW["emitter_z"]
+    z_l = z_em - 14.6 - 12.0                                    # condenser: flat face 14.6 (its BFL) from the emitter
+    lens = acl2520u(0.0).rotate(V(0, 0, 6), V(1, 0, 6), 180).translate(V(0, 0, z_l))
+    rings = _comp([sm1rr(z_l - SM1["ring_t"]), sm1rr(z_l + 12.0)])
+    return dict(tube=tube, coupler=cpl, led=led, lens=lens, rings=rings), z_em
+
+
+# --------------------------------------------------------------------------------------------------
+# MON4: coaxial photodiode branch (MK-22a plate, SM1L15 with the doublet and the filters, ER2 cage rods, ST1XY-S
+# with the pinhole, PDA36A2)
+# --------------------------------------------------------------------------------------------------
+MK22 = dict(w=60.0, t=8.0, r=3.0, cage=15.0, screws=22.0, rod_in=4.0)
+
+
+def mk22a_plate():
+    """MK-22a coaxial branch plate (fab/parts.py mk22_cage): 60 x 60 x 8 R3, SM1-threaded bore, 4 x Ø6.1 for 30 mm
+    cage rods at (+-15, +-15), 4 x M4 counterbored at (+-22, +-22) to the mirror block. z = 0 on the block."""
+    p = _rbox(-30, 30, -30, 30, 0.0, MK22["t"], MK22["r"]).cut(_zc(SM1["thread"] / 2, -1, MK22["t"] + 1))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            p = p.cut(_zc(3.05, -1, MK22["t"] + 1, sx * 15.0, sy * 15.0))
+            p = p.cut(_zc(2.25, -1, MK22["t"] + 1, sx * 22.0, sy * 22.0))
+            p = p.cut(_zc(4.0, MK22["t"] - 4.5, MK22["t"] + 1, sx * 22.0, sy * 22.0))
+    return p
+
+
+STXY = dict(w=66.04, t_body=17.02, t_car=3.56, bore=26.29, cage=15.0, mic_r=4.65)
+
+
+def st1xy_s():
+    """Thorlabs ST1XY-S XY translator (measured on 1567-E0W.step), re-framed: local z = 0 on its fixed (back) face, the
+    bore's axis at x = y = 0, the moving carriage on the +z side to z 20.6; the micrometers out along -x (26.4 past
+    the side) and +y (28.5 past the top). 4-40 cage taps on 30 mm centers in the back face."""
+    w = STXY["w"] / 2
+    body = _box(-w, w, -w, w, 0.0, STXY["t_body"])
+    car = _box(-w + 0.25, w - 0.25, -w + 0.25, w - 0.25, STXY["t_body"], STXY["t_body"] + STXY["t_car"])
+    s = _fuse([body, car]).cut(_zc(STXY["bore"] / 2, -1, 30))
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            s = s.cut(_zc(1.4, -1, 6.0, sx * STXY["cage"], sy * STXY["cage"]))
+    mic1 = _cyl(STXY["mic_r"], (-w, 0.27, 9.0), (-1, 0, 0), 26.39)
+    mic2 = _cyl(STXY["mic_r"], (-0.13, w, 8.5), (0, 1, 0), 28.5)
+    return _fuse([s, mic1, mic2])
+
+
+PDA = dict(x=(-24.77, 25.0), y=(-25.0, 34.32), t=22.48)
+
+
+def pda36a2():
+    """Thorlabs PDA36A2 (measured on ttn135069-e0w.step's finite solids), re-framed: local z = 0 on the detector's
+    front face, the housing behind it to z +22.5, the detector on the axis; +y toward its BNC and power connectors on
+    the top face; the gain knob on the -x side. Its SM1 adapter (Ø26 x 4) on the front face, z -4..0."""
+    x0, x1 = PDA["x"]
+    y0, y1 = PDA["y"]
+    t = PDA["t"]
+    h = _rbox(x0, x1, y0, y1, 0.0, t, 3.0)
+    bnc = _cyl(4.8, (7.6, y1, 9.0), (0, 1, 0), 11.6).fuse(_cyl(6.5, (7.6, y1 + 5.0, 9.0), (0, 1, 0), 2.0))
+    pwr = _cyl(5.7, (-8.1, y1, 9.0), (0, 1, 0), 8.5)
+    knob = _cyl(4.6, (x0, -11.4, 7.0), (-1, 0, 0), 2.7)
+    adapter = _ztube(SM1["male"] / 2, 7.0, -4.0, 0.0)
+    return _fuse([h, bnc, pwr, knob, adapter])
+
+
+def photodiode_branch():
+    """MON4's branch along local +z from the mirror block's back face (z = 0), +y up. Returns ({name: shape} local,
+    stations). MK-22a on the block (z 0..8); an SM1L15 screwed into it holding, on SM1RRs, the AC254-050-B and then,
+    in its converging beam (f/2, +-14 deg at the rim), the FESH1000 (the laser block: OD > 5 at 1070 nm) and the
+    FBH700-40; four ER2 rods 4 mm into MK-22a's holes carry the ST1XY-S, whose carriage holds the P500K at the
+    doublet's back focus (BFL 46.6 for the head's collimated return); the PDA36A2 on the carriage through its SM1
+    adapter. The ER2's 50.8 sets the pinhole's distance; the doublet sits where the BFL puts its focus on the
+    pinhole."""
+    out = {}
+    out["plate"] = mk22a_plate()
+    zt0 = MK22["t"]
+    L15 = SM1L["SM1L15"]
+    out["tube"] = sm1_tube(L15, "start").translate(V(0, 0, zt0))
+    rod0 = MK22["t"] - MK22["rod_in"]
+    z_st = rod0 + 50.8                                        # ER2
+    z_pin = z_st + STXY["t_body"] + 1.0                       # the pinhole 1.0 into the carriage's bore
+    z_bv = z_pin - 46.6
+    z_d = z_bv - 9.3
+    optics = [sm1rr(z_d - SM1["ring_t"]), ac254(z_d), sm1rr(z_bv)]
+    z = z_bv + SM1["ring_t"]
+    for th in (3.5, 3.5):                                     # FESH1000, FBH700-40
+        optics.append(filter_25(z, th))
+        z += th
+        optics.append(sm1rr(z))
+        z += SM1["ring_t"]
+    out["optics"] = _comp(optics)
+    out["translator"] = st1xy_s().translate(V(0, 0, z_st))
+    out["pinhole"] = p500k(z_pin)
+    out["rods"] = _comp([er_rod(50.8).translate(V(sx * 15.0, sy * 15.0, rod0)) for sx in (-1, 1) for sy in (-1, 1)])
+    z_det = z_st + STXY["t_body"] + STXY["t_car"] + 4.0
+    out["detector"] = pda36a2().translate(V(0, 0, z_det))
+    st = dict(z_tube=(zt0, zt0 + L15), z_doublet=(z_d, z_bv), z_filters_end=z, z_pinhole=z_pin, z_translator=z_st,
+              z_detector=z_det, z_end=z_det + PDA["t"])
+    assert z_d - SM1["ring_t"] >= zt0 and z <= zt0 + L15, "the optics must fit in the SM1L15"
+    return out, st
+
+
+# --------------------------------------------------------------------------------------------------
+# MON5 acoustic emission, MON8 PicoScope
+# --------------------------------------------------------------------------------------------------
+AE = dict(d=28.7, h=31.2, bnc_z=21.0, face_t=1.0)
+
+
+def ae_r15i():
+    """MISTRAS R15I-AST: Ø28.7 x 31.2 (1.13 x 1.23 in.), ceramic face at z = 0, a side BNC along +x at z 21 with the
+    mated plug (30 mm out from the case's side)."""
+    case = _zc(AE["d"] / 2, AE["face_t"], AE["h"]).fuse(_zc(AE["d"] / 2 - 1.0, 0.0, AE["face_t"]))
+    jack = _cyl(5.0, (AE["d"] / 2 - 1.0, 0.0, AE["bnc_z"]), (1, 0, 0), 12.0)
+    plug = _cyl(7.0, (AE["d"] / 2 + 11.0, 0.0, AE["bnc_z"]), (1, 0, 0), 20.0)
+    return _fuse([case, jack, plug])
+
+
+def ae_hold_down(y_top):
+    """The AE sensor's hold-down (part of MON5, made): a 2 mm 6061 L. Local frame: z = 0 on the block's AE face, the
+    sensor's axis along +z at the origin, +y up; y_top = the block's top face above the sensor's axis. Its long leg
+    lies on the block's top face (one M3 into a tap to add to MK-15), its short leg stands over the sensor's back with
+    a nylon M4 thumbscrew pressing the sensor."""
+    hb = AE["h"] + 1.0
+    w = 5.0                                               # 10 wide: clear of the block's counterbores at y -7 and +7
+    leg = _box(-w, w, -6.0, y_top + 2.0, hb, hb + 2.0)
+    top = _box(-w, w, y_top, y_top + 2.0, -14.0, hb + 2.0)
+    screw = _zc(2.0, AE["h"], hb + 8.0)
+    return _fuse([leg, top, screw])
+
+
+PICO = dict(L=190.0, D=170.0, H=40.0, bump=16.0, recess=9.0, bnc_pitch=18.5, n=8)
+
+
+def picoscope_4824a():
+    """PicoScope 4824A: 190 (x) x 170 (y) x 40 (z) over its gray corner bumpers, the blue shell inside them, eight BNC
+    inputs on 18.5 mm pitch in the recessed front (-y) panel, USB 3.0 and the M4 ground terminal on the rear. z = 0 on
+    the bench. Grade C: Pico's photo scaled from the 190 mm width; everything stays inside the 190 x 170 x 40 Pico
+    gives "including connectors"."""
+    L, D, H, b = PICO["L"] / 2, PICO["D"] / 2, PICO["H"], PICO["bump"]
+    shell = _rbox(-L + 6, L - 6, -D + 4, D - 4, 3.0, H - 3.0, 4.0)
+    bumps = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x0, x1 = (L - b, L) if sx > 0 else (-L, -L + b)
+            y0, y1 = (D - b, D) if sy > 0 else (-D, -D + b)
+            bumps.append(_rbox(x0, x1, y0, y1, 0.0, H, 3.0))
+    s = _fuse([shell, *bumps])
+    s = s.cut(_box(-L + b, L - b, -D - 1, -D + 4 + PICO["recess"], 6.0, H - 6.0))       # the recessed front panel
+    bncs = []
+    for k in range(PICO["n"]):
+        x = (k - (PICO["n"] - 1) / 2) * PICO["bnc_pitch"]
+        bncs.append(_cyl(4.8, (x, -D + 4 + PICO["recess"], H / 2 - 2.0), (0, -1, 0), PICO["recess"] + 3.5))
+        bncs.append(_cyl(7.0, (x, -D + 4 + PICO["recess"], H / 2 - 2.0), (0, -1, 0), 2.0))   # colored collar
+    usb = _box(30.0, 42.0, D - 4.5, D - 0.5, 14.0, 25.0)
+    gnd = _cyl(3.0, (-60.0, D - 4.5, 20.0), (0, 1, 0), 4.0)
+    return _fuse([s, *bncs, usb, gnd])
+
+
+# --------------------------------------------------------------------------------------------------
+# MON10 (new): the closed-loop box. Red Pitaya STEMlab 125-14 Gen 2 (measured), front-end board (ours) carrying the
+# enable relay (Finder 40.52), the 0-10 V stage, buffers, ceiling clamp and watchdog, and a pluggable terminal block,
+# in a Hammond 1590E die-cast box; the enable key switch and the connectors on its walls.
+# --------------------------------------------------------------------------------------------------
+# Red Pitaya, measured on 3D_STEM_125-14-Gen2.step (its frame: X along the board, the SMA end at -X, Z = 0 on the
+# PCB's top): (x0, x1, y0, y1, z0, z1) of the PCB and the parts that set the outline
+RP = dict(standoff=8.0, Xc=-48.05, Yc=-23.7, t=1.57,
+          pcb=(-96.1, 0.0, -53.7, 6.3, -1.57, 0.0), sink=(-84.2, -29.0, -44.21, -3.19, 0.0, 11.4),
+          rj45=(-23.02, 1.61, -47.69, -29.91, -3.54, 11.34), e1=(-84.84, -44.22, -53.71, -44.9, -2.79, 9.29),
+          e2=(-84.84, -44.22, -2.91, 5.9, -2.79, 9.29), usbc=(-14.3, 2.2, -19.65, -7.55, 0.17, 1.42),
+          bottom=((-9.26, 1.29, -26.6, -17.4, -4.87, -0.29), (-9.26, 1.29, -9.8, -0.6, -4.87, -0.29),
+                  (-9.26, 1.29, -43.4, -34.2, -4.87, -0.29)),
+          pins=((-82.68, -77.12, -26.48, -20.92, 0.0, 8.75), (-36.08, -30.52, -26.48, -20.92, 0.0, 8.75)),
+          coils=((-29.95, -23.65, -37.28, -30.98, 1.0, 7.7), (-29.96, -23.66, -47.43, -41.13, 1.0, 7.7)),
+          sma=((-103.1, -87.43, -48.84, -37.18), (-103.11, -87.43, -10.22, 1.34), (-105.21, -90.36, -35.1, -25.04),
+               (-105.21, -90.36, -22.36, -12.3)), sma_z=(-3.56, 4.36),
+          holes=((-88.1, 3.3), (-88.1, -50.7), (-4.1, 3.3), (-4.1, -50.7)))
+RP["tip"] = -105.21 - RP["Xc"]                              # -57.16: the SMA tips, board frame
+RP["end"] = 2.2 - RP["Xc"]                                  # +50.25: the USB-C / RJ45 end
+HAM = dict(L=188.0, W=120.0, H=82.0, lid=4.0, Li=177.7, Wi=109.7, Hi=77.0, base=(183.4, 115.4))
+FIN = dict(l=29.0, w=12.4, h=15.7)
+FE = dict(L=58.0, W=100.0)
+
+
+def _rect_wire(L, W, z):
+    return cq.Wire.makePolygon([V(-L / 2, -W / 2, z), V(L / 2, -W / 2, z), V(L / 2, W / 2, z), V(-L / 2, W / 2, z)],
+                               close=True)
+
+
+def hammond_1590e():
+    """Hammond 1590E die-cast box, lid on top: 188 x 120 at the lid, tapering to 183.4 x 115.4 at the base (draft),
+    82 high with the 4 mm lid; inside 177.7 x 109.7 x 77 (drawing). z = 0 on its base. Returns (body, lid)."""
+    L, W, H, lt = HAM["L"], HAM["W"], HAM["H"], HAM["lid"]
+    bl, bw = HAM["base"]
+    zt = H - lt
+    outer = cq.Solid.makeLoft([_rect_wire(bl, bw, 0.0), _rect_wire(L, W, zt)], True)
+    Li, Wi = HAM["Li"], HAM["Wi"]
+    floor = H - HAM["Hi"]
+    inner = cq.Solid.makeLoft([_rect_wire(Li - 4.6, Wi - 4.6, floor), _rect_wire(Li, Wi, zt + 0.01)], True)
+    body = outer.cut(inner)
+    lid = _rbox(-L / 2, L / 2, -W / 2, W / 2, zt, H, 2.0)
+    return body, lid
+
+
+def red_pitaya_board():
+    """STEMlab 125-14 Gen 2 board, no case (measured on its STEP): the 96.1 x 60 x 1.57 PCB, the heat sink and its two
+    push pins, the RJ45, USB-C and the parts under the board at one end, the E1 / E2 headers along the long edges,
+    the four edge-launch SMA jacks (IN1, IN2, OUT1, OUT2) reaching 9.1 past the other end; 107.4 overall. Board
+    frame: z = 0 on the PCB's underside, its long axis along y with the SMA end toward -y."""
+    Xc, Yc, t = RP["Xc"], RP["Yc"], RP["t"]
+
+    def b(x0, x1, y0, y1, z0, z1):                         # STEP frame -> board frame (+90 deg about z)
+        return _box(-(y1 - Yc), -(y0 - Yc), x0 - Xc, x1 - Xc, z0 + t, z1 + t)
+
+    parts = [b(*RP["pcb"]), b(*RP["sink"]), b(*RP["rj45"]), b(*RP["e1"]), b(*RP["e2"]), b(*RP["usbc"])]
+    parts += [b(*q) for q in RP["bottom"] + RP["pins"] + RP["coils"]]
+    z0, z1 = RP["sma_z"]
+    zc = (z0 + z1) / 2 + t
+    for x0, x1, y0, y1 in RP["sma"]:
+        parts.append(b(-96.1 - 1.0, x1, y0 + 2.0, y1 - 2.0, z0, z1))           # the launch body on the board's end
+        parts.append(_cyl(3.1, (-((y0 + y1) / 2 - Yc), -96.1 - 1.0 - Xc, zc), (0, -1, 0), x1 * 0 + (-96.1 - 1.0 - x0)))
+    pcb = _fuse(parts)
+    for X, Y in RP["holes"]:
+        pcb = pcb.cut(_zc(1.6, -1.0, t + 1.0, -(Y - Yc), X - Xc))
+    return pcb
+
+
+def front_end_board():
+    """Our front-end board, 58 x 100 (what the 1590E leaves beside the Red Pitaya and its SMA jacks): the 0-10 V
+    output stage, the photodiode buffers, the power ceiling's clamp, the watchdog, the Finder 40.52 enable relay (29 x
+    12.4 x 15.7; its NC contacts carry the recipe path) and an 8-way pluggable terminal block (5.08 pitch, 41 x 15 x
+    16 with its plug). z = 0 on the PCB's underside."""
+    L, W = FE["L"] / 2, FE["W"] / 2
+    pcb = _box(-L, L, -W, W, 0.0, 1.6)
+    relay = _box(-L + 8.0, -L + 8.0 + FIN["w"], 2.0, 2.0 + FIN["l"], 1.6, 1.6 + FIN["h"])
+    tb = _box(-20.5, 20.5, W - 16.0, W - 1.0, 1.6, 17.6)
+    ics = [_box(x - 4.0, x + 4.0, y - 5.0, y + 5.0, 1.6, 3.4) for x in (4.0, 16.0) for y in (-38.0, -23.0, -8.0)]
+    trim = _box(8.0, 18.0, 8.0, 18.0, 1.6, 8.0)
+    return _fuse([pcb, relay, tb, *ics, trim])
+
+
+def key_switch_22():
+    """A 22 mm key selector (IDEC / EAO class): bezel Ø30 x 8 outside, key 25 out, the contact block 30 x 40 x 46
+    inside. z = 0 on the panel's outside face, +z out (the wall up to 6 thick). Returns (part, the wall's hole)."""
+    return (_fuse([_zc(15.0, 0.0, 8.0), _box(-4.0, 4.0, -1.0, 1.0, 8.0, 33.0),
+                   _box(-15.0, 15.0, -20.0, 20.0, -52.0, -6.6), _zc(11.0, -6.6, 0.0)]), _zc(11.15, -12.0, 2.0))
+
+
+def bnc_bulkhead():
+    """An isolated BNC bulkhead jack: the jack 13 out, its threaded body through the wall, a 14 hex nut and its body
+    inside; z = 0 on the panel's outside face (the wall up to 6 thick). Returns (part, the wall's hole)."""
+    return (_fuse([_zc(4.8, -6.0, 13.0), _hex(14.0, -8.5, -6.0), _zc(5.5, -18.0, -6.0)]), _zc(4.9, -12.0, 2.0))
+
+
+def dsub15_shell():
+    """A DA-15 panel connector: 39 x 12.6 flange outside, its shell 16 deep through and inside; z = 0 on the panel's
+    outside face. Returns (part, the wall's cut-out)."""
+    return (_fuse([_box(-19.5, 19.5, -6.3, 6.3, 0.0, 1.0), _box(-12.5, 12.5, -4.2, 4.2, 1.0, 7.0),
+                   _box(-14.0, 14.0, -5.5, 5.5, -16.0, 0.0)]), _box(-14.1, 14.1, -5.6, 5.6, -12.0, 0.5))
+
+
+def mon10_box():
+    """MON10, the closed-loop box: {name: shape} in the box's frame (z = 0 on its base, the front panel at -y).
+    Inside: the Red Pitaya on 8 mm standoffs at the left, its long side along x and its SMA end toward -x (short SMA to
+    BNC leads to the front panel); the front-end board on 8 mm standoffs at the right. Front wall (-y): BNC 'PD in',
+    BNC 'PD to PicoScope', BNC 'recipe power in', DA-15 'from the RTC4', DA-15 'to the laser'. Right wall (+x): the
+    enable key switch. Back wall (+y): an RJ45 coupler and the 24 V jack. The walls are cut for all of them."""
+    body, lid = hammond_1590e()
+    floor = HAM["H"] - HAM["Hi"]
+    Li, Wi = HAM["Li"] / 2, HAM["Wi"] / 2
+    zs = floor + RP["standoff"]
+    rp = red_pitaya_board().rotate(V(0, 0, 0), V(0, 0, 1), -90)            # SMA end to -x: (x, y) -> (y, -x)
+    xr, yr = -Li + 3.0 - RP["tip"], -Wi + 10.0 + 30.0                         # the SMA tips 3 inside the wall
+    xf = xr + RP["end"] + 3.0 + FE["L"] / 2
+    so = [_zc(2.5, floor, zs, xr + (X - RP["Xc"]), yr + (Y - RP["Yc"])) for X, Y in RP["holes"]]
+    so += [_zc(2.5, floor, zs, xf + sx * (FE["L"] / 2 - 4.0), sy * 45.0) for sx in (-1, 1) for sy in (-1, 1)]
+    zp = floor + 52.0
+    yo, xo = HAM["W"] / 2 - 0.3, HAM["L"] / 2 - 0.3                         # just outside the drafted walls here
+    items = []
+    for x in (-70.0, -48.0, -26.0):
+        items.append([g.rotate(V(0, 0, 0), V(1, 0, 0), 90).translate(V(x, -yo, zp)) for g in bnc_bulkhead()])
+    for x in (6.0, 52.0):
+        items.append([g.rotate(V(0, 0, 0), V(1, 0, 0), 90).translate(V(x, -yo, zp)) for g in dsub15_shell()])
+    items.append([g.rotate(V(0, 0, 0), V(0, 1, 0), 90).translate(V(xo, 20.0, zp - 6.0)) for g in key_switch_22()])
+    items.append([_box(-40.0, -24.0, yo - 12.0, yo + 7.5, zp - 7.0, zp + 7.0),
+                  _box(-40.1, -23.9, yo - 12.0, yo + 1.0, zp - 7.1, zp + 7.1)])                  # RJ45 coupler
+    items.append([_cyl(5.5, (0.0, yo - 12.0, zp), (0, 1, 0), 21.0), _cyl(5.6, (0.0, yo - 12.0, zp), (0, 1, 0), 13.0)])
+    for _, cut in items:
+        body = body.cut(cut)
+    return {"Closed-loop box: Hammond 1590E (MON10)": body, "Closed-loop box lid (MON10)": lid,
+            "Red Pitaya STEMlab 125-14 Gen 2 (MON10)": rp.translate(V(xr, yr, zs)),
+            "Front-end board: 0-10 V stage, buffers, ceiling clamp, watchdog, enable relay (MON10)":
+                front_end_board().translate(V(xf, 0.0, zs)),
+            "Standoffs, M3 x 8 (MON10)": _comp(so),
+            "Closed-loop box panel parts: 3 BNC, 2 DA-15, key switch, RJ45, 24 V jack (MON10)":
+                _comp([p for p, _ in items])}
+
+
+# --------------------------------------------------------------------------------------------------
+# Assemblies in ft_model's frame. Each returns rows (name, shape, color key, pid, opacity) and a dict of numbers.
+# --------------------------------------------------------------------------------------------------
+def lens_for(f_mm):
+    return LENS_BY_F[float(f_mm)]
+
+
+def camera_stack(cam, model=None):
+    """The camera's stations along its axis u from the port's outside face W (s = 0): the filter adapter's front, the
+    lens's front face, its flange, the wedge's camera face on the axis (the CS reference), the sensor, and the
+    entrance pupil (est.: LENS[...]['pupil'] behind the lens's front face)."""
+    model = model or lens_for(cam["f_mm"])
+    t = math.radians(cam["tilt_deg"])
+    d = LENS[model]
+    fd = d["filt"][0]
+    r_front = max(SM1["thread"] + 5.0, fd + 3.0) / 2
+    s_a = (MK19["h"] + 1.5 + r_front * math.sin(t)) / math.cos(t)         # adapter's front clear of the ring's top
+    s_l = s_a + FILTER_ADAPTER["body_l"]
+    s_fl = s_l + c_lens_length(model)
+    s_cam = s_fl + 5.0
+    return dict(model=model, s_adapter=s_a, s_lens=s_l, s_flange=s_fl, s_camera=s_cam, s_sensor=s_cam + HQ["cs_ffd"],
+                s_pupil=s_l + d["pupil"], r_front=r_front)
+
+
+def camera_parts(cam, s_clamp=15.0, L_arm=30.0):
+    """MON1 in ft_model's frame from camera_geometry()'s W (the port's outside face at the axis), u, tilt, focal length
+    and Scheimpflug angle: the MK-19 ring and its glass on the face, the MK-20d adapter with the FESH1000, the lens,
+    the MK-20c wedge, the HQ camera tilted by the Scheimpflug angle, and its post: the MK-20a foot on the face, a
+    TRxx/M post, the SWC/M swivel clamp (pivot along the camera's horizontal x), a TR30/M arm and the AP25E6M into
+    the camera's tripod mount."""
+    W, u = tuple(cam["W"]), tuple(cam["u"])
+    st = camera_stack(cam)
+    model = st["model"]
+    xl, yl, _ = frame(u)
+    rows = [("Camera port ring with a Ø1 in. window and cover slide (MK-19)", mk19_ring().translate(V(*W)), "alu",
+             "MK-19", 1.0),
+            ("Camera port window, Ø25.4 x 3 fused silica, over a 1.0 cover slide", mk19_glass().translate(V(*W)), "glass",
+             "MK-19", 0.5)]
+    ad, filt = mk20d_filter_adapter(model)
+    rows.append(("Layer camera filter adapter with FESH1000 and SM1RR (MK-20d)",
+                 place(_comp([ad, filt]), along(W, u, st["s_adapter"]), u), "alu_dark", "MK-20", 1.0))
+    rows.append((f"Layer camera lens: {LENS_NAME[model]} (MON1)", place(c_lens(model), along(W, u, st["s_lens"]), u),
+                 "black", "MON1", 1.0))
+    sch = cam["scheimpflug_deg"]
+    rows.append((f"Layer camera wedge, {sch:.1f} deg (MK-20c)", place(mk20_wedge(sch), along(W, u, st["s_flange"]), u),
+                 "alu", "MK-20", 1.0))
+    zc = st["s_camera"]
+    camb = hq_camera().translate(V(0, 0, zc)).rotate(V(0, 0, zc), V(1, 0, zc), sch)
+    rows.append(("Layer camera: Raspberry Pi HQ Camera, CS mount (MON1)", place(camb, W, u), "pcb", "MON1", 1.0))
+    # the post: the tripod hole's mouth (camera-local, turned with the camera), then in world coordinates
+    a = math.radians(sch)
+    ty, tz = HQ["tripod_y"], HQ["tripod_z"]
+    ty_r = ty * math.cos(a) - tz * math.sin(a)
+    tz_r = ty * math.sin(a) + tz * math.cos(a) + zc
+    T0 = _add(W, _mul(ty_r, yl), _mul(tz_r, u))
+    dvec = _unit(_add(_mul(-math.cos(a), yl), _mul(-math.sin(a), u)))     # out of the tripod hole, turned
+    ap = place_xz(ap25e6m().translate(V(0, 0, -6.0)), T0, xl, dvec)       # 1/4-20 up in the hole, collar on the face
+    arm0 = along(T0, dvec, 1.6)
+    arm = place_xz(tr_post(L_arm, stud=False), arm0, xl, dvec)
+    zB = _cross(xl, dvec)                                                 # half B: bore along dvec
+    Q0 = _add(along(arm0, dvec, s_clamp), _mul(SWC["pivot_to_bore"], zB), _mul(-SWC["bore_x"], xl))
+    halfB = place_xz(swc_half("B"), Q0, xl, zB)
+    zA = _cross(xl, (0.0, 0.0, 1.0))                                      # half A: bore vertical
+    halfA = place_xz(swc_half("A"), Q0, xl, zA)
+    pA = _add(Q0, _mul(-SWC["bore_x"], xl), _mul(-SWC["pivot_to_bore"], zA))
+    zf = W[2]
+    need = pA[2] + SWC["depth"] / 2 + 3.0 - (zf + 6.0)
+    L_post = next((L for L in TR_LENGTHS if L >= need), TR_LENGTHS[-1])
+    foot = mk20a_foot().translate(V(pA[0], pA[1], zf))
+    post = tr_post(L_post).translate(V(pA[0], pA[1], zf + 6.0))
+    rows.append((f"Camera post, foot and swivel clamp: MK-20a, TR{L_post:.0f}/M, SWC/M, TR{L_arm:.0f}/M arm, AP25E6M "
+                 "(MK-20)", _comp([foot, post, halfA, halfB, arm, ap]), "alu_dark", "MK-20", 1.0))
+    info = dict(st, T0=T0, d=dvec, Q0=Q0, post_xy=(pA[0], pA[1]), post_len=L_post, post_need=need, arm_len=L_arm)
+    return rows, info
+
+
+def light_parts(key, lg, wall_t):
+    """MON2 / MON3 in ft_model's frame: the MK-21a block on the wall's outside face where the light's axis crosses it,
+    the window in its boss, the SM1L10 with the ACL2520U and the SM1T2, and the MCWHL7. lg: light_geometry()'s row
+    (port_in 1 mm inside the wall's inner face; u from the plate center out to the light; n the wall: '-x' or '-y')."""
+    n = (-1.0, 0.0, 0.0) if lg["n"] == "-x" else (0.0, -1.0, 0.0)
+    p, u = tuple(lg["port_in"]), tuple(lg["u"])
+    O = along(p, u, (wall_t + 1.0) / _dot(u, n))           # the axis on the wall's outside face
+    el = lg["el"]
+    blk, win, s_end, a_loc = mk21a_light_block(el)
+    xw = _cross((0.0, 0.0, 1.0), n)                         # wall frame: local y up, local z = n
+
+    def pw(s):
+        return place_xz(s, O, xw, n)
+
+    side = "-x" if key == "MON2" else "-y"
+    rows = [(f"Light port ring and window (MK-21, {key})", pw(blk), "alu", "MK-21", 1.0),
+            (f"Light port window, Ø25.4 x 3 fused silica ({key})", pw(win), "glass", "MK-21", 0.5)]
+    stack, z_em = light_stack(s_end)
+    e = math.radians(el)
+    ax_up = (0.0, math.cos(e), -math.sin(e))
+    st = _comp([place(stack[k_], (0.0, 0.0, 0.0), a_loc, ax_up) for k_ in ("tube", "coupler", "lens", "rings")])
+    rows.append((f"Raking light from {side}, {el:.0f} deg: SM1L10 with ACL2520U, SM1T2 ({key})", pw(st), "thor", key, 1.0))
+    rows.append((f"Raking light from {side}, {el:.0f} deg: Thorlabs MCWHL7 LED ({key})",
+                 pw(place(stack["led"], (0.0, 0.0, 0.0), a_loc, ax_up)), "alu_dark", key, 1.0))
+    return rows, dict(O=O, s_end=s_end, z_emitter=z_em, emitter=along(O, u, z_em))
+
+
+def photodiode_parts(origin, axis=(-1.0, 0.0, 0.0), up=(0.0, 0.0, 1.0)):
+    """MON4 in ft_model's frame: origin on the mirror block's back face at the beam axis, the branch along axis."""
+    br, st = photodiode_branch()
+
+    def pl(s):
+        return place(s, origin, axis, up)
+
+    rows = [("Photodiode branch plate on the mirror block (MK-22a, MON4)", pl(br["plate"]), "alu", "MK-22", 1.0),
+            ("Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",
+             pl(_comp([br["tube"], br["optics"]])), "thor", "MON4", 1.0),
+            ("Photodiode branch cage: ER2 rods (4), ST1XY-S with P500K (MON4)",
+             pl(_comp([br["rods"], br["translator"], br["pinhole"]])), "thor", "MON4", 1.0),
+            ("Photodiode branch detector: Thorlabs PDA36A2 (MON4)", pl(br["detector"]), "thor", "MON4", 1.0)]
+    return rows, st
+
+
+def ae_parts(face_x, yc, zc, z_top):
+    """MON5 on the rod-end block's +x face (x = face_x), the sensor's axis along +x at (yc, zc); its BNC toward -y.
+    z_top: the block's top face. Returns rows and the cable's start (the BNC plug's end)."""
+    O = (face_x, yc, zc)
+    s = place_xz(ae_r15i().rotate(V(0, 0, 0), V(0, 0, 1), 180), O, (0.0, 1.0, 0.0), (1.0, 0.0, 0.0))   # BNC to -y
+    hd = place_xz(ae_hold_down(z_top - zc), O, (0.0, 1.0, 0.0), (1.0, 0.0, 0.0))
+    plug_end = (face_x + AE["bnc_z"], yc - (AE["d"] / 2 + 31.0), zc)
+    return [("AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)", s, "mon", "MON5", 1.0),
+            ("AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)", hd, "alu", "MON5", 1.0)], plug_end
+
+
+BENCH = dict(pico=(535.0, -125.0), ledd=((540.0, -320.0), (540.0, -252.0)))
+
+
+def bench_parts(zb):
+    """MON8, MON10 and the LED drivers on the bench (z = zb its top): the PicoScope where ft_model's envelope was,
+    the closed-loop box on top of it (front panels both to -y), the two LEDD1B drivers beside the safety relay box."""
+    px, py = BENCH["pico"]
+    rows = [("Digitizer: PicoScope 4824A (MON8)", picoscope_4824a().translate(V(px, py, zb)), "blue", "MON8", 1.0)]
+    for name, shp in mon10_box().items():
+        col = "alu" if "Hammond" in name or "lid" in name else ("pcb" if "board" in name or "Pitaya" in name else "black")
+        rows.append((name, shp.translate(V(px, py, zb + PICO["H"])), col, "MON10", 1.0))
+    ld = [ledd1b().translate(V(x, y, zb)) for x, y in BENCH["ledd"]]
+    rows.append(("LED drivers: Thorlabs LEDD1B (2), for MON2 and MON3", _comp(ld), "thor", "MON2", 1.0))
+    return rows
+
+
+def light_emitter(lg, wall_t):
+    """The MCWHL7's emitter in ft_model's frame (no geometry built): where light_parts() puts it."""
+    n = (-1.0, 0.0, 0.0) if lg["n"] == "-x" else (0.0, -1.0, 0.0)
+    u = tuple(lg["u"])
+    O = along(tuple(lg["port_in"]), u, (wall_t + 1.0) / _dot(u, n))
+    e = math.radians(lg["el"])
+    rs = MK21["seat"][0] / 2
+    s_w = (MK21["plate_t"] + rs * math.sin(e)) / math.cos(e) + 0.5
+    s_end = s_w + MK21["seat"][1] + 2.0 + MK21["thread_l"]
+    return along(O, u, s_end + SM1L["SM1L10"] + 2 * SM1T2["ring_t"] + MCW["emitter_z"])
