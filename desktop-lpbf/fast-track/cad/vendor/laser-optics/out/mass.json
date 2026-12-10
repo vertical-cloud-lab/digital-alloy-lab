@@ -136,14 +136,14 @@
     "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
     "owner": "S5",
     "volume_cm3": 8.6,
-    "mass_kg": 0.07,
-    "basis": "est.",
+    "mass_kg": 0.096,
+    "basis": "maker",
     "cg_mm": [
      80.0,
      -30.0,
      305.1
     ],
-    "note": "Omron D4NS class (est.)"
+    "note": "Omron D4NS datasheet p. 4: approx. 96 g (D4NS-1CF, the same body as the -2CF); at the envelope's place on the collar (where it goes is open)"
    },
    {
     "part": "Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B, pinhole, PDA36A2 (MON4)",
@@ -168,19 +168,19 @@
    ]
   },
   "with_348": {
-   "mass_kg": 9.55,
+   "mass_kg": 9.58,
    "cg_mm": [
-    2.2,
+    2.4,
     -45.4,
-    412.1
+    411.8
    ]
   },
   "with_348_and_mon4": {
-   "mass_kg": 9.65,
+   "mass_kg": 9.67,
    "cg_mm": [
-    -0.3,
-    -45.6,
-    411.9
+    -0.0,
+    -45.5,
+    411.6
    ]
   }
  },
@@ -321,14 +321,14 @@
     "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
     "owner": "S5",
     "volume_cm3": 8.6,
-    "mass_kg": 0.07,
-    "basis": "est.",
+    "mass_kg": 0.096,
+    "basis": "maker",
     "cg_mm": [
      80.0,
      -30.0,
      327.5
     ],
-    "note": "Omron D4NS class (est.)"
+    "note": "Omron D4NS datasheet p. 4: approx. 96 g (D4NS-1CF, the same body as the -2CF); at the envelope's place on the collar (where it goes is open)"
    },
    {
     "part": "Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B, pinhole, PDA36A2 (MON4)",
@@ -353,19 +353,19 @@
    ]
   },
   "with_348": {
-   "mass_kg": 9.59,
+   "mass_kg": 9.62,
    "cg_mm": [
-    2.2,
+    2.4,
     -45.2,
-    434.0
+    433.7
    ]
   },
   "with_348_and_mon4": {
-   "mass_kg": 9.69,
+   "mass_kg": 9.71,
    "cg_mm": [
-    -0.3,
-    -45.4,
-    433.8
+    -0.0,
+    -45.3,
+    433.5
    ]
   }
  }

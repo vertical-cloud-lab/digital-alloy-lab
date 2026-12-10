@@ -39,7 +39,8 @@ ITEMS = [
     ("Collimator (IPG", "ss", "L1", "stainless, drawn full (est.; IPG gives no mass)"),
     ("Collimator strain relief", "rubber", "L1", "rubber (est.)"),
     ("Beam-tube lens collar", "al", "MK-10", "6061, as drawn"),
-    ("Beam-tube interlock switch", ("est.", 0.07), "S5", "Omron D4NS class (est.)"),
+    ("Beam-tube interlock switch", ("maker", 0.096), "S5", "Omron D4NS datasheet p. 4: approx. 96 g (D4NS-1CF, the same body as "
+                                    "the -2CF); at the envelope's place on the collar (where it goes is open)"),
     ("Photodiode branch on the mirror block", "sm1", "MON4", "#353's: SM1 tubes, filters, lens, photodiode (est.)"),
 ]
 FEA = ("SCANLAB hurrySCAN 25", "LINOS F-Theta-Ronar")            # what the FEA carries now

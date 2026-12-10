@@ -15,7 +15,7 @@ refused this runner (HTTP 403), so its barbs and tees are drawn from its catalog
 the dimension it was scaled from.
 No part in this table is graded D: the last one, the 90° turn under each of the dump's M8 × 1.25 ports, is now a Parker banjo on a 3 mm spacer and an M8 × 1.25 banjo bolt, drawn from Parker's catalog (B; the eye, the spacer and the bolt's head are estimates).
 
-Not in the table: the beam tube (MK-10, with its collar) and the window stack's pieces (MK-02) are made, not bought, and are drawn to their own `fab/` models. The beam tube's interlock switch (S5, an Omron D4NS-2CF on the collar) is still an envelope (`ft_model.py`, "envelope est."). S5 also covers the lid's switch, so it is left for the reconstruction that takes the safety chain; Omron's D4NS datasheet has its drawing.
+Not in the table: the beam tube (MK-10, with its collar) and the window stack's pieces (MK-02) are made, not bought, and are drawn to their own `fab/` models. The beam tube's interlock switch (S5, an Omron D4NS-2CF on the collar) is still an envelope (`ft_model.py`, "envelope est."), and a small one: 24 × 20 × 18 mm, where Omron's drawing gives 31 × 30.6 × 96 (D4NS datasheet p. 6, [Farnell's copy](https://www.farnell.com/datasheets/35392.pdf), `fetch_sources.py` `omron_d4ns`, read 2026-12-10: the head 30.2 × 30.6, 41 mm above the mounting line, the body 31 × 30, 55 below; two mounting slots 20–22 mm apart and two holes 22 apart, 47 below them). Where it goes is a design question, not a reconstruction: its key (D4DS-K1) leaves the head along the slot's axis, and the beam tube's half-shells come off sideways (±x), so the head's slot has to face along x, from a bracket the key can pull away from. S5 also covers the lid's switch, so this is left for the reconstruction that takes the safety chain.
 
 | Part (`parts.csv`) | Builder | Grade | Source, date read | Known dimension (C) and notes |
 |---|---|---|---|---|
@@ -83,7 +83,7 @@ Not in the table: the beam tube (MK-10, with its collar) and the window stack's 
 [`lo_mass.py`](lo_mass.py) → [`out/mass.md`](out/mass.md), [`out/mass.json`](out/mass.json). The structural FEA hangs
 7.14 kg on MK-09: the hurrySCAN (5.8 kg, SCANLAB) and the LINOS lens (1.34 kg, datasheet). As reconstructed, MK-09 also
 carries the head's input stack (1.36 kg: turret, mirror block, kinematic mount, input plate), the collimator in MK-22b
-(0.55 kg), the beam tube's collar and its switch on the lens (0.51 kg) and MON4's branch (0.09 kg, #353's): **9.65 kg
-in FT-1, 35 % more**, with the center of gravity 38.9 mm nearer the plate's side of the head (−x), 3.2 mm further
-forward and 5.3 mm lower. The added masses are drawn volume × density (est.), upper bounds for the hollow parts.
+(0.55 kg), the beam tube's collar and its switch on the lens (0.53 kg; the switch at Omron's 96 g) and MON4's branch
+(0.09 kg, #353's): **9.67 kg in FT-1, 35 % more**, with the center of gravity 38.6 mm nearer the plate's side of the
+head (−x), 3.1 mm further forward and 5.6 mm lower. The added masses are drawn volume × density (est.), upper bounds for the hollow parts.
 

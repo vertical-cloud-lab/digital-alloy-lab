@@ -16,13 +16,13 @@ Written by `lo_mass.py`. Frame: the model's (mm; z = 0 on the substrate's top fa
 | Collimator (IPG, affixed to the process fiber; Ø27 est.: measure on ar | L1 | 0.423 | ss 7.95 g/cm3 x volume (est.) | -144.3, -59.9, 490.8 |
 | Collimator strain relief (fiber boot) | L1 | 0.003 | rubber 1.2 g/cm3 x volume (est.) | -144.3, -59.9, 561.2 |
 | Beam-tube lens collar, clamped on the lens (MK-10) | MK-10 | 0.436 | al 2.7 g/cm3 x volume (est.) | 0.0, -33.4, 303.6 |
-| Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar | S5 | 0.070 | est. | 80.0, -30.0, 305.1 |
+| Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar | S5 | 0.096 | maker | 80.0, -30.0, 305.1 |
 | Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B | MON4 | 0.094 | sm1 1.0 g/cm3 x volume (est.) | -251.7, -59.9, 390.2 |
 | **the FEA's two masses (head + lens)** | | **7.14** | | **38.6, -42.4, 417.2** |
-| **with #348's parts** | | **9.55** | | **2.2, -45.4, 412.1** |
-| **with #348's parts and MON4** | | **9.65** | | **-0.3, -45.6, 411.9** |
+| **with #348's parts** | | **9.58** | | **2.4, -45.4, 411.8** |
+| **with #348's parts and MON4** | | **9.67** | | **-0.0, -45.5, 411.6** |
 
-#348's parts and MON4 add 2.51 kg (35 %) and move the center by -38.9, -3.2, -5.3 mm (x, y, z). Not counted: the process fiber's weight below its last support, and the head's cables and hoses (#352's).
+#348's parts and MON4 add 2.53 kg (35 %) and move the center by -38.6, -3.1, -5.6 mm (x, y, z). Not counted: the process fiber's weight below its last support, and the head's cables and hoses (#352's).
 
 ## FT-1V
 
@@ -38,11 +38,11 @@ Written by `lo_mass.py`. Frame: the model's (mm; z = 0 on the substrate's top fa
 | Collimator (IPG, affixed to the process fiber; Ø27 est.: measure on ar | L1 | 0.423 | ss 7.95 g/cm3 x volume (est.) | -144.3, -59.9, 513.2 |
 | Collimator strain relief (fiber boot) | L1 | 0.003 | rubber 1.2 g/cm3 x volume (est.) | -144.3, -59.9, 583.6 |
 | Beam-tube lens collar, clamped on the lens (MK-10) | MK-10 | 0.475 | al 2.7 g/cm3 x volume (est.) | -0.0, -30.4, 325.0 |
-| Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar | S5 | 0.070 | est. | 80.0, -30.0, 327.5 |
+| Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar | S5 | 0.096 | maker | 80.0, -30.0, 327.5 |
 | Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B | MON4 | 0.094 | sm1 1.0 g/cm3 x volume (est.) | -251.7, -59.9, 412.6 |
 | **the FEA's two masses (head + lens)** | | **7.14** | | **38.6, -42.4, 439.6** |
-| **with #348's parts** | | **9.59** | | **2.2, -45.2, 434.0** |
-| **with #348's parts and MON4** | | **9.69** | | **-0.3, -45.4, 433.8** |
+| **with #348's parts** | | **9.62** | | **2.4, -45.2, 433.7** |
+| **with #348's parts and MON4** | | **9.71** | | **-0.0, -45.3, 433.5** |
 
-#348's parts and MON4 add 2.55 kg (36 %) and move the center by -38.9, -3.0, -5.8 mm (x, y, z). Not counted: the process fiber's weight below its last support, and the head's cables and hoses (#352's).
+#348's parts and MON4 add 2.57 kg (36 %) and move the center by -38.6, -2.9, -6.1 mm (x, y, z). Not counted: the process fiber's weight below its last support, and the head's cables and hoses (#352's).
 

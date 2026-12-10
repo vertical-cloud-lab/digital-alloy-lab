@@ -118,6 +118,13 @@ SOURCES = {
         "8020af97005b0adffca76baadda698575e045da548820a90b799c9c541ea6b0c",
         "Parker Push-Lok Hoses and Fittings (CERN's copy), p. 9: 801PLUS-4 ID 6.4, OD 12.7, min bend R 65; 801PLUS-6 "
         "ID 9.5, OD 15.9, R 75 (804, 821FR, 836 the same OD at 1/4 and 3/8 in.)"),
+    "omron_d4ns": (
+        "D4NS_35392.pdf",
+        "https://www.farnell.com/datasheets/35392.pdf",
+        "c54038a2c01878472e4cb4145829da91e2adf964b248ab43209a3ecca1eb9d51",
+        "Omron D4NS datasheet (Farnell's copy), p. 6: 1-conduit models 31 x 30.6 x 96 (head 30.2 x 30.6, 41 above the "
+        "mounting line; body 31 x 30, 55 below); mounting slots 20-22 apart, holes 22 apart, 47 below. Not drawn yet "
+        "(FIDELITY: the beam tube's interlock switch)"),
     "parker_pipe": (
         "3501E-J.pdf",
         "https://www.wilson-company.com/images/document/FSC/3501E-J.pdf",
