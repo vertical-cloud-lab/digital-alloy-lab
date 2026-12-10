@@ -64,8 +64,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1994,
-     "need_mm": 2393,
+     "route_mm": 1855,
+     "need_mm": 2248,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -174,8 +174,8 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.39,
-     "dV": 0.35
+     "m": 2.25,
+     "dV": 0.33
     }
    ],
    "notes": [
@@ -283,8 +283,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1994,
-     "need_mm": 2393,
+     "route_mm": 1855,
+     "need_mm": 2248,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -382,8 +382,8 @@
     {
      "key": "interlock",
      "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
-     "route_mm": 1063,
-     "need_mm": 1416,
+     "route_mm": 1176,
+     "need_mm": 1535,
      "stock_mm": 3000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -431,8 +431,8 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.39,
-     "dV": 0.35
+     "m": 2.25,
+     "dV": 0.33
     }
    ],
    "notes": [
@@ -622,8 +622,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1994,
-     "need_mm": 2393,
+     "route_mm": 1855,
+     "need_mm": 2248,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -732,8 +732,8 @@
     {
      "key": "interlock",
      "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
-     "route_mm": 1063,
-     "need_mm": 1416,
+     "route_mm": 1176,
+     "need_mm": 1535,
      "stock_mm": 3000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -743,8 +743,8 @@
     {
      "key": "heater",
      "name": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
-     "route_mm": 1187,
-     "need_mm": 1546,
+     "route_mm": 1195,
+     "need_mm": 1555,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -754,8 +754,8 @@
     {
      "key": "heater",
      "name": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
-     "route_mm": 733,
-     "need_mm": 1070,
+     "route_mm": 677,
+     "need_mm": 1011,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -808,8 +808,8 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.39,
-     "dV": 0.35
+     "m": 2.25,
+     "dV": 0.33
     }
    ],
    "notes": [
@@ -1030,8 +1030,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1994,
-     "need_mm": 2393,
+     "route_mm": 1855,
+     "need_mm": 2248,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -1140,8 +1140,8 @@
     {
      "key": "interlock",
      "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
-     "route_mm": 1063,
-     "need_mm": 1416,
+     "route_mm": 1176,
+     "need_mm": 1535,
      "stock_mm": 3000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -1151,8 +1151,8 @@
     {
      "key": "heater",
      "name": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
-     "route_mm": 1185,
-     "need_mm": 1544,
+     "route_mm": 1194,
+     "need_mm": 1553,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -1162,8 +1162,8 @@
     {
      "key": "heater",
      "name": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
-     "route_mm": 733,
-     "need_mm": 1070,
+     "route_mm": 677,
+     "need_mm": 1011,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -1173,8 +1173,8 @@
     {
      "key": "fan",
      "name": "Fan cable, 2 x 0.5 mm2",
-     "route_mm": 628,
-     "need_mm": 960,
+     "route_mm": 599,
+     "need_mm": 928,
      "stock_mm": 2000,
      "min_bend": 23.0,
      "design_r": 23.0,
@@ -1227,8 +1227,8 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.39,
-     "dV": 0.35
+     "m": 2.25,
+     "dV": 0.33
     }
    ],
    "notes": [
@@ -1438,8 +1438,8 @@
     {
      "key": "xy2",
      "name": "XY2-100 cable, RTC4 SCAN HEAD (DB-25) to the head's DIGITAL IN (DB-25), shielded twisted pairs",
-     "route_mm": 2208,
-     "need_mm": 2619,
+     "route_mm": 2201,
+     "need_mm": 2611,
      "stock_mm": 3000,
      "min_bend": 64.0,
      "design_r": 64.0,
@@ -1449,8 +1449,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 2016,
-     "need_mm": 2417,
+     "route_mm": 1870,
+     "need_mm": 2263,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -1460,8 +1460,8 @@
     {
      "key": "hose",
      "name": "Head cooling water in hose, \u00d86 PU (L7)",
-     "route_mm": 1278,
-     "need_mm": 1641,
+     "route_mm": 1270,
+     "need_mm": 1633,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1471,8 +1471,8 @@
     {
      "key": "hose",
      "name": "Head cooling water out hose, \u00d86 PU (L7)",
-     "route_mm": 1271,
-     "need_mm": 1634,
+     "route_mm": 1263,
+     "need_mm": 1626,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1482,8 +1482,8 @@
     {
      "key": "hose",
      "name": "Head purge air hose, \u00d86 PU (L7)",
-     "route_mm": 1264,
-     "need_mm": 1627,
+     "route_mm": 1256,
+     "need_mm": 1619,
      "stock_mm": 3000,
      "min_bend": 30.0,
      "design_r": 30.0,
@@ -1559,8 +1559,8 @@
     {
      "key": "interlock",
      "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
-     "route_mm": 1063,
-     "need_mm": 1416,
+     "route_mm": 1176,
+     "need_mm": 1535,
      "stock_mm": 3000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -1570,8 +1570,8 @@
     {
      "key": "heater",
      "name": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
-     "route_mm": 1185,
-     "need_mm": 1544,
+     "route_mm": 1194,
+     "need_mm": 1553,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -1581,8 +1581,8 @@
     {
      "key": "fan",
      "name": "Fan cable, 2 x 0.5 mm2",
-     "route_mm": 761,
-     "need_mm": 1099,
+     "route_mm": 618,
+     "need_mm": 949,
      "stock_mm": 2000,
      "min_bend": 23.0,
      "design_r": 23.0,
@@ -1635,8 +1635,8 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.42,
-     "dV": 0.35
+     "m": 2.26,
+     "dV": 0.33
     }
    ],
    "notes": [
@@ -1857,8 +1857,8 @@
     {
      "key": "pm15",
      "name": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "route_mm": 1994,
-     "need_mm": 2393,
+     "route_mm": 1855,
+     "need_mm": 2248,
      "stock_mm": 3000,
      "min_bend": 60.0,
      "design_r": 60.0,
@@ -1967,8 +1967,8 @@
     {
      "key": "interlock",
      "name": "Laser interlock cable, the G9SE's outputs (13-14, 23-24) to the laser's INTERLOCK, 4 x 0.5 mm2 + shield",
-     "route_mm": 1063,
-     "need_mm": 1416,
+     "route_mm": 1176,
+     "need_mm": 1535,
      "stock_mm": 3000,
      "min_bend": 45.0,
      "design_r": 45.0,
@@ -1978,8 +1978,8 @@
     {
      "key": "heater",
      "name": "Heater and thermocouple harness: 4 x 1.5 mm2 heater pairs + 2 type K pairs (shielded) in a sleeve",
-     "route_mm": 1185,
-     "need_mm": 1544,
+     "route_mm": 1194,
+     "need_mm": 1553,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -1989,8 +1989,8 @@
     {
      "key": "heater",
      "name": "Well-block heater and TC cable, back-wall gland to the cabinet (H2)",
-     "route_mm": 733,
-     "need_mm": 1070,
+     "route_mm": 677,
+     "need_mm": 1011,
      "stock_mm": 3000,
      "min_bend": 66.0,
      "design_r": 66.0,
@@ -2000,8 +2000,8 @@
     {
      "key": "fan",
      "name": "Fan cable, 2 x 0.5 mm2",
-     "route_mm": 628,
-     "need_mm": 960,
+     "route_mm": 599,
+     "need_mm": 928,
      "stock_mm": 2000,
      "min_bend": 23.0,
      "design_r": 23.0,
@@ -2054,8 +2054,8 @@
    "pm15_drop": [
     {
      "cable": "+-15 V cable, the cabinet's HDR-150-15 pair to the head's POWER IN (DB-9), 3 x 1.5 mm2 + shield",
-     "m": 2.39,
-     "dV": 0.35
+     "m": 2.25,
+     "dV": 0.33
     }
    ],
    "notes": [
