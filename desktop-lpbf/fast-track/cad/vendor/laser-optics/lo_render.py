@@ -3,7 +3,8 @@ reconstruction (PR #294's head when #348 started, BEFORE_REF) and as it is drawn
 ft_model.py), from the same camera, side by side.
 
     xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_render.py [group ...]
-      group: train laser l1b head collimator lens dump (default: all; l1b sets L1 beside L1b, not before/after)
+      group: train laser l1b head collimator lens dump fiber (default: all; l1b sets L1 beside L1b, not before/after;
+      fiber is the fiber's route with its bends labelled, img/lo-fiber-route.png)
 
 Writes desktop-lpbf/fast-track/img/lo-<group>.png. The "before" model is read from git (git show BEFORE_REF:...).
 """
@@ -156,8 +157,60 @@ def render(group, before, cache):
     print(path.relative_to(REPO), f"{len(bp)} -> {len(ap)} parts", flush=True)
 
 
+def fiber_figure(state="FT-1"):
+    """The process fiber's route (E2): the laser, the fiber, the head and the gantry, each bend's corner labelled with
+    its radius and angle, the ends with what they are; two views. -> img/lo-fiber-route.png"""
+    parts = M.build(state)
+    f = M.FIBER[state]
+    show = pick(parts, ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Process fibre", "Collimator", "SCANLAB hurrySCAN",
+                        "hurrySCAN", "LINOS"))
+    faint = pick(parts, ("Gantry", "Bench top", "Saginaw", "Scan-head flange", "Head-plate", "PC with", "Rotary-vane"))
+    lo, hi = bbox(show)
+    c = (lo + hi) / 2
+    rad = np.linalg.norm(hi - lo) / 2
+    pts = [b_["corner"] for b_ in f["bends"]]
+    labels = [f"bend {k + 1}: R {b_['R']:g}, {b_['deg']:g}°" for k, b_ in enumerate(f["bends"])]
+    pts += [f["start"], f["end"]]
+    labels += ["out of the restrictor", "into the collimator's boot"]
+    rows = []
+    for d in ((-0.55, -1.0, 0.55), (1.0, -0.15, 0.25)):
+        pl = R.plotter((PW + 280, PH + 140))
+        R.add_parts(pl, faint, opac={R.key(p_): 0.12 for p_ in faint}, edges=False)
+        R.add_parts(pl, show)
+        pl.add_point_labels(np.array(pts, float), labels, font_size=13, point_size=9, point_color="#c0392b",
+                            text_color="#1d2b36", shape_color="#ffffff", shape_opacity=0.85, always_visible=True)
+        dv = np.array(d, float) / np.linalg.norm(d)
+        va = 28.0
+        dist = rad / math.tan(math.radians(va / 2)) * 1.05
+        pl.camera.position = tuple(c + dv * dist)
+        pl.camera.focal_point = tuple(c)
+        pl.camera.up = (0, 0, 1)
+        pl.camera.view_angle = va
+        rows.append(R.shot(pl))
+    gap = np.full((rows[0].shape[0], 8, 3), 255, np.uint8)
+    grid = np.hstack([rows[0], gap, rows[1]])
+    lmin, lmax = ft_checks_limits()
+    out = R.caption(grid, f"The process fiber, {state}: {f['length_mm'] / 1000:.2f} m, four 90° bends at R {f['min_R']:g}",
+                    f"IPG's minimum bend radius: {lmin:g} mm laid without tension, {lmax:g} mm under tension (user guide "
+                    "P21-010078 p. 92), so lay it slack and coil the rest at R >= 150; out of the laser's rear strip, up, "
+                    "forward over the laser, across to the head and down into the vertical collimator")
+    path = IMG / "lo-fiber-route.png"
+    Image.fromarray(out).save(path, optimize=True)
+    print(path.relative_to(REPO), flush=True)
+
+
+def ft_checks_limits():
+    import ft_checks as FC  # noqa: E402  (only for its FIBER_R_MIN)
+    return FC.FIBER_R_MIN
+
+
 def main():
-    groups = sys.argv[1:] or list(GROUPS)
+    groups = sys.argv[1:] or list(GROUPS) + ["fiber"]
+    if "fiber" in groups:
+        fiber_figure()
+        groups = [g for g in groups if g != "fiber"]
+        if not groups:
+            return
     before = before_model()
     cache = {}
     for g in groups:
