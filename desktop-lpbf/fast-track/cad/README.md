@@ -362,7 +362,8 @@ MON4, MON5 and MON8 blocks.
     Ø20 gave 4.8).
 
   The real lenses' entrance pupils sit 34.1 mm (8 mm lens), 39.5 mm (16 mm) and 34.6 mm (25 mm) above the port, which
-  the sight lines now use; `camera_geometry`'s distance still assumes 25 mm.
+  the sight lines now use; `camera_geometry`'s distance still assumes 25 mm (the corrected numbers, left for the merge:
+  [`extensions.md`](vendor/monitoring/extensions.md#the-cameras-distance-with-the-real-pupils-for-the-merge-session)).
 - **Laser safety.** The fused-silica port windows pass 1070 nm. A FESH1000 (OD > 5) in each port, the camera's and both
   lights', keeps a port closed to the beam's scatter with the camera or LED off it. An open Ø22 port would pass on
   the order of 0.5 W from the plate (Lambertian estimate).

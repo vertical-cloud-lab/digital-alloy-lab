@@ -280,7 +280,10 @@ are taken in software after each spread and scan, when the bed is still.
 - ANALOG OUT1 and the gate (LASERON) run through a terminal block on their way to the laser. The MON10 box and its
   enable relay go in at that block, without re-cabling.
 - 4 bits of the RTC4's 8-bit output port are reserved for vector-class bits, and 1 digital input for a list branch.
-- The coaxial photodiode's output (MON4) is split through a buffer, to the box as well as the PicoScope 4824A.
+- The coaxial photodiode's output (MON4) is split through a buffer, to the box as well as the PicoScope 4824A. A
+  plain BNC tee could put the PDA36A2's 10 V into the Red Pitaya's LV input (6 V absolute maximum) and joins the
+  two instruments' grounds; the numbers and the stages are in
+  [`cad/vendor/monitoring/extensions.md`](../cad/vendor/monitoring/extensions.md#e6-the-buffered-split-of-mon4s-output).
 
 ## 5. Arrival checks for the laser interface
 
