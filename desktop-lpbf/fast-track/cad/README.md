@@ -397,6 +397,8 @@ python desktop-lpbf/fast-track/cad/ft_electrical.py step FT-1       # out/electr
     bed and piston has no clashes either (this subsystem's parts against everything).
   - On the g4 and g4b gantry variants (`ft_checks.py gantry ...`), FT-0, FT-1 and FT-1V have no clashes with this
     subsystem's parts either.
+  - The scan-head service routes (`ft_head_service.py`) come out as before. The head's cables, their plugs and
+    hoses (`ft_electrical.HEAD_CABLES`) are unplugged first, as the base model's "Head cables" envelope was.
 - **Cables.** Every cable is at its design bend radius (7.5 x OD shielded, 5 x OD unshielded), which is wider than
   LAPP's rule. Each fits the stock length it is cut from, after 5 % slack and 150 mm at each end to terminate.
 - **Plugs.** Every plug (eight in FT-1) has 30 mm free to pull it straight off. On the RTC4's bracket, the LASER plug
