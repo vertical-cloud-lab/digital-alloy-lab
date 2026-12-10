@@ -68,10 +68,11 @@ def from_run(h):
     stroke would get from that motor schedule."""
     b = BEDS[h["hopper"]]
     whole = h["volts"] is not None and h.get("t_off") is None and (h.get("t_stage") or 0.05) < h["t_end"]
-    # a run that is still discharging at its end (late rate over 5 mg/mm/s) with no motor to switch off, such as a
-    # free-flowing lot leaking past the arch, is taken to keep going for the rest of the stroke at its late rate
-    leaking = (not whole and h.get("t_off") is None and (h.get("t_stage") or 0.05) < h["t_end"]
-               and (h.get("discharge_rate_late_mg_mm_s") or 0.0) > 5.0)
+    # a run still discharging at its end (late rate over 10 mg/mm/s) with the motor off or braked, such as a
+    # free-flowing lot leaking past the arch or the Ø40's slot that doesn't arch, is taken to keep going for the rest
+    # of the stroke at its late rate
+    leaking = (not whole and (h.get("t_stage") or 0.05) < h["t_end"]
+               and (h.get("discharge_rate_late_mg_mm_s") or 0.0) > 10.0)
     if leaking:
         t_rest = b["stroke"] / b["v"] - (h["t_end"] - 0.04 - (h.get("t_stage") or 0.05))
         q_tot = h["discharged_mg_per_mm"] + h["discharge_rate_late_mg_mm_s"] * max(t_rest, 0.0)

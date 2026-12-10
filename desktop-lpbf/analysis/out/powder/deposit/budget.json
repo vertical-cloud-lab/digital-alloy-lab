@@ -211,6 +211,22 @@
   "basis": "rate x stroke"
  },
  {
+  "name": "\u00d840, 12 V, braked at 0.15 s, l = 6",
+  "bed": "d40",
+  "q_mg_mm_s": 135.5788655559445,
+  "stroke_s": 1.6649999999999998,
+  "out_g": 6.022413207995055,
+  "layer_g": 0.06668387292169783,
+  "dose_factor": 90.3128889209352,
+  "overflow_g": 5.955729335073357,
+  "overflow_cm3": 4.254092382195256,
+  "cup_and_slot_cm3": 12.32,
+  "layers_to_fill_cup": 2.8960348984340727,
+  "layers_per_hopper": 6.973948573346461,
+  "basis": "run total + late rate x rest of stroke",
+  "q_show": 78.22885486698272
+ },
+ {
   "name": "T3, any rate of 5 mg/mm/s for the whole stroke",
   "bed": "t3",
   "q_mg_mm_s": 5.0,

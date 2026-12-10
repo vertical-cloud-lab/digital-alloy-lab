@@ -16,7 +16,7 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
   the same a quarter full as half full (+5 %), and it starts 8 mm before the plate. ftctl runs the vibrator for the
   whole stroke, so that is **~7.7 g a stroke for a 0.31 g layer (25×)**. The overflow cup and slot fill in about 4
   layers, and the hopper is empty after about 23. The Ø40's lips sit 2 mm up, so it drags out a sheet twice as
-  thick: ~6.5 g a stroke for a 0.07 g layer (~100×).
+  thick: ~6.5 g a stroke for a 0.07 g layer (~100×), and its 3 mm slot doesn't arch when the motor stops.
 - **With the motor off, the base lot arches across the slit and nothing comes out.** The motor is a valve, not a meter: raised so that
   nothing bridges to the bed, the shaken slit pours at a free-flowing powder's rate (146 mg/mm/s), and no voltage
   sits in between. That holds for the base lot (Γ 1) in the DEM, and bench check 1 tests it. A free-flowing lot (Γ 0.5) holds for ~0.2 s and then leaks
@@ -25,7 +25,7 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
   over the first 12 mm of travel and then arches: **0.60 g a stroke, 2.0× a layer** (braked at 0.3 s, 0.95 g). ftctl's
   relay lets the motor coast for 0.46 s, through the arm's first mode. Wired so its NC contact shorts the motor, the
   same relay stops it in 0.09 s. The cord then reaches the plate with the hopper quiet. The cost is a few lines in
-  ftctl and $0–10.
+  ftctl and $0–10. This works on the T3; the Ø40 also needs a shutter or a narrower slot.
 - **The motor shakes the cord as much as the slit** (MuJoCo, 3D). At 12 V, half full, the cord's gap over a 40 µm
   layer swings −52..+150 µm at the far end, more as the hopper empties, and 9 V is the worst setting. With the pulse
   that no longer matters, because the motor is off before the cord reaches the plate.
@@ -232,6 +232,7 @@ to the layer and pushes the rest ahead of it.
 | `t3_off_l6_t_end0.4_z_top0.007_gamma_w0.5` | t3 | 1.0 | off | 0.5 | 6 | 0.44 | 13.2 | 7.3 | 40 | 0.38 | – |
 | `t3_12V_l6_t_end0.4_z_top0.007_gamma_w3` | t3 | 1.0 | 12 V | 3 | 6 | 0.44 | 13.2 | 9.4 | 23 | 0.75 | – |
 | `d40_12V_l6_t_end0.4_z_top0.007` | d40 | 2.0 | 12 V | 1 | 6 | 0.44 | 13.2 | 35.5 | 87 | 1.91 | 10.5 |
+| `d40_12V_l6_t_end0.4_z_top0.007_t_off0.15` | d40 | 2.0 | 12 V, braked at 0.15 s | 1 | 6 | 0.44 | 13.2 | 32.7 | 78 | 1.86 | 10.5 |
 
 *Out of the slit: the mass that has left the hopper by the end of the run, per mm of slit. Late rate: the last
 0.1 s. Sheet top: the sheet's height between the slit and the cord's pile at the end. In this coarse-grained slice
@@ -295,6 +296,10 @@ it all; section 5 does the layer at real size.*
   that the T3's 1.5 mm slit gives with its lips 2 mm up. So the lip gap sets the sheet, not the slot's width. Over
   the Ø40's 44 mm slot and 67 mm stroke that is ~6.5 g a stroke for a 0.07 g layer, ~100×: the 12 cm³ overflow
   slot fills in 3 layers and the 30 cm³ hopper empties in about 7.
+- **And the Ø40's slot doesn't shut when the motor stops.** Braked 0.15 s after switching on, 14.7 mg/mm is out by
+  the brake, and the bed keeps dragging powder out at 78 mg/mm/s, nearly the rate with the motor on: 32.7 mg/mm by
+  0.4 s and no sign of stopping, ~6 g over a stroke. A 3.0 mm slot is too wide for the base lot to arch across, so
+  on the Ø40 the pulse needs a shutter under the slot, or a slot near the T3's 1.5 mm with its lips brought down.
 
 ## 5. The spread behind it, at real particle size
 
@@ -376,6 +381,7 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 | T3, motor off, Γ 0.5, l = 6 | 40 (leaking) | 7.48 | 0.31 | 24.5 | 5.13 | 4 | 23 |
 | T3, 12 V, Γ 3, l = 6 | 23 | 4.46 | 0.31 | 14.6 | 2.97 | 7 | 39 |
 | Ø40 as drawn, 12 V, l = 6 | 87 | 6.45 | 0.07 | 96.7 | 4.56 | 3 | 7 |
+| Ø40, 12 V, braked at 0.15 s, l = 6 | 78 (leaking) | 6.02 | 0.07 | 90.3 | 4.25 | 3 | 7 |
 | T3, any rate of 5 mg/mm/s for the whole stroke | 5 | 0.97 | 0.31 | 3.2 | 0.48 | 43 | 180 |
 | T3, any rate of 10 mg/mm/s for the whole stroke | 10 | 1.95 | 0.31 | 6.4 | 1.17 | 17 | 90 |
 | T3, any rate of 30 mg/mm/s for the whole stroke | 30 | 5.84 | 0.31 | 19.1 | 3.95 | 5 | 30 |
@@ -445,7 +451,7 @@ is a fixed ~0.32 g, about one layer, set by how long the arm rings down. A short
 before the brake: the fit gives ~1.7× at 0.10 s. A plate well filled with parts needs up to ~0.6 g a layer (section 6), so for a full plate brake at ~0.25 s (~0.85 g by the fit). The slit arches within 12–18 mm of travel, so the cord crosses the plate with the hopper quiet: it spreads as
 the still cord does in section 5, and its chatter (section 3) stops mattering. The flow stopped only because this lot
 arches with the motor off. The DEM's free-flowing lot (Γ 0.5) doesn't: it holds ~0.2 s and then leaks at
-36–40 mg/mm/s (section 4). For a lot like that, the pulse needs remedy 6's shutter, closed when the pulse ends.
+36–40 mg/mm/s (section 4). For a lot like that, the pulse needs remedy 6's shutter, closed when the pulse ends. So does the Ø40 with any lot: braked at 0.15 s, its 3.0 mm slot keeps leaking at 78 mg/mm/s (section 4).
 
 **Wiring the brake.** Put the motor between the relay's common contact and 0 V, with +12 V on the normally-open
 contact and 0 V on the normally-closed one. Energized, the motor runs. Released, the NC contact shorts it, and its
@@ -536,8 +542,9 @@ pillow`; results land in `analysis/out/powder/deposit/`. A 0.4 s hopper run at l
 - **A free-flowing lot under lower lips, or behind a shutter.** Whether lips 0.5 mm up stop the Γ 0.5 leak:
   `python hopper_dem.py run --case "t3_off__l=6__t_end=0.4__z_top=0.007__gamma_w=0.5__z_lip=0.0005"`. A shutter
   needs a new moving wall in `hopper_dem.py`.
-- **The Ø40 with its lips lowered.** Its 2 mm lip gap doubles the sheet; at 1 mm it should lay like the T3:
-  `python hopper_dem.py run --case "d40_12V__l=6__t_end=0.4__z_top=0.007__t_off=0.15__z_lip=0.001"`.
+- **The Ø40 with a narrower slot or lower lips.** Braked, its 3.0 mm slot keeps leaking; whether lips 1 mm up
+  let it arch: `python hopper_dem.py run --case "d40_12V__l=6__t_end=0.4__z_top=0.007__t_off=0.15__z_lip=0.001"`;
+  a 1.5 mm slot: add `__slit=0.0015`.
 - **A brush that is a brush.** The rigid-tuft model combed through the pile (section 5). A dense brush of bending
   fibers (bonded chains, or tufts on springs) is new code in `spread_dem.brush_lines()`.
 - **The full machine's roller.** Its flutes aren't drawn, so there is nothing to run until they are.

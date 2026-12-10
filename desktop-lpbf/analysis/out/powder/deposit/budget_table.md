@@ -14,6 +14,7 @@
 | T3, motor off, Γ 0.5, l = 6 | 40 (leaking) | 7.48 | 0.31 | 24.5 | 5.13 | 4 | 23 |
 | T3, 12 V, Γ 3, l = 6 | 23 | 4.46 | 0.31 | 14.6 | 2.97 | 7 | 39 |
 | Ø40 as drawn, 12 V, l = 6 | 87 | 6.45 | 0.07 | 96.7 | 4.56 | 3 | 7 |
+| Ø40, 12 V, braked at 0.15 s, l = 6 | 78 (leaking) | 6.02 | 0.07 | 90.3 | 4.25 | 3 | 7 |
 | T3, any rate of 5 mg/mm/s for the whole stroke | 5 | 0.97 | 0.31 | 3.2 | 0.48 | 43 | 180 |
 | T3, any rate of 10 mg/mm/s for the whole stroke | 10 | 1.95 | 0.31 | 6.4 | 1.17 | 17 | 90 |
 | T3, any rate of 30 mg/mm/s for the whole stroke | 30 | 5.84 | 0.31 | 19.1 | 3.95 | 5 | 30 |
