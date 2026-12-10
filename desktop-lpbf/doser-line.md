@@ -260,6 +260,8 @@ D50), so it doesn't arch.
 The line tube takes about four turns from empty to fill its funnel; after that it runs at **133 mg/rev** at 120 rpm
 (L2, turns 7–15; ~106 if the twin's quarter applies to it too), in two surges per turn.
 
+Is that rate set by the parcel size? With parcels 8× the particle instead of 11× (M2: 2.7× as many parcels, 8.5 across the exit) the tube fills a little faster, 38 mg in its first turn against 30, and runs 5–8 % higher in turns 4–6 (127, 132 and 133 mg against L2's 118, 123 and 127). <!-- M2 check --> So the rate converges in parcel size to within the twin's other errors, and the start-up's shape, the part the line depends on, is the same at both.
+
 | case | tube | rpm | turns | first turn (mg) | running (mg/rev) | parcels across the exit |
 |---|---|---|---|---|---|---|
 | A1 | rig, as drawn (Ø21, tip in the Ø3 exit) | 60 | 1.25 | — | (192 ± 42 over the run) | 1.9–3.7 |
@@ -268,7 +270,7 @@ The line tube takes about four turns from empty to fill its funnel; after that i
 | M1 | line tube (Ø10, 2 starts, Ø2.5 exit), from empty | 120 | 2 | 30 | (50 ± 7: start-up only) | 6.2 |
 | L2 | line tube, laying a line | 120 | 15.5 | 30 | **133** (turns 7–15) | 6.2 |
 | M3 | line tube, no deck | 120 | 8 | <!-- M3a --> | <!-- M3 --> | 6.2 |
-| M2 | line tube at CG 8 (refinement) | 120 | 6 | <!-- M2a --> | <!-- M2 --> | 8.5 |
+| M2 | line tube at CG 8 (refinement) | 120 | 6 | 38 | 127, 132, 133 in turns 4–6 (L2 at CG 11: 118, 123, 127) | 8.5 |
 
 ![Calibration](analysis/doser-line/out/dem_calibration.png)
 
