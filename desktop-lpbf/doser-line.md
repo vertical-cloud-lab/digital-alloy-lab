@@ -443,7 +443,29 @@ is set by the slit's lip gap and how long the motor runs, not by the layer: as d
 over a stroke and nothing at all when the motor stops (the slit arches). The doser line's dose is the tube's turns,
 weighed every layer to ~1 % (§1.6).
 
-<!-- V_EVEN2 -->
+**#346's fix for the overdose, pulsing the vibrator and braking it, makes the two lay about the same amount.**
+Braked 0.3 s after switching on, its slit lays 17 mg per mm of slit over the first 18 mm of travel and then arches
+shut: 0.95 g a stroke. Braked at ~0.15 s it would lay ~0.65 g (its §8, branch commit `708fba99`). #346 counts that
+against a 0.31 g layer at 0.5 packing (3.1× and ~2×). Against FT-1T3's steady need once the blanks are built up
+(0.524 g at 40 µm, §1.4) it is 1.8× and 1.24×, which brackets the doser line's 0.68 g (1.3×). So the two now differ
+less in how much they lay than in how well that amount is known:
+
+- **The pulsed dose is timed and not weighed.** A third to a half of it is laid while the arm rings down after the
+  brake, and that depends on the arm's damping, the motor's brake and the lot's arching. Whether it holds to the 15 %
+  that ftctl's dose test allows over 20 strokes is #346's bench check 3.
+- **The doser line's dose is weighed every layer to ~1 % and trimmed (§1.6).**
+
+The scatter sets the margin. With §1.4's rule (stay above the need at z = 2), a pulsed dose that scatters by 15 % from
+stroke to stroke has to average 1.57× the need (0.82 g). At 5 % it needs only 1.22×, and the two machines then use
+the same powder.
+
+**Across the plate (along y) their evenness has different causes.** Both end as a heap the cord pushes over the
+plate. The pulsed hopper's heap is a sheet 18 mm deep along the whole 55 mm slit. Its thickness along y follows the
+gap under the slit's back lip: #346's sheet is as thick as that gap, and a 0.5 mm gap lays 16 against 39 mg/mm/s at
+1.0 mm. So a 0.1 mm bow along a bent-sheet lip would make a streak of 10 % or more down the plate. #346's bench check
+2 measures the gap with feeler gauges for this reason. The doser line's ridge along y follows the tube's flow and the
+bridge's speed, both even to the DEM's resolution once running (§2.2). Its one uneven stretch, the start, is the same
+from layer to layer, so the bridge follows it (§1.5).
 
 ### 4.2 Layer quality
 
@@ -453,7 +475,7 @@ weighed every layer to ~1 % (§1.6).
 
 | | doser line on a bridge | FT-1T3's hopper (MK-28) |
 |---|---|---|
-| what is bought or made | a printed stepped tube with a stainless liner, two bearings and its gear (~$100); a NEMA 11 and driver (~$60); a 150 mm lead-screw slide with its own NEMA 11 (~$200), or a second X-LSM150B ($3,004 list, `fast-track/README.md`); a 1 kg single-point cell and a NAU7802 (~$50); the post, cradle, hangers and the cord's own clamp bracket, milled (~$100 of stock); a spare tube per extra alloy (~$100) | two bent 304 walls (SendCutSend), three milled parts (clamp, arm, carriage bracket), a vibration motor and its relay |
+| what is bought or made | a printed stepped tube with a stainless liner, two bearings and its gear (~$100); a NEMA 11 and driver (~$60); a 150 mm lead-screw slide with its own NEMA 11 (~$200), or a second X-LSM150B ($3,004 list, `fast-track/README.md`); a 1 kg single-point cell and a NAU7802 (~$50); the post, cradle, hangers and the cord's own clamp bracket, milled (~$100 of stock); a spare tube per extra alloy (~$100) | two bent 304 walls (SendCutSend), three milled parts (clamp, arm, carriage bracket), a vibration motor and its relay; the brake for #346's pulse, $0–10 |
 | **total, to the nearest $500** | **$1,000** with a hobby slide and three tubes; **$4,000** with a Zaber slide | **$500** or less, and already in the fab plan |
 | shop time | ~10–15 h: post, cradle, clamp bracket (the tube is printed) | 17.1 h expected (MK-28a–e, `fast-track/fab/README.md`); the doser line still needs MK-28c–e's clamp, arm and bracket for the cord |
 | per alloy change | swap the tube, filled and weighed outside the box | empty and clean the hopper |
@@ -466,11 +488,11 @@ second vertical stage (one more Zaber X-VSR20A).
 | | doser line | hopper |
 |---|---|---|
 | parts that move | the bridge's slide and the tube, two NEMA 11s, plus a load cell on I²C | a vibration motor on a relay |
-| control | a per-layer sequence (weigh, lay, return, weigh, trim) in `ftctl`; ~2 s more a layer for the moves and 2 × 0.7 s of settling | one relay pulse with the stroke |
+| control | a per-layer sequence (weigh, lay, return, weigh, trim) in `ftctl`; ~2 s more a layer for the moves and 2 × 0.7 s of settling | as drawn, the relay on for the stroke (25× a layer, #346); pulsed, a timed, braked pulse at the stroke's start |
 | fine Al won't flow | the line tube's Ø2.5 exit is ~70 D50 across; the rig's 1.07 mm annulus (~30 D50) already runs AlSi10Mg. A bench day settles it | FT-1's open risk |
 | uneven along the plate | measured here (§2) and set by the dose factor (§1.4) | Edison's risk 4 (CV < 15 % to pass) |
-| uneven layer to layer | weighed to ~1 % and trimmed: 4.7 % RMS, never under 1.03× the need (§1.6) | not weighed: drifts with fill, vibration and humidity |
-| shakes the cord | nothing on the carriage but the cord | the vibrator rides the arm with the cord (§5) |
+| uneven layer to layer | weighed to ~1 % and trimmed: 4.7 % RMS, never under 1.03× the need (§1.6) | not weighed. #346's DEM: the dose barely drifts with fill (+5 % a quarter full); the pulsed dose rests on the ring-down and the lot's arching, untested |
+| shakes the cord | nothing on the carriage but the cord | the vibrator rides the arm with the cord: −52 to +150 µm at 12 V over a 40 µm layer while it runs; pulsed and braked, it is still before the cord reaches the plate (#346) |
 | fit | 1 mm from MK-27's nozzle and collector faces at the line's ends; blocks part of MON3's raking light and MON1's view (§1.2) | drawn and checked in FT-1T3's CAD |
 | changing alloy | swap the tube | empty and clean |
 | several alloys per build | yes, a tube per blank (§3) | no |
@@ -481,7 +503,39 @@ second vertical stage (one more Zaber X-VSR20A).
 
 ## 5. Against the hopper's own DEM (#346)
 
-<!-- V_346 -->
+[#346](https://github.com/vertical-cloud-lab/digital-alloy-lab/issues/346) worked the same question from the
+hopper's side on the same day, with its own models ([`powder-deposit.md`](powder-deposit.md) on its branch, read at
+commit `708fba99`, 17:11 UTC). It uses LAMMPS with JKR cohesion (Γ 1 mJ/m², calibrated against published Al-Si data)
+and runs the hopper as a 1 mm slice of the slit, periodic along it, at coarse grain l = 6 (checked at l = 4). The slit's
+walls and the cord move the way its MuJoCo model of the stage, arm and vibration motor says.
+
+| | doser line (#347) | FT-1T3's hopper (#346) |
+|---|---|---|
+| what lays the heap | a line tube on a y bridge, 13.1 mg/mm along y at x −62, in 2.6 s | the slit, as the stage moves: a sheet about as thick as the 1.0 mm lip gap (0.8–0.9 mm) |
+| powder a layer | 0.68 g (1.3× the steady need at 40 µm), weighed to ~1 % | as drawn 7.7 g a stroke; pulsed and braked, 0.95 g at 0.3 s or ~0.65 g at 0.15 s, timed |
+| how it stops | the tube stops ~0.2 s early; ~46 mg of afterflow lays the run-out | with the motor off, the slit arches within ~18 mm of travel |
+| evenness along y (the cord's length) | ≤ 2 % at 5 mm once running; 11 mm start-up the bridge follows | not modeled (the slice is periodic along the slit); follows the lip gap |
+| evenness along the travel | not needed: the cord gathers the line into one heap | CV 4 % per 4 mm with the motor on |
+| the cord while it spreads | nothing shakes it | −52 to +150 µm at 12 V while the motor runs; still once braked |
+| the layer under the cord, one pass | <!-- V346_STRIP --> | the still cord at a 40 µm gap (Γ 1, E 1 MPa): packing 0.22, coverage 44 %, 11 % in holes wider than D50 |
+| powders a build | one per blank (three on FT-1T3), or graded (§3) | one |
+| cost (§4.3) | $1,000 with a hobby slide, $4,000 with a Zaber | ≤ $500, already in the fab plan, plus $0–10 for the brake |
+| the bench check that decides | the line tube on the rig: 20 lines on a moving plate, weighed in 5 mm slices (CV ≤ 5 %, start-up ≤ 11 mm) | 20 pulsed strokes, the slab weighed before the cord reaches it (CV ≤ 15 %; #346's check 3) |
+
+**Where the two agree.** Neither is short of powder. The hopper's trouble is stopping, and the doser line's is
+starting. Both turn the dose into one heap that the cord pushes across the plate, so the layer is the cord's: what
+the heap gives the cord, and what the cord makes of it, is the same physics in both machines. Both find a single pass
+of the cord leaves a thin, holed layer from cohesive powder at small gaps <!-- V346_AGREE -->.
+
+**Where they differ.** The doser line's twin runs dry powder in the tube and in the heap push, and cohesive powder
+only in the real-size strip. #346 runs cohesive powder throughout but has not modeled the slit's ends or the sheet
+along the slit. Each has the other's gap: cohesion would slow the line tube's start-up and change how far the heap
+spreads sideways, and a bowed lip would streak the hopper's sheet. Neither has been checked on hardware.
+
+**The combined reading.** If FT-1 builds one alloy at a time, the pulsed hopper lays about the same powder as the doser
+line for nothing extra, and its open questions are a bench afternoon. If FT-1 is to build several alloys at a time,
+which is what alloy search wants (§3), only the doser line can. It also weighs every layer, the closed loop the hopper
+has no room for. #346 reaches the same split from its side: "the case for the gantry rests on the bench".
 
 ## 6. Reproducing it
 
