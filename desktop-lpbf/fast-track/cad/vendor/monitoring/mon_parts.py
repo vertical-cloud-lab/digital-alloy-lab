@@ -277,9 +277,17 @@ def ac254(z0=0.0):
     return _zc(12.7, z0, z0 + 9.3)
 
 
+P5K = dict(d=25.4, t=2.54, recess=(9.6, 0.63), hole=7.4, foil=0.65, pin=0.5)
+
+
 def p500k(z0=0.0):
-    """P500K mounted pinhole: Ø25.4 x 2.54 (the Ø500 µm hole at its center, a Ø9.5 recess)."""
-    return _zc(12.7, z0, z0 + 2.54).cut(_zc(4.78, z0 - 1, z0 + 1.3))
+    """P500K mounted pinhole (drawing ttn236922 and its STEP): a Ø25.4 x 2.54 disc, z0 on the face with the Ø9.6 x 0.63
+    recess that holds the 50 µm foil (the Ø500 µm hole at its center, the foil's plane 0.65 in), a Ø7.4 hole behind
+    it."""
+    d = _zc(P5K["d"] / 2, z0, z0 + P5K["t"]).cut(_zc(P5K["recess"][0] / 2, z0 - 1, z0 + P5K["recess"][1]))
+    d = d.cut(_zc(P5K["hole"] / 2, z0, z0 + P5K["t"] + 1))
+    foil = _ztube(P5K["recess"][0] / 2 - 0.01, P5K["pin"] / 2, z0 + P5K["recess"][1], z0 + P5K["recess"][1] + 0.05)
+    return _fuse([d, foil])
 
 
 def dmsp1000():
@@ -393,11 +401,12 @@ def mk20_wedge(deg, z_mean=5.0):
 
 MK19 = dict(win=(25.4, 3.0), slide=(25.4, 1.0))       # the port's window over its cover slide (fab/parts.py MK-19)
 # MK-19b (new, replaces MK-19's flat ring at the camera port): a Ø50 x 6 flange on the enclosure's outside face and a
-# Ø36 boss bored along the port's axis. The flat ring's Ø20 aperture under a level window clipped the FT-1T3 field's far
+# Ø30.5 boss (an SM1 lens tube's wall over its thread) bored along the port's axis, kept that slim and short so the
+# beam tube's -x half-shell still slides out past it (ft_checks.tube_removal). The flat ring's Ø20 aperture under a level window clipped the FT-1T3 field's far
 # corners (8 mm lens, 36.6 deg off vertical: vendor/monitoring/out/optics.json); this bore is Ø23 along the axis, and
 # the window, cover slide and FESH1000 sit square to it. Face groove for an AS568-028 (the bore's footprint on the face
 # reaches r 14.3 at 36.6 deg, into the -026's groove); 4 x M3 at r 21.5 as MK-19, so the door's holes don't move.
-MK19B = dict(d=50.0, plate_t=6.0, boss_r=18.0, bore=23.0, seat=25.6, seat_l=4.1, thread_l=7.0, zmin=1.5,
+MK19B = dict(d=50.0, plate_t=6.0, boss_r=15.24, bore=23.0, seat=25.6, seat_l=4.1, thread_l=5.6, zmin=1.5,
              screws_r=21.5, groove=(31.5, 37.5, 1.3))
 
 
@@ -413,7 +422,7 @@ def mk19b_port_block(tilt_deg, screw_phase=0.0):
     """MK-19b camera port block, 6061 black anodized: local z = 0 on the enclosure's outside face, +z out, the axis
     (0, sin t, cos t) through the origin (+y: the axis's lean). A Ø23 bore along the axis; a Ø25.6 seat (the SM1
     thread's minor diameter) 4.1 deep for the 1.0 cover slide and the Ø25.4 x 3 fused-silica window (RTV at the
-    window's top edge, as MK-19); then an SM1 internal thread 7 long holding a Thorlabs FESH1000 on the window with an
+    window's top edge, as MK-19); then an SM1 internal thread 5.6 long holding a Thorlabs FESH1000 on the window with an
     SM1RR, so the port itself blocks 1070 nm (OD > 5) with or without the camera on it. The 4 x M3 sit at
     screw_phase + 45 + 90 k deg (local), so they can match taps already in the enclosure (MK-13's, at 45 + 90 k deg in
     the world). Returns (block, the slide and window, the FESH1000 with its SM1RR, s_w, s_end, axis): stations along
@@ -602,77 +611,120 @@ def mk22a_plate():
     return p
 
 
-STXY = dict(w=66.04, t_body=17.02, t_car=3.56, bore=26.29, cage=15.0, mic_r=4.65)
+STXY = dict(w=66.04, plate=(3.56, 65.54), plate_bore=26.4, t_body=17.02, car=(3.76, 19.88), opening=(37.6, 0.7),
+            bore=26.29, cage=15.0, mic_r=4.65, mic_x=(6.32, 26.4, 0.27), mic_y=(12.2, 28.5, 0.0))
+STXY["t"] = STXY["plate"][0] + STXY["t_body"]               # 20.58
 
 
 def st1xy_s():
-    """Thorlabs ST1XY-S XY translator (measured on 1567-E0W.step), re-framed: local z = 0 on its fixed (back) face, the
-    bore's axis at x = y = 0, the moving carriage on the +z side to z 20.6; the micrometers out along -x (26.4 past
-    the side) and +y (28.5 past the top). 4-40 cage taps on 30 mm centers in the back face."""
+    """Thorlabs ST1XY-S XY translator (drawing 1567-E0W and its STEP), re-framed: local z = 0 on the back plate's outer
+    face, the one with the #4 clearance holes on 30 mm centers that mates to the ER rods; the back plate 66.04 x 65.54
+    x 3.56 (bore Ø26.4), then the frame 66.04 square to z 20.58 with the Ø37.6 opening 0.7 deep at its front; the
+    moving carriage inside it (z 3.76-19.88), SM1-threaded right through (the STEP's two SM1RRs sit at its ends; the
+    front one comes out for the coupler). The micrometers out along +x (26.4 past the side, at z 6.3) and +y (28.5 past
+    the top, at z 12.2): the STEP's -x and +y, turned with the part so its back plate faces the rods."""
     w = STXY["w"] / 2
-    body = _box(-w, w, -w, w, 0.0, STXY["t_body"])
-    car = _box(-w + 0.25, w - 0.25, -w + 0.25, w - 0.25, STXY["t_body"], STXY["t_body"] + STXY["t_car"])
-    s = _fuse([body, car]).cut(_zc(STXY["bore"] / 2, -1, 30))
+    pt, ph = STXY["plate"]
+    plate = _box(-w, w, -ph / 2, ph / 2, 0.0, pt).cut(_zc(STXY["plate_bore"] / 2, -1, pt + 1))
+    frame = _box(-w, w, -w, w, pt, STXY["t"])
+    od, dep = STXY["opening"]
+    frame = frame.cut(_zc(od / 2, STXY["t"] - dep, STXY["t"] + 1)).cut(_zc(STXY["bore"] / 2, pt - 1, STXY["t"] + 1))
     for sx in (-1, 1):
         for sy in (-1, 1):
-            s = s.cut(_zc(1.4, -1, 6.0, sx * STXY["cage"], sy * STXY["cage"]))
-    mic1 = _cyl(STXY["mic_r"], (-w, 0.27, 9.0), (-1, 0, 0), 26.39)
-    mic2 = _cyl(STXY["mic_r"], (-0.13, w, 8.5), (0, 1, 0), 28.5)
-    return _fuse([s, mic1, mic2])
+            plate = plate.cut(_zc(1.4, -1, pt + 1, sx * STXY["cage"], sy * STXY["cage"]))
+    zx, lx, yx = STXY["mic_x"]
+    zy, ly, xy = STXY["mic_y"]
+    mic1 = _cyl(STXY["mic_r"], (w, yx, zx), (1, 0, 0), lx)
+    mic2 = _cyl(STXY["mic_r"], (xy, w, zy), (0, 1, 0), ly)
+    return _fuse([plate, frame, mic1, mic2])
 
 
-PDA = dict(x=(-24.77, 25.0), y=(-25.0, 34.32), t=22.48)
+PDA = dict(x=(-24.77, 25.0), y=(-25.0, 34.32), t=22.48, boss=(26.0, 2.1), sm05=13.6, det=0.8, edge=2.0,
+           adapter=(30.48, 7.4), conn_z=13.1, knob_z=13.2)        # the BNC's and power jack's axes 13.1 behind the boss
 
 
 def pda36a2():
-    """Thorlabs PDA36A2 (measured on ttn135069-e0w.step's finite solids), re-framed: local z = 0 on the detector's
-    front face, the housing behind it to z +22.5, the detector on the axis; +y toward its BNC and power connectors on
-    the top face; the gain knob on the -x side. Its SM1 adapter (Ø26 x 4) on the front face, z -4..0."""
+    """Thorlabs PDA36A2 (drawing ttn135069 and its STEP's finite solids), re-framed: local z = 0 on the face of its
+    SM1-threaded boss (Ø26 x 2.1 here, SM05 inside), the detector's active area 0.8 behind it on the axis, the housing
+    from z 2.1 to 22.48 (49.8 x 59.3, front edges rounded); +y toward the BNC and power connectors on the top face;
+    the gain switch on the -x side."""
     x0, x1 = PDA["x"]
     y0, y1 = PDA["y"]
     t = PDA["t"]
-    h = _rbox(x0, x1, y0, y1, 0.0, t, 3.0)
-    bnc = _cyl(4.8, (7.6, y1, 9.0), (0, 1, 0), 11.6).fuse(_cyl(6.5, (7.6, y1 + 5.0, 9.0), (0, 1, 0), 2.0))
-    pwr = _cyl(5.7, (-8.1, y1, 9.0), (0, 1, 0), 8.5)
-    knob = _cyl(4.6, (x0, -11.4, 7.0), (-1, 0, 0), 2.7)
-    adapter = _ztube(SM1["male"] / 2, 7.0, -4.0, 0.0)
-    return _fuse([h, bnc, pwr, knob, adapter])
+    bd, bl = PDA["boss"]
+    w = cq.Workplane("XY").box(x1 - x0, y1 - y0, t - bl, centered=False).edges("|Z").fillet(3.0)
+    try:
+        w = w.faces("<Z").edges().fillet(PDA["edge"])
+    except Exception:  # noqa: BLE001  (OCC can refuse the second fillet; the edge is cosmetic)
+        pass
+    h = w.val().translate(V(x0, y0, bl))
+    boss = _ztube(bd / 2, PDA["sm05"] / 2, 0.0, bl + 0.5).cut(_zc(PDA["sm05"] / 2, -1, PDA["det"]))
+    zc = PDA["conn_z"]
+    bnc = _cyl(4.8, (7.6, y1, zc), (0, 1, 0), 11.6).fuse(_cyl(6.25, (7.6, y1 + 5.0, zc), (0, 1, 0), 2.0))
+    pwr = _cyl(5.7, (-8.1, y1, zc), (0, 1, 0), 8.5)
+    knob = _cyl(4.6, (x0, -11.4, PDA["knob_z"]), (-1, 0, 0), 2.2)
+    die = _box(-1.8, 1.8, -1.8, 1.8, PDA["det"], PDA["det"] + 0.5)
+    return _fuse([h, boss, bnc, pwr, knob, die])
+
+
+def pda_adapter():
+    """The SM1 adapter that comes with the PDA36A2 (dashed on its drawing): Ø30.48, internally SM1-threaded, screwed
+    onto the boss up to the housing's face, so it reaches 5.3 past the boss: z -5.3..2.1 in pda36a2()'s frame."""
+    od, L = PDA["adapter"]
+    bl = PDA["boss"][1]
+    return _ztube(od / 2, SM1["thread"] / 2, bl - L, bl)
+
+
+MON4_GAP = 6.0          # the SM1T2's two lock rings (2.79 each) between the carriage's face and the PDA's adapter
+MON4_ROD = 45.0         # ER2 rods cut to 45 (the cut end in MK-22a's set-screw holes): the PDA36A2 then clears the
+#                         gantry's -x diagonal brace by 3 mm (it reached 2.8 into it on full-length ER2s)
 
 
 def photodiode_branch():
     """MON4's branch along local +z from the mirror block's back face (z = 0), +y up. Returns ({name: shape} local,
-    stations). MK-22a on the block (z 0..8); an SM1L15 screwed into it holding, on SM1RRs, the AC254-050-B and then,
-    in its converging beam (f/2, +-14 deg at the rim), the FESH1000 (the laser block: OD > 5 at 1070 nm) and the
-    FBH700-40; four ER2 rods 4 mm into MK-22a's holes carry the ST1XY-S, whose carriage holds the P500K at the
-    doublet's back focus (BFL 46.6 for the head's collimated return); the PDA36A2 on the carriage through its SM1
-    adapter. The ER2's 50.8 sets the pinhole's distance; the doublet sits where the BFL puts its focus on the
-    pinhole."""
+    stations). MK-22a on the block (z 0..8); an SM1L15 screwed into it holding, on SM1RRs, the FESH1000 (the laser
+    block: OD > 5 at 1070 nm) and the FBH700-40 in the collimated return, then the AC254-050-B; four ER2 rods 4 mm into
+    MK-22a's holes (ER2s cut to 45) carry the ST1XY-S by its back plate. The PDA36A2 carries the P500K in its own SM1 adapter, foil side
+    toward the light and pressed onto its boss by an SM1T2 whose other end screws 3.9 mm into the ST1XY-S's carriage.
+    The detector is 2.69 behind the foil, so even an f/2 cone leaves at most a Ø1.9 spot on the 3.6 mm die. The rods
+    set the pinhole's distance; the doublet sits where its back focal length (46.6) puts the focus on the foil."""
     out = {}
     out["plate"] = mk22a_plate()
     zt0 = MK22["t"]
     L15 = SM1L["SM1L15"]
     out["tube"] = sm1_tube(L15, "start").translate(V(0, 0, zt0))
     rod0 = MK22["t"] - MK22["rod_in"]
-    z_st = rod0 + 50.8                                        # ER2
-    z_pin = z_st + STXY["t_body"] + 1.0                       # the pinhole 1.0 into the carriage's bore
-    z_bv = z_pin - 46.6
+    z_st = rod0 + MON4_ROD                                    # the ST1XY-S's back plate
+    z_cf = z_st + STXY["car"][1]                              # the carriage's front face
+    z_ad = z_cf + MON4_GAP                                    # the PDA adapter's front face
+    z_boss = z_ad + PDA["adapter"][1] - PDA["boss"][1]        # the PDA's boss face, 5.3 into the adapter
+    z_p5 = z_boss - P5K["t"]                                  # the P500K's recessed face, toward the light
+    z_foil = z_p5 + P5K["foil"]
+    z_det = z_boss + PDA["det"]
+    z_cpl = z_p5 - SM1T2["L"]                                 # the SM1T2's end pressing on the P500K
+    z_bv = z_foil - 46.6
     z_d = z_bv - 9.3
     optics = [sm1rr(z_d - SM1["ring_t"]), ac254(z_d), sm1rr(z_bv)]
-    z = z_bv + SM1["ring_t"]
-    for th in (3.5, 3.5):                                     # FESH1000, FBH700-40
+    z = z_d - SM1["ring_t"]
+    for th in (3.5, 3.5):                                     # FBH700-40, then FESH1000 nearer the block
+        z -= th
         optics.append(filter_25(z, th))
-        z += th
+        z -= SM1["ring_t"]
         optics.append(sm1rr(z))
-        z += SM1["ring_t"]
     out["optics"] = _comp(optics)
     out["translator"] = st1xy_s().translate(V(0, 0, z_st))
-    out["pinhole"] = p500k(z_pin)
-    out["rods"] = _comp([er_rod(50.8).translate(V(sx * 15.0, sy * 15.0, rod0)) for sx in (-1, 1) for sy in (-1, 1)])
-    z_det = z_st + STXY["t_body"] + STXY["t_car"] + 4.0
-    out["detector"] = pda36a2().translate(V(0, 0, z_det))
-    st = dict(z_tube=(zt0, zt0 + L15), z_doublet=(z_d, z_bv), z_filters_end=z, z_pinhole=z_pin, z_translator=z_st,
-              z_detector=z_det, z_end=z_det + PDA["t"])
-    assert z_d - SM1["ring_t"] >= zt0 and z <= zt0 + L15, "the optics must fit in the SM1L15"
+    out["pinhole"] = p500k(z_p5)
+    rings = (z_cf - z_cpl, z_ad - SM1T2["ring_t"] - z_cpl)    # one lock ring on the carriage, one on the adapter
+    out["coupler"] = sm1t2(rings).translate(V(0, 0, z_cpl))
+    out["rods"] = _comp([er_rod(MON4_ROD).translate(V(sx * 15.0, sy * 15.0, rod0)) for sx in (-1, 1) for sy in (-1, 1)])
+    out["adapter"] = pda_adapter().translate(V(0, 0, z_boss))
+    out["detector"] = pda36a2().translate(V(0, 0, z_boss))
+    st = dict(z_tube=(zt0, zt0 + L15), z_filters_start=z, z_doublet=(z_d, z_bv), z_translator=z_st,
+              z_carriage_face=z_cf, z_coupler=(z_cpl, z_cpl + SM1T2["L"]), z_coupler_in_carriage=z_cf - z_cpl,
+              z_pinhole=z_foil, z_detector=z_det, foil_to_detector=z_det - z_foil, z_end=z_boss + PDA["t"])
+    assert z >= zt0 and z_bv + SM1["ring_t"] <= zt0 + L15, "the optics must fit in the SM1L15"
+    assert zt0 + L15 < z_st, "the SM1L15 must end before the ST1XY-S"
+    assert z_cf - z_cpl >= 3.0, "the SM1T2 needs a few turns in the carriage"
     return out, st
 
 
@@ -692,16 +744,21 @@ def ae_r15i():
 
 
 def ae_hold_down(y_top):
-    """The AE sensor's hold-down (part of MON5, made): a 2 mm 6061 L. Local frame: z = 0 on the block's AE face, the
-    sensor's axis along +z at the origin, +y up; y_top = the block's top face above the sensor's axis. Its long leg
-    lies on the block's top face (one M3 into a tap to add to MK-15), its short leg stands over the sensor's back with
-    a nylon M4 thumbscrew pressing the sensor."""
+    """The AE sensor's hold-down (part of MON5, made): a 2 mm 6061 bracket, 10 wide. Local frame: z = 0 on the block's
+    AE face, the sensor's axis along +z at the origin, +y up; y_top = the block's top face above the sensor's axis. A
+    tab flat on the AE face above the sensor (one M3 into a tap to add to MK-15's +x face), a leg out over the sensor
+    0.5 below the block's top face, and a leg down over the sensor's back with a nylon M4 thumbscrew pressing it. Nothing
+    sits on the block's top face, which comes within 3 mm of the rod gland plate at the top of the stroke."""
     hb = AE["h"] + 1.0
-    w = 5.0                                               # 10 wide: clear of the block's counterbores at y -7 and +7
-    leg = _box(-w, w, -6.0, y_top + 2.0, hb, hb + 2.0)
-    top = _box(-w, w, y_top, y_top + 2.0, -14.0, hb + 2.0)
+    w = 5.0
+    y0 = AE["d"] / 2 + 0.5                                # the tab's foot, 0.5 over the sensor
+    y1 = y_top - 0.5                                      # the bracket's top, 0.5 under the block's top face
+    tab = _box(-w, w, y0, y1, 0.0, 2.0)
+    out = _box(-w, w, y1 - 2.0, y1, 0.0, hb + 2.0)
+    down = _box(-w, w, -6.0, y1, hb, hb + 2.0)
     screw = _zc(2.0, AE["h"], hb + 8.0)
-    return _fuse([leg, top, screw])
+    m3 = _zc(2.75, 2.0, 4.6, 0.0, y0 + 3.2)               # the M3's head on the tab
+    return _fuse([tab, out, down, screw, m3])
 
 
 PICO = dict(L=190.0, D=170.0, H=40.0, bump=16.0, recess=9.0, bnc_pitch=18.5, n=8)
@@ -1015,9 +1072,10 @@ def photodiode_parts(origin, axis=(-1.0, 0.0, 0.0), up=(0.0, 0.0, 1.0)):
     rows = [("Photodiode branch plate on the mirror block (MK-22a, MON4)", pl(br["plate"]), "alu", "MK-22", 1.0),
             ("Photodiode branch optics: SM1L15 with AC254-050-B, FESH1000, FBH700-40 (MON4)",
              pl(_comp([br["tube"], br["optics"]])), "thor", "MON4", 1.0),
-            ("Photodiode branch cage: ER2 rods (4), ST1XY-S with P500K (MON4)",
-             pl(_comp([br["rods"], br["translator"], br["pinhole"]])), "thor", "MON4", 1.0),
-            ("Photodiode branch detector: Thorlabs PDA36A2 (MON4)", pl(br["detector"]), "thor", "MON4", 1.0)]
+            ("Photodiode branch cage: ER2 rods cut to 45 (4), ST1XY-S (MON4)", pl(_comp([br["rods"], br["translator"]])),
+             "thor", "MON4", 1.0),
+            ("Photodiode branch detector: Thorlabs PDA36A2 with its SM1 adapter, the P500K in it, on an SM1T2 (MON4)",
+             pl(_comp([br["detector"], br["adapter"], br["pinhole"], br["coupler"]])), "thor", "MON4", 1.0)]
     return rows, st
 
 

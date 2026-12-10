@@ -1952,6 +1952,9 @@ def mk15_clamp():
             note="M6 x 35 into the X-VSR20A platform's M6 grid (Zaber STEP)")
     pc.hole("B", "cbore", "M4", [(32.0, 12.0, 30.0)], axis="-x", through=True,
             note="clamp screw across the slit (ft_model); the far half tapped M4 by hand after drilling 3.3")
+    ae = M.MP.AE
+    pc.hole("C", "tap", "M3", [(32.0, -2.0, 14.4 + ae["d"] / 2 + 0.5 + 3.2)], axis="-x", depth=8.0,
+            note="the AE hold-down's screw (MK-15d), above the sensor (issue 353)")
     pc.cam_solid = pc.solid
     pc.cut(box(-0.75, 0.75, 0, 21, 20.0, bh + 1))
     pc.manual.append(("slit 1.5 wide from the bore to +y, z 20 to the top (slitting saw or bandsaw)", 10.0))
@@ -1960,12 +1963,48 @@ def mk15_clamp():
     pc.setup("-Z", face=(2, 0.0), outline=(2, -10.5), label="bottom up: face to 40, the outline's last 10.5 mm",
              hold="vise on the outline A cut")
     pc.setup("-Y", label="-y face up: lead pocket", hold="vise on the x ends")
-    pc.setup("+X", label="+x (AE) face up: clamp-screw hole", hold="vise on the y faces")
+    pc.setup("+X", label="+x (AE) face up: clamp-screw hole, the hold-down's M3 tap", hold="vise on the y faces")
     pc.tol += ["rod bore 12.95 +0.05/0, perpendicular to the base within 0.02 (the rod must run true in the gland)",
                "+x face flat within 0.02, Ra 1.6 (acoustic-emission sensor couplant)"]
     pc.changes += ["v2: the rod clamp becomes the rod-end block (ft_model): 64 x 40 x 40, a lead pocket open to -y for the "
                    "potted plug's pigtail, 4 x M6 into the stage's platform (read from Zaber's STEP), a flat AE face",
-                   "kept from v1: rod bore 12.95 (model 12.8), the slit 1.5 wide sawn by hand"]
+                   "kept from v1: rod bore 12.95 (model 12.8), the slit 1.5 wide sawn by hand",
+                   "issue 353: an M3 tap in the AE face above the sensor for its hold-down (MK-15d), which no longer "
+                   "sits on the top face (the top comes within 3 mm of the gland plate at the top of the stroke)"]
+    return pc
+
+
+def mk15_ae_hold_down():
+    """MON5's hold-down (cad/vendor/monitoring/mon_parts.py ae_hold_down): a 10 wide strip of 0.080 in. 5052 bent twice
+    into a bridge: a tab on MK-15c's AE face above the sensor (M3), a leg out over the sensor 0.5 under the block's top
+    face, a leg down over the sensor's back with a nylon M4 thumbscrew in a nylon nut pressing it."""
+    t = 2.03
+    ae = M.MP.AE
+    y_top = P["blk_h"] - 14.4
+    y0, y1 = ae["d"] / 2 + 0.5, y_top - 0.5
+    hb = ae["h"] + 1.0
+    pc = Piece("MK-15d", "MK-15", "AE sensor hold-down (MON5): bent sheet bridge over the sensor",
+               material="5052-H32 aluminium sheet 0.080 in. (2.03)", qty=1,
+               route="sheet: laser-cut and bent (SendCutSend)", state="FT-1",
+               stock="SendCutSend 5052-H32, 0.080 in.", stock_pn="flat pattern out/dxf/MK-15d.dxf",
+               pos="part frame = mon_parts.ae_hold_down's: z 0 on the AE face, the sensor's axis along +z, +y up")
+    pc.solid = M.MP.ae_hold_down(y_top)
+    ba = bend_allowance(90, t=t, r=t)
+    a = (y1 - y0) - t                                  # the tab, to the first bend
+    b = (hb + 2.0) - 2 * t                             # the leg out
+    c = (y1 + 6.0) - t                                 # the leg down
+    v1, v2, v3 = a, a + ba + b, a + ba + b + ba + c
+    pc.sheet = dict(thickness=t, k_factor=K_FACTOR, outline=[[-5.0, 0], [5.0, 0], [5.0, round(v3, 3)],
+                                                             [-5.0, round(v3, 3)]],
+                    holes=[[0.0, 3.2, 3.4], [0.0, round(v3 - 6.0, 3), 4.5]],
+                    bends=[dict(line="tab/out", v=round(v1 + ba / 2, 3), angle=90.0, inside_r=t, allowance=round(ba, 3)),
+                           dict(line="out/down", v=round(v2 + ba / 2, 3), angle=90.0, inside_r=t,
+                                allowance=round(ba, 3))])
+    pc.tol += ["bends +-1 deg; holes +-0.2"]
+    pc.changes += ["new (issue 353): the AE sensor's hold-down. The model's earlier L lay on MK-15c's top face, which "
+                   "comes within 3 mm of the rod gland plate at the top of the stroke, and left 1.0; this bridge is "
+                   "screwed to the AE face and stays 0.5 under the top"]
+    pc.finish = "as supplied"
     return pc
 
 
@@ -2086,14 +2125,17 @@ def mk19b_block():
     def blk(a):
         return M.MP.mk19b_port_block(a, phase)
 
-    return _tilted_port("MK-19b", "MK-19", "Camera port block: Ø50 flange, Ø36 boss bored Ø23 along the camera's axis, "
+    return _tilted_port("MK-19b", "MK-19", "Camera port block: Ø50 flange, Ø30.5 boss bored Ø23 along the camera's axis, "
                         "window seat, SM1 thread for the FESH1000 (2: %.1f deg box door, %.1f deg cube)" % (tb, tc), 2,
-                        (tb, tc), blk, M.MP.mk19b_stations, 36.0, "Ø50", "AS568-028", bar_in=2.0, collar=50.5,
+                        (tb, tc), blk, M.MP.mk19b_stations, 30.48, "Ø50", "AS568-028", bar_in=2.0, collar=50.5,
                         note="issue 353: replaces MK-19's flat ring at the camera port. Its level Ø20 aperture vignetted "
                         "FT-1T3's field with the 8 mm lens at %.1f deg; the bore along the axis clears every aperture by "
                         ">= 1.8 mm (cad/vendor/monitoring/out/optics.json). The FESH1000 sits in the port, so the port "
                         "blocks 1070 nm with the camera off it. The box's block is bored for the T3 view; the Ø40 "
-                        "views look 2.5 deg off its axis" % tb)
+                        "views look 2.5 deg off its axis. The boss is kept to an SM1 tube's wall (Ø30.5) and the "
+                        "thread to the filter and its ring (5.6), so the beam tube's -x half-shell slides 56 mm out "
+                        "before it meets the block; it leaves by turning 180 deg about the tube's axis once the +x half "
+                        "is out, then sliding +x (cad/vendor/monitoring/out/tube_path.json)" % tb)
 
 
 def mk21a_block():
@@ -2975,7 +3017,7 @@ def build_all():
            mk05(), mk06("box"), mk06("cube"), mk06("box", "t3"), mk06("box", "d25"), mk07(), *mk08_hopper(), mk08_clamp(), mk08_arm("box"), mk08_arm("cube"),
            mk08_bracket(), mk09_plate(), mk09_angles(), mk09_topflange(), mk09_gussets(), mk09_farplate(),
            mk10_tube("long"), mk10_tube("short"), mk10_collar("box"), mk10_collar("cube"), mk11_nozzle(),
-           mk11_collector(), mk12("box"), mk12("cube"), mk13(), mk14(), mk15_plate(), mk15_riser(), mk15_clamp(), mk16(),
+           mk11_collector(), mk12("box"), mk12("cube"), mk13(), mk14(), mk15_plate(), mk15_riser(), mk15_clamp(), mk15_ae_hold_down(), mk16(),
            mk17_buy(), mk17_bracket(), *mk18(), mk19b_block(), mk21a_block(), *mk20_parts(), mk21_cube(), mk22_cage(), mk22_saddle(),
            *mk24(), mk25(), mk26(), *mk27(), *mk28(), *mk29(), mk30()]
     return pcs

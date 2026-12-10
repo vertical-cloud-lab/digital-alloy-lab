@@ -11,7 +11,8 @@ a summary.
    condenser), a point source at its emitter through every aperture on its axis; and, for comparison, the Ø22
    collimated beam of PR 294's ACL2520U.
 3. Coaxial photodiode (MON4): the pinhole's field on the plate through the f-theta (f 254.4) and the AC254-050-B, the
-   dichroic's clear aperture against the 5 mm beam, and the converging cone at the filters.
+   dichroic's clear aperture against the 5 mm beam, and the spot the cone from the pinhole leaves on the PDA36A2's
+   3.6 mm die (the foil 2.69 in front of it, the P500K in the PDA's own SM1 adapter).
 """
 from __future__ import annotations
 
@@ -145,16 +146,34 @@ def light(state, key, bed=None):
 
 
 def photodiode():
-    efl, f_d, pin = 254.4, 50.0, 0.5
+    efl, f_d, pin = 254.4, 50.0, MP.P5K["pin"]
     beam = M.P["beam_d"]
     ca = 0.9 * 25.4                                            # DMSP1000 clear aperture: >90 % of the diameter
+    _, st = MP.photodiode_branch()
+    gap = st["foil_to_detector"]
+    die = 3.6                                                  # the PDA36A2's 3.6 x 3.6 mm photodiode
+
+    def spot(d_ret):                                           # the cone from the pinhole, at the die
+        return pin + 2.0 * gap * d_ret / 2.0 / f_d
+
+    rows = []
+    for what, d in (("the return as wide as 1.5 x the laser beam", 1.5 * beam),
+                    ("the filters' clear aperture (Ø21.1)", 21.1), ("the doublet's full Ø25.4 (f/2)", 25.4)):
+        rows.append(dict(return_beam=what, d_mm=round(d, 1),
+                         cone_half_angle_deg=round(math.degrees(math.atan(d / 2 / f_d)), 1),
+                         spot_on_die_mm=round(spot(d), 2), fits_die=spot(d) <= die))
+    old_gap = 6.56 + 0.65                                      # 3f8aefc: the PDA 6.56 behind the mount's face
     return dict(field_on_plate_mm=round(pin * efl / f_d, 2), field_note="Ø500 µm pinhole at the AC254-050-B's focus, "
                 "through the LINOS f-theta (EFL 254.4) for a collimated return",
                 dichroic_clear_ellipse_mm=[round(ca, 1), round(ca * math.cos(math.radians(45)), 1)],
                 laser_beam_d_mm=beam, beam_margin_mm=round(ca * math.cos(math.radians(45)) / 2 - 1.5 * beam / 2, 1),
-                cone_half_angle_at_filters_deg=round(math.degrees(math.atan(beam * 1.5 / 2 / f_d)), 1),
-                note="the return through the head is as wide as the head's mirrors allow; at the AC254 it is at most "
-                     "its Ø25.4 (f/2, +-14 deg): the FESH1000 and FBH700-40 after the doublet see that cone")
+                filters="FESH1000 and FBH700-40 in the collimated return, ahead of the doublet (normal incidence)",
+                pinhole_foil_to_die_mm=round(gap, 2), die_mm=die, spots=rows,
+                before=dict(what="this branch's first draw (3f8aefc): the P500K in the ST1XY-S, the PDA36A2 behind a "
+                            "4 mm stub that is not a real part, the filters in the f/2 cone after the doublet, the focus "
+                            "on the mount's face (the foil is 0.65 in)", foil_to_die_mm=old_gap,
+                            spot_on_die_f2_mm=round(pin + 2.0 * old_gap * 25.4 / 2 / f_d, 2)),
+                stations_mm={k: (round(v, 2) if isinstance(v, float) else [round(x, 2) for x in v]) for k, v in st.items()})
 
 
 def main():

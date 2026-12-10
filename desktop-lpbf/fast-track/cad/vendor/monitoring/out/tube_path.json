@@ -1,0 +1,159 @@
+{
+ "note": "How the beam tube's centre section comes out past MK-19b (issue 353): writes out/tube_path.json.",
+ "straight_out": {
+  "slide_axis": "x",
+  "section_length_mm": 124.6,
+  "-x half-shell": {
+   "n_contacts": 3,
+   "first_contact_mm": 56.0,
+   "nearest": [
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Camera port ring: MK-19b block bored 36.6 deg off vertical (MK-19)",
+     "min_dist_mm": 0.0,
+     "at": 60.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Window retaining flange (MK-02)",
+     "min_dist_mm": 0.2,
+     "at": 0.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "min_dist_mm": 0.2,
+     "at": 4.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "min_dist_mm": 0.2,
+     "at": 0.0
+    }
+   ]
+  },
+  "+x half-shell": {
+   "n_contacts": 0,
+   "first_contact_mm": null,
+   "nearest": [
+    {
+     "mover": "Tube section +x half-shell",
+     "part": "Window retaining flange (MK-02)",
+     "min_dist_mm": 0.2,
+     "at": 0.0
+    },
+    {
+     "mover": "Tube section +x half-shell",
+     "part": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "min_dist_mm": 0.2,
+     "at": 4.0
+    },
+    {
+     "mover": "Tube section +x half-shell",
+     "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "min_dist_mm": 0.2,
+     "at": 0.0
+    },
+    {
+     "mover": "Tube section +x half-shell",
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "min_dist_mm": 6.2,
+     "at": 0.0
+    }
+   ]
+  }
+ },
+ "minus_x_half_turned": {
+  "turn +180 deg about the tube's axis": {
+   "n_contacts": 0,
+   "contacts": [],
+   "nearest": [
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Window retaining flange (MK-02)",
+     "min_dist_mm": 0.2,
+     "at": 0.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "min_dist_mm": 0.2,
+     "at": 0.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "min_dist_mm": 1.03,
+     "at": 0.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "min_dist_mm": 6.2,
+     "at": 0.0
+    }
+   ]
+  },
+  "turn -180 deg about the tube's axis": {
+   "n_contacts": 0,
+   "contacts": [],
+   "nearest": [
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Window retaining flange (MK-02)",
+     "min_dist_mm": 0.2,
+     "at": 0.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "min_dist_mm": 0.2,
+     "at": 0.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "min_dist_mm": 1.03,
+     "at": 0.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "min_dist_mm": 6.2,
+     "at": 0.0
+    }
+   ]
+  },
+  "then slide +x 60 mm": {
+   "n_contacts": 0,
+   "contacts": [],
+   "nearest": [
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Window retaining flange (MK-02)",
+     "min_dist_mm": 0.2,
+     "at": 0.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Window-stack screws, M3 x 12 flat head, flush (8)",
+     "min_dist_mm": 0.2,
+     "at": 4.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "min_dist_mm": 0.2,
+     "at": 0.0
+    },
+    {
+     "mover": "Tube section -x half-shell",
+     "part": "Window ring, \u00d8100 seat (MK-02)",
+     "min_dist_mm": 6.2,
+     "at": 0.0
+    }
+   ]
+  }
+ }
+}
