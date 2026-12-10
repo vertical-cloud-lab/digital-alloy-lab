@@ -19,8 +19,8 @@ powder-doser heads on a gantry would do better ([#347](https://github.com/vertic
 - **With the motor off, the slit arches and nothing comes out.** The motor is a valve, not a meter: raised so that
   nothing bridges to the bed, the shaken slit pours at a free-flowing powder's rate (146 mg/mm/s), and no voltage
   sits in between.
-- **So dose by time: pulse the vibrator and brake it.** Braked 0.3 s after switching on, the slit lays 17 mg/mm over
-  the first 18 mm of travel and then arches: 0.95 g a stroke (3.1×). Braked at ~0.15 s it would be ~2×. ftctl's
+- **So dose by time: pulse the vibrator and brake it.** Braked 0.15 s after switching on, the slit lays 10.8 mg/mm
+  over the first 12 mm of travel and then arches: **0.60 g a stroke, 2.0× a layer** (braked at 0.3 s, 0.95 g). ftctl's
   relay lets the motor coast for 0.46 s, through the arm's first mode. Wired so its NC contact shorts the motor, the
   same relay stops it in 0.09 s. The cord then reaches the plate with the hopper quiet. The cost is a few lines in
   ftctl and $0–10.
@@ -224,6 +224,7 @@ to the layer and pushes the rest ahead of it.
 | `t3_12V_l6_t_end0.3_z_lip0.008_z_top0.014` | t3 | 8.0 | 12 V | 1 | 6 | 0.34 | 9.2 | 35.3 | 146 | 2.03 | – |
 | `t3_off_l6_t_end0.4_z_top0.007` | t3 | 1.0 | off | 1 | 6 | 0.44 | 13.2 | 1.8 | 0 | – | – |
 | `t3_12V_l6_t_end0.3_z_top0.007_t_stage5` | t3 | 1.0 | 12 V, stage still | 1 | 6 | 0.34 | 0.0 | 3.3 | 3 | – | – |
+| `t3_12V_l6_t_end0.5_z_top0.007_t_off0.15` | t3 | 1.0 | 12 V, braked at 0.15 s | 1 | 6 | 0.54 | 17.2 | 10.8 | 0 | 0.24 | 14.5 |
 | `t3_12V_l6_t_end0.6_z_top0.007_t_off0.3` | t3 | 1.0 | 12 V, braked at 0.3 s | 1 | 6 | 0.64 | 21.2 | 17.1 | 5 | 0.75 | 14.5 |
 | `t3_12V_l6_t_end0.4_z_top0.007_gamma_w3` | t3 | 1.0 | 12 V | 3 | 6 | 0.44 | 13.2 | 9.4 | 23 | 0.75 | – |
 
@@ -263,6 +264,11 @@ it all; section 5 does the layer at real size.*
   17.1 mg/mm in all, laid over the first ~18 mm of travel, and nothing after. That is 0.95 g a stroke, 3.1× a 40 µm
   layer. In the lab's frame the slab runs from 8 mm before the plate to ~10 mm onto it, and the cord reaches the
   plate after the motor has stopped.
+
+- **Braked at 0.15 s, the dose falls to 2.0×.** 5.0 mg/mm is out by the brake, the same 5.8 mg/mm follows while the
+  arm rings down, and the slit arches 0.36 s after switching on: 10.8 mg/mm in all, over the first ~12 mm of travel,
+  0.60 g a stroke. The ring-down tail is the same at both brake times, so it is a fixed ~0.32 g, about one layer, for
+  any pulse long enough to spin the motor up.
 
 ![The braked pulse: the slab, then the slit arches](analysis/out/powder/deposit/hopper_t3_12V_l6_t_end0.6_z_top0.007_t_off0.3.gif)
 
@@ -347,6 +353,7 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
 | T3, 12 V, lips 8 mm up, l = 6 | 146 | 28.36 | 0.31 | 93.0 | 20.04 | 1 | 6 |
 | T3, motor off, l = 6 | – | 0.10 | 0.31 | 0.3 | 0.00 | – | 1759 |
 | T3, 12 V, stage still, l = 6 | – | 0.18 | 0.31 | 0.6 | 0.00 | – | 958 |
+| T3, 12 V, braked at 0.15 s, l = 6 | – | 0.60 | 0.31 | 2.0 | 0.21 | 98 | 292 |
 | T3, 12 V, braked at 0.3 s, l = 6 | – | 0.95 | 0.31 | 3.1 | 0.46 | 45 | 184 |
 | T3, 12 V, Γ 3, l = 6 | 23 | 4.46 | 0.31 | 14.6 | 2.97 | 7 | 39 |
 | T3, any rate of 5 mg/mm/s for the whole stroke | 5 | 0.97 | 0.31 | 3.2 | 0.48 | 43 | 180 |
@@ -363,9 +370,9 @@ packing is 0.31 g. Where parts cover the plate, they melt to full density, so a 
   of cord, ~100 mm² in section: a ridge ~8 mm high filling the space between the cord and the hopper's back wall,
   spilling round the cord's ends onto the deck. Whether it chokes the slit first is open (section 11).
 - **Pulsed, braked 0.3 s after switching on: 0.95 g a stroke (3.1×).** The overflow takes 0.46 cm³ a layer, so
-  the cup and slot last ~45 layers and the hopper ~180 (7 mm of build at 40 µm). Braked at ~0.15 s for ~2× (0.65 g):
-  ~0.24 cm³ of overflow a layer, ~85 layers to fill the cup and slot, ~270 a hopper. The 11 mm bars need 275, so the
-  overflow wants emptying about three times a build, or a bigger cup.
+  the cup and slot last ~45 layers and the hopper ~180 (7 mm of build at 40 µm). Braked at 0.15 s: 0.60 g a stroke (2.0×),
+  0.21 cm³ of overflow a layer, ~98 layers to fill the cup and slot, ~290 a hopper. The 11 mm bars need 275 layers:
+  one hopper covers them, and the overflow wants emptying twice during the build, or a cup three times the size.
 
 ## 7. Fidelity: what the numbers rest on
 
@@ -398,7 +405,7 @@ chokes itself on its own heap.
 
 | Remedy | What changes | Effect (DEM, T3, Γ 1) | Cost |
 |---|---|---|---|
-| **1. Pulse the vibrator and brake it** | ftctl switches VIBRATOR off ~0.15 s after switching it on; the motor is braked, not left to coast | braked 0.3 s after switching on: 17 mg per mm of slit, 0.95 g a stroke (3.1×), laid over the first 18 mm of travel and then nothing; braked at ~0.15 s, ~0.65 g (~2×) | a few lines in `supervisor.py`; $0 if the relay is a changeover type, ~$10 for an H-bridge board with a brake mode |
+| **1. Pulse the vibrator and brake it** | ftctl switches VIBRATOR off ~0.15 s after switching it on; the motor is braked, not left to coast | braked 0.15 s after switching on: 10.8 mg per mm of slit, 0.60 g a stroke (2.0×), laid over the first 12 mm of travel and then nothing; braked at 0.3 s, 0.95 g (3.1×) | a few lines in `supervisor.py`; $0 if the relay is a changeover type, ~$10 for an H-bridge board with a brake mode |
 | 2. Dose with the stage still | vibrator on for 0.3 s at the park, off, then the stroke | 0.18 g per dose (0.6 of a layer), set by the heap's geometry, not by time; two or three doses a layer, a few mm apart | $0; ~1–1.5 s per layer |
 | 3. Lower the back lip | the sheet follows the gap | 0.5 mm: 16 mg/mm/s, 3.2 g per whole stroke (10×) | re-bend MK-28 or rivet on a shim strip, $0–20; on its own, not enough |
 | 4. Run at 6 V | PWM or a buck module | the cord stays off the bed (8–83 µm); the sheet barely changes (32 against 39 mg/mm/s) | ~$5–10 |
@@ -410,9 +417,10 @@ chokes itself on its own heap.
 **Pulsing (remedy 1) is the one to try first.** It needs no new parts. In the DEM, 12 V braked 0.3 s after
 switching on gives 17.1 mg per mm of slit: 1.7 while the stage is still, 0.98 mg/mm² for each mm of travel up to the
 brake, and 5.8 more while the arm rings down. So a stroke's dose is about 55.4 mm × (1.7 + 39 (t_off − 0.05) + 6) mg,
-with t_off in seconds from switching on: braked at 0.15 s that is ~0.65 g (2.1×), at 0.10 s ~0.54 g (1.8×). A third
-to a half of it is the ring-down tail, which depends on the arm's damping; the 6 V pulse in section 4 tests a smaller
-tail. The slit arches within ~18 mm of travel, so the cord crosses the plate with the hopper quiet: it spreads as
+with t_off in seconds from switching on. That predicted ~0.64 g (2.1×) for a brake at 0.15 s, and the run gave
+0.60 g (2.0×): 5.0 mg/mm by the brake and the same 5.8 mg/mm tail. The tail was the same at both brake times, so it
+is a fixed ~0.32 g, about one layer, set by how long the arm rings down. A shorter pulse trims only what comes out
+before the brake: the fit gives ~1.7× at 0.10 s. The slit arches within 12–18 mm of travel, so the cord crosses the plate with the hopper quiet: it spreads as
 the still cord does in section 5, and its chatter (section 3) stops mattering. The flow stopped only because this lot
 arches with the motor off; remedy 6 is the backstop if a lot doesn't.
 
@@ -423,7 +431,8 @@ An H-bridge in brake mode does the same.
 
 **The code.** `Supervisor.move()` already starts the move without waiting and then polls until the axis is idle, so
 the change is a one-shot callback in that wait: in `SPREAD`, `set_out("VIBRATOR", True)` as now, then switch it off
-`dose_s` after the move starts (~0.15 s for ~2× a layer), and keep the `finally` that switches it off at the end. Set
+`dose_s` after switching it on (0.15 s for 2.0× a layer in the DEM, where the stage starts 0.05 s after the motor),
+and keep the `finally` that switches it off at the end. Set
 `dose_s` per bed and per lot from bench check 3 (section 10). The return stroke already runs with the vibrator off.
 
 **Against a doser on a gantry (#347).** The DEM says FT-1's hopper can lay plenty, evenly, with no gaps and no
