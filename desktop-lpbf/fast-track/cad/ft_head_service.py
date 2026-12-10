@@ -31,6 +31,7 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import ft_model as M  # noqa: E402
+import ft_electrical as FE  # noqa: E402
 
 OUT = HERE / "out"
 VOL_TOL = 0.5
@@ -39,7 +40,7 @@ MK09 = ("Scan-head flange plate", "Flange-to-beam angle brackets", "Head-plate t
 STACK = ("hurrySCAN 45 deg input-mirror block", "Photodiode branch")
 COLL = ("Collimator",)
 FAR = ("Head far-side support plate", "Far-side support angle brackets")
-GONE = ("Beam tube centre section", "Head cables", "Process fibre", "Surface thermocouples", "Bench top")
+GONE = ("Beam tube centre section", "Head cables", "Process fibre", "Surface thermocouples", "Bench top") + FE.HEAD_CABLES
 
 
 def _mesh(shape, tol=0.3):

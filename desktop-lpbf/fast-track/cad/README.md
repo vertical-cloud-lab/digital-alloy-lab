@@ -37,7 +37,7 @@ It extends the study in [`../README.md`](../README.md).
 ```bash
 python desktop-lpbf/fast-track/cad/ft_model.py                      # STEP files
 python desktop-lpbf/fast-track/cad/ft_vendor.py verify              # needs the vendor files in /tmp/ft-vcad/
-python desktop-lpbf/fast-track/cad/ft_checks.py                     # out/checks.*  (11-26 min on one core)
+python desktop-lpbf/fast-track/cad/ft_checks.py                     # out/checks.*  (about 90 min with #352's parts)
 python desktop-lpbf/fast-track/cad/vendor/laser-optics/fetch_sources.py --no-photos   # re-fetch #348's sources, check sha256
 xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_render.py   # img/lo-*.png
 python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_keepouts.py   # out/keepouts.*: plugs, hoses, the room behind the bench
@@ -475,6 +475,102 @@ Sight lines (rays from 133 points on the plate to the camera's lens and to each 
 ![Monitoring parts in FT-1](../img/cad-monitoring-ft-1.png)
 
 ![Under the box in FT-1](../img/cad-under-ft-1.png)
+
+## Electronics, controls and wiring (#352)
+
+Every electrical part is drawn as it is, from the makers' CAD or dimensioned drawings, in
+[`../../cad/vendor/electronics/`](../../cad/vendor/electronics/) ([`FIDELITY.md`](../../cad/vendor/electronics/FIDELITY.md)
+grades each part A to D with its source; none is D). [`ft_electrical.py`](ft_electrical.py) places them in every state
+through one call at the end of `ft_model.build()`. It takes out the envelopes (the PC box, the head's supply box, the
+safety box, the lamp, the fan, the head cables) and adds what the model didn't draw:
+
+- **The control cabinet**, a Saginaw SCE-24H2408LP (24 x 24 x 8 in.), on its own T-slot stand at the bench's right
+  end with its door to +x. Its four DIN rails carry:
+  - the breakers and terminals;
+  - the Pi I/O node (a Pi 5 with the MCC 134 and MCC 128, on a DIN plate) and its eight Weidmüller MOS output modules;
+  - the G9SE safety relay, the K1 and K2 contactors, the relays, and the SSRs on their heat sinks;
+  - the Mean Well supplies: the HDR-150-15 pair for the head's ±15 V, and the heater supply, mounted on its side.
+
+  The SOLO PIDs and the CN708 limit controller sit on the door.
+- **The PC** (Dell Pro Tower QCT1250) under the cabinet, the RTC4 in its slot 3, its rear (the XY2-100 and LASER
+  plugs) to the back.
+- **The interlock station** at the bench's front right: IDEC's FB3W-413Z box with the XW1E E-stop, HW1K key switch,
+  HW1B RESET and HW1P EMISSION ON lamp.
+- **The stack light** (PATLITE LR4) on a plate on top of the gantry's back-right post, where the model had its
+  emission lamp.
+- **The box fan** (ebm-papst 4414 F with its LZ30-4 guard) on the box's back wall in FT-1, or on the cube's back plate
+  in FT-1V.
+- **The harnesses**, routed as cables with their connectors and true bend radii: XY2-100, +-15 V, laser control and
+  interlock, station, stack light, heater and thermocouples, fan, Ethernet, mains, and the head's water and purge
+  hoses.
+
+The makers' STEP files can't be passed on, so the repo holds their URL, size and sha256 and a drawn model of each;
+`python -m vendor.electronics.fetch_vendor` (from `desktop-lpbf/cad`) fetches them into a local cache, and the build
+uses them when they are there. **A STEP written with the cache in carries the makers' solids:** build with
+`DAL_VENDOR_CAD=0` before committing `out/ft-*.step`.
+
+```bash
+python desktop-lpbf/fast-track/cad/ft_electrical.py check            # out/electrical.md, out/electrical.json
+xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/ft_electrical.py render FT-1
+xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/ft_electrical.py parts
+python desktop-lpbf/fast-track/cad/ft_electrical.py step FT-1       # out/electrical-ft-1.step, drawn models only
+```
+
+**Results** ([`out/electrical.md`](out/electrical.md), [`out/checks.md`](out/checks.md)):
+
+- **Fits.** With the real parts in, `ft_checks.py` finds no clashes and no beam hits in any state.
+  - Fixing the station cable took two moves. Rising beside the PC, its bend cut into the case, so it now rises behind
+    it. It also overlapped the MON8 digitizer's envelope, so it now runs at the bench's edge, 1 mm clear of it.
+  - A device's own bodies and its designed contacts (a plug in its gland, a device on its rail) are listed as
+    contacts, not clashes. The heater harness's plug rides the rod-end block, so the piston sweep finds the same
+    contacts as before (5 in FT-1, none in FT-1V).
+  - `out/checks.md` was run with the makers' CAD in the cache, so FT-1 has 261 parts and some names end in
+    "[maker CAD]". A fresh checkout builds the drawn models instead (293 parts in FT-1). With those, every state,
+    bed and piston has no clashes either (this subsystem's parts against everything).
+  - On the g4 and g4b gantry variants (`ft_checks.py gantry ...`), FT-0, FT-1 and FT-1V have no clashes with this
+    subsystem's parts either.
+  - The scan-head service routes (`ft_head_service.py`) and the cassette's way out of FT-1V (`ft_cassette.py`) come
+    out as before. For the head, its cables, their plugs and hoses (`ft_electrical.HEAD_CABLES`) are unplugged
+    first, as the base model's "Head cables" envelope was.
+- **Cables.** Every cable is at its design bend radius (7.5 x OD shielded, 5 x OD unshielded), which is wider than
+  LAPP's rule. Each fits the stock length it is cut from, after 5 % slack and 150 mm at each end to terminate.
+- **Plugs.** Every plug (eight in FT-1) has 30 mm free to pull it straight off. On the RTC4's bracket, the LASER plug
+  needs a slim DE-9 hood (30.8 mm wide) beside the XY2-100's.
+- **The head's ±15 V** drops 0.35 V each way over 2.4 m of 1.5 mm². The HDR-150-15s adjust up to 18 V to make that up.
+- **Mains at 115 V.** S1 draws 6.2 A. FT-0, FT-1 and FT-1V peak at 12.3, 13.4 and 14.7 A in the warm-up (every
+  heater on, the PC at its nameplate maximum), and draw at most 10.3 A once the heaters are held. A 15 A branch
+  carries that peak only just. Use a 20 A branch, or give the Ø40 bed the HRP-600-24, whose PFC draws 2.3 A less than
+  the LRS-350-24 for the same 300 W.
+- **Cabinet heat (E2).** In FT-1, 139 W while every heater is on: +20 K over the room, with no fan. Once the heaters
+  are held, 79 W and +12 K. That suits the SOLOs (rated 0-50 °C) and the supplies (full load to 50 °C) in a room up
+  to 30 °C.
+
+**Against the robot-built machine's I/O list** ([`../../electrical-io.csv`](../../electrical-io.csv), E3). The fast
+track carries the same safety and heater signals where it has the same devices. Four differences are worth settling:
+
+- H-02 to H-04 give the heated module three type K thermocouples: control, edge and limit. H-10 gives the CN708
+  its own input. FT-1's plate has one thermocouple hole (MON6's probe), so the CN708 would share the SOLO's sensor,
+  and a shared sensor isn't an independent limit. The plate needs a second hole and probe. The harness already
+  carries two type K pairs.
+- H-10's CN708 is discontinued (parts.csv H2): DwyerOmega's TSF-4040 reads only °F. The I/O list needs a successor
+  too.
+- S-07 asks for an illuminated RESET. The station's HW1B-M1F10-S isn't lit; IDEC's illuminated HW1L fits the same
+  22 mm hole.
+- U-05 gives the robot-built machine's cabinet a 120 mm filter fan. The fast-track cabinet has none: it runs +12 K over
+  the room once the heaters are held, and +20 K only through the warm-up.
+
+| Before (the envelopes) and after | |
+|---|---|
+| ![The cabinet](../img/electrical/cabinet.png) | ![The cabinet's back panel](../img/electrical/cabinet-panel.png) |
+| ![The PC and the RTC4](../img/electrical/pc.png) | ![The head's +-15 V supply](../img/electrical/pm15.png) |
+| ![The interlock station](../img/electrical/station.png) | ![The stack light](../img/electrical/lamp.png) |
+| ![The box fan](../img/electrical/fan.png) | ![The head's cables and hoses](../img/electrical/cables.png) |
+| ![The heater and thermocouple harness](../img/electrical/heater.png) | ![FT-1 with the electrical parts](../img/electrical/overview-ft-1.png) |
+| ![The cabinet exploded along its panel's normal (E1)](../img/electrical/cabinet-exploded.png) | ![FT-1V's fan on the cube's back plate](../img/electrical/fan-ft-1v.png) |
+| ![FT-1V with the electrical parts](../img/electrical/overview-ft-1v.png) | |
+
+Each part alone: [as drawn](../img/electrical/parts-drawn.png) and
+[from the makers' files](../img/electrical/parts-maker.png).
 
 ## Opening the box, and moving from the box to the cube
 

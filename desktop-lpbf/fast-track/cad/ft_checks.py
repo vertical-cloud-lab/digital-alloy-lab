@@ -232,6 +232,9 @@ def joint(a, b):
     return None
 
 
+joint = __import__("ft_electrical").with_joints(joint)   # #352: a bought part's own bodies and its designed contacts
+
+
 def bb_overlap(a, b, pad=0.0):
     return not (a.xmax + pad < b.xmin or b.xmax + pad < a.xmin or a.ymax + pad < b.ymin or b.ymax + pad < a.ymin
                 or a.zmax + pad < b.zmin or b.zmax + pad < a.zmin)

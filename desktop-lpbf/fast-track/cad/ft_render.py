@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import ft_model as M  # noqa: E402
+import ft_electrical as FE  # noqa: E402
 
 pv.OFF_SCREEN = True
 IMG = HERE.parent / "img"
@@ -29,9 +30,9 @@ CONTEXT += ("Gas panel", "Room O2", "Argon supply", "Argon feed line", "Exhaust 
             "Exhaust percent", "Trace sample", "Trace-cell", "FT-1V pump", "FT-1V rotary-vane", "FT-1V bellows",
             "FT-1V gauge", "FT-1V Pirani")
 ADDED, MOVED, REMOVED, KEPT = "#2bb24c", "#2b6cd2", "#d22b2b", "#c9ced4"
-# MK-09's top flange and gussets, g3's far-side plate and its brackets, the head's supply: hidden with the head in the
-# views from below
-HEAD_MOUNTS = ("Head-plate", "Head far-side", "Far-side support", "+-15 V supply")
+# MK-09's top flange and gussets, g3's far-side plate and its brackets, the head's supply, its cables and hoses: hidden
+# with the head in the views from below
+HEAD_MOUNTS = ("Head-plate", "Head far-side", "Far-side support", "+-15 V supply") + FE.HEAD_CABLES
 
 
 def hex2rgb(h):

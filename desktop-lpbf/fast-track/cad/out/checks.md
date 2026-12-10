@@ -9,14 +9,14 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 
 | State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |
 |---|---:|---:|---:|---:|---|
-| S1 | 29 | 0 | 6 | 0 | - |
-| S2 | 52 | 0 | 9 | 0 | Water-cooled beam dump, 1 kW 2.7, Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47 |
-| FT-0 | 189 | 0 | 43 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 233 | 0 | 52 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 254 | 0 | 82 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 232 | 0 | 52 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1 (bed d40) | 226 | 0 | 50 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 228 | 0 | 50 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.49 |
+| S1 | 95 | 0 | 30 | 0 | - |
+| S2 | 150 | 0 | 46 | 0 | Water-cooled beam dump, 1 kW 2.7, Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47 |
+| FT-0 | 223 | 0 | 58 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 261 | 0 | 63 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1V | 254 | 0 | 62 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 260 | 0 | 63 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1 (bed d40) | 253 | 0 | 62 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 255 | 0 | 62 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.49 |
 
 Designed contacts (FT-1):
 
@@ -30,50 +30,61 @@ Designed contacts (FT-1):
 | Fibre bend restrictor | Process fibre | 563.1 | fibre in its bend restrictor |
 | Panel studs (4, on the floor) | Stud nuts and washers in the deck's counterbores (4) | 289.5 | nut on the stud |
 | Window retaining flange (MK-02) | Window-stack screws, M3 x 12 flat head, flush (8) | 205.6 | screws |
-| Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) | Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c | 2.2 | 3/8 in. stub bonded in the collector's end port |
-| Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) | Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c | 2.2 | 3/8 in. stub bonded in the collector's end port |
+| Well-block heater and TC leads (T3) | IP68 cable glands M20, back wall (well-block leads) | 113.1 | leads through the gland |
 | Rod gland plate, 2 O-rings (MK-07) | Gland screws M5 x 25 with bonded seals (4) | 1134.9 | screws |
-| IP68 cable glands M16 (2, back wall) | Recoater M8 data and power cable | 230.6 | cable through the gland |
-| Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body | Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float tube | 8573.3 | bodies of one part |
-| Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body | Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float | 2120.5 | bodies of one part |
-| Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): front body | Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): scale | 16092.4 | bodies of one part |
-| Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float tube | Gas panel: argon flowmeter, 40-400 SCFH air, 1/2 NPT back ports (Dwyer RMC-104): float | 21.7 | bodies of one part |
-| Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body | Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in | 352.6 | the valve's bodies and its 1/4 NPT fittings |
-| Gas panel: argon main valve G-01, 24 VDC NC, DIN plug (McMaster 8077K237): valve body | Gas panel: G-01 fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out | 352.6 | the valve's bodies and its 1/4 NPT fittings |
-| Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): body | Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): bonnet | 17.0 | the valve's bodies and its 1/4 NPT fittings |
-| Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): body | Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), in | 397.0 | the valve's bodies and its 1/4 NPT fittings |
-| Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): body | Gas panel: needle valve fittings, 3/8 in. tube x 1/4 MNPT (Brennan N2404-06-04-SS), out | 397.0 | the valve's bodies and its 1/4 NPT fittings |
-| Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): bonnet | Gas panel: low-flow needle valve, 1/4 NPT (McMaster 7833K76): knob | 1.5 | the valve's bodies and its 1/4 NPT fittings |
-| Gas panel: vent valve G-03, 24 VDC NC, air in through a breather (ASCO 8262G022): body | Gas panel: G-03's inlet breather, 1/4 NPT sintered bronze | 5.0 | the valve's bodies, its fitting and the breather |
-| Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing | Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): window | 35.2 | bodies of one part |
-| Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing | Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): display | 3.8 | bodies of one part |
-| Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): housing | Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): grille | 1.0 | bodies of one part |
-| Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): window | Room O2 monitor G-07, on the gas panel's face (Macurco OX-6): display | 234.0 | bodies of one part |
-| Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: valve | Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: handwheel | 678.6 | bodies of one part |
-| Argon supply: size 300 cylinder 1, UHP argon, CGA 580 valve: valve | Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): a | 453.5 | CGA 580 nut on the valve's outlet |
-| Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: valve | Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: handwheel | 678.6 | bodies of one part |
-| Argon supply: size 300 cylinder 2, UHP argon, CGA 580 valve: valve | Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): a | 453.5 | CGA 580 nut on the valve's outlet |
-| Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): header | Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): valves | 29931.5 | bodies of one part |
-| Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): header | Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): wall bracket | 5701.2 | bodies of one part |
-| Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): valves | Argon supply: pigtail 1 ends, CGA 580, check valve at the cylinder (Harris 9103361): b | 452.4 | CGA 580 nut on the header's inlet |
-| Argon supply: Harris two-cylinder header, 1/2 in. brass (9103309): valves | Argon supply: pigtail 2 ends, CGA 580, check valve at the cylinder (Harris 9103361): b | 452.4 | CGA 580 nut on the header's inlet |
-| Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): gauges | 779.1 | bodies of one part |
-| Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): inlet | 242.0 | bodies of one part |
-| Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet | 276.2 | bodies of one part |
-| Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (McMaster 50785K class) | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing | 33.4 | 1/2 NPT in the housing's inlet |
-| Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid | 28.4 | bodies of one part |
-| Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips | 119.8 | bodies of one part |
-| Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips | 11.8 | bodies of one part |
-| Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): hepa element | 15733.3 | bodies of one part |
-| Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing | Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window | 35.2 | bodies of one part |
-| Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing | Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): display | 3.8 | bodies of one part |
-| Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing | Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): grille | 1.0 | bodies of one part |
-| Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): window | Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): display | 234.0 | bodies of one part |
-| Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure | Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): lid hinges | 548.0 | bodies of one part |
-| Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure | Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): display | 32.6 | bodies of one part |
-| Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): enclosure | Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay | 219.2 | bodies of one part |
-| Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): display | Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): overlay | 1987.1 | bodies of one part |
-| Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): sensor housing | Trace O2 analyzer, Alpha Omega Series 3000 bench-top (G5): valves fittings | 282.4 | bodies of one part |
+| Recoater M8 data and power cable | IP68 cable glands M16, back wall (spare) | 282.8 | cable through the gland |
+| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] | SOLO SL4848-VR-D, zone 1 (plate) (door) | 1.4 | in its door cutout, its brackets on the door's inner face |
+| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [body, feet, door] | SOLO SL4848-VR-D, zone 2 (block) (door) | 1.4 | in its door cutout, its brackets on the door's inner face |
+| Control cabinet, 24 x 24 x 8 in wall-mount steel enclosure, back panel [panel] | HRP-600-24 heater supply (24 V 27 A) [maker CAD] | 30.3 | screwed to the back panel by its side M4 holes |
+| CN708 limit controller (K2, latching) (door) [bezel] | CN708 limit controller (K2, latching) (door) [display] | 428.8 | one bought part's own bodies (#352) |
+| CN708 limit controller (K2, latching) (door) [case] | CN708 limit controller (K2, latching) (door) [terminals] | 197.9 | one bought part's own bodies (#352) |
+| DIN rail A | End clamp, rail A left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | Q1 main breaker, 2-pole 20 A | 4.6 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | Q2 breaker, +-15 V supplies (FAZ-C6-1-NA) [maker CAD] | 2.3 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | Q3 breaker, 24 V control supply (FAZ-C6-1-NA) [maker CAD] | 2.3 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | Q4 breaker, heater supply (FAZ-C10-1-NA) [maker CAD] | 2.3 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | HDR-150-15, the head's +15 V rail [maker CAD] | 73.9 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | HDR-150-15, the head's -15 V rail [maker CAD] | 73.9 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | HDR-60-5, 5 V for the Pi node [maker CAD] | 74.6 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail A | End clamp, rail A right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail B | End clamp, rail B left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail B | End clamp, rail B right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail C | End clamp, rail C left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail C | Field terminals, DN-T12-A | 48.0 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail C | End clamp, rail C right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail D | End clamp, rail D left | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail D | Mains terminals, UT 4 [blocks] | 8.0 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail D | DC distribution | 16.0 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail D | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD] | 77.9 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| DIN rail D | End clamp, rail D right | 4.5 | clipped on its DIN rail (the maker's clip wraps the rail's flanges) |
+| SDR-240-24, 24 V control supply [bracket] | SDR-240-24, 24 V control supply [maker CAD] | 0.6 | one bought part's own bodies (#352) |
+| HDR-150-15, the head's +15 V rail [maker CAD] | HDR-150-15, the head's +15 V rail [hardware] | 26.9 | one bought part's own bodies (#352) |
+| HDR-150-15, the head's -15 V rail [maker CAD] | HDR-150-15, the head's -15 V rail [hardware] | 26.9 | one bought part's own bodies (#352) |
+| Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [housings] | Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000) [screws] | 821.3 | one bought part's own bodies (#352) |
+| 16-channel opto input board [case] | 16-channel opto input board [terminals] | 13550.0 | one bought part's own bodies (#352) |
+| Pi node: Raspberry Pi 5, MCC 134, MCC 128 [clip, connectors] | Pi node: Raspberry Pi 5, MCC 134, MCC 128 [boards] | 71.9 | one bought part's own bodies (#352) |
+| SSR zone 1: Crydom D1D20 on heat sink [cover] | SSR zone 1: Crydom D1D20 on heat sink [screws] | 68.3 | one bought part's own bodies (#352) |
+| SSR zone 2: Crydom D1D20 on heat sink [cover] | SSR zone 2: Crydom D1D20 on heat sink [screws] | 68.3 | one bought part's own bodies (#352) |
+| DDR-30G-12, 12 V for the hopper's vibration motor (M3) [maker CAD] | DDR-30G-12, 12 V for the hopper's vibration motor (M3) [hardware] | 8.0 | one bought part's own bodies (#352) |
+| HRP-600-24 heater supply (24 V 27 A) [terminal blocks] | HRP-600-24 heater supply (24 V 27 A) [maker CAD] | 6.6 | one bought part's own bodies (#352) |
+| PC with the RTC4: tower (Dell Pro Tower QCT1250) [case] | PC with the RTC4: tower (Dell Pro Tower QCT1250) [psu_grille, exhaust, iec_inlet] | 3689.4 | one bought part's own bodies (#352) |
+| PC with the RTC4: tower (Dell Pro Tower QCT1250) [case] | PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs] | 0.9 | the RTC4's bracket in its slot, screwed to the case |
+| PC with the RTC4: SCANLAB RTC4 PCIe board [board] | PC with the RTC4: SCANLAB RTC4 PCIe board [bracket, dsubs] | 16.7 | one bought part's own bodies (#352) |
+| Safety relay box: interlock station, IDEC FB3W-413Z [cover] | Safety relay box: interlock station, IDEC FB3W-413Z [screws] | 51.0 | one bought part's own bodies (#352) |
+| Safety relay box: interlock station, IDEC FB3W-413Z [cover] | EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body] | 1267.1 | 22 mm operator in its cover hole, its locking ring on the cover's back |
+| Safety relay box: interlock station, IDEC FB3W-413Z [cover] | RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body] | 1267.1 | 22 mm operator in its cover hole, its locking ring on the cover's back |
+| Safety relay box: interlock station, IDEC FB3W-413Z [cover] | Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body] | 1267.1 | 22 mm operator in its cover hole, its locking ring on the cover's back |
+| Safety relay box: interlock station, IDEC FB3W-413Z [cover] | E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body] | 1168.5 | 22 mm operator in its cover hole, its locking ring on the cover's back |
+| EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [bezel and body] | EMISSION ON lamp (red), IDEC HW1P-1FQD-R-24V [head] | 1382.9 | one bought part's own bodies (#352) |
+| RESET push button (blue), IDEC HW1B-M1F10-S [bezel and body] | RESET push button (blue), IDEC HW1B-M1F10-S [contact blocks] | 820.9 | one bought part's own bodies (#352) |
+| Key switch, 2 position, IDEC HW1K-2PB11 [bezel and body] | Key switch, 2 position, IDEC HW1K-2PB11 [key] | 137.8 | one bought part's own bodies (#352) |
+| E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [bezel and body] | E-stop, 40 mm mushroom (3 NC), IDEC XW1E-BV403M-R [head] | 12415.3 | one bought part's own bodies (#352) |
+| XY2-100 plug at the RTC4 (DB-25) [plug] | XY2-100 plug at the RTC4 (DB-25) [jackscrews] | 1216.5 | one bought part's own bodies (#352) |
+| XY2-100 plug at the head (DB-25) [plug] | XY2-100 plug at the head (DB-25) [jackscrews] | 1216.5 | one bought part's own bodies (#352) |
+| +-15 V plug at the head (DB-9) [plug] | +-15 V plug at the head (DB-9) [jackscrews] | 1094.5 | one bought part's own bodies (#352) |
+| Laser control plug at the RTC4 (DE-9, slim hood) [plug] | Laser control plug at the RTC4 (DE-9, slim hood) [jackscrews] | 1093.0 | one bought part's own bodies (#352) |
+| Laser control plug at the laser (DB-25, socket position est.) [plug] | Laser control plug at the laser (DB-25, socket position est.) [jackscrews] | 1216.5 | one bought part's own bodies (#352) |
+| Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [plug] | Laser INTERLOCK plug (DB-9 est.; the EOS unit's connector is to be mapped on arrival) [jackscrews] | 1094.5 | one bought part's own bodies (#352) |
 
 **Apertures round the scanned beam** (lens axis at (0, -30); envelope = chief rays from the mirrors, est. 392.9 mm above the bed, to the field, plus the beam's own half-width; the field is the T3 plate's three blanks (104 x 45 mm at (0, 8.5)) in the box states and the Ø40 in the cube and for the Ø40 swapped into FT-1; the last column takes the worst of the CAD's pivot and the process worker's 296-439 mm):
 
@@ -124,9 +135,9 @@ Hopper parks and the travel it needs (cassette frame, mm):
 
 | case | stage | bed | beam_r_at_hopper_top_mm | left_park | right_park | travel_needed_mm | stage_travel_mm | travel_range | spare_left_mm | spare_right_mm |
 |---|---|---|---|---|---|---|---|---|---|---|
-| FT-1 | X-LSM150B-E03 | t3 | None | -64.0 | 76.5 | 140.5 | 152.4 | (-70.0, 82.5) | 6.0 | 6.0 |
-| FT-1 (bed d40) | X-LSM150B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 152.4 | (-70.0, 82.5) | 38.3 | 46.8 |
-| FT-1V | X-LSM100B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 101.6 | (-45.8, 55.8) | 14.2 | 20.2 |
+| FT-1 | X-LSM150B-E03 | t3 | None | -64.0 | 76.5 | 140.5 | 152.4 | [-70.0, 82.5] | 6.0 | 6.0 |
+| FT-1 (bed d40) | X-LSM150B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 152.4 | [-70.0, 82.5] | 38.3 | 46.8 |
+| FT-1V | X-LSM100B-E03 | d40 | 18.6 | -31.6 | 35.6 | 67.2 | 101.6 | [-45.8, 55.8] | 14.2 | 20.2 |
 
 **FT-1**: the X-LSM150B-E03's hopper swept over its 152.4 mm (exact booleans, 13 positions), 0 clashes. Smallest gaps:
 
@@ -285,8 +296,8 @@ First contact at 27.0 deg:
 | bed | step | path | contacts | first_contact | nearest |
 |---|---|---|---|---|---|
 | t3 | plate and rod | z +104 | 0 | none | Piston rod (MK-06) / Rod gland plate, 2 O-rings (MK-07): 0.09 mm |
-| t3 | block, holder on | z +60, y -18, z +124 | 24 | Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c / Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in. at 0 mm | Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c / Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in.: 0.0 mm |
-| t3 | block, cover-slide holder off | z +60, y -18, z +124 | 16 | Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c / Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in. at 0 mm | Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c / Exhaust line, right: SS-810-6-6 reducing union, 3/8 x 1/2 in.: 0.0 mm |
+| t3 | block, holder on | z +60, y -18, z +124 | 8 | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) / Cover-slide holder, Ø92 opening (MK-02) at 194 mm | Exhaust collector 125 x 6 mm: baffle, rear manifold, two end ports (MK-27) / Cover-slide holder, Ø92 opening (MK-02): 0.0 mm |
+| t3 | block, cover-slide holder off | z +60, y -18, z +124 | 0 | none | Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore (MK-24) / Overflow cup, T3 (MK-30): 1.0 mm |
 | d40 | plate and rod | z +104 | 0 | none | Piston rod (MK-06) / Rod gland plate, 2 O-rings (MK-07): 0.09 mm |
 | d40 | block, holder on | z +60, y -26, z +124 | 0 | none | Well block, Ø40.00 bore (MK-03) / Overflow cup (MK-16): 1.0 mm |
 | d40 | block, cover-slide holder off | z +60, y -26, z +124 | 0 | none | Well block, Ø40.00 bore (MK-03) / Overflow cup (MK-16): 1.0 mm |
@@ -320,8 +331,8 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 
 | check | value |
 |---|---|
-| deck_box_mm | (306.0, 245.0) |
-| deck_cube_mm | (245.0, 245.0) |
+| deck_box_mm | [306.0, 245.0] |
+| deck_cube_mm | [245.0, 245.0] |
 | box_inside_mm | [402.6, 301.0, 210.8] |
 | box_door_opening_mm_est | [358.6, 257.0] |
 | box_deck_to_walls_mm | [48.3, 48.3, 28.0] |
@@ -371,16 +382,16 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 
 | state | inside_L | vendor_L | parts_inside_L | gas_L |
 |---|---|---|---|---|
-| FT-0 | 25.29 | None | 1.25 | 24.04 |
-| FT-1 | 25.29 | None | 1.75 | 23.55 |
+| FT-0 | 25.29 | None | 1.21 | 24.08 |
+| FT-1 | 25.29 | None | 1.74 | 23.56 |
 | FT-1V | 23.83 | 22.6 | 1.19 | 22.64 |
 
 | state | method | target_ppm | minutes | argon_L |
 |---|---|---|---|---|
-| FT-0 | flow purge at 20 L/min | 1000 | 6.4 ideal, 13-32 expected | 257-642 |
-| FT-0 | flow purge at 20 L/min | 100 | 9.2 ideal, 18-46 expected | 368-919 |
+| FT-0 | flow purge at 20 L/min | 1000 | 6.4 ideal, 13-32 expected | 257-643 |
+| FT-0 | flow purge at 20 L/min | 100 | 9.2 ideal, 18-46 expected | 368-920 |
 | FT-1 | flow purge at 20 L/min | 1000 | 6.3 ideal, 13-31 expected | 252-629 |
-| FT-1 | flow purge at 20 L/min | 100 | 9.0 ideal, 18-45 expected | 360-900 |
+| FT-1 | flow purge at 20 L/min | 100 | 9.0 ideal, 18-45 expected | 360-901 |
 | FT-1V | pump to 1 mbar, backfill argon | 100 | 2 cycles x (2.6 min pump + ~1 min fill) = 7 | 45 |
 | FT-1V | pump to 1 mbar, backfill argon | 10 | 2 cycles x (2.6 min pump + ~1 min fill) = 7 | 45 |
 | FT-1V | pump to 5 mbar, backfill argon | 100 | 2 cycles x (2.0 min pump + ~1 min fill) = 6 | 45 |
@@ -397,86 +408,4 @@ Pump speed (1 L/s effective) and base pressures are estimates; the floor is set 
 | cube (FT-1V) | 0.675 | still air | 25-36 | 61 | 50.0 |
 | cube (FT-1V) | 0.675 | fan | 8-11 | 36 | 50.0 |
 
-## 9. Gas and vacuum lines: bend radius and wrench clearance (`gv_checks.py`, #351)
-
-Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9, 38.1, 55.9 mm), hoses at or above the maker's minimum; at each compression fitting the tube runs straight for Swagelok's L from its end (20.6, 23.8, 30.2, 31.8 mm) before a bend. Every hex is tried with an open-end wrench of its size (combination 12 af + 20 mm, stubby 6 af + 40 mm, a fist on the handle) through a 30-degree swing in 72 directions, with the box's lid or the cube's door open; wing nuts and the valve lever with a hand. Roles: a *nut* is turned in place (tube nuts, locknuts, the cylinder connections); a *backup* holds a body while its nut turns; *bench* hexes (NPT body hexes, breathers, the CB75, the needle valve's packing nut) are made up before their part is mounted. Method in `vendor/gas-vacuum/gv_checks.py`.
-
-| State | Routes | Failing | Fitting ends | Nuts | Combination | Stubby only | Blocked | Backups blocked | Bench, blocked in place | By hand blocked |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| FT-0 | 18 | 0 | 30 | 45 | 42 | 2 | 1 | 0 of 11 | 2 of 17 | 0 of 0 |
-| FT-1 | 22 | 0 | 33 | 47 | 45 | 1 | 1 | 0 of 11 | 3 of 17 | 0 of 0 |
-| FT-1V | 17 | 0 | 26 | 39 | 36 | 3 | 0 | 0 of 9 | 2 of 17 | 0 of 10 |
-| FT-1 (bed d40) | 20 | 0 | 30 | 48 | 45 | 2 | 1 | 0 of 11 | 3 of 17 | 0 of 0 |
-| FT-1 (bed d25) | 20 | 0 | 30 | 48 | 45 | 2 | 1 | 0 of 11 | 3 of 17 | 0 of 0 |
-
-**FT-0: nuts, backups and hand parts a combination wrench or hand can't swing on:**
-
-| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
-|---|---|---|---|---|---|---|---|
-| Exhaust bulkhead 2 capped inside (Swagelok SS-810-C) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 35.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Gantry uprights |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 15.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-
-**FT-1: nuts, backups and hand parts a combination wrench or hand can't swing on:**
-
-| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
-|---|---|---|---|---|---|---|---|
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 15.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-
-**FT-1V: nuts, backups and hand parts a combination wrench or hand can't swing on:**
-
-| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
-|---|---|---|---|---|---|---|---|
-| FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 155.0 | Deck plate for the cube, 245 x 245 (MK-01), Cube bottom plate, bored for the rod gland (MK-14) |
-| FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 155.0 | Ideal Vacuum 12 in. cube frame P107540 (face opening est.), Deck plate for the cube, 245 x 245 (MK-01) |
-| FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 70.0 | Gantry uprights, Gantry braces: a diagonal per side, two knee braces at the back |
-
-**FT-1 (bed d40): nuts, backups and hand parts a combination wrench or hand can't swing on:**
-
-| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
-|---|---|---|---|---|---|---|---|
-| Exhaust bulkhead 2 capped inside (Swagelok SS-810-C) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 35.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Gantry uprights |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 15.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-
-**FT-1 (bed d25): nuts, backups and hand parts a combination wrench or hand can't swing on:**
-
-| part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
-|---|---|---|---|---|---|---|---|
-| Exhaust bulkhead 2 capped inside (Swagelok SS-810-C) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 35.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Gantry uprights |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 15.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-
-Every route in FT-1 (radius in mm; straight at each end against the fitting's L):
-
-| route | kind | od_mm | length_mm | bends | r_mm | min_r_mm | ends | ok |
-|---|---|---|---|---|---|---|---|---|
-| Argon feed tube to the nozzle, 3/8 in. x 0.035 304, bonded in MK-27a's socket | tube | 9.53 | 244.4 | 1 | 23.9 | 23.9 | 9.9/-; 197.0/23.8 | yes |
-| Exhaust collector's right port stub, 3/8 in. x 0.035 304, bonded in MK-27c | tube | 9.53 | 24.8 | 0 | - | 23.9 | 24.8/-; 24.8/23.8 | yes |
-| Exhaust line, right: 1/2 in. x 0.035 304 to bulkhead 1 | tube | 12.7 | 66.9 | 0 | - | 38.1 | 66.9/30.2; 66.9/30.2 | yes |
-| Exhaust collector's left port stub, 3/8 in. x 0.035 304, bonded in MK-27c | tube | 9.53 | 24.8 | 0 | - | 23.9 | 24.8/-; 24.8/23.8 | yes |
-| Exhaust line, left: 1/2 in. x 0.035 304, back to x -170 and to bulkhead 2 | tube | 12.7 | 188.5 | 1 | 38.1 | 38.1 | 31.7/30.2; 96.9/30.2 | yes |
-| Gas panel: 3/8 in. 304 tube, flowmeter to tee 1 | tube | 9.53 | 112.5 | 1 | 23.9 | 23.9 | 41.6/23.8; 33.4/23.8 | yes |
-| Gas panel: 3/8 in. 304 tube, tee 1 to G-01 | tube | 9.53 | 44.6 | 0 | - | 23.9 | 44.6/23.8; 44.6/23.8 | yes |
-| Gas panel: 3/8 in. 304 tube, G-01 to tee 2 | tube | 9.53 | 44.6 | 0 | - | 23.9 | 44.6/23.8; 44.6/23.8 | yes |
-| Gas panel: 3/8 in. 304 tube, tee 1 to the needle valve | tube | 9.53 | 49.5 | 0 | - | 23.9 | 49.5/23.8; 49.5/23.8 | yes |
-| Gas panel: 3/8 in. 304 tube, needle valve to G-02 | tube | 9.53 | 101.1 | 1 | 23.9 | 23.9 | 26.3/23.8; 37.3/23.8 | yes |
-| Gas panel: 3/8 in. 304 tube, G-02 to tee 2 | tube | 9.53 | 222.2 | 1 | 23.9 | 23.9 | 37.3/23.8; 147.4/23.8 | yes |
-| Gas panel: 3/8 in. 304 tube, tee 2 to tee 3 | tube | 9.53 | 49.6 | 0 | - | 23.9 | 49.6/23.8; 49.6/23.8 | yes |
-| Gas panel: 3/8 in. 304 tube, tee 3 to G-03 | tube | 9.53 | 88.5 | 0 | - | 23.9 | 88.5/23.8; 88.5/23.8 | yes |
-| Argon supply: pigtail 1, 24 in. stainless-braided PTFE (Harris 9103361) | hose | 12.0 | 460.7 | - | 76.0 | 76.0 | - | yes |
-| Argon supply: pigtail 2, 24 in. stainless-braided PTFE (Harris 9103361) | hose | 12.0 | 460.7 | - | 76.0 | 76.0 | - | yes |
-| Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class) | hose | 13.0 | 1482.8 | - | 55.0 | 50.0 | - | yes |
-| Argon feed line, 3/8 in. x 0.035 304, gas panel to the box's left wall | tube | 9.53 | 330.1 | 3 | 23.9 | 23.9 | 28.4/23.8; 56.8/23.8 | yes |
-| Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee | tube | 12.7 | 237.6 | 1 | 38.1 | 38.1 | 44.5/30.2; 133.3/30.2 | yes |
-| Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee | tube | 12.7 | 649.3 | 2 | 38.1 | 38.1 | 132.3/30.2; 28.5/30.2 | yes |
-| Exhaust tee's 3/4 in. x 0.065 304 stub to the male connector | tube | 19.05 | 57.2 | 0 | - | 55.9 | 57.2/31.8; 57.2/31.8 | yes |
-| Trace sample: 1/4 in. 316 tube, G-04 to the analyzer's inlet | tube | 6.35 | 58.1 | 0 | - | 14.2 | 58.1/20.6; 58.1/20.6 | yes |
-| Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04 | hose | 6.35 | 939.0 | - | 30.0 | 25.0 | - | yes |
-
-Run time 1999 s.
+Run time 5410 s.
