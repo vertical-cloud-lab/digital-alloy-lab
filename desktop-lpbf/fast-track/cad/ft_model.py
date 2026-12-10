@@ -296,6 +296,8 @@ P["beam_clip_w"] = 2.0       # apertures count the converging beam to twice its 
                              # (process/out/ft1t3-optics.md); round 3 counted it to w + 0.1 mm
 P["cam_f_t3"] = 8.0                          # FT-1's lens for the 112 x 51 plate (16 mm for FT-0's Ø40)
 P["exh_port"] = (70.0, 7.5, 13.75)           # box right wall: the 3/4 in. exhaust bulkhead at y 70, z 7.5 (S2 on)
+DUMP_GLAND_Y = (0.0, 115.0)   # #363 (#357's note): S2's dump supply and return leave the box's right wall here,
+                              # 19 mm above the deck, in M25 glands (E8); blanked from FT-0 on
 BEDS = ("t3", "d40", "d25")
 
 
@@ -879,10 +881,12 @@ def _cube_kf_x(xc):
     return xc + P["cube_frame"] / 2 + (P["cube_plate_t"] - P["cube_boss"]) + EFP.KF_STUB   # #363: on #350's port stubs
 
 
-def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitoring=True, bed=None):
+def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitoring=True, bed=None, doser=False):
     """Parts for a state. pz: substrate top (0 = start of a build); hx: hopper centre x (None = parked at the right:
     T3['park'][1] for the T3 plate, P['hx_default'] for the Ø40). piston: 'zaber' (X-VSR20A) or 'thorlabs' (MTS50/M-Z8
-    on end). monitoring: draw the MON parts. bed (FT-1 only): 't3' (default), 'd40' or 'd25' (bed_of)."""
+    on end). monitoring: draw the MON parts. bed (FT-1 only): 't3' (default), 'd40' or 'd25' (bed_of). doser (FT-1
+    with the T3 plate only): FT-1's planned upgrade, #354's doser line on its bridge in place of MK-28's hopper
+    (ft_doser.py; #363)."""
     assert state in STATES, state
     assert piston in ("zaber", "thorlabs"), piston
     bed = bed_of(state, bed)
@@ -1263,10 +1267,21 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         for gx, gz in (MP.M8_GLAND_XZ, (P["lead_x"], -10.0)):
             body = body.cut(cyl(8.0, (gx, y1 - 1, gz), "y", t + 2))                      # M16 cable glands
         body = body.cut(cyl(MOP.SWG["hole"] / 2, (110.0, y1 - 1, 30.0), "y", t + 2))      # air TC's union, 13/64 in.
+        zdg_ = L["deck_top"] + 19.0                      # #363 (#357's note): the S2 dump's two 3/8 in. water lines
+        for gy_ in DUMP_GLAND_Y:                          # leave through the right wall in M25 glands (Ø25.5 holes)
+            body = body.cut(cyl(12.75, (x1 - 1, gy_, zdg_), "x", t + 2))
         # (x 110, not 40: #352's fan bracket is at x 40, and there a 6 in. probe would cross the fan; #363's merge)
         for k, lg in lights.items():                                                     # light ports
             body = body.cut(cyl(14.0, lg["port_in"], lg["n"], t + 2))
         add("Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)", body, C["ss"], "E1", "enclosure", opacity=0.35)
+        dg_ = []                                     # #363: the dump's water-line glands, right wall (E8)
+        for gy_ in DUMP_GLAND_Y:
+            g1_ = comp([cyl(16.5, (x1 + t, gy_, zdg_), "x", 22.0), cyl(12.5, (x1 - 8.0, gy_, zdg_), "x", t + 8.0),
+                        cyl(18.0, (x1 - 6.0, gy_, zdg_), "x", 6.0)])
+            dg_.append(g1_.cut(cyl(8.1, (x1 - 9.0, gy_, zdg_), "x", t + 32.0)) if state == "S2" else g1_)
+        add("Dump water-line glands, 2 x M25 x 1.5 IP68 (13-18 mm), right wall: " + (
+            "the 3/8 in. lines through them" if state == "S2" else "closed with M25 blanking plugs (FT-0 on)"),
+            comp(dg_), C["black"], "E8", "enclosure")
         add("Poured-in-place door gasket", sag["gasket"].translate(T), C["rubber"], "E1", "enclosure")
         door = sag["door"].translate(T).cut(cyl(P["win_t3"]["door_bore_r"], (wx, wy, L["roof_in"] - 12), "z", 30))
         if cam:
@@ -1747,6 +1762,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     parts = MP.upgrade(parts, state, pz, hx, piston, monitoring, bed)      # #349: real parts for this subsystem
     import ft_electrical as FE                        # noqa: PLC0415  #352: the electrical parts as they are
     parts = FE.apply(parts, state, bed=bed, piston=piston, monitoring=monitoring)
+    if doser and state == "FT-1" and bed == "t3":   # #363: FT-1's planned upgrade, the doser line (#354)
+        import ft_doser as FD                          # noqa: PLC0415
+        parts = FD.apply(parts, hx=hx, zbed=zbed, deck_top=L["deck_top"], yc3=T3["c"][1])
     if lid_open and has_box:
         parts = open_door(parts, state)
     return parts
