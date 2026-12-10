@@ -17,26 +17,35 @@ what is committed is our derived data (`derived/*.json`) and our models (`mp_zab
 its three axis silhouettes (tessellated at 0.01 mm, simplified to 0.02 mm) and a table of its round holes on
 axis-parallel cylinders. A solid whose three-view hull scores below IoU 0.95 also keeps its outline slab by slab
 along one axis (cut at the levels of its planar faces, at most 48 slabs, the axis that scores best), so pockets and
-steps a hull fills are kept. `mp_zaber.py` rebuilds each solid as the intersection of its three extruded silhouettes
+steps a hull fills are kept. A solid of 20 to 5,000 mm³ (the M8 receptacles, the knob, the terminal block, the platform's
+inserts) is also cut at both ends of each round face along that axis, which keeps the knob's chamfer and a receptacle's
+bore. Its slabs are chosen on 10,000 sampled points, because OCC's booleans between such a solid and its rebuild
+sometimes come back short. `mp_zaber.py` rebuilds each solid as the intersection of its three extruded silhouettes
 (and its slab stack) less its holes, and sorts the solids into the stage's fixed body, its moving part (carriage,
 platform) and its hardware (knob, M8 receptacles, terminal block, LED). `mp_derive.py score` compares the rebuild
-with the STEP, solid by solid: IoU by volume (exact boolean; the fuzzy one returns nothing on some of Zaber's solids,
-and where both come back null, as on the layered X-VSR20A body, 40,000 sampled points) and the distance from points
-on the vendor's surface to ours.
+with the STEP, solid by solid: IoU by volume and the distance from points on the vendor's surface to ours. IoU comes
+from the fuzzy boolean, or the exact one where the fuzzy one returns nothing (some of Zaber's solids). It comes from
+40,000 sampled points instead where both booleans come back null, as on the layered X-VSR20A body, and on a small solid whose boolean
+disagrees with the points by more than 0.02.
 
 | Stage | Solids | IoU by volume | Our volume / vendor's | Worst p95 / max surface deviation (mm) |
 |---|---:|---:|---:|---|
-| X-LSM150B-E03 (`X-LSM150x-E03.step`) | 36 | 0.980 | 1.020 | 3.0 / 5.9 |
-| X-LSM100B-E03 (`X-LSM100x-E03.step`) | 36 | 0.979 | 1.021 | 3.0 / 5.9 |
-| X-VSR20A-E01 (`X-VSR20A-E01.step`) | 19 | 0.964 | 1.037 | 2.5 / 2.9 |
+| X-LSM150B-E03 (`X-LSM150x-E03.step`) | 36 | 0.9842 | 1.016 | 3.0 / 5.9 |
+| X-LSM100B-E03 (`X-LSM100x-E03.step`) | 36 | 0.9835 | 1.016 | 3.0 / 5.9 |
+| X-VSR20A-E01 (`X-VSR20A-E01.step`) | 19 | 0.9664 | 1.034 | 2.5 / 2.9 |
+| X-DC02 M8 cable's plugs (`X-DC02.step`) | 3 | 0.9929 | 0.995 | 0.02 / 0.25 |
 
 With the three-view hull alone the X-LSM stages scored 0.972 and 0.971 and the X-VSR20A 0.882 (volume 1.133, worst
-3.6 / 9.5 mm): the hull filled the X-VSR20A's
-body's side pockets and squared off its power terminal block. Kept slab by slab across the stage, the body goes from
-0.867 to 0.961 and the terminal block from 0.540 to 0.989. Its platform scores 0.997 to 1.000, the two M8 receptacles
-0.62 and 0.79 (round, threaded parts a hull can't follow and slabs don't help), and every hole the checks use is read
-from the STEP itself (`mp_checks.py`). On the X-LSM stages slabs lift the motor (0.933 to 1.000), the lead screw (0.862
-to 0.995) and the same terminal block. Scores: `out/fidelity-scores.json`.
+3.6 / 9.5 mm): the hull filled the X-VSR20A's body's side pockets and squared off its power terminal block. Kept slab
+by slab across the stage, the body goes from 0.867 to 0.961 and the terminal block from 0.540 to 0.989. On the X-LSM
+stages slabs lift the motor (0.933 to 1.000), the lead screw (0.862 to 0.995) and the same terminal block.
+
+The small parts came last (the stages then scored 0.980, 0.979 and 0.964). A hull filled the male M8 receptacle's 6 mm
+bore around its four pins (0.62), the female's slot between its barrel and its socket insert (0.79), and it squared the
+knob's Ø12.5 shaft out to its Ø15 collar (0.86). The X-VSR20A platform's ten small inserts and each X-LSM carriage's
+four scored 0.80 to 0.86. Cut at the ends of their round faces and chosen on sampled points, every one of them now scores 0.99, and so do
+the X-DC02's two plugs (0.94 and 0.92 before). The platform's body scores 0.997, and every hole the checks use is read
+from the STEP itself (`mp_checks.py`). Scores: `out/fidelity-scores.json`.
 
 ## Stages, connectors and cables
 

@@ -248,11 +248,18 @@ def _face(rows, axis, k0):
 
 LAYER_IOU = 0.95        # below this hull IoU a solid also gets its slab-by-slab outline
 LAYER_MAX = 48          # at most this many slabs (the closest levels merged)
+LAYER_MIN_MM3 = 20.0    # no slabs for a solid smaller than this
+SMALL_MM3 = 5000.0      # under this (M8 receptacles, knob, terminal block, inserts) a solid is also cut at the ends of
+#                         its round faces, and its slabs are chosen on sampled points: OCC's booleans between such a
+#                         Zaber solid and its rebuild come back short now and then (the male M8: IoU 0.67 for 0.99)
+N_SAMPLE_SMALL = 10000  # points for that choice (a body would take minutes per try; bodies keep exact booleans)
 
 
-def _hull_iou(so, rec):
+def _hull_iou(so, rec, small=False):
     import cadquery as cq  # noqa: F401
     ours = rebuild(dict(rec, layers=None, holes=rec["holes"]))
+    if small:
+        return sampled_iou(so, ours, N_SAMPLE_SMALL)
     try:
         vc = so.intersect(ours).Volume()
     except Exception:  # noqa: BLE001
@@ -261,33 +268,69 @@ def _hull_iou(so, rec):
     return vc / vu if vu > 0 else 1.0
 
 
+def _levels_fine(so, k, lo, hi):
+    """A small solid's levels along axis k: its ends, its planar faces normal to k, and the ends of its cylinders and
+    cones along k (a knob's steps); a plane's level is exact, a round face's end (its bounding box) a few um off, so
+    that one gives way to a plane within 0.02 mm, and levels closer than 0.02 mm are one (no sliver, no gap)"""
+    from OCP.BRepAdaptor import BRepAdaptor_Surface
+    from OCP.GeomAbs import GeomAbs_Cone, GeomAbs_Cylinder, GeomAbs_Plane
+    lv, lc = {lo[k], hi[k]}, set()
+    for f in so.Faces():
+        ad = BRepAdaptor_Surface(f.wrapped)
+        t = ad.GetType()
+        if t not in (GeomAbs_Plane, GeomAbs_Cylinder, GeomAbs_Cone):
+            continue
+        ax = {GeomAbs_Plane: ad.Plane, GeomAbs_Cylinder: ad.Cylinder, GeomAbs_Cone: ad.Cone}[t]().Axis().Direction()
+        if abs(abs((ax.X(), ax.Y(), ax.Z())[k]) - 1.0) > 1e-6:
+            continue
+        fb = f.BoundingBox()
+        ends = ((fb.xmin, fb.xmax), (fb.ymin, fb.ymax), (fb.zmin, fb.zmax))[k]
+        if t == GeomAbs_Plane:
+            lv.add(round((ends[0] + ends[1]) / 2, 3))
+        else:
+            lc.update(round(v, 3) for v in ends)
+    lv |= {v for v in lc if min(abs(v - q) for q in lv) >= 0.02}
+    lv = sorted({min(max(v, lo[k]), hi[k]) for v in lv})
+    keep = lv[:1]
+    for v in lv[1:]:
+        if v - keep[-1] >= 0.02:
+            keep.append(v)
+    keep[-1] = lv[-1]
+    return keep
+
+
 def layers(so, rec):
-    """For a solid its three-view hull fits badly (IoU < LAYER_IOU, volume > 500 mm3): along the axis that fits best,
-    slabs between the levels of the solid's planar faces normal to it, each slab's outline seen along the axis.
+    """For a solid its three-view hull fits badly (IoU < LAYER_IOU, volume > LAYER_MIN_MM3): along the axis that fits
+    best, slabs between the levels of the solid's planar faces normal to it (and, under SMALL_MM3, the ends of its
+    round faces: _levels_fine), each slab's outline seen along the axis.
     Returns dict(axis, iou_hull, iou, slabs=[[a, b, rows], ...]) or None."""
     import cadquery as cq
     from OCP.BRepAdaptor import BRepAdaptor_Surface
     from OCP.GeomAbs import GeomAbs_Plane
-    if so.Volume() < 500.0:
+    if so.Volume() < LAYER_MIN_MM3:
         return None
-    iou0 = _hull_iou(so, rec)
+    small = so.Volume() < SMALL_MM3
+    iou0 = _hull_iou(so, rec, small)
     if iou0 >= LAYER_IOU:
         return None
     b = so.BoundingBox()
     lo, hi = [b.xmin, b.ymin, b.zmin], [b.xmax, b.ymax, b.zmax]
     best = None
     for k in range(3):
-        lv = {round(lo[k], 3), round(hi[k], 3)}
-        for f in so.Faces():
-            ad = BRepAdaptor_Surface(f.wrapped)
-            if ad.GetType() != GeomAbs_Plane:
-                continue
-            n = ad.Plane().Axis().Direction()
-            nv = (n.X(), n.Y(), n.Z())
-            if abs(abs(nv[k]) - 1.0) < 1e-6:
-                c = f.Center()
-                lv.add(round((c.x, c.y, c.z)[k], 3))
-        lv = sorted(v for v in lv if lo[k] - 1e-6 <= v <= hi[k] + 1e-6)
+        if small:
+            lv = _levels_fine(so, k, lo, hi)
+        else:
+            lv = {round(lo[k], 3), round(hi[k], 3)}
+            for f in so.Faces():
+                ad = BRepAdaptor_Surface(f.wrapped)
+                if ad.GetType() != GeomAbs_Plane:
+                    continue
+                n = ad.Plane().Axis().Direction()
+                nv = (n.X(), n.Y(), n.Z())
+                if abs(abs(nv[k]) - 1.0) < 1e-6:
+                    c = f.Center()
+                    lv.add(round((c.x, c.y, c.z)[k], 3))
+            lv = sorted(v for v in lv if lo[k] - 1e-6 <= v <= hi[k] + 1e-6)
         while len(lv) > LAYER_MAX + 1:                 # merge the closest pair of levels
             g = min(range(1, len(lv) - 2), key=lambda i: lv[i + 1] - lv[i]) if len(lv) > 3 else 1
             del lv[g + 1]
@@ -313,8 +356,11 @@ def layers(so, rec):
         lay = dict(axis=k, slabs=slabs)
         try:
             ours = rebuild(dict(rec, layers=lay))
-            vc = so.intersect(ours).Volume()
-            iou = vc / (so.Volume() + ours.Volume() - vc)
+            if small:
+                iou = sampled_iou(so, ours, N_SAMPLE_SMALL)
+            else:
+                vc = so.intersect(ours).Volume()
+                iou = vc / (so.Volume() + ours.Volume() - vc)
         except Exception as e:  # noqa: BLE001
             print(f"  layers along axis {k}: {e}")
             continue
@@ -394,7 +440,8 @@ def derive(key):
                       "a table of round holes on axis-parallel cylinders; rebuilt as the intersection of the three "
                       "extruded silhouettes less the holes (mp_derive.rebuild); a solid whose hull scores IoU < "
                       "%.2f also keeps its outline slab by slab along one axis (the levels of its planar faces), "
-                      "and the hull is cut to that stack" % (TESS[0], TOL_SIL, LAYER_IOU),
+                      "and the hull is cut to that stack; under %.0f mm3 the levels also take the ends of round faces and the "
+                      "choice is made on %d sampled points" % (TESS[0], TOL_SIL, LAYER_IOU, SMALL_MM3, N_SAMPLE_SMALL),
                solids=recs)
     (DERIVED / f"{key}.json").write_text(json.dumps(doc, separators=(",", ":")))
     nv = sum(len(e) + sum(len(h) for h in i) for r in recs for s in r["sil"] for e, i in s)
@@ -450,9 +497,10 @@ def score(key, n_pts=4000):
             except Exception:  # noqa: BLE001
                 vc = float("nan")
         how = "boolean"
-        if not vc > 1e-6:      # both null (the layered X-VSR20A body, now and then): sample points instead
+        if not vc > 1e-6 or vv < SMALL_MM3:   # null (the layered X-VSR20A body), or a small solid's (now and then short)
             iou_s = sampled_iou(so, ours)
-            vc, how = iou_s * (vv + vo) / (1.0 + iou_s), f"sampled ({N_SAMPLE} points)"
+            if not vc > 1e-6 or abs(vc / (vv + vo - vc) - iou_s) > 0.02:      # sample points instead
+                vc, how = iou_s * (vv + vo) / (1.0 + iou_s), f"sampled ({N_SAMPLE} points)"
         vu = vv + vo - vc
         vs_, ts_ = ours.tessellate(0.01, 0.1)
         mesh = trimesh.Trimesh(np.array([(v.x, v.y, v.z) for v in vs_]), np.array(ts_), process=False)

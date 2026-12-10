@@ -27,8 +27,8 @@ is still D: the heater and TC lead bundle, whose wire and thermocouples (parts.c
 ```bash
 cd desktop-lpbf/fast-track/cad
 python vendor/motion-powder/fetch_vendor_cad.py                # vendor files to /tmp/ft-vcad/motion-powder (sha256)
-python -I vendor/motion-powder/mp_derive.py derive             # derived/*.json from the STEP files (~6 min)
-python -I vendor/motion-powder/mp_derive.py score              # out/fidelity-scores.json (~6 min)
+python -I vendor/motion-powder/mp_derive.py derive             # derived/*.json from the STEP files (~11 min)
+python -I vendor/motion-powder/mp_derive.py score              # out/fidelity-scores.json (~15 min)
 python vendor/motion-powder/mp_checks.py                       # out/mp_checks.*  (~15 min, most of it the piston)
 python ft_checks.py                                            # the whole machine's checks, with these parts (~35 min)
 xvfb-run -a -s "-screen 0 1920x1080x24" python vendor/motion-powder/mp_render.py   # img/*.png; name sweep-ft1 sweep-ft1v for the GIFs
