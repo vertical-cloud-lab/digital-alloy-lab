@@ -4,9 +4,9 @@ Per layer, AlSi10Mg. *need (repo)* is budgets.py's area x t x rho x 0.50; *need 
 
 | bed | t (µm) | need, repo (g) | need, steady (g) | repo's 1.8 dose / steady need | line at D 1.3 (g) | mg/mm at D 1.2 / 1.3 / 1.5 |
 |---|---|---|---|---|---|---|
-| FT-1T3 | 30 | 0.230 | 0.393 | 1.05 | 0.510 | 8.6 / 9.3 / 10.7 |
-| FT-1T3 | 40 | 0.306 | 0.524 | 1.05 | 0.681 | 11.4 / 12.4 / 14.3 |
-| FT-1T3 | 50 | 0.383 | 0.654 | 1.05 | 0.851 | 14.3 / 15.5 / 17.8 |
+| FT-1T3 | 30 | 0.230 | 0.393 | 1.05 | 0.510 | 9.1 / 9.8 / 11.3 |
+| FT-1T3 | 40 | 0.306 | 0.524 | 1.05 | 0.681 | 12.1 / 13.1 / 15.1 |
+| FT-1T3 | 50 | 0.383 | 0.654 | 1.05 | 0.851 | 15.1 / 16.4 / 18.9 |
 | FT-1 D40 | 30 | 0.051 | 0.065 | 1.40 | 0.084 | 1.8 / 1.9 / 2.2 |
 | FT-1 D40 | 40 | 0.067 | 0.086 | 1.40 | 0.112 | 2.4 / 2.5 / 2.9 |
 | FT-1 D40 | 50 | 0.084 | 0.108 | 1.40 | 0.140 | 2.9 / 3.2 / 3.7 |
@@ -20,20 +20,20 @@ Per layer, AlSi10Mg. *need (repo)* is budgets.py's area x t x rho x 0.50; *need 
 | L75 | 40 | 0.242 | 0.314 | 1.38 | 0.409 | 4.0 / 4.3 / 5.0 |
 | L75 | 50 | 0.302 | 0.393 | 1.38 | 0.511 | 5.0 / 5.4 / 6.2 |
 
-FT-1T3 at 40 µm and D 1.3 needs **12.4 mg/mm** over 55 mm.
+FT-1T3 at 40 µm and D 1.3 needs **13.1 mg/mm** over 52 mm.
 
 | doser | rpm | mg/rev | mg/s | gantry (mm/s) | pulse spacing (mm) | line time (s) |
 |---|---|---|---|---|---|---|
-| rig tube, 22.5 deg, 1 start | 15 | 375 | 94 | 7.6 | 30.3 | 7.3 |
-| line tube (half the rig's mg/rev), 2 starts | 15 | 188 | 47 | 3.8 | 7.6 | 14.5 |
-| rig tube, 22.5 deg, 1 start | 30 | 294 | 147 | 11.9 | 23.8 | 4.6 |
-| line tube (half the rig's mg/rev), 2 starts | 30 | 147 | 74 | 5.9 | 5.9 | 9.2 |
-| rig tube, 22.5 deg, 1 start | 60 | 231 | 231 | 18.7 | 18.7 | 2.9 |
-| line tube (half the rig's mg/rev), 2 starts | 60 | 116 | 116 | 9.3 | 4.7 | 5.9 |
-| rig tube, 22.5 deg, 1 start | 90 | 200 | 301 | 24.3 | 16.2 | 2.3 |
-| line tube (half the rig's mg/rev), 2 starts | 90 | 100 | 150 | 12.1 | 4.0 | 4.5 |
-| rig tube, 22.5 deg, 1 start | 120 | 181 | 362 | 29.3 | 14.6 | 1.9 |
-| line tube (half the rig's mg/rev), 2 starts | 120 | 91 | 181 | 14.6 | 3.7 | 3.8 |
+| rig tube, 22.5 deg, 1 start | 15 | 375 | 94 | 7.2 | 28.7 | 7.3 |
+| line tube (half the rig's mg/rev), 2 starts | 15 | 188 | 47 | 3.6 | 7.2 | 14.5 |
+| rig tube, 22.5 deg, 1 start | 30 | 294 | 147 | 11.2 | 22.5 | 4.6 |
+| line tube (half the rig's mg/rev), 2 starts | 30 | 147 | 74 | 5.6 | 5.6 | 9.2 |
+| rig tube, 22.5 deg, 1 start | 60 | 231 | 231 | 17.6 | 17.6 | 2.9 |
+| line tube (half the rig's mg/rev), 2 starts | 60 | 116 | 116 | 8.8 | 4.4 | 5.9 |
+| rig tube, 22.5 deg, 1 start | 90 | 200 | 301 | 23.0 | 15.3 | 2.3 |
+| line tube (half the rig's mg/rev), 2 starts | 90 | 100 | 150 | 11.5 | 3.8 | 4.5 |
+| rig tube, 22.5 deg, 1 start | 120 | 181 | 362 | 27.7 | 13.8 | 1.9 |
+| line tube (half the rig's mg/rev), 2 starts | 120 | 91 | 181 | 13.8 | 3.5 | 3.8 |
 
 Load cell, before-and-after weighing of one line (dose 681 mg):
 

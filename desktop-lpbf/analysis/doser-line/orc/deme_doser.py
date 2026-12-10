@@ -5,7 +5,7 @@ CPU backend (powder-doser's sim/dem/engines/gpu_engines_on_cpu.md). Start every 
 
 Cases
   strip     real-size AlSi10Mg (20-63 um, three bins) in a 4 mm wide strip, the WHOLE 112 mm FT-1T3 stroke: the cord
-            pushes the heap the line gives one 4 mm stretch of the blade (12.4 mg/mm x 4 mm at D 1.3) over a rough
+            pushes the heap the line gives one 4 mm stretch of the blade (13.1 mg/mm x 4 mm at D 1.3) over a rough
             substrate at the layer's gap. Answers what the runner's 4.5 mm strips can't: does the heap last to the far
             end, and how do packing and thickness change along the stroke as it shrinks? ~0.9 M particles.
   push4     the plate-scale heap push (heap_push.py) at a coarse-graining of 4 instead of 11: the line's own profile
@@ -245,7 +245,7 @@ if __name__ == "__main__":
     ap.add_argument("--out", required=True)
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--gap-um", type=float, default=80.0)
-    ap.add_argument("--mg-per-mm", type=float, default=12.4)
+    ap.add_argument("--mg-per-mm", type=float, default=13.1)
     ap.add_argument("--v", type=float, default=50.0, help="mm/s: cord speed (strip, push4) or gantry speed (doser4)")
     ap.add_argument("--profile", help="<case>_profile.npz from line_figures.py, or a raw line_profile.npz (push4)")
     ap.add_argument("--tube-obj", help="the tube's OBJ in world coordinates (doser4)")

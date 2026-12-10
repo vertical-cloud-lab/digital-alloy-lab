@@ -23,9 +23,10 @@ PHI_BULK = 0.55        # in a hopper or doser tube (budgets.py packing_hopper)
 DOSE_CONV = 1.8        # budgets.py dose factor
 LAYERS_UM = (30, 40, 50)
 
-# beds: plate area, area that is part (melted every layer), line length (the blade's width less 1 mm a side)
+# beds: plate area, area that is part (melted every layer), line length (FT-1T3: 52 mm, the most a Ø11 tube can reach
+# with 1 mm to spare between MK-27's nozzle and collector faces, 65 mm apart; the others: the blade's width less 1 mm a side)
 BEDS = {
-    "FT-1T3": dict(area=112.0 * 51.0, part=3 * 104.0 * 13.0, line=55.0, blade=57.0, stroke=112.0,
+    "FT-1T3": dict(area=112.0 * 51.0, part=3 * 104.0 * 13.0, line=52.0, blade=57.0, stroke=112.0,
                    note="112 x 51 mm plate, three 104 x 13 mm blanks (71 % of the plate), 57 mm cord blade"),
     "FT-1 D40": dict(area=math.pi * 20.0 ** 2, part=math.pi * 15.0 ** 2 * 0.5, line=44.0, blade=46.0, stroke=40.0,
                      note="the Ø40 (hand swap): half the Ø30 build area as part"),

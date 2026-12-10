@@ -7,7 +7,7 @@ L40S nodes. **None has run yet.** The runner has no GPU, and DEM-Engine has no C
 
 | Case | What it answers | Size |
 |---|---|---|
-| `strip` | Real-size AlSi10Mg in a 4 mm wide strip over the **whole 112 mm stroke**: the heap the line gives one 4 mm stretch of the cord (12.4 mg/mm at D 1.3), over a rough substrate at the layer's gap. Does the heap last to the far end, and how do packing and thickness change along x as it shrinks? | ~0.9 M particles, 2.2 s at 50 mm/s |
+| `strip` | Real-size AlSi10Mg in a 4 mm wide strip over the **whole 112 mm stroke**: the heap the line gives one 4 mm stretch of the cord (13.1 mg/mm at D 1.3), over a rough substrate at the layer's gap. Does the heap last to the far end, and how do packing and thickness change along x as it shrinks? | ~0.9 M particles, 2.2 s at 50 mm/s |
 | `push4` | The plate-scale heap push (`../dem/heap_push.py`) at coarse-graining 4 instead of 11, on the line the runner's DEM laid (`L2_micro_line_profile.npz`). Is the lateral mixing (D_y) that `plate_map.py` uses independent of parcel size? | ~0.25 M parcels |
 | `doser4` | The micro line tube at CG 4, pre-filled over 6 turns, spinning at 120 rpm and traversing a fixed deck at 8 mm/s. Mass per mm, CV and pulses at parcels 2.75× finer than the runner's. | ~0.15 M in the tube, ~0.4 M by the end |
 
@@ -28,7 +28,7 @@ O=~/digital-alloy-lab/desktop-lpbf/analysis/doser-line/orc/orc_doser.sh
 ssh orc "bash -lc \"bash $O setup\""        # conda env dal-deme with DEME[cuda12]; login node, ~10 min
 ssh orc "bash -lc \"bash $O smoke\""        # three 1 % jobs on l40s:1
 ssh orc "bash -lc \"bash $O status\""
-ssh orc "bash -lc \"bash $O submit strip --gap-um 80 --mg-per-mm 12.4 --v 50\""
+ssh orc "bash -lc \"bash $O submit strip --gap-um 80 --mg-per-mm 13.1 --v 50\""
 ssh orc "bash -lc \"bash $O submit push4 --profile ~/digital-alloy-lab/desktop-lpbf/analysis/doser-line/out/dem/L2_micro_line_profile.npz\""
 ssh orc "bash -lc \"bash $O submit doser4 --tube-obj ~/digital-alloy-lab/desktop-lpbf/analysis/doser-line/out/dem/micro_tube_world.obj --fill ~/digital-alloy-lab/desktop-lpbf/analysis/doser-line/out/dem/micro_fill_cg4.npy --v 8\""
 ssh orc "bash -lc \"bash $O pack\""         # then: scp orc:dal_hpc/doser-line.tgz /tmp/ and unpack outside the checkout

@@ -11,7 +11,7 @@ Bodies (SI units, z up, x the recoat stroke, y along the line):
             (reaction on the doser) at the full-step frequency and the 44/20 gear's mesh frequency
 
 Runs:
-  line    lay one 55 mm line: shuttle 0 -> 55 mm at v_line with accel a_line, tube at the line rpm
+  line    lay one 52 mm line: shuttle 0 -> 52 mm at v_line with accel a_line, tube at the line rpm
   spread  the recoat stroke: carriage 0 -> 140.5 mm at 50 mm/s, the doser riding along idle
 Writes out/gantry.json and out/gantry.png (outlet acceleration, load-cell signal, settling).
 
@@ -174,10 +174,11 @@ def metrics(A, case, extra):
 def main():
     os.makedirs(OUT, exist_ok=True)
     cases = [
-        dict(name="line_60rpm", T=4.5, rpm=60, spin=(0.3, 3.25), y_t0=0.3, y_dist=0.055, y_v=0.0187, y_a=0.5,
+        # the rig tube at 60 rpm (231 mg/rev) and the line tube at 120 rpm (the DEM's 50 mg/rev), each laying 13.1 mg/mm
+        dict(name="line_60rpm", T=4.5, rpm=60, spin=(0.3, 3.25), y_t0=0.3, y_dist=0.052, y_v=0.0176, y_a=0.5,
              win=(0.5, 3.2), t_still=3.35),
-        dict(name="line_120rpm", T=7.5, rpm=120, spin=(0.3, 6.3), y_t0=0.3, y_dist=0.055, y_v=0.0093, y_a=0.5,
-             win=(0.5, 6.2), t_still=6.35),
+        dict(name="line_120rpm", T=8.5, rpm=120, spin=(0.3, 7.2), y_t0=0.3, y_dist=0.052, y_v=0.0076, y_a=0.5,
+             win=(0.5, 7.1), t_still=7.25),
         dict(name="spread_50mm_s", T=4.5, rpm=0, x_t0=0.3, x_dist=0.1405, x_v=0.05, x_a=1.0, win=(0.3, 3.4),
              t_still=3.25),
     ]

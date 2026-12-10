@@ -21,6 +21,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "out")
 RHO = 2.68e-3            # g/mm3 -> 2.68 mg/mm3
 PHI = 0.50
+LINE_HALF = 26.0     # the line covers |y| <= 26 (52 mm; the Ø11 tube's reach between MK-27's nozzle and collector)
 
 
 def bed_ft1t3(dx=0.5, dy=0.5):
@@ -81,7 +82,7 @@ def load_line(name):
     z = np.load(os.path.join("/tmp/doserline", name, "line_profile.npz"))
     e, mg = z["edges"], z["mg"]
     yc = 0.5 * (e[:-1] + e[1:])
-    # the steady stretch: the line's first and last 4 mm are the start-up and run-out; centre the 55 mm on the middle
+    # the steady stretch: the line's first and last 4 mm are the start-up and run-out; centre the 52 mm on the middle
     return yc, mg
 
 
@@ -107,9 +108,9 @@ def main():
         ymid = 0.5 * (yl[ml > 0.3 * ml.max()].min() + yl[ml > 0.3 * ml.max()].max())
         yl = yl - ymid
     else:
-        yl = np.linspace(-27.5, 27.5, 221)
+        yl = np.linspace(-LINE_HALF, LINE_HALF, 209)
         ml = np.ones_like(yl)
-    sel = np.abs(yl) <= 27.5
+    sel = np.abs(yl) <= LINE_HALF
     scale = need * a.dose / (np.trapezoid(ml[sel], yl[sel]) if sel.sum() > 1 else 1.0)
     ml = ml * scale
     fed, M_end, st = spread(ml, yl, x, y, part, on, a.t, a.D, half)

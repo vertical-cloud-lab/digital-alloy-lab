@@ -8,7 +8,7 @@ it is spread along y (the blade's length): the measure of lateral mixing the pla
 The layer itself (40 um, real size) is the strip DEM's job (spread_cord.py).
 
     /tmp/venv/bin/python heap_push.py run --line L1_rig_line --name H1_rig       # from a line case's deposit
-    /tmp/venv/bin/python heap_push.py run --synthetic 12.4,0.5,8 --name H0_sine  # 12.4 mg/mm, +-50 %, 8 mm period
+    /tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,8 --name H0_sine  # 13.1 mg/mm, +-50 %, 8 mm period
     /tmp/venv/bin/python heap_push.py post H1_rig
 """
 import argparse
@@ -56,7 +56,7 @@ def cord_stl(path, x0, zc, ylo, yhi, n=40):
         f.write("endsolid cord\n")
 
 
-def synthetic_line(mg_per_mm, amp, period, cg=11.0, length=55.0, seed=3):
+def synthetic_line(mg_per_mm, amp, period, cg=11.0, length=52.0, seed=3):
     """Parcels for a ridge along y whose mass per mm is mg_per_mm * (1 + amp sin(2 pi y / period)), packed loose."""
     rng = np.random.default_rng(seed)
     fr, dreal = dd.psd_bins()
@@ -86,7 +86,7 @@ def line_from_case(name):
     xw, yw, zw, r = z["xw"], z["yw"], z["zw"], z["r"]
     c = json.load(open(os.path.join(dd.WORK, name, "case.json")))["cfg"]
     h = c["deck_h_mm"]
-    # line coordinate: twin y on the moving deck; centre the plate's 55 mm on the line's steady part
+    # line coordinate: twin y on the moving deck; centre the 52 mm line on the plate
     y = yw - 0.5 * (yw.min() + yw.max())
     x = xw - np.median(xw)
     zz = zw + h
@@ -170,7 +170,7 @@ def run(wd, nproc=1):
     return p.returncode, time.time() - t0
 
 
-def profile(D, ylo=-27.5, yhi=27.5, bw=1.0):
+def profile(D, ylo=-28.5, yhi=28.5, bw=1.0):
     m = MG_PER_MM3 * 4 / 3 * np.pi * (D["radius"] * 1e3) ** 3
     e = np.arange(ylo, yhi + 1e-9, bw)
     h, _ = np.histogram(D["y"] * 1e3, bins=e, weights=m)
