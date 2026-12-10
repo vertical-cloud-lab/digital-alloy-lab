@@ -60,7 +60,7 @@ VIEWS = {
                      "Ø40 recoater (bed d40): solid hopper -> bent 0.79 mm 304 (MK-08a/b) and fab's made parts",
                      "the corrected flat patterns fold to 46 mm inside; the clamp's M2 at z 9 onto wall A's holes"),
     "bed-t3": ("FT-1", None, BED, (), (-0.45, -0.85, 0.42), 1.25, 0.0,
-               "FT-1T3 bed, sectioned at its centre: envelopes -> fab's block, plate, substrate, rod, gland and cup",
+               "FT-1T3 bed, sectioned at its center: envelopes -> fab's block, plate, substrate, rod, gland and cup",
                "KT-CP0013 cartridges (Ø6 x 20) with their PTFE leads down the rod; AS568-112 rod seals and the -031 "
                "face seal in the gland; Macor standoffs at fab's 5/16 in."),
     "bed-d40": ("FT-1", "d40", BED, (), (-0.45, -0.85, 0.42), 1.25, 0.0,

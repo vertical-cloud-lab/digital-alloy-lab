@@ -101,7 +101,7 @@ def fold(kind="t3", fix=True):
         parts = [wall]
         # end bends (vertical axis) over the wall's straight part, z vz..hh, and the end walls / flanges
         xi = s * (hl / 2 - t)                  # the wall's inside face
-        cxb = xi - s * r                       # bend centre x
+        cxb = xi - s * r                       # bend center x
         for sy in (-1, 1):
             cyb = sy * hw_ / 2
             if half == "A":                    # turn from -x... the wall at -x, end wall toward +x

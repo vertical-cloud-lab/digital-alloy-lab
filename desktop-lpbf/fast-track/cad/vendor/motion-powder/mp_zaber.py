@@ -5,9 +5,9 @@ derived/<key>.json holds, for every solid in Zaber's STEP, its silhouettes along
 controller housing, knob, M8 connectors, power terminal block, LEDs, screws) and moved into ft_vendor's local frames,
 so the model swaps them in for ft_vendor's boxes without moving anything:
 
-  X-LSM100B-E03 / X-LSM150B-E03: base on z = 0, travel along +x, carriage centre (its M4 hole) at x = pos (0 = mid
+  X-LSM100B-E03 / X-LSM150B-E03: base on z = 0, travel along +x, carriage center (its M4 hole) at x = pos (0 = mid
       travel), motor and controller at -x, the controller's connectors on +y.
-  X-VSR20A-E01: base face on z = 0, platform centre on the z axis, platform top at 73 + lift; drive housing toward -y.
+  X-VSR20A-E01: base face on z = 0, platform center on the z axis, platform top at 73 + lift; drive housing toward -y.
 
 Rebuilt solids are cached in memory and in /tmp/ft-mp-cache (BREP, keyed by the sha256 of the json and mp_derive.py).
 
@@ -130,7 +130,7 @@ def _groups(model):
 
 
 def x_lsm(model="X-LSM150B-E03", pos=0.0):
-    """dict(body, hardware, carriage) for an X-LSM in ft_vendor's local frame, the carriage centre at x = pos."""
+    """dict(body, hardware, carriage) for an X-LSM in ft_vendor's local frame, the carriage center at x = pos."""
     body, hw, car = _groups(model)
     dx = pos - FRAMES[model]["file_pos"]
     return dict(body=body, hardware=hw, carriage=car.translate(V(dx, 0, 0)))
@@ -144,8 +144,8 @@ def x_vsr20a(lift=0.0):
 
 @functools.lru_cache(maxsize=None)
 def ports(model):
-    """Each connector, the knob and the terminal block in the local frame: dict(role -> dict(root=centre where it
-    leaves the body's outline, mouth=centre of its outer end, axis=outward unit vector, r=half its middle size))."""
+    """Each connector, the knob and the terminal block in the local frame: dict(role -> dict(root=center where it
+    leaves the body's outline, mouth=center of its outer end, axis=outward unit vector, r=half its middle size))."""
     out = {}
     bbb = _groups(model)[0].BoundingBox()
     lo, hi = (bbb.xmin, bbb.ymin, bbb.zmin), (bbb.xmax, bbb.ymax, bbb.zmax)

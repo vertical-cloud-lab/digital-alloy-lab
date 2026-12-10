@@ -45,7 +45,7 @@ M8_GLAND_XZ = (-125.4, 40.0)       # a 2-hole insert: the cordset 2.4 mm to its 
 R_FIXED = 25.0                     # the M8 cordset's bends (>= 5 x 4.5 mm)
 # FT-1V: the cordset and the motor cable share the cube's KF-25 electrical feedthrough at x -88 with the well block's
 # heater and TC leads (ft_model ends those at x -85, Ø6): the two cables enter its face at these (dx, dz) from its
-# centre, clear of the leads and of each other, all within 8.3 mm of the centre
+# center, clear of the leads and of each other, all within 8.3 mm of the center
 CUBE_FT_OFFSETS = dict(m8=(-6.0, 0.0), motor=(-3.0, -6.0))
 # the vibration motor's cable: Kabeltronik PURtronic Highflex 2 x 0.14 mm2 (212021400), Ø3.0 PUR over TPE-E cores,
 # bend radius 6 x OD fixed and 10 x OD moving, -20 to +80 C moving (Kabeltronik's data sheet via Conrad 486521, read
@@ -513,7 +513,7 @@ def _solids_of(shape):
 
 def _heaters(R, c, start, pid_note, block_c, lead_out, plate=None):
     """Swap a heater part (cylinders) for KT-CP0013 cartridges with their leads. Block heaters: the open end is the one
-    away from the block's centre, leads straight out `lead_out` mm. Plate heaters (vertical, from below): leads down
+    away from the block's center, leads straight out `lead_out` mm. Plate heaters (vertical, from below): leads down
     into the plate's lead groove and along it to the rod (plate = (socket x, y, groove z, rod_bot + plug_l))."""
     import mp_parts as MPT
     p = R.find(start)
@@ -528,7 +528,7 @@ def _heaters(R, c, start, pid_note, block_c, lead_out, plate=None):
         lo, hi = list(cen), list(cen)
         lo[k] = (b.xmin, b.ymin, b.zmin)[k]
         hi[k] = (b.xmax, b.ymax, b.zmax)[k]
-        if plate is None:                        # the open end away from the block's centre
+        if plate is None:                        # the open end away from the block's center
             d_lo = abs(lo[k] - block_c[k])
             d_hi = abs(hi[k] - block_c[k])
             closed, open_ = (lo, hi) if d_hi > d_lo else (hi, lo)

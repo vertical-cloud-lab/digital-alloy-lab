@@ -142,7 +142,7 @@ def _ring_area(c):
 
 
 def holes(solid):
-    """Round holes on axis-parallel cylinders (the material outside the cylinder): radius, axis, centre, extent."""
+    """Round holes on axis-parallel cylinders (the material outside the cylinder): radius, axis, center, extent."""
     from OCP.BRepAdaptor import BRepAdaptor_Surface
     from OCP.GeomAbs import GeomAbs_Cylinder
     out = []
