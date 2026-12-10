@@ -79,16 +79,15 @@ What the real parts changed:
 - **The box's lid is 15.7 mm higher.** The opening is a formed collar under a poured bead, so the door's inner face is
   226.5 mm off the floor, not 210.8. The lid and the window stack on it sit at z 163.8 / 165.7 mm in FT-0 and FT-1
   (148.1 / 150.0 before). The lens is where it was, so the window is 15.7 mm closer to it.
-- **The lid turns about the hinges' L-pins** (y 188.0, z 154.6), not about its back top edge. It swings
-  **21°** in FT-1 before the layer camera meets the head's input-mirror block (24° before), and 25° in
-  S2. `P["door_open_deg"]` is now 21.
+- **The lid turns about the hinges' L-pins** (y 188.0, z 154.6), not about its back top edge. It swings **21°** in
+  FT-1 before the layer camera meets the head's input-mirror block (24° before), and 25° in S2. `P["door_open_deg"]`
+  is now 21.
 - **Saginaw's one latch would sit under the window stack.** It is 88 mm off the box's centre line, which on this
   layout is 44 mm from the window's centre, inside the door's window bore. Two of the same latch now sit at the door's
   front corners, ±120 mm along the latch edge, each in a cutout we make.
 - **The panel studs are 3/8-16 collar studs**, 28.6 mm tall with a Ø15.87 collar whose top is 12.7 mm up, not #10
-  studs flush in the deck.
-  The two back studs sit under the X-LSM150B's ends, so they are cut off flush. The deck clears the front two
-  (Ø18, no longer the fab deck's #10 counterbores) and is held by two clamp cups and nuts.
+  studs flush in the deck. The two back studs sit under the X-LSM150B's ends, so they are cut off flush. The deck
+  clears the front two (Ø18, no longer the fab deck's #10 counterbores) and is held by two clamp cups and nuts.
 - **The cube's plates are a 7.62 mm flange plus a 7.62 mm boss**, so FT-1V's floor is 13.3 mm above the box's, not
   21.0. FT-1V's whole stack, the head and the cross-beams sit 7.7 mm lower.
 - **The box's deck does not pass the door's opening flat.** The collar's inside is 342.9 × 241.3 mm, and the deck is
@@ -98,9 +97,9 @@ What the real parts changed:
 - **The cube's face opening is 256.54 mm square with R11.43 corners**, from Ideal Vacuum's STEP. This settles the
   question in [Will the cassette fit](#will-the-cassette-fit-through-the-cubes-face): the 245 mm deck clears it by
   5.8 mm a side, and `ft_cassette.py` passes the cassette through it.
-- **The cube's door hinges on its left edge.** Two P106868 hinges sit there, because a bottom hinge's leaf would sit on
-  the front rail. It swings a full 120°, and its interlock key is out of its head at 5°. Four P107936 knobs hold it, in the plate's own holes, so the door has no
-  screws.
+- **The cube's door hinges on its left edge.** Two P106868 hinges sit there, because a bottom hinge's leaf would sit
+  on the front rail. It swings a full 120°, and its interlock key is out of its head at 5°. Four P107936 knobs hold
+  it, in the plate's own holes, so the door has no screws.
 - **The cube's top plate (MK-13) is ours.** P108171's grips and finger pockets lie under the window ring, so MK-13 is
   machined to P108171's outline without them.
 - **The frame:**
@@ -140,7 +139,7 @@ The checks on the real parts (`out/checks.md`, [`out/ef-checks.md`](out/ef-check
   - the KF-25 clamp screws: 22 of 30 straight, all 30 with an L-key;
   - the door's four quick knobs: a hand fits round each;
   - the box's two latches: not from straight above with a 250 mm screwdriver. The head is in the way, and over the
-    left latch the handle meets the layer camera 43 mm up, so they need a short key.
+    left latch the handle meets the layer camera 43 mm up, so they need a short driver or key.
 - **Fit:** the box's deck is 3.7 mm too wide to pass the door's 241.3 mm collar flat; bare, it passes tilted 15°.
   The cassette passes the cube's 256.54 mm opening ([`out/cassette.md`](out/cassette.md)).
 - **Head service:** the routes come out as before ([`out/head-service.md`](out/head-service.md)).
