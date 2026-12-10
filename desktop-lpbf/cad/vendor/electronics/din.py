@@ -189,6 +189,33 @@ def relay_module(n=1, w=None, H=None, D=None, key="plc_rsc", label=None):
     return it
 
 
+def mos_ttl(n=8, key="mos_ttl", label=None):
+    """n Weidmüller MICROOPTO MOS 5VTTL/24VDC 0,1A side by side (the Pi's 3.3 V outputs to 24 V: on at about 2 V,
+    under 0.1 mA in, 100 mA sourced out): the stepped housing from the maker's drawing, its foot over the rail and the
+    latch slider beside it, three screw clamps at each end on the tiers' tops (positions scaled from the plan view,
+    est.). Control end (0 V, TTL, +5 V) at -y, load end (+24 V, 14, 0 V) at +y."""
+    from .catalog import SPEC                                                 # noqa: PLC0415
+    s = SPEC[key]
+    w = s["w"]
+    bodies, feet, screws = [], [], []
+    fy0, fy1, fz0, fz1 = s["foot"]
+    ly0, ly1, lz0, lz1 = s["latch"]
+    for k in range(n):
+        x0 = k * w
+        bodies.append(cq.Workplane("YZ").polyline(s["profile"]).close().extrude(w - 0.05).val()
+                      .translate(V(x0, 0, 0)))
+        feet.append(box(x0 + 0.4, x0 + w - 0.45, fy0, fy1, fz0, fz1).fuse(
+            box(x0 + 0.8, x0 + w - 0.85, ly0, ly1, lz0, lz1)))
+        screws += [cyl(1.7, (x0 + w / 2, y, z - 2.5), "z", 2.0) for y, z in s["screws"]]
+    it = Item(key, label or f"{n} x {s['pn']}")
+    it.add("housings", comp(bodies), "cream")
+    it.add("feet", comp(feet), "dark")
+    it.add("screws", comp(screws), "steel")
+    it.port("control", (n * w / 2, s["profile"][0][0] - 2.0, 60.0), (0, -1, 0))
+    it.meta.update(w=n * w, H=s["profile"][2][0] - s["profile"][0][0], D=s["profile"][7][1], n=n, grade="B")
+    return it
+
+
 def from_spec(key, label=None):
     """A modular device from catalog.SPEC[key]: drawn from its side profile (breakers, HDR/DDR supplies, the safety
     relay, the contactor) with its terminal screws in wells, toggle, LED, push-in holes; swapped for the maker's STEP

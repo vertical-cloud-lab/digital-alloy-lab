@@ -1,0 +1,48 @@
+# Electrical parts library (#352)
+
+The fast-track model's electrical parts, reconstructed from the makers' own CAD, their dimensioned drawings and, where
+neither exists, their photos scaled from a known dimension. [`FIDELITY.md`](FIDELITY.md) grades every part (A: the
+maker's CAD, B: a dimensioned drawing, C: scaled photos, D: an envelope; none is D) and gives the source and the date
+read. [`../../../fast-track/cad/ft_electrical.py`](../../../fast-track/cad/ft_electrical.py) places them in the
+fast-track machines.
+
+| Module | What it builds |
+|---|---|
+| [`geom.py`](geom.py) | the `Item` container (bodies with color keys, named ports: a point and the way a plug comes off), solids, and `route()`: a cable as straight runs joined by true circular bends, so its bend radius is a number the checks read |
+| [`catalog.py`](catalog.py) | `SPEC`: every part's numbers, with where they come from |
+| [`din.py`](din.py) | the DIN rail, end brackets, terminals, breakers, the Mean Well HDR/DDR supplies, the safety relay, contactors, PLC-RSC relays, the Weidmüller MOS output modules, SSRs on their heat sinks, wiring duct |
+| [`supplies.py`](supplies.py) | the enclosed (HRP-600, LRS-350) and DIN (SDR-240) Mean Well supplies, the Zaber brick |
+| [`panel_devices.py`](panel_devices.py) | the SOLO and CN708 controllers, the PATLITE stack light; the 22 mm operators (from `idec.py`) |
+| [`idec.py`](idec.py) | the interlock station: IDEC's FB3W-413Z box, its XW1E E-stop and HW key switch, button and lamp |
+| [`enclosures.py`](enclosures.py) | the control cabinet (Saginaw SCE-24H2408LP with its back panel, door, hinges, latches, feet) |
+| [`computing.py`](computing.py) | the PC, the RTC4 card, the Pi 5 with its HATs on a DIN plate, the DIN boards |
+| [`fan.py`](fan.py) | the ebm-papst 4414 F fan, its LZ30-4 guard and the bent bracket |
+| [`connectors.py`](connectors.py) | D-sub plugs and hoods, IEC C13, RJ45, USB-A, M8, cable glands |
+| [`vendor_cad.py`](vendor_cad.py), [`fetch_vendor.py`](fetch_vendor.py) | the makers' files (see below) |
+
+## The makers' files
+
+None of the makers' STEP files used here may be redistributed: Mean Well grants no right to, AutomationDirect's are
+for its customers' use, ebm-papst reserves its rights, and IDEC's terms forbid copying its materials. This repo is
+public, so it holds only each file's URL, size and sha256 (`vendor_cad.FILES`), and a drawn model of every part made
+from the same maker's drawing and from measurements of the STEP. The drawn model is what a fresh checkout builds;
+it is grade B or C.
+
+```bash
+cd desktop-lpbf/cad
+python -m vendor.electronics.fetch_vendor             # download into ~/.cache/digital-alloy-lab/vendor-electronics
+python -m vendor.electronics.fetch_vendor --check     # only check what is cached
+python -m vendor.electronics.fetch_vendor --from DIR  # copy from a folder you downloaded into by hand
+```
+
+With a file in the cache and its sha256 matching, the build swaps the drawn bodies for the maker's solids (grade A)
+and keeps the drawn part's ports. A file whose sha256 differs is refused: the maker may have revised it, so measure it
+before updating the table. `DAL_VENDOR_CAD=0` builds the drawn models even with the cache present. IDEC's download page
+runs in a browser (its button asks IDEC's API with a session token), so fetch those four files by hand from the parts'
+CAD tabs on idec.com and use `--from`.
+
+## Renders
+
+`python desktop-lpbf/fast-track/cad/ft_electrical.py parts` (under `xvfb-run`) draws every part alone:
+[`parts-drawn.png`](../../../fast-track/img/electrical/parts-drawn.png) as the repo draws it, and
+[`parts-maker.png`](../../../fast-track/img/electrical/parts-maker.png) with the makers' files from the cache.

@@ -131,6 +131,15 @@ SPEC = {
                     clip=(24.9, 31.25, 95.67)),
     "opto16": dict(pn="eletechsup 24DIA16_R, 16-channel opto input, RS485 Modbus, in its DIN case", case=(70.0, 88.0, 47.0),
                    terms=((-38.0, 10, 5.0), (38.0, 10, 5.0))),
+    # Weidmüller MICROOPTO MOS 5VTTL/24VDC 0,1A (8937920000): 6.1 wide, 88.1 across the rail, 90.3 above its top
+    # (97.8 above the panel), data sheet p. 5 (Maßbild). The stepped profile is traced off that drawing at 6.86 px/mm,
+    # its two dimensioned extents agreeing within 0.1 %; (y across the rail from its center, z from the panel)
+    "mos_ttl": dict(pn="Weidmüller MICROOPTO MOS 5VTTL/24VDC 0,1A (8937920000)", w=6.1,
+                    profile=[(-41.9, 12.3), (45.5, 12.3), (45.5, 53.6), (36.2, 55.1), (39.1, 74.5), (30.3, 76.5),
+                             (33.5, 95.5), (33.5, 97.8), (-29.5, 97.8), (-29.5, 95.5), (-26.3, 76.5), (-35.3, 74.5),
+                             (-32.5, 55.1), (-41.9, 53.6)],
+                    foot=(-42.3, 25.2, 7.5, 12.3), latch=(-42.3, -18.0, 0.5, 7.5),
+                    screws=((-37.2, 53.6), (-30.6, 76.5), (-23.8, 97.8), (40.5, 53.6), (33.5, 76.5), (27.0, 97.8))),
     "uln8": dict(pn="ULN2803A relay-interface board, 8 channels, on a DIN carrier", carrier=(72.0, 90.0, 3.0),
                  standoff=6.0, board=(65.0, 80.0), terms=((-30.0, 10, 5.08), (30.0, 10, 5.08)), chips=((0, 0),)),
     "rs485": dict(pn="Waveshare USB TO RS485 (FT232 + SP485EEN) on a printed DIN carrier", carrier=(30.0, 90.0, 3.0),

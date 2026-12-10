@@ -344,7 +344,7 @@ def cabinet(out, c, door_open_deg=0.0):
               (DIN.relay_module(2), "K3, K4: PLC-RSC-24DC/21 relays", "C4")]
     if c["pi"]:
         B += [(DIN.relay_module(8), "Pi output relays (8 x PLC-RSC-24DC/21)", "C3"),
-              (COMP.din_board("uln8"), "ULN2803A relay-interface board", "C3"),
+              (DIN.mos_ttl(8), "Pi output interface: 8 x Weidmüller MOS 5VTTL/24VDC 0,1A (8937920000)", "C3"),
               (COMP.din_board("opto16"), "16-channel opto input board", "C3"),
               (COMP.pi_node(), "Pi node: Raspberry Pi 5, MCC 134, MCC 128", "C2"),
               (COMP.din_board("rs485"), "USB-RS485 adapter", "C3")]
@@ -576,9 +576,11 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
         cable(out, "eth", a, gl["eth"], [(a[0][0], a[0][1] + 36.0, a[0][2]), (g[0], g[1], 40.0)],
               ends=("PC Ethernet", "Pi node"))
     if c["safety"]:
+        # out of the station's right end, back along the bench's right edge (x 634: 5.5 clear of the PC's side,
+        # inside the bench's edge at 640), up beside the PC and over its top to the gland
         so = stn["out"][0]
-        xr = so[0] + CABLE["station"]["r_min"] * 1.05
-        cable(out, "station", stn["out"], gl["station"], [(xr, so[1], so[2]), (xr, so[1], 60.0),
+        xr = max(so[0] + CABLE["station"]["r_min"] * 1.05, 634.0)
+        cable(out, "station", stn["out"], gl["station"], [(xr, so[1], so[2]), (xr, 180.0, so[2]), (xr, 180.0, 60.0),
                                                           (gl["station"][0][0], gl["station"][0][1], 60.0)],
               ends=("interlock station", "cabinet terminals"))
         sp = stk["cable"][0]
@@ -692,6 +694,8 @@ LOADS = [
     ("HDR-150-15", "scan head, one rail (peak)", 6.0, "hurrySCAN 20/30 data sheet: +-(15 + 1.5) V at up to 6 A", "always"),
     ("HDR-60-5", "Pi 5 with USB devices", 4.0, "Raspberry Pi: 5 A supply, 1.6 A to USB; 0.8 A typical bare", "pi"),
     ("HDR-60-5", "MCC 134 + MCC 128", 0.16, "MCC data sheets: 24 + 135 mA max", "pi"),
+    ("HDR-60-5", "8 x MOS 5VTTL/24VDC, 5 V auxiliary supply", 8 * 0.009, "Weidmüller 8937920000: 9 mA max each",
+     "pi"),
     ("DDR-30G-12", "hopper vibration motor (M3)", 1.0, "est.: no motor chosen yet", "zaber"),
 ]
 HEATERS = {"lrs350": (6, 50.0), "hrp600": (8, 50.0)}     # cartridges and W each (parts.csv H1: 24 V 50 W)
@@ -863,14 +867,14 @@ VIEWS = [   # (file, title, before: name prefixes, after: name prefixes, view di
      ("+-15 V supply for the head",), ("HDR-150-15, the head's", "+-15 V plug at the head", "+-15 V cable"),
      (-0.8, -1.4, 0.9)),
     ("station", "Interlock station: E-stop, key switch, RESET, EMISSION ON", ("Safety relay box", "E-stop", "Key switch"),
-     ("Safety relay box: interlock", "E-stop", "Key switch", "RESET", "EMISSION ON", "Interlock-station"),
+     ("Safety relay box: interlock", "E-stop", "Key switch", "RESET", "EMISSION ON", "Interlock-station", "Station gland"),
      (-0.6, -1.5, 1.2)),
     ("lamp", "Emission lamp: a red dome before, a PATLITE LR4 stack light on its plate after", ("Emission lamp",),
      ("Emission lamp",), (1.2, -1.3, 0.5)),
     ("fan", "120 mm fan: an ebm-papst 4414 F with its LZ30-4 guard and bracket (E7)", ("120 mm fan",),
      ("120 mm fan",), (0.6, 1.5, 0.5)),
     ("cables", "The head's cables: XY2-100, +-15 V, laser control, the hoses", ("Head cables and hoses",),
-     ("XY2-100", "+-15 V cable", "+-15 V plug", "Head hose", "Laser control"), (-1.0, -1.2, 0.9)),
+     ("XY2-100", "+-15 V cable", "+-15 V plug", "Head cooling", "Head purge", "Laser control"), (-1.0, -1.2, 0.9)),
     ("heater", "Heater and thermocouple harness, and the back-wall glands", ("Heater and TC cable", "IP68 cable glands"),
      ("Heater and thermocouple", "Well-block heater", "IP68 cable glands"), (1.0, 1.2, 0.6)),
 ]
@@ -968,6 +972,104 @@ def render(state="FT-1"):
     return made
 
 
+# Every reconstructed part alone, as the repo draws it (the makers' files absent) and, where the maker's CAD is
+# cached, as the maker's file: (file stem, label, builder, grade with the maker's file, grade as committed)
+def _library():
+    from vendor.electronics import idec as IDEC                              # noqa: PLC0415
+    return [
+        ("cabinet", "Saginaw SCE-24H2408LP cabinet, door open", lambda: ENC.wall_cabinet(door_open_deg=100.0), "B", "B"),
+        ("pc", "Dell Pro Tower QCT1250", lambda: COMP.pc_tower("pc"), "B/C", "B/C"),
+        ("rtc4", "SCANLAB RTC4 PCIe", lambda: COMP.rtc4_card("rtc4"), "B/C", "B/C"),
+        ("hrp600", "Mean Well HRP-600-24", lambda: SUP.enclosed_supply("hrp600"), "A", "B"),
+        ("lrs350", "Mean Well LRS-350-24", lambda: SUP.enclosed_supply("lrs350"), "A", "B"),
+        ("sdr240", "Mean Well SDR-240-24", lambda: SUP.din_supply("sdr240"), "A", "B"),
+        ("hdr150", "Mean Well HDR-150-15", lambda: DIN.from_spec("hdr150_15"), "A", "B"),
+        ("hdr60", "Mean Well HDR-60-5", lambda: DIN.from_spec("hdr60_5"), "A", "B"),
+        ("ddr30", "Mean Well DDR-30G-12", lambda: DIN.from_spec("ddr30_12"), "A", "B"),
+        ("ps14s", "Zaber PS14S-48V37", lambda: SUP.desktop_brick("ps14s"), "C", "C"),
+        ("q1", "Eaton FAZ-C20-2-NA (Q1)", lambda: DIN.from_spec("breaker_2p"), "A", "B"),
+        ("q2", "Eaton FAZ 1-pole (Q2-Q4)", lambda: DIN.from_spec("breaker_1p"), "B", "B"),
+        ("g9se", "Omron G9SE-201", lambda: DIN.from_spec("g9se"), "B", "B"),
+        ("relays", "Phoenix PLC-RSC-24DC/21 x 2", lambda: DIN.relay_module(2), "B/C", "B/C"),
+        ("mos", "Weidmüller MOS 5VTTL/24VDC x 8", lambda: DIN.mos_ttl(8), "B", "B"),
+        ("contactor", "WEG CWBS12-33-30C03", lambda: DIN.from_spec("contactor"), "B/C", "B/C"),
+        ("ssr", "Crydom D1D20 on HS201DR", lambda: DIN.ssr_heatsink(), "B", "B"),
+        ("terms", "DN-T12-A and DN-G10 terminals", lambda: DIN.terminal_block(8, pe_every=4), "A", "B"),
+        ("endstop", "DN-EB35 end bracket", lambda: DIN.end_stop(0.0), "A", "B"),
+        ("rail", "DN-R35S1 DIN rail, 150 mm", lambda: DIN.din_rail(150.0), "B", "B"),
+        ("duct", "Panduit G1X2LG6 duct, 150 mm", lambda: DIN.wire_duct(150.0), "B", "B"),
+        ("pi", "Pi 5 + MCC 134 + MCC 128 on a Winford plate", lambda: COMP.pi_node(), "B/C", "B/C"),
+        ("opto16", "eletechsup 24DIA16", lambda: COMP.din_board("opto16"), "C", "C"),
+        ("rs485", "Waveshare USB TO RS485 on a carrier", lambda: COMP.din_board("rs485"), "B", "B"),
+        ("solo", "AutomationDirect SOLO SL4848-VR-D", lambda: PD.din_1_16_controller(key="solo"), "A", "B"),
+        ("cn708", "DwyerOmega CN708", lambda: PD.din_1_16_controller(key="cn708"), "B", "B"),
+        ("station", "IDEC FB3W-413Z", lambda: IDEC.fb_box(label_under=3), "B", "B"),
+        ("estop", "IDEC XW1E-BV403M-R", lambda: IDEC.estop(), "A", "B"),
+        ("key", "IDEC HW1K-2PB11", lambda: IDEC.key_switch(), "A", "B"),
+        ("reset", "IDEC HW1B-M1F10-S", lambda: IDEC.push_button("blue"), "A", "B"),
+        ("lamp", "IDEC HW1P-1FQD-R-24V", lambda: IDEC.pilot_light("red"), "A", "B"),
+        ("stack", "PATLITE LR4-302WJNW-RYG", lambda: PD.stack_light(), "B", "B"),
+        ("fan", "ebm-papst 4414 F", lambda: FAN.fan120(), "A", "B"),
+        ("guard", "ebm-papst LZ30-4 guard", lambda: FAN.fan_guard(), "B", "B"),
+        ("db25", "HARTING DB-25 hood, plug", lambda: CON.dsub_plug("B", cable_d=8.5), "B", "B"),
+        ("de9", "HARTING DE-9 hood, plug", lambda: CON.dsub_plug("E", cable_d=7.5), "B", "B"),
+        ("c13", "IEC C13 plug", lambda: CON.iec_c13_plug(), "B", "B"),
+        ("rj45", "RJ45 plug", lambda: CON.rj45_plug(), "A", "A"),
+        ("gland", "HUMMEL HSK-K M20 gland", lambda: CON.cable_gland("M20", (6.0, 12.0), wall_t=2.0), "B", "B"),
+    ]
+
+
+def render_parts(cols=8, tile=(330, 300)):
+    """img/electrical/parts-drawn.png (every part as the repo draws it, no makers' files) and parts-maker.png (the
+    same with the makers' files from the cache, where there are any)."""
+    import numpy as np                                                      # noqa: PLC0415
+    from PIL import Image, ImageDraw                                        # noqa: PLC0415
+
+    import ft_model as M                                                    # noqa: PLC0415
+    import ft_render as R                                                   # noqa: PLC0415
+    from vendor.electronics import vendor_cad as VC                         # noqa: PLC0415
+    IMG.mkdir(parents=True, exist_ok=True)
+    lib = _library()
+    made = []
+    for mode in ("drawn", "maker"):
+        VC.ENABLED = mode == "maker"
+        VC._MEM.clear()
+        tiles = []
+        for stem, label, fn, g_a, g_b in lib:
+            it = fn()
+            parts = [M.Part(f"{stem} {k}", sh, hexcol(c), "", "electrical", "") for k, (_, sh, c) in enumerate(it.bodies)]
+            pl = R.plotter(tile)
+            R.add_parts(pl, parts)
+            bb = it.bbox()
+            lo, hi = np.array((bb.xmin, bb.ymin, bb.zmin)), np.array((bb.xmax, bb.ymax, bb.zmax))
+            c = (lo + hi) / 2
+            r = max(np.linalg.norm(hi - lo) / 2, 10.0)
+            d = np.array((1.0, -1.3, 0.9))
+            d /= np.linalg.norm(d)
+            R.cam(pl, dict(pos=tuple(c + d * r / np.tan(np.radians(30) / 2) * 1.05), focal=tuple(c), view_angle=30))
+            img = Image.fromarray(R.shot(pl))
+            src = it.meta.get("source") if mode == "maker" else None
+            g = (g_a if src else g_b) if mode == "maker" else g_b
+            dr = ImageDraw.Draw(img)
+            dr.rectangle((0, tile[1] - 40, tile[0], tile[1]), fill=(38, 50, 66))
+            dr.text((8, tile[1] - 36), label[:46], fill=(255, 255, 255))
+            dr.text((8, tile[1] - 20), f"grade {g}" + (" (the maker's file)" if src else ""), fill=(190, 205, 220))
+            tiles.append(img)
+            print(mode, stem, flush=True)
+        rows = (len(tiles) + cols - 1) // cols
+        sheet = Image.new("RGB", (cols * tile[0], rows * tile[1]), "white")
+        for k, t in enumerate(tiles):
+            sheet.paste(t, ((k % cols) * tile[0], (k // cols) * tile[1]))
+        title = ("Every electrical part as the repo draws it (no makers' files)" if mode == "drawn" else
+                 "The same parts with the makers' own CAD from the local cache (grade A where there is one)")
+        Image.fromarray(R.caption(np.asarray(sheet), title, "desktop-lpbf/cad/vendor/electronics; grades as in "
+                                  "FIDELITY.md")).save(IMG / f"parts-{mode}.png")
+        made.append(f"parts-{mode}")
+    VC.ENABLED = True
+    VC._MEM.clear()
+    return made
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     if cmd == "check":
@@ -975,9 +1077,12 @@ def main():
     elif cmd == "render":
         for st in (sys.argv[2:] or ["FT-1"]):
             render(st)
+    elif cmd == "parts":
+        render_parts()
     else:
-        raise SystemExit(f"unknown command {cmd} (check, render)")
+        raise SystemExit(f"unknown command {cmd} (check, render, parts)")
 
 
 if __name__ == "__main__":
-    main()
+    sys.modules["ft_electrical"] = sys.modules["__main__"]    # ft_model imports this module by name: one copy, one
+    main()                                                    # ENABLED, one LAST
