@@ -15,7 +15,7 @@ state (S2 has the box but no gas; FT-0, FT-1 with each bed, FT-1V).
 | [`gv_export.py`](gv_export.py) | STEP export of the gas and vacuum parts, one named, colored assembly per state (written to `/tmp/gv-step`, not committed: about 10 MB a state) |
 | [`gv_flow.py`](gv_flow.py) | Writes [`FLOW.md`](FLOW.md): FT-1's feed and exhaust pressure drops at 86 L/min on the drawn routes and fittings (`fast_track.py`'s terms), the split between the two exhaust lines, what brings the box down, and FT-0's and FT-1V's exhaust at 39 L/min |
 | [`gv_pid.py`](gv_pid.py) | Writes [`PID.md`](PID.md): the gas and vacuum P&ID as the model lays it out, and `control/io-list.csv`'s gas tags found among the drawn parts |
-| [`gv_probe.py`](gv_probe.py) | How far `gv_checks.py`'s wrench fits around a hex in 24 directions, and what stops it; with a distance, the hex moved back along its axis first (a what-if for a longer fitting) |
+| [`gv_probe.py`](gv_probe.py) | How far `gv_checks.py`'s wrench fits around a hex in 24 directions, and what stops it; with a distance, the hex moved back along its axis first (a what-if for a longer fitting); with `--crowfoot`, a crowfoot on a ratchet, with no extension, 3 in. or 6 in. |
 | [`gv_fidelity.py`](gv_fidelity.py) | Writes [`FIDELITY.md`](FIDELITY.md): every part's grade, source, date read and where it's used |
 | [`gv_verify.py`](gv_verify.py) | Our parts against the vendors' STEP files, where one was read (`out/verify.md`) |
 | [`fetch_vendor.py`](fetch_vendor.py) | The 64 vendor files read, by URL and sha256 |
@@ -30,6 +30,7 @@ python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_pid.py      # PID.md
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_flow.py     # FLOW.md
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_export.py   # /tmp/gv-step/gas-vacuum-<state>.step
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_probe.py FT-1 "Exhaust bulkhead union 1" 10   # the right-wall nut 10 mm further in
+python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_probe.py FT-1 "Exhaust bulkhead union 1" --crowfoot   # a crowfoot on it
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/fetch_vendor.py --dir /tmp/gv-vendor    # then gv_verify.py
 git worktree add /tmp/gvbase 99c41ed5 && python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py cache /tmp/gvbase
 xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py
