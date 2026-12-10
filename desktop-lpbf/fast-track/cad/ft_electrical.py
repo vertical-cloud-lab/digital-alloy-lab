@@ -949,7 +949,8 @@ def _shot(R, parts, focus, dirn, size=(900, 700), faint=0.08, box=None):
     return R.shot(pl)
 
 
-def render(state="FT-1"):
+def render(state="FT-1", only=None):
+    """Before/after views (only: a set of names from VIEWS, "cabinet", "overview"; all by default)."""
     import numpy as np                                                      # noqa: PLC0415
     from PIL import Image                                                   # noqa: PLC0415
 
@@ -969,7 +970,10 @@ def render(state="FT-1"):
         return ((min(b.xmin for b in bb), min(b.ymin for b in bb), min(b.zmin for b in bb)),
                 (max(b.xmax for b in bb), max(b.ymax for b in bb), max(b.zmax for b in bb)))
 
+    want = (lambda n: only is None or n in only)
     for fn, title, bp, ap, dirn in VIEWS:
+        if not want(fn):
+            continue
         fb, fa = _sel(before, bp), _sel(after, ap)
         if not fa:
             continue
@@ -987,46 +991,48 @@ def render(state="FT-1"):
             IMG / f"{fn}{sfx}.png")
         made.append(fn + sfx)
         print("wrote", fn, flush=True)
-    # the new parts: the cabinet open, from the front; the cabinet's rails close up
-    cab = _sel(after, ("Control cabinet",))[0].shape.BoundingBox()
-    inside = [p for p in after if not p.name.startswith("Control cabinet") and
-              cab.xmin - 1 <= p.shape.BoundingBox().center.x <= cab.xmax + 1 and
-              cab.ymin - 1 <= p.shape.BoundingBox().center.y <= cab.ymax + 1 and
-              cab.zmin - 1 <= p.shape.BoundingBox().center.z <= cab.zmax + 1]
-    door = [p for p in inside if "(door)" in p.name]
-    panel = [p for p in inside if p not in door]
-    box = ((cab.xmin, cab.ymin, cab.zmin), (cab.xmax, cab.ymax, cab.zmax))
-    img = _shot(R, [p for p in after if not p.name.startswith("Control cabinet")], panel, (1.0, 0.0, 0.05),
-                size=(1200, 1100), faint=0.0, box=box)
-    im = Image.fromarray(R.caption(img, "The control cabinet's back panel (door and body hidden)",
-                   "rails A-D top to bottom: breakers and supplies; safety relay, relays, Pi node; contactors, SSRs, "
-                   "terminals; mains and DC terminals, DDR-30G-12; the heater supply bottom left"))
-    im.save(IMG / f"cabinet-panel{sfx}.png")
-    made.append("cabinet-panel" + sfx)
-    whole = _sel(after, ("Control cabinet", "Cabinet stand", "Cabinet gland")) + inside
-    img = _shot(R, after, whole, (1.3, -1.0, 0.6), size=(1200, 900), box=bbox_of(whole))
-    Image.fromarray(R.caption(img, "The control cabinet on its stand, beside the PC",
-                              "Saginaw SCE-24H2408LP; glands in its bottom face")).save(IMG / f"cabinet{sfx}.png")
-    made.append("cabinet" + sfx)
-    # E1: the cabinet exploded along its panel's normal (+x): the rails, the ducts, the devices, the door's controllers
-    import dataclasses                                                      # noqa: PLC0415
-    lift = [("(door)", 330.0), ("DIN rail", 60.0), ("Wiring duct", 110.0)]
-    exp = [dataclasses.replace(p, shape=p.shape.translate(cq.Vector(
-        next((d for k, d in lift if (k in p.name if k == "(door)" else p.name.startswith(k))), 190.0), 0.0, 0.0)))
-        for p in inside if not p.name.startswith("Cabinet gland")]
-    shell = _sel(after, ("Control cabinet", "Cabinet gland"))
-    img = _shot(R, shell + exp, exp, (0.8, -1.0, 0.45), size=(1400, 1000), faint=0.10, box=bbox_of(shell + exp))
-    Image.fromarray(R.caption(img, "The control cabinet exploded along its panel's normal (E1)",
-                              "the back panel (body faint); the DIN rails +60 mm; the ducts +110; the devices +190; "
-                              "the door's controllers +330")).save(IMG / f"cabinet-exploded{sfx}.png")
-    made.append("cabinet-exploded" + sfx)
-    # the whole machine, the electrical parts in color and the rest faint
-    elec = [p for p in after if p.name in DEV_OF or p.name in DEVICES or
-            any(p.name == c["name"] for c in LAST[state]["cables"])]
-    img = _shot(R, after, elec, (-1.2, -1.5, 0.9), size=(1500, 1000), faint=0.12, box=bbox_of(after))
-    Image.fromarray(R.caption(img, f"{state}: the electrical parts and harnesses",
-                              "the rest of the machine faint")).save(IMG / f"overview-{state.lower()}.png")
-    made.append(f"overview-{state.lower()}")
+    if want("cabinet"):
+        # the new parts: the cabinet open, from the front; the cabinet's rails close up
+        cab = _sel(after, ("Control cabinet",))[0].shape.BoundingBox()
+        inside = [p for p in after if not p.name.startswith("Control cabinet") and
+                  cab.xmin - 1 <= p.shape.BoundingBox().center.x <= cab.xmax + 1 and
+                  cab.ymin - 1 <= p.shape.BoundingBox().center.y <= cab.ymax + 1 and
+                  cab.zmin - 1 <= p.shape.BoundingBox().center.z <= cab.zmax + 1]
+        door = [p for p in inside if "(door)" in p.name]
+        panel = [p for p in inside if p not in door]
+        box = ((cab.xmin, cab.ymin, cab.zmin), (cab.xmax, cab.ymax, cab.zmax))
+        img = _shot(R, [p for p in after if not p.name.startswith("Control cabinet")], panel, (1.0, 0.0, 0.05),
+                    size=(1200, 1100), faint=0.0, box=box)
+        im = Image.fromarray(R.caption(img, "The control cabinet's back panel (door and body hidden)",
+                       "rails A-D top to bottom: breakers and supplies; safety relay, relays, Pi node; contactors, SSRs, "
+                       "terminals; mains and DC terminals, DDR-30G-12; the heater supply bottom left"))
+        im.save(IMG / f"cabinet-panel{sfx}.png")
+        made.append("cabinet-panel" + sfx)
+        whole = _sel(after, ("Control cabinet", "Cabinet stand", "Cabinet gland")) + inside
+        img = _shot(R, after, whole, (1.3, -1.0, 0.6), size=(1200, 900), box=bbox_of(whole))
+        Image.fromarray(R.caption(img, "The control cabinet on its stand, beside the PC",
+                                  "Saginaw SCE-24H2408LP; glands in its bottom face")).save(IMG / f"cabinet{sfx}.png")
+        made.append("cabinet" + sfx)
+        # E1: the cabinet exploded along its panel's normal (+x): the rails, the ducts, the devices, the door's controllers
+        import dataclasses                                                      # noqa: PLC0415
+        lift = [("(door)", 330.0), ("DIN rail", 60.0), ("Wiring duct", 110.0)]
+        exp = [dataclasses.replace(p, shape=p.shape.translate(cq.Vector(
+            next((d for k, d in lift if (k in p.name if k == "(door)" else p.name.startswith(k))), 190.0), 0.0, 0.0)))
+            for p in inside if not p.name.startswith("Cabinet gland")]
+        shell = _sel(after, ("Control cabinet", "Cabinet gland"))
+        img = _shot(R, shell + exp, exp, (0.8, -1.0, 0.45), size=(1400, 1000), faint=0.10, box=bbox_of(shell + exp))
+        Image.fromarray(R.caption(img, "The control cabinet exploded along its panel's normal (E1)",
+                                  "the back panel (body faint); the DIN rails +60 mm; the ducts +110; the devices +190; "
+                                  "the door's controllers +330")).save(IMG / f"cabinet-exploded{sfx}.png")
+        made.append("cabinet-exploded" + sfx)
+    if want("overview"):
+        # the whole machine, the electrical parts in color and the rest faint
+        elec = [p for p in after if p.name in DEV_OF or p.name in DEVICES or
+                any(p.name == c["name"] for c in LAST[state]["cables"])]
+        img = _shot(R, after, elec, (-1.2, -1.5, 0.9), size=(1500, 1000), faint=0.12, box=bbox_of(after))
+        Image.fromarray(R.caption(img, f"{state}: the electrical parts and harnesses",
+                                  "the rest of the machine faint")).save(IMG / f"overview-{state.lower()}.png")
+        made.append(f"overview-{state.lower()}")
     return made
 
 
@@ -1154,9 +1160,14 @@ def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     if cmd == "check":
         check()
-    elif cmd == "render":
-        for st in (sys.argv[2:] or ["FT-1"]):
-            render(st)
+    elif cmd == "render":                # render [STATE ...] [--only fan,overview,...]
+        args = sys.argv[2:]
+        only = None
+        if "--only" in args:
+            k = args.index("--only")
+            only, args = set(args[k + 1].split(",")), args[:k] + args[k + 2:]
+        for st in (args or ["FT-1"]):
+            render(st, only)
     elif cmd == "parts":
         render_parts()
     elif cmd == "step":

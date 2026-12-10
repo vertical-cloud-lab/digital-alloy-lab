@@ -88,7 +88,8 @@ All sources were read on 2026-12-10 unless noted. "est." marks a number that is 
 
 The probes and patches belong to the monitoring parts (MON6), which `ft_model.py` draws itself; this subsystem
 supplies their amplifier (the MCC 134 above) and their cable (the heater and TC harness). They are graded here because
-#352 lists them; changing their geometry is left to the monitoring parts' owner.
+#352 lists them; changing their geometry is left to the monitoring parts' owner. PR #360 (#353, monitoring) redraws
+the patches as Labfacility XE-3450-001 silicone patches; where it does, its grades supersede the patch row below.
 
 | Part | Grade | Source | Notes |
 |---|---|---|---|

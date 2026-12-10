@@ -425,7 +425,8 @@ track carries the same safety and heater signals where it has the same devices. 
 | ![The interlock station](../img/electrical/station.png) | ![The stack light](../img/electrical/lamp.png) |
 | ![The box fan](../img/electrical/fan.png) | ![The head's cables and hoses](../img/electrical/cables.png) |
 | ![The heater and thermocouple harness](../img/electrical/heater.png) | ![FT-1 with the electrical parts](../img/electrical/overview-ft-1.png) |
-| ![The cabinet exploded along its panel's normal (E1)](../img/electrical/cabinet-exploded.png) | |
+| ![The cabinet exploded along its panel's normal (E1)](../img/electrical/cabinet-exploded.png) | ![FT-1V's fan on the cube's back plate](../img/electrical/fan-ft-1v.png) |
+| ![FT-1V with the electrical parts](../img/electrical/overview-ft-1v.png) | |
 
 Each part alone: [as drawn](../img/electrical/parts-drawn.png) and
 [from the makers' files](../img/electrical/parts-maker.png).
