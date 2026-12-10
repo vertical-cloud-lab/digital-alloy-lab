@@ -9,11 +9,11 @@ Cases
             substrate at the layer's gap. Answers what the runner's 4.5 mm strips can't: does the heap last to the far
             end, and how do packing and thickness change along the stroke as it shrinks? ~0.9 M particles.
   push4     the plate-scale heap push (heap_push.py) at a coarse-graining of 4 instead of 11: the line's own profile
-            (line_figures.py's out/dem/<case>_profile.npz) pushed 112 mm by the 57 mm cord. Checks the lateral mixing the
+            (line_figures.py's out/dem/<case>_profile.npz) pushed 120 mm at 40 mm/s by the 57 mm cord. Checks the lateral mixing the
             plate map uses against particle size. ~0.25 M parcels.
   doser4    the micro line tube (10 mm bore, 2-start) at CG 4, pre-filled over 6 turns, spinning at 120 rpm while
-            it traverses a fixed deck at 8 mm/s: the line's mass per mm, CV and pulses at 2.75x finer parcels than
-            the runner's CG 11. ~0.2 M parcels.
+            it traverses a fixed deck at 20 mm/s (13.1 mg/mm at the 131 mg/rev the runner's CG-11 twin gives once
+            the funnel has filled): the line's mass per mm, CV and pulses at 2.75x finer parcels. ~0.2 M parcels.
 
 Contact model: Hertz-Mindlin with rolling resistance (DEM-Engine's default model, "Crr"), no cohesion (the runner's
 line cases are dry too; DEM-Engine needs a custom force-model string for SJKR-type cohesion). E is softened to 10 MPa
@@ -167,7 +167,7 @@ def push4(a, DEME):
         e, mg = z["edges"], z["mg"]
         yc = 0.5 * (e[:-1] + e[1:])
     yc = yc - 0.5 * (yc[mg > 0.3 * mg.max()].min() + yc[mg > 0.3 * mg.max()].max())
-    stroke = 0.006 if a.smoke else 0.112
+    stroke = 0.006 if a.smoke else 0.120     # the line at x -62 to the overflow slot at +58, as heap_push.py
     dt = 0.15 * rayleigh(r.min(), E_GPU)
     S = solver_common(DEME, a.out, dt)
     mp = S.LoadMaterial({"E": E_GPU, "nu": NU, "CoR": 0.6, "mu": 0.5, "Crr": 0.1})
@@ -246,12 +246,15 @@ if __name__ == "__main__":
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--gap-um", type=float, default=80.0)
     ap.add_argument("--mg-per-mm", type=float, default=13.1)
-    ap.add_argument("--v", type=float, default=50.0, help="mm/s: cord speed (strip, push4) or gantry speed (doser4)")
+    ap.add_argument("--v", type=float, default=None,
+                    help="mm/s: cord speed (strip, push4; default 40, ftctl's spread_speed) or gantry speed (doser4; default 20)")
     ap.add_argument("--profile", help="<case>_profile.npz from line_figures.py, or a raw line_profile.npz (push4)")
     ap.add_argument("--tube-obj", help="the tube's OBJ in world coordinates (doser4)")
     ap.add_argument("--fill", help="npy of pre-fill points, metres (doser4)")
     ap.add_argument("--rpm", type=float, default=120.0)
     ap.add_argument("--deck-mm", type=float, default=5.0)
     a = ap.parse_args()
+    if a.v is None:
+        a.v = 20.0 if a.case == "doser4" else 40.0
     import DEME  # noqa: E402  (pip install "DEME[cuda12]"; fails on a machine with no NVIDIA driver)
     {"strip": strip, "push4": push4, "doser4": doser4}[a.case](a, DEME)

@@ -24,7 +24,7 @@ case "$cmd" in
   smoke)
     for c in strip push4 doser4; do
       extra=""
-      [ "$c" = push4 ] && extra="--profile $HERE/../out/dem/L2_micro_line_profile.npz"
+      [ "$c" = push4 ] && extra="--profile $HERE/../out/dem/L3_micro_primed_profile.npz"
       [ "$c" = doser4 ] && extra="--tube-obj $HERE/../out/dem/micro_tube_world.obj --fill $HERE/../out/dem/micro_fill_cg4.npy"
       (cd ~/dal_hpc && CASE=$c OUT="$ROOT/smoke_$c" HERE="$HERE" ARGS="--smoke $extra" \
          sbatch --export=ALL "$HERE/deme_doser.sbatch")

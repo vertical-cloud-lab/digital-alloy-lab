@@ -13,10 +13,10 @@
    "case": "line_120rpm",
    "f_step": 880.0000000000001,
    "f_mesh": 88.0,
-   "acc_rms_g": 0.00812002052696757,
-   "acc_peak_g": 0.016232351088097362,
-   "lc_pp_mg_during": 1735.7125511959212,
-   "lc_settle_s_to_5mg": 0.6700000000000008
+   "acc_rms_g": 0.008070552337060805,
+   "acc_peak_g": 0.015211300535036663,
+   "lc_pp_mg_during": 1735.1450013627464,
+   "lc_settle_s_to_5mg": 0.6700000000000004
   },
   {
    "case": "spread_50mm_s",
@@ -30,7 +30,7 @@
  ],
  "modes_hz": {
   "line_60rpm_ringdown_hz": 38.27751196172249,
-  "line_120rpm_ringdown_hz": 38.400000000000006,
+  "line_120rpm_ringdown_hz": 38.333333333333336,
   "spread_50mm_s_ringdown_hz": 38.400000000000006,
   "load_cell_analytic_hz": 38.80723166618472,
   "arm_vertical_analytic_hz": 236.63065047651529,

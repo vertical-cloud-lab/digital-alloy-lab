@@ -27,8 +27,8 @@ line apart. That is too coarse for the heap in front of the cord to even out (§
 
 So the line needs a smaller tube that gives less per turn, with two starts so each turn gives two smaller surges:
 the **line tube**, a Ø10 bore with a Ø4 core, a 5 mm pitch, two 1.2 mm flights, and a Ø2.5 exit at the tip of a
-12 mm funnel. Its DEM (§2.1) gives 50 ± 7 mg/rev at 120 rpm, so 13.1 mg/mm comes out at 7.7 mm/s with a surge
-every 1.9 mm, and a 52 mm line takes 6.8 s. The Ø2.5 exit is ~70 D50 of the real powder across, against ~30 D50 for
+12 mm funnel. Its DEM (§2.1) gives 131 mg/rev at 120 rpm once the funnel has filled (from empty it takes four turns
+to get there), so 13.1 mg/mm comes out at 20 mm/s with a surge every 5 mm, and a 52 mm line takes 2.6 s. The Ø2.5 exit is ~70 D50 of the real powder across, against ~30 D50 for
 the rig's 1.07 mm annulus, which runs AlSi10Mg today.
 
 A Ø10 tube holds too little for a build (one FT-1T3 build at 40 µm is 187 g), so it is the metering end of a
@@ -69,7 +69,7 @@ from the plate to the scan head, cut at the cover slide) and the carriage's swee
 The sequence per layer becomes: scan; return the cord over the scanned layer to the dosing park (x −64 for the
 carriage's centre, so the cord is at −81); lower the plate; weigh the doser; run the bridge to y −26, lay the line to
 y +26 while turning the tube; stop the tube and run back to y −82; weigh again; spread forward to +76.5 (the cord
-1.5 mm into the overflow slot). The bridge's moves add ~2 s and the line 6.8 s, both inside the 54–108 s layer
+1.5 mm into the overflow slot). The bridge's moves add ~2 s and the line 2.6 s, both inside the 54–108 s layer
 FT-1T3's thermal model asks for at +10 K (README §3).
 
 The CAD checks the clearances at both ends of the line and parked
@@ -147,15 +147,16 @@ The tube's rpm sets the mass per second and the bridge's speed turns it into mas
 |---|---|---|---|---|---|
 | rig tube, 1 start | 60 | 231 | 17.6 | 17.6 | 2.9 |
 | rig tube, 1 start | 120 | 181 | 27.7 | 13.8 | 1.9 |
-| line tube, 2 starts | 60 | 64 | 4.9 | 2.4 | 10.6 |
-| line tube, 2 starts | 90 | 56 | 6.4 | 2.1 | 8.2 |
-| line tube, 2 starts | 120 | 50 | 7.7 | 1.9 | 6.8 |
+| line tube, 2 starts | 30 | 213 | 8.1 | 8.1 | 6.4 |
+| line tube, 2 starts | 60 | 167 | 12.8 | 6.4 | 4.1 |
+| line tube, 2 starts | 90 | 145 | 16.6 | 5.5 | 3.1 |
+| line tube, 2 starts | 120 | 131 | 20.0 | 5.0 | 2.6 |
 
 Faster turning shortens the line but barely changes the surge spacing (mg/rev only falls as rpm^−0.35). Avoid
 50–70 rpm on the bridge: the 44-tooth gear's mesh frequency (44 Hz at 60 rpm) sits on the doser's 38 Hz mode on the
 load cell (§2.6). The bridge's acceleration doesn't matter for the line, which starts and stops with the tube: the tube
-starts turning ~0.3 s before the bridge moves (the start-up in §2.3), and the line's ends fall on the well block
-outside the blanks' y range.
+starts turning with the bridge from a primed tube (§2.2), and the line's ends fall on the well block outside the
+blanks' y range.
 
 ### 1.6 Closing the loop on mass
 
@@ -173,15 +174,26 @@ So each layer's dose is known to about 1 %, and the next line's rpm or speed is 
 step per layer). Zero drift (~10 mg/K) cancels in a pair taken ~10 s apart. That is a closed loop the hopper can't
 have: the full machine's 3 kg cell under its reservoir dock "cannot resolve one 0.04–0.33 g dose" (`modules.md` §3),
 and FT-1T3's hopper isn't weighed at all. Weighing *during* the line is not useful: the tube's own turning shakes the
-cell by ±1.7–3.7 g peak to peak (gear mesh and step ripple), far more than the 100 mg/s flow.
+cell by ±1.7–3.7 g peak to peak (gear mesh and step ripple), far more than the 262 mg/s flow.
+
+How well the per-layer trim holds a build is in [`closed_loop.py`](analysis/doser-line/closed_loop.py)
+([`out/closed_loop.png`](analysis/doser-line/out/closed_loop.png)): 275 layers of FT-1T3 at 40 µm, 681 mg a line,
+with assumed (not yet measured) faults: mg/rev falling 10 % as the reservoir empties and recovering at a refill,
+±4 % slow wander, 10 % scatter per turn (so 4.4 % per 5.2-turn line, pessimistic against the DEM's 2–3 %) and a bench
+calibration 5 % off. Run open loop on that calibration, the lines are 8.8 % RMS off target and the worst of 200 builds
+falls to 0.93 of the layer's steady need: a short-fed layer. Updating mg/rev from each line's weighing (gain 0.3)
+holds them to 4.7 % RMS, with the worst line still 1.03× the need at D 1.3. Paying back each line's shortfall in the
+next does worse (7.1 %), because it feeds the per-line scatter back in.
+
+![Closed loop](analysis/doser-line/out/closed_loop.png)
 
 ### 1.7 Size, heat, refill and argon
 
 - **Size and mass:** the stepped tube is ~180 mm along its axis, Ø32 at its widest (Ø48 at the gear); doser, motor,
   cradle and powder ~0.55 kg. The bridge's slide carries it 146 mm from its post.
-- **Heat:** the doser is over the 200 °C plate only while it lays the line, ~9 s of each layer. Radiation from the
-  plate to the tube's underside is 0.26 W for a bare metal tube (ε 0.1) and 1.4 W for a polymer one (ε 0.9), so its
-  mean temperature rises 0.3–1.6 K over the box air (39 °C with the fan) and 0.04–0.4 K per line. The doser can be
+- **Heat:** the doser is over the 200 °C plate only while it lays the line and crosses back, ~5 s of each layer.
+  Radiation from the plate to the tube's underside is 0.26 W for a bare metal tube (ε 0.1) and 1.4 W for a polymer one
+  (ε 0.9), so its mean temperature rises 0.2–0.9 K over the box air (39 °C with the fan) and 0.02–0.2 K per pass. The doser can be
   printed in a high-temperature polymer (PA-CF or PC) like powder-doser's, with a stainless liner in the Ø10 bore for
   wear; the box air, not the plate, sets its temperature. The motor and load cell see the box air, inside the
   0–50 °C the Zaber stages in the box are rated for; a load cell's compensated range is typically −10 to 40 °C,
@@ -207,9 +219,11 @@ The full machine doses with a fixed metering base on the lid: a fluted roller al
 (38 / 97 / 233 cm³) for 45 / 70 / 95 mm dose lines (`modules.md` §3). A doser line takes the metering base's place: a
 100 mm y-axis on the lid over the dose end, a tube per reservoir size, and the load cell under the doser instead of
 under the dock. The mg/mm (1.0 / 2.6 / 4.3 for S25 / M50 / L75 at 40 µm and D 1.3) is 3–13× less than FT-1T3's, so
-the line tube's 50 mg/rev would put a surge every 25 / 9.7 / 5.8 mm. M50 and L75 need a tube with less per turn: mg/rev
-scales with the flight's pocket, (bore² − core²) × pitch, so a Ø6 bore, Ø2 core and 3 mm pitch gives ~11 mg/rev, a
-surge every 2–6 mm on all three. The reservoirs' NFC tags move to the tubes.
+the line tube's 131 mg/rev would put a surge every 65 / 25 / 15 mm. They need a tube with less per turn: mg/rev
+scales with the flight's pocket, (bore² − core²) × pitch, so a Ø6 bore, Ø2 core and 3 mm pitch gives ~30 mg/rev (a
+surge every 15 / 5.8 / 3.5 mm with two starts), and a Ø5 bore, Ø2 core and 2.5 mm pitch with three starts ~16 mg/rev
+(5.5 / 2.1 / 1.3 mm). Its exit would be ~Ø1.5, ~40 D50 of the real powder, more than the rig's 30 D50 annulus that
+runs AlSi10Mg today. The reservoirs' NFC tags move to the tubes.
 
 ## 2. DEM of the line, from the auger to the layer
 
@@ -250,7 +264,57 @@ of the rig, and the line tube's exit is drawn ≥ 6 parcels across (Ø2.5 = 6 D5
 *Mass out of the exit against revolutions, and the rate in 5 ms windows: the rig's one surge per turn (as the rig
 shows) and the line tube's steadier, smaller flow.*
 
-<!-- DEM2 -->
+### 2.2 The line on the moving deck
+
+<!-- LINE -->
+
+### 2.3 Under the cord: the real-size strip
+
+<!-- STRIP -->
+
+### 2.4 The heap push: sideways mixing, spill and two powders
+
+<!-- HEAP -->
+
+### 2.5 The whole plate
+
+<!-- PLATE -->
+
+### 2.6 The bridge and the load cell in MuJoCo
+
+[`gantry_mujoco.py`](analysis/doser-line/gantry_mujoco.py) models the bridge's slide, the doser hanging from the load
+cell (a 1 kg single-point cell, ~33 N/mm, with 0.55 kg on it and 3 % damping), and the tube turning in its bearings
+with the NEMA 11's step ripple and the 44-tooth gear's mesh as torque ripple. It asks two things: does the motion
+shake the flow, and how soon after a move can the cell be read?
+
+| case | outlet acceleration, RMS / peak (g) | load cell during the line, peak to peak (g) | settles to 5 mg after the stop (s) |
+|---|---|---|---|
+| rig tube, 60 rpm, bridge at 17.6 mm/s | 0.027 / 0.058 | 3.7 | 0.55 |
+| line tube, 120 rpm, bridge at 20 mm/s | 0.008 / 0.015 | 1.7 | 0.67 |
+
+![MuJoCo](analysis/doser-line/out/gantry.png)
+
+The doser rings on the cell at 38 Hz (38.8 Hz by hand). At 60 rpm the gear meshes at 44 Hz, close to it, which is why
+that case shakes three times harder; at 120 rpm the mesh (88 Hz) is well clear. Either way the outlet moves at under
+0.06 g against the 1 g that drives the flow, and the bridge's starts and stops (0.5 m/s²) are 0.05 g. The motion doesn't
+shape the flow, so the DEM's deck at constant speed under a still tube is a fair model of the bridge, and a coupled
+DEM–multibody run isn't needed. The motion matters only to the load cell: read it after the 0.7 s ring-down, never
+during the line.
+
+### 2.7 Bigger runs on ORC's GPUs
+
+The runner's DEM is coarse-grained ×11 in the tube and on the deck, and real size only in 4.5 mm strips.
+[`orc/`](analysis/doser-line/orc/README.md) has three DEM-Engine cases for BYU's ORC L40S nodes that close those gaps,
+on byu-vcl's `hpc/byu_rc/` pattern (`orc_doser.sh setup`, `smoke`, `submit`, `status`, `pack`):
+
+| case | what it answers | size |
+|---|---|---|
+| `strip` | real size, 4 mm wide, over the whole 112 mm stroke at 40 mm/s: does the heap still feed the layer at the far end? | ~0.9 M particles |
+| `push4` | the heap push at CG 4 on L3's line: is D_y independent of parcel size? | ~0.25 M |
+| `doser4` | the line tube at CG 4 over a deck at 20 mm/s: the line's CV with parcels 2.75× finer | ~0.2–0.4 M |
+
+None has run: the runner has no GPU, and DEM-Engine has no CPU backend. A comment that names the ORC handle starts
+the session that can run them; each case has a 1 % smoke run first.
 
 
 ## 3. What a line makes possible that a hopper can't

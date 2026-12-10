@@ -81,16 +81,27 @@ def synthetic_line(mg_per_mm, amp, period, cg=11.0, length=52.0, seed=3):
     return np.array(pts), np.array(rad)
 
 
-def line_from_case(name):
+def line_from_case(name, length=52.0):
+    """The parcels the twin laid, cut to one FT-1T3 line (52 mm) and centred on the plate. The twins lay longer lines
+    (62-80 mm), so this takes a line's worth: from the start for a primed run (its start-up is the real line's), and
+    the last 52 mm with the run-out for a run from an empty tube (whose four-turn start-up a real line never sees)."""
     z = np.load(os.path.join(dd.WORK, name, "line_profile.npz"))
     xw, yw, zw, r = z["xw"], z["yw"], z["zw"], z["r"]
-    c = json.load(open(os.path.join(dd.WORK, name, "case.json")))["cfg"]
+    meta = json.load(open(os.path.join(dd.WORK, name, "case.json")))
+    c = meta["cfg"]
     h = c["deck_h_mm"]
-    # line coordinate: twin y on the moving deck; centre the 52 mm line on the plate
-    y = yw - 0.5 * (yw.min() + yw.max())
-    x = xw - np.median(xw)
-    zz = zw + h
-    return np.stack([x, y, zz], -1), r
+    v = c["v_mm_s"]
+    # on the moving deck the line's first powder ends up at y = v (run_s + after_s) and its last near v after_s
+    y_start, y_stop = v * (meta["run_s"] + c["after_s"]), v * c["after_s"]
+    if c.get("prime_revs", 0) > 0:
+        lo, hi = y_start - length, y_start + 3.0
+    else:
+        lo, hi = y_stop - 3.0, y_stop + length
+    keep = (yw >= lo) & (yw <= hi)
+    y = yw[keep] - 0.5 * (lo + hi)
+    x = xw[keep] - np.median(xw[keep])
+    zz = zw[keep] + h
+    return np.stack([x, y, zz], -1), r[keep]
 
 
 def build(name, P, R, gap=0.0, stroke=120.0, v=40.0, E=2.0e5, ndump=24):
@@ -248,6 +259,11 @@ if __name__ == "__main__":
         mgmm, amp, per = map(float, a.synthetic.split(","))
         P, R = synthetic_line(mgmm, amp, per)
     wd, meta = build(a.nm, P, R, a.gap, a.stroke, a.v)
+    if a.line:
+        meta["line"] = a.line
+    else:
+        meta["synthetic"] = [mgmm, amp, per]
+    json.dump(meta, open(os.path.join(wd, "meta.json"), "w"), indent=1)
     print(json.dumps(meta))
     if a.cmd == "run":
         rc, wall = run(wd, a.np)

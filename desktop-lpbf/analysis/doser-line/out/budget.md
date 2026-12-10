@@ -25,15 +25,15 @@ FT-1T3 at 40 µm and D 1.3 needs **13.1 mg/mm** over 52 mm.
 | doser | rpm | mg/rev | mg/s | gantry (mm/s) | pulse spacing (mm) | line time (s) |
 |---|---|---|---|---|---|---|
 | rig tube, 22.5 deg, 1 start | 15 | 375 | 94 | 7.2 | 28.7 | 7.3 |
-| line tube (DEM M1), 22.5 deg, 2 starts | 15 | 104 | 26 | 2.0 | 4.0 | 26.1 |
+| line tube (DEM L2), 22.5 deg, 2 starts | 15 | 271 | 68 | 5.2 | 10.4 | 10.0 |
 | rig tube, 22.5 deg, 1 start | 30 | 294 | 147 | 11.2 | 22.5 | 4.6 |
-| line tube (DEM M1), 22.5 deg, 2 starts | 30 | 82 | 41 | 3.1 | 3.1 | 16.7 |
+| line tube (DEM L2), 22.5 deg, 2 starts | 30 | 213 | 106 | 8.1 | 8.1 | 6.4 |
 | rig tube, 22.5 deg, 1 start | 60 | 231 | 231 | 17.6 | 17.6 | 2.9 |
-| line tube (DEM M1), 22.5 deg, 2 starts | 60 | 64 | 64 | 4.9 | 2.4 | 10.6 |
+| line tube (DEM L2), 22.5 deg, 2 starts | 60 | 167 | 167 | 12.8 | 6.4 | 4.1 |
 | rig tube, 22.5 deg, 1 start | 90 | 200 | 301 | 23.0 | 15.3 | 2.3 |
-| line tube (DEM M1), 22.5 deg, 2 starts | 90 | 56 | 83 | 6.4 | 2.1 | 8.2 |
+| line tube (DEM L2), 22.5 deg, 2 starts | 90 | 145 | 217 | 16.6 | 5.5 | 3.1 |
 | rig tube, 22.5 deg, 1 start | 120 | 181 | 362 | 27.7 | 13.8 | 1.9 |
-| line tube (DEM M1), 22.5 deg, 2 starts | 120 | 50 | 101 | 7.7 | 1.9 | 6.8 |
+| line tube (DEM L2), 22.5 deg, 2 starts | 120 | 131 | 262 | 20.0 | 5.0 | 2.6 |
 
 Load cell, before-and-after weighing of one line (dose 681 mg):
 
@@ -45,10 +45,10 @@ Load cell, before-and-after weighing of one line (dose 681 mg):
 
 Heat while over the 200 °C bed (box air 39 °C):
 
-| doser body | ε eff. | W over the plate | mean W | mean rise (K) | rise per 9 s line (K) |
+| doser body | ε eff. | W over the plate | mean W | mean rise (K) | rise per 5 s pass (K) |
 |---|---|---|---|---|---|
-| 304 or 6061 tube, bare | 0.09 | 0.26 | 0.03 | 0.3 | 0.04 |
-| PC / PA-CF tube | 0.47 | 1.36 | 0.15 | 1.6 | 0.41 |
+| 304 or 6061 tube, bare | 0.09 | 0.26 | 0.02 | 0.2 | 0.02 |
+| PC / PA-CF tube | 0.47 | 1.36 | 0.09 | 0.9 | 0.23 |
 
 One FT-1T3 build (11 mm at 40 µm, D 1.3): **187 g**.
 
