@@ -1061,23 +1061,24 @@ src("hepa_cradle", vendor="made (6061)", pn="(drawn here)", grade="made", read="
 
 
 def hepa_cradle(he, zb):
-    """Two V blocks on a base plate under a lying 5169K72 (he: the placed housing), on the bench at zb."""
-    bb = he.bodies["housing"].BoundingBox()
-    ax_x = bb.xlen > bb.ylen
-    c = bb.center
-    r = min(bb.ylen, bb.zlen) / 2 if ax_x else min(bb.xlen, bb.zlen) / 2
-    L = bb.xlen if ax_x else bb.ylen
+    """Two V blocks on a base plate under a lying 5169K72 (he: the placed housing), on the bench at zb. The axis comes
+    from the outlet port (on the axis, facing out of the can's bottom); the blocks sit under the can (Ø87.9), 30 and 65
+    from the outlet's face, clear of the lid and its bail clips."""
+    o = np.array(he.ports["out"].p, float)
+    a = -np.array(he.ports["out"].d, float)                   # from the outlet into the can
+    r = 87.9 / 2 + 2.0                                        # the can's rolled seams stand ~1.5 proud
     blocks = []
-    for f in (-0.3, 0.3):
+    pts = [o + a * 32.0, o + a * 62.0]
+    ax_x = abs(a[0]) > abs(a[1])
+    for q in pts:
         if ax_x:
-            x0 = c.x + f * L
-            blk = box(x0 - 6.0, x0 + 6.0, c.y - r - 8.0, c.y + r + 8.0, zb + 6.35, bb.zmin + r * 0.6)
-            blk = blk.cut(cyl(r + 0.5, (x0 - 7.0, c.y, c.z), (1, 0, 0), 14.0))
+            blk = box(q[0] - 6.0, q[0] + 6.0, q[1] - r - 8.0, q[1] + r + 8.0, zb + 6.35, q[2] - r * 0.4)
+            blk = blk.cut(cyl(r, (q[0] - 7.0, q[1], q[2]), (1, 0, 0), 14.0))
         else:
-            y0 = c.y + f * L
-            blk = box(c.x - r - 8.0, c.x + r + 8.0, y0 - 6.0, y0 + 6.0, zb + 6.35, bb.zmin + r * 0.6)
-            blk = blk.cut(cyl(r + 0.5, (c.x, y0 - 7.0, c.z), (0, 1, 0), 14.0))
+            blk = box(q[0] - r - 8.0, q[0] + r + 8.0, q[1] - 6.0, q[1] + 6.0, zb + 6.35, q[2] - r * 0.4)
+            blk = blk.cut(cyl(r, (q[0], q[1] - 7.0, q[2]), (0, 1, 0), 14.0))
         blocks.append(blk)
-    w = (L * 0.8, 2 * r + 16.0) if ax_x else (2 * r + 16.0, L * 0.8)
-    base = box(c.x - w[0] / 2, c.x + w[0] / 2, c.y - w[1] / 2, c.y + w[1] / 2, zb, zb + 6.35)
+    c = (pts[0] + pts[1]) / 2
+    w = (50.0, 2 * r + 16.0) if ax_x else (2 * r + 16.0, 50.0)          # under the can only (the lid's rim is lower)
+    base = box(c[0] - w[0] / 2, c[0] + w[0] / 2, c[1] - w[1] / 2, c[1] + w[1] / 2, zb, zb + 6.35)
     return GP("hepa_cradle", {"cradle": fuse([base] + blocks)}, {"cradle": ALU}, {}, [])

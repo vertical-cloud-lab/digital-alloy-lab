@@ -75,7 +75,7 @@ JOINTS = [
     ("Exhaust hex reducing nipple", "Exhaust check valve", "3/4 NPT made up"),
     ("Exhaust hex reducing nipple", "Exhaust HEPA housing", "1/2 NPT in the housing's inlet"),
     ("Exhaust HEPA housing", "Exhaust HEPA housing", "bodies of one part"),
-    ("Exhaust HEPA housing", "Exhaust HEPA cradle", "housing resting in its V blocks"),
+    ("Exhaust HEPA housing", "Exhaust HEPA cradle", "housing resting in its V blocks (line contact)"),
     ("Trace sample: tap fitting", "Exhaust check valve", "1/8 NPT in the tap"),
     ("Trace sample: G-04's fittings", "Trace-cell isolation valve G-04", "1/4 NPT made up"),
     ("Trace-cell isolation valve G-04", "Trace-cell isolation valve G-04", "bodies of one part"),
@@ -285,27 +285,36 @@ def tee_at(s, c, run_dir, branch_dir):
     return g.placed(tuple(c), tuple(x), tuple(z))
 
 
-def box_exhaust_outside(zb, b1, b2):
+def box_exhaust_outside(zb, b1, b2, tee=None, line1_from=None):
     """Both lines to the 3/4 in. tee behind the box's right end, its branch down: N2404-12-12, the CB75 (flow down) and
     a 3/4 x 1/2 hex nipple into the HEPA housing, which lies on a cradle on the bench, its outlet toward -x. (No 1 in.
     hose: the CB75 to HEPA run is 30 mm, so the hose and its barbs drop out.) The AO 3000 samples the CB75's 1/8 NPT
     tap through G-04; the second OX-6 (G-06) watches the HEPA's discharge."""
     lay = Layout()
-    zt = TEE["z"]
-    tee = tee_at(0.75, (TEE["x"], TEE["y"], zt), (0, 1, 0), (0, 0, -1))
+    T_ = tee or TEE
+    zt = T_["z"]
+    tee = tee_at(0.75, (T_["x"], T_["y"], zt), (0, 1, 0), (0, 0, -1))
     lay.part("Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)", tee, "G3b")
     ra = stub_into(GP_.tube_reducer(0.5, 0.75), "stub", tee.ports["a"])
-    rb = stub_into(GP_.tube_reducer(0.5, 0.75), "stub", tee.ports["b"])
     lay.part("Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)", ra, "G3b")
-    lay.part("Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)", rb, "G3b")
-    p1 = tube_end(b1.ports["out"])
     pa = tube_end(ra.ports["nut"])
-    tube("Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee", [
-        p1, (TEE["x"], p1[1], zt), pa], 0.5, lay, "G3b")
-    p2 = tube_end(b2.ports["out"])
-    pb = tube_end(rb.ports["nut"])
-    tube("Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee", [
-        p2, (p2[0], RUN2_Y, zt), (TEE["x"], RUN2_Y, zt), pb], 0.5, lay, "G3b")
+    if line1_from is None:
+        p1 = tube_end(b1.ports["out"])
+        tube("Exhaust line 1 outside: 1/2 in. x 0.035 304, bulkhead 1 to the tee", [
+            p1, (T_["x"], p1[1], zt), pa], 0.5, lay, "G3b")
+    else:                                     # FT-1V: from the reducing union on the exhaust feedthrough
+        p1 = tube_end(line1_from)
+        tube("Exhaust line outside: 1/2 in. x 0.035 304, the cube's exhaust feedthrough to the tee (FT-1V)", [
+            p1, (T_["x"], p1[1], zt), pa], 0.5, lay, "G3b")
+    if b2 is not None:
+        rb = stub_into(GP_.tube_reducer(0.5, 0.75), "stub", tee.ports["b"])
+        lay.part("Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)", rb, "G3b")
+        p2 = tube_end(b2.ports["out"])
+        pb = tube_end(rb.ports["nut"])
+        tube("Exhaust line 2 outside: 1/2 in. x 0.035 304, bulkhead 2 round the back to the tee", [
+            p2, (p2[0], RUN2_Y, zt), (T_["x"], RUN2_Y, zt), pb], 0.5, lay, "G3b")
+    else:
+        lay.part("Exhaust tee's line 2 port plugged (Swagelok SS-1210-P), FT-1V", plug_in(tee.ports["b"]), "G3b")
     br = tee.ports["branch"]
     mc = GP_.male_connector(0.75, 0.75)
     mc = mc.at_port("tube", tuple(np.array(br.p) + np.array(br.d) * 6.0), tuple(-np.array(br.d)))
@@ -601,3 +610,154 @@ def supply(zb, two=True, inlet_port=None):
         hs = G.hose_bent(pts, 13.0, 6.35, 55.0, 50.0, "supply hose")
         lay.route("Argon supply: hose to the gas panel, 1/4 in. ID inert-gas hose (class)", hs, "G1b", HOSE_C)
     return lay, reg_out
+
+
+# --------------------------------------------------------------------------------------------------
+# FT-1V: the 12 in. cube. Argon in and exhaust out through KF25 tube feedthroughs on the right plate, set at the lines'
+# own axes: the feed at (y -72, zbed + 4), clear of the door; the exhaust at (y 41.5, zbed + 6), between the hopper's
+# sweep (y <= 23) and the X-LSM100B carriage plate's (y 60-68), so MK-11b takes its outlet on its +x end here (a tube
+# off its back can't turn in the 20 mm before the carriage plate). The pump train on the left plate's first port, the
+# PVG-500 on the second, the two 9C-K25 on the back.
+# --------------------------------------------------------------------------------------------------
+def cube_right_ports(zbed):
+    """(y, z) of the right plate's two KF25 ports: argon in, exhaust out."""
+    return (-72.0, zbed + 4.0), (41.5, zbed + 6.0)
+
+
+def cube_left_ports(yc, cz):
+    """(y, z) of the left plate's two KF25 ports: the pump (y 40) and the gauge (y -40), both at z 0. At ft_model's
+    (y 70 and 140, z 43) the valve and the gauge hit the gantry's left diagonal brace (y 93-129 at z 43) and the
+    back-left upright; MON2's light comes in at y 0 above z 67."""
+    return (yc - 5.0, cz - 103.0), (yc - 85.0, cz - 103.0)
+
+
+def union_straight(s):
+    d = {0.25: dict(A=40.9, E=4.8, af=12.7), 0.375: dict(A=45.0, E=7.1, af=15.9)}[s]
+    g = GP_.reducing_union(s, s, A=d["A"], E=d["E"], body_af=d["af"])
+    return g
+
+
+def on_tube_end(gp, pname, tp):
+    """Place gp's tube port pname on a tube end (a Port of kind tube_end: p at the end, d out of the tube)."""
+    D = GP_.TUBE[tp.size]["D"]
+    p = np.array(tp.p) - np.array(tp.d) * D
+    return gp.at_port(pname, tuple(p), tuple(-np.array(tp.d)))
+
+
+def kf_joint(lay, label, port, wing=(0, 0, 1), pid="E3"):
+    ring, clamp = GP_.kf25_joint(port.p, port.d, wing)
+    lay.part(f"{label}: KF25 centering ring", ring, pid)
+    lay.part(f"{label}: KF25 wing-nut clamp", clamp, pid)
+
+
+def plug_in(port, s=0.75):
+    """A tube-fitting plug (Swagelok SS-1210-P class) in a port: its stem to the tube stop, its head outside the nut."""
+    t = GP_.TUBE[s]
+    p, d = np.array(port.p), np.array(port.d)
+    stem = cyl(t["od"] / 2, tuple(p - d * t["D"]), tuple(d), t["D"])
+    head = G.hex_prism(t["nut_af"], 10.0, tuple(p), tuple(d))
+    return G.GP("plug", {"plug": fuse_([stem, head])}, {"plug": GP_.SS}, {}, [])
+
+
+def kf25_flare_adapter():
+    """KF25 to a 3/8 in. SAE 45 deg flare female (class, D): the flare nut's face at z 0 ('flare', facing -z) onto the
+    pump's male intake; the KF25 face at z 88 facing +z ('kf')."""
+    nut = G.hex_prism(19.05, 15.0, (0, 0, 0), (0, 0, 1))
+    tb = cyl(6.35, (0, 0, 15.0), (0, 0, 1), 60.3)
+    k = GP_.kf25_stub(12.7).bodies["stub"].translate(V(0, 0, 88.0))
+    s = fuse_([nut, tb, k]).cut(cyl(4.0, (0, 0, -1), (0, 0, 1), 90.0))
+    return G.GP("kf25_flare", {"adapter": s}, {"adapter": GP_.SS},
+                {"flare": G.Port((0, 0, 0), (0, 0, -1), "flare_f", 0.375), "kf": G.Port((0, 0, 88.0), (0, 0, 1), "kf", 25)},
+                [G.Hex("flare nut", (0, 0, 7.5), (0, 0, 1), 19.05, 15.0)])
+
+
+def cube_inside(zbed, xs_r):
+    """Inside the cube: the feed tube from MK-11a's socket to a union on feedthrough A's inner end; the exhaust from
+    MK-11b's +x end boss to a union on feedthrough B's. xs_r: the right plate's KF25 flange faces (x)."""
+    lay = Layout()
+    (yA, zA), (yB, zB) = cube_right_ports(zbed)
+    fa = GP_.kf25_blank_feedthrough(0.25, stub_out=25.0, stub_in=xs_r - 95.7)
+    fa = fa.at_port("kf", (xs_r, yA, zA), (-1, 0, 0))
+    lay.part("FT-1V argon feedthrough, KF25 blank with a 1/4 in. tube welded through (class)", fa, "E5")
+    ua = on_tube_end(union_straight(0.25), "big", fa.ports["vac"])
+    lay.part("FT-1V argon feed union inside the cube, 1/4 in. (Swagelok SS-400-6)", ua, "G3")
+    zf = zbed + 4.0
+    tube("Argon feed tube to the nozzle, 1/4 in. x 0.035 304 (MK-11a's socket), FT-1V", [
+        (0.0, -46.0, zf), (0.0, yA, zf), tube_end(ua.ports["small"])], 0.25, lay, "G3", check_ends=False)
+    fb = GP_.kf25_blank_feedthrough(0.375, stub_out=25.0, stub_in=xs_r - 87.2)
+    fb = fb.at_port("kf", (xs_r, yB, zB), (-1, 0, 0))
+    lay.part("FT-1V exhaust feedthrough, KF25 blank with a 3/8 in. tube welded through (class)", fb, "E5")
+    ub = on_tube_end(union_straight(0.375), "big", fb.ports["vac"])
+    lay.part("FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6)", ub, "G3")
+    boss = box(30.0, 36.0, yB - 7.0, yB + 7.0, zbed, zbed + 12.0).cut(cyl(3.6, (29.0, yB, zB), (1, 0, 0), 8.0))
+    lay.part("Exhaust collector's +x outlet boss, FT-1V (MK-11b for the cube: its outlet on the end)",
+             G.GP("bo", {"b": boss}, {"b": GP_.SS}), "MK-11")
+    tube("Exhaust hose to the HEPA: 3/8 in. x 0.035 304 from MK-11b's end boss to the union, FT-1V", [
+        (36.0, yB, zB), tube_end(ub.ports["small"])], 0.375, lay, "G3", check_ends=False)
+    return lay, fa, fb
+
+
+def cube_outside(zb, zbed, fa, fb, xs_l, ys_b, kf_left, kf_back, panel_outlet):
+    """Outside the cube: the feed from the panel (3/8 in., under the door's swing) to feedthrough A; the exhaust from
+    feedthrough B to the 3/4 in. tee (line 2's port plugged), the CB75 and the HEPA; the pump train, gauge and the
+    electrical feedthroughs."""
+    lay = Layout()
+    for lab, port in (("FT-1V argon feedthrough", fa.ports["kf"]), ("FT-1V exhaust feedthrough", fb.ports["kf"])):
+        kf_joint(lay, lab, G.Port(port.p, tuple(-np.array(port.d)), "kf", 25), wing=(0, 0, 1))
+    # feed: SS-600-6-4 on the air end, the 3/8 in. line from the panel
+    ra = on_tube_end(GP_.reducing_union(0.375, 0.25, A=43.2, E=4.8, body_af=15.9), "small", fa.ports["air"])
+    lay.part("FT-1V argon feed: reducing union on the feedthrough, 3/8 x 1/4 in. (Swagelok SS-600-6-4)", ra, "G3b")
+    p0 = tube_end(panel_outlet)
+    pe = tube_end(ra.ports["big"])
+    xr, yr, zr = 290.0, -219.7, -60.0
+    tube("Argon feed line, 3/8 in. x 0.035 304, gas panel to the cube, under the door's swing (FT-1V)", [
+        p0, (-330.0, p0[1], p0[2]), (-330.0, yr, zr), (xr, yr, zr), (xr, pe[1], zr), (xr, pe[1], pe[2]), pe],
+        0.375, lay, "G3b", check_ends=False)
+    # exhaust: SS-810-6-6 on the air end, 1/2 in. to the tee at x 290, z = the port's
+    rb = on_tube_end(GP_.reducing_union(0.5, 0.375), "small", fb.ports["air"])
+    lay.part("FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6)", rb, "G3b")
+    ex, cb, he = box_exhaust_outside(zb, None, None, tee=dict(x=xr, y=TEE["y"], z=fb.ports["air"].p[2]),
+                                     line1_from=rb.ports["big"])
+    lay.add(ex)
+    # the pump train on the left plate's first port: KF25 joint, 4123K45, joint, 3497N23 bellows, the flare adapter, pump
+    (y1_, z1_), (y2_, z2_) = kf_left
+    p1 = G.Port((xs_l, y1_, z1_), (-1, 0, 0), "kf", 25)
+    kf_joint(lay, "FT-1V pump valve on the left plate", p1)
+    va = face_to(GP_.mcm_4123K45("+x"), "a", p1, up=(0, 0, 1))          # the lever over the pump side
+    lay.part("FT-1V pump isolation valve, KF25, lever (McMaster 4123K45)", va, "E3")
+    kf_joint(lay, "FT-1V pump valve to the bellows", va.ports["b"])
+    zf = zb - FLOOR_DROP
+    pu = GP_.mcm_4396K21()
+    ip = pu.ports["intake"].p
+    x_in = -1155.0
+    pu = pu.placed((x_in - ip[0], y1_ - ip[1], zf))
+    lay.part("FT-1V rotary-vane pump on the floor, 1/3 hp, 3/8 in. flare intake (McMaster 4396K21)", pu, "E3")
+    ad = face_to(kf25_flare_adapter(), "flare", pu.ports["intake"], up=(1, 0, 0))
+    lay.part("FT-1V pump intake adapter, 3/8 in. flare to KF25 (class)", ad, "E3")
+    kf_joint(lay, "FT-1V bellows on the pump", ad.ports["kf"], wing=(0, -1, 0))
+    fa_ = face_to(GP_.kf25_stub(12.7), "kf", va.ports["b"])
+    fb_ = face_to(GP_.kf25_stub(12.7), "kf", ad.ports["kf"])
+    lay.part("FT-1V bellows hose ends, KF25 (McMaster 3497N23)", G.GP("bf", {"a": fa_.bodies["stub"],
+                                                                         "b": fb_.bodies["stub"]},
+                                                                   {"a": GP_.SS, "b": GP_.SS}), "E3")
+    a, b = np.array(fa_.ports["tube"].p), np.array(fb_.ports["tube"].p)
+    hs = G.hose_bent([tuple(a), (x_in, a[1], a[2]), tuple(b)], 36.5, 25.4, 190.5, 190.5, "bellows")
+    lay.route("FT-1V bellows hose, KF25, 1 in. ID, 304 (McMaster 3497N23), length set by the route", hs, "E3", GP_.SS)
+    lay.notes.append(f"FT-1V's bellows runs {hs.length / 25.4:.0f} in. from the valve over the bench's left edge "
+                     "down to the pump on the floor; 3497N23's length isn't read yet.")
+    # the gauge on the second port: KF25-KF16 reducer, KF16 joint, PVG-500
+    p2 = G.Port((xs_l, y2_, z2_), (-1, 0, 0), "kf", 25)
+    kf_joint(lay, "FT-1V gauge reducer on the left plate", p2)
+    rd = face_to(GP_.kf25_kf16_reducer(), "kf25", p2, up=(0, 0, 1))
+    lay.part("FT-1V gauge reducer, KF25 to KF16 (Ideal Vacuum P101227)", rd, "E3")
+    j16 = GP_.kf16_joint(rd.ports["kf16"].p, rd.ports["kf16"].d)
+    lay.part("FT-1V gauge KF16 joint, ring and clamp", j16, "E3")
+    gg = face_to(GP_.pvg500(), "kf16", rd.ports["kf16"], up=(0, 0, 1))
+    lay.part("FT-1V Pirani gauge, KF16, RJ45 (Ideal Vacuum PVG-500)", gg, "E3")
+    # the two electrical feedthroughs on the back
+    for k, (xb_, zb_) in enumerate(kf_back):
+        pb = G.Port((xb_, ys_b, zb_), (0, 1, 0), "kf", 25)
+        kf_joint(lay, f"FT-1V electrical feedthrough {k + 1}", pb)
+        ag = face_to(GP_.accuglass_9ck25(), "kf", pb, up=(0, 0, 1))
+        lay.part(f"FT-1V electrical feedthrough {k + 1}, 9-pin on KF25 (Accu-Glass 9C-K25)", ag, "E5")
+    return lay
