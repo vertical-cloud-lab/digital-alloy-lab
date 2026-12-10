@@ -14,6 +14,7 @@ number chosen yet.
 | Part (`parts.csv`) | Builder | Grade | Source, date read | Known dimension (C) and notes |
 |---|---|---|---|---|
 | IPG YLR-400-SM-EOS chassis (L1) | `ylr_sm_6u()` | **B** overall, **C** details | IPG YLR-Series datasheet's cabinet table: 6U is 448 × 497 × 266 mm ([PDF](https://cdn.ipgphotonics.com/6f98cba1-ae50-4feb-8635-b10901309bcd/IPG_YLR-Series_DS_EN_LTR.pdf)); IPG's YLR-SM brochure: the 500 W SM unit is water-cooled, 6RU 19 in., 50 kg ([reseller's copy](https://www.laser-concierge.com/productsearch/welding/IPG/img/YLR_SM/IPG_YLR_SM.pdf)). Photos of this unit: [eBay 287712672728](https://www.ebay.com/itm/287712672728), 5 photos; all read 2026-12-10 (listing ended 2026-12-06) | Scaled from the 19 in. front panel, 482.6 mm wide, and the rear strip's DE-9 (30.81) and DA-15 (39.14) flanges. From photos `VysAAeSwqxRq7o61` (front), `xgwAAeSwaHBq7o62` (rear), `WJEAAeSwiVBq7o63` (right side), `qrAAAeSwI8hq7o64` (rear strip) and `lu4AAeSwZ5hq7o66` (type plate: YLR-400-SM-EOS, February 2015, 200–240 VAC 10 A): the rack ears with tube handles, the 3 LEDs, a rear block about 110 deep, flush with the left side, carrying the water INPUT/OUTPUT, and a recessed rear strip, top to bottom: fiber gland and ribbed restrictor, INTERLOCK and RESET (M12 type), MODULATION (BNC), RS-232 (DE-9), ANALOG CONTROL (DA-15), 2 fuses, C14 inlet. No vents or fans (water-cooled). Labels at their photographed places. Rack-slot pitch and the M12 bodies are estimates. |
+| IPG YLR-200-SM-EOS chassis, the backup (L1b) | `ylr_sm_6u("L1b")`; `P["laser"] = "L1b"` in `ft_model.py` | **B** overall, **C** details | As L1 for the 6U cabinet. IPG's YLR-SM brochure gives the standard YLR-200 as 4RU, 40 kg, air or water cooled. Photos of this unit: [eBay 257041174571](https://www.ebay.com/itm/257041174571), 10 photos, read 2026-12-10 (listed at $2,450) | Scaled from the strip's DE-9 (30.81) and the 448 body width. The rear (`YEcAAeSwb5xoiRyl`, square to the block) shows L1's strip item for item: one scale puts all seven, fiber gland to C14 inlet, at L1's heights, and the DE-9's flange fits it to 10 %, so this EOS unit is 6U, not the brochure's 4RU (a 4U strip would need a flange 1.6 times wider in the photo). The rear block measures 365 wide (L1: 358). The water is a pair of bulkhead fittings on an 87 × 26 plate, 52 mm up, OUTPUT nearer the strip, under a WATER label. Front (`1HMAAeSw~wZoiRya`): the 3 LEDs 31 mm left of center, IPG logo and warnings on the left, YLR-200-SM top right. Type plate (`GMwAAeSwI2poiRy~`): YLR-200-SM-EOS, IPG Laser GmbH, June 2009, 1/N/PE 230 VAC, 10 A. Sides `GQwAAeSwDUFoiRyt`, `lCkAAeSwiCxoiRyf`. Its fiber has a yellow armored jacket, drawn Ø8 (est.). Mass not given; 50 kg kept. |
 | Fiber bend restrictor (L1) | `ylr_sm_6u()["restrictor"]` | **C** | as above | 6 ribs Ø24 on a Ø18 core, about 70 long, scaled from the DE-9 flange (30.81) in `qrAAAeSwI8hq7o64`. |
 | Process fiber (L1) | `filleted_path()`, routed in `ft_model.py` | **B** bend radius, **C** cable | IPG YLR-Series user guide P21-010078, p. 92: minimum bend radius 100 mm unstressed, 200 mm stressed ([third-party copy](http://docshare04.docshare.tips/files/25907/259076862.pdf), read 2026-12-10). Fiber lengths offered: 5, 10, 15, 20 m ([YLS-SM datasheet](https://cdn.ipgphotonics.com/3694f393-6e4c-49e4-9374-b1400126ebba/IPG_YLS-SM-Series_DS_EN_LTR.pdf)) | Cable Ø6, scaled from the collimator in `VysAAeSwqxRq7o61`. The route has four 90° bends at R 145 and is 2069 mm long (2092 in FT-1V). R 145 is above the unstressed minimum, but under the stressed 200, so lay the fiber without tension. The listing doesn't give the fiber's length. Coil the spare loosely at R ≥ 150. |
 | Collimator affixed to the fiber (L1) | `ipg_collimator()` | **C** | User guide P21-010078, Figure 8, "Fiber End with Collimator" (shape only, no dimensions); L1 photo `VysAAeSwqxRq7o61` | About Ø27, scaled against the 482.6 mm panel at the same depth in the photo; lengths in proportion to Figure 8. **Measure on arrival:** the adapter's bore (MK-22b) is cut to the measured diameter. |
@@ -40,7 +41,7 @@ number chosen yet.
 
 ## What the reconstruction changed in the assembly
 
-- **Laser:** 6U (266 mm) and water-cooled, not 4U, and the fiber leaves from the back. It stands at the bench's left
+- **Laser:** 6U (266 mm) and water-cooled, not 4U, and the fiber leaves from the back. `P["laser"] = "L1b"` draws the backup YLR-200-SM-EOS in its place, on the same fiber route (render: [`lo-l1b.png`](../../../img/lo-l1b.png)). It stands at the bench's left
   end facing the operator, behind FT-1V's pump, which keeps its place. Its water needs the chiller (L10).
 - **Fiber:** routed out of the rear strip, up, forward over the laser, across to the head and down into the vertical
   collimator: 4 bends at R 145, 2069 mm (2092 mm in FT-1V).
@@ -51,3 +52,13 @@ number chosen yet.
   now starts 11 mm further out and needs an SM1 adapter on the mount's oval window.
 - **S2 dump:** stood on MK-31 with barb elbows, so its top stays under the cover-slide holder. The tees (one per line)
   and the flowmeter (return) moved off the PC's footprint to the bench in front of it.
+
+## What the head plate carries (for #350)
+
+[`lo_mass.py`](lo_mass.py) → [`out/mass.md`](out/mass.md), [`out/mass.json`](out/mass.json). The structural FEA hangs
+7.14 kg on MK-09: the hurrySCAN (5.8 kg, SCANLAB) and the LINOS lens (1.34 kg, datasheet). As reconstructed, MK-09 also
+carries the head's input stack (1.36 kg: turret, mirror block, kinematic mount, input plate), the collimator in MK-22b
+(0.55 kg), the beam tube's collar and its switch on the lens (0.51 kg) and MON4's branch (0.09 kg, #353's): **9.65 kg
+in FT-1, 35 % more**, with the center of gravity 38.9 mm nearer the plate's side of the head (−x), 3.2 mm further
+forward and 5.3 mm lower. The added masses are drawn volume × density (est.), upper bounds for the hollow parts.
+

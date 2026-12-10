@@ -2,21 +2,23 @@
 
 Generated from `ft_model.py` with the gantry `P['gantry'] = "four_post_braced_front_g3"` (the g3 frame: the head's far face held from both cross-beams, the default since round 3, 2026-11-28).
 The stages are drawn from Zaber's and Thorlabs' STEP files, the box,
-head and lens from their makers' drawings (`ft_vendor.py`, `out/vendor-verify.json`); other bought parts are
+head and lens from their makers' drawings (`ft_vendor.py`, `out/vendor-verify.json`); the laser, fiber,
+collimator, the head's connectors and input stack, the lens and the dump from drawings, datasheets and the
+sellers' photos (`vendor/laser-optics/lo_parts.py`, grades in its `FIDELITY.md`, #348); other bought parts are
 envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check the maker's drawing'.
 
 ## 1. Interference and the beam, by state
 
 | State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |
 |---|---:|---:|---:|---:|---|
-| S1 | 29 | 0 | 6 | 0 | - |
-| S2 | 52 | 0 | 9 | 0 | Water-cooled beam dump, 1 kW 2.7, Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47 |
-| FT-0 | 87 | 0 | 10 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 113 | 0 | 10 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 108 | 0 | 11 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 112 | 0 | 10 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1 (bed d40) | 105 | 0 | 10 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 107 | 0 | 10 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.49 |
+| S1 | 40 | 0 | 7 | 0 | - |
+| S2 | 67 | 0 | 14 | 0 | Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47, Window ring, Ø100 seat 24.52 |
+| FT-0 | 98 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 124 | 0 | 12 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1V | 119 | 0 | 13 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 123 | 0 | 12 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1 (bed d40) | 116 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 118 | 0 | 12 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.49 |
 
 Designed contacts (FT-1):
 
@@ -26,8 +28,10 @@ Designed contacts (FT-1):
 | Gantry uprights | Gantry knee braces, front (2) | 1312.0 | brace bolted to the post |
 | Gantry cross-beam (clamped at the head height) | Gantry braces: a diagonal per side, two knee braces at the back | 1891.4 | knee brace bolted under the cross-beam |
 | Gantry cross-beam, front (under the head plate's front end) | Gantry knee braces, front (2) | 1891.4 | knee brace bolted under the cross-beam |
-| Scan-head flange plate (MK-09) | Head-plate top flange on both cross-beams (MK-09) | 43084.8 | top flange welded to the flange plate |
-| Fibre bend restrictor | Process fibre | 563.1 | fibre in its bend restrictor |
+| hurrySCAN push-ins: water in and out, air | Keep-out: the head's mating plugs and its Ø6 tubes (the cables are #352's) | 150.0 | plugs and tubes on the head's sockets and push-ins |
+| LINOS label | Beam-tube lens collar, clamped on the lens (MK-10) | 36.9 | #348: the lens's printed label is under the collar: note its serial before fitting MK-10 |
+| Scan-head flange plate (MK-09) | Head-plate top flange on both cross-beams (MK-09) | 38908.8 | top flange welded to the flange plate |
+| IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table) | Keep-out: the laser's mating plugs and water hose ends | 7521.1 | plugs on the strip's sockets, hoses on the water fittings |
 | Panel studs (4, on the floor) | Stud nuts and washers in the deck's counterbores (4) | 289.5 | nut on the stud |
 | Window retaining flange (MK-02) | Window-stack screws, M3 x 12 flat head, flush (8) | 205.6 | screws |
 | Rod gland plate, 2 O-rings (MK-07) | Gland screws M5 x 25 with bonded seals (4) | 1134.9 | screws |
@@ -48,6 +52,7 @@ Designed contacts (FT-1):
 | S2 | beam tube lower spigot (Ø88) | 166.5 | 44.0 | 17.61 | 26.39 | 25.0 |
 | S2 | beam tube upper spigot (Ø80) | 285.1 | 40.0 | 22.96 | 17.04 | 14.67 |
 | S2 | lens collar floor ring (Ø80) | 288.1 | 40.0 | 23.09 | 16.91 | 14.5 |
+| S2 | dump aperture (Ø66, EKSMA 990-0820) | 115.3 | 33.0 | 25.3 | 7.7 | 6.74 |
 | FT-1 | door bore (Ø94) | 148.1 | 47.0 | 38.56 | 8.44 | 5.55 |
 | FT-1 | inner clamp ring (Ø90) | 142.1 | 45.0 | 39.55 | 5.45 | 2.66 |
 | FT-1 | window ring ledge (Ø90) | 152.0 | 45.0 | 37.92 | 7.08 | 4.13 |
@@ -75,6 +80,18 @@ Designed contacts (FT-1):
 | FT-1V | cover slide holder (Ø44) | 130.0 | 22.0 | 17.11 | 4.89 | 3.15 |
 | FT-1V | beam tube lower spigot (Ø50) | 265.8 | 25.0 | 15.5 | 9.5 | 5.95 |
 | FT-1V | beam tube upper spigot (Ø50) | 286.5 | 25.0 | 13.27 | 11.73 | 7.9 |
+
+
+**Process fiber** (#348): routed from the laser's rear strip to the collimator; IPG's minimum bend radius is 100 mm laid without tension and 200 mm under tension (user guide P21-010078 p. 92):
+
+| state | length_mm | bends | min_R_mm | unstressed_ok | stressed_ok |
+|---|---|---|---|---|---|
+| S1 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False |
+| S2 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False |
+| FT-0 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False |
+| FT-1 | 2069.1 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False |
+| FT-1V | 2091.5 | R145/90° R145/90° R145/90° R145/90° | 145.0 | True | False |
+
 
 ## 2. Recoater and piston travel
 
@@ -200,13 +217,13 @@ designed contacts and the cord on the block top are left out.
 | Rod-end block: clamp, lead pocket, AE face (MK-15) | Rod gland plate, 2 O-rings (MK-07) | 3.0 | 5.0 |
 | Rod-end block: clamp, lead pocket, AE face (MK-15) | Gland screws M5 x 25 with bonded seals (4) | 3.0 | 5.0 |
 
-**Box door (FT-1) opened about its hinges, with the layer camera on its post** (axis est. at y 192.7, z 150.0; the beam tube's centre section off): free to **25.0 deg**, the front edge then 124.8 mm up.
+**Box door (FT-1) opened about its hinges, with the layer camera on its post** (axis est. at y 192.7, z 150.0; the beam tube's centre section off): free to **26.0 deg**, the front edge then 129.5 mm up.
 
-First contact at 26.0 deg:
+First contact at 27.0 deg:
 
 | pose | mover | part |
 |---|---|---|
-| 26.0 | Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1) | hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos) |
+| 27.0 | Quarter-turn latch | Beam-tube lens collar, clamped on the lens (MK-10) |
 
 **Box door (FT-1) opened about its hinges, with the camera unclipped** (axis est. at y 192.7, z 150.0; the beam tube's centre section off): free to **26.0 deg**, the front edge then 129.5 mm up.
 
@@ -355,4 +372,4 @@ Pump speed (1 L/s effective) and base pressures are estimates; the floor is set 
 | cube (FT-1V) | 0.675 | still air | 25-36 | 61 | 50.0 |
 | cube (FT-1V) | 0.675 | fan | 8-11 | 36 | 50.0 |
 
-Run time 794 s.
+Run time 720 s.

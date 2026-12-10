@@ -29,12 +29,15 @@ It extends the study in [`../README.md`](../README.md).
 | [`ft_cassette.py`](ft_cassette.py) → [`out/cassette.md`](out/cassette.md), [`out/cassette.json`](out/cassette.json) | round 3: what the deck cassette needs to get into the cube (envelope, the smallest square or round opening at every roll angle, the pocket it sits in, a python-fcl insertion through a parametric opening) |
 | [`ft_head_service.py`](ft_head_service.py) → [`out/head-service.md`](out/head-service.md), [`out/head-service.json`](out/head-service.json) | round 3: taking the scan head off the g3 gantry (python-fcl and exact booleans along each route) |
 | [`ft_render.py`](ft_render.py) → [`../img/cad-*.png`](../img/), [`../img/cad-progression.gif`](../img/cad-progression.gif) | renders |
+| [`vendor/laser-optics/`](vendor/laser-optics/) | #348: the laser source and beam path redrawn from drawings and listing photos (`lo_parts.py`, used by `ft_model.py` in every state), each part's grade and source ([`FIDELITY.md`](vendor/laser-optics/FIDELITY.md)), `fetch_sources.py` (URL + sha256 of every drawing, datasheet and photo, fetched to `/tmp`), `lo_render.py` → [`../img/lo-*.png`](../img/) (each part before and after), and `lo_mass.py` → [`vendor/laser-optics/out/mass.md`](vendor/laser-optics/out/mass.md) (what MK-09 carries: 9.65 kg, not the FEA's 7.14) |
 | `out/ft-0.step`, `out/ft-1.step`, `out/ft-1v.step`, `out/ft-1-thorlabs.step` | the machines as STEP assemblies |
 
 ```bash
 python desktop-lpbf/fast-track/cad/ft_model.py                      # STEP files
 python desktop-lpbf/fast-track/cad/ft_vendor.py verify              # needs the vendor files in /tmp/ft-vcad/
 python desktop-lpbf/fast-track/cad/ft_checks.py                     # out/checks.*  (11-26 min on one core)
+python desktop-lpbf/fast-track/cad/vendor/laser-optics/fetch_sources.py --no-photos   # re-fetch #348's sources, check sha256
+xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_render.py   # img/lo-*.png
 python desktop-lpbf/fast-track/cad/ft_progression.py                # out/progression.*, img/progression-gantt.png
 python desktop-lpbf/fast-track/cad/ft_cassette.py                   # out/cassette.*  (~6 min)
 python desktop-lpbf/fast-track/cad/ft_cassette.py estimates         # adds the estimated openings (~2 min)
@@ -715,13 +718,14 @@ Green: added. Blue: moved. Red: removed (faint). Grey: unchanged. The part lists
   frame. In FT-1V both cross-beams slide up 21.0 mm with the head.
 - **Optics:** the hurrySCAN hangs by its entrance face from a 12 mm flange plate (MK-09) bolted to both cross-beams
   with angle brackets, stiffened against the head's pitch by a 60 x 12 mm top flange that lies on both beams and three
-  8 mm triangular gussets between it and the plate, under the head's footprint (at y = -100.6, -15 and 15, clear of
-  the input turret at y -55). A 10 mm support plate (MK-09) lies against the head's far (+x) face, x 149.6 to 159.6,
+  8 mm triangular gussets between it and the plate, under the head's footprint (at y = -100.6, -15 and 22, clear of
+  the input turret at y -55 and, since #348, of the POWER IN plug). A 10 mm support plate (MK-09) lies against the head's far (+x) face, x 149.6 to 159.6,
   from the front cross-beam to the back one, with its own angle brackets on both beams; the head's far face has no
   published mounting points, so the plate is a pad or a strap (estimate). The ±15 V supply sits behind the back
   post. The input turret passes through a Ø52 hole in MK-09, and the 45 deg mirror block on its end sticks out toward
-  -x; the collimator comes in from -y, under the front cross-beam, and the photodiode branch (MON4) sits on the
-  block's back. The lens screws into the head (M85 x 1).
+  -x. Since #348 the block's input plate stands on its top face, as photographed, so the collimator comes straight
+  down into it, held by MK-22b. MK-09's plate has a window for the head's DB-25 and DE-9 plugs, and its top flange
+  a slot and a notch. The photodiode branch (MON4) sits on the block's back, 11 mm further out than before. The lens screws into the head (M85 x 1).
 - **Beam envelope:** chief rays from a pivot 392.9 mm above the bed (estimate, inside the process worker's 296-424 mm)
   to the Ø40 field, plus the converging beam's own half-width; with the axis offset the envelope is an oblique cone,
   Ø40.2 at the bed and centred on the plate, Ø16.7 at the tube's upper end and 4.9 mm off the tube's axis there.

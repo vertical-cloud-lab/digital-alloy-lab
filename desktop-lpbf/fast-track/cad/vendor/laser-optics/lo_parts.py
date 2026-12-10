@@ -170,18 +170,43 @@ def filleted_path(points, radii, r, seg_deg=7.5):
 # square to the block's face) puts the water INPUT and OUTPUT 52 and 69 % of the way across the block from the strip,
 # INPUT nearer the strip, 90 mm up, and the 3 warning labels, the patent label and the type plate in a column at the
 # block's strip-side third.
-YLR = dict(panel_w=482.6, panel_h=265.9, panel_t=3.0, body_w=448.0, body_h=266.0, depth=497.0, block_d=110.0,
-           block_w=358.0, strip_w=88.0, conn_y=-171.0, handle_d=10.0, handle_out=40.0, handle_z=(33.0, 233.0),
-           mass_kg=50.0,
+YLR = dict(model="YLR-400-SM-EOS", pid="L1", panel_w=482.6, panel_h=265.9, panel_t=3.0, body_w=448.0, body_h=266.0,
+           depth=497.0, block_d=110.0, block_w=358.0, strip_w=88.0, conn_y=-171.0, handle_d=10.0, handle_out=40.0,
+           handle_z=(33.0, 233.0), mass_kg=50.0,
            strip_z=dict(fiber=230.0, m12=191.0, bnc=155.0, de9=132.0, da15=108.0, fuse=76.0, iec=52.0),
-           water=dict(INPUT=(52.0, 90.0), OUTPUT=(104.0, 90.0)), restrictor_l=70.0)
+           water=dict(INPUT=(52.0, 90.0), OUTPUT=(104.0, 90.0)), water_plate=None, restrictor_l=70.0, cable_d=6.0,
+           leds=(-8.0, (184.0, 171.0, 158.0)),
+           # labels: (y, z, w, h) on the front panel's face, then on the rear block's face
+           front_labels=((152, 166, 60, 36), (152, 124, 60, 36), (152, 82, 60, 34),    # 3 warnings
+                         (-168, 236, 70, 12), (165, 205, 60, 16)),                    # YLR-400-SM, IPG LASER
+           rear_labels=((-33, 199, 60, 24), (-33, 170, 60, 24), (-33, 143, 60, 24),   # 3 warnings
+                        (-38, 91, 71, 36), (-38, 56, 75, 27)))                        # patent label, type plate
+
+# L1b, the backup: IPG YLR-200-SM-EOS, eBay 257041174571 ("IPG FIBER LASER IPG - YLR-200-SM-EOS, Germany.", seller
+# refurbished; 10 photos of this unit, read 2026-12-10). IPG's YLR-SM brochure gives the standard YLR-200 as 4RU, 40 kg,
+# air or water cooled; this EOS unit is L1's 6U water-cooled chassis. Its rear photo (YEcAAeSwb5xoiRyl, square to the
+# block) shows L1's connector strip item for item: one scale (3.06 px/mm) puts all seven, fiber gland to C14 inlet, at
+# L1's heights within 10 px, and the DE-9's 30.81 flange agrees with it to 10 %; a 4U strip would need 4.6 px/mm. The
+# rear block measures 365 wide against L1's 358. What differs: the water is a pair of bulkhead fittings on an 87 x 26
+# dark plate, 52 mm up, OUTPUT nearer the strip, 49 and 64 % of the way across the block, under a WATER label (L1: 52 and
+# 69 %, INPUT nearer the strip, 90 up); the rear labels sit nearer the strip; the fiber has a yellow armored jacket, about
+# Ø8 (est.). Front (1HMAAeSw~wZoiRya, scaled from the 448 body width): the 3 LEDs 31 mm left of center, 16 apart; IPG
+# logo and 3 warnings on the left, YLR-200-SM top right. Type plate (GMwAAeSwI2poiRy~): YLR-200-SM-EOS, IPG Laser
+# GmbH, June 2009, 1/N/PE 230 VAC, 10 A, 50/60 Hz. Mass not given (the brochure's 4RU YLR-200 is 40 kg; 50 kg kept).
+YLR_L1B = dict(YLR, model="YLR-200-SM-EOS", pid="L1b", water=dict(OUTPUT=(41.0, 52.0), INPUT=(96.0, 52.0)),
+               water_plate=(87.0, 26.0), cable_d=8.0, leds=(31.0, (179.0, 163.0, 147.0)),
+               front_labels=((153, 176, 40, 35), (153, 139, 50, 21), (153, 114, 50, 21), (153, 88, 50, 21),
+                             (-158, 224, 61, 11), (164, 221, 46, 10)),
+               rear_labels=((-84, 208, 62, 24), (-84, 182, 62, 24), (-84, 155, 62, 24),
+                            (-70, 62, 72, 27), (-70, 24, 72, 30), (68, 92, 24, 6)))
+YLR_VARIANTS = {"L1": YLR, "L1b": YLR_L1B}
 
 
-def ylr_sm_6u():
+def ylr_sm_6u(variant="L1"):
     """Local frame: x = 0 at the front panel's front face, +x toward the rear; y = 0 on the centerline, +y toward the
     left side (seen from the front); z = 0 on the bottom. Returns dict(body, restrictor, keepout, labels, fiber_exit
-    (point, direction) where the fiber leaves the restrictor)."""
-    Y = YLR
+    (point, direction) where the fiber leaves the restrictor). variant: "L1" (YLR-400-SM-EOS) or "L1b" (YLR-200-SM-EOS)."""
+    Y = YLR_VARIANTS[variant]
     hw, ph = Y["panel_w"] / 2, Y["panel_h"]
     bw = Y["body_w"] / 2
     D = Y["depth"]
@@ -203,8 +228,9 @@ def ylr_sm_6u():
                   _cyl(r, (xo, yh, z0), (0, 0, 1), z1 - z0),
                   cq.Solid.makeSphere(r, V(xo, yh, z0), V(0, 0, 1), -90, 90, 360),
                   cq.Solid.makeSphere(r, V(xo, yh, z1), V(0, 0, 1), -90, 90, 360)]
-    for zl in (184.0, 171.0, 158.0):                                  # LASER READY, EMISSION, FAULT
-        parts.append(_cyl(2.5, (0, -8.0, zl), (-1, 0, 0), 4.0))
+    yled, zleds = Y["leds"]
+    for zl in zleds:                                                  # LASER READY, EMISSION, FAULT
+        parts.append(_cyl(2.5, (0, yled, zl), (-1, 0, 0), 4.0))
     for (yy, zz) in [(-160, 12), (0, 12), (160, 12), (-160, ph - 12), (0, ph - 12), (160, ph - 12), (-bw + 12, ph / 2),
                      (bw - 12, ph / 2)]:                              # 8 panel screws
         parts.append(_cyl(3.5, (0, yy, zz), (-1, 0, 0), 1.5))
@@ -221,9 +247,16 @@ def ylr_sm_6u():
     for yy in (cy - 12.0, cy + 12.0):
         parts.append(_cyl(6.5, (D, yy, S["fuse"]), out, 15.0))                                       # fuse holders
     parts += [_box(D, D + 3.0, cy - 25.0, cy + 25.0, S["iec"] - 11.0, S["iec"] + 11.0)]              # C14 flange
+    xw = xr
+    if Y["water_plate"]:                                              # L1b: both fittings on one plate
+        pw, ph_ = Y["water_plate"]
+        ys = [yy for yy, _ in Y["water"].values()]
+        zw = list(Y["water"].values())[0][1]
+        parts.append(_box(xr, xr + 5.0, sum(ys) / 2 - pw / 2, sum(ys) / 2 + pw / 2, zw - ph_ / 2, zw + ph_ / 2))
+        xw = xr + 5.0
     for name, (yy, zz) in Y["water"].items():                         # water INPUT / OUTPUT on the block's rear face
-        parts += [_hex(22.0, (xr, yy, zz), out, 8.0), _cyl(8.0, (xr + 8, yy, zz), out, 22.0),
-                  _cyl(10.0, (xr + 30, yy, zz), out, 14.0)]
+        parts += [_hex(22.0, (xw, yy, zz), out, 8.0), _cyl(8.0, (xw + 8, yy, zz), out, 22.0),
+                  _cyl(10.0, (xw + 30, yy, zz), out, 14.0)]
     shape = _fuse([parts[0], parts[1], parts[2]])
     shape = cq.Compound.makeCompound([shape] + parts[3:])
     # the ribbed bend restrictor (black): 6 ribs Ø24 x 6 on a Ø18 core, then a taper to Ø12
@@ -241,18 +274,12 @@ def ylr_sm_6u():
              _backshell(15, (D + 1, cy, S["da15"]), out, along_y, 45.0),
              _box(D + 3, D + 63, cy - 17, cy + 17, S["iec"] - 13, S["iec"] + 13)]                     # C13 plug
     for name, (yy, zz) in Y["water"].items():
-        keep.append(_cyl(8.0, (xr + 44, yy, zz), out, 60.0))                                          # hose ends
+        keep.append(_cyl(8.0, (xw + 44, yy, zz), out, 60.0))                                          # hose ends
     keepout = cq.Compound.makeCompound(keep)
-    labels = [_plate((-0.3, 152, 166), (-1, 0, 0), (0, 1, 0), 60, 36), _plate((-0.3, 152, 124), (-1, 0, 0), (0, 1, 0), 60, 36),
-              _plate((-0.3, 152, 82), (-1, 0, 0), (0, 1, 0), 60, 34),                              # 3 warnings (front)
-              _plate((-0.3, -168, 236), (-1, 0, 0), (0, 1, 0), 70, 12),                             # YLR-400-SM
-              _plate((-0.3, 165, 205), (-1, 0, 0), (0, 1, 0), 60, 16),                              # IPG LASER
-              _plate((xr, -33.0, 199), (1, 0, 0), (0, 1, 0), 60, 24),                               # 3 warnings (rear)
-              _plate((xr, -33.0, 170), (1, 0, 0), (0, 1, 0), 60, 24), _plate((xr, -33.0, 143), (1, 0, 0), (0, 1, 0), 60, 24),
-              _plate((xr, -38.0, 91), (1, 0, 0), (0, 1, 0), 71, 36),                                # patent label
-              _plate((xr, -38.0, 56), (1, 0, 0), (0, 1, 0), 75, 27)]                                # type plate
+    labels = [_plate((-0.3, yy, zz), (-1, 0, 0), (0, 1, 0), w, h) for yy, zz, w, h in Y["front_labels"]]
+    labels += [_plate((xr, yy, zz), (1, 0, 0), (0, 1, 0), w, h) for yy, zz, w, h in Y["rear_labels"]]
     return dict(body=shape, restrictor=restrictor, keepout=keepout, labels=cq.Compound.makeCompound(labels),
-                fiber_exit=fiber_exit, extent=(-Y["handle_out"], xr + 44.0, -hw, hw, 0.0, Y["body_h"]))
+                fiber_exit=fiber_exit, extent=(-Y["handle_out"], xw + 44.0, -hw, hw, 0.0, Y["body_h"]), spec=Y)
 
 
 def _dsub_local(n, standoffs=True):
@@ -576,6 +603,7 @@ def tc_tee():
 BUILDERS = {
     "ylr_sm_6u": lambda: ylr_sm_6u()["body"],
     "ylr_restrictor": lambda: ylr_sm_6u()["restrictor"],
+    "ylr_sm_6u_l1b": lambda: ylr_sm_6u("L1b")["body"],
     "hurryscan25": lambda: hurryscan25()["body"],
     "hurryscan25_connectors": lambda: hurryscan25()["connectors"],
     "input_stack": lambda: cq.Compound.makeCompound([v for k, v in input_stack().items()

@@ -2,7 +2,7 @@
  "gantry": "four_post_braced_front_g3",
  "states": {
   "S1": {
-   "n_parts": 29,
+   "n_parts": 40,
    "clashes": [],
    "contacts": [
     {
@@ -30,23 +30,29 @@
      "why": "knee brace bolted under the cross-beam"
     },
     {
+     "a": "hurrySCAN push-ins: water in and out, air",
+     "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "volume_mm3": 150.0,
+     "why": "plugs and tubes on the head's sockets and push-ins"
+    },
+    {
      "a": "Scan-head flange plate (MK-09)",
      "b": "Head-plate top flange on both cross-beams (MK-09)",
-     "volume_mm3": 43084.8,
+     "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
     },
     {
-     "a": "Fibre bend restrictor",
-     "b": "Process fibre",
-     "volume_mm3": 563.1,
-     "why": "fibre in its bend restrictor"
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Keep-out: the laser's mating plugs and water hose ends",
+     "volume_mm3": 7521.1,
+     "why": "plugs on the strip's sockets, hoses on the water fittings"
     }
    ],
    "beam_hits": [],
    "beam_nearest": []
   },
   "S2": {
-   "n_parts": 52,
+   "n_parts": 67,
    "clashes": [],
    "contacts": [
     {
@@ -74,22 +80,52 @@
      "why": "knee brace bolted under the cross-beam"
     },
     {
+     "a": "hurrySCAN push-ins: water in and out, air",
+     "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "volume_mm3": 150.0,
+     "why": "plugs and tubes on the head's sockets and push-ins"
+    },
+    {
+     "a": "LINOS label",
+     "b": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "volume_mm3": 36.9,
+     "why": "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"
+    },
+    {
      "a": "Scan-head flange plate (MK-09)",
      "b": "Head-plate top flange on both cross-beams (MK-09)",
-     "volume_mm3": 43084.8,
+     "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
     },
     {
-     "a": "Fibre bend restrictor",
-     "b": "Process fibre",
-     "volume_mm3": 563.1,
-     "why": "fibre in its bend restrictor"
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Keep-out: the laser's mating plugs and water hose ends",
+     "volume_mm3": 7521.1,
+     "why": "plugs on the strip's sockets, hoses on the water fittings"
     },
     {
-     "a": "Water-cooled beam dump, 1 kW (EKSMA 990-0820 class, envelope)",
+     "a": "Dump barb elbows (90 deg, \u00d87 hose)",
      "b": "Dump water lines",
-     "volume_mm3": 26.3,
-     "why": "hose on the dump"
+     "volume_mm3": 6.2,
+     "why": "hoses on the barbs"
+    },
+    {
+     "a": "Dump water lines",
+     "b": "Flowmeter, 0.5-5 L/min (Gems FT-110 class, est.) in the dump's return line",
+     "volume_mm3": 3317.4,
+     "why": "flowmeter in the return line"
+    },
+    {
+     "a": "Dump water lines",
+     "b": "Thermocouple tees, type T, in and out (est.)",
+     "volume_mm3": 13.4,
+     "why": "tees in the lines"
+    },
+    {
+     "a": "Dump water lines",
+     "b": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body)",
+     "volume_mm3": 128.9,
+     "why": "lines through a cable gland"
     },
     {
      "a": "Panel studs (4, on the floor)",
@@ -106,10 +142,6 @@
    ],
    "beam_hits": [],
    "beam_nearest": [
-    {
-     "part": "Water-cooled beam dump, 1 kW (EKSMA 990-0820 class, envelope)",
-     "clearance_mm": 2.7
-    },
     {
      "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
      "clearance_mm": 16.62
@@ -131,12 +163,16 @@
      "clearance_mm": 24.69
     },
     {
-     "part": "Window retaining flange (MK-02)",
-     "clearance_mm": 26.36
+     "part": "Dump barb elbows (90 deg, \u00d87 hose)",
+     "clearance_mm": 24.7
     },
     {
-     "part": "Box door (the lid): window bore, camera port",
-     "clearance_mm": 26.61
+     "part": "Dump stand (MK-31)",
+     "clearance_mm": 24.7
+    },
+    {
+     "part": "Window retaining flange (MK-02)",
+     "clearance_mm": 26.36
     }
    ],
    "apertures": {
@@ -216,11 +252,18 @@
      "need_r_mm": 23.09,
      "margin_mm": 16.91,
      "margin_over_pivot_range_mm": 14.5
+    },
+    "dump aperture (\u00d866, EKSMA 990-0820)": {
+     "height_above_bed_mm": 115.3,
+     "opening_r_mm": 33.0,
+     "need_r_mm": 25.3,
+     "margin_mm": 7.7,
+     "margin_over_pivot_range_mm": 6.74
     }
    }
   },
   "FT-0": {
-   "n_parts": 87,
+   "n_parts": 98,
    "clashes": [],
    "contacts": [
     {
@@ -248,16 +291,28 @@
      "why": "knee brace bolted under the cross-beam"
     },
     {
+     "a": "hurrySCAN push-ins: water in and out, air",
+     "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "volume_mm3": 150.0,
+     "why": "plugs and tubes on the head's sockets and push-ins"
+    },
+    {
+     "a": "LINOS label",
+     "b": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "volume_mm3": 36.9,
+     "why": "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"
+    },
+    {
      "a": "Scan-head flange plate (MK-09)",
      "b": "Head-plate top flange on both cross-beams (MK-09)",
-     "volume_mm3": 43084.8,
+     "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
     },
     {
-     "a": "Fibre bend restrictor",
-     "b": "Process fibre",
-     "volume_mm3": 563.1,
-     "why": "fibre in its bend restrictor"
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Keep-out: the laser's mating plugs and water hose ends",
+     "volume_mm3": 7521.1,
+     "why": "plugs on the strip's sockets, hoses on the water fittings"
     },
     {
      "a": "Panel studs (4, on the floor)",
@@ -333,7 +388,7 @@
    }
   },
   "FT-1": {
-   "n_parts": 113,
+   "n_parts": 124,
    "clashes": [],
    "contacts": [
     {
@@ -361,16 +416,28 @@
      "why": "knee brace bolted under the cross-beam"
     },
     {
+     "a": "hurrySCAN push-ins: water in and out, air",
+     "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "volume_mm3": 150.0,
+     "why": "plugs and tubes on the head's sockets and push-ins"
+    },
+    {
+     "a": "LINOS label",
+     "b": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "volume_mm3": 36.9,
+     "why": "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"
+    },
+    {
      "a": "Scan-head flange plate (MK-09)",
      "b": "Head-plate top flange on both cross-beams (MK-09)",
-     "volume_mm3": 43084.8,
+     "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
     },
     {
-     "a": "Fibre bend restrictor",
-     "b": "Process fibre",
-     "volume_mm3": 563.1,
-     "why": "fibre in its bend restrictor"
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Keep-out: the laser's mating plugs and water hose ends",
+     "volume_mm3": 7521.1,
+     "why": "plugs on the strip's sockets, hoses on the water fittings"
     },
     {
      "a": "Panel studs (4, on the floor)",
@@ -789,7 +856,7 @@
    }
   },
   "FT-1V": {
-   "n_parts": 108,
+   "n_parts": 119,
    "clashes": [],
    "contacts": [
     {
@@ -817,16 +884,28 @@
      "why": "knee brace bolted under the cross-beam"
     },
     {
+     "a": "hurrySCAN push-ins: water in and out, air",
+     "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "volume_mm3": 150.0,
+     "why": "plugs and tubes on the head's sockets and push-ins"
+    },
+    {
+     "a": "LINOS label",
+     "b": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "volume_mm3": 36.9,
+     "why": "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"
+    },
+    {
      "a": "Scan-head flange plate (MK-09)",
      "b": "Head-plate top flange on both cross-beams (MK-09)",
-     "volume_mm3": 43084.8,
+     "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
     },
     {
-     "a": "Fibre bend restrictor",
-     "b": "Process fibre",
-     "volume_mm3": 587.8,
-     "why": "fibre in its bend restrictor"
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Keep-out: the laser's mating plugs and water hose ends",
+     "volume_mm3": 7521.1,
+     "why": "plugs on the strip's sockets, hoses on the water fittings"
     },
     {
      "a": "KF-25 ports: pump, Pirani, argon, exhaust, 2 electrical feedthroughs",
@@ -1182,7 +1261,7 @@
    }
   },
   "FT-1 (Thorlabs piston)": {
-   "n_parts": 112,
+   "n_parts": 123,
    "clashes": [],
    "contacts": [
     {
@@ -1210,16 +1289,28 @@
      "why": "knee brace bolted under the cross-beam"
     },
     {
+     "a": "hurrySCAN push-ins: water in and out, air",
+     "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "volume_mm3": 150.0,
+     "why": "plugs and tubes on the head's sockets and push-ins"
+    },
+    {
+     "a": "LINOS label",
+     "b": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "volume_mm3": 36.9,
+     "why": "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"
+    },
+    {
      "a": "Scan-head flange plate (MK-09)",
      "b": "Head-plate top flange on both cross-beams (MK-09)",
-     "volume_mm3": 43084.8,
+     "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
     },
     {
-     "a": "Fibre bend restrictor",
-     "b": "Process fibre",
-     "volume_mm3": 563.1,
-     "why": "fibre in its bend restrictor"
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Keep-out: the laser's mating plugs and water hose ends",
+     "volume_mm3": 7521.1,
+     "why": "plugs on the strip's sockets, hoses on the water fittings"
     },
     {
      "a": "Panel studs (4, on the floor)",
@@ -1307,7 +1398,7 @@
    }
   },
   "FT-1 (bed d40)": {
-   "n_parts": 105,
+   "n_parts": 116,
    "clashes": [],
    "contacts": [
     {
@@ -1335,16 +1426,28 @@
      "why": "knee brace bolted under the cross-beam"
     },
     {
+     "a": "hurrySCAN push-ins: water in and out, air",
+     "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "volume_mm3": 150.0,
+     "why": "plugs and tubes on the head's sockets and push-ins"
+    },
+    {
+     "a": "LINOS label",
+     "b": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "volume_mm3": 36.9,
+     "why": "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"
+    },
+    {
      "a": "Scan-head flange plate (MK-09)",
      "b": "Head-plate top flange on both cross-beams (MK-09)",
-     "volume_mm3": 43084.8,
+     "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
     },
     {
-     "a": "Fibre bend restrictor",
-     "b": "Process fibre",
-     "volume_mm3": 563.1,
-     "why": "fibre in its bend restrictor"
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Keep-out: the laser's mating plugs and water hose ends",
+     "volume_mm3": 7521.1,
+     "why": "plugs on the strip's sockets, hoses on the water fittings"
     },
     {
      "a": "Panel studs (4, on the floor)",
@@ -1562,7 +1665,7 @@
    }
   },
   "FT-1 (bed d25)": {
-   "n_parts": 107,
+   "n_parts": 118,
    "clashes": [],
    "contacts": [
     {
@@ -1590,16 +1693,28 @@
      "why": "knee brace bolted under the cross-beam"
     },
     {
+     "a": "hurrySCAN push-ins: water in and out, air",
+     "b": "Keep-out: the head's mating plugs and its \u00d86 tubes (the cables are #352's)",
+     "volume_mm3": 150.0,
+     "why": "plugs and tubes on the head's sockets and push-ins"
+    },
+    {
+     "a": "LINOS label",
+     "b": "Beam-tube lens collar, clamped on the lens (MK-10)",
+     "volume_mm3": 36.9,
+     "why": "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"
+    },
+    {
      "a": "Scan-head flange plate (MK-09)",
      "b": "Head-plate top flange on both cross-beams (MK-09)",
-     "volume_mm3": 43084.8,
+     "volume_mm3": 38908.8,
      "why": "top flange welded to the flange plate"
     },
     {
-     "a": "Fibre bend restrictor",
-     "b": "Process fibre",
-     "volume_mm3": 563.1,
-     "why": "fibre in its bend restrictor"
+     "a": "IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+     "b": "Keep-out: the laser's mating plugs and water hose ends",
+     "volume_mm3": 7521.1,
+     "why": "plugs on the strip's sockets, hoses on the water fittings"
     },
     {
      "a": "Panel studs (4, on the floor)",
@@ -1725,6 +1840,183 @@
     }
    ],
    "sight": {}
+  }
+ },
+ "fiber": {
+  "S1": {
+   "length_mm": 2069.1,
+   "n_bends": 4,
+   "min_R_mm": 145.0,
+   "bends": [
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ]
+   ],
+   "ok_unstressed": true,
+   "ok_stressed": false,
+   "start": [
+    -442.7,
+    449.0,
+    -42.6
+   ],
+   "end": [
+    -144.3,
+    -59.9,
+    578.2
+   ]
+  },
+  "S2": {
+   "length_mm": 2069.1,
+   "n_bends": 4,
+   "min_R_mm": 145.0,
+   "bends": [
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ]
+   ],
+   "ok_unstressed": true,
+   "ok_stressed": false,
+   "start": [
+    -442.7,
+    449.0,
+    -42.6
+   ],
+   "end": [
+    -144.3,
+    -59.9,
+    578.2
+   ]
+  },
+  "FT-0": {
+   "length_mm": 2069.1,
+   "n_bends": 4,
+   "min_R_mm": 145.0,
+   "bends": [
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ]
+   ],
+   "ok_unstressed": true,
+   "ok_stressed": false,
+   "start": [
+    -442.7,
+    449.0,
+    -42.6
+   ],
+   "end": [
+    -144.3,
+    -59.9,
+    578.2
+   ]
+  },
+  "FT-1": {
+   "length_mm": 2069.1,
+   "n_bends": 4,
+   "min_R_mm": 145.0,
+   "bends": [
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ]
+   ],
+   "ok_unstressed": true,
+   "ok_stressed": false,
+   "start": [
+    -442.7,
+    449.0,
+    -42.6
+   ],
+   "end": [
+    -144.3,
+    -59.9,
+    578.2
+   ]
+  },
+  "FT-1V": {
+   "length_mm": 2091.5,
+   "n_bends": 4,
+   "min_R_mm": 145.0,
+   "bends": [
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ],
+    [
+     145.0,
+     90.0
+    ]
+   ],
+   "ok_unstressed": true,
+   "ok_stressed": false,
+   "start": [
+    -442.7,
+    449.0,
+    -42.6
+   ],
+   "end": [
+    -144.3,
+    -59.9,
+    600.6
+   ]
   }
  },
  "tube_removal": {
@@ -1880,17 +2172,17 @@
   "hinge_axis_z": 150.0,
   "camera_on_door": true,
   "first_contact": {
-   "angle_deg": 26.0,
+   "angle_deg": 27.0,
    "contacts": [
     {
-     "pose": 26.0,
-     "mover": "Layer camera: Pi HQ, C-mount lens, FESH1000 (MON1)",
-     "part": "hurrySCAN 45 deg input-mirror block (goniometer; by eye from listing photos)"
+     "pose": 27.0,
+     "mover": "Quarter-turn latch",
+     "part": "Beam-tube lens collar, clamped on the lens (MK-10)"
     }
    ]
   },
-  "last_free_deg": 25.0,
-  "front_edge_rise_mm": 124.8
+  "last_free_deg": 26.0,
+  "front_edge_rise_mm": 129.5
  },
  "door_no_camera": {
   "hinge_axis_y": 192.7,
@@ -2687,5 +2979,5 @@
    "stage_limit_C": 50.0
   }
  ],
- "runtime_s": 794
+ "runtime_s": 720
 }

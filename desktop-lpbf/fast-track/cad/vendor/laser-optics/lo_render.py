@@ -3,7 +3,7 @@ reconstruction (PR #294's head when #348 started, BEFORE_REF) and as it is drawn
 ft_model.py), from the same camera, side by side.
 
     xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_render.py [group ...]
-      group: train laser head collimator lens dump (default: all)
+      group: train laser l1b head collimator lens dump (default: all; l1b sets L1 beside L1b, not before/after)
 
 Writes desktop-lpbf/fast-track/img/lo-<group>.png. The "before" model is read from git (git show BEFORE_REF:...).
 """
@@ -48,6 +48,12 @@ GROUPS = {
               "IPG YLR-400-SM-EOS (L1), front and back",
               "before: a 4U box, depth est.; after: IPG's 6U water-cooled chassis from the cabinet table and the listing's "
               "photos (rack ears, handles, LEDs, rear block with the water, the connector strip, the ribbed restrictor)"),
+    "l1b": ("S1", ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Keep-out: the laser"),
+            ("IPG YLR", "Fibre bend restrictor", "IPG labels", "Keep-out: the laser"), (),
+            [((-0.7, -1.0, 0.55), 1.0), ((0.9, 1.0, 0.6), 1.0)],
+            "L1 (YLR-400-SM-EOS) and the backup L1b (YLR-200-SM-EOS), front and back",
+            "the same 6U water-cooled chassis and connector strip; L1b's water fittings sit on a plate 52 mm up, OUTPUT "
+            "nearer the strip, and its labels and LEDs where its own photos put them"),
     "head": ("FT-1", ("SCANLAB hurrySCAN", "hurrySCAN", "Collimator", "LINOS", "Head cables"),
              ("SCANLAB hurrySCAN", "hurrySCAN", "Keep-out: the head", "Collimator", "LINOS", "Head cables"),
              ("Scan-head flange plate",),
@@ -111,11 +117,23 @@ def panel(parts, faint, c, rad, view, title):
 
 def render(group, before, cache):
     st, bpre, apre, fpre, views, title, sub = GROUPS[group]
-    if ("b", st) not in cache:
-        cache[("b", st)] = before.build(st)
-        cache[("a", st)] = M.build(st)
-    bp, ap = pick(cache[("b", st)], bpre), pick(cache[("a", st)], apre)
-    fb, fa = pick(cache[("b", st)], fpre), pick(cache[("a", st)], fpre)
+    labels = (f"before ({BEFORE_REF})", "after (#348)")
+    if group == "l1b":                      # not a before/after: L1 and L1b, both as drawn now
+        keep = M.P["laser"]
+        bl, al = M.build(st), None
+        M.P["laser"] = "L1b"
+        try:
+            al = M.build(st)
+        finally:
+            M.P["laser"] = keep
+        bp, ap, fb, fa = pick(bl, bpre), pick(al, apre), [], []
+        labels = ("L1: YLR-400-SM-EOS", "L1b: YLR-200-SM-EOS")
+    else:
+        if ("b", st) not in cache:
+            cache[("b", st)] = before.build(st)
+            cache[("a", st)] = M.build(st)
+        bp, ap = pick(cache[("b", st)], bpre), pick(cache[("a", st)], apre)
+        fb, fa = pick(cache[("b", st)], fpre), pick(cache[("a", st)], fpre)
     (lb, hb), (la, ha) = bbox(bp), bbox(ap)
     rad = max(np.linalg.norm(hb - lb), np.linalg.norm(ha - la)) / 2
     if group == "train":                    # the same frame for both: the machine stays put, the laser moved
@@ -126,8 +144,8 @@ def render(group, before, cache):
         cb, ca = (lb + hb) / 2, (la + ha) / 2
     rows = []
     for v in views:
-        left = panel(bp, fb, cb, rad, v, f"before ({BEFORE_REF})")
-        right = panel(ap, fa, ca, rad, v, "after (#348)")
+        left = panel(bp, fb, cb, rad, v, labels[0])
+        right = panel(ap, fa, ca, rad, v, labels[1])
         gap = np.full((left.shape[0], 8, 3), 255, np.uint8)
         rows.append(np.hstack([left, gap, right]))
     grid = np.vstack([np.vstack([r, np.full((8, r.shape[1], 3), 255, np.uint8)]) for r in rows])[:-8]

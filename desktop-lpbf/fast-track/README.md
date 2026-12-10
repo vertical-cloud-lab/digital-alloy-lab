@@ -508,6 +508,23 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
 | LINOS F-Theta-Ronar f = 254 mm, 1064 nm | [eBay 298724791756](https://www.ebay.com/itm/298724791756) | $539.99 or Best Offer | "Free shipping and returns"; 30-day warranty | "Estimated between Mon, Nov 30 and Thu, Dec 3" |
 | Backup laser: IPG YLR-200-SM-EOS, "Refurbished by the original Manufacturer" | [eBay 257041174571](https://www.ebay.com/itm/257041174571) | $2,450.00 | "Returns accepted" | not shown |
 
+- **#348 redrew these parts from their drawings and the listings' photos (2026-12-10)** and found
+  ([`cad/vendor/laser-optics/FIDELITY.md`](cad/vendor/laser-optics/FIDELITY.md)):
+  - **L1's listing has ended:** "ended by the seller on Sun, Dec 6 ... because the item is no longer available". The
+    backup, L1b (YLR-200-SM-EOS, $2,450), was still listed on 2026-12-10. Its photos show L1's 6U water-cooled chassis
+    and connector strip (not the 4RU of IPG's brochure for the standard YLR-200), made in June 2009 for 230 VAC, 10 A;
+    `P["laser"] = "L1b"` draws it in L1's place.
+  - **L1 is a 6U (266 mm), water-cooled chassis** with no fans, its water in and out on the back, so the chiller
+    (L10) is needed. Its process fiber leaves from the back through a ribbed bend restrictor and ends in IPG's own
+    collimator, so L2 (a QBH collimator) isn't needed. MK-22b, now an adapter on the scan head's input plate, holds
+    the collimator, bored to its measured diameter.
+  - **The fiber's minimum bend radius is 100 mm unstressed, 200 mm stressed** (IPG's YLR user guide, p. 92). Its route,
+    up from the laser's back, over the laser and down into the collimator, is 2.07 m with four bends at R 145, so lay
+    it without tension, and coil the rest loosely at R ≥ 150 (IPG's YLS-SM datasheet offers 5–20 m; L1's length isn't
+    stated). `ft_checks.py` checks the bends.
+  - **The head's input mirror block takes the beam straight down** (L3's listing photos 06 and 08), so the
+    collimator stands vertically over the head's entrance side. SCANLAB gives the beam displacement as 29.88 mm (the
+    model had 30.4).
 - **What the sellers' own descriptions say** (read today in the listings' description frames):
   - **hurrySCAN 25:** "removed from a system that we saw working before it was decommissioned several years ago. That
     system used a 400 watt laser. We did not test this scanner separately." It comes with an objective of unknown focal
@@ -1019,7 +1036,8 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
 2. Is a purge-only O₂ of 100–1000 ppm acceptable for the first coupons? EOS M 290 work on Al uses a 1000 ppm threshold.
 3. Buy the used laser chain now? The laser, the hurrySCAN 25, the LINOS lens and the **RTC4** (not the RTC5) come to
    about $4.1k–5.5k with freight and a collimator if needed; three of the four are returnable, and every route uses
-   them, including PR 266's. SCANLAB's RTC4 package has a 64-bit DLL (round 3); ask the seller whether the card's
+   them, including PR 266's. **L1's listing ended on 2026-12-06** (#348); the backup L1b was still listed on
+   2026-12-10. Both are water-cooled, so either needs the chiller (L10). SCANLAB's RTC4 package has a 64-bit DLL (round 3); ask the seller whether the card's
    driver package comes with it.
 4. **Staff the shop.** FT-1's parts are 81–166 shop hours on CAD v2 ([`fab/`](fab/)). Two people who program and cut
    full time for the first 11 working days keep FT-1's first coupons at 3.5 weeks (4.6 at the high hours); one person

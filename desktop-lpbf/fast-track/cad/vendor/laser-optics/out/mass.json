@@ -1,0 +1,372 @@
+[
+ {
+  "state": "FT-1",
+  "parts": [
+   {
+    "part": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+    "owner": "L3",
+    "volume_cm3": 5072.5,
+    "mass_kg": 5.8,
+    "basis": "maker",
+    "cg_mm": [
+     47.5,
+     -45.3,
+     438.8
+    ],
+    "note": "SCANLAB hurrySCAN 25 page: 5.8 kg (without objective); its sockets, push-ins and labels are inside that figure"
+   },
+   {
+    "part": "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)",
+    "owner": "L4",
+    "volume_cm3": 342.0,
+    "mass_kg": 1.34,
+    "basis": "maker",
+    "cg_mm": [
+     -0.0,
+     -30.0,
+     323.9
+    ],
+    "note": "LINOS datasheet: 1340 g"
+   },
+   {
+    "part": "hurrySCAN input turret (focusing lens) and its base plate (listing photos)",
+    "owner": "L3",
+    "volume_cm3": 88.5,
+    "mass_kg": 0.239,
+    "basis": "al 2.7 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -88.6,
+     -59.9,
+     393.8
+    ],
+    "note": "aluminum, drawn full (est.); the brass focus ring included as aluminum"
+   },
+   {
+    "part": "hurrySCAN 45 deg input-mirror block (listing photos; square to the housing)",
+    "owner": "L3",
+    "volume_cm3": 254.8,
+    "mass_kg": 0.688,
+    "basis": "al 2.7 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -139.8,
+     -59.9,
+     393.9
+    ],
+    "note": "aluminum, drawn full (est.)"
+   },
+   {
+    "part": "hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 3 spring screws",
+    "owner": "L3",
+    "volume_cm3": 25.2,
+    "mass_kg": 0.2,
+    "basis": "ss 7.95 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -163.2,
+     -59.9,
+     371.9
+    ],
+    "note": "steel kinematic plate and screws (est.)"
+   },
+   {
+    "part": "hurrySCAN input plate (\u00d835 port, facing up) and gusset",
+    "owner": "L3",
+    "volume_cm3": 85.2,
+    "mass_kg": 0.23,
+    "basis": "al 2.7 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -132.2,
+     -59.9,
+     431.1
+    ],
+    "note": "aluminum (est.)"
+   },
+   {
+    "part": "Collimator adapter on the input plate's port (MK-22b)",
+    "owner": "MK-22b",
+    "volume_cm3": 45.9,
+    "mass_kg": 0.124,
+    "basis": "al 2.7 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -145.3,
+     -59.9,
+     450.8
+    ],
+    "note": "6061, as drawn"
+   },
+   {
+    "part": "Collimator (IPG, affixed to the process fiber; \u00d827 est.: measure on arrival)",
+    "owner": "L1",
+    "volume_cm3": 53.2,
+    "mass_kg": 0.423,
+    "basis": "ss 7.95 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -144.3,
+     -59.9,
+     490.8
+    ],
+    "note": "stainless, drawn full (est.; IPG gives no mass)"
+   },
+   {
+    "part": "Collimator strain relief (fiber boot)",
+    "owner": "L1",
+    "volume_cm3": 2.4,
+    "mass_kg": 0.003,
+    "basis": "rubber 1.2 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -144.3,
+     -59.9,
+     561.2
+    ],
+    "note": "rubber (est.)"
+   },
+   {
+    "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "owner": "MK-10",
+    "volume_cm3": 161.4,
+    "mass_kg": 0.436,
+    "basis": "al 2.7 g/cm3 x volume (est.)",
+    "cg_mm": [
+     0.0,
+     -33.4,
+     303.6
+    ],
+    "note": "6061, as drawn"
+   },
+   {
+    "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+    "owner": "S5",
+    "volume_cm3": 8.6,
+    "mass_kg": 0.07,
+    "basis": "est.",
+    "cg_mm": [
+     80.0,
+     -30.0,
+     305.1
+    ],
+    "note": "Omron D4NS class (est.)"
+   },
+   {
+    "part": "Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B, pinhole, PDA36A2 (MON4)",
+    "owner": "MON4",
+    "volume_cm3": 94.0,
+    "mass_kg": 0.094,
+    "basis": "sm1 1.0 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -251.7,
+     -59.9,
+     390.2
+    ],
+    "note": "#353's: SM1 tubes, filters, lens, photodiode (est.)"
+   }
+  ],
+  "fea_now": {
+   "mass_kg": 7.14,
+   "cg_mm": [
+    38.6,
+    -42.4,
+    417.2
+   ]
+  },
+  "with_348": {
+   "mass_kg": 9.55,
+   "cg_mm": [
+    2.2,
+    -45.4,
+    412.1
+   ]
+  },
+  "with_348_and_mon4": {
+   "mass_kg": 9.65,
+   "cg_mm": [
+    -0.3,
+    -45.6,
+    411.9
+   ]
+  }
+ },
+ {
+  "state": "FT-1V",
+  "parts": [
+   {
+    "part": "SCANLAB hurrySCAN 25 (SN 28805: SCANLAB drawing + listing photos)",
+    "owner": "L3",
+    "volume_cm3": 5072.5,
+    "mass_kg": 5.8,
+    "basis": "maker",
+    "cg_mm": [
+     47.5,
+     -45.3,
+     461.2
+    ],
+    "note": "SCANLAB hurrySCAN 25 page: 5.8 kg (without objective); its sockets, push-ins and labels are inside that figure"
+   },
+   {
+    "part": "LINOS F-Theta-Ronar f = 254 mm (datasheet drawing)",
+    "owner": "L4",
+    "volume_cm3": 342.0,
+    "mass_kg": 1.34,
+    "basis": "maker",
+    "cg_mm": [
+     -0.0,
+     -30.0,
+     346.3
+    ],
+    "note": "LINOS datasheet: 1340 g"
+   },
+   {
+    "part": "hurrySCAN input turret (focusing lens) and its base plate (listing photos)",
+    "owner": "L3",
+    "volume_cm3": 88.5,
+    "mass_kg": 0.239,
+    "basis": "al 2.7 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -88.6,
+     -59.9,
+     416.2
+    ],
+    "note": "aluminum, drawn full (est.); the brass focus ring included as aluminum"
+   },
+   {
+    "part": "hurrySCAN 45 deg input-mirror block (listing photos; square to the housing)",
+    "owner": "L3",
+    "volume_cm3": 254.8,
+    "mass_kg": 0.688,
+    "basis": "al 2.7 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -139.8,
+     -59.9,
+     416.3
+    ],
+    "note": "aluminum, drawn full (est.)"
+   },
+   {
+    "part": "hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 3 spring screws",
+    "owner": "L3",
+    "volume_cm3": 25.2,
+    "mass_kg": 0.2,
+    "basis": "ss 7.95 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -163.2,
+     -59.9,
+     394.3
+    ],
+    "note": "steel kinematic plate and screws (est.)"
+   },
+   {
+    "part": "hurrySCAN input plate (\u00d835 port, facing up) and gusset",
+    "owner": "L3",
+    "volume_cm3": 85.2,
+    "mass_kg": 0.23,
+    "basis": "al 2.7 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -132.2,
+     -59.9,
+     453.5
+    ],
+    "note": "aluminum (est.)"
+   },
+   {
+    "part": "Collimator adapter on the input plate's port (MK-22b)",
+    "owner": "MK-22b",
+    "volume_cm3": 45.9,
+    "mass_kg": 0.124,
+    "basis": "al 2.7 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -145.3,
+     -59.9,
+     473.2
+    ],
+    "note": "6061, as drawn"
+   },
+   {
+    "part": "Collimator (IPG, affixed to the process fiber; \u00d827 est.: measure on arrival)",
+    "owner": "L1",
+    "volume_cm3": 53.2,
+    "mass_kg": 0.423,
+    "basis": "ss 7.95 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -144.3,
+     -59.9,
+     513.2
+    ],
+    "note": "stainless, drawn full (est.; IPG gives no mass)"
+   },
+   {
+    "part": "Collimator strain relief (fiber boot)",
+    "owner": "L1",
+    "volume_cm3": 2.4,
+    "mass_kg": 0.003,
+    "basis": "rubber 1.2 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -144.3,
+     -59.9,
+     583.6
+    ],
+    "note": "rubber (est.)"
+   },
+   {
+    "part": "Beam-tube lens collar, clamped on the lens (MK-10)",
+    "owner": "MK-10",
+    "volume_cm3": 175.8,
+    "mass_kg": 0.475,
+    "basis": "al 2.7 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -0.0,
+     -30.4,
+     325.0
+    ],
+    "note": "6061, as drawn"
+   },
+   {
+    "part": "Beam-tube interlock switch: Omron D4NS-2CF tongue switch on the collar (S5, envelope est.)",
+    "owner": "S5",
+    "volume_cm3": 8.6,
+    "mass_kg": 0.07,
+    "basis": "est.",
+    "cg_mm": [
+     80.0,
+     -30.0,
+     327.5
+    ],
+    "note": "Omron D4NS class (est.)"
+   },
+   {
+    "part": "Photodiode branch on the mirror block: FESH1000, bandpass, AC254-050-B, pinhole, PDA36A2 (MON4)",
+    "owner": "MON4",
+    "volume_cm3": 94.0,
+    "mass_kg": 0.094,
+    "basis": "sm1 1.0 g/cm3 x volume (est.)",
+    "cg_mm": [
+     -251.7,
+     -59.9,
+     412.6
+    ],
+    "note": "#353's: SM1 tubes, filters, lens, photodiode (est.)"
+   }
+  ],
+  "fea_now": {
+   "mass_kg": 7.14,
+   "cg_mm": [
+    38.6,
+    -42.4,
+    439.6
+   ]
+  },
+  "with_348": {
+   "mass_kg": 9.59,
+   "cg_mm": [
+    2.2,
+    -45.2,
+    434.0
+   ]
+  },
+  "with_348_and_mon4": {
+   "mass_kg": 9.69,
+   "cg_mm": [
+    -0.3,
+    -45.4,
+    433.8
+   ]
+  }
+ }
+]

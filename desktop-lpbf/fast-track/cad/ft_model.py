@@ -119,6 +119,7 @@ P = dict(
     laser_at=(-613.7, -130.0),    # #348: the 6U chassis' center x and its front panel's face y (it faces -y); its
                                   # handles 15 mm behind FT-1V's pump, which keeps its place in front of it
     fiber_R=145.0, fiber_lead=150.0,   # #348: the process fiber's bend radius (IPG: >= 100 unstressed) and straight lead
+    laser="L1",                  # #348: "L1" the YLR-400-SM-EOS, "L1b" the backup YLR-200-SM-EOS (same 6U chassis)
     axis_off=(0.0, -30.0),       # lens axis 30 mm in front of the plate centre: no specular return into the fibre core
                                  # (process worker, 2026-11-27); the head, lens, input stack and collar follow it
     win_c={"box": (0.0, -11.0), "cube": (0.0, -21.0)},   # window stack centres: where the scanned cone crosses them
@@ -1053,14 +1054,15 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     # IPG YLR-400-SM-EOS (#348): IPG's 6U water-cooled 19 in. chassis (the seller's photos, IPG's cabinet table), 647 mm
     # deep with its rear block and handles, so it stands at the bench's left end turned to face the operator (-y);
     # its process fibre, mains, signals and water leave the back (+y), the fibre from the strip at the chassis' +x side
-    yl = LO.ylr_sm_6u()
+    yl = LO.ylr_sm_6u(P["laser"])
+    lpid = yl["spec"]["pid"]
     lx, ly = P["laser_at"]
     lzx, lzy = (0, 1, 0), (-1, 0, 0)                                         # chassis x -> +y, chassis y -> -x
-    add("IPG YLR-400-SM-EOS, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
-        LO.place(yl["body"], (lx, ly, zb), lzx, lzy), C["laser"], "L1", "optics")
+    add(f"IPG {yl['spec']['model']}, 6U 19 in. water-cooled chassis (listing photos, IPG cabinet table)",
+        LO.place(yl["body"], (lx, ly, zb), lzx, lzy), C["laser"], lpid, "optics")
     add("Fibre bend restrictor (ribbed, at the chassis' rear strip)", LO.place(yl["restrictor"], (lx, ly, zb), lzx, lzy),
-        C["black"], "L1", "optics")
-    add("IPG labels: warnings, model, type plate", LO.place(yl["labels"], (lx, ly, zb), lzx, lzy), C["yellow"], "L1",
+        C["black"], lpid, "optics")
+    add("IPG labels: warnings, model, type plate", LO.place(yl["labels"], (lx, ly, zb), lzx, lzy), C["yellow"], lpid,
         "optics")
     add("Keep-out: the laser's mating plugs and water hose ends", LO.place(yl["keepout"], (lx, ly, zb), lzx, lzy),
         C["cable"], "", "keepout", opacity=0.35)
@@ -1071,8 +1073,9 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     # out of the strip rearward, up, forward over the laser, across to the head and down into the collimator: four
     # 90 deg bends at fiber_R, fiber_lead straight out of the boot
     fib, FIB_INFO = LO.filleted_path([p0.toTuple(), (p0.x, p0.y + Rf + 5.0, p0.z), (p0.x, p0.y + Rf + 5.0, p5.z),
-                                      (p0.x, p5.y, p5.z), p5.toTuple(), tail.toTuple()], [Rf] * 4, 3.0)
-    add("Process fibre", fib, C["fiber"], "L1", "optics")
+                                      (p0.x, p5.y, p5.z), p5.toTuple(), tail.toTuple()], [Rf] * 4,
+                                     yl["spec"]["cable_d"] / 2)
+    add("Process fibre", fib, C["fiber"], lpid, "optics")
     FIBER[state] = dict(FIB_INFO, start=[round(v, 1) for v in p0.toTuple()], end=[round(v, 1) for v in tail.toTuple()])
     add("PC with the RTC4 (or RTC5) (tower, est.)", box(420, 590, -20, 400, zb, zb + 380), C["black"], "C1", "bench")
     ysu = (ry[1] + hp + 5, ry[1] + hp + 35) if g3 else (ry[1] - hp - 30, ry[1] - hp)   # g3: behind the back post

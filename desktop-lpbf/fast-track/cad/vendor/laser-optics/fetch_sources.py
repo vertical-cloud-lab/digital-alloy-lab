@@ -93,6 +93,13 @@ PHOTOS = {
         "qrAAAeSwI8hq7o64": "d2c11978f998bb4de2146f125511c34e07e18cb3dad4088503448b6bba8add55",
         "lu4AAeSwZ5hq7o66": "04d4cac9676ee7a9e4fb44f844224f6b0fe0127527e63ec90f8a3b29298d514e",
     },
+    "L1b eBay 257041174571 (YLR-200-SM-EOS, the backup; listed 2026-12-10): front, rear, type plate, both sides": {
+        "1HMAAeSw~wZoiRya": "52b840b60559ef99d935f3c4df2db952872f5fb03572e9f40828838243f201d8",
+        "YEcAAeSwb5xoiRyl": "4bcbd5e445c06aee6c3121e9ec4607d5842b498d0120fe21f430541de5270af1",
+        "GMwAAeSwI2poiRy~": "c4d768d3ad09d5fbb575fe78e35e61244059636a6923261f42c0f73ccdd89b0d",
+        "GQwAAeSwDUFoiRyt": "66455c95f8e8bb9cd830e13b81d358e648acdc2dae977c7007bcaef0b63b41f2",
+        "lCkAAeSwiCxoiRyf": "66131135198e0730807659110de4e1aa88add85518e0508f786eae0382b9505d",
+    },
     "L3 eBay 358291508540 (hurrySCAN 25, SN 28805), photos 01-09 in listing order": {
         "EmEAAeSwRdNq1nbm": "eb4af3ea772fb0a0662c1b12f7809072aaa2d583e495b479fc0d13bd9991b234",
         "RjoAAeSwRB9q~mkq": "5a66c00d3bc6e62d851cb1846b102a334f889d9bd04bf149f19722dd3cd2ce8f",
