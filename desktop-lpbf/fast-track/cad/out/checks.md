@@ -11,12 +11,12 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 |---|---:|---:|---:|---:|---|
 | S1 | 29 | 0 | 6 | 0 | - |
 | S2 | 52 | 0 | 9 | 0 | Water-cooled beam dump, 1 kW 2.7, Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47 |
-| FT-0 | 189 | 0 | 46 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
-| FT-1 | 233 | 0 | 54 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1V | 254 | 0 | 83 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (Thorlabs piston) | 232 | 0 | 54 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
-| FT-1 (bed d40) | 226 | 0 | 53 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
-| FT-1 (bed d25) | 228 | 0 | 53 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.49 |
+| FT-0 | 189 | 0 | 43 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
+| FT-1 | 233 | 0 | 52 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1V | 254 | 0 | 82 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (Thorlabs piston) | 232 | 0 | 52 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
+| FT-1 (bed d40) | 226 | 0 | 50 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
+| FT-1 (bed d25) | 228 | 0 | 50 | 0 | Well block, Ø40.00 bore 0.0, Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 0.0, Substrate disc Ø24.8 x 6 0.0, Cord clamp 3.49 |
 
 Designed contacts (FT-1):
 
@@ -60,8 +60,6 @@ Designed contacts (FT-1):
 | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): gauges | 779.1 | bodies of one part |
 | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): inlet | 242.0 | bodies of one part |
 | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): body | Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet | 276.2 | bodies of one part |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) | 80.6 | reducer stubs in the tee's ports |
-| Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS) | Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS) | 80.6 | reducer stubs in the tee's ports |
 | Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (McMaster 50785K class) | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing | 33.4 | 1/2 NPT in the housing's inlet |
 | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): lid | 28.4 | bodies of one part |
 | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing | Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): bail clips | 119.8 | bodies of one part |
@@ -405,23 +403,20 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 
 | State | Routes | Failing | Fitting ends | Nuts | Combination | Stubby only | Blocked | Backups blocked | Bench, blocked in place | By hand blocked |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| FT-0 | 18 | 0 | 30 | 45 | 42 | 2 | 1 | 3 of 11 | 2 of 17 | 0 of 0 |
-| FT-1 | 22 | 0 | 33 | 47 | 45 | 1 | 1 | 2 of 11 | 3 of 17 | 0 of 0 |
-| FT-1V | 17 | 0 | 26 | 39 | 36 | 3 | 0 | 1 of 9 | 2 of 17 | 0 of 10 |
-| FT-1 (bed d40) | 20 | 0 | 30 | 48 | 45 | 2 | 1 | 3 of 11 | 3 of 17 | 0 of 0 |
-| FT-1 (bed d25) | 20 | 0 | 30 | 48 | 45 | 2 | 1 | 3 of 11 | 3 of 17 | 0 of 0 |
+| FT-0 | 18 | 0 | 30 | 45 | 42 | 2 | 1 | 0 of 11 | 2 of 17 | 0 of 0 |
+| FT-1 | 22 | 0 | 33 | 47 | 45 | 1 | 1 | 0 of 11 | 3 of 17 | 0 of 0 |
+| FT-1V | 17 | 0 | 26 | 39 | 36 | 3 | 0 | 0 of 9 | 2 of 17 | 0 of 10 |
+| FT-1 (bed d40) | 20 | 0 | 30 | 48 | 45 | 2 | 1 | 0 of 11 | 3 of 17 | 0 of 0 |
+| FT-1 (bed d25) | 20 | 0 | 30 | 48 | 45 | 2 | 1 | 0 of 11 | 3 of 17 | 0 of 0 |
 
 **FT-0: nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
 | part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
 |---|---|---|---|---|---|---|---|
-| Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead | body hex (backup) | backup | 12.7 | BLOCKED | 0.0 | 0.0 | Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS), Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
 | Exhaust bulkhead 2 capped inside (Swagelok SS-810-C) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 35.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Gantry uprights |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
 | Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 15.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) | body hex (backup) | backup | 22.2 | BLOCKED | 0.0 | 0.0 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.) |
-| Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS) | body hex (backup) | backup | 22.2 | BLOCKED | 0.0 | 0.0 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.), Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04 |
 
 **FT-1: nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
@@ -430,8 +425,6 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
 | Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 15.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) | body hex (backup) | backup | 22.2 | BLOCKED | 0.0 | 0.0 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.) |
-| Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS) | body hex (backup) | backup | 22.2 | BLOCKED | 0.0 | 0.0 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.), Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04 |
 
 **FT-1V: nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
@@ -440,31 +433,24 @@ Tubes bent at the bender's centerline radius (1/4, 3/8, 1/2, 3/4 in.: 14.2, 23.9
 | FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 155.0 | Deck plate for the cube, 245 x 245 (MK-01), Cube bottom plate, bored for the rod gland (MK-14) |
 | FT-1V exhaust union inside the cube, 3/8 in. (Swagelok SS-600-6) | 0.375 in. nut | nut | 17.46 | stubby only | 0.0 | 155.0 | Ideal Vacuum 12 in. cube frame P107540 (face opening est.), Deck plate for the cube, 245 x 245 (MK-01) |
 | FT-1V exhaust: reducing union on the feedthrough, 3/8 x 1/2 in. (Swagelok SS-810-6-6) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 70.0 | Gantry uprights, Gantry braces: a diagonal per side, two knee braces at the back |
-| Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) | body hex (backup) | backup | 22.2 | BLOCKED | 0.0 | 0.0 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.), Cube back plate (KF-25 feedthroughs) |
 
 **FT-1 (bed d40): nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
 | part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
 |---|---|---|---|---|---|---|---|
-| Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead | body hex (backup) | backup | 12.7 | BLOCKED | 0.0 | 0.0 | Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS), Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
 | Exhaust bulkhead 2 capped inside (Swagelok SS-810-C) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 35.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Gantry uprights |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
 | Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 15.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) | body hex (backup) | backup | 22.2 | BLOCKED | 0.0 | 0.0 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.) |
-| Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS) | body hex (backup) | backup | 22.2 | BLOCKED | 0.0 | 0.0 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.), Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04 |
 
 **FT-1 (bed d25): nuts, backups and hand parts a combination wrench or hand can't swing on:**
 
 | part | hex | role | af_mm | status | combination_free_deg | stubby_free_deg | blockers |
 |---|---|---|---|---|---|---|---|
-| Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead | body hex (backup) | backup | 12.7 | BLOCKED | 0.0 | 0.0 | Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS), Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
 | Exhaust bulkhead 2 capped inside (Swagelok SS-810-C) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 35.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), Gantry uprights |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | BLOCKED | 0.0 | 0.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
 | Exhaust bulkhead union 1, 1/2 in., right wall (Brennan N2700-LN-08-08-SS) | body hex (backup) | backup | 24.0 | stubby only | 0.0 | 5.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
 | Exhaust bulkhead union 2, 1/2 in., back wall (Brennan N2700-LN-08-08-SS) | 0.5 in. nut | nut | 22.23 | stubby only | 0.0 | 15.0 | Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails |
-| Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS) | body hex (backup) | backup | 22.2 | BLOCKED | 0.0 | 0.0 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.) |
-| Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS) | body hex (backup) | backup | 22.2 | BLOCKED | 0.0 | 0.0 | Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.), Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04 |
 
 Every route in FT-1 (radius in mm; straight at each end against the fitting's L):
 
@@ -493,4 +479,4 @@ Every route in FT-1 (radius in mm; straight at each end against the fitting's L)
 | Trace sample: 1/4 in. 316 tube, G-04 to the analyzer's inlet | tube | 6.35 | 58.1 | 0 | - | 14.2 | 58.1/20.6; 58.1/20.6 | yes |
 | Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04 | hose | 6.35 | 939.0 | - | 30.0 | 25.0 | - | yes |
 
-Run time 1998 s.
+Run time 1999 s.

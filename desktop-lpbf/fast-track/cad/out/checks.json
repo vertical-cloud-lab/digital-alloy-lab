@@ -272,12 +272,6 @@
      "why": "screws"
     },
     {
-     "a": "Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead",
-     "b": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
-     "volume_mm3": 117.8,
-     "why": "the reducer's stub in the bulkhead"
-    },
-    {
      "a": "Rod gland plate, 2 O-rings (MK-07)",
      "b": "Gland screws M5 x 25 with bonded seals (4)",
      "volume_mm3": 1134.9,
@@ -402,18 +396,6 @@
      "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): outlet",
      "volume_mm3": 622.3,
      "why": "bodies of one part"
-    },
-    {
-     "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
-     "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
-     "volume_mm3": 80.6,
-     "why": "reducer stubs in the tee's ports"
-    },
-    {
-     "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
-     "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
-     "volume_mm3": 80.6,
-     "why": "reducer stubs in the tee's ports"
     },
     {
      "a": "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (McMaster 50785K class)",
@@ -779,18 +761,6 @@
      "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
      "volume_mm3": 276.2,
      "why": "bodies of one part"
-    },
-    {
-     "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
-     "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
-     "volume_mm3": 80.6,
-     "why": "reducer stubs in the tee's ports"
-    },
-    {
-     "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
-     "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
-     "volume_mm3": 80.6,
-     "why": "reducer stubs in the tee's ports"
     },
     {
      "a": "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (McMaster 50785K class)",
@@ -1547,12 +1517,6 @@
      "b": "Argon supply: flowmeter regulator, 0-70 SCFH, CGA 580 (McMaster 78595A5): outlet",
      "volume_mm3": 622.3,
      "why": "bodies of one part"
-    },
-    {
-     "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
-     "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
-     "volume_mm3": 80.6,
-     "why": "reducer stubs in the tee's ports"
     },
     {
      "a": "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (McMaster 50785K class)",
@@ -2326,18 +2290,6 @@
      "why": "bodies of one part"
     },
     {
-     "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
-     "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
-     "volume_mm3": 80.6,
-     "why": "reducer stubs in the tee's ports"
-    },
-    {
-     "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
-     "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
-     "volume_mm3": 80.6,
-     "why": "reducer stubs in the tee's ports"
-    },
-    {
      "a": "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (McMaster 50785K class)",
      "b": "Exhaust HEPA housing and element, lying, outlet toward -x (McMaster 5169K72 + 9179K14): housing",
      "volume_mm3": 33.4,
@@ -2535,12 +2487,6 @@
      "why": "screws"
     },
     {
-     "a": "Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead",
-     "b": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
-     "volume_mm3": 117.8,
-     "why": "the reducer's stub in the bulkhead"
-    },
-    {
      "a": "Rod gland plate, 2 O-rings (MK-07)",
      "b": "Gland screws M5 x 25 with bonded seals (4)",
      "volume_mm3": 1134.9,
@@ -2707,18 +2653,6 @@
      "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
      "volume_mm3": 276.2,
      "why": "bodies of one part"
-    },
-    {
-     "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
-     "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
-     "volume_mm3": 80.6,
-     "why": "reducer stubs in the tee's ports"
-    },
-    {
-     "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
-     "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
-     "volume_mm3": 80.6,
-     "why": "reducer stubs in the tee's ports"
     },
     {
      "a": "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (McMaster 50785K class)",
@@ -3048,12 +2982,6 @@
      "why": "screws"
     },
     {
-     "a": "Argon feed reducer SS-400-R-6, 1/4 in. tube x 3/8 in. stub, in the feed bulkhead",
-     "b": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS)",
-     "volume_mm3": 117.8,
-     "why": "the reducer's stub in the bulkhead"
-    },
-    {
      "a": "Rod gland plate, 2 O-rings (MK-07)",
      "b": "Gland screws M5 x 25 with bonded seals (4)",
      "volume_mm3": 1134.9,
@@ -3220,18 +3148,6 @@
      "b": "Argon supply: regulator, 0-145 psig, CGA 580 (Harris 25GX-145-580): outlet",
      "volume_mm3": 276.2,
      "why": "bodies of one part"
-    },
-    {
-     "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
-     "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 1 (Brennan N2406-08-12-SS)",
-     "volume_mm3": 80.6,
-     "why": "reducer stubs in the tee's ports"
-    },
-    {
-     "a": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS)",
-     "b": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
-     "volume_mm3": 80.6,
-     "why": "reducer stubs in the tee's ports"
     },
     {
      "a": "Exhaust hex reducing nipple, 3/4 x 1/2 MNPT, brass (McMaster 50785K class)",
@@ -3430,12 +3346,12 @@
     "nuts_stubby_only": 2,
     "nuts_blocked": 1,
     "backups": 11,
-    "backups_blocked": 3,
+    "backups_blocked": 0,
     "bench": 17,
     "bench_blocked_in_place": 2,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 14
+    "seconds": 16
    },
    "bends": [
     {
@@ -3879,10 +3795,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 12.7,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS), Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails"
+     "status": "combination wrench",
+     "combination_free_deg": 100.0,
+     "stubby_free_deg": 120.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails"
     },
     {
      "part": "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
@@ -4439,10 +4355,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 22.2,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.)"
+     "status": "combination wrench",
+     "combination_free_deg": 190.0,
+     "stubby_free_deg": 285.0,
+     "blockers": "PC with the RTC4 (or RTC5) (tower, est.), Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
     },
     {
      "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
@@ -4459,10 +4375,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 22.2,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.), Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04"
+     "status": "combination wrench",
+     "combination_free_deg": 165.0,
+     "stubby_free_deg": 265.0,
+     "blockers": "PC with the RTC4 (or RTC5) (tower, est.), Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
     },
     {
      "part": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
@@ -4606,7 +4522,7 @@
     "nuts_stubby_only": 1,
     "nuts_blocked": 1,
     "backups": 11,
-    "backups_blocked": 2,
+    "backups_blocked": 0,
     "bench": 17,
     "bench_blocked_in_place": 3,
     "by_hand": 0,
@@ -5709,10 +5625,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 22.2,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.)"
+     "status": "combination wrench",
+     "combination_free_deg": 190.0,
+     "stubby_free_deg": 285.0,
+     "blockers": "PC with the RTC4 (or RTC5) (tower, est.), Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
     },
     {
      "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
@@ -5729,10 +5645,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 22.2,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.), Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04"
+     "status": "combination wrench",
+     "combination_free_deg": 165.0,
+     "stubby_free_deg": 265.0,
+     "blockers": "PC with the RTC4 (or RTC5) (tower, est.), Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
     },
     {
      "part": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
@@ -5876,7 +5792,7 @@
     "nuts_stubby_only": 3,
     "nuts_blocked": 0,
     "backups": 9,
-    "backups_blocked": 1,
+    "backups_blocked": 0,
     "bench": 17,
     "bench_blocked_in_place": 2,
     "by_hand": 10,
@@ -6797,10 +6713,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 22.2,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.), Cube back plate (KF-25 feedthroughs)"
+     "status": "combination wrench",
+     "combination_free_deg": 155.0,
+     "stubby_free_deg": 275.0,
+     "blockers": "PC with the RTC4 (or RTC5) (tower, est.), Cube back plate (KF-25 feedthroughs)"
     },
     {
      "part": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
@@ -7034,12 +6950,12 @@
     "nuts_stubby_only": 2,
     "nuts_blocked": 1,
     "backups": 11,
-    "backups_blocked": 3,
+    "backups_blocked": 0,
     "bench": 17,
     "bench_blocked_in_place": 3,
     "by_hand": 0,
     "by_hand_blocked": 0,
-    "seconds": 14
+    "seconds": 15
    },
    "bends": [
     {
@@ -7507,10 +7423,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 12.7,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS), Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails"
+     "status": "combination wrench",
+     "combination_free_deg": 100.0,
+     "stubby_free_deg": 120.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails"
     },
     {
      "part": "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
@@ -8097,10 +8013,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 22.2,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.)"
+     "status": "combination wrench",
+     "combination_free_deg": 190.0,
+     "stubby_free_deg": 285.0,
+     "blockers": "PC with the RTC4 (or RTC5) (tower, est.), Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
     },
     {
      "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
@@ -8117,10 +8033,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 22.2,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.), Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04"
+     "status": "combination wrench",
+     "combination_free_deg": 165.0,
+     "stubby_free_deg": 265.0,
+     "blockers": "PC with the RTC4 (or RTC5) (tower, est.), Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
     },
     {
      "part": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
@@ -8264,7 +8180,7 @@
     "nuts_stubby_only": 2,
     "nuts_blocked": 1,
     "backups": 11,
-    "backups_blocked": 3,
+    "backups_blocked": 0,
     "bench": 17,
     "bench_blocked_in_place": 3,
     "by_hand": 0,
@@ -8737,10 +8653,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 12.7,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Argon feed bulkhead union, 3/8 in., left wall (Brennan N2700-LN-06-06-SS), Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails"
+     "status": "combination wrench",
+     "combination_free_deg": 100.0,
+     "stubby_free_deg": 120.0,
+     "blockers": "Saginaw SCE-16EL1208SSLP 304 box, 16 x 12 x 8 in. (body), T-slot base and support rails"
     },
     {
      "part": "Exhaust line: SS-810-6-6 reducing union, 3/8 x 1/2 in.",
@@ -9327,10 +9243,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 22.2,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.)"
+     "status": "combination wrench",
+     "combination_free_deg": 190.0,
+     "stubby_free_deg": 285.0,
+     "blockers": "PC with the RTC4 (or RTC5) (tower, est.), Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
     },
     {
      "part": "Exhaust tee reducer, 1/2 in. nut x 3/4 in. stub, line 2 (Brennan N2406-08-12-SS)",
@@ -9347,10 +9263,10 @@
      "hex": "body hex (backup)",
      "role": "backup",
      "af_mm": 22.2,
-     "status": "BLOCKED",
-     "combination_free_deg": 0.0,
-     "stubby_free_deg": 0.0,
-     "blockers": "Exhaust tee, 3/4 in. union tee (Brennan N2603-12-12-12-SS), PC with the RTC4 (or RTC5) (tower, est.), Trace sample line, 1/4 in. PTFE tube, CB75 tap to G-04"
+     "status": "combination wrench",
+     "combination_free_deg": 165.0,
+     "stubby_free_deg": 265.0,
+     "blockers": "PC with the RTC4 (or RTC5) (tower, est.), Exhaust percent O2 transmitter G-06, facing the HEPA's discharge (Macurco OX-6): housing"
     },
     {
      "part": "Exhaust male connector, 3/4 in. tube x 3/4 MNPT (Brennan N2404-12-12-SS)",
@@ -10463,5 +10379,5 @@
    "stage_limit_C": 50.0
   }
  ],
- "runtime_s": 1998
+ "runtime_s": 1999
 }
