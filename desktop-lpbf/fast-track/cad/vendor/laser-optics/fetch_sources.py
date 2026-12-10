@@ -105,6 +105,12 @@ SOURCES = {
         "259d1670615e5c7dc67e6a5535018827d97c5bb9e31c40f27fe8bd8ae572b290",
         "Parker 3501E barbed fittings: 126HBL-6-6 (p. I11) hex 13/16, L 1.69, M .97, OD .415; 125HBL-6-4 (p. I10) hex 9/16, "
         "L 1.72, M .97, OD .415; 237-4-2 (p. I8) N .49, flow .120"),
+    "parker_4400_82": (
+        "Section_B_82_Series.pdf",
+        "https://www.wilson-company.com/images/document/HPD/Section_B_82_Series.pdf",
+        "32cee8b880ad811cb87895b949cfa154757ab7eab10f49204d1a59544abaac08",
+        "Parker catalog 4400 US, 82 Series, p. B-198: 34982-8-4 DIN metric banjo, R 8 mm, 1/4 in. hose, A 36, B 16; "
+        "AM-03 banjo bolt M8x1, hex 12"),
     "parker_pipe": (
         "3501E-J.pdf",
         "https://www.wilson-company.com/images/document/FSC/3501E-J.pdf",

@@ -533,7 +533,7 @@ def linos_4401_288():
 
 
 # --------------------------------------------------------------------------------------------------
-# 6. EKSMA Optics 990-0820 water-cooled beam dump (grade A: the maker's CAD) on a stand with elbows (MK-31)
+# 6. EKSMA Optics 990-0820 water-cooled beam dump (grade A: the maker's CAD), its banjos (B) and its stand (MK-31)
 # --------------------------------------------------------------------------------------------------
 # The 990-0820 is Standa's 10BDWC01-2: both firms are in Vilnius, Standa's page carries EKSMA's description word for word
 # (1 kW, 2 in. beams, 0.1-30 um, M6 on its back, 1.2 kg), and Standa's drawing has the same dimensions as EKSMA's.
@@ -552,13 +552,28 @@ def linos_4401_288():
 #   (Inventor's convention; M8 x 1 would be 6.917), with a Ø10 x 1.5 counterbore round the fitting's Ø6.3 neck for its
 #   seal (the white ring in EKSMA's photo).
 # Left out: the water passages inside (a Ø74 gap behind the back plate, a Ø23 chamber on the axis, the bores between).
-# Stood upright under the lens (aperture up), straight barbs and their hose bends would need about 55 mm under the back;
-# 90 deg elbows in the M8 x 1.25 ports (est. 18 mm high, none chosen yet) bring that to a 28 mm stand.
+# Stood upright under the lens (aperture up), straight barbs and their hose bends would need about 55 mm under the back,
+# so in S2 the maker's fittings come out and each port takes a banjo (dump_banjos(), below): 16 mm under the back,
+# on a 28 mm stand (MK-31).
 EKS = dict(d=80.0, L=140.0, ap=66.3, cone_deg=8.0, cone_r0=16.0, cone_z0=18.0, spike_tip=131.23,
            screws=(25.0, 6, 30.0, 3.0, 11.0), m6=(-25.0, 4.917, 6.5), barb=(0.0, 30.0),
            fit=dict(collar=(12.0, 6.0), flats=(10.0, 4.0), shank=6.3, ridge=(7.0, 20.0, 22.0), tip=(6.0, 24.0),
                     bore=4.0, cb=(10.0, 1.5), port="M8 x 1.25", port_minor=6.647),
-           barb_l=24.0, elbow_h=18.0, stand=(100.0, 6.0, 22.0))
+           stand=(100.0, 6.0, 22.0))
+# The 90 deg turn under each port (L9, grade B): a Parker 34982-8-4 DIN metric banjo for 1/4 in. hose on an M8 x 1.25
+# banjo bolt. Parker catalog 4400, 82 Series, p. B-198 (fetch_sources.py parker_4400_82, read 2026-12-10): for the 8 mm
+# bolt (R) and 1/4 in. hose, A = 36 from the bolt's axis to the barb's end and B = 16 to the barb's shoulder. The drawing
+# is one for all sizes, so the eye (Ø14 x 8 wide, bored Ø8.2), the Ø7 neck, the shoulder's Ø9 collar and the barb
+# (Ø8.4 ridges on a Ø6.6 core, bored Ø4) are estimates. Parker's banjo bolt for it (AM-03, same page: hex 12) is M8 x 1,
+# so the bolt is Brakequip's BQ8077, M8 x 1.25 x 16 under the head (hydraulic-supply.com's listing, as quoted by a web
+# search on 2026-12-10; the page refuses the runner); its hex 12 is Parker's M8 bolt's, its 6 mm head and Ø4 bores est.
+# Each side of the eye a copper washer, 8 x 14 x 1 (DIN 7603 A, est.): the one on the dump's face covers its Ø10 seal
+# recess. Stack under the back face: washer 1, eye 8, washer 1, head 6 = 16 (the turn may take 28: S2's 10.2 mm under
+# the cover-slide holder plus the 18 drawn before). The bolt's tip reaches 6 above the face, 4.5 into the thread, short
+# of the Ø74 gap at 7; that part, inside the port, isn't drawn (as for the maker's fittings).
+BANJO = dict(A=36.0, B=16.0, eye=(14.0, 8.0, 8.2), neck=7.0, collar=(9.0, 2.0), barb=(8.4, 6.6, 4.5), bore=4.0,
+             bolt=dict(L=16.0, hex=12.0, k=6.0, d=8.0, bore=4.0), washer=(14.0, 8.2, 1.0),
+             dirs={0.0: (0, 1, 0), 30.0: (1, 0, 0)})                      # the barbs: the axis port's to +y, the other's to +x
 
 
 def eksma_fittings():
@@ -579,9 +594,55 @@ def eksma_fittings():
     return out
 
 
+def dump_banjos():
+    """The two banjos under the dump's ports (S2), local frame as eksma_990_0820(): for each port a copper washer on the
+    back face, the Parker 34982-8-4 eye, a washer, the M8 x 1.25 bolt's head; the barb level, at the eye's mid-plane
+    (z = -5), to +y from the axis port and +x from the other. Returns a list of solids."""
+    Bj = BANJO
+    od, w, bore = Bj["eye"]
+    wo, wi, wt = Bj["washer"]
+    bt = Bj["bolt"]
+    zc = -wt - w / 2                                                       # the eye's mid-plane
+    out = []
+    for bx in EKS["barb"]:
+        dx, dy, _ = Bj["dirs"][bx]
+        d = (dx, dy, 0)
+        at = lambda s, z=zc: (bx + dx * s, dy * s, z)                      # noqa: E731  s mm out along the barb
+        eye = _cyl(od / 2, (bx, 0, -wt - w), (0, 0, 1), w)
+        neck = _cyl(Bj["neck"] / 2, at(0.0), d, Bj["B"])
+        collar = _cyl(Bj["collar"][0] / 2, at(Bj["B"]), d, Bj["collar"][1])
+        s0, s1 = Bj["B"] + Bj["collar"][1], Bj["A"]
+        rr, rc, pitch = Bj["barb"][0] / 2, Bj["barb"][1] / 2, Bj["barb"][2]
+        n = max(1, round((s1 - s0) / pitch))
+        hl = (s1 - s0) / n
+        ridges = [_cone(rr, rc, at(s0 + k * hl), d, hl) for k in range(n)]           # each ridge's edge faces the eye
+        banjo = _fuse([eye, neck, collar] + ridges)
+        banjo = banjo.cut(_cyl(bore / 2, (bx, 0, -wt - w - 1), (0, 0, 1), w + 2))    # the eye's bore
+        banjo = banjo.cut(_cyl(Bj["bore"] / 2, at(0.0), d, s1 + 1.0))                  # the barb's bore, from the eye's
+        washers = [_cyl(wo / 2, (bx, 0, z0), (0, 0, 1), wt).cut(_cyl(wi / 2, (bx, 0, z0 - 1), (0, 0, 1), wt + 2))
+                   for z0 in (-wt, -2 * wt - w)]
+        z_h = -2 * wt - w                                                  # under the head
+        head = cq.Workplane("XY").polygon(6, bt["hex"] / math.cos(math.radians(30))).extrude(bt["k"]).val()
+        head = head.translate(V(bx, 0, z_h - bt["k"]))
+        shank = _cyl(bt["d"] / 2, (bx, 0, z_h), (0, 0, 1), -z_h + EKS["fit"]["cb"][1])   # to the seal recess's floor
+        bolt = _fuse([head, shank])
+        bolt = bolt.cut(_cyl(bt["bore"] / 2, (bx, 0, zc), (0, 0, 1), -zc + EKS["fit"]["cb"][1] + 1))  # axial bore
+        bolt = bolt.cut(_cyl(bt["bore"] / 2, (bx - bt["d"], 0, zc), (1, 0, 0), 2 * bt["d"]))          # cross holes
+        bolt = bolt.cut(_cyl(bt["bore"] / 2, (bx, -bt["d"], zc), (0, 1, 0), 2 * bt["d"]))
+        out += [banjo, bolt] + washers
+    return out
+
+
+def banjo_tip(bx):
+    """The barb's end of the banjo under port bx, in eksma_990_0820()'s frame (where the hose starts)."""
+    dx, dy, _ = BANJO["dirs"][bx]
+    zc = -BANJO["washer"][2] - BANJO["eye"][1] / 2
+    return (bx + dx * BANJO["A"], dy * BANJO["A"], zc)
+
+
 def eksma_990_0820(elbows=True):
     """Local frame: the dump upright, its back face on z = 0, the aperture up at z = 140, the axis on z; the barbs on
-    +x of the axis (0 and 30), the M6 at x = -25. elbows: 90 deg elbows in the ports (an envelope: none chosen yet);
+    +x of the axis (0 and 30), the M6 at x = -25. elbows: the banjos in the ports (dump_banjos(), S2's 90 deg turn);
     else the maker's straight fittings. Returns dict(body, barbs)."""
     E = EKS
     t8 = math.tan(math.radians(E["cone_deg"]))
@@ -601,12 +662,7 @@ def eksma_990_0820(elbows=True):
     for bx in E["barb"]:
         body = body.cut(_cyl(E["fit"]["cb"][0] / 2, (bx, 0, -1), (0, 0, 1), E["fit"]["cb"][1] + 1))   # seal counterbore
     if elbows:
-        barbs = []
-        for bx in E["barb"]:
-            barbs += [_cyl(E["fit"]["shank"] / 2, (bx, 0, 0), (0, 0, 1), E["fit"]["cb"][1]),
-                      _cyl(5.0, (bx, 0, -12.0), (0, 0, 1), 12.0),
-                      cq.Solid.makeSphere(5.0, V(bx, 0, -12.0), V(0, 0, 1), -90, 90, 360),
-                      _cyl(3.5, (bx, 0, -12.0), (1, 0, 0) if bx > 0 else (0, 1, 0), 22.0)]
+        barbs = dump_banjos()
     else:
         barbs = eksma_fittings()
     return dict(body=body, barbs=cq.Compound.makeCompound(barbs))
@@ -614,15 +670,15 @@ def eksma_990_0820(elbows=True):
 
 def dump_stand():
     """MK-31: Ø100 x 6 plate on three Ø12 x 22 legs, the dump's M6 through it. Local frame as eksma_990_0820(): the
-    plate's top face on z = -elbow_h ... the dump's back face sits on the legs' ring at z = 0."""
+    plate's top face 22 under the dump's back face, which sits on the legs' ring at z = 0; the banjos' heads 6 above
+    the plate."""
     E = EKS
     d, t, hl = E["stand"]
     z0 = -(t + hl)                                                    # on the deck
     mx = E["m6"][0]
     plate = _cyl(d / 2, (0, 0, z0), (0, 0, 1), t)
-    plate = plate.cut(_box(-2, 50, -8, 8, z0 - 1, z0 + t + 1))      # slot for the elbows' hoses
     plate = plate.cut(_cyl(3.3, (mx, 0, z0 - 1), (0, 0, 1), t + 2))
-    legs = [_cyl(6.0, (36 * math.cos(a), 36 * math.sin(a), z0 + t), (0, 0, 1), hl)       # between the elbows' hoses
+    legs = [_cyl(6.0, (36 * math.cos(a), 36 * math.sin(a), z0 + t), (0, 0, 1), hl)       # between the banjos' barbs
             for a in (math.radians(45), math.radians(165), math.radians(285))]                # (+x and +y)
     spacer = _cyl(5.0, (mx, 0, z0 + t), (0, 0, 1), hl)                                        # M6 spacer
     return _fuse([plate] + legs + [spacer])
@@ -715,6 +771,7 @@ BUILDERS = {
     "linos_4401_288": lambda: linos_4401_288()[0],
     "eksma_990_0820": lambda: eksma_990_0820()["body"],
     "eksma_fittings": lambda: cq.Compound.makeCompound(eksma_fittings()),
+    "dump_banjos": lambda: cq.Compound.makeCompound(dump_banjos()),
     "dump_stand": dump_stand,
     "flowmeter": flowmeter,
     "tc_tee": tc_tee,

@@ -32,8 +32,8 @@ the plate's 4 × M4 and a Ø42 × 28 sleeve, bored to the collimator and slit, w
 (`parts.py` `mk22_adapter()`, the same shape as `../cad/vendor/laser-optics/lo_parts.py`'s `collimator_adapter()`).
 Posted in FreeCAD 1.0.2: 3 setups, 9 operations, no errors, 5.3 min by the recount (6.7 by FreeCAD); the old block took 4 setups and 14.7 min, so the set is now 137 mill setups and still 428 operations. The voxel check
 is clean (99.8 % removed, no gouge, 0.04 cm³ left, no rapids through the piece). Expected hours 6.6 -> 5.2; the hours,
-the plan, the setup sheets, the tables below and its drawing sheet are regenerated (the contact sheet above still shows
-the old block). The bore (Ø27, est.) and the 44 mm hole square are from photos: measure both before cutting. Only
+the plan, the setup sheets, the tables below and its drawing sheet are regenerated, and the contact sheet above is
+redrawn (from that day's `parts.py` run, so its MK-09a/d/e thumbnails already have the gusset's move below). The bore (Ø27, est.) and the 44 mm hole square are from photos: measure both before cutting. Only
 MK-22b's record in `out/pieces.json` is new. Run today, `parts.py` also moves MK-09a's turret opening by 0.52 mm
 (SCANLAB's beam displacement, 29.88) and MK-09a/d/e's holes for the g2 gusset that #348 moved to y 22, and gives
 MK-27a/e a 7.0 mm screen pack (not from #348). Those records and programs are left as they were, for #350 and FT-1T3.

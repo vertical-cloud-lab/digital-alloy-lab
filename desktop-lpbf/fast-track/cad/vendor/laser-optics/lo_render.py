@@ -5,7 +5,7 @@ ft_model.py), from the same camera, side by side.
     xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/laser-optics/lo_render.py [group ...]
       group: train laser l1b head collimator lens dump fiber dumpcad (default: all; l1b sets L1 beside L1b, not
       before/after; fiber is the fiber's route with its bends labelled, img/lo-fiber-route.png; dumpcad is the dump
-      from the maker's CAD, a half section and its back face, img/lo-dump-cad.png)
+      from the maker's CAD, a half section, its back face, and S2's banjos on MK-31, img/lo-dump-cad.png)
 
 Writes desktop-lpbf/fast-track/img/lo-<group>.png. The "before" model is read from git (git show BEFORE_REF:...).
 """
@@ -76,7 +76,8 @@ GROUPS = {
              [((0.8, -1.0, 0.75), 1.0)],
              "EKSMA 990-0820 beam dump and the calorimetric check (L9), S2",
              "after: the dump from the maker's CAD (Standa 10BDWC01-2: the spike in its cone, six screws, M8 x 1.25 ports) "
-             "on 90 deg elbows and a 28 mm stand (MK-31); an Omega type-T probe in a tee in each line, the Gems FT-110 "
+             "with a Parker banjo in each port (M8 x 1.25 bolts) on a 28 mm stand (MK-31); an Omega type-T probe in a tee in "
+             "each line, the Gems FT-110 "
              "flowmeter on Parker barbs in the return, all off the PC's footprint"),
 }
 
@@ -209,7 +210,8 @@ def fiber_figure(state="FT-1"):
 
 def dump_figure():
     """The beam dump as drawn from the maker's CAD (lo_parts.eksma_990_0820(elbows=False), grade A; lo_vendor_cad.py
-    checks it against Standa's STEP), our model only: a half section and the back face. -> img/lo-dump-cad.png"""
+    checks it against Standa's STEP), our model only: a half section, the back face, and S2's banjos (dump_banjos())
+    on MK-31 from below. -> img/lo-dump-cad.png"""
     import cadquery as cq
     LO = M.LO
     E = LO.EKS
@@ -228,7 +230,16 @@ def dump_figure():
               [((25 * math.cos(math.radians(150)), 25 * math.sin(math.radians(150)), 0.0), "M3 cap screw 11 deep in Ø6 (x6)"),
                ((-5.0, 0, -4.0), "Ø12 collar, 10 mm flats"),
                ((35.0, 0, 0.0), "M8 x 1.25 port, Ø10 x 1.5 seal recess"),
-               ((E["m6"][0], 0, 0.0), "M6")]))
+               ((E["m6"][0], 0, 0.0), "M6")]),
+             ([mk("dump, its lowest 30 mm", d["body"].intersect(cq.Solid.makeBox(200, 200, 30, cq.Vector(-100, -100, 0))),
+                  "#59626b"),
+               mk("banjos", cq.Compound.makeCompound(LO.dump_banjos()), "#b9c3cc"),
+               mk("MK-31", LO.dump_stand(), "#d9dee3")], (1.0, 1.0, 0.24),
+              [((30.0 + LO.BANJO["B"] + 1.0, 0.0, -5.0), "Parker 34982-8-4: 1/4 in. barb to 36"),
+               ((36.0, 0.0, -13.0), "M8 x 1.25 x 16 banjo bolt, hex 12"),
+               ((5.0, 5.0, -0.5), "copper washers 8 x 14 x 1"),
+               ((0.0, LO.BANJO["B"] + 1.0, -5.0), "the axis port's banjo, to +y"),
+               ((36 * math.cos(math.radians(45)), 36 * math.sin(math.radians(45)), -14.0), "MK-31's legs: 16 used of 22")]))
     rows = []
     for parts, dv, lab in views:
         lo, hi = bbox(parts)
@@ -248,11 +259,12 @@ def dump_figure():
         pl.camera.view_angle = va
         rows.append(R.shot(pl))
     gap = np.full((rows[0].shape[0], 8, 3), 255, np.uint8)
-    out = R.caption(np.hstack([rows[0], gap, rows[1]]),
+    out = R.caption(np.hstack([rows[0], gap, rows[1], gap, rows[2]]),
                     "EKSMA 990-0820 (Standa 10BDWC01-2) beam dump, from the maker's CAD (grade A)",
                     "Our model (lo_parts.eksma_990_0820, the maker's straight fittings): it holds all of Standa's STEP and "
                     "differs from it only by the water passages inside, 2.6 cm³ (IoU 0.995; lo_vendor_cad.py -> "
-                    "out/vendor_cad.md). Left: a half section; right: the back face")
+                    "out/vendor_cad.md). Left: a half section; middle: the back face; right: S2's banjos (Parker 34982-8-4 "
+                    "on M8 x 1.25 bolts, grade B) on MK-31, the dump cut 30 mm up")
     path = IMG / "lo-dump-cad.png"
     Image.fromarray(out).save(path, optimize=True)
     print(path.relative_to(REPO), flush=True)

@@ -104,10 +104,10 @@
      "why": "plugs on the strip's sockets, hoses on the water fittings"
     },
     {
-     "a": "Dump elbows, 90 deg, in its M8 x 1.25 ports (envelope: none chosen)",
+     "a": "Dump banjos, Parker 34982-8-4 on M8 x 1.25 banjo bolts (Brakequip BQ8077), in its ports",
      "b": "Dump water lines",
-     "volume_mm3": 6.2,
-     "why": "hoses on the elbows' barbs"
+     "volume_mm3": 5.8,
+     "why": "hoses on the banjos' barbs"
     },
     {
      "a": "Dump water lines",
@@ -155,7 +155,7 @@
      "clearance_mm": 22.47
     },
     {
-     "part": "Dump elbows, 90 deg, in its M8 x 1.25 ports (envelope: none chosen)",
+     "part": "Dump banjos, Parker 34982-8-4 on M8 x 1.25 banjo bolts (Brakequip BQ8077), in its ports",
      "clearance_mm": 23.2
     },
     {
@@ -3382,5 +3382,5 @@
    "stage_limit_C": 50.0
   }
  ],
- "runtime_s": 698
+ "runtime_s": 709
 }

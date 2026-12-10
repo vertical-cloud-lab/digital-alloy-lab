@@ -537,8 +537,9 @@ by its datasheet), with interference, beam, travel and fit checks. The structura
   - **The beam dump is Standa's 10BDWC01-2, and Standa publishes its CAD.** EKSMA's 990-0820 has Standa's description
     word for word and the same drawing, so the dump is now drawn from Standa's STEP (grade A; ours differs from it
     only by the water passages inside, [`vendor_cad.md`](cad/vendor/laser-optics/out/vendor_cad.md)), and Standa is a
-    second source while EKSMA's is out of stock. Its water ports are M8 × 1.25: the barbed elbows sold with an M8
-    thread are M8 × 1, so the elbows under it still need choosing. Its M6 sits on the barbs' line, not 90° round.
+    second source while EKSMA's is out of stock. Its water ports are M8 × 1.25, and the barbed elbows sold with an M8
+    thread are M8 × 1, so in S2 each port takes a Parker 34982-8-4 banjo for 1/4 in. hose on an M8 × 1.25 banjo bolt
+    (Brakequip BQ8077): 16 mm under the dump, where 28 is free. Its M6 sits on the barbs' line, not 90° round.
   - **The head's input mirror block takes the beam straight down** (L3's listing photos 06 and 08), so the
     collimator stands vertically over the head's entrance side. SCANLAB gives the beam displacement as 29.88 mm (the
     model had 30.4).

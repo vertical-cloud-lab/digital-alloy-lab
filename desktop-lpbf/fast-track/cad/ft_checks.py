@@ -188,9 +188,8 @@ JOINTS = [
     ("Collimator strain relief", "Collimator (IPG", "boot on the collimator's tail"),
     ("Dump stand", "Water-cooled beam dump", "dump on its stand (M6)"),
     ("Dump stand", "Deck plate", "stand on the deck"),
-    ("Dump elbows", "Water-cooled beam dump", "elbows in the dump's M8 x 1.25 ports"),
-    ("Dump elbows", "Dump stand", "elbows in the stand's slot"),
-    ("Dump water lines", "Dump elbows", "hoses on the elbows' barbs"),
+    ("Dump banjos", "Water-cooled beam dump", "banjo bolts and washers in the dump's M8 x 1.25 ports"),
+    ("Dump water lines", "Dump banjos", "hoses on the banjos' barbs"),
     ("Flowmeter", "Dump water lines", "flowmeter in the return line"),
     ("Thermocouple tees", "Dump water lines", "tees in the lines"),
 ]
