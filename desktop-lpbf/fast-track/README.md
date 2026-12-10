@@ -317,8 +317,8 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
   20 L/min). Whether a purge alone is enough is still for FT-0's O₂ log to answer.
 - **4, staffing the shop:** FT-1T3's pieces add 44–90 shop hours (139 at the high allowances), and the block's bore
   goes out for wire EDM (6–16 working days, estimated, not quoted).
-- **6, monitoring from FT-0:** the T3 plate needs the 8 mm camera lens (MON1b, $164–250); the 16 mm one stays for the
-  Ø40.
+- **6, monitoring from FT-0:** the T3 plate needs the 8 mm camera lens and a shorter post (MON1b, $170–256); the 16 mm
+  lens stays for the Ø40.
 - **8, the Ø40 plate and 15 mm builds:** FT-1T3 makes the 112 × 51 mm plate FT-1's default, with 11 mm builds. The
   Ø40 stays as a hand swap and a Ø25 sleeve is new.
 - **10, who sends the day-0 requests:** [`day0/`](day0/README.md) has new ones: a wire-EDM quote, the Harris
