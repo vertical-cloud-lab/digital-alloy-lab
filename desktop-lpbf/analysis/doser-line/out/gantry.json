@@ -1,0 +1,56 @@
+{
+ "cases": [
+  {
+   "case": "line_60rpm",
+   "f_step": 440.00000000000006,
+   "f_mesh": 44.0,
+   "acc_rms_g": 0.02036946476951242,
+   "acc_peak_g": 0.038870129545126746,
+   "lc_pp_mg_during": 4427.355237245842,
+   "lc_settle_s_to_5mg": 0.7589999999999999
+  },
+  {
+   "case": "line_120rpm",
+   "f_step": 880.0000000000001,
+   "f_mesh": 88.0,
+   "acc_rms_g": 0.009955059111399427,
+   "acc_peak_g": 0.019537448228226204,
+   "lc_pp_mg_during": 3174.227426203008,
+   "lc_settle_s_to_5mg": 0.8340000000000005
+  },
+  {
+   "case": "spread_50mm_s",
+   "f_step": 0.0,
+   "f_mesh": 0.0,
+   "acc_rms_g": 0.01668078277020536,
+   "acc_peak_g": 0.10172985618166894,
+   "lc_pp_mg_during": 5330.33948552193,
+   "lc_settle_s_to_5mg": 0.0
+  }
+ ],
+ "modes_hz": {
+  "line_60rpm_ringdown_hz": 42.62722923010004,
+  "line_120rpm_ringdown_hz": 42.60869565217391,
+  "spread_50mm_s_ringdown_hz": 40.0,
+  "load_cell_analytic_hz": 42.90300886304444,
+  "arm_vertical_analytic_hz": 102.18434958064647,
+  "arm_lateral_analytic_hz": 204.36869916129294
+ },
+ "params": {
+  "K_LC": 32700.000000000004,
+  "ZETA_LC": 0.03,
+  "arm": [
+   0.11,
+   0.02,
+   0.01
+  ],
+  "masses": [
+   0.12,
+   0.15,
+   0.25,
+   0.2
+  ],
+  "ripple_Nm": 0.005,
+  "mesh_Nm": 0.003
+ }
+}
