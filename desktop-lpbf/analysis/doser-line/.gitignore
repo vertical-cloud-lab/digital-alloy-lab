@@ -1,0 +1,3 @@
+# Generated inputs for the ORC doser4 case (orc/make_inputs.py rebuilds them; orc_doser.sh setup runs it)
+out/dem/micro_tube_world.obj
+out/dem/micro_fill_cg4.npy

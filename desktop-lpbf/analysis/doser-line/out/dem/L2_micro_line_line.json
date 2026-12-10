@@ -1,0 +1,53 @@
+{
+ "case": "L2_micro_line",
+ "v_mm_s": 8.0,
+ "rpm": 120,
+ "starts": 2,
+ "mean_mg_per_mm": 32.19234353006088,
+ "steady_mm": [
+  8.5,
+  47.5
+ ],
+ "parcel_mg": 0.07023643118087175,
+ "line_total_mg": 1870.7723940284657,
+ "cv_1mm": {
+  "observed": 0.045146672927397415,
+  "corrected": 0.0,
+  "poisson": 0.04669418384117282,
+  "min_over_mean": 0.8909372928523235,
+  "n_bins": 39
+ },
+ "cv_2mm": {
+  "observed": 0.03965715740049765,
+  "corrected": 0.02202851047400848,
+  "poisson": 0.03297627722142607,
+  "min_over_mean": 0.8903799894470835,
+  "n_bins": 19
+ },
+ "cv_5mm": {
+  "observed": 0.02714877562940455,
+  "corrected": 0.01747733259752914,
+  "poisson": 0.02077495760407457,
+  "min_over_mean": 0.9445831251988727,
+  "n_bins": 7
+ },
+ "cv_10mm": {
+  "observed": 0.014310027443592898,
+  "corrected": 0.0,
+  "poisson": 0.014622739733307027,
+  "min_over_mean": 0.9798859952975678,
+  "n_bins": 3
+ },
+ "pulse_wavelength_mm": {
+  "per_rev": 4.0,
+  "per_start": 2.0
+ },
+ "spectrum_peak_mm": 40.0,
+ "startup_mm": 14.0,
+ "runout_mm": 7.0,
+ "ridge_width_mm_p05_p95": [
+  -6.62500979334882,
+  2.1498591020055895
+ ],
+ "ridge_height_mm_p99": 2.403242527349212
+}

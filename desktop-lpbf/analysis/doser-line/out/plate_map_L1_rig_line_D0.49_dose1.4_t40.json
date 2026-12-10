@@ -1,0 +1,14 @@
+{
+ "line": "out/dem/L1_rig_line_profile.npz",
+ "D": 0.49,
+ "dose": 1.4,
+ "t_um": 40.0,
+ "need_mg": 523.5648,
+ "fed_fraction": 0.9794730392156863,
+ "fed_part_fraction": 0.9885355029585798,
+ "short_area_mm2": 117.25,
+ "total0_mg": 775.2545453080953,
+ "end_heap_mg": 137.02111884159643,
+ "spill_mg": 123.97123515082497,
+ "consumed_mg": 514.2621913156769
+}
