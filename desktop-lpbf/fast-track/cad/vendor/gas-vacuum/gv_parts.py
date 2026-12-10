@@ -1,0 +1,1106 @@
+"""The gas, vacuum and atmosphere-sensing parts the fast track buys, drawn as they are (issue #351).
+
+Each builder returns a ``gv_core.GP`` in its own frame (stated in the docstring): named bodies with a color each, its
+ports and its wrench flats. Dimensions come from the source named in ``SOURCES`` (key = builder name), graded A (drawn
+from and checked against the vendor's own CAD, which is fetched by fetch_vendor.py and never committed), B (from a
+dimensioned drawing or a catalog table), C (scaled from photos) or D (an envelope). FIDELITY.md is the table.
+
+Shapes are ours: no vendor geometry is copied. Where a vendor's STEP was read, the shape is rebuilt from primitives at
+the measured places (sections and solids' extents, listed in SOURCES) and compared with the file (gv_verify.py).
+"""
+from __future__ import annotations
+
+import math
+import pathlib
+import sys
+
+import cadquery as cq
+import numpy as np
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[3] / "cad"))        # desktop-lpbf/cad: the full machine's McMaster-derived parts
+import gv_core as G  # noqa: E402
+from gv_core import GP, Hex, IN, Port, V, box, cone, cyl, fuse, hex_prism, rbox  # noqa: E402
+import vendor_parts as VP  # noqa: E402
+
+# colors (renders)
+BRASS, BRASS_D = "#b5893a", "#8f6a2a"
+SS, SS_D = "#a8b1b9", "#7d868e"
+ALU, ALU_D = "#b9c0c7", "#8e979f"
+BLACK, DARK = "#1f2124", "#3a3d42"
+GRAY, LIGHT = "#9a9da1", "#d9dcdf"
+WHITE, CREAM = "#f2f2f2", "#efe9d8"
+RED, GREEN, BLUE, YELLOW, ORANGE = "#d22b2b", "#2bb24c", "#2b6cd2", "#f0c419", "#e8894a"
+VITON, BUNA = "#2a2a2a", "#2a2a2a"
+CYL_GRAY = "#6d7780"          # argon cylinder (Airgas paints argon gray; the shoulder label is the identifier)
+GLASS = "#9fd3ff"
+
+SOURCES: dict = {}
+
+
+def src(key, **kw):
+    SOURCES[key] = kw
+
+
+# ==================================================================================================
+# McMaster 8077K237: brass compact solenoid valve, NC, 24 VDC, DIN A, 1/4 NPT female, Cv 0.58 (G3, G3b: G-01)
+# ==================================================================================================
+src("mcm_8077K237", vendor="McMaster-Carr", pn="8077K237", grade="A", read="2026-12-10",
+    url="https://www.mcmaster.com/8077K237/", price="$173.09 each (2026-12-10 page)",
+    dims="STEP (sha256 ff344f29..., fetched 2026-12-10, same as 2026-11-20): coil 41.91 x 44.45 x 61.17; brass body "
+         "32.51 x 26.52 x 39.88 with 21.9 x 22.7 port pads; 1/4 NPT ports on the body's top and bottom on one axis, "
+         "39.88 apart (face to face); two M4 x 8 holes in the face opposite the coil at (-11.94, +8.51) and (+11.94, "
+         "-15.37) from the port axis; bonnet plate 31.9 x 3.96; DIN A plug 27.6 x 27.6 x 30.3 on the coil's top with a "
+         "Ø19 gland toward the back, 1.6 mm gasket; listing: L 3-1/2 x W 1-5/8 x H 3-3/16 in.",
+    license="McMaster-Carr's CAD: for designing with McMaster parts; not redistributed (fetch_vendor.py)")
+
+
+def mcm_8077K237():
+    """Frame: the ports' axis is local z (x = y = 0), port 'in' on the bottom pad's face at z -23.37 facing -z, 'out' on
+    the top pad's face at z 16.51 facing +z; the coil sits toward +y, its DIN plug on top (+z), the plug's cable gland
+    toward +y. Vendor frame shifted by +40.26 in y."""
+    dy = 40.26
+    b = {}
+    body = rbox(-16.26, 16.26, -52.71 + dy, -26.19 + dy, -20.19, 13.34, 2.5)
+    pads = [rbox(-10.94, 10.94, -49.68 + dy, -26.99 + dy, z0, z1, 3.0) for z0, z1 in ((-23.37, -20.0), (13.0, 16.51))]
+    body = fuse([body] + pads)
+    for z0, d in ((-23.38, 1), (16.52, -1)):                     # 1/4 NPT female, Ø11.1 tap drill, 15 deep
+        body = body.cut(cyl(7.0, (0, 0, z0), (0, 0, d), 1.0)).cut(cyl(5.55, (0, 0, z0), (0, 0, d), 15.0))
+    for x, z in ((-11.94, 8.51), (11.94, -15.37)):              # M4 x 8 mounting holes
+        body = body.cut(cyl(1.65, (x, -52.72 + dy, z), (0, 1, 0), 8.0))
+    b["valve_body"] = body
+    b["bonnet"] = box(-15.94, 15.94, -26.19 + dy, -22.23 + dy, -19.37, 12.51)
+    b["coil"] = fuse([rbox(-20.96, 20.96, -22.23 + dy, 22.23 + dy, -24.51, 23.0, 1.0),
+                      box(-14.0, 14.0, -10.95 + dy, 17.05 + dy, 22.9, 24.51)])      # the DIN base on the coil's top
+    b["coil_nut"] = cyl(7.87, (0, 22.23 + dy, -2.86), (0, 1, 0), 6.09)
+    b["din_gasket"] = box(-13.82, 13.82, -10.77 + dy, 16.87 + dy, 24.51, 26.10)
+    plug = rbox(-13.82, 13.82, -10.77 + dy, 16.87 + dy, 26.10, 56.40, 2.0)
+    gland = fuse([cyl(10.97, (0, 16.0 + dy, 45.29), (0, 1, 0), 14.0), cyl(7.62, (0, 29.9 + dy, 45.29), (0, 1, 0), 6.8),
+                  cyl(10.72, (0, 36.6 + dy, 45.29), (0, 1, 0), 4.7)])
+    b["din_plug"] = plug.fuse(gland).clean()
+    colors = dict(valve_body=BRASS, bonnet=SS, coil=BLACK, coil_nut=DARK, din_gasket=BLUE, din_plug=GRAY)
+    ports = {"in": Port((0, 0, -23.37), (0, 0, -1), "npt_f", 0.25), "out": Port((0, 0, 16.51), (0, 0, 1), "npt_f", 0.25)}
+    return GP("mcm_8077K237", b, colors, ports, [])
+
+
+# ==================================================================================================
+# McMaster 7833K76: brass needle valve, metal-to-metal seat, 1/4 NPT female (G7's needle valves; G1b's flow set)
+# ==================================================================================================
+src("mcm_7833K76", vendor="McMaster-Carr", pn="7833K76", grade="A", read="2026-12-10",
+    url="https://www.mcmaster.com/7833K76/", price="not read (page fetched for the CAD only)",
+    dims="STEP (sha256 845d4d24..., fetched 2026-12-10): 1/4 NPT female ports on one axis, 46.04 face to face, on "
+         "Ø18.26 bosses (chamfered to Ø16.8 at the faces); 19.05 square center block; bonnet along the side: Ø12.9 neck, "
+         "11/16 in. hex (17.46 A/F) 6 long, Ø15.88 barrel to 33 from the axis, Ø6.3 stem, Ø25.4 x 9.53 black knob "
+         "44.45-53.97 from the axis",
+    license="McMaster-Carr's CAD: not redistributed (fetch_vendor.py)")
+
+
+def mcm_7833K76():
+    """Frame: ports' axis local z, 'in' at z -23.02 (-z), 'out' at z 23.02 (+z); the bonnet and knob toward +y."""
+    b = {}
+    body = fuse([box(-9.53, 9.53, -9.53, 9.53, -9.53, 9.53),
+                 G.revolve([(0, -23.02), (8.39, -23.02), (9.13, -22.2), (9.13, 22.2), (8.39, 23.02), (0, 23.02)])])
+    for z0, d in ((-23.03, 1), (23.03, -1)):
+        body = body.cut(cyl(5.55, (0, 0, z0), (0, 0, d), 14.0))
+    b["body"] = body
+    b["bonnet"] = fuse([cyl(6.45, (0, 9.4, 0), (0, 1, 0), 3.0), hex_prism(17.46, 6.3, (0, 12.4, 0), (0, 1, 0)),
+                        cyl(7.94, (0, 18.6, 0), (0, 1, 0), 14.32), cyl(3.13, (0, 32.9, 0), (0, 1, 0), 11.6)])
+    b["knob"] = cyl(12.7, (0, 44.45, 0), (0, 1, 0), 9.52)
+    colors = dict(body=BRASS, bonnet=BRASS_D, knob=BLACK)
+    ports = {"in": Port((0, 0, -23.02), (0, 0, -1), "npt_f", 0.25), "out": Port((0, 0, 23.02), (0, 0, 1), "npt_f", 0.25)}
+    return GP("mcm_7833K76", b, colors, ports, [Hex("bonnet nut", (0, 15.55, 0), (0, 1, 0), 17.46, 6.3)])
+
+
+# ==================================================================================================
+# ISO-KF 25 hardware: McMaster 5786N23 weld stub, 4518K72 wing-nut clamp, 4518K63 centering ring, 4518K21 tee
+# ==================================================================================================
+src("kf25_stub", vendor="McMaster-Carr", pn="5786N23", grade="A", read="2026-11-23 (desktop-lpbf/cad/vendor_parts.py)",
+    url="https://www.mcmaster.com/5786N23/", price="$13.95 each (vendor_parts SOURCES)",
+    dims="vendor_parts.kf_weld_stub(25): flange OD 39.88, face bore 26.16, rim 3.05, 15 deg back taper, 1 in. x 0.065 "
+         "tube, from McMaster's CAD; checked there (cad/oem/compare_cad.py)",
+    license="McMaster-Carr's CAD: not redistributed")
+src("kf25_clamp", vendor="McMaster-Carr", pn="4518K72", grade="A", read="2026-11-23 (vendor_parts.py)",
+    url="https://www.mcmaster.com/4518K72/", price="$13.67 each",
+    dims="vendor_parts.kf_wing_clamp(25): C-channel ring OD 55.2, 16 tall, hinge 32.5 to -x, wing nut 44.7 to +x, "
+         "36.1 to +y (McMaster CAD)", license="McMaster-Carr's CAD: not redistributed")
+src("kf25_ring", vendor="McMaster-Carr", pn="4518K63", grade="A", read="2026-12-10",
+    url="https://www.mcmaster.com/4518K63/", price="$11.53 each (2026-12-10 page)",
+    dims="STEP (sha256 4b3d6694..., 2026-12-10): 304 inner ring r 12.5-14.3 over z +-2.64 with r 12.5-13.0 lips to "
+         "+-3.99 (7.98 wide); Viton O-ring 5.28 section, OD 39.17 (r 14.3-19.58); for a 1.57 in. flange",
+    license="McMaster-Carr's CAD: not redistributed")
+src("kf25_tee", vendor="McMaster-Carr", pn="4518K21", grade="A", read="2026-12-10",
+    url="https://www.mcmaster.com/4518K21/", price="not read",
+    dims="STEP (sha256 9c5677d6..., 2026-12-10): 304, three KF-25 flanges 50.0 center to face, 1 in. tube",
+    license="McMaster-Carr's CAD: not redistributed")
+
+
+def kf25_stub(length=None):
+    """KF-25 weld stub: flange face at local z 0 facing +z, the tube toward -z for `length` (default 12.7)."""
+    s = VP.kf_weld_stub(25, length)
+    L = length or VP.KF_REAL[25]["flen"]
+    return GP("kf25_stub", {"stub": s}, {"stub": SS},
+              {"kf": Port((0, 0, 0), (0, 0, 1), "kf", 25), "tube": Port((0, 0, -L), (0, 0, -1), "tube", 1.0)}, [])
+
+
+def kf25_ring():
+    """Centering ring with its O-ring, centered on the joint plane z 0."""
+    ring = fuse([G.revolve([(12.5, -2.64), (14.3, -2.64), (14.3, 2.64), (12.5, 2.64)]),
+                 G.revolve([(12.5, -3.99), (13.0, -3.99), (13.0, 3.99), (12.5, 3.99)])])
+    orr = cq.Solid.makeTorus(16.94, 2.64, V(0, 0, 0), V(0, 0, 1))
+    return GP("kf25_ring", {"ring": ring, "o_ring": orr}, {"ring": SS, "o_ring": VITON}, {}, [])
+
+
+def kf25_clamp(wing_dir=(1, 0, 0)):
+    """Wing-nut clamp centered on the joint plane z 0, axis z; the hinge toward -x and the wing nut toward +x
+    (vendor_parts frame), then turned so the wing nut points along wing_dir (in the xy plane)."""
+    s = VP.kf_wing_clamp(25)
+    a = math.degrees(math.atan2(wing_dir[1], wing_dir[0]))
+    if abs(a) > 1e-6:
+        s = s.rotate(V(0, 0, 0), V(0, 0, 1), a)
+    wx, wy = math.cos(math.radians(a)), math.sin(math.radians(a))
+    return GP("kf25_clamp", {"clamp": s}, {"clamp": SS_D}, {},
+              [Hex("wing nut (by hand)", (32.6 * wx, 32.6 * wy, 0), (-wy, wx, 0), 0.0, 0.0, (wx, wy, 0.0), 12.0)])
+
+
+def kf25_joint(p, d, wing=(0, 0, 1)):
+    """A KF-25 joint at p (the sealing plane), axis d: centering ring and clamp, the wing nut toward `wing`."""
+    d = G.unit(d)
+    w = np.array(wing, float)
+    w = G.unit(w - d * (w @ d)) if np.linalg.norm(w - d * (w @ d)) > 1e-6 else G._perp(d)
+    ring = kf25_ring().placed(p, w, d)
+    clamp = kf25_clamp().placed(p, w, d)
+    return ring, clamp
+
+
+def kf25_tee():
+    """KF-25 tee: run along local z (faces at z +-50 facing out), branch along +y (face at y 50)."""
+    k = VP.KF_REAL[25]
+    run = cyl(k["to"] / 2, (0, 0, -50 + 12.0), (0, 0, 1), 76.0)
+    br = cyl(k["to"] / 2, (0, 0, 0), (0, 1, 0), 38.0)
+    fl = [VP.kf_weld_stub(25, 12.7).translate(V(0, 0, 50)),
+          VP.kf_weld_stub(25, 12.7).rotate(V(0, 0, 0), V(1, 0, 0), 180).translate(V(0, 0, -50)),
+          VP.kf_weld_stub(25, 12.7).rotate(V(0, 0, 0), V(1, 0, 0), -90).translate(V(0, 50, 0))]
+    s = fuse([run, br] + fl)
+    s = s.cut(cyl(k["ti"] / 2, (0, 0, -51), (0, 0, 1), 102)).cut(cyl(k["ti"] / 2, (0, 0, 0), (0, 1, 0), 51))
+    ports = {"a": Port((0, 0, -50), (0, 0, -1), "kf", 25), "b": Port((0, 0, 50), (0, 0, 1), "kf", 25),
+             "branch": Port((0, 50, 0), (0, 1, 0), "kf", 25)}
+    return GP("kf25_tee", {"tee": s}, {"tee": SS}, ports, [])
+
+
+# ==================================================================================================
+# McMaster 4123K45: KF-25 manual ball valve (E3: the pump's isolation valve)
+# ==================================================================================================
+src("mcm_4123K45", vendor="McMaster-Carr", pn="4123K45", grade="A", read="2026-11-23 (vendor_parts.py)",
+    url="https://www.mcmaster.com/4123K45/", price="$300.80 each",
+    dims="vendor_parts.mcm_4123K45(): end to end 124.2, body 60.45 square, lever 138.2 from the stem (McMaster CAD; "
+         "IoU 0.881 against it in cad/oem/compare_cad.py)", license="McMaster-Carr's CAD: not redistributed")
+
+
+def mcm_4123K45(handle="+x"):
+    """Frame (vendor_parts): inlet face at x 0 facing -x, outlet face at x 124.2 facing +x, stem up +z at x 62.1."""
+    s = VP.mcm_4123K45(handle)
+    return GP("mcm_4123K45", {"valve": s}, {"valve": SS},
+              {"a": Port((0, 0, 0), (-1, 0, 0), "kf", 25), "b": Port((124.2, 0, 0), (1, 0, 0), "kf", 25)},
+              [Hex("lever (by hand)", (62.1, 0, 89.3), (0, 0, 1), 0.0, 0.0, (1.0 if handle == "+x" else -1.0, 0, 0),
+                   138.2)])                                   # the grip: z 86.9-91.7, out to 138.2 from the stem
+
+
+# ==================================================================================================
+# McMaster 5169K72 housing with the 9179K14 HEPA element (G4)
+# ==================================================================================================
+src("mcm_5169K72", vendor="McMaster-Carr", pn="5169K72 + 9179K14", grade="A", read="2026-11-25 (vendor_parts.py)",
+    url="https://www.mcmaster.com/5169K72/", price="$107.84 + $48.73 (2026-11-17)",
+    dims="vendor_parts.mcm_5169K72(): outlet boss Ø27.7 x 14.9 (1/2 NPSC female) under a Ø87.9 can to z 76.5; side "
+         "inlet boss Ø25.5 at z 48.8 to x 57.4; Ø95 lid to z 92.96; two bail clips (McMaster CAD). The element "
+         "(9179K14): 2-11/16 in. high x 2-1/2 in. OD x 1-1/2 in. ID, pleated, between end caps (listing; drawn inside "
+         "the can, on the outlet)", license="McMaster-Carr's CAD: not redistributed")
+
+
+def mcm_5169K72():
+    """Frame (vendor_parts): axis vertical, outlet boss's bottom at z 0 (port 'out' facing -z), side inlet toward +x
+    ('in' at x 57.4, z 48.8), lid's top at z 92.96. The element stands on the can's floor, its bore on the outlet."""
+    hb = VP.mcm_5169K72(bodies=True)
+    b = {k: v for k, v in hb.items()}
+    # the can is drawn solid in McMaster's CAD; hollow it so the element shows in sections (1.0 mm steel wall)
+    b["housing"] = b["housing"].cut(cyl(42.9, (0, 0, 16.0), (0, 0, 1), 60.6))
+    el_h, el_o, el_i = 2.6875 * IN, 1.25 * IN, 0.75 * IN
+    b["hepa_element"] = fuse([G.revolve([(el_i, 16.0), (el_o, 16.0), (el_o, 16.0 + el_h), (el_i, 16.0 + el_h)])])
+    colors = dict(housing="#5b6b7a", lid="#5b6b7a", bail_clips=SS, hepa_element=WHITE)
+    ports = {"in": Port((57.4, 0, 48.8), (1, 0, 0), "npt_f", 0.5), "out": Port((0, 0, 0), (0, 0, -1), "npt_f", 0.5)}
+    return GP("mcm_5169K72", b, colors, ports, [])
+
+
+# ==================================================================================================
+# McMaster 4396K21 rotary-vane pump (E3), from the listing's overall size and photo (no CAD offered)
+# ==================================================================================================
+src("mcm_4396K21", vendor="McMaster-Carr", pn="4396K21", grade="C", read="2026-11-20 (vendor_parts.py)",
+    url="https://www.mcmaster.com/4396K21/", price="$587.53 each (2026-11-17)",
+    dims="overall 14-1/2 x 5-5/8 x 12 in. to the handle (listing); layout (motor, pump block, handle, flare intake on "
+         "top) scaled from the catalog photo by the listed length; 1/4, 3/8 and 1/2 in. male flare intakes; 1/2 NPT "
+         "male exhaust (listing); no CAD offered", license="no CAD")
+
+
+def mcm_4396K21():
+    """Frame (vendor_parts): centered in x and y, feet on z 0, length along x (motor +x, pump block -x); the flare
+    intake on top of the block at (-89.2, 30, 245) pointing +z."""
+    s = VP.mcm_4396K21()
+    return GP("mcm_4396K21", {"pump": s}, {"pump": BLUE},
+              {"intake": Port((-89.15, 30.0, 245.0), (0, 0, 1), "flare_m", 0.375)}, [])
+
+
+# ==================================================================================================
+# Tube fittings: Brennan N series (bought for FT-1T3, G3b) and Swagelok (the cross-check, and the parts Brennan's
+# table lacks). All finger-tight (the makers' tables); each fitting is one fused solid with its tube bores cut, so a
+# tube bottomed in it (to its tube stop, D from the nut's back face) does not overlap it.
+# ==================================================================================================
+src("tube_fittings", vendor="Brennan Industries (bought); Swagelok (cross-check)", pn="N2700-LN, N2603, N2406, N2404; "
+    "Swagelok SS-810-6-6, SS-600-9", grade="B", read="2026-12-10",
+    url="https://brennaninc.com/content/pdf/UPDATED%20CATALOGS/Instrumentation%20Catalog.pdf ; "
+        "https://www.swagelok.com/downloads/webcatalogs/en/MS-01-140.pdf",
+    price="parts.csv G3b (Raptor Supplies' Brennan 316 list prices, 2026-12-09)",
+    dims="Brennan Instrumentation catalog pp. 4-7, 11, 24, 27 (A, D, E, F, G, H, Hx, Ax, C) and Swagelok MS-01-140 "
+         "RevAJ pp. 14-17, 29, 33, 40; threads from Parker's A-LOK locknut table (7/16-20, 9/16-20, 3/4-20, 1-20); "
+         "make-up 1-1/4 turns moves each nut 1.59 mm (not drawn: the tables are finger-tight). Inferred, not printed: "
+         "Brennan's C = nut back face to the body hex's near face, Ax = nut back face to the bulkhead hex's panel face; "
+         "locknut thickness (est. 0.45 x its hex); reducer stub 25 long; Swagelok union body hexes one size under the nut",
+    license="catalog tables (facts); no vendor CAD used. Brennan's CAD (PARTcommunity, login) exists only for "
+            "N2404-06-04; Swagelok's CAD terms not read")
+
+# tube OD (in.) -> D (nut back face to tube stop, Brennan), nut hex A/F, nut length, body/nut thread major (mm),
+# nut overhang past the body end ((A - H) / 2 of Brennan's unions), C (nut back face to the body hex's near face)
+TUBE = {0.25: dict(od=6.35, D=15.4, nut_af=14.29, nut_L=12.7, thr=11.11, over=7.35, C=17.8),
+        0.375: dict(od=9.525, D=17.8, nut_af=17.46, nut_L=14.9, thr=14.29, over=8.25, C=20.3),
+        0.5: dict(od=12.7, D=22.8, nut_af=22.23, nut_L=17.5, thr=19.05, over=10.05, C=21.8),
+        0.75: dict(od=19.05, D=25.6, nut_af=28.58, nut_L=18.0, thr=25.4, over=11.3, C=23.0)}
+TUBE_WALL = {0.25: 0.89, 0.375: 0.89, 0.5: 0.89, 0.75: 1.65}     # 0.035, 0.035, 0.035 and 0.065 in. 304 (G3b)
+# NPT: thread OD, hand-tight engagement L1 + about 3 wrench turns (ASME B1.20.1), mm
+NPT = {0.125: (10.29, 6.7), 0.25: (13.72, 10.2), 0.375: (17.15, 10.4), 0.5: (21.34, 13.6), 0.75: (26.67, 13.9),
+       1.0: (33.40, 17.3)}
+
+
+def _nut_end(s, z0, d, body_to=None):
+    """A nut end along local z: the nut's back face at z0, the nut toward +z*d (d = +1 or -1); its body thread from the
+    nut overhang to body_to (default: the body hex's near face, C). Returns (solid, Hex)."""
+    t = TUBE[s]
+    zn0, zn1 = sorted((z0, z0 + d * t["nut_L"]))
+    nut = hex_prism(t["nut_af"], zn1 - zn0, (0, 0, zn0), (0, 0, 1))
+    zt0 = z0 + d * t["over"]
+    zt1 = z0 + d * (t["C"] if body_to is None else body_to)
+    thr = cyl(t["thr"] / 2, (0, 0, min(zt0, zt1)), (0, 0, 1), abs(zt1 - zt0))
+    return fuse([nut, thr]), Hex(f"{s:g} in. nut", (0, 0, (zn0 + zn1) / 2), (0, 0, 1), t["nut_af"], t["nut_L"])
+
+
+def _tube_bore(s, z0, d, E, L):
+    """The cuts for a nut end: the tube's bore (OD + 0.1) from the nut's back face to the tube stop (D), then the flow
+    bore E for L beyond it."""
+    t = TUBE[s]
+    a = cyl(t["od"] / 2 + 0.05, (0, 0, z0 - d * 1.0), (0, 0, d), t["D"] + 1.0)
+    b = cyl(E / 2, (0, 0, z0 + d * (t["D"] - 0.5)), (0, 0, d), L + 0.5)
+    return [a, b]
+
+
+BULKHEAD = {   # Brennan N2700-LN (S2 p. 11): A, H, Hx, Ax, C, body hex = locknut hex F, bore E, panel hole, max panel
+    0.25: dict(pn="N2700-LN-04-04-SS", A=57.7, H=43.0, Hx=26.2, Ax=33.6, C=17.8, F=16.0, E=4.8, hole=11.5, panel=10.1),
+    0.375: dict(pn="N2700-LN-06-06-SS", A=64.0, H=47.5, Hx=29.5, Ax=37.8, C=20.3, F=19.0, E=7.1, hole=14.6, panel=11.1),
+    0.5: dict(pn="N2700-LN-08-08-SS", A=70.9, H=50.8, Hx=31.8, Ax=41.9, C=21.8, F=24.0, E=10.4, hole=19.5, panel=12.7),
+    0.75: dict(pn="N2700-LN-12-12-SS", A=81.2, H=58.6, Hx=37.4, Ax=48.7, C=23.0, F=30.0, E=16.0, hole=25.8,
+               panel=16.8)}
+
+
+def bulkhead_union(s=0.375, panel_t=1.905):
+    """Bulkhead union (Brennan N2700-LN). Frame: axis z; the body hex's panel face at z 0 with the hex on -z (inside the
+    box), the long threaded side through the panel to +z (outside), the locknut on it against the panel's far face
+    (z panel_t). Ports: 'in' (the short side) at its nut's back face facing -z, 'out' at z Ax facing +z."""
+    b = BULKHEAD[s]
+    s0 = -(b["A"] - b["Ax"])                                    # short side's nut back face
+    n1, h1 = _nut_end(s, s0, +1)
+    w_hex = -(s0 + b["C"])
+    hexb = hex_prism(b["F"], w_hex, (0, 0, s0 + b["C"]), (0, 0, 1))
+    zb_end = b["Ax"] - TUBE[s]["over"]
+    thr = cyl(TUBE[s]["thr"] / 2, (0, 0, 0), (0, 0, 1), zb_end)
+    n2, h2 = _nut_end(s, b["Ax"], -1, body_to=b["Ax"])
+    lk_L = round(0.45 * b["F"], 1)
+    lock = hex_prism(b["F"], lk_L, (0, 0, panel_t), (0, 0, 1))
+    body = fuse([n1, hexb, thr, n2, lock])
+    for c in _tube_bore(s, s0, +1, b["E"], b["A"]) + _tube_bore(s, b["Ax"], -1, b["E"], 1.0):
+        body = body.cut(c)
+    hexes = [h1, Hex("body hex (backup)", (0, 0, -w_hex / 2), (0, 0, 1), b["F"], w_hex),
+             Hex("locknut", (0, 0, panel_t + lk_L / 2), (0, 0, 1), b["F"], lk_L), h2]
+    ports = {"in": Port((0, 0, s0), (0, 0, -1), "tube", s), "out": Port((0, 0, b["Ax"]), (0, 0, 1), "tube", s)}
+    return GP(f"bulkhead_{s:g}", {"fitting": body}, {"fitting": SS}, ports, hexes)
+
+
+def reducing_union(big=0.5, small=0.375, A=48.5, E=7.1, body_af=20.64):
+    """Swagelok SS-810-6-6 (1/2 x 3/8 in.; A 1.91 in., D 0.90, Dx 0.66, E 0.28): the small end's nut back face at z 0
+    ('small', facing -z), the big end's at z A ('big', +z). Body hex 13/16 in. (one size under the 7/8 nut; est.)."""
+    ts, tb = TUBE[small], TUBE[big]
+    n1, h1 = _nut_end(small, 0.0, +1)
+    n2, h2 = _nut_end(big, A, -1)
+    hx0, hx1 = ts["C"], A - tb["C"]
+    hexb = hex_prism(body_af, hx1 - hx0, (0, 0, hx0), (0, 0, 1))
+    body = fuse([n1, n2, hexb])
+    for c in _tube_bore(small, 0.0, +1, E, A) + _tube_bore(big, A, -1, E, 1.0):
+        body = body.cut(c)
+    hexes = [h1, Hex("body hex (backup)", (0, 0, (hx0 + hx1) / 2), (0, 0, 1), body_af, hx1 - hx0), h2]
+    ports = {"small": Port((0, 0, 0), (0, 0, -1), "tube", small), "big": Port((0, 0, A), (0, 0, 1), "tube", big)}
+    return GP(f"reducing_union_{big:g}x{small:g}", {"fitting": body}, {"fitting": SS}, ports, hexes)
+
+
+TEE_3 = {0.375: dict(pn="SS-600-3", Ax=30.5, flats=15.9, E=7.1),            # Swagelok MS-01-140 p. 40
+         0.25: dict(pn="SS-400-3", Ax=26.9, flats=12.7, E=4.8)}
+
+
+def union_tee(s=0.75, Ax=41.0, flats=27.0, E=15.8):
+    """Union tee (Brennan N2603-12-12-12: Ax 41.0 center to nut back face, D 25.6, body flats 27, H 59.4, Hx 29.7).
+    Frame: center at the origin, the run along z (ports 'a' at -Ax facing -z, 'b' at +Ax facing +z), the branch along +y
+    ('branch'); the forged body's flats face +-x."""
+    t = TUBE[s]
+    blk = Ax - t["C"]                                        # the forged block's half-length (18.0)
+    body = [box(-flats / 2, flats / 2, -blk, blk, -blk, blk).intersect(
+        box(-flats / 2, flats / 2, -flats / 2, blk, -blk, blk))]
+    body = [box(-flats / 2, flats / 2, -flats / 2, flats / 2, -blk, blk),
+            box(-flats / 2, flats / 2, 0, blk, -flats / 2, flats / 2)]
+    # the backup wrench on the forged body's two flats (x faces) holds the run's nuts: it turns about z, and its handle
+    # can only point away from the branch (-y)
+    hexes = [Hex("body flats (backup)", (0, 0, 0), (0, 0, 1), flats, 2 * blk, (0, -1.0, 0))]
+    ends = []
+    for nm, p0, d in (("a", -Ax, +1), ("b", Ax, -1)):
+        n, h = _nut_end(s, p0, d)
+        ends.append(n)
+        hexes.append(Hex(f"{nm}: " + h.name, h.c, h.a, h.af, h.h))
+    nb, hb = _nut_end(s, Ax, -1)
+    R = cq.Location(cq.Vector(0, 0, 0), cq.Vector(1, 0, 0), -90)      # local +z -> +y
+    nb = nb.moved(R)
+    hexes.append(Hex("branch: " + hb.name, (0, hb.c[2], 0), (0, 1, 0), hb.af, hb.h))
+    sol = fuse(body + ends + [nb])
+    cuts = _tube_bore(s, -Ax, +1, E, Ax) + _tube_bore(s, Ax, -1, E, Ax)
+    cuts += [c.moved(R) for c in _tube_bore(s, Ax, -1, E, Ax)]
+    for c in cuts:
+        sol = sol.cut(c)
+    ports = {"a": Port((0, 0, -Ax), (0, 0, -1), "tube", s), "b": Port((0, 0, Ax), (0, 0, 1), "tube", s),
+             "branch": Port((0, Ax, 0), (0, 1, 0), "tube", s)}
+    return GP(f"union_tee_{s:g}", {"fitting": sol}, {"fitting": SS}, ports, hexes)
+
+
+def tube_reducer(nut=0.5, stub=0.75, A=53.8, hex_af=22.2, stub_L=None, E=10.4):
+    """Brennan N2406-08-12 (1/2 in. nut end x 3/4 in. tube stub; Swagelok SS-810-R-12): the nut's back face at z 0
+    ('nut', facing -z), the stub's end at z A ('stub', facing +z; it goes into a 3/4 in. port to that port's tube
+    stop). The stub reaches the stop with the body 1 mm clear of the port's nut (stub_L = the port's D + 1; drawn
+    shorter, the body sat inside the nut and no backup wrench fit, gv_checks.py)."""
+    stub_L = TUBE[stub]["D"] + 1.0 if stub_L is None else stub_L
+    t = TUBE[nut]
+    n, h = _nut_end(nut, 0.0, +1)
+    z_stub = A - stub_L
+    hexb = hex_prism(hex_af, z_stub - t["C"], (0, 0, t["C"]), (0, 0, 1))
+    st = cyl(TUBE[stub]["od"] / 2, (0, 0, z_stub - 0.1), (0, 0, 1), stub_L + 0.1)
+    sol = fuse([n, hexb, st])
+    for c in _tube_bore(nut, 0.0, +1, E, A + 1):
+        sol = sol.cut(c)
+    hexes = [h, Hex("body hex (backup)", (0, 0, (t["C"] + z_stub) / 2), (0, 0, 1), hex_af, z_stub - t["C"])]
+    ports = {"nut": Port((0, 0, 0), (0, 0, -1), "tube", nut), "stub": Port((0, 0, A), (0, 0, 1), "stub", stub)}
+    return GP(f"tube_reducer_{nut:g}x{stub:g}", {"fitting": sol}, {"fitting": SS}, ports, hexes)
+
+
+MALE_CONN = {  # Brennan N2404 (S2 pp. 4-5): A (nut back face to pipe end), body hex F, NPT thread length B, E
+    (0.375, 0.25): dict(pn="N2404-06-04-SS", A=40.8, F=16.0, B=14.3, E=7.1),
+    (0.75, 0.75): dict(pn="N2404-12-12-SS", A=51.7, F=26.99, B=19.1, E=15.8),
+    (0.25, 0.25): dict(pn="N2404-04-04-SS", A=37.9, F=14.29, B=14.3, E=4.8),
+    (0.5, 0.5): dict(pn="N2404-08-08-SS", A=49.0, F=22.23, B=19.1, E=10.4),
+    (0.375, 0.5): dict(pn="SS-600-1-8", A=46.2, F=22.23, B=19.1, E=7.1),       # Swagelok MS-01-140 p. 17 (B est.)
+    (0.25, 0.125): dict(pn="SS-400-1-2", A=32.8, F=12.7, B=10.0, E=4.8)}        # p. 17: A 1.29 in.; B est.
+
+
+def male_connector(tube=0.375, npt=0.25):
+    """Male connector, tube x MNPT (Brennan N2404): the nut's back face at z 0 ('tube', facing -z), the pipe end at z A
+    ('npt', facing +z, kind npt_m)."""
+    m = MALE_CONN[(tube, npt)]
+    t = TUBE[tube]
+    n, h = _nut_end(tube, 0.0, +1)
+    z_thr = m["A"] - m["B"]
+    hexb = hex_prism(m["F"], z_thr - t["C"], (0, 0, t["C"]), (0, 0, 1))
+    od = NPT[npt][0]
+    thr = cone(od / 2, od / 2 - m["B"] / 32.0, (0, 0, z_thr - 0.1), (0, 0, 1), m["B"] + 0.1)   # 1:16 taper on dia.
+    sol = fuse([n, hexb, thr])
+    for c in _tube_bore(tube, 0.0, +1, m["E"], m["A"] + 1):
+        sol = sol.cut(c)
+    hexes = [h, Hex("body hex", (0, 0, (t["C"] + z_thr) / 2), (0, 0, 1), m["F"], z_thr - t["C"])]
+    ports = {"tube": Port((0, 0, 0), (0, 0, -1), "tube", tube), "npt": Port((0, 0, m["A"]), (0, 0, 1), "npt_m", npt)}
+    return GP(f"male_connector_{tube:g}x{npt:g}", {"fitting": sol}, {"fitting": SS}, ports, hexes)
+
+
+def npt_engage(npt):
+    """How far a male pipe thread goes into a female port, past the port's face (hand-tight L1 + ~3 turns)."""
+    return NPT[npt][1]
+
+
+# ==================================================================================================
+# Control Devices CB75 check valve, 3/4 in. FNPT (G3b): ports and ratings from Portland Compressor's page; the hex
+# and length only from a search summary of a reseller listing (grade C, unverified)
+# ==================================================================================================
+src("cb75", vendor="Control Devices (GoVets)", pn="CB75", grade="C", read="2026-12-10",
+    url="https://www.portlandcompressor.com/store/34-bronze-check-valve",
+    price="$81.61 regular (GoVets, 2026-12-09; parts.csv G3b)",
+    dims="3/4 FNPT in line, plugged 1/8 NPT side tap (Portland Compressor); 1-1/2 in. hex x 2-7/8 in. long (Zoro "
+         "listing, seen only in a search summary: unverified); cast brass, vertical or horizontal; the body's waist "
+         "is an estimate. Measure on arrival.", license="no CAD found (controldevices.net errors)")
+
+
+def cb75():
+    """Frame: flow along +z; 'in' at z 0 facing -z, 'out' at z 73.0 facing +z; the 1/8 NPT tap toward +y."""
+    L, af = 73.0, 38.1
+    ends = [hex_prism(af, 19.0, (0, 0, 0), (0, 0, 1)), hex_prism(af, 19.0, (0, 0, L - 19.0), (0, 0, 1))]
+    waist = cyl(17.5, (0, 0, 18.0), (0, 0, 1), L - 36.0)
+    tap = fuse([cyl(7.0, (0, 0, L / 2), (0, 1, 0), 20.0), hex_prism(14.3, 5.0, (0, 20.0, L / 2), (0, 1, 0))])
+    sol = fuse(ends + [waist, tap])
+    od = NPT[0.75][0]
+    sol = sol.cut(cyl(od / 2 + 0.05, (0, 0, -0.5), (0, 0, 1), 17.0)).cut(cyl(od / 2 + 0.05, (0, 0, L - 16.5), (0, 0, 1), 17.0))
+    sol = sol.cut(cyl(9.5, (0, 0, 0), (0, 0, 1), L))
+    hexes = [Hex("inlet hex", (0, 0, 9.5), (0, 0, 1), af, 19.0), Hex("outlet hex", (0, 0, L - 9.5), (0, 0, 1), af, 19.0)]
+    sol = sol.cut(cyl(NPT[0.125][0] / 2, (0, 25.0 - 9.0, L / 2), (0, 1, 0), 10.0))     # the tap, 1/8 NPT
+    ports = {"in": Port((0, 0, 0), (0, 0, -1), "npt_f", 0.75), "out": Port((0, 0, L), (0, 0, 1), "npt_f", 0.75),
+             "tap": Port((0, 25.0, L / 2), (0, 1, 0), "npt_f", 0.125)}
+    return GP("cb75", {"valve": sol}, {"valve": BRASS}, ports, hexes)
+
+
+# ==================================================================================================
+# Dixon 1021612C, 3/4 MNPT x 1 in. hose barb, C360 brass (G3b's 1 in. hose to the HEPA)
+# ==================================================================================================
+src("dixon_1021612C", vendor="Dixon Valve", pn="1021612C", grade="B", read="2026-12-10",
+    url="https://dixonvalve.com/en/products/male-nptf-x-hose-barb/1021612c", price="not read",
+    dims="length 2.19 in. (55.6), hex 1-1/16 in. (27.0), barb length 1.19 in. (30.2), 5 barbs (Dixon's page, read "
+         "in headless Chrome through the lab tunnel); barb crest Ø28.4 estimated", license="Dixon's 2D drawing not used")
+
+
+def dixon_barb(npt=0.75, L=55.6, hex_af=27.0, barb_L=30.2, crest=28.4, root=25.0):
+    """Frame: the pipe end at z 0 ('npt', facing -z), the barb's tip at z L ('barb', facing +z, kind hose 1.0)."""
+    od = NPT[npt][0]
+    thr_L = L - barb_L - 7.0
+    thr = cone(od / 2 - thr_L / 32.0, od / 2, (0, 0, 0), (0, 0, 1), thr_L)
+    hx = hex_prism(hex_af, 7.0, (0, 0, thr_L), (0, 0, 1))
+    barbs = []
+    pitch = barb_L / 5
+    for k in range(5):
+        z0 = thr_L + 7.0 + k * pitch
+        barbs.append(cone(crest / 2, root / 2, (0, 0, z0 - 0.01), (0, 0, 1), pitch + 0.02))
+    sol = fuse([thr, hx] + barbs).cut(cyl(10.0, (0, 0, -1), (0, 0, 1), L + 2))
+    return GP("dixon_barb", {"barb": sol}, {"barb": BRASS},
+              {"npt": Port((0, 0, 0), (0, 0, -1), "npt_m", npt), "barb": Port((0, 0, L), (0, 0, 1), "hose", 1.0)},
+              [Hex("hex", (0, 0, thr_L + 3.5), (0, 0, 1), hex_af, 7.0)])
+
+
+# ==================================================================================================
+# McMaster 78595A5: flowmeter regulator for argon, CGA 580, 0-70 SCFH, side 5/8-18 outlet (G1: FT-0 and FT-1V)
+# ==================================================================================================
+src("mcm_78595A5", vendor="McMaster-Carr", pn="78595A5", grade="A", read="2026-12-10",
+    url="https://www.mcmaster.com/78595A5/", price="$334.00 (parts.csv G1, 2026-11-13)",
+    dims="STEP (fetched 2026-12-10; 115 solids, 510 x 203 x 246 with the coiled hose McMaster ships with it): body "
+         "Ø41.0 x 44.6 and bonnet Ø42.6 x 46.2 on one axis (the flow tube's), Ø31.5 x 108.8 flow-tube guard with a "
+         "Ø17.1 tube, Ø41.1 cylinder gauge (Ø44.7 bezel) on a Ø10.8 stem, 1-1/8 in. (28.7) inlet nut with its nipple to "
+         "73.0 from the axis, 5/8-18 outlet 52.9 to the other side. Drawn from each solid's extents; the hose is left "
+         "out (the model routes its own)", license="McMaster-Carr's CAD: not redistributed (fetch_vendor.py)")
+
+
+def mcm_78595A5():
+    """Frame (McMaster's): the body's axis is local y (the flow tube up, +y), the inlet nut toward +x (the CGA 580
+    nipple's tip at x 73.0), the outlet toward -x, the cylinder gauge facing +z. In use y is up."""
+    b = {}
+    b["body"] = fuse([cyl(20.51, (0, -16.92, 0), (0, 1, 0), 44.64), cyl(21.31, (0, -61.11, 0), (0, 1, 0), 46.2),
+                      hex_prism(14.22, 12.2, (0, -73.03, 0), (0, 1, 0), rot=90), cyl(4.83, (0, 0, -24.32), (0, 0, 1), 7.0)])
+    b["flow_tube_guard"] = cyl(15.77, (0, 21.37, 0), (0, 1, 0), 108.81).cut(cyl(9.0, (0, 21.0, 0), (0, 1, 0), 106.0))
+    b["flow_tube"] = cyl(8.55, (0, 21.37, 0), (0, 1, 0), 104.98)
+    b["gauge"] = fuse([cyl(5.42, (0, 0, 14.57), (0, 0, 1), 16.6), cyl(20.55, (0, 0, 31.1), (0, 0, 1), 20.33),
+                       cyl(22.35, (0, 0, 46.1), (0, 0, 1), 7.88)])
+    b["inlet_nut"] = fuse([cyl(9.2, (17.34, 0, 0), (1, 0, 0), 49.4), hex_prism(28.66, 21.0, (34.29, 0, 0), (1, 0, 0)),
+                           cyl(12.2, (55.0, 0, 0), (1, 0, 0), 7.87), cone(9.2, 3.6, (62.8, 0, 0), (1, 0, 0), 10.23)])
+    b["outlet"] = fuse([cyl(8.43, (-52.88, 0, 0), (1, 0, 0), 35.6), hex_prism(16.86, 9.0, (-48.0, 0, 0), (1, 0, 0)),
+                        cyl(10.0, (-44.45, -36.09, 0), (0, 1, 0), 24.0), cyl(7.33, (-44.45, 12.06, 0), (0, 1, 0), 12.2),
+                        cyl(9.4, (-44.45, 22.99, 0), (0, 1, 0), 11.55)])
+    colors = dict(body=BLACK, flow_tube_guard=RED, flow_tube=GLASS, gauge=BLUE, inlet_nut=BRASS, outlet=GRAY)
+    ports = {"inlet": Port((73.03, 0, 0), (1, 0, 0), "cga580_nut", 0.965),
+             "outlet": Port((-52.88, 0, 0), (-1, 0, 0), "5/8-18_m", 0.625)}
+    return GP("mcm_78595A5", b, colors, ports, [Hex("inlet nut", (45.0, 0, 0), (1, 0, 0), 28.66, 21.0),
+                                                  Hex("outlet", (-43.5, 0, 0), (1, 0, 0), 16.86, 9.0)])
+
+
+# ==================================================================================================
+# Argon cylinder, size 300 (Airgas AR 300 class), with a CGA 580 valve and its screw-on cap (G2, G2b)
+# ==================================================================================================
+src("cylinder_300", vendor="Airgas (or the local supplier)", pn="AR 300 (size 300, DOT 3AA2400)", grade="B",
+    read="2026-12-10", url="https://www.airgas.com/product/Gases/Industrial-Application-Gases/Argon---Industrial/p/AR%20300",
+    price="rental (parts.csv G2, G2b)",
+    dims="Ø234.95 (9.25 in.) x 1397 (55 in.) excluding the valve and cap; 62 kg tare; 49.8 L; ~336 ft3 argon "
+         "(Airgas page and its specialty-gas cylinder table). Shoulder, neck ring and base shape: not published, "
+         "assumed (grade D for those): ellipsoidal shoulder 120 tall, neck ring Ø80 x 45 with the 3-1/8 in. cap "
+         "thread", license="no CAD exists")
+src("cga580_valve", vendor="Sherwood GSV / Cavagna CBA 580 class", pn="CGA 580 cylinder valve", grade="D", read="2026-12-10",
+    url="https://sherwoodvalve.com/wp-content/uploads/compressed-gas-gsv-series-cylinders-datasheet_b.pdf",
+    price="with the rental",
+    dims="threads only are published: outlet 0.965-14 NGO-RH-INT, inlet 3/4-14 NGT (Sherwood, Cavagna, CGA); body "
+         "100 tall above the neck, outlet axis 48 above the neck face, handwheel Ø60 x 20 assumed; must fit under the "
+         "152 mm cap. Measure the delivered cylinder", license="no CAD")
+
+
+def cylinder_300(cap=False):
+    """Frame: the cylinder's axis is local z, its foot on z 0; the CGA 580 outlet toward +x at the valve. 'outlet' is
+    the outlet's face (a female thread: the regulator's nut screws in)."""
+    R, H = 234.95 / 2, 1397.0
+    sh = 120.0                                                  # shoulder height (assumed)
+    pts = [(0, 0), (R - 8, 0), (R, 8), (R, H - sh)]
+    for k in range(1, 9):                                        # ellipse quadrant from (R, H - sh) to (42, H - 45)
+        a = k / 8 * math.pi / 2
+        pts.append((max(42.0, R * math.cos(a)), H - sh + (sh - 45) * math.sin(a)))
+    pts += [(40.0, H - 45), (40.0, H), (0, H)]
+    body = G.revolve(pts)
+    b = {"cylinder": body}
+    zv = H
+    valve = fuse([cyl(19.0, (0, 0, zv), (0, 0, 1), 100.0), cyl(16.0, (0, 0, zv + 48.0), (1, 0, 0), 40.0),
+                  hex_prism(30.0, 14.0, (36.0, 0, zv + 48.0), (1, 0, 0)), cyl(11.0, (0, 0, zv + 48.0), (-1, 0, 0), 30.0),
+                  hex_prism(22.0, 8.0, (-30.0, 0, zv + 48.0), (-1, 0, 0)), cyl(6.0, (0, 0, zv + 100.0), (0, 0, 1), 12.0)])
+    valve = valve.cut(cyl(12.3, (50.0 + 0.01, 0, zv + 48.0), (-1, 0, 0), 14.0))   # 0.965 in. female outlet, 14 deep
+    b["valve"] = valve
+    hw = fuse([cyl(30.0, (0, 0, zv + 112.0), (0, 0, 1), 6.0), cyl(12.0, (0, 0, zv + 106.0), (0, 0, 1), 20.0)])
+    for k in range(8):                                           # the handwheel's grip lobes
+        a = k * math.pi / 4
+        hw = hw.fuse(cyl(4.0, (27.0 * math.cos(a), 27.0 * math.sin(a), zv + 108.0), (0, 0, 1), 12.0))
+    b["handwheel"] = hw
+    if cap:
+        b["cap"] = G.revolve([(0, H - 30), (47.5, H - 30), (47.5, H + 122.0), (40.0, H + 130.0), (0, H + 130.0)]).cut(
+            cyl(40.5, (0, 0, H - 31), (0, 0, 1), 150.0))
+    b["label_band"] = G.revolve([(R, 900.0), (R + 0.6, 900.0), (R + 0.6, 1100.0), (R, 1100.0)])
+    colors = dict(cylinder=CYL_GRAY, valve=BRASS, handwheel=ALU, cap=DARK, label_band=WHITE)
+    ports = {"outlet": Port((50.0, 0, zv + 48.0), (1, 0, 0), "cga580_f", 0.965)}
+    return GP("cylinder_300", b, colors, ports, [Hex("valve outlet boss", (43.0, 0, zv + 48.0), (1, 0, 0), 30.0, 14.0)])
+
+
+# ==================================================================================================
+# Harris 25GX-145-580 (3000540): single-stage inert-gas cylinder regulator, two 2-1/2 in. gauges (G1b)
+# ==================================================================================================
+src("harris_25gx", vendor="Harris (Lincoln Electric)", pn="25GX-145-580 (3000540)", grade="C", read="2026-12-10",
+    url="https://ch-delivery.lincolnelectric.com/api/public/content/7c9a3f686a694d70a00400c57083b312",
+    price="$149.31 sale, $166.65 regular (Baker's Gas, 2026-12-09; parts.csv G1b)",
+    dims="2 x Ø63.5 gauges (catalog); CGA 580 nut and nipple inlet; 9/16-18 RH male outlet with the 5/8-18 adaptor "
+         "(catalog p. 3); bonnet Ø70 (a reseller's listing for the same body); overall 197 x 187 x 175 (BZ Defense "
+         "listing); gauge layout and the 6-lobe knob (Ø58) scaled from the catalog's p. 2 photo by the gauge's 63.5 "
+         "(1851 x 1708 px, 3/4 perspective: low confidence). harrisproductsgroup.com returns 403, direct and through a "
+         "lab Pi. Measure the unit",
+    license="no CAD found")
+
+
+def harris_25gx():
+    """Frame: the inlet (CGA 580 nut) on local +x, its nipple's tip at x 0 ('inlet', facing +x): the regulator hangs off
+    the cylinder valve to -x; the bonnet and knob toward -y (the operator), gauges above in a V, outlet down."""
+    b = {}
+    bx = -95.0                                                  # body center, 95 from the nipple's tip
+    b["body"] = fuse([cyl(30.0, (bx, 25.0, 0), (0, -1, 0), 50.0), cyl(35.0, (bx, -25.0, 0), (0, -1, 0), 45.0)])
+    knob = cyl(22.0, (bx, -70.0, 0), (0, -1, 0), 30.0)
+    for k in range(6):
+        a = k * math.pi / 3
+        knob = knob.fuse(cyl(7.0, (bx + 22.0 * math.cos(a), -70.0, 22.0 * math.sin(a)), (0, -1, 0), 30.0))
+    b["knob"] = knob
+    gauges = []
+    for sx in (-1, 1):
+        cx_, cz_ = bx + sx * 33.0, 72.0
+        gauges.append(fuse([cyl(5.0, (bx + sx * 15.0, 0, 20.0), (sx * 0.5, 0, 1), 45.0),
+                            cyl(31.75, (cx_, 10.0, cz_), (0, -1, 0), 28.0)]))
+    b["gauges"] = fuse(gauges)
+    b["inlet"] = fuse([cyl(6.5, (bx + 28.0, 0, 0), (1, 0, 0), 42.0), hex_prism(28.6, 20.0, (-40.0, 0, 0), (1, 0, 0)),
+                       cyl(12.1, (-20.0, 0, 0), (1, 0, 0), 9.0), cone(9.5, 4.0, (-11.0, 0, 0), (1, 0, 0), 11.0)])
+    b["outlet"] = fuse([cyl(7.0, (bx, 0, -28.0), (0, 0, -1), 22.0), hex_prism(17.5, 10.0, (bx, 0, -50.0), (0, 0, -1)),
+                        cyl(7.1, (bx, 0, -60.0), (0, 0, -1), 12.0)])
+    colors = dict(body=ALU, knob=BLACK, gauges=DARK, inlet=BRASS, outlet=BRASS)
+    ports = {"inlet": Port((0, 0, 0), (1, 0, 0), "cga580_nut", 0.965),
+             "outlet": Port((bx, 0, -72.0), (0, 0, -1), "9/16-18_m", 0.5625)}
+    return GP("harris_25gx", b, colors, ports, [Hex("inlet nut (1-1/8 in.)", (-30.0, 0, 0), (1, 0, 0), 28.6, 20.0),
+                                                  Hex("outlet nut", (bx, 0, -55.0), (0, 0, 1), 17.5, 10.0)])
+
+
+# ==================================================================================================
+# Dwyer RMC-104 Rate-Master flowmeter, 10 in. scale, 40-400 SCFH air, 1/2 NPT rear ports (G1b)
+# ==================================================================================================
+src("dwyer_rmc104", vendor="Dwyer (DwyerOmega)", pn="RMC-104", grade="B", read="2026-12-10",
+    url="https://assets.omega.com/spec/RM-Series_spec.pdf", price="$180.54 sale, $200.60 regular (Global Test Supply, "
+    "2026-12-09; parts.csv G1b)",
+    dims="RM spec sheet p. 246 and Bulletin F-43 Fig. 2 (RMC column): front body 390.5 x 57.15, back 384.2 x 50.8 x "
+         "36.51, depth 63.5 at the top and 50.0 at the bottom; 1/2 NPT ports in the back face 25.4 (inlet) and 336.6 "
+         "(outlet) above the back's bottom; 3/8-24 tapped holes 222.3 apart (95.25 and 317.55 up); surface-mount "
+         "panel holes Ø23.8 (pipe) and Ø10.3 (bolt)", license="DwyerOmega CAD on TraceParts not read: not used")
+
+
+def dwyer_rmc104():
+    """Frame: the back face on local z 0 (against the panel), the meter toward +z; the back's bottom at y 0, height +y;
+    x centered. Ports 'in' and 'out' on the back face facing -z (through the panel)."""
+    b = {}
+    b["back"] = box(-25.4, 25.4, 0, 384.2, 0, 36.51)
+    yb = -3.15                                                  # the front body overhangs the back by 3.15 at each end
+    prof = cq.Workplane("YZ").polyline([(yb, 36.51), (yb + 390.5, 36.51), (yb + 390.5, 63.5), (yb, 50.0)]).close() \
+        .extrude(57.15).val().translate(V(-28.575, 0, 0))
+    b["front_body"] = prof
+    b["float_tube"] = box(-9.0, 9.0, 20.0, 365.0, 51.0, 52.5)
+    b["float"] = cyl(7.5, (0, 150.0, 44.0), (0, 1, 0), 12.0)
+    b["scale"] = box(12.0, 22.0, 30.0, 355.0, 50.0, 56.0)
+    for nm, y in (("in", 25.4), ("out", 336.6)):
+        b["back"] = b["back"].cut(cyl(10.67, (0, y, -0.1), (0, 0, 1), 15.0))
+    for y in (95.25, 317.55):
+        b["back"] = b["back"].cut(cyl(4.76, (0, y, -0.1), (0, 0, 1), 12.0))
+    colors = dict(back=DARK, front_body=GLASS, float_tube=WHITE, float=RED, scale=WHITE)
+    ports = {"in": Port((0, 25.4, 0), (0, 0, -1), "npt_f", 0.5), "out": Port((0, 336.6, 0), (0, 0, -1), "npt_f", 0.5)}
+    return GP("dwyer_rmc104", b, colors, ports, [])
+
+
+# ==================================================================================================
+# ASCO 8262G022 (8262H022): 2-way NC solenoid valve, brass, 1/4 NPT, 24 VDC, general-purpose coil housing (G7)
+# ==================================================================================================
+src("asco_8262", vendor="ASCO (Emerson)", pn="8262G022 (H022); the plan's 8262G002 is the 1/8 NPT one", grade="B",
+    read="2026-12-10", url="https://cdn.shopify.com/s/files/1/1467/2928/files/Asco_8262_8263_Series_T.pdf",
+    price="$159 a valve (parts.csv G7)",
+    dims="catalog 8262_8263R1 p. 32, Const. Ref. 16: H 76 (body bottom to coil top), P 66 (port axis to coil top), K "
+         "44 (port axis to the 1/2 NPT conduit hub), L 32 (port face to port face), W 43; 2 #8 thread-cutting holes "
+         "16.9 apart in the body's bottom. Scaled from the same drawing (C): body 32 x 32 x 30, housing 43 x 48.6 x 38 "
+         "with a 5.6 nut under it, hub 20.5 out", license="Emerson CAD not fetched: not used")
+
+
+def asco_8262():
+    """Frame: ports on local x ('in' at x -16 facing -x, 'out' at x +16 facing +x) at z 10.7 above the body's bottom
+    (z 0); the coil housing on top, its conduit hub toward +y."""
+    b = {}
+    body = box(-16.0, 16.0, -16.0, 16.0, 0, 30.0)
+    for sx in (-1, 1):
+        body = body.cut(cyl(NPT[0.25][0] / 2 + 0.05, (sx * 16.01, 0, 10.7), (-sx, 0, 0), 12.0))   # 1/4 NPT, tapped
+    for x in (-8.45, 8.45):
+        body = body.cut(cyl(1.75, (x, 0, -0.01), (0, 0, 1), 8.0))
+    b["body"] = body
+    b["bonnet_nut"] = hex_prism(22.0, 5.6, (0, 0, 30.0), (0, 0, 1))
+    b["coil_housing"] = rbox(-21.5, 21.5, -24.3, 24.3, 35.6, 76.0, 3.0)
+    b["conduit_hub"] = fuse([cyl(13.0, (0, 24.3, 54.7), (0, 1, 0), 12.0), hex_prism(30.0, 8.5, (0, 36.3, 54.7), (0, 1, 0))])
+    colors = dict(body=BRASS, bonnet_nut=SS, coil_housing=BLACK, conduit_hub=DARK)
+    ports = {"in": Port((-16.0, 0, 10.7), (-1, 0, 0), "npt_f", 0.25), "out": Port((16.0, 0, 10.7), (1, 0, 0), "npt_f", 0.25)}
+    return GP("asco_8262", b, colors, ports, [])
+
+
+# ==================================================================================================
+# Alpha Omega Instruments Series 3000 trace O2 analyzer, bench-top (BTP) configuration (G5)
+# ==================================================================================================
+src("ao3000", vendor="Alpha Omega Instruments (Process Insights)", pn="Series 3000 (used, eBay 327057111430)",
+    grade="B", read="2026-12-10", url="https://core.instrumart.com/assets/Alpha-Omega-Series-3000-Manual.pdf",
+    price="$650.00 listing (parts.csv G5)",
+    dims="manual Rev 4.0619 App. A (BTP): box 238.8 x 165.1 x 91.4, handle to 276.9, rear sensor housing and fittings "
+         "to 157.5 deep; 1/4 in. compression inlet and outlet with quarter-turn isolation valves on the back; two "
+         "cord grips. Front-panel and rear layout scaled from App. A/B (grade C): LCD bezel 59.7 x 29.5, 17.3 keys, "
+         "6 cover screws, sensor housing ~Ø66 at 39.5 from the left (from behind), 52 up. BTP or panel-mount: check "
+         "the used unit's tag", license="no CAD")
+
+
+def ao3000():
+    """Frame: the box's bottom on z 0, its front (the display) facing -y at y 0, the back at y 91.4, x centered.
+    Ports: 'in' and 'out' (1/4 in. tube) on the back."""
+    b = {}
+    W, Dp, Hh = 165.1, 91.4, 238.8
+    b["enclosure"] = rbox(-W / 2 + 2.75, W / 2 - 2.75, 0, Dp, 0, Hh, 4.0)
+    b["lid_hinges"] = fuse([cyl(4.0, (-W / 2 + 2.75, 0, z0), (0, 0, 1), 30.0) for z0 in (25.0, Hh - 55.0)])
+    b["handle"] = fuse([box(-60.0, -50.0, 35.0, 55.0, Hh, Hh + 38.1), box(50.0, 60.0, 35.0, 55.0, Hh, Hh + 38.1),
+                        box(-60.0, 60.0, 35.0, 55.0, Hh + 28.1, Hh + 38.1)])
+    zc = Hh / 2
+    b["display"] = fuse([box(-29.85, 29.85, -1.0, 0.01, zc + 63.9 - 14.75, zc + 63.9 + 14.75)] +
+                        [box(x - 8.65, x + 8.65, -1.5, 0.01, zc + 10.7 - 8.65, zc + 10.7 + 8.65) for x in (-32, 0, 32)] +
+                        [box(x - 8.65, x + 8.65, -1.5, 0.01, zc - 16.0 - 8.65, zc - 16.0 + 8.65) for x in (-16, 16)])
+    b["overlay"] = box(-58.0, 58.0, -0.6, 0.01, zc - 96.0, zc + 93.0)
+    # the back: sensor housing (hex on a Ø66 flange), isolation valve, fittings, cord grips (seen from behind: x flips)
+    xs = W / 2 - 39.5
+    sh = fuse([cyl(33.0, (xs, Dp, 52.0), (0, 1, 0), 8.0), hex_prism(44.0, 38.0, (xs, Dp + 8.0, 52.0), (0, 1, 0))])
+    valve = fuse([cyl(6.0, (xs - 22.0, Dp + 30.0, 52.0), (-1, 0, 0), 70.0), box(xs - 60.0, xs - 48.0, Dp + 24.0,
+                                                                                Dp + 36.0, 46.0, 58.0),
+                  box(xs - 58.0, xs - 50.0, Dp + 36.0, Dp + 64.0, 50.0, 54.0)])
+    fit_in = fuse([hex_prism(14.29, 12.0, (-W / 2 + 8.0 + 12.0, Dp + 30.0, 52.0), (-1, 0, 0))])
+    fit_out = fuse([cyl(4.0, (xs + 22.0, Dp + 30.0, 52.0), (1, 0, 0), 12.0),
+                    hex_prism(14.29, 12.0, (xs + 34.0, Dp + 30.0, 52.0), (1, 0, 0))])
+    b["sensor_housing"] = sh
+    b["valves_fittings"] = fuse([valve, fit_in, fit_out])
+    b["cord_grips"] = fuse([fuse([cyl(9.0, (-W / 2 + 27.0, Dp, Hh - z), (0, 1, 0), 14.0),
+                                  cyl(5.0, (-W / 2 + 27.0, Dp + 14.0, Hh - z), (0, 1, 0), 30.0)]) for z in (140.0, 209.0)])
+    b["valves_fittings"] = b["valves_fittings"].cut(cyl(3.23, (-W / 2 + 8.0 - 1.0, Dp + 30.0, 52.0), (1, 0, 0), 16.4)).cut(
+        cyl(3.23, (xs + 46.0 + 1.0, Dp + 30.0, 52.0), (-1, 0, 0), 16.4))            # the 1/4 in. tube's bores to its stop
+    colors = dict(enclosure=LIGHT, lid_hinges=GRAY, handle=DARK, display="#2f4f4f", overlay="#5b7fa3",
+                  sensor_housing=SS, valves_fittings=SS, cord_grips=BLACK)
+    ports = {"in": Port((-W / 2 + 8.0, Dp + 30.0, 52.0), (-1, 0, 0), "tube", 0.25),
+             "out": Port((xs + 46.0, Dp + 30.0, 52.0), (1, 0, 0), "tube", 0.25)}
+    return GP("ao3000", b, colors, ports, [Hex("inlet nut", (-W / 2 + 14.0, Dp + 30.0, 52.0), (1, 0, 0), 14.29, 12.0),
+                                             Hex("outlet nut", (xs + 40.0, Dp + 30.0, 52.0), (1, 0, 0), 14.29, 12.0)])
+
+
+src("pmp24", vendor="Alpha Omega Instruments", pn="PMP-24 (sample pump, 24 VDC)", grade="D", read="2026-12-10",
+    url="https://www.instrumart.com/products/31226/alpha-omega-instruments-pmp-24-sample-pump-for-series-2000-3000",
+    price="$0-791 (parts.csv G8: only if the box can't push the sample)",
+    dims="no dimensions published ('NEMA 1 rating when mounted to rear of instrument'); drawn as a 100 x 60 x 80 "
+         "envelope on the analyzer's back", license="no CAD")
+
+
+def pmp24():
+    """An envelope on the AO 3000's back (frame as ao3000: it hangs behind the box, above the sensor housing)."""
+    return GP("pmp24", {"pump": rbox(-50.0, 50.0, 91.4, 151.4, 110.0, 190.0, 4.0)}, {"pump": DARK}, {}, [])
+
+
+# ==================================================================================================
+# Macurco OX-6 O2 detector/transmitter (0-25 %), on a 4 in. square electrical box (G6)
+# ==================================================================================================
+src("ox6", vendor="Macurco", pn="OX-6", grade="B", read="2026-12-10",
+    url="https://www.gasdetectorsusa.com/gdusa/download/Macurco_OX6_UserManual.pdf", price="$553.50-663.00 (parts.csv G6)",
+    dims="4-1/2 x 4 x 2-1/8 in. (114.3 x 101.6 x 54.0; user instructions p. 5); it becomes the cover of a 4 in. "
+         "square box (the box's #8-32 cover screws). Front layout scaled from the datasheet photo (6.05 px/mm, grade "
+         "C): window plate 59 x 59.5, LED display 27.4 x 14, status LED, center screw, 5 sensor slots. Portrait per "
+         "the photo; Kele lists it landscape (check). Macurco's dimensioned DWG and PDF on Arcat returned 403, direct "
+         "and through a lab Pi: a person can download them",
+    license="no CAD read")
+
+
+def ox6():
+    """Frame: the back of its 4 in. square box on local y 0 (the wall), the detector's face toward -y; its top at z
+    114.3, bottom z 0, x centered."""
+    b = {}
+    b["box_4x4"] = box(-50.8, 50.8, -54.0, 0, 6.35, 107.95)          # 4 x 4 x 2-1/8 in. steel box behind it
+    hous = rbox(-50.8, 50.8, -54.0 - 54.0, -54.0, 0, 114.3, 4.0)
+    for sx in (-1, 1):                                                 # the chamfered top corners
+        hous = hous.cut(box(-8.0, 8.0, -120, 0, -8.0, 8.0).rotate(V(0, 0, 0), V(0, 1, 0), 45).translate(
+            V(sx * 50.8, 0, 114.3)))
+    b["housing"] = hous
+    yf = -108.0
+    b["window"] = box(-29.0, 30.2, yf - 0.6, yf + 0.01, 114.3 - 66.1, 114.3 - 6.6)
+    b["display"] = box(-0.85 - 13.7, -0.85 + 13.7, yf - 1.2, yf + 0.01, 114.3 - 31.8 - 7.0, 114.3 - 31.8 + 7.0)
+    b["grille"] = fuse([box(-6.0, 7.0, yf - 0.5, yf + 0.01, 114.3 - z - 0.8, 114.3 - z + 0.8)
+                        for z in (84.0, 88.0, 92.0, 96.0, 100.0)])
+    colors = dict(box_4x4=GRAY, housing=WHITE, window="#30343a", display=RED, grille=DARK)
+    return GP("ox6", b, colors, {}, [])
+
+
+# ==================================================================================================
+# KF hardware for FT-1V: KF16 flange, KF25-KF16 reducer, the PVG-500 Pirani gauge, the bellows hose, feedthroughs
+# ==================================================================================================
+src("kf_iso", vendor="Ideal Vacuum (STEP read) / MKS (table)", pn="P101227 (KF25-KF16 reducer), P101238, P101199",
+    grade="A", read="2026-12-10", url="https://www.idealvac.com/files/cad/P101227.step",
+    price="not read",
+    dims="Ideal Vacuum's STEP (sha256 5dc89538..., 71f46c30..., defab4d8...): KF16 OD 30.0, rim 3.0, recess Ø17.3 x "
+         "2.5, bore 15.7, 15 deg back taper; KF25 OD 40.0, recess Ø26.2 x 2.5; the reducer 40.0 face to face, cone "
+         "Ø25.4 at 4.9 from the KF25 face to Ø19.1 at 32.95. MKS ISO-KF catalog Fig. 1 for the rim and taper",
+    license="Ideal Vacuum states no license for its CAD: not redistributed (fetch_vendor.py)")
+src("pvg500", vendor="Agilent (Varian)", pn="PVG500KF16 (an INFICON PSG500)", grade="B", read="2026-12-10",
+    url="https://www.neyco.fr/uploads/media/product/0001/07/TDS-PSG-5xx_1633507807.pdf", price="in parts.csv E3",
+    dims="INFICON PSG5xx datasheet (2019-01) p. 7: body 70.3 x 32.8 x 20.9 (stadium section), DN16 KF flange face "
+         "15 below the body (85.3 overall), RJ45 8-pin at the top end with 50 (straight) or 65 (bent) for the plug; "
+         "80 g. The Varian brochure's '45' width is a labeling error (its own drawing scales to 34)",
+    license="no CAD")
+
+
+def kf16_stub(length=12.0):
+    """KF16 flange: face at z 0 facing +z, the tube (Ø19.05 x 1.65) toward -z."""
+    s = G.revolve([(7.85, -length), (9.525, -length), (9.525, -4.6), (12.0, -3.0), (15.0, -3.0), (15.0, 0),
+                   (8.65, 0), (8.65, -2.5), (7.85, -2.5)])
+    return GP("kf16_stub", {"flange": s}, {"flange": SS},
+              {"kf": Port((0, 0, 0), (0, 0, 1), "kf", 16), "tube": Port((0, 0, -length), (0, 0, -1), "tube", 0.75)}, [])
+
+
+def kf16_joint(p, d, wing=(0, 0, 1)):
+    """A KF16 joint: centering ring (Ø17.2 web, O-ring) and a hinged wing-nut clamp (OD 44, 12 wide), on the sealing
+    plane p, axis d."""
+    ring = fuse([G.revolve([(7.85, -1.95), (8.6, -1.95), (8.6, 1.95), (7.85, 1.95)])])
+    orr = cq.Solid.makeTorus(10.6, 1.9, V(0, 0, 0), V(0, 0, 1))
+    clamp = G.revolve([(15.1, -6.0), (22.0, -6.0), (22.0, 6.0), (15.1, 6.0), (15.1, 4.0), (17.2, 3.4), (17.2, -3.4),
+                       (15.1, -4.0)])
+    clamp = clamp.fuse(fuse([cyl(3.0, (22.0, -6.0, 0), (0, 1, 0), 12.0), box(18.0, 34.0, -4.0, 4.0, -5.0, 5.0)]))
+    g = GP("kf16_joint", {"ring": ring, "o_ring": orr, "clamp": clamp}, {"ring": SS, "o_ring": VITON, "clamp": SS_D},
+           {}, [])
+    d = G.unit(d)
+    w = np.array(wing, float)
+    w = G.unit(w - d * (w @ d)) if np.linalg.norm(w - d * (w @ d)) > 1e-6 else G._perp(d)
+    return g.placed(p, w, d)
+
+
+def kf25_kf16_reducer():
+    """Conical reducer (Ideal Vacuum P101227): KF25 face at z 0 facing -z ('kf25'), KF16 face at z 40 facing +z."""
+    k25 = VP.kf_weld_stub(25, 4.9).rotate(V(0, 0, 0), V(1, 0, 0), 180)       # face at 0 facing -z, its tube to +z
+    cone_ = cone(12.7, 9.55, (0, 0, 4.9), (0, 0, 1), 28.05)
+    k16 = kf16_stub(7.05).bodies["flange"].translate(V(0, 0, 40.0))
+    s = fuse([k25, cone_, k16]).cut(cone(11.25, 7.85, (0, 0, -0.1), (0, 0, 1), 40.2))
+    return GP("kf25_kf16_reducer", {"reducer": s}, {"reducer": SS},
+              {"kf25": Port((0, 0, 0), (0, 0, -1), "kf", 25), "kf16": Port((0, 0, 40.0), (0, 0, 1), "kf", 16)}, [])
+
+
+def pvg500():
+    """Frame: the KF16 flange face at z 0 facing -z ('kf16'); the body above (z 15 to 85.3), the RJ45 at its top."""
+    k = kf16_stub(15.0).bodies["flange"].rotate(V(0, 0, 0), V(1, 0, 0), 180)
+    body = cq.Workplane("XY").slot2D(32.8, 20.9).extrude(70.3).val().translate(V(0, 0, 15.0))
+    rj = box(-8.0, 8.0, -6.5, 6.5, 85.3, 85.3 + 22.0)                          # the plug, straight (50 clearance)
+    return GP("pvg500", {"flange": k, "body": body, "rj45_plug": rj}, {"flange": SS, "body": "#c7cdd3", "rj45_plug": BLACK},
+              {"kf16": Port((0, 0, 0), (0, 0, -1), "kf", 16)}, [])
+
+
+src("bellows_3497N23", vendor="McMaster-Carr", pn="3497N23", grade="B", read="2026-12-10 (the page, through a lab Pi)",
+    url="https://www.mcmaster.com/3497N23/", price="in parts.csv E3",
+    dims="KF25 flanges (1.57 in. OD), 1 in. ID, 1-7/16 in. (36.5) OD, 0.008 in. wall, minimum bend radius 7-1/2 in. "
+         "(190.5), 24 in. long (the page: 'for 1\" Tube OD, 24\" Long'; no CAD offered). The drawn route needs about "
+         "64 in., so 3497N23 itself is too short: a longer one of the family, or the pump nearer the cube. Ideal "
+         "Vacuum's P101238 STEP: corrugations Ø34.0 OD, Ø26.6-26.9 ID", license="not redistributed")
+src("accuglass_9CK25", vendor="Accu-Glass Products", pn="9C-K25 (100016), 9-pin Subminiature-C on ISO NW25", grade="B",
+    read="2026-12-10", url="https://api.swarm.accuglassproducts.com/sites/default/files/PDF/Partpdf/100016_2.pdf",
+    price="in parts.csv E5", dims="drawing rev A 2014-08-18: Ø40 304 flange, 15.0 from the sealing face to the "
+    "air-side end, 5.1 flange zone, Ø15.9 connector body, #4-40 locks; 5 A a pin. Only 9 pins: D-sub and 19-pin "
+    "circular start at KF40", license="drawing: reproduction prohibited; our geometry only")
+src("kf25_tube_ft", vendor="Kurt J. Lesker / MDC class", pn="KF25 blank with a welded 1/4 or 1/2 in. tube (not chosen)",
+    grade="D", read="2026-12-10", url="https://www.inficon.com/media/5475/download/Datasheet_Adaptor-ISO-KF-Swagelok_en-us.pdf",
+    price="in parts.csv E5", dims="KF25 blank 40 x 12.7 with the tube welded through, 40 stubs each side (estimate); "
+    "INFICON 211-477 (KF25 to 1/4 in. Swagelok, A 37) is the outside-only alternative", license="no CAD")
+
+
+def kf25_blank_feedthrough(tube=0.25, stub_out=40.0, stub_in=40.0):
+    """Frame: the KF25 sealing face at z 0 facing -z (onto the port's flange), the air side toward +z: the tube welded
+    through ('air' at z 12.7 + stub_out facing +z, 'vac' at z -stub_in facing -z)."""
+    k = VP.kf_weld_stub(25, 12.7).rotate(V(0, 0, 0), V(1, 0, 0), 180)
+    k = k.fuse(cyl(13.0, (0, 0, 0.5), (0, 0, 1), 12.2))                       # blanked
+    od = {0.25: 6.35, 0.375: 9.525, 0.5: 12.7}[tube]
+    t = cyl(od / 2, (0, 0, -stub_in), (0, 0, 1), stub_in + 12.7 + stub_out).cut(
+        cyl(od / 2 - 0.89, (0, 0, -stub_in - 1), (0, 0, 1), stub_in + stub_out + 15.0))
+    return GP(f"kf25_tube_ft_{tube:g}", {"flange": k.fuse(t)}, {"flange": SS},
+              {"kf": Port((0, 0, 0), (0, 0, -1), "kf", 25),
+               "air": Port((0, 0, 12.7 + stub_out), (0, 0, 1), "tube_end", tube),
+               "vac": Port((0, 0, -stub_in), (0, 0, -1), "tube_end", tube)}, [])
+
+
+src("kf25_nipple", vendor="KF hardware class (Kurt J. Lesker, MDC, Ideal Vacuum)", pn="KF25 full nipple, 4 in. face to face",
+    grade="B", read="2026-12-10", url="https://www.mcmaster.com/5786N23/", price="est. under $100 (in parts.csv E3)",
+    dims="two KF25 flanges with the 5786N23's measured profile (ISO 2861: Ø40 rim, 15 deg back taper) on Ø25.4 tube, "
+    "101.6 face to face", license="our geometry")
+
+
+def kf25_nipple(L=101.6):
+    """KF25 full nipple: flange faces at z 0 ('a', facing +z) and z -L ('b', facing -z), the tube between."""
+    a = VP.kf_weld_stub(25, L / 2 + 0.5)
+    b = VP.kf_weld_stub(25, L / 2 + 0.5).rotate(V(0, 0, 0), V(1, 0, 0), 180).translate(V(0, 0, -L))
+    return GP("kf25_nipple", {"nipple": a.fuse(b).clean()}, {"nipple": SS},
+              {"a": Port((0, 0, 0), (0, 0, 1), "kf", 25), "b": Port((0, 0, -L), (0, 0, -1), "kf", 25)}, [])
+
+
+def accuglass_9ck25():
+    """Frame: the KF25 sealing face at z 0 facing -z, the air-side connector toward +z (15.0 to its end) and its mated
+    air cable's plug (Ø15.2 x 18) beyond; the vacuum-side insert inside the flange's bore."""
+    k = G.revolve([(0, 0), (20.0, 0), (20.0, 3.0), (15.0, 5.1), (0, 5.1)])
+    conn = cyl(7.95, (0, 0, 5.1), (0, 0, 1), 9.9)
+    plug = fuse([cyl(7.6, (0, 0, 15.0), (0, 0, 1), 18.0), cyl(4.0, (0, 0, 33.0), (0, 0, 1), 25.0)])
+    vac = cyl(7.6, (0, 0, -18.0), (0, 0, 1), 18.0)
+    return GP("accuglass_9ck25", {"feedthrough": fuse([k, conn]), "air_plug": plug, "vacuum_plug": vac},
+              {"feedthrough": SS, "air_plug": BLACK, "vacuum_plug": "#d4b26a"},
+              {"kf": Port((0, 0, 0), (0, 0, -1), "kf", 25)}, [])
+
+
+# ==================================================================================================
+# Swagelok reducer SS-400-R-6 (1/4 in. nut x 3/8 in. stub) and caps (S1 pp. 29, 32)
+# ==================================================================================================
+src("swagelok_r_c", vendor="Swagelok", pn="SS-400-R-6; SS-810-C, SS-600-C", grade="B", read="2026-12-10",
+    url="https://www.swagelok.com/downloads/webcatalogs/en/MS-01-140.pdf", price="not read",
+    dims="MS-01-140 RevAJ p. 29: SS-400-R-6 A 1.60 in. (40.6), D 0.60, E 0.19, body hex 1/2 in.; p. 32 caps: SS-810-C "
+         "A 1.21 (30.7), D 0.90; SS-600-C A 1.01 (25.7), D 0.66; SS-400-C A 0.92 (23.4), D 0.60. Stub length not "
+         "printed (est. 0.9 x the port's D)", license="catalog tables (facts)")
+
+
+def tube_reducer_small(nut=0.25, stub=0.375, A=40.6, hex_af=12.7, E=4.8):
+    """Swagelok SS-400-R-6: the nut's back face at z 0 ('nut', facing -z), the 3/8 in. stub's end at z A ('stub')."""
+    return tube_reducer(nut=nut, stub=stub, A=A, hex_af=hex_af, E=E)
+
+
+CAP_A = {0.25: 23.4, 0.375: 25.7, 0.5: 30.7, 0.75: 32.3}
+
+
+def tube_cap(s=0.5):
+    """Swagelok cap (SS-810-C for 1/2 in.): the nut's back face at z 0 ('tube', facing -z) onto a fitting's tube end or
+    a tube; the blind body to z A."""
+    t = TUBE[s]
+    A = CAP_A[s]
+    n, h = _nut_end(s, 0.0, +1)
+    hexb = hex_prism(t["nut_af"] - 1.59, A - t["C"], (0, 0, t["C"]), (0, 0, 1))
+    sol = fuse([n, hexb]).cut(cyl(t["od"] / 2 + 0.05, (0, 0, -1.0), (0, 0, 1), t["D"] + 1.0))
+    return GP(f"cap_{s:g}", {"cap": sol}, {"cap": SS},
+              {"tube": Port((0, 0, 0), (0, 0, -1), "tube", s)},
+              [h, Hex("body hex", (0, 0, (t["C"] + A) / 2), (0, 0, 1), t["nut_af"] - 1.59, A - t["C"])])
+
+
+# ==================================================================================================
+# Harris Series 200 two-valve header (2R) with its wall bracket, the 24 in. pigtails, and the outlet adapter (G2b)
+# ==================================================================================================
+src("harris_200", vendor="Harris (Lincoln Electric)", pn="9103309 header (2 cylinders, RH) + 2 x 9103361 pigtails + "
+    "9103308 bracket", grade="B (spacing, pigtails) / C (valves, scaled photo) / D (bracket)", read="2026-12-10",
+    url="https://ch-delivery.lincolnelectric.com/api/public/content/39505c6182c64bc4ad815ef6580f19dc",
+    price="$150-400 with pigtails (parts.csv G2b estimate)",
+    dims="Harris Gas Distribution Systems catalog p. 22: 10 in. (254) valve pitch, 1/2 in. brass pipe (OD 21.3), 1.00-11.5 "
+         "NPS union outlet and an end plug; valve 9005700 (p. 25), CGA 580 inlet facing forward. Scaled from the p. 22 "
+         "photo (36.0 px/in by the 10 in. pitch; the pipe checks at 21.8): handwheel Ø63, its top 124 above the pipe "
+         "axis, CGA 580 axis 66 above, valve body 34 wide, tee block 42 x 53, outlet nut 50 x 34. Pigtail 9103361 (p. "
+         "23): 24 in. (610) stainless-braided PTFE, CGA 580 both ends, check valve at the cylinder end; bend radius not "
+         "published (76 assumed). Bracket 9103308 has no dimensions (D)", license="no CAD")
+
+
+def harris_header_2():
+    """Frame: the header pipe along x at y 0, z 0; valves at x 0 and 254, their CGA 580 inlets facing -y (toward the
+    cylinders) at z 66; the outlet union at the +x end ('outlet', facing +x); the wall behind it at y +65."""
+    b = {}
+    pipe = cyl(10.65, (-40.0, 0, 0), (1, 0, 0), 340.0)
+    plug = hex_prism(27.0, 12.0, (-52.0, 0, 0), (1, 0, 0))
+    outlet = fuse([cyl(13.0, (300.0, 0, 0), (1, 0, 0), 6.0), hex_prism(50.0, 34.0, (300.0, 0, 0), (1, 0, 0), rot=30)])
+    b["header"] = fuse([pipe, plug])
+    b["outlet_union"] = outlet
+    valves, wheels = [], []
+    for xv in (0.0, 254.0):
+        blk = box(xv - 21.0, xv + 21.0, -17.0, 17.0, -21.0, 32.0)
+        body = rbox(xv - 17.0, xv + 17.0, -17.0, 17.0, 32.0, 96.0, 4.0)
+        inlet = cyl(14.0, (xv, -17.0, 66.0), (0, -1, 0), 23.0).cut(cyl(12.3, (xv, -40.5, 66.0), (0, 1, 0), 14.5))
+        stem = cyl(6.0, (xv, 0, 96.0), (0, 0, 1), 10.0)
+        valves.append(fuse([blk, body, inlet, stem]))
+        wheels.append(fuse([cyl(31.5, (xv, 0, 106.0), (0, 0, 1), 6.0).cut(cyl(25.0, (xv, 0, 105.0), (0, 0, 1), 8.0)),
+                            box(xv - 26.0, xv + 26.0, -3.0, 3.0, 106.0, 112.0), box(xv - 3.0, xv + 3.0, -26.0, 26.0,
+                                                                                     106.0, 112.0),
+                            cyl(8.0, (xv, 0, 106.0), (0, 0, 1), 18.0)]))
+    b["valves"] = fuse(valves)
+    b["handwheels"] = fuse(wheels)
+    xb = 127.0                                                 # the bracket between the valves (D: no drawing)
+    b["wall_bracket"] = fuse([box(xb - 25.0, xb + 25.0, 60.0, 65.0, -70.0, 40.0),
+                              box(xb - 12.0, xb + 12.0, 11.0, 60.0, -16.0, -11.0),
+                              cyl(4.0, (xb - 15.0, 11.0, -11.0), (0, 0, 1), 1.0).fuse(box(xb - 19.0, xb - 11.0, -12.0, 12.0,
+                                                                                        -11.0, 15.0)).fuse(
+                                  box(xb + 11.0, xb + 19.0, -12.0, 12.0, -11.0, 15.0))])
+    colors = dict(header=BRASS, outlet_union=BRASS, valves=BRASS, handwheels=BLACK, wall_bracket=BLACK)
+    ports = {"v1": Port((0.0, -40.0, 66.0), (0, -1, 0), "cga580_f", 0.965),
+             "v2": Port((254.0, -40.0, 66.0), (0, -1, 0), "cga580_f", 0.965),
+             "outlet": Port((334.0, 0, 0), (1, 0, 0), "nps_1.00", 1.0)}
+    hexes = [Hex("outlet union nut", (317.0, 0, 0), (1, 0, 0), 50.0, 34.0)]
+    return GP("harris_header_2", b, colors, ports, hexes)
+
+
+def cga580_end(check=False):
+    """A pigtail's (or adapter's) CGA 580 end: the male nut and nipple screwed into a CGA 580 outlet. Frame: the outlet's
+    face at z 0, the nut's thread inside it (z -13..0) and the nipple beyond; the hex (1-1/8 in.) and the hose ferrule
+    toward +z; with check=True a check-valve body between (the cylinder end). Port 'hose' where the hose starts."""
+    parts_ = [cyl(12.2, (0, 0, -13.0), (0, 0, 1), 13.0), cyl(6.0, (0, 0, -18.0), (0, 0, 1), 5.0),
+              hex_prism(28.6, 12.0, (0, 0, 0), (0, 0, 1), rot=30)]
+    z = 12.0
+    if check:
+        parts_.append(cyl(11.0, (0, 0, z), (0, 0, 1), 40.0))
+        z += 40.0
+    parts_.append(cyl(8.0, (0, 0, z), (0, 0, 1), 28.0))
+    z += 28.0
+    return GP("cga580_end", {"end": fuse(parts_)}, {"end": BRASS},
+              {"valve": Port((0, 0, 0), (0, 0, -1), "cga580_nut", 0.965), "hose": Port((0, 0, z), (0, 0, 1), "hose", 0.25)},
+              [Hex("CGA 580 nut", (0, 0, 6.0), (0, 0, 1), 28.6, 12.0)])
+
+
+src("nps_cga580_adapter", vendor="(not identified: Western Enterprises class)", pn="1.00-11.5 NPS female to CGA 580 "
+    "female adapter", grade="D", read="2026-12-10", url="", price="not read",
+    dims="drawn as a Ø32 body 55 long with a 1-5/8 in. hex nut; the header's 1.00-11.5 NPS outlet is made for Harris's "
+         "3510 line regulator, so the 25GX on a header needs this adapter (or the 3510 replaces the 25GX)",
+    license="no CAD")
+
+
+def nps_cga580_adapter():
+    """Frame: onto the header's outlet union at z 0 ('nps', facing -z); a CGA 580 female outlet at z 55 facing +z
+    ('cga'), for the 25GX's inlet nut."""
+    s = fuse([hex_prism(41.3, 18.0, (0, 0, 0), (0, 0, 1), rot=30), cyl(16.0, (0, 0, 18.0), (0, 0, 1), 37.0)])
+    s = s.cut(cyl(12.3, (0, 0, 55.0 - 14.5), (0, 0, 1), 15.0))
+    return GP("nps_cga580_adapter", {"adapter": s}, {"adapter": BRASS},
+              {"nps": Port((0, 0, 0), (0, 0, -1), "nps_1.00", 1.0), "cga": Port((0, 0, 55.0), (0, 0, 1), "cga580_f", 0.965)},
+              [Hex("adapter nut", (0, 0, 9.0), (0, 0, 1), 41.3, 18.0)])
+
+
+# ==================================================================================================
+# Made parts: the gas panel plate (G1b/G3b/G7), the HEPA stand, the cylinder stand's chain bracket
+# ==================================================================================================
+src("gas_panel", vendor="made (6061 plate, 1/4 in.)", pn="(drawn here)", grade="made", read="2026-12-10", url="",
+    price="in parts.csv G7's estimate", dims="our design: 380 x 460 x 6.35 plate on two 50 x 50 x 6.35 angles, "
+    "standing on the bench at its front left; holes for the RMC-104's back ports", license="ours")
+
+
+def gas_panel(W=380.0, H=460.0, t=6.35, holes=()):
+    """Frame: the plate in the x-z plane, its front face at y 0 (parts on the front toward -y), bottom on z 0, x from
+    0 to W. holes: [(x, z, d)] through-holes. Two angle feet behind it on the bench."""
+    plate = box(0, W, 0, t, 0, H)
+    for (x, z, d) in holes:
+        plate = plate.cut(cyl(d / 2, (x, -1.0, z), (0, 1, 0), t + 2.0))
+    feet = fuse([fuse([box(x0, x0 + 40.0, t, t + 6.35, 0, 50.0), box(x0, x0 + 40.0, t, t + 50.0, 0, 6.35)])
+                 for x0 in (20.0, W - 60.0)])
+    return GP("gas_panel", {"plate": plate, "feet": feet}, {"plate": ALU, "feet": ALU_D}, {}, [])
+
+
+src("hepa_stand", vendor="made (aluminum)", pn="(drawn here)", grade="made", read="2026-12-10", url="", price="< $50",
+    dims="our design: 140 x 140 x 6.35 base, two 6.35 x 40 uprights and a split clamp ring (Ø88 bore, 20 tall) holding "
+         "the 5169K72 by its can, its outlet 60 above the bench", license="ours")
+
+
+def hepa_stand(lift=60.0, can_r=43.9):
+    """Frame: base on z 0 centered on the housing's axis (x 0, y 0); the housing's outlet boss's bottom at z lift."""
+    base = box(-70.0, 70.0, -70.0, 70.0, 0, 6.35).cut(cyl(25.0, (0, 0, -1), (0, 0, 1), 9.0))
+    zc = lift + 30.0
+    ups = fuse([box(-70.0, -63.65, -20.0, 20.0, 6.35, zc + 10.0), box(63.65, 70.0, -20.0, 20.0, 6.35, zc + 10.0)])
+    ring = cyl(can_r + 10.0, (0, 0, zc - 10.0), (0, 0, 1), 20.0).cut(cyl(can_r + 0.3, (0, 0, zc - 11.0), (0, 0, 1), 22.0))
+    arms = fuse([box(-64.0, -can_r - 5.0, -10.0, 10.0, zc - 10.0, zc + 10.0),
+                 box(can_r + 5.0, 64.0, -10.0, 10.0, zc - 10.0, zc + 10.0)])
+    return GP("hepa_stand", {"stand": fuse([base, ups, ring, arms])}, {"stand": ALU}, {}, [])
+
+
+src("dixon_barb_half", vendor="Dixon Valve", pn="1021608C (1/2 MNPT x 1 in. barb; by Dixon's numbering, not read)",
+    grade="C", read="2026-12-10", url="https://dixonvalve.com/en/products/male-nptf-x-hose-barb/1021612c",
+    price="not read", dims="the 1021612C's barb and hex with a 1/2 NPT thread (an estimate)", license="no CAD")
+
+
+src("air_filter", vendor="(any)", pn="1/4 NPT sintered-bronze breather (inlet filter on the vent valve, G-03)",
+    grade="D", read="2026-12-10", url="", price="< $10", dims="Ø16 x 25 with a 9/16 in. hex (estimate)", license="")
+
+
+def breather():
+    """Frame: the pipe end at z 0 ('npt', facing -z), the element to +z."""
+    s = fuse([cone(NPT[0.25][0] / 2 - 0.3, NPT[0.25][0] / 2, (0, 0, 0), (0, 0, 1), 10.0),
+              hex_prism(14.29, 5.0, (0, 0, 10.0), (0, 0, 1)), cyl(8.0, (0, 0, 15.0), (0, 0, 1), 18.0)])
+    return GP("breather", {"filter": s}, {"filter": BRASS_D},
+              {"npt": Port((0, 0, 0), (0, 0, -1), "npt_m", 0.25)}, [Hex("hex", (0, 0, 12.5), (0, 0, 1), 14.29, 5.0)])
+
+
+src("hex_nipple", vendor="McMaster-Carr", pn="50785K class (brass hex reducing nipple, 3/4 x 1/2 NPT)", grade="D",
+    read="2026-12-10", url="https://www.mcmaster.com/50785K/", price="< $15",
+    dims="1-1/16 in. hex x 6 long; 3/4 NPT end 18 long, 1/2 NPT end 18 long (estimate, ASME B1.20.1 thread lengths)",
+    license="not read")
+
+
+def hex_nipple(big=0.75, small=0.5, Lb=18.0, Ls=18.0, hex_af=27.0, hex_h=6.0):
+    """Frame: the big end's face at z 0 ('big', facing -z), the hex, the small end's face at z Lb + hex_h + Ls ('small',
+    facing +z)."""
+    ob, os_ = NPT[big][0], NPT[small][0]
+    a = cone(ob / 2 - Lb / 32.0, ob / 2, (0, 0, 0), (0, 0, 1), Lb)
+    h = hex_prism(hex_af, hex_h, (0, 0, Lb), (0, 0, 1))
+    c = cone(os_ / 2, os_ / 2 - Ls / 32.0, (0, 0, Lb + hex_h), (0, 0, 1), Ls)
+    L = Lb + hex_h + Ls
+    s = fuse([a, h, c]).cut(cyl(7.0, (0, 0, -1), (0, 0, 1), L + 2))
+    return GP("hex_nipple", {"nipple": s}, {"nipple": BRASS},
+              {"big": Port((0, 0, 0), (0, 0, -1), "npt_m", big), "small": Port((0, 0, L), (0, 0, 1), "npt_m", small)},
+              [Hex("hex", (0, 0, Lb + hex_h / 2), (0, 0, 1), hex_af, hex_h)])
+
+
+src("hepa_cradle", vendor="made (6061)", pn="(drawn here)", grade="made", read="2026-12-10", url="", price="< $30",
+    dims="our design: a 6.35 mm base and two V blocks under the lying 5169K72's can", license="ours")
+
+
+def hepa_cradle(he, zb):
+    """Two V blocks on a base plate under a lying 5169K72 (he: the placed housing), on the bench at zb. The axis comes
+    from the outlet port (on the axis, facing out of the can's bottom); the blocks sit under the can (Ø87.9), 30 and 65
+    from the outlet's face, clear of the lid and its bail clips."""
+    o = np.array(he.ports["out"].p, float)
+    a = -np.array(he.ports["out"].d, float)                   # from the outlet into the can
+    r = 87.9 / 2 + 2.0                                        # the can's rolled seams stand ~1.5 proud
+    blocks = []
+    pts = [o + a * 32.0, o + a * 62.0]
+    ax_x = abs(a[0]) > abs(a[1])
+    for q in pts:
+        if ax_x:
+            blk = box(q[0] - 6.0, q[0] + 6.0, q[1] - r - 8.0, q[1] + r + 8.0, zb + 6.35, q[2] - r * 0.4)
+            blk = blk.cut(cyl(r, (q[0] - 7.0, q[1], q[2]), (1, 0, 0), 14.0))
+        else:
+            blk = box(q[0] - r - 8.0, q[0] + r + 8.0, q[1] - 6.0, q[1] + 6.0, zb + 6.35, q[2] - r * 0.4)
+            blk = blk.cut(cyl(r, (q[0], q[1] - 7.0, q[2]), (0, 1, 0), 14.0))
+        blocks.append(blk)
+    c = (pts[0] + pts[1]) / 2
+    w = (50.0, 2 * r + 16.0) if ax_x else (2 * r + 16.0, 50.0)          # under the can only (the lid's rim is lower)
+    base = box(c[0] - w[0] / 2, c[0] + w[0] / 2, c[1] - w[1] / 2, c[1] + w[1] / 2, zb, zb + 6.35)
+    return GP("hepa_cradle", {"cradle": fuse([base] + blocks)}, {"cradle": ALU}, {}, [])

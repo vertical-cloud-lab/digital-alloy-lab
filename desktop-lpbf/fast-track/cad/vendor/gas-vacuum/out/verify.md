@@ -1,0 +1,10 @@
+# Our gas and vacuum parts against the vendors' STEP files
+
+Extents and volumes are exact; IoU is estimated from 20,000 points sampled in the union of both bounding boxes (inside-tests on each part's tessellation). `bbox offset` is the largest difference between the two boxes' faces (mm), after moving the vendor's file into our frame.
+
+| Part | Vendor file | Extents, ours (mm) | Extents, vendor's (mm) | bbox offset | Volume, ours vs vendor's | IoU |
+|---|---|---|---|---:|---:|---:|
+| mcm_8077K237 | 8077K237_Brass Body Compact Solenoid On-Off Valve.STEP | 41.92 x 94.01 x 80.91 | 41.91 x 94.01 x 80.91 | 0.0 | +6.7 % | 0.881 |
+| mcm_7833K76 | 7833K76_High-Pressure Precision Flow-Adjustment Valve.STEP | 25.4 x 63.5 x 46.04 | 25.4 x 63.5 x 46.04 | 0.0 | -0.4 % | 0.904 |
+| kf25_ring | 4518K63_Fluoroelastomer Rubber O-Ring for 1 Tube OD Quick-Clamp High-Vacuum Fitting.STEP | 39.16 x 39.16 x 7.98 | 39.17 x 39.17 x 7.98 | 0.0 | +2.7 % | 0.925 |
+| kf25_tee | 4518K21_Quick-Clamp High-Vacuum Fitting.STEP | 39.88 x 69.94 x 100.0 | 39.88 x 69.95 x 100.03 | 0.02 | +0.1 % | 0.987 |
