@@ -1085,6 +1085,17 @@ first does not delay FT-1: its commissioning happens while the shop makes FT-1's
 
 ![The five states](img/cad-progression.png)
 
+**Still open after #363's merge** ([`cad/README.md`](cad/README.md#the-merged-model-363-2026-12-10-the-doser-bridge-the-dumps-glands-and-what-is-still-open)):
+
+- **The frame under MK-09's real 9.67 kg** (not the FEA's 7.14): re-run the structural FEA once #362's pivoted
+  braces are modeled. Scaling alone gives about 53 Hz against the 60 Hz minimum, an upper bound on the drop.
+- **#361's gas findings:** the box at +21.3 mbar while lasing (measure the HEPA's drop first), the gas panel's order
+  (re-plumb G-01 between the regulator and the meter) and the right-wall bulkhead's inside nut (a 7/8 in. crowfoot
+  on a 3/8 in. drive ratchet in the model; measure the real one).
+- **The Ø40 hopper's shutter** (#355, ~$20–40): needed before the Ø40 hopper builds with a pulsed dose. Not designed.
+- **The doser line** (#354, ~$1,000): drawn as FT-1's planned upgrade (`build("FT-1", bed="t3", doser=True)`); buy it
+  once a bench day proves the line tube.
+
 ## 7. Decisions for Sterling
 
 1. FT-0 then FT-1, or straight to FT-1V if below 100 ppm O₂ is required from the start?

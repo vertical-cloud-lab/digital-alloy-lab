@@ -32,6 +32,8 @@ It extends the study in [`../README.md`](../README.md).
 | [`vendor/enclosure-frame/`](vendor/enclosure-frame/README.md) → [`out/ef-checks.md`](out/ef-checks.md), [`out/ef-checks.json`](out/ef-checks.json) | #350: the box, the cube, the T-slot frame, the interlocks and the fan from their makers' STEP files and drawings ([`FIDELITY.md`](vendor/enclosure-frame/FIDELITY.md) grades each part); `ef_checks.py` checks the doors' swings and the tool access to the latches, plate screws and KF clamps |
 | [`ft_render.py`](ft_render.py) → [`../img/cad-*.png`](../img/), [`../img/cad-progression.gif`](../img/cad-progression.gif) | renders |
 | [`vendor/laser-optics/`](vendor/laser-optics/) | #348: the laser source and beam path redrawn from drawings, listing photos and, for the beam dump, its maker's CAD (`lo_parts.py`, used by `ft_model.py` in every state; `lo_parts.py step` → `out/lo-*.step`), each part's grade and source ([`FIDELITY.md`](vendor/laser-optics/FIDELITY.md)), `fetch_sources.py` (URL + sha256 of every drawing, datasheet and photo, fetched to `/tmp`), `lo_render.py` → [`../img/lo-*.png`](../img/) (each part before and after), `lo_mass.py` → [`vendor/laser-optics/out/mass.md`](vendor/laser-optics/out/mass.md) (what MK-09 carries: 9.67 kg, not the FEA's 7.14), and `lo_keepouts.py` → [`vendor/laser-optics/out/keepouts.md`](vendor/laser-optics/out/keepouts.md) (where the head's and the laser's plugs and hoses go, for #352, and the room the laser's back and the fiber take behind the bench: 179 mm), and `lo_vendor_cad.py` → [`vendor/laser-optics/out/vendor_cad.md`](vendor/laser-optics/out/vendor_cad.md) (the dump against Standa's STEP, fetched to `/tmp`: its M8 × 1.25 ports, IoU 0.995) |
+| [`ft_doser.py`](ft_doser.py) | #363: FT-1's planned upgrade, #354's doser line on its fixed bridge, drawn with `build("FT-1", bed="t3", doser=True)` ([below](#the-merged-model-363-2026-12-10-the-doser-bridge-the-dumps-glands-and-what-is-still-open)) |
+| [`out/grades.md`](out/grades.md) | #363: every part the six reconstructions' `FIDELITY.md` files still grade C or D, with why and what would raise it |
 | `out/ft-0.step`, `out/ft-1.step`, `out/ft-1v.step`, `out/ft-1-thorlabs.step` | the machines as STEP assemblies |
 
 ```bash
@@ -63,6 +65,59 @@ PyVista, python-fcl and trimesh.
 ![The five states](../img/cad-progression.png)
 
 ![Each state built up from the one before](../img/cad-progression.gif)
+
+## The merged model (#363, 2026-12-10): the doser bridge, the dump's glands, and what is still open
+
+#363 merged the six subsystem reconstructions (#357, #359, #362, #361, #356, #360) and the two DEM studies (#355,
+#354) into one branch. This is what the merge added for the cross-notes and the recoater, and what it leaves open.
+
+- **The doser line, drawn as FT-1's planned upgrade** ([`ft_doser.py`](ft_doser.py),
+  `build("FT-1", bed="t3", doser=True)`; parts.csv M5, quantity 0 in every state). #354's stepped tube hangs from a
+  load cell on a fixed y bridge, parked at y −73.5 in front of the gas nozzle. The hopper (MK-28a/b) and its vibrator
+  come off the carriage, and the cord hangs from a low arm at z 24–32 that passes under the bridge. #354 stood the
+  bridge's post at the box's front wall, but the merged model has no deck there (it starts at y −77.5) and the 3/8 in.
+  argon feed tube runs along y −88. So the post stands on the deck's front edge (x −82 to −68, y −76 to −64) beside
+  the slide, with a cross-arm at the slide's height. Checked at the lasing park and at both ends of the line (carriage
+  at the dosing park, doser at y ±26): no clashes with the rest of the model and no beam hits. The slide is 5.0 mm from
+  the scanned beam (#354: 5.9). Not drawn: the two NEMA 11 drivers, the NAU7802 and their cables, which need a third
+  hole in the back wall's M8 gland insert or a new gland. #354's recommendation stands: buy it (~$1,000) once a bench
+  day has proved the line tube. Until then MK-28's hopper, pulsed and braked, feeds the first builds.
+- **Pulse-and-brake, the hardware side** (#355): no new part. The vibrator's relay is one of the eight Pi output
+  relays (Phoenix PLC-RSC-24DC/21, one changeover contact, C3; VIBRATOR on GPIO 24). Wired as a brake, the motor sits
+  between the relay's COM and 0 V, with +12 V on NO and 0 V on NC. The released relay then shorts the motor, which
+  stops in 0.09 s instead of coasting for 0.46 s. ftctl's side (the timed pulse, `dose_s` per bed) is in
+  [`../control/`](../control/README.md). **The Ø40's shutter is open** (parts.csv M3s, quantity 0). Braked at 0.15 s,
+  the Ø40's 3.0 mm slot keeps leaking at 78 mg/mm/s, so the Ø40 hopper needs a spring-closed slide under its slot,
+  opened by a small solenoid (~$20–40, not designed), or a narrower slot.
+- **The dump's water lines** (#357's note for the enclosure): two Ø25.5 holes in the box's right wall at y 0 and 115,
+  19 mm above the deck, with M25 IP68 glands (13–18 mm clamping) for S2's 3/8 in. lines (Ø15.9). From FT-0 on, the
+  dump is gone and blanking plugs close them (parts.csv E8). Exhaust bulkhead 1 (y 42–66) is 23 mm from the nearer
+  gland, and nothing near the wall clashes in S2, FT-0 or FT-1.
+- **MK-09 carries 9.67 kg, not 7.14** (#357's note for the frame,
+  [`vendor/laser-optics/FIDELITY.md`](vendor/laser-optics/FIDELITY.md#what-the-head-plate-carries-for-350)): not
+  applied. The structural FEA ([`../analysis/fea/ft_struct.py`](../analysis/fea/ft_struct.py)) still hangs 7.14 kg
+  on MK-09, and its frame doesn't have #362's pivoted braces (80/20 14014 pivots at both ends of the side diagonals
+  and the back knee braces). A re-run needs those modeled in `ft_struct.py` and `ft_joints.py` first. Scaling alone,
+  if the head's mass dominated the first mode, would give 62.0 Hz × √(7.14/9.67) ≈ 53 Hz, under the 60 Hz minimum.
+  That is an upper bound on the drop (the frame's own mass moves too), but it is enough that the FEA should be re-run
+  before the frame is ordered. The head plate's window, the top flange's slot and notch, and the g2 gusset moved from
+  y 15 to 22 are not in fab's MK-09a/d/e yet: their setups need re-posting in FreeCAD CAM.
+- **#361's gas findings**, still open ([`vendor/gas-vacuum/FLOW.md`](vendor/gas-vacuum/FLOW.md)):
+  - *The box sits at +21.3 mbar while lasing* with a clean HEPA, and +22.8 with a loaded one, so no relief fits
+    under E6's +20 mbar and the door's +22. Measure the HEPA element's drop first: it is fast_track's estimate. A
+    low-crack check valve (0.03 psi) brings the box to +14.8, but the CB75's tap to the AO 3000 then falls to +8.4
+    while lasing and +2.0 in dwells, under the analyzer's 6.9 mbar, so the PMP-24 sample pump (G8) would be needed.
+  - *The gas panel's order*: G-01 is drawn after the RMC-104 flowmeter, where it drops about 189 mbar and moves the
+    meter's reading about 10 %. The panel should run regulator, G-01 (G-02's bypass around it), the main needle
+    valve and the RMC-104, G-03's tee, then the feed. To make that change: re-plumb `gv_model.gas_panel()`, then re-run
+    `gv_flow.py`, `ft_checks.py` and `gv_render.py zones`.
+  - *The right-wall bulkhead's inside nut* (1/2 in., a 7/8 in. wrench) is boxed in under the rim's lip. A 7/8 in.
+    crowfoot straight on a 3/8 in. drive ratchet, with no extension, turns it 60° in the model
+    (`gv_probe.py FT-1 "Exhaust bulkhead union 1" --crowfoot --reach=30 --head=32`) if the ratchet's head clears
+    the nut's corners. Measure the real crowfoot and ratchet; a bulkhead union whose inside end is 10 mm longer is
+    the other fix.
+- **Grades:** [`out/grades.md`](out/grades.md) lists every part the six `FIDELITY.md` files still grade C or D (23
+  rows whose worst grade is C, 12 whose worst is D, of 206), with the reason and what would raise each.
 
 ## The enclosure, frame and gantry from their makers' files (#350, 2026-12-10)
 
