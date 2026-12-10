@@ -477,19 +477,19 @@
     {
      "a": "X-VSR20A M8 cable: X-USBDC to the PC",
      "b": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
-     "volume_mm3": 474.4,
+     "volume_mm3": 254.0,
      "why": "plug on the stage's connector"
     },
     {
      "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
      "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
-     "volume_mm3": 491.2,
+     "volume_mm3": 267.2,
      "why": "plug on the stage's connector"
     },
     {
      "a": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
      "b": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
-     "volume_mm3": 415.9,
+     "volume_mm3": 324.0,
      "why": "plug on the stage's 'next' receptacle"
     }
    ],
@@ -967,7 +967,7 @@
     {
      "a": "X-VSR20A M8 cable: X-USBDC to the PC",
      "b": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
-     "volume_mm3": 474.4,
+     "volume_mm3": 254.0,
      "why": "plug on the stage's connector"
     },
     {
@@ -979,13 +979,13 @@
     {
      "a": "Zaber X-LSM100B-E03 knob, M8 receptacles, terminal block, LED",
      "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
-     "volume_mm3": 491.2,
+     "volume_mm3": 267.2,
      "why": "plug on the stage's connector"
     },
     {
      "a": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
      "b": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
-     "volume_mm3": 415.9,
+     "volume_mm3": 324.0,
      "why": "plug on the stage's 'next' receptacle"
     }
    ],
@@ -1450,7 +1450,7 @@
     {
      "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
      "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
-     "volume_mm3": 491.2,
+     "volume_mm3": 267.2,
      "why": "plug on the stage's connector"
     }
    ],
@@ -1629,19 +1629,19 @@
     {
      "a": "X-VSR20A M8 cable: X-USBDC to the PC",
      "b": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
-     "volume_mm3": 474.4,
+     "volume_mm3": 254.0,
      "why": "plug on the stage's connector"
     },
     {
      "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
      "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
-     "volume_mm3": 491.2,
+     "volume_mm3": 267.2,
      "why": "plug on the stage's connector"
     },
     {
      "a": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
      "b": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
-     "volume_mm3": 415.9,
+     "volume_mm3": 324.0,
      "why": "plug on the stage's 'next' receptacle"
     }
    ],
@@ -1962,19 +1962,19 @@
     {
      "a": "X-VSR20A M8 cable: X-USBDC to the PC",
      "b": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
-     "volume_mm3": 474.4,
+     "volume_mm3": 254.0,
      "why": "plug on the stage's connector"
     },
     {
      "a": "Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED",
      "b": "Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101)",
-     "volume_mm3": 491.2,
+     "volume_mm3": 267.2,
      "why": "plug on the stage's connector"
     },
     {
      "a": "Zaber X-VSR20A knob, M8 receptacles, terminal block, LED",
      "b": "X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset",
-     "volume_mm3": 415.9,
+     "volume_mm3": 324.0,
      "why": "plug on the stage's 'next' receptacle"
     }
    ],
@@ -2944,7 +2944,7 @@
    "inside_L": 25.29,
    "vendor_L": null,
    "parts_inside_L": 1.74,
-   "gas_L": 23.55
+   "gas_L": 23.56
   },
   "FT-1V": {
    "inside_L": 23.83,
@@ -2980,7 +2980,7 @@
    "method": "flow purge at 20 L/min",
    "target_ppm": 100,
    "minutes": "9.0 ideal, 18-45 expected",
-   "argon_L": "360-900"
+   "argon_L": "360-901"
   },
   {
    "state": "FT-1V",
@@ -3045,5 +3045,5 @@
    "stage_limit_C": 50.0
   }
  ],
- "runtime_s": 1970
+ "runtime_s": 2160
 }

@@ -68,4 +68,4 @@ Each part that moves with the plate against every part that doesn't; designed co
 | FT-1 | d25 | 0 | Substrate disc Ø24.8 x 6 (MK-29) / Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29): 0.1 at +5; Heater plate Ø24.8 x 24 (MK-29) / Ø25 sleeve in the Ø40 well, flanged under the block, 3 x M3 (MK-29): 0.1 at -10; Piston rod (MK-06) / Rod gland plate, 2 O-rings (MK-07): 0.12 at +5 | yes |
 | FT-1V |  | 0 | Substrate disc Ø39.8 x 6 (MK-05) / Well block, Ø40.00 bore (MK-03): 0.1 at -13; Heater plate Ø39.8 x 24 (MK-04) / Well block, Ø40.00 bore (MK-03): 0.1 at -15; Piston rod, long, for the cube (MK-06) / Rod gland plate, 2 O-rings (MK-07): 0.12 at -15 | yes |
 
-Run time 902.3 s.
+Run time 905.8 s.

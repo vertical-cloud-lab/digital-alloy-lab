@@ -94,6 +94,11 @@ longer.
   over the well block and the substrate (1.5 mm).
 - **The rest of `ft_checks.py`** reads as on the base branch: the beam tube's half-shells come out clean, the door
   opens to 25° (26° with the camera unclipped), and every bed swaps (the T3 block with its holder off).
+- **The stages' small parts** (M8 receptacles, knob, inserts; see FIDELITY.md) were refined before this run. The
+  plugs now sit in hollow receptacles, so their designed contacts shrink (474 to 254 mm³ for the X-USBDC's plug).
+  The X-DC02 plug data was re-derived while the run was going, after it had loaded the old shape. A targeted
+  re-check of that plug in FT-1, FT-1V and on the Ø40 and Ø25 beds found only its designed contact with the stage's
+  connector (164 mm³).
 
 `mp_checks.py` ([`out/mp_checks.md`](out/mp_checks.md)), 31 rows pass:
 

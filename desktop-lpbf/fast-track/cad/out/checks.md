@@ -45,9 +45,9 @@ Designed contacts (FT-1):
 | Cord clamp (MK-28) | Cord-clamp screws, 2 x M2 x 3 button head (MK-28) | 3.6 | M2 in the clamp's taps (hole positions: mp_checks) |
 | Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm) | Vibration motor weight, swept disc Ø18 x 7.2 (clearance) | 942.0 | the weight's own sweep |
 | Zaber X-VSR20A-E01 piston stage | X-VSR20A platform | 1269.4 | the stage's own lift |
-| X-VSR20A M8 cable: X-USBDC to the PC | Zaber X-VSR20A knob, M8 receptacles, terminal block, LED | 474.4 | plug on the stage's connector |
-| Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED | Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101) | 491.2 | plug on the stage's connector |
-| Zaber X-VSR20A knob, M8 receptacles, terminal block, LED | X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset | 415.9 | plug on the stage's 'next' receptacle |
+| X-VSR20A M8 cable: X-USBDC to the PC | Zaber X-VSR20A knob, M8 receptacles, terminal block, LED | 254.0 | plug on the stage's connector |
+| Zaber X-LSM150B-E03 knob, M8 receptacles, terminal block, LED | Recoater M8 cordset plug, right-angle female (Murrelektronik 7000-08101) | 267.2 | plug on the stage's connector |
+| Zaber X-VSR20A knob, M8 receptacles, terminal block, LED | X-VSR20A chain plug: field-wireable M8 male (Murrelektronik 7000-08611) on the recoater cordset | 324.0 | plug on the stage's 'next' receptacle |
 
 **Apertures round the scanned beam** (lens axis at (0, -30); envelope = chief rays from the mirrors, est. 392.9 mm above the bed, to the field, plus the beam's own half-width; the field is the T3 plate's three blanks (104 x 45 mm at (0, 8.5)) in the box states and the Ø40 in the cube and for the Ø40 swapped into FT-1; the last column takes the worst of the CAD's pivot and the process worker's 296-439 mm):
 
@@ -346,7 +346,7 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 | state | inside_L | vendor_L | parts_inside_L | gas_L |
 |---|---|---|---|---|
 | FT-0 | 25.29 | None | 1.21 | 24.08 |
-| FT-1 | 25.29 | None | 1.74 | 23.55 |
+| FT-1 | 25.29 | None | 1.74 | 23.56 |
 | FT-1V | 23.83 | 22.6 | 1.19 | 22.64 |
 
 | state | method | target_ppm | minutes | argon_L |
@@ -354,7 +354,7 @@ Camera (IMX477, 1.55 um pixels; f/2.8; circle of confusion two pixels):
 | FT-0 | flow purge at 20 L/min | 1000 | 6.4 ideal, 13-32 expected | 257-643 |
 | FT-0 | flow purge at 20 L/min | 100 | 9.2 ideal, 18-46 expected | 368-920 |
 | FT-1 | flow purge at 20 L/min | 1000 | 6.3 ideal, 13-31 expected | 252-629 |
-| FT-1 | flow purge at 20 L/min | 100 | 9.0 ideal, 18-45 expected | 360-900 |
+| FT-1 | flow purge at 20 L/min | 100 | 9.0 ideal, 18-45 expected | 360-901 |
 | FT-1V | pump to 1 mbar, backfill argon | 100 | 2 cycles x (2.6 min pump + ~1 min fill) = 7 | 45 |
 | FT-1V | pump to 1 mbar, backfill argon | 10 | 2 cycles x (2.6 min pump + ~1 min fill) = 7 | 45 |
 | FT-1V | pump to 5 mbar, backfill argon | 100 | 2 cycles x (2.0 min pump + ~1 min fill) = 6 | 45 |
@@ -371,4 +371,4 @@ Pump speed (1 L/s effective) and base pressures are estimates; the floor is set 
 | cube (FT-1V) | 0.675 | still air | 25-36 | 61 | 50.0 |
 | cube (FT-1V) | 0.675 | fan | 8-11 | 36 | 50.0 |
 
-Run time 1970 s.
+Run time 2160 s.
