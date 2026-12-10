@@ -900,7 +900,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     y_f = ry[0] - h - P["front_post_gap"] - hp        # front posts: in front of the front rail, on foot brackets
     if four:
         ups = [tslot45((x, ry[1], z_rail_top), "z", z_up_top - z_rail_top) for x in ux]
-        ups += [tslot45((x, y_f, zb + 6.0), "z", z_up_top - zb - 6.0) for x in ux]
+        ups += [tslot45((x, y_f, zb + EFP.FOOT_T), "z", z_up_top - zb - EFP.FOOT_T) for x in ux]
     else:
         ups = [tslot30((x, ry[1], z_rail_top), "z", z_up_top - z_rail_top) for x in ux]
     add("Gantry uprights", comp(ups), C["tslot"], "E4", "frame")
@@ -1047,8 +1047,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         om3 = (T3["ovf_x"][0] + T3["ovf_x"][1]) / 2
         deck = deck.cut(box(om3 - 5.5, om3 + 5.5, cy3 - 31.0, cy3 + 31.0, deck_z0 - 1, deck_z1 + 1))   # the T3 cup: 11 x 62
         sx_, sy_ = EFS.S["studs"][1] / 2, EFS.S["studs"][0] / 2
-        for a in (-1, 1):                                                      # the box's panel studs (#350: 3/8-16
-            for b_ in (-1, 1):                                                 # collar studs, Ø13.1 collar 12.7 tall):
+        for a in (-1, 1):                                                      # the box's front panel studs (#350:
+            for b_ in (-1,):                                                   # 3/8-16, Ø13.1 collar 12.7 tall):
                 xs_, ys_ = xc + a * sx_, yc + b_ * sy_                         # Ø14 through; a clamp cup and nut on top
                 deck = deck.cut(cyl(7.0, (xs_, ys_, deck_z0 - 1), "z", P["deck_t"] + 2))
         add(f"Deck plate, {deck_x1 - deck_x0:g} x {deck_y1 - deck_y0:g} (MK-01)", deck, C["alu"], "MK-01", "cassette")
@@ -1071,7 +1071,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
     lights = light_geometry(state) if (monitoring and mon("MON2")) else {}
     if has_box:
         z0 = L["floor_top"]
-        sag = EFS.saginaw_16el1208sslp()                   # #350: Saginaw's STEP, vendor/enclosure-frame
+        sag = EFS.saginaw_16el1208sslp(EFS.LATCHES, EFS.KEEP_STUDS)   # #350: Saginaw's STEP, vendor/enclosure-frame
         T = V(xc, yc, z0)
         body = sag["body"].translate(T)
         body = body.cut(cyl(10.0, (0, 0, z0 - t - 1), "z", t + 2))                      # rod hole
@@ -1093,33 +1093,36 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         if cam:
             door = door.cut(cyl(14.0, (cam["W"][0], cam["W"][1], L["roof_in"] - 12), "z", 30))
         add("Box door (the lid): window bore, camera port", door, C["ss"], "E1", "enclosure", opacity=0.35)
-        add("Quarter-turn latch SCE-DLSBB: bezel, insert, nut, spring", sag["latch_body"].translate(T), C["ss_dark"],
-            "E1", "enclosure")
-        add("Quarter-turn latch cam (under the flange)", sag["latch_cam"].translate(T), C["ss_dark"], "E1", "enclosure")
+        # #350: Saginaw's latch would sit under the window stack; two of it, moved to the door's front corners
+        add("Quarter-turn latches SCE-DLSBB (2, moved to the door's corners): bezel, insert, nut, spring",
+            sag["latch_body"].translate(T), C["ss_dark"], "E1", "enclosure")
+        add("Quarter-turn latch cams (2, under the flange)", sag["latch_cam"].translate(T), C["ss_dark"], "E1",
+            "enclosure")
         add("Concealed hinges SCE-3918SS (2)", sag["hinges"].translate(T), C["ss_dark"], "E1", "enclosure")
         add("Concealed hinges' L-pins (2)", sag["hinge_pins"].translate(T), C["ss"], "E1", "enclosure")
         add("Concealed hinges' screws (4)", sag["hinge_screws"].translate(T), C["ss_dark"], "E1", "enclosure")
-        add("Panel studs (4): 3/8-16 collar studs on the floor", sag["studs"].translate(T), C["ss_dark"], "E1",
-            "enclosure")
+        add("Panel studs: 3/8-16 collar studs, the front 2 (the back 2 cut off flush: under the stage's ends)",
+            sag["studs"].translate(T), C["ss_dark"], "E1", "enclosure")
         add("Saginaw ground stud on the hinge wall, 1/4 in.", sag["ground_stud_wall"].translate(T), C["ss_dark"], "E1",
             "enclosure")
         add("Box door ground stud, 1/4 in.", sag["ground_stud_door"].translate(T), C["ss_dark"], "E1", "enclosure")
         add("Box door label, 2 x 3 in. (inside)", sag["label"].translate(T), C["white"], "E1", "enclosure")
         # the deck on the panel studs (#350: 3/8-16 collar studs, the collar's top 12.7 off the floor, so 2.7 over the
-        # 10 mm deck): the deck is cleared Ø14 over them and held by a stepped clamp cup and a nut on each
+        # 10 mm deck): the deck is cleared Ø14 over the front two and held by a stepped clamp cup and a nut on each
         sx_, sy_ = EFS.S["studs"][1] / 2, EFS.S["studs"][0] / 2
         zc_ = z0 + EFS.S["stud"][1] + EFS.S["stud"][3]                                   # the collar's top
         cups, nuts = [], []
         for a in (-1, 1):
-            for b_ in (-1, 1):
+            for b_ in (-1,):
                 p_ = (xc + a * sx_, yc + b_ * sy_)
                 cups.append(cyl(15.0, (*p_, L["deck_top"]), "z", zc_ + 3.0 - L["deck_top"]).cut(
                     cyl(7.0, (*p_, L["deck_top"] - 1), "z", zc_ - L["deck_top"] + 1.1)).cut(
                     cyl(5.0, (*p_, zc_), "z", 4.0)))
                 nuts.append(cq.Workplane("XY").polygon(6, 16.5).extrude(8.4).val().translate(V(*p_, zc_ + 3.0)).cut(
                     cyl(4.76, (*p_, zc_ + 2.9), "z", 8.6)))
-        add("Deck clamp cups on the panel studs (4, our turned 6061)", comp(cups), C["alu_dark"], "MK-01", "cassette")
-        add("Stud nuts, 3/8-16 (4)", comp(nuts), C["ss_dark"], "MK-01", "cassette")
+        add("Deck clamp cups on the front panel studs (2, our turned 6061)", comp(cups), C["alu_dark"], "MK-01",
+            "cassette")
+        add("Stud nuts, 3/8-16 (2)", comp(nuts), C["ss_dark"], "MK-01", "cassette")
         # window stack on the thin door: inner clamp ring under it
         W3 = P["win_t3"]
         add(f"Inner clamp ring, Ø{2 * W3['ring_or']:g} (MK-02)",
@@ -1143,7 +1146,8 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         # right = argon in and exhaust at y -60 / +60, z -60; back = the two electrical feedthroughs at x -+60, z -60
         kf = dict(left=[(-60.0, 25.0), (-60.0, 95.0)], right=[(60.0, -60.0), (60.0, 60.0)],
                   back=[(-60.0, 60.0), (60.0, 60.0)])
-        for n_, s_, c_, pid_, g_, op_ in EFP.cube_parts((xc, yc, cz), holes, kf, P["cube_mills"], tilted, _place_axis):
+        for n_, s_, c_, pid_, g_, op_ in EFP.cube_parts((xc, yc, cz), holes, kf, P["cube_mills"], tilted, _place_axis,
+                                                         flat=("top",)):
             add(n_, s_, C[c_], pid_, g_, opacity=op_)
         sx = xc - F / 2 - (pt - bs)                                          # the left plate's flange face
         kf_left = ((yc + 25, cz - 60), (yc + 95, cz - 60))                   # moved clear of the MON2 light port
@@ -1557,7 +1561,7 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         add("120 mm fan blowing on the enclosure", box(fx_ - 30, fx_ - 5, yc + 30, yc + 150, -50, 70), C["black"], "E4",
             "enclosure")
     if cube:
-        fy_ = yc + P["cube_frame"] / 2 + P["cube_plate_t"] - P["cube_boss"]
+        fy_ = yc + P["cube_frame"] / 2 + P["cube_plate_t"]                # the back plate's grips' face (#350)
         cz_ = L["cube_c"]
         add("120 mm fan blowing on the enclosure", box(xc - 60, xc + 60, fy_ + 5, fy_ + 30, cz_ - 5, cz_ + 115), C["black"],
             "E4", "enclosure")
@@ -1589,9 +1593,13 @@ def open_door(parts, state="FT-1", deg=None):
             continue
         if p.name.startswith(DOOR_GROUP):
             sh = p.shape
-            if p.name.startswith("Quarter-turn latch cam"):          # a quarter turn first: the cam off the flange
-                lx, ly = P["deck_c"][0] + EFS.S["latch"][1], P["deck_c"][1] - EFS.S["latch"][0]
-                sh = sh.rotate(V(lx, ly, 0), V(lx, ly, 1), 90)
+            if p.name.startswith("Quarter-turn latch cam"):          # a quarter turn first: the cams off the flange
+                ly = P["deck_c"][1] - EFS.S["latch"][0]
+                cams = []
+                for so in sh.Solids():
+                    lx = min((P["deck_c"][0] + a for a in EFS.LATCHES), key=lambda x_: abs(x_ - so.Center().x))
+                    cams.append(so.rotate(V(lx, ly, 0), V(lx, ly, 1), 90))
+                sh = cq.Compound.makeCompound(cams)
             p = Part(p.name, sh.rotate(V(0, yh, zh), V(1, yh, zh), -deg), p.color, p.pid, p.sub, p.group, p.opacity)
         out.append(p)
     return out

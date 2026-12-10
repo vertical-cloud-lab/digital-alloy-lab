@@ -169,6 +169,28 @@ JOINTS = [
     ("X-LSM carriage", "Zaber X-LSM", "the stage's own carriage"),
     ("Carriage bracket and arm", "X-LSM carriage", "bracket bolted on the carriage"),
     ("Head cables and hoses", "hurrySCAN", "plugs"),
+    # #350: the enclosure-frame subsystem's real parts (vendor/enclosure-frame)
+    ("Quarter-turn latch", "Quarter-turn latch", "the cam on the latch's shaft"),
+    ("Poured-in-place door gasket", "Saginaw", "the bead pressed on the collar's rolled edge, as Saginaw's STEP has it"),
+    ("Concealed hinges", "Concealed hinges", "L-pins and screws in the hinges"),
+    ("Lid interlock", "Lid interlock", "the key in its switch's head"),
+    ("Door interlock", "Door interlock", "the key in its switch's head"),
+    ("Bracket screws", "Drop-in T-nuts", "screws threaded into the T-nuts"),
+    ("Front-post foot screws", "Gantry uprights", "M12 into the post's end tap"),
+    ("Front-post foot screws", "Bench top", "#10 wood screws into the bench"),
+    ("Front-post foot screws", "T-slot base", "M6 into the rail's T-nuts"),
+    ("Front-post feet", "Gantry uprights", "post on its foot"),
+    ("Front-post feet", "T-slot base", "foot bolted to the front base rail"),
+    ("Cube O-rings", "Cube ", "where Ideal Vacuum's assembly P109184 draws it: through the boss's root"),
+    ("Cube O-rings", "Ideal Vacuum 12", "pressed into the frame's lead-in"),
+    ("Door hinge screws", "Cube ", "screws in the plates' 1/4-20 taps"),
+    ("Door hinge screws", "Door hinges", "screws through the leaves"),
+    ("Door quick knobs", "Door quick-knob studs", "the star on its stud"),
+    ("Door quick-knob studs", "Ideal Vacuum 12", "studs in the frame's taps"),
+    ("Cube plate screws", "Ideal Vacuum 12", "screws in the frame's taps"),
+    ("KF-25 bulkhead U-clamps", "Cube ", "#10 screws in the plate's taps"),
+    ("KF-25 bulkhead U-clamps", "KF-25 ports", "the clamp on the flange"),
+    ("KF-25 ports", "Cube ", "the centering ring on the port's face"),
 ]
 
 
@@ -945,8 +967,9 @@ def write_md(res):
           f"Generated from `ft_model.py` with the gantry `P['gantry'] = \"{g}\"`"
           + (" (the g3 frame: the head's far face held from both cross-beams, the default since round 3, 2026-11-28)."
              if g.endswith("_g3") else "."),
-          "The stages are drawn from Zaber's and Thorlabs' STEP files, the box,",
-          "head and lens from their makers' drawings (`ft_vendor.py`, `out/vendor-verify.json`); other bought parts are",
+          "The stages are drawn from Zaber's and Thorlabs' STEP files, the head and lens from their makers' drawings",
+          "(`ft_vendor.py`, `out/vendor-verify.json`), the box, the cube, the T-slot frame and the interlocks from their",
+          "makers' STEP files and drawings (`vendor/enclosure-frame/`, its `FIDELITY.md`); other bought parts are",
           "envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check the maker's drawing'.", ""]
     md += ["## 1. Interference and the beam, by state", "",
            "| State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |",
@@ -998,7 +1021,7 @@ def write_md(res):
                    md_table([{k: v for k, v in r.items() if k != "sweep"} for r in m[g]["nearest"][:6]])]
     for key, lab in (("door", "with the layer camera on its post"), ("door_no_camera", "with the camera unclipped")):
         d = res[key]
-        md += [f"**Box door (FT-1) opened about its hinges, {lab}** (axis est. at y {d['hinge_axis_y']}, "
+        md += [f"**Box door (FT-1) opened about its hinges, {lab}** (the concealed hinges' L-pins, from Saginaw's STEP: y {d['hinge_axis_y']}, "
                f"z {d['hinge_axis_z']}; the beam tube's centre section off): free to **{d['last_free_deg']} deg**, the "
                f"front edge then {d['front_edge_rise_mm']} mm up.", ""]
         if d["first_contact"]:
@@ -1165,27 +1188,32 @@ def front_gap_access(state="FT-0", pitches=(0.0, 30.0, 45.0), dx=4.0, dz=2.0, y0
     return out
 
 
-def cube_door_swing(state="FT-1V", max_deg=90, step=1.0):
-    """FT-1V: the cube's front plate (its door, hinge kit along x at its bottom, as drawn) and the MON3 light on it
-    rotated forward and down about the hinge's axis; the first angle at which they touch a fixed part outside the
-    cube (python-fcl), and what."""
+def cube_door_swing(state="FT-1V", max_deg=120, step=1.0):
+    """FT-1V: the cube's door (#350: hinged on its left edge by two P106868, a vertical pin) swung open with its knobs
+    (undone, studs out) and what rides on it; the first angle at which they touch anything outside the cube
+    (python-fcl), and what. vendor/enclosure-frame/ef_checks.py has the same sweep with the key's exit angle."""
     parts = M.build(state)
-    hb = [p for p in parts if p.name.startswith("Door hinges")][0].shape.BoundingBox()
-    y_h, z_h = (hb.ymin + hb.ymax) / 2, (hb.zmin + hb.zmax) / 2
-    door = [p for p in parts if p.name.startswith(("Cube front plate", "Raking light from -y", "Light port ring and window (MK-21, MON3)"))]
-    statics = [p for p in parts if p not in door and not p.name.startswith(("Ideal Vacuum", "Cube ", "Door hinges", "Door interlock", "Bench top",
-                                                                             "Surface thermocouples"))]
-    pivot = np.array([0.0, y_h, z_h])
+    xc, yc = P["deck_c"]
+    H = P["cube_frame"] / 2
+    px, py = xc - H - 6.35, yc - H - 6.35                   # EFP.door_open's pin
+    door = [p for p in parts if p.name.startswith(("Cube front plate", "Door quick knobs", "Door interlock key",
+                                                   "Raking light from -y", "Light port ring and window (MK-21, MON3)"))]
+    statics = [p for p in parts if p not in door and not p.name.startswith(
+        ("Ideal Vacuum 12", "Door hinges", "Door hinge screws", "Door quick-knob studs", "Cube O-rings", "Bench top",
+         "Surface thermocouples"))]
+    pivot = np.array([px, py, 0.0])
     poses = []
     for k in range(0, int(max_deg / step) + 1):
-        R = _rot_x(math.radians(k * step))                      # the top goes forward (-y) and down
+        a = -math.radians(k * step)                         # the free (right) edge comes out toward -y
+        R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]], float)
         poses.append((k * step, R, pivot - R @ pivot))
-    rows, hits = fcl_sweep(statics, door, poses, "cube door")
+    skip = lambda m, s_: m.name.startswith("Door interlock key") and s_.name.startswith("Door interlock:")  # noqa: E731
+    rows, hits = fcl_sweep(statics, door, poses, "cube door", skip=skip)
     first = None
     if hits:
         a0 = min(h["pose"] for h in hits)
         first = dict(angle_deg=float(a0), contacts=[h for h in hits if h["pose"] == a0][:6])
-    return dict(hinge_axis_y=round(y_h, 1), hinge_axis_z=round(z_h, 1), first_contact=first,
+    return dict(hinge_axis_x=round(px, 1), hinge_axis_y=round(py, 1), axis="z", first_contact=first,
                 last_free_deg=(first["angle_deg"] - step) if first else max_deg)
 
 

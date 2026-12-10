@@ -294,9 +294,8 @@ def plate(bores=(), mill=(), taps_extra=(), kf25=(), grid=True, ribs=True, holes
         body = body.cut(_box(x0, x1, y0, y1, t, R["h"] + 1))
     if holes:
         cb_d, cb_h = PLATE["cbore"]
-        cuts = [_cyl(PLATE["thru"] / 2, (x, y, -1), (0, 0, 1), t + 2) for x, y in PLATE["screws"]]
-        cuts += [_cyl(cb_d / 2, (x, y, t - cb_h), (0, 0, 1), R["h"]) for x, y in PLATE["screws"]]
-        body = body.cut(_comp(cuts))
+        body = body.cut(_comp([_cyl(PLATE["thru"] / 2, (x, y, -1), (0, 0, 1), t + 2) for x, y in PLATE["screws"]]))
+        body = body.cut(_comp([_cyl(cb_d / 2, (x, y, t - cb_h), (0, 0, 1), R["h"]) for x, y in PLATE["screws"]]))
         body = body.cut(_comp([_cyl(PLATE["tap_d"] / 2, (x, y, -0.5), (0, 0, 1), t + 1.0) for x, y in
                                tuple(PLATE["taps"]) + tuple(taps_extra)]))
         if ribs:

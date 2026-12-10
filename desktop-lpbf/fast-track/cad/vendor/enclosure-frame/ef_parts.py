@@ -69,13 +69,15 @@ def kf25_port(axis, sign, c, u, v, stub=30.0):
     return [place(cl, axis, sign, c), place(hd, axis, sign, c)], [place(ring, axis, sign, c), place(fl, axis, sign, c)]
 
 
-def cube_parts(c, holes, kf, mills=None, tilted=None, place_axis=None, opacity=0.45):
+def cube_parts(c, holes, kf, mills=None, tilted=None, place_axis=None, opacity=0.45, flat=()):
     """The FT-1V cube, world. c: the cube's centre; holes: {face: [(u, v, r), ...]} bores in each plate's frame;
     kf: {face: [(u, v), ...]} KF-25 bulkhead ports; mills: {face: [(x0, x1, y0, y1)]} grip and boss mill-offs;
     tilted: {face: [(p, u, r)]} bores along a line of sight (world), cut with place_axis(solid, p, u).
+    flat: faces whose plate is ours, machined to P108171's outline without its grips (the top plate, MK-13: the
+    window ring needs a flat face where P108171 has a grip and its finger pocket).
     Faces: 'top', 'bottom', 'front' (the door), 'back', 'left', 'right'."""
     faces = dict(top=("z", 1), bottom=("z", -1), front=("y", -1), back=("y", 1), left=("x", -1), right=("x", 1))
-    names = dict(top="Cube top plate P108171, bored for the window ring and the camera port (MK-13)",
+    names = dict(top="Cube top plate, ours: P108171's outline without its grips, bored for the window ring and the camera port (MK-13)",
                  bottom="Cube bottom plate P108171, bored for the rod gland (MK-14)",
                  front="Cube front plate P108171 = door (2 x hinge P106868, 4 x knob P107936), light port",
                  back="Cube back plate P108171 (KF-25 bulkhead ports)",
@@ -88,7 +90,7 @@ def cube_parts(c, holes, kf, mills=None, tilted=None, place_axis=None, opacity=0
     oring = EFC.oring()
     rings, screws = [], []
     for f, (ax, sg) in faces.items():
-        p = EFC.plate(bores=holes.get(f, ()), kf25=kf.get(f, ()), mill=mills.get(f, ()))
+        p = EFC.plate(bores=holes.get(f, ()), kf25=kf.get(f, ()), mill=mills.get(f, ()), ribs=f not in flat)
         sh = place(p, ax, sg, c)
         for (p_, u_, r_) in tilted.get(f, ()):
             sh = sh.cut(place_axis(cq.Solid.makeCylinder(r_, 120.0, V(0, 0, -60.0), V(0, 0, 1)), p_, u_))
@@ -183,9 +185,8 @@ def frame_brackets(xc, zb, h, ry, z_rail_top, ux, hp, y_f, z_beam, four=True):
             jts.append(((cx + s * h, ry[0] + h, zb + h), (s, 0, 0), (0, 1, 0), "30-4302"))
             jts.append(((cx + s * h, ry[1] - h, zb + h), (s, 0, 0), (0, -1, 0), "30-4302"))
     if four:
-        for x in ux:                                         # the back posts (45) on the support rail
-            for s in (-1, 1):
-                jts.append(((x + s * hp, ry[1], z_rail_top), (s, 0, 0), (0, 0, 1), "30-4336"))
+        for x, s in ((ux[0], -1), (ux[1], 1)):               # the back posts (45) on the support rail: outside
+            jts.append(((x + s * hp, ry[1], z_rail_top), (s, 0, 0), (0, 0, 1), "30-4336"))   # only (inside, the box)
         for yb in (ry[1], y_f):                              # the cross-beams into the posts, top and bottom
             for x, s in ((ux[0] + hp, 1), (ux[1] - hp, -1)):
                 jts.append(((x, yb, z_beam + h), (s, 0, 0), (0, 0, 1), "30-4302"))
@@ -204,10 +205,13 @@ def frame_brackets(xc, zb, h, ry, z_rail_top, ux, hp, y_f, z_beam, four=True):
             (f"Drop-in T-nuts, 80/20 13117 ({len(nts)})", cq.Compound.makeCompound(nts), "ss_dark", "E4", "frame")]
 
 
-def front_feet(ux, hp, y_f, ry0, h, zb, t=6.0):
-    """Our L feet for the front posts (6 mm 6061, cut and drilled): a plate under the post with an M12 screw up into
-    the post's end tap (45-4545's bore, tapped M12), a leg up the front base rail's face with two M6 button heads into
-    its slot (T-nuts), and two #10 wood screws into the bench (world)."""
+FOOT_T = 9.525      # the front posts' feet, 3/8 in. 6061: under 9.75 so the M6 heads on the leg clear the base
+
+
+def front_feet(ux, hp, y_f, ry0, h, zb, t=FOOT_T):
+    """Our L feet for the front posts (3/8 in. 6061, cut and drilled): a plate under the post with an M12 flat head
+    (countersunk flush underneath) up into the post's end tap (45-4545's bore, tapped M12), a leg up the front base
+    rail's face with two M6 button heads into its slot (T-nuts), and two #10 wood screws into the bench (world)."""
     import ef_tslot as T
     feet, scr = [], []
     for x in ux:
@@ -215,18 +219,19 @@ def front_feet(ux, hp, y_f, ry0, h, zb, t=6.0):
         leg = cq.Solid.makeBox(2 * hp + 20, t, 2 * h - t, V(x - hp - 10, ry0 - h - t, zb + t))
         f = base.fuse(leg)
         f = f.cut(cq.Solid.makeCylinder(6.6, t + 2, V(x, y_f, zb - 1)))                  # M12 clearance
+        f = f.cut(cq.Solid.makeCone(12.5, 6.5, 6.0, V(x, y_f, zb - 0.01), V(0, 0, 1)))  # 90 deg countersink (DIN 7991)
         for dx in (-hp + 2, hp - 2):
             f = f.cut(cq.Solid.makeCylinder(3.4, t + 2, V(x + dx, ry0 - h - t - 1, zb + h), V(0, 1, 0)))
             f = f.cut(cq.Solid.makeCylinder(2.6, t + 2, V(x + dx, y_f - hp - 2, zb - 1)))
         feet.append(f)
-        scr.append(cq.Solid.makeCylinder(9.0, 12.0, V(x, y_f, zb - 0.01), V(0, 0, -1)).fuse(
-            cq.Solid.makeCylinder(6.0, 25.0, V(x, y_f, zb - 0.01))))                        # M12 SHCS (head in the bench)
+        scr.append(cq.Solid.makeCone(12.0, 6.0, 6.0, V(x, y_f, zb + 0.2), V(0, 0, 1)).fuse(
+            cq.Solid.makeCylinder(6.0, 30.0, V(x, y_f, zb + 0.2))))                       # M12 x 30 flat head, flush
         for dx in (-hp + 2, hp - 2):
             sh = T.bhcs_m6().rotate(V(0, 0, 0), V(1, 0, 0), 90).translate(V(x + dx, ry0 - h - t, zb + h))
             scr.append(sh)
             scr.append(cq.Solid.makeCylinder(4.2, 2.6, V(x + dx, y_f - hp - 2, zb + t)).fuse(
                 cq.Solid.makeCylinder(2.4, 25.0, V(x + dx, y_f - hp - 2, zb + t - 25.0))))   # #10 pan-head wood screw
-    return [("Front-post feet: 6 mm 6061 L, M12 into the post's end tap, M6 into the rail's slot (2)",
+    return [("Front-post feet: 3/8 in. 6061 L, M12 into the post's end tap, M6 into the rail's slot (2)",
              cq.Compound.makeCompound(feet), "alu_dark", "E4", "frame"),
-            ("Front-post foot screws: M12 SHCS, M6 button heads, #10 wood screws", cq.Compound.makeCompound(scr),
+            ("Front-post foot screws: M12 flat heads, M6 button heads, #10 wood screws", cq.Compound.makeCompound(scr),
              "ss_dark", "E4", "frame")]

@@ -90,8 +90,8 @@ def body():
     return b
 
 
-def door():
-    """The formed door pan with its latch cutout, closed."""
+def door(latches=()):
+    """The formed door pan with its latch cutout (and ours for latches moved along the edge: their y), closed."""
     x0, x1, L = S["door"]
     z0, z1 = S["door_z"]
     t = S["t"]
@@ -102,9 +102,11 @@ def door():
         .fillet(ri).val()
     d = out.cut(inn)
     a, r = S["latch_cut"]
-    cut = cq.Workplane("XY", origin=(S["latch"][0], S["latch"][1], z1 - t - 1)).rect(a, a).extrude(t + 2) \
-        .edges("|Z").fillet(r).val()
-    return d.cut(cut)
+    for ly in (S["latch"][1],) + tuple(latches):
+        cut = cq.Workplane("XY", origin=(S["latch"][0], ly, z1 - t - 1)).rect(a, a).extrude(t + 2) \
+            .edges("|Z").fillet(r).val()
+        d = d.cut(cut)
+    return d
 
 
 def gasket():
@@ -118,17 +120,19 @@ def gasket():
     return ring
 
 
-def latch():
+def latch(ly=None):
     """SCE-DLSBB slotted quarter-turn latch, closed: bezel on the door, insert, nut, spring and the cam under the
-    flange. Each piece is drawn as its measured outline (bezel and insert round, the cam a hooked bar)."""
-    lx, ly = S["latch"]
+    flange. Each piece is drawn as its measured outline (bezel and insert round, the cam a hooked bar). ly: moved along
+    the latch edge (Saginaw's place: 0)."""
+    lx, ly = S["latch"][0], S["latch"][1] if ly is None else ly
     bez = _cyl(14.0, (lx, ly, 128.73), (0, 0, 1), 4.0)
     bez = bez.cut(_box(lx - 1.0, lx + 1.0, ly - 7.0, ly + 7.0, 130.73, 133.0))         # the screwdriver slot
     ins = _box(lx - 8.0, lx + 8.0, ly - 8.0, ly + 8.0, 107.03, 128.73)
     nut = _cyl(15.6, (lx, ly, 121.05), (0, 0, 1), 5.0)
     spr = _cyl(6.75, (lx, ly, 99.08), (0, 0, 1), 15.5)
-    cam = _fuse([_box(79.62, 103.0, -10.2, 10.2, 104.8, 111.15), _box(101.0, 133.11, -10.2, 10.2, 94.8, 98.8),
-                 _box(101.0, 108.0, -10.2, 10.2, 94.8, 106.0)])
+    cam = _fuse([_box(79.62, 103.0, ly - 10.2, ly + 10.2, 104.8, 111.15),
+                 _box(101.0, 133.11, ly - 10.2, ly + 10.2, 94.8, 98.8),
+                 _box(101.0, 108.0, ly - 10.2, ly + 10.2, 94.8, 106.0)])
     return _fuse([bez, ins, nut, spr]), cam
 
 
@@ -157,17 +161,18 @@ def hinge(sy):
     return _fuse(pcs), pin, _fuse(scr)
 
 
-def studs():
+def studs(keep=(0, 1, 2, 3)):
     """3/8-16 collar studs welded to the back's inside: a 8.4 mm neck, a 13.1 mm collar whose top is 12.7 mm (0.50 in.)
     off the back (the subpanel's seat), and 15.87 mm of thread above it."""
     sx, sy = S["studs"]
     nd, nh, cd, ch, td, th = S["stud"]
     out = []
-    for a in (-1, 1):
-        for b in (-1, 1):
-            x, y = a * sx / 2, b * sy / 2
-            out.append(_fuse([_cyl(nd / 2, (x, y, Z_FLOOR), (0, 0, 1), nh + 0.01), _cyl(cd / 2, (x, y, Z_FLOOR + nh), (0, 0, 1), ch),
-                              _cyl(td / 2, (x, y, Z_FLOOR + nh + ch - 0.01), (0, 0, 1), th + 0.01)]))
+    for k, (a, b) in enumerate(((-1, -1), (-1, 1), (1, -1), (1, 1))):
+        if k not in keep:
+            continue
+        x, y = a * sx / 2, b * sy / 2
+        out.append(_fuse([_cyl(nd / 2, (x, y, Z_FLOOR), (0, 0, 1), nh + 0.01), _cyl(cd / 2, (x, y, Z_FLOOR + nh), (0, 0, 1), ch),
+                          _cyl(td / 2, (x, y, Z_FLOOR + nh + ch - 0.01), (0, 0, 1), th + 0.01)]))
     return out
 
 
@@ -191,16 +196,19 @@ def to_model(shape):
     return shape.rotate(V(0, 0, 0), V(0, 0, 1), -90).translate(V(0, 0, -Z_FLOOR))
 
 
-def saginaw_16el1208sslp():
+def saginaw_16el1208sslp(latches=None, keep_studs=(0, 1, 2, 3)):
     """Drop-in for ft_vendor.saginaw_16el1208sslp(): the same keys, the real geometry, plus the parts the old builder
-    did not draw. Lengths in the model's frame."""
-    lb, cam = latch()
+    did not draw. Lengths in the model's frame. latches: the latches' places along the latch edge (STEP y; None:
+    Saginaw's one in the middle); keep_studs: which of the four panel studs stay (STEP order (-x,-y), (-x,+y), (+x,-y),
+    (+x,+y))."""
+    ls = [latch(ly) for ly in (latches or (S["latch"][1],))]
+    lb, cam = _fuse([x[0] for x in ls]), _fuse([x[1] for x in ls])
     hs = [hinge(sy) for sy in (-1, 1)]
     g1, g2 = ground_studs()
     t = S["t"]
-    d = dict(body=body(), gasket=gasket(), door=door(), latch=lb.fuse(cam), latch_body=lb, latch_cam=cam,
+    d = dict(body=body(), gasket=gasket(), door=door(latches or ()), latch=lb.fuse(cam), latch_body=lb, latch_cam=cam,
              hinges=_fuse([h[0] for h in hs]), hinge_pins=_fuse([h[1] for h in hs]),
-             hinge_screws=_fuse([h[2] for h in hs]), studs=_fuse(studs()), ground_studs=g1.fuse(g2),
+             hinge_screws=_fuse([h[2] for h in hs]), studs=_fuse(studs(keep_studs)), ground_studs=g1.fuse(g2),
              ground_stud_door=g1, ground_stud_wall=g2, label=label())
     d = {k: to_model(v) for k, v in d.items()}
     zf = -Z_FLOOR
@@ -214,3 +222,8 @@ def saginaw_16el1208sslp():
 
 LID_IN = S["door_z"][1] - S["t"] - Z_FLOOR        # 226.52: the door's inner face over the inside floor
 HINGE_PIN = (S["W"] / 2 - 9.4, 117.6 - Z_FLOOR)   # (y, z) of the L-pins' axis in the model's frame (along x)
+# Ours (#350): Saginaw's one latch sits 88 mm off the box's centre line, which on our layout is 44 mm from the window's
+# centre, under the window stack and inside the door's window bore; two of the same latch at the door's front corners,
+# +-120 mm along the edge (STEP y), clear it. The two back panel studs sit under the X-LSM150B's ends: cut off flush.
+LATCHES = (-120.0, 120.0)
+KEEP_STUDS = (2, 3)                                # the front pair in the model's frame (STEP x > 0: the latch side)
