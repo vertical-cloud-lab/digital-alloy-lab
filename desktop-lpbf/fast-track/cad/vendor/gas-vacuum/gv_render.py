@@ -7,7 +7,7 @@ bench and gantry faint behind. Then every part on its own, with its grade (FIDEL
     git worktree add /tmp/gvbase 99c41ed5            # PR #294's head when this branch started
     python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py cache /tmp/gvbase    # -> /tmp/gvcache/<state>/
     xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py
-    # -> desktop-lpbf/fast-track/img/gas-vacuum/before-after-*.png, parts-*.png, exploded-exhaust-ft-1.png
+    # -> desktop-lpbf/fast-track/img/gas-vacuum/before-after-*.png, parts-*.png, exploded-*.png
 """
 from __future__ import annotations
 
@@ -266,31 +266,65 @@ def _label(nm):
     return "hex nipple, 3/4 x 1/2 MNPT (50785K class)" if "hex reducing nipple" in nm else pn
 
 
-def exploded(state="FT-1", f=2.3):
+def _exploded(state, pick, f, extra, label, file, title, sub, view=(1.0, -1.3, 0.75), zoom=1.05):
+    """Each picked part (whole, as placed) moved away from their common center by (f - 1) times its offset, plus
+    extra(body name) for single bodies (the HEPA's lid and element)."""
     M.build(state)
-    rows = [(nm, s, c) for lay in GV.LAST for nm, s, c, *_ in lay.rows if nm.startswith(EXPLODE)]
-    ctr = {nm: np.array(s.BoundingBox().center.toTuple()) for nm, s, _ in rows}
+    color = {nm: c for lay in GV.LAST for nm, _, c, *_ in lay.rows}
+    items = [(lb, gp.parts(lb)) for lay in GV.LAST for lb, gp in lay.gps if pick(lb)]
+    items += [(lb, [(lb, r.shape, color[lb])]) for lay in GV.LAST for lb, r in lay.routes if pick(lb)]
+    ctr = {lb: np.array(cq.Compound.makeCompound([b[1] for b in bodies]).BoundingBox().center.toTuple())
+           for lb, bodies in items}
     c0 = np.mean(list(ctr.values()), axis=0)
-    parts, pts, labels = [], [], []
-    for nm, s, c in rows:
-        d = (ctr[nm] - c0) * (f - 1)
-        d = d + np.array([next((v for k, v in HEPA_OUT.items() if nm.endswith(": " + k)), 0.0), 0.0, 0.0])
-        parts.append(Part(nm, s.translate(cq.Vector(*d)), c))
-        if not nm.endswith(": bail clips"):
-            pts.append(ctr[nm] + d)
-            labels.append(_label(nm))
+    parts, pts, labels, seen = [], [], [], set()
+    for lb, bodies in items:
+        for nm, s, c in bodies:
+            d = (ctr[lb] - c0) * (f - 1) + np.array(extra(nm))
+            parts.append(Part(nm, s.translate(cq.Vector(*d)), c))
+            if label(nm) and label(nm) not in seen:
+                seen.add(label(nm))
+                pts.append(np.array(s.BoundingBox().center.toTuple()) + d)
+                labels.append(label(nm))
     pl = R.plotter((1200, 860))
     R.add_parts(pl, parts)
     pl.add_point_labels(np.array(pts), labels, font_size=15, point_size=0, shape_opacity=0.75, always_visible=True,
                         text_color="white", shape_color="#26323f", margin=4)
-    pl.view_vector((1.0, -1.3, 0.75), viewup=(0, 0, 1))
+    pl.view_vector(view, viewup=(0, 0, 1))
     pl.reset_camera()
-    pl.camera.zoom(1.05)
-    img = R.caption(R.shot(pl), f"{state}: the exhaust train outside the box, exploded",
-                    "flow: both 1/2 in. lines into the tee's run, down its branch through the CB75 (flow down) and the "
-                    "hex nipple into the HEPA's side port; the element out through the lid's end")
-    Image.fromarray(img).save(IMG / "exploded-exhaust-ft-1.png", optimize=True)
-    print("wrote exploded-exhaust-ft-1.png", len(parts), "parts", flush=True)
+    pl.camera.zoom(zoom)
+    Image.fromarray(R.caption(R.shot(pl), title, sub)).save(IMG / file, optimize=True)
+    print("wrote", file, len(parts), "parts", flush=True)
+
+
+def exploded(state="FT-1", f=2.3):
+    _exploded(state, lambda nm: nm.startswith(EXPLODE), f,
+              lambda nm: (next((v for k, v in HEPA_OUT.items() if nm.endswith(": " + k)), 0.0), 0.0, 0.0),
+              lambda nm: None if nm.endswith(": bail clips") else _label(nm), "exploded-exhaust-ft-1.png",
+              f"{state}: the exhaust train outside the box, exploded",
+              "flow: both 1/2 in. lines into the tee's run, down its branch through the CB75 (flow down) and the "
+              "hex nipple into the HEPA's side port; the element out through the lid's end")
+
+
+VAC = ("FT-1V pump nipple", "FT-1V pump line", "FT-1V pump valve on", "FT-1V pump isolation", "FT-1V gauge",
+       "FT-1V Pirani")
+
+
+def _vac_label(nm):
+    """One label a part (its part number), none on the rings and clamps."""
+    if any(w in nm for w in ("centering ring", "wing-nut clamp", "KF16 joint")):
+        return None
+    m = re.findall(r"\(([^()]*)\)", nm)
+    pn = m[-1].replace("McMaster ", "").replace("Ideal Vacuum ", "") if m else nm.split(",")[0]
+    return {"class": "KF25 full nipple, 4 in.", "P101227": "KF25-KF16 reducer (P101227)"}.get(pn, pn)
+
+
+def exploded_vacuum(state="FT-1V", f=2.6):
+    _exploded(state, lambda nm: nm.startswith(VAC), f,
+              lambda nm: (0.0, 0.0, 55.0) if nm.endswith("wing-nut clamp") or "KF16 joint" in nm else (0.0, 0.0, 0.0),
+              _vac_label, "exploded-vacuum-ft-1v.png", f"{state}: the pump line and the gauge on the cube's left plate, "
+              "exploded", "from the plate (right) outward: KF25 ring and clamp (lifted), 4 in. nipple, ring and clamp, "
+              "4123K45 (on to the bellows); and KF25 ring and clamp, KF25-KF16 reducer, KF16 joint, PVG-500",
+              view=(-0.25, -1.0, 0.5), zoom=0.9)
 
 
 def main():
@@ -310,6 +344,7 @@ def main():
         sheets()
     if "exploded" in what:
         exploded()
+        exploded_vacuum()
 
 
 if __name__ == "__main__":
