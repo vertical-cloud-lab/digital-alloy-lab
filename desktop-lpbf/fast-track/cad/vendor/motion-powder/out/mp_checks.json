@@ -1,0 +1,639 @@
+{
+ "holes": [
+  {
+   "what": "deck M3 taps (fab lsm_base_taps) vs X-LSM150B-E03's base slots (STEP: \u00d83.6, ends 2.75 apart)",
+   "rows": [
+    {
+     "at": [
+      -82.53,
+      -10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      -82.53,
+      10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      -22.53,
+      -10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      -22.53,
+      10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      37.47,
+      -10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      37.47,
+      10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      97.47,
+      -10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      97.47,
+      10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    }
+   ],
+   "worst": 1.375,
+   "ok": true,
+   "note": "the taps sit at the slots' +x end arcs (1.375 off center): they fit, with no room to adjust toward +x"
+  },
+  {
+   "what": "deck M3 taps (fab lsm_base_taps) vs X-LSM100B-E03's base slots (STEP: \u00d83.6, ends 2.75 apart)",
+   "rows": [
+    {
+     "at": [
+      -67.92,
+      -10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      -67.92,
+      10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      -27.92,
+      -10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      -27.92,
+      10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      32.08,
+      -10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      32.08,
+      10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      72.08,
+      -10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    },
+    {
+     "at": [
+      72.08,
+      10.0
+     ],
+     "from_slot_center": [
+      1.375,
+      0.0
+     ],
+     "in_slot": true
+    }
+   ],
+   "worst": 1.375,
+   "ok": true,
+   "note": "the taps sit at the slots' +x end arcs (1.375 off center): they fit, with no room to adjust toward +x"
+  },
+  {
+   "what": "MK-28e's c'bores vs the X-LSM150B-E03 carriage's taps (STEP)",
+   "rows": [
+    {
+     "at": [
+      -15.0,
+      5.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      -15.0,
+      15.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      15.0,
+      5.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      15.0,
+      15.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    }
+   ],
+   "worst": 0.0,
+   "ok": true
+  },
+  {
+   "what": "MK-08e's c'bores vs the X-LSM150B-E03 carriage's taps (STEP)",
+   "rows": [
+    {
+     "at": [
+      -15.0,
+      -5.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      -15.0,
+      15.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      15.0,
+      -5.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      15.0,
+      15.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    }
+   ],
+   "worst": 0.0,
+   "ok": true
+  },
+  {
+   "what": "MK-28e's c'bores vs the X-LSM100B-E03 carriage's taps (STEP)",
+   "rows": [
+    {
+     "at": [
+      -15.0,
+      5.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      -15.0,
+      15.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      15.0,
+      5.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      15.0,
+      15.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    }
+   ],
+   "worst": 0.0,
+   "ok": true
+  },
+  {
+   "what": "MK-08e's c'bores vs the X-LSM100B-E03 carriage's taps (STEP)",
+   "rows": [
+    {
+     "at": [
+      -15.0,
+      -5.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      -15.0,
+      15.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      15.0,
+      -5.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    },
+    {
+     "at": [
+      15.0,
+      15.0,
+      21.0
+     ],
+     "offset": 0.0,
+     "hole_d": 2.5,
+     "into": "carriage"
+    }
+   ],
+   "worst": 0.0,
+   "ok": true
+  },
+  {
+   "what": "MK-15b's 4 x M6 taps vs the X-VSR20A's base holes (STEP)",
+   "rows": [
+    {
+     "at": [
+      -25.0,
+      -25.0
+     ],
+     "offset": 0.0,
+     "hole": true
+    },
+    {
+     "at": [
+      -25.0,
+      25.0
+     ],
+     "offset": 0.0,
+     "hole": true
+    },
+    {
+     "at": [
+      25.0,
+      -25.0
+     ],
+     "offset": 50.0,
+     "hole": false
+    },
+    {
+     "at": [
+      25.0,
+      25.0
+     ],
+     "offset": 0.0,
+     "hole": true
+    }
+   ],
+   "worst": 50.0,
+   "ok": false,
+   "note": "the stage has M6 clearance holes at 3 corners of the 50 mm square only (and a 1/4-20 set on 2 in. at the same 3): the riser's tap at the stage's +x -y corner gets no screw; 3 x M6 hold the stage"
+  },
+  {
+   "what": "MK-15c's 4 x M6 vs the X-VSR20A platform's taps (STEP)",
+   "rows": [
+    {
+     "at": [
+      -25.0,
+      -12.5,
+      73.0
+     ],
+     "offset": 0.0,
+     "hole_d": 5.0,
+     "into": "platform"
+    },
+    {
+     "at": [
+      -25.0,
+      12.5,
+      73.0
+     ],
+     "offset": 0.0,
+     "hole_d": 5.0,
+     "into": "platform"
+    },
+    {
+     "at": [
+      25.0,
+      -12.5,
+      73.0
+     ],
+     "offset": 0.0,
+     "hole_d": 5.0,
+     "into": "platform"
+    },
+    {
+     "at": [
+      25.0,
+      12.5,
+      73.0
+     ],
+     "offset": 0.0,
+     "hole_d": 5.0,
+     "into": "platform"
+    }
+   ],
+   "worst": 0.0,
+   "ok": true
+  },
+  {
+   "what": "MK-28 hopper (as drawn): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
+   "clamp_offset": 0.0,
+   "arm_offset": 0.79,
+   "rivet_x": [
+    12.5,
+    10.92
+   ],
+   "nests": false,
+   "inside_length": 58.58,
+   "ok": false
+  },
+  {
+   "what": "MK-28 hopper (corrected): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
+   "clamp_offset": 0.0,
+   "arm_offset": 0.0,
+   "rivet_x": [
+    10.92,
+    10.92
+   ],
+   "nests": true,
+   "inside_length": 57.0,
+   "ok": true
+  },
+  {
+   "what": "MK-08 hopper (as drawn): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
+   "clamp_offset": 3.0,
+   "arm_offset": 0.79,
+   "rivet_x": [
+    7.5,
+    5.92
+   ],
+   "nests": false,
+   "inside_length": 47.58,
+   "ok": false
+  },
+  {
+   "what": "MK-08 hopper (corrected): clamp M2 vs wall A, arm M3 vs the end wall, rivets, nesting",
+   "clamp_offset": 3.0,
+   "arm_offset": 0.0,
+   "rivet_x": [
+    5.92,
+    5.92
+   ],
+   "nests": true,
+   "inside_length": 46.0,
+   "ok": false
+  }
+ ],
+ "cables": [
+  {
+   "state": "FT-1",
+   "bed": "t3",
+   "hx": -69.95,
+   "loop_R": 30.0,
+   "loop_need": 30.0,
+   "motor_least": 15.0,
+   "motor_fixed_need": 15.0,
+   "motor_len": 574,
+   "m8_least": 25.0,
+   "m8_need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "t3",
+   "hx": 6.25,
+   "loop_R": 30.0,
+   "loop_need": 30.0,
+   "motor_least": 15.0,
+   "motor_fixed_need": 15.0,
+   "motor_len": 574,
+   "m8_least": 25.0,
+   "m8_need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "t3",
+   "hx": 82.45,
+   "loop_R": 30.0,
+   "loop_need": 30.0,
+   "motor_least": 15.0,
+   "motor_fixed_need": 15.0,
+   "motor_len": 574,
+   "m8_least": 25.0,
+   "m8_need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "d40",
+   "hx": -69.95,
+   "loop_R": 33.9,
+   "loop_need": 30.0,
+   "motor_least": 15.0,
+   "motor_fixed_need": 15.0,
+   "motor_len": 538,
+   "m8_least": 25.0,
+   "m8_need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "d40",
+   "hx": 6.25,
+   "loop_R": 33.9,
+   "loop_need": 30.0,
+   "motor_least": 15.0,
+   "motor_fixed_need": 15.0,
+   "motor_len": 538,
+   "m8_least": 25.0,
+   "m8_need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1",
+   "bed": "d40",
+   "hx": 82.45,
+   "loop_R": 33.9,
+   "loop_need": 30.0,
+   "motor_least": 15.0,
+   "motor_fixed_need": 15.0,
+   "motor_len": 538,
+   "m8_least": 25.0,
+   "m8_need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1V",
+   "bed": null,
+   "hx": -45.8,
+   "loop_R": 33.9,
+   "loop_need": 30.0,
+   "motor_least": 15.0,
+   "motor_fixed_need": 15.0,
+   "motor_len": 414,
+   "m8_least": 25.0,
+   "m8_need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1V",
+   "bed": null,
+   "hx": 5.0,
+   "loop_R": 33.9,
+   "loop_need": 30.0,
+   "motor_least": 15.0,
+   "motor_fixed_need": 15.0,
+   "motor_len": 414,
+   "m8_least": 25.0,
+   "m8_need": 22.5,
+   "ok": true
+  },
+  {
+   "state": "FT-1V",
+   "bed": null,
+   "hx": 55.8,
+   "loop_R": 33.9,
+   "loop_need": 30.0,
+   "motor_least": 15.0,
+   "motor_fixed_need": 15.0,
+   "motor_len": 414,
+   "m8_least": 25.0,
+   "m8_need": 22.5,
+   "ok": true
+  }
+ ],
+ "run_s": 30.7
+}

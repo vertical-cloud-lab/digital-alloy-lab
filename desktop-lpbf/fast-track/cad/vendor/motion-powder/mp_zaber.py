@@ -54,8 +54,8 @@ def role_of(key, rec):
         if "carriage" in p:
             return "carriage"
         if "base" in p:
-            return ("channel" if v > 40000 else "end cap" if 6000 < v < 7000 else "motor-end plate" if 4000 < v < 5000
-                    else "lead screw" if 2500 < v < 3200 else "screw")
+            return ("channel" if v > 30000 else "end cap" if 6000 < v < 7000 else "motor-end plate" if 4000 < v < 5000
+                    else "lead screw" if 2000 < v < 3200 else "screw")
         if v > 40000:
             return "controller housing"
     elif key == "x_vsr20a":
@@ -176,13 +176,15 @@ def _v(p):
 
 
 def bent_path(points, r_bend, seg_deg=15.0):
-    """The waypoints with each interior corner replaced by a tangent arc of radius r_bend, or less where the legs are
-    too short: a leg shared by two corners is split between them in proportion to what each needs. Returns (points,
-    [radius used at each corner])."""
+    """The waypoints with each interior corner replaced by a tangent arc of radius r_bend (one value, or one per
+    corner), or less where the legs are too short: a leg shared by two corners is split between them in proportion to
+    what each needs. Returns (points, [radius used at each corner])."""
     pts = [_v(p) for p in points]
     pts = [p for i, p in enumerate(pts) if i == 0 or (p - pts[i - 1]).Length > 1e-6]
     n = len(pts)
-    need = [0.0] * n                                   # tangent length each corner needs for r_bend
+    rb = list(r_bend) if isinstance(r_bend, (list, tuple)) else [r_bend] * max(n - 2, 0)
+    rb = [None] + rb + [None]                          # rb[i]: the radius wanted at corner i
+    need = [0.0] * n                                   # tangent length each corner needs for its radius
     geo = [None] * n
     for i in range(1, n - 1):
         u, w = (pts[i - 1] - pts[i]), (pts[i + 1] - pts[i])
@@ -190,7 +192,7 @@ def bent_path(points, r_bend, seg_deg=15.0):
         theta = math.acos(max(-1.0, min(1.0, u.dot(w))))
         if math.pi - theta < math.radians(1.0):
             continue
-        need[i] = r_bend / math.tan(theta / 2)
+        need[i] = rb[i] / math.tan(theta / 2)
         geo[i] = (u, w, theta)
     out = [pts[0]]
     radii = []
@@ -219,22 +221,68 @@ def bent_path(points, r_bend, seg_deg=15.0):
     return out, radii
 
 
+def _path_edges(points, r_bend):
+    """Lines and true tangent arcs along the waypoints (bent_path's corners as arcs). Returns (edges, radii, length)."""
+    pts, radii = bent_path(points, r_bend, seg_deg=1e9)       # each corner as p1, its mid point, p2
+    edges, L = [], 0.0
+    seq = []                                                   # ("L", a, b) or ("A", a, m, b)
+    cur = pts[0]
+    j = 1
+    while j < len(pts):
+        p = pts[j]
+        # an arc is three consecutive points that are not collinear with the straight legs: detect by look-ahead
+        if j + 1 < len(pts) and _is_arc(cur, p, pts[j + 1]):
+            seq.append(("A", cur, p, pts[j + 1]))
+            cur = pts[j + 1]
+            j += 2
+        else:
+            seq.append(("L", cur, p))
+            cur = p
+            j += 1
+    for it in seq:
+        if it[0] == "L":
+            if (it[2] - it[1]).Length > 1e-4:
+                edges.append(cq.Edge.makeLine(it[1], it[2]))
+                L += (it[2] - it[1]).Length
+        else:
+            e = cq.Edge.makeThreePointArc(it[1], it[2], it[3])
+            edges.append(e)
+            L += e.Length()
+    return edges, radii, L
+
+
+def _is_arc(a, m, b):
+    """three points of one corner's arc (bent_path with one segment emits p1, pm, p2 with |p1 - pm| = |pm - p2|)"""
+    u, w = m - a, b - m
+    if u.Length < 1e-6 or w.Length < 1e-6:
+        return False
+    return abs(u.Length - w.Length) < 1e-6 * max(1.0, u.Length) and u.normalized().dot(w.normalized()) < 0.999999
+
+
 def cable(points, d, r_bend):
-    """A cable of diameter d along the waypoints with bends of r_bend (or less where it can't fit). Returns
-    (shape, least bend radius used, path length)."""
-    pts, radii = bent_path(points, r_bend)
-    r = d / 2
-    parts = []
-    L = 0.0
-    for a, b in zip(pts[:-1], pts[1:]):
-        dv = b - a
-        if dv.Length < 1e-6:
-            continue
-        L += dv.Length
-        parts.append(cq.Solid.makeCylinder(r, dv.Length, a, dv.normalized()))
-    for p in pts[1:-1]:
-        parts.append(cq.Solid.makeSphere(r, p, V(0, 0, 1), -90, 90, 360))
-    return _comp(parts), (min(radii) if radii else float("inf")), L
+    """A cable of diameter d along the waypoints with bends of r_bend (one value or one per corner; less where it can't
+    fit), swept as one solid. Returns (shape, least bend radius used, path length)."""
+    edges, radii, L = _path_edges(points, r_bend)
+    path = cq.Wire.assembleEdges(edges)
+    e0 = edges[0]
+    start = e0.startPoint()
+    tan = e0.tangentAt(0)
+    prof = cq.Wire.makeCircle(d / 2, start, tan)
+    try:
+        sh = cq.Solid.sweep(prof, [], path, True, False, None, "right")
+        if not sh.isValid():
+            raise ValueError("invalid sweep")
+    except Exception:  # noqa: BLE001  (fall back to cylinders and spheres)
+        pts, _ = bent_path(points, r_bend)
+        parts = []
+        for a, b in zip(pts[:-1], pts[1:]):
+            dv = b - a
+            if dv.Length > 1e-6:
+                parts.append(cq.Solid.makeCylinder(d / 2, dv.Length, a, dv.normalized()))
+        for p_ in pts[1:-1]:
+            parts.append(cq.Solid.makeSphere(d / 2, p_, V(0, 0, 1), -90, 90, 360))
+        sh = _comp(parts)
+    return sh, (min(radii) if radii else float("inf")), L
 
 
 @functools.lru_cache(maxsize=None)

@@ -36,11 +36,12 @@ import mp_zaber as Z  # noqa: E402
 V = cq.Vector
 ENABLED = os.environ.get("FT_MP_HIFI", "1") != "0"
 LOG: list[dict] = []
+LAST_CTX: dict = {}                # the last upgrade()'s numbers (cable bends, hopper report), for mp_checks
 
 # the recoater cordset leaves the X-LSM150B's "prev" receptacle through a right-angle plug pointing up (a straight
-# plug ends 0.4 mm past the back wall); its fixed bends need 5 x 4.5 = 22.5 mm, so it is led up and into a gland in
-# the back wall at this x, z (world; ft_model draws the gland here)
-M8_GLAND_XZ = (-127.8, 40.0)
+# plug ends 0.4 mm past the back wall); its fixed bends need 5 x 4.5 = 22.5 mm, so it is led up and into an M16 gland
+# in the back wall at this x, z (world; ft_model cuts and draws the gland here)
+M8_GLAND_XZ = (-125.4, 40.0)       # a 2-hole insert: the cordset 2.4 mm to its left, the vibration motor's cable right
 R_FIXED = 25.0                     # the M8 cordset's bends (>= 5 x 4.5 mm)
 MOTOR_CABLE_D = 3.0                # the vibration motor's 2-core cable (2 x 0.25 mm2 high-flex PUR, est.)
 SEAL_COLOR = "#1b1b1b"
@@ -54,6 +55,34 @@ JOINTS = [
     ("X-VSR20A power plug", "Zaber X-VSR20A", "plug in the stage's terminal block"),
     ("X-VSR20A M8 cable", "Zaber X-VSR20A", "X-USBDC on the stage's 'prev' receptacle"),
     ("Recoater M8 cordset outside", "IP68 cable glands", "cable through the gland"),
+    ("Hopper rivets", "Hopper, ", "rivets through A's end walls and B's flanges"),
+    ("Cord-clamp screws", "Cord clamp", "M2 in the clamp's taps (hole positions: mp_checks)"),
+    ("Cord-clamp screws", "Hopper, ", "through wall A from inside"),
+    ("Arm screws", "Carriage bracket and arm", "M3 in the arm's and bracket's taps (hole positions: mp_checks)"),
+    ("Arm screws", "Hopper, ", "through the end wall from inside"),
+    ("Bracket screws to the carriage", "X-LSM carriage", "M3 in the carriage's taps (hole positions: mp_checks)"),
+    ("Bracket screws to the carriage", "Carriage bracket and arm", "heads in the foot's c'bores"),
+    ("Vibration motor weight, swept", "Vibration motor, QFF", "the weight's own sweep"),
+    ("Vibration motor saddle", "Vibration motor, QFF", "motor on its saddle, in its ties"),
+    ("Vibration motor saddle", "Carriage bracket and arm", "saddle and ties on the arm"),
+    ("Vibration motor, QFF", "Carriage bracket and arm", "ties round the arm"),
+    ("Vibration motor cable", "Vibration motor, QFF", "leads soldered to the tabs"),
+    ("Vibration motor cable", "IP68 cable glands", "cable through the gland's 2-hole insert"),
+    ("Vibration motor cable", "KF-25 ports", "cable on the feedthrough"),
+    ("heaters: leads", "heaters,", "leads leave the cartridges"),
+    ("heater: leads", "heater,", "leads leave the cartridge"),
+    ("heaters: leads", "Well-block heater and TC leads", "leads join the bundle"),
+    ("heaters: leads", "Well block", "leads leave the heater holes"),
+    ("heaters: leads", "Heater plate", "leads in the plate's lead grooves"),
+    ("heater: leads", "Heater plate", "leads in the plate's lead grooves"),
+    ("heaters: leads", "Piston rod", "leads down the rod's bore"),
+    ("heater: leads", "Piston rod", "leads down the rod's bore"),
+    ("heaters: leads", "Potted lead plug", "leads into the potted plug"),
+    ("heater: leads", "Potted lead plug", "leads into the potted plug"),
+    ("Gland O-rings", "Rod gland plate", "seals in their grooves"),
+    ("Gland O-rings", "Piston rod", "rod seals on the rod"),
+    ("Gland O-rings", "Saginaw", "face seal squeezed against the floor"),
+    ("Gland O-rings", "Cube bottom plate", "face seal squeezed against the floor"),
 ]
 
 
@@ -139,6 +168,8 @@ def upgrade(parts, state, pz, hx, piston, monitoring, bed):
         _stages(R, ctx)
         _recoater(R, ctx)
         _piston(R, ctx)
+    LAST_CTX.clear()
+    LAST_CTX.update(ctx)
     return R.parts
 
 
@@ -194,15 +225,16 @@ def _stages(R, c):
         yw = c["y1"]
         x_, y_ = start.x, start.y
         # up 8, an S toward -y (9.3 mm) to leave room for the last bend, up, then 90 deg into the gland along +y
-        pts = [start, V(x_, y_, start.z + 8.0), V(x_, y_ - 9.3, start.z + 28.0), V(gx, y_ - 9.3, gz),
-               V(gx, yw + c["t"] + 22.0, gz)]
-        if abs(gx - x_) > 0.05:
-            raise ValueError(f"M8 gland x {gx} is not over the plug's exit x {x_:.2f}")
+        xg = gx - 2.4                            # the cordset's hole in the gland's 2-hole insert
+        pts = [start, V(x_, y_, start.z + 8.0), V(x_, y_ - 9.3, start.z + 28.0), V(xg, y_ - 9.3, gz),
+               V(xg, yw + c["t"] + 22.0, gz)]
+        if abs(xg - x_) > 0.05:
+            raise ValueError(f"M8 gland hole x {xg} is not over the plug's exit x {x_:.2f}")
     else:
         yc = P["deck_c"][1]
         fx, fy, fz = -88.0, yc + P["cube_in"] / 2 - 4, L["cube_c"] - 60
-        pts = [start, V(start.x, start.y, start.z + 6.0), V(start.x, start.y, fz), V(start.x, fy - 35, fz), V(fx, fy - 8, fz),
-               V(fx, fy, fz)]
+        # up, then straight for the feedthrough on the back plate, the last 8 mm square to it
+        pts = [start, V(start.x, start.y, fz), V(fx, fy - 8.0, fz), V(fx, fy, fz)]
     cab, rmin, length = Z.cable(pts, d, R_FIXED)
     c["m8_cable"] = dict(rmin=rmin, length=length, need=5 * d)
     R.swap("Recoater M8 data and power cable", cab, f"real plug and bends: least bend radius {rmin:.1f} mm "
@@ -223,6 +255,11 @@ def _piston(R, c):
         return
     w = _vsr_world(c)
     v = Z.x_vsr20a(c["s"])
+    R.swap("Rod-end block", _piece("mk15_clamp", "MK-15c").solid.translate(V(0, 0, c["plat_top"])), "fab's block (MK-15c)")
+    zb, h = c["zb"], 15.0
+    R.swap("Piston-stage bracket plate and riser", _comp([_piece("mk15_plate", "MK-15a").solid.translate(V(0, 0, zb + 2 * h)),
+                                                       _piece("mk15_riser", "MK-15b").solid.translate(V(0, 0, zb + 2 * h + 10))]),
+           "fab's plate (MK-15a) and riser (MK-15b)")
     R.swap("Zaber X-VSR20A-E01 piston stage", w(v["body"]), "rebuilt from Zaber's STEP", pid="M2")
     R.swap("X-VSR20A platform", w(v["platform"]), "rebuilt from Zaber's STEP", pid="M2")
     R.add("Zaber X-VSR20A knob, M8 receptacles, terminal block, LED", w(v["hardware"]), C["black"], "M2", "drive",
@@ -271,7 +308,8 @@ def _outside_cordset(R, c):
     yo = c["y1"] + c["t"] + 22.0                    # past the gland's dome nut
     ex, a = c["vsr_next_exit"]
     y_far = yo + 30.0
-    pts = [V(gx, yo, gz), V(gx, y_far, gz), V(gx, y_far, ex.z), V(ex.x, y_far, ex.z), ex]
+    xg = gx - 2.4
+    pts = [V(xg, yo, gz), V(xg, y_far, gz), V(xg, y_far, ex.z), V(ex.x, y_far, ex.z), ex]
     cab, rmin, length = Z.cable(pts, Z.M8_ANGLED["cable_d"], R_FIXED)
     c["m8_out"] = dict(rmin=rmin, length=length)
     R.add("Recoater M8 cordset outside the box, to the X-VSR20A", cab, M.C["cable"], "M1e", "drive",
@@ -282,11 +320,287 @@ def _outside_cordset(R, c):
 # recoater
 # --------------------------------------------------------------------------------------------------
 def _recoater(R, c):
-    pass
+    import mp_parts as MPT
+    import mp_sheet as SH
+    M, P, L = c["M"], c["P"], c["L"]
+    C = M.C
+    T3 = M.T3
+    rc = M.rc_of(c["state"])
+    yr, z0 = rc["y"], L["deck_top"]
+    dy = yr - M.RC150["y"]                       # the fab brackets are drawn for FT-1's X-LSM150B (y 106)
+    hx, zbed, bed = c["hx"], c["zbed"], c["bed"]
+    kind = "t3" if bed == "t3" else "d40"
+    f = SH.fold(kind, fix=True)
+    d = f["dims"]
+    hl, hw, hh, mk = d["hl"], d["hw"], d["hh"], d["pid"]
+    hy = T3["c"][1] if kind == "t3" else 0.0
+    Th = V(hx, hy, zbed)                         # hopper frame -> world
+    c["hopper_report"] = f["report"]
+    c["hopper_report_as_drawn"] = SH.fold(kind, fix=False)["report"]
+    R.swap("Hopper, ", _comp([f["A"], f["B"]]).translate(Th), "fab's flat patterns folded at r = t (K 0.44): wall A with "
+           "both end walls and the V's trapezoids, wall B with rivet flanges; holes for the rivets, arm and clamp screws",
+           pid=mk, name=f"Hopper, {hl:g} x {hw:g}: bent 0.79 mm 304, walls A and B ({mk}a/b)")
+    R.add(f"Hopper rivets, 4 x 3/32 in. blind ({mk})", f["rivets"].translate(Th), C["ss_dark"], mk, "recoater",
+          "recoater", why="fab: 4 x 3/32 in. 304 blind rivets join B's flanges to A's end walls")
+    # cord clamp and its 2 x M2 button heads from inside the hopper
+    if kind == "t3":
+        clamp = _piece("mk28", "MK-28c").solid
+        zcs, ycs = d["vz"] + 6.0, (-20.0, 20.0)
+    else:
+        clamp = _piece("mk08_clamp", "MK-08c").solid.rotate(V(0, 0, 0), V(0, 0, 1), 180).translate(V(-hl / 2, 0, 0))
+        zcs, ycs = 6.0 + 3.0, (-15.0, 15.0)
+    R.swap("Cord clamp", clamp.translate(Th), "fab's clamp", pid=mk)
+    scr = [MPT.screw("button", "M2", (hx - hl / 2 + SH.T, hy + yy, zbed + zcs), (-1, 0, 0), 4.0) for yy in ycs]
+    R.add(f"Cord-clamp screws, 2 x M2 x 4 button head ({mk})", _comp(scr), C["ss_dark"], mk, "recoater", "recoater",
+          why="fab: through wall A from inside the hopper")
+    # arm (shortened by the end wall's 0.79: fab's arm starts at the end wall's inside face) and its screws
+    if kind == "t3":
+        arm = _piece("mk28", "MK-28d").solid
+    else:
+        arm = _piece("mk08_arm", "MK-08d" if not c["cube"] else "MK-08f", "box" if not c["cube"] else "cube").solid
+    y_end = hy + f["y_end_out"]                  # A's +y end wall, outside face
+    arm = arm.translate(V(hx, 0, zbed + hh - 8.0))
+    ab = arm.BoundingBox()
+    c["arm_overlap"] = round(y_end - ab.ymin, 2)
+    arm = arm.cut(cq.Solid.makeBox(40, y_end - ab.ymin + 1.0, 20, V(hx - 20, ab.ymin - 1.0, ab.zmin - 5)))
+    br = (_piece("mk28", "MK-28e") if kind == "t3" else _piece("mk08_bracket", "MK-08e")).solid
+    br = br.translate(V(hx, dy, zbed))
+    R.swap("Carriage bracket and arm", _comp([br, arm]), f"fab's bracket ({mk}e) and arm ({mk}d), the arm "
+           f"{c['arm_overlap']:.2f} mm shorter at the hopper (it overlapped the end wall)", pid=mk)
+    arm_scr = [MPT.screw("button", "M3", (hx + x_, y_end - SH.T, zbed + z_), (0, 1, 0), 8.0) for x_, z_ in f["screws_A"]]
+    y1a = yr - 14.0
+    arm_scr.append(MPT.screw("shcs", "M3", (hx, y1a - 4.0, zbed + hh - 8.0 + 8.0 - 3.2), (0, 0, -1), 12.0))
+    R.add(f"Arm screws: 2 x M3 x 8 button (hopper), M3 x 12 (bracket) ({mk})", _comp(arm_scr), C["ss_dark"], mk,
+          "recoater", "recoater", why="fab hole tables")
+    # the bracket's 4 x M3 into the carriage: the fab's c'bores against the carriage's taps in Zaber's STEP
+    import ft_vendor as VEN
+    pat = VEN.LSM150["car_m3"]
+    rows = (5.0, 15.0) if kind == "t3" else (-5.0, 15.0)
+    car = [(x, yr + y) for (x, y) in pat if abs(x) == 15.0 and y in rows]
+    car_top = z0 + P["rc_h"]
+    bsc = [MPT.screw("shcs", "M3", (hx + x, y, car_top + 6.0 - 0.4 - 3.0), (0, 0, -1), 10.0) for x, y in car]
+    R.add(f"Bracket screws to the carriage, 4 x M3 x 10 ({mk})", _comp(bsc), C["ss_dark"], mk, "recoater", "recoater",
+          why="fab: c'bored, heads 0.4 under the foot's top")
+    c["bracket_holes"] = [(hx + x, y) for x, y in car]
+    # stage shield
+    sh = _piece("mk12", "MK-12" if not c["cube"] else "MK-12b", "box" if not c["cube"] else "cube").solid
+    R.swap("Stage shield (MK-12)", sh.translate(V(0, 0, z0)), "fab's shield")
+    # vibration motor on a 4 mm saddle (the weight's R9 would hit the arm's top: the flats give only 7.7 under the
+    # axis), held by two 304 cable ties; the weight end toward the hopper
+    arm_top = zbed + hh
+    sad_h = 4.0
+    q = MPT.QFF
+    zc = arm_top + sad_h + q["flat"] / 2
+    yc0 = y_end + 9.0                            # the can's front face: the weight 1.3 clear of the end wall
+    mot = MPT.qff_motor()
+    place = lambda s_: MPT._place(s_, (hx, yc0, zc), (0, 1, 0))  # noqa: E731
+    saddle = cq.Solid.makeBox(16.0, q["can_L"], sad_h, V(hx - 8.0, yc0, arm_top))
+    ties = []
+    for yy in (yc0 + 5.0, yc0 + q["can_L"] - 9.6):
+        outer = cq.Solid.makeBox(2 * (q["can_d"] / 2 + 0.3), 4.6, (zc + q["flat"] / 2 + 0.3) - (arm_top - 8.0 - 0.3),
+                                 V(hx - q["can_d"] / 2 - 0.3, yy, arm_top - 8.0 - 0.3))
+        inner = cq.Solid.makeBox(q["can_d"], 4.8, (zc + q["flat"] / 2) - (arm_top - 8.0),
+                                 V(hx - q["can_d"] / 2, yy - 0.1, arm_top - 8.0))
+        tie = outer.cut(inner).fuse(cq.Solid.makeBox(4.0, 4.6, 4.0, V(hx + q["can_d"] / 2 + 0.3, yy, arm_top - 6.0)))
+        ties.append(tie)
+    R.swap("Vibration motor", place(mot["body"]).fuse(place(mot["weight"])), "QFF-130DHVZ-12290 from its outline "
+           "drawing (was a Ø10 x 22 cylinder): Ø20.4 can with 15.4 flats, 25 long, R9 x 7.2 half-disc weight",
+           name="Vibration motor, QFF-130DHVZ-12290 (12 V, 11000 rpm)", pid="M3")
+    R.add("Vibration motor saddle, 4 mm, and 2 x 304 cable ties (M3)", _comp([saddle] + ties), C["ss_dark"], "M3",
+          "recoater", "recoater", why="the weight's R9 clears the arm by 2.7 on the saddle (it would cut 1.3 into it)")
+    R.add("Vibration motor weight, swept disc Ø18 x 7.2 (clearance)", place(mot["swept"]), C["ss"], "M3", "recoater",
+          "recoater", opacity=0.25, why="what the spinning weight needs")
+    c["motor"] = dict(term=V(hx, yc0 + q["can_L"] + q["tail"], zc), zc=zc, arm_top=arm_top, y_end=y_end, yc0=yc0)
+    _motor_cable(R, c, yr, z0)
+
+
+def motor_loop(hx, c, yr, z0):
+    """The vibration motor's cable for a hopper position hx: from the motor's tabs along the arm, down the upright's
+    back, a rolling loop (U on the +x side, R = 10 x OD) lying on the stage shield, the fixed end up and back to the
+    M8 gland (box: 2-hole insert) or the cube's feedthrough. Returns (path waypoints, dict of the loop's numbers)."""
+    M, P, L = c["M"], c["P"], c["L"]
+    rc = M.rc_of(c["state"])
+    x_lo, x_hi = rc["x0"] - rc["travel"] / 2, rc["x0"] + rc["travel"] / 2
+    D_ = MOTOR_CABLE_D
+    Rl = 10.0 * D_
+    yl = max(yr - 9.0, c["motor"]["term"].y + 2 * 5 * D_ + 1.0)   # the loop's plane: behind the upright, over the
+    #                                            shield, and far enough behind the motor's tabs for a 5 x OD bend
+    z_shield = z0 + 29.9 + 0.0                   # MK-12's top (fab: 29.9 over the deck)
+    z_low = z_shield + D_ / 2 + 0.2
+    z_up = z_low + 2 * Rl
+    x_f = x_lo - 10.0                            # the fixed clamp, left of the bracket's leftmost position
+    gap = 5.0 * D_ + 5.0                         # the U's tangent x at least this far right of the bracket's corner
+    lc = (x_hi + gap) * 2 - x_f - x_hi           # legs' sum less the U: the U's tangent at x_hi + gap when hx = x_hi
+    x_u = (x_f + hx + lc) / 2                    # a rolling loop's U moves at half the carriage's speed
+    m = c["motor"]
+    t0 = m["term"]
+    if c["has_box"]:
+        gx, gz = M8_GLAND_XZ
+        tgt = [V(x_f, yl, gz), V(x_f, 160.0, gz), V(gx + 2.4, 160.0, gz), V(gx + 2.4, c["y1"] + c["t"] + 22.0, gz)]
+    else:
+        yc = P["deck_c"][1]
+        fx, fy, fz = -88.0, yc + P["cube_in"] / 2 - 4, L["cube_c"] - 60
+        tgt = [V(x_f, yl, fz), V(x_f, fy - 60.0, fz), V(fx + 4.0, fy - 15.0, fz), V(fx + 4.0, fy, fz)]
+    if t0.z - z_up < 2 * 5 * D_:                 # too little drop for two fixed bends: the upper leg at the tabs' z
+        z_up = t0.z
+        Rl = (z_up - z_low) / 2
+        pts = [t0, V(hx, yl, z_up), V(x_u + Rl, yl, z_up), V(x_u + Rl, yl, z_low), V(x_f, yl, z_low)] + tgt
+        iu = 1
+    else:                                        # from the tabs back over the upright, down its back to the upper leg
+        pts = [t0, V(hx, yl, t0.z), V(hx, yl, z_up), V(x_u + Rl, yl, z_up), V(x_u + Rl, yl, z_low),
+               V(x_f, yl, z_low)] + tgt
+        iu = 2
+    radii = [5 * D_] * (len(pts) - 2)
+    radii[iu] = radii[iu + 1] = Rl               # the U
+    info = dict(R_loop=Rl, need=10 * D_, x_u=x_u, x_f=x_f, z_low=z_low, z_up=z_up, yl=yl, lc=lc, radii=radii)
+    return pts, info
+
+
+def _motor_cable(R, c, yr, z0):
+    M = c["M"]
+    pts, info = motor_loop(c["hx"], c, yr, z0)
+    cab, rmin, length = Z.cable(pts, MOTOR_CABLE_D, info["radii"])
+    _, used = Z.bent_path(pts, info["radii"])
+    iu = info["radii"].index(info["R_loop"])
+    info.update(rmin=rmin, length=length, r_loop_used=min(used[iu], used[iu + 1]))
+    c["motor_cable"] = info
+    R.add("Vibration motor cable, 2 x 0.25 mm2 high-flex PUR, rolling loop (M3)", cab, M.C["cable"], "M3", "recoater",
+          why=f"loop R {info['R_loop']:.0f} (10 x OD), least bend {rmin:.1f}, {length:.0f} mm")
 
 
 # --------------------------------------------------------------------------------------------------
 # piston and bed
 # --------------------------------------------------------------------------------------------------
+def _solids_of(shape):
+    try:
+        return list(shape.Solids())
+    except Exception:  # noqa: BLE001
+        return [shape]
+
+
+def _heaters(R, c, start, pid_note, block_c, lead_out, plate=None):
+    """Swap a heater part (cylinders) for KT-CP0013 cartridges with their leads. Block heaters: the open end is the one
+    away from the block's centre, leads straight out `lead_out` mm. Plate heaters (vertical, from below): leads down
+    into the plate's lead groove and along it to the rod (plate = (socket x, y, groove z, rod_bot + plug_l))."""
+    import mp_parts as MPT
+    p = R.find(start)
+    if p is None:
+        return
+    sheaths, leads = [], []
+    for sol in _solids_of(p.shape):
+        b = sol.BoundingBox()
+        ext = [(b.xlen, 0), (b.ylen, 1), (b.zlen, 2)]
+        L_, k = max(ext)
+        cen = [(b.xmin + b.xmax) / 2, (b.ymin + b.ymax) / 2, (b.zmin + b.zmax) / 2]
+        lo, hi = list(cen), list(cen)
+        lo[k] = (b.xmin, b.ymin, b.zmin)[k]
+        hi[k] = (b.xmax, b.ymax, b.zmax)[k]
+        if plate is None:                        # the open end away from the block's centre
+            d_lo = abs(lo[k] - block_c[k])
+            d_hi = abs(hi[k] - block_c[k])
+            closed, open_ = (lo, hi) if d_hi > d_lo else (hi, lo)
+        else:                                    # plate heaters: the open end down
+            closed, open_ = hi, lo
+        ax = [0.0, 0.0, 0.0]
+        ax[k] = 1.0 if open_[k] > closed[k] else -1.0
+        s_, l_, end = MPT.heater(tuple(closed), tuple(ax), L=L_, lead=lead_out if plate is None else 0.6)
+        sheaths.append(s_)
+        if plate is None:
+            leads.append(l_)
+        else:
+            sx, sy, zg, z_rod = plate
+            pts = [V(*open_) + V(0, 0, -0.6), V(open_[0], open_[1], zg), V(sx, sy, zg), V(sx, sy, z_rod)]
+            if (V(open_[0], open_[1], 0) - V(sx, sy, 0)).Length < 1.0:       # the heater on the rod's axis (Ø25)
+                pts = [V(*open_) + V(0, 0, -0.6), V(sx, sy, z_rod)]
+            sh_, _, _ = Z.cable(pts, 2.6, 2.0)
+            leads.append(sh_)
+    R.swap(start, _comp(sheaths), f"{pid_note}: Ø6 x 20 sheaths", name=p.name)
+    R.add(f"{p.name.split(',')[0]}: leads (2 x Ø1.3 PTFE each, 215 mm)", _comp(leads), "#d9c9a3", "H1", p.sub, p.group,
+          why="the cartridges' own leads; block heaters' run on in the lead bundle, plate heaters' in the grooves and "
+              "down the rod")
+
+
+def _standoffs(R, c, start, fn, pid):
+    """Macor standoffs at the model's positions, at fab's size (5/16 in. rod: Ø7.94, the model drew Ø6.35)"""
+    p = R.find(start)
+    if p is None:
+        return
+    so = _piece(fn, pid).solid
+    out = []
+    for sol in _solids_of(p.shape):
+        b = sol.BoundingBox()
+        out.append(so.translate(V((b.xmin + b.xmax) / 2, (b.ymin + b.ymax) / 2, b.zmin)))
+    R.swap(start, _comp(out), f"fab's standoff ({pid}): Ø{so.BoundingBox().xlen:.2f} x {so.BoundingBox().zlen:.1f}")
+
+
 def _bed(R, c):
-    pass
+    import mp_parts as MPT
+    import parts as F
+    M, P, L = c["M"], c["P"], c["L"]
+    C = M.C
+    T3 = M.T3
+    zbed, zt, hp_z0, bed = c["zbed"], c["zt"], c["hp_z0"], c["bed"]
+    floor = L["floor_top"]
+    zb0 = zbed - P["well"][2]
+    if bed == "t3":
+        R.swap("Well block 136", _piece("mk24", "MK-24").solid.translate(V(0, 0, zb0)), "fab's block (MK-24)")
+        R.swap("Heater plate 112", _piece("mk25", "MK-25").solid.translate(V(0, 0, hp_z0)), "fab's plate (MK-25)")
+        R.swap("Substrate 112", _piece("mk26", "MK-26").solid.translate(V(0, 0, zt - T3["sub_t"])), "fab's substrate")
+        R.swap("Overflow cup, T3", _piece("mk30", "MK-30").solid.translate(V(0, 0, floor)), "fab's cup (MK-30)")
+        _standoffs(R, c, "Macor standoffs under the T3 well block", "mk24", "MK-24s")
+        cx, cy = T3["c"]
+        _heaters(R, c, "Well-block heaters, 4 x", "KT-CP0013", (cx, cy, zb0 + 20), 25.0)
+        gz = hp_z0 + P["lead_groove"][1] / 2
+        _heaters(R, c, "Plate heaters, 4 x", "KT-CP0013", None, 0, plate=(0.0, 0.0, gz, c["rod_bot"] + P["plug_l"]))
+    else:
+        R.swap("Well block, Ø40.00", _piece("mk03", "MK-03").solid.translate(V(0, 0, zb0)), "fab's block (MK-03)")
+        R.swap("Overflow cup (MK-16)", _piece("mk16", "MK-16").solid.translate(V(0, 0, floor)), "fab's cup (MK-16)")
+        _standoffs(R, c, "Macor standoffs under the well block", "mk03", "MK-03s")
+        _heaters(R, c, "Well-block heaters, 4 x", "KT-CP0013", (0, 0, zb0 + 20), 25.0)
+        gz = hp_z0 + P["lead_groove"][1] / 2
+        if bed == "d25":
+            R.swap("Ø25 sleeve", _piece("mk29", "MK-29a").solid.translate(V(0, 0, zbed - 44.0)), "fab's sleeve (MK-29a)")
+            R.swap("Substrate disc Ø24.8", _piece("mk29", "MK-29b").solid.translate(V(0, 0, zt - P["sub_t"])),
+                   "fab's disc (MK-29b)")
+            R.swap("Heater plate Ø24.8", _piece("mk29", "MK-29c").solid.translate(V(0, 0, hp_z0)), "fab's plate (MK-29c)")
+            _heaters(R, c, "Plate heater, 1 x", "KT-CP0013", None, 0, plate=(0.0, 0.0, gz, c["rod_bot"] + P["plug_l"]))
+        else:
+            R.swap("Substrate disc Ø39.8", _piece("mk05", "MK-05").solid.translate(V(0, 0, zt - P["sub_t"])),
+                   "fab's disc (MK-05)")
+            R.swap("Heater plate Ø39.8", _piece("mk04", "MK-04").solid.translate(V(0, 0, hp_z0)), "fab's plate (MK-04)")
+            _heaters(R, c, "Plate heaters, 2 x", "KT-CP0013", None, 0, plate=(0.0, 0.0, gz, c["rod_bot"] + P["plug_l"]))
+    # the rod (fab: z 0 at its bottom end) and the gland with its seals
+    which = "cube" if c["cube"] else "box"
+    rod = _piece("mk06", {"d40": "MK-06" + ("a" if which == "box" else "b"), "t3": "MK-06c", "d25": "MK-06d"}[bed],
+                 which, bed).solid
+    rp = R.find("Piston rod")
+    if rp is not None:
+        rb = rp.shape.BoundingBox()
+        c["rod_len"] = dict(model=round(rb.zlen, 2), fab=round(rod.BoundingBox().zlen, 2))
+        R.swap("Piston rod", rod.translate(V(0, 0, rb.zmin)), f"fab's rod: {rod.BoundingBox().zlen:.1f} long (the model's "
+               f"{rb.zlen:.1f})")
+    g0 = L["under"] - P["gland_t"]
+    R.swap("Rod gland plate", _piece("mk07", "MK-07").solid.translate(V(0, 0, g0)), "fab's gland: Parker rod grooves, "
+           "face groove, c'bores")
+    gdia, gw = F.gland_dims()
+    t_ = P["gland_t"]
+    land = (t_ - 2 * gw) / 3
+    rr = P["rod_od"] / 2
+    seals = []
+    for k in range(2):
+        zc_ = g0 + land + k * (gw + land) + gw / 2
+        tube_r = (gdia / 2 - rr) / 2 * 0.98
+        seals.append(cq.Solid.makeTorus(rr + tube_r + 0.01, tube_r, V(0, 0, zc_), V(0, 0, 1)))
+    oid, w = F.AS568["-031"]
+    gi = F.mm(oid) * F.FACE_ID_FACTOR / 2
+    go = gi + F.mm(sum(F.GLANDS["face_070"]["G"]) / 2)
+    gd = F.mm(sum(F.GLANDS["face_070"]["L"]) / 2)
+    face = cq.Solid.makeCylinder(go - 0.15, gd - 0.05, V(0, 0, L["under"] - gd + 0.05), V(0, 0, 1)).cut(
+        cq.Solid.makeCylinder(gi + 0.15, gd, V(0, 0, L["under"] - gd), V(0, 0, 1)))
+    seals.append(face)
+    R.add("Gland O-rings: 2 x AS568-112 rod seals, AS568-031 face seal (squeezed) (MK-07)", _comp(seals), SEAL_COLOR,
+          "MK-07", "drive", why="Parker ORD 5700 glands (fab)")
+    if c["state"] == "FT-0":
+        R.swap("FT-0 lead terminal bracket", _piece("mk17_bracket", "MK-17b").solid.translate(V(0, 0, L["gland_bot"])),
+               "fab's bent-sheet bracket (MK-17b)")
+    c["gland_z0"] = g0
