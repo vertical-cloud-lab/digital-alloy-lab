@@ -11,7 +11,9 @@ harnesses routed as cables with real connectors and bend radii. ENABLED = False 
 
     python desktop-lpbf/fast-track/cad/ft_electrical.py check            # out/electrical.json, out/electrical.md
     xvfb-run -a python desktop-lpbf/fast-track/cad/ft_electrical.py render   # img/electrical/*.png (before/after)
-    python desktop-lpbf/fast-track/cad/ft_electrical.py step              # out/electrical-ft-1.step (the subassembly)
+    xvfb-run -a python desktop-lpbf/fast-track/cad/ft_electrical.py parts    # img/electrical/parts-*.png (each part)
+    python desktop-lpbf/fast-track/cad/ft_electrical.py step              # out/electrical-ft-1.step (the subassembly,
+                                                                          # drawn models only)
 
 World frame as ft_model (mm): origin at the powder plane's center, +X the recoat direction, +Y to the back, +Z up;
 the bench top at P["bench_z"].
@@ -576,11 +578,13 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
         cable(out, "eth", a, gl["eth"], [(a[0][0], a[0][1] + 36.0, a[0][2]), (g[0], g[1], 40.0)],
               ends=("PC Ethernet", "Pi node"))
     if c["safety"]:
-        # out of the station's right end, back along the bench's right edge (x 634: 5.5 clear of the PC's side,
-        # inside the bench's edge at 640), up beside the PC and over its top to the gland
+        # out of the station's right end, back along the bench's right edge (x 635.5: the Ø9 cable 1 mm clear of the
+        # digitizer's envelope (MON8, est., x 440-630) and 7 of the PC's side, at the bench's edge, 640), up behind
+        # the PC (its rear is at y 262.6; rising beside it, the bend cut into its case) and across to the gland,
+        # 106 mm, room for both 45 mm bends
         so = stn["out"][0]
-        xr = max(so[0] + CABLE["station"]["r_min"] * 1.05, 634.0)
-        cable(out, "station", stn["out"], gl["station"], [(xr, so[1], so[2]), (xr, 180.0, so[2]), (xr, 180.0, 60.0),
+        xr = max(so[0] + CABLE["station"]["r_min"] * 1.05, 640.0 - CABLE["station"]["d"] / 2)
+        cable(out, "station", stn["out"], gl["station"], [(xr, so[1], so[2]), (xr, 375.0, so[2]), (xr, 375.0, 60.0),
                                                           (gl["station"][0][0], gl["station"][0][1], 60.0)],
               ends=("interlock station", "cabinet terminals"))
         sp = stk["cable"][0]
@@ -601,8 +605,9 @@ def harnesses(out, M, state, parts, c, gl, pcp, head, stk, stn, fanp):
             g = gl["heater"][0]
             # out under the box's front rail, along the bench front to past the base frame's right posts (the
             # bend's corner clears them), back past the HEPA and up behind the PC to the cabinet
-            cable(out, "heater", st, gl["heater"], [(st[0][0], min(-113.0, st[0][1] - 67.0), zc),
-                                                    (st[0][0] + 80.0, -113.0, -235.0),
+            y1 = min(-113.0, st[0][1] - 67.0)       # the first turn square (FT-0's block sits 6 further forward:
+            cable(out, "heater", st, gl["heater"], [(st[0][0], y1, zc),       # turning back it bent at 64 of 66 mm)
+                                                    (st[0][0] + 80.0, y1, -235.0),
                                                     (305.0, -113.0, -235.0), (305.0, 230.0, -235.0),
                                                     (305.0, 230.0, -75.0), (g[0], g[1], -75.0)],
                   ends=("lead terminal block", "cabinet: SSRs, MCC 134, SOLO"))
@@ -699,6 +704,10 @@ LOADS = [
     ("DDR-30G-12", "hopper vibration motor (M3)", 1.0, "est.: no motor chosen yet", "zaber"),
 ]
 HEATERS = {"lrs350": (6, 50.0), "hrp600": (8, 50.0)}     # cartridges and W each (parts.csv H1: 24 V 50 W)
+HELD_W = {                # the heaters' load once the bed is at temperature (the warm-up runs them all on for 10-15 min)
+    "hrp600": (86.8, "analysis/out/fea/thermal_t3.md: 24.1 + 62.7 W at the end of the first hour, as drawn"),
+    "lrs350": (56.8, "analysis/out/fea/thermal.md: 56.8 W total, steady"),
+}
 MAINS_V = 115.0
 PC_A = 3.0              # Dell QCT1250, 180 W supply: 3 A max input (owner's manual)
 ZABER_A = 1.9           # PS14S-48V37: 180 W out at about 0.85 (est.)
@@ -739,9 +748,17 @@ def power_budget(c):
     heat += other
     mains = sum(a for _, a in ac) + PC_A + (ZABER_A if c["zaber"] else 0.0)
     dT = heat / (K_STEEL * CAB_AREA)
+    held = heat                 # E2: with the heaters at their held load, the heater supply's loss and the SSRs' scale
+    held_src = ""
+    if c["heat"]:
+        n, w = HEATERS[c["heater_psu"]]
+        hw, held_src = HELD_W[c["heater_psu"]]
+        s = SUPPLY["HRP-600-24" if c["heater_psu"] == "hrp600" else "LRS-350-24"]
+        held -= (n * w - hw) * (1 / s["eta"] - 1) + 3.2 * c["zones"] * (1 - hw / (n * w))
     return dict(supplies=rows, mains_A=round(mains, 1), mains_parts=[(n, round(a, 2)) for n, a in ac] +
                 [("PC (180 W supply, max input)", PC_A)] + ([("Zaber PS14S-48V37", ZABER_A)] if c["zaber"] else []),
-                cabinet_W=round(heat, 0), cabinet_dT_K=round(dT, 1), other_W=round(other, 1))
+                cabinet_W=round(heat, 0), cabinet_dT_K=round(dT, 1), other_W=round(other, 1),
+                held_W=round(held, 0), held_dT_K=round(held / (K_STEEL * CAB_AREA), 1), held_src=held_src)
 
 
 def cable_table(state):
@@ -769,6 +786,9 @@ def access(parts, plugs, clear=30.0):
         d = pg["port"][1]
         lo = [min(v, v + clear * k) for v, k in zip((bb.xmin, bb.ymin, bb.zmin), d)]
         hi = [max(v, v + clear * k) for v, k in zip((bb.xmax, bb.ymax, bb.zmax), d)]
+        for k in range(3):          # 0.5 in across the pull: a neighbor touching the hood's side (the RTC4's two hoods,
+            if abs(d[k]) < 1e-6:    # side by side on its bracket) doesn't stop it coming straight off
+                lo[k], hi[k] = lo[k] + 0.5, hi[k] - 0.5
         env = G.box(lo[0], hi[0], lo[1], hi[1], lo[2], hi[2])
         pt = pg["port"][0]
         hits = []
@@ -828,7 +848,9 @@ def write_md(res):
         L += [f"## {key}", "",
               f"Mains: **{p['mains_A']} A** at 115 VAC ({', '.join(f'{n} {a} A' for n, a in p['mains_parts'])}). "
               f"Cabinet: {p['cabinet_W']:.0f} W, **+{p['cabinet_dT_K']} K** over the room with every supply at "
-              "the loads below.", "",
+              "the loads below (every heater on, as in the warm-up)" +
+              (f"; {p['held_W']:.0f} W, **+{p['held_dT_K']} K** with the heaters at their held load "
+               f"({p['held_src']})." if p.get("held_src") else "."), "",
               "| Supply | Units | Load | Rated | Use | Loss in the cabinet |", "|---|---|---|---|---|---|"]
         for s in p["supplies"]:
             L.append(f"| {s['supply']} | {s['units']} | {s['load_A']} A | {s['rated_A']} A | {s['use']:.0%} | "
@@ -1070,6 +1092,26 @@ def render_parts(cols=8, tile=(330, 300)):
     return made
 
 
+def step(state="FT-1"):
+    """The state's electrical subassembly as one STEP, each part named and colored as in the model. It is built from
+    the drawn models with the makers' cache switched off, because the makers' files may not be passed on: a STEP
+    exported with them in would carry their solids (as would ft_model.py's own out/ft-*.step on a machine with the
+    cache; build those with DAL_VENDOR_CAD=0 before committing them)."""
+    import ft_model as M                                                    # noqa: PLC0415
+    from vendor.electronics import vendor_cad as VC                         # noqa: PLC0415
+    VC.ENABLED = False
+    VC._MEM.clear()
+    parts = M.build(state)
+    cab = {c["name"] for c in LAST[state]["cables"]}
+    mine = [p for p in parts if p.name in DEV_OF or p.name in cab or p.name in DEVICES]
+    assert not any("[maker CAD]" in p.name for p in mine)
+    OUT.mkdir(exist_ok=True)
+    path = OUT / f"electrical-{state.lower()}.step"
+    M.to_assembly(mine, f"electrical_{state.replace('-', '_')}").export(str(path))
+    print(f"{state}: {len(mine)} electrical parts -> {path.relative_to(HERE.parents[2])} "
+          f"({path.stat().st_size / 1e6:.1f} MB)")
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
     if cmd == "check":
@@ -1079,8 +1121,11 @@ def main():
             render(st)
     elif cmd == "parts":
         render_parts()
+    elif cmd == "step":
+        for st in (sys.argv[2:] or ["FT-1"]):
+            step(st)
     else:
-        raise SystemExit(f"unknown command {cmd} (check, render, parts)")
+        raise SystemExit(f"unknown command {cmd} (check, render, parts, step)")
 
 
 if __name__ == "__main__":

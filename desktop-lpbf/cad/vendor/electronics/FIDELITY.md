@@ -83,3 +83,14 @@ All sources were read on 2026-12-10 unless noted. "est." marks a number that is 
 | IEC C14 inlet, Schurter 6100-3; C13 cord | B | [Schurter 6100-3](https://catalogue.schurter.com/en/datasheet/typ_6100-3.pdf) | |
 | RJ45 plug, USB-A | A (measured) | the makers' STEP, measured | |
 | Cable bend radii | B | LAPP ÖLFLEX CLASSIC 110 and 110 CY product information (4 x OD and 6 x OD fixed), TIA-568.0-D (4 x OD for patch cords) | The model holds each cable to its own larger design radius (7.5 x OD shielded, 5 x OD unshielded) and reports both. |
+
+## Thermocouples (drawn by `ft_model.py` as MON6, not swapped here)
+
+The probes and patches belong to the monitoring parts (MON6), which `ft_model.py` draws itself; this subsystem
+supplies their amplifier (the MCC 134 above) and their cable (the heater and TC harness). They are graded here because
+#352 lists them; changing their geometry is left to the monitoring parts' owner.
+
+| Part | Grade | Source | Notes |
+|---|---|---|---|
+| Plate, well-block and box-air probes: 1/16 in. sheathed type K, Super OMEGACLAD XL (Omega KMTXL-062U-6 class, molded mini transition, stripped leads) | B (the sheath) | [Omega Super OMEGACLAD XL data sheet](https://assets.dwyeromega.com/pdf/test-and-measurement-equipment/temperature/sensors/thermocouple-probes/KQXL_NQXL.pdf), p. 3 | Drawn as Ø1.58 rods (0.062 in. = 1.57), the true sheath. The molded transition and the leads aren't drawn; the plate probe's leads run down the hollow rod in the pigtail to the lead terminal block. The data sheet's p. 3 gives no transition dimensions, and omega.com's product pages answer the runner with 403. |
+| Beam-tube and window-ring patches: self-adhesive polyimide type K, Omega SA1-K | B (the source) / the drawn envelope is smaller | [Omega SA1](https://www.omega.com/en-us/temperature-measurement/temperature-surface-sensors/sa1/p/SA1-K) (per Omega's page and manual [M0503](https://assets.omega.com/manuals/M0503.pdf): 25 x 19 x 0.3 mm pad) | ft_model draws 12 x 10 x 2 boxes. **Fit problem the real size shows:** the 19 mm pad is taller than the window ring's side (7.5 mm with the T3 window, 12 mm with the Ø50.8 one), so on the ring it has to go on the flange's top face or the box door instead, or be a smaller cement-on type; the beam tube's patch fits (Ø95 tube, 100+ mm long). |
