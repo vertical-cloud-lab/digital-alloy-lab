@@ -34,9 +34,12 @@ chosen yet: the barb elbows under the dump (its barbs' thread isn't on EKSMA's d
 ## Our own parts that hold the bought ones (not graded)
 
 - **MK-22b, collimator adapter** (`collimator_adapter()`): a 56 × 56 × 8 flange on the input plate's 4 × M4 around the
-  port (the 4 tapped holes seen round the port in photo 08, on a 44 mm square, est.), and a slit sleeve Ø42 × 28, bored to the collimator's measured diameter, with
-  an M4 clamp boss. It replaces the old MK-22b clamp block, which was drawn for the QBH collimator (L2) that the laser
-  doesn't need. `fab/parts.py` still makes the old block (`mk22_saddle()`): see the PR's not-done list.
+  port (the 4 tapped holes seen round the port in photo 08, on a 44 mm square, est.), and a slit sleeve Ø42 × 28, bored
+  to the collimator's measured diameter, with an M4 clamp boss the sleeve's full length (so it machines from above). The
+  slit runs from the bore out through the boss and stops 2 mm short of the flange; the clamp screw crosses it. It
+  replaces the old MK-22b clamp block, which was drawn for the QBH collimator (L2) that the laser doesn't need.
+  `fab/parts.py`'s `mk22_adapter()` makes the same piece: posted in FreeCAD 1.0.2 (3 setups, no errors), voxel-checked
+  clean, 5.2 h expected ([`fab/drawings/MK-22b.pdf`](../../../fab/drawings/MK-22b.pdf)).
 - **MK-31, dump stand** (`dump_stand()`): a Ø100 × 6 plate on three Ø12 × 22 legs and an M6 spacer, placed so the barb
   elbows' hoses leave between the legs.
 

@@ -1,5 +1,5 @@
 {
- "made": "2026-12-09 18:33 UTC",
+ "made": "2026-12-09 18:33 UTC (MK-22b: 2026-12-10, #348)",
  "pieces": [
   {
    "pid": "MK-01",
@@ -25610,162 +25610,204 @@
   {
    "pid": "MK-22b",
    "mk": "MK-22",
-   "name": "Collimator clamp block, hung under the front cross-beam",
+   "name": "Collimator adapter on the hurrySCAN's input plate: flange and slit sleeve",
    "material": "6061-T6511",
    "qty": 1,
    "route": "CNC mill + saw slit",
    "state": "S1",
-   "stock": "6061 bar 1 x 3-1/2 in. (25.4 x 88.9) sawn 72 long",
-   "stock_pn": "6061 bar 1 x 3-1/2 in. (PN not read)",
+   "stock": "6061 bar 2-1/2 x 2-1/2 in. (63.5 square) sawn 40 long",
+   "stock_pn": "6061 bar 2-1/2 x 2-1/2 in. (PN not read)",
    "blank": {
     "type": "box",
     "box": [
-     -44.45,
-     44.45,
-     -38.0,
-     33.5,
-     -0.2,
-     25.2
+     -31.75,
+     31.75,
+     -31.75,
+     31.75,
+     -2.0,
+     38.0
     ]
    },
    "seal": false,
-   "pos": "part x = world x - (-132.3); part y = world z - 390.2 (the collimator's axis at the origin); part z along the collimator (+y world), 0 = world y -163.3",
+   "pos": "part z 0 = the input plate's top face (world z 437.2 in S1 to FT-1), +z = world +z; the bore's axis on the plate's \u00d835 port at world (-144.3, -59.9); part +x = world -x, +y = world -y",
    "bbox": [
-    -40.0,
-    40.0,
-    -36.0,
-    31.5,
+    -28.0,
+    29.0,
+    -28.0,
+    28.0,
     0.0,
-    25.0
+    36.0
    ],
-   "volume_cm3": 95.62,
+   "volume_cm3": 45.51,
    "features": [
     {
      "kind": "bore",
-     "name": "collimator bore 40.10",
-     "axis": "-z",
+     "name": "beam hole \u00d818 through the 3 mm lip",
+     "axis": "+z",
      "tool": 2,
-     "r": 20.05,
+     "r": 9.0,
      "xy": [
       0.0,
       0.0
      ],
-     "z_top": 25.0,
-     "z_bot": 0.0,
+     "z_top": 0.0,
+     "z_bot": 3.0,
+     "finish": null
+    },
+    {
+     "kind": "boss",
+     "name": "sleeve \u00d842 and clamp boss 10 x 12, the sleeve's full length (round them: down to the flange)",
+     "axis": "-z",
+     "tool": 2,
+     "probe": [
+      0.0,
+      20.0,
+      36.0
+     ],
+     "z_base": 8.0
+    },
+    {
+     "kind": "bore",
+     "name": "collimator bore 27.10, 33 deep to the lip",
+     "axis": "-z",
+     "tool": 6,
+     "r": 13.55,
+     "xy": [
+      0.0,
+      0.0
+     ],
+     "z_top": 36.0,
+     "z_bot": 3.0,
      "finish": null
     },
     {
      "kind": "drill",
      "hid": "A",
-     "axis": "+y",
-     "d": 6.6,
-     "tool": 33,
+     "axis": "-z",
+     "d": 4.5,
+     "tool": 29,
      "pts": [
       [
-       -30.0,
-       -36.0,
-       12.5
+       -22.0,
+       -22.0,
+       8.0
       ],
       [
-       30.0,
-       -36.0,
-       12.5
+       -22.0,
+       22.0,
+       8.0
+      ],
+      [
+       22.0,
+       -22.0,
+       8.0
+      ],
+      [
+       22.0,
+       22.0,
+       8.0
       ]
      ],
      "depth": 0.0,
      "through": true,
-     "size": "M6",
-     "hole_kind": "cbore"
-    },
-    {
-     "kind": "cbore",
-     "hid": "A",
-     "axis": "+y",
-     "d": 11.0,
-     "depth": 6.6,
-     "tool": 4,
-     "pts": [
-      [
-       -30.0,
-       -36.0,
-       12.5
-      ],
-      [
-       30.0,
-       -36.0,
-       12.5
-      ]
-     ],
-     "hole_d": 6.6
+     "size": "M4",
+     "hole_kind": "clear"
     },
     {
      "kind": "drill",
      "hid": "B",
-     "axis": "-x",
-     "d": 5.5,
-     "tool": 31,
+     "axis": "-y",
+     "d": 3.3,
+     "tool": 26,
      "pts": [
       [
-       40.0,
-       -28.0,
-       12.5
+       24.0,
+       6.0,
+       22.0
       ]
      ],
      "depth": 0.0,
      "through": true,
-     "size": "M5",
-     "hole_kind": "cbore"
+     "size": "M4",
+     "hole_kind": "tap"
     },
     {
-     "kind": "cbore",
-     "hid": "B",
-     "axis": "-x",
-     "d": 9.5,
-     "depth": 5.5,
-     "tool": 4,
+     "kind": "drill",
+     "hid": "C",
+     "axis": "-y",
+     "d": 4.5,
+     "tool": 29,
      "pts": [
       [
-       40.0,
-       -28.0,
-       12.5
+       24.0,
+       6.0,
+       22.0
       ]
      ],
-     "hole_d": 5.5
+     "depth": 5.4,
+     "through": false,
+     "size": "M4",
+     "hole_kind": "clear"
     }
    ],
    "holes": [
     {
      "id": "A",
-     "n": 2,
-     "kind": "cbore",
-     "size": "M6",
-     "callout": "6.6 through, c'bore 11.0 x 6.6 (M6 SHCS) - M6 x 70 up into drop-in T-nuts in the front beam's bottom slot",
-     "axis": "+y",
+     "n": 4,
+     "kind": "clear",
+     "size": "M4",
+     "callout": "4.5 M4 clearance through - M4 x 12 SHCS into the input plate's 4 tapped holes round the port: PATTERN EST. (44 mm square from listing photo 08): measure the plate before drilling",
+     "axis": "-z",
      "pts": [
       [
-       -30.0,
-       -36.0,
-       12.5
+       -22.0,
+       -22.0,
+       8.0
       ],
       [
-       30.0,
-       -36.0,
-       12.5
+       -22.0,
+       22.0,
+       8.0
+      ],
+      [
+       22.0,
+       -22.0,
+       8.0
+      ],
+      [
+       22.0,
+       22.0,
+       8.0
       ]
      ]
     },
     {
      "id": "B",
      "n": 1,
-     "kind": "cbore",
-     "size": "M5",
-     "callout": "5.5 through, c'bore 9.5 x 5.5 (M5 SHCS) - clamp screw across the slit; the far half tapped M5 by hand after drilling 4.2",
-     "axis": "-x",
+     "kind": "tap",
+     "size": "M4",
+     "callout": "M4 x 5 deep thread, tap drill 3.30 x through - clamp screw across the slit: drill 3.3 through both halves, tap through, then open the +y half to 4.5",
+     "axis": "-y",
      "pts": [
       [
-       40.0,
-       -28.0,
-       12.5
+       24.0,
+       6.0,
+       22.0
+      ]
+     ]
+    },
+    {
+     "id": "C",
+     "n": 1,
+     "kind": "clear",
+     "size": "M4",
+     "callout": "4.5 M4 clearance x 5.4 - the +y half opened to 4.5 so the screw pulls the halves together",
+     "axis": "-y",
+     "pts": [
+      [
+       24.0,
+       6.0,
+       22.0
       ]
      ]
     }
@@ -25773,50 +25815,40 @@
    "setups": [
     {
      "name": "MK-22b_A",
-     "up": "+Z",
-     "face": [
-      2,
-      25.0
-     ],
-     "outline": [
-      2,
-      -0.3
-     ],
-     "label": "bore face up: face, outline, collimator bore",
-     "hold": "screwed to a sacrificial plate, or vise on the 88.9 bar's edges",
-     "stock_note": "",
-     "repeat": 1
-    },
-    {
-     "name": "MK-22b_B",
      "up": "-Z",
      "face": [
       2,
       0.0
      ],
+     "outline": [
+      2,
+      -8.3
+     ],
+     "label": "plate face up: face, the beam hole, the flange's outline",
+     "hold": "vise on the bar's sides",
+     "stock_note": "",
+     "repeat": 1
+    },
+    {
+     "name": "MK-22b_B",
+     "up": "+Z",
+     "face": [
+      2,
+      36.0
+     ],
      "outline": null,
-     "label": "flip: face to 25.0",
-     "hold": "vise",
+     "label": "sleeve end up: face to 36.0, round the sleeve and boss to the flange, the collimator bore, holes A",
+     "hold": "vise on the flange's edges (8 mm)",
      "stock_note": "",
      "repeat": 1
     },
     {
      "name": "MK-22b_C",
-     "up": "-Y",
+     "up": "+Y",
      "face": null,
      "outline": null,
-     "label": "bottom up: 2 x M6 c'bores",
-     "hold": "vise on the z faces",
-     "stock_note": "",
-     "repeat": 1
-    },
-    {
-     "name": "MK-22b_D",
-     "up": "+X",
-     "face": null,
-     "outline": null,
-     "label": "+x end up: clamp-screw hole",
-     "hold": "vise on the z faces",
+     "label": "boss side up: the clamp-screw hole",
+     "hold": "vise on the flange's x edges, the sleeve level",
      "stock_note": "",
      "repeat": 1
     }
@@ -25824,23 +25856,25 @@
    "lathe": [],
    "manual": [
     [
-     "slit 1.5 wide from the bore down through the bottom wall (slitting saw or bandsaw)",
+     "slit 1.5 wide from the bore out through the boss, 26 long, stopping 2 mm short of the flange (slitting saw or bandsaw)",
      10.0
     ]
    ],
    "tol": [
-    "bore 40.10 +0.05/0, its axis 31.5 under the beam's underside (the input beam's height)"
+    "bore 27.10 +0.05/0 (the collimator's \u00d827 is an estimate: re-cut to its measured diameter + 0.10), square to the plate face within 0.05",
+    "plate face flat within 0.02 (it seats on the input plate and sets the collimator square to the beam)"
    ],
    "notes": [],
    "changes": [
-    "v2: the collimator saddle (v1 MK-09b, on the horizontal head plate) becomes a clamp block hung under the front cross-beam: v2's head hangs on a vertical plate, and ft_model draws the collimator with no support. Its axis follows head_in_z (world z 390.2)"
+    "#348 (redrawn): v2's clamp block hung under the front cross-beam held the QBH collimator L2, which the laser doesn't need: its fiber ends in IPG's own collimator, which stands vertically on the input plate's \u00d835 port (listing photos 06 and 08). Now a flange on the plate's 4 x M4 and a slit sleeve",
+    "the 4 x M4 pattern (44 mm square) and the collimator's diameter are estimates from photos: measure both before cutting"
    ],
    "finish": "6061: deburr, break edges 0.2-0.5 x 45 deg; as machined, Ra 3.2 um unless stated",
    "sheet": null,
    "buy": null,
    "outside": null,
-   "n_holes": 3,
-   "start_volume_cm3": 161.45
+   "n_holes": 6,
+   "start_volume_cm3": 161.29
   },
   {
    "pid": "MK-24",

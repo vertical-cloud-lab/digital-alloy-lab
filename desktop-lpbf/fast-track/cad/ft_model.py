@@ -418,7 +418,7 @@ MADE = {
     "MK-21": "light ports: window rings on the box's left and front walls; bores in the cube's left plate and door",
     "MK-22": "coaxial branch adapter: cage-cube plate on the head flange; collimator adapter (MK-22b, #348: a 56 x 56 "
              "x 8 flange on the input plate's 4 x M4 round its port (44 mm square), a Ø42 slit sleeve bored to the "
-             "collimator's measured diameter, an M4 clamp)",
+             "collimator's measured diameter, an M4 clamp; fab/parts.py mk22_adapter())",
     "MK-23": "dropped with FT-1T3: the box's 306 mm deck (MK-01) sits on the panel studs with its nuts in counterbores",
     "MK-24": "T3 well block, 136 x 91 x 40 mm 6061: 112.2 x 51.2 R5 bore, four Ø6.1 x 21 heater holes from the end "
              "faces (two each end, 35.55 mm either side of the plate's center), TC hole from -x, overflow slot at +x "

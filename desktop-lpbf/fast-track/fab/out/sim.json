@@ -2026,6 +2026,64 @@
    "rapid_hits": [],
    "slugs_dropped_cm3": 0.0,
    "seconds": 1.4
+  },
+  {
+   "pid": "MK-22b",
+   "res_mm": 0.251,
+   "grid": [
+    265,
+    265,
+    171
+   ],
+   "setups": [
+    {
+     "setup": "MK-22b_A",
+     "up": "-Z",
+     "segments": 466,
+     "removed_cm3": 16.46,
+     "minutes_from_moves": 0.92,
+     "minutes_recount": 0.92,
+     "minutes_freecad": 1.02,
+     "stamp_s": 0.2,
+     "rapid_moves_through_target": 0
+    },
+    {
+     "setup": "MK-22b_B",
+     "up": "+Z",
+     "segments": 5285,
+     "removed_cm3": 98.35,
+     "minutes_from_moves": 4.29,
+     "minutes_recount": 4.3,
+     "minutes_freecad": 5.42,
+     "stamp_s": 0.7,
+     "rapid_moves_through_target": 0
+    },
+    {
+     "setup": "MK-22b_C",
+     "up": "+Y",
+     "segments": 7,
+     "removed_cm3": 0.15,
+     "minutes_from_moves": 0.04,
+     "minutes_recount": 0.05,
+     "minutes_freecad": 0.28,
+     "stamp_s": 0.2,
+     "rapid_moves_through_target": 0
+    }
+   ],
+   "start_cm3": 161.28,
+   "target_cm3": 46.12,
+   "expected_removal_cm3": 115.15,
+   "removed_cm3": 114.96,
+   "removed_pct_of_expected": 99.8,
+   "gouge_cm3": 0.054,
+   "gouge_deep_cm3": 0.0,
+   "gouge_max_depth_mm": 0.25,
+   "left_cm3": 0.244,
+   "left_thick_cm3": 0.041,
+   "left_max_thickness_mm": 1.42,
+   "rapid_hits": [],
+   "slugs_dropped_cm3": 0.0,
+   "seconds": 3.7
   }
  ]
 }

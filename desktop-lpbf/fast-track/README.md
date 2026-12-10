@@ -61,7 +61,7 @@ not-done list; §0a lists what round 2's detailed design changed.
     STEP showed round 1's X-LSQ075B is 285.9 mm long, too long for the deck. Since FT-1T3, FT-1's default bed is the
     112 × 51 mm three-bar plate, on the X-LSM150B.
   - **Custom parts:** 41 kinds of piece to FT-1 on CAD v2 (47 with FT-1V's), every machined one programmed in
-    FreeCAD CAM: **81–165 shop hours** with PR 266's allowances, and 44–90 more for FT-1T3's 22 pieces (round 2's set on the round-1 model: 59–122; round 1
+    FreeCAD CAM: **81–164 shop hours** with PR 266's allowances, and 44–90 more for FT-1T3's 22 pieces (round 2's set on the round-1 model: 59–122; round 1
     guessed 25–40) ([`fab/`](fab/)). A separate review found fixes the programs needed before they run; round 3 made them, and the review's own hours for FT-1 on v2 are 107–137 h with a machinist. No honing, no vacuum seals, no 4th axis.
   - **Cost:** **$37,500–61,500** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
     digitizer) and FT-1T3's bed, **$32,000–53,500 without the monitoring set** (nearest $500), against $70.5k–154.1k for PR 266's BOM.

@@ -478,16 +478,21 @@ def collimator_adapter():
     """MK-22b, redrawn for the input plate: a 56 x 56 x 8 flange on the plate's 4 x M4 round the port (seen in photo 08;
     a 44 mm square, est.) and a slit sleeve Ø42 x 28 bored to the collimator (Ø27.1, cut to the measured diameter) with an
     M4 clamp boss. Local frame as ipg_collimator(): the beam along +z, the flange's plate face on z = 0, the sleeve
-    toward -z; local x along the stack's s (away from the head), y along v."""
+    toward -z; local x along the stack's s (away from the head), y along v. The boss runs the sleeve's full length (no
+    undercut under it), and the slit runs from the bore out through the boss, stopping 2 mm short of the flange; the
+    clamp screw crosses it along y (Ø4.5 in the -y half, tapped M4 in the +y half). fab/parts.py's mk22_adapter() is the
+    same piece."""
     C, A = COLL, ADAPTER
     fw, ft, fr = A["flange"]
     fl = cq.Workplane("XY").box(fw, fw, ft).edges("|Z").fillet(fr).val().translate(V(0, 0, -ft / 2))
     sl = _cyl(21.0, (0, 0, -36.0), (0, 0, 1), 28.0)
-    boss = _box(19.0, 29.0, -6.0, 6.0, -34.0, -12.0)
+    boss = _box(19.0, 29.0, -6.0, 6.0, -36.0, -8.0)
     a = _fuse([fl, sl, boss])
     a = a.cut(_cyl(C["d1"] / 2 + 0.05, (0, 0, -37.0), (0, 0, 1), 34.0))                    # bore, 3 mm lip at the plate
     a = a.cut(_cyl(C["win_d"] / 2 + 3.0, (0, 0, -1.0), (0, 0, 1), 2.0))                     # beam hole in the lip
-    a = a.cut(_box(20.0, 30.0, -0.75, 0.75, -37.0, -10.0))                                  # slit
+    a = a.cut(_box(13.0, 30.0, -0.75, 0.75, -37.0, -10.0))                                  # slit, bore to boss
+    a = a.cut(_cyl(1.65, (24.0, -7.0, -22.0), (0, 1, 0), 14.0))                             # clamp screw: M4 tap
+    a = a.cut(_cyl(2.25, (24.0, -7.0, -22.0), (0, 1, 0), 6.3))                              # drill, -y half 4.5
     for sx in (-1, 1):                                                                       # M4 clearance, on the
         for sy in (-1, 1):                                                                   # plate's 44 mm square
             a = a.cut(_cyl(2.25, (sx * A["holes"], sy * A["holes"], -9.0), (0, 0, 1), 10.0))

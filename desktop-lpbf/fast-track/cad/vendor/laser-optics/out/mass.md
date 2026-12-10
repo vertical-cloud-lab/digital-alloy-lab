@@ -12,7 +12,7 @@ Written by `lo_mass.py`. Frame: the model's (mm; z = 0 on the substrate's top fa
 | hurrySCAN 45 deg input-mirror block (listing photos; square to the hou | L3 | 0.688 | al 2.7 g/cm3 x volume (est.) | -139.8, -59.9, 393.9 |
 | hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 3 spring | L3 | 0.200 | ss 7.95 g/cm3 x volume (est.) | -163.2, -59.9, 371.9 |
 | hurrySCAN input plate (Ø35 port, facing up) and gusset | L3 | 0.230 | al 2.7 g/cm3 x volume (est.) | -132.2, -59.9, 431.1 |
-| Collimator adapter on the input plate's port (MK-22b) | MK-22b | 0.124 | al 2.7 g/cm3 x volume (est.) | -145.3, -59.9, 450.8 |
+| Collimator adapter on the input plate's port (MK-22b) | MK-22b | 0.124 | al 2.7 g/cm3 x volume (est.) | -145.5, -59.9, 450.8 |
 | Collimator (IPG, affixed to the process fiber; Ø27 est.: measure on ar | L1 | 0.423 | ss 7.95 g/cm3 x volume (est.) | -144.3, -59.9, 490.8 |
 | Collimator strain relief (fiber boot) | L1 | 0.003 | rubber 1.2 g/cm3 x volume (est.) | -144.3, -59.9, 561.2 |
 | Beam-tube lens collar, clamped on the lens (MK-10) | MK-10 | 0.436 | al 2.7 g/cm3 x volume (est.) | 0.0, -33.4, 303.6 |
@@ -34,7 +34,7 @@ Written by `lo_mass.py`. Frame: the model's (mm; z = 0 on the substrate's top fa
 | hurrySCAN 45 deg input-mirror block (listing photos; square to the hou | L3 | 0.688 | al 2.7 g/cm3 x volume (est.) | -139.8, -59.9, 416.3 |
 | hurrySCAN input-mirror mount: kinematic plate, 2 thumbscrews, 3 spring | L3 | 0.200 | ss 7.95 g/cm3 x volume (est.) | -163.2, -59.9, 394.3 |
 | hurrySCAN input plate (Ø35 port, facing up) and gusset | L3 | 0.230 | al 2.7 g/cm3 x volume (est.) | -132.2, -59.9, 453.5 |
-| Collimator adapter on the input plate's port (MK-22b) | MK-22b | 0.124 | al 2.7 g/cm3 x volume (est.) | -145.3, -59.9, 473.2 |
+| Collimator adapter on the input plate's port (MK-22b) | MK-22b | 0.124 | al 2.7 g/cm3 x volume (est.) | -145.5, -59.9, 473.2 |
 | Collimator (IPG, affixed to the process fiber; Ø27 est.: measure on ar | L1 | 0.423 | ss 7.95 g/cm3 x volume (est.) | -144.3, -59.9, 513.2 |
 | Collimator strain relief (fiber boot) | L1 | 0.003 | rubber 1.2 g/cm3 x volume (est.) | -144.3, -59.9, 583.6 |
 | Beam-tube lens collar, clamped on the lens (MK-10) | MK-10 | 0.475 | al 2.7 g/cm3 x volume (est.) | -0.0, -30.4, 325.0 |
