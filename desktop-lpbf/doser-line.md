@@ -26,7 +26,7 @@ simulates the hopper the same day; §5 compares the two.
   feeds all of them. A run at ten times the contact stiffness, on L4's own line, mixes the same (H4).
 - **The layer is the cord's.** One pass at an 80 µm gap gives packing 0.23, 68 % coverage and < 1 % holes for a
   free-flowing lot (Γ 0.2), but 0.13, 41 % and 18 % for a cohesive one (Γ 1). That is what the HSS blade gives at
-  the same gap, and it doesn't depend on what feeds the heap (real-size strips S1–S4).
+  the same gap, and it doesn't depend on what feeds the heap (real-size strips S1–S5).
 - **Against the hopper.** #346 found FT-1T3's hopper lays ~25× a layer while its vibrator runs, and proposes pulsing
   and braking the vibrator, which lays 1.2–1.8× the steady need for $0–10. That closes most of the dose gap. Only the
   doser line weighs every layer, and only it can lay several powders across the plate: three alloys a build on FT-1T3,
@@ -36,7 +36,8 @@ simulates the hopper the same day; §5 compares the two.
   with smaller tubes in place of the fluted roller (§4.5).
 
 Nothing here has been built or weighed. The DEM is coarse-grained ×11, dry in the tube and the heap (cohesive in the
-real-size strip), and over-predicts the rig tube's measured rate by a quarter.
+real-size strip), and over-predicts the rig tube's measured rate by a quarter. Its heap push loses a third of the
+heap's parcels under the cord's foot, so its mixing and spill numbers are for the parcels that stay (§2.4).
 
 ## 1. The concept
 
@@ -602,7 +603,7 @@ may not feed from it (fallback: a supply piston on a second vertical stage), and
 ### 4.1 Evenness
 
 **Along the plate, both can be even once they run; only the doser line is metered.** The line tube's line is even to
-the DEM's resolution (≤ 2 % at 5 mm, the lowest millimeter 0.91 of the mean, §2.2), with a one-turn start-up the
+the DEM's resolution (≤ 2 % at 5 mm, its lowest 5 mm 0.96 of the mean on the bridge, §2.2), with a one-turn start-up the
 bridge can follow and a run-out the afterflow lays. The rig's own tube would not do: one surge a turn leaves a 31 % CV
 at 5 mm. The hopper, in #346's DEM, also lays an even sheet while its vibrator runs (CV 4 % per 4 mm), but its output
 is set by the slit's lip gap and how long the motor runs, not by the layer: as drawn it lays ~25× a layer's powder
