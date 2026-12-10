@@ -562,19 +562,19 @@ EKS = dict(d=80.0, L=140.0, ap=66.3, cone_deg=8.0, cone_r0=16.0, cone_z0=18.0, s
            stand=(100.0, 6.0, 22.0))
 # The 90 deg turn under each port (L9, grade B): a Parker 34982-8-4 DIN metric banjo for 1/4 in. hose on an M8 x 1.25
 # banjo bolt. Parker catalog 4400, 82 Series, p. B-198 (fetch_sources.py parker_4400_82, read 2026-12-10): for the 8 mm
-# bolt (R) and 1/4 in. hose, A = 36 from the bolt's axis to the barb's end and B = 16 to the barb's shoulder. The drawing
-# is one for all sizes, so the eye (Ø14 x 8 wide, bored Ø8.2), the Ø7 neck, the shoulder's Ø9 collar and the barb
-# (Ø8.4 ridges on a Ø6.6 core, bored Ø4) are estimates. It takes Push-Lok hose (801, 804, 821, 836), which at 1/4 in. is
-# Ø12.7 outside (Parker's Push-Lok catalogue, p. 9; fetch_sources.py parker_pushlok, read 2026-12-10). The axis port's
-# barb ends inside the dump's footprint (A = 36, the radius 40), so its hose runs under the back face and needs the
-# barb's axis 6.35 + clearance below it: a 3 mm spacer ring (Ø14 x Ø8.2, est.) between two copper washers puts it at 9,
-# the hose 2.65 under the face (on the eye alone it was at 5, the hose 1.35 into the dump). Both ports take the same
-# stack. The bolt: Stafford Vehicle Components M8x1.25-SBBP, M8 x 1.25, 20 under the hex (s-v-c.co.uk, read
-# 2026-12-10); Parker's own (AM-03, same page: hex 12) is M8 x 1. Its hex is taken as Parker's 12, its 6 mm head and
-# Ø4 bores est. The copper washers are 8 x 14 x 1 (DIN 7603 A, est.); the one on the dump's face covers its Ø10 seal
-# recess. Stack under the back face: washer 1, spacer 3, washer 1, eye 8, washer 1, head 6 = 20 (S2 leaves 28: the
-# stand's plate 22 under the face, with a hole under each head). The bolt's tip reaches 6 above the face, 4.5 into the
-# thread, short of the Ø74 gap at 7; that part, inside the port, isn't drawn (as for the maker's fittings).
+# bolt (R) and 1/4 in. hose, A = 36 from the bolt's axis to the barb's end and B = 16 to the barb's shoulder. The
+# drawing is one for all sizes, so the eye (Ø14 x 8 wide, bored Ø8.2), the Ø7 neck, the shoulder's Ø9 collar and the
+# barb (Ø8.4 ridges on a Ø6.6 core, bored Ø4) are estimates. It takes Push-Lok hose (801, 804, 821, 836), which at 1/4
+# in. is Ø12.7 outside (Parker's Push-Lok catalogue, p. 9; fetch_sources.py parker_pushlok, read 2026-12-10). The axis
+# port's barb ends inside the dump's footprint (A = 36, the radius 40), so its hose runs under the back face and needs
+# the barb's axis 6.35 + clearance below it: a 3 mm spacer ring (Ø14 x Ø8.2, est.) between two copper washers puts it at
+# 9, the hose 2.65 under the face (on the eye alone it was at 5, the hose 1.35 into the dump). Both ports take the same
+# stack. The bolt: Stafford Vehicle Components M8x1.25-SBBP, M8 x 1.25, 20 under the hex (s-v-c.co.uk, read 2026-12-10);
+# Parker's own (AM-03, same page: hex 12) is M8 x 1. Its hex is taken as Parker's 12, its 6 mm head and Ø4 bores est.
+# The copper washers are Parker's 853009-8 (same page), drawn 8 x 14 x 1 (DIN 7603 A, est.); the one on the dump's face
+# covers its Ø10 seal recess. Stack under the back face: washer 1, spacer 3, washer 1, eye 8, washer 1, head 6 = 20 (S2
+# leaves 28: the stand's plate 22 under the face, with a hole under each head). The bolt's tip reaches 6 above the face,
+# 4.5 into the thread, short of the Ø74 gap at 7; that part, inside the port, isn't drawn (as for the maker's fittings).
 BANJO = dict(A=36.0, B=16.0, eye=(14.0, 8.0, 8.2), neck=7.0, collar=(9.0, 2.0), barb=(8.4, 6.6, 4.5), bore=4.0,
              bolt=dict(L=20.0, hex=12.0, k=6.0, d=8.0, bore=4.0), washer=(14.0, 8.2, 1.0), spacer=(14.0, 8.2, 3.0),
              hose=(12.7, 48.0),                                           # Push-Lok 1/4 in.: OD, drawn to 48 from the axis
