@@ -10,7 +10,7 @@ envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check 
 | State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |
 |---|---:|---:|---:|---:|---|
 | S1 | 32 | 0 | 6 | 0 | - |
-| S2 | 55 | 0 | 9 | 0 | Water-cooled beam dump, 1 kW 2.7, Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47 |
+| S2 | 57 | 0 | 9 | 0 | Water-cooled beam dump, 1 kW 2.7, Beam-tube lens collar, clamped on the lens 16.62, Beam tube centre section, split, long 20.88, Cover-slide holder, Ø92 opening 22.47 |
 | FT-0 | 101 | 0 | 10 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, FT-0 spreader bar, 48 mm, ground edge, parked 5.9, Heater plate Ø39.8 x 24 6.0 |
 | FT-1 | 134 | 0 | 11 | 0 | Substrate 112 x 51 x 6 0.0, Well block 136 x 91 x 40, 112.2 x 51.2 R5 bore 2.76, Dowel pins Ø4 x 8, heater plate to substrate 3.0, Cover-slide holder, Ø92 opening 3.63 |
 | FT-1V | 128 | 0 | 11 | 0 | Well block, Ø40.00 bore 0.0, Substrate disc Ø39.8 x 6 0.0, Cord clamp 3.49, Silicone-cord blade, 3 mm, 46 long 3.94 |
@@ -356,4 +356,4 @@ Pump speed (1 L/s effective) and base pressures are estimates; the floor is set 
 | cube (FT-1V) | 0.675 | still air | 25-36 | 61 | 50.0 |
 | cube (FT-1V) | 0.675 | fan | 8-11 | 36 | 50.0 |
 
-Run time 1495 s.
+Run time 1447 s.

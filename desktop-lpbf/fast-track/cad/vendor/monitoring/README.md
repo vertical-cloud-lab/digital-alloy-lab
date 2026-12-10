@@ -13,7 +13,7 @@ the makers' STEP files and drawings as our own parametric code, and checked agai
 | `optics_check.py` → `out/optics.json` | the camera's field through every aperture to its lens's real entrance pupil, the lights' cones, the photodiode's field stop and its spot on the die |
 | `tube_path.py` → `out/tube_path.json` | the beam tube's half-shells past MK-19b: straight out, and the −x half turned 180° then slid +x |
 | `before_dump.py`, `render_parts.py` → `img/` | before (PR 294's head, `99c41ed`) and after stills of each part |
-| `out/checks-monitoring.json`, `.md` | the full `ft_checks` run on this branch (on 62d221a, 16:50-17:15 UTC: 0 clashes in every state, the beam clear, the door 26 deg), kept here, because `../../out/checks.*` is shared by the six FT-1 sessions and is regenerated when they merge. L9b came after it; `ft_checks.py S2` with L9b: 57 parts, 0 clashes, the same 9 contacts, 0 beam hits. |
+| `out/checks-monitoring.json`, `.md` | the full `ft_checks` run on this branch (on 40ceed4f, 17:59-18:23 UTC: 0 clashes in every state, the beam clear, the door 26 deg; with L9b in S2, whose detector is 24.7 mm from the beam, and MON10's GCX1420 key switch), kept here, because `../../out/checks.*` is shared by the six FT-1 sessions and is regenerated when they merge. It matches the run on 62d221a except for S2's two L9b parts, and the run on b7663174 (before the key switch) exactly. |
 
 ## Run it
 

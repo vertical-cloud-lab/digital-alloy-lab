@@ -379,8 +379,9 @@ MON4, MON5 and MON8 blocks.
   an f/2 cone leaves a Ø1.9 spot on it; the first draw's 7.2 mm would have left Ø4.2. The FESH1000 and FBH700-40 now
   sit in the collimated return ahead of the doublet, not in its f/2 cone, and the doublet's focus is on the foil.
 
-**Second pass on the lowest grades** ([`FIDELITY.md`](vendor/monitoring/FIDELITY.md)). One D is left: MON10's key
-switch, which isn't chosen.
+**Second pass on the lowest grades** ([`FIDELITY.md`](vendor/monitoring/FIDELITY.md)). No D is left. MON10's key
+switch, the last one, is drawn as AutomationDirect's GCX1420 from its drawing (B), with a Ø44 spot-face inside the
+box's drafted wall. It is still to choose: its key comes out in both positions.
 - The 25 mm M2514-MP2 is drawn from Computar's drawing (B). The first estimate had it Ø34 with an M27 filter thread;
   it is Ø33.5 with M30.5 × 0.5.
 - MON5's cable is RG58C/U with Pomona's BNC plug (B).
