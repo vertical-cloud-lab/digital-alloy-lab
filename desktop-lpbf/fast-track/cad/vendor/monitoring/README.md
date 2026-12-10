@@ -12,7 +12,7 @@ the makers' STEP files and drawings as our own parametric code, and checked agai
 | `optics_check.py` → `out/optics.json` | the camera's field through every aperture to its lens's real entrance pupil, the lights' cones, the photodiode's field stop and its spot on the die |
 | `tube_path.py` → `out/tube_path.json` | the beam tube's half-shells past MK-19b: straight out, and the −x half turned 180° then slid +x |
 | `before_dump.py`, `render_parts.py` → `img/` | before (PR 294's head, `99c41ed`) and after stills of each part |
-| `out/checks-monitoring.json` | the full `ft_checks` run on this branch, kept here, because `../../out/checks.*` is shared by the six FT-1 sessions and is regenerated when they merge |
+| `out/checks-monitoring.json`, `.md` | the full `ft_checks` run on this branch (on 62d221a, 16:50-17:15 UTC: 0 clashes in every state, the beam clear, the door 26 deg), kept here, because `../../out/checks.*` is shared by the six FT-1 sessions and is regenerated when they merge. L9b came after it; `ft_checks.py S2` with L9b: 57 parts, 0 clashes, the same 9 contacts, 0 beam hits. |
 
 ## Run it
 
