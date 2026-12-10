@@ -69,6 +69,14 @@ section with a single flight that feeds the metering section, the whole tube tur
 NEMA 11 through powder-doser's 44/20 gear. At the bulk packing (0.55) the reservoir section holds ~95 g at 100 mm
 long and 142 g at 150 mm, and the metering section another ~5 g.
 
+<img src="analysis/doser-line/out/cad_line_tube.png" alt="The line tube's metering section, half section" width="300">
+
+*The line tube's metering section as a solid ([`cad/line_tube_cad.py`](analysis/doser-line/cad/line_tube_cad.py),
+STEP and STL in [`cad/out/`](analysis/doser-line/cad/out/)), drawn from the geometry every line-tube DEM case ran: half
+section, exit at the bottom, 64 mm tall with an 8 mm plain collar at the top. Its wall is 1.5 mm (Ø13) for a printed
+bench part; on the machine it is a Ø11 × 0.5 stainless sleeve with the flights and core printed as an insert. Whether
+the flights print cleanly inside the Ø10 bore is untested.*
+
 ### 1.2 Where it rides: a y-axis bridge, not the carriage
 
 The issue suggested a gantry or the recoater's own carriage. The carriage looked simplest, and it is how the first
@@ -785,6 +793,7 @@ scipy, matplotlib, mujoco, cadquery and pyvista. From `desktop-lpbf/analysis/dos
 /tmp/venv/bin/python gantry_mujoco.py                  # out/gantry.json, gantry.png
 /tmp/venv/bin/python closed_loop.py                    # out/closed_loop.json, closed_loop.png
 xvfb-run -a -s "-screen 0 1600x1200x24" /tmp/venv/bin/python cad/doser_line_cad.py   # STEP/STL, renders, clearances
+xvfb-run -a -s "-screen 0 1600x1200x24" /tmp/venv/bin/python cad/line_tube_cad.py     # the line tube as a solid
 cd dem
 /tmp/venv/bin/python doser_dem.py run cases/A2_rig_tip1_cg11.json     # one case (writes /tmp/doserline/<case>/)
 /tmp/venv/bin/python queue.py plan_runner.json                       # the rest, two heavy jobs at a time
@@ -818,10 +827,11 @@ The GPU cases for ORC are in [`analysis/doser-line/orc/`](analysis/doser-line/or
 
 From `desktop-lpbf/analysis/doser-line/` unless noted.
 
-- **The bench.** Nothing here has been printed, run or weighed. First, draw the line tube for printing from §1.1's
-  dimensions. The CAD in `cad/out/` has only its envelope, and the DEM's mesh (`out/dem/micro_tube_world.obj`) shows
-  the flights. Run it on powder-doser's rig (§4.5, step 1): 20 lines at 120 rpm over a plate moving at 20 mm/s, each
-  weighed in 5 mm slices. Then #346's bench check 3 for the pulsed hopper.
+- **The bench.** Nothing here has been printed, run or weighed. First, print the line tube's metering section
+  (`cad/out/line_tube.stl`, from `cad/line_tube_cad.py`) and check that its flights come out clean inside the Ø10
+  bore. It still needs a coupling to the rig's drive at its collar, which depends on the rig. Then run it on
+  powder-doser's rig (§4.5, step 1): 20 lines at 120 rpm over a plate moving at 20 mm/s, each weighed in 5 mm slices.
+  Then #346's bench check 3 for the pulsed hopper.
 - **Any GPU run.** [`orc/`](analysis/doser-line/orc/README.md) has the real-size strip over the whole stroke, the heap
   push at CG 4 and the line tube at CG 4. They are written for BYU's ORC and have not run. On an ORC login node:
   `bash orc/orc_doser.sh setup`, then `smoke`, then `submit`.
