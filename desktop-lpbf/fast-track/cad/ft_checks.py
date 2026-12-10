@@ -191,6 +191,35 @@ JOINTS = [
     ("Dump water lines", "Dump banjos", "hoses on the banjos' barbs"),
     ("Flowmeter", "Dump water lines", "flowmeter in the return line"),
     ("Thermocouple tees", "Dump water lines", "tees in the lines"),
+    # #350: the enclosure-frame subsystem's real parts (vendor/enclosure-frame)
+    ("Quarter-turn latch", "Quarter-turn latch", "the cam on the latch's shaft"),
+    ("Poured-in-place door gasket", "Saginaw", "the bead pressed on the collar's rolled edge, as Saginaw's STEP has it"),
+    ("Concealed hinges", "Concealed hinges", "L-pins and screws in the hinges"),
+    ("Lid interlock", "Lid interlock", "the key in its switch's head"),
+    ("Door interlock", "Door interlock", "the key in its switch's head"),
+    ("Bracket screws", "Drop-in T-nuts", "screws threaded into the T-nuts"),
+    ("Brace pivot screws", "Brace pivot T-nuts", "screws threaded into the T-nuts"),
+    ("Fan strip screws", "Fan strip T-nuts", "screws threaded into the T-nuts"),
+    ("Front knee brace screws", "Front knee brace T-nuts", "screws threaded into the T-nuts"),
+    ("Fan strip screws", "Fan strip on", "M4 threaded into the strip"),
+    ("Brace pivot screws", "Gantry braces", "M8 into the braces' end taps (80/20 30-7059)"),
+    ("Front-post foot screws", "Gantry uprights", "M12 into the post's end tap"),
+    ("Front-post foot screws", "Bench top", "#10 wood screws into the bench"),
+    ("Front-post foot screws", "T-slot base", "M6 into the rail's T-nuts"),
+    ("Front-post feet", "Gantry uprights", "post on its foot"),
+    ("Front-post feet", "T-slot base", "foot bolted to the front base rail"),
+    ("Cube O-rings", "Cube ", "where Ideal Vacuum's assembly P109184 draws it: through the boss's root"),
+    ("Cube O-rings", "Ideal Vacuum 12", "pressed into the frame's lead-in"),
+    ("Door hinge screws", "Cube ", "screws in the plates' 1/4-20 taps"),
+    ("Door hinge screws", "Door hinges", "screws through the leaves"),
+    ("Door quick knobs", "Door quick-knob studs", "the star on its stud"),
+    ("Door quick-knob studs", "Ideal Vacuum 12", "studs in the frame's taps"),
+    ("Cube plate screws", "Ideal Vacuum 12", "screws in the frame's taps"),
+    ("KF-25 bulkhead U-clamps", "Cube ", "#10 screws in the plate's taps"),
+    ("KF-25 bulkhead U-clamps", "KF-25 ports", "the clamp on the flange"),
+    ("KF-25 ports", "Cube ", "the centering ring on the port's face"),
+    ("Box mounting screws", "Saginaw", "through the back's mounting holes"),
+    ("Box mounting screws", "T-slot base", "M6 into the support rails' T-nuts"),
 ] + __import__("mp_model").JOINTS          # #349: the stages', piston's and recoater's real parts (vendor/motion-powder)
 
 
@@ -700,7 +729,8 @@ def bed_swap(beds=("t3", "d40", "d25"), step=2.0):
             bb = bb.add(p.shape.BoundingBox())
         body = [p for p in rest if p.name.startswith("Saginaw") and p.name.endswith("(body)")][0]
         y_in = body.shape.BoundingBox().ymin + VEN.SAG["t"]             # the front wall's inner face
-        y_open = y_in + VEN.SAG["lip"]                                  # the rim's lip: the opening's front edge
+        y_open = (body.shape.BoundingBox().ymin                         # the door opening's front edge: the real
+                  + (M.EFS.S["W"] - M.EFS.S["open"][0]) / 2)            # box's 241.3 mm collar (#350), not the old 22 mm lip
         fwd = max(0.0, math.floor((bb.ymin - (y_open + 5.0)) / step) * step)
         up1 = 60.0
         up2 = math.ceil((L["rim"] + 5.0 - (bb.zmin + up1)) / step) * step
@@ -825,7 +855,8 @@ def fit_checks():
     x150 = M.RC150["x0"]
     out = dict(deck_box_mm=(round(dx1 - dx0, 1), P["deck"][1]), deck_cube_mm=P["deck"],
                box_inside_mm=[round(v, 1) for v in P["box_in"]],
-               box_door_opening_mm_est=[round(v, 1) for v in VEN.saginaw_16el1208sslp()["opening"]],
+               box_door_opening_mm=[M.EFS.S["open"][1], M.EFS.S["open"][0]],   # x, y: the collar's inside (#350,
+               box_door_opening_old_est_mm=[round(v, 1) for v in VEN.saginaw_16el1208sslp()["opening"]],   # Saginaw's STEP)
                box_deck_to_walls_mm=[round(dx0 - (xc - bx / 2), 1), round((xc + bx / 2) - dx1, 1),
                                      round((P["box_in"][1] - P["deck"][1]) / 2, 1)],
                x_lsm150b_inside_box_deck_mm=[round(x150 + ext150[0] - dx0, 1), round(dx1 - (x150 + ext150[1]), 1)],
@@ -833,6 +864,11 @@ def fit_checks():
                deck_through_opening_margin_mm=round(P["cube_open"] - max(P["deck"]), 1),
                cube_opening_needed_mm=round(max(P["deck"]) + 2.0, 1),
                lesker_bx1212s_inside_mm=304.8, deck_in_lesker_margin_mm=round((304.8 - max(P["deck"])) / 2, 1))
+    ow, ol = M.EFS.S["open"]                     # #350: the box's deck through the door's collar (y across 241.3)
+    out["box_deck_flat_through_door"] = (dx1 - dx0) <= ol - 2.0 and P["deck"][1] <= ow - 2.0
+    out["box_deck_over_door_width_mm"] = round(P["deck"][1] - ow, 1)
+    out["box_deck_tilt_to_pass_deg"] = next((a_ for a_ in range(91) if P["deck"][1] * math.cos(math.radians(a_))
+                                             + P["deck_t"] * math.sin(math.radians(a_)) <= ow - 2.0), None)
     stages = {"X-LSM150B-E03 (FT-1)": ext150[1] - ext150[0], "X-LSM100B-E03 (FT-1V)": ext[1] - ext[0],
               "X-LSQ075B-E01 (rejected)": VEN.LSQ["X-LSQ075B-E01"][0],
               "X-LSQ150B-E01 (rejected)": VEN.LSQ["X-LSQ150B-E01"][0]}
@@ -957,6 +993,13 @@ def main():
     OUT.mkdir(exist_ok=True)
     t0 = time.time()
     only = sys.argv[1:]
+    if only == ["fit"]:                         # the fit table into an existing full run's outputs (#350)
+        res = json.loads((OUT / "checks.json").read_text())
+        res["fit"] = fit_checks()
+        (OUT / "checks.json").write_text(json.dumps(res, indent=1, default=str))
+        write_md(res)
+        print(f"updated the fit table in out/checks.json, out/checks.md in {time.time() - t0:.0f} s")
+        return
     if only == ["bedswap"]:                     # add the bed swap to an existing full run's outputs
         res = json.loads((OUT / "checks.json").read_text())
         res["bed_swap"] = bed_swap()
@@ -1047,10 +1090,11 @@ def write_md(res):
           f"Generated from `ft_model.py` with the gantry `P['gantry'] = \"{g}\"`"
           + (" (the g3 frame: the head's far face held from both cross-beams, the default since round 3, 2026-11-28)."
              if g.endswith("_g3") else "."),
-          "The stages are drawn from Zaber's and Thorlabs' STEP files, the box,",
-          "head and lens from their makers' drawings (`ft_vendor.py`, `out/vendor-verify.json`); the laser, fiber,",
-          "collimator, the head's connectors and input stack, the lens and the dump from drawings, datasheets and the",
-          "sellers' photos (`vendor/laser-optics/lo_parts.py`, grades in its `FIDELITY.md`, #348); other bought parts are",
+          "The stages are drawn from Zaber's and Thorlabs' STEP files, the head and lens from their makers' drawings",
+          "(`ft_vendor.py`, `out/vendor-verify.json`); the laser, fiber, collimator, the head's connectors and input stack,",
+          "the lens and the dump from drawings, datasheets and the sellers' photos (`vendor/laser-optics/lo_parts.py`, #348);",
+          "the box, the cube, the T-slot frame and the interlocks from their makers' STEP files and drawings",
+          "(`vendor/enclosure-frame/`, #350); each subsystem's grades are in its `FIDELITY.md`; other bought parts are",
           "envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check the maker's drawing'.", ""]
     md += ["## 1. Interference and the beam, by state", "",
            "| State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |",
@@ -1128,7 +1172,7 @@ def write_md(res):
                    md_table([{k: v for k, v in r.items() if k != "sweep"} for r in m[g]["nearest"][:6]])]
     for key, lab in (("door", "with the layer camera on its post"), ("door_no_camera", "with the camera unclipped")):
         d = res[key]
-        md += [f"**Box door (FT-1) opened about its hinges, {lab}** (axis est. at y {d['hinge_axis_y']}, "
+        md += [f"**Box door (FT-1) opened about its hinges, {lab}** (the concealed hinges' L-pins, from Saginaw's STEP: y {d['hinge_axis_y']}, "
                f"z {d['hinge_axis_z']}; the beam tube's centre section off): free to **{d['last_free_deg']} deg**, the "
                f"front edge then {d['front_edge_rise_mm']} mm up.", ""]
         if d["first_contact"]:
@@ -1295,27 +1339,32 @@ def front_gap_access(state="FT-0", pitches=(0.0, 30.0, 45.0), dx=4.0, dz=2.0, y0
     return out
 
 
-def cube_door_swing(state="FT-1V", max_deg=90, step=1.0):
-    """FT-1V: the cube's front plate (its door, hinge kit along x at its bottom, as drawn) and the MON3 light on it
-    rotated forward and down about the hinge's axis; the first angle at which they touch a fixed part outside the
-    cube (python-fcl), and what."""
+def cube_door_swing(state="FT-1V", max_deg=120, step=1.0):
+    """FT-1V: the cube's door (#350: hinged on its left edge by two P106868, a vertical pin) swung open with its knobs
+    (undone, studs out) and what rides on it; the first angle at which they touch anything outside the cube
+    (python-fcl), and what. vendor/enclosure-frame/ef_checks.py has the same sweep with the key's exit angle."""
     parts = M.build(state)
-    hb = [p for p in parts if p.name.startswith("Door hinges")][0].shape.BoundingBox()
-    y_h, z_h = (hb.ymin + hb.ymax) / 2, (hb.zmin + hb.zmax) / 2
-    door = [p for p in parts if p.name.startswith(("Cube front plate", "Raking light from -y", "Light port ring and window (MK-21, MON3)"))]
-    statics = [p for p in parts if p not in door and not p.name.startswith(("Ideal Vacuum", "Cube ", "Door hinges", "Door interlock", "Bench top",
-                                                                             "Surface thermocouples"))]
-    pivot = np.array([0.0, y_h, z_h])
+    xc, yc = P["deck_c"]
+    H = P["cube_frame"] / 2
+    px, py = xc - H - 6.35, yc - H - 6.35                   # EFP.door_open's pin
+    door = [p for p in parts if p.name.startswith(("Cube front plate", "Door quick knobs", "Door interlock key",
+                                                   "Raking light from -y", "Light port ring and window (MK-21, MON3)"))]
+    statics = [p for p in parts if p not in door and not p.name.startswith(
+        ("Ideal Vacuum 12", "Door hinges", "Door hinge screws", "Door quick-knob studs", "Cube O-rings", "Bench top",
+         "Surface thermocouples"))]
+    pivot = np.array([px, py, 0.0])
     poses = []
     for k in range(0, int(max_deg / step) + 1):
-        R = _rot_x(math.radians(k * step))                      # the top goes forward (-y) and down
+        a = -math.radians(k * step)                         # the free (right) edge comes out toward -y
+        R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]], float)
         poses.append((k * step, R, pivot - R @ pivot))
-    rows, hits = fcl_sweep(statics, door, poses, "cube door")
+    skip = lambda m, s_: m.name.startswith("Door interlock key") and s_.name.startswith("Door interlock:")  # noqa: E731
+    rows, hits = fcl_sweep(statics, door, poses, "cube door", skip=skip)
     first = None
     if hits:
         a0 = min(h["pose"] for h in hits)
         first = dict(angle_deg=float(a0), contacts=[h for h in hits if h["pose"] == a0][:6])
-    return dict(hinge_axis_y=round(y_h, 1), hinge_axis_z=round(z_h, 1), first_contact=first,
+    return dict(hinge_axis_x=round(px, 1), hinge_axis_y=round(py, 1), axis="z", first_contact=first,
                 last_free_deg=(first["angle_deg"] - step) if first else max_deg)
 
 

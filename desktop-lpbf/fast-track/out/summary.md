@@ -83,33 +83,33 @@ So a build takes about 1.6 size-300 cylinders (9.5 std m3 each): two on a manifo
 
 Cost by alternative (parts.csv), rounded to the nearest $500 (each line on its own, so the groups need not add up to the total; exact sums in out/costs.csv):
 
-- **FT0**: $24,500-41,000 (without the monitoring group: $19,500-34,500); vendors at or over $3,500 (PO, exact): McMaster ($4,210); on cards (every other vendor, high prices): $28,000, 2.8x one card's $10,000 monthly limit (1.4x a department custodian card's $20,000)
-  - Laser and optics (used): $6,500-9,000
+- **FT0**: $24,000-41,500 (without the monitoring group: $19,000-35,000); vendors at or over $3,500 (PO, exact): none; on cards (every other vendor, high prices): $32,500, 3.3x one card's $10,000 monthly limit (1.6x a department custodian card's $20,000)
+  - Laser and optics (used): $5,500-8,500
   - Scan control and computing: $1,000-2,500
   - Motion: $0-0
-  - Enclosure and chamber: $1,500-2,000
+  - Enclosure and chamber: $2,000-2,500
   - Heated plate: $500-1,000
   - Gas and O2: $2,500-4,500
   - Safety: $3,000-3,500
   - Stock and fabrication: $4,500-9,000
   - Powder handling: $0-2,500
   - Monitoring: $4,500-6,500
-- **FT1**: $37,500-61,500 (without the monitoring group: $32,000-53,500); vendors at or over $3,500 (PO, exact): Zaber ($6,029); on cards (every other vendor, high prices): $39,000, 3.9x one card's $10,000 monthly limit (1.9x a department custodian card's $20,000)
-  - Laser and optics (used): $6,500-9,000
+- **FT1**: $37,000-62,000 (without the monitoring group: $32,000-54,000); vendors at or over $3,500 (PO, exact): Zaber ($6,029); on cards (every other vendor, high prices): $39,000, 3.9x one card's $10,000 monthly limit (2.0x a department custodian card's $20,000)
+  - Laser and optics (used): $5,500-8,500
   - Scan control and computing: $1,500-3,000
   - Motion: $6,000-6,000
-  - Enclosure and chamber: $1,500-2,000
+  - Enclosure and chamber: $2,000-3,000
   - Heated plate: $1,500-2,000
   - Gas and O2: $3,500-6,500
   - Safety: $3,000-3,500
   - Stock and fabrication: $9,500-19,000
   - Powder handling: $0-2,500
   - Monitoring: $5,500-8,000
-- **FT1V**: $44,000-66,000 (without the monitoring group: $38,500-58,000); vendors at or over $3,500 (PO, exact): Zaber ($5,896), Ideal Vacuum ($9,450), McMaster ($3,740); on cards (every other vendor, high prices): $32,000, 3.2x one card's $10,000 monthly limit (1.6x a department custodian card's $20,000)
-  - Laser and optics (used): $5,500-8,500
+- **FT1V**: $43,500-66,000 (without the monitoring group: $38,000-58,500); vendors at or over $3,500 (PO, exact): Zaber ($5,896), Ideal Vacuum ($9,500); on cards (every other vendor, high prices): $36,000, 3.6x one card's $10,000 monthly limit (1.8x a department custodian card's $20,000)
+  - Laser and optics (used): $5,000-8,000
   - Scan control and computing: $1,500-3,000
   - Motion: $6,000-6,000
-  - Enclosure and chamber: $11,500-13,500
+  - Enclosure and chamber: $12,000-14,500
   - Heated plate: $1,000-1,500
   - Gas and O2: $2,500-4,000
   - Safety: $3,000-3,500

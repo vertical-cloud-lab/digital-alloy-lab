@@ -1,18 +1,25 @@
 item,qty,size_or_length_mm,where,source
-"T-slot 45 mm, back posts",2,548.7,on the support rails,ft_model
-"T-slot 45 mm, front posts",2,750.7,"on foot brackets, 25 in front of the front rail",ft_model
-"T-slot 30 mm, base and support rails (along x)",4,580.0,under the box's mounting holes,ft_model
+"T-slot 45 mm (80/20 45-4545), back posts",2,561.0,on the support rails,ft_model
+"T-slot 45 mm (80/20 45-4545), front posts",2,759.5,"on our 3/8 in. L feet, 25 in front of the front rail",ft_model
+"T-slot 30 mm (80/20 30-3030), base and support rails (along x)",4,580.0,under the box's mounting holes,ft_model
 "T-slot 30 mm, base cross members (along y)",2,236.7,bench ends,ft_model
 "T-slot 30 mm, support posts",4,148.0,base to support rails,ft_model
 "T-slot 30 mm, gantry cross-beams (back, front)",2,475.0,at the head flange,ft_model
-"T-slot 30 mm, side diagonals, ends mitred 59.8 deg",2,565.3,front post top to back post base,ft_model (cut length est.: to the ends' pivot brackets)
-"T-slot 30 mm, knee braces, back, 45 deg ends",2,169.7,back posts to the back beam,ft_model
-"T-slot 30 mm, knee braces, front, 45 deg ends",2,113.1,front posts to the front beam,ft_model
-"pivot (hinge) brackets, 30 series, for the diagonals and knee braces",12,,one per brace end (12 ends),"estimate; catalogue part, PN not read"
-corner brackets 30 series (2 per joint),24,,"base frame (8), support posts (16)",estimate
-corner brackets 45-to-30 (2 per joint),8,,cross-beams to the four posts,estimate
-foot plates for the 45 mm front posts,2,,ft_model's front-post foot brackets,estimate; catalogue part
-"drop-in T-nuts M6, 30 series",38,,"frame, MK-09c/d, MK-15a",estimate
+"T-slot 30 mm, side diagonals, square ends, M8 end tap each end, on 14014 pivots",2,439.8,"front post top to back post base, 60.4 deg; each pivot takes 68.1 mm of the 576.0 between the posts' faces",ft_model (EFT.pivot_14014)
+"T-slot 30 mm, knee braces, back, square ends, M8 end tap each end, on 14014 pivots",2,61.1,"back posts to the back beam, 45 deg",ft_model (EFT.pivot_14014)
+"45 degree supports, 30 series (80/20 30-2565), each with 2 M8 x 16 SHCS, 2 washers and 2 x 13025 T-nuts",2,160.0,"front knee braces, front posts to the front beam: the centreline 91.9 mm each way from the inside corner; too short a brace for two 14014s (it would leave 21.4 mm of profile)",ft_model (EFT.support_45)
+"M8 slide-in T-nuts, 45 series (80/20 13049)",2,,the supports' ends on the 45 front posts (the kits' 13025s fit the beam's 30 slot only),ft_model (EFT.support_45)
+"2 hole pivot joints, 30 series (80/20 14014)",8,,both ends of the side diagonals and the back knee braces,ft_model (EFT.pivot_14014)
+"end taps, 30 series, M8 x 1.25 (80/20 30-7059)",8,,the pivoted braces' ends,ft_model
+M8 x 25 SHCS (80/20 11-8525),8,,the pivots into the braces' end taps,ft_model
+M6 SHCS and drop-in T-nut for the pivots,8,,x 18 with a 13129 on the 45 posts (6); 80/20 75-3595 (x 16 with a 13117) on the back beam (2),ft_model
+"inside corner brackets, 30 series (80/20 30-4302), with an M6 x 12 BHCS and a 13117 T-nut per leg (an M6 x 16 and a 13129 on a 45 post)",26,,"support posts, inner faces only: on the base rail, on the cross member's top, under the support rail (12); base cross members' ends (4); back posts, inside (2); cross-beams to the posts, top and bottom (8)",ft_model (ef_parts.frame_brackets)
+"front-post L feet, ours: 3/8 in. 6061, an M12 x 30 flat head (DIN 7991), 2 x M6 x 12 BHCS, 2 x #10 wood screws each",2,,"under the front posts, up the front base rail",ft_model (ef_parts.front_feet)
+"fan strip, ours: 3 mm 6061, 30 x 167, 2 M6 x 16 BHCS and 13129 T-nuts, 2 M4 x 30 pan heads",1,,the enclosure fan (E7) on the back left post's inner face,ft_model (ef_parts.fan_on_post)
+"box mounting: M6 x 12 BHCS, Ø18 sealing washer, 13117 T-nut",4,,through the box's back (Ø11.1 holes) into the support rails,ft_model (ef_parts.box_mounting)
+"drop-in T-nuts M6, 30 series (80/20 13117), frame",50,,"brackets (42), feet (4), box mounting (4); as also counted in the rows above",ft_model
+"drop-in T-nuts M6, 45 series (80/20 13129), frame",10,,"the brackets' legs on the 45 posts: cross-beams (8), back posts (2); with M6 x 16 BHCS",ft_model
+"drop-in T-nuts M6, 30 series, for MK-09c/d, MK-15a, MK-22b",16,,the made parts on the frame,"a guess, not counted (the old row's 40 covered these and the frame together)"
 "drop-in T-nuts M5, 30 series",16,,spares,estimate
 "toggle clamps (draw latches), small, stainless",4,,"two per beam-tube centre section (MK-10a, MK-10b)","catalogue part, PN not read"
 12 mm post (M6 / M4) and right-angle post clamp,1,,camera post and arm (MK-20),"Thorlabs class, PN not read"

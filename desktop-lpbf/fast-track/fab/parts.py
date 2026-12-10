@@ -58,7 +58,7 @@ def frame():
     y_f = ry[0] - h - P["front_post_gap"] - hp
     xe = LAX - P["head_obj_x"]
     z_beam = hb + 90.0
-    z_up_top = P["lens_ffl"] + P["dz_cube"] + 90.0 + h + 10.0
+    z_up_top = P["lens_ffl"] + P["dz_cube"] + 90.0 + h + 30.0     # as ft_model (#350: 30 above FT-1V's beam)
     return dict(h=h, ry=ry, ux=ux, hb=hb, hp=hp, y_f=y_f, xe=xe, fl_x0=xe - 12.0, fl_x1=xe, z_beam=z_beam,
                 z_up_top=z_up_top, zb=P["bench_z"], z_rail_top=L_BOX["under"], xf0=xe + P["head"][0],
                 y_in=LAY - P["head_disp"], z_in=hb + P["head_in_z"], zt=z_beam + h)
@@ -3040,28 +3040,55 @@ def bought_frame():
     ry, ux = f["ry"], f["ux"]
     d_len = math.hypot((ry[1] - hp) - (f["y_f"] + hp), (f["z_up_top"] - 30.0) - (f["z_rail_top"] + 30.0))
     d_ang = math.degrees(math.atan2((f["z_up_top"] - 30.0) - (f["z_rail_top"] + 30.0), (ry[1] - hp) - (f["y_f"] + hp)))
+    piv_d = 22.5 / (((ry[1] - hp) - (f["y_f"] + hp)) / d_len) + 22.5   # a 14014's share of a brace: pivot 22.5 off
+    piv_k = 22.5 * math.sqrt(2) + 22.5                                     # the face, the brace's end 22.5 beyond it
     rows = [
-        ("T-slot 45 mm, back posts", 2, round(f["z_up_top"] - f["z_rail_top"], 1), "on the support rails", "ft_model"),
-        ("T-slot 45 mm, front posts", 2, round(f["z_up_top"] - f["zb"] - 6.0, 1), "on foot brackets, %.0f in front of "
-         "the front rail" % P["front_post_gap"], "ft_model"),
-        ("T-slot 30 mm, base and support rails (along x)", 4, 580.0, "under the box's mounting holes", "ft_model"),
+        ("T-slot 45 mm (80/20 45-4545), back posts", 2, round(f["z_up_top"] - f["z_rail_top"], 1), "on the support rails",
+         "ft_model"),
+        ("T-slot 45 mm (80/20 45-4545), front posts", 2, round(f["z_up_top"] - f["zb"] - M.EFP.FOOT_T, 1),
+         "on our 3/8 in. L feet, %.0f in front of the front rail" % P["front_post_gap"], "ft_model"),
+        ("T-slot 30 mm (80/20 30-3030), base and support rails (along x)", 4, 580.0, "under the box's mounting holes",
+         "ft_model"),
         ("T-slot 30 mm, base cross members (along y)", 2, round(ry[1] - ry[0] - 2 * h, 1), "bench ends", "ft_model"),
         ("T-slot 30 mm, support posts", 4, round(f["z_rail_top"] - f["zb"] - 4 * h, 1), "base to support rails",
          "ft_model"),
         ("T-slot 30 mm, gantry cross-beams (back, front)", 2, round(ux[1] - ux[0] - 2 * hp, 1), "at the head flange",
          "ft_model"),
-        ("T-slot 30 mm, side diagonals, ends mitred %.1f deg" % d_ang, 2, round(d_len, 1),
-         "front post top to back post base", "ft_model (cut length est.: to the ends' pivot brackets)"),
-        ("T-slot 30 mm, knee braces, back, 45 deg ends", 2, round(P["knee"] * math.sqrt(2), 1), "back posts to the back "
-         "beam", "ft_model"),
-        ("T-slot 30 mm, knee braces, front, 45 deg ends", 2, round(P["knee_front"] * math.sqrt(2), 1), "front posts to "
-         "the front beam", "ft_model"),
-        ("pivot (hinge) brackets, 30 series, for the diagonals and knee braces", 12, "", "one per brace end (12 ends)",
-         "estimate; catalogue part, PN not read"),
-        ("corner brackets 30 series (2 per joint)", 24, "", "base frame (8), support posts (16)", "estimate"),
-        ("corner brackets 45-to-30 (2 per joint)", 8, "", "cross-beams to the four posts", "estimate"),
-        ("foot plates for the 45 mm front posts", 2, "", "ft_model's front-post foot brackets", "estimate; catalogue part"),
-        ("drop-in T-nuts M6, 30 series", 38, "", "frame, MK-09c/d, MK-15a", "estimate"),
+        ("T-slot 30 mm, side diagonals, square ends, M8 end tap each end, on 14014 pivots", 2,
+         round(d_len - 2 * piv_d, 1), "front post top to back post base, %.1f deg; each pivot takes %.1f mm of the "
+         "%.1f between the posts' faces" % (d_ang, piv_d, d_len), "ft_model (EFT.pivot_14014)"),
+        ("T-slot 30 mm, knee braces, back, square ends, M8 end tap each end, on 14014 pivots", 2,
+         round(P["knee"] * math.sqrt(2) - 2 * piv_k, 1), "back posts to the back beam, 45 deg",
+         "ft_model (EFT.pivot_14014)"),
+        ("45 degree supports, 30 series (80/20 30-2565), each with 2 M8 x 16 SHCS, 2 washers and 2 x 13025 T-nuts", 2,
+         M.EFT.SUP45["C"], "front knee braces, front posts to the front beam: the centreline %.1f mm each way from "
+         "the inside corner; too short a brace for two 14014s (it would leave %.1f mm of profile)"
+         % (M.EFT.SUP45["kf"], M.EFT.SUP45["kf"] * math.sqrt(2) - 2 * piv_k), "ft_model (EFT.support_45)"),
+        ("M8 slide-in T-nuts, 45 series (80/20 13049)", 2, "",
+         "the supports' ends on the 45 front posts (the kits' 13025s fit the beam's 30 slot only)",
+         "ft_model (EFT.support_45)"),
+        ("2 hole pivot joints, 30 series (80/20 14014)", 8, "",
+         "both ends of the side diagonals and the back knee braces", "ft_model (EFT.pivot_14014)"),
+        ("end taps, 30 series, M8 x 1.25 (80/20 30-7059)", 8, "", "the pivoted braces' ends", "ft_model"),
+        ("M8 x 25 SHCS (80/20 11-8525)", 8, "", "the pivots into the braces' end taps", "ft_model"),
+        ("M6 SHCS and drop-in T-nut for the pivots", 8, "", "x 18 with a 13129 on the 45 posts (6); 80/20 75-3595 "
+         "(x 16 with a 13117) on the back beam (2)", "ft_model"),
+        ("inside corner brackets, 30 series (80/20 30-4302), with an M6 x 12 BHCS and a 13117 T-nut per leg (an "
+         "M6 x 16 and a 13129 on a 45 post)", 26, "",
+         "support posts, inner faces only: on the base rail, on the cross member's top, under the support rail (12); "
+         "base cross members' ends (4); back posts, inside (2); cross-beams to the posts, top and bottom (8)",
+         "ft_model (ef_parts.frame_brackets)"),
+        ("front-post L feet, ours: 3/8 in. 6061, an M12 x 30 flat head (DIN 7991), 2 x M6 x 12 BHCS, 2 x #10 wood "
+         "screws each", 2, "", "under the front posts, up the front base rail", "ft_model (ef_parts.front_feet)"),
+        ("box mounting: M6 x 12 BHCS, Ø18 sealing washer, 13117 T-nut", 4, "",
+         "through the box's back (Ø11.1 holes) into the support rails", "ft_model (ef_parts.box_mounting)"),
+        ("drop-in T-nuts M6, 30 series (80/20 13117), frame", 50, "",
+         "brackets (42), feet (4), box mounting (4); as also counted in the rows above", "ft_model"),
+        ("drop-in T-nuts M6, 45 series (80/20 13129), frame", 10, "",
+         "the brackets' legs on the 45 posts: cross-beams (8), back posts (2); with M6 x 16 BHCS", "ft_model"),
+        ("drop-in T-nuts M6, 30 series, for MK-09c/d, MK-15a", 14, "", "the made parts on the frame",
+         "a guess, not counted (the old row's 40 covered these and the frame together; #348's MK-22b adapter sits on "
+         "the head's input plate, so its two are gone)"),
         ("drop-in T-nuts M5, 30 series", 16, "", "spares", "estimate"),
         ("toggle clamps (draw latches), small, stainless", 4, "", "two per beam-tube centre section (MK-10a, MK-10b)",
          "catalogue part, PN not read"),
