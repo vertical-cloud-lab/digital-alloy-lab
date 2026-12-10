@@ -3,6 +3,7 @@
   python -m ftctl simulate --layers 20                 # simulated build of the first 20 layers of the scan program
   python -m ftctl simulate --height 2 --no-vent        # a 2 mm build, left hot under argon at the end
   python -m ftctl simulate --layers 20 --fault o2_leak@layer5
+  python -m ftctl simulate --layers 5 --state FT-1 --bed t3   # the T3 bed's field, parks and pulse
   python -m ftctl info                                 # the scan program's layers and planned list times
   python -m ftctl interlock                            # exhaustive check of the hard-wired safety chain model
   python -m ftctl envelope --signer "NAME" --out env.json   # a starting closed-loop envelope: the recipe +- 10 %
@@ -50,7 +51,8 @@ def load_program(arg):
 
 
 def cmd_simulate(a):
-    cfg = Config()
+    cfg = Config().for_state(a.state, a.bed)
+    print(f"scan field {cfg.scan_field.describe()}; vibrator pulse {cfg.motion.dose_s} s")
     if a.no_vent:
         cfg.vent_after_build = False
     prog = load_program(a.program)
@@ -146,6 +148,9 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("simulate")
     s.add_argument("--layers", type=int, default=20)
+    s.add_argument("--state", default="FT-1", choices=("S2", "FT-0", "FT-1", "FT-1V"),
+                   help="sets the scan field (and FT-1V's stage); the recipe must lie inside it")
+    s.add_argument("--bed", default=None, choices=("t3", "d40", "d25"), help="FT-1's bed (default d40)")
     s.add_argument("--height", type=float, default=0.0, help="build height in mm (overrides --layers)")
     s.add_argument("--program", default=None, help="NPZ path, or 'synthetic'; default: the process worker's file")
     s.add_argument("--out", default="/tmp/ft-control/sim")

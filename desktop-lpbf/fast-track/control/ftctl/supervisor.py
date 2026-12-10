@@ -2,9 +2,11 @@
 
 Layer loop (study 3.3: scan, return the hopper over the scanned layer, lower the plate, spread forward):
   preflight (interlocks, laser status, O2 < o2_start_ppm, box air)  -> HOLD if needed
-  RECOAT_RETURN (not on the first layer) -> PLATE_STEP -> SPREAD (vibrator on) -> camera 'powder'
+  RECOAT_RETURN (not on the first layer) -> PLATE_STEP -> SPREAD (vibrator pulsed: on, braked dose_s later) ->
+  camera 'powder'
   release: the planner's proposals checked against the signed envelope, applied by mode (README §12) -> the list
   checked against the envelope's bands (a second spread or an extra dwell if accepted)
+  the list checked against the state's scan field (config.ScanField; the whole recipe was checked before the purge)
   SCAN (the layer's RTC5 list; O2, laser STA, scanner status polled throughout) -> camera 'scanned'
   LOG -> DWELL while the plate is above setpoint + dwell_band_K -> next layer
 
@@ -26,6 +28,7 @@ from .clock import Clock
 from .config import Config
 from .envelope import MAX_MODE, Envelope, EnvelopeError, Proposal, apply, copy_layer, part_names
 from .faults import Code, Fault
+from .field import check_layer as field_check_layer, check_program as field_check_program
 from .hw.interfaces import Machine
 from .logger import BuildLog
 from .scanprog import ScanProgram
@@ -110,6 +113,8 @@ class Supervisor:
         self.p_floor = laser_floor_W(cfg.laser)
         self.mode = 0
         self._recipe_checked = None
+        self._field_checked = None
+        self._oneshots = []                                     # [(t, fn)]: after()
         self.log.control_attrs["envelopes"] = "[]"
         self.log.control_attrs["mode"] = "0"
         if envelope is not None:
@@ -236,15 +241,31 @@ class Supervisor:
             if bad:
                 raise Fault(Code.STAGE_FAULT, f"{ax.name}: Zaber flags {bad}", t, dict(flags=bad))
 
+    def after(self, dt: float, fn: Callable[[], None]) -> None:
+        """Call fn() once, dt s from now, from inside whichever wait is running then: the wait wakes for it instead of
+        at its next poll (the vibrator's brake in a spread, 0.15 s after it went on, against a 0.05 s poll)."""
+        self._oneshots.append((self.clock.now() + dt, fn))
+
+    def _run_due(self) -> None:
+        now = self.clock.now()
+        for item in [o for o in self._oneshots if o[0] <= now + 1e-9]:
+            self._oneshots.remove(item)
+            item[1]()
+
     def wait_until(self, cond: Callable[[], bool], timeout: float, poll: Optional[float] = None) -> bool:
         t_end = self.clock.now() + timeout
         while True:
             self.poll()
+            self._run_due()
             if cond():
                 return True
-            if self.clock.now() >= t_end:
+            now = self.clock.now()
+            if now >= t_end:
                 return False
-            self.clock.sleep(poll or self.cfg.poll_s)
+            dt = poll or self.cfg.poll_s
+            if self._oneshots:
+                dt = min(dt, max(min(t for t, _ in self._oneshots) - now, 1e-6))   # SimClock ignores < 1e-12 s
+            self.clock.sleep(dt)
 
     def move(self, ax, target: float, speed: Optional[float] = None, accel: Optional[float] = None) -> float:
         mo = self.cfg.motion
@@ -263,6 +284,34 @@ class Supervisor:
             raise Fault(Code.STAGE_FAULT, f"{ax.name}: at {ax.position():.3f} mm, wanted {target:.3f} mm",
                         self.clock.now())
         return self.clock.now() - t0
+
+    def spread(self, why: str = "", state: bool = True) -> float:
+        """One forward stroke that lays a layer, the vibrator pulsed and braked (#355; desktop-lpbf/powder-deposit.md
+        section 8): on at the left park, the stage starts dose_lead_s later, and the vibrator goes off dose_s after it
+        went on, as a one-shot inside the move's wait; the relay's NC contact then shorts the motor (README §4). With
+        dose_s None it stays on for the whole stroke. The finally switches it off whatever happens. Returns the time
+        it was on (s). state=False leaves the state machine alone (commissioning runs it from READY)."""
+        mo = self.cfg.motion
+        if state:
+            self.sm.go(S.SPREAD, why)
+        t_on = self.clock.now()
+        off = {}
+
+        def brake():
+            self.set_out("VIBRATOR", False)
+            off["t"] = self.clock.now()
+
+        self.set_out("VIBRATOR", True)
+        try:
+            if mo.dose_s is not None:
+                self.after(mo.dose_s, brake)
+            if mo.dose_lead_s > 0:
+                self.wait_until(lambda: False, mo.dose_lead_s)
+            self.move(self.m.recoater, mo.stage_x(mo.park_right_x), mo.spread_speed)
+        finally:
+            self._oneshots = [o for o in self._oneshots if o[1] is not brake]
+            self.set_out("VIBRATOR", False)
+        return off.get("t", self.clock.now()) - t_on
 
     def heaters(self, on: bool) -> None:
         sp = self.cfg.thermal.setpoint_C
@@ -541,12 +590,7 @@ class Supervisor:
             self.sm.go(S.PLATE_STEP, f"z = {z:.3f} mm")
             self.move(self.m.piston, z, mo.piston_step_speed)
             self.clock.sleep(mo.settle_s)
-            self.sm.go(S.SPREAD)
-            self.set_out("VIBRATOR", True)
-            try:
-                self.move(self.m.recoater, mo.stage_x(mo.park_right_x), mo.spread_speed)
-            finally:
-                self.set_out("VIBRATOR", False)
+            row["vibrator_s"] = self.spread()
             row["t_recoat_end"] = self.clock.now()
             row["recoat_s"] = row["t_recoat_end"] - t_rc
             self._photo("powder", k)
@@ -555,17 +599,16 @@ class Supervisor:
             if extras["respread"]:                         # a second spread, accepted for this layer
                 self.sm.go(S.RECOAT_RETURN, "second spread (closed loop)")
                 self.move(self.m.recoater, mo.stage_x(mo.park_left_x), mo.return_speed)
-                self.sm.go(S.SPREAD, "second spread (closed loop)")
-                self.set_out("VIBRATOR", True)
-                try:
-                    self.move(self.m.recoater, mo.stage_x(mo.park_right_x), mo.spread_speed)
-                finally:
-                    self.set_out("VIBRATOR", False)
+                row["vibrator_s"] += self.spread("second spread (closed loop)")
             if extras["dwell_s"] > 0:
                 self.sm.go(S.DWELL, f"{extras['dwell_s']:.1f} s extra (closed loop)")
                 self.wait_until(lambda: False, extras["dwell_s"], poll=0.5)
             row["dwell_s"] = extras["dwell_s"] + self.dwell("before the scan")
             row["hold_s"] += self.preflight()               # the start gate again: a hold or a dwell can be long
+            bad = field_check_layer(self.cfg.scan_field, layer)   # as released: after any closed-loop change
+            if bad:
+                self.log.control_record(k, "field check", text="NOT loaded: " + bad[0])
+                raise Fault(Code.FIELD_LIMIT, bad[0], self.clock.now())
             self.sm.go(S.SCAN)
             planned = self.m.scan.load_layer(layer, self.cfg.laser)
             row["planned_scan_s"] = planned["t_list"]
@@ -691,8 +734,17 @@ class Supervisor:
         self.stop_request = "graceful" if graceful else "abort"
 
     def check_recipe(self, layers) -> None:
-        """The recipe itself against the signed envelope, every layer to be built: run() does it before the purge,
-        so a recipe outside the envelope stops the build before anything moves or heats."""
+        """The recipe itself, every layer to be built, against the state's scan field and then the signed envelope:
+        run() does it before the purge, so a recipe outside either stops the build before anything moves or heats."""
+        fkey = (self.cfg.scan_field, tuple(layers))
+        if self._field_checked != fkey:
+            bad = field_check_program(self.cfg.scan_field, self.prog, fkey[1])
+            self.log.event("recipe", "FIELD", "; ".join(bad[:4]) if bad else
+                           f"every vector inside {self.cfg.scan_field.describe()}")
+            if bad:
+                raise Fault(Code.FIELD_LIMIT, f"{len(bad)} layer(s) of the recipe outside the scan field: "
+                            + "; ".join(bad[:4]), self.clock.now())
+            self._field_checked = fkey
         if self.envelope is None:
             return
         key = (self.envelope.digest(), tuple(layers))

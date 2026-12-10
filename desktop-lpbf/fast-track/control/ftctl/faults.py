@@ -33,6 +33,7 @@ class Code(str, Enum):
     OPERATOR_STOP = "OPERATOR_STOP"
     INTERNAL_ERROR = "INTERNAL_ERROR"
     ENVELOPE = "ENVELOPE"
+    FIELD_LIMIT = "FIELD_LIMIT"
 
 
 # code -> (how it is detected, what the supervisor does, what acts without the supervisor)
@@ -99,6 +100,12 @@ TABLE = {
                     "the list is not released: SAFE_STOP before the layer (a proposal outside the envelope is only "
                     "refused and logged, and in mode 2 the build holds for a person)",
                     "the enable relay's NC contacts: unpowered, the recipe reaches the laser; the power ceiling clamp"),
+    Code.FIELD_LIMIT: ("a vector of the recipe (checked before the purge) or of a layer's list as released (checked just "
+                       "before it is loaded) lies outside the state's scan field: the largest round field every aperture "
+                       "passes (cad/ft_checks.py field_limits, #363), or outside the bed (config.ScanField, field.py)",
+                       "nothing is loaded: before the purge the build doesn't start; at a layer, SAFE_STOP before the list",
+                       "a beam on an aperture's edge heats it: the window-ring and beam-tube thermocouples (WINDOW_HOT, "
+                       "STRAY_BEAM) and the bimetal switches that open the chain at stray_switch_C"),
 }
 
 

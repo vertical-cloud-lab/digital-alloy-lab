@@ -30,7 +30,7 @@ SAMPLE_FIELDS = ["t", "state", "plate_C", "block_C", "plate_out_pct", "block_out
                  "laser_ps", "laser_emission", "limit_ok", "k1_on", "argon", "vibrator"]
 LAYER_FIELDS = ["layer", "z_mm", "t_start", "t_recoat_end", "t_scan_start", "t_scan_end", "t_end", "recoat_s",
                 "scan_s", "planned_scan_s", "dwell_s", "hold_s", "energy_J", "n_vectors", "plate_C_scan_start",
-                "plate_C_scan_end", "o2_ppm_scan_start", "complete"]
+                "plate_C_scan_end", "o2_ppm_scan_start", "complete", "vibrator_s"]
 TIME_BASE = ("seconds since the supervisor started, from the PC's monotonic clock (RealClock) or the simulation "
              "(SimClock); the RTC5 raises DIGITAL OUT1 (LASER connector pin 12) for each layer's list, recorded "
              "with LASERON (pin 2) by the fast recorder, which ties its own sample clock to this time base")

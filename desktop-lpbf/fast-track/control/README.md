@@ -112,12 +112,16 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
   heaters start below 1 % O₂ and the purge ends below 1000 ppm. Plate and block must then hold 200 ± 3 °C for 60 s.
   The stages home hot, so the piston's zero is at its working temperature. The operator closes the chain (SAFETY
   RESET) and starts the laser's supply (LASER START); the supervisor sends `EEC EMOD DGM DLE ABF` and `EMON`.
+  Before any of it, the whole recipe is checked against the state's scan field (§1.5) and, if one is signed, the
+  envelope (§12): a recipe outside either stops the build before anything moves, heats or flows.
 - **Each layer** (the study's order, §3.3):
   - preflight: O₂ < 1000 ppm and box air < 45 °C, else HOLD;
   - return the hopper-blade over the scanned layer (vibrator off), step the plate down 30 µm, spread forward with the
-    vibrator on;
+    vibrator pulsed: on at the left park, braked `dose_s` later (0.15 s on the T3), so the cord crosses the plate
+    with the hopper quiet (§1.5);
   - camera ('powder');
   - dwell if the plate is above 205 °C;
+  - the list as released, checked against the scan field again just before it is loaded;
   - the layer's RTC5 list; O₂, the laser's STA word and the head status are polled while it runs;
   - camera ('scanned'), log the layer, dwell again if needed.
 - **End of a build.** EMOFF, heaters off, argon at the hold flow until the plate is < 60 °C. Then argon off, trace cell
@@ -151,6 +155,7 @@ goes; the dwell is the plate shedding the laser's heat (§7).*
 | IO_LINK_LOST | the Pi doesn't answer for 2 s | the Pi's watchdog drops HEAT_EN, the vibrator and the LEDs after 5 s |
 | OPERATOR_STOP, INTERNAL_ERROR | stop request; an exception in a driver | - |
 | ENVELOPE | the recipe, or a layer's list with the accepted closed-loop changes, outside the signed envelope (§12; tested in `tests/test_envelope.py`) | the enable relay's NC contacts give the laser the recipe; the power ceiling clamp |
+| FIELD_LIMIT | a vector of the recipe (before the purge), or of a layer's list as released (before it is loaded), outside the state's scan field or its bed (§1.5; tested in `tests/test_dose_field.py`) | a beam on an aperture's edge heats the window ring or the beam tube: WINDOW_HOT, STRAY_BEAM and the 75 °C switches |
 
 The simulation caught one design error: the window ring's software fault was first set at 80 °C, above the 70 °C of its
 bimetal switch, so the hardware tripped first. Now software warns at 55 °C and stops at 65 °C, and the switches open at
@@ -186,6 +191,45 @@ bought.
 p. 149) locks the galvo motion to the pulses of a free-running *pulsed* laser on DIGITAL IN1 (50 kHz-6.4 MHz), which a
 CW YLR doesn't have. Position-dependent laser control (p. 140) exists, but nothing here needs it: the marker and
 LASERON give the time base.
+
+### 1.5 The scan field and the hopper's pulse (#363)
+
+**The scan field.** #357 found that each state's apertures pass a different field, so the card gets a limit per
+state and bed (`config.ScanField`, `config.FIELDS`, checked in `field.py`). Two limits, both on every vector's ends:
+the largest round field, centred on the bed's field, that every aperture passes over the process worker's range of
+pivot heights (`cad/ft_checks.py` `field_limits()` on #363's merged model), and the bed itself, so a recipe for a
+bigger bed is refused.
+
+| State, bed | Round field | Set by | Bed |
+|---|---|---|---|
+| S2 | Ø62.1 about (0, 0) | the dump's aperture, Ø66.3 (EKSMA 990-0820) | none: the beam goes into the dump |
+| FT-0, Ø40 | Ø106 about (0, 0) | the cover-slide holder, Ø92 | Ø39.8 |
+| FT-1, T3 | Ø120.3 about (0, 8.5) | the cover-slide holder, Ø92 | the three blanks: x −52..52, y −14..31 |
+| FT-1, Ø40 | Ø106 about (0, 0) | the cover-slide holder, Ø92 | Ø39.8 |
+| FT-1, Ø25 | Ø106 about (0, 0) | the cover-slide holder, Ø92 | Ø24.8 |
+| FT-1V, Ø40 | Ø49 about (0, 0) | the cover-slide holder, Ø44 | Ø39.8 |
+
+The limits are in the scan program's frame: `cad/ft_model.py`'s machine frame at the bed's top face (origin at the
+substrate's top centre, +X recoat, +Y back). The card's field coordinates differ by `Scan`'s offsets (field y =
+machine y + 30 mm, the lens axis sitting 30 mm toward −Y), which the check doesn't apply: the limits were computed in
+the machine frame with the lens axis where the CAD puts it. At the CAD's pivot alone the fields are a little larger
+(S2 62.2, FT-0 and the Ø40/Ø25 108.3, T3 125.3, FT-1V 54.6). Every field passes its bed. S1 has no field: nothing
+there is meant to be marked. `python -m ftctl simulate --state FT-1 --bed t3` runs a state's field, parks and pulse.
+
+**The hopper's pulse.** #355's DEM found the hopper lays ~25× a layer with the vibrator on for the whole stroke
+([`powder-deposit.md`](../../powder-deposit.md) section 8). The supervisor now switches it on at the left park,
+starts the stage `dose_lead_s` (0.05 s) later, and switches it off `dose_s` after it went on, as a one-shot inside the
+move's wait (`Supervisor.spread`, `after`); the wait wakes for it, so the brake isn't rounded up to the 50 ms poll.
+`dose_s` is per bed (`config.DOSE_S`): 0.15 s on the T3 (0.60 g a stroke, 2.0× a layer; ~0.25 s for a plate well
+filled with parts). The Ø40's and the Ø25's 0.15 s are placeholders: braked at 0.15 s, the Ø40's 3.0 mm slot keeps
+leaking at 78 mg/mm/s, so its dose waits on the shutter (§11). Set all three per lot from bench check 3
+(`commission.dose_spread_test`, which now strokes with the same pulse). `dose_s = None` keeps the vibrator on for
+the stroke (bench check 2). Each layer's on-time is logged (`vibrator_s`).
+
+**The brake is wiring.** Put the motor between the VIBRATOR relay's common contact and 0 V, with +12 V on the
+normally-open contact and 0 V on the normally-closed one. Energized, the motor runs; released, the NC contact shorts it,
+and its own back-EMF stops it in 0.09 s instead of the 0.46 s it takes to coast. That needs a changeover (SPDT) relay
+on GPIO 24 (`io-list.csv` G-09, P-03); an H-bridge in brake mode does the same.
 
 ## 2. Interlocks
 
@@ -268,7 +312,8 @@ available fault current.
 | CL | 8 | reserved for closed-loop control (§12): the terminal block, the enable relay, its key and watchdog, the RTC4's class bits and branch input, the photodiode's buffered split |
 
 **Pi 5 pin map** (BCM; MCC HATs use GPIO 8-11, 12, 13 and 26):
-- outputs, through a ULN2803A into 24 V DIN relays: ARGON 17, ARGON_LOW 27, VENT 22, TRACE_SAMPLE 23, VIBRATOR 24,
+- outputs, through a ULN2803A into 24 V DIN relays: ARGON 17, ARGON_LOW 27, VENT 22, TRACE_SAMPLE 23, VIBRATOR 24
+  (a changeover relay: its NC contact brakes the motor, §1.5),
   HEAT_EN 25, LEDS 4, BEACON 18;
 - opto-isolated 24 V inputs: SAFETY_OK 14, LASER_PS_ACTIVE 15, LASER_EMISSION 16, LASER_READY 19, LIMIT_OK 20,
   ROOM_O2_OK 21, WATER_OK 2, LID_CLOSED 3, K1_ON 7 (with `dtoverlay=spi0-1cs`).
@@ -400,8 +445,8 @@ run simulates 67 layers and takes the second half as steady.
 | Trace O₂ | sample from the exhaust, isolation valve, percent sensor beside it | the purge reaches < 1000 ppm; the cell never sees air (the simulated build logs 0 s in air) |
 | Interlock proof test | each device alone opens the chain | daily |
 
-The hopper's vibrator runs only during the spread stroke, never while a list runs. That matters because the FEA
-worker puts the scan-head plate's first modes at 13-30 Hz as drawn.
+The hopper's vibrator runs only for `dose_s` at the start of the spread stroke (§1.5), never while a list runs. That
+matters because the FEA worker puts the scan-head plate's first modes at 13-30 Hz as drawn.
 
 ## 9. What is unknown, and what resolves it
 
@@ -455,6 +500,14 @@ Prices as read on 2026-11-27 (by the lead or by the research for this folder); "
   dwell numbers scale with them.
 - Part numbers marked "part to choose" in `io-list.csv` (E-stop, key switch, temperature switches, relay and input
   boards) were not priced.
+- The hopper's pulse (§1.5): `dose_s` is the DEM's, not measured. Set it per bed and per lot from bench check 3
+  (`desktop-lpbf/powder-deposit.md` section 10). **The Ø40's shutter is open:** a spring-closed slide under the
+  hopper's slot, opened by a small solenoid (~$20-40, like PR 266's reservoir shutter), closed when the pulse ends;
+  without it, or a slot near the T3's 1.5 mm, the Ø40 lays ~90× a layer even pulsed. It would take a ninth Pi output
+  (none is free: the eight relays are used) or a second contact on the VIBRATOR relay. Neither is drawn or in
+  `parts.csv`.
+- The scan fields (§1.5) are the CAD's. Recompute them with `cad/ft_checks.py` (`field_limits`) whenever an aperture,
+  the lens or the pivot moves, and after the first burned grid sets the lens axis's real offset.
 - Closed loop (§12): the envelope check, the release gate and the `/control` record are written and tested in
   simulation. Three pieces are not written:
   - the planner that turns MON1 and MON4 data into proposals, and a link to it that the supervisor reads without
