@@ -29,7 +29,7 @@ Thorlabs' pages are `https://www.thorlabs.com/item/<part>`, with "/" written as 
 | Port window Ø25.4 × 3 fused silica, 1.0 cover slide | B | fab/parts.py MK-19 (stock sizes) | – | in MK-19b's seat |
 | MK-20c Scheimpflug wedge | ours | fab/parts.py `mk20_parts` | made | Ø38, female C thread on the lens side, male CS thread on the camera side, the camera face at the Scheimpflug angle |
 | MK-20a post foot | ours | fab/parts.py `mk20_parts` | made | Ø30 × 6, M6 tap, bonded to the door |
-| Thorlabs TR30/M and TR50/M posts (the arm and the post) | A | STEPs 0342-e0w, 0331-e0w (TR20/40/75/M the same family) | USA | Ø12.7, M6 tap 10.5 deep, M4 stud 5 out |
+| Thorlabs TR30/M and TR50/M posts (the arm and the post) | A | STEPs 0342-e0w, 0331-e0w (TR20/40/75/M the same family) | USA | Ø12.7, M6 tap 10.5 deep, M4 stud 5 out. The arm is a TR30/M. The post is a TR50/M with the 16 and 25 mm lenses (MON1) and a TR30/M on FT-1T3 (MON1b), where the 8 mm lens holds the camera lower. There a TR40/M runs 34 mm³ into the camera, and a TR50/M 117 mm³. `CAM_POSTS` draws the ones bought; the model used to draw the shortest stock post that reaches (TR20/M, TR40/M). |
 | Thorlabs SWC/M swivel post clamp | A | STEP 0511-e0w | USA | two 15.75 × 15.75 halves on a pivot, each with a Ø12.76 bore 12.6 from the pivot, the bores 15.8 apart along it, the thumbscrews |
 | Thorlabs AP25E6M, 1/4-20 to M6 | A | STEP 0387-e0w | USA | 14.5 long, the Ø4.3 collar |
 

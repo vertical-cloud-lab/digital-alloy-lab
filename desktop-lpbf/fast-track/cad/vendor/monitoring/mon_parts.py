@@ -551,6 +551,9 @@ def mk19b_port_block(tilt_deg, screw_phase=0.0):
 
 POST = dict(d=12.7, stud_d=4.0, stud=5.0, tap=10.5)      # TR50/M measured: Ø12.68 x 50.0, M4 stud 5 out, M6 tap 10.5 deep
 TR_LENGTHS = (20.0, 30.0, 40.0, 50.0, 75.0)                # TR20/M ... TR75/M
+# The camera's posts as bought (parts.csv): TR30/M for the 8 mm lens on FT-1T3 (MON1b), TR50/M for the 16 and 25 mm
+# lenses (MON1), each the shorter of the two that reaches the clamp. On FT-1T3 a TR40/M or TR50/M runs into the camera.
+CAM_POSTS = (30.0, 50.0)
 SWC = dict(half=15.75, depth=15.75, pivot_to_bore=12.6, bore_x=7.9, bore_d=12.76, zA=(-13.6, 17.4), zB=(-13.6, 13.6))
 
 
@@ -1283,7 +1286,7 @@ def camera_parts(cam, s_clamp=15.0, L_arm=30.0):
     pA = _add(Q0, _mul(-SWC["bore_x"], xl), _mul(-SWC["pivot_to_bore"], zA))
     zf = W[2]
     need = pA[2] + SWC["depth"] / 2 + 3.0 - (zf + 6.0)
-    L_post = next((L for L in TR_LENGTHS if L >= need), TR_LENGTHS[-1])
+    L_post = next((L for L in CAM_POSTS if L >= need), CAM_POSTS[-1])
     foot = mk20a_foot().translate(V(pA[0], pA[1], zf))
     post = tr_post(L_post).translate(V(pA[0], pA[1], zf + 6.0))
     rows.append((f"Camera post, foot and swivel clamp: MK-20a, TR{L_post:.0f}/M, SWC/M, TR{L_arm:.0f}/M arm, AP25E6M "

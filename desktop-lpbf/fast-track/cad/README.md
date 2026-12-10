@@ -388,6 +388,9 @@ drawings (B). Its key comes out only in OFF, as §12 of the control README needs
 - The 16 mm lens is drawn from its datasheet's drawing (B), which a reseller hosts. Drawn from a photo, it had 45 mm
   from the front face to the flange, but the drawing gives 50.00. So in FT-0 and with the Ø40 and Ø25 beds, the camera
   now sits 5 mm farther out along its axis. The lens's front face and pupil don't move.
+- The camera's post is drawn as bought: a TR50/M with the 16 and 25 mm lenses, and a TR30/M on FT-1T3, where the 8 mm
+  lens holds the camera lower. `parts.csv` listed "TR30/M or TR50/M" without saying which goes where, and on FT-1T3 a
+  TR50/M runs into the camera. MON1 now has the TR50/M and MON1b the TR30/M.
 - MON5's cable is RG58C/U with Pomona's BNC plug (B).
 - MON6: omega.com and McMaster still block the runner, so the parts come from makers whose pages it can read:
   - Labfacility XE-3450-001 silicone patches, wrapped on the beam tube and the window ring (C);
