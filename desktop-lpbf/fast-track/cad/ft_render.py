@@ -24,6 +24,10 @@ FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 MAT = dict(smooth_shading=True, specular=0.3, specular_power=18, ambient=0.22, diffuse=0.85)
 CONTEXT = ("Bench top", "Gantry", "PC with", "IPG YLR", "Process fibre", "Safety relay", "E-stop", "Key switch", "Argon regulator",
            "Exhaust HEPA", "Trace O2", "Rotary-vane", "KF-25 pump hose", "Digitizer", "Fibre bend restrictor", "Emission lamp")
+CONTEXT += ("Gas panel", "Room O2", "Argon supply", "Argon feed line", "Exhaust tee", "Exhaust line 1 outside",   # #351
+            "Exhaust line 2 outside", "Exhaust line outside", "Exhaust male", "Exhaust check", "Exhaust hex",
+            "Exhaust percent", "Trace sample", "Trace-cell", "FT-1V pump", "FT-1V rotary-vane", "FT-1V bellows",
+            "FT-1V gauge", "FT-1V Pirani")
 ADDED, MOVED, REMOVED, KEPT = "#2bb24c", "#2b6cd2", "#d22b2b", "#c9ced4"
 # MK-09's top flange and gussets, g3's far-side plate and its brackets, the head's supply: hidden with the head in the
 # views from below

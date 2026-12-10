@@ -11,7 +11,8 @@ state (S2 has the box but no gas; FT-0, FT-1 with each bed, FT-1V).
 | [`gv_parts.py`](gv_parts.py) | Each bought part, from the best source found, with its source recorded by `src()` |
 | [`gv_model.py`](gv_model.py) | Places the parts in each state: inside the box or cube, the gas panel and supply, the exhaust train, the pump train; the designed contacts (`JOINTS`) for `ft_checks.py` |
 | [`gv_checks.py`](gv_checks.py) | Bend radius and wrench clearance; `ft_checks.py` runs it on every gas state (section 9 of `../../out/checks.md`) |
-| [`gv_render.py`](gv_render.py) | Before and after stills (`../../../img/gas-vacuum/`) |
+| [`gv_render.py`](gv_render.py) | Before and after stills, the parts one by one, and FT-1's exhaust train exploded (`../../../img/gas-vacuum/`) |
+| [`gv_export.py`](gv_export.py) | STEP export of the gas and vacuum parts, one named, colored assembly per state (written to `/tmp/gv-step`, not committed: about 10 MB a state) |
 | [`gv_flow.py`](gv_flow.py) | Writes [`FLOW.md`](FLOW.md): FT-1's feed and exhaust pressure drops at 86 L/min on the drawn routes and fittings (`fast_track.py`'s terms), the split between the two exhaust lines, and what brings the box down |
 | [`gv_pid.py`](gv_pid.py) | Writes [`PID.md`](PID.md): the gas and vacuum P&ID as the model lays it out, and `control/io-list.csv`'s gas tags found among the drawn parts |
 | [`gv_fidelity.py`](gv_fidelity.py) | Writes [`FIDELITY.md`](FIDELITY.md): every part's grade, source, date read and where it's used |
@@ -26,6 +27,7 @@ python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_checks.py   # just secti
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_fidelity.py # FIDELITY.md
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_pid.py      # PID.md
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_flow.py     # FLOW.md
+python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_export.py   # /tmp/gv-step/gas-vacuum-<state>.step
 python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/fetch_vendor.py --dir /tmp/gv-vendor    # then gv_verify.py
 git worktree add /tmp/gvbase 99c41ed5 && python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py cache /tmp/gvbase
 xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py

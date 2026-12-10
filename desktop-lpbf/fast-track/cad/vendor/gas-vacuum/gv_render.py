@@ -7,16 +7,18 @@ bench and gantry faint behind. Then every part on its own, with its grade (FIDEL
     git worktree add /tmp/gvbase 99c41ed5            # PR #294's head when this branch started
     python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py cache /tmp/gvbase    # -> /tmp/gvcache/<state>/
     xvfb-run -a -s "-screen 0 1920x1080x24" python desktop-lpbf/fast-track/cad/vendor/gas-vacuum/gv_render.py
-    # -> desktop-lpbf/fast-track/img/gas-vacuum/before-after-*.png, parts-*.png
+    # -> desktop-lpbf/fast-track/img/gas-vacuum/before-after-*.png, parts-*.png, exploded-exhaust-ft-1.png
 """
 from __future__ import annotations
 
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
 import cadquery as cq
+import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -246,12 +248,57 @@ def sheets(cols=4, rows=4):
         print("wrote", f.name, flush=True)
 
 
+# --------------------------------------------------------------------------------------------------
+# Exploded: FT-1's exhaust train outside the box (extension 4)
+# --------------------------------------------------------------------------------------------------
+EXPLODE = ("Exhaust tee", "Exhaust male", "Exhaust check", "Exhaust hex", "Exhaust HEPA housing")
+HEPA_OUT = {"lid": 170.0, "bail clips": 170.0, "hepa element": 95.0}   # mm along the can's axis, toward its lid (+x)
+
+
+def _label(nm):
+    """A short label: the part number in the name's last parentheses (else its first words)."""
+    body = nm.rsplit(": ", 1)[1] if nm.startswith("Exhaust HEPA") and ": " in nm else ""
+    m = re.findall(r"\(([^()]*)\)", nm.split(": ")[0] if body else nm)
+    pn = m[-1] if m else nm.split(",")[0].replace("Exhaust ", "")
+    pn = pn.replace("Brennan ", "").replace("Control Devices ", "").replace("McMaster ", "")
+    if body:
+        return {"hepa element": "9179K14 element"}.get(body, f"5169K72 {body}")
+    return "hex nipple, 3/4 x 1/2 MNPT (50785K class)" if "hex reducing nipple" in nm else pn
+
+
+def exploded(state="FT-1", f=2.3):
+    M.build(state)
+    rows = [(nm, s, c) for lay in GV.LAST for nm, s, c, *_ in lay.rows if nm.startswith(EXPLODE)]
+    ctr = {nm: np.array(s.BoundingBox().center.toTuple()) for nm, s, _ in rows}
+    c0 = np.mean(list(ctr.values()), axis=0)
+    parts, pts, labels = [], [], []
+    for nm, s, c in rows:
+        d = (ctr[nm] - c0) * (f - 1)
+        d = d + np.array([next((v for k, v in HEPA_OUT.items() if nm.endswith(": " + k)), 0.0), 0.0, 0.0])
+        parts.append(Part(nm, s.translate(cq.Vector(*d)), c))
+        if not nm.endswith(": bail clips"):
+            pts.append(ctr[nm] + d)
+            labels.append(_label(nm))
+    pl = R.plotter((1200, 860))
+    R.add_parts(pl, parts)
+    pl.add_point_labels(np.array(pts), labels, font_size=15, point_size=0, shape_opacity=0.75, always_visible=True,
+                        text_color="white", shape_color="#26323f", margin=4)
+    pl.view_vector((1.0, -1.3, 0.75), viewup=(0, 0, 1))
+    pl.reset_camera()
+    pl.camera.zoom(1.05)
+    img = R.caption(R.shot(pl), f"{state}: the exhaust train outside the box, exploded",
+                    "flow: both 1/2 in. lines into the tee's run, down its branch through the CB75 (flow down) and the "
+                    "hex nipple into the HEPA's side port; the element out through the lid's end")
+    Image.fromarray(img).save(IMG / "exploded-exhaust-ft-1.png", optimize=True)
+    print("wrote exploded-exhaust-ft-1.png", len(parts), "parts", flush=True)
+
+
 def main():
     if sys.argv[1:2] == ["cache"]:
         cache(sys.argv[2])
         return
     IMG.mkdir(parents=True, exist_ok=True)
-    what = sys.argv[1:] or ["zones", "parts"]
+    what = sys.argv[1:] or ["zones", "parts", "exploded"]
     if "zones" in what:
         built = {}
         for file, state, title, z, view, *only in ZONES:
@@ -261,6 +308,8 @@ def main():
             zone(file, state, title, z, view, built[state], only[0] if only else None)
     if "parts" in what:
         sheets()
+    if "exploded" in what:
+        exploded()
 
 
 if __name__ == "__main__":
