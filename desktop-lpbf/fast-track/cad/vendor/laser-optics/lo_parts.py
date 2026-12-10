@@ -166,12 +166,15 @@ def filleted_path(points, radii, r, seg_deg=7.5):
 # connector strip (about 88 wide) on the right, top to bottom: the process fiber's gland and ribbed bend restrictor,
 # INTERLOCK and RESET (M12-type), MODULATION INPUT (BNC-type), RS-232 (DE-9), ANALOG CONTROL (DA-15), two fuses
 # (250 V / 10 A F), the IEC C14 inlet. No vents or fans on any face (water-cooled). Heights are scaled from the strip's
-# DE-9 (30.81) and DA-15 (39.14) flanges and the chassis height (266).
+# DE-9 (30.81) and DA-15 (39.14) flanges and the chassis height (266). The rear photo (xgwAAeSwaHBq7o62, taken nearly
+# square to the block's face) puts the water INPUT and OUTPUT 52 and 69 % of the way across the block from the strip,
+# INPUT nearer the strip, 90 mm up, and the 3 warning labels, the patent label and the type plate in a column at the
+# block's strip-side third.
 YLR = dict(panel_w=482.6, panel_h=265.9, panel_t=3.0, body_w=448.0, body_h=266.0, depth=497.0, block_d=110.0,
            block_w=358.0, strip_w=88.0, conn_y=-171.0, handle_d=10.0, handle_out=40.0, handle_z=(33.0, 233.0),
            mass_kg=50.0,
            strip_z=dict(fiber=230.0, m12=191.0, bnc=155.0, de9=132.0, da15=108.0, fuse=76.0, iec=52.0),
-           water=dict(INPUT=(199.0, 95.0), OUTPUT=(164.0, 95.0)), restrictor_l=70.0)
+           water=dict(INPUT=(52.0, 90.0), OUTPUT=(104.0, 90.0)), restrictor_l=70.0)
 
 
 def ylr_sm_6u():
@@ -244,10 +247,10 @@ def ylr_sm_6u():
               _plate((-0.3, 152, 82), (-1, 0, 0), (0, 1, 0), 60, 34),                              # 3 warnings (front)
               _plate((-0.3, -168, 236), (-1, 0, 0), (0, 1, 0), 70, 12),                             # YLR-400-SM
               _plate((-0.3, 165, 205), (-1, 0, 0), (0, 1, 0), 60, 16),                              # IPG LASER
-              _plate((xr, yb0 + 60, 238), (1, 0, 0), (0, 1, 0), 75, 24),                            # 500 W max (rear)
-              _plate((xr, yb0 + 60, 200), (1, 0, 0), (0, 1, 0), 75, 34), _plate((xr, yb0 + 60, 160), (1, 0, 0), (0, 1, 0), 75, 34),
-              _plate((xr, yb0 + 75, 105), (1, 0, 0), (0, 1, 0), 95, 42),                            # patent label
-              _plate((xr, yb0 + 70, 55), (1, 0, 0), (0, 1, 0), 95, 46)]                             # type plate
+              _plate((xr, -33.0, 199), (1, 0, 0), (0, 1, 0), 60, 24),                               # 3 warnings (rear)
+              _plate((xr, -33.0, 170), (1, 0, 0), (0, 1, 0), 60, 24), _plate((xr, -33.0, 143), (1, 0, 0), (0, 1, 0), 60, 24),
+              _plate((xr, -38.0, 91), (1, 0, 0), (0, 1, 0), 71, 36),                                # patent label
+              _plate((xr, -38.0, 56), (1, 0, 0), (0, 1, 0), 75, 27)]                                # type plate
     return dict(body=shape, restrictor=restrictor, keepout=keepout, labels=cq.Compound.makeCompound(labels),
                 fiber_exit=fiber_exit, extent=(-Y["handle_out"], xr + 44.0, -hw, hw, 0.0, Y["body_h"]))
 
@@ -441,20 +444,26 @@ def ipg_collimator():
     return body, boot, (0.0, 0.0, zb - bl)
 
 
+ADAPTER = dict(flange=(56.0, 8.0, 4.0), sleeve=(42.0, 28.0), holes=22.0, lip=3.0)
+
+
 def collimator_adapter():
-    """MK-22b, redrawn for the input plate: a Ø64 x 8 flange on the plate's 4 x M4 round the port and a slit sleeve
-    Ø42 x 28 bored to the collimator (Ø27.1, cut to the measured diameter) with an M4 clamp boss. Local frame as
-    ipg_collimator(): the beam along +z, the flange's plate face on z = 0, the sleeve toward -z."""
-    C = COLL
-    fl = _cyl(32.0, (0, 0, -8.0), (0, 0, 1), 8.0)
+    """MK-22b, redrawn for the input plate: a 56 x 56 x 8 flange on the plate's 4 x M4 round the port (seen in photo 08;
+    a 44 mm square, est.) and a slit sleeve Ø42 x 28 bored to the collimator (Ø27.1, cut to the measured diameter) with an
+    M4 clamp boss. Local frame as ipg_collimator(): the beam along +z, the flange's plate face on z = 0, the sleeve
+    toward -z; local x along the stack's s (away from the head), y along v."""
+    C, A = COLL, ADAPTER
+    fw, ft, fr = A["flange"]
+    fl = cq.Workplane("XY").box(fw, fw, ft).edges("|Z").fillet(fr).val().translate(V(0, 0, -ft / 2))
     sl = _cyl(21.0, (0, 0, -36.0), (0, 0, 1), 28.0)
     boss = _box(19.0, 29.0, -6.0, 6.0, -34.0, -12.0)
     a = _fuse([fl, sl, boss])
     a = a.cut(_cyl(C["d1"] / 2 + 0.05, (0, 0, -37.0), (0, 0, 1), 34.0))                    # bore, 3 mm lip at the plate
     a = a.cut(_cyl(C["win_d"] / 2 + 3.0, (0, 0, -1.0), (0, 0, 1), 2.0))                     # beam hole in the lip
     a = a.cut(_box(20.0, 30.0, -0.75, 0.75, -37.0, -10.0))                                  # slit
-    for (px, py) in ((-22, -22), (-22, 22), (22, -22), (22, 22)):
-        a = a.cut(_cyl(2.25, (px * 0.7071 - py * 0.7071, px * 0.7071 + py * 0.7071, -9.0), (0, 0, 1), 10.0))
+    for sx in (-1, 1):                                                                       # M4 clearance, on the
+        for sy in (-1, 1):                                                                   # plate's 44 mm square
+            a = a.cut(_cyl(2.25, (sx * A["holes"], sy * A["holes"], -9.0), (0, 0, 1), 10.0))
     return a
 
 

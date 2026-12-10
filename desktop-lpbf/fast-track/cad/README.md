@@ -95,8 +95,9 @@ hand swap, adds a Ø25 sleeve for small loads, and re-runs every check. `build("
   (exact booleans and python-fcl). The first run found the Ø40's arm touching the Ø40 block's leads at the stage's
   left travel end (x −70), past the Ø40's −31 park but where a homing move could go; the leads now run along x −95
   (`P["lead_x"]`), 2.1 mm clear.
-- **Opening the box:** the door swings free to 25° with the camera on it (26° with it unclipped); the beam tube's
-  half-shells slide out with no contact.
+- **Opening the box:** the door swings free to 26° with the camera on it or unclipped (#348: the latch then meets the
+  lens collar; the camera had met the old mirror-block envelope at 26°); the beam tube's half-shells slide out with
+  no contact.
 - **Swapping the bed by hand** (new, `bed_swap()`): each plate-and-rod lifts 104 mm straight out of its bore with no
   contact. The T3 block, with its nozzle and collector, comes out (60 mm up, forward to the rim's lip, then up past the
   rim) **only with the cover-slide holder off the door**: with it on, the collector hits the holder 176 mm up. The

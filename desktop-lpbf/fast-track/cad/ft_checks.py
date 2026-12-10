@@ -157,6 +157,7 @@ JOINTS = [
     ("Window-stack screws", "Window retaining flange", "screws"),
     ("Beam tube centre section", "Window retaining flange", "section sits on the flange"),
     ("Beam tube centre section", "Beam-tube lens collar", "section in the collar's socket"),
+    ("LINOS label", "lens collar", "#348: the lens's printed label is under the collar: note its serial before fitting MK-10"),
     ("Beam-tube lens collar", "LINOS", "collar clamped on the lens"),
     ("Beam-tube interlock", "Beam-tube lens collar", "switch on the collar"),
     ("Cover-slide drop tube", "Cube top plate", "tube bolted under the plate"),
@@ -233,7 +234,8 @@ def interference(parts):
     return clashes, contacts
 
 
-BEAM_OK = ("Window, ", "Cover slide", "LINOS", "Camera port window")
+BEAM_OK = ("Window, ", "Cover slide", "LINOS", "Camera port window",
+           "Water-cooled beam dump")           # #348: S2's beam stop, drawn to its drawing (Ø80 x 140, aperture up)
 
 
 def beam_check(state, parts, bed=None):
@@ -293,6 +295,10 @@ def aperture_check(state, bed=None):
                 (f"beam tube upper spigot (Ø{2 * min(sp_in, W3['collar_ir']):g})",
                  L["lens_bot"] - 10 - W3["spigot"][1] - dz, (tx, ty), min(sp_in, W3["collar_ir"])),
                 (f"lens collar floor ring (Ø{2 * W3['collar_ir']:g})", L["lens_bot"] - 10 - dz, (tx, ty), W3["collar_ir"]))
+        if state == "S2":       # #348: the dump's Ø66 aperture (EKSMA 990-0820 on its 28 mm stand, MK-31), on the axis
+            E = M.LO.EKS
+            rows += ((f"dump aperture (Ø{E['ap']:g}, EKSMA 990-0820)", L["deck_top"] + E["stand"][1] + E["stand"][2] + E["L"] - dz,
+                      (0.0, 0.0), E["ap"] / 2),)
     out = {}
     piv0 = P["pivot"]
     for name, z, c, r_open in rows:
@@ -306,6 +312,22 @@ def aperture_check(state, bed=None):
         out[name] = dict(height_above_bed_mm=round(z, 1), opening_r_mm=r_open, need_r_mm=round(need["cad"], 2),
                          margin_mm=round(r_open - need["cad"], 2),
                          margin_over_pivot_range_mm=round(r_open - max(need.values()), 2))
+    return out
+
+
+FIBER_R_MIN = (100.0, 200.0)   # #348: IPG YLR-Series user guide P21-010078 p. 92: unstressed, stressed (mm)
+
+
+def fiber_check():
+    """#348: the process fiber's route in each state built so far (ft_model.FIBER): length, bends, and its smallest
+    bend radius against IPG's minimum (100 mm laid without tension, 200 mm under tension)."""
+    out = {}
+    for st, f in M.FIBER.items():
+        r = f["min_R"]
+        out[st] = dict(length_mm=f["length_mm"], n_bends=len(f["bends"]), min_R_mm=r,
+                       bends=[(round(b_["R"], 1), round(b_["deg"], 1)) for b_ in f["bends"]],
+                       ok_unstressed=bool(r >= FIBER_R_MIN[0]), ok_stressed=bool(r >= FIBER_R_MIN[1]),
+                       start=f["start"], end=f["end"])
     return out
 
 
@@ -916,6 +938,8 @@ def main():
             gas[st] = inside_volume(st, parts)
         print(f"{key}: {len(parts)} parts, {len(clashes)} clashes, {len(contacts)} designed contacts, "
               f"{len(hits)} beam hits ({time.time() - t0:.0f} s)", flush=True)
+    res["fiber"] = fiber_check()
+    print("fiber", {k: (v["length_mm"], v["min_R_mm"]) for k, v in res["fiber"].items()}, flush=True)
     if only:
         res["runtime_s"] = round(time.time() - t0)
         (OUT / "checks-partial.json").write_text(json.dumps(res, indent=1, default=str))
@@ -969,7 +993,9 @@ def write_md(res):
           + (" (the g3 frame: the head's far face held from both cross-beams, the default since round 3, 2026-11-28)."
              if g.endswith("_g3") else "."),
           "The stages are drawn from Zaber's and Thorlabs' STEP files, the box,",
-          "head and lens from their makers' drawings (`ft_vendor.py`, `out/vendor-verify.json`); other bought parts are",
+          "head and lens from their makers' drawings (`ft_vendor.py`, `out/vendor-verify.json`); the laser, fiber,",
+          "collimator, the head's connectors and input stack, the lens and the dump from drawings, datasheets and the",
+          "sellers' photos (`vendor/laser-optics/lo_parts.py`, grades in its `FIDELITY.md`, #348); other bought parts are",
           "envelopes (sizes marked in `ft_model.P`). A clash with an envelope means 'check the maker's drawing'.", ""]
     md += ["## 1. Interference and the beam, by state", "",
            "| State | Parts | Clashes | Designed contacts | Beam envelope hits | Nearest parts to the beam (mm) |",
@@ -993,6 +1019,13 @@ def write_md(res):
         for k, v in res["states"][st]["apertures"].items():
             rows.append(dict(state=st, element=k, **v))
     md += [md_table(rows)]
+    if res.get("fiber"):
+        md += ["", f"**Process fiber** (#348): routed from the laser's rear strip to the collimator; IPG's minimum bend "
+               f"radius is {FIBER_R_MIN[0]:g} mm laid without tension and {FIBER_R_MIN[1]:g} mm under tension "
+               "(user guide P21-010078 p. 92):", "",
+               md_table([dict(state=k, length_mm=v["length_mm"], bends=" ".join(f"R{r:g}/{d:g}°" for r, d in v["bends"]),
+                              min_R_mm=v["min_R_mm"], unstressed_ok=v["ok_unstressed"], stressed_ok=v["ok_stressed"])
+                         for k, v in res["fiber"].items()]), ""]
     md += ["## 2. Recoater and piston travel", "", "Hopper parks and the travel it needs (cassette frame, mm):", "",
            md_table([dict(case=k, **v) for k, v in res["travel"].items()])]
     for st in ("FT-1", "FT-1 (bed d40)", "FT-1 (bed d25)", "FT-1V"):

@@ -40,7 +40,7 @@ not-done list; §0a lists what round 2's detailed design changed.
   ([§FT-1T3](#ft-1t3-2026-12-09-three-tensile-bars-a-build)). FT-1's default bed is now a 112 × 51 mm plate in a
   136 × 91 × 40 mm heated well block, on an X-LSM150B, under a Ø100 window. 86 L/min of argon crosses it from a
   120 mm slot nozzle, which needs a screen pack and a deflector pin to make an even sheet (CFD). The Ø40 stays as a
-  hand swap, and a Ø25 sleeve takes 15 g loads. **FT-1 now costs $36,500–61,000** (nearest $500), and its **first
+  hand swap, and a Ø25 sleeve takes 15 g loads. **FT-1 now costs $37,500–61,500** (nearest $500), and its **first
   bars come at 4.6–12.0 weeks**, after its first coupons on the Ø40 at 4.2–11.0. FT-1V keeps the Ø40 bed: the
   X-LSM150B doesn't fit the cube.
 
@@ -63,8 +63,8 @@ not-done list; §0a lists what round 2's detailed design changed.
   - **Custom parts:** 41 kinds of piece to FT-1 on CAD v2 (47 with FT-1V's), every machined one programmed in
     FreeCAD CAM: **81–165 shop hours** with PR 266's allowances, and 44–90 more for FT-1T3's 22 pieces (round 2's set on the round-1 model: 59–122; round 1
     guessed 25–40) ([`fab/`](fab/)). A separate review found fixes the programs needed before they run; round 3 made them, and the review's own hours for FT-1 on v2 are 107–137 h with a machinist. No honing, no vacuum seals, no 4th axis.
-  - **Cost:** **$36,500–61,000** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
-    digitizer) and FT-1T3's bed, **$31,500–53,000 without the monitoring set** (nearest $500), against $70.5k–154.1k for PR 266's BOM.
+  - **Cost:** **$37,500–61,500** with the monitoring set (camera, raking lights, coaxial photodiode, acoustic emission,
+    digitizer) and FT-1T3's bed, **$32,000–53,500 without the monitoring set** (nearest $500), against $70.5k–154.1k for PR 266's BOM.
     Round 3, before FT-1T3, had $30.6k–49.8k; its rise was the shop time on v2's pieces.
   - **Time:** first tracks at 3.2–9.0 weeks, **first coupons at 4.2–11.0 weeks** and FT-1T3's first bars at
     4.6–12.0 weeks, with the shop giving 5–8 hours a working day. The shop, not the parts, sets the date, so how the stages are bought no longer matters. At 12 shop
@@ -72,7 +72,7 @@ not-done list; §0a lists what round 2's detailed design changed.
     11 working days, every piece is ready when the build needs it: first coupons at 3.5 weeks at the expected hours,
     4.6 at the high ones** ([`fab/out/plan.md`](fab/out/plan.md)). One person gives 5.5 weeks.
 - **FT-0 is FT-1's first half:** the same optics, box and heated plate without the stages, spread by hand with a 48 mm
-  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $23,500–40,500** ($18,500–34,000
+  spreader bar. It lays single tracks and single-layer pads at **2.4–6.9 weeks for $24,500–41,000** ($19,500–34,500
   without monitoring), and it is worth doing even if FT-1 follows, because it checks the used laser chain inside its
   return windows.
 - **What FT-1 gives up**, all of which can come back later:
@@ -81,7 +81,7 @@ not-done list; §0a lists what round 2's detailed design changed.
     the lid seated and the box at +5–10 mbar, leaks set a floor of a few ppm (0-D estimate). EOS M 290 work on Al
     uses a 1000 ppm threshold and small commercial machines purge to 1000–3000 ppm (PR 266 §2.3), and PR 266's own
     review found O₂ matters less than the powder's water ([`vacuum-and-purge.md`](../vacuum-and-purge.md)).
-    FT-1V, the same machine in a stock vacuum cube (with the Ø40 bed), keeps pump-purge for $43,000–65,500, with
+    FT-1V, the same machine in a stock vacuum cube (with the Ø40 bed), keeps pump-purge for $44,000–66,000, with
     first coupons at 5.2–13.9 weeks.
   - One 112 × 51 mm three-bar plate (FT-1T3), with the Ø40 and a Ø25 as hand swaps, instead of Ø25/50/75 modules;
     11 mm bars, and builds up to 15 mm on the Ø40.
@@ -248,7 +248,8 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
   - 0 clashes and 0 beam hits in all eight runs: S1, S2, FT-0, FT-1 with each of its three beds, FT-1 with the
     Thorlabs piston, and FT-1V.
   - The X-LSM150B's hopper over its whole travel and the plate over its stroke touch nothing.
-  - The door swings free to 25°, and the beam tube's half-shells slide out sideways with no contact.
+  - The door swings free to 26° (25° before #348 drew the head's real input stack: the camera met the old mirror-block
+    envelope), and the beam tube's half-shells slide out sideways with no contact.
   - Each plate-and-rod lifts 104 mm out of its bore clear. **The T3 block, with its nozzle and collector, comes out
     only with the cover-slide holder off.**
   - The worst beam margin over the blanks, counted to 2w at the far end of the pivot's range, is 2.1 mm, at the
@@ -276,8 +277,8 @@ MK-30), with renders of the [Ø40](img/cad-ft-1-bed-d40.png) and [Ø25](img/cad-
 
 | | FT-0 | FT-1 | FT-1V |
 |---|---:|---:|---:|
-| **Total** | **$23,500–40,500** | **$36,500–61,000** | **$43,000–65,500** |
-| Without the monitoring group | $18,500–34,000 | $31,500–53,000 | $38,000–57,500 |
+| **Total** | **$24,500–41,000** | **$37,500–61,500** | **$44,000–66,000** |
+| Without the monitoring group | $19,500–34,500 | $32,000–53,500 | $38,500–58,000 |
 | Round 3 (2026-11-28) | $22.7k–39.7k | $30.6k–49.8k | $42.1k–63.5k |
 
 - **FT-1T3's lines in FT-1 come to $10.4k–16.2k, some of them in place of the Ø40's:** the X-LSM150B, the Ø100 window,
@@ -754,7 +755,7 @@ keep the Ø40.
 
 | Group | FT-0 | FT-1 (FT-1T3 bed) | FT-1V |
 |---|---:|---:|---:|
-| Laser and optics (used) | $5,500–8,500 | $5,500–8,500 | $5,000–8,000 |
+| Laser and optics (used) | $6,500–9,000 | $6,500–9,000 | $5,500–8,500 |
 | Scan control and computing | $1,000–2,500 | $1,500–3,000 | $1,500–3,000 |
 | Motion | $0–0 | $6,000–6,000 | $6,000–6,000 |
 | Enclosure and chamber | $1,500–2,000 | $1,500–2,000 | $11,500–13,500 |
@@ -764,8 +765,8 @@ keep the Ø40.
 | Stock and shop time ($65/h) | $4,500–9,000 | $9,500–19,000 | $7,500–15,500 |
 | Glovebox (if the lab has none free) | $0–2,500 | $0–2,500 | $0–2,500 |
 | Monitoring (camera, lights, photodiode, AE, digitizer) | $4,500–6,500 | $5,500–8,000 | $5,000–7,500 |
-| **Total** | **$23,500–40,500** | **$36,500–61,000** | **$43,000–65,500** |
-| Total without monitoring | $18,500–34,000 | $31,500–53,000 | $38,000–57,500 |
+| **Total** | **$24,500–41,000** | **$37,500–61,500** | **$44,000–66,000** |
+| Total without monitoring | $19,500–34,500 | $32,000–53,500 | $38,500–58,000 |
 | Round 3 (2026-11-28), before FT-1T3 | $22.7k–39.7k | $30.6k–49.8k | $42.1k–63.5k |
 
 - **Purchase orders.** FT-1 needs one only if both Zaber stages go on one order ($6,029 with the X-LSM150B; FT-1V's

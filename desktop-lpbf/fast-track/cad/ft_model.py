@@ -246,7 +246,9 @@ P["win_t3"] = dict(c=(0.0, -6.5), cs_c=(0.0, -3.0), tube_c=(0.0, -10.0),     # b
                    ring_or=60.0, ring_ir=45.0, door_bore_r=47.0,   # ring Ø120: clear of the door's latch at the front
                    cs_id=92.0, cs_or=60.0, slide=(101.6, 1.1),   # holder Ø92 at y -3: 2.9 mm a side at the worst pivot
                                                                  # (Ø88 at y -4.5 had 0.26; process/out/ft1t3-optics.md
-                                                                 # §2); Ø4 in. x 1.1 mm V-coated cover slide (est.)
+                                                                 # §2); Ø4 in. slide drawn 1.1 thick: the ones bought
+                                                                 # (parts.csv L8b) are 1.0 and uncoated, which moves the
+                                                                 # focus 0.03 mm (#348: vendor/laser-optics/FIDELITY.md)
                    tube_ir=44.0, tube_or=47.5, spigot=(43.5, 3.0))   # beam tube Ø88 bore at y -10 (was -13: its Ø84
                                                                  # lower spigot clipped the beam by 0.05 mm); spigots
                                                                  # stay inside the bore, so the half-shells still slide
@@ -413,8 +415,9 @@ MADE = {
     "MK-20": "camera post, clamp and Scheimpflug wedges: 1.7 deg (8 mm lens, FT-1's T3 plate) and 3.4 deg (16 mm lens, "
              "FT-0 and the Ø40 or Ø25 swaps) in the box, 2.3 deg in the cube",
     "MK-21": "light ports: window rings on the box's left and front walls; bores in the cube's left plate and door",
-    "MK-22": "coaxial branch adapter: cage-cube plate on the head flange; collimator adapter (MK-22b, #348: a Ø64 "
-             "flange on the input plate's 4 x M4 round its port, a slit sleeve bored to the collimator)",
+    "MK-22": "coaxial branch adapter: cage-cube plate on the head flange; collimator adapter (MK-22b, #348: a 56 x 56 "
+             "x 8 flange on the input plate's 4 x M4 round its port (44 mm square), a Ø42 slit sleeve bored to the "
+             "collimator's measured diameter, an M4 clamp)",
     "MK-23": "dropped with FT-1T3: the box's 306 mm deck (MK-01) sits on the panel studs with its nuts in counterbores",
     "MK-24": "T3 well block, 136 x 91 x 40 mm 6061: 112.2 x 51.2 R5 bore, four Ø6.1 x 21 heater holes from the end "
              "faces (two each end, 35.55 mm either side of the plate's center), TC hole from -x, overflow slot at +x "
@@ -432,8 +435,8 @@ MADE = {
     "MK-29": "Ø25 set for small loads (15 g): sleeve in the Ø40 well with a Ø60 flange (flat at x 19.75, 3 x M3), Ø24.8 "
              "substrate disc and heater plate, and a 30 mm outlet insert for the Ø40's hopper (MK-08)",
     "MK-30": "T3 overflow cup, 6061 (machined, 10.4 x 61 outside), under the block's +x slot",
-    "MK-31": "S2 dump stand (#348): Ø100 x 6 plate on three Ø12 x 22 legs and an M6 spacer, slotted for the dump's "
-             "barb elbows",
+    "MK-31": "S2 dump stand (#348): Ø100 x 6 plate on three Ø12 x 22 legs and an M6 spacer, the legs clocked so the "
+             "barb elbows' hoses leave between them",
 }
 
 # Monitoring parts (MON numbers; product suggestions, prices for the lead to read). first = first state that has it.
