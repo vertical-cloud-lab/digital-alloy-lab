@@ -390,6 +390,15 @@ switch, which isn't chosen.
 - MON10: NorComp 172-series DA-15s, measured on their STEP files (A), and Pomona 3846 isolated BNC bulkheads (B).
   These take panels up to 4.45 mm, so the 1590E's 5.2 mm wall is spot-faced from inside at each one.
 
+**L9b, the laser's step response at S2** (new; issue 353's extension E4; an option at qty 0 in `parts.csv`). A
+Thorlabs DET10A2 with an SM1L20 hood looks into the beam dump's mouth from 25 deg up, 110 mm away, on a TR75/M post,
+an SWC/M swivel clamp and a TR20/M arm. While S2 runs full power into the dump, it reads the laser's delay and rise off
+the scatter, so the closed loop's model of the laser starts from a measurement. The expected signal is about 1 µA for
+50 W in the dump, if the mouth scatters 1 % of the beam: no ND filter, and a VT2 terminator near 1 kΩ. The light
+budget, the placement and its limits are in
+[`FIDELITY.md`](vendor/monitoring/FIDELITY.md#l9b-the-step-response-fixture-at-s2-new-issue-353s-extension-e4).
+`ft_checks.py S2`: 57 parts, 0 clashes, the same 9 designed contacts, 0 beam hits.
+
 **Interference:** the monitoring parts against everything, in S1, S2, FT-0, FT-1 (T3, Ø40, Ø25, the Thorlabs piston)
 and FT-1V: 0 clashes. The one contact is the AE cable on its sensor, as designed. The beam path is clear. Two fixes
 came out of the full run:
@@ -400,7 +409,7 @@ came out of the full run:
   MK-15c), 0.5 mm under the top face.
 
 **The beam tube past MK-19b** ([`out/tube_path.json`](vendor/monitoring/out/tube_path.json)). `ft_checks` slides each
-half-shell of the beam tube's centre section straight out 60 mm. In FT-1 the -x half meets MK-19b 56 mm out: any port
+half-shell of the beam tube's center section straight out 60 mm. In FT-1 the -x half meets MK-19b 56 mm out: any port
 whose window and filter sit square to a 36.6 deg line of sight rises to z 170-176 on the side facing the tube, above
 the section's bottom at 163.5. The boss is already cut to an SM1 tube's wall (Ø30.5) and the thread to what the filter
 and its ring need; the old flat ring let it pass, and vignetted the T3's corners. The +x half comes straight out, and
@@ -414,13 +423,14 @@ no longer touches the hurrySCAN's mirror block, which stopped it at 25 deg. The 
 before. MON2 lights 100 %. MON3 lights 90.8 % (FT-0, the Ø40) and 66.7 % (FT-1T3), as before, and 90.8 % in FT-1V,
 which was 92.7 % with the old emitter guess.
 
-**Before and after** (`vendor/monitoring/render_parts.py`; grey is the model before, colour after):
+**Before and after** (`vendor/monitoring/render_parts.py`; gray is the model before, color after):
 
 ![MON1 camera, FT-1](vendor/monitoring/img/mon1-camera-ft-1.png)
 ![MON2 light, FT-1](vendor/monitoring/img/mon2-light-ft-1.png)
 ![MON4 photodiode, FT-1](vendor/monitoring/img/mon4-photodiode-ft-1.png)
 ![MON10 closed-loop box](vendor/monitoring/img/mon10-closed-loop-box.png)
 ![MON6 patch thermocouples, FT-1](vendor/monitoring/img/mon6-patches-ft-1.png)
+![L9b step-response fixture, S2](vendor/monitoring/img/l9b-step-response-s2.png)
 
 ## Opening the box, and moving from the box to the cube
 

@@ -1,5 +1,5 @@
 {
- "note": "How the beam tube's centre section comes out past MK-19b (issue 353): writes out/tube_path.json.",
+ "note": "How the beam tube's center section comes out past MK-19b (issue 353): writes out/tube_path.json.",
  "straight_out": {
   "slide_axis": "x",
   "section_length_mm": 124.6,

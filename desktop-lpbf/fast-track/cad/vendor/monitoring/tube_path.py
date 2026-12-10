@@ -1,4 +1,4 @@
-"""How the beam tube's centre section comes out past MK-19b (issue 353): writes out/tube_path.json.
+"""How the beam tube's center section comes out past MK-19b (issue 353): writes out/tube_path.json.
 
 ft_checks.tube_removal slides each half-shell straight out sideways 60 mm. In FT-1 the -x half meets MK-19b, the camera
 port block, 56 mm out: any port whose window and filter sit square to a 36.6 deg line of sight rises to z 170-176 on the

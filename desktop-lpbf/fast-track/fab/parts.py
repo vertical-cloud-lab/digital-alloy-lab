@@ -1984,7 +1984,7 @@ def mk15_ae_hold_down():
     y0, y1 = ae["d"] / 2 + 0.5, y_top - 0.5
     hb = ae["h"] + 1.0
     pc = Piece("MK-15d", "MK-15", "AE sensor hold-down (MON5): bent sheet bridge over the sensor",
-               material="5052-H32 aluminium sheet 0.080 in. (2.03)", qty=1,
+               material="5052-H32 aluminum sheet 0.080 in. (2.03)", qty=1,
                route="sheet: laser-cut and bent (SendCutSend)", state="FT-1",
                stock="SendCutSend 5052-H32, 0.080 in.", stock_pn="flat pattern out/dxf/MK-15d.dxf",
                pos="part frame = mon_parts.ae_hold_down's: z 0 on the AE face, the sensor's axis along +z, +y up")
@@ -2097,7 +2097,7 @@ def _tilted_port(pid, mk, name, qty, angles, blk_fn, stations_fn, boss_d, flange
     pc = Piece(pid, mk, name, material="6061-T6511, black anodized", qty=qty, route="lathe + sine plate on the mill",
                state="FT-0", seal=True, stock="6061 round bar %g in. (%.1f), 50 long each" % (bar_in, bar),
                stock_pn="6061 round bar %g in. (PN not read)" % bar_in, blank=blank_cyl(bar / 2, -16.0, s_end + 12.0),
-               pos="part z 0 = the face on the enclosure (the boss's axis through its centre, tilted %.1f deg)" % a0)
+               pos="part z 0 = the face on the enclosure (the boss's axis through its center, tilted %.1f deg)" % a0)
     pc.solid = blk_fn(a0)[0]
     L = s_end + 28.0
     for k, a in enumerate(angles):

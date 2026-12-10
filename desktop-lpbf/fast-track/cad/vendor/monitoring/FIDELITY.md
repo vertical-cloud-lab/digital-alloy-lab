@@ -8,7 +8,7 @@ files (89, with sha256) into `/tmp/ft-vcad/monitoring/`; `verify.py` compares th
 **Grades:**
 - **A**: the maker's STEP, measured.
 - **B**: the maker's dimensioned drawing.
-- **C**: the maker's photo or catalogue figures, scaled from a known dimension, both named below.
+- **C**: the maker's photo or catalog figures, scaled from a known dimension, both named below.
 - **D**: an envelope.
 
 **Ours** marks parts we design, drawn as designed. Every part was read on 2026-12-10 unless the row says otherwise.
@@ -75,7 +75,7 @@ picks them.
 | Part | Grade | Source | Origin | Drawn as |
 |---|---|---|---|---|
 | 1/16 in. sheathed type K probes (plate, block, box air) | B | the sheath is Ø1.59 by its size; its length is ours | – | the box-air probe 60 into the box, through the union, 20 past it |
-| Labfacility XE-3450-001 silicone patch thermocouples (2: the beam tube's centre section, the window ring) | C | Labfacility's [product page](https://www.labfacility.com/silicone-patch-thermocouple-with-miniature-plug-type-k-iec-1m) and data sheet: a moulded silicone patch 30 × 15, self-adhesive with an aluminum foil backing, type K, a PFA twin-twist lead to a miniature plug, −50 to 150 °C. The data sheet is generated on each request, so `sources.csv` lists the product photo instead. | GBR | wrapped round the surface, 30 round and 15 along: a 1 mm pad, the moulding stepped to 24 × 8 at 5 mm (ours, from the photo), the lead's sleeve Ø2.8 at one end. The beam tube's centre section on FT-1V is 23.7 long, too short for the patch lengthwise. On T3 the window ring and the flange on it are 13.5 tall together, so the patch's top 2 mm stands free. These replace the 12 × 2 × 10 boxes in `ft_model` (shared file, MON6). |
+| Labfacility XE-3450-001 silicone patch thermocouples (2: the beam tube's center section, the window ring) | C | Labfacility's [product page](https://www.labfacility.com/silicone-patch-thermocouple-with-miniature-plug-type-k-iec-1m) and data sheet: a molded silicone patch 30 × 15, self-adhesive with an aluminum foil backing, type K, a PFA twin-twist lead to a miniature plug, −50 to 150 °C. The data sheet is generated on each request, so `sources.csv` lists the product photo instead. | GBR | wrapped round the surface, 30 round and 15 along: a 1 mm pad, the molding stepped to 24 × 8 at 5 mm (ours, from the photo), the lead's sleeve Ø2.8 at one end. The beam tube's center section on FT-1V is 23.7 long, too short for the patch lengthwise. On T3 the window ring and the flange on it are 13.5 tall together, so the patch's top 2 mm stands free. These replace the 12 × 2 × 10 boxes in `ft_model` (shared file, MON6). |
 | Box-air probe's fitting: Swagelok SS-100-61BT, 1/16 in. bulkhead union, bored through | B | [Swagelok MS-01-140](https://www.swagelok.com/downloads/webcatalogs/en/MS-01-140.pdf) rev AJ, p. 16: A 1.24 in. over the nuts, both hexes 5/16 in., panel hole 13/64 in., panel 0.06–0.12 in.; BT from its ordering table, p. 70 | not stated | the union through the box's 0.075 in. back wall: the body hex inside, 13 in from the wall, and the locknut outside. The nut, hex and shank lengths along A are scaled from the catalog's figure. The wall's hole is now 13/64 in. (it was Ø6.4). A male connector would need a 1/8 NPT tapped hole, which the 1.9 mm wall can't carry. |
 
 ## MON10, the closed-loop box (option, new)
@@ -89,6 +89,31 @@ picks them.
 | NorComp 172-015-102 (DA-15 male, "from the RTC4") and 172-015-202 (female, "to the laser"), solder cup | A | NorComp's STEP files (in [172-015-102.step.zip and 172-015-202.step.zip](https://www.norcomp.net/series/172-series-solder-cup)), measured | not stated | flange 39.2 × 12.5 × 0.72 with Ø3.1 holes 33.32 apart; the D out 6.5 (male: a 0.55 shell round the pins) or 6.2 (female); the rear shell 27.7 × 10.7 to 3.73 behind the flange and the solder cups to 6.88. Each sits flange-out on the 5.2 mm front wall, one of each gender so the two cables can't be swapped. |
 | Pomona 3846 isolated BNC jack-to-jack bulkhead (3: PD in, PD to the PicoScope, recipe power in) | B | Pomona's [3846 data sheet](https://www.pomonaelectronics.com/files/datasheets/d3846_100.pdf) (D1094119 rev 100) | not stated | 32.5 long; the flange Ø15.5 × 1.15 with its jack 11.3 out, the 1/2-28 body and the inside jack 20 behind; nut hex 16 × 2.5, lock washer Ø15.8. Its BNC shell is isolated from the flange, so the photodiode's ground isn't the box. It takes panels up to 4.45 mm, so each hole in the 5.2 mm wall is spot-faced Ø20 from inside to leave 4.0. The thread's length (12.8) is scaled from the drawing. |
 | Key switch (22 mm) | D | not chosen; typical sizes (22.3 mm hole, Ø30 bezel, a 30 × 40 × 46 contact block). IDEC's and EAO's pages render only in a browser; Schneider's and Eaton's return 403. | – | **Resume:** pick one with a published drawing (IDEC YW1K-2AE20 or an EAO 61 series, from a browser session) and replace `key_switch_22` |
+
+## L9b, the step-response fixture at S2 (new; issue 353's extension E4)
+
+The laser's own turn-on and turn-off, read off the scatter from the beam dump's mouth while S2 runs full power into it,
+so the closed loop's model of the laser (`ftctl`'s envelope, mode 3 of `control/README.md` §12) starts from a
+measured delay and rise time, not the data sheet's. Only S2 has it. It is drawn in `ft_model`'s S2 block, a
+four-line shared change.
+
+| Part | Grade | Source | Origin | Drawn as |
+|---|---|---|---|---|
+| Thorlabs DET10A2 Si biased detector | A | STEP, drawing and spec sheet ttn133878 (`-e0w.step`, `-e0w.pdf`, `-d02.pdf`) | USA | the housing as the PDA36A2's (49.8 × 59.3 × 22.48 overall, front edges rounded), behind an SM1 boss Ø26.29 × 2.16 with the SM05 bore; the TO can's window 0.71 behind the boss's face and the Ø1.0 photodiode 2.2 behind it (the spec sheet's "PD surface depth"; the STEP's die is at 2.28); the BNC (Ø12.5 base, Ø9.6 barrel, 11.58 out) at x 7.62 and the A23 battery's cap (a 13.2-to-10.9 cone, 7.46 out) at x −8.13, both 13.08 behind the boss's face; M4 taps in the bottom and +x faces 12.83 behind it. 71 of the STEP's 107 solids are degenerate. |
+| Thorlabs SM1L20 lens tube, its hood | A | STEP 0372-e0w | USA | 50.8 of internal thread run onto the detector's boss up to the housing, the male end toward the dump. From the diode's center it sees 12.4° round its axis through the Ø24 mouth: a circle of radius 24 at the aim point, which takes in the dump's Ø24 mouth and some of its top face. |
+| Thorlabs TR75/M post, SWC/M swivel clamp, TR20/M arm | A | as MON1 (STEPs 0332-e0w, 0511-e0w, 6980-e0w) | USA | the arm's M4 stud in the detector's bottom tap, the clamp's pivot horizontal and across the line of sight, the post on the deck (an M6 setscrew into a tap in MK-01, which `fab/parts.py` doesn't have yet). |
+
+Placement (`STEPFIX` in `mon_parts.py`): aimed 5.3 into the dump's mouth, from 200° round (toward the box's −x front
+corner, clear of the water lines on +x) and 25° up, with the photodiode 110 from the aim point. At that height a
+TR75/M just reaches the clamp (68.6 needed); a steeper or longer view needs a longer post. The hood's mouth is 50
+from the beam's axis. `ft_checks.py S2`: 57 parts, 0 clashes, the same 9 designed contacts, 0 beam hits.
+
+How much light: if the dump's mouth scatters about 1 % of the beam diffusely, the diode, 0.8 mm² at 110 mm and
+65° off the mouth's normal, gets about 5 µW for 50 W in the dump. At 0.2 A/W at 1070 nm that is about 1 µA: 50 µV
+into 50 Ω, 1 mV into 1 kΩ. So the fixture has no ND filter, and it reads through a Thorlabs VT2 feed-through
+terminator (50 Ω to 100 kΩ, in `parts.csv`) set near 1 kΩ, which with a meter of RG-58 (about 100 pF) still gives
+about 1.6 MHz: enough for a fiber laser's rise of tens of µs. The 1 % is a guess, so the first run sets the load. The
+BNC cable leaves the box along the dump's water lines; it is not drawn.
 
 ## What `verify.py` found
 

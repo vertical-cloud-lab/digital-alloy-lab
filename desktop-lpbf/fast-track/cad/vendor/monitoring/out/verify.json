@@ -262,6 +262,46 @@
    "differs_on_purpose": "drawn solid (36 of the STEP's 158 solids are degenerate and the rest a shell, so the maker's volume is under half the housing's)"
   },
   {
+   "part": "DET10A2",
+   "file": "thorlabs/DET10A2/ttn133878-e0w.step",
+   "maker_extents_mm": [
+    70.9,
+    49.77,
+    22.48
+   ],
+   "our_extents_mm": [
+    70.9,
+    49.77,
+    22.48
+   ],
+   "max_extent_diff_mm": 0.0,
+   "maker_volume_mm3": 27326.5,
+   "our_volume_mm3": 62091.0,
+   "volume_ratio": 2.27,
+   "flag": true,
+   "differs_on_purpose": "drawn solid, as the PDA36A2 (71 of the STEP's 107 solids are degenerate and the housing a shell); the battery's cap a plain cone"
+  },
+  {
+   "part": "SM1L20",
+   "file": "thorlabs/SM1L20/0372-e0w.step",
+   "maker_extents_mm": [
+    54.61,
+    30.48,
+    30.48
+   ],
+   "our_extents_mm": [
+    54.61,
+    30.48,
+    30.48
+   ],
+   "max_extent_diff_mm": 0.0,
+   "maker_volume_mm3": 10139.4,
+   "our_volume_mm3": 9789.7,
+   "volume_ratio": 0.97,
+   "flag": false,
+   "differs_on_purpose": "threads as bores"
+  },
+  {
    "part": "ER4 (ER2 drawn; checked at the ER4's length)",
    "file": "thorlabs/ER4/0876-e0w.step",
    "maker_extents_mm": [

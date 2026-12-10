@@ -55,6 +55,8 @@ GROUPS = [
     ("mon10-closed-loop-box", "MON10 closed-loop box (new; lid lifted): Red Pitaya, front-end board, enable relay",
      "FT-1", ("Closed-loop box", "Red Pitaya", "Front-end board", "Standoffs"), (-0.6, -1.3, 1.1)),
     ("led-drivers", "LEDD1B drivers for MON2 and MON3 (new) on the bench", "FT-1", ("LED drivers",), (-0.6, -1.3, 0.9)),
+    ("l9b-step-response-s2", "L9b (new, S2): DET10A2 with an SM1L20 hood on a post, aimed into the beam dump's mouth",
+     "S2", ("Step-response",), (0.2, -1.3, 0.75)),
 ]
 
 

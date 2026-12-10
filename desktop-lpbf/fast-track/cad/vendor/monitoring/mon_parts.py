@@ -119,7 +119,7 @@ def along(origin, u, s):
 
 
 # --------------------------------------------------------------------------------------------------
-# Sources (grade A: the maker's STEP, measured; B: the maker's dimensioned drawing; C: the maker's photo or catalogue
+# Sources (grade A: the maker's STEP, measured; B: the maker's dimensioned drawing; C: the maker's photo or catalog
 # figures, scaled from a known dimension). Origin: the maker's own country-of-origin field where it publishes one
 # (Thorlabs' product data, read 2026-12-10), else what the maker states, else "not stated". sources.csv carries the
 # files' URLs and sha256; FIDELITY.md grades every part drawn.
@@ -239,7 +239,7 @@ SOURCES = {
                      url="https://www.labfacility.com/silicone-patch-thermocouple-with-miniature-plug-type-k-iec-1m",
                      read=READ, origin="GBR (Labfacility, Bognor Regis)",
                      dims="30 x 15 x 1 pad wrapped round the beam tube or the window ring (30 round, 15 along), "
-                          "a moulding stepped to 24 x 8 at 5 (ours, from the photo), the lead's sleeve Ø2.8 at one "
+                          "a molding stepped to 24 x 8 at 5 (ours, from the photo), the lead's sleeve Ø2.8 at one "
                           "short end"),
     # ---- MON10 closed-loop box (new) ----
     "pomona_3846": dict(mon="MON10", vendor="Pomona", pn="3846 (isolated BNC jack-to-jack bulkhead adapter)", grade="B",
@@ -273,6 +273,14 @@ SOURCES = {
                         src="Finder S40EN.pdf, page 3 (footprint 29 x 12.4, pins on 5.0 / 20 / 7.5) and its outline "
                             "drawing (15.7 high)", url="https://cdn.findernet.com/app/uploads/S40EN.pdf", read=READ,
                         origin="ITA (Finder)", dims="29 x 12.4 x 15.7 on the front-end board"),
+    # ---- L9b, the step-response fixture at S2 (issue 353's extension E4) ----
+    "det10a2": _tl("DET10A2", "ttn133878-e0w.step, drawing ttn133878-e0w.pdf, spec sheet ttn133878-d02.pdf",
+                   "housing 49.8 x 59.3 x 22.5 as the PDA36A2's; SM1 boss Ø26.29 x 2.16 (SM05 inside), the Ø1.0 "
+                   "photodiode 2.2 behind its face; BNC (x 7.62) and the A23 battery's cap (x -8.13) on top, 13.08 "
+                   "back; M4 taps in the bottom and side faces 12.83 back (measured on the STEP's finite solids; 71 of "
+                   "its 107 are degenerate)", "L9b"),
+    "sm1l20": _tl("SM1L20", "0372-e0w.step", "SM1L10's section, 50.8 of internal thread, run onto the DET10A2's boss "
+                  "as its hood", "L9b"),
 }
 
 
@@ -849,7 +857,7 @@ def picoscope_4824a():
 # Swagelok SS-100-61BT: the 1/16 in. bulkhead union (Swagelok MS-01-140 rev AJ, p. 16: A 1.24 in. over the nuts
 # finger-tight, D 0.34, both hexes 5/16 in. across flats, panel hole 13/64 in., panel 0.06-0.12 in.), bored through
 # for the probe (the BT suffix of its ordering-number table, p. 70; the 1/16 in. sheath then passes both nuts and is
-# gripped by both ferrule sets). Along A, the nut, hex and shank lengths are scaled from the catalogue's figure.
+# gripped by both ferrule sets). Along A, the nut, hex and shank lengths are scaled from the catalog's figure.
 SWG = dict(A=1.24 * IN, F=5 / 16 * IN, hole=13 / 64 * IN, panel=(0.06 * IN, 0.12 * IN), bore=1 / 16 * IN + 0.05,
            shank_d=4.8, split=dict(nut=0.268, neck=0.048, hex=0.099, shank=0.316, locknut=0.094))
 
@@ -880,9 +888,9 @@ def box_air_parts(O, inward, panel_t, inside=60.0, outside=20.0):
             ("Box-air probe's bulkhead union: Swagelok SS-100-61BT, bored through (MON6)", f, "ss_dark", "MON6", 1.0)]
 
 
-# Labfacility XE-3450-001 (type K, IEC colors): a moulded silicone patch 30 x 15 on a self-adhesive aluminum foil
+# Labfacility XE-3450-001 (type K, IEC colors): a molded silicone patch 30 x 15 on a self-adhesive aluminum foil
 # backing, a PFA twin-twist lead to a miniature plug, -50 to 150 C (its product page and data sheet). The height, the
-# taper of the moulding and the lead's exit at one short end are ours, read from the maker's photo (scaled from 30).
+# taper of the molding and the lead's exit at one short end are ours, read from the maker's photo (scaled from 30).
 PATCH = dict(L=30.0, W=15.0, base=1.0, h=5.0, top=(24.0, 8.0), sleeve=(1.4, 8.0))     # its 30 wraps round
 
 
@@ -898,8 +906,8 @@ def _sector(r0, r1, half_ang, z0, z1):
 
 
 def patch_tc(r):
-    """The patch wrapped on a cylinder of radius r about local z (the foil follows it): its 30 around, centred on +x,
-    its 15 along z centred on z = 0; the pad 1 thick, the moulding stepped down to 24 x 8 at 5 (its taper); the lead's
+    """The patch wrapped on a cylinder of radius r about local z (the foil follows it): its 30 around, centered on +x,
+    its 15 along z centered on z = 0; the pad 1 thick, the molding stepped down to 24 x 8 at 5 (its taper); the lead's
     sleeve leaves the +angle end along the tangent."""
     L, W, b, h = PATCH["L"], PATCH["W"], PATCH["base"], PATCH["h"]
     tl, tw = PATCH["top"]
@@ -915,7 +923,7 @@ def patch_tc(r):
 
 
 def patch_on(axis_pt, axis, toward, r):
-    """A patch wrapped on a cylinder of radius r (axis through axis_pt along `axis`), centred on the side `toward`."""
+    """A patch wrapped on a cylinder of radius r (axis through axis_pt along `axis`), centered on the side `toward`."""
     return place_xz(patch_tc(r), axis_pt, _unit(toward), _unit(axis))
 
 
@@ -1274,6 +1282,108 @@ def ae_parts(face_x, yc, zc, z_top):
     return [("AE sensor on the rod-end block: MISTRAS R15I-AST (MON5)", s, "mon", "MON5", 1.0),
             ("AE sensor hold-down, 2 mm 6061 L, nylon M4 (MON5)", hd, "alu", "MON5", 1.0)], plug_end
 
+
+
+# --------------------------------------------------------------------------------------------------
+# L9b (S2 test; issue 353's extension E4): the laser's step response, read off the dump's scatter by a
+# DET10A2 on a post
+# --------------------------------------------------------------------------------------------------
+DET = dict(boss=(26.29, 2.16), sm05=12.88, pd=2.2, can=(9.14, 0.71, 3.94), conn_z=13.08, tap_z=12.83, tap=(4.0, 6.0),
+           bnc=(7.62, 12.5, 0.7, 9.6, 11.58), cap=(-8.13, 13.2, 10.9, 7.46))
+# measured on ttn133878-e0w.step's finite solids (71 of its 107 are degenerate); pd: the spec sheet's 'PD surface
+# depth' 0.09 in. (2.2; the STEP's die is 2.28 behind the boss's face); the BNC's 12.5 base and 9.6 barrel, 11.58 out
+# of the top face; the battery cap a 13.2-to-10.9 cone, 7.46 out; the M4 taps' minor diameter 3.45 (drawn at the
+# post stud's 4.0 so the stud sits in them without overlap)
+
+
+def det10a2():
+    """Thorlabs DET10A2 (drawing ttn133878, its STEP and its spec sheet), in pda36a2()'s frame: local z = 0 on the face
+    of its SM1 boss (Ø26.29 x 2.16, the SM1 thread outside and the SM05 inside), the TO can's window 0.71 behind
+    it and the Ø1.0 photodiode 2.2 behind it, flush with the housing's face as the drawing says; the housing from
+    z 2.16 to 22.48 (49.8 x 59.3, front edges rounded); +y toward the BNC (x 7.62) and the A23 battery's cap (x -8.13)
+    on the top face, both 13.08 behind the boss's face; M4 taps in the -y and +x faces, 12.83 behind it. Unlike the
+    PDA36A2 it has no gain knob and no power jack."""
+    x0, x1 = PDA["x"]
+    y0, y1 = PDA["y"]
+    t = PDA["t"]
+    bd, bl = DET["boss"]
+    w = cq.Workplane("XY").box(x1 - x0, y1 - y0, t - bl, centered=False).edges("|Z").fillet(3.0)
+    try:
+        w = w.faces("<Z").edges().fillet(PDA["edge"])
+    except Exception:  # noqa: BLE001  (OCC can refuse the second fillet; the edge is cosmetic)
+        pass
+    h = w.val().translate(V(x0, y0, bl))
+    cd, c0, c1 = DET["can"]
+    h = h.cut(_zc(DET["sm05"] / 2, bl - 1.0, c1))                        # the SM05 bore, 1.8 into the housing
+    td, tl = DET["tap"]
+    h = h.cut(_cyl(td / 2, (0.0, y0 - 1.0, DET["tap_z"]), (0, 1, 0), tl + 1.0))
+    h = h.cut(_cyl(td / 2, (x1 + 1.0, 0.0, DET["tap_z"]), (-1, 0, 0), tl + 1.0))
+    boss = _ztube(bd / 2, DET["sm05"] / 2, 0.0, bl + 0.5)
+    can = _zc(cd / 2, c0, c1 + 0.5)
+    zc = DET["conn_z"]
+    bx, b_d0, b_l0, b_d1, b_l = DET["bnc"]
+    bnc = _cyl(b_d0 / 2, (bx, y1 - 0.5, zc), (0, 1, 0), b_l0 + 0.5).fuse(_cyl(b_d1 / 2, (bx, y1, zc), (0, 1, 0), b_l))
+    cx, c_d0, c_d1, c_l = DET["cap"]
+    cap = cq.Solid.makeCone(c_d0 / 2, c_d1 / 2, c_l + 0.5, V(cx, y1 - 0.5, zc), V(0, 1, 0))
+    return _fuse([h, boss, can, bnc, cap])
+
+
+def det_hood(L_int=SM1L["SM1L20"]):
+    """The hood: an SM1Lxx lens tube's inside thread run onto the DET10A2's SM1 boss up to the housing's face, in
+    det10a2()'s frame (the tube from z 2.16 - L_int to 2.16, its male end beyond, toward the object)."""
+    return sm1_tube(L_int, male_at="start").translate(V(0, 0, DET["boss"][1] - L_int))
+
+
+def det_view(L_int=SM1L["SM1L20"]):
+    """(half-angle in degrees, the mouth's distance in front of the photodiode): what the photodiode can see past the
+    hood's mouth (the male end's Ø24.0 bore), taken from the diode's center."""
+    mouth = L_int + SM1["male_l"] - DET["boss"][1] + DET["pd"]
+    return math.degrees(math.atan(SM1["male_bore"] / 2 / mouth)), mouth
+
+
+STEPFIX = dict(below=5.3, az=200.0, el=25.0, R=110.0, L_arm=20.0, s_clamp=11.0, hood="SM1L20")
+# aimed 5.3 into the dump's Ø24 mouth, from 200 deg round (toward the box's -x front corner, clear of the water lines
+# on +x) and 25 deg up, the photodiode 110 from the aim point: a TR75/M then reaches the clamp (68.6 needed) and the
+# hood's mouth 50 from the beam's axis; steeper or farther needs a post longer than a TR75/M
+
+
+def step_fixture_parts(target, floor_z, az_deg=STEPFIX["az"], el_deg=STEPFIX["el"], R=STEPFIX["R"],
+                       s_clamp=STEPFIX["s_clamp"], L_arm=STEPFIX["L_arm"], hand=1.0, hood=STEPFIX["hood"]):
+    """L9b at S2, in ft_model's frame: the DET10A2 with an SM1Lxx hood, its photodiode R from `target` (the dump's
+    mouth) along a line az_deg round from +x and el_deg above the horizontal, looking back down that line; a TR30/M
+    arm in its -y M4 tap, the SWC/M swivel clamp (its pivot horizontal, across the line of sight; hand = -1 mirrors it),
+    and a TRxx/M post standing on the deck at floor_z (an M6 setscrew into a tap in MK-01, not drawn). Returns
+    (rows, info)."""
+    a, e = math.radians(az_deg), math.radians(el_deg)
+    out = (math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e))        # target -> detector
+    pd = along(target, out, R)
+    O = along(pd, out, -DET["pd"])                                                     # the boss's face
+    xl, yl, _ = frame(out)
+    xl = _mul(hand, xl)
+    det = place_xz(det10a2(), O, xl, out) if hand > 0 else place(det10a2(), O, out)
+    tube = place(det_hood(SM1L[hood]), O, out)
+    T0 = _add(O, _mul(PDA["y"][0], yl), _mul(DET["tap_z"], out))                      # the -y tap's mouth
+    dvec = _mul(-1.0, yl)                                                              # out of the tap
+    arm = place_xz(tr_post(L_arm), along(T0, dvec, L_arm), xl, _mul(-1.0, dvec))       # stud into the tap
+    zB = _cross(xl, dvec)
+    Q0 = _add(along(T0, dvec, s_clamp), _mul(SWC["pivot_to_bore"], zB), _mul(-SWC["bore_x"], xl))
+    halfB = place_xz(swc_half("B"), Q0, xl, zB)
+    zA = _cross(xl, (0.0, 0.0, 1.0))
+    halfA = place_xz(swc_half("A"), Q0, xl, zA)
+    pA = _add(Q0, _mul(-SWC["bore_x"], xl), _mul(-SWC["pivot_to_bore"], zA))
+    need = pA[2] + SWC["depth"] / 2 + 3.0 - floor_z
+    L_post = next((L for L in TR_LENGTHS if L >= need), None)
+    if L_post is None:
+        raise ValueError(f"the step-response post needs {need:.1f} mm, longer than a TR75/M")
+    post = tr_post(L_post).translate(V(pA[0], pA[1], floor_z))
+    view, mouth = det_view(SM1L[hood])
+    rows = [(f"Step-response detector: Thorlabs DET10A2 with an {hood} hood (L9b)", _comp([det, tube]), "thor", "L9b",
+             1.0),
+            (f"Step-response detector's post: TR{L_post:.0f}/M on the deck, SWC/M swivel clamp, "
+             f"TR{L_arm:.0f}/M arm (L9b)", _comp([post, halfA, halfB, arm]), "alu_dark", "L9b", 1.0)]
+    info = dict(pd=pd, O=O, out=out, post_xy=(pA[0], pA[1]), post_len=L_post, post_need=need, view_deg=view,
+                mouth=along(pd, out, -mouth), seen_r=R * math.tan(math.radians(view)), bnc_dir=yl)
+    return rows, info
 
 BENCH = dict(pico=(535.0, -125.0), ledd=((540.0, -320.0), (540.0, -252.0)))
 

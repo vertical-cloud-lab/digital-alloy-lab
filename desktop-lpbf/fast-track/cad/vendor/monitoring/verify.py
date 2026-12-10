@@ -42,6 +42,9 @@ CASES = [
      "springs inside the frame drawn as one block with the SM1 bore, so the volume runs high"),
     ("PDA36A2", T + "PDA36A2/ttn135069-e0w.step", MP.pda36a2, "drawn solid (36 of the STEP's 158 solids are "
      "degenerate and the rest a shell, so the maker's volume is under half the housing's)"),
+    ("DET10A2", T + "DET10A2/ttn133878-e0w.step", MP.det10a2, "drawn solid, as the PDA36A2 (71 of the STEP's 107 "
+     "solids are degenerate and the housing a shell); the battery's cap a plain cone"),
+    ("SM1L20", T + "SM1L20/0372-e0w.step", lambda: MP.sm1_tube(MP.SM1L["SM1L20"]), "threads as bores"),
     ("ER4 (ER2 drawn; checked at the ER4's length)", T + "ER4/0876-e0w.step", lambda: MP.er_rod(4 * 25.4),
      "the 2.54 studs at each end not drawn (they sit in the plates' holes): 5.08 shorter by design"),
     ("TR30/M", T + "TR30_M/0342-e0w.step", lambda: MP.tr_post(30.0), ""),

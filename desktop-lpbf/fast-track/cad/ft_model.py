@@ -1065,6 +1065,10 @@ def build(state="FT-1", pz=0.0, hx=None, lid_open=False, piston="zaber", monitor
         w = polyline_pipe([(30, 25, L["deck_top"] + 25), (90, 60, L["deck_top"] + 20),
                            (xc + P["box_in"][0] / 2 - 5, 60, L["deck_top"] + 20)], 3.0, smooth=True)
         add("Dump water lines", w, C["water"], "L9", "cassette")
+        if monitoring:        # L9b: the laser's step response off the dump's scatter (mon_parts.py, issue 353)
+            rows, _ = MP.step_fixture_parts((0.0, 0.0, L["deck_top"] + 50.0 - MP.STEPFIX["below"]), L["deck_top"])
+            for nm, sh, ck, pid, op in rows:
+                add(nm, sh, C[ck], pid, "monitoring", opacity=op)
 
     # ---------------- enclosure: the box (S2, FT-0, FT-1): Saginaw SCE-16EL1208SSLP lid-up ----------------
     bx, by, bz = P["box_in"]

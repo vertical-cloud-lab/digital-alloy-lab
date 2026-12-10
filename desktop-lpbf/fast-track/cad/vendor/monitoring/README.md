@@ -5,7 +5,7 @@ the makers' STEP files and drawings as our own parametric code, and checked agai
 
 | File | What it is |
 |---|---|
-| `mon_parts.py` | the builders and the assemblies `ft_model` places: camera and port (MK-19b, lens, MK-20c wedge, HQ camera, post), lights (MK-21a, SM1T2, MCWHL7, FESH1000), MON4's branch (MK-22a, SM1L15 optics, ER2 cage, ST1XY-S, SM1T2, the PDA36A2 with the P500K in its adapter), the AE sensor and its hold-down, the PicoScope, the LEDD1B drivers, and the MON10 box. `SOURCES` names each part's source. |
+| `mon_parts.py` | the builders and the assemblies `ft_model` places: camera and port (MK-19b, lens, MK-20c wedge, HQ camera, post), lights (MK-21a, SM1T2, MCWHL7, FESH1000), MON4's branch (MK-22a, SM1L15 optics, ER2 cage, ST1XY-S, SM1T2, the PDA36A2 with the P500K in its adapter), the AE sensor, its hold-down and cable, MON6's patch thermocouples and the box-air probe's bulkhead union, the PicoScope, the LEDD1B drivers, the MON10 box, and L9b, the DET10A2 step-response fixture at S2. `SOURCES` names each part's source. |
 | `FIDELITY.md` | each part's grade (A STEP, B drawing, C photo, D envelope), its source and origin |
 | `sources.csv`, `fetch.py` | the 89 makers' files with URLs and sha256. None may be redistributed, so they are fetched to `/tmp/ft-vcad/monitoring/`, not committed. |
 | `verify.py` → `out/verify.json` | our builders' extents and volumes against the makers' STEP files |
@@ -37,11 +37,16 @@ git worktree add /tmp/base 99c41ed5 && (cd /tmp/base/desktop-lpbf/fast-track/cad
   - MON4's, MON5's and MON8's blocks and the bodies of `_add_camera` and `_add_light` call `mon_parts`;
   - `camera_geometry` adds `port_u` (MK-19b's axis: the box's port is bored for the FT-1T3 view) and `pupil_s` (the
     real lens's entrance pupil);
-  - `light_geometry` sets `src` to the LED's emitter.
+  - `light_geometry` sets `src` to the LED's emitter;
+  - MON6: the patches from `patch_on`, the box-air probe and its union from `box_air_parts`, and the back wall's hole
+    for the union at 13/64 in.;
+  - MON5's cable at RG-58's diameter, renamed;
+  - S2's block adds L9b (`step_fixture_parts`, 4 lines).
 - `ft_checks.py`: the sight lines use `pupil_s` and `src` (2 lines).
 - `../../fab/parts.py`: MK-19b and MK-21a in place of MK-19's flat ring and `port_groove`; MK-13's tap note; MK-15c's
   M3 tap for the AE hold-down, and the hold-down itself (MK-15d, bent sheet).
-- `../../parts.csv`: MON1, MON2, MON4 itemized at Thorlabs' prices read 2026-12-10, MON10 added (qty 0).
+- `../../parts.csv`: MON1, MON2, MON4 and MON6 itemized at the prices read 2026-12-10; MON10 (with its connectors)
+  and L9b added, both at qty 0.
 
 The part names keep the prefixes `ft_checks` keys on: "Camera port ring", "Camera port window", "Light port ring",
 "Raking light", "Layer camera" and "Camera post". The windows and filters inside the light blocks carry the block's
@@ -56,4 +61,5 @@ They are in [`../../README.md`](../../README.md#the-monitoring-parts-drawn-to-th
 - MON4 restacked to the real parts (the P500K in the PDA36A2's adapter, 2.69 from the die);
 - 0 clashes in every state, the AE hold-down off MK-15's top face, the PDA36A2 clear of the gantry brace;
 - the beam tube's −x half-shell past MK-19b;
-- the sight lines.
+- the sight lines;
+- L9b at S2 ([`FIDELITY.md`](FIDELITY.md#l9b-the-step-response-fixture-at-s2-new-issue-353s-extension-e4)).
