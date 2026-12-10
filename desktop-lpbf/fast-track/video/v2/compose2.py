@@ -1,0 +1,399 @@
+"""Compose the fast-track progression video, version 2 (#363): the rendered 3-D frames of v2/render2.py, the panel, the
+cards (the mock schedule's Gantt chart on day 0, the milestones at the end), one H.264 MP4.
+
+    FT_VIDEO=/tmp/ft-video2 /tmp/venv/bin/python desktop-lpbf/fast-track/video/v2/compose2.py [--stills]
+
+Layout (1920 x 1080) as round 1: the 3-D picture on the left (1440 x 1080) with a caption bar along its top; a 480 px
+panel on the right with the date (the mock schedule of ../../orders/, from the order day), the state, the running spend
+(each box counted when it arrives, list prices low-high, to the nearest $500), what is going in or out, and how fast the
+picture runs; a progress bar with a tick per chapter. Writes v2/out/fast-track-progression-v2.mp4, chapters.txt,
+compose.json, and with --stills ../../img/video-v2/*.jpg and the contact sheet.
+"""
+from __future__ import annotations
+
+import csv
+import datetime as dt
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+os.environ.setdefault("FT_VIDEO", "/tmp/ft-video2")
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import engine as E  # noqa: E402
+
+FR = Path(os.environ["FT_VIDEO"]) / "frames"
+OUT = HERE / "out"
+IMG = HERE.parents[1] / "img" / "video-v2"
+ORD = HERE.parents[1] / "orders" / "out"
+W, H = 1920, 1080
+PW = W - E.W3
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+INK, MUTED, PANEL, ACCENT = "#f2f5f8", "#a9b6c3", "#1f2a36", "#f0a63a"
+# One series per chart, so one hue: the dataviz skill's dark categorical slot 1, run through its validate_palette.js
+# (--mode dark --surface #1f2a36): all checks pass, contrast >= 3:1. Rows are named and values written as text.
+BAR, GRID = "#338ced", "#3a4856"
+F = {}
+STAGES = {r["stage"]: r for r in csv.DictReader(open(ORD / "stages.csv"))}
+BOXES = list(csv.DictReader(open(ORD / "boxes.csv")))
+DAY0 = min(dt.date.fromisoformat(r["order_date"][:10]) for r in BOXES)
+TOTAL = (sum(float(r["cost_low"] or 0) for r in BOXES), sum(float(r["cost_high"] or 0) for r in BOXES))
+
+
+def font(size, bold=False):
+    k = (size, bold)
+    if k not in F:
+        F[k] = ImageFont.truetype(BOLD if bold else FONT, size)
+    return F[k]
+
+
+def wrap(d, text, f, width):
+    out, line = [], ""
+    for w_ in str(text).split():
+        t = (line + " " + w_).strip()
+        if d.textlength(t, font=f) <= width:
+            line = t
+        else:
+            if line:
+                out.append(line)
+            line = w_
+    if line:
+        out.append(line)
+    return out
+
+
+def r500(x):
+    return int(round(float(x) / 500.0) * 500)
+
+
+def money(x):
+    return f"${r500(x):,}"
+
+
+def rng(lo, hi):
+    a, b = r500(lo), r500(hi)
+    if b == 0:
+        return "$0"
+    return f"${a:,}-{b:,}" if a != b else f"${a:,}"
+
+
+def D(s):
+    return dt.date.fromisoformat(str(s)[:10])
+
+
+def wk(d):
+    return (d - DAY0).days / 7.0
+
+
+def panel(ov):
+    im = Image.new("RGB", (PW, H), PANEL)
+    d = ImageDraw.Draw(im)
+    x0, y = 24, 22
+    bw = PW - 2 * x0
+    d.text((x0, y), "DESKTOP LPBF FAST TRACK, VERSION 2", font=font(15, True), fill=MUTED)
+    y += 30
+    for ln in wrap(d, ov.get("state") or "", font(19, True), bw)[:3]:
+        d.text((x0, y), ln, font=font(19, True), fill=INK)
+        y += 26
+    y += 12
+    d.line((x0, y, PW - x0, y), fill=GRID, width=1)
+    y += 12
+    d.text((x0, y), "CALENDAR (mock schedule, from the order day)", font=font(13, True), fill=MUTED)
+    y += 24
+    cal = ov.get("calendar")
+    today = None
+    if cal:
+        iso, day, note = cal
+        today = D(iso)
+        d.text((x0, y), f"{today:%a %b} {today.day}, {today.year}", font=font(32, True), fill=ACCENT)
+        y += 44
+        d.text((x0, y), f"day {day} from the order ({day / 7:.1f} weeks)", font=font(14), fill=INK)
+        y += 20
+        for ln in wrap(d, note or "", font(13), bw)[:2]:
+            d.text((x0, y), ln, font=font(13), fill=MUTED)
+            y += 18
+    # the stages, start to finish (early case), weeks from the order day; today as a line
+    y += 8
+    wmax = 10.0
+    lab_w = 70
+
+    def X(w_):
+        return x0 + lab_w + (bw - lab_w - 8) * min(max(w_, 0.0), wmax) / wmax
+    rows = [k for k in ("S1", "S2", "FT-0", "FT-1", "FT-1T3", "FT-1V") if k in STAGES]
+    for i, k in enumerate(rows):
+        a, b = wk(D(STAGES[k]["start"])), wk(D(STAGES[k]["finish"]))
+        yy = y + i * 14
+        d.text((x0, yy - 2), k, font=font(11), fill=MUTED)
+        d.rounded_rectangle((X(a), yy, max(X(b), X(a) + 4), yy + 9), radius=3, fill=BAR)
+    yb = y + len(rows) * 14 + 2
+    for k in range(0, int(wmax) + 1, 2):
+        d.line((X(k), yb, X(k), yb + 4), fill=MUTED)
+        d.text((X(k) - 4, yb + 5), str(k), font=font(10), fill=MUTED)
+    d.text((X(wmax) - 34, yb + 18), "weeks", font=font(10), fill=MUTED)
+    if today is not None:
+        d.line((X(wk(today)), y - 4, X(wk(today)), yb), fill=ACCENT, width=2)
+    y = yb + 36
+    # spend
+    d.line((x0, y, PW - x0, y), fill=GRID, width=1)
+    y += 12
+    d.text((x0, y), "BOUGHT SO FAR (list prices, low-high, to $500)", font=font(13, True), fill=MUTED)
+    y += 24
+    lo, hi, recent = ov.get("spend") or (0, 0, [])
+    d.text((x0, y), rng(lo, hi), font=font(28, True), fill=INK)
+    y += 40
+    d.rectangle((x0, y, x0 + bw, y + 10), fill="#334250")
+    d.rectangle((x0, y, x0 + bw * min(1.0, hi / TOTAL[1]), y + 10), fill="#6f8aa3")
+    d.rectangle((x0, y, x0 + bw * min(1.0, lo / TOTAL[1]), y + 10), fill="#9fc2e0")
+    y += 14
+    d.text((x0, y), f"of {rng(*TOTAL)} for S1 to FT-1V, in {len(BOXES)} boxes", font=font(12), fill=MUTED)
+    y += 22
+    for (vendor, channel, cost) in (recent or [])[-4:]:
+        t = f"{vendor} ({channel})"
+        ln = wrap(d, t, font(12), bw - 120)[:1]
+        d.text((x0, y), (ln[0] if ln else t), font=font(12), fill=INK)
+        d.text((PW - x0 - d.textlength(cost, font=font(12)), y), cost, font=font(12), fill=MUTED)
+        y += 17
+    y += 8
+    d.line((x0, y, PW - x0, y), fill=GRID, width=1)
+    y += 12
+    ad = ov.get("adding")
+    if ad:
+        verb, items = ad
+        d.text((x0, y), verb.upper(), font=font(13, True), fill=ACCENT)
+        y += 22
+        for (name, pid) in items[:3]:
+            for ln in wrap(d, name, font(15), bw)[:2]:
+                d.text((x0, y), ln, font=font(15), fill=INK)
+                y += 20
+            if pid:
+                d.text((x0, y), f"[{pid[:48]}]", font=font(13, True), fill=MUTED)
+                y += 19
+            y += 2
+    for ln in (ov.get("panel") or [])[:6]:
+        for l2 in wrap(d, ln, font(14), bw)[:2]:
+            if y > H - 150:
+                break
+            d.text((x0, y), l2, font=font(14), fill=INK)
+            y += 19
+    yb = H - 104
+    if ov.get("speed"):
+        for ln in wrap(d, ov["speed"], font(14, True), bw)[:2]:
+            d.text((x0, yb), ln, font=font(14, True), fill="#ffd27a")
+            yb += 19
+    if ov.get("scan"):
+        for ln in wrap(d, "scan vectors: " + ov["scan"], font(11), bw)[:2]:
+            d.text((x0, yb), ln, font=font(11), fill=MUTED)
+            yb += 15
+    d.text((x0, H - 42), "Mock schedule (orders/): lead times, not real orders", font=font(11), fill=MUTED)
+    d.text((x0, H - 24), "Model: PR 294 + #357 #359 #362 #361 #356 #360 merged", font=font(11), fill=MUTED)
+    return im
+
+
+def top_bar(im, ov, title_alpha):
+    bar = Image.new("RGBA", (E.W3, 92), (18, 26, 34, 205))
+    d = ImageDraw.Draw(bar)
+    ch = ov.get("chapter") or (0, "")
+    d.text((20, 10), f"{ch[0]}  {ch[1]}", font=font(16, True), fill=MUTED)
+    cap = ov.get("caption") or ("", "")
+    d.text((20, 32), cap[0], font=font(28, True), fill=INK)
+    if cap[1]:
+        sub = cap[1] if d.textlength(cap[1], font=font(16)) < E.W3 - 44 else wrap(d, cap[1], font(16), E.W3 - 60)[0] + " ..."
+        d.text((22, 66), sub, font=font(16), fill="#c9d4de")
+    im.paste(bar, (0, 0), bar)
+    if title_alpha > 0:
+        card = Image.new("RGBA", (E.W3, 120), (18, 26, 34, int(215 * title_alpha)))
+        d = ImageDraw.Draw(card)
+        a = int(255 * title_alpha)
+        d.text((40, 22), f"Chapter {ch[0]}", font=font(22, True), fill=(240, 166, 58, a))
+        d.text((40, 54), ch[1], font=font(40, True), fill=(242, 245, 248, a))
+        im.paste(card, (0, E.H3 - 200), card)
+
+
+def range_chart(d, x, y, w, rows, xmax, ticks, tick_txt, title, sub="", label_w=330, row_h=30, val_w=170):
+    d.text((x, y), title, font=font(18, True), fill=INK)
+    y += 26
+    if sub:
+        d.text((x, y), sub, font=font(13), fill=MUTED)
+        y += 22
+    y += 6
+    xa, xb = x + label_w, x + w - val_w
+    ya, yb = y, y + len(rows) * row_h
+
+    def X(v):
+        return xa + (xb - xa) * v / xmax
+    for t in ticks:
+        d.line((X(t), ya, X(t), yb), fill=GRID, width=1)
+        tw = d.textlength(tick_txt(t), font=font(12))
+        d.text((X(t) - tw / 2, yb + 5), tick_txt(t), font=font(12), fill=MUTED)
+    for i, (lab, lo, hi, val) in enumerate(rows):
+        cy = ya + i * row_h + row_h / 2
+        lab = lab if d.textlength(lab, font=font(14)) <= label_w - 14 else wrap(d, lab, font(14), label_w - 30)[0] + " ..."
+        d.text((x, cy - 9), lab, font=font(14), fill=INK)
+        a, b = X(lo), X(hi)
+        if b - a < 10:
+            d.ellipse((a - 5, cy - 5, a + 5, cy + 5), fill=BAR)
+            b = a + 5
+        else:
+            d.rounded_rectangle((a, cy - 7, b, cy + 7), radius=4, fill=BAR)
+        d.text((b + 10, cy - 9), val, font=font(13), fill=INK)
+    return yb + 26
+
+
+_GANTT = {}
+
+
+def card(ov):
+    if ov.get("gantt"):
+        p = ov["gantt"]
+        if p not in _GANTT:
+            g = Image.open(p).convert("RGB")
+            wmax, hmax = 1360, 860
+            sc = min(wmax / g.width, hmax / g.height)
+            g = g.resize((int(g.width * sc), int(g.height * sc)), Image.LANCZOS)
+            c = Image.new("RGBA", (g.width + 24, g.height + 24), (31, 42, 54, 245))
+            c.paste(g, (12, 12))
+            _GANTT[p] = c
+        c = _GANTT[p]
+        return c, ((E.W3 - c.width) // 2, max(100, (E.H3 - c.height) // 2 + 40))
+    sm = ov["summary"]
+    w, h = 1320, 640
+    im = Image.new("RGBA", (w, h), (31, 42, 54, 246))
+    d = ImageDraw.Draw(im)
+    x, y = 36, 28
+    rows = []
+    for (m, a, b, bought) in sm["rows"]:
+        ea, la = wk(D(a)), wk(D(b))
+        rows.append((m.replace(" (< 100 ppm)", ", < 100 ppm"), ea, la, f"{D(a):%b %d} to {D(b):%b %d}"))
+    xmax = max(16.0, float(np.ceil(max(r[2] for r in rows))))
+    y = range_chart(d, x, y, w - 2 * x, rows, xmax, range(0, int(xmax) + 1, 2), lambda t: f"{t}",
+                    "Milestones: weeks from the order day", f"early case to late case, mock schedule from "
+                    f"{DAY0:%a %b} {DAY0.day}, {DAY0.year}", label_w=400, row_h=34, val_w=200)
+    y += 30
+    rows = []
+    for (m, a, b, bought) in sm["rows"]:
+        t = bought.replace("$", "").replace(",", "")
+        lo_, hi_ = (t.split("-") + [t])[:2]
+        rows.append((m.split(" ")[0] + " built", float(lo_) / 1000, float(hi_) / 1000, f"${bought.lstrip('$')}"))
+    y = range_chart(d, x, y, w - 2 * x, rows, 70.0, range(0, 71, 10), lambda t: f"${t}k",
+                    "Bought through each stage (US$)", "list prices low and high, to the nearest $500; shop time extra",
+                    label_w=400, row_h=34, val_w=200)
+    return im, ((E.W3 - w) // 2, 130)
+
+
+def chapters():
+    out = []
+    for d in sorted(FR.glob("ch*")):
+        if (d / "meta.jsonl").exists():
+            n = int(d.name[2:])
+            out.append((n, d))
+    return sorted(out)
+
+
+def main():
+    stills = "--stills" in sys.argv
+    chs = chapters()
+    metas = []
+    for n, d in chs:
+        rows = [json.loads(x) for x in open(d / "meta.jsonl")]
+        metas.append((n, d, rows))
+    total = sum(len(r) for _, _, r in metas)
+    ticks = list(np.cumsum([0] + [len(r) for _, _, r in metas])[1:-1])      # where each chapter after the first starts
+    OUT.mkdir(parents=True, exist_ok=True)
+    mp4 = OUT / "fast-track-progression-v2.mp4"
+    ff = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(E.FPS), "-i", "-",
+          "-c:v", "libx264", "-preset", "medium", "-crf", os.environ.get("CRF", "24"), "-pix_fmt", "yuv420p",
+          "-threads", "2", "-movflags", "+faststart", str(mp4)]
+    p = subprocess.Popen(ff, stdin=subprocess.PIPE)
+    k = 0
+    chap_txt, starts = [], []
+    pcache, ccache = {}, {}
+    shots = []
+    t0 = time.time()
+    last_img = (None, None)
+    sheet = []
+    for n, d, rows in metas:
+        starts.append(k)
+        title = rows[0]["ov"].get("chapter", (n, ""))[1]
+        s = k / E.FPS
+        chap_txt.append(f"{int(s // 60)}:{int(s % 60):02d} {title}")
+        prev_shot = None
+        for i, r in enumerate(rows):
+            if r["img"] != last_img[0] or d != last_img[1]:
+                src = d / f"{r['img']:05d}.jpg"
+                base = Image.open(src).convert("RGB")
+                last_img = (r["img"], d, base)
+            base = last_img[2]
+            ov = r["ov"]
+            key = hashlib.blake2b(json.dumps({x: ov.get(x) for x in ("state", "calendar", "spend", "adding", "panel", "speed",
+                                                                     "scan")}, sort_keys=True).encode(),
+                                  digest_size=8).hexdigest()
+            if key not in pcache:
+                if len(pcache) > 200:
+                    pcache.clear()
+                pcache[key] = panel(ov)
+            frame = Image.new("RGB", (W, H))
+            frame.paste(base, (0, 0))
+            frame.paste(pcache[key], (E.W3, 0))
+            tt = r["t"]
+            ta = 1.0 if tt < 2.5 else max(0.0, 1.0 - (tt - 2.5) / 0.7)
+            top_bar(frame, ov, ta)
+            if ov.get("gantt") or ov.get("summary"):
+                ck = json.dumps([ov.get("gantt"), ov.get("summary")], sort_keys=True)
+                if ck not in ccache:
+                    ccache[ck] = card(ov)
+                cim, cpos = ccache[ck]
+                frame.paste(cim, cpos, cim)
+            dd = ImageDraw.Draw(frame)
+            dd.rectangle((0, H - 6, int(W * (k + 1) / total), H), fill="#f0a63a")
+            for tk in ticks:
+                dd.rectangle((int(W * tk / total) - 1, H - 12, int(W * tk / total) + 1, H), fill=MUTED)
+            p.stdin.write(frame.tobytes())
+            if r["shot"] != prev_shot:
+                shots.append(dict(chapter=n, shot=r["shot"], start_s=round(k / E.FPS, 2)))
+                prev_shot = r["shot"]
+            if stills and (i in (len(rows) // 5, 2 * len(rows) // 5, 3 * len(rows) // 5, 4 * len(rows) // 5 - 1)):
+                sheet.append((n, i, frame.copy()))
+            k += 1
+            if k % 600 == 0:
+                print(f"  {k}/{total} frames, {time.time() - t0:.0f} s", flush=True)
+    p.stdin.close()
+    p.wait()
+    (OUT / "chapters.txt").write_text("\n".join(chap_txt) + "\n")
+    for i, sh in enumerate(shots):
+        sh["seconds"] = round((shots[i + 1]["start_s"] if i + 1 < len(shots) else k / E.FPS) - sh["start_s"], 2)
+    durs = [s["seconds"] for s in shots]
+    info = dict(file=str(mp4.relative_to(HERE.parents[3])), frames=k, fps=E.FPS, seconds=round(k / E.FPS, 1),
+                bytes=mp4.stat().st_size, chapters=chap_txt, shots=shots,
+                shot_median_s=float(np.median(durs)) if durs else 0, shot_min_s=min(durs) if durs else 0,
+                composed_s=round(time.time() - t0, 1))
+    (OUT / "compose.json").write_text(json.dumps(info, indent=1))
+    print(f"{mp4}: {k} frames, {k / E.FPS:.1f} s, {mp4.stat().st_size / 1e6:.1f} MB; shots: median {info['shot_median_s']:.1f} s, "
+          f"min {info['shot_min_s']:.1f} s", flush=True)
+    if stills:
+        IMG.mkdir(parents=True, exist_ok=True)
+        tw, th = 480, 270
+        cols = 4
+        rows_ = (len(sheet) + cols - 1) // cols
+        cs = Image.new("RGB", (cols * tw, rows_ * th), "#ffffff")
+        for j, (n, i, fr) in enumerate(sheet):
+            cs.paste(fr.resize((tw, th), Image.LANCZOS), ((j % cols) * tw, (j // cols) * th))
+        cs.save(IMG / "contact-sheet.jpg", quality=85)
+        picks = {}
+        for n, i, fr in sheet:
+            picks.setdefault(n, []).append((i, fr))
+        for n, lst in picks.items():
+            i, fr = lst[min(2, len(lst) - 1)]
+            fr.save(IMG / f"still-ch{n}.jpg", quality=86)
+        print("wrote stills and contact sheet", flush=True)
+
+
+if __name__ == "__main__":
+    main()
