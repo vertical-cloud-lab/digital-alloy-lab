@@ -346,11 +346,74 @@ own start-up and run-out; §2.4 adds the cord's mixing.
 
 ### 2.4 The heap push: sideways mixing, spill and two powders
 
-<!-- HEAP -->
+[`dem/heap_push.py`](analysis/doser-line/dem/heap_push.py) takes a line as it landed and pushes it with the cord: a
+57 mm Ø3 cylinder, meshed in 1 mm lengths. The cord starts 2 mm behind the line and pushes it 120 mm at 40 mm/s. Its
+gap is 0, so the heap keeps its mass: no layer is laid, and the run measures only what the push does to the heap.
+There are two lines:
+
+- **H0, synthetic:** 13.1 mg/mm with a 50 % sine of 12 mm wavelength along y, its parcels on a lattice so none
+  overlap. It measures how fast the heap levels a lump.
+- **H4:** the line that L4 laid.
+
+What H0 shows:
+
+- **The heap levels lumps fast.** The sine's amplitude falls from 0.5 as laid to 0.19 after the settle and the first
+  4 mm, and to 0.04–0.07 after 15–20 mm of travel. That is an e-fold every ~10 mm at λ 12 mm (a levelling D of
+  0.39 mm²/mm if read as diffusion), after which it stays at 3–6 %, the twin's floor. The line tube's own surges
+  (λ 5 mm, nil in the line already) don't matter. Even the rig tube's 17.6 mm lumps (45 % in L1's line) would be down
+  to ~27 % where the blanks start and ~10 % 20 mm in.
+- **Its parcels hardly mix.** Each parcel's own sideways wander grows as D ≈ 0.013 mm²/mm (σ ≈ 1.7 mm over the
+  stroke). Split the line at y = 0 between two powders: 1 mm into the other side its share is 20–27 %, 2 mm in it is
+  4–7 %, and 4 mm in there is none. That is set in the first 20 mm, as the cord gathers the line into a heap, and
+  hardly grows after. With the splits in the 3 mm gaps between FT-1T3's blanks, the push puts ≤ 1.1 % of a neighbor's
+  powder over a blank. The landing blur (§2.2) comes first and is larger.
+- **The line's ends spill.** The line reaches y ±26 and the cord ±28.5. The heap's ends spread outward (the outer
+  4 mm of the line drift 3–6 mm out over the stroke), and 110 mg, 16 % of the line, goes round the cord's ends, most
+  of it in the first 40 mm. The heap ahead of the cord tapers over its outer ~10 mm. §1.4's dose factor assumed 10 %
+  lost; the plate map (§2.5) takes the measured spread instead.
+- **The twin's own fault.** At the softened modulus (0.2 MPa), the heap's weight wedges the smallest parcels between
+  the cord and the floor and squeezes them through the floor. Over the stroke 44 % of the mass leaves the box this
+  way (79 % of the smallest parcels, 1 % of the largest), most of it in the first 40 mm. The real powder can't go
+  through the plate, though its fines do pass under a 40 µm gap into the layer. The numbers above are for the parcels
+  that stay. <!-- H4 -->
+
+![H0: a sine on the line, pushed](analysis/doser-line/out/anim_H0_sine.gif)
+
+*H0 (E4): parcels colored by where they were laid along the line, the cord in red. The colors stay in their bands
+while the heap's profile below flattens; the trails at y ±29 are the powder that went round the cord's ends.*
+
+![E6](analysis/doser-line/out/dem_cv_lambda.png)
+
+*Left: the line's pulsing at the surge spacing, at the exit and in the line, for each tube, with the line tube's model
+(exit modulation × landing blur × the heap's levelling) after 0, 60 and 120 mm of push. Right: H0's sine as the cord
+pushes it; the dashed curve is the levelling fit, the dotted one what the parcels' own diffusion alone would do.*
 
 ### 2.5 The whole plate
 
-<!-- PLATE -->
+[`plate_map.py`](analysis/doser-line/plate_map.py) runs the heap over the plate. The line at x −62 becomes the heap
+along the cord, and each 1 mm of travel lays the layer from it: 0.5 packing on bare plate, full density over the blanks
+once they are built, at 40 µm. The heap levels sideways with D, and what passes y ±28.5 is lost. A point is fed if
+the heap still had the whole layer for it.
+
+| line | D (mm²/mm) | dose | blanks fed | short (mm²) | spilled (mg) | left at the end (mg) |
+|---|---|---|---|---|---|---|
+| L3 as laid (its 11 mm start-up at one end) | 0.39 (levelling) | 1.3 | 98.1 % | 170 | 108 | 113 |
+| L3 as laid | 0.013 (parcels) | 1.3 | 97.4 % | 180 | 19 | 204 |
+| L3 as laid | 0.39 | 1.05 | 93.6 % | 449 | 80 | 23 |
+| L3 as laid | 0.013 | 1.05 | 93.0 % | 423 | 16 | 90 |
+| uniform: the bridge follows the flow | 0.39 | 1.3 | 100 % | 3.5 | 92 | 70 |
+
+With the levelling D, the map spills 108 mg past the cord's ends, close to H0's 110, so that row is the one to read.
+At a dose of 1.3, the line as laid feeds 98 % of the blanks. What it misses is a corner at the stroke's far end, on the
+side where the line started: the start-up's short millimeters, which levelling can't fill from a heap that is itself
+running out. With the bridge following the flow, the line is uniform and feeds all of it, with 70 mg to spare
+at the overflow. At 1.05, which is what the repo's 1.8 comes to against the steady need, 6–7 % of the blanks go
+short whatever the line. So the line is laid at 1.3, with the start-up followed.
+
+![Plate map, L3 at D 1.3](analysis/doser-line/out/plate_map_L3_micro_primed_D0.39_dose1.3_t40.png)
+
+*L3's line as laid (left), and the plate it feeds (right) at a dose of 1.3 with the heap's levelling: the start-up
+leaves a short corner at the far end of the stroke.* <!-- PLATE4 -->
 
 ### 2.6 The bridge and the load cell in MuJoCo
 
@@ -499,7 +562,42 @@ second vertical stage (one more Zaber X-VSR20A).
 
 ### 4.5 Recommendation
 
-<!-- V_REC -->
+**For FT-1: the doser line on a y bridge, once a bench day has proved the line tube. The hopper (MK-28), pulsed and
+braked as #346 proposes, is the fallback and feeds the first builds.**
+
+Why the doser line:
+
+- **It can lay three alloys in a build**, one per blank (§3). The hopper can't, and alloy search needs it more than
+  anything else on this list.
+- **It weighs every layer** to ~1 % and trims the next, so the dose holds at 1.3× the steady need (§1.6). The pulsed
+  hopper's dose is timed, not weighed, and only a bench test can tell its scatter.
+- **Its line is even along the cord** to the DEM's resolution once it runs, and that doesn't hang on a bent lip's
+  flatness. Nothing on the carriage shakes the cord.
+
+What it costs:
+
+- $1,000 with a hobby slide, or $4,000 with a Zaber, against ≤ $500 for the hopper, which is already in the fab plan.
+- A second axis, a load cell and a per-layer sequence in ftctl. That adds ~5–7 s a layer, inside a 54–108 s layer.
+- **The line tube is a new part, never printed or run.** Everything in §2 about it is the twin's.
+
+The order:
+
+1. **Bench the line tube.** Print it (Ø10, 2 starts, Ø2.5 exit, §1.1) and run it on powder-doser's rig at 120 rpm,
+   laying 20 lines on a plate moved under it at 20 mm/s (a spare stage, or a rail timed by video). Weigh each line
+   in 5 mm slices. It passes with mg/rev steady to ±5 % from turn to turn, a CV ≤ 5 % per 5 mm once running, a
+   start-up of ≤ 11 mm, and no arching over 100 lines.
+2. **Meanwhile, build MK-28 as in the fab plan.** Its clamp, arm and bracket carry the cord either way. Wire its relay
+   to brake the motor (#346's remedy 1), and run FT-1's first builds on the pulsed hopper.
+3. **If the tube passes,** make the bridge (post, cradle, slide and load cell, §1.2) and add the weigh–lay–weigh
+   sequence to ftctl. The hopper's walls (MK-28a–b) come off the arm and stay on the shelf as the fallback.
+4. **If it fails,** keep the pulsed hopper. The next tube to try has three starts or a finer pitch (§1.9).
+
+**For the full machine: the doser line in place of the fluted roller.** It goes on a 100 mm y-axis over the dose end,
+with a tube per reservoir size (§1.9) and the load cell under the doser. There the stronger reason is the weighing:
+the full machine's 3 kg dock cell can't resolve a 0.04–0.33 g dose, and a 1 kg cell under the doser alone can. Its
+lines are 3–13× lighter per mm than FT-1T3's, so they need §1.9's smaller tubes, which nobody has simulated or
+printed. That DEM (`doser_dem.py` with §1.9's geometry) should run before the full machine's lid is drawn. The
+fallback is the fluted roller and wedge reservoirs as drawn (`modules.md` §3).
 
 ## 5. Against the hopper's own DEM (#346)
 

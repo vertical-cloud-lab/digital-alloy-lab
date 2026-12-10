@@ -115,6 +115,20 @@ def heap_decay(name):
             mm, a = fit_harmonic(yc[mid], prof[mid], 1.0 / lam)
             rows.append(dict(travel_mm=r["travel_mm"], amp=a))
         out["sine"] = dict(lam_mm=lam, rows=rows)
+        # the heap levels a lump by slumping, much faster than its parcels diffuse: fit the sine's decay while it is
+        # clear of the floor it settles to (the median amplitude over the stroke's second half)
+        tr = np.array([x["travel_mm"] for x in rows])
+        am = np.array([x["amp"] for x in rows])
+        floor = float(np.median(am[tr > 0.5 * tr.max()]))
+        below = np.where(am < floor)[0]
+        n_fit = int(below[0]) if len(below) else len(am)    # from the start until it first reaches the floor
+        fit = (np.arange(len(am)) < n_fit) & (tr > 0)
+        if fit.sum() >= 3:
+            sl = np.polyfit(tr[fit], np.log(am[fit]), 1)[0]
+            out["D_level"] = float(-sl / (2 * np.pi / lam) ** 2)
+            out["D_level_fit_mm"] = [float(tr[fit].min()), float(tr[fit].max())]
+        out["amp_floor"] = floor
+    out["D_y_local"] = H.get("D_y_local_mm2_per_mm")
     return out
 
 
@@ -125,9 +139,10 @@ def main():
     a = ap.parse_args()
     rows = [one(n) for n in a.cases]
     heaps = [h for h in (heap_decay(n) for n in a.heap) if h]
-    Dy = [h["D_y"] for h in heaps if h.get("D_y")]
+    # the line's lumps even out by the heap's levelling (the sine's decay), not by the parcels' own sideways diffusion
+    Dy = [h["D_level"] for h in heaps if h.get("D_level")]
     D_y = float(np.median(Dy)) if Dy else None
-    res = dict(cases=rows, heaps=heaps, D_y_used=D_y)
+    res = dict(cases=rows, heaps=heaps, D_level_used=D_y)
     # design curve: the CV at the surge spacing the cord sees at the start and after 60 / 120 mm of travel, for the
     # line tube's measured exit modulation and landing scatter
     # the line tube as it lays on the bridge (deck along the tilt) if that run is there, else any line-tube run
@@ -179,11 +194,15 @@ def main():
             tr = [x["travel_mm"] for x in h["sine"]["rows"]]
             am = [x["amp"] for x in h["sine"]["rows"]]
             c.plot(tr, am, "o-", color=COL[k % 5], ms=3, label=f"{h['name']}: λ {h['sine']['lam_mm']:g} mm")
-            if h.get("D_y"):
+            if h.get("D_level"):
                 tt = np.linspace(0, max(tr), 100)
                 lam = h["sine"]["lam_mm"]
-                c.plot(tt, am[0] * np.exp(-(2 * np.pi / lam) ** 2 * h["D_y"] * tt), "--", color=COL[k % 5], lw=0.8,
-                       label=f"exp(−k² D_y s), D_y {h['D_y']:.3f} mm²/mm")
+                c.plot(tt, am[0] * np.exp(-(2 * np.pi / lam) ** 2 * h["D_level"] * (tt - tr[0])), "--",
+                       color=COL[k % 5], lw=0.8, label=f"exp(−k² D s), levelling D {h['D_level']:.2f} mm²/mm")
+                c.axhline(h["amp_floor"], color=COL[k % 5], lw=0.6, ls=":")
+                if h.get("D_y_local"):
+                    c.plot(tt, am[0] * np.exp(-(2 * np.pi / lam) ** 2 * h["D_y_local"] * (tt - tr[0])), ":",
+                           color="0.4", lw=0.8, label=f"parcels' own diffusion, D {h['D_y_local']:.3f} mm²/mm")
     c.set_xlabel("cord travel (mm)")
     c.set_ylabel("amplitude of the sine / mean")
     c.set_title("A sine on the line, pushed by the cord", fontsize=10)

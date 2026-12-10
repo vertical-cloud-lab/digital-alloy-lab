@@ -6,16 +6,11 @@
    "../out/dem/L4_micro_primed_along.json"
   ],
   [
-   "M2_micro2s_cg8",
-   "../out/dem/M2_micro2s_cg8.json"
+   "H0_sine",
+   "/tmp/doserline/heap/H0_sine/final.txt"
   ]
  ],
  "jobs": [
-  [
-   "H0_sine",
-   "/tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,12 --name H0_sine --np 2",
-   null
-  ],
   [
    "S1_g80_low",
    "/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh low --dose 1.8",
@@ -23,7 +18,7 @@
   ],
   [
    "H4_along",
-   "/tmp/venv/bin/python heap_push.py run --line L4_micro_primed_along --name H4_along --np 2",
+   "/tmp/venv/bin/python heap_push.py run --line L4_micro_primed_along --name H4_along --np 2 --E 2e6 --stroke 60",
    "../out/dem/L4_micro_primed_along.json"
   ],
   [
@@ -32,8 +27,8 @@
    null
   ],
   [
-   "S5_g60_low",
-   "/tmp/venv/bin/python spread_cord.py run --gap 60 --speed 40 --coh low --dose 1.8",
+   "S4_g80_high",
+   "/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh high --dose 1.8",
    null
   ],
   [
@@ -42,13 +37,13 @@
    null
   ],
   [
-   "H3_primed",
-   "/tmp/venv/bin/python heap_push.py run --line L3_micro_primed --name H3_primed --np 2",
-   "../out/dem/L3_micro_primed.json"
+   "H0b_sine_E2",
+   "/tmp/venv/bin/python heap_push.py run --synthetic 13.1,0.5,12 --name H0b_sine_E2 --np 2 --E 2e6 --stroke 40",
+   null
   ],
   [
-   "S4_g80_high",
-   "/tmp/venv/bin/python spread_cord.py run --gap 80 --speed 40 --coh high --dose 1.8",
+   "S5_g60_low",
+   "/tmp/venv/bin/python spread_cord.py run --gap 60 --speed 40 --coh low --dose 1.8",
    null
   ],
   [
@@ -57,9 +52,9 @@
    null
   ],
   [
-   "H1_rig",
-   "/tmp/venv/bin/python heap_push.py run --line L1_rig_line --name H1_rig --np 2",
-   "../out/dem/L1_rig_line.json"
+   "H3_primed",
+   "/tmp/venv/bin/python heap_push.py run --line L3_micro_primed --name H3_primed --np 2 --E 2e6 --stroke 60",
+   "../out/dem/L3_micro_primed.json"
   ],
   [
    "S6_g100_low",
@@ -67,8 +62,13 @@
    null
   ],
   [
+   "H1_rig",
+   "/tmp/venv/bin/python heap_push.py run --line L1_rig_line --name H1_rig --np 2 --E 2e6 --stroke 60",
+   "../out/dem/L1_rig_line.json"
+  ],
+  [
    "H2_micro",
-   "/tmp/venv/bin/python heap_push.py run --line L2_micro_line --name H2_micro --np 2",
+   "/tmp/venv/bin/python heap_push.py run --line L2_micro_line --name H2_micro --np 2 --E 2e6 --stroke 60",
    "../out/dem/L2_micro_line.json"
   ]
  ]

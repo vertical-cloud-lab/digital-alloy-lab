@@ -27,18 +27,20 @@ def main(name, fps=6):
     wd = os.path.join(hp.WORK, name)
     meta = json.load(open(os.path.join(wd, "meta.json")))
     files = sorted(os.listdir(os.path.join(wd, "dump")), key=lambda s: int(s.split("_")[1].split(".")[0]))
-    D0 = dd.read_dump(os.path.join(wd, "dump", files[0]))
-    y0 = D0["y"] * 1e3
+    I = hp.initial(wd)                                  # every parcel as placed, by id (the run may lose some)
+    n_settle, n_push = hp.push_steps(wd)
     frames = []
     x0 = meta["x_cord0"]
-    x_line = float(np.median(D0["x"])) * 1e3            # the line at x -62: the plate starts 6 mm on, the blanks 10
+    x_line = float(np.median(I["x"]))                   # the line at x -62: the plate starts 6 mm on, the blanks 10
     for k, fn in enumerate(files):
         D = dd.read_dump(os.path.join(wd, "dump", fn))
         x, y = D["x"] * 1e3, D["y"] * 1e3
-        e, prof = hp.profile(D)
+        y0 = I["y"][np.searchsorted(I["id"], D["id"].astype(int))]
+        step = int(fn.split("_")[1].split(".")[0])
+        xc = x0 + meta["v"] * max(0, min(step - n_settle, n_push)) * meta["dt"]
+        e, prof = hp.profile({c: v[x > xc - 1.0] for c, v in D.items()})
         fig, ax = plt.subplots(2, 1, figsize=(7.2, 6.0), gridspec_kw=dict(height_ratios=[2.2, 1]))
         ax[0].scatter(x, y, c=y0, s=1.2, cmap="turbo", vmin=-26, vmax=26, linewidths=0)
-        xc = x0 + min(k, 24) * meta["stroke"] / 24.0        # heap_push dumps 24 frames over the move, then a few at rest
         ax[0].plot([xc, xc], [-28.5, 28.5], color="#d9534f", lw=3, solid_capstyle="butt")
         ax[0].add_patch(plt.Rectangle((x_line + 6, -25.5), 112, 51, color="0.92", zorder=-2))
         for yb in (-16, 0, 16):
@@ -55,7 +57,7 @@ def main(name, fps=6):
         ax[1].set_xlim(-30, 30)
         ax[1].set_ylim(0, max(30.0, 1.2 * float(prof.max())))
         ax[1].set_xlabel("y along the cord (mm)")
-        ax[1].set_ylabel("heap (mg/mm)")
+        ax[1].set_ylabel("heap ahead of the cord (mg/mm)")
         ax[1].grid(alpha=0.3)
         trav = xc - x0
         ax[1].set_title(f"travel {trav:.0f} mm", fontsize=9)
