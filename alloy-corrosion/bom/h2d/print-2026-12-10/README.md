@@ -62,4 +62,50 @@ and the numbers in [`../carrier-v2/plate-supports-2-legs-down.json`](../carrier-
 - All 12 legs print whole, the plug-down pair's up to z 11.1 and the legs-down pair's from the first layer,
   each about as many lines wide as without supports.
 
-WATCHING
+## The printer's prep, and the first layers
+
+After Send the printer homed (21:34:07), checked the bed for foreign objects (21:35), detected the hotend
+type, changed filament (21:36), calibrated the flow (21:39), cleaned the nozzle (21:41), levelled the
+bed (21:43) and ran its vibration compensation (21:44). Studio showed the G-code's layer-1 mark (15 %)
+at 21:44:11, and its layer counter showed layer 1 at 21:46:39.
+
+| Layer 1, 21:47:06 | Layer 2, 21:48:41 | Layer 20, 21:55:32 |
+| --- | --- | --- |
+| ![](layer1-214706Z.jpg) | ![](layer2-214841Z.jpg) | ![](layer20-215532Z.jpg) |
+
+The bed is up at the nozzle, so the camera sees the plate edge-on. The first layer went down as four
+flat white discs, the supports' bases. Layers came at the G-code's pace, give or take its whole-minute
+steps: layer 20 at 21:55:27, 11.3 min after the layer-1 mark (the G-code: 11 min), and layer 39 at
+22:02:55, 18.7 min after it (the G-code: 18 min).
+
+**White curls landed on the plate beside the parts from about layer 6:** one to the left by layer 9, and
+a clump to the right between layers 15 and 16, which then stayed the same size
+([`layers3-18-zoom.jpg`](layers3-18-zoom.jpg), the parts zoomed at layers 3 to 18). They look like
+PETG strings and blobs that the nozzle picked up and dropped. The tree supports' many small trunks
+make the nozzle hop from island to island, and PETG strings on every hop. Counted in the G-code, this
+file retracts about 41 times a layer through layer 28 and 34–38 times a layer from there to layer 75.
+The all-plug-down supported file retracts as often through layer 28 and about 22–25 times a layer
+after, and the file without supports about 10 times a layer through layer 28.
+
+## Nozzle clumping, and the cancel
+
+- **22:02:55, layer 39 (z 3.9): the printer's AI reported nozzle clumping and paused the print.**
+  Studio's job panel said "AI detected nozzle clumping. Please check the nozzle condition. Refer to
+  assistant for solutions." HMS added a warning, "Your nozzle appears to be covered with jammed or
+  clogged material", and later a notice, "Front door open" ([`hms-220817Z.png`](hms-220817Z.png)).
+  The left nozzle was set to 140 °C and cooled to 94 °C.
+- **22:07:32: the print was resumed**, and the nozzle was back at 250 °C by 22:08:04.
+- **About 22:08:10: the job was cancelled** ("The task was canceled", 0300-400C). Studio's panel showed
+  it by 22:08:37, and every heater was then set to 0.
+
+The resume and the cancel came from the printer or Bambu Handy, not from this run, which made no
+printer action after Send. Closing Studio's full-screen camera view at about 22:00 stopped the camera
+stream in Studio, which went unnoticed until 22:08, so there are no frames of layers 32 to 39 or of the pause.
+
+![The plate at 22:09:28, after the cancel](after-cancel-220928Z.jpg)
+
+The plate at 22:09:28: the four supports' bases at the centre, a few strings, and a white clump of
+PETG hanging at the left of the toolhead. From the camera it can't be told whether the carriers were
+still on their bases.
+
+AFTER
