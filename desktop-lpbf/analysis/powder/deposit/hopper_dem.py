@@ -439,8 +439,9 @@ def figure_summary():
              ("t3_7.5V__l=6__t_end=0.4__z_top=0.007", "7.5 V, whole stroke", "7.5 V"),
              ("t3_6V__l=6__t_end=0.4__z_top=0.007", "6 V, whole stroke", "6 V"),
              ("t3_off__l=6__t_end=0.4__z_top=0.007", "motor off", "off"),
-             ("t3_12V__l=6__t_end=0.6__z_top=0.007__t_off=0.3", "12 V, braked at 0.3 s", "braked"),
-             ("t3_12V__l=6__t_end=0.3__z_top=0.007__t_stage=5", "12 V, stage still", "still")]
+             ("t3_12V__l=6__t_end=0.6__z_top=0.007__t_off=0.3", "12 V, braked at 0.3 s", "braked at 0.3 s"),
+             ("t3_12V__l=6__t_end=0.3__z_top=0.007__t_stage=5", "12 V, stage still", "still"),
+             ("t3_12V__l=6__t_end=0.5__z_top=0.007__t_off=0.15", "12 V, braked at 0.15 s", "braked at 0.15 s")]
     for (n, lab, short), col in zip(sched, SERIES):
         if not have(n):
             continue
@@ -454,8 +455,8 @@ def figure_summary():
             a.axvline(r["t_off"], color=INK2, lw=1, ls=":")
             a.text(r["t_off"] + 0.005, 0.02, "brake", fontsize=8, color=INK2, va="bottom", transform=a.get_xaxis_transform())
     a.axvline(0.05, color=INK2, lw=1, ls=":")
-    a.text(0.055, 0.02, "stage starts", fontsize=8, color=INK2, va="bottom", transform=a.get_xaxis_transform())
-    a.set_xlabel("time since the motor was switched on (s); 40 mm/s after the stage starts", color=INK2)
+    a.text(0.055, 0.02, "stage", fontsize=8, color=INK2, va="bottom", transform=a.get_xaxis_transform())
+    a.set_xlabel("time since the motor was switched on (s); the stage starts at 0.05 s, then 40 mm/s", color=INK2)
     a.set_ylabel("out of the slit (mg per mm of slit)", color=INK2)
     a.set_title("(a) T3 as drawn (lips 1.0 mm up), by motor schedule", fontsize=10, color=INK, loc="left")
     a.set_xlim(0, None)
